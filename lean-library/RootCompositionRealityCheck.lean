@@ -22,6 +22,12 @@ ask for more than this sheet's pieces give (an influence travelling exactly at c
 the proofs of the old goals were taken off the sheet and those two goals are not proved here any more; their labels
 did not move. Labels follow docs/claims.csv; the claim ids are in the notes.
 
+Since Dec 5, 2026 Reality Check grades a theory on the domains it claims to cover. Root Composition claims to unify,
+so this sheet sets `unifies := true`: it is graded on every domain, which is all 56 targets, exactly as before, and it
+is also asked for the overlap tier (O1 black hole interiors, O2 the very early universe, O3 black hole entropy).
+Those three are consistency requirements, not measurements, and are never counted in the score. All three are
+answered not yet.
+
 Each answer shows on the score page with a coloured label (Brennan, Dec 3, 2026): Derived (proved in Lean from
 the axioms, the only one that counts), Partly derived (`.partly`, `.checked`), Adapted (`.adapted`, and
 `.forcedFit`, the repo's FORCED FIT), Unproven (`.unproven`, the repo's unproven), Not yet. `origin` credits where
@@ -447,8 +453,22 @@ def answers : List Answer := [
   { id := "N5", evidence := .notYet, note := "Nothing yet." }
 ]
 
+/-- Answers to Reality Check's overlap tier: consistency requirements for where domains meet (black hole
+interiors, the very early universe, black hole entropy). They are not measurements and are never counted in the
+score; a theory that claims to unify is asked for them. Nothing here yet, said plainly. -/
+def overlap : List Answer := [
+  { id := "O1", evidence := .notYet,
+    note := "Nothing yet. The horizon-free exponential clock that once spoke to this was retired on Dec 2, 2026 (C74, C79, C80)." },
+  { id := "O2", evidence := .notYet, note := "Nothing yet." },
+  { id := "O3", evidence := .notYet, note := "Nothing yet." }
+]
+
 def theory : Theory :=
   { name := "Root Composition", answers := answers, model := model,
+    -- Root Composition claims to unify, so it is graded on every domain (all 56 targets) and is asked for the
+    -- overlap tier too (Reality Check, Dec 5, 2026: docs/DOMAINS.md there).
+    unifies := true,
+    overlap := overlap,
     -- L1 is proved for the handed-over pieces (`l1`) but labelled adapted, and T4 (`t4`) rests on axiom 6's flagged
     -- tick, so neither is offered as met.
     met := [] }
