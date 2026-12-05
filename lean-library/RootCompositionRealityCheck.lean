@@ -14,7 +14,8 @@ compiles Reality Check next to it, runs `main` and publishes the score page, pic
 reality-check-results branch, on every push to main and once a day. A target counts as met only when it is
 proved in Lean from the axioms; partly shown, checked, adapted, unproven and forced-fit answers stay open. Since the
 Dec 5 review none is met. Reality Check audited and restated its targets later on Dec 5 (56 now count; M3, L6,
-Q4 and T1 were merged into M7, L3, Q5 and T2, so this sheet no longer answers them). L1 is proved for the pieces
+Q4 and T1 were merged into M7, L3, Q5 and T2, so this sheet no longer answers them; six more were added that
+day on Brennan's "Add all six", G10, G11, L7, Q10, Q11 and N6, so 62 count, and all six are answered not yet). L1 is proved for the pieces
 handed over here against the restated goal (on squared speeds), but those pieces are special relativity's
 Doppler-factor algebra read onto the operation, not derived from it, so it is labelled adapted. T4 is proved for the
 log as a closed system, but rests on axiom 6's tick, still flagged, so it is partly derived. The restated L4 and L5
@@ -23,7 +24,7 @@ the proofs of the old goals were taken off the sheet and those two goals are not
 did not move. Labels follow docs/claims.csv; the claim ids are in the notes.
 
 Since Dec 5, 2026 Reality Check grades a theory on the domains it claims to cover. Root Composition claims to unify,
-so this sheet sets `unifies := true`: it is graded on every domain, which is all 56 targets, exactly as before, and it
+so this sheet sets `unifies := true`: it is graded on every domain, which is every target (62 since the six were added), and it
 is also asked for the overlap tier (O1 black hole interiors, O2 the very early universe, O3 black hole entropy).
 Those three are consistency requirements, not measurements, and are never counted in the score. All three are
 answered not yet.
@@ -390,6 +391,10 @@ def answers : List Answer := [
   { id := "G8", evidence := .unproven, origin := "Lense and Thirring (1918) and Kerr (1963)",
     note := "Comes with the Kerr solution (C80)." },
   { id := "G9", evidence := .notYet, note := "Nothing yet." },
+  { id := "G10", evidence := .notYet,
+    note := "Not worked out. Waves come with Einstein's equation through the relabelling-fair frame (G6; C80, C81), which is unproven, and the binary pulsar's rate of orbital decay has not been computed here." },
+  { id := "G11", evidence := .notYet,
+    note := "Not worked out. The radar delay past the Sun has not been computed here; the frame behind the light-bending number (G3; C69) is unproven." },
   -- Light, the speed limit and moving frames
   { id := "L1", evidence := .adapted,
     proofs := [``l1, ``LeaningHelix.Doppler.below_iff, ``LeaningHelix.Doppler.light_iff_wall, ``LeaningHelix.Doppler.compose_is_operation],
@@ -406,6 +411,8 @@ def answers : List Answer := [
     proofs := [``LeaningHelix.Doppler.rate_pos, ``LeaningHelix.Doppler.rate_sq, ``LeaningHelix.Wall.clock_stops_near_wall],
     origin := "Einstein (1905)",
     note := "Adapted (Dec 5 review): the clock rate 2D/(D² + 1) is put in as the kit's clock rather than derived from the axioms (C114). It is positive below light and its square is 1 − speed² (proved). The goal as restated on Dec 5 also asks that the rate be the one boosts give, and this sheet hands over no boosts, so the goal is not proved for these pieces any more." },
+  { id := "L7", evidence := .notYet,
+    note := "Nothing yet. Mass lost and energy given off are not built from the axioms." },
   -- Quantum behaviour
   { id := "Q1", evidence := .partly, proofs := [``CircleOp.LawNonComm.order_gap, ``CircleOp.LawNonComm.quat_order_matters],
     note := "Maps on different dials don't commute (proved; C06). Measurement itself isn't built from the axioms." },
@@ -424,6 +431,9 @@ def answers : List Answer := [
     note := "Energy is read as a turning rate (C14, a position): Planck's and Einstein's E = ħω reworked into the operation's quantum dial, so adapted, not derived. No discrete levels yet." },
   { id := "Q8", evidence := .notYet, note := "Nothing yet." },
   { id := "Q9", evidence := .notYet, note := "Nothing yet." },
+  { id := "Q10", evidence := .notYet,
+    note := "Nothing yet. The work on Bell's limit (Q5) is for a pair read at two ends and does not cover a square of nine measurements." },
+  { id := "Q11", evidence := .notYet, note := "Nothing yet." },
   -- Time, heat and information
   { id := "T2", evidence := .notYet, note := "Carnot's step is a step of the operation (C18), but the second law isn't derived." },
   { id := "T3", evidence := .notYet, note := "Nothing yet." },
@@ -450,7 +460,8 @@ def answers : List Answer := [
     note := "The only knob-free try, squared turn counts, misses the muon's and tau's ratios by about 5% (C89)." },
   { id := "N4", evidence := .notYet,
     note := "The cell fixes only cell/tick = c; its size needs ħ and G (C53)." },
-  { id := "N5", evidence := .notYet, note := "Nothing yet." }
+  { id := "N5", evidence := .notYet, note := "Nothing yet." },
+  { id := "N6", evidence := .notYet, note := "Nothing yet." }
 ]
 
 /-- Answers to Reality Check's overlap tier: consistency requirements for where domains meet (black hole
@@ -465,7 +476,7 @@ def overlap : List Answer := [
 
 def theory : Theory :=
   { name := "Root Composition", answers := answers, model := model,
-    -- Root Composition claims to unify, so it is graded on every domain (all 56 targets) and is asked for the
+    -- Root Composition claims to unify, so it is graded on every domain (all 62 targets) and is asked for the
     -- overlap tier too (Reality Check, Dec 5, 2026: docs/DOMAINS.md there).
     unifies := true,
     overlap := overlap,
