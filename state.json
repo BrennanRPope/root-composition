@@ -2,6 +2,18 @@
  "theory": "Root Composition",
  "met": 0,
  "total": 56,
- "theory_sha": "c7527b54e4a6b8a8bcfbb682ee359747dfad9b0d",
- "targets_sha": "e133c5bd113aab1b83e74d18e3721613f4ed0d4d"
+ "whole_met": 0,
+ "whole_total": 56,
+ "domains": [
+  "gravity",
+  "light",
+  "quantum",
+  "particles",
+  "thermal",
+  "cosmology",
+  "motion"
+ ],
+ "unifies": true,
+ "theory_sha": "222372ed8ae0a07769b232cd55ed8a090ff698e0",
+ "targets_sha": "603d85d0d4fd54fd41cbaed7c0e3adfd727e4a50"
 }
