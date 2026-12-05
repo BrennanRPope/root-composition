@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="842" height="682" viewBox="0 0 842 682" font-family="Helvetica, Arial, sans-serif">
 <rect width="842" height="682" fill="#ffffff"/>
-<text x="20" y="28" font-size="18" font-weight="bold" fill="#222">Root Composition: 0 of 56 targets met (derived)</text>
+<text x="20" y="28" font-size="18" font-weight="bold" fill="#222">Root Composition: 0 of 62 targets met (derived)</text>
 <text x="20" y="62.0" font-size="14" fill="#222">Progress, by label</text>
 <rect x="250" y="44" width="572" height="26" rx="4" fill="#F2F2F2" stroke="#999"/>
-<rect x="250.0" y="44" width="153.2" height="26" fill="#56B4E9"><title>Partly derived: 15 of 56</title></rect>
-<text x="326.6" y="62.0" font-size="13" text-anchor="middle" fill="#111">15</text>
-<rect x="403.2" y="44" width="61.3" height="26" fill="#F0E442"><title>Adapted: 6 of 56</title></rect>
-<text x="433.9" y="62.0" font-size="13" text-anchor="middle" fill="#111">6</text>
-<rect x="464.5" y="44" width="91.9" height="26" fill="#E69F00"><title>Unproven: 9 of 56</title></rect>
-<text x="510.5" y="62.0" font-size="13" text-anchor="middle" fill="#111">9</text>
-<rect x="556.4" y="44" width="265.6" height="26" fill="#D4D4D4"><title>Not yet: 26 of 56</title></rect>
-<text x="689.2" y="62.0" font-size="13" text-anchor="middle" fill="#111">26</text>
+<rect x="250.0" y="44" width="138.4" height="26" fill="#56B4E9"><title>Partly derived: 15 of 62</title></rect>
+<text x="319.2" y="62.0" font-size="13" text-anchor="middle" fill="#111">15</text>
+<rect x="388.4" y="44" width="55.4" height="26" fill="#F0E442"><title>Adapted: 6 of 62</title></rect>
+<text x="416.1" y="62.0" font-size="13" text-anchor="middle" fill="#111">6</text>
+<rect x="443.7" y="44" width="83.0" height="26" fill="#E69F00"><title>Unproven: 9 of 62</title></rect>
+<text x="485.3" y="62.0" font-size="13" text-anchor="middle" fill="#111">9</text>
+<rect x="526.8" y="44" width="295.2" height="26" fill="#D4D4D4"><title>Not yet: 32 of 62</title></rect>
+<text x="674.4" y="62.0" font-size="13" text-anchor="middle" fill="#111">32</text>
 <rect x="250" y="44" width="572" height="26" rx="4" fill="none" stroke="#666"/>
 <text x="20" y="132.0" font-size="14" fill="#222">Matter and particles</text>
 <g><title>M1 (Partly derived): Ordinary matter lasts. The proton has never been seen to decay.</title><rect x="250" y="104" width="46" height="46" rx="6" fill="#56B4E9" stroke="#888" stroke-width="1"/><text x="273.0" y="132.0" font-size="13" text-anchor="middle" fill="#111">M1</text></g>
@@ -40,12 +40,15 @@
 <g><title>G7 (Unproven): There are dark compact objects of millions of solar masses, and the one at the centre of our galaxy casts a shadow of the predicted size.</title><rect x="562" y="208" width="46" height="46" rx="6" fill="#E69F00" stroke="#888" stroke-width="1"/><text x="585.0" y="236.0" font-size="13" text-anchor="middle" fill="#111">G7</text></g>
 <g><title>G8 (Unproven): A gyroscope orbiting the spinning Earth slowly turns in the direction of the spin.</title><rect x="614" y="208" width="46" height="46" rx="6" fill="#E69F00" stroke="#888" stroke-width="1"/><text x="637.0" y="236.0" font-size="13" text-anchor="middle" fill="#111">G8</text></g>
 <g><title>G9 (Not yet): The outer parts of galaxies turn faster than the pull of their visible matter gives under Newton&#x27;s law. Whether unseen matter or a different law is the cause is open.</title><rect x="666" y="208" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="689.0" y="236.0" font-size="13" text-anchor="middle" fill="#111">G9</text></g>
+<g><title>G10 (Not yet): The orbit of the Hulse–Taylor pulsar shrinks, at the rate at which gravitational waves would carry its energy away.</title><rect x="718" y="208" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="741.0" y="236.0" font-size="13" text-anchor="middle" fill="#111">G10</text></g>
+<g><title>G11 (Not yet): A radio signal passing the Sun is delayed, by twice what the slowing of clocks near the Sun alone would give.</title><rect x="770" y="208" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="793.0" y="236.0" font-size="13" text-anchor="middle" fill="#111">G11</text></g>
 <text x="20" y="288.0" font-size="14" fill="#222">Light, the speed limit and moving frames</text>
 <g><title>L1 (Adapted): Light&#x27;s speed is the same whatever the motion of its source, and slower speeds do not simply add.</title><rect x="250" y="260" width="46" height="46" rx="6" fill="#F0E442" stroke="#888" stroke-width="1"/><text x="273.0" y="288.0" font-size="13" text-anchor="middle" fill="#111">L1</text></g>
 <g><title>L2 (Unproven): No experiment can tell a moving laboratory from one at rest.</title><rect x="302" y="260" width="46" height="46" rx="6" fill="#E69F00" stroke="#888" stroke-width="1"/><text x="325.0" y="288.0" font-size="13" text-anchor="middle" fill="#111">L2</text></g>
 <g><title>L3 (Partly derived): Space has three directions and time one, and boosts in different directions don&#x27;t commute.</title><rect x="354" y="260" width="46" height="46" rx="6" fill="#56B4E9" stroke="#888" stroke-width="1"/><text x="377.0" y="288.0" font-size="13" text-anchor="middle" fill="#111">L3</text></g>
 <g><title>L4 (Partly derived): Nothing outruns light, and causes come before their effects for every observer.</title><rect x="406" y="260" width="46" height="46" rx="6" fill="#56B4E9" stroke="#888" stroke-width="1"/><text x="429.0" y="288.0" font-size="13" text-anchor="middle" fill="#111">L4</text></g>
 <g><title>L5 (Adapted): Moving clocks run slow.</title><rect x="458" y="260" width="46" height="46" rx="6" fill="#F0E442" stroke="#888" stroke-width="1"/><text x="481.0" y="288.0" font-size="13" text-anchor="middle" fill="#111">L5</text></g>
+<g><title>L7 (Not yet): Mass lost against energy given off: when a silicon or sulfur nucleus gives off gamma rays after taking in a neutron, the mass it loses (weighed in a Penning trap) times c² matches the gamma rays&#x27; energy (measured by crystal diffraction).</title><rect x="510" y="260" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="533.0" y="288.0" font-size="13" text-anchor="middle" fill="#111">L7</text></g>
 <text x="20" y="340.0" font-size="14" fill="#222">Quantum behaviour</text>
 <g><title>Q1 (Partly derived): Some measurements disturb each other: measure A, then B, then A again, and the second A need not repeat the first, though A straight after A always does.</title><rect x="250" y="312" width="46" height="46" rx="6" fill="#56B4E9" stroke="#888" stroke-width="1"/><text x="273.0" y="340.0" font-size="13" text-anchor="middle" fill="#111">Q1</text></g>
 <g><title>Q2 (Partly derived): Single particles interfere with themselves, even sent one at a time: a dark fringe appears where either path alone gives clicks, and the rest of the pattern still gets clicks.</title><rect x="302" y="312" width="46" height="46" rx="6" fill="#56B4E9" stroke="#888" stroke-width="1"/><text x="325.0" y="340.0" font-size="13" text-anchor="middle" fill="#111">Q2</text></g>
@@ -55,6 +58,8 @@
 <g><title>Q7 (Adapted): Atoms have sharp spectral lines: hydrogen&#x27;s levels form a discrete series that converges on the ionization limit, with gaps in the ratios 1 − 1/n².</title><rect x="510" y="312" width="46" height="46" rx="6" fill="#F0E442" stroke="#888" stroke-width="1"/><text x="533.0" y="340.0" font-size="13" text-anchor="middle" fill="#111">Q7</text></g>
 <g><title>Q8 (Not yet): The electron&#x27;s magnetic moment is g/2 = 1.001 159 652 180 59 (13).</title><rect x="562" y="312" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="585.0" y="340.0" font-size="13" text-anchor="middle" fill="#111">Q8</text></g>
 <g><title>Q9 (Not yet): Position and momentum can&#x27;t both be sharp: the product of their spreads is at least ħ/2.</title><rect x="614" y="312" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="637.0" y="340.0" font-size="13" text-anchor="middle" fill="#111">Q9</text></g>
+<g><title>Q10 (Not yet): The results of nine yes-or-no measurements in a square can&#x27;t all have been fixed in advance: their row and column products beat the limit of 4 that fixed values must keep (contextuality).</title><rect x="666" y="312" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="689.0" y="340.0" font-size="13" text-anchor="middle" fill="#111">Q10</text></g>
+<g><title>Q11 (Not yet): The muon&#x27;s magnetic anomaly, (g − 2)/2, is 0.001 165 920 715 (145).</title><rect x="718" y="312" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="741.0" y="340.0" font-size="13" text-anchor="middle" fill="#111">Q11</text></g>
 <text x="20" y="392.0" font-size="14" fill="#222">Time, heat and information</text>
 <g><title>T2 (Not yet): From an ordered start, an isolated system&#x27;s coarse-grained entropy is never below its starting value and rises; falls happen only as fluctuations, rarer the larger they are.</title><rect x="250" y="364" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="273.0" y="392.0" font-size="13" text-anchor="middle" fill="#111">T2</text></g>
 <g><title>T3 (Not yet): Erasing one bit costs heat: on average at least kT·ln 2, and that floor can be approached.</title><rect x="302" y="364" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="325.0" y="392.0" font-size="13" text-anchor="middle" fill="#111">T3</text></g>
@@ -77,6 +82,7 @@
 <g><title>N3 (Not yet): The muon is 206.7682827 times as heavy as the electron. It stands for the whole unexplained list of masses (with M9).</title><rect x="354" y="520" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="377.0" y="548.0" font-size="13" text-anchor="middle" fill="#111">N3</text></g>
 <g><title>N4 (Not yet): Gravity is extremely weak: between two protons it is about 10³⁶ times weaker than their electric push.</title><rect x="406" y="520" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="429.0" y="548.0" font-size="13" text-anchor="middle" fill="#111">N4</text></g>
 <g><title>N5 (Not yet): The dark energy today, written as a cosmological constant in Planck units: Λ times the Planck length squared, about 3 × 10⁻¹²². It is the size of K2, not a separate observation.</title><rect x="458" y="520" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="481.0" y="548.0" font-size="13" text-anchor="middle" fill="#111">N5</text></g>
+<g><title>N6 (Not yet): The Higgs boson is 1.373 times as heavy as the Z boson.</title><rect x="510" y="520" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="533.0" y="548.0" font-size="13" text-anchor="middle" fill="#111">N6</text></g>
 <rect x="20" y="584" width="14" height="14" rx="3" fill="#0072B2" stroke="#888"/><text x="40" y="596" font-size="13" fill="#222">Derived (0)</text>
 <rect x="133.2" y="584" width="14" height="14" rx="3" fill="#009E73" stroke="#888"/><text x="153.2" y="596" font-size="13" fill="#222">Not yet in Lean (0)</text>
 <rect x="304.0" y="584" width="14" height="14" rx="3" fill="#56B4E9" stroke="#888"/><text x="324.0" y="596" font-size="13" fill="#222">Partly derived (15)</text>
@@ -85,7 +91,7 @@
 <rect x="686.8000000000001" y="584" width="14" height="14" rx="3" fill="#E69F00" stroke="#888"/><text x="706.8000000000001" y="596" font-size="13" fill="#222">Unproven (9)</text>
 <rect x="20" y="606" width="14" height="14" rx="3" fill="#999999" stroke="#888"/><text x="40" y="618" font-size="13" fill="#222">Does not apply (refit) (0)</text>
 <rect x="241.20000000000002" y="606" width="14" height="14" rx="3" fill="#D55E00" stroke="#888"/><text x="261.20000000000005" y="618" font-size="13" fill="#222">Ruled out (0)</text>
-<rect x="368.8" y="606" width="14" height="14" rx="3" fill="#D4D4D4" stroke="#888"/><text x="388.8" y="618" font-size="13" fill="#222">Not yet (26)</text>
+<rect x="368.8" y="606" width="14" height="14" rx="3" fill="#D4D4D4" stroke="#888"/><text x="388.8" y="618" font-size="13" fill="#222">Not yet (32)</text>
 <text x="20" y="646" font-size="12" fill="#555">Only Derived counts: a target fully proved in Lean from the theory's own starting points. Blues are the theory's own; warm colours come from outside.</text>
 <text x="20" y="666" font-size="12" fill="#555">Targets: github.com/BrennanRPope/reality-check</text>
 </svg>

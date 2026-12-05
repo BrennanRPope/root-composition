@@ -1,9 +1,9 @@
 # Reality Check: Root Composition
 
-**Met 0 of 56 across every domain · true but not yet in Lean 0 · inputs needed 0 · ruled out 0.**
+**Met 0 of 62 across every domain · true but not yet in Lean 0 · inputs needed 0 · ruled out 0.**
 
-- **Its domains:** every domain (7 of 7; it claims to unify everything). 56 of the 56 targets are in them.
-- **Whole list: met 0 of 56 · true but not yet in Lean 0 · inputs needed 0 · ruled out 0.** This is the same sheet against every target, whatever it declares, so nothing is hidden.
+- **Its domains:** every domain (7 of 7; it claims to unify everything). 62 of the 62 targets are in them.
+- **Whole list: met 0 of 62 · true but not yet in Lean 0 · inputs needed 0 · ruled out 0.** This is the same sheet against every target, whatever it declares, so nothing is hidden.
 - **Overlap tier (consistency requirements, not counted): 0 of 3 met; O1 not yet, O2 not yet, O3 not yet.**
 
 Only the first figure is the score: a target is met only when the theory proves its goal in Lean from its own starting points (for a derived number: a formula in declared measured inputs, proved to land in the measured range). "True but not yet in Lean" counts answers the published literature derives and nobody has formalized here; "inputs needed" counts the measured constants the theory takes as given; "ruled out" counts where the theory gets it wrong. A theory is graded on the domains it claims to cover ([how domains work](https://github.com/BrennanRPope/reality-check/blob/main/docs/DOMAINS.md)). The targets and their sources are in [TARGETS.md](https://github.com/BrennanRPope/reality-check/blob/main/TARGETS.md). This page is written by Reality Check's workflow on every run.
@@ -22,7 +22,7 @@ Only the first figure is the score: a target is met only when the theory proves 
 | ![](fit-unproven.svg) | **Unproven** | 9 | leaned on without proof here: another theory's result, data processed through another theory, or an unproved guess | 9 unproven |
 | ![](fit-doesNotApply.svg) | **Does not apply (refit)** | 0 | the theory has no such quantity: the number is inferred through another theory's model, and the answer names the raw data it would refit |  |
 | ![](fit-ruledOut.svg) | **Ruled out** | 0 | the theory gets it wrong: it predicts something outside what was measured |  |
-| ![](fit-notYet.svg) | **Not yet** | 26 | nothing yet | 26 not yet |
+| ![](fit-notYet.svg) | **Not yet** | 32 | nothing yet | 32 not yet |
 
 ## Domains
 
@@ -30,13 +30,13 @@ A theory is graded on the targets in the domains it declares. The count beside e
 
 | Domain | Targets in it | Declared by this theory | Met | Not yet in Lean | Ruled out |
 |---|---|---|---|---|---|
-| Gravity | 10 | **yes** | 0 | 0 | 0 |
+| Gravity | 12 | **yes** | 0 | 0 | 0 |
 | Light and electromagnetism | 5 | **yes** | 0 | 0 | 0 |
-| Quantum and atomic | 15 | **yes** | 0 | 0 | 0 |
-| Particles and nuclei | 20 | **yes** | 0 | 0 | 0 |
+| Quantum and atomic | 16 | **yes** | 0 | 0 | 0 |
+| Particles and nuclei | 23 | **yes** | 0 | 0 | 0 |
 | Heat and information | 4 | **yes** | 0 | 0 | 0 |
 | Cosmology | 9 | **yes** | 0 | 0 | 0 |
-| Spacetime and motion | 9 | **yes** | 0 | 0 | 0 |
+| Spacetime and motion | 10 | **yes** | 0 | 0 | 0 |
 
 ## Matter and particles
 
@@ -77,6 +77,8 @@ A theory is graded on the targets in the domains it declares. The count beside e
 | G7 | Gravity | There are dark compact objects of millions of solar masses, and the one at the centre of our galaxy casts a shadow of the predicted size. | ![](fit-unproven.svg) Unproven | The spinning hole is Kerr's and rings as GW250114 did, through the relabelling-fair frame (C80, C81). The earlier exponential patch rang about 15% low and was retired (C79). Originally from Kerr's spinning black hole (1963). *Provisional target: No window is set: Sgr A*'s mass and distance (GRAVITY) have not been re-opened. Until they are, this target has no Lean goal and can't be met by anyone.* |
 | G8 | Gravity | A gyroscope orbiting the spinning Earth slowly turns in the direction of the spin. | ![](fit-unproven.svg) Unproven | Comes with the Kerr solution (C80). Originally from Lense and Thirring (1918) and Kerr (1963). |
 | G9 | Gravity, Cosmology | The outer parts of galaxies turn faster than the pull of their visible matter gives under Newton's law. Whether unseen matter or a different law is the cause is open. | ![](fit-notYet.svg) Not yet | Nothing yet. |
+| G10 | Gravity | The orbit of the Hulse–Taylor pulsar shrinks, at the rate at which gravitational waves would carry its energy away. | ![](fit-notYet.svg) Not yet | Not worked out. Waves come with Einstein's equation through the relabelling-fair frame (G6; C80, C81), which is unproven, and the binary pulsar's rate of orbital decay has not been computed here. |
+| G11 | Gravity | A radio signal passing the Sun is delayed, by twice what the slowing of clocks near the Sun alone would give. | ![](fit-notYet.svg) Not yet | Not worked out. The radar delay past the Sun has not been computed here; the frame behind the light-bending number (G3; C69) is unproven. |
 
 ## Light, the speed limit and moving frames
 
@@ -87,6 +89,7 @@ A theory is graded on the targets in the domains it declares. The count beside e
 | L3 | Spacetime and motion | Space has three directions and time one, and boosts in different directions don't commute. | ![](fit-partlyDerived.svg) Partly derived (partly shown) | Complex values give one time and three space directions (C47, C82), but only with flagged axioms 6 and 7. |
 | L4 | Spacetime and motion | Nothing outruns light, and causes come before their effects for every observer. | ![](fit-partlyDerived.svg) Partly derived (partly shown) | In the log a change spreads at most one cell per row, so every influence stays inside the light cone (proved; C56). The goal as restated on Dec 5 also asks for an influence that travels exactly at c, which this sheet's example (one cell in two rows, counted from the log's first row) doesn't show, so the goal is not proved for these pieces any more. Partly derived either way: the log's local two-row write is axiom 6's tick, whose flag is still on (C113, C121). Lean: `GrownHelix.light_cone`, `AppendOnly.readBack_is_write`. |
 | L5 | Spacetime and motion | Moving clocks run slow. | ![](fit-adapted.svg) Adapted | Adapted (Dec 5 review): the clock rate 2D/(D² + 1) is put in as the kit's clock rather than derived from the axioms (C114). It is positive below light and its square is 1 − speed² (proved). The goal as restated on Dec 5 also asks that the rate be the one boosts give, and this sheet hands over no boosts, so the goal is not proved for these pieces any more. Originally from Einstein (1905). Lean: `LeaningHelix.Doppler.rate_pos`, `LeaningHelix.Doppler.rate_sq`, `LeaningHelix.Wall.clock_stops_near_wall`. |
+| L7 | Spacetime and motion, Particles and nuclei | Mass lost against energy given off: when a silicon or sulfur nucleus gives off gamma rays after taking in a neutron, the mass it loses (weighed in a Penning trap) times c² matches the gamma rays' energy (measured by crystal diffraction). | ![](fit-notYet.svg) Not yet | Nothing yet. Mass lost and energy given off are not built from the axioms. |
 
 ## Quantum behaviour
 
@@ -100,6 +103,8 @@ A theory is graded on the targets in the domains it declares. The count beside e
 | Q7 | Quantum and atomic | Atoms have sharp spectral lines: hydrogen's levels form a discrete series that converges on the ionization limit, with gaps in the ratios 1 − 1/n². | ![](fit-adapted.svg) Adapted | Energy is read as a turning rate (C14, a position): Planck's and Einstein's E = ħω reworked into the operation's quantum dial, so adapted, not derived. No discrete levels yet. Originally from Planck (1900) and Einstein (1905). *Provisional target: The 1 part in 10⁴ is looser than the data; a tight window on the 1S–3S to 1S–2S ratio waits on a confirmed 1S–3S figure.* |
 | Q8 | Quantum and atomic, Particles and nuclei | The electron's magnetic moment is g/2 = 1.001 159 652 180 59 (13). | ![](fit-notYet.svg) Not yet | Nothing yet. |
 | Q9 | Quantum and atomic | Position and momentum can't both be sharp: the product of their spreads is at least ħ/2. | ![](fit-notYet.svg) Not yet | Nothing yet. |
+| Q10 | Quantum and atomic | The results of nine yes-or-no measurements in a square can't all have been fixed in advance: their row and column products beat the limit of 4 that fixed values must keep (contextuality). | ![](fit-notYet.svg) Not yet | Nothing yet. The work on Bell's limit (Q5) is for a pair read at two ends and does not cover a square of nine measurements. |
+| Q11 | Particles and nuclei | The muon's magnetic anomaly, (g − 2)/2, is 0.001 165 920 715 (145). | ![](fit-notYet.svg) Not yet | Nothing yet. |
 
 ## Time, heat and information
 
@@ -140,6 +145,7 @@ Numbers no theory yet predicts; taking one as an input is not a failure.
 | N3 | Particles and nuclei | The muon is 206.7682827 times as heavy as the electron. It stands for the whole unexplained list of masses (with M9). | ![](fit-notYet.svg) Not yet | The only knob-free try, squared turn counts, misses the muon's and tau's ratios by about 5% (C89). |
 | N4 | Gravity, Particles and nuclei | Gravity is extremely weak: between two protons it is about 10³⁶ times weaker than their electric push. | ![](fit-notYet.svg) Not yet | The cell fixes only cell/tick = c; its size needs ħ and G (C53). |
 | N5 | Cosmology | The dark energy today, written as a cosmological constant in Planck units: Λ times the Planck length squared, about 3 × 10⁻¹²². It is the size of K2, not a separate observation. | ![](fit-notYet.svg) Not yet | Nothing yet. |
+| N6 | Particles and nuclei | The Higgs boson is 1.373 times as heavy as the Z boson. | ![](fit-notYet.svg) Not yet | Nothing yet. |
 
 ## Overlap tier: consistency requirements, not measurements
 
