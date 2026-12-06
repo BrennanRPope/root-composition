@@ -1,9 +1,9 @@
 {
  "theory": "Root Composition",
  "met": 0,
- "total": 62,
+ "total": 69,
  "whole_met": 0,
- "whole_total": 62,
+ "whole_total": 69,
  "domains": [
   "gravity",
   "light",
@@ -14,6 +14,6 @@
   "motion"
  ],
  "unifies": true,
- "theory_sha": "f8096efa743c310a68073dbf48f23e3f92a2872e",
- "targets_sha": "ba6729b20a3561d5d2003ccbf7d50c6fc688b83c"
+ "theory_sha": "cfc43f565d88ddbe515df0d77728646026de5271",
+ "targets_sha": "d46533417c8c438b5178b698589a0bacba89c8b5"
 }

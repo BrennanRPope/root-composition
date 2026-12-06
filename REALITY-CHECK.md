@@ -1,9 +1,9 @@
 # Reality Check: Root Composition
 
-**Met 0 of 62 across every domain · true but not yet in Lean 0 · inputs needed 0 · ruled out 0.**
+**Met 0 of 69 across every domain · true but not yet in Lean 0 · inputs needed 0 · ruled out 0.**
 
-- **Its domains:** every domain (7 of 7; it claims to unify everything). 62 of the 62 targets are in them.
-- **Whole list: met 0 of 62 · true but not yet in Lean 0 · inputs needed 0 · ruled out 0.** This is the same sheet against every target, whatever it declares, so nothing is hidden.
+- **Its domains:** every domain (7 of 7; it claims to unify everything). 69 of the 69 targets are in them.
+- **Whole list: met 0 of 69 · true but not yet in Lean 0 · inputs needed 0 · ruled out 0.** This is the same sheet against every target, whatever it declares, so nothing is hidden.
 - **Overlap tier (consistency requirements, not counted): 0 of 3 met; O1 not yet, O2 not yet, O3 not yet.**
 
 Only the first figure is the score: a target is met only when the theory proves its goal in Lean from its own starting points (for a derived number: a formula in declared measured inputs, proved to land in the measured range). "True but not yet in Lean" counts answers the published literature derives and nobody has formalized here; "inputs needed" counts the measured constants the theory takes as given; "ruled out" counts where the theory gets it wrong. A theory is graded on the domains it claims to cover ([how domains work](https://github.com/BrennanRPope/reality-check/blob/main/docs/DOMAINS.md)). The targets and their sources are in [TARGETS.md](https://github.com/BrennanRPope/reality-check/blob/main/TARGETS.md). This page is written by Reality Check's workflow on every run.
@@ -22,7 +22,7 @@ Only the first figure is the score: a target is met only when the theory proves 
 | ![](fit-unproven.svg) | **Unproven** | 9 | leaned on without proof here: another theory's result, data processed through another theory, or an unproved guess | 9 unproven |
 | ![](fit-doesNotApply.svg) | **Does not apply (refit)** | 0 | the theory has no such quantity: the number is inferred through another theory's model, and the answer names the raw data it would refit |  |
 | ![](fit-ruledOut.svg) | **Ruled out** | 0 | the theory gets it wrong: it predicts something outside what was measured |  |
-| ![](fit-notYet.svg) | **Not yet** | 32 | nothing yet | 32 not yet |
+| ![](fit-notYet.svg) | **Not yet** | 39 | nothing yet | 39 not yet |
 
 ## Domains
 
@@ -30,12 +30,12 @@ A theory is graded on the targets in the domains it declares. The count beside e
 
 | Domain | Targets in it | Declared by this theory | Met | Not yet in Lean | Ruled out |
 |---|---|---|---|---|---|
-| Gravity | 12 | **yes** | 0 | 0 | 0 |
+| Gravity | 14 | **yes** | 0 | 0 | 0 |
 | Light and electromagnetism | 5 | **yes** | 0 | 0 | 0 |
-| Quantum and atomic | 16 | **yes** | 0 | 0 | 0 |
-| Particles and nuclei | 23 | **yes** | 0 | 0 | 0 |
-| Heat and information | 4 | **yes** | 0 | 0 | 0 |
-| Cosmology | 9 | **yes** | 0 | 0 | 0 |
+| Quantum and atomic | 20 | **yes** | 0 | 0 | 0 |
+| Particles and nuclei | 25 | **yes** | 0 | 0 | 0 |
+| Heat and information | 5 | **yes** | 0 | 0 | 0 |
+| Cosmology | 10 | **yes** | 0 | 0 | 0 |
 | Spacetime and motion | 10 | **yes** | 0 | 0 | 0 |
 
 ## Matter and particles
@@ -53,6 +53,7 @@ A theory is graded on the targets in the domains it declares. The count beside e
 | M10 | Particles and nuclei | Quarks are never seen alone: everything that exists alone is colourless, and quarks carry thirds of the electron's charge. | ![](fit-adapted.svg) Adapted (forced fit) | Quarks never alone comes out with coils chosen to match, but three quarks don't cancel and there is no string (C92, C94, C97). Originally from quark confinement (the quark model and QCD). |
 | M11 | Particles and nuclei, Quantum and atomic | The proton has a size: its charge radius is 0.841 fm. | ![](fit-unproven.svg) Unproven | A particle's width comes only from an unproven size-holding knob (C86, C89); without it, about 7 cells (C91). Originally from the Ginzburg–Landau size-holding cost (1950). |
 | M12 | Particles and nuclei, Cosmology | The universe holds far more matter than antimatter. | ![](fit-notYet.svg) Not yet | Nothing yet. |
+| M14 | Particles and nuclei | Neutrinos change kind in flight: only about a third of the neutrinos reaching us from the Sun are still the electron kind they were made as. | ![](fit-notYet.svg) Not yet | Nothing yet. Nothing here speaks to neutrinos changing kind. |
 
 ## Forces
 
@@ -63,6 +64,7 @@ A theory is graded on the targets in the domains it declares. The count beside e
 | F3 | Particles and nuclei | The strong force weakens at short range: its strength falls as the energy rises, over every range measured. | ![](fit-adapted.svg) Adapted (forced fit) | Binding grows with the log of distance, not in step with it; the coils were chosen to match (C92, C94, C97). Originally from QCD's confinement and asymptotic freedom (Gross, Wilczek and Politzer, 1973). |
 | F4 | Particles and nuclei | Forces are carried by whole-spin particles. Seen: the massless photon, the charged W and the heavier neutral Z, all with spin 1, and gluons. | ![](fit-notYet.svg) Not yet | Nothing yet. |
 | F5 | Particles and nuclei | There is a spin-0 boson that couples to other particles in proportion to their mass. | ![](fit-notYet.svg) Not yet | Nothing yet. |
+| F6 | Particles and nuclei | The weak force tells matter from antimatter: the long-lived neutral kaon decays to two pions, which an exact mirror symmetry between matter and antimatter forbids. | ![](fit-notYet.svg) Not yet | Nothing yet. Nothing here speaks to the weak force telling matter from antimatter. |
 
 ## Gravity
 
@@ -79,6 +81,8 @@ A theory is graded on the targets in the domains it declares. The count beside e
 | G9 | Gravity, Cosmology | The outer parts of galaxies turn faster than the pull of their visible matter gives under Newton's law. Whether unseen matter or a different law is the cause is open. | ![](fit-notYet.svg) Not yet | Nothing yet. |
 | G10 | Gravity | The orbit of the Hulse–Taylor pulsar shrinks, at the rate at which gravitational waves would carry its energy away. | ![](fit-notYet.svg) Not yet | Not worked out. Waves come with Einstein's equation through the relabelling-fair frame (G6; C80, C81), which is unproven, and the binary pulsar's rate of orbital decay has not been computed here. |
 | G11 | Gravity | A radio signal passing the Sun is delayed, by twice what the slowing of clocks near the Sun alone would give. | ![](fit-notYet.svg) Not yet | Not worked out. The radar delay past the Sun has not been computed here; the frame behind the light-bending number (G3; C69) is unproven. |
+| G13 | Gravity, Quantum and atomic | Earth's gravity shifts the phase of a neutron's wave: two paths at different heights arrive out of step, by an amount that holds both g and Planck's constant. | ![](fit-notYet.svg) Not yet | Not worked out. The phase that Earth's gravity gives a neutron's wave has not been computed here, and nothing is claimed for it. |
+| G14 | Gravity, Quantum and atomic | A neutron held above a mirror by Earth's gravity has discrete states: none get through a slit lower than the lowest state, though a classical ball would. | ![](fit-notYet.svg) Not yet | Not worked out. The discrete states of a neutron above a mirror in Earth's gravity have not been computed here. |
 
 ## Light, the speed limit and moving frames
 
@@ -105,6 +109,7 @@ A theory is graded on the targets in the domains it declares. The count beside e
 | Q9 | Quantum and atomic | Position and momentum can't both be sharp: the product of their spreads is at least ħ/2. | ![](fit-notYet.svg) Not yet | Nothing yet. |
 | Q10 | Quantum and atomic | The results of nine yes-or-no measurements in a square can't all have been fixed in advance: their row and column products beat the limit of 4 that fixed values must keep (contextuality). | ![](fit-notYet.svg) Not yet | Nothing yet. The work on Bell's limit (Q5) is for a pair read at two ends and does not cover a square of nine measurements. |
 | Q11 | Particles and nuclei | The muon's magnetic anomaly, (g − 2)/2, is 0.001 165 920 715 (145). | ![](fit-notYet.svg) Not yet | Nothing yet. |
+| Q12 | Quantum and atomic | Magnetic flux through a superconducting ring comes in steps, and the step is h/2e: the current is carried by pairs of electrons. | ![](fit-notYet.svg) Not yet | Nothing yet. Nothing here speaks to superconductors or the flux step h/2e. *Provisional target: The window is h/2e ± 40%: the paper's ± 20% taken as one standard deviation, which the paper does not say. It keeps London's h/e out. Later Josephson measurements are far tighter and have not been opened.* |
 
 ## Time, heat and information
 
@@ -113,6 +118,7 @@ A theory is graded on the targets in the domains it declares. The count beside e
 | T2 | Heat and information | From an ordered start, an isolated system's coarse-grained entropy is never below its starting value and rises; falls happen only as fluctuations, rarer the larger they are. | ![](fit-notYet.svg) Not yet | Carnot's step is a step of the operation (C18), but the second law isn't derived. |
 | T3 | Heat and information | Erasing one bit costs heat: on average at least kT·ln 2, and that floor can be approached. | ![](fit-notYet.svg) Not yet | Nothing yet. |
 | T4 | Heat and information, Quantum and atomic, Spacetime and motion | No loss of information has been seen in an isolated system: evolutions that have been reversed come back, and any built-in loss is below the measured limits. | ![](fit-partlyDerived.svg) Partly derived (partly shown) | Proved in Lean for the closed system this sheet hands over (`t4`, Dec 5): two rows of the log on any dial, off the wall, ticking by next = now ∘ step ∘ pull, are undone exactly by the same tick run the other way, for every pull read off the current row, a meeting or not; the operation's self-writing rule (C28) is the case of one meeting with the neighbours. Partly derived, not derived: the proof doesn't use the flagged reading that a pull is a meeting, but it does use that a frame's tick reads its last two entries and the pull only the current row. That two-entry form is axiom 6's tick part, whose flag is still on (C113, C121): its reason for two entries, that the tick is a turn, holds only when the pull is a meeting. And that the universe is such a log is a hypothesis (C25). The part with nothing flagged under it is narrower: any turn at one cell that can't tell where its zero sits is undone (C119), which covers a cell turning alone and no pull between cells, so it is not the theory's whole evolution and isn't offered as met. Lean: `RootCompositionCheck.t4`, `RootCompositionCheck.tickNext_back`, `RootCompositionCheck.meeting_tick_writes`, `OwnZeroTick.tick_from_zero`, `OwnZeroTick.tick_from_rest`, `GrownHelix.writes_mirror`, `GrownHelix.writes_prev_unique`, `NoSharedZero.rezero_undone`, `AppendOnly.history_from_two`. |
+| T5 | Heat and information, Quantum and atomic | A solid's heat capacity falls below the classical value as it cools, and for diamond it is far below already at room temperature: the atoms' vibrations freeze out. | ![](fit-notYet.svg) Not yet | Nothing yet. Nothing here speaks to the heat capacity of a solid. *Provisional target: The window is the spread of the samples the NIST Chemistry WebBook lists near room temperature, rounded outward. The original papers and their uncertainties have not been opened.* |
 
 ## What is conserved
 
@@ -133,6 +139,7 @@ A theory is graded on the targets in the domains it declares. The count beside e
 | K4 | Cosmology | The light elements formed in the first minutes: about a quarter of ordinary matter is helium. | ![](fit-notYet.svg) Not yet | Nothing yet. |
 | K5 | Cosmology | Galaxies and clusters grew from ripples of a few parts in 100,000, in step with the expansion. | ![](fit-notYet.svg) Not yet | Nothing yet. *Provisional target: The 10% is from growth-rate figures not re-opened.* |
 | K6 | Cosmology | Space is flat on the largest scales, to within 1%. | ![](fit-notYet.svg) Not yet | Nothing yet. |
+| K7 | Cosmology | The afterglow was hotter in the past: gas in a galaxy seen at redshift 0.89 sits in radiation at about 5.1 K, not today's 2.7 K. | ![](fit-notYet.svg) Not yet | Nothing yet. The afterglow's temperature at an earlier time has not been worked out here. |
 
 ## The numbers nature picked
 
