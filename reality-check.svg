@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="946" height="682" viewBox="0 0 946 682" font-family="Helvetica, Arial, sans-serif">
 <rect width="946" height="682" fill="#ffffff"/>
-<text x="20" y="28" font-size="18" font-weight="bold" fill="#222">Root Composition: 0 of 69 targets met (derived)</text>
+<text x="20" y="28" font-size="18" font-weight="bold" fill="#222">Root Composition: 2 of 69 targets met (derived)</text>
 <text x="20" y="62.0" font-size="14" fill="#222">Progress, by label</text>
 <rect x="250" y="44" width="676" height="26" rx="4" fill="#F2F2F2" stroke="#999"/>
-<rect x="250.0" y="44" width="147.0" height="26" fill="#56B4E9"><title>Partly derived: 15 of 69</title></rect>
-<text x="323.5" y="62.0" font-size="13" text-anchor="middle" fill="#111">15</text>
-<rect x="397.0" y="44" width="58.8" height="26" fill="#F0E442"><title>Adapted: 6 of 69</title></rect>
-<text x="426.3" y="62.0" font-size="13" text-anchor="middle" fill="#111">6</text>
+<rect x="250.0" y="44" width="19.6" height="26" fill="#0072B2"><title>Derived: 2 of 69</title></rect>
+<rect x="269.6" y="44" width="147.0" height="26" fill="#56B4E9"><title>Partly derived: 15 of 69</title></rect>
+<text x="343.1" y="62.0" font-size="13" text-anchor="middle" fill="#111">15</text>
+<rect x="416.6" y="44" width="39.2" height="26" fill="#F0E442"><title>Adapted: 4 of 69</title></rect>
+<text x="436.1" y="62.0" font-size="13" text-anchor="middle" fill="#111">4</text>
 <rect x="455.7" y="44" width="88.2" height="26" fill="#E69F00"><title>Unproven: 9 of 69</title></rect>
 <text x="499.8" y="62.0" font-size="13" text-anchor="middle" fill="#111">9</text>
 <rect x="543.9" y="44" width="382.1" height="26" fill="#D4D4D4"><title>Not yet: 39 of 69</title></rect>
@@ -47,11 +48,11 @@
 <g><title>G13 (Not yet): Earth&#x27;s gravity shifts the phase of a neutron&#x27;s wave: two paths at different heights arrive out of step, by an amount that holds both g and Planck&#x27;s constant.</title><rect x="822" y="208" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="845.0" y="236.0" font-size="13" text-anchor="middle" fill="#111">G13</text></g>
 <g><title>G14 (Not yet): A neutron held above a mirror by Earth&#x27;s gravity has discrete states: none get through a slit lower than the lowest state, though a classical ball would.</title><rect x="874" y="208" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="897.0" y="236.0" font-size="13" text-anchor="middle" fill="#111">G14</text></g>
 <text x="20" y="288.0" font-size="14" fill="#222">Light, the speed limit and moving frames</text>
-<g><title>L1 (Adapted): Light&#x27;s speed is the same whatever the motion of its source, and slower speeds do not simply add.</title><rect x="250" y="260" width="46" height="46" rx="6" fill="#F0E442" stroke="#888" stroke-width="1"/><text x="273.0" y="288.0" font-size="13" text-anchor="middle" fill="#111">L1</text></g>
+<g><title>L1 (Derived): Light&#x27;s speed is the same whatever the motion of its source, and slower speeds do not simply add.</title><rect x="250" y="260" width="46" height="46" rx="6" fill="#0072B2" stroke="#111" stroke-width="3"/><text x="273.0" y="288.0" font-size="13" text-anchor="middle" fill="#ffffff">L1</text></g>
 <g><title>L2 (Unproven): No experiment can tell a moving laboratory from one at rest.</title><rect x="302" y="260" width="46" height="46" rx="6" fill="#E69F00" stroke="#888" stroke-width="1"/><text x="325.0" y="288.0" font-size="13" text-anchor="middle" fill="#111">L2</text></g>
 <g><title>L3 (Partly derived): Space has three directions and time one, and boosts in different directions don&#x27;t commute.</title><rect x="354" y="260" width="46" height="46" rx="6" fill="#56B4E9" stroke="#888" stroke-width="1"/><text x="377.0" y="288.0" font-size="13" text-anchor="middle" fill="#111">L3</text></g>
 <g><title>L4 (Partly derived): Nothing outruns light, and causes come before their effects for every observer.</title><rect x="406" y="260" width="46" height="46" rx="6" fill="#56B4E9" stroke="#888" stroke-width="1"/><text x="429.0" y="288.0" font-size="13" text-anchor="middle" fill="#111">L4</text></g>
-<g><title>L5 (Adapted): Moving clocks run slow.</title><rect x="458" y="260" width="46" height="46" rx="6" fill="#F0E442" stroke="#888" stroke-width="1"/><text x="481.0" y="288.0" font-size="13" text-anchor="middle" fill="#111">L5</text></g>
+<g><title>L5 (Derived): Moving clocks run slow.</title><rect x="458" y="260" width="46" height="46" rx="6" fill="#0072B2" stroke="#111" stroke-width="3"/><text x="481.0" y="288.0" font-size="13" text-anchor="middle" fill="#ffffff">L5</text></g>
 <g><title>L7 (Not yet): Mass lost against energy given off: when a silicon or sulfur nucleus gives off gamma rays after taking in a neutron, the mass it loses (weighed in a Penning trap) times c² matches the gamma rays&#x27; energy (measured by crystal diffraction).</title><rect x="510" y="260" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="533.0" y="288.0" font-size="13" text-anchor="middle" fill="#111">L7</text></g>
 <text x="20" y="340.0" font-size="14" fill="#222">Quantum behaviour</text>
 <g><title>Q1 (Partly derived): Some measurements disturb each other: measure A, then B, then A again, and the second A need not repeat the first, though A straight after A always does.</title><rect x="250" y="312" width="46" height="46" rx="6" fill="#56B4E9" stroke="#888" stroke-width="1"/><text x="273.0" y="340.0" font-size="13" text-anchor="middle" fill="#111">Q1</text></g>
@@ -90,11 +91,11 @@
 <g><title>N4 (Not yet): Gravity is extremely weak: between two protons it is about 10³⁶ times weaker than their electric push.</title><rect x="406" y="520" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="429.0" y="548.0" font-size="13" text-anchor="middle" fill="#111">N4</text></g>
 <g><title>N5 (Not yet): The dark energy today, written as a cosmological constant in Planck units: Λ times the Planck length squared, about 3 × 10⁻¹²². It is the size of K2, not a separate observation.</title><rect x="458" y="520" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="481.0" y="548.0" font-size="13" text-anchor="middle" fill="#111">N5</text></g>
 <g><title>N6 (Not yet): The Higgs boson is 1.373 times as heavy as the Z boson.</title><rect x="510" y="520" width="46" height="46" rx="6" fill="#D4D4D4" stroke="#888" stroke-width="1"/><text x="533.0" y="548.0" font-size="13" text-anchor="middle" fill="#111">N6</text></g>
-<rect x="20" y="584" width="14" height="14" rx="3" fill="#0072B2" stroke="#888"/><text x="40" y="596" font-size="13" fill="#222">Derived (0)</text>
+<rect x="20" y="584" width="14" height="14" rx="3" fill="#0072B2" stroke="#888"/><text x="40" y="596" font-size="13" fill="#222">Derived (2)</text>
 <rect x="133.2" y="584" width="14" height="14" rx="3" fill="#009E73" stroke="#888"/><text x="153.2" y="596" font-size="13" fill="#222">Not yet in Lean (0)</text>
 <rect x="304.0" y="584" width="14" height="14" rx="3" fill="#56B4E9" stroke="#888"/><text x="324.0" y="596" font-size="13" fill="#222">Partly derived (15)</text>
 <rect x="474.8" y="584" width="14" height="14" rx="3" fill="#CC79A7" stroke="#888"/><text x="494.8" y="596" font-size="13" fill="#222">Input (0)</text>
-<rect x="573.6" y="584" width="14" height="14" rx="3" fill="#F0E442" stroke="#888"/><text x="593.6" y="596" font-size="13" fill="#222">Adapted (6)</text>
+<rect x="573.6" y="584" width="14" height="14" rx="3" fill="#F0E442" stroke="#888"/><text x="593.6" y="596" font-size="13" fill="#222">Adapted (4)</text>
 <rect x="686.8000000000001" y="584" width="14" height="14" rx="3" fill="#E69F00" stroke="#888"/><text x="706.8000000000001" y="596" font-size="13" fill="#222">Unproven (9)</text>
 <rect x="20" y="606" width="14" height="14" rx="3" fill="#999999" stroke="#888"/><text x="40" y="618" font-size="13" fill="#222">Does not apply (refit) (0)</text>
 <rect x="241.20000000000002" y="606" width="14" height="14" rx="3" fill="#D55E00" stroke="#888"/><text x="261.20000000000005" y="618" font-size="13" fill="#222">Ruled out (0)</text>
