@@ -1,6 +1,6 @@
 # The speed ruler: from a clock and a ruler read as one value (Dec 6, 2026)
 
-**Tree [4.1.5-O](../../../docs/TREE.md)** · open · 4 Gravity and spacetime › 4.1 Special relativity · waits on Brennan's word on one reading (see "What it rests on") · claim C122 · also at [0.4.4.1](../../0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md) (number jobs) · names: [collisions](../../../docs/NAMING-COLLISIONS.md)
+**Tree [4.1.5-S](../../../docs/TREE.md)** · solid · 4 Gravity and spacetime › 4.1 Special relativity · a core result since Dec 6, 06:20, when Brennan widened axiom 2 (see "What it rests on") · claim C122 · also at [0.4.4.1](../../0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md) (number jobs) · names: [collisions](../../../docs/NAMING-COLLISIONS.md)
 
 Brennan, Dec 6, 2026: "Start it", to the question "should we derive the speed ruler from the axioms so the first
 speed check (Reality Check target L1) can count? It would be a new core result."
@@ -10,6 +10,11 @@ Lean: [`Lean_4_1_5__SpeedRuler.lean`](../../../lean-library/FusedAlgebra/Topics/
 pass** (exact fractions). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/).
 
 ## The answer first
+
+**Update, Dec 6, 2026, 06:20: it is now a core result.** Asked "Should axiom 2 cover a frame's motion?", Brennan
+answered "Yes, widen axiom 2". So the one reading below is part of axiom 2, the speed ruler sits in
+[AXIOMS.md](../../../docs/AXIOMS.md) heading 2.6, C122 is a theorem row, and Reality Check's L1 and L5 count as derived.
+The rest of this page is kept as written before his answer.
 
 **Was the speed ruler derived from the axioms alone? Almost. One reading is needed that the axioms don't state
 outright, so nothing was added to the core results, and it waits on Brennan.**
@@ -122,7 +127,9 @@ the other.
    (D² + 1, D² − 1), which for D > 0 is the size-one turn in other units and at D = 0 is the wall ray itself
    (`ray_is_turn`, `ray_mul`).
 
-## What it rests on, and the one thing that waits
+## What it rests on, and the one thing that waited
+
+*Settled Dec 6, 06:20: Brennan, "Yes, widen axiom 2". The reading below is now part of axiom 2; the lists under "Until he says yes" no longer hold.*
 
 The theorems are proved. What is not settled is whether steps 1 and 2 above are the axioms or an addition to them.
 
@@ -147,14 +154,14 @@ If he says yes, this becomes a core result with no flagged axiom under it, and L
 
 | Target | Before | Now |
 |---|---|---|
-| L1, light's speed limit | adapted: the ruler read in from Einstein and Bondi | adapted, one step from derived: the goal is proved through the theorems here; waits on the reading |
-| L5, moving clocks | adapted, goal not proved (no boosts) | adapted, one step from derived: the goal is proved again, boosts included |
+| L1, light's speed limit | adapted: the ruler read in from Einstein and Bondi | derived (Dec 6, 06:20): the goal is proved through the theorems here, and the reading is part of axiom 2 |
+| L5, moving clocks | adapted, goal not proved (no boosts) | derived (Dec 6, 06:20): the goal is proved again, boosts included |
 | L2, the interval under boosts | unproven | unproven: boosts on one line now keep the interval and are undone, but the goal asks for boosted histories and a rule for which histories are allowed, and a history on the sheet is a log on the grid |
 | L3, three space directions | partly derived | unchanged: these boosts run on one line and commute, so they leave no rotation |
 
 ## Assumptions
 
-- **The reading (waits on Brennan):** a frame's reading of a step is one two-part value of a plane, clock part and
+- **The reading (part of axiom 2 since Dec 6, 06:20, Brennan: "Yes, widen axiom 2"):** a frame's reading of a step is one two-part value of a plane, clock part and
   ruler part, and a change to a moving frame is a rule that commutes with moving the frame's zero by any value of
   that plane. The hypothesis of `frame_change_is_turn` says exactly this.
 - **One line only.** One clock and one ruler. Three rulers need more than a plane (boosts in different directions

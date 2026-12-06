@@ -62,9 +62,9 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 49 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **theorem** | 50 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
 | **checked result** | 68 | checked by a runnable script (numeric or exact), not proved | evidence checked |
-| **position** | 3 | a reading we stand behind but haven't proved through the operation | kind position |
+| **position** | 2 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
 By novelty: 17 known, 91 known results read through the operation, 8 not found in print, 6 unsure. 64 are bounds. Write-ups: 115 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
@@ -146,6 +146,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C119 | theorem | 2 | ready | reframing, bound | Flagged axiom 6 follows from axiom 2 read as 'a frame's zero is its own': a turn whose rule can't tell where the zero … | C02, C112 |
 | C120 | theorem | 2 | ready | reframing, bound | Flagged axiom 7 follows if every record is a value in one set under the operation, a record has one zero (axiom 2), … | C02, C105, C111, C119 |
 | C121 | theorem | 2 | ready | reframing, bound | Flagged axiom 6's tick part follows if a frame's last two entries and its rest carry its own zero (axiom 2) and a pull … | C113, C115, C119, C120 |
+| C122 | theorem | 2 | ready | reframing | With axiom 2's own zero covering a frame's motion (Dec 6, 2026), a change of frame is a turn that can't tell the zero: … | C27, C115, C119 |
 | C13 | checked result | 3 | ready | reframing, bound | A dial that varies only by place cannot give non-constant curvature in 3D or 4D (Schur's theorem), so the smallest … | C05, C12 |
 | C32 | checked result | 1 | ready | known, bound | In 1+1 dimensions a boost adds to the rapidity and leaves every proper-time rung dⁿθ/dτⁿ unchanged, while each lab … | C10 |
 | C37 | checked result | 2 | ready | reframing, bound | In Rideout and Sorkin's generic growth the only deterministic case is the dust universe, yet a writer made of the … | C36 |
@@ -195,7 +196,6 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C103 | checked result | 2 | ready | reframing, bound, **forced fit** | On the 3D clock net a trefoil of kept turn shrinks away like a ring: with flagged axiom 5's momentum (now axiom 6's … | C03, C75, C100, C101 |
 | C110 | checked result | 2 | ready | reframing, **forced fit** | Comparing neighbours through the operation gives a smooth field a stretch cost (sync) and a twist cost (the squared … | C101, C103 |
 | C74 | checked result | 2 | draft | known, **forced fit** | With rulers composing like clocks at every order, the lift makes gravity's whole jet the exponential metric, equal to … | C02, C69 |
-| C122 | position | 2 | ready | reframing | We read a frame's step as one two-part value (clock, ruler) and a change of frame as a turn that can't tell the zero: … | – |
 | C25 | open | 3 | ready | unsure | Hypothesis: the universe is an append-only log of steps of the operation, so information is never lost away from the … | C04, C05, C27, C28, C29 |
 | C26 | open | 3 | ready | unsure | Open: shifting a non-spinning black hole's source along its axis by i·a (the Newman–Janis shift) gives Kerr in the … | C12 |
 
@@ -370,6 +370,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
         C62 [checked result, new] On random cells (a causal-set sprinkling in 1+1) the self-writing log undoes exactly …   (also uses C52, C53)
             C63 [checked result, new, bound] On random cells the log's local rules fail and its waves are lost: making every small …
         C102 [theorem, reframing, bound] With flagged axiom 5's write next = cur + μ(cur − prev) + pull(cur) (since folded into …   (also uses C29)
+        C122 [theorem, reframing] With axiom 2's own zero covering a frame's motion (Dec 6, 2026), a change of frame is a …   (also uses C115, C119)
     C28 [theorem, reframing] The operation's self-writing log L_i(t+1) ∘ₖ L_i(t−1) = L_{i−1}(t) ∘ₖ L_{i+1}(t) is the …
         C52 [checked result, reframing] One cell of the self-writing log is a unit of spacetime, not space: in 1+1 no wave can …   (also uses C46)
         C53 [checked result, known, bound] The log's cell is not a whole length unit alone: it fixes only cell/tick = c, so its …   (also uses C46, C52)
@@ -919,6 +920,17 @@ Flagged axiom 6's tick part follows if a frame's last two entries and its rest c
 - **Importance 2 (unifies):** Base 2 (a sharp edge: reduces axiom 6's flagged tick to one reading, a pull is a meeting, tied to axiom 7, with the cubic and size-free escapes and whole strengths named; bounds stop at 2). *Hinges on:* Adopted Dec 5, 03:06 (Brennan: "Both"): axiom 6's tick part now rests on 'a pull is a meeting'; round 3 shows it independent of the other axioms; round 4 shows the same reading picks rate sync over phase sync (an added phase pull can't be linear), so it stands or falls with 'rates or phases?'; falls if a non-linear pull is needed.
 - **Uses:** C113, C115, C119, C120
 - **Sources and notes:** Maps commuting with every shift are shifts (Cayley); Verlet (1967) and reversible steps; the free abelian group; the leapfrog magic time step (Courant number 1); Kuramoto (1975) sine sync. Ours: own zero on a frame's record and rate, a pull as a meeting, the Lean proofs, and the bounds (cubic, size-free pulls).
+
+### C122 · theorem · reframing
+
+With axiom 2's own zero covering a frame's motion (Dec 6, 2026), a change of frame is a turn that can't tell the zero: speed is ruler part over clock part, the walls are speeds every frame shares, the old ruler v = c(s − 1)/(s + 1) is the walls' stretch ratio, and with no time direction a moving clock runs at r² = 1 − v²/c²; only c is observed.
+
+- **Page:** [4.1.5-S](../topics/4__gravity/4_1_5__speed-ruler/README.md) The speed ruler: from a clock and a ruler read as one value (Dec 6, 2026) (write-up ready)
+- **Lean:** `SpeedRuler.frame_change_is_turn`, `SpeedRuler.turns_chain`, `SpeedRuler.clock_on_line`, `SpeedRuler.speed_chain`, `SpeedRuler.einstein`, `SpeedRuler.galileo`, `SpeedRuler.undo_reverses`, `SpeedRuler.reset_far_clocks`, `SpeedRuler.wall_absorbs`, `SpeedRuler.light_iff_wall`, `SpeedRuler.below_light_iff`, `SpeedRuler.light_stays_light`, `SpeedRuler.below_chain`, `SpeedRuler.lift_mul`, `SpeedRuler.ruler_is_operation`, `SpeedRuler.speed_from_lift`, `SpeedRuler.speed_of_element`, `SpeedRuler.size_one_of_no_time_direction`, `SpeedRuler.one_wall_family`, `SpeedRuler.clock_rate`, `SpeedRuler.interval_kept`, `SpeedRuler.lift_is_doppler_sq`, `SpeedRuler.speed_is_wall_speed`
+- **Checks:** [`topics/4__gravity/4_1_5__speed-ruler/checks.py`](../topics/4__gravity/4_1_5__speed-ruler/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (unifies: the dial's lift, the Doppler ruler of C114 and the number planes of C115 become one picture, and the ruler stops being read in; known physics, Ignatowski's route). *Hinges on:* Stays at base 2: speeds are what the operation was first fitted to. Rises only if boosts in different directions (L3) or boosted histories (L2) come out of the same reading.
+- **Uses:** C27, C115, C119
+- **Sources and notes:** Ignatowski, Phys. Z. 11 (1910) 972 and Arch. Math. Phys. 17 (1911) 1 (relativity without a light postulate); Lévy-Leblond, Am. J. Phys. 44 (1976) 271; Mermin, Am. J. Phys. 52 (1984) 119; Bondi's k-calculus 1964; Sonego and Pin, J. Math. Phys. 50 (2009) 042902 (what dropping isotropy leaves). Ours: the straight maps and the group in one step from a turn that can't tell the zero (C119), the old ruler as the walls' stretch ratio, and no time direction in place of isotropy for the clock rate.
 
 ### C71 · theorem · known · bound
 
@@ -1691,18 +1703,6 @@ For a spin spread evenly over the n-dimensional ℓp ball every zero of its fiel
 - **Checks:** [`topics/2__shapes/2_2_5__shape-dial-survey/checks.py`](../topics/2__shapes/2_2_5__shape-dial-survey/checks.py) (by hand)
 - **Importance 1 (restates):** Base 1: the zeros rule is a hypothesis and the operation reading is put in; no lead yet. *Hinges on:* Moves only if the rule n ≤ 1 + p² is proved and the operation's region is what proves it.
 - **Sources and notes:** Built on Pólya, Laguerre, and Cartwright and Levinson; the rule itself was not found in print. The Lean theorem is conditional on named analytic inputs
-
-### C122 · position · reframing
-
-We read a frame's step as one two-part value (clock, ruler) and a change of frame as a turn that can't tell the zero: speed is then ruler part over clock part, the plane's walls are speeds every frame shares, the old ruler v = c(s − 1)/(s + 1) is the ratio of the walls' stretches, and with no time direction a moving clock runs at r² = 1 − v²/c²; only c is observed.
-
-- **What is proved, and what is only a reading:** Lean proves all of it for the planes of C115 once a change of frame is a rule on the plane that commutes with moving the zero by any value (the hypothesis of SpeedRuler.frame_change_is_turn), with speed defined as ruler part over clock part. Not proved from the axioms: that a frame's clock and ruler readings are one such value and that its state of motion is part of its own zero. That reading is the relativity principle; the axioms' own zero speaks of a clock's turn and a cell's size, not of motion.
-- **Would move up with:** Brennan's yes to reading axiom 2's own zero as covering a frame's state of motion (AXIOMS.md section 5), as he gave for turn and size (C119); the row then becomes a result and a core result, and Reality Check's L1 and L5 count as derived.
-- **Page:** [4.1.5-O](../topics/4__gravity/4_1_5__speed-ruler/README.md) The speed ruler: from a clock and a ruler read as one value (Dec 6, 2026) (write-up ready)
-- **Lean:** `SpeedRuler.frame_change_is_turn`, `SpeedRuler.turns_chain`, `SpeedRuler.clock_on_line`, `SpeedRuler.speed_chain`, `SpeedRuler.einstein`, `SpeedRuler.galileo`, `SpeedRuler.undo_reverses`, `SpeedRuler.reset_far_clocks`, `SpeedRuler.wall_absorbs`, `SpeedRuler.light_iff_wall`, `SpeedRuler.below_light_iff`, `SpeedRuler.light_stays_light`, `SpeedRuler.below_chain`, `SpeedRuler.lift_mul`, `SpeedRuler.ruler_is_operation`, `SpeedRuler.speed_from_lift`, `SpeedRuler.speed_of_element`, `SpeedRuler.size_one_of_no_time_direction`, `SpeedRuler.one_wall_family`, `SpeedRuler.clock_rate`, `SpeedRuler.interval_kept`, `SpeedRuler.lift_is_doppler_sq`, `SpeedRuler.speed_is_wall_speed`
-- **Checks:** [`topics/4__gravity/4_1_5__speed-ruler/checks.py`](../topics/4__gravity/4_1_5__speed-ruler/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (unifies: the dial's lift, the Doppler ruler of C114 and the number planes of C115 become one picture, and the ruler stops being read in; known physics, Ignatowski's route). *Hinges on:* Waits on Brennan's word on the reading; if he says yes this is the first Reality Check target with nothing flagged under it. Stays at base 2 either way: speeds are what the operation was first fitted to.
-- **Sources and notes:** Ignatowski, Phys. Z. 11 (1910) 972 and Arch. Math. Phys. 17 (1911) 1 (relativity without a light postulate); Lévy-Leblond, Am. J. Phys. 44 (1976) 271; Mermin, Am. J. Phys. 52 (1984) 119; Bondi's k-calculus 1964; Sonego and Pin, J. Math. Phys. 50 (2009) 042902 (what dropping isotropy leaves). Ours: the straight maps and the group in one step from a turn that can't tell the zero (C119), the old ruler as the walls' stretch ratio, and no time direction in place of isotropy for the clock rate.
 
 ## Open
 

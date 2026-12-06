@@ -15,6 +15,26 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-06 06:20 · axiom 2 widened: a frame's own zero covers its motion; the speed ruler becomes a core result
+
+- **What changed:** axiom 2's own zero now covers a frame's state of motion, as it already covered its zero of turn
+  and its unit of size (C119) and its rest (C121): a frame's clock and ruler readings of a step are one two-part value,
+  and a change to a moving frame is a turn that can't tell which frame it starts from. The speed ruler (C122) is now a
+  core result under heading 2.6, and C122 moves from a position to a theorem row. No flag was added.
+- **Why:** Brennan, Dec 6, 2026, 06:20, in the main chat: "Yes, widen axiom 2", answering "Should axiom 2 cover a
+  frame's motion?" after the speed ruler was proved from that one reading (his "Start it", Dec 6).
+- **Fixed:** the ruler of heading 2.6 ("read the lift as the Doppler factor squared") was a choice and is now a
+  theorem: speed is ruler part over clock part, speeds chain as (v + w + p·v·w)/(1 + q·v·w), the walls are speeds every
+  frame shares, the old ruler is the ratio of the walls' stretches, and with no time direction (C27) a moving clock runs
+  at r² = 1 − v²/c². Only c is observed. Reality Check's L1 and L5 count as derived, the first targets met (2 of 69).
+- **Broke or put at risk:** it is the relativity principle taken as part of axiom 2, not derived from the other
+  axioms; anything that finds a preferred frame would break it. It covers one line only: boosts in different
+  directions (L3) and boosted histories (L2) are not built. Speed is defined as ruler part over clock part, and p = 0
+  is a clock-setting convention. *Originally from* Ignatowski (1910) and Lévy-Leblond (1976).
+- **Pages and claims:** AXIOMS.md (axiom 2 entry, assumptions line, heading 2.6, section 5 question removed),
+  docs/axioms pictures, 4.1.5 (status S), lean-library/RootCompositionRealityCheck.lean (L1, L5 met); C122.
+- **Commit:** this push (*unconfirmed until it lands*).
+
 ### 2026-12-05 03:10 · axiom 6's tick part rests on "a pull is a meeting"
 
 - **What changed:** the tick part of axiom 6 (a frame's tick is one of its turns), its one flagged part, no longer
