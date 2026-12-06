@@ -15,7 +15,9 @@ reality-check-results branch, on every push to main and once a day. A target cou
 proved in Lean from the axioms; partly shown, checked, adapted, unproven and forced-fit answers stay open. Since the
 Dec 5 review none is met. Reality Check audited and restated its targets later on Dec 5 (56 now count; M3, L6,
 Q4 and T1 were merged into M7, L3, Q5 and T2, so this sheet no longer answers them; six more were added that
-day on Brennan's "Add all six", G10, G11, L7, Q10, Q11 and N6, so 62 count, and all six are answered not yet). L1 is proved for the pieces
+day on Brennan's "Add all six", G10, G11, L7, Q10, Q11 and N6, so 62 counted, and all six are answered not yet; on
+Dec 6, on Brennan's "Add the gaps first", seven more were added for the gaps its regime grid showed, M14, F6, G13,
+G14, Q12, T5 and K7, so 69 count, and all seven are answered not yet). L1 is proved for the pieces
 handed over here against the restated goal (on squared speeds), but those pieces are special relativity's
 Doppler-factor algebra read onto the operation, not derived from it, so it is labelled adapted. T4 is proved for the
 log as a closed system, but rests on axiom 6's tick, still flagged, so it is partly derived. The restated L4 and L5
@@ -24,7 +26,7 @@ the proofs of the old goals were taken off the sheet and those two goals are not
 did not move. Labels follow docs/claims.csv; the claim ids are in the notes.
 
 Since Dec 5, 2026 Reality Check grades a theory on the domains it claims to cover. Root Composition claims to unify,
-so this sheet sets `unifies := true`: it is graded on every domain, which is every target (62 since the six were added), and it
+so this sheet sets `unifies := true`: it is graded on every domain, which is every target (69 since Dec 6, 2026), and it
 is also asked for the overlap tier (O1 black hole interiors, O2 the very early universe, O3 black hole entropy).
 Those three are consistency requirements, not measurements, and are never counted in the score. All three are
 answered not yet.
@@ -358,6 +360,7 @@ def answers : List Answer := [
     origin := "the Ginzburg–Landau size-holding cost (1950)",
     note := "A particle's width comes only from an unproven size-holding knob (C86, C89); without it, about 7 cells (C91)." },
   { id := "M12", evidence := .notYet, note := "Nothing yet." },
+  { id := "M14", evidence := .notYet, note := "Nothing yet. Nothing here speaks to neutrinos changing kind." },
   -- Forces
   { id := "F1", evidence := .partly, proofs := [``Electromagnetism.wave_cross_zero_iff],
     note := "Boosting the wave equation is a step of the operation (proved, a reframing of known math). The 1/r² pull and the field itself are not derived." },
@@ -367,6 +370,7 @@ def answers : List Answer := [
     note := "Binding grows with the log of distance, not in step with it; the coils were chosen to match (C92, C94, C97)." },
   { id := "F4", evidence := .notYet, note := "Nothing yet." },
   { id := "F5", evidence := .notYet, note := "Nothing yet." },
+  { id := "F6", evidence := .notYet, note := "Nothing yet. Nothing here speaks to the weak force telling matter from antimatter." },
   -- Gravity
   { id := "G1", evidence := .partly,
     note := "Gravity enters as each place's clock rate, which anything with a clock reads the same way (C69, C70). That matter is made of the net's turns isn't shown." },
@@ -395,6 +399,10 @@ def answers : List Answer := [
     note := "Not worked out. Waves come with Einstein's equation through the relabelling-fair frame (G6; C80, C81), which is unproven, and the binary pulsar's rate of orbital decay has not been computed here." },
   { id := "G11", evidence := .notYet,
     note := "Not worked out. The radar delay past the Sun has not been computed here; the frame behind the light-bending number (G3; C69) is unproven." },
+  { id := "G13", evidence := .notYet,
+    note := "Not worked out. The phase that Earth's gravity gives a neutron's wave has not been computed here, and nothing is claimed for it." },
+  { id := "G14", evidence := .notYet,
+    note := "Not worked out. The discrete states of a neutron above a mirror in Earth's gravity have not been computed here." },
   -- Light, the speed limit and moving frames
   { id := "L1", evidence := .adapted,
     proofs := [``l1, ``LeaningHelix.Doppler.below_iff, ``LeaningHelix.Doppler.light_iff_wall, ``LeaningHelix.Doppler.compose_is_operation],
@@ -434,12 +442,14 @@ def answers : List Answer := [
   { id := "Q10", evidence := .notYet,
     note := "Nothing yet. The work on Bell's limit (Q5) is for a pair read at two ends and does not cover a square of nine measurements." },
   { id := "Q11", evidence := .notYet, note := "Nothing yet." },
+  { id := "Q12", evidence := .notYet, note := "Nothing yet. Nothing here speaks to superconductors or the flux step h/2e." },
   -- Time, heat and information
   { id := "T2", evidence := .notYet, note := "Carnot's step is a step of the operation (C18), but the second law isn't derived." },
   { id := "T3", evidence := .notYet, note := "Nothing yet." },
   { id := "T4", evidence := .partly,
     proofs := [``t4, ``tickNext_back, ``meeting_tick_writes, ``OwnZeroTick.tick_from_zero, ``OwnZeroTick.tick_from_rest, ``GrownHelix.writes_mirror, ``GrownHelix.writes_prev_unique, ``NoSharedZero.rezero_undone, ``AppendOnly.history_from_two],
     note := "Proved in Lean for the closed system this sheet hands over (`t4`, Dec 5): two rows of the log on any dial, off the wall, ticking by next = now ∘ step ∘ pull, are undone exactly by the same tick run the other way, for every pull read off the current row, a meeting or not; the operation's self-writing rule (C28) is the case of one meeting with the neighbours. Partly derived, not derived: the proof doesn't use the flagged reading that a pull is a meeting, but it does use that a frame's tick reads its last two entries and the pull only the current row. That two-entry form is axiom 6's tick part, whose flag is still on (C113, C121): its reason for two entries, that the tick is a turn, holds only when the pull is a meeting. And that the universe is such a log is a hypothesis (C25). The part with nothing flagged under it is narrower: any turn at one cell that can't tell where its zero sits is undone (C119), which covers a cell turning alone and no pull between cells, so it is not the theory's whole evolution and isn't offered as met." },
+  { id := "T5", evidence := .notYet, note := "Nothing yet. Nothing here speaks to the heat capacity of a solid." },
   -- What is conserved
   { id := "C1", evidence := .partly, note := "A lossless net keeps its starting cost (C91). No energy tied to time yet." },
   { id := "C2", evidence := .notYet, note := "Nothing yet." },
@@ -453,6 +463,7 @@ def answers : List Answer := [
   { id := "K4", evidence := .notYet, note := "Nothing yet." },
   { id := "K5", evidence := .notYet, note := "Nothing yet." },
   { id := "K6", evidence := .notYet, note := "Nothing yet." },
+  { id := "K7", evidence := .notYet, note := "Nothing yet. The afterglow's temperature at an earlier time has not been worked out here." },
   -- The numbers nature picked
   { id := "N1", evidence := .notYet, note := "Nothing yet." },
   { id := "N2", evidence := .notYet, note := "Nothing yet." },
@@ -476,7 +487,7 @@ def overlap : List Answer := [
 
 def theory : Theory :=
   { name := "Root Composition", answers := answers, model := model,
-    -- Root Composition claims to unify, so it is graded on every domain (all 62 targets) and is asked for the
+    -- Root Composition claims to unify, so it is graded on every domain (all 69 targets) and is asked for the
     -- overlap tier too (Reality Check, Dec 5, 2026: docs/DOMAINS.md there).
     unifies := true,
     overlap := overlap,
