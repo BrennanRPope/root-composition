@@ -1,0 +1,16 @@
+PASS A1 multiplying by a value commutes with moving the zero, and is fixed by where the tick goes
+PASS A2 the mirror is straight but can tell the zero (it is not a change of frame)
+PASS A3 changes chain by multiplying their values, and are undone by the mirror over the size
+PASS B1 speeds chain as (v + w + p v w)/(1 + q v w); the turned clock lies on x = v t; units drop out
+PASS B2 on the dual plane (q = 0) speeds add: Galileo
+PASS B3 the undo runs at -v when p = 0, and at -v/(1 + p v) otherwise
+PASS B4 setting the far clocks again turns any plane into one with p = 0 and leaves the clock's direction
+PASS C1 at p = 0, q = 1/c^2: speed c is size zero, slower is positive size, and light stays light
+PASS C2 slower chained with slower is slower
+PASS C3 no wall with a clock part on the dual plane, none at all on the complex plane
+PASS D1 the lift (forward stretch over backward) multiplies; its element composes by the operation on any dial; v = c (s - 1)/(s + 1)
+PASS E1 size-one turns: rate^2 = 1 - v^2/c^2, rate 2D/(D^2 + 1), lift D^2, they chain by D E and keep the interval
+PASS E2 the one-wall family chains and keeps rest fixed, yet has size 3: it is not closed under time reversal
+PASS E3 the time-reverse of a turn is the turn by its mirror; a value times its mirror is its size
+PASS F1 rays: 3/5 and 3/5 chain to 15/17, D = 7/5 moves at 12/37, D = 0 is light, rays chain by D E
+15 of 15 checks pass

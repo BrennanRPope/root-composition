@@ -156,6 +156,7 @@ code	status	path	title	also_at	fit
 4.1.2	S	topics/4__gravity/4_1_2__twisted-boosts	Twisted boosts: non-collinear boosts in the circle-operation picture (Nov 25, 2026)		
 4.1.3	S	topics/4__gravity/4_1_3__precession	Precession through the circle operation (Nov 25, 2026)	3.2	
 4.1.4	S	topics/4__gravity/4_1_4__derivative-rungs	Does each derivative rung (velocity, acceleration, jerk, ...) climb one hyperoperation under a boost? (Dec 1, 2026)	0.2	
+4.1.5	O	topics/4__gravity/4_1_5__speed-ruler	The speed ruler: from a clock and a ruler read as one value (Dec 6, 2026)	0.4.4.1	
 4.2.1	S	topics/4__gravity/4_2_1__general-relativity	General relativity through the circle operation (Nov 25, 2026)		
 4.2.2	S	topics/4__gravity/4_2_2__gr-bridges	Curved space from the circle operation: four bridges to Einstein		
 4.2.3	O	topics/4__gravity/4_2_3__curved-space	Curved space from the theory: counting and the river		

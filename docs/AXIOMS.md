@@ -246,7 +246,7 @@ The Fourier transform: waves turn the operation into a product, and its convolut
 
 ### 2.6 Speeds compose by the operation, and its wall is light speed (C10, C114 · Lean)
 
-Velocity addition is the operation (C10, `Relativity.dop_vel`). The wall is light speed (a core result since Dec 4, 05:01, Brennan: "Add to core"): read the lift as the Doppler factor squared, and speed is light exactly at the wall, below it only on the wall's near side; a moving clock stops there and nowhere before; the lean between time and space is hyperbolic, and on real values no lean keeps a circle (so axiom 6's circular turns need axiom 7's complex values). Two catches kept: the wall is light going one way only (the other way sits at infinity, which the operation never reaches either), and past the wall speeds pass light. The reading "lift = Doppler factor squared" is a choice of ruler, and c's value stays a choice of units (4.4.20, H9). *Originally from* Minkowski (1908) and Bondi's k-calculus (1964). Lean: `LeaningHelix.Wall.light_iff_wall`, `below_light_iff`, `clock_stops_near_wall`, `lean_hyperbola`, `undo_flips`, `forced_hyperbola`. Page: [4.4.20.1](../topics/4__gravity/4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md).
+Velocity addition is the operation (C10, `Relativity.dop_vel`). The wall is light speed (a core result since Dec 4, 05:01, Brennan: "Add to core"): read the lift as the Doppler factor squared, and speed is light exactly at the wall, below it only on the wall's near side; a moving clock stops there and nowhere before; the lean between time and space is hyperbolic, and on real values no lean keeps a circle (so axiom 6's circular turns need axiom 7's complex values). Two catches kept: the wall is light going one way only (the other way sits at infinity, which the operation never reaches either), and past the wall speeds pass light. The reading "lift = Doppler factor squared" is a choice of ruler, and c's value stays a choice of units (4.4.20, H9). Since Dec 6 that ruler is proved from a reading instead of chosen ([4.1.5](../topics/4__gravity/4_1_5__speed-ruler/README.md), C122), but the reading is not yet in the axioms; see section 5. *Originally from* Minkowski (1908) and Bondi's k-calculus (1964). Lean: `LeaningHelix.Wall.light_iff_wall`, `below_light_iff`, `clock_stops_near_wall`, `lean_hyperbola`, `undo_flips`, `forced_hyperbola`. Page: [4.4.20.1](../topics/4__gravity/4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md).
 
 ### 2.7 The self-writing log reads back and erases nothing (C28, C29 · Lean)
 
@@ -461,6 +461,15 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
 - **What sets a body's pull?** Bodies move on their own clocks, so Misner's "nothing moves" objection to Yilmaz misses
   us, but two and three bodies match general relativity (EIH) only if each body's pull is weighted by its clock rate,
   m e^(−U), which reads as C70's energy price applied to sources (4.4.29.27). Not added; Brennan's call.
+- **Does a frame's own zero cover its state of motion? Waits on Brennan** (Dec 6, on his "Start it" to deriving the
+  speed ruler). Axiom 2 gives each frame a clock and rulers and its own zero, read so far as its zero of turn and
+  its unit of size (C119) and, on its record, its rest (C121). The speed ruler needs one more reading of the same
+  kind: a frame's clock and ruler readings of a step are one two-part value, and a change to a moving frame is a turn
+  that can't tell which frame it starts from. That is the relativity principle. With it, in Lean (4.1.5, C122,
+  `SpeedRuler`): speed is ruler part over clock part, speeds compose as (v + w + p·v·w)/(1 + q·v·w), the plane's walls
+  are speeds every frame shares, the ruler of section 2.6 is the ratio of the two walls' stretches, and with "no time
+  direction" a moving clock runs at r² = 1 − v²/c². One constant, c, is observed. Without it the ruler stays a
+  choice. Not added to the axioms or the core results; nothing above changed.
 - Open claims, not folding questions: the append-only log (C25), Kerr from a shift (C26).
 
 ## 6. Ruled out (models tried on top of the axioms that failed)

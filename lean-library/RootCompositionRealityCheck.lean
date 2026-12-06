@@ -17,13 +17,16 @@ Dec 5 review none is met. Reality Check audited and restated its targets later o
 Q4 and T1 were merged into M7, L3, Q5 and T2, so this sheet no longer answers them; six more were added that
 day on Brennan's "Add all six", G10, G11, L7, Q10, Q11 and N6, so 62 counted, and all six are answered not yet; on
 Dec 6, on Brennan's "Add the gaps first", seven more were added for the gaps its regime grid showed, M14, F6, G13,
-G14, Q12, T5 and K7, so 69 count, and all seven are answered not yet). L1 is proved for the pieces
-handed over here against the restated goal (on squared speeds), but those pieces are special relativity's
-Doppler-factor algebra read onto the operation, not derived from it, so it is labelled adapted. T4 is proved for the
-log as a closed system, but rests on axiom 6's tick, still flagged, so it is partly derived. The restated L4 and L5
-ask for more than this sheet's pieces give (an influence travelling exactly at c; a clock rate that boosts give), so
-the proofs of the old goals were taken off the sheet and those two goals are not proved here any more; their labels
-did not move. Labels follow docs/claims.csv; the claim ids are in the notes.
+G14, Q12, T5 and K7, so 69 count, and all seven are answered not yet). L1 and L5 are proved for the pieces
+handed over here (`l1`, `l5`). Since Dec 6, 2026 those pieces come from the speed ruler (C122,
+`SpeedRuler`, page 4.1.5): a frame's clock and ruler read as one two-part value, a change of frame as a turn
+that can't tell the frame's zero (C119), speed as cells per tick, and one observed constant, light's speed. The
+ruler, the composition rule, light staying light, the clock rate and the boosts are then theorems, not Einstein's
+and Bondi's formulas read in. Both stay labelled adapted all the same: the reading that a frame's own zero covers
+its state of motion is the relativity principle, it is not yet in docs/AXIOMS.md, and it waits on Brennan's word
+(AXIOMS.md section 5). T4 is proved for the log as a closed system, but rests on axiom 6's tick, still flagged, so
+it is partly derived. The restated L4 asks for an influence travelling exactly at c, which this sheet's example
+doesn't show, so that goal is not proved here. Labels follow docs/claims.csv; the claim ids are in the notes.
 
 Since Dec 5, 2026 Reality Check grades a theory on the domains it claims to cover. Root Composition claims to unify,
 so this sheet sets `unifies := true`: it is graded on every domain, which is every target (69 since Dec 6, 2026), and it
@@ -44,22 +47,33 @@ open RealityCheck
 /-! ## The model: the pieces Root Composition hands over
 
 Only what the axioms build is handed over. Constants: c = 1 (one cell per tick, C53; c's value is units, C114); the
-theory fixes no ħ or k_B, so they are set to 1 as units only and no goal here leans on them. Kinematics: a velocity is
-named by its Doppler factor D ≥ 0, the element of the operation's dial whose lift is D² (C114), so D = 1 is rest and
-D = 0 is the wall, light. Composing velocities multiplies Doppler factors, which is the operation
-(`LeaningHelix.Doppler.compose_is_operation`).
+theory fixes no ħ or k_B, so they are set to 1 as units only and no goal here leans on them.
+
+Kinematics (Dec 6, 2026, the speed ruler, C122, page 4.1.5). A frame reads a step as t ticks of its clock and x
+cells of its ruler, one two-part value t + x·u of the plane whose move u squares to 1/c² (the split plane; that
+square is the one observed constant, and c = 1 here). A change to a moving frame is a turn at a cell, a rule that
+can't tell the frame's zero, so it multiplies by one value of the plane (`SpeedRuler.frame_change_is_turn`, C119).
+A velocity is named by D ≥ 0, how much its turn stretches the forward wall (`SpeedRuler.turnOf_plus`): D = 1 is
+rest, and D = 0 is the wall itself, a ray of light (`SpeedRuler.clockRay`). Its speed is the ruler part of the turned
+clock over its clock part (`SpeedRuler.speed`, cells per tick), composing two multiplies the stretches because
+chaining turns multiplies values (`SpeedRuler.ray_mul`, `turnOf_mul`), which is the operation on the one-number
+name (`SpeedRuler.ruler_is_operation`), and the clock rate 2D/(D² + 1) is one over the turn's clock part
+(`SpeedRuler.turnOf_rate`, `clock_rate`), for turns of size one, which is what no time direction leaves
+(`SpeedRuler.size_one_of_no_time_direction`). A boost acts on a step's reading by that turn (`ptBoost`).
 
 Displacements, influences and histories come from the log (Dec 5, 2026). A displacement between two events of the
 log is so many rows (ticks) and so many cells, kept in rationals so it can be scaled; its time is the rows, its
 distance the cells, c = 1 cell per row. One event influences another when a change at the first, in a log written by
 a local rule (each cell's next entry from its two neighbours' latest entries and its own entry one row back,
-`GrownHelix.run`), changes the second. A history is such a log. Boosts are not handed over: the grid has no exact
-boosts (smooth motion is the average over where the ticks fall, finding 18, checked, not in Lean), so a boost leaves
-displacements and histories alone, and L2, which needs a boost that changes something, stays unprovable rather
-than trivially true; with two directions only, so does L3. Speeds and distances are handed over squared, as the
-kit asks since Dec 5, 2026. -/
+`GrownHelix.run`), changes the second. A history is such a log. Since Dec 6, 2026 a boost acts on a displacement,
+as a frame's reading of it, by the plane's turn. It still leaves histories alone: a history here is a log on the
+grid, and the grid has no exact boosts (smooth motion is the average over where the ticks fall, finding 18,
+checked, not in Lean), so L2, which needs boosted histories and a rule for which histories are allowed, stays
+unprovable rather than trivially true; with two directions only, so does L3. Speeds and distances are handed over
+squared, as the kit asks since Dec 5, 2026. -/
 
-/-- A velocity, named by its Doppler factor D ≥ 0. -/
+/-- A velocity, named by D ≥ 0: how much the change to the moving frame stretches the forward wall
+(`SpeedRuler.turnOf`); D = 0 is the wall itself, light (`SpeedRuler.clockRay`). -/
 structure Vel where
   D : Rat
   nonneg : 0 ≤ D
@@ -87,6 +101,10 @@ structure LogRun where
   r0 : Int → Rat
   r1 : Int → Rat
 
+/-- The change to the frame moving with D, on a step's reading (clock ticks, ruler cells): the plane's turn. -/
+def ptBoost (D : Rat) (d : Pt) : Pt :=
+  ⟨(NumberJobs.pmul 0 1 ⟨d.t, d.x⟩ (SpeedRuler.turnOf 1 D)).x, (NumberJobs.pmul 0 1 ⟨d.t, d.x⟩ (SpeedRuler.turnOf 1 D)).y⟩
+
 def ptAdd (a b : Pt) : Pt := ⟨a.t + b.t, a.x + b.x⟩
 def ptScale (r : Rat) (d : Pt) : Pt := ⟨r * d.t, r * d.x⟩
 
@@ -97,8 +115,8 @@ def consts : Constants ratScalars := { c := 1, hbar := 1, kB := 1, year := 1 }
 def kin : Kinematics ratScalars where
   Vel := Vel
   add u v := ⟨u.D * v.D, Rat.mul_nonneg u.nonneg v.nonneg⟩
-  speedSq v := LeaningHelix.Doppler.speed v.D * LeaningHelix.Doppler.speed v.D
-  clockRate v := LeaningHelix.Doppler.rate v.D
+  speedSq v := SpeedRuler.speed (SpeedRuler.clockRay v.D) * SpeedRuler.speed (SpeedRuler.clockRay v.D)
+  clockRate v := SpeedRuler.rate v.D
   Disp := Pt
   dadd := ptAdd
   smul := ptScale
@@ -106,7 +124,7 @@ def kin : Kinematics ratScalars where
   distSq d := ptDist d * ptDist d
   interval := ptInterval
   influences := logInfluences
-  boost _ d := d
+  boost v d := ptBoost v.D d
   History := LogRun
   steps _ := []
   allowed _ := True
@@ -232,77 +250,125 @@ def thermo : Thermo ratScalars where
 
 def model : Model := { consts := some consts, kin := some kin, thermo := some thermo }
 
-/-! Squares and speeds: a speed is not negative, so comparing squares is comparing speeds. The speed here is the
-same function as the shared kit's `RealityCheck.Lorentz.speed`. -/
+/-! ## L1 and L5 through the speed ruler (Dec 6, 2026) -/
 
-theorem speed_nn (D : Rat) : 0 ≤ LeaningHelix.Doppler.speed D := RealityCheck.Lorentz.mag_nn _
-
-theorem sq_lt_sq' {a b : Rat} (ha : 0 ≤ a) (hab : a < b) : a * a < b * b := by
-  have : 0 < (b - a) * (b + a) := Rat.mul_pos (by grind) (by grind)
+open SpeedRuler in
+theorem below {v : Vel} (h : kin.speedSq v < consts.c * consts.c) : 0 < v.D := by
+  have h1 : v.D ≠ 0 := (ray_speed_sq_lt v.D).mp h
+  have := v.nonneg
   grind
 
-theorem sq_lt_one {s : Rat} (h0 : 0 ≤ s) : s * s < 1 * 1 ↔ s < 1 := by
-  constructor
-  · intro h
-    have : s < 1 ∨ s = 1 ∨ 1 < s := by grind
-    rcases this with h1 | h1 | h1
-    · exact h1
-    · rw [h1] at h; grind
-    · have := sq_lt_sq' (show (0:Rat) ≤ 1 by grind) h1; grind
-  · intro h; exact sq_lt_sq' h0 h
+open SpeedRuler in
+theorem below_of {D : Rat} (h : 0 < D) : speed (clockRay D) * speed (clockRay D) < 1 * 1 :=
+  (ray_speed_sq_lt D).mpr (by grind)
 
-theorem sq_eq_one {s : Rat} (h0 : 0 ≤ s) : s * s = 1 * 1 ↔ s = 1 := by
-  constructor
-  · intro h
-    have : s < 1 ∨ s = 1 ∨ 1 < s := by grind
-    rcases this with h1 | h1 | h1
-    · have := sq_lt_sq' h0 h1; grind
-    · exact h1
-    · have := sq_lt_sq' (show (0:Rat) ≤ 1 by grind) h1; grind
-  · intro h; rw [h]
+open SpeedRuler in
+/-- Chaining two rays leaves a clock part. -/
+theorem chain_clock (D E : Rat) : (NumberJobs.pmul 0 1 (clockRay D) (clockRay E)).x ≠ 0 := by
+  rw [ray_mul]
+  have := ray_clock (D * E)
+  simp only; grind
 
-theorem below {v : Vel} (h : kin.speedSq v < consts.c * consts.c) : 0 < v.D :=
-  (LeaningHelix.Doppler.below_iff v.D v.nonneg).mp ((sq_lt_one (speed_nn v.D)).mp h)
+open SpeedRuler in
+/-- The kit's way of composing, multiplying the stretches, is chaining the two turns. -/
+theorem add_is_chain (u v : Vel) :
+    kin.speedSq (kin.add u v) =
+      speed (NumberJobs.pmul 0 1 (clockRay u.D) (clockRay v.D)) * speed (NumberJobs.pmul 0 1 (clockRay u.D) (clockRay v.D)) := by
+  show speed (clockRay (u.D * v.D)) * speed (clockRay (u.D * v.D)) = _
+  rw [ray_chain_speed]
 
-theorem below_of {D : Rat} (h0 : 0 ≤ D) (h : 0 < D) :
-    LeaningHelix.Doppler.speed D * LeaningHelix.Doppler.speed D < 1 * 1 :=
-  (sq_lt_one (speed_nn D)).mpr ((LeaningHelix.Doppler.below_iff D h0).mpr h)
+open SpeedRuler in
+theorem speed_ray_two : speed (clockRay 2) = 3 / 5 := by unfold speed clockRay; simp only; grind
 
-/-- L1 (as restated Dec 5, 2026, on squared speeds): light has one speed, slower speeds exist, composing keeps
-light at light and slow below it, and two boosts by D = 2 compose to one faster than either. -/
+open SpeedRuler in
+theorem speed_ray_four : speed (clockRay (2 * 2)) = 15 / 17 := by unfold speed clockRay; simp only; grind
+
+open SpeedRuler in
+/-- L1 (as restated Dec 5, 2026, on squared speeds), through the speed ruler: light is the ray on the wall
+(D = 0), slower rays are the ones of positive size, the wall absorbs (so light chained with anything slower is
+light), sizes multiply (so slow chained with slow is slow), and two turns by D = 2 chain to one faster than either
+(3/5 and 3/5 make 15/17). -/
 theorem l1 : Statement .L1 model := by
   show Goals.L1 consts kin
-  -- Speeds add up: D = 2 twice makes D = 4, faster than either. The comparison is the shared kit's
-  -- `RealityCheck.Lorentz.speed_lt_speed`, whose speed is the same function.
-  have faster : LeaningHelix.Doppler.speed 2 < LeaningHelix.Doppler.speed (2 * 2) :=
-    RealityCheck.Lorentz.speed_lt_speed 2 (2 * 2) (by grind) (by grind)
   refine ⟨show (0:Rat) < 1 by grind, ⟨⟨0, by grind⟩, ?_⟩, ⟨⟨2, by grind⟩, ?_⟩, ?_, ?_,
     ⟨⟨2, by grind⟩, ⟨2, by grind⟩, ?_, ?_, ?_, ?_⟩⟩
-  · exact (sq_eq_one (speed_nn 0)).mpr ((LeaningHelix.Doppler.light_iff_wall 0 (by grind)).mpr rfl)
-  · exact ⟨Rat.mul_pos (LeaningHelix.Doppler.speed_pos 2 (by grind)) (LeaningHelix.Doppler.speed_pos 2 (by grind)),
-      below_of (by grind) (by grind)⟩
+  · exact (ray_speed_sq_eq 0).mpr rfl
+  · refine ⟨?_, below_of (by grind)⟩
+    show (0:Rat) < speed (clockRay 2) * speed (clockRay 2)
+    rw [speed_ray_two]; grind
   · intro u v _ hv
-    have hv0 : v.D = 0 :=
-      (LeaningHelix.Doppler.light_iff_wall v.D v.nonneg).mp ((sq_eq_one (speed_nn v.D)).mp hv)
-    show LeaningHelix.Doppler.speed (u.D * v.D) * LeaningHelix.Doppler.speed (u.D * v.D) = 1 * 1
-    rw [hv0, Rat.mul_zero]
-    exact (sq_eq_one (speed_nn 0)).mpr ((LeaningHelix.Doppler.light_iff_wall 0 (by grind)).mpr rfl)
+    show kin.speedSq (kin.add u v) = 1 * 1
+    rw [add_is_chain u v, pmul_comm 0 1 (clockRay u.D) (clockRay v.D)]
+    exact light_stays_light 1 1 (by grind) (clockRay v.D) (clockRay u.D) (ray_clock v.D) (chain_clock v.D u.D) hv
   · intro u v hu hv
-    exact below_of (Rat.mul_nonneg u.nonneg v.nonneg) (Rat.mul_pos (below hu) (below hv))
-  · exact below_of (by grind) (by grind)
-  · exact below_of (by grind) (by grind)
-  · exact sq_lt_sq' (speed_nn 2) faster
-  · exact sq_lt_sq' (speed_nn 2) faster
+    show kin.speedSq (kin.add u v) < 1 * 1
+    rw [add_is_chain u v]
+    exact (below_light_iff 1 1 (by grind) _ (chain_clock u.D v.D)).mpr
+      (below_chain 1 _ _ ((below_light_iff 1 1 (by grind) _ (ray_clock u.D)).mp hu)
+        ((below_light_iff 1 1 (by grind) _ (ray_clock v.D)).mp hv))
+  · exact below_of (by grind)
+  · exact below_of (by grind)
+  · show speed (clockRay 2) * speed (clockRay 2) < speed (clockRay (2 * 2)) * speed (clockRay (2 * 2))
+    rw [speed_ray_two, speed_ray_four]; grind
+  · show speed (clockRay 2) * speed (clockRay 2) < speed (clockRay (2 * 2)) * speed (clockRay (2 * 2))
+    rw [speed_ray_two, speed_ray_four]; grind
 
-/-! L4 and L5 (Dec 5, 2026). Reality Check restated both goals, and this sheet's pieces no longer prove them, so
-the two proofs of the old goals (`l4`, `l5`) were taken off the sheet; nothing is claimed for them here.
+theorem tol_nn : (0:Rat) ≤ 5 * (1 * 1) / ratOfInt (10^9) := ratLe _ _ (by decide +kernel)
 
-- The restated L5 also asks that the clock rate be the one boosts give (a resting tick, boosted, lasts 1/rate as
-  long). This sheet hands over no boosts, since the grid has no exact ones, so that clause fails for it. The
-  leaning clock's own facts stay proved in the library (`LeaningHelix.Doppler.rate_pos`, `rate_sq`).
-- The restated L4 also asks for an influence that travels exactly at c. Counted from the log's first row, the
-  sheet's example covers one cell in two rows, so that clause is not shown. The cone itself, one cell per row,
-  stays proved in the library (`GrownHelix.light_cone`). -/
+theorem near_of_eq {x y tol : Rat} (e : x = y) (h : 0 ≤ tol) : @Near ratScalars x y tol := by
+  subst e
+  exact ⟨show x - x ≤ tol by grind, show x - x ≤ tol by grind⟩
+
+/-- On a line, a displacement with no space part has x = 0. -/
+theorem no_dist {d : Pt} (h : ptDist d * ptDist d = 0) : d.x = 0 := by
+  have h0 : ptDist d = 0 := by
+    rcases Rat.mul_eq_zero.mp h with h | h <;> exact h
+  unfold ptDist LeaningHelix.Doppler.mag at h0
+  split at h0 <;> grind
+
+open SpeedRuler in
+theorem speed_ray_75 : speed (clockRay (7 / 5)) = 12 / 37 := by unfold speed clockRay; simp only; grind
+
+open SpeedRuler in
+/-- L5 (as restated Dec 5, 2026), through the speed ruler: the turn by D = 7/5 moves at 12/37 of light speed
+(0.324c); the clock of a size-one turn runs at 2D/(D² + 1), positive below light, with rate² = 1 − speed² exactly
+(`SpeedRuler.clock_rate`), so inside the measured window; and that rate is the one the boost gives: a resting
+clock's tick, read from the moving frame, lasts 1/rate as long (`SpeedRuler.clock_line`). -/
+theorem l5 : Statement .L5 model := by
+  show Goals.L5 consts kin
+  refine ⟨show (0:Rat) < 1 by grind, ⟨⟨7 / 5, by grind⟩, ?_, ?_⟩, ?_, ?_, ?_⟩
+  · show (1024:Rat) * (1 * 1) ≤ 10000 * (speed (clockRay (7 / 5)) * speed (clockRay (7 / 5)))
+    rw [speed_ray_75]; grind
+  · show (10000:Rat) * (speed (clockRay (7 / 5)) * speed (clockRay (7 / 5))) ≤ 1225 * (1 * 1)
+    rw [speed_ray_75]; grind
+  · intro v hv
+    exact rate_pos v.D (below hv)
+  · intro v _ h2
+    have hD : v.D ≠ 0 := by
+      apply (ray_speed_sq_lt v.D).mp
+      have h3 : (10000:Rat) * (speed (clockRay v.D) * speed (clockRay v.D)) ≤ 1225 * (1 * 1) := h2
+      grind
+    have e : rate v.D * rate v.D * (1 * 1) =
+        1 * 1 - speed (clockRay v.D) * speed (clockRay v.D) := by rw [rate_sq_ray v.D hD]; grind
+    exact near_of_eq e tol_nn
+  · intro v d hv hd
+    have hD := below hv
+    have hx : d.x = 0 := no_dist hd
+    show (NumberJobs.pmul 0 1 ⟨d.t, d.x⟩ (turnOf 1 v.D)).x * rate v.D = d.t
+    rw [hx, clock_line, ← turnOf_rate 1 v.D (by grind)]
+    have hne : (turnOf 1 v.D).x ≠ 0 := by
+      have hp : v.D * v.D + 1 ≠ 0 := by have := SpeedRuler.sq_nn v.D; grind
+      unfold turnOf; simp only; intro h0
+      have : (v.D * v.D + 1) / (2 * v.D) * (2 * v.D) = v.D * v.D + 1 := Rat.div_mul_cancel (by grind)
+      rw [h0] at this; grind
+    simp only
+    generalize (turnOf 1 v.D).x = a at *
+    grind
+
+/-! L4 (Dec 5, 2026). Reality Check restated the goal to ask also for an influence that travels exactly at c.
+Counted from the log's first row, the sheet's example covers one cell in two rows, so that clause is not shown and
+the proof of the old goal (`l4`) was taken off the sheet. The cone itself, one cell per row, stays proved in the
+library (`GrownHelix.light_cone`). -/
 
 /-- A log whose tick changes it: dial 0, no pull, the row before all 0 and the current row all 1. -/
 def movingLog : LogState where
@@ -405,20 +471,21 @@ def answers : List Answer := [
     note := "Not worked out. The discrete states of a neutron above a mirror in Earth's gravity have not been computed here." },
   -- Light, the speed limit and moving frames
   { id := "L1", evidence := .adapted,
-    proofs := [``l1, ``LeaningHelix.Doppler.below_iff, ``LeaningHelix.Doppler.light_iff_wall, ``LeaningHelix.Doppler.compose_is_operation],
-    origin := "Einstein (1905); Bondi's k-calculus (1964)",
-    note := "Adapted (Dec 5 review): `l1` proves the goal (as restated Dec 5, on squared speeds) for the pieces this sheet hands over, but the proof is special relativity's Doppler-factor algebra line for line, and the step that ties it to the operation (composing velocities is the operation, compose_is_operation) isn't used in it. Read the lift as the Doppler factor squared and the operation's wall is light speed (C114, C10); deriving the velocity kit from the axioms, rather than reading it, is what would make this derived. c = 1 is a choice of units." },
+    proofs := [``l1, ``SpeedRuler.frame_change_is_turn, ``SpeedRuler.speed_chain, ``SpeedRuler.light_stays_light, ``SpeedRuler.below_chain, ``SpeedRuler.ruler_is_operation, ``SpeedRuler.speed_from_lift],
+    origin := "Ignatowski (1910); Lévy-Leblond (1976); Einstein (1905); Bondi's k-calculus (1964)",
+    note := "Still adapted, one step from derived (Dec 6, the speed ruler, C122, page 4.1.5). `l1` proves the goal through theorems now, not through Einstein's and Bondi's formulas read in: read a frame's clock and ruler as one two-part value and a change of frame as a turn that can't tell the frame's zero (C119), and the change multiplies by one value; speed is cells per tick; chaining gives Einstein's rule; rays on the wall move at c in every frame; slower chained with slower is slower; and the one-number name composes by the operation, with the old ruler (s − 1)/(s + 1) a theorem. One observed constant goes in, light's speed. What keeps it adapted: the reading that a frame's own zero covers its state of motion is the relativity principle, it is not in the axioms as written, and it waits on Brennan's word (AXIOMS.md section 5). On his yes this is derived, with no flagged axiom under it. c = 1 is a choice of units." },
   { id := "L2", evidence := .unproven,
+    proofs := [``SpeedRuler.interval_kept, ``SpeedRuler.turn_undone],
     origin := "Einstein's general covariance (1915)",
-    note := "Fairness to turning frames comes from the axioms; fairness to sliding points in 4D stays unproven (C81)." },
+    note := "Fairness to turning frames comes from the axioms; fairness to sliding points in 4D stays unproven (C81). Since Dec 6 boosts along one line act on a frame's readings and keep the interval and are undone (proved; C122, resting on a reading that waits on Brennan). The goal also asks for boosted histories and a rule for which histories are allowed; a history here is a log on the grid, which has no exact boosts, so the goal is not proved." },
   { id := "L3", evidence := .partly,
-    note := "Complex values give one time and three space directions (C47, C82), but only with flagged axioms 6 and 7." },
+    note := "Complex values give one time and three space directions (C47, C82), but only with flagged axioms 6 and 7. The speed ruler's boosts (C122, Dec 6) run along one line and commute, so they do not give the rotation that two boosts in different directions leave." },
   { id := "L4", evidence := .partly, proofs := [``GrownHelix.light_cone, ``AppendOnly.readBack_is_write],
     note := "In the log a change spreads at most one cell per row, so every influence stays inside the light cone (proved; C56). The goal as restated on Dec 5 also asks for an influence that travels exactly at c, which this sheet's example (one cell in two rows, counted from the log's first row) doesn't show, so the goal is not proved for these pieces any more. Partly derived either way: the log's local two-row write is axiom 6's tick, whose flag is still on (C113, C121)." },
   { id := "L5", evidence := .adapted,
-    proofs := [``LeaningHelix.Doppler.rate_pos, ``LeaningHelix.Doppler.rate_sq, ``LeaningHelix.Wall.clock_stops_near_wall],
-    origin := "Einstein (1905)",
-    note := "Adapted (Dec 5 review): the clock rate 2D/(D² + 1) is put in as the kit's clock rather than derived from the axioms (C114). It is positive below light and its square is 1 − speed² (proved). The goal as restated on Dec 5 also asks that the rate be the one boosts give, and this sheet hands over no boosts, so the goal is not proved for these pieces any more." },
+    proofs := [``l5, ``SpeedRuler.clock_rate, ``SpeedRuler.size_one_of_no_time_direction, ``SpeedRuler.clock_line, ``SpeedRuler.interval_kept],
+    origin := "Ignatowski (1910); Lévy-Leblond (1976); Einstein (1905)",
+    note := "Still adapted, one step from derived (Dec 6, the speed ruler, C122, page 4.1.5). `l5` proves the goal as restated on Dec 5, boosts included: a change of frame of size one moving at v slows the clock by r with r² = 1 − v²/c² (proved), the boost is that change acting on a frame's reading, and a resting tick read from the moving frame lasts 1/r as long (proved). Size one is what no time direction leaves the unit-keeping changes (proved; the axioms assume no time direction), where Ignatowski used isotropy. It rests on the same reading as L1, a frame's own zero covering its state of motion, which waits on Brennan's word; on his yes this is derived." },
   { id := "L7", evidence := .notYet,
     note := "Nothing yet. Mass lost and energy given off are not built from the axioms." },
   -- Quantum behaviour
@@ -491,8 +558,9 @@ def theory : Theory :=
     -- overlap tier too (Reality Check, Dec 5, 2026: docs/DOMAINS.md there).
     unifies := true,
     overlap := overlap,
-    -- L1 is proved for the handed-over pieces (`l1`) but labelled adapted, and T4 (`t4`) rests on axiom 6's flagged
-    -- tick, so neither is offered as met.
+    -- L1 and L5 are proved for the handed-over pieces (`l1`, `l5`) but labelled adapted until Brennan takes the
+    -- speed ruler's reading (AXIOMS.md section 5); then they would be offered here as ⟨.L1, l1⟩ and ⟨.L5, l5⟩. T4
+    -- (`t4`) rests on axiom 6's flagged tick. None is offered as met.
     met := [] }
 
 end RootCompositionCheck

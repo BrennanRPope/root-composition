@@ -55,7 +55,7 @@ Each would be unblocked once one claim it uses is proved. Proving that one first
 - **C84** waits on **C82**: The clock net the axioms build (unit complex clocks on a 3D grid, link cost 1 − cos, lossless x = 2) is the 3D XY model: it settles to its own temperature with no heat bath and has one fixed point of its coarse-graining flow, near temperature 2.23 (known 2.2017), where agreement spans the whole net; its kept turns are lines with one-cell cores.
 - **C108** waits on **C82**: For finite cells, flagged axiom 7's product follows from the operation and one reading, now that the joint is built from a cell's entries and numbers by the operation itself (until Dec 3 no tear at the wall, independent by C111), no order between cells from each cell's own frame, the wall ruling out the side-by-side joint, sync picking the complex half (axiom 7 now rests on four rules, C120).
 
-## 3. Open pages: 271 pages with a named gap
+## 3. Open pages: 272 pages with a named gap
 
 Each page marked O on the [tree](TREE.md) says what is missing near its top. Anyone may pick one up.
 
@@ -158,8 +158,9 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 
 </details>
 
-<details><summary>Branch 4: 135 open pages</summary>
+<details><summary>Branch 4: 136 open pages</summary>
 
+- [4.1.5](../topics/4__gravity/4_1_5__speed-ruler/README.md) The speed ruler: from a clock and a ruler read as one value (Dec 6, 2026)
 - [4.2.3](../topics/4__gravity/4_2_3__curved-space/README.md) Curved space from the theory: counting and the river
 - [4.2.4](../topics/4__gravity/4_2_4__gravity-from-theory/README.md) Gravity from the theory: frame dragging and the inverse-square law (Nov 25, 2026)
 - [4.2.4.1](../topics/4__gravity/4_2_4__gravity-from-theory/4_2_4_1__dimension-dial/README.md) How the dimension dial sets the power of gravity (Nov 26, 2026)

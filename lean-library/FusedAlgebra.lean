@@ -227,3 +227,4 @@ import FusedAlgebra.Topics.Lean_7_1_5_1_1__PropertiesLog
 import FusedAlgebra.Topics.Lean_4_4_29_38__LocalK
 import FusedAlgebra.Lean_9_4_1__Deprecated
 import FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs
+import FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler
