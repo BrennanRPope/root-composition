@@ -2794,6 +2794,51 @@ FusedAlgebra.Topics.Lean_4_4_29_32_1__ReadingsFromCore	ReadingsFromCore.side_by_
 FusedAlgebra.Topics.Lean_4_4_29_32_1__ReadingsFromCore	ReadingsFromCore.split_turn_not_step	propext
 FusedAlgebra.Topics.Lean_4_4_29_32_1__ReadingsFromCore	ReadingsFromCore.stretch_commutator_is_turn	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1__ReadingsFromCore	ReadingsFromCore.turn_not_symmetry	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.C.add_im	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.C.add_re	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.C.ext	propext
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.C.ext_iff	propext
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.C.mul_im	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.C.mul_re	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.C.sub_im	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.C.sub_re	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.CC.ext	propext
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.CC.ext_iff	propext
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.CC.mul_w	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.CC.mul_x	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.add_w	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.add_x	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.add_y	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.add_z	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.ext	propext
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.ext_iff	propext
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.mul_w	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.mul_x	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.mul_y	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.mul_z	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.neg_w	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.neg_x	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.neg_y	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.neg_z	
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.sub_w	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.sub_x	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.sub_y	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.Q.sub_z	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.QQ.ext	propext
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.QQ.ext_iff	propext
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.QQ.mul_w	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.QQ.mul_x	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.QQ.mul_y	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.QQ.mul_z	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.complex_pair_shared	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.hidden_is_local_over_complex	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.pair_central	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.quat_central	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.quat_pair_no_shared	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.real_no_turn	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.rebit_hidden	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.rungs_picked	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex	WhyComplex.sq_nonneg	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_37__TwistCost	CircleOp.TwistCost.commuting_no_twist	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_37__TwistCost	CircleOp.TwistCost.derrick_balance	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_37__TwistCost	CircleOp.TwistCost.derrick_equal_iff	propext, Classical.choice, Quot.sound

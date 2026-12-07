@@ -150,7 +150,7 @@ The element a on dial k is the line y = mx + b with m = 1 + k·a and b = a (C05)
 - **Axiom 7, two cells combine as a product (flagged: a patch, unproven until derived).** Added with axiom 6, same
   words. The rule: **the joint values of two cells are the product of their values (the real tensor product).** The
   other reading. *What axioms 6 and 7 pay for together:* with axioms 1 to 3 they pick complex values over real,
-  quaternion and octonion ones (C82, checked numerically, not in Lean): octonions break the operation's grouping
+  quaternion and octonion ones (C82, in Lean since Dec 7 with fraction parts, `WhyComplex.rungs_picked`; the complex count and sync's single turn still checked numerically): octonions break the operation's grouping
   (axiom 1); the clock axioms give one quarter turn per system (energy is a turning rate, C70; each point keeps its own
   zero, axiom 2; 3.1.8) and sync (axiom 3) makes neighbours share it, which a quaternion pair can't hold (its centre is
   real) and reals hold only by hiding part of the joint record from every local read. From complex values come the
@@ -276,9 +276,9 @@ Sync of rates sees only differences, so it can't stretch space at first order; f
 - **The link turn (from local clocks, now an axiom) and the second coil (quaternion level)** (4.4.29.15 · Lean): `RopeFromLaw.link_covariant`, `ClockSync.relink_covariant`, `left_turn_shared`, `shared_turn_keeps_width`. Page: [4.4.29.15](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_15__rope-from-operation/README.md).
 - **Kept turn counts; the cheapest state with its counts can't decay** (4.4.29.14 · Lean): `KeptTurns.total_append`, `cheapest_cannot_decay`. Page: 4.4.29.14.
 
-### 2.9 Values are complex, and one complex dial is one time and three space directions (C82, C47 · checked; rests on flagged axioms 6 and 7)
+### 2.9 Values are complex, and one complex dial is one time and three space directions (C82 · Lean, with fraction parts; C47 · checked; rests on flagged axioms 6 and 7)
 
-Values are complex: axioms 1 to 3 with flagged axioms 6 and 7 rule out real, quaternion and octonion values (Dec 2, on Brennan's word). One complex dial is exactly one time and three space directions (C47). Pages: 4.4.29.32, 4.5.5.1.
+Values are complex: axioms 1 to 3 with flagged axioms 6 and 7 rule out real, quaternion and octonion values (Dec 2, on Brennan's word; proved in Lean with fraction parts Dec 7, `WhyComplex.rungs_picked`, with the 16-of-16 count for complex cells and sync's single turn still checked only). One complex dial is exactly one time and three space directions (C47). Pages: 4.4.29.32, 4.5.5.1.
 
 ### 2.10 Two cells combine as the tensor product, partly derived (C108, C111 · checked; the step to adding in Lean)
 

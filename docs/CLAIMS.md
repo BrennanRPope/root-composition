@@ -62,8 +62,8 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 50 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
-| **checked result** | 68 | checked by a runnable script (numeric or exact), not proved | evidence checked |
+| **theorem** | 51 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **checked result** | 67 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 2 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
@@ -136,6 +136,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C35 | theorem | 3 | ready | new, bound | A dial that pushes back gives time no direction: carrying values between dials and writing value and dial by the … | C01, C30 |
 | C36 | theorem | 2 | ready | reframing | Counting the down-sets of a causal set with weights, pieces side by side multiply and two points of weights k·a and … | C01 |
 | C55 | theorem | 1 | ready | reframing | A writer of the operation's log hides its order and cost: an event's seed composed with the values just below it is … | C01, C04, C27 |
+| C82 | theorem | 2 | ready | reframing | With flagged axioms 6 (turns at a cell are multiplications by its values) and 7 (two cells combine as a product), … | C01, C47, C70 |
 | C102 | theorem | 2 | ready | reframing, bound, **forced fit** | With flagged axiom 5's write next = cur + μ(cur − prev) + pull(cur) (since folded into axiom 6's tick, C113), the last … | C27, C29 |
 | C104 | theorem | 2 | ready | reframing, bound | Flagged axiom 6 is exactly closure (a cell changes only by the operation's own steps, which are the multiplications by … | C02, C82 |
 | C105 | theorem | 2 | ready | reframing, bound | Flagged axiom 7 narrows to one unproven piece: side by side two cells meet only by a plain sum, and since each cell's … | C02, C82 |
@@ -178,7 +179,6 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C79 | checked result | 2 | ready | new, bound, **forced fit** | The flagged exponential clock and rulers, spun with an unproven Newman–Janis recipe, ring about 15% low at GW250114's … | C74 |
 | C80 | checked result | 2 | ready | reframing | Whole-frame sync kept fair to relabelling at every order has Einstein's equation as its field equation, so empty space … | C69 |
 | C81 | checked result | 2 | ready | reframing, bound | Of Lovelock's conditions for Einstein's equation, the axioms give a metric with one time direction, locality, fairness … | C10, C80 |
-| C82 | checked result | 2 | ready | reframing | With flagged axioms 6 (turns at a cell are multiplications by its values) and 7 (two cells combine as a product), … | C01, C47, C70 |
 | C83 | checked result | 2 | ready | reframing, bound | Quark colour can't be the frame's three rulers: SO(3) makes two quarks a colour-neutral pair with fractional charge, … | C82 |
 | C84 | checked result | 2 | ready | reframing | The clock net the axioms build (unit complex clocks on a 3D grid, link cost 1 − cos, lossless x = 2) is the 3D XY … | C82 |
 | C85 | checked result | 1 | ready | reframing, bound, **forced fit** | The cubic cell grid does not give quark colour: straight held-quark strands run cheapest along a grid axis, where the … | C83 |
@@ -400,7 +400,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
     C45 [checked result, reframing, bound] Only so(3, 1) among all so(p, q) is one complex algebra (its centroid holds an i), and …   (also uses C23)
     C47 [checked result, reframing] A single complex dial is exactly one time and three space directions: of the real, …   (also uses C23, C45)
     C55 [theorem, reframing] A writer of the operation's log hides its order and cost: an event's seed composed with …   (also uses C04, C27)
-    C82 [checked result, reframing] With flagged axioms 6 (turns at a cell are multiplications by its values) and 7 (two …   (also uses C47, C70)
+    C82 [theorem, reframing] With flagged axioms 6 (turns at a cell are multiplications by its values) and 7 (two …   (also uses C47, C70)
         C83 [checked result, reframing, bound] Quark colour can't be the frame's three rulers: SO(3) makes two quarks a colour-neutral …
             C85 [checked result, reframing, bound] The cubic cell grid does not give quark colour: straight held-quark strands run cheapest …
             C92 [checked result, reframing, bound] The two-coil crowd binds quarks the abelian way: a lone odd strand's cost grows with the …   (also uses C85)
@@ -733,6 +733,17 @@ A writer of the operation's log hides its order and cost: an event's seed compos
 - **Importance 1 (restates):** Base 1 (restates two known facts, Rideout and Sorkin's covariance and Landauer's erasure cost, as the operation's commutativity and its wall). *Hinges on:* Rises to 2 if the same two properties are shown to force each other (a writer that hides its order must also be free except at the wall).
 - **Uses:** C01, C04, C27
 - **Sources and notes:** Birth order as gauge, discrete general covariance (Rideout and Sorkin 1999); erasure costs kT ln 2, reversible writes need not (Landauer 1961; Bennett 1973). Checked: 1 field from 40 birth orders on 150 sprinkled events for the scalar operation, 40 for the matrix operation; mod 101 every dial's only eraser is its wall.
+
+### C82 · theorem · reframing
+
+With flagged axioms 6 (turns at a cell are multiplications by its values) and 7 (two cells combine as a product), axioms 1 to 3 pick complex values: octonions break the operation's grouping, and reals and quaternions can't hold the one quarter turn that energy as turning rate, each point's own zero and sync ask neighbouring cells to share; local tomography then comes out.
+
+- **Page:** [4.4.29.32-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/README.md) Why complex: with two readings (now flagged axioms 6 and 7), the other axioms pick complex values; octonions break the operation's grouping (axiom 1), reals and quaternions can't hold the one quarter turn that the clock axioms and sync ask every cell to share; local tomography comes out (write-up ready)
+- **Lean:** `WhyComplex.rungs_picked`, `WhyComplex.real_no_turn`, `WhyComplex.quat_central`, `WhyComplex.pair_central`, `WhyComplex.quat_pair_no_shared`, `WhyComplex.complex_pair_shared`, `WhyComplex.rebit_hidden`, `NumberJobs.oct_not_grouped`
+- **Checks:** [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/checks.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (unifies: one shared quarter turn backs both 3 + 1 and quantum's i, each rival rung thrown out by a different axiom). *Hinges on:* Rises to 3 if flagged axioms 6 and 7 are derived, so complex values come from axioms 1 to 3 outright.
+- **Uses:** C01, C47, C70
+- **Sources and notes:** Frobenius 1878; Stueckelberg 1960; Adler 1995 (quaternionic composites); Wootters 1990, Hardy 2001, Masanes and Muller 2011 (local tomography); Baez 2012; Kugo and Townsend 1983; Renou et al. 2021 and the 2022 tests. Ours: the shared quarter turn read as the clock axioms plus sync, so local tomography is an output.
 
 ### C88 · theorem · known
 
@@ -1419,16 +1430,6 @@ Of Lovelock's conditions for Einstein's equation, the axioms give a metric with 
 - **Importance 2 (unifies):** Base 2 (a sharp edge: names the one unproven piece left between the axioms and Einstein's equation). *Hinges on:* Rises if fairness to sliding points in four dimensions is derived from the cells; the plain-sum miss stays either way.
 - **Uses:** C10, C80
 - **Sources and notes:** Lovelock 1971; Noether 1918; Wilson 1974 (loop products); Regge 1961; Rocek and Williams 1981; Bahr and Dittrich 2009 (relabelling broken on curved lattices). Ours: the sorting against the axioms and no shared clock forcing loop turns.
-
-### C82 · checked result · reframing
-
-With flagged axioms 6 (turns at a cell are multiplications by its values) and 7 (two cells combine as a product), axioms 1 to 3 pick complex values: octonions break the operation's grouping, and reals and quaternions can't hold the one quarter turn that energy as turning rate, each point's own zero and sync ask neighbouring cells to share; local tomography then comes out.
-
-- **Page:** [4.4.29.32-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/README.md) Why complex: with two readings (now flagged axioms 6 and 7), the other axioms pick complex values; octonions break the operation's grouping (axiom 1), reals and quaternions can't hold the one quarter turn that the clock axioms and sync ask every cell to share; local tomography comes out (write-up ready)
-- **Checks:** [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/checks.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (unifies: one shared quarter turn backs both 3 + 1 and quantum's i, each rival rung thrown out by a different axiom). *Hinges on:* Rises to 3 if flagged axioms 6 and 7 are derived, so complex values come from axioms 1 to 3 outright.
-- **Uses:** C01, C47, C70
-- **Sources and notes:** Frobenius 1878; Stueckelberg 1960; Adler 1995 (quaternionic composites); Wootters 1990, Hardy 2001, Masanes and Muller 2011 (local tomography); Baez 2012; Kugo and Townsend 1983; Renou et al. 2021 and the 2022 tests. Ours: the shared quarter turn read as the clock axioms plus sync, so local tomography is an output.
 
 ### C83 · checked result · reframing · bound
 

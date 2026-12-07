@@ -27,6 +27,16 @@
 - *Tending to agree is not agreeing.* Axiom 3 says frames tend to agree. Step 4 needs the two J's to agree exactly. Exact agreement is read here as where sync settles; if they never quite settle, a small real-QM-like hidden record remains.
 - *3.1.8's premises.* "Only differences matter" is read off axiom 2's own zero, and "energy is a turning rate" is C70, a checked result rather than a theorem.
 
+**8. Into Lean, with fractions (Dec 7, 2026).** Brennan, on a call, to proving this in Lean: "I'd like to do both ... let's just go ahead and go with any recommended work next". The same morning he had set the plan of a finite or rational core with real-number models as its limit, so every number in the proof is a fraction; no real number is used. What is now proved ([`Lean_4_4_29_32__WhyComplex.lean`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32__WhyComplex.lean)):
+- *W1:* octonions break grouping (`NumberJobs.oct_not_grouped`, already proved on 0.4.4.1).
+- *W3, reals:* no fraction squares to −1, so a real cell has no quarter turn (`real_no_turn`).
+- *W3, quaternions:* a quaternion that commutes with i and j is a plain number (`quat_central`); a joint value of two quaternion cells that commutes with i and j at each cell is a plain number too (`pair_central`); so no quarter turn can be shared (`quat_pair_no_shared`). Only i and j are needed as local turns, which makes it stronger than the numerical search.
+- *W3, complex:* i at either cell commutes with every joint value of two complex cells and squares to −1 (`complex_pair_shared`).
+- *W2, reals hide a record:* for two real cells the joint value Y⊗Y (Y the real quarter turn) is symmetric and nonzero, and every product of local reads weighs it zero (`rebit_hidden`), so two joint states differing by it look the same to every local read. Over the complex numbers that direction is −σ_y⊗σ_y, a product of local reads (`hidden_is_local_over_complex`).
+- All together: `rungs_picked`.
+
+What the Lean doesn't do, kept as checked: that local reads of two synced complex cells reach all 16 joint values, and that sync makes the two cells' quarter turns one. The quarter turn itself is still the clock axioms' reading (3.1.8, C70), and the joint is flagged axiom 7's product, so the result still rests on flagged axioms 6 and 7.
+
 ## What it means
 
 - Complex values are no longer a free choice among four. Given the two readings, axioms 1 to 3 pick them, so one fact is backed by three separate pressures: grouping, the clock's quarter turn, and sync.
@@ -45,7 +55,7 @@ No observations are fitted. The experimental verdict against real quantum mechan
 - Sync (axiom 3) is read as settling to exact agreement of neighbouring quarter turns.
 - 3.1.8's proof, with its premises read from C70 (checked) and axiom 2.
 - The candidates are division rungs; split and dual rungs were handled on 4.5.5.1 (C47).
-- W1 and W3 are numerical (random triples; a Newton search). W2 counts parameters with a commutant over a symmetric basis. Nothing here is proved in Lean; W1's octonion failure and W3's centres are simple enough to codify next.
+- W1 and W3 were numerical (random triples; a Newton search), and W2 counts parameters with a commutant over a symmetric basis. Since Dec 7, 2026 the rung exclusions are also proved in Lean, with fraction parts (see step 8); W2's full counts and sync making the two turns one stay checked only.
 
 ## Known vs new
 
