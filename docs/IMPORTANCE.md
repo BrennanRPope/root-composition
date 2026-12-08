@@ -37,6 +37,12 @@ Three things stood out, and they are worth saying plainly:
 2. **Most of the core is edges.** 8 of the 13 are bounds: the operation alone gives no arrow of time (C27), picks no signature (C23, C45), needs a metric added for gravity (C13) and adds no length unit (C46). That is how the theory is learning its shape, and it is why bounds are kept.
 3. **Some guesses held and some didn't.** The call named time's arrow (C27 to C29), evolving k (C30), the union-closed 0.382 stall and Penrose's spin + ½ as likely core. C27, C28, C30, C38 and C44 are at 3, all through the famous-problem step. C29 is at 2. C44 hinges on a literature check, since the operation's part there is one step of the lift (2j + 1 = 1 + 2·j). The headline C12 (Schwarzschild's deficits as inverses) scores 1: it is the one known fact g_tt·g_rr = −1.
 
+## What the Dec 8, 2026 review changed
+
+Two independent reviews of the whole repo (Dec 8, 2026) found that the famous-problem step had been given too freely. The rows that got it restate known results (Schur's theorem, the spinor facts behind 3 + 1, the reversibility of any group action, the equation already inside the entropy method for union-closed sets, a known Racah coefficient) and give nobody working on those problems something new to test. By this page's own rule (naming the problem is not enough) the step came off twelve rows: C13, C23, C27, C28, C29, C30, C35, C38, C44, C45, C46 and C47. Each dropped one point, and each row's hinge note says what would bring the step back. No row was removed and no rung moved.
+
+That leaves only the two open hypotheses, C25 (time's arrow from an append-only log) and C26 (why the Newman–Janis shift works), at 3. It says the same thing the first pass said in point 1 above, more plainly: no proven or checked row yet shows the operation explaining something it wasn't built for.
+
 ## Assumptions
 
 - The score treats each claim's sentence as true; whether it is true is the rung's job.

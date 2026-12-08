@@ -130,7 +130,7 @@ Rules for sorting:
 | B11 | AdS3 Poisson clock | link: probability reading not found | `prior-art-audit` | 2026-11-27 |
 | S85 | Channels on one line | link: the one-line picture | `prior-art-audit` | 2026-11-27 |
 | L1 | Corner sum: k >= sqrt6-3 | link: the number sqrt6-3 not found printed | `prior-art-audit` | 2026-11-27 |
-| M108 | No f(f(n)) = 2^n on N | nothing found after a real search | `prior-art-audit` | 2026-11-27 |
+| M108 | No non-decreasing f with f(f(n)) = 2^n on N | nothing found after a real search | `prior-art-audit` | 2026-11-27 |
 | M189 | (log n)/n^2 constant | link: the constant not found (Zolotarev 1957 unread) | `prior-art-audit` | 2026-11-27 |
 | M67 | TL tangles and parabola | nothing found after a real search | `prior-art-audit` | 2026-11-27 |
 | NT | Explicit shared-centre dims | link: explicit families and plane version (line formula Barany-Verma 2025) | `prior-art-audit` | 2026-11-27 |

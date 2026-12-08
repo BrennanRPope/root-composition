@@ -155,8 +155,8 @@ The element a on dial k is the line y = mx + b with m = 1 + k·a and b = a (C05)
 - **Axiom 7, two cells combine as a product (flagged: a patch, unproven until derived).** Added with axiom 6, same
   words. The rule: **the joint values of two cells are the product of their values (the tensor product, taken over fractions since
   Dec 8, 2026, on Brennan's "Switch them"; until then the real tensor product).** The
-  other reading. *What axioms 6 and 7 pay for together:* with axioms 1 to 3 they pick complex values over real,
-  quaternion and octonion ones (C82, in Lean since Dec 7 with fraction parts, `WhyComplex.rungs_picked`; the complex count and sync's single turn still checked numerically): octonions break the operation's grouping
+  other reading. *What axioms 6 and 7 pay for together:* with axioms 1 to 3 they are argued to pick complex values over real,
+  quaternion and octonion ones (C82; the ingredients, not the step from the axioms, in Lean since Dec 7 with fraction parts, `WhyComplex.rungs_picked`; the complex count and sync's single turn still checked numerically): octonions break the operation's grouping
   (axiom 1); the clock axioms give one quarter turn per system (energy is a turning rate, C70; each point keeps its own
   zero, axiom 2; 3.1.8) and sync (axiom 3) makes neighbours share it, which a quaternion pair can't hold (its centre is
   real) and reals hold only by hiding part of the joint record from every local read. From complex values come the
@@ -213,7 +213,9 @@ the sort itself to us: "I'm actually fine with you just managing it ... What I'm
 story"). The headings run from the lowest, most central result up: first the operation itself (2.1, 2.2), then the
 mathematics it rebuilds (2.3 to 2.5), then the physics (2.6 to 2.10). A corollary is as much in the theory as a
 heading; it just isn't one of the load-bearing steps. Every item keeps its claim id and says how it stands: **Lean**
-(proved in Lean) or **checked** (checked numerically only). Until Dec 4, 2026 this section held the Lean results and
+(proved in Lean) or **checked** (checked numerically only). "Lean" means the item's ingredients are proved in Lean;
+the step from the axioms to the item is argued on its page, and is not yet one Lean theorem of the form "axioms imply
+result" (a Dec 8, 2026 review asked that this be said plainly). Until Dec 4, 2026 this section held the Lean results and
 section 3 the numerical ones; the sort is logged in [AXIOM-CHANGELOG.md](AXIOM-CHANGELOG.md).
 
 ### 2.1 The lift: the operation is multiplication in disguise (C01, C02 · Lean)
@@ -271,7 +273,7 @@ The speed ruler (C122 · Lean; a core result since Dec 6, 06:20, when Brennan wi
 
 ### 2.8 Frames that sync: space stretches as much as clocks slow (γ = 1) (C69 · Lean for γ = 1; light and Mercury checked)
 
-Sync of rates sees only differences, so it can't stretch space at first order; frame sync's fair cost forces ruler part = clock part (γ = 1) (`SyncStretch.shift_blind`, `frame_sync_gamma_one`, `cheapest_ratio`). So space stretches as much as clocks slow, from frame sync (a core result since Dec 1, 22:05); with the lift's e^(−U), light bends 1.751″ at the Sun's edge and Mercury turns 42.98″ a century, nothing tuned (checked numerically); the fixed spacetime budget per cell follows where nothing pushes on the rulers and fails inside stars. Page: [4.4.29.21](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_21__sync-stretch/README.md).
+Sync of rates sees only differences, so it can't stretch space at first order; frame sync's fair cost forces ruler part = clock part (γ = 1) (`SyncStretch.shift_blind`, `frame_sync_gamma_one`, `cheapest_ratio`). So space stretches as much as clocks slow, from frame sync (a core result since Dec 1, 22:05); with the lift's e^(−U), light bends 1.751″ at the Sun's edge and Mercury turns 42.98″ a century (checked numerically). The fair cost is general relativity's own defining assumption (the Fierz–Pauli and Deser route), so these are general relativity's numbers, expected rather than a separate success; the fixed spacetime budget per cell follows where nothing pushes on the rulers and fails inside stars. Page: [4.4.29.21](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_21__sync-stretch/README.md).
 
 - **The price of energy at a place is its clock rate** (C70 · Lean for the shadow price, the redshift checked; a core result from Dec 1, 23:33, Brennan: "Add it to core results"): one more unit of energy is worth 1 + Φ there, e^Φ with the lift, which is the measured gravitational redshift (Pound and Rebka, GPS); uses the unproven coupling of energy to clocks; the frame budget costs nothing in empty space and ρ + p = Ts + μn inside matter. In Lean, the shadow price of the supply budget is the clock-offset difference (one more unit raises the best cost by exactly the price); with frame sync's fair cost the frame budget's price is the push on the rulers, zero with none; only relative prices are real (`BudgetPrice.shadow_price_is_potential`, `frame_budget_price`, `frame_budget_free`, `numeraire`). Page: [4.4.29.25](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_25__budget-price/README.md).
 - **Syncing removes every clock offset except turns held around a loop; free links make sync springs in series, K·s/(K + s)** (4.4.29.18 · Lean): `ClockSync.loop_invariant`, `link_syncs_away`, `series_springs`. Page: [4.4.29.18](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_18__clock-sync/README.md).
@@ -284,13 +286,13 @@ Sync of rates sees only differences, so it can't stretch space at first order; f
 
 ### 2.9 Values are complex, and one complex dial is one time and three space directions (C82 · Lean, with fraction parts; C47 · checked; rests on flagged axioms 6 and 7)
 
-Values are complex: axioms 1 to 3 with flagged axioms 6 and 7 rule out real, quaternion and octonion values (Dec 2, on Brennan's word; proved in Lean with fraction parts Dec 7, `WhyComplex.rungs_picked`, with the 16-of-16 count for complex cells and sync's single turn still checked only). One complex dial is exactly one time and three space directions (C47). Pages: 4.4.29.32, 4.5.5.1.
+Values are complex: axioms 1 to 3 with flagged axioms 6 and 7 rule out real, quaternion and octonion values (Dec 2, on Brennan's word; the ingredients proved in Lean with fraction parts Dec 7, `WhyComplex.rungs_picked`: octonions don't group, no fraction squares to −1, two quaternion cells share no central quarter turn and two complex cells do; the step from the axioms to these facts is argued on the page, and the 16-of-16 count for complex cells and sync's single turn still checked only). One complex dial is exactly one time and three space directions (C47). Pages: 4.4.29.32, 4.5.5.1.
 
 ### 2.10 Two cells combine as the tensor product, partly derived (C108, C111 · checked; the step to adding in Lean)
 
 A core result since Dec 3, 20:40 (Brennan: "That feels like something we need to have as part of our core results"). For finite cells, the product is forced once the joint is built from a cell's entries and numbers by the operation itself (no log); no order between cells follows from local frames, the wall rules out the side-by-side joint, and sync picks the complex half. Partly derived until that reading is derived: it is axiom 7's own reading (it replaced "no tear at the wall", which is independent of the operation, on Dec 3, 21:23), and it fails for infinite cells; the step from the reading to adding is in Lean for every finite cell. Since Dec 5, 02:51 axiom 7 rests on four rules instead (every record a value with one zero, meetings that group and lose nothing; C120), which give the product, and the four-product record, for two cells in Lean. Page: [3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md). *On fractions (Dec 8):* its Lean holds over any ring, fractions included; the one step that used smoothness, Dec 3's "no tear at the wall" (round 4), is not needed now, and its witness map, which divides by |det|, a square root, isn't even a fraction map (√2 for det = 1 + i, `FractionCore.no_rat_root2`).
 
-- **Entanglement from flagged axioms 6 and 7** (C98 · checked; the algebra in Lean): any meeting beyond local turns leaves a thread that local turns can't open or close, and a reading that keeps its entry settles the far end and sends nothing; with C95 this replaces axiom 4 (retired Dec 2, 19:36, Brennan: "Retire it"); the algebra is in Lean. Page: 3.3.3.2.
+- **Entanglement from flagged axioms 6 and 7** (C98 · checked; the algebra in Lean): any meeting beyond local turns leaves a thread that local turns can't open or close, and a reading that keeps its entry settles the far end and sends nothing; with C95 this replaces axiom 4 (retired Dec 2, 19:36, Brennan: "Retire it"); the algebra is in Lean. Axiom 7 is the tensor product, ordinary quantum theory's source of entanglement, so this is a tidy-up of the assumptions, not an explanation of entanglement. Page: 3.3.3.2.
 
 The full list, with every theorem, is [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](../lean-library/THEOREMS.md).
 
@@ -456,7 +458,8 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   grid of 6.2.9.3.1, and whether it keeps the 1:2:3 ringing of 4.4.29.23 stable.
 - **Entanglement: derived from axioms 6 and 7** (added as flagged axiom 4, Dec 1, 23:18; its no-sync part derived
   Dec 2, 18:35, C95; the rest derived and axiom 4 retired Dec 2, 19:36, C98). Entanglement now stands or falls with
-  flagged axioms 6 and 7. Still open: deriving 6 and 7 themselves, and the assumption that a reading keeps its entry
+  flagged axioms 6 and 7. Axiom 7 is the tensor product, which is where entanglement comes from in ordinary quantum
+  theory, so this sorts entanglement under axioms 6 and 7 rather than explaining it. Still open: deriving 6 and 7 themselves, and the assumption that a reading keeps its entry
   (motivated by the log erasing nothing, C25, but not proved from it) (3.3.3.2).
 - **What sets a mass?** Nothing in the axioms yet (4.4.29.34, C89). A lone charge's cost grows as π·ln(box) without
   limit, a charge and its opposite cost 2π·ln(distance) for any distance, and the clock's turn waves are massless; the

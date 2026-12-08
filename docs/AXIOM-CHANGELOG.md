@@ -15,6 +15,25 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-08 21:40 · wording only: what the core results rest on, said plainly
+
+- **What changed:** no axiom or core result was added, widened, flagged, unflagged, retired or swapped. Three core
+  result descriptions were reworded so each says only what the repo backs: 2.8 (space stretches as much as clocks slow)
+  now says the relabelling-fair cost is general relativity's own defining assumption, so its numbers are expected;
+  2.9 and axiom 7's note in section 1 (values are complex) say Lean proves the ingredients and the step from the axioms
+  is argued on the page; 2.10's entanglement corollary and section 5's entanglement entry say axiom 7 is the tensor
+  product, ordinary quantum theory's source of entanglement. Section 2's opening says what "Lean" means for a core result.
+- **Why:** Brennan, Dec 8, 2026, on a call, of three independent reviews of the repo: "I do need to take these as
+  things that are reviewed as findings and we need to fix them. So let's work on that. That's the top priority now."
+- **Fixed:** overclaims the reviews named: "nothing tuned" for light bending and Mercury, "the axioms pick complex
+  values" read as one Lean theorem, and entanglement read as explained rather than sorted.
+- **Broke or put at risk:** none known yet. No proof, check or label moved.
+- **Pages and claims affected:** AXIOMS.md sections 1, 2, 2.8, 2.9, 2.10, 5; C69, C80, C82, C98 (claim sentences reworded
+  the same way); README.
+- **Commit:** this push on branch `claude/project-thread-8m5idg` (hash *unconfirmed* at the time of writing).
+
+---
+
 ### 2026-12-08 08:40 · biquaternions and vectors join the number-systems core result
 
 - **What changed:** core result 2.3 (C115) widened: the built join holds the biquaternions (the quaternions with
