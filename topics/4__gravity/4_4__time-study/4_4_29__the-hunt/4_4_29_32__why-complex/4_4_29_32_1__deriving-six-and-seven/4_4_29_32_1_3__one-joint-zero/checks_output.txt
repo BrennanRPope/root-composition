@@ -58,4 +58,12 @@ PASS a*b*c can't tell (i,i,-1) from (1,1,1); the eight can
 PASS 3 cells: unit rows give the 8 unit records, and a random adding reading is the mix of the 8 products (30 random fraction rows, exact)
 PASS 4 cells: unit rows give the 16 unit records, and a random adding reading is the mix of the 16 products (30 random fraction rows, exact)
 PASS flipping any two of three cells leaves the eight products unchanged (exact)
+PASS fifth multiplies (200 random pairs of Gaussian fractions, exact)
+PASS fifth keeps every real, every size, and i
+PASS fifth is one-to-one on a box of 1089 Gaussian fractions
+PASS fifth's joint fails grouping: J(J(1+i,1),1) = 1+i but J(1+i,J(1,1)) = -1-i
+PASS size map |t|: passes the one-zero rules, groups (exact, 60 random fractions)
+PASS size map |t|: loses the sign, |-1| = |1|
+PASS of five placements, only the identity makes the zero record a zero for meetings, and only it groups and keeps
+PASS the four other placements split: fifth and conjugation keep but don't group, all-or-nothing groups but loses, N(z) does neither
 ALL PASS

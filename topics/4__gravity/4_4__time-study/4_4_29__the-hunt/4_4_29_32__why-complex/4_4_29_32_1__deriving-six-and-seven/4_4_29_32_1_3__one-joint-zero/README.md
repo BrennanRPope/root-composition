@@ -17,8 +17,10 @@ is the operation (Lean). Round 3 handles records with more parts: with all recor
 it directly, and keeping information picks the set. Every reading of two complex cells that adds in each cell is a
 fixed mix of the four real products (Lean), so the four-product record (C105's) keeps all such readings can tell,
 while the one-turn products a·b and a·b̄ each lose pairs (Lean). Round 4 (Dec 8) does the same for any number of
-cells: every adding reading of n cells is a fixed mix of the 2^n products, and no product is wasted (Lean). The tick
-idea was circular and is kept as a miss.**
+cells: every adding reading of n cells is a fixed mix of the 2^n products, and no product is wasted (Lean). Round 5
+(Dec 8) tests the last two readings and finds neither follows: a placement that keeps reals, sizes and i fails
+grouping, and one that groups forgets the sign (Lean). Together they are one line, the zero record is a zero for
+meetings (Lean). The tick idea was circular and is kept as a miss.**
 
 ![Three panels: the product's record, the pair's two zeros, and a tripling placement](figures/one_joint_zero.png)
 
@@ -45,6 +47,13 @@ pairs apart; a·b can't tell (i, −i) from (1, 1), and a·b̄ can't tell (i, i)
 *Round 4. Left: each row of unit cells (each cell 1 or i) gives one unit record, so the eight products of three cells
 span all eight directions. Right: (i, i, −1) and (1, 1, 1) have the same one-turn triple product a·b·c but different
 records; flipping two cells, (−i, −i, −1), gives the same record as (i, i, −1).*
+
+![A 2 by 2 table of four placements: the value itself, the size map, the fifth power and the squared size](figures/readings.png)
+
+*Round 5. Rows: does the joint group? Columns: does the placement keep information? Dots are values, squares their
+placement once, rings their placement twice. Grouping is each ring sitting on its square; keeping is no two dots
+sharing a square. The fifth-power placement (bottom left) keeps every dot apart but its rings slide off; the size map
+(top right) groups but sends t and −t to one square. Only the value itself (top left) does both.*
 
 ## The question
 
@@ -161,6 +170,33 @@ the last numbers-only piece of axiom 7.
    cells, four parts) are not; axiom 6 makes a cell's values complex, two parts, so axiom 7 doesn't need them. The two
    readings, meetings group and meetings lose nothing, are still readings.
 
+**Round 5 (Dec 8): are the two readings forced?** Brennan, 07:06 CT: "Test them". The test: does either reading follow
+from the operation and the other rules, or is each independent, with a counterexample, as axiom 6's last flag was?
+
+22. **The rules split the joint** (`rules_split`, `split_rules`, in section G of
+   [Lean_4_4_29_32_1_3__OneJointZero.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__OneJointZero.lean)). Read the
+   operation on a cell's values through its slope, so values multiply. Then one zero per record, with each cell's
+   re-zero moving the record by that cell's placement ρ, gives exactly this: the joint is J(a, b) = ρ(a)·ρ(b), and ρ
+   multiplies and keeps 1. Conversely every such ρ passes those rules. So the two readings are statements about ρ alone.
+23. **Grouping is "placing twice is placing once"** (`split_groups_iff`). The joint groups exactly when ρ(ρ(a)) = ρ(a)
+   for every a. Losing nothing is ρ being one-to-one. Together they say ρ is the value itself (`split_both_iff`).
+24. **Grouping doesn't follow** (`fifth_mult`, `fifth_keeps_reals`, `fifth_keeps_sizes`, `fifth_fixes_i`,
+   `fifth_passes_but_not_grouping`). On Gaussian fractions, ρ(z) = z⁵/|z|⁴ multiplies, keeps every real fraction,
+   every size, and i itself (i⁵ = i), so it gets past sync, which ruled out conjugation, and past "keeps reals", which
+   rules out tripling. It keeps information too: z⁵/|z|⁴ = w⁵/|w|⁴ forces |z| = |w| and z⁵ = w⁵, and the only roots
+   of unity among Gaussian fractions are ±1 and ±i, none a fifth root but 1 (checked on 1089 values, argued by that
+   fact, not in Lean). It fails grouping: ρ(1 + i) = −1 − i and ρ(−1 − i) = 1 + i. Conjugation (`conj_mult`,
+   `conj_keeps`) is a second witness, fully in Lean, but it sends i to −i.
+25. **Losing nothing doesn't follow** (`absr_passes_and_groups_but_loses`). On numbers, ρ(t) = |t| multiplies, places
+   twice as once, keeps every size, and passes the one-zero rules, so the joint |a|·|b| groups; it forgets the sign.
+   On Gaussian fractions the all-or-nothing map (zero to zero, the rest to 1) does the same (`crush_mult`,
+   `crush_idem`, `crush_loses`). The two witnesses also show neither reading gives the other.
+26. **What they are together: the zero is a zero** (`zero_meets_iff`). On any set where the operation groups and has a
+   zero e, the two readings together hold exactly when meeting a value with the untouched cell leaves it as it is,
+   J(a, e) = a, the way a ∘ 0 = a. Rounds 1 to 3 used only J(e, e) = e, the record of two zeros is the zero. So the two
+   new readings can be traded for one: the joint's zero acts as a zero, which is axiom 2's own zero read on a meeting
+   in full rather than in part. That trade is a proposal, not a change; no axiom has changed.
+
 ## What it means
 
 Axiom 7's floor ("built by the operation itself") can be swapped for things already near the axioms: axiom 1's one
@@ -168,6 +204,10 @@ operation acting on every record, axiom 2's own zero applied to a meeting's reco
 operation's grouping applied to meetings, and a meeting keeping information (the theme of the whole project). Together
 they give the joint as the operation, and the four-product record as the one every other adding record can be read from (not one that keeps the pair: flipping both cells gives the same record). Axiom 7 stays
 flagged; no axiom has changed.
+
+Round 5 bounds that swap. The two readings are independent of the rest and of each other, so neither can be dropped
+as it stands; but together they are the single line J(a, e) = a, the meeting's zero acting as a zero, which is closer
+to axiom 2 than either reading alone.
 
 ## Assumptions
 
@@ -186,6 +226,10 @@ flagged; no axiom has changed.
 - Round 4: two-part cells over any commutative ring in Lean (`Lean.Grind.CommRing`, which covers whole numbers and
   fractions). "Adds and scales in each cell" is required of each cell with the others held fixed. Cells with more
   than two parts are not covered. Check 6 runs the same statements on exact fractions for three and four cells.
+- Round 5: the operation read through slopes, so a cell's values multiply (a commutative set with 1 for the general
+  theorems; Gaussian fractions and whole numbers for the witnesses; Lean's 1/0 = 0 gives ρ(0) = 0). `zero_meets_iff`
+  holds on any set whose operation groups and has a right zero. That z⁵/|z|⁴ keeps information is checked on 1089
+  Gaussian fractions and argued from the roots of unity in Q(i), not in Lean; "passes sync" means only that it fixes i.
 
 ## Known vs new
 
@@ -205,12 +249,16 @@ flagged; no axiom has changed.
 - Known for round 4: the tensor product of n free modules of rank 2 is free of rank 2^n, with the products of basis
   vectors as basis, and multilinear maps factor through it (textbook multilinear algebra). Ours: the core-Lean proof
   for axiom 7's records, with no library, and the flip correction for three cells.
+- Known for round 5: an idempotent one-to-one map is the identity; the multiplicative maps z ↦ z^n/|z|^(n−1) and the
+  roots of unity of Q(i) (±1, ±i) are standard; the identity law for a binary operation is standard. Ours: splitting
+  the one-zero rules into ρ(a)·ρ(b), the two independence witnesses for axiom 7's readings (the fifth power chosen to
+  fix i), and `zero_meets_iff`, trading the two readings for the meeting's zero acting as a zero.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
 Figures: [figure.py](figure.py), [figure_grouping.py](figure_grouping.py), [figure_records.py](figure_records.py),
-[figure_many.py](figure_many.py). Lean:
+[figure_many.py](figure_many.py), [figure_readings.py](figure_readings.py). Lean:
 [Lean_4_4_29_32_1_3__OneJointZero.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__OneJointZero.lean),
 [Lean_4_4_29_32_1_3__ManyCells.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__ManyCells.lean).
 

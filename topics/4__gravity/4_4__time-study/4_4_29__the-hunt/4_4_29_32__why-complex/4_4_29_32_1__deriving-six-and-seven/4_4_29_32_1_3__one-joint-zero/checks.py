@@ -13,6 +13,11 @@
 6. Round 4, many cells (Lean `ManyCells`), exact fractions: for n = 3 and 4 cells, a random reading that adds and
    scales in each cell equals the mix of the 2^n products with weights read at the unit rows; the unit rows give the
    2^n unit records; flipping two cells leaves the eight products of three cells unchanged.
+7. Round 5, are the two readings forced? (Lean section G), exact Gaussian fractions: the fifth-power placement
+   z -> z^5/|z|^4 multiplies, keeps reals, sizes and i, is one-to-one on a box of Gaussian fractions, and its joint
+   fails grouping; the size map t -> |t| passes the one-zero rules and groups but loses the sign; of five sample
+   placements only the identity makes the zero record a zero for meetings (J(a, 1) = a), and it alone both groups and
+   keeps information.
 """
 import cmath
 import itertools
@@ -150,5 +155,78 @@ neg = lambda c: (-c[0], -c[1])
 check("flipping any two of three cells leaves the eight products unchanged (exact)",
       fprods([neg(a3[0]), neg(a3[1]), a3[2]]) == fprods(a3) == fprods([a3[0], neg(a3[1]), neg(a3[2])])
       == fprods([neg(a3[0]), a3[1], neg(a3[2])]))
+
+# 7. Round 5: are the two readings forced? (Lean section G), exact Gaussian fractions
+from fractions import Fraction as Q
+
+
+def qm(z, w):
+    return (z[0] * w[0] - z[1] * w[1], z[0] * w[1] + z[1] * w[0])
+
+
+def qn(z):
+    return z[0] * z[0] + z[1] * z[1]
+
+
+def fifth(z):
+    n = qn(z)
+    if n == 0:
+        return (Q(0), Q(0))
+    p = qm(z, qm(qm(z, z), qm(z, z)))
+    return (p[0] / (n * n), p[1] / (n * n))
+
+
+def conj(z):
+    return (z[0], -z[1])
+
+
+def crush(z):
+    return (Q(0), Q(0)) if qn(z) == 0 else (Q(1), Q(0))
+
+
+def ident(z):
+    return z
+
+
+def norm_val(z):  # N(z) as a Gaussian value: multiplies, neither groups nor keeps
+    return (qn(z), Q(0))
+
+
+one = (Q(1), Q(0))
+rq = random.Random(55)
+gz = lambda: (Q(rq.randint(-9, 9), rq.randint(1, 6)), Q(rq.randint(-9, 9), rq.randint(1, 6)))
+zs = [gz() for _ in range(200)]
+check("fifth multiplies (200 random pairs of Gaussian fractions, exact)",
+      all(fifth(qm(a, b)) == qm(fifth(a), fifth(b)) for a, b in zip(zs, zs[1:])))
+check("fifth keeps every real, every size, and i",
+      all(fifth((z[0], Q(0))) == (z[0], Q(0)) and qn(fifth(z)) == qn(z) for z in zs)
+      and fifth((Q(0), Q(1))) == (Q(0), Q(1)))
+box = {(Q(a, d), Q(b, e)) for a in range(-6, 7) for b in range(-6, 7) for d in range(1, 5) for e in range(1, 5)}
+check(f"fifth is one-to-one on a box of {len(box)} Gaussian fractions", len({fifth(z) for z in box}) == len(box))
+J5 = lambda a, b: qm(fifth(a), fifth(b))
+w = (Q(1), Q(1))
+check("fifth's joint fails grouping: J(J(1+i,1),1) = 1+i but J(1+i,J(1,1)) = -1-i",
+      J5(J5(w, one), one) == w and J5(w, J5(one, one)) == (Q(-1), Q(-1)))
+ra = lambda: Q(rq.randint(-9, 9), rq.randint(1, 6))
+ts = [ra() for _ in range(60)]
+Ja = lambda a, b: abs(a) * abs(b)
+check("size map |t|: passes the one-zero rules, groups (exact, 60 random fractions)",
+      Ja(1, 1) == 1 and all(Ja(c * a, b) == abs(c) * Ja(a, b) and Ja(a, c * b) == abs(c) * Ja(a, b)
+                            and Ja(Ja(a, b), c) == Ja(a, Ja(b, c)) for a, b, c in zip(ts, ts[1:], ts[2:])))
+check("size map |t|: loses the sign, |-1| = |1|", abs(Q(-1)) == abs(Q(1)))
+samples = {"identity": ident, "fifth": fifth, "conjugation": conj, "all-or-nothing": crush, "N(z)": norm_val}
+res = {}
+for nm, r in samples.items():
+    J = lambda a, b, r=r: qm(r(a), r(b))
+    zero_zero = all(J(z, one) == z for z in zs)
+    groups = all(J(J(a, b), c) == J(a, J(b, c)) for a, b, c in zip(zs, zs[1:], zs[2:]))
+    keeps = len({r(z) for z in box}) == len(box)
+    res[nm] = (zero_zero, groups, keeps)
+check("of five placements, only the identity makes the zero record a zero for meetings, and only it groups and keeps",
+      all(res[nm][0] == (nm == "identity") and (res[nm][1] and res[nm][2]) == (nm == "identity") for nm in res))
+check("the four other placements split: fifth and conjugation keep but don't group, all-or-nothing groups but "
+      "loses, N(z) does neither",
+      res["fifth"][1:] == (False, True) and res["conjugation"][1:] == (False, True)
+      and res["all-or-nothing"][1:] == (True, False) and res["N(z)"][1:] == (False, False))
 
 print("ALL PASS" if ok else "SOME FAILED")

@@ -31,6 +31,10 @@
      that lose information, and the four don't lose any pair those two lose. Correction (Dec 5): `four_flip`,
      `adding_flip`: the four can't tell both cells from both flipped, and no reading that scales in each cell can, so
      a meeting's record can't keep the pair; it keeps everything any such reading can tell.
+  G. Round 5 (Dec 8): `rules_split`, `split_groups_iff`, `split_both_iff`: the rules make the joint ρ(a)·ρ(b); grouping
+     is ρ∘ρ = ρ and losing nothing is ρ one-to-one. `fifth_passes_but_not_grouping`, `absr_passes_and_groups_but_loses`:
+     each is independent of the rest and of the other. `zero_meets_iff`: together they are one line, the zero record is
+     a zero for meetings.
 -/
 namespace OneJointZero
 
@@ -242,4 +246,196 @@ theorem adding_flip (J : Int × Int → Int × Int → Int)
   simp only [Int.neg_one_mul] at h1 h2
   rw [h1, h2]; grind
 end Records
+/-! ## G. Round 5: are the two readings forced?
+
+Brennan, Dec 8: "Test them". With values multiplying and one zero per record, the rules split the joint into the
+two placements multiplied (`rules_split`, `split_rules`). Grouping then says only that placing twice is placing once
+(`split_groups_iff`), and losing nothing that the placement is one-to-one; together they say the placement is the value
+itself (`split_both_iff`). Neither follows from the other rules, nor from each other: the fifth-power placement keeps
+information, reals, sizes and i, and fails grouping (`fifth_passes_but_not_grouping`); the size map groups and loses the
+sign (`absr_passes_and_groups_but_loses`). What they do follow from, together, is one line: the zero record is a zero
+for meetings, J a e = a (`zero_meets_iff`). -/
+section Split
+variable {X : Type} (mul : X → X → X) (one : X)
+
+/-- **The rules split the joint.** With values multiplying and one zero per record, the joint is the two placements
+multiplied, J a b = ρ(a)·ρ(b), and the placement multiplies. -/
+theorem rules_split (mul_one : ∀ a, mul a one = a) (mul_comm : ∀ a b, mul a b = mul b a)
+    (ρ : X → X) (J : X → X → X) (hJe : J one one = one)
+    (hA : ∀ c a b, J (mul c a) b = mul (ρ c) (J a b)) (hB : ∀ d a b, J a (mul d b) = mul (ρ d) (J a b)) :
+    (∀ a b, J a b = mul (ρ a) (ρ b)) ∧ (∀ c d, ρ (mul c d) = mul (ρ c) (ρ d)) ∧ ρ one = one := by
+  have mz : ∀ a, J a one = ρ a := by
+    intro a; have h := hA a one one; rw [mul_one, hJe, mul_one] at h; exact h
+  refine ⟨fun a b => ?_, fun c d => ?_, ?_⟩
+  · have h := hB b a one; rw [mul_one, mz] at h; rw [h, mul_comm]
+  · have h := hA c d one; rw [mz, mz] at h; exact h
+  · have h := mz one; rw [hJe] at h; exact h.symm
+
+/-- Conversely, any placement that multiplies and keeps 1 passes the one-zero rules with J a b = ρ(a)·ρ(b). -/
+theorem split_rules (mul_assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c)) (mul_comm : ∀ a b, mul a b = mul b a)
+    (mul_one : ∀ a, mul a one = a)
+    (ρ : X → X) (hm : ∀ c d, ρ (mul c d) = mul (ρ c) (ρ d)) (h1 : ρ one = one) :
+    mul (ρ one) (ρ one) = one ∧ (∀ c a b, mul (ρ (mul c a)) (ρ b) = mul (ρ c) (mul (ρ a) (ρ b)))
+      ∧ (∀ d a b, mul (ρ a) (ρ (mul d b)) = mul (ρ d) (mul (ρ a) (ρ b))) := by
+  refine ⟨by rw [h1, mul_one], fun c a b => by rw [hm, mul_assoc], fun d a b => ?_⟩
+  rw [hm, ← mul_assoc, mul_comm (ρ a), mul_assoc]
+
+/-- **Grouping is exactly: placing twice is placing once.** -/
+theorem split_groups_iff (mul_one : ∀ a, mul a one = a) (mul_assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c))
+    (ρ : X → X) (hm : ∀ c d, ρ (mul c d) = mul (ρ c) (ρ d)) (h1 : ρ one = one) :
+    (∀ a b c, mul (ρ (mul (ρ a) (ρ b))) (ρ c) = mul (ρ a) (ρ (mul (ρ b) (ρ c)))) ↔ ∀ a, ρ (ρ a) = ρ a := by
+  constructor
+  · intro h a; have h' := h a one one; simp only [h1, mul_one] at h'; exact h'
+  · intro hi a b c; rw [hm, hm, hi, hi, hi, mul_assoc]
+
+/-- Placing twice is placing once, and losing nothing, hold together exactly when the placement is the value itself. -/
+theorem split_both_iff (ρ : X → X) :
+    ((∀ a, ρ (ρ a) = ρ a) ∧ (∀ a b, ρ a = ρ b → a = b)) ↔ ∀ a, ρ a = a := by
+  constructor
+  · intro ⟨hi, hk⟩ a; exact hk _ _ (hi a)
+  · intro h; exact ⟨fun a => by rw [h, h], fun a b hab => by rw [h, h] at hab; exact hab⟩
+end Split
+
+section Zero
+variable {X : Type} (op : X → X → X) (e : X)
+/-- **Grouping and losing nothing together say exactly one thing: the zero record is a zero for meetings.** Meeting a
+value with the untouched cell leaves it as it is, J a e = a, as a ∘ 0 = a for the operation. -/
+theorem zero_meets_iff (op_e : ∀ a, op a e = a) (op_assoc : ∀ a b c, op (op a b) c = op a (op b c))
+    (ρ : X → X) (J : X → X → X) (hJe : J e e = e)
+    (hA : ∀ c a b, J (op c a) b = op (ρ c) (J a b)) (hB : ∀ d a b, J a (op d b) = op (ρ d) (J a b)) :
+    (∀ a, J a e = a) ↔ ((∀ a b c, J (J a b) c = J a (J b c)) ∧ ∀ a b, ρ a = ρ b → a = b) := by
+  have mz : ∀ a, J a e = ρ a := by
+    intro a; have h := hA a e e; rw [op_e, hJe, op_e] at h; exact h
+  have jf : ∀ a b, J a b = op (ρ a) (op (ρ b) e) := by
+    intro a b
+    have h1 := hA a e b; rw [op_e] at h1
+    have h2 := hB b e e; rw [op_e] at h2
+    rw [h1, h2, hJe]
+  constructor
+  · intro hz
+    have hρ : ∀ a, ρ a = a := fun a => (mz a).symm.trans (hz a)
+    refine ⟨fun a b c => ?_, fun a b h => by rw [hρ, hρ] at h; exact h⟩
+    rw [jf, jf, jf, jf]; simp only [hρ, op_e, op_assoc]
+  · intro ⟨assoc, keeps⟩ a
+    have hi : ρ (ρ a) = ρ a := by
+      have h := assoc a e e; rw [hJe, mz, mz] at h; exact h
+    rw [mz]; exact keeps _ _ hi
+end Zero
+
+/-- Conjugation multiplies, keeps information, keeps every real and every size: it passes every rule but grouping
+(`conj_not_idem`), and it sends i to −i. -/
+theorem conj_mult (z w : Int × Int) : conj (gm z w) = gm (conj z) (conj w) := by
+  simp only [conj, gm, Prod.mk.injEq]; constructor <;> grind
+theorem conj_keeps (z w : Int × Int) (h : conj z = conj w) : z = w := by
+  simp only [conj, Prod.mk.injEq] at h; ext <;> grind
+theorem conj_reals_sizes (t : Int) (z : Int × Int) : conj (t, 0) = (t, 0) ∧ nrm (conj z) = nrm z := by
+  simp only [conj, nrm, Prod.mk.injEq]; grind
+
+/-- Gaussian fractions: pairs of fractions, multiplied as complex numbers. -/
+def qm (z w : Rat × Rat) : Rat × Rat := (z.1 * w.1 - z.2 * w.2, z.1 * w.2 + z.2 * w.1)
+def qn (z : Rat × Rat) : Rat := z.1 * z.1 + z.2 * z.2
+def qs (t : Rat) (z : Rat × Rat) : Rat × Rat := (t * z.1, t * z.2)
+def p5 (z : Rat × Rat) : Rat × Rat := qm z (qm (qm z z) (qm z z))
+/-- z ↦ z⁵/|z|⁴, written with fraction division (1/0 = 0 in Lean, so ρ(0) = 0). -/
+def fifth (z : Rat × Rat) : Rat × Rat := qs (1 / (qn z * qn z)) (p5 z)
+
+theorem qn_mul (z w : Rat × Rat) : qn (qm z w) = qn z * qn w := by simp only [qn, qm]; grind
+theorem p5_mul (z w : Rat × Rat) : p5 (qm z w) = qm (p5 z) (p5 w) := by
+  simp only [p5, qm, Prod.mk.injEq]; constructor <;> grind
+/-- **The fifth-power placement z ↦ z⁵/|z|⁴ multiplies.** -/
+theorem fifth_mult (z w : Rat × Rat) : fifth (qm z w) = qm (fifth z) (fifth w) := by
+  simp only [fifth, qn_mul, p5_mul]
+  generalize qn z = a; generalize qn w = b; generalize p5 z = u; generalize p5 w = v
+  simp only [qs, qm, Prod.mk.injEq]
+  have hd : 1 / (a * b * (a * b)) = 1 / (a * a) * (1 / (b * b)) := by
+    simp only [Rat.div_def, Rat.one_mul]; rw [show a * b * (a * b) = (a * a) * (b * b) by grind, Rat.inv_mul_rev, Rat.mul_comm]
+  rw [hd]; constructor <;> grind
+
+theorem cancel2 (n x : Rat) (h : n ≠ 0) : 1 / (n * n) * (n * n * x) = x := by
+  have hnn : n * n ≠ 0 := by intro h0; rcases Rat.mul_eq_zero.mp h0 with h1 | h1 <;> exact h h1
+  rw [← Rat.mul_assoc, Rat.div_def, Rat.one_mul, Rat.inv_mul_cancel _ hnn, Rat.one_mul]
+
+/-- It keeps every real fraction, every size, and i itself (i⁵ = i), so sync can't rule it out. -/
+theorem fifth_keeps_reals (t : Rat) : fifth (t, 0) = (t, 0) := by
+  simp only [fifth, qs, p5, qm, qn, Prod.mk.injEq]
+  by_cases ht : t = 0
+  · subst ht; constructor <;> grind
+  · have htt : t * t ≠ 0 := by intro h0; rcases Rat.mul_eq_zero.mp h0 with h1 | h1 <;> exact ht h1
+    have := cancel2 (t * t) t htt
+    constructor <;> grind
+
+theorem fifth_keeps_sizes (z : Rat × Rat) : qn (fifth z) = qn z := by
+  have hq : qn (fifth z) = 1 / (qn z * qn z) * (1 / (qn z * qn z)) * qn (p5 z) := by
+    simp only [fifth, qs, qn]; grind
+  have hp : qn (p5 z) = qn z * qn z * (qn z * qn z) * qn z := by
+    simp only [p5, qn_mul]; grind
+  rw [hq, hp]
+  generalize qn z = n
+  by_cases hn : n = 0
+  · subst hn; grind
+  · have hnn : n * n ≠ 0 := by intro h0; rcases Rat.mul_eq_zero.mp h0 with h1 | h1 <;> exact hn h1
+    rw [show n * n * (n * n) * n = n * n * (n * n * n) by grind, Rat.mul_assoc, cancel2 n _ hn, cancel2 n n hn]
+
+theorem fifth_fixes_i : fifth (0, 1) = (0, 1) := by
+  simp only [fifth, qs, p5, qm, qn, Prod.mk.injEq]; constructor <;> grind
+
+/-- **And it fails grouping:** ρ(1+i) = −1−i but ρ(−1−i) = 1+i. -/
+theorem fifth_not_idem : fifth (1, 1) = (-1, -1) ∧ fifth (-1, -1) = (1, 1) := by
+  simp only [fifth, qs, p5, qm, qn, Prod.mk.injEq]; refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> grind
+
+/-- **Grouping without keeping information:** the size map t ↦ |t| on numbers multiplies, places twice as once, keeps
+every size, and forgets the sign. -/
+def absr (t : Int) : Int := (t.natAbs : Int)
+theorem absr_mult (a b : Int) : absr (a * b) = absr a * absr b := by
+  simp only [absr, Int.natAbs_mul, Int.natCast_mul]
+theorem absr_idem (a : Int) : absr (absr a) = absr a := by simp only [absr, Int.natAbs_natCast]
+theorem absr_loses : absr 1 = 1 ∧ absr (-1) = absr 1 ∧ (-1 : Int) ≠ 1 := by decide
+
+/-- On Gaussian fractions, the all-or-nothing map (zero to zero, everything else to 1) multiplies and places twice as
+once, and loses everything but whether a value is zero. -/
+def crush (z : Rat × Rat) : Rat × Rat := if qn z = 0 then (0, 0) else (1, 0)
+theorem crush_mult (z w : Rat × Rat) : crush (qm z w) = qm (crush z) (crush w) := by
+  simp only [crush, qn_mul]
+  by_cases hz : qn z = 0 <;> by_cases hw : qn w = 0 <;> simp [hz, hw, qm, Rat.mul_eq_zero] <;> grind
+theorem crush_idem (z : Rat × Rat) : crush (crush z) = crush z := by
+  by_cases hz : qn z = 0
+  · have : crush z = (0, 0) := by simp [crush, hz]
+    rw [this]; simp [crush, qn, Rat.add_zero]
+  · have : crush z = (1, 0) := by simp [crush, hz]
+    rw [this]; simp [crush, qn, Rat.add_zero]
+theorem crush_loses : crush (0, 1) = crush (1, 0) ∧ crush (1, 0) = (1, 0) ∧ ((0, 1) : Rat × Rat) ≠ (1, 0) := by
+  simp [crush, qn, Rat.add_zero, Rat.zero_add]
+
+theorem qm_assoc (a b c : Rat × Rat) : qm (qm a b) c = qm a (qm b c) := by
+  simp only [qm, Prod.mk.injEq]; constructor <;> grind
+theorem qm_comm (a b : Rat × Rat) : qm a b = qm b a := by
+  simp only [qm, Prod.mk.injEq]; constructor <;> grind
+theorem qm_one (a : Rat × Rat) : qm a (1, 0) = a := by
+  simp only [qm]; ext <;> grind
+
+/-- **Meetings group doesn't follow.** The joint J a b = ρ(a)·ρ(b) with the fifth-power placement passes the one-zero
+rules on Gaussian fractions, keeps reals, sizes and i, and fails grouping at (1+i, 1, 1). -/
+theorem fifth_passes_but_not_grouping :
+    (qm (fifth (1, 0)) (fifth (1, 0)) = (1, 0) ∧
+      (∀ c a b, qm (fifth (qm c a)) (fifth b) = qm (fifth c) (qm (fifth a) (fifth b))) ∧
+      (∀ d a b, qm (fifth a) (fifth (qm d b)) = qm (fifth d) (qm (fifth a) (fifth b)))) ∧
+    ¬ (∀ a, fifth (fifth a) = fifth a) := by
+  have h1 : fifth (1, 0) = (1, 0) := fifth_keeps_reals 1
+  refine ⟨split_rules qm (1, 0) qm_assoc qm_comm qm_one fifth fifth_mult h1, fun h => ?_⟩
+  have := h (1, 1)
+  rw [fifth_not_idem.1, fifth_not_idem.2] at this
+  simp only [Prod.mk.injEq] at this; grind
+
+/-- **Meetings lose nothing doesn't follow.** The joint J a b = |a|·|b| passes the one-zero rules and groups, and loses
+the sign. -/
+theorem absr_passes_and_groups_but_loses :
+    (absr 1 * absr 1 = 1 ∧ (∀ c a b, absr (c * a) * absr b = absr c * (absr a * absr b)) ∧
+      (∀ d a b, absr a * absr (d * b) = absr d * (absr a * absr b))) ∧
+    (∀ a b c, absr (absr a * absr b) * absr c = absr a * absr (absr b * absr c)) ∧
+    ¬ (∀ a b, absr a = absr b → a = b) := by
+  have h1 : absr 1 = 1 := by decide
+  refine ⟨split_rules (· * ·) 1 Int.mul_assoc Int.mul_comm Int.mul_one absr absr_mult h1,
+    (split_groups_iff (· * ·) 1 Int.mul_one Int.mul_assoc absr absr_mult h1).mpr absr_idem, fun h => ?_⟩
+  have := h (-1) 1 (by decide)
+  exact absr_loses.2.2 this
 end OneJointZero
