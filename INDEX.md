@@ -102,6 +102,7 @@ Folder: [topics/0__trunk/](topics/0__trunk/).
 | Code | Page | Links |
 |---|---|---|
 | **0.9-O** | Fractions underneath (Dec 8, Brennan: "Let's correct the smoothness assumption next"): where the axioms and results assume real numbers, and what holds on fractions alone. Turns and boosts stay exact (relativity holds exactly), exact boosts come within 2/N of every speed, and √2, √3, half light speed, the eighth turn and Tsirelson's 2√2 become limits only; a finite grid, unlike fractions, loses exact boosts. Adopted Dec 8 ("Switch them"): axioms 6 and 7 now take fraction values (C123). 18 checks, 25 Lean theorems. | [folder](topics/0__trunk/0_9__fractions-underneath/) · `Lean_0_9__FractionCore` |
+| **0.9.1-S** | [Prime exponents](topics/0__trunk/0_9__fractions-underneath/0_9_1__prime-exponents/README.md) (Dec 8, Brennan: "I think the operations just might be simpler"): fractions written by their prime exponents, one axis per prime. On slopes the operation is plain adding of exponent arrows and the wall is off the lattice; boosts (by Doppler factor) and turns (z/z̄, one axis per prime 1 mod 4) become lattices, the dual plane doesn't; the square rule for pulls becomes a parity rule. The cost sits in the shift a ↦ 1 + k·a, and the sparse notation runs about twice as long as the fraction (C140, C141). 20 checks, 37 Lean theorems, 3 figures | [folder](topics/0__trunk/0_9__fractions-underneath/0_9_1__prime-exponents/) · `Lean_0_9_1__PrimeExponents` |
 
 ## 1 Dials
 

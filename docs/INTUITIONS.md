@@ -11,6 +11,14 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 8, 2026
 
+### Prime exponents may be more intuitive than decimals, and the operations simpler
+
+- *His words (voice call, Dec 8, about 18:52 UTC):* "I think it might be more intuitive to work that way than with these decimals", "specifically, I think the operations just might be simpler", and "My only concern here is verbosity."
+- *Context:* *(guess)* the pull-by-position result that two pulls connect only at a fraction-square ratio, which is a statement about prime exponents being even, and the switch to a fraction core earlier that day.
+- *Tried:* [0.9.1](../topics/0__trunk/0_9__fractions-underneath/0_9_1__prime-exponents/README.md) (Lean, 37 theorems; 20 checks).
+- *How it came out:* **right about the operations, right about the worry.** Written by its slope's exponents the operation is plain adding, the wall falls off the lattice, boosts and turns become lattices and the square rule becomes a parity rule. The cost moves into the shift a ↦ 1 + k·a, and the dual (drift) part gets no help. The notation runs about twice as long as the fraction (13.5 against 6.8 characters), a miss of our first guess that they would be about the same.
+- *Known math:* unique factorisation and the turn group are classical; the reading in the theory is ours.
+
 ### Nothing is "always": structure is set by the local context
 
 - *His words (voice call, Dec 8, about 15:30 UTC; recorded by the voice assistant and passed on by the main chat, so

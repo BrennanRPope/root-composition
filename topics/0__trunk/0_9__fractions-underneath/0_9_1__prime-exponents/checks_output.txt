@@ -1,0 +1,43 @@
+A. Arrows
+PASS every nonzero fraction is named by exactly its sign and arrow (400 random, round trip)
+PASS multiplying fractions adds arrows and multiplies signs (400 random pairs)
+
+B. The operation is adding arrows on slopes
+PASS a ∘ₖ b's slope has the sum of the two slope arrows (398 random k, a, b)
+PASS the reversed arrow (same sign) names the element that undoes a
+PASS composing a with itself 8 times multiplies its arrow by 8: slope 41/35 has {41: 1, 5: -1, 7: -1}, 8-fold has {41: 8, 5: -8, 7: -8}
+
+C. The cost: the shift by one
+PASS n and n + 1 share no prime for every n up to 100000
+PASS 1 + a keeps a's denominator axes exactly and shares no numerator axis with a (400 random a)
+
+D. Pulls: the square rule is a parity rule
+PASS w/w′ is a square exactly when the arrow of w minus the arrow of w′ is all even (1000 random pairs, both directions; the converse is unique factorisation, not in Lean)
+PASS pulls 1..30 fall into 19 classes by parity; pulls 1 and 4 share one, 1 and 2 don't (class of 1: [1, 4, 9, 16, 25])
+
+E. Boosts: Doppler factors
+PASS every fraction boost is its Doppler factor's, and boosts compose by multiplying Doppler factors (300)
+PASS Doppler factor 3·2⁻¹ gives speed h/g = 5/13 = (r² − 1)/(r² + 1)
+
+F. Turns: z/z̄ over the Gaussian primes
+PASS axes for primes 1 mod 4: 5 ↦ (3/5, 4/5), 13 ↦ (5/13, 12/13); 1 + i ↦ (0, 1) (quarter turn)
+PASS all 508 fraction turns with denominator ≤ 400 are a quarter turn times powers of the axes
+PASS and the arrow is unique: distinct (quarter turn, arrow) give distinct turns
+PASS no turn has a denominator with a prime 3 mod 4 or the prime 2 (D ≤ 400)
+PASS the third turn (−1/2, s) is not among them (needs √3)
+
+F′. Where arrows on elements stop: pull 5
+PASS in ℚ(√−5), 6 = 2·3 = (1 + √−5)(1 − √−5) and no element has norm 2 or 3, so 2 and 3 have no element factors: unique factorisation fails (class number 2; known)
+
+G. Drift: sizes multiply, ghost ratios add
+PASS dual values: the size multiplies (its arrow adds), the ghost ratio b/a adds as a plain fraction (300)
+
+H. How long the notation gets
+   p, q ≤ 10: mean length sparse 5.02, fraction 2.81, dense list 9.3; sparse shorter 0%, same 19%
+   p, q ≤ 100: mean length sparse 9.71, fraction 4.79, dense list 38.3; sparse shorter 0%, same 1%
+   p, q ≤ 1000: mean length sparse 13.51, fraction 6.78, dense list 181.3; sparse shorter 0%, same 0%
+   examples: 8/5 = 2³·5⁻¹, 360/7 = 2³·3²·5·7⁻¹, 1024/243 = 2¹⁰·3⁻⁵, 97/89 = 89⁻¹·97, 6/35 = 2·3·5⁻¹·7⁻¹
+PASS a miss, kept: the sparse form is about twice as long as the fraction (13.5 vs 6.8 characters at p, q ≤ 1000, ratio 1.99), not about the same as first guessed; the dense list is far longer still
+PASS sparse wins only on high powers: 17 of 385 numbers 2ᵃ3ᵇ5ᶜ (e.g. 125 = 5³, 625 = 5⁴), and 34 of 40 powers of 2 from 2¹ up
+
+20 of 20 pass

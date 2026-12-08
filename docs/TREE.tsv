@@ -43,6 +43,7 @@ code	status	path	title	also_at	fit
 0.7	S	topics/0__trunk/0_7__slope-intercept	The operation in the letters of y = mx + b, and its polar view		
 0.8	O	topics/0__trunk/0_8__knock-out	Knock out the axioms one at a time: what freezes the particles, and what each result needs	6.2.9.3	
 0.9	O	topics/0__trunk/0_9__fractions-underneath	Fractions underneath: what stays exact and what becomes a limit (Dec 8, 2026)		
+0.9.1	S	topics/0__trunk/0_9__fractions-underneath/0_9_1__prime-exponents	Prime exponents: the fraction core with one axis per prime (Dec 8, 2026)		
 1.1.1	S	topics/1__dials/1_1_1__dial-map	The dial map: where the theory sits in the order of maths, and what each dial drives		
 1.1.2	S	topics/1__dials/1_1_2__dial-catalog	Dial catalog: the operation groups every dial survey sorts		
 1.1.3	S	topics/1__dials/1_1_3__dial-audit	Dial audit: which of the seven dials are fundamental, and which are derived		

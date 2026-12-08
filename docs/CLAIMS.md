@@ -41,7 +41,7 @@ Rigor says how sure we are; importance says how much a row matters (Brennan, Dec
 |---|---|---|---|---|---|
 | C38 | checked result | bound | On 0/1 bits the operation stays a bit only at k = −1 (union) and k = −2 (symmetric difference), with no path between … | Base 2 (union at k = −1 and symmetric difference at k = −2 on one dial, with the method's barrier as an equation of the operation) + famous-problem lift (Frankl's union-closed sets). | The lift counts the reading, not progress: it does not move past 0.382. A dial-based method that does would make it a result, not a reading. |
 
-By importance: 8 at 0 (foundation), 25 at 1 (restates), 90 at 2 (unifies), 13 at 3 (core). 8 of the 13 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 92 scores hinge on open work; each says how in its entry below.
+By importance: 8 at 0 (foundation), 26 at 1 (restates), 91 at 2 (unifies), 13 at 3 (core). 8 of the 13 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 93 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -62,12 +62,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 61 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **theorem** | 63 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
 | **checked result** | 71 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 2 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 17 known, 100 known results read through the operation, 8 not found in print, 11 unsure. 73 are bounds. Write-ups: 129 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 17 known, 102 known results read through the operation, 8 not found in print, 11 unsure. 74 are bounds. Write-ups: 131 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -97,6 +97,8 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C136 | theorem | 2 | ready | unsure | Axiom 6's tick (λ² = t·λ − 1, t = 2 − w with w the pull) can lose its turning dimension only where it has a channel: … | C121, C135 |
 | C138 | theorem | 2 | ready | unsure | Grains that each carry their own new unit square keep their own number systems side by side: the readings of the whole … | C135 |
 | C139 | theorem | 2 | ready | unsure, bound | With the tick's pull a meeting with neighbours (axiom 6), which keeps a frame's own zero while an on-site pull can't, … | C121, C136 |
+| C140 | theorem | 1 | ready | reframing | Written by its slope's prime exponents, the operation is plain adding of exponent arrows (undoing reverses one, the … | C01, C123, C138 |
+| C141 | theorem | 2 | ready | reframing, bound | In prime exponents the operation's whole cost sits in the shift a ↦ 1 + k·a: a whole number and the next share no … | C140 |
 | C23 | checked result | 3 | ready | unsure, bound | The operation runs unchanged on matrices, number systems and tensors, and allows every signature without choosing one; … | C05, C06, C07 |
 | C99 | checked result | 2 | ready | reframing, bound | Knocking out one axiom at a time, the frozen particles of C75 need axioms 2, 3, 6 and 7 on a grain (square, cubic or … | C75, C78, C82 |
 | C125 | checked result | 2 | ready | reframing, bound | The operation made symmetric is the Jordan product through the lift at every doubling level, and a Jordan product … | C124 |
@@ -439,6 +441,8 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
                     C90 [checked result, reframing, bound] The axioms' only scale between one cell and the whole net is closeness to the clock …   (also uses C84, C87)
                         C91 [checked result, unsure, bound] Nothing in the axioms sets how hot the clock net is: a lossless net keeps its starting …   (also uses C84)
                             C93 [checked result, reframing, bound] The no-shared-zero near-miss is the cubic grid's: on a random 3D net (Delaunay, no knob) …   (also uses C73)
+    C140 [theorem, reframing] Written by its slope's prime exponents, the operation is plain adding of exponent arrows …   (also uses C123, C138)
+        C141 [theorem, reframing, bound] In prime exponents the operation's whole cost sits in the shift a ↦ 1 + k·a: a whole …
 ```
 
 **Not hanging off the operation.** These are in the repo, but they don't use the operation, so the operation doesn't explain them. They are the first place to ask whether a row belongs here:
@@ -1078,6 +1082,28 @@ With the tick's pull a meeting with neighbours (axiom 6), which keeps a frame's 
 - **Importance 2 (unifies):** Base 2 (a sharp edge: under the own-zero rule the dual part can't be removed by any pull, one dual direction per cluster; bounds stop at 2).
 - **Uses:** C121, C136
 - **Sources and notes:** Zero modes of a graph Laplacian are one per connected component (standard spectral graph theory; proved here for four grains, checked with exact ranks on 200 rings of 4 to 14). The near-ghost scaling with a weak meeting and the split of too-strong meetings are checked with floats only.
+
+### C140 · theorem · reframing
+
+Written by its slope's prime exponents, the operation is plain adding of exponent arrows (undoing reverses one, the wall has none); fraction boosts and turns become arrows (Doppler factor; z/z̄ over Gaussian primes) while the dual plane's ghost part stays plain adding, and the square rule for pulls becomes a parity rule.
+
+- **Page:** [0.9.1-S](../topics/0__trunk/0_9__fractions-underneath/0_9_1__prime-exponents/README.md) Prime exponents: the fraction core with one axis per prime (Dec 8, 2026) (write-up ready)
+- **Lean:** `PrimeExponents.zp_add`, `PrimeExponents.ev_add`, `PrimeExponents.ev_neg`, `PrimeExponents.ev_smul`, `PrimeExponents.ev_ne`, `PrimeExponents.op_adds`, `PrimeExponents.op_undo`, `PrimeExponents.opn_arrow`, `PrimeExponents.wall_has_no_arrow`, `PrimeExponents.even_square`, `PrimeExponents.even_transports`, `PrimeExponents.odd_two_blocks`, `PrimeExponents.boostOf_mul`, `PrimeExponents.boost_is_boostOf`, `PrimeExponents.boosts_add`, `PrimeExponents.turnOf_mul`, `PrimeExponents.turn_is_turnOf`, `PrimeExponents.turnOf_real`, `PrimeExponents.turnOf_conj`, `PrimeExponents.turnOf_quarter`, `PrimeExponents.dual_ratio`
+- **Checks:** [`topics/0__trunk/0_9__fractions-underneath/0_9_1__prime-exponents/checks.py`](../topics/0__trunk/0_9__fractions-underneath/0_9_1__prime-exponents/checks.py) (by hand)
+- **Importance 1 (restates):** Base 1 (restates: the lift plus unique factorisation; it simplifies composing but explains nothing the operation was not built for). *Hinges on:* Would rise if the lattice reading of boosts and turns predicted something about grains, for example why only some pulls connect.
+- **Uses:** C01, C123, C138
+- **Sources and notes:** Unique factorisation of fractions (Euclid; Gauss 1801); rational points on the circle as z/z̄ and their group ℤ/4 × free on primes 1 mod 4 (Tan 1996); boosts by Doppler factor (Bondi 1964). Ours: reading the operation, pulls, turns, boosts and drift in these coordinates. The converse of the square rule and the independence of the turn axes are checked, not proved.
+
+### C141 · theorem · reframing · bound
+
+In prime exponents the operation's whole cost sits in the shift a ↦ 1 + k·a: a whole number and the next share no prime, and 1 + p/q keeps the denominator's axes but replaces every numerator axis; the sparse notation averages about twice the fraction's length.
+
+- **Page:** [0.9.1-S](../topics/0__trunk/0_9__fractions-underneath/0_9_1__prime-exponents/README.md) Prime exponents: the fraction core with one axis per prime (Dec 8, 2026) (write-up ready)
+- **Lean:** `PrimeExponents.shift_shares_no_prime`, `PrimeExponents.shift_keeps_denominator`
+- **Checks:** [`topics/0__trunk/0_9__fractions-underneath/0_9_1__prime-exponents/checks.py`](../topics/0__trunk/0_9__fractions-underneath/0_9_1__prime-exponents/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (a sharp edge: it says exactly where the exponent picture breaks, at the shift by one, and that the notation costs about double; bounds stop at 2).
+- **Uses:** C140
+- **Sources and notes:** Consecutive whole numbers are coprime (Euclid). The length measurement (13.5 against 6.8 characters for p, q ≤ 1000) and the pull-5 failure of unique factorisation (class number 2, known) are checked only.
 
 ### C71 · theorem · known · bound
 
