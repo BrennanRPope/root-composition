@@ -4,7 +4,7 @@
 
 > **Names:** the "sky" is the sphere of directions a moving observer sees, as on [0.4.8](../../../0__trunk/0_4_8__perspective-maps/README.md).
 > An "axis" here is one direction and its opposite, two points of the sky, not 0.4.8's axis of a perspective map.
-> "Dial" is the law's k; a "number system" is where k and the values live (real, complex, split-complex with
+> "Dial" is the operation's k; a "number system" is where k and the values live (real, complex, split-complex with
 > u² = +1, dual with ε² = 0, quaternion). "Turn" is a rotation, "boost" a change of speed. See
 > [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md).
 

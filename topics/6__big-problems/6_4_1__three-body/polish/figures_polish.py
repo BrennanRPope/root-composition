@@ -1,8 +1,9 @@
 """DRAFT: pictures for the polish section (numpy + svgkit + PIL; no matplotlib). Run: python3 figures_polish.py <dir with tbpy+libtb.so>"""
 import sys, os, re, json, math
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
 sys.path.insert(0, sys.argv[1] if len(sys.argv) > 1 else "..")
 HERE = os.path.dirname(os.path.abspath(__file__)); TB = os.path.dirname(HERE)
-sys.path.insert(1, "/mnt/project-files/math-theory/newton-g")
+sys.path.insert(1, os.path.join(_HERE, '../../../4__gravity/4_3__newton-g'))
 import numpy as np, tbpy
 from svgkit import Fig, Axes, BLUE, ORANGE, GRAY, RED, DARK, GREEN, PURPLE
 FIG = os.path.join(TB, "figures")

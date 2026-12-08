@@ -62,7 +62,7 @@ pre{background:var(--panel);border:1px solid var(--rule);padding:14px;overflow-x
 <body>
 <header class="band"><div class="wrap">
 <h1>Mathlib map</h1>
-<p class="verdict">Mathlib already holds our law at k = 1: it is Mathlib's <b>circle operation</b> x ∘ y = x + y + xy, and about 1,550 of its theorems are built on it. Five new Lean files, all compiled with no sorry, add the rest of the dial: every k ≠ 0 is the same monoid, the walls an element meets as k turns are exactly its <b>quasispectrum</b> (flipped by λ ↦ −1/λ), and the <b>Jacobson radical</b> is exactly what never meets a wall.</p>
+<p class="verdict">Mathlib already holds our operation at k = 1: it is Mathlib's <b>circle operation</b> x ∘ y = x + y + xy, and about 1,550 of its theorems are built on it. Five new Lean files, all compiled with no sorry, add the rest of the dial: every k ≠ 0 is the same monoid, the walls an element meets as k turns are exactly its <b>quasispectrum</b> (flipped by λ ↦ −1/λ), and the <b>Jacobson radical</b> is exactly what never meets a wall.</p>
 <div class="fig" id="dial" role="img" aria-label="The dial k as a scale: k equals 1 is Mathlib's circle operation, every nonzero k is the same monoid, and an element's walls sit at minus one over each point of its quasispectrum."><svg></svg></div>
 <div class="read">
 <div><b>≈1,550</b><span>Mathlib theorems in 53 files use the circle operation</span></div>
@@ -130,7 +130,7 @@ lake env lean Check.lean</pre>
 const D='https://leanprover-community.github.io/mathlib4_docs/Mathlib/';
 const M=[
 ['Exact: Mathlib already has it'],
-['PreQuasiregular, IsQuasiregular','Algebra/Algebra/Spectrum/Quasispectrum','ex','Our law at k = 1; every unit dial is the same monoid','Port + new'],
+['PreQuasiregular, IsQuasiregular','Algebra/Algebra/Spectrum/Quasispectrum','ex','Our operation at k = 1; every unit dial is the same monoid','Port + new'],
 ['quasispectrum','Algebra/Algebra/Spectrum/Quasispectrum','ex','The walls of the dial, flipped by λ ↦ −1/λ','New'],
 ['Neumann series (summable_iterate_mul_iff_isQuasiregular)','Analysis/SpecificLimits/Normed','ex','No wall while ‖k‖‖a‖ < 1','New'],
 ['Ring.jacobson, Ring.mem_jacobson_iff','RingTheory/Jacobson/Ideal','ex','Elements that never hit a wall at any dial','New'],
@@ -152,7 +152,7 @@ const M=[
 ['Hermite polynomials','RingTheory/Polynomial/Hermite/Basic','st','Real-rooted family next to the Lee–Yang question','None'],
 ['Binary entropy','Analysis/SpecialFunctions/BinaryEntropy','st','Entropy dial at two outcomes','None'],
 ['Missing from Mathlib'],
-['Tsallis q-sum, q-logarithm','','ab','Our law at k = 1 − q on the additive side','None'],
+['Tsallis q-sum, q-logarithm','','ab','Our operation at k = 1 − q on the additive side','None'],
 ['Copulas','','ab','Dial-weighted joins of distributions','None'],
 ['Split-complex numbers by name','','ab','Covered only as a QuadraticAlgebra setting','Port'],
 ['The 600-cell as a polytope','','ab','Corner set the swap rule cannot wear down','None'],
@@ -172,7 +172,7 @@ const R=[
 ['K3 Group algebras in characteristic 0 are Jacobson semisimple.','Open for ℚ[G] and number fields; Rickart proved it over ℂ.',1,'Modest angle: in our terms no nonzero element keeps its way back at every dial, and Rickart\'s proof is exactly our walls plus Neumann argument. Over ℚ there is no norm, so something new is needed.'],
 ['K5 Holographic entropy cone beyond five parties.','Known up to five regions; six and up open.',0,'Partial angle through O2 only: if soft min-cut keeps the rules, it is a new family of test states, not a proof.'],
 ['K4 Independence polynomials of trees are unimodal.','Conjectured 1987; log-concavity already fails at 26 vertices.',0,'Speculative: the dial gas at k = 0 is the independence polynomial, and its Lee–Yang side is our territory, but unimodality is a coefficient question our tools do not reach.'],
-['K2 Köthe conjecture.','Krempa\'s form: a polynomial ring over a nil ring is quasiregular, our law at k = 1. Stated in Lean in DeepMind\'s formal-conjectures.',0,'No real angle: the language matches exactly, but our model adds no new leverage.'],
+['K2 Köthe conjecture.','Krempa\'s form: a polynomial ring over a nil ring is quasiregular, our operation at k = 1. Stated in Lean in DeepMind\'s formal-conjectures.',0,'No real angle: the language matches exactly, but our model adds no new leverage.'],
 ['J Jacobson conjecture (⋂ Jⁿ = 0 for Noetherian rings).','Also in formal-conjectures.',0,'No real angle beyond the vocabulary.'],
 ['K1 Riemann hypothesis via Pólya and de Bruijn–Newman.','Same shape as O1: a cosine transform that should have only real zeros.',0,'No real angle: the shape match is real, but nothing in our model touches the zeta function\'s kernel.'],
 ['K6 Navier–Stokes.','Millennium problem.',0,'No: settled earlier as not close.']];

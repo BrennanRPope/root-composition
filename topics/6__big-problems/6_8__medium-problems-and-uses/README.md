@@ -2,7 +2,7 @@
 
 **Tree [6.8-O](../../../docs/TREE.md)** · open · 6 Big open problems › 6.8 Medium problems and real-world uses · also at 7.5.1 (combinatorics), 7.2.5 (numerical analysis), 8.4 (economics) · follows [6.7](../6_7__unsolved-problems-lens/) (all the problems through the lens) and [0.5](../../0__trunk/0_5__known-math-gallery/) (known math in the axioms)
 
-> **Names:** the **law** is a ∘ₖ b = a + b + k·ab; the **lift** is the slope m = 1 + k·a, which turns the law into
+> **Names:** the **operation** is a ∘ₖ b = a + b + k·ab; the **lift** is the slope m = 1 + k·a, which turns the operation into
 > plain multiplying; the **wall** is where the lift is 0; a **dial line** is the set of moves y = mx + b that share one
 > centre. "Coverage" below is the graphics word for how much of a pixel a layer covers (its alpha). See
 > [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md).

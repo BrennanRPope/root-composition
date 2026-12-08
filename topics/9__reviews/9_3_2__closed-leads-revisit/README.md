@@ -118,7 +118,7 @@ statistics: k drifts from 2g − 1 when sparse to g when crowded.
   genetic interference "not exactly on the line" (`biology/04-genetics/`); population and epidemics "everything is
   the or law" (`biology/09-population/`); the k = −1/m stalks of α-determinantal processes
   (`dial-point-processes/`).
-- **Why reopen.** Before, a drifting k just meant "not our law". The bath result now says k moves only when a hidden
+- **Why reopen.** Before, a drifting k just meant "not our operation". The bath result now says k moves only when a hidden
   state is forgotten, which makes every drifting-k case a test of that rule. Two things came out of setting them
   side by side:
   - Our two-state bath result, k′ = −1/π, is exactly the **mixture cure model** of survival analysis (Boag 1949;

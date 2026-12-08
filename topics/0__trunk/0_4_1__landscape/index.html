@@ -93,13 +93,13 @@ details.pf code{display:block;margin:2px 0 6px;color:var(--mute)}
 <section class="band alt"><div class="wrap">
 <h2>How to read the map: the cube's next layer is the second coordinate</h2>
 <p>Your weight <i>k</i> and the rung height <i>s</i> can't be two axes, because at the first layer they are the same number: both say how full the corner square is. The next independent number the algebra gives is the third layer of the cube, the weight on <i>a²b</i> and <i>ab²</i>. For the circle operation it is 0, which is why the circle operation is a polynomial. Those two weights fix every law to the cube's third layer, the way an osculating circle fixes a curve's bend at a point. And each point is exactly one law with no higher terms, the lens law above. So each dot is the lens law that matches a real law through the cube's third layer.</p>
-<p><b>The walls are the geometry.</b> Write 1 + k·a + d·a² = (1 − a/α)(1 − a/β). The lens <b>M(x) = (1 − x/α)/(1 − x/β)</b> turns the law into plain multiplication, M(a ⊕ b) = M(a)·M(b). The walls α and β are where everything gets swallowed, like −1 for the circle operation. The circle operation has one wall at −1 and the other at infinity, and all of the straight line has a wall at infinity. Velocity addition has walls at ±1, the speed of light. Where the walls sit decides the country:</p>
+<p><b>The walls are the geometry.</b> Write 1 + k·a + d·a² = (1 − a/α)(1 − a/β). The lens <b>M(x) = (1 − x/α)/(1 − x/β)</b> turns the operation into plain multiplication, M(a ⊕ b) = M(a)·M(b). The walls α and β are where everything gets swallowed, like −1 for the circle operation. The circle operation has one wall at −1 and the other at infinity, and all of the straight line has a wall at infinity. Velocity addition has walls at ±1, the speed of light. Where the walls sit decides the country:</p>
 <div class="cols">
   <div style="--c:var(--sky)"><h3>Two real walls</h3><p>Below the parabola. Things saturate: a speed limit, a carrying capacity, certainty. The lens is the circle operation.</p></div>
-  <div style="--c:var(--ink)"><h3>One double wall</h3><p>On the parabola. Addition in disguise: the lens x/(1 − x/α) turns the law into plain +. A turning point, a cusp.</p></div>
+  <div style="--c:var(--ink)"><h3>One double wall</h3><p>On the parabola. Addition in disguise: the lens x/(1 − x/α) turns the operation into plain +. A turning point, a cusp.</p></div>
   <div style="--c:var(--pink)"><h3>No real wall</h3><p>Above the parabola. The walls are a complex pair, so the lens is a turn of a circle: slopes, waves, rotation. Your helix lives here.</p></div>
 </div>
-<p style="margin-top:16px"><b>The same plane is the cubic curves with a double point.</b> The curve y² + a₁xy = x³ + a₂x² carries exactly the law at k = −a₁, d = −a₂ (checked symbolically, item 5 of the checks). Two walls means the curve crosses itself (a node), no real wall means the double point is a lone dot (an acnode), the border is a cusp. True elliptic curves add more terms and sit one level above this plane, landing on it at the same point when you look only to the third layer.</p>
+<p style="margin-top:16px"><b>The same plane is the cubic curves with a double point.</b> The curve y² + a₁xy = x³ + a₂x² carries exactly the operation at k = −a₁, d = −a₂ (checked symbolically, item 5 of the checks). Two walls means the curve crosses itself (a node), no real wall means the double point is a lone dot (an acnode), the border is a cusp. True elliptic curves add more terms and sit one level above this plane, landing on it at the same point when you look only to the third layer.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -114,7 +114,7 @@ details.pf code{display:block;margin:2px 0 6px;color:var(--mute)}
 </div>
 <div class="gap">
   <div><span class="tag filled">filled, known</span><h3>3. The border</h3><p>The cusp curve, a wave at its classical turning point, and the Euler characteristic as a Hirzebruch genus at (2, 1). Hirzebruch's χ_y family is a straight line, d = k − 1, through K-theory (the circle operation, the Todd genus) and the signature (velocity addition); it touches the border only at the Euler characteristic.</p></div>
-  <div><p class="mute"><b>Test.</b> The parabola's lens turns the law into plain addition (exact). χ_y discriminant (1 − y)² + 4y = (1 + y)², zero only at y = −1. Convention from M. Albanese's notes; Hirzebruch (1966).</p></div>
+  <div><p class="mute"><b>Test.</b> The parabola's lens turns the operation into plain addition (exact). χ_y discriminant (1 − y)² + 4y = (1 + y)², zero only at y = −1. Convention from M. Albanese's notes; Hirzebruch (1966).</p></div>
 </div>
 <div class="gap">
   <div><span class="tag filled">filled, with a floor</span><h3>4. The rest of the straight line</h3><p>Every k ≠ 0 on the line is the circle operation in other units, k·(a ∘ₖ b) = (ka) ∘₁ (kb), so k only says where the wall sits against the quantity's natural range. k = 2 is 2× leveraged compounding. k between −1 and 0 is partial damage: a hit that removes only a fraction f sits at k = −f, its wall beyond certainty. Below −2 there is a real floor: noise measured as an error chance can't pass the parity wall, and past it nature leaves the line for complex walls instead.</p></div>
@@ -139,7 +139,7 @@ details.pf code{display:block;margin:2px 0 6px;color:var(--mute)}
 </div></section>
 <section class="band"><div class="wrap">
 <h2>Without units, every law looks like one rung</h2>
-<p>Changing units slides a dot along a parabola through the origin, so the one number units can't change is the shape, s = k²/(k² − 4d). It is the rung the law looks like: rung s has shape s exactly, so the fractional rungs cover every shape once. Reading it off tells you where the walls sit.</p>
+<p>Changing units slides a dot along a parabola through the origin, so the one number units can't change is the shape, s = k²/(k² − 4d). It is the rung the operation looks like: rung s has shape s exactly, so the fractional rungs cover every shape once. Reading it off tells you where the walls sit.</p>
 <div class="strip"><svg id="strip" role="img" aria-label="Shape line from negative to infinity"></svg></div>
 </div></section>
 

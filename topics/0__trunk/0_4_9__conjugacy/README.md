@@ -42,7 +42,7 @@ merging vortex charts.
 **Does it open a lead?** A narrow one. The table above is known mathematics (Koenigs 1884, Böttcher 1904, Fatou 1919,
 Siegel 1942), but laid against the operation it says something about scope: the operation is not only the view changes that close
 up (0.4.8); it is also the *local normal form* of every map near a fixed point. That suggests a definite next test,
-already open on 1.5.5.1: the Mandelbrot step is "the law's squaring, then a shift at another dial", and Böttcher's view
+already open on 1.5.5.1: the Mandelbrot step is "the operation's squaring, then a shift at another dial", and Böttcher's view
 says the squaring part is exact near infinity; the open question is whether the dial difference k − k′ has a meaning in
 Böttcher's coordinate (the external angle). Nothing here bears on a famous problem.
 
@@ -204,7 +204,7 @@ themselves do not average.
 | resonance blocks a smooth view; Sternberg, Hartman–Grobman | known (Poincaré 1879; Dulac 1912; Sternberg 1957; Hartman 1960; Grobman 1959) |
 | measurable Riemann mapping theorem; straightening of polynomial-like maps | known (Morrey 1938; Ahlfors and Bers 1960; Douady and Hubbard 1985) |
 | linear blend skinning collapses; blending generators does not | known (graphics folklore; Kavan et al. 2008) |
-| the table "kind of fixed point → which part of the law" | new reading of known theorems |
+| the table "kind of fixed point → which part of the operation" | new reading of known theorems |
 | a vortex's ring-by-ring ovals have a curved, one-to-one straightening view (N3) | known theorem applied to 6.2.8's oval field; the application is ours |
 | curved paths from affine steps vs curved maps, as the answer to "we've got a lot of curved things" | exposition |
 

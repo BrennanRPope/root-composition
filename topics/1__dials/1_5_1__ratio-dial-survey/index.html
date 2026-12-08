@@ -91,7 +91,7 @@ pieces themselves at six ratios.</em></p>
 uniformly and one piece alone, and followed what moves. A link counts as <strong>slides</strong> when both ends are proved (Lean or
 a checked page) and the quantity that carries one into the other is checked along the whole path. Where a closed form
 exists, the check is exact. <strong>Partly</strong> means it holds on part of the dial only. <strong>Disguise</strong> means the move is really
-another dial. <strong>Plausible</strong> means the numbers slide but the law in between isn't proved in the repo.</p>
+another dial. <strong>Plausible</strong> means the numbers slide but the operation in between isn't proved in the repo.</p>
 <p>One fact is used everywhere. With N equal pieces, Moran's equation is N rᴰ = 1, so D = log N / log(1/r). It is a
 reading of r, never an input.</p>
 <hr />
@@ -167,7 +167,7 @@ uniform-ratio measure are Rényi entropies divided by log(1/r). Natural weights 
 <li><strong>Both ends (slides):</strong> <code>InformationFull.kraft_one</code> (every full binary tree has Kraft sum 1) and
   <code>ZoomDial.wall_every_depth</code> (all depth-n words weigh 1 at Moran's D). Check K1 re-proves <code>kraft_one</code> on 40 random
   trees in exact fractions.</li>
-<li><strong>The law in between:</strong> give left and right branches their own ratios r₁, r₂. Then every full tree weighs
+<li><strong>The operation in between:</strong> give left and right branches their own ratios r₁, r₂. Then every full tree weighs
   Σ over leaves of Π rᴰ = 1 at the Moran D, and not at D + 0.1 (K2: 5 ratio pairs × 40 trees). The induction is
   <code>kraft_one</code>'s with 1/2 replaced by rᵢᴰ, so it is a few lines of Lean. With c + 1 branches at ratio 1/(c + 1) it gives
   D = 1 for every c (<code>dary_full</code>'s tree; K3).</li>

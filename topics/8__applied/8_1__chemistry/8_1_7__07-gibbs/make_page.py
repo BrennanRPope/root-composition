@@ -31,7 +31,7 @@ sections = [
 <div class="eq">Z = 1 + x + y + ω·xy,  so  Z − 1 = x ⊞<sub>ω</sub> y</div>
 <p>which is the weighted circle operation with the dial set to ω. The three familiar cases are the three special settings:</p>
 <ul><li><b>k = 0:</b> hard exclusion. Only one site can be filled, Z = 1 + x + y, and the occupations simply add.</li>
-<li><b>k = 1:</b> no interaction. Z = (1 + x)(1 + y), the sites are independent, and the law is the circle operation.</li>
+<li><b>k = 1:</b> no interaction. Z = (1 + x)(1 + y), the sites are independent, and the operation is the circle operation.</li>
 <li><b>k &gt; 1:</b> attraction, so the occupants help each other (positive cooperativity).</li></ul>
 <p>The dial's distance from 1 is the correlation between the sites: the covariance of the two occupancies is exactly xy(k − 1)/Z², which Lean proves. At room temperature a 5 kJ/mol repulsion sets k = 0.13, and an equal attraction sets k = 7.5. Equilibrium (next subject) takes this to many sites.</p>"""),
  dict(id="haber", nav="Nitrogen fixation", h="Making ammonia is downhill at room temperature and uphill where it is made",

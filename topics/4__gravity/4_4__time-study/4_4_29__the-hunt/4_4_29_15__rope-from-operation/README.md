@@ -12,9 +12,9 @@
 
 | Piece of the rope | Status | Where it comes from |
 |---|---|---|
-| The coil at each point (width and turn) | **law** | the operation at k = i: 1 + i·a = w·e^{iθ} (4.4.28, 4.4.29.4) |
-| The turn on every link | **law** (local clocks, folded in Dec 1) | each point may re-zero its own turn (compose with its own unit element); then comparing neighbours needs a link element that re-zeros at both ends. Lean: `link_covariant`, `no_link_breaks`. Known: Weyl 1929, Wilson 1974. |
-| A second coil sharing that turn, with equal charge | **law** (its quaternion level, 0.4.4) | the operation on quaternions; a turn from the left turns both coils alike. Lean: `left_turn_shared`, `right_turn_opposite`, `shared_turn_keeps_width`. The quaternion level is already part of the operation (0.4.4); the rope uses it because one coil can't hold a knot in 3D and a pair can (4.4.29.6). Known: Hamilton 1843; Cayley–Dickson. |
+| The coil at each point (width and turn) | **operation** | the operation at k = i: 1 + i·a = w·e^{iθ} (4.4.28, 4.4.29.4) |
+| The turn on every link | **operation** (local clocks, folded in Dec 1) | each point may re-zero its own turn (compose with its own unit element); then comparing neighbours needs a link element that re-zeros at both ends. Lean: `link_covariant`, `no_link_breaks`. Known: Weyl 1929, Wilson 1974. |
+| A second coil sharing that turn, with equal charge | **operation** (its quaternion level, 0.4.4) | the operation on quaternions; a turn from the left turns both coils alike. Lean: `left_turn_shared`, `right_turn_opposite`, `shared_turn_keeps_width`. The quaternion level is already part of the operation (0.4.4); the rope uses it because one coil can't hold a knot in 3D and a pair can (4.4.29.6). Known: Hamilton 1843; Cayley–Dickson. |
 | Two different stiffness values (8 and 1/4) | **unproven** | the quaternion's width can't tell the coils apart (Lean: `right_j_swaps`, `swap_keeps_width`), so the operation gives one stiffness. C2 and C3 show the electron needs two. |
 | The width cost's shape, (w² − 1)² | **unproven** | the standard choice (Ginzburg–Landau). Not tested here. |
 

@@ -53,7 +53,7 @@ copies, the scrambled error (q − 1)/q, the top value 1, one half).</p>
 </ul>
 <p>The leads, judged each on its own merits, in order:</p>
 <ol>
-<li><strong>One-mode counts are the Katz–Panjer (a, b, 0) class (C2).</strong> The law with coefficients ∏_{j<e}(1 + jk)/e! is binomial
+<li><strong>One-mode counts are the Katz–Panjer (a, b, 0) class (C2).</strong> The operation with coefficients ∏_{j<e}(1 + jk)/e! is binomial
    at k = −1/m, Poisson at 0, negative binomial (r = 1/k) for k > 0. That list is exactly the (a, b, 0) class (Katz 1965;
    Panjer 1981; Sundt and Jewell 1981 proved there is nothing else), with a = kz. The rule "k &lt; 0 only at −1/m" is their
    termination rule, and it is the same arithmetic as Shirai–Takahashi's α = −1/m. <strong>Confirmed; known pieces.</strong> The
@@ -69,7 +69,7 @@ copies, the scrambled error (q − 1)/q, the top value 1, one half).</p>
    <strong>Known pieces; the reading is ours.</strong> Useful as a map, not a theorem.</li>
 <li><strong>Tunnelling is a k slide, not a d reading (C7).</strong> Averaged over the angle, the law of cosines composes by ∘ₖ with
    k = −2K: piling-up lemma (sphere), variances add (flat), mean resistance (hyperbolic). The background curvature enters
-   through k; the law's own reading −Δ/4 = −k²/4 loses the sign. <strong>Known pieces, ours as one formula (from <code>tunnelling/</code>).</strong></li>
+   through k; the operation's own reading −Δ/4 = −k²/4 loses the sign. <strong>Known pieces, ours as one formula (from <code>tunnelling/</code>).</strong></li>
 <li><strong>Lee–Yang survives only for k ≥ 1 on graphs (C8).</strong> Here k is an edge weight and is not a unit. <strong>Known (Lee and Yang 1952).</strong></li>
 <li><strong>The prime gas keeps its continuation only at k = ±1 (C6).</strong> <strong>Known (Dahlquist 1952), as <code>dial-survey/wall/</code> found.</strong></li>
 <li>Tsallis–Rényi–Shannon (C3), Sugeno's belief and plausibility sides (C4), the counting stops (C9) and the corner
@@ -121,7 +121,7 @@ addition at 0, compounding at 1.</em></p>
 <p><em>Figure 2. Left: the chance of 0 to 6 copies in one mode at the same mean. Right: which k give real counts: every k ≥ 0,
 but only −1, −1/2, −1/3, … below 0.</em></p>
 <ul>
-<li><strong>The law.</strong> One mode with weight z has generating factor (1 − kz)^(−1/k), so P(e copies) ∝ zᵉ ∏_{j&lt;e}(1 + jk)/e!.
+<li><strong>The operation.</strong> One mode with weight z has generating factor (1 − kz)^(−1/k), so P(e copies) ∝ zᵉ ∏_{j&lt;e}(1 + jk)/e!.
   (Probability convention of <code>dial-survey/</code> and <code>DialSurvey.lean</code>; <code>repetition-dial/</code> uses the weight convention with
   the opposite sign, <code>Conventions.weight_prob_flip</code>.)</li>
 <li><strong>It is the (a, b, 0) class.</strong> p_e/p_{e−1} = a + b/e with <strong>a = kz, b = z(1 − k)</strong> (C1). Binomial at k = −1/m (C2),
@@ -206,8 +206,8 @@ flat and hyperbolic space have none.</em></p>
 <li>Average the law of cosines over the angle: the squared half-chord t = (1 − cos √K D)/(2K) composes by ∘ₖ with
   <strong>k = −2K</strong>, exactly, for every curvature (H1, polished in H4). Sphere (k = −2): bit flips and the piling-up lemma (H2).
   Flat (k = 0): variances add (H3). Hyperbolic (k = +2): barriers' mean resistance.</li>
-<li><strong>Is it a k slide or a d reading?</strong> A k slide. The law itself sits at d = 0 for every K; the background curvature
-  enters through k. The law's own curvature reading −Δ/4 = −k²/4 is negative on both sides and loses the sign. And since
+<li><strong>Is it a k slide or a d reading?</strong> A k slide. The operation itself sits at d = 0 for every K; the background curvature
+  enters through k. The operation's own curvature reading −Δ/4 = −k²/4 is negative on both sides and loses the sign. And since
   rescaling lengths moves K and k together, only the sign of K (sphere, flat, hyperbolic) is invariant: the three stops
   again.</li>
 <li><strong>Known:</strong> each average in its own field (Anderson et al. 1980; Matsui 1993; Flory). <strong>Ours:</strong> k = −2K as one formula

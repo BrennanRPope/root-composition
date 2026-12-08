@@ -5,7 +5,7 @@
 > Brennan, Dec 1, 2026, 18:42: "Yes, try it", to the offer to keep an electron's three tangles close without merging,
 > so colour survives. It follows the stretchy rope ([4.4.29.8](../4_4_29_8__stretchy-rope/README.md)), where the
 > three either merged into one (stretchy) or flew apart (stiff). No new claims: the physics is known (two-component
-> superconductors, "type 1.5"). Reading the pair of coils as the law's is ours.
+> superconductors, "type 1.5"). Reading the pair of coils as the operation's is ours.
 
 ## The result first
 

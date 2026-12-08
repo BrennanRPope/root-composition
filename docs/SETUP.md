@@ -68,9 +68,9 @@ You should see `PASS  topics/0__trunk/0_1_2__boolean-lattice/checks.py  (0s)  ok
 it) and fails if the pass count drops.
 
 **Always run checks through `tools/run_checks.py`,** not with `python3 checks.py` directly. The runner starts each
-script in its own folder (some import a helper that sits beside them), and some older scripts name the author's
-working folder (`/mnt/project-files/math-theory/…`); the runner points those paths at the repo copy before the script
-runs. Run directly, those scripts can fail with a missing-file error that has nothing to do with the maths.
+script in its own folder (some import a helper that sits beside them) and compares the result with the saved output.
+Older scripts that once named the author's working folder (`/mnt/project-files/math-theory/…`) now find their files
+from their own folder in the repo (Dec 8, 2026), and the runner still maps that old path if one turns up.
 
 **The other kinds of check.** Every check script is in exactly one of three runs:
 

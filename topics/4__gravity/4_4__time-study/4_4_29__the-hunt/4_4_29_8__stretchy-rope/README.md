@@ -5,7 +5,7 @@
 > Brennan, Dec 1, 2026, 18:16: "is it possible to look at the stretchiness of the the rope that makes up the tangles to
 > see if a stretchier rope might behave differently." It follows the particle list
 > ([4.4.29.7](../4_4_29_7__particle-list/README.md)), whose miss was that nothing binds or sizes a particle. No new
-> claims: the physics is known (Ginzburg–Landau and the abelian Higgs model). Reading the pieces as the law's is ours.
+> claims: the physics is known (Ginzburg–Landau and the abelian Higgs model). Reading the pieces as the operation's is ours.
 
 ## The result first
 

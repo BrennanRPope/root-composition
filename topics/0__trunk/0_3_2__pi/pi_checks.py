@@ -9,6 +9,7 @@ Lens (Cayley): 1 + a = (1 + i x)/(1 - i x). It turns the turning law into the ci
 Writes pi_results.json and prints a PASS/FAIL log (pi_checks_output.txt).
 """
 import json, math, random
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
 from fractions import Fraction as Fr
 import mpmath as mp
 import sympy as sp
@@ -222,7 +223,7 @@ check("two-kind step mixes that land exactly on the eighth turn: exactly the 4 S
       len(found) == 4, str(sorted(found)))
 
 # ------------------------------------------------- write
-json.dump(OUT, open('/mnt/project-files/math-theory/pi/pi_results.json', 'w'), indent=1)
+json.dump(OUT, open(os.path.join(_HERE, 'pi_results.json'), 'w'), indent=1)
 log.append(f"\n{npass} pass, {nfail} fail")
 print(log[-1])
-open('/mnt/project-files/math-theory/pi/pi_checks_output.txt', 'w').write("\n".join(log) + "\n")
+open(os.path.join(_HERE, 'pi_checks_output.txt'), 'w').write("\n".join(log) + "\n")

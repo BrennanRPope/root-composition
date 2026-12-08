@@ -6,7 +6,7 @@
 
 *Nov 27 2026. Not versioned, not proved in Lean. Follows round 19 (`../4_2_5_15__round19/`) and joins it to rounds 14–16's slabs (`../4_2_5_12__round16/`), using the twisted-boost law (`../../4_1_2__twisted-boosts/`). Checks: `checks.py` → `checks_output.txt` (**6 / 6 pass**, about 5 seconds; numpy, sympy), numbers in `results.json`. Picture: `figures.py` → `figures/f27`. Colour key: **blue = the operation, orange = light, grey = reference**.*
 
-> **Prior-art note (DRAFT, added Nov 27 from the [prior-art audit](../prior-art-audit/), section 8):** the law with a Lorentzian norm giving de Sitter is in print: Nesterov and Sabinin, Phys. Rev. D 62, 081501(R) (2000), hep-th/0010159. Where this page says it hasn't been found written in this form, read it as known.
+> **Prior-art note (DRAFT, added Nov 27 from the [prior-art audit](../prior-art-audit/), section 8):** the operation with a Lorentzian norm giving de Sitter is in print: Nesterov and Sabinin, Phys. Rev. D 62, 081501(R) (2000), hep-th/0010159. Where this page says it hasn't been found written in this form, read it as known.
 
 Rounds 18 and 19 found that the operation's two signs are two groups: at q > 0 the 3-sphere's rotations, at q < 0 the Lorentz boosts. Round 16 needed two dials of opposite sign for space and for time (k² = −q_v·q_s). This round keeps the operation exactly as it is, with one dial q, and changes only its dot product to the Lorentzian one, a·b = −a₀b₀ + a₁b₁ + a₂b₂ + a₃b₃, on 4D points (t, x, y, z). It is part of Brennan's standing goal to "keep pushing until we are able to build them all in spacetime".
 
@@ -25,7 +25,7 @@ Rounds 18 and 19 found that the operation's two signs are two groups: at q > 0 t
 
 **Does this open a lead?**
 - **A modest one.** Rounds 12–19 had separate pieces: the 3-sphere (q > 0), the Lorentz boosts (q < 0), the slabs' expansion and Λ = 3q. Here they are one law on spacetime with one dial: space at +q, time at −q, light untouched, Λ = 3q, de Sitter's expansion. Round 16's rule that time's dial has the opposite sign to space's stops being a separate input.
-- **What is still put in:** the Lorentzian dot product. So "why does time differ from space?" becomes "why is the law's dot product Lorentzian?". That is one geometric input in place of two dial signs, not an explanation.
+- **What is still put in:** the Lorentzian dot product. So "why does time differ from space?" becomes "why is the operation's dot product Lorentzian?". That is one geometric input in place of two dial signs, not an explanation.
 - **What is textbook:** de Sitter and anti-de Sitter as pseudo-spheres, their conformally flat chart and its metric, Ricci = 3q·g, de Sitter's cosh slicing. The operation with a Lorentzian dot is the formal continuation of Möbius addition. I haven't found it written in this form, but it follows from textbook facts, so treat it as expected rather than new.
 - **What is ours:** using the same law, word for word, on spacetime; the reading of round 16's sign rule as the signature; the match of its Λ = 3q to round 16's slabs.
 - **What is missing:** this is empty de Sitter. Matter and the forces of rounds 1–17 have not yet been placed in it.

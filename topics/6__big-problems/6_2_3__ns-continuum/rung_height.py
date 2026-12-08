@@ -5,7 +5,8 @@ Dissipation symbol m(s) = s^{5/2} / D(s), s = |xi|, L = ln s.
   Rung family: D_t = E^t(L/2), t in [0,1]; t = 1 is s^{1/2} - 1 (3D NS), t = 0 is L/2.
 """
 import sys, json, numpy as np
-sys.path.insert(0, '/mnt/project-files/math-theory/fractional-rungs')
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
+sys.path.insert(0, os.path.join(_HERE, '../../0__trunk/0_2_2__fractional-rungs'))
 from regular_iteration import Es
 out = []
 def rep(name, ok, extra=''):

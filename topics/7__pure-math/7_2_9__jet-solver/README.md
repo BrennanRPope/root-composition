@@ -4,7 +4,7 @@
 
 > **Names:** a **jet** here is one number that keeps every rung of a curve at a point: value, rate, rate of rate, and so
 > on (the standard meaning, Ehresmann's). A **rung** of a jet is one of those derivatives, not a hyperoperation rung of
-> [0.2.1](../../0__trunk/0_2_1__hyperoperation-ladder/). The **step** k is the law's dial. The **wall** is where a step's
+> [0.2.1](../../0__trunk/0_2_1__hyperoperation-ladder/). The **step** k is the operation's dial. The **wall** is where a step's
 > slope m = 1 + k·λ is 0. See [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md).
 
 ![A jet is samples k apart; at k = 0 they merge into value, rate, curvature](figures/1-jet-is-samples.png)

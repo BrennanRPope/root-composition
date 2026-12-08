@@ -124,7 +124,7 @@ information. The answer, every time, is **k = 0**, or the shape that goes with i
 - **Linear mixing pins k = 0 (known theorem; the lift is ours).** Mixing quantum states with ordinary coin weights gives the
   grouping rule S(p₁, p₂, …) = S(p₁ + p₂, …) + (p₁ + p₂)·S(p₁/(p₁+p₂), p₂/(p₁+p₂)). Shannon passes. Tsallis at q = 2 (k = −1)
   misses by 0.019 (check I2). Faddeev (1956) proved the grouping rule singles out Shannon. Reading that as "the coin rule
-  forces k = 0 on the law" is ours ([`spin-i-tie/linear-mixing/`](../../3_2__spin-i-tie/3_2_11__linear-mixing/)).
+  forces k = 0 on the operation" is ours ([`spin-i-tie/linear-mixing/`](../../3_2__spin-i-tie/3_2_11__linear-mixing/)).
 - **A consequence on the gravity side (ours, from the bridges study).** An entropy with k ≠ 0 can't come from linearly mixing
   quantum states. That bears on cosmologies that give horizons a Tsallis-type entropy (see 4.4).
 

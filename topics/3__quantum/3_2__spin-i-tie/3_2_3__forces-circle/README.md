@@ -51,7 +51,7 @@ give more than one bit). The last two are where Pawłowski's proof does its work
 
 ## Does it open a lead?
 
-**A small, sharp one.** The question has narrowed from "why 2√2?" to "does the law have a chain rule?" The operation's union
+**A small, sharp one.** The question has narrowed from "why 2√2?" to "does the operation have a chain rule?" The operation's union
 rule covers independent parts; a chain rule is the same statement for parts that depend on each other. If the operation's
 composition with conditional probabilities (the union rule applied step by step) forces Shannon's chain rule, the
 ceiling becomes the operation's. If it allows other measures, it doesn't. That is one computation, worth doing next if wanted.

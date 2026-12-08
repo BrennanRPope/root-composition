@@ -41,7 +41,7 @@ number planes' u² = ku − q in <code>NumberPlane</code>, where q is the curvat
 <p>With every other dial held still and only q turned, the 65 law groups sort like this:</p>
 <ul>
 <li><strong>6 groups slide</strong> into another proved law, with the link checked exactly along the whole dial.</li>
-<li><strong>3 are plausible:</strong> the numbers slide, but the law in between is not proved in this repo.</li>
+<li><strong>3 are plausible:</strong> the numbers slide, but the operation in between is not proved in this repo.</li>
 <li><strong>2 survive only on part of the dial</strong> (Clifford signatures, repetition): they live at q = ±1 and nowhere between.</li>
 <li><strong>5 are another dial in disguise.</strong> Three times the q is the homothety dial (k = q − 1); twice it is the face weight
   q = β/α, which is a reading of the curvature dial.</li>
@@ -85,10 +85,10 @@ the reversed word.</em></p>
 <hr />
 <h2>How I tested a slide</h2>
 <p>For each law group I asked one question: does it hold a product of two things whose order could cost something? If yes,
-I replaced the swap rule yx = xy by yx = q·xy, with every other dial fixed, and followed the law as q moves. I used the
+I replaced the swap rule yx = xy by yx = q·xy, with every other dial fixed, and followed the operation as q moves. I used the
 quantum plane for two moves, the multiparameter version x_j x_i = q·x_i x_j for many, and q = e^{iħ} for phase space.
 A link counts as <strong>slides</strong> when both ends are proved (in Lean or on a checked page) and the quantity that carries one
-into the other is checked exactly along the dial (symbolic in q). <strong>Plausible</strong> means the numbers slide but the law in
+into the other is checked exactly along the dial (symbolic in q). <strong>Plausible</strong> means the numbers slide but the operation in
 between is not proved here. <strong>Disguise</strong> means the q in that law is fixed by another dial (k = q − 1, or q = β/α from
 (k, d)), so turning it with that dial held still is impossible.</p>
 <p>One fact runs through every candidate: <strong>out-of-order pairs = area.</strong> Each swap of a y past an x adds one box under
@@ -125,7 +125,7 @@ rank m picks up q^C(m,2), one q for each pair it reversed.</em></p>
 <p><em>Figure 3. Left: row 8 of the triangle at q = 0 (every coefficient 1), 0.5 and 1 (Pascal). Right: |[n, m]_q| at
 q = e^{2πi/3}. The orange squares are exact zeros, in blocks of 3: the q-Lucas theorem.</em></p>
 <ul>
-<li><strong>The law along the dial.</strong> (x + y)ⁿ = Σ [n, m]_q x^m y^(n−m) when yx = q·xy (C1: exact for n ≤ 10). The commutative
+<li><strong>The operation along the dial.</strong> (x + y)ⁿ = Σ [n, m]_q x^m y^(n−m) when yx = q·xy (C1: exact for n ≤ 10). The commutative
   Cauchy form ∏(1 + q^i t) = Σ q^C(m,2) [n, m]_q t^m holds too (C5; Lean <code>q_binomial_theorem</code> for n ≤ 6).</li>
 <li><strong>Stops.</strong></li>
 <li>q = 1: Pascal, for every n (Lean <code>gauss_at_one</code>).</li>
@@ -157,7 +157,7 @@ q = e^{2πi/3}. The orange squares are exact zeros, in blocks of 3: the q-Lucas 
 <p><em>Figure 5. Left: the word x y y x y x x has 5 out-of-order pairs, and its path has 5 boxes above it. Right: paths in a
 5 × 5 box weighted q^area. As q grows the weight piles up at the maximum area; as q shrinks, at the minimum.</em></p>
 <ul>
-<li><strong>The law.</strong> Σ over partitions in an m × (n − m) box of q^|λ| = [n, m]_q (E1, n ≤ 10), because inversions = area (E2).</li>
+<li><strong>The operation.</strong> Σ over partitions in an m × (n − m) box of q^|λ| = [n, m]_q (E1, n ≤ 10), because inversions = area (E2).</li>
 <li><strong>Stops.</strong> q = 1 counts the C(n, m) paths (Lean <code>gauss_at_one</code>). q → 0 keeps the one path of area 0 and q → ∞ the one
   of area m(n − m) (E3). On the soliton side the theta weight q^C(m,2)·[n, m]_q is the t^m layer of the q-orbit product
   (E4; cube-weights I1), and q = 0 leaves only the cube (Lean <code>theta2_face</code>, <code>orbit_product_q0</code>).</li>

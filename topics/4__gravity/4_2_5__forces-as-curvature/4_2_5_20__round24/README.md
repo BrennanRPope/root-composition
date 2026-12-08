@@ -37,7 +37,7 @@
 - **What it settles:**
   - The operation's mesh carries electrostatics and radiation correctly, so it is a sound stage for charged matter.
   - Round 10's charge ½ is a coupling (how matter feels the twist), not a source of light. A charged particle in the operation's space is something extra the operation doesn't supply.
-- **What this means for "all forces from the law":** the operation supplies light's stage (the closed 3-sphere, its modes, one photon of its own) and the rule for how matter couples (charge ½ on the sphere of directions). Real charges and currents, which make light, still have to be put in, and on the operation's closed space they must add up to zero.
+- **What this means for "all forces from the operation":** the operation supplies light's stage (the closed 3-sphere, its modes, one photon of its own) and the rule for how matter couples (charge ½ on the sphere of directions). Real charges and currents, which make light, still have to be put in, and on the operation's closed space they must add up to zero.
 
 ![f31](figures/f31_charge_on_the_law.png)
 

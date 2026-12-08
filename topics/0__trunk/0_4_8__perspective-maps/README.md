@@ -188,7 +188,7 @@ area-keeping maps of the plane, which are infinite (Arnold), and L4 shows perspe
 
 ## The candidate line, tested
 
-"The law is whatever family of view changes closes up exactly" survives, and the test makes it sharp. The families that
+"The operation is whatever family of view changes closes up exactly" survives, and the test makes it sharp. The families that
 close up in finitely many numbers and can be undone form a short ladder that tops out at perspective. Every member holds
 the operation (centre plus axis gives the operation; the extra dials are changes of view). Squaring is out because it can't be
 undone, and the vortex shapes past one oval are out because nothing finite holds them. Where Brennan draws the line is
@@ -198,7 +198,7 @@ walls anywhere). All three are consistent and deterministic; perspective is the 
 ## Open
 
 - **Signature from the top of the ladder.** Over one complex number, the top is PSL(2, C), the Lorentz group of 3 + 1
-  spacetime. Does "i is forced (3.1.8) and the law closes up to its largest finite family" count as a derivation of
+  spacetime. Does "i is forced (3.1.8) and the operation closes up to its largest finite family" count as a derivation of
   (1, 3), or does it hide the choice in "one complex number"? The levels page (0.4.4) found the operation alone picks no
   signature.
 - **Two centres.** Perspective maps with different centres or axes generate everything; is there a "dial plane" for
@@ -233,7 +233,7 @@ walls anywhere). All three are consistent and deterministic; perspective is the 
 | squaring is 2-to-1 across the wall; u² + c does not close | known facts; the wall reading is ours |
 | quadratics up to affine change: u² + c; up to perspective: Milnor's two-parameter space | known (Milnor 1993) |
 | oval dials compose by the plane law (tr X, det X); squeeze = boost | known (2 × 2 algebra; textbook) |
-| "the law = view changes that close up, at most perspective" as a line for the operation | new proposal, Brennan's to accept |
+| "the operation = view changes that close up, at most perspective" as a line for the operation | new proposal, Brennan's to accept |
 
 ## Sources
 

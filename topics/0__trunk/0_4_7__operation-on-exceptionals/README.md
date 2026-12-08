@@ -161,11 +161,11 @@ piece of E8, and Jacobi glues them in exactly one way.
   (shift, multiply, undo) reach E7, and because the 2 × 2 version is the conformal
   group of the 10-dimensional spacetime the levels page found. It also ties the conformal group so(4,2) of our own spacetime, a hole on the [Lie map](../0_4_6__lie-map/README.md). Testable next: does the dial k mean anything there (moving
   the pole of the undo is a translation, so on its own probably not), and does the quasi-conformal step to E8 have a
-  law-shaped generator. The structure itself is Koecher's; only the reading "the inversion is the law's undo" is ours.
+  law-shaped generator. The structure itself is Koecher's; only the reading "the inversion is the operation's undo" is ours.
 - **Yes, the follow-up landed: the operation stacked twice reaches E8(−24)** (round 2). Open next: whether the dial k can
   vary between the two levels (two dials, one per level) and still close, and whether the join's one ratio has a
-  meaning in the operation's letters. The construction is Freudenthal's; the reading "both levels are the law's moves, the
-  56 are the polynomials of the law's wall" is ours.
+  meaning in the operation's letters. The construction is Freudenthal's; the reading "both levels are the operation's moves, the
+  56 are the polynomials of the operation's wall" is ours.
 - **A clean bound: the operation stops grouping at the 3 × 3 level for every number system,** and its miss is an F4 (on O)
   derivation. Kept because it says exactly where the operation ends.
 - **Not a lead: the Cayley route to the exceptionals** stays closed (0.4.5); this page goes round it, not through it.

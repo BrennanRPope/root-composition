@@ -3,8 +3,8 @@
 **Tree [4.5.5-O](../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.5 Bridges · follows [0.4.8, perspective maps](../../0__trunk/0_4_8__perspective-maps/README.md) and [3.3.1, the Born rule](../../3__quantum/3_3_1__born-from-operation/README.md) · neighbours: [0.4.4, levels](../../0__trunk/0_4_4__operation-at-levels/README.md) (the operation picks no signature), [0.4.5.3, SU(n)](../../0__trunk/0_4_5__operation-across-lie-families/0_4_5_3__su-n/README.md), [4.5.3, string theory](../4_5_3__string-theory/README.md) (G as an input) · names: [collisions](../../../docs/NAMING-COLLISIONS.md)
 
 > **Names:** "spin network" is Penrose's: a graph whose edges carry spins and whose nodes say how they combine. "Unit"
-> is one spin-½ strand of a network, Penrose's word. "Lift" is the law's 1 + k·a, not anything in Penrose. "Dial" is
-> the law's k. See [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md).
+> is one spin-½ strand of a network, Penrose's word. "Lift" is the operation's 1 + k·a, not anything in Penrose. "Dial" is
+> the operation's k. See [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md).
 
 Brennan, Dec 1, on a call, after hearing that over one complex number the top of the perspective ladder is the Lorentz
 group, and that Penrose got three-dimensional angles out of nothing but combining quantum spins but never distances:

@@ -9,13 +9,14 @@ The circle operation: a * b = a + b + ab, lift 1 + (a * b) = (1 + a)(1 + b).  We
 (u + v) / (1 - d u v): d = -1/c^2 is Einstein's velocity addition, d = 0 Galilean, d = +1 the tangent (circle) law.
 """
 import json, math, sys, os, random, cmath
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
 import sympy as sp
 import numpy as np
 from scipy.integrate import quad
 from scipy.linalg import expm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, "/mnt/project-files/math-theory/gr-bridges")
+sys.path.insert(0, os.path.join(_HERE, '../../4__gravity/4_2_2__gr-bridges'))
 from ga import GA
 
 RES, LINES = {}, []

@@ -8,6 +8,7 @@ poles, to locate the Borel singularities; (5) the QFT comparison numbers.
 Writes running_coupling.json and prints a pass/fail log.
 """
 from fractions import Fraction as Fr
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
 import math, json
 import mpmath as mp
 
@@ -257,5 +258,5 @@ check("E shares phi^4's two-loop sign pattern (b0, b1 opposite), not QED's or QC
       all(r['same_sign'] for r in rows if r['theory'].startswith(('QED', 'QCD'))))
 
 OUT["checks"] = [{"name": n, "pass": ok, "detail": d_} for n, ok, d_ in checks]
-json.dump(OUT, open("/mnt/project-files/math-theory/height-running-coupling/running_coupling.json", "w"), indent=1, default=str)
+json.dump(OUT, open(os.path.join(_HERE, 'running_coupling.json'), "w"), indent=1, default=str)
 print(f"\n{sum(ok for _, ok, _ in checks)} of {len(checks)} pass")

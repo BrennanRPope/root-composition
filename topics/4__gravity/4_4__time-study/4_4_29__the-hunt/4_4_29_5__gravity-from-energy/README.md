@@ -5,7 +5,7 @@
 > Brennan, Dec 1, 2026, 17:55: "wow. I would actually want to try all three." This is the first of the three: can a
 > tangle's energy pull everything alike, never cancelling, the way gravity does? It follows the crowd test
 > ([4.4.29.4](../4_4_29_4__crowd-of-coils/README.md)), where the pull came out charge-like. No new claims: the physics
-> is known (Ginzburg–Landau vortices). Reading it as a test of gravity from the law's coils is ours.
+> is known (Ginzburg–Landau vortices). Reading it as a test of gravity from the operation's coils is ours.
 
 ## The result first
 

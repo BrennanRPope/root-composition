@@ -1,7 +1,8 @@
 import math, numpy as np, matplotlib
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
-D = "/mnt/project-files/math-theory/datacenter-energy/figures/"
+D = os.path.join(_HERE, 'figures/')
 import os; os.makedirs(D, exist_ok=True)
 plt.rcParams.update({"font.size": 11, "axes.spines.top": False, "axes.spines.right": False})
 BL, OR, GR, RD, GY = "#3b6fb6", "#e08a2e", "#4a9a5b", "#c0504d", "#888"

@@ -54,7 +54,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 
 <section class="band"><div class="wrap">
 <h1>Weight, bend and rung change the ruler. The nome is the one direction that changes the shape.</h1>
-<p class="lede">For a one-input law like the circle operation ∘₁ (called mult-add before 1.0) there are exactly three global shapes, told apart by how many periods the law's log has: none (addition), one (the circle operation), two (a torus). The only continuous dial left after that is the torus's proportions, the nome q. Weight is the size of the measuring stick, the landscape bend is a switch between line and circle, and rung height is a route through rulers that matches the bend to third order and leaves it at the fourth. New directions do appear, but only when there are two or more waves (pair weights) or when you insist on whole numbers (the weight's primes). Followed further: each pair of waves adds one number, and from four waves on those numbers outrun the points that make waves.</p>
+<p class="lede">For a one-input law like the circle operation ∘₁ (called mult-add before 1.0) there are exactly three global shapes, told apart by how many periods the operation's log has: none (addition), one (the circle operation), two (a torus). The only continuous dial left after that is the torus's proportions, the nome q. Weight is the size of the measuring stick, the landscape bend is a switch between line and circle, and rung height is a route through rulers that matches the bend to third order and leaves it at the fourth. New directions do appear, but only when there are two or more waves (pair weights) or when you insist on whole numbers (the weight's primes). Followed further: each pair of waves adds one number, and from four waves on those numbers outrun the points that make waves.</p>
 <div class="first">
  <div class="panel">
   <div class="fig"><svg id="plane" role="img" aria-label="The landscape plane: corner p across, bend d up, with the parabolas of constant discriminant and the rung route"></svg></div>
@@ -86,7 +86,7 @@ code{font-size:14px;overflow-wrap:anywhere}
   <div class="ctl"><label for="x">Shear</label><input id="x" type="range" min="-0.5" max="0.5" step="0.01" value="0"><output id="xo"></output></div>
   <p class="small" id="nome"></p></div>
 </div>
-<p class="small">The torus's shape is the ratio τ of its two periods; the nome is q = e^{2πiτ}. Stretching the torus (q → 0) pinches it into the circle operation's cylinder, which is the soliton edge of the theta lattice. The gluing a ↦ a ∘₁ (q − 1) commutes with the law for every q, so nothing near 0 can see the nome; only the whole torus can, through j.</p>
+<p class="small">The torus's shape is the ratio τ of its two periods; the nome is q = e^{2πiτ}. Stretching the torus (q → 0) pinches it into the circle operation's cylinder, which is the soliton edge of the theta lattice. The gluing a ↦ a ∘₁ (q − 1) commutes with the operation for every q, so nothing near 0 can see the nome; only the whole torus can, through j.</p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -104,7 +104,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 </div>
 <div>
 <h3>Whole numbers</h3>
-<p>Over the integers the weight is no longer just a size. The p-fold power of a + b + k·ab is 0 mod p when p divides k (the law looks like addition at p) and x^p mod p otherwise (it looks like the circle operation). So k carries its set of primes. This is Sekiguchi, Oort and Suwa's bridge from multiplication to addition.</p>
+<p>Over the integers the weight is no longer just a size. The p-fold power of a + b + k·ab is 0 mod p when p divides k (the operation looks like addition at p) and x^p mod p otherwise (it looks like the circle operation). So k carries its set of primes. This is Sekiguchi, Oort and Suwa's bridge from multiplication to addition.</p>
 <div class="panel scroll"><table><thead><tr><th>k</th><th>p = 2</th><th>p = 3</th><th>p = 5</th><th>p = 7</th></tr></thead><tbody id="pt"></tbody></table></div>
 <h3 style="margin-top:16px">On a graph</h3>
 <p>The same holds when one weight sits on many bonds at once: on three sites in a row, Z = 1 + 3z + (2k+1)z² + k²z³, and no rescaling of the sites changes k (proved). That is why the Potts colour count is physical even though a single law's weight is not.</p>

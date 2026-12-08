@@ -1,5 +1,5 @@
 """Count how often each catalogued move appears across math-theory (md, py, lean, txt; not build output, html or this folder).
-Usage: python3 -I count_uses.py /mnt/project-files/math-theory"""
+Usage: python3 -I count_uses.py <the repo's topics folder>"""
 import os, re, sys, json
 root = sys.argv[1]
 C = {

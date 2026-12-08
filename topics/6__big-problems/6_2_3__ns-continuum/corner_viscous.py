@@ -4,7 +4,8 @@ weight 1 on the two same-handed corners, eps on the six cross-handed ones), plus
 dissipation -nu k_n^(2 alpha) u_n. Outcome: does energy reach shell N-3 at a fixed
 fraction of the Kolmogorov level before tmax, for N = 24 and 32?"""
 import numpy as np, sys, json, time
-sys.path.insert(0, '/mnt/project-files/math-theory/ns-rungs')
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
+sys.path.insert(0, os.path.join(_HERE, '../6_2_2__ns-rungs'))
 from helical_shell import make_rhs, init
 from scipy.integrate import solve_ivp
 

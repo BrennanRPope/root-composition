@@ -2,10 +2,10 @@
 
 **Tree [4.4.29.6-O](../../../../../docs/TREE.md)** · **forced fit** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 3.3 (quantum odds)
 
-> Brennan, Dec 1, 2026, 17:55: "wow. I would actually want to try all three." This is the second: in 3D, do the law's
+> Brennan, Dec 1, 2026, 17:55: "wow. I would actually want to try all three." This is the second: in 3D, do the operation's
 > coils make knotted tangles, and where must strands pass through each other? It follows his hunch "I'm wondering if
 > matter is tangles" (16:23) and the crowd test ([4.4.29.4](../4_4_29_4__crowd-of-coils/README.md)). No new claims:
-> vortex rings, reconnection and Hopf solitons are known. Reading them through the law's coils is ours.
+> vortex rings, reconnection and Hopf solitons are known. Reading them through the operation's coils is ours.
 
 ## The result first
 

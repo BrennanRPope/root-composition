@@ -31,7 +31,7 @@ Two earlier pages had pieces of this.
 
 - [`../../4__gravity/4_4__time-study/4_4_2__one-equation/4_4_2_2__born/`](../../4__gravity/4_4__time-study/4_4_2__one-equation/4_4_2_2__born/README.md) (Nov 28) and
   [`../3_2__spin-i-tie/3_2_5__born-needs/`](../3_2__spin-i-tie/3_2_5__born-needs/README.md) (Nov 29) tried chance = |amplitude|^q and showed that any
-  turn that mixes the two readings keeps total chance at 1 only for q = 2. born-needs said "the law alone fixes q = 2".
+  turn that mixes the two readings keeps total chance at 1 only for q = 2. born-needs said "the operation alone fixes q = 2".
 - [`../../1__dials/1_9__vortex-temperature/`](../../1__dials/1_9__vortex-temperature/README.md) (Nov 30) got Bell's −cos(a − b) and 2√2 from one shared rotation
   composed at the dial i, but took two inputs from quantum mechanics: the half turn (A2) and the Born square (A3).
 
@@ -50,7 +50,7 @@ rule that is not the square and tried to break it:
 the dial i. It differs from x² by up to 0.077. So symmetry and "chances add to 1 after every turn" cannot tell it from the
 Born square (figure 1, panels A and B).
 
-That means born-needs' line "the law alone fixes q = 2" was right only inside the power family. The wiggle rule passes the very
+That means born-needs' line "the operation alone fixes q = 2" was right only inside the power family. The wiggle rule passes the very
 test that page used. This is a negative result that bounds an earlier claim, so it stays on the page.
 
 ## Try 2: composition (the operation's own job). This is what works
@@ -171,7 +171,7 @@ Neither replacement is taken from quantum mechanics, but neither comes from the 
 | Envariance and decision-theory derivations of Born | known (related routes, not used) | Zurek 2003; Deutsch 1999; Wallace 2012 |
 | Reconstructions from operational axioms | known (related) | Hardy 2001; Masanes and Müller 2011; Chiribella, D'Ariano, Perinotti 2011 |
 | The operation's lift, k = 0 and the dial i supply the multiplicativity, addition and mixing those arguments need | **new here** (a reading) | this page |
-| born-needs' "the law alone fixes q = 2" holds only within powers; the wiggle rule passes its test | **new here** (correction to our own page) | T1 |
+| born-needs' "the operation alone fixes q = 2" holds only within powers; the wiggle rule passes its test | **new here** (correction to our own page) | T1 |
 | The Born curve for a direction measurement is affine in the operation's element: 1 − Im(a)/2 | **new here** (a reading of a known identity) | T6 |
 
 ## Does it open a lead?

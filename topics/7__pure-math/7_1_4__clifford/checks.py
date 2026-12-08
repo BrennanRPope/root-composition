@@ -9,11 +9,12 @@ Notation.  The circle operation a * b = a + b + ab (written ∘₁ on the pages)
 F_{p,d}(a,b) = (a + b + p ab)/(1 - d ab), rate V(a) = 1 + p a + d a^2.  The circle operation is (p,d) = (1,0).
 """
 import json, math, os, sys, itertools, random
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
 import numpy as np
 import sympy as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, "/mnt/project-files/math-theory/gr-bridges")
+sys.path.insert(0, os.path.join(_HERE, '../../4__gravity/4_2_2__gr-bridges'))
 from ga import GA  # noqa: E402
 
 LINES, RES = [], {}

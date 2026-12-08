@@ -119,7 +119,7 @@ different names for the same law, which suggests they grew up apart.
   same move as the lift, a logarithm of something that multiplies, but no a + b + k·ab appears. The fluid-lens work found
   the same: the swirl layer is correct but saves no work.
 
-Every one-number law becomes plain addition after a ruler change (Aczél 1948). So a field "matching the law" in one
+Every one-number law becomes plain addition after a ruler change (Aczél 1948). So a field "matching the operation" in one
 dimension is cheap; the repo's dependency map already says this. What makes an appearance count is what the field does
 with the wall, the dial, or a non-commuting version.
 

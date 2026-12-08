@@ -1,14 +1,15 @@
 """Figures for the solitons-on-the-rungs page. Writes figures/*.svg."""
 import sys, math, warnings
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
 warnings.filterwarnings("ignore")
-sys.path.insert(0, "/mnt/project-files/math-theory/fractional-rungs")
+sys.path.insert(0, os.path.join(_HERE, '../../0__trunk/0_2_2__fractional-rungs'))
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from regular_iteration import Es
 
-OUT = "/mnt/project-files/math-theory/solitons-rungs/figures/"
+OUT = os.path.join(_HERE, 'figures/')
 INK = "#1d2a33"; SEA = "#0f6e7a"; SAND = "#d98c2b"; ROSE = "#b5404f"; GREY = "#9aa7ad"; FOAM = "#e6f1f2"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "axes.edgecolor": INK,
                      "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK, "text.color": INK,
@@ -97,7 +98,7 @@ axs[0].axhline(0, color=GREY, lw=0.6); axs[0].set_ylim(-0.12, 0.7)
 axs[0].legend(frameon=False, fontsize=9, loc="upper right")
 axs[0].set_xlabel("η"); axs[0].set_title("2·d²/dη² of E⁻ᵗ(e^η)", fontsize=11, loc="left")
 import json
-flow = json.load(open("/mnt/project-files/math-theory/solitons-rungs/results.json"))["flow"]
+flow = json.load(open(os.path.join(_HERE, 'results.json')))["flow"]
 ts = sorted(float(k) for k in flow); mis = [flow[str(t) if str(t) in flow else f"{t}"]["resid"] for t in ts]
 axs[1].semilogy(ts, mis, color=INK, lw=1.8)
 axs[1].scatter([1.0], [flow["1.0"]["resid"]], color=SEA, s=50, zorder=3)

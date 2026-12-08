@@ -1,7 +1,8 @@
 """Writes the SVG pictures for the page (figures/*.svg). Colours: currentColor ink, sky = the circle operation supplies it,
 pink = needs something from outside or fails."""
 import math, os
-OUT = "/mnt/project-files/math-theory/gr-bridges/figures"
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
+OUT = os.path.join(_HERE, 'figures')
 SKY, PINK = "#8fd3ff", "#ff5c8a"
 HEAD = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{label}" '
         'font-family="Hanken Grotesk, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="none" stroke="currentColor">'

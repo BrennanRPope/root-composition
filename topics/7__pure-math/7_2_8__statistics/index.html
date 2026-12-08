@@ -122,7 +122,7 @@ pre,.scroll{overflow-x:auto}
   <h2>The normal curve and the central limit theorem</h2>
   <div class="two">
     <div>
-      <p>Cumulant r scales like cʳ when you stretch the variable by c, and adds across copies. So for a sum of n copies the two shape numbers fall exactly as 1/n: skewness²(Sₙ) = skewness²(X)/n and excess kurtosis(Sₙ) = kurtosis(X)/n. Lean proves both, exactly. Only the mean and variance survive, and the law with only those two is the normal.</p>
+      <p>Cumulant r scales like cʳ when you stretch the variable by c, and adds across copies. So for a sum of n copies the two shape numbers fall exactly as 1/n: skewness²(Sₙ) = skewness²(X)/n and excess kurtosis(Sₙ) = kurtosis(X)/n. Lean proves both, exactly. Only the mean and variance survive, and the operation with only those two is the normal.</p>
       <p>In circle-operation terms the standardized moment function is (1 + s²/2n + …)ⁿ, an n-fold circle-operation climb, and it tends to e<sup>s²/2</sup>. That's the same limit as the e page, (1 + 1/n)ⁿ → e. The normal's M − 1 is E(μs + σ²s²/2), the circle operation's exponential of a quadratic, and normals add because E(x + y) = E(x) ∘₁ E(y). Poisson is E of a straight line; normal is E of a parabola. In general the infinitely divisible laws are exactly the E-images of an additive exponent, which is the Lévy–Khintchine theorem in this language.</p>
       <p class="muted">The limit itself needs real numbers, so it's checked numerically: the distance from a p = 0.3 coin sum to the normal falls like 1/√n, halving each time n grows fourfold, from 0.018 at n = 10 to 0.001 at n = 2560 (with the usual half-step correction).</p>
     </div>

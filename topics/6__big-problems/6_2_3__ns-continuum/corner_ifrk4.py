@@ -2,7 +2,8 @@
 dissipation k^(2 alpha) is exact and only the nonlinear rate sets the step.
 Same model and outcome test as corner_viscous.py."""
 import numpy as np, sys, json, time
-sys.path.insert(0, '/mnt/project-files/math-theory/ns-rungs')
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
+sys.path.insert(0, os.path.join(_HERE, '../6_2_2__ns-rungs'))
 from helical_shell import make_rhs, init
 
 def outcome(eps, alpha, N, nu=1e-3, tmax=40.0, theta=1e-2, seed=0, cfl=0.05):

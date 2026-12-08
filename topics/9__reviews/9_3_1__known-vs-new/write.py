@@ -1,5 +1,6 @@
 import json, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-rows = json.load(open("rows.json")); OUT="/mnt/project-files/math-theory/known-vs-yours"
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
+rows = json.load(open("rows.json")); OUT=_HERE
 import os; os.makedirs(OUT, exist_ok=True)
 G=["Known","Yours","Unsure"]; D=["2026-11-27","2026-11-28"]
 c={(g,d):sum(1 for r in rows if r[2]==g and r[5]==d) for g in G for d in D}
@@ -80,5 +81,5 @@ ours" section. Pages without one (for example the chemistry, biology and NS plan
 - Bennett's commutative ladder: Jaramillo, https://www.arxiv.org/pdf/2012.04093
 """
 open(OUT+"/README.md","w").write(md)
-open("/mnt/project-files/math-theory/KNOWN-VS-YOURS.md","w").write(md.replace("](fig1-tally.png)","](known-vs-yours/fig1-tally.png)").replace("`../../prior-art-audit/","`prior-art-audit/"))
+# The docs copy (now docs/KNOWN-VS-NEW.md) has grown by hand since this ran, so it is no longer overwritten here.
 print(tot, fr)

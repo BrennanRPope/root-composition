@@ -1,7 +1,8 @@
 import numpy as np, matplotlib
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-out = "/mnt/project-files/math-theory/bridges-study/c2-one-body/figures/c2e_one_body_test.png"
+out = os.path.join(_HERE, 'figures/c2e_one_body_test.png')
 fig, ax = plt.subplots(1, 2, figsize=(11, 4.4))
 # panel a: axis moments |M (alpha)^l| for M=1, alpha=0.6
 M, al = 1.0, 0.6

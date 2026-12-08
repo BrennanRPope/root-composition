@@ -2,6 +2,7 @@
 All inputs are published figures (see SOURCES.md). The circle operation: a(+)b = a+b+ab = (1+a)(1+b)-1.
 A stage with efficiency eta has overhead odds r = 1/eta - 1 (input watts per output watt, minus 1)."""
 import numpy as np, itertools, math
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
 madd = lambda a, b: a + b + a*b
 def fold(rs):
     t = 0.0
@@ -82,4 +83,4 @@ for s in [0.04, 0.05]:
 p("\n=== Stacking independent savings composes by the circle operation on the kept fraction ===")
 sv = [0.025, 0.03, 0.03]
 p("UPS eco 2.5%, cold-redundant PSUs 3%, fan sharing 3% ->", f"{1-np.prod([1-s for s in sv]):.2%}", "(naive", f"{sum(sv):.1%})", f"US-scale {US*(1-np.prod([1-s for s in sv])):.1f} TWh/yr")
-open("/mnt/project-files/math-theory/datacenter-energy/checks_output.txt", "w").write("\n".join(out) + "\n")
+open(os.path.join(_HERE, 'checks_output.txt'), "w").write("\n".join(out) + "\n")

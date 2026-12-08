@@ -96,7 +96,7 @@ as the dimension grows.*
 - Everything is in the positive corner [0, 1]ⁿ, where the operation reads as probabilities; the full symmetric shapes are
   used only for the symmetry counts (S11). The operation's region for k > 0 is not convex (S5) and is shown only for shape.
 - k ranges over (−1, ∞); k = −1 is reached as a limit of the region (S2, S3).
-- "Affine step forces the law" means a step of the form c + αx + βy + γxy with identity 0; S8 checks only that the
+- "Affine step forces the operation" means a step of the form c + αx + βy + γxy with identity 0; S8 checks only that the
   sphere's step is curved. A step that is affine in each input after a change of ruler is a different question.
 - The two ends of the dial are proved in Lean over the rationals (Dec 1, 2026, claim C21, `lean-library/FusedAlgebra/Topics/Lean_2_2_10__CubeSimplex.lean`): at k = −1 every point of the cube folds to a number in [0, 1] (`CubeSimplex.fold_cube`), and at k = 0 the fold is the plain sum, so the region is the simplex (`CubeSimplex.fold_simplex`). Everything in between (volumes, the sphere, the shapes for k > 0) is checked numerically only (Monte Carlo volumes, bisection, finite differences).
 

@@ -1,6 +1,7 @@
 """B_s(1,1) for s from -1 to 2 (fused operation at height s applied to 1 and 1). Uses constants_hunt machinery at lower precision."""
 import json, mpmath as mp, importlib.util, sys
-src = open('/mnt/project-files/math-theory/pi/constants_hunt.py').read()
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
+src = open(os.path.join(_HERE, 'constants_hunt.py')).read()
 src = src.split('# sanity: E^1')[0].replace('DPS = 130','DPS = 40').replace('NIT = 20000','NIT = 3000').replace('NC = 60','NC = 30')
 ns = {}
 exec(src, ns)

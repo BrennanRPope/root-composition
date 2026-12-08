@@ -38,7 +38,7 @@
 Brennan's follow-up on the call: "maybe it's two different dials that we have been turning at the same rate". So give each direction its own rung n₁, n₂, read each as a count (1 + cos(πn), the Euler number of an n-sphere slid), and multiply.
 
 **What works.**
-- **The operation does multiply counts, exactly.** count₁ × count₂ − 1 = a + b + ab, with a and b the reduced counts, at every setting, whole or not (C14). So "two rungs multiplied" and "the law on reduced numbers" are the same thing.
+- **The operation does multiply counts, exactly.** count₁ × count₂ − 1 = a + b + ab, with a and b the reduced counts, at every setting, whole or not (C14). So "two rungs multiplied" and "the operation on reduced numbers" are the same thing.
 - **At whole settings the product is a real shape's Euler number** (C13). Rungs (1, 1) are a circle times a circle, which *is* the doughnut, Euler number 0. Rungs (2, 2) give S² × S² (4), (2, 0) two separate spheres (4), (1, 2) a circle times a sphere (0). The directionality is real for products: each direction keeps its own count (this is the Künneth formula, known).
 
 **What fails.**

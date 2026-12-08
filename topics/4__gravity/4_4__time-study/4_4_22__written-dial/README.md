@@ -37,7 +37,7 @@ reversal always works.**
    The dials average, weighted by content. Equal dials give the same dial back. (The same fact about walls is on
    [1.5.5](../../../1__dials/1_5_5__fractals-through-the-operation/); it is the fixed point of a composed affine map, known.)
 2. **What a dial rule may look like (D2).** Changing the unit of value is a symmetry of the operation, so a dial update can only
-   be k times a function of lifts. The first guess, "compose k with the entry under the law", fails this test.
+   be k times a function of lifts. The first guess, "compose k with the entry under the operation", fails this test.
 3. **A miss: the record's own dial freezes (D3).** Taking each new entry on the dial of what is written so far leaves the
    dial fixed for ever: maps on one dial commute.
 4. **The log written on whole maps (D4).** Each cell's entry is a whole map with its own dial; the 4.4.20 write rule is
@@ -105,7 +105,7 @@ law can see: every lift 1 + k·a and every composition stays the same. A rule fo
 the same log written in metres and in feet would have different physics. So the next dial can only be the old one times
 some function of lifts.
 
-The first idea we had, "compose k with the entry under the law" (k → k ∘ₖ a = k + a + k²a), fails at once: it adds a
+The first idea we had, "compose k with the entry under the operation" (k → k ∘ₖ a = k + a + k²a), fails at once: it adds a
 dial to a value, and the same log in two units gives different lifts (checked exactly). **A miss, kept**: it rules out a
 whole family of guesses. The composite dial of try 1 passes (it scales as 1/s on 200 random pairs), and so does, for
 example, k → k·m.

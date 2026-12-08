@@ -7,6 +7,7 @@ against a basis of known constants, and an algebraic-number search (findpoly).
 Writes constants_results.json and constants_output.txt.
 """
 import json
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
 import mpmath as mp
 
 DPS = 130
@@ -229,5 +230,5 @@ mp.mp.dps = DPS
 OUT['abel_coeffs_first'] = [mp.nstr(c, 25) for c in C[1:12]]
 OUT['trusted_digits'] = good_digits
 
-json.dump(OUT, open('/mnt/project-files/math-theory/pi/constants_results.json', 'w'), indent=1)
-open('/mnt/project-files/math-theory/pi/constants_output.txt', 'w').write("\n".join(log) + "\n")
+json.dump(OUT, open(os.path.join(_HERE, 'constants_results.json'), 'w'), indent=1)
+open(os.path.join(_HERE, 'constants_output.txt'), 'w').write("\n".join(log) + "\n")

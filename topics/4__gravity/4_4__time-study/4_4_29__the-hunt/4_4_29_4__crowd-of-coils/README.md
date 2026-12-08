@@ -5,7 +5,7 @@
 > Brennan, Dec 1, 2026, 16:20–16:23 (call): "see if we can have these helices creating a pressure with the crowding
 > effect"; "the way the coils fit together might describe the material"; "empty space might be just all the coils
 > lining up in the same direction"; and, of cords tangling behind a desk, "I'm wondering if matter is tangles".
-> No new claims: the physics is known (it is the XY model and Ginzburg–Landau). Reading the law's coils as the medium
+> No new claims: the physics is known (it is the XY model and Ginzburg–Landau). Reading the operation's coils as the medium
 > is ours.
 
 ## The result first

@@ -82,7 +82,7 @@ on the dial **k = −1/x_{i+1}, set by the strand it passes**.
 - The full twist is t³ times the identity. At t = e^(iπ/3), the slope where one dial braids, that is **−1**, the
   spinor sign that C67 lost.
 
-So C67's "the law can't braid" holds only for crossings on fixed dials.
+So C67's "the operation can't braid" holds only for crossings on fixed dials.
 
 ![The operation's picture of the braids](figures/bt3_the_law_and_the_braid.png)
 

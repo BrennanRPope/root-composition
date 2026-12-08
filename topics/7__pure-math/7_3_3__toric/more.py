@@ -1,4 +1,5 @@
 import sympy as sp, math, numpy as np, itertools, json
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
 from sympy import primerange, divisor_sigma, totient, n_order
 out={}
 # 1. elliptic curves: wobble a_p within 2 sqrt p
@@ -76,7 +77,7 @@ for nn in [12,7,3]:
     print('primes < 1e6 mod',nn,sorted(c.items()))
     out['dir%d'%nn]=sorted(c.items())
 # 6. zeros for toric zeta over Z
-z=np.load('/mnt/project-files/math-theory/primes/zeta_zeros_1000.npy')
+z=np.load(os.path.join(_HERE, '../7_4_1__primes/zeta_zeros_1000.npy'))
 out['zeros']=[round(float(x),3) for x in z[:14]]
 print(out['zeros'])
 # check: local factor of P1xP1 over Z at p equals product of shifted zeta local factors

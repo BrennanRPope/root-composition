@@ -57,7 +57,7 @@ How the loop is computed: each loop is a circle round the pole at a fixed angle 
 
 Rounds 7–9 built a chain: twist alone moves masses in left–right pairs; on the closed end of the dial the twist is a whole-number flux; flux makes one-handed matter if matter has a charge under it. This round closes the last link in one specific way. The operation divides by a complex corner, and that corner holds exactly half the twist. So anything carried the operation's way picks up charge ½, and charge ½ on a flux-2 sphere is exactly one one-handed massless mode.
 
-The honest limit is the word "carried the law's way". The mathematics says the operation's bookkeeping and ordinary spinor bookkeeping are both consistent. The operation suggests the first, because it is how ⊕ itself is built, but nothing yet forces matter to use it. That is the same kind of step as choosing spin^c over spin, which is textbook.
+The honest limit is the word "carried the operation's way". The mathematics says the operation's bookkeeping and ordinary spinor bookkeeping are both consistent. The operation suggests the first, because it is how ⊕ itself is built, but nothing yet forces matter to use it. That is the same kind of step as choosing spin^c over spin, which is textbook.
 
 ## Next rounds
 

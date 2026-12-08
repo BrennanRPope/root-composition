@@ -6,14 +6,15 @@ Part J: Jacobson (heat and horizon area).  Part T: teleparallel (torsion).  Part
 scalar-tensor (Brans-Dicke, Cassini, the sombrero).
 """
 import json, math, sys, os, random, itertools
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
 import sympy as sp
 import mpmath as mp
 import numpy as np
 from scipy.integrate import solve_ivp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE); sys.path.insert(0, "/mnt/project-files/math-theory/gr-bridges")
-sys.path.insert(0, "/mnt/project-files/math-theory/general-relativity")
+sys.path.insert(0, HERE); sys.path.insert(0, _HERE)
+sys.path.insert(0, os.path.join(_HERE, '../4_2_1__general-relativity'))
 from ga import GA
 from grtools import christoffel, riemann, ricci
 
@@ -573,7 +574,7 @@ RES["D2"] = ("Dial + river with the dial touching curvature = Brans-Dicke; Cassi
 # ===========================================================================================
 print(f"\n{npass} passed, {nfail} failed", flush=True)
 LINES.append(f"\n{npass} passed, {nfail} failed")
-with open(os.path.join("/mnt/project-files/math-theory/gr-bridges", "checks_output.txt"), "w") as fh:
+with open(os.path.join(_HERE, "checks_output.txt"), "w") as fh:
     fh.write("\n".join(LINES) + "\n")
-with open(os.path.join("/mnt/project-files/math-theory/gr-bridges", "results.json"), "w") as fh:
+with open(os.path.join(_HERE, "results.json"), "w") as fh:
     json.dump({"passed": npass, "failed": nfail, "results": RES}, fh, indent=1)

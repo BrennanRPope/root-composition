@@ -1,6 +1,7 @@
 import sys, importlib.util
-sys.path.insert(0, "/mnt/project-files/math-theory/prior-art-audit")
-spec = importlib.util.spec_from_file_location("claims", "/mnt/project-files/math-theory/prior-art-audit/claims.py")
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
+sys.path.insert(0, os.path.join(_HERE, '../../4__gravity/4_2_5__forces-as-curvature/prior-art-audit'))
+spec = importlib.util.spec_from_file_location("claims", os.path.join(_HERE, '../../4__gravity/4_2_5__forces-as-curvature/prior-art-audit/claims.py'))
 cl = importlib.util.module_from_spec(spec); spec.loader.exec_module(cl)
 D27, D28 = "2026-11-27", "2026-11-28"
 # partly-known rows where the audit says the link itself wasn't found -> Yours (link)

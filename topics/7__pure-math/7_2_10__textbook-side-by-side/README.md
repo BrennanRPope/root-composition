@@ -4,7 +4,7 @@
 
 > **Names:** as on [7.2.9](../7_2_9__jet-solver/): a **jet** is a number that keeps its rates, the **step** k is the
 > law's dial, a **rung** is one derivative (not a hyperoperation rung), the **wall** is where a slope m = 1 + k·λ is 0,
-> and the **corner** is the k·ab term of the law (the ΔfΔg of the product rule). See
+> and the **corner** is the k·ab term of the operation (the ΔfΔg of the product rule). See
 > [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md).
 
 ![Verdict map: 39 examples by chapter, coloured helps, same, doesn't help](figures/1-verdict-map.png)

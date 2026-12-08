@@ -6,8 +6,9 @@ Rung s law  B_s(a,b) = E^s(E^-s(a) + E^-s(b)),  E(x) = e^x - 1  (s=0 add, s=1 ci
 The circle operation  a + b + k ab.   Theta  Th(w;q) = sum_n q^{n(n-1)/2} w^n.
 """
 import sys, json, math, warnings
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
 warnings.filterwarnings("ignore")
-sys.path.insert(0, "/mnt/project-files/math-theory/fractional-rungs")
+sys.path.insert(0, os.path.join(_HERE, '../../0__trunk/0_2_2__fractional-rungs'))
 import numpy as np
 import sympy as sp
 import mpmath as mp
@@ -320,5 +321,5 @@ RES["flow"] = {str(k_): v for k_, v in flow.items()}
 npass = sum(1 for v in RES.values() if isinstance(v, dict) and "pass" in v and v["pass"])
 nall = sum(1 for v in RES.values() if isinstance(v, dict) and "pass" in v)
 print(f"\n{npass} of {nall} checks pass"); OUT.append(f"\n{npass} of {nall} checks pass")
-open("/mnt/project-files/math-theory/solitons-rungs/checks_output.txt", "w").write("\n".join(OUT) + "\n")
-json.dump(RES, open("/mnt/project-files/math-theory/solitons-rungs/results.json", "w"), indent=1, default=str)
+open(os.path.join(_HERE, 'checks_output.txt'), "w").write("\n".join(OUT) + "\n")
+json.dump(RES, open(os.path.join(_HERE, 'results.json'), "w"), indent=1, default=str)

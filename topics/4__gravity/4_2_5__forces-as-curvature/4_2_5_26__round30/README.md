@@ -31,7 +31,7 @@ Round 23 found that the operation accounts for the direction-blind part of a lum
 - **What it leaves open:**
   - The 2 wave functions per point, which the operation doesn't fix.
   - The moving half of the tide, which round 26 found comes only from motion or spin.
-  - The local rule itself. Round 23 read it from Einstein's equations as "the law at a larger dial". It is not derived from the axioms alone.
+  - The local rule itself. Round 23 read it from Einstein's equations as "the operation at a larger dial". It is not derived from the axioms alone.
 - **What is ours:** the reading of a lump's slice as the operation with a direction-dependent dial (across q̄, along q̄ + r q̄′/2), and the statement that round 25's averaging is the Bianchi identity, not an extra law.
 
 ![f37](figures/f37_lump_tide.png)

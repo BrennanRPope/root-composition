@@ -1,5 +1,6 @@
 """Figure for 'The inverse of the Osgood test' (Nov 25, 2026). E(x)=e^x-1, L(y)=log(1+y)."""
 import numpy as np, matplotlib
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 BLUE, RED, GREEN, INK, SOFT = '#1d4e89', '#c1121f', '#2f6f3e', '#10131a', '#5a6070'
@@ -106,5 +107,5 @@ ax.set_xlabel(r"$x$ with $s=E(x)$, $1+s=e^x$"); ax.set_ylabel(r"$1/g(E(x))$")
 ax.text(1.3, 0.62, r"$g(E(x))=1+x$" "\n" r"same area $=\log 5$: $ds=(1+s)\,dx$" "\n" r"the lift factor $1+s$ is used up", color=GREEN, fontsize=10)
 ax.set_title("(e) … is the same test one rung down", loc='left', fontweight='bold')
 
-fig.savefig('/mnt/project-files/math-theory/osgood-inverse/figures/osgood_inverse.png', dpi=130, bbox_inches='tight', facecolor='white')
+fig.savefig(os.path.join(_HERE, 'figures/osgood_inverse.png'), dpi=130, bbox_inches='tight', facecolor='white')
 print('ok')

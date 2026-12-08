@@ -55,7 +55,7 @@ All the maths underneath is known (Hamilton 1843, Sylvester 1852, Frobenius 1878
 composition, the spin double cover, Bell and CHSH, the Lorentz group and its SL(2, C) cover, Kugo and Townsend's
 1983 link between division algebras and spacetime dimensions 3, 4, 6, 10). What is new here is reading all of it as one law with one dial, and the
 three readings that gives: the half turn as "2π lands on the far side of the wall", "only one dial" answered by the dial's
-rank or signature, and "joining is the law, entangling is not".
+rank or signature, and "joining is the operation, entangling is not".
 
 ![fig1](figures/1-number-ladder.png)
 
@@ -70,7 +70,7 @@ Two earlier rounds had already put matrices into the axioms.
 3D spin if they anticommute, and found the 720° return as a matrix fact.
 [3.2.20 matrix-operation](../../3__quantum/3_2__spin-i-tie/3_2_20__matrix-operation/README.md) (round 18) found that with matrix values the operation
 stays associative but order matters by k·(AB − BA). And the [Born page](../../3__quantum/3_3_1__born-from-operation/README.md) left the half
-turn as "a fact about spin, not about the law". The voice assistant on Brennan's call added three unchecked claims: the
+turn as "a fact about spin, not about the operation". The voice assistant on Brennan's call added three unchecked claims: the
 matrix wall is "A has an eigenvalue −1/k", tensoring two lifts gives the operation with A ⊗ I and I ⊗ B, and quaternions might give
 the half turn directly. This round checks those claims and goes level by level.
 
@@ -308,7 +308,7 @@ interact, which links to round 1's finding that joining alone never entangles).
 *Figure 7. A: the identity's side of the wall (green) for s < 0, s = 0 and s > 0. B: which requirement rules out which
 signature. C: parameters of two systems' parts multiplied against the joint system; only complex entries match.*
 
-So the answer to "does the law pick (1, 3) by itself?" is no, and the shortest honest version is: the operation plus two readout
+So the answer to "does the operation pick (1, 3) by itself?" is no, and the shortest honest version is: the operation plus two readout
 rules does. Real readouts with mixing on the identity's side give one time direction; reading composites from their parts
 gives three space directions. Both rules are known theorems in the foundations of quantum theory. What is new here is that
 they land on the operation's wall: the light cone they select is the wall at −1/k.
@@ -395,5 +395,5 @@ they land on the operation's wall: the light cone they select is the wall at −
 | Formally real algebras; Jordan product for observables | Already known: Jordan, von Neumann and Wigner 1934 |
 | Only Lorentzian forms have a convex positive cone; symmetric cones; boosts in the structure group | Already known: Koecher 1957, Vinberg 1963, Faraut and Korányi 1994 |
 | Local tomography picks complex entries; three space dimensions from interacting bits | Already known: Araki 1980, Wootters 1990, Hardy 2001, Masanes and Müller 2011, Müller and Masanes 2013 |
-| Convexity read as "k = 0 mixing never crosses the law's wall", picking one time direction; the boost gap as structural | New here (a reading) |
+| Convexity read as "k = 0 mixing never crosses the operation's wall", picking one time direction; the boost gap as structural | New here (a reading) |
 | Joining by the tensor law never entangles | Known as algebra (product operators); new here as a bound on the operation |

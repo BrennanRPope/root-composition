@@ -37,7 +37,7 @@
 - **No new lead from the physics itself.** Schwarzschild–de Sitter, the Nariai limit and the dust ball are all textbook.
 - **What it settles:** the operation accounts for exactly the Ricci part of curvature: Λ, matter inside a lump, and the average bending outside. It doesn't account for the Weyl part.
   - In general relativity, the Weyl part is the tidal field of a lump and also carries gravitational waves.
-  - So "gravity from the law" now has a sharp missing piece. Any extension has to make curvature that bends differently in different directions, which a single dial can't do.
+  - So "gravity from the operation" now has a sharp missing piece. Any extension has to make curvature that bends differently in different directions, which a single dial can't do.
 - **The one reading that is ours:** matter inside a lump is the operation running at a larger dial, q_in − q = 8πρ/3. The mass seen outside is half the dial excess times the edge's radius cubed. This is a restatement of textbook equations in the operation's terms, not a new prediction.
 - **A question this raises, not tested here:** the operation does have a direction-dependent ingredient, its twist (the Thomas–Wigner turn, rounds 10, 18 and 19). Whether a dial that varies from place to place, together with that twist, could supply tidal curvature is an open question.
 

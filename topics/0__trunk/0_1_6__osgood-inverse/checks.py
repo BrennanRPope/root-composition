@@ -1,9 +1,10 @@
 """Numerical checks for "The inverse of the Osgood test" (Nov 25, 2026).
 Each line prints PASS/FAIL. Circle-operation notation: E(x)=e^x-1, L(y)=log(1+y)=log1p (E's inverse)."""
 import sys, json, math
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
 import numpy as np
 from scipy.integrate import solve_ivp, quad
-sys.path.insert(0, '/mnt/project-files/math-theory/fractional-rungs')
+sys.path.insert(0, os.path.join(_HERE, '../0_2_2__fractional-rungs'))
 from regular_iteration import Es
 
 out = []
@@ -127,5 +128,5 @@ x0 = 2.0
 A = quad(lambda yy: 1 / ((Es(hh, np.array([yy])) - Es(-hh, np.array([yy]))) / (2 * hh))[0], x0, float(E(x0)), limit=200)[0]
 rep("the rung flow's clock: int from x to E(x) of dy/V = 1 (one rung = one unit of time)", abs(A - 1) < 1e-4, f"{A:.6f}")
 
-json.dump(out, open('/mnt/project-files/math-theory/osgood-inverse/checks.json', 'w'), indent=1)
+json.dump(out, open(os.path.join(_HERE, 'checks.json'), 'w'), indent=1)
 print(sum(o['ok'] for o in out), '/', len(out), 'pass')

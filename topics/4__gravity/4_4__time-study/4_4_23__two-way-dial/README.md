@@ -189,7 +189,7 @@ turns out to be the whole of Wheeler's two-clause slogan: the same rule, letters
 
 **What it bounds:** two-way coupling is not where the arrow is. General relativity's other ingredient, clumping from a
 smooth start, is absent here at first order. So the arrow, if the operation has one, has to come from where 4.4.21 found it
-(uneven memory) or from a start condition, and the question "what makes the law decide where each new entry is written"
+(uneven memory) or from a start condition, and the question "what makes the operation decide where each new entry is written"
 is still the open one.
 
 **Does it open a lead?** A small one: the push-back is second order, so whether it attracts (clumps) or repels at large

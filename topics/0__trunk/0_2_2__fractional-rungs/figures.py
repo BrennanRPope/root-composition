@@ -1,12 +1,13 @@
 import sys, json, math
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-sys.path.insert(0, "/mnt/project-files/math-theory/fractional-rungs")
+sys.path.insert(0, _HERE)
 from regular_iteration import Es, B
 
-OUT = "/mnt/project-files/math-theory/fractional-rungs/figures/"
+OUT = os.path.join(_HERE, 'figures/')
 plt.rcParams.update({"font.family": "serif", "font.size": 11, "axes.spines.top": False, "axes.spines.right": False})
 RED, BLUE, INK, SOFT = "#c1121f", "#0b4f8a", "#10131a", "#5a6070"
 
@@ -56,7 +57,7 @@ ax.annotate("addition and the circle operation:\nthe only flat ones", (0.5, 0), 
 ax.set_xlabel("rung height s"); ax.legend(fontsize=9, loc="upper left"); ax.set_ylim(-1.5, 3.0)
 ax.set_title("Its shape near 0: a ∘ b = a + b + s·ab + bend·(a²b + ab²) + …", fontsize=10.5)
 ax = axes[2]
-consts = json.load(open("/mnt/project-files/math-theory/fused-constants/constants.json"))
+consts = json.load(open(os.path.join(_HERE, '../0_3_3__fused-constants/constants.json')))
 ks = [1, 2, 3] + list(range(4, 13))
 vals = [-1.0, 0.0, float(consts["rung3"]["c"]) - 1] + [float(consts["linear"][str(k)]["c"]) - 1 for k in range(4, 13)]
 ax.plot(ks, vals, "o", color=INK, ms=5, label="tower constants (fused), from the constants work")

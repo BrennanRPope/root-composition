@@ -30,7 +30,7 @@ a turn by any angle except 0°, 90° (a swap) or 180° changes total odds. C: wh
 
 ## What this changes
 
-- *Correction, Nov 30 ([`../../3_3_1__born-from-operation/`](../../3_3_1__born-from-operation/README.md)):* "the law alone fixes q = 2" holds only
+- *Correction, Nov 30 ([`../../3_3_1__born-from-operation/`](../../3_3_1__born-from-operation/README.md)):* "the operation alone fixes q = 2" holds only
   among powers |amplitude|^q. A non-square rule (the wiggle rule) passes every two-outcome turn. What restricts the chance to a
   power is the operation's composition (chances of composed steps multiply), so the full chain is composition first, then one turn.
 - The born round's line "order does matter is what forces the square" is too strong. Its two-axis case works because the x turn

@@ -62,8 +62,8 @@ bounds the operation.
 
 ## Name clashes
 
-- **Affine Lie algebra** means an affine Kac–Moody algebra (Kac, *Infinite-dimensional Lie algebras*), not "the law's
-  y = mx + b on a Lie algebra". Say "the inhomogeneous group G ⋉ V" or "the law on family G".
+- **Affine Lie algebra** means an affine Kac–Moody algebra (Kac, *Infinite-dimensional Lie algebras*), not "the operation's
+  y = mx + b on a Lie algebra". Say "the inhomogeneous group G ⋉ V" or "the operation on family G".
 - **Cayley group** (Lemire–Popov–Reichstein) means a group with an equivariant birational map to its Lie algebra, not a
   group built from the Cayley–Dickson ladder or the Cayley octonions.
 - **Cayley–Klein** names the geometries and algebras of the signature dial; it is unrelated to the Cayley transform except

@@ -1,7 +1,8 @@
 import json
-r = json.load(open('/mnt/project-files/math-theory/pi/pi_results.json'))
-c = json.load(open('/mnt/project-files/math-theory/pi/constants_results.json'))
-half = json.load(open('/mnt/project-files/math-theory/pi/half_curve.json'))
+import os; _HERE = os.path.dirname(os.path.abspath(__file__))  # this page's folder in the repo
+r = json.load(open(os.path.join(_HERE, '../pi_results.json')))
+c = json.load(open(os.path.join(_HERE, '../constants_results.json')))
+half = json.load(open(os.path.join(_HERE, '../half_curve.json')))
 v = c['values']
 def short(x, n=22): return x[:n] + '…'
 constants = [
@@ -17,10 +18,10 @@ constants = [
  dict(name='Feigenbaum δ', where='the road from circle doubling (c = 0) to turning doubling (c = −2)', value='4.6692016091…', search='not rerun (known constant)', status='o open', why='Feigenbaum, 1975. Not even proved irrational.'),
 ]
 D = dict(halving=r['halving'], steps=r['step_count'], periods=r['turning_periods'], digits=r['digits_1000'], constants=constants, half=half)
-t = open('/mnt/project-files/math-theory/pi/page/template.html').read()
+t = open(os.path.join(_HERE, 'template.html')).read()
 t = t.replace("Six halvings would reach Archimedes\\u2019 96-gon (48 steps) and beyond.", "Four halvings reach 48 steps, exactly Archimedes\\u2019 96-gon.")
 assert '__DATA__' in t
 js = json.dumps(D, ensure_ascii=False).replace('</', '<\\/')
 t = t.replace('__DATA__', js)
-open('/mnt/project-files/math-theory/pi/page/index.html', 'w').write(t)
+open(os.path.join(_HERE, 'index.html'), 'w').write(t)
 print(len(t))

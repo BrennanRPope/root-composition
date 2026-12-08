@@ -321,7 +321,7 @@ commutative ring and any dial, and proved in core Lean? What came out, and what 
 
 ![What is proved, checked and open about time's arrow after this round](../4_4_21__written-edge/figures/wr5_proved_checked_open.svg)
 
-1. **Try: "the law can't tell a log from its reverse" as stated. A miss, and why.** "Any fact stated in the law's terms" is
+1. **Try: "the operation can't tell a log from its reverse" as stated. A miss, and why.** "Any fact stated in the operation's terms" is
    not one Lean statement; it is a claim about every statement at once. So this round proved the facts it rests on
    instead. Undoing respects the operation: the undo of a ∘ b is (undo a) ∘ (undo b) (`undo_comp`), and the undo is unique
    (`undo_unique`). A log reversed with every entry undone folds to the undo of the original, in any semiring, so for the
