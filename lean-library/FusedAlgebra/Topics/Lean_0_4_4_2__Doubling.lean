@@ -54,6 +54,7 @@ namespace Doubling
 open Lean.Grind
 
 set_option linter.unusedSectionVars false
+set_option linter.unusedSimpArgs false
 
 /-! ## A. A level and its double -/
 
@@ -90,6 +91,7 @@ structure Unital {R V : Type} (L : Level R V) : Prop where
   zero_add : ∀ a, L.add L.zero a = a
   sub_zero : ∀ a, L.sub a L.zero = a
   star_zero : L.star L.zero = L.zero
+  star_one : L.star L.one = L.one
 
 /-- The new unit of a doubled level. -/
 def ell {R V : Type} (L : Level R V) : V × V := (L.zero, L.one)
@@ -135,11 +137,12 @@ theorem unital_dbl {R V : Type} (L : Level R V) (h : Unital L) : Unital (dbl L) 
       h.star_zero]
   mul_one a := by
     simp only [dbl, h.zero_mul, h.mul_zero, h.one_mul, h.mul_one, h.add_zero, h.zero_add, h.sub_zero,
-      h.star_zero]
+      h.star_zero, h.star_one]
   add_zero a := by simp only [dbl, h.add_zero]
   zero_add a := by simp only [dbl, h.zero_add]
   sub_zero a := by simp only [dbl, h.sub_zero]
   star_zero := by simp only [dbl, h.star_zero, h.sub_zero]
+  star_one := by simp only [dbl, h.star_one, h.sub_zero]
 
 /-! ## B. The ladder from fractions -/
 
@@ -162,6 +165,7 @@ theorem unital_base (R : Type) [CommRing R] : Unital (base R) where
   zero_add a := by simp only [base]; grind
   sub_zero a := by simp only [base]; grind
   star_zero := by simp only [base]
+  star_one := by simp only [base]
 
 /-- Complex numbers, quaternions, octonions, sedenions: doubling four times. -/
 def cx (R : Type) [CommRing R] := dbl (base R)

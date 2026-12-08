@@ -1,0 +1,35 @@
+PASS complex: commute/group/two-at-a-time/flexible/sizes = (True, True, True, True, True)
+PASS quaternions: commute/group/two-at-a-time/flexible/sizes = (False, True, True, True, True)
+PASS octonions: commute/group/two-at-a-time/flexible/sizes = (False, False, True, True, True)
+PASS sedenions: commute/group/two-at-a-time/flexible/sizes = (False, False, False, True, False)
+PASS step from complex: (a,0)l = (0,a), l(a,0) = (0,conj a); grouping with l gives ab one way, ba the other
+PASS step from quaternions: (a,0)l = (0,a), l(a,0) = (0,conj a); grouping with l gives ab one way, ba the other
+PASS step from octonions: (a,0)l = (0,a), l(a,0) = (0,conj a); grouping with l gives ab one way, ba the other
+PASS step from quaternions: two-at-a-time gaps of the double add to (0, the level's grouping gap)
+PASS step from octonions: two-at-a-time gaps of the double add to (0, the level's grouping gap)
+PASS quaternions: ij = k, ji = -k
+PASS octonions: (e1 e2) e4 = e7 but e1 (e2 e4) = -e7
+PASS sedenions: (x x) y != x (x y) for x = e1 + e10, y = e4
+PASS sedenions: (e1 + e10)(e4 - e15) = 0
+PASS complex: lift 1 + k(x o y) = (1 + kx)(1 + ky), and the operation's gap = k^2 x the product's
+PASS quaternions: lift 1 + k(x o y) = (1 + kx)(1 + ky), and the operation's gap = k^2 x the product's
+PASS octonions: lift 1 + k(x o y) = (1 + kx)(1 + ky), and the operation's gap = k^2 x the product's
+PASS sedenions: lift 1 + k(x o y) = (1 + kx)(1 + ky), and the operation's gap = k^2 x the product's
+PASS complex: the symmetric operation is the Jordan product through the lift, and the Jordan identity holds
+PASS quaternions: the symmetric operation is the Jordan product through the lift, and the Jordan identity holds
+PASS octonions: the symmetric operation is the Jordan product through the lift, and the Jordan identity holds
+PASS sedenions: the symmetric operation is the Jordan product through the lift, and the Jordan identity holds
+PASS Hermitian 2x2 quaternions matrices: Jordan identity holds
+PASS Hermitian 3x3 quaternions matrices: Jordan identity holds
+PASS Hermitian 4x4 quaternions matrices: Jordan identity holds
+PASS Hermitian 2x2 octonions matrices: Jordan identity holds
+PASS Hermitian 3x3 octonions matrices: Jordan identity holds
+PASS Hermitian 4x4 octonions matrices: Jordan identity fails
+PASS Hermitian 2x2 sedenions matrices: Jordan identity holds
+PASS Hermitian 3x3 sedenions matrices: Jordan identity fails
+PASS Hermitian 4x4 sedenions matrices: Jordan identity fails
+PASS quaternions: the Jordan product does not group, (i.i).j = -j but i.(i.j) = 0
+PASS sedenions: <v, Xv> = (real part of X)|v|^2, so a zero divisor has real part 0
+PASS sedenions, k = 1: two values off the wall -1 compose onto it, both at the wall's real level -1
+
+33 of 33 pass
