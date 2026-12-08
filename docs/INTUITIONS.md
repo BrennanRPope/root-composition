@@ -15,10 +15,15 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 - *His words (main chat, Dec 8, 13:25 UTC):* "My hypothesis is that reality lives in every numbering system, and its
   properties can be explored through logic". A minute later: "This would include every level, even the very strange
-  ones".
+  ones". Then (13:46 UTC), turning it round: "If we can show that an underlying mechanism has whatever set of numbers
+  it needs, maybe some way it loses a dimension or gains one, and then the numbering system is a derived property that
+  then is reality". On the follow-up plan he said "Do both".
 - *Context:* *(guess)* the same morning the doubling ladder ran from fractions to sedenions, the recipe thread mapped
   every grouping table, and axiom 7's readings were tested; each new system seemed to bring a physical feature with it.
-- *Tried:* nothing aimed at it yet. **Untested.**
+- *Tried:* nothing aimed at it yet. **Untested.** The mechanism-first reading: one underlying mechanism takes whatever
+  numbers it needs, gaining or losing a dimension, so the number system is derived. Pieces on hand: doubling gains a
+  dimension (0.4.4.2) and the Hopf map from the monopole work drops one (3-sphere to 2-sphere); still missing is a
+  reason inside the axioms for when each happens, which the monopole work will look for next.
 - *The pattern so far:* each number system gives up one property, and each lost property lines up with something
   physical: complex values lose order and carry phase (turns, C61); split values lose division at the light wall (C47);
   quaternions lose commuting and carry spin ½ (0.4.4); octonions lose full grouping, and a monopole test is under way.
