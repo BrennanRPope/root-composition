@@ -4,7 +4,7 @@
 
 Work you can pick up without knowing the whole theory, smallest and most concrete first. Before you start, open or find the GitHub issue for it and comment `/claim` so two people don't do the same work (see [CONTRIBUTING.md](../CONTRIBUTING.md#how-we-work)). The list is regenerated from the [claims map](CLAIMS-MAP.md) and the tree, so it is never stale on main.
 
-## 1. Move a claim up: 19 unblocked claims
+## 1. Move a claim up: 20 unblocked claims
 
 Each is checked by a script, and every claim it uses is already proved in Lean, so nothing upstream blocks it. Where the claim is a mathematical statement, prove it in Lean (core Lean 4, no mathlib unless the page says otherwise, no `sorry`); the check script says what has to hold. Where it is a numerical fit to data or a simulation, Lean can't hold it as it stands: the task is to find the exact statement inside it that could be proved, or to say on the issue that it stays a checked result. Both answers are progress.
 
@@ -27,8 +27,9 @@ Each is checked by a script, and every claim it uses is already proved in Lean, 
 - **C84** ([4.4.29.33](TREE.md)): The clock net the axioms build (unit complex clocks on a 3D grid, link cost 1 − cos, lossless x = 2) is the 3D XY model: it settles to its own temperature with no heat bath and has one fixed point of its coarse-graining flow, near temperature 2.23 (known 2.2017), where agreement spans the whole net; its kept turns are lines with one-cell cores. Check: `topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_33__critical-point/checks.py`.
 - **C108** ([3.3.3.3](TREE.md)): For finite cells, flagged axiom 7's product follows from the operation and one reading, now that the joint is built from a cell's entries and numbers by the operation itself (until Dec 3 no tear at the wall, independent by C111), no order between cells from each cell's own frame, the wall ruling out the side-by-side joint, sync picking the complex half (axiom 7 now rests on four rules, C120). Check: `topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/checks.py`.
 - **C125** ([0.4.4.2](TREE.md)): The operation made symmetric is the Jordan product through the lift at every doubling level, and a Jordan product needn't group even on quaternions; the 3×3 Hermitian matrices obey the Jordan identity up to the octonions and fail for sedenions, and 4×4 octonion ones fail, so the exceptional Albert algebra is the operation's last Jordan home. Check: `topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/checks.py`.
+- **C130** ([0.4.4.4](TREE.md)): Any 3-part table's Jacobi gap is volume × one fixed vector, but in 3 parts that vector lies in space: the only tables every rotation keeps are multiples of the cross product, which carry no charge, so a charged 3-part table picks an axis and the field its symmetry stirs on the sphere vanishes at the axis's two poles (the hairy ball's bald spots); through the operation the charge scales by k². Check: `topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/checks.py`.
 
-## 2. One step away: 23 claims
+## 2. One step away: 24 claims
 
 Each would be unblocked once one claim it uses is proved. Proving that one first unblocks it.
 
@@ -55,6 +56,7 @@ Each would be unblocked once one claim it uses is proved. Proving that one first
 - **C78** waits on **C75**: Momentum on the clock net's sync, with no hidden loss (a lossless run reverses exactly), does not unstick its kept turns: a stuck pair stays stuck, a released pair's reach grows only from 11 to 18 cells, a push leaves as ripples, and lossy nets anneal (20 kept turns against 114 for sync alone) and still freeze.
 - **C80** waits on **C69**: Whole-frame sync kept fair to relabelling at every order has Einstein's equation as its field equation, so empty space needs rulers e^(2U − cU²) with c = 1/2, the spinning hole is Kerr's and rings as GW250114 did; the exponential patch is that frame plus gravity's own energy counted again as a negative source.
 - **C81** waits on **C80**: Of Lovelock's conditions for Einstein's equation, the axioms give a metric with one time direction, locality, fairness to turning each frame (no shared clock forces loop turns over a plain sync sum, which fails) and to renaming cells; smoothness and second order hold only far above the cell; four dimensions follows from complex values (C82); fairness to sliding points in 4D stays unproven.
+- **C131** waits on **C130**: Tables of 5 and 6 parts exist inside the split octonions (grouping two at a time, not fully, with a flat multiplying size and zero divisors) and 7 parts has none; the operation's unit shell closes into a sphere only in 1, 2, 4 and 8 parts, the Hopf reading loses a frame's own zero of turn, and lowering k loses no dimension: gaining and losing dimensions hold in form, not derived.
 
 ## 3. Open pages: 272 pages with a named gap
 

@@ -1248,6 +1248,39 @@ FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	NumberJobs.dot_part	propext, Classica
 FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	NumberJobs.vector_circ	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	NumberJobs.vector_product	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	NumberJobs.wedge_part	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.bald_spot	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.cross_jacobi	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.hopf_forgets_turn	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.oc_circ_comm	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.oc_jacobi_plane	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.oc_quaternion_plane_uncharged	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.oc_shell_closed	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.oc_volume_rule	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.p5_alt_left	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.p5_alt_right	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.p5_not_assoc	propext
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.p5_size	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.p5_unit	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.p5_zero_div	propext
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.p6_alt_left	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.p6_alt_right	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.p6_not_assoc	propext
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.p6_size	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.p6_unit	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.p6_zero_div	propext
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.rot12_der	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.rot12_fixes_charge	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.rot12_plane	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.rot14_der	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.rot14_fixes_charge	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.rot14_plane	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.rot24_der	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.rot24_fixes_charge	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.rot24_plane	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.t3_circ_volume_rule	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.t3_not_rot_e1	propext
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.t3_rot_e3	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.t3_volume_rule	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.assoc	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.circ_zero	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.full_turn_home	propext, Classical.choice, Quot.sound

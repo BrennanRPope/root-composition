@@ -36,9 +36,6 @@ jobs:
       - name: Build every module and check axioms (Check.lean)
         run: bash lean-library/build.sh
 
-      - name: TEMP show theorem list diff (branch only)
-        run: diff lean-library/theorems.tsv lean-library/build/theorems.tsv || true
-
       - name: Every topic Lean file still builds (known old drafts listed in tools/topic_lean_known.tsv)
         run: python3 tools/topic_lean.py --jobs 4
 

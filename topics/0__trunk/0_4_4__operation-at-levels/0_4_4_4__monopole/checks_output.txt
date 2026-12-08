@@ -1,0 +1,84 @@
+A. Octonions: the grouping gap on a 3-plane is volume times a fixed charge
+PASS the charge of the plane span(e1, e2, e4) is Q = [e1, e2, e4] = 2 e7
+PASS volume rule: [a, b, c] = det(a, b, c) Q for all a, b, c in the plane (40 integer triples)
+PASS the quaternion plane span(e1, e2, e1e2) carries no charge: [e1, e2, e1e2] = 0
+PASS on any 3-plane the gap is trilinear and alternating: [x, y, z] changes sign under a swap (40 triples)
+PASS the charge points out of space: [x, y, z] is orthogonal to x, y, z and to 1 (40 triples)
+PASS Harvey-Lawson: phi(x,y,z)^2 + |[x,y,z]|^2/4 = |x^y^z|^2, phi = <x, yz> (40 triples)
+PASS the commutator's Jacobi gap is 6 times the grouping gap: J = 6 [x, y, z] (40 triples)
+PASS the operation's grouping gap is k^2 times the table's (octonions, 3 dials, 40 triples)
+PASS the operation's Jacobi gap is k^2 times the table's, so on the plane it is 6 k^2 det Q
+PASS through the lift the slopes m = 1 + k a miss grouping by k^3 [a, b, c]
+
+B. The octonion charge survives rotations of space
+PASS the octonion symmetries (derivations) form a 14-dimensional algebra (G2)
+PASS those keeping the plane span(e1, e2, e4) act on it as all rotations (so(3))
+PASS and every one of them leaves the charge Q fixed: a rotation-invariant charge outside space
+PASS explicit: the three plane rotations are octonion derivations that fix Q (matrices printed below)
+    [[0, 0, -1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, -1, 0], [0, 0, 0, 0, 0, 1, 0, 0]]
+    [[0, 0, 0, 0, -1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, -1, 0, 0, 0, 0]]
+    [[0, 0, 0, 0, -1, 0, 0, 0], [0, 0, 0, 0, 0, -1, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0]]
+
+C. Uniform charge, not a point charge
+PASS uniform magnetic charge rho: flux out of Jackiw's tetrahedron r, r+a, r+a+b, r+a+b+c is rho |det(a,b,c)|/6, the same wherever the tetrahedron sits: the table's rule
+PASS point monopole: the same tetrahedron gets flux 4 pi g with the charge inside and 0 outside (floats)
+PASS so a point monopole's gap depends on where the triple sits, which no fixed table can do (bound)
+
+D. 3-part tables: the bald spot
+PASS the only 3-part tables that every rotation keeps are multiples of the cross product
+PASS the cross product's Jacobi gap is zero (it is a Lie bracket): no charge
+PASS every 3-part table: Jacobi gap = det(x, y, z) times one fixed vector Q_J (10 random tables)
+PASS hand-made table x*y = M(x cross y), M = 1 + [e3]x: Q_J = -8 e3, and J = det Q_J
+PASS it fails grouping, and not even two at a time: (e1 e1) e2 - e1 (e1 e2) = (-1, 1, 0)
+PASS its only symmetry is turning about the charge's own axis e3 (one derivation)
+PASS the field that symmetry stirs on the sphere, x -> Q_J cross x, vanishes only at the poles +-e3
+PASS the operation's Jacobi gap on this table is k^2 det Q_J
+PASS search (least squares, 60 starts): no 3-part table groups two at a time with [e1,e2,e3] != 0 (best miss 1.000)
+
+E. 5, 6 and 7 parts
+PASS 3 parts inside the split octonions: closed, with unit (1, 0, .., 1)
+PASS 3 parts: groups two at a time (alternative), so powers group too
+PASS 3 parts: groups in full? yes (as expected: yes)
+PASS 3 parts: its size N = ab - u.v multiplies, N(xy) = N(x) N(y)
+PASS 3 parts: but the size is flat in 1 directions (rank 2 of 3), so zero divisors
+PASS 3 parts, k = 1: the wall N(1 + k w) = 0 exists (w = -E_a + u1 lies on it)
+PASS 5 parts inside the split octonions: closed, with unit (1, 0, .., 1)
+PASS 5 parts: groups two at a time (alternative), so powers group too
+PASS 5 parts: groups in full? no (as expected: no)
+PASS 5 parts: its size N = ab - u.v multiplies, N(xy) = N(x) N(y)
+PASS 5 parts: but the size is flat in 3 directions (rank 2 of 5), so zero divisors
+PASS 5 parts, k = 1: the wall N(1 + k w) = 0 exists (w = -E_a + u1 lies on it)
+PASS 6 parts inside the split octonions: closed, with unit (1, 0, .., 1)
+PASS 6 parts: groups two at a time (alternative), so powers group too
+PASS 6 parts: groups in full? no (as expected: no)
+PASS 6 parts: its size N = ab - u.v multiplies, N(xy) = N(x) N(y)
+PASS 6 parts: but the size is flat in 2 directions (rank 4 of 6), so zero divisors
+PASS 6 parts, k = 1: the wall N(1 + k w) = 0 exists (w = -E_a + u1 lies on it)
+PASS 5 parts: the plane (E_a - E_b, u1, u2) is charged, [.,.,.] = 2 v3, outside the plane
+PASS 5 parts: the symmetries keeping that plane do not include its rotations (checked on this plane only)
+PASS 6 parts: the plane (E_a - E_b, u1, u2) is charged, [.,.,.] = 2 v3, outside the plane
+PASS 6 parts: the symmetries keeping that plane do not include its rotations (checked on this plane only)
+PASS search (least squares, 100 starts): no 7-part piece of the split octonions is closed (best miss 1.414)
+PASS 7-part cross product x * y = Im(xy): Jacobi gap on span(e1, e2, e4) is 12 e7, volume times a fixed charge
+PASS its symmetries keeping that plane act as all rotations and fix the charge (the octonion monopole, no unit needed)
+PASS 7-part cross product: |x * y|^2 = |x|^2 |y|^2 - (x.y)^2 (a true cross product, which exists only in 3 and 7)
+PASS odd sizes always have zero divisors: det(left multiplication) is odd degree, so it has a real zero (sign change along a line, 30 random 3-, 5- and 7-part tables, floats)
+
+F. Spheres from grains: the operation's unit shell
+PASS complex: grains on the shell |1 + k a| = 1 (a sphere S^1 of radius 1/|k|) compose to grains on it
+PASS quaternions: grains on the shell |1 + k a| = 1 (a sphere S^3 of radius 1/|k|) compose to grains on it
+PASS octonions: grains on the shell |1 + k a| = 1 (a sphere S^7 of radius 1/|k|) compose to grains on it
+PASS 5 parts: the shell N(1 + k a) = 1 is not a sphere: it runs off to infinity (a = 10^6 (u1 - u2) is on it)
+PASS 3 parts (a, u1, b): the size ab is indefinite (ab = -1 at a = 1, b = -1), so no sphere shell
+
+G. Losing a dimension: the Hopf map is the reading that cannot see a frame's own zero of turn
+PASS h(q) = q i q-bar is purely imaginary with |h(q)| = |q|^2 (so unit q land on the 2-sphere)
+PASS h(q c) = h(q) for every unit c = cos + i sin: the turn about i, a frame's own zero, is forgotten
+PASS and only that: for unit rationals, h(q) = h(q') exactly when q-bar q' is a complex unit (60 pairs, both ways)
+PASS picking one direction n on the 2-sphere leaves exactly the circle cos + n sin of turns that keep it (S^3 sheds two dimensions to S^1: the Hopf fibre, the form of symmetry breaking; 10 directions)
+
+H. Lowering the dial k: structure fades, dimensions stay
+PASS the operation's commutator is k [x, y] and its grouping gap k^2 [x, y, w]: both vanish as k -> 0
+PASS but the unit shell stays a whole S^7 at every k != 0 (radius 1/|k|): no dimension is lost by lowering k
+
+64 of 64 pass

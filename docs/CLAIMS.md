@@ -41,7 +41,7 @@ Rigor says how sure we are; importance says how much a row matters (Brennan, Dec
 |---|---|---|---|---|---|
 | C38 | checked result | bound | On 0/1 bits the operation stays a bit only at k = −1 (union) and k = −2 (symmetric difference), with no path between … | Base 2 (union at k = −1 and symmetric difference at k = −2 on one dial, with the method's barrier as an equation of the operation) + famous-problem lift (Frankl's union-closed sets). | The lift counts the reading, not progress: it does not move past 0.382. A dial-based method that does would make it a result, not a reading. |
 
-By importance: 8 at 0 (foundation), 25 at 1 (restates), 79 at 2 (unifies), 13 at 3 (core). 8 of the 13 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 85 scores hinge on open work; each says how in its entry below.
+By importance: 8 at 0 (foundation), 25 at 1 (restates), 82 at 2 (unifies), 13 at 3 (core). 8 of the 13 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 87 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -62,12 +62,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 53 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
-| **checked result** | 68 | checked by a runnable script (numeric or exact), not proved | evidence checked |
+| **theorem** | 54 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **checked result** | 70 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 2 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 17 known, 94 known results read through the operation, 8 not found in print, 6 unsure. 67 are bounds. Write-ups: 118 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 17 known, 96 known results read through the operation, 8 not found in print, 7 unsure. 70 are bounds. Write-ups: 121 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -89,9 +89,12 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C116 | theorem | 1 | ready | known, bound | No grouped home holds the octonions: the operation at k = 1 fails to group on the octonion units e1, e2, e4, so no … | C115 |
 | C123 | theorem | 2 | ready | reframing, bound | With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame close, half-speeds compose by the … | C10, C109, C122 |
 | C124 | theorem | 2 | ready | reframing, bound | Doubling with the operation pays one property per step (a double commutes only if its conjugate is plain, groups only … | C115, C116 |
+| C129 | theorem | 2 | ready | reframing, bound | On octonions the operation's grouping gap on a 3-plane is k² × the volume of the three steps × one fixed charge … | C124 |
 | C23 | checked result | 3 | ready | unsure, bound | The operation runs unchanged on matrices, number systems and tensors, and allows every signature without choosing one; … | C05, C06, C07 |
 | C99 | checked result | 2 | ready | reframing, bound | Knocking out one axiom at a time, the frozen particles of C75 need axioms 2, 3, 6 and 7 on a grain (square, cubic or … | C75, C78, C82 |
 | C125 | checked result | 2 | ready | reframing, bound | The operation made symmetric is the Jordan product through the lift at every doubling level, and a Jordan product … | C124 |
+| C130 | checked result | 2 | ready | unsure, bound | Any 3-part table's Jacobi gap is volume × one fixed vector, but in 3 parts that vector lies in space: the only tables … | C129 |
+| C131 | checked result | 2 | ready | reframing, bound | Tables of 5 and 6 parts exist inside the split octonions (grouping two at a time, not fully, with a flat multiplying … | C129, C130 |
 
 ### 1 · [Dials](../topics/1__dials/)
 
@@ -331,6 +334,9 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
             C116 [theorem, known, bound] No grouped home holds the octonions: the operation at k = 1 fails to group on the …
             C124 [theorem, reframing, bound] Doubling with the operation pays one property per step (a double commutes only if its …   (also uses C116)
                 C125 [checked result, reframing, bound] The operation made symmetric is the Jordan product through the lift at every doubling …
+                C129 [theorem, reframing, bound] On octonions the operation's grouping gap on a 3-plane is k² × the volume of the three …
+                    C130 [checked result, unsure, bound] Any 3-part table's Jacobi gap is volume × one fixed vector, but in 3 parts that vector …
+                    C131 [checked result, reframing, bound] Tables of 5 and 6 parts exist inside the split octonions (grouping two at a time, not …   (also uses C130)
         C117 [theorem, reframing, write-up draft] The Cartesian product is the operation's cross term: picking from A, from B or from both …   (also uses C03)
             C118 [theorem, reframing, write-up draft] Power sets compose by the operation at dial 1: the subsets of A ⊔ B are pairs of …   (also uses C02)
         C119 [theorem, reframing, bound] Flagged axiom 6 follows from axiom 2 read as 'a frame's zero is its own': a turn whose …   (also uses C112)
@@ -970,6 +976,17 @@ Doubling with the operation pays one property per step (a double commutes only i
 - **Importance 2 (unifies):** Base 2 (a sharp edge: says exactly which step drops grouping and why, and what the octonions would need from axiom 7; bounds stop at 2). *Hinges on:* Would change if Brennan loosens axiom 7 to meetings of two grouping, letting the octonions in as cell values.
 - **Uses:** C115, C116
 - **Sources and notes:** Cayley–Dickson doubling and its losses (Graves 1843, Cayley 1845, Dickson 1919; Schafer 1966; Baez 2002); Artin's theorem; Hurwitz 1898; sedenion zero divisors pure imaginary (Moreno 1998); biquaternions as the other doubling (Hamilton 1853). Ours: running the operation on every level (its gap is k² times the product's) and reading sedenion zero divisors through the lift as composing onto the wall.
+
+### C129 · theorem · reframing · bound
+
+On octonions the operation's grouping gap on a 3-plane is k² × the volume of the three steps × one fixed charge outside space (2e7 on span(e1, e2, e4), none on quaternion planes), and every rotation of the plane extends to an octonion symmetry that keeps the charge: Jackiw's rule for a uniform magnetic charge density, not a point monopole (no dependence on position, no Dirac quantization).
+
+- **Page:** [0.4.4.4-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/README.md) The monopole test: grouping gaps as magnetic charge, from 3 to 8 parts (Dec 8, 2026) (write-up ready)
+- **Lean:** `Monopole.oc_volume_rule`, `Monopole.oc_quaternion_plane_uncharged`, `Monopole.oc_jacobi_plane`, `Monopole.oc_circ_comm`, `Monopole.rot12_der`, `Monopole.rot14_der`, `Monopole.rot24_der`, `Monopole.rot12_plane`, `Monopole.rot14_plane`, `Monopole.rot24_plane`, `Monopole.rot12_fixes_charge`, `Monopole.rot14_fixes_charge`, `Monopole.rot24_fixes_charge`, `Doubling.oc_circ_gap`
+- **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (a sharp edge: the operation carries a uniform magnetic charge on octonions and says exactly what it can't carry, a point monopole or Dirac steps; bounds stop at 2). *Hinges on:* Would change if axiom 7's grouping were shown to be Dirac quantization (a candidate reading, not proved), or if Brennan loosens axiom 7 for octonions.
+- **Uses:** C124
+- **Sources and notes:** Jackiw 1985, Grossman 1985, Wu and Zee 1985 (the magnetic 3-cocycle); Günaydin and Zumino 1985, Günaydin, Lüst and Malek 2016 (octonions and magnetic charge); Harvey and Lawson 1982 (associator identities, G2). Ours: the operation's gap is k² × the table's, so the charge vanishes on the flat dial. The full G2 stabilizer acting as so(3) is checked, the three rotations proved.
 
 ### C71 · theorem · known · bound
 
@@ -1670,6 +1687,28 @@ The operation made symmetric is the Jordan product through the lift at every dou
 - **Importance 2 (unifies):** Base 2 (a sharp edge: where the operation's quantum (Jordan) form stops, at the octonions; bounds stop at 2). *Hinges on:* Would rise if a physical reading of the Albert algebra came out of the operation (it is a known candidate in grand unification).
 - **Uses:** C124
 - **Sources and notes:** Jordan, von Neumann and Wigner 1934 (formally real Jordan algebras; the Albert algebra is the one exceptional case); Albert 1934. 0.4.7 (Nov 30) put the operation on the Albert algebra with Jordan's product, checked. Ours: the symmetric operation equals the Jordan product through the lift. The 3×3 and 4×4 tables and the sedenion Jordan identity are checked with exact fractions, not proved in Lean.
+
+### C130 · checked result · unsure · bound
+
+Any 3-part table's Jacobi gap is volume × one fixed vector, but in 3 parts that vector lies in space: the only tables every rotation keeps are multiples of the cross product, which carry no charge, so a charged 3-part table picks an axis and the field its symmetry stirs on the sphere vanishes at the axis's two poles (the hairy ball's bald spots); through the operation the charge scales by k².
+
+- **Page:** [0.4.4.4-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/README.md) The monopole test: grouping gaps as magnetic charge, from 3 to 8 parts (Dec 8, 2026) (write-up ready)
+- **Lean:** `Monopole.t3_volume_rule`, `Monopole.t3_circ_volume_rule`, `Monopole.cross_jacobi`, `Monopole.t3_rot_e3`, `Monopole.t3_not_rot_e1`, `Monopole.bald_spot`
+- **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (a sharp edge: a 3-part number can carry the charge only by choosing an axis in space, which the hairy ball theorem makes visible; bounds stop at 2).
+- **Uses:** C129
+- **Sources and notes:** Hairy ball theorem (Poincaré 1885, Brouwer 1912); rotation-invariant bilinear maps on R³ are multiples of the cross product (classical invariant theory). The hand-made table and its bald spots are proved in Lean; the general 3-part statements are checked on random tables and by an exact solve.
+
+### C131 · checked result · reframing · bound
+
+Tables of 5 and 6 parts exist inside the split octonions (grouping two at a time, not fully, with a flat multiplying size and zero divisors) and 7 parts has none; the operation's unit shell closes into a sphere only in 1, 2, 4 and 8 parts, the Hopf reading loses a frame's own zero of turn, and lowering k loses no dimension: gaining and losing dimensions hold in form, not derived.
+
+- **Page:** [0.4.4.4-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/README.md) The monopole test: grouping gaps as magnetic charge, from 3 to 8 parts (Dec 8, 2026) (write-up ready)
+- **Lean:** `Monopole.p5_unit`, `Monopole.p6_unit`, `Monopole.p5_alt_left`, `Monopole.p5_alt_right`, `Monopole.p6_alt_left`, `Monopole.p6_alt_right`, `Monopole.p5_not_assoc`, `Monopole.p6_not_assoc`, `Monopole.p5_size`, `Monopole.p6_size`, `Monopole.p5_zero_div`, `Monopole.p6_zero_div`, `Monopole.oc_shell_closed`, `Monopole.hopf_forgets_turn`
+- **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (unifies: one picture of which sizes exist, what each keeps, and how a level could gain or lose a dimension; not derived, so it stays a bound). *Hinges on:* Would rise to 3 if the axioms forced the sphere (the number system derived), as Brennan hopes.
+- **Uses:** C129, C130
+- **Sources and notes:** Zorn 1931 and 1933 (split octonions, alternative rings); sextonions (Westbury 2006, Landsberg and Manivel 2006); Massey 1983 (cross products only in 3 and 7); Hurwitz 1898; Bott and Milnor 1958, Kervaire 1958 (division sizes); Adams 1960 (spheres with a multiplication), all unproven here; Hopf 1931; electroweak S³ × S¹ → S¹ as context only. Ours: reading the forgotten Hopf turn as axiom 2's own zero of turn; the 5-part table (novelty unsure).
 
 ### C72 · checked result · reframing
 

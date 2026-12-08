@@ -44,6 +44,30 @@ the idea was already in print, so that nobody reads a match with the literature 
   quaternions lose commuting and carry spin ½ (0.4.4); octonions lose full grouping, and a monopole test is under way.
 - *Known math:* the property lost at each doubling step (Cayley–Dickson) is known; that each loss matches a physical
   feature is his hypothesis, not a result.
+- *Tested (later on Dec 8, [0.4.4.4](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/README.md)):*
+  **holds in form, not derived.** Gaining: the operation's unit shell |1 + k a| = 1 is a closed sphere only on the
+  division levels (S⁰, S¹, S³, S⁷), and grains on it compose to grains on it (Lean for octonions), so if grains must
+  close into a sphere, the sphere picks the number system (Adams 1960, borrowed). Losing: the Hopf reading forgets
+  exactly a frame's own zero of turn (axiom 2), and picking a direction leaves a circle, the same form as S³ × S¹ → S¹.
+  Decay: lowering k fades structure (commutator like k, the charge like k²) but sheds no dimension, so it is not the
+  radioactivity pictured. Missing: why grains must close into a sphere, and what picks the direction.
+
+### Triple numbers and the hairy ball: "do we need it to fully work?"
+
+- *His words (math channel, Dec 8, from about 13:20 UTC):* "Could triple numbers model a magnetic monopole?", then
+  "A 3-part number which has been proven not to fully work, but do we need it to fully work? We can also use
+  octonions :)", "Test both"; "I was thinking of the hairy ball theorem"; "5, 6, 7 might even show up in certain
+  circumstances", "If they have a logical way to exist", "Test 5, 6 and 7".
+- *Context:* *(guess)* the doubling page had just shown octonions lose full grouping, and a monopole is the textbook
+  place where moves in space fail to group.
+- *Tried:* [0.4.4.4](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/README.md): the octonion grouping
+  gap against Jackiw's rule, a hand-made 3-part table that breaks grouping, and the best table of each size 1 to 8.
+- *Came out:* **yes, with bounds.** Octonions give Jackiw's uniform-charge rule exactly, with the charge outside space.
+  The 3-part number doesn't need to fully work: breaking grouping carries the charge, but the charge then points
+  somewhere in space, and the field it stirs has bald spots at the poles, the hairy ball made exact. 5 and 6 parts
+  exist inside the split octonions; 7 doesn't. Not a point monopole and no Dirac steps (kept as bounds).
+- *Known math:* Jackiw's 3-cocycle, octonion monopoles (Günaydin and Zumino) and the hairy ball theorem are known; the
+  charged 3-part table's bald spots and the 5-part table are ours (novelty unsure).
 
 ### "Octonions should fit"
 
