@@ -54,8 +54,10 @@ flagged axiom or a hand-built piece), **unproven** (used, not proved here).
 | Dual | rates, derivatives, first-order change; Galileo at s = 0 | C33 (jets, 7.2.9); the light ray s1 + mt | a move done twice is nothing (Δ = 0) | derived here (`move_dual`); in the join partly derived |
 | Quaternions | spin, turns in 3D, the half turn | `LawNonComm` (0.4.4); the Dirac four-part form (4.4.20.1, findings 16 to 19); 3.2 | moves stop commuting but still group | partly derived (`quaternions_in_join`) |
 | Grassmann | matter that can't share a state (Pauli exclusion); anticommuting rays | new here: two rays in the join, each squares to zero, they anticommute | swapping two moves flips the sign and repeating one kills it | partly derived (`grassmann_in_join`), new here; core since Dec 4, 16:04 (Brennan: "Add Grassmann") |
-| Octonions | no job inside the operation; outside it, 9 + 1 directions (G3 in 0.4.4) and Hopf invariant one (7.3.1) | 0.4.4 N1 (they fail to group) | your moves stop grouping: you have left the operation | bound, proved (`no_grouped_home`) |
-| Sedenions | extra walls (two non-zero values combine to the wall) | 0.4.4 N3 | never inside the operation | checked numerically (0.4.4) |
+| Biquaternions | the quaternions with a central i: Pauli matrices, 2×2 complex matrices, Lorentz boosts and turns together | new here: the quaternions plus space's central quarter turn (0.4.4.2) | you need turns and an i that commutes with everything | partly derived (`biquaternions_in_join`); core since Dec 8 (Brennan: "Add both") |
+| Vectors | directions in space; their product is dot plus wedge | the space flips s1, s2, s3 (4.4.20.1); C23 | you multiply two directions | partly derived (`vector_product`, `dot_part`, `wedge_part`); core since Dec 8 |
+| Octonions | the operation runs on them and groups two at a time; the last exceptional Jordan home (Albert algebra); outside it, 9 + 1 directions (G3 in 0.4.4) and Hopf invariant one (7.3.1) | 0.4.4 N1; 0.4.4.2 (doubling: they lose grouping because quaternions don't commute) | only two values meet at a time | bound, proved (`no_grouped_home`, `Doubling.oc_alt_left`, `Doubling.oc_not_assoc'`); as cell values they would need axiom 7 loosened |
+| Sedenions | extra walls: two values off the wall compose onto it, both at its real level | 0.4.4 N3; 0.4.4.2 | never inside the operation | proved (`Doubling.se_zero_divisor`, `se_zero_divisor_imaginary`) |
 | Tropical | the coldest view: sums become max or min | 9.3.2 (Maslov dequantization: ∘ₖ with a + b + 1/k is a semiring at every k); 8.3.4 (Liebig's law of the minimum); 3.4.1 | only the biggest term matters | unproven here (known math: Maslov, Litvinov) |
 | p-adic | graininess and divisibility; values that wrap round | 2.5 §4 (height of the formal group, Lubin–Tate); 1.1.5 (ping-pong valuations) | divisibility by a prime is the question | unproven here; axiom 6 says values don't wrap round, so mod-p values sit outside it |
 | Surreal | ordered infinities and infinitesimals | 0.2.3 (rung shape table), 0.3.5 (hyperexponentials in print) | you need sizes beyond every real | unproven, cited only; the dual unit is the operation's cheaper infinitesimal |
@@ -69,7 +71,8 @@ This is one step of the main workflow (CONTRIBUTING.md): **before you calculate,
 3. **Read Δ = p² + 4q** (for many moves, read the signs of their squares: +1, −1 or 0).
 4. **Pick the slice.** Δ < 0 complex, Δ = 0 dual, Δ > 0 split; non-commuting moves that still group, quaternions or the
    whole join; moves that anticommute and square to zero, Grassmann.
-5. **If a move fails to group**, you are in octonion territory and outside the operation: say so and stop.
+5. **If a move fails to group**, you are in octonion territory and outside the operation: say so and stop. If it
+   still groups two at a time, the operation runs there on octonions ([0.4.4.2](../0_4_4_2__doubling/README.md)).
 6. **Read results back as reals** (the size x² + p·x·y − q·y² multiplies, `psize_mul`, so a readout is just a number).
 
 Worked examples, all from results we already have:

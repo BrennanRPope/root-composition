@@ -70,6 +70,11 @@ The Jordan identity (X•Y)•(X•X) = X•(Y•(X•X)) holds on octonions (`o
 product does not group, even for quaternions: (i•i)•j = −j but i•(i•j) = 0 (`qt_jordan_not_grouped`). That is the
 quantum form where grouping can matter.
 
+This picks up [0.4.7](../../0_4_7__operation-on-exceptionals/README.md) (Nov 30), which put the operation on the 3×3
+Hermitian matrices with Jordan's product, found it fails to group already for real ones (by k² times a turn of F4),
+and found its wall is Freudenthal's cubic norm. What is new here: the symmetric operation *is* the Jordan product through
+the lift, proved in Lean for octonions, and the edge of the table below.
+
 The Jordan–von Neumann–Wigner classification says the only "exceptional" quantum algebra is the 3×3 Hermitian
 octonion matrices (the Albert algebra). Checked exactly:
 
@@ -105,6 +110,8 @@ without a light cone. Whether that has a physical reading is open; nothing here 
   vague; the step identity pinned it to ab versus ba.
 - The third loss (two at a time) comes from the same pattern one level up: with x = (a, 0), y = (0, b), z = (c, 0),
   the two-at-a-time gaps add to (0, the level's grouping gap). Checked, not in Lean.
+- 0.4.7 had already built the octonions by doubling (numerically) and found the operation's gap on them is k² times
+  the associator; this page proves that in Lean and adds the reason at each step.
 - The Jordan test: the symmetric operation turned out to equal the Jordan product through the lift at every level,
   sedenions included, so Jordan alone doesn't see the sedenion loss. The 3×3 matrices do.
 - The sedenion wall test: the first hope was that their zero divisors are the split light cone again. They aren't (sizes
