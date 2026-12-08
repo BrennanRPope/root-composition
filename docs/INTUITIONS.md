@@ -11,6 +11,28 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 8, 2026
 
+### A wild idea: time's arrow is growth, and the universe grows because time passes
+
+- *His words (voice call, Dec 8, about 20:25 UTC; cleaned up from speech recognition):* "the passage of time and
+  time's arrow has to do with growth. And the universe is expanding because time is passing"; "I don't think it's an
+  option for the universe to shrink again... It gets bigger and bigger"; if things did shrink, "it's not going to
+  reverse time... it'll be this whole new regime"; "maybe there's a different numbering system for an expanding
+  universe versus a shrinking universe." He thinks it would predict dark energy, and he called it a wild idea. On
+  saving it (20:30 UTC): "I actually really like speculation. I think speculation is where all the raw ideas come
+  from... this is the birthplace of ideas."
+- *Status:* **untested speculation**, kept as a raw idea.
+- *The maths it leans on:* on dial 1, a ∘ b = a + b + ab, so growths compose like AND (slopes multiply, no ceiling).
+  Two shrinkages a = −p, b = −q give a ∘ b = −(p + q − pq), and p + q − pq is the probability rule for "p or q". So
+  growth composes without bound above, while shrinkage stops at −1 (the wall). That growth and shrinkage compose by
+  different rules fits his "whole new regime"; it does not yet show which one time follows.
+- *Context:* *(guess)* the day's work on number systems and on which system a problem's moves pick, and the
+  continued-fractions call it came up on.
+- *Tried:* nothing yet. Open tests: give dark energy's size, or say whether it changes over time (DESI's 2024–2025
+  results hint that it weakens); the idea bets that the expansion never turns into a contraction.
+- *Known math and physics:* tying time's arrow to cosmic expansion is old: Gold (1962) proposed that the arrow follows
+  the expansion, and Muller (*Now*, 2016) proposed that time itself grows with space. The AND/OR reading of the
+  operation is ours.
+
 ### Prime exponents may be more intuitive than decimals, and the operations simpler
 
 - *His words (voice call, Dec 8, about 18:52 UTC):* "I think it might be more intuitive to work that way than with these decimals", "specifically, I think the operations just might be simpler", and "My only concern here is verbosity."
