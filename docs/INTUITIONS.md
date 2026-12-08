@@ -11,6 +11,19 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 8, 2026
 
+### Reality lives in every number system: "its properties can be explored through logic"
+
+- *His words (main chat, Dec 8, 13:25 UTC):* "My hypothesis is that reality lives in every numbering system, and its
+  properties can be explored through logic".
+- *Context:* *(guess)* the same morning the doubling ladder ran from fractions to sedenions, the recipe thread mapped
+  every grouping table, and axiom 7's readings were tested; each new system seemed to bring a physical feature with it.
+- *Tried:* nothing aimed at it yet. **Untested.**
+- *The pattern so far:* each number system gives up one property, and each lost property lines up with something
+  physical: complex values lose order and carry phase (turns, C61); split values lose division at the light wall (C47);
+  quaternions lose commuting and carry spin ½ (0.4.4); octonions lose full grouping, and a monopole test is under way.
+- *Known math:* the property lost at each doubling step (Cayley–Dickson) is known; that each loss matches a physical
+  feature is his hypothesis, not a result.
+
 ### "Octonions should fit"
 
 - *His words (main chat, Dec 8, around 08:00 UTC):* "Octonions should fit", then "Try the doubling". Later, on
@@ -1071,6 +1084,8 @@ Bell at the heart and the cosine derived.**
 
 ## Not yet tested
 
+- **Reality lives in every number system, and its properties can be explored through logic**, Dec 8, 2026 (full entry
+  under Dec 8 above).
 - **A particle is a knotted wave on the lattice**, Dec 2, 2026 (full entry under Dec 2 above).
 - **Gravity is quantum, with a small-scale mechanism; there may be "another level below quantum"**, Dec 1 call (background
   to the hunt above).
