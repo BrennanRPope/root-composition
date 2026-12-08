@@ -92,6 +92,12 @@ Folder: [topics/0__trunk/](topics/0__trunk/).
 |---|---|---|
 | **0.8-O** | Knock out the axioms one at a time (Dec 2, Brennan: "All three"): C75's frozen particles rerun with each axiom removed. The freezing needs axioms 2, 3, 6 and 7 on a grain; the patches 4 and 5 don't lift it. A shared clock frees far pairs only by screening gravity (range 1/√h); real or quaternion values remove the particles instead of freeing them. A map of which key results use which axioms. 10 checks. | [folder](topics/0__trunk/0_8__knock-out/) |
 
+### 0.9 Fractions underneath
+
+| Code | Page | Links |
+|---|---|---|
+| **0.9-O** | Fractions underneath (Dec 8, Brennan: "Let's correct the smoothness assumption next"): where the axioms and results assume real numbers, and what holds on fractions alone. Turns and boosts stay exact (relativity holds exactly), exact boosts come within 2/N of every speed, and √2, √3, half light speed, the eighth turn and Tsirelson's 2√2 become limits only; a finite grid, unlike fractions, loses exact boosts. A proposal to read axioms 6 and 7 over fractions waits for his word. 18 checks, 25 Lean theorems. | [folder](topics/0__trunk/0_9__fractions-underneath/) · `Lean_0_9__FractionCore` |
+
 ## 1 Dials
 
 Folder: [topics/1__dials/](topics/1__dials/).

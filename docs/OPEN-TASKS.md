@@ -55,11 +55,11 @@ Each would be unblocked once one claim it uses is proved. Proving that one first
 - **C80** waits on **C69**: Whole-frame sync kept fair to relabelling at every order has Einstein's equation as its field equation, so empty space needs rulers e^(2U − cU²) with c = 1/2, the spinning hole is Kerr's and rings as GW250114 did; the exponential patch is that frame plus gravity's own energy counted again as a negative source.
 - **C81** waits on **C80**: Of Lovelock's conditions for Einstein's equation, the axioms give a metric with one time direction, locality, fairness to turning each frame (no shared clock forces loop turns over a plain sync sum, which fails) and to renaming cells; smoothness and second order hold only far above the cell; four dimensions follows from complex values (C82); fairness to sliding points in 4D stays unproven.
 
-## 3. Open pages: 271 pages with a named gap
+## 3. Open pages: 272 pages with a named gap
 
 Each page marked O on the [tree](TREE.md) says what is missing near its top. Anyone may pick one up.
 
-<details><summary>Branch 0: 15 open pages</summary>
+<details><summary>Branch 0: 16 open pages</summary>
 
 - [0.2.6](../topics/0__trunk/0_2_6__decrement-paths/README.md) Decrement paths: a timing assumption is a path through the cube
 - [0.3.5](../topics/0__trunk/0_3_5__named-functions/README.md) Named functions: the hypernatural pair, what each shape carries, and the names that already exist
@@ -76,6 +76,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 - [0.4.9.1](../topics/0__trunk/0_4_9__conjugacy/0_4_9_1__survey/README.md) The conjugacy survey: every kind of view change, and the space of dials (Nov 30, 2026)
 - [0.6](../topics/0__trunk/0_6__operation-history/README.md) a history of the operation a ∘ₖ b = a + b + k·ab, before this repo
 - [0.8](../topics/0__trunk/0_8__knock-out/README.md) Knock out the axioms one at a time: what freezes the particles, and what each result needs
+- [0.9](../topics/0__trunk/0_9__fractions-underneath/README.md) Fractions underneath: what stays exact and what becomes a limit (Dec 8, 2026)
 
 </details>
 

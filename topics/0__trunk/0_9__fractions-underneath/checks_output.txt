@@ -1,0 +1,19 @@
+PASS 1a every fraction t gives a turn c² + s² = 1 exactly
+PASS 1b products of fraction turns stay exact turns
+PASS 2a every fraction half-speed gives a boost g² - h² = 1 exactly
+PASS 2b boosts keep t² - x² exactly
+PASS 2c half-speeds compose by velocity addition (s + t)/(1 + st), 198/198 pairs exact
+PASS 2d the speed of half-speed t is 2t/(1 + t²)
+PASS 3 N = 10: exact speeds sp(k/N) leave no gap wider than 2/N (widest 0.19802)
+PASS 3 N = 100: exact speeds sp(k/N) leave no gap wider than 2/N (widest 0.02000)
+PASS 3 N = 1000: exact speeds sp(k/N) leave no gap wider than 2/N (widest 0.00200)
+PASS 4a half light speed approached: gaps ['5.0e-02', '3.3e-03', '8.2e-05'] shrink, never 0
+PASS 4b eighth turn approached: |cos - sin| falls to 8.8e-07, never 0
+PASS 4c Tsirelson's 2√2 approached by fractions to 9.4e-14, never hit
+PASS 4d no fraction a/b (b < 200) squares to 2, 3 or 8
+PASS 5 n steps of the operation at dial 1/n give the weight (1 + 1/n)^n exactly, closing on e like e/(2n): n=10 gap 1.25e-01 (e/2n 1.36e-01), n=100 gap 1.35e-02 (e/2n 1.36e-02), n=1000 gap 1.36e-03 (e/2n 1.36e-03)
+PASS 6 mod 13 there are exactly 12 boosts (finitely many, p - 1 = 12), fractions have infinitely many
+PASS 7a |(1 + i)/2|² = 1/2 exactly
+PASS 7b ½[[1+i, 1−i], [1−i, 1+i]] is exactly unitary and splits each state 50/50
+PASS 8 fraction settings give CHSH values below 2√2, closing in: 2.5e-03, 2.2e-04, 5.6e-07
+ALL PASS
