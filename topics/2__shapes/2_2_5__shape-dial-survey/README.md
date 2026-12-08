@@ -332,6 +332,14 @@ law in spin terms.*
 - **The operation.** A spin uniform in the n-dimensional p-ball, read along one axis, has weight (1 − |x|ᵖ)^a with
   a = (n − 1)/p. Its field function G(s) = ∫₀¹ (1 − xᵖ)^a cos(sx) dx has all its zeros on the Lee–Yang line
   **exactly when a ≤ p, that is n ≤ 1 + p²**, unless p is an even whole number, where it holds for every a.
+- **Where it sits in the operation** (added Dec 8, 2026, at Brennan's "order is a choice"). The weight lives in the
+  one-centre setting. On dial k = 1 the operation is u ∘ v = u + v + uv, so 1 + (u ∘ v) = (1 + u)(1 + v), and with
+  u = −xᵖ the a-fold composite u ∘ u ∘ … ∘ u is (1 − xᵖ)^a − 1. So **(1 − xᵖ)^a = 1 + (−xᵖ composed with itself a
+  times)**: exact for whole a (that is n = 1 + p·a), and for other a ≥ 0 read through the lift as (1 + u)^a − 1, which is
+  defined because 1 + u = 1 − xᵖ > 0 on [0, 1). Every copy is the same element, so order can't matter here. This places
+  the rule; it doesn't prove it: the proof below uses Pólya's and Laguerre's tools, not the operation.
+- **Open, unproven: does composition explain the a ≤ p cutoff?** The cutoff comes from the kink of |x|ᵖ at the centre
+  (next point), not from anything the operation is known to do. No lead yet on reading it through the operation.
 - **Why.** Far out, G is a wave coming from the rim, of size s^−(a+1), plus a steady push from the centre, where |x|ᵖ has
   a kink, of size a Γ(p+1) sin(πp/2) s^−(p+1). If a > p the push wins past a crossover that the formula predicts, G stops
   changing sign, and zeros must leave the line. At even whole p there is no kink and no push.

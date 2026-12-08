@@ -15,6 +15,22 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-08 21:55 · wording only: order is a choice
+
+- **What changed:** no axiom or core result was added, widened, flagged, unflagged, retired or swapped. Heading 2.2 now
+  opens with one framing line: one centre, order doesn't matter; different centres, order matters; both are settings of
+  the same operation. The README gained a short Scope section saying the same.
+- **Why:** Brennan, Dec 8, 2026, on a call: "order is a choice"; on the change, "If that helps the review process see
+  that those are connected"; and "I just wanna make sure the scope is clearly represented in the repo."
+- **Fixed:** both reviews read the Lee–Yang result as unrelated to the operation; the framing shows where it sits (the
+  one-centre setting) without claiming the operation proves it.
+- **Broke or put at risk:** none known yet. No proof, check or label moved.
+- **Pages and claims affected:** README.md, docs/AXIOMS.md 2.2, topics/2__shapes/2_2_5__shape-dial-survey (N3),
+  docs/INTUITIONS.md. No claim rows changed.
+- **Commit:** this push.
+
+---
+
 ### 2026-12-08 21:40 · wording only: what the core results rest on, said plainly
 
 - **What changed:** no axiom or core result was added, widened, flagged, unflagged, retired or swapped. Three core

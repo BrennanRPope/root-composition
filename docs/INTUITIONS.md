@@ -11,6 +11,22 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 8, 2026
 
+### Order is a choice
+
+- *His words (voice call, Dec 8, about 21:40 UTC; cleaned up from speech recognition):* "order is a choice"; he isn't
+  saying the theory covers only the cases where order matters. On writing it into the repo: "If that helps the review
+  process see that those are connected", and "I just wanna make sure the scope is clearly represented in the repo."
+- *Context:* three reviews that day read the Lee–Yang rule on the ℓp ball as unrelated to the operation, and the
+  review fixes said plainly that it doesn't use the operation.
+- *Tried:* a framing line in [AXIOMS.md](AXIOMS.md) 2.2, a Scope section in the README, and on the
+  [shape-dial survey](../topics/2__shapes/2_2_5__shape-dial-survey/README.md) (N3) the identity
+  (1 − xᵖ)^a = 1 + (−xᵖ composed with itself a times) on dial 1, which puts the Lee–Yang weight in the one-centre setting.
+- *How it came out:* **right as framing.** One centre (one dial) gives commuting elements, different centres give order
+  that matters, and both are the same operation. It places the Lee–Yang rule but doesn't prove it; whether composition
+  explains its a ≤ p cutoff is open and unproven.
+- *Known math:* that affine maps commute exactly when they share a fixed point (or are both translations) is classical;
+  the identity is the binomial power written through the operation's lift. The framing is ours.
+
 ### A wild idea: time's arrow is growth, and the universe grows because time passes
 
 - *His words (voice call, Dec 8, about 20:25 UTC; cleaned up from speech recognition):* "the passage of time and

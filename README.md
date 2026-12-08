@@ -20,6 +20,7 @@ and follows that rule through mathematics and physics to see how much it explain
 
 ## Contents
 
+- [Scope](#scope)
 - [The guiding principle: an idea, not a catalog](#the-guiding-principle-an-idea-not-a-catalog)
 - [It starts with y = mx + b](#it-starts-with-y--mx--b)
 - [Why "a map of maps"](#why-a-map-of-maps)
@@ -34,6 +35,20 @@ and follows that rule through mathematics and physics to see how much it explain
 - [Finding your way around](#finding-your-way-around)
 - [How to contribute](#how-to-contribute)
 - [Cite, credits and license](#cite-credits-and-license)
+
+## Scope
+
+One operation, two settings: order is a choice (Brennan, Dec 8, 2026).
+
+- **One centre, order doesn't matter.** Elements on one dial all hold the same point fixed (−1/k), so they commute, and the operation is ordinary multiplication in shifted units (C01, C02; [axioms page](docs/AXIOMS.md), 2.1 and 2.2).
+- **Different centres, order matters.** Straight lines y = mx + b with different fixed points, mixed dials, quaternions and frames compose in an order that matters, and the core results run unchanged there ([axioms page](docs/AXIOMS.md), 2.2).
+
+What it reaches, with the labels the work has earned:
+
+- **Number systems:** a problem's moves pick its number system (complex, split, dual, quaternions); proved in Lean (C115, [number jobs](topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/)).
+- **Lee–Yang on the ℓp ball:** a rule that may be new. It sits in the one-centre setting, but the proof uses Pólya's and Laguerre's tools, not the operation, and whether the operation explains its cutoff is open ([shape-dial survey](topics/2__shapes/2_2_5__shape-dial-survey/README.md), section N3).
+- **Physics models:** speeds, frames, complex values and the tensor product, built on axioms chosen so that known physics comes out. Lean proves the ingredients; the step from the axioms to each result is argued on its page ([axioms page](docs/AXIOMS.md), section 2).
+- **Where it stops:** the negative results are kept ([axioms page](docs/AXIOMS.md), Limits and section 6).
 
 ## The guiding principle: an idea, not a catalog
 
