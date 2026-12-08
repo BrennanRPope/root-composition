@@ -41,7 +41,7 @@ Rigor says how sure we are; importance says how much a row matters (Brennan, Dec
 |---|---|---|---|---|---|
 | C38 | checked result | bound | On 0/1 bits the operation stays a bit only at k = −1 (union) and k = −2 (symmetric difference), with no path between … | Base 2 (union at k = −1 and symmetric difference at k = −2 on one dial, with the method's barrier as an equation of the operation) + famous-problem lift (Frankl's union-closed sets). | The lift counts the reading, not progress: it does not move past 0.382. A dial-based method that does would make it a result, not a reading. |
 
-By importance: 8 at 0 (foundation), 25 at 1 (restates), 77 at 2 (unifies), 13 at 3 (core). 8 of the 13 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 83 scores hinge on open work; each says how in its entry below.
+By importance: 8 at 0 (foundation), 26 at 1 (restates), 79 at 2 (unifies), 13 at 3 (core). 8 of the 13 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 85 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -55,6 +55,7 @@ The few theorems to read first, all proved in Lean. The same list is [headlines.
 - **C115** (importance 2) The problem's moves pick the number system: a move with u² = p·u + q carries the operation in a plane that is complex if p² + 4q < 0, dual if it is 0 and split if it is a non-zero square; and the built four-part join holds every associative system the theory uses as a slice along one move: split, complex, dual, the quaternions and a Grassmann pair.
 - **C117** (importance 2) The Cartesian product is the operation's cross term: picking from A, from B or from both counts (1+a)(1+b) − 1 = a ∘₁ b, so |A × B| is dial 1 minus dial 0, and dial k is k labelled kinds of 'both', with k(a ∘ₖ b) = (ka) ∘₁ (kb).
 - **C118** (importance 2) Power sets compose by the operation at dial 1: the subsets of A ⊔ B are pairs of subsets, so the nonempty-subset counts 2^(a+b) − 1 = (2^a − 1) ∘₁ (2^b − 1), and n single items compose to 2^n − 1, the nonempty corners of the n-cube.
+- **C124** (importance 2) The operation keeps exactly the tables that group: on any additive group with any distributive table T, a ∘ b = a + b + T(a, b) groups exactly when T does, is order-free exactly when T is, has 0 as its do-nothing value with no unit in the table, and gives the table back, so the operation can't make a number system's table, it only tests it for grouping.
 
 ## The ladder
 
@@ -62,12 +63,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 52 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **theorem** | 55 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
 | **checked result** | 67 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 2 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 17 known, 92 known results read through the operation, 8 not found in print, 6 unsure. 65 are bounds. Write-ups: 116 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 18 known, 94 known results read through the operation, 8 not found in print, 6 unsure. 66 are bounds. Write-ups: 119 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -88,6 +89,9 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C115 | theorem | 2 | ready | reframing | The problem's moves pick the number system: a move with u² = p·u + q carries the operation in a plane that is complex … | C02, C07, C10, C33, C114 |
 | C116 | theorem | 1 | ready | known, bound | No grouped home holds the octonions: the operation at k = 1 fails to group on the octonion units e1, e2, e4, so no … | C115 |
 | C123 | theorem | 2 | ready | reframing, bound | With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame close, half-speeds compose by the … | C10, C109, C122 |
+| C124 | theorem | 2 | ready | reframing | The operation keeps exactly the tables that group: on any additive group with any distributive table T, a ∘ b = a + b … | C115, C116 |
+| C125 | theorem | 2 | ready | reframing, bound | Over fractions one new unit u² = p·u + q has two non-zero values multiplying to zero exactly when Δ = p² + 4q is the … | C115, C123 |
+| C126 | theorem | 1 | ready | known | The grade-flip step, a new unit e with e² = s anticommuting with the odd part, keeps every law it needs, so from the … | C124, C115 |
 | C23 | checked result | 3 | ready | unsure, bound | The operation runs unchanged on matrices, number systems and tensors, and allows every signature without choosing one; … | C05, C06, C07 |
 | C99 | checked result | 2 | ready | reframing, bound | Knocking out one axiom at a time, the frozen particles of C75 need axioms 2, 3, 6 and 7 on a grain (square, cubic or … | C75, C78, C82 |
 
@@ -327,6 +331,9 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
         C112 [theorem, reframing, bound] Flagged axiom 6 follows from axiom 7's reading on one dial for values that never wrap …   (also uses C104, C111)
         C115 [theorem, reframing] The problem's moves pick the number system: a move with u² = p·u + q carries the …   (also uses C07, C10, C33, C114)
             C116 [theorem, known, bound] No grouped home holds the octonions: the operation at k = 1 fails to group on the …
+            C124 [theorem, reframing] The operation keeps exactly the tables that group: on any additive group with any …   (also uses C116)
+                C126 [theorem, known] The grade-flip step, a new unit e with e² = s anticommuting with the odd part, keeps …   (also uses C115)
+            C125 [theorem, reframing, bound] Over fractions one new unit u² = p·u + q has two non-zero values multiplying to zero …   (also uses C123)
         C117 [theorem, reframing, write-up draft] The Cartesian product is the operation's cross term: picking from A, from B or from both …   (also uses C03)
             C118 [theorem, reframing, write-up draft] Power sets compose by the operation at dial 1: the subsets of A ⊔ B are pairs of …   (also uses C02)
         C119 [theorem, reframing, bound] Flagged axiom 6 follows from axiom 2 read as 'a frame's zero is its own': a turn whose …   (also uses C112)
@@ -955,6 +962,39 @@ With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame cl
 - **Importance 2 (unifies):** Base 2 (a sharp edge: no axiom assumes a continuum, relativity stays exact on fractions, and the values that become limits are named; bounds stop at 2). *Hinges on:* Adopted Dec 8, 07:53 (Brennan: "Switch them"). Would rise if the limit statements for exponentials and Fourier integrals (C40, C61, C109) were proved in Lean as bounded limits too.
 - **Uses:** C10, C109, C122
 - **Sources and notes:** Rational points on the circle and hyperbola (Diophantus; the half-angle substitution); density of the rational Lorentz group; irrationality of √2 and √3 by descent (Euclid); (1 + 1/n)^n → e (Euler). Ours: reading them as the fraction core under axioms 6 and 7, with smooth statements as bounded limits.
+
+### C124 · theorem · reframing
+
+The operation keeps exactly the tables that group: on any additive group with any distributive table T, a ∘ b = a + b + T(a, b) groups exactly when T does, is order-free exactly when T is, has 0 as its do-nothing value with no unit in the table, and gives the table back, so the operation can't make a number system's table, it only tests it for grouping.
+
+- **Page:** [0.4.4.2-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__number-recipe/README.md) The number recipe: how a number system is built, and where the operation stops it (Dec 8, 2026) (write-up ready)
+- **Lean:** `NumberRecipe.circ_assoc_iff`, `NumberRecipe.circ_comm_iff`, `NumberRecipe.T_zero_left`, `NumberRecipe.circ_zero`, `NumberRecipe.table_from_circ`, `NumberRecipe.dial_groups_iff`, `NumberRecipe.lift`
+- **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__number-recipe/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__number-recipe/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (unifies): one theorem says which number systems the operation can carry (every grouped table, and only those), and why the octonions, Lie and Jordan tables fall outside. *Hinges on:* Would rise if it settled a physics question about which algebra a theory of everything may use (e.g. whether an exceptional Jordan model can carry the operation).
+- **Uses:** C115, C116
+- **Sources and notes:** The circle composition of ring theory (Perlis 1942, Jacobson 1945) and adjoining a unit are classical. Ours: stated for any table with the dial folded in, and read as the operation's verdict on number systems: grouping is its only filter, so 'can it build all of them' becomes 'which tables group'. Brennan, Dec 8: "It feels like we should be able to build all of them."
+
+### C125 · theorem · reframing · bound
+
+Over fractions one new unit u² = p·u + q has two non-zero values multiplying to zero exactly when Δ = p² + 4q is the square of a fraction, so there is a fourth case besides complex, dual and split: Δ > 0 not a square (u² = 2) is a field with no wall, whose light cone is reached only as a limit, Pell values missing it by 1/y².
+
+- **Page:** [0.4.4.2-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__number-recipe/README.md) The number recipe: how a number system is built, and where the operation stops it (Dec 8, 2026) (write-up ready)
+- **Lean:** `NumberRecipe.wall_iff`, `NumberRecipe.root2_no_wall`, `NumberRecipe.pell_step`, `NumberRecipe.pell_gap`
+- **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__number-recipe/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__number-recipe/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (a sharp edge: over fractions the light wall needs Δ to be a square, so a positive Δ alone gives no wall; bounds stop at 2).
+- **Uses:** C115, C123
+- **Sources and notes:** Quadratic fields Q(√d) and Pell's equation (Lagrange 1768); split versus field for a quadratic algebra over Q is classical. Ours: the correction to C115's three-way sort once axioms 6 and 7 read over fractions (C123); a wording change to AXIOMS 2.3 is proposed on the page and waits for Brennan's yes.
+
+### C126 · theorem · known
+
+The grade-flip step, a new unit e with e² = s anticommuting with the odd part, keeps every law it needs, so from the fractions any list of squares (+, − or 0) builds a grouped number system at every size, every Clifford algebra over Q, quaternions and Grassmann included, and the operation groups on each at every dial.
+
+- **Page:** [0.4.4.2-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__number-recipe/README.md) The number recipe: how a number system is built, and where the operation stops it (Dec 8, 2026) (write-up ready)
+- **Lean:** `NumberRecipe.double_laws`, `NumberRecipe.cl_groups`, `NumberRecipe.double_unit_sq`, `NumberRecipe.double_anticomm`, `NumberRecipe.double_comm_even`, `NumberRecipe.new_unit_odd`, `NumberRecipe.old_unit_stays`, `NumberRecipe.quaternions`, `NumberRecipe.qmul_is_cl`, `NumberRecipe.cl_circ_groups`
+- **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__number-recipe/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__number-recipe/checks.py) (by hand)
+- **Importance 1 (restates):** Base 1 (restates): the Clifford construction is classical; here it is the reach of the recipe at every size. *Hinges on:* Would rise if Bott's period 8 were proved in Lean, so the landscape's matrix row moved to derived.
+- **Uses:** C124, C115
+- **Sources and notes:** Clifford algebras and their recursive construction (Clifford 1878; Lounesto 2001); Bott periodicity (Atiyah, Bott and Shapiro 1964, cited and checked numerically only). Ours: built in core Lean over fractions by one repeated step, set beside the conjugation step that stops grouping at the octonions (C116), as the operation's answer to building every number system.
 
 ### C71 · theorem · known · bound
 

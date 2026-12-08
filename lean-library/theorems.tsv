@@ -1196,6 +1196,75 @@ FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.psize_mul	propext, Class
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.quaternions_in_join	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.space_i	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.split_in_join	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Biadd.add_left	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Biadd.add_right	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.add_mul	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.fl_add	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.fl_fl	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.fl_mul	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.fl_neg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.fl_one	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.fl_sm	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.fl_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.mul_add	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.mul_assoc	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.mul_neg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.mul_one	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.mul_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.neg_mul	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.one_mul	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.sm_add	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.sm_mul_l	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.sm_mul_r	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.sm_neg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.sm_sm	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.sm_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Laws.zero_mul	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Pair.add_x	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Pair.add_y	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Pair.ext	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Pair.ext_iff	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Pair.neg_x	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Pair.neg_y	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Pair.ns_x	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Pair.ns_y	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Pair.sub_x	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Pair.sub_y	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Pair.zero_x	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Pair.zero_y	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Pair.zs_x	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Pair.zs_y	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.Sys.laws	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.T_zero_left	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.add_zero_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.additive_neg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.additive_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.circ_assoc_iff	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.circ_comm_iff	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.circ_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.cl_circ_groups	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.cl_groups	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.dial_groups_iff	
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.double_anticomm	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.double_comm_even	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.double_laws	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.double_unit_sq	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.geo_mul	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.lift	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.new_unit_odd	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.old_mul	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.old_unit_stays	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.ordinary_wall	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.padic_inverse	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.padic_inverse_dvd	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.pell_gap	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.pell_step	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.qmul_is_cl	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.quaternions	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.root2_no_wall	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.size_zero_root	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.table_from_circ	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_2__NumberRecipe	NumberRecipe.wall_iff	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.assoc	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.circ_zero	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.full_turn_home	propext, Classical.choice, Quot.sound

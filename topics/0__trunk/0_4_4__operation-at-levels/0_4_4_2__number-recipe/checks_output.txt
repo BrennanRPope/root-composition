@@ -1,0 +1,21 @@
+PASS operation's grouping defect = k^2 x table's grouping defect (40 random 3-unit tables, fraction dials)
+PASS operation's order defect = k x table's order defect (same tables)
+PASS 0 is the operation's do-nothing value on a table with no unit (last random table)
+PASS the table is read back from the operation: ab = (a o b - a - b)/k
+PASS zero divisors found exactly when Delta = p^2 + 4q is a square (49 planes, p, q in -3..3; integer Delta)
+PASS the fourth case occurs: Delta > 0 but not a square, a field (18 planes, e.g. [(-3, -1, 5), (-3, 1, 13), (-3, 2, 17)])
+PASS wall_iff witness: (t + p - 2u)(t - p + 2u) = 0 for p = 1, q = 2, t = 3
+PASS Pell step keeps x^2 - 2y^2 = 1 (9 terms: [(1, 0), (3, 2), (17, 12), (99, 70)] ...)
+PASS slope^2 misses 2 by exactly 1/y^2 on every Pell value, so it tends to the cone and never reaches it
+PASS grade-flip step groups on every basis triple, all 84 signatures with 1 to 3 units, squares in {-1,0,1,2}
+PASS cl [-1, -1] is the quaternions: i^2 = j^2 = k^2 = ijk = -1
+PASS cl [0, 0] is the Grassmann numbers on two generators: each unit squares to 0, they anticommute, product nonzero
+PASS the operation at dial 5/3 groups on every basis triple of Cl(2,1)
+PASS Bott table: trace-form signature of Cl(p,q) matches the cited type (R, C, H or a double) for all p + q <= 5 (20 algebras)
+PASS conjugation twist (doubling) groups at 2 and 4 units and fails at 8 and 16: [True, True, False, False]
+PASS grade-flip twist groups at 2, 4, 8 and 16 units: [True, True, True, True]
+PASS (1 + x)(1 - x + ... ) = 1 - (-x)^n (x in -5..5, n up to 8)
+PASS at dial p the truncated undo leaves a o b divisible by p^m (p in 2,3,5; a in 1,2,4,7; m up to 6)
+PASS ordinary size of that remainder grows ([3, 9, 27, 81]): the undo is a p-adic limit, not an ordinary one
+PASS ordinary distance: the wall -1/k is a fraction that absorbs every value (k = 3/2, several b)
+20 of 20 checks pass

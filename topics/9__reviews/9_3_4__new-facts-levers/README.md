@@ -299,6 +299,18 @@ index sum. Not found stated; Saari and Urenko (1984) treat real Newton as a circ
   continuation argument that no Jensen polynomial meets a double-root wall, which is the de Bruijn–Newman question
   (Λ ≥ 0, Rodgers–Tao). **Restatement, not a lead.** Nothing touches the other problems.
 
+## 12. One lever from the number recipe (Dec 8)
+
+**L15. The operation keeps exactly the tables that group** ([0.4.4.2](../../0__trunk/0_4_4__operation-at-levels/0_4_4_2__number-recipe/README.md), C124),
+with the four-plane split over fractions (C125). The theorem itself is the classical circle composition read for any
+table; the framing as a test on number systems is ours.
+
+- **Quantum gravity and the theory of everything.** It gives a hard filter on candidate algebras: an exceptional
+  Jordan model (the Albert algebra) or an octonion model can't carry the operation, since neither table groups, while
+  any Clifford algebra can. That sorts proposals, it doesn't pick one. **A filter, not a lead** until a physics test
+  needs it (the octonion and Jordan work tests it).
+- **Millennium problems.** Nothing touches them. **No lead.**
+
 ## The polishing step
 
 Three roots are recomputed with mpmath at 30 digits (checks P1–P3): √6 − 3, (√5 − 3)/2 = −1/φ², and the five-region

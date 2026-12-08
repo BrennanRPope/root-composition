@@ -24,6 +24,7 @@ code	status	path	title	also_at	fit
 0.4.3	O	topics/0__trunk/0_4_3__semiring-audit	Semiring audit: where our proofs already use semirings without naming them		
 0.4.4	O	topics/0__trunk/0_4_4__operation-at-levels	The operation at more levels: matrices, number systems, tensors (Nov 30, 2026)	3.2, 3.3, 4.1	
 0.4.4.1	S	topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs	Number jobs: the problem's moves pick the number system (Dec 4, 2026)	7.1.4	
+0.4.4.2	S	topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__number-recipe	The number recipe: how a number system is built, and where the operation stops it (Dec 8, 2026)	7.1.4	
 0.4.5	O	topics/0__trunk/0_4_5__operation-across-lie-families	The operation across the Lie families: what is already known (Nov 30, 2026)	7.1.3	
 0.4.5.1	O	topics/0__trunk/0_4_5__operation-across-lie-families/0_4_5_1__su3	The operation on SU(3), the strong-force symmetry (Nov 30, 2026)		
 0.4.5.2	O	topics/0__trunk/0_4_5__operation-across-lie-families/0_4_5_2__symplectic	The operation on the symplectic family Sp(2n) (Nov 30, 2026)	7.1.3, 3.4	
