@@ -41,7 +41,7 @@ Rigor says how sure we are; importance says how much a row matters (Brennan, Dec
 |---|---|---|---|---|---|
 | C38 | checked result | bound | On 0/1 bits the operation stays a bit only at k = −1 (union) and k = −2 (symmetric difference), with no path between … | Base 2 (union at k = −1 and symmetric difference at k = −2 on one dial, with the method's barrier as an equation of the operation) + famous-problem lift (Frankl's union-closed sets). | The lift counts the reading, not progress: it does not move past 0.382. A dial-based method that does would make it a result, not a reading. |
 
-By importance: 8 at 0 (foundation), 25 at 1 (restates), 76 at 2 (unifies), 13 at 3 (core). 8 of the 13 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 82 scores hinge on open work; each says how in its entry below.
+By importance: 8 at 0 (foundation), 25 at 1 (restates), 77 at 2 (unifies), 13 at 3 (core). 8 of the 13 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 83 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -62,12 +62,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 51 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **theorem** | 52 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
 | **checked result** | 67 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 2 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 17 known, 91 known results read through the operation, 8 not found in print, 6 unsure. 64 are bounds. Write-ups: 115 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 17 known, 92 known results read through the operation, 8 not found in print, 6 unsure. 65 are bounds. Write-ups: 116 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -87,6 +87,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C08 | theorem | 1 | ready | reframing | On the fused hyperoperation ladder, rung n is commutative exactly at n = 1, 2, associative exactly at n = 1, 2, has an … | C01 |
 | C115 | theorem | 2 | ready | reframing | The problem's moves pick the number system: a move with u² = p·u + q carries the operation in a plane that is complex … | C02, C07, C10, C33, C114 |
 | C116 | theorem | 1 | ready | known, bound | No grouped home holds the octonions: the operation at k = 1 fails to group on the octonion units e1, e2, e4, so no … | C115 |
+| C123 | theorem | 2 | ready | reframing, bound | With fraction values (axioms 6 and 7 since Dec 8), turns and changes of moving frame close, half-speeds compose by the … | C10, C122 |
 | C23 | checked result | 3 | ready | unsure, bound | The operation runs unchanged on matrices, number systems and tensors, and allows every signature without choosing one; … | C05, C06, C07 |
 | C99 | checked result | 2 | ready | reframing, bound | Knocking out one axiom at a time, the frozen particles of C75 need axioms 2, 3, 6 and 7 on a grain (square, cubic or … | C75, C78, C82 |
 
@@ -308,6 +309,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
             C11 [theorem, reframing] Two boosts in different directions leave a twist with tan(ω/2) = q(u × v)/(1 − q(u·v)), …
             C32 [checked result, known, bound] In 1+1 dimensions a boost adds to the rapidity and leaves every proper-time rung dⁿθ/dτⁿ …
             C81 [checked result, reframing, bound] Of Lovelock's conditions for Einstein's equation, the axioms give a metric with one time …   (also uses C80)
+            C123 [theorem, reframing, bound] With fraction values (axioms 6 and 7 since Dec 8), turns and changes of moving frame …   (also uses C122)
         C15 [checked result, reframing] One ordered matrix chain, whose lift is (1 + kX)(1 + kY), is Feynman's checkerboard at k …
         C69 [checked result, reframing] With each point's clock a whole frame (clock plus three rulers) synced at the cheapest …   (also uses C47)
             C80 [checked result, reframing] Whole-frame sync kept fair to relabelling at every order has Einstein's equation as its …
@@ -942,6 +944,17 @@ With axiom 2's own zero covering a frame's motion (Dec 6, 2026), a change of fra
 - **Importance 2 (unifies):** Base 2 (unifies: the dial's lift, the Doppler ruler of C114 and the number planes of C115 become one picture, and the ruler stops being read in; known physics, Ignatowski's route). *Hinges on:* Stays at base 2: speeds are what the operation was first fitted to. Rises only if boosts in different directions (L3) or boosted histories (L2) come out of the same reading.
 - **Uses:** C27, C115, C119
 - **Sources and notes:** Ignatowski, Phys. Z. 11 (1910) 972 and Arch. Math. Phys. 17 (1911) 1 (relativity without a light postulate); Lévy-Leblond, Am. J. Phys. 44 (1976) 271; Mermin, Am. J. Phys. 52 (1984) 119; Bondi's k-calculus 1964; Sonego and Pin, J. Math. Phys. 50 (2009) 042902 (what dropping isotropy leaves). Ours: the straight maps and the group in one step from a turn that can't tell the zero (C119), the old ruler as the walls' stretch ratio, and no time direction in place of isotropy for the clock rate.
+
+### C123 · theorem · reframing · bound
+
+With fraction values (axioms 6 and 7 since Dec 8), turns and changes of moving frame close, half-speeds compose by the operation at its wall, and exact ones come within 2/N of every speed, so smooth values are bounded limits; √2, √3, half light speed, the eighth turn and 2√2 are never exact.
+
+- **Page:** [0.9-O](../topics/0__trunk/0_9__fractions-underneath/README.md) Fractions underneath: what stays exact and what becomes a limit (Dec 8, 2026) (write-up ready)
+- **Lean:** `FractionCore.turn_closed`, `FractionCore.turn_param`, `FractionCore.boost_closed`, `FractionCore.boost_keeps_interval`, `FractionCore.boost_param`, `FractionCore.boost_speed`, `FractionCore.boost_half`, `FractionCore.sp_mono`, `FractionCore.sp_lip`, `FractionCore.ivt`, `FractionCore.boosts_dense`, `FractionCore.no_rat_root2`, `FractionCore.no_rat_root3`, `FractionCore.half_speed_not_exact`, `FractionCore.eighth_turn_not_exact`, `FractionCore.tsirelson_not_exact`
+- **Checks:** [`topics/0__trunk/0_9__fractions-underneath/checks.py`](../topics/0__trunk/0_9__fractions-underneath/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (a sharp edge: no axiom assumes a continuum, relativity stays exact on fractions, and the values that become limits are named; bounds stop at 2). *Hinges on:* Adopted Dec 8, 07:53 (Brennan: "Switch them"). Would rise if the limit statements for exponentials and Fourier integrals (C40, C61, C109) were proved in Lean as bounded limits too.
+- **Uses:** C10, C122
+- **Sources and notes:** Rational points on the circle and hyperbola (Diophantus; the half-angle substitution); density of the rational Lorentz group; irrationality of √2 and √3 by descent (Euclid); (1 + 1/n)^n → e (Euler). Ours: reading them as the fraction core under axioms 6 and 7, with smooth statements as bounded limits.
 
 ### C71 · theorem · known · bound
 
@@ -1634,11 +1647,11 @@ Comparing neighbours through the operation gives a smooth field a stretch cost (
 
 ### C72 · checked result · reframing
 
-If a pair is one cell in two places (reading either end settles both) and no account may carry trade, the reading rule is forced to the half turn (1 + cos θ)/2 and the pair reaches exactly 2√2, never more, with monogamy, swapping, GHZ and loss to outside trade as quantum mechanics has them; any sharper or softer rule signals on a lopsided pair.
+If a pair is one cell in two places (reading either end settles both) and no account may carry trade, the reading rule is forced to the half turn (1 + cos θ)/2 and the pair closes on 2√2 (no fraction, so a limit), never more, with monogamy, swapping, GHZ and loss to outside trade as quantum mechanics has them; any sharper or softer rule signals on a lopsided pair.
 
 - **Page:** [3.3.3-W](../topics/3__quantum/3_3_3__entanglement/README.md) Entanglement: one cell in two places (Dec 1, 2026) (write-up draft)
-- **Lean:** `Entanglement.singlet_one_cell`, `Entanglement.half_turn_trades_nothing`, `Entanglement.sharp_rule_trades`, `Entanglement.half_turn_never_more`, `Entanglement.half_turn_reaches`, `Entanglement.half_turn_no_signal`
-- **Checks:** [`topics/3__quantum/3_3_3__entanglement/checks.py`](../topics/3__quantum/3_3_3__entanglement/checks.py) (by hand)
+- **Lean:** `Entanglement.singlet_one_cell`, `Entanglement.half_turn_trades_nothing`, `Entanglement.sharp_rule_trades`, `Entanglement.half_turn_never_more`, `Entanglement.half_turn_reaches`, `Entanglement.half_turn_no_signal`, `FractionCore.tsirelson_not_exact`
+- **Checks:** [`topics/3__quantum/3_3_3__entanglement/checks.py`](../topics/3__quantum/3_3_3__entanglement/checks.py) (by hand), [`topics/0__trunk/0_9__fractions-underneath/checks.py`](../topics/0__trunk/0_9__fractions-underneath/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (unifies the Born chance C44 with Bell's cap: the same half turn that gives the chance caps the correlation). *Hinges on:* Used axiom 4, added flagged as a patch on Brennan's yes (Dec 1, 23:18) and retired Dec 2, 19:36, when its parts were derived from flagged axioms 6 and 7 (C95, C98); rises to 3 if axioms 6 and 7 are derived instead of added.
 - **Forced fit:** Tuned: one rule chosen to match entanglement, not derived (axiom 4, added flagged Dec 1, 23:18): a long thread carries no trade or sync and its two ends are one cell. Against: loophole-free Bell results and no-signalling. Where it broke: no check fails. Axiom 4 was retired Dec 2, 19:36, once its parts followed from flagged axioms 6 and 7 (C95, C98), so the rule is no longer added on its own; it now stands on those two flagged axioms.
 - **Uses:** C44, C71
@@ -1673,7 +1686,7 @@ For finite cells, flagged axiom 7's product follows from the operation and one r
 - **Page:** [3.3.3.3-W](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md) Is the product forced? Axiom 7 from the operation plus two readings: linearity and no order between cells (write-up draft)
 - **Lean:** `ProductForced.hom_multiplies`, `ProductForced.wall_absorbs_iff_unit`, `ProductForced.order_free_iff`, `ProductForced.order_free_of_commute`, `ProductForced.joint_mul`, `ProductForced.joint_lift`, `ProductForced.joined_slopes_commute`, `ProductForced.split_square_one`, `ProductForced.split_idem_same`, `ProductForced.split_idem_opp`, `ProductForced.split_orth`, `ProductForced.split_same`, `ProductForced.split_opposite`, `ProductForced.rezero_invisible_iff`, `ProductForced.commute_add`, `ProductForced.commute_neg`, `ProductForced.commute_smul`, `ProductForced.order_free_from_frames`, `ProductForced.additive_of_flat_dial`, `ProductForced.carries_every_dial`, `ProductForced.additive_of_units`, `ProductForced.halving_of_additive`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (a sharp edge: axiom 7's product is forced once a cell's copy passes smoothly through the wall, the axioms alone leaving a map that keeps numbers and every value but tears at the wall; adding then follows and no order between cells comes from local frames; a second road to C105 that widens it to matrix and quaternion cells; bounds stop at 2). *Hinges on:* Rises if smoothness at the wall is derived from the axioms (the wall's one-way crossing, C04, or the append-only log are the places to look), which would take axiom 7's flag off.
+- **Importance 2 (unifies):** Base 2 (a sharp edge: axiom 7's product is forced once the joint is built by the operation itself, the axioms alone leaving a map that keeps numbers and every value but tears at the wall; adding then follows and no order between cells comes from local frames; a second road to C105 that widens it to matrix and quaternion cells; bounds stop at 2). *Hinges on:* Rises if the joint's being built by the operation is derived from the axioms (C120's four rules are the current road). On fractions (Dec 8) the round-4 smoothness step isn't needed: the Lean holds over any ring, and the tearing witness divides by |det|, a square root, so it isn't a fraction map.
 - **Uses:** C02, C04, C82, C105
 - **Sources and notes:** The tensor product's universal property (Bourbaki, Algebra ch. III); Wedderburn's double centraliser theorem (Lam 2001); C ⊗_R C ≅ C × C in real versus complex quantum theory (Stueckelberg 1960; Baez 2012); microcausality (Haag and Kastler 1964); local gauge invariance (Wilson 1974); multiplicative maps of matrices (Jodeit and Lam 1969); finite-dimensional representations of GL_n(C) (Zhelobenko 1973); commuting versus tensor joints in infinite dimensions (Ji, Natarajan, Vidick, Wright and Yuen 2020). Ours: the four demands read in the operation's words, the wall as what rules out the side-by-side joint, no order between cells from local frames, linearity read as dial-independence, adding from halving plus one dial, and smoothness at the wall as what closes the halving gap.
 

@@ -1,5 +1,7 @@
 **Tree [3.3.3.3-W](../../../../docs/TREE.md)** · working · 3 Quantum › 3.3 Born rule and probability › [3.3.3 entanglement](../README.md)
 
+> **Since then (Dec 8, 2026):** axioms 6 and 7 now take fraction values ([0.9](../../../0__trunk/0_9__fractions-underneath/README.md), Brennan: "Switch them"). Round 4's smoothness step isn't needed: the Lean here holds over any ring, and the map that tears at the wall divides by |det|, a square root, so it isn't a fraction map.
+
 # Is the product forced? How two cells combine, and whether flagged axiom 7 follows from the operation
 
 > Brennan, Dec 3, 2026, 07:47 UTC, answering "On Nov 30 we took your operation up to matrices and tensors, so the tensor product already has a foothold in the repo. I don't see a follow-up on it yet, though. Should I pick it up next?": "Start it now". The offer came from a list of operations that show up nearly everywhere in mathematics (commutator, tensor product, derivative and integral, inner product, function composition).

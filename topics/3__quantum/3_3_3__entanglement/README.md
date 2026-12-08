@@ -2,6 +2,8 @@
 
 # Entanglement: one cell in two places
 
+> **Since then (Dec 8, 2026):** values now have fraction parts ([0.9](../../0__trunk/0_9__fractions-underneath/README.md), Brennan: "Switch them"), so "exactly 2√2" below reads as a limit: 2√2 is no fraction, and fraction settings close on it from below (`FractionCore.tsirelson_not_exact`).
+
 > **Update, Dec 2, 2026, 19:36.** The rule this page proposes was added as flagged axiom 4 (Dec 1, 23:18) and has since
 > been retired: its no-sync part follows from 3D space and one light cone ([3.3.3.1](3_3_3_1__no-sync-threads/README.md),
 > C95), and its other two parts from flagged axioms 6 and 7 ([3.3.3.2](3_3_3_2__threads-from-products/README.md), C98).

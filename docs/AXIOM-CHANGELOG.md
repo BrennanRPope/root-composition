@@ -15,6 +15,29 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-08 07:53 · axioms 6 and 7 move from real numbers to fractions
+
+- **What changed:** axiom 6's values are now complex numbers with fraction parts, and axiom 7's product is the tensor
+  product taken over fractions, not over the real numbers. Statements about real numbers, smooth turns and
+  exponentials are read as limits of fraction ones, with the gap bounded. The assumptions line and the list of levels
+  say the same. Both flags stay where they were (axiom 6 for its tick, axiom 7 for its last two rules and three or
+  more cells). Section 2.10 (C108) gets a note that its one smoothness step is no longer needed.
+- **Why:** Brennan, Dec 8, 2026, 07:53, in the main chat: "Switch them", answering "Should axioms 6 and 7 switch to
+  fractions?", after "Let's correct the smoothness assumption next" (06:57) and his words of Dec 4: "I think space is
+  grainy underneath, so we definitely don't wanna assume that it's smooth".
+- **Fixed:** no axiom assumes a continuum. The Lean library already used only whole numbers and fractions, so the
+  axioms now match what is proved. Relativity holds exactly on fractions: turns and changes of moving frame close, and
+  exact ones come within 2/N of every speed (C123, Lean).
+- **Broke or put at risk:** C72's "exactly 2√2" becomes a limit: fraction settings close on 2√2 and never reach it
+  (its Lean `half_turn_reaches` stays true but needs a fraction with 2s² = 1, which doesn't exist). An eighth of a
+  turn and half light speed are never exact. Exponentials and Fourier integrals (C40, C61, C69, C70, C80, C109) become
+  limits of exact finite products and sums, not redone in Lean. C108's round-4 step "no tear at the wall" drops out
+  (it was already replaced on Dec 3 and Dec 5). Whether the universe is finite at the bottom is not settled by this:
+  a fixed finite grid, unlike fractions, loses exact changes of frame (0.9, check 6).
+- **Pages and claims:** AXIOMS.md (axioms 6 and 7, the assumptions line, the levels list, section 2.10), 0.9,
+  3.3.3; C72, C108, C123 (new).
+- **Commit:** this push (see `git log` for "axioms 6 and 7 move to fractions").
+
 ### 2026-12-07 21:17 · core result 2.9 (complex values, C82) moves from checked to Lean
 
 - **What changed:** the rung exclusions behind core result 2.9 are now proved in Lean with fraction parts

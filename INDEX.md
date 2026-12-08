@@ -96,7 +96,7 @@ Folder: [topics/0__trunk/](topics/0__trunk/).
 
 | Code | Page | Links |
 |---|---|---|
-| **0.9-O** | Fractions underneath (Dec 8, Brennan: "Let's correct the smoothness assumption next"): where the axioms and results assume real numbers, and what holds on fractions alone. Turns and boosts stay exact (relativity holds exactly), exact boosts come within 2/N of every speed, and √2, √3, half light speed, the eighth turn and Tsirelson's 2√2 become limits only; a finite grid, unlike fractions, loses exact boosts. A proposal to read axioms 6 and 7 over fractions waits for his word. 18 checks, 25 Lean theorems. | [folder](topics/0__trunk/0_9__fractions-underneath/) · `Lean_0_9__FractionCore` |
+| **0.9-O** | Fractions underneath (Dec 8, Brennan: "Let's correct the smoothness assumption next"): where the axioms and results assume real numbers, and what holds on fractions alone. Turns and boosts stay exact (relativity holds exactly), exact boosts come within 2/N of every speed, and √2, √3, half light speed, the eighth turn and Tsirelson's 2√2 become limits only; a finite grid, unlike fractions, loses exact boosts. Adopted Dec 8 ("Switch them"): axioms 6 and 7 now take fraction values (C123). 18 checks, 25 Lean theorems. | [folder](topics/0__trunk/0_9__fractions-underneath/) · `Lean_0_9__FractionCore` |
 
 ## 1 Dials
 

@@ -11,8 +11,9 @@
 Dec 7 call: a finite or rational core, with the real-number models proved as its limit. His words on Dec 4: "I think
 space is grainy underneath, so we definitely don't wanna assume that it's smooth", and "the average is smooth all the
 way down". This page does the first part: it finds where smoothness hides, states the fraction version, and proves in
-Lean what stays exact on fractions and what becomes a limit. **It changes no axiom.** A proposal for the axioms is at
-the end, waiting for his word.
+Lean what stays exact on fractions and what becomes a limit. **Adopted Dec 8, 07:53:** asked whether axioms 6 and 7
+should switch to fractions, Brennan said "Switch them"; see the end, [docs/AXIOMS.md](../../../docs/AXIOMS.md) and
+the [change log](../../../docs/AXIOM-CHANGELOG.md). Claim C123.
 
 Lean: [`Lean_0_9__FractionCore.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_0_9__FractionCore.lean), 25
 theorems, core Lean only, every number a whole number or a fraction. Checks: [`checks.py`](checks.py) →
@@ -39,7 +40,7 @@ lean on calculus:
 | C72: the pair reaches "exactly 2√2" | the eighth-turn setting | **Limit.** 2√2 is no fraction; fraction settings close in from below (D, check 8) |
 | C40, C61, C69, C70, C80: exponentials e^…, e^{iS} | the exponential function | **Limit.** n steps of the operation give (1 + 1/n)^n exactly; e is their limit (check 5) |
 | C109: Fourier and Mellin integrals | integration over a continuum | **Limit** (the finite sums are exact; not redone in Lean here) |
-| C108: smoothness at the wall closes axiom 7's product (representations of GL_n(C)) | smooth maps | **Breaks as stated.** Needs restating for fraction values; the finite-cell part stands |
+| C108: smoothness at the wall closes axiom 7's product (representations of GL_n(C)) | smooth maps | **Restated (Dec 8).** The step isn't needed: the Lean holds over any ring, and the tearing map divides by \|det\|, a square root, so it isn't a fraction map |
 | C81: Lovelock's conditions | smoothness far above the cell | **Limit reading only.** It already speaks of the average far above the grain |
 
 **2. What stays exact (A, B).** Turns with fraction parts are closed: multiply two and you get another, and every
@@ -71,19 +72,20 @@ real numbers. So "grainy" here means fractions, not a fixed finite grid. Whether
 (Brennan's belief) is a further step this page doesn't take: a finite set of fractions in use at any moment is
 compatible with it, but no fixed finite number system is.
 
-## The proposal (not made; waiting for Brennan's word)
+## The change (adopted Dec 8, 2026, 07:53, Brennan: "Switch them")
 
-**What would change.** Axiom 6's "values" would read as complex numbers with fraction parts, and axiom 7's "real
-tensor product" as the product over fractions. Smooth (real-number) statements would be read as limits of fraction
-ones, with the gap bounded, as `boosts_dense` does for boosts and turns.
+**What changed.** Axiom 6's "values" now read as complex numbers with fraction parts, and axiom 7's "real tensor
+product" as the product over fractions. Smooth (real-number) statements are read as limits of fraction ones, with the
+gap bounded, as `boosts_dense` does for boosts and turns.
 
-**What it buys.** No axiom would assume a continuum. The Lean library already works there, so nothing proved breaks;
+**What it buys.** No axiom assumes a continuum. The Lean library already works there, so nothing proved breaks;
 relativity holds exactly; and "the average is smooth all the way down" gets a precise form: the smooth values are
 limits of exact fraction ones.
 
-**What breaks or weakens.** C72's "exactly 2√2" becomes "approaches 2√2, never more"; exponentials and Fourier
-integrals (C40, C61, C69, C70, C80, C109) become limits of exact finite products and sums; C108's smoothness step needs
-restating for fraction values (its finite-cell part stands); speed 1/2 and the eighth turn are never exact.
+**What breaks or weakens.** C72's "exactly 2√2" became "approaches 2√2, never more"; exponentials and Fourier
+integrals (C40, C61, C69, C70, C80, C109) become limits of exact finite products and sums; C108's round-4 smoothness step
+isn't needed (its Lean holds over any ring, and the map that tore at the wall divides by |det|, a square root, so it
+isn't a fraction map; `no_rat_root2` for det = 1 + i); speed 1/2 and the eighth turn are never exact.
 
 ## Assumptions
 
@@ -95,8 +97,8 @@ restating for fraction values (its finite-cell part stands); speed 1/2 and the e
   re-derive it.
 - Checked numerically only: the CHSH gaps (check 8), the e gaps (check 5), the mod-13 count (check 6), and the
   readings in the table for C61, C69, C70, C80, C108, C109 and C81 (they are read off those claims, not re-proved).
-- Labels: the fraction statements in A to D are **derived** (proved in Lean); the reading of the axioms over fractions
-  is **unproven** until Brennan agrees to it and it is folded in.
+- Labels: the fraction statements in A to D are **derived** (proved in Lean); reading axioms 6 and 7 over fractions is
+  a choice made in the axioms (Dec 8), not derived.
 
 ## Known vs new
 

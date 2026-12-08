@@ -109,7 +109,12 @@ The element a on dial k is the line y = mx + b with m = 1 + k·a and b = a (C05)
   Dec 2, 2026, 05:48, on Brennan's word, replacing the earlier axiom 6 ("values are complex", 05:24 to 05:48). His
   words: "remove the axiom of use complex numbers because it doesn't really read like an axiom, and then put in place
   of that axiom the 2 things we found that would make it fall right out." The rule: **the ways a cell's value can turn
-  are multiplication by values of the same kind.** It is one of the two readings the derivation of complex values
+  are multiplication by values of the same kind.** *Fraction parts (Dec 8, 2026, 07:53, Brennan: "Switch them"):* a
+  cell's values are complex numbers whose parts are fractions (whole numbers over whole numbers), not real numbers;
+  statements about real numbers, smooth turns and e^… are read as limits of fraction ones, with the gap bounded
+  ([0.9](../topics/0__trunk/0_9__fractions-underneath/README.md), C123, Lean). Turns and changes of moving frame stay
+  exact on fractions; Tsirelson's 2√2, an eighth of a turn and half light speed become limits. "Real" values below
+  mean values on the number line, now with fraction parts. It is one of the two readings the derivation of complex values
   needed ([4.4.29.32](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/README.md)).
   *Now rests on axiom 2's own zero (Dec 5, 02:18, Brennan: "1. yes", in the main chat, to "Axiom 6: let its note rest
   on axiom 2's "own zero"?"):* each point keeps its own zero, **its turn and its size both**, so a turn's rule can't
@@ -148,7 +153,8 @@ The element a on dial k is the line y = mx + b with m = 1 + k·a and b = a (C05)
   turns in is picked by the pull: dual with no pull, complex while frames ring, split when they run away
   ([6.2.9.3.1.1](../topics/6__big-problems/6_2_9__granularity-dial/6_2_9_3__particles-on-dial/6_2_9_3_1__with-momentum/6_2_9_3_1_1__two-entries/README.md)). So a frame's ticks are not all complex, though a cell's values are.
 - **Axiom 7, two cells combine as a product (flagged: a patch, unproven until derived).** Added with axiom 6, same
-  words. The rule: **the joint values of two cells are the product of their values (the real tensor product).** The
+  words. The rule: **the joint values of two cells are the product of their values (the tensor product, taken over fractions since
+  Dec 8, 2026, on Brennan's "Switch them"; until then the real tensor product).** The
   other reading. *What axioms 6 and 7 pay for together:* with axioms 1 to 3 they pick complex values over real,
   quaternion and octonion ones (C82, in Lean since Dec 7 with fraction parts, `WhyComplex.rungs_picked`; the complex count and sync's single turn still checked numerically): octonions break the operation's grouping
   (axiom 1); the clock axioms give one quarter turn per system (energy is a turning rate, C70; each point keeps its own
@@ -184,11 +190,11 @@ The element a on dial k is the line y = mx + b with m = 1 + k·a and b = a (C05)
   (mod 5 a polynomial impostor survives), and no log (a log lets the tear back in); and it fails for infinite cells
   ([3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md), C108;
   [4.4.29.32.1](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/README.md)).
-- **Assumptions:** k is a number (the dial). Values a, b can be any of the levels below. Each point has its own clock,
+- **Assumptions:** k is a number (the dial). Values a, b can be any of the levels below, with fraction parts (real numbers enter only as limits of fractions, Dec 8). Each point has its own clock,
   and its own rulers, synced as one frame, whose own zero covers its state of motion; frames tend to agree with their neighbours; turns at a cell are multiplications by its values, which follows from each point's own zero, turn and size both, and a frame's tick is one of them, reading its last two entries (axiom 6, flagged for the tick, which rests on a pull being a meeting with the neighbours; axiom 5 folded in Dec 4); two cells combine as a product, which follows from every record being a value with one zero and meetings that group and whose placements keep each value (axiom 7, flagged for the last two and for three or more cells). Complex values and the number of dimensions follow (C82). Nothing else is assumed: no length unit, no time direction, no
   shared clock.
-- **Levels it runs on, unchanged** ([0.4.4](../topics/0__trunk/0_4_4__operation-at-levels/README.md), C23): real numbers,
-  complex numbers, **quaternions**, matrices and tensors. On quaternions and matrices order matters, by exactly
+- **Levels it runs on, unchanged** ([0.4.4](../topics/0__trunk/0_4_4__operation-at-levels/README.md), C23): fractions (real
+  numbers as their limit), complex numbers, **quaternions**, matrices and tensors. On quaternions and matrices order matters, by exactly
   k·(ab − ba). The half turn (spin ½) falls out at the quaternion and 2×2 levels. Octonions keep only a weaker
   grouping; sedenions lose it. *Today's lesson:* the quaternion level was already in the axioms (Brennan's catch, Dec 1),
   so anything built from quaternions follows from the axioms as it stands.
@@ -282,7 +288,7 @@ Values are complex: axioms 1 to 3 with flagged axioms 6 and 7 rule out real, qua
 
 ### 2.10 Two cells combine as the tensor product, partly derived (C108, C111 · checked; the step to adding in Lean)
 
-A core result since Dec 3, 20:40 (Brennan: "That feels like something we need to have as part of our core results"). For finite cells, the product is forced once the joint is built from a cell's entries and numbers by the operation itself (no log); no order between cells follows from local frames, the wall rules out the side-by-side joint, and sync picks the complex half. Partly derived until that reading is derived: it is axiom 7's own reading (it replaced "no tear at the wall", which is independent of the operation, on Dec 3, 21:23), and it fails for infinite cells; the step from the reading to adding is in Lean for every finite cell. Since Dec 5, 02:51 axiom 7 rests on four rules instead (every record a value with one zero, meetings that group and lose nothing; C120), which give the product, and the four-product record, for two cells in Lean. Page: [3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md).
+A core result since Dec 3, 20:40 (Brennan: "That feels like something we need to have as part of our core results"). For finite cells, the product is forced once the joint is built from a cell's entries and numbers by the operation itself (no log); no order between cells follows from local frames, the wall rules out the side-by-side joint, and sync picks the complex half. Partly derived until that reading is derived: it is axiom 7's own reading (it replaced "no tear at the wall", which is independent of the operation, on Dec 3, 21:23), and it fails for infinite cells; the step from the reading to adding is in Lean for every finite cell. Since Dec 5, 02:51 axiom 7 rests on four rules instead (every record a value with one zero, meetings that group and lose nothing; C120), which give the product, and the four-product record, for two cells in Lean. Page: [3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md). *On fractions (Dec 8):* its Lean holds over any ring, fractions included; the one step that used smoothness, Dec 3's "no tear at the wall" (round 4), is not needed now, and its witness map, which divides by |det|, a square root, isn't even a fraction map (√2 for det = 1 + i, `FractionCore.no_rat_root2`).
 
 - **Entanglement from flagged axioms 6 and 7** (C98 · checked; the algebra in Lean): any meeting beyond local turns leaves a thread that local turns can't open or close, and a reading that keeps its entry settles the far end and sends nothing; with C95 this replaces axiom 4 (retired Dec 2, 19:36, Brennan: "Retire it"); the algebra is in Lean. Page: 3.3.3.2.
 
