@@ -15,9 +15,9 @@ Lean what stays exact on fractions and what becomes a limit. **Adopted Dec 8, 07
 should switch to fractions, Brennan said "Switch them"; see the end, [docs/AXIOMS.md](../../../docs/AXIOMS.md) and
 the [change log](../../../docs/AXIOM-CHANGELOG.md). Claim C123.
 
-Lean: [`Lean_0_9__FractionCore.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_0_9__FractionCore.lean), 25
+Lean: [`Lean_0_9__FractionCore.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_0_9__FractionCore.lean), 47
 theorems, core Lean only, every number a whole number or a fraction. Checks: [`checks.py`](checks.py) →
-[`checks_output.txt`](checks_output.txt), **18 of 18 pass**. Picture: [`figures.py`](figures.py).
+[`checks_output.txt`](checks_output.txt), **22 of 22 pass**. Picture: [`figures.py`](figures.py).
 
 ![Exact fraction turns fill the circle; three smooth values are approached, never hit](figures/fractions-underneath.png)
 
@@ -38,8 +38,8 @@ lean on calculus:
 | Axiom 7: "the real tensor product" | products taken over the reals | **Exact.** The same product over fractions; nothing in C108's finite-cell step needs a real number |
 | Relativity (axiom 2's own zero, the speed ruler) | boosts at every speed | **Exact boosts, dense speeds** (B, C). Speed 1/2 itself is only a limit (D) |
 | C72: the pair reaches "exactly 2√2" | the eighth-turn setting | **Limit.** 2√2 is no fraction; fraction settings close in from below (D, check 8) |
-| C40, C61, C69, C70, C80: exponentials e^…, e^{iS} | the exponential function | **Limit.** n steps of the operation give (1 + 1/n)^n exactly; e is their limit (check 5) |
-| C109: Fourier and Mellin integrals | integration over a continuum | **Limit** (the finite sums are exact; not redone in Lean here) |
+| C40, C61, C69, C70, C80: exponentials e^…, e^{iS} | the exponential function | **Limit, bounded in Lean** (E). n steps of the operation give (1 + 1/n)^n exactly; e is trapped between that and (1 + 1/n)^(n+1), gap at most 4/n |
+| C109: Fourier and Mellin integrals | integration over a continuum | **Exact sums, limit waves** (F). The transform's rule holds exactly on fractions; the smooth waves are limits of exact turns (C); a fraction discrete transform exists at period 4, not 3, 6 or 8 |
 | C108: smoothness at the wall closes axiom 7's product (representations of GL_n(C)) | smooth maps | **Restated (Dec 8).** The step isn't needed: the Lean holds over any ring, and the tearing map divides by \|det\|, a square root, so it isn't a fraction map |
 | C81: Lovelock's conditions | smoothness far above the cell | **Limit reading only.** It already speaks of the average far above the grain |
 
@@ -72,6 +72,23 @@ real numbers. So "grainy" here means fractions, not a fixed finite grid. Whether
 (Brennan's belief) is a further step this page doesn't take: a finite set of fractions in use at any moment is
 compatible with it, but no fixed finite number system is.
 
+**6. The exponential and Fourier (E, F; Dec 8, after the switch).** Brennan, 02:09 CT, asked whether to prove these
+as limits of fractions with a bound on the gap: "Yes". The exponential comes out of the operation itself: n unit
+steps at dial 1/n have weight (1 + 1/n)^n (`low_is_steps`). Those weights rise, their partners (1 + 1/n)^(n+1)
+fall, and the gap between them is at most 4/n (`e_trapped`, from Bernoulli's inequality). So e is pinned between two
+fraction sequences built by the operation, and the window closes; e itself is the one point every window holds.
+
+![e trapped between two fraction sequences built by the operation](figures/e-trapped.png)
+
+Fourier splits in two. The rule that makes the transform work, waves turning the operation's convolution into a
+product (C109), was already proved over any number system with + and ×, so it holds **exactly** on fractions
+(`fourier_exact`; check 10b runs it at dial 1/3). What becomes a limit is the smooth wave e^{iωx}: its values are
+turns, and section C brings exact turns within 2/N of every one. A discrete transform with fraction parts needs a
+turn of the right period with fraction parts. The quarter turn i has one, so the period-4 transform is exact (check
+10a). The third and sixth turns need √3 (`third_turn_not_exact`, `sixth_turn_not_exact`) and the eighth needs √2,
+so those periods are only limits. That is a second miss worth keeping: the fraction core has exact Fourier sums but
+only one exact clock face with more than two hours.
+
 ## The change (adopted Dec 8, 2026, 07:53, Brennan: "Switch them")
 
 **What changed.** Axiom 6's "values" now read as complex numbers with fraction parts, and axiom 7's "real tensor
@@ -83,8 +100,8 @@ relativity holds exactly; and "the average is smooth all the way down" gets a pr
 limits of exact fraction ones.
 
 **What breaks or weakens.** C72's "exactly 2√2" became "approaches 2√2, never more"; exponentials and Fourier
-integrals (C40, C61, C69, C70, C80, C109) become limits of exact finite products and sums; C108's round-4 smoothness step
-isn't needed (its Lean holds over any ring, and the map that tore at the wall divides by |det|, a square root, so it
+integrals (C40, C61, C69, C70, C80, C109) become limits of exact finite products and
+sums (e's window proved in Lean, Fourier's rule exact: E, F); C108's round-4 smoothness step isn't needed (its Lean holds over any ring, and the map that tore at the wall divides by |det|, a square root, so it
 isn't a fraction map; `no_rat_root2` for det = 1 + i); speed 1/2 and the eighth turn are never exact.
 
 ## Assumptions
@@ -95,8 +112,12 @@ isn't a fraction map; `no_rat_root2` for det = 1 + i); speed 1/2 and the eighth 
   boost) is the one used on [4.1.5](../../4__gravity/4_1_5__speed-ruler/README.md) and
   [4.4.29.32](../../4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/README.md); this page does not
   re-derive it.
-- Checked numerically only: the CHSH gaps (check 8), the e gaps (check 5), the mod-13 count (check 6), and the
-  readings in the table for C61, C69, C70, C80, C108, C109 and C81 (they are read off those claims, not re-proved).
+- Checked numerically only: the CHSH gaps (check 8), the e gaps to e itself (check 5; the 4/n window is proved), the
+  mod-13 count (check 6), the period-4 transform's unitarity (check 10a), and the readings in the table for C61, C69,
+  C70, C80, C108 and C81 (they are read off those claims, not re-proved). That each exponential in those claims is
+  the e of section E is a reading, not a separate proof.
+- The density of exact turns (C) covers the wave's values one at a time; a bound on a whole Fourier integral's
+  error (a Riemann-sum estimate) is not proved here.
 - Labels: the fraction statements in A to D are **derived** (proved in Lean); reading axioms 6 and 7 over fractions is
   a choice made in the axioms (Dec 8), not derived.
 
@@ -104,7 +125,9 @@ isn't a fraction map; `no_rat_root2` for det = 1 + i); speed 1/2 and the eighth 
 
 - Known: rational points on the circle and on the hyperbola via the half-angle substitution (Diophantus; classical);
   the rational Lorentz group and its density in the real one; the irrationality of √2 and √3 (Euclid, by descent);
-  (1 + 1/n)^n → e (Bernoulli, Euler); Tsirelson's bound 2√2 (Tsirelson 1980); exact Gaussian-rational unitaries
+  (1 + 1/n)^n → e and its squeeze by (1 + 1/n)^(n+1) (Bernoulli, Euler); Bernoulli's inequality; the rational
+  points on the circle having finite order only for the quarter turn and its powers (a case of Niven's theorem, 1956;
+  only periods 3, 6 and 8 are checked here); Tsirelson's bound 2√2 (Tsirelson 1980); exact Gaussian-rational unitaries
   (standard in exact quantum circuit synthesis).
 - Reframing (ours): reading these as the fraction core under axioms 2, 6 and 7, with the smooth statements as their
   bounded limit, and the inventory of which results lean on the continuum.
@@ -114,6 +137,8 @@ isn't a fraction map; `no_rat_root2` for det = 1 + i); speed 1/2 and the eighth 
 
 - Diophantus, *Arithmetica* II.8 (rational points on the circle).
 - L. Euler, *Introductio in analysin infinitorum* (1748), on (1 + 1/n)^n.
+- I. Niven, *Irrational Numbers*, Carus Mathematical Monographs 11 (1956), on rational values of trigonometric
+  functions.
 - B. S. Tsirelson, "Quantum generalizations of Bell's inequality", *Lett. Math. Phys.* 4 (1980) 93–100.
 - V. Kliuchnikov, D. Maslov, M. Mosca, "Fast and efficient exact synthesis of single-qubit unitaries generated by
   Clifford and T gates", *Quantum Inf. Comput.* 13 (2013) 607–630 (exact unitaries over rings of algebraic numbers).

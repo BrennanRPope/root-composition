@@ -17,6 +17,11 @@ Every number here is a Python Fraction (exact) unless it is the smooth value bei
    ½[[1 + i, 1 − i], [1 − i, 1 + i]] is exactly unitary; the textbook Hadamard 1/√2 is not needed.
 8. Tsirelson from fraction settings: with settings a fraction turn apart, the CHSH value 6c − 4c³ is a fraction below
    2√2 and closes on it, never reaching it.
+9. e trapped (Lean `e_trapped`): low n = (1 + 1/n)^n rises, up n = (1 + 1/n)^(n+1) falls, low n ≤ up n, and
+   up n − low n ≤ 4/n, all as exact fractions for n = 1 to 200; e sits in every interval.
+10. Fourier on fractions: the period-4 discrete transform ½[i^(jk)] is exactly unitary with Gaussian fraction parts;
+   C109's convolution rule holds exactly with a fraction wave φ(m) = m²; and no fraction turn has cosine ±1/2
+   (third or sixth turn, checked for denominators below 200), so periods 3 and 6 are only limits.
 """
 from fractions import Fraction as F
 import math
@@ -164,5 +169,49 @@ for N in (10, 100, 1000):
 check("8 fraction settings give CHSH values below 2√2, closing in: "
       + ", ".join(f"{float(2 * math.sqrt(2) - float(v)):.1e}" for v in vals),
       all(v * v < 8 for v in vals) and vals[0] <= vals[1] <= vals[2])
+
+# 9. e trapped between fraction sequences (Lean e_trapped)
+lo = [None] + [(1 + F(1, n)) ** n for n in range(1, 201)]
+hi = [None] + [(1 + F(1, n)) ** (n + 1) for n in range(1, 201)]
+check("9 for n = 1..200, low n = (1 + 1/n)^n rises, up n = (1 + 1/n)^(n+1) falls, low ≤ e ≤ up, gap ≤ 4/n "
+      f"(gap at 200: {float(hi[200] - lo[200]):.2e}, bound {4 / 200:.2e})",
+      all(lo[n] <= lo[n + 1] and hi[n + 1] <= hi[n] for n in range(1, 200))
+      and all(lo[n] <= hi[n] and hi[n] - lo[n] <= F(4, n) and float(lo[n]) <= math.e <= float(hi[n])
+              for n in range(1, 201)))
+
+# 10. Fourier on fractions
+I4 = [(F(1), F(0)), (F(0), F(1)), (F(-1), F(0)), (F(0), F(-1))]  # i^0..i^3
+D = [[(I4[(j * k) % 4][0] / 2, I4[(j * k) % 4][1] / 2) for k in range(4)] for j in range(4)]
+DD = [[tuple(sum(cm(cc(D[m][i]), D[m][j])[r] for m in range(4)) for r in range(2)) for j in range(4)] for i in range(4)]
+check("10a the period-4 discrete Fourier transform ½[i^(jk)] is exactly unitary with Gaussian fraction parts",
+      DD == [[(1, 0) if i == j else (0, 0) for j in range(4)] for i in range(4)])
+
+kd = F(1, 3)
+
+
+def op(a, b):
+    return a + b + kd * a * b
+
+
+def chi(a):  # wave φ(1 + k·a) with the multiplicative fraction φ(m) = m²
+    return (1 + kd * a) ** 2
+
+
+def transform(f):
+    return sum(w * chi(a) for a, w in f)
+
+
+def conv(f, g):
+    return [(op(a, b), v * w) for a, v in f for b, w in g]
+
+
+fs = [(F(1, 2), F(3)), (F(-2, 5), F(-1, 7)), (F(4), F(2, 3))]
+gs = [(F(-1, 4), F(5)), (F(7, 3), F(1, 2))]
+check("10b C109 on fractions: transform(f ∗ g) = transform(f)·transform(g) exactly at dial 1/3 with φ(m) = m²",
+      transform(conv(fs, gs)) == transform(fs) * transform(gs))
+third = [(a, b) for b in range(1, 200) for a in range(-b, b + 1)
+         if (F(a, b) ** 2 == F(3, 4))]  # s with s² = 1 − (1/2)² = 3/4
+check("10c no fraction s (denominator < 200) has s² = 3/4, so no fraction turn has cosine ±1/2 (third, sixth turns)",
+      not third)
 
 print("ALL PASS" if ok else "SOME FAIL")

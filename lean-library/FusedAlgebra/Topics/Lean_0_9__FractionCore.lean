@@ -21,11 +21,23 @@
     D. Only limits. Some smooth values are never exact on fractions: a boost at half light speed
        (`half_speed_not_exact`), an eighth of a turn (`eighth_turn_not_exact`) and Tsirelson's 2√2
        (`tsirelson_not_exact`), all from "no fraction squares to 2 or 3" (`no_rat_root2`, `no_rat_root3`).
+    E. The exponential. n unit steps of the operation at dial 1/n have weight low n = (1 + 1/n)^n
+       (`low_is_steps`, `steps_weight`). These rise, their partners up n = (1 + 1/n)^(n+1) fall, every low sits
+       below every up, and the gap at n is at most 4/n (`e_trapped`, by Bernoulli's inequality `bernoulli`). So e
+       is the one point the fraction intervals close on; no fraction need equal it.
+    F. Fourier. C109's transform is proved over any commutative ring (FourierBridge), so it is exact on
+       fractions (`fourier_exact`). A discrete transform with fraction parts needs a fraction turn of that
+       period: the quarter turn works (`quarter_turn_period`), the third and sixth turns do not
+       (`third_turn_not_exact`, `sixth_turn_not_exact`), nor the eighth (D). The smooth waves are limits,
+       through C.
 
   Known vs new: rational points on the circle and hyperbola (Diophantus; the half-angle substitution), the
-  rational Lorentz group and its density, and the irrationality of √2 and √3 are classical. Ours: reading
-  them as the fraction core of axioms 2 and 6, with the smooth statements as their limit.
+  rational Lorentz group and its density, the irrationality of √2 and √3, Bernoulli's inequality and the
+  monotone squeeze of (1 + 1/n)^n are classical. Ours: reading them as the fraction core of axioms 2, 6
+  and 7, with the smooth statements as their limit.
 -/
+
+import FusedAlgebra.Topics.Lean_7_2_11__FourierBridge
 
 namespace FractionCore
 
@@ -275,5 +287,212 @@ theorem eighth_turn_not_exact : ¬ ∃ c : Rat, c * c + c * c = 1 := by
 theorem tsirelson_not_exact : ¬ ∃ s : Rat, s * s = 8 := by
   rintro ⟨s, hs⟩
   exact no_rat_root2 (s / 2) (by grind)
+
+/-! ## E. The exponential as a limit: e trapped between fractions the operation builds -/
+
+theorem mul_pow' (x y : Rat) : ∀ n : Nat, (x * y) ^ n = x ^ n * y ^ n
+  | 0 => by simp [Rat.pow_zero]
+  | n + 1 => by rw [Rat.pow_succ, Rat.pow_succ, Rat.pow_succ, mul_pow' x y n]; grind
+
+theorem one_pow' : ∀ n : Nat, (1 : Rat) ^ n = 1
+  | 0 => by simp [Rat.pow_zero]
+  | n + 1 => by rw [Rat.pow_succ, one_pow' n, Rat.mul_one]
+
+/-- Bernoulli's inequality on fractions. -/
+theorem bernoulli (x : Rat) (hx : -1 ≤ x) : ∀ n : Nat, 1 + (n : Rat) * x ≤ (1 + x) ^ n
+  | 0 => by rw [Rat.pow_zero]; have : ((0 : Nat) : Rat) * x = 0 := by simp
+            rw [this, Rat.add_zero]; exact Rat.le_refl
+  | n + 1 => by
+    have ih := bernoulli x hx n
+    have h1 : 0 ≤ 1 + x := by grind
+    have h2 := Rat.mul_le_mul_of_nonneg_right ih h1
+    have h3 : 0 ≤ (n : Rat) * (x * x) := Rat.mul_nonneg (by exact_mod_cast Nat.zero_le n) (by
+      rcases @Rat.le_total 0 x with h | h
+      · exact Rat.mul_nonneg h h
+      · have : x * x = (-x) * (-x) := by grind
+        rw [this]; exact Rat.mul_nonneg (by grind) (by grind))
+    rw [Rat.pow_succ]
+    push_cast
+    have : (1 + (n : Rat) * x) * (1 + x) = 1 + ((n : Rat) + 1) * x + (n : Rat) * (x * x) := by grind
+    grind
+
+/-- n steps of the operation at dial 1/n from 0, each step 1: weight (1 + 1/n)^n. -/
+def low (n : Nat) : Rat := (1 + 1 / (n : Rat)) ^ n
+/-- The upper partner: (1 + 1/n)^(n+1). -/
+def up (n : Nat) : Rat := (1 + 1 / (n : Rat)) ^ (n + 1)
+
+theorem npos (n : Nat) (hn : 1 ≤ n) : (0 : Rat) < n := by exact_mod_cast hn
+
+theorem inv_pos' (x : Rat) (h : 0 < x) : 0 < 1 / x := by
+  rw [Rat.lt_div_iff h]; rw [Rat.zero_mul]; decide
+
+/-- The step 1 + 1/n is at least 1 and positive. -/
+theorem step_ge (n : Nat) (hn : 1 ≤ n) : 1 ≤ 1 + 1 / (n : Rat) ∧ 0 < 1 + 1 / (n : Rat) := by
+  have h := inv_pos' _ (npos n hn)
+  generalize 1 / (n : Rat) = y at h ⊢
+  constructor <;> grind
+
+theorem low_le_up (n : Nat) (hn : 1 ≤ n) : low n ≤ up n := by
+  have hs := step_ge n hn
+  have hp : 0 < (1 + 1 / (n : Rat)) ^ n := Rat.pow_pos hs.2
+  unfold low up; rw [Rat.pow_succ]
+  have := Rat.mul_le_mul_of_nonneg_left hs.1 (Rat.le_of_lt hp)
+  rw [Rat.mul_one] at this; exact this
+
+theorem e_gap (n : Nat) (hn : 1 ≤ n) : up n - low n = low n / n := by
+  have := npos n hn
+  unfold low up; rw [Rat.pow_succ]; grind
+
+
+theorem cancel_pos (a b c : Rat) (hc : 0 < c) (h : a * c ≤ b * c) : a ≤ b := Rat.le_of_mul_le_mul_right h hc
+
+theorem recip (a : Rat) (h : 0 < a) : (1 / a) * a = 1 := by
+  have : a ≠ 0 := by intro h0; rw [h0] at h; exact absurd h (by decide)
+  grind
+
+theorem low_step (n : Nat) (hn : 1 ≤ n) : low n ≤ low (n + 1) := by
+  have hN := npos n hn
+  generalize hNdef : (n : Rat) = N at hN
+  have hN1 : (0 : Rat) < N + 1 := by grind
+  have hcast : ((n + 1 : Nat) : Rat) = N + 1 := by push_cast; rw [hNdef]
+  unfold low; rw [hcast, hNdef, Rat.pow_succ]
+  have hq := recip N hN; have hr := recip (N + 1) hN1
+  have hq0 := inv_pos' N hN; have hr0 := inv_pos' (N + 1) hN1
+  generalize 1 / N = q at hq hq0 ⊢
+  generalize 1 / (N + 1) = r at hr hr0 ⊢
+  -- w = N·r, the inverse of 1 + q
+  have hw : 0 < N * r := Rat.mul_pos hN hr0
+  have hvw : (1 + q) * (N * r) = 1 := by grind
+  have hP : (1 + q) ^ n * (N * r) ^ n = 1 := by rw [← mul_pow', hvw, one_pow']
+  have hrr : r * r ≤ 1 := by
+    have h1 : r ≤ 1 := by
+      have := Rat.mul_le_mul_of_nonneg_left (show (1:Rat) ≤ N + 1 by grind) (Rat.le_of_lt hr0); grind
+    have := Rat.mul_le_mul_of_nonneg_left h1 (Rat.le_of_lt hr0); grind
+  have hx : -1 ≤ -(r * r) := by grind
+  have huw : (1 + r) * (N * r) = 1 + -(r * r) := by grind
+  have hb := bernoulli _ hx n
+  rw [← huw, mul_pow', hNdef] at hb
+  have hb2 := Rat.mul_le_mul_of_nonneg_right hb (show 0 ≤ 1 + r by grind)
+  have hpoly : 1 ≤ (1 + N * -(r * r)) * (1 + r) := by
+    have he : (1 + N * -(r * r)) * (1 + r) = 1 + r * r * r := by grind
+    rw [he]; have := Rat.mul_pos (Rat.mul_pos hr0 hr0) hr0; grind
+  apply cancel_pos _ _ ((N * r) ^ n) (Rat.pow_pos hw)
+  rw [hP]
+  have : (1 + r) ^ n * (1 + r) * (N * r) ^ n = (1 + r) ^ n * (N * r) ^ n * (1 + r) := by grind
+  rw [this]
+  exact Rat.le_trans hpoly hb2
+
+theorem up_step (n : Nat) (hn : 1 ≤ n) : up (n + 1) ≤ up n := by
+  have hN := npos n hn
+  generalize hNdef : (n : Rat) = N at hN
+  have hN1 : (0 : Rat) < N + 1 := by grind
+  have hN2 : (0 : Rat) < N + 2 := by grind
+  have hcast : ((n + 1 : Nat) : Rat) = N + 1 := by push_cast; rw [hNdef]
+  unfold up; rw [hcast, hNdef]
+  have hq := recip N hN; have hr := recip (N + 1) hN1; have hs := recip (N + 2) hN2
+  have hq0 := inv_pos' N hN; have hr0 := inv_pos' (N + 1) hN1; have hs0 := inv_pos' (N + 2) hN2
+  generalize 1 / N = q at hq hq0 ⊢
+  generalize 1 / (N + 1) = r at hr hr0 ⊢
+  generalize 1 / (N + 2) = t at hs hs0
+  have hw : 0 < (N + 1) * t := Rat.mul_pos hN1 hs0
+  have hQ : (1 + r) ^ (n + 1 + 1) * ((N + 1) * t) ^ (n + 1 + 1) = 1 := by
+    rw [← mul_pow', show (1 + r) * ((N + 1) * t) = 1 by grind, one_pow']
+  have hx : -1 ≤ q * t := by have := Rat.mul_pos hq0 hs0; grind
+  have hb := bernoulli _ hx (n + 1)
+  rw [hcast] at hb
+  have hvw : (1 + q) * ((N + 1) * t) = 1 + q * t := by grind
+  have hb2 := Rat.mul_le_mul_of_nonneg_right hb (Rat.le_of_lt hw)
+  have hpoly : 1 ≤ (1 + (N + 1) * (q * t)) * ((N + 1) * t) := by
+    have he : (1 + (N + 1) * (q * t)) * ((N + 1) * t) = 1 + q * t * t := by grind
+    rw [he]; have := Rat.mul_pos (Rat.mul_pos hq0 hs0) hs0; grind
+  apply cancel_pos _ _ (((N + 1) * t) ^ (n + 1 + 1)) (Rat.pow_pos hw)
+  rw [hQ]
+  have key : ∀ w : Rat, (1 + q) * w = 1 + q * t → (1 + q) ^ (n + 1) * w ^ (n + 1 + 1) = (1 + q * t) ^ (n + 1) * w := by
+    intro w hw'; rw [Rat.pow_succ w (n + 1), ← hw', mul_pow', Rat.mul_assoc]
+  have := key _ hvw
+  rw [this]
+  exact Rat.le_trans hpoly hb2
+
+theorem low_mono (n : Nat) (hn : 1 ≤ n) : ∀ k : Nat, low n ≤ low (n + k)
+  | 0 => Rat.le_refl
+  | k + 1 => Rat.le_trans (low_mono n hn k) (low_step (n + k) (by omega))
+
+theorem up_mono (n : Nat) (hn : 1 ≤ n) : ∀ k : Nat, up (n + k) ≤ up n
+  | 0 => Rat.le_refl
+  | k + 1 => Rat.le_trans (up_step (n + k) (by omega)) (up_mono n hn k)
+
+theorem up_one : up 1 = 4 := by
+  unfold up; rw [Rat.pow_succ, Rat.pow_succ, Rat.pow_zero]
+  have : ((1 : Nat) : Rat) = 1 := by simp
+  rw [this]; grind
+
+/-- **e as a limit of fractions.** The weights low n = (1 + 1/n)^n of n steps of the operation at dial 1/n rise,
+    their partners up n = (1 + 1/n)^(n+1) fall, each low sits below each up, and the gap at n is at most 4/n. So
+    the intervals [low n, up n] shrink onto one point, e, which no fraction need equal. -/
+theorem e_trapped (n k : Nat) (hn : 1 ≤ n) :
+    low n ≤ low (n + k) ∧ low (n + k) ≤ up (n + k) ∧ up (n + k) ≤ up n ∧ up n - low n ≤ 4 / n := by
+  refine ⟨low_mono n hn k, low_le_up (n + k) (by omega), up_mono n hn k, ?_⟩
+  have hN := npos n hn
+  rw [e_gap n hn]
+  have hu : up n ≤ 4 := by
+    have := up_mono 1 (by decide) (n - 1)
+    rw [show 1 + (n - 1) = n by omega, up_one] at this; exact this
+  apply div_le_of _ _ _ hN
+  have : 4 / (n : Rat) * n = 4 := by have : (n : Rat) ≠ 0 := by intro h0; rw [h0] at hN; exact absurd hN (by decide)
+                                     grind
+  rw [this]; exact Rat.le_trans (low_le_up n hn) hu
+
+/-- The operation on dial k. -/
+def opk (k a b : Rat) : Rat := a + b + k * a * b
+
+/-- j steps of size 1 from 0, composed by the operation on dial k. -/
+def steps (k : Rat) : Nat → Rat
+  | 0 => 0
+  | j + 1 => opk k (steps k j) 1
+
+/-- The weight 1 + k·a of j unit steps is (1 + k)^j: the operation compounds. -/
+theorem steps_weight (k : Rat) : ∀ j : Nat, 1 + k * steps k j = (1 + k) ^ j
+  | 0 => by simp [steps, Rat.pow_zero]; exact Rat.add_zero 1
+  | j + 1 => by
+    rw [Rat.pow_succ, ← steps_weight k j]; simp only [steps, opk]; grind
+
+/-- low n is the weight of n unit steps of the operation at dial 1/n. -/
+theorem low_is_steps (n : Nat) : low n = 1 + (1 / (n : Rat)) * steps (1 / n) n := by
+  rw [steps_weight]; rfl
+
+/-! ## F. Fourier on fractions: the finite sums stay exact; the smooth waves are limits
+
+  The transform of C109 (`FourierBridge.transform_conv`) is proved over any commutative ring, so on fractions it is
+  exact for any multiplicative φ. Only the smooth wave e^{iωx} is a limit, and its values are turns, which section C
+  approaches within 2/N. A discrete Fourier transform with fraction parts needs a fraction turn of period n. The
+  quarter turn is one, so period 4 is exact; the third turn needs √3 and the eighth turn needs √2, so periods 3 and 8
+  are only limits. -/
+
+/-- **C109 is exact on fractions.** For any multiplicative fraction map φ, the transform with waves φ(1 + k·a)
+    turns the operation's convolution into a product, with no rounding: FourierBridge's theorem, at `Rat`. -/
+theorem fourier_exact (φ : Rat → Rat) (hφ : ∀ x y, φ (x * y) = φ x * φ y) (k : Rat) (f g : List (Rat × Rat)) :
+    FourierBridge.transform (FourierBridge.wave φ k) (FourierBridge.conv k f g)
+      = FourierBridge.transform (FourierBridge.wave φ k) f * FourierBridge.transform (FourierBridge.wave φ k) g :=
+  FourierBridge.transform_conv_wave φ hφ k f g
+
+/-- The quarter turn i = (0, 1) has period 4 among fraction turns. -/
+theorem quarter_turn_period :
+    tmul (0, 1) (0, 1) = (-1, 0) ∧ tmul (tmul (0, 1) (0, 1)) (tmul (0, 1) (0, 1)) = (1, 0) := by
+  simp [tmul]
+  constructor <;> constructor <;> grind
+
+/-- A third of a turn (cosine −1/2) is never a fraction turn: it would need √3. -/
+theorem third_turn_not_exact : ¬ ∃ c s : Rat, c * c + s * s = 1 ∧ 2 * c = -1 := by
+  intro ⟨c, s, h1, h2⟩
+  apply no_rat_root3 (2 * s)
+  have hc : c = -1 / 2 := by grind
+  subst hc; grind
+
+/-- A sixth of a turn (cosine 1/2) is never a fraction turn either. -/
+theorem sixth_turn_not_exact : ¬ ∃ c s : Rat, c * c + s * s = 1 ∧ 2 * c = 1 := by
+  intro ⟨c, s, h1, h2⟩
+  apply no_rat_root3 (2 * s)
+  have hc : c = 1 / 2 := by grind
+  subst hc; grind
 
 end FractionCore
