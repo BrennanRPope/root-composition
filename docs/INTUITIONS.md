@@ -11,6 +11,26 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 8, 2026
 
+### Nothing is "always": structure is set by the local context
+
+- *His words (voice call, Dec 8, about 15:30 UTC; recorded by the voice assistant and passed on by the main chat, so
+  wording may be off):* "I almost want to say there's never anything always. And in fact, I'd say the default is that
+  there's not always ... Everything is just going to be dynamically configured by the context"; "the theory ... is
+  trying to be pretty widespread in its scope. So I mean, we're not going to have something like it's always
+  associative"; "it seems like we have all dimensions all at once in reality, but then whenever we can show that only
+  certain dimensions are at work, on a particular particle, then we can start applying these neat mathematical number
+  systems." He said "Yes." to recording it as a guiding principle.
+- *The principle, in short:* nothing is fixed by default. Structure such as the number of dimensions, the number
+  system, or whether grouping holds is set by the local context, and a number system applies once we can show which
+  dimensions are at work.
+- *Context:* *(guess)* the morning's number-system entries below, and round 5 of axiom 7, which found that with the
+  meeting's zero acting as a zero, meetings group exactly as much as the operation does on the level in use.
+- *Tried:* nothing aimed at it yet. **Untested.** A tension to keep in view: axiom 1's operation groups on every level
+  it runs on, so the principle would govern which level or structure a problem uses, not the operation itself; how the
+  two fit is open.
+- *Known math:* context-dependent structure is a theme in physics (symmetry breaking, effective theories); as a rule for
+  this theory it is his principle, not a result.
+
 ### Reality lives in every number system: "its properties can be explored through logic"
 
 - *His words (main chat, Dec 8, 13:25 UTC):* "My hypothesis is that reality lives in every numbering system, and its
@@ -1144,6 +1164,8 @@ Bell at the heart and the cosine derived.**
 
 ## Not yet tested
 
+- **Nothing is "always": dimensions, number system and grouping are set by the local context**, Dec 8, 2026 (full
+  entry under Dec 8 above).
 - **Reality lives in every number system, every level including the very strange ones, and its properties can be
   explored through logic**, Dec 8, 2026 (full entry
   under Dec 8 above).
