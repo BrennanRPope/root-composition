@@ -9,6 +9,26 @@ them, what led to it as far as we can tell, what we tried, and how it came out, 
 the idea was already in print, so that nobody reads a match with the literature as a discovery. Context marked
 *(guess)* is our reconstruction, not something he said. Newest first; add an entry whenever a hunch steers the work.
 
+## Dec 8, 2026
+
+### "Octonions should fit"
+
+- *His words (main chat, Dec 8, around 08:00 UTC):* "Octonions should fit", then "Try the doubling". Later, on
+  sedenions: "I'm really interested in seeing how sedenions might help our theory".
+- *Context:* the number-systems core result (C115) stopped at the quaternions, with the octonions shut out by C116.
+  *(guess)* After "Number systems are extremely core" (Dec 4), an edge with no reason felt wrong.
+- *Tried:* [0.4.4.2](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/README.md): doubling from the
+  operation in Lean, step by step from fractions to sedenions, with the operation run on each level; the Jordan form
+  and the sedenion zero divisors checked against the wall.
+- *Came out:* **partly.** The octonions do fit as a level the operation runs on: the lift holds, sizes multiply and
+  the operation groups two at a time. They don't fit as cell values under axiom 7 as written, because full grouping
+  fails, and doubling shows exactly why (a doubled level groups only if the level below commutes; quaternions don't).
+  Letting them in would mean loosening axiom 7 to meetings of two, which is his call. The octonions are also the last
+  level with an exceptional Jordan (quantum) home, the 3×3 Albert algebra. Sedenion zero divisors line up with the
+  wall's real level, not with a light cone.
+- *Known math:* the doubling ladder, Artin's theorem, the Albert algebra and pure imaginary sedenion zero divisors are
+  all known; reading them through the operation and its wall is ours.
+
 ## Dec 4, 2026
 
 ### Picking the number system as part of the work: "we're trying to get the best view"
