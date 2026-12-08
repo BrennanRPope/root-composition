@@ -36,7 +36,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
   a fixed finite grid, unlike fractions, loses exact changes of frame (0.9, check 6).
 - **Pages and claims:** AXIOMS.md (axioms 6 and 7, the assumptions line, the levels list, section 2.10), 0.9,
   3.3.3; C72, C108, C123 (new).
-- **Commit:** this push (see `git log` for "axioms 6 and 7 move to fractions").
+- **Commit:** 8d5c9a59.
 
 ### 2026-12-07 21:17 · core result 2.9 (complex values, C82) moves from checked to Lean
 
