@@ -41,7 +41,7 @@ Rigor says how sure we are; importance says how much a row matters (Brennan, Dec
 |---|---|---|---|---|---|
 | C38 | checked result | bound | On 0/1 bits the operation stays a bit only at k = −1 (union) and k = −2 (symmetric difference), with no path between … | Base 2 (union at k = −1 and symmetric difference at k = −2 on one dial, with the method's barrier as an equation of the operation) + famous-problem lift (Frankl's union-closed sets). | The lift counts the reading, not progress: it does not move past 0.382. A dial-based method that does would make it a result, not a reading. |
 
-By importance: 8 at 0 (foundation), 25 at 1 (restates), 77 at 2 (unifies), 13 at 3 (core). 8 of the 13 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 83 scores hinge on open work; each says how in its entry below.
+By importance: 8 at 0 (foundation), 25 at 1 (restates), 79 at 2 (unifies), 13 at 3 (core). 8 of the 13 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 85 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -52,7 +52,7 @@ The few theorems to read first, all proved in Lean. The same list is [headlines.
 - **C05** (importance 0) The element a on dial k is the line y = mx + b with slope m = 1 + k·a and intercept b = a; composing two such lines gives the line of a ∘ₖ b, every one keeps the centre −1/k fixed, and the slope is 0 exactly at a = −1/k.
 - **C10** (importance 2) Velocity addition (u + v)/(1 + uv) is the operation in disguise, d(u ⊕ v) = d(u) ∘₁ d(v) with d(u) = 2u/(1 − u), and as the two-dial point k = 0, d = −1/c² its walls are the light cone ±c.
 - **C12** (importance 1) In Schwarzschild's metric the clock and radial-ruler deficits are circle inverses, (−2x) ∘₁ (2x/(1 − 2x)) = 0 with x = M/r, and full light bending forces γ = 1.
-- **C115** (importance 2) The problem's moves pick the number system: a move with u² = p·u + q carries the operation in a plane that is complex if p² + 4q < 0, dual if it is 0 and split if it is a non-zero square; and the built four-part join holds every associative system the theory uses as a slice along one move: split, complex, dual, the quaternions and a Grassmann pair.
+- **C115** (importance 2) The problem's moves pick the number system: a move with u² = p·u + q puts the operation in a complex, dual or split plane by the sign of p² + 4q, and the built four-part join holds every associative system the theory uses as a slice: split, complex, dual, the quaternions, the biquaternions (with space's central quarter turn), vectors (dot plus wedge) and a Grassmann pair.
 - **C117** (importance 2) The Cartesian product is the operation's cross term: picking from A, from B or from both counts (1+a)(1+b) − 1 = a ∘₁ b, so |A × B| is dial 1 minus dial 0, and dial k is k labelled kinds of 'both', with k(a ∘ₖ b) = (ka) ∘₁ (kb).
 - **C118** (importance 2) Power sets compose by the operation at dial 1: the subsets of A ⊔ B are pairs of subsets, so the nonempty-subset counts 2^(a+b) − 1 = (2^a − 1) ∘₁ (2^b − 1), and n single items compose to 2^n − 1, the nonempty corners of the n-cube.
 
@@ -62,12 +62,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 52 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
-| **checked result** | 67 | checked by a runnable script (numeric or exact), not proved | evidence checked |
+| **theorem** | 53 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **checked result** | 68 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 2 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 17 known, 92 known results read through the operation, 8 not found in print, 6 unsure. 65 are bounds. Write-ups: 116 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 17 known, 94 known results read through the operation, 8 not found in print, 6 unsure. 67 are bounds. Write-ups: 118 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -85,11 +85,13 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C06 | theorem | 0 | ready | known | Two lines on dials k₁ and k₂ give composites whose intercepts differ by a·b·(k₁ − k₂) in the two orders, so for … | C05 |
 | C07 | theorem | 2 | ready | known | The two-dial law (a + b + k·ab)/(1 − d·ab) is associative, is the map x ↦ (m·x + b)/(c·x + 1) with m = 1 + k·a, b = a … | C01, C05 |
 | C08 | theorem | 1 | ready | reframing | On the fused hyperoperation ladder, rung n is commutative exactly at n = 1, 2, associative exactly at n = 1, 2, has an … | C01 |
-| C115 | theorem | 2 | ready | reframing | The problem's moves pick the number system: a move with u² = p·u + q carries the operation in a plane that is complex … | C02, C07, C10, C33, C114 |
+| C115 | theorem | 2 | ready | reframing | The problem's moves pick the number system: a move with u² = p·u + q puts the operation in a complex, dual or split … | C02, C07, C10, C33, C114 |
 | C116 | theorem | 1 | ready | known, bound | No grouped home holds the octonions: the operation at k = 1 fails to group on the octonion units e1, e2, e4, so no … | C115 |
 | C123 | theorem | 2 | ready | reframing, bound | With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame close, half-speeds compose by the … | C10, C109, C122 |
+| C124 | theorem | 2 | ready | reframing, bound | Doubling with the operation pays one property per step (a double commutes only if its conjugate is plain, groups only … | C115, C116 |
 | C23 | checked result | 3 | ready | unsure, bound | The operation runs unchanged on matrices, number systems and tensors, and allows every signature without choosing one; … | C05, C06, C07 |
 | C99 | checked result | 2 | ready | reframing, bound | Knocking out one axiom at a time, the frozen particles of C75 need axioms 2, 3, 6 and 7 on a grain (square, cubic or … | C75, C78, C82 |
+| C125 | checked result | 2 | ready | reframing, bound | The operation made symmetric is the Jordan product through the lift at every doubling level, and a Jordan product … | C124 |
 
 ### 1 · [Dials](../topics/1__dials/)
 
@@ -325,8 +327,10 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
         C109 [theorem, known] Waves χ(a) = φ(1 + k·a), for any multiplicative φ, turn the operation into a product and …   (also uses C40)
         C111 [theorem, reframing, bound] No tear at the wall, C108's one reading, is independent of the operation, no frame or …   (also uses C04, C104, C108)
         C112 [theorem, reframing, bound] Flagged axiom 6 follows from axiom 7's reading on one dial for values that never wrap …   (also uses C104, C111)
-        C115 [theorem, reframing] The problem's moves pick the number system: a move with u² = p·u + q carries the …   (also uses C07, C10, C33, C114)
+        C115 [theorem, reframing] The problem's moves pick the number system: a move with u² = p·u + q puts the operation …   (also uses C07, C10, C33, C114)
             C116 [theorem, known, bound] No grouped home holds the octonions: the operation at k = 1 fails to group on the …
+            C124 [theorem, reframing, bound] Doubling with the operation pays one property per step (a double commutes only if its …   (also uses C116)
+                C125 [checked result, reframing, bound] The operation made symmetric is the Jordan product through the lift at every doubling …
         C117 [theorem, reframing, write-up draft] The Cartesian product is the operation's cross term: picking from A, from B or from both …   (also uses C03)
             C118 [theorem, reframing, write-up draft] Power sets compose by the operation at dial 1: the subsets of A ⊔ B are pairs of …   (also uses C02)
         C119 [theorem, reframing, bound] Flagged axiom 6 follows from axiom 2 read as 'a frame's zero is its own': a turn whose …   (also uses C112)
@@ -881,14 +885,14 @@ Read the lift as the Doppler factor squared and the operation's wall is light sp
 
 ### C115 · theorem · reframing
 
-The problem's moves pick the number system: a move with u² = p·u + q carries the operation in a plane that is complex if p² + 4q < 0, dual if it is 0 and split if it is a non-zero square; and the built four-part join holds every associative system the theory uses as a slice along one move: split, complex, dual, the quaternions and a Grassmann pair.
+The problem's moves pick the number system: a move with u² = p·u + q puts the operation in a complex, dual or split plane by the sign of p² + 4q, and the built four-part join holds every associative system the theory uses as a slice: split, complex, dual, the quaternions, the biquaternions (with space's central quarter turn), vectors (dot plus wedge) and a Grassmann pair.
 
 - **Page:** [0.4.4.1-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md) Number jobs: the problem's moves pick the number system (Dec 4, 2026) (write-up ready)
-- **Lean:** `NumberJobs.plane_assoc`, `NumberJobs.plane_lift`, `NumberJobs.move_square`, `NumberJobs.psize_mul`, `NumberJobs.move_complex`, `NumberJobs.move_dual`, `NumberJobs.move_split`, `NumberJobs.split_in_join`, `NumberJobs.complex_in_join`, `NumberJobs.dual_in_join`, `NumberJobs.quaternions_in_join`, `NumberJobs.space_i`, `NumberJobs.grassmann_in_join`
+- **Lean:** `NumberJobs.plane_assoc`, `NumberJobs.plane_lift`, `NumberJobs.move_square`, `NumberJobs.psize_mul`, `NumberJobs.move_complex`, `NumberJobs.move_dual`, `NumberJobs.move_split`, `NumberJobs.split_in_join`, `NumberJobs.complex_in_join`, `NumberJobs.dual_in_join`, `NumberJobs.quaternions_in_join`, `NumberJobs.space_i`, `NumberJobs.grassmann_in_join`, `NumberJobs.biquaternions_in_join`, `NumberJobs.vector_product`, `NumberJobs.dot_part`, `NumberJobs.wedge_part`, `NumberJobs.vector_circ`
 - **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (unifies): one rule picks complex, dual or split from the moves, and one built home holds every associative system the theory uses, which also answers why it has both circular turns and a hyperbolic lean. *Hinges on:* Would rise if the join were derived from the tensor product (3.3.3.3) in Lean and a tropical slice proved, so every system's job came from the axioms.
 - **Uses:** C02, C07, C10, C33, C114
-- **Sources and notes:** Classical sorting of 2D real algebras by a discriminant (Kantor and Solodovnikov 1989); Cl(3,1) ≅ M4(R) (Lounesto 2001); Frobenius 1878, Hurwitz 1898. The join is 4.4.20.1's (findings 15 to 19), whose pieces rest on flagged axiom 6's reading and a hand-written join: in the join the systems are partly derived. Ours: the operation's lift running through each plane, the tie to C07's wall split, and the reading of 'which number system' as a workflow step picked by the moves. Core result since Dec 4, 15:30 (Brennan: "Number systems are extremely core"); the Grassmann pair, new here, joined the core result Dec 4, 16:04 (Brennan: "Add Grassmann"), resting on flagged axiom 6 like the rest of the join.
+- **Sources and notes:** Classical sorting of 2D real algebras by a discriminant (Kantor and Solodovnikov 1989); Cl(3,1) ≅ M4(R) (Lounesto 2001); Frobenius 1878, Hurwitz 1898. The join is 4.4.20.1's (findings 15 to 19), whose pieces rest on flagged axiom 6's reading and a hand-written join: in the join the systems are partly derived. Ours: the operation's lift running through each plane, the tie to C07's wall split, and the reading of 'which number system' as a workflow step picked by the moves. Core result since Dec 4, 15:30 (Brennan: "Number systems are extremely core"); the Grassmann pair, new here, joined the core result Dec 4, 16:04 (Brennan: "Add Grassmann"), resting on flagged axiom 6 like the rest of the join. Biquaternions (Hamilton 1853) and vectors as dot plus wedge (Clifford 1878) joined the core result Dec 8 (Brennan: "Add both"), proved in the join on page 0.4.4.2.
 
 ### C116 · theorem · known · bound
 
@@ -955,6 +959,17 @@ With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame cl
 - **Importance 2 (unifies):** Base 2 (a sharp edge: no axiom assumes a continuum, relativity stays exact on fractions, and the values that become limits are named; bounds stop at 2). *Hinges on:* Adopted Dec 8, 07:53 (Brennan: "Switch them"). Would rise if the limit statements for exponentials and Fourier integrals (C40, C61, C109) were proved in Lean as bounded limits too.
 - **Uses:** C10, C109, C122
 - **Sources and notes:** Rational points on the circle and hyperbola (Diophantus; the half-angle substitution); density of the rational Lorentz group; irrationality of √2 and √3 by descent (Euclid); (1 + 1/n)^n → e (Euler). Ours: reading them as the fraction core under axioms 6 and 7, with smooth statements as bounded limits.
+
+### C124 · theorem · reframing · bound
+
+Doubling with the operation pays one property per step (a double commutes only if its conjugate is plain, groups only if the level below commutes): the octonions keep the lift, sizes multiplying and grouping two at a time but lose full grouping because quaternions don't commute; sedenions lose two at a time, and their zero divisors compose onto the wall at its real level −1/k.
+
+- **Page:** [0.4.4.2-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/README.md) Doubling: the octonions and sedenions from the operation (Dec 8, 2026) (write-up ready)
+- **Lean:** `Doubling.swap_gap`, `Doubling.group_gap`, `Doubling.commute_needs_plain_conjugate`, `Doubling.group_needs_commuting`, `Doubling.unital_dbl`, `Doubling.cx_comm`, `Doubling.cx_assoc`, `Doubling.qt_assoc`, `Doubling.qt_not_comm`, `Doubling.qt_not_comm'`, `Doubling.oc_alt_left`, `Doubling.oc_alt_right`, `Doubling.oc_flexible`, `Doubling.oc_not_assoc`, `Doubling.oc_not_assoc'`, `Doubling.oc_sizes_multiply`, `Doubling.se_flexible`, `Doubling.se_dot_real`, `Doubling.se_zero_divisor_imaginary`, `Doubling.se_not_alt`, `Doubling.se_zero_divisor`, `Doubling.se_circ_hits_wall`, `Doubling.oc_lift`, `Doubling.oc_circ_gap`, `Doubling.oc_circ_alt_left`, `Doubling.oc_circ_alt_right`, `Doubling.oc_circ_not_grouped`, `Doubling.se_circ_not_alt`, `Doubling.bq_groups`, `Doubling.bq_circ_groups`, `Doubling.bq_unit`, `Doubling.bq_zero_divisor`
+- **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (a sharp edge: says exactly which step drops grouping and why, and what the octonions would need from axiom 7; bounds stop at 2). *Hinges on:* Would change if Brennan loosens axiom 7 to meetings of two grouping, letting the octonions in as cell values.
+- **Uses:** C115, C116
+- **Sources and notes:** Cayley–Dickson doubling and its losses (Graves 1843, Cayley 1845, Dickson 1919; Schafer 1966; Baez 2002); Artin's theorem; Hurwitz 1898; sedenion zero divisors pure imaginary (Moreno 1998); biquaternions as the other doubling (Hamilton 1853). Ours: running the operation on every level (its gap is k² times the product's) and reading sedenion zero divisors through the lift as composing onto the wall.
 
 ### C71 · theorem · known · bound
 
@@ -1644,6 +1659,17 @@ Comparing neighbours through the operation gives a smooth field a stretch cost (
 - **Forced fit:** Tuned: the twist cost's strength k₄ (only k₄/k₂ matters; it sets the size) and the 2-sphere target, borrowed from Faddeev and Niemi. Against: a knot with a size of its own. Where it broke: nothing in the axioms says to charge the order gap; without that reading the knot shrinks away.
 - **Uses:** C101, C103
 - **Sources and notes:** Skyrme 1961; Faddeev and Niemi 1997 (hep-th/9610193); Battye and Sutcliffe 1998 (hep-th/9808129); Sutcliffe 2007 (arXiv:0705.1468) and 2010 (arXiv:1003.0023, the commutator form); Derrick 1964; Berg and Lüscher 1981 (lattice charge). Ours: the stretch cost read as sync and the twist cost as the operation's order gap, and the relaxed knot with and without it.
+
+### C125 · checked result · reframing · bound
+
+The operation made symmetric is the Jordan product through the lift at every doubling level, and a Jordan product needn't group even on quaternions; the 3×3 Hermitian matrices obey the Jordan identity up to the octonions and fail for sedenions, and 4×4 octonion ones fail, so the exceptional Albert algebra is the operation's last Jordan home.
+
+- **Page:** [0.4.4.2-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/README.md) Doubling: the octonions and sedenions from the operation (Dec 8, 2026) (write-up ready)
+- **Lean:** `Doubling.oc_jordan_lift`, `Doubling.oc_jordan`, `Doubling.qt_jordan_not_grouped`
+- **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (a sharp edge: where the operation's quantum (Jordan) form stops, at the octonions; bounds stop at 2). *Hinges on:* Would rise if a physical reading of the Albert algebra came out of the operation (it is a known candidate in grand unification).
+- **Uses:** C124
+- **Sources and notes:** Jordan, von Neumann and Wigner 1934 (formally real Jordan algebras; the Albert algebra is the one exceptional case); Albert 1934. 0.4.7 (Nov 30) put the operation on the Albert algebra with Jordan's product, checked. Ours: the symmetric operation equals the Jordan product through the lift. The 3×3 and 4×4 tables and the sedenion Jordan identity are checked with exact fractions, not proved in Lean.
 
 ### C72 · checked result · reframing
 
