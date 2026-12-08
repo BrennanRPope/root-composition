@@ -38,7 +38,8 @@ counterexample hunt "for method": build up what can't work.
 | 14 | dim S2(Γ0(N)) = genus X0(N); genus formula | Shimura (cited); formula evaluated for N ≤ 13 (D1, D2), genus(X0(2)) = 0 |
 
 **The squeeze (E1):** 12 + 13 say dim S2(Γ0(2)) ≥ 1; 14 says it is 0. `squeeze` proves that
-the four cited arrows leave no counterexample; `flt_of_deep_arrows` chains it to FLT for every
+the four cited arrows leave no counterexample (in Lean the arrows of Wiles, Mazur and Ribet are inputs, fields of a
+structure, not proved; Lean checks only that they chain together); `flt_of_deep_arrows` chains it to FLT for every
 n ≥ 3 via FermatRoute. Ribet's arrow is the one that consumes property 8 (and 9 says where it
 stops); Wiles's arrow is what makes the curve modular at all; Mazur's arrow is the one real
 curves escape through (checks.py section 10: the curve from −125 + 128 = 3 has every exponent

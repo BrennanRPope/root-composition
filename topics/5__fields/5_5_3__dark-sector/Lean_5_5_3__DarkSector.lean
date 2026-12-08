@@ -99,7 +99,9 @@ theorem mu_is_neg_minv (x y : Int) (h : x + y + x * y = 0) : (1 + x) * (-y) = x 
 /-- Simple-MOND law  g_N = g·μ(g/a₀)  written without division is  g·g = g_N·g + g_N·a₀ :
 the square on the observed pull equals two rectangles, g_N by g and g_N by a₀. -/
 theorem simple_mond_square (g gN a0 : Int) (h : gN * (g + a0) = g * g) : g * g = gN * g + gN * a0 := by grind
-/-- Deep-MOND limit: the observed pull is the side of the square whose area is the rectangle g_N × a₀. -/
+/-- Deep-MOND limit: the observed pull is the side of the square whose area is the rectangle g_N × a₀.
+    Note (Dec 8, 2026 review): this is the hypothesis rewritten (g·g = g²), not a derivation of MOND; the
+    MOND formulas here are typed in. -/
 theorem deep_mond_square (g gN a0 : Nat) (h : g * g = gN * a0) : g ^ 2 = gN * a0 := by rw [Nat.pow_two]; exact h
 
 /-! ## Small kernel checks -/
