@@ -321,7 +321,9 @@ theorem lens_involution (t : Rat) (h : 1 + t ≠ 0) : lens (lens t) = t := by
   rw [e1, e2]; grind
 
 /-- The self-dual point (2D Ising critical point, tanh K_c = √2 − 1) is the
-    fixed point of the lens: any t with t² + 2t − 1 = 0. -/
+    fixed point of the lens: any t with t² + 2t − 1 = 0.
+    Vacuous over ℚ (Dec 8, 2026 review): t² + 2t − 1 = 0 has no rational root (t = √2 − 1).
+    The Mathlib copy, over a field, is the working statement. -/
 theorem lens_fixed_point (t : Rat) (h : 1 + t ≠ 0) (ht : t * t + 2 * t - 1 = 0) :
     lens t = t := by
   unfold lens; grind
@@ -421,12 +423,16 @@ theorem chain3_disc (a b : Rat) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) 
 /-! ## 9. Wick rotation is a change of units by i -/
 
 /-- With i·i = −1, the operation at (k, q) read in units i·a is the operation at (i·k, −q):
-    numerator… -/
+    numerator…
+    The hypothesis is not used: the identity holds for every i (the Mathlib copy drops it). Over ℚ no i
+    has i·i = −1, so as stated here it is vacuous (Dec 8, 2026 review); read the Mathlib copy. -/
 theorem wick_num (i k a b : Rat) (hi : i * i = -1) :
     i * a + i * b + k * (i * a) * (i * b) = i * (a + b + (i * k) * a * b) := by grind
 
 /-- …and denominator.  On the k = 0 axis thermal tanh addition (two walls)
-    becomes quantum tan addition (a turn). -/
+    becomes quantum tan addition (a turn).
+    Vacuous over ℚ (Dec 8, 2026 review): no rational i has i·i = −1. The Mathlib copy, over a
+    commutative ring, is the working statement. -/
 theorem wick_den (i q a b : Rat) (hi : i * i = -1) :
     1 - q * (i * a) * (i * b) = 1 - (-q) * a * b := by grind
 

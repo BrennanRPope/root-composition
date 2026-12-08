@@ -104,7 +104,8 @@ exactly a ∘ₖ b, and on five pairs of square roots it matches 400-digit decim
 formed.
 
 **The stall (a bound, kept).** (−1 + √2) ∘₁ (−1 + √2) = 1 exactly (`stall_example`: the slopes are √2 and √2, whose
-product is 2). The stream can never write that answer's first term: every input term it reads narrows z towards 1
+product is 2; in Lean this is only the algebra, and since no fraction squares to 2 its hypothesis can't be met
+there, so the theorem is empty as stated and the stall itself rests on the check). The stream can never write that answer's first term: every input term it reads narrows z towards 1
 from both sides, and it never learns which side of 1 the answer is on. It read 3000 terms without writing one (check).
 This is the known blind spot of continued-fraction arithmetic: when two endless inputs compose to a fraction, the
 stream cannot finish.
@@ -195,7 +196,9 @@ exactly, and about one term per decimal digit for numbers with no pattern.
   [..., n, 1] = [..., n + 1]; uniqueness is checked, not proved.
 - The Gosper moves are proved to keep the value; the deciding rule (when a term is safe to write, which input to read)
   is checked, not proved. Endless expansions appear only in checks.py; Lean works with finite ones and with exact forms
-  a + b√w.
+  a + b√w. Because Lean's values are fractions, no fraction is a root of a non-square w, so `same_class`,
+  `pure_roots` and `stall_example` are identities that hold for any α with α² = w but have no fraction instance;
+  they show the algebra, not a fact about actual square roots (said plainly after the Dec 8, 2026 review).
 - Lagrange's theorem (repeating ⇔ a + b√w), the degree-4 claim for different classes, Lochs' constant, Gauss–Kuzmin
   and Euler's e pattern are **unproven** here (known results), checked numerically.
 - Values are fractions (axioms 6 and 7 since Dec 8, C123). Labels: everything in Lean here is **derived** from the

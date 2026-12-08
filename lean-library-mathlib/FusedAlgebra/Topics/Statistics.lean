@@ -663,7 +663,9 @@ theorem clt_skew [CharZero K] (d : Dist K) (hd : moment 0 d = 1) (n : ℕ) (hn :
   field_simp
 
 /-- The exact part of the central limit theorem, for kurtosis: for a sum of `n` independent
-copies, `kurt` falls as `1 / n`. Only the mean and variance survive, which is the normal law. -/
+copies, `kurt` falls as `1 / n`. Only the mean and variance survive. These are exact identities for each n, not a
+    limit theorem: that the shape tends to the normal law is not proved here (said plainly after the Dec 8, 2026
+    review). -/
 theorem clt_kurt [CharZero K] (d : Dist K) (hd : moment 0 d = 1) (n : ℕ) (hn : n ≠ 0)
     (hk : k2 d ≠ 0) : kurt (convPow d n) * n = kurt d := by
   have hn' : (n : K) ≠ 0 := Nat.cast_ne_zero.2 hn

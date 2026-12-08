@@ -366,7 +366,9 @@ theorem machin_nested (N : Nat) : machinLo N ≤ machinLo (N + 1) ∧ machinHi (
   rw [show 2 * (N + 1) = 2 * N + 2 by omega, show 2 * N + 2 + 1 = 2 * N + 3 by omega]
   constructor <;> grind
 
-/-- 50 decimals: 3.14159265358979323846264338327950288419716939937510 < lo ≤ hi < …511 -/
+/-- 50 decimals: 3.14159265358979323846264338327950288419716939937510 < lo ≤ hi < …511
+    These bound two fractions, machinLo 22 and machinHi 22; that they bracket π rests on the Gregory
+    series and Machin's formula, which this file does not prove (said plainly after the Dec 8, 2026 review). -/
 theorem machin_50_digits :
     (314159265358979323846264338327950288419716939937510 / 10 ^ 50 : Rat) < machinLo 22 ∧
     machinHi 22 < (314159265358979323846264338327950288419716939937511 / 10 ^ 50 : Rat) := by

@@ -49,7 +49,7 @@ derived-dial catalogue Brennan asked to include.
 | Entropy of affine branches from shared centres (trace monoid) | `chaos-composition/` §6 (L11) | not found; likely folklore |
 | The order dial q is an on/off switch for entropy | `chaos-composition/` §6 | ours, probably folklore |
 | Heat-type low-dissipation engines on the parabola d = k²/4 − 1 | `carnot-cascade/` | ours |
-| Lee–Yang on the ℓp ball (every even p proved) | `lee-yang/` (L4) | rule not found |
+| Lee–Yang on the ℓp ball (every even p proved on paper from Pólya and Laguerre; conditional in Lean) | `lee-yang/` (L4) | rule not found |
 | Fuzzy monogamy; corner-sum thresholds | `holographic-entropy-cube/`, `new-facts-levers/` (L3, L1) | not found; thresholds are corollaries of known cones |
 | Klein-bottle flow: one sweep, spin loses its sign | `klein-flow/` | one item new to us |
 | Derived dials, e.g. curvature −Δ/4 (Δ = k² − 4d), zoom = dimension | `dial-audit/`, `dial-catalog/` | readings |

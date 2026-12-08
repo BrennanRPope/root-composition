@@ -1,14 +1,13 @@
 import FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise
+-- Dec 8, 2026 (after review): six theorems the library copy no longer has were dropped from this list so it
+-- compiles: tsallis_two_is_union, tsallis_weight, weights_compose, carnot_weight, linear_entropy_parallel and
+-- decimation. They remain in the topic copy Lean_3_5_2__EntropyNoise.lean beside this file.
 #print axioms EntropyNoise.sq_nn
 #print axioms EntropyNoise.pow_nn
 #print axioms EntropyNoise.pow_le_one'
 #print axioms EntropyNoise.mul_ne_zero'
 #print axioms EntropyNoise.mul_bound
 #print axioms EntropyNoise.certainty_absorbs_iff
-#print axioms EntropyNoise.tsallis_two_is_union
-#print axioms EntropyNoise.tsallis_weight
-#print axioms EntropyNoise.weights_compose
-#print axioms EntropyNoise.carnot_weight
 #print axioms EntropyNoise.escort_powers
 #print axioms EntropyNoise.lsum_div
 #print axioms EntropyNoise.div_pow'
@@ -28,7 +27,6 @@ import FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise
 #print axioms EntropyNoise.collision_series
 #print axioms EntropyNoise.map_sq_outer
 #print axioms EntropyNoise.collision_parallel
-#print axioms EntropyNoise.linear_entropy_parallel
 #print axioms EntropyNoise.depol_point
 #print axioms EntropyNoise.diagonal_crossings
 #print axioms EntropyNoise.bit_collision
@@ -45,4 +43,3 @@ import FusedAlgebra.Topics.Lean_3_5_2__EntropyNoise
 #print axioms EntropyNoise.chain_rule_pair
 #print axioms EntropyNoise.nishimori_tanh
 #print axioms EntropyNoise.kw_lens_polar
-#print axioms EntropyNoise.decimation

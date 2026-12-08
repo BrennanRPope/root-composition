@@ -323,6 +323,8 @@ Right: the saddle where the two dials cross.*
 
 ### N3. Where Lee–Yang breaks (roundness dial)
 
+> **Where this stands in Lean (Dec 8, 2026, after review).** The Lean result is conditional. Pólya's base case, the climb from b to b + 1, the break above a = p and the far-zone and near-zone interval certificates are named inputs (the fields of a `Toolkit` structure and the hypotheses `FarCert`, `NearCert`, `NearCert58`), not proved in Lean; Lean checks only that the rule follows from them. The inputs rest on published theorems (Pólya, Laguerre, Cartwright and Levinson, Krein), formulas derived by hand and Python interval checks, none of it refereed yet. The Lee–Yang files never use the operation; reading the ℓp ball as the operation's region at k = 0 is a reading, not part of the proof.
+
 ![N3](figures/fig15-new-lee-yang-rule.png)
 
 *Figure 15. Left: every tested (p, a). Blue means the zeros keep coming on the line; red means they leave it; grey means
@@ -409,7 +411,7 @@ the spirit of Pólya's later work on ∫ e^(−t^(2m)) cos(st) dt.
 | P3 | at p = 4, G = (1 − D²)^a F for a = 1, 2, 3 (exact sums) | gap 3e-41 |
 | P4 | every zero in \|s\| < 60 is real: 4 proved cases, 7 gap cases (p = 1.5, 3, 4, 5, 6 at a from 1.2 to 4.5), and p = 6, a = 9 | 12 of 12 |
 
-**Lean.** None of the proof is in Lean yet. The rule and its open band are stated, as propositions with no proof, in
+**Lean.** None of the proof was in Lean at this step (later steps added a conditional Lean theorem; see the status note at the top of N3). The rule and its open band are stated, as propositions with no proof, in
 `topics/9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangBand.lean`, which compiles against Mathlib. The pieces that would
 formalize first are step 1's slope computation and the integration by parts; Pólya's theorem and Cartwright–Levinson
 aren't in Mathlib, so the whole proof would need them added or taken as stated assumptions.

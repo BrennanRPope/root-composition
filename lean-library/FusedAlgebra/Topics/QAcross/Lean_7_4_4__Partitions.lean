@@ -1,3 +1,6 @@
+-- Name note (Dec 8, 2026 review): The named identities here are truncated computations (Euler's pentagonal theorem and the
+--  triple product to q^30, p(n) to 50, Ramanujan's congruences on that table, four squares below 30), not the
+--  identities themselves.
 /-
   Fused Hyperoperation Algebra: partitions, theta and primes (the counting q)
   ===========================================================================

@@ -1,3 +1,5 @@
+-- Name note (Dec 8, 2026 review): Nothing fractional is proved here and no fractional rung appears; the file holds
+--  ring identities that the page's fractional rungs build on.
 /-
   Fused Hyperoperation Algebra: the corner dial and the rungs below addition.
   Core Lean 4 only (no mathlib).

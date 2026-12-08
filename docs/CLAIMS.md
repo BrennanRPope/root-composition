@@ -30,8 +30,8 @@ The few theorems to read first, all proved in Lean. The same list is [headlines.
 - **C02** (importance 0) The lift turns the operation into multiplication: 1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b).
 - **C05** (importance 0) The element a on dial k is the line y = mx + b with slope m = 1 + k·a and intercept b = a; composing two such lines gives the line of a ∘ₖ b, every one keeps the centre −1/k fixed, and the slope is 0 exactly at a = −1/k.
 - **C10** (importance 2) Velocity addition (u + v)/(1 + uv) is the operation in disguise, d(u ⊕ v) = d(u) ∘₁ d(v) with d(u) = 2u/(1 − u), and as the two-dial point k = 0, d = −1/c² its walls are the light cone ±c.
-- **C12** (importance 1) In Schwarzschild's metric the clock and radial-ruler deficits are circle inverses, (−2x) ∘₁ (2x/(1 − 2x)) = 0 with x = M/r, and full light bending forces γ = 1.
-- **C115** (importance 2) The problem's moves pick the number system: a move with u² = p·u + q puts the operation in a complex, dual or split plane by the sign of p² + 4q, and the built four-part join holds every associative system the theory uses as a slice: split, complex, dual, the quaternions, the biquaternions (with space's central quarter turn), vectors (dot plus wedge) and a Grassmann pair.
+- **C12** (importance 1) In Schwarzschild's metric the clock and radial-ruler deficits are circle inverses, (−2x) ∘₁ (2x/(1 − 2x)) = 0 with x = M/r, and full light bending forces γ = 1, taking the post-Newtonian bending fraction (1 + γ)/2 as an input.
+- **C115** (importance 2) The problem's moves pick the number system: a move with u² = p·u + q puts the operation in a complex, dual or split plane by the sign of p² + 4q (split: perfect squares), and the built four-part join holds every associative system the theory uses as a slice: split, complex, dual, the quaternions, the biquaternions (with space's central quarter turn), vectors (dot plus wedge) and a Grassmann pair.
 - **C117** (importance 2) The Cartesian product is the operation's cross term: picking from A, from B or from both counts (1+a)(1+b) − 1 = a ∘₁ b, so |A × B| is dial 1 minus dial 0, and dial k is k labelled kinds of 'both', with k(a ∘ₖ b) = (ka) ∘₁ (kb).
 - **C118** (importance 2) Power sets compose by the operation at dial 1: the subsets of A ⊔ B are pairs of subsets, so the nonempty-subset counts 2^(a+b) − 1 = (2^a − 1) ∘₁ (2^b − 1), and n single items compose to 2^n − 1, the nonempty corners of the n-cube.
 
@@ -41,8 +41,8 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 65 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
-| **checked result** | 71 | checked by a runnable script (numeric or exact), not proved | evidence checked |
+| **theorem** | 64 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **checked result** | 72 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 2 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
@@ -79,13 +79,13 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C140 | theorem | 1 | ready | reframing | Written by its slope's prime exponents, the operation is plain adding of exponent arrows (undoing reverses one, the … | C01, C123, C138 |
 | C141 | theorem | 2 | ready | reframing, bound | In prime exponents the operation's whole cost sits in the shift a ↦ 1 + k·a: a whole number and the next share no … | C140 |
 | C142 | theorem | 1 | ready | reframing | As continued fractions, numbers are exact and compare term by term (the first differing term decides, flipped at odd … | C01, C123, C138, C140 |
-| C143 | theorem | 2 | ready | reframing, bound | Continued fractions cannot compose term by term: the operation must run as a stream, the stream never finishes when … | C142 |
 | C23 | checked result | 2 | ready | unsure, bound | The operation runs unchanged on matrices, number systems and tensors, and allows every signature without choosing one; … | C05, C06, C07 |
 | C99 | checked result | 2 | ready | reframing, bound | Knocking out one axiom at a time, the frozen particles of C75 need axioms 2, 3, 6 and 7 on a grain (square, cubic or … | C75, C78, C82 |
 | C125 | checked result | 2 | ready | reframing, bound | The operation made symmetric is the Jordan product through the lift at every doubling level, and a Jordan product … | C124 |
 | C130 | checked result | 2 | ready | unsure, bound | Any 3-part table's Jacobi gap is volume × one fixed vector, but in 3 parts that vector lies in space: the only tables … | C129 |
 | C131 | checked result | 2 | ready | reframing, bound | Tables of 5 and 6 parts exist inside the split octonions (grouping two at a time, not fully, with a flat multiplying … | C129, C130 |
 | C137 | checked result | 2 | ready | reframing, bound | A complex pair has exactly two readings onto one cell, j ↦ ±i (axiom 3's sync and anti-sync), a quaternion pair none, … | C135 |
+| C143 | checked result | 2 | ready | reframing, bound | Continued fractions cannot compose term by term: the operation must run as a stream, the stream never finishes when … | C142 |
 
 ### 1 · [Dials](../topics/1__dials/)
 
@@ -109,13 +109,13 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | Id | Rung | Importance | Write-up | Novelty | Claim | Uses |
 |---|---|---|---|---|---|---|
 | C111 | theorem | 2 | ready | reframing, bound | No tear at the wall, C108's one reading, is independent of the operation, no frame or chart moves the wall, and it can … | C02, C04, C104, C108 |
-| C71 | theorem | 2 | draft | known, bound | With only the axioms as they stand (local frames, neighbour sync, anything shared fixed when a pair splits), Bell's … | – |
+| C71 | theorem | 2 | draft | known, bound | With only the axioms as they stand (local frames, neighbour sync, anything shared fixed when a pair splits, read on … | – |
 | C15 | checked result | 2 | ready | reframing | One ordered matrix chain, whose lift is (1 + kX)(1 + kY), is Feynman's checkerboard at k = −i and Kac's telegraph walk … | C02 |
 | C95 | checked result | 2 | ready | reframing, bound | Given that meetings leave threads that outlive them (axiom 4, retired, C98), any share of threads that sync ends 3D at … | C73, C82, C93 |
 | C98 | checked result | 2 | ready | reframing | With flagged axiom 7 (a pair has one product record, the tensor product, ordinary quantum theory's source of … | C44, C71, C82, C95 |
 | C72 | checked result | 2 | draft | reframing, **forced fit** | If a pair is one cell in two places (reading either end settles both) and no account may carry trade, the reading rule … | C44, C71 |
 | C73 | checked result | 2 | draft | reframing, bound | A long thread that syncs or trades like a short one sends messages faster than neighbour sync and reshapes the sync … | C71 |
-| C108 | checked result | 2 | draft | reframing, bound | For finite cells, flagged axiom 7's product follows from the operation and one reading, now that the joint is built … | C02, C04, C82, C105 |
+| C108 | checked result | 2 | draft | reframing, bound | For finite cells, flagged axiom 7's product follows from the operation and one reading, given two joint rules … | C02, C04, C82, C105 |
 | C14 | position | 1 | ready | unsure | One shared quarter turn J does the job of i for every Hamiltonian, and we read that J as the operation's quantum dial: … | – |
 
 ### 4 · [Gravity, spacetime, time](../topics/4__gravity/)
@@ -425,7 +425,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
     C140 [theorem, reframing] Written by its slope's prime exponents, the operation is plain adding of exponent arrows …   (also uses C123, C138)
         C141 [theorem, reframing, bound] In prime exponents the operation's whole cost sits in the shift a ↦ 1 + k·a: a whole …
     C142 [theorem, reframing] As continued fractions, numbers are exact and compare term by term (the first differing …   (also uses C123, C138, C140)
-        C143 [theorem, reframing, bound] Continued fractions cannot compose term by term: the operation must run as a stream, the …
+        C143 [checked result, reframing, bound] Continued fractions cannot compose term by term: the operation must run as a stream, the …
 ```
 
 **Not hanging off the operation.** These are in the repo, but they don't use the operation, so the operation doesn't explain them. They are the first place to ask whether a row belongs here:
@@ -436,7 +436,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
 - **C66** Three strands turning together around time carry one phase (the time helix) plus a shape on a sphere that is a qubit's state space (n … ([4.4.29.1-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_1__triple-helix/README.md))
 - **C67** The operation cannot braid three strands: on one dial it commutes, and across dials the braid rule for two crossings y = mx + b of equal … ([4.4.29.1-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_1__triple-helix/README.md))
 - **C68** A crossing that moves strand i to (1 − t)x_i + t·x_{i+1} is a step of the operation on the dial k = −1/x_{i+1} set by the strand it … ([4.4.29.3-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_3__braided-ribbons/README.md))
-- **C71** With only the axioms as they stand (local frames, neighbour sync, anything shared fixed when a pair splits), Bell's CHSH sum stays within … ([3.3.3-W](../topics/3__quantum/3_3_3__entanglement/README.md))
+- **C71** With only the axioms as they stand (local frames, neighbour sync, anything shared fixed when a pair splits, read on 3.3.3 as fixed ±1 … ([3.3.3-W](../topics/3__quantum/3_3_3__entanglement/README.md))
 - **C73** A long thread that syncs or trades like a short one sends messages faster than neighbour sync and reshapes the sync field (gravity) around … ([3.3.3-W](../topics/3__quantum/3_3_3__entanglement/README.md))
 - **C132** Read moves between neighbouring records as turns between their frames (axiom 2's own zeros, multiplied by axiom 6): then (ab)c = a(bc) … ([0.4.4.4.1-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/0_4_4_4_1__dirac-steps/README.md))
 
@@ -552,14 +552,14 @@ Velocity addition (u + v)/(1 + uv) is the operation in disguise, d(u ⊕ v) = d(
 Two boosts in different directions leave a twist with tan(ω/2) = q(u × v)/(1 − q(u·v)), both parts coming from the one cross term of the operation.
 
 - **Page:** [4.1.2-S](../topics/4__gravity/4_1_2__twisted-boosts/README.md) Twisted boosts: non-collinear boosts in the circle-operation picture (Nov 25, 2026) (write-up ready)
-- **Lean:** `TwistedBoosts.twist_half_angle`
+- **Lean:** `TwistedBoosts.twist_half_angle`, `TwistedBoosts.boost_mul`, `TwistedBoosts.twist_eq`, `TwistedBoosts.order_swap`
 - **Importance 1 (restates):** Base 1: the Thomas–Wigner twist, known (Ungar's gyrovectors), read off the operation's cross term.
 - **Uses:** C10
 - **Sources and notes:** Thomas precession and the Wigner rotation (Thomas 1926, Wigner 1939)
 
 ### C12 · theorem · reframing
 
-In Schwarzschild's metric the clock and radial-ruler deficits are circle inverses, (−2x) ∘₁ (2x/(1 − 2x)) = 0 with x = M/r, and full light bending forces γ = 1.
+In Schwarzschild's metric the clock and radial-ruler deficits are circle inverses, (−2x) ∘₁ (2x/(1 − 2x)) = 0 with x = M/r, and full light bending forces γ = 1, taking the post-Newtonian bending fraction (1 + γ)/2 as an input.
 
 - **Page:** [4.2.1-S](../topics/4__gravity/4_2_1__general-relativity/README.md) General relativity through the circle operation (Nov 25, 2026) (write-up ready)
 - **Lean:** `GeneralRelativity.deficits_inverse`, `GeneralRelativity.full_bending_iff`
@@ -609,13 +609,13 @@ With r² = 2 the dial h = r − 1 satisfies h ∘₁ h = 1, and the fixed points
 
 ### C20 · theorem · reframing · bound
 
-The operation's dials halve the power set by joining but never by iteration: a dial rule gives the empty set weight 1, and no size rule with f 0 = 1 has f (f n) = 2ⁿ; with the axiom of choice there is no dyadic dial at all, since no monotone family F k on the natural numbers has F (k + 1) ∘ F (k + 1) = F k with F 0 strictly growing.
+The operation's dials halve the power set by joining but never by iteration: a dial rule gives the empty set weight 1, and no size rule with f 0 = 1 has f (f n) = 2ⁿ (whole-number sizes); with the axiom of choice there is no dyadic dial at all, since no monotone family F k on the natural numbers has F (k + 1) ∘ F (k + 1) = F k with F 0 strictly growing.
 
 - **Page:** [1.4.5-S](../topics/1__dials/1_4_5__fractional-powerset/README.md) Fractional power set: a dial between X and P(X) (Nov 25, 2026) (write-up ready)
 - **Lean:** `PowersetDials.no_iterate_half`, `FractionalPowerset.no_dyadic_dial`
 - **Importance 1 (restates):** Base 1 (bound, one example): no half-iterate of 2ⁿ under these conditions, a known kind of result (functional square roots).
 - **Uses:** C19
-- **Sources and notes:** The size obstruction under choice is standard (well-ordered sizes can't descend forever); without choice it goes away (Jech–Sochor; Karagila 2014) and building the dial there is an open lead. That the operation's dials miss the iteration half is ours and elementary
+- **Sources and notes:** In Lean the size rule is for whole-number sizes; the version for infinite sizes is not formalised. The size obstruction under choice is standard (well-ordered sizes can't descend forever); without choice it goes away (Jech–Sochor; Karagila 2014) and building the dial there is an open lead. That the operation's dials miss the iteration half is ours and elementary
 
 ### C21 · theorem · new
 
@@ -706,7 +706,7 @@ An explicit step of y′ = λy multiplies by its lift 1 + kλ and, for a real ra
 
 ### C35 · theorem · new · bound
 
-A dial that pushes back gives time no direction: carrying values between dials and writing value and dial by the operation with roles swapped gives a two-way rule that undoes exactly, returns the plain operation on a uniform dial, and is its own time reverse with nothing undone or mirrored, as Einstein's equations are; started smooth it does not clump.
+A dial that pushes back gives time no direction: carrying values between dials and writing value and dial by the operation with roles swapped gives a two-way rule that undoes exactly, returns the plain operation on a uniform dial, and is its own time reverse with nothing undone or mirrored, as Einstein's equations are; started smooth it does not clump (checked, not proved).
 
 - **Page:** [4.4.23-O](../topics/4__gravity/4_4__time-study/4_4_23__two-way-dial/README.md) Does a dial that pushes back give time a direction? (no, as in general relativity; and the operation's two-way rule does not clump) (write-up ready)
 - **Lean:** `TwoWayDial.duality`, `TwoWayDial.undo_cancel`, `TwoWayDial.write_relation`, `TwoWayDial.reads_back`, `TwoWayDial.time_symmetric`, `TwoWayDial.fixed_dial_stays`, `TwoWayDial.fixed_dial_write`, `TwoWayDial.climb_feels_dial`
@@ -728,7 +728,7 @@ Counting the down-sets of a causal set with weights, pieces side by side multipl
 
 ### C40 · theorem · reframing
 
-Each step of the operation stretches about the wall −1/k by its slope m = 1 + k·a (a slide at k = 0, centre at infinity), n steps compound by mⁿ, and the weight Z_k(t) = (1 + k·t)^(1/k) is exponential in its own clock, Z(s ∘ₖ t) = Z(s)·Z(t), with rungs ∏(1 − j·k): a line at k = 1, degree m at k = 1/m, e^t at k = 0, blow-up for k < 0.
+Each step of the operation stretches about the wall −1/k by its slope m = 1 + k·a (a slide at k = 0, centre at infinity), n steps compound by mⁿ, and the weight Z_k(t) = (1 + k·t)^(1/k) is exponential in its own clock, Z(s ∘ₖ t) = Z(s)·Z(t), with rungs ∏(1 − j·k): a line at k = 1, degree m at k = 1/m (Lean covers k = ±1/m for whole m; other k are checked), e^t at k = 0, blow-up for k < 0.
 
 - **Page:** [1.2.5-S](../topics/1__dials/1_2_5__growth-dial/README.md) The growth dial: exponential growth as one turn of the operation's dial (write-up ready)
 - **Lean:** `GrowthDial.stretch_about_wall`, `GrowthDial.translate_at_zero`, `GrowthDial.wpow_from_wall`, `GrowthDial.wpow_at_zero`, `GrowthDial.clock_pow`, `GrowthDial.periods_pow`, `GrowthDial.size_zero_at_wall`, `GrowthDial.no_size_at_wall`, `GrowthDial.rung_at_zero`, `GrowthDial.rung_line_stops`, `GrowthDial.rung_at_neg_one`
@@ -750,7 +750,7 @@ A writer of the operation's log hides its order and cost: an event's seed compos
 
 ### C82 · theorem · reframing
 
-With flagged axioms 6 (turns at a cell are multiplications by its values) and 7 (two cells combine as a product), we argue axioms 1 to 3 pick complex values; Lean proves the ingredients (octonions break grouping; reals and quaternions can't hold the one quarter turn neighbouring cells must share), while the step from the axioms is argued on the page; local tomography then comes out.
+With flagged axioms 6 (turns at a cell are multiplications by its values) and 7 (two cells combine as a product), we argue axioms 1 to 3 pick complex values; Lean proves the ingredients (octonions break grouping; reals and quaternions can't hold the one quarter turn neighbouring cells must share), while the step from the axioms is argued on the page; local tomography then comes out (checked).
 
 - **Page:** [4.4.29.32-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/README.md) Why complex: with two readings (now flagged axioms 6 and 7), the other axioms pick complex values; octonions break the operation's grouping (axiom 1), reals and quaternions can't hold the one quarter turn that the clock axioms and sync ask every cell to share; local tomography comes out (write-up ready)
 - **Lean:** `WhyComplex.rungs_picked`, `WhyComplex.real_no_turn`, `WhyComplex.quat_central`, `WhyComplex.pair_central`, `WhyComplex.quat_pair_no_shared`, `WhyComplex.complex_pair_shared`, `WhyComplex.rebit_hidden`, `NumberJobs.oct_not_grouped`
@@ -828,7 +828,7 @@ The commutator gives a turn but no shared i: a ∘ₖ b − b ∘ₖ a = k·(ab 
 
 ### C107 · theorem · reframing · bound
 
-A dial chosen cell by cell is units: the lift forces dials to combine by multiplying slopes, so a value carried round any loop of dials comes back unchanged (no curvature, no motion changes), and a clock-rate dial (k = iκ) that moves with the sync pull is exactly flagged axiom 5's two-entry write, now axiom 6's tick (C113).
+A dial chosen cell by cell is units: the lift forces dials to combine by multiplying slopes, so a value carried round any loop of dials comes back unchanged (no curvature, no motion changes), and, reading k = iκ as a clock rate (a reading, not a proof), a dial that moves with the sync pull is exactly flagged axiom 5's two-entry write, now axiom 6's tick (C113).
 
 - **Page:** [4.4.29.38-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_38__local-k/README.md) Local k, each cell its own dial: the lift forces how dials combine, so a dial field is units and holds no curve; a dial moving with the sync pull is axiom 5 (now axiom 6's tick); read as a price (C70) it gives the same sized-cell motion as 4.4.29.36's round 2, with the same outcome (the lift's own cost forbids an empty core, the ring shrinks); local k adds no new freedom (write-up ready)
 - **Lean:** `LocalK.transport_keeps_slope`, `LocalK.transport_unique`, `LocalK.transport_hom`, `LocalK.transport_compose`, `LocalK.loop_trivial`, `LocalK.carry_slope`, `LocalK.carry_loop`, `LocalK.mixed_lift`, `LocalK.mixed_unique`, `LocalK.relative_slope_regauge`, `LocalK.rate_dial_is_axiom5`
@@ -839,7 +839,7 @@ A dial chosen cell by cell is units: the lift forces dials to combine by multipl
 
 ### C109 · theorem · known
 
-Waves χ(a) = φ(1 + k·a), for any multiplicative φ, turn the operation into a product and its convolution into a product of transforms; with φ(m) = m^(iω/k) this is the Mellin transform (Fourier on the log ruler ln(1 + k·a)/k), ordinary Fourier at k = 0, and at k = 1 mod a prime the quantum Fourier transform relabelled by the discrete log.
+Waves χ(a) = φ(1 + k·a), for any multiplicative φ, turn the operation into a product and its convolution into a product of transforms; with φ(m) = m^(iω/k) this is the Mellin transform (Fourier on the log ruler ln(1 + k·a)/k), ordinary Fourier at k = 0, and at k = 1 mod a prime the quantum Fourier transform relabelled by the discrete log (Lean only mod 7 and 13).
 
 - **Page:** [7.2.11-S](../topics/7__pure-math/7_2_11__fourier-from-the-operation/README.md) The Fourier transform from the operation (the Mellin transform on the log ruler; mod a prime, the quantum Fourier transform relabelled) (write-up ready)
 - **Lean:** `FourierBridge.wave_op`, `FourierBridge.wave_zero`, `FourierBridge.wave_inverse`, `FourierBridge.wave_pow`, `FourierBridge.step_stretches`, `FourierBridge.weight_kept`, `FourierBridge.transform_conv`, `FourierBridge.transform_conv_wave`, `FourierBridge.transform_delta`, `FourierBridge.lift_mod13`, `FourierBridge.wall_mod7`, `FourierBridge.wall_mod13`, `FourierBridge.cycle_mod7`, `FourierBridge.cycle_mod13`
@@ -850,14 +850,14 @@ Waves χ(a) = φ(1 + k·a), for any multiplicative φ, turn the operation into a
 
 ### C111 · theorem · reframing · bound
 
-No tear at the wall, C108's one reading, is independent of the operation, no frame or chart moves the wall, and it can be replaced by the joint being built from a cell's entries and numbers by the operation itself (dial 0 adds, dial 1 multiplies after a shift; one dial alone can't add): then the placement adds, at any degree and cell size, if values never wrap round.
+No tear at the wall, C108's one reading, is independent of the operation, no frame or chart moves the wall, and it can be replaced by the joint being built from a cell's entries and numbers by the operation itself (dial 0 adds, dial 1 multiplies after a shift; one dial alone can't add); then the placement adds, at any degree and cell size, if values never wrap and its first-degree piece adds.
 
 - **Page:** [3.3.3.3.1-O](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/3_3_3_3_1__algebraic-joint/README.md) No tear at the wall in pure algebra: independent of the operation, untouched by frames and charts, replaced by 'the joint is built by adding and multiplying' (write-up ready)
 - **Lean:** `AlgebraicJoint.tear_mul`, `AlgebraicJoint.tear_carries`, `AlgebraicJoint.tear_number`, `AlgebraicJoint.tear_injective`, `AlgebraicJoint.tear_scale`, `AlgebraicJoint.tear_wall`, `AlgebraicJoint.tear_not_additive`, `AlgebraicJoint.tear_jump`, `AlgebraicJoint.scale_of_mul`, `AlgebraicJoint.pieces_vanish`, `AlgebraicJoint.polynomial_is_linear_piece`, `AlgebraicJoint.polynomial_adds`, `AlgebraicJoint.wall_to_wall`, `AlgebraicJoint.absorbing_unique`, `AlgebraicJoint.units_move_wall`, `AlgebraicJoint.chart_swaps_walls`, `AlgebraicJoint.tear_readBack`, `AlgebraicJoint.detTwist_mul`, `AlgebraicJoint.mod5_keeps_numbers`, `AlgebraicJoint.mod5_not_additive`, `AlgebraicJoint.int_moves_numbers`, `AlgebraicJoint.mod5_cancel_fails`, `AlgebraicJoint.OpTerm.toPoly_eval`, `AlgebraicJoint.PolyTerm.toOp_eval`, `AlgebraicJoint.PolyTerm.toOp_dials`, `AlgebraicJoint.wall_absorbs_term`, `AlgebraicJoint.eval_free`, `AlgebraicJoint.one_dial_cannot_add`, `AlgebraicJoint.translator_of_logs`, `AlgebraicJoint.power_translator`, `AlgebraicJoint.power_translator_wall`, `AlgebraicJoint.no_onto_flat`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/3_3_3_3_1__algebraic-joint/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/3_3_3_3_1__algebraic-joint/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (a sharp edge: the tensor product's last reading is shown independent of the operation, frames and charts are ruled out as routes, and it is swapped for an algebraic reading whose consequence, adding, is proved in Lean for every finite cell; bounds stop at 2). *Hinges on:* Rises if Brennan reads axiom 1 literally, as 'nothing is made except by the operation on its dials', which would derive this reading (round 3) and plausibly axiom 6's closure (C104), taking axiom 7's flag off. The append-only log doesn't supply it (round 2), and values that wrap round break it.
 - **Uses:** C02, C04, C104, C108
-- **Sources and notes:** The projective line's two charts (standard); absorbing elements unique and kept by onto homomorphisms (standard semigroup theory); continuity is chart-independent; a polynomial map homogeneous of degree one is linear (split by degree, Vandermonde); multiplicative maps of matrices (Jodeit and Lam 1969). Ours: the sign-of-determinant placement as a Lean witness that no tear is independent, the second chart read as the operation's inverse, and the joint read as built only by the operation's own moves, with its consequence proved for every degree and cell size.
+- **Sources and notes:** Lean assumes the first-degree piece adds (the hypothesis lin of polynomial_adds). The projective line's two charts (standard); absorbing elements unique and kept by onto homomorphisms (standard semigroup theory); continuity is chart-independent; a polynomial map homogeneous of degree one is linear (split by degree, Vandermonde); multiplicative maps of matrices (Jodeit and Lam 1969). Ours: the sign-of-determinant placement as a Lean witness that no tear is independent, the second chart read as the operation's inverse, and the joint read as built only by the operation's own moves, with its consequence proved for every degree and cell size.
 
 ### C112 · theorem · reframing · bound
 
@@ -893,14 +893,14 @@ Read the lift as the Doppler factor squared and the operation's wall is light sp
 
 ### C115 · theorem · reframing
 
-The problem's moves pick the number system: a move with u² = p·u + q puts the operation in a complex, dual or split plane by the sign of p² + 4q, and the built four-part join holds every associative system the theory uses as a slice: split, complex, dual, the quaternions, the biquaternions (with space's central quarter turn), vectors (dot plus wedge) and a Grassmann pair.
+The problem's moves pick the number system: a move with u² = p·u + q puts the operation in a complex, dual or split plane by the sign of p² + 4q (split: perfect squares), and the built four-part join holds every associative system the theory uses as a slice: split, complex, dual, the quaternions, the biquaternions (with space's central quarter turn), vectors (dot plus wedge) and a Grassmann pair.
 
 - **Page:** [0.4.4.1-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md) Number jobs: the problem's moves pick the number system (Dec 4, 2026) (write-up ready)
 - **Lean:** `NumberJobs.plane_assoc`, `NumberJobs.plane_lift`, `NumberJobs.move_square`, `NumberJobs.psize_mul`, `NumberJobs.move_complex`, `NumberJobs.move_dual`, `NumberJobs.move_split`, `NumberJobs.split_in_join`, `NumberJobs.complex_in_join`, `NumberJobs.dual_in_join`, `NumberJobs.quaternions_in_join`, `NumberJobs.space_i`, `NumberJobs.grassmann_in_join`, `NumberJobs.biquaternions_in_join`, `NumberJobs.vector_product`, `NumberJobs.dot_part`, `NumberJobs.wedge_part`, `NumberJobs.vector_circ`
 - **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (unifies): one rule picks complex, dual or split from the moves, and one built home holds every associative system the theory uses, which also answers why it has both circular turns and a hyperbolic lean. *Hinges on:* Would rise if the join were derived from the tensor product (3.3.3.3) in Lean and a tropical slice proved, so every system's job came from the axioms.
 - **Uses:** C02, C07, C10, C33, C114
-- **Sources and notes:** Classical sorting of 2D real algebras by a discriminant (Kantor and Solodovnikov 1989); Cl(3,1) ≅ M4(R) (Lounesto 2001); Frobenius 1878, Hurwitz 1898. The join is 4.4.20.1's (findings 15 to 19), whose pieces rest on flagged axiom 6's reading and a hand-written join: in the join the systems are partly derived. Ours: the operation's lift running through each plane, the tie to C07's wall split, and the reading of 'which number system' as a workflow step picked by the moves. Core result since Dec 4, 15:30 (Brennan: "Number systems are extremely core"); the Grassmann pair, new here, joined the core result Dec 4, 16:04 (Brennan: "Add Grassmann"), resting on flagged axiom 6 like the rest of the join. Biquaternions (Hamilton 1853) and vectors as dot plus wedge (Clifford 1878) joined the core result Dec 8 (Brennan: "Add both"), proved in the join on page 0.4.4.2.
+- **Sources and notes:** Lean shows the split case only when p² + 4q is a perfect square over the integers. Classical sorting of 2D real algebras by a discriminant (Kantor and Solodovnikov 1989); Cl(3,1) ≅ M4(R) (Lounesto 2001); Frobenius 1878, Hurwitz 1898. The join is 4.4.20.1's (findings 15 to 19), whose pieces rest on flagged axiom 6's reading and a hand-written join: in the join the systems are partly derived. Ours: the operation's lift running through each plane, the tie to C07's wall split, and the reading of 'which number system' as a workflow step picked by the moves. Core result since Dec 4, 15:30 (Brennan: "Number systems are extremely core"); the Grassmann pair, new here, joined the core result Dec 4, 16:04 (Brennan: "Add Grassmann"), resting on flagged axiom 6 like the rest of the join. The three planes as the complex, dual and split geometries (Yaglom 1968, Complex Numbers in Geometry). Biquaternions (Hamilton 1853) and vectors as dot plus wedge (Clifford 1878) joined the core result Dec 8 (Brennan: "Add both"), proved in the join on page 0.4.4.2.
 
 ### C116 · theorem · known · bound
 
@@ -959,7 +959,7 @@ With axiom 2's own zero covering a frame's motion (the relativity principle, rea
 
 ### C123 · theorem · reframing · bound
 
-With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame close, half-speeds compose by the operation at its wall, exact ones come within 2/N of every speed, and the operation's own steps trap e within 4/n, so smooth values are bounded limits; Fourier's rule stays exact. √2, √3, half light speed, the eighth and third turns and 2√2 are never exact.
+With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame close, half-speeds compose by the operation at its wall, exact ones come within 2/N of every speed, and the operation's own steps trap e within 4/n, so smooth values are bounded limits; Fourier's rule stays exact for fraction-valued waves. √2, √3, half light speed, the eighth and third turns and 2√2 are never exact.
 
 - **Page:** [0.9-O](../topics/0__trunk/0_9__fractions-underneath/README.md) Fractions underneath: what stays exact and what becomes a limit (Dec 8, 2026) (write-up ready)
 - **Lean:** `FractionCore.turn_closed`, `FractionCore.turn_param`, `FractionCore.boost_closed`, `FractionCore.boost_keeps_interval`, `FractionCore.boost_param`, `FractionCore.boost_speed`, `FractionCore.boost_half`, `FractionCore.sp_mono`, `FractionCore.sp_lip`, `FractionCore.ivt`, `FractionCore.boosts_dense`, `FractionCore.no_rat_root2`, `FractionCore.no_rat_root3`, `FractionCore.half_speed_not_exact`, `FractionCore.eighth_turn_not_exact`, `FractionCore.tsirelson_not_exact`, `FractionCore.bernoulli`, `FractionCore.steps_weight`, `FractionCore.low_is_steps`, `FractionCore.e_trapped`, `FractionCore.fourier_exact`, `FractionCore.quarter_turn_period`, `FractionCore.third_turn_not_exact`, `FractionCore.sixth_turn_not_exact`
@@ -970,25 +970,25 @@ With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame cl
 
 ### C124 · theorem · reframing · bound
 
-Doubling with the operation pays one property per step (a double commutes only if its conjugate is plain, groups only if the level below commutes): the octonions keep the lift, sizes multiplying and grouping two at a time but lose full grouping because quaternions don't commute; sedenions lose two at a time, and their zero divisors compose onto the wall at its real level −1/k.
+Doubling with the operation pays one property per step (a double commutes only if its conjugate is plain, groups only if the level below commutes): the octonions keep the lift, sizes multiplying and grouping two at a time but lose full grouping because quaternions don't commute; sedenions lose two at a time, and their zero divisors compose onto the wall at −1/k (one case in Lean).
 
 - **Page:** [0.4.4.2-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/README.md) Doubling: the octonions and sedenions from the operation (Dec 8, 2026) (write-up ready)
 - **Lean:** `Doubling.swap_gap`, `Doubling.group_gap`, `Doubling.commute_needs_plain_conjugate`, `Doubling.group_needs_commuting`, `Doubling.unital_dbl`, `Doubling.cx_comm`, `Doubling.cx_assoc`, `Doubling.qt_assoc`, `Doubling.qt_not_comm`, `Doubling.qt_not_comm'`, `Doubling.oc_alt_left`, `Doubling.oc_alt_right`, `Doubling.oc_flexible`, `Doubling.oc_not_assoc`, `Doubling.oc_not_assoc'`, `Doubling.oc_sizes_multiply`, `Doubling.se_flexible`, `Doubling.se_dot_real`, `Doubling.se_zero_divisor_imaginary`, `Doubling.se_not_alt`, `Doubling.se_zero_divisor`, `Doubling.se_circ_hits_wall`, `Doubling.oc_lift`, `Doubling.oc_circ_gap`, `Doubling.oc_circ_alt_left`, `Doubling.oc_circ_alt_right`, `Doubling.oc_circ_not_grouped`, `Doubling.se_circ_not_alt`, `Doubling.bq_groups`, `Doubling.bq_circ_groups`, `Doubling.bq_unit`, `Doubling.bq_zero_divisor`
 - **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (a sharp edge: says exactly which step drops grouping and why, and what the octonions would need from axiom 7; bounds stop at 2). *Hinges on:* Would change if Brennan loosens axiom 7 to meetings of two grouping, letting the octonions in as cell values.
 - **Uses:** C115, C116
-- **Sources and notes:** Cayley–Dickson doubling and its losses (Graves 1843, Cayley 1845, Dickson 1919; Schafer 1966; Baez 2002); Artin's theorem; Hurwitz 1898; sedenion zero divisors pure imaginary (Moreno 1998); biquaternions as the other doubling (Hamilton 1853). Ours: running the operation on every level (its gap is k² times the product's) and reading sedenion zero divisors through the lift as composing onto the wall.
+- **Sources and notes:** The sedenion zero divisor is proved for one instance at k = 1; the general statement is checked. Cayley–Dickson doubling and its losses (Graves 1843, Cayley 1845, Dickson 1919; Schafer 1966; Baez 2002); Artin's theorem; Hurwitz 1898; sedenion zero divisors pure imaginary (Moreno 1998); biquaternions as the other doubling (Hamilton 1853). Ours: running the operation on every level (its gap is k² times the product's) and reading sedenion zero divisors through the lift as composing onto the wall.
 
 ### C129 · theorem · reframing · bound
 
-On octonions the operation's grouping gap on a 3-plane is k² × the volume of the three steps × one fixed charge outside space (2e7 on span(e1, e2, e4), none on quaternion planes), and every rotation of the plane extends to an octonion symmetry that keeps the charge: Jackiw's rule for a uniform magnetic charge density, not a point monopole (no dependence on position, no Dirac quantization).
+On octonions the operation's grouping gap on a 3-plane is k² × the volume of the three steps × one fixed charge outside space, and every rotation of the plane extends to an octonion symmetry that keeps the charge (three rotations proved, the rest checked): Jackiw's rule for a uniform magnetic charge density, not a point monopole (no dependence on position, no Dirac quantization).
 
 - **Page:** [0.4.4.4-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/README.md) The monopole test: grouping gaps as magnetic charge, from 3 to 8 parts (Dec 8, 2026) (write-up ready)
 - **Lean:** `Monopole.oc_volume_rule`, `Monopole.oc_quaternion_plane_uncharged`, `Monopole.oc_jacobi_plane`, `Monopole.oc_circ_comm`, `Monopole.rot12_der`, `Monopole.rot14_der`, `Monopole.rot24_der`, `Monopole.rot12_plane`, `Monopole.rot14_plane`, `Monopole.rot24_plane`, `Monopole.rot12_fixes_charge`, `Monopole.rot14_fixes_charge`, `Monopole.rot24_fixes_charge`, `Doubling.oc_circ_gap`
 - **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (a sharp edge: the operation carries a uniform magnetic charge on octonions and says exactly what it can't carry, a point monopole or Dirac steps; bounds stop at 2). *Hinges on:* Would change if Brennan loosens axiom 7 for octonions. The candidate that axiom 7's grouping is Dirac quantization was tested Dec 8 and fails (C134); Dirac's steps come from frame turns instead (C133).
 - **Uses:** C124
-- **Sources and notes:** Jackiw 1985, Grossman 1985, Wu and Zee 1985 (the magnetic 3-cocycle); Günaydin and Zumino 1985, Günaydin, Lüst and Malek 2016 (octonions and magnetic charge); Harvey and Lawson 1982 (associator identities, G2). Ours: the operation's gap is k² × the table's, so the charge vanishes on the flat dial. The full G2 stabilizer acting as so(3) is checked, the three rotations proved.
+- **Sources and notes:** The charge is 2e7 on span(e1, e2, e4) and none on quaternion planes. Lean proves the three generating rotations; the full G2 action is checked. Jackiw 1985, Grossman 1985, Wu and Zee 1985 (the magnetic 3-cocycle); Günaydin and Zumino 1985, Günaydin, Lüst and Malek 2016 (octonions and magnetic charge); Harvey and Lawson 1982 (associator identities, G2). Ours: the operation's gap is k² × the table's, so the charge vanishes on the flat dial. The full G2 stabilizer acting as so(3) is checked, the three rotations proved.
 
 ### C132 · theorem · reframing
 
@@ -1057,7 +1057,7 @@ Grains that each carry their own new unit square keep their own number systems s
 
 ### C139 · theorem · unsure · bound
 
-With the tick's pull a meeting with neighbours (axiom 6), which keeps a frame's own zero while an on-site pull can't, every connected cluster of grains keeps exactly one ghost, its common motion, so a pulled region turns only in its relative motions and a single meeting across a boundary merges two regions' ghosts into one.
+With the tick's pull a meeting with neighbours (axiom 6), which keeps a frame's own zero while an on-site pull can't, every connected cluster of grains keeps exactly one ghost, its common motion (proved for four grains, checked on rings of 4 to 14), so a pulled region turns only in its relative motions and a single meeting across a boundary merges two regions' ghosts into one.
 
 - **Page:** [0.4.4.5.1-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/0_4_4_5_1__pull-by-position/README.md) Pull by position: a number system whose knob varies from grain to grain (Dec 8, 2026) (write-up ready)
 - **Lean:** `PullByPosition.meet4_zero`, `PullByPosition.common_ghost`, `PullByPosition.onsite_zero_iff`, `PullByPosition.connected_only_common`, `PullByPosition.two_clusters`
@@ -1068,18 +1068,18 @@ With the tick's pull a meeting with neighbours (axiom 6), which keeps a frame's 
 
 ### C140 · theorem · reframing
 
-Written by its slope's prime exponents, the operation is plain adding of exponent arrows (undoing reverses one, the wall has none); fraction boosts and turns become arrows (Doppler factor; z/z̄ over Gaussian primes) while the dual plane's ghost part stays plain adding, and the square rule for pulls becomes a parity rule.
+Written by its slope's prime exponents, the operation is plain adding of exponent arrows (undoing reverses one, the wall has none); fraction boosts and turns become arrows (Doppler factor; z/z̄ over Gaussian primes) while the dual plane's ghost part stays plain adding, and the square rule for pulls becomes a parity rule, proved one way.
 
 - **Page:** [0.9.1-S](../topics/0__trunk/0_9__fractions-underneath/0_9_1__prime-exponents/README.md) Prime exponents: the fraction core with one axis per prime (Dec 8, 2026) (write-up ready)
 - **Lean:** `PrimeExponents.zp_add`, `PrimeExponents.ev_add`, `PrimeExponents.ev_neg`, `PrimeExponents.ev_smul`, `PrimeExponents.ev_ne`, `PrimeExponents.op_adds`, `PrimeExponents.op_undo`, `PrimeExponents.opn_arrow`, `PrimeExponents.wall_has_no_arrow`, `PrimeExponents.even_square`, `PrimeExponents.even_transports`, `PrimeExponents.odd_two_blocks`, `PrimeExponents.boostOf_mul`, `PrimeExponents.boost_is_boostOf`, `PrimeExponents.boosts_add`, `PrimeExponents.turnOf_mul`, `PrimeExponents.turn_is_turnOf`, `PrimeExponents.turnOf_real`, `PrimeExponents.turnOf_conj`, `PrimeExponents.turnOf_quarter`, `PrimeExponents.dual_ratio`
 - **Checks:** [`topics/0__trunk/0_9__fractions-underneath/0_9_1__prime-exponents/checks.py`](../topics/0__trunk/0_9__fractions-underneath/0_9_1__prime-exponents/checks.py) (by hand)
 - **Importance 1 (restates):** Base 1 (restates: the lift plus unique factorisation; it simplifies composing but explains nothing the operation was not built for). *Hinges on:* Would rise if the lattice reading of boosts and turns predicted something about grains, for example why only some pulls connect.
 - **Uses:** C01, C123, C138
-- **Sources and notes:** Unique factorisation of fractions (Euclid; Gauss 1801); rational points on the circle as z/z̄ and their group ℤ/4 × free on primes 1 mod 4 (Tan 1996); boosts by Doppler factor (Bondi 1964). Ours: reading the operation, pulls, turns, boosts and drift in these coordinates. The converse of the square rule and the independence of the turn axes are checked, not proved.
+- **Sources and notes:** Lean takes slopes already written by prime exponents, proves the parity rule one way and its converse only at the prime 2, and has no theorem for the Gaussian-prime reading of turns. Unique factorisation of fractions (Euclid; Gauss 1801); rational points on the circle as z/z̄ and their group ℤ/4 × free on primes 1 mod 4 (Tan 1996); boosts by Doppler factor (Bondi 1964). Ours: reading the operation, pulls, turns, boosts and drift in these coordinates. The converse of the square rule and the independence of the turn axes are checked, not proved.
 
 ### C141 · theorem · reframing · bound
 
-In prime exponents the operation's whole cost sits in the shift a ↦ 1 + k·a: a whole number and the next share no prime, and 1 + p/q keeps the denominator's axes but replaces every numerator axis; the sparse notation averages about twice the fraction's length.
+In prime exponents the operation's whole cost sits in the shift a ↦ 1 + k·a: a whole number and the next share no prime, and 1 + p/q keeps the denominator's axes but replaces every numerator axis; the sparse notation averages about twice the fraction's length (measured, not proved).
 
 - **Page:** [0.9.1-S](../topics/0__trunk/0_9__fractions-underneath/0_9_1__prime-exponents/README.md) Prime exponents: the fraction core with one axis per prime (Dec 8, 2026) (write-up ready)
 - **Lean:** `PrimeExponents.shift_shares_no_prime`, `PrimeExponents.shift_keeps_denominator`
@@ -1090,29 +1090,18 @@ In prime exponents the operation's whole cost sits in the shift a ↦ 1 + k·a: 
 
 ### C142 · theorem · reframing
 
-As continued fractions, numbers are exact and compare term by term (the first differing term decides, flipped at odd places), the shift a ↦ 1 + k·a raises the first term once elements are read as k·a, composing runs as value-keeping moves on eight numbers, and repeating results need one pull class or pure-root slopes, where classes multiply.
+As continued fractions, numbers are exact and compare term by term (the first differing term decides, flipped at odd places), the shift a ↦ 1 + k·a raises the first term once elements are read as k·a, composing runs as value-keeping moves on eight numbers, and repeating results need one pull class or pure-root slopes, where classes multiply (root cases checked, not proved).
 
 - **Page:** [0.9.2-S](../topics/0__trunk/0_9__fractions-underneath/0_9_2__continued-fractions/README.md) Continued fractions: exact numbers you can compare and stream (Dec 8, 2026) (write-up ready)
 - **Lean:** `ContinuedFractions.shift_bumps`, `ContinuedFractions.dial_reads_one`, `ContinuedFractions.tail_gt_one`, `ContinuedFractions.first_term_decides`, `ContinuedFractions.compare_rule`, `ContinuedFractions.euclid_value`, `ContinuedFractions.euclid_good`, `ContinuedFractions.fractions_compare`, `ContinuedFractions.start_is_op`, `ContinuedFractions.read_x`, `ContinuedFractions.read_y`, `ContinuedFractions.write_z`, `ContinuedFractions.x_ends`, `ContinuedFractions.compose_coeffs`, `ContinuedFractions.same_class`, `ContinuedFractions.fraction_keeps_class`, `ContinuedFractions.pure_roots`
 - **Checks:** [`topics/0__trunk/0_9__fractions-underneath/0_9_2__continued-fractions/checks.py`](../topics/0__trunk/0_9__fractions-underneath/0_9_2__continued-fractions/checks.py) (by hand)
 - **Importance 1 (restates):** Base 1 (restates: the lift written in a classical notation; it makes comparing and the shift easy but explains nothing the operation was not built for). *Hinges on:* Would rise if a number's pull class could be read from its repeating block, tying the notation to the grain picture.
 - **Uses:** C01, C123, C138, C140
-- **Sources and notes:** Continued fractions and Euclid's algorithm (Euclid; Euler 1737); the comparison rule and best approximations (Khinchin 1935); repeating expansions are quadratic numbers (Lagrange 1770); streamed arithmetic on eight numbers (Gosper, HAKMEM 101, 1972). Ours: the shift as a first-term bump, the operation's start tensor, and repeating results sorted by pull class. Lagrange's theorem, the stream's deciding rule and the degree-4 case are checked, not proved.
-
-### C143 · theorem · reframing · bound
-
-Continued fractions cannot compose term by term: the operation must run as a stream, the stream never finishes when two endless inputs compose to a fraction ((−1+√2)∘₁(−1+√2) = 1), and the bracket form averages about three times a fraction's length.
-
-- **Page:** [0.9.2-S](../topics/0__trunk/0_9__fractions-underneath/0_9_2__continued-fractions/README.md) Continued fractions: exact numbers you can compare and stream (Dec 8, 2026) (write-up ready)
-- **Lean:** `ContinuedFractions.stall_example`
-- **Checks:** [`topics/0__trunk/0_9__fractions-underneath/0_9_2__continued-fractions/checks.py`](../topics/0__trunk/0_9__fractions-underneath/0_9_2__continued-fractions/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (a sharp edge: it says exactly where the notation stops, at composing and at rational results, and what it costs to write; bounds stop at 2).
-- **Uses:** C142
-- **Sources and notes:** The stall of continued-fraction arithmetic at rational results is known (Gosper 1972; Vuillemin 1990). The 3000-term stall run and the length measurement (19.8 against 6.8 characters for p, q ≤ 1000) are checked only; Lochs' constant is cited.
+- **Sources and notes:** In Lean the root cases are identities over fractions, where a non-square has no root, so they are algebra only; that the classes must match is checked. Continued fractions and Euclid's algorithm (Euclid; Euler 1737); the comparison rule and best approximations (Khinchin 1935); repeating expansions are quadratic numbers (Lagrange 1770); streamed arithmetic on eight numbers (Gosper, HAKMEM 101, 1972). Ours: the shift as a first-term bump, the operation's start tensor, and repeating results sorted by pull class. Lagrange's theorem, the stream's deciding rule and the degree-4 case are checked, not proved.
 
 ### C71 · theorem · known · bound
 
-With only the axioms as they stand (local frames, neighbour sync, anything shared fixed when a pair splits), Bell's CHSH sum stays within ±2 and Mermin's GHZ sum within ±2, while loophole-free experiments measure past 2: entanglement does not follow from the axioms as they stand.
+With only the axioms as they stand (local frames, neighbour sync, anything shared fixed when a pair splits, read on 3.3.3 as fixed ±1 outcomes), Bell's CHSH sum stays within ±2 and Mermin's GHZ sum within ±2, while loophole-free experiments measure past 2: entanglement does not follow from the axioms as they stand.
 
 - **Page:** [3.3.3-W](../topics/3__quantum/3_3_3__entanglement/README.md) Entanglement: one cell in two places (Dec 1, 2026) (write-up draft)
 - **Lean:** `Entanglement.chshFixed_pm`, `Entanglement.chsh_mix`, `Entanglement.merminFixed_pm`, `Entanglement.mermin_mix`
@@ -1843,6 +1832,17 @@ A complex pair has exactly two readings onto one cell, j ↦ ±i (axiom 3's sync
 - **Uses:** C135
 - **Sources and notes:** ℂ ⊗ ℂ ≅ ℂ × ℂ and ℍ ⊗ ℍ ≅ M₄(ℝ) (standard); centralizers in the quaternions (standard); averaging over a finite group keeps the fixed part (Reynolds operator); independence of averages. Proved in Lean: the two readings, no quaternion reading, the centralizer of i, the averages. Checked: random directions, the half-life cⁿ.
 
+### C143 · checked result · reframing · bound
+
+Continued fractions cannot compose term by term: the operation must run as a stream, the stream never finishes when two endless inputs compose to a fraction ((−1+√2)∘₁(−1+√2) = 1), and the bracket form averages about three times a fraction's length; the stall and the length are checked runs, and the Lean line is only the algebra, empty as stated over fractions, where nothing squares to 2.
+
+- **Page:** [0.9.2-S](../topics/0__trunk/0_9__fractions-underneath/0_9_2__continued-fractions/README.md) Continued fractions: exact numbers you can compare and stream (Dec 8, 2026) (write-up ready)
+- **Lean:** `ContinuedFractions.stall_example`
+- **Checks:** [`topics/0__trunk/0_9__fractions-underneath/0_9_2__continued-fractions/checks.py`](../topics/0__trunk/0_9__fractions-underneath/0_9_2__continued-fractions/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (a sharp edge: it says exactly where the notation stops, at composing and at rational results, and what it costs to write; bounds stop at 2).
+- **Uses:** C142
+- **Sources and notes:** The stall of continued-fraction arithmetic at rational results is known (Gosper 1972; Vuillemin 1990). The 3000-term stall run and the length measurement (19.8 against 6.8 characters for p, q ≤ 1000) are checked only; Lochs' constant is cited.
+
 ### C72 · checked result · reframing
 
 If a pair is one cell in two places (reading either end settles both) and no account may carry trade, the reading rule is forced to the half turn (1 + cos θ)/2 and the pair closes on 2√2 (no fraction, so a limit), never more, with monogamy, swapping, GHZ and loss to outside trade as quantum mechanics has them; any sharper or softer rule signals on a lopsided pair.
@@ -1879,14 +1879,14 @@ With rulers composing like clocks at every order, the lift makes gravity's whole
 
 ### C108 · checked result · reframing · bound
 
-For finite cells, flagged axiom 7's product follows from the operation and one reading, now that the joint is built from a cell's entries and numbers by the operation itself (until Dec 3 no tear at the wall, independent by C111), no order between cells from each cell's own frame, the wall ruling out the side-by-side joint, sync picking the complex half (axiom 7 now rests on four rules, C120).
+For finite cells, flagged axiom 7's product follows from the operation and one reading, given two joint rules (halving, carrying the operation), now that the joint is built from a cell's entries and numbers by the operation itself, no order between cells from each cell's own frame, the wall ruling out the side-by-side joint, sync picking the complex half (axiom 7 now rests on four rules, C120).
 
 - **Page:** [3.3.3.3-W](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md) Is the product forced? Axiom 7 from the operation plus two readings: linearity and no order between cells (write-up draft)
 - **Lean:** `ProductForced.hom_multiplies`, `ProductForced.wall_absorbs_iff_unit`, `ProductForced.order_free_iff`, `ProductForced.order_free_of_commute`, `ProductForced.joint_mul`, `ProductForced.joint_lift`, `ProductForced.joined_slopes_commute`, `ProductForced.split_square_one`, `ProductForced.split_idem_same`, `ProductForced.split_idem_opp`, `ProductForced.split_orth`, `ProductForced.split_same`, `ProductForced.split_opposite`, `ProductForced.rezero_invisible_iff`, `ProductForced.commute_add`, `ProductForced.commute_neg`, `ProductForced.commute_smul`, `ProductForced.order_free_from_frames`, `ProductForced.additive_of_flat_dial`, `ProductForced.carries_every_dial`, `ProductForced.additive_of_units`, `ProductForced.halving_of_additive`
 - **Checks:** [`topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/checks.py`](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (a sharp edge: axiom 7's product is forced once the joint is built by the operation itself, the axioms alone leaving a map that keeps numbers and every value but tears at the wall; adding then follows and no order between cells comes from local frames; a second road to C105 that widens it to matrix and quaternion cells; bounds stop at 2). *Hinges on:* Rises if the joint's being built by the operation is derived from the axioms (C120's four rules are the current road). On fractions (Dec 8) the round-4 smoothness step isn't needed: the Lean holds over any ring, and the tearing witness divides by |det|, a square root, so it isn't a fraction map.
 - **Uses:** C02, C04, C82, C105
-- **Sources and notes:** The tensor product's universal property (Bourbaki, Algebra ch. III); Wedderburn's double centraliser theorem (Lam 2001); C ⊗_R C ≅ C × C in real versus complex quantum theory (Stueckelberg 1960; Baez 2012); microcausality (Haag and Kastler 1964); local gauge invariance (Wilson 1974); multiplicative maps of matrices (Jodeit and Lam 1969); finite-dimensional representations of GL_n(C) (Zhelobenko 1973); commuting versus tensor joints in infinite dimensions (Ji, Natarajan, Vidick, Wright and Yuen 2020). Ours: the four demands read in the operation's words, the wall as what rules out the side-by-side joint, no order between cells from local frames, linearity read as dial-independence, adding from halving plus one dial, and smoothness at the wall as what closes the halving gap.
+- **Sources and notes:** The two joint rules, halving and carrying the operation, are the hypotheses of additive_of_units, assumed, not proved. Until Dec 3 the one reading was no tear at the wall (independent by C111). The tensor product's universal property (Bourbaki, Algebra ch. III); Wedderburn's double centraliser theorem (Lam 2001); C ⊗_R C ≅ C × C in real versus complex quantum theory (Stueckelberg 1960; Baez 2012); microcausality (Haag and Kastler 1964); local gauge invariance (Wilson 1974); multiplicative maps of matrices (Jodeit and Lam 1969); finite-dimensional representations of GL_n(C) (Zhelobenko 1973); commuting versus tensor joints in infinite dimensions (Ji, Natarajan, Vidick, Wright and Yuen 2020). Ours: the four demands read in the operation's words, the wall as what rules out the side-by-side joint, no order between cells from local frames, linearity read as dial-independence, adding from halving plus one dial, and smoothness at the wall as what closes the halving gap.
 
 ## Positions
 
@@ -1906,15 +1906,15 @@ One shared quarter turn J does the job of i for every Hamiltonian, and we read t
 
 ### C22 · position · new
 
-For a spin spread evenly over the n-dimensional ℓp ball every zero of its field function is real exactly when n ≤ 1 + p², or when p is even; the proof uses Pólya's and Laguerre's tools, not the operation. Separately, we read the rule as a fact about the operation's shape space, where the ℓp ball is the operation's region at k = 0.
+For a spin spread evenly over the n-dimensional ℓp ball every zero of its field function is real exactly when n ≤ 1 + p², or when p is even; the proof uses Pólya's and Laguerre's tools, not the operation, and in Lean it is conditional on named analytic inputs. Separately, we read the rule as a fact about the operation's shape space, where the ℓp ball is its region at k = 0.
 
-- **What is proved, and what is only a reading:** Proved: the breaking half, the rule for every p from 1.1 to 8 (computer-assisted) and every even p; the Lean theorem is conditional on named analytic inputs. Open: the holding half at non-even p past 8. Only a reading: the tie to the operation, which at k = 0 is plain addition.
+- **What is proved, and what is only a reading:** Argued on the page, from published theorems, hand-derived bounds and Python interval checks (not refereed): the breaking half, the rule for every p from 1.1 to 8 and every even p. Proved in Lean: only that the rule follows from named inputs (a Toolkit with Pólya's base case, the climb and the break, plus the certificates FarCert, NearCert, NearCert58); none of those inputs is proved in Lean. Open: the holding half at non-even p past 8. Only a reading: the tie to the operation, which at k = 0 is plain addition.
 - **Would move up with:** A Lean result on how the rule moves along the operation's own dial k away from 0, or a link to the operation's Lee–Yang result on the dial gas (odd rings vanish exactly on the wall, 5.2.3).
 - **Page:** [2.2.5-O](../topics/2__shapes/2_2_5__shape-dial-survey/README.md) Shape-dial survey: which proved laws slide into one another (write-up ready)
 - **Lean:** [`rule_of_alternatesBelow`](../topics/9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangCore.lean) (Mathlib)
 - **Checks:** [`topics/2__shapes/2_2_5__shape-dial-survey/checks.py`](../topics/2__shapes/2_2_5__shape-dial-survey/checks.py) (by hand)
 - **Importance 1 (restates):** Base 1: the zeros rule is a hypothesis and the operation reading is put in; no lead yet. *Hinges on:* Moves only if the rule n ≤ 1 + p² is proved and the operation's region is what proves it.
-- **Sources and notes:** Built on Pólya, Laguerre, and Cartwright and Levinson; the rule itself was not found in print. The Lean theorem is conditional on named analytic inputs
+- **Sources and notes:** Built on Pólya, Laguerre, and Cartwright and Levinson; the rule itself was not found in print. The Lean theorem is conditional on named analytic inputs (Pólya's base case, the climb, the break and the interval certificates)
 
 ## Open
 

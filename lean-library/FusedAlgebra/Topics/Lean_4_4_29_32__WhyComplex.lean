@@ -1,3 +1,6 @@
+-- Name note (Dec 8, 2026 review): The file does not prove that complex numbers are forced; that conclusion is
+--  argued on the page. It proves three supporting facts: no fraction squares to −1, the quaternion pair has no
+--  central quarter turn, and real two-cell matrices miss local tomography (plus octonions failing to group).
 /-
   4.4.29.32 Why complex: the rungs ruled out, in Lean, with fraction parts
   ========================================================================

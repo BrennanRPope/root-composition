@@ -1,3 +1,6 @@
+-- Name note (Dec 8, 2026 review): NoFreyCurve is defined as Fermat's Last Theorem for normalised integer triples;
+--  no elliptic curve appears in its definition, so flt_of_no_frey_curve is the reduction lemma, not a statement
+--  about Frey curves.
 module
 
 public import FusedAlgebra.Topics.Fermat.Fermat3

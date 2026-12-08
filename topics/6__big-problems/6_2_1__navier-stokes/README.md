@@ -2,6 +2,8 @@
 
 **Tree [6.2.1-S](../../../docs/TREE.md)** · solid · 6 Big open problems › 6.2 Navier-Stokes
 
+> **Scope of the Lean (Dec 8, 2026 review):** The Lean on the Navier–Stokes pages proves telescoping and conservation identities; nothing in it is about regularity or blow-up. The page's ideas go further than the proofs; read them as findings and leads, not as progress on the problem itself.
+
 Nov 25, 2026 · Brennan Pope
 
 > Copied into the repo on Nov 29, 2026 from Brennan's page on claude.ai, so it can be read without access to that page. Written Nov 25, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. Its pictures are the files in figures/.

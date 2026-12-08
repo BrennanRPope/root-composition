@@ -271,7 +271,9 @@ theorem machin_nested (N : ℕ) :
   rw [show 2 * (N + 1) = 2 * N + 2 by ring]
   constructor <;> linarith
 
-/-- 50 decimals: `3.14159265358979323846264338327950288419716939937510 < lo ≤ hi < …511`. -/
+/-- 50 decimals: `3.14159265358979323846264338327950288419716939937510 < lo ≤ hi < …511`.
+    These bound two fractions, machinLo 22 and machinHi 22; no theorem here states that they bracket
+    Real.pi (said plainly after the Dec 8, 2026 review). -/
 theorem machin_50_digits :
     (314159265358979323846264338327950288419716939937510 / 10 ^ 50 : ℚ) < machinLo 22 ∧
       machinHi 22 < (314159265358979323846264338327950288419716939937511 / 10 ^ 50 : ℚ) := by

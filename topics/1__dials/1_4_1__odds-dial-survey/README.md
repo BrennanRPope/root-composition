@@ -318,7 +318,7 @@ I₃ < 0, because the glued odds X₁ ∘₁ X₂ has passed 1.*
   which is negative exactly when (1 + X₁)(1 + X₂) > 2, that is when X₂ > (1 − X₁)/(1 + X₁). That curve is the partner
   curve of `fractional-powerset-dials/` (two dials that join to the full power set). For equal neighbours it gives
   X > √2 − 1, the union half (`PowersetDials.half_dial`, `partner_fixed_iff`), the same number as the lens fixed point
-  in `Thermodynamics.lens_fixed_point`.
+  in `Thermodynamics.lens_fixed_point` (read the Mathlib copy, over a field: the core copy is over ℚ, where √2 − 1 doesn't exist, so it is vacuous as stated).
 - **Proof.** Two lines from the RT formula I = (c/3) log⁺X and the gluing law X₁₂ = X₁ ∘₁ X₂ (Lean: `odds_glue`).
 - **Checks.** N2b (threshold at √2 − 1 to 4 digits), N2c (400 random pairs, edge = partner curve), N2d (real intervals:
   RT lengths reproduce the odds formula, and I₃ < 0 starts where the glued odds passes 1), P1 (polish: the root is

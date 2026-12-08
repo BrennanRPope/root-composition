@@ -680,7 +680,9 @@ theorem kurt_scale (c : Rat) (hc : c ≠ 0) (d : Dist) : kurt (scale c d) = kurt
 
 /-- **CLT, the exact part.** For a sum of n independent copies the shape numbers
     fall as 1/n: skewness²(Sₙ) = skewness²(X)/n and kurtosis(Sₙ) = kurtosis(X)/n.
-    Only the mean and variance survive, which is the normal law. -/
+    Only the mean and variance survive. These are exact identities for each n, not a
+    limit theorem: that the shape tends to the normal law is not proved here (said plainly after the Dec 8, 2026
+    review). -/
 theorem clt_skew (d : Dist) (hd : mass d = 1) (n : Nat) (hn : 0 < n) (hk : k2 d ≠ 0) :
     skewSq (convPow d n) * n = skewSq d := by
   unfold skewSq; rw [convPow_k2 d hd n, convPow_k3 d hd n]

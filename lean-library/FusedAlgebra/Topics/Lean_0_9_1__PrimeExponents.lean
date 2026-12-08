@@ -1,3 +1,6 @@
+-- Name note (Dec 8, 2026 review): No primes or unique factorisation appear: the theorems work for any list of
+--  nonzero fractions, and op_adds and opn_arrow take the slopes' exponent form as hypotheses. That the exponent map
+--  is one to one is not proved here.
 import FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition
 
 /-

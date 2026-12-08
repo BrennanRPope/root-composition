@@ -182,7 +182,9 @@ theorem union_grows (p q : Rat) (hp : p ≤ 1) (hq : 0 ≤ q) : p ≤ wmul (-1) 
 theorem hartley (m n : Nat) : pw 2 (m + n) = pw 2 m * pw 2 n := pw_add 2 m n
 
 /-- Shannon additivity for independent sources, H(X,Y) = H(X) + H(Y),
-    proved for any L with L(xy) = L(x) + L(y) and both distributions summing to 1. -/
+    proved for any L with L(xy) = L(x) + L(y) and both distributions summing to 1.
+    Vacuous as stated (Dec 8, 2026 review): x = 0 in hL gives L 0 = L 0 + L y, so L is 0 everywhere.
+    A usable version asks L(xy) = L(x) + L(y) only for nonzero x and y; not yet restated (that needs a Lean build). -/
 theorem shannon_additive (L : Rat → Rat) (hL : ∀ x y, L (x * y) = L x + L y)
     (ps rs : List Rat) (hp : lsum ps = 1) (hr : lsum rs = 1) :
     shan L (outer ps rs) = shan L ps + shan L rs := by

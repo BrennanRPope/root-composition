@@ -1,3 +1,5 @@
+-- Name note (Dec 8, 2026 review): Bott periodicity is not proved: sig_bott_8 and sig_shift_11 are checked only for
+--  p, q < 5, and division_only only for p + q ≤ 8.
 /-
   Fused Hyperoperation Algebra: W. K. Clifford's work, piece by piece, against the circle operation (called mult-add before 1.0).
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports the shared library's Base and GroupsLie

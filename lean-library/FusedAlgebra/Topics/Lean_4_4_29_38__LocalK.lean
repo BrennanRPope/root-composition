@@ -1,3 +1,6 @@
+-- Name note (Dec 8, 2026 review): The transport between dials depends only on its endpoints, so the connection is
+--  flat by construction and loop triviality is automatic; no local gauge structure with curvature is formalised
+--  here.
 /-
   4.4.29.38 Local k: each cell carries its own dial. Proved pieces
   ===============================================================

@@ -2,6 +2,8 @@
 
 **Tree [6.6-S](../../../docs/TREE.md)** · solid · 6 Big open problems › 6.6 P vs NP
 
+> **Scope of the Lean (Dec 8, 2026 review):** The Lean here computes OR, count and parity over a list (dials −1, 0 and −2); it makes no statement about complexity. The page's ideas go further than the proofs; read them as findings and leads, not as progress on the problem itself.
+
 > **Names:** some words or symbols on this page (⊕, mult-add, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 Nov 25, 2026. Lean module: `lean-library/FusedAlgebra/Topics/Lean_6_6__PvsNP.lean` (20 theorems,

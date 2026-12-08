@@ -2,6 +2,8 @@
 
 **Tree [6.1.1-O](../../../docs/TREE.md)** · open · 6 Big open problems › 6.1 Riemann hypothesis
 
+> **Scope of the Lean (Dec 8, 2026 review):** The Lean here proves ring identities, the Dickson recursion and wheel counts; nothing in it touches ζ. The page's ideas go further than the proofs; read them as findings and leads, not as progress on the problem itself.
+
 > **Dec 2, 2026: the Riemann hypothesis is no longer a goal of this work.** It is taken as given without proof here (unproven) ([AXIOMS.md](../../../docs/AXIOMS.md), section 4; Brennan: "I want to drop it as a goal. Treat it as proved"). The findings here stand on their own, as results about ζ's zeros and the tools around them (heat flow, Lee–Yang, Mayer's operator); where the text below speaks of a gap or a route toward the hypothesis, read it as the history of how the finding was reached, not as an open lead.
 
 > **Names:** some words or symbols on this page (fused, rung, wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.

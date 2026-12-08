@@ -1,3 +1,7 @@
+-- Name note (Dec 8, 2026 review): No curvature, geodesic or field equation is defined here. The file proves
+--  algebraic identities around typed-in formulas from general relativity (the Schwarzschild deficits as circle
+--  inverses, the post-Newtonian bending and perihelion fractions, the boost and rotation generators) and literal
+--  checks.
 /-
   General relativity through the circle operation (called mult-add before 1.0): the elementary parts
   ==========================================================

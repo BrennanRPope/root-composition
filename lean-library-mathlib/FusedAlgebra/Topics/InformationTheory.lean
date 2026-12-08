@@ -153,7 +153,9 @@ section CommSemiring
 variable [CommSemiring R]
 
 /-- Shannon additivity for independent sources, `H (X, Y) = H X + H Y`, proved for any `L` with
-`L (x * y) = L x + L y` and both distributions summing to `1`. -/
+`L (x * y) = L x + L y` and both distributions summing to `1`.
+Vacuous as stated (Dec 8, 2026 review): `x = 0` in `hL` gives `L y = 0` for every `y`. A usable version asks
+the rule only for nonzero `x` and `y`; not yet restated. -/
 theorem shannon_additive (L : R → R) (hL : ∀ x y, L (x * y) = L x + L y) (ps rs : List R)
     (hp : ps.sum = 1) (hr : rs.sum = 1) :
     shan L (outer ps rs) = shan L ps + shan L rs := by

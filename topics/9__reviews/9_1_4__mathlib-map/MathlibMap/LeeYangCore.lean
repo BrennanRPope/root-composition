@@ -13,6 +13,10 @@
   the induction that turns base + climb into the whole band a ≤ p, the "iff" form of the rule, and each
   known roundness as an instance. What is left per roundness is exactly one statement, `AlternatesBelow p`.
 
+  So every theorem below is conditional (said plainly after the Dec 8, 2026 review): the Lee–Yang rule is proved
+  here only given the `Toolkit` and, per roundness, `AlternatesBelow p` or the certificates in LeeYangNearZone.
+  Nothing in these files uses the circle operation.
+
   Instances:
     p = 1: needs nothing beyond the toolkit (the band a ≤ 1 is Pólya's base).
     p = 2: `AlternatesBelow 2` is the classical interlacing of Bessel zeros (Watson 1944, §15.22), cited.

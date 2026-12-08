@@ -2,6 +2,8 @@
 
 **Tree [6.3-O](../../../docs/TREE.md)** · open · 6 Big open problems › 6.3 Yang-Mills mass gap
 
+> **Scope of the Lean (Dec 8, 2026 review):** The Lean here proves Casimir arithmetic and identities; nothing in it is about a mass gap. The page's ideas go further than the proofs; read them as findings and leads, not as progress on the problem itself.
+
 > **Names:** some words or symbols on this page (rung, wall, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 *Nov 26, 2026. Brennan asked (timeline): "let's look at it from a fresh perspective ... without looking at existing work, and then a second pass with the existing work." Background from the voice call, recorded as his words: "that sounds like rungs to me. This idea of having these gaps ... or phase changes."*

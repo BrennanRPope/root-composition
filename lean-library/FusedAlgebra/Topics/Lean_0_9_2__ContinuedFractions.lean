@@ -342,7 +342,9 @@ theorem pure_roots (k p q r s α β : Rat) (hp : k * p = -1) (hr : k * r = -1) :
     ∧ 1 + k * (p + q * α) = k * q * α ∧ 1 + k * (r + s * β) = k * s * β := by
   unfold opk; refine ⟨?_, ?_, ?_⟩ <;> grind
 
-/-- The stall: (−1 + √2) ∘₁ (−1 + √2) = 1, a fraction made from two endless expansions. -/
+/-- The stall: (−1 + √2) ∘₁ (−1 + √2) = 1, a fraction made from two endless expansions. Note (Dec 8, 2026
+    review): α ranges over fractions and no fraction squares to 2, so the hypothesis can't be met and the theorem is
+    empty as stated; it records the algebra only. The stall itself is checked in checks.py. -/
 theorem stall_example (α : Rat) (hα : α * α = 2) : opk 1 (-1 + α) (-1 + α) = 1 := by
   unfold opk; grind
 

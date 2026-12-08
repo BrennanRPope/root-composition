@@ -1,3 +1,6 @@
+-- Name note (Dec 8, 2026 review): Osgood's criterion itself is not stated or proved, and no differential equation
+--  appears. The file proves ingredients: a condensation step, a blow-up recursion, a non-uniqueness example and the
+--  exact discrete Riccati step.
 module
 
 public import FusedAlgebra.Cube
