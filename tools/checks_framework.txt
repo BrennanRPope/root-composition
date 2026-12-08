@@ -6,10 +6,10 @@
 # from the Actions tab, and slow-checks.yml runs the slow ones (tools/checks_slow.txt).
 # Each line: a path, then what it tests.
 #
-# End-to-end: known math put through the law (fits at their k, misses recorded with their repairs)
-topics/0__trunk/0_5__known-math-gallery/checks_end_to_end.py        known math through the law, end to end (Brennan, Nov 30: "the best ideas for integration tests, or end to end tests")
-# The law in the letters of y = m·x + b, and its polar view
-topics/0__trunk/0_7__slope-intercept/checks.py                 the law as y = mx + b: slope 1 + k·a, intercept a, the dial line, the polar view
+# End-to-end: known math put through the operation (fits at their k, misses recorded with their repairs)
+topics/0__trunk/0_5__known-math-gallery/checks_end_to_end.py        known math through the operation, end to end (Brennan, Nov 30: "the best ideas for integration tests, or end to end tests")
+# The operation in the letters of y = m·x + b, and its polar view
+topics/0__trunk/0_7__slope-intercept/checks.py                 the operation as y = mx + b: slope 1 + k·a, intercept a, the dial line, the polar view
 # The cube
 topics/0__trunk/0_1_2__boolean-lattice/checks.py                       the n-cube (Boolean lattice) as the theory's shape
 topics/1__dials/1_4_4__cube-weights/checks.py                          which parts of the n-cube can carry a weight
@@ -31,7 +31,7 @@ topics/2__shapes/2_2_7__shape-directions/lean_mirror.py                 every st
 # The operation itself
 topics/0__trunk/0_1_3__operations-catalog/checks.py                    the moves the theory keeps using
 topics/2__shapes/2_2_9__shape-set-operations/checks.py                  set operations on shapes, a core technique
-topics/2__shapes/2_2_10__cube-simplex-sphere/checks.py                 cube to simplex to sphere on the law's dial (0.5 s)
+topics/2__shapes/2_2_10__cube-simplex-sphere/checks.py                 cube to simplex to sphere on the operation's dial (0.5 s)
 topics/2__shapes/2_2_11__shape-space/checks.py                         the shape space (n, k, p) (0.2 s)
 topics/0__trunk/0_4_3__semiring-audit/checks.py                        where the proofs already use semirings
 # Light unit tests from research pages. Brennan, Nov 29, on the fluid page's checks: add them to CI unless
@@ -39,11 +39,11 @@ topics/0__trunk/0_4_3__semiring-audit/checks.py                        where the
 # page's check_colehopf_1d.py (23 s, a sweep plus a Monte Carlo ensemble) and check_quantum_turbulence.py
 # (about 4 minutes, a simulation that reports measurements).
 topics/5__fields/5_3_1__fluid-substrate/check_horizon.py                  sonic horizon at -1/k and the Hawking rate
-topics/5__fields/5_3_1__fluid-substrate/check_turbulence.py               zero cross term in the law's log coordinate
+topics/5__fields/5_3_1__fluid-substrate/check_turbulence.py               zero cross term in the operation's log coordinate
 topics/5__fields/5_3_1__fluid-substrate/check_colehopf_2d.py              Cole-Hopf in 2D: swirl as its wall, quantised loops
-topics/5__fields/5_3_2__fluid-lens/checks.py                              fluid lens: the law's lift, the Cole-Hopf field lens, 2pi vortex crowd, churning dial
+topics/5__fields/5_3_2__fluid-lens/checks.py                              fluid lens: the operation's lift, the Cole-Hopf field lens, 2pi vortex crowd, churning dial
 topics/7__pure-math/7_2_9__jet-solver/checks.py                            jet solver: one solver for ODEs at every step k, stability as the wall, contest integrals, three simplest PDEs
-topics/7__pure-math/7_2_10__textbook-side-by-side/checks.py               textbook side by side: 39 Stewart worked examples, the law's answer against the textbook's
+topics/7__pure-math/7_2_10__textbook-side-by-side/checks.py               textbook side by side: 39 Stewart worked examples, the operation's answer against the textbook's
 topics/6__big-problems/6_8__medium-problems-and-uses/checks.py            medium problems and real-world uses: union-closed bits, transparency, rounding, attribution
 topics/6__big-problems/6_2_9__granularity-dial/checks.py                   granularity dial: graphics fluid as Navier-Stokes at nu + C U h, wall at the pixel, wavelet dial, run it backwards
 topics/6__big-problems/6_2_9__granularity-dial/6_2_9_1__arrow-from-drops/checks.py   arrow from drops: back-to-start error is the drops added like spreads; split vs graphics; stretching miss

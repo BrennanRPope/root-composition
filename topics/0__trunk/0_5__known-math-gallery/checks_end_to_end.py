@@ -1,5 +1,5 @@
 # End-to-end tests: known math run through the circle operation, a ∘ₖ b = a + b + k·ab.
-# Each "fits" test feeds real textbook inputs through the law at its k and compares with the textbook answer.
+# Each "fits" test feeds real textbook inputs through the operation at its k and compares with the textbook answer.
 # Each "miss" test records a known mismatch (it passes while the mismatch is there) and then checks that the
 # stated repair makes it fit. If a framework change ever fixes or breaks a miss, its line turns FAIL and shows up.
 # Exact arithmetic (fractions) wherever the inputs allow; standard library only.
@@ -107,7 +107,7 @@ def entry_6():
         return -M[1][0]
     P1, P2, P3, g = F(10), F(5), F(4), F(1,20)       # f = 10 cm, 20 cm, 25 cm; gaps 5 cm
     check("miss 6a  two lenses fit as is (Gullstrand): P = P₁ ∘₋g P₂, here f = 8 cm", circ(P1, P2, -g) == system_power([P1, P2], [g]) == F(25,2))
-    check("miss 6b (expected)  three lenses 5 cm apart don't: the law is off by exactly g·P₁P₃ (lens 1 and 3 sit 2g apart)",
+    check("miss 6b (expected)  three lenses 5 cm apart don't: the operation is off by exactly g·P₁P₃ (lens 1 and 3 sit 2g apart)",
           system_power([P1, P2, P3], [g, g]) - chain([P1, P2, P3], -g) == -g*P1*P3)
     g1, g2 = F(1,20), F(3,100)
     fixed = P1 + P2 + P3 - (g1*P1*P2 + g2*P2*P3 + (g1+g2)*P1*P3) + g1*g2*P1*P2*P3
@@ -125,12 +125,12 @@ def entry_7():
     s = math.sqrt(0.5)
     X, Y = (s, s, 0, 0), (s, 0, s, 0)                 # quarter turns about x and about y
     diff = max(abs(p - q) for p, q in zip(qmul(X, Y), qmul(Y, X)))
-    check("miss 7a (expected)  x-then-y and y-then-x quarter turns differ, but numbers under the law always commute",
+    check("miss 7a (expected)  x-then-y and y-then-x quarter turns differ, but numbers under the operation always commute",
           diff > 0.5 and circ(F(2,7), F(5,3), F(1,4)) == circ(F(5,3), F(2,7), F(1,4)))
     sub = lambda a, b: tuple(p - q for p, q in zip(a, b)); add = lambda a, b: tuple(p + q for p, q in zip(a, b))
     one = (1, 0, 0, 0)
     lawq = lambda a, b: add(add(a, b), qmul(a, b))    # a + b + ab on quaternions, k = 1
-    check("miss 7b  repair: the same law on quaternions (a = turn − 1) composes turns in order",
+    check("miss 7b  repair: the same operation on quaternions (a = turn − 1) composes turns in order",
           max(abs(p - q) for p, q in zip(add(lawq(sub(X, one), sub(Y, one)), one), qmul(X, Y))) < 1e-15)
     return results
 
@@ -139,7 +139,7 @@ def entry_8():
     results = []
     check = lambda name, cond: results.append((name, bool(cond)))
     mean = lambda a, b: (a + b) / 2
-    check("miss 8a (expected)  averaging isn't associative: (2,4) then 9 gives 6, 2 then (4,9) gives 17/4; the law always is",
+    check("miss 8a (expected)  averaging isn't associative: (2,4) then 9 gives 6, 2 then (4,9) gives 17/4; the operation always is",
           mean(mean(F(2), F(4)), F(9)) == 6 and mean(F(2), mean(F(4), F(9))) == F(17,4)
           and circ(circ(F(2), F(4), F(1,3)), F(9), F(1,3)) == circ(F(2), circ(F(4), F(9), F(1,3)), F(1,3)))
     pair = lambda a, b: (a[0] + b[0], a[1] + b[1])    # carry (total, count), compose by plain adding (k = 0)
@@ -149,15 +149,15 @@ def entry_8():
     return results
 
 def entry_9():
-    """9. Temperature scales as y = mx + b: Celsius to Fahrenheit is the law at k = 1/40 (field: everyday measurement)"""
+    """9. Temperature scales as y = mx + b: Celsius to Fahrenheit is the operation at k = 1/40 (field: everyday measurement)"""
     results = []
     check = lambda name, cond: results.append((name, bool(cond)))
-    # a law element a is the line y = m·x + b with slope m = 1 + k·a and shift b = a
+    # an element a is the line y = m·x + b with slope m = 1 + k·a and shift b = a
     as_line = lambda a, k: (1 + k * a, a)
     stack = lambda f, g: (f[0] * g[0], f[0] * g[1] + f[1])     # do g first, then f
     c_to_f = (F(9, 5), F(32))                                   # °F = 9/5 °C + 32 (textbook)
     k = (c_to_f[0] - 1) / c_to_f[1]                             # the dial: k = (m − 1)/b
-    check("fit 9a  °F = 9/5 °C + 32 is the law's element a = 32 at k = (m − 1)/b = 1/40", k == F(1, 40) and as_line(F(32), k) == c_to_f)
+    check("fit 9a  °F = 9/5 °C + 32 is the operation's element a = 32 at k = (m − 1)/b = 1/40", k == F(1, 40) and as_line(F(32), k) == c_to_f)
     check("fit 9b  its wall −1/k = −40 is the one temperature where both scales agree", -1 / k == -40
           and c_to_f[0] * F(-40) + c_to_f[1] == -40)
     back = -F(32) / (1 + k * 32)                                # the way back −a/(1 + k·a)
@@ -177,7 +177,7 @@ def entry_9():
     return results
 
 def entry_10():
-    """10. Fibonacci, and the sequence 2^F, written by the law (field: number sequences)"""
+    """10. Fibonacci, and the sequence 2^F, written by the operation (field: number sequences)"""
     results = []
     check = lambda name, cond: results.append((name, bool(cond)))
     def written(k, steps=8):                    # the write rule: next = last ∘ₖ the entry before it
@@ -201,8 +201,8 @@ def entry_11():
     results = []
     check = lambda name, cond: results.append((name, bool(cond)))
     r = F(1, 20)                                 # 5% a year
-    monthly = chain([r / 12] * 12, 1)            # twelve slices of r/12, composed by the law at k = 1
-    check("fit 11a  5% in twelve monthly slices, composed by the law at k = 1, is the bank's (1 + r/12)^12 − 1, exactly",
+    monthly = chain([r / 12] * 12, 1)            # twelve slices of r/12, composed by the operation at k = 1
+    check("fit 11a  5% in twelve monthly slices, composed by the operation at k = 1, is the bank's (1 + r/12)^12 − 1, exactly",
           monthly == (1 + r / 12) ** 12 - 1)
     rf = float(r)
     sliced = lambda N, k=1.0: math.expm1(N * math.log1p(k * rf / N)) / k   # N slices at dial k, closed form

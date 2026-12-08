@@ -133,7 +133,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 - [3.2](../topics/3__quantum/3_2__spin-i-tie/README.md) Is there a tie between "can the twist bubble spin?" and "why does quantum mechanics need i?" (Nov 27, 2
 - [3.2.1](../topics/3__quantum/3_2__spin-i-tie/3_2_1__chain-rule/README.md) Does the operation force Shannon's chain rule?
 - [3.2.2](../topics/3__quantum/3_2__spin-i-tie/3_2_2__clock-test/README.md) One clock for everything: does the i survive, can the clock make the odds, and what does twisted time
-- [3.2.3](../topics/3__quantum/3_2__spin-i-tie/3_2_3__forces-circle/README.md) Does the law's union rule plus "information adds" force the 2√2 circle?
+- [3.2.3](../topics/3__quantum/3_2__spin-i-tie/3_2_3__forces-circle/README.md) Does the operation's union rule plus "information adds" force the 2√2 circle?
 - [3.2.4](../topics/3__quantum/3_2__spin-i-tie/3_2_4__info-causality/README.md) Why the quantum ceiling is 2√2: information causality, read through the operation
 - [3.2.5](../topics/3__quantum/3_2__spin-i-tie/3_2_5__born-needs/README.md) Round 20: what does the Born square need? (Nov 29, 2026)
 - [3.2.6](../topics/3__quantum/3_2__spin-i-tie/3_2_6__step-power/README.md) Round 21: does the operation's own step pick the odds power? (Nov 29, 2026)

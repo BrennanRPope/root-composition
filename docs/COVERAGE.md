@@ -163,8 +163,8 @@ A gap is not a fault in the theory. It says where a worked example would add the
 | G6 | 6. Lenses (powers P = 1/focal length, metres), thin-lens ray matrices as the textbook answer | law |
 | G7 | 7. Turns in 3D (unit quaternions), where order matters | law, commute, levels |
 | G8 | 8. Averaging | law, assoc |
-| G9 | 9. Temperature scales as y = mx + b: Celsius to Fahrenheit is the law at k = 1/40 | law, lift, wayback, line, twodials |
-| G10 | 10. Fibonacci, and the sequence 2^F, written by the law | law, flat, power, write |
+| G9 | 9. Temperature scales as y = mx + b: Celsius to Fahrenheit is the operation at k = 1/40 | law, lift, wayback, line, twodials |
+| G10 | 10. Fibonacci, and the sequence 2^F, written by the operation | law, flat, power, write |
 | G11 | 11. Compounding more often closes on e, k = 1 | law, power |
 | J2 | Step 2: the number (a jet), and its corner (checks J1a, J1b, J1c, J2c, J2d, J3a, J3b, J3c) | law, identity, commute, assoc, flat, jets |
 | J3 | Step 3: the rate, the sum back, and the power rule made exact (checks J2a, J2b) | jets |

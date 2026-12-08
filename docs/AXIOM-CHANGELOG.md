@@ -15,6 +15,21 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-07 21:17 · core result 2.9 (complex values, C82) moves from checked to Lean
+
+- **What changed:** the rung exclusions behind core result 2.9 are now proved in Lean with fraction parts
+  (`WhyComplex.rungs_picked`): a real cell has no quarter turn, two quaternion cells can't share one, two complex cells
+  can, and two real cells hide a joint record no local read sees. C82 moves to a theorem row. The wording of the result
+  and of every axiom is unchanged; no flag moved.
+- **Why:** Brennan, Dec 7, 2026, on a call: "I'd like to do both ... let's just go ahead and go with any recommended
+  work next".
+- **Fixed:** core result 2.9 no longer rests only on numerical checks for its exclusions.
+- **Broke or put at risk:** none known yet. The 16-of-16 count for complex cells and sync's single turn are still
+  checked only, and the result still rests on flagged axioms 6 and 7. (Entry added Dec 8 in the pre-release check; the
+  change itself shipped without one.)
+- **Pages and claims:** AXIOMS.md (heading 2.9, section 1 note), 4.4.29.32; C82.
+- **Commit:** c33b85c3.
+
 ### 2026-12-06 06:20 · axiom 2 widened: a frame's own zero covers its motion; the speed ruler becomes a core result
 
 - **What changed:** axiom 2's own zero now covers a frame's state of motion, as it already covered its zero of turn

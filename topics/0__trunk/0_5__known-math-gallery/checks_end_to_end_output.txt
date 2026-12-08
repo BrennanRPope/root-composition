@@ -23,27 +23,27 @@ PASS miss 5b  repair 1, change of variable: d(½) ∘₁ d(½) = 2 ∘₁ 2 = 8 
 PASS miss 5c  repair 2, the repo's second dial: k = 0, d = −1/c² is velocity addition exactly
 PASS time  entry 5. Relativistic velocity addition (speeds in units of c) finished within 1 s
 PASS miss 6a  two lenses fit as is (Gullstrand): P = P₁ ∘₋g P₂, here f = 8 cm
-PASS miss 6b (expected)  three lenses 5 cm apart don't: the law is off by exactly g·P₁P₃ (lens 1 and 3 sit 2g apart)
+PASS miss 6b (expected)  three lenses 5 cm apart don't: the operation is off by exactly g·P₁P₃ (lens 1 and 3 sit 2g apart)
 PASS miss 6c  repair: weight each pair by its own distance (and the three-way corner by g₁g₂)
 PASS time  entry 6. Lenses (powers P = 1/focal length, metres), thin-lens ray matrices as the textbook answer finished within 1 s
-PASS miss 7a (expected)  x-then-y and y-then-x quarter turns differ, but numbers under the law always commute
-PASS miss 7b  repair: the same law on quaternions (a = turn − 1) composes turns in order
+PASS miss 7a (expected)  x-then-y and y-then-x quarter turns differ, but numbers under the operation always commute
+PASS miss 7b  repair: the same operation on quaternions (a = turn − 1) composes turns in order
 PASS time  entry 7. Turns in 3D (unit quaternions), where order matters finished within 1 s
-PASS miss 8a (expected)  averaging isn't associative: (2,4) then 9 gives 6, 2 then (4,9) gives 17/4; the law always is
+PASS miss 8a (expected)  averaging isn't associative: (2,4) then 9 gives 6, 2 then (4,9) gives 17/4; the operation always is
 PASS miss 8b  repair: carry a count beside the total; either order gives the true mean 5
 PASS time  entry 8. Averaging finished within 1 s
-PASS fit 9a  °F = 9/5 °C + 32 is the law's element a = 32 at k = (m − 1)/b = 1/40
+PASS fit 9a  °F = 9/5 °C + 32 is the operation's element a = 32 at k = (m − 1)/b = 1/40
 PASS fit 9b  its wall −1/k = −40 is the one temperature where both scales agree
 PASS fit 9c  the way back −a/(1 + k·a) = −160/9 is °C = 5/9 °F − 160/9, and there and back is a ∘ₖ a′ = 0
 PASS fit 9d  any scale that agrees with Celsius at −40 is on the same dial; slope 1.4, shift 16 stacked twice is 16 ∘ₖ 16 = 38.4
 PASS miss 9e (expected)  Kelvin then Fahrenheit is not Fahrenheit then Kelvin: the shifts differ by b₁b₂(k₁ − k₂)
 PASS miss 9f  repair: keep the whole pair (m, b) and stack it as (m₁m₂, m₁b₂ + b₁); 100 °C read both ways comes out right
-PASS time  entry 9. Temperature scales as y = mx + b: Celsius to Fahrenheit is the law at k = 1/40 finished within 1 s
+PASS time  entry 9. Temperature scales as y = mx + b: Celsius to Fahrenheit is the operation at k = 1/40 finished within 1 s
 PASS fit 10a  at k = 0 the write rule is Fibonacci's: 1, 1, 2, 3, 5, 8, ...
 PASS fit 10b  at k = 1 the lift 1 + L multiplies, a(n) = a(n−1)·a(n−2), so 1 + L is 2^F: 2, 2, 4, 8, 32, 256, ...
 PASS fit 10c  every write reads back: the entry before is the way back of last ∘ next, so the whole log runs backward exactly
-PASS time  entry 10. Fibonacci, and the sequence 2^F, written by the law finished within 1 s
-PASS fit 11a  5% in twelve monthly slices, composed by the law at k = 1, is the bank's (1 + r/12)^12 − 1, exactly
+PASS time  entry 10. Fibonacci, and the sequence 2^F, written by the operation finished within 1 s
+PASS fit 11a  5% in twelve monthly slices, composed by the operation at k = 1, is the bank's (1 + r/12)^12 − 1, exactly
 PASS fit 11b  monthly, daily and a million slices fall short of continuous growth e^r − 1 by a gap that shrinks: 1.09e-4, 3.60e-6, 1.31e-9
 PASS fit 11c  the gap is about r²e^r/(2N): within 0.3% at monthly, 0.01% at daily, 1e-7 at a million
 PASS fit 11d  at any dial k the slices close on (e^(k·r) − 1)/k (here k = −1/2, a million slices, to 1e-9): e^r − 1 is the k = 1 member of the growth dial's family (page 1.2.5)
