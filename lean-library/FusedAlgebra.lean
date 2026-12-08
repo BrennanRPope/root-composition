@@ -228,6 +228,7 @@ import FusedAlgebra.Topics.Lean_4_4_29_38__LocalK
 import FusedAlgebra.Lean_9_4_1__Deprecated
 import FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs
 import FusedAlgebra.Topics.Lean_0_4_4_2__Doubling
+import FusedAlgebra.Topics.Lean_0_4_4_4__Monopole
 import FusedAlgebra.Topics.Lean_4_1_5__SpeedRuler
 import FusedAlgebra.Topics.Lean_4_4_29_32__WhyComplex
 import FusedAlgebra.Topics.Lean_0_9__FractionCore
