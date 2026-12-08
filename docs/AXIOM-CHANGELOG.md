@@ -33,7 +33,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
   that would need axiom 7 to ask only meetings of two to group, which waits for Brennan's yes.
 - **Pages and claims:** AXIOMS.md (section 2 levels line, 2.3, Limits), 0.4.4.1, 0.4.4.2 (new); C115 (widened),
   C124 and C125 (new).
-- **Commit:** *unconfirmed* (this push; filled in after it lands on main).
+- **Commit:** 4f2f25d (on main with merge 6eee6db).
 
 ### 2026-12-08 07:53 · axioms 6 and 7 move from real numbers to fractions
 
