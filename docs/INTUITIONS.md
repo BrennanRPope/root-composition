@@ -30,6 +30,11 @@ the idea was already in print, so that nobody reads a match with the literature 
   two fit is open.
 - *Known math:* context-dependent structure is a theme in physics (symmetry breaking, effective theories); as a rule for
   this theory it is his principle, not a result.
+- *Bears on it (later on Dec 8, [0.4.4.5.1](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/0_4_4_5_1__pull-by-position/README.md)):*
+  a number system set grain by grain can be built (each grain its own u², pulled grains complex, unpulled dual), each
+  region keeps its own system, and the boundary passes products one way only (Lean). One thing stays "always": under
+  axiom 2's own zero a meeting pull never touches a connected cluster's common motion, so every cluster keeps one dual
+  direction whatever its context.
 
 ### Reality lives in every number system: "its properties can be explored through logic"
 

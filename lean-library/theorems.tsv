@@ -1297,6 +1297,21 @@ FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.t3_circ_volume_rule	propext,
 FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.t3_not_rot_e1	propext
 FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.t3_rot_e3	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.t3_volume_rule	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.common_ghost	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.complex_dual_reading	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.connected_only_common	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.dual_to_complex_drops	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.ghost_where_unpulled	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.grain_readings	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.idem_rat	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.meet4_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.no_complex_to_dual	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.no_transport_1_2	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.onsite_zero_iff	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.sqz	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.transport_mul	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.transport_pulls	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition	PullByPosition.two_clusters	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_5__GainLose	GainLose.antisync_reading	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_5__GainLose	GainLose.commutes_with_i_iff	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_5__GainLose	GainLose.complex_no_channel	propext, Classical.choice, Quot.sound

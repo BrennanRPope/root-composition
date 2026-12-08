@@ -41,7 +41,7 @@ Rigor says how sure we are; importance says how much a row matters (Brennan, Dec
 |---|---|---|---|---|---|
 | C38 | checked result | bound | On 0/1 bits the operation stays a bit only at k = −1 (union) and k = −2 (symmetric difference), with no path between … | Base 2 (union at k = −1 and symmetric difference at k = −2 on one dial, with the method's barrier as an equation of the operation) + famous-problem lift (Frankl's union-closed sets). | The lift counts the reading, not progress: it does not move past 0.382. A dial-based method that does would make it a result, not a reading. |
 
-By importance: 8 at 0 (foundation), 25 at 1 (restates), 88 at 2 (unifies), 13 at 3 (core). 8 of the 13 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 91 scores hinge on open work; each says how in its entry below.
+By importance: 8 at 0 (foundation), 25 at 1 (restates), 90 at 2 (unifies), 13 at 3 (core). 8 of the 13 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 92 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -62,12 +62,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 59 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **theorem** | 61 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
 | **checked result** | 71 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 2 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 17 known, 100 known results read through the operation, 8 not found in print, 9 unsure. 72 are bounds. Write-ups: 127 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 17 known, 100 known results read through the operation, 8 not found in print, 11 unsure. 73 are bounds. Write-ups: 129 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -95,6 +95,8 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C134 | theorem | 2 | ready | unsure, bound | Neither axiom 7's grouping (it joins two cells' records, ρ(ρ(a)) = ρ(a)) nor the one-line swap J(a, e) = a forces or … | C129, C132 |
 | C135 | theorem | 2 | ready | reframing | A level's newest unit (u² = p·u + q) can be read away, keeping the operation, exactly at a root of that equation … | C115, C124 |
 | C136 | theorem | 2 | ready | unsure | Axiom 6's tick (λ² = t·λ − 1, t = 2 − w with w the pull) can lose its turning dimension only where it has a channel: … | C121, C135 |
+| C138 | theorem | 2 | ready | unsure | Grains that each carry their own new unit square keep their own number systems side by side: the readings of the whole … | C135 |
+| C139 | theorem | 2 | ready | unsure, bound | With the tick's pull a meeting with neighbours (axiom 6), which keeps a frame's own zero while an on-site pull can't, … | C121, C136 |
 | C23 | checked result | 3 | ready | unsure, bound | The operation runs unchanged on matrices, number systems and tensors, and allows every signature without choosing one; … | C05, C06, C07 |
 | C99 | checked result | 2 | ready | reframing, bound | Knocking out one axiom at a time, the frozen particles of C75 need axioms 2, 3, 6 and 7 on a grain (square, cubic or … | C75, C78, C82 |
 | C125 | checked result | 2 | ready | reframing, bound | The operation made symmetric is the Jordan product through the lift at every doubling level, and a Jordan product … | C124 |
@@ -346,6 +348,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
                     C134 [theorem, unsure, bound] Neither axiom 7's grouping (it joins two cells' records, ρ(ρ(a)) = ρ(a)) nor the …   (also uses C132)
             C135 [theorem, reframing] A level's newest unit (u² = p·u + q) can be read away, keeping the operation, exactly at …   (also uses C124)
                 C137 [checked result, reframing, bound] A complex pair has exactly two readings onto one cell, j ↦ ±i (axiom 3's sync and …
+                C138 [theorem, unsure] Grains that each carry their own new unit square keep their own number systems side by …
         C117 [theorem, reframing, write-up draft] The Cartesian product is the operation's cross term: picking from A, from B or from both …   (also uses C03)
             C118 [theorem, reframing, write-up draft] Power sets compose by the operation at dial 1: the subsets of A ⊔ B are pairs of …   (also uses C02)
         C119 [theorem, reframing, bound] Flagged axiom 6 follows from axiom 2 read as 'a frame's zero is its own': a turn whose …   (also uses C112)
@@ -409,6 +412,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
         C113 [theorem, reframing, bound] Axiom 5's form (folded into axiom 6) follows with x = 2 once a frame with no pull runs …   (also uses C78)
             C121 [theorem, reframing, bound] Flagged axiom 6's tick part follows if a frame's last two entries and its rest carry its …   (also uses C115, C119, C120)
                 C136 [theorem, unsure] Axiom 6's tick (λ² = t·λ − 1, t = 2 − w with w the pull) can lose its turning dimension …   (also uses C135)
+                C139 [theorem, unsure, bound] With the tick's pull a meeting with neighbours (axiom 6), which keeps a frame's own zero …   (also uses C136)
     C36 [theorem, reframing] Counting the down-sets of a causal set with weights, pieces side by side multiply and …
         C37 [checked result, reframing, bound] In Rideout and Sorkin's generic growth the only deterministic case is the dust universe, …
             C42 [checked result, reframing, bound] The operation's step on whole numbers, x ← a ∘ₖ x mod 2^w, is a linear congruential …
@@ -1052,6 +1056,28 @@ Axiom 6's tick (λ² = t·λ − 1, t = 2 − w with w the pull) can lose its tu
 - **Importance 2 (unifies):** Base 2 (a sharp edge: the pull, which is what a force is here, is the same knob that keeps a turning dimension; dropping it needs the pull to vanish). *Hinges on:* Would rise to 3 if what fades or switches on a pull were derived from the axioms (the sync's form is open).
 - **Uses:** C121, C135
 - **Sources and notes:** Elementary algebra (a monic whole-number quadratic with constant 1 has a rational root only when its trace is ±2). Checked, not proved in Lean: inside the band |t| ≤ 2 no channel but the edges; outside it channels exactly at t = r + 1/r (growth rⁿ, decay r⁻ⁿ); strength 2 at the wall is the root-2 field. Ours: reading the pull as the knob that keeps or drops a dimension.
+
+### C138 · theorem · unsure
+
+Grains that each carry their own new unit square keep their own number systems side by side: the readings of the whole are the local channels put together, ghosts live only on unpulled grains, and the boundary passes products one way (nothing from complex to dual, dual to complex only by dropping the ghost, pulls w and w′ only when w/w′ is a fraction square).
+
+- **Page:** [0.4.4.5.1-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/0_4_4_5_1__pull-by-position/README.md) Pull by position: a number system whose knob varies from grain to grain (Dec 8, 2026) (write-up ready)
+- **Lean:** `PullByPosition.grain_readings`, `PullByPosition.complex_dual_reading`, `PullByPosition.ghost_where_unpulled`, `PullByPosition.transport_mul`, `PullByPosition.no_complex_to_dual`, `PullByPosition.dual_to_complex_drops`, `PullByPosition.transport_pulls`, `PullByPosition.no_transport_1_2`
+- **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/0_4_4_5_1__pull-by-position/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/0_4_4_5_1__pull-by-position/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (unifies: Brennan's topologies side by side become one number system with a knob per grain, and the boundary between them is exact). *Hinges on:* Would rise to 3 if the axioms decided where the pull is on (where meetings happen).
+- **Uses:** C135
+- **Sources and notes:** Maps from a product of algebras to a field pick one factor; a + bu ↦ a + br keeps products iff r obeys u's equation; ℚ(√−w) ≅ ℚ(√−w′) iff w/w′ is a rational square (all standard; the two-grain and transport cases proved here). Ours: a number system whose knob varies by position, with the boundary as a valve.
+
+### C139 · theorem · unsure · bound
+
+With the tick's pull a meeting with neighbours (axiom 6), which keeps a frame's own zero while an on-site pull can't, every connected cluster of grains keeps exactly one ghost, its common motion, so a pulled region turns only in its relative motions and a single meeting across a boundary merges two regions' ghosts into one.
+
+- **Page:** [0.4.4.5.1-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/0_4_4_5_1__pull-by-position/README.md) Pull by position: a number system whose knob varies from grain to grain (Dec 8, 2026) (write-up ready)
+- **Lean:** `PullByPosition.meet4_zero`, `PullByPosition.common_ghost`, `PullByPosition.onsite_zero_iff`, `PullByPosition.connected_only_common`, `PullByPosition.two_clusters`
+- **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/0_4_4_5_1__pull-by-position/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/0_4_4_5_1__pull-by-position/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (a sharp edge: under the own-zero rule the dual part can't be removed by any pull, one dual direction per cluster; bounds stop at 2).
+- **Uses:** C121, C136
+- **Sources and notes:** Zero modes of a graph Laplacian are one per connected component (standard spectral graph theory; proved here for four grains, checked with exact ranks on 200 rings of 4 to 14). The near-ghost scaling with a weak meeting and the split of too-strong meetings are checked with floats only.
 
 ### C71 · theorem · known · bound
 

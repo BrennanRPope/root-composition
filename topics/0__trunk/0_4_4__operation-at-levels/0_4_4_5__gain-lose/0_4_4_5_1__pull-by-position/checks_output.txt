@@ -1,0 +1,20 @@
+A. Grains side by side, each with its own knob
+PASS every grain's own channel is a reading of the whole (60 random 5-grain worlds, 10 pairs each)
+PASS a complex grain beside a dual grain: of 400 random linear readings only (0, 0, 1, 0) works, the dual plain part
+PASS ghosts (x x = 0) live exactly on the unpulled grains, as pure u there (300 random 6-grain worlds)
+
+B. The boundary between neighbouring grains
+PASS complex -> dual: [] (none)
+PASS dual -> complex: [(Fraction(0, 1), Fraction(0, 1))] (only by dropping the ghost)
+PASS dual -> dual: a whole line, r = (0, b): 27 found on the grid
+PASS between pulls w and w': a turn passes exactly when w/w' is a fraction square (64 pairs; e.g. 1 and 4, 2 and 8; never 1 and 2)
+PASS and when it passes, a + b u -> a + b r keeps products (200 random pairs)
+
+C. Coupled grains: the pull is a meeting with the neighbours
+PASS on rings of 4 to 14 grains with random meeting strengths (some cut): the common motion is always a ghost, and the ghosts are exactly one per cluster (200 rings, exact ranks)
+PASS an on-site pull -w x moves the frame's own zero (shifting every grain by c changes the pull)
+PASS a pulled region beside an unpulled one (24 grains): 13 ghosts (the region's common motion + 12 lone grains), 11 turning modes, 0 split [floats]
+PASS pull 3 instead of 1: 13 ghosts, 4 turning, 7 split: too strong a meeting splits modes instead of turning [floats]
+PASS a weak meeting e across the unpulled side leaves one ghost and a near-ghost whose pull shrinks like e (slowest mode / e = [np.float64(0.0983), np.float64(0.1015), np.float64(0.1018)]) [floats]
+
+13 of 13 pass

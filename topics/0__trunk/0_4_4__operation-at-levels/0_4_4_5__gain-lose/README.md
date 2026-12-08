@@ -87,8 +87,9 @@ summing independent grains sees the base level, and the turning levels as a fadi
 
 - Derive what fades the pull: a sync that weakens with distance, or a meeting that stops, would turn this form into a
   mechanism.
-- A pull that varies across space would give regions with different knob settings side by side (complex where pulled,
-  dual where not). Build one on the ring and check that a reading drops the dimension only where w = 0.
+- ~~A pull that varies across space would give regions with different knob settings side by side.~~ Built in
+  [0.4.4.5.1](0_4_4_5_1__pull-by-position/README.md): regions keep their own systems, the boundary is a one-way
+  valve, and under meeting pulls every connected cluster keeps one dual direction.
 - Whether the operation's own steps can set e (strength along a direction) from the axioms.
 
 ## Assumptions
