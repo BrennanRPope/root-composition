@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Checks for 0.4.4.2, the number recipe: how a number system is built and where the operation stops it.
+"""Checks for 0.4.4.3, the number recipe: how a number system is built and where the operation stops it.
 
-Numeric mirrors of lean-library/FusedAlgebra/Topics/Lean_0_4_4_2__NumberRecipe.lean (A to D), plus checks
+Numeric mirrors of lean-library/FusedAlgebra/Topics/Lean_0_4_4_3__NumberRecipe.lean (A to D), plus checks
 of the cited classifications the landscape map uses (Bott periodicity of Clifford algebras by the trace-form
 signature; the doubling tower's first failure of grouping). Exact integer and fraction arithmetic
 (fractions.Fraction); no floats in any verdict. Evidence, not proof: the Lean file holds the proofs.

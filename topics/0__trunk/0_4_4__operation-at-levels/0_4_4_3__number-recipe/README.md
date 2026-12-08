@@ -1,6 +1,6 @@
 # The number recipe: how a number system is built, and where the operation stops it (Dec 8, 2026)
 
-**Tree [0.4.4.2-S](../../../../docs/TREE.md)** · solid · 0 Trunk: the operation › 0.4 The landscape of fused laws › 0.4.4 The operation at more levels · round 2 of [0.4.4](../README.md), after [0.4.4.1](../0_4_4_1__number-jobs/README.md) · claims C124 to C126 · also at [7.1.4](../../../7__pure-math/7_1_4__clifford/README.md) (Clifford) · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
+**Tree [0.4.4.3-S](../../../../docs/TREE.md)** · solid · 0 Trunk: the operation › 0.4 The landscape of fused laws › 0.4.4 The operation at more levels · round 3 of [0.4.4](../README.md), after [0.4.4.1](../0_4_4_1__number-jobs/README.md) and [0.4.4.2](../0_4_4_2__doubling/README.md) · claims C126 to C128 · also at [7.1.4](../../../7__pure-math/7_1_4__clifford/README.md) (Clifford) · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
 Brennan, Dec 8, 2026 (math channel): "And I'm interested in understanding how to form a number system generically."
 Then "Build the recipe", "And I'm wondering if we can see the full landscape of possible numbering systems", and
@@ -22,7 +22,8 @@ them, and in a surprising way:
 - **So the hunch holds for every grouped system, and fails exactly at grouping.** Every Clifford algebra, at every
   size and every mix of squares (+1, −1 and 0), is built by one repeated step and passes (`cl_groups`,
   `cl_circ_groups`). The octonions, the sedenions, Lie tables and Jordan tables don't group, so the operation can't
-  hold them; that is a bound, not a gap ([C116](../0_4_4_1__number-jobs/README.md); `circ_assoc_iff`).
+  hold them; that is a bound, not a gap ([C116](../0_4_4_1__number-jobs/README.md), C124 on
+  [0.4.4.2](../0_4_4_2__doubling/README.md); `circ_assoc_iff`).
 - **Over fractions there are four planes, not three.** Adding one unit u² = p·u + q gives zero divisors (a light
   wall) exactly when Δ = p² + 4q is the **square of a fraction** (`wall_iff`). When Δ > 0 is not a square, as in
   u² = 2, there is no wall at all: it is a field, and its light cone is only a limit (`root2_no_wall`, `pell_gap`).
@@ -30,7 +31,7 @@ them, and in a surprising way:
   −1/k is a fraction that swallows everything (`ordinary_wall`). With the p-adic size at dial p, every whole number
   gets an undo as a limit of whole numbers, so the wall leaves the whole numbers (`padic_inverse_dvd`).
 
-38 Lean theorems in [`Lean_0_4_4_2__NumberRecipe.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_0_4_4_2__NumberRecipe.lean),
+38 Lean theorems in [`Lean_0_4_4_3__NumberRecipe.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_0_4_4_3__NumberRecipe.lean),
 core Lean only, no real numbers; 20 checks.
 
 ## The recipe
@@ -43,7 +44,9 @@ core Lean only, no real numbers; 20 checks.
      (x + y·e)(x′ + y′·e) = (x x′ + s·y·flip(y′)) + (x y′ + y·flip(x′))·e. It keeps every law, so it can be repeated
      for ever. `cl [-1, -1]` is Hamilton's quaternions; `cl [0, 0]` is the Grassmann numbers on two generators.
    - *The conjugation step (Cayley–Dickson):* the same shape with conjugation in place of the flip. It gives the
-     complex numbers and the quaternions, then stops grouping at the octonions. (The octonion work owns this step.)
+     complex numbers and the quaternions, then stops grouping at the octonions. [0.4.4.2](../0_4_4_2__doubling/README.md) works this step in full: each
+     doubling pays one property, and the symmetrised operation is the Jordan product, with the Albert algebra as its
+     last Jordan home (C124, C125). The operation itself still fails to group on those tables.
 3. **Check that the table groups.** This is the operation's one test (section A). Pass, and the operation runs on
    it at every dial with 0 as its do-nothing value; fail, and no dial rescues it, since the operation's grouping
    defect is k² times the table's.
@@ -99,7 +102,7 @@ the three moves; no route from the operation is known.
 | One unit | complex, dual, split, ℚ(√d) | derived (`wall_iff`) |
 | Grade-flip step, any size | quaternions, Grassmann, every Cl(p, q, r) | derived (`cl_groups`) |
 | … read as matrices | R, C, H blocks, period 8 (Bott) | unproven (cited, checked) |
-| Conjugation step | complex, quaternions ✓; octonions, sedenions ✗ | derived to 4; bound after (C116) |
+| Conjugation step | complex, quaternions ✓; octonions, sedenions ✗ | derived to 4; bound after (C116, C124 on 0.4.4.2) |
 | Tables that don't group | Lie, Jordan, any ungrouped table | bound (`circ_assoc_iff`) |
 | Completion | reals, p-adics; no others (Ostrowski) | the step derived (`padic_inverse_dvd`), the classification unproven |
 | Outside the moves | tropical (cold limit), surreal | unproven |

@@ -15,6 +15,26 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-08 08:40 · biquaternions and vectors join the number-systems core result
+
+- **What changed:** core result 2.3 (C115) widened: the built join holds the biquaternions (the quaternions with
+  space's central quarter turn) and vectors (two vectors multiply to their dot product plus their wedge), both proved
+  in Lean from the join. Two new bounds sit under it in Limits: doubling and where it stops (C124) and the operation's
+  Jordan form ending at the Albert algebra (C125). The levels line in section 2 now says why octonions keep only
+  grouping two at a time. No axiom changed.
+- **Why:** Brennan, Dec 8, 2026, in the main chat: "Also, what about biquaternions and vectors?", then "Add both",
+  answering whether to add biquaternions to the number-systems core result and prove vectors in Lean. The doubling
+  work came from "Octonions should fit" and "Try the doubling"; the Jordan test from "Add the Jordan test"; the
+  sedenion test from "I'm really interested in seeing how sedenions might help our theory".
+- **Fixed:** vectors had no number-system entry and their product (C23) was only checked; it is now proved. C116 now
+  has its reason: a doubled level groups only if the level below commutes, and quaternions don't.
+- **Broke or put at risk:** none known yet. The join is still partly derived (flagged axiom 6's reading and a
+  hand-written join), so the biquaternions and vectors are partly derived too. Octonions are still not cell values:
+  that would need axiom 7 to ask only meetings of two to group, which waits for Brennan's yes.
+- **Pages and claims:** AXIOMS.md (section 2 levels line, 2.3, Limits), 0.4.4.1, 0.4.4.2 (new); C115 (widened),
+  C124 and C125 (new).
+- **Commit:** 4f2f25d (on main with merge 6eee6db).
+
 ### 2026-12-08 07:53 · axioms 6 and 7 move from real numbers to fractions
 
 - **What changed:** axiom 6's values are now complex numbers with fraction parts, and axiom 7's product is the tensor

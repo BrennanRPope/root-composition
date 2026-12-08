@@ -11,6 +11,24 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 8, 2026
 
+### "Octonions should fit"
+
+- *His words (main chat, Dec 8, around 08:00 UTC):* "Octonions should fit", then "Try the doubling". Later, on
+  sedenions: "I'm really interested in seeing how sedenions might help our theory".
+- *Context:* the number-systems core result (C115) stopped at the quaternions, with the octonions shut out by C116.
+  *(guess)* After "Number systems are extremely core" (Dec 4), an edge with no reason felt wrong.
+- *Tried:* [0.4.4.2](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/README.md): doubling from the
+  operation in Lean, step by step from fractions to sedenions, with the operation run on each level; the Jordan form
+  and the sedenion zero divisors checked against the wall.
+- *Came out:* **partly.** The octonions do fit as a level the operation runs on: the lift holds, sizes multiply and
+  the operation groups two at a time. They don't fit as cell values under axiom 7 as written, because full grouping
+  fails, and doubling shows exactly why (a doubled level groups only if the level below commutes; quaternions don't).
+  Letting them in would mean loosening axiom 7 to meetings of two, which is his call. The octonions are also the last
+  level with an exceptional Jordan (quantum) home, the 3×3 Albert algebra. Sedenion zero divisors line up with the
+  wall's real level, not with a light cone.
+- *Known math:* the doubling ladder, Artin's theorem, the Albert algebra and pure imaginary sedenion zero divisors are
+  all known; reading them through the operation and its wall is ours.
+
 ### Every number system from one recipe: "It feels like we should be able to build all of them"
 
 - *His words (math channel, Dec 8, about 2:17 to 2:18 AM CT, relayed in writing):* "And I'm interested in understanding
@@ -19,12 +37,12 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Context:* the octonion work had just started ("Octonions should fit", "Try the doubling"), and 0.4.4.1 already
   listed tropical, p-adic and surreal numbers as unproven. *(guess)* Seeing the systems fall out one at a time
   suggested that one recipe makes them all.
-- *Tried:* [0.4.4.2](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__number-recipe/README.md): the recipe
+- *Tried:* [0.4.4.3](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_3__number-recipe/README.md): the recipe
   (start set, table, completion) in core Lean over fractions, and a landscape map laid out by its choices.
 - *Came out:* **holds for every system whose table groups, and only those.** The operation can't make a table; it
-  keeps exactly the tables that group (C124), so every Clifford algebra at every size passes (C126) and the
+  keeps exactly the tables that group (C126), so every Clifford algebra at every size passes (C128) and the
   octonions, sedenions, Lie and Jordan tables fail. A surprise along the way: over fractions there are four planes,
-  not three (C125). Misses: Bott's period 8 stays cited; tropical numbers come only as a limit and surreal numbers
+  not three (C127). Misses: Bott's period 8 stays cited; tropical numbers come only as a limit and surreal numbers
   not at all.
 - *Known math:* the pieces are known (Clifford, Cayley–Dickson, Frobenius, Hurwitz, Ostrowski); reading the operation
   as a grouping test on tables, and the four-plane split over fractions as a correction to C115, are our framing.

@@ -1,8 +1,8 @@
 /-
-  0.4.4.2 The number recipe: how a number system is built, and where the operation stops it
+  0.4.4.3 The number recipe: how a number system is built, and where the operation stops it
   ===========================================================================================
 
-  Companion: topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__number-recipe/README.md, checks.py and
+  Companion: topics/0__trunk/0_4_4__operation-at-levels/0_4_4_3__number-recipe/README.md, checks.py and
   figures.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. Numbers are whole numbers and fractions
   (`Int`, `Rat`); no real number is used (axioms 6 and 7 read over fractions since Dec 8, C123).
 

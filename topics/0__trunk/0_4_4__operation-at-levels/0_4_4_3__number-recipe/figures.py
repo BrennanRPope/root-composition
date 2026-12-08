@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pictures for 0.4.4.2, the number recipe (our own drawings, matplotlib only; every number computed here)."""
+"""Pictures for 0.4.4.3, the number recipe (our own drawings, matplotlib only; every number computed here)."""
 import itertools
 from fractions import Fraction as F
 import numpy as np

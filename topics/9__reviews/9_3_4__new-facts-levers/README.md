@@ -301,8 +301,8 @@ index sum. Not found stated; Saari and Urenko (1984) treat real Newton as a circ
 
 ## 12. One lever from the number recipe (Dec 8)
 
-**L15. The operation keeps exactly the tables that group** ([0.4.4.2](../../0__trunk/0_4_4__operation-at-levels/0_4_4_2__number-recipe/README.md), C124),
-with the four-plane split over fractions (C125). The theorem itself is the classical circle composition read for any
+**L15. The operation keeps exactly the tables that group** ([0.4.4.3](../../0__trunk/0_4_4__operation-at-levels/0_4_4_3__number-recipe/README.md), C126),
+with the four-plane split over fractions (C127). The theorem itself is the classical circle composition read for any
 table; the framing as a test on number systems is ours.
 
 - **Quantum gravity and the theory of everything.** It gives a hard filter on candidate algebras: an exceptional

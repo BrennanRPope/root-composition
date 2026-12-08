@@ -195,8 +195,8 @@ The element a on dial k is the line y = mx + b with m = 1 + k·a and b = a (C05)
   shared clock.
 - **Levels it runs on, unchanged** ([0.4.4](../topics/0__trunk/0_4_4__operation-at-levels/README.md), C23): fractions (real
   numbers as their limit), complex numbers, **quaternions**, matrices and tensors. On quaternions and matrices order matters, by exactly
-  k·(ab − ba). The half turn (spin ½) falls out at the quaternion and 2×2 levels. Octonions keep only a weaker
-  grouping; sedenions lose it. *Today's lesson:* the quaternion level was already in the axioms (Brennan's catch, Dec 1),
+  k·(ab − ba). The half turn (spin ½) falls out at the quaternion and 2×2 levels. Octonions keep only grouping two at a
+  time, because the quaternions under them don't commute; sedenions lose that too (C124). *Today's lesson:* the quaternion level was already in the axioms (Brennan's catch, Dec 1),
   so anything built from quaternions follows from the axioms as it stands.
 - **Lean:** Base (`CircleOp.circK`) proves the core over commuting numbers. `CircleOp.LawNonComm` proves the same
   core where order matters (any ring, the dial a plain number): `lift`, `assoc`, `zero_circ`, `circ_zero`,
@@ -236,12 +236,12 @@ The element a on dial k is the line y = mx + b with slope m = 1 + k·a and inter
 
 ### 2.3 The problem's moves pick the number system (C115 · Lean; the join is partly derived)
 
-The problem's moves pick the number system, and one built home holds them all (a core result since Dec 4, 15:30, Brennan: "Number systems are extremely core"). A move with u² = p·u + q puts the operation in the complex plane if p² + 4q < 0, the dual plane if it is 0, the split plane if it is positive; the built four-part join holds split, complex, dual and the quaternions as slices along one move each, and the Grassmann numbers as two anticommuting rays that each square to zero (added Dec 4, 16:04, Brennan: "Add Grassmann"). Derived for the planes; partly derived in the join (it rests on flagged axiom 6's reading and a hand-written join). Lean: `NumberJobs.move_complex`, `move_dual`, `move_split`, `plane_lift`, `split_in_join`, `complex_in_join`, `dual_in_join`, `quaternions_in_join`, `grassmann_in_join`. Page: [0.4.4.1](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md).
+The problem's moves pick the number system, and one built home holds them all (a core result since Dec 4, 15:30, Brennan: "Number systems are extremely core"). A move with u² = p·u + q puts the operation in the complex plane if p² + 4q < 0, the dual plane if it is 0, the split plane if it is positive; the built four-part join holds split, complex, dual and the quaternions as slices along one move each, and the Grassmann numbers as two anticommuting rays that each square to zero (added Dec 4, 16:04, Brennan: "Add Grassmann"). The biquaternions sit there too, as the quaternions with space's central quarter turn, and so do vectors, whose product is the dot product plus the wedge (both added Dec 8, Brennan: "Add both"). Derived for the planes; partly derived in the join (it rests on flagged axiom 6's reading and a hand-written join). Lean: `NumberJobs.move_complex`, `move_dual`, `move_split`, `plane_lift`, `split_in_join`, `complex_in_join`, `dual_in_join`, `quaternions_in_join`, `grassmann_in_join`, `biquaternions_in_join`, `vector_product`, `dot_part`, `wedge_part`, `vector_circ`. Page: [0.4.4.1](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md).
 
 - **Runs unchanged on matrices, number systems, tensors; every signature allowed** (C23 · checked). Page: 0.4.4.
 - **The half turn on quaternions** (0.4.4 · Lean): the spin-½ half turn falls out when the values are quaternions (`CircleOp.LawNonComm.*`). Page: 0.4.4.
 - **Penrose's spin-network chances from the axioms** (C44 · checked). Page: 4.5.5.
-- *Where it stops:* no grouped home holds the octonions (C116, in Limits).
+- *Where it stops:* no grouped home holds the octonions (C116, in Limits). Doubling says why: a doubled level groups only if the level below commutes, so the octonions keep the lift and grouping two at a time and lose full grouping; the operation's Jordan form ends at the 3×3 octonion matrices (C124, C125, in Limits; page [0.4.4.2](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/README.md)).
 
 ### 2.4 Sets: the Cartesian product is the operation's cross term (C117 · Lean)
 
@@ -314,7 +314,9 @@ numbers other pages cite stay put. Nothing here is a core result; each row keeps
 | No derivative rung composes by a power law under boosts | C31 | proved in Lean | see CLAIMS.md |
 | The operation halves the power set by joining, never by iteration | C20 | proved in Lean | see CLAIMS.md |
 | A dial that pushes back gives time no direction | C35 | proved in Lean | see CLAIMS.md |
-| No grouped home holds the octonions: the operation fails to group on them, so no faithful map into anything associative keeps it; the number-system workflow stops at the quaternions plus Grassmann | C116 | proved in Lean | [0.4.4.1](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md) |
+| No grouped home holds the octonions: the operation fails to group on them, so no faithful map into anything associative keeps it; the number-system workflow stops at the quaternions, biquaternions and Grassmann | C116 | proved in Lean | [0.4.4.1](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md) |
+| Doubling pays one property per step: a doubled level groups only if the level below commutes, so the octonions keep the lift, sizes multiplying and grouping two at a time but not full grouping; sedenions lose two at a time, and their zero divisors compose onto the wall at its real level −1/k. Octonions would enter as cell values only if axiom 7 asked meetings of two to group (Brennan's call) | C124 | proved in Lean | [0.4.4.2](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/README.md) |
+| The operation made symmetric is the Jordan product through the lift; its 3×3 Hermitian home works up to the octonions (the Albert algebra) and fails for sedenions and for 4×4 octonion matrices | C125 | the lift and octonion identity in Lean; the matrix tables checked | [0.4.4.2](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/README.md) |
 
 ## 4. Unproven (added by hand), with how each might be derived
 
