@@ -18,12 +18,20 @@ the idea was already in print, so that nobody reads a match with the literature 
   ones". Then (13:46 UTC), turning it round: "If we can show that an underlying mechanism has whatever set of numbers
   it needs, maybe some way it loses a dimension or gains one, and then the numbering system is a derived property that
   then is reality". On the follow-up plan he said "Do both".
+  Then (13:48 to 13:50 UTC): "I'm curious if certain topologies yield a numbering system", "So then you could have
+  different topologies living side by side", and "Add it to Intuitions".
 - *Context:* *(guess)* the same morning the doubling ladder ran from fractions to sedenions, the recipe thread mapped
   every grouping table, and axiom 7's readings were tested; each new system seemed to bring a physical feature with it.
 - *Tried:* nothing aimed at it yet. **Untested.** The mechanism-first reading: one underlying mechanism takes whatever
   numbers it needs, gaining or losing a dimension, so the number system is derived. Pieces on hand: doubling gains a
   dimension (0.4.4.2) and the Hopf map from the monopole work drops one (3-sphere to 2-sphere); still missing is a
   reason inside the axioms for when each happens, which the monopole work will look for next.
+  The topology reading: certain shapes may each yield a number system, and different shapes could live side by side.
+  Context: the Standard Model's forces already sit side by side on three shapes at every point, electromagnetism on
+  the circle S¹ (the complex numbers' unit circle, U(1)), the weak force on the 3-sphere S³ (the quaternions' unit
+  sphere, SU(2)), the strong force on SU(3), which is the part of the octonions' symmetry group G₂ that fixes one
+  direction. The first two matches and the G₂ fact are standard math; that the octonions explain the strong force is
+  an open research idea (C. Furey; G. Dixon), unproven here and unsettled.
 - *The pattern so far:* each number system gives up one property, and each lost property lines up with something
   physical: complex values lose order and carry phase (turns, C61); split values lose division at the light wall (C47);
   quaternions lose commuting and carry spin ½ (0.4.4); octonions lose full grouping, and a monopole test is under way.
