@@ -1,0 +1,52 @@
+A. One new unit: a dimension can be read away exactly at a root of the unit's own equation
+PASS complex (u^2 = -1): decay channels []
+PASS root-2 field (u^2 = 2): decay channels []
+PASS dual (u^2 = 0): decay channels ['0']
+PASS split (u^2 = 1): decay channels ['-1', '1']
+PASS each channel keeps products and the operation (300 random knobs and pairs)
+PASS and a non-root never keeps products (300 random knobs: u times u already fails)
+PASS whole knobs |p|,|q| <= 6: channels 0 / 1 / 2 exactly as p^2 + 4q is a non-square / zero / nonzero square (128 / 5 / 36 of 169)
+
+B. A doubling step: the dial s on the new half's square
+PASS s = -1: forgetting the new half keeps products: False
+PASS s = 0: forgetting the new half keeps products: True
+PASS s = 1: forgetting the new half keeps products: False
+PASS s = 2: forgetting the new half keeps products: False
+PASS s = -1/3: forgetting the new half keeps products: False
+PASS s = 0: the new half squares to nothing and swallows products (a ghost ideal)
+PASS sizes multiply at every s (500 random pairs over five dials)
+PASS s < 0: on the unit shell no part can grow past 1 (a 3-sphere)
+PASS s = 0: the unit shell holds the whole line (1, t l) for t up to 10^6 (a cylinder)
+PASS s = 1: (a, b) = ((t^2 + 1)/2t, (t^2 - 1)/2t) is on the unit shell for every t (a hyperboloid, unbounded)
+PASS s = 1: a nonzero value of size 0 (1 + l) is a zero divisor: (1 + l)(1 - l) = 0
+PASS s != 0: no reading a + b l -> a + b r keeps products (180 random r); the split side has no channel past the first step either
+
+G. Lowering the strength along the new direction only
+PASS multiplying the new part by e carries the knob (e p, e^2 q) to (p, q), products to products
+PASS and the dial e^2 s to s at a doubling step
+PASS so turning e to 0 sends every new unit to the ghost: complex, root-2, split all reach u^2 = 0
+PASS lowering k on everything keeps the shell a whole sphere (radius 1/|k|, the monopole bound), but lowering it along one direction is the dial going to 0: the shell |a|^2 + e^2 |b|^2 = 1 stretches into the cylinder
+
+F. The tick: a frame's turn, with t = 2 - w and w the pull
+PASS (lam - 1)^2 = (t - 2) lam: the step is a ghost exactly at t = 2, no pull
+PASS whole t in -60..60 with a fraction channel: [-2, 2] (no pull, and the wall mode)
+PASS inside the band |t| <= 2 (pull 0 to 4, where the tick turns) channels only at the edges: ['-2', '2']
+PASS outside the band a channel exists exactly at t = r + 1/r: the turn splits into growth r^n and decay r^-n (300 random r)
+PASS strength 2 at the wall (t = -6) is the root-2 field: no fraction channel, it blows up without decaying
+
+C. Two cells (axiom 7's joint)
+PASS a complex pair has two readings onto one cell: j -> i (sync) and j -> -i (anti-sync); both keep products
+PASS and only those: r with r^2 = -1 in a cell are [(0, -1), (0, 1)]
+PASS a quaternion pair has no reading onto one cell (nothing commutes with i and j and squares to -1)
+
+D. Picking a direction
+PASS for 40 random directions n, the quaternions that commute with n form a plane span(1, n): dims {2}
+
+E. Averages: what the aggregate keeps
+PASS independent mirror choices: the average of x o y is (plain x) o (plain y); the turning part averages away
+PASS correlated choices keep -2k y y': the hidden parts meet even though each averages to zero
+PASS n independent unit grains (each a pure turn, size 1): the average is (3/5)^n, a half-life with no loss in any grain: ['3/5', '9/25', '27/125', '81/625'] ...
+PASS the same grains all turning together keep size: the plain part oscillates (cos n theta), it never fades: ['3/5', '-7/25', '-117/125', '-527/625'] ...
+PASS quaternions averaged over turns by 1, i, j, k keep only 4 x their plain part
+
+37 of 37 pass

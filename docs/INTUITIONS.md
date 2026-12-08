@@ -51,6 +51,21 @@ the idea was already in print, so that nobody reads a match with the literature 
   exactly a frame's own zero of turn (axiom 2), and picking a direction leaves a circle, the same form as S³ × S¹ → S¹.
   Decay: lowering k fades structure (commutator like k, the charge like k²) but sheds no dimension, so it is not the
   radioactivity pictured. Missing: why grains must close into a sphere, and what picks the direction.
+- *His words, after that test (Dec 8, 13:54 to 14:59 UTC):* "I'm hoping we can show through some common process how
+  any force emerges and dissipates. These could exist all at once for us because we see the averages"; "I'd also like
+  to chase my own idea that number systems emerge from shapes and the shapes can emerge and degrade through a common
+  process"; and on lowering k: "I think we were a little to quick to dismiss it".
+- *Tested again (Dec 8, [0.4.4.5](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/README.md)):*
+  **one knob, proved in form; what moves it is not derived.** A level's newest unit can be read away, keeping products
+  and the operation, exactly at a root of its own square (complex none, dual one, split two; past the first doubling
+  step only at s = 0, where the new half is a ghost). He was right that lowering k was dismissed too fast: lowering it
+  on everything drops nothing, but lowering the strength along one direction is that knob going to zero, and the
+  direction then becomes a ghost (İnönü–Wigner's contraction, known). In a frame the knob is the pull: axiom 6's tick
+  can drop its turning dimension only at no pull or the wall mode. Losing a cell holds for complex pairs (two readings,
+  sync and anti-sync), not quaternion pairs; picking a direction leaves a complex plane; independent grains average to
+  the base level and fade like a half-life (cⁿ) though no grain loses anything, which is one exact sense of "we see
+  the averages". Misses: nothing yet says why a pull fades, the shape follows the knob rather than yielding it, and no
+  decay rate comes from the axioms.
 
 ### Triple numbers and the hairy ball: "do we need it to fully work?"
 

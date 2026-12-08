@@ -4,7 +4,7 @@
 
 Work you can pick up without knowing the whole theory, smallest and most concrete first. Before you start, open or find the GitHub issue for it and comment `/claim` so two people don't do the same work (see [CONTRIBUTING.md](../CONTRIBUTING.md#how-we-work)). The list is regenerated from the [claims map](CLAIMS-MAP.md) and the tree, so it is never stale on main.
 
-## 1. Move a claim up: 20 unblocked claims
+## 1. Move a claim up: 21 unblocked claims
 
 Each is checked by a script, and every claim it uses is already proved in Lean, so nothing upstream blocks it. Where the claim is a mathematical statement, prove it in Lean (core Lean 4, no mathlib unless the page says otherwise, no `sorry`); the check script says what has to hold. Where it is a numerical fit to data or a simulation, Lean can't hold it as it stands: the task is to find the exact statement inside it that could be proved, or to say on the issue that it stays a checked result. Both answers are progress.
 
@@ -28,6 +28,7 @@ Each is checked by a script, and every claim it uses is already proved in Lean, 
 - **C108** ([3.3.3.3](TREE.md)): For finite cells, flagged axiom 7's product follows from the operation and one reading, now that the joint is built from a cell's entries and numbers by the operation itself (until Dec 3 no tear at the wall, independent by C111), no order between cells from each cell's own frame, the wall ruling out the side-by-side joint, sync picking the complex half (axiom 7 now rests on four rules, C120). Check: `topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/checks.py`.
 - **C125** ([0.4.4.2](TREE.md)): The operation made symmetric is the Jordan product through the lift at every doubling level, and a Jordan product needn't group even on quaternions; the 3×3 Hermitian matrices obey the Jordan identity up to the octonions and fail for sedenions, and 4×4 octonion ones fail, so the exceptional Albert algebra is the operation's last Jordan home. Check: `topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/checks.py`.
 - **C130** ([0.4.4.4](TREE.md)): Any 3-part table's Jacobi gap is volume × one fixed vector, but in 3 parts that vector lies in space: the only tables every rotation keeps are multiples of the cross product, which carry no charge, so a charged 3-part table picks an axis and the field its symmetry stirs on the sphere vanishes at the axis's two poles (the hairy ball's bald spots); through the operation the charge scales by k². Check: `topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/checks.py`.
+- **C137** ([0.4.4.5](TREE.md)): A complex pair has exactly two readings onto one cell, j ↦ ±i (axiom 3's sync and anti-sync), a quaternion pair none, what commutes with a quaternion direction is the complex plane through it, and over independent mirror choices the operation averages to the operation on plain parts, so independent unit grains fade as cⁿ while correlated ones keep their turn. Check: `topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/checks.py`.
 
 ## 2. One step away: 24 claims
 

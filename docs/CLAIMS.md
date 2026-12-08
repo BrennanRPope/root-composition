@@ -41,7 +41,7 @@ Rigor says how sure we are; importance says how much a row matters (Brennan, Dec
 |---|---|---|---|---|---|
 | C38 | checked result | bound | On 0/1 bits the operation stays a bit only at k = −1 (union) and k = −2 (symmetric difference), with no path between … | Base 2 (union at k = −1 and symmetric difference at k = −2 on one dial, with the method's barrier as an equation of the operation) + famous-problem lift (Frankl's union-closed sets). | The lift counts the reading, not progress: it does not move past 0.382. A dial-based method that does would make it a result, not a reading. |
 
-By importance: 8 at 0 (foundation), 25 at 1 (restates), 85 at 2 (unifies), 13 at 3 (core). 8 of the 13 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 89 scores hinge on open work; each says how in its entry below.
+By importance: 8 at 0 (foundation), 25 at 1 (restates), 88 at 2 (unifies), 13 at 3 (core). 8 of the 13 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 91 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -62,12 +62,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 57 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
-| **checked result** | 70 | checked by a runnable script (numeric or exact), not proved | evidence checked |
+| **theorem** | 59 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **checked result** | 71 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 2 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 17 known, 98 known results read through the operation, 8 not found in print, 8 unsure. 71 are bounds. Write-ups: 124 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 17 known, 100 known results read through the operation, 8 not found in print, 9 unsure. 72 are bounds. Write-ups: 127 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -93,11 +93,14 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C132 | theorem | 2 | ready | reframing | Read moves between neighbouring records as turns between their frames (axiom 2's own zeros, multiplied by axiom 6): … | – |
 | C133 | theorem | 2 | ready | reframing | With grouping read as in C132, charge groups only in Dirac's steps: if a flux grain's turn w first returns to 1 at … | C132, C129 |
 | C134 | theorem | 2 | ready | unsure, bound | Neither axiom 7's grouping (it joins two cells' records, ρ(ρ(a)) = ρ(a)) nor the one-line swap J(a, e) = a forces or … | C129, C132 |
+| C135 | theorem | 2 | ready | reframing | A level's newest unit (u² = p·u + q) can be read away, keeping the operation, exactly at a root of that equation … | C115, C124 |
+| C136 | theorem | 2 | ready | unsure | Axiom 6's tick (λ² = t·λ − 1, t = 2 − w with w the pull) can lose its turning dimension only where it has a channel: … | C121, C135 |
 | C23 | checked result | 3 | ready | unsure, bound | The operation runs unchanged on matrices, number systems and tensors, and allows every signature without choosing one; … | C05, C06, C07 |
 | C99 | checked result | 2 | ready | reframing, bound | Knocking out one axiom at a time, the frozen particles of C75 need axioms 2, 3, 6 and 7 on a grain (square, cubic or … | C75, C78, C82 |
 | C125 | checked result | 2 | ready | reframing, bound | The operation made symmetric is the Jordan product through the lift at every doubling level, and a Jordan product … | C124 |
 | C130 | checked result | 2 | ready | unsure, bound | Any 3-part table's Jacobi gap is volume × one fixed vector, but in 3 parts that vector lies in space: the only tables … | C129 |
 | C131 | checked result | 2 | ready | reframing, bound | Tables of 5 and 6 parts exist inside the split octonions (grouping two at a time, not fully, with a flat multiplying … | C129, C130 |
+| C137 | checked result | 2 | ready | reframing, bound | A complex pair has exactly two readings onto one cell, j ↦ ±i (axiom 3's sync and anti-sync), a quaternion pair none, … | C135 |
 
 ### 1 · [Dials](../topics/1__dials/)
 
@@ -341,6 +344,8 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
                     C130 [checked result, unsure, bound] Any 3-part table's Jacobi gap is volume × one fixed vector, but in 3 parts that vector …
                     C131 [checked result, reframing, bound] Tables of 5 and 6 parts exist inside the split octonions (grouping two at a time, not …   (also uses C130)
                     C134 [theorem, unsure, bound] Neither axiom 7's grouping (it joins two cells' records, ρ(ρ(a)) = ρ(a)) nor the …   (also uses C132)
+            C135 [theorem, reframing] A level's newest unit (u² = p·u + q) can be read away, keeping the operation, exactly at …   (also uses C124)
+                C137 [checked result, reframing, bound] A complex pair has exactly two readings onto one cell, j ↦ ±i (axiom 3's sync and …
         C117 [theorem, reframing, write-up draft] The Cartesian product is the operation's cross term: picking from A, from B or from both …   (also uses C03)
             C118 [theorem, reframing, write-up draft] Power sets compose by the operation at dial 1: the subsets of A ⊔ B are pairs of …   (also uses C02)
         C119 [theorem, reframing, bound] Flagged axiom 6 follows from axiom 2 read as 'a frame's zero is its own': a turn whose …   (also uses C112)
@@ -403,6 +408,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
     C35 [theorem, new, bound] A dial that pushes back gives time no direction: carrying values between dials and …   (also uses C30)
         C113 [theorem, reframing, bound] Axiom 5's form (folded into axiom 6) follows with x = 2 once a frame with no pull runs …   (also uses C78)
             C121 [theorem, reframing, bound] Flagged axiom 6's tick part follows if a frame's last two entries and its rest carry its …   (also uses C115, C119, C120)
+                C136 [theorem, unsure] Axiom 6's tick (λ² = t·λ − 1, t = 2 − w with w the pull) can lose its turning dimension …   (also uses C135)
     C36 [theorem, reframing] Counting the down-sets of a causal set with weights, pieces side by side multiply and …
         C37 [checked result, reframing, bound] In Rideout and Sorkin's generic growth the only deterministic case is the dust universe, …
             C42 [checked result, reframing, bound] The operation's step on whole numbers, x ← a ∘ₖ x mod 2^w, is a linear congruential …
@@ -1024,6 +1030,28 @@ Neither axiom 7's grouping (it joins two cells' records, ρ(ρ(a)) = ρ(a)) nor 
 - **Importance 2 (unifies):** Base 2 (a sharp edge: it says which grouping carries the quantization and that axiom 7 does not; bounds stop at 2).
 - **Uses:** C129, C132
 - **Sources and notes:** Ours, with C120 (axiom 7's meeting reading) and C129 (octonion charge). Corrects the monopole page's candidate reading that axiom 7's grouping is the quantization.
+
+### C135 · theorem · reframing
+
+A level's newest unit (u² = p·u + q) can be read away, keeping the operation, exactly at a root of that equation (complex none, dual one, split two), past the first doubling step only at s = 0 where the new half is a ghost, and scaling the new part by e carries (e·p, e²·q) to (p, q), so lowering strength along one direction is that one knob going to zero.
+
+- **Page:** [0.4.4.5-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/README.md) Gain and lose: one knob that builds and breaks number shapes (Dec 8, 2026) (write-up ready)
+- **Lean:** `GainLose.down_mul_iff`, `GainLose.down_circ`, `GainLose.complex_no_channel`, `GainLose.root2_no_channel`, `GainLose.dual_one_channel`, `GainLose.split_two_channels`, `GainLose.forget_mul_iff`, `GainLose.reading_forces_zero`, `GainLose.ghost_ideal`, `GainLose.norm_mul`, `GainLose.shell_bounded`, `GainLose.shell_line`, `GainLose.shell_forgets`, `GainLose.scale_unit`, `GainLose.scale_half`
+- **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (unifies: every number shape gains or loses a dimension by one knob, the newest unit's square, and the monopole round's lowering of k is rescued as its one-direction form; what moves the knob is not derived). *Hinges on:* Would rise to 3 if the axioms set the knob, for example a pull that fades by itself (Brennan's mechanism-first hope).
+- **Uses:** C115, C124
+- **Sources and notes:** Ring maps ℚ[u]/(f) → ℚ are roots of f (standard); doubling with a parameter (Albert 1942); contraction of a structure as a direction's scale goes to 0 (İnönü and Wigner 1953), unproven here beyond the scaling identity. Ours: reading these as one process for gaining and losing dimensions under the operation.
+
+### C136 · theorem · unsure
+
+Axiom 6's tick (λ² = t·λ − 1, t = 2 − w with w the pull) can lose its turning dimension only where it has a channel: (λ − 1)² = (t − 2)·λ, so the step is a ghost exactly at no pull, and a whole-number t has a fraction reading only at t = 2 (no pull) or t = −2 (the wall mode); a pulled, turning tick keeps its dimension.
+
+- **Page:** [0.4.4.5-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/README.md) Gain and lose: one knob that builds and breaks number shapes (Dec 8, 2026) (write-up ready)
+- **Lean:** `GainLose.tick_ghost`, `GainLose.tick_ghost_no_pull`, `GainLose.tick_channel_int`, `GainLose.tick_channel_rat`
+- **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (a sharp edge: the pull, which is what a force is here, is the same knob that keeps a turning dimension; dropping it needs the pull to vanish). *Hinges on:* Would rise to 3 if what fades or switches on a pull were derived from the axioms (the sync's form is open).
+- **Uses:** C121, C135
+- **Sources and notes:** Elementary algebra (a monic whole-number quadratic with constant 1 has a rational root only when its trace is ±2). Checked, not proved in Lean: inside the band |t| ≤ 2 no channel but the edges; outside it channels exactly at t = r + 1/r (growth rⁿ, decay r⁻ⁿ); strength 2 at the wall is the root-2 field. Ours: reading the pull as the knob that keeps or drops a dimension.
 
 ### C71 · theorem · known · bound
 
@@ -1746,6 +1774,17 @@ Tables of 5 and 6 parts exist inside the split octonions (grouping two at a time
 - **Importance 2 (unifies):** Base 2 (unifies: one picture of which sizes exist, what each keeps, and how a level could gain or lose a dimension; not derived, so it stays a bound). *Hinges on:* Would rise to 3 if the axioms forced the sphere (the number system derived), as Brennan hopes.
 - **Uses:** C129, C130
 - **Sources and notes:** Zorn 1931 and 1933 (split octonions, alternative rings); sextonions (Westbury 2006, Landsberg and Manivel 2006); Massey 1983 (cross products only in 3 and 7); Hurwitz 1898; Bott and Milnor 1958, Kervaire 1958 (division sizes); Adams 1960 (spheres with a multiplication), all unproven here; Hopf 1931; electroweak S³ × S¹ → S¹ as context only. Ours: reading the forgotten Hopf turn as axiom 2's own zero of turn; the 5-part table (novelty unsure).
+
+### C137 · checked result · reframing · bound
+
+A complex pair has exactly two readings onto one cell, j ↦ ±i (axiom 3's sync and anti-sync), a quaternion pair none, what commutes with a quaternion direction is the complex plane through it, and over independent mirror choices the operation averages to the operation on plain parts, so independent unit grains fade as cⁿ while correlated ones keep their turn.
+
+- **Page:** [0.4.4.5-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/README.md) Gain and lose: one knob that builds and breaks number shapes (Dec 8, 2026) (write-up ready)
+- **Lean:** `GainLose.sync_reading`, `GainLose.antisync_reading`, `GainLose.readings_keep_A`, `GainLose.pair_readings`, `GainLose.quaternion_pair_no_reading`, `GainLose.commutes_with_i_iff`, `GainLose.mirror_plain`, `GainLose.independent_circ`, `GainLose.correlated_circ`, `GainLose.quat_average`, `GainLose.quat_correlated`
+- **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_5__gain-lose/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (a sharp edge: it says which decay routes the operation allows, cell loss only by sync, direction picking to a complex plane, averages to the base level; bounds stop at 2).
+- **Uses:** C135
+- **Sources and notes:** ℂ ⊗ ℂ ≅ ℂ × ℂ and ℍ ⊗ ℍ ≅ M₄(ℝ) (standard); centralizers in the quaternions (standard); averaging over a finite group keeps the fixed part (Reynolds operator); independence of averages. Proved in Lean: the two readings, no quaternion reading, the centralizer of i, the averages. Checked: random directions, the half-life cⁿ.
 
 ### C72 · checked result · reframing
 
