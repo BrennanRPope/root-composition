@@ -41,7 +41,7 @@ Rigor says how sure we are; importance says how much a row matters (Brennan, Dec
 |---|---|---|---|---|---|
 | C38 | checked result | bound | On 0/1 bits the operation stays a bit only at k = −1 (union) and k = −2 (symmetric difference), with no path between … | Base 2 (union at k = −1 and symmetric difference at k = −2 on one dial, with the method's barrier as an equation of the operation) + famous-problem lift (Frankl's union-closed sets). | The lift counts the reading, not progress: it does not move past 0.382. A dial-based method that does would make it a result, not a reading. |
 
-By importance: 8 at 0 (foundation), 26 at 1 (restates), 91 at 2 (unifies), 13 at 3 (core). 8 of the 13 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 93 scores hinge on open work; each says how in its entry below.
+By importance: 8 at 0 (foundation), 27 at 1 (restates), 92 at 2 (unifies), 13 at 3 (core). 8 of the 13 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 94 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -62,12 +62,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 63 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **theorem** | 65 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
 | **checked result** | 71 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 2 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 17 known, 102 known results read through the operation, 8 not found in print, 11 unsure. 74 are bounds. Write-ups: 131 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 17 known, 104 known results read through the operation, 8 not found in print, 11 unsure. 75 are bounds. Write-ups: 133 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -99,6 +99,8 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C139 | theorem | 2 | ready | unsure, bound | With the tick's pull a meeting with neighbours (axiom 6), which keeps a frame's own zero while an on-site pull can't, … | C121, C136 |
 | C140 | theorem | 1 | ready | reframing | Written by its slope's prime exponents, the operation is plain adding of exponent arrows (undoing reverses one, the … | C01, C123, C138 |
 | C141 | theorem | 2 | ready | reframing, bound | In prime exponents the operation's whole cost sits in the shift a ↦ 1 + k·a: a whole number and the next share no … | C140 |
+| C142 | theorem | 1 | ready | reframing | As continued fractions, numbers are exact and compare term by term (the first differing term decides, flipped at odd … | C01, C123, C138, C140 |
+| C143 | theorem | 2 | ready | reframing, bound | Continued fractions cannot compose term by term: the operation must run as a stream, the stream never finishes when … | C142 |
 | C23 | checked result | 3 | ready | unsure, bound | The operation runs unchanged on matrices, number systems and tensors, and allows every signature without choosing one; … | C05, C06, C07 |
 | C99 | checked result | 2 | ready | reframing, bound | Knocking out one axiom at a time, the frozen particles of C75 need axioms 2, 3, 6 and 7 on a grain (square, cubic or … | C75, C78, C82 |
 | C125 | checked result | 2 | ready | reframing, bound | The operation made symmetric is the Jordan product through the lift at every doubling level, and a Jordan product … | C124 |
@@ -443,6 +445,8 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
                             C93 [checked result, reframing, bound] The no-shared-zero near-miss is the cubic grid's: on a random 3D net (Delaunay, no knob) …   (also uses C73)
     C140 [theorem, reframing] Written by its slope's prime exponents, the operation is plain adding of exponent arrows …   (also uses C123, C138)
         C141 [theorem, reframing, bound] In prime exponents the operation's whole cost sits in the shift a ↦ 1 + k·a: a whole …
+    C142 [theorem, reframing] As continued fractions, numbers are exact and compare term by term (the first differing …   (also uses C123, C138, C140)
+        C143 [theorem, reframing, bound] Continued fractions cannot compose term by term: the operation must run as a stream, the …
 ```
 
 **Not hanging off the operation.** These are in the repo, but they don't use the operation, so the operation doesn't explain them. They are the first place to ask whether a row belongs here:
@@ -1104,6 +1108,28 @@ In prime exponents the operation's whole cost sits in the shift a ↦ 1 + k·a: 
 - **Importance 2 (unifies):** Base 2 (a sharp edge: it says exactly where the exponent picture breaks, at the shift by one, and that the notation costs about double; bounds stop at 2).
 - **Uses:** C140
 - **Sources and notes:** Consecutive whole numbers are coprime (Euclid). The length measurement (13.5 against 6.8 characters for p, q ≤ 1000) and the pull-5 failure of unique factorisation (class number 2, known) are checked only.
+
+### C142 · theorem · reframing
+
+As continued fractions, numbers are exact and compare term by term (the first differing term decides, flipped at odd places), the shift a ↦ 1 + k·a raises the first term once elements are read as k·a, composing runs as value-keeping moves on eight numbers, and repeating results need one pull class or pure-root slopes, where classes multiply.
+
+- **Page:** [0.9.2-S](../topics/0__trunk/0_9__fractions-underneath/0_9_2__continued-fractions/README.md) Continued fractions: exact numbers you can compare and stream (Dec 8, 2026) (write-up ready)
+- **Lean:** `ContinuedFractions.shift_bumps`, `ContinuedFractions.dial_reads_one`, `ContinuedFractions.tail_gt_one`, `ContinuedFractions.first_term_decides`, `ContinuedFractions.compare_rule`, `ContinuedFractions.euclid_value`, `ContinuedFractions.euclid_good`, `ContinuedFractions.fractions_compare`, `ContinuedFractions.start_is_op`, `ContinuedFractions.read_x`, `ContinuedFractions.read_y`, `ContinuedFractions.write_z`, `ContinuedFractions.x_ends`, `ContinuedFractions.compose_coeffs`, `ContinuedFractions.same_class`, `ContinuedFractions.fraction_keeps_class`, `ContinuedFractions.pure_roots`
+- **Checks:** [`topics/0__trunk/0_9__fractions-underneath/0_9_2__continued-fractions/checks.py`](../topics/0__trunk/0_9__fractions-underneath/0_9_2__continued-fractions/checks.py) (by hand)
+- **Importance 1 (restates):** Base 1 (restates: the lift written in a classical notation; it makes comparing and the shift easy but explains nothing the operation was not built for). *Hinges on:* Would rise if a number's pull class could be read from its repeating block, tying the notation to the grain picture.
+- **Uses:** C01, C123, C138, C140
+- **Sources and notes:** Continued fractions and Euclid's algorithm (Euclid; Euler 1737); the comparison rule and best approximations (Khinchin 1935); repeating expansions are quadratic numbers (Lagrange 1770); streamed arithmetic on eight numbers (Gosper, HAKMEM 101, 1972). Ours: the shift as a first-term bump, the operation's start tensor, and repeating results sorted by pull class. Lagrange's theorem, the stream's deciding rule and the degree-4 case are checked, not proved.
+
+### C143 · theorem · reframing · bound
+
+Continued fractions cannot compose term by term: the operation must run as a stream, the stream never finishes when two endless inputs compose to a fraction ((−1+√2)∘₁(−1+√2) = 1), and the bracket form averages about three times a fraction's length.
+
+- **Page:** [0.9.2-S](../topics/0__trunk/0_9__fractions-underneath/0_9_2__continued-fractions/README.md) Continued fractions: exact numbers you can compare and stream (Dec 8, 2026) (write-up ready)
+- **Lean:** `ContinuedFractions.stall_example`
+- **Checks:** [`topics/0__trunk/0_9__fractions-underneath/0_9_2__continued-fractions/checks.py`](../topics/0__trunk/0_9__fractions-underneath/0_9_2__continued-fractions/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (a sharp edge: it says exactly where the notation stops, at composing and at rational results, and what it costs to write; bounds stop at 2).
+- **Uses:** C142
+- **Sources and notes:** The stall of continued-fraction arithmetic at rational results is known (Gosper 1972; Vuillemin 1990). The 3000-term stall run and the length measurement (19.8 against 6.8 characters for p, q ≤ 1000) are checked only; Lochs' constant is cited.
 
 ### C71 · theorem · known · bound
 

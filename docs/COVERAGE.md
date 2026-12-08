@@ -8,7 +8,7 @@ Brennan asked for this on Dec 1, 2026, as "another trick from software ... obser
 
 - **16 of 16 pieces** are exercised by at least one worked example (16 seen by the tracer, 0 only declared).
 - **40 columns** in the map: 11 gallery entries, 12 jet-solver steps, 39 Stewart side-by-side examples grouped into 7 chapters, 10 side-by-side rows in the teachers' note (98 checks traced in all).
-- **Claims (138 rows in docs/claims.csv):** 17 worked (every core piece they rest on has an example; 0 of them only through a declared piece), 0 partly, 0 with no worked example, and 121 that rest on more than the core pieces (bridges, shapes, time) and have no worked example among these.
+- **Claims (140 rows in docs/claims.csv):** 17 worked (every core piece they rest on has an example; 0 of them only through a declared piece), 0 partly, 0 with no worked example, and 123 that rest on more than the core pieces (bridges, shapes, time) and have no worked example among these.
 
 ![Heat map: pieces of the axioms down the side, worked examples across](coverage.svg)
 
@@ -18,7 +18,7 @@ Brennan asked for this on Dec 1, 2026, as "another trick from software ... obser
 
 **Teachers' note rows with no runnable check behind them:** none; every row points to checks that run.
 
-**Claims no worked example reaches (121):** they rest on more than the core pieces (a bridge to physics, a shape, the time study), and none of the worked examples here runs through them. The biggest gap.
+**Claims no worked example reaches (123):** they rest on more than the core pieces (a bridge to physics, a shape, the time study), and none of the worked examples here runs through them. The biggest gap.
 
 - C09 (branch 9): At k = 1 the operation is Mathlib's PreQuasiregular multiplication, and an element of a commutative ring is …
 - C11 (branch 4): Two boosts in different directions leave a twist with tan(ω/2) = q(u × v)/(1 − q(u·v)), both parts coming …
@@ -141,6 +141,8 @@ Brennan asked for this on Dec 1, 2026, as "another trick from software ... obser
 - C139 (branch 0): With the tick's pull a meeting with neighbours (axiom 6), which keeps a frame's own zero while an on-site …
 - C140 (branch 0): Written by its slope's prime exponents, the operation is plain adding of exponent arrows (undoing reverses …
 - C141 (branch 0): In prime exponents the operation's whole cost sits in the shift a ↦ 1 + k·a: a whole number and the next …
+- C142 (branch 0): As continued fractions, numbers are exact and compare term by term (the first differing term decides, …
+- C143 (branch 0): Continued fractions cannot compose term by term: the operation must run as a stream, the stream never …
 
 A gap is not a fault in the theory. It says where a worked example would add the most: a piece or claim that only proofs and unit tests touch, with nothing a reader can run through and watch.
 
@@ -354,6 +356,8 @@ A gap is not a fault in the theory. It says where a worked example would add the
 | C139 | beyond the core pieces | (none) |
 | C140 | beyond the core pieces | (none) |
 | C141 | beyond the core pieces | (none) |
+| C142 | beyond the core pieces | (none) |
+| C143 | beyond the core pieces | (none) |
 
 ## How it reads the examples
 

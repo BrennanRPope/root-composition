@@ -33,6 +33,25 @@ the idea was already in print, so that nobody reads a match with the literature 
   the expansion, and Muller (*Now*, 2016) proposed that time itself grows with space. The AND/OR reading of the
   operation is ours.
 
+### Continued fractions as the main way to write numbers; the clearest notation for each proof
+
+- *His words (voice call, Dec 8, about 20:08–20:17 UTC):* "I was really looking more for a way to avoid writing
+  decimals with expansions, as opposed to another way to write fractions"; decimals are easy to compare but "you can't
+  write them all the way out to full precision"; "I want to look at continued fractions as being the numbering
+  system... maybe the one I want to look at using the most." Then, as a working principle: "whatever the clearest for
+  the proof is would be the way to go because I'm wanting to show the insight", and "seeing something geometrically
+  allows you to understand it much better."
+- *Context:* the prime-exponent page earlier that day, which made composing easy but the notation long.
+- *Tried:* [0.9.2](../topics/0__trunk/0_9__fractions-underneath/0_9_2__continued-fractions/README.md) (Lean, 28
+  theorems; 25 checks; 4 pictures).
+- *How it came out:* **right about what he wanted.** Continued fractions are exact, compare term by term like decimals
+  (proved for every canonical pair), finish square roots as repeating blocks, and make the shift to the slope free. The
+  catch: composing is a stream, not term by term, and it stalls when the answer is a fraction; the bracket form runs
+  about three times a fraction's length. Following his principle, the page proves order and roots in continued
+  fractions and composing on exact forms a + b√w, and draws each expansion as squares cut from a rectangle.
+- *Known math:* continued fractions, the comparison rule, Lagrange's theorem and Gosper's stream are classical; the
+  reading through the operation is ours.
+
 ### Prime exponents may be more intuitive than decimals, and the operations simpler
 
 - *His words (voice call, Dec 8, about 18:52 UTC):* "I think it might be more intuitive to work that way than with these decimals", "specifically, I think the operations just might be simpler", and "My only concern here is verbosity."

@@ -1,0 +1,45 @@
+A. Writing a fraction
+PASS every fraction has a finite expansion that gives it back (2000 random)
+PASS canonical: later terms >= 1, last term >= 2 unless alone (2000 random)
+PASS the convergent recurrence p_n = a_n p_(n-1) + p_(n-2) ends at the fraction (2000 random)
+PASS 30/13 = [2; 3, 4], 355/113 = [3; 7, 16]
+
+B. Comparing term by term
+PASS term rule (even position: bigger term bigger number; odd: smaller; missing term counts as infinite) agrees with the fractions' order (20000 random pairs)
+PASS convergents of sqrt 2 alternate below/above it (first 12)
+
+C. The shift is free on dial 1; every dial reads as dial 1
+PASS the slope 1 + a on dial 1 is the expansion of a with its first term raised by one (2000 random)
+PASS k(a o_k b) = (ka) o_1 (kb): read each element as ka and every dial is dial 1 (2000 random)
+
+D. Roots repeat (Lagrange); e has a pattern; pi has none known
+PASS sqrt 2 = [1; 2, 2, 2, ...], sqrt 3 = [1; 1, 2, 1, 2, ...]
+PASS sqrt w repeats with a period ending in 2*floor(sqrt w), for w = 2, 3, 5, 6, 7, 13, 19, 61
+PASS sqrt 61: exact terms match the 400-digit decimal (60 terms), period 11, and the convergent before the first period's end solves x^2 - 61 y^2 = -1 (29718), the second's Pell's +1 with x = 1766319049 (odd period)
+PASS e = [2; 1, 2, 1, 1, 4, 1, 1, 6, ...] (Euler's pattern, first 40 terms)
+PASS pi = [3; 7, 15, 1, 292, 1, 1, 1, 2, ...] and its first 30 terms show no repeat
+
+E. Composing as a stream (Gosper's algorithm on the tensor (k, 1, 1, 0 | 0, 0, 0, 1))
+PASS on fractions the stream gives exactly a o_k b's expansion (300 random, dials 1, 2, 3, -1)
+PASS on square roots the stream matches 400-digit decimals for 60 output terms (5 composites)
+
+F. Which composites repeat: the pull classes of 0.4.4.5.1
+PASS same class: sqrt 2 o1 sqrt 2 = 2 + 2 sqrt 2 = [4; 1, 4, 1, 4, ...] repeats
+PASS a fraction composed with a root stays in the root's class and repeats (1/3 o1 sqrt 2)
+PASS same class, dial 2: (1 + sqrt 3) o2 (2 - sqrt 3) repeats
+PASS different classes, general slopes: sqrt 2 o1 sqrt 3 = sqrt2 + sqrt3 + sqrt6 shows no repeat in 300 terms (degree 4: numerical evidence only)
+PASS different classes, pure-root slopes: (-1 + sqrt 2) o1 (-1 + sqrt 3) = -1 + sqrt 6 = [1; 2, 4, 2, 4, ...]; the slopes sqrt2 sqrt3 multiply to sqrt6, class 2 times class 3 = class 6
+PASS (p + q sqrt2) o_k (r + s sqrt3) = (p + r + kpr) + q(1 + kr) sqrt2 + s(1 + kp) sqrt3 + kqs sqrt6 (500 random)
+
+G. The stall: a fraction made from two roots
+PASS (-1 + sqrt 2) o1 (-1 + sqrt 2) = 1 exactly (slopes sqrt2 sqrt2 = 2), and the stream never confirms a term after reading 3000 input terms
+
+H. How long it gets
+   fractions p/q in lowest terms, p, q <= 1000 (608383), written [a0; a1, a2]: fraction 6.8 chars, continued fraction 19.8 chars, 6.4 terms
+PASS a miss, kept: for fractions the bracket form is longer than the fraction, more than twice (0.9.1's prime exponents: 13.5 against 6.8)
+   typical numbers: 0.96 terms per decimal digit (Lochs' constant 0.97)
+PASS typical numbers need about one term per decimal digit (0.9 to 1.05; Lochs 1964)
+   share of terms equal to 1: 0.413 (Gauss-Kuzmin 0.415)
+PASS about 41.5% of a typical number's terms are 1 (Gauss-Kuzmin)
+
+25 of 25 pass
