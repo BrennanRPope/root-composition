@@ -4,6 +4,9 @@ Left: exact turns with fraction parts, t = k/N for N = 6 (dots) and N = 24 (smal
 eighth turn (cos = sin) is marked and no dot lands on it. Right: how close exact fractions come to three smooth
 values (half light speed, the eighth turn, Tsirelson's 2√2) as the denominator grows: the gap falls toward 0, never
 reaching it.
+
+Second picture (e-trapped.png): n unit steps of the operation at dial 1/n give low n = (1 + 1/n)^n (rising) and
+its partner up n = (1 + 1/n)^(n+1) (falling); e sits between them, and the gap stays under 4/n (Lean `e_trapped`).
 """
 from fractions import Fraction as F
 import math
@@ -52,3 +55,19 @@ b.legend(fontsize=8)
 fig.tight_layout()
 fig.savefig("figures/fractions-underneath.png", dpi=130)
 print("wrote figures/fractions-underneath.png")
+
+fig, ax = plt.subplots(figsize=(7, 4.5))
+ns = list(range(1, 41))
+lo = [float((1 + F(1, n)) ** n) for n in ns]
+hi = [float((1 + F(1, n)) ** (n + 1)) for n in ns]
+ax.fill_between(ns, lo, hi, color="#d6e4f5", label="the fraction interval [low n, up n]")
+ax.plot(ns, lo, "o-", ms=3, color="#1f4e8c", label="low n = (1 + 1/n)^n: n steps of the operation at dial 1/n")
+ax.plot(ns, hi, "s-", ms=3, color="#c0392b", label="up n = (1 + 1/n)^(n+1)")
+ax.axhline(math.e, color="k", lw=1, ls="--", label="e: the one point every interval holds (a limit)")
+ax.set_xlabel("n")
+ax.set_ylim(1.9, 4.1)
+ax.set_title("e trapped between fractions; the gap stays under 4/n")
+ax.legend(fontsize=8)
+fig.tight_layout()
+fig.savefig("figures/e-trapped.png", dpi=130)
+print("wrote figures/e-trapped.png")

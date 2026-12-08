@@ -87,7 +87,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C08 | theorem | 1 | ready | reframing | On the fused hyperoperation ladder, rung n is commutative exactly at n = 1, 2, associative exactly at n = 1, 2, has an … | C01 |
 | C115 | theorem | 2 | ready | reframing | The problem's moves pick the number system: a move with u² = p·u + q carries the operation in a plane that is complex … | C02, C07, C10, C33, C114 |
 | C116 | theorem | 1 | ready | known, bound | No grouped home holds the octonions: the operation at k = 1 fails to group on the octonion units e1, e2, e4, so no … | C115 |
-| C123 | theorem | 2 | ready | reframing, bound | With fraction values (axioms 6 and 7 since Dec 8), turns and changes of moving frame close, half-speeds compose by the … | C10, C122 |
+| C123 | theorem | 2 | ready | reframing, bound | With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame close, half-speeds compose by the … | C10, C109, C122 |
 | C23 | checked result | 3 | ready | unsure, bound | The operation runs unchanged on matrices, number systems and tensors, and allows every signature without choosing one; … | C05, C06, C07 |
 | C99 | checked result | 2 | ready | reframing, bound | Knocking out one axiom at a time, the frozen particles of C75 need axioms 2, 3, 6 and 7 on a grain (square, cubic or … | C75, C78, C82 |
 
@@ -309,7 +309,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
             C11 [theorem, reframing] Two boosts in different directions leave a twist with tan(ω/2) = q(u × v)/(1 − q(u·v)), …
             C32 [checked result, known, bound] In 1+1 dimensions a boost adds to the rapidity and leaves every proper-time rung dⁿθ/dτⁿ …
             C81 [checked result, reframing, bound] Of Lovelock's conditions for Einstein's equation, the axioms give a metric with one time …   (also uses C80)
-            C123 [theorem, reframing, bound] With fraction values (axioms 6 and 7 since Dec 8), turns and changes of moving frame …   (also uses C122)
+            C123 [theorem, reframing, bound] With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame close, …   (also uses C109, C122)
         C15 [checked result, reframing] One ordered matrix chain, whose lift is (1 + kX)(1 + kY), is Feynman's checkerboard at k …
         C69 [checked result, reframing] With each point's clock a whole frame (clock plus three rulers) synced at the cheapest …   (also uses C47)
             C80 [checked result, reframing] Whole-frame sync kept fair to relabelling at every order has Einstein's equation as its …
@@ -947,13 +947,13 @@ With axiom 2's own zero covering a frame's motion (Dec 6, 2026), a change of fra
 
 ### C123 · theorem · reframing · bound
 
-With fraction values (axioms 6 and 7 since Dec 8), turns and changes of moving frame close, half-speeds compose by the operation at its wall, and exact ones come within 2/N of every speed, so smooth values are bounded limits; √2, √3, half light speed, the eighth turn and 2√2 are never exact.
+With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame close, half-speeds compose by the operation at its wall, exact ones come within 2/N of every speed, and the operation's own steps trap e within 4/n, so smooth values are bounded limits; Fourier's rule stays exact. √2, √3, half light speed, the eighth and third turns and 2√2 are never exact.
 
 - **Page:** [0.9-O](../topics/0__trunk/0_9__fractions-underneath/README.md) Fractions underneath: what stays exact and what becomes a limit (Dec 8, 2026) (write-up ready)
-- **Lean:** `FractionCore.turn_closed`, `FractionCore.turn_param`, `FractionCore.boost_closed`, `FractionCore.boost_keeps_interval`, `FractionCore.boost_param`, `FractionCore.boost_speed`, `FractionCore.boost_half`, `FractionCore.sp_mono`, `FractionCore.sp_lip`, `FractionCore.ivt`, `FractionCore.boosts_dense`, `FractionCore.no_rat_root2`, `FractionCore.no_rat_root3`, `FractionCore.half_speed_not_exact`, `FractionCore.eighth_turn_not_exact`, `FractionCore.tsirelson_not_exact`
+- **Lean:** `FractionCore.turn_closed`, `FractionCore.turn_param`, `FractionCore.boost_closed`, `FractionCore.boost_keeps_interval`, `FractionCore.boost_param`, `FractionCore.boost_speed`, `FractionCore.boost_half`, `FractionCore.sp_mono`, `FractionCore.sp_lip`, `FractionCore.ivt`, `FractionCore.boosts_dense`, `FractionCore.no_rat_root2`, `FractionCore.no_rat_root3`, `FractionCore.half_speed_not_exact`, `FractionCore.eighth_turn_not_exact`, `FractionCore.tsirelson_not_exact`, `FractionCore.bernoulli`, `FractionCore.steps_weight`, `FractionCore.low_is_steps`, `FractionCore.e_trapped`, `FractionCore.fourier_exact`, `FractionCore.quarter_turn_period`, `FractionCore.third_turn_not_exact`, `FractionCore.sixth_turn_not_exact`
 - **Checks:** [`topics/0__trunk/0_9__fractions-underneath/checks.py`](../topics/0__trunk/0_9__fractions-underneath/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (a sharp edge: no axiom assumes a continuum, relativity stays exact on fractions, and the values that become limits are named; bounds stop at 2). *Hinges on:* Adopted Dec 8, 07:53 (Brennan: "Switch them"). Would rise if the limit statements for exponentials and Fourier integrals (C40, C61, C109) were proved in Lean as bounded limits too.
-- **Uses:** C10, C122
+- **Uses:** C10, C109, C122
 - **Sources and notes:** Rational points on the circle and hyperbola (Diophantus; the half-angle substitution); density of the rational Lorentz group; irrationality of √2 and √3 by descent (Euclid); (1 + 1/n)^n → e (Euler). Ours: reading them as the fraction core under axioms 6 and 7, with smooth statements as bounded limits.
 
 ### C71 · theorem · known · bound
