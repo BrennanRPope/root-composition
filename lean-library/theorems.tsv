@@ -2764,6 +2764,17 @@ FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero	NoSharedZero.rezero_iff
 FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero	NoSharedZero.rezero_is_mult	
 FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero	NoSharedZero.rezero_undone	
 FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero	NoSharedZero.square_moves_zero	
+FusedAlgebra.Topics.Lean_4_4_29_32_1_3__ManyCells	ManyCells.dot_append	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32_1_3__ManyCells	ManyCells.dot_map	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32_1_3__ManyCells	ManyCells.mix_unique	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32_1_3__ManyCells	ManyCells.multi_is_mix	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32_1_3__ManyCells	ManyCells.prods_length	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32_1_3__ManyCells	ManyCells.prods_three	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32_1_3__ManyCells	ManyCells.three_flip	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32_1_3__ManyCells	ManyCells.three_is_mix	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32_1_3__ManyCells	ManyCells.three_reading_flip	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32_1_3__ManyCells	ManyCells.three_span	propext
+FusedAlgebra.Topics.Lean_4_4_29_32_1_3__ManyCells	ManyCells.triple_loses	propext
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.adding_flip	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.bilinear_factors	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.conj_is_mix	propext, Classical.choice, Quot.sound

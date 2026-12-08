@@ -16,7 +16,9 @@ but adding. Round 2 closes it: meetings group and keep information, so the place
 is the operation (Lean). Round 3 handles records with more parts: with all records in one set, rounds 1 and 2 apply to
 it directly, and keeping information picks the set. Every reading of two complex cells that adds in each cell is a
 fixed mix of the four real products (Lean), so the four-product record (C105's) keeps all such readings can tell,
-while the one-turn products a·b and a·b̄ each lose pairs (Lean). The tick idea was circular and is kept as a miss.**
+while the one-turn products a·b and a·b̄ each lose pairs (Lean). Round 4 (Dec 8) does the same for any number of
+cells: every adding reading of n cells is a fixed mix of the 2^n products, and no product is wasted (Lean). The tick
+idea was circular and is kept as a miss.**
 
 ![Three panels: the product's record, the pair's two zeros, and a tripling placement](figures/one_joint_zero.png)
 
@@ -37,6 +39,12 @@ on the same ray. Tripling (middle) and conjugating (right) send them apart, so n
 *Round 3. Left: each one-turn product is a fixed mix of the four real products x₁y₁, x₁y₂, x₂y₁, x₂y₂. Right: three
 pairs read by the four products (left of the dashed line) and by the one-turn products (right). The four tell all three
 pairs apart; a·b can't tell (i, −i) from (1, 1), and a·b̄ can't tell (i, i) from (1, 1).*
+
+![An 8 by 8 grid of unit records and bars for three rows](figures/many.png)
+
+*Round 4. Left: each row of unit cells (each cell 1 or i) gives one unit record, so the eight products of three cells
+span all eight directions. Right: (i, i, −1) and (1, 1, 1) have the same one-turn triple product a·b·c but different
+records; flipping two cells, (−i, −i, −1), gives the same record as (i, i, −1).*
 
 ## The question
 
@@ -129,6 +137,30 @@ own zero with no such reading. Can the same move carry axiom 7?
    is the textbook universal property of the tensor product, proved here for two-part cells over the integers; larger
    cells and three or more cells are checked numerically only.
 
+**Round 4 (Dec 8): records of many cells.** Brennan, 02:22 CT, said "Yes" to proving the three-cell records in Lean,
+the last numbers-only piece of axiom 7.
+
+17. **Any number of cells** (`multi_is_mix`, in
+   [Lean_4_4_29_32_1_3__ManyCells.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__ManyCells.lean)).
+   Line n two-part cells up in a row. A reading that adds and scales in each cell, with the other cells held fixed,
+   is a fixed mix of the 2^n products, one entry from each cell. The proof peels off the last cell: such a reading is
+   that cell's first entry times one reading of the rest plus its second entry times another, and each of those two
+   adds and scales in the remaining cells, so the same step repeats down to no cells at all. It holds over any
+   number system with + and ×, so on fractions too.
+18. **No product is wasted** (`mix_unique`). If a mix reads 0 on every row of cells, every weight in it is 0. So two
+   different mixes always give two different readings, and the 2^n products are independent: the numerical "span all
+   eight directions" is now `three_span` (the eight rows of unit cells give the eight unit records) and, for any n,
+   this theorem.
+19. **Three cells, spelled out** (`prods_three`, `three_is_mix`, `triple_loses`). The record is the eight products
+   a₁b₁c₁, a₂b₁c₁, …, a₂b₂c₂, every adding reading of three cells is a mix of them, and the one-turn triple product
+   a·b·c can't tell (i, i, −1) from (1, 1, 1) while the eight can (fourth figure).
+20. **The correction carries over** (`three_flip`, `three_reading_flip`). Flipping the signs of any two of the three
+   cells leaves all eight products unchanged, and so every adding reading. As with two cells, the record keeps what
+   every adding reading can tell, not the row itself.
+21. **What this leaves.** Records of any number of two-part cells are now in Lean. Cells with more parts (quaternion
+   cells, four parts) are not; axiom 6 makes a cell's values complex, two parts, so axiom 7 doesn't need them. The two
+   readings, meetings group and meetings lose nothing, are still readings.
+
 ## What it means
 
 Axiom 7's floor ("built by the operation itself") can be swapped for things already near the axioms: axiom 1's one
@@ -151,6 +183,9 @@ flagged; no axiom has changed.
 - Section F (round 3): two-part cells over the integers in Lean. Reading: every record is a value in one set with the
   one operation on it, a cell's value being a one-cell record. "Keeps the most information" is taken as keeping every
   difference that some reading which adds in each cell can see. Three cells and the spans are checked numerically.
+- Round 4: two-part cells over any commutative ring in Lean (`Lean.Grind.CommRing`, which covers whole numbers and
+  fractions). "Adds and scales in each cell" is required of each cell with the others held fixed. Cells with more
+  than two parts are not covered. Check 6 runs the same statements on exact fractions for three and four cells.
 
 ## Known vs new
 
@@ -167,12 +202,17 @@ flagged; no axiom has changed.
 - Known for round 3: the tensor product's universal property (every bilinear map factors through it), and that the
   tensor product of commutative algebras is their coproduct; C ⊗_R C ≅ C × C. Ours: reaching C105's four-product record
   from keeping information, with the one-turn products as named losers.
+- Known for round 4: the tensor product of n free modules of rank 2 is free of rank 2^n, with the products of basis
+  vectors as basis, and multilinear maps factor through it (textbook multilinear algebra). Ours: the core-Lean proof
+  for axiom 7's records, with no library, and the flip correction for three cells.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_grouping.py](figure_grouping.py), [figure_records.py](figure_records.py). Lean:
-[Lean_4_4_29_32_1_3__OneJointZero.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__OneJointZero.lean).
+Figures: [figure.py](figure.py), [figure_grouping.py](figure_grouping.py), [figure_records.py](figure_records.py),
+[figure_many.py](figure_many.py). Lean:
+[Lean_4_4_29_32_1_3__OneJointZero.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__OneJointZero.lean),
+[Lean_4_4_29_32_1_3__ManyCells.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__ManyCells.lean).
 
 ## Sources
 
