@@ -20,6 +20,8 @@ the idea was already in print, so that nobody reads a match with the literature 
   then is reality". On the follow-up plan he said "Do both".
   Then (13:48 to 13:50 UTC): "I'm curious if certain topologies yield a numbering system", "So then you could have
   different topologies living side by side", and "Add it to Intuitions".
+  Then (13:51 UTC): "I think they might even degrade through a something like radioactivity", and "And add to
+  intuitions".
 - *Context:* *(guess)* the same morning the doubling ladder ran from fractions to sedenions, the recipe thread mapped
   every grouping table, and axiom 7's readings were tested; each new system seemed to bring a physical feature with it.
 - *Tried:* nothing aimed at it yet. **Untested.** The mechanism-first reading: one underlying mechanism takes whatever
@@ -32,6 +34,11 @@ the idea was already in print, so that nobody reads a match with the literature 
   sphere, SU(2)), the strong force on SU(3), which is the part of the octonions' symmetry group G₂ that fixes one
   direction. The first two matches and the G₂ fact are standard math; that the octonions explain the strong force is
   an open research idea (C. Furey; G. Dixon), unproven here and unsettled.
+  The decay reading: a number system's shape might degrade, something like radioactivity. Context (standard physics,
+  unproven here): radioactive beta decay runs on the weak force, the one on S³; and in electroweak breaking the Higgs
+  takes the joined shape SU(2)×U(1) (S³ with a circle) down to the single circle U(1) of electromagnetism as the
+  universe cools, a larger shape decaying to a smaller one with a known trigger. A test to aim at: can a drop in the
+  grains' energy make a level shed a dimension?
 - *The pattern so far:* each number system gives up one property, and each lost property lines up with something
   physical: complex values lose order and carry phase (turns, C61); split values lose division at the light wall (C47);
   quaternions lose commuting and carry spin ½ (0.4.4); octonions lose full grouping, and a monopole test is under way.
