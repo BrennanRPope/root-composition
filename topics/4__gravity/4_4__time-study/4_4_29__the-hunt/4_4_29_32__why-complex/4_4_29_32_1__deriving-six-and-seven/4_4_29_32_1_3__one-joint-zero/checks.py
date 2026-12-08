@@ -10,6 +10,9 @@
    each turn's 2-power part is idempotent, multiplies and keeps -1 and i, but loses information and doesn't add.
 5. Round 3, records with more parts: the four products of two complex cells span all 4 directions and the eight of
    three span all 8 (no fixed mix is lost), while the one-turn products a·b and a·b̄ and the triple a·b·c lose pairs.
+6. Round 4, many cells (Lean `ManyCells`), exact fractions: for n = 3 and 4 cells, a random reading that adds and
+   scales in each cell equals the mix of the 2^n products with weights read at the unit rows; the unit rows give the
+   2^n unit records; flipping two cells leaves the eight products of three cells unchanged.
 """
 import cmath
 import itertools
@@ -109,5 +112,43 @@ check("a*conj(b) can't tell (i,i) from (1,1); the four can",
       1j * (1j).conjugate() == 1 and not np.allclose(prods(1j, 1j), prods(1, 1)))
 check("a*b*c can't tell (i,i,-1) from (1,1,1); the eight can",
       1j * 1j * -1 == 1 and not np.allclose(prods(1j, 1j, -1), prods(1, 1, 1)))
+
+# 6. Round 4: many cells, exact fractions (Lean multi_is_mix, mix_unique, three_span, three_flip)
+from fractions import Fraction as Fr
+
+
+def fprods(cells):
+    out = [Fr(1)]
+    for c in cells:
+        out = [c[0] * x for x in out] + [c[1] * x for x in out]  # Lean `prods` order
+    return out
+
+
+rnd = random.Random(44)
+for n in (3, 4):
+    T = [Fr(rnd.randint(-9, 9), rnd.randint(1, 9)) for _ in range(2 ** n)]  # a reading's table on the unit rows
+
+    def reading(cells, T=T, n=n):  # adds and scales in each cell by construction: sum over index choices
+        tot = Fr(0)
+        for idx in itertools.product((0, 1), repeat=n):
+            term = Fr(1)
+            for c, i in zip(cells, idx):
+                term *= c[i]
+            tot += term * T[sum(i << k for k, i in enumerate(idx))]
+        return tot
+
+    unit_rows = [[(Fr(1), Fr(0)) if (j >> k) & 1 == 0 else (Fr(0), Fr(1)) for k in range(n)] for j in range(2 ** n)]
+    w = [reading(r) for r in unit_rows]
+    spans = all(fprods(r) == [Fr(int(i == j)) for i in range(2 ** n)] for j, r in enumerate(unit_rows))
+    rows = [[(Fr(rnd.randint(-9, 9), rnd.randint(1, 9)), Fr(rnd.randint(-9, 9), rnd.randint(1, 9))) for _ in range(n)]
+            for _ in range(30)]
+    mixes = all(reading(r) == sum(a * b for a, b in zip(w, fprods(r))) for r in rows)
+    check(f"{n} cells: unit rows give the {2 ** n} unit records, and a random adding reading is the mix of the "
+          f"{2 ** n} products (30 random fraction rows, exact)", spans and mixes)
+a3 = [(Fr(rnd.randint(-9, 9), 7), Fr(rnd.randint(-9, 9), 5)) for _ in range(3)]
+neg = lambda c: (-c[0], -c[1])
+check("flipping any two of three cells leaves the eight products unchanged (exact)",
+      fprods([neg(a3[0]), neg(a3[1]), a3[2]]) == fprods(a3) == fprods([a3[0], neg(a3[1]), neg(a3[2])])
+      == fprods([neg(a3[0]), a3[1], neg(a3[2])]))
 
 print("ALL PASS" if ok else "SOME FAILED")

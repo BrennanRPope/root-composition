@@ -55,4 +55,7 @@ PASS eight products of three cells span 8 directions
 PASS a*b can't tell (i,-i) from (1,1); the four can
 PASS a*conj(b) can't tell (i,i) from (1,1); the four can
 PASS a*b*c can't tell (i,i,-1) from (1,1,1); the eight can
+PASS 3 cells: unit rows give the 8 unit records, and a random adding reading is the mix of the 8 products (30 random fraction rows, exact)
+PASS 4 cells: unit rows give the 16 unit records, and a random adding reading is the mix of the 16 products (30 random fraction rows, exact)
+PASS flipping any two of three cells leaves the eight products unchanged (exact)
 ALL PASS
