@@ -11,6 +11,26 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 8, 2026
 
+### Composing a times, and doubling as composition
+
+- *His words (voice call, Dec 8, evening; cleaned up from speech recognition):* "composing functions together a certain
+  number of times ... It's just function composition"; "if we take the quaternions ... we doubled them and now we have
+  the octonions. So that in itself is a composition." Then: "Let's test it."
+- *Context:* the Lee–Yang weight on the ℓp ball had just been written as −xᵖ composed with itself a times on dial 1
+  (the entry below), and the page listed "does composition explain the a ≤ p cutoff?" as open. On the call the voice
+  assistant added that composing up to p times keeps the zeros real and past that some go complex *(its words, not his)*.
+- *Tried:* on the [shape-dial survey](../topics/2__shapes/2_2_5__shape-dial-survey/README.md) (N3, composition count),
+  one composition as one averaging of the field function; the Pólya–Schur test on that step; the far-out wave against the
+  centre's kink term, one composition at a time; zeros tracked as a crosses p, at whole and non-whole a; the
+  Cayley–Dickson ladder against the operation. 7 of 7 checks.
+- *How it came out:* **partly right.** Counting compositions gives the clearest reason the edge is at a = p: each one lowers
+  the rim's wave by one power of s while the centre term stays put, and that predicts the first break within 0.08. But a
+  single composition never keeps zeros real on its own, the edge is a smooth slope in a rather than a whole-number count,
+  and it doesn't prove the open part. **Doubling as composition missed:** composing two copies of a level gives the split
+  numbers, never the next Cayley–Dickson level, so that parallel is an analogy.
+- *Known math:* the far-out picture is Erdélyi's endpoint expansion; Pólya–Schur (1914); Cayley–Dickson. Reading the
+  edge as "one power per composition" is ours, a reframing.
+
 ### Order is a choice
 
 - *His words (voice call, Dec 8, about 21:40 UTC; cleaned up from speech recognition):* "order is a choice"; he isn't

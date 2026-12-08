@@ -82,6 +82,7 @@ topics/1__dials/1_3_3__q-deformation-dial/two_base_checks.py
 topics/1__dials/1_3_3__q-deformation-dial/border_checks.py
 topics/1__dials/1_3_3__q-deformation-dial/slope_proof_checks.py
 topics/2__shapes/2_2_5__shape-dial-survey/hb_check.py
+topics/2__shapes/2_2_5__shape-dial-survey/composition_check.py
 topics/5__fields/5_3_1__fluid-substrate/check_horizon.py
 topics/5__fields/5_3_1__fluid-substrate/check_turbulence.py
 topics/5__fields/5_3_1__fluid-substrate/check_colehopf_2d.py

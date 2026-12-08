@@ -58,6 +58,7 @@ topics/3__quantum/3_3_2__probability-entanglement/checks2.py  89s
 topics/7__pure-math/7_4_4__q-across/flow_check.py  72s
 topics/6__big-problems/6_1_1__riemann/checks.py  407s
 topics/2__shapes/2_2_5__shape-dial-survey/checks.py  316s
+topics/2__shapes/2_2_5__shape-dial-survey/composition_check.py  476s local
 topics/2__shapes/2_2_5__shape-dial-survey/even_p_check.py  111s
 topics/2__shapes/2_2_5__shape-dial-survey/even_p_proof_check.py  over 150s local
 topics/2__shapes/2_2_5__shape-dial-survey/general_p_far.py  474s

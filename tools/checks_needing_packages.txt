@@ -5,3 +5,4 @@
 # the entries stay so a local run without python-flint skips them instead of failing.
 topics/1__dials/1_1_5__new-ties/checks5.py flint
 topics/1__dials/1_1_5__new-ties/checks6.py flint
+topics/2__shapes/2_2_5__shape-dial-survey/composition_check.py flint

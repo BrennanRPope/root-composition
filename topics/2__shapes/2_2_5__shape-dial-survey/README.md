@@ -338,8 +338,10 @@ law in spin terms.*
   times)**: exact for whole a (that is n = 1 + p·a), and for other a ≥ 0 read through the lift as (1 + u)^a − 1, which is
   defined because 1 + u = 1 − xᵖ > 0 on [0, 1). Every copy is the same element, so order can't matter here. This places
   the rule; it doesn't prove it: the proof below uses Pólya's and Laguerre's tools, not the operation.
-- **Open, unproven: does composition explain the a ≤ p cutoff?** The cutoff comes from the kink of |x|ᵖ at the centre
-  (next point), not from anything the operation is known to do. No lead yet on reading it through the operation.
+- **Does composition explain the a ≤ p cutoff? Partly (tested Dec 8, 2026; adapted).** Each composition lowers the
+  rim's wave by one power of s, and the centre's kink term (next point) keeps its power, so the wave loses at a = p. That
+  says where the cutoff is but doesn't prove it: no single composition keeps zeros real (Pólya–Schur), the edge is a
+  smooth slope in a, and it is known asymptotics read step by step. See *N3, composition count*, below.
 - **Why.** Far out, G is a wave coming from the rim, of size s^−(a+1), plus a steady push from the centre, where |x|ᵖ has
   a kink, of size a Γ(p+1) sin(πp/2) s^−(p+1). If a > p the push wins past a crossover that the formula predicts, G stops
   changing sign, and zeros must leave the line. At even whole p there is no kink and no push.
@@ -1254,6 +1256,119 @@ but not necessary. (F) What a proof would settle.
 | B5 | above a = p: slope −(a − p), and zeros below the line at p = 2.5, a = 5 | slope −0.601 |
 | B6 | even p = 4, a = 6: zeros of F below the line, crossing near \|w\| = 143, while G stays real | as predicted |
 
+### N3, composition count. Does composing explain the a ≤ p cutoff?
+
+Asked by Brennan (Dec 8, voice call): "Let's test it." Background from the same call: "composing functions together a
+certain number of times ... It's just function composition", and "if we take the quaternions ... we doubled them and now
+we have the octonions. So that in itself is a composition." Two hypotheses came out of the call: that composing up to p
+times keeps every zero real and past that some go complex, and that the Cayley–Dickson ladder loses properties in the same
+way. Checks: `composition_check.py` → `composition_check_output.txt`, `composition_check.json`, **7 of 7 pass** (476 s,
+run by hand, not in CI; zeros as roots of the Taylor polynomial in 1,200-bit ball arithmetic). Pictures:
+`figures_composition.py` → figures 31 to 33.
+
+**Short answer: partly, and the part it explains is known math.** Counting compositions gives a clean reason the edge sits
+at a = p: each composition lowers the rim's wave by one power of s, while the centre's kink term, born at the first
+composition, stays at s^−(p+1), so the wave loses exactly when a passes p. That picture predicts where the first zero leaves
+the line to within 0.08. But the edge is a smooth slope in a, not a whole number of steps; it is Erdélyi's endpoint
+expansion read one step at a time (a reframing); no single composition keeps zeros real on its own (Pólya–Schur); and it
+doesn't touch the open near zone. **Cayley–Dickson doubling is not a composition step at any k**, so that parallel is an
+analogy, not a lead.
+
+#### How the test went
+
+1. **One composition is one averaging.** Composing −xᵖ once more multiplies the weight by 1 − xᵖ, and on the field
+   function that is an exact smoothing: G_(a+1)(s) = (κ − 1) s^(−κ) ∫₀ˢ r^(κ−1) G_a(r) dr with κ = (a + 1)p + 1. On the
+   Taylor coefficients in u = s² it multiplies the n-th one by (a + 1)p / (2n + κ). It starts from the same place at every
+   p: with nothing composed, G_0 = sin(s)/s (Q1, exact).
+2. **First idea: a single step keeps zeros real while a ≤ p. It doesn't.** A step that keeps every real-rooted function
+   real-rooted would be a multiplier sequence. By Pólya and Schur's 1914 test, the factor 1/(n + β) is one only if
+   Φ(x) = Σ xⁿ / (n! (n + β)) has only real zeros of the right kind, and Φ = ∫₀¹ t^(β−1) e^(tx) dt is positive on the whole
+   real line, so it has none there and only complex ones (Q2: 14 to 18 zeros in |x| < 60, none real, for every β tried;
+   (1 + x)¹² under the step weights gets 12 complex roots). The step back down, the factor n + β, is a multiplier sequence
+   (Φ = (x + β)eˣ). So un-composing is always safe and composing never is on its own. That is the step identity the page
+   already uses, (a + 1)p·G_a = (s d/ds + κ)·G_(a+1), seen from the other side. **This idea missed:** the a ≤ p edge can't
+   come from the step itself.
+3. **What the count does do: one power per composition.** Far out, G_a is a wave from the rim, p^a Γ(a + 1) s^−(a+1), plus
+   the centre's push, a Γ(p + 1) sin(πp/2) s^−(p+1). Each composition takes one power off the wave. The centre term appears
+   with the first composition (G_0 has none), keeps its power, and only grows by (a + 1)/a. So the wave starts on top and
+   the centre term catches it after p compositions (Q3: wave slopes −2.006, −3.012, −4.020, −5.029, −6.039 at a = 1 to 5;
+   centre slope −4.03 at p = 3 and −3.52 at p = 2.5; centre size −6.08a against −6a at p = 3). At even p, sin(πp/2) = 0,
+   there is no centre term, and nothing ever catches the wave (no off-line zeros at p = 2, 4 far past a = p).
+4. **The count is continuous.** Nothing happens at whole numbers. Just below the edge (a = p − 0.02) no zero is off the
+   line, and the first break inside |s| < R lands where the two-part picture says,
+   (a − p) ln R = ln(p^a Γ(a + 1)) − ln(a Γ(p + 1) |sin(πp/2)|), within 0.08 at p = 1.25, 1.5, 1.75, 2.5 and 3 for R = 50,
+   100 and 150 (Q4, figure 31D). One whole composition past the edge breaks most of the zeros at once: at p = 1.5, a = 1 has
+   0 of 31 off the line and a = 2 has 30 of 30 (Q5).
+5. **Cayley–Dickson.** Each doubling makes a new product, and the operation rides on every level through the lift
+   1 + k(x ∘ y) = (1 + kx)(1 + ky), at every k (Q6). To be a composition step, doubling would have to be ∘_k applied to two
+   copies of a level. Done side by side, that always gives the split doubling (an element squaring to +1, values that
+   compose onto the wall), never ℂ, at every k tried (1, 2, −1/2, 5/3). The losses come at fixed whole steps: order at ℂ,
+   commuting at ℍ, grouping at 𝕆, alternativity and multiplying sizes at 𝕊 ((e₁ + e₁₀)(e₄ − e₁₅) = 0). And the Lee–Yang
+   composites are powers of one element, which group and commute at every level, so those losses can't reach them. The one
+   shared shape is that both ladders are closed downward (fewer steps keep what more steps keep), which is generic.
+6. **Polish.** Newton on the series moves no off-line zero by more than 1e−8, and the series matches scipy quadrature
+   to 9e−16 (Q7).
+
+![Zeros as a crosses p](figures/fig31-lee-yang-composition-zeros.png)
+
+**Figure 31.** (A) p = 1.5: real parts of the zeros as a grows; red ones are off the line. They leave just past a = p
+(dashed), not at a whole number (dotted). (B) The s-plane at a = 1.45, 1.6, 1.8, 2.0. (C) The same at p = 3. (D) First
+break inside |s| < R, measured (dots) against the two-part picture (lines): it creeps down to a = p as R grows.
+
+![Wave against centre term](figures/fig32-lee-yang-composition-mechanism.png)
+
+**Figure 32.** (A) p = 3: the rim wave (solid) drops one power per composition; the centre term (dashed) keeps its slope
+and crosses the wave at a = p. (B) The two exponents, −(a + 1) and −(p + 1), with measured slopes, at p = 1.5, 2.5, 3.
+(C) s⁴ G_a at p = 3 for a = 4 and 5 settles on −6a: the centre term, read straight off the function.
+
+![Composition against doubling](figures/fig33-composition-vs-doubling.png)
+
+**Figure 33.** (A) The Pólya–Schur test: the step up's Φ_β has only complex zeros (circles); the step down has one real
+zero at −β (squares). (B) What each doubling keeps and loses, against what the Lee–Yang composites need. (C) The (p, a)
+map: the edge a = p is a slope, not the stairs a whole-number count would draw; at even p (vertical lines) there is no
+edge.
+
+#### Verdicts
+
+- **Composition count and the a ≤ p cutoff: a reframing, not a lead on its own.** The count is the natural induction
+  variable and it gives the clearest reason the edge is at a = p: the wave loses one power per composition, the kink term
+  doesn't. That answers this page's open question ("does composition explain the a ≤ p cutoff?") as: it explains *where*
+  the cutoff is, through the kink of order p meeting the count; it doesn't prove the holding side, because the step alone
+  keeps nothing real and the near zone is untouched. Label: **adapted** (known asymptotics, read through the operation's
+  composition). Worth keeping as a bound: composition alone can't carry Lee–Yang.
+- **Cayley–Dickson as composition: analogy only.** Doubling builds the level the operation runs on; composing copies of a
+  level gives the split numbers, not the next level. Not a lead.
+
+#### Assumptions
+
+- Zeros are roots of the Taylor polynomial in u = s², truncated at N = 1.6R + 40 terms and counted inside |s| < R, in
+  1,200-bit ball arithmetic. This is numerical evidence, not interval-certified like the near-zone boxes.
+- The far-out picture (wave plus centre term) is Erdélyi's endpoint expansion, taken as known (unproven here); the break
+  prediction keeps only the leading term of each.
+- The Pólya–Schur zeros of Φ_β are counted in |x| < 60 only; that Φ_β has no real zeros is proved above (Φ_β > 0).
+- Non-whole a reads (1 − xᵖ)^a through the lift (1 + u)^a − 1, as in N3.
+
+#### Known vs new
+
+- **Known:** the step identity and the averaging (one integration by parts; Bessel recurrence at p = 2); Pólya–Schur
+  multiplier sequences (1914); the endpoint asymptotics (Erdélyi); Cayley–Dickson and its losses; split doubling.
+- **Ours:** reading the a ≤ p edge as "one power of the wave per composition against a fixed kink term", and the
+  first-break formula checked against measured breaks. Both are reframings of known asymptotics. That the step up is
+  not a multiplier sequence follows in two lines from Pólya–Schur; we didn't find it stated for this family, but expect it
+  is known.
+
+**Checks** (`composition_check.py`, **7 of 7 pass**):
+
+| Check | What | Result |
+|---|---|---|
+| Q1 | one composition = one averaging; G_0 = sin(s)/s at p = 1.25, 1.5, 3, 7.5 | gap 0 |
+| Q2 | step up is not a multiplier sequence (Φ_β zeros, 8 values of β); step down is | 0 real zeros; identity exact |
+| Q3 | wave drops one power per composition, centre term stays at s^−(p+1), none at p = 4 | slopes within 0.04 |
+| Q4 | first break vs the two-part picture, p = 1.25 to 3, R = 50, 100, 150; none at a = p − 0.02 or at even p | within 0.08 |
+| Q5 | one whole composition past the edge: p = 1.5, a = 1 → 2; p = 3, a = 3.5 → 4.5 | 0 of 31 → 30 of 30; 0 of 30 → 18 of 29 |
+| Q6 | Cayley–Dickson ladder, lift at every level, side-by-side ∘_k = split doubling, powers group | all as stated |
+| Q7 | Newton on off-line zeros; series against quadrature | moves 0; gap 9e−16 |
+
 ---
 
 ## The polishing step
@@ -1285,6 +1400,7 @@ Every numerical fit or search now ends with a cheap exact step, and its cost is 
 | N3 even from Pólya | coefficient identity against direct quadrature, 7 cases | gap ≤ 1e-79 | about 10 s, of the 852 s run |
 | N3 pendulum | 1D ring zeros by high-precision polynomial roots against the closed form | 2e-12 | about 5 s, of the 95 s run |
 | N3 every-p start | zeros of F refined by Newton to the noise floor (about 1e-5 in position) | heights match (p − 1) ln p | about 60 s, of the 355 s run |
+| N3 composition count | Newton on off-line zeros; series against scipy quadrature | moves 0; gap 9e-16 | part of the 476 s run |
 
 **Total: 1.3 seconds** for the survey's checks and **19.4 seconds** for the new-law pass, on top of their own runs.
 
@@ -1314,6 +1430,7 @@ Every numerical fit or search now ends with a cheap exact step, and its cost is 
 - `even_p_proof_check.py` → `even_p_proof_check.json`, `even_p_proof_check_output.txt`: the even-p proof from Pólya's end (coefficient identity, Wright zeros, zero counts at p = 10 and 12, non-even contrast). `figures_even_proof.py` → figure 28.
 - `pendulum_leeyang_check.py` → `pendulum_leeyang_check.json`, `pendulum_leeyang_check_output.txt`: the pendulum picture against the Lee–Yang work (dial gas transition as the separatrix, halfway lines, edge crowding). `figures_pendulum_leeyang.py` → figure 29.
 - `hb_check.py` → `hb_check.json`, `hb_check_output.txt`: the every-p starting point (s·G = Im F, Hermite–Biehler, no zeros of F below the real line across the top strip, zero heights). `figures_hb.py` → figure 30.
+- `composition_check.py` → `composition_check.json`, `composition_check_output.txt`: does composition explain the a ≤ p cutoff (averaging step, Pólya–Schur, wave against centre term, first break, Cayley–Dickson). `figures_composition.py` → figures 31–33.
 
 ## References
 
