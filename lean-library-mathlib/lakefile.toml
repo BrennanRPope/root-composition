@@ -1,6 +1,6 @@
 name = "FusedAlgebraMathlib"
 version = "0.1.0"
-defaultTargets = ["FusedAlgebra", "ProofComplexity", "MathlibCandidates"]
+defaultTargets = ["FusedAlgebra", "ProofComplexity", "MathlibCandidates", "ChebyshevView"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -40,3 +40,10 @@ name = "MathlibCandidates"
 name = "Tesseract"
 srcDir = "../topics/2__shapes/2_1_1__tesseract"
 roots = ["TesseractCoords"]
+
+# Chebyshev's real zeros seen from the circle (topics/7__pure-math/7_2_12__chebyshev-real-zeros/), built from where it
+# lives. A default target, so CI's `lake build` compiles it and Check.lean checks its axioms.
+[[lean_lib]]
+name = "ChebyshevView"
+srcDir = "../topics/7__pure-math/7_2_12__chebyshev-real-zeros"
+roots = ["Lean_7_2_12__ChebyshevView"]

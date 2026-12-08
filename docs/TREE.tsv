@@ -507,3 +507,4 @@ code	status	path	title	also_at	fit
 9.5.1	S	topics/9__reviews/9_5_1__dependency-map	Prerequisites for a G dial, and how our results depend on each other		
 9.5.2	S	topics/9__reviews/9_5_2__crawl-map	Mult-add across math and physics: the crawl map		
 7.2.11	S	topics/7__pure-math/7_2_11__fourier-from-the-operation	The Fourier transform from the operation (the Mellin transform on the log ruler; mod a prime, the quantum Fourier transform relabelled)	0.7	
+7.2.12	S	topics/7__pure-math/7_2_12__chebyshev-real-zeros	Chebyshev's real zeros, seen from the circle (Dec 8, 2026)		

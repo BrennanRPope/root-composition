@@ -11,6 +11,22 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 8, 2026
 
+### The right view makes real zeros obvious (Chebyshev)
+
+- *His words (voice call, Dec 8, about 21:50 UTC; cleaned up from speech recognition):* "Let's work on
+  [Chebyshev's]... the idea that you can go to the ... to see the number of real zeros there"; earlier on the call, the
+  framework "is all about ... making it obvious if there is or if there isn't", and he wanted to work on "the shifts and
+  the ways to compose it to get to the view."
+- *Context (guess):* the call had just been over Tₙ(cos θ) = cos(nθ), where Tₙ multiplies the angle by n.
+- *Tried:* read Tₙ as composing the slope z = 1 + a with itself n times, seen from the side, x = (z + z⁻¹)/2
+  ([7.2.12](../topics/7__pure-math/7_2_12__chebyshev-real-zeros/README.md)).
+- *How it came out:* **right.** A zero needs z²ⁿ = −1, which puts z on the unit circle, so every zero is real, inside
+  (−1, 1), with no counting. The same view decides the levels: Tₙ(x) = c has only real solutions exactly when zⁿ lands
+  on the circle, which is −1 ≤ c ≤ 1 (and for |c| > 1 at most two real, checked). Composition Tₘ ∘ Tₙ = Tₘₙ falls out
+  as (zⁿ)ᵐ = zᵐⁿ, proved on fractions.
+- *Known math:* all of it (Chebyshev 1854; the Joukowski reading is classical). The route through the operation and
+  the Lean proofs are ours.
+
 ### Order is a choice
 
 - *His words (voice call, Dec 8, about 21:40 UTC; cleaned up from speech recognition):* "order is a choice"; he isn't

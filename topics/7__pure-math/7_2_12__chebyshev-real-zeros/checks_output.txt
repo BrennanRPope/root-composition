@@ -1,0 +1,12 @@
+PASS composing a with itself n times has slope (1 + a)^n (fractions, n <= 8)
+PASS T_n((z + 1/z)/2) = (z^n + 1/z^n)/2 exactly, n <= 12, four fractions z
+PASS T_m(T_n(x)) = T_mn(x) as polynomials, 1 <= m, n <= 7
+   largest imaginary part of a root, n <= 24: 0.0e+00; largest miss from cos((2j+1)pi/2n): 4.6e-10
+PASS every root of T_n is real (imaginary part below 1e-8), n <= 24
+PASS every root of T_n is strictly inside (-1, 1), n <= 24
+PASS the roots are cos((2j+1)pi/(2n)), j < n (to 1e-8), n <= 24
+PASS the 2n points with z^(2n) = -1 are on the circle and pair into the n roots, n <= 12
+PASS T_n(x) = c has only real solutions, all in [-1, 1], for 21 levels c in [-1, 1], 2 <= n <= 12
+PASS for |c| > 1 at most two solutions are real, 2 <= n <= 12 (the picture's other side)
+
+9 of 9 pass

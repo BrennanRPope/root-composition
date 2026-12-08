@@ -1,6 +1,7 @@
 import FusedAlgebra
 import ProofComplexity
 import MathlibCandidates
+import Lean_7_2_12__ChebyshevView
 import Lean
 
 /-!
@@ -42,6 +43,10 @@ elab "#check_proof_complexity" : command => checkLibrary `ProofComplexity
 /-- Check the Mathlib candidates (the Tate curve). -/
 elab "#check_mathlib_candidates" : command => checkLibrary `MathlibCandidates
 
+/-- Check Chebyshev's real zeros seen from the circle (topic 7.2.12). -/
+elab "#check_chebyshev_view" : command => checkLibrary `Lean_7_2_12__ChebyshevView
+
 #check_fused_library
 #check_proof_complexity
 #check_mathlib_candidates
+#check_chebyshev_view
