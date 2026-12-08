@@ -116,10 +116,11 @@ the axioms yet. Gaining stops at the quaternions while axiom 7 asks every meetin
 
 ## Open
 
-- **Axiom 7 and the monopole.** Axiom 7 asks meetings to group, and uniform magnetic charge is exactly a failure of
+- ~~**Axiom 7 and the monopole.** Axiom 7 asks meetings to group, and uniform magnetic charge is exactly a failure of
   grouping. So axiom 7 may forbid it, and Jackiw's link (moves group ⇔ charge comes in Dirac steps) would read: the
-  operation's grouping is the quantization. A candidate reading only, not proved. It touches the octonion loosening of
-  axiom 7 that waits on Brennan.
+  operation's grouping is the quantization.~~ Settled in [0.4.4.4.1](0_4_4_4_1__dirac-steps/README.md) (Dec 8, 2026):
+  grouping does force Dirac's steps, but the grouping that does it is moves read as frame-to-frame turns (C132, C133),
+  not axiom 7's, which joins records and doesn't reach charge (C134).
 - What picks the direction in the Hopf step: the sync's form is still open.
 - Whether grains under the operation are forced to close up into a sphere. That would make the number system derived.
 

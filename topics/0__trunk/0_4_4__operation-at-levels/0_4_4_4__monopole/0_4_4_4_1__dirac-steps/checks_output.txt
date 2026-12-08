@@ -1,0 +1,35 @@
+A. Grouping and frames on one tetrahedron (exact Gaussian fractions)
+PASS face turns built from link turns between corner frames always group: (ab)c and a(bc) agree exactly (Bianchi, 200 random frames)
+PASS face turns that group come from link turns: links out of corner 0 set to 1, three faces read off, the fourth then matches (200 random sets)
+PASS independent face turns: grouping, links and a closed-surface turn of 1 come and go together; the construction misses only at face 123, by exactly the closed turn (200 of 200 don't group)
+PASS re-zeroing every corner's own zero of turn (axiom 2) changes every link turn but no face turn (100 frames)
+
+B. A lattice of frames: charge appears only in whole turns (floats)
+PASS round every cell's closed surface the face turns multiply to 1 (|product - 1| < 1e-9, 512 cells): frames' link turns leave no turn behind
+PASS the charge each cell holds, the sum of its outward face angles over a full turn, is a whole number (|m - round(m)| < 1e-9 in every cell; DeGrand and Toussaint's lattice monopoles)
+PASS charges do appear, only in whole steps (247 of 512 cells charged, values [-2, -1, 0, 1, 2]), and they sum to 0 round the closed lattice
+PASS frames that differ by small turns (|link| < 0.3) hold no charge anywhere
+
+C. A point charge: its closed-surface turn is 1 only in Dirac's steps (floats)
+PASS a tetrahedron round the charge sees the whole flux, 4 pi g; one beside it sees none (sum of solid angles)
+PASS round the charge the turn is exp(i 4 pi e g): 1 at e g = 0, 1/2, 1, 3/2, 5/2 (Dirac's steps)
+PASS and not 1 in between (e g = 0.25, 0.3, 0.7, 1.1, 2.2): those charges break grouping
+PASS beside the charge the turn is 1 for every e g: so the gap depends on where the triple sits, which no fixed table can do
+
+D. Whole turns, exactly
+PASS w = -1 (a half turn per flux grain): w^q = 1 exactly when q is even, q = 0..60
+PASS w = i (a quarter turn per grain): w^q = 1 exactly when 4 divides q, q = 0..60
+PASS w = (3 + 4i)/5, a turn with fraction parts of no finite order: w^q != 1 for q = 1..200, so only charge 0 groups
+PASS among the 68 turns with fraction parts and denominator up to 60, the only ones of order up to 24 are 1, -1, i, -i (Niven's theorem, borrowed): on exact fractions a grain turns by a quarter, a half or a full turn, or charge can't group at all
+PASS a gap that adds instead of turning (no wrap): e q = 0 with e != 0 only at q = 0 (e, q in -20..20)
+
+E. A uniform charge
+PASS the octonion gap on span(e1, e2, e4) is volume x 2 e7 (100 triples, 99 with volume != 0): it groups on every triple only if the charge 2 e7 were 0, so grouping rules this uniform charge out
+PASS on smooth space a uniform charge turns a record by exp(i e rho V); for any rho != 0 some volume gives a half turn, so it can't group on every triple (5 densities, floats)
+PASS on grains, splitting each cell into 8 needs a whole turn in every smaller cell: a charge of n turns per cell survives at most s splittings where 8^s divides n, so the smallest charge allowed per unit volume grows as 8^s and runs off as the grains shrink (exact integers)
+PASS on whole-grain steps the tetrahedron's volume is det/6 with det taking every whole value (-12..12 seen, 1 included), so grouping needs exactly a whole turn of charge in each smallest tetrahedron, not zero (7 fraction charges); the octonion gap det x 2e7 adds and can't wrap, so it still needs charge 0
+
+F. What a unit alone does
+PASS the octonion unit leaves every value alone on both sides (50 random fraction octonions), yet the gap [e1, e2, e4] is 2 e7 != 0: a rule about meeting the unit can't forbid the charge
+
+22 of 22 pass

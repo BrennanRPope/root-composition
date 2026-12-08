@@ -8,7 +8,7 @@ Brennan asked for this on Dec 1, 2026, as "another trick from software ... obser
 
 - **16 of 16 pieces** are exercised by at least one worked example (16 seen by the tracer, 0 only declared).
 - **40 columns** in the map: 11 gallery entries, 12 jet-solver steps, 39 Stewart side-by-side examples grouped into 7 chapters, 10 side-by-side rows in the teachers' note (98 checks traced in all).
-- **Claims (128 rows in docs/claims.csv):** 17 worked (every core piece they rest on has an example; 0 of them only through a declared piece), 0 partly, 0 with no worked example, and 111 that rest on more than the core pieces (bridges, shapes, time) and have no worked example among these.
+- **Claims (131 rows in docs/claims.csv):** 17 worked (every core piece they rest on has an example; 0 of them only through a declared piece), 0 partly, 0 with no worked example, and 114 that rest on more than the core pieces (bridges, shapes, time) and have no worked example among these.
 
 ![Heat map: pieces of the axioms down the side, worked examples across](coverage.svg)
 
@@ -18,7 +18,7 @@ Brennan asked for this on Dec 1, 2026, as "another trick from software ... obser
 
 **Teachers' note rows with no runnable check behind them:** none; every row points to checks that run.
 
-**Claims no worked example reaches (111):** they rest on more than the core pieces (a bridge to physics, a shape, the time study), and none of the worked examples here runs through them. The biggest gap.
+**Claims no worked example reaches (114):** they rest on more than the core pieces (a bridge to physics, a shape, the time study), and none of the worked examples here runs through them. The biggest gap.
 
 - C09 (branch 9): At k = 1 the operation is Mathlib's PreQuasiregular multiplication, and an element of a commutative ring is …
 - C11 (branch 4): Two boosts in different directions leave a twist with tan(ω/2) = q(u × v)/(1 − q(u·v)), both parts coming …
@@ -131,6 +131,9 @@ Brennan asked for this on Dec 1, 2026, as "another trick from software ... obser
 - C129 (branch 0): On octonions the operation's grouping gap on a 3-plane is k² × the volume of the three steps × one fixed …
 - C130 (branch 0): Any 3-part table's Jacobi gap is volume × one fixed vector, but in 3 parts that vector lies in space: the …
 - C131 (branch 0): Tables of 5 and 6 parts exist inside the split octonions (grouping two at a time, not fully, with a flat …
+- C132 (branch 0): Read moves between neighbouring records as turns between their frames (axiom 2's own zeros, multiplied by …
+- C133 (branch 0): With grouping read as in C132, charge groups only in Dirac's steps: if a flux grain's turn w first returns …
+- C134 (branch 0): Neither axiom 7's grouping (it joins two cells' records, ρ(ρ(a)) = ρ(a)) nor the one-line swap J(a, e) = a …
 
 A gap is not a fault in the theory. It says where a worked example would add the most: a piece or claim that only proofs and unit tests touch, with nothing a reader can run through and watch.
 
@@ -334,6 +337,9 @@ A gap is not a fault in the theory. It says where a worked example would add the
 | C129 | beyond the core pieces | (none) |
 | C130 | beyond the core pieces | (none) |
 | C131 | beyond the core pieces | (none) |
+| C132 | beyond the core pieces | (none) |
+| C133 | beyond the core pieces | (none) |
+| C134 | beyond the core pieces | (none) |
 
 ## How it reads the examples
 

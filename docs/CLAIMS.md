@@ -41,7 +41,7 @@ Rigor says how sure we are; importance says how much a row matters (Brennan, Dec
 |---|---|---|---|---|---|
 | C38 | checked result | bound | On 0/1 bits the operation stays a bit only at k = −1 (union) and k = −2 (symmetric difference), with no path between … | Base 2 (union at k = −1 and symmetric difference at k = −2 on one dial, with the method's barrier as an equation of the operation) + famous-problem lift (Frankl's union-closed sets). | The lift counts the reading, not progress: it does not move past 0.382. A dial-based method that does would make it a result, not a reading. |
 
-By importance: 8 at 0 (foundation), 25 at 1 (restates), 82 at 2 (unifies), 13 at 3 (core). 8 of the 13 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 87 scores hinge on open work; each says how in its entry below.
+By importance: 8 at 0 (foundation), 25 at 1 (restates), 85 at 2 (unifies), 13 at 3 (core). 8 of the 13 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 89 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -62,12 +62,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 54 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **theorem** | 57 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
 | **checked result** | 70 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 2 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 17 known, 96 known results read through the operation, 8 not found in print, 7 unsure. 70 are bounds. Write-ups: 121 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 17 known, 98 known results read through the operation, 8 not found in print, 8 unsure. 71 are bounds. Write-ups: 124 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -90,6 +90,9 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C123 | theorem | 2 | ready | reframing, bound | With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame close, half-speeds compose by the … | C10, C109, C122 |
 | C124 | theorem | 2 | ready | reframing, bound | Doubling with the operation pays one property per step (a double commutes only if its conjugate is plain, groups only … | C115, C116 |
 | C129 | theorem | 2 | ready | reframing, bound | On octonions the operation's grouping gap on a 3-plane is k² × the volume of the three steps × one fixed charge … | C124 |
+| C132 | theorem | 2 | ready | reframing | Read moves between neighbouring records as turns between their frames (axiom 2's own zeros, multiplied by axiom 6): … | – |
+| C133 | theorem | 2 | ready | reframing | With grouping read as in C132, charge groups only in Dirac's steps: if a flux grain's turn w first returns to 1 at … | C132, C129 |
+| C134 | theorem | 2 | ready | unsure, bound | Neither axiom 7's grouping (it joins two cells' records, ρ(ρ(a)) = ρ(a)) nor the one-line swap J(a, e) = a forces or … | C129, C132 |
 | C23 | checked result | 3 | ready | unsure, bound | The operation runs unchanged on matrices, number systems and tensors, and allows every signature without choosing one; … | C05, C06, C07 |
 | C99 | checked result | 2 | ready | reframing, bound | Knocking out one axiom at a time, the frozen particles of C75 need axioms 2, 3, 6 and 7 on a grain (square, cubic or … | C75, C78, C82 |
 | C125 | checked result | 2 | ready | reframing, bound | The operation made symmetric is the Jordan product through the lift at every doubling level, and a Jordan product … | C124 |
@@ -337,6 +340,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
                 C129 [theorem, reframing, bound] On octonions the operation's grouping gap on a 3-plane is k² × the volume of the three …
                     C130 [checked result, unsure, bound] Any 3-part table's Jacobi gap is volume × one fixed vector, but in 3 parts that vector …
                     C131 [checked result, reframing, bound] Tables of 5 and 6 parts exist inside the split octonions (grouping two at a time, not …   (also uses C130)
+                    C134 [theorem, unsure, bound] Neither axiom 7's grouping (it joins two cells' records, ρ(ρ(a)) = ρ(a)) nor the …   (also uses C132)
         C117 [theorem, reframing, write-up draft] The Cartesian product is the operation's cross term: picking from A, from B or from both …   (also uses C03)
             C118 [theorem, reframing, write-up draft] Power sets compose by the operation at dial 1: the subsets of A ⊔ B are pairs of …   (also uses C02)
         C119 [theorem, reframing, bound] Flagged axiom 6 follows from axiom 2 read as 'a frame's zero is its own': a turn whose …   (also uses C112)
@@ -437,6 +441,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
 - **C68** A crossing that moves strand i to (1 − t)x_i + t·x_{i+1} is a step of the operation on the dial k = −1/x_{i+1} set by the strand it … ([4.4.29.3-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_3__braided-ribbons/README.md))
 - **C71** With only the axioms as they stand (local frames, neighbour sync, anything shared fixed when a pair splits), Bell's CHSH sum stays within … ([3.3.3-W](../topics/3__quantum/3_3_3__entanglement/README.md))
 - **C73** A long thread that syncs or trades like a short one sends messages faster than neighbour sync and reshapes the sync field (gravity) around … ([3.3.3-W](../topics/3__quantum/3_3_3__entanglement/README.md))
+- **C132** Read moves between neighbouring records as turns between their frames (axiom 2's own zeros, multiplied by axiom 6): then (ab)c = a(bc) … ([0.4.4.4.1-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/0_4_4_4_1__dirac-steps/README.md))
 
 ## Theorems
 
@@ -984,9 +989,41 @@ On octonions the operation's grouping gap on a 3-plane is k² × the volume of t
 - **Page:** [0.4.4.4-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/README.md) The monopole test: grouping gaps as magnetic charge, from 3 to 8 parts (Dec 8, 2026) (write-up ready)
 - **Lean:** `Monopole.oc_volume_rule`, `Monopole.oc_quaternion_plane_uncharged`, `Monopole.oc_jacobi_plane`, `Monopole.oc_circ_comm`, `Monopole.rot12_der`, `Monopole.rot14_der`, `Monopole.rot24_der`, `Monopole.rot12_plane`, `Monopole.rot14_plane`, `Monopole.rot24_plane`, `Monopole.rot12_fixes_charge`, `Monopole.rot14_fixes_charge`, `Monopole.rot24_fixes_charge`, `Doubling.oc_circ_gap`
 - **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (a sharp edge: the operation carries a uniform magnetic charge on octonions and says exactly what it can't carry, a point monopole or Dirac steps; bounds stop at 2). *Hinges on:* Would change if axiom 7's grouping were shown to be Dirac quantization (a candidate reading, not proved), or if Brennan loosens axiom 7 for octonions.
+- **Importance 2 (unifies):** Base 2 (a sharp edge: the operation carries a uniform magnetic charge on octonions and says exactly what it can't carry, a point monopole or Dirac steps; bounds stop at 2). *Hinges on:* Would change if Brennan loosens axiom 7 for octonions. The candidate that axiom 7's grouping is Dirac quantization was tested Dec 8 and fails (C134); Dirac's steps come from frame turns instead (C133).
 - **Uses:** C124
 - **Sources and notes:** Jackiw 1985, Grossman 1985, Wu and Zee 1985 (the magnetic 3-cocycle); Günaydin and Zumino 1985, Günaydin, Lüst and Malek 2016 (octonions and magnetic charge); Harvey and Lawson 1982 (associator identities, G2). Ours: the operation's gap is k² × the table's, so the charge vanishes on the flat dial. The full G2 stabilizer acting as so(3) is checked, the three rotations proved.
+
+### C132 · theorem · reframing
+
+Read moves between neighbouring records as turns between their frames (axiom 2's own zeros, multiplied by axiom 6): then (ab)c = a(bc) exactly when the turn round a small closed surface is 1, turns built from frames always group (Bianchi), turns that group always come from frames, and a frame's own zero never shows in a face.
+
+- **Page:** [0.4.4.4.1-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/0_4_4_4_1__dirac-steps/README.md) Dirac's steps: grouping allows magnetic charge only in whole turns (Dec 8, 2026) (write-up ready)
+- **Lean:** `DiracSteps.groups_iff_closed_one`, `DiracSteps.bianchi`, `DiracSteps.links_from_groups`, `DiracSteps.groups_iff_links`, `DiracSteps.face_ignores_own_zero`
+- **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/0_4_4_4_1__dirac-steps/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/0_4_4_4_1__dirac-steps/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (unifies: grouping, frames existing and no turn left round a closed surface become one statement through the operation's own frames). *Hinges on:* Would rise if reading moves as frame-to-frame turns were derived from the axioms rather than read into them.
+- **Sources and notes:** Jackiw 1985, Grossman 1985, Wu and Zee 1985 (the magnetic 3-cocycle and its faces); Wilson 1974 (link variables, Bianchi identity); discrete Poincaré lemma (classical). Ours: link turns as axiom 2's frame zeros joined by axiom 6 (a modelling reading, not derived).
+
+### C133 · theorem · reframing
+
+With grouping read as in C132, charge groups only in Dirac's steps: if a flux grain's turn w first returns to 1 at w^N, the allowed charges are the multiples of N; a gap that adds instead of turning allows only 0; a uniform charge groups on smooth space only at 0, and on whole-grain steps exactly when each smallest tetrahedron holds a whole turn.
+
+- **Page:** [0.4.4.4.1-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/0_4_4_4_1__dirac-steps/README.md) Dirac's steps: grouping allows magnetic charge only in whole turns (Dec 8, 2026) (write-up ready)
+- **Lean:** `DiracSteps.whole_turns_allowed`, `DiracSteps.only_whole_turns`, `DiracSteps.half_turn_steps`, `DiracSteps.point_charge`, `DiracSteps.no_wrap_no_charge`, `DiracSteps.uniform_needs_zero`, `DiracSteps.uniform_on_grains`
+- **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/0_4_4_4_1__dirac-steps/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/0_4_4_4_1__dirac-steps/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (unifies: Dirac's steps, the ban on a uniform charge and the grain limit fall out of one grouping condition; known physics, so not base 3). *Hinges on:* Would rise if a fraction-only world were shown to fix the coupling in quarter steps (open lead), or if C132's reading were derived.
+- **Uses:** C132, C129
+- **Sources and notes:** Dirac 1931; Wu and Yang 1975; Jackiw 1985 (grouping of magnetic translations iff Dirac's steps); DeGrand and Toussaint 1980 (lattice monopoles in whole numbers); exp(ieΦ) as a flux's turn is borrowed physics. Niven 1956 (borrowed, checked to denominator 60): on exact fractions only ±1, ±i have finite order, so Dirac's steps for any coupling appear only in the real-number limit.
+
+### C134 · theorem · unsure · bound
+
+Neither axiom 7's grouping (it joins two cells' records, ρ(ρ(a)) = ρ(a)) nor the one-line swap J(a, e) = a forces or forbids magnetic charge: the octonions have a unit on both sides and still carry the charge 2e7, so Dirac's steps come from moves being frame turns, not from axiom 7.
+
+- **Page:** [0.4.4.4.1-S](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/0_4_4_4_1__dirac-steps/README.md) Dirac's steps: grouping allows magnetic charge only in whole turns (Dec 8, 2026) (write-up ready)
+- **Lean:** `DiracSteps.oc_unit_but_charged`, `Monopole.oc_volume_rule`
+- **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/0_4_4_4_1__dirac-steps/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_4__monopole/0_4_4_4_1__dirac-steps/checks.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (a sharp edge: it says which grouping carries the quantization and that axiom 7 does not; bounds stop at 2).
+- **Uses:** C129, C132
+- **Sources and notes:** Ours, with C120 (axiom 7's meeting reading) and C129 (octonion charge). Corrects the monopole page's candidate reading that axiom 7's grouping is the quantization.
 
 ### C71 · theorem · known · bound
 

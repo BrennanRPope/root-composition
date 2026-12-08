@@ -1248,6 +1248,22 @@ FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	NumberJobs.dot_part	propext, Classica
 FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	NumberJobs.vector_circ	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	NumberJobs.vector_product	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_2__Doubling	NumberJobs.wedge_part	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps	DiracSteps.bianchi	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps	DiracSteps.face_ignores_own_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps	DiracSteps.groups_iff_closed_one	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps	DiracSteps.groups_iff_links	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps	DiracSteps.half_turn_steps	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps	DiracSteps.links_from_groups	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps	DiracSteps.no_wrap_no_charge	propext
+FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps	DiracSteps.oc_unit_but_charged	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps	DiracSteps.one_pow'	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps	DiracSteps.only_whole_turns	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps	DiracSteps.point_charge	propext
+FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps	DiracSteps.pow_add'	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps	DiracSteps.pow_mul'	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps	DiracSteps.uniform_needs_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps	DiracSteps.uniform_on_grains	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps	DiracSteps.whole_turns_allowed	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.bald_spot	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.cross_jacobi	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_4__Monopole	Monopole.hopf_forgets_turn	propext, Classical.choice, Quot.sound
