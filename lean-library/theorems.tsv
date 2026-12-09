@@ -188,6 +188,15 @@ FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_compose	p
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_mul	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_zero_at_wall	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_zero_iff	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.algebraicJoint	
+FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.eiPi	propext
+FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.freshLook	propext
+FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.noSharedZero	propext
+FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.noSharedZero_one	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.readingsFromCore	
+FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.tunnelling	propext
+FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.turnsBuilt	
+FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.turnsBuilt_clock	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.absorb	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.by_lift	
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.collapse_left	propext, Classical.choice, Quot.sound
@@ -205,6 +214,10 @@ FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.lift_compose	propext, Clas
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.lift_turn	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.lift_zero	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.no_twist	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.norm_circ	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.norm_rungOne_circ	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.norm_rungOne_circK	
+FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.norm_turn	
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.read_comp	
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.read_lift	
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.regroup	propext, Classical.choice, Quot.sound

@@ -8,6 +8,7 @@ import FusedAlgebra.Lean_0_1_2__Cube
 import FusedAlgebra.Foundations.Lean_0_1_1__CircleRing
 import FusedAlgebra.Foundations.Lean_0_1_1__Independence
 import FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept
+import FusedAlgebra.Foundations.Lean_9_2_5__MovesNorm
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano
 import FusedAlgebra.Foundations.Lean_0_4_3__RungOneSemiring
@@ -239,3 +240,4 @@ import FusedAlgebra.Topics.Lean_0_4_4_5__GainLose
 import FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition
 import FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents
 import FusedAlgebra.Topics.Lean_0_9_2__ContinuedFractions
+import FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges
