@@ -11,6 +11,23 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 9, 2026
 
+### Shrinkage undoes: the twist is the gap between composing and adding
+
+- *His words (messages, Dec 9, 2026, 20:27 UTC):* "But what about composing with a negative k"; "Shrinkage is what
+  we were referring to before".
+- *Context:* the report on round two had kept the twist of 0.2.3 as a miss, because composition never subtracts
+  one line from another.
+- *Tried:* read subtraction as undoing. The line that undoes a has slope 1/(1 + k·a), a shrink (`shrink_undo`), and
+  the mixed difference taken by composing instead of minus is the identity (`no_twist`), in one line
+  ([9.2.5](../topics/9__reviews/9_2_5__proof-moves/README.md), round two).
+- *How it came out:* **right.** The twist t·h·k only appears when differences are taken with plus and minus; it
+  measures how far composing is from adding, which is k. The miss became an explanation, not a missing move.
+- *What followed (his words, 20:31 UTC):* "So let's not be too eager to find limitation of the moves"; "Before we
+  call something a limitation, I want to ensure we have done our due diligence." Page 9.2.5 now calls nothing a
+  limit until it has been tried against the other tools.
+- *Known math:* standard. In a commutative group the mixed difference taken in the group is trivial; the twist is
+  the bilinear cross term k·hk of a + b + k·ab.
+
 ### A longer proof means a missing move
 
 - *His words (message, Dec 9, 2026, 17:26 UTC):* "An[y] time the proof is longer, I think we might need to determine

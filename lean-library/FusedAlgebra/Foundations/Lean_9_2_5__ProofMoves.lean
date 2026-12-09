@@ -23,6 +23,7 @@
     apply     a ∘ b is a's line evaluated at b                            `read_comp`, `compose_apply`
     absorb    a flat line (slope 0) swallows whatever comes in            `absorb`
     solve     a tilted line (slope ≠ 0) reaches every value               `solve`
+    shrink    the undoing line has the reciprocal slope; no twist          `shrink_undo`, `no_twist`
 
   The names follow the proof gallery's moves (9.2.2) where it had one: lift, regroup, swap, collapse, squash,
   flatten. Turn is axiom 6's word; climb is the gallery's "extrude" for powers, renamed for the helix picture.
@@ -190,6 +191,30 @@ theorem stretch_climb (k a : R) (n : Nat) : stretch (Aff.iter (lift k a) n) = (1
   induction n with
   | zero => exact (Semiring.pow_zero _).symm
   | succ n ih => rw [Aff.iter, stretch_comp, ih, stretch_lift, Semiring.pow_succ]
+
+/-! ### shrink: how composition subtracts, and why the twist is gone
+
+  Brennan, Dec 9, 2026, on the twist of page 0.2.3: "But what about composing with a negative k"; "Shrinkage is
+  what we were referring to before". Composition never subtracts two lines, but it undoes: the line that undoes a
+  has slope 1/(1 + k·a), a shrink when 1 + k·a > 1 (and on a negative dial every slope 1 − k·a is a shrink). So the
+  operation's own difference is composing with a shrink. Measured that way, steps compose, and the twist
+  t·h·k of 0.2.3 (measured with plus and minus) is gone: the mixed difference is the identity. The twist measures
+  how far composing is from adding, which is k itself, not a missing move. -/
+
+/-- **shrink**: the line that undoes a has the reciprocal slope: (1 + k·a)(1 + k·a') = 1. -/
+theorem shrink_undo {k a a' : R} (h : circK k a a' = 0) : stretch (lift k a) * stretch (lift k a') = 1 := by
+  rw [stretch_lift, stretch_lift, ← stretch_compose, h, Semiring.mul_zero, Semiring.add_zero]
+
+instance (k : R) : Std.Associative (circK k) := ⟨compose_assoc k⟩
+instance (k : R) : Std.Commutative (circK k) := ⟨compose_comm k⟩
+
+/-- **no twist** in the operation's own steps: stepping x by h and y by k, the mixed difference taken by
+    composing (shrinking to undo, here written without undoing as F(x∘h, y∘k) ∘ F(x, y) = F(x∘h, y) ∘ F(x, y∘k))
+    is the identity. Only grouping and either order: regroup and swap. -/
+theorem no_twist (t x y h k : R) :
+    circK t (circK t (circK t x h) (circK t y k)) (circK t x y)
+      = circK t (circK t (circK t x h) y) (circK t x (circK t y k)) := by
+  ac_rfl
 
 end Semiring
 

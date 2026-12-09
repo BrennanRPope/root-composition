@@ -48,6 +48,7 @@ every dial.*
 | **apply** | a ∘ b is a's line evaluated at b: the intercept of a composite is the first line at the second's intercept | `read_comp`, `compose_apply` |
 | **absorb** | a flat line (slope 0, at the wall) sends everything to its intercept, so composing after it changes nothing | `absorb` |
 | **solve** | a tilted line (slope ≠ 0) reaches every value c, at x = (c − intercept)/slope | `solve` |
+| **shrink** | the line that undoes a has the reciprocal slope 1/(1 + k·a): composing with a shrink is how the operation subtracts | `shrink_undo`, `no_twist` |
 
 The names follow the proof gallery's moves ([9.2.2](../9_2_2__proof-gallery/README.md)) where it had one: lift,
 regroup, swap, collapse, squash, flatten. Turn is axiom 6's word. Climb is the gallery's "extrude" for powers,
@@ -121,7 +122,7 @@ chains of moves; two had no move and keep their originals.
 | `dial_or` (0.2.2): dial −1 is inclusion–exclusion for two | `unfold circK; grind` | read, carry | 2 → 2 |
 | `squeeze_multiplies` (0.4.2): squeeze factors 1 − d·P multiply | `unfold circK; grind` | read as slopes on dial −d, carry | 2 → 2 |
 | `sheet_dial` (0.2.3): the slice a ◯ b = c is b = (c − a)/(1 + t·a) | `unfold circK; grind` | **apply**, then **solve**: a tilted line reaches every value | 2 → 2 |
-| `twist_dial` (0.2.3): the mixed second difference is t·h·k | `unfold circK; grind` | no move; kept | — |
+| `twist_dial` (0.2.3): the mixed second difference is t·h·k | `unfold circK; grind` | measured by composing it is zero (`no_twist`, **shrink**); original kept, since it measures with plus and minus | — |
 | `dial_three` (0.2.2): three at once, expanded by layers | `unfold circK; grind` | no move; kept | — |
 
 ```lean
@@ -136,14 +137,20 @@ that by expanding; the new one says it.
 **The two misses.** Both compile in "moves" only by opening the line (`simp only [compose_apply, Aff.apply, lift,
 lawMap]; grind`), which is the old `unfold circK` under another name, so they keep their original proofs.
 
-- *The twist* compares the lines of different elements (a and a + h), not lines composed with each other. The fact
-  underneath is the pencil of the figure: as the element grows by h, its line tilts by k·h about the wall point. A
-  move for that (call it **tilt**) would need to subtract one line from another, which composition doesn't do. So
-  the twist sits outside the composition moves: a bound, not a gap.
-- *The three-way expansion* states the answer as a polynomial in normal form. Expanding is the content of the claim,
-  and that is arithmetic. In moves the natural statement is the product of slopes, (1 + k·a)(1 + k·b)(1 + k·c), which
-  carry gives in two steps. Reading the layers off the cube would need a move that counts subsets, not one that
-  composes.
+- *The twist* compares the lines of different elements (a and a + h). The first reading was that a move for it
+  (call it **tilt**) would need to subtract one line from another, which composition doesn't do, so the twist sat
+  outside the moves. Brennan asked: "But what about composing with a negative k", then "Shrinkage is what we were
+  referring to before." That turned the miss around. Composition doesn't subtract, but it undoes, and the line that
+  undoes a has slope 1/(1 + k·a), a shrink (on a negative dial every slope 1 − k·a is one); `shrink_undo` proves the
+  slopes multiply to 1. So the operation's own difference is composing with a shrink, the same step as **solve**.
+  Measured that way, stepping x by h and y by k, the mixed difference is the identity: `no_twist`, one line, using
+  only grouping and either order. The t·h·k appears only when the difference is taken with plus and minus. So the
+  twist isn't a missing move: it measures how far composing is from adding, and that distance is k. The original
+  proof stays, since its statement is about plus and minus.
+- *The three-way expansion* states the answer as a polynomial in normal form. The first reading was that expanding
+  is plain arithmetic. That is open, not settled: the twist looked the same way until the shrink turned it around.
+  In moves the product of slopes, (1 + k·a)(1 + k·b)(1 + k·c), is two steps with carry; whether the layers of the
+  cube (page 0.1.2) come out as moves too hasn't been tried.
 
 ## The journey
 
@@ -190,9 +197,13 @@ everything out (389 nodes with four lines, 288 with carry). The turn proof's ter
 This doesn't overturn [9.2.3](../9_2_3__proof-complexity/README.md)'s dead end: proofs through the operation still
 don't come out shorter in general. Here they come out no longer, once the right move is named.
 
-## Moves that don't fit yet
+## Not yet done in moves
 
-Kept because they bound the language:
+Brennan, Dec 9, 2026, after the twist turned out to need the shrink: "So let's not be too eager to find limitation
+of the moves"; "Before we call something a limitation, I want to ensure we have done our due diligence." So nothing
+here is called a limit. Each item is open until it has been tried against the theory's other tools: another dial
+(negative k, k = 0), undoing (the shrink), the turn, the helix and the lines' picture. Only then, with what was tried
+written down, does an item become a bound.
 
 - **The helix as a logarithm, and counting by the argument principle.** Brennan's default proof model (Dec 9) is the
   helix lift: take the log, track turning and stretch, count with the argument principle. Core Lean has no real or
@@ -202,17 +213,18 @@ Kept because they bound the language:
   factors nonzero, and on dial −1 the slope 1 − p is zero at p = 1, the wall. A log proof of inclusion–exclusion
   would need p, q, r ≠ 1, a case split where the line proof has none. Carry closed the gap without it. This was
   reasoned from Mathlib's statements, not built: a Mathlib build wasn't run here.
-- **Tilt: comparing the lines of different elements** (round two). The twist of 0.2.3 needs one line minus another;
-  composition never subtracts lines. Kept as a bound.
-- **Expanding to a normal form** (round two). Writing a composite as a polynomial by layers is arithmetic, not a
-  move; a counting move over subsets would be needed.
+- **Tilt: comparing the lines of different elements** (round two). Resolved, kept for the journey: it first looked
+  like a limit because composition never subtracts lines; with the shrink (undo) in place of minus the twist is zero.
+- **Expanding to a normal form** (round two). Open. First reading: writing a composite as a polynomial by layers is
+  arithmetic. Not yet tried against the cube's layers or the other tools.
 - **Swap across dials.** Lines on different dials don't commute: the order gap is b₁·b₂·(k₁ − k₂) (0.7, Lean
-  `order_gap_dials`). A proof that mixes dials can't use swap.
+  `order_gap_dials`). That is proved, so a proof that mixes dials can't use swap as is; whether another move carries
+  such proofs is open.
 - **Reading a particular dial.** Saying that on dial −1 a slope is 1 − a is a fact about the number −1, not a move;
   it still takes one line of arithmetic (`stretch_lift_neg_one`). With carry it rides along as an extra rule
   instead of costing a line per letter.
 - **Order and counting steps.** About 1,000 lines of `omega` and the `Rat.mul_nonneg` family prove inequalities, and
-  `decide` checks finite cases. None of these is a move of the operation yet.
+  `decide` checks finite cases. None of these is a move of the operation yet; not yet tried.
 
 ## How to use it
 
