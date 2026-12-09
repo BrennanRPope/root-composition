@@ -23,6 +23,9 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *How it came out:* **right here.** With carry the proof is two steps, the same count as the original. The other
   rewrite (the turn) was already shorter, three lines to two. The log was the wrong tool: it fails at the wall
   (slope 0 at p = 1), so it would add a case split. Reasoned from Mathlib's statements, not built.
+  Round two (Dec 9, after his yes to more): six trunk proofs; one got shorter (the field lens, four lines to one,
+  through a new **absorb** move), three came out the same length, and two had no move (the twist and a three-way
+  expansion), kept as misses.
 - *Known math:* carry is the homomorphism property applied to a whole chain; standard.
 
 ### Proofs are chains of compositions

@@ -15,6 +15,7 @@
   written on FusedAlgebra.Lean_0_1__Base.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
 namespace RungShape
 
@@ -78,7 +79,8 @@ theorem sheet_rung1 (a c : K) (h : 1 + a ≠ 0) : circ a ((c - a) / (1 + a)) = c
 
 /-- Corner-dial slice: a ◯[t] b = c is b = (c − a)/(1 + t·a). -/
 theorem sheet_dial (t a c : K) (h : 1 + t * a ≠ 0) : circK t a ((c - a) / (1 + t * a)) = c := by
-  unfold circK; grind
+  -- In moves (9.2.5): a ◯ b is a's line at b; a tilted line reaches every value.
+  rw [Moves.compose_apply]; exact Moves.solve (Moves.lift t a) c h
 
 /-- Every slice passes through (c, 0) and (0, c): the sheet's two fixed edges. -/
 theorem sheet_edges (c : K) : circ c 0 = c ∧ circ 0 c = c := by

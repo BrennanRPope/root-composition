@@ -45,6 +45,9 @@ every dial.*
 | **climb** | n copies of a is a's line applied n times: n steps up the helix | `lift_climb`, `stretch_climb` |
 | **flatten** | climbs add: m steps then n steps is m + n steps | `flatten` |
 | **carry** | the lift goes through a whole chain at once: every line composed, every slope multiplied | `carry` (tactic) |
+| **apply** | a ∘ b is a's line evaluated at b: the intercept of a composite is the first line at the second's intercept | `read_comp`, `compose_apply` |
+| **absorb** | a flat line (slope 0, at the wall) sends everything to its intercept, so composing after it changes nothing | `absorb` |
+| **solve** | a tilted line (slope ≠ 0) reaches every value c, at x = (c − intercept)/slope | `solve` |
 
 The names follow the proof gallery's moves ([9.2.2](../9_2_2__proof-gallery/README.md)) where it had one: lift,
 regroup, swap, collapse, squash, flatten. Turn is axiom 6's word. Climb is the gallery's "extrude" for powers,
@@ -106,6 +109,42 @@ After: the map is a turn by its value at 0, and a turn's slope is the product of
 
 Both theorems keep their names and statements; only the proofs changed.
 
+## Round two: the trunk
+
+Brennan said yes (Dec 9, 2026, on a call) to rewriting more proofs, most central first. Six trunk proofs broke the
+operation open with `unfold circK`. Three new moves (apply, absorb, solve) came out of them, and four now read as
+chains of moves; two had no move and keep their originals.
+
+| Proof (page) | Before | After, in moves | Steps |
+|---|---|---|---|
+| `field_lens` (0.4.2): a lens focused on the next one makes it change nothing | open the operation, a helper fact, rewrite, solver | **absorb**: the first lens's line is flat, so it swallows the second | 4 → 1 |
+| `dial_or` (0.2.2): dial −1 is inclusion–exclusion for two | `unfold circK; grind` | read, carry | 2 → 2 |
+| `squeeze_multiplies` (0.4.2): squeeze factors 1 − d·P multiply | `unfold circK; grind` | read as slopes on dial −d, carry | 2 → 2 |
+| `sheet_dial` (0.2.3): the slice a ◯ b = c is b = (c − a)/(1 + t·a) | `unfold circK; grind` | **apply**, then **solve**: a tilted line reaches every value | 2 → 2 |
+| `twist_dial` (0.2.3): the mixed second difference is t·h·k | `unfold circK; grind` | no move; kept | — |
+| `dial_three` (0.2.2): three at once, expanded by layers | `unfold circK; grind` | no move; kept | — |
+
+```lean
+theorem field_lens (P1 d P2 : Int) (h : d * P1 = 1) : circK (-d) P1 P2 = P1 :=
+  Moves.absorb (by rw [Moves.stretch_lift_neg, h, Int.sub_self]) P2
+```
+
+The field lens is the wall point of the figure above, seen in optics: when d·P₁ = 1 the first lens's line is flat,
+and a flat line sends every input to the same place, so whatever the second lens does is lost. The old proof found
+that by expanding; the new one says it.
+
+**The two misses.** Both compile in "moves" only by opening the line (`simp only [compose_apply, Aff.apply, lift,
+lawMap]; grind`), which is the old `unfold circK` under another name, so they keep their original proofs.
+
+- *The twist* compares the lines of different elements (a and a + h), not lines composed with each other. The fact
+  underneath is the pencil of the figure: as the element grows by h, its line tilts by k·h about the wall point. A
+  move for that (call it **tilt**) would need to subtract one line from another, which composition doesn't do. So
+  the twist sits outside the composition moves: a bound, not a gap.
+- *The three-way expansion* states the answer as a polynomial in normal form. Expanding is the content of the claim,
+  and that is arithmetic. In moves the natural statement is the product of slopes, (1 + k·a)(1 + k·b)(1 + k·c), which
+  carry gives in two steps. Reading the layers off the cube would need a move that counts subsets, not one that
+  composes.
+
 ## The journey
 
 **1. What recurs.** The library has 5,118 theorems. Lean's arithmetic solver `grind` is called about 4,900 times
@@ -163,6 +202,10 @@ Kept because they bound the language:
   factors nonzero, and on dial −1 the slope 1 − p is zero at p = 1, the wall. A log proof of inclusion–exclusion
   would need p, q, r ≠ 1, a case split where the line proof has none. Carry closed the gap without it. This was
   reasoned from Mathlib's statements, not built: a Mathlib build wasn't run here.
+- **Tilt: comparing the lines of different elements** (round two). The twist of 0.2.3 needs one line minus another;
+  composition never subtracts lines. Kept as a bound.
+- **Expanding to a normal form** (round two). Writing a composite as a polynomial by layers is arithmetic, not a
+  move; a counting move over subsets would be needed.
 - **Swap across dials.** Lines on different dials don't commute: the order gap is b₁·b₂·(k₁ − k₂) (0.7, Lean
   `order_gap_dials`). A proof that mixes dials can't use swap.
 - **Reading a particular dial.** Saying that on dial −1 a slope is 1 − a is a fact about the number −1, not a move;
@@ -183,7 +226,9 @@ Write a comment after each group of rewrites naming the move.
 - The values form a commutative semiring (whole numbers, fractions, and anything with + and × that commute); the dial
   −1 reads need minus (a commutative ring). Nothing smooth and no logarithms.
 - The moves are proved theorems, not new axioms; nothing in [docs/AXIOMS.md](../../../docs/AXIOMS.md) changes.
-- Only the two rewrites and the operation's own rules are redone in moves. Every other theorem is untouched.
+- Only the rewrites listed here (two in round one, four in round two) and the operation's own rules are redone in
+  moves. Every other theorem is untouched, including the two round-two misses.
+- `solve` needs a field (division); `absorb` and `apply` need only a semiring.
 
 ## Known vs new
 
