@@ -235,6 +235,16 @@ FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.swap_middle	propext, Class
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.turn_turn	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.undoes_iff	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.unstretch_neg_one	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.collapseM_sound	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.denoteList_append	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.eq_of_normalForm_eq	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.insertAtom_sound	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.leaves_sound	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.normalForm_sound	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.regroupM_sound	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.sortAtoms_sound	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.swapM_sound	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.swap_inner	propext, Classical.choice, Quot.sound
 FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.absorb	propext, Classical.choice, Quot.sound
 FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.fact_pos	propext, Classical.choice, Quot.sound
 FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.layer_eq_zero	propext, Classical.choice, Quot.sound
