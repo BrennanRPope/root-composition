@@ -1,0 +1,210 @@
+/-
+  FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves: a proof language made of the theory's own moves (tree 9.2.5)
+  ===========================================================================================================
+
+  Companion: topics/9__reviews/9_2_5__proof-moves/README.md. Core Lean 4 only (no mathlib, no `sorry`).
+
+  Brennan, Dec 9, 2026: "Every function we do, I'd like to be if possible, I'd like it to be a step that is kind of
+  part of the theory." This file is that vocabulary. A proof written in it is a chain of moves, and every move is
+  one of the operation's own steps, read on the line y = m·x + b of page 0.7:
+
+    lift      an element a becomes the line y = (1 + k·a)·x + a          `lift`
+    compose   composing elements is composing their lines                 `lift_compose`
+    read      a line's intercept gives the element back                   `read_lift`, `by_lift`
+    stretch   a line's slope; slopes multiply                             `stretch_compose`
+    regroup   brackets don't matter (lines compose as maps)               `regroup`
+    swap      order doesn't matter on one dial                            `swap`, `swap_middle`
+    collapse  0 is the line y = x, which does nothing                     `lift_zero`, `collapse_left`
+    squash    a' undoes a when their lines compose to y = x               `undoes_iff`
+    turn      compose with one fixed value (axiom 6's turn)               `turn`, `lift_turn`, `turn_turn`
+    climb     n copies of a is the line of a applied n times              `lift_climb`
+    flatten   climbs add: heights on the helix add                        `flatten`
+    carry     push the lift through a whole chain at once                 `carry` (tactic)
+
+  The names follow the proof gallery's moves (9.2.2) where it had one: lift, regroup, swap, collapse, squash,
+  flatten. Turn is axiom 6's word; climb is the gallery's "extrude" for powers, renamed for the helix picture.
+
+  The one place arithmetic is done is the line itself (section 1, on page 0.7's `Aff`): composing two lines is a
+  ring computation, done once. Every proof above it is a chain of moves, with no `unfold circK; grind`.
+
+  Why the line, and not the slope alone. The slope 1 + k·a is the classic lift, but at k = 0 every slope is 1 and
+  the element is lost. The line keeps a as its intercept on every dial, so `read` works on dial 0 too, and one
+  proof covers the whole range of k with no case split (Brennan, Dec 9: "an elegant solution would just be one
+  proof for the whole range"). Known math: the ax + b group, and the circle operation as multiplication in the
+  unitization (Jacobson); see the page's Known vs new.
+
+  What is not here: the helix lift as a logarithm and counting by the argument principle need real or complex
+  logs, which core Lean doesn't have; the discrete half (climbs add) is `flatten`. See the page's "Moves that
+  don't fit yet".
+-/
+
+import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept
+
+namespace Moves
+
+open CircleOp SlopeIntercept Lean.Grind
+
+set_option linter.unusedSectionVars false
+
+section Semiring
+variable {R : Type} [CommSemiring R]
+
+/-! ## 1. The line: the one place arithmetic is done -/
+
+/-- Lines compose by `∘`: do `g` first, then `f`. -/
+scoped infixr:90 " ⊚ " => Aff.comp
+
+/-- **lift**: the element a on dial k is the line y = (1 + k·a)·x + a. -/
+def lift (k a : R) : Aff R := lawMap k a
+
+/-- **read**: a line's intercept. -/
+def read (f : Aff R) : R := f.b
+
+/-- **stretch**: a line's slope. -/
+def stretch (f : Aff R) : R := f.m
+
+/-! ## 2. The moves -/
+
+/-- **read** undoes **lift**, on every dial, dial 0 included. -/
+theorem read_lift (k a : R) : read (lift k a) = a := rfl
+
+/-- **stretch** of a lifted element is the classic lift 1 + k·a. -/
+theorem stretch_lift (k a : R) : stretch (lift k a) = 1 + k * a := rfl
+
+/-- **compose**: composing elements is composing their lines. -/
+theorem lift_compose (k a b : R) : lift k (circK k a b) = lift k a ⊚ lift k b :=
+  (lawMap_comp_circK k a b).symm
+
+/-- **stretch** multiplies: the slope of a composite line is the product of the slopes. -/
+theorem stretch_comp (f g : Aff R) : stretch (f ⊚ g) = stretch f * stretch g := rfl
+
+/-- **collapse**: the element 0 is the line y = x. -/
+theorem lift_zero (k : R) : lift k 0 = Aff.id := lawMap_zero k
+
+theorem collapse_left (f : Aff R) : Aff.id ⊚ f = f := Aff.id_comp f
+theorem collapse_right (f : Aff R) : f ⊚ Aff.id = f := Aff.comp_id f
+
+/-- **regroup**: lines compose as maps, so brackets don't matter. -/
+theorem regroup (f g h : Aff R) : (f ⊚ g) ⊚ h = f ⊚ (g ⊚ h) := Aff.comp_assoc f g h
+
+/-- **swap**: on one dial, order doesn't matter. -/
+theorem swap (k a b : R) : lift k a ⊚ lift k b = lift k b ⊚ lift k a := lawMap_comm k a b
+
+/-- **swap** in the middle of four (regroup, swap, regroup). -/
+theorem swap_middle (k a b c d : R) :
+    (lift k a ⊚ lift k b) ⊚ (lift k c ⊚ lift k d) = (lift k a ⊚ lift k c) ⊚ (lift k b ⊚ lift k d) := by
+  rw [regroup, ← regroup (lift k b), swap k b c, regroup, ← regroup]
+
+/-- The method, **by lift**: two elements are equal when their lines are. No cancellation and no case on k. -/
+theorem by_lift {k a b : R} (h : lift k a = lift k b) : a = b := by
+  rw [← read_lift k a, h, read_lift]
+
+/-- **stretch** of a composite of elements: the classic weighted lift, as three moves (lift, compose, stretch). -/
+theorem stretch_compose (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by
+  rw [← stretch_lift, lift_compose, stretch_comp, stretch_lift, stretch_lift]
+
+/-! ### The operation's own rules (grouping, either order, zero), as chains of moves -/
+
+/-- Grouping: lift, compose, regroup, compose back, read. -/
+theorem compose_assoc (k a b c : R) : circK k (circK k a b) c = circK k a (circK k b c) := by
+  apply by_lift
+  rw [lift_compose, lift_compose, regroup, lift_compose, lift_compose]
+
+/-- Either order: lift, compose, swap, compose back, read. -/
+theorem compose_comm (k a b : R) : circK k a b = circK k b a := by
+  apply by_lift
+  rw [lift_compose, swap, lift_compose]
+
+/-- Zero does nothing: lift, compose, collapse, read. -/
+theorem compose_zero (k a : R) : circK k a 0 = a := by
+  apply by_lift
+  rw [lift_compose, lift_zero, collapse_right]
+
+/-! ### squash: undoing -/
+
+/-- **squash**: a' undoes a exactly when their lines compose to y = x. -/
+theorem undoes_iff (k a a' : R) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = Aff.id := by
+  constructor
+  · intro h; rw [← lift_compose, h, lift_zero]
+  · intro h; apply by_lift; rw [lift_compose, h, lift_zero]
+
+/-! ### turn: axiom 6's turn is composing with one fixed value -/
+
+/-- **turn** v by the fixed value c (axiom 6: turns at a cell are multiplications by its values). -/
+def turn (k c v : R) : R := circK k v c
+
+/-- A turn's line is the value's line followed by the fixed line. -/
+theorem lift_turn (k c v : R) : lift k (turn k c v) = lift k v ⊚ lift k c := lift_compose k v c
+
+/-- Two turns in a row are one turn, by the composite value. -/
+theorem turn_turn (k c d v : R) : turn k d (turn k c v) = turn k (circK k c d) v := by
+  apply by_lift
+  rw [lift_turn, lift_turn, lift_turn, lift_compose, regroup]
+
+/-- A turn stretches every slope by the same factor, its value's slope. -/
+theorem stretch_turn (k c v : R) : stretch (lift k (turn k c v)) = (1 + k * v) * (1 + k * c) := by
+  rw [lift_turn, stretch_comp, stretch_lift, stretch_lift]
+
+/-! ### climb and flatten: the discrete helix -/
+
+/-- A line applied n times. -/
+def Aff.iter (f : Aff R) : Nat → Aff R
+  | 0 => Aff.id
+  | n + 1 => Aff.iter f n ⊚ f
+
+/-- **climb**: n copies of a, composed, is the line of a applied n times. -/
+theorem lift_climb (k a : R) (n : Nat) : lift k (wpow k a n) = Aff.iter (lift k a) n := by
+  induction n with
+  | zero => exact lift_zero k
+  | succ n ih => rw [wpow, lift_compose, ih, Aff.iter]
+
+/-- Applying a line m + n times is m times and then n times. -/
+theorem iter_add (f : Aff R) (m n : Nat) : Aff.iter f (m + n) = Aff.iter f m ⊚ Aff.iter f n := by
+  induction n with
+  | zero => rw [Nat.add_zero, Aff.iter, collapse_right]
+  | succ n ih => rw [← Nat.add_assoc, Aff.iter, Aff.iter, ih, regroup]
+
+/-- **flatten**: climbs add. Climbing m steps and then n steps is climbing m + n: heights on the helix add. -/
+theorem flatten (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := by
+  apply by_lift
+  rw [lift_climb, iter_add, lift_compose, lift_climb, lift_climb]
+
+/-- A climb's slope is the slope to the n-th power (the classic `wpow_lift`, as climb then stretch). -/
+theorem stretch_climb (k a : R) (n : Nat) : stretch (Aff.iter (lift k a) n) = (1 + k * a) ^ n := by
+  induction n with
+  | zero => exact (Semiring.pow_zero _).symm
+  | succ n ih => rw [Aff.iter, stretch_comp, ih, stretch_lift, Semiring.pow_succ]
+
+end Semiring
+
+/-! ## 3. Reading a dial: the one-line facts about a particular k -/
+
+section Ring
+variable {R : Type} [CommRing R]
+
+/-- On dial −1 a slope reads 1 − a: the chance that an event doesn't happen. -/
+theorem stretch_lift_neg_one (a : R) : stretch (lift (-1) a) = 1 - a := by
+  rw [stretch_lift]; grind
+
+/-- …and reading the chance back: 1 minus the slope gives the element. -/
+theorem unstretch_neg_one (a : R) : 1 - stretch (lift (-1) a) = a := by
+  rw [stretch_lift_neg_one]; grind
+
+end Ring
+
+/-! ## 4. carry: the lift goes through a whole chain at once
+
+  Added for Brennan's rule (Dec 9, 2026): "An[y] time the proof is longer, I think we might need to determine if
+  we are missing something [in] our theory". The first version of inclusion–exclusion in moves was four lines
+  against the original one-line `unfold circK; grind`, because it pushed the lift through one composition at a
+  time and read each letter's slope by hand. What was missing is that the lift respects a whole chain at
+  once: lift every element, compose every line, multiply every slope, in one move. `carry` is that move. It may
+  take extra rules, such as a dial's reading of a slope. -/
+
+syntax "carry" (" [" Lean.Parser.Tactic.simpLemma,* "]")? : tactic
+macro_rules
+  | `(tactic| carry) => `(tactic| simp only [Moves.lift_compose, Moves.stretch_comp])
+  | `(tactic| carry [$ls,*]) => `(tactic| simp only [Moves.lift_compose, Moves.stretch_comp, $ls,*])
+
+end Moves

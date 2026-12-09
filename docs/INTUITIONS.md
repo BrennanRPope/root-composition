@@ -11,6 +11,40 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 9, 2026
 
+### A longer proof means a missing move
+
+- *His words (message, Dec 9, 2026, 17:26 UTC):* "An[y] time the proof is longer, I think we might need to determine
+  if we are missing something [in] our theory".
+- *Context:* the first report on the proof language said a rewritten proof had grown from one line to four.
+- *Tried:* traced where the four lines of inclusion–exclusion came from (the lift pushed through one composition at
+  a time; each letter read on dial −1 by hand) and named the move that does it all at once, **carry**
+  ([9.2.5](../topics/9__reviews/9_2_5__proof-moves/README.md), journey step 5). Also asked whether the helix log
+  would close the gap.
+- *How it came out:* **right here.** With carry the proof is two steps, the same count as the original. The other
+  rewrite (the turn) was already shorter, three lines to two. The log was the wrong tool: it fails at the wall
+  (slope 0 at p = 1), so it would add a case split. Reasoned from Mathlib's statements, not built.
+- *Known math:* carry is the homomorphism property applied to a whole chain; standard.
+
+### Proofs are chains of compositions
+
+- *His words (voice call, Dec 9, 2026, about 16:58 UTC; cleaned up from speech recognition):* "I'd like to try to come
+  up with a ... proof language. I mean, we're going to go with lean"; "Every function we do, I'd like to be if
+  possible, I'd like it to be a step that is kind of part of the theory." On the same call, proofs "might be longer,
+  but they have the same language. And the same methods. And the same compositions. 'Cause I mean, proofs themselves
+  are composition or a chain of compositions."
+- *Context (guess):* earlier that morning he named elegance as his main goal and the helix lift as his default proof
+  model; he had first tried, early on, to make every proof show "it really is the same" operation.
+- *Tried:* eleven moves on page 0.7's lines y = (1 + k·a)·x + a (lift, compose, read, stretch, regroup, swap,
+  collapse, squash, turn, climb, flatten), and two library proofs rewritten in them
+  ([9.2.5](../topics/9__reviews/9_2_5__proof-moves/README.md)).
+- *How it came out:* **works, within bounds.** Both rewrites compile as chains of moves, with the arithmetic done once
+  in the line. A miss on the way: the slope alone forgets the element on dial 0, so the language keeps the whole line.
+  The first versions were mixed: one proof shorter, one longer (the entry above says how the longer one
+  was fixed). The helix as a logarithm and counting by the argument principle
+  don't fit in core Lean yet.
+- *Known math:* elements as affine maps and the circle operation as multiplication in the unitization are known; the
+  move vocabulary is a way of writing, not new mathematics.
+
 ### Winding, then the helix lift, as the default way to prove things
 
 - *His words (voice call, Dec 9, about 16:50 UTC; cleaned up from speech recognition):* "I'd like the idea of using a

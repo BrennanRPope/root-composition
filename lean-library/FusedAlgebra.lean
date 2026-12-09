@@ -8,6 +8,7 @@ import FusedAlgebra.Lean_0_1_2__Cube
 import FusedAlgebra.Foundations.Lean_0_1_1__CircleRing
 import FusedAlgebra.Foundations.Lean_0_1_1__Independence
 import FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano
 import FusedAlgebra.Foundations.Lean_0_4_3__RungOneSemiring
 import FusedAlgebra.Topics.Lean_0_3_3__ClosingRate

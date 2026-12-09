@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")"
 mods=(
   FusedAlgebra.Lean_0_1__Base FusedAlgebra.Lean_0_2_1__Rungs FusedAlgebra.Lean_0_1_2__Cube
-  FusedAlgebra.Foundations.Lean_0_1_1__CircleRing FusedAlgebra.Foundations.Lean_0_1_1__Independence FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano FusedAlgebra.Foundations.Lean_0_4_3__RungOneSemiring FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept
+  FusedAlgebra.Foundations.Lean_0_1_1__CircleRing FusedAlgebra.Foundations.Lean_0_1_1__Independence FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano FusedAlgebra.Foundations.Lean_0_4_3__RungOneSemiring FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
   FusedAlgebra.Topics.Lean_0_3_3__ClosingRate FusedAlgebra.Topics.Lean_8_4_5__Consensus FusedAlgebra.Topics.Lean_5_5_3__DarkSector
   FusedAlgebra.Topics.Lean_8_5_2__DataCenter FusedAlgebra.Topics.Lean_0_3_1__E FusedAlgebra.Topics.Lean_8_4_1__Finance
   FusedAlgebra.Topics.Lean_0_3_3__FusedConstants FusedAlgebra.Topics.Lean_0_2_2__FractionalRungs FusedAlgebra.Topics.Lean_0_3_6__Infinities FusedAlgebra.Topics.Lean_7_5_4__InformationTheory
