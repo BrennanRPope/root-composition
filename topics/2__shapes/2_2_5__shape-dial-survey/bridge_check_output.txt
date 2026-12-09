@@ -43,4 +43,6 @@ B3 model energy on the real weight, p = 2, a = 2, Re w = 0.05: least slope = -0.
 B3 the model's energy does not carry over (slope goes negative): PASS
 B4 m(d) for p = 2, a = 2: positive True, decreasing True, convex False
 B4 Polya's convexity test does not apply: PASS
-4 of 4 pass
+B5 identity error 1.9e-11; p = 2, a = 1.8: right side least -1.33e-06 at y = 9.4, W least 5.66e-06
+B5 the axis energy holds exactly but is not monotone near the edge: PASS
+5 of 5 pass

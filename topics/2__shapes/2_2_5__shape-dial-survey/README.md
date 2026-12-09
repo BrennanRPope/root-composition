@@ -1478,8 +1478,8 @@ we know (novelty unsure). Label: **derived** for the model statement in Lean; th
 ### N3, the bridge to the real weight. One boundary statement left
 
 Brennan, Dec 9, 2026, choosing the next step: "Main and bridge." **Short answer: the bridge from the Kummer model to
-the real weight now comes down to one statement on the imaginary axis, and that statement holds in every check (4 of
-4). It is not proved yet.** The statement: for the real slope weight c(t) = t^(p−1)(1 − t^p)^(a−1) with 0 < a < p,
+the real weight now comes down to one statement on the imaginary axis, and that statement holds in every test
+(`bridge_check.py`, 5 of 5 pass). It is not proved yet.** The statement: for the real slope weight c(t) = t^(p−1)(1 − t^p)^(a−1) with 0 < a < p,
 the centred transform V(iy) = ∫₀¹ c(t) e^(iy(t − 1/2)) dt winds one way as y runs along the axis.
 
 How the problem shrank to the boundary. This is the argument-principle half of the helix lift: count the zeros in the
@@ -1517,6 +1517,23 @@ So everything rests on step 4: **W(y) > 0 for every real y when 0 < a < p.**
   near d = 0, so the classical convexity test for a positive cosine transform can't be used.
 - *A one-way turn along every ray, not only the axis, also holds in the numbers* (a quick test up to |w| = 150, not
   one of the saved checks). That would prove step 4 too, but it is stronger, not easier.
+
+**Trying to prove the winding (Dec 9, later).** Brennan: "Okay, yeah, put everything on main." The attempt so far,
+with what broke:
+
+- *The model's energy, read on the axis.* Kummer's relation becomes, for the real weight, the exact identity
+  Y·W′ + C·W = ((p − a)/2)·|V|² + Re(conj(V)·D), with C = p + a and D the transform of the weight's departure from the
+  model (B5, exact to 10⁻¹¹). For the model D = 0, so Y^C·W only rises, and the winding is proved. For the real weight
+  the right side dips below zero at p = 2, a = 1.8 near y = 9, where |V| is small, while W itself stays positive. So
+  the energy doesn't prove it there, though the winding never stalls.
+- *No freedom left in the energy.* Changing which linear model the weight is compared to only adds multiples of W
+  (harmless) and leaves (p − a)/2 + Re(D/V) unchanged. The real condition is narrower and exact: **the winding can only
+  stall at a point where W = 0 and the right side is not positive.** At a stall the arrow's speed and its position line
+  up (V′ is a real multiple of V). Ruling that out is the step still missing.
+- *What the bridge is worth, plainly.* Zero-free on the axis for every a < p is equivalent to the holding half itself
+  (step 2 runs both ways), so the bridge doesn't make the problem smaller. It moves it from the half-plane to one line.
+  For 1.1 ≤ p ≤ 8 the winding already follows from the interval-arithmetic proof on this page. What it would add is one
+  proof for every p.
 
 **Assumptions.** p > 1, 0 < a < p, a and p real. Steps 2, 3 and 5 use classical tools that are cited, not proved here:
 the argument principle and Hurwitz's theorem, and Watson's lemma for the endpoint sizes. Step 1 is the Lean theorem.
@@ -1646,7 +1663,7 @@ Every numerical fit or search now ends with a cheap exact step, and its cost is 
 - `wall_check.py` → `wall_check.json`, `wall_check_output.txt`: the wall test (k as a rescaling, path stopped short of the wall, the rim-order test with (1 − x²)^b). `figures_wall.py` → figure 31.
 - `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangPolya.lean`: the base case from Pólya 1918 (Pólya's theorem cited, the rest proved). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangCompose.lean`: the climb as one more composition.
 - `beta_model_check.py` → `beta_model_check_output.txt`: the Beta (Kummer) model of the slope, and cut weights that fail (2 checks).
-- `bridge_check.py` → `bridge_check_output.txt`: the bridge to the real weight: one-way winding on the imaginary axis, its reversal past the cutoff, and two kept misses (4 checks).
+- `bridge_check.py` → `bridge_check_output.txt`: the bridge to the real weight: one-way winding on the imaginary axis, its reversal past the cutoff, and two kept misses, and the axis energy identity with where it breaks (5 checks).
 - `zero_curve_check.py` → `zero_curve_check_output.txt`: where the slope transform's zeros sit, against the curve (3 checks). `figures_zero_curve.py` → `figures/fig32-lee-yang-zero-curve.png`.
 - `hb_ineq_check.py` → `hb_ineq_check_output.txt`: the Hermite–Biehler inequality on a grid (2 checks). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangHB.lean`: the holding half from that inequality, in Lean.
 
