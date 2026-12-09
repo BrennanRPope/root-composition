@@ -215,8 +215,9 @@ written down, does an item become a bound.
   reasoned from Mathlib's statements, not built: a Mathlib build wasn't run here.
 - **Tilt: comparing the lines of different elements** (round two). Resolved, kept for the journey: it first looked
   like a limit because composition never subtracts lines; with the shrink (undo) in place of minus the twist is zero.
-- **Expanding to a normal form** (round two). Open. First reading: writing a composite as a polynomial by layers is
-  arithmetic. Not yet tried against the cube's layers or the other tools.
+- **Expanding to a normal form** (round two). Partly done. On one dial the normal form is now a program
+  (`normalForm`, section "Moves as programs"): the sorted list of atoms. Writing a composite as a polynomial by
+  layers (the three-way expansion `dial_three`) is still open; the tree could carry it with a second normaliser.
 - **Swap across dials.** Lines on different dials don't commute: the order gap is b₁·b₂·(k₁ − k₂) (0.7, Lean
   `order_gap_dials`). That is proved, so a proof that mixes dials can't use swap as is; whether another move carries
   such proofs is open.
@@ -245,12 +246,46 @@ PathNames' and TurnsBuilt's rung-one `circ` are written over rings that need not
 non-commuting operation rather than copies of this one. Copies on matrices, number levels and the Hopf
 truncations are other operations built the same way.
 
+## Moves as programs
+
+Brennan, Dec 9, 2026 (call), on what a proof move is: "I really think it's a function"; "closer to a programmatic
+function than ... a mathematical function". `Lean_9_2_5__Reflect` takes that literally. A chain of compositions on
+one dial is written as a tree, `OpTerm`, with leaves `var i` (an atom) and `zero`, and nodes `op a b`. `denote`
+says what a tree means. The moves become functions on trees, each with a proof that it keeps the meaning:
+
+- `swapM`, swap as a program: exchange the two sides of the top composition (`swapM_sound`);
+- `regroupM`, regroup as a program: (a ∘ b) ∘ c becomes a ∘ (b ∘ c) (`regroupM_sound`);
+- `collapseM`, collapse as a program: drop a composition with 0 (`collapseM_sound`).
+
+The normaliser runs all three at once. On one dial a chain remembers only which elements went in, so its normal
+form is its list of atoms, zeros dropped, sorted (`normalForm`). `normalForm_sound` proves a tree means what its
+normal form means, and `eq_of_normalForm_eq` turns equal lists into equal chains. The tactic `circ_ac` reads both
+sides of a goal into trees, runs the normaliser and compares the two lists by running the program, so the proof is
+an evaluation, not a search. A composition on a different dial is read as an atom.
+
+Timing (`timing/run_timing.sh`, saved in `timing/timing_output.txt`; each file is five random equations with both
+sides shuffled and regrouped, whole `lean` run, about 0.6 s of it the import):
+
+| elements | `unfold circK; grind` | `ac_rfl` | `circ_ac` |
+|---|---|---|---|
+| 8 | 1.8 s | 0.6 s | 0.7 s |
+| 10 | fails after 18 s | 0.6 s | 0.8 s |
+| 12 | fails after 82 s | 0.7 s | 0.7 s |
+| 160 | not tried | 8.3 s | 8.3 s |
+
+The library's usual proof, expanding the operation and calling `grind`, multiplies everything out (a chain of n
+elements has 2ⁿ terms) and stops working at ten elements. `circ_ac` never expands: it is as fast as Lean's own
+`ac_rfl`, which is the same idea built into Lean. It also handles composing with 0, which `ac_rfl` doesn't (`ac_rfl`
+fails on 0 ∘ a = a unless 0 is registered as an identity). At 160 elements about 1 s is reading the statement; the
+rest of both tactics' time is building and checking the proof.
+
 ## How to use it
 
 Import `FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves` and `open Moves`. For an identity between composites, start
 with `apply by_lift`, push `lift` through with `lift_compose` (or `carry` for a whole chain), move lines with `regroup`, `swap` and `collapse_left`
 or `collapse_right`, and finish when both sides match. For a slope fact, end with `stretch_comp` and `stretch_lift`.
-Write a comment after each group of rewrites naming the move. To bring a goal stated with a local copy, rung
+Write a comment after each group of rewrites naming the move. For an equation between two chains on one dial that
+differ only in grouping, order and zeros, `circ_ac` (import `Lean_9_2_5__Reflect`) closes it in one step. To bring a goal stated with a local copy, rung
 one's `circ` or a turn into the one form, start with `moves_normalize`.
 
 ## Assumptions
@@ -261,6 +296,9 @@ one's `circ` or a turn into the one form, start with `moves_normalize`.
 - Only the rewrites listed here (two in round one, four in round two) and the operation's own rules are redone in
   moves. Every other theorem is untouched, including the two round-two misses.
 - `solve` needs a field (division); `absorb` and `apply` need only a semiring.
+- `circ_ac` works on one dial at a time and only proves equations that hold by grouping, order and zeros; anything
+  that needs the dial's arithmetic (a slope reading, an inverse) is outside it. The timings are one machine's
+  wall-clock runs, not a benchmark.
 
 ## Known vs new
 
@@ -269,4 +307,8 @@ one's `circ` or a turn into the one form, start with `moves_normalize`.
   passing to a faithful representation is a standard technique.
 - **Reframing.** Naming those facts as a small closed set of proof moves, keeping the intercept so one proof covers
   every dial with no division, and writing library proofs as chains of them.
+- **Known (moves as programs).** Proof by reflection: write terms as data, normalise by a verified program,
+  compare by evaluation. It is the technique behind Lean's `ac_rfl`, `ring` and `omega` and Coq's `ring`
+  (Boutin 1997; Grégoire and Mahboubi 2005). The tree follows AlgebraicJoint's `OpTerm`
+  ([3.3.3.3.1](../../3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/3_3_3_3_1__algebraic-joint/README.md)), cut to one dial.
 - **New here.** Nothing new as mathematics. The language is a way of writing.

@@ -11,6 +11,19 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 9, 2026
 
+### A proof move is a function, closer to a program
+
+- *His words (voice call, Dec 9, 2026, about 14:57 local, stored by the voice assistant):* "I really think it's a
+  function"; "closer to a programmatic function than ... a mathematical function".
+- *Context:* naming the proof language's steps; he found "move calculus" too generic. Later the same evening he said
+  one written form for the moves should be "part of our offering or product" (21:12 UTC).
+- *Tried:* wrote chains of compositions as trees and the moves swap, regroup and collapse as functions on trees,
+  each proved to keep the meaning, plus a normaliser and the tactic `circ_ac`
+  ([9.2.5](../topics/9__reviews/9_2_5__proof-moves/README.md), "Moves as programs").
+- *How it came out:* **works.** On random chains `circ_ac` matches `ac_rfl`'s speed, handles zeros, and keeps going
+  where the usual `unfold circK; grind` gives up (ten elements).
+- *Known math:* proof by reflection, standard (the idea behind `ac_rfl`, `ring`, `omega`).
+
 ### Shrinkage undoes: the twist is the gap between composing and adding
 
 - *His words (messages, Dec 9, 2026, 20:27 UTC):* "But what about composing with a negative k"; "Shrinkage is what
