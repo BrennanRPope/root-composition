@@ -1479,8 +1479,8 @@ we know (novelty unsure). Label: **derived** for the model statement in Lean; th
 
 Brennan, Dec 9, 2026, choosing the next step: "Main and bridge." **Short answer: the bridge from the Kummer model to
 the real weight now comes down to one statement on the imaginary axis, and that statement holds in every test
-(`bridge_check.py`, 7 of 7 pass). It is proved for whole-number p ≤ 6 and whole-number a ≤ p (below), and open for the
-rest.** The statement: for the real slope weight c(t) = t^(p−1)(1 − t^p)^(a−1) with 0 < a < p,
+(`bridge_check.py`, 9 of 9 pass). It is proved for whole-number p ≤ 6 and whole-number a ≤ p (below), and open for the
+rest, which a proved step down in a narrows to the top strip p − 1 < a ≤ p.** The statement: for the real slope weight c(t) = t^(p−1)(1 − t^p)^(a−1) with 0 < a < p,
 the centred transform V(iy) = ∫₀¹ c(t) e^(iy(t − 1/2)) dt winds one way as y runs along the axis.
 
 How the problem shrank to the boundary. This is the argument-principle half of the helix lift: count the zeros in the
@@ -1566,20 +1566,54 @@ p, by one argument, and the numbers show exactly why that argument stops at p = 
   rising from 0.13 to 0.21.
 - *Why it stops at p = 7.* At p = 7 the root e^(2πi/7) has real part 0.62, past 1/2. The real weight is still fine there
   (B1, and the interval proof), so this is the argument's edge, not the theorem's.
-- *Why it stops at fractional a.* For fractional a the factor h^(a−1) is a fractional power. Writing it as a limit of
-  root factors needs whole numbers of roots, and the numbers show its log-slope is a positive mix of root kernels with
-  Re ζ ≤ 1/2 only in fractional amounts (an NNLS fit, exact to 10⁻¹¹ at p = 3, a = 2, failing past p = 7). Writing a
-  fractional power as a mix of single steps doesn't work either: each single step is a sharp rise, the B7 miss.
+- *Why it stops at fractional a.* For fractional a the factor h^(a−1) is a fractional power, and the proof needs
+  whole numbers of roots. The next block tries to get past that.
 
 So the step still missing, stated sharply: **does multiplying by h^β, 0 < β < 1, keep a weight in the class?** For
 whole numbers the answer is yes by Gauss–Lucas. In every test it is yes for fractions too.
+
+**Fractional a (Dec 9, night).** Brennan: "Try fractional a". **Short answer: not proved yet, but the open part got
+smaller. A new step down in a, proved, means only the top strip p − 1 < a ≤ p is left, and every test says a
+fractional power of a good root factor keeps the winding one way. The whole-number proof can't be stretched to it, so
+fractional a needs a new tool.**
+
+- *A step down in a, proved* (B8). The transforms of the real slope weights obey
+  Φ_a = (w·Φ_(a+1)′ + (a + 1)p·Φ_(a+1)) / (ap), one integration by parts (the half-plane form of the step identity
+  earlier on this page). And w·Φ′ + KΦ can't vanish where Φ′/Φ + K/w can't, which for K > 0 is the whole right
+  half-plane once Φ is in the class (both terms have positive real part there). So a one-way winding at a + 1 gives
+  it at a, for every p and every real a. Only the top strip p − 1 < a ≤ p is left, as it was for the real zeros.
+- *Fractional powers in tests* (B9 i). Smooth weights in the class, times a fractional power of a root factor with
+  Re ζ ≤ 1/2, kept the winding one way in 2,000 random tests (120 saved in the check), closest 0.002.
+- *They can't be built from root factors* (B9 ii). If √(t + 1) were a limit of products of allowed root factors on
+  [0, 1], the whole-number proof would carry over. It isn't, as far as the numbers go: the best fit stalls near 0.008
+  whether it uses 1, 4 or 8 roots. The reason is visible: far-off roots add only gentle rises (a straight or upward
+  bending log-slope), and the downward bend of √(t + 1) needs a root nearby with half a root's weight. So
+  fractional a needs a tool other than Gauss–Lucas.
+- *A correction.* The earlier version of this block said a fractional power, written as a mix of single shifts, mixes
+  sharp rises. That was wrong: (t + r)^β is a positive mix of 1 − e^(−u(t + r)), and on [0, 1] each of those rises
+  gently. What fails is that mixing class members needn't stay in the class, not that the pieces are sharp.
+- *Moments, a kept miss* (B9 iii). The ratio of real to model moments, Γ(1 + n/p)Γ(n + p + a)/(pΓ(1 + a + n/p)Γ(n + p)),
+  is not a Pólya–Schur multiplier sequence: its degree-3 Jensen polynomial has non-real roots at p = 3, a = 2, a case
+  the root-factor proof covers. Multiplying the weight by h is a differential operator, not a diagonal one, so this was
+  the wrong frame.
+- *A step up, a kept miss.* Going up instead (a to a + 1, a mix of shrunken copies Φ_a(τw)) would reach everything
+  from Pólya's a ≤ 1. The simple test for it, Re(Φ_(a+1)/Φ_a) > 0 on the axis, fails inside the range (p = 2, a = 0.5),
+  so it needs more than that test.
+- *Point masses, no verdict.* A search over weights made of a few point masses flagged "failures" of fractional
+  powers, but it flagged failures of whole powers too, which the proof rules out. So those weights weren't really in
+  the class, and the search says nothing.
+
+Where that leaves fractional a: **the one missing statement is that a fractional power of a root factor with
+Re ζ ≤ 1/2 keeps the winding one way, at least for the model weights.** For the real-zero version of this question
+Pólya studied "universal factors" in the 1920s; whether his answer rules out fractional powers for every weight is
+unconfirmed here, and the proof may have to use the model weight's own shape.
 
 **Assumptions.** p > 1, 0 < a < p, a and p real. Steps 2, 3 and 5 use classical tools that are cited, not proved here:
 the argument principle and Hurwitz's theorem, and Watson's lemma for the endpoint sizes. Step 1 is the Lean theorem.
 Step 4 is checked numerically only (Gauss–Jacobi quadrature, y ≤ 400), except for whole-number p ≤ 6 and
 whole-number a ≤ p, where it is proved on paper from the Lean model energy plus three cited classical facts: Laguerre's
 form of Gauss–Lucas, Hurwitz's theorem, and de Branges's description of the Pólya class as limits of polynomials (with
-the Phragmén–Lindelöf principle for the step from the axis to the half-plane). That paper proof is not in Lean.
+the Phragmén–Lindelöf principle for the step from the axis to the half-plane). That paper proof is not in Lean. The step down in a (B8) is likewise a paper proof (one integration by parts plus the same Gauss–Lucas fact); fractional a in the top strip is checked numerically only.
 
 **Known vs new.** Counting zeros by continuation and boundary winding is classical. Reducing this Lee–Yang cutoff to
 a one-way winding of V on the imaginary axis, and the pattern that the winding is slowest at the start, are ours as
@@ -1708,8 +1742,8 @@ Every numerical fit or search now ends with a cheap exact step, and its cost is 
 - `wall_check.py` → `wall_check.json`, `wall_check_output.txt`: the wall test (k as a rescaling, path stopped short of the wall, the rim-order test with (1 − x²)^b). `figures_wall.py` → figure 31.
 - `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangPolya.lean`: the base case from Pólya 1918 (Pólya's theorem cited, the rest proved). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangCompose.lean`: the climb as one more composition.
 - `beta_model_check.py` → `beta_model_check_output.txt`: the Beta (Kummer) model of the slope, and cut weights that fail (2 checks).
-- `bridge_check.py` → `bridge_check_output.txt`: the bridge to the real weight: one-way winding on the imaginary axis, its reversal past the cutoff, and two kept misses, the axis energy identity with where it breaks, the root-factor route that proves whole-number p ≤ 6, and the
-rising-multiplier miss (7 checks).
+- `bridge_check.py` → `bridge_check_output.txt`: the bridge to the real weight: one-way winding on the imaginary axis, its reversal past the cutoff, and two kept misses, the axis energy identity with where it breaks, the root-factor route that proves whole-number p ≤ 6, the
+rising-multiplier miss, the step down in a, and what fractional a ran into (9 checks).
 - `zero_curve_check.py` → `zero_curve_check_output.txt`: where the slope transform's zeros sit, against the curve (3 checks). `figures_zero_curve.py` → `figures/fig32-lee-yang-zero-curve.png`.
 - `hb_ineq_check.py` → `hb_ineq_check_output.txt`: the Hermite–Biehler inequality on a grid (2 checks). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangHB.lean`: the holding half from that inequality, in Lean.
 

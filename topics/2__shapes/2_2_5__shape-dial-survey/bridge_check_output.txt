@@ -51,4 +51,8 @@ B6 p = 5, a = 3, model times h's roots one at a time, least speed per stage: 0.1
 B6 root factors with Re z <= 1/2 keep the winding one way, and h's roots qualify for p <= 6: PASS
 B7 zeros of Beta(3,2) x multiplier in 0 < Re w < 40, |Im w| < 150: sharp doubling 22, smooth doubling 0, h for p = 3 0
 B7 rising is not enough, the multiplier must rise gently: PASS
-7 of 7 pass
+B8 step-down identity error 4.6e-13; w P' + K P keeps zeros in Re <= 0 in 300 random tests: True
+B8 a one-way winding at a + 1 gives it at a: PASS
+B9 (i) least winding speed, 120 fractional-power tests: 0.0121; (ii) fit error with 1, 4, 8 roots: 0.0082, 0.0081, 0.0081; (iii) degree-3 Jensen polynomial, p = 3, a = 2: largest |Im| of a root 0.103
+B9 fractional powers hold in tests but are out of the root-factor proof's reach: PASS
+9 of 9 pass

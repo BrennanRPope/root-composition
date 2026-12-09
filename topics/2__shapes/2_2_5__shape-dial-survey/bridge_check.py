@@ -17,7 +17,15 @@ B6 the root-factor route: multiplying the weight by (t - z) keeps the winding on
    p = 7); and multiplying the model weight by h's roots one at a time (p = 5, a = 3) keeps the winding one way at
    every stage. This is the numerical side of the Gauss-Lucas proof for whole-number p <= 6 and whole-number a <= p.
 B7 kept miss: a rising multiplier is not enough. Beta(3,2) times a sharp doubling (width 0.005) has zeros in Re w > 0;
-   a smooth doubling (width 0.1) and h itself have none."""
+   a smooth doubling (width 0.1) and h itself have none.
+B8 the step down in a: Phi_a = (w Phi_(a+1)' + (a + 1) p Phi_(a+1))/(a p) for the transforms of the real slope weights
+   (exact), and w P' + K P keeps every zero of P in the closed left half-plane when K > 0 (Gauss-Lucas with the extra
+   term K/w), so a one-way winding at a + 1 gives it at a. Only the top strip p - 1 < a <= p is left.
+B9 fractional a, what was tried: (i) smooth weights in the class times a fractional power of a good root factor kept
+   the winding one way in every random test; (ii) a square root of (t + 1) can't be fitted by products of allowed
+   root factors (the error stalls near 0.008 however many roots), so the whole-number proof can't be stretched;
+   (iii) kept miss: the ratio of real to model moments is not a Polya-Schur multiplier sequence (a Jensen polynomial
+   has non-real roots already at degree 3 for p = 3, a = 2, a case the root-factor proof covers)."""
 import numpy as np
 from scipy.special import roots_jacobi
 from scipy.integrate import quad
@@ -114,4 +122,49 @@ z_h = wind(Phi(lambda t: 1 + t + t*t), 40, 150, 20000)
 print(f"B7 zeros of Beta(3,2) x multiplier in 0 < Re w < 40, |Im w| < 150: sharp doubling {z_sharp}, smooth doubling {z_smooth}, h for p = 3 {z_h}")
 ok7 = z_sharp > 0 and z_smooth == 0 and z_h == 0
 print(f"B7 rising is not enough, the multiplier must rise gently: {'PASS' if ok7 else 'FAIL'}")
-print(f"{int(ok1) + int(ok2) + int(mn3 < 0) + int(ok4) + int(ok5) + int(ok6) + int(ok7)} of 7 pass")
+def Phi_axis(p, a, Yv, n=1500):
+    t, wt = rule(p, a, n=n); E = np.exp(np.outer(1j*Yv, t)); return E @ wt, (E*t) @ wt
+err8 = 0.0
+for p, a in [(2, 0.7), (3, 1.4), (4.5, 2.2), (7, 5.5)]:
+    Yv = np.array([0.5, 3.0, 11.0, 37.0]); Wv = 1j*Yv
+    P1, dP1 = Phi_axis(p, a + 1, Yv); P0, _ = Phi_axis(p, a, Yv)
+    err8 = max(err8, np.max(np.abs((Wv*dP1 + (a + 1)*p*P1)/(a*p) - P0))/np.abs(P0).max())
+rng8 = np.random.default_rng(3); okgl = True
+for _ in range(300):
+    z = -rng8.uniform(0, 3, 6) + 1j*rng8.normal(0, 3, 6); K = rng8.uniform(0.01, 10)
+    P = np.poly(z); Q = np.polyadd(np.polymul([1, 0], np.polyder(P)), K*P)
+    okgl &= np.roots(Q).real.max() <= 1e-9
+ok8 = err8 < 1e-8 and okgl
+print(f"B8 step-down identity error {err8:.1e}; w P' + K P keeps zeros in Re <= 0 in 300 random tests: {okgl}")
+print(f"B8 a one-way winding at a + 1 gives it at a: {'PASS' if ok8 else 'FAIL'}")
+
+rng9 = np.random.default_rng(1); Y9 = np.concatenate([np.linspace(1e-3, 40, 2500), np.linspace(40, 300, 2500)]); low = 1.0
+for _ in range(60):
+    A = rng9.uniform(1.2, 6); B = rng9.uniform(0.3, A); x, w = roots_jacobi(700, B - 1, A - 1); t = (1 + x)/2; w = w/2**(A + B - 1)
+    for _ in range(rng9.integers(0, 3)):
+        z = complex(rng9.uniform(-2, 0.5), rng9.uniform(0.02, 2)); w = w*np.abs(t - z)**2
+    g = np.abs(t - complex(rng9.uniform(-3, 0.5), rng9.uniform(0.01, 2)))**2 if rng9.integers(0, 2) else t + rng9.uniform(0.01, 3)
+    for beta in [0.3, 0.7]:
+        low = min(low, turning_w(t, w*g**beta, Y9).min())
+from scipy.optimize import minimize
+tt = np.linspace(0, 1, 201); tgt = 0.5*np.log(tt + 1)
+def fiterr(n, seed):
+    r = np.random.default_rng(seed); best = 9
+    for _ in range(12):
+        def f(x):
+            z = 0.5 - np.exp(np.clip(x[:n], -20, 20)) + 1j*x[n:]; res = np.sum(np.log(np.abs(tt[:, None] - z[None, :])), 1) - tgt
+            return np.sqrt(np.mean((res - res.mean())**2))
+        x = minimize(f, np.concatenate([r.normal(0, 1.5, n), r.normal(0, 2, n)]), method='BFGS').x
+        z = 0.5 - np.exp(np.clip(x[:n], -20, 20)) + 1j*x[n:]; res = np.sum(np.log(np.abs(tt[:, None] - z[None, :])), 1) - tgt
+        best = min(best, (res.max() - res.min())/2)
+    return best
+fe = [fiterr(n, n) for n in (1, 4, 8)]
+import mpmath as mp
+mp.mp.dps = 50
+lam = lambda n, p, a: mp.gamma(1 + mp.mpf(n)/p)*mp.gamma(n + p + a)/(p*mp.gamma(1 + a + mp.mpf(n)/p)*mp.gamma(n + p))
+L = [lam(n, 3, 2) for n in range(4)]; jr = mp.polyroots([mp.binomial(3, j)*L[j] for j in range(4)][::-1])
+jim = max(abs(mp.im(z)) for z in jr)
+ok9 = low > 0 and min(fe) > 0.005 and max(fe) - min(fe) < 0.002 and jim > 1e-3
+print(f"B9 (i) least winding speed, 120 fractional-power tests: {low:.3g}; (ii) fit error with 1, 4, 8 roots: " + ", ".join(f"{e:.4f}" for e in fe) + f"; (iii) degree-3 Jensen polynomial, p = 3, a = 2: largest |Im| of a root {float(jim):.3g}")
+print(f"B9 fractional powers hold in tests but are out of the root-factor proof's reach: {'PASS' if ok9 else 'FAIL'}")
+print(f"{int(ok1) + int(ok2) + int(mn3 < 0) + int(ok4) + int(ok5) + int(ok6) + int(ok7) + int(ok8) + int(ok9)} of 9 pass")
