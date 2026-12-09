@@ -1,0 +1,12 @@
+p=1.5 a=1.0: 37 zeros found, lowest Im z = +1.750, max |Im z - prediction| past |z| = 60: 0.000
+p=1.5 a=1.5: 37 zeros found, lowest Im z = +0.198, max |Im z - prediction| past |z| = 60: 0.001
+p=1.5 a=2.0: 37 zeros found, lowest Im z = -2.242, max |Im z - prediction| past |z| = 60: 0.003
+p=3.0 a=2.0: 37 zeros found, lowest Im z = +3.822, max |Im z - prediction| past |z| = 60: 0.007
+p=3.0 a=3.0: 37 zeros found, lowest Im z = +2.198, max |Im z - prediction| past |z| = 60: 0.005
+p=3.0 a=4.0: 37 zeros found, lowest Im z = -1.163, max |Im z - prediction| past |z| = 60: 0.004
+p=4.0 a=4.0: 37 zeros found, lowest Im z = +4.160, max |Im z - prediction| past |z| = 60: 0.012
+p=4.0 a=6.0: 37 zeros found, lowest Im z = -1.227, max |Im z - prediction| past |z| = 60: 0.036
+Z1 every zero found sits above the line when a <= p: PASS
+Z2 zeros sit below the line when a > p (even p = 4 too): PASS
+Z3 large zeros follow Im z = (p - a) log|z| - log C within 0.15: PASS
+3 of 3 pass

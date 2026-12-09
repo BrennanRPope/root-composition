@@ -1328,6 +1328,153 @@ the upper half-plane (|Re z| ≤ 80, 0 < Im z ≤ 4).
 (Levin, Lectures on Entire Functions, Lecture 27). Using it for this weight, and the observation that the inequality
 switches off exactly at a = p, are ours (novelty unsure).
 
+### N3, where the cutoff comes from. The zeros of the slope transform
+
+Next, toward the inequality (Dec 9, 2026). By the classical theory, the Hermite–Biehler inequality above holds exactly
+when F(z) = ∫₀¹ g(x) e^(izx) dx has no zeros below the real line. So the open question is where F's zeros sit.
+**Short answer: one line of endpoint asymptotics puts F's large zeros on the curve
+Im z = (p − a)·log|z| − log C, with C = a·Γ(p+1)/(p^a·Γ(a+1)). The curve rises when a < p and falls when a > p,
+and at a = p it levels off at the height (p − 1)·log p, just above the real line. That is the cutoff a ≤ p, with the
+boundary case on the right side, from a single formula.**
+
+![The zeros of F against the predicted curve](figures/fig32-lee-yang-zero-curve.png)
+
+Where the formula comes from. Near x = 0 the slope g behaves like a·p·x^(p−1), and near x = 1 like a·p^a·(1 − x)^(a−1).
+Each end contributes one term at large |z|:
+F(z) ≈ a·Γ(p+1)·(−iz)^(−p) + p^a·Γ(a+1)·e^(iz)·(iz)^(−a). A zero needs the two terms to cancel, so
+e^(−Im z) = C·|z|^(a−p), which is the curve. The centre's kink (order p) and the rim (order a) race, just as in the wall
+test, but now the race is drawn as a curve in the plane. When the rim wins at large |z| (a > p), the zeros dip below the
+real line and the inequality fails.
+
+- **Checked numerically** (`zero_curve_check.py`, **3 of 3 pass**): zeros found by Newton's method at eight (p, a)
+  pairs, 37 each, lie on the curve to within 0.04 past |z| = 60. Every zero found sits above the real line when
+  a ≤ p and some sit below when a > p, even p = 4 included.
+- **What is left.** The formula settles F's large zeros only. Proving that F has no small zeros below the real line
+  when a ≤ p would prove the inequality, and so the holding half at every p. The grid check above found none.
+- **A miss kept.** At a ≤ 1, where g rises, the inequality should follow from Pólya's own argument (no zeros below the
+  line by the continuous Eneström–Kakeya bound, then the maximum principle). In Lean that needs the maximum principle
+  on a half-plane plus care at x = 1, where g blows up for a < 1, all to re-derive Pólya 1918. I set it aside as not
+  worth the length. The new range is 1 < a ≤ p, where g rises then falls and that argument no longer applies.
+
+**Assumptions.** The asymptotic formula is the standard endpoint expansion (Erdélyi), used here without a written
+error bound. The zeros come from 1200-point Gauss–Jacobi quadrature and Newton's method started on the curve, so only
+zeros near the curve with |z| > 20 are searched; small zeros were covered by the grid check above.
+
+**Known vs new.** That Fourier transforms with singular endpoints have zeros along logarithmic curves goes back to
+Pólya (1918) and Titchmarsh (1926), and the link between zeros below the line and Hermite–Biehler is classical (Levin,
+Lecture 27). The curve for this weight, and its reading of the cutoff a ≤ p with the boundary height (p − 1)·log p,
+are ours (novelty unsure).
+
+### N3, toward a strong Lean proof. What stands in the way
+
+Brennan, Dec 9, 2026: "I'd like to create a strong proof in lean." So the aim is now the cutoff proved in Lean, with
+only classical results cited. **Short answer: the holding range 1 < a ≤ p has no proof yet, on paper or in Lean, so a
+paper proof comes first. One reduction makes it look tractable.**
+
+- **The Beta model.** The slope is g = a·p·x^(p−1)·(1 − x^p)^(a−1). Drop the smooth factor ((1 − x^p)/(1 − x))^(a−1),
+  which is positive and equals 1 to p across the interval, and what is left, x^(p−1)·(1 − x)^(a−1), has Kummer's
+  function M(p, p + a, iz) as its transform. For M(A, C, w) the question becomes "no zeros with Re w > 0", and
+  numerically that holds exactly when C ≤ 2A, which is a ≤ p (`beta_model_check.py`, K1). At C = 2A the zeros sit on
+  the line (Bessel functions). So in the model the cutoff says: **the slope may vanish at the rim no faster than at
+  the centre.** I have not found this half-plane statement for Kummer's function in print yet. It reads like a
+  classical fact, so its source still needs finding before it counts as known.
+- **A miss kept.** A natural way to go from the model to the real weight would be "a good weight times an increasing
+  factor stays good", since the dropped factor rises. That is false in general. A good symmetric weight cut to
+  [c, 1], which is the same as multiplying by an increasing step, puts zeros on the bad side for every c > 0 tried
+  (`beta_model_check.py`, S1). So the step from the model to g has to use the factor's actual shape, not only that it rises.
+- **In Lean.** Mathlib has the maximum principle and Phragmén–Lindelöf on half-planes, but not Hadamard
+  factorisation, Kummer's function or Bessel functions with their zeros. A proof that works by integration by parts
+  and explicit bounds, as Pólya's 1918 argument does, would suit Lean far better than one through special functions.
+  The large-zero formula above can be given explicit error bounds the same way.
+
+**Assumptions.** Numerical only: argument-principle counts on the box 0.01 < Re w < 40, |Im w| < 120 or 150, with
+mpmath for M and Gauss–Jacobi quadrature for the cut weights.
+
+**Known vs new.** Kummer's function and its integral form are classical (DLMF 13.4.1). The half-plane statement
+for C ≤ 2A is unconfirmed: it may be classical, and the source is still being looked for. The reading of the cutoff
+as rim order against centre order is ours. The cut-weight counterexamples are routine but kept as a bound.
+
+### N3, the Kummer model proved on paper. A one-line energy argument
+
+Brennan, Dec 9, 2026, choosing the route: "I think we should go with the simpler [Kummer] model." **Short answer:
+in the Kummer model the cutoff is now proved on paper, for every real a ≤ p (not only whole-number p − a), by one
+integration by parts. The model's weight is the incomplete Beta tail W(x) = ∫ₓ¹ t^(p−1)(1 − t)^(a−1) dt, so its cosine
+transform ∫₀¹ W(x) cos(sx) dx has only real zeros for every a ≤ p. At p = 1 this is the original problem.**
+
+The argument (Hille's method, 1922). Put the model's transform in Whittaker form:
+Φ(w) = ∫₀¹ t^(A−1)(1 − t)^(C−A−1) e^(wt) dt is a multiple of M(A, C, w), and V(w) = e^(−w/2) w^(μ+1/2) M(A, C, w) solves
+V″ + Q V = 0 with Q(w) = −1/4 + κ/w + (1/4 − μ²)/w², where μ = (C − 1)/2 and **κ = C/2 − A**. For our model A = p and
+C = p + a, so **κ = (a − p)/2: the cutoff a ≤ p is exactly κ ≤ 0**, and κ = 0 is the symmetric Bessel case.
+
+Suppose V(w₀) = 0 with w₀ = R·e^(iθ) and |θ| < π/2. Along the ray, V(r) = V(r e^(iθ)) has V_rr = −e^(2iθ) Q V. Multiply by
+the conjugate of V, integrate from 0 to R and integrate by parts (both end terms vanish, since V(w₀) = 0 and
+V ~ r^(μ+1/2) at 0 with μ > 0):
+
+∫₀ᴿ |V_r|² dr = −(e^(2iθ)/4)·I₀ + κ e^(iθ)·I₁ + (1/4 − μ²)·I₂,  where I_k = ∫₀ᴿ r^(−k) |V|² dr > 0.
+
+The left side is real, so the imaginary part of the right side is zero: (sin 2θ / 4)·I₀ = κ sin θ·I₁. For 0 < θ < π/2 the left
+is positive and the right is ≤ 0 when κ ≤ 0; for −π/2 < θ < 0 the signs swap. On θ = 0, Φ is a positive integral. So
+**Φ has no zeros with Re w > 0 when κ ≤ 0, and none on the imaginary axis either when κ < 0.** Since F_model(z) = Φ(iz),
+the Hermite–Biehler inequality holds, and the model's cosine transform has only real zeros.
+
+- **Picture.** The ray identity balances a "rotation" term (sin 2θ, from the −1/4) against an "asymmetry" term
+  (κ sin θ, from the rim and centre orders). When the slope vanishes at the rim no faster than at the centre, the two
+  always pull the same way off the real axis and can't cancel, so no zero can sit there.
+- **Agrees with the numbers:** `beta_model_check.py` K1 (no zeros in Re w > 0 exactly when C ≤ 2A).
+- **What is left.** The real weight's slope carries the extra factor ((1 − x^p)/(1 − x))^(a−1), which rises from 1 to p.
+  For whole-number p the real transform satisfies an ODE of order p + 1, not 2, so Hille's identity does not carry
+  over directly. That bridge is the open step.
+- **Lean.** Unlike a special-function proof, this argument fits Mathlib: a real integral along one ray,
+  differentiation under the integral sign, and one integration by parts.
+
+**Assumptions.** C > 1 (so μ > 0), which holds since p ≥ 1 and a > 0. The ODE and Whittaker form are DLMF 13.14.1–2.
+
+**Known vs new.** Hille's method for complex zeros of second-order equations is classical (Hille 1922, "Oscillation
+theorems in the complex domain"), and so are Kummer's and Whittaker's functions. Whether this half-plane statement for
+κ ≤ 0 is already in print is unconfirmed, and it may well be. Using it to give a Lee–Yang-type cutoff a ≤ p for the
+incomplete Beta weight is ours (novelty unsure).
+
+### N3, the Kummer model in Lean. One helix-lift argument for the whole range a ≤ p
+
+Brennan, Dec 9, 2026 (call), on how to prove things here: "I'd like the idea of using a winding style proof for almost
+everything we're doing. Just because that's kind of what root composition really is", and, wanting something more
+general than winding, "I'd like to say that as ... what I wanna use ... as the default." **Short answer: the model's
+half of the cutoff is now proved in Lean, by one argument that covers every a ≤ p, the edge a = p included.**
+`MathlibMap.LeeYangWinding.mom_ne_zero` (Mathlib, standard axioms only) says the model transform
+M₀(w) = ∫₀¹ t^(p−1)(1 − t)^(a−1) e^(wt) dt has no zeros with Re w > 0 when a ≤ p, and none on the imaginary axis either
+when a < p.
+
+The argument is a helix lift. Walk out along the ray r ↦ r·w₀ and follow the arrow u(r) = M₀(r·w₀). Lifted to the
+helix (log u), it does two things: it stretches (|u|²) and it turns (its turning speed is Im(ū u′)/|u|²). Put
+
+E(r) = r^C e^(−r x₀) (Im(ū u′) − (y₀/2)|u|²),  with C = p + a and w₀ = x₀ + i y₀.
+
+E(0) = 0, and E(1) = 0 if w₀ is a zero. Kummer's three-term relation, w M₂ + (C − w) M₁ − p M₀ = 0, which Lean proves by
+one integration by parts, makes the slope of E come out as
+
+E′(r) = y₀ · e^(−r x₀) |u|² ( (x₀/2) r^C + ((p − a)/2) r^(C−1) ),
+
+and the bracket is positive for r > 0 when x₀ > 0 and a ≤ p, or x₀ ≥ 0 and a < p. So E rises (or falls) the whole way
+unless y₀ = 0, and can't return to zero: a zero must be real, and on the real axis M₀ is a positive integral. **The
+cutoff is the sign of the stretch term: p − a is how much faster the weight dies at the centre than at the rim.** No
+case split at a = p is needed: there the stretch term drops out and the turning term x₀/2 alone keeps the sign.
+
+- **Lean pieces** (`MathlibMap/LeeYangWinding.lean`): `hasDerivAt_mom` (differentiate under the integral),
+  `kummer_rel` (the three-term relation), `energy_alg` (the slope of E from the relation), `mom_real_pos`, and
+  `mom_ne_zero`. No differential equation is solved and no special-function fact is imported.
+- **Compared with Hille's proof** (section above): the same balance, but read straight off the three-term relation,
+  so Lean needs only calculus on one ray.
+
+**Assumptions.** p ≥ 1, a > 0. The Lean theorem is the zero-free half-plane for the model. Two steps are not in this
+file: (1) from "no zeros with Re w > 0" to "the cosine transform has only real zeros", the classical Hermite–Biehler /
+Phragmén–Lindelöf step, cited, not proved here; (2) the bridge from the model to the real Lee–Yang weight, which is
+open (section "toward a strong Lean proof").
+
+**Known vs new.** The half-plane statement agrees with Hille's method (classical, 1922); whether it is in print as
+stated is unconfirmed. The energy E taken directly from the three-term relation, and its Lean proof, are ours as far as
+we know (novelty unsure). Label: **derived** for the model statement in Lean; the full Lee–Yang cutoff stays
+**partly derived** until the bridge is done.
+
 ### N3, the wall test. Why a must stay at or below p
 
 Asked by Brennan (Dec 8, 2026), on two routes to proving the rule: "Try both". Route 2 was to read the rim of the ball as
@@ -1447,6 +1594,8 @@ Every numerical fit or search now ends with a cheap exact step, and its cost is 
 - `hb_check.py` → `hb_check.json`, `hb_check_output.txt`: the every-p starting point (s·G = Im F, Hermite–Biehler, no zeros of F below the real line across the top strip, zero heights). `figures_hb.py` → figure 30.
 - `wall_check.py` → `wall_check.json`, `wall_check_output.txt`: the wall test (k as a rescaling, path stopped short of the wall, the rim-order test with (1 − x²)^b). `figures_wall.py` → figure 31.
 - `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangPolya.lean`: the base case from Pólya 1918 (Pólya's theorem cited, the rest proved). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangCompose.lean`: the climb as one more composition.
+- `beta_model_check.py` → `beta_model_check_output.txt`: the Beta (Kummer) model of the slope, and cut weights that fail (2 checks).
+- `zero_curve_check.py` → `zero_curve_check_output.txt`: where the slope transform's zeros sit, against the curve (3 checks). `figures_zero_curve.py` → `figures/fig32-lee-yang-zero-curve.png`.
 - `hb_ineq_check.py` → `hb_ineq_check_output.txt`: the Hermite–Biehler inequality on a grid (2 checks). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangHB.lean`: the holding half from that inequality, in Lean.
 
 ## References

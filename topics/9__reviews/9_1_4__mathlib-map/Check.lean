@@ -64,6 +64,8 @@ open MathlibMap
 #print axioms MathlibMap.LeeYang.slopeFT_sub_neg
 #print axioms MathlibMap.LeeYang.holds_of_hermiteBiehler
 #print axioms MathlibMap.LeeYang.holds_band_of_hermiteBiehler
+#print axioms MathlibMap.LeeYangWinding.kummer_rel
+#print axioms MathlibMap.LeeYangWinding.mom_ne_zero
 #print axioms MathlibMap.FaceDial.poly_subset_shape
 #print axioms MathlibMap.FaceDial.face_le_of_mem_shape
 #print axioms MathlibMap.FaceDial.iInter_shape

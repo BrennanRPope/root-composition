@@ -7,6 +7,7 @@ import MathlibMap.LeeYangBand
 import MathlibMap.LeeYangPolya
 import MathlibMap.LeeYangCompose
 import MathlibMap.LeeYangHB
+import MathlibMap.LeeYangWinding
 import MathlibMap.LeeYangStep
 import MathlibMap.LeeYangP3
 import MathlibMap.LeeYangP3Constants
