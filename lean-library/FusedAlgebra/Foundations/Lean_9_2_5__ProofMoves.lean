@@ -20,6 +20,9 @@
     climb     n copies of a is the line of a applied n times              `lift_climb`
     flatten   climbs add: heights on the helix add                        `flatten`
     carry     push the lift through a whole chain at once                 `carry` (tactic)
+    apply     a ∘ b is a's line evaluated at b                            `read_comp`, `compose_apply`
+    absorb    a flat line (slope 0) swallows whatever comes in            `absorb`
+    solve     a tilted line (slope ≠ 0) reaches every value               `solve`
 
   The names follow the proof gallery's moves (9.2.2) where it had one: lift, regroup, swap, collapse, squash,
   flatten. Turn is axiom 6's word; climb is the gallery's "extrude" for powers, renamed for the helix picture.
@@ -99,6 +102,18 @@ theorem swap_middle (k a b c d : R) :
 /-- The method, **by lift**: two elements are equal when their lines are. No cancellation and no case on k. -/
 theorem by_lift {k a b : R} (h : lift k a = lift k b) : a = b := by
   rw [← read_lift k a, h, read_lift]
+
+/-- **apply**: the intercept of a composite line is the first line evaluated at the second's intercept. -/
+theorem read_comp (f g : Aff R) : read (f ⊚ g) = f.apply (read g) := rfl
+
+/-- **apply**: a ∘ b is a's line evaluated at b (the ruled picture of page 0.2.3), as lift, compose, read. -/
+theorem compose_apply (k a b : R) : circK k a b = (lift k a).apply b := by
+  rw [← read_lift k (circK k a b), lift_compose, read_comp, read_lift]
+
+/-- **absorb**: a flat line (slope 0, the wall) sends everything to its intercept, so composing after it
+    changes nothing: apply, then the slope is 0. -/
+theorem absorb {k a : R} (h : stretch (lift k a) = 0) (b : R) : circK k a b = a := by
+  rw [compose_apply, Aff.apply, show (lift k a).m = 0 from h, Semiring.zero_mul, AddCommMonoid.zero_add]; rfl
 
 /-- **stretch** of a composite of elements: the classic weighted lift, as three moves (lift, compose, stretch). -/
 theorem stretch_compose (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by
@@ -191,7 +206,21 @@ theorem stretch_lift_neg_one (a : R) : stretch (lift (-1) a) = 1 - a := by
 theorem unstretch_neg_one (a : R) : 1 - stretch (lift (-1) a) = a := by
   rw [stretch_lift_neg_one]; grind
 
+/-- On dial −d a slope reads 1 − d·a: the squeeze factor of a lens of power a over a gap d (page 0.4.2). -/
+theorem stretch_lift_neg (d a : R) : stretch (lift (-d) a) = 1 - d * a := by
+  rw [stretch_lift]; grind
+
 end Ring
+
+section Field
+variable {K : Type} [Field K]
+
+/-- **solve**: a tilted line (slope ≠ 0) reaches every value c, at x = (c − intercept)/slope. The line's one
+    piece of field arithmetic, done once. -/
+theorem solve (f : Aff K) (c : K) (h : stretch f ≠ 0) : f.apply ((c - read f) / stretch f) = c := by
+  simp only [Aff.apply, stretch, read] at *; grind
+
+end Field
 
 /-! ## 4. carry: the lift goes through a whole chain at once
 

@@ -188,9 +188,11 @@ FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_compose	p
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_mul	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_zero_at_wall	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_zero_iff	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.absorb	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.by_lift	
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.collapse_left	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.collapse_right	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.compose_apply	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.compose_assoc	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.compose_comm	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.compose_zero	propext, Classical.choice, Quot.sound
@@ -200,12 +202,15 @@ FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.lift_climb	propext, Classi
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.lift_compose	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.lift_turn	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.lift_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.read_comp	
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.read_lift	
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.regroup	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.solve	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.stretch_climb	
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.stretch_comp	
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.stretch_compose	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.stretch_lift	
+FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.stretch_lift_neg	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.stretch_lift_neg_one	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.stretch_turn	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.swap	propext, Classical.choice, Quot.sound
