@@ -1,0 +1,25 @@
+baseline (import only)      0.61 s  ok
+n=4   grind                 0.70 s  ok
+n=4   ac                    0.59 s  ok
+n=4   reflect               0.66 s  ok
+n=6   grind                 0.74 s  ok
+n=6   ac                    0.61 s  ok
+n=6   reflect               0.61 s  ok
+n=8   grind                 1.77 s  ok
+n=8   ac                    0.64 s  ok
+n=8   reflect               0.65 s  ok
+n=10  grind                18.26 s  FAILED
+n=10  ac                    0.63 s  ok
+n=10  reflect               0.82 s  ok
+n=12  grind                82.17 s  FAILED
+n=12  ac                    0.70 s  ok
+n=12  reflect               0.71 s  ok
+n=20  ac                    0.72 s  ok
+n=20  reflect               0.88 s  ok
+n=40  ac                    1.03 s  ok
+n=40  reflect               1.37 s  ok
+n=80  ac                    2.39 s  ok
+n=80  reflect               2.81 s  ok
+n=160 ac                    8.30 s  ok
+n=160 reflect               8.30 s  ok
+n=160 statements only       0.99 s  ok
