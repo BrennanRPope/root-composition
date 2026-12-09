@@ -1328,6 +1328,43 @@ the upper half-plane (|Re z| ≤ 80, 0 < Im z ≤ 4).
 (Levin, Lectures on Entire Functions, Lecture 27). Using it for this weight, and the observation that the inequality
 switches off exactly at a = p, are ours (novelty unsure).
 
+### N3, where the cutoff comes from. The zeros of the slope transform
+
+Next, toward the inequality (Dec 9, 2026). By the classical theory, the Hermite–Biehler inequality above holds exactly
+when F(z) = ∫₀¹ g(x) e^(izx) dx has no zeros below the real line. So the open question is where F's zeros sit.
+**Short answer: one line of endpoint asymptotics puts F's large zeros on the curve
+Im z = (p − a)·log|z| − log C, with C = a·Γ(p+1)/(p^a·Γ(a+1)). The curve rises when a < p and falls when a > p,
+and at a = p it levels off at the height (p − 1)·log p, just above the real line. That is the cutoff a ≤ p, with the
+boundary case on the right side, from a single formula.**
+
+![The zeros of F against the predicted curve](figures/fig32-lee-yang-zero-curve.png)
+
+Where the formula comes from. Near x = 0 the slope g behaves like a·p·x^(p−1), and near x = 1 like a·p^a·(1 − x)^(a−1).
+Each end contributes one term at large |z|:
+F(z) ≈ a·Γ(p+1)·(−iz)^(−p) + p^a·Γ(a+1)·e^(iz)·(iz)^(−a). A zero needs the two terms to cancel, so
+e^(−Im z) = C·|z|^(a−p), which is the curve. The centre's kink (order p) and the rim (order a) race, just as in the wall
+test, but now the race is drawn as a curve in the plane. When the rim wins at large |z| (a > p), the zeros dip below the
+real line and the inequality fails.
+
+- **Checked numerically** (`zero_curve_check.py`, **3 of 3 pass**): zeros found by Newton's method at eight (p, a)
+  pairs, 37 each, lie on the curve to within 0.04 past |z| = 60. Every zero found sits above the real line when
+  a ≤ p and some sit below when a > p, even p = 4 included.
+- **What is left.** The formula settles F's large zeros only. Proving that F has no small zeros below the real line
+  when a ≤ p would prove the inequality, and so the holding half at every p. The grid check above found none.
+- **A miss kept.** At a ≤ 1, where g rises, the inequality should follow from Pólya's own argument (no zeros below the
+  line by the continuous Eneström–Kakeya bound, then the maximum principle). In Lean that needs the maximum principle
+  on a half-plane plus care at x = 1, where g blows up for a < 1, all to re-derive Pólya 1918. I set it aside as not
+  worth the length. The new range is 1 < a ≤ p, where g rises then falls and that argument no longer applies.
+
+**Assumptions.** The asymptotic formula is the standard endpoint expansion (Erdélyi), used here without a written
+error bound. The zeros come from 1200-point Gauss–Jacobi quadrature and Newton's method started on the curve, so only
+zeros near the curve with |z| > 20 are searched; small zeros were covered by the grid check above.
+
+**Known vs new.** That Fourier transforms with singular endpoints have zeros along logarithmic curves goes back to
+Pólya (1918) and Titchmarsh (1926), and the link between zeros below the line and Hermite–Biehler is classical (Levin,
+Lecture 27). The curve for this weight, and its reading of the cutoff a ≤ p with the boundary height (p − 1)·log p,
+are ours (novelty unsure).
+
 ### N3, the wall test. Why a must stay at or below p
 
 Asked by Brennan (Dec 8, 2026), on two routes to proving the rule: "Try both". Route 2 was to read the rim of the ball as
@@ -1447,6 +1484,7 @@ Every numerical fit or search now ends with a cheap exact step, and its cost is 
 - `hb_check.py` → `hb_check.json`, `hb_check_output.txt`: the every-p starting point (s·G = Im F, Hermite–Biehler, no zeros of F below the real line across the top strip, zero heights). `figures_hb.py` → figure 30.
 - `wall_check.py` → `wall_check.json`, `wall_check_output.txt`: the wall test (k as a rescaling, path stopped short of the wall, the rim-order test with (1 − x²)^b). `figures_wall.py` → figure 31.
 - `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangPolya.lean`: the base case from Pólya 1918 (Pólya's theorem cited, the rest proved). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangCompose.lean`: the climb as one more composition.
+- `zero_curve_check.py` → `zero_curve_check_output.txt`: where the slope transform's zeros sit, against the curve (3 checks). `figures_zero_curve.py` → `figures/fig32-lee-yang-zero-curve.png`.
 - `hb_ineq_check.py` → `hb_ineq_check_output.txt`: the Hermite–Biehler inequality on a grid (2 checks). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangHB.lean`: the holding half from that inequality, in Lean.
 
 ## References
