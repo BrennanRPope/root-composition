@@ -13,6 +13,11 @@
   the induction that turns base + climb into the whole band a ≤ p, the "iff" form of the rule, and each
   known roundness as an instance. What is left per roundness is exactly one statement, `AlternatesBelow p`.
 
+  Dec 9, 2026: the base no longer needs to be taken whole. `LeeYangPolya.lean` proves it from Pólya's bare
+  theorem (`PolyaSine`, still cited): integration by parts, and the weight g = a p x^(p-1) (1 - x^p)^(a-1) is
+  positive, integrable and nondecreasing for 0 < a ≤ 1. `Toolkit.ofPolyaSine` below builds the toolkit from
+  `PolyaSine`, the climb and the break, so the `polya` field is now a theorem given Pólya 1918.
+
   So every theorem below is conditional (said plainly after the Dec 8, 2026 review): the Lee–Yang rule is proved
   here only given the `Toolkit` and, per roundness, `AlternatesBelow p` or the certificates in LeeYangNearZone.
   Nothing in these files uses the circle operation.
@@ -24,6 +29,7 @@
     p = 4 (whole a) used a different tool, Laguerre's operator 1 − D²; it is not an instance of this core.
 -/
 import MathlibMap.LeeYangBand
+import MathlibMap.LeeYangPolya
 -- The full library, so that `deriv`, `⌈·⌉₊` and the tactics used below are in scope (added in the repo).
 import Mathlib
 
@@ -123,5 +129,12 @@ holding half of the rule for every p at once. -/
 theorem holding_half_of_alternation (T : Toolkit) (hall : ∀ p : ℝ, 1 ≤ p → AlternatesBelow p) :
     ∀ p a : ℝ, 1 ≤ p → 0 ≤ a → a ≤ p → Holds p a :=
   fun p a hp ha0 hap => holds_of_alternatesBelow T hp (hall p hp) a ha0 hap
+
+/-- The toolkit with its base case proved from Pólya's bare theorem (`PolyaSine`, cited): the `polya`
+field is no longer an input of its own. -/
+theorem Toolkit.ofPolyaSine (hP : PolyaSine)
+    (climb : ∀ p b : ℝ, 1 ≤ p → 0 < b → Holds p b → Alternates p b → Holds p (b + 1))
+    (breaks : ∀ p a : ℝ, 1 ≤ p → ¬ EvenWhole p → p < a → ¬ Holds p a) : Toolkit :=
+  ⟨fun _ _ hp ha0 ha1 => holds_of_polyaSine hP hp ha0 ha1, climb, breaks⟩
 
 end MathlibMap.LeeYang

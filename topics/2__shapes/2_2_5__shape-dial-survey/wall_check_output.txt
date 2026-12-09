@@ -1,0 +1,45 @@
+W1 rescaling, 6 points: max gap 7.7e-34  PASS
+W2 p=1.5 k=1.0 a=1.0: 24 zeros, 24 real, 0 nonreal
+W2 p=1.5 k=1.0 a=1.2: 24 zeros, 24 real, 0 nonreal
+W2 p=1.5 k=1.0 a=2.0: 24 zeros, 0 real, 24 nonreal
+W2 p=1.5 k=1.0 a=3.0: 20 zeros, 0 real, 20 nonreal
+W2 p=1.5 k=1.0 a=4.5: 20 zeros, 0 real, 20 nonreal
+W2 p=1.5 k=0.9 a=1.0: 24 zeros, 24 real, 0 nonreal
+W2 p=1.5 k=0.9 a=1.2: 24 zeros, 24 real, 0 nonreal
+W2 p=1.5 k=0.9 a=2.0: 24 zeros, 8 real, 16 nonreal
+W2 p=1.5 k=0.9 a=3.0: 24 zeros, 0 real, 24 nonreal
+W2 p=1.5 k=0.9 a=4.5: 24 zeros, 0 real, 24 nonreal
+W2 p=1.5 k=0.5 a=1.0: 24 zeros, 24 real, 0 nonreal
+W2 p=1.5 k=0.5 a=1.2: 24 zeros, 24 real, 0 nonreal
+W2 p=1.5 k=0.5 a=2.0: 24 zeros, 24 real, 0 nonreal
+W2 p=1.5 k=0.5 a=3.0: 24 zeros, 20 real, 4 nonreal
+W2 p=1.5 k=0.5 a=4.5: 24 zeros, 16 real, 8 nonreal
+W2 p=3.0 k=1.0 a=1.0: 24 zeros, 24 real, 0 nonreal
+W2 p=3.0 k=1.0 a=2.7: 22 zeros, 22 real, 0 nonreal
+W2 p=3.0 k=1.0 a=3.5: 22 zeros, 22 real, 0 nonreal
+W2 p=3.0 k=1.0 a=6.0: 18 zeros, 10 real, 8 nonreal
+W2 p=3.0 k=1.0 a=9.0: 18 zeros, 6 real, 12 nonreal
+W2 p=3.0 k=0.9 a=1.0: 24 zeros, 24 real, 0 nonreal
+W2 p=3.0 k=0.9 a=2.7: 22 zeros, 22 real, 0 nonreal
+W2 p=3.0 k=0.9 a=3.5: 22 zeros, 22 real, 0 nonreal
+W2 p=3.0 k=0.9 a=6.0: 22 zeros, 10 real, 12 nonreal
+W2 p=3.0 k=0.9 a=9.0: 18 zeros, 6 real, 12 nonreal
+W2 p=3.0 k=0.5 a=1.0: 24 zeros, 24 real, 0 nonreal
+W2 p=3.0 k=0.5 a=2.7: 24 zeros, 24 real, 0 nonreal
+W2 p=3.0 k=0.5 a=3.5: 24 zeros, 24 real, 0 nonreal
+W2 p=3.0 k=0.5 a=6.0: 24 zeros, 24 real, 0 nonreal
+W2 p=3.0 k=0.5 a=9.0: 24 zeros, 16 real, 8 nonreal
+W3 p=1.5 a=0.4 b=1.0 a+b=1.4: predicted real; 24 zeros, 24 real, 0 nonreal (matches)
+W3 p=1.5 a=1.0 b=0.4 a+b=1.4: predicted real; 24 zeros, 24 real, 0 nonreal (matches)
+W3 p=1.5 a=0.7 b=0.7 a+b=1.4: predicted real; 24 zeros, 24 real, 0 nonreal (matches)
+W3 p=1.5 a=1.0 b=1.0 a+b=2.0: predicted nonreal; 24 zeros, 24 real, 0 nonreal (crossover past window, see W4)
+W3 p=1.5 a=0.5 b=2.0 a+b=2.5: predicted nonreal; 24 zeros, 20 real, 4 nonreal (matches)
+W3 p=1.5 a=2.0 b=0.5 a+b=2.5: predicted nonreal; 20 zeros, 0 real, 20 nonreal (matches)
+W3 p=3.0 a=1.0 b=1.5 a+b=2.5: predicted real; 22 zeros, 22 real, 0 nonreal (matches)
+W3 p=3.0 a=2.0 b=0.5 a+b=2.5: predicted real; 22 zeros, 22 real, 0 nonreal (matches)
+W3 p=3.0 a=1.0 b=4.0 a+b=5.0: predicted nonreal; 18 zeros, 14 real, 4 nonreal (matches)
+W3 p=3.0 a=3.0 b=2.0 a+b=5.0: predicted nonreal; 18 zeros, 10 real, 8 nonreal (matches)
+W3 p=3.0 a=0.5 b=6.0 a+b=6.5: predicted nonreal; 18 zeros, 6 real, 12 nonreal (matches)
+W4 p=1.5 a=1 b=1 in |s|<75: 44 zeros, 24 real, 20 nonreal  PASS
+W3 summary: 10 of 10 in-window cases match the a + b <= p prediction  PASS
+3 of 3 pass

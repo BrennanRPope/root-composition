@@ -40,6 +40,12 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *How it came out:* **right as framing.** One centre (one dial) gives commuting elements, different centres give order
   that matters, and both are the same operation. It places the Lee–Yang rule but doesn't prove it; whether composition
   explains its a ≤ p cutoff is open and unproven.
+  *Dec 9 follow-up:* tested ("Try both", then "Yes, switch"). The step a → a + 1 is one more composition with −xᵖ on
+  dial 1, now proved in Lean for every real a (`wt_succ_eq_circK`), but the identity does no analytic work. A wall test
+  then found that the cutoff tracks the weight's vanishing order at the rim against its kink at the centre, not the
+  composition count by itself: a smooth extra factor (1 − x²)^b moves the cutoff to a + b ≤ p (11 of 11 cases,
+  numerical only). Turning k is only a rescaling. So composition explains the cutoff only through rim order, where the
+  path meets the wall ([shape-dial survey](../topics/2__shapes/2_2_5__shape-dial-survey/README.md), N3, the wall test).
 - *Known math:* that affine maps commute exactly when they share a fixed point (or are both translations) is classical;
   the identity is the binomial power written through the operation's lift. The framing is ours.
 

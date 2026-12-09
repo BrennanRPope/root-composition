@@ -4,6 +4,8 @@ import MathlibMap.Neumann
 import MathlibMap.Jacobson
 import MathlibMap.Lucas
 import MathlibMap.LeeYangBand
+import MathlibMap.LeeYangPolya
+import MathlibMap.LeeYangCompose
 import MathlibMap.LeeYangStep
 import MathlibMap.LeeYangP3
 import MathlibMap.LeeYangP3Constants

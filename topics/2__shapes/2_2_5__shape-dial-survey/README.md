@@ -1018,6 +1018,10 @@ route short of a new idea.
 
 ### N3, even roundness from Pólya's end. Every even p settled, with no counting
 
+> **Dec 9, 2026: known result.** A literature check found this case in print: Pólya 1927 (J. reine angew. Math. 158,
+> 6–18) shows ∫₋₁¹ (1 − t^(2q))^(a−1) e^(izt) dt has only real zeros for every whole q and a > 0, which is every even p.
+> The proof below is a re-derivation; credit goes to Pólya.
+
 Asked for by Brennan: "an idea for p past 8 that we could hopefully use for lower values of p as well". **Result: at every
 even roundness (p = 2, 4, 6, 8, 10, …) the rule is now proved for every a, with no zero counting at all.** That closes
 the even part of the gap (p = 4, 6 and 8 above a = p) and covers every even p past 8 at once. The proof rests on two
@@ -1256,6 +1260,104 @@ but not necessary. (F) What a proof would settle.
 | B5 | above a = p: slope −(a − p), and zeros below the line at p = 2.5, a = 5 | slope −0.601 |
 | B6 | even p = 4, a = 6: zeros of F below the line, crossing near \|w\| = 143, while G stays real | as predicted |
 
+### N3, the base case in Lean. Pólya's theorem cited, the rest proved
+
+Asked by Brennan (Dec 8, 2026): "Let's work on proving the Lee Yang work", that is, turn the four inputs the Lean core
+takes on trust into theorems where that can be done. **Short answer: the base case a ≤ 1 is no longer an input of its
+own. [`LeeYangPolya.lean`](../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangPolya.lean) proves it from one bare
+classical theorem, Pólya's of 1918, which stays cited. The file builds against Mathlib with no `sorry` and uses only
+Lean's three standard axioms.** The climb, the break and the interval certificates are still inputs.
+
+- **What Lean now proves.** Integration by parts, s·G_a(s) = ∫₀¹ g(x) sin(sx) dx with g = a p x^(p−1) (1 − x^p)^(a−1)
+  (`mul_fieldFn_eq`, using the fundamental theorem of calculus on [0, 1] and the weight vanishing at the rim). The
+  weight's slope g is positive and integrable on (0, 1), and it is nondecreasing when 1 ≤ p and 0 < a ≤ 1 (`gd_mono`:
+  x^(p−1) rises, and (1 − x^p)^(a−1) rises because its power is ≤ 0). The case a = 0 outright: s·G_0(s) = sin s
+  (`mul_fieldFn_zero`). Together: if Pólya's theorem holds, G_a has only real zeros for 0 ≤ a ≤ 1 (`holds_of_polyaSine`).
+- **What stays cited.** `PolyaSine`: a positive, nondecreasing, integrable weight on (0, 1) has a sine transform with
+  only real zeros (Pólya 1918). Proving it needs Hurwitz's theorem or Hadamard factorisation, which Mathlib does not have.
+- **The toolkit, one input smaller.** `Toolkit.ofPolyaSine` in
+  [`LeeYangCore.lean`](../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangCore.lean) builds the toolkit from
+  `PolyaSine`, the climb and the break, so the `polya` field is now a theorem given Pólya 1918.
+- **The climb as one more composition.** Brennan asked whether the step a → a + 1 is the operation at work ("Try
+  both"). [`LeeYangCompose.lean`](../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangCompose.lean) proves
+  (1 − x^p)^(a+1) = 1 + ((1 − x^p)^a − 1) ∘₁ (−x^p) for every real a ≥ 0 (`wt_succ_eq_circK`), and, for whole n, that the
+  weight is 1 plus the n-fold circle power of −x^p (`wt_nat_eq_mpow`, from the core library's `mpow_lift`). **Verdict:
+  the operation names the climb exactly but does none of its work.** The identity is the operation's lift read on the
+  weight. That the zeros stay real after the step is Krein's theorem plus the alternation certificates, and the
+  operation adds nothing there. The wall test below says what each composition does change: one more order of
+  vanishing at the rim.
+
+**How solid.** Machine-checked: the Pólya file and the composition file were built locally against Mathlib (Lean
+4.37.0-rc1) and print only `propext`, `Classical.choice` and `Quot.sound`. The first build had 3 errors (a sign rewrite
+and an ambiguous lemma name); one fix round made it clean. The `Toolkit.ofPolyaSine` line sits in the core file, which
+imports all of Mathlib, so it is checked by the repo's Mathlib build in CI, not locally.
+
+**Assumptions.** Pólya's 1918 theorem as stated in `PolyaSine` (cited, not proved). Nothing numerical.
+
+**Known vs new.** Pólya's theorem is known (Math. Z. 2, 1918). Applying it to this weight is a routine step and ours.
+Two pieces of the wider rule turn out to be in print already: **every even p is Pólya's 1927 theorem** (J. reine angew.
+Math. 158, 6–18: ∫₋₁¹ (1 − t^(2q))^(a−1) e^(izt) dt has only real zeros for whole q), so the section "even roundness
+from Pólya's end" above is a re-derivation of a known result; and **p = 1 is very likely known** through the
+Mittag-Leffler function E_(1/2)(z; a + 2) (Popov and Sedletskii; unconfirmed, the papers were paywalled). What may be new
+is the rule at non-even p other than 1.
+
+### N3, the wall test. Why a must stay at or below p
+
+Asked by Brennan (Dec 8, 2026), on two routes to proving the rule: "Try both". Route 2 was to read the rim of the ball as
+the operation's wall and turn the dial k. After the first pass he said "Yes, switch": confirm that k is only a rescaling,
+keep that as a negative result, and look at a against p instead. **Short answer: the cutoff is a race between how fast
+the weight vanishes at the rim and how sharp its kink is at the centre. Counting compositions isn't what sets the limit.
+A test that pulls the two apart moves the cutoff exactly as the race predicts, in 11 of 11 cases. All of this is
+checked numerically only.**
+
+![The wall race](figures/fig31-lee-yang-wall-race.png)
+
+*Figure 31. Left: the weight at p = 1.5. Near the centre it is 1 − a|x|^p, a kink of order p. At the rim each extra
+composition makes it vanish one order faster. Middle: add a smooth factor (1 − x²)^b, which raises the rim order to
+a + b and leaves the kink alone. Zeros stay real (blue) below the line a + b = p and leave it (red) above. Circles are
+judged against a + b = 1.5 and squares against a + b = 3. Right: stop the path short of the wall (k < 1 on [0, 1]). The
+weight then jumps at the rim, and the clean cutoff at a = p is gone.*
+
+- **k is only a rescaling (kept as a negative result).** With the domain cut where the path meets the wall,
+  x = k^(−1/p), substituting x = k^(−1/p) y gives G_k(s) = k^(−1/p) G_1(s k^(−1/p)) exactly. Turning k stretches the
+  picture and leaves the cutoff where it was. Quadrature agrees to 33 digits (W1).
+- **The race.** Far out on the real line G is the sum of two pieces: one from the rim, of size
+  p^a Γ(a + 1) s^(−(a+1)), and one from the kink, of size a Γ(p + 1) |sin(πp/2)| s^(−(p+1)). The rim piece is an
+  oscillation with real zeros. While a ≤ p it is the bigger of the two and its zeros stay real. Once a > p the kink
+  piece wins far out and pulls zeros off the line. This is the far-field picture the break input already uses.
+- **The test that separates the two.** Take the weight (1 − x^p)^a (1 − x²)^b. The second factor is smooth at the centre,
+  so the kink is still a|x|^p, but the rim now vanishes to order a + b. If the composition count mattered by itself, b
+  would change nothing. If rim order is what matters, the rule should become a + b ≤ p. Ten of the 11 cases match inside
+  |s| < 40 (W3). The eleventh, p = 1.5 with a = b = 1, predicts its first off-line zeros near |s| = 41, just past the
+  window. Out to |s| = 75 it has 20 of them (W4).
+- **Why only at the wall.** With k < 1 on a fixed domain the path stops short of −1/k, the weight jumps at the rim, and
+  the rim piece becomes order s^(−1). The cutoff then drifts with k (W2, Figure 31 right). So the clean rule a ≤ p
+  exists because the path ends on the wall, and each composition adds one order of vanishing there.
+- **Even p.** sin(πp/2) = 0, so there is no kink piece, which is why even p holds for every a (Pólya 1927).
+- **Near the cutoff the window is too small.** At p = 3, a = 3.5 the off-line zeros start beyond |s| = 40, so W2 shows
+  all real there. The race only decides far out, which is why the near zone needed its own certificates.
+
+**What it means for the proof.** The rule reads as "total vanishing order at the wall ≤ order of the centre kink". That
+suggests a wider statement worth stating: for weights (1 − x^p)^a h(x) with h smooth, even and positive, vanishing to
+order b at the rim, zeros stay real iff a + b ≤ p (non-even p). The breaking half should follow from the same far-field
+argument as the break input. The holding half is a new open question; nothing here proves it.
+
+**Assumptions.** Numerical only: zero counts by the argument principle with 70 to 88-digit series sums. The far-field
+sizes are the standard endpoint asymptotics of a Fourier integral, not re-derived here.
+
+**Known vs new.** The rescaling is a one-line substitution (known). The endpoint race is classical asymptotics
+(Erdélyi). Reading the cutoff as rim order against kink order, and the a + b ≤ p prediction it gives, I have not found
+in print: novelty unsure.
+
+**Checks** (`wall_check.py` → `wall_check_output.txt`, **3 of 3 pass**; W2 is recorded with no pass mark):
+
+| Check | What | Result |
+|---|---|---|
+| W1 | rescaling identity with the domain cut at the wall, 6 points | gap 8e-34 |
+| W2 | path stopped short, k = 1, 0.9, 0.5 at p = 1.5 and 3 | cutoff drifts with k |
+| W3 | (1 − x^p)^a (1 − x²)^b, 11 cases, \|s\| < 40 | 10 of 10 in-window match a + b ≤ p |
+| W4 | p = 1.5, a = b = 1, \|s\| < 75 | 20 zeros off the line, as predicted |
+
 ---
 
 ## The polishing step
@@ -1316,6 +1418,8 @@ Every numerical fit or search now ends with a cheap exact step, and its cost is 
 - `even_p_proof_check.py` → `even_p_proof_check.json`, `even_p_proof_check_output.txt`: the even-p proof from Pólya's end (coefficient identity, Wright zeros, zero counts at p = 10 and 12, non-even contrast). `figures_even_proof.py` → figure 28.
 - `pendulum_leeyang_check.py` → `pendulum_leeyang_check.json`, `pendulum_leeyang_check_output.txt`: the pendulum picture against the Lee–Yang work (dial gas transition as the separatrix, halfway lines, edge crowding). `figures_pendulum_leeyang.py` → figure 29.
 - `hb_check.py` → `hb_check.json`, `hb_check_output.txt`: the every-p starting point (s·G = Im F, Hermite–Biehler, no zeros of F below the real line across the top strip, zero heights). `figures_hb.py` → figure 30.
+- `wall_check.py` → `wall_check.json`, `wall_check_output.txt`: the wall test (k as a rescaling, path stopped short of the wall, the rim-order test with (1 − x²)^b). `figures_wall.py` → figure 31.
+- `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangPolya.lean`: the base case from Pólya 1918 (Pólya's theorem cited, the rest proved). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangCompose.lean`: the climb as one more composition.
 
 ## References
 

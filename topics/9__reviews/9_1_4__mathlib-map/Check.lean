@@ -52,6 +52,14 @@ open MathlibMap
 #print axioms MathlibMap.LeeYang.alternatesBelow_range8
 #print axioms MathlibMap.LeeYang.holds_range8
 #print axioms MathlibMap.LeeYang.rule_range8
+#check @MathlibMap.LeeYang.PolyaSine
+#print axioms MathlibMap.LeeYang.mul_fieldFn_eq
+#print axioms MathlibMap.LeeYang.mul_fieldFn_zero
+#print axioms MathlibMap.LeeYang.gd_mono
+#print axioms MathlibMap.LeeYang.holds_of_polyaSine
+#print axioms MathlibMap.LeeYang.Toolkit.ofPolyaSine
+#print axioms MathlibMap.LeeYang.wt_succ_eq_circK
+#print axioms MathlibMap.LeeYang.wt_nat_eq_mpow
 #print axioms MathlibMap.FaceDial.poly_subset_shape
 #print axioms MathlibMap.FaceDial.face_le_of_mem_shape
 #print axioms MathlibMap.FaceDial.iInter_shape
