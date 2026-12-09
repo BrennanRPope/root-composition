@@ -1,0 +1,9 @@
+JunkFixTest/Core.lean:9: sub_le': 1 junk value(s) [JF04], fix adds 1 hypothesis(es)
+JunkFixTest/Core.lean:10: div_le: 1 junk value(s) [JF01], fix adds 1 hypothesis(es)
+JunkFixTest/Core.lean:11: pred_le': 1 junk value(s) [JF11], fix adds 1 hypothesis(es)
+JunkFixTest/Core.lean:12: two: 2 junk value(s) [JF01,JF04], fix adds 2 hypothesis(es)
+JunkFixTest/Core.lean:19: split: 2 junk value(s) [JF01,JF01], fix adds 2 hypothesis(es)
+JunkFixTest/Core.lean:24: char_unknown: 2 junk value(s) [JF01,JF01], fix adds 1 hypothesis(es)
+JunkFixTest/Core.lean:28: inner: 1 junk value(s) [JF04]
+JunkFixTest/Core.lean:31: head_bang: 2 junk value(s) [JF19,JF19]
+summary: {"theorems": 8, "uses": 12, "hypotheses": 8, "inner": 1, "manual": 2, "chars": 181, "sigChars": 324, "byCode": {"JF01": 6, "JF04": 3, "JF11": 1, "JF19": 2}}

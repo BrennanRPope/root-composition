@@ -1,0 +1,13 @@
+name = "JunkFix"
+version = "0.1.0"
+keywords = ["lint", "linter", "junk-value", "quick-fix"]
+defaultTargets = ["JunkFix"]
+
+# The linter. Core Lean only: no Mathlib, no other packages, so any project can require it.
+# Its Mathlib rules (Real.log, deriv, ...) switch on by themselves in files that import Mathlib.
+[[lean_lib]]
+name = "JunkFix"
+
+# Core-only tests (Nat subtraction, division, ...). The Mathlib tests live in test-mathlib/.
+[[lean_lib]]
+name = "JunkFixTest"

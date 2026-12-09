@@ -833,6 +833,7 @@ Folder: [topics/9__reviews/](topics/9__reviews/).
 | **9.1.4-S** | Mathlib map: links from the core library to Mathlib's ring theory (circle operation, quasispectrum, Neumann series, Jacobson radical, Chebyshev S), 19 theorems, plus the Lee–Yang ℓp-ball band stated (not proved) and its p = 3 constants, shared core and near-zone reasoning proved as a conditional theorem (the analytic steps and certificates are inputs), out to p = 8 (25 theorems), and the shape dials' face sets (4 theorems). Built by CI | [folder](topics/9__reviews/9_1_4__mathlib-map/) · Mathlib map |
 | **9.1.5-S** | Mathlib port: what it takes to merge (plan; no Mathlib pull request yet) | [folder](topics/9__reviews/9_1_5__mathlib-plan/) |
 | **9.1.6-S** | Mathlib port check: does the Mathlib version prove the same 1,750 theorems? (read side by side) | [folder](topics/9__reviews/9_1_6__mathlib-port-check/) · no page |
+| **9.1.7-W** | JunkFix: an opt-in Lean linter that warns when a theorem's statement can reach a junk value (`Real.log 0 = 0`, `x / 0 = 0`), counts them, and writes the fix as a "Try this", as JSON edits and as a command that applies them. Its own Lake package, core Lean only | [folder](junk-fix/) |
 
 ### 9.2 How proofs behave
 
