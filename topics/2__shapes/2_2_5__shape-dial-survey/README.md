@@ -1394,6 +1394,46 @@ mpmath for M and Gauss–Jacobi quadrature for the cut weights.
 for C ≤ 2A is unconfirmed: it may be classical, and the source is still being looked for. The reading of the cutoff
 as rim order against centre order is ours. The cut-weight counterexamples are routine but kept as a bound.
 
+### N3, the Kummer model proved on paper. A one-line energy argument
+
+Brennan, Dec 9, 2026, choosing the route: "I think we should go with the simpler [Kummer] model." **Short answer:
+in the Kummer model the cutoff is now proved on paper, for every real a ≤ p (not only whole-number p − a), by one
+integration by parts. The model's weight is the incomplete Beta tail W(x) = ∫ₓ¹ t^(p−1)(1 − t)^(a−1) dt, so its cosine
+transform ∫₀¹ W(x) cos(sx) dx has only real zeros for every a ≤ p. At p = 1 this is the original problem.**
+
+The argument (Hille's method, 1922). Put the model's transform in Whittaker form:
+Φ(w) = ∫₀¹ t^(A−1)(1 − t)^(C−A−1) e^(wt) dt is a multiple of M(A, C, w), and V(w) = e^(−w/2) w^(μ+1/2) M(A, C, w) solves
+V″ + Q V = 0 with Q(w) = −1/4 + κ/w + (1/4 − μ²)/w², where μ = (C − 1)/2 and **κ = C/2 − A**. For our model A = p and
+C = p + a, so **κ = (a − p)/2: the cutoff a ≤ p is exactly κ ≤ 0**, and κ = 0 is the symmetric Bessel case.
+
+Suppose V(w₀) = 0 with w₀ = R·e^(iθ) and |θ| < π/2. Along the ray, V(r) = V(r e^(iθ)) has V_rr = −e^(2iθ) Q V. Multiply by
+the conjugate of V, integrate from 0 to R and integrate by parts (both end terms vanish, since V(w₀) = 0 and
+V ~ r^(μ+1/2) at 0 with μ > 0):
+
+∫₀ᴿ |V_r|² dr = −(e^(2iθ)/4)·I₀ + κ e^(iθ)·I₁ + (1/4 − μ²)·I₂,  where I_k = ∫₀ᴿ r^(−k) |V|² dr > 0.
+
+The left side is real, so the imaginary part of the right side is zero: (sin 2θ / 4)·I₀ = κ sin θ·I₁. For 0 < θ < π/2 the left
+is positive and the right is ≤ 0 when κ ≤ 0; for −π/2 < θ < 0 the signs swap. On θ = 0, Φ is a positive integral. So
+**Φ has no zeros with Re w > 0 when κ ≤ 0, and none on the imaginary axis either when κ < 0.** Since F_model(z) = Φ(iz),
+the Hermite–Biehler inequality holds, and the model's cosine transform has only real zeros.
+
+- **Picture.** The ray identity balances a "rotation" term (sin 2θ, from the −1/4) against an "asymmetry" term
+  (κ sin θ, from the rim and centre orders). When the slope vanishes at the rim no faster than at the centre, the two
+  always pull the same way off the real axis and can't cancel, so no zero can sit there.
+- **Agrees with the numbers:** `beta_model_check.py` K1 (no zeros in Re w > 0 exactly when C ≤ 2A).
+- **What is left.** The real weight's slope carries the extra factor ((1 − x^p)/(1 − x))^(a−1), which rises from 1 to p.
+  For whole-number p the real transform satisfies an ODE of order p + 1, not 2, so Hille's identity does not carry
+  over directly. That bridge is the open step.
+- **Lean.** Unlike a special-function proof, this argument fits Mathlib: a real integral along one ray,
+  differentiation under the integral sign, and one integration by parts.
+
+**Assumptions.** C > 1 (so μ > 0), which holds since p ≥ 1 and a > 0. The ODE and Whittaker form are DLMF 13.14.1–2.
+
+**Known vs new.** Hille's method for complex zeros of second-order equations is classical (Hille 1922, "Oscillation
+theorems in the complex domain"), and so are Kummer's and Whittaker's functions. Whether this half-plane statement for
+κ ≤ 0 is already in print is unconfirmed, and it may well be. Using it to give a Lee–Yang-type cutoff a ≤ p for the
+incomplete Beta weight is ours (novelty unsure).
+
 ### N3, the wall test. Why a must stay at or below p
 
 Asked by Brennan (Dec 8, 2026), on two routes to proving the rule: "Try both". Route 2 was to read the rim of the ball as
