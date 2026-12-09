@@ -11,6 +11,7 @@
   Core Lean 4.37, imports the library's Base for `circK`.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 
 namespace BooleanLattice
 open CircleOp
@@ -30,7 +31,11 @@ theorem chain4_corners (k a b c d : R) :
     independent events happens. -/
 theorem incl_excl3 (p q r : R) :
     circK (-1) (circK (-1) p q) r = 1 - (1 - p) * (1 - q) * (1 - r) := by
-  unfold circK; grind
+  -- In moves (9.2.5): on dial −1 each 1 − x is a slope; slopes multiply as the lines compose; read back.
+  rw [← Moves.stretch_lift_neg_one p, ← Moves.stretch_lift_neg_one q, ← Moves.stretch_lift_neg_one r,
+    ← Moves.stretch_comp, ← Moves.stretch_comp,     -- stretch: slopes multiply
+    ← Moves.lift_compose, ← Moves.lift_compose,     -- compose: the lines are one composite line
+    Moves.unstretch_neg_one]                        -- read: 1 − slope is the element
 
 /-- The plane's law (x + y + k·xy)/(1 − d·xy) with k = α + β and d = αβ turns into
     multiplication under x ↦ (1 + αx)/(1 + βx). Stated cross-multiplied, so it

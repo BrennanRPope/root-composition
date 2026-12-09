@@ -9,6 +9,27 @@ them, what led to it as far as we can tell, what we tried, and how it came out, 
 the idea was already in print, so that nobody reads a match with the literature as a discovery. Context marked
 *(guess)* is our reconstruction, not something he said. Newest first; add an entry whenever a hunch steers the work.
 
+## Dec 9, 2026
+
+### Proofs are chains of compositions
+
+- *His words (voice call, Dec 9, 2026, about 16:58 UTC; cleaned up from speech recognition):* "I'd like to try to come
+  up with a ... proof language. I mean, we're going to go with lean"; "Every function we do, I'd like to be if
+  possible, I'd like it to be a step that is kind of part of the theory." On the same call, proofs "might be longer,
+  but they have the same language. And the same methods. And the same compositions. 'Cause I mean, proofs themselves
+  are composition or a chain of compositions."
+- *Context (guess):* earlier that morning he named elegance as his main goal and the helix lift as his default proof
+  model; he had first tried, early on, to make every proof show "it really is the same" operation.
+- *Tried:* eleven moves on page 0.7's lines y = (1 + k·a)·x + a (lift, compose, read, stretch, regroup, swap,
+  collapse, squash, turn, climb, flatten), and two library proofs rewritten in them
+  ([9.2.5](../topics/9__reviews/9_2_5__proof-moves/README.md)).
+- *How it came out:* **works, within bounds.** Both rewrites compile as chains of moves, with the arithmetic done once
+  in the line. A miss on the way: the slope alone forgets the element on dial 0, so the language keeps the whole line.
+  The proofs are longer, not shorter (as 9.2.3 found). The helix as a logarithm and counting by the argument principle
+  don't fit in core Lean yet.
+- *Known math:* elements as affine maps and the circle operation as multiplication in the unitization are known; the
+  move vocabulary is a way of writing, not new mathematics.
+
 ## Dec 8, 2026
 
 ### The right view makes real zeros obvious (Chebyshev)

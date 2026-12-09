@@ -21,6 +21,8 @@
      `normscale_phase_rezero`, `normscale_not_mult` (v ↦ |v|²·v commutes with moving the zero by a quarter turn and
      multiplies by no value: a turn that depends on a value's size, the Kerr-type map).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
+
 namespace NoSharedZero
 
 /-! ## A–B. Turns that don't care where the zero sits -/
@@ -61,9 +63,9 @@ theorem circK_zero (k v : Int) : circK k v 0 = v := by simp [circK]
 
 theorem dial_rezero_slope (k : Int) (T : Int → Int) (h : ∀ c v, T (circK k c v) = circK k c (T v))
     (v : Int) : 1 + k * T v = (1 + k * v) * (1 + k * T 0) := by
-  rw [rezero_is_mult (circK k) 0 (circK_zero k) T h v]
-  simp only [circK, Int.mul_add, Int.add_mul, Int.mul_one, Int.one_mul, Int.mul_assoc, Int.add_assoc]
-  grind
+  -- In moves (9.2.5): the map is a turn by its value at 0 (A above); a turn's slope is the product of slopes.
+  rw [← Moves.stretch_lift, rezero_is_mult (circK k) 0 (circK_zero k) T h v]   -- turn
+  exact Moves.stretch_turn k (T 0) v                                          -- lift, compose, stretch
 
 /-! ## D. Misses kept -/
 def circ (a b : Int) : Int := a + b + a * b

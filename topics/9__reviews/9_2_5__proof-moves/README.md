@@ -1,0 +1,165 @@
+# Proof moves: a proof language made of the operation's own steps
+
+**Tree [9.2.5-W](../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave
+
+> **Names:** lift, turn, climb, stretch and read are used here as proof moves; some also mean other things in the
+> repo (4.4.20's turn and climb, 6.2.9.1's stretch of an error). [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md)
+> says which meaning is in play.
+
+*Dec 9, 2026.* Brennan, on a call: "from here on out, I'd like to try to come up with a proof language. I mean, we're
+going to go with lean ... Every function we do, I'd like to be if possible, I'd like it to be a step that is kind of
+part of the theory." And: proofs "might be longer, but they have the same language. And the same methods. And the same
+compositions. 'Cause I mean, proofs themselves are composition or a chain of compositions."
+
+**The result.** Every element of the operation is a line, y = (1 + k·a)·x + a, and composing elements is composing
+lines. Eleven named moves on that picture are enough to prove the operation's identities as chains of its own steps,
+with the ring arithmetic done once, in the line, instead of in every proof. Two library proofs that used to break the
+operation open are now chains of moves, and both compile.
+
+Lean: [`Lean_9_2_5__ProofMoves.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__ProofMoves.lean),
+core Lean only, no `sorry`, built on page [0.7](../../0__trunk/0_7__slope-intercept/README.md)'s lines.
+Pictures: [`figures.py`](figures.py).
+
+![Elements as lines: on dial 1 every line passes through the wall point; on dial 0 they are parallel](figures/pencil.png)
+
+*Left: on dial k = 1 every element's line passes through one point, the wall (−1, −1); the composite of a and b (red)
+is another line through it. A line's intercept is the element (read), its slope is the stretch. Right: on dial 0 the
+point is gone and every slope is 1, but the intercepts still tell the elements apart. That is why one proof covers
+every dial.*
+
+## The moves
+
+| Move | What it is, in pictures | Lean |
+|---|---|---|
+| **lift** | the element a becomes the line y = (1 + k·a)·x + a | `lift` |
+| **compose** | composing elements is composing their lines | `lift_compose` |
+| **read** | a line's intercept gives the element back; equal lines mean equal elements | `read_lift`, `by_lift` |
+| **stretch** | a line's slope; composing lines multiplies slopes | `stretch_comp`, `stretch_compose` |
+| **regroup** | brackets don't matter: lines compose as maps | `regroup` |
+| **swap** | order doesn't matter, on one dial | `swap`, `swap_middle` |
+| **collapse** | 0 is the line y = x, which does nothing | `lift_zero`, `collapse_left` |
+| **squash** | a′ undoes a when their lines compose to y = x | `undoes_iff` |
+| **turn** | compose with one fixed value: axiom 6's turn | `turn`, `lift_turn`, `turn_turn`, `stretch_turn` |
+| **climb** | n copies of a is a's line applied n times: n steps up the helix | `lift_climb`, `stretch_climb` |
+| **flatten** | climbs add: m steps then n steps is m + n steps | `flatten` |
+
+The names follow the proof gallery's moves ([9.2.2](../9_2_2__proof-gallery/README.md)) where it had one: lift,
+regroup, swap, collapse, squash, flatten. Turn is axiom 6's word. Climb is the gallery's "extrude" for powers,
+renamed for the helix: on the helix a step with slope m climbs ln|m| ([4.4.20](../../4__gravity/4_4__time-study/4_4_20__grown-helix/README.md)),
+so n steps climb n times that.
+
+**How a proof reads.** To prove two composites equal: lift both, move the lines with regroup, swap and collapse
+until they match, then read. To prove a fact about slopes: lift, compose, stretch. A turn is a compose with a fixed
+value; a power is a climb. The operation's own rules (grouping, either order, zero) come out this way, as three-move chains (`compose_assoc`,
+`compose_comm`, `compose_zero`), and so does climbs adding (`flatten`):
+
+```lean
+theorem flatten (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := by
+  apply by_lift
+  rw [lift_climb, iter_add, lift_compose, lift_climb, lift_climb]
+```
+
+## The two rewrites
+
+![Inclusion–exclusion as a chain of moves](figures/chain.png)
+
+**1. Inclusion–exclusion for three events** (`BooleanLattice.incl_excl3`, page [0.1.2](../../0__trunk/0_1_2__boolean-lattice/README.md)).
+On dial −1 the chain p ∘ q ∘ r is the chance that at least one of three events happens.
+
+Before, the proof broke the operation open and let Lean's arithmetic solver expand everything:
+
+```lean
+  unfold circK; grind
+```
+
+After, it is a chain of moves: on dial −1 each 1 − x is a line's slope; slopes multiply as the lines compose; read
+back.
+
+```lean
+  rw [← Moves.stretch_lift_neg_one p, ← Moves.stretch_lift_neg_one q, ← Moves.stretch_lift_neg_one r,
+    ← Moves.stretch_comp, ← Moves.stretch_comp,     -- stretch: slopes multiply
+    ← Moves.lift_compose, ← Moves.lift_compose,     -- compose: the lines are one composite line
+    Moves.unstretch_neg_one]                        -- read: 1 − slope is the element
+```
+
+**2. A turn that ignores where the zero sits multiplies the slope** (`NoSharedZero.dial_rezero_slope`, page
+[4.4.29.32.1.2](../../4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_2__no-shared-zero/README.md),
+core result C119). This is axiom 6's form coming out of axiom 2's own zero.
+
+Before, after the first step, nine arithmetic rules and the solver:
+
+```lean
+  rw [rezero_is_mult (circK k) 0 (circK_zero k) T h v]
+  simp only [circK, Int.mul_add, Int.add_mul, Int.mul_one, Int.one_mul, Int.mul_assoc, Int.add_assoc]
+  grind
+```
+
+After: the map is a turn by its value at 0, and a turn's slope is the product of slopes.
+
+```lean
+  rw [← Moves.stretch_lift, rezero_is_mult (circK k) 0 (circK_zero k) T h v]   -- turn
+  exact Moves.stretch_turn k (T 0) v                                          -- lift, compose, stretch
+```
+
+Both theorems keep their names and statements; only the proofs changed.
+
+## The journey
+
+**1. What recurs.** The library has 5,118 theorems. Lean's arithmetic solver `grind` is called about 4,900 times
+(lines that use it), and `unfold circK` or `unfold circ` appears 395 times in 85 files: those proofs break the
+operation into a + b + k·ab and let the solver expand. The most cited named facts are the lifts: `circ_lift` (74 uses), `circK_lift` (54), then
+grouping, either order and zero. So the library already leans on one move, the lift, and otherwise mostly does
+arithmetic.
+
+**2. First try: the slope as the lift. A miss.** The classic lift sends a to its slope 1 + k·a, where composing
+becomes multiplying. But on dial 0 every slope is 1, so the slope forgets the element, and a proof that goes up to
+slopes can't come back down without dividing by k. That would mean one proof for k ≠ 0 and another for k = 0, the
+case split Brennan doesn't want.
+
+**3. The fix: the whole line.** Page 0.7 already had the answer. The element is the line y = (1 + k·a)·x + a, not
+only its slope, and the line keeps a as its intercept on every dial, dial 0 included. So `read` works everywhere, and
+"equal lines mean equal elements" (`by_lift`) needs no cancelling and no case on k. Composing lines is composing maps,
+so grouping is free. The arithmetic is done once, in 0.7's composition of two lines, and nowhere above it.
+
+**4. The rewrites.** Both compiled at the first try. The new proofs are longer (one line becomes four in the first),
+but every step names a move of the theory. That matches the earlier finding of
+[9.2.3](../9_2_3__proof-complexity/README.md), kept as a dead end: proofs through the operation don't come out
+shorter. This page doesn't aim for shorter; it aims for one language.
+
+## Moves that don't fit yet
+
+Kept because they bound the language:
+
+- **The helix as a logarithm, and counting by the argument principle.** Brennan's default proof model (Dec 9) is the
+  helix lift: take the log, track turning and stretch, count with the argument principle. Core Lean has no real or
+  complex logarithm, so only the discrete half is here: climbs add (`flatten`) and a climb's slope is the n-th power
+  (`stretch_climb`). The log itself and the count would need Mathlib (`Complex.log`, winding numbers), which is open.
+- **Swap across dials.** Lines on different dials don't commute: the order gap is b₁·b₂·(k₁ − k₂) (0.7, Lean
+  `order_gap_dials`). A proof that mixes dials can't use swap.
+- **Reading a particular dial.** Saying that on dial −1 a slope is 1 − a is a fact about the number −1, not a move;
+  it still takes one line of arithmetic (`stretch_lift_neg_one`).
+- **Order and counting steps.** About 1,000 lines of `omega` and the `Rat.mul_nonneg` family prove inequalities, and
+  `decide` checks finite cases. None of these is a move of the operation yet.
+
+## How to use it
+
+Import `FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves` and `open Moves`. For an identity between composites, start
+with `apply by_lift`, push `lift` through with `lift_compose`, move lines with `regroup`, `swap` and `collapse_left`
+or `collapse_right`, and finish when both sides match. For a slope fact, end with `stretch_comp` and `stretch_lift`.
+Write a comment after each group of rewrites naming the move.
+
+## Assumptions
+
+- The values form a commutative semiring (whole numbers, fractions, and anything with + and × that commute); the dial
+  −1 reads need minus (a commutative ring). Nothing smooth and no logarithms.
+- The moves are proved theorems, not new axioms; nothing in [docs/AXIOMS.md](../../../docs/AXIOMS.md) changes.
+- Only the two rewrites and the operation's own rules are redone in moves. Every other theorem is untouched.
+
+## Known vs new
+
+- **Known.** Elements as affine maps y = m·x + b, composition as the ax + b group, and the operation as multiplication
+  in the unitization of a ring (Jacobson's circle composition; the quasi-regular elements). Proving identities by
+  passing to a faithful representation is a standard technique.
+- **Reframing.** Naming those facts as a small closed set of proof moves, keeping the intercept so one proof covers
+  every dial with no division, and writing library proofs as chains of them.
+- **New here.** Nothing new as mathematics. The language is a way of writing.
