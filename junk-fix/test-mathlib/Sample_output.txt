@@ -1,0 +1,10 @@
+../junk-fix/test-mathlib/Sample.lean:18: jf_div_self_le: 1 junk value(s) [JF01], fix adds 1 hypothesis(es)
+../junk-fix/test-mathlib/Sample.lean:21: jf_log_abs': 2 junk value(s) [JF05,JF05], fix adds 2 hypothesis(es)
+../junk-fix/test-mathlib/Sample.lean:24: jf_inv_inv': 2 junk value(s) [JF02,JF02], fix adds 1 hypothesis(es)
+../junk-fix/test-mathlib/Sample.lean:27: jf_rpow_half: 2 junk value(s) [JF06,JF07], fix adds 1 hypothesis(es)
+../junk-fix/test-mathlib/Sample.lean:30: jf_deriv_neg': 2 junk value(s) [JF12,JF12], fix adds 2 hypothesis(es)
+../junk-fix/test-mathlib/Sample.lean:36: jf_zeta_ne: 1 junk value(s) [JF16], fix adds 1 hypothesis(es)
+../junk-fix/test-mathlib/Sample.lean:39: jf_tsum: 2 junk value(s) [JF14,JF14], fix adds 1 hypothesis(es)
+../junk-fix/test-mathlib/Sample.lean:40: jf_int: 2 junk value(s) [JF13,JF13], fix adds 1 hypothesis(es)
+../junk-fix/test-mathlib/Sample.lean:41: jf_sup: 2 junk value(s) [JF15,JF15], fix adds 2 hypothesis(es)
+summary: {"theorems": 9, "uses": 16, "hypotheses": 12, "inner": 0, "manual": 0, "chars": 420, "sigChars": 409, "byCode": {"JF01": 1, "JF02": 2, "JF05": 2, "JF06": 1, "JF07": 1, "JF12": 2, "JF13": 2, "JF14": 2, "JF15": 2, "JF16": 1}}

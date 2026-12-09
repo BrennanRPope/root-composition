@@ -115,7 +115,9 @@ python3 junk-fix/tools/junkfix.py --project PATH --inject --apply FILE.lean ... 
 `--project` is the Lean project the files belong to (the script runs `lake env lean` there and adds
 JunkFix's build folder to `LEAN_PATH`, so the project needs no change). `--inject` checks a file that
 doesn't import JunkFix, on a temporary copy, with no line moved. `--jsonl out.jsonl` saves every
-finding. `--style plain` changes how hypotheses are written. The exit code is 0 when no fixable
+finding. `--style plain` changes how hypotheses are written. `--build` (with `--apply`) then runs
+`lake build` on the whole project, because a new hypothesis can break proofs in other files that
+use the theorem. The exit code is 0 when no fixable
 warning is left and nothing new fails. Build JunkFix once first (`lake build` in this folder), with
 the same Lean version as the project.
 
@@ -167,7 +169,7 @@ no Mathlib.
 | `linter.junkFix.defs` | `false` | also checks definitions, not only theorems |
 | `linter.junkFix.discharge` | `true` | tries tactics on a guard before reporting it |
 | `linter.junkFix.tactics` | `"assumption \| omega \| positivity \| norm_num \| fun_prop"` | the tactics tried, in order |
-| `linter.junkFix.heartbeats` | `4000` | budget (thousands) for each tactic try |
+| `linter.junkFix.heartbeats` | `20000` | budget (thousands) for each tactic try |
 
 ## How much verbosity going junk-free costs
 
@@ -177,18 +179,21 @@ nothing changed in the repos):
 | Code base | Theorems | Flagged | Junk values reached | Hypotheses the fix adds | Characters added vs statement length |
 |---|---|---|---|---|---|
 | [lean-library](../lean-library/) (core Lean) | 5,143 | 167 (3.2%) | 252 | 190 (1.1 per flagged theorem; 10 more inside statements) | 5,350 vs 17,188 (31%) |
-| [lean-library-mathlib](../lean-library-mathlib/) | MATHLIB-PENDING | | | | |
+| [lean-library-mathlib](../lean-library-mathlib/) (FusedAlgebra, MathlibCandidates, ProofComplexity) | 1,714 | 52 (3.0%) | 79 | 57 (1.1 per flagged theorem, all auto-parameters; 3 more inside statements) | 2,471 vs 5,611 (44%) |
 | Reality Check, core layer (`RealityCheck/`, Lean 4.36.0) | 186 | 5 (2.7%) | 12 | 8 (1.6 per flagged theorem) | 183 vs 481 (38%) |
 
-Almost all the junk is division (JF01): 209 of the 252 uses in lean-library, all 12 in Reality
-Check. Truncated subtraction on ℕ is next (25).
+Almost all the junk is division (JF01): 209 of the 252 uses in lean-library, 51 of 79 in
+lean-library-mathlib, all 12 in Reality Check. Truncated subtraction on ℕ is next (25 in lean-library, 15 in lean-library-mathlib).
 
 So going junk-free costs about one hypothesis per flagged theorem, and most theorems need none.
 The real cost shows up later, in the proofs that use a theorem: applying all 159 lean-library fixes
-at once and rebuilding broke 12 of its files (47 errors), because existing proofs that call those
+at once and rebuilding broke 12 of its files (46 errors), because existing proofs that call those
 theorems now have to supply the new hypothesis, and `rw`/`simp` leave it as a side goal. Most new
 hypotheses in core Lean are plain ones (165 of 190), since `positivity` needs Mathlib; with Mathlib
-more of them become auto-parameters that callers don't see. The fix is cheapest when written with
+more of them become auto-parameters that callers don't see. That helps but doesn't end it: all 57
+lean-library-mathlib hypotheses came out as auto-parameters, and applying those 49 edits still broke
+5 files (19 errors), mostly where the caller's own context can't prove the guard (8 "could not
+synthesize default value", 4 `omega` failures, 4 `field_simp` nonzeroness failures). The fix is cheapest when written with
 a new theorem, not retrofitted onto an old one.
 
 ## Prior work
@@ -204,6 +209,9 @@ different thing: hand back the fix, ready to apply.
   JunkFix and goes further in judging them: it hides uses where the statement stays true at the
   junk value ("benign"), finds concrete counterexamples ("witnesses"), and refutes unproved
   statements by trying small values. On by default once imported. It doesn't write a fix either.
+
+JunkFix's code is its own, written for this repository: the two projects above were read for
+comparison and credit, and none of their code is used.
 
 What JunkFix adds: a count per theorem; one fix per theorem written as exact hypotheses after the
 last binder, preferring auto-parameters so callers don't see them; the same fix as a "Try this"
@@ -223,8 +231,9 @@ for the fix.
   `simp [t]` leave the guard as a side goal.
 - **Division and inverse are flagged on any type with a zero**, including `ℝ≥0∞`, where `1 / 0 = ⊤`
   is not junk in the usual sense. Expect some noise there.
-- **Retrofitting ripples into callers.** The fix command checks the file it changed, not the files
-  that use it. On lean-library, applying every fix broke 12 files downstream (see above).
+- **Retrofitting ripples into callers.** The fix command checks the file it changed, and with
+  `--build` the whole project, but it doesn't repair the callers. On lean-library, applying every
+  fix broke 12 files (see above).
 - **Some guards are true but not proved by the quick tactics.** In Reality Check, `D * D + 1 ≠ 0`
   over ℚ is always true, but core Lean has no `positivity`, so it is reported; and
   `geo x k - 1 ≠ 0` follows from a lemma the tactics don't know.
@@ -252,6 +261,10 @@ for the fix.
   offering it as a Lean "Try this" quick fix and as positioned JSON edits, the apply-and-recheck
   command, and the verbosity count. This is tooling, not mathematics, and has nothing to do with
   the operation in [docs/AXIOMS.md](../docs/AXIOMS.md).
+
+## License
+
+Apache 2.0, the same as this repository and Mathlib: see [LICENSE](LICENSE).
 
 ## Files
 

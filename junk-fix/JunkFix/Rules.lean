@@ -146,7 +146,14 @@ def neG (a b : Expr) (tac : Option String) : MetaM Guard := do
   return { prop := ← mkAppM ``Ne #[a, b], tactic := tac }
 
 def predG (n : Name) (args : Array Expr) (tac : Option String) : MetaM Guard := do
-  return { prop := ← mkAppM n args, tactic := tac }
+  let mut p ← mkAppM n args
+  -- Fill trailing optional arguments with their defaults (`Summable f` has a summation filter).
+  for _ in [0:4] do
+    let t ← whnfR (← inferType p)
+    let .forallE _ d _ _ := t | break
+    let some v := d.getOptParamDefault? | break
+    p := mkApp p v
+  return { prop := p, tactic := tac }
 
 /-- Match `e` against the rules. Never throws: a rule whose guard cannot be built here is skipped. -/
 def detect (e : Expr) : MetaM (Option Site) := do
@@ -235,9 +242,12 @@ def detect (e : Expr) : MetaM (Option Site) := do
       return mk "JF17" "degree of the zero polynomial" "Polynomial.natDegree 0 = 0"
         #[← neZero a[a.size - 1]!]
     -- Mathlib: analysis
-    | `deriv, 7 =>
+    | `deriv, n =>
+      -- The function and the point are the last two arguments; the instances before them have
+      -- changed between Mathlib versions.
+      if n < 3 then return none
       return mk "JF12" "derivative where not differentiable" "deriv f x = 0 when f is not differentiable at x"
-        #[← predG `DifferentiableAt #[a[0]!, a[5]!, a[6]!] (some "fun_prop")]
+        #[← predG `DifferentiableAt #[a[0]!, a[n - 2]!, a[n - 1]!] (some "fun_prop")]
     | `fderiv, _ =>
       if a.size < 3 then return none
       return mk "JF12" "derivative where not differentiable" "fderiv 𝕜 f x = 0 when f is not differentiable at x"

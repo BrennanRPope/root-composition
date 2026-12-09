@@ -27,7 +27,7 @@ register_option linter.junkFix.tactics : String := {
 }
 
 register_option linter.junkFix.heartbeats : Nat := {
-  defValue := 4000
+  defValue := 20000
   descr := "JunkFix: heartbeat budget (in thousands) for each tactic attempt on a guard."
 }
 
@@ -120,7 +120,8 @@ def tryTactic (goal : Expr) (tac : String) : TermElabM Bool := do
   let hb := linter.junkFix.heartbeats.get (← getOptions)
   withoutModifyingState do
     tryCatchRuntimeEx
-      (withTheReader Core.Context (fun c => { c with maxHeartbeats := hb * 1000 }) do
+      -- The budget counts from now: the command has already spent heartbeats elaborating.
+      (withCurrHeartbeats <| withTheReader Core.Context (fun c => { c with maxHeartbeats := hb * 1000 }) do
         let mv ← mkFreshExprMVar goal
         let gs ← Tactic.run mv.mvarId! (Tactic.evalTactic stx)
         unless gs.isEmpty do return false
@@ -133,12 +134,17 @@ def tacticList (opts : Options) : List String :=
     |>.filter (· ≠ "")
 
 /-- Does the guard hold here? -/
-def guardHolds (g : Expr) (discharge : Bool) : TermElabM Bool := do
+partial def guardHolds (g : Expr) (discharge : Bool) : TermElabM Bool := do
   if ← litGuard g then return true
   if ← matchesHyp g then return true
   if discharge then
     for t in tacticList (← getOptions) do
       if ← tryTactic g t then return true
+    -- On ℕ, `1 ≤ x` is `0 < x`, which `positivity` proves (`1 ≤ 2 ^ n`).
+    let g' ← whnfR g
+    if g'.isAppOfArity ``LE.le 4 && (← whnfR g'.getAppArgs[0]!).isConstOf ``Nat &&
+        g'.getAppArgs[2]!.nat? == some 1 then
+      return ← guardHolds (← mkAppM ``LT.lt #[mkNatLit 0, g'.getAppArgs[3]!]) discharge
   return false
 
 def ppOpts (o : Options) : Options :=

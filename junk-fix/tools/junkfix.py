@@ -14,6 +14,7 @@ Usage (run from the Lean project the files belong to):
                                               # (on a temporary copy; the file is not touched)
   python3 junkfix.py --jsonl out.jsonl ...    # also save every finding, one JSON per line
   python3 junkfix.py --style plain ...        # (h : 0 < x) instead of (h : 0 < x := by positivity)
+  python3 junkfix.py --apply --build ...      # then rebuild the whole project, callers included
 
 The script adds JunkFix's own build folder to LEAN_PATH, so the project needs no change: build
 JunkFix once (`lake build` in the junk-fix folder) with the same Lean version as the project.
@@ -63,7 +64,7 @@ def injected(text):
     return "import JunkFix\n" + text, 1
 
 
-def check(path, project, env, style, inject):
+def check(path, project, env, style, inject, extra=()):
     """Run the linter on one file. Returns (findings, errors)."""
     path = Path(path).resolve()
     target, shift, tmp = path, 0, None
@@ -75,6 +76,7 @@ def check(path, project, env, style, inject):
     cmd = ["lake", "env", "lean", "--json", "-Dweak.linter.junkFix=true"]
     if style:
         cmd.append(f"-Dweak.linter.junkFix.style={style}")
+    cmd += [f"-D{o}" for o in extra]
     cmd.append(str(target))
     try:
         out = subprocess.run(cmd, cwd=project, env=env, capture_output=True, text=True)
@@ -142,13 +144,18 @@ def main():
     ap.add_argument("--inject", action="store_true", help="check files that don't import JunkFix")
     ap.add_argument("--style", choices=["auto", "plain"], help="how new hypotheses are written")
     ap.add_argument("--jsonl", help="save every finding here, one JSON object per line")
+    ap.add_argument("-D", dest="opts", action="append", default=[], metavar="NAME=VALUE",
+                    help="pass a Lean option, as the project's lakefile would (repeatable)")
+    ap.add_argument("--build", action="store_true",
+                    help="after --apply, run `lake build` in the project, so proofs elsewhere that use "
+                         "a changed theorem are checked too")
     args = ap.parse_args()
 
     project = Path(args.project).resolve()
     env = dict(os.environ, LEAN_PATH=lean_path(project))
     allf, ok = [], True
     for file in args.files:
-        findings, errors = check(file, project, env, args.style, args.inject)
+        findings, errors = check(file, project, env, args.style, args.inject, args.opts)
         if errors:
             print(f"{file}: does not compile before fixing: {errors[0]}")
             ok = False
@@ -164,7 +171,7 @@ def main():
             if args.inject:
                 # The file never imported JunkFix, so check the fixed file on a fresh copy again.
                 pass
-            after, errs = check(file, project, env, args.style, args.inject)
+            after, errs = check(file, project, env, args.style, args.inject, args.opts)
             left = [f for f in after if f["edits"]]
             print(f"{file}: inserted {n} edit(s); after: {len(left)} fixable warning(s) left, "
                   f"{len(after)} warning(s) in all, {len(errs)} error(s)")
@@ -173,6 +180,13 @@ def main():
             ok = ok and not left and not errs
         elif any(f["edits"] for f in findings):
             ok = False
+    if args.apply and args.build:
+        out = subprocess.run(["lake", "build"], cwd=project, capture_output=True, text=True)
+        errs = [ln for ln in out.stdout.splitlines() if ln.startswith("error:") and ".lean:" in ln]
+        print(f"lake build: {'ok' if out.returncode == 0 else 'failed'}, {len(errs)} error(s)")
+        for e in errs[:20]:
+            print("  " + e)
+        ok = ok and out.returncode == 0
     if args.jsonl:
         with open(args.jsonl, "w", encoding="utf-8") as fh:
             for f in allf:
