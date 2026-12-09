@@ -19,6 +19,7 @@
     turn      compose with one fixed value (axiom 6's turn)               `turn`, `lift_turn`, `turn_turn`
     climb     n copies of a is the line of a applied n times              `lift_climb`
     flatten   climbs add: heights on the helix add                        `flatten`
+    carry     push the lift through a whole chain at once                 `carry` (tactic)
 
   The names follow the proof gallery's moves (9.2.2) where it had one: lift, regroup, swap, collapse, squash,
   flatten. Turn is axiom 6's word; climb is the gallery's "extrude" for powers, renamed for the helix picture.
@@ -191,5 +192,19 @@ theorem unstretch_neg_one (a : R) : 1 - stretch (lift (-1) a) = a := by
   rw [stretch_lift_neg_one]; grind
 
 end Ring
+
+/-! ## 4. carry: the lift goes through a whole chain at once
+
+  Added for Brennan's rule (Dec 9, 2026): "An[y] time the proof is longer, I think we might need to determine if
+  we are missing something [in] our theory". The first version of inclusion–exclusion in moves was four lines
+  against the original one-line `unfold circK; grind`, because it pushed the lift through one composition at a
+  time and read each letter's slope by hand. What was missing is that the lift respects a whole chain at
+  once: lift every element, compose every line, multiply every slope, in one move. `carry` is that move. It may
+  take extra rules, such as a dial's reading of a slope. -/
+
+syntax "carry" (" [" Lean.Parser.Tactic.simpLemma,* "]")? : tactic
+macro_rules
+  | `(tactic| carry) => `(tactic| simp only [Moves.lift_compose, Moves.stretch_comp])
+  | `(tactic| carry [$ls,*]) => `(tactic| simp only [Moves.lift_compose, Moves.stretch_comp, $ls,*])
 
 end Moves

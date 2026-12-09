@@ -12,9 +12,11 @@ part of the theory." And: proofs "might be longer, but they have the same langua
 compositions. 'Cause I mean, proofs themselves are composition or a chain of compositions."
 
 **The result.** Every element of the operation is a line, y = (1 + k·a)·x + a, and composing elements is composing
-lines. Eleven named moves on that picture are enough to prove the operation's identities as chains of its own steps,
+lines. Twelve named moves on that picture are enough to prove the operation's identities as chains of its own steps,
 with the ring arithmetic done once, in the line, instead of in every proof. Two library proofs that used to break the
-operation open are now chains of moves, and both compile.
+operation open are now chains of moves, and neither is longer than before: one went from three lines to two, the
+other is two steps, as before. The second got there only after a longer first try showed a move was missing
+(carry, below).
 
 Lean: [`Lean_9_2_5__ProofMoves.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__ProofMoves.lean),
 core Lean only, no `sorry`, built on page [0.7](../../0__trunk/0_7__slope-intercept/README.md)'s lines.
@@ -42,6 +44,7 @@ every dial.*
 | **turn** | compose with one fixed value: axiom 6's turn | `turn`, `lift_turn`, `turn_turn`, `stretch_turn` |
 | **climb** | n copies of a is a's line applied n times: n steps up the helix | `lift_climb`, `stretch_climb` |
 | **flatten** | climbs add: m steps then n steps is m + n steps | `flatten` |
+| **carry** | the lift goes through a whole chain at once: every line composed, every slope multiplied | `carry` (tactic) |
 
 The names follow the proof gallery's moves ([9.2.2](../9_2_2__proof-gallery/README.md)) where it had one: lift,
 regroup, swap, collapse, squash, flatten. Turn is axiom 6's word. Climb is the gallery's "extrude" for powers,
@@ -72,15 +75,15 @@ Before, the proof broke the operation open and let Lean's arithmetic solver expa
   unfold circK; grind
 ```
 
-After, it is a chain of moves: on dial −1 each 1 − x is a line's slope; slopes multiply as the lines compose; read
-back.
+After, it is two moves: read the whole chain as a slope on dial −1, then carry the lift through it, so the slopes
+multiply and each one reads as 1 − x.
 
 ```lean
-  rw [← Moves.stretch_lift_neg_one p, ← Moves.stretch_lift_neg_one q, ← Moves.stretch_lift_neg_one r,
-    ← Moves.stretch_comp, ← Moves.stretch_comp,     -- stretch: slopes multiply
-    ← Moves.lift_compose, ← Moves.lift_compose,     -- compose: the lines are one composite line
-    Moves.unstretch_neg_one]                        -- read: 1 − slope is the element
+  rw [← Moves.unstretch_neg_one (circK (-1) (circK (-1) p q) r)]   -- read: the element is 1 − its slope
+  carry [Moves.stretch_lift_neg_one]                               -- carry: slopes multiply, each is 1 − x
 ```
+
+The first version in moves was four lines (journey step 5); that length is what found `carry`.
 
 **2. A turn that ignores where the zero sits multiplies the slope** (`NoSharedZero.dial_rezero_slope`, page
 [4.4.29.32.1.2](../../4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_2__no-shared-zero/README.md),
@@ -121,10 +124,32 @@ only its slope, and the line keeps a as its intercept on every dial, dial 0 incl
 "equal lines mean equal elements" (`by_lift`) needs no cancelling and no case on k. Composing lines is composing maps,
 so grouping is free. The arithmetic is done once, in 0.7's composition of two lines, and nowhere above it.
 
-**4. The rewrites.** Both compiled at the first try. The new proofs are longer (one line becomes four in the first),
-but every step names a move of the theory. That matches the earlier finding of
-[9.2.3](../9_2_3__proof-complexity/README.md), kept as a dead end: proofs through the operation don't come out
-shorter. This page doesn't aim for shorter; it aims for one language.
+**4. The rewrites.** Both compiled at the first try. The turn proof got shorter, three lines to two: once the map is
+named a turn, its slope is one move (`stretch_turn`) and the nine arithmetic rules go. Inclusion–exclusion got longer,
+one line to four, pushing the lift through one composition at a time and reading each letter's slope by hand:
+
+```lean
+  rw [← Moves.stretch_lift_neg_one p, ← Moves.stretch_lift_neg_one q, ← Moves.stretch_lift_neg_one r,
+    ← Moves.stretch_comp, ← Moves.stretch_comp,     -- stretch: slopes multiply
+    ← Moves.lift_compose, ← Moves.lift_compose,     -- compose: the lines are one composite line
+    Moves.unstretch_neg_one]                        -- read: 1 − slope is the element
+```
+
+**5. Longer means something is missing.** Brennan, Dec 9, 2026: "An[y] time the proof is longer, I think we might need
+to determine if we are missing something [in] our theory" The four lines came from two places: the lift went through
+the chain one composition at a time, and each of p, q, r was read on dial −1 separately. Both are one fact said
+three times: the lift respects a whole chain, not just one composition. Named as a move, **carry** (lift every
+element, compose every line, multiply every slope, in one step), the proof is two steps, the same count as the
+original `unfold circK; grind`. So the miss was a missing move, not a missing idea in the operation: carry is
+`lift_compose` and `stretch_comp` used as often as the chain needs.
+
+How it was measured: steps (tactic calls) before and after. Proof-term size was tried and dropped: `grind` hides its
+work in helper lemmas, so the original's term (90 nodes) looks smaller than it is, while the moves versions spell
+everything out (389 nodes with four lines, 288 with carry). The turn proof's term did shrink honestly, 280 nodes to
+182, since neither version leans on `grind` for the main step.
+
+This doesn't overturn [9.2.3](../9_2_3__proof-complexity/README.md)'s dead end: proofs through the operation still
+don't come out shorter in general. Here they come out no longer, once the right move is named.
 
 ## Moves that don't fit yet
 
@@ -134,17 +159,22 @@ Kept because they bound the language:
   helix lift: take the log, track turning and stretch, count with the argument principle. Core Lean has no real or
   complex logarithm, so only the discrete half is here: climbs add (`flatten`) and a climb's slope is the n-th power
   (`stretch_climb`). The log itself and the count would need Mathlib (`Complex.log`, winding numbers), which is open.
+  Checked as a cure for the longer proof (step 5), the log is the wrong tool: Mathlib's `Real.log_mul` needs both
+  factors nonzero, and on dial −1 the slope 1 − p is zero at p = 1, the wall. A log proof of inclusion–exclusion
+  would need p, q, r ≠ 1, a case split where the line proof has none. Carry closed the gap without it. This was
+  reasoned from Mathlib's statements, not built: a Mathlib build wasn't run here.
 - **Swap across dials.** Lines on different dials don't commute: the order gap is b₁·b₂·(k₁ − k₂) (0.7, Lean
   `order_gap_dials`). A proof that mixes dials can't use swap.
 - **Reading a particular dial.** Saying that on dial −1 a slope is 1 − a is a fact about the number −1, not a move;
-  it still takes one line of arithmetic (`stretch_lift_neg_one`).
+  it still takes one line of arithmetic (`stretch_lift_neg_one`). With carry it rides along as an extra rule
+  instead of costing a line per letter.
 - **Order and counting steps.** About 1,000 lines of `omega` and the `Rat.mul_nonneg` family prove inequalities, and
   `decide` checks finite cases. None of these is a move of the operation yet.
 
 ## How to use it
 
 Import `FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves` and `open Moves`. For an identity between composites, start
-with `apply by_lift`, push `lift` through with `lift_compose`, move lines with `regroup`, `swap` and `collapse_left`
+with `apply by_lift`, push `lift` through with `lift_compose` (or `carry` for a whole chain), move lines with `regroup`, `swap` and `collapse_left`
 or `collapse_right`, and finish when both sides match. For a slope fact, end with `stretch_comp` and `stretch_lift`.
 Write a comment after each group of rewrites naming the move.
 

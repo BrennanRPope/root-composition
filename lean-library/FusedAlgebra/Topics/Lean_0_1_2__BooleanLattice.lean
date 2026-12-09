@@ -31,11 +31,9 @@ theorem chain4_corners (k a b c d : R) :
     independent events happens. -/
 theorem incl_excl3 (p q r : R) :
     circK (-1) (circK (-1) p q) r = 1 - (1 - p) * (1 - q) * (1 - r) := by
-  -- In moves (9.2.5): on dial −1 each 1 − x is a slope; slopes multiply as the lines compose; read back.
-  rw [← Moves.stretch_lift_neg_one p, ← Moves.stretch_lift_neg_one q, ← Moves.stretch_lift_neg_one r,
-    ← Moves.stretch_comp, ← Moves.stretch_comp,     -- stretch: slopes multiply
-    ← Moves.lift_compose, ← Moves.lift_compose,     -- compose: the lines are one composite line
-    Moves.unstretch_neg_one]                        -- read: 1 − slope is the element
+  -- In moves (9.2.5): read the whole thing as a slope on dial −1, then carry the lift through the chain.
+  rw [← Moves.unstretch_neg_one (circK (-1) (circK (-1) p q) r)]   -- read: the element is 1 − its slope
+  carry [Moves.stretch_lift_neg_one]                               -- carry: slopes multiply, each is 1 − x
 
 /-- The plane's law (x + y + k·xy)/(1 − d·xy) with k = α + β and d = αβ turns into
     multiplication under x ↦ (1 + αx)/(1 + βx). Stated cross-multiplied, so it
