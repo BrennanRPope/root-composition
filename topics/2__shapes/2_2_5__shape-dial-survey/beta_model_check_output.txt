@@ -1,0 +1,16 @@
+K  M(1.5, 2.5, w): zeros with Re w > 0 in box = 0.0  (C <= 2A)
+K  M(1.5, 3.0, w): zeros with Re w > 0 in box = 0.0  (C <= 2A)
+K  M(1.5, 3.5, w): zeros with Re w > 0 in box = 36.0  (C > 2A)
+K  M(3, 5, w): zeros with Re w > 0 in box = 0.0  (C <= 2A)
+K  M(3, 6, w): zeros with Re w > 0 in box = -0.0  (C <= 2A)
+K  M(3, 7, w): zeros with Re w > 0 in box = 34.0  (C > 2A)
+K  M(2, 4.5, w): zeros with Re w > 0 in box = 36.0  (C > 2A)
+S  (t(1-t))^0.5 on [0.0, 1]: zeros with Re w > 0 in box = -0.0
+S  (t(1-t))^0.5 on [0.2, 1]: zeros with Re w > 0 in box = 36.0
+S  (t(1-t))^0.5 on [0.5, 1]: zeros with Re w > 0 in box = 22.0
+S  (t(1-t))^2.0 on [0.0, 1]: zeros with Re w > 0 in box = 0.0
+S  (t(1-t))^2.0 on [0.2, 1]: zeros with Re w > 0 in box = 36.0
+S  (t(1-t))^2.0 on [0.5, 1]: zeros with Re w > 0 in box = 22.0
+K1 Beta model: no bad-side zeros exactly when a <= p: PASS
+S1 a good weight times an increasing step can fail: PASS
+2 of 2 pass

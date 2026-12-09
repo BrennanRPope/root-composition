@@ -1365,6 +1365,35 @@ Pólya (1918) and Titchmarsh (1926), and the link between zeros below the line a
 Lecture 27). The curve for this weight, and its reading of the cutoff a ≤ p with the boundary height (p − 1)·log p,
 are ours (novelty unsure).
 
+### N3, toward a strong Lean proof. What stands in the way
+
+Brennan, Dec 9, 2026: "I'd like to create a strong proof in lean." So the aim is now the cutoff proved in Lean, with
+only classical results cited. **Short answer: the holding range 1 < a ≤ p has no proof yet, on paper or in Lean, so a
+paper proof comes first. One reduction makes it look tractable.**
+
+- **The Beta model.** The slope is g = a·p·x^(p−1)·(1 − x^p)^(a−1). Drop the smooth factor ((1 − x^p)/(1 − x))^(a−1),
+  which is positive and equals 1 to p across the interval, and what is left, x^(p−1)·(1 − x)^(a−1), has Kummer's
+  function M(p, p + a, iz) as its transform. For M(A, C, w) the question becomes "no zeros with Re w > 0", and
+  numerically that holds exactly when C ≤ 2A, which is a ≤ p (`beta_model_check.py`, K1). At C = 2A the zeros sit on
+  the line (Bessel functions). So in the model the cutoff says: **the slope may vanish at the rim no faster than at
+  the centre.** I have not found this half-plane statement for Kummer's function in print yet. It reads like a
+  classical fact, so its source still needs finding before it counts as known.
+- **A miss kept.** A natural way to go from the model to the real weight would be "a good weight times an increasing
+  factor stays good", since the dropped factor rises. That is false in general. A good symmetric weight cut to
+  [c, 1], which is the same as multiplying by an increasing step, puts zeros on the bad side for every c > 0 tried
+  (`beta_model_check.py`, S1). So the step from the model to g has to use the factor's actual shape, not only that it rises.
+- **In Lean.** Mathlib has the maximum principle and Phragmén–Lindelöf on half-planes, but not Hadamard
+  factorisation, Kummer's function or Bessel functions with their zeros. A proof that works by integration by parts
+  and explicit bounds, as Pólya's 1918 argument does, would suit Lean far better than one through special functions.
+  The large-zero formula above can be given explicit error bounds the same way.
+
+**Assumptions.** Numerical only: argument-principle counts on the box 0.01 < Re w < 40, |Im w| < 120 or 150, with
+mpmath for M and Gauss–Jacobi quadrature for the cut weights.
+
+**Known vs new.** Kummer's function and its integral form are classical (DLMF 13.4.1). The half-plane statement
+for C ≤ 2A is unconfirmed: it may be classical, and the source is still being looked for. The reading of the cutoff
+as rim order against centre order is ours. The cut-weight counterexamples are routine but kept as a bound.
+
 ### N3, the wall test. Why a must stay at or below p
 
 Asked by Brennan (Dec 8, 2026), on two routes to proving the rule: "Try both". Route 2 was to read the rim of the ball as
@@ -1484,6 +1513,7 @@ Every numerical fit or search now ends with a cheap exact step, and its cost is 
 - `hb_check.py` → `hb_check.json`, `hb_check_output.txt`: the every-p starting point (s·G = Im F, Hermite–Biehler, no zeros of F below the real line across the top strip, zero heights). `figures_hb.py` → figure 30.
 - `wall_check.py` → `wall_check.json`, `wall_check_output.txt`: the wall test (k as a rescaling, path stopped short of the wall, the rim-order test with (1 − x²)^b). `figures_wall.py` → figure 31.
 - `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangPolya.lean`: the base case from Pólya 1918 (Pólya's theorem cited, the rest proved). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangCompose.lean`: the climb as one more composition.
+- `beta_model_check.py` → `beta_model_check_output.txt`: the Beta (Kummer) model of the slope, and cut weights that fail (2 checks).
 - `zero_curve_check.py` → `zero_curve_check_output.txt`: where the slope transform's zeros sit, against the curve (3 checks). `figures_zero_curve.py` → `figures/fig32-lee-yang-zero-curve.png`.
 - `hb_ineq_check.py` → `hb_ineq_check_output.txt`: the Hermite–Biehler inequality on a grid (2 checks). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangHB.lean`: the holding half from that inequality, in Lean.
 
