@@ -226,12 +226,32 @@ written down, does an item become a bound.
 - **Order and counting steps.** About 1,000 lines of `omega` and the `Rat.mul_nonneg` family prove inequalities, and
   `decide` checks finite cases. None of these is a move of the operation yet; not yet tried.
 
+## One written form
+
+Brennan, Dec 9, 2026 (call), asked whether the moves should settle on one written form: "Yes, 100%. I would love to
+have it have that worked out as part of our offering or product". Before this, the library wrote the same
+operation several ways: the core `circK k a b`, rung one's `circ a b`, the turn `turn k c v`, and nine local copies
+in files that write the operation out so they stand alone. The one form is:
+
+- an element is the operator `circK k a b` (written a ◯[k] b), rung one included as `circK 1`;
+- a slope is `1 + k * a`, and an intercept is the element itself.
+
+`moves_normalize` rewrites a goal into that form and does nothing else. Its rules carry the `moves_norm` mark,
+declared alone in `Lean_9_2_5__MovesNorm`. ProofMoves marks `circ = circK 1`, the turn, the standalone rung-one
+copies, and the slope and intercept of a lifted line. `Lean_9_2_5__MovesBridges` adds one `rfl` bridge for each
+local copy (FreshLook, EIPi, Tunnelling, AlgebraicJoint, ReadingsFromCore, TurnsBuilt and its clock,
+NoSharedZero's two), so those files stay standalone and still meet the rest in one form. Two copies get no bridge:
+PathNames' and TurnsBuilt's rung-one `circ` are written over rings that need not commute, so they are the
+non-commuting operation rather than copies of this one. Copies on matrices, number levels and the Hopf
+truncations are other operations built the same way.
+
 ## How to use it
 
 Import `FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves` and `open Moves`. For an identity between composites, start
 with `apply by_lift`, push `lift` through with `lift_compose` (or `carry` for a whole chain), move lines with `regroup`, `swap` and `collapse_left`
 or `collapse_right`, and finish when both sides match. For a slope fact, end with `stretch_comp` and `stretch_lift`.
-Write a comment after each group of rewrites naming the move.
+Write a comment after each group of rewrites naming the move. To bring a goal stated with a local copy, rung
+one's `circ` or a turn into the one form, start with `moves_normalize`.
 
 ## Assumptions
 

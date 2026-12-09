@@ -44,6 +44,8 @@
 
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept
+import FusedAlgebra.Foundations.Lean_0_4_3__RungOneSemiring
+import FusedAlgebra.Foundations.Lean_9_2_5__MovesNorm
 
 namespace Moves
 
@@ -260,5 +262,41 @@ syntax "carry" (" [" Lean.Parser.Tactic.simpLemma,* "]")? : tactic
 macro_rules
   | `(tactic| carry) => `(tactic| simp only [Moves.lift_compose, Moves.stretch_comp])
   | `(tactic| carry [$ls,*]) => `(tactic| simp only [Moves.lift_compose, Moves.stretch_comp, $ls,*])
+
+/-! ## 5. One written form
+
+  Brennan, Dec 9, 2026 (call): "Yes, 100%. I would love to have it have that worked out as part of our
+  offering or product". The moves state their results in one form: an element is the operator `circK k a b`,
+  a slope is `1 + k * a`. The lemmas below carry the `moves_norm` mark (declared in
+  `Lean_9_2_5__MovesNorm`), and `moves_normalize` rewrites a goal into that form. Files that keep a local copy
+  of the operation add their own `moves_norm` bridge, so every copy lands on the same definition. -/
+
+section NormalForm
+variable {R : Type} [CommSemiring R]
+
+/-- Rung one is dial 1: the old `circ` is written as `circK 1`. -/
+@[moves_norm] theorem norm_circ (a b : R) : circ a b = circK 1 a b := (circK_one a b).symm
+
+/-- The rung-one standalone copy (page 0.4.3) is the core `circ`, and so `circK 1`. -/
+@[moves_norm] theorem norm_rungOne_circ (a b : R) : RungOne.circ a b = circK 1 a b :=
+  (circK_one a b).symm
+
+/-- A turn is the operator with the fixed value second. -/
+@[moves_norm] theorem norm_turn (k c v : R) : turn k c v = circK k v c := rfl
+
+attribute [moves_norm] stretch_lift read_lift
+
+end NormalForm
+
+section NormalFormField
+variable {K : Type} [Field K]
+
+/-- The dial copy in the standalone rung-one file is the core operator. -/
+@[moves_norm] theorem norm_rungOne_circK (k a b : K) : RungOne.circK k a b = circK k a b := rfl
+
+end NormalFormField
+
+/-- **moves_normalize**: rewrite a goal into the one written form (the `moves_norm` set), and nothing else. -/
+macro "moves_normalize" : tactic => `(tactic| simp only [moves_norm])
 
 end Moves
