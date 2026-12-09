@@ -11,7 +11,13 @@ B4 kept miss: W is the cosine transform of m(d) = int (s + t - 1) c(s) c(t) over
    decreasing but not convex near d = 0, so Polya's convexity test for positive cosine transforms does not apply.
 B5 the axis energy: Y W' + C W = (p - a)/2 |V|^2 + Re(conj(V) D) holds exactly (C = p + a, D as in B3), so Y^C W rises
    wherever the right side is positive. Kept miss: at p = 2, a = 1.8 the right side goes negative near y = 9 while W
-   itself stays positive, so the energy is not monotone there and does not prove the winding."""
+   itself stays positive, so the energy is not monotone there and does not prove the winding.
+B6 the root-factor route: multiplying the weight by (t - z) keeps the winding one way when Re z <= 1/2 and can break it
+   when Re z > 1/2; the roots of h(t) = (1 - t^p)/(1 - t) have Re <= 1/2 for whole-number p up to 6 (one crosses at
+   p = 7); and multiplying the model weight by h's roots one at a time (p = 5, a = 3) keeps the winding one way at
+   every stage. This is the numerical side of the Gauss-Lucas proof for whole-number p <= 6 and whole-number a <= p.
+B7 kept miss: a rising multiplier is not enough. Beta(3,2) times a sharp doubling (width 0.005) has zeros in Re w > 0;
+   a smooth doubling (width 0.1) and h itself have none."""
 import numpy as np
 from scipy.special import roots_jacobi
 from scipy.integrate import quad
@@ -78,4 +84,34 @@ Yv = np.linspace(0.01, 30, 6000); V, Wv, R = axis_parts(2, 1.8, Yv)
 ok5 = err < 1e-8 and R.min() < 0 and Wv.min() > 0
 print(f"B5 identity error {err:.1e}; p = 2, a = 1.8: right side least {R.min():.3g} at y = {Yv[R.argmin()]:.1f}, W least {Wv.min():.3g}")
 print(f"B5 the axis energy holds exactly but is not monotone near the edge: {'PASS' if ok5 else 'FAIL'}")
-print(f"{int(ok1) + int(ok2) + int(mn3 < 0) + int(ok4) + int(ok5)} of 5 pass")
+def turning_w(t, wt, Y):
+    s = t - 0.5; E = np.exp(1j*np.outer(Y, s)); V = E @ wt; dV = (E*(1j*s)) @ wt
+    return np.imag(np.conj(V)*dV)/np.abs(V)**2
+Y6 = np.concatenate([np.linspace(1e-3, 60, 6000), np.linspace(60, 400, 6000)])
+tb, wb = rule(3, 2, real=False)          # Beta(3,2): weight t^2 (1 - t)
+inside = [0.4 + 0.3j, 0.5 + 0.8j, -1 + 2j, 0.5 + 0.05j]; outside = [0.8 + 0.3j, 0.95 + 0.1j]
+mi = [turning_w(tb, wb*(tb - z), Y6).min() for z in inside]; mo = [turning_w(tb, wb*(tb - z), Y6).min() for z in outside]
+print("B6 Beta(3,2) times (t - z), least winding speed: " + ", ".join(f"z = {z}: {m:.3g}" for z, m in zip(inside + outside, mi + mo)))
+reroot = {p: max(np.cos(2*np.pi*k/p) for k in range(1, p)) for p in range(2, 10)}
+print("B6 largest Re of a root of h, whole-number p: " + ", ".join(f"p = {p}: {r:.3f}" for p, r in reroot.items()))
+tm, wm = rule(5, 3, real=False); roots = [np.exp(2j*np.pi*k/5) for k in range(1, 5)]*2; stages = []; wcur = wm.astype(complex)
+for z in roots:
+    wcur = wcur*(tm - z); stages.append(turning_w(tm, wcur, Y6).min())
+print("B6 p = 5, a = 3, model times h's roots one at a time, least speed per stage: " + ", ".join(f"{m:.3g}" for m in stages))
+ok6 = min(mi) > 0 and max(mo) < 0 and all(reroot[p] <= 0.5 + 1e-12 for p in range(2, 7)) and reroot[7] > 0.5 and min(stages) > 0
+print(f"B6 root factors with Re z <= 1/2 keep the winding one way, and h's roots qualify for p <= 6: {'PASS' if ok6 else 'FAIL'}")
+
+def wind(f, R, Yb, n):
+    u = np.linspace(0, 1, n)
+    path = np.concatenate([0.01 + (R - 0.01)*u - 1j*Yb, R + 1j*(-Yb + 2*Yb*u), R - (R - 0.01)*u + 1j*Yb, 0.01 + 1j*(Yb - 2*Yb*u)])
+    v = np.array([f(w) for w in path]); return int(round(float(np.sum(np.angle(v[1:]/v[:-1]))/(2*np.pi))))
+sig = lambda u: 1/(1 + np.exp(-u))
+tb2, wb2 = rule(3, 2, real=False, n=2000)
+Phi = lambda m: (lambda z: np.exp(z*tb2) @ (wb2*m(tb2)))
+z_sharp = wind(Phi(lambda t: 1 + sig((t - 0.5)/0.005)), 40, 150, 20000)
+z_smooth = wind(Phi(lambda t: 1 + sig((t - 0.5)/0.1)), 40, 150, 20000)
+z_h = wind(Phi(lambda t: 1 + t + t*t), 40, 150, 20000)
+print(f"B7 zeros of Beta(3,2) x multiplier in 0 < Re w < 40, |Im w| < 150: sharp doubling {z_sharp}, smooth doubling {z_smooth}, h for p = 3 {z_h}")
+ok7 = z_sharp > 0 and z_smooth == 0 and z_h == 0
+print(f"B7 rising is not enough, the multiplier must rise gently: {'PASS' if ok7 else 'FAIL'}")
+print(f"{int(ok1) + int(ok2) + int(mn3 < 0) + int(ok4) + int(ok5) + int(ok6) + int(ok7)} of 7 pass")

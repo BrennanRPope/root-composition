@@ -1479,7 +1479,8 @@ we know (novelty unsure). Label: **derived** for the model statement in Lean; th
 
 Brennan, Dec 9, 2026, choosing the next step: "Main and bridge." **Short answer: the bridge from the Kummer model to
 the real weight now comes down to one statement on the imaginary axis, and that statement holds in every test
-(`bridge_check.py`, 5 of 5 pass). It is not proved yet.** The statement: for the real slope weight c(t) = t^(p−1)(1 − t^p)^(a−1) with 0 < a < p,
+(`bridge_check.py`, 7 of 7 pass). It is proved for whole-number p ≤ 6 and whole-number a ≤ p (below), and open for the
+rest.** The statement: for the real slope weight c(t) = t^(p−1)(1 − t^p)^(a−1) with 0 < a < p,
 the centred transform V(iy) = ∫₀¹ c(t) e^(iy(t − 1/2)) dt winds one way as y runs along the axis.
 
 How the problem shrank to the boundary. This is the argument-principle half of the helix lift: count the zeros in the
@@ -1530,18 +1531,62 @@ with what broke:
   (harmless) and leaves (p − a)/2 + Re(D/V) unchanged. The real condition is narrower and exact: **the winding can only
   stall at a point where W = 0 and the right side is not positive.** At a stall the arrow's speed and its position line
   up (V′ is a real multiple of V). Ruling that out is the step still missing.
-- *What the bridge is worth, plainly.* Zero-free on the axis for every a < p is equivalent to the holding half itself
-  (step 2 runs both ways), so the bridge doesn't make the problem smaller. It moves it from the half-plane to one line.
-  For 1.1 ≤ p ≤ 8 the winding already follows from the interval-arithmetic proof on this page. What it would add is one
-  proof for every p.
+- *What the bridge is worth, plainly.* Zero-free on the axis for every a < p is equivalent to the Hermite–Biehler
+  inequality (step 2 runs both ways), and that inequality implies the holding half but is stronger than it: at even p
+  past the cutoff (p = 2, a = 3 in B2) the winding reverses while the zeros of G stay real. So the bridge doesn't make
+  the problem smaller. It moves it from the half-plane to one line. For 1.1 ≤ p ≤ 8 the winding already follows from
+  the interval-arithmetic proof on this page. What it would add is one proof for every p.
+
+**Keep going (Dec 9, evening).** Brennan: "Keep going", with the note to try the other approaches before calling
+anything a limit. **Short answer: the bridge is now proved for whole-number p from 2 to 6 and whole-number a from 1 to
+p, by one argument, and the numbers show exactly why that argument stops at p = 7. Fractional a is still open.**
+
+- *Rising weights (Pólya, Eneström–Kakeya).* A weight that only rises gives a transform with no zeros in the right
+  half-plane. The real weight rises only when a ≤ 1, so this covers a ≤ 1 (already known, and on this page). It can't be
+  stretched: the weight is 0 at t = 1 once a > 1, and no smoothing or tilting makes such a weight rise to the end.
+- *Rising multipliers (B7, a kept miss).* The real weight is the model weight times h(t)^(a−1), with
+  h(t) = (1 − t^p)/(1 − t), and h rises. Rising is not enough: the model Beta(3, 2) times a sharp doubling at t = 1/2
+  has 22 zeros in the test box, while a gentle doubling, and h itself, have none. So any proof has to use how gently h
+  rises, not only that it rises.
+- *Root factors (B6), the step that works.* Multiplying the weight by (t − ζ) turns V into V′ − ηV, with
+  η = ζ − 1/2. The winding speed on the axis is the real part of V′/V. If that is positive along the axis it stays
+  positive in the whole right half-plane (it is a harmonic function that tends to 1/2 far out), so V′/V can never equal
+  η there when Re η ≤ 0, that is, when Re ζ ≤ 1/2. That is Laguerre's form of the Gauss–Lucas theorem, and with
+  Hurwitz's theorem it passes to the limit: the functions whose zeros all lie in the closed left half-plane and that
+  are limits of such polynomials (de Branges's Pólya class, turned a quarter) stay in that class under V ↦ V′ − ηV.
+  In the numbers, roots with Re ζ ≤ 1/2 keep the winding one way and roots past 1/2 break it (least speed −0.96 for
+  ζ = 0.8 + 0.3i).
+- *Where the start comes from.* The Lean energy for the model, read on the axis (w = iy), says Re(V′/V) > 0 there
+  whenever a < p. So the model sits in that class, and at a = p it does too, as a limit.
+- *The proof for whole numbers.* For whole-number p, h(t) is the product of (t − ω) over the p-th roots of 1 other
+  than 1. Their real parts are at most cos(2π/p), which is at most 1/2 exactly when p ≤ 6. For whole-number a the
+  real weight is the model weight times h^(a−1), a product of such factors, so each factor is one step V ↦ V′ − ηV with
+  Re η ≤ 0. The winding stays one way at every stage, so the real weight's transform has no zeros in Re w > 0, and by
+  the Hermite–Biehler step G has only real zeros. B6 follows the stages for p = 5, a = 3: eight factors, least speed
+  rising from 0.13 to 0.21.
+- *Why it stops at p = 7.* At p = 7 the root e^(2πi/7) has real part 0.62, past 1/2. The real weight is still fine there
+  (B1, and the interval proof), so this is the argument's edge, not the theorem's.
+- *Why it stops at fractional a.* For fractional a the factor h^(a−1) is a fractional power. Writing it as a limit of
+  root factors needs whole numbers of roots, and the numbers show its log-slope is a positive mix of root kernels with
+  Re ζ ≤ 1/2 only in fractional amounts (an NNLS fit, exact to 10⁻¹¹ at p = 3, a = 2, failing past p = 7). Writing a
+  fractional power as a mix of single steps doesn't work either: each single step is a sharp rise, the B7 miss.
+
+So the step still missing, stated sharply: **does multiplying by h^β, 0 < β < 1, keep a weight in the class?** For
+whole numbers the answer is yes by Gauss–Lucas. In every test it is yes for fractions too.
 
 **Assumptions.** p > 1, 0 < a < p, a and p real. Steps 2, 3 and 5 use classical tools that are cited, not proved here:
 the argument principle and Hurwitz's theorem, and Watson's lemma for the endpoint sizes. Step 1 is the Lean theorem.
-Step 4 is checked numerically only (Gauss–Jacobi quadrature, y ≤ 400).
+Step 4 is checked numerically only (Gauss–Jacobi quadrature, y ≤ 400), except for whole-number p ≤ 6 and
+whole-number a ≤ p, where it is proved on paper from the Lean model energy plus three cited classical facts: Laguerre's
+form of Gauss–Lucas, Hurwitz's theorem, and de Branges's description of the Pólya class as limits of polynomials (with
+the Phragmén–Lindelöf principle for the step from the axis to the half-plane). That paper proof is not in Lean.
 
 **Known vs new.** Counting zeros by continuation and boundary winding is classical. Reducing this Lee–Yang cutoff to
 a one-way winding of V on the imaginary axis, and the pattern that the winding is slowest at the start, are ours as
-far as we know (novelty unsure, not searched).
+far as we know (novelty unsure, not searched). Laguerre's lemma, the Gauss–Lucas theorem and the Pólya class are
+classical; using them to carry the model to the real weight through the roots of h, and the edge at p = 7, are ours
+(novelty unsure). At p = 2 the result is weaker than what's known: there G is a Bessel function and is real-rooted for
+every a.
 
 ### N3, the wall test. Why a must stay at or below p
 
@@ -1663,7 +1708,8 @@ Every numerical fit or search now ends with a cheap exact step, and its cost is 
 - `wall_check.py` → `wall_check.json`, `wall_check_output.txt`: the wall test (k as a rescaling, path stopped short of the wall, the rim-order test with (1 − x²)^b). `figures_wall.py` → figure 31.
 - `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangPolya.lean`: the base case from Pólya 1918 (Pólya's theorem cited, the rest proved). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangCompose.lean`: the climb as one more composition.
 - `beta_model_check.py` → `beta_model_check_output.txt`: the Beta (Kummer) model of the slope, and cut weights that fail (2 checks).
-- `bridge_check.py` → `bridge_check_output.txt`: the bridge to the real weight: one-way winding on the imaginary axis, its reversal past the cutoff, and two kept misses, and the axis energy identity with where it breaks (5 checks).
+- `bridge_check.py` → `bridge_check_output.txt`: the bridge to the real weight: one-way winding on the imaginary axis, its reversal past the cutoff, and two kept misses, the axis energy identity with where it breaks, the root-factor route that proves whole-number p ≤ 6, and the
+rising-multiplier miss (7 checks).
 - `zero_curve_check.py` → `zero_curve_check_output.txt`: where the slope transform's zeros sit, against the curve (3 checks). `figures_zero_curve.py` → `figures/fig32-lee-yang-zero-curve.png`.
 - `hb_ineq_check.py` → `hb_ineq_check_output.txt`: the Hermite–Biehler inequality on a grid (2 checks). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangHB.lean`: the holding half from that inequality, in Lean.
 

@@ -45,4 +45,10 @@ B4 m(d) for p = 2, a = 2: positive True, decreasing True, convex False
 B4 Polya's convexity test does not apply: PASS
 B5 identity error 1.9e-11; p = 2, a = 1.8: right side least -1.33e-06 at y = 9.4, W least 5.66e-06
 B5 the axis energy holds exactly but is not monotone near the edge: PASS
-5 of 5 pass
+B6 Beta(3,2) times (t - z), least winding speed: z = (0.4+0.3j): 0.162, z = (0.5+0.8j): 0.106, z = (-1+2j): 0.11, z = (0.5+0.05j): 0.187, z = (0.8+0.3j): -0.955, z = (0.95+0.1j): -3.04
+B6 largest Re of a root of h, whole-number p: p = 2: -1.000, p = 3: -0.500, p = 4: 0.000, p = 5: 0.309, p = 6: 0.500, p = 7: 0.623, p = 8: 0.707, p = 9: 0.766
+B6 p = 5, a = 3, model times h's roots one at a time, least speed per stage: 0.133, 0.149, 0.163, 0.17, 0.178, 0.192, 0.204, 0.21
+B6 root factors with Re z <= 1/2 keep the winding one way, and h's roots qualify for p <= 6: PASS
+B7 zeros of Beta(3,2) x multiplier in 0 < Re w < 40, |Im w| < 150: sharp doubling 22, smooth doubling 0, h for p = 3 0
+B7 rising is not enough, the multiplier must rise gently: PASS
+7 of 7 pass
