@@ -9,6 +9,28 @@ them, what led to it as far as we can tell, what we tried, and how it came out, 
 the idea was already in print, so that nobody reads a match with the literature as a discovery. Context marked
 *(guess)* is our reconstruction, not something he said. Newest first; add an entry whenever a hunch steers the work.
 
+## Dec 9, 2026
+
+### Winding, then the helix lift, as the default way to prove things
+
+- *His words (voice call, Dec 9, about 16:50 UTC; cleaned up from speech recognition):* "I'd like the idea of using a
+  winding style proof for almost everything we're doing. Just because that's kind of what root composition really is",
+  "I feel like it should be a preferred proof model"; then, wanting more than winding, "I want something a little more
+  generic than a winding style proof", "my main idea for time is having it be a helix", and "I'd like to say that as
+  ... what I wanna use ... as the default because it seems a little bit more general." Earlier: "an elegant solution
+  would just be one proof for the whole range."
+- *Context:* the Lee–Yang cutoff a ≤ p had just been proved on paper for the Kummer model by Hille's ray identity, and
+  the question was how to put it in Lean. *(guess)* The ray identity looked like a turning count, which is what the
+  operation's slopes do when composed.
+- *Tried:* rewrote the model proof as a helix lift: follow the arrow M₀(r w₀) along a ray, track its turning and its
+  stretch in one energy, and read the cutoff off the sign
+  ([2.2.5](../topics/2__shapes/2_2_5__shape-dial-survey/README.md), section "the Kummer model in Lean").
+- *How it came out:* **worked for the model.** One argument covers every a ≤ p, the edge a = p included, and it is
+  proved in Lean (`MathlibMap.LeeYangWinding.mom_ne_zero`). The bridge from the model to the real weight is still open.
+- *Known:* turning and argument-principle proofs of zero-free regions are classical (Hille 1922 for this kind of
+  function); the energy form used here is likely ours. Making it the default proof style is a working choice, not a
+  result.
+
 ## Dec 8, 2026
 
 ### The right view makes real zeros obvious (Chebyshev)

@@ -1434,6 +1434,47 @@ theorems in the complex domain"), and so are Kummer's and Whittaker's functions.
 κ ≤ 0 is already in print is unconfirmed, and it may well be. Using it to give a Lee–Yang-type cutoff a ≤ p for the
 incomplete Beta weight is ours (novelty unsure).
 
+### N3, the Kummer model in Lean. One helix-lift argument for the whole range a ≤ p
+
+Brennan, Dec 9, 2026 (call), on how to prove things here: "I'd like the idea of using a winding style proof for almost
+everything we're doing. Just because that's kind of what root composition really is", and, wanting something more
+general than winding, "I'd like to say that as ... what I wanna use ... as the default." **Short answer: the model's
+half of the cutoff is now proved in Lean, by one argument that covers every a ≤ p, the edge a = p included.**
+`MathlibMap.LeeYangWinding.mom_ne_zero` (Mathlib, standard axioms only) says the model transform
+M₀(w) = ∫₀¹ t^(p−1)(1 − t)^(a−1) e^(wt) dt has no zeros with Re w > 0 when a ≤ p, and none on the imaginary axis either
+when a < p.
+
+The argument is a helix lift. Walk out along the ray r ↦ r·w₀ and follow the arrow u(r) = M₀(r·w₀). Lifted to the
+helix (log u), it does two things: it stretches (|u|²) and it turns (its turning speed is Im(ū u′)/|u|²). Put
+
+E(r) = r^C e^(−r x₀) (Im(ū u′) − (y₀/2)|u|²),  with C = p + a and w₀ = x₀ + i y₀.
+
+E(0) = 0, and E(1) = 0 if w₀ is a zero. Kummer's three-term relation, w M₂ + (C − w) M₁ − p M₀ = 0, which Lean proves by
+one integration by parts, makes the slope of E come out as
+
+E′(r) = y₀ · e^(−r x₀) |u|² ( (x₀/2) r^C + ((p − a)/2) r^(C−1) ),
+
+and the bracket is positive for r > 0 when x₀ > 0 and a ≤ p, or x₀ ≥ 0 and a < p. So E rises (or falls) the whole way
+unless y₀ = 0, and can't return to zero: a zero must be real, and on the real axis M₀ is a positive integral. **The
+cutoff is the sign of the stretch term: p − a is how much faster the weight dies at the centre than at the rim.** No
+case split at a = p is needed: there the stretch term drops out and the turning term x₀/2 alone keeps the sign.
+
+- **Lean pieces** (`MathlibMap/LeeYangWinding.lean`): `hasDerivAt_mom` (differentiate under the integral),
+  `kummer_rel` (the three-term relation), `energy_alg` (the slope of E from the relation), `mom_real_pos`, and
+  `mom_ne_zero`. No differential equation is solved and no special-function fact is imported.
+- **Compared with Hille's proof** (section above): the same balance, but read straight off the three-term relation,
+  so Lean needs only calculus on one ray.
+
+**Assumptions.** p ≥ 1, a > 0. The Lean theorem is the zero-free half-plane for the model. Two steps are not in this
+file: (1) from "no zeros with Re w > 0" to "the cosine transform has only real zeros", the classical Hermite–Biehler /
+Phragmén–Lindelöf step, cited, not proved here; (2) the bridge from the model to the real Lee–Yang weight, which is
+open (section "toward a strong Lean proof").
+
+**Known vs new.** The half-plane statement agrees with Hille's method (classical, 1922); whether it is in print as
+stated is unconfirmed. The energy E taken directly from the three-term relation, and its Lean proof, are ours as far as
+we know (novelty unsure). Label: **derived** for the model statement in Lean; the full Lee–Yang cutoff stays
+**partly derived** until the bridge is done.
+
 ### N3, the wall test. Why a must stay at or below p
 
 Asked by Brennan (Dec 8, 2026), on two routes to proving the rule: "Try both". Route 2 was to read the rim of the ball as
