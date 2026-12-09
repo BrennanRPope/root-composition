@@ -1,0 +1,46 @@
+B1 p = 1.5, a = 0.30: least turning speed on the axis = 0.321
+B1 p = 1.5, a = 0.70: least turning speed on the axis = 0.175
+B1 p = 1.5, a = 1.00: least turning speed on the axis = 0.1
+B1 p = 1.5, a = 1.25: least turning speed on the axis = 0.0515
+B1 p = 1.5, a = 1.40: least turning speed on the axis = 0.0268
+B1 p = 1.5, a = 1.50: least turning speed on the axis = 0.0117
+B1 p = 2, a = 0.30: least turning speed on the axis = 0.354
+B1 p = 2, a = 0.70: least turning speed on the axis = 0.231
+B1 p = 2, a = 1.00: least turning speed on the axis = 0.167
+B1 p = 2, a = 1.50: least turning speed on the axis = 0.089
+B1 p = 2, a = 1.90: least turning speed on the axis = 0.0432
+B1 p = 2, a = 2.00: least turning speed on the axis = 0.0333
+B1 p = 2.5, a = 0.30: least turning speed on the axis = 0.376
+B1 p = 2.5, a = 0.70: least turning speed on the axis = 0.27
+B1 p = 2.5, a = 1.00: least turning speed on the axis = 0.214
+B1 p = 2.5, a = 1.75: least turning speed on the axis = 0.119
+B1 p = 2.5, a = 2.40: least turning speed on the axis = 0.0635
+B1 p = 2.5, a = 2.50: least turning speed on the axis = 0.0564
+B1 p = 3, a = 0.30: least turning speed on the axis = 0.393
+B1 p = 3, a = 0.70: least turning speed on the axis = 0.3
+B1 p = 3, a = 1.00: least turning speed on the axis = 0.25
+B1 p = 3, a = 2.00: least turning speed on the axis = 0.143
+B1 p = 3, a = 2.90: least turning speed on the axis = 0.0839
+B1 p = 3, a = 3.00: least turning speed on the axis = 0.0786
+B1 p = 4, a = 0.30: least turning speed on the axis = 0.415
+B1 p = 4, a = 0.70: least turning speed on the axis = 0.341
+B1 p = 4, a = 1.00: least turning speed on the axis = 0.3
+B1 p = 4, a = 2.50: least turning speed on the axis = 0.181
+B1 p = 4, a = 3.90: least turning speed on the axis = 0.121
+B1 p = 4, a = 4.00: least turning speed on the axis = 0.118
+B1 p = 5, a = 0.30: least turning speed on the axis = 0.43
+B1 p = 5, a = 0.70: least turning speed on the axis = 0.367
+B1 p = 5, a = 1.00: least turning speed on the axis = 0.333
+B1 p = 5, a = 3.00: least turning speed on the axis = 0.21
+B1 p = 5, a = 4.90: least turning speed on the axis = 0.153
+B1 p = 5, a = 5.00: least turning speed on the axis = 0.15
+B1 the boundary helix winds one way for a <= p: PASS
+B2 p = 2, a = 3.0: winding reverses first at y = 0.0
+B2 p = 3, a = 4.0: winding reverses first at y = 80.1
+B2 p = 2, a = 2.5: winding reverses first at y = 0.0
+B2 past the cutoff the winding reverses: PASS
+B3 model energy on the real weight, p = 2, a = 2, Re w = 0.05: least slope = -0.164
+B3 the model's energy does not carry over (slope goes negative): PASS
+B4 m(d) for p = 2, a = 2: positive True, decreasing True, convex False
+B4 Polya's convexity test does not apply: PASS
+4 of 4 pass
