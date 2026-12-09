@@ -60,6 +60,10 @@ open MathlibMap
 #print axioms MathlibMap.LeeYang.Toolkit.ofPolyaSine
 #print axioms MathlibMap.LeeYang.wt_succ_eq_circK
 #print axioms MathlibMap.LeeYang.wt_nat_eq_mpow
+#check @MathlibMap.LeeYang.HermiteBiehler
+#print axioms MathlibMap.LeeYang.slopeFT_sub_neg
+#print axioms MathlibMap.LeeYang.holds_of_hermiteBiehler
+#print axioms MathlibMap.LeeYang.holds_band_of_hermiteBiehler
 #print axioms MathlibMap.FaceDial.poly_subset_shape
 #print axioms MathlibMap.FaceDial.face_le_of_mem_shape
 #print axioms MathlibMap.FaceDial.iInter_shape

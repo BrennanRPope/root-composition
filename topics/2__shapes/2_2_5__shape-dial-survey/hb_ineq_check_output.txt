@@ -1,0 +1,18 @@
+p=1.5 a=0.6: min rel gap +1.409e-03 at z=0.000+0.001j
+p=1.5 a=1.0: min rel gap +1.199e-03 at z=0.000+0.001j
+p=1.5 a=1.4: min rel gap +1.053e-03 at z=0.000+0.001j
+p=1.5 a=1.5: min rel gap +1.023e-03 at z=0.000+0.001j
+p=1.5 a=1.7: min rel gap -1.218e+01 at z=-33.300+0.400j
+p=1.5 a=2.0: min rel gap -6.548e+01 at z=-46.300+1.400j
+p=3.0 a=1.0: min rel gap +1.499e-03 at z=0.000+0.001j
+p=3.0 a=2.0: min rel gap +1.285e-03 at z=0.000+0.001j
+p=3.0 a=2.9: min rel gap +1.167e-03 at z=0.000+0.001j
+p=3.0 a=3.0: min rel gap +1.156e-03 at z=0.000+0.001j
+p=3.0 a=3.5: min rel gap +1.108e-03 at z=0.000+0.001j
+p=3.0 a=5.0: min rel gap -1.766e+01 at z=78.100+1.800j
+p=4.0 a=3.0: min rel gap +1.312e-03 at z=0.000+0.001j
+p=4.0 a=5.0: min rel gap +1.176e-03 at z=0.000+0.001j
+p=4.0 a=8.0: min rel gap -1.504e+01 at z=77.100+1.000j
+H1 inequality holds at every a <= p tested: PASS
+H2 inequality fails above p (1.5/1.7, 3/5, even 4/8): PASS
+2 of 2 pass

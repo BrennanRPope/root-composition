@@ -1301,6 +1301,33 @@ from Pólya's end" above is a re-derivation of a known result; and **p = 1 is ve
 Mittag-Leffler function E_(1/2)(z; a + 2) (Popov and Sedletskii; unconfirmed, the papers were paywalled). What may be new
 is the rule at non-even p other than 1.
 
+### N3, the Hermite–Biehler route in Lean. The holding half as one inequality
+
+Next, on the climb (Dec 9, 2026). Rather than formalise Krein's theorem for the climb, there is a shorter route.
+**Short answer: in Lean, the holding half at any (p, a) now follows from one inequality, with no base case, climb or
+alternation certificates needed. The inequality itself is not proved.** Let F(z) = ∫₀¹ g(x) e^(izx) dx be the Fourier
+transform of the weight's slope g (the same g as in the base case). The integration by parts above gives
+z·G(z) = (F(z) − F(−z))/(2i). If |F(z)| < |F(−z)| whenever Im z > 0 (F is Hermite–Biehler), then a zero of G off the
+line would need F(z) = F(−z), which the strict inequality forbids in either half-plane.
+
+- **Proved in Lean** ([`LeeYangHB.lean`](../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangHB.lean), standard
+  axioms only, built locally against Mathlib): `slopeFT_sub_neg` (the identity above), `holds_of_hermiteBiehler`, and
+  `holds_band_of_hermiteBiehler` (the whole band 0 ≤ a ≤ p from the inequality for 0 < a ≤ p).
+- **Checked numerically** (`hb_ineq_check.py`, **2 of 2 pass**). The inequality holds at every a ≤ p tested (p = 1.5,
+  3, 4) and fails above p, including at even p = 4, a = 8, where G still has only real zeros (Pólya 1927). So the
+  inequality marks the cutoff a ≤ p at every p, and even p only escapes it through a different mechanism. At p = 3,
+  a = 3.5 the failure lies past the search window, as in the wall test.
+- **What it means.** Proving |F(z)| < |F(−z)| in the upper half-plane for a ≤ p would prove the holding half at every
+  p at once, including the open range past 8. For a ≤ 1, where g rises, it is the continuous Eneström–Kakeya setting
+  that Pólya used. The open question is now one inequality about one function.
+
+**Assumptions.** None in the Lean deduction. The numerical check uses 600-point Gauss–Jacobi quadrature on a grid of
+the upper half-plane (|Re z| ≤ 80, 0 < Im z ≤ 4).
+
+**Known vs new.** The Hermite–Biehler theorem and the idea that real zeros of Im F follow from it are classical
+(Levin, Lectures on Entire Functions, Lecture 27). Using it for this weight, and the observation that the inequality
+switches off exactly at a = p, are ours (novelty unsure).
+
 ### N3, the wall test. Why a must stay at or below p
 
 Asked by Brennan (Dec 8, 2026), on two routes to proving the rule: "Try both". Route 2 was to read the rim of the ball as
@@ -1420,6 +1447,7 @@ Every numerical fit or search now ends with a cheap exact step, and its cost is 
 - `hb_check.py` → `hb_check.json`, `hb_check_output.txt`: the every-p starting point (s·G = Im F, Hermite–Biehler, no zeros of F below the real line across the top strip, zero heights). `figures_hb.py` → figure 30.
 - `wall_check.py` → `wall_check.json`, `wall_check_output.txt`: the wall test (k as a rescaling, path stopped short of the wall, the rim-order test with (1 − x²)^b). `figures_wall.py` → figure 31.
 - `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangPolya.lean`: the base case from Pólya 1918 (Pólya's theorem cited, the rest proved). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangCompose.lean`: the climb as one more composition.
+- `hb_ineq_check.py` → `hb_ineq_check_output.txt`: the Hermite–Biehler inequality on a grid (2 checks). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangHB.lean`: the holding half from that inequality, in Lean.
 
 ## References
 
