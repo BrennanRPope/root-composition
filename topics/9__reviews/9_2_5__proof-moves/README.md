@@ -545,6 +545,16 @@ async goes into the language itself. `try_moves` could also run its tries in par
 saved state and changes nothing when it fails, so the tries are independent, and the first in list order that closes
 the goal would win. That is not built; it waits until speed matters.
 
+## Showcase: known proofs in the moves (Dec 10)
+
+[9.2.5.2](9_2_5_2__showcase/README.md) writes seven known theorems in the moves and sets each beside a plain proof:
+three with a picture (odd numbers make squares, Pythagoras by rearrangement, the winding proof of the fundamental
+theorem of algebra, the last as a move chain with the analysis as hypotheses) and four standard ones (the geometric
+series, Cauchy–Schwarz in the plane, AM–GM, √2). The moves help in five; in AM–GM and √2 they help nowhere, and
+Cauchy–Schwarz comes out longer than the plain proof. Those three name the missing moves: **drop a part**,
+**discriminant reading** and **descent**. Slide, zoom, unwrap and morph, built the same day from the Three.js round,
+are on [9.2.5.1](9_2_5_1__borrowed-operations/README.md).
+
 ## Every move, its use count and an example (generated)
 
 Brennan, Dec 10, 2026 (call): "we need to have a use count, like, built in", "how many times we've depended on a
@@ -589,23 +599,23 @@ camera or its helix while the proof is written.
 | read | query | move | 6 | 1 | lift | `example (k a : Int) : read (lift k a) = a := read_lift k a` |
 | turn | camera | move | 5 | 3 | lift, regroup, by_lift | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := turn_turn k c d v` |
 | swap | camera | move | 4 | 1 | lift | `example (k a b : Int) : lift k a ⊚ lift k b = lift k b ⊚ lift k a := swap k a b` |
+| split | both | shortcut | 4 | 0 | the operation alone | `example (z w : Rat × Rat) : size2 (cmul z w) = size2 z * size2 w := size2_cmul z w` |
 | circ_ac | camera | tactic | 3 | 0 | the operation alone | `example (k a b c : Int) : circK k a (circK k b c) = circK k c (circK k b a) := by circ_ac` |
 | carry | both | tactic | 3 | 0 | the operation alone | `example (k a b : Int) : stretch (lift k (circK k a b)) = stretch (lift k a) * stretch (lift k b) := by carry` |
 | climb | camera | move | 3 | 1 | lift | `example (k a : Int) (n : Nat) : lift k (wpow k a n) = Aff.iter (lift k a) n := lift_climb k a n` |
 | test after | rule | move | 3 | 4 | lift, by_lift, turn | `example (k a b : Int) (h : lift k a = lift k b) : a = b := test_after_eq (lift_keeps_eq k) h` |
 | swap across | camera | shortcut | 3 | 0 | the operation alone | `example (f g : Aff Int) : f ⊚ g = g ⊚ f ↔ cross (arrow f) (arrow g) = 0 := comm_iff_cross f g` |
+| morph | query | candidate | 3 | 1 | unwrap | `example (p : Int) (n : Nat) (P Q : Nat → Int) (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q) (hL : Leash p n P Q) : turnSum p n Q = turnSum p n P := morph hp hP hQ hL` |
 | by_slopes | both | tactic | 2 | 4 | lift, stretch, turn | `example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by by_slopes` |
 | collapse | camera | move | 2 | 0 | the operation alone | `example (f : Aff Int) : Aff.id ⊚ f = f := collapse_left f` |
 | apply | query | move | 2 | 2 | lift, read | `example (k a b : Int) : circK k a b = (lift k a).apply b := compose_apply k a b` |
 | solve | query | move | 2 | 2 | read, stretch | `example (f : Aff Rat) (c : Rat) (h : stretch f ≠ 0) : f.apply ((c - read f) / stretch f) = c := solve f c h` |
 | unnest | camera | candidate | 2 | 2 | fold, map | `example (k a b c d e : Int) : fold k (unnest id [[a, b], [c], [d, e]]) = fold k [fold k [a, b], fold k [c], fold k [d, e]] := unnest_fold k id _` |
 | probe | query | candidate | 2 | 3 | fold, stretch_compose | `example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 := (probe_wall (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩` |
-| morph | query | candidate | 2 | 1 | unwrap | `example (p : Int) (n : Nat) (P Q : Nat → Int) (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q) (hL : Leash p n P Q) : turnSum p n Q = turnSum p n P := morph hp hP hQ hL` |
 | moves_normalize | camera | tactic | 1 | 0 | the operation alone | `example (a b : Int) : circ a b = circK 1 a b := by moves_normalize` |
 | absorb | query | move | 1 | 3 | lift, stretch, apply | `example (k a b : Int) (h : stretch (lift k a) = 0) : circK k a b = a := absorb h b` |
 | flatten | camera | move | 1 | 3 | collapse, lift, regroup, climb, by_lift | `example (k a : Int) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := flatten k a m n` |
 | join | query | shortcut | 1 | 3 | fold, stretch_compose | `example (N : Size Int) (l : List Int) : N.n (chain 1 l) ≤ chain (1 : Rat) (l.map N.n) := chain_bound N l` |
-| split | both | shortcut | 1 | 0 | the operation alone | `example (z w : Rat × Rat) : size2 (cmul z w) = size2 z * size2 w := size2_cmul z w` |
 | is unimodal | query | shortcut | 1 | 0 | the operation alone | `example (t d : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1)) (hd : ∀ i, 0 < d i ↔ t i < T) : IsUnimodal d := is_unimodal t d T ht hd` |
 | bound by peak | query | shortcut | 1 | 1 | is unimodal | `example (d S : Nat → Rat) (hu : IsUnimodal d) (hS : ∀ i, S (i + 1) = S i + d i) (i n : Nat) (hi : d i ≤ 0) : S (i + n) ≤ S i := (bound_by_peak d S hu hS).2 i hi n` |
 | GROUP BY | query | shortcut | 1 | 1 | fold | `example (k : Int) (l : List Int) : chain k l = layers k l l.length := chain_groupBy k l` |

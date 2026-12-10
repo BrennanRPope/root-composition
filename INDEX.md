@@ -846,6 +846,7 @@ Folder: [topics/9__reviews/](topics/9__reviews/).
 | **9.2.4-S** | Common patterns pass | [folder](topics/9__reviews/9_2_4__patterns/) |
 | **9.2.5-W** | Proof moves: a proof language made of the operation's own steps | [folder](topics/9__reviews/9_2_5__proof-moves/) |
 | **9.2.5.1-W** | Borrowed operations: a draft catalogue of proof moves from functional, SQL and shader languages | [folder](topics/9__reviews/9_2_5__proof-moves/9_2_5_1__borrowed-operations/) |
+| **9.2.5.2-W** | Showcase: known proofs written in the moves, and where the moves don't help | [folder](topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/) |
 
 ### 9.3 Leads and honesty ledgers
 
