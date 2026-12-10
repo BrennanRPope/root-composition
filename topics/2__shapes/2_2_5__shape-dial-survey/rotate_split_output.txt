@@ -1,0 +1,20 @@
+PASS R1 F_g(s) = F_g(ws) + J(s), J along the chord from w to 1 | max relative gap 2.2e-16
+PASS R2 inside the circle for every case with 2.2 <= p <= 20 (largest 0.808); fails toward p = 2 and past p = 20
+  p = 2.05  a = 2.05  largest |corner/rest| = 3.318 at s = 5.79
+  p = 2.1   a = 2.1   largest |corner/rest| = 1.694 at s = 6.06
+  p = 2.2   a = 2.2   largest |corner/rest| = 0.808 at s = 6.32
+  p = 2.5   a = 2.5   largest |corner/rest| = 0.305 at s = 7.12
+  p = 3     a = 3     largest |corner/rest| = 0.216 at s = 3.14
+  p = 3.3   a = 3.3   largest |corner/rest| = 0.194 at s = 3.14
+  p = 3.6   a = 3.6   largest |corner/rest| = 0.180 at s = 3.14
+  p = 3.9   a = 3.9   largest |corner/rest| = 0.172 at s = 3.14
+  p = 4.5   a = 4.5   largest |corner/rest| = 0.168 at s = 3.14
+  p = 6     a = 6     largest |corner/rest| = 0.188 at s = 3.14
+  p = 10    a = 10    largest |corner/rest| = 0.326 at s = 3.14
+  p = 15    a = 15    largest |corner/rest| = 0.549 at s = 3.14
+  p = 20    a = 20    largest |corner/rest| = 0.790 at s = 3.14
+  p = 30    a = 30    largest |corner/rest| = 1.289 at s = 3.14
+  p = 3     a = 2     largest |corner/rest| = 0.188 at s = 3.14
+  p = 3.8   a = 2     largest |corner/rest| = 0.136 at s = 3.14
+  p = 10    a = 9     largest |corner/rest| = 0.320 at s = 3.14
+2 of 2 pass
