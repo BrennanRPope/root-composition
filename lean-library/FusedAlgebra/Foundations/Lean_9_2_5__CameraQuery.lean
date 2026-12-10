@@ -7,7 +7,7 @@
   around." He agreed to having the split written into the proof language.
 
   * A **query move** asks the data a question and leaves the shape alone: it reads a number (an intercept, a slope,
-    an order gap) or answers yes or no (is unimodal, do two lines commute), or bounds a value (bound by peak, join).
+    an order gap) or answers yes or no (is unimodal, do two lines commute), or bounds a value (yield bound by peak, join).
   * A **camera move** changes how a shape is seen without changing the shape: lifting numbers to lines, regrouping,
     setting a helix's stretch aside. The rule (the coordinator's condition, which he heard and agreed to): **a
     camera move must say which property it keeps**, because it only counts in a proof if it keeps what is being

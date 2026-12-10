@@ -1903,7 +1903,7 @@ true |Im u| at ρ_e for three tilts φ, all under the edge curve.
   cell [y₁, y₂] the two monotonicities give H ≤ h(τ(y₁), y₂); with 2,080 cells the largest bound is 1.951.
 - *The correction term is small.* M = min((λ_e − 1)·LΔ/4, ζ(3)T³) is under 0.95: the first form is under L/2, so
   under 0.95 when L ≤ 1.9, and when L > 1.9 the second is under ζ(3)·(π/3.8)³ = 0.68. So τ + ε < 2 + 0.95 < π.
-- *What it means:* link 1 (the one-hump step, now named `is_unimodal` plus `bound_by_peak` on the proof-language page,
+- *What it means:* link 1 (the one-hump step, now named `is_unimodal` plus `bound_by_peak` (renamed `yield_bound_by_peak` on Dec 10) on the proof-language page,
   9.2.5) holds at every p > 1, not just p ≥ 50, so the chain's only numerical parts are the integrals of the majorants
   and the sampling in s. *Misses, kept:* a first try put a crude closed form on the edge (T ≤ min(y/x, π/2)/L) and got
   2.46, too loose once the correction term is added; and the small-y end can't use log(1 + z) ≤ z, which overshoots 2

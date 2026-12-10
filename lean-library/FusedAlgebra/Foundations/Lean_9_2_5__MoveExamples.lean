@@ -142,9 +142,17 @@ example (r c s : Rat) : (r * c) * (r * c) - (r * s) * (r * s) = r * r * cos2 c s
 example (t d : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1)) (hd : ∀ i, 0 < d i ↔ t i < T) :
     IsUnimodal d := is_unimodal t d T ht hd
 
--- move: bound by peak | query | shortcut | Moves.Shortcuts.bound_by_peak
+-- move: yield bound by peak | query | shortcut | Moves.Shortcuts.yield_bound_by_peak
 example (d S : Nat → Rat) (hu : IsUnimodal d) (hS : ∀ i, S (i + 1) = S i + d i) (i n : Nat) (hi : d i ≤ 0) :
-    S (i + n) ≤ S i := (bound_by_peak d S hu hS).2 i hi n
+    S (i + n) ≤ S i := (yield_bound_by_peak d S hu hS).2 i hi n
+
+-- move: is end peaked | query | candidate | Moves.Shortcuts.is_end_peaked, def:IsEndPeaked, def:IsValley
+example (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i) (hv : IsValley d) (a b : Nat) : IsEndPeaked S a b :=
+  is_end_peaked S d hS hv a b
+
+-- move: yield bound by end | query | candidate | Moves.Shortcuts.yield_bound_by_end
+example (S : Nat → Rat) (a b : Nat) (M : Rat) (he : IsEndPeaked S a b) (ha : S a ≤ M) (hb : S b ≤ M) (i : Nat)
+    (h1 : a ≤ i) (h2 : i ≤ b) : S i ≤ M := yield_bound_by_end he ha hb i h1 h2
 
 -- move: GROUP BY | query | shortcut | Moves.Borrowed.chain_groupBy, def:layers
 example (k : Int) (l : List Int) : chain k l = layers k l l.length := chain_groupBy k l

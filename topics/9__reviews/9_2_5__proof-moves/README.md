@@ -378,16 +378,31 @@ right: all of them are moves over fractions, in
 | split | a number as turn and stretch: stretches multiply, turns compose by multiplying arrows, no logarithm | Lee–Yang throughout; split then join is its "lift-and-join" | `size2_cmul`, `turn_cmul`, `relative_turn` |
 | bend | curvature = stretch × cos(2 × turn); with the turn as an arrow (c, s), cos(2 × turn) = c² − s², and a turn bound is a curvature bound | Lee–Yang: the curvature link, both sides of the saddle | `bend_double`, `bend_relative`, `bend_from_turn` |
 | is unimodal | the test: the slope changes sign at most once, which a turn that moves one way guarantees | Lee–Yang: unimodality on both sides of the saddle | `IsUnimodal`, `is_unimodal` |
-| bound by peak | the step that uses the test: the values rise up to the peak and fall after it, so the peak bounds them | the same | `bound_by_peak` (in steps) |
+| yield bound by peak | the step that uses the test: the values rise up to the peak and fall after it, so the peak bounds them | the same | `yield_bound_by_peak` (in steps; `bound_by_peak` until Dec 10) |
+| is end peaked, yield bound by end (candidates) | the mirror pair: slopes that fall then rise put the largest value at an end; then the larger end bounds the range | not yet used | `IsEndPeaked`, `is_end_peaked`, `yield_bound_by_end` |
 | `swap_middle` | regroup, swap, regroup | four-element regroupings | already named; `by_lines` plus one swap does it too |
 | GROUP BY, swap across | expand by layers; swap lines on two dials with a shift | the open items above | [9.2.5.1](9_2_5_1__borrowed-operations/README.md) |
 
-Names are verbs or tests (Brennan, Dec 10: "It should be a verb"). Is unimodal and bound by peak were first one
+Names are verbs or tests (Brennan, Dec 10: "It should be a verb"). Is unimodal and yield bound by peak were first one
 move, "one hump" (`one_sign_change`, `one_hump`); on his "Split it that way" they became a true-or-false test and the
 step that uses it, so each move does one thing.
 
+**Naming scheme (Brennan, Dec 10, call).** Three kinds of name, each saying what the move does:
+
+- `is_` for a yes-or-no test (`is_unimodal`, `is_end_peaked`).
+- `yield_` for a move that changes no shape and hands back a proved fact to assemble later, as a proof step yields a
+  fact (the turnstile ⊢). His words: "I think yield ... means a lot to me ... from my math days", and on its other
+  meaning in Python, "this is all about math, so I think we're okay". `yield_` is kept for those moves only.
+- A plain verb for a move that changes the shape (bend, split, slide, morph).
+
+He also asked for names that say the quality, the way `is_unimodal` does, over generic verbs (on pin: "the pin verb is
+throwing me off"). Under the scheme `bound_by_peak` became `yield_bound_by_peak`, and two candidates joined at 0 uses:
+**is end peaked** (the largest value of a range sits at an end: `IsEndPeaked`, proved from a valley-shaped run of
+slopes, `IsValley`) and **yield bound by end** (after that test, a bound at both ends bounds the whole range,
+`yield_bound_by_end`). Other moves that may fit `is_` or `yield_` are listed for his yes before any rename.
+
 What stays outside core Lean is not a move but calculus about one particular function: that sinh along the Lee–Yang
-ray really has curvature stretch × cos(2 × turn), and the derivative form of bound by peak (the mean value theorem). Core
+ray really has curvature stretch × cos(2 × turn), and the derivative form of yield bound by peak (the mean value theorem). Core
 Lean has no real numbers, so it can't state those; they would come from Mathlib, as the real-number limit of the
 fraction moves.
 
@@ -468,7 +483,7 @@ One is more about the actual data in the shapes, and the other one is more about
 the split as part of the language, he said "I feel like that's right."
 
 - A **query move** asks the data a question and leaves the shape alone. It reads a number (an intercept, a slope, an
-  order gap), answers yes or no (is unimodal, do two lines commute), or bounds a value (bound by peak, join).
+  order gap), answers yes or no (is unimodal, do two lines commute), or bounds a value (yield bound by peak, join).
 - A **camera move** changes how a shape is seen, or moves it, without changing what is tested. **Rule: every camera
   move says which property it keeps**, because it counts in a proof only if it keeps what is being tested. In
   Lean ([`Lean_9_2_5__CameraQuery.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__CameraQuery.lean))
@@ -492,7 +507,7 @@ These were the "translations" of the SQL reading above; the comparisons there ar
 | stretch | the slope. It loses equality: on dial 0 every line has slope 1 (`stretch_drops_eq`) |
 | cross, `comm_iff_cross`, `comm_iff_same_dial`, `undoes_iff` | the order gap; do two lines commute; does one undo the other |
 | absorb, solve, shrink | what a slope-0 line does to the rest; which input gives c; the undoing line's slope |
-| is unimodal, bound by peak | does the slope change sign at most once; then the peak bounds every value |
+| is unimodal, yield bound by peak | does the slope change sign at most once; then the peak bounds every value |
 | join, `chain_bound`, bend | bounds on a chain, from bounds on its links; curvature from a turn bound |
 | GROUP BY | what each layer of the expansion adds up to (it is an equation too, so it borders on camera) |
 
@@ -626,7 +641,7 @@ camera or its helix while the proof is written.
 | flatten | camera | move | 1 | 3 | collapse, lift, regroup, climb, by_lift | `example (k a : Int) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := flatten k a m n` |
 | join | query | shortcut | 1 | 3 | fold, stretch_compose | `example (N : Size Int) (l : List Int) : N.n (chain 1 l) ≤ chain (1 : Rat) (l.map N.n) := chain_bound N l` |
 | is unimodal | query | shortcut | 1 | 0 | the operation alone | `example (t d : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1)) (hd : ∀ i, 0 < d i ↔ t i < T) : IsUnimodal d := is_unimodal t d T ht hd` |
-| bound by peak | query | shortcut | 1 | 1 | is unimodal | `example (d S : Nat → Rat) (hu : IsUnimodal d) (hS : ∀ i, S (i + 1) = S i + d i) (i n : Nat) (hi : d i ≤ 0) : S (i + n) ≤ S i := (bound_by_peak d S hu hS).2 i hi n` |
+| yield bound by peak | query | shortcut | 1 | 1 | is unimodal | `example (d S : Nat → Rat) (hu : IsUnimodal d) (hS : ∀ i, S (i + 1) = S i + d i) (i n : Nat) (hi : d i ≤ 0) : S (i + n) ≤ S i := (yield_bound_by_peak d S hu hS).2 i hi n` |
 | GROUP BY | query | shortcut | 1 | 1 | fold | `example (k : Int) (l : List Int) : chain k l = layers k l l.length := chain_groupBy k l` |
 | zip | camera | candidate | 1 | 1 | fold | `example (k a b c d : Int) : fold k (zip k [a, b] [c, d]) = circK k (fold k [a, b]) (fold k [c, d]) := zip_fold' k _ _ rfl` |
 | guard | query | candidate | 1 | 3 | fold, stretch_compose | `example (k : Rat) (l : List Rat) (hl : ∀ a ∈ l, 1 + k * a ≠ 0) : 1 + k * chain k l ≠ 0 := guard_fold (guard_off_wall k) l hl` |
@@ -640,6 +655,8 @@ camera or its helix while the proof is written.
 | shrink | query | move | 0 | 3 | lift, stretch, stretch_compose | `example (k a a' : Int) (h : circK k a a' = 0) : stretch (lift k a) * stretch (lift k a') = 1 := shrink_undo h` |
 | no_twist | camera | move | 0 | 0 | the operation alone | `example (t x y h k : Int) : circK t (circK t (circK t x h) (circK t y k)) (circK t x y) = circK t (circK t (circK t x h) y) (circK t x (circK t y k)) := no_twist t x y h k` |
 | bend | query | shortcut | 0 | 2 | stretch | `example (r c s : Rat) : (r * c) * (r * c) - (r * s) * (r * s) = r * r * cos2 c s := bend_double r c s` |
+| is end peaked | query | candidate | 0 | 0 | the operation alone | `example (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i) (hv : IsValley d) (a b : Nat) : IsEndPeaked S a b := is_end_peaked S d hS hv a b` |
+| yield bound by end | query | candidate | 0 | 1 | is end peaked | `example (S : Nat → Rat) (a b : Nat) (M : Rat) (he : IsEndPeaked S a b) (ha : S a ≤ M) (hb : S b ≤ M) (i : Nat) (h1 : a ≤ i) (h2 : i ≤ b) : S i ≤ M := yield_bound_by_end he ha hb i h1 h2` |
 | map | camera | candidate | 0 | 1 | fold | `example (l : List Int) : 2 * fold 2 l = fold 1 (map (fun a => 2 * a) l) := map_fold (fun a => 2 * a) (fun a b => by unfold circK; grind) (by grind) l` |
 | filter | query | candidate | 0 | 4 | fold, guard | `example (k : Rat) (l : List Rat) : 1 + k * fold k (filter (fun a => decide (0 < 1 + k * a)) l) ≠ 0 := filter_guard (guard_off_wall k) _ l (fun a _ h => by have := _root_.of_decide_eq_true h; grind)` |
 | fuse | camera | candidate | 0 | 1 | fold, lift | `example (k : Int) (l : List Int) : lift k (chain k l) = foldLines k l := fuse k l` |
@@ -660,12 +677,14 @@ camera or its helix while the proof is written.
 
 ## Assumptions
 
-- The shortcuts (section above): `by_lines` reads the dial from the first composition, turn or climb in the goal, so it is for goals on one dial. Join takes any size that multiplies, satisfies the triangle inequality, ignores sign and sends 0 to 0 and 1 to 1, valued in the fractions; the complex absolute value is irrational in general, so Lee–Yang would apply it through Mathlib or through fraction bounds. Bend, is unimodal and bound by peak are the algebraic and step forms; that a given function obeys them is calculus, not in Lean. The Lee–Yang links themselves are not in Lean.
+- The shortcuts (section above): `by_lines` reads the dial from the first composition, turn or climb in the goal, so it is for goals on one dial. Join takes any size that multiplies, satisfies the triangle inequality, ignores sign and sends 0 to 0 and 1 to 1, valued in the fractions; the complex absolute value is irrational in general, so Lee–Yang would apply it through Mathlib or through fraction bounds. Bend, is unimodal and yield bound by peak are the algebraic and step forms; that a given function obeys them is calculus, not in Lean. The Lee–Yang links themselves are not in Lean.
 - Camera and query: the sorting is ours and covers the moves on this page and 9.2.5.1; a move can border both (GROUP BY is an equation and an aggregate). What each camera move keeps is proved in Lean where a theorem is named, and is the move's own equation for the rewrites. Setting the stretch aside is over the fractions.
 - The try-list: the 25 goals are ones we wrote in the library's recurring shapes, 6 of them helix goals, so the counts are rough odds for ordering, not a survey of the library; a different set would move ties. Setting the stretch aside is over the fractions, with the stretch positive.
 - The candidates and the veneer: `decline` and `defer` need a field, `swizzle` and setting the stretch aside are over pairs of fractions, `guard` and `clamp` over the fractions with their order; the rest need only a commutative semiring. The use counts are counts of names in the library's Lean files that touch the moves (comments, a name's own declaration and tactic bodies skipped), so they measure how often a move is written, not how much a proof leans on it.
 - The values form a commutative semiring (whole numbers, fractions, and anything with + and × that commute); the dial
   −1 reads need minus (a commutative ring). Nothing smooth and no logarithms.
+- Is end peaked and yield bound by end are in steps over the fractions (values Sᵢ, slopes dᵢ = Sᵢ₊₁ − Sᵢ), like
+  is unimodal; the derivative form would need the mean value theorem.
 - The moves are proved theorems, not new axioms; nothing in [docs/AXIOMS.md](../../../docs/AXIOMS.md) changes.
 - Only the rewrites listed here (two in round one, four in round two) and the operation's own rules are redone in
   moves. Every other theorem is untouched, including the two round-two misses.
@@ -678,7 +697,7 @@ camera or its helix while the proof is written.
 
 ## Known vs new
 
-- Join is the standard product inequality |∏(1 + xᵢ) − 1| ≤ ∏(1 + |xᵢ|) − 1, with its lower partner; split is the multiplicativity of |z|² (Brahmagupta–Fibonacci); bend is cos 2θ = cos²θ − sin²θ; is unimodal and bound by peak are the discrete form of a function with one sign change in its slope. All known; writing them as moves with the operation at k = ±1 is a reframing. Naming recurring move chains as tactics is ordinary proof engineering; the names are ours.
+- Join is the standard product inequality |∏(1 + xᵢ) − 1| ≤ ∏(1 + |xᵢ|) − 1, with its lower partner; split is the multiplicativity of |z|² (Brahmagupta–Fibonacci); bend is cos 2θ = cos²θ − sin²θ; is unimodal and yield bound by peak are the discrete form of a function with one sign change in its slope. All known; writing them as moves with the operation at k = ±1 is a reframing. Naming recurring move chains as tactics is ordinary proof engineering; the names are ours.
 - **Known.** Elements as affine maps y = m·x + b, composition as the ax + b group, and the operation as multiplication
   in the unitization of a ring (Jacobson's circle composition; the quasi-regular elements). Proving identities by
   passing to a faithful representation is a standard technique.
@@ -694,4 +713,6 @@ camera or its helix while the proof is written.
 - Setting the stretch aside is the polar form z = r·u, with |z| multiplicative and the argument unchanged by a positive scale; known. Ordering tactics by measured success is ordinary proof engineering (Lean's `first` tries tactics in a fixed order).
 - Camera and query: a map that keeps a property, so a test can be done after it, is the standard notion of an invariant (or a property reflected by a map). Sorting proof steps into transformations and observations is our way of writing; the names are ours.
 - The candidates of 9.2.5.1 are known ideas under their usual names: homogeneous coordinates (`defer`), a fixed point (`pin`), an invariant kept by a closure (`guard`, `filter_guard`, `scan_guard`), interval monotonicity (`clamp`, `bracket`), repeated squaring (`halve`), an option type (`decline`), lazy unrolling of a stream (`unroll`) and the conjugate of a complex number (`swizzle`). `map`, `filter`, `fold`, `zip` and `scan` are the standard functional list operations, and `map_fold` is the usual fusion rule for a homomorphism and a fold. Counting how often a lemma is used is ordinary proof engineering; letting the count set the order of a tactic's tries is our choice.
+- Is end peaked is the known fact that a quasi-convex run (falls, then rises) takes its maximum at an end of any
+  range; the naming scheme (`is_`, `yield_`, plain verbs) is ours, after Brennan.
 - **New here.** Nothing new as mathematics. The language is a way of writing.
