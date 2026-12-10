@@ -18,8 +18,17 @@ and follows that rule through mathematics and physics to see how much it explain
 
 **First time here?** Read this page, then [docs/AXIOMS.md](docs/AXIOMS.md), the one-page picture of the starting assumptions and what follows from them. (The Lean badge above counts the proof checker's own built-in axioms, not the theory's; the theory's axioms are listed only on that page.)
 
+## What this is
+
+A way of seeing mathematics through one operation, plus a language for writing proofs the way a programmer thinks.
+
+- **The lens:** the operation a ∘ₖ b = a + b + k·ab. The operation itself is known mathematics; what this project adds is organizing results around it, and around a picture of every step as a turn plus a stretch, like a point moving along a helix.
+- **The language:** proof moves, checked by Lean, that read like database queries (SQL, LINQ) and graphics operations. Names follow one scheme: `is_` for yes-or-no tests, `yield_` for steps that hand back a proved fact, plain verbs for steps that change a shape. Each move carries a level, a running use count and a place on a try list ([proof moves, 9.2.5](topics/9__reviews/9_2_5__proof-moves/)).
+- **The test bed:** real problems, to see whether the lens and the language do work rather than restate it. The [showcase page, 9.2.5.2](topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/) sets proofs in moves beside the usual proofs, line for line; some come out shorter and some longer, and a longer one is read as a sign that a move may be missing. The Lee–Yang question on the ℓp ball ([shape-dial survey](topics/2__shapes/2_2_5__shape-dial-survey/README.md)) is where the moves are being tried on an open problem.
+
 ## Contents
 
+- [What this is](#what-this-is)
 - [Scope](#scope)
 - [The guiding principle: an idea, not a catalog](#the-guiding-principle-an-idea-not-a-catalog)
 - [It starts with y = mx + b](#it-starts-with-y--mx--b)
