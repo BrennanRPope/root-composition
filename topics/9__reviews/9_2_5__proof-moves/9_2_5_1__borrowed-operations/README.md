@@ -24,6 +24,9 @@ swizzle, with GROUP BY and swap across from the earlier round and map, filter, f
 over Lean's list functions. Each has a use count and an example in the generated table on [9.2.5](../README.md), and
 `try_moves` tries every one. The rule for admitting a move is on 9.2.5.
 
+**Dec 10, later: hull, push and bisect are built** (Brennan: "Both", with the showcase's three missing moves first).
+See [Built: hull, push and bisect](#built-hull-push-and-bisect-dec-10) below.
+
 ![Thirty borrowed operations in three columns, coloured by whether they are already a move or a candidate](figures/borrowed.png)
 
 *Each box is one operation, with the move or step it lines up with underneath. Green: already here. Orange: a
@@ -348,6 +351,38 @@ the finite form is the check at each fraction.
 WebGL's buffers and matrices. Page 9.2.5 now gives every move a level read off what it is built on, level 0 being the
 moves built on the operation alone; that is the same layering, with our level-0 moves in WebGL's place.
 
+### Built: hull, push and bisect (Dec 10)
+
+Brennan, Dec 10, on the next moves: "Both" (the showcase's three missing moves first, then these three). All three
+are in [`Lean_9_2_5_1__Curves.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Curves.lean)
+(core Lean, no `sorry`), registered with a use count, a level and a checked example on [9.2.5](../README.md), and on
+`try_moves`.
+
+![Left: a Bézier curve inside its control points' band, above a floor. Middle: the turns of a 12-point loop and of
+the same loop pushed through z², one turn and two. Right: x³ − 2 sampled at eighths, with the interval after each
+halving shrinking onto the crossing](figures/curves.png)
+
+*Left, **hull**: the three control points sit above the floor M = 1, so the whole curve does (lowest point 1.71).
+Middle, **push**: the loop's unwrapped angle climbs one turn; pushed through z ↦ z² it climbs two. Right,
+**bisect**: four halvings of [0, 2] land on 1.25 < ∛2 < 1.375. Drawn by [`curves_figure.py`](curves_figure.py)
+([output](curves_figure_output.txt)); each panel's numbers are also an example Lean checks.*
+
+| Move | Kind | What it says | Lean | Level |
+|---|---|---|---|---|
+| **hull** | query | weights at least zero and values in a band give a weighted average in the band; a quadratic Bézier curve on 0 ≤ t ≤ 1 stays between its control values' floor and ceiling | `hull_above`, `hull_below`, `hull_bezier_below`, `hull_bezier_above`; `bez2_lerp` (de Casteljau: the curve is a lerp of two lerps, each lerp y = mx + b in its start point with slope 1 − t) | 0 |
+| **push** | camera | multiplying every angle of a loop by m multiplies its turn count by m, as long as each pushed step stays under a quarter turn: the loop pushed through z ↦ zᵐ | `push`, `push_step` | 2 (built on unwrap and morph's turn sum) |
+| **bisect** | query | a sampled curve at or below zero at one end and above at the other changes sign between two neighbours; halving finds them | `bisect`, `bisect_find`, `crossAt`, `crossAt_spec` | 0 |
+
+Push is already used once: in the showcase's fundamental theorem of algebra, the hypothesis "the huge circle's image
+turns n times" becomes "the huge circle's image is a short leash from the circle pushed through zⁿ", and push and
+morph give the count (`fta_huge`, page [9.2.5.2](../9_2_5_2__showcase/README.md)). That is the picture's real claim
+(the top term wins), stated as a leash.
+
+Hull's link to the operation is through slope-intercept form only: de Casteljau's step is the affine map
+y = (1 − t)·x + t·b. Push's link is the climb: climbing m times raises the stretch to the m-th power, which multiplies
+its angle by m. Bisect is a borrowed step with no special link; it is here because Lee–Yang and the winding proofs
+need to locate a crossing once morph has said one exists.
+
 ## Round 4: splines, the Three.js curves (survey, Dec 10, 2026)
 
 Brennan, Dec 10, 18:11: "Let's look at Spline now." Round 3 left splines out because the usual ones are built
@@ -364,7 +399,7 @@ helpers). Nothing is built: the candidates wait for his pick.
 
 | Order | Our verb (proposed) | Three.js name | Proof use here | Likely gain |
 |---|---|---|---|---|
-| 1 | hull | the Bézier curves' control points (`QuadraticBezierCurve`, `CubicBezierCurve`); OpenSCAD's `hull()` | a curve written with control points stays in their hull: to show it never dips below a line, check the control points only. For a polynomial on an interval, all Bernstein coefficients positive proves it positive on the whole interval | yes, a strong one: one finite check gives a bound for the whole range, a global proof; the bound move his "two lines" picture asks for |
+| 1 | hull (built) | the Bézier curves' control points (`QuadraticBezierCurve`, `CubicBezierCurve`); OpenSCAD's `hull()` | a curve written with control points stays in their hull: to show it never dips below a line, check the control points only. For a polynomial on an interval, all Bernstein coefficients positive proves it positive on the whole interval | yes, a strong one: one finite check gives a bound for the whole range, a global proof; the bound move his "two lines" picture asks for |
 | 2 | elevate | degree elevation (not a Three.js call; the textbook companion of the Bézier curves) | write the same curve with one more control point; the hull shrinks toward the curve | yes, paired with hull: a bound that fails at first can be sharpened without cutting the range |
 | 3 | steer | `Curve.getTangent` (for a Bézier, the hodograph) | a Bézier curve's slope is the Bézier curve of the differences of its control points, so all differences positive proves the curve only rises (no turning back) | yes: one-peak and no-twist arguments from a finite check |
 | 4 | trace | `Interpolations.QuadraticBezier`, `CubicBezier` (de Casteljau) | a point of the curve is lerps of lerps of the control points: repeated **slide** | maybe-yes: makes curves a level above slide; the bridge from the operation to the curve moves |
@@ -390,12 +425,12 @@ Brennan, Dec 10, 18:11: "I kinda wanna look at the alternatives of Three.js to s
 might also be useful." Read: Manim (math animation), D3 (scales, interpolators, map projections), GeoGebra and Desmos
 (constructions, sliders), Blender (modifiers, shape keys, geometry nodes), Godot and Unity (tweens, curves, angle
 helpers), OpenSCAD (constructive solid geometry), and Babylon.js and PlayCanvas. Only operations new to this page are
-listed, likeliest first. Nothing is built.
+listed, likeliest first. Push and bisect (1 and 2) and hull are built (next section); the rest are not.
 
 | Order | Our verb (proposed) | Source name | Proof use here | Likely gain |
 |---|---|---|---|---|
-| 1 | push | Manim `ApplyComplexFunction` | send a whole loop through a map and count how often the image turns round zero: that counts the zeros inside the loop (the argument principle) | yes: the step the winding proof of the fundamental theorem of algebra needs, beside morph |
-| 2 | bisect | D3 `bisector`; the intermediate value theorem | a value below zero at one end and above at the other has a crossing between; in whole steps, some neighbouring pair changes sign | yes: morph keeps a count, bisect finds the crossing; one global existence step |
+| 1 | push (built) | Manim `ApplyComplexFunction` | send a whole loop through a map and count how often the image turns round zero: that counts the zeros inside the loop (the argument principle) | yes: the step the winding proof of the fundamental theorem of algebra needs, beside morph |
+| 2 | bisect (built) | D3 `bisector`; the intermediate value theorem | a value below zero at one end and above at the other has a crossing between; in whole steps, some neighbouring pair changes sign | yes: morph keeps a count, bisect finds the crossing; one global existence step |
 | 3 | hull | OpenSCAD `hull()` | the same as round 4's hull | (round 4, 1) |
 | 4 | pad | OpenSCAD `offset(r)` | grow a shape by r: if every point stays at least r from zero, any change shorter than r is safe. The distance form of morph's leash (Rouché's \|Q − P\| < \|P\|) | maybe-yes: a second way to state morph's hypothesis, by size instead of by angle |
 | 5 | minkowski | OpenSCAD `minkowski()` | add two shapes point by point: **bracket** in two dimensions (ranges of complex values compose to ranges) | maybe: bounds in the plane, where bracket only does intervals |
@@ -425,7 +460,7 @@ Babylon.js and PlayCanvas, whose curve and camera tools match Three.js's.
   from 1 + k·(a ∘ b ∘ …) = (1 + k·a)(1 + k·b)… and is now in Lean (`chain_groupBy`).
 - Round 2 (LINQ, records) is a survey: the gains are judgements; SelectMany (`unnest`), Any (`probe`) and Take, Skip and TakeWhile (`cut`) are built and proved over any commutative semiring, `probe_wall` with no zero divisors and 1 ≠ 0. Items 2, 4 and 5 hold on one dial over values with no zero divisors (2) or commuting values (4, 5); across dials order matters.
 - Round 3 (graphics beyond the shaders, animation included) is a survey; slide, zoom, unwrap and morph are built (slide over any commutative semiring and, in lerp form, any field with k ≠ 0; zoom over any commutative semiring with k′·s = k; unwrap and morph over the whole numbers, with morph's hypotheses the quarter-turn conditions and the points given as readings on a p-step circle, not as points of the plane). Morph's continuous form is stated, not proved: it needs real numbers and the sampling step. The morph picture is checked numerically for its own points only. The Three.js names are from its documented API as known, not re-read line by line for this page. The identities in items 1, 2, 6 and 7 are one-line algebra over the fractions with k ≠ 0 (item 2 is proved, `dial_rescale`); item 3's turn count is the argument principle, known, and in core Lean it would be a discrete version.
-- Rounds 4 and 5 (splines; alternatives to Three.js) are surveys: nothing in them is built, and the gains are judgements. The hull property and degree elevation are standard Bézier facts, not proved here. The names are from the libraries' documented APIs as known, not re-read line by line.
+- Rounds 4 and 5 (splines; alternatives to Three.js) are surveys, and the gains are judgements, except hull, push and bisect, which are built: hull over the fractions (any weights at least zero; the Bézier form for the quadratic curve only), push over the whole numbers with angles read on a p-step circle and the quarter-turn condition on every pushed step as a hypothesis, bisect for samples at whole-number steps (the continuous intermediate value theorem is not proved; it needs real numbers). Degree elevation is a standard Bézier fact, not proved here. The names are from the libraries' documented APIs as known, not re-read line by line.
 - The three families were read from what they are known for (standard library functions, SQL clauses, shader
   built-ins); no one language's documentation was quoted.
 
@@ -438,6 +473,7 @@ Babylon.js and PlayCanvas, whose curve and camera tools match Three.js's.
 - **Known (round 2).** LINQ's standard query operators (Meijer, Beckman and Bierman 2006; .NET 3.5, 2007) and C#'s records (C# 9, 2020) are the functional list operations and value types under C# names. The facts behind the candidates are standard: a fold over a flattened list is the fold of folds; a product is zero only when a factor is (an integral domain); a commutative fold ignores order and splits over any partition; the idempotents of a ∘ a = a are 0 and −1/k.
 - **Known (round 3).** Lerp, look-at, perspective projection, scene graphs, easing and blending are standard graphics (any textbook, and libraries such as Three.js). Homotopy invariance of the winding number and its reparametrization invariance are standard complex analysis. Reading a ∘ b as a lerp toward the wall is the affine map written about its fixed point, which is known; naming it as a move is ours. The finite morph is the discrete dog-on-a-leash lemma (Poincaré–Bohl, a case of Rouché's theorem), the step behind certified winding-number computations; unwrapping a phase from readings with short steps is standard (phase unwrapping, numpy's `unwrap`).
 - **Known (rounds 4 and 5).** The convex hull property, degree elevation, the hodograph and de Casteljau's algorithm are standard (Farin, Curves and Surfaces for CAGD); positivity by Bernstein coefficients is a known certificate in verified computation. The argument principle, the intermediate value theorem, Rouché's theorem, Minkowski sums and stereographic projection are textbook. That a quadratic Bézier's control polygon is "two lines" bounding the curve is known; Brennan's call picture is that fact.
+- **Known (built from rounds 4 and 5).** Hull is the convex hull property of Bernstein weights; push is the winding number of zᵐ∘γ being m times that of γ, in a discrete form; bisect is the discrete intermediate value theorem and binary search. Proving them in core Lean and naming them as moves is ours.
 - **Reframing.** Lining each of them up with a move of the operation, and asking which would shorten proofs here.
 - **Tried in Lean, also known.** ∏(1 + k·aᵢ) = Σ kʲ·eⱼ is the generating function of the elementary symmetric
   functions. That the commutator of two maps y = m·x + b is a shift by (m₁ − 1)·b₂ − (m₂ − 1)·b₁, and that two

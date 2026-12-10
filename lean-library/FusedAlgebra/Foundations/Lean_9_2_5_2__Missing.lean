@@ -1,0 +1,101 @@
+/-
+  FusedAlgebra.Foundations.Lean_9_2_5_2__Missing: the three moves the showcase found missing (tree 9.2.5.2)
+  ========================================================================================================
+
+  Brennan, Dec 10, 2026: "Both" (build the three missing moves first, then hull, push and bisect).
+
+  The showcase (page 9.2.5.2) wrote seven known proofs in the moves and found three places where the moves didn't
+  help, each for want of one move. These are those moves:
+
+  * **drop** (query): a part is at most the whole. If x² + y² = S then x² ≤ S. Dropping the second part of a size
+    turns an equality of sizes (split) into a bound.
+  * **discriminate** (query): read a quadratic's discriminant. If x is a root of X² − sX + p then s² − 4p = (2x − s)²,
+    the square of the root's distance from the middle, so 4p ≤ s². The second form: a quadratic that never goes below
+    zero has s² ≤ 4ap. This is the number-jobs rule of page 0.4.4.1 read as a bound: the discriminant says which
+    system the roots live in, and real roots force it to be a square.
+  * **descent** (rule): a property that, wherever it holds, also holds at something smaller, holds nowhere on the
+    naturals. Fermat's infinite descent.
+
+  Core Lean 4 only (no mathlib, no `sorry`).
+-/
+
+import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
+
+namespace Moves.Missing
+
+open CircleOp Lean.Grind Moves.Shortcuts
+
+/-! ### drop: a part is at most the whole -/
+
+/-- A square is never below zero (rationals). -/
+theorem sq_nonneg (s : Rat) : 0 ≤ s * s := by
+  rcases (Rat.le_total : (0 : Rat) ≤ s ∨ s ≤ 0) with h | h
+  · exact Rat.mul_nonneg h h
+  · have := Rat.mul_nonneg (by grind : (0 : Rat) ≤ -s) (by grind : (0 : Rat) ≤ -s); grind
+
+/-- **drop**: if x² + y² = S then x² ≤ S (drop the second part). -/
+theorem drop {x y S : Rat} (h : x * x + y * y = S) : x * x ≤ S := by
+  have := sq_nonneg y; grind
+
+/-- **drop** on a size: the first part squared is at most the size². -/
+theorem drop_size (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := drop (y := z.2) rfl
+
+/-! ### discriminate: read a quadratic's discriminant -/
+
+/-- The discriminant of X² − sX + p is the square of the gap from a root to the middle: s² − 4p = (2x − s)². -/
+theorem discriminate_eq {R : Type _} [CommRing R] {s p x : R} (h : x * x - s * x + p = 0) :
+    s * s - 4 * p = (2 * x - s) * (2 * x - s) := by grind
+
+/-- **discriminate** (root form): a quadratic X² − sX + p with a root has 4p ≤ s². -/
+theorem discriminate {s p x : Rat} (h : x * x - s * x + p = 0) : 4 * p ≤ s * s := by
+  have := discriminate_eq h; have := sq_nonneg (2 * x - s); grind
+
+/-- **discriminate** (no-crossing form): a quadratic a t² + s t + p, with a > 0, that is never below zero has
+    s² ≤ 4ap. Read at its lowest point t = −s/(2a). -/
+theorem discriminate_above {a s p : Rat} (ha : 0 < a) (h : ∀ t : Rat, 0 ≤ a * t * t + s * t + p) :
+    s * s ≤ 4 * a * p := by
+  have h0 := h (-s / (2 * a))
+  have ha' : a ≠ 0 := by grind
+  have e : a * (-s / (2 * a)) * (-s / (2 * a)) + s * (-s / (2 * a)) + p = p - s * s / (4 * a) := by
+    rw [Rat.div_def, Rat.div_def]
+    have : (2 * a)⁻¹ * (2 * a) = 1 := Rat.inv_mul_cancel _ (by grind)
+    have : (4 * a)⁻¹ * (4 * a) = 1 := Rat.inv_mul_cancel _ (by grind)
+    have : (4 * a)⁻¹ = (2 * a)⁻¹ * (2 * a)⁻¹ * a := by
+      rw [show (4 : Rat) * a = (2 * a) * (2 * a) * a⁻¹ by
+            have : a * a⁻¹ = 1 := Rat.mul_inv_cancel _ ha'; grind]
+      grind
+    grind
+  rw [e] at h0
+  have h4 : s * s / (4 * a) ≤ p := by grind
+  have : s * s = (s * s / (4 * a)) * (4 * a) := by
+    rw [Rat.div_def]; have : (4 * a)⁻¹ * (4 * a) = 1 := Rat.inv_mul_cancel _ (by grind); grind
+  rw [this]; have := Rat.mul_le_mul_of_nonneg_right h4 (by grind : (0 : Rat) ≤ 4 * a); grind
+
+/-- **discriminate** on the operation: the stretches 1 + ka and 1 + kb are the two roots of
+    X² − (sum of stretches)X + (stretch of a ∘ₖ b), so the stretch of a composite is at most a quarter of the
+    square of the stretches' sum. -/
+theorem discriminate_stretch (k a b : Rat) :
+    4 * (1 + k * circK k a b) ≤ ((1 + k * a) + (1 + k * b)) * ((1 + k * a) + (1 + k * b)) := by
+  apply discriminate (x := 1 + k * a)
+  rw [circK_lift]; grind
+
+/-! ### descent: a property that always has a smaller witness has none -/
+
+/-- **descent**: if wherever P holds it also holds at something smaller, P holds nowhere. -/
+theorem descent {P : Nat → Prop} (h : ∀ n, P n → ∃ m, m < n ∧ P m) : ∀ n, ¬ P n := by
+  intro n
+  induction n using Nat.strongRecOn with
+  | _ n ih =>
+    intro hn
+    obtain ⟨m, hm, hP⟩ := h n hn
+    exact ih m hm hP
+
+/-- **descent**, the form used most: a smallest counterexample would give a smaller one, so none exists. Here with a
+    positivity side condition, as in √2. -/
+theorem descent_pos {P : Nat → Prop} (h : ∀ n, 0 < n → P n → ∃ m, 0 < m ∧ m < n ∧ P m) : ∀ n, 0 < n → ¬ P n := by
+  have := descent (P := fun n => 0 < n ∧ P n) (fun n ⟨hn, hP⟩ => by
+    obtain ⟨m, h1, h2, h3⟩ := h n hn hP; exact ⟨m, h2, h1, h3⟩)
+  intro n hn hP; exact this n ⟨hn, hP⟩
+
+end Moves.Missing

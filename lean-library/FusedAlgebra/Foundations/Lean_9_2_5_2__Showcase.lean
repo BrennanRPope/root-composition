@@ -17,10 +17,12 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Animate
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5_1__Curves
 
 namespace Moves.Showcase
 
-open CircleOp Lean.Grind Moves.Shortcuts Moves.Animate
+open CircleOp Lean.Grind Moves.Shortcuts Moves.Animate Moves.Missing Moves.Curves
 
 /-! ## Part 1: proofs that already have a picture -/
 
@@ -93,6 +95,17 @@ theorem fta_root {p : Int} {m : Nat} (F : Nat → Nat → Int) (hp : 0 < p) (N :
     ¬ ((∀ j ≤ N, Fine p m (F j)) ∧ (∀ j < N, Leash p m (F j) (F (j + 1)))) :=
   fun ⟨f, l⟩ => hn (fta_chain F hp N n huge tiny f l)
 
+/-- The huge circle, by **push** and **morph**: "the top term wins" says the image of the huge circle is a short leash
+    from the circle C pushed through z ↦ zⁿ. Push makes that loop turn n times, morph carries the count to the image.
+    So the hypothesis `huge` of `fta_chain` becomes a leash, which is the picture's actual claim. -/
+theorem fta_huge {p n : Int} {m : Nat} (C G : Nat → Int) (hp : 0 < p) (hC : turnSum p m C = p)
+    (hpush : ∀ i < m, Small p (n * shortStep p (C ((i + 1) % m) - C (i % m))))
+    (hG : Fine p m G) (hL : Leash p m (fun i => n * C i) G) : turnSum p m G = n * p := by
+  have hF : Fine p m (fun i => n * C i) := fun i hi => by
+    show Small p (shortStep p (n * C ((i + 1) % m) - n * C (i % m)))
+    rw [push_step (hpush i hi)]; exact hpush i hi
+  rw [morph hp hF hG hL, push C hpush, hC]
+
 /-! ## Part 2: standard proofs, no picture behind them -/
 
 /-! ### 4. The geometric series: (m − 1)·(1 + m + … + m^(n−1)) = m^n − 1
@@ -126,18 +139,11 @@ theorem geometric_plain (m : Int) : ∀ n, (m - 1) * geo m n = m ^ n - 1
   In moves: ac + bd is the first part of z·conj(w) for z = (a, b), w = (c, d) (the relative turn, **bend**'s
   `relative_turn`), and sizes multiply (**split**). A first part squared is at most the whole size². -/
 
-theorem sq_nonneg (s : Rat) : 0 ≤ s * s := by
-  rcases (Rat.le_total : (0 : Rat) ≤ s ∨ s ≤ 0) with h | h
-  · exact Rat.mul_nonneg h h
-  · have := Rat.mul_nonneg (by grind : (0 : Rat) ≤ -s) (by grind : (0 : Rat) ≤ -s); grind
-
-/-- Move chain: split the size of z·conj(w), then drop the second part. -/
+/-- Move chain: split the size of z·conj(w), read its first part as the relative turn, drop the second part. -/
 theorem cauchy_schwarz (a b c d : Rat) : (a * c + b * d) * (a * c + b * d) ≤ (a * a + b * b) * (c * c + d * d) := by
-  have h := size2_cmul (a, b) (conj (c, d))
-  rw [relative_turn] at h
-  unfold size2 conj at h; simp only at h
-  have := sq_nonneg (b * c - a * d)
-  grind
+  have h := drop_size (cmul (a, b) (conj (c, d)))
+  rw [size2_cmul, relative_turn] at h
+  unfold size2 conj at h; simp only at h; grind
 
 /-- Plain proof: the gap is the square (ad − bc)². -/
 theorem cauchy_schwarz_plain (a b c d : Rat) :
@@ -146,17 +152,21 @@ theorem cauchy_schwarz_plain (a b c d : Rat) :
 
 /-! ### 6. AM–GM for two numbers: 4ab ≤ (a + b)²
 
-  No move shortens this: the plain proof is the square (a − b)². The move that would name it is the one that reads
-  a quadratic's discriminant, (a + b)² − 4ab, as the square of the gap between its roots (the number-jobs rule of
-  page 0.4.4.1 picks the split numbers exactly when that is a square). Not a move yet. -/
+  In moves: a is a root of X² − (a + b)X + ab, so **discriminate** reads 4ab ≤ (a + b)² off it. The first version of
+  this page (Dec 10) had no move for this and named the missing one; it is now built (page 9.2.5.2, Missing). On the
+  operation the same move says the stretch of a ∘ₖ b is at most a quarter of the square of the two stretches' sum
+  (`discriminate_stretch`). -/
+
+/-- Move: discriminate at the root a. -/
+theorem am_gm (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := discriminate (x := a) (by grind)
 
 theorem am_gm_plain (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := by
   have := sq_nonneg (a - b); grind
 
 /-! ### 7. √2 is not a fraction
 
-  No move helps: the proof is infinite descent (a smallest counterexample would give a smaller one), which none of
-  the moves names. The missing move is **descent**. -/
+  The proof is infinite descent (a smallest counterexample would give a smaller one). The first version of this page
+  had no move for it; **descent** is now built (page 9.2.5.2, Missing), and the chain below uses it. -/
 
 theorem even_of_sq_even {p : Nat} (h : (p * p) % 2 = 0) : p % 2 = 0 := by
   rcases Nat.mod_two_eq_zero_or_one p with h0 | h1
@@ -180,5 +190,16 @@ theorem sqrt2_plain : ∀ q p : Nat, 0 < q → p * p ≠ 2 * (q * q) := by
       · exact h0
       · have := Nat.mul_le_mul h0 h0; have := Nat.mul_le_mul hr hr; omega
     exact ih r hrq q hr h2
+
+/-- Move: descent. If p² = 2q² with q > 0 then p = 2r, q² = 2r² and 0 < r < q: a smaller witness. -/
+theorem sqrt2 : ∀ q p : Nat, 0 < q → p * p ≠ 2 * (q * q) := by
+  have := descent_pos (P := fun q => ∃ p, p * p = 2 * (q * q)) (fun q hq ⟨p, h⟩ => by
+    obtain ⟨r, rfl⟩ : ∃ r, p = 2 * r := ⟨p / 2, by have := even_of_sq_even (p := p) (by omega); omega⟩
+    have h2 : q * q = 2 * (r * r) := by grind
+    have hr : 0 < r := Nat.pos_of_ne_zero (by rintro rfl; have := Nat.mul_le_mul hq hq; simp at h2; omega)
+    have hrq : r < q := Nat.lt_of_not_le (fun h0 => by
+      have := Nat.mul_le_mul h0 h0; have := Nat.mul_le_mul hr hr; omega)
+    exact ⟨r, hr, hrq, q, h2⟩)
+  intro q p hq h; exact this q hq ⟨p, h⟩
 
 end Moves.Showcase

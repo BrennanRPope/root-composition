@@ -1,6 +1,6 @@
 # Showcase: known proofs written in the moves, and where the moves don't help (Dec 10, 2026)
 
-**Tree [9.2.5.2-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · showcase for [9.2.5](../README.md) · Lean: `Lean_9_2_5_2__Showcase.lean` · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
+**Tree [9.2.5.2-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · showcase for [9.2.5](../README.md) · Lean: `Lean_9_2_5_2__Showcase.lean`, `Lean_9_2_5_2__Missing.lean` · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
 *Dec 10, 2026.* Brennan, on a call: "any proof that's already geometrical, that's a nice geometrical proof, I think
 would be a perfect showcase or an example on how this language works." Then: "But I wanna show that it's robust ...
@@ -13,6 +13,12 @@ core-Lean proof. On the three picture proofs the moves say what the picture says
 On the four standard ones, the moves help in two (the geometric series and Cauchy–Schwarz read as one climb seen two
 ways, and as sizes multiplying) and help nowhere in two (AM–GM, √2). Those two name the moves we are missing. Cauchy–
 Schwarz in moves is also longer than the plain proof, which names a third missing move.
+
+**Round 2 (Dec 10, later): the three missing moves are built, and they close all three gaps.** Brennan: "Both" (build
+the missing moves, then hull, push and bisect). With **drop**, **discriminate** and **descent**, AM–GM goes from no
+move to one line, as short as the plain proof; √2 goes from no move to 9 lines against the plain 16; Cauchy–Schwarz
+becomes split, relative turn, drop (3 lines; the plain proof is still 1). Push, from 9.2.5.1, also turns one of the
+fundamental theorem's hypotheses into a move. See [Round 2](#round-2-the-missing-moves-built-dec-10).
 
 ## Part 1: proofs that already have a picture
 
@@ -66,16 +72,20 @@ one climb two ways is the proof (`geometric`). Plain: induction (`geometric_plai
 
 (ac + bd)² ≤ (a² + b²)(c² + d²). In moves: ac + bd is the first part of z·conj(w), for z = (a, b) and w = (c, d) (the
 relative turn), and sizes multiply (**split**): (ac + bd)² + (bc − ad)² = (a² + b²)(c² + d²). Dropping the second part
-gives the bound (`cauchy_schwarz`). Plain: the gap is the square (ad − bc)², one line (`cauchy_schwarz_plain`).
+gives the bound: that step is **drop** (`cauchy_schwarz`, 3 lines). Plain: the gap is the square (ad − bc)², one line
+(`cauchy_schwarz_plain`).
 
 ### 6. AM–GM for two numbers
 
-4ab ≤ (a + b)². No move shortens it; the plain proof is the square (a − b)² (`am_gm_plain`).
+4ab ≤ (a + b)². First round: no move shortened it; the plain proof is the square (a − b)² (`am_gm_plain`). Round 2:
+a is a root of X² − (a + b)X + ab, and **discriminate** reads 4ab ≤ (a + b)² off any quadratic with a root, one line
+(`am_gm`).
 
 ### 7. √2 is not a fraction
 
-No move helps. The plain proof is infinite descent: p² = 2q² makes p even, then q² = 2r² with r smaller
-(`sqrt2_plain`, strong induction).
+First round: no move helped. The plain proof is infinite descent: p² = 2q² makes p even, then q² = 2r² with r smaller
+(`sqrt2_plain`, strong induction, 16 lines). Round 2: **descent** names the step, and the proof is only the
+smaller witness (`sqrt2`, 9 lines).
 
 Not built: the infinitude of primes. Core Lean has no prime numbers, so the definitions and the factor lemma would
 come first; Euclid's proof (a prime factor of n! + 1 is bigger than n) uses no move either.
@@ -86,11 +96,11 @@ come first; Euclid's proof (a prime factor of n! + 1 is bigger than n) uses no m
 |---|---|---|---|---|---|---|
 | odd squares | picture | unwrap (telescope) | 3 | 2 | an induction | — |
 | Pythagoras | picture | split (turning keeps size) | 4 | 1 | coordinates make it the definition of length | the plain one is shorter; the moves add why the middle is a square |
-| fundamental theorem of algebra | picture | morph, unwrap | 3, with the analysis as hypotheses | none possible | `Complex.exists_root` (Liouville) | the continuous morph (needs real numbers) |
+| fundamental theorem of algebra | picture | morph, unwrap; round 2 adds push (`fta_huge`) | 3, with the analysis as hypotheses | none possible | `Complex.exists_root` (Liouville) | the continuous morph (needs real numbers) |
 | geometric series | standard | climb, stretch_climb, read | 5 | 2 | `geom_sum_mul` | longer by the climb's definition; it buys the meaning |
-| Cauchy–Schwarz (plane) | standard | split, bend's relative turn | 5 | 1 | `inner_mul_le_norm_mul_norm` | **drop a part**: a size² is at least either part squared |
-| AM–GM (two numbers) | standard | none | — | 1 | `nlinarith [sq_nonneg (a - b)]` | **discriminant reading**: (a + b)² − 4ab is the square of the gap between the roots of x² − (a + b)x + ab (the number-jobs rule, 0.4.4.1, picks the split numbers exactly then) |
-| √2 irrational | standard | none | — | 16 | `irrational_sqrt_two` | **descent**: a smallest counterexample gives a smaller one |
+| Cauchy–Schwarz (plane) | standard | split, bend's relative turn; round 2 adds drop | 5, now 3 | 1 | `inner_mul_le_norm_mul_norm` | was **drop a part** (built); still 2 lines longer, spent unfolding the pair into its parts |
+| AM–GM (two numbers) | standard | none; round 2: discriminate | —, now 1 | 1 | `nlinarith [sq_nonneg (a - b)]` | was the **discriminant reading** (built as discriminate) |
+| √2 irrational | standard | none; round 2: descent | —, now 9 | 16 | `irrational_sqrt_two` | was **descent** (built) |
 
 Lines count tactic lines of the proof itself, not the statement, and not helpers shared by both versions
 (`sq_nonneg`). They are a rough measure.
@@ -100,10 +110,49 @@ follow-on rounds) is a standard analysis problem, not a ported picture proof, an
 counting how often a bent path turns is **unwrap**, checking a path at fraction points is morph's finite form, and
 covering the whole range of p in one argument is what the continuous morph would give.
 
+## Round 2: the missing moves, built (Dec 10)
+
+Brennan, Dec 10, asked which moves to build next: "Both" (the three missing moves first, then hull, push and bisect
+from 9.2.5.1). The three are in
+[`Lean_9_2_5_2__Missing.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_2__Missing.lean) (core
+Lean, no `sorry`), each registered on [9.2.5](../README.md) with a use count, a level and a checked example, and on
+`try_moves`.
+
+![Left: z·conj(w) as an arrow, its first part the shadow on the axis, shorter than the arrow. Middle: the parabola
+X² − 4X + 3 with roots 1 and 3; half the gap from a root to the middle. Right: a ladder of bars stepping down to a
+floor](figures/missing.png)
+
+*Left, **drop**: the first part ac + bd of z·conj(w) is a shadow, never longer than the arrow, whose size² is
+(a² + b²)(c² + d²): that is Cauchy–Schwarz. Middle, **discriminate**: a quadratic that crosses zero has
+(a + b)² − 4ab = (a − b)², a square, so 4ab ≤ (a + b)². Right, **descent**: each witness gives a smaller one and
+the naturals have a floor (the bar heights are an illustration). Drawn by [`missing_figure.py`](missing_figure.py)
+([output](missing_figure_output.txt)).*
+
+| Move | Kind | What it says | Lean | Closes |
+|---|---|---|---|---|
+| **drop** | query | if x² + y² = S then x² ≤ S; on a size, the first part squared is at most the size² | `drop`, `drop_size` | Cauchy–Schwarz: split, relative turn, drop |
+| **discriminate** | query | a root x of X² − sX + p gives s² − 4p = (2x − s)², so 4p ≤ s²; a quadratic at² + st + p with a > 0 that never goes below zero has s² ≤ 4ap (read at its lowest point) | `discriminate`, `discriminate_eq`, `discriminate_above`, `discriminate_stretch` | AM–GM, in one line |
+| **descent** | rule | a property that, wherever it holds, also holds at something smaller holds nowhere on the naturals | `descent`, `descent_pos` | √2, 9 lines against 16 |
+
+**Discriminate on the operation.** The stretches 1 + ka and 1 + kb are the two roots of X² − (their sum)X + (the
+stretch of a ∘ₖ b), since stretches multiply. So discriminate says the stretch of a composite is at most a quarter of
+the square of the two stretches' sum (`discriminate_stretch`). That is AM–GM for the two stretches, read off the
+operation. The number-jobs rule of [0.4.4.1](../../../0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md)
+says the same discriminant picks the number system; discriminate is that rule used as a bound.
+
+**What is still longer.** Cauchy–Schwarz in moves is 3 lines against 1: the moves give the bound at once, and two
+lines go to unfolding the pair (a, b) into its parts so the statement can be read. A shortcut that states drop
+directly on z·conj(w) would remove them; we have not added it, since it would be used once.
+
+**Push in the fundamental theorem.** The first round took "the huge circle's image turns n times" as a hypothesis.
+With push (9.2.5.1) and morph it becomes a leash: if the image is a short leash from the circle pushed through zⁿ,
+it turns n times (`fta_huge`). The leash is the picture's actual claim, that the top term wins. It is still a
+hypothesis; proving it needs real numbers.
+
 ## Other good candidates, likeliest to read well first
 
-1. The intermediate value theorem by **bisect** (round 5 of 9.2.5.1): halve the range, keep the half with the sign
-   change.
+1. The intermediate value theorem by **bisect** (built Dec 10 in its whole-step form, 9.2.5.1): halve the range,
+   keep the half with the sign change. The continuous form needs real numbers.
 2. Rouché's theorem itself: morph with the leash measured by size (**pad**, round 5).
 3. The sum of a polygon's turning angles is one full turn: unwrap round a closed convex path.
 4. Pick's theorem or the shoelace area: a fold of cross products round a closed path.
@@ -118,7 +167,10 @@ covering the whole range of p in one argument is what the continuous morph would
   the infinitude of primes is not built.
 - Pythagoras is in coordinates over the fractions: the side lengths enter as size² = x² + y², so "c² = a² + b²" is
   about the size² of the middle square's side.
-- Cauchy–Schwarz and AM–GM are the two-number (plane) cases over the fractions.
+- Cauchy–Schwarz and AM–GM are the two-number (plane) cases over the fractions. Drop and discriminate are proved
+  over the fractions (`discriminate_eq` over any commutative ring); descent is on the natural numbers.
+- `fta_huge` takes the leash from the pushed circle to the huge circle's image as a hypothesis, and push's
+  quarter-turn condition on every pushed step.
 - The fundamental-theorem picture is numerical (`figures.py`): its turn counts are computed by unwrapping a finely
   sampled angle, for one polynomial.
 - The Mathlib names are as known and were not re-checked against a current Mathlib for this page.
@@ -130,5 +182,8 @@ covering the whole range of p in one argument is what the continuous morph would
   the geometric series, Cauchy–Schwarz through the Brahmagupta–Fibonacci identity (Lagrange's identity in the plane),
   AM–GM through (a − b)² ≥ 0, and √2 by descent.
 - **Reframing.** Writing them as chains of the operation's moves, and the side-by-side with plain proofs.
-- **New.** Nothing in the mathematics. The three missing moves (drop a part, discriminant reading, descent) are
-  findings about the proof language, not about mathematics.
+- **Known (round 2).** Drop (a part of a sum of squares is at most the sum), the discriminant bound and infinite
+  descent (Fermat) are classical. Reading AM–GM for the two stretches off the operation (`discriminate_stretch`) is a
+  one-line reframing of a known inequality.
+- **New.** Nothing in the mathematics. The three missing moves (drop a part, discriminant reading, descent) were
+  findings about the proof language, not about mathematics; building them closed the gaps they named.

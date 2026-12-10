@@ -555,6 +555,11 @@ Cauchy–Schwarz comes out longer than the plain proof. Those three name the mis
 **discriminant reading** and **descent**. Slide, zoom, unwrap and morph, built the same day from the Three.js round,
 are on [9.2.5.1](9_2_5_1__borrowed-operations/README.md).
 
+Later on Dec 10 (Brennan: "Both") the three missing moves were built as **drop**, **discriminate** and **descent**,
+and they close all three gaps: AM–GM becomes one line, √2 nine lines against sixteen, Cauchy–Schwarz split, relative
+turn, drop. **Hull**, **push** and **bisect** from the spline and alternatives surveys were built next; push already
+turns one of the fundamental theorem's hypotheses into a leash. Both rounds have pictures on their pages.
+
 ## Every move, its use count and an example (generated)
 
 Brennan, Dec 10, 2026 (call): "we need to have a use count, like, built in", "how many times we've depended on a
@@ -600,18 +605,22 @@ camera or its helix while the proof is written.
 | turn | camera | move | 5 | 3 | lift, regroup, by_lift | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := turn_turn k c d v` |
 | swap | camera | move | 4 | 1 | lift | `example (k a b : Int) : lift k a ⊚ lift k b = lift k b ⊚ lift k a := swap k a b` |
 | split | both | shortcut | 4 | 0 | the operation alone | `example (z w : Rat × Rat) : size2 (cmul z w) = size2 z * size2 w := size2_cmul z w` |
+| morph | query | candidate | 4 | 1 | unwrap | `example (p : Int) (n : Nat) (P Q : Nat → Int) (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q) (hL : Leash p n P Q) : turnSum p n Q = turnSum p n P := morph hp hP hQ hL` |
 | circ_ac | camera | tactic | 3 | 0 | the operation alone | `example (k a b c : Int) : circK k a (circK k b c) = circK k c (circK k b a) := by circ_ac` |
 | carry | both | tactic | 3 | 0 | the operation alone | `example (k a b : Int) : stretch (lift k (circK k a b)) = stretch (lift k a) * stretch (lift k b) := by carry` |
 | climb | camera | move | 3 | 1 | lift | `example (k a : Int) (n : Nat) : lift k (wpow k a n) = Aff.iter (lift k a) n := lift_climb k a n` |
 | test after | rule | move | 3 | 4 | lift, by_lift, turn | `example (k a b : Int) (h : lift k a = lift k b) : a = b := test_after_eq (lift_keeps_eq k) h` |
 | swap across | camera | shortcut | 3 | 0 | the operation alone | `example (f g : Aff Int) : f ⊚ g = g ⊚ f ↔ cross (arrow f) (arrow g) = 0 := comm_iff_cross f g` |
-| morph | query | candidate | 3 | 1 | unwrap | `example (p : Int) (n : Nat) (P Q : Nat → Int) (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q) (hL : Leash p n P Q) : turnSum p n Q = turnSum p n P := morph hp hP hQ hL` |
 | by_slopes | both | tactic | 2 | 4 | lift, stretch, turn | `example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by by_slopes` |
 | collapse | camera | move | 2 | 0 | the operation alone | `example (f : Aff Int) : Aff.id ⊚ f = f := collapse_left f` |
 | apply | query | move | 2 | 2 | lift, read | `example (k a b : Int) : circK k a b = (lift k a).apply b := compose_apply k a b` |
 | solve | query | move | 2 | 2 | read, stretch | `example (f : Aff Rat) (c : Rat) (h : stretch f ≠ 0) : f.apply ((c - read f) / stretch f) = c := solve f c h` |
 | unnest | camera | candidate | 2 | 2 | fold, map | `example (k a b c d e : Int) : fold k (unnest id [[a, b], [c], [d, e]]) = fold k [fold k [a, b], fold k [c], fold k [d, e]] := unnest_fold k id _` |
 | probe | query | candidate | 2 | 3 | fold, stretch_compose | `example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 := (probe_wall (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩` |
+| drop | query | candidate | 2 | 0 | the operation alone | `example (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := Moves.Missing.drop_size z` |
+| discriminate | query | candidate | 2 | 0 | the operation alone | `example (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := Moves.Missing.discriminate (x := a) (by grind)` |
+| descent | rule | candidate | 2 | 0 | the operation alone | `example (P : Nat → Prop) (h : ∀ n, P n → ∃ m, m < n ∧ P m) (n : Nat) : ¬ P n := Moves.Missing.descent h n` |
+| hull | query | candidate | 2 | 0 | the operation alone | `example (t : Rat) (h0 : 0 ≤ t) (h1 : t ≤ 1) : 1 ≤ Moves.Curves.bez2 2 1 3 t := Moves.Curves.hull_bezier_below h0 h1 (by decide) (by decide) (by decide)` |
 | moves_normalize | camera | tactic | 1 | 0 | the operation alone | `example (a b : Int) : circ a b = circK 1 a b := by moves_normalize` |
 | absorb | query | move | 1 | 3 | lift, stretch, apply | `example (k a b : Int) (h : stretch (lift k a) = 0) : circK k a b = a := absorb h b` |
 | flatten | camera | move | 1 | 3 | collapse, lift, regroup, climb, by_lift | `example (k a : Int) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := flatten k a m n` |
@@ -623,6 +632,7 @@ camera or its helix while the proof is written.
 | guard | query | candidate | 1 | 3 | fold, stretch_compose | `example (k : Rat) (l : List Rat) (hl : ∀ a ∈ l, 1 + k * a ≠ 0) : 1 + k * chain k l ≠ 0 := guard_fold (guard_off_wall k) l hl` |
 | scan | query | candidate | 1 | 4 | guard | `example (l : List Rat) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : ∀ x ∈ scan (-1) l, 0 ≤ x ∧ x ≤ 1 := scan_guard' guard_chance l hl` |
 | unwrap | camera | candidate | 1 | 0 | the operation alone | `example : shortStep 12 (13 % 12 - 11 % 12) = 13 - 11 := unwrap (by decide) (by decide)` |
+| push | camera | candidate | 1 | 2 | unwrap, morph | `example (p m : Int) (n : Nat) (P : Nat → Int) (h : ∀ i < n, Small p (m * shortStep p (P ((i + 1) % n) - P (i % n)))) : turnSum p n (fun i => m * P i) = m * turnSum p n P := Moves.Curves.push P h` |
 | by_numbers | camera | tactic | 0 | 1 | circ_ac, lift | `example (k a b c : Int) : lift k a ⊚ lift k b ⊚ lift k c = lift k c ⊚ lift k b ⊚ lift k a := by by_numbers` |
 | swap_middle | camera | shortcut | 0 | 2 | lift, regroup, swap | `example (k a b c d : Int) : (lift k a ⊚ lift k b) ⊚ (lift k c ⊚ lift k d) = (lift k a ⊚ lift k c) ⊚ (lift k b ⊚ lift k d) := swap_middle k a b c d` |
 | undo test | query | move | 0 | 3 | lift, by_lift | `example (k a a' : Int) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = Aff.id := undoes_iff k a a'` |
@@ -644,6 +654,7 @@ camera or its helix while the proof is written.
 | swizzle | camera | candidate | 0 | 0 | the operation alone | `example (z w : Rat × Rat) : swizzle (cmul z w) = cmul (swizzle z) (conj w) := swizzle_cmul z w` |
 | slide | camera | candidate | 0 | 0 | the operation alone | `example (k a b : Int) : circK k a b = b + a * (1 + k * b) := slide_by_stretch k a b` |
 | zoom | camera | candidate | 0 | 0 | the operation alone | `example (a b : Int) : 2 * circK 6 a b = circK 3 (2 * a) (2 * b) := zoom 6 3 2 a b (by decide)` |
+| bisect | query | candidate | 0 | 0 | the operation alone | `example (f : Nat → Rat) (n : Nat) (h0 : f 0 ≤ 0) (hn : 0 < f n) : ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1) := Moves.Curves.bisect f n h0 hn` |
 
 <!-- moves:end -->
 

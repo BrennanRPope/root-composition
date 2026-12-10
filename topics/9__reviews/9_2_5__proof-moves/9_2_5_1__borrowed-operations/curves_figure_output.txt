@@ -1,0 +1,3 @@
+hull: lowest point of the curve 1.7107 >= floor 1: True
+push: turn counts 1.0 2.0
+bisect: crossing between 1.25 and 1.375 | index 10

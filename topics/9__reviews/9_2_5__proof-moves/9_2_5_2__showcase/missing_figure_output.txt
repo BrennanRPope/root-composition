@@ -1,0 +1,2 @@
+drop: first part 3.5 <= size 4.0311 : True
+discriminate: (a+b)^2 - 4ab = 4.0 = (a-b)^2 = 4.0

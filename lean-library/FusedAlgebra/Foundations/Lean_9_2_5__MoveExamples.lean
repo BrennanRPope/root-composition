@@ -27,6 +27,8 @@ import FusedAlgebra.Foundations.Lean_9_2_5__TryMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Animate
+import FusedAlgebra.Foundations.Lean_9_2_5_1__Curves
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 
 namespace Moves.Examples
 
@@ -232,5 +234,26 @@ example : shortStep 12 (13 % 12 - 11 % 12) = 13 - 11 := unwrap (by decide) (by d
 -- move: morph | query | candidate | Moves.Animate.morph, Moves.Animate.morph_frames, def:turnSum
 example (p : Int) (n : Nat) (P Q : Nat → Int) (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q)
     (hL : Leash p n P Q) : turnSum p n Q = turnSum p n P := morph hp hP hQ hL
+
+-- move: drop | query | candidate | Moves.Missing.drop, Moves.Missing.drop_size
+example (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := Moves.Missing.drop_size z
+
+-- move: discriminate | query | candidate | Moves.Missing.discriminate, Moves.Missing.discriminate_above, Moves.Missing.discriminate_stretch
+example (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := Moves.Missing.discriminate (x := a) (by grind)
+
+-- move: descent | rule | candidate | Moves.Missing.descent, Moves.Missing.descent_pos
+example (P : Nat → Prop) (h : ∀ n, P n → ∃ m, m < n ∧ P m) (n : Nat) : ¬ P n := Moves.Missing.descent h n
+
+-- move: hull | query | candidate | Moves.Curves.hull_above, Moves.Curves.hull_below, Moves.Curves.hull_bezier_below, Moves.Curves.hull_bezier_above, def:bez2
+example (t : Rat) (h0 : 0 ≤ t) (h1 : t ≤ 1) : 1 ≤ Moves.Curves.bez2 2 1 3 t :=
+  Moves.Curves.hull_bezier_below h0 h1 (by decide) (by decide) (by decide)
+
+-- move: push | camera | candidate | Moves.Curves.push
+example (p m : Int) (n : Nat) (P : Nat → Int) (h : ∀ i < n, Small p (m * shortStep p (P ((i + 1) % n) - P (i % n)))) :
+    turnSum p n (fun i => m * P i) = m * turnSum p n P := Moves.Curves.push P h
+
+-- move: bisect | query | candidate | Moves.Curves.bisect, Moves.Curves.bisect_find, def:crossAt
+example (f : Nat → Rat) (n : Nat) (h0 : f 0 ≤ 0) (hn : 0 < f n) : ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1) :=
+  Moves.Curves.bisect f n h0 hn
 
 end Moves.Examples
