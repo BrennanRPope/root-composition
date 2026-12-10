@@ -2019,12 +2019,70 @@ limit 0.617 and the line at 1. Right: p times the largest miss of the closed for
 - *What is left.* Prove |Φ̂/f(is) − exp(i·s·h′(is)²/(2p))| ≤ C/p with an explicit C for s ≥ 1 and p ≥ 50, prove
   |exp(i·s·h′(is)²/(2p)) − 1| ≤ 0.62 (it sits below the limit in every check), and bound s ≤ 1 directly.
 
+**The two ends, and a centre for small s (Dec 10, afternoon).** Brennan set the rule for this stretch: "I highly
+prefer “global” proofs"; a region may be split off only "if you can recognize and name something some difference in
+the shape", never at "a large number and a little bit larger number". **Short answer: every p tested has a centre that
+keeps the slope transform away from zero, but no single centre does it for every p, so the one global proof is still
+open. One new piece is proved by hand: nothing can go wrong before the first half-turn. The rest is numerical.**
+
+![The race between the two ends](figures/fig38-lee-yang-race.png)
+
+*Figure 38.* G times s^(a+1) at p = 3. Left, a = 3: the wave around the corner's push keeps crossing zero. Right,
+a = 4: the push grows like s^(a−p) and wins past s ≈ 80, so the crossings stop (last one at 77.1, predicted 81.0).
+
+- *Correction first.* The starting point here, "F has no zeros on or below the line, so the helix always turns one
+  way", and the race between the rim's wave and the centre's push were already on this page (section N3, a starting
+  point at every p, Nov 27). This round re-found both; what it adds is below.
+- *The two ends, exactly.* For 1 < p < 4 the slope transform splits into two paths straight up the complex plane:
+  F_g(s) = i·B0(s) − i·e^(is)·B1(s), with B0 the corner x = 0 (the push, no turning) and B1 the far end x = 1 (the wave).
+  No branch point of 1 − z^p lies between the paths when p < 4; at p = 4 they enter, and past it they add damped waves
+  from "complex corners", a nameable change of shape. Checked against direct quadrature to 4·10⁻⁹. The same split in
+  the Mellin picture never takes a logarithm of 0: the corner terms come from the poles of Γ(w/p), and z^p at 0 is its
+  true limit ([`ends_split.py`](ends_split.py), E1).
+- *Push against wave.* "|push| < |wave| at every s" is false (p = 3, a = 3 reaches 1.12 near s = 3.6), but at every
+  peak of the wave the push is smaller, in every case tried (E3; worst 0.73 at p = 1.5).
+- *Brennan's dot test.* His idea: bound the centre's drift against the radius; dividing by the radius makes the wave a
+  unit circle and the push a dot ("we're down to one moving part"). That division is the candidate move "set the stretch
+  aside" ([9.2.5](../../9__reviews/9_2_5__proof-moves/README.md)). The dot D = B0/B1 must stay inside the circle. Far out
+  it does (it settles at p^(1−p)); at small s both pieces blow up and nearly cancel, so the dot rides the rim and at
+  p = 3 pokes out to 1.18 (E4, Figure 39).
+
+![The dot test](figures/fig39-lee-yang-dot.png)
+
+*Figure 39.* The dot B0/B1 for growing s. Left, p = 1.5: inside. Middle, p = 3, a = 3: rides the rim at small s and
+pokes out (orange). Right, a = 4 > p: leaves for good, as the race says.
+
+- *The first half-turn, proved.* For 0 < s ≤ π, Im F_g(s) = E[sin(sX)] with X = U^(1/p) in (0, 1), so 0 < sX < π and
+  Im F_g > 0. So F_g has no zero before the first half-turn, for every p and every a. This is a named region (the
+  helix hasn't turned half a turn yet), not a number picked to make things fit.
+- *Looking for a better centre* ([`small_s_centres.py`](small_s_centres.py), Figure 40). Three centres, at a = p: the
+  two-end centre past the first half-turn works for p up to about 2.7; the Gamma helix (the p = ∞ shape) works only from
+  about p = 3.3 to 3.5 up; the corrected Gamma helix m̂·e^Z of "Toward a hand proof" works from about p = 2.5 up (0.94
+  at 2.5, 0.47 at 4.5). So every p tested has a centre that works, with overlap near 2.5 to 2.7, but they hand off at a
+  number that names no change of shape. By Brennan's rule that isn't a proof yet.
+
+![Which centre works where](figures/fig40-lee-yang-centres.png)
+
+*Figure 40.* The farthest each centre's ratio strays from 1, against p (a = p). Below the line, the centre works. The
+two-end centre is exact only for p < 4, so its point at 4.5 is not a real test.
+
+- *Misses, kept.* (1) The coefficient route (Turán and Jensen tests on the power series) explains even p only: the
+  Gamma factors cancel into a product with real zeros exactly when 2/p = 1/m, and Jensen polynomials up to degree 40
+  can't see the failures for a > p. (2) The whole transform's phase is not monotone (the corner gives a 1/s jump); the
+  slope form's is, in every case a ≤ p tried on s ≤ 150, and it fails for a > p. (3) Pólya's convexity test on the
+  kernel fails: the kernel is smooth at 0. (4) The dot test with the two-end split fails for p from about 2.7 to 4.
+- *What's left.* One centre for every p. The two working centres are the far end measured exactly (good when the corner
+  is close, small p) and the far end measured by its saddle (good when the corner is far, large p); a centre that is
+  both at once is the target. Another route kept in view: start from Pólya's theorem at a ≤ 1 (the slope weight is
+  increasing, so all zeros lie off the line) and raise a; zeros can only cross the real line or come in from far away,
+  and the race guards far away.
+
 **Assumptions.** p > 1, 0 < a < p, a and p real. Steps 2, 3 and 5 use classical tools that are cited, not proved here:
 the argument principle and Hurwitz's theorem, and Watson's lemma for the endpoint sizes. Step 1 is the Lean theorem.
 Step 4 is checked numerically only (Gauss–Jacobi quadrature, y ≤ 400), except for whole-number p ≤ 6 and
 whole-number a ≤ p, where it is proved on paper from the Lean model energy plus three cited classical facts: Laguerre's
 form of Gauss–Lucas, Hurwitz's theorem, and de Branges's description of the Pólya class as limits of polynomials (with
-the Phragmén–Lindelöf principle for the step from the axis to the half-plane). That paper proof is not in Lean. The step down in a (B8) is likewise a paper proof (one integration by parts plus the same Gauss–Lucas fact); fractional a in the top strip is checked numerically only. The helix comparison (B10) is numerical: Gauss–Jacobi quadrature over a finite stretch of the axis (y ≤ 15p), with the far-out part argued from the endpoint terms (Watson's lemma), not proved; the universal-factor statement is taken from the literature. The Gamma comparison (B11) is numerical too (y ≤ 20p, plus exact-series spot checks far out); its zero-freeness uses only classical facts about Euler's Gamma function, cited, not in Lean. The disc bound for 8 ≤ p ≤ 50 (`gamma_rouche_cert.py`) is computer-assisted: ball arithmetic (Arb through python-flint), with certified integrals at box centres and Riemann upper sums for the bounds across each box, plus hand-derived far bounds; it trusts Arb and python-flint, and cites Phragmén–Lindelöf, the maximum principle, Stirling-type bounds for Gamma and ψ(u) < log u − 1/(2u). None of it is in Lean. The large-p limit ("Every p at once") uses Laplace's method, cited, for each fixed σ; its disc condition is checked in interval arithmetic plus hand bounds at the two ends; the absolute-value test along the saddle path is numerical (floating point) only. The one-ray bound ("Toward a hand proof", `gamma_ray.py`) is numerical too (floating-point quadrature on a 50-point grid of s), not interval arithmetic and not yet a paper proof. The chain form's curvature identity and A(1) = −δ are proved on paper (short computations) and checked numerically (`gamma_chain.py`); links 2 and 3 are proved on paper with cited classical bounds (Binet, DLMF 5.11.ii); link 1 is proved on paper for every q and s, with the middle stretch of its one-variable edge function closed by 2,080 cells in interval arithmetic (mpmath.iv), each bounded through monotonicities proved by hand (`gamma_onehump.py`); every pointwise bound in link 4 is proved on paper, but the joined total (`gamma_chain_total.py`) integrates those bounds by floating-point quadrature (mpmath near the saddle, a trapezoid rule further out) on a sampled grid of s, so the claim that the chain closes for p ≥ 8 is numerical. The version with no quadrature (`gamma_chain_closed.py`) replaces each integral by a finite sum of terms, each an upper bound by a monotonicity or a Gaussian moment, but it still evaluates them in floating point at sampled p and s, so its claim that the chain closes for p ≥ 50 is numerical too. The one-formula version (`gamma_chain_uniform.py`) replaces the grid by single elementary bounds (the window's turn and sinh ratio, the end of the flat stretch, the bend term), each proved in one step on paper and spot-checked numerically, but it too is evaluated in floating point at sampled p and s, so its claim that the chain closes for p ≥ 300 is numerical; the saddle-angle inequalities atan(s/a) ≤ T ≤ atan s are proved on paper. The Poisson identity behind the closed form (`gamma_poisson.py`) is proved on paper (a power series and Euler's Beta integral, exchanged under absolute convergence) and checked against the certified values; the Mellin–Barnes form cites the Cahen–Mellin integral; the closeness of the closed form, about 1.15/p, is numerical (ball-arithmetic values at 40 sampled s per p), not proved.
+the Phragmén–Lindelöf principle for the step from the axis to the half-plane). That paper proof is not in Lean. The step down in a (B8) is likewise a paper proof (one integration by parts plus the same Gauss–Lucas fact); fractional a in the top strip is checked numerically only. The helix comparison (B10) is numerical: Gauss–Jacobi quadrature over a finite stretch of the axis (y ≤ 15p), with the far-out part argued from the endpoint terms (Watson's lemma), not proved; the universal-factor statement is taken from the literature. The Gamma comparison (B11) is numerical too (y ≤ 20p, plus exact-series spot checks far out); its zero-freeness uses only classical facts about Euler's Gamma function, cited, not in Lean. The disc bound for 8 ≤ p ≤ 50 (`gamma_rouche_cert.py`) is computer-assisted: ball arithmetic (Arb through python-flint), with certified integrals at box centres and Riemann upper sums for the bounds across each box, plus hand-derived far bounds; it trusts Arb and python-flint, and cites Phragmén–Lindelöf, the maximum principle, Stirling-type bounds for Gamma and ψ(u) < log u − 1/(2u). None of it is in Lean. The large-p limit ("Every p at once") uses Laplace's method, cited, for each fixed σ; its disc condition is checked in interval arithmetic plus hand bounds at the two ends; the absolute-value test along the saddle path is numerical (floating point) only. The one-ray bound ("Toward a hand proof", `gamma_ray.py`) is numerical too (floating-point quadrature on a 50-point grid of s), not interval arithmetic and not yet a paper proof. The chain form's curvature identity and A(1) = −δ are proved on paper (short computations) and checked numerically (`gamma_chain.py`); links 2 and 3 are proved on paper with cited classical bounds (Binet, DLMF 5.11.ii); link 1 is proved on paper for every q and s, with the middle stretch of its one-variable edge function closed by 2,080 cells in interval arithmetic (mpmath.iv), each bounded through monotonicities proved by hand (`gamma_onehump.py`); every pointwise bound in link 4 is proved on paper, but the joined total (`gamma_chain_total.py`) integrates those bounds by floating-point quadrature (mpmath near the saddle, a trapezoid rule further out) on a sampled grid of s, so the claim that the chain closes for p ≥ 8 is numerical. The version with no quadrature (`gamma_chain_closed.py`) replaces each integral by a finite sum of terms, each an upper bound by a monotonicity or a Gaussian moment, but it still evaluates them in floating point at sampled p and s, so its claim that the chain closes for p ≥ 50 is numerical too. The one-formula version (`gamma_chain_uniform.py`) replaces the grid by single elementary bounds (the window's turn and sinh ratio, the end of the flat stretch, the bend term), each proved in one step on paper and spot-checked numerically, but it too is evaluated in floating point at sampled p and s, so its claim that the chain closes for p ≥ 300 is numerical; the saddle-angle inequalities atan(s/a) ≤ T ≤ atan s are proved on paper. The Poisson identity behind the closed form (`gamma_poisson.py`) is proved on paper (a power series and Euler's Beta integral, exchanged under absolute convergence) and checked against the certified values; the Mellin–Barnes form cites the Cahen–Mellin integral; the closeness of the closed form, about 1.15/p, is numerical (ball-arithmetic values at 40 sampled s per p), not proved. The two-end split (`ends_split.py`) is a contour shift, proved on paper for 1 < p < 4 and checked by floating-point quadrature; the peak test, the dot test and the three centres (`small_s_centres.py`) are numerical only (floating point, finite stretches of s); the first half-turn fact is a one-line paper proof.
 
 **Known vs new.** Counting zeros by continuation and boundary winding is classical. Reducing this Lee–Yang cutoff to
 a one-way winding of V on the imaginary axis, and the pattern that the winding is slowest at the start, are ours as
@@ -2166,6 +2224,8 @@ rising-multiplier miss, the step down in a, what fractional a ran into, the heli
 - `gamma_chain_closed.py`, `gamma_chain_closed_output.txt`: the joined chain with no quadrature (each integral replaced by a finite sum of exact upper bounds), the largest total over s and c for p from 50 to 10⁹, with the quadrature value at the same point for comparison, and a spot check that |Im X| stays under B along the ray; floating point; about fifteen minutes, run by hand. `figures_chain_closed.py` → `figures/fig35-lee-yang-chain-closed.png`.
 - `gamma_chain_uniform.py`, `gamma_chain_uniform_output.txt`: the joined chain with one formula per piece (no grid), numerical spot checks of each one-step inequality behind it, and the largest total over s and c for p from 300 to 10¹², with the grid value at the same point; floating point; about two minutes, run by hand. `figures_chain_uniform.py` → `figures/fig36-lee-yang-chain-uniform.png`.
 - `gamma_poisson.py`, `gamma_poisson_output.txt`: the Poisson identity checked against the certified values, and how far the true ratio is from the closed form exp(i·s·h′(is)²/(2p)) for p from 10 to 800 (about 1.15/p); ball values plus floating point; about a minute, run by hand. `figures_poisson.py` → `figures/fig37-lee-yang-poisson.png`.
+- `ends_split.py`, `ends_split_output.txt`: the two ends of the rim written exactly (E1), the race at p = 3, a = 4 (E2), the push under the wave at every peak (E3) and Brennan's dot test with its small-s miss (E4); floating point; a few minutes, run by hand.
+- `small_s_centres.py`, `small_s_centres_output.txt`: the first half-turn sanity check and the three centres for small s (two-end, Gamma, corrected Gamma) for p from 1.2 to 4.5 at a = p; floating point; about ten minutes, run by hand. `figures_ends.py` → `figures/fig38-lee-yang-race.png`, `figures/fig39-lee-yang-dot.png`, `figures/fig40-lee-yang-centres.png` (fig40 reads the saved output).
 - `gamma_rouche_cert.py`, `gamma_rouche_cert.json`, `gamma_rouche_cert_output.txt`: the certified disc bound |Φ − K| < |K| on the imaginary axis for 8 ≤ p ≤ 50 and p − 1 ≤ a ≤ p (section N3, "A proof up to p = 50"); about 35 minutes on 4 cores, run by hand, not in CI; `--quick` reruns a few boxes and far cells in seconds, `--far` rechecks every far threshold in about a minute; one saved line per slab in `gamma_rouche_slabs/`.
 - `zero_curve_check.py` → `zero_curve_check_output.txt`: where the slope transform's zeros sit, against the curve (3 checks). `figures_zero_curve.py` → `figures/fig32-lee-yang-zero-curve.png`.
 - `hb_ineq_check.py` → `hb_ineq_check_output.txt`: the Hermite–Biehler inequality on a grid (2 checks). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangHB.lean`: the holding half from that inequality, in Lean.

@@ -9,6 +9,38 @@ them, what led to it as far as we can tell, what we tried, and how it came out, 
 the idea was already in print, so that nobody reads a match with the literature as a discovery. Context marked
 *(guess)* is our reconstruction, not something he said. Newest first; add an entry whenever a hunch steers the work.
 
+## Dec 10, 2026
+
+### Bound the centre against the radius: divide by the radius, and the push is a dot
+
+- *His words (voice call, Dec 10, 2026, relayed):* "bound the radius of the helix and then also bound the where the
+  center of the helix is ... If we can say the center never strays more than one and the radius is two, and then we
+  know for sure that it would never cross ... its center." Then, on dividing by the radius: "Yeah, I think that's good
+  because then we're down to one moving part."
+- *Context:* the Lee–Yang slope transform had been split exactly into a far-end wave and a corner push, and the push
+  stayed under the wave at every peak but not at every s. *(guess)* he wanted one test in place of a peak-by-peak one.
+- *Tried:* dividing by the wave's radius (recorded as the candidate move "set the stretch aside", used once) turns the
+  question into a dot that must stay inside a unit circle. Then a search for the best centre at small s.
+- *How it came out:* **a partial hit.** Far out the dot sits well inside (at p^(1−p)); at small s, with the exact
+  two-end split as the centre, it rides the rim and pokes out for p between about 2.7 and 4. Swapping centres (the
+  corrected Gamma helix) works from about p = 2.5 up, so every p tested has a centre that works, but no one centre
+  does ([2.2.5](../topics/2__shapes/2_2_5__shape-dial-survey/README.md), "The two ends, and a centre for small s").
+  Numerical only. Known: comparing with a zero-free centre (Rouché, Phragmén–Lindelöf) is classical; the two-end split
+  is a standard contour shift.
+
+### Global proofs only
+
+- *His words (Dec 10, 2026, 10:25):* "Design principle for this work is that I highly prefer “global” proofs"; "I’d
+  rather not do the other kind even if it is new math"; then, on a call, "if you can recognize and name something some
+  difference in the shape at a certain area, then yeah we could define that as a region to prove, but if you can't,
+  and it's just a large number and a little bit larger number, I definitely don't wanna piecemeal that."
+- *Context:* the Lee–Yang proof past p = 50 was heading for a chain of numerical pieces, one stretch of p at a time.
+- *Tried:* steered the Lee–Yang work away from the chain toward one argument: the coefficient route, the race between
+  the two ends, the exact split, the dot test, and named regions only (the first half-turn; p = 4, where the branch
+  points enter).
+- *How it came out:* **the rule held up as a filter.** It rejected a hand-off between two centres at p ≈ 2.5, which
+  names no change of shape, and it kept the first half-turn as a fair region. The global proof is still open.
+
 ## Dec 9, 2026
 
 ### Turn the transform into a helix and count the zeros as rotation
