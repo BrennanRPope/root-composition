@@ -77,6 +77,9 @@ jobs:
       - name: Coverage map of the operation is current (which pieces the worked examples exercise; docs/COVERAGE.md)
         run: python tools/law_coverage.py --check
 
+      - name: Proof-move use counts are current (page 9.2.5's table and the order try_moves follows)
+        run: python tools/move_counts.py --check
+
       - name: Run the framework checks and compare with the saved output
         # Only the checks that test the framework itself (the cube, the rungs, the dials, the circle
         # operation) run on every push (Brennan, Nov 29), plus a few light unit tests from research pages,

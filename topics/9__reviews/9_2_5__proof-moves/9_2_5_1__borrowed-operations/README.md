@@ -10,15 +10,24 @@ done in the world, come back to pure mathematics and then apply it again."
 
 **The result.** Thirty operations from the three families, checked against the proof moves of
 [9.2.5](../README.md). Fourteen are already here, as a move or a library theorem under another name: map is carry, a
-join is compose, a shader's affine matrix is the lift. Thirteen are candidates that could shorten proofs. Three bring no
-proof gain. The six worth trying first are below the table. Two of them, GROUP BY and the cross product, are now tried
+join is compose, a shader's affine matrix is the lift. Thirteen are candidates that could shorten proofs. Three were first marked as
+bringing no proof gain; Brennan kept them as candidates too (below). The six worth trying first are below the table. Two of them, GROUP BY and the cross product, are now tried
 in Lean and work: GROUP BY expands a chain of any length by layers, and the cross product gives a swap across
 dials that carries a shift.
 
-![Thirty borrowed operations in three columns, coloured by whether they are already a move, a candidate, or no gain](figures/borrowed.png)
+**Dec 10: every candidate is built.** Brennan, on a call: "I just wanna keep 'em all because ... as long as it's
+reversible, you can see where it comes from, it's the kind of move that can really help". So NULL, lazy streams and
+swizzle, first marked "no", are candidates now, and all sixteen candidates are in Lean as moves
+([`Lean_9_2_5_1__Candidates.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Candidates.lean),
+core Lean, no `sorry`): fuse, guard, clamp, pin, defer, bracket, halve, decline (NULL), unroll (lazy streams) and
+swizzle, with GROUP BY and swap across from the earlier round and map, filter, fold, zip and scan as a thin veneer
+over Lean's list functions. Each has a use count and an example in the generated table on [9.2.5](../README.md), and
+`try_moves` tries every one. The rule for admitting a move is on 9.2.5.
+
+![Thirty borrowed operations in three columns, coloured by whether they are already a move or a candidate](figures/borrowed.png)
 
 *Each box is one operation, with the move or step it lines up with underneath. Green: already here. Orange: a
-candidate. Grey: no proof gain expected. Drawn by [`figures.py`](figures.py); the tables below are the source.*
+candidate. Grey was "no proof gain expected"; since Dec 10 none are grey. Drawn by [`figures.py`](figures.py); the tables below are the source.*
 
 ## The catalogue
 
@@ -39,7 +48,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 | fix | a value the step leaves alone | every line on dial k fixes −1/k, the wall (`lawMap_fixes_wall`, page 0.7); not yet named as a move | yes: absorb and solve could cite it instead of computing |
 | proof as a value | a proof is data passed to the next function (Curry–Howard) | the certificate row of 9.2.5's SQL reading | have |
 | type classes | one definition for every type with the right structure | one proof on a commutative semiring covers every number system ([0.4.4.1](../../../0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md)) | have |
-| lazy streams | infinite lists, computed on demand | infinite chains and limits | no: needs real numbers and limits, which core Lean lacks |
+| lazy streams | infinite lists, computed on demand | infinite chains and limits | first marked no (needs limits); kept as the candidate **unroll**: a chain read item by item, any finite part in core Lean |
 
 ### SQL and relational algebra
 
@@ -54,7 +63,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 | CHECK constraint | a rule every row must keep | a property closed under compose: off the wall (slope ≠ 0), slope > 0, a chance in [0, 1] | yes: one closure theorem in place of a check in each proof |
 | interval rows | one row stands for a whole range of values | "for all p" as finitely many rows plus one symbolic step (the hybrid plan from the call) | maybe: needs exact interval arithmetic over fractions |
 | UNION / EXCEPT | set union and difference | the cube and inclusion–exclusion ([0.1.2](../../../0__trunk/0_1_2__boolean-lattice/README.md)); dial −1 is the chance of a union | have |
-| NULL | "no value" instead of a made-up one | the "no junk values" idea (Dec 9 call): `solve` could return nothing at the wall instead of a junk value | no: clearer, not shorter |
+| NULL | "no value" instead of a made-up one | the "no junk values" idea (Dec 9 call): `solve` could return nothing at the wall instead of a junk value | first marked no (clearer, not shorter); kept as the candidate **decline** |
 
 ### Shader languages (GLSL, HLSL)
 
@@ -69,7 +78,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 | clamp / saturate | keep a value in a range | same as CHECK: a chance stays in [0, 1] under dial −1 | yes, with CHECK |
 | slerp | interpolate along a rotation, at a constant rate | a fractional climb: slope to the power t along the helix | maybe: needs powers and logs (Mathlib) |
 | dFdx / dFdy | derivatives across the screen | dual numbers (dial 0) and the jet solver ([7.2.9](../../../7__pure-math/7_2_9__jet-solver/README.md)) | have |
-| swizzle | pick or reorder parts of a vector (v.yx) | read the parts of a multi-part number (quaternions, the four-part join) | no: notation only |
+| swizzle | pick or reorder parts of a vector (v.yx) | read the parts of a multi-part number (quaternions, the four-part join) | first marked no (notation only); kept as the candidate **swizzle**: swap the parts, the conjugate |
 
 ## Worth trying first
 
@@ -129,6 +138,65 @@ Shorter? `order_gap_dials` is the same length either way. The gain is the move: 
 now swap and carry the shift, where before it had to stop. The picture is geometric: each dial is a direction
 (k, 1) in the plane of arrows, and the order gap is the area between two directions.
 
+## Round 2: LINQ and C# records (survey, Dec 10, 2026)
+
+Brennan, Dec 10, on a call: "let's look at some other things like that from different languages ... especially, like,
+stuff that's been borrowed from functional languages and then ported into object-oriented languages. Like C# ...
+there's records ... look at LINQ, I think for an for possible function candidates ... Because there's a lotta good
+stuff there." LINQ is C#'s query library: functional list operations under SQL-like names. Records are C# data types
+compared by value. A few cousins from Java streams, Kotlin and Python's itertools are added where LINQ has no name for
+the same idea. Nothing here is built yet: the candidates wait for his pick. Where one duplicates something we have,
+it is only noted.
+
+**The picture.** Most of LINQ is already here under other names. What is new comes in three kinds: ways to cut a
+chain into pieces and glue it back (SelectMany, Take and Skip, Partition), ways to ask a whole chain a yes-or-no
+question by asking its elements (Any), and ways to rearrange or edit a chain without changing its value (OrderBy,
+Reverse, a record's `with`).
+
+### Already here
+
+| LINQ or record feature | What it does | Ours |
+|---|---|---|
+| Select | apply a function to every item | `map` (veneer), and **carry** when the function is a lift |
+| Where | keep the items that pass a test | `filter` (veneer); `filter_guard` |
+| Aggregate | combine a list from a start value | `fold` (veneer), the same as `chain` |
+| GroupBy | group items by a key | **GROUP BY** by layers (`chain_groupBy`) |
+| Join | match rows from two lists | **compose** |
+| Concat, Append, Prepend | glue lists together | `fold_append`: the chain of a glued list is the two chains composed |
+| Zip | pair two lists point by point | `zip` (veneer); `zip_fold'` |
+| Union, Intersect, Except | set union, intersection, difference | the cube and inclusion–exclusion ([0.1.2](../../../0__trunk/0_1_2__boolean-lattice/README.md)); dial −1 is the chance of a union |
+| All | does every item pass a test | **guard** (`guard_fold`): a test that holds at 0 and survives the operation holds for the chain |
+| Repeat, then Aggregate | combine n copies | **climb** |
+| Max, MaxBy | the largest item | **bound by peak** |
+| Sum, Count | add up; count | `fold` on dial 0 (Count is the sum of ones) |
+| FirstOrDefault, DefaultIfEmpty, `??` | give a stand-in value when there is none | replaced by **decline**, which returns "no value" instead of a made-up one (the no-junk-values idea) |
+| record value equality | two records are equal when every field is | `Aff.ext'`: two lines are equal when slope and intercept are (page 0.7); also **by_lift** |
+| deconstruction, `var (m, b) = f` | take a record apart into its fields | **stretch** and **read** |
+| expression trees, deferred execution | a query kept as data and run later | the reflection behind `circ_ac`; **defer** and **unroll** |
+| immutability, init-only | a value never changes after it is made | every Lean value is immutable |
+
+### Candidates, likeliest first
+
+| Order | Feature | Proof use here | Likely gain |
+|---|---|---|---|
+| 1 | SelectMany (flatMap; Chunk and Java's flatMap are the same) | a chain of chains is one chain: compose each block, then compose the results, equals composing everything at once | yes: block-by-block arguments (inclusion–exclusion by groups of events) in one statement; a short induction on `fold_append` |
+| 2 | Any (with the wall) | the chain lands on the wall −1/k exactly when some element does, because its slope is the product of the slopes and a product is 0 only when a factor is | yes: one global statement in place of checking each element; needs no zero divisors (whole numbers, fractions) |
+| 3 | Take and Skip; TakeWhile and SkipWhile | cut a chain at any point: chain = chain of the first part ∘ chain of the rest; TakeWhile cuts where a test first fails, such as the rising part of a one-peak list | yes: proofs that go "up to the peak, then after" (is unimodal, bound by peak) cut the chain once, globally |
+| 4 | Partition (Java's partitioningBy, Kotlin's partition; in LINQ a GroupBy on true and false) | on one dial, a chain is the chain of the items that pass composed with the chain of those that fail | yes: separate positive and negative terms, or events and non-events, in one step |
+| 5 | OrderBy and Reverse | on one dial, any reordering of a chain gives the same value (`circ_ac` does this for a fixed number of items; this would do it for n). Across dials order matters, and undoing a chain is the reversed chain of undos (**shrink**) | maybe: needs Lean's list permutations, which core Lean has |
+| 6 | a record's `with` expression | change one part of a line and keep the rest: a new intercept is the old line followed by a shift, the same shift **swap across** carries | maybe: names the step that moves a line along without turning it |
+| 7 | zipWithNext and windowed (Kotlin) | pair each item with the next: the steps between neighbours, whose signs is unimodal reads | maybe: tidies the one-peak test |
+| 8 | Distinct | drop repeats. The only values with a ∘ a = a are 0 and the wall, so repeats change a chain except at those two; on dial −1, events of chance 0 or 1 | maybe: small, mostly for the cube |
+| 9 | Average | the mean of a list | maybe: needs division (fractions); ties to the hope that we see averages ("the aggregates") |
+| 10 | null-conditional `?.` | pass "no value" along a chain of steps | small: one theorem saying **decline** carries through **apply**; a near-duplicate of decline |
+| 11 | `let` in query syntax | name an intermediate result | notation only: Lean's `let` and `have` already do it |
+| 12 | Cast, OfType | move a list to another number system | covered: `map_fold` with the cast as the map |
+
+Left out on purpose: SelectMany is monadic bind for lists, but here it is only "flatten after map", with no monad in
+sight, as page 9.2.5 asks. Pattern matching (switch expressions) is the case split Brennan avoids; the one place it
+belongs, picking the number system from the dial's sign, is already page
+[0.4.4.1](../../../0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md).
+
 ## Assumptions
 
 - Most of this is a catalogue, not a result: every "yes" is a judgement about which proofs would get shorter,
@@ -137,6 +205,7 @@ now swap and carry the shift, where before it had to stop. The picture is geomet
 - The links to existing moves and theorems are to Lean names on page 9.2.5 and page 0.7, which are proved.
 - The expansion formula in item 1 is checked for three elements in Lean (`dial_three`); the n-element form follows
   from 1 + k·(a ∘ b ∘ …) = (1 + k·a)(1 + k·b)… and is now in Lean (`chain_groupBy`).
+- Round 2 (LINQ, records) is a survey: the gains are judgements, none tested in Lean yet. Items 2, 4 and 5 hold on one dial over values with no zero divisors (2) or commuting values (4, 5); across dials order matters.
 - The three families were read from what they are known for (standard library functions, SQL clauses, shader
   built-ins); no one language's documentation was quoted.
 
@@ -146,6 +215,7 @@ now swap and carry the shift, where before it had to stop. The picture is geomet
   (Bird and Meertens' calculus of lists); views, joins, aggregates and the optimiser's rewrite rules in relational
   algebra (Codd 1970); homogeneous coordinates, matrix chaining and slerp in computer graphics. The expansion by
   layers is the elementary symmetric functions. That 1-D affine maps are 2×2 matrices is textbook.
+- **Known (round 2).** LINQ's standard query operators (Meijer, Beckman and Bierman 2006; .NET 3.5, 2007) and C#'s records (C# 9, 2020) are the functional list operations and value types under C# names. The facts behind the candidates are standard: a fold over a flattened list is the fold of folds; a product is zero only when a factor is (an integral domain); a commutative fold ignores order and splits over any partition; the idempotents of a ∘ a = a are 0 and −1/k.
 - **Reframing.** Lining each of them up with a move of the operation, and asking which would shorten proofs here.
 - **Tried in Lean, also known.** ∏(1 + k·aᵢ) = Σ kʲ·eⱼ is the generating function of the elementary symmetric
   functions. That the commutator of two maps y = m·x + b is a shift by (m₁ − 1)·b₂ − (m₂ − 1)·b₁, and that two

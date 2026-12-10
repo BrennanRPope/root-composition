@@ -2,7 +2,7 @@
 
 borrowed.png: three columns, one per source (functional languages, SQL, shader languages). Each box is one
 operation, with the proof move or Root Composition step it lines up with underneath. Colour says where it stands:
-green, already here (a move on page 9.2.5 or a library page); orange, a candidate that might shorten proofs; grey, no proof gain expected.
+green, already here (a move on page 9.2.5 or a library page); orange, a candidate that might shorten proofs; grey, no proof gain expected (none since Dec 10: Brennan kept the three as candidates).
 The table on the page is the source of truth; this picture only lays it out.
 """
 import matplotlib
@@ -29,7 +29,7 @@ COLUMNS = [
         ("fix (fixed point)", "the wall −1/k (proved in 0.7), as a move", TRY),
         ("proof as a value", "certificate row", HAVE),
         ("type classes", "one proof for every number system", HAVE),
-        ("lazy streams", "infinite chains, limits", NONE),
+        ("lazy streams", "unroll: a chain read on demand", TRY),
     ]),
     ("SQL and relational algebra", [
         ("view", "lift, turn, apply (translations)", HAVE),
@@ -41,7 +41,7 @@ COLUMNS = [
         ("CHECK constraint", "a property every join keeps", TRY),
         ("interval rows", "\"for all p\" as finitely many rows", TRY),
         ("UNION / EXCEPT", "the cube, inclusion–exclusion", HAVE),
-        ("NULL", "no junk values (clarity, not length)", NONE),
+        ("NULL", "decline: no junk values", TRY),
     ]),
     ("Shader languages (GLSL, HLSL)", [
         ("affine matrix", "lift: y = mx + b as a 2×2 matrix", HAVE),
@@ -53,7 +53,7 @@ COLUMNS = [
         ("clamp / saturate", "same as CHECK (stay in [0, 1])", TRY),
         ("slerp", "fractional climb on the helix", TRY),
         ("dFdx / dFdy", "dual numbers, jets", HAVE),
-        ("swizzle", "pick parts of a multi-part number", NONE),
+        ("swizzle", "swizzle: swap the parts (conjugate)", TRY),
     ]),
 ]
 
