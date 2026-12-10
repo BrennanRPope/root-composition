@@ -1,0 +1,16 @@
+PASS M1 |F_g(ws)| <= L(s) at every point checked (proved by hand; sanity check)
+PASS M2 L/|J| < 1 across the middle region | largest 0.491
+  p = 2.667 (corner at 135 degrees), a = 2.667: largest L/|J| = 0.491
+  p = 2.667 (corner at 135 degrees), a = 1.667: largest L/|J| = 0.255
+  p = 3.000 (corner at 120 degrees), a = 3.000: largest L/|J| = 0.226
+  p = 3.000 (corner at 120 degrees), a = 2.000: largest L/|J| = 0.198
+  p = 4.000 (corner at 90 degrees), a = 4.000: largest L/|J| = 0.171
+  p = 4.000 (corner at 90 degrees), a = 3.000: largest L/|J| = 0.153
+  p = 5.000 (corner at 72 degrees), a = 5.000: largest L/|J| = 0.173
+  p = 5.000 (corner at 72 degrees), a = 4.000: largest L/|J| = 0.160
+  p = 6.000 (corner at 60 degrees), a = 6.000: largest L/|J| = 0.193
+  p = 6.000 (corner at 60 degrees), a = 5.000: largest L/|J| = 0.183
+  p = 8.000 (corner at 45 degrees), a = 8.000: largest L/|J| = 0.256
+  p = 8.000 (corner at 45 degrees), a = 7.000: largest L/|J| = 0.249
+PASS M3 straight split at the edge p = 8/3 | largest dot 0.763
+3 of 3 pass

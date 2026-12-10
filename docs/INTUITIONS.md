@@ -52,6 +52,9 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Then bend the paths* (his "I think so"): bending alone changes nothing (Cauchy); moving where the two paths meet to
   the complex corner e^(2πi/p), a zero of the weight, keeps the dot within 0.17 to 0.81 of the centre for p from 2.2
   to 20, failing only toward p = 2 and very large p, where that split runs out (numerical).
+- *Regions you can describe count:* asked whether three regions, each ending where the corner moves, fit his global
+  rule: "I think they do count because you were just able to describe them to me." The edges were then set by where
+  the corner sits (an eighth of a turn either side of straight up), not by numbers picked inside the overlaps.
 
 ### Global proofs only
 
