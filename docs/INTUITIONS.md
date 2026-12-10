@@ -26,7 +26,10 @@ the idea was already in print, so that nobody reads a match with the literature 
   within 0.27 turn of the Gamma helix for every p tested from 1.05 to 50. Then "I'd like to try to find uh, proof for
   that uh, numerical result that you found all the way p to p fifty" (Dec 10, 01:28 UTC): a certified-arithmetic sweep
   showed the real helix stays inside a disc around the Gamma helix on the axis for every 8 ≤ p ≤ 50, which with the
-  older proof gives the Lee–Yang rule for every p from 1.1 to 50. One proof for every p is still missing.
+  older proof gives the Lee–Yang rule for every p from 1.1 to 50. One proof for every p is still missing. Asked for
+  "All p by hand" (Dec 10, 03:02 UTC), the helix picture gave the large-p limit outright: the log of the ratio, the
+  helix lift itself, tends to stretch + i·turn with a closed form, and the disc bound becomes e^stretch < 2 cos(turn),
+  met with a third to spare. The error bound at finite p, which would make it a proof for every p, is not done yet.
 - *Known math:* Rouché's theorem and Euler's Beta integral are classical; this comparison for this problem is ours as
   far as we know (not searched).
 

@@ -66,7 +66,7 @@ to 8, with explicit formulas in p, past a point that grows like p² (section N3,
 for 1.1 ≤ p ≤ 8, **the rule is now proved, computer-assisted, for every roundness from 1.1 to 8**, apart from a > p
 at the even roundness 4, 6 and 8 (sections N3, near zone, and N3, near zone to p = 8). **That even gap is now closed:
 at every even roundness the rule holds for every a, proved with no zero counting from Pólya's 1923 theorem and Laguerre's
-theorem** (section N3, even roundness from Pólya's end). **Dec 10: the rule is now proved, computer-assisted, for every p from 1.1 to 50**, by a certified comparison with one Gamma-function helix (section N3, "A proof up to p = 50"). What's left is the holding side at non-even p past 50 and between 1 and 1.1. A candidate starting point for it now works the same way at every p: G is the imaginary part of one function F, and if F has no zeros on or below the real line, G's zeros are all real. That holds in every check from p = 1.2 to 20.5, with a margin that grows with p, but it isn't proved yet (section N3, a starting point at every p). The reasoning from the two certificates to the rule is proved in Lean (section N3, near zone in Lean). The other two are **Bell's 2√2 is a floor for
+theorem** (section N3, even roundness from Pólya's end). **Dec 10: the rule is now proved, computer-assisted, for every p from 1.1 to 50**, by a certified comparison with one Gamma-function helix (section N3, "A proof up to p = 50"). As p grows, the comparison tends to a closed-form limit that fits with room, worked out by hand (section N3, "Every p at once"); joining that limit to p = 50 needs an explicit error bound. What's left is the holding side at non-even p past 50 and between 1 and 1.1. A candidate starting point for it now works the same way at every p: G is the imaginary part of one function F, and if F has no zeros on or below the real line, G's zeros are all real. That holds in every check from p = 1.2 to 20.5, with a margin that grows with p, but it isn't proved yet (section N3, a starting point at every p). The reasoning from the two certificates to the rule is proved in Lean (section N3, near zone in Lean). The other two are **Bell's 2√2 is a floor for
 every symmetric shape** (it follows from a known 1990 Banach-space theorem) and **Fermat for every rational roundness**
 (a short corollary of Fermat's last theorem). The elliptic thread's pendulum picture was then tested against the Lee–Yang work: the dial gas transition is exactly the pendulum's separatrix and the other two ideas hold in their simplest form, but all three are known physics and none reaches the open p-ball case (section N3, pendulum).
 
@@ -1715,17 +1715,52 @@ every p at once is still missing.**
   bounded by sη²/(2p) on the vertical leg, the far leg by p·Γ(p)/(s·p·sin(5/p) − a + 1)^p and e^(−5s)(2^a − 1)/a, and
   beyond 30a, |m̂| ≥ Γ(a) e^(−1/2) (a² + s²)^(−a/2), from Re ψ(w) ≤ log|w| + 1/(2 Re w). **The run: all 180,146 boxes pass, in 84 slabs of width 0.5 covering 8 ≤ p ≤ 50 and p − 1 ≤ a ≤ p**, and the far bound takes over at S_far between 2p and 3.25p (8,247 processor seconds, about 35 minutes on 4 cores). Boxes are halved until their bound drops below 1, so the saved worst box bound sits just under 1 by design; the true ratio stays at or below about 0.72. Certified centre values agree with the exact moment series to 10 digits at four test points (p = 8, 13.3, 20 and 49.6).
 - *What's left.* (1) p between 1 and 1.1, which neither proof covers. (2) p past 50: the same certificate runs there
-  (cost grows like p), but every p at once needs the bound proved by hand. The saddle picture suggests why it should
-  hold for all p, since the bend term sp(e^(−u/p) − 1 + u/p) stays of size about 1 at the saddle and |Φ̂/m̂ − 1| settles
-  near 0.6 as p grows; making that explicit is the open step. (3) None of the analysis is in Lean: the certificate is
+  (cost grows like p), but every p at once needs the bound proved by hand. The large-p limit is now worked out (next
+  block): |Φ̂/m̂ − 1| settles at most at 0.617; an explicit error bound from that limit is the open step. (3) None of the analysis is in Lean: the certificate is
   Python with Arb, and Phragmén–Lindelöf, the Gamma facts and the step from the half-plane to real zeros are cited.
+
+**Every p at once: the limit (Dec 10).** Brennan: "All p by hand". **Short answer: the large-p limit is now worked out
+by hand, and it fits with room: in the limit the ratio Φ̂/m̂ is almost a pure stretch of at most 1.62, and the disc
+allows up to 2. What's still missing is an explicit bound on the error from that limit at every finite p, which is what
+would join it to the certificate at p = 50.**
+
+- *The limit.* Write s = pσ and a = p − c with 0 ≤ c ≤ 1. As p grows, the Beta integrand's weight gathers at the saddle
+  u*, in a window about 1/√(pσ) wide, and u* tends to log(1 − i/σ). The bend term sp(e^(−u/p) − 1 + u/p) tends to σu²/2.
+  So Φ̂/m̂ → e^z with z = iσu*²/2, the same for every c (Laplace's method, for each fixed σ).
+- *The helix reading.* z is the helix lift of the ratio: its real part is the stretch and its imaginary part the turn.
+  With t = 1/σ, stretch = arctan t · log(1 + t²)/(2t) and turn = (¼ log²(1 + t²) − arctan² t)/(2t). The disc bound
+  |e^z − 1| < 1 says exactly e^stretch < 2 cos(turn). The stretch peaks at 0.4795 (σ = 0.323), well under log 2 = 0.693,
+  and the turn never passes 0.25. So |Φ̂/m̂ − 1| peaks at 0.6171 (σ = 0.342), and the closest it comes to the disc's edge
+  is a margin of 0.38. By hand, arctan t ≤ min(t, π/2) already gives stretch ≤ (π/4)·max log(1 + t²)/t = 0.632 < log 2;
+  the full condition is checked in interval arithmetic for 10⁻³ ≤ t ≤ 10⁴ ([`gamma_limit.py`](gamma_limit.py), part 1),
+  and the two ends are by hand (stretch ≤ t²/2 and |turn| ≤ t/2 + t³/8 for small t; both under 0.005 for t ≥ 10⁴).
+- *The dial reading.* In the variable z = x^p the two sides are Φ̂ = ∫₀¹ (1 − z)^(a−1) e^(is·p(z^(1/p) − 1)) dz and
+  m̂ = ∫₀¹ (1 − z)^(a−1) e^(is·log z) dz. The function L(z) = p(z^(1/p) − 1) is the logarithm of dial k = 1/p: it turns
+  multiplication into the operation, L(xy) = L(x) + L(y) + k·L(x)L(y). So the Lee–Yang bound reads: swapping the ordinary
+  logarithm for the dial-1/p logarithm moves the Beta transform by less than its own size. L is known elsewhere as the
+  Box–Cox transform and the Tsallis q-logarithm (q = 1 − 1/p); the reading is a reframing, not a new tool.
+- *Finite p heads to the limit.* Certified values at σ = 0.34 for a = p: 0.6455 (p = 20), 0.6282 (50), 0.6226 (100),
+  0.6199 (200), against 0.6171; the gap shrinks about like 0.6/p. For a = p − 1 the values come up from below
+  ([`gamma_limit_output.txt`](gamma_limit_output.txt), part 2).
+- *Why a hand proof looks reachable.* Along the saddle path almost nothing cancels: putting absolute values inside the
+  integral gives at most 0.683 at p = 10 and 0.634 at p = 50 (numerical, part 3), against the limit 0.617. So a proof
+  only needs size bounds along that path, with no phase bookkeeping, and the margin to 1 is about a third.
+- *Misses, kept.* (1) The certificate's far bound is not uniform in p: its vertical leg misses the saddle and costs a
+  factor of about e^(p/(6σ²)), harmless up to p = 50 but not for every p, so the far zone needs the saddle treatment too.
+  (2) The plain bound on the real line, |Φ̂ − m̂| ≤ s∫μ(u)·p(e^(−u/p) − 1 + u/p) du (a closed form in Beta and digamma
+  values), only reaches s ≈ 1.5 at p = 50 and grows like log p, because |m̂| falls like e^(−πs/2) there. (3) A limit
+  for each fixed σ says nothing about any finite p by itself.
+- *What's left.* An explicit bound on |Φ̂/m̂ − e^z| for every p ≥ 50 and every σ: Gaussian bounds with explicit
+  remainders near the saddle, bounds along the path into it and on its tails, and the two ends (σ → 0 with s large, and
+  σ → ∞). All of it is standard in kind but long by hand. A shorter route would be a hybrid: the same reduction on
+  paper, plus one small interval check in rescaled variables that covers every p ≥ 50 at once (1/p from 0 to 1/50).
 
 **Assumptions.** p > 1, 0 < a < p, a and p real. Steps 2, 3 and 5 use classical tools that are cited, not proved here:
 the argument principle and Hurwitz's theorem, and Watson's lemma for the endpoint sizes. Step 1 is the Lean theorem.
 Step 4 is checked numerically only (Gauss–Jacobi quadrature, y ≤ 400), except for whole-number p ≤ 6 and
 whole-number a ≤ p, where it is proved on paper from the Lean model energy plus three cited classical facts: Laguerre's
 form of Gauss–Lucas, Hurwitz's theorem, and de Branges's description of the Pólya class as limits of polynomials (with
-the Phragmén–Lindelöf principle for the step from the axis to the half-plane). That paper proof is not in Lean. The step down in a (B8) is likewise a paper proof (one integration by parts plus the same Gauss–Lucas fact); fractional a in the top strip is checked numerically only. The helix comparison (B10) is numerical: Gauss–Jacobi quadrature over a finite stretch of the axis (y ≤ 15p), with the far-out part argued from the endpoint terms (Watson's lemma), not proved; the universal-factor statement is taken from the literature. The Gamma comparison (B11) is numerical too (y ≤ 20p, plus exact-series spot checks far out); its zero-freeness uses only classical facts about Euler's Gamma function, cited, not in Lean. The disc bound for 8 ≤ p ≤ 50 (`gamma_rouche_cert.py`) is computer-assisted: ball arithmetic (Arb through python-flint), with certified integrals at box centres and Riemann upper sums for the bounds across each box, plus hand-derived far bounds; it trusts Arb and python-flint, and cites Phragmén–Lindelöf, the maximum principle, Stirling-type bounds for Gamma and ψ(u) < log u − 1/(2u). None of it is in Lean.
+the Phragmén–Lindelöf principle for the step from the axis to the half-plane). That paper proof is not in Lean. The step down in a (B8) is likewise a paper proof (one integration by parts plus the same Gauss–Lucas fact); fractional a in the top strip is checked numerically only. The helix comparison (B10) is numerical: Gauss–Jacobi quadrature over a finite stretch of the axis (y ≤ 15p), with the far-out part argued from the endpoint terms (Watson's lemma), not proved; the universal-factor statement is taken from the literature. The Gamma comparison (B11) is numerical too (y ≤ 20p, plus exact-series spot checks far out); its zero-freeness uses only classical facts about Euler's Gamma function, cited, not in Lean. The disc bound for 8 ≤ p ≤ 50 (`gamma_rouche_cert.py`) is computer-assisted: ball arithmetic (Arb through python-flint), with certified integrals at box centres and Riemann upper sums for the bounds across each box, plus hand-derived far bounds; it trusts Arb and python-flint, and cites Phragmén–Lindelöf, the maximum principle, Stirling-type bounds for Gamma and ψ(u) < log u − 1/(2u). None of it is in Lean. The large-p limit ("Every p at once") uses Laplace's method, cited, for each fixed σ; its disc condition is checked in interval arithmetic plus hand bounds at the two ends; the absolute-value test along the saddle path is numerical (floating point) only.
 
 **Known vs new.** Counting zeros by continuation and boundary winding is classical. Reducing this Lee–Yang cutoff to
 a one-way winding of V on the imaginary axis, and the pattern that the winding is slowest at the start, are ours as
@@ -1858,6 +1893,7 @@ Every numerical fit or search now ends with a cheap exact step, and its cost is 
 - `beta_model_check.py` → `beta_model_check_output.txt`: the Beta (Kummer) model of the slope, and cut weights that fail (2 checks).
 - `bridge_check.py` → `bridge_check_output.txt`: the bridge to the real weight: one-way winding on the imaginary axis, its reversal past the cutoff, and two kept misses, the axis energy identity with where it breaks, the root-factor route that proves whole-number p ≤ 6, the
 rising-multiplier miss, the step down in a, what fractional a ran into, the helix comparison against the model, and the one-formula Gamma comparison (11 checks).
+- `gamma_limit.py`, `gamma_limit_output.txt`: the large-p limit of the disc ratio (section N3, "Every p at once: the limit"): the interval check of e^stretch < 2 cos(turn) for every σ, certified finite-p values against the limit, and the numerical absolute-value test along the saddle path; a few seconds, run by hand.
 - `gamma_rouche_cert.py`, `gamma_rouche_cert.json`, `gamma_rouche_cert_output.txt`: the certified disc bound |Φ − K| < |K| on the imaginary axis for 8 ≤ p ≤ 50 and p − 1 ≤ a ≤ p (section N3, "A proof up to p = 50"); about 35 minutes on 4 cores, run by hand, not in CI; `--quick` reruns a few boxes and far cells in seconds, `--far` rechecks every far threshold in about a minute; one saved line per slab in `gamma_rouche_slabs/`.
 - `zero_curve_check.py` → `zero_curve_check_output.txt`: where the slope transform's zeros sit, against the curve (3 checks). `figures_zero_curve.py` → `figures/fig32-lee-yang-zero-curve.png`.
 - `hb_ineq_check.py` → `hb_ineq_check_output.txt`: the Hermite–Biehler inequality on a grid (2 checks). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangHB.lean`: the holding half from that inequality, in Lean.
