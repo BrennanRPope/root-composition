@@ -30,6 +30,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_1__Animate
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Curves
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Roots
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche
 
 namespace Moves.Examples
 
@@ -287,5 +288,10 @@ example (P Q : Rat × Rat) (hP : 0 < size2 P) (h : 2 * size2 (Moves.Roots.csub Q
 example (l : List (Rat × Rat)) (w h : Rat × Rat) :
     Moves.Roots.P l (Moves.Roots.cadd w h) = Moves.Roots.cadd (Moves.Roots.cadd (Moves.Roots.P l w)
       (cmul h (Moves.Roots.D l w))) (cmul (cmul h h) (Moves.Roots.E l w h)) := Moves.Roots.deriv_check l w h
+
+-- move: yield near octant | query | candidate | Moves.Rouche.yield_near_octant, Moves.Rouche.near_of_within, Moves.Rouche.oct_rot, def:oct, def:Near
+example (P Q : Rat × Rat) (hP : ¬(P.1 = 0 ∧ P.2 = 0)) (hQ : ¬(Q.1 = 0 ∧ Q.2 = 0)) (h : Moves.Rouche.Near P Q) :
+    Moves.Animate.Small 8 (Moves.Animate.shortStep 8 (Moves.Rouche.oct Q - Moves.Rouche.oct P)) :=
+  Moves.Rouche.yield_near_octant hP hQ h
 
 end Moves.Examples

@@ -1,6 +1,6 @@
 # Showcase: known proofs written in the moves, and where the moves don't help (Dec 10, 2026)
 
-**Tree [9.2.5.2-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · showcase for [9.2.5](../README.md) · Lean: `Lean_9_2_5_2__Showcase.lean`, `Lean_9_2_5_2__Missing.lean`, `Lean_9_2_5_2__Roots.lean` · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
+**Tree [9.2.5.2-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · showcase for [9.2.5](../README.md) · Lean: `Lean_9_2_5_2__Showcase.lean`, `Lean_9_2_5_2__Missing.lean`, `Lean_9_2_5_2__Roots.lean`, `Lean_9_2_5_2__Rouche.lean` · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
 *Dec 10, 2026.* Brennan, on a call: "any proof that's already geometrical, that's a nice geometrical proof, I think
 would be a perfect showcase or an example on how this language works." Then: "But I wanna show that it's robust ...
@@ -29,6 +29,12 @@ with one new candidate move for the case where the critical point is itself a ro
 top term wins on a big circle and keeps the polynomial within 45° of zⁿ, now proved from the coefficients; what is
 still a hypothesis is turning that 45° bound into the whole-number angle readings morph counts. See
 [Round 3](#round-3-gausslucas-and-the-fundamental-theorems-leash-dec-10).
+
+**Round 4 (Dec 10, evening): Rouché's theorem is proved in moves, and the angle reader is built.** Brennan: start
+step two with a proof that is mostly ours and might help Lee–Yang. Rouché (a big term holding a smaller one on a
+leash keeps the turn count) is four steps: yield within 45, a bridge, the new **yield near octant**, and morph. Three
+of the four were already built; the fourth is the reader round 3 was missing, which reads a point as one of eight
+directions exactly over the fractions. See [Round 4](#round-4-rouchés-theorem-and-the-angle-reader-dec-10).
 
 ## Part 1: proofs that already have a picture
 
@@ -111,6 +117,7 @@ come first; Euclid's proof (a prime factor of n! + 1 is bigger than n) uses no m
 | Cauchy–Schwarz (plane) | standard | split, bend's relative turn; round 2 adds drop | 5, now 3 | 1 | `inner_mul_le_norm_mul_norm` | was **drop a part** (built); still 2 lines longer, spent unfolding the pair into its parts |
 | AM–GM (two numbers) | standard | none; round 2: discriminate | —, now 1 | 1 | `nlinarith [sq_nonneg (a - b)]` | was the **discriminant reading** (built as discriminate) |
 | √2 irrational | standard | none; round 2: descent | —, now 9 | 16 | `irrational_sqrt_two` | was **descent** (built) |
+| Rouché (dog on a leash) | standard | round 4: yield within 45, yield near octant (new), morph | 5, plus 73 for the reader, built once | not written (it would be the reader and morph again, unnamed) | not checked | the angle reader: **yield near octant** (new candidate, built) |
 | Gauss–Lucas | standard | round 3: split (`log_deriv`), yield bound by hull, read | 20, plus 17 in its two move steps | not written (the same steps, unnamed) | not checked | the case "the critical point is a root": **yield root of zero** (new candidate) |
 
 Lines count tactic lines of the proof itself, not the statement, and not helpers shared by both versions
@@ -221,18 +228,72 @@ Step-two candidates, with a rough guess at how much the current moves cover:
 
 | Proof | Moves it would use | Rough coverage | Why it might help Lee–Yang |
 |---|---|---|---|
-| Rouché's theorem (two functions, one leash) | push, morph, yield within 45, yield bound by triangle | about 80%; missing the same angle reader | it is the winding route the Lee–Yang far piece would need: a big term holding a smaller one on a leash |
+| Rouché's theorem (two functions, one leash) | push, morph, yield within 45, yield bound by triangle | about 80%; missing the same angle reader. **Done in round 4:** three of four steps were ours; the reader was the new one | it is the winding route the Lee–Yang far piece would need: a big term holding a smaller one on a leash |
 | Brouwer's fixed point theorem in the plane | morph, unwrap, is on wall-style tests | about 70%; missing "a loop that shrinks to a point has turn count 0" as a move | a no-zero argument on a disc, the same shape as a lower bound held across a region |
 | Jensen's inequality (convex functions and averages) | yield bound by hull, is unimodal | about 85% | a lower bound from convexity, one argument for a whole range |
 | Jensen's formula (zeros and averages of log size) | split, the helix lift | about 40%; needs logarithms and averages round a circle | counts zeros inside a circle from sizes on it |
 
 Brennan named Jensen without saying which; both are listed.
 
+## Round 4: Rouché's theorem and the angle reader (Dec 10)
+
+Brennan, on a call: "if you can find a proof, it's mostly ours, and then has something you think might be helpful
+for Li Yang, that would be a great one to start on." Rouché was the pick: the Lee–Yang far piece is a big term with a
+smaller one on a leash.
+
+**The plain picture.** Walk a dog round a lamp post. If the leash is always shorter than your distance to the post,
+the dog goes round the post as many times as you do. Here you are g, the dog is f, and the leash is f − g.
+
+**The chain** (`Lean_9_2_5_2__Rouche.lean`, `rouche`, 5 lines of proof):
+
+1. **yield within 45** (round 3): a leash shorter than 1/√2 of your distance keeps the dog within 45° of you.
+2. A bridge (`near_of_within`): that size bound, rewritten with Lagrange's identity (the stretch part of split), says
+   the dot part beats the turn part both ways.
+3. **yield near octant** (new candidate, `yield_near_octant`): two points within 45° read octants at most one step
+   apart. The reader (`oct`) asks four sign questions (x, y, x − y, x + y) and needs no square roots or angles.
+   Turning by 45° is exact over the fractions as (x, y) ↦ (x − y, x + y) (a turn plus a stretch by √2), so the
+   eight octants are one octant turned (`oct_rot`), and the 45° fact is proved once, from octant 0
+   (`near_from_zero`).
+4. **morph** (9.2.5.1): readings a short leash apart keep the turn count.
+
+A worked check in the file: the square of side 4, sampled at 16 points, turns once (eight octant steps), and the same
+square shifted by (1/2, 1/3) turns once too, read through `rouche` rather than counted.
+
+**Coverage.** By steps, three of four are moves we had (yield within 45, split, morph); the fourth is new. By lines,
+the new reader is most of the file (73 of about 125 lines of Lean, not counting comments), but it is built once and
+already used three times here (`fine_reading`, `rouche_near`, `rouche_frames`). This is the shape step two asked for:
+mostly ours, with one move worth adding.
+
+**What is still missing.**
+- *Rouché's own bound.* This is the 45° form, |f − g| < |g|/√2. Rouché's bound is |f − g| < |g| (90°). `rouche_frames`
+  takes a long leash as a run of short hops, but the frames in between, and their fineness, are hypotheses. A move
+  that builds the frames from a straight blend is the next candidate.
+- *Turn count to zero count.* The argument principle (turn count = zeros inside) is not built, so the theorem says
+  "the same turn count", not "the same number of zeros".
+- *The fundamental theorem.* The reader closes round 3's gap from 45° to readings. What remains there is the turn count
+  of zⁿ round a circle (n turns), which with eight directions needs the circle's samples closer than 45°/n.
+- *Fine curves.* Each curve must be sampled finely enough that neighbouring samples are within 45° (`FineCurve`).
+
+**What could carry over to Lee–Yang** (the far piece's lower bound in the middle region,
+[2.2.5](../../../2__shapes/2_2_5__shape-dial-survey/README.md)):
+- *The middle region's last step is this theorem.* There F = F_g(ws) + J with |F_g(ws)| ≤ L, and the numbers put
+  L/|J| at or below about 0.5 across the middle region, inside the 1/√2 ≈ 0.71 the 45° form needs. So once a lower
+  bound |J| ≥ √2·L is proved, `rouche` turns it into "F turns as J does" along any fine sampled path, with no new
+  argument. The open piece is still that lower bound on |J|.
+- *The certified sweep's leash is the 90° one.* `gamma_rouche_cert.py` checks |Φ − K| < |K|; this move asks for the
+  stronger 45° leash, so it carries over where the margin is wide, not directly to the certificate.
+- *Exact winding counts.* The reader turns sampled angles into whole numbers with no floating point. The Lee–Yang
+  turn counts (the helix comparison, the one-way winding of V) are counted in floating point today; with certified
+  samples, the reader could carry those counts into Lean.
+- *An idea for the lower bound, not tried.* |u|·|J| ≥ dot(u, J) for any direction u (Cauchy–Schwarz, already a move),
+  so pieces of the integral that all point within 90° of one direction add up without cancelling. The far piece's
+  twist is where a fixed u fails; a direction that turns with s is the open question.
+
 ## Other good candidates, likeliest to read well first
 
 1. The intermediate value theorem by **bisect** (built Dec 10 in its whole-step form, 9.2.5.1): halve the range,
    keep the half with the sign change. The continuous form needs real numbers.
-2. Rouché's theorem itself: morph with the leash measured by size (**pad**, round 5); now step two's first pick (Round 3).
+2. Rouché's theorem itself: morph with the leash measured by size (**pad**, round 5); done in round 4 (45° form).
 3. The sum of a polygon's turning angles is one full turn: unwrap round a closed convex path.
 4. Pick's theorem or the shoelace area: a fold of cross products round a closed path.
 5. Brouwer's fixed point theorem in the plane, by winding (morph again).
@@ -254,6 +315,11 @@ Brennan named Jensen without saying which; both are listed.
 - Gauss–Lucas (round 3) is over pairs of fractions, for a monic polynomial given by its list of roots, in
   half-plane form; the polynomial's coefficients do not appear. The fundamental theorem's leash takes the polynomial
   by its lower coefficients, with the circle's points on a circle of fraction radius R (size² = R²).
+- Rouché (round 4) is the discrete, 45° form, over pairs of fractions: two closed curves given by n samples each,
+  every sample nonzero and within 45° of the next (`FineCurve`), with the leash 2·|f − g|² < |g|² at every sample.
+  The conclusion is equal turn sums of the octant readings, not equal zero counts (the argument principle is not
+  built). `rouche_frames` takes its in-between frames and their fineness as hypotheses. The worked square check is
+  computed by `decide` in the kernel.
 - The coverage figures in round 3 are rough counts of Lean lines, sorted by hand into existing moves, new candidates
   and bookkeeping.
 - The fundamental-theorem picture is numerical (`figures.py`): its turn counts are computed by unwrapping a finely
@@ -273,5 +339,10 @@ Brennan named Jensen without saying which; both are listed.
 - **Known (round 3).** Gauss–Lucas (Gauss, Lucas 1874) and the logarithmic-derivative proof are standard; the
   top-term estimate and the 45° keep are the usual estimates behind Rouché's theorem. Clearing sizes instead of
   dividing, so that the root case is N = 0, is a reframing.
+- **Known (round 4).** Rouché's theorem (1862) and the dog-on-a-leash lemma (Poincaré–Bohl) are classical; the discrete
+  form, with each step under a quarter turn, is the standard one behind certified winding-number computations, and
+  reading directions by sign tests (octants) is standard in computational geometry. Turning by 45° as
+  (x, y) ↦ (x − y, x + y) to prove the octant fact once is a small reframing. The remarks on Lee–Yang are ours and
+  untested.
 - **New.** Nothing in the mathematics. The three missing moves (drop a part, discriminant reading, descent) were
   findings about the proof language, not about mathematics; building them closed the gaps they named.
