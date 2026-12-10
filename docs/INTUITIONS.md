@@ -55,6 +55,12 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Regions you can describe count:* asked whether three regions, each ending where the corner moves, fit his global
   rule: "I think they do count because you were just able to describe them to me." The edges were then set by where
   the corner sits (an eighth of a turn either side of straight up), not by numbers picked inside the overlaps.
+- *A missing step:* when no single argument covered the far piece's middle stretch, he wondered: "I'm kind of curious
+  if this means it's kind of pointing to me that we are missing some steps." The missing step looked like "tilt"
+  (the ratio of two positive-weight averages moves one way), recorded as a candidate move. His yes: "find out if we
+  can split the two pieces so that both parts stay positive", and "we might be able to just make those two regions be
+  the entire proof". How it came out: not for this split; the far piece's weight twists, and |J|/s isn't log-convex at
+  p = 3 and 4 (numerical, 2.2.5 Figure 44). Tilt itself is classical.
 
 ### Global proofs only
 
