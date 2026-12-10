@@ -13,9 +13,9 @@
     alone; products and climbs carry the stretch along as one factor (`stretch_aside_cmul`,
     `stretch_aside_climb`). The condition is the one the Lee–Yang page names: the radius is never zero (here,
     positive). `set_stretch_aside` is the tactic: it strips positive stretches off signs and turns.
-  * **try_moves**: tries the moves in order, most likely to work first, and reports which one closed the goal.
-    The order is measured, not guessed: `topics/9__reviews/9_2_5__proof-moves/try-list/` runs every move on a set
-    of goals in the library's recurring shapes and counts which close what. A helix in the goal moves
+  * **try_moves**: tries every move in the register, most used first, and reports which one closed the goal. The
+    order comes from the use counts (`Lean_9_2_5__MoveCounts`, kept current by `tools/move_counts.py`); ties keep
+    the order measured in `topics/9__reviews/9_2_5__proof-moves/try-list/`. A helix in the goal moves
     `set_stretch_aside` to the front. Unfolding the operation and bare `grind` come last: they close more goals,
     but a proof they close is arithmetic, not a chain of moves.
 
@@ -27,6 +27,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
+import FusedAlgebra.Foundations.Lean_9_2_5__MoveCounts
 
 namespace Moves.TryMoves
 
@@ -99,35 +100,34 @@ macro "set_stretch_aside" : tactic =>
 
 /-! ## 2. try_moves: the moves in order, most likely first -/
 
+/-- **by_numbers**: the reverse of `by_lines`. An equation between chains of lines on one dial goes back to an
+    equation between numbers (fold each chain of lines into the line of one composition), and `circ_ac` settles it. -/
+macro "by_numbers" : tactic => `(tactic| (simp only [← lift_compose]; congr 1; circ_ac))
+
 open Lean Meta Elab Tactic in
-/-- **try_moves**: try each move in order, most likely first; the first that closes the goal wins, and its name is
-    reported. Each move is followed by `grind` on whatever it leaves. The order is the measured one (closes /
-    25 goals, see `topics/9__reviews/9_2_5__proof-moves/try-list/`): `circ_ac` 5, `by_lines` 4, `by_slopes` 4,
-    folding lines back to numbers 2, `carry` 1, `moves_normalize` then `circ_ac` 1. When a helix point (`scale`
-    or `cpow`) shows up, `set_stretch_aside` goes to the front (6 of the 6 helix goals, none of the others), as
-    Brennan asked. Unfolding the operation (13) and bare `grind` (6) close more but are not moves, so they come
-    last and are reported as such. Each name carries its kind (camera or query, see `Lean_9_2_5__CameraQuery`). -/
+/-- **try_moves**: try every move in the register, most used first (`moveTable`, written by
+    `tools/move_counts.py` from the use counts), and report which one closed the goal and its kind. Moves with no
+    uses yet are tried too, after the rest (Brennan, Dec 10, 2026: "even if it's 0 uses so far"). When a helix
+    point (`scale` or `cpow`) shows up, setting the stretch aside goes to the front, as he asked. Unfolding the
+    operation and bare `grind` come last: they close more goals than any one move, but a proof they close is
+    arithmetic, not a chain of moves, and the report says so. -/
 elab "try_moves" : tactic => do
   let goal ← getMainTarget
   let helix := (goal.find? fun e => e.isConstOf ``scale || e.isConstOf ``cpow).isSome
-  let aside : String × TSyntax `tactic := ("set_stretch_aside [camera]", ← `(tactic| (set_stretch_aside <;> grind)))
-  let moves : List (String × TSyntax `tactic) := [
-    ("circ_ac [camera]", ← `(tactic| circ_ac)),
-    ("by_lines [camera]", ← `(tactic| (by_lines <;> grind))),
-    ("by_slopes [camera, then query]", ← `(tactic| (by_slopes <;> grind))),
-    ("folding lines back to numbers, then circ_ac [camera]", ← `(tactic| (simp only [← lift_compose]; congr 1; circ_ac))),
-    ("carry [camera, then query]", ← `(tactic| (carry <;> grind))),
-    ("moves_normalize, then circ_ac [camera]", ← `(tactic| (moves_normalize; circ_ac)))]
-  let fallbacks : List (String × TSyntax `tactic) := [
-    ("unfolding the operation, then grind (not a move)", ← `(tactic| (simp only [circK, turn] <;> grind))),
-    ("grind (not a move)", ← `(tactic| grind))]
-  let tries := (if helix then aside :: moves else moves ++ [aside]) ++ fallbacks
-  for (name, tac) in tries do
+  let table := if helix then
+      (moveTable.filter (·.1.startsWith "set the stretch aside")) ++
+        (moveTable.filter (! ·.1.startsWith "set the stretch aside"))
+    else moveTable
+  let fallbacks : List (String × String × Nat) := [
+    ("unfolding the operation, then grind (not a move)", "(simp only [CircleOp.circK, Moves.turn] <;> grind)", 0),
+    ("grind (not a move)", "grind", 0)]
+  for (name, src, uses) in table ++ fallbacks do
+    let .ok stx := Parser.runParserCategory (← getEnv) `tactic src | continue
     let s ← saveState
     try
-      evalTactic tac
+      evalTactic stx
       if (← getUnsolvedGoals).isEmpty then
-        logInfo m!"try_moves: closed by {name}"
+        logInfo m!"try_moves: closed by {name} ({uses} uses so far)"
         return
       else s.restore
     catch _ => s.restore

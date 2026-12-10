@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Use counts for the proof moves (page 9.2.5), kept current on every build.
+
+Brennan, Dec 10, 2026 (call): a use count, "how many times we've depended on a particular step in a proof", that
+"will drive in the try this in our tactics basically what we recommend", and an example for every move "so that
+people understand the common syntax that is expected".
+
+Reads the register of moves in lean-library/FusedAlgebra/Foundations/Lean_9_2_5__MoveExamples.lean (one comment
+line per move, then one checked example) and counts, for each move, how often its Lean names appear across the
+proof language's files: every .lean file that sits in a `Moves` namespace, opens one, or names a move as `Moves.…`.
+Comments, a name's own declaration, tactic definitions and the register itself are left out; a bare name counts
+only where its namespace is open. Names marked `def:` are listed but
+not counted, since a definition shows up in every statement about it. The count is a word count, a rough measure of
+dependence, not a parse of every proof.
+
+Writes:
+  lean-library/FusedAlgebra/Foundations/Lean_9_2_5__MoveCounts.lean   the order try_moves follows (most used first;
+                                                                      ties keep the register's order)
+  the block between the moves markers in topics/9__reviews/9_2_5__proof-moves/README.md
+--check exits 1 if either is out of date (CI runs it).
+"""
+import re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LIB = ROOT / "lean-library" / "FusedAlgebra"
+REGISTER = LIB / "Foundations" / "Lean_9_2_5__MoveExamples.lean"
+OUT_LEAN = LIB / "Foundations" / "Lean_9_2_5__MoveCounts.lean"
+PAGE = ROOT / "topics" / "9__reviews" / "9_2_5__proof-moves" / "README.md"
+BEGIN, END = "<!-- moves:begin (written by tools/move_counts.py) -->", "<!-- moves:end -->"
+TACTICS = {"circ_ac": "circ_ac", "moves_normalize": "(moves_normalize <;> first | circ_ac | grind)"}
+
+
+def register():
+    lines = REGISTER.read_text().splitlines()
+    moves = []
+    for i, ln in enumerate(lines):
+        m = re.match(r"^-- move: (.+?) \| (.+?) \| (.+?) \| (.+)$", ln)
+        if not m:
+            continue
+        name, kind, status, names = (x.strip() for x in m.groups())
+        ex = []
+        for nxt in lines[i + 1:]:
+            if not nxt.strip():
+                break
+            ex.append(nxt.strip())
+        names = [n.strip() for n in names.split(",")]
+        moves.append(dict(name=name, kind=kind, status=status,
+                          counted=[n for n in names if not n.startswith("def:")],
+                          defs=[n[4:] for n in names if n.startswith("def:")],
+                          example=" ".join(ex)))
+    return moves
+
+
+def strip_comments(text):
+    text = re.sub(r"/-.*?-/", " ", text, flags=re.S)
+    return re.sub(r"--[^\n]*", "", text)
+
+
+HEADER = re.compile(r"^(@\[[^\]]*\]\s*)?(private\s+|protected\s+|noncomputable\s+|partial\s+)*"
+                    r"(theorem|def|lemma|abbrev|instance|structure|example|macro|elab|syntax|macro_rules)\b\s*(\S*)")
+
+
+def sources():
+    """Each file that touches the moves, as (namespaces it sits in, names it opens, text without comments)."""
+    out = []
+    for f in sorted(LIB.rglob("*.lean")):
+        if f in (REGISTER, OUT_LEAN):
+            continue
+        t = f.read_text()
+        if re.search(r"^namespace Moves\b|^open [^\n]*\bMoves\b|\bMoves\.", t, re.M):
+            spaces = set(re.findall(r"^namespace (\S+)", t, re.M))
+            opens = {w for ln in re.findall(r"^open ([^\n]*)", t, re.M) for w in ln.replace(" in", "").split()}
+            out.append((spaces, opens, strip_comments(t)))
+    return out
+
+
+def sees(space, spaces, opens):
+    """Whether a bare name from namespace `space` resolves in a file with these namespaces and opens."""
+    if not space:
+        return True
+    if any(x == space or x.startswith(space + ".") for x in spaces):
+        return True
+    return any(o == space or space.endswith("." + o) for o in opens)
+
+
+def count(name, texts):
+    """Uses of a move's Lean name: bare where the file can see its namespace, qualified anywhere. Uses inside the
+    name's own declaration, and inside tactic definitions (macro, elab), are left out."""
+    short = name.split(".")[-1]
+    space = ".".join(name.split(".")[:-1])
+    bare = re.compile(r"(?<![\w.'])" + re.escape(short) + r"(?![\w'])")
+    qual = re.compile(r"(?<![\w.'])" + re.escape(name) + r"(?![\w'])") if space else None
+    n = 0
+    for spaces, opens, t in texts:
+        see = sees(space, spaces, opens)
+        current = ""
+        for ln in t.splitlines():
+            h = HEADER.match(ln)
+            if h:
+                kw, nm = h.group(3), h.group(4)
+                current = "<tactic>" if kw in ("macro", "elab", "syntax", "macro_rules") else nm.split(".")[-1]
+                if kw in ("macro", "elab", "syntax", "macro_rules"):
+                    continue
+            if current == "<tactic>" or current == short:
+                continue
+            n += len(bare.findall(ln)) if see else len(qual.findall(ln))
+    return n
+
+
+def try_string(mv):
+    if mv["status"] == "tactic" or mv["counted"][0] == "set_stretch_aside":
+        t = mv["counted"][0]
+        return TACTICS.get(t, f"({t} <;> grind)")
+    alts = []
+    for n in mv["counted"]:
+        alts.append(f"(apply {n} <;> first | assumption | grind)")
+        alts.append(f"(rw [{n}] <;> grind)")
+    return "first | " + " | ".join(alts)
+
+
+def build():
+    moves = register()
+    texts = sources()
+    for i, mv in enumerate(moves):
+        mv["uses"] = sum(count(n, texts) for n in mv["counted"])
+        mv["order"] = i
+    ranked = sorted(moves, key=lambda m: (-m["uses"], m["order"]))
+    rows = ",\n".join(f'  ({lean_str(m["name"] + " [" + m["kind"] + "]")}, {lean_str(try_string(m))}, {m["uses"]})' for m in ranked)
+    lean = f'''/-
+  FusedAlgebra.Foundations.Lean_9_2_5__MoveCounts: the order try_moves follows (tree 9.2.5)
+  ========================================================================================
+
+  Written by `tools/move_counts.py` from the register in `Lean_9_2_5__MoveExamples`; do not edit by hand. Each row is
+  a move's name, the tactic `try_moves` runs for it, and its use count across the proof language's files. Most used
+  first; ties keep the register's order (the measured order for the tactics, then the rest). Every move is listed,
+  including candidates with no uses yet (Brennan, Dec 10, 2026: "I'd rather just have it on the in the tactic as a
+  try now, even if it's 0 uses so far").
+-/
+
+namespace Moves.TryMoves
+
+/-- (move, the tactic tried for it, uses), most used first. -/
+def moveTable : List (String × String × Nat) := [
+{rows}]
+
+end Moves.TryMoves
+'''
+    table = ["| Move | Kind | Status | Uses | Example (the expected syntax) |", "|---|---|---|---|---|"]
+    for m in ranked:
+        ex = m["example"].replace("|", "\\|")
+        table.append(f'| {m["name"]} | {m["kind"]} | {m["status"]} | {m["uses"]} | `{ex}` |')
+    block = BEGIN + "\n\n" + "\n".join(table) + "\n\n" + END
+    page = PAGE.read_text()
+    if BEGIN not in page:
+        raise SystemExit(f"{PAGE}: no moves block; add the two marker lines first")
+    new_page = re.sub(re.escape(BEGIN) + r".*?" + re.escape(END), lambda _: block, page, flags=re.S)
+    return lean, new_page, ranked
+
+
+def lean_str(s):
+    return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def main():
+    lean, page, ranked = build()
+    if "--check" in sys.argv:
+        stale = [p for p, t in ((OUT_LEAN, lean), (PAGE, page)) if not p.exists() or p.read_text() != t]
+        if stale:
+            print("Move counts are out of date; run python3 tools/move_counts.py:", *map(str, stale), sep="\n  ")
+            sys.exit(1)
+        print(f"Move counts current: {len(ranked)} moves.")
+        return
+    OUT_LEAN.write_text(lean)
+    PAGE.write_text(page)
+    used = sum(1 for m in ranked if m["uses"])
+    print(f"{len(ranked)} moves, {used} used at least once; most used: "
+          + ", ".join(f'{m["name"]} {m["uses"]}' for m in ranked[:5]))
+
+
+if __name__ == "__main__":
+    main()

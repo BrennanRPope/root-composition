@@ -1,0 +1,312 @@
+/-
+  FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates: the remaining borrowed operations, built as moves (tree 9.2.5.1)
+  ===================================================================================================================
+
+  Brennan, Dec 10, 2026 (call): "I think we need to start working on the actual working on it." Page 9.2.5.1 listed
+  thirteen borrowed operations as candidates; GROUP BY and the cross product were built first
+  (`Lean_9_2_5_1__GroupByCross`). These are the other eleven, likeliest first, each named by a verb, then the three first marked "no gain", which he
+  kept ("as long as it's reversible, you can see where it comes from, it's the kind of move that can really help"):
+
+  | borrowed from | move | kind |
+  |---|---|---|
+  | fold / reduce | **fold**: a fold of joined lists is the composition of the two folds | camera (keeps the value) |
+  | fold–map fusion | **fuse**: the lift of a fold is the fold of the lifts | camera (keeps the value) |
+  | zipWith | **zip**: folding two lists zipped point by point is composing their folds | camera (keeps the value) |
+  | CHECK constraint | **guard**: a property closed under composition holds for every fold | query |
+  | clamp / saturate | **guard** on dial −1: chances stay in [0, 1] | query |
+  | scan, window SUM | **scan** (in the veneer): the running totals; one guard covers every prefix | query |
+  | fix | **pin**: every line on dial k leaves the wall −1/k where it is | query |
+  | homogeneous coordinates | **defer**: keep x as a pair (p, w) and divide once, at the end; no wall case | camera (keeps the point) |
+  | interval rows | **bracket**: on a dial k ≥ 0 with values ≥ 0, a range composes to a range | query |
+  | slerp (fractional climb) | **halve**: a half step, h ∘ h = a, climbs twice as fast | camera (keeps the climb) |
+  | NULL | **decline**: `solve` returns nothing at the wall instead of a junk value | query |
+  | lazy streams | **unroll**: fold an endless list only as far as asked; guards hold at every depth | query |
+  | swizzle | **swizzle**: swap the parts of a two-part number; its own undo, keeps the size | camera (keeps the size) |
+
+  The kinds are 9.2.5's: a camera move changes how a shape is seen and says what it keeps; a query move reads or
+  bounds data. Core Lean 4 only (no mathlib, no `sorry`).
+-/
+
+import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
+import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
+import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
+
+namespace Moves.Borrowed
+
+open CircleOp SlopeIntercept Lean.Grind Moves
+
+set_option linter.unusedSectionVars false
+
+section Semiring
+variable {R : Type} [CommSemiring R]
+
+/-! ## fold, fuse, zip -/
+
+theorem zero_compose (k a : R) : circK k 0 a = a := by unfold circK; grind
+
+/-- **fold**: the big composition of two joined lists is the composition of their big compositions. -/
+theorem fold_append (k : R) : ∀ l l' : List R, chain k (l ++ l') = circK k (chain k l) (chain k l')
+  | [], l' => by simp only [List.nil_append, chain]; rw [zero_compose]
+  | a :: l, l' => by
+    simp only [List.cons_append, chain]; rw [fold_append k l l', circK_assoc]
+
+/-- The lines of a list, composed in order. -/
+def foldLines (k : R) : List R → Aff R
+  | [] => Aff.id
+  | a :: l => lift k a ⊚ foldLines k l
+
+/-- **fuse**: lifting a fold is folding the lifts (map then fold is one fold). -/
+theorem fuse (k : R) : ∀ l : List R, lift k (chain k l) = foldLines k l
+  | [] => by simp only [chain, foldLines]; exact lift_zero k
+  | a :: l => by simp only [chain, foldLines]; rw [lift_compose, fuse k l]
+
+/-- **zip**: fold two lists of the same length zipped point by point, or fold each and compose: the same. -/
+theorem zip_fold (k : R) : ∀ l l' : List R, l.length = l'.length →
+    chain k (List.zipWith (circK k) l l') = circK k (chain k l) (chain k l')
+  | [], [], _ => by simp only [List.zipWith, chain]; rw [circK_zero]
+  | a :: l, b :: l', h => by
+    simp only [List.zipWith_cons_cons, chain]
+    rw [zip_fold k l l' (by simp only [List.length_cons] at h; grind)]
+    unfold circK; grind
+  | [], _ :: _, h => by simp at h
+  | _ :: _, [], h => by simp at h
+
+/-! ## guard (scan is in the veneer below) -/
+
+/-- A property that composition never breaks, and that 0 (the empty fold) has. -/
+def Guarded (k : R) (P : R → Prop) : Prop := P 0 ∧ ∀ a b, P a → P b → P (circK k a b)
+
+/-- **guard**: check the property once, on the links, and it holds for the whole fold. -/
+theorem guard_fold {k : R} {P : R → Prop} (h : Guarded k P) : ∀ l : List R, (∀ a ∈ l, P a) → P (chain k l)
+  | [], _ => h.1
+  | a :: l, hl => h.2 a (chain k l) (hl a (by simp)) (guard_fold h l fun x hx => hl x (by simp [hx]))
+
+/-! ## halve -/
+
+/-- **halve**: a half step h, with h ∘ h = a, climbs twice as fast as a: 2n half steps are n whole steps. The
+    rational form of a fractional climb (slerp), with no roots or logarithms. -/
+theorem halve {k h a : R} (hh : circK k h h = a) : ∀ n, wpow k h (2 * n) = wpow k a n
+  | 0 => rfl
+  | n + 1 => by
+    have : 2 * (n + 1) = 2 * n + 1 + 1 := by omega
+    rw [this, wpow, wpow, circK_assoc, halve hh n, hh, wpow]
+
+end Semiring
+
+/-! ## defer (homogeneous coordinates) -/
+
+section Ring
+variable {R : Type} [CommRing R]
+
+/-- A line acting on a point kept as a pair (p, w), read as p / w; no division happens. -/
+def applyH (f : Aff R) (x : R × R) : R × R := (f.m * x.1 + f.b * x.2, x.2)
+
+/-- The input that gives c, kept as a pair: (c − b, m), read as (c − b) / m. -/
+def solveH (f : Aff R) (c : R) : R × R := (c - f.b, f.m)
+
+/-- **defer**: the line sends the deferred answer to (m·c, m), which reads as c. No slope-≠-0 case: at the wall
+    (m = 0) the answer is the pair (0, 0), the point with no reading, instead of a case split or a junk value. -/
+theorem defer_solve (f : Aff R) (c : R) : applyH f (solveH f c) = (f.m * c, f.m) := by
+  unfold applyH solveH; simp only [Prod.mk.injEq]; constructor <;> grind
+
+/-- And deferred points go through composition with no division: do g, then f. -/
+theorem defer_compose (f g : Aff R) (x : R × R) : applyH (f ⊚ g) x = applyH f (applyH g x) := by
+  unfold applyH Aff.comp; simp only [Prod.mk.injEq]; constructor <;> grind
+
+end Ring
+
+section Field
+variable {K : Type} [Field K]
+
+/-- Off the wall, dividing at the end gives `solve`'s answer. -/
+theorem defer_reads (f : Aff K) (c : K) : (solveH f c).1 / (solveH f c).2 = (c - read f) / stretch f := rfl
+
+/-- **pin**: every line on dial k ≠ 0 leaves the wall −1/k where it is (the borrowed "fix", a fixed point). -/
+theorem pin (k a : K) (hk : k ≠ 0) : (lift k a).apply (-1 / k) = -1 / k := lawMap_fixes_wall k a hk
+
+end Field
+
+/-! ## guards over the fractions; clamp; bracket -/
+
+/-- Off the wall (slope ≠ 0) is guarded: composition never lands on the wall. -/
+theorem guard_off_wall (k : Rat) : Guarded k (fun a => 1 + k * a ≠ 0) := by
+  refine ⟨by grind, fun a b ha hb => ?_⟩
+  show 1 + k * circK k a b ≠ 0
+  rw [stretch_compose]
+  intro h0
+  rcases Rat.mul_eq_zero.mp h0 with h1 | h1 <;> contradiction
+
+/-- A positive slope is guarded. -/
+theorem guard_pos_slope (k : Rat) : Guarded k (fun a => 0 < 1 + k * a) := by
+  refine ⟨by grind, fun a b ha hb => ?_⟩
+  show 0 < 1 + k * circK k a b
+  rw [stretch_compose]; exact Rat.mul_pos ha hb
+
+/-- **clamp** (guard on dial −1): chances stay in [0, 1]; a ∘ b = a + b − ab is the chance of either. -/
+theorem guard_chance : Guarded (-1 : Rat) (fun a => 0 ≤ a ∧ a ≤ 1) := by
+  refine ⟨by grind, fun a b ⟨a0, a1⟩ ⟨b0, b1⟩ => ?_⟩
+  have h1 : 0 ≤ (1 - a) * b := Rat.mul_nonneg (by grind) b0
+  have h2 : 0 ≤ (1 - a) * (1 - b) := Rat.mul_nonneg (by grind) (by grind)
+  show 0 ≤ circK (-1) a b ∧ circK (-1) a b ≤ 1
+  unfold circK; constructor <;> grind
+
+/-- **bracket**: on a dial k ≥ 0, with values ≥ 0, composition keeps order, so a row [a₁, a₂] composed with a row
+    [b₁, b₂] lands in [a₁ ∘ b₁, a₂ ∘ b₂]: one row stands for a whole range. -/
+theorem bracket {k a₁ a₂ b₁ b₂ : Rat} (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
+    circK k a₁ b₁ ≤ circK k a₂ b₂ := by
+  have s1 : a₁ * b₁ ≤ a₁ * b₂ := Rat.mul_le_mul_of_nonneg_left h₂ ha
+  have s2 : a₁ * b₂ ≤ a₂ * b₂ := Rat.mul_le_mul_of_nonneg_right h₁ (by grind)
+  have s3 : k * (a₁ * b₁) ≤ k * (a₂ * b₂) := Rat.mul_le_mul_of_nonneg_left (by grind) hk
+  unfold circK; grind
+
+/-! ## Brennan's three: decline (NULL), unroll (lazy streams), swizzle
+
+Brennan, Dec 10, 2026 (call), on keeping the three marked "no gain": "as long as it's reversible, you can see where it
+comes from, it's the kind of move that can really help"; "Why would you write it longer? This is a known idea, and
+we could just ... have it be a nice function." -/
+
+section Decline
+variable {K : Type} [Field K] [DecidableEq K]
+
+/-- The input that gives c, or nothing at the wall: no junk value. -/
+def solveOpt (f : Aff K) (c : K) : Option K := if stretch f = 0 then none else some ((c - read f) / stretch f)
+
+/-- **decline**: an answer that comes back is a real answer... -/
+theorem decline_some {f : Aff K} {c x : K} (h : solveOpt f c = some x) : f.apply x = c := by
+  unfold solveOpt at h
+  split at h
+  · cases h
+  · rename_i hm
+    cases h
+    exact solve f c hm
+
+/-- ... and nothing comes back exactly at the wall. -/
+theorem decline_none (f : Aff K) (c : K) : solveOpt f c = none ↔ stretch f = 0 := by
+  unfold solveOpt; split <;> simp_all
+
+end Decline
+
+section Unroll
+variable {R : Type} [CommSemiring R]
+
+/-- The fold of the first n values of an endless list (a stream), computed only as far as asked. -/
+def unroll (k : R) (s : Nat → R) : Nat → R
+  | 0 => 0
+  | n + 1 => circK k (unroll k s n) (s n)
+
+/-- **unroll**: any prefix's slope is the product of its slopes, with no limit taken. -/
+theorem unroll_stretch (k : R) (s : Nat → R) : ∀ n, 1 + k * unroll k s (n + 1) = (1 + k * unroll k s n) * (1 + k * s n)
+  | n => by simp only [unroll]; exact stretch_compose k _ _
+
+/-- Unroll m values, then n more: the same as m + n at once (the stream shifted by m for the rest). -/
+theorem unroll_add (k : R) (s : Nat → R) (m : Nat) : ∀ n, unroll k s (m + n) = circK k (unroll k s m) (unroll k (fun i => s (m + i)) n)
+  | 0 => by simp only [Nat.add_zero, unroll]; rw [circK_zero]
+  | n + 1 => by
+    rw [← Nat.add_assoc, unroll, unroll_add k s m n, unroll, circK_assoc]
+
+/-- A guard holds at every depth of the stream. -/
+theorem guard_unroll {k : R} {P : R → Prop} (h : Guarded k P) (s : Nat → R) (hs : ∀ i, P (s i)) : ∀ n, P (unroll k s n)
+  | 0 => h.1
+  | n + 1 => h.2 _ _ (guard_unroll h s hs n) (hs n)
+
+end Unroll
+
+section Swizzle
+
+/-- Swap the two parts of a two-part number (v.yx). -/
+def swizzle (z : Rat × Rat) : Rat × Rat := (z.2, z.1)
+
+/-- **swizzle** is its own undo... -/
+theorem swizzle_twice (z : Rat × Rat) : swizzle (swizzle z) = z := rfl
+
+/-- ... keeps the size ... -/
+theorem swizzle_size (z : Rat × Rat) : Moves.Shortcuts.size2 (swizzle z) = Moves.Shortcuts.size2 z := by
+  unfold Moves.Shortcuts.size2 swizzle; simp only; grind
+
+/-- ... and goes through a product by mirroring the other factor: (zw).yx = z.yx · w̄. -/
+theorem swizzle_cmul (z w : Rat × Rat) :
+    swizzle (Moves.Shortcuts.cmul z w) = Moves.Shortcuts.cmul (swizzle z) (Moves.Shortcuts.conj w) := by
+  unfold swizzle Moves.Shortcuts.cmul Moves.Shortcuts.conj; simp only [Prod.mk.injEq]; constructor <;> grind
+
+end Swizzle
+
+section Examples
+
+example (a b c d : Int) : chain 2 ([a, b] ++ [c, d]) = circK 2 (chain 2 [a, b]) (chain 2 [c, d]) := fold_append 2 _ _
+
+end Examples
+
+end Moves.Borrowed
+
+/-! ## The functional veneer: map, filter, fold, zip, scan
+
+Brennan, Dec 10, 2026 (call): operations like JavaScript's map, each "literally just here's the name and then here's
+the thing it is in Lean ... a really a thin veneer over the core function". Monads are left out on purpose: "pretty
+hard to follow ... I want this language pretty usable by normal mortals". Each name below is one line over a core
+Lean list function, with one move that says what it does with the operation. -/
+
+namespace Moves.Veneer
+
+open CircleOp Lean.Grind Moves Moves.Borrowed
+
+variable {R : Type} [CommSemiring R]
+
+/-- **map** is `List.map`: do f to every item. -/
+abbrev map {α β : Type} (f : α → β) (l : List α) : List β := List.map f l
+
+/-- **filter** is `List.filter`: keep the items that pass the test. -/
+abbrev filter {α : Type} (p : α → Bool) (l : List α) : List α := List.filter p l
+
+/-- **fold** is `List.foldr` with the operation: compose every item, starting from 0. -/
+abbrev fold (k : R) (l : List R) : R := List.foldr (circK k) 0 l
+
+/-- **zip** is `List.zipWith` with the operation: compose two lists item by item. -/
+abbrev zip (k : R) (l l' : List R) : List R := List.zipWith (circK k) l l'
+
+/-- **scan** is `List.scanl` with the operation: the running totals, 0 first (winding as accumulated turning). -/
+abbrev scan (k : R) (l : List R) : List R := List.scanl (circK k) 0 l
+
+/-- fold is the big composition `chain`. -/
+theorem fold_is_chain (k : R) : ∀ l : List R, fold k l = chain k l
+  | [] => rfl
+  | a :: l => by show circK k a (fold k l) = circK k a (chain k l); rw [fold_is_chain k l]
+
+/-- **map through a fold**: a map that carries composition on dial k to composition on dial k′, and 0 to 0, goes
+    through the whole fold. The lift (to lines) and every camera move that keeps composition are of this kind. -/
+theorem map_fold {k k' : R} (f : R → R) (hf : ∀ a b, f (circK k a b) = circK k' (f a) (f b)) (h0 : f 0 = 0) :
+    ∀ l : List R, f (fold k l) = fold k' (map f l)
+  | [] => h0
+  | a :: l => by
+    show f (circK k a (fold k l)) = circK k' (f a) (fold k' (map f l))
+    rw [hf, map_fold f hf h0 l]
+
+/-- **filter under a guard**: a guarded property holds for the fold of the items that pass a test, if every item
+    that passes has it. -/
+theorem filter_guard {k : R} {P : R → Prop} (h : Guarded k P) (p : R → Bool) (l : List R)
+    (hl : ∀ a ∈ l, p a = true → P a) : P (fold k (filter p l)) := by
+  rw [fold_is_chain]
+  exact guard_fold h _ fun a ha => by
+    have := List.mem_filter.mp ha
+    exact hl a this.1 this.2
+
+/-- **zip** as a move: fold the zip, or fold each list and compose. -/
+theorem zip_fold' (k : R) (l l' : List R) (h : l.length = l'.length) :
+    fold k (zip k l l') = circK k (fold k l) (fold k l') := by
+  rw [fold_is_chain, fold_is_chain, fold_is_chain]; exact zip_fold k l l' h
+
+/-- **scan under a guard**: every running total has a guarded property, if every item has it. -/
+theorem scan_guard {k : R} {P : R → Prop} (h : Guarded k P) :
+    ∀ (l : List R) (b : R), P b → (∀ a ∈ l, P a) → ∀ x ∈ List.scanl (circK k) b l, P x
+  | [], b, hb, _, x, hx => by rw [List.scanl_nil, List.mem_singleton] at hx; rw [hx]; exact hb
+  | a :: l, b, hb, hl, x, hx => by
+    rw [List.scanl_cons, List.mem_cons] at hx
+    rcases hx with rfl | hx
+    · exact hb
+    · exact scan_guard h l _ (h.2 b a hb (hl a (by simp))) (fun z hz => hl z (by simp [hz])) x hx
+
+theorem scan_guard' {k : R} {P : R → Prop} (h : Guarded k P) (l : List R) (hl : ∀ a ∈ l, P a) :
+    ∀ x ∈ scan k l, P x := scan_guard h l 0 h.1 hl
+
+end Moves.Veneer

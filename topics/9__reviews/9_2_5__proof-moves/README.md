@@ -423,9 +423,14 @@ Together they close all 25 goals; the moves alone (entries 0 to 7) close 21. Ent
 raw odds. They come last on purpose, because a proof they close is not a chain of moves, and `try_moves` says so
 when one of them wins. That is one call, easy to flip.
 
-The shortcuts that take arguments (join, split, bend, is unimodal and bound by peak, swap across, GROUP BY) are not
-on the automatic list: each fits one shape of goal, a bound or a sign change, and is applied by hand. They sit
-below everything above.
+The table is the first order, measured before the use counts existed; it is kept as the record. **Since the use
+counts (Dec 10):** `try_moves` reads its order from the generated count table (`Lean_9_2_5__MoveCounts.lean`, written
+by [`tools/move_counts.py`](../../../tools/move_counts.py) and checked on every CI run), most used first. Every move
+in the register is on it, the shortcuts and the candidates at 0 uses too, so the earlier note that shortcuts taking
+arguments are applied by hand no longer holds: `try_moves` tries each one by `apply` and by `rw`, then `grind` on what
+is left. Setting the stretch aside still goes first when a helix point is in the goal. A new tactic, `by_numbers`,
+folds lines back to numbers and finishes with `circ_ac` (the old entry 4, named). Unfolding the operation and `grind`
+alone stay last, as fallbacks, and `try_moves` says when one of them wins.
 
 **Candidate move: set the stretch aside.** Brennan, Dec 10 (call): a trick used once is recorded as a candidate move
 with a use count, so it is watched ("a candidate ... but we have eyes on it"). This one comes from the Lee–Yang work
@@ -492,11 +497,117 @@ These were the "translations" of the SQL reading above; the comparisons there ar
 
 `try_moves` now names the kind of whichever move closed the goal.
 
+## Which moves come in, and the veneer (rule)
+
+**The bar for a move.** Brennan, Dec 10, 2026 (call): "as long as it's reversible, you can see where it comes from,
+it's the kind of move that can really help". A step is admitted as a move when it can be undone and its source is
+visible: a theorem in the library, or a known idea under its usual name. It does not have to make a proof shorter:
+"Why would you write it longer? This is a known idea, and we could just ... have it be a nice function." So the three
+operations of [9.2.5.1](9_2_5_1__borrowed-operations/README.md) once marked as bringing no gain (NULL, lazy streams,
+swizzle) are kept and built as candidate moves (`decline`, `unroll`, `swizzle`).
+
+**Every move is tried.** Brennan, Dec 10 (call): "I'd rather just have it on the in the tactic as a try now, even if
+it's 0 uses so far". All the moves in the register, candidates at 0 uses included, are on `try_moves`' list; the
+untried ones sit low and climb as their counts grow. No move stays off the list for being new.
+
+**The veneer.** Brennan, Dec 10 (call): "here's the name and then here's the thing it is in Lean ... a really a thin
+veneer over the core function". `map`, `filter`, `fold`, `zip` and `scan` are our names over Lean's list functions,
+with the operation as the combining step where there is one (`fold` is `List.foldr (circK k) 0`, the same as `chain`:
+`fold_is_chain`). Each is a candidate at 0 uses with an example in the table below. The facts that make them moves:
+`map_fold` (a map that carries one dial's operation to another's and 0 to 0 can be done before or after the fold),
+`filter_guard` and `scan_guard` (a property that holds at 0 and survives the operation survives the filter or every
+running total), `zip_fold'` (zipping two lists and folding equals folding each and combining). In
+[`Lean_9_2_5_1__Candidates.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Candidates.lean),
+namespace `Moves.Veneer`.
+
+**No monads, on purpose.** The language leaves monads out so it stays readable: Brennan wants it usable "by normal
+mortals" (relayed from the same call). A step that might fail returns an option (`decline`), and a stream is a list
+read lazily by `unroll`; nothing needs a monad's bind. Performance tuning waits.
+
+**Long proofs as independent lemmas (guideline).** Brennan, Dec 10 (call), on asking whether proofs can be checked in
+parallel: "splitting long proofs into independent lemmas ... yeah okay that works i think that's good". Write a long
+proof as separate lemmas that do not lean on each other's insides, then one short proof that joins them. Lean, run
+from the command line, checks the proofs of separate theorems on several threads (its `Elab.async` option, on by
+default there), so independent lemmas are checked side by side; one long proof is checked on one thread. Nothing
+async goes into the language itself. `try_moves` could also run its tries in parallel: each try starts from the same
+saved state and changes nothing when it fails, so the tries are independent, and the first in list order that closes
+the goal would win. That is not built; it waits until speed matters.
+
+## Every move, its use count and an example (generated)
+
+Brennan, Dec 10, 2026 (call): "we need to have a use count, like, built in", "how many times we've depended on a
+particular step in a proof", which "will drive in the try this in our tactics basically what we recommend"; and
+examples, "so that people understand the common syntax that is expected". The register is
+[`Lean_9_2_5__MoveExamples.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__MoveExamples.lean): one
+line per move and one example Lean checks. [`tools/move_counts.py`](../../../tools/move_counts.py) counts uses and
+writes this table and the order `try_moves` follows; CI fails if either is stale. Every move is on the try-list,
+candidates with no uses included ("whether it gets used or not, we will find out"); new moves sit low and climb as
+they get used. Uses are a word count of the move's Lean names across the proof language's files, comments and
+declarations left out.
+
+<!-- moves:begin (written by tools/move_counts.py) -->
+
+| Move | Kind | Status | Uses | Example (the expected syntax) |
+|---|---|---|---|---|
+| lift | camera | move | 17 | `example (k a b : Int) : lift k (circK k a b) = lift k a ⊚ lift k b := lift_compose k a b` |
+| stretch | query | move | 15 | `example (k a b : Int) : stretch (lift k a ⊚ lift k b) = (1 + k * a) * (1 + k * b) := by rw [stretch_comp, stretch_lift, stretch_lift]` |
+| compose rules | camera | move | 15 | `example (k a b : Int) : circK k a b = circK k b a := compose_comm k a b` |
+| regroup | camera | move | 9 | `example (f g h : Aff Int) : (f ⊚ g) ⊚ h = f ⊚ (g ⊚ h) := regroup f g h` |
+| set the stretch aside | camera | candidate | 8 | `example (r x y : Rat) (hr : 0 < r) (h : 0 < x) : 0 < (scale r (x, y)).1 := by set_stretch_aside; exact h` |
+| stretch_compose | query | move | 8 | `example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := stretch_compose k a b` |
+| by_lines | camera | tactic | 7 | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := by by_lines` |
+| by_lift | camera | move | 7 | `example (k a b : Int) (h : lift k a = lift k b) : a = b := by_lift h` |
+| read | query | move | 6 | `example (k a : Int) : read (lift k a) = a := read_lift k a` |
+| turn | camera | move | 5 | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := turn_turn k c d v` |
+| fold | camera | candidate | 5 | `example (a b c d : Int) : fold 2 ([a, b] ++ [c, d]) = circK 2 (fold 2 [a, b]) (fold 2 [c, d]) := by rw [fold_is_chain, fold_is_chain, fold_is_chain]; exact fold_append 2 _ _` |
+| swap | camera | move | 4 | `example (k a b : Int) : lift k a ⊚ lift k b = lift k b ⊚ lift k a := swap k a b` |
+| circ_ac | camera | tactic | 3 | `example (k a b c : Int) : circK k a (circK k b c) = circK k c (circK k b a) := by circ_ac` |
+| carry | both | tactic | 3 | `example (k a b : Int) : stretch (lift k (circK k a b)) = stretch (lift k a) * stretch (lift k b) := by carry` |
+| climb | camera | move | 3 | `example (k a : Int) (n : Nat) : lift k (wpow k a n) = Aff.iter (lift k a) n := lift_climb k a n` |
+| test after | rule | move | 3 | `example (k a b : Int) (h : lift k a = lift k b) : a = b := test_after_eq (lift_keeps_eq k) h` |
+| swap across | camera | shortcut | 3 | `example (f g : Aff Int) : f ⊚ g = g ⊚ f ↔ cross (arrow f) (arrow g) = 0 := comm_iff_cross f g` |
+| by_slopes | both | tactic | 2 | `example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by by_slopes` |
+| collapse | camera | move | 2 | `example (f : Aff Int) : Aff.id ⊚ f = f := collapse_left f` |
+| apply | query | move | 2 | `example (k a b : Int) : circK k a b = (lift k a).apply b := compose_apply k a b` |
+| solve | query | move | 2 | `example (f : Aff Rat) (c : Rat) (h : stretch f ≠ 0) : f.apply ((c - read f) / stretch f) = c := solve f c h` |
+| moves_normalize | camera | tactic | 1 | `example (a b : Int) : circ a b = circK 1 a b := by moves_normalize` |
+| absorb | query | move | 1 | `example (k a b : Int) (h : stretch (lift k a) = 0) : circK k a b = a := absorb h b` |
+| flatten | camera | move | 1 | `example (k a : Int) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := flatten k a m n` |
+| join | query | shortcut | 1 | `example (N : Size Int) (l : List Int) : N.n (chain 1 l) ≤ chain (1 : Rat) (l.map N.n) := chain_bound N l` |
+| split | both | shortcut | 1 | `example (z w : Rat × Rat) : size2 (cmul z w) = size2 z * size2 w := size2_cmul z w` |
+| is unimodal | query | shortcut | 1 | `example (t d : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1)) (hd : ∀ i, 0 < d i ↔ t i < T) : IsUnimodal d := is_unimodal t d T ht hd` |
+| bound by peak | query | shortcut | 1 | `example (d S : Nat → Rat) (hu : IsUnimodal d) (hS : ∀ i, S (i + 1) = S i + d i) (i n : Nat) (hi : d i ≤ 0) : S (i + n) ≤ S i := (bound_by_peak d S hu hS).2 i hi n` |
+| GROUP BY | query | shortcut | 1 | `example (k : Int) (l : List Int) : chain k l = layers k l l.length := chain_groupBy k l` |
+| zip | camera | candidate | 1 | `example (k a b c d : Int) : fold k (zip k [a, b] [c, d]) = circK k (fold k [a, b]) (fold k [c, d]) := zip_fold' k _ _ rfl` |
+| guard | query | candidate | 1 | `example (k : Rat) (l : List Rat) (hl : ∀ a ∈ l, 1 + k * a ≠ 0) : 1 + k * chain k l ≠ 0 := guard_fold (guard_off_wall k) l hl` |
+| scan | query | candidate | 1 | `example (l : List Rat) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : ∀ x ∈ scan (-1) l, 0 ≤ x ∧ x ≤ 1 := scan_guard' guard_chance l hl` |
+| by_numbers | camera | tactic | 0 | `example (k a b c : Int) : lift k a ⊚ lift k b ⊚ lift k c = lift k c ⊚ lift k b ⊚ lift k a := by by_numbers` |
+| swap_middle | camera | shortcut | 0 | `example (k a b c d : Int) : (lift k a ⊚ lift k b) ⊚ (lift k c ⊚ lift k d) = (lift k a ⊚ lift k c) ⊚ (lift k b ⊚ lift k d) := swap_middle k a b c d` |
+| undo test | query | move | 0 | `example (k a a' : Int) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = Aff.id := undoes_iff k a a'` |
+| stretch_climb | query | move | 0 | `example (k a : Int) (n : Nat) : stretch (Aff.iter (lift k a) n) = (1 + k * a) ^ n := stretch_climb k a n` |
+| shrink | query | move | 0 | `example (k a a' : Int) (h : circK k a a' = 0) : stretch (lift k a) * stretch (lift k a') = 1 := shrink_undo h` |
+| no_twist | camera | move | 0 | `example (t x y h k : Int) : circK t (circK t (circK t x h) (circK t y k)) (circK t x y) = circK t (circK t (circK t x h) y) (circK t x (circK t y k)) := no_twist t x y h k` |
+| bend | query | shortcut | 0 | `example (r c s : Rat) : (r * c) * (r * c) - (r * s) * (r * s) = r * r * cos2 c s := bend_double r c s` |
+| map | camera | candidate | 0 | `example (l : List Int) : 2 * fold 2 l = fold 1 (map (fun a => 2 * a) l) := map_fold (fun a => 2 * a) (fun a b => by unfold circK; grind) (by grind) l` |
+| filter | query | candidate | 0 | `example (k : Rat) (l : List Rat) : 1 + k * fold k (filter (fun a => decide (0 < 1 + k * a)) l) ≠ 0 := filter_guard (guard_off_wall k) _ l (fun a _ h => by have := _root_.of_decide_eq_true h; grind)` |
+| fuse | camera | candidate | 0 | `example (k : Int) (l : List Int) : lift k (chain k l) = foldLines k l := fuse k l` |
+| clamp | query | candidate | 0 | `example (l : List Rat) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : 0 ≤ chain (-1) l ∧ chain (-1) l ≤ 1 := guard_fold guard_chance l hl` |
+| pin | query | candidate | 0 | `example (k a : Rat) (hk : k ≠ 0) : (lift k a).apply (-1 / k) = -1 / k := pin k a hk` |
+| defer | camera | candidate | 0 | `example (f : Aff Int) (c : Int) : applyH f (solveH f c) = (f.m * c, f.m) := defer_solve f c` |
+| bracket | query | candidate | 0 | `example (k a₁ a₂ b₁ b₂ : Rat) (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) : circK k a₁ b₁ ≤ circK k a₂ b₂ := bracket hk ha hb h₁ h₂` |
+| halve | camera | candidate | 0 | `example (k h a : Int) (hh : circK k h h = a) (n : Nat) : wpow k h (2 * n) = wpow k a n := halve hh n` |
+| decline | query | candidate | 0 | `example (f : Aff Rat) (c x : Rat) (h : solveOpt f c = some x) : f.apply x = c := decline_some h` |
+| unroll | query | candidate | 0 | `example (k : Int) (s : Nat → Int) (m n : Nat) : unroll k s (m + n) = circK k (unroll k s m) (unroll k (fun i => s (m + i)) n) := unroll_add k s m n` |
+| swizzle | camera | candidate | 0 | `example (z w : Rat × Rat) : swizzle (cmul z w) = cmul (swizzle z) (conj w) := swizzle_cmul z w` |
+
+<!-- moves:end -->
+
 ## Assumptions
 
 - The shortcuts (section above): `by_lines` reads the dial from the first composition, turn or climb in the goal, so it is for goals on one dial. Join takes any size that multiplies, satisfies the triangle inequality, ignores sign and sends 0 to 0 and 1 to 1, valued in the fractions; the complex absolute value is irrational in general, so Lee–Yang would apply it through Mathlib or through fraction bounds. Bend, is unimodal and bound by peak are the algebraic and step forms; that a given function obeys them is calculus, not in Lean. The Lee–Yang links themselves are not in Lean.
 - Camera and query: the sorting is ours and covers the moves on this page and 9.2.5.1; a move can border both (GROUP BY is an equation and an aggregate). What each camera move keeps is proved in Lean where a theorem is named, and is the move's own equation for the rewrites. Setting the stretch aside is over the fractions.
 - The try-list: the 25 goals are ones we wrote in the library's recurring shapes, 6 of them helix goals, so the counts are rough odds for ordering, not a survey of the library; a different set would move ties. Setting the stretch aside is over the fractions, with the stretch positive.
+- The candidates and the veneer: `decline` and `defer` need a field, `swizzle` and setting the stretch aside are over pairs of fractions, `guard` and `clamp` over the fractions with their order; the rest need only a commutative semiring. The use counts are counts of names in the library's Lean files that touch the moves (comments, a name's own declaration and tactic bodies skipped), so they measure how often a move is written, not how much a proof leans on it.
 - The values form a commutative semiring (whole numbers, fractions, and anything with + and × that commute); the dial
   −1 reads need minus (a commutative ring). Nothing smooth and no logarithms.
 - The moves are proved theorems, not new axioms; nothing in [docs/AXIOMS.md](../../../docs/AXIOMS.md) changes.
@@ -526,4 +637,5 @@ These were the "translations" of the SQL reading above; the comparisons there ar
   uses, and the helix comparison is Rouché's theorem with the winding written as a sum. The SQL here is notation.
 - Setting the stretch aside is the polar form z = r·u, with |z| multiplicative and the argument unchanged by a positive scale; known. Ordering tactics by measured success is ordinary proof engineering (Lean's `first` tries tactics in a fixed order).
 - Camera and query: a map that keeps a property, so a test can be done after it, is the standard notion of an invariant (or a property reflected by a map). Sorting proof steps into transformations and observations is our way of writing; the names are ours.
+- The candidates of 9.2.5.1 are known ideas under their usual names: homogeneous coordinates (`defer`), a fixed point (`pin`), an invariant kept by a closure (`guard`, `filter_guard`, `scan_guard`), interval monotonicity (`clamp`, `bracket`), repeated squaring (`halve`), an option type (`decline`), lazy unrolling of a stream (`unroll`) and the conjugate of a complex number (`swizzle`). `map`, `filter`, `fold`, `zip` and `scan` are the standard functional list operations, and `map_fold` is the usual fusion rule for a homomorphism and a fold. Counting how often a lemma is used is ordinary proof engineering; letting the count set the order of a tactic's tries is our choice.
 - **New here.** Nothing new as mathematics. The language is a way of writing.
