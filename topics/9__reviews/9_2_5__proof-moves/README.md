@@ -662,6 +662,7 @@ camera or its helix while the proof is written.
 | test after | rule | move | 3 | 4 | lift, yield root of zero, by_lift, turn | `example (k a b : Int) (h : lift k a = lift k b) : a = b := test_after_eq (lift_keeps_eq k) h` |
 | yield bound by join | query | shortcut | 3 | 3 | fold, stretch_compose | `example (N : Size Int) (l : List (Int × Rat)) (hl : ∀ p ∈ l, N.n p.1 ≤ p.2) : N.n (chain 1 (l.map Prod.fst)) ≤ chain (1 : Rat) (l.map Prod.snd) := (yield_bound_by_join N l hl).2` |
 | is on wall | query | candidate | 3 | 3 | fold, yield root of zero, stretch_compose | `example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 := (is_on_wall (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩` |
+| blend | camera | candidate | 3 | 3 | yield near octant | `example (N j : Nat) (A B : Rat × Rat) (hj : j < N) (hd : 0 < Moves.Roots.dot A B) (hR : Moves.Rouche.Room N A B) : Moves.Rouche.Near (Moves.Rouche.blend N j A B) (Moves.Rouche.blend N (j + 1) A B) := Moves.Rouche.blend_near hj hd hR` |
 | by_slopes | both | tactic | 2 | 4 | lift, stretch, turn | `example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by by_slopes` |
 | collapse | camera | move | 2 | 0 | the operation alone | `example (f : Aff Int) : Aff.id ⊚ f = f := collapse_left f` |
 | apply | query | move | 2 | 2 | lift, read | `example (k a b : Int) : circK k a b = (lift k a).apply b := compose_apply k a b` |
@@ -689,6 +690,7 @@ camera or its helix while the proof is written.
 | push | camera | candidate | 1 | 3 | unwrap, yield root of zero, morph | `example (p m : Int) (n : Nat) (P : Nat → Int) (h : ∀ i < n, Small p (m * shortStep p (P ((i + 1) % n) - P (i % n)))) : turnSum p n (fun i => m * P i) = m * turnSum p n P := Moves.Curves.push P h` |
 | yield root of zero | query | candidate | 1 | 1 | split | `example (w : Rat × Rat) (l : List (Rat × Rat)) (h : Moves.Roots.P l w = (0, 0)) : ∃ r ∈ l, w = r := Moves.Roots.yield_root_of_zero l w h` |
 | yield bound by triangle | query | candidate | 1 | 0 | the operation alone | `example (a b : Rat × Rat) (ha : size2 a ≤ 1 * 1) (hb : size2 b ≤ 2 * 2) : size2 (Moves.Roots.cadd a b) ≤ 3 * 3 := by have := Moves.Roots.yield_bound_by_triangle (A := 1) (B := 2) (by decide) (by decide) ha hb; grind` |
+| yield no turns | query | candidate | 1 | 3 | unwrap, morph | `example (n : Nat) (k : Int) : Moves.Animate.turnSum 8 n (fun _ => k) = 0 := Moves.Rouche.yield_no_turns (by decide) n k` |
 | by_numbers | camera | tactic | 0 | 1 | circ_ac, lift | `example (k a b c : Int) : lift k a ⊚ lift k b ⊚ lift k c = lift k c ⊚ lift k b ⊚ lift k a := by by_numbers` |
 | swap_middle | camera | shortcut | 0 | 2 | lift, regroup, swap | `example (k a b c d : Int) : (lift k a ⊚ lift k b) ⊚ (lift k c ⊚ lift k d) = (lift k a ⊚ lift k c) ⊚ (lift k b ⊚ lift k d) := swap_middle k a b c d` |
 | stretch_climb | query | move | 0 | 2 | lift, stretch | `example (k a : Int) (n : Nat) : stretch (Aff.iter (lift k a) n) = (1 + k * a) ^ n := stretch_climb k a n` |

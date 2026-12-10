@@ -22,6 +22,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__MoveExamples
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Roots
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Brouwer
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano
 import FusedAlgebra.Foundations.Lean_0_4_3__RungOneSemiring

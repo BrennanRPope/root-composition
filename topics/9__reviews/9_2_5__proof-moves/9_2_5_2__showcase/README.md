@@ -1,6 +1,6 @@
 # Showcase: known proofs written in the moves, and where the moves don't help (Dec 10, 2026)
 
-**Tree [9.2.5.2-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · showcase for [9.2.5](../README.md) · Lean: `Lean_9_2_5_2__Showcase.lean`, `Lean_9_2_5_2__Missing.lean`, `Lean_9_2_5_2__Roots.lean`, `Lean_9_2_5_2__Rouche.lean` · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
+**Tree [9.2.5.2-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · showcase for [9.2.5](../README.md) · Lean: `Lean_9_2_5_2__Showcase.lean`, `Lean_9_2_5_2__Missing.lean`, `Lean_9_2_5_2__Roots.lean`, `Lean_9_2_5_2__Rouche.lean`, `Lean_9_2_5_2__Brouwer.lean` · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
 *Dec 10, 2026.* Brennan, on a call: "any proof that's already geometrical, that's a nice geometrical proof, I think
 would be a perfect showcase or an example on how this language works." Then: "But I wanna show that it's robust ...
@@ -35,6 +35,12 @@ step two with a proof that is mostly ours and might help Lee–Yang. Rouché (a 
 leash keeps the turn count) is four steps: yield within 45, a bridge, the new **yield near octant**, and morph. Three
 of the four were already built; the fourth is the reader round 3 was missing, which reads a point as one of eight
 directions exactly over the fractions. See [Round 4](#round-4-rouchés-theorem-and-the-angle-reader-dec-10).
+
+**Round 5 (Dec 10, night): Brouwer's fixed point theorem in the plane is proved in moves, and Rouché's own bound
+with it.** A map of the disc into itself with no fixed point would have to turn round the rim once and also not at
+all. The rim step needed Rouché with the full 90° leash, so a new move, **blend**, takes a long leash as 45° hops; a
+second new candidate, **yield no turns**, says a point standing still turns zero times. See
+[Round 5](#round-5-brouwers-fixed-point-theorem-and-rouchés-own-bound-dec-10).
 
 ## Part 1: proofs that already have a picture
 
@@ -118,6 +124,7 @@ come first; Euclid's proof (a prime factor of n! + 1 is bigger than n) uses no m
 | AM–GM (two numbers) | standard | none; round 2: discriminate | —, now 1 | 1 | `nlinarith [sq_nonneg (a - b)]` | was the **discriminant reading** (built as discriminate) |
 | √2 irrational | standard | none; round 2: descent | —, now 9 | 16 | `irrational_sqrt_two` | was **descent** (built) |
 | Rouché (dog on a leash) | standard | round 4: yield within 45, yield near octant (new), morph | 5, plus 73 for the reader, built once | not written (it would be the reader and morph again, unnamed) | not checked | the angle reader: **yield near octant** (new candidate, built) |
+| Brouwer (plane) | picture | round 5: split (`rim_inward`), blend (new), yield near octant, morph (as `rouche_frames`), yield no turns (new) | 6 | not written (the same steps, unnamed) | not checked | the rim's 90° leash: **blend** (new candidate, built) |
 | Gauss–Lucas | standard | round 3: split (`log_deriv`), yield bound by hull, read | 20, plus 17 in its two move steps | not written (the same steps, unnamed) | not checked | the case "the critical point is a root": **yield root of zero** (new candidate) |
 
 Lines count tactic lines of the proof itself, not the statement, and not helpers shared by both versions
@@ -229,7 +236,7 @@ Step-two candidates, with a rough guess at how much the current moves cover:
 | Proof | Moves it would use | Rough coverage | Why it might help Lee–Yang |
 |---|---|---|---|
 | Rouché's theorem (two functions, one leash) | push, morph, yield within 45, yield bound by triangle | about 80%; missing the same angle reader. **Done in round 4:** three of four steps were ours; the reader was the new one | it is the winding route the Lee–Yang far piece would need: a big term holding a smaller one on a leash |
-| Brouwer's fixed point theorem in the plane | morph, unwrap, is on wall-style tests | about 70%; missing "a loop that shrinks to a point has turn count 0" as a move | a no-zero argument on a disc, the same shape as a lower bound held across a region |
+| Brouwer's fixed point theorem in the plane | morph, unwrap, is on wall-style tests | about 70%; missing "a loop that shrinks to a point has turn count 0" as a move. **Done in round 5:** that move (yield no turns) plus blend for the rim | a no-zero argument on a disc, the same shape as a lower bound held across a region |
 | Jensen's inequality (convex functions and averages) | yield bound by hull, is unimodal | about 85% | a lower bound from convexity, one argument for a whole range |
 | Jensen's formula (zeros and averages of log size) | split, the helix lift | about 40%; needs logarithms and averages round a circle | counts zeros inside a circle from sizes on it |
 
@@ -265,9 +272,8 @@ already used three times here (`fine_reading`, `rouche_near`, `rouche_frames`). 
 mostly ours, with one move worth adding.
 
 **What is still missing.**
-- *Rouché's own bound.* This is the 45° form, |f − g| < |g|/√2. Rouché's bound is |f − g| < |g| (90°). `rouche_frames`
-  takes a long leash as a run of short hops, but the frames in between, and their fineness, are hypotheses. A move
-  that builds the frames from a straight blend is the next candidate.
+- *Rouché's own bound.* This is the 45° form, |f − g| < |g|/√2. Rouché's bound is |f − g| < |g| (90°). Built in
+  round 5 (`rouche_blend`, new move blend).
 - *Turn count to zero count.* The argument principle (turn count = zeros inside) is not built, so the theorem says
   "the same turn count", not "the same number of zeros".
 - *The fundamental theorem.* The reader closes round 3's gap from 45° to readings. What remains there is the turn count
@@ -280,14 +286,52 @@ mostly ours, with one move worth adding.
   L/|J| at or below about 0.5 across the middle region, inside the 1/√2 ≈ 0.71 the 45° form needs. So once a lower
   bound |J| ≥ √2·L is proved, `rouche` turns it into "F turns as J does" along any fine sampled path, with no new
   argument. The open piece is still that lower bound on |J|.
-- *The certified sweep's leash is the 90° one.* `gamma_rouche_cert.py` checks |Φ − K| < |K|; this move asks for the
-  stronger 45° leash, so it carries over where the margin is wide, not directly to the certificate.
+- *The certified sweep's leash is the 90° one.* `gamma_rouche_cert.py` checks |Φ − K| < |K|; the 45° form asks for
+  more, but round 5's `rouche_blend` takes the 90° leash itself, so it carries over to the certificate's form too,
+  given fine samples.
 - *Exact winding counts.* The reader turns sampled angles into whole numbers with no floating point. The Lee–Yang
   turn counts (the helix comparison, the one-way winding of V) are counted in floating point today; with certified
   samples, the reader could carry those counts into Lean.
 - *An idea for the lower bound, not tried.* |u|·|J| ≥ dot(u, J) for any direction u (Cauchy–Schwarz, already a move),
   so pieces of the integral that all point within 90° of one direction add up without cancelling. The far piece's
   twist is where a fixed u fails; a direction that turns with s is the open question.
+
+## Round 5: Brouwer's fixed point theorem and Rouché's own bound (Dec 10)
+
+Second of the step-two proofs.
+
+**The plain picture.** Stretch a rubber sheet over a round table and put it back down on the table, folded, crumpled
+or slid, but staying on the table. Some point ends up where it started. Why: if no point did, draw an arrow at every
+point from where it was to where it went. Round the rim the arrows all lean inward, so walking round the rim the arrow
+turns once. Walk round a smaller circle and the arrow still turns once, since nothing jumps. But on a tiny circle
+round the centre the arrows all match the centre's arrow and don't turn at all. Once is not zero.
+
+**The chain** (`Lean_9_2_5_2__Brouwer.lean`, `brouwer`, 6 lines of proof):
+
+1. **split** (`rim_inward`): on the rim, 2·dot(−z, f(z) − z) = |z|² − |f(z)|² + |f(z) − z|², so a map into the disc
+   that moves the point pushes it within 90° of −z.
+2. **blend** (new move, `rouche_blend`): Rouché with the full 90° leash. The straight blend (N − j)·g + j·f from one
+   curve to the other has neighbouring frames within 45° once N is large enough (`blend_near`); zoom keeps the
+   reading, so the end frames read as g and f. So the arrows round the rim turn as −z does.
+3. **morph** through the shrinking circles (`rouche_frames`): the turn count stays.
+4. **yield no turns** (new candidate): a single point's arrow turns zero times.
+
+`blend_near` is one inequality for every frame: with x = N − j and y = j, the frames' dot part is
+x(x − 1)|A|² + y(y + 1)|B|² + (2xy + x − y)·dot(A, B), and x(x − 1) + y(y + 1) is (N² − 1)/2 plus (x − y − 1)²/2.
+A worked check: the square of side 4 shifted by (3/2, 0) turns once, read through Rouché's own bound with 8 blend
+frames over 64 samples; the 45° form can't do this one.
+
+**Coverage.** By steps, three of four are moves we had (split, morph, the round 4 reader inside blend); blend and yield
+no turns are new. Blend is one move that two proofs asked for (Rouché's own bound and Brouwer's rim), which is the
+signal that it is worth keeping.
+
+**What is discrete here.** The theorem samples the rim and the shrinking circles. "Nearby points move nearly the same
+way" (continuity) is the hypothesis that every frame is a fine curve and neighbouring frames are within 45°. So it
+reads: some sampled point is fixed, or the sampling is too coarse. The continuous theorem needs real numbers.
+
+**What could carry over to Lee–Yang.** Less than Rouché. Brouwer runs "turns once at the edge, so a zero inside";
+Lee–Yang needs the other direction, "no turns at the edge, so no zero inside", which is the argument principle, not
+built. What does carry over is blend: the certificate's 90° leash can now be fed to `rouche_blend` as it stands.
 
 ## Other good candidates, likeliest to read well first
 
@@ -296,7 +340,7 @@ mostly ours, with one move worth adding.
 2. Rouché's theorem itself: morph with the leash measured by size (**pad**, round 5); done in round 4 (45° form).
 3. The sum of a polygon's turning angles is one full turn: unwrap round a closed convex path.
 4. Pick's theorem or the shoelace area: a fold of cross products round a closed path.
-5. Brouwer's fixed point theorem in the plane, by winding (morph again).
+5. Brouwer's fixed point theorem in the plane, by winding: done in round 5.
 6. Bézout's identity and the Euclidean algorithm as a climb of lines (a standard proof; a test of the moves on
    number theory).
 
@@ -320,6 +364,10 @@ mostly ours, with one move worth adding.
   The conclusion is equal turn sums of the octant readings, not equal zero counts (the argument principle is not
   built). `rouche_frames` takes its in-between frames and their fineness as hypotheses. The worked square check is
   computed by `decide` in the kernel.
+- Rouché's own bound (`rouche_blend`, round 5) needs dot g f > 0 at every sample, enough blend frames (`Room`: 2N·|wedge|
+  below (N² − 1) times the smaller size²) and every blend frame a fine curve (a hypothesis). Brouwer (round 5) is the
+  discrete form described in the round; the rim samples must go round the centre (−z has a nonzero turn sum), which
+  is a hypothesis, and the worked checks are computed by `decide` in the kernel.
 - The coverage figures in round 3 are rough counts of Lean lines, sorted by hand into existing moves, new candidates
   and bookkeeping.
 - The fundamental-theorem picture is numerical (`figures.py`): its turn counts are computed by unwrapping a finely
@@ -344,5 +392,8 @@ mostly ours, with one move worth adding.
   reading directions by sign tests (octants) is standard in computational geometry. Turning by 45° as
   (x, y) ↦ (x − y, x + y) to prove the octant fact once is a small reframing. The remarks on Lee–Yang are ours and
   untested.
+- **Known (round 5).** Brouwer's theorem (1910) and its winding proof in the plane are classical; so is getting
+  Rouché's 90° form by deforming one curve into the other along a straight line. The blend's one-inequality bound
+  on the number of frames is a short computation of ours; no novelty is claimed.
 - **New.** Nothing in the mathematics. The three missing moves (drop a part, discriminant reading, descent) were
   findings about the proof language, not about mathematics; building them closed the gaps they named.

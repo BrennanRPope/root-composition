@@ -18,9 +18,10 @@
 
   Known math: Rouché's theorem (1862) and the dog-on-a-leash lemma (Poincaré–Bohl); the discrete form with a
   quarter-turn bound on each step is the standard one behind certified winding-number computations. This is the
-  45° form (|f − g| < |g|/√2). Rouché's own bound is |f − g| < |g|; `rouche_frames` takes a longer leash as short
-  hops, but the in-between frames, and their fineness, are its hypotheses, not built. The step from turn count to
-  zero count (the argument principle) is not built either.
+  45° form (|f − g| < |g|/√2) in `rouche`; Rouché's own bound, |f − g| < |g| (90°), is `rouche_blend`, which builds
+  the in-between frames as a straight blend (new move **blend**) and proves neighbouring frames within 45°; that each
+  blended frame is itself a fine curve stays a hypothesis (the discrete form of continuity). The step from turn
+  count to zero count (the argument principle) is not built.
   Core Lean 4 only (no mathlib, no `sorry`).
 -/
 
@@ -211,4 +212,140 @@ example : FineCurve 16 sqLoop := by decide +kernel
 def shifted (i : Nat) : Rat × Rat := cadd (sqLoop i) (1/2, 1/3)
 example : turnSum 8 16 (reading shifted) = 8 := by
   rw [rouche (g := sqLoop) (by decide +kernel) (by decide +kernel) (by decide +kernel)]; decide
+/-! ## 5. Rouché's own bound (90°), through the blend
+
+A leash up to 90° is taken as a run of 45° hops along the straight blend from g to f (`blend`, the scaled lerp
+(N − j)·g + j·f). With dot g f > 0 and enough frames (`Room`), neighbouring frames are within 45° (`blend_near`),
+whatever the sizes; zoom keeps the reading (`oct_smul`), so the end frames N·g and N·f read as g and f. -/
+
+theorem mul_lt_iff {c x y : Rat} (hc : 0 < c) : c * x < c * y ↔ x < y := by
+  constructor
+  · intro h; rcases Classical.em (x < y) with h1 | h1
+    · exact h1
+    · have := Rat.mul_le_mul_of_nonneg_left (show y ≤ x by grind) (Rat.le_of_lt hc); grind
+  · intro h; exact Rat.mul_lt_mul_of_pos_left h hc
+
+theorem mul_le_iff {c x y : Rat} (hc : 0 < c) : c * x ≤ c * y ↔ x ≤ y := by
+  constructor
+  · intro h; rcases Classical.em (x ≤ y) with h1 | h1
+    · exact h1
+    · have := Rat.mul_lt_mul_of_pos_left (show y < x by grind) hc; grind
+  · intro h; exact Rat.mul_le_mul_of_nonneg_left h (Rat.le_of_lt hc)
+
+/-- **zoom keeps the reading**: scaling a point by c > 0 keeps its octant. -/
+theorem oct_smul {c : Rat} (hc : 0 < c) (z : Rat × Rat) : oct (smul c z) = oct z := by
+  have l1 : ∀ x y : Rat, (c * x < c * y) = (x < y) := fun x y => propext (mul_lt_iff hc)
+  have l2 : ∀ x y : Rat, (c * x ≤ c * y) = (x ≤ y) := fun x y => propext (mul_le_iff hc)
+  have z0 : (0 : Rat) = c * 0 := by grind
+  have l3 : ∀ x : Rat, (0 < c * x) = (0 < x) := fun x => by rw [z0]; simp only [l1]; grind
+  have l4 : ∀ x : Rat, (0 ≤ c * x) = (0 ≤ x) := fun x => by rw [z0]; simp only [l2]; grind
+  have l5 : ∀ x : Rat, (c * x < 0) = (x < 0) := fun x => by rw [z0]; simp only [l1]; grind
+  have l6 : ∀ x : Rat, (c * x ≤ 0) = (x ≤ 0) := fun x => by rw [z0]; simp only [l2]; grind
+  have en : ∀ x : Rat, -(c * x) = c * (-x) := fun _ => by grind
+  unfold oct smul; dsimp only
+  simp only [en, l1, l2, l3, l4, l5, l6]
+
+/-- Frame j of N on the straight blend from A to B: (N − j)·A + j·B (a scaled lerp, so it stays in the fractions). -/
+def blend (N j : Nat) (A B : Rat × Rat) : Rat × Rat := cadd (smul ((N : Rat) - j) A) (smul (j : Rat) B)
+
+/-- Enough frames: the blend's frames are fine enough when 2N·|wedge A B| < (N² − 1)·min(|A|², |B|²). -/
+def Room (N : Nat) (A B : Rat × Rat) : Prop :=
+  2 * (N : Rat) * wedge A B < ((N : Rat) * N - 1) * size2 A ∧ -(2 * (N : Rat) * wedge A B) < ((N : Rat) * N - 1) * size2 A ∧
+  2 * (N : Rat) * wedge A B < ((N : Rat) * N - 1) * size2 B ∧ -(2 * (N : Rat) * wedge A B) < ((N : Rat) * N - 1) * size2 B
+
+theorem blend_near_core {x y a b d w : Rat} (hx : 1 ≤ x) (hy : 0 ≤ y) (ha : 0 ≤ a) (hb : 0 ≤ b) (hd : 0 < d)
+    (h1 : 2 * (x + y) * w < ((x + y) * (x + y) - 1) * a) (h2 : -(2 * (x + y) * w) < ((x + y) * (x + y) - 1) * a)
+    (h3 : 2 * (x + y) * w < ((x + y) * (x + y) - 1) * b) (h4 : -(2 * (x + y) * w) < ((x + y) * (x + y) - 1) * b) :
+    (x + y) * w < x * (x - 1) * a + y * (y + 1) * b + (2 * x * y + x - y) * d ∧
+    -((x + y) * w) < x * (x - 1) * a + y * (y + 1) * b + (2 * x * y + x - y) * d := by
+  have hc : 0 ≤ (2 * x * y + x - y) * d := by
+    have : 0 ≤ y * (2 * x - 1) := Rat.mul_nonneg hy (by grind)
+    exact Rat.mul_nonneg (by grind) (Rat.le_of_lt hd)
+  have sq : 0 ≤ (x - y - 1) * (x - y - 1) := Moves.Missing.sq_nonneg _
+  have hyy : 0 ≤ y * (y + 1) := Rat.mul_nonneg hy (by grind)
+  have hxx : 0 ≤ x * (x - 1) := Rat.mul_nonneg (by grind) (by grind)
+  rcases Classical.em (a ≤ b) with hab | hab
+  · have m1 := Rat.mul_le_mul_of_nonneg_left hab hyy
+    have m2 := Rat.mul_nonneg ha sq
+    constructor <;> grind
+  · have m1 := Rat.mul_le_mul_of_nonneg_left (show b ≤ a by grind) hxx
+    have m2 := Rat.mul_nonneg hb sq
+    constructor <;> grind
+
+/-- **blend**, one hop: with A and B within 90° (dot A B > 0) and enough frames, neighbouring frames of the straight
+    blend are within 45° of each other. -/
+theorem blend_near {N j : Nat} {A B : Rat × Rat} (hj : j < N) (hd : 0 < dot A B) (hR : Room N A B) :
+    Near (blend N j A B) (blend N (j + 1) A B) := by
+  have hx : (1 : Rat) ≤ (N : Rat) - j := by
+    have : j + 1 ≤ N := hj
+    have : ((j + 1 : Nat) : Rat) ≤ (N : Rat) := by exact_mod_cast this
+    grind
+  have hy : (0 : Rat) ≤ (j : Rat) := by exact_mod_cast Nat.zero_le j
+  have hN : (N : Rat) = ((N : Rat) - j) + j := by grind
+  obtain ⟨r1, r2, r3, r4⟩ := hR
+  rw [hN] at r1 r2 r3 r4
+  have k := blend_near_core hx hy (size2_nonneg A) (size2_nonneg B) hd r1 r2 r3 r4
+  have ew : wedge (blend N j A B) (blend N (j + 1) A B) = ((N : Rat) - j + j) * wedge A B := by
+    unfold wedge blend cadd smul; dsimp only; push_cast; grind
+  have ed : dot (blend N j A B) (blend N (j + 1) A B) = ((N : Rat) - j) * ((N : Rat) - j - 1) * size2 A +
+      (j : Rat) * (j + 1) * size2 B + (2 * ((N : Rat) - j) * j + ((N : Rat) - j) - j) * dot A B := by
+    unfold dot blend cadd smul size2; dsimp only; push_cast; grind
+  unfold Near; rw [ew, ed]; exact k
+
+theorem blend_zero (N : Nat) (A B : Rat × Rat) : blend N 0 A B = smul (N : Rat) A := by
+  unfold blend cadd smul; ext <;> simp <;> grind
+
+theorem blend_last (N : Nat) (A B : Rat × Rat) : blend N N A B = smul (N : Rat) B := by
+  unfold blend cadd smul; ext <;> simp <;> grind
+
+theorem reading_zoom {c : Rat} (hc : 0 < c) (f : Nat → Rat × Rat) : reading (fun i => smul c (f i)) = reading f := by
+  funext i; unfold reading; exact oct_smul hc (f i)
+
+/-- **Rouché, Rouché's own bound, through the blend**: f within 90° of g at every sample (dot g f > 0, which
+    |f − g| < |g| gives), with enough frames and every frame of the straight blend a fine curve, turns as g does. -/
+theorem rouche_blend {n N : Nat} {f g : Nat → Rat × Rat} (hN : 0 < N)
+    (hF : ∀ j ≤ N, FineCurve n (fun i => blend N j (g i) (f i)))
+    (hd : ∀ i < n, 0 < dot (g i) (f i)) (hR : ∀ i < n, Room N (g i) (f i)) :
+    turnSum 8 n (reading f) = turnSum 8 n (reading g) := by
+  have k := rouche_frames (fun j i => blend N j (g i) (f i)) N hF (fun j hj i hi => blend_near hj (hd i hi) (hR i hi))
+  have hc : (0 : Rat) < N := by exact_mod_cast hN
+  have e1 : reading (fun i => blend N N (g i) (f i)) = reading f := by
+    simp only [blend_last]; exact reading_zoom hc f
+  have e0 : reading (fun i => blend N 0 (g i) (f i)) = reading g := by
+    simp only [blend_zero]; exact reading_zoom hc g
+  rw [e1, e0] at k; exact k
+
+/-- The leash |f − g| < |g| puts f within 90° of g. -/
+theorem dot_pos_of_leash {f g : Rat × Rat} (h : size2 (csub f g) < size2 g) : 0 < dot g f := by
+  have := size2_nonneg f
+  unfold size2 csub dot at *; dsimp only at *; grind
+
+/-- **yield no turns**: a curve standing still turns zero times. -/
+theorem yield_no_turns {p : Int} (hp : 0 < p) (n : Nat) (k : Int) : turnSum p n (fun _ => k) = 0 := by
+  unfold turnSum
+  have z : shortStep p 0 = 0 := unwrap_step (by omega) (by omega)
+  have : ∀ m, stepSum (fun i => shortStep p ((fun _ => k) ((i + 1) % n) - (fun _ => k) (i % n))) m = 0 := by
+    intro m; induction m with
+    | zero => rfl
+    | succ m ih => simp only [stepSum, Int.sub_self, z] at *; rw [ih]; rfl
+  exact this n
+
+/-! ## 6. A worked check of Rouché's own bound -/
+
+/-- 64 points round the square of side 4, a quarter apart. -/
+def sq64 (i : Nat) : Rat × Rat :=
+  let k : Int := (i % 64 : Nat)
+  let s : Rat := (k % 16 : Int) / 4
+  if k < 16 then (2, -2 + s) else if k < 32 then (2 - s, 2) else if k < 48 then (-2, 2 - s) else (-2 + s, -2)
+def far (i : Nat) : Rat × Rat := cadd (sq64 i) (3/2, 0)
+instance (N : Nat) (A B : Rat × Rat) : Decidable (Room N A B) := by unfold Room; infer_instance
+example : turnSum 8 64 (reading sq64) = 8 := by decide +kernel
+example : ∀ i < 64, 0 < dot (sq64 i) (far i) := by decide +kernel
+example : ∀ i < 64, Room 8 (sq64 i) (far i) := by decide +kernel
+example : ∀ j ≤ 8, FineCurve 64 (fun i => blend 8 j (sq64 i) (far i)) := by decide +kernel
+/-- The square shifted by (3/2, 0) turns once, read off the square through Rouché's own bound. Here the 45° form
+    does not apply: at (−2, 0) the leash's size², 9/4, is more than half the square's, 4. -/
+example : turnSum 8 64 (reading far) = 8 := by
+  rw [rouche_blend (N := 8) (g := sq64) (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)]
+  decide +kernel
 end Moves.Rouche

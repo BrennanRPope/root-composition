@@ -31,6 +31,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_1__Curves
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Roots
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Brouwer
 
 namespace Moves.Examples
 
@@ -293,5 +294,13 @@ example (l : List (Rat × Rat)) (w h : Rat × Rat) :
 example (P Q : Rat × Rat) (hP : ¬(P.1 = 0 ∧ P.2 = 0)) (hQ : ¬(Q.1 = 0 ∧ Q.2 = 0)) (h : Moves.Rouche.Near P Q) :
     Moves.Animate.Small 8 (Moves.Animate.shortStep 8 (Moves.Rouche.oct Q - Moves.Rouche.oct P)) :=
   Moves.Rouche.yield_near_octant hP hQ h
+
+-- move: blend | camera | candidate | Moves.Rouche.blend_near, Moves.Rouche.blend_zero, Moves.Rouche.blend_last, def:blend, def:Room
+example (N j : Nat) (A B : Rat × Rat) (hj : j < N) (hd : 0 < Moves.Roots.dot A B) (hR : Moves.Rouche.Room N A B) :
+    Moves.Rouche.Near (Moves.Rouche.blend N j A B) (Moves.Rouche.blend N (j + 1) A B) :=
+  Moves.Rouche.blend_near hj hd hR
+
+-- move: yield no turns | query | candidate | Moves.Rouche.yield_no_turns
+example (n : Nat) (k : Int) : Moves.Animate.turnSum 8 n (fun _ => k) = 0 := Moves.Rouche.yield_no_turns (by decide) n k
 
 end Moves.Examples
