@@ -19,6 +19,19 @@
     is any function to the fractions that multiplies, never adds up to more than the parts, and ignores sign
     (an absolute value), so the theorem covers the complex absolute value Lee–Yang uses once Mathlib supplies it.
 
+  Brennan, later the same night: "Let's add the shortcuts to our proof language and give them good names", and
+  "I thought we were building our pieces as atomic moves". Four more, all as moves over fractions:
+
+  * **join** (`join_above`, `join_below`): the chain bound with any bound per link, not only its exact size.
+  * **split** (`size2_cmul`, `turn_cmul`): a number as turn and stretch; stretches multiply and turns compose by
+    multiplying arrows, so no logarithm is needed. Split, then join, is the Lee–Yang page's "lift-and-join".
+  * **bend** (`bend_double`, `bend_relative`, `bend_from_turn`): curvature = stretch × cos(2 × turn), with a turn
+    written as its arrow (c, s), so cos(2 × turn) = c² − s²; a bound on the turn bounds the curvature.
+  * **one hump** (`one_sign_change`, `one_hump`): a turn that moves one way gives one peak, in steps.
+
+  What stays outside core Lean is calculus about particular functions (that sinh along a ray has this curvature,
+  or the derivative version of one hump), which needs the real numbers.
+
   Core Lean 4 only (no mathlib, no `sorry`).
 -/
 
@@ -159,5 +172,181 @@ theorem chain_bound_below (N : Size R) : ∀ l : List R, (∀ x ∈ l, N.n x ≤
     constructor <;> grind
 
 end ChainBound
+
+/-! ## 3. join: bound each link by any bound, join the bounds with the operation
+
+  The Lee–Yang page called this chain "lift-and-join": take each link apart into turn and stretch, bound it, and
+  join the bounds at k = 1 (from above) or k = −1 (from below). The lift into turn and stretch needs the complex
+  logarithm (Mathlib); the join, with any bound per link and not just its exact size, is here. -/
+
+section Join
+variable {R : Type} [CommRing R]
+
+/-- **join, from above**: links x with bounds e (n(x) ≤ e): the chain of the links is at most the bounds joined
+    at k = 1. -/
+theorem join_above (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1 ≤ p.2) →
+    0 ≤ chain (1 : Rat) (l.map Prod.snd) ∧ N.n (chain 1 (l.map Prod.fst)) ≤ chain (1 : Rat) (l.map Prod.snd)
+  | [], _ => by simp only [chain, List.map_nil]; rw [N.zero]; exact ⟨Rat.le_refl, Rat.le_refl⟩
+  | p :: l, hl => by
+    have hp : N.n p.1 ≤ p.2 := hl p (List.mem_cons_self ..)
+    have ⟨h0, ih⟩ := join_above N l (fun q hq => hl q (List.mem_cons_of_mem p hq))
+    simp only [chain, List.map_cons]; unfold circK
+    have hn := N.nonneg p.1
+    have e1 := N.add_le (p.1 + chain 1 (l.map Prod.fst)) (1 * p.1 * chain 1 (l.map Prod.fst))
+    have e2 := N.add_le p.1 (chain 1 (l.map Prod.fst))
+    have e3 := N.mul (1 * p.1) (chain 1 (l.map Prod.fst))
+    have e4 := N.mul 1 p.1
+    rw [N.one] at e4
+    have hm := mul_le_mul' hn (N.nonneg _) hp ih
+    have hnn := Rat.mul_nonneg (show 0 ≤ p.2 by grind) h0
+    constructor <;> grind
+
+/-- **join, from below**: if every bound is at most 1, the size of 1 + chain is at least 1 − (the bounds joined
+    at k = −1), and that lower bound is never negative. -/
+theorem join_below (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1 ≤ p.2 ∧ p.2 ≤ 1) →
+    0 ≤ 1 - chain (-1 : Rat) (l.map Prod.snd) ∧
+      1 - chain (-1 : Rat) (l.map Prod.snd) ≤ N.n (1 + chain 1 (l.map Prod.fst))
+  | [], _ => by simp only [chain, List.map_nil]; rw [show (1 : R) + 0 = 1 by grind, N.one]; grind
+  | p :: l, hl => by
+    have ⟨hp, hp1⟩ := hl p (List.mem_cons_self ..)
+    have ⟨h0, ih⟩ := join_below N l (fun q hq => hl q (List.mem_cons_of_mem p hq))
+    simp only [chain, List.map_cons]
+    have sR := stretch_compose (-1 : Rat) p.2 (chain (-1) (l.map Prod.snd))
+    have sL := stretch_compose (1 : R) p.1 (chain 1 (l.map Prod.fst))
+    simp only [Semiring.one_mul] at sL
+    have e : N.n (1 + circK 1 p.1 (chain 1 (l.map Prod.fst)))
+        = N.n (1 + p.1) * N.n (1 + chain 1 (l.map Prod.fst)) := by rw [sL, N.mul]
+    have hlow := size_one_add N p.1
+    have hm := mul_le_mul' (show 0 ≤ 1 - p.2 by grind) h0 (show 1 - p.2 ≤ N.n (1 + p.1) by grind) ih
+    have hnn := Rat.mul_nonneg (show 0 ≤ 1 - p.2 by grind) h0
+    constructor <;> grind
+
+end Join
+
+/-! ## 4. bend: a turn bound is a curvature bound
+
+  The Lee–Yang page found that along a ray the curvature of the log-size is stretch × cos(2 × turn), where the
+  turn A is how far a sinh-type factor turns away from the ray. Deriving that formula needs complex analysis
+  (Mathlib). What makes it a shortcut is algebra, and that is here, with a turn written as its unit arrow (c, s):
+  the double turn has cosine c² − s² (`bend_double`), the ray's own turn cancels and leaves the relative turn
+  (`bend_relative`), and a bound on the turn bounds the curvature (`bend_from_turn`). -/
+
+section Bend
+
+/-- The cosine of twice a turn with unit arrow (c, s). -/
+def cos2 (c s : Rat) : Rat := c * c - s * s
+
+/-- A point r·(c, s), squared as a complex number, has real part r²·cos(2 × turn). -/
+theorem bend_double (r c s : Rat) : (r * c) * (r * c) - (r * s) * (r * s) = r * r * cos2 c s := by
+  unfold cos2; grind
+
+/-- The ray's turn e cancels against the factor's turn f: the real part of e²·conj(f)² is the cosine of twice the
+    relative turn, whose arrow is (c·c' + s·s', s·c' − c·s'). -/
+theorem bend_relative (c s c' s' : Rat) :
+    (c * c - s * s) * (c' * c' - s' * s') + (2 * c * s) * (2 * c' * s')
+      = cos2 (c * c' + s * s') (s * c' - c * s') := by
+  unfold cos2; grind
+
+/-- **bend**: if the turn's cosine is at least c₀ ≥ 0 (the turn is at most the angle with cosine c₀), the
+    curvature stretch × cos(2 × turn) is at least stretch × (2·c₀² − 1). -/
+theorem bend_from_turn (stretch c s c₀ : Rat) (hst : 0 ≤ stretch) (hu : c * c + s * s = 1)
+    (h0 : 0 ≤ c₀) (hc : c₀ ≤ c) : stretch * (2 * c₀ * c₀ - 1) ≤ stretch * cos2 c s := by
+  have hsq := mul_le_mul' h0 h0 hc hc
+  have : 2 * c₀ * c₀ - 1 ≤ cos2 c s := by unfold cos2; grind
+  exact Rat.mul_le_mul_of_nonneg_left this hst
+
+end Bend
+
+/-! ## 5. one hump: a one-way turn gives one peak
+
+  The Lee–Yang page used this on both sides of the saddle: the slope has the sign of the cosine of a turn that only
+  moves one way, so the slope changes sign at most once, and the function rises to one peak and then only falls.
+  Here in steps (values Sᵢ, slopes dᵢ = Sᵢ₊₁ − Sᵢ); the version with derivatives needs the mean value theorem
+  (Mathlib). The cosine's sign is written as a threshold T on the turn. -/
+
+section OneHump
+
+/-- A turn that only grows crosses a threshold once, so the slope changes sign at most once. -/
+theorem one_sign_change (t d : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1))
+    (hd : ∀ i, 0 < d i ↔ t i < T) : ∀ i j, i ≤ j → d i ≤ 0 → d j ≤ 0 := by
+  have mono : ∀ i n, t i ≤ t (i + n) := by
+    intro i n; induction n with
+    | zero => exact Rat.le_refl
+    | succ n ih => exact Rat.le_trans ih (ht (i + n))
+  intro i j hij hi
+  have hT : ¬ t i < T := fun h => by have := (hd i).2 h; grind
+  have hj := mono i (j - i)
+  rw [Nat.add_sub_cancel' hij] at hj
+  have : ¬ 0 < d j := fun h => by have := (hd j).1 h; grind
+  grind
+
+/-- After the first slope that isn't positive, the values never rise again. -/
+theorem falls_after (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i)
+    (once : ∀ i j, i ≤ j → d i ≤ 0 → d j ≤ 0) (i : Nat) (hi : d i ≤ 0) : ∀ n, S (i + n) ≤ S i := by
+  intro n; induction n with
+  | zero => exact Rat.le_refl
+  | succ n ih =>
+    have := once i (i + n) (Nat.le_add_right i n) hi
+    rw [← Nat.add_assoc, hS]; grind
+
+/-- Before a positive slope, the values only rise. -/
+theorem rises_before (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i)
+    (once : ∀ i j, i ≤ j → d i ≤ 0 → d j ≤ 0) (j : Nat) (hj : 0 < d j) : ∀ i, i ≤ j → S i ≤ S (j + 1) := by
+  have pos : ∀ m, m ≤ j → 0 < d m := fun m hm => by
+    have := Classical.em (d m ≤ 0)
+    rcases this with h | h
+    · have := once m j hm h; grind
+    · grind
+  intro i hi
+  have key : ∀ n, i + n ≤ j + 1 → S i ≤ S (i + n) := by
+    intro n; induction n with
+    | zero => intro _; exact Rat.le_refl
+    | succ n ih =>
+      intro h
+      have := pos (i + n) (by omega)
+      rw [← Nat.add_assoc, hS]; have := ih (by omega); grind
+  have := key (j + 1 - i) (by omega)
+  rwa [Nat.add_sub_cancel' (by omega)] at this
+
+/-- **one hump**: with a one-way turn, the values rise up to the last positive slope and fall after the first
+    slope that isn't positive. -/
+theorem one_hump (t d S : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1)) (hd : ∀ i, 0 < d i ↔ t i < T)
+    (hS : ∀ i, S (i + 1) = S i + d i) :
+    (∀ j, 0 < d j → ∀ i, i ≤ j → S i ≤ S (j + 1)) ∧ (∀ i, d i ≤ 0 → ∀ n, S (i + n) ≤ S i) :=
+  ⟨rises_before S d hS (one_sign_change t d T ht hd), falls_after S d hS (one_sign_change t d T ht hd)⟩
+
+end OneHump
+
+/-! ## 6. split: a number as turn and stretch, without a logarithm
+
+  The first half of "lift-and-join". A point (x, y) of the plane splits into a stretch (its squared size
+  x² + y²) and a turn (its direction). No logarithm is needed: stretches multiply and turns compose by
+  multiplying arrows, which is the complex product, so a chain of factors splits into a chain of stretches and a
+  chain of turns. -/
+
+section Split
+
+/-- The complex product of two points, as pairs of fractions. -/
+def cmul (z w : Rat × Rat) : Rat × Rat := (z.1 * w.1 - z.2 * w.2, z.1 * w.2 + z.2 * w.1)
+
+/-- The squared size (the stretch, squared). -/
+def size2 (z : Rat × Rat) : Rat := z.1 * z.1 + z.2 * z.2
+
+/-- **split, stretch part**: squared sizes multiply (Brahmagupta–Fibonacci). -/
+theorem size2_cmul (z w : Rat × Rat) : size2 (cmul z w) = size2 z * size2 w := by
+  unfold size2 cmul; simp only; grind
+
+/-- **split, turn part**: unit arrows compose to a unit arrow. -/
+theorem turn_cmul (z w : Rat × Rat) (hz : size2 z = 1) (hw : size2 w = 1) : size2 (cmul z w) = 1 := by
+  rw [size2_cmul, hz, hw]; grind
+
+/-- The conjugate: the same stretch, the turn backwards. -/
+def conj (z : Rat × Rat) : Rat × Rat := (z.1, -z.2)
+
+/-- The relative turn of z against w is z·conj(w), as `bend_relative` uses. -/
+theorem relative_turn (c s c' s' : Rat) : cmul (c, s) (conj (c', s')) = (c * c' + s * s', s * c' - c * s') := by
+  unfold cmul conj; simp only [Prod.mk.injEq]; constructor <;> grind
+
+end Split
 
 end Moves.Shortcuts

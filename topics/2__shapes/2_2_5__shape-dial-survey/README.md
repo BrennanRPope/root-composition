@@ -1842,7 +1842,9 @@ twice and is not done.**
   **lift-and-join** (take the log, bound turn and stretch apart, join the pieces at k = ±1: used for the error, for
   the Stirling factors and for V); **bend** (along a ray, curvature = stretch × cos(2 × turn) for a sinh-type factor,
   so a turn bound is a curvature bound); **one hump** (the slope's sign from a one-way turn plus a monotone stretch:
-  used on both sides of the saddle). Not yet written into the proof language.
+  used on both sides of the saddle). Now in the proof language as join, split, bend and one hump, moves over fractions
+  ([9.2.5, Shortcuts](../../9__reviews/9_2_5__proof-moves/README.md)); that sinh along the ray obeys bend is the
+  calculus step, not in Lean.
 
 **Assumptions.** p > 1, 0 < a < p, a and p real. Steps 2, 3 and 5 use classical tools that are cited, not proved here:
 the argument principle and Hurwitz's theorem, and Watson's lemma for the endpoint sizes. Step 1 is the Lean theorem.
