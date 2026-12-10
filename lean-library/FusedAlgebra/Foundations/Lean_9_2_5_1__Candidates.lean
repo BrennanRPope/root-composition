@@ -336,4 +336,61 @@ theorem unnest_fold {α : Type} (k : R) (f : α → List R) (l : List α) :
 example (a b c d e : Int) : fold 2 (unnest id [[a, b], [c], [d, e]]) = fold 2 [fold 2 [a, b], fold 2 [c], fold 2 [d, e]] :=
   unnest_fold 2 id _
 
+/-! ### probe (LINQ's Any) and cut (LINQ's Take, Skip, TakeWhile, SkipWhile)
+
+Brennan, Dec 10, 2026 (call), on the top three of the LINQ survey: "Yes. I'd like to do all of those."
+
+**probe** asks a whole chain a yes-or-no question by asking its pieces. It works for any test that a composition
+passes exactly when one of its two pieces does and that 0 fails, the way a product is 0 exactly when a factor is.
+Being on the wall −1/k is such a test, because the slope of a chain is the product of the slopes (`stretch_compose`).
+
+**cut** splits a chain at any point and glues it back: the chain is the chain of the first part composed with the
+chain of the rest. `cut_while` cuts where a test first fails, such as the rising part of a one-peak list. -/
+
+/-- **probe**: a test that a composition passes exactly when one piece does, and that 0 fails, holds for a chain
+    exactly when it holds for some piece. -/
+theorem probe {k : R} {P : R → Prop} (hP : ∀ a b, P (circK k a b) ↔ P a ∨ P b) (h0 : ¬ P 0) :
+    ∀ l : List R, P (fold k l) ↔ ∃ a ∈ l, P a
+  | [] => by simp only [List.not_mem_nil, false_and, exists_false, iff_false]; exact h0
+  | a :: l => by
+    show P (circK k a (fold k l)) ↔ _
+    rw [hP, probe hP h0 l]
+    constructor
+    · rintro (h | ⟨b, hb, h⟩)
+      · exact ⟨a, List.mem_cons_self, h⟩
+      · exact ⟨b, List.mem_cons_of_mem a hb, h⟩
+    · rintro ⟨b, hb, h⟩
+      rcases List.mem_cons.mp hb with rfl | hb
+      · exact Or.inl h
+      · exact Or.inr ⟨b, hb, h⟩
+
+/-- **probe the wall**: a chain lands on the wall −1/k (its slope 1 + k·x is 0) exactly when some piece does. Needs
+    values where a product is 0 only when a factor is (whole numbers, fractions), and 1 ≠ 0. -/
+theorem probe_wall {k : R} (hz : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h1 : (1 : R) ≠ 0) (l : List R) :
+    1 + k * fold k l = 0 ↔ ∃ a ∈ l, 1 + k * a = 0 := by
+  refine probe (P := fun x => 1 + k * x = 0) (fun a b => ?_) ?_ l
+  · show 1 + k * circK k a b = 0 ↔ _
+    rw [stretch_compose]
+    constructor
+    · exact hz _ _
+    · rintro (h | h)
+      · rw [h, Semiring.zero_mul]
+      · rw [h, Semiring.mul_zero]
+  · show ¬ (1 + k * 0 = 0)
+    rw [Semiring.mul_zero, Semiring.add_zero]; exact h1
+
+/-- **cut**: a chain is the chain of its first n pieces composed with the chain of the rest. -/
+theorem cut (k : R) (n : Nat) (l : List R) :
+    fold k l = circK k (fold k (l.take n)) (fold k (l.drop n)) := by
+  rw [fold_is_chain, fold_is_chain, fold_is_chain, ← fold_append, List.take_append_drop]
+
+/-- **cut where a test first fails** (TakeWhile and SkipWhile): the chain of the pieces up to the first one that
+    fails, composed with the chain from there on. -/
+theorem cut_while (k : R) (p : R → Bool) (l : List R) :
+    fold k l = circK k (fold k (l.takeWhile p)) (fold k (l.dropWhile p)) := by
+  rw [fold_is_chain, fold_is_chain, fold_is_chain, ← fold_append, List.takeWhile_append_dropWhile]
+
+example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 :=
+  (probe_wall (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩
+
 end Moves.Veneer
