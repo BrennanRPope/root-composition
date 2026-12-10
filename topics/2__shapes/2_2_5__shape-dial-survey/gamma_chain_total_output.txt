@@ -1,0 +1,9 @@
+chain total |x1| o_1 |x2| over s in [0.01, 1e4 p] (90 log-spaced points), c in {0, 0.5, 1}; need < 1
+p=8: sup 0.9297 at c=0 s=2.12 | x1 0.119, near window 0.056, right window 0.0176, out to the tail 0.651, flat leg 1.2e-07, cos 2delta 0.984
+p=10: sup 0.7568 at c=0 s=2.29 | x1 0.103, near window 0.05, right window 0.0143, out to the tail 0.528, flat leg 4.8e-10, cos 2delta 0.977
+p=20: sup 0.3955 at c=0 s=2.39 | x1 0.0658, near window 0.027, right window 0.00686, out to the tail 0.276, flat leg 6.5e-26, cos 2delta 0.942
+p=50: sup 0.1717 at c=0 s=3.94 | x1 0.0325, near window 0.0115, right window 0.00272, out to the tail 0.121, flat leg 1.3e-69, cos 2delta 0.886
+p=100: sup 0.0924 at c=0 s=4.04 | x1 0.0196, near window 0.00551, right window 0.0104, out to the tail 0.0555, flat leg 9.6e-169, cos 2delta 0.826
+p=1000: sup 0.0128 at c=0 s=10.8 | x1 0.00277, near window 0.000617, right window 0.000918, out to the tail 0.00849, flat leg 0, cos 2delta 0.651
+p=10000: sup 0.0023 at c=0 s=14 | x1 0.000392, near window 7.73e-05, right window 0.000113, out to the tail 0.00169, flat leg 0, cos 2delta 0.495
+p=1e+06: sup 0.0001 at c=0 s=23.5 | x1 6.28e-06, near window 1.38e-06, right window 2e-06, out to the tail 5.79e-05, flat leg 0, cos 2delta 0.322
