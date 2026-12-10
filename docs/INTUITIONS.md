@@ -27,6 +27,10 @@ the idea was already in print, so that nobody reads a match with the literature 
   does ([2.2.5](../topics/2__shapes/2_2_5__shape-dial-survey/README.md), "The two ends, and a centre for small s").
   Numerical only. Known: comparing with a zero-free centre (Rouché, Phragmén–Lindelöf) is classical; the two-end split
   is a standard contour shift.
+- *Then, root cause over patch:* offered a centre blending the two, he said it "just kind of doesn't sound like the
+  right idea to me" and asked "can we find a root cause?" It turned out the two failures have unrelated causes (the
+  two-end centre's radius has zeros reaching the real line, from paths that climb into the weight's growth; the Gamma
+  centre's miss is about 2.3/p), so a blend would have hidden both. The fix it points to is the paths, not the centre.
 
 ### Global proofs only
 

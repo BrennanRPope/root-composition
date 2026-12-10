@@ -1,0 +1,19 @@
+PASS R1 the far piece B1 (the two-end centre's radius) has zeros reaching the real line
+  p = 3.4, a = 2: zero of the far piece at s = 3.058 -0.462i
+  p = 3.6, a = 2: zero of the far piece at s = 3.310 -0.256i
+  p = 3.8, a = 2: zero of the far piece at s = 3.552 -0.042i
+  p = 3, a = 3: zero of the far piece at s = 3.971 -0.493i
+  p = 3.3, a = 3: zero of the far piece at s = 4.508 +0.009i
+  p = 3.3, a = 3.3: zero of the far piece at s = 4.974 +0.201i
+PASS R2 corrected Gamma centre: p x (largest miss) stays near 2.27 for 2 <= p <= 4, so the miss passes 1 near p = 2.3
+  p = 1.2: p x miss = 1.57
+  p = 1.5: p x miss = 1.94
+  p = 2.0: p x miss = 2.26
+  p = 2.5: p x miss = 2.34
+  p = 2.7: p x miss = 2.33
+  p = 3.0: p x miss = 2.30
+  p = 3.3: p x miss = 2.26
+  p = 3.6: p x miss = 2.21
+  p = 3.9: p x miss = 2.17
+  p = 4.5: p x miss = 2.09
+2 of 2 pass
