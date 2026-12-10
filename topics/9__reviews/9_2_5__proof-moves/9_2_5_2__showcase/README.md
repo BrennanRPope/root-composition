@@ -20,6 +20,9 @@ move to one line, as short as the plain proof; √2 goes from no move to 9 lines
 becomes split, relative turn, drop (3 lines; the plain proof is still 1). Push, from 9.2.5.1, also turns one of the
 fundamental theorem's hypotheses into a move. See [Round 2](#round-2-the-missing-moves-built-dec-10).
 
+Later the same day (Brennan: "Rename all") drop became **yield part bound** and discriminate **yield bound by
+discriminant**, under the naming scheme on [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft); the old Lean names stay as aliases.
+
 ## Part 1: proofs that already have a picture
 
 ### 1. Odd numbers make squares
@@ -130,8 +133,8 @@ the naturals have a floor (the bar heights are an illustration). Drawn by [`miss
 
 | Move | Kind | What it says | Lean | Closes |
 |---|---|---|---|---|
-| **drop** | query | if x² + y² = S then x² ≤ S; on a size, the first part squared is at most the size² | `drop`, `drop_size` | Cauchy–Schwarz: split, relative turn, drop |
-| **discriminate** | query | a root x of X² − sX + p gives s² − 4p = (2x − s)², so 4p ≤ s²; a quadratic at² + st + p with a > 0 that never goes below zero has s² ≤ 4ap (read at its lowest point) | `discriminate`, `discriminate_eq`, `discriminate_above`, `discriminate_stretch` | AM–GM, in one line |
+| **yield part bound** (was drop) | query | if x² + y² = S then x² ≤ S; on a size, the first part squared is at most the size² | `yield_part_bound`, `yield_part_bound_size` | Cauchy–Schwarz: split, relative turn, yield part bound |
+| **yield bound by discriminant** (was discriminate) | query | a root x of X² − sX + p gives s² − 4p = (2x − s)², so 4p ≤ s²; a quadratic at² + st + p with a > 0 that never goes below zero has s² ≤ 4ap (read at its lowest point) | `yield_bound_by_discriminant`, `discriminate_eq`, `yield_bound_by_discriminant_above`, `yield_bound_by_discriminant_stretch` | AM–GM, in one line |
 | **descent** | rule | a property that, wherever it holds, also holds at something smaller holds nowhere on the naturals | `descent`, `descent_pos` | √2, 9 lines against 16 |
 
 **Discriminate on the operation.** The stretches 1 + ka and 1 + kb are the two roots of X² − (their sum)X + (the

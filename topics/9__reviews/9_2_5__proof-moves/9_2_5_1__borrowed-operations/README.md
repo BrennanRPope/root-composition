@@ -23,6 +23,7 @@ core Lean, no `sorry`): fuse, guard, clamp, pin, defer, bracket, halve, decline 
 swizzle, with GROUP BY and swap across from the earlier round and map, filter, fold, zip and scan as a thin veneer
 over Lean's list functions. Each has a use count and an example in the generated table on [9.2.5](../README.md), and
 `try_moves` tries every one. The rule for admitting a move is on 9.2.5.
+Under the naming scheme, clamp, pin, bracket and probe are now **yield chance range**, **yield wall fixed**, **yield range** and **is on wall** (renamed Dec 10, Brennan: "Rename all"; old names kept as aliases, see [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft)).
 
 **Names (Dec 10, evening).** Brennan's naming scheme is on [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft):
 `is_` for yes-or-no tests, `yield_` for moves that change no shape and hand back a proved fact, plain verbs for
@@ -357,6 +358,8 @@ moves built on the operation alone; that is the same layering, with our level-0 
 
 ### Built: hull, push and bisect (Dec 10)
 
+Hull is now **yield bound by hull** and bisect **yield crossing** (renamed Dec 10, Brennan: "Rename all"; old names kept as aliases, see [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft)); push keeps its verb, since it changes a shape.
+
 Brennan, Dec 10, on the next moves: "Both" (the showcase's three missing moves first, then these three). All three
 are in [`Lean_9_2_5_1__Curves.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Curves.lean)
 (core Lean, no `sorry`), registered with a use count, a level and a checked example on [9.2.5](../README.md), and on
@@ -373,9 +376,9 @@ Middle, **push**: the loop's unwrapped angle climbs one turn; pushed through z �
 
 | Move | Kind | What it says | Lean | Level |
 |---|---|---|---|---|
-| **hull** | query | weights at least zero and values in a band give a weighted average in the band; a quadratic Bézier curve on 0 ≤ t ≤ 1 stays between its control values' floor and ceiling | `hull_above`, `hull_below`, `hull_bezier_below`, `hull_bezier_above`; `bez2_lerp` (de Casteljau: the curve is a lerp of two lerps, each lerp y = mx + b in its start point with slope 1 − t) | 0 |
+| **yield bound by hull** (was hull) | query | weights at least zero and values in a band give a weighted average in the band; a quadratic Bézier curve on 0 ≤ t ≤ 1 stays between its control values' floor and ceiling | `yield_bound_by_hull`, `yield_bound_by_hull_below`, `yield_bound_by_hull_bezier_below`, `yield_bound_by_hull_bezier`; `bez2_lerp` (de Casteljau: the curve is a lerp of two lerps, each lerp y = mx + b in its start point with slope 1 − t) | 0 |
 | **push** | camera | multiplying every angle of a loop by m multiplies its turn count by m, as long as each pushed step stays under a quarter turn: the loop pushed through z ↦ zᵐ | `push`, `push_step` | 2 (built on unwrap and morph's turn sum) |
-| **bisect** | query | a sampled curve at or below zero at one end and above at the other changes sign between two neighbours; halving finds them | `bisect`, `bisect_find`, `crossAt`, `crossAt_spec` | 0 |
+| **yield crossing** (was bisect) | query | a sampled curve at or below zero at one end and above at the other changes sign between two neighbours; halving finds them | `yield_crossing`, `yield_crossing_find`, `crossAt`, `crossAt_spec` | 0 |
 
 Push is already used once: in the showcase's fundamental theorem of algebra, the hypothesis "the huge circle's image
 turns n times" becomes "the huge circle's image is a short leash from the circle pushed through zⁿ", and push and

@@ -22,7 +22,7 @@
   Brennan, later the same night: "Let's add the shortcuts to our proof language and give them good names", and
   "I thought we were building our pieces as atomic moves". Four more, all as moves over fractions:
 
-  * **join** (`join_above`, `join_below`): the chain bound with any bound per link, not only its exact size.
+  * **yield_bound_by_join** (`yield_bound_by_join`, `yield_bound_by_join_below`; formerly join, `join_above`, `join_below`): the chain bound with any bound per link, not only its exact size.
   * **split** (`size2_cmul`, `turn_cmul`): a number as turn and stretch; stretches multiply and turns compose by
     multiplying arrows, so no logarithm is needed. Split, then join, is the Lee–Yang page's "lift-and-join".
   * **bend** (`bend_double`, `bend_relative`, `bend_from_turn`): curvature = stretch × cos(2 × turn), with a turn
@@ -183,14 +183,14 @@ end ChainBound
 section Join
 variable {R : Type} [CommRing R]
 
-/-- **join, from above**: links x with bounds e (n(x) ≤ e): the chain of the links is at most the bounds joined
+/-- **yield_bound_by_join** (from above): links x with bounds e (n(x) ≤ e): the chain of the links is at most the bounds joined
     at k = 1. -/
-theorem join_above (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1 ≤ p.2) →
+theorem yield_bound_by_join (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1 ≤ p.2) →
     0 ≤ chain (1 : Rat) (l.map Prod.snd) ∧ N.n (chain 1 (l.map Prod.fst)) ≤ chain (1 : Rat) (l.map Prod.snd)
   | [], _ => by simp only [chain, List.map_nil]; rw [N.zero]; exact ⟨Rat.le_refl, Rat.le_refl⟩
   | p :: l, hl => by
     have hp : N.n p.1 ≤ p.2 := hl p (List.mem_cons_self ..)
-    have ⟨h0, ih⟩ := join_above N l (fun q hq => hl q (List.mem_cons_of_mem p hq))
+    have ⟨h0, ih⟩ := yield_bound_by_join N l (fun q hq => hl q (List.mem_cons_of_mem p hq))
     simp only [chain, List.map_cons]; unfold circK
     have hn := N.nonneg p.1
     have e1 := N.add_le (p.1 + chain 1 (l.map Prod.fst)) (1 * p.1 * chain 1 (l.map Prod.fst))
@@ -202,15 +202,20 @@ theorem join_above (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1
     have hnn := Rat.mul_nonneg (show 0 ≤ p.2 by grind) h0
     constructor <;> grind
 
-/-- **join, from below**: if every bound is at most 1, the size of 1 + chain is at least 1 − (the bounds joined
+/-- Old name of `yield_bound_by_join`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem join_above (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1 ≤ p.2) →
+    0 ≤ chain (1 : Rat) (l.map Prod.snd) ∧ N.n (chain 1 (l.map Prod.fst)) ≤ chain (1 : Rat) (l.map Prod.snd) := by
+  intros; apply yield_bound_by_join <;> assumption
+
+/-- **yield_bound_by_join_below** (from below): if every bound is at most 1, the size of 1 + chain is at least 1 − (the bounds joined
     at k = −1), and that lower bound is never negative. -/
-theorem join_below (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1 ≤ p.2 ∧ p.2 ≤ 1) →
+theorem yield_bound_by_join_below (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1 ≤ p.2 ∧ p.2 ≤ 1) →
     0 ≤ 1 - chain (-1 : Rat) (l.map Prod.snd) ∧
       1 - chain (-1 : Rat) (l.map Prod.snd) ≤ N.n (1 + chain 1 (l.map Prod.fst))
   | [], _ => by simp only [chain, List.map_nil]; rw [show (1 : R) + 0 = 1 by grind, N.one]; grind
   | p :: l, hl => by
     have ⟨hp, hp1⟩ := hl p (List.mem_cons_self ..)
-    have ⟨h0, ih⟩ := join_below N l (fun q hq => hl q (List.mem_cons_of_mem p hq))
+    have ⟨h0, ih⟩ := yield_bound_by_join_below N l (fun q hq => hl q (List.mem_cons_of_mem p hq))
     simp only [chain, List.map_cons]
     have sR := stretch_compose (-1 : Rat) p.2 (chain (-1) (l.map Prod.snd))
     have sL := stretch_compose (1 : R) p.1 (chain 1 (l.map Prod.fst))
@@ -221,6 +226,12 @@ theorem join_below (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1
     have hm := mul_le_mul' (show 0 ≤ 1 - p.2 by grind) h0 (show 1 - p.2 ≤ N.n (1 + p.1) by grind) ih
     have hnn := Rat.mul_nonneg (show 0 ≤ 1 - p.2 by grind) h0
     constructor <;> grind
+
+/-- Old name of `yield_bound_by_join_below`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem join_below (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1 ≤ p.2 ∧ p.2 ≤ 1) →
+    0 ≤ 1 - chain (-1 : Rat) (l.map Prod.snd) ∧
+      1 - chain (-1 : Rat) (l.map Prod.snd) ≤ N.n (1 + chain 1 (l.map Prod.fst)) := by
+  intros; apply yield_bound_by_join_below <;> assumption
 
 end Join
 

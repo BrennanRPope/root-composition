@@ -7,9 +7,9 @@
   The showcase (page 9.2.5.2) wrote seven known proofs in the moves and found three places where the moves didn't
   help, each for want of one move. These are those moves:
 
-  * **drop** (query): a part is at most the whole. If x² + y² = S then x² ≤ S. Dropping the second part of a size
+  * **yield_part_bound** (query; was drop): a part is at most the whole. If x² + y² = S then x² ≤ S. Dropping the second part of a size
     turns an equality of sizes (split) into a bound.
-  * **discriminate** (query): read a quadratic's discriminant. If x is a root of X² − sX + p then s² − 4p = (2x − s)²,
+  * **yield_bound_by_discriminant** (query; was discriminate): read a quadratic's discriminant. If x is a root of X² − sX + p then s² − 4p = (2x − s)²,
     the square of the root's distance from the middle, so 4p ≤ s². The second form: a quadratic that never goes below
     zero has s² ≤ 4ap. This is the number-jobs rule of page 0.4.4.1 read as a bound: the discriminant says which
     system the roots live in, and real roots force it to be a square.
@@ -34,12 +34,20 @@ theorem sq_nonneg (s : Rat) : 0 ≤ s * s := by
   · exact Rat.mul_nonneg h h
   · have := Rat.mul_nonneg (by grind : (0 : Rat) ≤ -s) (by grind : (0 : Rat) ≤ -s); grind
 
-/-- **drop**: if x² + y² = S then x² ≤ S (drop the second part). -/
-theorem drop {x y S : Rat} (h : x * x + y * y = S) : x * x ≤ S := by
+/-- **yield_part_bound** (was drop): if x² + y² = S then x² ≤ S (drop the second part). -/
+theorem yield_part_bound {x y S : Rat} (h : x * x + y * y = S) : x * x ≤ S := by
   have := sq_nonneg y; grind
 
-/-- **drop** on a size: the first part squared is at most the size². -/
-theorem drop_size (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := drop (y := z.2) rfl
+/-- Old name of `yield_part_bound`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem drop {x y S : Rat} (h : x * x + y * y = S) : x * x ≤ S := by
+  intros; apply yield_part_bound <;> assumption
+
+/-- **yield_part_bound_size** (was drop on a size): the first part squared is at most the size². -/
+theorem yield_part_bound_size (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := yield_part_bound (y := z.2) rfl
+
+/-- Old name of `yield_part_bound_size`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem drop_size (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := by
+  intros; apply yield_part_bound_size <;> assumption
 
 /-! ### discriminate: read a quadratic's discriminant -/
 
@@ -47,13 +55,17 @@ theorem drop_size (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := drop (y := z.2) rf
 theorem discriminate_eq {R : Type _} [CommRing R] {s p x : R} (h : x * x - s * x + p = 0) :
     s * s - 4 * p = (2 * x - s) * (2 * x - s) := by grind
 
-/-- **discriminate** (root form): a quadratic X² − sX + p with a root has 4p ≤ s². -/
-theorem discriminate {s p x : Rat} (h : x * x - s * x + p = 0) : 4 * p ≤ s * s := by
+/-- **yield_bound_by_discriminant** (was discriminate; root form): a quadratic X² − sX + p with a root has 4p ≤ s². -/
+theorem yield_bound_by_discriminant {s p x : Rat} (h : x * x - s * x + p = 0) : 4 * p ≤ s * s := by
   have := discriminate_eq h; have := sq_nonneg (2 * x - s); grind
 
-/-- **discriminate** (no-crossing form): a quadratic a t² + s t + p, with a > 0, that is never below zero has
+/-- Old name of `yield_bound_by_discriminant`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem discriminate {s p x : Rat} (h : x * x - s * x + p = 0) : 4 * p ≤ s * s := by
+  intros; apply yield_bound_by_discriminant <;> assumption
+
+/-- **yield_bound_by_discriminant_above** (no-crossing form): a quadratic a t² + s t + p, with a > 0, that is never below zero has
     s² ≤ 4ap. Read at its lowest point t = −s/(2a). -/
-theorem discriminate_above {a s p : Rat} (ha : 0 < a) (h : ∀ t : Rat, 0 ≤ a * t * t + s * t + p) :
+theorem yield_bound_by_discriminant_above {a s p : Rat} (ha : 0 < a) (h : ∀ t : Rat, 0 ≤ a * t * t + s * t + p) :
     s * s ≤ 4 * a * p := by
   have h0 := h (-s / (2 * a))
   have ha' : a ≠ 0 := by grind
@@ -72,13 +84,23 @@ theorem discriminate_above {a s p : Rat} (ha : 0 < a) (h : ∀ t : Rat, 0 ≤ a 
     rw [Rat.div_def]; have : (4 * a)⁻¹ * (4 * a) = 1 := Rat.inv_mul_cancel _ (by grind); grind
   rw [this]; have := Rat.mul_le_mul_of_nonneg_right h4 (by grind : (0 : Rat) ≤ 4 * a); grind
 
-/-- **discriminate** on the operation: the stretches 1 + ka and 1 + kb are the two roots of
+/-- Old name of `yield_bound_by_discriminant_above`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem discriminate_above {a s p : Rat} (ha : 0 < a) (h : ∀ t : Rat, 0 ≤ a * t * t + s * t + p) :
+    s * s ≤ 4 * a * p := by
+  intros; apply yield_bound_by_discriminant_above <;> assumption
+
+/-- **yield_bound_by_discriminant_stretch** (on the operation): the stretches 1 + ka and 1 + kb are the two roots of
     X² − (sum of stretches)X + (stretch of a ∘ₖ b), so the stretch of a composite is at most a quarter of the
     square of the stretches' sum. -/
+theorem yield_bound_by_discriminant_stretch (k a b : Rat) :
+    4 * (1 + k * circK k a b) ≤ ((1 + k * a) + (1 + k * b)) * ((1 + k * a) + (1 + k * b)) := by
+  apply yield_bound_by_discriminant (x := 1 + k * a)
+  rw [circK_lift]; grind
+
+/-- Old name of `yield_bound_by_discriminant_stretch`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem discriminate_stretch (k a b : Rat) :
     4 * (1 + k * circK k a b) ≤ ((1 + k * a) + (1 + k * b)) * ((1 + k * a) + (1 + k * b)) := by
-  apply discriminate (x := 1 + k * a)
-  rw [circK_lift]; grind
+  intros; apply yield_bound_by_discriminant_stretch <;> assumption
 
 /-! ### descent: a property that always has a smaller witness has none -/
 

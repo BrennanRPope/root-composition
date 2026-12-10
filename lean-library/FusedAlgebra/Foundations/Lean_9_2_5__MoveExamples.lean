@@ -99,8 +99,8 @@ example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := stret
 -- move: compose rules | camera | move | Moves.compose_assoc, Moves.compose_comm, Moves.compose_zero
 example (k a b : Int) : circK k a b = circK k b a := compose_comm k a b
 
--- move: undo test | query | move | Moves.undoes_iff
-example (k a a' : Int) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = Aff.id := undoes_iff k a a'
+-- move: is undo | query | move | Moves.is_undo, Moves.undoes_iff
+example (k a a' : Int) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = Aff.id := is_undo k a a'
 
 -- move: turn | camera | move | Moves.turn_turn, Moves.lift_turn, def:turn
 example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := turn_turn k c d v
@@ -129,8 +129,9 @@ example (k a b : Int) (h : lift k a = lift k b) : a = b := test_after_eq (lift_k
 
 -- The shortcuts (page 9.2.5, Shortcuts).
 
--- move: join | query | shortcut | Moves.Shortcuts.chain_bound, Moves.Shortcuts.join_above, Moves.Shortcuts.join_below
-example (N : Size Int) (l : List Int) : N.n (chain 1 l) ≤ chain (1 : Rat) (l.map N.n) := chain_bound N l
+-- move: yield bound by join | query | shortcut | Moves.Shortcuts.yield_bound_by_join, Moves.Shortcuts.yield_bound_by_join_below, Moves.Shortcuts.chain_bound, Moves.Shortcuts.join_above, Moves.Shortcuts.join_below
+example (N : Size Int) (l : List (Int × Rat)) (hl : ∀ p ∈ l, N.n p.1 ≤ p.2) :
+    N.n (chain 1 (l.map Prod.fst)) ≤ chain (1 : Rat) (l.map Prod.snd) := (yield_bound_by_join N l hl).2
 
 -- move: split | both | shortcut | Moves.Shortcuts.size2_cmul, Moves.Shortcuts.turn_cmul, Moves.Shortcuts.relative_turn
 example (z w : Rat × Rat) : size2 (cmul z w) = size2 z * size2 w := size2_cmul z w
@@ -157,8 +158,11 @@ example (S : Nat → Rat) (a b : Nat) (M : Rat) (he : IsEndPeaked S a b) (ha : S
 -- move: GROUP BY | query | shortcut | Moves.Borrowed.chain_groupBy, def:layers
 example (k : Int) (l : List Int) : chain k l = layers k l l.length := chain_groupBy k l
 
--- move: swap across | camera | shortcut | Moves.Borrowed.swap_across, Moves.Borrowed.comm_iff_cross
-example (f g : Aff Int) : f ⊚ g = g ⊚ f ↔ cross (arrow f) (arrow g) = 0 := comm_iff_cross f g
+-- move: swap across | camera | shortcut | Moves.Borrowed.swap_across
+example (f g : Aff Int) : Aff.comp f g = Aff.comp ⟨1, cross (arrow f) (arrow g)⟩ (Aff.comp g f) := swap_across f g
+
+-- move: is commuting | query | shortcut | Moves.Borrowed.is_commuting, Moves.Borrowed.comm_iff_cross
+example (f g : Aff Int) : f ⊚ g = g ⊚ f ↔ cross (arrow f) (arrow g) = 0 := is_commuting f g
 
 -- The candidates from 9.2.5.1, likeliest first, then Brennan's three.
 
@@ -187,35 +191,35 @@ example (k a b c d : Int) : fold k (zip k [a, b] [c, d]) = circK k (fold k [a, b
 example (k : Rat) (l : List Rat) (hl : ∀ a ∈ l, 1 + k * a ≠ 0) : 1 + k * chain k l ≠ 0 :=
   guard_fold (guard_off_wall k) l hl
 
--- move: clamp | query | candidate | Moves.Borrowed.guard_chance
+-- move: yield chance range | query | candidate | Moves.Borrowed.yield_chance_range, Moves.Borrowed.guard_chance
 example (l : List Rat) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : 0 ≤ chain (-1) l ∧ chain (-1) l ≤ 1 :=
-  guard_fold guard_chance l hl
+  guard_fold yield_chance_range l hl
 
 -- move: scan | query | candidate | Moves.Veneer.scan_guard, Moves.Veneer.scan_guard', def:scan
 example (l : List Rat) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : ∀ x ∈ scan (-1) l, 0 ≤ x ∧ x ≤ 1 :=
-  scan_guard' guard_chance l hl
+  scan_guard' yield_chance_range l hl
 
 -- move: unnest | camera | candidate | Moves.Veneer.unnest_fold, Moves.Veneer.unnest_blocks, def:unnest
 example (k a b c d e : Int) : fold k (unnest id [[a, b], [c], [d, e]]) = fold k [fold k [a, b], fold k [c], fold k [d, e]] :=
   unnest_fold k id _
 
--- move: probe | query | candidate | Moves.Veneer.probe, Moves.Veneer.probe_wall
+-- move: is on wall | query | candidate | Moves.Veneer.is_on_wall, Moves.Veneer.probe, Moves.Veneer.probe_wall
 example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 :=
-  (probe_wall (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩
+  (is_on_wall (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩
 
 -- move: cut | camera | candidate | Moves.Veneer.cut, Moves.Veneer.cut_while
 example (k a b c d : Int) : fold k [a, b, c, d] = circK k (fold k [a, b]) (fold k [c, d]) :=
   cut k 2 _
 
--- move: pin | query | candidate | Moves.Borrowed.pin
-example (k a : Rat) (hk : k ≠ 0) : (lift k a).apply (-1 / k) = -1 / k := pin k a hk
+-- move: yield wall fixed | query | candidate | Moves.Borrowed.yield_wall_fixed, Moves.Borrowed.pin
+example (k a : Rat) (hk : k ≠ 0) : (lift k a).apply (-1 / k) = -1 / k := yield_wall_fixed k a hk
 
 -- move: defer | camera | candidate | Moves.Borrowed.defer_solve, Moves.Borrowed.defer_compose, Moves.Borrowed.defer_reads, def:applyH, def:solveH
 example (f : Aff Int) (c : Int) : applyH f (solveH f c) = (f.m * c, f.m) := defer_solve f c
 
--- move: bracket | query | candidate | Moves.Borrowed.bracket
+-- move: yield range | query | candidate | Moves.Borrowed.yield_range, Moves.Borrowed.bracket
 example (k a₁ a₂ b₁ b₂ : Rat) (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
-    circK k a₁ b₁ ≤ circK k a₂ b₂ := bracket hk ha hb h₁ h₂
+    circK k a₁ b₁ ≤ circK k a₂ b₂ := yield_range hk ha hb h₁ h₂
 
 -- move: halve | camera | candidate | Moves.Borrowed.halve
 example (k h a : Int) (hh : circK k h h = a) (n : Nat) : wpow k h (2 * n) = wpow k a n := halve hh n
@@ -243,25 +247,25 @@ example : shortStep 12 (13 % 12 - 11 % 12) = 13 - 11 := unwrap (by decide) (by d
 example (p : Int) (n : Nat) (P Q : Nat → Int) (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q)
     (hL : Leash p n P Q) : turnSum p n Q = turnSum p n P := morph hp hP hQ hL
 
--- move: drop | query | candidate | Moves.Missing.drop, Moves.Missing.drop_size
-example (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := Moves.Missing.drop_size z
+-- move: yield part bound | query | candidate | Moves.Missing.yield_part_bound, Moves.Missing.yield_part_bound_size, Moves.Missing.drop, Moves.Missing.drop_size
+example (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := Moves.Missing.yield_part_bound_size z
 
--- move: discriminate | query | candidate | Moves.Missing.discriminate, Moves.Missing.discriminate_above, Moves.Missing.discriminate_stretch
-example (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := Moves.Missing.discriminate (x := a) (by grind)
+-- move: yield bound by discriminant | query | candidate | Moves.Missing.yield_bound_by_discriminant, Moves.Missing.yield_bound_by_discriminant_above, Moves.Missing.yield_bound_by_discriminant_stretch, Moves.Missing.discriminate, Moves.Missing.discriminate_above, Moves.Missing.discriminate_stretch
+example (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := Moves.Missing.yield_bound_by_discriminant (x := a) (by grind)
 
 -- move: descent | rule | candidate | Moves.Missing.descent, Moves.Missing.descent_pos
 example (P : Nat → Prop) (h : ∀ n, P n → ∃ m, m < n ∧ P m) (n : Nat) : ¬ P n := Moves.Missing.descent h n
 
--- move: hull | query | candidate | Moves.Curves.hull_above, Moves.Curves.hull_below, Moves.Curves.hull_bezier_below, Moves.Curves.hull_bezier_above, def:bez2
+-- move: yield bound by hull | query | candidate | Moves.Curves.yield_bound_by_hull, Moves.Curves.yield_bound_by_hull_below, Moves.Curves.yield_bound_by_hull_bezier_below, Moves.Curves.yield_bound_by_hull_bezier, Moves.Curves.hull_above, Moves.Curves.hull_below, Moves.Curves.hull_bezier_below, Moves.Curves.hull_bezier_above, def:bez2
 example (t : Rat) (h0 : 0 ≤ t) (h1 : t ≤ 1) : 1 ≤ Moves.Curves.bez2 2 1 3 t :=
-  Moves.Curves.hull_bezier_below h0 h1 (by decide) (by decide) (by decide)
+  Moves.Curves.yield_bound_by_hull_bezier_below h0 h1 (by decide) (by decide) (by decide)
 
 -- move: push | camera | candidate | Moves.Curves.push
 example (p m : Int) (n : Nat) (P : Nat → Int) (h : ∀ i < n, Small p (m * shortStep p (P ((i + 1) % n) - P (i % n)))) :
     turnSum p n (fun i => m * P i) = m * turnSum p n P := Moves.Curves.push P h
 
--- move: bisect | query | candidate | Moves.Curves.bisect, Moves.Curves.bisect_find, def:crossAt
+-- move: yield crossing | query | candidate | Moves.Curves.yield_crossing, Moves.Curves.yield_crossing_find, Moves.Curves.bisect, Moves.Curves.bisect_find, def:crossAt
 example (f : Nat → Rat) (n : Nat) (h0 : f 0 ≤ 0) (hn : 0 < f n) : ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1) :=
-  Moves.Curves.bisect f n h0 hn
+  Moves.Curves.yield_crossing f n h0 hn
 
 end Moves.Examples

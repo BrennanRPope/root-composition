@@ -161,11 +161,16 @@ theorem order_gap_dials' (k₁ k₂ a b : R) :
 theorem cross_swap (u v : R × R) : cross v u = -cross u v := by unfold cross; grind
 
 /-- Two lines commute exactly when the cross product of their arrows is 0. -/
-theorem comm_iff_cross (f g : Aff R) :
+theorem is_commuting (f g : Aff R) :
     Aff.comp f g = Aff.comp g f ↔ cross (arrow f) (arrow g) = 0 := by
   constructor
   · intro h; rw [← order_gap_cross, h]; grind
   · intro h; rw [swap_across f g, h]; exact Aff.id_comp _
+
+/-- Old name of `is_commuting`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem comm_iff_cross (f g : Aff R) :
+    Aff.comp f g = Aff.comp g f ↔ cross (arrow f) (arrow g) = 0 := by
+  intros; apply is_commuting <;> assumption
 
 /-- swap across in use: two lines on dials k₁ and k₂ swap at the price of a shift by a·b·(k₁ − k₂). -/
 theorem swap_across_dials (k₁ k₂ a b : R) :
@@ -189,7 +194,7 @@ theorem comm_iff_same_dial (f g : Aff K) (hf : f.b ≠ 0) (hg : g.b ≠ 0) :
     Aff.comp f g = Aff.comp g f ↔ (f.m - 1) / f.b = (g.m - 1) / g.b := by
   have hf' : f.b * f.b⁻¹ = 1 := Field.mul_inv_cancel hf
   have hg' : g.b * g.b⁻¹ = 1 := Field.mul_inv_cancel hg
-  rw [comm_iff_cross]; unfold cross arrow; simp only; rw [Field.div_eq_mul_inv, Field.div_eq_mul_inv]
+  rw [is_commuting]; unfold cross arrow; simp only; rw [Field.div_eq_mul_inv, Field.div_eq_mul_inv]
   constructor
   · intro h
     have e : (f.m - 1) * g.b = (g.m - 1) * f.b := by grind
