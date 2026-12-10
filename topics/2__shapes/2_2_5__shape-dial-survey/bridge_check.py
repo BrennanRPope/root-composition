@@ -25,7 +25,12 @@ B9 fractional a, what was tried: (i) smooth weights in the class times a fractio
    the winding one way in every random test; (ii) a square root of (t + 1) can't be fitted by products of allowed
    root factors (the error stalls near 0.008 however many roots), so the whole-number proof can't be stretched;
    (iii) kept miss: the ratio of real to model moments is not a Polya-Schur multiplier sequence (a Jensen polynomial
-   has non-real roots already at degree 3 for p = 3, a = 2, a case the root-factor proof covers)."""
+   has non-real roots already at degree 3 for p = 3, a = 2, a case the root-factor proof covers).
+B10 the helix comparison (Brennan's idea, Dec 9): read the real transform and a model transform on the axis as two
+   helices and compare them (symmetric Rouche: equal zero counts in Re w > 0 if the ratio never points along the
+   negative real axis). Kept miss: the same-a model helix turns more than half a turn from the real one near a = p.
+   A retuned model, t^(A-1) (1 - t)^(B-1) with A larger and B just under a, stays under half a turn at a = p for
+   p = 5, 8, 13. A numerical certificate for each p, not yet one proof for the whole range."""
 import numpy as np
 from scipy.special import roots_jacobi
 from scipy.integrate import quad
@@ -167,4 +172,16 @@ jim = max(abs(mp.im(z)) for z in jr)
 ok9 = low > 0 and min(fe) > 0.005 and max(fe) - min(fe) < 0.002 and jim > 1e-3
 print(f"B9 (i) least winding speed, 120 fractional-power tests: {low:.3g}; (ii) fit error with 1, 4, 8 roots: " + ", ".join(f"{e:.4f}" for e in fe) + f"; (iii) degree-3 Jensen polynomial, p = 3, a = 2: largest |Im| of a root {float(jim):.3g}")
 print(f"B9 fractional powers hold in tests but are out of the root-factor proof's reach: {'PASS' if ok9 else 'FAIL'}")
-print(f"{int(ok1) + int(ok2) + int(mn3 < 0) + int(ok4) + int(ok5) + int(ok6) + int(ok7) + int(ok8) + int(ok9)} of 9 pass")
+def helix_turn(p, a, A, B, Ymax, n=1500):
+    x, w = roots_jacobi(n, B - 1, A - 1); t = (1 + x)/2
+    lh = np.where(t < 1 - 1e-12, np.log(np.maximum(1 - t**p, 1e-300)) - np.log(np.maximum(1 - t, 1e-300)), np.log(p))
+    lr = (p - A)*np.log(t) + (a - B)*np.log(np.maximum(1 - t, 1e-300)) + (a - 1)*lh
+    wr = w*np.exp(lr - lr.max())
+    Yh = np.linspace(0, Ymax, int(Ymax*150)); E = np.exp(1j*np.outer(Yh, t))
+    return np.abs(np.unwrap(np.angle((E @ wr)/(E @ w)))).max()/(2*np.pi)
+same = [helix_turn(p, a, p, a, 15*p) for p, a in [(3, 1.8), (5, 4.95), (8, 8)]]
+tuned = [helix_turn(p, p, A, p - 0.3 if p > 9 else p - 0.5, 15*p) for p, A in [(5, 8), (8, 24), (13, 65)]]
+ok10 = same[0] < 0.5 and same[1] > 0.5 and same[2] > 0.5 and max(tuned) < 0.5
+print("B10 most the real helix turns from the model helix, in turns (Rouche needs < 0.5): same-a model, p = 3 a = 1.8 / p = 5 a = 4.95 / p = 8 a = 8: " + ", ".join(f"{v:.3f}" for v in same) + "; retuned model at a = p, p = 5 / 8 / 13: " + ", ".join(f"{v:.3f}" for v in tuned))
+print(f"B10 the same-a model helix fails near a = p, a retuned one passes: {'PASS' if ok10 else 'FAIL'}")
+print(f"{int(ok1) + int(ok2) + int(mn3 < 0) + int(ok4) + int(ok5) + int(ok6) + int(ok7) + int(ok8) + int(ok9) + int(ok10)} of 10 pass")

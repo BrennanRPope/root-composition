@@ -1479,7 +1479,7 @@ we know (novelty unsure). Label: **derived** for the model statement in Lean; th
 
 Brennan, Dec 9, 2026, choosing the next step: "Main and bridge." **Short answer: the bridge from the Kummer model to
 the real weight now comes down to one statement on the imaginary axis, and that statement holds in every test
-(`bridge_check.py`, 9 of 9 pass). It is proved for whole-number p ≤ 6 and whole-number a ≤ p (below), and open for the
+(`bridge_check.py`, 10 of 10 pass). It is proved for whole-number p ≤ 6 and whole-number a ≤ p (below), and open for the
 rest, which a proved step down in a narrows to the top strip p − 1 < a ≤ p.** The statement: for the real slope weight c(t) = t^(p−1)(1 − t^p)^(a−1) with 0 < a < p,
 the centred transform V(iy) = ∫₀¹ c(t) e^(iy(t − 1/2)) dt winds one way as y runs along the axis.
 
@@ -1606,14 +1606,51 @@ fractional a needs a new tool.**
 Where that leaves fractional a: **the one missing statement is that a fractional power of a root factor with
 Re ζ ≤ 1/2 keeps the winding one way, at least for the model weights.** For the real-zero version of this question
 Pólya studied "universal factors" in the 1920s; whether his answer rules out fractional powers for every weight is
-unconfirmed here, and the proof may have to use the model weight's own shape.
+unconfirmed here, and the proof may have to use the model weight's own shape. (Settled in the next block: it does.)
+
+**Hunting for a new tool (Dec 9, late).** Brennan: "let's go hunting for a new tool", meaning both the literature and
+new ideas, and his idea: "use that same winding trick on this one. Or a Fourier transform basically that would turn it
+into a helix so that we could check the zeros as rotation." **Short answer: his helix comparison works in every test,
+but only one p at a time, so the top strip is still open as a single proof.** What was found, in order:
+
+- *The literature.* Even p is Pólya's (1927). Pólya's universal factors, as the literature summarizes them (Dimitrov
+  and Rusev's survey): a factor that keeps every weight's transform real-rooted must itself be entire and in the
+  Laguerre–Pólya class. A fractional power of a root factor isn't entire, so it can't work for every weight, and the
+  last step has to use this weight's own shape. That settles the question left open above.
+- *The shape we have.* Raising a by a fraction β is a positive mix of shrunken copies of the transform:
+  Φ_(a+β)(w) = C ∫₀¹ (1 − τ^p)^(β−1) τ^(p(a+1)−1) Φ_a(τw) dτ (a Riemann–Liouville integral in x = t^p), and the
+  fractional weight is exactly the geometric mean c_n^(1−β) c_(n+1)^β of its whole-number neighbours.
+- *Kept miss: blending.* A geometric mean of two good weights is not always good: in 897 random pairs, one came out
+  with a reversed winding. (The real family itself never failed.) So "between two good ones" isn't a proof.
+- *Brennan's helix comparison.* Read the real transform V_real(iy) and the model's V_model(iy) as two helices and
+  compare them. By the symmetric form of Rouché's theorem, they have the same number of zeros in Re w > 0 (the model
+  has none: the Lean theorem) as long as the ratio V_real/V_model never points along the negative real axis on the
+  boundary, that is, it turns less than half a turn either way. Far out the ratio is settled by the endpoint terms:
+  it tends to a fixed angle, and on the big arc it sweeps at most (a − B)/2 turn, so only a finite stretch of the axis
+  needs checking (check B10).
+  - *Kept miss:* against the model at the same a, the ratio stays under half a turn for a up to about 0.9 p (every
+    test, p up to 10), but goes over near a = p: 0.523 turn at p = 5, a = 4.95, and 1.01 at p = 8, a = 8. The real
+    weight bulges toward t = 1 more than the model, and near a = p the model's two ends weigh the same, so its helix
+    wobbles where the real one doesn't.
+  - *What works:* a retuned model t^(A−1)(1 − t)^(B−1), with A pushed up and B just under a (still B ≤ A, so the Lean
+    theorem covers it), keeps the ratio within a quarter turn at a = p for every p tested: 0.083 at p = 5 (A = 8),
+    0.056 at p = 8 (A = 24), 0.115 at p = 13 (A = 65), 0.23 at p = 20 (A = 160). Matching only the mean and spread
+    instead was worse (B drifts far below a, and the far-out angle (a − B)/4 turn grows), so B has to stay near a.
+  - *Why it isn't a proof yet:* the right A grows with p (roughly like p·a over a harmonic number), each p needs its
+    own check over a finite stretch of the axis, and turning that check into a proof would need certified arithmetic
+    for each p. Brennan's goal is one proof for the whole range, and this is a family of certificates. The numbers past
+    p = 20 were not reached (the quadrature breaks down at p = 30).
+
+Where that leaves the top strip: **the helix comparison is the most promising tool so far.** What would make it one
+proof is a comparison helix chosen by a formula in (p, a), with the half-turn bound shown for all p at once, for
+example from the endpoint terms plus a bound on the middle.
 
 **Assumptions.** p > 1, 0 < a < p, a and p real. Steps 2, 3 and 5 use classical tools that are cited, not proved here:
 the argument principle and Hurwitz's theorem, and Watson's lemma for the endpoint sizes. Step 1 is the Lean theorem.
 Step 4 is checked numerically only (Gauss–Jacobi quadrature, y ≤ 400), except for whole-number p ≤ 6 and
 whole-number a ≤ p, where it is proved on paper from the Lean model energy plus three cited classical facts: Laguerre's
 form of Gauss–Lucas, Hurwitz's theorem, and de Branges's description of the Pólya class as limits of polynomials (with
-the Phragmén–Lindelöf principle for the step from the axis to the half-plane). That paper proof is not in Lean. The step down in a (B8) is likewise a paper proof (one integration by parts plus the same Gauss–Lucas fact); fractional a in the top strip is checked numerically only.
+the Phragmén–Lindelöf principle for the step from the axis to the half-plane). That paper proof is not in Lean. The step down in a (B8) is likewise a paper proof (one integration by parts plus the same Gauss–Lucas fact); fractional a in the top strip is checked numerically only. The helix comparison (B10) is numerical: Gauss–Jacobi quadrature over a finite stretch of the axis (y ≤ 15p), with the far-out part argued from the endpoint terms (Watson's lemma), not proved; the universal-factor statement is taken from the literature.
 
 **Known vs new.** Counting zeros by continuation and boundary winding is classical. Reducing this Lee–Yang cutoff to
 a one-way winding of V on the imaginary axis, and the pattern that the winding is slowest at the start, are ours as
@@ -1743,7 +1780,7 @@ Every numerical fit or search now ends with a cheap exact step, and its cost is 
 - `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangPolya.lean`: the base case from Pólya 1918 (Pólya's theorem cited, the rest proved). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangCompose.lean`: the climb as one more composition.
 - `beta_model_check.py` → `beta_model_check_output.txt`: the Beta (Kummer) model of the slope, and cut weights that fail (2 checks).
 - `bridge_check.py` → `bridge_check_output.txt`: the bridge to the real weight: one-way winding on the imaginary axis, its reversal past the cutoff, and two kept misses, the axis energy identity with where it breaks, the root-factor route that proves whole-number p ≤ 6, the
-rising-multiplier miss, the step down in a, and what fractional a ran into (9 checks).
+rising-multiplier miss, the step down in a, what fractional a ran into, and the helix comparison against the model (10 checks).
 - `zero_curve_check.py` → `zero_curve_check_output.txt`: where the slope transform's zeros sit, against the curve (3 checks). `figures_zero_curve.py` → `figures/fig32-lee-yang-zero-curve.png`.
 - `hb_ineq_check.py` → `hb_ineq_check_output.txt`: the Hermite–Biehler inequality on a grid (2 checks). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangHB.lean`: the holding half from that inequality, in Lean.
 

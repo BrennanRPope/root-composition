@@ -55,4 +55,6 @@ B8 step-down identity error 4.6e-13; w P' + K P keeps zeros in Re <= 0 in 300 ra
 B8 a one-way winding at a + 1 gives it at a: PASS
 B9 (i) least winding speed, 120 fractional-power tests: 0.0121; (ii) fit error with 1, 4, 8 roots: 0.0082, 0.0081, 0.0081; (iii) degree-3 Jensen polynomial, p = 3, a = 2: largest |Im| of a root 0.103
 B9 fractional powers hold in tests but are out of the root-factor proof's reach: PASS
-9 of 9 pass
+B10 most the real helix turns from the model helix, in turns (Rouche needs < 0.5): same-a model, p = 3 a = 1.8 / p = 5 a = 4.95 / p = 8 a = 8: 0.045, 0.523, 1.011; retuned model at a = p, p = 5 / 8 / 13: 0.083, 0.056, 0.115
+B10 the same-a model helix fails near a = p, a retuned one passes: PASS
+10 of 10 pass
