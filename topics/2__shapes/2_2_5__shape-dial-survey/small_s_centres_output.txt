@@ -1,0 +1,15 @@
+PASS C1 first half-turn: Im F_g > 0 for 0 < s <= pi at every p tested (proved by hand; sanity check)
+PASS C2-C4 every p tested has a centre inside the circle (two-end or corrected Gamma)
+INFO largest |ratio - 1| per centre (under 1 = inside; two-end measured for pi <= s <= 12):
+  p = 1.2  a = p | two-end 0.975 | Gamma 1.316 | corrected Gamma 1.308
+  p = 1.5  a = p | two-end 0.873 | Gamma 1.334 | corrected Gamma 1.292
+  p = 2    a = p | two-end 0.680 | Gamma 1.267 | corrected Gamma 1.132
+  p = 2.5  a = p | two-end 0.649 | Gamma 1.160 | corrected Gamma 0.937
+  p = 2.7  a = p | two-end 0.801 | Gamma 1.117 | corrected Gamma 0.864
+  p = 3    a = p | two-end 1.176 | Gamma 1.058 | corrected Gamma 0.767
+  p = 3.3  a = p | two-end 2.051 | Gamma 1.002 | corrected Gamma 0.684
+  p = 3.6  a = p | two-end 1.000 | Gamma 0.956 | corrected Gamma 0.614
+  p = 3.9  a = p | two-end 1.019 | Gamma 0.915 | corrected Gamma 0.556
+  p = 4.5  a = p | two-end 1.467 | Gamma 0.846 | corrected Gamma 0.465
+INFO miss kept: centres that work alone for every p tested: none
+2 of 2 pass

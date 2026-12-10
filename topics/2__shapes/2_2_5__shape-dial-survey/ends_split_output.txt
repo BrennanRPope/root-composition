@@ -1,0 +1,6 @@
+PASS E1 two-end split rebuilds the integral (h and g, 9 points each) | max relative gap 3.7e-09
+PASS E2 race at p = 3, a = 4: crossings stop near the predicted s* | last crossing 77.1, predicted 81.0
+PASS E3 push under wave at every peak, s in (0.5, 40] | worst ratio per case: p=1.5,a=1.5: 0.73; p=2.5,a=2.5: 0.27; p=3,a=3: 0.46; p=3,a=1.5: 0.15
+INFO E4 dot test |B0/B1| (miss kept: above 1 at p = 3, a = 3 and p = 3.9; rides the rim as s -> 0) | p=1.5,a=1.5: max 1.000, at s=3000 0.817 (p^(1-p) = 0.816); p=2.5,a=2.5: max 1.000, at s=3000 0.253 (p^(1-p) = 0.253); p=3,a=3: max 1.176, at s=3000 0.111 (p^(1-p) = 0.111); p=3.9,a=3.9: max 1.015, at s=3000 0.019 (p^(1-p) = 0.019)
+
+3 of 3 pass
