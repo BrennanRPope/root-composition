@@ -1782,7 +1782,10 @@ the cosine of twice the turn. The remaining links are one-variable bounds; none 
 - *The chain lemma.* If the ratio is a product of links, 1 + F = (1 + x₁)(1 + x₂)···, then
   |F| ≤ |x₁| ∘₁ |x₂| ∘₁ ··· (the operation at k = 1), and the size from below is at least 1 − (|x₁| ∘₋₁ |x₂| ∘₋₁ ···).
   So each link is bounded once, and the links are joined by the operation itself instead of by hand. This is standard
-  (it is the product inequality written with the operation), so it is a reframing, not new math. Here the links are
+  (it is the product inequality written with the operation), so it is a reframing, not new math. It is now a Lean
+  theorem for any absolute value, `chain_bound` and `chain_bound_below` in
+  [`Lean_9_2_5__Shortcuts.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__Shortcuts.lean), added by the
+  proof-language work on Brennan's shortcut wish. Here the links are
   x₁ = the digamma term (its exact mean) and x₂ = the second-order remainder over the ray, divided by the main term.
 - *The curvature link, lifted to turn and stretch.* Along the ray u = λu\*, write the integrand's log-size as φ. Then
   φ″ = −(q/4)·cos(2A(λ)) / |sinh(λu\*/2)|², where A(λ) is the turn of sinh(λu\*/2) against λu\*/2. The proof is two
