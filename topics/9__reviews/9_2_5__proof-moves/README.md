@@ -279,6 +279,74 @@ elements has 2ⁿ terms) and stops working at ten elements. `circ_ac` never expa
 fails on 0 ∘ a = a unless 0 is registered as an identity). At 160 elements about 1 s is reading the statement; the
 rest of both tactics' time is building and checking the proof.
 
+## The moves in SQL terms
+
+Brennan, Dec 10, 2026 (call): the moves so far are "translations", and the helix comparison
+([2.2.5](../../2__shapes/2_2_5__shape-dial-survey/README.md), check B10) is different, "a comparison between two
+helices". He thinks of translations as "set based operations" and asked whether the comparison is "more of a scalar
+function". His reason for an SQL reading: "if we could write these steps in terms of SQL statements ... people would
+be able to read it ... machines would be able to read it". Asked whether to write it here: "I think so. I feel like
+this would be really helpful."
+
+**The reading.** An element is a row (m, b): its line's slope and intercept. A **translation** is a view: it maps
+rows to rows, and what it keeps can be read back. A **comparison** is an aggregate: it adds up many rows into one
+number and checks it with a HAVING clause. The row a query returns is the **certificate** the next move takes as
+input, the way a Lean proof term is passed as an argument to the next theorem.
+
+The SQL below is notation, not running code: `LN`, `ARG` and complex values stand for the maths, not for any one
+database's functions.
+
+```sql
+-- lift: the view that turns elements into lines (a translation; read gives a back)
+CREATE VIEW line AS
+SELECT a, 1 + k * a AS m, a AS b
+FROM element;
+
+-- compose: two rows in, one row out (do q first, then p)
+SELECT p.m * q.m AS m, p.m * q.b + p.b AS b
+FROM line p, line q;
+
+-- the helix: a view that rewrites every value as stretch and turn, losing nothing but whole turns
+CREATE VIEW helix AS
+SELECT t, LN(ABS(v)) AS stretch, ARG(v) AS turn
+FROM curve;
+
+-- the helix comparison: add up the turning of the ratio of the two helices along the boundary,
+-- and check that the running total never reaches half a turn (then the zero counts agree)
+SELECT MAX(ABS(running_turn)) AS widest_turn
+FROM (SELECT SUM(turn_step) OVER (ORDER BY t) AS running_turn FROM ratio_steps)
+HAVING MAX(ABS(running_turn)) < 0.5;   -- in turns; a row back is the certificate
+```
+
+The last query checks the running total, not just the final sum: Rouché's condition in 2.2.5 is that the ratio
+never points along the negative real axis anywhere on the boundary, so every partial sum has to stay under half a
+turn. A final sum alone could go round and come back.
+
+| Move | SQL reading | Kind |
+|---|---|---|
+| lift | a view from elements to lines, (a) ↦ (1 + k·a, a) | translation |
+| compose | a join of two rows into one row | translation |
+| read | the column `b`; it gives the element back exactly | translation (a projection that loses nothing) |
+| stretch | the column `m`; composing multiplies it, so over a chain it is a product aggregate | translation; a product aggregate over a chain |
+| regroup | two queries that return the same rows: join reassociation | rewrite rule between equal queries |
+| swap | join reordering, on one dial | rewrite rule between equal queries |
+| collapse | joining with the identity row (1, 0) changes nothing | rewrite rule between equal queries |
+| squash | a′ undoes a when their join returns the identity row | a check on one returned row |
+| turn | a view with one fixed row joined in | translation |
+| climb | a recursive query: join a row with itself n times | translation (recursive) |
+| flatten | m steps of the recursion, then n, equals m + n | rewrite rule between equal queries |
+| carry | push the lift through every join of a chain at once | rewrite rule (the view goes through the whole query) |
+| apply | evaluate a row at a value: m·x + b | translation |
+| absorb | a row with m = 0 makes every later join return its own b | rewrite rule |
+| solve | the reverse lookup x = (c − b)/m, for m ≠ 0 | translation (needs division) |
+| shrink | the inverse row (1/m, −b/m) | translation (needs division) |
+| `circ_ac` | sort each chain's atoms (ORDER BY) and compare the two lists | a canonical form, as a query optimiser keeps one |
+| helix comparison | SUM of turning steps with a HAVING check | comparison (aggregate) |
+
+So the answer to his question: the comparison is an aggregate, which in SQL is the step that turns a set of rows
+into one value. Translations stay in the world of rows; a comparison leaves it, and what comes back is a yes with
+its evidence attached.
+
 ## How to use it
 
 Import `FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves` and `open Moves`. For an identity between composites, start
@@ -299,6 +367,8 @@ one's `circ` or a turn into the one form, start with `moves_normalize`.
 - `circ_ac` works on one dial at a time and only proves equations that hold by grouping, order and zeros; anything
   that needs the dial's arithmetic (a slope reading, an inverse) is outside it. The timings are one machine's
   wall-clock runs, not a benchmark.
+- The SQL reading is notation. None of it runs, and the helix comparison it sketches is the numerical check B10 of
+  2.2.5, not a Lean theorem.
 
 ## Known vs new
 
@@ -311,4 +381,7 @@ one's `circ` or a turn into the one form, start with `moves_normalize`.
   compare by evaluation. It is the technique behind Lean's `ac_rfl`, `ring` and `omega` and Coq's `ring`
   (Boutin 1997; Grégoire and Mahboubi 2005). The tree follows AlgebraicJoint's `OpTerm`
   ([3.3.3.3.1](../../3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/3_3_3_3_1__algebraic-joint/README.md)), cut to one dial.
+- **Reframing (SQL).** Reading the moves as views, rewrite rules and aggregates is a way of writing, not a new
+  result: equal queries under join reassociation and reordering are the standard rules a database's query optimiser
+  uses, and the helix comparison is Rouché's theorem with the winding written as a sum. The SQL here is notation.
 - **New here.** Nothing new as mathematics. The language is a way of writing.
