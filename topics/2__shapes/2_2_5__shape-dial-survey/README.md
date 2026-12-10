@@ -1842,7 +1842,9 @@ twice and is not done.**
   **lift-and-join** (take the log, bound turn and stretch apart, join the pieces at k = ±1: used for the error, for
   the Stirling factors and for V); **bend** (along a ray, curvature = stretch × cos(2 × turn) for a sinh-type factor,
   so a turn bound is a curvature bound); **one hump** (the slope's sign from a one-way turn plus a monotone stretch:
-  used on both sides of the saddle). Not yet written into the proof language.
+  used on both sides of the saddle). Now in the proof language as join, split, bend and one hump, moves over fractions
+  ([9.2.5, Shortcuts](../../9__reviews/9_2_5__proof-moves/README.md)); that sinh along the ray obeys bend is the
+  calculus step, not in Lean.
 
 **The chain closes (Dec 10, evening).** Brennan: "Keep going". **Short answer: with the far tail bounded, the four
 links joined at k = 1 give a total under 1 for every p from 8 up, so the chain reaches down into the range the

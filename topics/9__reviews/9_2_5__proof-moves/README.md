@@ -365,28 +365,36 @@ one's `circ` or a turn into the one form, start with `moves_normalize`.
 ## Shortcuts: named chains of moves (draft)
 
 Brennan, Dec 10, 2026: "If you see common chains of operations we may want to name them and create shortcuts like
-you would in programming". A chain earns a name when it recurs. The survey below counts the proofs on this page
-and tonight's Lee–Yang work (page 2.2.5); three chains are now in Lean
-([`Lean_9_2_5__Shortcuts.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__Shortcuts.lean)).
+you would in programming"; later, "Let's add the shortcuts to our proof language and give them good names"; and,
+when two were first marked as needing Mathlib, "I thought we were building our pieces as atomic moves". He was
+right: all of them are moves over fractions, in
+[`Lean_9_2_5__Shortcuts.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__Shortcuts.lean).
 
-| Shortcut | The chain it names | Where it recurred | Status |
+| Name | The chain it names | Where it recurred | In Lean |
 |---|---|---|---|
-| `by_lines` | lift both sides, push the lift through every compose, turn and climb, regroup, collapse | 6 proofs here (assoc, comm, zero, undo, turn after turn, flatten) | Lean tactic: four of the six are now the one word `by_lines`, the other two add one move |
-| `by_slopes` | write each 1 + k·a as a line's slope, push the lift through, multiply slopes | 4 proofs here (`stretch_compose`, `stretch_turn`, `stretch_climb`, `shrink_undo`) | Lean tactic |
-| chain bound | bound each link of 1 + F = ∏(1 + xᵢ) by its size, join the sizes at k = 1 (from above) and k = −1 (from below) | Lee–Yang, "The chain form": the digamma link, the remainder link, the Stirling factors | Lean theorems `chain_bound`, `chain_bound_below`, for any absolute value |
+| `by_lines` | lift both sides, push the lift through every compose, turn and climb, regroup, collapse | 6 proofs here (assoc, comm, zero, undo, turn after turn, flatten) | tactic: four of the six are now one word, the other two add one move |
+| `by_slopes` | write each 1 + k·a as a line's slope, push the lift through, multiply slopes | 4 proofs here | tactic |
+| join | bound each link of 1 + F = ∏(1 + xᵢ), join the bounds at k = 1 (from above) and k = −1 (from below) | Lee–Yang: the error, the Stirling factors, V | `join_above`, `join_below` (any bound per link); `chain_bound`, `chain_bound_below` (exact sizes) |
+| split | a number as turn and stretch: stretches multiply, turns compose by multiplying arrows, no logarithm | Lee–Yang throughout; split then join is its "lift-and-join" | `size2_cmul`, `turn_cmul`, `relative_turn` |
+| bend | curvature = stretch × cos(2 × turn); with the turn as an arrow (c, s), cos(2 × turn) = c² − s², and a turn bound is a curvature bound | Lee–Yang: the curvature link, both sides of the saddle | `bend_double`, `bend_relative`, `bend_from_turn` |
+| one hump | a turn that moves one way makes the slope change sign once, so the values rise to one peak, then fall | Lee–Yang: unimodality on both sides of the saddle | `one_sign_change`, `one_hump` (in steps) |
 | `swap_middle` | regroup, swap, regroup | four-element regroupings | already named; `by_lines` plus one swap does it too |
-| GROUP BY, swap across | expand by layers; swap lines on two dials with a shift | the open items below | Lean, [9.2.5.1](9_2_5_1__borrowed-operations/README.md) |
-| lift to turn and stretch | write each piece as stretch·e^(i·turn) and track the two parts | Lee–Yang throughout (the helix comparison, the one-ray bound, unimodality) | candidate: needs the complex logarithm (Mathlib) |
-| curvature along a ray | curvature = stretch × cos(2 × turn) | Lee–Yang, the curvature link (paper proof, checked) | candidate: needs real analysis (Mathlib) |
+| GROUP BY, swap across | expand by layers; swap lines on two dials with a shift | the open items above | [9.2.5.1](9_2_5_1__borrowed-operations/README.md) |
 
-How it went. The first try of `by_lines` as a plain macro (`apply by_lift; simp only [...]`) failed on every goal:
-`apply by_lift` leaves the dial as an unknown, and the rewrites can't match an unknown dial. The fix reads the dial
-off the goal first, the way `circ_ac` does, then applies `by_lift` at that dial. The chain bound needed one more
-fact than the Lee–Yang page wrote down: a size has to send 0 to 0, which an absolute value does.
+What stays outside core Lean is not a move but calculus about one particular function: that sinh along the Lee–Yang
+ray really has curvature stretch × cos(2 × turn), and the derivative form of one hump (the mean value theorem). Core
+Lean has no real numbers, so it can't state those; they would come from Mathlib, as the real-number limit of the
+fraction moves.
+
+How it went. The first `by_lines`, a plain macro (`apply by_lift; simp only [...]`), failed on every goal: `apply
+by_lift` leaves the dial unknown, and the rewrites can't match an unknown dial. The fix reads the dial off the goal
+first, as `circ_ac` does. The chain bound needed one fact the Lee–Yang page didn't write down: a size sends 0 to 0.
+And split and bend were first listed as needing Mathlib, because the Lee–Yang page wrote them with a logarithm and
+a cosine. Writing a turn as its arrow removed both: arrows multiply, and the cosine of a double turn is c² − s².
 
 ## Assumptions
 
-- The shortcuts (section above): `by_lines` reads the dial from the first composition, turn or climb in the goal, so it is for goals on one dial; `chain_bound` and `chain_bound_below` take any size that multiplies, satisfies the triangle inequality, ignores sign and sends 0 to 0 and 1 to 1, valued in the fractions; the Lee–Yang links themselves are not in Lean.
+- The shortcuts (section above): `by_lines` reads the dial from the first composition, turn or climb in the goal, so it is for goals on one dial. Join takes any size that multiplies, satisfies the triangle inequality, ignores sign and sends 0 to 0 and 1 to 1, valued in the fractions; the complex absolute value is irrational in general, so Lee–Yang would apply it through Mathlib or through fraction bounds. Bend and one hump are the algebraic and step forms; that a given function obeys them is calculus, not in Lean. The Lee–Yang links themselves are not in Lean.
 - The values form a commutative semiring (whole numbers, fractions, and anything with + and × that commute); the dial
   −1 reads need minus (a commutative ring). Nothing smooth and no logarithms.
 - The moves are proved theorems, not new axioms; nothing in [docs/AXIOMS.md](../../../docs/AXIOMS.md) changes.
@@ -401,7 +409,7 @@ fact than the Lee–Yang page wrote down: a size has to send 0 to 0, which an ab
 
 ## Known vs new
 
-- The chain bound is the standard product inequality |∏(1 + xᵢ) − 1| ≤ ∏(1 + |xᵢ|) − 1, with its lower partner; writing it with the operation at k = ±1 is a reframing. Naming recurring move chains as tactics is ordinary proof engineering; the names are ours.
+- Join is the standard product inequality |∏(1 + xᵢ) − 1| ≤ ∏(1 + |xᵢ|) − 1, with its lower partner; split is the multiplicativity of |z|² (Brahmagupta–Fibonacci); bend is cos 2θ = cos²θ − sin²θ; one hump is the discrete form of a function with one sign change in its slope. All known; writing them as moves with the operation at k = ±1 is a reframing. Naming recurring move chains as tactics is ordinary proof engineering; the names are ours.
 - **Known.** Elements as affine maps y = m·x + b, composition as the ax + b group, and the operation as multiplication
   in the unitization of a ring (Jacobson's circle composition; the quasi-regular elements). Proving identities by
   passing to a faithful representation is a standard technique.
