@@ -1,0 +1,15 @@
+one-step inequalities (largest ratio over 1,500 to 50,000 sampled points each; need <= 1):
+  turn, form (b): |A(lc) - A(1)| / bound        0.9277
+  turn, form (a): shift of 2A / bound           0.7440
+  sinh ratio, form (b): bound / true            0.9999
+  sinh ratio, form (a): bound / true            0.9253
+  m = |e^(t e^(i theta)) - 1|: bound / true     1.0000
+  bend term / (2 s S t/p)                       1.0000
+one-formula chain total over s in [0.01, 1e6 p] (8 points per decade), c in {0, 0.5, 1}; need < 1
+p=300: sup 0.453 at c=0 s=42.2 (grid form there 0.029, ratio 15.63) | x1 0.0048, near window 0.0036, right window 0.026, past the window 0.41, tails 0.0062, flat leg 0 | p*sup/log^2 p = 4.173
+p=500: sup 0.27 at c=0 s=56.2 (grid form there 0.0168, ratio 16.04) | x1 0.0031, near window 0.0022, right window 0.028, past the window 0.23, tails 0.0037, flat leg 0 | p*sup/log^2 p = 3.498
+p=1000: sup 0.084 at c=1 s=100 (grid form there 0.00774, ratio 10.86) | x1 0.0016, near window 0.0011, right window 0.019, past the window 0.062, tails 1.3e-05, flat leg 0 | p*sup/log^2 p = 1.761
+p=10000: sup 0.00608 at c=0 s=17.8 (grid form there 0.00496, ratio 1.23) | x1 0.00038, near window 0.00015, right window 0.00074, past the window 0.0048, tails 2e-06, flat leg 0 | p*sup/log^2 p = 0.716
+p=1e+06: sup 0.000137 at c=0 s=42.2 (grid form there 0.000128, ratio 1.08) | x1 5.9e-06, near window 2.8e-06, right window 1.9e-05, past the window 0.00011, tails 1.1e-08, flat leg 0 | p*sup/log^2 p = 0.719
+p=1e+09: sup 3.96e-07 at c=0 s=75 (grid form there 4.07e-07, ratio 0.97) | x1 9.6e-09, near window 5.5e-09, right window 7e-08, past the window 3.1e-07, tails 7.4e-15, flat leg 0 | p*sup/log^2 p = 0.923
+p=1e+12: sup 8.3e-10 at c=0 s=100 (grid form there 8.83e-10, ratio 0.94) | x1 1.3e-11, near window 9.1e-12, right window 1.2e-10, past the window 6.9e-10, tails 2.5e-22, flat leg 0 | p*sup/log^2 p = 1.087
