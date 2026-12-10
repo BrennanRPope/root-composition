@@ -1,6 +1,6 @@
 # Showcase: known proofs written in the moves, and where the moves don't help (Dec 10, 2026)
 
-**Tree [9.2.5.2-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · showcase for [9.2.5](../README.md) · Lean: `Lean_9_2_5_2__Showcase.lean`, `Lean_9_2_5_2__Missing.lean`, `Lean_9_2_5_2__Roots.lean`, `Lean_9_2_5_2__Rouche.lean`, `Lean_9_2_5_2__Brouwer.lean` · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
+**Tree [9.2.5.2-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · showcase for [9.2.5](../README.md) · Lean: `Lean_9_2_5_2__Showcase.lean`, `Lean_9_2_5_2__Missing.lean`, `Lean_9_2_5_2__Roots.lean`, `Lean_9_2_5_2__Rouche.lean`, `Lean_9_2_5_2__Brouwer.lean`, `Lean_9_2_5_2__Jensen.lean` · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
 *Dec 10, 2026.* Brennan, on a call: "any proof that's already geometrical, that's a nice geometrical proof, I think
 would be a perfect showcase or an example on how this language works." Then: "But I wanna show that it's robust ...
@@ -41,6 +41,11 @@ with it.** A map of the disc into itself with no fixed point would have to turn 
 all. The rim step needed Rouché with the full 90° leash, so a new move, **blend**, takes a long leash as 45° hops; a
 second new candidate, **yield no turns**, says a point standing still turns zero times. See
 [Round 5](#round-5-brouwers-fixed-point-theorem-and-rouchés-own-bound-dec-10).
+
+**Round 6 (Dec 10, night): Jensen's inequality is proved in moves, in 2 lines against the plain proof's 5.** The
+first try in moves was longer than the plain proof (7 lines), which pointed at a missing move: the hull move with a
+slanted floor, **yield bound by line** (new candidate). With it Jensen is one line of setup and one of arithmetic. See
+[Round 6](#round-6-jensens-inequality-dec-10).
 
 ## Part 1: proofs that already have a picture
 
@@ -125,6 +130,7 @@ come first; Euclid's proof (a prime factor of n! + 1 is bigger than n) uses no m
 | √2 irrational | standard | none; round 2: descent | —, now 9 | 16 | `irrational_sqrt_two` | was **descent** (built) |
 | Rouché (dog on a leash) | standard | round 4: yield within 45, yield near octant (new), morph | 5, plus 73 for the reader, built once | not written (it would be the reader and morph again, unnamed) | not checked | the angle reader: **yield near octant** (new candidate, built) |
 | Brouwer (plane) | picture | round 5: split (`rim_inward`), blend (new), yield near octant, morph (as `rouche_frames`), yield no turns (new) | 6 | not written (the same steps, unnamed) | not checked | the rim's 90° leash: **blend** (new candidate, built) |
+| Jensen's inequality | standard | round 6: yield bound by hull, inside yield bound by line (new) | 7, now 2 | 5 (`jensen_plain`) | `ConvexOn.map_sum_le` | the hull move with a slanted floor: **yield bound by line** (new candidate, built) |
 | Gauss–Lucas | standard | round 3: split (`log_deriv`), yield bound by hull, read | 20, plus 17 in its two move steps | not written (the same steps, unnamed) | not checked | the case "the critical point is a root": **yield root of zero** (new candidate) |
 
 Lines count tactic lines of the proof itself, not the statement, and not helpers shared by both versions
@@ -237,7 +243,7 @@ Step-two candidates, with a rough guess at how much the current moves cover:
 |---|---|---|---|
 | Rouché's theorem (two functions, one leash) | push, morph, yield within 45, yield bound by triangle | about 80%; missing the same angle reader. **Done in round 4:** three of four steps were ours; the reader was the new one | it is the winding route the Lee–Yang far piece would need: a big term holding a smaller one on a leash |
 | Brouwer's fixed point theorem in the plane | morph, unwrap, is on wall-style tests | about 70%; missing "a loop that shrinks to a point has turn count 0" as a move. **Done in round 5:** that move (yield no turns) plus blend for the rim | a no-zero argument on a disc, the same shape as a lower bound held across a region |
-| Jensen's inequality (convex functions and averages) | yield bound by hull, is unimodal | about 85% | a lower bound from convexity, one argument for a whole range |
+| Jensen's inequality (convex functions and averages) | yield bound by hull, is unimodal | about 85%. **Done in round 6:** the hull move did the work; the new piece is its slanted-floor form, yield bound by line | a lower bound from convexity, one argument for a whole range |
 | Jensen's formula (zeros and averages of log size) | split, the helix lift | about 40%; needs logarithms and averages round a circle | counts zeros inside a circle from sizes on it |
 
 Brennan named Jensen without saying which; both are listed.
@@ -333,6 +339,42 @@ reads: some sampled point is fixed, or the sampling is too coarse. The continuou
 Lee–Yang needs the other direction, "no turns at the edge, so no zero inside", which is the argument principle, not
 built. What does carry over is blend: the certificate's 90° leash can now be fed to `rouche_blend` as it stands.
 
+## Round 6: Jensen's inequality (Dec 10)
+
+Third of the step-two proofs. Brennan named Jensen without saying which; this is the inequality. Jensen's formula
+(zeros counted from average log size round a circle) needs logarithms and averages round a circle and was not tried.
+
+**The plain picture.** Take a bowl-shaped curve and a ruler that touches it at one point and lies under it everywhere
+else. Hang weights at some points of the curve. Their balance point is above the ruler, because every weight is.
+Put the ruler's touching point at the balance point's left-right position and that says: the average height of the
+curve is at least the curve's height at the average position.
+
+**The chain** (`Lean_9_2_5_2__Jensen.lean`, `jensen`, 2 lines of proof):
+
+1. **yield bound by line** (new candidate, `yield_bound_by_line`): points on or above the line y = s·x + b have their
+   weighted average on or above it. It is the hull move (`yield_bound_by_hull_below`) on the heights above the line,
+   plus the line's average being the line at the average (`wsum_line`, one induction).
+2. Arithmetic: put the touching line's intercept in, and the weighted sum of x is the average times the total weight.
+
+A worked case, `jensen_square`: for φ(x) = x² the touching line at m has slope 2m, the line sits under the curve
+because (x − m)² ≥ 0, and Jensen says the average of the squares is at least the square of the average (the spread is
+never negative). Checked on the points 3 and 7.
+
+**Lines against the plain proof.** The plain proof (`jensen_plain`) is one induction carrying the line and the weights
+together: 5 lines. The first moves proof used the hull move directly and had to take the line off and put it back:
+7 lines, longer than plain. Following the standing rule that a longer proof may mean a missing move, the slanted-floor
+form was lifted out as its own move, and Jensen in moves is 2 lines. Yield bound by line is also the shape of every
+"a convex thing stays above its tangent" argument, so it should have more uses than this one.
+
+**Coverage.** By steps, the hull move was already on the list and did the real work; the line's average and the
+slanted floor are the new pieces. That matches the guess of about 85%.
+
+**What could carry over to Lee–Yang.** Little directly. Jensen bounds an average from below; the far-piece bound needs
+a size at every point of the middle region, not on average. Two things may matter later. Yield bound by line is a
+lower bound from a line under a curve, and if log of the far piece's size is convex along a path in s (not checked),
+it would give a one-argument lower bound along that path from its ends, which is the global shape Brennan wants. And
+Jensen's formula, not built, is the zero-counting tool closest to the argument principle Lee–Yang needs.
+
 ## Other good candidates, likeliest to read well first
 
 1. The intermediate value theorem by **bisect** (built Dec 10 in its whole-step form, 9.2.5.1): halve the range,
@@ -368,6 +410,10 @@ built. What does carry over is blend: the certificate's 90° leash can now be fe
   below (N² − 1) times the smaller size²) and every blend frame a fine curve (a hypothesis). Brouwer (round 5) is the
   discrete form described in the round; the rim samples must go round the centre (−z has a nonzero turn sum), which
   is a hypothesis, and the worked checks are computed by `decide` in the kernel.
+- Jensen (round 6) is the finite, weighted form over the fractions, with nonnegative weights and convexity taken as
+  a supporting line at the weighted average (a line under the curve touching it there), not the chord form. For
+  convex functions on an interval the two agree, but getting the line from chords needs a limit of slopes, which
+  the finite core does not build.
 - The coverage figures in round 3 are rough counts of Lean lines, sorted by hand into existing moves, new candidates
   and bookkeeping.
 - The fundamental-theorem picture is numerical (`figures.py`): its turn counts are computed by unwrapping a finely
@@ -395,5 +441,8 @@ built. What does carry over is blend: the certificate's 90° leash can now be fe
 - **Known (round 5).** Brouwer's theorem (1910) and its winding proof in the plane are classical; so is getting
   Rouché's 90° form by deforming one curve into the other along a straight line. The blend's one-inequality bound
   on the number of frames is a short computation of ours; no novelty is claimed.
+- **Known (round 6).** Jensen's inequality (Jensen 1906) and its supporting-line proof are classical. Lifting
+  "points above a line average above it" out as a named move is a reframing of the proof language, not of the
+  mathematics. The remarks on Lee–Yang are ours and untested.
 - **New.** Nothing in the mathematics. The three missing moves (drop a part, discriminant reading, descent) were
   findings about the proof language, not about mathematics; building them closed the gaps they named.
