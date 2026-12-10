@@ -188,6 +188,25 @@ FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_compose	p
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_mul	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_zero_at_wall	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept	SlopeIntercept.slope_zero_iff	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.arrow_lift	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.chain_groupBy	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.chain_three	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.comm_iff_cross	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.comm_iff_same_dial	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.cross_dials	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.cross_same_dial	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.cross_swap	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.esymm_of_lt	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.groupBy_three	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.layers0_succ	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.layers_cons	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.layers_stable	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.on_dial	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.order_gap_cross	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.order_gap_dials'	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.stretch_chain	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.swap_across	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.swap_across_dials	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.algebraicJoint	
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.eiPi	propext
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.freshLook	propext

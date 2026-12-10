@@ -217,10 +217,12 @@ written down, does an item become a bound.
   like a limit because composition never subtracts lines; with the shrink (undo) in place of minus the twist is zero.
 - **Expanding to a normal form** (round two). Partly done. On one dial the normal form is now a program
   (`normalForm`, section "Moves as programs"): the sorted list of atoms. Writing a composite as a polynomial by
-  layers (the three-way expansion `dial_three`) is still open; the tree could carry it with a second normaliser.
+  layers is now a theorem for chains of any length (`chain_groupBy`, the GROUP BY move of
+  [9.2.5.1](9_2_5_1__borrowed-operations/README.md)); a second normaliser that writes it out is still open.
 - **Swap across dials.** Lines on different dials don't commute: the order gap is b₁·b₂·(k₁ − k₂) (0.7, Lean
-  `order_gap_dials`). That is proved, so a proof that mixes dials can't use swap as is; whether another move carries
-  such proofs is open.
+  `order_gap_dials`). That is proved, so a proof that mixes dials can't use swap as is. Resolved, kept for the
+  journey: the order gap is the cross product of the lines' arrows (m − 1, b), and the move `swap_across` swaps any
+  two lines at the price of a shift by it ([9.2.5.1](9_2_5_1__borrowed-operations/README.md)).
 - **Reading a particular dial.** Saying that on dial −1 a slope is 1 − a is a fact about the number −1, not a move;
   it still takes one line of arithmetic (`stretch_lift_neg_one`). With carry it rides along as an extra rule
   instead of costing a line per letter.

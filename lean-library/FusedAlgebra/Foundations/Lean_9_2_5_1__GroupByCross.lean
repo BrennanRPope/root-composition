@@ -1,0 +1,207 @@
+/-
+  FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross: two borrowed operations as proof moves (tree 9.2.5.1)
+  =========================================================================================================
+
+  Brennan, Dec 10, 2026, on the catalogue of borrowed operations: "Try those two in Lean".
+
+  **GROUP BY.** A chain a₁ ∘ a₂ ∘ … ∘ aₙ on dial k, expanded and grouped by how many elements each product
+  uses: the products of size j are the elementary symmetric function eⱼ, and their weight is k^(j−1).
+      a₁ ∘ … ∘ aₙ = e₁ + k·e₂ + k²·e₃ + … + k^(n−1)·eₙ.
+  Three elements give the three-way expansion `dial_three` (page 0.2.2) as one instance. The proof is the
+  fold–map fusion of the catalogue: the slope of the chain is the product of the slopes, 1 + k·(chain) =
+  ∏(1 + k·aᵢ), and expanding a product of (1 + k·aᵢ) is what elementary symmetric functions count.
+
+  **Cross product.** Send a line y = m·x + b to its arrow (m − 1, b). The order gap of two lines is the
+  cross product (2×2 determinant) of their arrows, for any two lines, on a dial or not. A line on dial k has
+  arrow a·(k, 1): every line on one dial points the same way, so same-dial arrows are parallel and their
+  cross product is 0 (that is swap), and across two dials the cross product is a·b·(k₁ − k₂). The move
+  `swap_across` swaps two lines on any dials at the price of a shift by their cross product, and over a
+  field, two lines that move 0 commute exactly when they lie on one dial.
+
+  Core Lean 4 only (no mathlib, no `sorry`).
+-/
+
+import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept
+import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
+
+namespace Moves.Borrowed
+
+open CircleOp SlopeIntercept Lean.Grind
+
+set_option linter.unusedSectionVars false
+
+/-! ## 1. GROUP BY: the chain grouped by layer size -/
+
+section GroupBy
+variable {R : Type} [CommSemiring R]
+
+/-- The big composition (a fold): a₁ ∘ a₂ ∘ … ∘ aₙ on dial k, with the empty chain 0. -/
+def chain (k : R) : List R → R
+  | [] => 0
+  | a :: l => circK k a (chain k l)
+
+/-- The elementary symmetric function eⱼ: the sum of the products of the j-element sub-lists. -/
+def esymm : List R → Nat → R
+  | _, 0 => 1
+  | [], _ + 1 => 0
+  | a :: l, j + 1 => esymm l (j + 1) + a * esymm l j
+
+/-- GROUP BY layer: the first n layers, e₁ + k·e₂ + … + k^(n−1)·eₙ. -/
+def layers (k : R) (l : List R) : Nat → R
+  | 0 => 0
+  | n + 1 => layers k l n + k ^ n * esymm l (n + 1)
+
+/-- Fold–map fusion: the slope of a chain is the product of the slopes of its elements. -/
+theorem stretch_chain (k : R) (l : List R) :
+    1 + k * chain k l = (l.map (fun a => 1 + k * a)).foldr (· * ·) 1 := by
+  induction l with
+  | nil => simp only [chain, List.map_nil, List.foldr_nil]; grind
+  | cons a l ih =>
+    simp only [chain, List.map_cons, List.foldr_cons]; rw [← ih]; unfold circK; grind
+
+/-- No sub-list is longer than the list. -/
+theorem esymm_of_lt : ∀ (l : List R) (j : Nat), l.length < j → esymm l j = 0
+  | [], 0, h => by simp at h
+  | [], _ + 1, _ => rfl
+  | _ :: _, 0, h => by simp at h
+  | a :: l, j + 1, h => by
+    simp only [List.length_cons] at h
+    simp only [esymm]
+    rw [esymm_of_lt l (j + 1) (by omega), esymm_of_lt l j (by omega)]; grind
+
+/-- Past the list's length, more layers add nothing. -/
+theorem layers_stable (k : R) (l : List R) (n : Nat) (h : l.length ≤ n) :
+    layers k l (n + 1) = layers k l n := by
+  simp only [layers]; rw [esymm_of_lt l (n + 1) (by omega)]; grind
+
+/-- The layers counted from size 0: 1 + k·(the first n layers). -/
+def layers0 (k : R) (l : List R) : Nat → R
+  | 0 => 0
+  | n + 1 => layers0 k l n + k ^ n * esymm l n
+
+theorem layers0_succ (k : R) (l : List R) : ∀ n, layers0 k l (n + 1) = 1 + k * layers k l n
+  | 0 => by simp only [layers0, layers, esymm]; grind
+  | n + 1 => by
+    rw [layers0, layers0_succ k l n, layers]
+    have : k ^ (n + 1) = k * k ^ n := by rw [Semiring.pow_succ]; grind
+    rw [this]; grind
+
+/-- One more element: the layers of a :: l are a, the layers of l, and a times k times the layers of l. -/
+theorem layers_cons (k a : R) (l : List R) :
+    ∀ n, layers k (a :: l) (n + 1) = a + layers k l (n + 1) + k * a * layers k l n := by
+  have step : ∀ n, layers k (a :: l) n = layers k l n + a * layers0 k l n := by
+    intro n
+    induction n with
+    | zero => simp only [layers, layers0]; grind
+    | succ n ih => simp only [layers, layers0, esymm]; rw [ih]; grind
+  intro n
+  rw [step, layers0_succ]; grind
+
+/-- **GROUP BY**: a chain is its layers, the products of each size weighted by k^(size − 1). -/
+theorem chain_groupBy (k : R) (l : List R) : chain k l = layers k l l.length := by
+  induction l with
+  | nil => rfl
+  | cons a l ih =>
+    simp only [chain, List.length_cons]
+    rw [layers_cons, layers_stable k l l.length (Nat.le_refl _), ← ih]; unfold circK; grind
+
+/-- Three elements: `dial_three` as one instance of GROUP BY. -/
+theorem groupBy_three (k a b c : R) :
+    chain k [a, b, c] = (a + b + c) + k * (a * b + b * c + c * a) + k * k * (a * b * c) := by
+  rw [chain_groupBy]; simp only [List.length_cons, List.length_nil, layers, esymm]; grind
+
+/-- The layers in a fixed order are the chain in that order (one bracketing of three). -/
+theorem chain_three (k a b c : R) : chain k [a, b, c] = circK k a (circK k b c) := by
+  simp only [chain]; unfold circK; grind
+
+end GroupBy
+
+/-! ## 2. The cross product: the order gap as a determinant -/
+
+section Cross
+variable {R : Type} [CommRing R]
+
+/-- The arrow of a line y = m·x + b is (m − 1, b): how far it is from y = x. -/
+def arrow (f : Aff R) : R × R := (f.m - 1, f.b)
+
+/-- The cross product (2×2 determinant) of two arrows. -/
+def cross (u v : R × R) : R := u.1 * v.2 - v.1 * u.2
+
+/-- A line on dial k has arrow a·(k, 1): every line on one dial points the same way. -/
+theorem arrow_lift (k a : R) : arrow (lawMap k a) = (a * k, a * 1) := by
+  unfold arrow lawMap; simp only [Prod.mk.injEq]; constructor <;> grind
+
+/-- **The order gap is a cross product**, for any two lines. -/
+theorem order_gap_cross (f g : Aff R) :
+    (Aff.comp f g).b - (Aff.comp g f).b = cross (arrow f) (arrow g) := by
+  rw [order_gap]; rfl
+
+/-- **swap across**: f after g is g after f, then a shift by their cross product. -/
+theorem swap_across (f g : Aff R) :
+    Aff.comp f g = Aff.comp ⟨1, cross (arrow f) (arrow g)⟩ (Aff.comp g f) := by
+  unfold Aff.comp cross arrow; apply Aff.ext' <;> simp only <;> grind
+
+/-- Across two dials the cross product is a·b·(k₁ − k₂), the determinant of the directions (k₁, 1), (k₂, 1). -/
+theorem cross_dials (k₁ k₂ a b : R) :
+    cross (arrow (lawMap k₁ a)) (arrow (lawMap k₂ b)) = a * b * (k₁ * 1 - k₂ * 1) := by
+  rw [arrow_lift, arrow_lift]; unfold cross; simp only; grind
+
+/-- One dial: parallel arrows, cross product 0, and swap_across is plain swap. -/
+theorem cross_same_dial (k a b : R) : cross (arrow (lawMap k a)) (arrow (lawMap k b)) = 0 := by
+  rw [cross_dials]; grind
+
+/-- `order_gap_dials` (page 0.7) read as a determinant. -/
+theorem order_gap_dials' (k₁ k₂ a b : R) :
+    (Aff.comp (lawMap k₁ a) (lawMap k₂ b)).b - (Aff.comp (lawMap k₂ b) (lawMap k₁ a)).b
+      = a * b * (k₁ - k₂) := by
+  rw [order_gap_cross, cross_dials]; grind
+
+/-- The cross product turns sign when the two lines swap. -/
+theorem cross_swap (u v : R × R) : cross v u = -cross u v := by unfold cross; grind
+
+/-- Two lines commute exactly when the cross product of their arrows is 0. -/
+theorem comm_iff_cross (f g : Aff R) :
+    Aff.comp f g = Aff.comp g f ↔ cross (arrow f) (arrow g) = 0 := by
+  constructor
+  · intro h; rw [← order_gap_cross, h]; grind
+  · intro h; rw [swap_across f g, h]; exact Aff.id_comp _
+
+/-- swap across in use: two lines on dials k₁ and k₂ swap at the price of a shift by a·b·(k₁ − k₂). -/
+theorem swap_across_dials (k₁ k₂ a b : R) :
+    Aff.comp (lawMap k₁ a) (lawMap k₂ b)
+      = Aff.comp ⟨1, a * b * (k₁ * 1 - k₂ * 1)⟩ (Aff.comp (lawMap k₂ b) (lawMap k₁ a)) := by
+  rw [swap_across, cross_dials]
+
+end Cross
+
+section CrossField
+variable {K : Type} [Field K]
+
+/-- The dial of a line that moves 0 is k = (m − 1)/b: the line is lawMap k b. -/
+theorem on_dial (f : Aff K) (hb : f.b ≠ 0) : f = lawMap ((f.m - 1) / f.b) f.b := by
+  have hi : f.b⁻¹ * f.b = 1 := by rw [CommSemiring.mul_comm]; exact Field.mul_inv_cancel hb
+  unfold lawMap; apply Aff.ext' <;> simp only
+  rw [Field.div_eq_mul_inv]; grind
+
+/-- **Commute exactly when on one dial**: two lines that move 0 commute if and only if they have the same dial. -/
+theorem comm_iff_same_dial (f g : Aff K) (hf : f.b ≠ 0) (hg : g.b ≠ 0) :
+    Aff.comp f g = Aff.comp g f ↔ (f.m - 1) / f.b = (g.m - 1) / g.b := by
+  have hf' : f.b * f.b⁻¹ = 1 := Field.mul_inv_cancel hf
+  have hg' : g.b * g.b⁻¹ = 1 := Field.mul_inv_cancel hg
+  rw [comm_iff_cross]; unfold cross arrow; simp only; rw [Field.div_eq_mul_inv, Field.div_eq_mul_inv]
+  constructor
+  · intro h
+    have e : (f.m - 1) * g.b = (g.m - 1) * f.b := by grind
+    calc (f.m - 1) * f.b⁻¹ = (f.m - 1) * g.b * (f.b⁻¹ * g.b⁻¹) := by grind
+      _ = (g.m - 1) * f.b * (f.b⁻¹ * g.b⁻¹) := by rw [e]
+      _ = (g.m - 1) * g.b⁻¹ := by grind
+  · intro h
+    calc (f.m - 1) * g.b - (g.m - 1) * f.b
+        = ((f.m - 1) * f.b⁻¹) * (f.b * g.b) - (g.m - 1) * f.b := by grind
+      _ = ((g.m - 1) * g.b⁻¹) * (f.b * g.b) - (g.m - 1) * f.b := by rw [h]
+      _ = 0 := by grind
+
+end CrossField
+
+end Moves.Borrowed

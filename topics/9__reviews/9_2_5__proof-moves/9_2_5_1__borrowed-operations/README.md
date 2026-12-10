@@ -11,8 +11,9 @@ done in the world, come back to pure mathematics and then apply it again."
 **The result.** Thirty operations from the three families, checked against the proof moves of
 [9.2.5](../README.md). Fourteen are already here, as a move or a library theorem under another name: map is carry, a
 join is compose, a shader's affine matrix is the lift. Thirteen are candidates that could shorten proofs. Three bring no
-proof gain. The six worth trying first are below the table; two of them land on open items of 9.2.5 (the three-way
-expansion and swap across dials).
+proof gain. The six worth trying first are below the table. Two of them, GROUP BY and the cross product, are now tried
+in Lean and work: GROUP BY expands a chain of any length by layers, and the cross product gives a swap across
+dials that carries a shift.
 
 ![Thirty borrowed operations in three columns, coloured by whether they are already a move, a candidate, or no gain](figures/borrowed.png)
 
@@ -87,15 +88,55 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 6. **CHECK constraints and interval rows.** A closure theorem per property, and finitely many interval rows plus one
    symbolic step for "for all p".
 
-None of these is tried yet, so none is called a limit or a success.
+Items 1 and 5 are tried below. The others aren't tried yet, so none of them is called a limit or a success.
+
+## Tried in Lean: GROUP BY and the cross product
+
+Brennan, Dec 10, 2026, on these two: "Try those two in Lean". Both work. The file is
+[`Lean_9_2_5_1__GroupByCross.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__GroupByCross.lean),
+core Lean, no `sorry`.
+
+**GROUP BY.** `chain k l` is the big composition a₁ ∘ … ∘ aₙ (a fold), `esymm l j` is the sum of the products of
+the j-element sub-lists, and `layers k l n` is e₁ + k·e₂ + … + k^(n−1)·eₙ.
+
+- `chain_groupBy`: every chain, of any length, is its layers. One theorem in place of one per length.
+- `stretch_chain`: the fusion step. The slope of a chain is the product of its slopes, 1 + k·(chain) = ∏(1 + k·aᵢ).
+- `groupBy_three`: the three-way expansion (`dial_three`, page 0.2.2) as the case n = 3.
+
+How it went: the proof goes one element at a time. Adding an element a to the front puts a into every layer, so
+the layers of a :: l are a, plus the layers of l, plus k·a times the layers of l. That is exactly a ∘ (chain of l),
+so the induction closes (`layers_cons`). The one snag was bookkeeping: a list of length n has no layer n + 1
+(`esymm_of_lt`), which lets the count of layers grow by one at each step.
+
+Shorter? For three elements, no: `dial_three` was already one line (`unfold circK; grind`), and `grind` gets
+slow past about ten elements (the timing table on 9.2.5). The gain is reach: n elements in one statement, the
+form inclusion–exclusion for n events needs.
+
+**Cross product.** `arrow f` sends y = m·x + b to (m − 1, b); `cross` is the 2×2 determinant.
+
+- `order_gap_cross`: for any two lines, the order gap is the cross product of their arrows.
+- `arrow_lift`: a line on dial k has arrow a·(k, 1). Every line on one dial points the same way.
+- `cross_dials`: across dials k₁ and k₂ the cross product is a·b·(k₁ − k₂), and on one dial it is 0
+  (`cross_same_dial`), which is swap.
+- `swap_across`: the new move. f after g is g after f, then a shift by their cross product, on any dials.
+  `swap_across_dials` is the case of two lifts.
+- `comm_iff_cross`: two lines commute exactly when the cross product is 0.
+- `comm_iff_same_dial` (over a field): two lines that move 0 commute exactly when they have the same dial,
+  (m₁ − 1)/b₁ = (m₂ − 1)/b₂. C06 says this for lifts; this says it for every line, because every line that
+  moves 0 lies on some dial (`on_dial`).
+
+Shorter? `order_gap_dials` is the same length either way. The gain is the move: a proof that mixes dials can
+now swap and carry the shift, where before it had to stop. The picture is geometric: each dial is a direction
+(k, 1) in the plane of arrows, and the order gap is the area between two directions.
 
 ## Assumptions
 
-- This is a catalogue, not a result: nothing on this page is proved here, and every "yes" is a judgement about
-  which proofs would get shorter, to be tested by writing them.
+- Most of this is a catalogue, not a result: every "yes" is a judgement about which proofs would get shorter,
+  to be tested by writing them. GROUP BY and the cross product are proved in Lean (section above);
+  `comm_iff_same_dial` and `on_dial` need a field, the rest work on any commutative semiring or ring.
 - The links to existing moves and theorems are to Lean names on page 9.2.5 and page 0.7, which are proved.
 - The expansion formula in item 1 is checked for three elements in Lean (`dial_three`); the n-element form follows
-  from 1 + k·(a ∘ b ∘ …) = (1 + k·a)(1 + k·b)… and is not yet in Lean.
+  from 1 + k·(a ∘ b ∘ …) = (1 + k·a)(1 + k·b)… and is now in Lean (`chain_groupBy`).
 - The three families were read from what they are known for (standard library functions, SQL clauses, shader
   built-ins); no one language's documentation was quoted.
 
@@ -106,4 +147,8 @@ None of these is tried yet, so none is called a limit or a success.
   algebra (Codd 1970); homogeneous coordinates, matrix chaining and slerp in computer graphics. The expansion by
   layers is the elementary symmetric functions. That 1-D affine maps are 2×2 matrices is textbook.
 - **Reframing.** Lining each of them up with a move of the operation, and asking which would shorten proofs here.
-- **New.** Nothing yet.
+- **Tried in Lean, also known.** ∏(1 + k·aᵢ) = Σ kʲ·eⱼ is the generating function of the elementary symmetric
+  functions. That the commutator of two maps y = m·x + b is a shift by (m₁ − 1)·b₂ − (m₂ − 1)·b₁, and that two
+  such maps commute exactly when they share a fixed point, is standard for the affine group of the line.
+- **New.** Nothing in the mathematics. Naming them as proof moves (GROUP BY by layer, swap across with a shift)
+  is our framing.

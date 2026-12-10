@@ -10,6 +10,7 @@ import FusedAlgebra.Foundations.Lean_0_1_1__Independence
 import FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept
 import FusedAlgebra.Foundations.Lean_9_2_5__MovesNorm
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
+import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano
 import FusedAlgebra.Foundations.Lean_0_4_3__RungOneSemiring
