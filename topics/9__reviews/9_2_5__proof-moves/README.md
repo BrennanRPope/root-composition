@@ -432,6 +432,17 @@ is left. Setting the stretch aside still goes first when a helix point is in the
 folds lines back to numbers and finishes with `circ_ac` (the old entry 4, named). Unfolding the operation and `grind`
 alone stay last, as fallbacks, and `try_moves` says when one of them wins.
 
+**A time budget per move (Dec 10).** Brennan, on a call, about moves that could run on forever: a budget per move is
+"just the responsible thing to do", and "it should give a warning, whenever it does that". Each try in `try_moves`
+now runs within a budget (`moveBudget`, 20000 thousand heartbeats, a tenth of Lean's default for a whole proof;
+`try_moves n` sets another). A try that runs out is stopped, the proof goes back as it was, Lean shows a warning
+naming the move and the goal, and the next move runs. No skip is silent. Run on the 25 goals
+([`try-list/try_moves_budget.py`](try-list/try_moves_budget.py), [saved output](try-list/try_moves_budget_output.txt)):
+at the default budget all 25 close, 21 by a move and 4 by the fallbacks, and one move ran out once: **join**, on the
+fraction goal `linear Rat`, which `grind` then closed. At a tiny budget (`try_moves 20`) the warnings come thick, one
+for each move skipped, and 12 goals still close, which shows the skip and the warning work. Fixed along the way: the
+fallback that unfolds the operation now unfolds `chain` too, so the one goal it had missed (`chain list`) closes.
+
 **Candidate move: set the stretch aside.** Brennan, Dec 10 (call): a trick used once is recorded as a candidate move
 with a use count, so it is watched ("a candidate ... but we have eyes on it"). This one comes from the Lee–Yang work
 ([2.2.5](../../2__shapes/2_2_5__shape-dial-survey/README.md)): for a helix lift, divide by the radius and keep only

@@ -104,34 +104,67 @@ macro "set_stretch_aside" : tactic =>
     equation between numbers (fold each chain of lines into the line of one composition), and `circ_ac` settles it. -/
 macro "by_numbers" : tactic => `(tactic| (simp only [← lift_compose]; congr 1; circ_ac))
 
+/-- The time budget for one try, in thousands of heartbeats (the unit of `maxHeartbeats`, whose default is 200000).
+    A try that uses it up stops, `try_moves` warns, and the next move runs (Brennan, Dec 10, 2026: a budget per move
+    is "just the responsible thing to do", and "it should give a warning, whenever it does that"). -/
+def moveBudget : Nat := 20000
+
+open Lean Meta Elab Tactic in
+/-- Run one try within a budget. Returns `true` if it closed the goal. A try that fails puts the proof back as it
+    was; one that runs out of budget does the same and logs a warning naming the move and the goal. -/
+def tryOneMove (name src : String) (budget : Nat) (goal : Expr) : TacticM Bool := do
+  let .ok stx := Parser.runParserCategory (← getEnv) `tactic src | return false
+  let s ← saveState
+  tryCatchRuntimeEx
+    (do
+      withCurrHeartbeats <| withTheReader Core.Context (fun c => { c with maxHeartbeats := budget * 1000 }) <|
+        evalTactic stx
+      if (← getUnsolvedGoals).isEmpty then return true
+      s.restore; return false)
+    (fun e => do
+      s.restore
+      if e.isRuntime then
+        logWarning m!"try_moves: skipped {name}: it ran out of its budget ({budget} thousand heartbeats) on the goal {goal}"
+      return false)
+
+open Lean Meta Elab Tactic in
+/-- The list `try_moves` works through: every move in the register, most used first, setting the stretch aside first
+    when a helix point is in the goal, and the two fallbacks last. -/
+def tryList (goal : Expr) : List (String × String × Nat) :=
+  let helix := (goal.find? fun e => e.isConstOf ``scale || e.isConstOf ``cpow).isSome
+  let table := if helix then
+      (moveTable.filter (·.1.startsWith "set the stretch aside")) ++
+        (moveTable.filter (! ·.1.startsWith "set the stretch aside"))
+    else moveTable
+  table ++ [
+    ("unfolding the operation, then grind (not a move)", "(simp only [CircleOp.circK, Moves.turn, Moves.Borrowed.chain] <;> grind)", 0),
+    ("grind (not a move)", "grind", 0)]
+
+open Lean Meta Elab Tactic in
+/-- Work through the list within a budget per try. -/
+def runTryMoves (budget : Nat) : TacticM Unit := do
+  let goal ← getMainTarget
+  for (name, src, uses) in tryList goal do
+    if ← tryOneMove name src budget goal then
+      logInfo m!"try_moves: closed by {name} ({uses} uses so far)"
+      return
+  throwError "try_moves: nothing on the list closed the goal"
+
 open Lean Meta Elab Tactic in
 /-- **try_moves**: try every move in the register, most used first (`moveTable`, written by
     `tools/move_counts.py` from the use counts), and report which one closed the goal and its kind. Moves with no
     uses yet are tried too, after the rest (Brennan, Dec 10, 2026: "even if it's 0 uses so far"). When a helix
     point (`scale` or `cpow`) shows up, setting the stretch aside goes to the front, as he asked. Unfolding the
     operation and bare `grind` come last: they close more goals than any one move, but a proof they close is
-    arithmetic, not a chain of moves, and the report says so. -/
-elab "try_moves" : tactic => do
-  let goal ← getMainTarget
-  let helix := (goal.find? fun e => e.isConstOf ``scale || e.isConstOf ``cpow).isSome
-  let table := if helix then
-      (moveTable.filter (·.1.startsWith "set the stretch aside")) ++
-        (moveTable.filter (! ·.1.startsWith "set the stretch aside"))
-    else moveTable
-  let fallbacks : List (String × String × Nat) := [
-    ("unfolding the operation, then grind (not a move)", "(simp only [CircleOp.circK, Moves.turn] <;> grind)", 0),
-    ("grind (not a move)", "grind", 0)]
-  for (name, src, uses) in table ++ fallbacks do
-    let .ok stx := Parser.runParserCategory (← getEnv) `tactic src | continue
-    let s ← saveState
-    try
-      evalTactic stx
-      if (← getUnsolvedGoals).isEmpty then
-        logInfo m!"try_moves: closed by {name} ({uses} uses so far)"
-        return
-      else s.restore
-    catch _ => s.restore
-  throwError "try_moves: nothing on the list closed the goal"
+    arithmetic, not a chain of moves, and the report says so. Each try has a budget (`moveBudget`; write
+    `try_moves n` for another, in thousands of heartbeats), so a move that would run on forever is skipped with a
+    warning and the next one runs. -/
+syntax "try_moves" (ppSpace num)? : tactic
+
+open Lean Meta Elab Tactic in
+elab_rules : tactic
+  | `(tactic| try_moves $[$n]?) => runTryMoves (n.map (·.getNat) |>.getD moveBudget)
+
 
 section Examples
 variable {R : Type} [CommSemiring R]
