@@ -445,9 +445,57 @@ asks for 0 < r·r·x needed the product of two stretches counted as one stretch.
 Several moves first failed on goals they had in fact finished, because "then `grind`" errors when nothing is left;
 `<;> grind` fixed that.
 
+## Two kinds of move: camera and query (draft)
+
+Brennan, Dec 10, 2026 (call): "the SQL type operators and the graphics type operators won't be doing the same job.
+One is more about the actual data in the shapes, and the other one is more about moving the shapes around." Offered
+the split as part of the language, he said "I feel like that's right."
+
+- A **query move** asks the data a question and leaves the shape alone. It reads a number (an intercept, a slope, an
+  order gap), answers yes or no (is unimodal, do two lines commute), or bounds a value (bound by peak, join).
+- A **camera move** changes how a shape is seen, or moves it, without changing what is tested. **Rule: every camera
+  move says which property it keeps**, because it counts in a proof only if it keeps what is being tested. In
+  Lean ([`Lean_9_2_5__CameraQuery.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__CameraQuery.lean))
+  that is `Keeps f P Q` (P before the move exactly when Q after it), and `test_after` is the step that uses it:
+  test in the easier view, conclude about the original. For the rewrites the equation itself is the statement.
+
+These were the "translations" of the SQL reading above; the comparisons there are queries.
+
+| Camera move | What it keeps | In Lean |
+|---|---|---|
+| lift | equality and composition: equal lines mean equal numbers, a chain stays a chain | `lift_keeps_eq`, `lift_compose` |
+| regroup, swap, `swap_middle`, collapse, flatten, swap across | the value itself (each is an equation) | the moves |
+| turn by c | equality, whenever c can be undone | `turn_keeps_eq` |
+| climb | composition: m steps then n is m + n | `flatten`, `lift_climb` |
+| `circ_ac`, `by_lines`, `moves_normalize`, folding lines back to numbers | equality (chains of the rows above) | the tactics |
+| set the stretch aside (candidate) | zero crossings (radius never zero), every sign (radius positive), the ray, so the turning, and products up to one stretch. **Drops the size** | `aside_keeps_zero_fst/snd`, `aside_keeps_sign_fst/snd`, `aside_keeps_ray`, `aside_keeps_product`, `aside_drops_size` |
+
+| Query move | What it asks |
+|---|---|
+| read | the intercept, which gives the element back |
+| stretch | the slope. It loses equality: on dial 0 every line has slope 1 (`stretch_drops_eq`) |
+| cross, `comm_iff_cross`, `comm_iff_same_dial`, `undoes_iff` | the order gap; do two lines commute; does one undo the other |
+| absorb, solve, shrink | what a slope-0 line does to the rest; which input gives c; the undoing line's slope |
+| is unimodal, bound by peak | does the slope change sign at most once; then the peak bounds every value |
+| join, `chain_bound`, bend | bounds on a chain, from bounds on its links; curvature from a turn bound |
+| GROUP BY | what each layer of the expansion adds up to (it is an equation too, so it borders on camera) |
+
+**Doing both jobs (flagged).**
+
+- **Split** turns a number into turn and stretch (a camera move) and reads both off at once (two queries,
+  `turn_cmul` and `size2_cmul`). Its camera half is exactly the candidate move: setting the stretch aside keeps the
+  turn and drops the size, and reading the size is the query left over. So split could become set the stretch aside
+  plus a size query. Not done yet; it would rename a shortcut, so it waits for a yes.
+- **`by_slopes` and `carry`** lift (camera) and then read slopes (query). Since reading the slope loses equality,
+  they prove only slope statements, never that two numbers are equal.
+- **The helix comparison** of 2.2.5 is a camera move (the helix view) followed by an aggregate query.
+
+`try_moves` now names the kind of whichever move closed the goal.
+
 ## Assumptions
 
 - The shortcuts (section above): `by_lines` reads the dial from the first composition, turn or climb in the goal, so it is for goals on one dial. Join takes any size that multiplies, satisfies the triangle inequality, ignores sign and sends 0 to 0 and 1 to 1, valued in the fractions; the complex absolute value is irrational in general, so Lee–Yang would apply it through Mathlib or through fraction bounds. Bend, is unimodal and bound by peak are the algebraic and step forms; that a given function obeys them is calculus, not in Lean. The Lee–Yang links themselves are not in Lean.
+- Camera and query: the sorting is ours and covers the moves on this page and 9.2.5.1; a move can border both (GROUP BY is an equation and an aggregate). What each camera move keeps is proved in Lean where a theorem is named, and is the move's own equation for the rewrites. Setting the stretch aside is over the fractions.
 - The try-list: the 25 goals are ones we wrote in the library's recurring shapes, 6 of them helix goals, so the counts are rough odds for ordering, not a survey of the library; a different set would move ties. Setting the stretch aside is over the fractions, with the stretch positive.
 - The values form a commutative semiring (whole numbers, fractions, and anything with + and × that commute); the dial
   −1 reads need minus (a commutative ring). Nothing smooth and no logarithms.
@@ -477,4 +525,5 @@ Several moves first failed on goals they had in fact finished, because "then `gr
   result: equal queries under join reassociation and reordering are the standard rules a database's query optimiser
   uses, and the helix comparison is Rouché's theorem with the winding written as a sum. The SQL here is notation.
 - Setting the stretch aside is the polar form z = r·u, with |z| multiplicative and the argument unchanged by a positive scale; known. Ordering tactics by measured success is ordinary proof engineering (Lean's `first` tries tactics in a fixed order).
+- Camera and query: a map that keeps a property, so a test can be done after it, is the standard notion of an invariant (or a property reflected by a map). Sorting proof steps into transformations and observations is our way of writing; the names are ours.
 - **New here.** Nothing new as mathematics. The language is a way of writing.

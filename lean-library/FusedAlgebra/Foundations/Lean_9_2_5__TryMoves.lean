@@ -106,18 +106,18 @@ open Lean Meta Elab Tactic in
     folding lines back to numbers 2, `carry` 1, `moves_normalize` then `circ_ac` 1. When a helix point (`scale`
     or `cpow`) shows up, `set_stretch_aside` goes to the front (6 of the 6 helix goals, none of the others), as
     Brennan asked. Unfolding the operation (13) and bare `grind` (6) close more but are not moves, so they come
-    last and are reported as such. -/
+    last and are reported as such. Each name carries its kind (camera or query, see `Lean_9_2_5__CameraQuery`). -/
 elab "try_moves" : tactic => do
   let goal ← getMainTarget
   let helix := (goal.find? fun e => e.isConstOf ``scale || e.isConstOf ``cpow).isSome
-  let aside : String × TSyntax `tactic := ("set_stretch_aside", ← `(tactic| (set_stretch_aside <;> grind)))
+  let aside : String × TSyntax `tactic := ("set_stretch_aside [camera]", ← `(tactic| (set_stretch_aside <;> grind)))
   let moves : List (String × TSyntax `tactic) := [
-    ("circ_ac", ← `(tactic| circ_ac)),
-    ("by_lines", ← `(tactic| (by_lines <;> grind))),
-    ("by_slopes", ← `(tactic| (by_slopes <;> grind))),
-    ("folding lines back to numbers, then circ_ac", ← `(tactic| (simp only [← lift_compose]; congr 1; circ_ac))),
-    ("carry", ← `(tactic| (carry <;> grind))),
-    ("moves_normalize, then circ_ac", ← `(tactic| (moves_normalize; circ_ac)))]
+    ("circ_ac [camera]", ← `(tactic| circ_ac)),
+    ("by_lines [camera]", ← `(tactic| (by_lines <;> grind))),
+    ("by_slopes [camera, then query]", ← `(tactic| (by_slopes <;> grind))),
+    ("folding lines back to numbers, then circ_ac [camera]", ← `(tactic| (simp only [← lift_compose]; congr 1; circ_ac))),
+    ("carry [camera, then query]", ← `(tactic| (carry <;> grind))),
+    ("moves_normalize, then circ_ac [camera]", ← `(tactic| (moves_normalize; circ_ac)))]
   let fallbacks : List (String × TSyntax `tactic) := [
     ("unfolding the operation, then grind (not a move)", ← `(tactic| (simp only [circK, turn] <;> grind))),
     ("grind (not a move)", ← `(tactic| grind))]
