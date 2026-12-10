@@ -40,7 +40,7 @@ the idea was already in print, so that nobody reads a match with the literature 
   (checked to 14 digits; proved on paper). It costs a little looseness (0.73 against 0.59 at p = 4). The other links
   are not done yet. On "Keep going" he added: "If you see common chains of operations we may want to name them and
   create shortcuts like you would in programming". Three chains recurred in the links (lift-and-join, bend, one hump)
-  and are listed on the page as candidate shortcuts; two links got proved. On a second "Keep going" (06:22 UTC) the far tail was bounded, after breaking three ways, and the joined chain stays under 1 for every p from 8 up, meeting the computer-assisted range (numerical: the integrals of the bounds are still quadrature).
+  and are listed on the page as candidate shortcuts; two links got proved. On a second "Keep going" (06:22 UTC) the far tail was bounded, after breaking three ways, and the joined chain stays under 1 for every p from 8 up, meeting the computer-assisted range (numerical: the integrals of the bounds are still quadrature). He then picked "One-hump inequality": q dropped out, the worst case turned out to be the edge of the region, and the edge stays under 2 where π was needed (by hand plus a one-variable interval check).
 - *Known math:* Rouché's theorem and Euler's Beta integral are classical; this comparison for this problem is ours as
   far as we know (not searched).
 

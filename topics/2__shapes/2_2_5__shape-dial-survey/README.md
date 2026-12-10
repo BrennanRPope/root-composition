@@ -1876,12 +1876,45 @@ windows at the saddle, their widths set by the bend identity, then the integrate
   step between sampled s values. Then the chain proves every p ≥ 8 by hand, and together with the computer-assisted
   range every p > 1.1. Nothing here is in Lean beyond the chain lemma itself (`chain_bound`, `chain_bound_below`).
 
+**The one-hump inequality (Dec 10, night).** Brennan picked "One-hump inequality". **Short answer: proved, for every q
+and s, not just p ≥ 50. The two-variable inequality reduces to one variable, the worst case is the edge of the region,
+and the edge stays under 2 where π was needed.** The middle of that one-variable range is closed by 2,080 cells checked
+in interval arithmetic, each bounded by a monotonicity proved by hand.
+
+![The one-hump inequality](figures/fig34-lee-yang-one-hump.png)
+
+*Figure 34.* Left: the edge function H(y), which bounds |Im u| at ρ_e. It stays under 2 (the step needs under π),
+touches 2 only in the limit y → 0, and tends to π/2 far out. The shading shows how each stretch is proved. Right: the
+true |Im u| at ρ_e for three tilts φ, all under the edge curve.
+
+- *q drops out.* Put X = q/|1 + is| and φ = atan s. Then e^(u\*) = 1 + X·e^(−iφ), and every quantity in link 1 depends
+  on (X, φ) alone. Write a = X cos φ and y = X sin φ.
+- *The slope's lead never beats the turn already there (ε ≤ Δ).* In the triangle 0, 1, w the angle at w is φ − Δ, and
+  tan(φ − Δ) ≤ Δ/L = tan|θ| comes down to log ρ·sin Δ ≤ Δ(ρ − cos Δ), which holds because log ρ ≤ ρ − 1 and
+  sin Δ ≤ Δ. So the needed turn bound τ ≤ π − ε follows from τ + ε ≤ |Im u(ρ_e)| + M, where M is the correction term.
+- *The edge is the worst case.* X/cos ε = (a² + y²)·√(1 + T²)/(a + yT) exactly, with T = tan|θ|, and this is at most
+  y·√(1 + T²)/T because aT ≤ y (from (1 + a)·log(1 + a) ≥ a). So |Im u(ρ_e)| ≤ h(T, y) = T·log(1 + y√(1 + T⁻²)), which
+  increases in T, and T ≤ τ(y) = 2 atan y/log(1 + y²), which decreases in y (its derivative's sign is
+  log(1 + y²) − 2y atan y < 0). Both bounds are equalities on the edge φ = π/2 (a = 0), so the edge function
+  H(y) = h(τ(y), y) bounds every tilt.
+- *The edge stays under 2.* For y ≤ 1/10 by hand: replacing τ by (2/y)/(1 − y²/2) and the log by its cubic Taylor
+  bound gives a polynomial whose sign is checked with exact fractions. For y ≥ e⁶ by hand:
+  H ≤ π/2 + (π/(2m))·log(1 + e^(−m) + 2m/π) with m = log y, which decreases and is 1.983 at m = 6. In between, on each
+  cell [y₁, y₂] the two monotonicities give H ≤ h(τ(y₁), y₂); with 2,080 cells the largest bound is 1.951.
+- *The correction term is small.* M = min((λ_e − 1)·LΔ/4, ζ(3)T³) is under 0.95: the first form is under L/2, so
+  under 0.95 when L ≤ 1.9, and when L > 1.9 the second is under ζ(3)·(π/3.8)³ = 0.68. So τ + ε < 2 + 0.95 < π.
+- *What it means:* link 1 (the one-hump step, now named `is_unimodal` plus `bound_by_peak` on the proof-language page,
+  9.2.5) holds at every p > 1, not just p ≥ 50, so the chain's only numerical parts are the integrals of the majorants
+  and the sampling in s. *Misses, kept:* a first try put a crude closed form on the edge (T ≤ min(y/x, π/2)/L) and got
+  2.46, too loose once the correction term is added; and the small-y end can't use log(1 + z) ≤ z, which overshoots 2
+  there, so it needs the cubic Taylor bound.
+
 **Assumptions.** p > 1, 0 < a < p, a and p real. Steps 2, 3 and 5 use classical tools that are cited, not proved here:
 the argument principle and Hurwitz's theorem, and Watson's lemma for the endpoint sizes. Step 1 is the Lean theorem.
 Step 4 is checked numerically only (Gauss–Jacobi quadrature, y ≤ 400), except for whole-number p ≤ 6 and
 whole-number a ≤ p, where it is proved on paper from the Lean model energy plus three cited classical facts: Laguerre's
 form of Gauss–Lucas, Hurwitz's theorem, and de Branges's description of the Pólya class as limits of polynomials (with
-the Phragmén–Lindelöf principle for the step from the axis to the half-plane). That paper proof is not in Lean. The step down in a (B8) is likewise a paper proof (one integration by parts plus the same Gauss–Lucas fact); fractional a in the top strip is checked numerically only. The helix comparison (B10) is numerical: Gauss–Jacobi quadrature over a finite stretch of the axis (y ≤ 15p), with the far-out part argued from the endpoint terms (Watson's lemma), not proved; the universal-factor statement is taken from the literature. The Gamma comparison (B11) is numerical too (y ≤ 20p, plus exact-series spot checks far out); its zero-freeness uses only classical facts about Euler's Gamma function, cited, not in Lean. The disc bound for 8 ≤ p ≤ 50 (`gamma_rouche_cert.py`) is computer-assisted: ball arithmetic (Arb through python-flint), with certified integrals at box centres and Riemann upper sums for the bounds across each box, plus hand-derived far bounds; it trusts Arb and python-flint, and cites Phragmén–Lindelöf, the maximum principle, Stirling-type bounds for Gamma and ψ(u) < log u − 1/(2u). None of it is in Lean. The large-p limit ("Every p at once") uses Laplace's method, cited, for each fixed σ; its disc condition is checked in interval arithmetic plus hand bounds at the two ends; the absolute-value test along the saddle path is numerical (floating point) only. The one-ray bound ("Toward a hand proof", `gamma_ray.py`) is numerical too (floating-point quadrature on a 50-point grid of s), not interval arithmetic and not yet a paper proof. The chain form's curvature identity and A(1) = −δ are proved on paper (short computations) and checked numerically (`gamma_chain.py`); links 2 and 3 are proved on paper with cited classical bounds (Binet, DLMF 5.11.ii); link 1 is proved except one two-variable inequality, checked on a grid only (`gamma_links.py`); every pointwise bound in link 4 is proved on paper, but the joined total (`gamma_chain_total.py`) integrates those bounds by floating-point quadrature (mpmath near the saddle, a trapezoid rule further out) on a sampled grid of s, so the claim that the chain closes for p ≥ 8 is numerical.
+the Phragmén–Lindelöf principle for the step from the axis to the half-plane). That paper proof is not in Lean. The step down in a (B8) is likewise a paper proof (one integration by parts plus the same Gauss–Lucas fact); fractional a in the top strip is checked numerically only. The helix comparison (B10) is numerical: Gauss–Jacobi quadrature over a finite stretch of the axis (y ≤ 15p), with the far-out part argued from the endpoint terms (Watson's lemma), not proved; the universal-factor statement is taken from the literature. The Gamma comparison (B11) is numerical too (y ≤ 20p, plus exact-series spot checks far out); its zero-freeness uses only classical facts about Euler's Gamma function, cited, not in Lean. The disc bound for 8 ≤ p ≤ 50 (`gamma_rouche_cert.py`) is computer-assisted: ball arithmetic (Arb through python-flint), with certified integrals at box centres and Riemann upper sums for the bounds across each box, plus hand-derived far bounds; it trusts Arb and python-flint, and cites Phragmén–Lindelöf, the maximum principle, Stirling-type bounds for Gamma and ψ(u) < log u − 1/(2u). None of it is in Lean. The large-p limit ("Every p at once") uses Laplace's method, cited, for each fixed σ; its disc condition is checked in interval arithmetic plus hand bounds at the two ends; the absolute-value test along the saddle path is numerical (floating point) only. The one-ray bound ("Toward a hand proof", `gamma_ray.py`) is numerical too (floating-point quadrature on a 50-point grid of s), not interval arithmetic and not yet a paper proof. The chain form's curvature identity and A(1) = −δ are proved on paper (short computations) and checked numerically (`gamma_chain.py`); links 2 and 3 are proved on paper with cited classical bounds (Binet, DLMF 5.11.ii); link 1 is proved on paper for every q and s, with the middle stretch of its one-variable edge function closed by 2,080 cells in interval arithmetic (mpmath.iv), each bounded through monotonicities proved by hand (`gamma_onehump.py`); every pointwise bound in link 4 is proved on paper, but the joined total (`gamma_chain_total.py`) integrates those bounds by floating-point quadrature (mpmath near the saddle, a trapezoid rule further out) on a sampled grid of s, so the claim that the chain closes for p ≥ 8 is numerical.
 
 **Known vs new.** Counting zeros by continuation and boundary winding is classical. Reducing this Lee–Yang cutoff to
 a one-way winding of V on the imaginary axis, and the pattern that the winding is slowest at the start, are ours as
@@ -2018,6 +2051,7 @@ rising-multiplier miss, the step down in a, what fractional a ran into, the heli
 - `gamma_ray.py`, `gamma_ray_output.txt`: the one-ray size-only bound with the e^Z comparator (section N3, "Toward a hand proof: one ray"); floating point only; several minutes, run by hand.
 - `gamma_chain.py`, `gamma_chain_output.txt`: checks for the chain form (the chain lemma at k = ±1, A(1) = −δ, the curvature identity); mpmath, seconds.
 - `gamma_links.py`, `gamma_links_output.txt`: checks for links 1 to 3 of the chain (turn bound past the saddle, the Stirling chain for the main term, the digamma term); mpmath, about a minute.
+- `gamma_onehump.py`, `gamma_onehump_output.txt`: the one-hump inequality (link 1): random checks of each step against the definitions, the small-y polynomial in exact fractions, 2,080 interval-arithmetic cells on 1/10 ≤ y ≤ e⁶, and the large-y constant; seconds. `figures_onehump.py` → `figures/fig34-lee-yang-one-hump.png`.
 - `gamma_chain_total.py`, `gamma_chain_total_output.txt`: all four links joined at k = 1, the largest total over s and c for p from 8 to 10⁶; floating point; a few minutes, run by hand. `figures_chain.py` → `figures/fig33-lee-yang-chain.png`.
 - `gamma_rouche_cert.py`, `gamma_rouche_cert.json`, `gamma_rouche_cert_output.txt`: the certified disc bound |Φ − K| < |K| on the imaginary axis for 8 ≤ p ≤ 50 and p − 1 ≤ a ≤ p (section N3, "A proof up to p = 50"); about 35 minutes on 4 cores, run by hand, not in CI; `--quick` reruns a few boxes and far cells in seconds, `--far` rechecks every far threshold in about a minute; one saved line per slab in `gamma_rouche_slabs/`.
 - `zero_curve_check.py` → `zero_curve_check_output.txt`: where the slope transform's zeros sit, against the curve (3 checks). `figures_zero_curve.py` → `figures/fig32-lee-yang-zero-curve.png`.

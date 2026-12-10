@@ -1,0 +1,8 @@
+0. u* from (X, phi) vs from (q, s): max relative difference = 5.17e-60
+1. eps - Delta: max = -8.003e-19 (need <= 0)
+2. (aT - y)/y: max = -0.0005006 (need <= 0)
+3. 1 - max of |Im u(rho_e)| / H(y) = 2.117e-12 (need >= 0)
+5. M: max = 0.261 (bound 0.95);  tau_bound + eps: max = 2.0 (need < pi);  |Im u(rho_e)|: max = 2.0
+4a. y <= 1/10: Q(y) = y^2 (-1/2 + y c(y)) with |y c(y)| <= 0.09709584916255426 < 1/2: True
+4b. 1/10 <= y <= e^6: 2080 cells, largest upper bound for H = 1.951095 (need < 2)
+4c. y >= e^6: pi/2 + g(6) <= 1.982667 (need < 2)

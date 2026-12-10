@@ -6,7 +6,7 @@ C = cos theta, S = |sin theta|, Lambda = |z| r / q, eps = theta + atan s.
 Link 1 (one hump past the saddle). Closed-form bound on the turn of V(lam) = (e^{u*}-1)/(e^{lam u*}-1)
   up to rho_e = log(1 + q/(C + sS))/C:  tau <= 2 y1 (lam_e - 1) + min((lam_e - 1) x1 y1, zeta(3) (S/C)^3),
   x1 = R C/2, y1 = R S/2, lam_e = rho_e/R. Needed: tau <= pi - eps, and |Im u| <= pi at rho_e.
-  The proof of these two inequalities for all (q, s) is still open; this checks them on a grid.
+  This checks them on a grid; the proof for all (q, s) came later, in gamma_onehump.py.
 Link 2 (main term from below). |m^| >= e^{Re f*} sqrt(2 pi/Lambda) exp(-1/(6(r+1)) - 1/(6(a+1)) - 1/(12a(a-1))).
 Link 3 (digamma term). |ubar - u*| <= |a+1+2is|/(2|z| r) + 1/(12 r) + 1/(12 a |z|).
 """
