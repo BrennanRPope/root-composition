@@ -357,13 +357,36 @@ shorten proofs (GROUP BY for the three-way expansion and the cross product for s
 
 Import `FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves` and `open Moves`. For an identity between composites, start
 with `apply by_lift`, push `lift` through with `lift_compose` (or `carry` for a whole chain), move lines with `regroup`, `swap` and `collapse_left`
-or `collapse_right`, and finish when both sides match. For a slope fact, end with `stretch_comp` and `stretch_lift`.
+or `collapse_right`, and finish when both sides match; the shortcut `by_lines` does all of that in one word. For a slope fact, end with `stretch_comp` and `stretch_lift`, or use `by_slopes`.
 Write a comment after each group of rewrites naming the move. For an equation between two chains on one dial that
 differ only in grouping, order and zeros, `circ_ac` (import `Lean_9_2_5__Reflect`) closes it in one step. To bring a goal stated with a local copy, rung
 one's `circ` or a turn into the one form, start with `moves_normalize`.
 
+## Shortcuts: named chains of moves (draft)
+
+Brennan, Dec 10, 2026: "If you see common chains of operations we may want to name them and create shortcuts like
+you would in programming". A chain earns a name when it recurs. The survey below counts the proofs on this page
+and tonight's Lee–Yang work (page 2.2.5); three chains are now in Lean
+([`Lean_9_2_5__Shortcuts.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__Shortcuts.lean)).
+
+| Shortcut | The chain it names | Where it recurred | Status |
+|---|---|---|---|
+| `by_lines` | lift both sides, push the lift through every compose, turn and climb, regroup, collapse | 6 proofs here (assoc, comm, zero, undo, turn after turn, flatten) | Lean tactic: four of the six are now the one word `by_lines`, the other two add one move |
+| `by_slopes` | write each 1 + k·a as a line's slope, push the lift through, multiply slopes | 4 proofs here (`stretch_compose`, `stretch_turn`, `stretch_climb`, `shrink_undo`) | Lean tactic |
+| chain bound | bound each link of 1 + F = ∏(1 + xᵢ) by its size, join the sizes at k = 1 (from above) and k = −1 (from below) | Lee–Yang, "The chain form": the digamma link, the remainder link, the Stirling factors | Lean theorems `chain_bound`, `chain_bound_below`, for any absolute value |
+| `swap_middle` | regroup, swap, regroup | four-element regroupings | already named; `by_lines` plus one swap does it too |
+| GROUP BY, swap across | expand by layers; swap lines on two dials with a shift | the open items below | Lean, [9.2.5.1](9_2_5_1__borrowed-operations/README.md) |
+| lift to turn and stretch | write each piece as stretch·e^(i·turn) and track the two parts | Lee–Yang throughout (the helix comparison, the one-ray bound, unimodality) | candidate: needs the complex logarithm (Mathlib) |
+| curvature along a ray | curvature = stretch × cos(2 × turn) | Lee–Yang, the curvature link (paper proof, checked) | candidate: needs real analysis (Mathlib) |
+
+How it went. The first try of `by_lines` as a plain macro (`apply by_lift; simp only [...]`) failed on every goal:
+`apply by_lift` leaves the dial as an unknown, and the rewrites can't match an unknown dial. The fix reads the dial
+off the goal first, the way `circ_ac` does, then applies `by_lift` at that dial. The chain bound needed one more
+fact than the Lee–Yang page wrote down: a size has to send 0 to 0, which an absolute value does.
+
 ## Assumptions
 
+- The shortcuts (section above): `by_lines` reads the dial from the first composition, turn or climb in the goal, so it is for goals on one dial; `chain_bound` and `chain_bound_below` take any size that multiplies, satisfies the triangle inequality, ignores sign and sends 0 to 0 and 1 to 1, valued in the fractions; the Lee–Yang links themselves are not in Lean.
 - The values form a commutative semiring (whole numbers, fractions, and anything with + and × that commute); the dial
   −1 reads need minus (a commutative ring). Nothing smooth and no logarithms.
 - The moves are proved theorems, not new axioms; nothing in [docs/AXIOMS.md](../../../docs/AXIOMS.md) changes.
@@ -378,6 +401,7 @@ one's `circ` or a turn into the one form, start with `moves_normalize`.
 
 ## Known vs new
 
+- The chain bound is the standard product inequality |∏(1 + xᵢ) − 1| ≤ ∏(1 + |xᵢ|) − 1, with its lower partner; writing it with the operation at k = ±1 is a reframing. Naming recurring move chains as tactics is ordinary proof engineering; the names are ours.
 - **Known.** Elements as affine maps y = m·x + b, composition as the ax + b group, and the operation as multiplication
   in the unitization of a ring (Jacobson's circle composition; the quasi-regular elements). Proving identities by
   passing to a faithful representation is a standard technique.
