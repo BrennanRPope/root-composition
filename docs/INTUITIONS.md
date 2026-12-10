@@ -31,6 +31,9 @@ the idea was already in print, so that nobody reads a match with the literature 
   right idea to me" and asked "can we find a root cause?" It turned out the two failures have unrelated causes (the
   two-end centre's radius has zeros reaching the real line, from paths that climb into the weight's growth; the Gamma
   centre's miss is about 2.3/p), so a blend would have hidden both. The fix it points to is the paths, not the centre.
+- *Then bend the paths* (his "I think so"): bending alone changes nothing (Cauchy); moving where the two paths meet to
+  the complex corner e^(2πi/p), a zero of the weight, keeps the dot within 0.17 to 0.81 of the centre for p from 2.2
+  to 20, failing only toward p = 2 and very large p, where that split runs out (numerical).
 
 ### Global proofs only
 

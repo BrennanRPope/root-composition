@@ -4,9 +4,10 @@ R1  The two-end centre is e^{is} B1(s), the far end's piece of the exact split (
     zeros near the real line. B1 does have zeros, and they reach the real line: at a = 2 they close in as p rises
     toward 4, and at p = 3.3, a = 3 one sits essentially on it. So the dot test fails because the radius it divides
     by passes through (or next to) zero: the candidate move's own condition, "radius never zero", is what breaks.
-    Why B1 has zeros: the straight paths climb to where |g| grows like |y|^(pa - 1); each end's piece carries a large
-    shared term that cancels between the two ends (F_g itself stays bounded), and inside one piece that term can
-    cancel the end's own wave.
+    Why B1 has zeros: the two paths meet at i*infinity, so each end's piece takes in the region where |g| grows like
+    |y|^(pa - 1), a large shared term that cancels between the two ends (F_g itself stays bounded), and inside one
+    piece that term can cancel the end's own wave. Bending the paths with the same ends changes nothing (Cauchy);
+    only the meeting point matters (rotate_split.py).
 R2  The corrected Gamma centre is built from the far end along a path bent through its saddle, so it has no such
     term and no zeros; its miss is the first neglected order of the 1/p expansion: p times its largest miss stays
     near 2.3 for p from 2 to 4, so the miss passes 1 near p = 2.3. Data from small_s_centres_output.txt.
