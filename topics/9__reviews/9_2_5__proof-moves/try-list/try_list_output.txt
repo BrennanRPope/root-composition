@@ -1,0 +1,42 @@
+Try-list odds: 25 goals x 9 moves, one lean run
+
+Move                              closes  goals
+unfold the operation              13/25
+set_stretch_aside                  6/25
+grind (no move)                    6/25
+circ_ac                            5/25
+by_lines                           4/25
+by_slopes                          4/25
+fold lines, then circ_ac           2/25
+carry                              1/25
+moves_normalize, then circ_ac      1/25
+
+Goal               m1  m2  m3  m4  m5  m6  m7  m8  m9   first on the list
+regroup             x   x   .   .   .   .   .   x   x   circ_ac
+reorder two         x   .   .   .   .   .   .   x   x   circ_ac
+reorder three       x   .   .   .   .   .   .   x   x   circ_ac
+regroup four        x   .   .   .   .   .   .   x   x   circ_ac
+drop zero           x   x   .   .   .   .   .   x   .   circ_ac
+slopes two          .   .   x   .   .   .   .   x   .   by_slopes
+slopes three        .   .   x   .   .   .   .   x   .   by_slopes
+lift two            .   .   x   .   x   .   .   .   .   by_slopes
+lift three          .   .   .   x   .   .   .   .   .   fold lines, then circ_ac
+stretch lines       .   .   x   .   .   .   .   .   .   by_slopes
+lines only          .   .   .   x   .   .   .   .   .   fold lines, then circ_ac
+turn twice          .   x   .   .   .   x   .   x   .   by_lines
+climb split         .   x   .   .   .   .   .   .   .   by_lines
+unfold              .   .   .   .   .   .   .   x   .   unfold the operation
+dial zero           .   .   .   .   .   .   .   x   .   unfold the operation
+difference          .   .   .   .   .   .   .   x   x   unfold the operation
+chain list          .   .   .   .   .   .   .   x   .   unfold the operation
+linear Rat          .   .   .   .   .   .   .   .   x   grind (no move)
+undo Rat            .   .   .   .   .   .   .   x   .   unfold the operation
+helix side          .   .   .   .   .   .   x   .   .   set_stretch_aside
+helix side neg      .   .   .   .   .   .   x   .   .   set_stretch_aside
+helix product       .   .   .   .   .   .   x   .   .   set_stretch_aside
+helix climb         .   .   .   .   .   .   x   .   .   set_stretch_aside
+helix size          .   .   .   .   .   .   x   .   .   set_stretch_aside
+helix turn          .   .   .   .   .   .   x   .   .   set_stretch_aside
+
+m1..m9 are the moves in the order tried: m1 circ_ac; m2 by_lines; m3 by_slopes; m4 fold lines, then circ_ac; m5 carry; m6 moves_normalize, then circ_ac; m7 set_stretch_aside; m8 unfold the operation; m9 grind (no move)
+25 of 25 goals closed by some move on the list

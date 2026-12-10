@@ -397,9 +397,58 @@ first, as `circ_ac` does. The chain bound needed one fact the Lee–Yang page di
 And split and bend were first listed as needing Mathlib, because the Lee–Yang page wrote them with a logarithm and
 a cosine. Writing a turn as its arrow removed both: arrows multiply, and the cosine of a double turn is c² − s².
 
+## Try-list: likelier moves first (draft)
+
+Brennan, Dec 10, 2026 (call): "in general, I'd like the things that are more likely to work at the top of the list
+and then things that are less likely to work at the at the bottom of the list". `try_moves`, in
+[`Lean_9_2_5__TryMoves.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__TryMoves.lean), tries the
+moves in that order, follows each with `grind` on whatever it leaves, and reports which one closed the goal. The
+odds are measured: [`try-list/try_list.py`](try-list/try_list.py) runs every entry on 25 goals written in the
+library's recurring shapes and counts what closes ([saved output](try-list/try_list_output.txt)).
+
+| Order | Entry | Closes | Why it sits here |
+|---|---|---|---|
+| 0 | `set_stretch_aside`, when a helix point is in the goal | 6 of the 6 helix goals | goes first only when a helix shows up, as asked; it closes nothing else |
+| 1 | `circ_ac` | 5 of 25 | every regroup and reorder; reflection, so fast |
+| 2 | `by_lines` | 4 | turns and climbs as well as regroups; ties `by_slopes` and is broader |
+| 3 | `by_slopes` | 4 | slope identities, and lifts read as slopes |
+| 4 | fold lines back to numbers, then `circ_ac` | 2 | the reverse of `by_lines`: equations between chains of lines |
+| 5 | `carry` | 1 | lifts and slopes in one step; mostly covered by the entries above |
+| 6 | `moves_normalize`, then `circ_ac` | 1 | covered by the entries above on this set |
+| 7 | `set_stretch_aside`, no helix in sight | 0 of 19 | kept so a helix written in other words still gets a try |
+| 8 | unfold the operation, then `grind` | 13 | closes the most, but the proof is arithmetic, not moves |
+| 9 | `grind` alone | 6 | the baseline with no move |
+
+Together they close all 25 goals; the moves alone (entries 0 to 7) close 21. Entries 8 and 9 would top the list by
+raw odds. They come last on purpose, because a proof they close is not a chain of moves, and `try_moves` says so
+when one of them wins. That is one call, easy to flip.
+
+The shortcuts that take arguments (join, split, bend, is unimodal and bound by peak, swap across, GROUP BY) are not
+on the automatic list: each fits one shape of goal, a bound or a sign change, and is applied by hand. They sit
+below everything above.
+
+**Candidate move: set the stretch aside.** Brennan, Dec 10 (call): a trick used once is recorded as a candidate move
+with a use count, so it is watched ("a candidate ... but we have eyes on it"). This one comes from the Lee–Yang work
+([2.2.5](../../2__shapes/2_2_5__shape-dial-survey/README.md)): for a helix lift, divide by the radius and keep only
+the turning, as a camera going from perspective to orthographic. **Used once** (Lee–Yang). **Condition:** the radius
+is never zero; in Lean it is positive, so dividing never flips a sign. The verb is not chosen yet; compress, dolly,
+level and untaper are on the table, so the Lean names say what it does (`stretch_aside_*`, `set_stretch_aside`).
+What it does in Lean: a point of the helix is r·u, a stretch times an arrow; signs and turns read off u alone
+(`stretch_aside_pos`, `stretch_aside_neg`, `stretch_aside_side`), products and climbs carry the stretch as one
+factor (`stretch_aside_cmul`, `stretch_aside_climb`: n steps of r·u are rⁿ times n steps of u), and sizes take it
+squared (`stretch_aside_size`).
+
+How it went. The first count said every move closed every fraction goal: Lean stops after 100 errors, so the later
+goals were never read. The script now refuses to count when that happens. The first `set_stretch_aside` closed 2 of
+the 6 helix goals: it unfolded the scaled points before the product and climb rules could see them, and a goal that
+asks for 0 < r·r·x needed the product of two stretches counted as one stretch. Keeping the point folded fixed both.
+Several moves first failed on goals they had in fact finished, because "then `grind`" errors when nothing is left;
+`<;> grind` fixed that.
+
 ## Assumptions
 
 - The shortcuts (section above): `by_lines` reads the dial from the first composition, turn or climb in the goal, so it is for goals on one dial. Join takes any size that multiplies, satisfies the triangle inequality, ignores sign and sends 0 to 0 and 1 to 1, valued in the fractions; the complex absolute value is irrational in general, so Lee–Yang would apply it through Mathlib or through fraction bounds. Bend, is unimodal and bound by peak are the algebraic and step forms; that a given function obeys them is calculus, not in Lean. The Lee–Yang links themselves are not in Lean.
+- The try-list: the 25 goals are ones we wrote in the library's recurring shapes, 6 of them helix goals, so the counts are rough odds for ordering, not a survey of the library; a different set would move ties. Setting the stretch aside is over the fractions, with the stretch positive.
 - The values form a commutative semiring (whole numbers, fractions, and anything with + and × that commute); the dial
   −1 reads need minus (a commutative ring). Nothing smooth and no logarithms.
 - The moves are proved theorems, not new axioms; nothing in [docs/AXIOMS.md](../../../docs/AXIOMS.md) changes.
@@ -427,4 +476,5 @@ a cosine. Writing a turn as its arrow removed both: arrows multiply, and the cos
 - **Reframing (SQL).** Reading the moves as views, rewrite rules and aggregates is a way of writing, not a new
   result: equal queries under join reassociation and reordering are the standard rules a database's query optimiser
   uses, and the helix comparison is Rouché's theorem with the winding written as a sum. The SQL here is notation.
+- Setting the stretch aside is the polar form z = r·u, with |z| multiplicative and the argument unchanged by a positive scale; known. Ordering tactics by measured success is ordinary proof engineering (Lean's `first` tries tactics in a fixed order).
 - **New here.** Nothing new as mathematics. The language is a way of writing.

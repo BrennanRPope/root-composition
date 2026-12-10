@@ -288,6 +288,14 @@ FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.rises_before	prop
 FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.size2_cmul	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.size_one_add	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts	Moves.Shortcuts.turn_cmul	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.scale_fst	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.scale_snd	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_climb	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_cmul	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_neg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_pos	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_side	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_size	propext, Classical.choice, Quot.sound
 FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.absorb	propext, Classical.choice, Quot.sound
 FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.fact_pos	propext, Classical.choice, Quot.sound
 FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.layer_eq_zero	propext, Classical.choice, Quot.sound
