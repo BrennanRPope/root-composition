@@ -33,7 +33,12 @@ the idea was already in print, so that nobody reads a match with the literature 
   He then picked "Full paper bounds" (03:49 UTC). Following the helix again, the comparison was given the limit's own
   factor e^Z, and one straight ray from 0 through the saddle carried a size-only bound under 1 for every s, numerically
   down to p = 4; a fixed circle path and a line through the saddle were tried first and missed. The hand inequalities
-  along the ray are not done yet.
+  along the ray are not done yet. He then asked "Is there a way to use our atomic operations to do this faster?" and
+  said "Try it that way" (05:41 UTC) to writing the bounds as a chain joined by the operation at k = 1. The chain form
+  is standard math, but lifting the shape link to turn and stretch gave a clean identity: along the ray the curvature
+  is the stretch times cos(2 × turn), and the turn at the saddle is exactly the ray's angle off steepest descent
+  (checked to 14 digits; proved on paper). It costs a little looseness (0.73 against 0.59 at p = 4). The other links
+  are not done yet.
 - *Known math:* Rouché's theorem and Euler's Beta integral are classical; this comparison for this problem is ours as
   far as we know (not searched).
 
