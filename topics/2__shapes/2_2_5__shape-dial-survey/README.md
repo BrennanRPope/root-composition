@@ -1755,12 +1755,32 @@ would join it to the certificate at p = 50.**
   σ → ∞). All of it is standard in kind but long by hand. A shorter route would be a hybrid: the same reduction on
   paper, plus one small interval check in rescaled variables that covers every p ≥ 50 at once (1/p from 0 to 1/50).
 
+**Toward a hand proof: one ray (Dec 10).** Brennan's pick: "Full paper bounds". **Short answer: one fixed recipe of
+contour now gives a size-only bound under 1 for every s, numerically down to p = 4; turning it into hand inequalities is
+the work left.**
+- *Two changes made it work.* (1) Compare with m̂·e^Z, Z = i s g(u\*), the limit's own factor at finite p, instead of
+  m̂ alone. Z is analytic and bounded below the axis, so e^Z has no zeros and the same Phragmén–Lindelöf finish applies.
+  The true ratio error drops to about 2.5/p. (2) Expand to second order: the first-order term has an exact mean (the
+  digamma difference ψ(1+a+is) − ψ(1+is)), so only squared distances to the saddle are left inside the integral.
+- *The contour.* A straight ray from u = 0 through the saddle u\*, turned flat once Im u reaches −πp/2 (past that,
+  e^(−isP) can grow). It is the same recipe for every s and p, and the angle between the ray and the steepest direction
+  stays under 0.45 radians, inside the 45° that the Gaussian needs, creeping up only like π/log(p/s).
+- *Numbers* (sup over s, [`gamma_ray.py`](gamma_ray.py), floating point only): 0.59 at p = 4, 0.29 at p = 8, 0.13 at
+  p = 20, 0.06 at p = 50, falling like a constant over p with a slow log factor. The worst s is always near 2.
+- *Misses, kept.* (1) The fixed circle path (|t| = sin φ) fails slowly as p grows: it crosses the saddle at the wrong
+  angle when s is small next to p. (2) The line through the saddle in the steepest direction needs a messy connector
+  back to u = 0. (3) The plain ray, without the flat turn, blows up for small p and large s.
+- *What's left for the paper proof.* Along the ray, log|μ e^(−isu)| has curvature −(q/4)·Re(e^(2iθ)/sinh²(u/2)), exactly
+  Λ·cos 2δ at the saddle. The proof needs: a Gaussian bound on a window where that stays positive, monotone bounds on
+  the two tails, the flat leg, and Stirling-type lower bounds for |m̂|. Each is a one-variable inequality; there are
+  about five, and three regimes of s (small, comparable to p, large) to cover.
+
 **Assumptions.** p > 1, 0 < a < p, a and p real. Steps 2, 3 and 5 use classical tools that are cited, not proved here:
 the argument principle and Hurwitz's theorem, and Watson's lemma for the endpoint sizes. Step 1 is the Lean theorem.
 Step 4 is checked numerically only (Gauss–Jacobi quadrature, y ≤ 400), except for whole-number p ≤ 6 and
 whole-number a ≤ p, where it is proved on paper from the Lean model energy plus three cited classical facts: Laguerre's
 form of Gauss–Lucas, Hurwitz's theorem, and de Branges's description of the Pólya class as limits of polynomials (with
-the Phragmén–Lindelöf principle for the step from the axis to the half-plane). That paper proof is not in Lean. The step down in a (B8) is likewise a paper proof (one integration by parts plus the same Gauss–Lucas fact); fractional a in the top strip is checked numerically only. The helix comparison (B10) is numerical: Gauss–Jacobi quadrature over a finite stretch of the axis (y ≤ 15p), with the far-out part argued from the endpoint terms (Watson's lemma), not proved; the universal-factor statement is taken from the literature. The Gamma comparison (B11) is numerical too (y ≤ 20p, plus exact-series spot checks far out); its zero-freeness uses only classical facts about Euler's Gamma function, cited, not in Lean. The disc bound for 8 ≤ p ≤ 50 (`gamma_rouche_cert.py`) is computer-assisted: ball arithmetic (Arb through python-flint), with certified integrals at box centres and Riemann upper sums for the bounds across each box, plus hand-derived far bounds; it trusts Arb and python-flint, and cites Phragmén–Lindelöf, the maximum principle, Stirling-type bounds for Gamma and ψ(u) < log u − 1/(2u). None of it is in Lean. The large-p limit ("Every p at once") uses Laplace's method, cited, for each fixed σ; its disc condition is checked in interval arithmetic plus hand bounds at the two ends; the absolute-value test along the saddle path is numerical (floating point) only.
+the Phragmén–Lindelöf principle for the step from the axis to the half-plane). That paper proof is not in Lean. The step down in a (B8) is likewise a paper proof (one integration by parts plus the same Gauss–Lucas fact); fractional a in the top strip is checked numerically only. The helix comparison (B10) is numerical: Gauss–Jacobi quadrature over a finite stretch of the axis (y ≤ 15p), with the far-out part argued from the endpoint terms (Watson's lemma), not proved; the universal-factor statement is taken from the literature. The Gamma comparison (B11) is numerical too (y ≤ 20p, plus exact-series spot checks far out); its zero-freeness uses only classical facts about Euler's Gamma function, cited, not in Lean. The disc bound for 8 ≤ p ≤ 50 (`gamma_rouche_cert.py`) is computer-assisted: ball arithmetic (Arb through python-flint), with certified integrals at box centres and Riemann upper sums for the bounds across each box, plus hand-derived far bounds; it trusts Arb and python-flint, and cites Phragmén–Lindelöf, the maximum principle, Stirling-type bounds for Gamma and ψ(u) < log u − 1/(2u). None of it is in Lean. The large-p limit ("Every p at once") uses Laplace's method, cited, for each fixed σ; its disc condition is checked in interval arithmetic plus hand bounds at the two ends; the absolute-value test along the saddle path is numerical (floating point) only. The one-ray bound ("Toward a hand proof", `gamma_ray.py`) is numerical too (floating-point quadrature on a 50-point grid of s), not interval arithmetic and not yet a paper proof.
 
 **Known vs new.** Counting zeros by continuation and boundary winding is classical. Reducing this Lee–Yang cutoff to
 a one-way winding of V on the imaginary axis, and the pattern that the winding is slowest at the start, are ours as
@@ -1894,6 +1914,7 @@ Every numerical fit or search now ends with a cheap exact step, and its cost is 
 - `bridge_check.py` → `bridge_check_output.txt`: the bridge to the real weight: one-way winding on the imaginary axis, its reversal past the cutoff, and two kept misses, the axis energy identity with where it breaks, the root-factor route that proves whole-number p ≤ 6, the
 rising-multiplier miss, the step down in a, what fractional a ran into, the helix comparison against the model, and the one-formula Gamma comparison (11 checks).
 - `gamma_limit.py`, `gamma_limit_output.txt`: the large-p limit of the disc ratio (section N3, "Every p at once: the limit"): the interval check of e^stretch < 2 cos(turn) for every σ, certified finite-p values against the limit, and the numerical absolute-value test along the saddle path; a few seconds, run by hand.
+- `gamma_ray.py`, `gamma_ray_output.txt`: the one-ray size-only bound with the e^Z comparator (section N3, "Toward a hand proof: one ray"); floating point only; several minutes, run by hand.
 - `gamma_rouche_cert.py`, `gamma_rouche_cert.json`, `gamma_rouche_cert_output.txt`: the certified disc bound |Φ − K| < |K| on the imaginary axis for 8 ≤ p ≤ 50 and p − 1 ≤ a ≤ p (section N3, "A proof up to p = 50"); about 35 minutes on 4 cores, run by hand, not in CI; `--quick` reruns a few boxes and far cells in seconds, `--far` rechecks every far threshold in about a minute; one saved line per slab in `gamma_rouche_slabs/`.
 - `zero_curve_check.py` → `zero_curve_check_output.txt`: where the slope transform's zeros sit, against the curve (3 checks). `figures_zero_curve.py` → `figures/fig32-lee-yang-zero-curve.png`.
 - `hb_ineq_check.py` → `hb_ineq_check_output.txt`: the Hermite–Biehler inequality on a grid (2 checks). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangHB.lean`: the holding half from that inequality, in Lean.

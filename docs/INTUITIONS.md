@@ -30,6 +30,10 @@ the idea was already in print, so that nobody reads a match with the literature 
   "All p by hand" (Dec 10, 03:02 UTC), the helix picture gave the large-p limit outright: the log of the ratio, the
   helix lift itself, tends to stretch + i·turn with a closed form, and the disc bound becomes e^stretch < 2 cos(turn),
   met with a third to spare. The error bound at finite p, which would make it a proof for every p, is not done yet.
+  He then picked "Full paper bounds" (03:49 UTC). Following the helix again, the comparison was given the limit's own
+  factor e^Z, and one straight ray from 0 through the saddle carried a size-only bound under 1 for every s, numerically
+  down to p = 4; a fixed circle path and a line through the saddle were tried first and missed. The hand inequalities
+  along the ray are not done yet.
 - *Known math:* Rouché's theorem and Euler's Beta integral are classical; this comparison for this problem is ours as
   far as we know (not searched).
 
