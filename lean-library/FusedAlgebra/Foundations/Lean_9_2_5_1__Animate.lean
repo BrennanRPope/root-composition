@@ -1,0 +1,213 @@
+/-
+  FusedAlgebra.Foundations.Lean_9_2_5_1__Animate: slide, zoom, unwrap and morph, built as moves (tree 9.2.5.1)
+  ============================================================================================================
+
+  Brennan, Dec 10, 2026 (call): "Yeah, let's build all 4", the top four of the Three.js round on page 9.2.5.1, and
+  on Morph: "I can see it being useful to have versions of Morph that are more continuous, and a version of Morph
+  that's more finite." This file builds the finite one; the continuous one needs real numbers (core Lean has none)
+  and is written out on the page as the finite one plus fine sampling.
+
+  | Three.js name | move | kind | what it says |
+  |---|---|---|---|
+  | `MathUtils.lerp` | **slide** | camera (keeps the value) | a ∘ b is b slid toward the wall −1/k, a fraction −k·a of the way |
+  | `PerspectiveCamera.zoom` | **zoom** | camera (keeps the shape) | scaling every value by s moves the dial from k to k/s |
+  | `MathUtils.euclideanModulo` | **unwrap** | camera (keeps the climb) | readings on a circle of p steps, plus a promise of short steps, give back the climb up the helix |
+  | `KeyframeTrack`, `crossFadeTo` | **morph** | query | a closed shape blended frame by frame, each point moving less than a quarter turn, keeps its turn count |
+
+  How morph reads. A point of a shape enters through its angle, read on a circle of p equal steps (its helix
+  reading, page 9.2.5's default proof model). A closed shape of n points is a list P 0, …, P (n−1) of such
+  readings; its **turn sum** adds the short way round from each point to the next, closing back to P 0, and is p
+  times the number of turns (`turnSum_whole`). Zero is where an angle cannot be read; a blend between two points less
+  than a quarter turn apart never passes through zero, so "every point moves less than a quarter turn" is the finite
+  form of "the blend stays off zero". Turning a point of the plane into its reading is not built in core Lean yet.
+
+  Known math: the finite morph is the discrete form of the dog-on-a-leash lemma (Poincaré–Bohl, a case of Rouché's
+  theorem), used in certified winding-number computations. Core Lean 4 only (no mathlib, no `sorry`).
+-/
+
+import FusedAlgebra.Lean_0_1__Base
+
+namespace Moves.Animate
+
+open CircleOp Lean.Grind
+
+set_option linter.unusedSectionVars false
+
+/-! ## slide (Three.js `MathUtils.lerp`) -/
+
+section Slide
+variable {R : Type} [CommSemiring R]
+
+/-- **slide**: a ∘ b is b moved by a, scaled by b's stretch 1 + k·b. -/
+theorem slide_by_stretch (k a b : R) : circK k a b = b + a * (1 + k * b) := by
+  unfold circK; grind
+
+/-- **zoom** (Three.js `PerspectiveCamera.zoom`): scaling both values by s and the dial by 1/s scales the result by s.
+    The same fact as `dial_rescale` (5.5.2) and `zoom_num` (2.2.8), restated here as a move. -/
+theorem zoom (k k' s a b : R) (h : k' * s = k) : s * circK k a b = circK k' (s * a) (s * b) := by
+  unfold circK; rw [← h]; grind
+
+end Slide
+
+section SlideWall
+variable {K : Type} [Field K]
+
+/-- **slide**, lerp form: a ∘ b is the lerp from b toward the wall −1/k with weight −k·a. -/
+theorem slide_to_wall (k a b : K) (hk : k ≠ 0) : circK k a b = b + (-(k * a)) * (-k⁻¹ - b) := by
+  unfold circK
+  have h : k * k⁻¹ = 1 := Field.mul_inv_cancel hk
+  grind
+
+end SlideWall
+
+/-! ## unwrap (Three.js `MathUtils.euclideanModulo`) -/
+
+/-- The short way round: a step d read on a circle of p steps, as a step between −⌊p/2⌋ and p − ⌊p/2⌋. -/
+def shortStep (p d : Int) : Int := (d + p / 2) % p - p / 2
+
+theorem shortStep_eq (p d : Int) : shortStep p d = d - p * ((d + p / 2) / p) := by
+  unfold shortStep; rw [Int.emod_def]; omega
+
+/-- The short way round only sees d on the circle. -/
+theorem shortStep_add_mul (p d m : Int) : shortStep p (d + p * m) = shortStep p d := by
+  unfold shortStep
+  rw [show d + p * m + p / 2 = d + p / 2 + p * m by omega, Int.add_mul_emod_self_left]
+
+/-- A step that is already short is read as itself. -/
+theorem unwrap_step {p d : Int} (h1 : -(p / 2) ≤ d) (h2 : d < p - p / 2) : shortStep p d = d := by
+  unfold shortStep; rw [Int.emod_eq_of_lt (by omega) (by omega)]; omega
+
+/-- **unwrap**: reading two climbs a, b only on the circle (a % p, b % p) and taking the short way round gives
+    back the true climb b − a, whenever that climb is short. -/
+theorem unwrap {p a b : Int} (h1 : -(p / 2) ≤ b - a) (h2 : b - a < p - p / 2) :
+    shortStep p (b % p - a % p) = b - a := by
+  have e : b % p - a % p = (b - a) + p * (a / p - b / p) := by
+    rw [Int.emod_def, Int.emod_def, Int.mul_sub]; omega
+  rw [e, shortStep_add_mul]; exact unwrap_step h1 h2
+
+/-- A running sum of the first n terms. -/
+def stepSum (f : Nat → Int) : Nat → Int
+  | 0 => 0
+  | n + 1 => stepSum f n + f n
+
+theorem stepSum_congr {f g : Nat → Int} : ∀ n, (∀ i < n, f i = g i) → stepSum f n = stepSum g n
+  | 0, _ => rfl
+  | n + 1, h => by
+    simp only [stepSum]; rw [stepSum_congr n (fun i hi => h i (by omega)), h n (by omega)]
+
+theorem stepSum_add (f g : Nat → Int) : ∀ n, stepSum (fun i => f i + g i) n = stepSum f n + stepSum g n
+  | 0 => rfl
+  | n + 1 => by simp only [stepSum]; rw [stepSum_add f g n]; omega
+
+theorem stepSum_telescope (f : Nat → Int) : ∀ n, stepSum (fun i => f (i + 1) - f i) n = f n - f 0
+  | 0 => by simp [stepSum]
+  | n + 1 => by simp only [stepSum]; rw [stepSum_telescope f n]; omega
+
+/-- **unwrap** along a walk: the wrapped readings of a walk of short steps give back how far it climbed. -/
+theorem unwrap_walk {p : Int} (c : Nat → Int) (m : Nat)
+    (h : ∀ i < m, -(p / 2) ≤ c (i + 1) - c i ∧ c (i + 1) - c i < p - p / 2) :
+    stepSum (fun i => shortStep p (c (i + 1) % p - c i % p)) m = c m - c 0 := by
+  rw [stepSum_congr m (g := fun i => c (i + 1) - c i) (fun i hi => unwrap (h i hi).1 (h i hi).2)]
+  exact stepSum_telescope c m
+
+/-! ## morph, finite form (Three.js `KeyframeTrack`, `AnimationAction.crossFadeTo`) -/
+
+/-- Less than a quarter turn on a circle of p steps. -/
+def Small (p x : Int) : Prop := -p < 4 * x ∧ 4 * x < p
+
+instance (p x : Int) : Decidable (Small p x) := inferInstanceAs (Decidable (_ ∧ _))
+
+/-- The turn sum of a closed shape of n readings: the short way round from each point to the next, closing back. -/
+def turnSum (p : Int) (n : Nat) (P : Nat → Int) : Int :=
+  stepSum (fun i => shortStep p (P ((i + 1) % n) - P (i % n))) n
+
+/-- A fine shape: each step to the next point is less than a quarter turn. -/
+def Fine (p : Int) (n : Nat) (P : Nat → Int) : Prop := ∀ i < n, Small p (shortStep p (P ((i + 1) % n) - P (i % n)))
+
+/-- A short leash: each point of Q is less than a quarter turn from the same point of P. -/
+def Leash (p : Int) (n : Nat) (P Q : Nat → Int) : Prop := ∀ i < n, Small p (shortStep p (Q i - P i))
+
+instance (p : Int) (n : Nat) (P : Nat → Int) : Decidable (Fine p n P) := by unfold Fine; infer_instance
+instance (p : Int) (n : Nat) (P Q : Nat → Int) : Decidable (Leash p n P Q) := by unfold Leash; infer_instance
+
+theorem mul_small {p M : Int} (hp : 0 < p) (h1 : -p < p * M) (h2 : p * M < p) : M = 0 := by
+  rcases Int.lt_trichotomy M 0 with h | h | h
+  · have := Int.mul_le_mul_of_nonneg_left (show M ≤ -1 by omega) (Int.le_of_lt hp)
+    rw [Int.mul_neg, Int.mul_one] at this; omega
+  · exact h
+  · have := Int.mul_le_mul_of_nonneg_left (show 1 ≤ M by omega) (Int.le_of_lt hp)
+    rw [Int.mul_one] at this; omega
+
+/-- One step of the leash: with all four short ways round less than a quarter turn, Q's step is P's step plus the
+    change in the leash. -/
+theorem leash_step {p P P' Q Q' : Int} (hp : 0 < p) (hs : Small p (shortStep p (P' - P)))
+    (ht : Small p (shortStep p (Q' - Q))) (hr : Small p (shortStep p (Q - P))) (hr' : Small p (shortStep p (Q' - P'))) :
+    shortStep p (Q' - Q) = shortStep p (P' - P) + (shortStep p (Q' - P') - shortStep p (Q - P)) := by
+  have e : shortStep p (Q' - Q) - (shortStep p (P' - P) + (shortStep p (Q' - P') - shortStep p (Q - P))) =
+      p * ((P' - P + p / 2) / p + (Q' - P' + p / 2) / p - (Q' - Q + p / 2) / p - (Q - P + p / 2) / p) := by
+    rw [shortStep_eq, shortStep_eq, shortStep_eq, shortStep_eq, Int.mul_sub, Int.mul_sub, Int.mul_add]; omega
+  unfold Small at hs ht hr hr'
+  generalize (P' - P + p / 2) / p + (Q' - P' + p / 2) / p - (Q' - Q + p / 2) / p - (Q - P + p / 2) / p = M at e
+  have := mul_small (M := M) hp (by omega) (by omega)
+  rw [this, Int.mul_zero] at e; omega
+
+/-- **morph**, one frame: blending a fine closed shape P to a fine closed shape Q, every point moving less than a
+    quarter turn, keeps the turn sum. -/
+theorem morph {p : Int} {n : Nat} {P Q : Nat → Int} (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q)
+    (hL : Leash p n P Q) : turnSum p n Q = turnSum p n P := by
+  let r : Nat → Int := fun j => shortStep p (Q (j % n) - P (j % n))
+  have step : ∀ i < n, shortStep p (Q ((i + 1) % n) - Q (i % n)) =
+      shortStep p (P ((i + 1) % n) - P (i % n)) + (r (i + 1) - r i) := by
+    intro i hi
+    have hm : (i + 1) % n < n := Nat.mod_lt _ (by omega)
+    have hi' : i % n = i := Nat.mod_eq_of_lt hi
+    exact leash_step hp (hP i hi) (hQ i hi) (by simp only [hi']; exact hL i hi) (hL _ hm)
+  unfold turnSum
+  rw [stepSum_congr n step, stepSum_add, stepSum_telescope r n]
+  have : r n = r 0 := by simp [r, Nat.mod_self]
+  omega
+
+/-- **morph** through keyframes: frames F 0, …, F N, each fine, each frame a short leash from the one before, keep
+    the turn sum from the first frame to the last. -/
+theorem morph_frames {p : Int} {n : Nat} (F : Nat → Nat → Int) (hp : 0 < p) :
+    ∀ N, (∀ j ≤ N, Fine p n (F j)) → (∀ j < N, Leash p n (F j) (F (j + 1))) → turnSum p n (F N) = turnSum p n (F 0)
+  | 0, _, _ => rfl
+  | N + 1, hF, hL => by
+    rw [morph hp (hF N (by omega)) (hF (N + 1) (by omega)) (hL N (by omega)),
+      morph_frames F hp N (fun j hj => hF j (by omega)) (fun j hj => hL j (by omega))]
+
+/-- The turn sum is a whole number of turns: p times an integer. -/
+theorem turnSum_whole (p : Int) (n : Nat) (P : Nat → Int) : p ∣ turnSum p n P := by
+  let q : Nat → Int := fun i => (P ((i + 1) % n) - P (i % n) + p / 2) / p
+  have h1 : ∀ i < n, shortStep p (P ((i + 1) % n) - P (i % n)) =
+      (P ((i + 1) % n) - P (i % n)) + (-(p * q i)) := by
+    intro i _; rw [shortStep_eq]; simp only [q]; omega
+  have h2 : stepSum (fun i => P ((i + 1) % n) - P (i % n)) n = 0 := by
+    have := stepSum_telescope (fun j => P (j % n)) n
+    simp only [Nat.mod_self, Nat.zero_mod, Int.sub_self] at this; exact this
+  unfold turnSum
+  rw [stepSum_congr n h1, stepSum_add, h2, Int.zero_add]
+  have neg : ∀ m, stepSum (fun i => -(p * q i)) m = p * (-(stepSum q m)) := by
+    intro m; induction m with
+    | zero => simp [stepSum]
+    | succ m ih => simp only [stepSum]; rw [ih, Int.neg_add, Int.mul_add]; simp [Int.mul_neg]
+  rw [neg]; exact Int.dvd_mul_right p _
+
+/-- Turning every point by the same amount c keeps the turn sum exactly, however far it turns. -/
+theorem morph_turn (p : Int) (n : Nat) (P : Nat → Int) (c : Int) :
+    turnSum p n (fun i => P i + c) = turnSum p n P := by
+  unfold turnSum; congr 1; funext i; congr 1; dsimp only; omega
+
+section Examples
+
+-- A loop once round zero, read on a circle of 16 steps: six points, steps 3, 2, 3, 3, 2, 3. Its turn sum is 16:
+-- one turn.
+example : turnSum 16 6 (fun i => [0, 3, 5, 8, 11, 13].getD i 0) = 16 := by decide
+
+-- The same loop pushed out of shape (two points moved by 1 step, a sixteenth of a turn) still turns once.
+example : turnSum 16 6 (fun i => [0, 3, 6, 8, 10, 13].getD i 0) = 16 := by
+  rw [morph (P := fun i => [0, 3, 5, 8, 11, 13].getD i 0) (by decide) (by decide) (by decide) (by decide)]; decide
+
+end Examples
+
+end Moves.Animate

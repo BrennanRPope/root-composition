@@ -36,6 +36,7 @@ def moveTable : List (String × String × Nat) := [
   ("solve [query]", "first | (apply Moves.solve <;> first | assumption | grind) | (rw [Moves.solve] <;> grind)", 2),
   ("unnest [camera]", "first | (apply Moves.Veneer.unnest_fold <;> first | assumption | grind) | (rw [Moves.Veneer.unnest_fold] <;> grind) | (apply Moves.Veneer.unnest_blocks <;> first | assumption | grind) | (rw [Moves.Veneer.unnest_blocks] <;> grind)", 2),
   ("probe [query]", "first | (apply Moves.Veneer.probe <;> first | assumption | grind) | (rw [Moves.Veneer.probe] <;> grind) | (apply Moves.Veneer.probe_wall <;> first | assumption | grind) | (rw [Moves.Veneer.probe_wall] <;> grind)", 2),
+  ("morph [query]", "first | (apply Moves.Animate.morph <;> first | assumption | grind) | (rw [Moves.Animate.morph] <;> grind) | (apply Moves.Animate.morph_frames <;> first | assumption | grind) | (rw [Moves.Animate.morph_frames] <;> grind)", 2),
   ("moves_normalize [camera]", "(moves_normalize <;> first | circ_ac | grind)", 1),
   ("absorb [query]", "first | (apply Moves.absorb <;> first | assumption | grind) | (rw [Moves.absorb] <;> grind)", 1),
   ("flatten [camera]", "first | (apply Moves.flatten <;> first | assumption | grind) | (rw [Moves.flatten] <;> grind) | (apply Moves.iter_add <;> first | assumption | grind) | (rw [Moves.iter_add] <;> grind)", 1),
@@ -47,6 +48,7 @@ def moveTable : List (String × String × Nat) := [
   ("zip [camera]", "first | (apply Moves.Veneer.zip_fold' <;> first | assumption | grind) | (rw [Moves.Veneer.zip_fold'] <;> grind) | (apply Moves.Borrowed.zip_fold <;> first | assumption | grind) | (rw [Moves.Borrowed.zip_fold] <;> grind)", 1),
   ("guard [query]", "first | (apply Moves.Borrowed.guard_fold <;> first | assumption | grind) | (rw [Moves.Borrowed.guard_fold] <;> grind) | (apply Moves.Borrowed.guard_off_wall <;> first | assumption | grind) | (rw [Moves.Borrowed.guard_off_wall] <;> grind) | (apply Moves.Borrowed.guard_pos_slope <;> first | assumption | grind) | (rw [Moves.Borrowed.guard_pos_slope] <;> grind)", 1),
   ("scan [query]", "first | (apply Moves.Veneer.scan_guard <;> first | assumption | grind) | (rw [Moves.Veneer.scan_guard] <;> grind) | (apply Moves.Veneer.scan_guard' <;> first | assumption | grind) | (rw [Moves.Veneer.scan_guard'] <;> grind)", 1),
+  ("unwrap [camera]", "first | (apply Moves.Animate.unwrap <;> first | assumption | grind) | (rw [Moves.Animate.unwrap] <;> grind) | (apply Moves.Animate.unwrap_walk <;> first | assumption | grind) | (rw [Moves.Animate.unwrap_walk] <;> grind)", 1),
   ("by_numbers [camera]", "(by_numbers <;> grind)", 0),
   ("swap_middle [camera]", "first | (apply Moves.swap_middle <;> first | assumption | grind) | (rw [Moves.swap_middle] <;> grind)", 0),
   ("undo test [query]", "first | (apply Moves.undoes_iff <;> first | assumption | grind) | (rw [Moves.undoes_iff] <;> grind)", 0),
@@ -65,6 +67,8 @@ def moveTable : List (String × String × Nat) := [
   ("halve [camera]", "first | (apply Moves.Borrowed.halve <;> first | assumption | grind) | (rw [Moves.Borrowed.halve] <;> grind)", 0),
   ("decline [query]", "first | (apply Moves.Borrowed.decline_some <;> first | assumption | grind) | (rw [Moves.Borrowed.decline_some] <;> grind) | (apply Moves.Borrowed.decline_none <;> first | assumption | grind) | (rw [Moves.Borrowed.decline_none] <;> grind)", 0),
   ("unroll [query]", "first | (apply Moves.Borrowed.unroll_add <;> first | assumption | grind) | (rw [Moves.Borrowed.unroll_add] <;> grind) | (apply Moves.Borrowed.unroll_stretch <;> first | assumption | grind) | (rw [Moves.Borrowed.unroll_stretch] <;> grind) | (apply Moves.Borrowed.guard_unroll <;> first | assumption | grind) | (rw [Moves.Borrowed.guard_unroll] <;> grind)", 0),
-  ("swizzle [camera]", "first | (apply Moves.Borrowed.swizzle_twice <;> first | assumption | grind) | (rw [Moves.Borrowed.swizzle_twice] <;> grind) | (apply Moves.Borrowed.swizzle_size <;> first | assumption | grind) | (rw [Moves.Borrowed.swizzle_size] <;> grind) | (apply Moves.Borrowed.swizzle_cmul <;> first | assumption | grind) | (rw [Moves.Borrowed.swizzle_cmul] <;> grind)", 0)]
+  ("swizzle [camera]", "first | (apply Moves.Borrowed.swizzle_twice <;> first | assumption | grind) | (rw [Moves.Borrowed.swizzle_twice] <;> grind) | (apply Moves.Borrowed.swizzle_size <;> first | assumption | grind) | (rw [Moves.Borrowed.swizzle_size] <;> grind) | (apply Moves.Borrowed.swizzle_cmul <;> first | assumption | grind) | (rw [Moves.Borrowed.swizzle_cmul] <;> grind)", 0),
+  ("slide [camera]", "first | (apply Moves.Animate.slide_by_stretch <;> first | assumption | grind) | (rw [Moves.Animate.slide_by_stretch] <;> grind) | (apply Moves.Animate.slide_to_wall <;> first | assumption | grind) | (rw [Moves.Animate.slide_to_wall] <;> grind)", 0),
+  ("zoom [camera]", "first | (apply Moves.Animate.zoom <;> first | assumption | grind) | (rw [Moves.Animate.zoom] <;> grind)", 0)]
 
 end Moves.TryMoves

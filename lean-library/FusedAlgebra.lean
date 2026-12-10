@@ -15,6 +15,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
 import FusedAlgebra.Foundations.Lean_9_2_5__TryMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
+import FusedAlgebra.Foundations.Lean_9_2_5_1__Animate
 import FusedAlgebra.Foundations.Lean_9_2_5__MoveExamples
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano

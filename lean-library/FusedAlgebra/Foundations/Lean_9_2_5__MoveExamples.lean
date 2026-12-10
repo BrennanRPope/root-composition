@@ -26,11 +26,12 @@ import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
 import FusedAlgebra.Foundations.Lean_9_2_5__TryMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
+import FusedAlgebra.Foundations.Lean_9_2_5_1__Animate
 
 namespace Moves.Examples
 
 open CircleOp SlopeIntercept Lean.Grind Moves Moves.Shortcuts Moves.Borrowed Moves.TryMoves Moves.CameraQuery
-  Moves.Veneer
+  Moves.Veneer Moves.Animate
 
 -- The tactics, in the measured order (page 9.2.5, Try-list).
 
@@ -218,5 +219,18 @@ example (k : Int) (s : Nat → Int) (m n : Nat) : unroll k s (m + n) = circK k (
 
 -- move: swizzle | camera | candidate | Moves.Borrowed.swizzle_twice, Moves.Borrowed.swizzle_size, Moves.Borrowed.swizzle_cmul, def:swizzle
 example (z w : Rat × Rat) : swizzle (cmul z w) = cmul (swizzle z) (conj w) := swizzle_cmul z w
+
+-- move: slide | camera | candidate | Moves.Animate.slide_by_stretch, Moves.Animate.slide_to_wall
+example (k a b : Int) : circK k a b = b + a * (1 + k * b) := slide_by_stretch k a b
+
+-- move: zoom | camera | candidate | Moves.Animate.zoom
+example (a b : Int) : 2 * circK 6 a b = circK 3 (2 * a) (2 * b) := zoom 6 3 2 a b (by decide)
+
+-- move: unwrap | camera | candidate | Moves.Animate.unwrap, Moves.Animate.unwrap_walk, def:shortStep
+example : shortStep 12 (13 % 12 - 11 % 12) = 13 - 11 := unwrap (by decide) (by decide)
+
+-- move: morph | query | candidate | Moves.Animate.morph, Moves.Animate.morph_frames, def:turnSum
+example (p : Int) (n : Nat) (P Q : Nat → Int) (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q)
+    (hL : Leash p n P Q) : turnSum p n Q = turnSum p n P := morph hp hP hQ hL
 
 end Moves.Examples
