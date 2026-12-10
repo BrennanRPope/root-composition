@@ -38,7 +38,9 @@ the idea was already in print, so that nobody reads a match with the literature 
   is standard math, but lifting the shape link to turn and stretch gave a clean identity: along the ray the curvature
   is the stretch times cos(2 × turn), and the turn at the saddle is exactly the ray's angle off steepest descent
   (checked to 14 digits; proved on paper). It costs a little looseness (0.73 against 0.59 at p = 4). The other links
-  are not done yet.
+  are not done yet. On "Keep going" he added: "If you see common chains of operations we may want to name them and
+  create shortcuts like you would in programming". Three chains recurred in the links (lift-and-join, bend, one hump)
+  and are listed on the page as candidate shortcuts; two links got proved and the far tail is still open.
 - *Known math:* Rouché's theorem and Euler's Beta integral are classical; this comparison for this problem is ours as
   far as we know (not searched).
 

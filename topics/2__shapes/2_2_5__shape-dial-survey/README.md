@@ -1805,12 +1805,48 @@ the cosine of twice the turn. The remaining links are one-variable bounds; none 
   is three factors, each a link); bound x₁ with digamma bounds; bound e^(Re X) and the flat leg; then read off the
   smallest p that the chain clears.
 
+**The links (Dec 10, later).** Brennan: "Keep going", and "If you see common chains of operations we may want to name
+them and create shortcuts like you would in programming". **Short answer: two links are proved, one is proved except
+for a two-variable inequality that holds with room to spare, and the last one, the far tail of the remainder, broke
+twice and is not done.**
+- *Link 2, the main term from below: proved.* The exact Stirling ratio is three factors, so it is itself a chain, read
+  at k = −1. The first two together are at least e^(−1/(12a(a−1))), from the series
+  (z + ½)·log(1 + 1/z) = 1 + Σ_(k≥2) (−1)^k (k − 1)/(2k(k + 1))·z^(−k). The third is at least
+  e^(−1/(6(r+1)) − 1/(6(a+1))), from the classical bound on Binet's function, |μ(w)| ≤ sec²(½ arg w)/(12|w|) (cited,
+  DLMF 5.11.ii). So |m̂| is at least 0.91 of its Gaussian size for every s once p ≥ 50. The check finds the bound
+  tight only far out in s, where both sides tend to 1 (true size over bound at least 1.0000025).
+- *Link 3, the digamma term: proved.* The mean minus the saddle is D(a + is) − D(1 + is) + 1/(1 + is), where
+  D(w) = ψ(1 + w) − log w. Binet's second formula (cited) gives |D(w) − 1/(2w)| ≤ 1/(12·Re w·|w|), because
+  |t² + w²| ≥ Re w·|w|. So |x₁| ≤ (√(log²a + π²/4)/p)·(13/12 + 1/(12a)), about 1.1·log p/p (0.09 at p = 50; the true
+  largest value on the grid is 0.035). *Miss, kept:* the first try left out the 1/(1 + is) term, the same shift that
+  puts a Gamma distribution's mean one unit past its mode, and the check caught it (bound below truth by a factor 12).
+- *Link 1, one hump along the ray: proved except one inequality.* Past the saddle the slope stays negative while the
+  turn of V stays under π − ε. The turn's rate is bounded through |Im(z coth z)| ≤ [|y|(sinh 2x − 2x) + x(2|y| −
+  sin 2|y|)]/(2 sinh²x + 2 sin²y). *Miss, kept:* the first version of that bound, |y| coth x, was off by a factor
+  4800 at large s, where z is almost purely imaginary. The closed form that results is turn ≤ |Im u| at ρ_e +
+  min((λ_e − 1)x₁y₁, ζ(3)·tan³|θ|). On a grid from p = 50 to 10³⁰ it uses at most 0.637 of the room, and that 0.637 is
+  2/π: far out in s, |Im u| at ρ_e tends to exactly 2q/(q + 2). Proving that two-variable inequality for every (q, s)
+  is what's left. It has a closed form, |Im u(ρ_e)| = (Δ/L)·log(1 + q·R/(L + sΔ)), with L = Re u\* and Δ = −Im u\*.
+- *Link 4, the remainder over the ray: near the saddle done, far tail not.* Near the saddle, the curvature identity
+  gives Gaussian bounds in closed form on both sides, and they come out tiny (under 10⁻⁴ wherever they ran at p = 50).
+  The far tail broke twice. (1) Holding the integrand at its window-edge level until the slope bound starts gave
+  infinity once s is past about p²; fixed by integrating the slope bound φ′ ≤ −(C + sS) + q/(e^(ρC) − 1) in closed
+  form from the window edge on. (2) The growth bound on Re X from |g′(u)| ≤ |u|/p is too crude far out: at small s the
+  ray is very long and the bound beats the decay. The fix is to track Re X's own slope,
+  s·e^(−ρC/p)·sin(ρS/p − |θ|), which is negative until ρS/p passes |θ|. That is the cancellation the flat turn uses,
+  so the tail and the flat leg should be bounded together. Not done.
+- *Repeated chains, as candidate shortcuts* (for the proof-language page, 9.2.5). Three came up more than once:
+  **lift-and-join** (take the log, bound turn and stretch apart, join the pieces at k = ±1: used for the error, for
+  the Stirling factors and for V); **bend** (along a ray, curvature = stretch × cos(2 × turn) for a sinh-type factor,
+  so a turn bound is a curvature bound); **one hump** (the slope's sign from a one-way turn plus a monotone stretch:
+  used on both sides of the saddle). Not yet written into the proof language.
+
 **Assumptions.** p > 1, 0 < a < p, a and p real. Steps 2, 3 and 5 use classical tools that are cited, not proved here:
 the argument principle and Hurwitz's theorem, and Watson's lemma for the endpoint sizes. Step 1 is the Lean theorem.
 Step 4 is checked numerically only (Gauss–Jacobi quadrature, y ≤ 400), except for whole-number p ≤ 6 and
 whole-number a ≤ p, where it is proved on paper from the Lean model energy plus three cited classical facts: Laguerre's
 form of Gauss–Lucas, Hurwitz's theorem, and de Branges's description of the Pólya class as limits of polynomials (with
-the Phragmén–Lindelöf principle for the step from the axis to the half-plane). That paper proof is not in Lean. The step down in a (B8) is likewise a paper proof (one integration by parts plus the same Gauss–Lucas fact); fractional a in the top strip is checked numerically only. The helix comparison (B10) is numerical: Gauss–Jacobi quadrature over a finite stretch of the axis (y ≤ 15p), with the far-out part argued from the endpoint terms (Watson's lemma), not proved; the universal-factor statement is taken from the literature. The Gamma comparison (B11) is numerical too (y ≤ 20p, plus exact-series spot checks far out); its zero-freeness uses only classical facts about Euler's Gamma function, cited, not in Lean. The disc bound for 8 ≤ p ≤ 50 (`gamma_rouche_cert.py`) is computer-assisted: ball arithmetic (Arb through python-flint), with certified integrals at box centres and Riemann upper sums for the bounds across each box, plus hand-derived far bounds; it trusts Arb and python-flint, and cites Phragmén–Lindelöf, the maximum principle, Stirling-type bounds for Gamma and ψ(u) < log u − 1/(2u). None of it is in Lean. The large-p limit ("Every p at once") uses Laplace's method, cited, for each fixed σ; its disc condition is checked in interval arithmetic plus hand bounds at the two ends; the absolute-value test along the saddle path is numerical (floating point) only. The one-ray bound ("Toward a hand proof", `gamma_ray.py`) is numerical too (floating-point quadrature on a 50-point grid of s), not interval arithmetic and not yet a paper proof. The chain form's curvature identity and A(1) = −δ are proved on paper (short computations) and checked numerically (`gamma_chain.py`); the right-side turn bound and the remaining links are not proved.
+the Phragmén–Lindelöf principle for the step from the axis to the half-plane). That paper proof is not in Lean. The step down in a (B8) is likewise a paper proof (one integration by parts plus the same Gauss–Lucas fact); fractional a in the top strip is checked numerically only. The helix comparison (B10) is numerical: Gauss–Jacobi quadrature over a finite stretch of the axis (y ≤ 15p), with the far-out part argued from the endpoint terms (Watson's lemma), not proved; the universal-factor statement is taken from the literature. The Gamma comparison (B11) is numerical too (y ≤ 20p, plus exact-series spot checks far out); its zero-freeness uses only classical facts about Euler's Gamma function, cited, not in Lean. The disc bound for 8 ≤ p ≤ 50 (`gamma_rouche_cert.py`) is computer-assisted: ball arithmetic (Arb through python-flint), with certified integrals at box centres and Riemann upper sums for the bounds across each box, plus hand-derived far bounds; it trusts Arb and python-flint, and cites Phragmén–Lindelöf, the maximum principle, Stirling-type bounds for Gamma and ψ(u) < log u − 1/(2u). None of it is in Lean. The large-p limit ("Every p at once") uses Laplace's method, cited, for each fixed σ; its disc condition is checked in interval arithmetic plus hand bounds at the two ends; the absolute-value test along the saddle path is numerical (floating point) only. The one-ray bound ("Toward a hand proof", `gamma_ray.py`) is numerical too (floating-point quadrature on a 50-point grid of s), not interval arithmetic and not yet a paper proof. The chain form's curvature identity and A(1) = −δ are proved on paper (short computations) and checked numerically (`gamma_chain.py`); links 2 and 3 are proved on paper with cited classical bounds (Binet, DLMF 5.11.ii); link 1 is proved except one two-variable inequality, checked on a grid only (`gamma_links.py`); the far tail of link 4 is not bounded.
 
 **Known vs new.** Counting zeros by continuation and boundary winding is classical. Reducing this Lee–Yang cutoff to
 a one-way winding of V on the imaginary axis, and the pattern that the winding is slowest at the start, are ours as
@@ -1946,6 +1982,7 @@ rising-multiplier miss, the step down in a, what fractional a ran into, the heli
 - `gamma_limit.py`, `gamma_limit_output.txt`: the large-p limit of the disc ratio (section N3, "Every p at once: the limit"): the interval check of e^stretch < 2 cos(turn) for every σ, certified finite-p values against the limit, and the numerical absolute-value test along the saddle path; a few seconds, run by hand.
 - `gamma_ray.py`, `gamma_ray_output.txt`: the one-ray size-only bound with the e^Z comparator (section N3, "Toward a hand proof: one ray"); floating point only; several minutes, run by hand.
 - `gamma_chain.py`, `gamma_chain_output.txt`: checks for the chain form (the chain lemma at k = ±1, A(1) = −δ, the curvature identity); mpmath, seconds.
+- `gamma_links.py`, `gamma_links_output.txt`: checks for links 1 to 3 of the chain (turn bound past the saddle, the Stirling chain for the main term, the digamma term); mpmath, about a minute.
 - `gamma_rouche_cert.py`, `gamma_rouche_cert.json`, `gamma_rouche_cert_output.txt`: the certified disc bound |Φ − K| < |K| on the imaginary axis for 8 ≤ p ≤ 50 and p − 1 ≤ a ≤ p (section N3, "A proof up to p = 50"); about 35 minutes on 4 cores, run by hand, not in CI; `--quick` reruns a few boxes and far cells in seconds, `--far` rechecks every far threshold in about a minute; one saved line per slab in `gamma_rouche_slabs/`.
 - `zero_curve_check.py` → `zero_curve_check_output.txt`: where the slope transform's zeros sit, against the curve (3 checks). `figures_zero_curve.py` → `figures/fig32-lee-yang-zero-curve.png`.
 - `hb_ineq_check.py` → `hb_ineq_check_output.txt`: the Hermite–Biehler inequality on a grid (2 checks). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangHB.lean`: the holding half from that inequality, in Lean.

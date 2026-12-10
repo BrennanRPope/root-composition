@@ -1,0 +1,5 @@
+Link 1: max of turn bound / (pi - eps) = 0.6366 (need < 1)
+Link 1: max of |Im u| at rho_e / pi = 0.6366 (need <= 1)
+Link 2: min of true size / lower bound = 1.0000025 (need >= 1)
+Link 3: min of bound / true |ubar - u*| = 1.01053 (need >= 1)
+Link 3: largest x1 bound on the grid, p >= 50 = 0.03495
