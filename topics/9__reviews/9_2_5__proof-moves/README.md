@@ -527,7 +527,8 @@ with the operation as the combining step where there is one (`fold` is `List.fol
 `fold_is_chain`). Each is a candidate at 0 uses with an example in the table below. The facts that make them moves:
 `map_fold` (a map that carries one dial's operation to another's and 0 to 0 can be done before or after the fold),
 `filter_guard` and `scan_guard` (a property that holds at 0 and survives the operation survives the filter or every
-running total), `zip_fold'` (zipping two lists and folding equals folding each and combining). In
+running total), `zip_fold'` (zipping two lists and folding equals folding each and combining). From the LINQ survey on 9.2.5.1, **unnest** (SelectMany, Brennan's pick, Dec 10) is `List.flatMap`, and
+`unnest_fold` says a chain of chains is one chain. In
 [`Lean_9_2_5_1__Candidates.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Candidates.lean),
 namespace `Moves.Veneer`.
 
@@ -564,13 +565,13 @@ declarations left out.
 | stretch | query | move | 15 | `example (k a b : Int) : stretch (lift k a ⊚ lift k b) = (1 + k * a) * (1 + k * b) := by rw [stretch_comp, stretch_lift, stretch_lift]` |
 | compose rules | camera | move | 15 | `example (k a b : Int) : circK k a b = circK k b a := compose_comm k a b` |
 | regroup | camera | move | 9 | `example (f g h : Aff Int) : (f ⊚ g) ⊚ h = f ⊚ (g ⊚ h) := regroup f g h` |
+| fold | camera | candidate | 9 | `example (a b c d : Int) : fold 2 ([a, b] ++ [c, d]) = circK 2 (fold 2 [a, b]) (fold 2 [c, d]) := by rw [fold_is_chain, fold_is_chain, fold_is_chain]; exact fold_append 2 _ _` |
 | set the stretch aside | camera | candidate | 8 | `example (r x y : Rat) (hr : 0 < r) (h : 0 < x) : 0 < (scale r (x, y)).1 := by set_stretch_aside; exact h` |
 | stretch_compose | query | move | 8 | `example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := stretch_compose k a b` |
 | by_lines | camera | tactic | 7 | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := by by_lines` |
 | by_lift | camera | move | 7 | `example (k a b : Int) (h : lift k a = lift k b) : a = b := by_lift h` |
 | read | query | move | 6 | `example (k a : Int) : read (lift k a) = a := read_lift k a` |
 | turn | camera | move | 5 | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := turn_turn k c d v` |
-| fold | camera | candidate | 5 | `example (a b c d : Int) : fold 2 ([a, b] ++ [c, d]) = circK 2 (fold 2 [a, b]) (fold 2 [c, d]) := by rw [fold_is_chain, fold_is_chain, fold_is_chain]; exact fold_append 2 _ _` |
 | swap | camera | move | 4 | `example (k a b : Int) : lift k a ⊚ lift k b = lift k b ⊚ lift k a := swap k a b` |
 | circ_ac | camera | tactic | 3 | `example (k a b c : Int) : circK k a (circK k b c) = circK k c (circK k b a) := by circ_ac` |
 | carry | both | tactic | 3 | `example (k a b : Int) : stretch (lift k (circK k a b)) = stretch (lift k a) * stretch (lift k b) := by carry` |
@@ -581,6 +582,7 @@ declarations left out.
 | collapse | camera | move | 2 | `example (f : Aff Int) : Aff.id ⊚ f = f := collapse_left f` |
 | apply | query | move | 2 | `example (k a b : Int) : circK k a b = (lift k a).apply b := compose_apply k a b` |
 | solve | query | move | 2 | `example (f : Aff Rat) (c : Rat) (h : stretch f ≠ 0) : f.apply ((c - read f) / stretch f) = c := solve f c h` |
+| unnest | camera | candidate | 2 | `example (k a b c d e : Int) : fold k (unnest id [[a, b], [c], [d, e]]) = fold k [fold k [a, b], fold k [c], fold k [d, e]] := unnest_fold k id _` |
 | moves_normalize | camera | tactic | 1 | `example (a b : Int) : circ a b = circK 1 a b := by moves_normalize` |
 | absorb | query | move | 1 | `example (k a b : Int) (h : stretch (lift k a) = 0) : circK k a b = a := absorb h b` |
 | flatten | camera | move | 1 | `example (k a : Int) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := flatten k a m n` |

@@ -179,7 +179,7 @@ Reverse, a record's `with`).
 
 | Order | Feature | Proof use here | Likely gain |
 |---|---|---|---|
-| 1 | SelectMany (flatMap; Chunk and Java's flatMap are the same) | a chain of chains is one chain: compose each block, then compose the results, equals composing everything at once | yes: block-by-block arguments (inclusion–exclusion by groups of events) in one statement; a short induction on `fold_append` |
+| 1 | SelectMany (flatMap; Chunk and Java's flatMap are the same): **built as `unnest`** (below) | a chain of chains is one chain: compose each block, then compose the results, equals composing everything at once | yes: block-by-block arguments (inclusion–exclusion by groups of events) in one statement; a short induction on `fold_append` |
 | 2 | Any (with the wall) | the chain lands on the wall −1/k exactly when some element does, because its slope is the product of the slopes and a product is 0 only when a factor is | yes: one global statement in place of checking each element; needs no zero divisors (whole numbers, fractions) |
 | 3 | Take and Skip; TakeWhile and SkipWhile | cut a chain at any point: chain = chain of the first part ∘ chain of the rest; TakeWhile cuts where a test first fails, such as the rising part of a one-peak list | yes: proofs that go "up to the peak, then after" (is unimodal, bound by peak) cut the chain once, globally |
 | 4 | Partition (Java's partitioningBy, Kotlin's partition; in LINQ a GroupBy on true and false) | on one dial, a chain is the chain of the items that pass composed with the chain of those that fail | yes: separate positive and negative terms, or events and non-events, in one step |
@@ -191,6 +191,16 @@ Reverse, a record's `with`).
 | 10 | null-conditional `?.` | pass "no value" along a chain of steps | small: one theorem saying **decline** carries through **apply**; a near-duplicate of decline |
 | 11 | `let` in query syntax | name an intermediate result | notation only: Lean's `let` and `have` already do it |
 | 12 | Cast, OfType | move a list to another number system | covered: `map_fold` with the cast as the map |
+
+**Built: unnest (SelectMany).** Brennan, Dec 10, on a call, picking from this list: "I think select mini is good"
+(SelectMany). It is the move **unnest**, named for SQL's `UNNEST`, which opens a nested column into rows: `unnest f l`
+is `List.flatMap f l`, a thin veneer like map and fold. What makes it a move is `unnest_fold`: folding the unnested
+list is folding each item's block and then folding the results, so a chain of chains is one chain, for any number of
+blocks of any size (`unnest_blocks` is the same for a list of lists). It is a camera move: the value is kept, only the
+grouping into blocks changes. Proved in core Lean from `fold_append` by one induction, in
+[`Lean_9_2_5_1__Candidates.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Candidates.lean)
+(`Moves.Veneer`), with an example in the register, a use count and a place on `try_moves`' list, which closes an
+unnest goal with it. The other candidates wait for his pick.
 
 Left out on purpose: SelectMany is monadic bind for lists, but here it is only "flatten after map", with no monad in
 sight, as page 9.2.5 asks. Pattern matching (switch expressions) is the case split Brennan avoids; the one place it
@@ -205,7 +215,7 @@ belongs, picking the number system from the dial's sign, is already page
 - The links to existing moves and theorems are to Lean names on page 9.2.5 and page 0.7, which are proved.
 - The expansion formula in item 1 is checked for three elements in Lean (`dial_three`); the n-element form follows
   from 1 + k·(a ∘ b ∘ …) = (1 + k·a)(1 + k·b)… and is now in Lean (`chain_groupBy`).
-- Round 2 (LINQ, records) is a survey: the gains are judgements, none tested in Lean yet. Items 2, 4 and 5 hold on one dial over values with no zero divisors (2) or commuting values (4, 5); across dials order matters.
+- Round 2 (LINQ, records) is a survey: the gains are judgements; only SelectMany (`unnest`) is built and proved, over any commutative semiring. Items 2, 4 and 5 hold on one dial over values with no zero divisors (2) or commuting values (4, 5); across dials order matters.
 - The three families were read from what they are known for (standard library functions, SQL clauses, shader
   built-ins); no one language's documentation was quoted.
 

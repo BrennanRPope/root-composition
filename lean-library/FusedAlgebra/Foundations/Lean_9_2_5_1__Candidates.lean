@@ -309,4 +309,31 @@ theorem scan_guard {k : R} {P : R → Prop} (h : Guarded k P) :
 theorem scan_guard' {k : R} {P : R → Prop} (h : Guarded k P) (l : List R) (hl : ∀ a ∈ l, P a) :
     ∀ x ∈ scan k l, P x := scan_guard h l 0 h.1 hl
 
+/-! ### unnest (LINQ's SelectMany)
+
+Brennan, Dec 10, 2026 (call), picking from the LINQ survey on 9.2.5.1: "I think select mini is good" (SelectMany).
+`unnest f l` is `List.flatMap f l`: turn every item into a list and run the lists together, as SQL's `UNNEST` opens a
+nested column into rows. The move is that a chain of chains is one chain: compose each block, then compose the
+results, or compose everything at once. Flatten after map, with no monad. -/
+
+/-- **unnest** is `List.flatMap`: turn every item into a list, then run the lists together. -/
+abbrev unnest {α β : Type} (f : α → List β) (l : List α) : List β := List.flatMap f l
+
+/-- **unnest a list of blocks**: folding the blocks run together is folding each block, then folding the results. -/
+theorem unnest_blocks (k : R) : ∀ ls : List (List R), fold k ls.flatten = fold k (map (fold k) ls)
+  | [] => rfl
+  | l :: ls => by
+    rw [List.flatten_cons, fold_is_chain, fold_append, ← fold_is_chain, ← fold_is_chain, unnest_blocks k ls]
+    rfl
+
+/-- **unnest**: a chain of chains is one chain. Folding the unnested list is folding each item's block, then folding
+    the results; one statement for any number of blocks of any size. -/
+theorem unnest_fold {α : Type} (k : R) (f : α → List R) (l : List α) :
+    fold k (unnest f l) = fold k (map (fun x => fold k (f x)) l) := by
+  show fold k (List.flatMap f l) = _
+  rw [List.flatMap_def, unnest_blocks]; show fold k (List.map (fold k) (List.map f l)) = _; rw [List.map_map]; rfl
+
+example (a b c d e : Int) : fold 2 (unnest id [[a, b], [c], [d, e]]) = fold 2 [fold 2 [a, b], fold 2 [c], fold 2 [d, e]] :=
+  unnest_fold 2 id _
+
 end Moves.Veneer

@@ -184,6 +184,10 @@ example (l : List Rat) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : 0 ≤ chain (-1
 example (l : List Rat) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : ∀ x ∈ scan (-1) l, 0 ≤ x ∧ x ≤ 1 :=
   scan_guard' guard_chance l hl
 
+-- move: unnest | camera | candidate | Moves.Veneer.unnest_fold, Moves.Veneer.unnest_blocks, def:unnest
+example (k a b c d e : Int) : fold k (unnest id [[a, b], [c], [d, e]]) = fold k [fold k [a, b], fold k [c], fold k [d, e]] :=
+  unnest_fold k id _
+
 -- move: pin | query | candidate | Moves.Borrowed.pin
 example (k a : Rat) (hk : k ≠ 0) : (lift k a).apply (-1 / k) = -1 / k := pin k a hk
 
