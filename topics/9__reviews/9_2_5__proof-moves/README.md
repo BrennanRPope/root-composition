@@ -565,6 +565,13 @@ column names those moves. The levels say how each move is proved here, so the op
 proved through the lift, sit above the lift; the lift, fold, regroup, setting the stretch aside, `circ_ac` and the
 other level-0 moves are the floor. On Dec 10 the levels run from 0 to 4: `by_lines`, `by_slopes` and the guard family
 (`filter`, `scan`, `clamp`, `unroll`) are the highest.
+The model is Three.js over WebGL: Three.js gives simple objects (a mesh, a camera) built from WebGL's lower calls, and
+our level-0 moves play WebGL's part.
+
+**A picture you can work (intuition).** Brennan, Dec 10 (call): "I've even thought that proofs could be something you
+have a graphical user interface for." Recorded in [docs/INTUITIONS.md](../../../docs/INTUITIONS.md); not built. Prior
+art: Lean 4's ProofWidgets library draws pictures and controls inside the editor, so a move could one day show its
+camera or its helix while the proof is written.
 
 <!-- moves:begin (written by tools/move_counts.py) -->
 

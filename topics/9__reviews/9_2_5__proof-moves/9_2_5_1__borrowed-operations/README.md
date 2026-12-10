@@ -251,22 +251,47 @@ keep needing.
 
 ### Candidates, likeliest first
 
-| Order | Feature | Proof use here | Likely gain |
-|---|---|---|---|
-| 1 | lerp, mix | every composition is a slide toward the wall: a ∘ b = mix(b, −1/k, −k·a), that is b moved the fraction −k·a of the way to −1/k (k ≠ 0, over the fractions) | yes: names the picture behind **pin** (each line scales about the wall); an exact one-line fact |
-| 2 | zoom (camera scale) | scaling everything by s turns dial k into dial k/s: s·(a ∘ₖ b) = (s·a) ∘ₖ/ₛ (s·b). Already a library theorem, `dial_rescale` (pages 5.5.2 and 5.2.4), not yet a move | yes: a proof on dial 1 covers every nonzero dial, one proof for the whole range of dials |
-| 3 | keyframes and tweening, read as a deformation | move one path into another in steps, checking at each step that no zero crosses the path; then both turn the same number of times (the discrete form of the argument principle's homotopy step) | yes, the biggest prize: it is the step the Lee–Yang race and the helix comparison keep reaching for. Needs a step-by-step turn count in core Lean; the smooth form needs Mathlib |
-| 4 | easing curves (ease-in, ease-out, smoothstep) | a change of clock: running the same path at another speed keeps where it starts, where it ends and how often it turns | maybe-yes: lets a proof pick the clock that suits it, such as time read along the helix |
-| 5 | reflect | the element −2/k is the mirror at the wall: (−2/k) ∘ x = −2/k − x, and doing it twice gives 0 | maybe: names the flip that sign arguments use |
-| 6 | blending (skeletal skinning, morph targets) | a weighted average of lines on one dial, with weights adding to 1, is the line of the weighted average | maybe: averages of moves, which ties to the hope that we see averages ("the aggregates") |
-| 7 | look-at (recentre the camera) | shift so the wall sits at 0; every lift on the dial becomes a plain scale by its slope | maybe: overlaps **pin** and setting the stretch aside |
-| 8 | flow (particles following a velocity field) | the climb run for a fraction of a step: the slope raised to a power t | maybe: needs powers and logs (Mathlib), beside slerp |
-| 9 | frustum, projection matrix | the maps x ↦ (a·x + b)/(c·x + d), of which our lines are the case c = 0; the wall goes to infinity | maybe: a bigger family than the operation, so it would be a borrowed tool, not a move of ours |
-| 10 | barycentric coordinates | a point as weights that add to 1 | maybe: the same averages as blending |
-| 11 | Bézier curves (de Casteljau) | a curve built from repeated lerps; its weights (Bernstein) sit beside the layers of GROUP BY | maybe: a lead to look at, not a known gain |
+Brennan, Dec 10, on the call: "I definitely wanna look at Three.js as a very fertile ground for us to look find
+ideas." So the list walks the Three.js documentation by section (Geometries, Cameras, Math, Curves, Animation, the
+Object3D scene graph) and gives each candidate its Three.js name beside our proposed verb. The verbs are proposals,
+to be settled when one is built: slide, mirror and wind are already Lean names on other pages (0.3.3, 4.1.5, 2.1.1),
+so those three would need another verb or a namespace, checked against docs/NAMING-COLLISIONS.md.
 
-Left out: splines and clipping, which work piece by piece by design and so go against the rule of one global proof;
-inverse kinematics, which is **solve** run many times.
+| Order | Our verb (proposed) | Three.js name | Proof use here | Likely gain |
+|---|---|---|---|---|
+| 1 | slide | `MathUtils.lerp`, `Vector3.lerp` | every composition is a slide toward the wall: a ∘ b = mix(b, −1/k, −k·a), b moved the fraction −k·a of the way to −1/k (k ≠ 0, over the fractions) | yes: names the picture behind **pin** (each line scales about the wall); an exact one-line fact |
+| 2 | zoom | `PerspectiveCamera.zoom`, `Object3D.scale` | scaling everything by s turns dial k into dial k/s: s·(a ∘ₖ b) = (s·a) ∘ₖ/ₛ (s·b). Already a library theorem, `dial_rescale` (pages 5.5.2 and 5.2.4), not yet a move | yes: a proof on dial 1 covers every nonzero dial, one proof for the whole range of dials |
+| 3 | morph | `KeyframeTrack` with an `Interpolant`; `AnimationAction.crossFadeTo` | move one path into another over time, checking that no zero ever crosses the path; then both turn the same number of times (the homotopy step of the argument principle, here in steps) | yes, the biggest prize: it is the step the Lee–Yang race and the helix comparison keep reaching for. Needs a step-by-step turn count in core Lean; the smooth form needs Mathlib |
+| 4 | unwrap | `MathUtils.euclideanModulo` (wraps), `Cylindrical` | the angle wrapped onto the circle versus unwrapped along the helix: counting turns is reading the unwrapped angle, which is the helix lift | yes: names the picture of Brennan's default proof model (track the turning along the helix) as one move |
+| 5 | retime | `Curve.getUtoTmapping`, `AnimationAction.timeScale`, `MathUtils.smoothstep` | a change of clock: running the same path at another speed keeps where it starts, where it ends and how often it turns | maybe-yes: lets a proof pick the clock that suits it, such as time read along the helix |
+| 6 | mirror | `Vector3.reflect` | the element −2/k is the mirror at the wall: (−2/k) ∘ x = −2/k − x, and doing it twice gives 0 | maybe: names the flip that sign arguments use |
+| 7 | blend | `AnimationMixer` weights, `Mesh.morphTargetInfluences` | a weighted average of lines on one dial, with weights adding to 1, is the line of the weighted average | maybe: averages of moves, which ties to the hope that we see averages ("the aggregates") |
+| 8 | wind | `TorusKnotGeometry(p, q)` | a path that winds p times one way and q times the other: two turn counts at once | maybe: a lead for counting windings on a torus or in two variables |
+| 9 | sweep | `TubeGeometry` along a `Curve` | draw a tube along a path with its turning frame: the helix lift drawn as a solid | maybe: a picture and a way to draw proofs more than a step |
+| 10 | recentre | `Object3D.lookAt`, `Object3D.worldToLocal` | shift so the wall sits at 0; every lift on the dial becomes a plain scale by its slope | maybe: overlaps **pin** and setting the stretch aside |
+| 11 | spin | `LatheGeometry` | turn a profile about an axis: a fact about the profile holds all the way round, since turning keeps sizes | maybe |
+| 12 | flow | `AnimationAction` run continuously; the climb at a fractional step | the climb run for a fraction of a step: the slope raised to a power t | maybe: needs powers and logs (Mathlib), beside slerp |
+| 13 | project | `PerspectiveCamera.projectionMatrix`, `Frustum` | the maps x ↦ (a·x + b)/(c·x + d), of which our lines are the case c = 0; the wall goes to infinity | maybe: a bigger family than the operation, so a borrowed tool, not a move of ours |
+| 14 | weigh | `Triangle.getBarycoord` | a point as weights that add to 1 | maybe: the same averages as blending |
+| 15 | curve | `CubicBezierCurve`, `QuadraticBezierCurve` (de Casteljau) | a curve built from repeated lerps; its weights (Bernstein) sit beside the layers of GROUP BY | maybe: a lead to look at, not a known gain |
+
+Also already here, from the Three.js sections: `OrthographicCamera` is setting the stretch aside (perspective to
+orthographic); `Matrix4.multiply` is compose and `Matrix4.invert` is **shrink**; `Spherical` is the polar form;
+`MathUtils.clamp` is **clamp**; `MathUtils.mapLinear` is a lift through two points and `MathUtils.inverseLerp` is
+**solve**; `Ray.intersectPlane` is **solve**; `Object3D.matrixWorld` is a **fold** down the scene graph; and the
+containment tests of `Box3`, `Sphere` and `Frustum` (ruling a region out with a simple shape) are what **bracket**
+does on an interval.
+
+Left out: most of the geometries (`BoxGeometry`, `CapsuleGeometry`, `CircleGeometry`, `ConeGeometry`,
+`CylinderGeometry`, the polyhedra, `PlaneGeometry`, `ExtrudeGeometry`, `EdgesGeometry`, `WireframeGeometry`), which are
+shapes to draw with no proof step found yet; splines (`CatmullRomCurve3`, `SplineCurve`), `DiscreteInterpolant` and
+clipping, which work piece by piece by design and so go against the rule of one global proof; `Euler` angles, whose
+gimbal lock is why turns go through quaternions; `Color`, the cube, array and stereo cameras, and inverse kinematics
+(**solve** run many times). `SphericalHarmonics3` (an expansion in harmonics) may be worth a look later.
+
+**Levels, the Three.js way.** Three.js is a simpler layer over WebGL: a `Mesh` or a `PerspectiveCamera` is built from
+WebGL's buffers and matrices. Page 9.2.5 now gives every move a level read off what it is built on, level 0 being the
+moves built on the operation alone; that is the same layering, with our level-0 moves in WebGL's place.
 
 ## Assumptions
 
@@ -277,7 +302,7 @@ inverse kinematics, which is **solve** run many times.
 - The expansion formula in item 1 is checked for three elements in Lean (`dial_three`); the n-element form follows
   from 1 + k·(a ∘ b ∘ …) = (1 + k·a)(1 + k·b)… and is now in Lean (`chain_groupBy`).
 - Round 2 (LINQ, records) is a survey: the gains are judgements; SelectMany (`unnest`), Any (`probe`) and Take, Skip and TakeWhile (`cut`) are built and proved over any commutative semiring, `probe_wall` with no zero divisors and 1 ≠ 0. Items 2, 4 and 5 hold on one dial over values with no zero divisors (2) or commuting values (4, 5); across dials order matters.
-- Round 3 (graphics beyond the shaders, animation included) is a survey; none of it is built. The identities in items 1, 2, 5 and 6 are one-line algebra over the fractions with k ≠ 0 (item 2 is proved, `dial_rescale`); item 3's turn count is the argument principle, known, and in core Lean it would be a discrete version.
+- Round 3 (graphics beyond the shaders, animation included) is a survey; none of it is built. The Three.js names are from its documented API as known, not re-read line by line for this page. The identities in items 1, 2, 6 and 7 are one-line algebra over the fractions with k ≠ 0 (item 2 is proved, `dial_rescale`); item 3's turn count is the argument principle, known, and in core Lean it would be a discrete version.
 - The three families were read from what they are known for (standard library functions, SQL clauses, shader
   built-ins); no one language's documentation was quoted.
 
