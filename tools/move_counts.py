@@ -16,7 +16,9 @@ dependence, not a parse of every proof.
 Writes:
   lean-library/FusedAlgebra/Foundations/Lean_9_2_5__MoveCounts.lean   the order try_moves follows (most used first;
                                                                       ties keep the register's order)
-  the block between the moves markers in topics/9__reviews/9_2_5__proof-moves/README.md
+  the block between the moves markers in topics/9__reviews/9_2_5__proof-moves/README.md, with each move's level
+  (0 when it is built on no other move, else one more than the highest move it is built on; read off the Lean text,
+  Brennan, Dec 10, 2026: "there should be some way to know whether something's a higher level or a lower level")
 --check exits 1 if either is out of date (CI runs it).
 """
 import re, sys
@@ -108,6 +110,51 @@ def count(name, texts):
     return n
 
 
+def bodies(texts):
+    """Every declaration's text in the files that touch the moves, by short name (a name declared twice keeps both)."""
+    out = {}
+    for _, _, t in texts:
+        current, buf = None, []
+        for ln in t.splitlines() + ["def <end>"]:
+            h = HEADER.match(ln)
+            if h:
+                if current:
+                    out[current] = out.get(current, "") + "\n".join(buf)
+                nm = h.group(4).strip('"').split(".")[-1]
+                current, buf = (nm if h.group(3) != "example" else None), []
+            buf.append(ln)
+    return out
+
+
+def levels(moves, texts):
+    """A move's level: 0 when nothing it is defined or proved with is another move, else one more than the highest
+    move it is built on. Read off the Lean text: a move is built on another when the declarations of its names (its
+    theorems, its tactic's definition, its definitions) mention one of the other's names."""
+    body = bodies(texts)
+    own = {m["name"]: {n.split(".")[-1] for n in m["counted"] + m["defs"]} for m in moves}
+    pats = {k: re.compile(r"(?<![\w.'])(" + "|".join(re.escape(n) for n in sorted(v, key=len, reverse=True))
+                          + r")(?![\w'])") for k, v in own.items()}
+    deps = {}
+    for m in moves:
+        text = re.sub(r'"(?:[^"\\]|\\.)*"', '""', "\n".join(body.get(n, "") for n in own[m["name"]]))
+        deps[m["name"]] = [o["name"] for o in moves if o["name"] != m["name"] and pats[o["name"]].search(text)]
+    level, busy = {}, set()
+
+    def lv(name):
+        if name in level:
+            return level[name]
+        busy.add(name)
+        below = [lv(d) for d in deps[name] if d not in busy]
+        busy.discard(name)
+        level[name] = 1 + max(below) if below else 0
+        return level[name]
+
+    for m in moves:
+        m["level"] = lv(m["name"])
+        m["built_on"] = sorted(deps[m["name"]], key=lambda d: (level.get(d, 0), d))
+    return moves
+
+
 def try_string(mv):
     if mv["status"] == "tactic" or mv["counted"][0] == "set_stretch_aside":
         t = mv["counted"][0]
@@ -125,6 +172,7 @@ def build():
     for i, mv in enumerate(moves):
         mv["uses"] = sum(count(n, texts) for n in mv["counted"])
         mv["order"] = i
+    levels(moves, texts)
     ranked = sorted(moves, key=lambda m: (-m["uses"], m["order"]))
     rows = ",\n".join(f'  ({lean_str(m["name"] + " [" + m["kind"] + "]")}, {lean_str(try_string(m))}, {m["uses"]})' for m in ranked)
     lean = f'''/-
@@ -146,10 +194,12 @@ def moveTable : List (String × String × Nat) := [
 
 end Moves.TryMoves
 '''
-    table = ["| Move | Kind | Status | Uses | Example (the expected syntax) |", "|---|---|---|---|---|"]
+    table = ["| Move | Kind | Status | Uses | Level | Built on | Example (the expected syntax) |",
+             "|---|---|---|---|---|---|---|"]
     for m in ranked:
         ex = m["example"].replace("|", "\\|")
-        table.append(f'| {m["name"]} | {m["kind"]} | {m["status"]} | {m["uses"]} | `{ex}` |')
+        on = ", ".join(m["built_on"]) or "the operation alone"
+        table.append(f'| {m["name"]} | {m["kind"]} | {m["status"]} | {m["uses"]} | {m["level"]} | {on} | `{ex}` |')
     block = BEGIN + "\n\n" + "\n".join(table) + "\n\n" + END
     page = PAGE.read_text()
     if BEGIN not in page:
@@ -176,6 +226,9 @@ def main():
     used = sum(1 for m in ranked if m["uses"])
     print(f"{len(ranked)} moves, {used} used at least once; most used: "
           + ", ".join(f'{m["name"]} {m["uses"]}' for m in ranked[:5]))
+    top = max(m["level"] for m in ranked)
+    print("levels: " + ", ".join(f'{k}: ' + ", ".join(m["name"] for m in ranked if m["level"] == k)
+                                 for k in range(top + 1)))
 
 
 if __name__ == "__main__":

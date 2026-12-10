@@ -11,6 +11,24 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 10, 2026
 
+### Animation as the heart of the moves, and proofs with a picture you can work
+
+- *His words (voice call, Dec 10, 2026, relayed):* on the graphics survey, first "all the animation stuff, I don't feel
+  like does", then "I'm actually thinking animation absolutely belongs now", because "a lotta times we were trying to
+  prove things about flows", and "animation's funny because I was at first saying no, that doesn't relate at all, but
+  now I feel like it's the core of what makes it work". On tools: "I've even thought that proofs could be something you
+  have a graphical user interface for." And Three.js as "a very fertile ground for us to look find ideas".
+- *Context:* the proof-language thread (9.2.5) had just surveyed LINQ and was moving on to graphics; he was browsing
+  the Three.js docs' geometry list. *(guess)* the helix comparisons keep needing a path deformed over time without a
+  zero crossing it, which is what a tween does.
+- *Tried:* the graphics survey on [9.2.5.1](../topics/9__reviews/9_2_5__proof-moves/9_2_5_1__borrowed-operations/README.md)
+  reads animation as proof moves: a tween or cross-fade as a deformation that keeps zeros off the path, an easing
+  curve as a change of clock, a blend as a weighted average. The tween ranks near the top. Nothing built yet; it waits
+  for his pick.
+- *How it came out:* open. Known: deforming a path while keeping zeros off it, so the winding count holds, is the
+  homotopy step of the argument principle (classical). A graphical interface for Lean proofs exists as prior art:
+  Lean 4's ProofWidgets library (Nawrocki, Ayers and Ebner, 2023) draws pictures and controls inside the editor.
+
 ### Bound the centre against the radius: divide by the radius, and the push is a dot
 
 - *His words (voice call, Dec 10, 2026, relayed):* "bound the radius of the helix and then also bound the where the
