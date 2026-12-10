@@ -1479,7 +1479,7 @@ we know (novelty unsure). Label: **derived** for the model statement in Lean; th
 
 Brennan, Dec 9, 2026, choosing the next step: "Main and bridge." **Short answer: the bridge from the Kummer model to
 the real weight now comes down to one statement on the imaginary axis, and that statement holds in every test
-(`bridge_check.py`, 10 of 10 pass). It is proved for whole-number p ≤ 6 and whole-number a ≤ p (below), and open for the
+(`bridge_check.py`, 11 of 11 pass). It is proved for whole-number p ≤ 6 and whole-number a ≤ p (below), and open for the
 rest, which a proved step down in a narrows to the top strip p − 1 < a ≤ p.** The statement: for the real slope weight c(t) = t^(p−1)(1 − t^p)^(a−1) with 0 < a < p,
 the centred transform V(iy) = ∫₀¹ c(t) e^(iy(t − 1/2)) dt winds one way as y runs along the axis.
 
@@ -1645,12 +1645,43 @@ Where that leaves the top strip: **the helix comparison is the most promising to
 proof is a comparison helix chosen by a formula in (p, a), with the half-turn bound shown for all p at once, for
 example from the endpoint terms plus a bound on the middle.
 
+**One formula (Dec 10).** Brennan: "Find the formula". **Short answer: found. One closed-form comparison helix works
+for every p and every a in the top strip in every test; what's left is proving the half-turn bound for all p at once.**
+
+- *Why the tuned models drift.* In x = t^p the real transform is Φ(w) = (1/p) ∫₀¹ (1 − x)^(a−1) e^(w x^(1/p)) dx. For
+  large p the weight piles up where log x is of order log a, with a spread that doesn't shrink, and no Beta-shaped
+  model in t can follow that spread and still match the far end. That's why the right A kept growing with p, and why
+  matching the mean and spread failed.
+- *The formula.* Straighten the curve instead: replace x^(1/p) = e^((log x)/p) by its first-order form 1 + (log x)/p.
+  The integral becomes Euler's Beta integral:
+
+  K(w) = e^w Γ(a) Γ(1 + w/p) / (p Γ(1 + a + w/p)).
+
+  Geometrically, K is the real helix with its log curve replaced by the tangent line at the far end, t = 1.
+  - *No zeros in the right half-plane, from Euler's Gamma function alone:* Γ never vanishes, and 1/Γ(1 + a + w/p)
+    vanishes only at w = −p(1 + a + k), k = 0, 1, 2, …, far in the left half-plane. (The poles of Γ(1 + w/p) are in
+    the left half-plane too.) So this comparison doesn't even need the Lean model theorem.
+  - *Far out it matches the real helix exactly:* K's far end is e^w Γ(a) p^(a−1)/w^a, the same term as the real one,
+    constant and all, so the ratio tends to 1. At a = p the real weight's other end adds a wobble of relative size
+    about p^(1−p) < 1, which keeps the ratio in the right half-plane.
+- *The numbers* (check B11, and wider runs by hand): across the top strip, from p = 1.05 to 50, the real helix turns at
+  most 0.27 turn from K (the worst is near p = 1, a = p, at y ≈ 6), and about 0.04 turn for large p. Exact-series
+  values far out agree (p = a = 25, y = 1000: ratio 1.14 − 0.27i). The big windings that ordinary arithmetic showed
+  far out at large p were rounding noise, since the transform there is smaller than 10⁻²⁰ of the weight.
+- *What it proves, and what's left.* By the symmetric form of Rouché's theorem, if Φ/K never points along the
+  negative real axis on the imaginary axis (and it tends to 1 on the big arc), then Φ has no zeros in the right
+  half-plane, like K. Hermite–Biehler then follows by Phragmén–Lindelöf (above), which gives Lee–Yang in the top
+  strip, and the proved step down in a carries it to every a ≤ p. So **the whole open range now hangs on one
+  inequality about one explicit pair: |arg(Φ(iy)/K(iy))| < π for all real y, p > 1, p − 1 < a ≤ p.** In the u = −log x
+  picture the two differ only by the phase e^(iy(e^(−u/p) − 1 + u/p)), and that bend term vanishes as p grows
+  (roughly like (log p)²/p), which is why the numbers settle. Proving the bound for every p at once is the next step.
+
 **Assumptions.** p > 1, 0 < a < p, a and p real. Steps 2, 3 and 5 use classical tools that are cited, not proved here:
 the argument principle and Hurwitz's theorem, and Watson's lemma for the endpoint sizes. Step 1 is the Lean theorem.
 Step 4 is checked numerically only (Gauss–Jacobi quadrature, y ≤ 400), except for whole-number p ≤ 6 and
 whole-number a ≤ p, where it is proved on paper from the Lean model energy plus three cited classical facts: Laguerre's
 form of Gauss–Lucas, Hurwitz's theorem, and de Branges's description of the Pólya class as limits of polynomials (with
-the Phragmén–Lindelöf principle for the step from the axis to the half-plane). That paper proof is not in Lean. The step down in a (B8) is likewise a paper proof (one integration by parts plus the same Gauss–Lucas fact); fractional a in the top strip is checked numerically only. The helix comparison (B10) is numerical: Gauss–Jacobi quadrature over a finite stretch of the axis (y ≤ 15p), with the far-out part argued from the endpoint terms (Watson's lemma), not proved; the universal-factor statement is taken from the literature.
+the Phragmén–Lindelöf principle for the step from the axis to the half-plane). That paper proof is not in Lean. The step down in a (B8) is likewise a paper proof (one integration by parts plus the same Gauss–Lucas fact); fractional a in the top strip is checked numerically only. The helix comparison (B10) is numerical: Gauss–Jacobi quadrature over a finite stretch of the axis (y ≤ 15p), with the far-out part argued from the endpoint terms (Watson's lemma), not proved; the universal-factor statement is taken from the literature. The Gamma comparison (B11) is numerical too (y ≤ 20p, plus exact-series spot checks far out); its zero-freeness uses only classical facts about Euler's Gamma function, cited, not in Lean.
 
 **Known vs new.** Counting zeros by continuation and boundary winding is classical. Reducing this Lee–Yang cutoff to
 a one-way winding of V on the imaginary axis, and the pattern that the winding is slowest at the start, are ours as
@@ -1780,7 +1811,7 @@ Every numerical fit or search now ends with a cheap exact step, and its cost is 
 - `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangPolya.lean`: the base case from Pólya 1918 (Pólya's theorem cited, the rest proved). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangCompose.lean`: the climb as one more composition.
 - `beta_model_check.py` → `beta_model_check_output.txt`: the Beta (Kummer) model of the slope, and cut weights that fail (2 checks).
 - `bridge_check.py` → `bridge_check_output.txt`: the bridge to the real weight: one-way winding on the imaginary axis, its reversal past the cutoff, and two kept misses, the axis energy identity with where it breaks, the root-factor route that proves whole-number p ≤ 6, the
-rising-multiplier miss, the step down in a, what fractional a ran into, and the helix comparison against the model (10 checks).
+rising-multiplier miss, the step down in a, what fractional a ran into, the helix comparison against the model, and the one-formula Gamma comparison (11 checks).
 - `zero_curve_check.py` → `zero_curve_check_output.txt`: where the slope transform's zeros sit, against the curve (3 checks). `figures_zero_curve.py` → `figures/fig32-lee-yang-zero-curve.png`.
 - `hb_ineq_check.py` → `hb_ineq_check_output.txt`: the Hermite–Biehler inequality on a grid (2 checks). `../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangHB.lean`: the holding half from that inequality, in Lean.
 
