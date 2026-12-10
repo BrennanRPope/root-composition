@@ -6,6 +6,17 @@
 > repo (4.4.20's turn and climb, 6.2.9.1's stretch of an error). [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md)
 > says which meaning is in play.
 
+## What this is
+
+A proof language in Lean whose steps are the operation's own moves, so a proof reads as a chain of compositions. Names
+say what a move does: `is_` for a yes-or-no test, `yield_` for a move that changes no shape and hands back a proved
+fact, and a plain verb for a move that changes the shape. Each move has a level, a use count and a place on the try
+list (likely moves first). The [showcase (9.2.5.2)](9_2_5_2__showcase/README.md) tests the language on known proofs;
+some come out shorter and some longer, and a longer one is read as a sign that a move may be missing. The moves
+borrowed from programming and graphics are on [9.2.5.1](9_2_5_1__borrowed-operations/README.md). Status: working; the
+Lean is in `lean-library/FusedAlgebra/Foundations/Lean_9_2_5*`, and the parent branch is
+[9 Tools, maps, reviews](../../../INDEX.md).
+
 *Dec 9, 2026.* Brennan, on a call: "from here on out, I'd like to try to come up with a proof language. I mean, we're
 going to go with lean ... Every function we do, I'd like to be if possible, I'd like it to be a step that is kind of
 part of the theory." And: proofs "might be longer, but they have the same language. And the same methods. And the same
