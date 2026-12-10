@@ -377,12 +377,17 @@ right: all of them are moves over fractions, in
 | join | bound each link of 1 + F = ∏(1 + xᵢ), join the bounds at k = 1 (from above) and k = −1 (from below) | Lee–Yang: the error, the Stirling factors, V | `join_above`, `join_below` (any bound per link); `chain_bound`, `chain_bound_below` (exact sizes) |
 | split | a number as turn and stretch: stretches multiply, turns compose by multiplying arrows, no logarithm | Lee–Yang throughout; split then join is its "lift-and-join" | `size2_cmul`, `turn_cmul`, `relative_turn` |
 | bend | curvature = stretch × cos(2 × turn); with the turn as an arrow (c, s), cos(2 × turn) = c² − s², and a turn bound is a curvature bound | Lee–Yang: the curvature link, both sides of the saddle | `bend_double`, `bend_relative`, `bend_from_turn` |
-| one hump | a turn that moves one way makes the slope change sign once, so the values rise to one peak, then fall | Lee–Yang: unimodality on both sides of the saddle | `one_sign_change`, `one_hump` (in steps) |
+| is unimodal | the test: the slope changes sign at most once, which a turn that moves one way guarantees | Lee–Yang: unimodality on both sides of the saddle | `IsUnimodal`, `is_unimodal` |
+| bound by peak | the step that uses the test: the values rise up to the peak and fall after it, so the peak bounds them | the same | `bound_by_peak` (in steps) |
 | `swap_middle` | regroup, swap, regroup | four-element regroupings | already named; `by_lines` plus one swap does it too |
 | GROUP BY, swap across | expand by layers; swap lines on two dials with a shift | the open items above | [9.2.5.1](9_2_5_1__borrowed-operations/README.md) |
 
+Names are verbs or tests (Brennan, Dec 10: "It should be a verb"). Is unimodal and bound by peak were first one
+move, "one hump" (`one_sign_change`, `one_hump`); on his "Split it that way" they became a true-or-false test and the
+step that uses it, so each move does one thing.
+
 What stays outside core Lean is not a move but calculus about one particular function: that sinh along the Lee–Yang
-ray really has curvature stretch × cos(2 × turn), and the derivative form of one hump (the mean value theorem). Core
+ray really has curvature stretch × cos(2 × turn), and the derivative form of bound by peak (the mean value theorem). Core
 Lean has no real numbers, so it can't state those; they would come from Mathlib, as the real-number limit of the
 fraction moves.
 
@@ -394,7 +399,7 @@ a cosine. Writing a turn as its arrow removed both: arrows multiply, and the cos
 
 ## Assumptions
 
-- The shortcuts (section above): `by_lines` reads the dial from the first composition, turn or climb in the goal, so it is for goals on one dial. Join takes any size that multiplies, satisfies the triangle inequality, ignores sign and sends 0 to 0 and 1 to 1, valued in the fractions; the complex absolute value is irrational in general, so Lee–Yang would apply it through Mathlib or through fraction bounds. Bend and one hump are the algebraic and step forms; that a given function obeys them is calculus, not in Lean. The Lee–Yang links themselves are not in Lean.
+- The shortcuts (section above): `by_lines` reads the dial from the first composition, turn or climb in the goal, so it is for goals on one dial. Join takes any size that multiplies, satisfies the triangle inequality, ignores sign and sends 0 to 0 and 1 to 1, valued in the fractions; the complex absolute value is irrational in general, so Lee–Yang would apply it through Mathlib or through fraction bounds. Bend, is unimodal and bound by peak are the algebraic and step forms; that a given function obeys them is calculus, not in Lean. The Lee–Yang links themselves are not in Lean.
 - The values form a commutative semiring (whole numbers, fractions, and anything with + and × that commute); the dial
   −1 reads need minus (a commutative ring). Nothing smooth and no logarithms.
 - The moves are proved theorems, not new axioms; nothing in [docs/AXIOMS.md](../../../docs/AXIOMS.md) changes.
@@ -409,7 +414,7 @@ a cosine. Writing a turn as its arrow removed both: arrows multiply, and the cos
 
 ## Known vs new
 
-- Join is the standard product inequality |∏(1 + xᵢ) − 1| ≤ ∏(1 + |xᵢ|) − 1, with its lower partner; split is the multiplicativity of |z|² (Brahmagupta–Fibonacci); bend is cos 2θ = cos²θ − sin²θ; one hump is the discrete form of a function with one sign change in its slope. All known; writing them as moves with the operation at k = ±1 is a reframing. Naming recurring move chains as tactics is ordinary proof engineering; the names are ours.
+- Join is the standard product inequality |∏(1 + xᵢ) − 1| ≤ ∏(1 + |xᵢ|) − 1, with its lower partner; split is the multiplicativity of |z|² (Brahmagupta–Fibonacci); bend is cos 2θ = cos²θ − sin²θ; is unimodal and bound by peak are the discrete form of a function with one sign change in its slope. All known; writing them as moves with the operation at k = ±1 is a reframing. Naming recurring move chains as tactics is ordinary proof engineering; the names are ours.
 - **Known.** Elements as affine maps y = m·x + b, composition as the ax + b group, and the operation as multiplication
   in the unitization of a ring (Jacobson's circle composition; the quasi-regular elements). Proving identities by
   passing to a faithful representation is a standard technique.

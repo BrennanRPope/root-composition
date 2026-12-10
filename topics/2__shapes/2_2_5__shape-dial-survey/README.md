@@ -1842,7 +1842,8 @@ twice and is not done.**
   **lift-and-join** (take the log, bound turn and stretch apart, join the pieces at k = ±1: used for the error, for
   the Stirling factors and for V); **bend** (along a ray, curvature = stretch × cos(2 × turn) for a sinh-type factor,
   so a turn bound is a curvature bound); **one hump** (the slope's sign from a one-way turn plus a monotone stretch:
-  used on both sides of the saddle). Now in the proof language as join, split, bend and one hump, moves over fractions
+  used on both sides of the saddle). Now in the proof language as join, split, bend, and one hump split into is unimodal (the test) and bound by peak
+  (the step), moves over fractions
   ([9.2.5, Shortcuts](../../9__reviews/9_2_5__proof-moves/README.md)); that sinh along the ray obeys bend is the
   calculus step, not in Lean.
 

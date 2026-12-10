@@ -27,10 +27,11 @@
     multiplying arrows, so no logarithm is needed. Split, then join, is the Lee–Yang page's "lift-and-join".
   * **bend** (`bend_double`, `bend_relative`, `bend_from_turn`): curvature = stretch × cos(2 × turn), with a turn
     written as its arrow (c, s), so cos(2 × turn) = c² − s²; a bound on the turn bounds the curvature.
-  * **one hump** (`one_sign_change`, `one_hump`): a turn that moves one way gives one peak, in steps.
+  * **is unimodal** (`IsUnimodal`, `is_unimodal`) and **bound by peak** (`bound_by_peak`): a turn that moves one
+    way passes the test, and then the values rise to one peak and fall, in steps. (First one move, "one hump".)
 
   What stays outside core Lean is calculus about particular functions (that sinh along a ray has this curvature,
-  or the derivative version of one hump), which needs the real numbers.
+  or the derivative version of bound by peak), which needs the real numbers.
 
   Core Lean 4 only (no mathlib, no `sorry`).
 -/
@@ -257,18 +258,25 @@ theorem bend_from_turn (stretch c s c₀ : Rat) (hst : 0 ≤ stretch) (hu : c * 
 
 end Bend
 
-/-! ## 5. one hump: a one-way turn gives one peak
+/-! ## 5. is unimodal, bound by peak: a one-way turn gives one peak
 
   The Lee–Yang page used this on both sides of the saddle: the slope has the sign of the cosine of a turn that only
   moves one way, so the slope changes sign at most once, and the function rises to one peak and then only falls.
+  Brennan, Dec 10, 2026: move names "should be a verb", and "Split it that way": a test, **is unimodal** (the slope
+  changes sign at most once, which a one-way turn guarantees), and a step that uses it, **bound by peak** (rise
+  before, fall after). The two were first one move called "one hump" (`one_sign_change`, `one_hump`).
   Here in steps (values Sᵢ, slopes dᵢ = Sᵢ₊₁ − Sᵢ); the version with derivatives needs the mean value theorem
   (Mathlib). The cosine's sign is written as a threshold T on the turn. -/
 
-section OneHump
+section Unimodal
 
-/-- A turn that only grows crosses a threshold once, so the slope changes sign at most once. -/
-theorem one_sign_change (t d : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1))
-    (hd : ∀ i, 0 < d i ↔ t i < T) : ∀ i j, i ≤ j → d i ≤ 0 → d j ≤ 0 := by
+/-- The test: once a slope isn't positive, no later slope is (the slope changes sign at most once). -/
+def IsUnimodal (d : Nat → Rat) : Prop := ∀ i j, i ≤ j → d i ≤ 0 → d j ≤ 0
+
+/-- **is unimodal**: a turn that only grows crosses a threshold once, so the test passes.
+    (Formerly `one_sign_change`, half of "one hump".) -/
+theorem is_unimodal (t d : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1))
+    (hd : ∀ i, 0 < d i ↔ t i < T) : IsUnimodal d := by
   have mono : ∀ i n, t i ≤ t (i + n) := by
     intro i n; induction n with
     | zero => exact Rat.le_refl
@@ -282,7 +290,7 @@ theorem one_sign_change (t d : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i 
 
 /-- After the first slope that isn't positive, the values never rise again. -/
 theorem falls_after (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i)
-    (once : ∀ i j, i ≤ j → d i ≤ 0 → d j ≤ 0) (i : Nat) (hi : d i ≤ 0) : ∀ n, S (i + n) ≤ S i := by
+    (once : IsUnimodal d) (i : Nat) (hi : d i ≤ 0) : ∀ n, S (i + n) ≤ S i := by
   intro n; induction n with
   | zero => exact Rat.le_refl
   | succ n ih =>
@@ -291,7 +299,7 @@ theorem falls_after (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i)
 
 /-- Before a positive slope, the values only rise. -/
 theorem rises_before (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i)
-    (once : ∀ i j, i ≤ j → d i ≤ 0 → d j ≤ 0) (j : Nat) (hj : 0 < d j) : ∀ i, i ≤ j → S i ≤ S (j + 1) := by
+    (once : IsUnimodal d) (j : Nat) (hj : 0 < d j) : ∀ i, i ≤ j → S i ≤ S (j + 1) := by
   have pos : ∀ m, m ≤ j → 0 < d m := fun m hm => by
     have := Classical.em (d m ≤ 0)
     rcases this with h | h
@@ -308,14 +316,19 @@ theorem rises_before (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i)
   have := key (j + 1 - i) (by omega)
   rwa [Nat.add_sub_cancel' (by omega)] at this
 
-/-- **one hump**: with a one-way turn, the values rise up to the last positive slope and fall after the first
-    slope that isn't positive. -/
-theorem one_hump (t d S : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1)) (hd : ∀ i, 0 < d i ↔ t i < T)
+/-- **bound by peak**: if the slopes pass the test, the values rise up to the last positive slope and fall after
+    the first slope that isn't positive, so the peak bounds them all. (Formerly `one_hump`, the other half.) -/
+theorem bound_by_peak (d S : Nat → Rat) (hu : IsUnimodal d) (hS : ∀ i, S (i + 1) = S i + d i) :
+    (∀ j, 0 < d j → ∀ i, i ≤ j → S i ≤ S (j + 1)) ∧ (∀ i, d i ≤ 0 → ∀ n, S (i + n) ≤ S i) :=
+  ⟨rises_before S d hS hu, falls_after S d hS hu⟩
+
+/-- The two together, as the Lee–Yang page uses them: a one-way turn, then bound by peak. -/
+example (t d S : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1)) (hd : ∀ i, 0 < d i ↔ t i < T)
     (hS : ∀ i, S (i + 1) = S i + d i) :
     (∀ j, 0 < d j → ∀ i, i ≤ j → S i ≤ S (j + 1)) ∧ (∀ i, d i ≤ 0 → ∀ n, S (i + n) ≤ S i) :=
-  ⟨rises_before S d hS (one_sign_change t d T ht hd), falls_after S d hS (one_sign_change t d T ht hd)⟩
+  bound_by_peak d S (is_unimodal t d T ht hd) hS
 
-end OneHump
+end Unimodal
 
 /-! ## 6. split: a number as turn and stretch, without a logarithm
 
