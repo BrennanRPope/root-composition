@@ -1,0 +1,8 @@
+|Im X| <= B along the ray: largest psi/B over 216 points = 0.9200 (need <= 1)
+closed-form chain total over s in [0.01, 1e4 p] (60 log-spaced points), c in {0, 0.5, 1}; need < 1
+p=50: sup 0.475 at c=0 s=4.07 (quadrature there 0.172, ratio 2.76) | x1 0.032, near window 0.02, right window 0.059, out to the switch 0.25, tails 0.098, flat leg 1e-68 | p*sup/log^2 p = 1.552
+p=100: sup 0.234 at c=0 s=5.15 (quadrature there 0.0879, ratio 2.66) | x1 0.019, near window 0.01, right window 0.081, out to the switch 0.09, tails 0.03, flat leg 2e-154 | p*sup/log^2 p = 1.104
+p=1000: sup 0.0314 at c=0 s=16 (quadrature there 0.0116, ratio 2.71) | x1 0.0026, near window 0.0012, right window 0.0045, out to the switch 0.023, tails 3e-10, flat leg 0 | p*sup/log^2 p = 0.658
+p=10000: sup 0.00479 at c=0 s=16.6 (quadrature there 0.00231, ratio 2.07) | x1 0.00038, near window 0.00015, right window 0.00071, out to the switch 0.0035, tails 1.1e-24, flat leg 0 | p*sup/log^2 p = 0.565
+p=1e+06: sup 0.000143 at c=0 s=28.7 (quadrature there 6.95e-05, ratio 2.06) | x1 6.2e-06, near window 2.8e-06, right window 1.2e-05, out to the switch 0.00012, tails 3.9e-23, flat leg 0 | p*sup/log^2 p = 0.750
+p=1e+09: sup 4.07e-07 at c=0 s=65.1 (quadrature there 2.77e-08, ratio 14.66) | x1 9.7e-09, near window 5.5e-09, right window 8.3e-08, out to the switch 3.1e-07, tails 6.3e-72, flat leg 0 | p*sup/log^2 p = 0.947
