@@ -11,6 +11,22 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 9, 2026
 
+### Turn the transform into a helix and count the zeros as rotation
+
+- *His words (voice call, Dec 9, 2026, about 17:45 local, relayed):* "I was kind of thinking we might be able to use
+  that same winding trick on this one. Or a Fourier transform basically that would turn it into a helix so that we
+  could check the zeros as rotation." Then "Find the formula" (Dec 10, 01:06 UTC).
+- *Context:* the Lee–Yang ℓp bridge was stuck on the top strip p − 1 < a ≤ p, where fractional powers of root factors
+  can't be built from whole ones; he had asked earlier for winding and helix-lift proofs as the default style.
+- *Tried:* laid the real weight's transform next to a known zero-free one as two helices and compared their turning
+  (symmetric Rouché). The same-a Lean model turned more than half a turn away near a = p (miss); retuned Beta models
+  worked but one p at a time; then one closed form, the transform with x^(1/p) straightened to 1 + (log x)/p, a ratio of
+  Gamma functions ([2.2.5](../topics/2__shapes/2_2_5__shape-dial-survey/README.md), "One formula").
+- *How it came out:* **works in every test, not proved.** The real helix stays within 0.27 turn of the Gamma helix
+  for every p tested from 1.05 to 50, so the whole open range now hangs on one explicit inequality.
+- *Known math:* Rouché's theorem and Euler's Beta integral are classical; this comparison for this problem is ours as
+  far as we know (not searched).
+
 ### A proof move is a function, closer to a program
 
 - *His words (voice call, Dec 9, 2026, about 14:57 local, stored by the voice assistant):* "I really think it's a

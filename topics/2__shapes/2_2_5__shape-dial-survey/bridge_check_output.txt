@@ -57,4 +57,6 @@ B9 (i) least winding speed, 120 fractional-power tests: 0.0121; (ii) fit error w
 B9 fractional powers hold in tests but are out of the root-factor proof's reach: PASS
 B10 most the real helix turns from the model helix, in turns (Rouche needs < 0.5): same-a model, p = 3 a = 1.8 / p = 5 a = 4.95 / p = 8 a = 8: 0.045, 0.523, 1.011; retuned model at a = p, p = 5 / 8 / 13: 0.083, 0.056, 0.115
 B10 the same-a model helix fails near a = p, a retuned one passes: PASS
-10 of 10 pass
+B11 the Gamma comparison helix e^w Gamma(a) Gamma(1 + w/p)/(p Gamma(1 + a + w/p)), 24 cases in the top strip, 1.05 <= p <= 20, y <= 20p: most the real helix turns from it 0.267 turn; far out, p = a = 25, y = 1000 (exact series): ratio 1.137-0.273i
+B11 one closed-form comparison helix stays well under half a turn across the top strip: PASS
+11 of 11 pass

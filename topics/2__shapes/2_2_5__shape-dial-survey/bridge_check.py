@@ -30,7 +30,12 @@ B10 the helix comparison (Brennan's idea, Dec 9): read the real transform and a 
    helices and compare them (symmetric Rouche: equal zero counts in Re w > 0 if the ratio never points along the
    negative real axis). Kept miss: the same-a model helix turns more than half a turn from the real one near a = p.
    A retuned model, t^(A-1) (1 - t)^(B-1) with A larger and B just under a, stays under half a turn at a = p for
-   p = 5, 8, 13. A numerical certificate for each p, not yet one proof for the whole range."""
+   p = 5, 8, 13. A numerical certificate for each p, not yet one proof for the whole range.
+B11 one formula (Dec 10): write the real transform as (1/p) int_0^1 (1 - x)^(a-1) exp(w x^(1/p)) dx and replace
+   x^(1/p) by its first-order form 1 + (log x)/p. That gives K(w) = e^w Gamma(a) Gamma(1 + w/p)/(p Gamma(1 + a + w/p)),
+   whose zeros are all at w = -p(1 + a + k), far in the left half-plane. Its far-out terms match the real ones exactly,
+   and the real helix stays well under half a turn from it across the top strip (numerical; far out by exact series).
+   Not yet proved: the half-turn bound for all p at once."""
 import numpy as np
 from scipy.special import roots_jacobi
 from scipy.integrate import quad
@@ -184,4 +189,27 @@ tuned = [helix_turn(p, p, A, p - 0.3 if p > 9 else p - 0.5, 15*p) for p, A in [(
 ok10 = same[0] < 0.5 and same[1] > 0.5 and same[2] > 0.5 and max(tuned) < 0.5
 print("B10 most the real helix turns from the model helix, in turns (Rouche needs < 0.5): same-a model, p = 3 a = 1.8 / p = 5 a = 4.95 / p = 8 a = 8: " + ", ".join(f"{v:.3f}" for v in same) + "; retuned model at a = p, p = 5 / 8 / 13: " + ", ".join(f"{v:.3f}" for v in tuned))
 print(f"B10 the same-a model helix fails near a = p, a retuned one passes: {'PASS' if ok10 else 'FAIL'}")
-print(f"{int(ok1) + int(ok2) + int(mn3 < 0) + int(ok4) + int(ok5) + int(ok6) + int(ok7) + int(ok8) + int(ok9) + int(ok10)} of 10 pass")
+from scipy.special import loggamma
+def gamma_helix_turn(p, a, Ymax, n=2500):
+    x, w = roots_jacobi(n, a - 1, p - 1); t = (1 + x)/2; w = w/2**(a + p - 1)
+    lh = np.where(t < 1 - 1e-12, np.log(np.maximum(1 - t**p, 1e-300)) - np.log(np.maximum(1 - t, 1e-300)), np.log(p))
+    w = w*np.exp((a - 1)*lh)
+    Yg = np.linspace(0, Ymax, int(Ymax*60)); u = 1j*Yg/p
+    Kg = np.exp(1j*Yg + loggamma(a) + loggamma(1 + u) - loggamma(1 + a + u))/p
+    r = np.concatenate([np.exp(1j*np.outer(Yg[i:i + 2000], t)) @ w for i in range(0, len(Yg), 2000)])/Kg
+    return np.abs(np.unwrap(np.angle(r))).max()/(2*np.pi)
+cases11 = [(p, a) for p in (1.05, 1.5, 2, 3, 5, 8.5, 13, 20) for a in (max(p - 1, 0) + 0.02*min(1, p), max(p - 1, 0) + 0.5*min(1, p), p)]
+g11 = [gamma_helix_turn(p, a, max(100, 20*p)) for p, a in cases11]
+import mpmath as mp
+def gamma_ratio_far(p, a, y):
+    mp.mp.dps = int(y/2) + 60; p, a, w = mp.mpf(p), mp.mpf(a), 1j*mp.mpf(y); term, s, k = mp.mpf(1), mp.mpc(0), 0
+    while True:
+        tk = term*mp.exp(mp.loggamma((k + p)/p) + mp.loggamma(a) - mp.loggamma((k + p)/p + a))/p; s += tk
+        if k > 3*y + 50 and abs(tk) < mp.mpf(10)**(-40)*abs(s): break
+        k += 1; term = term*w/k
+    v = complex(s/(mp.exp(w + mp.loggamma(a) + mp.loggamma(1 + w/p) - mp.loggamma(1 + a + w/p))/p)); mp.mp.dps = 50; return v
+far11 = gamma_ratio_far(25, 25, 1000)
+ok11 = max(g11) < 0.3 and far11.real > 0 and abs(np.angle(far11)) < 0.25*np.pi
+print(f"B11 the Gamma comparison helix e^w Gamma(a) Gamma(1 + w/p)/(p Gamma(1 + a + w/p)), {len(cases11)} cases in the top strip, 1.05 <= p <= 20, y <= 20p: most the real helix turns from it {max(g11):.3f} turn; far out, p = a = 25, y = 1000 (exact series): ratio {far11.real:.3f}{far11.imag:+.3f}i")
+print(f"B11 one closed-form comparison helix stays well under half a turn across the top strip: {'PASS' if ok11 else 'FAIL'}")
+print(f"{int(ok1) + int(ok2) + int(mn3 < 0) + int(ok4) + int(ok5) + int(ok6) + int(ok7) + int(ok8) + int(ok9) + int(ok10) + int(ok11)} of 11 pass")
