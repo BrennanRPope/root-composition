@@ -845,6 +845,7 @@ Folder: [topics/9__reviews/](topics/9__reviews/).
 | **9.2.3-X** | Proof complexity: proofs through the circle operation are not shorter (negative result; its Lean files are built in `lean-library-mathlib/`) | [folder](topics/9__reviews/9_2_3__proof-complexity/) |
 | **9.2.4-S** | Common patterns pass | [folder](topics/9__reviews/9_2_4__patterns/) |
 | **9.2.5-W** | Proof moves: a proof language made of the operation's own steps | [folder](topics/9__reviews/9_2_5__proof-moves/) |
+| **9.2.5.1-W** | Borrowed operations: a draft catalogue of proof moves from functional, SQL and shader languages | [folder](topics/9__reviews/9_2_5__proof-moves/9_2_5_1__borrowed-operations/) |
 
 ### 9.3 Leads and honesty ledgers
 

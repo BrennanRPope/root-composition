@@ -347,6 +347,10 @@ So the answer to his question: the comparison is an aggregate, which in SQL is t
 into one value. Translations stay in the world of rows; a comparison leaves it, and what comes back is a yes with
 its evidence attached.
 
+The next round, [9.2.5.1](9_2_5_1__borrowed-operations/README.md), widens this to functional and shader
+languages: a draft catalogue of thirty borrowed operations, which of them are already moves, and which could
+shorten proofs (GROUP BY for the three-way expansion and the cross product for swap across dials among them).
+
 ## How to use it
 
 Import `FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves` and `open Moves`. For an identity between composites, start
