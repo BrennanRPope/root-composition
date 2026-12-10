@@ -22,8 +22,11 @@ the idea was already in print, so that nobody reads a match with the literature 
   (symmetric Rouché). The same-a Lean model turned more than half a turn away near a = p (miss); retuned Beta models
   worked but one p at a time; then one closed form, the transform with x^(1/p) straightened to 1 + (log x)/p, a ratio of
   Gamma functions ([2.2.5](../topics/2__shapes/2_2_5__shape-dial-survey/README.md), "One formula").
-- *How it came out:* **works in every test, not proved.** The real helix stays within 0.27 turn of the Gamma helix
-  for every p tested from 1.05 to 50, so the whole open range now hangs on one explicit inequality.
+- *How it came out:* **works in every test, and now proved up to p = 50 (computer-assisted).** The real helix stays
+  within 0.27 turn of the Gamma helix for every p tested from 1.05 to 50. Then "I'd like to try to find uh, proof for
+  that uh, numerical result that you found all the way p to p fifty" (Dec 10, 01:28 UTC): a certified-arithmetic sweep
+  showed the real helix stays inside a disc around the Gamma helix on the axis for every 8 ≤ p ≤ 50, which with the
+  older proof gives the Lee–Yang rule for every p from 1.1 to 50. One proof for every p is still missing.
 - *Known math:* Rouché's theorem and Euler's Beta integral are classical; this comparison for this problem is ours as
   far as we know (not searched).
 
