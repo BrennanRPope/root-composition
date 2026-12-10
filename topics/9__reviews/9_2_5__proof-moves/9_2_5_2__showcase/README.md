@@ -1,6 +1,6 @@
 # Showcase: known proofs written in the moves, and where the moves don't help (Dec 10, 2026)
 
-**Tree [9.2.5.2-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · showcase for [9.2.5](../README.md) · Lean: `Lean_9_2_5_2__Showcase.lean`, `Lean_9_2_5_2__Missing.lean` · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
+**Tree [9.2.5.2-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · showcase for [9.2.5](../README.md) · Lean: `Lean_9_2_5_2__Showcase.lean`, `Lean_9_2_5_2__Missing.lean`, `Lean_9_2_5_2__Roots.lean` · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
 *Dec 10, 2026.* Brennan, on a call: "any proof that's already geometrical, that's a nice geometrical proof, I think
 would be a perfect showcase or an example on how this language works." Then: "But I wanna show that it's robust ...
@@ -22,6 +22,13 @@ fundamental theorem's hypotheses into a move. See [Round 2](#round-2-the-missing
 
 Later the same day (Brennan: "Rename all") drop became **yield part bound** and discriminate **yield bound by
 discriminant**, under the naming scheme on [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft); the old Lean names stay as aliases.
+
+**Round 3 (Dec 10, later): Gauss–Lucas is proved in moves, and the fundamental theorem's leash is proved in its size
+form.** Brennan: "Do those two." Gauss–Lucas (critical points lie in the hull of the roots) is split, hull, read,
+with one new candidate move for the case where the critical point is itself a root. For the fundamental theorem, the
+top term wins on a big circle and keeps the polynomial within 45° of zⁿ, now proved from the coefficients; what is
+still a hypothesis is turning that 45° bound into the whole-number angle readings morph counts. See
+[Round 3](#round-3-gausslucas-and-the-fundamental-theorems-leash-dec-10).
 
 ## Part 1: proofs that already have a picture
 
@@ -99,11 +106,12 @@ come first; Euclid's proof (a prime factor of n! + 1 is bigger than n) uses no m
 |---|---|---|---|---|---|---|
 | odd squares | picture | unwrap (telescope) | 3 | 2 | an induction | — |
 | Pythagoras | picture | split (turning keeps size) | 4 | 1 | coordinates make it the definition of length | the plain one is shorter; the moves add why the middle is a square |
-| fundamental theorem of algebra | picture | morph, unwrap; round 2 adds push (`fta_huge`) | 3, with the analysis as hypotheses | none possible | `Complex.exists_root` (Liouville) | the continuous morph (needs real numbers) |
+| fundamental theorem of algebra | picture | morph, unwrap; round 2 adds push (`fta_huge`); round 3 proves the leash's size form (`fta_leash`) | 3, with the analysis as hypotheses | none possible | `Complex.exists_root` (Liouville) | the continuous morph (needs real numbers) |
 | geometric series | standard | climb, stretch_climb, read | 5 | 2 | `geom_sum_mul` | longer by the climb's definition; it buys the meaning |
 | Cauchy–Schwarz (plane) | standard | split, bend's relative turn; round 2 adds drop | 5, now 3 | 1 | `inner_mul_le_norm_mul_norm` | was **drop a part** (built); still 2 lines longer, spent unfolding the pair into its parts |
 | AM–GM (two numbers) | standard | none; round 2: discriminate | —, now 1 | 1 | `nlinarith [sq_nonneg (a - b)]` | was the **discriminant reading** (built as discriminate) |
 | √2 irrational | standard | none; round 2: descent | —, now 9 | 16 | `irrational_sqrt_two` | was **descent** (built) |
+| Gauss–Lucas | standard | round 3: split (`log_deriv`), yield bound by hull, read | 20, plus 17 in its two move steps | not written (the same steps, unnamed) | not checked | the case "the critical point is a root": **yield root of zero** (new candidate) |
 
 Lines count tactic lines of the proof itself, not the statement, and not helpers shared by both versions
 (`sq_nonneg`). They are a rough measure.
@@ -152,11 +160,79 @@ With push (9.2.5.1) and morph it becomes a leash: if the image is a short leash 
 it turns n times (`fta_huge`). The leash is the picture's actual claim, that the top term wins. It is still a
 hypothesis; proving it needs real numbers.
 
+## Round 3: Gauss–Lucas and the fundamental theorem's leash (Dec 10)
+
+Brennan, Dec 10: "Do those two" (Gauss–Lucas, built with hull and our moves; finish the fundamental theorem of
+algebra by winding so that the push/morph leash is no longer a hypothesis). Everything below is in
+`Lean_9_2_5_2__Roots.lean`, core Lean, over pairs of fractions as complex numbers.
+
+**Gauss–Lucas (`gauss_lucas`).** Picture first: the roots of a polynomial are pins in the plane; its critical points
+(where the derivative is zero) are always inside the rubber band stretched round the pins. Stated with half-planes,
+since a hull is where all the half-planes that hold it meet: if every root r has u·r ≤ M, every critical point w has
+u·w ≤ M. The chain:
+
+1. **split** (`log_deriv`): the derivative over the polynomial is a sum of 1/(w − r). Clearing the sizes instead of
+   dividing gives D·conj(P) = conj(N·w − V), where N is a sum of sizes and V is the roots weighted by the same sizes.
+   No division, so no case for w at a root yet.
+2. **zero**: D(w) = 0 turns that into N·w = V.
+3. **yield bound by hull** (`hull_V`, one `yield_bound_by_hull_step` per root): the weights are sizes, never below
+   zero, so the weighted sum of roots stays in every half-plane that holds the roots: u·V ≤ M·N.
+4. **read**: if N > 0, divide. If N = 0, w is itself a root (a repeated one), and **yield root of zero**
+   (`yield_root_of_zero`, new candidate: a product is zero only at one of its factors) puts it in the half-plane.
+
+The one case split, N > 0 or N = 0, is a nameable change of shape: the critical point sitting on a root or not.
+`deriv_check` proves that D, built by the product rule, is the derivative: P(w + h) = P(w) + h·D(w) + h²·E.
+That gives a fourth new candidate, **differentiate** (0 uses: the proof uses D, not the check).
+
+*Coverage.* Of the proof's 68 lines (not counting `deriv_check`), about 60% are existing moves (split, hull and the
+reading), about 30% is the new candidate yield root of zero, and the rest is bookkeeping (sizes are never below
+zero). The textbook proof is a few lines because it divides by |w − r|² and assumes first that w is not a root; the
+moves' version weights by sizes instead, so the root case appears as N = 0 rather than being set aside.
+
+**The fundamental theorem's leash (`fta_leash`).** Picture first: on a big enough circle the top term zⁿ is so much
+larger than the rest of the polynomial that the polynomial's value is a short leash from zⁿ, and so can't get round
+zero on its own. Proved:
+
+1. **top term wins** (`top_term_wins`): for a monic polynomial of degree n with lower coefficients of size at most S,
+   on a circle of radius R ≥ 1 with 2(nS)² < R², twice the gap's size² is below the top term's. One estimate for
+   the whole circle. The gap is bounded by Horner's rule with **yield bound by triangle** (`yield_bound_by_triangle`,
+   new candidate: sizes add at most, from Cauchy–Schwarz, so split and yield part bound).
+2. **yield within 45** (`yield_within_45`, new candidate): a gap under 1/√2 of the reference keeps the value within
+   45° of it (cos² of the angle above ½) and never 0.
+
+So the leash `fta_huge` took as a hypothesis is now proved in its size form: on the big circle p(z) stays within 45°
+of zⁿ. **What is still a hypothesis:** morph and push count whole-number angle readings, and turning "within 45°"
+into "the readings stay a short leash apart" needs an angle reader, a move that reads a pair as one of p directions.
+Over the fractions the eight directions (1, 0), (1, 1), (0, 1), … can be read exactly, but a reading of zⁿ that is
+n times the reading of z needs directions finer than any fixed table, so the reader needs either real numbers or an
+error budget that grows with n. That reader is the missing move; it is not built.
+
+*Coverage.* Of about 104 lines, about 30% are the two new candidates (built on split and yield part bound) and about
+40% are the Horner estimate. That estimate is a geometric series, S(1 + R + … + Rⁿ⁻¹), which **climb** already
+reads; it was bounded by hand (`gb_le`), which points at a missing link between climb and size bounds.
+
+**The plan from here** (Brennan, Dec 10, on a call). Step one: prove out the moves on proofs that should come
+easily (Gauss–Lucas and the fundamental theorem, this round). Step two: pick proofs where the moves already cover
+about 90%, and use each to find the few new moves worth adding; avoid proofs where nearly every step would need
+inventing. Start with the one most likely to help Lee–Yang ("if you can find a proof, it's mostly ours, and then has
+something you think might be helpful for Li Yang, that would be a great one to start on").
+
+Step-two candidates, with a rough guess at how much the current moves cover:
+
+| Proof | Moves it would use | Rough coverage | Why it might help Lee–Yang |
+|---|---|---|---|
+| Rouché's theorem (two functions, one leash) | push, morph, yield within 45, yield bound by triangle | about 80%; missing the same angle reader | it is the winding route the Lee–Yang far piece would need: a big term holding a smaller one on a leash |
+| Brouwer's fixed point theorem in the plane | morph, unwrap, is on wall-style tests | about 70%; missing "a loop that shrinks to a point has turn count 0" as a move | a no-zero argument on a disc, the same shape as a lower bound held across a region |
+| Jensen's inequality (convex functions and averages) | yield bound by hull, is unimodal | about 85% | a lower bound from convexity, one argument for a whole range |
+| Jensen's formula (zeros and averages of log size) | split, the helix lift | about 40%; needs logarithms and averages round a circle | counts zeros inside a circle from sizes on it |
+
+Brennan named Jensen without saying which; both are listed.
+
 ## Other good candidates, likeliest to read well first
 
 1. The intermediate value theorem by **bisect** (built Dec 10 in its whole-step form, 9.2.5.1): halve the range,
    keep the half with the sign change. The continuous form needs real numbers.
-2. Rouché's theorem itself: morph with the leash measured by size (**pad**, round 5).
+2. Rouché's theorem itself: morph with the leash measured by size (**pad**, round 5); now step two's first pick (Round 3).
 3. The sum of a polygon's turning angles is one full turn: unwrap round a closed convex path.
 4. Pick's theorem or the shoelace area: a fold of cross products round a closed path.
 5. Brouwer's fixed point theorem in the plane, by winding (morph again).
@@ -173,7 +249,13 @@ hypothesis; proving it needs real numbers.
 - Cauchy–Schwarz and AM–GM are the two-number (plane) cases over the fractions. Drop and discriminate are proved
   over the fractions (`discriminate_eq` over any commutative ring); descent is on the natural numbers.
 - `fta_huge` takes the leash from the pushed circle to the huge circle's image as a hypothesis, and push's
-  quarter-turn condition on every pushed step.
+  quarter-turn condition on every pushed step. Round 3's `fta_leash` proves the leash's size form (within 45° of zⁿ
+  on a circle with 2(nS)² < R², R ≥ 1); the step from that to whole-number angle readings is not proved.
+- Gauss–Lucas (round 3) is over pairs of fractions, for a monic polynomial given by its list of roots, in
+  half-plane form; the polynomial's coefficients do not appear. The fundamental theorem's leash takes the polynomial
+  by its lower coefficients, with the circle's points on a circle of fraction radius R (size² = R²).
+- The coverage figures in round 3 are rough counts of Lean lines, sorted by hand into existing moves, new candidates
+  and bookkeeping.
 - The fundamental-theorem picture is numerical (`figures.py`): its turn counts are computed by unwrapping a finely
   sampled angle, for one polynomial.
 - The Mathlib names are as known and were not re-checked against a current Mathlib for this page.
@@ -188,5 +270,8 @@ hypothesis; proving it needs real numbers.
 - **Known (round 2).** Drop (a part of a sum of squares is at most the sum), the discriminant bound and infinite
   descent (Fermat) are classical. Reading AM–GM for the two stretches off the operation (`discriminate_stretch`) is a
   one-line reframing of a known inequality.
+- **Known (round 3).** Gauss–Lucas (Gauss, Lucas 1874) and the logarithmic-derivative proof are standard; the
+  top-term estimate and the 45° keep are the usual estimates behind Rouché's theorem. Clearing sizes instead of
+  dividing, so that the root case is N = 0, is a reframing.
 - **New.** Nothing in the mathematics. The three missing moves (drop a part, discriminant reading, descent) were
   findings about the proof language, not about mathematics; building them closed the gaps they named.

@@ -636,20 +636,20 @@ camera or its helix while the proof is written.
 | set the stretch aside | camera | candidate | 8 | 0 | the operation alone | `example (r x y : Rat) (hr : 0 < r) (h : 0 < x) : 0 < (scale r (x, y)).1 := by set_stretch_aside; exact h` |
 | by_lines | camera | tactic | 7 | 4 | collapse, lift, regroup, climb, by_lift, flatten, turn | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := by by_lines` |
 | by_lift | camera | move | 7 | 2 | lift, read | `example (k a b : Int) (h : lift k a = lift k b) : a = b := by_lift h` |
+| split | both | shortcut | 7 | 0 | the operation alone | `example (z w : Rat × Rat) : size2 (cmul z w) = size2 z * size2 w := size2_cmul z w` |
+| yield bound by hull | query | candidate | 7 | 0 | the operation alone | `example (t : Rat) (h0 : 0 ≤ t) (h1 : t ≤ 1) : 1 ≤ Moves.Curves.bez2 2 1 3 t := Moves.Curves.yield_bound_by_hull_bezier_below h0 h1 (by decide) (by decide) (by decide)` |
 | read | query | move | 6 | 1 | lift | `example (k a : Int) : read (lift k a) = a := read_lift k a` |
-| yield bound by hull | query | candidate | 6 | 0 | the operation alone | `example (t : Rat) (h0 : 0 ≤ t) (h1 : t ≤ 1) : 1 ≤ Moves.Curves.bez2 2 1 3 t := Moves.Curves.yield_bound_by_hull_bezier_below h0 h1 (by decide) (by decide) (by decide)` |
 | turn | camera | move | 5 | 3 | lift, regroup, by_lift | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := turn_turn k c d v` |
 | yield bound by discriminant | query | candidate | 5 | 0 | the operation alone | `example (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := Moves.Missing.yield_bound_by_discriminant (x := a) (by grind)` |
 | swap | camera | move | 4 | 1 | lift | `example (k a b : Int) : lift k a ⊚ lift k b = lift k b ⊚ lift k a := swap k a b` |
-| split | both | shortcut | 4 | 0 | the operation alone | `example (z w : Rat × Rat) : size2 (cmul z w) = size2 z * size2 w := size2_cmul z w` |
-| morph | query | candidate | 4 | 1 | unwrap | `example (p : Int) (n : Nat) (P Q : Nat → Int) (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q) (hL : Leash p n P Q) : turnSum p n Q = turnSum p n P := morph hp hP hQ hL` |
+| morph | query | candidate | 4 | 2 | unwrap, yield root of zero | `example (p : Int) (n : Nat) (P Q : Nat → Int) (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q) (hL : Leash p n P Q) : turnSum p n Q = turnSum p n P := morph hp hP hQ hL` |
 | yield part bound | query | candidate | 4 | 0 | the operation alone | `example (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := Moves.Missing.yield_part_bound_size z` |
 | circ_ac | camera | tactic | 3 | 0 | the operation alone | `example (k a b c : Int) : circK k a (circK k b c) = circK k c (circK k b a) := by circ_ac` |
 | carry | both | tactic | 3 | 0 | the operation alone | `example (k a b : Int) : stretch (lift k (circK k a b)) = stretch (lift k a) * stretch (lift k b) := by carry` |
 | climb | camera | move | 3 | 1 | lift | `example (k a : Int) (n : Nat) : lift k (wpow k a n) = Aff.iter (lift k a) n := lift_climb k a n` |
-| test after | rule | move | 3 | 4 | lift, by_lift, turn | `example (k a b : Int) (h : lift k a = lift k b) : a = b := test_after_eq (lift_keeps_eq k) h` |
+| test after | rule | move | 3 | 4 | lift, yield root of zero, by_lift, turn | `example (k a b : Int) (h : lift k a = lift k b) : a = b := test_after_eq (lift_keeps_eq k) h` |
 | yield bound by join | query | shortcut | 3 | 3 | fold, stretch_compose | `example (N : Size Int) (l : List (Int × Rat)) (hl : ∀ p ∈ l, N.n p.1 ≤ p.2) : N.n (chain 1 (l.map Prod.fst)) ≤ chain (1 : Rat) (l.map Prod.snd) := (yield_bound_by_join N l hl).2` |
-| is on wall | query | candidate | 3 | 3 | fold, stretch_compose | `example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 := (is_on_wall (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩` |
+| is on wall | query | candidate | 3 | 3 | fold, yield root of zero, stretch_compose | `example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 := (is_on_wall (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩` |
 | by_slopes | both | tactic | 2 | 4 | lift, stretch, turn | `example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by by_slopes` |
 | collapse | camera | move | 2 | 0 | the operation alone | `example (f : Aff Int) : Aff.id ⊚ f = f := collapse_left f` |
 | apply | query | move | 2 | 2 | lift, read | `example (k a b : Int) : circK k a b = (lift k a).apply b := compose_apply k a b` |
@@ -657,7 +657,7 @@ camera or its helix while the proof is written.
 | swap across | camera | shortcut | 2 | 0 | the operation alone | `example (f g : Aff Int) : Aff.comp f g = Aff.comp ⟨1, cross (arrow f) (arrow g)⟩ (Aff.comp g f) := swap_across f g` |
 | is commuting | query | shortcut | 2 | 1 | swap across | `example (f g : Aff Int) : f ⊚ g = g ⊚ f ↔ cross (arrow f) (arrow g) = 0 := is_commuting f g` |
 | unnest | camera | candidate | 2 | 2 | fold, map | `example (k a b c d e : Int) : fold k (unnest id [[a, b], [c], [d, e]]) = fold k [fold k [a, b], fold k [c], fold k [d, e]] := unnest_fold k id _` |
-| descent | rule | candidate | 2 | 0 | the operation alone | `example (P : Nat → Prop) (h : ∀ n, P n → ∃ m, m < n ∧ P m) (n : Nat) : ¬ P n := Moves.Missing.descent h n` |
+| descent | rule | candidate | 2 | 2 | yield root of zero | `example (P : Nat → Prop) (h : ∀ n, P n → ∃ m, m < n ∧ P m) (n : Nat) : ¬ P n := Moves.Missing.descent h n` |
 | yield crossing | query | candidate | 2 | 0 | the operation alone | `example (f : Nat → Rat) (n : Nat) (h0 : f 0 ≤ 0) (hn : 0 < f n) : ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1) := Moves.Curves.yield_crossing f n h0 hn` |
 | moves_normalize | camera | tactic | 1 | 0 | the operation alone | `example (a b : Int) : circ a b = circK 1 a b := by moves_normalize` |
 | absorb | query | move | 1 | 3 | lift, stretch, apply | `example (k a b : Int) (h : stretch (lift k a) = 0) : circK k a b = a := absorb h b` |
@@ -667,13 +667,16 @@ camera or its helix while the proof is written.
 | yield bound by peak | query | shortcut | 1 | 1 | is unimodal | `example (d S : Nat → Rat) (hu : IsUnimodal d) (hS : ∀ i, S (i + 1) = S i + d i) (i n : Nat) (hi : d i ≤ 0) : S (i + n) ≤ S i := (yield_bound_by_peak d S hu hS).2 i hi n` |
 | GROUP BY | query | shortcut | 1 | 1 | fold | `example (k : Int) (l : List Int) : chain k l = layers k l l.length := chain_groupBy k l` |
 | zip | camera | candidate | 1 | 1 | fold | `example (k a b c d : Int) : fold k (zip k [a, b] [c, d]) = circK k (fold k [a, b]) (fold k [c, d]) := zip_fold' k _ _ rfl` |
-| guard | query | candidate | 1 | 3 | fold, stretch_compose | `example (k : Rat) (l : List Rat) (hl : ∀ a ∈ l, 1 + k * a ≠ 0) : 1 + k * chain k l ≠ 0 := guard_fold (guard_off_wall k) l hl` |
+| guard | query | candidate | 1 | 3 | fold, yield root of zero, stretch_compose | `example (k : Rat) (l : List Rat) (hl : ∀ a ∈ l, 1 + k * a ≠ 0) : 1 + k * chain k l ≠ 0 := guard_fold (guard_off_wall k) l hl` |
 | yield chance range | query | candidate | 1 | 4 | guard | `example (l : List Rat) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : 0 ≤ chain (-1) l ∧ chain (-1) l ≤ 1 := guard_fold yield_chance_range l hl` |
-| scan | query | candidate | 1 | 4 | guard | `example (l : List Rat) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : ∀ x ∈ scan (-1) l, 0 ≤ x ∧ x ≤ 1 := scan_guard' yield_chance_range l hl` |
+| scan | query | candidate | 1 | 4 | yield root of zero, guard | `example (l : List Rat) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : ∀ x ∈ scan (-1) l, 0 ≤ x ∧ x ≤ 1 := scan_guard' yield_chance_range l hl` |
 | yield wall fixed | query | candidate | 1 | 1 | lift | `example (k a : Rat) (hk : k ≠ 0) : (lift k a).apply (-1 / k) = -1 / k := yield_wall_fixed k a hk` |
 | yield range | query | candidate | 1 | 0 | the operation alone | `example (k a₁ a₂ b₁ b₂ : Rat) (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) : circK k a₁ b₁ ≤ circK k a₂ b₂ := yield_range hk ha hb h₁ h₂` |
 | unwrap | camera | candidate | 1 | 0 | the operation alone | `example : shortStep 12 (13 % 12 - 11 % 12) = 13 - 11 := unwrap (by decide) (by decide)` |
-| push | camera | candidate | 1 | 2 | unwrap, morph | `example (p m : Int) (n : Nat) (P : Nat → Int) (h : ∀ i < n, Small p (m * shortStep p (P ((i + 1) % n) - P (i % n)))) : turnSum p n (fun i => m * P i) = m * turnSum p n P := Moves.Curves.push P h` |
+| push | camera | candidate | 1 | 3 | unwrap, yield root of zero, morph | `example (p m : Int) (n : Nat) (P : Nat → Int) (h : ∀ i < n, Small p (m * shortStep p (P ((i + 1) % n) - P (i % n)))) : turnSum p n (fun i => m * P i) = m * turnSum p n P := Moves.Curves.push P h` |
+| yield root of zero | query | candidate | 1 | 1 | split | `example (w : Rat × Rat) (l : List (Rat × Rat)) (h : Moves.Roots.P l w = (0, 0)) : ∃ r ∈ l, w = r := Moves.Roots.yield_root_of_zero l w h` |
+| yield bound by triangle | query | candidate | 1 | 0 | the operation alone | `example (a b : Rat × Rat) (ha : size2 a ≤ 1 * 1) (hb : size2 b ≤ 2 * 2) : size2 (Moves.Roots.cadd a b) ≤ 3 * 3 := by have := Moves.Roots.yield_bound_by_triangle (A := 1) (B := 2) (by decide) (by decide) ha hb; grind` |
+| yield within 45 | query | candidate | 1 | 2 | yield root of zero | `example (P Q : Rat × Rat) (hP : 0 < size2 P) (h : 2 * size2 (Moves.Roots.csub Q P) < size2 P) : 0 < Moves.Roots.dot P Q := (Moves.Roots.yield_within_45 hP h).1` |
 | by_numbers | camera | tactic | 0 | 1 | circ_ac, lift | `example (k a b c : Int) : lift k a ⊚ lift k b ⊚ lift k c = lift k c ⊚ lift k b ⊚ lift k a := by by_numbers` |
 | swap_middle | camera | shortcut | 0 | 2 | lift, regroup, swap | `example (k a b c d : Int) : (lift k a ⊚ lift k b) ⊚ (lift k c ⊚ lift k d) = (lift k a ⊚ lift k c) ⊚ (lift k b ⊚ lift k d) := swap_middle k a b c d` |
 | stretch_climb | query | move | 0 | 2 | lift, stretch | `example (k a : Int) (n : Nat) : stretch (Aff.iter (lift k a) n) = (1 + k * a) ^ n := stretch_climb k a n` |
@@ -683,16 +686,17 @@ camera or its helix while the proof is written.
 | is end peaked | query | candidate | 0 | 0 | the operation alone | `example (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i) (hv : IsValley d) (a b : Nat) : IsEndPeaked S a b := is_end_peaked S d hS hv a b` |
 | yield bound by end | query | candidate | 0 | 1 | is end peaked | `example (S : Nat → Rat) (a b : Nat) (M : Rat) (he : IsEndPeaked S a b) (ha : S a ≤ M) (hb : S b ≤ M) (i : Nat) (h1 : a ≤ i) (h2 : i ≤ b) : S i ≤ M := yield_bound_by_end he ha hb i h1 h2` |
 | map | camera | candidate | 0 | 1 | fold | `example (l : List Int) : 2 * fold 2 l = fold 1 (map (fun a => 2 * a) l) := map_fold (fun a => 2 * a) (fun a b => by unfold circK; grind) (by grind) l` |
-| filter | query | candidate | 0 | 4 | fold, guard | `example (k : Rat) (l : List Rat) : 1 + k * fold k (filter (fun a => decide (0 < 1 + k * a)) l) ≠ 0 := filter_guard (guard_off_wall k) _ l (fun a _ h => by have := _root_.of_decide_eq_true h; grind)` |
+| filter | query | candidate | 0 | 4 | fold, yield root of zero, guard | `example (k : Rat) (l : List Rat) : 1 + k * fold k (filter (fun a => decide (0 < 1 + k * a)) l) ≠ 0 := filter_guard (guard_off_wall k) _ l (fun a _ h => by have := _root_.of_decide_eq_true h; grind)` |
 | fuse | camera | candidate | 0 | 1 | fold, lift | `example (k : Int) (l : List Int) : lift k (chain k l) = foldLines k l := fuse k l` |
 | cut | camera | candidate | 0 | 1 | fold | `example (k a b c d : Int) : fold k [a, b, c, d] = circK k (fold k [a, b]) (fold k [c, d]) := cut k 2 _` |
 | defer | camera | candidate | 0 | 2 | read, stretch | `example (f : Aff Int) (c : Int) : applyH f (solveH f c) = (f.m * c, f.m) := defer_solve f c` |
 | halve | camera | candidate | 0 | 2 | climb | `example (k h a : Int) (hh : circK k h h = a) (n : Nat) : wpow k h (2 * n) = wpow k a n := halve hh n` |
 | decline | query | candidate | 0 | 3 | read, stretch, solve | `example (f : Aff Rat) (c x : Rat) (h : solveOpt f c = some x) : f.apply x = c := decline_some h` |
-| unroll | query | candidate | 0 | 4 | stretch_compose, guard | `example (k : Int) (s : Nat → Int) (m n : Nat) : unroll k s (m + n) = circK k (unroll k s m) (unroll k (fun i => s (m + i)) n) := unroll_add k s m n` |
+| unroll | query | candidate | 0 | 4 | yield root of zero, stretch_compose, guard | `example (k : Int) (s : Nat → Int) (m n : Nat) : unroll k s (m + n) = circK k (unroll k s m) (unroll k (fun i => s (m + i)) n) := unroll_add k s m n` |
 | swizzle | camera | candidate | 0 | 0 | the operation alone | `example (z w : Rat × Rat) : swizzle (cmul z w) = cmul (swizzle z) (conj w) := swizzle_cmul z w` |
 | slide | camera | candidate | 0 | 0 | the operation alone | `example (k a b : Int) : circK k a b = b + a * (1 + k * b) := slide_by_stretch k a b` |
 | zoom | camera | candidate | 0 | 0 | the operation alone | `example (a b : Int) : 2 * circK 6 a b = circK 3 (2 * a) (2 * b) := zoom 6 3 2 a b (by decide)` |
+| differentiate | camera | candidate | 0 | 2 | yield root of zero | `example (l : List (Rat × Rat)) (w h : Rat × Rat) : Moves.Roots.P l (Moves.Roots.cadd w h) = Moves.Roots.cadd (Moves.Roots.cadd (Moves.Roots.P l w) (cmul h (Moves.Roots.D l w))) (cmul (cmul h h) (Moves.Roots.E l w h)) := Moves.Roots.deriv_check l w h` |
 
 <!-- moves:end -->
 

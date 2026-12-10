@@ -29,6 +29,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Animate
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Curves
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Roots
 
 namespace Moves.Examples
 
@@ -256,7 +257,7 @@ example (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := Moves.Missing.yield_b
 -- move: descent | rule | candidate | Moves.Missing.descent, Moves.Missing.descent_pos
 example (P : Nat → Prop) (h : ∀ n, P n → ∃ m, m < n ∧ P m) (n : Nat) : ¬ P n := Moves.Missing.descent h n
 
--- move: yield bound by hull | query | candidate | Moves.Curves.yield_bound_by_hull, Moves.Curves.yield_bound_by_hull_below, Moves.Curves.yield_bound_by_hull_bezier_below, Moves.Curves.yield_bound_by_hull_bezier, Moves.Curves.hull_above, Moves.Curves.hull_below, Moves.Curves.hull_bezier_below, Moves.Curves.hull_bezier_above, def:bez2
+-- move: yield bound by hull | query | candidate | Moves.Curves.yield_bound_by_hull, Moves.Curves.yield_bound_by_hull_below, Moves.Curves.yield_bound_by_hull_bezier_below, Moves.Curves.yield_bound_by_hull_bezier, Moves.Roots.yield_bound_by_hull_step, Moves.Curves.hull_above, Moves.Curves.hull_below, Moves.Curves.hull_bezier_below, Moves.Curves.hull_bezier_above, def:bez2
 example (t : Rat) (h0 : 0 ≤ t) (h1 : t ≤ 1) : 1 ≤ Moves.Curves.bez2 2 1 3 t :=
   Moves.Curves.yield_bound_by_hull_bezier_below h0 h1 (by decide) (by decide) (by decide)
 
@@ -267,5 +268,24 @@ example (p m : Int) (n : Nat) (P : Nat → Int) (h : ∀ i < n, Small p (m * sho
 -- move: yield crossing | query | candidate | Moves.Curves.yield_crossing, Moves.Curves.yield_crossing_find, Moves.Curves.bisect, Moves.Curves.bisect_find, def:crossAt
 example (f : Nat → Rat) (n : Nat) (h0 : f 0 ≤ 0) (hn : 0 < f n) : ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1) :=
   Moves.Curves.yield_crossing f n h0 hn
+
+-- Round 3 of the showcase (Gauss–Lucas and the fundamental theorem's leash, page 9.2.5.2).
+
+-- move: yield root of zero | query | candidate | Moves.Roots.yield_root_of_zero, def:P
+example (w : Rat × Rat) (l : List (Rat × Rat)) (h : Moves.Roots.P l w = (0, 0)) : ∃ r ∈ l, w = r :=
+  Moves.Roots.yield_root_of_zero l w h
+
+-- move: yield bound by triangle | query | candidate | Moves.Roots.yield_bound_by_triangle
+example (a b : Rat × Rat) (ha : size2 a ≤ 1 * 1) (hb : size2 b ≤ 2 * 2) : size2 (Moves.Roots.cadd a b) ≤ 3 * 3 := by
+  have := Moves.Roots.yield_bound_by_triangle (A := 1) (B := 2) (by decide) (by decide) ha hb; grind
+
+-- move: yield within 45 | query | candidate | Moves.Roots.yield_within_45
+example (P Q : Rat × Rat) (hP : 0 < size2 P) (h : 2 * size2 (Moves.Roots.csub Q P) < size2 P) :
+    0 < Moves.Roots.dot P Q := (Moves.Roots.yield_within_45 hP h).1
+
+-- move: differentiate | camera | candidate | Moves.Roots.deriv_check, def:D
+example (l : List (Rat × Rat)) (w h : Rat × Rat) :
+    Moves.Roots.P l (Moves.Roots.cadd w h) = Moves.Roots.cadd (Moves.Roots.cadd (Moves.Roots.P l w)
+      (cmul h (Moves.Roots.D l w))) (cmul (cmul h h) (Moves.Roots.E l w h)) := Moves.Roots.deriv_check l w h
 
 end Moves.Examples
