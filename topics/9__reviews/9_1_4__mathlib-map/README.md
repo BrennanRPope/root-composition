@@ -16,7 +16,7 @@ Page: [page/index.html](page/index.html), a copy you can open in a browser.
 
 ## Files
 
-All seventeen modules compile with **no `sorry`** and only the standard axioms
+Every module compiles with **no `sorry`** and only the standard axioms
 (`propext`, `Classical.choice`, `Quot.sound`); `Check.lean` prints them.
 
 | File | What it links | Main theorems |
@@ -38,6 +38,7 @@ All seventeen modules compile with **no `sorry`** and only the standard axioms
 | `MathlibMap/KleinFlow.lean` | **proved** (DRAFT, Nov 26): fluid flow on a Klein bottle, from `topics/6__big-problems/6_2_6__klein-flow/`; first written without a Lean toolchain, compiled clean in CI on Nov 26 with no proof changed | `sum_eq_zero_of_odd`, `sum_comp_eq_zero_of_odd` (the twist makes total spin and every odd spin moment zero), `uniform_flow_klein_iff` (one steady sweep instead of two), `relation_odd_on_klein` (a steady flow's ω = F(ψ) has F odd), `quartic_moment`, `lone_vortex_maximises` (on the lowest shell the mixed quartic part peaks at the round lone vortex) |
 | `MathlibMap/KleinBox.lean` | **proved** (DRAFT, Nov 27): the Klein bottle × circle inside the periodic box, from `topics/6__big-problems/6_2_6__klein-flow/6_2_6_1__periodic-box/`; written without a Lean toolchain, compiled clean in CI on Nov 27 (run 45955736148) with no proof changed | `glide_glide` (gliding twice is the 2π shift, so the box unfolds), `glideLin_det` (the glide reverses orientation), `tube_z_flips`, `tube_x_flips`, `tube_y_keeps` (which vortex tubes come back reversed) |
 | `MathlibMap/Cell120.lean` | **proved** (DRAFT, Nov 29): the 120-cell and the three dodecahedral gluings, from `topics/2__shapes/2_2_4__shape-dials/` section 8; written without a Lean toolchain, built clean in CI's report-only step on Nov 29 (run 182) with no proof changed | `cell_corner_120` (Poincaré's space, 120°), `cell_corner_72` (Seifert–Weber, 72°), `cell_corner_180` (projective 3-space, 180°), `flat_corner`, `incidences_120cell` (double counting on the 120-cell), `gluing_chi` (χ = 0 for all three gluings) |
+| `MathlibMap/ArgPrinciple.lean` | **proved** (Dec 11): the argument principle and Rouché's theorem on a circle, which Mathlib v4.37.0-rc1 does not have by name, assembled from Mathlib's parts (`extract_zeros_poles`, `logDeriv_finprod_zpow_eventuallyEq`, `circleIntegral.integral_sub_inv_of_mem_ball`, Cauchy's theorem, `HasDerivAt.clog`); written without a Lean toolchain, built clean in CI's Mathlib build on Dec 11 (run 48711432801) after two fixes. Known math (Cauchy, Rouché); the Mathlib side of the zero count that [Round 7 of the proof-move showcase](../9_2_5__proof-moves/9_2_5_2__showcase/README.md) left open for Lee–Yang | `argument_principle` (∮ f′/f = 2πi × the zeros inside, with multiplicity), `rouche` (‖f − g‖ < ‖g‖ on the edge gives the same count), `no_zero_of_rouche` (if g has no zero inside, neither has f) |
 
 77 theorems (19 ring-theory links, 7 for the p = 3 constants, 8 in the Lee–Yang core, 10 for the near zone, 22 for the shape dials, 6 for the Klein-bottle flow, 5 for the Klein box) plus the `Dial` monoid and its equivalence. Names follow the library's 1.0 names
 (`CircleOp.circ`, `CircleOp.circK`). When the folder was added to the repo (Nov 26), its references to the

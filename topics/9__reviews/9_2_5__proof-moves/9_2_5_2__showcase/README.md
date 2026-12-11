@@ -430,6 +430,19 @@ coefficients" into "it is this product of root arrows" needs the factorisation, 
 algebra, and the core has that only with analytic hypotheses (`fta_huge`, round 2). So for Lee–Yang the chain is:
 far-piece bound (open) → equal turns (proved) → equal zeros (proved, given the factorisation).
 
+**The Mathlib side (Dec 11).** Brennan, on which way to close that gap: "Use Mathlib". Mathlib v4.37.0-rc1 has no
+argument principle and no Rouché theorem by name, but it has every part, including the factorisation the core
+lacks: `extract_zeros_poles` writes a function analytic on a closed disc as ∏ (z − u)ⁿ times a function with no
+zeros there. [`MathlibMap/ArgPrinciple.lean`](../../9_1_4__mathlib-map/MathlibMap/ArgPrinciple.lean) puts the parts
+together and passes the Mathlib build (standard axioms only): `argument_principle` (the circle integral of f′/f is
+2πi times the zeros inside, with multiplicity), `rouche` (‖f − g‖ < ‖g‖ on the edge gives the same count) and
+`no_zero_of_rouche` (if g has no zero in the disc, neither has f). It needs no listed roots and no samples, so it
+applies to the Lee–Yang transform, which is an integral (an entire function), not a polynomial; the paragraph above
+calls it a polynomial, which was loose. The comparison function is already there too: `LeeYangWinding.mom_ne_zero`
+proves the Kummer model has no zeros in the right half-plane when a ≤ p. So the Lee–Yang chain is now: the bound
+‖F − M‖ < ‖M‖ on circles in the half-plane (open and untested; it is the step from the model to the real weight that `LeeYangWinding` leaves open) → no zeros
+(proved, `no_zero_of_rouche`). This is a Mathlib-side proof in ordinary analysis, not in moves.
+
 ## Other good candidates, likeliest to read well first
 
 1. The intermediate value theorem by **bisect** (built Dec 10 in its whole-step form, 9.2.5.1): halve the range,
@@ -476,6 +489,9 @@ far-piece bound (open) → equal turns (proved) → equal zeros (proved, given t
   turning the positive way; `winding` is 0 or 8). "Inside" means the loop goes round the root (winding 8). A
   polynomial given by coefficients would need the factorisation first (see the round). The worked check is computed
   by `decide` in the kernel.
+- The Mathlib-side argument principle and Rouché (Dec 11) assume the functions are analytic on a neighbourhood of the
+  closed disc (`AnalyticOnNhd`), the radius is positive and, for the argument principle, there is no zero on the edge;
+  the circle integral is Mathlib's. Nothing is sampled.
 - The coverage figures in round 3 are rough counts of Lean lines, sorted by hand into existing moves, new candidates
   and bookkeeping.
 - The fundamental-theorem picture is numerical (`figures.py`): its turn counts are computed by unwrapping a finely
@@ -509,5 +525,8 @@ far-piece bound (open) → equal turns (proved) → equal zeros (proved, given t
 - **Known (round 7).** The argument principle (Cauchy) and Rouché's theorem counting zeros (1862) are classical, and
   so is "winding numbers add under multiplication". Proving the octant form of directions-add by turning both
   arrows to the first eighth is a small reframing of ours. The remarks on Lee–Yang are ours and untested.
+- **Known (Mathlib side, Dec 11).** `MathlibMap/ArgPrinciple.lean` is textbook analysis assembled from Mathlib's own
+  theorems; as far as we know Mathlib v4.37.0-rc1 has neither the argument principle nor Rouché's theorem by name, so the
+  formal statements may be useful there, but the mathematics is not new.
 - **New.** Nothing in the mathematics. The three missing moves (drop a part, discriminant reading, descent) were
   findings about the proof language, not about mathematics; building them closed the gaps they named.
