@@ -2334,6 +2334,11 @@ meets the Kummer leash's range (shaded) with a little overlap.
   against 0.54 for the Dec 11 skeleton ([`gamma_steep_centre.py`](gamma_steep_centre.py), floating point). One
   argument for every p and s, no case split. The open step is unchanged in kind but easier: bound the weight's
   moments along this path by hand, now with almost 3x to spare at p = 4 and no drift to cover.
+
+  ![The hand skeleton around the new centre](figures/fig48-lee-yang-steep-centre.png)
+
+  *Figure 48.* The worst hand-skeleton bound over s against p: the first skeleton (grey) and the one around the
+  average-of-the-phase centre with the steepest crossing (blue); the dashed line is the limit of 1.
   ![The average-of-the-phase centre](figures/fig47-lee-yang-mean-phase.png)
 
   *Figure 47.* The worst true remainder over s against p, for the Dec 11 centre (grey) and the average-of-the-phase
@@ -2502,6 +2507,7 @@ rising-multiplier miss, the step down in a, what fractional a ran into, the heli
 - `gamma_mean_phase.py`, `gamma_mean_phase_output.txt`: the centre m̂·e^(is E[g]) (the average of the phase, a Gamma-function ratio) against the Dec 11 centre m̂e^Z, both measured against the true Φ̂ at p = 4 to 1000; floating point; a few minutes, run by hand.
 - `figures_mean_phase.py`: draws Figure 47 (`figures/fig47-lee-yang-mean-phase.png`) from `gamma_mean_phase_output.txt`.
 - `gamma_steep_centre.py`, `gamma_steep_centre_output.txt`: the two-bound skeleton around the average-of-the-phase centre on a path crossing the peak at its steepest angle; worst kept bound and absolute mass over s at p = 4 to 10⁴; floating point; a few minutes, run by hand.
+- `figures_steep_centre.py`: draws Figure 48 (`figures/fig48-lee-yang-steep-centre.png`) from `gamma_steep_centre_output.txt` and the H2 numbers of `hand_skeleton_output.txt`.
 - `gamma_chain_exact.py`, `gamma_chain_exact_output.txt`: certified single-point bounds on the exact-average remainder, ball arithmetic; about two minutes on four cores, run by hand.
 - `gamma_chain_mean.py`, `gamma_chain_mean_output.txt`: the chain with its centre at the exact average; pointwise checks of the re-centred bounds (M1), the worst total over s for p from 4 to 10⁴ (M2) and where it stops below 4 (M3); floating point; about four minutes on four cores, run by hand. `figures_chain_mean.py` → `figures/fig46-lee-yang-chain-mean.png`.
 - `kummer_leash.py`, `kummer_leash_output.txt`: the Kummer leash; same-a model (K1), the slope-matched formula across the strip (K2) and where it runs out (K3), a refit at p = 25 (K4), moment matching (K5), circles (K6) and far out by the ray method (K7); floating point; about five minutes, run by hand. `figures_kummer_leash.py` → `figures/fig45-lee-yang-kummer-leash.png`.
