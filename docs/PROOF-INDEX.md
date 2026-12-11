@@ -4,7 +4,7 @@
 
 **Rule.** Check this index before suggesting or starting a proof, and add a row (or update one) in the same push whenever a proof lands. When a proof is rewritten in moves, fill its `moves` column and its `moves version` (the rules version below).
 
-**Counts.** 638 rows: 532 places in core Lean or on pages, 106 Mathlib ports; 33 rows written in moves; 79 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Counts.** 639 rows: 533 places in core Lean or on pages, 106 Mathlib ports; 35 rows written in moves; 80 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
 ## Rules versions
 
@@ -25,6 +25,8 @@ The move set of Root Composition Language (RCL, working name), the rules a proof
 | Inclusion–exclusion | [Lean_0_2_2__FractionalRungs.lean](../topics/0__trunk/0_2_2__fractional-rungs/lean/Lean_0_2_2__FractionalRungs.lean) | rewritten in moves (page 9.2.5, round two): read, carry; 2 lines vs 2 | 0.1 |
 | Fermat's little theorem | [Lean_7_3_1__CubeProofs.lean](../topics/7__pure-math/7_3_1__topology/lean/Lean_7_3_1__CubeProofs.lean) | rewritten in moves: proof golf 9.2.5.3.1 (little_fermat); moves 6 lines (9 with yield climb as power) vs 11 | 1.0 + yield climb as power |
 | Freshman's dream (Frobenius mod p) | [Lean_7_3_1__CubeProofs.lean](../topics/7__pure-math/7_3_1__topology/lean/Lean_7_3_1__CubeProofs.lean) | rewritten in moves: proof golf 9.2.5.3.1 (frobenius_by_turn); 10 lines with yield groups of p vs 23 (frobenius 18 + prime_dvd_middle 5) | 1.0 + yield groups of p |
+| Wilson's theorem and converse | [Lean_7_3_1__KummerWilson.lean](../topics/7__pure-math/7_3_1__topology/lean/Lean_7_3_1__KummerWilson.lean) | rewritten in moves: proof golf 9.2.5.3.2 (wilson_in_moves); 16 lines vs 47 (wilson 30 + alt_layer 17) | 1.0 + yield groups of p |
+| Wilson's theorem | [Lean_9_2_5_3_2__GolfWilson.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_2__GolfWilson.lean) | proof golf 9.2.5.3.2; 16 lines vs 47 in the cube proof | 1.0 + yield groups of p |
 | AM–GM (two variables) | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase §6, round 2; moves 1 line vs plain 1 (no move in round 1) | 0.2 |
 | AM–GM (two variables) | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase round 2 (discriminate on the operation) | 0.2 |
 | Argument principle | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase round 7; 11 lines; no plain proof | 0.2 |
@@ -142,6 +144,7 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | Taylor's theorem | [LeeYangNearZone.lean](../topics/2__shapes/2_2_5__shape-dial-survey/lean/LeeYangNearZone.lean): `taylor_cell`<br>[LeeYangNearZone.lean](../topics/9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangNearZone.lean): `taylor_cell` | keep all: same Mathlib file in two folders (copy, not a second proof) |
 | Tsallis pseudo-additivity | [CoinRule.lean](../topics/3__quantum/3_2__spin-i-tie/3_2_10__lean-proof/CoinRule.lean): `tsallis_indep`<br>[Lean_3_5_2__EntropyNoise.lean](../topics/3__quantum/3_5_2__entropy-noise/lean/Lean_3_5_2__EntropyNoise.lean): `tsallis_weight`<br>[Lean_5_2_1__ThermoFused.lean](../topics/5__fields/5_2_1__thermodynamics/lean/Lean_5_2_1__ThermoFused.lean): `tsallis_composes`<br>[Lean_7_5_4__InfoFused.lean](../topics/7__pure-math/7_5_4__information-theory/lean/Lean_7_5_4__InfoFused.lean): `tsallis`<br>[Lean_7_5_5__InformationFull.lean](../topics/7__pure-math/7_5_5__information-theory-full/lean/Lean_7_5_5__InformationFull.lean): `tsallis_engine` | Lean_5_2_1__ThermoFused.lean: the page where it is the subject |
 | Vieta's formulas | [Lean_5_2_3__LeeYang.lean](../topics/5__fields/5_2_3__lee-yang/lean/Lean_5_2_3__LeeYang.lean): `ring_edges_vieta`<br>[Lean_6_1_1_2__RiemannRound3.lean](../topics/6__big-problems/6_1_1__riemann/6_1_1_2__round3/lean/Lean_6_1_1_2__RiemannRound3.lean): `fused_pair, fused_disc` | Lean_6_1_1_2__RiemannRound3.lean: general pair form |
+| Wilson's theorem | [Lean_7_3_1__KummerWilson.lean](../topics/7__pure-math/7_3_1__topology/lean/Lean_7_3_1__KummerWilson.lean): `wilson, wilson_iff`<br>[Lean_9_2_5_3_2__GolfWilson.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_2__GolfWilson.lean): `wilson_in_moves, alt_layer_by_turn` | Lean_7_3_1__KummerWilson.lean: the cube proof, with the converse |
 
 ## Every theorem, by branch
 
@@ -633,7 +636,7 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | Von Neumann stability (explicit heat scheme) | blows up past k = h²/2 | [Lean_7_2_9__JetSolver.lean](../lean-library/FusedAlgebra/Topics/Lean_7_2_9__JetSolver.lean) | `heat_top_blowup`, `heat_top_edge`, `heat_top_calm` |  |  |
 | Weierstrass product bound | \|fold of a_i\| ≤ fold of \|a_i\| | [Lean_7_2_2__ComplexAnalysis.lean](../topics/7__pure-math/7_2_2__complex-analysis/lean/Lean_7_2_2__ComplexAnalysis.lean) | `fold_bound`, `corner_bound` |  |  |
 | Wheatstone bridge reduction | pivot on middle bond (contract/delete) | [Lean_7_5_2__GraphTheory.lean](../topics/7__pure-math/7_5_2__graph-theory/lean/Lean_7_5_2__GraphTheory.lean) | `wheatstone` |  |  |
-| Wilson's theorem and converse | (p−1)! ≡ −1 mod n iff n prime | [Lean_7_3_1__KummerWilson.lean](../topics/7__pure-math/7_3_1__topology/lean/Lean_7_3_1__KummerWilson.lean) | `wilson`, `wilson_iff` |  |  |
+| Wilson's theorem and converse | (p−1)! ≡ −1 mod n iff n prime | [Lean_7_3_1__KummerWilson.lean](../topics/7__pure-math/7_3_1__topology/lean/Lean_7_3_1__KummerWilson.lean) | `wilson`, `wilson_iff` | rewritten in moves: proof golf 9.2.5.3.2 (wilson_in_moves); 16 lines vs 47 (wilson 30 + alt_layer 17) | yes |
 | Yor's formula (stochastic exponential) | ℰ(x)ℰ(y)=ℰ(x+y+[x,y]) stepwise | [Lean_7_2_7__MeasureProbability.lean](../topics/7__pure-math/7_2_7__measure-probability/lean/Lean_7_2_7__MeasureProbability.lean) | `yor`, `yor_step` |  |  |
 | Every N ≥ 2 has a prime factor | a number at least 2 has a prime divisor (strong induction, used for the AKS identity) | [Lean_7_3_1__CubeProofs.lean](../topics/7__pure-math/7_3_1__topology/lean/Lean_7_3_1__CubeProofs.lean) | `exists_prime_factor` |  | yes |
 
@@ -675,6 +678,7 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 
 | Theorem | Statement | Where | Lean | Moves | Dup |
 |---|---|---|---|---|---|
+| Wilson's theorem | (p−1)! ≡ −1 mod p, in moves: count the orderings, the turn makes the layers alternate, Fermat, tally | [Lean_9_2_5_3_2__GolfWilson.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_2__GolfWilson.lean)<br>[9_2_5_3_2__wilson](../topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_2__wilson/README.md) | `wilson_in_moves`, `alt_layer_by_turn` | proof golf 9.2.5.3.2; 16 lines vs 47 in the cube proof | yes |
 | AM–GM (two variables) | 4ab ≤ (a + b)² over the fractions | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md)<br>[Lean_9_2_5_2__Showcase.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_2__Showcase.lean) | `am_gm`, `am_gm_plain` | showcase §6, round 2; moves 1 line vs plain 1 (no move in round 1) | yes |
 | AM–GM (two variables) | For two stretches: stretch of a composite ≤ a quarter of the square of the stretches' sum (AM–GM read off the operation) | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md)<br>[Lean_9_2_5_2__Missing.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_2__Missing.lean) | `yield_bound_by_discriminant_stretch`, `discriminate_stretch` | showcase round 2 (discriminate on the operation) | yes |
 | Argument principle | f analytic on a closed disc, no zero on the edge: ∮ f'/f = 2πi × zeros inside with multiplicity | [ArgPrinciple.lean](../topics/9__reviews/9_1_4__mathlib-map/MathlibMap/ArgPrinciple.lean) | `argument_principle` |  | yes |

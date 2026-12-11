@@ -394,6 +394,8 @@ FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat	Moves.ProofGolf.Fermat.frobe
 FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat	Moves.ProofGolf.Fermat.little_fermat	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat	Moves.ProofGolf.Fermat.yield_climb_as_power	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat	Moves.ProofGolf.Fermat.yield_groups_of_p	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_2__GolfWilson	Moves.ProofGolf.Wilson.alt_layer_by_turn	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_2__GolfWilson	Moves.ProofGolf.Wilson.wilson_in_moves	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.dvd_fac	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.fac_pos	
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.infinitely_many_primes	propext, Classical.choice, Quot.sound

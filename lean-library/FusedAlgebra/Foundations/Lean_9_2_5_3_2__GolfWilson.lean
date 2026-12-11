@@ -1,0 +1,59 @@
+/-
+  FusedAlgebra.Foundations.Lean_9_2_5_3_2__GolfWilson: proof golf, hole three, Wilson's theorem (tree 9.2.5.3.2)
+
+  Brennan, Dec 11, 2026, on a call: "Yeah, let's do Wilson first."
+
+  The repo already proves Wilson's theorem (`CircleOp.Cube.wilson`, page 7.3.1) by counting orderings on the
+  (p−1)-cube. That proof stays as it is. This file writes it in moves and gives the turn move (yield groups of p,
+  hole two) its second use: the alternating layers of the (p−1)-cube come from the p-cube's middle layers being in
+  groups of p.
+
+  Core Lean only, no `sorry`.
+-/
+import FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson
+import FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat
+
+namespace Moves.ProofGolf.Wilson
+
+open CircleOp CircleOp.Cube Moves.ProofGolf.Fermat
+
+/-! ## The layers of the (p−1)-cube alternate, by the turn -/
+
+/-- Mod p, the layers of the (p−1)-cube read 1, −1, 1, −1, ...: the p-cube's layer k + 1 is the sum of two
+    neighbouring layers of the (p−1)-cube, and the turn puts it in groups of p, so each layer is minus the one
+    before. Second use of `yield_groups_of_p`. -/
+theorem alt_layer_by_turn {q : Nat} (hp : IsPrime (q + 1)) :
+    ∀ k, k ≤ q → MEq (q + 1) ((-1 : Int) ^ k * (layer q k : Int)) 1
+  | 0, _ => ⟨0, by simp [layer_zero_right]⟩
+  | k + 1, hk => by
+    obtain ⟨c, hc⟩ := yield_groups_of_p hp (k := k + 1) (by omega) (by omega) (CircleOp.Cube.absorb q k)
+    obtain ⟨d, hd⟩ := alt_layer_by_turn hp k (by omega)
+    have e : (layer q (k + 1) : Int) = ((q + 1 : Nat) : Int) * c - layer q k := by
+      have := congrArg (fun t : Nat => (t : Int)) hc; rw [layer_succ_succ] at this; push_cast at this ⊢; omega
+    exact ⟨(-1 : Int) ^ (k + 1) * c + d, by rw [e, Int.pow_succ]; grind⟩
+
+/-! ## The golf: Wilson's theorem -/
+
+/-- **Wilson's theorem**, in moves: (p − 1)! ≡ −1 mod p. Take the (p−1)-th difference of x^(p−1) at x = p − 1
+    (`S_pow`): it is (p−1)!, and it is a signed sum over the (p−1)-cube's layers. Mod p each layer's sign and count
+    give 1 (the turn, above), each power gives 1 (Fermat, hole two), and the last corner gives 0. So (p−1)! is p − 1
+    ones: −1. -/
+theorem wilson_in_moves {q : Nat} (hp : IsPrime (q + 1)) : MEq (q + 1) (fact q) (-1) := by
+  have hq : q ≠ 0 := by have := hp.1; omega
+  have hS := S_pow q q (Nat.le_refl q) (q : Int)
+  simp only [ite_true] at hS
+  rw [← hS, S, bsum, Int.sub_self, Int.zero_pow hq, Int.mul_zero, Int.add_zero]
+  refine MEq.trans (bsum_meq _ (fun _ => 1) q fun k hk => ?_) ⟨1, by rw [bsum_one]; push_cast; omega⟩
+  have h := MEq.mul (alt_layer_by_turn hp k (by omega))
+    (fermat_unit hp (q - k) fun hd => by have := Nat.le_of_dvd (by omega) hd; omega)
+  rw [Nat.add_sub_cancel, Int.ofNat_sub (by omega)] at h
+  simpa [Int.mul_assoc] using h
+
+/-! ## Examples -/
+
+example : fact 4 = 24 := rfl
+example : (24 + 1) % 5 = 0 := rfl
+example : fact 6 = 720 := rfl
+example : (720 + 1) % 7 = 0 := rfl
+
+end Moves.ProofGolf.Wilson

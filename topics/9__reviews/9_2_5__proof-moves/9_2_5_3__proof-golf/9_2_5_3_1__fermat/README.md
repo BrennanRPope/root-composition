@@ -111,7 +111,7 @@ zero uses, and only "if we feel like it's strong enough").
   SQL reading: a recursive query run p times returns, mod p, what `POWER(x, p)` returns. Uses: 1 (this proof).
 - **yield groups of p** (`yield_groups_of_p`): if k·N = p·M with p prime and 0 < k < p, then p divides N. Turn reading:
   a count that comes out the same for each of p alike axes splits into p equal groups. SQL reading: `GROUP BY` the
-  marked axis gives p groups of the same size. Uses: 1 (`frobenius_by_turn`).
+  marked axis gives p groups of the same size. Uses: 2 (`frobenius_by_turn`; Wilson, hole three).
 
 The least move from hole one was not needed here, so it stays at 1 use.
 

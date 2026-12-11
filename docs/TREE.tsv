@@ -500,6 +500,7 @@ code	status	path	title	also_at	fit
 9.2.5.2	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase	Showcase: known proofs written in the moves, and where the moves don't help		
 9.2.5.3	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf	Proof golf: infinitely many primes in moves, drawn on the helix		
 9.2.5.3.1	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_1__fermat	Proof golf, hole two: Fermat's little theorem in moves, the p-th power climbs straight up the helix		
+9.2.5.3.2	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_2__wilson	Proof golf, hole three: Wilson's theorem in moves, the turn's second use		
 9.3.1	O	topics/9__reviews/9_3_1__known-vs-new	already known vs new here, a running tally (Nov 28): 65 known, 31 new here, 31 unsure (127 items). What		
 9.3.2	O	topics/9__reviews/9_3_2__closed-leads-revisit	Closed leads, re-judged with the fuller theory		
 9.3.3	O	topics/9__reviews/9_3_3__closed-leads-fresh-look	Closed leads, looked at fresh from our own tools		
