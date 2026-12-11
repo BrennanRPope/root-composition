@@ -28,7 +28,7 @@ length d is the first power with a^d ≡ 1, so a^φ = (a^d)^(φ/d) ≡ 1.*
 ## The move
 
 ```lean
-theorem yield_loops {g : Nat → Nat} {d : Nat} (hd : 0 < d) : ∀ N (S : List Nat), S.length ≤ N → S.Nodup →
+theorem yield_loops {α : Type} [DecidableEq α] {g : α → α} {d : Nat} (hd : 0 < d) : ∀ N (S : List α), S.length ≤ N → S.Nodup →
     (∀ x ∈ S, g x ∈ S) → (∀ x ∈ S, walk g d x = x) → (∀ x ∈ S, ∀ k, 0 < k → k < d → walk g k x ≠ x) →
     d ∣ S.length
 ```
@@ -68,7 +68,8 @@ builds each loop as a list and filters it out by hand.
 
 ## Is either candidate strong enough to promote?
 
-- **yield loops**: no. It has one use, and that use made Euler's theorem longer, not shorter. It would earn its keep
+- **yield loops**: no, at the time. It had one use, and that use made Euler's theorem longer, not shorter. *Later the
+  same day:* its second use, Fermat by necklaces, is on [9.2.5.3.6](../9_2_5_3_6__necklaces/README.md). It would earn its keep
   with a second, different proof that needs it: Fermat by necklaces (rotate p beads; each loop has 1 or p beads), or
   the count of necklaces in general.
 - **yield groups of p**: no. Loops does not hand it a new use. Groups of p is a cancellation (k·N = p·M with

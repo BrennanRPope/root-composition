@@ -411,6 +411,14 @@ FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.walk_add	pr
 FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.walk_mod	propext
 FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.walk_times	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.yield_loops	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.fermat_by_necklaces	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.mem_strings	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.spin_fixed	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.spin_perm	propext
+FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.strings_length	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.strings_nodup	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.walk_gcd	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.walk_spin	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.dvd_fac	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.fac_pos	
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.infinitely_many_primes	propext, Classical.choice, Quot.sound

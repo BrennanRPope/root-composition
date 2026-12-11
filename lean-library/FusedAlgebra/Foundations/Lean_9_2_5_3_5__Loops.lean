@@ -19,16 +19,16 @@ namespace Moves.ProofGolf.Loops
 open CircleOp.Cube Moves.ProofGolf Moves.ProofGolf.Euler
 
 /-- Walk k steps of g from x. -/
-def walk (g : Nat → Nat) : Nat → Nat → Nat
+def walk {α : Type} (g : α → α) : Nat → α → α
   | 0, x => x
   | k + 1, x => g (walk g k x)
 
-theorem walk_add (g : Nat → Nat) (i j x : Nat) : walk g (i + j) x = walk g i (walk g j x) := by
+theorem walk_add {α : Type} (g : α → α) (i j : Nat) (x : α) : walk g (i + j) x = walk g i (walk g j x) := by
   induction i with
   | zero => simp [walk]
   | succ i ih => rw [Nat.add_right_comm, walk, ih, walk]
 
-theorem walk_mod {g : Nat → Nat} {d x : Nat} (hx : walk g d x = x) (m : Nat) : walk g m x = walk g (m % d) x := by
+theorem walk_mod {α : Type} {g : α → α} {d : Nat} {x : α} (hx : walk g d x = x) (m : Nat) : walk g m x = walk g (m % d) x := by
   have hq : ∀ q, walk g (d * q) x = x := fun q => by
     induction q with
     | zero => rfl
@@ -37,7 +37,7 @@ theorem walk_mod {g : Nat → Nat} {d x : Nat} (hx : walk g d x = x) (m : Nat) :
 
 /-- **yield loops** (candidate): if g keeps a set S, every place comes back after d steps, and none comes back sooner,
     then S is cut into loops of d places, so d divides the size of S. -/
-theorem yield_loops {g : Nat → Nat} {d : Nat} (hd : 0 < d) : ∀ N (S : List Nat), S.length ≤ N → S.Nodup →
+theorem yield_loops {α : Type} [DecidableEq α] {g : α → α} {d : Nat} (hd : 0 < d) : ∀ N (S : List α), S.length ≤ N → S.Nodup →
     (∀ x ∈ S, g x ∈ S) → (∀ x ∈ S, walk g d x = x) → (∀ x ∈ S, ∀ k, 0 < k → k < d → walk g k x ≠ x) →
     d ∣ S.length
   | _, [], _, _, _, _, _ => Nat.dvd_zero d
