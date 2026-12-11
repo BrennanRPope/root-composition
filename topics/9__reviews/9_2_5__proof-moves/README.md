@@ -656,8 +656,10 @@ separate from the repo's release version:
   necklaces, pages 9.2.5.3.5 and 9.2.5.3.6).
 - **1.2** (Dec 11): yield least promoted, after three unrelated proofs used it (a prime factor of n, Euler's theorem
   by loops and Bézout's identity, pages 9.2.5.3 and 9.2.5.3.5 and 9.2.5.3.7).
+- **1.3** (Dec 11): yield diagonal miss promoted, after three famous results used it (Cantor's theorem, Russell's
+  paradox and the halting problem, pages 9.2.5.3.8, 9.2.5.3.9 and 9.2.5.3.11).
 - **next**: candidates since 1.0 not yet promoted (yield zero count by leash, yield link factor, yield
-  off seam, yield climb as power, yield groups of p, yield lone step, yield fills, yield diagonal miss, flip, yield fits,
+  off seam, yield climb as power, yield groups of p, yield lone step, yield fills, flip, yield fits,
   yield shared hole), waiting for a promotion.
 
 Each proof written in moves carries the version it was written under in the
@@ -708,13 +710,13 @@ camera or its helix while the proof is written.
 | yield bound by hull | query | move | 8 | 0 | the operation alone | `example (t : Rat) (h0 : 0 ≤ t) (h1 : t ≤ 1) : 1 ≤ Moves.Curves.bez2 2 1 3 t := Moves.Curves.yield_bound_by_hull_bezier_below h0 h1 (by decide) (by decide) (by decide)` |
 | by_lines | camera | tactic | 7 | 4 | collapse, lift, regroup, climb, by_lift, flatten, turn | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := by by_lines` |
 | by_lift | camera | move | 7 | 2 | lift, read | `example (k a b : Int) (h : lift k a = lift k b) : a = b := by_lift h` |
+| yield diagonal miss | query | move | 7 | 0 | the operation alone | `example : ∀ n : Nat, (fun x : Nat => x * n % 2 == 1) ≠ fun x => !(x * x % 2 == 1) := Moves.ProofGolf.Cantor.yield_diagonal_miss (fun n x => x * n % 2 == 1) _ (by decide)` |
 | read | query | move | 6 | 1 | lift | `example (k a : Int) : read (lift k a) = a := read_lift k a` |
 | morph | query | move | 6 | 2 | unwrap, yield root of zero | `example (p : Int) (n : Nat) (P Q : Nat → Int) (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q) (hL : Leash p n P Q) : turnSum p n Q = turnSum p n P := morph hp hP hQ hL` |
 | turn | camera | move | 5 | 3 | lift, regroup, by_lift | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := turn_turn k c d v` |
 | climb | camera | move | 5 | 1 | lift | `example (k a : Int) (n : Nat) : lift k (wpow k a n) = Aff.iter (lift k a) n := lift_climb k a n` |
 | yield bound by discriminant | query | move | 5 | 0 | the operation alone | `example (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := Moves.Missing.yield_bound_by_discriminant (x := a) (by grind)` |
 | yield near octant | query | move | 5 | 2 | unwrap, yield root of zero | `example (P Q : Rat × Rat) (hP : ¬(P.1 = 0 ∧ P.2 = 0)) (hQ : ¬(Q.1 = 0 ∧ Q.2 = 0)) (h : Moves.Rouche.Near P Q) : Moves.Animate.Small 8 (Moves.Animate.shortStep 8 (Moves.Rouche.oct Q - Moves.Rouche.oct P)) := Moves.Rouche.yield_near_octant hP hQ h` |
-| yield diagonal miss | query | candidate | 5 | 0 | the operation alone | `example : ∀ n : Nat, (fun x : Nat => x * n % 2 == 1) ≠ fun x => !(x * x % 2 == 1) := Moves.ProofGolf.Cantor.yield_diagonal_miss (fun n x => x * n % 2 == 1) _ (by decide)` |
 | flip | camera | candidate | 5 | 0 | the operation alone | `example : CircleOp.circK (-2) (0 : Int) 1 = 1 ∧ CircleOp.circK (-2) (1 : Int) 1 = 0 := by decide` |
 | swap | camera | move | 4 | 1 | lift | `example (k a b : Int) : lift k a ⊚ lift k b = lift k b ⊚ lift k a := swap k a b` |
 | stretch_climb | query | move | 4 | 2 | lift, stretch | `example (k a : Int) (n : Nat) : stretch (Aff.iter (lift k a) n) = (1 + k * a) ^ n := stretch_climb k a n` |

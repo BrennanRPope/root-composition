@@ -362,7 +362,7 @@ example : 2 ∣ ([1, 3, 7, 9] : List Nat).length :=
   Moves.ProofGolf.Loops.yield_loops (g := fun y => 9 * y % 10) (by decide) 4 _ (by decide) (by decide) (by decide)
     (by decide) (fun x hx k h0 h2 => by obtain rfl : k = 1 := (by omega); revert x; decide)
 
--- move: yield diagonal miss | query | candidate | Moves.ProofGolf.Cantor.yield_diagonal_miss
+-- move: yield diagonal miss | query | move | Moves.ProofGolf.Cantor.yield_diagonal_miss
 example : ∀ n : Nat, (fun x : Nat => x * n % 2 == 1) ≠ fun x => !(x * x % 2 == 1) := Moves.ProofGolf.Cantor.yield_diagonal_miss (fun n x => x * n % 2 == 1) _ (by decide)
 
 -- move: flip | camera | candidate | Moves.ProofGolf.Cantor.flip_is_operation, Moves.ProofGolf.Cantor.flip_moves
