@@ -1,4 +1,4 @@
-H1. Bounds on |Phi_hat - m_hat e^Z|/|m_hat| (c = 0); mass = absolute integral of each weight over |m_hat|
+H1. Bounds on |Phi_hat - m_hat e^Z|/|m_hat e^Z| (c = 0); mass = absolute integral of each weight over |m_hat|
   p=4 s=0.3: exact 0.035 | kept 0.083 | Taylor only 0.0876 | crude only 2.11 | mass 1.00, 1.00
   p=4 s=1: exact 0.173 | kept 0.329 | Taylor only 0.746 | crude only 2.37 | mass 1.01, 1.10
   p=4 s=2.2: exact 0.330 | kept 0.539 | Taylor only 6.34 | crude only 2.63 | mass 1.01, 1.33
