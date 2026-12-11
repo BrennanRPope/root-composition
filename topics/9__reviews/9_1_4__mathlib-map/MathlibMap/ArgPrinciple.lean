@@ -12,14 +12,16 @@ part. This file puts them together.
 * `argument_principle`: if `f` is analytic on a closed disc and has no zero on its edge, the circle
   integral of `f'/f` is `2πi` times the number of zeros inside, counted with multiplicity (the sum
   of Mathlib's `divisor`).
-* `rouche`: if `‖f - g‖ < ‖g‖` on the edge, `f` and `g` have the same number of zeros inside.
-* `no_zero_of_rouche`: if moreover `g` has no zero in the disc, neither has `f`.
+* `rouche_slit`: if `f/g` stays off the negative real axis on the edge, `f` and `g` have the same
+  number of zeros inside. `rouche` is the leash case `‖f - g‖ < ‖g‖`, which keeps `f/g` within 1 of 1.
+* `no_zero_of_rouche_slit`, `no_zero_of_rouche`: if moreover `g` has no zero in the disc, neither
+  has `f`.
 
 How the argument principle goes, in plain words. Mathlib's `extract_zeros_poles` writes `f` as
 `∏ (z - u)^(n u) · g` on the disc, with `g` analytic and never zero there. The log-derivative turns
 the product into a sum: `f'/f = ∑ n u /(z - u) + g'/g`. Each `1/(z - u)` goes once around the circle
 (`2πi`), and `g'/g` is analytic on the whole disc, so it contributes nothing (Cauchy). Rouché follows
-because on the edge `f = g · (f/g)` with `f/g` inside the disc of radius 1 about 1, so `log (f/g)`
+because on the edge `f = g · (f/g)` with `f/g` off the negative real axis, so `log (f/g)`
 is a function on the circle and `(f/g)'/(f/g)`, its derivative, integrates to zero.
 
 Read in the theory's words, the integral of `f'/f` is the helix lift: it adds up the turning of the
@@ -29,9 +31,12 @@ turns of a polynomial with listed roots on a sampled loop; this file needs no li
 samples, which is the gap Round 7 of the proof-move showcase left open for Lee–Yang.
 
 Assumptions: analytic on a neighbourhood of the closed disc (`AnalyticOnNhd`), radius positive,
-no zero on the edge (implied by the strict inequality in Rouché).
+no zero on the edge (implied by the strict inequality in Rouché, or by `f/g` in the slit plane).
+The slit form (Dec 11) is what the Lee–Yang comparisons need: the earlier half-turn tests ask
+exactly that the ratio of the real transform to a zero-free model never points along the negative
+real axis.
 
-Known vs new: all three statements are textbook complex analysis (Cauchy 1831 for the argument
+Known vs new: all these statements (the slit form is a standard variant of Rouché's theorem) are textbook complex analysis (Cauchy 1831 for the argument
 principle, Rouché 1862). The proof is assembled from Mathlib's `extract_zeros_poles` (Kebekus),
 `logDeriv_finprod_zpow_eventuallyEq`, `circleIntegral.integral_sub_inv_of_mem_ball` and Cauchy's
 theorem; nothing here is new mathematics. As far as we know Mathlib v4.37.0-rc1 has neither theorem.
@@ -183,28 +188,31 @@ lemma ne_zero_of_lt {a b : ℂ} (h : ‖a - b‖ < ‖b‖) : a ≠ 0 ∧ b ≠ 
     rw [norm_zero] at h
     exact (norm_nonneg _).not_gt h
 
-/-- **Rouché's theorem.** If `‖f - g‖ < ‖g‖` on the edge of the disc, `f` and `g` have the same
-number of zeros inside, with multiplicity. -/
-theorem rouche {f g : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
+/-- The leash `‖a - b‖ < ‖b‖` puts `a/b` in the disc of radius 1 about 1, inside the slit plane. -/
+lemma slit_of_lt {a b : ℂ} (h : ‖a - b‖ < ‖b‖) : a / b ∈ slitPlane := by
+  have hb : b ≠ 0 := (ne_zero_of_lt h).2
+  have h1 : ‖a / b - 1‖ < 1 := by
+    have : a / b - 1 = (a - b) / b := by rw [sub_div, div_self hb]
+    rw [this, norm_div, div_lt_one (norm_pos_iff.mpr hb)]
+    exact h
+  simpa using mem_slitPlane_of_norm_lt_one h1
+
+/-- **Rouché's theorem, slit form.** If `g` has no zero on the edge and `f/g` stays off the negative
+real axis there (`f/g ∈ slitPlane`), `f` and `g` have the same number of zeros inside. The ratio then
+has a logarithm on the edge, so it winds zero times. -/
+theorem rouche_slit {f g : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
     (hf : AnalyticOnNhd ℂ f (closedBall c R)) (hg : AnalyticOnNhd ℂ g (closedBall c R))
-    (hlt : ∀ z ∈ sphere c R, ‖f z - g z‖ < ‖g z‖) :
+    (hg0 : ∀ z ∈ sphere c R, g z ≠ 0) (hslit : ∀ z ∈ sphere c R, f z / g z ∈ slitPlane) :
     ∑ᶠ u, (divisor f (closedBall c R) u : ℂ) = ∑ᶠ u, (divisor g (closedBall c R) u : ℂ) := by
-  have hf0 : ∀ z ∈ sphere c R, f z ≠ 0 := fun z hz => (ne_zero_of_lt (hlt z hz)).1
-  have hg0 : ∀ z ∈ sphere c R, g z ≠ 0 := fun z hz => (ne_zero_of_lt (hlt z hz)).2
+  have hf0 : ∀ z ∈ sphere c R, f z ≠ 0 := fun z hz h =>
+    slitPlane_ne_zero (hslit z hz) (by rw [h, zero_div])
   set q : ℂ → ℂ := fun z => f z / g z with hq
   have hqz : ∀ z, q z = f z / g z := fun z => rfl
   have hqA : ∀ z ∈ sphere c R, AnalyticAt ℂ q z := fun z hz =>
     (hf z (sphere_subset_closedBall hz)).div (hg z (sphere_subset_closedBall hz)) (hg0 z hz)
   have hq0 : ∀ z ∈ sphere c R, q z ≠ 0 := fun z hz => div_ne_zero (hf0 z hz) (hg0 z hz)
-  -- on the edge `f/g` sits inside the disc of radius 1 about 1, so it has a logarithm there
-  have hqslit : ∀ z ∈ sphere c R, q z ∈ slitPlane := by
-    intro z hz
-    have h1 : ‖q z - 1‖ < 1 := by
-      have : q z - 1 = (f z - g z) / g z := by
-        rw [sub_div, div_self (hg0 z hz), hqz]
-      rw [this, norm_div, div_lt_one (norm_pos_iff.mpr (hg0 z hz))]
-      exact hlt z hz
-    simpa using mem_slitPlane_of_norm_lt_one h1
+  -- on the edge `f/g` stays off the negative real axis, so it has a logarithm there
+  have hqslit : ∀ z ∈ sphere c R, q z ∈ slitPlane := hslit
   -- on the edge, `f'/f = g'/g + q'/q`
   have hsplit : EqOn (logDeriv f) (fun z => logDeriv g z + logDeriv q z) (sphere c R) := by
     intro z hz
@@ -229,12 +237,21 @@ theorem rouche {f g : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
   rw [argument_principle hR hf hf0, argument_principle hR hg hg0] at hint
   exact mul_left_cancel₀ (by simp [Real.pi_ne_zero, I_ne_zero]) hint
 
-/-- **No zeros, borrowed.** If `g` has no zero in the closed disc and `‖f - g‖ < ‖g‖` on its edge,
-then `f` has no zero in the closed disc either. -/
-theorem no_zero_of_rouche {f g : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
+/-- **Rouché's theorem.** If `‖f - g‖ < ‖g‖` on the circle, then `f/g` sits in the disc of radius 1
+about 1 there, which is inside the slit plane, so `rouche_slit` applies. -/
+theorem rouche {f g : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
+    (hf : AnalyticOnNhd ℂ f (closedBall c R)) (hg : AnalyticOnNhd ℂ g (closedBall c R))
+    (hlt : ∀ z ∈ sphere c R, ‖f z - g z‖ < ‖g z‖) :
+    ∑ᶠ u, (divisor f (closedBall c R) u : ℂ) = ∑ᶠ u, (divisor g (closedBall c R) u : ℂ) := by
+  exact rouche_slit hR hf hg (fun z hz => (ne_zero_of_lt (hlt z hz)).2)
+    fun z hz => slit_of_lt (hlt z hz)
+
+/-- **No zeros, borrowed (slit form).** If `g` has no zero in the closed disc and `f/g` stays off the
+negative real axis on its edge, then `f` has no zero in the closed disc either. -/
+theorem no_zero_of_rouche_slit {f g : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
     (hf : AnalyticOnNhd ℂ f (closedBall c R)) (hg : AnalyticOnNhd ℂ g (closedBall c R))
     (hg0 : ∀ z ∈ closedBall c R, g z ≠ 0)
-    (hlt : ∀ z ∈ sphere c R, ‖f z - g z‖ < ‖g z‖) :
+    (hslit : ∀ z ∈ sphere c R, f z / g z ∈ slitPlane) :
     ∀ z ∈ closedBall c R, f z ≠ 0 := by
   set U := closedBall c R with hUdef
   have hDg : ∀ u, divisor g U u = 0 := by
@@ -243,7 +260,7 @@ theorem no_zero_of_rouche {f g : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
     · rw [hg.divisor_apply hu, (hg u hu).analyticOrderAt_eq_zero.mpr (hg0 u hu)]
       simp
     · exact (divisor g U).apply_eq_zero_of_notMem hu
-  have hsum := rouche hR hf hg hlt
+  have hsum := rouche_slit hR hf hg (fun z hz => hg0 z (sphere_subset_closedBall hz)) hslit
   rw [← hUdef] at hsum
   simp only [hDg, Int.cast_zero, finsum_zero] at hsum
   have hfin := (divisor f U).finiteSupport (isCompact_closedBall c R)
@@ -257,7 +274,8 @@ theorem no_zero_of_rouche {f g : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
     by_cases hu : u ∈ hfin.toFinset
     · exact (Finset.sum_eq_zero_iff_of_nonneg (fun i _ => hnn i)).mp hsumZ u hu
     · simpa [Finite.mem_toFinset] using hu
-  have hf0 : ∀ z ∈ sphere c R, f z ≠ 0 := fun z hz => (ne_zero_of_lt (hlt z hz)).1
+  have hf0 : ∀ z ∈ sphere c R, f z ≠ 0 := fun z hz h =>
+    slitPlane_ne_zero (hslit z hz) (by rw [h, zero_div])
   intro z hz hfz
   have hm : meromorphicOrderAt f z ≠ ⊤ := ord_ne_top_on_disc hR hf hf0 z hz
   have h0 : (meromorphicOrderAt f z).untop₀ = 0 := by
@@ -269,5 +287,14 @@ theorem no_zero_of_rouche {f g : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
     rw [h0]
     rfl
   exact ((hf z hz).meromorphicNFAt.meromorphicOrderAt_eq_zero_iff.mp hmz) hfz
+
+/-- **No zeros, borrowed (leash form).** If `g` has no zero in the closed disc and `‖f - g‖ < ‖g‖`
+on its edge, then `f` has no zero in the closed disc either. -/
+theorem no_zero_of_rouche {f g : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
+    (hf : AnalyticOnNhd ℂ f (closedBall c R)) (hg : AnalyticOnNhd ℂ g (closedBall c R))
+    (hg0 : ∀ z ∈ closedBall c R, g z ≠ 0)
+    (hlt : ∀ z ∈ sphere c R, ‖f z - g z‖ < ‖g z‖) :
+    ∀ z ∈ closedBall c R, f z ≠ 0 :=
+  no_zero_of_rouche_slit hR hf hg hg0 fun z hz => slit_of_lt (hlt z hz)
 
 end MathlibMap.ArgPrinciple

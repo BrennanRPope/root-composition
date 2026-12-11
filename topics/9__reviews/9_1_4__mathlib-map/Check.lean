@@ -102,3 +102,5 @@ open MathlibMap
 #print axioms MathlibMap.ArgPrinciple.argument_principle
 #print axioms MathlibMap.ArgPrinciple.rouche
 #print axioms MathlibMap.ArgPrinciple.no_zero_of_rouche
+#print axioms MathlibMap.ArgPrinciple.rouche_slit
+#print axioms MathlibMap.ArgPrinciple.no_zero_of_rouche_slit
