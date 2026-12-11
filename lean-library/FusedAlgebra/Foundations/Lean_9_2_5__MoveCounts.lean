@@ -68,6 +68,7 @@ def moveTable : List (String × String × Nat) := [
   ("push [camera]", "first | (apply Moves.Curves.push <;> first | assumption | grind) | (rw [Moves.Curves.push] <;> grind)", 1),
   ("yield root of zero [query]", "first | (apply Moves.Roots.yield_root_of_zero <;> first | assumption | grind) | (rw [Moves.Roots.yield_root_of_zero] <;> grind)", 1),
   ("yield bound by triangle [query]", "first | (apply Moves.Roots.yield_bound_by_triangle <;> first | assumption | grind) | (rw [Moves.Roots.yield_bound_by_triangle] <;> grind)", 1),
+  ("yield zero count by leash [query]", "first | (apply Moves.RoucheZeros.yield_zero_count_by_leash <;> first | assumption | grind) | (rw [Moves.RoucheZeros.yield_zero_count_by_leash] <;> grind)", 1),
   ("by_numbers [camera]", "(by_numbers <;> grind)", 0),
   ("swap_middle [camera]", "first | (apply Moves.swap_middle <;> first | assumption | grind) | (rw [Moves.swap_middle] <;> grind)", 0),
   ("stretch_climb [query]", "first | (apply Moves.stretch_climb <;> first | assumption | grind) | (rw [Moves.stretch_climb] <;> grind)", 0),

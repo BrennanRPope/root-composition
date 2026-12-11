@@ -363,9 +363,9 @@ FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.nz_P	propex
 FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.nz_cmul	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.oct_mul	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.oct_mul_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.rouche_zeros	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.turns_count_roots	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.yield_turns_add	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.yield_zero_count_by_leash	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.am_gm	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.am_gm_plain	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.cauchy_schwarz	propext, Classical.choice, Quot.sound

@@ -314,4 +314,13 @@ example : Moves.Animate.turnSum 8 16 (Moves.Rouche.reading (fun i => Moves.Short
   rw [Moves.RoucheZeros.yield_turns_add (by unfold Moves.RoucheZeros.NZ; decide +kernel) (by unfold Moves.RoucheZeros.NZ; decide +kernel)
     (by decide +kernel) (by decide +kernel)]; decide
 
+-- move: yield zero count by leash | query | candidate | Moves.RoucheZeros.yield_zero_count_by_leash, def:winding, def:TailsFine
+example : Moves.RoucheZeros.lf.countP (fun r => Moves.RoucheZeros.winding 64 Moves.Rouche.sq64 r = 8) = 2 := by
+  rw [Moves.RoucheZeros.yield_zero_count_by_leash (n := 64) (z := Moves.Rouche.sq64) (lf := Moves.RoucheZeros.lf) (lg := Moves.RoucheZeros.lg)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by unfold Moves.RoucheZeros.NZ; decide +kernel) (by unfold Moves.RoucheZeros.NZ; decide +kernel) (by decide +kernel) (by decide +kernel)
+    ⟨by decide +kernel, by decide +kernel, by decide +kernel, trivial⟩
+    ⟨by decide +kernel, by decide +kernel, by decide +kernel, trivial⟩ (by decide +kernel) (by decide +kernel)]
+  decide +kernel
+
 end Moves.Examples

@@ -11,7 +11,7 @@
   when you multiply (`oct_mul`, read in eighths exactly over the fractions by turning both arrows to the first eighth
   with `rot`). So the polynomial's arrow turns once for every root inside (`yield_turns_add`, new candidate, then
   `argument_principle`). Rouché's leash says two polynomials turn alike (`rouche`, round 4), so they have the same
-  number of roots inside (`rouche_zeros`). Read the other way: no turns at the edge, no root inside (`no_root_inside`).
+  number of roots inside (`yield_zero_count_by_leash`). Read the other way: no turns at the edge, no root inside (`no_root_inside`).
 
   One argument for every polynomial and every loop; the hypotheses are sampling ones (each arrow and each partial
   product steps at most one eighth between samples) and "the loop goes round each root once or not at all" (a simple
@@ -158,10 +158,11 @@ theorem turns_count_roots {n : Nat} (z : Nat → Rat × Rat) : ∀ l : List (Rat
     simp only [List.map, List.sum_cons, List.countP_cons, ih]
     rcases h r List.mem_cons_self with e | e <;> simp [e] <;> omega
 
-/-- **Rouché, counting zeros.** Two monic polynomials given by their roots, a simple loop that misses all roots and
+/-- **Rouché, counting zeros** (candidate move `yield zero count by leash`; Brennan, Dec 11: "Yes." to recording
+    "compare with a simpler polynomial and borrow its zero count" as a move). Two monic polynomials given by their roots, a simple loop that misses all roots and
     is sampled finely enough, and the leash 2·|f − g|² < |g|² at every sample: f and g have the same number of roots
     inside the loop. -/
-theorem rouche_zeros {n : Nat} {z : Nat → Rat × Rat} {lf lg : List (Rat × Rat)}
+theorem yield_zero_count_by_leash {n : Nat} {z : Nat → Rat × Rat} {lf lg : List (Rat × Rat)}
     (hFf : FineCurve n (fun i => P lf (z i))) (hFg : FineCurve n (fun i => P lg (z i)))
     (hL : ∀ i < n, 2 * size2 (csub (P lf (z i)) (P lg (z i))) < size2 (P lg (z i)))
     (zf : ∀ r ∈ lf, ∀ i < n, NZ (csub (z i) r)) (zg : ∀ r ∈ lg, ∀ i < n, NZ (csub (z i) r))
@@ -203,7 +204,7 @@ example : turnSum 8 64 (reading (fun i => P lg (sq64 i))) = 16 := by
 
 /-- Rouché counts f's roots inside the square from g's, without finding them: two. -/
 example : lf.countP (fun r => winding 64 sq64 r = 8) = 2 := by
-  rw [rouche_zeros (n := 64) (z := sq64) (lf := lf) (lg := lg) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  rw [yield_zero_count_by_leash (n := 64) (z := sq64) (lf := lf) (lg := lg) (by decide +kernel) (by decide +kernel) (by decide +kernel)
     (by unfold NZ; decide +kernel) (by unfold NZ; decide +kernel) (by decide +kernel) (by decide +kernel)
     ⟨by decide +kernel, by decide +kernel, by decide +kernel, trivial⟩
     ⟨by decide +kernel, by decide +kernel, by decide +kernel, trivial⟩ (by decide +kernel) (by decide +kernel)]

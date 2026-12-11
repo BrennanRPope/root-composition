@@ -406,11 +406,13 @@ all, no root is inside.
    at a time; the product needs nothing of its own.
 3. **The argument principle** (`argument_principle`): a **fold** of yield turns add over the root list, starting from
    the constant 1, which turns zero times (**yield no turns**, round 5; its second use).
-4. **Rouché counting zeros** (`rouche_zeros`, 4 lines): round 4's `rouche` gives equal turns; the argument principle
+4. **Rouché counting zeros** (`yield_zero_count_by_leash`, 4 lines; recorded Dec 11 as the candidate move **yield
+   zero count by leash**, Brennan's "Yes." to keeping "compare with a simpler polynomial and borrow its zero count"
+   as a move; it has no use yet beyond its worked check, and the Lee–Yang comparison would be its first): round 4's `rouche` gives equal turns; the argument principle
    turns each side into 8 times the number of roots inside. And `no_root_inside`: zero turns means no root inside.
 
 A worked check: the square of side 4 round 0, sampled at 64 points; g has roots at 1/2 and −1/2 + i/2 (inside) and 5
-(outside); f has each root nudged by up to a fifth. g turns 16 eighths (two full turns), and `rouche_zeros` reads off
+(outside); f has each root nudged by up to a fifth. g turns 16 eighths (two full turns), and `yield_zero_count_by_leash` reads off
 that f has two roots inside without finding them. All checked by `decide` in the kernel.
 
 **Coverage.** Of the four steps, two are moves we had (fold, rouche) and one leans on moves we had (rot and unwrap
