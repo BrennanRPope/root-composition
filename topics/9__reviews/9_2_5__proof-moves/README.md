@@ -13,7 +13,9 @@ say what a move does: `is_` for a yes-or-no test, `yield_` for a move that chang
 fact, and a plain verb for a move that changes the shape. Each move has a level, a use count and a place on the try
 list (likely moves first). The [showcase (9.2.5.2)](9_2_5_2__showcase/README.md) tests the language on known proofs;
 some come out shorter and some longer, and a longer one is read as a sign that a move may be missing. The moves
-borrowed from programming and graphics are on [9.2.5.1](9_2_5_1__borrowed-operations/README.md). Status: working; the
+borrowed from programming and graphics are on [9.2.5.1](9_2_5_1__borrowed-operations/README.md). Before picking a
+proof to rewrite, check the [proof index](../../../docs/PROOF-INDEX.md): every known theorem the repo proves, where,
+whether it is in moves yet, and which are proved twice. Status: working; the
 Lean is in `lean-library/FusedAlgebra/Foundations/Lean_9_2_5*`, and the parent branch is
 [9 Tools, maps, reviews](../../../INDEX.md).
 

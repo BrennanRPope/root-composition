@@ -52,6 +52,7 @@ def main():
     ok &= run("Claims map and open tasks", [PY, "tools/claims_map.py"] + flag)
     ok &= run("Coverage map", [PY, "tools/law_coverage.py"] + flag)
     ok &= run("Proof-move use counts (9.2.5)", [PY, "tools/move_counts.py"] + flag)
+    ok &= run("Proof index (PROOF-INDEX.md)", [PY, "tools/proof_index.py"] + flag)
     ok &= run("Framework checks", [PY, "tools/run_checks.py", "--framework", "--jobs", "4"])
     if not check:
         r = subprocess.run(["git", "status", "--short"], cwd=ROOT, capture_output=True, text=True)

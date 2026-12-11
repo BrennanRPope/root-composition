@@ -879,6 +879,7 @@ Folder: [topics/9__reviews/](topics/9__reviews/).
 
 | File | What it is |
 |---|---|
+| [docs/PROOF-INDEX.md](docs/PROOF-INDEX.md) | Proof index: every known theorem the repo proves (Lean or written), where, whether it is written in moves yet, its showcase entry, and the results proved more than once with the copy to keep; made from [docs/proof-index.tsv](docs/proof-index.tsv) by `tools/proof_index.py`. Check it before starting a proof |
 | [docs/FOR-MATHEMATICIANS.md](docs/FOR-MATHEMATICIANS.md) | For mathematicians: where the operation sits in standard mathematics, the full table of fields it ties together, the catalog of what is usable now, and what the results rest on (the README's longer version) |
 | [docs/AXIOM-CHANGELOG.md](docs/AXIOM-CHANGELOG.md) | Axiom change log: every change to the axioms and core results, newest first, with why, what it fixed and what it broke |
 | [docs/CLAIMS-MAP.md](docs/CLAIMS-MAP.md) | The claims map: every core claim as a box coloured by state, with lines to the claims that use it; made by `tools/claims_map.py`, which also writes [docs/OPEN-TASKS.md](docs/OPEN-TASKS.md), the work a newcomer can pick up |

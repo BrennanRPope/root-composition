@@ -330,6 +330,11 @@ the figures.
 
 ## Lean proofs
 
+- Before suggesting or starting a proof of a known theorem, check the [proof index](docs/PROOF-INDEX.md)
+  (Brennan, Dec 11, 2026): it lists every known theorem the repo already proves, where, whether it is written in
+  moves yet, and the results proved more than once. When a proof lands, add or update its row in
+  `docs/proof-index.tsv` in the same push and run `python3 tools/proof_index.py` (CI runs it with `--check`, which
+  also checks that every file and Lean name in the table exists). Don't delete a duplicate without Brennan's yes.
 - The library in [`lean-library/`](lean-library/README.md) uses core Lean 4 only (no Mathlib), at the version pinned
   in `lean-library/lean-toolchain`.
 - Put a new file under `lean-library/FusedAlgebra/Topics/`, start it with `import FusedAlgebra.Lean_0_1__Base` and
