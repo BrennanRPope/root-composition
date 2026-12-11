@@ -1,0 +1,40 @@
+# Moves waiting for Brennan's review
+
+**What this is.** A short list for Brennan to read through, so he can check that the moves stay clean and easy to
+follow. It lists the moves promoted and the candidates added since move set 1.0 (Dec 10, 2026, 9:33 PM, the last time
+he settled the set). Each entry has the move's name, one plain sentence, a tiny example and its use count. Brennan,
+Dec 11, 2026: "I do want to review them at some point so I can make sure the moves are clean and human grokkable."
+Kept by hand. The full register, with exact Lean examples and live use counts, is the table on
+[9.2.5 Proof moves](../topics/9__reviews/9_2_5__proof-moves/README.md); the version history is in
+[docs/moves-versions.tsv](moves-versions.tsv).
+
+Use counts are the register's, from `tools/move_counts.py`, Dec 11, 2026. They count every proof and example that
+calls the move, so "real proofs" says how many of those are real theorems.
+
+## Promoted since 1.0
+
+| Move | One sentence | Tiny example | Uses (real proofs) | Set |
+|---|---|---|---|---|
+| yield loops | If a step goes round a set in loops that all take the same time d, then d divides the size of the set. | Times 9 mod 10 swaps 1 with 9 and 3 with 7: loops of 2, so 2 divides 4. | 2 (Euler by loops, Fermat by necklaces) | 1.1 |
+| yield least | If some number has a property, there is a smallest one, and nothing smaller has it. | The smallest factor of 119 above 1 is 7; nothing from 2 to 6 divides it. | 3 (primes, Euler by loops, Bézout) | 1.2 |
+
+## Candidates since 1.0
+
+| Candidate | One sentence | Tiny example | Uses (real proofs) |
+|---|---|---|---|
+| flip | On dial −2, combining with 1 gives 1 − m: a mirror about 1/2 that moves every whole number. | 0 goes to 1, 1 goes to 0, nothing stays put. | 5 (Cantor, Russell) |
+| yield diagonal miss | A step that changes every value turns a table's diagonal into a row the table doesn't have. | Rows "x·n is odd": flip "x·x is odd" and it differs from row n at column n. | 5 (Cantor, Russell) |
+| yield groups of p | For p prime, the middle layers of the p-cube come in groups of p. | The 5-cube's layers 5, 10, 10, 5 are all multiples of 5. | 2 (Fermat, Wilson) |
+| yield lone step | For coprime m and n there is a step that is 1 on one helix and 0 on the other. | e = 10 is 1 more than a multiple of 3 and a multiple of 5. | 2 (Chinese remainder) |
+| yield zero count by leash | If g stays closer to f than f is to zero, f and g have the same number of zeros inside. | z⁸ and a small nudge of it both have 8 zeros in the disk. | 1 (Rouché counting zeros) |
+| yield link factor | Each link's stretch divides the whole chain's stretch. | The chain of 1 and 2 on dial 1 has stretch 2·3 = 6, and 3 divides it. | 1 (primes) |
+| yield off seam | A number one step behind a multiple of m is never a multiple of m. | 119 = 5·24 − 1, so 5 doesn't divide 119. | 1 (primes) |
+| yield climb as power | For p prime, climbing p times on dial 1 matches x to the power p, mod p. | wpow 1 x p and x^p leave the same remainder mod p. | 1 (Fermat) |
+| yield fills | If times a never lands two places on one spot, it just reshuffles the places. | Times 3 mod 10 sends 1, 3, 7, 9 to 3, 9, 1, 7. | 1 (Euler) |
+
+## What to look at
+
+- Names: do they say what the move does, in words a reader would guess?
+- Sentences: can each be read without the Lean?
+- Overlaps: flip and yield diagonal miss always appear together so far; the diagonal might absorb the flip as its
+  example, or the flip might stand as the operation's own move.

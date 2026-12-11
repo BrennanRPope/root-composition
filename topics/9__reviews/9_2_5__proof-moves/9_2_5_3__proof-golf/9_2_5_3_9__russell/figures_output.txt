@@ -1,0 +1,5 @@
+diagonal: [0, 1, 0, 1, 0, 1]
+R's row (flipped): [1, 0, 1, 0, 1, 0]
+R's row is no row of the table: True
+flip fixed point: 1 - m = m only at m = 1/2
+wrote russell.png

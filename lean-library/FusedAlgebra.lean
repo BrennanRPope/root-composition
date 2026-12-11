@@ -34,6 +34,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops
 import FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces
 import FusedAlgebra.Foundations.Lean_9_2_5_3_7__GolfBezout
 import FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor
+import FusedAlgebra.Foundations.Lean_9_2_5_3_9__GolfRussell
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Euler
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano

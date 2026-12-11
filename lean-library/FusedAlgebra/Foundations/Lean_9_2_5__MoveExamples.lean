@@ -364,4 +364,7 @@ example : 2 ∣ ([1, 3, 7, 9] : List Nat).length :=
 -- move: yield diagonal miss | query | candidate | Moves.ProofGolf.Cantor.yield_diagonal_miss
 example : ∀ n : Nat, (fun x : Nat => x * n % 2 == 1) ≠ fun x => !(x * x % 2 == 1) := Moves.ProofGolf.Cantor.yield_diagonal_miss (fun n x => x * n % 2 == 1) _ (by decide)
 
+-- move: flip | camera | candidate | Moves.ProofGolf.Cantor.flip_is_operation, Moves.ProofGolf.Cantor.flip_moves
+example : CircleOp.circK (-2) (0 : Int) 1 = 1 ∧ CircleOp.circK (-2) (1 : Int) 1 = 0 := by decide
+
 end Moves.Examples
