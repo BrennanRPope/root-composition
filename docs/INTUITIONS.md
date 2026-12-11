@@ -60,7 +60,9 @@ the idea was already in print, so that nobody reads a match with the literature 
   (the ratio of two positive-weight averages moves one way), recorded as a candidate move. His yes: "find out if we
   can split the two pieces so that both parts stay positive", and "we might be able to just make those two regions be
   the entire proof". How it came out: not for this split; the far piece's weight twists, and |J|/s isn't log-convex at
-  p = 3 and 4 (numerical, 2.2.5 Figure 44). Tilt itself is classical.
+  p = 3 and 4 (numerical, 2.2.5 Figure 44). Tilt itself is classical. Dec 11: along the true lowest path through the saddle the weights do stay
+  positive at middle s (nothing cancels, within 6%), so his "both parts positive" holds on a bent path, not a straight
+  one; at large s that path has to turn flat at the right height (2.2.5, "The low road"; numerical).
 
 ### Global proofs only
 

@@ -4,7 +4,7 @@
 
 **Rule.** Check this index before suggesting or starting a proof, and add a row (or update one) in the same push whenever a proof lands. When a proof is rewritten in moves, fill its `moves` column.
 
-**Counts.** 632 rows: 526 places in core Lean or on pages, 106 Mathlib ports; 25 rows written in moves; 77 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Counts.** 635 rows: 529 places in core Lean or on pages, 106 Mathlib ports; 28 rows written in moves; 77 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
 ## Written in moves
 
@@ -35,6 +35,9 @@
 | Triangle inequality | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | is a move (showcase round 3) |
 | Winding number of a product | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | is a move (showcase round 7) |
 | Winding number of zᵐ ∘ γ | [Lean_9_2_5_1__Curves.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Curves.lean) | is a move (push); used in showcase round 2 (fta_huge) |
+| Euclid's theorem (infinitely many primes) | [Lean_9_2_5_3__ProofGolf.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3__ProofGolf.lean) | proof golf 9.2.5.3; moves 3 lines (26 with its pieces) vs plain Euclid 4 (28) |
+| Every N ≥ 2 has a prime factor | [Lean_9_2_5_3__ProofGolf.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3__ProofGolf.lean) | proof golf 9.2.5.3; least move, 4 lines (9 by descent) vs plain 13 |
+| Well-ordering principle (least element) | [Lean_9_2_5_3__ProofGolf.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3__ProofGolf.lean) | is a move (least, MIN), proof golf 9.2.5.3 |
 
 ## Proved more than once
 
@@ -697,6 +700,9 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | Vajda's identity | For Lucas sequences: U(a+c)U(a+e) - U(a)U(a+e+c) = Q^a U(c)U(e) | [Lean_9_2_4__EllipticCounting.lean](../lean-library/FusedAlgebra/Topics/Lean_9_2_4__EllipticCounting.lean)<br>[Lean_9_2_4__EllipticCounting.lean](../topics/9__reviews/9_2_4__patterns/lean/Lean_9_2_4__EllipticCounting.lean) | `lucas_shift_one`, `lucas_exchange_pair`, `lucas_exchange` |  |  |
 | Winding number of a product | Round a closed loop, the product of two arrows turns as many times as the two together (read in eighths) | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md)<br>[Lean_9_2_5_2__RoucheZeros.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_2__RoucheZeros.lean) | `oct_mul`, `yield_turns_add` | is a move (showcase round 7) |  |
 | Winding number of zᵐ ∘ γ | Pushing a sampled loop through z ↦ zᵐ multiplies its turn count by m | [Lean_9_2_5_1__Curves.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Curves.lean) | `push` | is a move (push); used in showcase round 2 (fta_huge) |  |
+| Euclid's theorem (infinitely many primes) | for every n there is a prime above n | [Lean_9_2_5_3__ProofGolf.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3__ProofGolf.lean)<br>[9_2_5_3__proof-golf](../topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/README.md) | `infinitely_many_primes`, `infinitely_many_primes_plain` | proof golf 9.2.5.3; moves 3 lines (26 with its pieces) vs plain Euclid 4 (28) |  |
+| Every N ≥ 2 has a prime factor | a number at least 2 has a prime divisor | [Lean_9_2_5_3__ProofGolf.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3__ProofGolf.lean)<br>[9_2_5_3__proof-golf](../topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/README.md) | `yield_prime_factor`, `yield_prime_factor_descent`, `prime_factor_plain` | proof golf 9.2.5.3; least move, 4 lines (9 by descent) vs plain 13 |  |
+| Well-ordering principle (least element) | if some natural number passes a test, a smallest one does | [Lean_9_2_5_3__ProofGolf.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3__ProofGolf.lean)<br>[9_2_5_3__proof-golf](../topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/README.md) | `yield_least` | is a move (least, MIN), proof golf 9.2.5.3 |  |
 
 ### Mathlib builds (lean-library-mathlib)
 

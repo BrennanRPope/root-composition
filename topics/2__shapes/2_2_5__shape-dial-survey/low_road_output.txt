@@ -1,0 +1,11 @@
+L1 mass ratio and L2 size-only bound along the steepest-descent path, max over s in [0.2, 40]
+(check = |path integral of m - Gamma formula| / |m|, a test that the path is legitimate)
+p=2.667  a=2.667  L1 max 1.578 | L2 max 124.966 at s=40.0 FAIL | worst check 1.1e-03 | edge corners hit [-1] (-1: between corners)
+p=2.667  a=1.667  L1 max 3.958 | L2 max 8.633 at s=40.0 FAIL | worst check 3.1e-04 | edge corners hit [-1] (-1: between corners)
+p=3      a=3      L1 max 1.216 | L2 max 136.789 at s=40.0 FAIL | worst check 4.0e-04 | edge corners hit [-1, 1] (-1: between corners)
+p=3      a=2      L1 max 1.320 | L2 max 11.917 at s=40.0 FAIL | worst check 1.8e-04 | edge corners hit [-1] (-1: between corners)
+p=4      a=4      L1 max 1.051 | L2 max 101.457 at s=40.0 FAIL | worst check 5.8e-06 | edge corners hit [-1, 1] (-1: between corners)
+p=4      a=3      L1 max 1.033 | L2 max 15.253 at s=40.0 FAIL | worst check 4.8e-06 | edge corners hit [-1, 1] (-1: between corners)
+p=8      a=8      L1 max 1.035 | L2 max 0.310 at s=2.0 PASS | worst check 5.7e-07 | edge corners hit [-1, 1, 2] (-1: between corners)
+(run stopped by hand after p = 4: every row fails at large s, see the README's "The low road" note; the
+middle-s values were taken from an earlier run of the same path at s <= 3 for p = 8/3 to 4 and s <= 12 for p = 8 to 50)
