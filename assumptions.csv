@@ -420,6 +420,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces,Moves.ProofGolf.Necklaces.str
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces,Moves.ProofGolf.Necklaces.strings_nodup,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces,Moves.ProofGolf.Necklaces.walk_gcd,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces,Moves.ProofGolf.Necklaces.walk_spin,yes,yes,yes,
+FusedAlgebra.Foundations.Lean_9_2_5_3_7__GolfBezout,Moves.ProofGolf.Bezout.bezout,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf,Moves.ProofGolf.dvd_fac,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf,Moves.ProofGolf.fac_pos,,,,
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf,Moves.ProofGolf.infinitely_many_primes,yes,yes,yes,
