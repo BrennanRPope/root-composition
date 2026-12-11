@@ -657,8 +657,8 @@ separate from the repo's release version:
 - **1.2** (Dec 11): yield least promoted, after three unrelated proofs used it (a prime factor of n, Euler's theorem
   by loops and Bézout's identity, pages 9.2.5.3 and 9.2.5.3.5 and 9.2.5.3.7).
 - **next**: candidates since 1.0 not yet promoted (yield zero count by leash, yield link factor, yield
-  off seam, yield climb as power, yield groups of p, yield lone step, yield fills, yield diagonal miss, flip), waiting
-  for a promotion.
+  off seam, yield climb as power, yield groups of p, yield lone step, yield fills, yield diagonal miss, flip, yield fits,
+  yield shared hole), waiting for a promotion.
 
 Each proof written in moves carries the version it was written under in the
 [proof index](../../../docs/PROOF-INDEX.md#rules-versions), with any candidates it leans on after a +. Moves promoted and candidates added since 1.0 wait for Brennan's review in [docs/MOVES-REVIEW.md](../../../docs/MOVES-REVIEW.md). The list,
@@ -764,6 +764,8 @@ camera or its helix while the proof is written.
 | yield off seam | query | candidate | 1 | 0 | the operation alone | `example : ¬ 5 ∣ 119 := Moves.ProofGolf.yield_off_seam (m := 5) (N := 119) (by decide) ⟨24, by decide⟩` |
 | yield climb as power | query | candidate | 1 | 3 | climb, stretch, stretch_climb | `example (p : Nat) (hp : CircleOp.Cube.IsPrime p) (x : Int) : CircleOp.Cube.MEq p (wpow 1 x p) (x ^ p) := Moves.ProofGolf.Fermat.yield_climb_as_power hp x` |
 | yield fills | query | candidate | 1 | 0 | the operation alone | `example : ([3, 9, 1, 7] : List Nat).Perm [1, 3, 7, 9] := Moves.ProofGolf.Euler.yield_fills (by decide) (by decide) (by decide) (by decide)` |
+| yield fits | query | candidate | 1 | 0 | the operation alone | `example : ([3, 1] : List Nat).length ≤ [1, 2, 3].length := Moves.ProofGolf.Pigeonhole.yield_fits (by decide) (by decide)` |
+| yield shared hole | query | candidate | 1 | 2 | yield fits, yield root of zero | `example : ∃ p ∈ [2, 7, 11, 15], ∃ q ∈ [2, 7, 11, 15], p ≠ q ∧ p % 3 = q % 3 := Moves.ProofGolf.Pigeonhole.yield_shared_hole (n := 3) (by decide) (· % 3) (by decide) (by decide)` |
 | by_numbers | camera | tactic | 0 | 1 | circ_ac, lift | `example (k a b c : Int) : lift k a ⊚ lift k b ⊚ lift k c = lift k c ⊚ lift k b ⊚ lift k a := by by_numbers` |
 | swap_middle | camera | shortcut | 0 | 2 | lift, regroup, swap | `example (k a b c d : Int) : (lift k a ⊚ lift k b) ⊚ (lift k c ⊚ lift k d) = (lift k a ⊚ lift k c) ⊚ (lift k b ⊚ lift k d) := swap_middle k a b c d` |
 | shrink | query | move | 0 | 3 | lift, stretch, stretch_compose | `example (k a a' : Int) (h : circK k a a' = 0) : stretch (lift k a) * stretch (lift k a') = 1 := shrink_undo h` |

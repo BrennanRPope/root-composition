@@ -24,6 +24,8 @@ calls the move, so "real proofs" says how many of those are real theorems.
 |---|---|---|---|
 | flip | On dial −2, combining with 1 gives 1 − m: a mirror about 1/2 that moves every whole number. | 0 goes to 1, 1 goes to 0, nothing stays put. | 5 (Cantor, Russell) |
 | yield diagonal miss | A step that changes every value turns a table's diagonal into a row the table doesn't have. | Rows "x·n is odd": flip "x·x is odd" and it differs from row n at column n. | 5 (Cantor, Russell) |
+| yield fits | A list with no repeats that sits inside another list is no longer than it. | [3, 1] sits inside [1, 2, 3], so 2 ≤ 3. | 1 (pigeonhole) |
+| yield shared hole | More pigeons than holes, so two different pigeons land in one hole. | 2, 7, 11, 15 by remainder mod 3: 2 and 11 share hole 2. | 1 (pigeonhole) |
 | yield groups of p | For p prime, the middle layers of the p-cube come in groups of p. | The 5-cube's layers 5, 10, 10, 5 are all multiples of 5. | 2 (Fermat, Wilson) |
 | yield lone step | For coprime m and n there is a step that is 1 on one helix and 0 on the other. | e = 10 is 1 more than a multiple of 3 and a multiple of 5. | 2 (Chinese remainder) |
 | yield zero count by leash | If g stays closer to f than f is to zero, f and g have the same number of zeros inside. | z⁸ and a small nudge of it both have 8 zeros in the disk. | 1 (Rouché counting zeros) |
@@ -36,5 +38,6 @@ calls the move, so "real proofs" says how many of those are real theorems.
 
 - Names: do they say what the move does, in words a reader would guess?
 - Sentences: can each be read without the Lean?
+- Overlaps: yield fits and yield fills (Euler) rest on the same count; fills could be rewritten on fits.
 - Overlaps: flip and yield diagonal miss always appear together so far; the diagonal might absorb the flip as its
   example, or the flip might stand as the operation's own move.

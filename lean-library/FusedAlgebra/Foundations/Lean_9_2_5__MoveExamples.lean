@@ -40,6 +40,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_3_3__GolfCRT
 import FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler
 import FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops
 import FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor
+import FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole
 
 namespace Moves.Examples
 
@@ -366,5 +367,11 @@ example : ∀ n : Nat, (fun x : Nat => x * n % 2 == 1) ≠ fun x => !(x * x % 2 
 
 -- move: flip | camera | candidate | Moves.ProofGolf.Cantor.flip_is_operation, Moves.ProofGolf.Cantor.flip_moves
 example : CircleOp.circK (-2) (0 : Int) 1 = 1 ∧ CircleOp.circK (-2) (1 : Int) 1 = 0 := by decide
+
+-- move: yield fits | query | candidate | Moves.ProofGolf.Pigeonhole.yield_fits
+example : ([3, 1] : List Nat).length ≤ [1, 2, 3].length := Moves.ProofGolf.Pigeonhole.yield_fits (by decide) (by decide)
+
+-- move: yield shared hole | query | candidate | Moves.ProofGolf.Pigeonhole.yield_shared_hole
+example : ∃ p ∈ [2, 7, 11, 15], ∃ q ∈ [2, 7, 11, 15], p ≠ q ∧ p % 3 = q % 3 := Moves.ProofGolf.Pigeonhole.yield_shared_hole (n := 3) (by decide) (· % 3) (by decide) (by decide)
 
 end Moves.Examples

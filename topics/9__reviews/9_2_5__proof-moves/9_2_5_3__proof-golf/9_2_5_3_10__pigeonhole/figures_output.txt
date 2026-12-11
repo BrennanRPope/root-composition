@@ -1,0 +1,3 @@
+columns: {0: [15], 1: [7], 2: [2, 11]}
+shared column: 2 holds [2, 11] difference 9 = 3 turns of 3
+wrote pigeonhole.png

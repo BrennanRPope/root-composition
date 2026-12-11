@@ -80,6 +80,8 @@ def moveTable : List (String × String × Nat) := [
   ("yield off seam [query]", "first | (apply Moves.ProofGolf.yield_off_seam <;> first | assumption | grind) | (rw [Moves.ProofGolf.yield_off_seam] <;> grind)", 1),
   ("yield climb as power [query]", "first | (apply Moves.ProofGolf.Fermat.yield_climb_as_power <;> first | assumption | grind) | (rw [Moves.ProofGolf.Fermat.yield_climb_as_power] <;> grind)", 1),
   ("yield fills [query]", "first | (apply Moves.ProofGolf.Euler.yield_fills <;> first | assumption | grind) | (rw [Moves.ProofGolf.Euler.yield_fills] <;> grind)", 1),
+  ("yield fits [query]", "first | (apply Moves.ProofGolf.Pigeonhole.yield_fits <;> first | assumption | grind) | (rw [Moves.ProofGolf.Pigeonhole.yield_fits] <;> grind)", 1),
+  ("yield shared hole [query]", "first | (apply Moves.ProofGolf.Pigeonhole.yield_shared_hole <;> first | assumption | grind) | (rw [Moves.ProofGolf.Pigeonhole.yield_shared_hole] <;> grind)", 1),
   ("by_numbers [camera]", "(by_numbers <;> grind)", 0),
   ("swap_middle [camera]", "first | (apply Moves.swap_middle <;> first | assumption | grind) | (rw [Moves.swap_middle] <;> grind)", 0),
   ("shrink [query]", "first | (apply Moves.shrink_undo <;> first | assumption | grind) | (rw [Moves.shrink_undo] <;> grind)", 0),
