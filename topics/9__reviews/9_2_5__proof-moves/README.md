@@ -652,8 +652,10 @@ separate from the repo's release version:
 - **0.2** (Dec 10): shortcuts, every candidate built with a use count, level and kind, the is_/yield_ names, and the
   showcase candidates.
 - **1.0** (Dec 10, 9:33 PM): the ten promotions above; the first time the set was settled on purpose.
-- **next**: candidates since 1.0 (yield zero count by leash, yield least, yield link factor, yield off seam, yield
-  climb as power, yield groups of p, yield lone step, yield fills, yield loops), waiting for a promotion.
+- **1.1** (Dec 11): yield loops promoted, after two unrelated proofs used it (Euler's theorem by loops and Fermat by
+  necklaces, pages 9.2.5.3.5 and 9.2.5.3.6).
+- **next**: candidates since 1.0 not yet promoted (yield zero count by leash, yield least, yield link factor, yield
+  off seam, yield climb as power, yield groups of p, yield lone step, yield fills), waiting for a promotion.
 
 Each proof written in moves carries the version it was written under in the
 [proof index](../../../docs/PROOF-INDEX.md#rules-versions), with any candidates it leans on after a +. The list,
@@ -734,7 +736,7 @@ camera or its helix while the proof is written.
 | yield least | query | candidate | 2 | 3 | yield root of zero, descent | `example : ∃ m, (2 ≤ m ∧ m ∣ 119) ∧ ∀ k, k < m → ¬ (2 ≤ k ∧ k ∣ 119) := Moves.ProofGolf.yield_least ⟨119, by decide, Nat.dvd_refl 119⟩` |
 | yield groups of p | query | candidate | 2 | 0 | the operation alone | `example (q j : Nat) (hp : CircleOp.Cube.IsPrime (q + 1)) (hj : j < q) : q + 1 ∣ CircleOp.Cube.layer (q + 1) (j + 1) := Moves.ProofGolf.Fermat.yield_groups_of_p hp (by omega) (by omega) (CircleOp.Cube.absorb q j)` |
 | yield lone step | query | candidate | 2 | 0 | the operation alone | `example : ∃ e : Int, CircleOp.Cube.MEq 3 e 1 ∧ CircleOp.Cube.MEq 5 e 0 := Moves.ProofGolf.CRT.yield_lone_step (by decide)` |
-| yield loops | query | candidate | 2 | 0 | the operation alone | `example : 2 ∣ ([1, 3, 7, 9] : List Nat).length := Moves.ProofGolf.Loops.yield_loops (g := fun y => 9 * y % 10) (by decide) 4 _ (by decide) (by decide) (by decide) (by decide) (fun x hx k h0 h2 => by obtain rfl : k = 1 := (by omega); revert x; decide)` |
+| yield loops | query | move | 2 | 0 | the operation alone | `example : 2 ∣ ([1, 3, 7, 9] : List Nat).length := Moves.ProofGolf.Loops.yield_loops (g := fun y => 9 * y % 10) (by decide) 4 _ (by decide) (by decide) (by decide) (by decide) (fun x hx k h0 h2 => by obtain rfl : k = 1 := (by omega); revert x; decide)` |
 | moves_normalize | camera | tactic | 1 | 0 | the operation alone | `example (a b : Int) : circ a b = circK 1 a b := by moves_normalize` |
 | absorb | query | move | 1 | 3 | lift, stretch, apply | `example (k a b : Int) (h : stretch (lift k a) = 0) : circK k a b = a := absorb h b` |
 | is undo | query | move | 1 | 3 | lift, by_lift | `example (k a a' : Int) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = Aff.id := is_undo k a a'` |

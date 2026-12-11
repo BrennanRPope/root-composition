@@ -63,8 +63,8 @@ loops step itself is the short part.
 - **yield loops**: two uses now, in two unrelated proofs (numbers under times a; strings under a spin), and the
   statement is general (any step on any set). Both proofs are longer than the ones they repeat. I think it is strong
   enough to promote, since it is a classic idea that two different proofs needed, and length is not the test
-  (Brennan, Dec 10: "why would you write it longer? This is a known idea"). Not promoted yet: a promotion starts a new
-  move-set version, so it waits for his word.
+  (Brennan, Dec 10: "why would you write it longer? This is a known idea"). **Promoted** the same evening, Dec 11, as
+  move-set version 1.1, under his Dec 10 rule (a real proof uses it, it is strong enough).
 - **yield groups of p**: still a candidate at 2 uses. The necklaces show where it comes from (each middle layer is
   made of loops of p), but tying the two in Lean needs the count of strings with k black beads to be C(p, k), which
   isn't built.
