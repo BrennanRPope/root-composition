@@ -39,7 +39,7 @@ theorem; nothing here is new mathematics. As far as we know Mathlib v4.37.0-rc1 
 
 namespace MathlibMap.ArgPrinciple
 
-open Complex Metric Set Filter Function Real Topology
+open Complex Metric Set Filter Function Real Topology MeromorphicOn
 
 /-- A function analytic and nonzero at a point has finite order there. -/
 lemma ord_ne_top_of_ne_zero {h : ℂ → ℂ} {x : ℂ} (ha : AnalyticAt ℂ h x) (hx : h x ≠ 0) :
