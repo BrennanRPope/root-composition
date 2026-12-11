@@ -1,0 +1,16 @@
+H1. Bounds on |Phi_hat - m_hat e^Z|/|m_hat| (c = 0); mass = absolute integral of each weight over |m_hat|
+  p=4 s=0.3: exact 0.035 | kept 0.083 | Taylor only 0.0876 | crude only 2.11 | mass 1.00, 1.00
+  p=4 s=1: exact 0.173 | kept 0.329 | Taylor only 0.746 | crude only 2.37 | mass 1.01, 1.10
+  p=4 s=2.2: exact 0.330 | kept 0.539 | Taylor only 6.34 | crude only 2.63 | mass 1.01, 1.33
+  p=4 s=3: exact 0.314 | kept 0.500 | Taylor only 12.7 | crude only 2.6 | mass 1.00, 1.32
+  p=4 s=6: exact 0.147 | kept 0.226 | Taylor only 63.4 | crude only 2.33 | mass 1.00, 1.12
+  p=4 s=20: exact 0.043 | kept 0.052 | Taylor only 2.06e+03 | crude only 2.1 | mass 1.00, 1.02
+  p=4 s=100: exact 0.021 | kept 0.021 | Taylor only 1.26e+05 | crude only 2.03 | mass 1.00, 1.02
+  p=8 s=2.2: exact 0.151 | kept 0.256 | Taylor only 0.478 | crude only 2.42 | mass 1.02, 1.15
+  p=50 s=4: exact 0.025 | kept 0.032 | Taylor only 0.0319 | crude only 2.32 | mass 1.09, 1.11
+  p=1000 s=11: exact 0.001 | kept 0.002 | Taylor only 0.00151 | crude only 2.56 | mass 1.27, 1.27
+H2. Worst kept bound over s (40 log-spaced s from 0.05 to 200), c in {0, 0.5, 1}; need < 1
+  p=4: 0.540 at c=0, s=2.3
+  p=5: 0.424 at c=0, s=2.3
+  p=8: 0.257 at c=0, s=2.3
+  p=20: 0.092 at c=0, s=2.3
