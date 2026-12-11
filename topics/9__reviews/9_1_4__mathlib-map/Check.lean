@@ -99,3 +99,6 @@ open MathlibMap
 #print axioms MathlibMap.Cell120.flat_corner
 #print axioms MathlibMap.Cell120.incidences_120cell
 #print axioms MathlibMap.Cell120.gluing_chi
+#print axioms MathlibMap.ArgPrinciple.argument_principle
+#print axioms MathlibMap.ArgPrinciple.rouche
+#print axioms MathlibMap.ArgPrinciple.no_zero_of_rouche
