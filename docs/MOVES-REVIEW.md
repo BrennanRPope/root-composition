@@ -17,13 +17,13 @@ calls the move, so "real proofs" says how many of those are real theorems.
 |---|---|---|---|---|
 | yield loops | If a step goes round a set in loops that all take the same time d, then d divides the size of the set. | Times 9 mod 10 swaps 1 with 9 and 3 with 7: loops of 2, so 2 divides 4. | 2 (Euler by loops, Fermat by necklaces) | 1.1 |
 | yield least | If some number has a property, there is a smallest one, and nothing smaller has it. | The smallest factor of 119 above 1 is 7; nothing from 2 to 6 divides it. | 3 (primes, Euler by loops, Bézout) | 1.2 |
+| yield diagonal miss | A step that changes every value turns a table's diagonal into a row the table doesn't have. | Rows "x·n is odd": flip "x·x is odd" and it differs from row n at column n. | 3 real proofs (Cantor, Russell, halting) | 1.3 |
 
 ## Candidates since 1.0
 
 | Candidate | One sentence | Tiny example | Uses (real proofs) |
 |---|---|---|---|
 | flip | On dial −2, combining with 1 gives 1 − m: a mirror about 1/2 that moves every whole number. | 0 goes to 1, 1 goes to 0, nothing stays put. | 5 (Cantor, Russell) |
-| yield diagonal miss | A step that changes every value turns a table's diagonal into a row the table doesn't have. | Rows "x·n is odd": flip "x·x is odd" and it differs from row n at column n. | 5 (Cantor, Russell) |
 | yield fits | A list with no repeats that sits inside another list is no longer than it. | [3, 1] sits inside [1, 2, 3], so 2 ≤ 3. | 1 (pigeonhole) |
 | yield shared hole | More pigeons than holes, so two different pigeons land in one hole. | 2, 7, 11, 15 by remainder mod 3: 2 and 11 share hole 2. | 1 (pigeonhole) |
 | yield groups of p | For p prime, the middle layers of the p-cube come in groups of p. | The 5-cube's layers 5, 10, 10, 5 are all multiples of 5. | 2 (Fermat, Wilson) |
@@ -39,5 +39,5 @@ calls the move, so "real proofs" says how many of those are real theorems.
 - Names: do they say what the move does, in words a reader would guess?
 - Sentences: can each be read without the Lean?
 - Overlaps: yield fits and yield fills (Euler) rest on the same count; fills could be rewritten on fits.
-- Overlaps: flip and yield diagonal miss always appear together so far; the diagonal might absorb the flip as its
-  example, or the flip might stand as the operation's own move.
+- Overlaps: the flip is the step in Cantor and Russell; the halting problem uses plain "not". The flip may stand
+  as the operation's own move or fold into the diagonal's examples.
