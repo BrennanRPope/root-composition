@@ -1,4 +1,4 @@
-Certified upper bounds on |Phi_hat - m_hat e^Z| / |m_hat| at single points (need < 1):
+Certified upper bounds on |Phi_hat - m_hat e^Z| / |m_hat e^Z| at single points (need < 1):
   p=4 c=0 s=0.05:  <= 0.0048
   p=4 c=0 s=0.3:  <= 0.0354
   p=4 c=0 s=1:  <= 0.1728

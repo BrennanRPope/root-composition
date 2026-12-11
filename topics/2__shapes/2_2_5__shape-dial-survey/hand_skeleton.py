@@ -32,7 +32,7 @@ def parts(p,c,s):
   return dict(exact=np.sum(exw),kept=np.sum(np.minimum(T2w,crw)),taylor=np.sum(T2w),crude=np.sum(crw),
               mass_gamma=np.sum(w),mass_real=np.sum(wE))
 if __name__=='__main__':
-  print('H1. Bounds on |Phi_hat - m_hat e^Z|/|m_hat| (c = 0); mass = absolute integral of each weight over |m_hat|')
+  print('H1. Bounds on |Phi_hat - m_hat e^Z|/|m_hat e^Z| (c = 0); mass = absolute integral of each weight over |m_hat|')
   for p,s in [(4,0.3),(4,1),(4,2.2),(4,3),(4,6),(4,20),(4,100),(8,2.2),(50,4),(1000,11)]:
     r=parts(p,0,s); print('  p=%g s=%g: exact %.3f | kept %.3f | Taylor only %.3g | crude only %.3g | mass %.2f, %.2f'%(p,s,r['exact'],r['kept'],r['taylor'],r['crude'],r['mass_gamma'],r['mass_real']))
   print('H2. Worst kept bound over s (40 log-spaced s from 0.05 to 200), c in {0, 0.5, 1}; need < 1')

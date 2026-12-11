@@ -1,0 +1,4 @@
+diagonal: LLLHLL
+contrary: HHHLHH
+contrary is no row: True
+wrote halting.png
