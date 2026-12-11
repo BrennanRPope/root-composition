@@ -608,11 +608,6 @@ theorem saddK_lift (k a b : K) (hk : k ≠ 0) : 1 + k * saddK k a b = (1 + k * a
 theorem saddK_scale (k a b : K) (hk : k ≠ 0) : k * saddK k a b = k * a + k * b + 1 := by
   unfold saddK; grind
 
-/-- Rung 2 at dial k distributes over rung 1 at dial k, for every k ≠ 0 (Pap's generated semiring). -/
-theorem circK_saddK (k a b c : K) (hk : k ≠ 0) :
-    circK k a (saddK k b c) = saddK k (circK k a b) (circK k a c) := by
-  unfold circK saddK; grind
-
 /-- Rung 3 at dial k, at the whole-number lift 1 + kb = m: ((1 + ka)^m − 1)/k. -/
 def fexpK (k a : K) (m : Nat) : K := ((1 + k * a) ^ m - 1) / k
 

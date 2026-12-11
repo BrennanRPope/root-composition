@@ -121,9 +121,16 @@ def render(rows):
     out.append("")
     out.append("## Proved more than once\n")
     out.append("Each group lists every place. **Keep** marks the copy we suggest keeping and why: the copy written in "
-               "moves first, then the most general, then the page where the result is the subject. Nothing has been "
-               "deleted; deletes wait for Brennan's call. Mathlib ports of a core file are not counted as duplicates. "
-               "Some groups hold special cases or close relatives rather than word-for-word repeats; the statements say which.\n")
+               "moves first, then the most general, then the page where the result is the subject. Mathlib ports of a "
+               "core file are not counted as duplicates.\n")
+    out.append("**Review (Dec 11, 2026, on Brennan's yes to remove the extra copies).** Every copy below was checked. "
+               "Two were true extra copies and are gone: Pap's distributive rule restated in the hyper-ladder file "
+               "(0.2.1) on a local copy of the rung-one sum, and the integer redshift rule on the dark-sector page "
+               "(5.5.3), which the general-relativity page's rule over every rational already covers. The copies "
+               "left stay on purpose, for one of these reasons: the page proves the fact again on its own numbers "
+               "because each page's Lean file stands alone, and later steps on that page use it; it is a special "
+               "case, a converse or a stronger form; or it carries the page's own reading (a field's formula, a picture, "
+               "a bound). Removing those would break pages or lose what they show.\n")
     out.append("| Result | Places (Lean names) | Suggested keep |\n|---|---|---|")
     for g, rs in sorted(groups.items(), key=lambda kv: kv[0].lower()):
         places = "<br>".join(

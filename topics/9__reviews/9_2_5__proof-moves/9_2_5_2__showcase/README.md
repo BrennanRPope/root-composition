@@ -1,6 +1,6 @@
 # Showcase: known proofs written in the moves, and where the moves don't help (Dec 10, 2026)
 
-**Tree [9.2.5.2-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · showcase for [9.2.5](../README.md) · Lean: `Lean_9_2_5_2__Showcase.lean`, `Lean_9_2_5_2__Missing.lean`, `Lean_9_2_5_2__Roots.lean`, `Lean_9_2_5_2__Rouche.lean`, `Lean_9_2_5_2__Brouwer.lean`, `Lean_9_2_5_2__Jensen.lean`, `Lean_9_2_5_2__RoucheZeros.lean` · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
+**Tree [9.2.5.2-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · showcase for [9.2.5](../README.md) · Lean: `Lean_9_2_5_2__Showcase.lean`, `Lean_9_2_5_2__Missing.lean`, `Lean_9_2_5_2__Roots.lean`, `Lean_9_2_5_2__Rouche.lean`, `Lean_9_2_5_2__Brouwer.lean`, `Lean_9_2_5_2__Jensen.lean`, `Lean_9_2_5_2__RoucheZeros.lean`, `Lean_9_2_5_2__Euler.lean` · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
 *Dec 10, 2026.* Brennan, on a call: "any proof that's already geometrical, that's a nice geometrical proof, I think
 would be a perfect showcase or an example on how this language works." Then: "But I wanna show that it's robust ...
@@ -52,6 +52,13 @@ missing link was the argument principle, built here for a polynomial given by it
 multiply, so a polynomial turns once round a loop for every root inside. With it, Rouché's leash gives "same number
 of roots inside", and "no turns at the edge, so no root inside" is a theorem. One new candidate, **yield turns add**.
 See [Round 7](#round-7-rouché-counting-zeros-dec-11).
+
+**Round 8 (Dec 11): Euler's identity, reworked in moves.** Brennan: "I know we do have a proof of Euler already ...
+we might just need to rework that one." The old proof (0.3.4) walks (1 + iπ/n)ⁿ in coordinates and needs five steps,
+two of them a triangle inequality and chord ≤ arc. In moves the walk is a helix: the stretches multiply, the turns
+add, and the point is read by its size and its turn. Those two steps drop out. The moves proof is 2 lines on top of
+four reads of 21 lines; the old proof is about 35 lines of written argument. See
+[Round 8](#round-8-eulers-identity-reworked-in-moves-dec-11).
 
 ## Part 1: proofs that already have a picture
 
@@ -136,6 +143,7 @@ come first; Euclid's proof (a prime factor of n! + 1 is bigger than n) uses no m
 | √2 irrational | standard | none; round 2: descent | —, now 9 | 16 | `irrational_sqrt_two` | was **descent** (built) |
 | Rouché (dog on a leash) | standard | round 4: yield within 45, yield near octant (new), morph | 5, plus 73 for the reader, built once | not written (it would be the reader and morph again, unnamed) | not checked | the angle reader: **yield near octant** (new candidate, built) |
 | Rouché, counting zeros | standard | round 7: rot (to the first eighth), split's directions-add (`oct_mul`), yield turns add (new), unwrap (telescope), fold over the roots, yield no turns, then round 4's `rouche` | 4 for Rouché itself; 11 for the argument principle; about 50 for the two new pieces, built once | not written | not checked | the step from turns to zeros: **yield turns add** (new candidate, built) |
+| Euler's identity | standard | round 8: lift, climb (split's stretch part, `stretch_climb`, and turns adding on dial 0), read the stretch (Bernoulli both ways), read the turn | 2 for the walk; 21 in its four reads, plus a 7-line helper | none (the old proof is on paper: about 35 lines of argument, 5 steps) | `Complex.tendsto_one_add_div_pow_exp` | the longest read, the stretch dying away, may be a move: **read a climb that dies away** (noted, not built) |
 | Brouwer (plane) | picture | round 5: split (`rim_inward`), blend (new), yield near octant, morph (as `rouche_frames`), yield no turns (new) | 6 | not written (the same steps, unnamed) | not checked | the rim's 90° leash: **blend** (new candidate, built) |
 | Jensen's inequality | standard | round 6: yield bound by hull, inside yield bound by line (new) | 7, now 2 | 5 (`jensen_plain`) | `ConvexOn.map_sum_le` | the hull move with a slanted floor: **yield bound by line** (new candidate, built) |
 | Gauss–Lucas | standard | round 3: split (`log_deriv`), yield bound by hull, read | 20, plus 17 in its two move steps | not written (the same steps, unnamed) | not checked | the case "the critical point is a root": **yield root of zero** (new candidate) |
@@ -447,6 +455,55 @@ real axis (`rouche_slit`, `no_zero_of_rouche_slit`), and with a Kummer model who
 A = 1 + (p − 1)(a + 1)/2 with B = a, that hypothesis holds numerically across the whole open strip for every p
 tested from 1.01 to 20, though not past p ≈ 23 ([N3, the Kummer leash](../../../2__shapes/2_2_5__shape-dial-survey/README.md)).
 
+## Round 8: Euler's identity, reworked in moves (Dec 11)
+
+Brennan, Dec 11: "Well, I know we do have a proof of Euler already, so I'm not sure if, um we might just need to
+rework that one." The proof index lists the old one ([0.3.4](../../../0__trunk/0_3_4__euler-identity/README.md),
+section 3) and the discrete Lean version (3.1.5); both stay as they are. This round writes the first one again in
+moves, in `Lean_9_2_5_2__Euler.lean`.
+
+**The plain picture.** Walk n small steps, each one a little sideways turn of length θ/n. Each step pushes you a
+hair off the circle and turns you by a small angle. Two things happen at once: the little overshoots multiply, and
+the little turns add. The overshoots multiply to almost nothing, and the turns add up to θ. So after n steps you are
+at distance about 1, turned by about θ, and at θ = π that is the far side of the circle, −1.
+
+**The chain.**
+
+1. **Lift** (`climbC`): one step is the point 1 + it, with t = θ/n. **Climb**: n steps, each a product.
+2. **The stretches multiply** (`euler_size`, 4 lines): split's stretch part (`size2_cmul`) at each step, carried
+   up the climb, and read as the climb of t² on dial 1 (`stretch_climb`): the squared size is (1 + t²)ⁿ.
+3. **The turns add** (`euler_turns_add`, 2 lines): on the helix the height is the climb of the one-step turn a on
+   dial 0, which is n·a.
+4. **Read the stretch: it dies away** (`euler_stretch_dies`, 10 lines and a 7-line helper): Bernoulli both ways.
+   (1 + y)ⁿ ≥ 1, and (1 + y)ⁿ(1 − ny) ≤ 1, because (1 + y)ⁿ(1 − y)ⁿ = (1 − y²)ⁿ ≤ 1 and (1 − y)ⁿ ≥ 1 − ny. With
+   y = θ²/n² the squared size sits between 1 and 1/(1 − θ²/n).
+5. **Read the turn** (`euler_turn`, 5 lines): if one step turns by a with t − t³/3 ≤ a ≤ t, the height n·a sits
+   between θ − θ³/(3n²) and θ.
+6. **The walk** (`euler_walk`, 2 lines): steps 2 to 5 together. Both reads pinch as n grows, to size 1 and turn θ;
+   at θ = π, the half turn.
+
+**Side by side.**
+
+| | Old proof (0.3.4, on paper) | In moves (Lean) |
+|---|---|---|
+| Steps | 5: right triangle, stretch, turn, triangle inequality with chord ≤ arc, θ = π | 4 reads under one 2-line walk |
+| Length | about 35 lines of argument | 2 lines for the walk, 21 in the reads, plus a 7-line helper (`pow_le_one_of`) |
+| Answer read as | a point in the plane, within 3θ²/(2n) of u(θ) | a size in [1, 1/(1 − θ²/n)] and a turn in [θ − θ³/(3n²), θ] |
+| Analysis taken in | sin x < x < tan x and chord ≤ arc, from the circle | one step's turn bound, t − t³/3 ≤ a ≤ t, as a hypothesis |
+
+The two lengths are not the same kind of count: one is written prose, the other Lean tactic lines checked by the
+kernel. What the side by side does show is that two steps of the old proof are gone. They were there only to turn
+"size near 1, turn near θ" into "point near u(θ)". In moves the point is its size and its turn, so the answer is
+read in that form and the conversion never comes up. Read back into the plane, it would need chord ≤ arc again.
+
+**What the length says.** The longest piece is the stretch read, 17 lines with its helper, against 2 for the walk.
+Brennan's rule is that a long stretch may mean a move is missing. This one reads as a move: a climb on dial 1 of a
+small amount y stays pinned near 1 while ny is small. It has one use, so it is noted here as a possible candidate,
+**read a climb that dies away**, and not built.
+
+**Coverage.** Lift, climb, split's stretch part and stretch climb are moves we had; the turn read is one line of
+arithmetic on dial 0. The stretch read is the only new work.
+
 ## Other good candidates, likeliest to read well first
 
 1. The intermediate value theorem by **bisect** (built Dec 10 in its whole-step form, 9.2.5.1): halve the range,
@@ -493,6 +550,11 @@ tested from 1.01 to 20, though not past p ≈ 23 ([N3, the Kummer leash](../../.
   turning the positive way; `winding` is 0 or 8). "Inside" means the loop goes round the root (winding 8). A
   polynomial given by coefficients would need the factorisation first (see the round). The worked check is computed
   by `decide` in the kernel.
+- Euler in moves (round 8) is over the fractions. Its one hypothesis is a single step's turn bound,
+  t − t³/3 ≤ a ≤ t (the turn a of the step 1 + it), which the old proof gets from sin x < x < tan x; nothing here
+  proves it. Steps are at most 1 long (t² ≤ 1), and the stretch bound says something once θ² < n. The limit
+  itself (n → ∞) is not taken in Lean: the theorems are the bounds for each n. The answer is a size and a turn;
+  turning it into a point in the plane would need chord ≤ arc, which is not built here.
 - The Mathlib-side argument principle and Rouché (Dec 11) assume the functions are analytic on a neighbourhood of the
   closed disc (`AnalyticOnNhd`), the radius is positive and, for the argument principle, there is no zero on the edge;
   the circle integral is Mathlib's. Nothing is sampled.
@@ -529,6 +591,10 @@ tested from 1.01 to 20, though not past p ≈ 23 ([N3, the Kummer leash](../../.
 - **Known (round 7).** The argument principle (Cauchy) and Rouché's theorem counting zeros (1862) are classical, and
   so is "winding numbers add under multiplication". Proving the octant form of directions-add by turning both
   arrows to the first eighth is a small reframing of ours. The remarks on Lee–Yang are ours and untested.
+- **Known (round 8).** Euler's identity and the compound-interest limit (1 + iθ/n)ⁿ → e^{iθ} are classical, and so
+  are the bounds used (Bernoulli, arctan t ≥ t − t³/3). Reading the walk as a helix, with stretches multiplying on
+  dial 1 and turns adding on dial 0 so that the plane conversion drops out, is a reframing of ours; polar form for
+  this limit is itself standard.
 - **Known (Mathlib side, Dec 11).** `MathlibMap/ArgPrinciple.lean` is textbook analysis assembled from Mathlib's own
   theorems; as far as we know Mathlib v4.37.0-rc1 has neither the argument principle nor Rouché's theorem by name, so the
   formal statements may be useful there, but the mathematics is not new.

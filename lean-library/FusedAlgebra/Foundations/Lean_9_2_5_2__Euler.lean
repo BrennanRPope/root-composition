@@ -1,0 +1,98 @@
+/-
+# Euler's identity, reworked in moves (9.2.5.2, showcase round 8)
+
+The old proof (0.3.4, section 3) walks (1 + iπ/n)ⁿ in coordinates: a right triangle per step, a
+stretch bound, a turn bound, then a triangle inequality and chord ≤ arc to turn the two bounds into
+a bound on the point. In moves the walk is the **helix lift**: one step is the line of the element
+i·θ/n, so it stretches by √(1 + t²) and turns by one small angle a (t = θ/n). Climbing n steps,
+
+* the stretches multiply: the squared size is the climb of t² on dial 1, (1 + t²)ⁿ (split's
+  stretch part, `size2_cmul`, carried up the climb);
+* the turns add: the helix height is the climb of a on dial 0, n·a.
+
+Two reads finish it. The stretch dies away (Bernoulli, both ways): 1 ≤ (1 + t²)ⁿ ≤ 1/(1 − θ²/n).
+The turns add to θ: if one step turns by a with t − t³/3 ≤ a ≤ t, then θ − θt²/3 ≤ n·a ≤ θ. At
+θ = π the point has size → 1 and turn → π: the half turn, −1.
+
+Everything here is exact over the fractions, with no hypothesis, except the one fact about a single
+step's turn (t − t³/3 ≤ a ≤ t, the sin < x < tan fact of the old proof), which is the one place the
+circle's analysis enters. It is a hypothesis of `euler_turn` and `euler_walk`, in the way the
+fundamental theorem of algebra (round 1) takes its analysis as hypotheses. The point is read by its
+size and turn (polar form), so the old proof's triangle inequality and chord ≤ arc are not needed.
+-/
+import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
+import FusedAlgebra.Topics.Lean_0_9__FractionCore
+
+namespace Moves.Euler
+
+open CircleOp Moves Moves.Shortcuts
+
+/-- **lift**: one step is the point 1 + i·t; **climb**: n steps, each a complex product. -/
+def climbC (t : Rat) : Nat → Rat × Rat
+  | 0 => (1, 0)
+  | n + 1 => cmul (climbC t n) (1, t)
+
+/-- **The stretches multiply.** Move chain: split's stretch part (`size2_cmul`) at each step, unwrapped
+along the climb, then read as the climb of t² on dial 1 (`stretch_climb`). -/
+theorem euler_size (t : Rat) (n : Nat) : size2 (climbC t n) = stretch (Aff.iter (lift 1 (t * t)) n) := by
+  rw [stretch_climb]
+  induction n with
+  | zero => simp only [climbC, size2, Rat.pow_zero]; grind
+  | succ n ih => rw [climbC, size2_cmul, ih, Rat.pow_succ]; simp only [size2]; grind
+
+/-- **The turns add.** On the helix the height after n steps is the climb of the one-step turn a on
+dial 0, which is n·a. -/
+theorem euler_turns_add (a : Rat) : ∀ n : Nat, wpow 0 a n = (n : Rat) * a
+  | 0 => by simp [wpow]
+  | n + 1 => by rw [wpow, euler_turns_add a n]; unfold circK; push_cast; grind
+
+/-- A fraction in [0, 1] stays at most 1 when raised to a power. -/
+theorem pow_le_one_of (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : ∀ n : Nat, x ^ n ≤ 1
+  | 0 => by simp [Rat.pow_zero]
+  | n + 1 => by
+    have ih := pow_le_one_of x h0 h1 n
+    have hp : 0 ≤ x ^ n := Rat.pow_nonneg h0
+    rw [Rat.pow_succ]
+    have := Rat.mul_le_mul_of_nonneg_left h1 hp
+    grind
+
+/-- **Read the stretch: it dies away.** Bernoulli both ways. Upward, (1 + y)ⁿ ≥ 1 + ny ≥ 1. Downward,
+(1 + y)ⁿ(1 − y)ⁿ = (1 − y²)ⁿ ≤ 1 and (1 − y)ⁿ ≥ 1 − ny, so (1 + y)ⁿ(1 − ny) ≤ 1. With y = θ²/n² this
+pins the squared size between 1 and 1/(1 − θ²/n). -/
+theorem euler_stretch_dies (y : Rat) (n : Nat) (h0 : 0 ≤ y) (hy : y ≤ 1) :
+    1 ≤ (1 + y) ^ n ∧ (1 + y) ^ n * (1 - (n : Rat) * y) ≤ 1 := by
+  have up := FractionCore.bernoulli y (by grind) n
+  have down := FractionCore.bernoulli (-y) (by grind) n
+  have hn : 0 ≤ (n : Rat) * y := Rat.mul_nonneg (by exact_mod_cast Nat.zero_le n) h0
+  have hsq : (1 + y) ^ n * (1 + -y) ^ n ≤ 1 := by
+    rw [← FractionCore.mul_pow']
+    have hlo := Rat.mul_nonneg (show (0 : Rat) ≤ 1 + y by grind) (show (0 : Rat) ≤ 1 + -y by grind)
+    exact pow_le_one_of _ hlo (by have := Rat.mul_nonneg h0 h0; grind) n
+  have hp : 0 ≤ (1 + y) ^ n := Rat.pow_nonneg (by grind)
+  have := Rat.mul_le_mul_of_nonneg_left down hp
+  constructor <;> grind
+
+/-- **Read the turn: the turns add to θ.** If one step (t = θ/n, so n·t = θ) turns by a with
+t − t³/3 ≤ a ≤ t, the helix height n·a sits between θ − θ·t²/3 and θ. -/
+theorem euler_turn (θ t a : Rat) (n : Nat) (ht : (n : Rat) * t = θ)
+    (ha : t - t * t * t / 3 ≤ a ∧ a ≤ t) :
+    θ - θ * (t * t) / 3 ≤ wpow 0 a n ∧ wpow 0 a n ≤ θ := by
+  have hn : (0 : Rat) ≤ n := by exact_mod_cast Nat.zero_le n
+  rw [euler_turns_add]
+  have h1 := Rat.mul_le_mul_of_nonneg_left ha.1 hn
+  have h2 := Rat.mul_le_mul_of_nonneg_left ha.2 hn
+  constructor <;> grind
+
+/-- **The whole walk**, in moves: lift, climb (stretches multiply, turns add), read the stretch,
+read the turn. For n steps of 1 + iθ/n, each no longer than 1 (θ ≤ n), the squared size is at least 1
+and times (1 − θ²/n) at most 1, so once θ² < n it lies in [1, 1/(1 − θ²/n)]; the turn lies in
+[θ − θ³/(3n²), θ]; both pinch as n grows, to size 1 and turn θ. At θ = π that is the half
+turn, −1. -/
+theorem euler_walk (θ t a : Rat) (n : Nat) (ht : (n : Rat) * t = θ) (hy : t * t ≤ 1)
+    (ha : t - t * t * t / 3 ≤ a ∧ a ≤ t) :
+    (1 ≤ size2 (climbC t n) ∧ size2 (climbC t n) * (1 - (n : Rat) * (t * t)) ≤ 1) ∧
+    (θ - θ * (t * t) / 3 ≤ wpow 0 a n ∧ wpow 0 a n ≤ θ) := by
+  rw [euler_size, stretch_climb, Rat.one_mul]
+  exact ⟨euler_stretch_dies (t * t) n (by have := Lean.Grind.OrderedRing.sq_nonneg (a := t); grind) hy, euler_turn θ t a n ht ha⟩
+
+end Moves.Euler

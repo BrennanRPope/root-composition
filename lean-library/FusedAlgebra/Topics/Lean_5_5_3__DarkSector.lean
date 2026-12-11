@@ -17,16 +17,15 @@ open CircleOp
 
 /-! ## 1. Redshifts compose by the circle operation (exact, no model needed)
 Light stretched by 1+z₁ and then by 1+z₂ is stretched by (1+z₁)(1+z₂).  So the total redshift is z₁ ◯ z₂.
-Geometrically: the (1+z₁)×(1+z₂) rectangle = unit square + two strips z₁, z₂ + corner z₁z₂. -/
+Geometrically: the (1+z₁)×(1+z₂) rectangle = unit square + two strips z₁, z₂ + corner z₁z₂.
+Blueshifts (negative z) are covered by `redshifts_fuse` on the general-relativity page (4.2.1),
+proved over every rational. -/
 theorem redshift_compose (z₁ z₂ : Nat) : (1 + z₁) * (1 + z₂) = 1 + circ z₁ z₂ := by unfold circ; grind
 /-- n equal stretches: (1+z)^n = 1 + (z ◯ z ◯ … ◯ z). -/
 theorem redshift_power (z n : Nat) : (1 + z) ^ n = 1 + mpow z n := by
   induction n with
   | zero => simp [mpow]
   | succ n ih => rw [Nat.pow_succ, ih, mpow]; unfold circ; grind
-/-- The same with integers, so blueshifts (negative z) are covered too. -/
-theorem redshift_compose_int (z₁ z₂ : Int) : (1 + z₁) * (1 + z₂) = 1 + (z₁ + z₂ + z₁ * z₂) := by grind
-
 /-! ## 2. Matter dilutes as the circle-operation cube of redshift
 (1+z)³ = 1 + 3z + 3z² + z³ : unit cube, three slabs, three bars, one small cube (Pascal layers 1,3,3,1). -/
 theorem cube_layers (z : Nat) : (1 + z) ^ 3 = 1 + 3 * z + 3 * z ^ 2 + z ^ 3 := by grind

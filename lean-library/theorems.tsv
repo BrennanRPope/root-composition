@@ -285,6 +285,12 @@ FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.swap_across_d
 FusedAlgebra.Foundations.Lean_9_2_5_2__Brouwer	Moves.Brouwer.brouwer	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Brouwer	Moves.Brouwer.pos_of_ne	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Brouwer	Moves.Brouwer.rim_inward	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_size	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_stretch_dies	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_turn	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_turns_add	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.euler_walk	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__Euler	Moves.Euler.pow_le_one_of	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Jensen	Moves.Jensen.jensen	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Jensen	Moves.Jensen.jensen_plain	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Jensen	Moves.Jensen.jensen_square	propext, Classical.choice, Quot.sound
@@ -1188,7 +1194,6 @@ FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.Flow.lnh_compose	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.Flow.lnh_exph	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.Flow.lnh_zero	
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.arrow_values	
-FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.circK_saddK	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.circ_not_dist_add	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.circ_sadd_left	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.circ_sadd_right	propext, Classical.choice, Quot.sound
@@ -3888,7 +3893,6 @@ FusedAlgebra.Topics.Lean_5_5_3__DarkSector	DarkSector.minv_lift	propext, Classic
 FusedAlgebra.Topics.Lean_5_5_3__DarkSector	DarkSector.mu_is_neg_minv	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_5_5_3__DarkSector	DarkSector.pow_growth_trivial	
 FusedAlgebra.Topics.Lean_5_5_3__DarkSector	DarkSector.redshift_compose	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_5_5_3__DarkSector	DarkSector.redshift_compose_int	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_5_5_3__DarkSector	DarkSector.redshift_power	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_5_5_3__DarkSector	DarkSector.simple_mond_square	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_6_1_1_14__RiemannRound10	CircleOp.RiemannRound10.fold_at_minus_one	propext, Classical.choice, Quot.sound

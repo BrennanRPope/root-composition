@@ -124,6 +124,8 @@ The bound is concrete: for n ≥ 10 (which is at least π²), P\_n lies within 3
 
 Nearly all of the remaining distance is overshoot (step 2); the angle is already right to within θ³/(2n²).
 
+*Dec 11, 2026.* The same proof is written again in proof moves, as a helix (stretches multiply, turns add), in [showcase round 8](../../9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md#round-8-eulers-identity-reworked-in-moves-dec-11). Read by size and turn, it needs neither step 4's triangle inequality nor chord ≤ arc. This proof stays as it is.
+
 ## 4. The pictures
 
 **The walk of tiny turns.** Each mult-add step is S\_k = S\_(k−1) ⊕ iθ/n = S\_(k−1) + iθ/n + S\_(k−1)·(iθ/n). Lifted, P\_k = P\_(k−1) + (iθ/n)·P\_(k−1): a step of length θ/n times your distance from 0, at right angles to the line back to 0. A walk that always steps sideways to where it stands goes around a circle.
