@@ -35,6 +35,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_2__Brouwer
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Jensen
 import FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros
 import FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf
+import FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat
 
 namespace Moves.Examples
 
@@ -334,5 +335,9 @@ example : ¬ 5 ∣ 119 := Moves.ProofGolf.yield_off_seam (m := 5) (N := 119) (by
 -- move: yield least | query | candidate | Moves.ProofGolf.yield_least
 example : ∃ m, (2 ≤ m ∧ m ∣ 119) ∧ ∀ k, k < m → ¬ (2 ≤ k ∧ k ∣ 119) :=
   Moves.ProofGolf.yield_least ⟨119, by decide, Nat.dvd_refl 119⟩
+
+-- move: yield climb as power | query | candidate | Moves.ProofGolf.Fermat.yield_climb_as_power
+example (p : Nat) (hp : CircleOp.Cube.IsPrime p) (x : Int) : CircleOp.Cube.MEq p (wpow 1 x p) (x ^ p) :=
+  Moves.ProofGolf.Fermat.yield_climb_as_power hp x
 
 end Moves.Examples

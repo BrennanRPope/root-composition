@@ -26,6 +26,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_2__Brouwer
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Jensen
 import FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros
 import FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf
+import FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Euler
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano

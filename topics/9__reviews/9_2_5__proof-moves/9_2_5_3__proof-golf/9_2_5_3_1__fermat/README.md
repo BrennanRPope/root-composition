@@ -1,0 +1,124 @@
+# Proof golf, hole two: Fermat's little theorem (Dec 11, 2026)
+
+**Tree [9.2.5.3.1-W](../../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves › 9.2.5.3 Proof golf · Lean: `Lean_9_2_5_3_1__GolfFermat.lean` · names: [collisions](../../../../../docs/NAMING-COLLISIONS.md)
+
+## What this is
+
+The second hole of proof golf: Fermat's little theorem, aᵖ ≡ a (mod p) for a prime p, rewritten in as few moves as
+we can and drawn on the helix. The repo already proved it on the p-cube (`CircleOp.Cube.fermat`, page 7.3.1); that
+proof stays as it is, and this page puts the moves version beside it. Status: working. Parent:
+[9.2.5.3 Proof golf](../README.md) (hole one, infinitely many primes). Lean:
+[`Lean_9_2_5_3_1__GolfFermat.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_1__GolfFermat.lean),
+core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
+
+*Dec 11, 2026.* Brennan, on a call: "are there some other proofs that we want to try to tackle? ... Proof golf. as
+you said it. I liked that." Then, on the pick: "let's just do Fermat's uh, little theorem and see how it goes."
+
+**The result.** The main proof is 6 lines and 3 moves (climb, yield climb as power, walk up the ones), against 11
+lines for the cube proof's last step. With the one new move it needs, 9 lines against 11. Both stand on the same
+cube fact underneath (Frobenius, 17 lines, unchanged). It reads as one picture: on the helix with p steps a turn,
+the p-th power is a climb with no turning, so aᵖ sits straight above a.
+
+![Fermat's little theorem on the helix](figures/fermat_helix.png)
+
+*Left, the climb: compose x with itself five times on dial 1. Its stretch is (1 + x)⁵, which the 5-cube cuts into
+its corner layers 1, 5, 10, 10, 5, 1. Every middle layer is a multiple of 5, so once you keep only remainders after
+dividing by 5, just the two end corners are left: the climb lands where x⁵ lands. Right, the helix lift with 5 steps
+a turn: the number n sits at the turn of its remainder and at height ln n. The 5th power multiplies the height by 5
+and, by Fermat, keeps the remainder, so 2 → 32, 3 → 243, 4 → 1024 and 6 → 7776 each go straight up their own
+column.*
+
+## The proof in moves
+
+For a prime p and every a:
+
+1. **climb** (existing move): compose a with itself p times on dial 1. Its stretch is (1 + a)ᵖ (`lift_climb`,
+   `stretch_climb`), so (1 + a)ᵖ is one more than the climb.
+2. **yield climb as power** (new candidate): the climb is aᵖ, mod p. This is the p-cube keeping only its end
+   corners (`frobenius`), read through the climb.
+3. **walk up the ones**: a + 1 is a turned by 1 on dial 0. Each step, (1 + a)ᵖ ≡ 1 + aᵖ ≡ 1 + a, the last by the
+   walk so far. (Plain induction; it starts at 0ᵖ = 0.)
+
+```lean
+theorem little_fermat {p : Nat} (hp : IsPrime p) : ∀ a : Nat, MEq p ((a : Int) ^ p) a
+  | 0 => ⟨0, by rw [Int.natCast_zero, Int.zero_pow (by have := hp.1; omega)]; rfl⟩
+  | a + 1 => by
+    have h : 1 + 1 * wpow 1 (a : Int) p = (1 + 1 * (a : Int)) ^ p := by rw [← stretch_lift, lift_climb, stretch_climb]
+    simp only [Int.one_mul] at h
+    rw [show ((a + 1 : Nat) : Int) = 1 + a by push_cast; grind, ← h]
+    exact MEq.add (MEq.refl _ 1) (MEq.trans (yield_climb_as_power hp a) (little_fermat hp a))
+```
+
+**What the operation adds.** The cube proof reads (1 + x)ᵖ as a box. In moves it is the stretch of a climb, the
+same climb the slope-intercept picture already has: composing x with itself p times on dial 1. So Fermat says, in
+our words, that a prime climb on dial 1 is the plain p-th power once you keep only remainders, and the helix shows
+it as height without turn.
+
+## The scorecard
+
+| Piece | Moves version | Lines | Cube proof (7.3.1) | Lines |
+|---|---|---|---|---|
+| main proof | climb, yield climb as power, walk | **6** | `fermat` (induction on a) | **11** |
+| the new move | `yield_climb_as_power` | 3 | (inline) | 0 |
+| the cube fact | `frobenius` (shared) | 17 | `frobenius` | 17 |
+| **total above the cube** | | **9** | | **11** |
+
+Lines are the proof lines under each statement, comments and blank lines left out. The binomial theorem and the
+middle-layer fact under `frobenius` are shared and not counted on either side.
+
+## The journey
+
+1. **Is it already here?** Yes. The proof index lists Fermat's little theorem in seven places: special cases for
+   p = 2 and 3, the unit form in Kummer–Wilson, a Mathlib port, and the general proof on the p-cube (marked keep).
+   So this hole is a rewrite, not a first proof.
+2. **Where does the operation come in?** The cube proof's key step is (1 + x)ᵖ ≡ 1 + xᵖ. On dial 1, (1 + x)ᵖ is
+   exactly the stretch of the climb of x, p times. Reading Frobenius through the climb is the new move, and it took
+   3 lines.
+3. **The walk.** The rest is a walk up from 0, one turn by 1 at a time. In moves the zero step is one line and the
+   cast juggling is gone: 6 lines against 11.
+4. **The picture first, then the proof.** Drawing aᵖ on the p-step helix with height ln n showed the theorem as a
+   vertical line, which is the cleanest way we've found to say it: the p-th power climbs and never turns.
+5. **What didn't come out shorter.** Frobenius itself, the cube's middle layers being multiples of p, is unchanged
+   at 17 lines. The classic geometric reason for it is the necklace count (turn the p-cube's axes round; every middle
+   corner moves in a full orbit of p), which is the wind again. Writing that in Lean would need orbits of a rotation,
+   which the moves don't have yet. It is the candidate this hole points to (below), not built.
+
+## A move this hole points to: orbits of a turn
+
+Why is every middle layer of the p-cube a multiple of p? Turn the cube's p axes round by one place, over and over.
+The two end corners (all off, all on) stay put; every other corner goes round a full orbit of p before it comes back,
+because p is prime. So the middle corners come in groups of p. On the helix that is the wind: a string of p beads on
+one turn of the p-step helix, turned one notch at a time. A move for "a turn with no fixed point splits a set into
+orbits of p" would make Frobenius a picture too, and the necklace proof of Fermat (Golomb, 1956) would follow. Not
+built; recorded here with no use count, since it has no Lean form yet.
+
+## New candidate move
+
+Recorded with a use count on the register (`Lean_9_2_5__MoveExamples.lean`); not promoted (Brennan, Dec 10: never at
+zero uses, and only "if we feel like it's strong enough").
+
+- **yield climb as power** (`yield_climb_as_power`): climb x p times on dial 1, p prime, and you land on xᵖ, mod p.
+  SQL reading: a recursive query run p times returns, mod p, what `POWER(x, p)` returns. Uses: 1 (this proof).
+
+The least move from hole one was not needed here, so it stays at 1 use.
+
+## Assumptions
+
+- `yield_climb_as_power` and `little_fermat` need p prime (`IsPrime p` from page 7.3.1: at least 2, divisible only by
+  1 and itself). Congruence is `MEq p x y`, meaning p divides x − y in the integers.
+- The proof leans on `frobenius` and `binomial` from the cube proofs (page 7.3.1), proved there in core Lean.
+- The proofs use classical logic only through the library's existing lemmas; Check.lean accepts the standard axioms.
+- Nothing is checked only numerically; the examples (the climb of 2 five times on dial 1 is 242 ≡ 32 mod 5) are
+  decided by Lean.
+
+## Known vs new
+
+| Claim | Status |
+|---|---|
+| Fermat's little theorem, aᵖ ≡ a (mod p) | known (Fermat, 1640; first published proof Euler, 1736; the binomial proof is textbook, e.g. Hardy and Wright, *An Introduction to the Theory of Numbers*, §6.1) |
+| (1 + x)ᵖ ≡ 1 + xᵖ (mod p), the middle binomial coefficients | known (the "freshman's dream" / Frobenius) |
+| The necklace proof (orbits of a rotation) | known (Golomb, *Amer. Math. Monthly* 63 (1956) 718) |
+| Reading (1 + x)ᵖ as the stretch of the climb on dial 1, and the p-th power as height without turn on the p-step helix | reframing (ours) |
+| The candidate move yield climb as power | ours, as a tool; no new mathematics |
+
+No new mathematics here: it is a known proof in our language, and a second hole of golf.

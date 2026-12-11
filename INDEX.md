@@ -848,6 +848,7 @@ Folder: [topics/9__reviews/](topics/9__reviews/).
 | **9.2.5.1-W** | Borrowed operations: a draft catalogue of proof moves from functional, SQL and shader languages | [folder](topics/9__reviews/9_2_5__proof-moves/9_2_5_1__borrowed-operations/) |
 | **9.2.5.2-W** | Showcase: known proofs written in the moves, and where the moves don't help | [folder](topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/) |
 | **9.2.5.3-W** | Proof golf: infinitely many primes in moves, drawn on the helix. Main proof 3 lines and 4 moves (fold, yield link factor, descent, wind) against plain Euclid's 4; Euclid's ±1 is the 1 in the lift m = 1 + k·a; the long step (a prime factor) points at a missing "least" move. Known math, reframed. | [folder](topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/) |
+| **9.2.5.3.1-W** | Proof golf, hole two: Fermat's little theorem in moves. Main proof 6 lines and 3 moves (climb, yield climb as power, walk up the ones) against the cube proof's 11; on the p-step helix with height ln n the p-th power climbs straight up. Known math, reframed. | [folder](topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_1__fermat/) |
 
 ### 9.3 Leads and honesty ledgers
 
