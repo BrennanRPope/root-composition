@@ -33,6 +33,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_2__Roots
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Brouwer
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Jensen
+import FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros
 
 namespace Moves.Examples
 
@@ -307,5 +308,10 @@ example (n : Nat) (k : Int) : Moves.Animate.turnSum 8 n (fun _ => k) = 0 := Move
 -- move: yield bound by line | query | candidate | Moves.Jensen.yield_bound_by_line, Moves.Jensen.wsum_line, def:mapv
 example : 2 * Moves.Curves.wsum [(1, 3), (1, 7)] + (-1) * Moves.Curves.wtot [(1, 3), (1, 7)] ≤ Moves.Curves.wsum (Moves.Jensen.mapv (fun x => x * x) [(1, 3), (1, 7)]) :=
   Moves.Jensen.yield_bound_by_line (fun x => x * x) 2 (-1) _ (by decide) (fun q _ => by have := Moves.Missing.sq_nonneg (q.2 - 1); grind)
+
+-- move: yield turns add | query | candidate | Moves.RoucheZeros.yield_turns_add, Moves.RoucheZeros.oct_mul, Moves.RoucheZeros.oct_mul_zero, def:NZ
+example : Moves.Animate.turnSum 8 16 (Moves.Rouche.reading (fun i => Moves.Shortcuts.cmul (Moves.Rouche.sqLoop i) (Moves.Rouche.sqLoop i))) = 16 := by
+  rw [Moves.RoucheZeros.yield_turns_add (by unfold Moves.RoucheZeros.NZ; decide +kernel) (by unfold Moves.RoucheZeros.NZ; decide +kernel)
+    (by decide +kernel) (by decide +kernel)]; decide
 
 end Moves.Examples

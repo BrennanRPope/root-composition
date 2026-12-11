@@ -1,6 +1,6 @@
 # Showcase: known proofs written in the moves, and where the moves don't help (Dec 10, 2026)
 
-**Tree [9.2.5.2-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · showcase for [9.2.5](../README.md) · Lean: `Lean_9_2_5_2__Showcase.lean`, `Lean_9_2_5_2__Missing.lean`, `Lean_9_2_5_2__Roots.lean`, `Lean_9_2_5_2__Rouche.lean`, `Lean_9_2_5_2__Brouwer.lean`, `Lean_9_2_5_2__Jensen.lean` · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
+**Tree [9.2.5.2-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · showcase for [9.2.5](../README.md) · Lean: `Lean_9_2_5_2__Showcase.lean`, `Lean_9_2_5_2__Missing.lean`, `Lean_9_2_5_2__Roots.lean`, `Lean_9_2_5_2__Rouche.lean`, `Lean_9_2_5_2__Brouwer.lean`, `Lean_9_2_5_2__Jensen.lean`, `Lean_9_2_5_2__RoucheZeros.lean` · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
 *Dec 10, 2026.* Brennan, on a call: "any proof that's already geometrical, that's a nice geometrical proof, I think
 would be a perfect showcase or an example on how this language works." Then: "But I wanna show that it's robust ...
@@ -46,6 +46,12 @@ second new candidate, **yield no turns**, says a point standing still turns zero
 first try in moves was longer than the plain proof (7 lines), which pointed at a missing move: the hull move with a
 slanted floor, **yield bound by line** (new candidate). With it Jensen is one line of setup and one of arithmetic. See
 [Round 6](#round-6-jensens-inequality-dec-10).
+
+**Round 7 (Dec 11): Rouché now counts zeros, not just turns.** Brennan: "Let's work on the rouche proof now". The
+missing link was the argument principle, built here for a polynomial given by its roots: directions add when you
+multiply, so a polynomial turns once round a loop for every root inside. With it, Rouché's leash gives "same number
+of roots inside", and "no turns at the edge, so no root inside" is a theorem. One new candidate, **yield turns add**.
+See [Round 7](#round-7-rouché-counting-zeros-dec-11).
 
 ## Part 1: proofs that already have a picture
 
@@ -129,6 +135,7 @@ come first; Euclid's proof (a prime factor of n! + 1 is bigger than n) uses no m
 | AM–GM (two numbers) | standard | none; round 2: discriminate | —, now 1 | 1 | `nlinarith [sq_nonneg (a - b)]` | was the **discriminant reading** (built as discriminate) |
 | √2 irrational | standard | none; round 2: descent | —, now 9 | 16 | `irrational_sqrt_two` | was **descent** (built) |
 | Rouché (dog on a leash) | standard | round 4: yield within 45, yield near octant (new), morph | 5, plus 73 for the reader, built once | not written (it would be the reader and morph again, unnamed) | not checked | the angle reader: **yield near octant** (new candidate, built) |
+| Rouché, counting zeros | standard | round 7: rot (to the first eighth), split's directions-add (`oct_mul`), yield turns add (new), unwrap (telescope), fold over the roots, yield no turns, then round 4's `rouche` | 4 for Rouché itself; 11 for the argument principle; about 50 for the two new pieces, built once | not written | not checked | the step from turns to zeros: **yield turns add** (new candidate, built) |
 | Brouwer (plane) | picture | round 5: split (`rim_inward`), blend (new), yield near octant, morph (as `rouche_frames`), yield no turns (new) | 6 | not written (the same steps, unnamed) | not checked | the rim's 90° leash: **blend** (new candidate, built) |
 | Jensen's inequality | standard | round 6: yield bound by hull, inside yield bound by line (new) | 7, now 2 | 5 (`jensen_plain`) | `ConvexOn.map_sum_le` | the hull move with a slanted floor: **yield bound by line** (new candidate, built) |
 | Gauss–Lucas | standard | round 3: split (`log_deriv`), yield bound by hull, read | 20, plus 17 in its two move steps | not written (the same steps, unnamed) | not checked | the case "the critical point is a root": **yield root of zero** (new candidate) |
@@ -375,11 +382,58 @@ lower bound from a line under a curve, and if log of the far piece's size is con
 it would give a one-argument lower bound along that path from its ends, which is the global shape Brennan wants. And
 Jensen's formula, not built, is the zero-counting tool closest to the argument principle Lee–Yang needs.
 
+## Round 7: Rouché counting zeros (Dec 11)
+
+Brennan, Dec 11: "Let's work on the rouche proof now." Rounds 4 and 5 proved Rouché as "f and g turn the same number
+of times round the loop". The theorem as it is usually stated says more: f and g have the same number of zeros inside.
+The link between turns and zeros is the argument principle, and that is what this round builds.
+
+**The plain picture.** Stand at a point r and watch someone walk once round a loop. If you are inside the loop you
+turn round once to keep facing them; if you are outside you sway and come back, turning zero times. A polynomial with
+roots r₁, r₂, … is the product of the arrows from each root to the walker, and when you multiply arrows their
+directions add. So the polynomial's arrow turns once for every root inside the loop. Rouché's leash says two
+polynomials turn alike, so they have the same number of roots inside. Turned round: if the polynomial doesn't turn at
+all, no root is inside.
+
+**The chain** (`Lean_9_2_5_2__RoucheZeros.lean`):
+
+1. **Directions add, read in eighths** (`oct_mul`): the product's eighth is the two eighths added, or one more. Proved
+   once, globally: turn both arrows into the first eighth with `rot` (round 4's 45° turn, which commutes with
+   multiplying), where two directions under 45° multiply to one under 90° (`oct_mul_zero`, one product inequality).
+2. **yield turns add** (new candidate, `yield_turns_add`): round a closed loop, the product of two arrows turns as many
+   times as the two together. Each step of the product is the two steps plus the change in the "one more" bit, and
+   that bit's changes **unwrap** (telescope) to zero round a closed loop. The two arrows must step at most one eighth
+   at a time; the product needs nothing of its own.
+3. **The argument principle** (`argument_principle`): a **fold** of yield turns add over the root list, starting from
+   the constant 1, which turns zero times (**yield no turns**, round 5; its second use).
+4. **Rouché counting zeros** (`rouche_zeros`, 4 lines): round 4's `rouche` gives equal turns; the argument principle
+   turns each side into 8 times the number of roots inside. And `no_root_inside`: zero turns means no root inside.
+
+A worked check: the square of side 4 round 0, sampled at 64 points; g has roots at 1/2 and −1/2 + i/2 (inside) and 5
+(outside); f has each root nudged by up to a fifth. g turns 16 eighths (two full turns), and `rouche_zeros` reads off
+that f has two roots inside without finding them. All checked by `decide` in the kernel.
+
+**Coverage.** Of the four steps, two are moves we had (fold, rouche) and one leans on moves we had (rot and unwrap
+inside yield turns add); the new piece is yield turns add, with directions-add as its core. Yield no turns gets its
+second use, from a different proof than the one it was built for.
+
+**Lines.** Rouché itself is 4 lines; the argument principle is 11; the two new pieces are about 50 lines between them,
+built once.
+
+**What could carry over to Lee–Yang.** The direction Lee–Yang needs, "no turns at the edge, so no zero inside", is
+now a theorem, and the turn count it starts from can come straight from `rouche` or `rouche_blend` once the far-piece
+lower bound is proved. One gap is still open and should be said plainly: here a polynomial is given by its roots.
+The Lee–Yang polynomial is given by its coefficients, and its roots are not fractions, so turning "it has these
+coefficients" into "it is this product of root arrows" needs the factorisation, which is the fundamental theorem of
+algebra, and the core has that only with analytic hypotheses (`fta_huge`, round 2). So for Lee–Yang the chain is:
+far-piece bound (open) → equal turns (proved) → equal zeros (proved, given the factorisation).
+
 ## Other good candidates, likeliest to read well first
 
 1. The intermediate value theorem by **bisect** (built Dec 10 in its whole-step form, 9.2.5.1): halve the range,
    keep the half with the sign change. The continuous form needs real numbers.
-2. Rouché's theorem itself: morph with the leash measured by size (**pad**, round 5); done in round 4 (45° form).
+2. Rouché's theorem itself: morph with the leash measured by size (**pad**, round 5); done in round 4 (45° form),
+   round 5 (90° form) and round 7 (counting zeros).
 3. The sum of a polygon's turning angles is one full turn: unwrap round a closed convex path.
 4. Pick's theorem or the shoelace area: a fold of cross products round a closed path.
 5. Brouwer's fixed point theorem in the plane, by winding: done in round 5.
@@ -414,6 +468,12 @@ Jensen's formula, not built, is the zero-counting tool closest to the argument p
   a supporting line at the weighted average (a line under the curve touching it there), not the chord form. For
   convex functions on an interval the two agree, but getting the line from chords needs a limit of slopes, which
   the finite core does not build.
+- Rouché counting zeros (round 7) is for monic polynomials given by their list of roots, on a sampled closed loop
+  that misses every root. Its hypotheses: each root's arrow and each partial product's arrow steps at most one
+  eighth between samples (`Fine`, `TailsFine`), and the loop goes round each root once or not at all (a simple loop,
+  turning the positive way; `winding` is 0 or 8). "Inside" means the loop goes round the root (winding 8). A
+  polynomial given by coefficients would need the factorisation first (see the round). The worked check is computed
+  by `decide` in the kernel.
 - The coverage figures in round 3 are rough counts of Lean lines, sorted by hand into existing moves, new candidates
   and bookkeeping.
 - The fundamental-theorem picture is numerical (`figures.py`): its turn counts are computed by unwrapping a finely
@@ -444,5 +504,8 @@ Jensen's formula, not built, is the zero-counting tool closest to the argument p
 - **Known (round 6).** Jensen's inequality (Jensen 1906) and its supporting-line proof are classical. Lifting
   "points above a line average above it" out as a named move is a reframing of the proof language, not of the
   mathematics. The remarks on Lee–Yang are ours and untested.
+- **Known (round 7).** The argument principle (Cauchy) and Rouché's theorem counting zeros (1862) are classical, and
+  so is "winding numbers add under multiplication". Proving the octant form of directions-add by turning both
+  arrows to the first eighth is a small reframing of ours. The remarks on Lee–Yang are ours and untested.
 - **New.** Nothing in the mathematics. The three missing moves (drop a part, discriminant reading, descent) were
   findings about the proof language, not about mathematics; building them closed the gaps they named.
