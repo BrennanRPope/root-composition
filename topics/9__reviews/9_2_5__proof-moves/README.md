@@ -657,7 +657,8 @@ separate from the repo's release version:
 - **1.2** (Dec 11): yield least promoted, after three unrelated proofs used it (a prime factor of n, Euler's theorem
   by loops and Bézout's identity, pages 9.2.5.3 and 9.2.5.3.5 and 9.2.5.3.7).
 - **next**: candidates since 1.0 not yet promoted (yield zero count by leash, yield link factor, yield
-  off seam, yield climb as power, yield groups of p, yield lone step, yield fills), waiting for a promotion.
+  off seam, yield climb as power, yield groups of p, yield lone step, yield fills, yield diagonal miss), waiting for a
+  promotion.
 
 Each proof written in moves carries the version it was written under in the
 [proof index](../../../docs/PROOF-INDEX.md#rules-versions), with any candidates it leans on after a +. The list,
@@ -725,6 +726,7 @@ camera or its helix while the proof is written.
 | is on wall | query | candidate | 3 | 3 | fold, yield root of zero, stretch_compose | `example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 := (is_on_wall (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩` |
 | blend | camera | move | 3 | 3 | yield near octant | `example (N j : Nat) (A B : Rat × Rat) (hj : j < N) (hd : 0 < Moves.Roots.dot A B) (hR : Moves.Rouche.Room N A B) : Moves.Rouche.Near (Moves.Rouche.blend N j A B) (Moves.Rouche.blend N (j + 1) A B) := Moves.Rouche.blend_near hj hd hR` |
 | yield least | query | move | 3 | 3 | yield root of zero, descent | `example : ∃ m, (2 ≤ m ∧ m ∣ 119) ∧ ∀ k, k < m → ¬ (2 ≤ k ∧ k ∣ 119) := Moves.ProofGolf.yield_least ⟨119, by decide, Nat.dvd_refl 119⟩` |
+| yield diagonal miss | query | candidate | 3 | 0 | the operation alone | `example : ∀ n : Nat, (fun x : Nat => x * n % 2 == 1) ≠ fun x => !(x * x % 2 == 1) := Moves.ProofGolf.Cantor.yield_diagonal_miss (fun n x => x * n % 2 == 1) _ (by decide)` |
 | by_slopes | both | tactic | 2 | 4 | lift, stretch, turn | `example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by by_slopes` |
 | collapse | camera | move | 2 | 0 | the operation alone | `example (f : Aff Int) : Aff.id ⊚ f = f := collapse_left f` |
 | apply | query | move | 2 | 2 | lift, read | `example (k a b : Int) : circK k a b = (lift k a).apply b := compose_apply k a b` |

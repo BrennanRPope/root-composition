@@ -42,6 +42,7 @@ def moveTable : List (String × String × Nat) := [
   ("is on wall [query]", "first | (apply Moves.Veneer.is_on_wall <;> first | assumption | grind) | (rw [Moves.Veneer.is_on_wall] <;> grind) | (apply Moves.Veneer.probe <;> first | assumption | grind) | (rw [Moves.Veneer.probe] <;> grind) | (apply Moves.Veneer.probe_wall <;> first | assumption | grind) | (rw [Moves.Veneer.probe_wall] <;> grind)", 3),
   ("blend [camera]", "first | (apply Moves.Rouche.blend_near <;> first | assumption | grind) | (rw [Moves.Rouche.blend_near] <;> grind) | (apply Moves.Rouche.blend_zero <;> first | assumption | grind) | (rw [Moves.Rouche.blend_zero] <;> grind) | (apply Moves.Rouche.blend_last <;> first | assumption | grind) | (rw [Moves.Rouche.blend_last] <;> grind)", 3),
   ("yield least [query]", "first | (apply Moves.ProofGolf.yield_least <;> first | assumption | grind) | (rw [Moves.ProofGolf.yield_least] <;> grind)", 3),
+  ("yield diagonal miss [query]", "first | (apply Moves.ProofGolf.Cantor.yield_diagonal_miss <;> first | assumption | grind) | (rw [Moves.ProofGolf.Cantor.yield_diagonal_miss] <;> grind)", 3),
   ("by_slopes [both]", "(by_slopes <;> grind)", 2),
   ("collapse [camera]", "first | (apply Moves.collapse_left <;> first | assumption | grind) | (rw [Moves.collapse_left] <;> grind) | (apply Moves.collapse_right <;> first | assumption | grind) | (rw [Moves.collapse_right] <;> grind)", 2),
   ("apply [query]", "first | (apply Moves.compose_apply <;> first | assumption | grind) | (rw [Moves.compose_apply] <;> grind)", 2),

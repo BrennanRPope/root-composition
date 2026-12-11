@@ -506,6 +506,7 @@ code	status	path	title	also_at	fit
 9.2.5.3.5	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_5__loops	Proof golf: the loops move, a step with no early return cuts a set into equal loops; Euler again		
 9.2.5.3.6	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_6__necklaces	Proof golf: Fermat by necklaces, the loops move's second use		
 9.2.5.3.7	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_7__bezout	Proof golf: Bézout by the least, the least move's third use		
+9.2.5.3.8	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_8__cantor	Proof golf: Cantor's diagonal in moves, the flip as the operation on dial −2		
 9.3.1	O	topics/9__reviews/9_3_1__known-vs-new	already known vs new here, a running tally (Nov 28): 65 known, 31 new here, 31 unsure (127 items). What		
 9.3.2	O	topics/9__reviews/9_3_2__closed-leads-revisit	Closed leads, re-judged with the fuller theory		
 9.3.3	O	topics/9__reviews/9_3_3__closed-leads-fresh-look	Closed leads, looked at fresh from our own tools		
