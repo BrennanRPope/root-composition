@@ -440,8 +440,12 @@ together and passes the Mathlib build (standard axioms only): `argument_principl
 applies to the Lee–Yang transform, which is an integral (an entire function), not a polynomial; the paragraph above
 calls it a polynomial, which was loose. The comparison function is already there too: `LeeYangWinding.mom_ne_zero`
 proves the Kummer model has no zeros in the right half-plane when a ≤ p. So the Lee–Yang chain is now: the bound
-‖F − M‖ < ‖M‖ on circles in the half-plane (open and untested; it is the step from the model to the real weight that `LeeYangWinding` leaves open) → no zeros
-(proved, `no_zero_of_rouche`). This is a Mathlib-side proof in ordinary analysis, not in moves.
+‖F − M‖ < ‖M‖ on circles in the half-plane (open; it is the step from the model to the real weight that `LeeYangWinding` leaves open) → no zeros
+(proved, `no_zero_of_rouche`). This is a Mathlib-side proof in ordinary analysis, not in moves. Later on Dec 11
+Brennan said "Test it". The Rouché theorem now also takes the weaker hypothesis that F/M stays off the negative
+real axis (`rouche_slit`, `no_zero_of_rouche_slit`), and with a Kummer model whose A is set by one formula,
+A = 1 + (p − 1)(a + 1)/2 with B = a, that hypothesis holds numerically across the whole open strip for every p
+tested from 1.01 to 20, though not past p ≈ 23 ([N3, the Kummer leash](../../../2__shapes/2_2_5__shape-dial-survey/README.md)).
 
 ## Other good candidates, likeliest to read well first
 
