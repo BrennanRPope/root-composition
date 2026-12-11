@@ -37,6 +37,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros
 import FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf
 import FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat
 import FusedAlgebra.Foundations.Lean_9_2_5_3_3__GolfCRT
+import FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler
 
 namespace Moves.Examples
 
@@ -348,5 +349,9 @@ example (q j : Nat) (hp : CircleOp.Cube.IsPrime (q + 1)) (hj : j < q) : q + 1 �
 -- move: yield lone step | query | candidate | Moves.ProofGolf.CRT.yield_lone_step
 example : ∃ e : Int, CircleOp.Cube.MEq 3 e 1 ∧ CircleOp.Cube.MEq 5 e 0 :=
   Moves.ProofGolf.CRT.yield_lone_step (by decide)
+
+-- move: yield fills | query | candidate | Moves.ProofGolf.Euler.yield_fills
+example : ([3, 9, 1, 7] : List Nat).Perm [1, 3, 7, 9] :=
+  Moves.ProofGolf.Euler.yield_fills (by decide) (by decide) (by decide) (by decide)
 
 end Moves.Examples

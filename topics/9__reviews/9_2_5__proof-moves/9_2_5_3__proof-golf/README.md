@@ -10,7 +10,7 @@ first hole is Euclid's: there are infinitely many primes. Status: working (one h
 pointed to is now built). Parent:
 [9.2.5 Proof moves](../README.md); the showcase of known proofs is [9.2.5.2](../9_2_5_2__showcase/README.md).
 Hole two, Fermat's little theorem, is [9.2.5.3.1](9_2_5_3_1__fermat/README.md); hole three, Wilson's theorem, is
-[9.2.5.3.2](9_2_5_3_2__wilson/README.md); hole four, the Chinese remainder theorem, is [9.2.5.3.3](9_2_5_3_3__crt/README.md).
+[9.2.5.3.2](9_2_5_3_2__wilson/README.md); hole four, the Chinese remainder theorem, is [9.2.5.3.3](9_2_5_3_3__crt/README.md); hole five, Euler's theorem, is [9.2.5.3.4](9_2_5_3_4__euler/README.md).
 Lean: [`Lean_9_2_5_3__ProofGolf.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3__ProofGolf.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
