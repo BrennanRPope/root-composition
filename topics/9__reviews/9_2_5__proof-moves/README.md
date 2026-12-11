@@ -8,7 +8,10 @@
 
 ## What this is
 
-A proof language in Lean whose steps are the operation's own moves, so a proof reads as a chain of compositions. Names
+**Root Composition Language (RCL)** (working name, Brennan, Dec 11, 2026: "Let's go with that for now. I'm not
+perfectly happy with it, but it's pretty good"): a proof language in Lean whose steps are the operation's own moves,
+so a proof reads as a chain of compositions. The aim is a set of operations that applies to almost all proofs, at
+least in a hybrid way. Names
 say what a move does: `is_` for a yes-or-no test, `yield_` for a move that changes no shape and hands back a proved
 fact, and a plain verb for a move that changes the shape. Each move has a level, a use count and a place on the try
 list (likely moves first). The [showcase (9.2.5.2)](9_2_5_2__showcase/README.md) tests the language on known proofs;
@@ -638,6 +641,8 @@ turn, drop. **Hull**, **push** and **bisect** from the spline and alternatives s
 turns one of the fundamental theorem's hypotheses into a leash. Both rounds have pictures on their pages.
 
 ## Rules versions (Dec 11)
+
+These are the versions of RCL, the move set (working name).
 
 Brennan, on a call (Dec 11, 2026): "Do we have a version of our rules? Because then we could just on the index we
 could say what proof version we're at", "or what rules version the proof used." The move set now has its own version,
