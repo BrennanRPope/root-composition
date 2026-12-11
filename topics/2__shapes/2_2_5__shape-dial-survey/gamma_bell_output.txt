@@ -1,0 +1,19 @@
+B1. Peak ratio e^{Re h(u*)} sqrt(2pi/K)/|m_hat| over 30 s in [0.01, 1000] (need <= 1):
+  p=4     min 0.9158  max 0.9781
+  p=8     min 0.9208  max 0.9925
+  p=20    min 0.9219  max 0.9981
+  p=100   min 0.9221  max 0.9998
+  p=1000  min 0.9221  max 1.0000
+B2. Needed beta over 60 s in [0.003, 3000], both legs (the joined check uses beta = 0.62):
+  q=2      needed beta 0.612
+  q=3.33333 needed beta 0.570
+  q=10     needed beta 0.524
+  q=100    needed beta 0.502
+  q=1000   needed beta 0.500
+B3. Joined skeleton with the majorants, worst over 24 s (true-weight value and real+flat legs in brackets):
+  p=4    a=p-0  0.454  (true weight 0.336; real+flat legs 0.016) at s=3.01
+  p=4    a=p-1  0.312  (true weight 0.268; real+flat legs 0.0093) at s=2.25
+  p=5    a=p-0  0.352  (true weight 0.248; real+flat legs 0.0045) at s=3.07
+  p=8    a=p-0  0.239  (true weight 0.095; real+flat legs 3.7e-05) at s=5.85
+  p=20   a=p-0  0.131  (true weight 0.027; real+flat legs 6.5e-13) at s=12.3
+  p=100  a=p-0  0.037  (true weight 0.005; real+flat legs 6.6e-64) at s=46.9
