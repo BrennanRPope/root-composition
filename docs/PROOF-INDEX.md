@@ -8,7 +8,7 @@
 
 ## Rules versions
 
-The move set (the rules a proof in moves may use) has its own version, separate from the repo's release version, so each proof below can say which rules it was written under. Started Dec 11, 2026 at Brennan's ask ("Do we have a version of our rules?"; "what rules version the proof used"). Version 1.0 is the promotion of ten candidates on Dec 10, the first time the set was settled on purpose; 0.1 and 0.2 are the sets before it. A proof's version is the set in force when it was written or last rewritten in moves; after a + come the candidate moves it also leans on, which are not yet in any version. "next" holds the candidates added since the last version. Generated from [moves-versions.tsv](moves-versions.tsv); the register itself is in [9.2.5](../topics/9__reviews/9_2_5__proof-moves/README.md).
+The move set of Root Composition Language (RCL, working name), the rules a proof in moves may use, has its own version, separate from the repo's release version, so each proof below can say which rules it was written under. Started Dec 11, 2026 at Brennan's ask ("Do we have a version of our rules?"; "what rules version the proof used"). Version 1.0 is the promotion of ten candidates on Dec 10, the first time the set was settled on purpose; 0.1 and 0.2 are the sets before it. A proof's version is the set in force when it was written or last rewritten in moves; after a + come the candidate moves it also leans on, which are not yet in any version. "next" holds the candidates added since the last version. Generated from [moves-versions.tsv](moves-versions.tsv); the register itself is in [9.2.5](../topics/9__reviews/9_2_5__proof-moves/README.md).
 
 | Version | Date | Commit | Register | What it added |
 |---|---|---|---|---|

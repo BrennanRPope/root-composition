@@ -147,7 +147,7 @@ def render(rows, versions=()):
                "(Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name "
                "in its file may still be missing, so add it when you find it.\n")
     out.append("## Rules versions\n")
-    out.append("The move set (the rules a proof in moves may use) has its own version, separate from the repo's "
+    out.append("The move set of Root Composition Language (RCL, working name), the rules a proof in moves may use, has its own version, separate from the repo's "
                "release version, so each proof below can say which rules it was written under. Started Dec 11, 2026 "
                "at Brennan's ask (\"Do we have a version of our rules?\"; \"what rules version the proof used\"). "
                "Version 1.0 is the promotion of ten candidates on Dec 10, the first time the set was settled on "
