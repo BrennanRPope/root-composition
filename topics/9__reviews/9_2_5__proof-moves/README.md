@@ -637,6 +637,24 @@ and they close all three gaps: AM–GM becomes one line, √2 nine lines against
 turn, drop. **Hull**, **push** and **bisect** from the spline and alternatives surveys were built next; push already
 turns one of the fundamental theorem's hypotheses into a leash. Both rounds have pictures on their pages.
 
+## Rules versions (Dec 11)
+
+Brennan, on a call (Dec 11, 2026): "Do we have a version of our rules? Because then we could just on the index we
+could say what proof version we're at", "or what rules version the proof used." The move set now has its own version,
+separate from the repo's release version:
+
+- **0.1** (Dec 9): the sixteen moves in the table above.
+- **0.2** (Dec 10): shortcuts, every candidate built with a use count, level and kind, the is_/yield_ names, and the
+  showcase candidates.
+- **1.0** (Dec 10, 9:33 PM): the ten promotions above; the first time the set was settled on purpose.
+- **next**: candidates since 1.0 (yield zero count by leash, yield least, yield link factor, yield off seam), waiting
+  for a promotion.
+
+Each proof written in moves carries the version it was written under in the
+[proof index](../../../docs/PROOF-INDEX.md#rules-versions), with any candidates it leans on after a +. The list,
+with commits and register counts, lives in [docs/moves-versions.tsv](../../../docs/moves-versions.tsv); a new
+version is added there when a round of promotions lands.
+
 ## Every move, its use count and an example (generated)
 
 Brennan, Dec 10, 2026 (call): "we need to have a use count, like, built in", "how many times we've depended on a

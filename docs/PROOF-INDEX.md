@@ -2,45 +2,56 @@
 
 **What this is.** One list of the known theorems (results from the literature) that the repo proves, in Lean or on a page, with where each is proved, whether it is written in moves yet ([proof moves](../topics/9__reviews/9_2_5__proof-moves/README.md), [showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md)), and which results are proved more than once. Started Dec 11, 2026 at Brennan's ask ("let's create the index"; "we can find duplicate proofs, 'cause I bet we've duplicated 1 or 2"). Our own new results are listed in [CLAIMS.md](CLAIMS.md), not here. Generated from [proof-index.tsv](proof-index.tsv) by `python3 tools/proof_index.py`; edit the TSV, never this page.
 
-**Rule.** Check this index before suggesting or starting a proof, and add a row (or update one) in the same push whenever a proof lands. When a proof is rewritten in moves, fill its `moves` column.
+**Rule.** Check this index before suggesting or starting a proof, and add a row (or update one) in the same push whenever a proof lands. When a proof is rewritten in moves, fill its `moves` column and its `moves version` (the rules version below).
 
 **Counts.** 637 rows: 531 places in core Lean or on pages, 106 Mathlib ports; 31 rows written in moves; 78 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
+## Rules versions
+
+The move set (the rules a proof in moves may use) has its own version, separate from the repo's release version, so each proof below can say which rules it was written under. Started Dec 11, 2026 at Brennan's ask ("Do we have a version of our rules?"; "what rules version the proof used"). Version 1.0 is the promotion of ten candidates on Dec 10, the first time the set was settled on purpose; 0.1 and 0.2 are the sets before it. A proof's version is the set in force when it was written or last rewritten in moves; after a + come the candidate moves it also leans on, which are not yet in any version. "next" holds the candidates added since the last version. Generated from [moves-versions.tsv](moves-versions.tsv); the register itself is in [9.2.5](../topics/9__reviews/9_2_5__proof-moves/README.md).
+
+| Version | Date | Commit | Register | What it added |
+|---|---|---|---|---|
+| 0.1 | Dec 9, 2026 | 55f9d6c | 16 moves (the table in 9.2.5, The moves) | The first move set, from the first rewrites and the trunk round: lift, compose, read, stretch, regroup, swap, collapse, squash (now is undo), turn, climb, flatten, carry, apply, absorb, solve, shrink. |
+| 0.2 | Dec 10, 2026 | c23b0ae | 20 moves, 40 candidates, 9 shortcuts, 6 tactics | The shortcuts (join, split, bend, is unimodal, bound by peak); every catalogue candidate built with a use count, a level and a kind (camera or query), so use counts set the try order; unnest, probe, cut, slide, zoom, unwrap, morph, drop, discriminate, descent, hull, push, bisect; the naming scheme (is_ tests, yield_ hands back a fact, plain verbs change shape), with old names kept as aliases; and the showcase candidates (yield root of zero, yield near octant, blend, yield no turns, yield bound by line, yield turns add). |
+| 1.0 | Dec 10, 2026, 9:33 PM | 0ebb4f0 | 30 moves, 30 candidates, 9 shortcuts, 6 tactics | Ten candidates promoted to moves on Brennan's rule (a known proof uses it, it is general, its name says what it does): morph, yield within 45, yield no turns, yield near octant, yield bound by hull, yield bound by triangle, descent, yield bound by discriminant, yield turns add, blend. |
+| next | not yet |  | 35 candidates so far | Candidates added since 1.0, waiting for a real proof and a promotion: yield zero count by leash (Rouché counting zeros), yield least (MIN, proof golf), yield link factor and yield off seam (proof golf), yield climb as power (proof golf, Fermat). Noted, not built: read a climb that dies away (Euler, round 8). |
+
 ## Written in moves
 
-| Theorem | Where | Moves |
-|---|---|---|
-| Inclusion–exclusion | [Lean_0_1_2__BooleanLattice.lean](../topics/0__trunk/0_1_2__boolean-lattice/lean/Lean_0_1_2__BooleanLattice.lean) | rewritten in moves (page 9.2.5, first rewrite): read, carry; 2 lines vs 1 |
-| Inclusion–exclusion | [Lean_0_2_2__FractionalRungs.lean](../topics/0__trunk/0_2_2__fractional-rungs/lean/Lean_0_2_2__FractionalRungs.lean) | rewritten in moves (page 9.2.5, round two): read, carry; 2 lines vs 2 |
-| Fermat's little theorem | [Lean_7_3_1__CubeProofs.lean](../topics/7__pure-math/7_3_1__topology/lean/Lean_7_3_1__CubeProofs.lean) | rewritten in moves: proof golf 9.2.5.3.1 (little_fermat); moves 6 lines (9 with yield climb as power) vs 11 |
-| AM–GM (two variables) | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase §6, round 2; moves 1 line vs plain 1 (no move in round 1) |
-| AM–GM (two variables) | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase round 2 (discriminate on the operation) |
-| Argument principle | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase round 7; 11 lines; no plain proof |
-| Brahmagupta–Fibonacci identity | [Lean_9_2_5__Shortcuts.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__Shortcuts.lean) | is a move (split, stretch part) |
-| Brouwer fixed point theorem (2D) | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase round 5; moves 6 lines; no plain proof |
-| Cauchy–Schwarz inequality | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase §5, round 2; moves 3 lines (5 before drop) vs plain 1 |
-| Convex hull property (Bézier curves) | [Lean_9_2_5_1__Curves.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Curves.lean) | is a move (yield bound by hull) |
-| Discriminant criterion (quadratic) | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | is a move (showcase round 2) |
-| Euler's identity | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase round 8; walk 2 lines, reads 21 (+7 helper) vs paper ~35; triangle inequality and chord ≤ arc drop out |
-| Fundamental theorem of algebra | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase §3, rounds 2-3; moves 3 lines with the analysis as hypotheses; no plain core proof possible |
-| Gauss–Lucas theorem | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase round 3; moves 20 lines plus 17 in its two move steps; no plain proof |
-| Geometric series | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase §4; moves 5 lines vs plain 2 |
-| Homotopy invariance of the winding number | [Lean_9_2_5_1__Animate.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Animate.lean) | is a move (morph); used in showcase §3, rounds 4-5 |
-| Infinite descent | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | is a move (showcase round 2) |
-| Intermediate value theorem (discrete) | [Lean_9_2_5_1__Curves.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Curves.lean) | is a move (yield crossing, was bisect) |
-| Irrationality of √2 | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase §7, round 2; moves 9 lines vs plain 16 |
-| Jensen's inequality | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase round 6; moves 2 lines (first try 7) vs plain 5 |
-| Odd numbers make squares | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase §1; moves 3 lines vs plain 2 |
-| Pythagorean theorem | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase §2; moves 4 lines vs plain 1 |
-| Rouché's theorem | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase round 4 (45° form: 5 lines, plus 73 for the angle reader) and round 5 (90° form via blend); no plain proof |
-| Rouché's theorem | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase round 7; 4 lines; no plain proof |
-| Triangle inequality | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | is a move (showcase round 3) |
-| Winding number of a product | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | is a move (showcase round 7) |
-| Winding number of zᵐ ∘ γ | [Lean_9_2_5_1__Curves.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Curves.lean) | is a move (push); used in showcase round 2 (fta_huge) |
-| Euclid's theorem (infinitely many primes) | [Lean_9_2_5_3__ProofGolf.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3__ProofGolf.lean) | proof golf 9.2.5.3; moves 3 lines (26 with its pieces) vs plain Euclid 4 (28) |
-| Every N ≥ 2 has a prime factor | [Lean_9_2_5_3__ProofGolf.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3__ProofGolf.lean) | proof golf 9.2.5.3; least move, 4 lines (9 by descent) vs plain 13 |
-| Well-ordering principle (least element) | [Lean_9_2_5_3__ProofGolf.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3__ProofGolf.lean) | is a move (least, MIN), proof golf 9.2.5.3 |
-| Fermat's little theorem | [Lean_9_2_5_3_1__GolfFermat.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_1__GolfFermat.lean) | proof golf 9.2.5.3.1; moves 6 lines (9 with its move) vs plain cube proof 11 |
+| Theorem | Where | Moves | Rules version |
+|---|---|---|---|
+| Inclusion–exclusion | [Lean_0_1_2__BooleanLattice.lean](../topics/0__trunk/0_1_2__boolean-lattice/lean/Lean_0_1_2__BooleanLattice.lean) | rewritten in moves (page 9.2.5, first rewrite): read, carry; 2 lines vs 1 | 0.1 |
+| Inclusion–exclusion | [Lean_0_2_2__FractionalRungs.lean](../topics/0__trunk/0_2_2__fractional-rungs/lean/Lean_0_2_2__FractionalRungs.lean) | rewritten in moves (page 9.2.5, round two): read, carry; 2 lines vs 2 | 0.1 |
+| Fermat's little theorem | [Lean_7_3_1__CubeProofs.lean](../topics/7__pure-math/7_3_1__topology/lean/Lean_7_3_1__CubeProofs.lean) | rewritten in moves: proof golf 9.2.5.3.1 (little_fermat); moves 6 lines (9 with yield climb as power) vs 11 | 1.0 + yield climb as power |
+| AM–GM (two variables) | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase §6, round 2; moves 1 line vs plain 1 (no move in round 1) | 0.2 |
+| AM–GM (two variables) | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase round 2 (discriminate on the operation) | 0.2 |
+| Argument principle | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase round 7; 11 lines; no plain proof | 0.2 |
+| Brahmagupta–Fibonacci identity | [Lean_9_2_5__Shortcuts.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__Shortcuts.lean) | is a move (split, stretch part) | 0.2 |
+| Brouwer fixed point theorem (2D) | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase round 5; moves 6 lines; no plain proof | 0.2 |
+| Cauchy–Schwarz inequality | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase §5, round 2; moves 3 lines (5 before drop) vs plain 1 | 0.2 |
+| Convex hull property (Bézier curves) | [Lean_9_2_5_1__Curves.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Curves.lean) | is a move (yield bound by hull) | 0.2 |
+| Discriminant criterion (quadratic) | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | is a move (showcase round 2) | 0.2 |
+| Euler's identity | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase round 8; walk 2 lines, reads 21 (+7 helper) vs paper ~35; triangle inequality and chord ≤ arc drop out | 1.0 |
+| Fundamental theorem of algebra | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase §3, rounds 2-3; moves 3 lines with the analysis as hypotheses; no plain core proof possible | 0.2 |
+| Gauss–Lucas theorem | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase round 3; moves 20 lines plus 17 in its two move steps; no plain proof | 0.2 |
+| Geometric series | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase §4; moves 5 lines vs plain 2 | 0.2 |
+| Homotopy invariance of the winding number | [Lean_9_2_5_1__Animate.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Animate.lean) | is a move (morph); used in showcase §3, rounds 4-5 | 0.2 |
+| Infinite descent | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | is a move (showcase round 2) | 0.2 |
+| Intermediate value theorem (discrete) | [Lean_9_2_5_1__Curves.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Curves.lean) | is a move (yield crossing, was bisect) | 0.2 |
+| Irrationality of √2 | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase §7, round 2; moves 9 lines vs plain 16 | 0.2 |
+| Jensen's inequality | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase round 6; moves 2 lines (first try 7) vs plain 5 | 0.2 |
+| Odd numbers make squares | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase §1; moves 3 lines vs plain 2 | 0.2 |
+| Pythagorean theorem | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase §2; moves 4 lines vs plain 1 | 0.2 |
+| Rouché's theorem | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase round 4 (45° form: 5 lines, plus 73 for the angle reader) and round 5 (90° form via blend); no plain proof | 0.2 |
+| Rouché's theorem | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | showcase round 7; 4 lines; no plain proof | 0.2 |
+| Triangle inequality | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | is a move (showcase round 3) | 0.2 |
+| Winding number of a product | [9_2_5_2__showcase](../topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/README.md) | is a move (showcase round 7) | 0.2 |
+| Winding number of zᵐ ∘ γ | [Lean_9_2_5_1__Curves.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Curves.lean) | is a move (push); used in showcase round 2 (fta_huge) | 0.2 |
+| Euclid's theorem (infinitely many primes) | [Lean_9_2_5_3__ProofGolf.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3__ProofGolf.lean) | proof golf 9.2.5.3; moves 3 lines (26 with its pieces) vs plain Euclid 4 (28) | 1.0 + yield least, yield link factor, yield off seam |
+| Every N ≥ 2 has a prime factor | [Lean_9_2_5_3__ProofGolf.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3__ProofGolf.lean) | proof golf 9.2.5.3; least move, 4 lines (9 by descent) vs plain 13 | 1.0 + yield least |
+| Well-ordering principle (least element) | [Lean_9_2_5_3__ProofGolf.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3__ProofGolf.lean) | is a move (least, MIN), proof golf 9.2.5.3 | next |
+| Fermat's little theorem | [Lean_9_2_5_3_1__GolfFermat.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_1__GolfFermat.lean) | proof golf 9.2.5.3.1; moves 6 lines (9 with its move) vs plain cube proof 11 | 1.0 + yield climb as power |
 
 ## Proved more than once
 
