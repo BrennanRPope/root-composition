@@ -2379,6 +2379,15 @@ meets the Kummer leash's range (shaded) with a little overlap.
   *Figure 49.* Along the path past the peak at p = 4, s = 3 (log scale): the weight (black) stays under the bell
   bound (blue dashes) near the peak and under the one-line tail bound (orange dots) far out; the skeleton uses the
   smaller of the two at each point.
+- *Proving the bell statement: two misses, one root cause.* (1) Bounding the bend of the weight along the line
+  (its second derivative) fails: near the end of the backward leg the line runs past the weight's zero at u = 0,
+  where log|u| bends the wrong way, so the bend is unbounded there even though the bell statement itself holds.
+  (2) The real axis is the worst case for the one number β, but not point by point: on the backward leg the real
+  weight drops to zero much faster than any complex one, so a comparison with the real axis can't carry the proof.
+  Root cause: a straight line is only tangent to the steepest path, so the fall along it mixes in the complex
+  number μ in two ways at once. Along the exact steepest path the fall is a bell by definition, and what is left is
+  how much the path stretches; that is the classical saddle-point method with explicit error bounds (Olver,
+  *Asymptotics and Special Functions*, ch. 4; Boyd 1994 for the Gamma function), known math.
   ![The average-of-the-phase centre](figures/fig47-lee-yang-mean-phase.png)
 
   *Figure 47.* The worst true remainder over s against p, for the Dec 11 centre (grey) and the average-of-the-phase
