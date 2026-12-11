@@ -74,6 +74,7 @@ def moveTable : List (String × String × Nat) := [
   ("yield off seam [query]", "first | (apply Moves.ProofGolf.yield_off_seam <;> first | assumption | grind) | (rw [Moves.ProofGolf.yield_off_seam] <;> grind)", 1),
   ("yield least [query]", "first | (apply Moves.ProofGolf.yield_least <;> first | assumption | grind) | (rw [Moves.ProofGolf.yield_least] <;> grind)", 1),
   ("yield climb as power [query]", "first | (apply Moves.ProofGolf.Fermat.yield_climb_as_power <;> first | assumption | grind) | (rw [Moves.ProofGolf.Fermat.yield_climb_as_power] <;> grind)", 1),
+  ("yield groups of p [query]", "first | (apply Moves.ProofGolf.Fermat.yield_groups_of_p <;> first | assumption | grind) | (rw [Moves.ProofGolf.Fermat.yield_groups_of_p] <;> grind)", 1),
   ("by_numbers [camera]", "(by_numbers <;> grind)", 0),
   ("swap_middle [camera]", "first | (apply Moves.swap_middle <;> first | assumption | grind) | (rw [Moves.swap_middle] <;> grind)", 0),
   ("shrink [query]", "first | (apply Moves.shrink_undo <;> first | assumption | grind) | (rw [Moves.shrink_undo] <;> grind)", 0),

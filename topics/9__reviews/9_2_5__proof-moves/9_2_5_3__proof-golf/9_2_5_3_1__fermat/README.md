@@ -15,8 +15,9 @@ core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 you said it. I liked that." Then, on the pick: "let's just do Fermat's uh, little theorem and see how it goes."
 
 **The result.** The main proof is 6 lines and 3 moves (climb, yield climb as power, walk up the ones), against 11
-lines for the cube proof's last step. With the one new move it needs, 9 lines against 11. Both stand on the same
-cube fact underneath (Frobenius, 17 lines, unchanged). It reads as one picture: on the helix with p steps a turn,
+lines for the cube proof's last step. With the one new move it needs, 9 lines against 11. A second move, built the
+same day, shortens the cube fact underneath too: turning the p axes puts the middle corners in groups of p, and
+(1 + x)ᵖ ≡ 1 + xᵖ drops from 23 lines to 10. All told, 19 lines against 34. It reads as one picture: on the helix with p steps a turn,
 the p-th power is a climb with no turning, so aᵖ sits straight above a.
 
 ![Fermat's little theorem on the helix](figures/fermat_helix.png)
@@ -35,7 +36,7 @@ For a prime p and every a:
 1. **climb** (existing move): compose a with itself p times on dial 1. Its stretch is (1 + a)ᵖ (`lift_climb`,
    `stretch_climb`), so (1 + a)ᵖ is one more than the climb.
 2. **yield climb as power** (new candidate): the climb is aᵖ, mod p. This is the p-cube keeping only its end
-   corners (`frobenius`), read through the climb.
+   corners (`frobenius_by_turn`), read through the climb.
 3. **walk up the ones**: a + 1 is a turned by 1 on dial 0. Each step, (1 + a)ᵖ ≡ 1 + aᵖ ≡ 1 + a, the last by the
    walk so far. (Plain induction; it starts at 0ᵖ = 0.)
 
@@ -60,11 +61,14 @@ it as height without turn.
 |---|---|---|---|---|
 | main proof | climb, yield climb as power, walk | **6** | `fermat` (induction on a) | **11** |
 | the new move | `yield_climb_as_power` | 3 | (inline) | 0 |
-| the cube fact | `frobenius` (shared) | 17 | `frobenius` | 17 |
-| **total above the cube** | | **9** | | **11** |
+| the cube fact | `frobenius_by_turn` | 9 | `frobenius` | 18 |
+| p divides the middle layers | `yield_groups_of_p` (the turn move) | 1 | `prime_dvd_middle` | 5 |
+| **total** | | **19** | | **34** |
 
-Lines are the proof lines under each statement, comments and blank lines left out. The binomial theorem and the
-middle-layer fact under `frobenius` are shared and not counted on either side.
+Lines are the proof lines under each statement, comments and blank lines left out. The binomial theorem, the
+absorption identity k·C(n,k) = n·C(n−1,k−1) and the coprimality lemma underneath are shared and not counted on either
+side. (`frobenius` was first counted at 17; recounted the same way as the rest, it is 18.) The cube's own proofs stay
+as they are; the golf now runs through the turn versions.
 
 ## The journey
 
@@ -78,19 +82,25 @@ middle-layer fact under `frobenius` are shared and not counted on either side.
    cast juggling is gone: 6 lines against 11.
 4. **The picture first, then the proof.** Drawing aᵖ on the p-step helix with height ln n showed the theorem as a
    vertical line, which is the cleanest way we've found to say it: the p-th power climbs and never turns.
-5. **What didn't come out shorter.** Frobenius itself, the cube's middle layers being multiples of p, is unchanged
-   at 17 lines. The classic geometric reason for it is the necklace count (turn the p-cube's axes round; every middle
-   corner moves in a full orbit of p), which is the wind again. Writing that in Lean would need orbits of a rotation,
-   which the moves don't have yet. It is the candidate this hole points to (below), not built.
+5. **What didn't come out shorter, at first.** Frobenius, the cube's middle layers being multiples of p, was left at
+   18 lines. Its geometric reason is the turn of the p-cube's axes (below). Brennan, Dec 11, 2026, on the offer to
+   build it: "Yeah. Let's build it."
+6. **The turn move.** Built in its counting form, `yield_groups_of_p`: k·N = p·M with 0 < k < p gives p ∣ N, in one
+   line. Fed the absorption identity, it does the middle layers inside the sum, and the cube fact comes to 9 lines.
 
-## A move this hole points to: orbits of a turn
+## The turn move: groups of p
 
 Why is every middle layer of the p-cube a multiple of p? Turn the cube's p axes round by one place, over and over.
 The two end corners (all off, all on) stay put; every other corner goes round a full orbit of p before it comes back,
 because p is prime. So the middle corners come in groups of p. On the helix that is the wind: a string of p beads on
 one turn of the p-step helix, turned one notch at a time. A move for "a turn with no fixed point splits a set into
-orbits of p" would make Frobenius a picture too, and the necklace proof of Fermat (Golomb, 1956) would follow. Not
-built; recorded here with no use count, since it has no Lean form yet.
+orbits of p" would make Frobenius a picture too, and the necklace proof of Fermat (Golomb, 1956) would follow.
+
+What is built is the counting half of that picture. Mark one switched-on axis of a corner with k switches on: counted
+by corner, that is k·C(p,k); counted by the marked axis, the turn makes all p axes alike, so it is p times the corners
+whose marked axis is the first, p·C(p−1,k−1). So k·N = p·M, and since 0 < k < p shares nothing with a prime p, p
+divides N. The full orbit splitting (every middle corner's orbit has exactly p corners) is not formalized; the
+double count is enough for the cube fact.
 
 ## New candidate move
 
@@ -99,6 +109,9 @@ zero uses, and only "if we feel like it's strong enough").
 
 - **yield climb as power** (`yield_climb_as_power`): climb x p times on dial 1, p prime, and you land on xᵖ, mod p.
   SQL reading: a recursive query run p times returns, mod p, what `POWER(x, p)` returns. Uses: 1 (this proof).
+- **yield groups of p** (`yield_groups_of_p`): if k·N = p·M with p prime and 0 < k < p, then p divides N. Turn reading:
+  a count that comes out the same for each of p alike axes splits into p equal groups. SQL reading: `GROUP BY` the
+  marked axis gives p groups of the same size. Uses: 1 (`frobenius_by_turn`).
 
 The least move from hole one was not needed here, so it stays at 1 use.
 
@@ -106,7 +119,8 @@ The least move from hole one was not needed here, so it stays at 1 use.
 
 - `yield_climb_as_power` and `little_fermat` need p prime (`IsPrime p` from page 7.3.1: at least 2, divisible only by
   1 and itself). Congruence is `MEq p x y`, meaning p divides x − y in the integers.
-- The proof leans on `frobenius` and `binomial` from the cube proofs (page 7.3.1), proved there in core Lean.
+- The proof leans on `binomial`, `absorb`, `coprime_of_lt` and `bsum_dvd` from the cube proofs (page 7.3.1), proved
+  there in core Lean.
 - The proofs use classical logic only through the library's existing lemmas; Check.lean accepts the standard axioms.
 - Nothing is checked only numerically; the examples (the climb of 2 five times on dial 1 is 242 ≡ 32 mod 5) are
   decided by Lean.
@@ -118,7 +132,8 @@ The least move from hole one was not needed here, so it stays at 1 use.
 | Fermat's little theorem, aᵖ ≡ a (mod p) | known (Fermat, 1640; first published proof Euler, 1736; the binomial proof is textbook, e.g. Hardy and Wright, *An Introduction to the Theory of Numbers*, §6.1) |
 | (1 + x)ᵖ ≡ 1 + xᵖ (mod p), the middle binomial coefficients | known (the "freshman's dream" / Frobenius) |
 | The necklace proof (orbits of a rotation) | known (Golomb, *Amer. Math. Monthly* 63 (1956) 718) |
+| k·C(p,k) = p·C(p−1,k−1), so p divides the middle layers | known (the absorption identity, a textbook double count) |
 | Reading (1 + x)ᵖ as the stretch of the climb on dial 1, and the p-th power as height without turn on the p-step helix | reframing (ours) |
-| The candidate move yield climb as power | ours, as a tool; no new mathematics |
+| The candidate moves yield climb as power and yield groups of p, and reading the double count as a turn of the axes | ours, as tools; no new mathematics |
 
 No new mathematics here: it is a known proof in our language, and a second hole of golf.

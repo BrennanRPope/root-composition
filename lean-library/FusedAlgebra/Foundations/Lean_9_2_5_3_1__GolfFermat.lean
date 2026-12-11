@@ -26,6 +26,30 @@ namespace Moves.ProofGolf.Fermat
 
 open CircleOp CircleOp.Cube Lean.Grind Moves
 
+/-! ## The turn move, and the cube fact under Fermat rewritten with it (built Dec 11, after hole two) -/
+
+/-- **yield groups of p** (candidate): turning the p axes of the p-cube round makes every axis alike, so a count
+    of marked corners (a corner with k switches on, one of them marked) comes in p equal groups, one per marked
+    axis: k · N = p · M. With p prime and 0 < k < p, k shares nothing with p, so p divides N itself.
+    Brennan, Dec 11, 2026: "Let's build it." -/
+theorem yield_groups_of_p {p k N M : Nat} (hp : IsPrime p) (hk0 : 0 < k) (hkp : k < p) (h : k * N = p * M) :
+    p ∣ N :=
+  (coprime_of_lt hp hk0 hkp).dvd_of_dvd_mul_left ⟨M, h⟩
+
+/-- The cube fact under Fermat, (1 + x)ᵖ ≡ 1 + xᵖ, rewritten with the turn: cut the climb's stretch into the
+    p-cube's corner layers; the turn puts every middle layer in groups of p, so only the two end corners are
+    left. The library's `frobenius` (page 7.3.1) is kept as it is; the golf now runs through this one. -/
+theorem frobenius_by_turn {p : Nat} (hp : IsPrime p) (x : Int) : MEq p ((1 + x) ^ p) (1 + x ^ p) := by
+  obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by have := hp.1; omega⟩
+  obtain ⟨c, hc⟩ := bsum_dvd ((q + 1 : Nat) : Int) (fun k => ((layer (q + 1) (k + 1) : Nat) : Int) * x ^ (k + 1)) q
+    fun k hk => by
+      obtain ⟨m, hm⟩ := yield_groups_of_p hp (k := k + 1) (by omega) (by omega) (CircleOp.Cube.absorb q k)
+      exact ⟨m * x ^ (k + 1), by rw [hm]; push_cast; grind⟩
+  refine ⟨c, ?_⟩
+  rw [binomial, cubeSum, bsum, bsum_shift, layer_self, layer_zero_right]
+  simp only [Int.natCast_one, Int.pow_zero, Int.one_mul, Int.mul_one]
+  omega
+
 /-! ## The candidate move: a prime climb is a power -/
 
 /-- **yield climb as power** (candidate): climb x p times on dial 1, with p prime, and you land where the plain
@@ -33,7 +57,7 @@ open CircleOp CircleOp.Cube Lean.Grind Moves
     mod p (`frobenius`). SQL reading: a recursive query run p times returns, mod p, what `POWER(x, p)` returns. -/
 theorem yield_climb_as_power {p : Nat} (hp : IsPrime p) (x : Int) : MEq p (wpow 1 x p) (x ^ p) := by
   have h : 1 + 1 * wpow 1 x p = (1 + 1 * x) ^ p := by rw [← stretch_lift, lift_climb, stretch_climb]
-  obtain ⟨c, hc⟩ := frobenius hp x
+  obtain ⟨c, hc⟩ := frobenius_by_turn hp x
   exact ⟨c, by simp only [Int.one_mul] at h; omega⟩
 
 /-! ## The golf: Fermat's little theorem -/
