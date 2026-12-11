@@ -1,0 +1,28 @@
+KC1  corner limit S1(y) (needs < 1), with |f| inside, and the large-y form
+      y = 1        S1 0.4266   inside 0.9154   large-y form 3.6717
+      y = 1.5      S1 0.4378   inside 0.7294   large-y form 1.9044
+      y = 2        S1 0.4536   inside 0.6581   large-y form 1.3634
+      y = 3        S1 0.4791   inside 0.6063   large-y form 0.9571
+      y = 4        S1 0.4980   inside 0.5906   large-y form 0.8002
+      y = 6        S1 0.5248   inside 0.5855   large-y form 0.6811
+      y = 10       S1 0.5580   inside 0.5950   large-y form 0.6252
+      y = 30       S1 0.6237   inside 0.6379   large-y form 0.6350
+      y = 100      S1 0.6830   inside 0.6886   large-y form 0.6848
+      y = 1000     S1 0.7622   inside 0.7634   large-y form 0.7623
+      y = 10000    S1 0.8117   inside 0.8121   large-y form 0.8117
+      y = 100000   S1 0.8446   inside 0.8448   large-y form 0.8446
+      y = 1e+06    S1 0.8679   inside 0.8680   large-y form 0.8679
+      y = 1e+07    S1 0.8852   inside 0.8853   large-y form 0.8852
+      y = 1e+08    S1 0.8985   inside 0.8986   large-y form 0.8985
+      y = 1e+09    S1 0.9091   inside 0.9091   large-y form 0.9091
+      largest S1 = 0.9154; S1 against the large-y form from y = 1e3: within 7.5e-05
+KC2  exact S at a = p against S1(y);  KC3  denominator ratio (needs -> 1)
+      p = 1.05    y=2: S 0.4576 D 0.8914  y=10: S 0.5614 D 0.8423  y=100: S 0.6868 D 0.7589  y=10000: S 0.8142 D 0.6055   largest |S - S1| = 0.0040
+      p = 1.01    y=2: S 0.4544 D 0.9771  y=10: S 0.5588 D 0.9662  y=100: S 0.6839 D 0.9465  y=10000: S 0.8124 D 0.9051   largest |S - S1| = 0.0009
+      p = 1.002   y=2: S 0.4537 D 0.9954  y=10: S 0.5581 D 0.9931  y=100: S 0.6832 D 0.9891  y=10000: S 0.8118 D 0.9803   largest |S - S1| = 0.0002
+      KC3 at y = 100: (1 - D)/(p - 1) = 4.82, 5.35, 5.47
+KC4  far out at fixed p: exact S (needs < 1/g, rising toward it)
+      p = 1.01  0.8124  0.9310  0.9786  0.9892   1/g = 0.9999
+      p = 1.05  0.8142  0.9311  0.9779  0.9882   1/g = 0.9976
+      p = 1.2   0.8092  0.9179  0.9576  0.9633   1/g = 0.9642
+4 of 4 pass
