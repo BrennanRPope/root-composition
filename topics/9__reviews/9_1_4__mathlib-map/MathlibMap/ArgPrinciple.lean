@@ -130,7 +130,7 @@ theorem argument_principle {f : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
   have hS : logDeriv f =ᶠ[codiscreteWithin (sphere c |R|)]
       fun z => ∑ u ∈ hfin.toFinset, (D u : ℂ) * (z - u)⁻¹ + logDeriv g z :=
     codiscreteWithin_mono (by rw [abs_of_pos hR]; exact sphere_subset_closedBall) hU
-  rw [circleIntegral_congr_codiscreteWithin hS hR.ne']
+  rw [circleIntegral.circleIntegral_congr_codiscreteWithin hS hR.ne']
   -- every zero is strictly inside
   have hball : ∀ u ∈ hfin.toFinset, u ∈ ball c R := by
     intro u hu
@@ -244,6 +244,7 @@ theorem no_zero_of_rouche {f g : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
       simp
     · exact (divisor g U).apply_eq_zero_of_notMem hu
   have hsum := rouche hR hf hg hlt
+  rw [← hUdef] at hsum
   simp only [hDg, Int.cast_zero, finsum_zero] at hsum
   have hfin := (divisor f U).finiteSupport (isCompact_closedBall c R)
   rw [finsum_eq_sum_of_support_subset (s := hfin.toFinset) _ (fun u hu => by
