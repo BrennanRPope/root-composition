@@ -1,0 +1,35 @@
+D1 h = c/m monotone, h'(1) = 0
+  p =  1.2, a =  0.21: increasing True
+  p =  1.2, a =  0.70: increasing True
+  p =  1.2, a =  1.20: decreasing True
+  p =    2, a =  1.01: decreasing True
+  p =    2, a =  1.50: decreasing True
+  p =    2, a =  2.00: decreasing True
+  p =    3, a =  2.01: decreasing True
+  p =    3, a =  2.50: decreasing True
+  p =    3, a =  3.00: decreasing True
+  p =    4, a =  3.01: decreasing True
+  p =    4, a =  3.50: decreasing True
+  p =    4, a =  4.00: decreasing True
+  p =    8, a =  7.01: decreasing True
+  p =    8, a =  7.50: decreasing True
+  p =    8, a =  8.00: decreasing True
+  p =   20, a = 19.01: decreasing True
+  p =   20, a = 19.50: decreasing True
+  p =   20, a = 20.00: decreasing True
+D2 plain leash around g = p^(a-1): largest |R/g - 1| on the axis (must stay below 1)
+  p = 1.01: a = 0.02: 0.000 at Im w = 0.0; a = 0.51: 0.001 at Im w = 5.6; a = 0.91: 0.002 at Im w = 194.7; a = 1.01: 0.043 at Im w = 50.3
+  p =  1.1: a = 0.11: 0.002 at Im w = 1.2; a = 0.60: 0.009 at Im w = 5.8; a = 1.00: 0.000 at Im w = 140.1; a = 1.10: 0.732 at Im w = 383.6
+  p =  1.5: a = 0.51: 0.017 at Im w = 5.5; a = 1.00: 0.000 at Im w = 2.7; a = 1.40: 0.255 at Im w = 77.0; a = 1.50: 0.689 at Im w = 397.6
+  p =    2: a = 1.01: 0.001 at Im w = 7.1; a = 1.50: 0.102 at Im w = 8.6; a = 1.90: 0.353 at Im w = 9.4; a = 2.00: 0.488 at Im w = 399.8
+  p =  2.5: a = 1.51: 0.055 at Im w = 7.9; a = 2.00: 0.154 at Im w = 9.7; a = 2.40: 0.285 at Im w = 11.0; a = 2.50: 0.327 at Im w = 11.3
+  p =    3: a = 2.01: 0.114 at Im w = 5.2; a = 2.50: 0.195 at Im w = 4.2; a = 2.90: 0.275 at Im w = 0.0; a = 3.00: 0.296 at Im w = 0.0
+  p =  3.5: a = 2.51: 0.203 at Im w = 0.0; a = 3.00: 0.306 at Im w = 0.0; a = 3.40: 0.404 at Im w = 0.0; a = 3.50: 0.430 at Im w = 0.0
+  p =    4: a = 3.01: 0.315 at Im w = 0.0; a = 3.50: 0.439 at Im w = 0.0; a = 3.90: 0.556 at Im w = 0.0; a = 4.00: 0.587 at Im w = 0.0
+  p =  4.5: a = 3.51: 0.448 at Im w = 0.0; a = 4.00: 0.596 at Im w = 0.0; a = 4.40: 0.733 at Im w = 0.0; a = 4.50: 0.769 at Im w = 0.0
+  p =    5: a = 4.01: 0.605 at Im w = 0.0; a = 4.50: 0.777 at Im w = 0.0; a = 4.90: 0.937 at Im w = 0.0; a = 5.00: 0.980 at Im w = 0.0
+  p =  5.5: a = 4.51: 0.787 at Im w = 0.0; a = 5.00: 0.988 at Im w = 0.0; a = 5.40: 1.173 at Im w = 0.0; a = 5.50: 1.223 at Im w = 0.0
+  p =    6: a = 5.01: 0.998 at Im w = 0.0; a = 5.50: 1.231 at Im w = 0.0; a = 5.90: 1.445 at Im w = 0.0; a = 6.00: 1.503 at Im w = 0.0
+D1 the weight ratio c/m is monotone with zero slope at t = 1: PASS
+D2 the plain leash around p^(a-1) holds to p = 5 and fails from 5.5 (kept miss): PASS
+2 of 2 pass
