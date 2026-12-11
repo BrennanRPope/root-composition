@@ -1,4 +1,4 @@
-"""Figure 47: the Kummer weight is the model weight times one even function K, and the near and far bounds meet
+"""Figure 49: the Kummer weight is the model weight times one even function K, and the near and far bounds meet
 (data from kummer_hand.py, kummer_hand_data.csv)."""
 import numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.6))
@@ -18,4 +18,4 @@ ax2.fill_between(d['p'], d['far_start'], d['near_J8'], color='tab:green', alpha=
 ax2.set_xlabel('p  (a = p, the hardest case)'); ax2.set_ylabel('Im w')
 ax2.set_title('Averages decide near the start, the two ends decide far out:\nthe two bounds overlap at every p sampled', fontsize=10)
 ax2.legend(fontsize=7.5, loc='upper left'); ax2.set_ylim(0, 17)
-fig.tight_layout(); fig.savefig('figures/fig47-lee-yang-kummer-hand.png', dpi=130)
+fig.tight_layout(); fig.savefig('figures/fig49-lee-yang-kummer-hand.png', dpi=130)
