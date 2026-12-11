@@ -34,6 +34,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Brouwer
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Jensen
 import FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros
+import FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf
 
 namespace Moves.Examples
 
@@ -322,5 +323,12 @@ example : Moves.RoucheZeros.lf.countP (fun r => Moves.RoucheZeros.winding 64 Mov
     ⟨by decide +kernel, by decide +kernel, by decide +kernel, trivial⟩
     ⟨by decide +kernel, by decide +kernel, by decide +kernel, trivial⟩ (by decide +kernel) (by decide +kernel)]
   decide +kernel
+
+-- move: yield link factor | query | candidate | Moves.ProofGolf.yield_link_factor
+example (k a b : Int) : ∃ c, 1 + k * Moves.Borrowed.chain k [a, b] = (1 + k * b) * c :=
+  Moves.ProofGolf.yield_link_factor k [a, b] b (by simp)
+
+-- move: yield off seam | query | candidate | Moves.ProofGolf.yield_off_seam
+example : ¬ 5 ∣ 119 := Moves.ProofGolf.yield_off_seam (m := 5) (N := 119) (by decide) ⟨24, by decide⟩
 
 end Moves.Examples
