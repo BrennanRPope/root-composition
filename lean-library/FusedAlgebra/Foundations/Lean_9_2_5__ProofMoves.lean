@@ -15,7 +15,7 @@
     regroup   brackets don't matter (lines compose as maps)               `regroup`
     swap      order doesn't matter on one dial                            `swap`, `swap_middle`
     collapse  0 is the line y = x, which does nothing                     `lift_zero`, `collapse_left`
-    squash    a' undoes a when their lines compose to y = x               `undoes_iff`
+    squash    a' undoes a when their lines compose to y = x               `is_undo` (was `undoes_iff`)
     turn      compose with one fixed value (axiom 6's turn)               `turn`, `lift_turn`, `turn_turn`
     climb     n copies of a is the line of a applied n times              `lift_climb`
     flatten   climbs add: heights on the helix add                        `flatten`
@@ -142,10 +142,14 @@ theorem compose_zero (k a : R) : circK k a 0 = a := by
 /-! ### squash: undoing -/
 
 /-- **squash**: a' undoes a exactly when their lines compose to y = x. -/
-theorem undoes_iff (k a a' : R) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = Aff.id := by
+theorem is_undo (k a a' : R) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = Aff.id := by
   constructor
   · intro h; rw [← lift_compose, h, lift_zero]
   · intro h; apply by_lift; rw [lift_compose, h, lift_zero]
+
+/-- Old name of `is_undo`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem undoes_iff (k a a' : R) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = Aff.id := by
+  intros; apply is_undo <;> assumption
 
 /-! ### turn: axiom 6's turn is composing with one fixed value -/
 

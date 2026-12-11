@@ -280,6 +280,13 @@ A topic is one question, with its answer and its evidence, in one folder.
 7. **Keep large generated data out of git** (see [docs/DATA.md](docs/DATA.md)): commit the script that makes it, and a
    small summary file if the checks need one.
 
+**A README for every named effort** (Brennan, Dec 10, 2026: "any effort that we're doing that has a, a named piece
+should probably have a readme so that we could break it off into its own section later"). Every page, and every named
+piece of work inside one (a subfolder with its own checks, data or Lean, such as a referee's recheck or a follow-up
+study), has a README.md in its own folder. It opens with a short **What this is**: the purpose in two or three lines,
+the status, and links to the parent page and to the main page or file. Plain data folders (caches, raw downloads,
+build output) don't need one. Don't move files to make room; the README goes where the work already is.
+
 ## Checks, saved output and SHA256SUMS
 
 **How checks work.** A check script should print one line per claim it tests, starting with PASS or FAIL, and end with

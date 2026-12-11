@@ -15,9 +15,9 @@
   | CHECK constraint | **guard**: a property closed under composition holds for every fold | query |
   | clamp / saturate | **guard** on dial −1: chances stay in [0, 1] | query |
   | scan, window SUM | **scan** (in the veneer): the running totals; one guard covers every prefix | query |
-  | fix | **pin**: every line on dial k leaves the wall −1/k where it is | query |
+  | fix | **yield_wall_fixed** (was pin): every line on dial k leaves the wall −1/k where it is | query |
   | homogeneous coordinates | **defer**: keep x as a pair (p, w) and divide once, at the end; no wall case | camera (keeps the point) |
-  | interval rows | **bracket**: on a dial k ≥ 0 with values ≥ 0, a range composes to a range | query |
+  | interval rows | **yield_range** (was bracket): on a dial k ≥ 0 with values ≥ 0, a range composes to a range | query |
   | slerp (fractional climb) | **halve**: a half step, h ∘ h = a, climbs twice as fast | camera (keeps the climb) |
   | NULL | **decline**: `solve` returns nothing at the wall instead of a junk value | query |
   | lazy streams | **unroll**: fold an endless list only as far as asked; guards hold at every depth | query |
@@ -123,8 +123,12 @@ variable {K : Type} [Field K]
 /-- Off the wall, dividing at the end gives `solve`'s answer. -/
 theorem defer_reads (f : Aff K) (c : K) : (solveH f c).1 / (solveH f c).2 = (c - read f) / stretch f := rfl
 
-/-- **pin**: every line on dial k ≠ 0 leaves the wall −1/k where it is (the borrowed "fix", a fixed point). -/
-theorem pin (k a : K) (hk : k ≠ 0) : (lift k a).apply (-1 / k) = -1 / k := lawMap_fixes_wall k a hk
+/-- **yield_wall_fixed** (was pin): every line on dial k ≠ 0 leaves the wall −1/k where it is (the borrowed "fix", a fixed point). -/
+theorem yield_wall_fixed (k a : K) (hk : k ≠ 0) : (lift k a).apply (-1 / k) = -1 / k := lawMap_fixes_wall k a hk
+
+/-- Old name of `yield_wall_fixed`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem pin (k a : K) (hk : k ≠ 0) : (lift k a).apply (-1 / k) = -1 / k := by
+  intros; apply yield_wall_fixed <;> assumption
 
 end Field
 
@@ -144,22 +148,31 @@ theorem guard_pos_slope (k : Rat) : Guarded k (fun a => 0 < 1 + k * a) := by
   show 0 < 1 + k * circK k a b
   rw [stretch_compose]; exact Rat.mul_pos ha hb
 
-/-- **clamp** (guard on dial −1): chances stay in [0, 1]; a ∘ b = a + b − ab is the chance of either. -/
-theorem guard_chance : Guarded (-1 : Rat) (fun a => 0 ≤ a ∧ a ≤ 1) := by
+/-- **yield_chance_range** (was clamp; guard on dial −1): chances stay in [0, 1]; a ∘ b = a + b − ab is the chance of either. -/
+theorem yield_chance_range : Guarded (-1 : Rat) (fun a => 0 ≤ a ∧ a ≤ 1) := by
   refine ⟨by grind, fun a b ⟨a0, a1⟩ ⟨b0, b1⟩ => ?_⟩
   have h1 : 0 ≤ (1 - a) * b := Rat.mul_nonneg (by grind) b0
   have h2 : 0 ≤ (1 - a) * (1 - b) := Rat.mul_nonneg (by grind) (by grind)
   show 0 ≤ circK (-1) a b ∧ circK (-1) a b ≤ 1
   unfold circK; constructor <;> grind
 
-/-- **bracket**: on a dial k ≥ 0, with values ≥ 0, composition keeps order, so a row [a₁, a₂] composed with a row
+/-- Old name of `yield_chance_range`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem guard_chance : Guarded (-1 : Rat) (fun a => 0 ≤ a ∧ a ≤ 1) := by
+  intros; apply yield_chance_range <;> assumption
+
+/-- **yield_range** (was bracket): on a dial k ≥ 0, with values ≥ 0, composition keeps order, so a row [a₁, a₂] composed with a row
     [b₁, b₂] lands in [a₁ ∘ b₁, a₂ ∘ b₂]: one row stands for a whole range. -/
-theorem bracket {k a₁ a₂ b₁ b₂ : Rat} (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
+theorem yield_range {k a₁ a₂ b₁ b₂ : Rat} (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
     circK k a₁ b₁ ≤ circK k a₂ b₂ := by
   have s1 : a₁ * b₁ ≤ a₁ * b₂ := Rat.mul_le_mul_of_nonneg_left h₂ ha
   have s2 : a₁ * b₂ ≤ a₂ * b₂ := Rat.mul_le_mul_of_nonneg_right h₁ (by grind)
   have s3 : k * (a₁ * b₁) ≤ k * (a₂ * b₂) := Rat.mul_le_mul_of_nonneg_left (by grind) hk
   unfold circK; grind
+
+/-- Old name of `yield_range`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem bracket {k a₁ a₂ b₁ b₂ : Rat} (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
+    circK k a₁ b₁ ≤ circK k a₂ b₂ := by
+  intros; apply yield_range <;> assumption
 
 /-! ## Brennan's three: decline (NULL), unroll (lazy streams), swizzle
 
@@ -364,9 +377,9 @@ theorem probe {k : R} {P : R → Prop} (hP : ∀ a b, P (circK k a b) ↔ P a �
       · exact Or.inl h
       · exact Or.inr ⟨b, hb, h⟩
 
-/-- **probe the wall**: a chain lands on the wall −1/k (its slope 1 + k·x is 0) exactly when some piece does. Needs
+/-- **is_on_wall** (was probe the wall): a chain lands on the wall −1/k (its slope 1 + k·x is 0) exactly when some piece does. Needs
     values where a product is 0 only when a factor is (whole numbers, fractions), and 1 ≠ 0. -/
-theorem probe_wall {k : R} (hz : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h1 : (1 : R) ≠ 0) (l : List R) :
+theorem is_on_wall {k : R} (hz : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h1 : (1 : R) ≠ 0) (l : List R) :
     1 + k * fold k l = 0 ↔ ∃ a ∈ l, 1 + k * a = 0 := by
   refine probe (P := fun x => 1 + k * x = 0) (fun a b => ?_) ?_ l
   · show 1 + k * circK k a b = 0 ↔ _
@@ -378,6 +391,11 @@ theorem probe_wall {k : R} (hz : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h1
       · rw [h, Semiring.mul_zero]
   · show ¬ (1 + k * 0 = 0)
     rw [Semiring.mul_zero, Semiring.add_zero]; exact h1
+
+/-- Old name of `is_on_wall`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem probe_wall {k : R} (hz : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h1 : (1 : R) ≠ 0) (l : List R) :
+    1 + k * fold k l = 0 ↔ ∃ a ∈ l, 1 + k * a = 0 := by
+  intros; apply is_on_wall <;> assumption
 
 /-- **cut**: a chain is the chain of its first n pieces composed with the chain of the rest. -/
 theorem cut (k : R) (n : Nat) (l : List R) :
@@ -391,6 +409,6 @@ theorem cut_while (k : R) (p : R → Bool) (l : List R) :
   rw [fold_is_chain, fold_is_chain, fold_is_chain, ← fold_append, List.takeWhile_append_dropWhile]
 
 example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 :=
-  (probe_wall (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩
+  (is_on_wall (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩
 
 end Moves.Veneer

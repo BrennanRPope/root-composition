@@ -6,7 +6,7 @@
   Brennan, Dec 10, 2026: "Both" (build the showcase's three missing moves, then hull, push and bisect). These three
   were the likeliest picks of the surveys on page 9.2.5.1 (rounds 4 and 5).
 
-  * **hull** (query; Three.js `Curve`, Bézier control points): a weighted average with weights at least zero stays
+  * **yield_bound_by_hull** (query; was hull; Three.js `Curve`, Bézier control points): a weighted average with weights at least zero stays
     between its lowest and highest value, so a Bézier curve never leaves the band of its control points. This is the
     "curve never goes below a certain length" picture: put the floor under the control points and the whole curve
     clears it. De Casteljau's construction is repeated `lerp`, and `lerp t a b = a + t(b − a)` is an affine map
@@ -15,7 +15,7 @@
     multiplied by m. In the finite form of `morph` (page 9.2.5.1) angles are whole numbers on a circle of p, the loop
     is n points, and pushing multiplies each angle by m. The climb reads the same way: `wpow_lift` says climbing m
     times raises the stretch to the m-th power, which multiplies its angle by m.
-  * **bisect** (query; D3's bisector): a sampled curve that starts at or below zero and ends above it crosses zero
+  * **yield_crossing** (query; was bisect; D3's bisector): a sampled curve that starts at or below zero and ends above it crosses zero
     between two neighbouring samples, and halving finds the crossing.
 
   Core Lean 4 only (no mathlib, no `sorry`).
@@ -40,23 +40,31 @@ def wtot : List (Rat × Rat) → Rat
   | [] => 0
   | q :: l => q.1 + wtot l
 
-/-- **hull** (ceiling): weights at least zero and values at most M give Σ wᵢvᵢ ≤ M Σ wᵢ. -/
-theorem hull_above (M : Rat) : ∀ l : List (Rat × Rat), (∀ q ∈ l, 0 ≤ q.1 ∧ q.2 ≤ M) → wsum l ≤ M * wtot l
+/-- **yield_bound_by_hull** (ceiling): weights at least zero and values at most M give Σ wᵢvᵢ ≤ M Σ wᵢ. -/
+theorem yield_bound_by_hull (M : Rat) : ∀ l : List (Rat × Rat), (∀ q ∈ l, 0 ≤ q.1 ∧ q.2 ≤ M) → wsum l ≤ M * wtot l
   | [], _ => by simp [wsum, wtot]
   | q :: l, h => by
     have hq := h q (by simp)
-    have ih := hull_above M l (fun r hr => h r (by simp [hr]))
+    have ih := yield_bound_by_hull M l (fun r hr => h r (by simp [hr]))
     have : q.1 * q.2 ≤ q.1 * M := Rat.mul_le_mul_of_nonneg_left hq.2 hq.1
     simp only [wsum, wtot]; grind
 
-/-- **hull** (floor): weights at least zero and values at least M give M Σ wᵢ ≤ Σ wᵢvᵢ. -/
-theorem hull_below (M : Rat) : ∀ l : List (Rat × Rat), (∀ q ∈ l, 0 ≤ q.1 ∧ M ≤ q.2) → M * wtot l ≤ wsum l
+/-- Old name of `yield_bound_by_hull`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem hull_above (M : Rat) : ∀ l : List (Rat × Rat), (∀ q ∈ l, 0 ≤ q.1 ∧ q.2 ≤ M) → wsum l ≤ M * wtot l := by
+  intros; apply yield_bound_by_hull <;> assumption
+
+/-- **yield_bound_by_hull_below** (floor): weights at least zero and values at least M give M Σ wᵢ ≤ Σ wᵢvᵢ. -/
+theorem yield_bound_by_hull_below (M : Rat) : ∀ l : List (Rat × Rat), (∀ q ∈ l, 0 ≤ q.1 ∧ M ≤ q.2) → M * wtot l ≤ wsum l
   | [], _ => by simp [wsum, wtot]
   | q :: l, h => by
     have hq := h q (by simp)
-    have ih := hull_below M l (fun r hr => h r (by simp [hr]))
+    have ih := yield_bound_by_hull_below M l (fun r hr => h r (by simp [hr]))
     have : q.1 * M ≤ q.1 * q.2 := Rat.mul_le_mul_of_nonneg_left hq.2 hq.1
     simp only [wsum, wtot]; grind
+
+/-- Old name of `yield_bound_by_hull_below`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem hull_below (M : Rat) : ∀ l : List (Rat × Rat), (∀ q ∈ l, 0 ≤ q.1 ∧ M ≤ q.2) → M * wtot l ≤ wsum l := by
+  intros; apply yield_bound_by_hull_below <;> assumption
 
 /-- One step of de Casteljau: the point a fraction t of the way from a to b, y = mx + b with slope 1 − t in a. -/
 def lerp (t a b : Rat) : Rat := a + t * (b - a)
@@ -78,26 +86,36 @@ theorem bez2_weights {t : Rat} (h0 : 0 ≤ t) (h1 : t ≤ 1) :
   ⟨Rat.mul_nonneg (by grind) (by grind), Rat.mul_nonneg (Rat.mul_nonneg (by grind) h0) (by grind),
    Rat.mul_nonneg h0 h0⟩
 
-/-- **hull** on a Bézier curve (floor): if the three control values clear a floor M, so does the whole curve on
+/-- **yield_bound_by_hull_bezier_below**: on a Bézier curve (floor): if the three control values clear a floor M, so does the whole curve on
     0 ≤ t ≤ 1. -/
-theorem hull_bezier_below {M P₀ P₁ P₂ t : Rat} (h0 : 0 ≤ t) (h1 : t ≤ 1)
+theorem yield_bound_by_hull_bezier_below {M P₀ P₁ P₂ t : Rat} (h0 : 0 ≤ t) (h1 : t ≤ 1)
     (hP₀ : M ≤ P₀) (hP₁ : M ≤ P₁) (hP₂ : M ≤ P₂) : M ≤ bez2 P₀ P₁ P₂ t := by
   obtain ⟨e, w⟩ := bez2_wsum P₀ P₁ P₂ t
   obtain ⟨w₀, w₁, w₂⟩ := bez2_weights h0 h1
-  have := hull_below M [((1 - t) * (1 - t), P₀), (2 * t * (1 - t), P₁), (t * t, P₂)] (by
+  have := yield_bound_by_hull_below M [((1 - t) * (1 - t), P₀), (2 * t * (1 - t), P₁), (t * t, P₂)] (by
     intro q hq; simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
     rcases hq with rfl | rfl | rfl <;> exact ⟨by assumption, by assumption⟩)
   rw [w] at this; rw [e]; grind
 
-/-- **hull** on a Bézier curve (ceiling). -/
-theorem hull_bezier_above {M P₀ P₁ P₂ t : Rat} (h0 : 0 ≤ t) (h1 : t ≤ 1)
+/-- Old name of `yield_bound_by_hull_bezier_below`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem hull_bezier_below {M P₀ P₁ P₂ t : Rat} (h0 : 0 ≤ t) (h1 : t ≤ 1)
+    (hP₀ : M ≤ P₀) (hP₁ : M ≤ P₁) (hP₂ : M ≤ P₂) : M ≤ bez2 P₀ P₁ P₂ t := by
+  intros; apply yield_bound_by_hull_bezier_below <;> assumption
+
+/-- **yield_bound_by_hull_bezier**: on a Bézier curve (ceiling). -/
+theorem yield_bound_by_hull_bezier {M P₀ P₁ P₂ t : Rat} (h0 : 0 ≤ t) (h1 : t ≤ 1)
     (hP₀ : P₀ ≤ M) (hP₁ : P₁ ≤ M) (hP₂ : P₂ ≤ M) : bez2 P₀ P₁ P₂ t ≤ M := by
   obtain ⟨e, w⟩ := bez2_wsum P₀ P₁ P₂ t
   obtain ⟨w₀, w₁, w₂⟩ := bez2_weights h0 h1
-  have := hull_above M [((1 - t) * (1 - t), P₀), (2 * t * (1 - t), P₁), (t * t, P₂)] (by
+  have := yield_bound_by_hull M [((1 - t) * (1 - t), P₀), (2 * t * (1 - t), P₁), (t * t, P₂)] (by
     intro q hq; simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
     rcases hq with rfl | rfl | rfl <;> exact ⟨by assumption, by assumption⟩)
   rw [w] at this; rw [e]; grind
+
+/-- Old name of `yield_bound_by_hull_bezier`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem hull_bezier_above {M P₀ P₁ P₂ t : Rat} (h0 : 0 ≤ t) (h1 : t ≤ 1)
+    (hP₀ : P₀ ≤ M) (hP₁ : P₁ ≤ M) (hP₂ : P₂ ≤ M) : bez2 P₀ P₁ P₂ t ≤ M := by
+  intros; apply yield_bound_by_hull_bezier <;> assumption
 
 /-! ### push: a loop pushed through z ↦ zᵐ turns m times as often -/
 
@@ -136,14 +154,18 @@ example : turnSum 64 12 (fun i => 2 * [0, 5, 11, 16, 21, 27, 32, 37, 43, 48, 53,
 
 /-! ### bisect: a sign change is crossed between two neighbours -/
 
-/-- **bisect** (where): a sampled curve with f 0 ≤ 0 < f n crosses zero between some i and i + 1, with i < n. -/
-theorem bisect (f : Nat → Rat) : ∀ n, f 0 ≤ 0 → 0 < f n → ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1)
+/-- **yield_crossing** (was bisect; where): a sampled curve with f 0 ≤ 0 < f n crosses zero between some i and i + 1, with i < n. -/
+theorem yield_crossing (f : Nat → Rat) : ∀ n, f 0 ≤ 0 → 0 < f n → ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1)
   | 0, h0, hn => absurd hn (by grind)
   | n + 1, h0, hn => by
     by_cases h : f n ≤ 0
     · exact ⟨n, by omega, h, hn⟩
-    · obtain ⟨i, hi, h1, h2⟩ := bisect f n h0 (by grind)
+    · obtain ⟨i, hi, h1, h2⟩ := yield_crossing f n h0 (by grind)
       exact ⟨i, by omega, h1, h2⟩
+
+/-- Old name of `yield_crossing`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem bisect (f : Nat → Rat) : ∀ n, f 0 ≤ 0 → 0 < f n → ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1) := by
+  intros; apply yield_crossing <;> assumption
 
 /-- Halving search for the crossing between lo and hi (D3's bisector). `below i` says whether the sample at i is at
     or below zero; `fuel` bounds the number of halvings. -/
@@ -169,13 +191,19 @@ theorem crossAt_spec (below : Nat → Bool) : ∀ fuel lo hi, lo < hi → hi ≤
       · simp only [ite_true]
         exact crossAt_spec below fuel _ hi (by omega) (by omega) hm hh
 
-/-- **bisect** (how): for a sampled curve with f lo ≤ 0 < f hi, halving lands on a crossing. -/
-theorem bisect_find (f : Nat → Rat) {fuel lo hi : Nat} (h1 : lo < hi) (h2 : hi ≤ lo + fuel + 1) (hl : f lo ≤ 0)
+/-- **yield_crossing_find** (was bisect; how): for a sampled curve with f lo ≤ 0 < f hi, halving lands on a crossing. -/
+theorem yield_crossing_find (f : Nat → Rat) {fuel lo hi : Nat} (h1 : lo < hi) (h2 : hi ≤ lo + fuel + 1) (hl : f lo ≤ 0)
     (hh : 0 < f hi) :
     f (crossAt (fun i => decide (f i ≤ 0)) fuel lo hi) ≤ 0 ∧ 0 < f (crossAt (fun i => decide (f i ≤ 0)) fuel lo hi + 1) := by
   have := crossAt_spec (fun i => decide (f i ≤ 0)) fuel lo hi h1 h2 (by simp [hl]) (by simp; grind)
   simp only [decide_eq_true_eq, decide_eq_false_iff_not] at this
   exact ⟨this.1, by grind⟩
+
+/-- Old name of `yield_crossing_find`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem bisect_find (f : Nat → Rat) {fuel lo hi : Nat} (h1 : lo < hi) (h2 : hi ≤ lo + fuel + 1) (hl : f lo ≤ 0)
+    (hh : 0 < f hi) :
+    f (crossAt (fun i => decide (f i ≤ 0)) fuel lo hi) ≤ 0 ∧ 0 < f (crossAt (fun i => decide (f i ≤ 0)) fuel lo hi + 1) := by
+  intros; apply yield_crossing_find <;> assumption
 
 /-- The cubic x³ − 2 sampled at x = i/8 (so 512 times it is i³ − 1024) changes sign between 1.25 and 1.375: the
     cube root of 2 is 1.26. -/

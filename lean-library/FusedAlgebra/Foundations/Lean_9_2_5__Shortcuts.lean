@@ -22,16 +22,16 @@
   Brennan, later the same night: "Let's add the shortcuts to our proof language and give them good names", and
   "I thought we were building our pieces as atomic moves". Four more, all as moves over fractions:
 
-  * **join** (`join_above`, `join_below`): the chain bound with any bound per link, not only its exact size.
+  * **yield_bound_by_join** (`yield_bound_by_join`, `yield_bound_by_join_below`; formerly join, `join_above`, `join_below`): the chain bound with any bound per link, not only its exact size.
   * **split** (`size2_cmul`, `turn_cmul`): a number as turn and stretch; stretches multiply and turns compose by
     multiplying arrows, so no logarithm is needed. Split, then join, is the Lee–Yang page's "lift-and-join".
   * **bend** (`bend_double`, `bend_relative`, `bend_from_turn`): curvature = stretch × cos(2 × turn), with a turn
     written as its arrow (c, s), so cos(2 × turn) = c² − s²; a bound on the turn bounds the curvature.
-  * **is unimodal** (`IsUnimodal`, `is_unimodal`) and **bound by peak** (`bound_by_peak`): a turn that moves one
+  * **is unimodal** (`IsUnimodal`, `is_unimodal`) and **yield bound by peak** (`yield_bound_by_peak`): a turn that moves one
     way passes the test, and then the values rise to one peak and fall, in steps. (First one move, "one hump".)
 
   What stays outside core Lean is calculus about particular functions (that sinh along a ray has this curvature,
-  or the derivative version of bound by peak), which needs the real numbers.
+  or the derivative version of yield bound by peak), which needs the real numbers.
 
   Core Lean 4 only (no mathlib, no `sorry`).
 -/
@@ -183,14 +183,14 @@ end ChainBound
 section Join
 variable {R : Type} [CommRing R]
 
-/-- **join, from above**: links x with bounds e (n(x) ≤ e): the chain of the links is at most the bounds joined
+/-- **yield_bound_by_join** (from above): links x with bounds e (n(x) ≤ e): the chain of the links is at most the bounds joined
     at k = 1. -/
-theorem join_above (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1 ≤ p.2) →
+theorem yield_bound_by_join (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1 ≤ p.2) →
     0 ≤ chain (1 : Rat) (l.map Prod.snd) ∧ N.n (chain 1 (l.map Prod.fst)) ≤ chain (1 : Rat) (l.map Prod.snd)
   | [], _ => by simp only [chain, List.map_nil]; rw [N.zero]; exact ⟨Rat.le_refl, Rat.le_refl⟩
   | p :: l, hl => by
     have hp : N.n p.1 ≤ p.2 := hl p (List.mem_cons_self ..)
-    have ⟨h0, ih⟩ := join_above N l (fun q hq => hl q (List.mem_cons_of_mem p hq))
+    have ⟨h0, ih⟩ := yield_bound_by_join N l (fun q hq => hl q (List.mem_cons_of_mem p hq))
     simp only [chain, List.map_cons]; unfold circK
     have hn := N.nonneg p.1
     have e1 := N.add_le (p.1 + chain 1 (l.map Prod.fst)) (1 * p.1 * chain 1 (l.map Prod.fst))
@@ -202,15 +202,20 @@ theorem join_above (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1
     have hnn := Rat.mul_nonneg (show 0 ≤ p.2 by grind) h0
     constructor <;> grind
 
-/-- **join, from below**: if every bound is at most 1, the size of 1 + chain is at least 1 − (the bounds joined
+/-- Old name of `yield_bound_by_join`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem join_above (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1 ≤ p.2) →
+    0 ≤ chain (1 : Rat) (l.map Prod.snd) ∧ N.n (chain 1 (l.map Prod.fst)) ≤ chain (1 : Rat) (l.map Prod.snd) := by
+  intros; apply yield_bound_by_join <;> assumption
+
+/-- **yield_bound_by_join_below** (from below): if every bound is at most 1, the size of 1 + chain is at least 1 − (the bounds joined
     at k = −1), and that lower bound is never negative. -/
-theorem join_below (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1 ≤ p.2 ∧ p.2 ≤ 1) →
+theorem yield_bound_by_join_below (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1 ≤ p.2 ∧ p.2 ≤ 1) →
     0 ≤ 1 - chain (-1 : Rat) (l.map Prod.snd) ∧
       1 - chain (-1 : Rat) (l.map Prod.snd) ≤ N.n (1 + chain 1 (l.map Prod.fst))
   | [], _ => by simp only [chain, List.map_nil]; rw [show (1 : R) + 0 = 1 by grind, N.one]; grind
   | p :: l, hl => by
     have ⟨hp, hp1⟩ := hl p (List.mem_cons_self ..)
-    have ⟨h0, ih⟩ := join_below N l (fun q hq => hl q (List.mem_cons_of_mem p hq))
+    have ⟨h0, ih⟩ := yield_bound_by_join_below N l (fun q hq => hl q (List.mem_cons_of_mem p hq))
     simp only [chain, List.map_cons]
     have sR := stretch_compose (-1 : Rat) p.2 (chain (-1) (l.map Prod.snd))
     have sL := stretch_compose (1 : R) p.1 (chain 1 (l.map Prod.fst))
@@ -221,6 +226,12 @@ theorem join_below (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1
     have hm := mul_le_mul' (show 0 ≤ 1 - p.2 by grind) h0 (show 1 - p.2 ≤ N.n (1 + p.1) by grind) ih
     have hnn := Rat.mul_nonneg (show 0 ≤ 1 - p.2 by grind) h0
     constructor <;> grind
+
+/-- Old name of `yield_bound_by_join_below`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem join_below (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1 ≤ p.2 ∧ p.2 ≤ 1) →
+    0 ≤ 1 - chain (-1 : Rat) (l.map Prod.snd) ∧
+      1 - chain (-1 : Rat) (l.map Prod.snd) ≤ N.n (1 + chain 1 (l.map Prod.fst)) := by
+  intros; apply yield_bound_by_join_below <;> assumption
 
 end Join
 
@@ -258,12 +269,12 @@ theorem bend_from_turn (stretch c s c₀ : Rat) (hst : 0 ≤ stretch) (hu : c * 
 
 end Bend
 
-/-! ## 5. is unimodal, bound by peak: a one-way turn gives one peak
+/-! ## 5. is unimodal, yield bound by peak: a one-way turn gives one peak
 
   The Lee–Yang page used this on both sides of the saddle: the slope has the sign of the cosine of a turn that only
   moves one way, so the slope changes sign at most once, and the function rises to one peak and then only falls.
   Brennan, Dec 10, 2026: move names "should be a verb", and "Split it that way": a test, **is unimodal** (the slope
-  changes sign at most once, which a one-way turn guarantees), and a step that uses it, **bound by peak** (rise
+  changes sign at most once, which a one-way turn guarantees), and a step that uses it, **yield bound by peak** (rise
   before, fall after). The two were first one move called "one hump" (`one_sign_change`, `one_hump`).
   Here in steps (values Sᵢ, slopes dᵢ = Sᵢ₊₁ − Sᵢ); the version with derivatives needs the mean value theorem
   (Mathlib). The cosine's sign is written as a threshold T on the turn. -/
@@ -316,17 +327,63 @@ theorem rises_before (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i)
   have := key (j + 1 - i) (by omega)
   rwa [Nat.add_sub_cancel' (by omega)] at this
 
-/-- **bound by peak**: if the slopes pass the test, the values rise up to the last positive slope and fall after
+/-- **yield bound by peak**: if the slopes pass the test, the values rise up to the last positive slope and fall after
     the first slope that isn't positive, so the peak bounds them all. (Formerly `one_hump`, the other half.) -/
-theorem bound_by_peak (d S : Nat → Rat) (hu : IsUnimodal d) (hS : ∀ i, S (i + 1) = S i + d i) :
+theorem yield_bound_by_peak (d S : Nat → Rat) (hu : IsUnimodal d) (hS : ∀ i, S (i + 1) = S i + d i) :
     (∀ j, 0 < d j → ∀ i, i ≤ j → S i ≤ S (j + 1)) ∧ (∀ i, d i ≤ 0 → ∀ n, S (i + n) ≤ S i) :=
   ⟨rises_before S d hS hu, falls_after S d hS hu⟩
 
-/-- The two together, as the Lee–Yang page uses them: a one-way turn, then bound by peak. -/
+/-- The two together, as the Lee–Yang page uses them: a one-way turn, then yield bound by peak. -/
 example (t d S : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1)) (hd : ∀ i, 0 < d i ↔ t i < T)
     (hS : ∀ i, S (i + 1) = S i + d i) :
     (∀ j, 0 < d j → ∀ i, i ≤ j → S i ≤ S (j + 1)) ∧ (∀ i, d i ≤ 0 → ∀ n, S (i + n) ≤ S i) :=
-  bound_by_peak d S (is_unimodal t d T ht hd) hS
+  yield_bound_by_peak d S (is_unimodal t d T ht hd) hS
+
+/-! ### is end peaked, yield bound by end (candidates, Dec 10, 2026)
+
+  Brennan's naming scheme, Dec 10 (call): `is_` for a yes-or-no test, `yield_` for a move that changes no shape and
+  hands back a proved fact to assemble later, a plain verb for a move that changes the shape. The mirror of the pair
+  above: when the slopes change sign at most once, from falling to rising, the values sink to a valley and climb out,
+  so the largest value sits at an end of the range, and the larger end bounds the whole range. -/
+
+/-- The valley test on slopes: once a slope isn't negative, no later slope is. -/
+def IsValley (d : Nat → Rat) : Prop := ∀ i j, i ≤ j → 0 ≤ d i → 0 ≤ d j
+
+/-- The largest value of S on a ≤ i ≤ b sits at an end: every value is at most one of the two end values. -/
+def IsEndPeaked (S : Nat → Rat) (a b : Nat) : Prop := ∀ i, a ≤ i → i ≤ b → S i ≤ S a ∨ S i ≤ S b
+
+/-- **is end peaked**: values whose slopes pass the valley test have their largest value at an end of any range. -/
+theorem is_end_peaked (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i) (hv : IsValley d) (a b : Nat) :
+    IsEndPeaked S a b := by
+  intro i hai hib
+  by_cases h : 0 ≤ d i
+  · right
+    have key : ∀ n, S i ≤ S (i + n) := by
+      intro n; induction n with
+      | zero => exact Rat.le_refl
+      | succ n ih =>
+        have := hv i (i + n) (Nat.le_add_right i n) h
+        rw [← Nat.add_assoc, hS]; grind
+    have := key (b - i); rwa [Nat.add_sub_cancel' hib] at this
+  · left
+    have neg : ∀ m, m ≤ i → d m < 0 := fun m hm => by
+      by_cases hm' : 0 ≤ d m
+      · exact absurd (hv m i hm hm') h
+      · grind
+    have key : ∀ n, a + n ≤ i → S (a + n) ≤ S a := by
+      intro n; induction n with
+      | zero => intro _; exact Rat.le_refl
+      | succ n ih =>
+        intro hn
+        have := neg (a + n) (by omega)
+        rw [← Nat.add_assoc, hS]; have := ih (by omega); grind
+    have := key (i - a) (by omega); rwa [Nat.add_sub_cancel' hai] at this
+
+/-- **yield bound by end**: after the test, a bound at both ends bounds the whole range. -/
+theorem yield_bound_by_end {S : Nat → Rat} {a b : Nat} {M : Rat} (he : IsEndPeaked S a b) (ha : S a ≤ M)
+    (hb : S b ≤ M) : ∀ i, a ≤ i → i ≤ b → S i ≤ M := by
+  intro i h1 h2
+  rcases he i h1 h2 with h | h <;> grind
 
 end Unimodal
 

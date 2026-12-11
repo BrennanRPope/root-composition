@@ -139,9 +139,9 @@ theorem geometric_plain (m : Int) : ∀ n, (m - 1) * geo m n = m ^ n - 1
   In moves: ac + bd is the first part of z·conj(w) for z = (a, b), w = (c, d) (the relative turn, **bend**'s
   `relative_turn`), and sizes multiply (**split**). A first part squared is at most the whole size². -/
 
-/-- Move chain: split the size of z·conj(w), read its first part as the relative turn, drop the second part. -/
+/-- Move chain: split the size of z·conj(w), read its first part as the relative turn, bound the part by the whole (yield_part_bound). -/
 theorem cauchy_schwarz (a b c d : Rat) : (a * c + b * d) * (a * c + b * d) ≤ (a * a + b * b) * (c * c + d * d) := by
-  have h := drop_size (cmul (a, b) (conj (c, d)))
+  have h := yield_part_bound_size (cmul (a, b) (conj (c, d)))
   rw [size2_cmul, relative_turn] at h
   unfold size2 conj at h; simp only at h; grind
 
@@ -152,13 +152,13 @@ theorem cauchy_schwarz_plain (a b c d : Rat) :
 
 /-! ### 6. AM–GM for two numbers: 4ab ≤ (a + b)²
 
-  In moves: a is a root of X² − (a + b)X + ab, so **discriminate** reads 4ab ≤ (a + b)² off it. The first version of
+  In moves: a is a root of X² − (a + b)X + ab, so **yield_bound_by_discriminant** reads 4ab ≤ (a + b)² off it. The first version of
   this page (Dec 10) had no move for this and named the missing one; it is now built (page 9.2.5.2, Missing). On the
   operation the same move says the stretch of a ∘ₖ b is at most a quarter of the square of the two stretches' sum
-  (`discriminate_stretch`). -/
+  (`yield_bound_by_discriminant_stretch`). -/
 
-/-- Move: discriminate at the root a. -/
-theorem am_gm (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := discriminate (x := a) (by grind)
+/-- Move: yield_bound_by_discriminant at the root a. -/
+theorem am_gm (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := yield_bound_by_discriminant (x := a) (by grind)
 
 theorem am_gm_plain (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := by
   have := sq_nonneg (a - b); grind

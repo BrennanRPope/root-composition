@@ -29,6 +29,11 @@ import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Animate
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Curves
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Roots
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Brouwer
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Jensen
+import FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros
 
 namespace Moves.Examples
 
@@ -99,8 +104,8 @@ example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := stret
 -- move: compose rules | camera | move | Moves.compose_assoc, Moves.compose_comm, Moves.compose_zero
 example (k a b : Int) : circK k a b = circK k b a := compose_comm k a b
 
--- move: undo test | query | move | Moves.undoes_iff
-example (k a a' : Int) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = Aff.id := undoes_iff k a a'
+-- move: is undo | query | move | Moves.is_undo, Moves.undoes_iff
+example (k a a' : Int) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = Aff.id := is_undo k a a'
 
 -- move: turn | camera | move | Moves.turn_turn, Moves.lift_turn, def:turn
 example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := turn_turn k c d v
@@ -129,8 +134,9 @@ example (k a b : Int) (h : lift k a = lift k b) : a = b := test_after_eq (lift_k
 
 -- The shortcuts (page 9.2.5, Shortcuts).
 
--- move: join | query | shortcut | Moves.Shortcuts.chain_bound, Moves.Shortcuts.join_above, Moves.Shortcuts.join_below
-example (N : Size Int) (l : List Int) : N.n (chain 1 l) ≤ chain (1 : Rat) (l.map N.n) := chain_bound N l
+-- move: yield bound by join | query | shortcut | Moves.Shortcuts.yield_bound_by_join, Moves.Shortcuts.yield_bound_by_join_below, Moves.Shortcuts.chain_bound, Moves.Shortcuts.join_above, Moves.Shortcuts.join_below
+example (N : Size Int) (l : List (Int × Rat)) (hl : ∀ p ∈ l, N.n p.1 ≤ p.2) :
+    N.n (chain 1 (l.map Prod.fst)) ≤ chain (1 : Rat) (l.map Prod.snd) := (yield_bound_by_join N l hl).2
 
 -- move: split | both | shortcut | Moves.Shortcuts.size2_cmul, Moves.Shortcuts.turn_cmul, Moves.Shortcuts.relative_turn
 example (z w : Rat × Rat) : size2 (cmul z w) = size2 z * size2 w := size2_cmul z w
@@ -142,15 +148,26 @@ example (r c s : Rat) : (r * c) * (r * c) - (r * s) * (r * s) = r * r * cos2 c s
 example (t d : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1)) (hd : ∀ i, 0 < d i ↔ t i < T) :
     IsUnimodal d := is_unimodal t d T ht hd
 
--- move: bound by peak | query | shortcut | Moves.Shortcuts.bound_by_peak
+-- move: yield bound by peak | query | shortcut | Moves.Shortcuts.yield_bound_by_peak
 example (d S : Nat → Rat) (hu : IsUnimodal d) (hS : ∀ i, S (i + 1) = S i + d i) (i n : Nat) (hi : d i ≤ 0) :
-    S (i + n) ≤ S i := (bound_by_peak d S hu hS).2 i hi n
+    S (i + n) ≤ S i := (yield_bound_by_peak d S hu hS).2 i hi n
+
+-- move: is end peaked | query | candidate | Moves.Shortcuts.is_end_peaked, def:IsEndPeaked, def:IsValley
+example (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i) (hv : IsValley d) (a b : Nat) : IsEndPeaked S a b :=
+  is_end_peaked S d hS hv a b
+
+-- move: yield bound by end | query | candidate | Moves.Shortcuts.yield_bound_by_end
+example (S : Nat → Rat) (a b : Nat) (M : Rat) (he : IsEndPeaked S a b) (ha : S a ≤ M) (hb : S b ≤ M) (i : Nat)
+    (h1 : a ≤ i) (h2 : i ≤ b) : S i ≤ M := yield_bound_by_end he ha hb i h1 h2
 
 -- move: GROUP BY | query | shortcut | Moves.Borrowed.chain_groupBy, def:layers
 example (k : Int) (l : List Int) : chain k l = layers k l l.length := chain_groupBy k l
 
--- move: swap across | camera | shortcut | Moves.Borrowed.swap_across, Moves.Borrowed.comm_iff_cross
-example (f g : Aff Int) : f ⊚ g = g ⊚ f ↔ cross (arrow f) (arrow g) = 0 := comm_iff_cross f g
+-- move: swap across | camera | shortcut | Moves.Borrowed.swap_across
+example (f g : Aff Int) : Aff.comp f g = Aff.comp ⟨1, cross (arrow f) (arrow g)⟩ (Aff.comp g f) := swap_across f g
+
+-- move: is commuting | query | shortcut | Moves.Borrowed.is_commuting, Moves.Borrowed.comm_iff_cross
+example (f g : Aff Int) : f ⊚ g = g ⊚ f ↔ cross (arrow f) (arrow g) = 0 := is_commuting f g
 
 -- The candidates from 9.2.5.1, likeliest first, then Brennan's three.
 
@@ -179,35 +196,35 @@ example (k a b c d : Int) : fold k (zip k [a, b] [c, d]) = circK k (fold k [a, b
 example (k : Rat) (l : List Rat) (hl : ∀ a ∈ l, 1 + k * a ≠ 0) : 1 + k * chain k l ≠ 0 :=
   guard_fold (guard_off_wall k) l hl
 
--- move: clamp | query | candidate | Moves.Borrowed.guard_chance
+-- move: yield chance range | query | candidate | Moves.Borrowed.yield_chance_range, Moves.Borrowed.guard_chance
 example (l : List Rat) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : 0 ≤ chain (-1) l ∧ chain (-1) l ≤ 1 :=
-  guard_fold guard_chance l hl
+  guard_fold yield_chance_range l hl
 
 -- move: scan | query | candidate | Moves.Veneer.scan_guard, Moves.Veneer.scan_guard', def:scan
 example (l : List Rat) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : ∀ x ∈ scan (-1) l, 0 ≤ x ∧ x ≤ 1 :=
-  scan_guard' guard_chance l hl
+  scan_guard' yield_chance_range l hl
 
 -- move: unnest | camera | candidate | Moves.Veneer.unnest_fold, Moves.Veneer.unnest_blocks, def:unnest
 example (k a b c d e : Int) : fold k (unnest id [[a, b], [c], [d, e]]) = fold k [fold k [a, b], fold k [c], fold k [d, e]] :=
   unnest_fold k id _
 
--- move: probe | query | candidate | Moves.Veneer.probe, Moves.Veneer.probe_wall
+-- move: is on wall | query | candidate | Moves.Veneer.is_on_wall, Moves.Veneer.probe, Moves.Veneer.probe_wall
 example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 :=
-  (probe_wall (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩
+  (is_on_wall (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩
 
 -- move: cut | camera | candidate | Moves.Veneer.cut, Moves.Veneer.cut_while
 example (k a b c d : Int) : fold k [a, b, c, d] = circK k (fold k [a, b]) (fold k [c, d]) :=
   cut k 2 _
 
--- move: pin | query | candidate | Moves.Borrowed.pin
-example (k a : Rat) (hk : k ≠ 0) : (lift k a).apply (-1 / k) = -1 / k := pin k a hk
+-- move: yield wall fixed | query | candidate | Moves.Borrowed.yield_wall_fixed, Moves.Borrowed.pin
+example (k a : Rat) (hk : k ≠ 0) : (lift k a).apply (-1 / k) = -1 / k := yield_wall_fixed k a hk
 
 -- move: defer | camera | candidate | Moves.Borrowed.defer_solve, Moves.Borrowed.defer_compose, Moves.Borrowed.defer_reads, def:applyH, def:solveH
 example (f : Aff Int) (c : Int) : applyH f (solveH f c) = (f.m * c, f.m) := defer_solve f c
 
--- move: bracket | query | candidate | Moves.Borrowed.bracket
+-- move: yield range | query | candidate | Moves.Borrowed.yield_range, Moves.Borrowed.bracket
 example (k a₁ a₂ b₁ b₂ : Rat) (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
-    circK k a₁ b₁ ≤ circK k a₂ b₂ := bracket hk ha hb h₁ h₂
+    circK k a₁ b₁ ≤ circK k a₂ b₂ := yield_range hk ha hb h₁ h₂
 
 -- move: halve | camera | candidate | Moves.Borrowed.halve
 example (k h a : Int) (hh : circK k h h = a) (n : Nat) : wpow k h (2 * n) = wpow k a n := halve hh n
@@ -231,29 +248,79 @@ example (a b : Int) : 2 * circK 6 a b = circK 3 (2 * a) (2 * b) := zoom 6 3 2 a 
 -- move: unwrap | camera | candidate | Moves.Animate.unwrap, Moves.Animate.unwrap_walk, def:shortStep
 example : shortStep 12 (13 % 12 - 11 % 12) = 13 - 11 := unwrap (by decide) (by decide)
 
--- move: morph | query | candidate | Moves.Animate.morph, Moves.Animate.morph_frames, def:turnSum
+-- move: morph | query | move | Moves.Animate.morph, Moves.Animate.morph_frames, def:turnSum
 example (p : Int) (n : Nat) (P Q : Nat → Int) (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q)
     (hL : Leash p n P Q) : turnSum p n Q = turnSum p n P := morph hp hP hQ hL
 
--- move: drop | query | candidate | Moves.Missing.drop, Moves.Missing.drop_size
-example (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := Moves.Missing.drop_size z
+-- move: yield part bound | query | candidate | Moves.Missing.yield_part_bound, Moves.Missing.yield_part_bound_size, Moves.Missing.drop, Moves.Missing.drop_size
+example (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := Moves.Missing.yield_part_bound_size z
 
--- move: discriminate | query | candidate | Moves.Missing.discriminate, Moves.Missing.discriminate_above, Moves.Missing.discriminate_stretch
-example (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := Moves.Missing.discriminate (x := a) (by grind)
+-- move: yield bound by discriminant | query | move | Moves.Missing.yield_bound_by_discriminant, Moves.Missing.yield_bound_by_discriminant_above, Moves.Missing.yield_bound_by_discriminant_stretch, Moves.Missing.discriminate, Moves.Missing.discriminate_above, Moves.Missing.discriminate_stretch
+example (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := Moves.Missing.yield_bound_by_discriminant (x := a) (by grind)
 
--- move: descent | rule | candidate | Moves.Missing.descent, Moves.Missing.descent_pos
+-- move: descent | rule | move | Moves.Missing.descent, Moves.Missing.descent_pos
 example (P : Nat → Prop) (h : ∀ n, P n → ∃ m, m < n ∧ P m) (n : Nat) : ¬ P n := Moves.Missing.descent h n
 
--- move: hull | query | candidate | Moves.Curves.hull_above, Moves.Curves.hull_below, Moves.Curves.hull_bezier_below, Moves.Curves.hull_bezier_above, def:bez2
+-- move: yield bound by hull | query | move | Moves.Curves.yield_bound_by_hull, Moves.Curves.yield_bound_by_hull_below, Moves.Curves.yield_bound_by_hull_bezier_below, Moves.Curves.yield_bound_by_hull_bezier, Moves.Roots.yield_bound_by_hull_step, Moves.Curves.hull_above, Moves.Curves.hull_below, Moves.Curves.hull_bezier_below, Moves.Curves.hull_bezier_above, def:bez2
 example (t : Rat) (h0 : 0 ≤ t) (h1 : t ≤ 1) : 1 ≤ Moves.Curves.bez2 2 1 3 t :=
-  Moves.Curves.hull_bezier_below h0 h1 (by decide) (by decide) (by decide)
+  Moves.Curves.yield_bound_by_hull_bezier_below h0 h1 (by decide) (by decide) (by decide)
 
 -- move: push | camera | candidate | Moves.Curves.push
 example (p m : Int) (n : Nat) (P : Nat → Int) (h : ∀ i < n, Small p (m * shortStep p (P ((i + 1) % n) - P (i % n)))) :
     turnSum p n (fun i => m * P i) = m * turnSum p n P := Moves.Curves.push P h
 
--- move: bisect | query | candidate | Moves.Curves.bisect, Moves.Curves.bisect_find, def:crossAt
+-- move: yield crossing | query | candidate | Moves.Curves.yield_crossing, Moves.Curves.yield_crossing_find, Moves.Curves.bisect, Moves.Curves.bisect_find, def:crossAt
 example (f : Nat → Rat) (n : Nat) (h0 : f 0 ≤ 0) (hn : 0 < f n) : ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1) :=
-  Moves.Curves.bisect f n h0 hn
+  Moves.Curves.yield_crossing f n h0 hn
+
+-- Round 3 of the showcase (Gauss–Lucas and the fundamental theorem's leash, page 9.2.5.2).
+
+-- move: yield root of zero | query | candidate | Moves.Roots.yield_root_of_zero, def:P
+example (w : Rat × Rat) (l : List (Rat × Rat)) (h : Moves.Roots.P l w = (0, 0)) : ∃ r ∈ l, w = r :=
+  Moves.Roots.yield_root_of_zero l w h
+
+-- move: yield bound by triangle | query | move | Moves.Roots.yield_bound_by_triangle
+example (a b : Rat × Rat) (ha : size2 a ≤ 1 * 1) (hb : size2 b ≤ 2 * 2) : size2 (Moves.Roots.cadd a b) ≤ 3 * 3 := by
+  have := Moves.Roots.yield_bound_by_triangle (A := 1) (B := 2) (by decide) (by decide) ha hb; grind
+
+-- move: yield within 45 | query | move | Moves.Roots.yield_within_45
+example (P Q : Rat × Rat) (hP : 0 < size2 P) (h : 2 * size2 (Moves.Roots.csub Q P) < size2 P) :
+    0 < Moves.Roots.dot P Q := (Moves.Roots.yield_within_45 hP h).1
+
+-- move: differentiate | camera | candidate | Moves.Roots.deriv_check, def:D
+example (l : List (Rat × Rat)) (w h : Rat × Rat) :
+    Moves.Roots.P l (Moves.Roots.cadd w h) = Moves.Roots.cadd (Moves.Roots.cadd (Moves.Roots.P l w)
+      (cmul h (Moves.Roots.D l w))) (cmul (cmul h h) (Moves.Roots.E l w h)) := Moves.Roots.deriv_check l w h
+
+-- move: yield near octant | query | move | Moves.Rouche.yield_near_octant, Moves.Rouche.near_of_within, Moves.Rouche.oct_rot, def:oct, def:Near
+example (P Q : Rat × Rat) (hP : ¬(P.1 = 0 ∧ P.2 = 0)) (hQ : ¬(Q.1 = 0 ∧ Q.2 = 0)) (h : Moves.Rouche.Near P Q) :
+    Moves.Animate.Small 8 (Moves.Animate.shortStep 8 (Moves.Rouche.oct Q - Moves.Rouche.oct P)) :=
+  Moves.Rouche.yield_near_octant hP hQ h
+
+-- move: blend | camera | move | Moves.Rouche.blend_near, Moves.Rouche.blend_zero, Moves.Rouche.blend_last, def:blend, def:Room
+example (N j : Nat) (A B : Rat × Rat) (hj : j < N) (hd : 0 < Moves.Roots.dot A B) (hR : Moves.Rouche.Room N A B) :
+    Moves.Rouche.Near (Moves.Rouche.blend N j A B) (Moves.Rouche.blend N (j + 1) A B) :=
+  Moves.Rouche.blend_near hj hd hR
+
+-- move: yield no turns | query | move | Moves.Rouche.yield_no_turns
+example (n : Nat) (k : Int) : Moves.Animate.turnSum 8 n (fun _ => k) = 0 := Moves.Rouche.yield_no_turns (by decide) n k
+
+-- move: yield bound by line | query | candidate | Moves.Jensen.yield_bound_by_line, Moves.Jensen.wsum_line, def:mapv
+example : 2 * Moves.Curves.wsum [(1, 3), (1, 7)] + (-1) * Moves.Curves.wtot [(1, 3), (1, 7)] ≤ Moves.Curves.wsum (Moves.Jensen.mapv (fun x => x * x) [(1, 3), (1, 7)]) :=
+  Moves.Jensen.yield_bound_by_line (fun x => x * x) 2 (-1) _ (by decide) (fun q _ => by have := Moves.Missing.sq_nonneg (q.2 - 1); grind)
+
+-- move: yield turns add | query | move | Moves.RoucheZeros.yield_turns_add, Moves.RoucheZeros.oct_mul, Moves.RoucheZeros.oct_mul_zero, def:NZ
+example : Moves.Animate.turnSum 8 16 (Moves.Rouche.reading (fun i => Moves.Shortcuts.cmul (Moves.Rouche.sqLoop i) (Moves.Rouche.sqLoop i))) = 16 := by
+  rw [Moves.RoucheZeros.yield_turns_add (by unfold Moves.RoucheZeros.NZ; decide +kernel) (by unfold Moves.RoucheZeros.NZ; decide +kernel)
+    (by decide +kernel) (by decide +kernel)]; decide
+
+-- move: yield zero count by leash | query | candidate | Moves.RoucheZeros.yield_zero_count_by_leash, def:winding, def:TailsFine
+example : Moves.RoucheZeros.lf.countP (fun r => Moves.RoucheZeros.winding 64 Moves.Rouche.sq64 r = 8) = 2 := by
+  rw [Moves.RoucheZeros.yield_zero_count_by_leash (n := 64) (z := Moves.Rouche.sq64) (lf := Moves.RoucheZeros.lf) (lg := Moves.RoucheZeros.lg)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by unfold Moves.RoucheZeros.NZ; decide +kernel) (by unfold Moves.RoucheZeros.NZ; decide +kernel) (by decide +kernel) (by decide +kernel)
+    ⟨by decide +kernel, by decide +kernel, by decide +kernel, trivial⟩
+    ⟨by decide +kernel, by decide +kernel, by decide +kernel, trivial⟩ (by decide +kernel) (by decide +kernel)]
+  decide +kernel
 
 end Moves.Examples

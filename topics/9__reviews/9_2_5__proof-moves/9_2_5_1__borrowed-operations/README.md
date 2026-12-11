@@ -23,6 +23,11 @@ core Lean, no `sorry`): fuse, guard, clamp, pin, defer, bracket, halve, decline 
 swizzle, with GROUP BY and swap across from the earlier round and map, filter, fold, zip and scan as a thin veneer
 over Lean's list functions. Each has a use count and an example in the generated table on [9.2.5](../README.md), and
 `try_moves` tries every one. The rule for admitting a move is on 9.2.5.
+Under the naming scheme, clamp, pin, bracket and probe are now **yield chance range**, **yield wall fixed**, **yield range** and **is on wall** (renamed Dec 10, Brennan: "Rename all"; old names kept as aliases, see [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft)).
+
+**Names (Dec 10, evening).** Brennan's naming scheme is on [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft):
+`is_` for yes-or-no tests, `yield_` for moves that change no shape and hand back a proved fact, plain verbs for
+moves that change the shape. Renames of the moves on this page wait for his yes.
 
 **Dec 10, later: hull, push and bisect are built** (Brennan: "Both", with the showcase's three missing moves first).
 See [Built: hull, push and bisect](#built-hull-push-and-bisect-dec-10) below.
@@ -170,7 +175,7 @@ Reverse, a record's `with`).
 | Union, Intersect, Except | set union, intersection, difference | the cube and inclusion–exclusion ([0.1.2](../../../0__trunk/0_1_2__boolean-lattice/README.md)); dial −1 is the chance of a union |
 | All | does every item pass a test | **guard** (`guard_fold`): a test that holds at 0 and survives the operation holds for the chain |
 | Repeat, then Aggregate | combine n copies | **climb** |
-| Max, MaxBy | the largest item | **bound by peak** |
+| Max, MaxBy | the largest item | **yield bound by peak** |
 | Sum, Count | add up; count | `fold` on dial 0 (Count is the sum of ones) |
 | FirstOrDefault, DefaultIfEmpty, `??` | give a stand-in value when there is none | replaced by **decline**, which returns "no value" instead of a made-up one (the no-junk-values idea) |
 | record value equality | two records are equal when every field is | `Aff.ext'`: two lines are equal when slope and intercept are (page 0.7); also **by_lift** |
@@ -184,7 +189,7 @@ Reverse, a record's `with`).
 |---|---|---|---|
 | 1 | SelectMany (flatMap; Chunk and Java's flatMap are the same): **built as `unnest`** (below) | a chain of chains is one chain: compose each block, then compose the results, equals composing everything at once | yes: block-by-block arguments (inclusion–exclusion by groups of events) in one statement; a short induction on `fold_append` |
 | 2 | Any (with the wall): **built as `probe`** (below) | the chain lands on the wall −1/k exactly when some element does, because its slope is the product of the slopes and a product is 0 only when a factor is | yes: one global statement in place of checking each element; needs no zero divisors (whole numbers, fractions) |
-| 3 | Take and Skip; TakeWhile and SkipWhile: **built as `cut`** (below) | cut a chain at any point: chain = chain of the first part ∘ chain of the rest; TakeWhile cuts where a test first fails, such as the rising part of a one-peak list | yes: proofs that go "up to the peak, then after" (is unimodal, bound by peak) cut the chain once, globally |
+| 3 | Take and Skip; TakeWhile and SkipWhile: **built as `cut`** (below) | cut a chain at any point: chain = chain of the first part ∘ chain of the rest; TakeWhile cuts where a test first fails, such as the rising part of a one-peak list | yes: proofs that go "up to the peak, then after" (is unimodal, yield bound by peak) cut the chain once, globally |
 | 4 | Partition (Java's partitioningBy, Kotlin's partition; in LINQ a GroupBy on true and false) | on one dial, a chain is the chain of the items that pass composed with the chain of those that fail | yes: separate positive and negative terms, or events and non-events, in one step |
 | 5 | OrderBy and Reverse | on one dial, any reordering of a chain gives the same value (`circ_ac` does this for a fixed number of items; this would do it for n). Across dials order matters, and undoing a chain is the reversed chain of undos (**shrink**) | maybe: needs Lean's list permutations, which core Lean has |
 | 6 | a record's `with` expression | change one part of a line and keep the rest: a new intercept is the old line followed by a shift, the same shift **swap across** carries | maybe: names the step that moves a line along without turning it |
@@ -353,6 +358,8 @@ moves built on the operation alone; that is the same layering, with our level-0 
 
 ### Built: hull, push and bisect (Dec 10)
 
+Hull is now **yield bound by hull** and bisect **yield crossing** (renamed Dec 10, Brennan: "Rename all"; old names kept as aliases, see [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft)); push keeps its verb, since it changes a shape.
+
 Brennan, Dec 10, on the next moves: "Both" (the showcase's three missing moves first, then these three). All three
 are in [`Lean_9_2_5_1__Curves.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Curves.lean)
 (core Lean, no `sorry`), registered with a use count, a level and a checked example on [9.2.5](../README.md), and on
@@ -369,9 +376,9 @@ Middle, **push**: the loop's unwrapped angle climbs one turn; pushed through z �
 
 | Move | Kind | What it says | Lean | Level |
 |---|---|---|---|---|
-| **hull** | query | weights at least zero and values in a band give a weighted average in the band; a quadratic Bézier curve on 0 ≤ t ≤ 1 stays between its control values' floor and ceiling | `hull_above`, `hull_below`, `hull_bezier_below`, `hull_bezier_above`; `bez2_lerp` (de Casteljau: the curve is a lerp of two lerps, each lerp y = mx + b in its start point with slope 1 − t) | 0 |
+| **yield bound by hull** (was hull) | query | weights at least zero and values in a band give a weighted average in the band; a quadratic Bézier curve on 0 ≤ t ≤ 1 stays between its control values' floor and ceiling | `yield_bound_by_hull`, `yield_bound_by_hull_below`, `yield_bound_by_hull_bezier_below`, `yield_bound_by_hull_bezier`; `bez2_lerp` (de Casteljau: the curve is a lerp of two lerps, each lerp y = mx + b in its start point with slope 1 − t) | 0 |
 | **push** | camera | multiplying every angle of a loop by m multiplies its turn count by m, as long as each pushed step stays under a quarter turn: the loop pushed through z ↦ zᵐ | `push`, `push_step` | 2 (built on unwrap and morph's turn sum) |
-| **bisect** | query | a sampled curve at or below zero at one end and above at the other changes sign between two neighbours; halving finds them | `bisect`, `bisect_find`, `crossAt`, `crossAt_spec` | 0 |
+| **yield crossing** (was bisect) | query | a sampled curve at or below zero at one end and above at the other changes sign between two neighbours; halving finds them | `yield_crossing`, `yield_crossing_find`, `crossAt`, `crossAt_spec` | 0 |
 
 Push is already used once: in the showcase's fundamental theorem of algebra, the hypothesis "the huge circle's image
 turns n times" becomes "the huge circle's image is a short leash from the circle pushed through zⁿ", and push and

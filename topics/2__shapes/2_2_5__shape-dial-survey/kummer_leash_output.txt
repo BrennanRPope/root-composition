@@ -1,0 +1,56 @@
+grid check: the two quadrature grids agree to 4.1e-07 on 0 <= Im w <= 400 (p = 2, 8, 20, 25, formula model)
+K1 same-a model (A = p, B = a): largest turn on the axis
+  p =  1.5, a = p: 0.260 turn
+  p =    2, a = p: 0.250 turn
+  p =    3, a = p: 0.332 turn
+  p =    5, a = p: 0.577 turn   off the leash
+  p =    8, a = p: 1.010 turn   off the leash
+K2 formula model A = 1 + (p - 1)(a + 1)/2, B = a: largest turn on the axis across the strip
+  p =  1.01: a = 0.05: 0.000, a = 0.53: 0.000, a = 0.91: 0.000, a = 1.01: 0.040
+  p =  1.05: a = 0.05: 0.000, a = 0.55: 0.001, a = 0.95: 0.001, a = 1.05: 0.110
+  p =   1.1: a = 0.10: 0.000, a = 0.60: 0.001, a = 1.00: 0.000, a = 1.10: 0.106
+  p =   1.5: a = 0.50: 0.002, a = 1.00: 0.000, a = 1.40: 0.039, a = 1.50: 0.116
+  p =     2: a = 1.00: 0.000, a = 1.50: 0.016, a = 1.90: 0.057, a = 2.00: 0.081
+  p =     3: a = 2.00: 0.018, a = 2.50: 0.031, a = 2.90: 0.043, a = 3.00: 0.046
+  p =     5: a = 4.00: 0.062, a = 4.50: 0.075, a = 4.90: 0.086, a = 5.00: 0.089
+  p =     8: a = 7.00: 0.128, a = 7.50: 0.140, a = 7.90: 0.150, a = 8.00: 0.152
+  p =    13: a = 12.00: 0.239, a = 12.50: 0.251, a = 12.90: 0.261, a = 13.00: 0.263
+  p =    20: a = 19.00: 0.398, a = 19.50: 0.410, a = 19.90: 0.420, a = 20.00: 0.422
+K3 the formula at the edge a = p, large p
+  p = 20: 0.422 turn
+  p = 22: 0.468 turn
+  p = 23: 0.490 turn
+  p = 24: 0.513 turn
+  p = 25: 0.536 turn
+  p = 30: 0.650 turn
+K4 refit A at p = 25, a = p, with B = a (whole axis: direct sums, then the ray method)
+  best A = 250.4 (0.80 of the formula's 313.0): 0.286 turn; direct and ray methods differ by 1.5e-09 turn at Im w = 300, 400
+K5 kept miss: moment-matched Beta model (same mean and spread of 1 - t)
+  p = 3: A = 3.64, B = 2.65: 0.102 turn
+  p = 8: A = 13.17, B = 5.12: 0.645 turn
+  p = 13: A = 24.76, B = 6.72: 1.207 turn
+K6 round circles |w - c| = c - 0.01, upper half, formula model at a = p
+  p = 2: axis 0.081; c = 1: 0.003, c = 5: 0.009, c = 20: 0.015, c = 80: 0.034, c = 190: 0.052
+  p = 5: axis 0.089; c = 1: 0.010, c = 5: 0.035, c = 20: 0.063, c = 80: 0.080, c = 190: 0.085
+  p = 13: axis 0.263; c = 1: 0.012, c = 5: 0.051, c = 20: 0.129, c = 80: 0.208, c = 190: 0.236
+  p = 20: axis 0.422; c = 1: 0.011, c = 5: 0.050, c = 20: 0.144, c = 80: 0.279, c = 190: 0.345
+K7 far out on the axis, formula model: largest turn on 300 <= Im w <= 10^7 (ray method)
+  p =  1.5, a =  1.00: methods differ by 0.0e+00; largest 0.000, at 10^7 +0.0000 turn
+  p =  1.5, a =  1.50: methods differ by 8.6e-07; largest 0.143, at 10^7 +0.1158 turn
+  p =    3, a =  2.50: methods differ by 4.3e-10; largest 0.003, at 10^7 -0.0000 turn
+  p =    3, a =  3.00: methods differ by 1.4e-12; largest 0.018, at 10^7 +0.0068 turn
+  p =    7, a =  6.50: methods differ by 1.5e-09; largest 0.000, at 10^7 -0.0000 turn
+  p =    7, a =  7.00: methods differ by 6.8e-09; largest 0.000, at 10^7 +0.0000 turn
+  p =   13, a = 12.50: methods differ by 3.3e-08; largest 0.011, at 10^7 +0.0000 turn
+  p =   13, a = 13.00: methods differ by 2.6e-08; largest 0.012, at 10^7 +0.0000 turn
+  p =   19, a = 18.50: methods differ by 3.2e-08; largest 0.106, at 10^7 +0.0000 turn
+  p =   19, a = 19.00: methods differ by 3.8e-08; largest 0.115, at 10^7 +0.0000 turn
+K1 same-a model breaks at the edge from p = 5 (kept miss): PASS
+K2 the slope-matched formula stays under half a turn for 1.01 <= p <= 20, whole strip: PASS
+K3 the formula crosses half a turn between p = 23 and 25 (kept miss): PASS
+K4 a refitted Kummer model (B = a) still holds at p = 25: PASS
+K5 moment matching fails from p = 8 (kept miss): PASS
+K6 circles in the half-plane turn no more than the axis: PASS
+K7 far out the formula's turn stays under half a turn and settles: PASS
+grid check below 1e-4: PASS
+7 of 7 pass

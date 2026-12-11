@@ -6,6 +6,17 @@
 > repo (4.4.20's turn and climb, 6.2.9.1's stretch of an error). [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md)
 > says which meaning is in play.
 
+## What this is
+
+A proof language in Lean whose steps are the operation's own moves, so a proof reads as a chain of compositions. Names
+say what a move does: `is_` for a yes-or-no test, `yield_` for a move that changes no shape and hands back a proved
+fact, and a plain verb for a move that changes the shape. Each move has a level, a use count and a place on the try
+list (likely moves first). The [showcase (9.2.5.2)](9_2_5_2__showcase/README.md) tests the language on known proofs;
+some come out shorter and some longer, and a longer one is read as a sign that a move may be missing. The moves
+borrowed from programming and graphics are on [9.2.5.1](9_2_5_1__borrowed-operations/README.md). Status: working; the
+Lean is in `lean-library/FusedAlgebra/Foundations/Lean_9_2_5*`, and the parent branch is
+[9 Tools, maps, reviews](../../../INDEX.md).
+
 *Dec 9, 2026.* Brennan, on a call: "from here on out, I'd like to try to come up with a proof language. I mean, we're
 going to go with lean ... Every function we do, I'd like to be if possible, I'd like it to be a step that is kind of
 part of the theory." And: proofs "might be longer, but they have the same language. And the same methods. And the same
@@ -40,7 +51,7 @@ every dial.*
 | **regroup** | brackets don't matter: lines compose as maps | `regroup` |
 | **swap** | order doesn't matter, on one dial | `swap`, `swap_middle` |
 | **collapse** | 0 is the line y = x, which does nothing | `lift_zero`, `collapse_left` |
-| **squash** | a′ undoes a when their lines compose to y = x | `undoes_iff` |
+| **squash** (now **is undo**) | a′ undoes a when their lines compose to y = x | `is_undo` (was `undoes_iff`) |
 | **turn** | compose with one fixed value: axiom 6's turn | `turn`, `lift_turn`, `turn_turn`, `stretch_turn` |
 | **climb** | n copies of a is a's line applied n times: n steps up the helix | `lift_climb`, `stretch_climb` |
 | **flatten** | climbs add: m steps then n steps is m + n steps | `flatten` |
@@ -374,20 +385,55 @@ right: all of them are moves over fractions, in
 |---|---|---|---|
 | `by_lines` | lift both sides, push the lift through every compose, turn and climb, regroup, collapse | 6 proofs here (assoc, comm, zero, undo, turn after turn, flatten) | tactic: four of the six are now one word, the other two add one move |
 | `by_slopes` | write each 1 + k·a as a line's slope, push the lift through, multiply slopes | 4 proofs here | tactic |
-| join | bound each link of 1 + F = ∏(1 + xᵢ), join the bounds at k = 1 (from above) and k = −1 (from below) | Lee–Yang: the error, the Stirling factors, V | `join_above`, `join_below` (any bound per link); `chain_bound`, `chain_bound_below` (exact sizes) |
+| yield bound by join (was join) | bound each link of 1 + F = ∏(1 + xᵢ), join the bounds at k = 1 (from above) and k = −1 (from below) | Lee–Yang: the error, the Stirling factors, V | `yield_bound_by_join`, `yield_bound_by_join_below` (any bound per link; were `join_above`, `join_below`); `chain_bound`, `chain_bound_below` (exact sizes) |
 | split | a number as turn and stretch: stretches multiply, turns compose by multiplying arrows, no logarithm | Lee–Yang throughout; split then join is its "lift-and-join" | `size2_cmul`, `turn_cmul`, `relative_turn` |
 | bend | curvature = stretch × cos(2 × turn); with the turn as an arrow (c, s), cos(2 × turn) = c² − s², and a turn bound is a curvature bound | Lee–Yang: the curvature link, both sides of the saddle | `bend_double`, `bend_relative`, `bend_from_turn` |
 | is unimodal | the test: the slope changes sign at most once, which a turn that moves one way guarantees | Lee–Yang: unimodality on both sides of the saddle | `IsUnimodal`, `is_unimodal` |
-| bound by peak | the step that uses the test: the values rise up to the peak and fall after it, so the peak bounds them | the same | `bound_by_peak` (in steps) |
+| yield bound by peak | the step that uses the test: the values rise up to the peak and fall after it, so the peak bounds them | the same | `yield_bound_by_peak` (in steps; `bound_by_peak` until Dec 10) |
+| is end peaked, yield bound by end (candidates) | the mirror pair: slopes that fall then rise put the largest value at an end; then the larger end bounds the range | not yet used | `IsEndPeaked`, `is_end_peaked`, `yield_bound_by_end` |
 | `swap_middle` | regroup, swap, regroup | four-element regroupings | already named; `by_lines` plus one swap does it too |
 | GROUP BY, swap across | expand by layers; swap lines on two dials with a shift | the open items above | [9.2.5.1](9_2_5_1__borrowed-operations/README.md) |
 
-Names are verbs or tests (Brennan, Dec 10: "It should be a verb"). Is unimodal and bound by peak were first one
+Names are verbs or tests (Brennan, Dec 10: "It should be a verb"). Is unimodal and yield bound by peak were first one
 move, "one hump" (`one_sign_change`, `one_hump`); on his "Split it that way" they became a true-or-false test and the
 step that uses it, so each move does one thing.
 
+**Naming scheme (Brennan, Dec 10, call).** Three kinds of name, each saying what the move does:
+
+- `is_` for a yes-or-no test (`is_unimodal`, `is_end_peaked`).
+- `yield_` for a move that changes no shape and hands back a proved fact to assemble later, as a proof step yields a
+  fact (the turnstile ⊢). His words: "I think yield ... means a lot to me ... from my math days", and on its other
+  meaning in Python, "this is all about math, so I think we're okay". `yield_` is kept for those moves only.
+- A plain verb for a move that changes the shape (bend, split, slide, morph).
+
+He also asked for names that say the quality, the way `is_unimodal` does, over generic verbs (on pin: "the pin verb is
+throwing me off"). Under the scheme `bound_by_peak` became `yield_bound_by_peak`, and two candidates joined at 0 uses:
+**is end peaked** (the largest value of a range sits at an end: `IsEndPeaked`, proved from a valley-shaped run of
+slopes, `IsValley`) and **yield bound by end** (after that test, a bound at both ends bounds the whole range,
+`yield_bound_by_end`). Other moves that may fit `is_` or `yield_` were listed for his yes before any rename.
+
+**The rename (Brennan, Dec 10: "Rename all").** Eleven moves took `is_` or `yield_` names. Each new name is the
+proved theorem; the old Lean name stays as a one-line alias, so earlier proofs and claim rows still build. Dated notes
+on these pages keep the old names as written.
+
+| old move | new move | new Lean names (old names kept as aliases) |
+|---|---|---|
+| undo test (squash) | **is undo** | `is_undo` (`undoes_iff`) |
+| probe (on the wall) | **is on wall** | `is_on_wall` (`probe_wall`); the general `probe` stays as the tool behind it |
+| the commute test inside swap across | **is commuting**, its own move | `is_commuting` (`comm_iff_cross`); swap across keeps `swap_across` |
+| pin | **yield wall fixed** | `yield_wall_fixed` (`pin`) |
+| join | **yield bound by join** | `yield_bound_by_join`, `yield_bound_by_join_below` (`join_above`, `join_below`); `chain_bound` stays as the exact-size form |
+| bracket | **yield range** | `yield_range` (`bracket`) |
+| clamp | **yield chance range** | `yield_chance_range` (`guard_chance`) |
+| drop | **yield part bound** | `yield_part_bound`, `yield_part_bound_size` (`drop`, `drop_size`) |
+| discriminate | **yield bound by discriminant** | `yield_bound_by_discriminant`, `_above`, `_stretch` (`discriminate`, `discriminate_above`, `discriminate_stretch`) |
+| hull | **yield bound by hull** | `yield_bound_by_hull`, `_below`, `_bezier`, `_bezier_below` (`hull_above`, `hull_below`, `hull_bezier_above`, `hull_bezier_below`) |
+| bisect | **yield crossing** | `yield_crossing`, `yield_crossing_find` (`bisect`, `bisect_find`) |
+
+Morph, push, slide, zoom, unwrap, split, bend, descent and the other shape-changing moves keep their verbs.
+
 What stays outside core Lean is not a move but calculus about one particular function: that sinh along the Lee–Yang
-ray really has curvature stretch × cos(2 × turn), and the derivative form of bound by peak (the mean value theorem). Core
+ray really has curvature stretch × cos(2 × turn), and the derivative form of yield bound by peak (the mean value theorem). Core
 Lean has no real numbers, so it can't state those; they would come from Mathlib, as the real-number limit of the
 fraction moves.
 
@@ -443,6 +489,33 @@ fraction goal `linear Rat`, which `grind` then closed. At a tiny budget (`try_mo
 for each move skipped, and 12 goals still close, which shows the skip and the warning work. Fixed along the way: the
 fallback that unfolds the operation now unfolds `chain` too, so the one goal it had missed (`chain list`) closes.
 
+**Promoting candidates (Dec 11).** Brennan, on a call: "I'm happy for them to be um, promoted to actual use if we
+use them in a proof"; "I don't still want to promote a zero, you know, but I'm happy to promote a one ... if we feel
+like it's strong enough"; and "we do have to make sure that we're keeping our um, ecosystem nice and clean ...
+because it's going to be hard to back them out." The bar: a known theorem's proof uses it (not just another move's
+building), it is general (not tied to one proof's details), and its name says what it does. Ten met it and are now
+marked **move** in the register:
+
+| Promoted | Used by | Why it clears the bar |
+|---|---|---|
+| morph | Rouché, Brouwer (through `rouche_frames`), the fundamental theorem's chain | the turn count survives a fine deformation; three proofs |
+| yield within 45 | Rouché, the fundamental theorem's leash | a short leash keeps two arrows within 45°; two proofs |
+| yield no turns | Brouwer, the argument principle | a still arrow turns zero times; two unrelated proofs |
+| yield near octant | Rouché, and through it Brouwer and Rouché counting zeros | the angle reader; every winding proof here reads through it |
+| yield bound by hull | Gauss–Lucas, Jensen | an average stays inside the hull of its points; two proofs |
+| yield bound by triangle | the fundamental theorem's leash | the triangle inequality, as general as a bound gets |
+| descent | √2 irrational | Fermat's infinite descent, a whole proof method |
+| yield bound by discriminant | AM–GM | a real root bounds the product by the sum; general |
+| yield turns add | the argument principle | windings add under multiplication; general and strong |
+| blend | Rouché's 90° form, and through it Brouwer | a straight deformation from one curve to another in 45° hops; general |
+
+Used once but kept as candidates for now: **yield part bound** (Cauchy–Schwarz; general but close to plain
+arithmetic), **yield root of zero** (Gauss–Lucas; general, but tied to a polynomial given by its roots, and the name
+could say more), **push** (only the fundamental theorem's chain, whose analysis is still a hypothesis), and **yield
+bound by line** (Jensen; it is the hull move with a slanted floor and may belong inside that move rather than beside
+it). Used only inside other moves' building, so kept: set the stretch aside, fold, guard, unnest, is on wall.
+Everything at 0 uses stays a candidate.
+
 **Candidate move: set the stretch aside.** Brennan, Dec 10 (call): a trick used once is recorded as a candidate move
 with a use count, so it is watched ("a candidate ... but we have eyes on it"). This one comes from the Lee–Yang work
 ([2.2.5](../../2__shapes/2_2_5__shape-dial-survey/README.md)): for a helix lift, divide by the radius and keep only
@@ -468,7 +541,7 @@ One is more about the actual data in the shapes, and the other one is more about
 the split as part of the language, he said "I feel like that's right."
 
 - A **query move** asks the data a question and leaves the shape alone. It reads a number (an intercept, a slope, an
-  order gap), answers yes or no (is unimodal, do two lines commute), or bounds a value (bound by peak, join).
+  order gap), answers yes or no (is unimodal, do two lines commute), or bounds a value (yield bound by peak, join).
 - A **camera move** changes how a shape is seen, or moves it, without changing what is tested. **Rule: every camera
   move says which property it keeps**, because it counts in a proof only if it keeps what is being tested. In
   Lean ([`Lean_9_2_5__CameraQuery.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__CameraQuery.lean))
@@ -490,10 +563,10 @@ These were the "translations" of the SQL reading above; the comparisons there ar
 |---|---|
 | read | the intercept, which gives the element back |
 | stretch | the slope. It loses equality: on dial 0 every line has slope 1 (`stretch_drops_eq`) |
-| cross, `comm_iff_cross`, `comm_iff_same_dial`, `undoes_iff` | the order gap; do two lines commute; does one undo the other |
+| cross, is commuting (`is_commuting`), `comm_iff_same_dial`, is undo (`is_undo`) | the order gap; do two lines commute; does one undo the other |
 | absorb, solve, shrink | what a slope-0 line does to the rest; which input gives c; the undoing line's slope |
-| is unimodal, bound by peak | does the slope change sign at most once; then the peak bounds every value |
-| join, `chain_bound`, bend | bounds on a chain, from bounds on its links; curvature from a turn bound |
+| is unimodal, yield bound by peak | does the slope change sign at most once; then the peak bounds every value |
+| yield bound by join, `chain_bound`, bend | bounds on a chain, from bounds on its links; curvature from a turn bound |
 | GROUP BY | what each layer of the expansion adds up to (it is an equation too, so it borders on camera) |
 
 **Doing both jobs (flagged).**
@@ -599,73 +672,88 @@ camera or its helix while the proof is written.
 | regroup | camera | move | 9 | 0 | the operation alone | `example (f g h : Aff Int) : (f ⊚ g) ⊚ h = f ⊚ (g ⊚ h) := regroup f g h` |
 | stretch_compose | query | move | 9 | 2 | lift, stretch | `example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := stretch_compose k a b` |
 | set the stretch aside | camera | candidate | 8 | 0 | the operation alone | `example (r x y : Rat) (hr : 0 < r) (h : 0 < x) : 0 < (scale r (x, y)).1 := by set_stretch_aside; exact h` |
+| split | both | shortcut | 8 | 0 | the operation alone | `example (z w : Rat × Rat) : size2 (cmul z w) = size2 z * size2 w := size2_cmul z w` |
+| yield bound by hull | query | move | 8 | 0 | the operation alone | `example (t : Rat) (h0 : 0 ≤ t) (h1 : t ≤ 1) : 1 ≤ Moves.Curves.bez2 2 1 3 t := Moves.Curves.yield_bound_by_hull_bezier_below h0 h1 (by decide) (by decide) (by decide)` |
 | by_lines | camera | tactic | 7 | 4 | collapse, lift, regroup, climb, by_lift, flatten, turn | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := by by_lines` |
 | by_lift | camera | move | 7 | 2 | lift, read | `example (k a b : Int) (h : lift k a = lift k b) : a = b := by_lift h` |
 | read | query | move | 6 | 1 | lift | `example (k a : Int) : read (lift k a) = a := read_lift k a` |
+| morph | query | move | 6 | 2 | unwrap, yield root of zero | `example (p : Int) (n : Nat) (P Q : Nat → Int) (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q) (hL : Leash p n P Q) : turnSum p n Q = turnSum p n P := morph hp hP hQ hL` |
 | turn | camera | move | 5 | 3 | lift, regroup, by_lift | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := turn_turn k c d v` |
+| yield bound by discriminant | query | move | 5 | 0 | the operation alone | `example (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := Moves.Missing.yield_bound_by_discriminant (x := a) (by grind)` |
+| yield near octant | query | move | 5 | 2 | unwrap, yield root of zero | `example (P Q : Rat × Rat) (hP : ¬(P.1 = 0 ∧ P.2 = 0)) (hQ : ¬(Q.1 = 0 ∧ Q.2 = 0)) (h : Moves.Rouche.Near P Q) : Moves.Animate.Small 8 (Moves.Animate.shortStep 8 (Moves.Rouche.oct Q - Moves.Rouche.oct P)) := Moves.Rouche.yield_near_octant hP hQ h` |
 | swap | camera | move | 4 | 1 | lift | `example (k a b : Int) : lift k a ⊚ lift k b = lift k b ⊚ lift k a := swap k a b` |
-| split | both | shortcut | 4 | 0 | the operation alone | `example (z w : Rat × Rat) : size2 (cmul z w) = size2 z * size2 w := size2_cmul z w` |
-| morph | query | candidate | 4 | 1 | unwrap | `example (p : Int) (n : Nat) (P Q : Nat → Int) (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q) (hL : Leash p n P Q) : turnSum p n Q = turnSum p n P := morph hp hP hQ hL` |
+| yield part bound | query | candidate | 4 | 0 | the operation alone | `example (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := Moves.Missing.yield_part_bound_size z` |
+| yield turns add | query | move | 4 | 3 | unwrap, morph, yield near octant | `example : Moves.Animate.turnSum 8 16 (Moves.Rouche.reading (fun i => Moves.Shortcuts.cmul (Moves.Rouche.sqLoop i) (Moves.Rouche.sqLoop i))) = 16 := by rw [Moves.RoucheZeros.yield_turns_add (by unfold Moves.RoucheZeros.NZ; decide +kernel) (by unfold Moves.RoucheZeros.NZ; decide +kernel) (by decide +kernel) (by decide +kernel)]; decide` |
 | circ_ac | camera | tactic | 3 | 0 | the operation alone | `example (k a b c : Int) : circK k a (circK k b c) = circK k c (circK k b a) := by circ_ac` |
 | carry | both | tactic | 3 | 0 | the operation alone | `example (k a b : Int) : stretch (lift k (circK k a b)) = stretch (lift k a) * stretch (lift k b) := by carry` |
 | climb | camera | move | 3 | 1 | lift | `example (k a : Int) (n : Nat) : lift k (wpow k a n) = Aff.iter (lift k a) n := lift_climb k a n` |
-| test after | rule | move | 3 | 4 | lift, by_lift, turn | `example (k a b : Int) (h : lift k a = lift k b) : a = b := test_after_eq (lift_keeps_eq k) h` |
-| swap across | camera | shortcut | 3 | 0 | the operation alone | `example (f g : Aff Int) : f ⊚ g = g ⊚ f ↔ cross (arrow f) (arrow g) = 0 := comm_iff_cross f g` |
+| test after | rule | move | 3 | 4 | lift, yield root of zero, by_lift, turn | `example (k a b : Int) (h : lift k a = lift k b) : a = b := test_after_eq (lift_keeps_eq k) h` |
+| yield bound by join | query | shortcut | 3 | 3 | fold, stretch_compose | `example (N : Size Int) (l : List (Int × Rat)) (hl : ∀ p ∈ l, N.n p.1 ≤ p.2) : N.n (chain 1 (l.map Prod.fst)) ≤ chain (1 : Rat) (l.map Prod.snd) := (yield_bound_by_join N l hl).2` |
+| is on wall | query | candidate | 3 | 3 | fold, yield root of zero, stretch_compose | `example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 := (is_on_wall (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩` |
+| blend | camera | move | 3 | 3 | yield near octant | `example (N j : Nat) (A B : Rat × Rat) (hj : j < N) (hd : 0 < Moves.Roots.dot A B) (hR : Moves.Rouche.Room N A B) : Moves.Rouche.Near (Moves.Rouche.blend N j A B) (Moves.Rouche.blend N (j + 1) A B) := Moves.Rouche.blend_near hj hd hR` |
 | by_slopes | both | tactic | 2 | 4 | lift, stretch, turn | `example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by by_slopes` |
 | collapse | camera | move | 2 | 0 | the operation alone | `example (f : Aff Int) : Aff.id ⊚ f = f := collapse_left f` |
 | apply | query | move | 2 | 2 | lift, read | `example (k a b : Int) : circK k a b = (lift k a).apply b := compose_apply k a b` |
 | solve | query | move | 2 | 2 | read, stretch | `example (f : Aff Rat) (c : Rat) (h : stretch f ≠ 0) : f.apply ((c - read f) / stretch f) = c := solve f c h` |
+| swap across | camera | shortcut | 2 | 0 | the operation alone | `example (f g : Aff Int) : Aff.comp f g = Aff.comp ⟨1, cross (arrow f) (arrow g)⟩ (Aff.comp g f) := swap_across f g` |
+| is commuting | query | shortcut | 2 | 1 | swap across | `example (f g : Aff Int) : f ⊚ g = g ⊚ f ↔ cross (arrow f) (arrow g) = 0 := is_commuting f g` |
 | unnest | camera | candidate | 2 | 2 | fold, map | `example (k a b c d e : Int) : fold k (unnest id [[a, b], [c], [d, e]]) = fold k [fold k [a, b], fold k [c], fold k [d, e]] := unnest_fold k id _` |
-| probe | query | candidate | 2 | 3 | fold, stretch_compose | `example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 := (probe_wall (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩` |
-| drop | query | candidate | 2 | 0 | the operation alone | `example (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := Moves.Missing.drop_size z` |
-| discriminate | query | candidate | 2 | 0 | the operation alone | `example (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := Moves.Missing.discriminate (x := a) (by grind)` |
-| descent | rule | candidate | 2 | 0 | the operation alone | `example (P : Nat → Prop) (h : ∀ n, P n → ∃ m, m < n ∧ P m) (n : Nat) : ¬ P n := Moves.Missing.descent h n` |
-| hull | query | candidate | 2 | 0 | the operation alone | `example (t : Rat) (h0 : 0 ≤ t) (h1 : t ≤ 1) : 1 ≤ Moves.Curves.bez2 2 1 3 t := Moves.Curves.hull_bezier_below h0 h1 (by decide) (by decide) (by decide)` |
+| descent | rule | move | 2 | 2 | yield root of zero | `example (P : Nat → Prop) (h : ∀ n, P n → ∃ m, m < n ∧ P m) (n : Nat) : ¬ P n := Moves.Missing.descent h n` |
+| yield crossing | query | candidate | 2 | 0 | the operation alone | `example (f : Nat → Rat) (n : Nat) (h0 : f 0 ≤ 0) (hn : 0 < f n) : ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1) := Moves.Curves.yield_crossing f n h0 hn` |
+| yield within 45 | query | move | 2 | 2 | yield root of zero | `example (P Q : Rat × Rat) (hP : 0 < size2 P) (h : 2 * size2 (Moves.Roots.csub Q P) < size2 P) : 0 < Moves.Roots.dot P Q := (Moves.Roots.yield_within_45 hP h).1` |
+| yield no turns | query | move | 2 | 3 | unwrap, morph | `example (n : Nat) (k : Int) : Moves.Animate.turnSum 8 n (fun _ => k) = 0 := Moves.Rouche.yield_no_turns (by decide) n k` |
+| yield bound by line | query | candidate | 2 | 1 | yield bound by hull | `example : 2 * Moves.Curves.wsum [(1, 3), (1, 7)] + (-1) * Moves.Curves.wtot [(1, 3), (1, 7)] ≤ Moves.Curves.wsum (Moves.Jensen.mapv (fun x => x * x) [(1, 3), (1, 7)]) := Moves.Jensen.yield_bound_by_line (fun x => x * x) 2 (-1) _ (by decide) (fun q _ => by have := Moves.Missing.sq_nonneg (q.2 - 1); grind)` |
 | moves_normalize | camera | tactic | 1 | 0 | the operation alone | `example (a b : Int) : circ a b = circK 1 a b := by moves_normalize` |
 | absorb | query | move | 1 | 3 | lift, stretch, apply | `example (k a b : Int) (h : stretch (lift k a) = 0) : circK k a b = a := absorb h b` |
+| is undo | query | move | 1 | 3 | lift, by_lift | `example (k a a' : Int) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = Aff.id := is_undo k a a'` |
 | flatten | camera | move | 1 | 3 | collapse, lift, regroup, climb, by_lift | `example (k a : Int) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := flatten k a m n` |
-| join | query | shortcut | 1 | 3 | fold, stretch_compose | `example (N : Size Int) (l : List Int) : N.n (chain 1 l) ≤ chain (1 : Rat) (l.map N.n) := chain_bound N l` |
 | is unimodal | query | shortcut | 1 | 0 | the operation alone | `example (t d : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1)) (hd : ∀ i, 0 < d i ↔ t i < T) : IsUnimodal d := is_unimodal t d T ht hd` |
-| bound by peak | query | shortcut | 1 | 1 | is unimodal | `example (d S : Nat → Rat) (hu : IsUnimodal d) (hS : ∀ i, S (i + 1) = S i + d i) (i n : Nat) (hi : d i ≤ 0) : S (i + n) ≤ S i := (bound_by_peak d S hu hS).2 i hi n` |
+| yield bound by peak | query | shortcut | 1 | 1 | is unimodal | `example (d S : Nat → Rat) (hu : IsUnimodal d) (hS : ∀ i, S (i + 1) = S i + d i) (i n : Nat) (hi : d i ≤ 0) : S (i + n) ≤ S i := (yield_bound_by_peak d S hu hS).2 i hi n` |
 | GROUP BY | query | shortcut | 1 | 1 | fold | `example (k : Int) (l : List Int) : chain k l = layers k l l.length := chain_groupBy k l` |
 | zip | camera | candidate | 1 | 1 | fold | `example (k a b c d : Int) : fold k (zip k [a, b] [c, d]) = circK k (fold k [a, b]) (fold k [c, d]) := zip_fold' k _ _ rfl` |
-| guard | query | candidate | 1 | 3 | fold, stretch_compose | `example (k : Rat) (l : List Rat) (hl : ∀ a ∈ l, 1 + k * a ≠ 0) : 1 + k * chain k l ≠ 0 := guard_fold (guard_off_wall k) l hl` |
-| scan | query | candidate | 1 | 4 | guard | `example (l : List Rat) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : ∀ x ∈ scan (-1) l, 0 ≤ x ∧ x ≤ 1 := scan_guard' guard_chance l hl` |
+| guard | query | candidate | 1 | 3 | fold, yield root of zero, stretch_compose | `example (k : Rat) (l : List Rat) (hl : ∀ a ∈ l, 1 + k * a ≠ 0) : 1 + k * chain k l ≠ 0 := guard_fold (guard_off_wall k) l hl` |
+| yield chance range | query | candidate | 1 | 4 | guard | `example (l : List Rat) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : 0 ≤ chain (-1) l ∧ chain (-1) l ≤ 1 := guard_fold yield_chance_range l hl` |
+| scan | query | candidate | 1 | 4 | yield root of zero, guard | `example (l : List Rat) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : ∀ x ∈ scan (-1) l, 0 ≤ x ∧ x ≤ 1 := scan_guard' yield_chance_range l hl` |
+| yield wall fixed | query | candidate | 1 | 1 | lift | `example (k a : Rat) (hk : k ≠ 0) : (lift k a).apply (-1 / k) = -1 / k := yield_wall_fixed k a hk` |
+| yield range | query | candidate | 1 | 0 | the operation alone | `example (k a₁ a₂ b₁ b₂ : Rat) (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) : circK k a₁ b₁ ≤ circK k a₂ b₂ := yield_range hk ha hb h₁ h₂` |
 | unwrap | camera | candidate | 1 | 0 | the operation alone | `example : shortStep 12 (13 % 12 - 11 % 12) = 13 - 11 := unwrap (by decide) (by decide)` |
-| push | camera | candidate | 1 | 2 | unwrap, morph | `example (p m : Int) (n : Nat) (P : Nat → Int) (h : ∀ i < n, Small p (m * shortStep p (P ((i + 1) % n) - P (i % n)))) : turnSum p n (fun i => m * P i) = m * turnSum p n P := Moves.Curves.push P h` |
+| push | camera | candidate | 1 | 3 | unwrap, yield root of zero, morph | `example (p m : Int) (n : Nat) (P : Nat → Int) (h : ∀ i < n, Small p (m * shortStep p (P ((i + 1) % n) - P (i % n)))) : turnSum p n (fun i => m * P i) = m * turnSum p n P := Moves.Curves.push P h` |
+| yield root of zero | query | candidate | 1 | 1 | split | `example (w : Rat × Rat) (l : List (Rat × Rat)) (h : Moves.Roots.P l w = (0, 0)) : ∃ r ∈ l, w = r := Moves.Roots.yield_root_of_zero l w h` |
+| yield bound by triangle | query | move | 1 | 0 | the operation alone | `example (a b : Rat × Rat) (ha : size2 a ≤ 1 * 1) (hb : size2 b ≤ 2 * 2) : size2 (Moves.Roots.cadd a b) ≤ 3 * 3 := by have := Moves.Roots.yield_bound_by_triangle (A := 1) (B := 2) (by decide) (by decide) ha hb; grind` |
+| yield zero count by leash | query | candidate | 1 | 4 | yield root of zero, morph, yield turns add | `example : Moves.RoucheZeros.lf.countP (fun r => Moves.RoucheZeros.winding 64 Moves.Rouche.sq64 r = 8) = 2 := by rw [Moves.RoucheZeros.yield_zero_count_by_leash (n := 64) (z := Moves.Rouche.sq64) (lf := Moves.RoucheZeros.lf) (lg := Moves.RoucheZeros.lg) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by unfold Moves.RoucheZeros.NZ; decide +kernel) (by unfold Moves.RoucheZeros.NZ; decide +kernel) (by decide +kernel) (by decide +kernel) ⟨by decide +kernel, by decide +kernel, by decide +kernel, trivial⟩ ⟨by decide +kernel, by decide +kernel, by decide +kernel, trivial⟩ (by decide +kernel) (by decide +kernel)] decide +kernel` |
 | by_numbers | camera | tactic | 0 | 1 | circ_ac, lift | `example (k a b c : Int) : lift k a ⊚ lift k b ⊚ lift k c = lift k c ⊚ lift k b ⊚ lift k a := by by_numbers` |
 | swap_middle | camera | shortcut | 0 | 2 | lift, regroup, swap | `example (k a b c d : Int) : (lift k a ⊚ lift k b) ⊚ (lift k c ⊚ lift k d) = (lift k a ⊚ lift k c) ⊚ (lift k b ⊚ lift k d) := swap_middle k a b c d` |
-| undo test | query | move | 0 | 3 | lift, by_lift | `example (k a a' : Int) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = Aff.id := undoes_iff k a a'` |
 | stretch_climb | query | move | 0 | 2 | lift, stretch | `example (k a : Int) (n : Nat) : stretch (Aff.iter (lift k a) n) = (1 + k * a) ^ n := stretch_climb k a n` |
 | shrink | query | move | 0 | 3 | lift, stretch, stretch_compose | `example (k a a' : Int) (h : circK k a a' = 0) : stretch (lift k a) * stretch (lift k a') = 1 := shrink_undo h` |
 | no_twist | camera | move | 0 | 0 | the operation alone | `example (t x y h k : Int) : circK t (circK t (circK t x h) (circK t y k)) (circK t x y) = circK t (circK t (circK t x h) y) (circK t x (circK t y k)) := no_twist t x y h k` |
 | bend | query | shortcut | 0 | 2 | stretch | `example (r c s : Rat) : (r * c) * (r * c) - (r * s) * (r * s) = r * r * cos2 c s := bend_double r c s` |
+| is end peaked | query | candidate | 0 | 0 | the operation alone | `example (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i) (hv : IsValley d) (a b : Nat) : IsEndPeaked S a b := is_end_peaked S d hS hv a b` |
+| yield bound by end | query | candidate | 0 | 1 | is end peaked | `example (S : Nat → Rat) (a b : Nat) (M : Rat) (he : IsEndPeaked S a b) (ha : S a ≤ M) (hb : S b ≤ M) (i : Nat) (h1 : a ≤ i) (h2 : i ≤ b) : S i ≤ M := yield_bound_by_end he ha hb i h1 h2` |
 | map | camera | candidate | 0 | 1 | fold | `example (l : List Int) : 2 * fold 2 l = fold 1 (map (fun a => 2 * a) l) := map_fold (fun a => 2 * a) (fun a b => by unfold circK; grind) (by grind) l` |
-| filter | query | candidate | 0 | 4 | fold, guard | `example (k : Rat) (l : List Rat) : 1 + k * fold k (filter (fun a => decide (0 < 1 + k * a)) l) ≠ 0 := filter_guard (guard_off_wall k) _ l (fun a _ h => by have := _root_.of_decide_eq_true h; grind)` |
+| filter | query | candidate | 0 | 4 | fold, yield root of zero, guard | `example (k : Rat) (l : List Rat) : 1 + k * fold k (filter (fun a => decide (0 < 1 + k * a)) l) ≠ 0 := filter_guard (guard_off_wall k) _ l (fun a _ h => by have := _root_.of_decide_eq_true h; grind)` |
 | fuse | camera | candidate | 0 | 1 | fold, lift | `example (k : Int) (l : List Int) : lift k (chain k l) = foldLines k l := fuse k l` |
-| clamp | query | candidate | 0 | 4 | guard | `example (l : List Rat) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : 0 ≤ chain (-1) l ∧ chain (-1) l ≤ 1 := guard_fold guard_chance l hl` |
 | cut | camera | candidate | 0 | 1 | fold | `example (k a b c d : Int) : fold k [a, b, c, d] = circK k (fold k [a, b]) (fold k [c, d]) := cut k 2 _` |
-| pin | query | candidate | 0 | 1 | lift | `example (k a : Rat) (hk : k ≠ 0) : (lift k a).apply (-1 / k) = -1 / k := pin k a hk` |
 | defer | camera | candidate | 0 | 2 | read, stretch | `example (f : Aff Int) (c : Int) : applyH f (solveH f c) = (f.m * c, f.m) := defer_solve f c` |
-| bracket | query | candidate | 0 | 0 | the operation alone | `example (k a₁ a₂ b₁ b₂ : Rat) (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) : circK k a₁ b₁ ≤ circK k a₂ b₂ := bracket hk ha hb h₁ h₂` |
 | halve | camera | candidate | 0 | 2 | climb | `example (k h a : Int) (hh : circK k h h = a) (n : Nat) : wpow k h (2 * n) = wpow k a n := halve hh n` |
 | decline | query | candidate | 0 | 3 | read, stretch, solve | `example (f : Aff Rat) (c x : Rat) (h : solveOpt f c = some x) : f.apply x = c := decline_some h` |
-| unroll | query | candidate | 0 | 4 | stretch_compose, guard | `example (k : Int) (s : Nat → Int) (m n : Nat) : unroll k s (m + n) = circK k (unroll k s m) (unroll k (fun i => s (m + i)) n) := unroll_add k s m n` |
+| unroll | query | candidate | 0 | 4 | yield root of zero, stretch_compose, guard | `example (k : Int) (s : Nat → Int) (m n : Nat) : unroll k s (m + n) = circK k (unroll k s m) (unroll k (fun i => s (m + i)) n) := unroll_add k s m n` |
 | swizzle | camera | candidate | 0 | 0 | the operation alone | `example (z w : Rat × Rat) : swizzle (cmul z w) = cmul (swizzle z) (conj w) := swizzle_cmul z w` |
 | slide | camera | candidate | 0 | 0 | the operation alone | `example (k a b : Int) : circK k a b = b + a * (1 + k * b) := slide_by_stretch k a b` |
 | zoom | camera | candidate | 0 | 0 | the operation alone | `example (a b : Int) : 2 * circK 6 a b = circK 3 (2 * a) (2 * b) := zoom 6 3 2 a b (by decide)` |
-| bisect | query | candidate | 0 | 0 | the operation alone | `example (f : Nat → Rat) (n : Nat) (h0 : f 0 ≤ 0) (hn : 0 < f n) : ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1) := Moves.Curves.bisect f n h0 hn` |
+| differentiate | camera | candidate | 0 | 2 | yield root of zero | `example (l : List (Rat × Rat)) (w h : Rat × Rat) : Moves.Roots.P l (Moves.Roots.cadd w h) = Moves.Roots.cadd (Moves.Roots.cadd (Moves.Roots.P l w) (cmul h (Moves.Roots.D l w))) (cmul (cmul h h) (Moves.Roots.E l w h)) := Moves.Roots.deriv_check l w h` |
 
 <!-- moves:end -->
 
 ## Assumptions
 
-- The shortcuts (section above): `by_lines` reads the dial from the first composition, turn or climb in the goal, so it is for goals on one dial. Join takes any size that multiplies, satisfies the triangle inequality, ignores sign and sends 0 to 0 and 1 to 1, valued in the fractions; the complex absolute value is irrational in general, so Lee–Yang would apply it through Mathlib or through fraction bounds. Bend, is unimodal and bound by peak are the algebraic and step forms; that a given function obeys them is calculus, not in Lean. The Lee–Yang links themselves are not in Lean.
+- The shortcuts (section above): `by_lines` reads the dial from the first composition, turn or climb in the goal, so it is for goals on one dial. Join takes any size that multiplies, satisfies the triangle inequality, ignores sign and sends 0 to 0 and 1 to 1, valued in the fractions; the complex absolute value is irrational in general, so Lee–Yang would apply it through Mathlib or through fraction bounds. Bend, is unimodal and yield bound by peak are the algebraic and step forms; that a given function obeys them is calculus, not in Lean. The Lee–Yang links themselves are not in Lean.
 - Camera and query: the sorting is ours and covers the moves on this page and 9.2.5.1; a move can border both (GROUP BY is an equation and an aggregate). What each camera move keeps is proved in Lean where a theorem is named, and is the move's own equation for the rewrites. Setting the stretch aside is over the fractions.
 - The try-list: the 25 goals are ones we wrote in the library's recurring shapes, 6 of them helix goals, so the counts are rough odds for ordering, not a survey of the library; a different set would move ties. Setting the stretch aside is over the fractions, with the stretch positive.
 - The candidates and the veneer: `decline` and `defer` need a field, `swizzle` and setting the stretch aside are over pairs of fractions, `guard` and `clamp` over the fractions with their order; the rest need only a commutative semiring. The use counts are counts of names in the library's Lean files that touch the moves (comments, a name's own declaration and tactic bodies skipped), so they measure how often a move is written, not how much a proof leans on it.
 - The values form a commutative semiring (whole numbers, fractions, and anything with + and × that commute); the dial
   −1 reads need minus (a commutative ring). Nothing smooth and no logarithms.
+- Is end peaked and yield bound by end are in steps over the fractions (values Sᵢ, slopes dᵢ = Sᵢ₊₁ − Sᵢ), like
+  is unimodal; the derivative form would need the mean value theorem.
 - The moves are proved theorems, not new axioms; nothing in [docs/AXIOMS.md](../../../docs/AXIOMS.md) changes.
 - Only the rewrites listed here (two in round one, four in round two) and the operation's own rules are redone in
   moves. Every other theorem is untouched, including the two round-two misses.
@@ -678,7 +766,7 @@ camera or its helix while the proof is written.
 
 ## Known vs new
 
-- Join is the standard product inequality |∏(1 + xᵢ) − 1| ≤ ∏(1 + |xᵢ|) − 1, with its lower partner; split is the multiplicativity of |z|² (Brahmagupta–Fibonacci); bend is cos 2θ = cos²θ − sin²θ; is unimodal and bound by peak are the discrete form of a function with one sign change in its slope. All known; writing them as moves with the operation at k = ±1 is a reframing. Naming recurring move chains as tactics is ordinary proof engineering; the names are ours.
+- Join is the standard product inequality |∏(1 + xᵢ) − 1| ≤ ∏(1 + |xᵢ|) − 1, with its lower partner; split is the multiplicativity of |z|² (Brahmagupta–Fibonacci); bend is cos 2θ = cos²θ − sin²θ; is unimodal and yield bound by peak are the discrete form of a function with one sign change in its slope. All known; writing them as moves with the operation at k = ±1 is a reframing. Naming recurring move chains as tactics is ordinary proof engineering; the names are ours.
 - **Known.** Elements as affine maps y = m·x + b, composition as the ax + b group, and the operation as multiplication
   in the unitization of a ring (Jacobson's circle composition; the quasi-regular elements). Proving identities by
   passing to a faithful representation is a standard technique.
@@ -694,4 +782,6 @@ camera or its helix while the proof is written.
 - Setting the stretch aside is the polar form z = r·u, with |z| multiplicative and the argument unchanged by a positive scale; known. Ordering tactics by measured success is ordinary proof engineering (Lean's `first` tries tactics in a fixed order).
 - Camera and query: a map that keeps a property, so a test can be done after it, is the standard notion of an invariant (or a property reflected by a map). Sorting proof steps into transformations and observations is our way of writing; the names are ours.
 - The candidates of 9.2.5.1 are known ideas under their usual names: homogeneous coordinates (`defer`), a fixed point (`pin`), an invariant kept by a closure (`guard`, `filter_guard`, `scan_guard`), interval monotonicity (`clamp`, `bracket`), repeated squaring (`halve`), an option type (`decline`), lazy unrolling of a stream (`unroll`) and the conjugate of a complex number (`swizzle`). `map`, `filter`, `fold`, `zip` and `scan` are the standard functional list operations, and `map_fold` is the usual fusion rule for a homomorphism and a fold. Counting how often a lemma is used is ordinary proof engineering; letting the count set the order of a tactic's tries is our choice.
+- Is end peaked is the known fact that a quasi-convex run (falls, then rises) takes its maximum at an end of any
+  range; the naming scheme (`is_`, `yield_`, plain verbs) is ours, after Brennan.
 - **New here.** Nothing new as mathematics. The language is a way of writing.
