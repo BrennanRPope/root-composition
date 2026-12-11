@@ -852,6 +852,7 @@ Folder: [topics/9__reviews/](topics/9__reviews/).
 | **9.2.5.3.2-W** | Proof golf, hole three: Wilson's theorem in moves. 16 lines against the cube proof's 47, with no new move: the turn move (yield groups of p) makes the (p−1)-cube's layers alternate ±1 mod p, its second use. Known math, reframed. | [folder](topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_2__wilson/) |
 | **9.2.5.3.3-W** | Proof golf, hole four: the Chinese remainder theorem in moves, the repo's first general proof. 11 lines and one new candidate, yield lone step: one notch on one turn, whole turns on the other. Known math (Gauss's construction), reframed. | [folder](topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_3__crt/) |
 | **9.2.5.3.4-W** | Proof golf, hole five: Euler's theorem in moves, the repo's first proof. 38 lines (main proof 9) and one new candidate, yield fills: a walk with no repeats in a set of the same size fills it. Groups of p got no new use. Known math, reframed. | [folder](topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_4__euler/) |
+| **9.2.5.3.5-W** | Proof golf: the loops move (new candidate, yield loops): a step that brings every place back after d steps and none sooner cuts the set into loops of d, so d divides its size. Euler's theorem again by loops, about 105 lines against 38, so longer; second use of yield least; nothing promoted. Known math, reframed. | [folder](topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_5__loops/) |
 
 ### 9.3 Leads and honesty ledgers
 

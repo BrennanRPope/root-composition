@@ -78,6 +78,8 @@ lines left out. Reshuffles, products of lists and the coprimality lemmas come fr
 4. **The other picture, not built.** Times a moves the coprime places round in loops of the same length (on the 10-turn,
    one loop of 4). Equal loops would give Lagrange's proof, and that is the general "groups" move that groups of p is
    a special case of. It needs orbits, which the moves don't have yet.
+   *Later the same day:* built as the candidate **yield loops** on [9.2.5.3.5](../9_2_5_3_5__loops/README.md), with Euler
+   proved again by loops. It works, and it is longer (about 105 lines against 38).
 5. **Worth noting.** yield fills is the step the Chinese remainder picture wanted too (the walk on the 3 × 5 grid fills
    every cell before it repeats), so it may get a second use there.
 

@@ -405,6 +405,12 @@ FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler	Moves.ProofGolf.Euler.mem_uni
 FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler	Moves.ProofGolf.Euler.prod_shift	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler	Moves.ProofGolf.Euler.shuffle	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler	Moves.ProofGolf.Euler.yield_fills	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.cancel	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.euler_by_loops	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.walk_add	propext
+FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.walk_mod	propext
+FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.walk_times	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.yield_loops	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.dvd_fac	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.fac_pos	
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.infinitely_many_primes	propext, Classical.choice, Quot.sound
