@@ -331,4 +331,8 @@ example (k a b : Int) : ∃ c, 1 + k * Moves.Borrowed.chain k [a, b] = (1 + k * 
 -- move: yield off seam | query | candidate | Moves.ProofGolf.yield_off_seam
 example : ¬ 5 ∣ 119 := Moves.ProofGolf.yield_off_seam (m := 5) (N := 119) (by decide) ⟨24, by decide⟩
 
+-- move: yield least | query | candidate | Moves.ProofGolf.yield_least
+example : ∃ m, (2 ≤ m ∧ m ∣ 119) ∧ ∀ k, k < m → ¬ (2 ≤ k ∧ k ∣ 119) :=
+  Moves.ProofGolf.yield_least ⟨119, by decide, Nat.dvd_refl 119⟩
+
 end Moves.Examples

@@ -6,7 +6,8 @@
 
 A fun experiment: take a famous proof, write it in as few of our moves as we can, and draw it as a path on the
 helix. If it comes out short and pretty, that's a win; if a step comes out long, it points at a missing move. The
-first hole is Euclid's: there are infinitely many primes. Status: working (one hole played). Parent:
+first hole is Euclid's: there are infinitely many primes. Status: working (one hole played, and the missing move it
+pointed to is now built). Parent:
 [9.2.5 Proof moves](../README.md); the showcase of known proofs is [9.2.5.2](../9_2_5_2__showcase/README.md).
 Lean: [`Lean_9_2_5_3__ProofGolf.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3__ProofGolf.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
@@ -17,8 +18,9 @@ golf with the infinitely-many-primes proof; his answer: "Yeah. Let's do it."
 
 **The result.** The main proof is 3 lines and 4 moves, against 4 lines for plain Euclid, and it is one argument for
 every n, with no cases. It reads as a picture: climb a chain of slopes, step back one notch, and that notch keeps
-you off every seam. Counting everything the proof needs, the moves version is about as long as the plain one
-(27 lines against 28). The one long step is finding a prime factor (9 lines), and it points at a missing move.
+you off every seam. The one long step was finding a prime factor (9 lines by descent), and it pointed at a missing
+move, **least**. Built the same morning, least takes that step to 4 lines. Counting everything the proof needs,
+the moves version is now 26 lines against plain Euclid's 28.
 
 ![The proof as a path on the helix](figures/helix_path.png)
 
@@ -41,7 +43,7 @@ In words, for any n:
    multiplies stretches. So every number from 2 to n + 3 divides the stretch, which is the element plus one.
 3. One line of arithmetic: the top link, n + 3, divides the stretch, so the element is at least n + 2, which is at
    least 2.
-4. **descent** (existing move): a number that is at least 2 has a prime factor p.
+4. **least** (new candidate, built on descent): the smallest factor of the element that is at least 2 is a prime p.
 5. **yield off seam**, the wind (new candidate): one notch behind a seam is never on it. The element is one notch
    behind every link's seam, so p is no link, and p > n.
 
@@ -60,16 +62,17 @@ multiple of everything below the top link; the element, read off the same line, 
 
 | Piece | Moves version | Lines | Plain Euclid | Lines |
 |---|---|---|---|---|
-| main proof | fold, yield link factor, descent, wind | **3** | factor of n! + 1 can't be ≤ n | **4** |
+| main proof | fold, yield link factor, least, wind | **3** | factor of n! + 1 can't be ≤ n | **4** |
 | "every m ≤ n divides" | `link_divides` (via yield link factor) | 3 | `dvd_fac` | 6 |
 | the product itself | `links`, `upChain` (defs; the fold) | 2 | `fac`, `fac_pos` | 5 |
-| a prime factor exists | `yield_prime_factor` (descent) | 9 | `prime_factor_plain` (strong induction) | 13 |
-| the general moves | `yield_link_factor` (any dial, any semiring), `yield_off_seam` | 9 + 1 | (inline) | 0 |
-| **total** | | **27** | | **28** |
+| a prime factor exists | `yield_prime_factor` (least; was 9 by descent) | 4 | `prime_factor_plain` (strong induction) | 13 |
+| the general moves | `yield_link_factor` (any dial, any semiring), `yield_off_seam`, `yield_least` | 9 + 1 + 4 | (inline) | 0 |
+| **total** | | **26** (first round 27) | | **28** |
 
 Lines are the proof lines under each statement, comments and blank lines left out. The main proof is shorter and
-says what the picture says; the whole thing is level. The moves version also leaves behind two reusable moves, one
-of which works on every dial.
+says what the picture says, and the whole is now slightly shorter. The moves version also leaves behind three
+reusable moves, one of which works on every dial. The first round's 9-line factor step is kept in the Lean file as
+`yield_prime_factor_descent`.
 
 ## The journey
 
@@ -88,15 +91,35 @@ of which works on every dial.
    that makes the new prime new.
 5. **The long step.** Finding a prime factor took 9 lines with descent (13 with plain strong induction). It is long
    for a dull reason: three rounds of "suppose not". That is the sign of a missing move (below).
+6. **Building least.** Brennan, Dec 11, 2026, on seeing the first round: "Build the least move". It is descent
+   turned round (4 lines on top of descent): if some number passes a test, a smallest one does. With it the factor
+   step reads the way you'd say it, and drops from 9 lines to 4. One "suppose not" is left, the one that says a
+   divisor of the smallest factor can't sit strictly between 1 and it.
 
-## A missing move: take the least
+## The missing move, now built: least
 
-The prime-factor step is the proof's only long one, and it is long because it argues backwards: if no factor were
+The prime-factor step was the proof's only long one, and it was long because it argued backwards: if no factor were
 prime, descent would find smaller and smaller factors forever. The forward way is shorter in words: *take the
 smallest factor that is at least 2; anything that divides it is a factor too, so nothing smaller than it divides
 it, so it is prime*. In the SQL reading of the moves (page 9.2.5) that is `SELECT MIN(d) FROM factors WHERE d >= 2`.
-The moves have descent (the backward rule) but no **least** move (MIN, the well-ordering read forwards). It isn't
-built here; it is noted as the move this hole points to. Whether it really shortens the step is open.
+The moves had descent (the backward rule) but no **least** move (MIN, the well-ordering read forwards).
+
+Now they do, as the candidate `yield_least`:
+
+```lean
+theorem yield_least {P : Nat → Prop} (h : ∃ n, P n) : ∃ m, P m ∧ ∀ k, k < m → ¬ P k
+
+theorem yield_prime_factor {N : Nat} (hN : 2 ≤ N) : ∃ p, IsPrime p ∧ p ∣ N := by
+  obtain ⟨d, ⟨hd, hdN⟩, hmin⟩ := yield_least (P := fun d => 2 ≤ d ∧ d ∣ N) ⟨N, hN, Nat.dvd_refl N⟩
+  refine ⟨d, ⟨hd, fun e hed => Classical.byContradiction fun hne => ?_⟩, hdN⟩
+  have := Nat.le_of_dvd (by omega) hed; have := Nat.pos_of_dvd_of_pos hed (by omega)
+  exact hmin e (by omega) ⟨by omega, Nat.dvd_trans hed hdN⟩
+```
+
+It is a yield move (it hands back a proved fact and changes no shape), it sits at level 3 because it is built on
+descent, and its SQL reading is `MIN`. It stays a candidate at 1 use: it is descent read forwards, so a second proof
+that reaches for the smallest witness (a least counterexample, a smallest period, a gcd) would show it earns its own
+place beside descent rather than living as a shortcut on top of it.
 
 The other small seam is the one line of arithmetic (step 3): "a factor of a positive number is no bigger than it"
 (`Nat.le_of_dvd`). It is a size reading of the same divisibility the wind reads as turning; it may belong with the
@@ -104,13 +127,15 @@ wind as one move. Not tried.
 
 ## New candidate moves
 
-Recorded with use counts on the register (`Lean_9_2_5__MoveExamples.lean`), so `try_moves` tries them; neither is
+Recorded with use counts on the register (`Lean_9_2_5__MoveExamples.lean`), so `try_moves` tries them; none is
 promoted (Brennan, Dec 10: never at zero uses, and only "if we feel like it's strong enough").
 
 - **yield link factor** (`yield_link_factor`): every link's stretch divides the chain's stretch, on any dial, over
   any commutative semiring. Uses: 1 (this proof).
 - **yield off seam**, the wind (`yield_off_seam`): on a helix with m ≥ 2 steps a turn, a number one notch behind the
   seam is not on it. Uses: 1 (this proof).
+- **yield least** (`yield_least`): if some natural number passes a test, a smallest one does, and nothing below it
+  passes. SQL: `MIN`. Built on descent. Uses: 1 (the prime-factor step).
 
 ## Assumptions
 
@@ -129,6 +154,6 @@ promoted (Brennan, Dec 10: never at zero uses, and only "if we feel like it's st
 | There are infinitely many primes; Euclid's proof with n! ± 1 | known (Euclid, *Elements* IX.20; the n! + 1 form is textbook, e.g. Hardy and Wright, *An Introduction to the Theory of Numbers*, §2.1) |
 | On dial 1 the chain 1 ∘ 2 ∘ … ∘ n is (n + 1)! − 1 | known arithmetic; the circle operation's product rule (1 + a ∘ b) = (1 + a)(1 + b) is standard ring theory |
 | Reading Euclid's ±1 as the 1 in the lift m = 1 + k·a, and divisibility as the seam of the m-step helix | reframing (ours) |
-| The two candidate moves and the "least" gap | ours, as tools; no new mathematics |
+| The three candidate moves | ours, as tools; no new mathematics (least is the well-ordering of the naturals, standard) |
 
 No new mathematics here: it is a known proof in our language, and a hole of golf.

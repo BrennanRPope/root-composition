@@ -81,7 +81,7 @@ fig, ax = plt.subplots(figsize=(12, 3.4))
 ax.axis("off")
 moves = [("fold", "compose the links\n1, …, n + 2 on dial 1", "1 (a def)", GOLD),
          ("yield link factor", "each link's slope\ndivides the stretch\n(new candidate)", "3 (the move: 9)", GOLD),
-         ("descent", "the element has\na prime factor p\n(existing move)", "9", "#5d6d7e"),
+         ("least", "its smallest factor\nfrom 2 up is a\nprime p (new\ncandidate, on descent)", "4 (was 9 by descent)", "#1e8449"),
          ("wind", "the element is one\nnotch behind every\nseam, so p > n\n(new candidate)", "1", RED)]
 for i, (name, what, cost, col) in enumerate(moves):
     x = 0.4 + 2.9 * i
