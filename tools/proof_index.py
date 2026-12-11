@@ -3,7 +3,9 @@
 
 Every known theorem proved in the repo (in Lean or on a page) has one row per place it is proved.
 Columns: name, statement, form (lean/paper/both), file ("; "-separated), lean (comma-separated
-theorem names), moves (showcase entry and line counts when written in moves), copy ("port" for a
+theorem names), moves (showcase entry and line counts when written in moves), moves version (the
+rules version in force when it was written in moves, from docs/moves-versions.tsv, then " + " and any
+candidate moves it also leans on), copy ("port" for a
 Mathlib port of a core file), duplicate (a group name when the same result is proved in more than
 one place), keep (on one row of each group: "keep: <reason>", or "keep both: <reason>" on every row
 of a group whose copies differ in strength).
@@ -11,7 +13,11 @@ of a group whose copies differ in strength).
     python3 tools/proof_index.py          # check paths and Lean names, write docs/PROOF-INDEX.md
     python3 tools/proof_index.py --check  # change nothing; fail if a path or name is missing or the page is stale
 
-The check: every file exists, and every Lean name appears as `theorem`/`lemma` (with or without a
+The page also carries the rules versions (docs/moves-versions.tsv): the move set has its own version,
+separate from the repo's release version.
+
+The check: every row written in moves names a rules version that exists, every candidate after " + " is
+in the move register, every file exists, and every Lean name appears as `theorem`/`lemma` (with or without a
 namespace prefix) in one of the row's .lean files.
 """
 import collections
@@ -22,6 +28,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TSV = os.path.join(ROOT, "docs", "proof-index.tsv")
 OUT = os.path.join(ROOT, "docs", "PROOF-INDEX.md")
+VERSIONS = os.path.join(ROOT, "docs", "moves-versions.tsv")
+REGISTER = os.path.join(ROOT, "lean-library", "FusedAlgebra", "Foundations", "Lean_9_2_5__MoveExamples.lean")
 
 BRANCHES = {
     "0": "0 Trunk", "1": "1 Dials", "2": "2 Shapes", "3": "3 Quantum", "4": "4 Gravity",
@@ -42,6 +50,18 @@ def read_rows():
         r["line"] = n
         rows.append(r)
     return rows
+
+
+def read_versions():
+    with open(VERSIONS, encoding="utf-8") as f:
+        lines = f.read().splitlines()
+    cols = lines[0].split("\t")
+    return [dict(zip(cols, l.split("\t") + [""] * len(cols))) for l in lines[1:] if l.strip()]
+
+
+def register_names():
+    with open(REGISTER, encoding="utf-8") as f:
+        return {l[len("-- move:"):].split("|")[0].strip() for l in f if l.startswith("-- move:")}
 
 
 def files(r):
@@ -66,9 +86,21 @@ def text(path):
     return _cache[path]
 
 
-def check(rows):
+def check(rows, versions=()):
     errors = []
+    known = {v["version"] for v in versions}
+    names = register_names() if versions else set()
     for r in rows:
+        mv = r.get("moves version", "")
+        if r["moves"] and not mv:
+            errors.append(f"line {r['line']}: written in moves but no moves version")
+        if mv:
+            head, _, extra = mv.partition(" + ")
+            if head.strip() not in known:
+                errors.append(f"line {r['line']}: moves version {head.strip()} is not in docs/moves-versions.tsv")
+            for c in [x.strip() for x in extra.split(",") if x.strip()]:
+                if c not in names:
+                    errors.append(f"line {r['line']}: candidate {c} is not in the move register")
         fs = files(r)
         for p in fs:
             if not os.path.exists(os.path.join(ROOT, p)):
@@ -90,7 +122,7 @@ def cell(s):
     return s.replace("|", "\\|")
 
 
-def render(rows):
+def render(rows, versions=()):
     groups = collections.OrderedDict()
     for r in rows:
         if r["duplicate"]:
@@ -108,16 +140,31 @@ def render(rows):
                "in [CLAIMS.md](CLAIMS.md), not here. Generated from [proof-index.tsv](proof-index.tsv) by "
                "`python3 tools/proof_index.py`; edit the TSV, never this page.\n")
     out.append("**Rule.** Check this index before suggesting or starting a proof, and add a row (or update one) in the "
-               "same push whenever a proof lands. When a proof is rewritten in moves, fill its `moves` column.\n")
+               "same push whenever a proof lands. When a proof is rewritten in moves, fill its `moves` column and its `moves version` (the rules version below).\n")
     out.append(f"**Counts.** {len(rows)} rows: {n_core} places in core Lean or on pages, "
                f"{len(rows) - n_core} Mathlib ports; {len(moves)} rows written in moves; "
                f"{len(groups)} results proved in more than one place. Rows were gathered by a search of every branch "
                "(Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name "
                "in its file may still be missing, so add it when you find it.\n")
+    out.append("## Rules versions\n")
+    out.append("The move set (the rules a proof in moves may use) has its own version, separate from the repo's "
+               "release version, so each proof below can say which rules it was written under. Started Dec 11, 2026 "
+               "at Brennan's ask (\"Do we have a version of our rules?\"; \"what rules version the proof used\"). "
+               "Version 1.0 is the promotion of ten candidates on Dec 10, the first time the set was settled on "
+               "purpose; 0.1 and 0.2 are the sets before it. A proof's version is the set in force when it was written "
+               "or last rewritten in moves; after a + come the candidate moves it also leans on, which are not yet in "
+               "any version. \"next\" holds the candidates added since the last version. Generated from "
+               "[moves-versions.tsv](moves-versions.tsv); the register itself is in "
+               "[9.2.5](../topics/9__reviews/9_2_5__proof-moves/README.md).\n")
+    out.append("| Version | Date | Commit | Register | What it added |\n|---|---|---|---|---|")
+    for v in versions:
+        out.append(f"| {cell(v['version'])} | {cell(v['date'])} | {cell(v['commit'])} | {cell(v['register'])} | "
+                   f"{cell(v['added'])} |")
+    out.append("")
     out.append("## Written in moves\n")
-    out.append("| Theorem | Where | Moves |\n|---|---|---|")
+    out.append("| Theorem | Where | Moves | Rules version |\n|---|---|---|---|")
     for r in moves:
-        out.append(f"| {cell(r['name'])} | {link(files(r)[0])} | {cell(r['moves'])} |")
+        out.append(f"| {cell(r['name'])} | {link(files(r)[0])} | {cell(r['moves'])} | {cell(r['moves version'])} |")
     out.append("")
     out.append("## Proved more than once\n")
     out.append("Each group lists every place. **Keep** marks the copy we suggest keeping and why: the copy written in "
@@ -166,10 +213,11 @@ def render(rows):
 
 def main():
     rows = read_rows()
-    errors = check(rows)
+    versions = read_versions()
+    errors = check(rows, versions)
     for e in errors:
         print("!!", e)
-    page = render(rows)
+    page = render(rows, versions)
     if "--check" in sys.argv:
         with open(OUT, encoding="utf-8") as f:
             stale = f.read() != page
