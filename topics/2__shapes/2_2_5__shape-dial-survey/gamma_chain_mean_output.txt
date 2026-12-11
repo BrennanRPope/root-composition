@@ -1,0 +1,34 @@
+M1. Pointwise checks of the re-centred one-step bounds along the ray (p in {4,5,8,23,200}, c in {0,1}, 8 s, 40 t):
+  max |e^X-1-X'| / (W e^B) = 0.9469 (need <= 1)
+  max Re X - (B + shift)   = -1.9e-05 (need <= 0)
+  max |X| - bound          = -4.5e-06 (need <= 0)
+  min Re u_bar             = 3.75e-05 (need >= 0)
+M2. Chain total |x2| over s in [0.01, 1e4 p] (60 log-spaced points), x1 = 0; need < 1
+  p=4 c=0: sup 0.9614 at s=2.24 | near window 0.087, right window 0.008, out to the tail 0.858, flat leg 0.008
+  p=4 c=0.5: sup 0.8637 at s=2.24 | near window 0.076, right window 0.007, out to the tail 0.771, flat leg 0.0092
+  p=4 c=1: sup 0.7653 at s=1.73 | near window 0.066, right window 0.007, out to the tail 0.688, flat leg 0.004
+  p=5 c=0: sup 0.7993 at s=2.42 | near window 0.082, right window 0.023, out to the tail 0.694, flat leg 0.0011
+  p=5 c=0.5: sup 0.7391 at s=1.87 | near window 0.076, right window 0.006, out to the tail 0.657, flat leg 0.00032
+  p=5 c=1: sup 0.6816 at s=1.87 | near window 0.068, right window 0.006, out to the tail 0.607, flat leg 0.00045
+  p=6 c=0: sup 0.6924 at s=1.98 | near window 0.076, right window 0.021, out to the tail 0.596, flat leg 2.2e-05
+  p=6 c=0.5: sup 0.6551 at s=1.98 | near window 0.071, right window 0.005, out to the tail 0.579, flat leg 3.1e-05
+  p=6 c=1: sup 0.6138 at s=1.98 | near window 0.066, right window 0.005, out to the tail 0.543, flat leg 4.3e-05
+  p=8 c=0: sup 0.5513 at s=2.19 | near window 0.063, right window 0.017, out to the tail 0.471, flat leg 1.4e-07
+  p=8 c=0.5: sup 0.5291 at s=2.19 | near window 0.061, right window 0.016, out to the tail 0.453, flat leg 1.9e-07
+  p=8 c=1: sup 0.5056 at s=2.19 | near window 0.059, right window 0.014, out to the tail 0.433, flat leg 2.8e-07
+  p=20 c=0: sup 0.2493 at s=2.98 | near window 0.029, right window 0.007, out to the tail 0.213, flat leg 4.7e-23
+  p=20 c=0.5: sup 0.2456 at s=2.98 | near window 0.029, right window 0.007, out to the tail 0.210, flat leg 7e-23
+  p=20 c=1: sup 0.2417 at s=2.98 | near window 0.028, right window 0.007, out to the tail 0.206, flat leg 1.1e-22
+  p=100 c=0: sup 0.0572 at s=5.15 | near window 0.006, right window 0.009, out to the tail 0.042, flat leg 2.2e-154
+  p=100 c=0.5: sup 0.0571 at s=5.15 | near window 0.006, right window 0.009, out to the tail 0.042, flat leg 3.4e-154
+  p=100 c=1: sup 0.0569 at s=5.15 | near window 0.006, right window 0.009, out to the tail 0.042, flat leg 5.2e-154
+  p=1000 c=0: sup 0.0093 at s=11.2 | near window 0.001, right window 0.001, out to the tail 0.008, flat leg 0
+  p=1000 c=0.5: sup 0.0093 at s=11.2 | near window 0.001, right window 0.001, out to the tail 0.008, flat leg 0
+  p=1000 c=1: sup 0.0092 at s=11.2 | near window 0.001, right window 0.001, out to the tail 0.008, flat leg 0
+  p=10000 c=0: sup 0.0019 at s=16.6 | near window 0.000, right window 0.000, out to the tail 0.002, flat leg 0
+  p=10000 c=0.5: sup 0.0019 at s=16.6 | near window 0.000, right window 0.000, out to the tail 0.002, flat leg 0
+  p=10000 c=1: sup 0.0019 at s=16.6 | near window 0.000, right window 0.000, out to the tail 0.002, flat leg 0
+M3. Fine scan near the worst s (c = 0, 31 points on s in [1.5, 3]); below p = 4 is where it stops
+  p=3.5: sup 1.0722 at s=2.250 does not close
+  p=3.8: sup 1.0020 at s=2.250 does not close
+  p=4: sup 0.9614 at s=2.200 closes
