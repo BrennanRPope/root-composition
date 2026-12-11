@@ -732,6 +732,7 @@ camera or its helix while the proof is written.
 | yield no turns | query | move | 2 | 3 | unwrap, morph | `example (n : Nat) (k : Int) : Moves.Animate.turnSum 8 n (fun _ => k) = 0 := Moves.Rouche.yield_no_turns (by decide) n k` |
 | yield bound by line | query | candidate | 2 | 1 | yield bound by hull | `example : 2 * Moves.Curves.wsum [(1, 3), (1, 7)] + (-1) * Moves.Curves.wtot [(1, 3), (1, 7)] ≤ Moves.Curves.wsum (Moves.Jensen.mapv (fun x => x * x) [(1, 3), (1, 7)]) := Moves.Jensen.yield_bound_by_line (fun x => x * x) 2 (-1) _ (by decide) (fun q _ => by have := Moves.Missing.sq_nonneg (q.2 - 1); grind)` |
 | yield groups of p | query | candidate | 2 | 0 | the operation alone | `example (q j : Nat) (hp : CircleOp.Cube.IsPrime (q + 1)) (hj : j < q) : q + 1 ∣ CircleOp.Cube.layer (q + 1) (j + 1) := Moves.ProofGolf.Fermat.yield_groups_of_p hp (by omega) (by omega) (CircleOp.Cube.absorb q j)` |
+| yield lone step | query | candidate | 2 | 0 | the operation alone | `example : ∃ e : Int, CircleOp.Cube.MEq 3 e 1 ∧ CircleOp.Cube.MEq 5 e 0 := Moves.ProofGolf.CRT.yield_lone_step (by decide)` |
 | moves_normalize | camera | tactic | 1 | 0 | the operation alone | `example (a b : Int) : circ a b = circK 1 a b := by moves_normalize` |
 | absorb | query | move | 1 | 3 | lift, stretch, apply | `example (k a b : Int) (h : stretch (lift k a) = 0) : circK k a b = a := absorb h b` |
 | is undo | query | move | 1 | 3 | lift, by_lift | `example (k a a' : Int) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = Aff.id := is_undo k a a'` |

@@ -36,6 +36,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_2__Jensen
 import FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros
 import FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf
 import FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat
+import FusedAlgebra.Foundations.Lean_9_2_5_3_3__GolfCRT
 
 namespace Moves.Examples
 
@@ -343,5 +344,9 @@ example (p : Nat) (hp : CircleOp.Cube.IsPrime p) (x : Int) : CircleOp.Cube.MEq p
 -- move: yield groups of p | query | candidate | Moves.ProofGolf.Fermat.yield_groups_of_p
 example (q j : Nat) (hp : CircleOp.Cube.IsPrime (q + 1)) (hj : j < q) : q + 1 ∣ CircleOp.Cube.layer (q + 1) (j + 1) :=
   Moves.ProofGolf.Fermat.yield_groups_of_p hp (by omega) (by omega) (CircleOp.Cube.absorb q j)
+
+-- move: yield lone step | query | candidate | Moves.ProofGolf.CRT.yield_lone_step
+example : ∃ e : Int, CircleOp.Cube.MEq 3 e 1 ∧ CircleOp.Cube.MEq 5 e 0 :=
+  Moves.ProofGolf.CRT.yield_lone_step (by decide)
 
 end Moves.Examples

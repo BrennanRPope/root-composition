@@ -7,7 +7,7 @@
 The third hole of proof golf: Wilson's theorem, (p − 1)! ≡ −1 (mod p) for a prime p, rewritten in moves and drawn.
 The repo already proved it on the (p−1)-cube (`CircleOp.Cube.wilson`, page 7.3.1); that proof stays as it is, and
 this page puts the moves version beside it. It gives the turn move from hole two its second use. Status: working.
-Parent: [9.2.5.3 Proof golf](../README.md); previous hole: [9.2.5.3.1 Fermat](../9_2_5_3_1__fermat/README.md). Lean:
+Parent: [9.2.5.3 Proof golf](../README.md); previous hole: [9.2.5.3.1 Fermat](../9_2_5_3_1__fermat/README.md); next: [9.2.5.3.3 Chinese remainder](../9_2_5_3_3__crt/README.md). Lean:
 [`Lean_9_2_5_3_2__GolfWilson.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_2__GolfWilson.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 

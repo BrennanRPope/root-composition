@@ -53,6 +53,7 @@ def moveTable : List (String × String × Nat) := [
   ("yield no turns [query]", "first | (apply Moves.Rouche.yield_no_turns <;> first | assumption | grind) | (rw [Moves.Rouche.yield_no_turns] <;> grind)", 2),
   ("yield bound by line [query]", "first | (apply Moves.Jensen.yield_bound_by_line <;> first | assumption | grind) | (rw [Moves.Jensen.yield_bound_by_line] <;> grind) | (apply Moves.Jensen.wsum_line <;> first | assumption | grind) | (rw [Moves.Jensen.wsum_line] <;> grind)", 2),
   ("yield groups of p [query]", "first | (apply Moves.ProofGolf.Fermat.yield_groups_of_p <;> first | assumption | grind) | (rw [Moves.ProofGolf.Fermat.yield_groups_of_p] <;> grind)", 2),
+  ("yield lone step [query]", "first | (apply Moves.ProofGolf.CRT.yield_lone_step <;> first | assumption | grind) | (rw [Moves.ProofGolf.CRT.yield_lone_step] <;> grind)", 2),
   ("moves_normalize [camera]", "(moves_normalize <;> first | circ_ac | grind)", 1),
   ("absorb [query]", "first | (apply Moves.absorb <;> first | assumption | grind) | (rw [Moves.absorb] <;> grind)", 1),
   ("is undo [query]", "first | (apply Moves.is_undo <;> first | assumption | grind) | (rw [Moves.is_undo] <;> grind) | (apply Moves.undoes_iff <;> first | assumption | grind) | (rw [Moves.undoes_iff] <;> grind)", 1),
