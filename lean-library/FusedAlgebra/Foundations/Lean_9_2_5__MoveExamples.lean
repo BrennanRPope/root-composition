@@ -358,9 +358,9 @@ example : ∃ e : Int, CircleOp.Cube.MEq 3 e 1 ∧ CircleOp.Cube.MEq 5 e 0 :=
 example : ([3, 9, 1, 7] : List Nat).Perm [1, 3, 7, 9] :=
   Moves.ProofGolf.Euler.yield_fills (by decide) (by decide) (by decide) (by decide)
 
--- move: yield loops | query | move | Moves.ProofGolf.Loops.yield_loops
+-- move: yield period divides size | query | move | Moves.ProofGolf.Loops.yield_period_divides_size
 example : 2 ∣ ([1, 3, 7, 9] : List Nat).length :=
-  Moves.ProofGolf.Loops.yield_loops (g := fun y => 9 * y % 10) (by decide) 4 _ (by decide) (by decide) (by decide)
+  Moves.ProofGolf.Loops.yield_period_divides_size (g := fun y => 9 * y % 10) (by decide) 4 _ (by decide) (by decide) (by decide)
     (by decide) (fun x hx k h0 h2 => by obtain rfl : k = 1 := (by omega); revert x; decide)
 
 -- move: yield diagonal miss | query | move | Moves.ProofGolf.Cantor.yield_diagonal_miss

@@ -418,7 +418,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.euler_by_lo
 FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.walk_add	propext
 FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.walk_mod	propext
 FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.walk_times	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.yield_loops	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.yield_period_divides_size	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.fermat_by_necklaces	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.mem_strings	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.spin_fixed	propext, Quot.sound

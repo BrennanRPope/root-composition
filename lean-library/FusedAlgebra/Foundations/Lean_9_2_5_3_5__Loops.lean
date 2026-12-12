@@ -4,7 +4,7 @@
   Brennan, Dec 11, 2026, after hole five (Euler's theorem): "Build loops as a move".
 
   A step g that sends a set of places into itself, comes back after d steps, and never comes back sooner, cuts the
-  set into loops of exactly d places. So d divides the number of places (`yield_loops`). This is the general form of
+  set into loops of exactly d places. So d divides the number of places (`yield_period_divides_size`). This is the general form of
   the "groups" idea: a turn with no early return splits a set into equal loops (Lagrange's argument for one step).
   Used here on Euler's theorem: times a on the n-turn cuts the coprime places into loops of the same length d, the
   first d with a^d ≡ 1, so d divides φ(n), and a^φ(n) = (a^d)^(φ(n)/d) ≡ 1.
@@ -35,9 +35,9 @@ theorem walk_mod {α : Type} {g : α → α} {d : Nat} {x : α} (hx : walk g d x
     | succ q ih => rw [Nat.mul_succ, Nat.add_comm, walk_add, ih, hx]
   conv => lhs; rw [← Nat.mod_add_div m d, walk_add, hq]
 
-/-- **yield loops** (candidate): if g keeps a set S, every place comes back after d steps, and none comes back sooner,
+/-- **yield period divides size** (candidate): if g keeps a set S, every place comes back after d steps, and none comes back sooner,
     then S is cut into loops of d places, so d divides the size of S. -/
-theorem yield_loops {α : Type} [DecidableEq α] {g : α → α} {d : Nat} (hd : 0 < d) : ∀ N (S : List α), S.length ≤ N → S.Nodup →
+theorem yield_period_divides_size {α : Type} [DecidableEq α] {g : α → α} {d : Nat} (hd : 0 < d) : ∀ N (S : List α), S.length ≤ N → S.Nodup →
     (∀ x ∈ S, g x ∈ S) → (∀ x ∈ S, walk g d x = x) → (∀ x ∈ S, ∀ k, 0 < k → k < d → walk g k x ≠ x) →
     d ∣ S.length
   | _, [], _, _, _, _, _ => Nat.dvd_zero d
@@ -73,7 +73,7 @@ theorem yield_loops {α : Type} [DecidableEq α] {g : α → α} {d : Nat} (hd :
     have hlen := hperm.length_eq
     have hLlen : L.length = d := by simp [L]
     have hxL : x ∈ L := List.mem_map.2 ⟨0, List.mem_range.2 hd, rfl⟩
-    have hS' : d ∣ S'.length := yield_loops hd N S' (by
+    have hS' : d ∣ S'.length := yield_period_divides_size hd N S' (by
         have := List.length_filter_le (fun y => !L.contains y) T
         simp only [List.length_append, hLlen, List.length_cons] at hlen hN; simp [S', hxL] at this ⊢; omega)
       (hnd.filter _)
@@ -117,7 +117,7 @@ theorem euler_by_loops {a n : Nat} (hn : 0 < n) (ha : Nat.Coprime a n) : a ^ tot
   obtain ⟨d, ⟨hd, hdn⟩, hmin⟩ := yield_least (P := fun d => 0 < d ∧ a ^ d % n = 1 % n)
     ⟨j - i, by omega, cancel (Nat.Coprime.pow_left i ha) (by rw [← Nat.pow_add, Nat.add_sub_cancel' (Nat.le_of_lt hij), Nat.mul_one, e])⟩
   -- every coprime place loops back after d steps, and none sooner
-  have hdvd : d ∣ totient n := yield_loops hd _ (units n) (Nat.le_refl _) (List.nodup_range.filter _)
+  have hdvd : d ∣ totient n := yield_period_divides_size hd _ (units n) (Nat.le_refl _) (List.nodup_range.filter _)
     (fun x hx => (shuffle ha).subset (List.mem_map.2 ⟨x, hx, rfl⟩))
     (fun x hx => by rw [walk_times (mem_units.1 hx).1, Nat.mul_mod, hdn, ← Nat.mul_mod, Nat.one_mul,
       Nat.mod_eq_of_lt (mem_units.1 hx).1])

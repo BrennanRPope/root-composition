@@ -39,7 +39,7 @@ For p prime and any number of colours a:
 3. **one colour**: a string that a spin doesn't move is one colour (`spin_fixed`); there are a of them.
 4. **no early return**: if a string came back after k spins, 0 < k < p, it would come back after gcd(k, p) = 1 spin
    (`walk_gcd`), so it would be one colour.
-5. **yield loops** (candidate, second use): the other strings fall into loops of p, so p divides a^p − a
+5. **yield period divides size** (candidate, second use): the other strings fall into loops of p, so p divides a^p − a
    (`fermat_by_necklaces`).
 
 ## The scorecard
@@ -60,7 +60,7 @@ loops step itself is the short part.
 
 ## What it means for the candidates
 
-- **yield loops**: two uses now, in two unrelated proofs (numbers under times a; strings under a spin), and the
+- **yield period divides size**: two uses now, in two unrelated proofs (numbers under times a; strings under a spin), and the
   statement is general (any step on any set). Both proofs are longer than the ones they repeat. I think it is strong
   enough to promote, since it is a classic idea that two different proofs needed, and length is not the test
   (Brennan, Dec 10: "why would you write it longer? This is a known idea"). **Promoted** the same evening, Dec 11, as
@@ -73,7 +73,7 @@ loops step itself is the short part.
 
 1. **Is it already here?** The dial survey (page 1.1.4) counts aperiodic necklaces for lengths 1 to 3 and proves
    k² − k even and k³ − k divisible by 3 (`necklace_whole`) by algebra, not by spinning. No general necklace proof.
-2. **Making loops general.** `yield_loops` was stated for places that are numbers. Strings are lists, so the move now
+2. **Making loops general.** `yield_period_divides_size` was stated for places that are numbers. Strings are lists, so the move now
    takes any set whose items can be compared. Euler by loops still builds unchanged.
 3. **The long part.** Core Lean has no list of all strings, so `strings` builds it one bead at a time, and its
    size and no-repeats are proved by hand. Then a one-colour string is the only kind a spin leaves alone.
@@ -95,6 +95,6 @@ loops step itself is the short part.
 | Fermat's little theorem | known (Fermat, 1640; Euler's proof, 1736) |
 | The necklace proof | known (Petersen 1872; Golomb, "Combinatorial proof of Fermat's 'little' theorem", Amer. Math. Monthly 63 (1956)) |
 | p divides C(p, k) because the layer splits into loops of p | known (the same counting) |
-| Reading it as loops of spins, through yield loops | reframing (ours) |
+| Reading it as loops of spins, through yield period divides size | reframing (ours) |
 
 No new mathematics: a known proof in our language, and the loops move's second use.

@@ -419,6 +419,13 @@ throwing me off"). Under the scheme `bound_by_peak` became `yield_bound_by_peak`
 slopes, `IsValley`) and **yield bound by end** (after that test, a bound at both ends bounds the whole range,
 `yield_bound_by_end`). Other moves that may fit `is_` or `yield_` were listed for his yes before any rename.
 
+**Precise, unique names (Brennan, Dec 11, 2026, call, reviewing the moves).** "I like the one that's more precise. Or
+verbose because and eventually, we're gonna be having a lot of these um, steps, and I don't want to have collisions.
+You know, I also want to make sure each of the step names are uh, unique. And not generic." So every move name says
+exactly what the move gives, even if longer, is unique in the set and is not a generic word. The first rename on that
+rule: **yield loops** became **yield period divides size** (if every place comes back after d steps and none sooner,
+d divides the size of the set). Other moves are renamed one at a time as he reviews them.
+
 **The rename (Brennan, Dec 10: "Rename all").** Eleven moves took `is_` or `yield_` names. Each new name is the
 proved theorem; the old Lean name stays as a one-line alias, so earlier proofs and claim rows still build. Dated notes
 on these pages keep the old names as written.
@@ -652,7 +659,7 @@ separate from the repo's release version:
 - **0.2** (Dec 10): shortcuts, every candidate built with a use count, level and kind, the is_/yield_ names, and the
   showcase candidates.
 - **1.0** (Dec 10, 9:33 PM): the ten promotions above; the first time the set was settled on purpose.
-- **1.1** (Dec 11): yield loops promoted, after two unrelated proofs used it (Euler's theorem by loops and Fermat by
+- **1.1** (Dec 11): yield loops (renamed yield period divides size on Brennan's review, Dec 11) promoted, after two unrelated proofs used it (Euler's theorem by loops and Fermat by
   necklaces, pages 9.2.5.3.5 and 9.2.5.3.6).
 - **1.2** (Dec 11): yield least promoted, after three unrelated proofs used it (a prime factor of n, Euler's theorem
   by loops and Bézout's identity, pages 9.2.5.3 and 9.2.5.3.5 and 9.2.5.3.7).
@@ -743,7 +750,7 @@ camera or its helix while the proof is written.
 | yield bound by line | query | candidate | 2 | 1 | yield bound by hull | `example : 2 * Moves.Curves.wsum [(1, 3), (1, 7)] + (-1) * Moves.Curves.wtot [(1, 3), (1, 7)] ≤ Moves.Curves.wsum (Moves.Jensen.mapv (fun x => x * x) [(1, 3), (1, 7)]) := Moves.Jensen.yield_bound_by_line (fun x => x * x) 2 (-1) _ (by decide) (fun q _ => by have := Moves.Missing.sq_nonneg (q.2 - 1); grind)` |
 | yield groups of p | query | candidate | 2 | 0 | the operation alone | `example (q j : Nat) (hp : CircleOp.Cube.IsPrime (q + 1)) (hj : j < q) : q + 1 ∣ CircleOp.Cube.layer (q + 1) (j + 1) := Moves.ProofGolf.Fermat.yield_groups_of_p hp (by omega) (by omega) (CircleOp.Cube.absorb q j)` |
 | yield lone step | query | candidate | 2 | 0 | the operation alone | `example : ∃ e : Int, CircleOp.Cube.MEq 3 e 1 ∧ CircleOp.Cube.MEq 5 e 0 := Moves.ProofGolf.CRT.yield_lone_step (by decide)` |
-| yield loops | query | move | 2 | 0 | the operation alone | `example : 2 ∣ ([1, 3, 7, 9] : List Nat).length := Moves.ProofGolf.Loops.yield_loops (g := fun y => 9 * y % 10) (by decide) 4 _ (by decide) (by decide) (by decide) (by decide) (fun x hx k h0 h2 => by obtain rfl : k = 1 := (by omega); revert x; decide)` |
+| yield period divides size | query | move | 2 | 0 | the operation alone | `example : 2 ∣ ([1, 3, 7, 9] : List Nat).length := Moves.ProofGolf.Loops.yield_period_divides_size (g := fun y => 9 * y % 10) (by decide) 4 _ (by decide) (by decide) (by decide) (by decide) (fun x hx k h0 h2 => by obtain rfl : k = 1 := (by omega); revert x; decide)` |
 | moves_normalize | camera | tactic | 1 | 0 | the operation alone | `example (a b : Int) : circ a b = circK 1 a b := by moves_normalize` |
 | absorb | query | move | 1 | 3 | lift, stretch, apply | `example (k a b : Int) (h : stretch (lift k a) = 0) : circK k a b = a := absorb h b` |
 | is undo | query | move | 1 | 3 | lift, by_lift | `example (k a a' : Int) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = Aff.id := is_undo k a a'` |

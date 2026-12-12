@@ -15,7 +15,7 @@ calls the move, so "real proofs" says how many of those are real theorems.
 
 | Move | One sentence | Tiny example | Uses (real proofs) | Set | Reviewed |
 |---|---|---|---|---|---|
-| yield loops | If a step goes round a set in loops that all take the same time d, then d divides the size of the set. | Times 9 mod 10 swaps 1 with 9 and 3 with 7: loops of 2, so 2 divides 4. | 2 (Euler by loops, Fermat by necklaces) | 1.1 | approved by Brennan, Dec 11, 2026 (call) |
+| yield period divides size (was yield loops) | If a step goes round a set in loops that all take the same time d, then d divides the size of the set. | Times 9 mod 10 swaps 1 with 9 and 3 with 7: loops of 2, so 2 divides 4. | 2 (Euler by loops, Fermat by necklaces) | 1.1 | approved by Brennan, Dec 11, 2026 (call) |
 | yield least | If some number has a property, there is a smallest one, and nothing smaller has it. | The smallest factor of 119 above 1 is 7; nothing from 2 to 6 divides it. | 3 (primes, Euler by loops, Bézout) | 1.2 | |
 | yield diagonal miss | A step that changes every value turns a table's diagonal into a row the table doesn't have. | Rows "x·n is odd": flip "x·x is odd" and it differs from row n at column n. | 3 real proofs (Cantor, Russell, halting) | 1.3 | |
 
@@ -37,7 +37,8 @@ calls the move, so "real proofs" says how many of those are real theorems.
 
 ## What to look at
 
-- Names: do they say what the move does, in words a reader would guess?
+- Names: do they say what the move does, in words a reader would guess? Brennan's rule (Dec 11, call): each name
+  precise (longer is fine), unique and not generic, so names don't collide as the set grows.
 - Sentences: can each be read without the Lean?
 - Overlaps: yield fits and yield fills (Euler) rest on the same count; fills could be rewritten on fits.
 - Overlaps: the flip is the step in Cantor and Russell; the halting problem uses plain "not". The flip may stand

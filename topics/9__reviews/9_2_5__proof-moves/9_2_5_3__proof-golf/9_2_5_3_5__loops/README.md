@@ -4,7 +4,7 @@
 
 ## What this is
 
-A new candidate move, **yield loops**, and Euler's theorem proved again with it. A step that keeps a set of places,
+A new candidate move, **yield period divides size** (first named yield loops; renamed on Brennan's review, Dec 11), and Euler's theorem proved again with it. A step that keeps a set of places,
 brings every place back after d steps and none sooner, cuts the set into loops of d places, so d divides the size of
 the set. It is the general "groups" idea that hole five pointed at. Status: working. Parent:
 [9.2.5.3 Proof golf](../README.md); previous hole: [9.2.5.3.4 Euler's theorem](../9_2_5_3_4__euler/README.md). Lean:
@@ -28,7 +28,7 @@ length d is the first power with a^d ≡ 1, so a^φ = (a^d)^(φ/d) ≡ 1.*
 ## The move
 
 ```lean
-theorem yield_loops {α : Type} [DecidableEq α] {g : α → α} {d : Nat} (hd : 0 < d) : ∀ N (S : List α), S.length ≤ N → S.Nodup →
+theorem yield_period_divides_size {α : Type} [DecidableEq α] {g : α → α} {d : Nat} (hd : 0 < d) : ∀ N (S : List α), S.length ≤ N → S.Nodup →
     (∀ x ∈ S, g x ∈ S) → (∀ x ∈ S, walk g d x = x) → (∀ x ∈ S, ∀ k, 0 < k → k < d → walk g k x ≠ x) →
     d ∣ S.length
 ```
@@ -46,7 +46,7 @@ For 0 < n and a sharing no factor with n:
 1. **meet** (pigeonhole): n + 1 powers of a sit on n places, so two meet, a^i ≡ a^j with i < j; cancel a^i, and
    a^(j−i) ≡ 1.
 2. **yield least** (candidate, second use): take the first d > 0 with a^d ≡ 1.
-3. **yield loops** (new candidate): times a keeps the coprime places (`shuffle`, from hole five), brings each back
+3. **yield period divides size** (new candidate): times a keeps the coprime places (`shuffle`, from hole five), brings each back
    after d steps (a^d·x ≡ x), and none sooner (a^k·x ≡ x would cancel to a^k ≡ 1 with k < d). So d divides φ(n).
 4. **climb**: a^φ(n) = (a^d)^(φ(n)/d) ≡ 1.
 
@@ -54,7 +54,7 @@ For 0 < n and a sharing no factor with n:
 
 | Piece | Lines |
 |---|---|
-| `yield_loops` (the new move) | 48 |
+| `yield_period_divides_size` (the new move) | 48 |
 | `walk`, `walk_add`, `walk_mod` (k steps of g) | 13 |
 | `cancel`, `walk_times` | 11 |
 | `euler_by_loops` (the main proof) | 18 |
@@ -68,7 +68,7 @@ builds each loop as a list and filters it out by hand.
 
 ## Is either candidate strong enough to promote?
 
-- **yield loops**: no, at the time. It had one use, and that use made Euler's theorem longer, not shorter. *Later the
+- **yield period divides size**: no, at the time. It had one use, and that use made Euler's theorem longer, not shorter. *Later the
   same day:* its second use, Fermat by necklaces, is on [9.2.5.3.6](../9_2_5_3_6__necklaces/README.md). It would earn its keep
   with a second, different proof that needs it: Fermat by necklaces (rotate p beads; each loop has 1 or p beads), or
   the count of necklaces in general.
@@ -95,6 +95,6 @@ builds each loop as a list and filters it out by hand.
 | Euler's theorem | known (Euler, 1763) |
 | The orbit (loops) proof: the order of a divides φ(n) | known (Lagrange's theorem for a cyclic subgroup; the textbook group-theory proof, e.g. Hardy and Wright §6.3) |
 | Equal loops of a step with no early return | known (orbits of a permutation of order d acting freely) |
-| Reading it as loops on the n-turn, and naming yield loops | reframing (ours) |
+| Reading it as loops on the n-turn, and naming yield period divides size | reframing (ours) |
 
 No new mathematics: a second known proof in our language, and a measure of what the loops step costs in core Lean.

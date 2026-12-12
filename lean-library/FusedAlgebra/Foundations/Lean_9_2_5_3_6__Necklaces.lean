@@ -6,7 +6,7 @@
   Fermat's little theorem again, by the loops move. Lay out every string of p beads in a colours: a^p strings.
   Spin a string one bead (the first bead goes to the back). A one-colour string doesn't move; there are a of them.
   Every other string comes back after p spins and never sooner (p is prime, so an earlier return would mean it comes
-  back after one spin, so it is one colour). So the other strings fall into loops of p (yield loops), and p divides
+  back after one spin, so it is one colour). So the other strings fall into loops of p (yield period divides size), and p divides
   a^p − a. This is the classic necklace proof (Petersen 1872; Golomb 1956).
 
   Core Lean only, no `sorry`.
@@ -95,9 +95,9 @@ theorem fermat_by_necklaces {p : Nat} (hp : IsPrime p) (a : Nat) : p ∣ a ^ p -
         obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by omega⟩
         simp [spin, List.replicate_succ, ← List.replicate_succ']
     simp [hperm.length_eq]
-  -- every other string is in a loop of exactly p (yield loops)
+  -- every other string is in a loop of exactly p (yield period divides size)
   have hN : p ∣ ((strings a p).filter fun l => !(spin l == l)).length := by
-    refine yield_loops (g := spin) (by omega) _ _ (Nat.le_refl _) ((strings_nodup a p).filter _) ?_ ?_ ?_
+    refine yield_period_divides_size (g := spin) (by omega) _ _ (Nat.le_refl _) ((strings_nodup a p).filter _) ?_ ?_ ?_
     · intro l hl
       simp only [List.mem_filter, Bool.not_eq_true', beq_eq_false_iff_ne, ne_eq] at hl ⊢
       refine ⟨mem_strings.2 ⟨(spin_perm l).length_eq.trans (mem_strings.1 hl.1).1,

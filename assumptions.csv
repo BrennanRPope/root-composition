@@ -419,7 +419,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops,Moves.ProofGolf.Loops.euler_by_lo
 FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops,Moves.ProofGolf.Loops.walk_add,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops,Moves.ProofGolf.Loops.walk_mod,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops,Moves.ProofGolf.Loops.walk_times,yes,yes,yes,
-FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops,Moves.ProofGolf.Loops.yield_loops,yes,yes,yes,
+FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops,Moves.ProofGolf.Loops.yield_period_divides_size,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces,Moves.ProofGolf.Necklaces.fermat_by_necklaces,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces,Moves.ProofGolf.Necklaces.mem_strings,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces,Moves.ProofGolf.Necklaces.spin_fixed,yes,,yes,
