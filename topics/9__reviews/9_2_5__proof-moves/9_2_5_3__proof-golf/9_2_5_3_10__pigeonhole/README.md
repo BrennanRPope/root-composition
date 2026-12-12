@@ -15,7 +15,7 @@ core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
 **The result.** Proved, globally, for any pigeons, any number of holes and any way of placing them. 6 lines in all,
 and the repo had no pigeonhole proof before (checked in the [proof index](../../../../../docs/PROOF-INDEX.md)). Two
-new candidates: **yield fits** (a list with no repeats inside another is no longer) and **yield shared hole** (the
+new candidates: **yield fits** (a list with no repeats inside another is no longer) and **yield shared hole witness pair** (the
 principle itself).
 
 ![2, 7, 11, 15 on the 3-helix, and the same four as pigeons in three holes](figures/pigeonhole.png)
@@ -31,7 +31,7 @@ For a list of different pigeons P, a placing f and n holes (every f p < n), with
 1. **suppose not**: no two different pigeons share a hole.
 2. **yield fits** (new candidate): then the holes used, f(P), have no repeats and sit inside the n holes, so there
    are no more of them than n (`yield_fits`).
-3. But there is one for each pigeon, more than n. So two share a hole (`yield_shared_hole`).
+3. But there is one for each pigeon, more than n. So two share a hole (`yield_shared_hole_witness_pair`).
 4. **wind** (on the helix): a number's hole is its column on the n-helix, its remainder mod n; two in one column
    differ by whole turns (`two_share_a_column`).
 
@@ -40,7 +40,7 @@ For a list of different pigeons P, a placing f and n holes (every f p < n), with
 | Piece | Lines |
 |---|---|
 | `yield_fits` (the move) | 1 |
-| `yield_shared_hole` (the principle) | 4 |
+| `yield_shared_hole_witness_pair` (the principle) | 4 |
 | `two_share_a_column` (on the helix) | 1 |
 | **total** | **6** |
 
@@ -50,7 +50,7 @@ Step 1 is a proof by contradiction, a single one for every case, not a split int
 
 - **yield fits** (new candidate, 1 real use): the counting fact underneath. Euler's reshuffle move, yield fills
   (9.2.5.3.4), uses the same core fact inline, so it could be rewritten to use yield fits; not done in this round.
-- **yield shared hole** (new candidate, 1 real use): the pigeonhole principle as a move. Likely uses ahead:
+- **yield shared hole witness pair** (new candidate, 1 real use): the pigeonhole principle as a move. Likely uses ahead:
   Dirichlet's approximation theorem, the Erdős–Szekeres theorem, and every "two of them must match" step.
 
 ## The journey

@@ -6,7 +6,7 @@
   The halting problem: no program can tell, for every program p and input q, whether p halts on q. The proof in
   moves is the diagonal again, now on programs. Lay out a table: row p, column q, entry "does p halt on q". Suppose a
   checker h fills it in correctly. Build the contrary program d: on input q, it asks h whether q halts on q, and does
-  the opposite (loops forever if yes, halts if no). Then d's row is the flipped diagonal, and yield diagonal miss says
+  the opposite (loops forever if yes, halts if no). Then d's row is the flipped diagonal, and yield diagonal missing row witness says
   no row is.
 
   **What is modelled.** Programs are any type `Prog` with a run relation `Halts p q`. The one thing assumed of the
@@ -35,13 +35,13 @@ def ContraryExists {Prog : Type} (Halts : Prog → Prog → Prop) : Prop :=
 theorem halting_by_diagonal {Prog : Type} {Halts : Prog → Prog → Prop} (hc : ContraryExists Halts)
     (h : Prog → Prog → Bool) : ¬ Decides Halts h := fun hd => by
   obtain ⟨d, hd'⟩ := hc h
-  exact yield_diagonal_miss h (fun b => !b) (by decide) d (funext fun q => by
+  exact yield_diagonal_missing_row_witness h (fun b => !b) (by decide) d (funext fun q => by
     simpa using (hd d q).trans (hd' q))
 
 /-! ## Example -/
 
 /-- The theorem's shape on a toy table, "p halts on q" when p·q is odd: the flipped diagonal is no row. -/
 example : ∀ p : Nat, (fun q : Nat => p * q % 2 == 1) ≠ fun q => !(q * q % 2 == 1) :=
-  yield_diagonal_miss (fun p q => p * q % 2 == 1) _ (by decide)
+  yield_diagonal_missing_row_witness (fun p q => p * q % 2 == 1) _ (by decide)
 
 end Moves.ProofGolf.Halting

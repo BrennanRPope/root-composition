@@ -16,7 +16,7 @@
   finds one) is therefore none of the links, so it is bigger than n. Euclid's "+1" is the "1" in the lift m = 1 + k·a.
 
   Moves used by the main proof: fold (the chain), yield link factor (new candidate: a link's stretch divides the
-  chain's), least (new candidate `yield_least`, built on descent: take the smallest factor), wind (new candidate
+  chain's), least (new candidate `yield_minimum_witness`, built on descent: take the smallest factor), wind (new candidate
   `yield_off_seam`: one notch behind the seam is never on it), plus one line of plain arithmetic (the top link bounds
   E from below). The first round found the prime factor by descent in 9 lines; that version is kept below.
 
@@ -66,11 +66,11 @@ theorem yield_off_seam {m N : Nat} (hm : 2 ≤ m) (h : m ∣ N + 1) : ¬ m ∣ N
 
 /-! ## least: the smallest witness (built Dec 11, after the first round) -/
 
-/-- **yield least** (candidate): if some natural number passes a test, a smallest one does; nothing below it passes.
+/-- **yield minimum witness** (candidate): if some natural number passes a test, a smallest one does; nothing below it passes.
     The well-ordering of the naturals, read forwards: descent says a test that always has a smaller witness has none,
     so a test with a witness has one with no smaller witness. SQL reading: `SELECT MIN(n) WHERE P(n)`.
     Brennan, Dec 11, 2026: "Build the least move". -/
-theorem yield_least {P : Nat → Prop} (h : ∃ n, P n) : ∃ m, P m ∧ ∀ k, k < m → ¬ P k := by
+theorem yield_minimum_witness {P : Nat → Prop} (h : ∃ n, P n) : ∃ m, P m ∧ ∀ k, k < m → ¬ P k := by
   apply Classical.byContradiction; intro hno
   obtain ⟨n, hn⟩ := h
   exact descent (P := P) (fun n hP => Classical.byContradiction fun hs =>
@@ -81,14 +81,14 @@ theorem yield_least {P : Nat → Prop} (h : ∃ n, P n) : ∃ m, P m ∧ ∀ k, 
 /-- Every number from 2 up has a prime factor, by **least**: take the smallest factor of N that is at least 2.
     Anything that divides it divides N too, so nothing between 1 and it divides it: it is prime. -/
 theorem yield_prime_factor {N : Nat} (hN : 2 ≤ N) : ∃ p, IsPrime p ∧ p ∣ N := by
-  obtain ⟨d, ⟨hd, hdN⟩, hmin⟩ := yield_least (P := fun d => 2 ≤ d ∧ d ∣ N) ⟨N, hN, Nat.dvd_refl N⟩
+  obtain ⟨d, ⟨hd, hdN⟩, hmin⟩ := yield_minimum_witness (P := fun d => 2 ≤ d ∧ d ∣ N) ⟨N, hN, Nat.dvd_refl N⟩
   refine ⟨d, ⟨hd, fun e hed => Classical.byContradiction fun hne => ?_⟩, hdN⟩
   have := Nat.le_of_dvd (by omega) hed; have := Nat.pos_of_dvd_of_pos hed (by omega)
   exact hmin e (by omega) ⟨by omega, Nat.dvd_trans hed hdN⟩
 
 /-- The first round's version, kept beside it: every number from 2 up has a prime factor, by **descent**: a factor
     of N that is at least 2 and not prime has a smaller such factor, so if none were prime there would be none at
-    all, yet N is one. 9 lines against the 4 above (plus the 4 of `yield_least`, a reusable move). -/
+    all, yet N is one. 9 lines against the 4 above (plus the 4 of `yield_minimum_witness`, a reusable move). -/
 theorem yield_prime_factor_descent {N : Nat} (hN : 2 ≤ N) : ∃ p, IsPrime p ∧ p ∣ N := by
   apply Classical.byContradiction; intro hno
   refine descent (P := fun d => 2 ≤ d ∧ d ∣ N) (fun d ⟨hd, hdN⟩ => ?_) N ⟨hN, Nat.dvd_refl N⟩

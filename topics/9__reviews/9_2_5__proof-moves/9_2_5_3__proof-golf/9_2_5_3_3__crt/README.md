@@ -14,7 +14,7 @@ core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
 *Dec 11, 2026.* Brennan, picking the next hole: "Chinese remainder".
 
-**The result.** 11 lines and one new candidate move, **yield lone step**: a number that steps one notch on one turn
+**The result.** 11 lines and one new candidate move, **yield lone step witness**: a number that steps one notch on one turn
 and makes only whole turns on the other. Two lone steps reach every place together, and the meeting is unique
 mod m·n. It is a global proof, with no cases.
 
@@ -29,7 +29,7 @@ the lone steps: 10 is one notch on the 3-turn and two whole turns on the 5-turn;
 
 For m and n sharing no factor:
 
-1. **yield lone step** (new candidate): Bezout gives 1 = m·s + n·t (core Lean's `Nat.extendedGcd_bezout`). Then n·t
+1. **yield lone step witness** (new candidate): Bezout gives 1 = m·s + n·t (core Lean's `Nat.extendedGcd_bezout`). Then n·t
    is one notch on the m-turn (it is 1 − m·s) and whole turns on the n-turn. Swapping m and n gives the other lone
    step.
 2. **compose**: a lone steps of the first kind plus b of the second land at place a on the m-turn and b on the n-turn
@@ -38,14 +38,14 @@ For m and n sharing no factor:
    share no factor (`crt_unique`, through core Lean's `Nat.Coprime.mul_dvd_of_dvd_of_dvd`).
 
 ```lean
-theorem yield_lone_step {m n : Nat} (h : Nat.Coprime m n) : ∃ e : Int, MEq m e 1 ∧ MEq n e 0 := by
+theorem yield_lone_step_witness {m n : Nat} (h : Nat.Coprime m n) : ∃ e : Int, MEq m e 1 ∧ MEq n e 0 := by
   have hb := Nat.extendedGcd_bezout m n
   rw [show Nat.gcd m n = 1 from h] at hb
   exact ⟨n * (Nat.extendedGcd m n).coeffB, ⟨-(Nat.extendedGcd m n).coeffA, by grind⟩, ⟨(Nat.extendedGcd m n).coeffB, by grind⟩⟩
 
 theorem crt {m n : Nat} (h : Nat.Coprime m n) (a b : Int) : ∃ x : Int, MEq m x a ∧ MEq n x b := by
-  obtain ⟨e, he1, he0⟩ := yield_lone_step h
-  obtain ⟨f, hf1, hf0⟩ := yield_lone_step (Nat.Coprime.symm h)
+  obtain ⟨e, he1, he0⟩ := yield_lone_step_witness h
+  obtain ⟨f, hf1, hf0⟩ := yield_lone_step_witness (Nat.Coprime.symm h)
   refine ⟨a * e + b * f, ?_, ?_⟩
   · simpa using MEq.add (MEq.mul (MEq.refl _ a) he1) (MEq.mul (MEq.refl _ b) hf0)
   · simpa using MEq.add (MEq.mul (MEq.refl _ a) he0) (MEq.mul (MEq.refl _ b) hf1)
@@ -55,7 +55,7 @@ theorem crt {m n : Nat} (h : Nat.Coprime m n) (a b : Int) : ∃ x : Int, MEq m x
 
 | Piece | Lines |
 |---|---|
-| `yield_lone_step` (the new move) | 3 |
+| `yield_lone_step_witness` (the new move) | 3 |
 | `crt` (existence) | 5 |
 | `crt_unique` (uniqueness mod m·n) | 3 |
 | **total** | **11** |
@@ -82,7 +82,7 @@ lines left out. Bezout's identity and the coprime product rule come from core Le
 Recorded with a use count on the register (`Lean_9_2_5__MoveExamples.lean`); not promoted (Brennan, Dec 10: never at
 zero uses, and only "if we feel like it's strong enough").
 
-- **yield lone step** (`yield_lone_step`): for m and n sharing no factor, there is e with e ≡ 1 mod m and e ≡ 0 mod n.
+- **yield lone step witness** (`yield_lone_step_witness`): for m and n sharing no factor, there is e with e ≡ 1 mod m and e ≡ 0 mod n.
   Turn reading: one notch on one turn, whole turns on the other. SQL reading: a row that matches the first key and
   is null on the second. Uses: 2, both in `crt` (one lone step for each turn).
 

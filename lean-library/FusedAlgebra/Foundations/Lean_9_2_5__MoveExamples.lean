@@ -338,9 +338,9 @@ example (k a b : Int) : ∃ c, 1 + k * Moves.Borrowed.chain k [a, b] = (1 + k * 
 -- move: yield off seam | query | candidate | Moves.ProofGolf.yield_off_seam
 example : ¬ 5 ∣ 119 := Moves.ProofGolf.yield_off_seam (m := 5) (N := 119) (by decide) ⟨24, by decide⟩
 
--- move: yield least | query | move | Moves.ProofGolf.yield_least
+-- move: yield minimum witness | query | move | Moves.ProofGolf.yield_minimum_witness
 example : ∃ m, (2 ≤ m ∧ m ∣ 119) ∧ ∀ k, k < m → ¬ (2 ≤ k ∧ k ∣ 119) :=
-  Moves.ProofGolf.yield_least ⟨119, by decide, Nat.dvd_refl 119⟩
+  Moves.ProofGolf.yield_minimum_witness ⟨119, by decide, Nat.dvd_refl 119⟩
 
 -- move: yield climb as power | query | candidate | Moves.ProofGolf.Fermat.yield_climb_as_power
 example (p : Nat) (hp : CircleOp.Cube.IsPrime p) (x : Int) : CircleOp.Cube.MEq p (wpow 1 x p) (x ^ p) :=
@@ -350,9 +350,9 @@ example (p : Nat) (hp : CircleOp.Cube.IsPrime p) (x : Int) : CircleOp.Cube.MEq p
 example (q j : Nat) (hp : CircleOp.Cube.IsPrime (q + 1)) (hj : j < q) : q + 1 ∣ CircleOp.Cube.layer (q + 1) (j + 1) :=
   Moves.ProofGolf.Fermat.yield_groups_of_p hp (by omega) (by omega) (CircleOp.Cube.absorb q j)
 
--- move: yield lone step | query | candidate | Moves.ProofGolf.CRT.yield_lone_step
+-- move: yield lone step witness | query | candidate | Moves.ProofGolf.CRT.yield_lone_step_witness
 example : ∃ e : Int, CircleOp.Cube.MEq 3 e 1 ∧ CircleOp.Cube.MEq 5 e 0 :=
-  Moves.ProofGolf.CRT.yield_lone_step (by decide)
+  Moves.ProofGolf.CRT.yield_lone_step_witness (by decide)
 
 -- move: yield fills | query | candidate | Moves.ProofGolf.Euler.yield_fills
 example : ([3, 9, 1, 7] : List Nat).Perm [1, 3, 7, 9] :=
@@ -363,8 +363,8 @@ example : 2 ∣ ([1, 3, 7, 9] : List Nat).length :=
   Moves.ProofGolf.Loops.yield_period_divides_size (g := fun y => 9 * y % 10) (by decide) 4 _ (by decide) (by decide) (by decide)
     (by decide) (fun x hx k h0 h2 => by obtain rfl : k = 1 := (by omega); revert x; decide)
 
--- move: yield diagonal miss | query | move | Moves.ProofGolf.Cantor.yield_diagonal_miss
-example : ∀ n : Nat, (fun x : Nat => x * n % 2 == 1) ≠ fun x => !(x * x % 2 == 1) := Moves.ProofGolf.Cantor.yield_diagonal_miss (fun n x => x * n % 2 == 1) _ (by decide)
+-- move: yield diagonal missing row witness | query | move | Moves.ProofGolf.Cantor.yield_diagonal_missing_row_witness
+example : ∀ n : Nat, (fun x : Nat => x * n % 2 == 1) ≠ fun x => !(x * x % 2 == 1) := Moves.ProofGolf.Cantor.yield_diagonal_missing_row_witness (fun n x => x * n % 2 == 1) _ (by decide)
 
 -- move: flip | camera | candidate | Moves.ProofGolf.Cantor.flip_is_operation, Moves.ProofGolf.Cantor.flip_moves
 example : CircleOp.circK (-2) (0 : Int) 1 = 1 ∧ CircleOp.circK (-2) (1 : Int) 1 = 0 := by decide
@@ -372,8 +372,8 @@ example : CircleOp.circK (-2) (0 : Int) 1 = 1 ∧ CircleOp.circK (-2) (1 : Int) 
 -- move: yield fits | query | candidate | Moves.ProofGolf.Pigeonhole.yield_fits
 example : ([3, 1] : List Nat).length ≤ [1, 2, 3].length := Moves.ProofGolf.Pigeonhole.yield_fits (by decide) (by decide)
 
--- move: yield shared hole | query | candidate | Moves.ProofGolf.Pigeonhole.yield_shared_hole
-example : ∃ p ∈ [2, 7, 11, 15], ∃ q ∈ [2, 7, 11, 15], p ≠ q ∧ p % 3 = q % 3 := Moves.ProofGolf.Pigeonhole.yield_shared_hole (n := 3) (by decide) (· % 3) (by decide) (by decide)
+-- move: yield shared hole witness pair | query | candidate | Moves.ProofGolf.Pigeonhole.yield_shared_hole_witness_pair
+example : ∃ p ∈ [2, 7, 11, 15], ∃ q ∈ [2, 7, 11, 15], p ≠ q ∧ p % 3 = q % 3 := Moves.ProofGolf.Pigeonhole.yield_shared_hole_witness_pair (n := 3) (by decide) (· % 3) (by decide) (by decide)
 
 -- move: yield above tangent | query | candidate | Moves.ProofGolf.AMGM.yield_above_tangent
 example : (1 : Rat) ^ 2 * ((2 + 1) * 2 - 2 * 1) ≤ 2 ^ (2 + 1) := Moves.ProofGolf.AMGM.yield_above_tangent (by decide) (by decide) 2

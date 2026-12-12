@@ -68,7 +68,7 @@ multiple of everything below the top link; the element, read off the same line, 
 | "every m ≤ n divides" | `link_divides` (via yield link factor) | 3 | `dvd_fac` | 6 |
 | the product itself | `links`, `upChain` (defs; the fold) | 2 | `fac`, `fac_pos` | 5 |
 | a prime factor exists | `yield_prime_factor` (least; was 9 by descent) | 4 | `prime_factor_plain` (strong induction) | 13 |
-| the general moves | `yield_link_factor` (any dial, any semiring), `yield_off_seam`, `yield_least` | 9 + 1 + 4 | (inline) | 0 |
+| the general moves | `yield_link_factor` (any dial, any semiring), `yield_off_seam`, `yield_minimum_witness` | 9 + 1 + 4 | (inline) | 0 |
 | **total** | | **26** (first round 27) | | **28** |
 
 Lines are the proof lines under each statement, comments and blank lines left out. The main proof is shorter and
@@ -106,13 +106,13 @@ smallest factor that is at least 2; anything that divides it is a factor too, so
 it, so it is prime*. In the SQL reading of the moves (page 9.2.5) that is `SELECT MIN(d) FROM factors WHERE d >= 2`.
 The moves had descent (the backward rule) but no **least** move (MIN, the well-ordering read forwards).
 
-Now they do, as the candidate `yield_least`:
+Now they do, as the candidate `yield_minimum_witness`:
 
 ```lean
-theorem yield_least {P : Nat → Prop} (h : ∃ n, P n) : ∃ m, P m ∧ ∀ k, k < m → ¬ P k
+theorem yield_minimum_witness {P : Nat → Prop} (h : ∃ n, P n) : ∃ m, P m ∧ ∀ k, k < m → ¬ P k
 
 theorem yield_prime_factor {N : Nat} (hN : 2 ≤ N) : ∃ p, IsPrime p ∧ p ∣ N := by
-  obtain ⟨d, ⟨hd, hdN⟩, hmin⟩ := yield_least (P := fun d => 2 ≤ d ∧ d ∣ N) ⟨N, hN, Nat.dvd_refl N⟩
+  obtain ⟨d, ⟨hd, hdN⟩, hmin⟩ := yield_minimum_witness (P := fun d => 2 ≤ d ∧ d ∣ N) ⟨N, hN, Nat.dvd_refl N⟩
   refine ⟨d, ⟨hd, fun e hed => Classical.byContradiction fun hne => ?_⟩, hdN⟩
   have := Nat.le_of_dvd (by omega) hed; have := Nat.pos_of_dvd_of_pos hed (by omega)
   exact hmin e (by omega) ⟨by omega, Nat.dvd_trans hed hdN⟩
@@ -136,7 +136,7 @@ promoted (Brennan, Dec 10: never at zero uses, and only "if we feel like it's st
   any commutative semiring. Uses: 1 (this proof).
 - **yield off seam**, the wind (`yield_off_seam`): on a helix with m ≥ 2 steps a turn, a number one notch behind the
   seam is not on it. Uses: 1 (this proof).
-- **yield least** (`yield_least`): if some natural number passes a test, a smallest one does, and nothing below it
+- **yield minimum witness** (`yield_minimum_witness`): if some natural number passes a test, a smallest one does, and nothing below it
   passes. SQL: `MIN`. Built on descent. Uses: 1 (the prime-factor step).
 
 ## Assumptions

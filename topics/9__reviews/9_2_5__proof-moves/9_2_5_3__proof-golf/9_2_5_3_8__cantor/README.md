@@ -15,7 +15,7 @@ core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 to sets ... It feels very fundamental, and I want to kind of work our way up fundamental to not so fundamental."
 
 **The result.** Proved, globally, for any index set and any table. The proof is 4 lines in all, against 3 for the
-repo's first proof, and the one trick in it is now a candidate move, **yield diagonal miss**. What is new is the step
+repo's first proof, and the one trick in it is now a candidate move, **yield diagonal missing row witness**. What is new is the step
 under it: the flip a ↦ 1 − a is a ◯[−2] 1, the operation on dial −2 with 1. It is the mirror about 1/2, and since 1/2
 is not a whole number, it moves every whole number. That is the whole reason the diagonal escapes.
 
@@ -32,14 +32,14 @@ For any index set α and any table f, row a and column x holding the whole numbe
 
 1. **flip** (the operation; not the older flip φₖ, see [naming collisions](../../../../../docs/NAMING-COLLISIONS.md)): s(b) = b ◯[−2] 1 = b + 1 − 2b = 1 − b (`flip_is_operation`).
 2. **no fixed point**: 1 − b = b would need b = 1/2, so the flip moves every whole number (`flip_moves`).
-3. **yield diagonal miss** (new candidate): the sequence g(x) = s(f x x) differs from row a at column a, so no row
-   is g (`yield_diagonal_miss`, `cantor_by_flip`).
+3. **yield diagonal missing row witness** (new candidate): the sequence g(x) = s(f x x) differs from row a at column a, so no row
+   is g (`yield_diagonal_missing_row_witness`, `cantor_by_flip`).
 
 ## The scorecard
 
 | Piece | Lines |
 |---|---|
-| `yield_diagonal_miss` (the move) | 1 |
+| `yield_diagonal_missing_row_witness` (the move) | 1 |
 | `flip_is_operation`, `flip_moves` (the flip on dial −2) | 2 |
 | `cantor_by_flip` (the main proof) | 1 |
 | **total** | **4** |
@@ -50,7 +50,7 @@ step with no fixed point, and the step comes from the operation.
 
 ## What it means for the candidates
 
-- **yield diagonal miss** (new candidate; one real proof, though the register counts 3 because the two examples in the
+- **yield diagonal missing row witness** (new candidate; one real proof, though the register counts 3 because the two examples in the
   file use it too): any step that moves every value turns the diagonal into a sequence
   no row holds. The same move also gives the 0/1 version (`not` as the step, an example in the file) and is the
   shape of Russell's paradox (`naive_russell`, page 7.1.5.1.1), which isn't rewritten yet. It is Lawvere's
@@ -71,7 +71,7 @@ step with no fixed point, and the step comes from the operation.
 ## Assumptions
 
 - f is any table on any type α (finite or infinite); its entries are whole numbers (`Int`) in `cantor_by_flip` and
-  any type in `yield_diagonal_miss`.
+  any type in `yield_diagonal_missing_row_witness`.
 - The step needs only to have no fixed point. For the flip this is the line 1 − b ≠ b over the integers, closed by
   `omega` (core Lean 4).
 - Nothing is checked only numerically.

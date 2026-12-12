@@ -30,7 +30,7 @@ The main proof is 14 lines. It is the least move's third use, in a third unrelat
 For whole numbers a and b, not both 0:
 
 1. **makes**: the numbers a·x + b·y (`Makes a b n`). |a| + |b| is one of them and positive, so there is one.
-2. **yield least** (third use): the least positive one, d = a·x + b·y.
+2. **yield minimum witness** (third use): the least positive one, d = a·x + b·y.
 3. **divide**: any n = a·u + b·v, divided by d, leaves a remainder that is also made (its x and y are u − q·x and
    v − q·y) and smaller than d. So the remainder is 0, and d divides everything a and b make, a and b included.
 4. **squeeze**: d divides a and b, so d divides gcd(a, b); gcd(a, b) divides a·x + b·y = d. So d = gcd(a, b)
@@ -50,7 +50,7 @@ not counted.
 
 ## What it means for the candidates
 
-- **yield least**: three uses now, in three unrelated proofs: a prime factor of n (the primes hole), the first power
+- **yield minimum witness**: three uses now, in three unrelated proofs: a prime factor of n (the primes hole), the first power
   of a that comes back to 1 (Euler by loops, 9.2.5.3.5), and here the least number a and b make. It is SQL's MIN on a
   set that is only described, never listed. **Promoted** under Brennan's Dec 10 rule (a real proof uses it and it is
   strong enough; never at zero uses), as move-set version 1.2.
@@ -70,7 +70,7 @@ not counted.
 
 - a and b are integers, not both 0 (`a ≠ 0 ∨ b ≠ 0`). The gcd is core Lean's `Int.gcd`, a natural number.
 - `Int.emod_def`, `Int.emod_nonneg`, `Int.emod_lt_of_pos`, `Int.dvd_gcd` and `Int.mul_sign_self` are core Lean 4.
-  The least move (`yield_least`) is proved in the proof-golf file.
+  The least move (`yield_minimum_witness`) is proved in the proof-golf file.
 - Nothing is checked only numerically; the 12 and 42 examples are decided by Lean.
 
 ## Known vs new

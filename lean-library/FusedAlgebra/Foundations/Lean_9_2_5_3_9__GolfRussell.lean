@@ -5,7 +5,7 @@
 
   Russell's paradox: there is no set R whose members are exactly the sets that are not members of themselves. The repo
   already proves it for the append-only log (`naive_russell`, page 7.1.5.1.1). This rework writes it as the second
-  use of yield diagonal miss, the move from Cantor's diagonal (9.2.5.3.8).
+  use of yield diagonal missing row witness, the move from Cantor's diagonal (9.2.5.3.8).
 
   **The picture.** Lay out membership as a table: row s, column x, entry "is x in s". The diagonal says which sets
   contain themselves. Russell's R asks for its row to be the flipped diagonal. Then R's own column asks R's own entry
@@ -25,11 +25,11 @@ open CircleOp Moves.ProofGolf.Cantor
 /-- **Russell by the flip**: for any sets α and any membership table (1 = member, 0 = not, or any whole numbers),
     no set's row is the flipped diagonal "not a member of itself". -/
 theorem russell_by_flip {α : Type} (mem : α → α → Int) : ¬ ∃ r, ∀ x, mem r x = circK (-2) (mem x x) 1 :=
-  fun ⟨r, hr⟩ => yield_diagonal_miss mem _ flip_moves r (funext hr)
+  fun ⟨r, hr⟩ => yield_diagonal_missing_row_witness mem _ flip_moves r (funext hr)
 
 /-- The same with yes/no membership and `not` as the flip. -/
 theorem russell_bool {α : Type} (mem : α → α → Bool) : ¬ ∃ r, ∀ x, mem r x = !(mem x x) :=
-  fun ⟨r, hr⟩ => yield_diagonal_miss mem (fun b => !b) (by decide) r (funext hr)
+  fun ⟨r, hr⟩ => yield_diagonal_missing_row_witness mem (fun b => !b) (by decide) r (funext hr)
 
 /-- The repo's log form (`naive_russell`, page 7.1.5.1.1: a log is `Nat → Nat → Bool`) is the case α = Nat. -/
 example (P : Nat → Nat → Bool) : ¬ ∃ r, ∀ i, P r i = !(P i i) := russell_bool P

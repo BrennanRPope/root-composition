@@ -31,7 +31,7 @@ R's row (green) is the flipped diagonal. Add R as a column too: its own cell mus
 For any type of sets α and any membership table mem (row s, column x):
 
 1. **flip** (candidate, from 9.2.5.3.8): m ◯[−2] 1 = 1 − m, and it moves every whole number (`flip_moves`).
-2. **yield diagonal miss** (candidate, second use): the flipped diagonal is no row of the table, so no r has
+2. **yield diagonal missing row witness** (candidate, second use): the flipped diagonal is no row of the table, so no r has
    mem r x = flip(mem x x) for every x (`russell_by_flip`; with yes/no membership and `not`, `russell_bool`).
 
 The log form of page 7.1.5.1.1 (`naive_russell`: a log is `Nat → Nat → Bool`) is the case α = the entries, an example
@@ -49,7 +49,7 @@ The diagonal move and the flip are shared with Cantor's hole and not counted.
 
 ## What it means for the candidates
 
-- **yield diagonal miss**: two real proofs now (Cantor, Russell). I'm keeping it a candidate for now: the two are the
+- **yield diagonal missing row witness**: two real proofs now (Cantor, Russell). I'm keeping it a candidate for now: the two are the
   same argument on two readings (sequences, sets), so they don't yet show it working somewhere unrelated. The test for
   promotion is a third use that looks different, like the halting problem or Gödel's first incompleteness theorem,
   which are the same move on programs and on sentences.

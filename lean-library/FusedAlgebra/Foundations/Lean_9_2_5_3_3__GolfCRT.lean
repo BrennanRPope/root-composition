@@ -19,9 +19,9 @@ namespace Moves.ProofGolf.CRT
 
 open CircleOp.Cube
 
-/-- **yield lone step** (candidate): when m and n share no factor, some number steps one notch on the m-helix and
+/-- **yield lone step witness** (candidate): when m and n share no factor, some number steps one notch on the m-helix and
     makes only whole turns on the n-helix: e ≡ 1 mod m and e ≡ 0 mod n. It is n·t from Bezout's 1 = m·s + n·t. -/
-theorem yield_lone_step {m n : Nat} (h : Nat.Coprime m n) : ∃ e : Int, MEq m e 1 ∧ MEq n e 0 := by
+theorem yield_lone_step_witness {m n : Nat} (h : Nat.Coprime m n) : ∃ e : Int, MEq m e 1 ∧ MEq n e 0 := by
   have hb := Nat.extendedGcd_bezout m n
   rw [show Nat.gcd m n = 1 from h] at hb
   exact ⟨n * (Nat.extendedGcd m n).coeffB, ⟨-(Nat.extendedGcd m n).coeffA, by grind⟩, ⟨(Nat.extendedGcd m n).coeffB, by grind⟩⟩
@@ -29,8 +29,8 @@ theorem yield_lone_step {m n : Nat} (h : Nat.Coprime m n) : ∃ e : Int, MEq m e
 /-- **The Chinese remainder theorem**, in moves: for m, n sharing no factor, any pair of positions a on the m-helix
     and b on the n-helix is reached together: a lone steps of the first kind plus b of the second. -/
 theorem crt {m n : Nat} (h : Nat.Coprime m n) (a b : Int) : ∃ x : Int, MEq m x a ∧ MEq n x b := by
-  obtain ⟨e, he1, he0⟩ := yield_lone_step h
-  obtain ⟨f, hf1, hf0⟩ := yield_lone_step (Nat.Coprime.symm h)
+  obtain ⟨e, he1, he0⟩ := yield_lone_step_witness h
+  obtain ⟨f, hf1, hf0⟩ := yield_lone_step_witness (Nat.Coprime.symm h)
   refine ⟨a * e + b * f, ?_, ?_⟩
   · simpa using MEq.add (MEq.mul (MEq.refl _ a) he1) (MEq.mul (MEq.refl _ b) hf0)
   · simpa using MEq.add (MEq.mul (MEq.refl _ a) he0) (MEq.mul (MEq.refl _ b) hf1)

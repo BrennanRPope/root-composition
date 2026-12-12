@@ -8,7 +8,7 @@
   three lines (`cantor`, page 0.3.6, for 0/1 sequences). This rework names the one trick as a move and puts the
   operation under it.
 
-  **The move.** `yield_diagonal_miss`: given any table f (row a, column x, entry f a x) and any step s that moves
+  **The move.** `yield_diagonal_missing_row_witness`: given any table f (row a, column x, entry f a x) and any step s that moves
   every value, the diagonal-then-step sequence g x = s (f x x) differs from row a at column a, so no row is g. This is
   Cantor's diagonal, and also the shape of Russell's paradox (page 7.1.5.1.1) and of Lawvere's fixed-point theorem
   (1969), read backwards: a step with no fixed point means no table is complete.
@@ -25,9 +25,9 @@ namespace Moves.ProofGolf.Cantor
 
 open CircleOp
 
-/-- **yield diagonal miss** (candidate): a step that moves every value turns the diagonal into a sequence that
+/-- **yield diagonal missing row witness** (candidate): a step that moves every value turns the diagonal into a sequence that
     no row of the table is. -/
-theorem yield_diagonal_miss {α β : Type} (f : α → α → β) (s : β → β) (hs : ∀ b, s b ≠ b) :
+theorem yield_diagonal_missing_row_witness {α β : Type} (f : α → α → β) (s : β → β) (hs : ∀ b, s b ≠ b) :
     ∀ a, f a ≠ fun x => s (f x x) :=
   fun a h => hs (f a a) (congrFun h a).symm
 
@@ -41,14 +41,14 @@ theorem flip_moves (a : Int) : circK (-2) a 1 ≠ a := by
 
 /-- **Cantor by the flip**: no table of whole-number sequences, one row per index, holds every sequence. -/
 theorem cantor_by_flip {α : Type} (f : α → α → Int) : ∃ g : α → Int, ∀ a, f a ≠ g :=
-  ⟨_, yield_diagonal_miss f (fun b => circK (-2) b 1) flip_moves⟩
+  ⟨_, yield_diagonal_missing_row_witness f (fun b => circK (-2) b 1) flip_moves⟩
 
 /-- The same move with `not` gives the repo's 0/1 version (`cantor`, page 0.3.6). -/
 example {α : Type} (f : α → α → Bool) : ∃ g : α → Bool, ∀ a, f a ≠ g :=
-  ⟨_, yield_diagonal_miss f (fun b => !b) (by decide)⟩
+  ⟨_, yield_diagonal_missing_row_witness f (fun b => !b) (by decide)⟩
 
 /-- No list of sequences by natural numbers holds them all: row n of `fun n x => x * n` misses the flipped diagonal. -/
 example : ∀ n : Nat, (fun x : Nat => ((x * n : Nat) : Int)) ≠ fun x => circK (-2) ((x * x : Nat) : Int) 1 :=
-  yield_diagonal_miss (fun n x => ((x * n : Nat) : Int)) _ flip_moves
+  yield_diagonal_missing_row_witness (fun n x => ((x * n : Nat) : Int)) _ flip_moves
 
 end Moves.ProofGolf.Cantor

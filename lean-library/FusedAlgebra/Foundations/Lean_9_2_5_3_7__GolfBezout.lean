@@ -4,7 +4,7 @@
   Brennan, Dec 11, 2026, picking the next hole: "Bézout".
 
   Bézout's identity: for whole numbers a and b, not both 0, some a·x + b·y equals gcd(a, b). The proof in moves: of
-  all the positive numbers a·x + b·y can make, take the least (yield least), d. Divide any other one by d: the
+  all the positive numbers a·x + b·y can make, take the least (yield minimum witness), d. Divide any other one by d: the
   remainder is also of the form a·x + b·y and smaller than d, so it must be 0. So d divides a and b (each is a·x + b·y),
   and every common divisor of a and b divides d. So d is the gcd. The classic well-ordering proof (Bachet 1624 for
   coprime pairs; Bézout 1779 for polynomials).
@@ -22,7 +22,7 @@ def Makes (a b n : Int) : Prop := ∃ x y : Int, n = a * x + b * y
 
 /-- **Bézout by the least**: the least positive number that a and b make is their gcd. -/
 theorem bezout {a b : Int} (h : a ≠ 0 ∨ b ≠ 0) : ∃ x y : Int, a * x + b * y = Int.gcd a b := by
-  obtain ⟨d, ⟨hd, x, y, hxy⟩, hmin⟩ := yield_least (P := fun n : Nat => 0 < n ∧ Makes a b n)
+  obtain ⟨d, ⟨hd, x, y, hxy⟩, hmin⟩ := yield_minimum_witness (P := fun n : Nat => 0 < n ∧ Makes a b n)
     ⟨a.natAbs + b.natAbs, by omega, a.sign, b.sign, by rw [Int.mul_sign_self, Int.mul_sign_self]; push_cast; rfl⟩
   -- everything a and b make is a multiple of d: the remainder is made too, and smaller than d
   have hdiv : ∀ u v : Int, (d : Int) ∣ a * u + b * v := fun u v => by

@@ -426,6 +426,12 @@ exactly what the move gives, even if longer, is unique in the set and is not a g
 rule: **yield loops** became **yield period divides size** (if every place comes back after d steps and none sooner,
 d divides the size of the set). Other moves are renamed one at a time as he reviews them.
 
+**Witness names (Brennan, Dec 11, 2026, call: "Yeah").** A **witness** is the actual object a move hands back with
+its proof, as Lean's ∃ pair or Mathlib's `Nat.find` does, against a plain fact. "Witness" marks a yield that hands
+back a specific object with its proof; a yield that hands back only a fact doesn't use it. Renamed on that rule:
+yield least → **yield minimum witness**, yield diagonal miss → **yield diagonal missing row witness**, yield shared
+hole → **yield shared hole witness pair**, yield lone step → **yield lone step witness**.
+
 **The rename (Brennan, Dec 10: "Rename all").** Eleven moves took `is_` or `yield_` names. Each new name is the
 proved theorem; the old Lean name stays as a one-line alias, so earlier proofs and claim rows still build. Dated notes
 on these pages keep the old names as written.
@@ -661,13 +667,13 @@ separate from the repo's release version:
 - **1.0** (Dec 10, 9:33 PM): the ten promotions above; the first time the set was settled on purpose.
 - **1.1** (Dec 11): yield loops (renamed yield period divides size on Brennan's review, Dec 11) promoted, after two unrelated proofs used it (Euler's theorem by loops and Fermat by
   necklaces, pages 9.2.5.3.5 and 9.2.5.3.6).
-- **1.2** (Dec 11): yield least promoted, after three unrelated proofs used it (a prime factor of n, Euler's theorem
+- **1.2** (Dec 11): yield least (renamed yield minimum witness on Brennan's review, Dec 11, 2026) promoted, after three unrelated proofs used it (a prime factor of n, Euler's theorem
   by loops and Bézout's identity, pages 9.2.5.3 and 9.2.5.3.5 and 9.2.5.3.7).
-- **1.3** (Dec 11): yield diagonal miss promoted, after three famous results used it (Cantor's theorem, Russell's
+- **1.3** (Dec 11): yield diagonal miss (renamed yield diagonal missing row witness on Brennan's review, Dec 11, 2026) promoted, after three famous results used it (Cantor's theorem, Russell's
   paradox and the halting problem, pages 9.2.5.3.8, 9.2.5.3.9 and 9.2.5.3.11).
 - **next**: candidates since 1.0 not yet promoted (yield zero count by leash, yield link factor, yield
-  off seam, yield climb as power, yield groups of p, yield lone step, yield fills, flip, yield fits,
-  yield shared hole, yield above tangent), waiting for a promotion.
+  off seam, yield climb as power, yield groups of p, yield lone step witness, yield fills, flip, yield fits,
+  yield shared hole witness pair, yield above tangent), waiting for a promotion.
 
 Each proof written in moves carries the version it was written under in the
 [proof index](../../../docs/PROOF-INDEX.md#rules-versions), with any candidates it leans on after a +. Moves promoted and candidates added since 1.0 wait for Brennan's review in [docs/MOVES-REVIEW.md](../../../docs/MOVES-REVIEW.md). The list,
@@ -717,7 +723,7 @@ camera or its helix while the proof is written.
 | yield bound by hull | query | move | 8 | 0 | the operation alone | `example (t : Rat) (h0 : 0 ≤ t) (h1 : t ≤ 1) : 1 ≤ Moves.Curves.bez2 2 1 3 t := Moves.Curves.yield_bound_by_hull_bezier_below h0 h1 (by decide) (by decide) (by decide)` |
 | by_lines | camera | tactic | 7 | 4 | collapse, lift, regroup, climb, by_lift, flatten, turn | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := by by_lines` |
 | by_lift | camera | move | 7 | 2 | lift, read | `example (k a b : Int) (h : lift k a = lift k b) : a = b := by_lift h` |
-| yield diagonal miss | query | move | 7 | 0 | the operation alone | `example : ∀ n : Nat, (fun x : Nat => x * n % 2 == 1) ≠ fun x => !(x * x % 2 == 1) := Moves.ProofGolf.Cantor.yield_diagonal_miss (fun n x => x * n % 2 == 1) _ (by decide)` |
+| yield diagonal missing row witness | query | move | 7 | 0 | the operation alone | `example : ∀ n : Nat, (fun x : Nat => x * n % 2 == 1) ≠ fun x => !(x * x % 2 == 1) := Moves.ProofGolf.Cantor.yield_diagonal_missing_row_witness (fun n x => x * n % 2 == 1) _ (by decide)` |
 | read | query | move | 6 | 1 | lift | `example (k a : Int) : read (lift k a) = a := read_lift k a` |
 | morph | query | move | 6 | 2 | unwrap, yield root of zero | `example (p : Int) (n : Nat) (P Q : Nat → Int) (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q) (hL : Leash p n P Q) : turnSum p n Q = turnSum p n P := morph hp hP hQ hL` |
 | turn | camera | move | 5 | 3 | lift, regroup, by_lift | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := turn_turn k c d v` |
@@ -736,7 +742,7 @@ camera or its helix while the proof is written.
 | yield bound by join | query | shortcut | 3 | 3 | fold, stretch_compose | `example (N : Size Int) (l : List (Int × Rat)) (hl : ∀ p ∈ l, N.n p.1 ≤ p.2) : N.n (chain 1 (l.map Prod.fst)) ≤ chain (1 : Rat) (l.map Prod.snd) := (yield_bound_by_join N l hl).2` |
 | is on wall | query | candidate | 3 | 3 | fold, yield root of zero, stretch_compose | `example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 := (is_on_wall (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩` |
 | blend | camera | move | 3 | 3 | yield near octant | `example (N j : Nat) (A B : Rat × Rat) (hj : j < N) (hd : 0 < Moves.Roots.dot A B) (hR : Moves.Rouche.Room N A B) : Moves.Rouche.Near (Moves.Rouche.blend N j A B) (Moves.Rouche.blend N (j + 1) A B) := Moves.Rouche.blend_near hj hd hR` |
-| yield least | query | move | 3 | 3 | yield root of zero, descent | `example : ∃ m, (2 ≤ m ∧ m ∣ 119) ∧ ∀ k, k < m → ¬ (2 ≤ k ∧ k ∣ 119) := Moves.ProofGolf.yield_least ⟨119, by decide, Nat.dvd_refl 119⟩` |
+| yield minimum witness | query | move | 3 | 3 | yield root of zero, descent | `example : ∃ m, (2 ≤ m ∧ m ∣ 119) ∧ ∀ k, k < m → ¬ (2 ≤ k ∧ k ∣ 119) := Moves.ProofGolf.yield_minimum_witness ⟨119, by decide, Nat.dvd_refl 119⟩` |
 | by_slopes | both | tactic | 2 | 4 | lift, stretch, turn | `example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by by_slopes` |
 | collapse | camera | move | 2 | 0 | the operation alone | `example (f : Aff Int) : Aff.id ⊚ f = f := collapse_left f` |
 | apply | query | move | 2 | 2 | lift, read | `example (k a b : Int) : circK k a b = (lift k a).apply b := compose_apply k a b` |
@@ -749,7 +755,7 @@ camera or its helix while the proof is written.
 | yield no turns | query | move | 2 | 3 | unwrap, morph | `example (n : Nat) (k : Int) : Moves.Animate.turnSum 8 n (fun _ => k) = 0 := Moves.Rouche.yield_no_turns (by decide) n k` |
 | yield bound by line | query | candidate | 2 | 1 | yield bound by hull | `example : 2 * Moves.Curves.wsum [(1, 3), (1, 7)] + (-1) * Moves.Curves.wtot [(1, 3), (1, 7)] ≤ Moves.Curves.wsum (Moves.Jensen.mapv (fun x => x * x) [(1, 3), (1, 7)]) := Moves.Jensen.yield_bound_by_line (fun x => x * x) 2 (-1) _ (by decide) (fun q _ => by have := Moves.Missing.sq_nonneg (q.2 - 1); grind)` |
 | yield groups of p | query | candidate | 2 | 0 | the operation alone | `example (q j : Nat) (hp : CircleOp.Cube.IsPrime (q + 1)) (hj : j < q) : q + 1 ∣ CircleOp.Cube.layer (q + 1) (j + 1) := Moves.ProofGolf.Fermat.yield_groups_of_p hp (by omega) (by omega) (CircleOp.Cube.absorb q j)` |
-| yield lone step | query | candidate | 2 | 0 | the operation alone | `example : ∃ e : Int, CircleOp.Cube.MEq 3 e 1 ∧ CircleOp.Cube.MEq 5 e 0 := Moves.ProofGolf.CRT.yield_lone_step (by decide)` |
+| yield lone step witness | query | candidate | 2 | 0 | the operation alone | `example : ∃ e : Int, CircleOp.Cube.MEq 3 e 1 ∧ CircleOp.Cube.MEq 5 e 0 := Moves.ProofGolf.CRT.yield_lone_step_witness (by decide)` |
 | yield period divides size | query | move | 2 | 0 | the operation alone | `example : 2 ∣ ([1, 3, 7, 9] : List Nat).length := Moves.ProofGolf.Loops.yield_period_divides_size (g := fun y => 9 * y % 10) (by decide) 4 _ (by decide) (by decide) (by decide) (by decide) (fun x hx k h0 h2 => by obtain rfl : k = 1 := (by omega); revert x; decide)` |
 | moves_normalize | camera | tactic | 1 | 0 | the operation alone | `example (a b : Int) : circ a b = circK 1 a b := by moves_normalize` |
 | absorb | query | move | 1 | 3 | lift, stretch, apply | `example (k a b : Int) (h : stretch (lift k a) = 0) : circK k a b = a := absorb h b` |
@@ -774,7 +780,7 @@ camera or its helix while the proof is written.
 | yield climb as power | query | candidate | 1 | 3 | climb, stretch, stretch_climb | `example (p : Nat) (hp : CircleOp.Cube.IsPrime p) (x : Int) : CircleOp.Cube.MEq p (wpow 1 x p) (x ^ p) := Moves.ProofGolf.Fermat.yield_climb_as_power hp x` |
 | yield fills | query | candidate | 1 | 0 | the operation alone | `example : ([3, 9, 1, 7] : List Nat).Perm [1, 3, 7, 9] := Moves.ProofGolf.Euler.yield_fills (by decide) (by decide) (by decide) (by decide)` |
 | yield fits | query | candidate | 1 | 0 | the operation alone | `example : ([3, 1] : List Nat).length ≤ [1, 2, 3].length := Moves.ProofGolf.Pigeonhole.yield_fits (by decide) (by decide)` |
-| yield shared hole | query | candidate | 1 | 2 | yield fits, yield root of zero | `example : ∃ p ∈ [2, 7, 11, 15], ∃ q ∈ [2, 7, 11, 15], p ≠ q ∧ p % 3 = q % 3 := Moves.ProofGolf.Pigeonhole.yield_shared_hole (n := 3) (by decide) (· % 3) (by decide) (by decide)` |
+| yield shared hole witness pair | query | candidate | 1 | 2 | yield fits, yield root of zero | `example : ∃ p ∈ [2, 7, 11, 15], ∃ q ∈ [2, 7, 11, 15], p ≠ q ∧ p % 3 = q % 3 := Moves.ProofGolf.Pigeonhole.yield_shared_hole_witness_pair (n := 3) (by decide) (· % 3) (by decide) (by decide)` |
 | yield above tangent | query | candidate | 1 | 0 | the operation alone | `example : (1 : Rat) ^ 2 * ((2 + 1) * 2 - 2 * 1) ≤ 2 ^ (2 + 1) := Moves.ProofGolf.AMGM.yield_above_tangent (by decide) (by decide) 2` |
 | by_numbers | camera | tactic | 0 | 1 | circ_ac, lift | `example (k a b c : Int) : lift k a ⊚ lift k b ⊚ lift k c = lift k c ⊚ lift k b ⊚ lift k a := by by_numbers` |
 | swap_middle | camera | shortcut | 0 | 2 | lift, regroup, swap | `example (k a b c d : Int) : (lift k a ⊚ lift k b) ⊚ (lift k c ⊚ lift k d) = (lift k a ⊚ lift k c) ⊚ (lift k b ⊚ lift k d) := swap_middle k a b c d` |

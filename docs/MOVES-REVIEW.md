@@ -16,8 +16,8 @@ calls the move, so "real proofs" says how many of those are real theorems.
 | Move | One sentence | Tiny example | Uses (real proofs) | Set | Reviewed |
 |---|---|---|---|---|---|
 | yield period divides size (was yield loops) | If a step goes round a set in loops that all take the same time d, then d divides the size of the set. | Times 9 mod 10 swaps 1 with 9 and 3 with 7: loops of 2, so 2 divides 4. | 2 (Euler by loops, Fermat by necklaces) | 1.1 | approved by Brennan, Dec 11, 2026 (call) |
-| yield least | If some number has a property, there is a smallest one, and nothing smaller has it. | The smallest factor of 119 above 1 is 7; nothing from 2 to 6 divides it. | 3 (primes, Euler by loops, Bézout) | 1.2 | |
-| yield diagonal miss | A step that changes every value turns a table's diagonal into a row the table doesn't have. | Rows "x·n is odd": flip "x·x is odd" and it differs from row n at column n. | 3 real proofs (Cantor, Russell, halting) | 1.3 | |
+| yield minimum witness (was yield least) | If some number has a property, there is a smallest one, and nothing smaller has it. | The smallest factor of 119 above 1 is 7; nothing from 2 to 6 divides it. | 3 (primes, Euler by loops, Bézout) | 1.2 | approved by Brennan, Dec 11, 2026 (call) |
+| yield diagonal missing row witness (was yield diagonal miss) | A step that changes every value turns a table's diagonal into a row the table doesn't have. | Rows "x·n is odd": flip "x·x is odd" and it differs from row n at column n. | 3 real proofs (Cantor, Russell, halting) | 1.3 | |
 
 ## Candidates since 1.0
 
@@ -25,9 +25,9 @@ calls the move, so "real proofs" says how many of those are real theorems.
 |---|---|---|---|
 | flip | On dial −2, combining with 1 gives 1 − m: a mirror about 1/2 that moves every whole number. | 0 goes to 1, 1 goes to 0, nothing stays put. | 5 (Cantor, Russell) |
 | yield fits | A list with no repeats that sits inside another list is no longer than it. | [3, 1] sits inside [1, 2, 3], so 2 ≤ 3. | 1 (pigeonhole) |
-| yield shared hole | More pigeons than holes, so two different pigeons land in one hole. | 2, 7, 11, 15 by remainder mod 3: 2 and 11 share hole 2. | 1 (pigeonhole) |
+| yield shared hole witness pair (was yield shared hole) | More pigeons than holes, so two different pigeons land in one hole. | 2, 7, 11, 15 by remainder mod 3: 2 and 11 share hole 2. | 1 (pigeonhole) |
 | yield groups of p | For p prime, the middle layers of the p-cube come in groups of p. | The 5-cube's layers 5, 10, 10, 5 are all multiples of 5. | 2 (Fermat, Wilson) |
-| yield lone step | For coprime m and n there is a step that is 1 on one helix and 0 on the other. | e = 10 is 1 more than a multiple of 3 and a multiple of 5. | 2 (Chinese remainder) |
+| yield lone step witness (was yield lone step) | For coprime m and n there is a step that is 1 on one helix and 0 on the other. | e = 10 is 1 more than a multiple of 3 and a multiple of 5. | 2 (Chinese remainder) |
 | yield zero count by leash | If g stays closer to f than f is to zero, f and g have the same number of zeros inside. | z⁸ and a small nudge of it both have 8 zeros in the disk. | 1 (Rouché counting zeros) |
 | yield link factor | Each link's stretch divides the whole chain's stretch. | The chain of 1 and 2 on dial 1 has stretch 2·3 = 6, and 3 divides it. | 1 (primes) |
 | yield off seam | A number one step behind a multiple of m is never a multiple of m. | 119 = 5·24 − 1, so 5 doesn't divide 119. | 1 (primes) |
@@ -38,7 +38,9 @@ calls the move, so "real proofs" says how many of those are real theorems.
 ## What to look at
 
 - Names: do they say what the move does, in words a reader would guess? Brennan's rule (Dec 11, call): each name
-  precise (longer is fine), unique and not generic, so names don't collide as the set grows.
+  precise (longer is fine), unique and not generic, so names don't collide as the set grows. "Witness" marks a
+  yield that hands back a specific object with its proof (yield minimum witness); a yield that hands back only a
+  fact doesn't use it.
 - Sentences: can each be read without the Lean?
 - Overlaps: yield fits and yield fills (Euler) rest on the same count; fills could be rewritten on fits.
 - Overlaps: the flip is the step in Cantor and Russell; the halting problem uses plain "not". The flip may stand

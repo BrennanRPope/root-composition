@@ -114,7 +114,7 @@ theorem euler_by_loops {a n : Nat} (hn : 0 < n) (ha : Nat.Coprime a n) : a ^ tot
       obtain ⟨k, -, rfl⟩ := List.mem_map.1 hy; exact List.mem_range.2 (Nat.mod_lt _ hn)
     simp at this; omega
   obtain ⟨j, i, hij, e⟩ := meet
-  obtain ⟨d, ⟨hd, hdn⟩, hmin⟩ := yield_least (P := fun d => 0 < d ∧ a ^ d % n = 1 % n)
+  obtain ⟨d, ⟨hd, hdn⟩, hmin⟩ := yield_minimum_witness (P := fun d => 0 < d ∧ a ^ d % n = 1 % n)
     ⟨j - i, by omega, cancel (Nat.Coprime.pow_left i ha) (by rw [← Nat.pow_add, Nat.add_sub_cancel' (Nat.le_of_lt hij), Nat.mul_one, e])⟩
   -- every coprime place loops back after d steps, and none sooner
   have hdvd : d ∣ totient n := yield_period_divides_size hd _ (units n) (Nat.le_refl _) (List.nodup_range.filter _)

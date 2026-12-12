@@ -31,7 +31,7 @@ For any programs `Prog` with a relation `Halts p q`, and any checker h:
 1. **suppose** h decides halting (`Decides`): h p q is yes exactly when p halts on q.
 2. **build the contrary** (`ContraryExists`): a program d that, on input q, halts exactly when h q q says no.
 3. Then d's row of h's table is the flipped diagonal, h d q = not (h q q).
-4. **yield diagonal miss** (third use, now promoted): no row is the flipped diagonal. So h does not decide halting
+4. **yield diagonal missing row witness** (third use, now promoted): no row is the flipped diagonal. So h does not decide halting
    (`halting_by_diagonal`).
 
 ## The scorecard
@@ -44,7 +44,7 @@ For any programs `Prog` with a relation `Halts p q`, and any checker h:
 
 ## What it means for the candidates
 
-- **yield diagonal miss**: three uses in three famous results on three different things (sequences, sets, programs).
+- **yield diagonal missing row witness**: three uses in three famous results on three different things (sequences, sets, programs).
   It is general (any table, any step that moves every value) and it is a classic theorem (Lawvere, 1969). **Promoted**
   under Brennan's Dec 10 rule as move set 1.3.
 - **flip** stays a candidate: Cantor and Russell use it, but here the step is plain "not", since halting is yes or no.

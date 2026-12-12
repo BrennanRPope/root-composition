@@ -17,7 +17,7 @@ core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 **longer** than the reshuffle proof: about 105 lines against 38, because the loops move itself takes 61. It does not
 give groups of p its general form in Lean: the prime case of loops is a different proof of Fermat (the necklace proof),
 not the groups of p step, and that was not built. So **no candidate is promoted**. One thing went the other way:
-Euler by loops is the second real use of **yield least** (the first was the prime factor in hole one).
+Euler by loops is the second real use of **yield minimum witness** (the first was the prime factor in hole one).
 
 ![Times a cuts the coprime places into equal loops](figures/loops.png)
 
@@ -45,7 +45,7 @@ For 0 < n and a sharing no factor with n:
 
 1. **meet** (pigeonhole): n + 1 powers of a sit on n places, so two meet, a^i ≡ a^j with i < j; cancel a^i, and
    a^(j−i) ≡ 1.
-2. **yield least** (candidate, second use): take the first d > 0 with a^d ≡ 1.
+2. **yield minimum witness** (candidate, second use): take the first d > 0 with a^d ≡ 1.
 3. **yield period divides size** (new candidate): times a keeps the coprime places (`shuffle`, from hole five), brings each back
    after d steps (a^d·x ≡ x), and none sooner (a^k·x ≡ x would cancel to a^k ≡ 1 with k < d). So d divides φ(n).
 4. **climb**: a^φ(n) = (a^d)^(φ(n)/d) ≡ 1.
@@ -75,7 +75,7 @@ builds each loop as a list and filters it out by hand.
 - **yield groups of p**: no. Loops does not hand it a new use. Groups of p is a cancellation (k·N = p·M with
   0 < k < p gives p ∣ N); loops is a count. They meet only in the necklace proof, which is not built. It stays at 2
   uses, both resting on the same middle-layer fact.
-- **yield least**: closer, not yet. Two uses now (a prime factor, the first power that comes back), in two different
+- **yield minimum witness**: closer, not yet. Two uses now (a prime factor, the first power that comes back), in two different
   proofs. It is the well-ordering of the naturals, a classic step, but both uses are "take the smallest", and I'd
   like one more before calling it strong.
 
@@ -84,7 +84,7 @@ builds each loop as a list and filters it out by hand.
 - 0 < n (the n-step turn has places), and a and n share no factor (`Nat.Coprime a n`). The statement is in remainders:
   a^φ(n) mod n = 1 mod n. Hole five's `euler` covers n = 0 too, as an integer congruence.
 - φ(n) is `totient n` from hole five. List facts (`List.perm_ext_iff_of_nodup`, `List.Nodup.length_le_of_subset`,
-  `List.length_append`) and the coprimality lemmas are core Lean 4. `yield_least` uses classical logic (proof by
+  `List.length_append`) and the coprimality lemmas are core Lean 4. `yield_minimum_witness` uses classical logic (proof by
   contradiction), the standard axioms only.
 - Nothing is checked only numerically; the small examples are decided by Lean.
 

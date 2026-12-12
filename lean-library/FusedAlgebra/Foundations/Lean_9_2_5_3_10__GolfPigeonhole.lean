@@ -21,8 +21,8 @@ namespace Moves.ProofGolf.Pigeonhole
 theorem yield_fits {α : Type} {l m : List α} (hl : l.Nodup) (hsub : l ⊆ m) : l.length ≤ m.length :=
   hl.length_le_of_subset hsub
 
-/-- **yield shared hole** (candidate): more pigeons than holes, so two different pigeons land in one hole. -/
-theorem yield_shared_hole {α : Type} [DecidableEq α] {P : List α} (hP : P.Nodup) {n : Nat} (f : α → Nat)
+/-- **yield shared hole witness pair** (candidate): more pigeons than holes, so two different pigeons land in one hole. -/
+theorem yield_shared_hole_witness_pair {α : Type} [DecidableEq α] {P : List α} (hP : P.Nodup) {n : Nat} (f : α → Nat)
     (hf : ∀ p ∈ P, f p < n) (hmore : n < P.length) : ∃ p ∈ P, ∃ q ∈ P, p ≠ q ∧ f p = f q := by
   refine Classical.byContradiction fun hno => absurd (yield_fits (l := P.map f) (m := List.range n) ?_ ?_) ?_
   · exact List.pairwise_map.2 (hP.imp_of_mem fun hp hq hpq e => hno ⟨_, hp, _, hq, hpq, e⟩)
@@ -33,7 +33,7 @@ theorem yield_shared_hole {α : Type} [DecidableEq α] {P : List α} (hP : P.Nod
     column, so they differ by a multiple of n. -/
 theorem two_share_a_column {P : List Nat} (hP : P.Nodup) {n : Nat} (hn : 0 < n) (hlen : P.length = n + 1) :
     ∃ p ∈ P, ∃ q ∈ P, p ≠ q ∧ p % n = q % n :=
-  yield_shared_hole hP (· % n) (fun p _ => Nat.mod_lt p hn) (by omega)
+  yield_shared_hole_witness_pair hP (· % n) (fun p _ => Nat.mod_lt p hn) (by omega)
 
 /-! ## Examples -/
 
