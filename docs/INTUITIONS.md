@@ -9,6 +9,29 @@ them, what led to it as far as we can tell, what we tried, and how it came out, 
 the idea was already in print, so that nobody reads a match with the literature as a discovery. Context marked
 *(guess)* is our reconstruction, not something he said. Newest first; add an entry whenever a hunch steers the work.
 
+## Dec 12, 2026
+
+### Keep things finite until there is a limit to point to
+
+- *His words (voice call, Dec 12, 2026, relayed, lightly cleaned):* "Keeping things as finite as possible until we
+  actually have a limit to point to might give us the reason why things behave funny at the edges." And: "I do feel
+  like it's just more precise." On the core Lean library having no real numbers: "with Lean not having real numbers,
+  we can find out really quickly if we're relying on real numbers or not."
+- *Context:* the same day, limits were built in the Root Composition Language as brackets of fractions, with no real
+  numbers underneath ([9.2.5.4](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/README.md)), then exp, log and
+  cos ([9.2.5.4.1](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_1__exp-log-cos/README.md)) and
+  adding and multiplying numbers ([9.2.5.4.2](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_2__arithmetic/README.md)).
+  He had guessed the failing core Lean check was something quietly depending on Mathlib; it was three files missing
+  from the build list. It fits his standing preference for a finite, rational core with real models as its limit.
+- *Tried:* so far every limit, exp, log, cos, sum and product is a bracket of fractions, and each bound on a number is
+  carried from its cuts by one of two limit moves. Nothing has needed a real number yet. *(guess)* The test of the
+  hunch is the edges: Gamma near its poles and the Lee–Yang bounds near p = 1, where a finite step may show why the
+  behaviour changes.
+- *How it came out:* open. No edge has been reached in brackets yet.
+- *Known:* constructive analysis (Bishop, 1967) and interval arithmetic (Moore, 1966) build the reals this way, and
+  Cauchy's construction defines them as such sequences. Whether keeping finite steps explains behaviour at the edges is
+  his hunch, not in print as far as we know.
+
 ## Dec 10, 2026
 
 ### Animation as the heart of the moves, and proofs with a picture you can work
