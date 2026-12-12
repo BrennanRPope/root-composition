@@ -48,10 +48,9 @@ are checked numerically; each still has hand steps open (see the survey page). N
 
 ## Gaps in the language
 
-- **Limits: started Dec 12, 2026** ([9.2.5.4](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/README.md)). A number is now its brackets of fractions, and two candidate moves (yield bound of limit by every cut, yield floor of limit by every cut) carry a bound from every cut to the number; e is the first one built. exp and cos at every fraction and log(1 + x) for 0 ≤ x ≤ 1 followed the same day ([9.2.5.4.1](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_1__exp-log-cos/README.md)), with 1 + x ≤ eˣ and log(1 + x) ≤ x proved for the numbers themselves. Still open: adding and multiplying numbers, then integrals and Gamma.
-- **No Gamma yet, and no arithmetic on numbers.** exp, log and cos now exist at fractional points (see above), but
-  two numbers can't yet be added or multiplied, and Gamma needs an integral. This sits under the peak bound, the
-  stretch bounds and the Beta moments.
+- **Limits: started Dec 12, 2026** ([9.2.5.4](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/README.md)). A number is now its brackets of fractions, and two candidate moves (yield bound of limit by every cut, yield floor of limit by every cut) carry a bound from every cut to the number; e is the first one built. exp and cos at every fraction and log(1 + x) for 0 ≤ x ≤ 1 followed the same day ([9.2.5.4.1](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_1__exp-log-cos/README.md)), with 1 + x ≤ eˣ and log(1 + x) ≤ x proved for the numbers themselves. Adding and multiplying numbers followed ([9.2.5.4.2](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_2__arithmetic/README.md)). Still open: integrals and Gamma.
+- **No Gamma yet.** exp, log and cos exist at fractional points, and numbers can now be added and multiplied
+  (9.2.5.4.2), but Gamma needs an integral. This sits under the peak bound, the stretch bounds and the Beta moments.
 - **No integrals.** The bounds are on integrals along a path. Over the fractions the closest thing is a finite sum
   (a Riemann sum); the step to the integral is the same missing limit.
 - **The steepest path itself** is defined by an equation with exp in it; without exp the path is not a thing the

@@ -762,9 +762,9 @@ camera or its helix while the proof is written.
 |---|---|---|---|---|---|---|
 | lift | camera | move | 18 | 0 | the operation alone | `example (k a b : Int) : lift k (circK k a b) = lift k a ⊚ lift k b := lift_compose k a b` |
 | stretch | query | move | 17 | 1 | lift | `example (k a b : Int) : stretch (lift k a ⊚ lift k b) = (1 + k * a) * (1 + k * b) := by rw [stretch_comp, stretch_lift, stretch_lift]` |
+| yield floor of limit by every cut | query | candidate | 12 | 0 | the operation alone | `example : Moves.Limits.Bracket.ofRat 2 ≤ Moves.Limits.e := Moves.Limits.Bracket.yield_floor_of_limit_by_every_cut _ 2 (fun n => Rat.le_trans (by decide +kernel : (2 : Rat) ≤ CircleOp.E.s 1) (Moves.Limits.e.lo_le_hi_any 0 n))` |
+| yield bound of limit by every cut | query | candidate | 11 | 0 | the operation alone | `example : Moves.Limits.e ≤ Moves.Limits.Bracket.ofRat 3 := Moves.Limits.Bracket.yield_bound_of_limit_by_every_cut _ 3 (fun n => Rat.le_of_lt (CircleOp.E.s_lt_three (n + 1)))` |
 | stretch_compose | query | move | 10 | 2 | lift, stretch | `example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := stretch_compose k a b` |
-| yield floor of limit by every cut | query | candidate | 10 | 0 | the operation alone | `example : Moves.Limits.Bracket.ofRat 2 ≤ Moves.Limits.e := Moves.Limits.Bracket.yield_floor_of_limit_by_every_cut _ 2 (fun n => Rat.le_trans (by decide +kernel : (2 : Rat) ≤ CircleOp.E.s 1) (Moves.Limits.e.lo_le_hi_any 0 n))` |
-| yield bound of limit by every cut | query | candidate | 9 | 0 | the operation alone | `example : Moves.Limits.e ≤ Moves.Limits.Bracket.ofRat 3 := Moves.Limits.Bracket.yield_bound_of_limit_by_every_cut _ 3 (fun n => Rat.le_of_lt (CircleOp.E.s_lt_three (n + 1)))` |
 | set the stretch aside | camera | candidate | 8 | 0 | the operation alone | `example (r x y : Rat) (hr : 0 < r) (h : 0 < x) : 0 < (scale r (x, y)).1 := by set_stretch_aside; exact h` |
 | yield bound by hull | query | move | 8 | 0 | the operation alone | `example (t : Rat) (h0 : 0 ≤ t) (h1 : t ≤ 1) : 1 ≤ Moves.Curves.bez2 2 1 3 t := Moves.Curves.yield_bound_by_hull_bezier_below h0 h1 (by decide) (by decide) (by decide)` |
 | by_lines | camera | tactic | 7 | 4 | lift, climb, by_lift, turn | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := by by_lines` |

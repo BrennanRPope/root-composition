@@ -47,8 +47,7 @@ plain lemmas.
 
 ## What comes next
 
-- **Adding and multiplying numbers.** exp x · exp(−x) = 1, cos² + sin² = 1 and cos 2t = 2cos²t − 1 need the sum and
-  product of two brackets. That is the next piece.
+- **Adding and multiplying numbers.** Done Dec 12, 2026, on [9.2.5.4.2](../9_2_5_4_2__arithmetic/README.md).
 - **log past 2.** log(1 + x) is built for 0 ≤ x ≤ 1. Larger values come from log(ab) = log a + log b once numbers can
   be added.
 - **sin**, by the same alternating builder.

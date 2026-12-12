@@ -1,0 +1,250 @@
+/-
+  FusedAlgebra.Foundations.Lean_9_2_5_4_2__Arithmetic: adding and multiplying numbers (tree 9.2.5.4.2)
+
+  Brennan, Dec 12, 2026: "Build it" (adding and multiplying the numbers of page 9.2.5.4). A number is its brackets of
+  fractions; here two numbers are added and multiplied bracket by bracket.
+
+  * **add**: lower cut plus lower cut, upper cut plus upper cut. The gap is the two gaps added.
+  * **neg**: the lower cut is minus the upper cut and the other way round (the bracket flips).
+  * **scale by a fraction c**: each cut times c, flipped when c is negative.
+  * **multiply, numbers at or above 0** (`mulOfNonneg`): lower cut times lower cut, upper times upper. The gap is at
+    most (top of x)·(gap of y) + (top of y)·(gap of x), so it still closes.
+  * **multiply, any signs** (`mul`): slide each number up until it sits at or above 0 (x + a, y + b with a = −(first
+    lower cut of x)), multiply those, and take the slides back off: xy = (x + a)(y + b) − a·y − b·x − ab.
+
+  The moves used: none new. The order facts below (`add_le_add`, `mulOfNonneg_le_mulOfNonneg`) are what carry a bound
+  through a sum or product, and the uses at the end each finish with **yield bound of limit by every cut** or **yield
+  floor of limit by every cut**.
+
+  Known math: interval arithmetic (Moore, 1966), the sum and product of limits. Mathlib: `Real` is a field,
+  `Filter.Tendsto.add`, `Filter.Tendsto.mul`. Ours: the same on brackets of fractions in core Lean. Core Lean only,
+  no `sorry`.
+-/
+import FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos
+
+namespace Moves.Limits
+
+open Bracket
+
+namespace Bracket
+
+/-- Gaps only shrink as the steps go on. -/
+theorem gap_anti (x : Bracket) {n m : Nat} (h : n ≤ m) : x.hi m - x.lo m ≤ x.hi n - x.lo n := by
+  have := x.lo_mono h; have := x.hi_anti h; grind
+
+/-- Two numbers can be made narrower than ε at one shared step. -/
+theorem narrows_both (x y : Bracket) (ε : Rat) (hε : 0 < ε) :
+    ∃ n, x.hi n - x.lo n ≤ ε ∧ y.hi n - y.lo n ≤ ε := by
+  obtain ⟨n1, h1⟩ := x.narrows ε hε
+  obtain ⟨n2, h2⟩ := y.narrows ε hε
+  exact ⟨max n1 n2, Rat.le_trans (x.gap_anti (Nat.le_max_left _ _)) h1,
+    Rat.le_trans (y.gap_anti (Nat.le_max_right _ _)) h2⟩
+
+/-- **add**: cut by cut. -/
+def add (x y : Bracket) : Bracket where
+  lo n := x.lo n + y.lo n
+  hi n := x.hi n + y.hi n
+  lo_le_hi n := by have := x.lo_le_hi n; have := y.lo_le_hi n; grind
+  lo_up n := by have := x.lo_up n; have := y.lo_up n; grind
+  hi_down n := by have := x.hi_down n; have := y.hi_down n; grind
+  narrows ε hε := by
+    obtain ⟨n, h1, h2⟩ := narrows_both x y (ε / 2) (by grind)
+    exact ⟨n, by grind⟩
+
+/-- **neg**: the bracket flips. -/
+def neg (x : Bracket) : Bracket where
+  lo n := - x.hi n
+  hi n := - x.lo n
+  lo_le_hi n := by have := x.lo_le_hi n; grind
+  lo_up n := by have := x.hi_down n; grind
+  hi_down n := by have := x.lo_up n; grind
+  narrows ε hε := by
+    obtain ⟨n, h⟩ := x.narrows ε hε
+    exact ⟨n, by grind⟩
+
+/-- x − y = x + (−y). -/
+def sub (x y : Bracket) : Bracket := add x (neg y)
+
+/-- Scale by a fraction c ≥ 0. -/
+def scaleOfNonneg (c : Rat) (hc : 0 ≤ c) (x : Bracket) : Bracket where
+  lo n := c * x.lo n
+  hi n := c * x.hi n
+  lo_le_hi n := Rat.mul_le_mul_of_nonneg_left (x.lo_le_hi n) hc
+  lo_up n := Rat.mul_le_mul_of_nonneg_left (x.lo_up n) hc
+  hi_down n := Rat.mul_le_mul_of_nonneg_left (x.hi_down n) hc
+  narrows ε hε := by
+    obtain ⟨n, h⟩ := x.narrows (ε * (c + 1)⁻¹) (Rat.mul_pos hε (Rat.inv_pos.mpr (by grind)))
+    refine ⟨n, ?_⟩
+    have hw : (c + 1) * (c + 1)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
+    have hg := x.lo_le_hi n
+    have a1 := Rat.mul_le_mul_of_nonneg_left h hc
+    have a2 : c * (ε * (c + 1)⁻¹) ≤ (c + 1) * (ε * (c + 1)⁻¹) :=
+      Rat.mul_le_mul_of_nonneg_right (by grind) (Rat.le_of_lt (Rat.mul_pos hε (Rat.inv_pos.mpr (by grind))))
+    have a3 : (c + 1) * (ε * (c + 1)⁻¹) = ε := by
+      rw [show (c + 1) * (ε * (c + 1)⁻¹) = ε * ((c + 1) * (c + 1)⁻¹) by grind, hw]; grind
+    have : c * x.hi n - c * x.lo n = c * (x.hi n - x.lo n) := by grind
+    grind
+
+/-- **scale** by any fraction c: flipped when c is negative. -/
+def scale (c : Rat) (x : Bracket) : Bracket :=
+  if h : 0 ≤ c then scaleOfNonneg c h x else neg (scaleOfNonneg (-c) (by grind) x)
+
+/-- **multiply, numbers at or above 0**: lower times lower, upper times upper. -/
+def mulOfNonneg (x y : Bracket) (hx : 0 ≤ x.lo 0) (hy : 0 ≤ y.lo 0) : Bracket where
+  lo n := x.lo n * y.lo n
+  hi n := x.hi n * y.hi n
+  lo_le_hi n := by
+    have a := Rat.le_trans hx (x.lo_mono (Nat.zero_le n))
+    have b := Rat.le_trans hy (y.lo_mono (Nat.zero_le n))
+    have c1 := Rat.mul_le_mul_of_nonneg_right (x.lo_le_hi n) b
+    have c2 := Rat.mul_le_mul_of_nonneg_left (y.lo_le_hi n) (Rat.le_trans a (x.lo_le_hi n))
+    exact Rat.le_trans c1 c2
+  lo_up n := by
+    have a := Rat.le_trans hx (x.lo_mono (Nat.zero_le n))
+    have b := Rat.le_trans hy (y.lo_mono (Nat.zero_le n))
+    have c1 := Rat.mul_le_mul_of_nonneg_right (x.lo_up n) b
+    have c2 := Rat.mul_le_mul_of_nonneg_left (y.lo_up n) (Rat.le_trans a (x.lo_up n))
+    exact Rat.le_trans c1 c2
+  hi_down n := by
+    have a := Rat.le_trans hx (x.lo_mono (Nat.zero_le (n + 1)))
+    have b := Rat.le_trans hy (y.lo_mono (Nat.zero_le (n + 1)))
+    have ha := Rat.le_trans a (x.lo_le_hi (n + 1))
+    have hb := Rat.le_trans b (y.lo_le_hi (n + 1))
+    have c1 := Rat.mul_le_mul_of_nonneg_right (x.hi_down n) hb
+    have c2 := Rat.mul_le_mul_of_nonneg_left (y.hi_down n) (Rat.le_trans ha (x.hi_down n))
+    exact Rat.le_trans c1 c2
+  narrows ε hε := by
+    -- gap = hi_x·(hi_y − lo_y) + lo_y·(hi_x − lo_x) ≤ (X + Y)·δ with X = hi_x 0, Y = hi_y 0
+    have hX := Rat.le_trans hx (x.lo_le_hi 0)
+    have hY := Rat.le_trans hy (y.lo_le_hi 0)
+    have hS : (0 : Rat) < x.hi 0 + y.hi 0 + 1 := by grind
+    have hδ : 0 < ε * (x.hi 0 + y.hi 0 + 1)⁻¹ := Rat.mul_pos hε (Rat.inv_pos.mpr hS)
+    obtain ⟨n, h1, h2⟩ := narrows_both x y _ hδ
+    refine ⟨n, ?_⟩
+    have a := Rat.le_trans hx (x.lo_mono (Nat.zero_le n))
+    have b := Rat.le_trans hy (y.lo_mono (Nat.zero_le n))
+    have hxn : x.hi n ≤ x.hi 0 := x.hi_anti (Nat.zero_le n)
+    have hyn : y.lo n ≤ y.hi 0 := Rat.le_trans (y.lo_le_hi n) (y.hi_anti (Nat.zero_le n))
+    have hxh : 0 ≤ x.hi n := Rat.le_trans a (x.lo_le_hi n)
+    have gx : 0 ≤ x.hi n - x.lo n := by have := x.lo_le_hi n; grind
+    have gy : 0 ≤ y.hi n - y.lo n := by have := y.lo_le_hi n; grind
+    have t1 := Rat.mul_le_mul_of_nonneg_left h2 hxh
+    have t2 := Rat.mul_le_mul_of_nonneg_right hxn (Rat.le_of_lt hδ)
+    have t3 := Rat.mul_le_mul_of_nonneg_left h1 b
+    have t4 := Rat.mul_le_mul_of_nonneg_right hyn (Rat.le_of_lt hδ)
+    have hw : (x.hi 0 + y.hi 0 + 1) * (x.hi 0 + y.hi 0 + 1)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
+    have t5 : (x.hi 0 + y.hi 0) * (ε * (x.hi 0 + y.hi 0 + 1)⁻¹) ≤ ε := by
+      have : (x.hi 0 + y.hi 0) * (ε * (x.hi 0 + y.hi 0 + 1)⁻¹)
+          ≤ (x.hi 0 + y.hi 0 + 1) * (ε * (x.hi 0 + y.hi 0 + 1)⁻¹) :=
+        Rat.mul_le_mul_of_nonneg_right (by grind) (Rat.le_of_lt hδ)
+      rw [show (x.hi 0 + y.hi 0 + 1) * (ε * (x.hi 0 + y.hi 0 + 1)⁻¹)
+          = ε * ((x.hi 0 + y.hi 0 + 1) * (x.hi 0 + y.hi 0 + 1)⁻¹) by grind, hw] at this
+      grind
+    have split : x.hi n * y.hi n - x.lo n * y.lo n
+        = x.hi n * (y.hi n - y.lo n) + y.lo n * (x.hi n - x.lo n) := by grind
+    grind
+
+/-- Slide a number up by minus its first lower cut, so it sits at or above 0. -/
+theorem slide_nonneg (x : Bracket) : 0 ≤ (add x (ofRat (- x.lo 0))).lo 0 := by
+  show (0 : Rat) ≤ x.lo 0 + - x.lo 0; grind
+
+/-- **multiply**, any signs: xy = (x + a)(y + b) − a·y − b·x − ab, with a, b the slides that put x and y at or
+    above 0. -/
+def mul (x y : Bracket) : Bracket :=
+  sub (sub (sub (mulOfNonneg (add x (ofRat (- x.lo 0))) (add y (ofRat (- y.lo 0))) (slide_nonneg x) (slide_nonneg y))
+    (scale (- x.lo 0) y)) (scale (- y.lo 0) x)) (ofRat ((- x.lo 0) * (- y.lo 0)))
+
+/-! ## The order carries through -/
+
+theorem add_le_add {x x' y y' : Bracket} (hx : x ≤ x') (hy : y ≤ y') : add x y ≤ add x' y' := by
+  intro n; have := hx n; have := hy n; show x.lo n + y.lo n ≤ x'.hi n + y'.hi n; grind
+
+theorem mulOfNonneg_le_mulOfNonneg {x x' y y' : Bracket} (hx0 hy0 hx0' hy0') (hx : x ≤ x') (hy : y ≤ y') :
+    mulOfNonneg x y hx0 hy0 ≤ mulOfNonneg x' y' hx0' hy0' := by
+  intro n
+  show x.lo n * y.lo n ≤ x'.hi n * y'.hi n
+  have a := Rat.le_trans hx0 (x.lo_mono (Nat.zero_le n))
+  have b := Rat.le_trans hy0 (y.lo_mono (Nat.zero_le n))
+  have c1 := Rat.mul_le_mul_of_nonneg_right (hx n) b
+  have c2 := Rat.mul_le_mul_of_nonneg_left (hy n) (Rat.le_trans a (hx n))
+  exact Rat.le_trans c1 c2
+
+/-- Adding fractions as numbers is adding the fractions. -/
+theorem add_ofRat (p q : Rat) : add (ofRat p) (ofRat q) ≤ ofRat (p + q) ∧ ofRat (p + q) ≤ add (ofRat p) (ofRat q) :=
+  ⟨fun _ => Rat.le_refl, fun _ => Rat.le_refl⟩
+
+/-- Scaling a fraction as a number is multiplying the fraction. -/
+theorem scale_ofRat (c q : Rat) (n : Nat) : (scale c (ofRat q)).lo n = c * q ∧ (scale c (ofRat q)).hi n = c * q := by
+  unfold scale
+  split
+  · exact ⟨rfl, rfl⟩
+  · show -(-c * q) = c * q ∧ -(-c * q) = c * q; constructor <;> grind
+
+/-- Multiplying fractions as numbers (any signs) is multiplying the fractions. -/
+theorem mul_ofRat (p q : Rat) : mul (ofRat p) (ofRat q) ≤ ofRat (p * q) ∧ ofRat (p * q) ≤ mul (ofRat p) (ofRat q) := by
+  have h1 := scale_ofRat (-p) q
+  have h2 := scale_ofRat (-q) p
+  constructor <;> intro n
+  · show (p + -p) * (q + -q) + -(scale (-p) (ofRat q)).hi n + -(scale (-q) (ofRat p)).hi n + -(-p * -q) ≤ p * q
+    rw [(h1 n).2, (h2 n).2]; grind
+  · show p * q ≤ (p + -p) * (q + -q) + -(scale (-p) (ofRat q)).lo n + -(scale (-q) (ofRat p)).lo n + -(-p * -q)
+    rw [(h1 n).1, (h2 n).1]; grind
+
+end Bracket
+
+/-! ## Uses -/
+
+theorem exp_lo_zero_nonneg (x : Rat) (hx : 0 ≤ x) : 0 ≤ (exp x).lo 0 := by
+  simp only [exp, hx, ↓reduceDIte]
+  show 0 ≤ expSum x (0 + expStart x)
+  exact Rat.le_trans (by simp [expSum] : (0 : Rat) ≤ expSum x 0) (expSum_mono hx (Nat.zero_le _))
+
+/-- (1 + x)² ≤ eˣ · eˣ for x ≥ 0: 1 + x ≤ eˣ carried through the product, then **yield floor of limit by every
+    cut** turns the fraction (1 + x)² into a number. -/
+theorem one_add_sq_le_exp_mul_exp (x : Rat) (hx : 0 ≤ x) :
+    ofRat ((1 + x) * (1 + x)) ≤ mulOfNonneg (exp x) (exp x) (exp_lo_zero_nonneg x hx) (exp_lo_zero_nonneg x hx) := by
+  have h := mulOfNonneg_le_mulOfNonneg (x := ofRat (1 + x)) (y := ofRat (1 + x))
+    (show (0 : Rat) ≤ 1 + x by grind) (show (0 : Rat) ≤ 1 + x by grind)
+    (exp_lo_zero_nonneg x hx) (exp_lo_zero_nonneg x hx) (one_add_le_exp x hx) (one_add_le_exp x hx)
+  exact h
+
+/-- e² to three places, as a product of two numbers: 7.389 ≤ e · e ≤ 7.390 (e² = 7.38905…). -/
+theorem exp_one_sq_three_places :
+    ofRat (7389 / 1000) ≤ mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide)) ∧
+      mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide)) ≤ ofRat (7390 / 1000) := by
+  have he : exp 1 = expOfNonneg 1 (by decide) := by simp only [exp]; rfl
+  constructor
+  · apply yield_floor_of_limit_by_every_cut
+    intro m
+    have hs : (7389 / 1000 : Rat) ≤ expSum 1 (8 + expStart 1) * expSum 1 (8 + expStart 1) := by decide +kernel
+    have := (mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide))).lo_le_hi_any 8 m
+    have hl : (mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide))).lo 8
+        = expSum 1 (8 + expStart 1) * expSum 1 (8 + expStart 1) := by
+      show (exp 1).lo 8 * (exp 1).lo 8 = _; rw [he]; rfl
+    rw [hl] at this
+    exact Rat.le_trans hs this
+  · apply yield_bound_of_limit_by_every_cut
+    intro m
+    have hu : (expSum 1 (8 + expStart 1) + 2 * expTerm 1 (8 + expStart 1)) *
+        (expSum 1 (8 + expStart 1) + 2 * expTerm 1 (8 + expStart 1)) ≤ (7390 / 1000 : Rat) := by decide +kernel
+    have := (mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide))).lo_le_hi_any m 8
+    have hh : (mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide))).hi 8
+        = (expSum 1 (8 + expStart 1) + 2 * expTerm 1 (8 + expStart 1)) *
+          (expSum 1 (8 + expStart 1) + 2 * expTerm 1 (8 + expStart 1)) := by
+      show (exp 1).hi 8 * (exp 1).hi 8 = _; rw [he]; rfl
+    rw [hh] at this
+    exact Rat.le_trans this hu
+
+/-- e · e⁻¹ = 1 to three places, with the general product (signs allowed): 0.999 ≤ exp 1 · exp(−1) ≤ 1.001. -/
+theorem exp_mul_exp_neg_near_one : ofRat (999 / 1000) ≤ mul (exp 1) (exp (-1)) ∧ mul (exp 1) (exp (-1)) ≤ ofRat (1001 / 1000) := by
+  constructor
+  · apply yield_floor_of_limit_by_every_cut
+    intro m
+    have hs : (999 / 1000 : Rat) ≤ (mul (exp 1) (exp (-1))).lo 6 := by decide +kernel
+    exact Rat.le_trans hs ((mul (exp 1) (exp (-1))).lo_le_hi_any 6 m)
+  · apply yield_bound_of_limit_by_every_cut
+    intro m
+    have hu : (mul (exp 1) (exp (-1))).hi 6 ≤ (1001 / 1000 : Rat) := by decide +kernel
+    exact Rat.le_trans ((mul (exp 1) (exp (-1))).lo_le_hi_any m 6) hu
+
+end Moves.Limits

@@ -83,7 +83,7 @@ the facts about e are stated about the number itself.
 
 - **exp, log and cos at a fraction: done Dec 12, 2026** on [9.2.5.4.1](9_2_5_4_1__exp-log-cos/README.md). exp and
   cos at every fraction, log(1 + x) for 0 ≤ x ≤ 1, with 1 + x ≤ eˣ and log(1 + x) ≤ x, all by the two moves above.
-- **Adding and multiplying numbers** (brackets add cut by cut; products need signs).
+- **Adding and multiplying numbers: done Dec 12, 2026** on [9.2.5.4.2](9_2_5_4_2__arithmetic/README.md).
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions
