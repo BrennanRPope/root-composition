@@ -72,7 +72,7 @@ builds each loop as a list and filters it out by hand.
   same day:* its second use, Fermat by necklaces, is on [9.2.5.3.6](../9_2_5_3_6__necklaces/README.md). It would earn its keep
   with a second, different proof that needs it: Fermat by necklaces (rotate p beads; each loop has 1 or p beads), or
   the count of necklaces in general.
-- **yield middle layers divisible by prime**: no. Loops does not hand it a new use. Groups of p is a cancellation (k·N = p·M with
+- **yield prime divides combination count**: no. Loops does not hand it a new use. Groups of p is a cancellation (k·N = p·M with
   0 < k < p gives p ∣ N); loops is a count. They meet only in the necklace proof, which is not built. It stays at 2
   uses, both resting on the same middle-layer fact.
 - **yield minimum witness**: closer, not yet. Two uses now (a prime factor, the first power that comes back), in two different

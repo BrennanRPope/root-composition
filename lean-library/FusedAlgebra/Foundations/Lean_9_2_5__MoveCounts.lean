@@ -55,7 +55,7 @@ def moveTable : List (String × String × Nat) := [
   ("yield within 45 [query]", "first | (apply Moves.Roots.yield_within_45 <;> first | assumption | grind) | (rw [Moves.Roots.yield_within_45] <;> grind)", 2),
   ("yield no turns [query]", "first | (apply Moves.Rouche.yield_no_turns <;> first | assumption | grind) | (rw [Moves.Rouche.yield_no_turns] <;> grind)", 2),
   ("yield bound by line [query]", "first | (apply Moves.Jensen.yield_bound_by_line <;> first | assumption | grind) | (rw [Moves.Jensen.yield_bound_by_line] <;> grind) | (apply Moves.Jensen.wsum_line <;> first | assumption | grind) | (rw [Moves.Jensen.wsum_line] <;> grind)", 2),
-  ("yield middle layers divisible by prime [query]", "first | (apply Moves.ProofGolf.Fermat.yield_middle_layers_divisible_by_prime <;> first | assumption | grind) | (rw [Moves.ProofGolf.Fermat.yield_middle_layers_divisible_by_prime] <;> grind)", 2),
+  ("yield prime divides combination count [query]", "first | (apply Moves.ProofGolf.Fermat.yield_prime_divides_combination_count <;> first | assumption | grind) | (rw [Moves.ProofGolf.Fermat.yield_prime_divides_combination_count] <;> grind)", 2),
   ("yield lone step witness [query]", "first | (apply Moves.ProofGolf.CRT.yield_lone_step_witness <;> first | assumption | grind) | (rw [Moves.ProofGolf.CRT.yield_lone_step_witness] <;> grind)", 2),
   ("yield period divides size [query]", "first | (apply Moves.ProofGolf.Loops.yield_period_divides_size <;> first | assumption | grind) | (rw [Moves.ProofGolf.Loops.yield_period_divides_size] <;> grind)", 2),
   ("yield fits [query]", "first | (apply Moves.ProofGolf.Pigeonhole.yield_fits <;> first | assumption | grind) | (rw [Moves.ProofGolf.Pigeonhole.yield_fits] <;> grind)", 2),

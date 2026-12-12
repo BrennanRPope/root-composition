@@ -28,11 +28,12 @@ open CircleOp CircleOp.Cube Lean.Grind Moves
 
 /-! ## The turn move, and the cube fact under Fermat rewritten with it (built Dec 11, after hole two) -/
 
-/-- **yield middle layers divisible by prime** (candidate): turning the p axes of the p-cube round makes every axis alike, so a count
+/-- **yield prime divides combination count** (candidate): turning the p axes of the p-cube round makes every axis alike, so a count
     of marked corners (a corner with k switches on, one of them marked) comes in p equal groups, one per marked
     axis: k · N = p · M. With p prime and 0 < k < p, k shares nothing with p, so p divides N itself.
-    Brennan, Dec 11, 2026: "Let's build it." -/
-theorem yield_middle_layers_divisible_by_prime {p k N M : Nat} (hp : IsPrime p) (hk0 : 0 < k) (hkp : k < p) (h : k * N = p * M) :
+    Brennan, Dec 11, 2026: "Let's build it." Renamed on his review the same day (first yield groups of p): it is the
+    count N, here the combination count C(p, k), that p divides, not each combination. -/
+theorem yield_prime_divides_combination_count {p k N M : Nat} (hp : IsPrime p) (hk0 : 0 < k) (hkp : k < p) (h : k * N = p * M) :
     p ∣ N :=
   (coprime_of_lt hp hk0 hkp).dvd_of_dvd_mul_left ⟨M, h⟩
 
@@ -43,7 +44,7 @@ theorem frobenius_by_turn {p : Nat} (hp : IsPrime p) (x : Int) : MEq p ((1 + x) 
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by have := hp.1; omega⟩
   obtain ⟨c, hc⟩ := bsum_dvd ((q + 1 : Nat) : Int) (fun k => ((layer (q + 1) (k + 1) : Nat) : Int) * x ^ (k + 1)) q
     fun k hk => by
-      obtain ⟨m, hm⟩ := yield_middle_layers_divisible_by_prime hp (k := k + 1) (by omega) (by omega) (CircleOp.Cube.absorb q k)
+      obtain ⟨m, hm⟩ := yield_prime_divides_combination_count hp (k := k + 1) (by omega) (by omega) (CircleOp.Cube.absorb q k)
       exact ⟨m * x ^ (k + 1), by rw [hm]; push_cast; grind⟩
   refine ⟨c, ?_⟩
   rw [binomial, cubeSum, bsum, bsum_shift, layer_self, layer_zero_right]
