@@ -432,6 +432,13 @@ back a specific object with its proof; a yield that hands back only a fact doesn
 yield least → **yield minimum witness**, yield diagonal miss → **yield diagonal missing row witness**, yield shared
 hole → **yield shared hole witness pair**, yield lone step → **yield lone step witness**.
 
+**View-as names (Brennan, Dec 11, 2026, call).** On flip: it "sounds pretty generic"; "maybe we should ... have
+something that indicates that we're about to do a view change ... I don't want to go full Hungarian notation here, but
+it might just be a good convention to have some verb that means we're going to be changing the view." He picked
+"view as". So beside `is_` (tests) and `yield_` (facts and witnesses), a **view as** name marks a move that changes only
+how something is looked at. First rename: flip → **view as mirror about half** (a ◯[−2] 1 = 1 − a). Other view-type moves keep their
+names until he reviews them.
+
 **The rename (Brennan, Dec 10: "Rename all").** Eleven moves took `is_` or `yield_` names. Each new name is the
 proved theorem; the old Lean name stays as a one-line alias, so earlier proofs and claim rows still build. Dated notes
 on these pages keep the old names as written.
@@ -672,7 +679,7 @@ separate from the repo's release version:
 - **1.3** (Dec 11): yield diagonal miss (renamed yield diagonal missing row witness on Brennan's review, Dec 11, 2026) promoted, after three famous results used it (Cantor's theorem, Russell's
   paradox and the halting problem, pages 9.2.5.3.8, 9.2.5.3.9 and 9.2.5.3.11).
 - **next**: candidates since 1.0 not yet promoted (yield zero count by leash, yield link factor, yield
-  off seam, yield climb as power, yield groups of p, yield lone step witness, yield fills, flip, yield fits,
+  off seam, yield climb as power, yield groups of p, yield lone step witness, yield fills, view as mirror about half, yield fits,
   yield shared hole witness pair, yield above tangent), waiting for a promotion.
 
 Each proof written in moves carries the version it was written under in the
@@ -730,7 +737,7 @@ camera or its helix while the proof is written.
 | climb | camera | move | 5 | 1 | lift | `example (k a : Int) (n : Nat) : lift k (wpow k a n) = Aff.iter (lift k a) n := lift_climb k a n` |
 | yield bound by discriminant | query | move | 5 | 0 | the operation alone | `example (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := Moves.Missing.yield_bound_by_discriminant (x := a) (by grind)` |
 | yield near octant | query | move | 5 | 2 | unwrap, yield root of zero | `example (P Q : Rat × Rat) (hP : ¬(P.1 = 0 ∧ P.2 = 0)) (hQ : ¬(Q.1 = 0 ∧ Q.2 = 0)) (h : Moves.Rouche.Near P Q) : Moves.Animate.Small 8 (Moves.Animate.shortStep 8 (Moves.Rouche.oct Q - Moves.Rouche.oct P)) := Moves.Rouche.yield_near_octant hP hQ h` |
-| flip | camera | candidate | 5 | 0 | the operation alone | `example : CircleOp.circK (-2) (0 : Int) 1 = 1 ∧ CircleOp.circK (-2) (1 : Int) 1 = 0 := by decide` |
+| view as mirror about half | camera | candidate | 5 | 0 | the operation alone | `example : CircleOp.circK (-2) (0 : Int) 1 = 1 ∧ CircleOp.circK (-2) (1 : Int) 1 = 0 := by decide` |
 | swap | camera | move | 4 | 1 | lift | `example (k a b : Int) : lift k a ⊚ lift k b = lift k b ⊚ lift k a := swap k a b` |
 | stretch_climb | query | move | 4 | 2 | lift, stretch | `example (k a : Int) (n : Nat) : stretch (Aff.iter (lift k a) n) = (1 + k * a) ^ n := stretch_climb k a n` |
 | yield part bound | query | candidate | 4 | 0 | the operation alone | `example (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := Moves.Missing.yield_part_bound_size z` |

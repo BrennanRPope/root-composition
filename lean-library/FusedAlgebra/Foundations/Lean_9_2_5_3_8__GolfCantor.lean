@@ -15,7 +15,7 @@
 
   **The step is the operation.** On dial k = −2 the operation on bits is a ◯[−2] b = a + b − 2ab, exclusive or, so
   a ◯[−2] 1 = 1 − a: the flip. It is the mirror about 1/2, and its only fixed point is 1/2, which is not a whole
-  number. So the flip moves every whole number (`flip_moves`), and Cantor follows for whole-number sequences.
+  number. So the flip moves every whole number (`view_as_mirror_about_half_moves`), and Cantor follows for whole-number sequences.
 
   Core Lean only, no `sorry`.
 -/
@@ -31,17 +31,17 @@ theorem yield_diagonal_missing_row_witness {α β : Type} (f : α → α → β)
     ∀ a, f a ≠ fun x => s (f x x) :=
   fun a h => hs (f a a) (congrFun h a).symm
 
-/-- The flip is the operation on dial −2 with 1: a ◯[−2] 1 = 1 − a. -/
-theorem flip_is_operation (a : Int) : circK (-2) a 1 = 1 - a := by
+/-- **view as mirror about half** (candidate; was flip): the operation on dial −2 with 1 is the mirror about 1/2, a ◯[−2] 1 = 1 − a. -/
+theorem view_as_mirror_about_half (a : Int) : circK (-2) a 1 = 1 - a := by
   unfold circK; omega
 
-/-- The flip moves every whole number: its only fixed point would be 1/2. -/
-theorem flip_moves (a : Int) : circK (-2) a 1 ≠ a := by
-  rw [flip_is_operation]; omega
+/-- **view as mirror about half**, second half: the mirror moves every whole number; its only fixed point would be 1/2. -/
+theorem view_as_mirror_about_half_moves (a : Int) : circK (-2) a 1 ≠ a := by
+  rw [view_as_mirror_about_half]; omega
 
 /-- **Cantor by the flip**: no table of whole-number sequences, one row per index, holds every sequence. -/
 theorem cantor_by_flip {α : Type} (f : α → α → Int) : ∃ g : α → Int, ∀ a, f a ≠ g :=
-  ⟨_, yield_diagonal_missing_row_witness f (fun b => circK (-2) b 1) flip_moves⟩
+  ⟨_, yield_diagonal_missing_row_witness f (fun b => circK (-2) b 1) view_as_mirror_about_half_moves⟩
 
 /-- The same move with `not` gives the repo's 0/1 version (`cantor`, page 0.3.6). -/
 example {α : Type} (f : α → α → Bool) : ∃ g : α → Bool, ∀ a, f a ≠ g :=
@@ -49,6 +49,6 @@ example {α : Type} (f : α → α → Bool) : ∃ g : α → Bool, ∀ a, f a �
 
 /-- No list of sequences by natural numbers holds them all: row n of `fun n x => x * n` misses the flipped diagonal. -/
 example : ∀ n : Nat, (fun x : Nat => ((x * n : Nat) : Int)) ≠ fun x => circK (-2) ((x * x : Nat) : Int) 1 :=
-  yield_diagonal_missing_row_witness (fun n x => ((x * n : Nat) : Int)) _ flip_moves
+  yield_diagonal_missing_row_witness (fun n x => ((x * n : Nat) : Int)) _ view_as_mirror_about_half_moves
 
 end Moves.ProofGolf.Cantor

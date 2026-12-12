@@ -47,7 +47,7 @@ For any programs `Prog` with a relation `Halts p q`, and any checker h:
 - **yield diagonal missing row witness**: three uses in three famous results on three different things (sequences, sets, programs).
   It is general (any table, any step that moves every value) and it is a classic theorem (Lawvere, 1969). **Promoted**
   under Brennan's Dec 10 rule as move set 1.3.
-- **flip** stays a candidate: Cantor and Russell use it, but here the step is plain "not", since halting is yes or no.
+- **view as mirror about half** (was flip) stays a candidate: Cantor and Russell use it, but here the step is plain "not", since halting is yes or no.
 
 ## The journey
 

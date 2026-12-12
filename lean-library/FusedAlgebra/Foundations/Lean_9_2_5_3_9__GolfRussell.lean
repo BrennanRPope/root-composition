@@ -11,7 +11,7 @@
   contain themselves. Russell's R asks for its row to be the flipped diagonal. Then R's own column asks R's own entry
   to equal its own flip: the fixed point of the flip, which is 1/2, half a member. No bit is 1/2, so no such row.
 
-  The flip is the operation on dial −2 with 1, as in 9.2.5.3.8 (`flip_moves`). Membership may be any type of sets
+  The flip is the operation on dial −2 with 1, as in 9.2.5.3.8 (`view_as_mirror_about_half_moves`). Membership may be any type of sets
   and any membership table; no rule about which sets exist is assumed.
 
   Core Lean only, no `sorry`.
@@ -25,7 +25,7 @@ open CircleOp Moves.ProofGolf.Cantor
 /-- **Russell by the flip**: for any sets α and any membership table (1 = member, 0 = not, or any whole numbers),
     no set's row is the flipped diagonal "not a member of itself". -/
 theorem russell_by_flip {α : Type} (mem : α → α → Int) : ¬ ∃ r, ∀ x, mem r x = circK (-2) (mem x x) 1 :=
-  fun ⟨r, hr⟩ => yield_diagonal_missing_row_witness mem _ flip_moves r (funext hr)
+  fun ⟨r, hr⟩ => yield_diagonal_missing_row_witness mem _ view_as_mirror_about_half_moves r (funext hr)
 
 /-- The same with yes/no membership and `not` as the flip. -/
 theorem russell_bool {α : Type} (mem : α → α → Bool) : ¬ ∃ r, ∀ x, mem r x = !(mem x x) :=
@@ -35,6 +35,6 @@ theorem russell_bool {α : Type} (mem : α → α → Bool) : ¬ ∃ r, ∀ x, m
 example (P : Nat → Nat → Bool) : ¬ ∃ r, ∀ i, P r i = !(P i i) := russell_bool P
 
 /-- R's own column: its entry would have to be its own flip, 2·m = 1, half a member. No whole number is. -/
-example (m : Int) : m ≠ circK (-2) m 1 := (flip_moves m).symm
+example (m : Int) : m ≠ circK (-2) m 1 := (view_as_mirror_about_half_moves m).symm
 
 end Moves.ProofGolf.Russell

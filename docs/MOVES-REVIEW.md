@@ -23,7 +23,7 @@ calls the move, so "real proofs" says how many of those are real theorems.
 
 | Candidate | One sentence | Tiny example | Uses (real proofs) |
 |---|---|---|---|
-| flip | On dial −2, combining with 1 gives 1 − m: a mirror about 1/2 that moves every whole number. | 0 goes to 1, 1 goes to 0, nothing stays put. | 5 (Cantor, Russell) |
+| view as mirror about half (was flip) | On dial −2, combining with 1 gives 1 − m: a mirror about 1/2 that moves every whole number. | 0 goes to 1, 1 goes to 0, nothing stays put. | 5 (Cantor, Russell) |
 | yield fits | A list with no repeats that sits inside another list is no longer than it. | [3, 1] sits inside [1, 2, 3], so 2 ≤ 3. | 1 (pigeonhole) |
 | yield shared hole witness pair (was yield shared hole) | More pigeons than holes, so two different pigeons land in one hole. | 2, 7, 11, 15 by remainder mod 3: 2 and 11 share hole 2. | 1 (pigeonhole) |
 | yield groups of p | For p prime, the middle layers of the p-cube come in groups of p. | The 5-cube's layers 5, 10, 10, 5 are all multiples of 5. | 2 (Fermat, Wilson) |
@@ -40,10 +40,10 @@ calls the move, so "real proofs" says how many of those are real theorems.
 - Names: do they say what the move does, in words a reader would guess? Brennan's rule (Dec 11, call): each name
   precise (longer is fine), unique and not generic, so names don't collide as the set grows. "Witness" marks a
   yield that hands back a specific object with its proof (yield minimum witness); a yield that hands back only a
-  fact doesn't use it.
+  fact doesn't use it. "View as" (Dec 11, call) marks a move that changes only how something is looked at.
 - Sentences: can each be read without the Lean?
 - Overlaps: yield fits and yield fills (Euler) rest on the same count; fills could be rewritten on fits.
-- Overlaps: the flip is the step in Cantor and Russell; the halting problem uses plain "not". The flip may stand
+- Overlaps: view as mirror about half (was flip) is the step in Cantor and Russell; the halting problem uses plain "not". The flip may stand
   as the operation's own move or fold into the diagonal's examples.
 - Overlaps: yield above tangent proves a curve is above a line; yield bound by line (Jensen) averages points that are
   already above one. Together they are the convexity pair the size bounds will lean on.

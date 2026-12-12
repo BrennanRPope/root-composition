@@ -429,8 +429,8 @@ FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.wal
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.walk_spin	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_7__GolfBezout	Moves.ProofGolf.Bezout.bezout	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor	Moves.ProofGolf.Cantor.cantor_by_flip	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor	Moves.ProofGolf.Cantor.flip_is_operation	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor	Moves.ProofGolf.Cantor.flip_moves	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor	Moves.ProofGolf.Cantor.view_as_mirror_about_half	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor	Moves.ProofGolf.Cantor.view_as_mirror_about_half_moves	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor	Moves.ProofGolf.Cantor.yield_diagonal_missing_row_witness	
 FusedAlgebra.Foundations.Lean_9_2_5_3_9__GolfRussell	Moves.ProofGolf.Russell.russell_bool	Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_9__GolfRussell	Moves.ProofGolf.Russell.russell_by_flip	propext, Classical.choice, Quot.sound

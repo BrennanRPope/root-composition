@@ -30,8 +30,8 @@ however long. Right: the flip is the mirror about 1/2. It swaps 0 and 1 (and −
 
 For any index set α and any table f, row a and column x holding the whole number f a x:
 
-1. **flip** (the operation; not the older flip φₖ, see [naming collisions](../../../../../docs/NAMING-COLLISIONS.md)): s(b) = b ◯[−2] 1 = b + 1 − 2b = 1 − b (`flip_is_operation`).
-2. **no fixed point**: 1 − b = b would need b = 1/2, so the flip moves every whole number (`flip_moves`).
+1. **view as mirror about half** (was **flip**, renamed on Brennan's review, Dec 11; the operation; not the older flip φₖ, see [naming collisions](../../../../../docs/NAMING-COLLISIONS.md)): s(b) = b ◯[−2] 1 = b + 1 − 2b = 1 − b (`view_as_mirror_about_half`).
+2. **no fixed point**: 1 − b = b would need b = 1/2, so the flip moves every whole number (`view_as_mirror_about_half_moves`).
 3. **yield diagonal missing row witness** (new candidate): the sequence g(x) = s(f x x) differs from row a at column a, so no row
    is g (`yield_diagonal_missing_row_witness`, `cantor_by_flip`).
 
@@ -40,7 +40,7 @@ For any index set α and any table f, row a and column x holding the whole numbe
 | Piece | Lines |
 |---|---|
 | `yield_diagonal_missing_row_witness` (the move) | 1 |
-| `flip_is_operation`, `flip_moves` (the flip on dial −2) | 2 |
+| `view_as_mirror_about_half`, `view_as_mirror_about_half_moves` (the flip on dial −2) | 2 |
 | `cantor_by_flip` (the main proof) | 1 |
 | **total** | **4** |
 | The first proof (`cantor`, page 0.3.6, 0/1 sequences, flip by `not`) | 3 |

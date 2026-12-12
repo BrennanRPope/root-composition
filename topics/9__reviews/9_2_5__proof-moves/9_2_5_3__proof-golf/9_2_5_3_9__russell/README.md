@@ -30,7 +30,7 @@ R's row (green) is the flipped diagonal. Add R as a column too: its own cell mus
 
 For any type of sets α and any membership table mem (row s, column x):
 
-1. **flip** (candidate, from 9.2.5.3.8): m ◯[−2] 1 = 1 − m, and it moves every whole number (`flip_moves`).
+1. **view as mirror about half** (candidate, was flip, from 9.2.5.3.8): m ◯[−2] 1 = 1 − m, and it moves every whole number (`view_as_mirror_about_half_moves`).
 2. **yield diagonal missing row witness** (candidate, second use): the flipped diagonal is no row of the table, so no r has
    mem r x = flip(mem x x) for every x (`russell_by_flip`; with yes/no membership and `not`, `russell_bool`).
 
@@ -53,7 +53,7 @@ The diagonal move and the flip are shared with Cantor's hole and not counted.
   same argument on two readings (sequences, sets), so they don't yet show it working somewhere unrelated. The test for
   promotion is a third use that looks different, like the halting problem or Gödel's first incompleteness theorem,
   which are the same move on programs and on sentences.
-- **flip** (new candidate, added under Brennan's "feel free to add candidates as you come across them"): the
+- **view as mirror about half** (was flip; new candidate, added under Brennan's "feel free to add candidates as you come across them"): the
   operation on dial −2 with 1, m ↦ 1 − m, the mirror about 1/2, and the fact that it moves every whole number. Two
   uses (Cantor, Russell).
 
@@ -74,7 +74,7 @@ The diagonal move and the flip are shared with Cantor's hole and not counted.
 - α is any type of sets; mem is any table, with whole-number entries in `russell_by_flip` (1 = member, 0 = not, though
   any whole numbers work) and yes/no entries in `russell_bool`.
 - No set-existence rule is assumed: the theorem says Russell's row is missing from every table, whatever sets exist.
-- The flip's no-fixed-point fact is `flip_moves` (page 9.2.5.3.8, by `omega`). Nothing is checked only numerically.
+- The flip's no-fixed-point fact is `view_as_mirror_about_half_moves` (page 9.2.5.3.8, by `omega`). Nothing is checked only numerically.
 
 ## Known vs new
 
