@@ -63,6 +63,7 @@ def moveTable : List (String × String × Nat) := [
   ("yield climb as power [query]", "first | (apply Moves.ProofGolf.Fermat.yield_climb_as_power <;> first | assumption | grind) | (rw [Moves.ProofGolf.Fermat.yield_climb_as_power] <;> grind)", 1),
   ("yield shared hole witness pair [query]", "first | (apply Moves.ProofGolf.Pigeonhole.yield_shared_hole_witness_pair <;> first | assumption | grind) | (rw [Moves.ProofGolf.Pigeonhole.yield_shared_hole_witness_pair] <;> grind)", 1),
   ("yield above tangent [query]", "first | (apply Moves.ProofGolf.AMGM.yield_above_tangent <;> first | assumption | grind) | (rw [Moves.ProofGolf.AMGM.yield_above_tangent] <;> grind)", 1),
+  ("yield equal by close points at every step [query]", "first | (apply Moves.Limits.SeriesProduct.yield_equal_by_close_points_at_every_step <;> first | assumption | grind) | (rw [Moves.Limits.SeriesProduct.yield_equal_by_close_points_at_every_step] <;> grind)", 1),
   ("no_twist [camera]", "first | (apply Moves.no_twist <;> first | assumption | grind) | (rw [Moves.no_twist] <;> grind)", 0),
   ("is end peaked [query]", "first | (apply Moves.Shortcuts.is_end_peaked <;> first | assumption | grind) | (rw [Moves.Shortcuts.is_end_peaked] <;> grind)", 0),
   ("yield bound by end [query]", "first | (apply Moves.Shortcuts.yield_bound_by_end <;> first | assumption | grind) | (rw [Moves.Shortcuts.yield_bound_by_end] <;> grind)", 0),

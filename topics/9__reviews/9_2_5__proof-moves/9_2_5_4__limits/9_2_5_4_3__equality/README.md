@@ -39,9 +39,8 @@ both hold the fraction p · q = q · p at every step, and are equal. Every law o
 
 ## What comes next
 
-- **exp(x) · exp(−x) = 1 exactly**, and exp(a + b) = exp a · exp b. This needs multiplying two series term by term
-  (the Cauchy product): the terms with i + j < N add up to the series of exp(a + b) by the binomial theorem, and the
-  rest is a tail that closes. It is a bigger piece than this page and comes next if wanted.
+- **exp(x) · exp(−x) = 1 exactly**, and exp(a + b) = exp a · exp b: done Dec 12, 2026 on
+  [9.2.5.4.4 The series product](../9_2_5_4_4__series-product/README.md).
 - **sin**, by the alternating builder of 9.2.5.4.1; then cos² + sin² = 1 and log past 2 by the same Cauchy product.
 - **Integrals and Gamma** for the Lee–Yang peak and stretch bounds.
 

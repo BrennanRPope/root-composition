@@ -85,6 +85,7 @@ the facts about e are stated about the number itself.
   cos at every fraction, log(1 + x) for 0 ≤ x ≤ 1, with 1 + x ≤ eˣ and log(1 + x) ≤ x, all by the two moves above.
 - **Adding and multiplying numbers: done Dec 12, 2026** on [9.2.5.4.2](9_2_5_4_2__arithmetic/README.md).
 - **Equality of numbers: done Dec 12, 2026** on [9.2.5.4.3](9_2_5_4_3__equality/README.md).
+- **The series product: done Dec 12, 2026** on [9.2.5.4.4](9_2_5_4_4__series-product/README.md): exp (a + b) = exp a · exp b and exp x · exp (−x) = 1.
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions

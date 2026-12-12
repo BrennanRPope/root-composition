@@ -1,0 +1,28 @@
+a = 1, b = 1/2, diagonal 0: sum over i + j = 0 is 1; (a + b)^0/0! = 1; equal: True
+a = 1, b = 1/2, diagonal 1: sum over i + j = 1 is 3/2; (a + b)^1/1! = 3/2; equal: True
+a = 1, b = 1/2, diagonal 2: sum over i + j = 2 is 9/8; (a + b)^2/2! = 9/8; equal: True
+a = 1, b = 1/2, diagonal 3: sum over i + j = 3 is 9/16; (a + b)^3/3! = 9/16; equal: True
+a = 1, b = 1/2, diagonal 4: sum over i + j = 4 is 27/128; (a + b)^4/4! = 27/128; equal: True
+a = 1, b = 1/2, diagonal 5: sum over i + j = 5 is 81/1280; (a + b)^5/5! = 81/1280; equal: True
+a = 1, b = 1/2, diagonal 6: sum over i + j = 6 is 81/5120; (a + b)^6/6! = 81/5120; equal: True
+a = 1, b = 1/2, diagonal 7: sum over i + j = 7 is 243/71680; (a + b)^7/7! = 243/71680; equal: True
+M =  2: gap 1.000e+00  bound 2·2^M/M! 4.000e+00
+M =  3: gap 2.500e-01  bound 2·2^M/M! 2.667e+00
+M =  4: gap 1.111e-01  bound 2·2^M/M! 1.333e+00
+M =  5: gap 1.562e-02  bound 2·2^M/M! 5.333e-01
+M =  6: gap 3.889e-03  bound 2·2^M/M! 1.778e-01  within bound
+M =  7: gap 3.954e-04  bound 2·2^M/M! 5.079e-02  within bound
+M =  8: gap 7.086e-05  bound 2·2^M/M! 1.270e-02  within bound
+M =  9: gap 5.679e-06  bound 2·2^M/M! 2.822e-03  within bound
+M = 10: gap 7.977e-07  bound 2·2^M/M! 5.644e-04  within bound
+M = 11: gap 5.278e-08  bound 2·2^M/M! 1.026e-04  within bound
+M = 12: gap 6.099e-09  bound 2·2^M/M! 1.710e-05  within bound
+M = 13: gap 3.437e-10  bound 2·2^M/M! 2.631e-06  within bound
+M = 14: gap 3.374e-11  bound 2·2^M/M! 3.759e-07  within bound
+M = 15: gap 1.656e-12  bound 2·2^M/M! 5.012e-08  within bound
+M = 16: gap 1.414e-13  bound 2·2^M/M! 6.265e-09  within bound
+M = 17: gap 6.144e-15  bound 2·2^M/M! 7.370e-10  within bound
+M = 18: gap 4.639e-16  bound 2·2^M/M! 8.189e-11  within bound
+M = 19: gap 1.810e-17  bound 2·2^M/M! 8.620e-12  within bound
+M = 20: gap 1.225e-18  bound 2·2^M/M! 8.620e-13  within bound
+wrote figures/series_product.png

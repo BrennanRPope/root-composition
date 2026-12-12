@@ -721,7 +721,7 @@ separate from the repo's release version:
   ([MOVES-VS-MATHLIB.md](../../../docs/MOVES-VS-MATHLIB.md)).
 - **next**: candidates not yet promoted (yield zero count by leash, yield climb as power, yield prime divides
   combination count, view as mirrored, yield shared hole witness pair, yield above tangent, yield alternating tail
-  between zero and first term, yield floor by reverse triangle, yield bound of limit by every cut, yield floor of limit by every cut, yield equal by shared point at every step, and the rest of the register's candidates), waiting for a promotion.
+  between zero and first term, yield floor by reverse triangle, yield bound of limit by every cut, yield floor of limit by every cut, yield equal by shared point at every step, yield equal by close points at every step, and the rest of the register's candidates), waiting for a promotion.
 
 Each proof written in moves carries the version it was written under in the
 [proof index](../../../docs/PROOF-INDEX.md#rules-versions), with any candidates it leans on after a +. Moves promoted and candidates added since 1.0 wait for Brennan's review in [docs/MOVES-REVIEW.md](../../../docs/MOVES-REVIEW.md). The list,
@@ -810,6 +810,7 @@ camera or its helix while the proof is written.
 | yield climb as power | query | candidate | 1 | 2 | climb, stretch | `example (p : Nat) (hp : CircleOp.Cube.IsPrime p) (x : Int) : CircleOp.Cube.MEq p (wpow 1 x p) (x ^ p) := Moves.ProofGolf.Fermat.yield_climb_as_power hp x` |
 | yield shared hole witness pair | query | candidate | 1 | 0 | the operation alone | `example : ∃ p ∈ [2, 7, 11, 15], ∃ q ∈ [2, 7, 11, 15], p ≠ q ∧ p % 3 = q % 3 := Moves.ProofGolf.Pigeonhole.yield_shared_hole_witness_pair (n := 3) (by decide) (· % 3) (by decide) (by decide)` |
 | yield above tangent | query | candidate | 1 | 0 | the operation alone | `example : (1 : Rat) ^ 2 * ((2 + 1) * 2 - 2 * 1) ≤ 2 ^ (2 + 1) := Moves.ProofGolf.AMGM.yield_above_tangent (by decide) (by decide) 2` |
+| yield equal by close points at every step | query | candidate | 1 | 0 | the operation alone | `example (x : Moves.Limits.Bracket) : x ≈ x := Moves.Limits.SeriesProduct.yield_equal_by_close_points_at_every_step x x fun n ε hε => ⟨x.lo n, x.lo n, Moves.Limits.Bracket.holds_lo x n, Moves.Limits.Bracket.holds_lo x n, by grind, by grind⟩` |
 | no_twist | camera | move | 0 | 0 | the operation alone | `example (t x y h k : Int) : circK t (circK t (circK t x h) (circK t y k)) (circK t x y) = circK t (circK t (circK t x h) y) (circK t x (circK t y k)) := no_twist t x y h k` |
 | is end peaked | query | candidate | 0 | 0 | the operation alone | `example (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i) (hv : IsValley d) (a b : Nat) : IsEndPeaked S a b := is_end_peaked S d hS hv a b` |
 | yield bound by end | query | candidate | 0 | 1 | is end peaked | `example (S : Nat → Rat) (a b : Nat) (M : Rat) (he : IsEndPeaked S a b) (ha : S a ≤ M) (hb : S b ≤ M) (i : Nat) (h1 : a ≤ i) (h2 : i ≤ b) : S i ≤ M := yield_bound_by_end he ha hb i h1 h2` |
