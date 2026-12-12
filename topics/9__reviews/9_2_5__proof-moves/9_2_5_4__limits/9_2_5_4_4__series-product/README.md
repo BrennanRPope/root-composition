@@ -41,7 +41,7 @@ page 9.2.5.4.3 is the case ε = 0; here the two points never quite meet, they on
 
 ## What comes next
 
-- **sin**, by the alternating builder of 9.2.5.4.1, then cos² + sin² = 1 by the same product.
+- **sin**, and cos² + sin² = 1 by the same product: done Dec 12, 2026 on [9.2.5.4.5](../9_2_5_4_5__sin/README.md).
 - **log past 2**, by exp (a + b) = exp a · exp b.
 - **Integrals and Gamma** for the Lee–Yang peak and stretch bounds.
 

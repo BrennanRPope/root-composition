@@ -86,6 +86,7 @@ the facts about e are stated about the number itself.
 - **Adding and multiplying numbers: done Dec 12, 2026** on [9.2.5.4.2](9_2_5_4_2__arithmetic/README.md).
 - **Equality of numbers: done Dec 12, 2026** on [9.2.5.4.3](9_2_5_4_3__equality/README.md).
 - **The series product: done Dec 12, 2026** on [9.2.5.4.4](9_2_5_4_4__series-product/README.md): exp (a + b) = exp a · exp b and exp x · exp (−x) = 1.
+- **sin, and cos² + sin² = 1: done Dec 12, 2026** on [9.2.5.4.5](9_2_5_4_5__sin/README.md).
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions
