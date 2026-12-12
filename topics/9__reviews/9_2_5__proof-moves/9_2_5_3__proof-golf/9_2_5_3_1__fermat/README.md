@@ -62,7 +62,7 @@ it as height without turn.
 | main proof | climb, yield climb as power, walk | **6** | `fermat` (induction on a) | **11** |
 | the new move | `yield_climb_as_power` | 3 | (inline) | 0 |
 | the cube fact | `frobenius_by_turn` | 9 | `frobenius` | 18 |
-| p divides the middle layers | `yield_groups_of_p` (the turn move) | 1 | `prime_dvd_middle` | 5 |
+| p divides the middle layers | `yield_middle_layers_divisible_by_prime` (the turn move) | 1 | `prime_dvd_middle` | 5 |
 | **total** | | **19** | | **34** |
 
 Lines are the proof lines under each statement, comments and blank lines left out. The binomial theorem, the
@@ -85,7 +85,7 @@ as they are; the golf now runs through the turn versions.
 5. **What didn't come out shorter, at first.** Frobenius, the cube's middle layers being multiples of p, was left at
    18 lines. Its geometric reason is the turn of the p-cube's axes (below). Brennan, Dec 11, 2026, on the offer to
    build it: "Yeah. Let's build it."
-6. **The turn move.** Built in its counting form, `yield_groups_of_p`: k·N = p·M with 0 < k < p gives p ∣ N, in one
+6. **The turn move.** Built in its counting form, `yield_middle_layers_divisible_by_prime`: k·N = p·M with 0 < k < p gives p ∣ N, in one
    line. Fed the absorption identity, it does the middle layers inside the sum, and the cube fact comes to 9 lines.
 
 ## The turn move: groups of p
@@ -109,7 +109,7 @@ zero uses, and only "if we feel like it's strong enough").
 
 - **yield climb as power** (`yield_climb_as_power`): climb x p times on dial 1, p prime, and you land on xᵖ, mod p.
   SQL reading: a recursive query run p times returns, mod p, what `POWER(x, p)` returns. Uses: 1 (this proof).
-- **yield groups of p** (`yield_groups_of_p`): if k·N = p·M with p prime and 0 < k < p, then p divides N. Turn reading:
+- **yield middle layers divisible by prime** (`yield_middle_layers_divisible_by_prime`; first named yield groups of p, renamed on Brennan's review, Dec 11, 2026): if k·N = p·M with p prime and 0 < k < p, then p divides N. Turn reading:
   a count that comes out the same for each of p alike axes splits into p equal groups. SQL reading: `GROUP BY` the
   marked axis gives p groups of the same size. Uses: 2 (`frobenius_by_turn`; Wilson, hole three).
 
@@ -134,6 +134,6 @@ The least move from hole one was not needed here, so it stays at 1 use.
 | The necklace proof (orbits of a rotation) | known (Golomb, *Amer. Math. Monthly* 63 (1956) 718) |
 | k·C(p,k) = p·C(p−1,k−1), so p divides the middle layers | known (the absorption identity, a textbook double count) |
 | Reading (1 + x)ᵖ as the stretch of the climb on dial 1, and the p-th power as height without turn on the p-step helix | reframing (ours) |
-| The candidate moves yield climb as power and yield groups of p, and reading the double count as a turn of the axes | ours, as tools; no new mathematics |
+| The candidate moves yield climb as power and yield middle layers divisible by prime, and reading the double count as a turn of the axes | ours, as tools; no new mathematics |
 
 No new mathematics here: it is a known proof in our language, and a second hole of golf.

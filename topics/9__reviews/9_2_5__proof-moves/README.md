@@ -439,6 +439,11 @@ it might just be a good convention to have some verb that means we're going to b
 how something is looked at. First rename: flip → **view as mirror about half** (a ◯[−2] 1 = 1 − a). Other view-type moves keep their
 names until he reviews them.
 
+**Single responsibility (Brennan, Dec 11, 2026, call).** "I don't want to have these massive functions that are doing
+too many things. I do want to make sure we're adhering to the single responsibility principle." Each move does one
+job. A move that does two jobs is split into two; a move that repeats another's work calls it instead. First case:
+yield fills is now built on yield fits (fills is fits plus the size check the other way), and both names stay.
+
 **The rename (Brennan, Dec 10: "Rename all").** Eleven moves took `is_` or `yield_` names. Each new name is the
 proved theorem; the old Lean name stays as a one-line alias, so earlier proofs and claim rows still build. Dated notes
 on these pages keep the old names as written.
@@ -679,7 +684,7 @@ separate from the repo's release version:
 - **1.3** (Dec 11): yield diagonal miss (renamed yield diagonal missing row witness on Brennan's review, Dec 11, 2026) promoted, after three famous results used it (Cantor's theorem, Russell's
   paradox and the halting problem, pages 9.2.5.3.8, 9.2.5.3.9 and 9.2.5.3.11).
 - **next**: candidates since 1.0 not yet promoted (yield zero count by leash, yield link factor, yield
-  off seam, yield climb as power, yield groups of p, yield lone step witness, yield fills, view as mirror about half, yield fits,
+  off seam, yield climb as power, yield middle layers divisible by prime, yield lone step witness, yield fills, view as mirror about half, yield fits,
   yield shared hole witness pair, yield above tangent), waiting for a promotion.
 
 Each proof written in moves carries the version it was written under in the
@@ -761,9 +766,10 @@ camera or its helix while the proof is written.
 | yield within 45 | query | move | 2 | 2 | yield root of zero | `example (P Q : Rat × Rat) (hP : 0 < size2 P) (h : 2 * size2 (Moves.Roots.csub Q P) < size2 P) : 0 < Moves.Roots.dot P Q := (Moves.Roots.yield_within_45 hP h).1` |
 | yield no turns | query | move | 2 | 3 | unwrap, morph | `example (n : Nat) (k : Int) : Moves.Animate.turnSum 8 n (fun _ => k) = 0 := Moves.Rouche.yield_no_turns (by decide) n k` |
 | yield bound by line | query | candidate | 2 | 1 | yield bound by hull | `example : 2 * Moves.Curves.wsum [(1, 3), (1, 7)] + (-1) * Moves.Curves.wtot [(1, 3), (1, 7)] ≤ Moves.Curves.wsum (Moves.Jensen.mapv (fun x => x * x) [(1, 3), (1, 7)]) := Moves.Jensen.yield_bound_by_line (fun x => x * x) 2 (-1) _ (by decide) (fun q _ => by have := Moves.Missing.sq_nonneg (q.2 - 1); grind)` |
-| yield groups of p | query | candidate | 2 | 0 | the operation alone | `example (q j : Nat) (hp : CircleOp.Cube.IsPrime (q + 1)) (hj : j < q) : q + 1 ∣ CircleOp.Cube.layer (q + 1) (j + 1) := Moves.ProofGolf.Fermat.yield_groups_of_p hp (by omega) (by omega) (CircleOp.Cube.absorb q j)` |
+| yield middle layers divisible by prime | query | candidate | 2 | 0 | the operation alone | `example (q j : Nat) (hp : CircleOp.Cube.IsPrime (q + 1)) (hj : j < q) : q + 1 ∣ CircleOp.Cube.layer (q + 1) (j + 1) := Moves.ProofGolf.Fermat.yield_middle_layers_divisible_by_prime hp (by omega) (by omega) (CircleOp.Cube.absorb q j)` |
 | yield lone step witness | query | candidate | 2 | 0 | the operation alone | `example : ∃ e : Int, CircleOp.Cube.MEq 3 e 1 ∧ CircleOp.Cube.MEq 5 e 0 := Moves.ProofGolf.CRT.yield_lone_step_witness (by decide)` |
 | yield period divides size | query | move | 2 | 0 | the operation alone | `example : 2 ∣ ([1, 3, 7, 9] : List Nat).length := Moves.ProofGolf.Loops.yield_period_divides_size (g := fun y => 9 * y % 10) (by decide) 4 _ (by decide) (by decide) (by decide) (by decide) (fun x hx k h0 h2 => by obtain rfl : k = 1 := (by omega); revert x; decide)` |
+| yield fits | query | candidate | 2 | 0 | the operation alone | `example : ([3, 1] : List Nat).length ≤ [1, 2, 3].length := Moves.ProofGolf.Pigeonhole.yield_fits (by decide) (by decide)` |
 | moves_normalize | camera | tactic | 1 | 0 | the operation alone | `example (a b : Int) : circ a b = circK 1 a b := by moves_normalize` |
 | absorb | query | move | 1 | 3 | lift, stretch, apply | `example (k a b : Int) (h : stretch (lift k a) = 0) : circK k a b = a := absorb h b` |
 | is undo | query | move | 1 | 3 | lift, by_lift | `example (k a a' : Int) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = Aff.id := is_undo k a a'` |
@@ -786,7 +792,6 @@ camera or its helix while the proof is written.
 | yield off seam | query | candidate | 1 | 0 | the operation alone | `example : ¬ 5 ∣ 119 := Moves.ProofGolf.yield_off_seam (m := 5) (N := 119) (by decide) ⟨24, by decide⟩` |
 | yield climb as power | query | candidate | 1 | 3 | climb, stretch, stretch_climb | `example (p : Nat) (hp : CircleOp.Cube.IsPrime p) (x : Int) : CircleOp.Cube.MEq p (wpow 1 x p) (x ^ p) := Moves.ProofGolf.Fermat.yield_climb_as_power hp x` |
 | yield fills | query | candidate | 1 | 0 | the operation alone | `example : ([3, 9, 1, 7] : List Nat).Perm [1, 3, 7, 9] := Moves.ProofGolf.Euler.yield_fills (by decide) (by decide) (by decide) (by decide)` |
-| yield fits | query | candidate | 1 | 0 | the operation alone | `example : ([3, 1] : List Nat).length ≤ [1, 2, 3].length := Moves.ProofGolf.Pigeonhole.yield_fits (by decide) (by decide)` |
 | yield shared hole witness pair | query | candidate | 1 | 2 | yield fits, yield root of zero | `example : ∃ p ∈ [2, 7, 11, 15], ∃ q ∈ [2, 7, 11, 15], p ≠ q ∧ p % 3 = q % 3 := Moves.ProofGolf.Pigeonhole.yield_shared_hole_witness_pair (n := 3) (by decide) (· % 3) (by decide) (by decide)` |
 | yield above tangent | query | candidate | 1 | 0 | the operation alone | `example : (1 : Rat) ^ 2 * ((2 + 1) * 2 - 2 * 1) ≤ 2 ^ (2 + 1) := Moves.ProofGolf.AMGM.yield_above_tangent (by decide) (by decide) 2` |
 | by_numbers | camera | tactic | 0 | 1 | circ_ac, lift | `example (k a b c : Int) : lift k a ⊚ lift k b ⊚ lift k c = lift k c ⊚ lift k b ⊚ lift k a := by by_numbers` |

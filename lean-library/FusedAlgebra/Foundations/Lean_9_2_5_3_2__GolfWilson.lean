@@ -4,7 +4,7 @@
   Brennan, Dec 11, 2026, on a call: "Yeah, let's do Wilson first."
 
   The repo already proves Wilson's theorem (`CircleOp.Cube.wilson`, page 7.3.1) by counting orderings on the
-  (p−1)-cube. That proof stays as it is. This file writes it in moves and gives the turn move (yield groups of p,
+  (p−1)-cube. That proof stays as it is. This file writes it in moves and gives the turn move (yield middle layers divisible by prime,
   hole two) its second use: the alternating layers of the (p−1)-cube come from the p-cube's middle layers being in
   groups of p.
 
@@ -21,12 +21,12 @@ open CircleOp CircleOp.Cube Moves.ProofGolf.Fermat
 
 /-- Mod p, the layers of the (p−1)-cube read 1, −1, 1, −1, ...: the p-cube's layer k + 1 is the sum of two
     neighbouring layers of the (p−1)-cube, and the turn puts it in groups of p, so each layer is minus the one
-    before. Second use of `yield_groups_of_p`. -/
+    before. Second use of `yield_middle_layers_divisible_by_prime`. -/
 theorem alt_layer_by_turn {q : Nat} (hp : IsPrime (q + 1)) :
     ∀ k, k ≤ q → MEq (q + 1) ((-1 : Int) ^ k * (layer q k : Int)) 1
   | 0, _ => ⟨0, by simp [layer_zero_right]⟩
   | k + 1, hk => by
-    obtain ⟨c, hc⟩ := yield_groups_of_p hp (k := k + 1) (by omega) (by omega) (CircleOp.Cube.absorb q k)
+    obtain ⟨c, hc⟩ := yield_middle_layers_divisible_by_prime hp (k := k + 1) (by omega) (by omega) (CircleOp.Cube.absorb q k)
     obtain ⟨d, hd⟩ := alt_layer_by_turn hp k (by omega)
     have e : (layer q (k + 1) : Int) = ((q + 1 : Nat) : Int) * c - layer q k := by
       have := congrArg (fun t : Nat => (t : Int)) hc; rw [layer_succ_succ] at this; push_cast at this ⊢; omega

@@ -12,6 +12,7 @@
   Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs
+import FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole
 
 namespace Moves.ProofGolf.Euler
 
@@ -26,12 +27,13 @@ def totient (n : Nat) : Nat := (units n).length
 theorem mem_units {n x : Nat} : x ∈ units n ↔ x < n ∧ Nat.gcd x n = 1 := by simp [units]
 
 /-- **yield fills** (candidate): a list with no repeats that lies inside another list with no repeats, and is at least
-    as long, is a reshuffle of it. On the turn: a walk that never lands twice, staying inside a set of places as
+    as long, is a reshuffle of it. Built on **yield fits** (Brennan, Dec 11: single responsibility): a missing place
+    would leave l inside m with one place taken out, and fits says that is too short. On the turn: a walk that never lands twice, staying inside a set of places as
     many as its steps, lands on every place. -/
 theorem yield_fills {l m : List Nat} (hl : l.Nodup) (hm : m.Nodup) (hsub : l ⊆ m) (hlen : m.length ≤ l.length) :
     l.Perm m := by
   refine (List.perm_ext_iff_of_nodup hl hm).2 fun y => ⟨(hsub ·), fun hy => Classical.byContradiction fun hn => ?_⟩
-  have := hl.length_le_of_subset fun z hz => (List.mem_erase_of_ne (fun e : z = y => hn (e ▸ hz))).2 (hsub hz)
+  have := Moves.ProofGolf.Pigeonhole.yield_fits hl fun z hz => (List.mem_erase_of_ne (fun e : z = y => hn (e ▸ hz))).2 (hsub hz)
   rw [List.length_erase_of_mem hy] at this
   have := List.length_pos_of_mem hy
   omega

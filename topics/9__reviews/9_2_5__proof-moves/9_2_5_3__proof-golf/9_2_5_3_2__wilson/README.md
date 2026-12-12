@@ -14,7 +14,7 @@ core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 *Dec 11, 2026.* Brennan, on a call: "Yeah, let's do Wilson first."
 
 **The result.** 16 lines against 47 for the cube proof (Wilson 9 against 30, the alternating layers 7 against 17),
-with no new move: the turn move (yield groups of p) does the work it did for Fermat, so it now has 2 uses.
+with no new move: the turn move (yield middle layers divisible by prime) does the work it did for Fermat, so it now has 2 uses.
 
 ![Wilson's theorem by the turn, p = 7](figures/wilson_turn.png)
 
@@ -28,7 +28,7 @@ For a prime p = q + 1:
 
 1. **count the orderings**: (p − 1)! is the (p−1)-th difference of x^(p−1), a signed sum over the (p−1)-cube's corner
    layers (`S_pow`, page 7.3.1, kept as it is).
-2. **yield groups of p** (the turn, 2nd use): the p-cube's layer k + 1 is two neighbouring (p−1)-cube layers added,
+2. **yield middle layers divisible by prime** (the turn, 2nd use): the p-cube's layer k + 1 is two neighbouring (p−1)-cube layers added,
    and it comes in groups of p. So each (p−1)-cube layer is minus the one before, and with its sign each reads 1
    (`alt_layer_by_turn`).
 3. **Fermat, unit form**: each power (p − 1 − k)^(p−1) is 1 mod p (`fermat_unit`, page 7.3.1). The last corner's power
@@ -74,14 +74,14 @@ Lines are the proof lines under each statement, comments and blank lines left ou
 
 ## Moves used
 
-No new candidate. The turn move, **yield groups of p**, has 2 uses now (Fermat's cube fact and these layers).
-Moves version: 1.0 + yield groups of p.
+No new candidate. The turn move, **yield middle layers divisible by prime**, has 2 uses now (Fermat's cube fact and these layers).
+Moves version: 1.0 + yield middle layers divisible by prime.
 
 ## Assumptions
 
 - p is prime (`IsPrime` from page 7.3.1), written p = q + 1. Congruence is `MEq p x y`: p divides x − y in the
   integers.
-- The proof leans on `S_pow`, `fermat_unit`, `bsum_meq`, `bsum_one` (page 7.3.1) and `yield_groups_of_p` (page
+- The proof leans on `S_pow`, `fermat_unit`, `bsum_meq`, `bsum_one` (page 7.3.1) and `yield_middle_layers_divisible_by_prime` (page
   9.2.5.3.1), all proved in core Lean.
 - Nothing is checked only numerically; the examples (4! + 1 = 25, 6! + 1 = 721 = 7·103) are decided by Lean.
 

@@ -402,7 +402,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM,Moves.ProofGolf.AMGM.yield_ab
 FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat,Moves.ProofGolf.Fermat.frobenius_by_turn,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat,Moves.ProofGolf.Fermat.little_fermat,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat,Moves.ProofGolf.Fermat.yield_climb_as_power,yes,yes,yes,
-FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat,Moves.ProofGolf.Fermat.yield_groups_of_p,yes,yes,yes,
+FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat,Moves.ProofGolf.Fermat.yield_middle_layers_divisible_by_prime,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3_2__GolfWilson,Moves.ProofGolf.Wilson.alt_layer_by_turn,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3_2__GolfWilson,Moves.ProofGolf.Wilson.wilson_in_moves,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3_3__GolfCRT,Moves.ProofGolf.CRT.crt,yes,yes,yes,

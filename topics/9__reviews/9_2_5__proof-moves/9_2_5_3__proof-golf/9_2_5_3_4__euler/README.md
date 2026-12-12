@@ -16,7 +16,7 @@ core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
 **The result.** 38 lines in all, with the main proof 9, and one new candidate move, **yield fills**: a walk that
 never lands on the same place twice, inside a set with as many places as it has steps, lands on every place. It is a
-global proof, with no cases. The candidate **yield groups of p** got no new use here, so it stays a candidate.
+global proof, with no cases. The candidate **yield middle layers divisible by prime** got no new use here, so it stays a candidate.
 
 ![Euler's theorem as a reshuffle, a = 3, n = 10](figures/euler_shuffle.png)
 

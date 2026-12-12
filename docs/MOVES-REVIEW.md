@@ -24,15 +24,15 @@ calls the move, so "real proofs" says how many of those are real theorems.
 | Candidate | One sentence | Tiny example | Uses (real proofs) |
 |---|---|---|---|
 | view as mirror about half (was flip) | On dial −2, combining with 1 gives 1 − m: a mirror about 1/2 that moves every whole number. | 0 goes to 1, 1 goes to 0, nothing stays put. | 5 (Cantor, Russell) |
-| yield fits | A list with no repeats that sits inside another list is no longer than it. | [3, 1] sits inside [1, 2, 3], so 2 ≤ 3. | 1 (pigeonhole) |
+| yield fits | A list with no repeats that sits inside another list is no longer than it. | [3, 1] sits inside [1, 2, 3], so 2 ≤ 3. | 2 (pigeonhole, and yield fills calls it) |
 | yield shared hole witness pair (was yield shared hole) | More pigeons than holes, so two different pigeons land in one hole. | 2, 7, 11, 15 by remainder mod 3: 2 and 11 share hole 2. | 1 (pigeonhole) |
-| yield groups of p | For p prime, the middle layers of the p-cube come in groups of p. | The 5-cube's layers 5, 10, 10, 5 are all multiples of 5. | 2 (Fermat, Wilson) |
+| yield middle layers divisible by prime (was yield groups of p) | Put p beads in a circle and colour k of them (0 < k < p): since p is prime, each colouring has p different turns, so the C(p, k) colourings split into groups of p. | 5 beads, 2 coloured: 10 colourings, in 2 groups of 5 turns each. | 2 (Fermat, Wilson) |
 | yield lone step witness (was yield lone step) | For coprime m and n there is a step that is 1 on one helix and 0 on the other. | e = 10 is 1 more than a multiple of 3 and a multiple of 5. | 2 (Chinese remainder) |
 | yield zero count by leash | If g stays closer to f than f is to zero, f and g have the same number of zeros inside. | z⁸ and a small nudge of it both have 8 zeros in the disk. | 1 (Rouché counting zeros) |
 | yield link factor | Each link's stretch divides the whole chain's stretch. | The chain of 1 and 2 on dial 1 has stretch 2·3 = 6, and 3 divides it. | 1 (primes) |
 | yield off seam | A number one step behind a multiple of m is never a multiple of m. | 119 = 5·24 − 1, so 5 doesn't divide 119. | 1 (primes) |
 | yield climb as power | For p prime, climbing p times on dial 1 matches x to the power p, mod p. | wpow 1 x p and x^p leave the same remainder mod p. | 1 (Fermat) |
-| yield fills | If times a never lands two places on one spot, it just reshuffles the places. | Times 3 mod 10 sends 1, 3, 7, 9 to 3, 9, 1, 7. | 1 (Euler) |
+| yield fills | If times a never lands two places on one spot, it just reshuffles the places. Now built on yield fits (fits plus the size check the other way). | Times 3 mod 10 sends 1, 3, 7, 9 to 3, 9, 1, 7. | 1 (Euler) |
 | yield above tangent | A power curve like t³ sits above its tangent line, by a square. | Tangent to t³ at 1, read at 2, is 4; the curve is at 8. | 1 (AM–GM for n numbers) |
 
 ## What to look at
@@ -41,8 +41,12 @@ calls the move, so "real proofs" says how many of those are real theorems.
   precise (longer is fine), unique and not generic, so names don't collide as the set grows. "Witness" marks a
   yield that hands back a specific object with its proof (yield minimum witness); a yield that hands back only a
   fact doesn't use it. "View as" (Dec 11, call) marks a move that changes only how something is looked at.
+- Single responsibility (Brennan, Dec 11, call): "I don't want to have these massive functions that are doing too
+  many things." A move that does two jobs is split; a move that repeats another's work calls it (yield fills calls
+  yield fits).
 - Sentences: can each be read without the Lean?
-- Overlaps: yield fits and yield fills (Euler) rest on the same count; fills could be rewritten on fits.
+- Overlaps: yield fits and yield fills (Euler) rest on the same count. Done (Dec 11, his yes): fills is now built on
+  fits, and both names stay for now.
 - Overlaps: view as mirror about half (was flip) is the step in Cantor and Russell; the halting problem uses plain "not". The flip may stand
   as the operation's own move or fold into the diagonal's examples.
 - Overlaps: yield above tangent proves a curve is above a line; yield bound by line (Jensen) averages points that are

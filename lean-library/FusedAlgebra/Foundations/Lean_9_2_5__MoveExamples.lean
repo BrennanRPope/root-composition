@@ -346,9 +346,9 @@ example : ∃ m, (2 ≤ m ∧ m ∣ 119) ∧ ∀ k, k < m → ¬ (2 ≤ k ∧ k 
 example (p : Nat) (hp : CircleOp.Cube.IsPrime p) (x : Int) : CircleOp.Cube.MEq p (wpow 1 x p) (x ^ p) :=
   Moves.ProofGolf.Fermat.yield_climb_as_power hp x
 
--- move: yield groups of p | query | candidate | Moves.ProofGolf.Fermat.yield_groups_of_p
+-- move: yield middle layers divisible by prime | query | candidate | Moves.ProofGolf.Fermat.yield_middle_layers_divisible_by_prime
 example (q j : Nat) (hp : CircleOp.Cube.IsPrime (q + 1)) (hj : j < q) : q + 1 ∣ CircleOp.Cube.layer (q + 1) (j + 1) :=
-  Moves.ProofGolf.Fermat.yield_groups_of_p hp (by omega) (by omega) (CircleOp.Cube.absorb q j)
+  Moves.ProofGolf.Fermat.yield_middle_layers_divisible_by_prime hp (by omega) (by omega) (CircleOp.Cube.absorb q j)
 
 -- move: yield lone step witness | query | candidate | Moves.ProofGolf.CRT.yield_lone_step_witness
 example : ∃ e : Int, CircleOp.Cube.MEq 3 e 1 ∧ CircleOp.Cube.MEq 5 e 0 :=
