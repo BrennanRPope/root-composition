@@ -13,11 +13,11 @@ calls the move, so "real proofs" says how many of those are real theorems.
 
 ## Promoted since 1.0
 
-| Move | One sentence | Tiny example | Uses (real proofs) | Set |
-|---|---|---|---|---|
-| yield loops | If a step goes round a set in loops that all take the same time d, then d divides the size of the set. | Times 9 mod 10 swaps 1 with 9 and 3 with 7: loops of 2, so 2 divides 4. | 2 (Euler by loops, Fermat by necklaces) | 1.1 |
-| yield least | If some number has a property, there is a smallest one, and nothing smaller has it. | The smallest factor of 119 above 1 is 7; nothing from 2 to 6 divides it. | 3 (primes, Euler by loops, Bézout) | 1.2 |
-| yield diagonal miss | A step that changes every value turns a table's diagonal into a row the table doesn't have. | Rows "x·n is odd": flip "x·x is odd" and it differs from row n at column n. | 3 real proofs (Cantor, Russell, halting) | 1.3 |
+| Move | One sentence | Tiny example | Uses (real proofs) | Set | Reviewed |
+|---|---|---|---|---|---|
+| yield loops | If a step goes round a set in loops that all take the same time d, then d divides the size of the set. | Times 9 mod 10 swaps 1 with 9 and 3 with 7: loops of 2, so 2 divides 4. | 2 (Euler by loops, Fermat by necklaces) | 1.1 | approved by Brennan, Dec 11, 2026 (call) |
+| yield least | If some number has a property, there is a smallest one, and nothing smaller has it. | The smallest factor of 119 above 1 is 7; nothing from 2 to 6 divides it. | 3 (primes, Euler by loops, Bézout) | 1.2 | |
+| yield diagonal miss | A step that changes every value turns a table's diagonal into a row the table doesn't have. | Rows "x·n is odd": flip "x·x is odd" and it differs from row n at column n. | 3 real proofs (Cantor, Russell, halting) | 1.3 | |
 
 ## Candidates since 1.0
 
