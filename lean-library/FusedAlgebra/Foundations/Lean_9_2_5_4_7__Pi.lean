@@ -1,0 +1,143 @@
+import FusedAlgebra.Topics.Lean_0_3_2__Pi
+import FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log
+
+/-!
+# π as a number (9.2.5.4.7)
+
+Page 0.3.2 builds Machin's brackets for π from the circle operation over the Gaussian numbers: four steps of
+i/5 and one step back of i/239 land exactly on the 45° ray, and Gregory's sums measure each step. It proves
+the brackets nest. Here they close: the gap after N rounds is at most 20/(4N + 1), so the brackets are one
+number, `pi`, and the 50 places proved there are places of that number.
+-/
+
+namespace Moves.Limits
+
+open Bracket PiCircle Moves.ProofGolf.Alternating
+
+namespace PiNumber
+
+theorem pow_le_one' {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) : ∀ n : Nat, x ^ n ≤ 1
+  | 0 => by simp <;> grind
+  | n + 1 => by
+    have ih := pow_le_one' h0 h1 n
+    have hp : 0 ≤ x ^ n := Rat.pow_nonneg h0
+    rw [Rat.pow_succ]
+    have := Rat.mul_le_mul_of_nonneg_left h1 hp
+    grind
+
+/-- Gregory's k-th term times 2k + 1 is x^(2k+1), at most 1 for 0 ≤ x ≤ 1. -/
+theorem gt_mul_le_one {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) (k : Nat) :
+    gt x k * ((2 * k + 1 : Nat) : Rat) ≤ 1 := by
+  unfold gt
+  have hd : ((2 * k + 1 : Nat) : Rat) ≠ 0 := by
+    have : (0 : Rat) < ((2 * k + 1 : Nat) : Rat) := by exact_mod_cast (by omega : 0 < 2 * k + 1)
+    grind
+  rw [Rat.div_mul_cancel hd]
+  exact pow_le_one' h0 h1 _
+
+/-- One more term of Gregory's sum at an even count adds the term itself. -/
+theorem greg_even_succ (x : Rat) (N : Nat) : greg x (2 * N + 1) = greg x (2 * N) + gt x (2 * N) := by
+  rw [greg, neg_one_pow_even]; grind
+
+/-- The gap of the Machin bracket after N rounds: 16 times one Gregory term at 1/5 plus 4 times one at 1/239. -/
+theorem machin_gap (N : Nat) :
+    machinHi N - machinLo N = 16 * gt (1 / 5) (2 * N) + 4 * gt (1 / 239) (2 * N) := by
+  unfold machinHi machinLo
+  rw [greg_even_succ (1 / 5), greg_even_succ (1 / 239)]
+  grind
+
+/-- So the gap times 4N + 1 is at most 20. -/
+theorem machin_gap_mul_le (N : Nat) : (machinHi N - machinLo N) * ((4 * N + 1 : Nat) : Rat) ≤ 20 := by
+  rw [machin_gap]
+  have hc : ((4 * N + 1 : Nat) : Rat) = ((2 * (2 * N) + 1 : Nat) : Rat) := by congr 1; omega
+  have a := gt_mul_le_one (x := 1 / 5) (by decide +kernel) (by decide +kernel) (2 * N)
+  have b := gt_mul_le_one (x := 1 / 239) (by decide +kernel) (by decide +kernel) (2 * N)
+  rw [hc]
+  grind
+
+end PiNumber
+
+open PiNumber in
+/-- **π** as a number: Machin's brackets from the circle operation over the Gaussian numbers (page 0.3.2),
+    16·(Gregory at 1/5) − 4·(Gregory at 1/239), even sums below and odd sums above. The gap after N rounds is
+    at most 20/(4N + 1), so they close. -/
+def pi : Bracket where
+  lo := machinLo
+  hi := machinHi
+  lo_le_hi := machin_lo_le_hi
+  lo_up n := (machin_nested n).1
+  hi_down n := (machin_nested n).2
+  narrows ε hε := by
+    let N := (20 * ε⁻¹).ceil.toNat
+    have hN : 20 * ε⁻¹ ≤ (N : Rat) := le_ceil_toNat _
+    have hεN : 20 ≤ ε * (N : Rat) := by
+      have := Rat.mul_le_mul_of_nonneg_left hN (Rat.le_of_lt hε)
+      have hm : ε * ε⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
+      grind
+    refine ⟨N, ?_⟩
+    have hg := machin_gap_mul_le N
+    have hc : ((4 * N + 1 : Nat) : Rat) = 4 * (N : Rat) + 1 := by push_cast; rfl
+    rw [hc] at hg
+    have hn := Rat.natCast_nonneg (a := N)
+    apply Classical.byContradiction
+    intro h
+    have hlt : ε < machinHi N - machinLo N := by grind
+    have := Rat.mul_lt_mul_of_pos_right hlt (show (0 : Rat) < 4 * (N : Rat) + 1 by grind)
+    have h3 : 0 ≤ ε * (3 * (N : Rat) + 1) := Rat.mul_nonneg (Rat.le_of_lt hε) (by grind)
+    grind
+
+/-- π to four places, 3.1415 ≤ π ≤ 3.1416, by yield floor and yield bound of limit by every cut. -/
+theorem pi_four_places : ofRat (31415 / 10000) ≤ pi ∧ pi ≤ ofRat (31416 / 10000) := by
+  constructor
+  · apply yield_floor_of_limit_by_every_cut
+    intro m
+    have hs : (31415 / 10000 : Rat) ≤ pi.lo 2 := by show (31415 / 10000 : Rat) ≤ machinLo 2; decide +kernel
+    exact Rat.le_trans hs (pi.lo_le_hi_any 2 m)
+  · apply yield_bound_of_limit_by_every_cut
+    intro m
+    have hu : pi.hi 2 ≤ (31416 / 10000 : Rat) := by show machinHi 2 ≤ (31416 / 10000 : Rat); decide +kernel
+    exact Rat.le_trans (pi.lo_le_hi_any m 2) hu
+
+/-- π to fifty places: the bracket of page 0.3.2 after 22 rounds, now places of the number itself. -/
+theorem pi_fifty_places :
+    ofRat (314159265358979323846264338327950288419716939937510 / 10 ^ 50) ≤ pi ∧
+    pi ≤ ofRat (314159265358979323846264338327950288419716939937511 / 10 ^ 50) := by
+  obtain ⟨hl, hh⟩ := machin_50_digits
+  constructor
+  · apply yield_floor_of_limit_by_every_cut
+    intro m
+    exact Rat.le_trans (Rat.le_of_lt hl) (pi.lo_le_hi_any 22 m)
+  · apply yield_bound_of_limit_by_every_cut
+    intro m
+    exact Rat.le_trans (pi.lo_le_hi_any m 22) (Rat.le_of_lt hh)
+
+/-- A check against cos at two fractions: cos is above 0 at 1.5707 and below 0 at 1.5708, and 2 · 1.5707 ≤ π ≤
+    2 · 1.5708. So cos changes sign where π/2 sits, to four places. A check, not the identity cos (π/2) = 0. -/
+theorem cos_changes_sign_beside_half_pi :
+    ofRat (1 / 1000000) ≤ cos (15707 / 10000) ∧ cos (15708 / 10000) ≤ ofRat (-1 / 1000000) ∧
+    ofRat (2 * (15707 / 10000)) ≤ pi ∧ pi ≤ ofRat (2 * (15708 / 10000)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · apply yield_floor_of_limit_by_every_cut
+    intro m
+    have hs : (1 / 1000000 : Rat) ≤ altSum (cosTerm (15707 / 10000)) (2 * cosStart (15707 / 10000) + 2 * 5) := by
+      decide +kernel
+    have := (cos (15707 / 10000)).lo_le_hi_any 5 m
+    simp only [cos] at this ⊢; rw [ofAlternatingFrom_lo] at this
+    exact Rat.le_trans hs this
+  · apply yield_bound_of_limit_by_every_cut
+    intro m
+    have hu : altSum (cosTerm (15708 / 10000)) (2 * cosStart (15708 / 10000) + (2 * 5 + 1)) ≤ (-1 / 1000000 : Rat) := by
+      decide +kernel
+    have := (cos (15708 / 10000)).lo_le_hi_any m 5
+    simp only [cos] at this ⊢; rw [ofAlternatingFrom_hi] at this
+    exact Rat.le_trans this hu
+  · apply yield_floor_of_limit_by_every_cut
+    intro m
+    have hs : (2 * (15707 / 10000) : Rat) ≤ pi.lo 2 := by show (2 * (15707 / 10000) : Rat) ≤ machinLo 2; decide +kernel
+    exact Rat.le_trans hs (pi.lo_le_hi_any 2 m)
+  · apply yield_bound_of_limit_by_every_cut
+    intro m
+    have hu : pi.hi 2 ≤ (2 * (15708 / 10000) : Rat) := by show machinHi 2 ≤ (2 * (15708 / 10000) : Rat); decide +kernel
+    exact Rat.le_trans (pi.lo_le_hi_any m 2) hu
+
+end Moves.Limits

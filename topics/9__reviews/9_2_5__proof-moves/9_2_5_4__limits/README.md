@@ -88,6 +88,7 @@ the facts about e are stated about the number itself.
 - **The series product: done Dec 12, 2026** on [9.2.5.4.4](9_2_5_4_4__series-product/README.md): exp (a + b) = exp a · exp b and exp x · exp (−x) = 1.
 - **sin, and cos² + sin² = 1: done Dec 12, 2026** on [9.2.5.4.5](9_2_5_4_5__sin/README.md).
 - **log for every fraction y > 0: done Dec 12, 2026** on [9.2.5.4.6](9_2_5_4_6__log/README.md), one series past 2 and below 1.
+- **π as a number: done Dec 12, 2026** on [9.2.5.4.7](9_2_5_4_7__pi/README.md): the Machin brackets of page 0.3.2 close.
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions

@@ -662,6 +662,14 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.log_one_equal_zero	pro
 FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.log_ten_four_places	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.log_two_four_places	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.one_sub_inv_le_log	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi	Moves.Limits.PiNumber.greg_even_succ	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi	Moves.Limits.PiNumber.gt_mul_le_one	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi	Moves.Limits.PiNumber.machin_gap	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi	Moves.Limits.PiNumber.machin_gap_mul_le	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi	Moves.Limits.PiNumber.pow_le_one'	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi	Moves.Limits.cos_changes_sign_beside_half_pi	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi	Moves.Limits.pi_fifty_places	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi	Moves.Limits.pi_four_places	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.Bracket.hi_anti	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.Bracket.hi_down	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.Bracket.le_refl	propext, Classical.choice, Quot.sound
