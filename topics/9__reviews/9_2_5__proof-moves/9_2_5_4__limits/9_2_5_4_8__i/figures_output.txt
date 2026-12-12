@@ -1,0 +1,5 @@
+1 + q∘q = (1 + q)^2 >= 0 for q in -4..2 step 0.1: ok (never -1, so q∘q never -2)
+quarter turn steps (cw n, sw n) to (cw (n+1), sw (n+1)) for n = 0..7: ok
+sum of 30 terms of exp at i*3.1416: re = -1.0000000000, im = -0.0000073464
+sum of 30 terms of exp at i*3.1415: re = -0.9999999957, im = 0.0000926536
+wrote figures/i.png

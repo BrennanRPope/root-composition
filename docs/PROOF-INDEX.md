@@ -4,7 +4,7 @@
 
 **Rule.** Check this index before suggesting or starting a proof, and add a row (or update one) in the same push whenever a proof lands. When a proof is rewritten in moves, fill its `moves` column and its `moves version` (the rules version below).
 
-**Counts.** 667 rows: 561 places in core Lean or on pages, 106 Mathlib ports; 62 rows written in moves; 80 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Counts.** 669 rows: 563 places in core Lean or on pages, 106 Mathlib ports; 64 rows written in moves; 80 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
 ## Rules versions
 
@@ -87,6 +87,8 @@ The move set of Root Composition Language (RCL, working name), the rules a proof
 | cos² + sin² = 1 (from the series) | [Lean_9_2_5_4_5__Sin.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_5__Sin.lean) | limits 9.2.5.4.5 | 2.0 + yield equal by close points at every step |
 | log y ≤ y − 1 and 1 − 1/y ≤ log y (every y > 0) | [Lean_9_2_5_4_6__Log.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_6__Log.lean) | limits 9.2.5.4.6 | 2.0 + yield bound of limit by every cut, yield floor of limit by every cut |
 | π as one number (Machin brackets close) | [Lean_9_2_5_4_7__Pi.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_7__Pi.lean) | limits 9.2.5.4.7 | 2.0 + yield bound of limit by every cut, yield floor of limit by every cut |
+| i² = −1 from the sign patterns of cos and sin | [Lean_9_2_5_4_8__I.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_8__I.lean) | limits 9.2.5.4.8 | 2.0 |
+| Euler's formula e^(it) = cos t + i sin t | [Lean_9_2_5_4_8__I.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_8__I.lean) | limits 9.2.5.4.8 | 2.0 |
 
 ## Proved more than once
 
@@ -788,6 +790,8 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | cos² + sin² = 1 (from the series) | square the cos and sin series and add: on each diagonal i + j = N the pairs carry one sign cw N · (−1)ⁱ, so the diagonal is a term of exp (−1 + 1) = exp 0 and cancels past N = 0; the corners shrink by 2 · (2\|t\|)ᴹ/M!; no complex numbers; in moves: yield equal by close points at every step | [Lean_9_2_5_4_5__Sin.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_5__Sin.lean)<br>[9_2_5_4_5__sin](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_5__sin/README.md) | `diag_cos_sin`, `cos_sin_gap_le`, `cos_sq_add_sin_sq_equal_one` | limits 9.2.5.4.5 |  |
 | log y ≤ y − 1 and 1 − 1/y ≤ log y (every y > 0) | log y = 2(z + z³/3 + …), z = (y − 1)/(y + 1), one series for every y > 0; above y = 1 every cut is under 2z/(1 − z²) ≤ y − 1, below it under 2z ≤ y − 1; the lower bound is the upper bound for 1/y turned over; in moves: yield bound of limit by every cut, yield floor of limit by every cut | [Lean_9_2_5_4_6__Log.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_6__Log.lean)<br>[9_2_5_4_6__log](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_6__log/README.md) | `log_le_sub_one`, `one_sub_inv_le_log`, `log_inv_equal_neg` | limits 9.2.5.4.6 |  |
 | π as one number (Machin brackets close) | the Machin brackets of page 0.3.2 (16·Gregory at 1/5 − 4·Gregory at 1/239, even sums below, odd above) close: gap = 16·gt(1/5) + 4·gt(1/239) ≤ 20/(4N + 1); π to 50 places as a number; in moves: yield floor and yield bound of limit by every cut | [Lean_9_2_5_4_7__Pi.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_7__Pi.lean)<br>[9_2_5_4_7__pi](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_7__pi/README.md) | `machin_gap_mul_le`, `pi_four_places`, `pi_fifty_places` | limits 9.2.5.4.7 |  |
+| i² = −1 from the sign patterns of cos and sin | the quarter turn (x, y) ↦ (−y, x) steps (cos's sign, sin's sign); i = (0, 1), i·i = −1, iⁿ = (cw n, sw n); on the line no fraction q has q ∘ q = −2 | [Lean_9_2_5_4_8__I.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_8__I.lean)<br>[9_2_5_4_8__i](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_8__i/README.md) | `no_fraction_halves_the_half_turn`, `quarter_turn_twice`, `quarter_turn_steps_the_patterns`, `i_squared_equal_neg_one`, `i_pow_equal_signs` | limits 9.2.5.4.8 |  |
+| Euler's formula e^(it) = cos t + i sin t | exp's series at i·t splits term by term into cos t's and sin t's terms; its sums land in the brackets of cos t and sin t; e^(iπ) ≈ −1 checked at 3.1415 and 3.1416 | [Lean_9_2_5_4_8__I.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_8__I.lean)<br>[9_2_5_4_8__i](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_8__i/README.md) | `expITerm_parts`, `expISum_parts`, `exp_i_t_lands_in_cos_sin`, `exp_i_pi_four_places` | limits 9.2.5.4.8 |  |
 
 ### Mathlib builds (lean-library-mathlib)
 

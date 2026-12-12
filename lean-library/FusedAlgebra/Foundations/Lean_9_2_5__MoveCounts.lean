@@ -13,8 +13,8 @@ namespace Moves.TryMoves
 
 /-- (move, the tactic tried for it, uses), most used first. -/
 def moveTable : List (String × String × Nat) := [
-  ("yield floor of limit by every cut [query]", "first | (apply Moves.Limits.Bracket.yield_floor_of_limit_by_every_cut <;> first | assumption | grind) | (rw [Moves.Limits.Bracket.yield_floor_of_limit_by_every_cut] <;> grind)", 20),
-  ("yield bound of limit by every cut [query]", "first | (apply Moves.Limits.Bracket.yield_bound_of_limit_by_every_cut <;> first | assumption | grind) | (rw [Moves.Limits.Bracket.yield_bound_of_limit_by_every_cut] <;> grind)", 19),
+  ("yield floor of limit by every cut [query]", "first | (apply Moves.Limits.Bracket.yield_floor_of_limit_by_every_cut <;> first | assumption | grind) | (rw [Moves.Limits.Bracket.yield_floor_of_limit_by_every_cut] <;> grind)", 23),
+  ("yield bound of limit by every cut [query]", "first | (apply Moves.Limits.Bracket.yield_bound_of_limit_by_every_cut <;> first | assumption | grind) | (rw [Moves.Limits.Bracket.yield_bound_of_limit_by_every_cut] <;> grind)", 22),
   ("lift [camera]", "first | (apply Moves.lift_compose <;> first | assumption | grind) | (rw [Moves.lift_compose] <;> grind)", 18),
   ("stretch [query]", "first | (apply Moves.stretch_lift <;> first | assumption | grind) | (rw [Moves.stretch_lift] <;> grind) | (apply Moves.stretch_comp <;> first | assumption | grind) | (rw [Moves.stretch_comp] <;> grind)", 17),
   ("yield equal by shared point at every step [query]", "first | (apply Moves.Limits.Bracket.yield_equal_by_shared_point_at_every_step <;> first | assumption | grind) | (rw [Moves.Limits.Bracket.yield_equal_by_shared_point_at_every_step] <;> grind)", 15),

@@ -4,6 +4,8 @@
 
 > **Names:** some words or symbols on this page (mult-add, wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
+The same i found a second way, as the step cos's and sin's sign patterns take, with e^(it) = cos t + i sin t on brackets of fractions: [9.2.5.4.8](../../../9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_8__i/README.md), Dec 12, 2026.
+
 **Verdict.** In classical physics i is always removable shorthand. It stands for one of four things: a quarter turn, an oriented area, a flipped signature (time measured as an angle), or the fact that causes come before effects. Only in quantum composition is i essential. Composite systems need complex numbers to be described by local measurements (local tomography), and 2021–22 experiments rule out real-number quantum theory, though that is still argued in 2026.
 
 In the dial picture:

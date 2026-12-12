@@ -670,6 +670,20 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi	Moves.Limits.PiNumber.pow_le_one'	pr
 FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi	Moves.Limits.cos_changes_sign_beside_half_pi	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi	Moves.Limits.pi_fifty_places	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi	Moves.Limits.pi_four_places	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.i_equal_turn_of_one	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.i_pow_equal_signs	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.i_squared_equal_neg_one	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.mul_i_equal_quarter_turn	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.mul_on_the_line	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.quarter_turn_four	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.quarter_turn_keeps_length	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.quarter_turn_steps_the_patterns	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.quarter_turn_twice	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.expISum_parts	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.expITerm_parts	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.exp_i_pi_four_places	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.exp_i_t_lands_in_cos_sin	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.no_fraction_halves_the_half_turn	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.Bracket.hi_anti	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.Bracket.hi_down	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.Bracket.le_refl	propext, Classical.choice, Quot.sound
