@@ -43,6 +43,8 @@ import FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops
 import FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor
 import FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole
 import FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM
+import FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung
+import FusedAlgebra.Foundations.Lean_9_2_5_3_14__GolfAlternating
 
 namespace Moves.Examples
 
@@ -380,5 +382,12 @@ example : ∃ p ∈ [2, 7, 11, 15], ∃ q ∈ [2, 7, 11, 15], p ≠ q ∧ p % 3 
 
 -- move: yield above tangent | query | candidate | Moves.ProofGolf.AMGM.yield_above_tangent
 example : (1 : Rat) ^ 2 * ((2 + 1) * 2 - 2 * 1) ≤ 2 ^ (2 + 1) := Moves.ProofGolf.AMGM.yield_above_tangent (by decide) (by decide) 2
+
+-- move: yield bases ordered like powers | query | candidate | Moves.ProofGolf.Young.yield_bases_ordered_like_powers
+example : (2 : Rat) ≤ 3 := Moves.ProofGolf.Young.yield_bases_ordered_like_powers (by decide) (by decide) 1 (by decide)
+
+-- move: yield alternating tail between zero and first term | query | candidate | Moves.ProofGolf.Alternating.yield_alternating_tail_between_zero_and_first
+example : 0 ≤ Moves.ProofGolf.Alternating.altSum (fun _ => 1) 3 ∧ Moves.ProofGolf.Alternating.altSum (fun _ => 1) 3 ≤ 1 :=
+  Moves.ProofGolf.Alternating.yield_alternating_tail_between_zero_and_first 3 (fun _ => 1) (fun _ => by decide) (fun _ => Rat.le_refl)
 
 end Moves.Examples

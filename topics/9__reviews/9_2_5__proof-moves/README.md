@@ -696,8 +696,9 @@ separate from the repo's release version:
 - **1.3** (Dec 11): yield diagonal miss (renamed yield diagonal missing row witness on Brennan's review, Dec 11, 2026) promoted, after three famous results used it (Cantor's theorem, Russell's
   paradox and the halting problem, pages 9.2.5.3.8, 9.2.5.3.9 and 9.2.5.3.11).
 - **next**: candidates since 1.0 not yet promoted (yield zero count by leash, yield link factor, yield
-  off seam, yield climb as power, yield prime divides combination count, yield lone step witness, yield fills, view as mirror about half, yield fits,
-  yield shared hole witness pair, yield above tangent), waiting for a promotion.
+  off seam, yield climb as power, yield prime divides combination count, yield lone step witness, yield fills, view as mirrored, yield fits,
+  yield shared hole witness pair, yield above tangent, yield bases ordered like powers, yield alternating tail
+  between zero and first term), waiting for a promotion.
 
 Each proof written in moves carries the version it was written under in the
 [proof index](../../../docs/PROOF-INDEX.md#rules-versions), with any candidates it leans on after a +. Moves promoted and candidates added since 1.0 wait for Brennan's review in [docs/MOVES-REVIEW.md](../../../docs/MOVES-REVIEW.md). The list,
@@ -806,6 +807,8 @@ camera or its helix while the proof is written.
 | yield fills | query | candidate | 1 | 0 | the operation alone | `example : ([3, 9, 1, 7] : List Nat).Perm [1, 3, 7, 9] := Moves.ProofGolf.Euler.yield_fills (by decide) (by decide) (by decide) (by decide)` |
 | yield shared hole witness pair | query | candidate | 1 | 2 | yield fits, yield root of zero | `example : ∃ p ∈ [2, 7, 11, 15], ∃ q ∈ [2, 7, 11, 15], p ≠ q ∧ p % 3 = q % 3 := Moves.ProofGolf.Pigeonhole.yield_shared_hole_witness_pair (n := 3) (by decide) (· % 3) (by decide) (by decide)` |
 | yield above tangent | query | candidate | 1 | 0 | the operation alone | `example : (1 : Rat) ^ 2 * ((2 + 1) * 2 - 2 * 1) ≤ 2 ^ (2 + 1) := Moves.ProofGolf.AMGM.yield_above_tangent (by decide) (by decide) 2` |
+| yield bases ordered like powers | query | candidate | 1 | 0 | the operation alone | `example : (2 : Rat) ≤ 3 := Moves.ProofGolf.Young.yield_bases_ordered_like_powers (by decide) (by decide) 1 (by decide)` |
+| yield alternating tail between zero and first term | query | candidate | 1 | 0 | the operation alone | `example : 0 ≤ Moves.ProofGolf.Alternating.altSum (fun _ => 1) 3 ∧ Moves.ProofGolf.Alternating.altSum (fun _ => 1) 3 ≤ 1 := Moves.ProofGolf.Alternating.yield_alternating_tail_between_zero_and_first 3 (fun _ => 1) (fun _ => by decide) (fun _ => Rat.le_refl)` |
 | by_numbers | camera | tactic | 0 | 1 | circ_ac, lift | `example (k a b c : Int) : lift k a ⊚ lift k b ⊚ lift k c = lift k c ⊚ lift k b ⊚ lift k a := by by_numbers` |
 | swap_middle | camera | shortcut | 0 | 2 | lift, regroup, swap | `example (k a b c d : Int) : (lift k a ⊚ lift k b) ⊚ (lift k c ⊚ lift k d) = (lift k a ⊚ lift k c) ⊚ (lift k b ⊚ lift k d) := swap_middle k a b c d` |
 | shrink | query | move | 0 | 3 | lift, stretch, stretch_compose | `example (k a a' : Int) (h : circK k a a' = 0) : stretch (lift k a) * stretch (lift k a') = 1 := shrink_undo h` |

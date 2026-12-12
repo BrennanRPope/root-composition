@@ -83,6 +83,8 @@ def moveTable : List (String × String × Nat) := [
   ("yield fills [query]", "first | (apply Moves.ProofGolf.Euler.yield_fills <;> first | assumption | grind) | (rw [Moves.ProofGolf.Euler.yield_fills] <;> grind)", 1),
   ("yield shared hole witness pair [query]", "first | (apply Moves.ProofGolf.Pigeonhole.yield_shared_hole_witness_pair <;> first | assumption | grind) | (rw [Moves.ProofGolf.Pigeonhole.yield_shared_hole_witness_pair] <;> grind)", 1),
   ("yield above tangent [query]", "first | (apply Moves.ProofGolf.AMGM.yield_above_tangent <;> first | assumption | grind) | (rw [Moves.ProofGolf.AMGM.yield_above_tangent] <;> grind)", 1),
+  ("yield bases ordered like powers [query]", "first | (apply Moves.ProofGolf.Young.yield_bases_ordered_like_powers <;> first | assumption | grind) | (rw [Moves.ProofGolf.Young.yield_bases_ordered_like_powers] <;> grind)", 1),
+  ("yield alternating tail between zero and first term [query]", "first | (apply Moves.ProofGolf.Alternating.yield_alternating_tail_between_zero_and_first <;> first | assumption | grind) | (rw [Moves.ProofGolf.Alternating.yield_alternating_tail_between_zero_and_first] <;> grind)", 1),
   ("by_numbers [camera]", "(by_numbers <;> grind)", 0),
   ("swap_middle [camera]", "first | (apply Moves.swap_middle <;> first | assumption | grind) | (rw [Moves.swap_middle] <;> grind)", 0),
   ("shrink [query]", "first | (apply Moves.shrink_undo <;> first | assumption | grind) | (rw [Moves.shrink_undo] <;> grind)", 0),

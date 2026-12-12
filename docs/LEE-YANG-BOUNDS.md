@@ -1,0 +1,63 @@
+# The bounds the Lee–Yang hand proofs need
+
+**What this is.** A short list of the size bounds that the two Lee–Yang hand proofs lean on, each in plain words with
+the known inequality it most likely rests on, and whether it is in moves (Root Composition Language) yet. It is the
+map for bound proof golf: build these as moves first, then write Lee–Yang itself in the language. Status: working
+list, Dec 12, 2026. Parents: [proof golf (9.2.5.3)](../topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/README.md)
+and the Lee–Yang work on the
+[shape-dial survey (2.2.5, section N3)](../topics/2__shapes/2_2_5__shape-dial-survey/README.md).
+
+*Dec 11, 2026, 9:37 to 9:40 PM CT.* Brennan, on a call, relayed: "I want to prove it with the new language, Root
+Composition Language"; "if there's something that's keeping it from[,] we know what it is. We know now how to prove
+it ... in regular math"; "I think we're gonna have to build it up from proving different things, the pieces, from
+other proofs." The ordinary-math proof is the reference; anything the language can't say is a gap in the language,
+listed at the end.
+
+The two halves meet at roundness p = 4: the Gamma-centre bound for p ≥ 4 and the Kummer leash for 1 < p ≤ 4. Both
+are checked numerically; each still has hand steps open (see the survey page). Nothing here restarts them.
+
+## The p ≥ 4 half (the Gamma centre and the steepest path)
+
+| Bound, in plain words | Likely rests on | In moves? |
+|---|---|---|
+| The peak: the integrand's high point, times the width of its bump, is at most the full size. | Stirling's formula with an explicit remainder (Robbins, 1955) | no; needs Gamma |
+| Stretch backward: along the exact steepest path the step length is at most 1. | Steepest-descent path bounds (Olver, *Asymptotics and Special Functions*, ch. 4; Boyd, 1994) | no |
+| Stretch forward: the step length is at most 1 + √(1 + 1/q)·σ. | Same as above | no |
+| Tails: the far ends add at most e^(−x), because log(1 + x) ≤ x. | The tangent line of log (concavity) | partly: **yield above tangent** is the same tangent-line move for powers |
+| Adding the pieces of the path: the whole is at most the sum of the parts. | Triangle inequality | yes, squared form ([proof index](PROOF-INDEX.md), row "triangle inequality") |
+| Splitting a product of a power and a fast-falling term into two bounded terms. | Young's inequality | **yes**: [9.2.5.3.13](../topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_13__young/README.md), Dec 12 |
+
+## The 1 < p ≤ 4 half (the Kummer leash)
+
+| Bound, in plain words | Likely rests on | In moves? |
+|---|---|---|
+| The weight ratio only grows, so the leash only tightens. | Convexity: sinh(z)/z increases | no |
+| Near the middle, cos is squeezed between two cuts of its Taylor series. | Alternating series estimate (Leibniz) | **yes** for every finite cut: [9.2.5.3.14](../topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_14__alternating/README.md), Dec 12 |
+| The far bound: each end is at most its own size. | Triangle inequality | yes, squared form |
+| Near p = 1: the error of the first terms is small. | Watson's lemma, with its error term | no |
+| A floor under the total: the big part minus the small part. | Reverse triangle inequality, \|M₁\| − \|M₀\| ≤ \|M\| | no; one line from the triangle inequality |
+| The end pieces in closed form. | Beta-function moments | no; needs Gamma |
+
+## Bounds used along the way
+
+| Bound | Why | In moves? |
+|---|---|---|
+| AM–GM for n numbers | Underneath Young's inequality | yes: [9.2.5.3.12](../topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_12__am-gm/README.md) (yield above tangent) |
+| Undoing a power keeps order | The last step of any bound proved on powers | yes: candidate **yield bases ordered like powers** (9.2.5.3.13) |
+| Cauchy–Schwarz | Splitting an integral of a product | yes, plane case ([proof index](PROOF-INDEX.md)) |
+
+## Gaps in the language
+
+- **No exp, log, cos or Gamma.** The moves work over fractions in core Lean, which has no real numbers. Every bound
+  above that names one of these can only be proved for its polynomial shadow: every finite cut of the series, at
+  rational points. Going from "every cut" to "the function" needs a limit, which the language does not have yet.
+  This is the main gap, and it sits under the peak bound, the stretch bounds, the tails and the Beta moments.
+- **No integrals.** The bounds are on integrals along a path. Over the fractions the closest thing is a finite sum
+  (a Riemann sum); the step to the integral is the same missing limit.
+- **The steepest path itself** is defined by an equation with exp in it; without exp the path is not a thing the
+  language can name.
+
+## Known vs new
+
+Every bound on this list is known math (sources in the tables). What is ours: sorting them by what the two Lee–Yang
+halves need, and proving them as moves. No claim here is new.

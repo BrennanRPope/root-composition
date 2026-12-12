@@ -34,6 +34,8 @@ calls the move, so "real proofs" says how many of those are real theorems.
 | yield climb as power | For p prime, climbing p times on dial 1 matches x to the power p, mod p. | wpow 1 x p and x^p leave the same remainder mod p. | 1 (Fermat) |  |
 | yield fills | If times a never lands two places on one spot, it just reshuffles the places. Now built on yield fits (fits plus the size check the other way). | Times 3 mod 10 sends 1, 3, 7, 9 to 3, 9, 1, 7. | 1 (Euler) |  |
 | yield above tangent | A power curve like t³ sits above its tangent line, by a square. | Tangent to t³ at 1, read at 2, is 4; the curve is at 8. | 1 (AM–GM for n numbers) |  |
+| yield bases ordered like powers | Two numbers that are not negative are in the same order as their equal powers. Interface: takes u, v ≥ 0, a power N + 1 and u^(N+1) ≤ v^(N+1); returns u ≤ v. Familiar name: taking a root keeps order. | 2² = 4 ≤ 9 = 3², so 2 ≤ 3. Needs both not negative: 3² ≤ (−4)², yet 3 is not ≤ −4. | 1 (Young's inequality) |  |
+| yield alternating tail between zero and first term | A sum of shrinking terms with alternating signs, a₀ − a₁ + a₂ − …, stays between 0 and its first term. Interface: takes a sequence a with every aᵢ ≥ 0 and aᵢ₊₁ ≤ aᵢ, and a length n; returns 0 ≤ a₀ − a₁ + … ± aₙ₋₁ ≤ a₀. Familiar name: Leibniz's alternating series estimate. Cut anywhere, the rest of the sum lies between 0 and the first term left out (`altSum_bracket`). | 1 − 1/2 + 1/3 = 5/6, between 0 and 1. | 1 (the bracket on its own page; aimed at the Lee–Yang cosine cut-offs) |  |
 
 ## What to look at
 
