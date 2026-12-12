@@ -53,7 +53,7 @@ COLUMNS = [
         ("clamp / saturate", "same as CHECK (stay in [0, 1])", TRY),
         ("slerp", "fractional climb on the helix", TRY),
         ("dFdx / dFdy", "dual numbers, jets", HAVE),
-        ("swizzle", "swizzle: swap the parts (conjugate)", TRY),
+        ("swizzle", "swizzle: swap the parts (mirror in y = x)", TRY),
     ]),
 ]
 

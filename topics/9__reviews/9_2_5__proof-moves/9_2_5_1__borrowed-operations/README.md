@@ -86,7 +86,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 | clamp / saturate | keep a value in a range | same as CHECK: a chance stays in [0, 1] under dial −1 | yes, with CHECK |
 | slerp | interpolate along a rotation, at a constant rate | a fractional climb: slope to the power t along the helix | maybe: needs powers and logs (Mathlib) |
 | dFdx / dFdy | derivatives across the screen | dual numbers (dial 0) and the jet solver ([7.2.9](../../../7__pure-math/7_2_9__jet-solver/README.md)) | have |
-| swizzle | pick or reorder parts of a vector (v.yx) | read the parts of a multi-part number (quaternions, the four-part join) | first marked no (notation only); kept as the candidate **swizzle**: swap the parts, the conjugate |
+| swizzle | pick or reorder parts of a vector (v.yx) | read the parts of a multi-part number (quaternions, the four-part join) | first marked no (notation only); kept as the candidate **swizzle**: swap the parts, so (3, 4) becomes (4, 3), the mirror across the line y = x. It is not the conjugate, which gives (3, −4); on a complex number swizzle is i times the conjugate |
 
 ## Worth trying first
 
@@ -249,7 +249,7 @@ keep needing.
 |---|---|---|
 | perspective divide | divide by depth, so far things look smaller | **set the stretch aside** (perspective to orthographic) and **defer** (divide once, at the end) |
 | normalize | scale a vector to length 1 | **set the stretch aside** |
-| dot product | how far two vectors point the same way | the real part of z times the conjugate of w (**split**, **swizzle**) |
+| dot product | how far two vectors point the same way | the real part of z times the conjugate of w (**split** and the conjugate, not **swizzle**) |
 | quaternions | turns in 3-D | the number systems and the four-part join ([0.4.4.1](../../../0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md)) |
 | scene graph (Three.js parent and child objects) | an object's place is its parent's place, then its own move | a **fold** of lifts down the path from the root |
 | translate, rotate, scale (TRS) | take a transform apart into simple pieces | **read** (the shift) and **stretch** (the scale) |
