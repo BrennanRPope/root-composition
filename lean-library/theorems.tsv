@@ -204,7 +204,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.turnSum_whole	prope
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.unwrap	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.unwrap_step	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.unwrap_walk	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.zoom	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.view_as_scaled	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.bracket	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.decline_none	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.decline_some	propext, Classical.choice, Quot.sound
@@ -282,6 +282,12 @@ FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.order_gap_dia
 FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.stretch_chain	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.swap_across	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross	Moves.Borrowed.swap_across_dials	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__ViewAsMirror	Moves.Borrowed.dotParts_slide	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__ViewAsMirror	Moves.Borrowed.view_as_mirrored_diagonal_is_swizzle	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__ViewAsMirror	Moves.Borrowed.view_as_mirrored_floor	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__ViewAsMirror	Moves.Borrowed.view_as_mirrored_half_is_flip	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__ViewAsMirror	Moves.Borrowed.view_as_mirrored_keeps_mirror	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__ViewAsMirror	Moves.Borrowed.view_as_mirrored_twice	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Brouwer	Moves.Brouwer.brouwer	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Brouwer	Moves.Brouwer.pos_of_ne	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Brouwer	Moves.Brouwer.rim_inward	propext, Classical.choice, Quot.sound

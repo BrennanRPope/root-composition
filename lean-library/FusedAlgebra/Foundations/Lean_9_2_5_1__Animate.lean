@@ -42,9 +42,12 @@ variable {R : Type} [CommSemiring R]
 theorem slide_by_stretch (k a b : R) : circK k a b = b + a * (1 + k * b) := by
   unfold circK; grind
 
-/-- **zoom** (Three.js `PerspectiveCamera.zoom`): scaling both values by s and the dial by 1/s scales the result by s.
-    The same fact as `dial_rescale` (5.5.2) and `zoom_num` (2.2.8), restated here as a move. -/
-theorem zoom (k k' s a b : R) (h : k' * s = k) : s * circK k a b = circK k' (s * a) (s * b) := by
+/-- **view as scaled** (candidate; was **zoom**, renamed on Brennan's review, Dec 12, 2026): scaling both values by s and
+    the dial by 1/s scales the result by s; s is the parameter. This is the camera **zoom** of Three.js
+    (`PerspectiveCamera.zoom`, `Object3D.scale`), so a reader looking for zoom can map it onto this move: zooming by s is
+    `view_as_scaled k (k / s) s`. The same fact as `dial_rescale` (5.5.2) and `zoom_num` (2.2.8), restated here as a
+    move. -/
+theorem view_as_scaled (k k' s a b : R) (h : k' * s = k) : s * circK k a b = circK k' (s * a) (s * b) := by
   unfold circK; rw [← h]; grind
 
 end Slide

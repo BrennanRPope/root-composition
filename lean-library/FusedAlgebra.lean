@@ -34,6 +34,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops
 import FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces
 import FusedAlgebra.Foundations.Lean_9_2_5_3_7__GolfBezout
 import FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor
+import FusedAlgebra.Foundations.Lean_9_2_5_1__ViewAsMirror
 import FusedAlgebra.Foundations.Lean_9_2_5_3_9__GolfRussell
 import FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole
 import FusedAlgebra.Foundations.Lean_9_2_5_3_11__GolfHalting

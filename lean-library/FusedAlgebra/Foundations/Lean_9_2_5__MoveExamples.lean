@@ -26,6 +26,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
 import FusedAlgebra.Foundations.Lean_9_2_5__TryMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
+import FusedAlgebra.Foundations.Lean_9_2_5_1__ViewAsMirror
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Animate
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Curves
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
@@ -244,14 +245,16 @@ example (f : Aff Rat) (c x : Rat) (h : solveOpt f c = some x) : f.apply x = c :=
 example (k : Int) (s : Nat → Int) (m n : Nat) : unroll k s (m + n) = circK k (unroll k s m) (unroll k (fun i => s (m + i)) n) :=
   unroll_add k s m n
 
--- move: swizzle | camera | candidate | Moves.Borrowed.swizzle_twice, Moves.Borrowed.swizzle_size, Moves.Borrowed.swizzle_cmul, def:swizzle
-example (z w : Rat × Rat) : swizzle (cmul z w) = cmul (swizzle z) (conj w) := swizzle_cmul z w
+-- move: view as mirrored | camera | candidate | Moves.Borrowed.view_as_mirrored_keeps_mirror, Moves.Borrowed.view_as_mirrored_twice, Moves.Borrowed.view_as_mirrored_diagonal_is_swizzle, Moves.Borrowed.view_as_mirrored_half_is_flip, Moves.Borrowed.view_as_mirrored_floor, def:view_as_mirrored, Moves.Borrowed.swizzle_twice, Moves.Borrowed.swizzle_size, Moves.Borrowed.swizzle_cmul, def:swizzle, Moves.ProofGolf.Cantor.view_as_mirror_about_half, Moves.ProofGolf.Cantor.view_as_mirror_about_half_moves
+example (a b d : Rat) : Moves.Borrowed.view_as_mirrored (Moves.Borrowed.tripleParts 0 0 1) 0 (Moves.Borrowed.tripleParts a b d) =
+    Moves.Borrowed.tripleParts a b (-d) :=
+  Moves.Borrowed.view_as_mirrored_floor a b d
 
 -- move: slide | camera | candidate | Moves.Animate.slide_by_stretch, Moves.Animate.slide_to_wall
 example (k a b : Int) : circK k a b = b + a * (1 + k * b) := slide_by_stretch k a b
 
--- move: zoom | camera | candidate | Moves.Animate.zoom
-example (a b : Int) : 2 * circK 6 a b = circK 3 (2 * a) (2 * b) := zoom 6 3 2 a b (by decide)
+-- move: view as scaled | camera | candidate | Moves.Animate.view_as_scaled
+example (a b : Int) : 2 * circK 6 a b = circK 3 (2 * a) (2 * b) := view_as_scaled 6 3 2 a b (by decide)
 
 -- move: unwrap | camera | candidate | Moves.Animate.unwrap, Moves.Animate.unwrap_walk, def:shortStep
 example : shortStep 12 (13 % 12 - 11 % 12) = 13 - 11 := unwrap (by decide) (by decide)
@@ -366,7 +369,7 @@ example : 2 ∣ ([1, 3, 7, 9] : List Nat).length :=
 -- move: yield diagonal missing row witness | query | move | Moves.ProofGolf.Cantor.yield_diagonal_missing_row_witness
 example : ∀ n : Nat, (fun x : Nat => x * n % 2 == 1) ≠ fun x => !(x * x % 2 == 1) := Moves.ProofGolf.Cantor.yield_diagonal_missing_row_witness (fun n x => x * n % 2 == 1) _ (by decide)
 
--- move: view as mirror about half | camera | candidate | Moves.ProofGolf.Cantor.view_as_mirror_about_half, Moves.ProofGolf.Cantor.view_as_mirror_about_half_moves
+-- view as mirror about half: merged into view as mirrored above (Brennan, Dec 12, 2026)
 example : CircleOp.circK (-2) (0 : Int) 1 = 1 ∧ CircleOp.circK (-2) (1 : Int) 1 = 0 := by decide
 
 -- move: yield fits | query | candidate | Moves.ProofGolf.Pigeonhole.yield_fits

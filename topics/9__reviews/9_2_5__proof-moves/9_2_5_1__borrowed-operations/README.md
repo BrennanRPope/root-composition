@@ -86,7 +86,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 | clamp / saturate | keep a value in a range | same as CHECK: a chance stays in [0, 1] under dial −1 | yes, with CHECK |
 | slerp | interpolate along a rotation, at a constant rate | a fractional climb: slope to the power t along the helix | maybe: needs powers and logs (Mathlib) |
 | dFdx / dFdy | derivatives across the screen | dual numbers (dial 0) and the jet solver ([7.2.9](../../../7__pure-math/7_2_9__jet-solver/README.md)) | have |
-| swizzle | pick or reorder parts of a vector (v.yx) | read the parts of a multi-part number (quaternions, the four-part join) | first marked no (notation only); kept as the candidate **swizzle**: swap the parts, so (3, 4) becomes (4, 3), the mirror across the line y = x. It is not the conjugate, which gives (3, −4); on a complex number swizzle is i times the conjugate |
+| swizzle | pick or reorder parts of a vector (v.yx) | read the parts of a multi-part number (quaternions, the four-part join) | first marked no (notation only); kept as the candidate **swizzle**: swap the parts, so (3, 4) becomes (4, 3), the mirror across the line y = x. It is not the conjugate, which gives (3, −4); on a complex number swizzle is i times the conjugate. Merged (Brennan, Dec 12, 2026) into **view as mirrored**, the mirror move for any number of parts (`Lean_9_2_5_1__ViewAsMirror.lean`): swizzle is its setting nrm = (1, −1), c = 0 |
 
 ## Worth trying first
 
@@ -308,7 +308,7 @@ each, and on the try list (try_moves closes a slide goal and an unwrap goal by t
 - **slide** (`slide_by_stretch`, any commutative semiring): a ∘ b = b + a·(1 + k·b), b moved by a and scaled by b's
   stretch. Its lerp form (`slide_to_wall`, any field, k ≠ 0): a ∘ b = b + (−k·a)·(−1/k − b), b slid toward the wall
   −1/k, the fraction −k·a of the way.
-- **zoom** (`zoom`): if k′·s = k, then s·(a ∘ₖ b) = (s·a) ∘ₖ′ (s·b). The same fact as `dial_rescale` (5.5.2) and
+- **zoom**, now **view as scaled** (`view_as_scaled`; renamed on Brennan's review, Dec 12, 2026): if k′·s = k, then s·(a ∘ₖ b) = (s·a) ∘ₖ′ (s·b). The same fact as `dial_rescale` (5.5.2) and
   `zoom_num` (2.2.8), restated as a move so the proof language can reach it.
 - **unwrap** (`unwrap`, `unwrap_walk`, whole numbers): read a climb only on a circle of p steps (a mod p) and take the
   short way round (`shortStep`); if the true step is short (less than half a turn), that gives back the true step.

@@ -23,7 +23,7 @@ calls the move, so "real proofs" says how many of those are real theorems.
 
 | Candidate | One sentence | Tiny example | Uses (real proofs) | Reviewed |
 |---|---|---|---|---|
-| view as mirror about half (was flip) | On dial −2, combining with 1 gives 1 − m: a mirror about 1/2 that moves every whole number. | 0 goes to 1, 1 goes to 0, nothing stays put. | 5 (Cantor, Russell) |  |
+| view as mirrored (merges view as mirror about half, was flip, and swizzle) | Mirror a point with any number of parts across a flat mirror; the mirror is the parameter. Interface: takes the mirror's normal nrm (not zero), its level c and a point p (pairs, triples or more); returns p mirrored across nrm·x = c. Its own undo; keeps the mirror in place. Settings: flip is nrm = (1, 0), c = 1/2 (the line x = 1/2, so a goes to 1 − a, on dial −2 a combined with 1); swizzle is nrm = (1, −1), c = 0 (the line y = x, so (a, b) goes to (b, a)). | Across y = x: (3, 4) goes to (4, 3). Across x = 1/2: 0 goes to 1, 3 goes to −2. In triples, across the plane z = 0: (a, b, d) goes to (a, b, −d). | 5 (Cantor, Russell, through the flip setting) | merged on Brennan's word, Dec 12, 2026 (call); name not yet reviewed |
 | yield fits | A list with no repeats that sits inside another list is no longer than it. | [3, 1] sits inside [1, 2, 3], so 2 ≤ 3. | 2 (pigeonhole, and yield fills calls it) |  |
 | yield shared hole witness pair (was yield shared hole) | More pigeons than holes, so two different pigeons land in one hole. | 2, 7, 11, 15 by remainder mod 3: 2 and 11 share hole 2. | 1 (pigeonhole) |  |
 | yield prime divides combination count (was yield groups of p) | For p prime and 0 < k < p, p divides the count C(p, k), the number of ways to colour k of p beads (it is the count p divides, not each colouring). Interface: takes p prime, 0 < k < p and the double count k·N = p·M; returns p ∣ N, with N the combination count. Picture: put the p beads in a circle; since p is prime, each colouring has p different turns, so the colourings come in groups of p. | 5 beads, 2 coloured: 10 ways, in 2 groups of 5. Needs p prime: 4 beads, 2 coloured gives 6, and 4 does not divide 6. | 2 (Fermat, Wilson) | approved by Brennan, Dec 11, 2026 (call) |
@@ -47,7 +47,8 @@ calls the move, so "real proofs" says how many of those are real theorems.
 - Sentences: can each be read without the Lean?
 - Overlaps: yield fits and yield fills (Euler) rest on the same count. Done (Dec 11, his yes): fills is now built on
   fits, and both names stay for now.
-- Overlaps: view as mirror about half (was flip) is the step in Cantor and Russell; the halting problem uses plain "not". The flip may stand
+- Renamed on review (Dec 12, his yes): zoom → **view as scaled** (`view_as_scaled`; takes the dial k, the new dial k′ and the scale s with k′·s = k, and values a, b; returns s·(a ◯[k] b) = (s·a) ◯[k′] (s·b)). Its doc comment says it was zoom, the Three.js camera zoom. Example: 2·(a ◯[6] b) = (2a) ◯[3] (2b). Approved.
+- Overlaps: done (Dec 12, his word): the mirror about half and swizzle are one move, view as mirrored, for any number of parts. The mirror about half (was flip) is the step in Cantor and Russell; the halting problem uses plain "not". The flip may stand
   as the operation's own move or fold into the diagonal's examples.
 - Overlaps: yield above tangent proves a curve is above a line; yield bound by line (Jensen) averages points that are
   already above one. Together they are the convexity pair the size bounds will lean on.

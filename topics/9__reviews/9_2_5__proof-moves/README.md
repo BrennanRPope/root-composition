@@ -439,6 +439,17 @@ it might just be a good convention to have some verb that means we're going to b
 how something is looked at. First rename: flip → **view as mirror about half** (a ◯[−2] 1 = 1 − a). Other view-type moves keep their
 names until he reviews them.
 
+**One mirror move (Brennan, Dec 12, 2026, call).** "let's merge those into the same move. and then have a parameter";
+asked whether it should work for pairs, triples or more: "Yeah, I think so. I feel like it would be much more useful
+that way." The mirror about half and `swizzle` are now one candidate, **view as mirrored**: `view_as_mirrored nrm c p`
+mirrors a point p with any number of parts across the flat mirror nrm·x = c (a line for pairs, a plane for triples;
+`Lean_9_2_5_1__ViewAsMirror.lean`). It is its own undo and keeps the mirror in place. Familiar names are this move with
+fixed settings, as its doc comment says (his ask, so readers can map them): **flip** is
+`view_as_mirrored (pairParts 1 0) (1/2)`, the mirror across x = 1/2, so a goes to 1 − a; **swizzle** is
+`view_as_mirrored (pairParts 1 (-1)) 0`, the mirror across y = x, so (a, b) goes to (b, a). Both stay as named settings,
+proved equal to the move, so Cantor and Russell build unchanged. The name is open to his review. On the same call zoom
+became **view as scaled** (`view_as_scaled`, s the parameter), with zoom named in its doc comment so readers can map it.
+
 **Single responsibility (Brennan, Dec 11, 2026, call).** "I don't want to have these massive functions that are doing
 too many things. I do want to make sure we're adhering to the single responsibility principle." Each move does one
 job. A move that does two jobs is split into two; a move that repeats another's work calls it instead. First case:
@@ -462,7 +473,8 @@ on these pages keep the old names as written.
 | hull | **yield bound by hull** | `yield_bound_by_hull`, `_below`, `_bezier`, `_bezier_below` (`hull_above`, `hull_below`, `hull_bezier_above`, `hull_bezier_below`) |
 | bisect | **yield crossing** | `yield_crossing`, `yield_crossing_find` (`bisect`, `bisect_find`) |
 
-Morph, push, slide, zoom, unwrap, split, bend, descent and the other shape-changing moves keep their verbs.
+Morph, push, slide, unwrap, split, bend, descent and the other shape-changing moves keep their verbs. Zoom changed only the
+view, so it became **view as scaled** (Brennan, Dec 12, 2026, call; its doc comment says it was zoom).
 
 What stays outside core Lean is not a move but calculus about one particular function: that sinh along the Lee–Yang
 ray really has curvature stretch × cos(2 × turn), and the derivative form of yield bound by peak (the mean value theorem). Core
@@ -737,12 +749,12 @@ camera or its helix while the proof is written.
 | by_lift | camera | move | 7 | 2 | lift, read | `example (k a b : Int) (h : lift k a = lift k b) : a = b := by_lift h` |
 | yield diagonal missing row witness | query | move | 7 | 0 | the operation alone | `example : ∀ n : Nat, (fun x : Nat => x * n % 2 == 1) ≠ fun x => !(x * x % 2 == 1) := Moves.ProofGolf.Cantor.yield_diagonal_missing_row_witness (fun n x => x * n % 2 == 1) _ (by decide)` |
 | read | query | move | 6 | 1 | lift | `example (k a : Int) : read (lift k a) = a := read_lift k a` |
+| view as mirrored | camera | candidate | 6 | 0 | the operation alone | `example (a b d : Rat) : Moves.Borrowed.view_as_mirrored (Moves.Borrowed.tripleParts 0 0 1) 0 (Moves.Borrowed.tripleParts a b d) = Moves.Borrowed.tripleParts a b (-d) := Moves.Borrowed.view_as_mirrored_floor a b d` |
 | morph | query | move | 6 | 2 | unwrap, yield root of zero | `example (p : Int) (n : Nat) (P Q : Nat → Int) (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q) (hL : Leash p n P Q) : turnSum p n Q = turnSum p n P := morph hp hP hQ hL` |
 | turn | camera | move | 5 | 3 | lift, regroup, by_lift | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := turn_turn k c d v` |
 | climb | camera | move | 5 | 1 | lift | `example (k a : Int) (n : Nat) : lift k (wpow k a n) = Aff.iter (lift k a) n := lift_climb k a n` |
 | yield bound by discriminant | query | move | 5 | 0 | the operation alone | `example (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := Moves.Missing.yield_bound_by_discriminant (x := a) (by grind)` |
 | yield near octant | query | move | 5 | 2 | unwrap, yield root of zero | `example (P Q : Rat × Rat) (hP : ¬(P.1 = 0 ∧ P.2 = 0)) (hQ : ¬(Q.1 = 0 ∧ Q.2 = 0)) (h : Moves.Rouche.Near P Q) : Moves.Animate.Small 8 (Moves.Animate.shortStep 8 (Moves.Rouche.oct Q - Moves.Rouche.oct P)) := Moves.Rouche.yield_near_octant hP hQ h` |
-| view as mirror about half | camera | candidate | 5 | 0 | the operation alone | `example : CircleOp.circK (-2) (0 : Int) 1 = 1 ∧ CircleOp.circK (-2) (1 : Int) 1 = 0 := by decide` |
 | swap | camera | move | 4 | 1 | lift | `example (k a b : Int) : lift k a ⊚ lift k b = lift k b ⊚ lift k a := swap k a b` |
 | stretch_climb | query | move | 4 | 2 | lift, stretch | `example (k a : Int) (n : Nat) : stretch (Aff.iter (lift k a) n) = (1 + k * a) ^ n := stretch_climb k a n` |
 | yield part bound | query | candidate | 4 | 0 | the operation alone | `example (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := Moves.Missing.yield_part_bound_size z` |
@@ -809,9 +821,8 @@ camera or its helix while the proof is written.
 | halve | camera | candidate | 0 | 2 | climb | `example (k h a : Int) (hh : circK k h h = a) (n : Nat) : wpow k h (2 * n) = wpow k a n := halve hh n` |
 | decline | query | candidate | 0 | 3 | read, stretch, solve | `example (f : Aff Rat) (c x : Rat) (h : solveOpt f c = some x) : f.apply x = c := decline_some h` |
 | unroll | query | candidate | 0 | 4 | yield root of zero, stretch_compose, guard | `example (k : Int) (s : Nat → Int) (m n : Nat) : unroll k s (m + n) = circK k (unroll k s m) (unroll k (fun i => s (m + i)) n) := unroll_add k s m n` |
-| swizzle | camera | candidate | 0 | 0 | the operation alone | `example (z w : Rat × Rat) : swizzle (cmul z w) = cmul (swizzle z) (conj w) := swizzle_cmul z w` |
 | slide | camera | candidate | 0 | 0 | the operation alone | `example (k a b : Int) : circK k a b = b + a * (1 + k * b) := slide_by_stretch k a b` |
-| zoom | camera | candidate | 0 | 0 | the operation alone | `example (a b : Int) : 2 * circK 6 a b = circK 3 (2 * a) (2 * b) := zoom 6 3 2 a b (by decide)` |
+| view as scaled | camera | candidate | 0 | 0 | the operation alone | `example (a b : Int) : 2 * circK 6 a b = circK 3 (2 * a) (2 * b) := view_as_scaled 6 3 2 a b (by decide)` |
 | differentiate | camera | candidate | 0 | 2 | yield root of zero | `example (l : List (Rat × Rat)) (w h : Rat × Rat) : Moves.Roots.P l (Moves.Roots.cadd w h) = Moves.Roots.cadd (Moves.Roots.cadd (Moves.Roots.P l w) (cmul h (Moves.Roots.D l w))) (cmul (cmul h h) (Moves.Roots.E l w h)) := Moves.Roots.deriv_check l w h` |
 
 <!-- moves:end -->
