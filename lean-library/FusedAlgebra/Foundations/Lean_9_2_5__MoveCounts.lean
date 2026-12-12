@@ -15,6 +15,7 @@ namespace Moves.TryMoves
 def moveTable : List (String × String × Nat) := [
   ("lift [camera]", "first | (apply Moves.lift_compose <;> first | assumption | grind) | (rw [Moves.lift_compose] <;> grind)", 18),
   ("stretch [query]", "first | (apply Moves.stretch_lift <;> first | assumption | grind) | (rw [Moves.stretch_lift] <;> grind) | (apply Moves.stretch_comp <;> first | assumption | grind) | (rw [Moves.stretch_comp] <;> grind)", 17),
+  ("yield equal by shared point at every step [query]", "first | (apply Moves.Limits.Bracket.yield_equal_by_shared_point_at_every_step <;> first | assumption | grind) | (rw [Moves.Limits.Bracket.yield_equal_by_shared_point_at_every_step] <;> grind)", 14),
   ("yield floor of limit by every cut [query]", "first | (apply Moves.Limits.Bracket.yield_floor_of_limit_by_every_cut <;> first | assumption | grind) | (rw [Moves.Limits.Bracket.yield_floor_of_limit_by_every_cut] <;> grind)", 12),
   ("yield bound of limit by every cut [query]", "first | (apply Moves.Limits.Bracket.yield_bound_of_limit_by_every_cut <;> first | assumption | grind) | (rw [Moves.Limits.Bracket.yield_bound_of_limit_by_every_cut] <;> grind)", 11),
   ("stretch_compose [query]", "first | (apply Moves.stretch_compose <;> first | assumption | grind) | (rw [Moves.stretch_compose] <;> grind)", 10),

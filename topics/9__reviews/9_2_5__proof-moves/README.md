@@ -721,7 +721,7 @@ separate from the repo's release version:
   ([MOVES-VS-MATHLIB.md](../../../docs/MOVES-VS-MATHLIB.md)).
 - **next**: candidates not yet promoted (yield zero count by leash, yield climb as power, yield prime divides
   combination count, view as mirrored, yield shared hole witness pair, yield above tangent, yield alternating tail
-  between zero and first term, yield floor by reverse triangle, yield bound of limit by every cut, yield floor of limit by every cut, and the rest of the register's candidates), waiting for a promotion.
+  between zero and first term, yield floor by reverse triangle, yield bound of limit by every cut, yield floor of limit by every cut, yield equal by shared point at every step, and the rest of the register's candidates), waiting for a promotion.
 
 Each proof written in moves carries the version it was written under in the
 [proof index](../../../docs/PROOF-INDEX.md#rules-versions), with any candidates it leans on after a +. Moves promoted and candidates added since 1.0 wait for Brennan's review in [docs/MOVES-REVIEW.md](../../../docs/MOVES-REVIEW.md). The list,
@@ -762,6 +762,7 @@ camera or its helix while the proof is written.
 |---|---|---|---|---|---|---|
 | lift | camera | move | 18 | 0 | the operation alone | `example (k a b : Int) : lift k (circK k a b) = lift k a ⊚ lift k b := lift_compose k a b` |
 | stretch | query | move | 17 | 1 | lift | `example (k a b : Int) : stretch (lift k a ⊚ lift k b) = (1 + k * a) * (1 + k * b) := by rw [stretch_comp, stretch_lift, stretch_lift]` |
+| yield equal by shared point at every step | query | candidate | 14 | 0 | the operation alone | `example (x : Moves.Limits.Bracket) : x ≈ x := Moves.Limits.Bracket.yield_equal_by_shared_point_at_every_step x x fun n => ⟨x.lo n, Moves.Limits.Bracket.holds_lo x n, Moves.Limits.Bracket.holds_lo x n⟩` |
 | yield floor of limit by every cut | query | candidate | 12 | 0 | the operation alone | `example : Moves.Limits.Bracket.ofRat 2 ≤ Moves.Limits.e := Moves.Limits.Bracket.yield_floor_of_limit_by_every_cut _ 2 (fun n => Rat.le_trans (by decide +kernel : (2 : Rat) ≤ CircleOp.E.s 1) (Moves.Limits.e.lo_le_hi_any 0 n))` |
 | yield bound of limit by every cut | query | candidate | 11 | 0 | the operation alone | `example : Moves.Limits.e ≤ Moves.Limits.Bracket.ofRat 3 := Moves.Limits.Bracket.yield_bound_of_limit_by_every_cut _ 3 (fun n => Rat.le_of_lt (CircleOp.E.s_lt_three (n + 1)))` |
 | stretch_compose | query | move | 10 | 2 | lift, stretch | `example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := stretch_compose k a b` |

@@ -45,6 +45,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_3_15__GolfReverseTriangle
 import FusedAlgebra.Foundations.Lean_9_2_5_4__Limits
 import FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos
 import FusedAlgebra.Foundations.Lean_9_2_5_4_2__Arithmetic
+import FusedAlgebra.Foundations.Lean_9_2_5_4_3__Equality
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Euler
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano

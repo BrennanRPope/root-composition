@@ -40,8 +40,8 @@ set 2.0 rule they stay plain definitions and lemmas.
 
 ## What comes next
 
-- **exp x · exp(−x) = 1 exactly**, and cos² + sin² = 1, need equality of numbers (two numbers are equal when their
-  brackets overlap at every step). The decimal check above is the first sign; the exact statement is next.
+- **Equality of numbers: done Dec 12, 2026** on [9.2.5.4.3](../9_2_5_4_3__equality/README.md). exp x · exp(−x) = 1
+  exactly still needs the Cauchy product of two series.
 - **log past 2**, from log(ab) = log a + log b.
 - **sin**, by the alternating builder of 9.2.5.4.1.
 - **Integrals and Gamma**: a Riemann sum with brackets on each side, then Gamma at a fraction, which the Lee–Yang

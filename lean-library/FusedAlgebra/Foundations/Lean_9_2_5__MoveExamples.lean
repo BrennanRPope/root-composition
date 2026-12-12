@@ -47,6 +47,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung
 import FusedAlgebra.Foundations.Lean_9_2_5_3_14__GolfAlternating
 import FusedAlgebra.Foundations.Lean_9_2_5_3_15__GolfReverseTriangle
 import FusedAlgebra.Foundations.Lean_9_2_5_4__Limits
+import FusedAlgebra.Foundations.Lean_9_2_5_4_3__Equality
 
 namespace Moves.Examples
 
@@ -270,5 +271,10 @@ example : Moves.Limits.e ≤ Moves.Limits.Bracket.ofRat 3 :=
 example : Moves.Limits.Bracket.ofRat 2 ≤ Moves.Limits.e :=
   Moves.Limits.Bracket.yield_floor_of_limit_by_every_cut _ 2
     (fun n => Rat.le_trans (by decide +kernel : (2 : Rat) ≤ CircleOp.E.s 1) (Moves.Limits.e.lo_le_hi_any 0 n))
+
+-- move: yield equal by shared point at every step | query | candidate | Moves.Limits.Bracket.yield_equal_by_shared_point_at_every_step
+example (x : Moves.Limits.Bracket) : x ≈ x :=
+  Moves.Limits.Bracket.yield_equal_by_shared_point_at_every_step x x fun n =>
+    ⟨x.lo n, Moves.Limits.Bracket.holds_lo x n, Moves.Limits.Bracket.holds_lo x n⟩
 
 end Moves.Examples

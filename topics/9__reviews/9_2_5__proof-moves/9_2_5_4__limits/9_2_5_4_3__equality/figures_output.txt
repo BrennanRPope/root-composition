@@ -1,0 +1,17 @@
+step 0: e [2.000000000, 3.000000000]  exp 1 [2.666666667, 2.750000000]  share a point: True
+step 1: e [2.500000000, 2.750000000]  exp 1 [2.708333333, 2.725000000]  share a point: True
+step 2: e [2.666666667, 2.722222222]  exp 1 [2.716666667, 2.719444444]  share a point: True
+step 3: e [2.708333333, 2.718750000]  exp 1 [2.718055556, 2.718452381]  share a point: True
+step 4: e [2.716666667, 2.718333333]  exp 1 [2.718253968, 2.718303571]  share a point: True
+step 5: e [2.718055556, 2.718287037]  exp 1 [2.718278770, 2.718284281]  share a point: True
+step 6: e [2.718253968, 2.718282313]  exp 1 [2.718281526, 2.718282077]  share a point: True
+step 7: e [2.718278770, 2.718281870]  exp 1 [2.718281801, 2.718281851]  share a point: True
+step 0: e [2.000000, 3.000000] vs 2.7183: share a point
+step 1: e [2.500000, 2.750000] vs 2.7183: share a point
+step 2: e [2.666667, 2.722222] vs 2.7183: share a point
+step 3: e [2.708333, 2.718750] vs 2.7183: share a point
+step 4: e [2.716667, 2.718333] vs 2.7183: share a point
+step 5: e [2.718056, 2.718287] vs 2.7183: apart
+step 6: e [2.718254, 2.718282] vs 2.7183: apart
+step 7: e [2.718279, 2.718282] vs 2.7183: apart
+wrote figures/equality.png
