@@ -721,7 +721,7 @@ separate from the repo's release version:
   ([MOVES-VS-MATHLIB.md](../../../docs/MOVES-VS-MATHLIB.md)).
 - **next**: candidates not yet promoted (yield zero count by leash, yield climb as power, yield prime divides
   combination count, view as mirrored, yield shared hole witness pair, yield above tangent, yield alternating tail
-  between zero and first term, yield floor by reverse triangle, and the rest of the register's candidates), waiting for a promotion.
+  between zero and first term, yield floor by reverse triangle, yield bound of limit by every cut, yield floor of limit by every cut, and the rest of the register's candidates), waiting for a promotion.
 
 Each proof written in moves carries the version it was written under in the
 [proof index](../../../docs/PROOF-INDEX.md#rules-versions), with any candidates it leans on after a +. Moves promoted and candidates added since 1.0 wait for Brennan's review in [docs/MOVES-REVIEW.md](../../../docs/MOVES-REVIEW.md). The list,
@@ -792,6 +792,8 @@ camera or its helix while the proof is written.
 | yield bound by line | query | candidate | 2 | 1 | yield bound by hull | `example : 2 * Moves.Curves.wsum [(1, 3), (1, 7)] + (-1) * Moves.Curves.wtot [(1, 3), (1, 7)] ≤ Moves.Curves.wsum (Moves.Jensen.mapv (fun x => x * x) [(1, 3), (1, 7)]) := Moves.Jensen.yield_bound_by_line (fun x => x * x) 2 (-1) _ (by decide) (fun q _ => by have := Moves.Missing.sq_nonneg (q.2 - 1); grind)` |
 | yield prime divides combination count | query | candidate | 2 | 0 | the operation alone | `example (q j : Nat) (hp : CircleOp.Cube.IsPrime (q + 1)) (hj : j < q) : q + 1 ∣ CircleOp.Cube.layer (q + 1) (j + 1) := Moves.ProofGolf.Fermat.yield_prime_divides_combination_count hp (by omega) (by omega) (CircleOp.Cube.absorb q j)` |
 | yield period divides size | query | move | 2 | 0 | the operation alone | `example : 2 ∣ ([1, 3, 7, 9] : List Nat).length := Moves.ProofGolf.Loops.yield_period_divides_size (g := fun y => 9 * y % 10) (by decide) 4 _ (by decide) (by decide) (by decide) (by decide) (fun x hx k h0 h2 => by obtain rfl : k = 1 := (by omega); revert x; decide)` |
+| yield bound of limit by every cut | query | candidate | 2 | 0 | the operation alone | `example : Moves.Limits.e ≤ Moves.Limits.Bracket.ofRat 3 := Moves.Limits.Bracket.yield_bound_of_limit_by_every_cut _ 3 (fun n => Rat.le_of_lt (CircleOp.E.s_lt_three (n + 1)))` |
+| yield floor of limit by every cut | query | candidate | 2 | 0 | the operation alone | `example : Moves.Limits.Bracket.ofRat 2 ≤ Moves.Limits.e := Moves.Limits.Bracket.yield_floor_of_limit_by_every_cut _ 2 (fun n => Rat.le_trans (by decide +kernel : (2 : Rat) ≤ CircleOp.E.s 1) (Moves.Limits.e.lo_le_hi_any 0 n))` |
 | moves_normalize | camera | tactic | 1 | 0 | the operation alone | `example (a b : Int) : circ a b = circK 1 a b := by moves_normalize` |
 | absorb | query | move | 1 | 2 | lift, stretch | `example (k a b : Int) (h : stretch (lift k a) = 0) : circK k a b = a := absorb h b` |
 | is unimodal | query | shortcut | 1 | 0 | the operation alone | `example (t d : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1)) (hd : ∀ i, 0 < d i ↔ t i < T) : IsUnimodal d := is_unimodal t d T ht hd` |

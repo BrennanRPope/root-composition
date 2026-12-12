@@ -48,6 +48,7 @@ are checked numerically; each still has hand steps open (see the survey page). N
 
 ## Gaps in the language
 
+- **Limits: started Dec 12, 2026** ([9.2.5.4](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/README.md)). A number is now its brackets of fractions, and two candidate moves (yield bound of limit by every cut, yield floor of limit by every cut) carry a bound from every cut to the number; e is the first one built. exp, log and cos at a fraction are next, then integrals. The two points below are what is still open.
 - **No exp, log, cos or Gamma.** The moves work over fractions in core Lean, which has no real numbers. Every bound
   above that names one of these can only be proved for its polynomial shadow: every finite cut of the series, at
   rational points. Going from "every cut" to "the function" needs a limit, which the language does not have yet.

@@ -45,6 +45,8 @@ def moveTable : List (String × String × Nat) := [
   ("yield bound by line [query]", "first | (apply Moves.Jensen.yield_bound_by_line <;> first | assumption | grind) | (rw [Moves.Jensen.yield_bound_by_line] <;> grind) | (apply Moves.Jensen.wsum_line <;> first | assumption | grind) | (rw [Moves.Jensen.wsum_line] <;> grind)", 2),
   ("yield prime divides combination count [query]", "first | (apply Moves.ProofGolf.Fermat.yield_prime_divides_combination_count <;> first | assumption | grind) | (rw [Moves.ProofGolf.Fermat.yield_prime_divides_combination_count] <;> grind)", 2),
   ("yield period divides size [query]", "first | (apply Moves.ProofGolf.Loops.yield_period_divides_size <;> first | assumption | grind) | (rw [Moves.ProofGolf.Loops.yield_period_divides_size] <;> grind)", 2),
+  ("yield bound of limit by every cut [query]", "first | (apply Moves.Limits.Bracket.yield_bound_of_limit_by_every_cut <;> first | assumption | grind) | (rw [Moves.Limits.Bracket.yield_bound_of_limit_by_every_cut] <;> grind)", 2),
+  ("yield floor of limit by every cut [query]", "first | (apply Moves.Limits.Bracket.yield_floor_of_limit_by_every_cut <;> first | assumption | grind) | (rw [Moves.Limits.Bracket.yield_floor_of_limit_by_every_cut] <;> grind)", 2),
   ("moves_normalize [camera]", "(moves_normalize <;> first | circ_ac | grind)", 1),
   ("absorb [query]", "first | (apply Moves.absorb <;> first | assumption | grind) | (rw [Moves.absorb] <;> grind)", 1),
   ("is unimodal [query]", "first | (apply Moves.Shortcuts.is_unimodal <;> first | assumption | grind) | (rw [Moves.Shortcuts.is_unimodal] <;> grind)", 1),

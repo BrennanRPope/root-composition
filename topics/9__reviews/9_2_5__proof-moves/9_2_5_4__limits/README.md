@@ -1,0 +1,110 @@
+# Limits in moves: a number as shrinking brackets of fractions (Dec 12, 2026)
+
+**Tree [9.2.5.4-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · Lean: `Lean_9_2_5_4__Limits.lean`
+
+## What this is
+
+How the Root Composition Language takes a limit, without real numbers underneath. Brennan, Dec 12, 2026 (relayed):
+"Work out limits". A number the fractions can't hit exactly is given by its brackets, and two candidate moves carry a
+bound from every bracket to the number. First use: e. Status: working. Parent: [9.2.5 Proof moves](../README.md).
+Lean: [`Lean_9_2_5_4__Limits.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4__Limits.lean), core Lean only, no `sorry`. The gap it fills is listed on
+[docs/LEE-YANG-BOUNDS.md](../../../../docs/LEE-YANG-BOUNDS.md).
+
+![e as brackets: lower cuts climb, upper cuts come down, the gap falls like 1/(N!·N)](figures/brackets.png)
+
+## The picture
+
+Picture e on the number line. At step 1 you only know it is between 2 and 3. At step 2, between 2.5 and 2.75. Each
+step gives a lower fraction that only climbs and an upper fraction that only comes down, and the gap between them
+shrinks as far as you like (left). e is the one place every bracket covers. Nothing infinite is stored: at any step
+it is just two fractions, in keeping with the finite, rational core whose real models are its limit. The staircase
+(1 + 1/n)ⁿ climbs underneath every upper cut, so it is under e too (grey squares). The gap falls like 1/(N!·N)
+(right), so by step 10 the bracket pins e to seven places.
+
+## Why our own limits and not Mathlib's
+
+Brennan, Dec 12, 2026 (relayed): "Mathlib probably has limits but if we can do our own more efficient derivation it may
+be worth it"; "Limits also might rely on real numbers". Mathlib does have them, and they do rely on the reals:
+`Filter.Tendsto` lives on topological spaces and Mathlib's real numbers are themselves built as Cauchy sequences of
+fractions. This page goes the other way, for three reasons:
+
+- **It keeps the core finite and rational.** A bracket is two fractions at every step; nothing here assumes the real
+  line. The reals only come in as the model: every bracket names one real number (nested intervals), and that reading
+  is where the reals meet the language. It is stated, not proved, here, because core Lean has no reals.
+- **The bounds are shorter.** The two moves are one line each, because the order is defined by cuts. Through
+  Mathlib a bound on a limit goes through filters (`le_of_tendsto'` with `Filter.Eventually`), which is longer to
+  read for the bound proofs Lee–Yang needs.
+- **It runs in this library.** The core library is core Lean only, so Mathlib's limits would mean the Mathlib build
+  on the Mac for every bound.
+
+**What it costs.** Everything Mathlib already has for the reals has to be built again as brackets: adding and
+multiplying numbers, exp, log and cos at a fraction, and integrals and Gamma. Each is a bracket construction plus a
+proof that its gap shrinks. If that grows too large for a piece (Gamma and integrals are the likely ones), the fallback
+is to prove that piece in Mathlib on the Mac and keep the bracket version as its statement over fractions.
+
+## How it is built
+
+- **A number is its brackets** (`Bracket`): lower cuts lo n that only climb, upper cuts hi n that only come down,
+  lo n ≤ hi n, and for every ε > 0 a step where hi n − lo n ≤ ε. A fraction q is the number whose cuts are all q
+  (`ofRat`).
+- **Order** (`Bracket.Le`): x ≤ y when every lower cut of x sits under the upper cut of y. `le_trans` is the one
+  theorem that uses the narrowing (if x stood above z by a gap g, look at a step where y's bracket is narrower than g),
+  and it is what makes this an order on numbers rather than on lists of cuts.
+
+## The moves (candidates)
+
+| Move | Interface | Familiar name |
+|---|---|---|
+| **yield bound of limit by every cut** | takes a number x and a fraction q with x.lo n ≤ q for every n; returns x ≤ q | a limit keeps a bound every term keeps (Mathlib `le_of_tendsto'`, `ciSup_le`) |
+| **yield floor of limit by every cut** | takes a number x and a fraction q with q ≤ x.hi n for every n; returns q ≤ x | a limit keeps a floor every term keeps (Mathlib `ge_of_tendsto'`, `le_ciInf`) |
+
+Each is one line, and that is the point: once a number is its brackets, a bound on every cut is a bound on the
+number. This is the step the bounds round was missing ("every finite cut" to "the function"). They are the same
+action in opposite directions, kept as two moves like **yield bound by triangle** and **yield floor by reverse
+triangle**. Mathlib's versions live on its real numbers; these work on brackets of fractions in core Lean, so they are
+not copies under the move set 2.0 rule.
+
+## First use: e
+
+The brackets are the ones page [0.3.1](../../../0__trunk/0_3_1__e/) already proved: s N = 1/0! + … + 1/N! climbs,
+u N = s N + 1/(N!·N) comes down, and every staircase sits under every u N. Here they become a number, `e`, and:
+
+| Result | How | Lean |
+|---|---|---|
+| e ≤ 3 | yield bound of limit by every cut, from s N < 3 | `e_le_three` |
+| (1 + 1/n)ⁿ ≤ e for every n ≥ 1 | yield floor of limit by every cut, from the staircase under every u N | `stair_le_e` |
+| 2.7182818 ≤ e ≤ 2.7182819 | one move each way, plus a kernel check of s 10 and u 10 | `e_seven_places` |
+
+Page 0.3.1 said: "core Lean has no real numbers or limits. The last step, 'so the staircase and the sums close on one
+number, e', is the completeness of the real line." With brackets that last step is a definition plus `le_trans`, and
+the facts about e are stated about the number itself.
+
+## What comes next
+
+- **exp, log and cos at a fraction** as brackets, built from their series cuts with the bracket from
+  [9.2.5.3.14](../9_2_5_3__proof-golf/9_2_5_3_14__alternating/README.md) (cos) and a tail bound like e's (exp). Then
+  the Lee–Yang tail bound 1 + x ≤ eˣ (so log(1 + x) ≤ x) by yield floor of limit by every cut.
+- **Adding and multiplying numbers** (brackets add cut by cut; products need signs).
+- **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
+
+## Assumptions
+
+- Numbers are brackets with climbing lower cuts and falling upper cuts; a number given only by a sequence that wobbles
+  must first be put in brackets.
+- The order compares numbers, not bracket lists: two different brackets for e are equal as numbers (each ≤ the other).
+- Nothing is checked only numerically; the seven places are kernel checks of two fractions.
+
+## Known vs new
+
+| Claim | Status |
+|---|---|
+| Nested intervals define a number; limits keep bounds | known (Bolzano, Cauchy, Weierstrass, Cantor; any analysis text) |
+| e between Σ 1/k! and that plus 1/(N!·N) | known (page 0.3.1) |
+| Brackets of fractions as the language's limit, with the two moves, in core Lean with no reals | reframing (ours) |
+
+No new mathematics.
+
+## Files
+
+- [`figures.py`](figures.py) draws [`figures/brackets.png`](figures/brackets.png); its printout is in
+  [`figures_output.txt`](figures_output.txt).

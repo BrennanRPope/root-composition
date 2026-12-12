@@ -46,6 +46,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM
 import FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung
 import FusedAlgebra.Foundations.Lean_9_2_5_3_14__GolfAlternating
 import FusedAlgebra.Foundations.Lean_9_2_5_3_15__GolfReverseTriangle
+import FusedAlgebra.Foundations.Lean_9_2_5_4__Limits
 
 namespace Moves.Examples
 
@@ -260,5 +261,14 @@ example : 0 ≤ Moves.ProofGolf.Alternating.altSum (fun _ => 1) 3 ∧ Moves.Proo
 example : (3 - 1) * (3 - 1) ≤ size2 (Moves.Roots.cadd (3, 0) (-1, 0)) :=
   Moves.ProofGolf.ReverseTriangle.yield_floor_by_reverse_triangle (A := 3) (B := 1) (by decide) (by decide)
     (by unfold size2; grind) (by unfold size2; grind)
+
+-- move: yield bound of limit by every cut | query | candidate | Moves.Limits.Bracket.yield_bound_of_limit_by_every_cut
+example : Moves.Limits.e ≤ Moves.Limits.Bracket.ofRat 3 :=
+  Moves.Limits.Bracket.yield_bound_of_limit_by_every_cut _ 3 (fun n => Rat.le_of_lt (CircleOp.E.s_lt_three (n + 1)))
+
+-- move: yield floor of limit by every cut | query | candidate | Moves.Limits.Bracket.yield_floor_of_limit_by_every_cut
+example : Moves.Limits.Bracket.ofRat 2 ≤ Moves.Limits.e :=
+  Moves.Limits.Bracket.yield_floor_of_limit_by_every_cut _ 2
+    (fun n => Rat.le_trans (by decide +kernel : (2 : Rat) ≤ CircleOp.E.s 1) (Moves.Limits.e.lo_le_hi_any 0 n))
 
 end Moves.Examples
