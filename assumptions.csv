@@ -421,6 +421,8 @@ FusedAlgebra.Foundations.Lean_9_2_5_3_14__GolfAlternating,Moves.ProofGolf.Altern
 FusedAlgebra.Foundations.Lean_9_2_5_3_14__GolfAlternating,Moves.ProofGolf.Alternating.altSum_cut,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3_14__GolfAlternating,Moves.ProofGolf.Alternating.neg_one_pow_mul_self,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3_14__GolfAlternating,Moves.ProofGolf.Alternating.yield_alternating_tail_between_zero_and_first,yes,yes,yes,
+FusedAlgebra.Foundations.Lean_9_2_5_3_15__GolfReverseTriangle,Moves.ProofGolf.ReverseTriangle.nonneg_of_pos_mul_nonneg,yes,yes,yes,
+FusedAlgebra.Foundations.Lean_9_2_5_3_15__GolfReverseTriangle,Moves.ProofGolf.ReverseTriangle.yield_floor_by_reverse_triangle,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat,Moves.ProofGolf.Fermat.frobenius_by_turn,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat,Moves.ProofGolf.Fermat.little_fermat,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat,Moves.ProofGolf.Fermat.yield_climb_as_power,yes,yes,yes,

@@ -30,6 +30,7 @@ calls the move, so "real proofs" says how many of those are real theorems.
 | yield climb as power | For p prime, climbing p times on dial 1 matches x to the power p, mod p. | wpow 1 x p and x^p leave the same remainder mod p. | 1 (Fermat) |  |
 | yield above tangent | A power curve like t³ sits above its tangent line, by a square. | Tangent to t³ at 1, read at 2, is 4; the curve is at 8. | 1 (AM–GM for n numbers) |  |
 | yield alternating tail between zero and first term | A sum of shrinking terms with alternating signs, a₀ − a₁ + a₂ − …, stays between 0 and its first term. Interface: takes a sequence a with every aᵢ ≥ 0 and aᵢ₊₁ ≤ aᵢ, and a length n; returns 0 ≤ a₀ − a₁ + … ± aₙ₋₁ ≤ a₀. Familiar name: Leibniz's alternating series estimate. Cut anywhere, the rest of the sum lies between 0 and the first term left out (`altSum_bracket`). | 1 − 1/2 + 1/3 = 5/6, between 0 and 1. | 1 (the bracket on its own page; aimed at the Lee–Yang cosine cut-offs) |  |
+| yield floor by reverse triangle | Adding a small arrow to a big one shortens it by at most the small one's length. Interface: takes pairs a, b and fractions A, B with 0 < B ≤ A, |a|² ≥ A·A and |b|² ≤ B·B; returns |a + b|² ≥ (A − B)·(A − B). Familiar name: the reverse triangle inequality, ‖a‖ − ‖b‖ ≤ ‖a + b‖ (Mathlib `norm_sub_norm_le`, root form). Floor partner of yield bound by triangle. | (3, 0) + (−1, 0) has squared size 4 = (3 − 1)². | 1 (the floor on its own page; aimed at the Lee–Yang floor below p = 4) |  |
 
 ## Dropped Dec 12, 2026
 

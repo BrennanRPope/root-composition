@@ -45,6 +45,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole
 import FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM
 import FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung
 import FusedAlgebra.Foundations.Lean_9_2_5_3_14__GolfAlternating
+import FusedAlgebra.Foundations.Lean_9_2_5_3_15__GolfReverseTriangle
 
 namespace Moves.Examples
 
@@ -254,5 +255,10 @@ example : (1 : Rat) ^ 2 * ((2 + 1) * 2 - 2 * 1) ≤ 2 ^ (2 + 1) := Moves.ProofGo
 -- move: yield alternating tail between zero and first term | query | candidate | Moves.ProofGolf.Alternating.yield_alternating_tail_between_zero_and_first
 example : 0 ≤ Moves.ProofGolf.Alternating.altSum (fun _ => 1) 3 ∧ Moves.ProofGolf.Alternating.altSum (fun _ => 1) 3 ≤ 1 :=
   Moves.ProofGolf.Alternating.yield_alternating_tail_between_zero_and_first 3 (fun _ => 1) (fun _ => by decide) (fun _ => Rat.le_refl)
+
+-- move: yield floor by reverse triangle | query | candidate | Moves.ProofGolf.ReverseTriangle.yield_floor_by_reverse_triangle
+example : (3 - 1) * (3 - 1) ≤ size2 (Moves.Roots.cadd (3, 0) (-1, 0)) :=
+  Moves.ProofGolf.ReverseTriangle.yield_floor_by_reverse_triangle (A := 3) (B := 1) (by decide) (by decide)
+    (by unfold size2; grind) (by unfold size2; grind)
 
 end Moves.Examples

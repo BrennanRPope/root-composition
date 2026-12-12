@@ -721,7 +721,7 @@ separate from the repo's release version:
   ([MOVES-VS-MATHLIB.md](../../../docs/MOVES-VS-MATHLIB.md)).
 - **next**: candidates not yet promoted (yield zero count by leash, yield climb as power, yield prime divides
   combination count, view as mirrored, yield shared hole witness pair, yield above tangent, yield alternating tail
-  between zero and first term, and the rest of the register's candidates), waiting for a promotion.
+  between zero and first term, yield floor by reverse triangle, and the rest of the register's candidates), waiting for a promotion.
 
 Each proof written in moves carries the version it was written under in the
 [proof index](../../../docs/PROOF-INDEX.md#rules-versions), with any candidates it leans on after a +. Moves promoted and candidates added since 1.0 wait for Brennan's review in [docs/MOVES-REVIEW.md](../../../docs/MOVES-REVIEW.md). The list,
@@ -811,6 +811,7 @@ camera or its helix while the proof is written.
 | is end peaked | query | candidate | 0 | 0 | the operation alone | `example (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i) (hv : IsValley d) (a b : Nat) : IsEndPeaked S a b := is_end_peaked S d hS hv a b` |
 | yield bound by end | query | candidate | 0 | 1 | is end peaked | `example (S : Nat → Rat) (a b : Nat) (M : Rat) (he : IsEndPeaked S a b) (ha : S a ≤ M) (hb : S b ≤ M) (i : Nat) (h1 : a ≤ i) (h2 : i ≤ b) : S i ≤ M := yield_bound_by_end he ha hb i h1 h2` |
 | defer | camera | candidate | 0 | 2 | read, stretch | `example (f : Aff Int) (c : Int) : applyH f (solveH f c) = (f.m * c, f.m) := defer_solve f c` |
+| yield floor by reverse triangle | query | candidate | 0 | 0 | the operation alone | `example : (3 - 1) * (3 - 1) ≤ size2 (Moves.Roots.cadd (3, 0) (-1, 0)) := Moves.ProofGolf.ReverseTriangle.yield_floor_by_reverse_triangle (A := 3) (B := 1) (by decide) (by decide) (by unfold size2; grind) (by unfold size2; grind)` |
 
 <!-- moves:end -->
 

@@ -41,6 +41,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_3_11__GolfHalting
 import FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM
 import FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung
 import FusedAlgebra.Foundations.Lean_9_2_5_3_14__GolfAlternating
+import FusedAlgebra.Foundations.Lean_9_2_5_3_15__GolfReverseTriangle
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Euler
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano

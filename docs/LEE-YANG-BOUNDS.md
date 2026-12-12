@@ -35,7 +35,7 @@ are checked numerically; each still has hand steps open (see the survey page). N
 | Near the middle, cos is squeezed between two cuts of its Taylor series. | Alternating series estimate (Leibniz) | **yes** for every finite cut: [9.2.5.3.14](../topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_14__alternating/README.md), Dec 12 |
 | The far bound: each end is at most its own size. | Triangle inequality | yes, squared form |
 | Near p = 1: the error of the first terms is small. | Watson's lemma, with its error term | no |
-| A floor under the total: the big part minus the small part. | Reverse triangle inequality, \|M₁\| − \|M₀\| ≤ \|M\| | no; one line from the triangle inequality |
+| A floor under the total: the big part minus the small part. | Reverse triangle inequality, \|M₁\| − \|M₀\| ≤ \|M\| | **yes**, squared form: [9.2.5.3.15](../topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_15__reverse-triangle/README.md), Dec 12 (candidate **yield floor by reverse triangle**; the one line from the triangle move only gives a ceiling form over the fractions, so the floor takes a tilted sum) |
 | The end pieces in closed form. | Beta-function moments | no; needs Gamma |
 
 ## Bounds used along the way

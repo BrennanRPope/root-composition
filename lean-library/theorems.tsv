@@ -420,6 +420,8 @@ FusedAlgebra.Foundations.Lean_9_2_5_3_14__GolfAlternating	Moves.ProofGolf.Altern
 FusedAlgebra.Foundations.Lean_9_2_5_3_14__GolfAlternating	Moves.ProofGolf.Alternating.altSum_cut	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_14__GolfAlternating	Moves.ProofGolf.Alternating.neg_one_pow_mul_self	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_14__GolfAlternating	Moves.ProofGolf.Alternating.yield_alternating_tail_between_zero_and_first	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_15__GolfReverseTriangle	Moves.ProofGolf.ReverseTriangle.nonneg_of_pos_mul_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_15__GolfReverseTriangle	Moves.ProofGolf.ReverseTriangle.yield_floor_by_reverse_triangle	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat	Moves.ProofGolf.Fermat.frobenius_by_turn	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat	Moves.ProofGolf.Fermat.little_fermat	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat	Moves.ProofGolf.Fermat.yield_climb_as_power	propext, Classical.choice, Quot.sound

@@ -63,6 +63,7 @@ def moveTable : List (String × String × Nat) := [
   ("no_twist [camera]", "first | (apply Moves.no_twist <;> first | assumption | grind) | (rw [Moves.no_twist] <;> grind)", 0),
   ("is end peaked [query]", "first | (apply Moves.Shortcuts.is_end_peaked <;> first | assumption | grind) | (rw [Moves.Shortcuts.is_end_peaked] <;> grind)", 0),
   ("yield bound by end [query]", "first | (apply Moves.Shortcuts.yield_bound_by_end <;> first | assumption | grind) | (rw [Moves.Shortcuts.yield_bound_by_end] <;> grind)", 0),
-  ("defer [camera]", "first | (apply Moves.Borrowed.defer_solve <;> first | assumption | grind) | (rw [Moves.Borrowed.defer_solve] <;> grind) | (apply Moves.Borrowed.defer_compose <;> first | assumption | grind) | (rw [Moves.Borrowed.defer_compose] <;> grind) | (apply Moves.Borrowed.defer_reads <;> first | assumption | grind) | (rw [Moves.Borrowed.defer_reads] <;> grind)", 0)]
+  ("defer [camera]", "first | (apply Moves.Borrowed.defer_solve <;> first | assumption | grind) | (rw [Moves.Borrowed.defer_solve] <;> grind) | (apply Moves.Borrowed.defer_compose <;> first | assumption | grind) | (rw [Moves.Borrowed.defer_compose] <;> grind) | (apply Moves.Borrowed.defer_reads <;> first | assumption | grind) | (rw [Moves.Borrowed.defer_reads] <;> grind)", 0),
+  ("yield floor by reverse triangle [query]", "first | (apply Moves.ProofGolf.ReverseTriangle.yield_floor_by_reverse_triangle <;> first | assumption | grind) | (rw [Moves.ProofGolf.ReverseTriangle.yield_floor_by_reverse_triangle] <;> grind)", 0)]
 
 end Moves.TryMoves
