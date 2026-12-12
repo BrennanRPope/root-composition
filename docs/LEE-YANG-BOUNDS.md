@@ -23,7 +23,7 @@ are checked numerically; each still has hand steps open (see the survey page). N
 | The peak: the integrand's high point, times the width of its bump, is at most the full size. | Stirling's formula with an explicit remainder (Robbins, 1955) | no; needs Gamma |
 | Stretch backward: along the exact steepest path the step length is at most 1. | Steepest-descent path bounds (Olver, *Asymptotics and Special Functions*, ch. 4; Boyd, 1994) | no |
 | Stretch forward: the step length is at most 1 + √(1 + 1/q)·σ. | Same as above | no |
-| Tails: the far ends add at most e^(−x), because log(1 + x) ≤ x. | The tangent line of log (concavity) | partly: **yield above tangent** is the same tangent-line move for powers |
+| Tails: the far ends add at most e^(−x), because log(1 + x) ≤ x. | The tangent line of log (concavity) | **yes** at fractions, Dec 12: log(1 + x) ≤ x and 1 + x ≤ eˣ for the numbers themselves ([9.2.5.4.1](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_1__exp-log-cos/README.md)); the sum of the far ends still needs integrals |
 | Adding the pieces of the path: the whole is at most the sum of the parts. | Triangle inequality | yes, squared form ([proof index](PROOF-INDEX.md), row "triangle inequality") |
 | Splitting a product of a power and a fast-falling term into two bounded terms. | Young's inequality | **yes**: [9.2.5.3.13](../topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_13__young/README.md), Dec 12 |
 
@@ -32,7 +32,7 @@ are checked numerically; each still has hand steps open (see the survey page). N
 | Bound, in plain words | Likely rests on | In moves? |
 |---|---|---|
 | The weight ratio only grows, so the leash only tightens. | Convexity: sinh(z)/z increases | no |
-| Near the middle, cos is squeezed between two cuts of its Taylor series. | Alternating series estimate (Leibniz) | **yes** for every finite cut: [9.2.5.3.14](../topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_14__alternating/README.md), Dec 12 |
+| Near the middle, cos is squeezed between two cuts of its Taylor series. | Alternating series estimate (Leibniz) | **yes** for every finite cut: [9.2.5.3.14](../topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_14__alternating/README.md), Dec 12; and for cos itself when t² ≤ 2 (`cos_squeeze`, [9.2.5.4.1](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_1__exp-log-cos/README.md)) |
 | The far bound: each end is at most its own size. | Triangle inequality | yes, squared form |
 | Near p = 1: the error of the first terms is small. | Watson's lemma, with its error term | no |
 | A floor under the total: the big part minus the small part. | Reverse triangle inequality, \|M₁\| − \|M₀\| ≤ \|M\| | **yes**, squared form: [9.2.5.3.15](../topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_15__reverse-triangle/README.md), Dec 12 (candidate **yield floor by reverse triangle**; the one line from the triangle move only gives a ceiling form over the fractions, so the floor takes a tilted sum) |
@@ -48,11 +48,10 @@ are checked numerically; each still has hand steps open (see the survey page). N
 
 ## Gaps in the language
 
-- **Limits: started Dec 12, 2026** ([9.2.5.4](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/README.md)). A number is now its brackets of fractions, and two candidate moves (yield bound of limit by every cut, yield floor of limit by every cut) carry a bound from every cut to the number; e is the first one built. exp, log and cos at a fraction are next, then integrals. The two points below are what is still open.
-- **No exp, log, cos or Gamma.** The moves work over fractions in core Lean, which has no real numbers. Every bound
-  above that names one of these can only be proved for its polynomial shadow: every finite cut of the series, at
-  rational points. Going from "every cut" to "the function" needs a limit, which the language does not have yet.
-  This is the main gap, and it sits under the peak bound, the stretch bounds, the tails and the Beta moments.
+- **Limits: started Dec 12, 2026** ([9.2.5.4](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/README.md)). A number is now its brackets of fractions, and two candidate moves (yield bound of limit by every cut, yield floor of limit by every cut) carry a bound from every cut to the number; e is the first one built. exp and cos at every fraction and log(1 + x) for 0 ≤ x ≤ 1 followed the same day ([9.2.5.4.1](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_1__exp-log-cos/README.md)), with 1 + x ≤ eˣ and log(1 + x) ≤ x proved for the numbers themselves. Still open: adding and multiplying numbers, then integrals and Gamma.
+- **No Gamma yet, and no arithmetic on numbers.** exp, log and cos now exist at fractional points (see above), but
+  two numbers can't yet be added or multiplied, and Gamma needs an integral. This sits under the peak bound, the
+  stretch bounds and the Beta moments.
 - **No integrals.** The bounds are on integrals along a path. Over the fractions the closest thing is a finite sum
   (a Riemann sum); the step to the integral is the same missing limit.
 - **The steepest path itself** is defined by an equation with exp in it; without exp the path is not a thing the

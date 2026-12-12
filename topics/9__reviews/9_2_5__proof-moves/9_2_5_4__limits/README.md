@@ -81,9 +81,8 @@ the facts about e are stated about the number itself.
 
 ## What comes next
 
-- **exp, log and cos at a fraction** as brackets, built from their series cuts with the bracket from
-  [9.2.5.3.14](../9_2_5_3__proof-golf/9_2_5_3_14__alternating/README.md) (cos) and a tail bound like e's (exp). Then
-  the Lee–Yang tail bound 1 + x ≤ eˣ (so log(1 + x) ≤ x) by yield floor of limit by every cut.
+- **exp, log and cos at a fraction: done Dec 12, 2026** on [9.2.5.4.1](9_2_5_4_1__exp-log-cos/README.md). exp and
+  cos at every fraction, log(1 + x) for 0 ≤ x ≤ 1, with 1 + x ≤ eˣ and log(1 + x) ≤ x, all by the two moves above.
 - **Adding and multiplying numbers** (brackets add cut by cut; products need signs).
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
