@@ -17,7 +17,7 @@
 
   Moves used by the main proof: fold (the chain), yield link factor (new candidate: a link's stretch divides the
   chain's), least (new candidate `yield_minimum_witness`, built on descent: take the smallest factor), wind (new candidate
-  `yield_off_seam`: one notch behind the seam is never on it), plus one line of plain arithmetic (the top link bounds
+  `not_dvd_of_dvd_succ`: one notch behind the seam is never on it), plus one line of plain arithmetic (the top link bounds
   E from below). The first round found the prime factor by descent in 9 lines; that version is kept below.
 
   Core Lean 4 only (no mathlib, no `sorry`).
@@ -44,8 +44,9 @@ variable {R : Type} [CommSemiring R]
 
 /-- **yield link factor** (candidate): every link of a chain carries its stretch into the chain's stretch as a factor.
     The chain is a fold, its stretch is the product of the links' stretches (`stretch_compose`), so each link's
-    stretch divides it. On any dial, over any commutative semiring. -/
-theorem yield_link_factor (k : R) : ∀ (l : List R) (a : R), a ∈ l → ∃ c, 1 + k * chain k l = (1 + k * a) * c
+    stretch divides it. On any dial, over any commutative semiring.
+    Not an RCL move: the move yield link factor was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.dvd_prod`. -/
+theorem link_stretch_dvd_chain_stretch (k : R) : ∀ (l : List R) (a : R), a ∈ l → ∃ c, 1 + k * chain k l = (1 + k * a) * c
   | [], _, h => nomatch h
   | b :: l, a, h => by
     show ∃ c, 1 + k * circK k b (chain k l) = (1 + k * a) * c
@@ -53,15 +54,16 @@ theorem yield_link_factor (k : R) : ∀ (l : List R) (a : R), a ∈ l → ∃ c,
     cases List.mem_cons.mp h with
     | inl hab => subst hab; exact ⟨_, rfl⟩
     | inr hal =>
-      obtain ⟨c, hc⟩ := yield_link_factor k l a hal
+      obtain ⟨c, hc⟩ := link_stretch_dvd_chain_stretch k l a hal
       exact ⟨(1 + k * b) * c, by rw [hc]; grind⟩
 
 end Semiring
 
-/-- **wind** (candidate), as `yield_off_seam`: wind the numbers onto a helix with m steps per turn, so the multiples
+/-- **wind** (candidate), as `not_dvd_of_dvd_succ`: wind the numbers onto a helix with m steps per turn, so the multiples
     of m line up on one seam. A number one step behind the seam (its successor is a multiple of m) is never on the
-    seam itself, once a turn has at least 2 steps. -/
-theorem yield_off_seam {m N : Nat} (hm : 2 ≤ m) (h : m ∣ N + 1) : ¬ m ∣ N := fun hN => by
+    seam itself, once a turn has at least 2 steps.
+    Not an RCL move: the move yield off seam was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Nat.ModEq`; the `omega` tactic. -/
+theorem not_dvd_of_dvd_succ {m N : Nat} (hm : 2 ≤ m) (h : m ∣ N + 1) : ¬ m ∣ N := fun hN => by
   have := Nat.le_of_dvd (by decide) ((Nat.dvd_add_right hN).mp h); omega
 
 /-! ## least: the smallest witness (built Dec 11, after the first round) -/
@@ -111,7 +113,7 @@ def upChain (n : Nat) : Nat := chain 1 (links n)
 
 /-- Every number from 2 to n + 1 is the stretch of a link, so it divides the chain's stretch (**yield link factor**). -/
 theorem link_divides (n m : Nat) (h2 : 2 ≤ m) (hm : m ≤ n + 1) : m ∣ upChain n + 1 := by
-  obtain ⟨c, hc⟩ := yield_link_factor (1 : Nat) (links n) (m - 1)
+  obtain ⟨c, hc⟩ := link_stretch_dvd_chain_stretch (1 : Nat) (links n) (m - 1)
     (List.mem_map.mpr ⟨m - 2, List.mem_range.mpr (by omega), by omega⟩)
   exact ⟨c, by simp only [Nat.one_mul] at hc; rw [Nat.add_comm, upChain, hc]; congr 1; omega⟩
 
@@ -124,7 +126,7 @@ theorem link_divides (n m : Nat) (h2 : 2 ≤ m) (hm : m ≤ n + 1) : m ∣ upCha
 theorem infinitely_many_primes (n : Nat) : ∃ p, n < p ∧ IsPrime p := by
   have top := Nat.le_of_dvd (Nat.succ_pos _) (link_divides (n + 2) (n + 3) (by omega) (Nat.le_refl _))
   obtain ⟨p, hp, hpE⟩ := yield_prime_factor (N := upChain (n + 2)) (by omega)
-  exact ⟨p, Nat.gt_of_not_le fun hle => yield_off_seam hp.1 (link_divides (n + 2) p hp.1 (by omega)) hpE, hp⟩
+  exact ⟨p, Nat.gt_of_not_le fun hle => not_dvd_of_dvd_succ hp.1 (link_divides (n + 2) p hp.1 (by omega)) hpE, hp⟩
 
 /-! ## The same theorem, plain (Euclid, with n! + 1) -/
 

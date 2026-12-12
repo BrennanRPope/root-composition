@@ -57,7 +57,8 @@ def foldLines (k : R) : List R → Aff R
   | [] => Aff.id
   | a :: l => lift k a ⊚ foldLines k l
 
-/-- **fuse**: lifting a fold is folding the lifts (map then fold is one fold). -/
+/-- **fuse**: lifting a fold is folding the lifts (map then fold is one fold).
+    Not an RCL move: the move fuse was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.prod_map`. -/
 theorem fuse (k : R) : ∀ l : List R, lift k (chain k l) = foldLines k l
   | [] => by simp only [chain, foldLines]; exact lift_zero k
   | a :: l => by simp only [chain, foldLines]; rw [lift_compose, fuse k l]
@@ -78,7 +79,8 @@ theorem zip_fold (k : R) : ∀ l l' : List R, l.length = l'.length →
 /-- A property that composition never breaks, and that 0 (the empty fold) has. -/
 def Guarded (k : R) (P : R → Prop) : Prop := P 0 ∧ ∀ a b, P a → P b → P (circK k a b)
 
-/-- **guard**: check the property once, on the links, and it holds for the whole fold. -/
+/-- **guard**: check the property once, on the links, and it holds for the whole fold.
+    Not an RCL move: the move guard was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Submonoid.list_prod_mem`. -/
 theorem guard_fold {k : R} {P : R → Prop} (h : Guarded k P) : ∀ l : List R, (∀ a ∈ l, P a) → P (chain k l)
   | [], _ => h.1
   | a :: l, hl => h.2 a (chain k l) (hl a (by simp)) (guard_fold h l fun x hx => hl x (by simp [hx]))
@@ -86,7 +88,8 @@ theorem guard_fold {k : R} {P : R → Prop} (h : Guarded k P) : ∀ l : List R, 
 /-! ## halve -/
 
 /-- **halve**: a half step h, with h ∘ h = a, climbs twice as fast as a: 2n half steps are n whole steps. The
-    rational form of a fractional climb (slerp), with no roots or logarithms. -/
+    rational form of a fractional climb (slerp), with no roots or logarithms.
+    Not an RCL move: the move halve was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `pow_mul`. -/
 theorem halve {k h a : R} (hh : circK k h h = a) : ∀ n, wpow k h (2 * n) = wpow k a n
   | 0 => rfl
   | n + 1 => by
@@ -188,7 +191,8 @@ variable {K : Type} [Field K] [DecidableEq K]
 /-- The input that gives c, or nothing at the wall: no junk value. -/
 def solveOpt (f : Aff K) (c : K) : Option K := if stretch f = 0 then none else some ((c - read f) / stretch f)
 
-/-- **decline**: an answer that comes back is a real answer... -/
+/-- **decline**: an answer that comes back is a real answer...
+    Not an RCL move: the move decline was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Option` (core Lean). -/
 theorem decline_some {f : Aff K} {c x : K} (h : solveOpt f c = some x) : f.apply x = c := by
   unfold solveOpt at h
   split at h
@@ -215,7 +219,8 @@ def unroll (k : R) (s : Nat → R) : Nat → R
 theorem unroll_stretch (k : R) (s : Nat → R) : ∀ n, 1 + k * unroll k s (n + 1) = (1 + k * unroll k s n) * (1 + k * s n)
   | n => by simp only [unroll]; exact stretch_compose k _ _
 
-/-- Unroll m values, then n more: the same as m + n at once (the stream shifted by m for the rest). -/
+/-- Unroll m values, then n more: the same as m + n at once (the stream shifted by m for the rest).
+    Not an RCL move: the move unroll was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Function.iterate_add`. -/
 theorem unroll_add (k : R) (s : Nat → R) (m : Nat) : ∀ n, unroll k s (m + n) = circK k (unroll k s m) (unroll k (fun i => s (m + i)) n)
   | 0 => by simp only [Nat.add_zero, unroll]; rw [circK_zero]
   | n + 1 => by
@@ -283,13 +288,15 @@ abbrev zip (k : R) (l l' : List R) : List R := List.zipWith (circK k) l l'
 /-- **scan** is `List.scanl` with the operation: the running totals, 0 first (winding as accumulated turning). -/
 abbrev scan (k : R) (l : List R) : List R := List.scanl (circK k) 0 l
 
-/-- fold is the big composition `chain`. -/
+/-- fold is the big composition `chain`.
+    Not an RCL move: the move fold was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.prod`, `List.foldr`. -/
 theorem fold_is_chain (k : R) : ∀ l : List R, fold k l = chain k l
   | [] => rfl
   | a :: l => by show circK k a (fold k l) = circK k a (chain k l); rw [fold_is_chain k l]
 
 /-- **map through a fold**: a map that carries composition on dial k to composition on dial k′, and 0 to 0, goes
-    through the whole fold. The lift (to lines) and every camera move that keeps composition are of this kind. -/
+    through the whole fold. The lift (to lines) and every camera move that keeps composition are of this kind.
+    Not an RCL move: the move map was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `map_list_prod`. -/
 theorem map_fold {k k' : R} (f : R → R) (hf : ∀ a b, f (circK k a b) = circK k' (f a) (f b)) (h0 : f 0 = 0) :
     ∀ l : List R, f (fold k l) = fold k' (map f l)
   | [] => h0
@@ -298,7 +305,8 @@ theorem map_fold {k k' : R} (f : R → R) (hf : ∀ a b, f (circK k a b) = circK
     rw [hf, map_fold f hf h0 l]
 
 /-- **filter under a guard**: a guarded property holds for the fold of the items that pass a test, if every item
-    that passes has it. -/
+    that passes has it.
+    Not an RCL move: the move filter was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.filter`. -/
 theorem filter_guard {k : R} {P : R → Prop} (h : Guarded k P) (p : R → Bool) (l : List R)
     (hl : ∀ a ∈ l, p a = true → P a) : P (fold k (filter p l)) := by
   rw [fold_is_chain]
@@ -306,12 +314,14 @@ theorem filter_guard {k : R} {P : R → Prop} (h : Guarded k P) (p : R → Bool)
     have := List.mem_filter.mp ha
     exact hl a this.1 this.2
 
-/-- **zip** as a move: fold the zip, or fold each list and compose. -/
+/-- **zip** as a move: fold the zip, or fold each list and compose.
+    Not an RCL move: the move zip was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.zipWith`. -/
 theorem zip_fold' (k : R) (l l' : List R) (h : l.length = l'.length) :
     fold k (zip k l l') = circK k (fold k l) (fold k l') := by
   rw [fold_is_chain, fold_is_chain, fold_is_chain]; exact zip_fold k l l' h
 
-/-- **scan under a guard**: every running total has a guarded property, if every item has it. -/
+/-- **scan under a guard**: every running total has a guarded property, if every item has it.
+    Not an RCL move: the move scan was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.scanl`. -/
 theorem scan_guard {k : R} {P : R → Prop} (h : Guarded k P) :
     ∀ (l : List R) (b : R), P b → (∀ a ∈ l, P a) → ∀ x ∈ List.scanl (circK k) b l, P x
   | [], b, hb, _, x, hx => by rw [List.scanl_nil, List.mem_singleton] at hx; rw [hx]; exact hb
@@ -342,7 +352,8 @@ theorem unnest_blocks (k : R) : ∀ ls : List (List R), fold k ls.flatten = fold
     rfl
 
 /-- **unnest**: a chain of chains is one chain. Folding the unnested list is folding each item's block, then folding
-    the results; one statement for any number of blocks of any size. -/
+    the results; one statement for any number of blocks of any size.
+    Not an RCL move: the move unnest was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.prod_flatten` (core Lean). -/
 theorem unnest_fold {α : Type} (k : R) (f : α → List R) (l : List α) :
     fold k (unnest f l) = fold k (map (fun x => fold k (f x)) l) := by
   show fold k (List.flatMap f l) = _
@@ -400,7 +411,8 @@ theorem probe_wall {k : R} (hz : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h1
     1 + k * fold k l = 0 ↔ ∃ a ∈ l, 1 + k * a = 0 := by
   intros; apply is_on_wall <;> assumption
 
-/-- **cut**: a chain is the chain of its first n pieces composed with the chain of the rest. -/
+/-- **cut**: a chain is the chain of its first n pieces composed with the chain of the rest.
+    Not an RCL move: the move cut was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.prod_append` (core Lean). -/
 theorem cut (k : R) (n : Nat) (l : List R) :
     fold k l = circK k (fold k (l.take n)) (fold k (l.drop n)) := by
   rw [fold_is_chain, fold_is_chain, fold_is_chain, ← fold_append, List.take_append_drop]

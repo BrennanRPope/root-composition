@@ -7,7 +7,7 @@
   The showcase (page 9.2.5.2) wrote seven known proofs in the moves and found three places where the moves didn't
   help, each for want of one move. These are those moves:
 
-  * **yield_part_bound** (query; was drop): a part is at most the whole. If x² + y² = S then x² ≤ S. Dropping the second part of a size
+  * **sq_le_of_add_sq_eq** (query; was drop): a part is at most the whole. If x² + y² = S then x² ≤ S. Dropping the second part of a size
     turns an equality of sizes (split) into a bound.
   * **yield_bound_by_discriminant** (query; was discriminate): read a quadratic's discriminant. If x is a root of X² − sX + p then s² − 4p = (2x − s)²,
     the square of the root's distance from the middle, so 4p ≤ s². The second form: a quadratic that never goes below
@@ -34,20 +34,21 @@ theorem sq_nonneg (s : Rat) : 0 ≤ s * s := by
   · exact Rat.mul_nonneg h h
   · have := Rat.mul_nonneg (by grind : (0 : Rat) ≤ -s) (by grind : (0 : Rat) ≤ -s); grind
 
-/-- **yield_part_bound** (was drop): if x² + y² = S then x² ≤ S (drop the second part). -/
-theorem yield_part_bound {x y S : Rat} (h : x * x + y * y = S) : x * x ≤ S := by
+/-- **sq_le_of_add_sq_eq** (was drop): if x² + y² = S then x² ≤ S (drop the second part).
+    Not an RCL move: the move yield part bound was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `le_add_of_nonneg_right`. -/
+theorem sq_le_of_add_sq_eq {x y S : Rat} (h : x * x + y * y = S) : x * x ≤ S := by
   have := sq_nonneg y; grind
 
-/-- Old name of `yield_part_bound`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+/-- Old name of `sq_le_of_add_sq_eq`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem drop {x y S : Rat} (h : x * x + y * y = S) : x * x ≤ S := by
-  intros; apply yield_part_bound <;> assumption
+  intros; apply sq_le_of_add_sq_eq <;> assumption
 
-/-- **yield_part_bound_size** (was drop on a size): the first part squared is at most the size². -/
-theorem yield_part_bound_size (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := yield_part_bound (y := z.2) rfl
+/-- **fst_sq_le_size2** (was drop on a size): the first part squared is at most the size². -/
+theorem fst_sq_le_size2 (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := sq_le_of_add_sq_eq (y := z.2) rfl
 
-/-- Old name of `yield_part_bound_size`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+/-- Old name of `fst_sq_le_size2`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem drop_size (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := by
-  intros; apply yield_part_bound_size <;> assumption
+  intros; apply fst_sq_le_size2 <;> assumption
 
 /-! ### discriminate: read a quadratic's discriminant -/
 

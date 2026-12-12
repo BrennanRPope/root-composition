@@ -68,8 +68,9 @@ theorem pow_lt_pow {u v : Rat} (hu : 0 ≤ u) (huv : u < v) : ∀ N : Nat, u ^ (
 
 /-- **yield bases ordered like powers** (candidate): two numbers that are not negative are ordered the way their
     equal powers are. Interface: takes u, v ≥ 0 and u^(N+1) ≤ v^(N+1); returns u ≤ v. Familiar name: taking the
-    (N + 1)-th root keeps order (monotonicity of the root). -/
-theorem yield_bases_ordered_like_powers {u v : Rat} (_hu : 0 ≤ u) (_hv : 0 ≤ v) (N : Nat)
+    (N + 1)-th root keeps order (monotonicity of the root).
+    Not an RCL move: the move yield bases ordered like powers was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `pow_le_pow_iff_left₀`, `le_of_pow_le_pow_left₀`. -/
+theorem le_of_pow_succ_le_pow_succ {u v : Rat} (_hu : 0 ≤ u) (_hv : 0 ≤ v) (N : Nat)
     (h : u ^ (N + 1) ≤ v ^ (N + 1)) : u ≤ v :=
   Decidable.byContradiction fun hn => by
     have := pow_lt_pow _hv (Rat.not_le.mp hn) N
@@ -108,7 +109,7 @@ theorem young (x y : Rat) (hx : 0 ≤ x) (hy : 0 ≤ y) (m n : Nat) (hmn : 0 < m
     rw [← hN]; exact key
   have hm : 0 ≤ (m * x ^ (m + n) + n * y ^ (m + n)) / ((m : Rat) + n) := by
     rw [← hmean]; exact mean_nonneg hpos
-  exact yield_bases_ordered_like_powers
+  exact le_of_pow_succ_le_pow_succ
     (Rat.mul_nonneg (Rat.pow_nonneg hx) (Rat.pow_nonneg hy)) hm N key'
 
 /-- The square case: x·y ≤ (x² + y²)/2. -/

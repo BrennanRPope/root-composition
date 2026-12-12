@@ -15,7 +15,7 @@
     regroup   brackets don't matter (lines compose as maps)               `regroup`
     swap      order doesn't matter on one dial                            `swap`, `swap_middle`
     collapse  0 is the line y = x, which does nothing                     `lift_zero`, `collapse_left`
-    squash    a' undoes a when their lines compose to y = x               `is_undo` (was `undoes_iff`)
+    squash    a' undoes a when their lines compose to y = x               `circK_eq_zero_iff_lift_comp_eq_id` (was `undoes_iff`)
     turn      compose with one fixed value (axiom 6's turn)               `turn`, `lift_turn`, `turn_turn`
     climb     n copies of a is the line of a applied n times              `lift_climb`
     flatten   climbs add: heights on the helix add                        `flatten`
@@ -91,17 +91,20 @@ theorem stretch_comp (f g : Aff R) : stretch (f ⊚ g) = stretch f * stretch g :
 /-- **collapse**: the element 0 is the line y = x. -/
 theorem lift_zero (k : R) : lift k 0 = Aff.id := lawMap_zero k
 
+/-- Not an RCL move: the move collapse was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `mul_one`, `one_mul`; `AffineMap.id_comp`. -/
 theorem collapse_left (f : Aff R) : Aff.id ⊚ f = f := Aff.id_comp f
 theorem collapse_right (f : Aff R) : f ⊚ Aff.id = f := Aff.comp_id f
 
-/-- **regroup**: lines compose as maps, so brackets don't matter. -/
+/-- **regroup**: lines compose as maps, so brackets don't matter.
+    Not an RCL move: the move regroup was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `mul_assoc`; `AffineMap.comp_assoc`. -/
 theorem regroup (f g h : Aff R) : (f ⊚ g) ⊚ h = f ⊚ (g ⊚ h) := Aff.comp_assoc f g h
 
 /-- **swap**: on one dial, order doesn't matter.
 Mathlib: `mul_comm` on `Weighted k` (affine maps in general don't commute). -/
 theorem swap (k a b : R) : lift k a ⊚ lift k b = lift k b ⊚ lift k a := lawMap_comm k a b
 
-/-- **swap** in the middle of four (regroup, swap, regroup). -/
+/-- **swap** in the middle of four (regroup, swap, regroup).
+    Not an RCL move: the move swap_middle was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `mul_mul_mul_comm`. -/
 theorem swap_middle (k a b c d : R) :
     (lift k a ⊚ lift k b) ⊚ (lift k c ⊚ lift k d) = (lift k a ⊚ lift k c) ⊚ (lift k b ⊚ lift k d) := by
   rw [regroup, ← regroup (lift k b), swap k b c, regroup, ← regroup]
@@ -114,7 +117,8 @@ theorem by_lift {k a b : R} (h : lift k a = lift k b) : a = b := by
 /-- **apply**: the intercept of a composite line is the first line evaluated at the second's intercept. -/
 theorem read_comp (f g : Aff R) : read (f ⊚ g) = f.apply (read g) := rfl
 
-/-- **apply**: a ∘ b is a's line evaluated at b (the ruled picture of page 0.2.3), as lift, compose, read. -/
+/-- **apply**: a ∘ b is a's line evaluated at b (the ruled picture of page 0.2.3), as lift, compose, read.
+    Not an RCL move: the move apply was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: function application; `AffineMap` coercion. -/
 theorem compose_apply (k a b : R) : circK k a b = (lift k a).apply b := by
   rw [← read_lift k (circK k a b), lift_compose, read_comp, read_lift]
 
@@ -131,7 +135,8 @@ theorem stretch_compose (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k
 
 /-! ### The operation's own rules (grouping, either order, zero), as chains of moves -/
 
-/-- Grouping: lift, compose, regroup, compose back, read. -/
+/-- Grouping: lift, compose, regroup, compose back, read.
+    Not an RCL move: the move compose rules was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `mul_assoc`, `mul_comm`, `mul_one` on `Weighted k`. -/
 theorem compose_assoc (k a b c : R) : circK k (circK k a b) c = circK k a (circK k b c) := by
   apply by_lift
   rw [lift_compose, lift_compose, regroup, lift_compose, lift_compose]
@@ -148,15 +153,16 @@ theorem compose_zero (k a : R) : circK k a 0 = a := by
 
 /-! ### squash: undoing -/
 
-/-- **squash**: a' undoes a exactly when their lines compose to y = x. -/
-theorem is_undo (k a a' : R) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = Aff.id := by
+/-- **squash**: a' undoes a exactly when their lines compose to y = x.
+    Not an RCL move: the move is undo was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `mul_eq_one_iff`. -/
+theorem circK_eq_zero_iff_lift_comp_eq_id (k a a' : R) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = Aff.id := by
   constructor
   · intro h; rw [← lift_compose, h, lift_zero]
   · intro h; apply by_lift; rw [lift_compose, h, lift_zero]
 
-/-- Old name of `is_undo`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+/-- Old name of `circK_eq_zero_iff_lift_comp_eq_id`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem undoes_iff (k a a' : R) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = Aff.id := by
-  intros; apply is_undo <;> assumption
+  intros; apply circK_eq_zero_iff_lift_comp_eq_id <;> assumption
 
 /-! ### turn: axiom 6's turn is composing with one fixed value -/
 
@@ -196,12 +202,14 @@ theorem iter_add (f : Aff R) (m n : Nat) : Aff.iter f (m + n) = Aff.iter f m ⊚
   | zero => rw [Nat.add_zero, Aff.iter, collapse_right]
   | succ n ih => rw [← Nat.add_assoc, Aff.iter, Aff.iter, ih, regroup]
 
-/-- **flatten**: climbs add. Climbing m steps and then n steps is climbing m + n: heights on the helix add. -/
+/-- **flatten**: climbs add. Climbing m steps and then n steps is climbing m + n: heights on the helix add.
+    Not an RCL move: the move flatten was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `pow_add`; `Function.iterate_add`. -/
 theorem flatten (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := by
   apply by_lift
   rw [lift_climb, iter_add, lift_compose, lift_climb, lift_climb]
 
-/-- A climb's slope is the slope to the n-th power (the classic `wpow_lift`, as climb then stretch). -/
+/-- A climb's slope is the slope to the n-th power (the classic `wpow_lift`, as climb then stretch).
+    Not an RCL move: the move stretch_climb was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `map_pow`. -/
 theorem stretch_climb (k a : R) (n : Nat) : stretch (Aff.iter (lift k a) n) = (1 + k * a) ^ n := by
   induction n with
   | zero => exact (Semiring.pow_zero _).symm
@@ -216,7 +224,8 @@ theorem stretch_climb (k a : R) (n : Nat) : stretch (Aff.iter (lift k a) n) = (1
   t·h·k of 0.2.3 (measured with plus and minus) is gone: the mixed difference is the identity. The twist measures
   how far composing is from adding, which is k itself, not a missing move. -/
 
-/-- **shrink**: the line that undoes a has the reciprocal slope: (1 + k·a)(1 + k·a') = 1. -/
+/-- **shrink**: the line that undoes a has the reciprocal slope: (1 + k·a)(1 + k·a') = 1.
+    Not an RCL move: the move shrink was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `map_inv`, `Units.mul_inv`. -/
 theorem shrink_undo {k a a' : R} (h : circK k a a' = 0) : stretch (lift k a) * stretch (lift k a') = 1 := by
   rw [stretch_lift, stretch_lift, ← stretch_compose, h, Semiring.mul_zero, Semiring.add_zero]
 
@@ -256,7 +265,8 @@ section Field
 variable {K : Type} [Field K]
 
 /-- **solve**: a tilted line (slope ≠ 0) reaches every value c, at x = (c − intercept)/slope. The line's one
-    piece of field arithmetic, done once. -/
+    piece of field arithmetic, done once.
+    Not an RCL move: the move solve was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `eq_div_iff`; `AffineEquiv`. -/
 theorem solve (f : Aff K) (c : K) (h : stretch f ≠ 0) : f.apply ((c - read f) / stretch f) = c := by
   simp only [Aff.apply, stretch, read] at *; grind
 

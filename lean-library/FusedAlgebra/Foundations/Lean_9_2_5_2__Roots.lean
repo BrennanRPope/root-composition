@@ -74,7 +74,8 @@ def E : List (Rat × Rat) → Rat × Rat → Rat × Rat → Rat × Rat
   | [], _, _ => (0, 0)
   | r :: l, w, h => cadd (cadd (cmul (csub w r) (E l w h)) (D l w)) (cmul h (E l w h))
 
-/-- D is the derivative: P(w + h) = P(w) + h·D(w) + h²·E. -/
+/-- D is the derivative: P(w + h) = P(w) + h·D(w) + h²·E.
+    Not an RCL move: the move differentiate was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Polynomial.derivative`, `Polynomial.taylor`. -/
 theorem deriv_check (l : List (Rat × Rat)) (w h : Rat × Rat) :
     P l (cadd w h) = cadd (cadd (P l w) (cmul h (D l w))) (cmul (cmul h h) (E l w h)) := by
   induction l with
@@ -128,8 +129,9 @@ theorem hull_V (u : Rat × Rat) (M : Rat) (w : Rat × Rat) :
       (hl r (List.mem_cons_self ..)) (hull_V u M w l (fun q hq => hl q (List.mem_cons_of_mem r hq)))
     simp only [V, N]; unfold dot cadd smul at *; simp only; grind
 
-/-- A polynomial is zero only at one of its roots. -/
-theorem yield_root_of_zero : ∀ (l : List (Rat × Rat)) (w : Rat × Rat), P l w = (0, 0) → ∃ r ∈ l, w = r
+/-- A polynomial is zero only at one of its roots.
+    Not an RCL move: the move yield root of zero was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.prod_eq_zero_iff`. -/
+theorem root_of_P_eq_zero : ∀ (l : List (Rat × Rat)) (w : Rat × Rat), P l w = (0, 0) → ∃ r ∈ l, w = r
   | [], _, h => by simp only [P, Prod.mk.injEq] at h; grind
   | r :: l, w, h => by
     simp only [P] at h
@@ -138,7 +140,7 @@ theorem yield_root_of_zero : ∀ (l : List (Rat × Rat)) (w : Rat × Rat), P l w
     · refine ⟨r, List.mem_cons_self .., ?_⟩
       have := size2_eq_zero h0; unfold csub at this; simp only [Prod.mk.injEq] at this
       apply Prod.ext <;> grind
-    · obtain ⟨q, hq, e⟩ := yield_root_of_zero l w (size2_eq_zero h0)
+    · obtain ⟨q, hq, e⟩ := root_of_P_eq_zero l w (size2_eq_zero h0)
       exact ⟨q, List.mem_cons_of_mem r hq, e⟩
 
 /-- **Gauss–Lucas** in moves (half-plane form): if every root of P has u·r ≤ M, every critical point w
@@ -162,7 +164,7 @@ theorem gauss_lucas {l : List (Rat × Rat)} {w u : Rat × Rat} {M : Rat} (hl : l
       simp only [N] at hN
       have a := size2_nonneg (P l' w)
       have b := Rat.mul_nonneg (size2_nonneg (csub w r)) (N_nonneg w l')
-      obtain ⟨q, hq, e⟩ := yield_root_of_zero l' w (size2_eq_zero (by grind))
+      obtain ⟨q, hq, e⟩ := root_of_P_eq_zero l' w (size2_eq_zero (by grind))
       rw [e]; exact hM q (List.mem_cons_of_mem r hq)
 
 /-! ## 2. The fundamental theorem's size leash: far out, the top term wins -/
@@ -179,7 +181,7 @@ theorem le_of_sq_le {x y : Rat} (hy : 0 ≤ y) (h : x * x ≤ y * y) : x ≤ y :
   · have := sq_lt hy (show y < x by grind); grind
 
 /-- Sizes add at most (the triangle inequality, with squared sizes and no square root): by Cauchy–Schwarz
-    (**split**, **yield_part_bound**), the reading of a along b is at most |a|·|b|.
+    (**split**, **sq_le_of_add_sq_eq**), the reading of a along b is at most |a|·|b|.
 Mathlib: `norm_add_le`, `real_inner_le_norm` (the squared form over fractions). -/
 theorem yield_bound_by_triangle {a b : Rat × Rat} {A B : Rat} (hA : 0 ≤ A) (hB : 0 ≤ B) (ha : size2 a ≤ A * A)
     (hb : size2 b ≤ B * B) : size2 (cadd a b) ≤ (A + B) * (A + B) := by

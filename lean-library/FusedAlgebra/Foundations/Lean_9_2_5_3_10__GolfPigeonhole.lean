@@ -6,7 +6,8 @@
 
   The pigeonhole principle: put more pigeons than holes, and two pigeons share a hole. The proof in moves: if no two
   shared, the pigeons' holes would be a list with no repeats sitting inside the list of holes, and such a list is no
-  longer than the one it sits in (yield fits). So there would be no more pigeons than holes.
+  longer than the one it sits in (core Lean's `List.Nodup.length_le_of_subset`; it was the candidate yield fits,
+  dropped Dec 12, 2026 as a copy). So there would be no more pigeons than holes.
 
   On the helix: wind n + 1 different whole numbers onto the helix with n steps per turn (a number's hole is its
   remainder mod n, which column it stands in). Two of them stand in one column, so they differ by whole turns, a
@@ -17,15 +18,11 @@
 
 namespace Moves.ProofGolf.Pigeonhole
 
-/-- **yield fits** (candidate): a list with no repeats that sits inside another list is no longer than it. -/
-theorem yield_fits {α : Type} {l m : List α} (hl : l.Nodup) (hsub : l ⊆ m) : l.length ≤ m.length :=
-  hl.length_le_of_subset hsub
-
 /-- **yield shared hole witness pair** (candidate): more pigeons than holes, so two different pigeons land in one hole.
 Mathlib: `Finset.exists_ne_map_eq_of_card_lt_of_maps_to`. -/
 theorem yield_shared_hole_witness_pair {α : Type} [DecidableEq α] {P : List α} (hP : P.Nodup) {n : Nat} (f : α → Nat)
     (hf : ∀ p ∈ P, f p < n) (hmore : n < P.length) : ∃ p ∈ P, ∃ q ∈ P, p ≠ q ∧ f p = f q := by
-  refine Classical.byContradiction fun hno => absurd (yield_fits (l := P.map f) (m := List.range n) ?_ ?_) ?_
+  refine Classical.byContradiction fun hno => absurd (List.Nodup.length_le_of_subset (l₁ := P.map f) (l₂ := List.range n) ?_ ?_) ?_
   · exact List.pairwise_map.2 (hP.imp_of_mem fun hp hq hpq e => hno ⟨_, hp, _, hq, hpq, e⟩)
   · intro h hh; obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hh; exact List.mem_range.2 (hf p hp)
   · simp; omega

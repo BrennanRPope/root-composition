@@ -29,11 +29,12 @@ theorem mem_units {n x : Nat} : x ∈ units n ↔ x < n ∧ Nat.gcd x n = 1 := b
 /-- **yield fills** (candidate): a list with no repeats that lies inside another list with no repeats, and is at least
     as long, is a reshuffle of it. Built on **yield fits** (Brennan, Dec 11: single responsibility): a missing place
     would leave l inside m with one place taken out, and fits says that is too short. On the turn: a walk that never lands twice, staying inside a set of places as
-    many as its steps, lands on every place. -/
-theorem yield_fills {l m : List Nat} (hl : l.Nodup) (hm : m.Nodup) (hsub : l ⊆ m) (hlen : m.length ≤ l.length) :
+    many as its steps, lands on every place.
+    Not an RCL move: the move yield fills was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Finset.eq_of_subset_of_card_le`. -/
+theorem perm_of_nodup_subset_of_length_le {l m : List Nat} (hl : l.Nodup) (hm : m.Nodup) (hsub : l ⊆ m) (hlen : m.length ≤ l.length) :
     l.Perm m := by
   refine (List.perm_ext_iff_of_nodup hl hm).2 fun y => ⟨(hsub ·), fun hy => Classical.byContradiction fun hn => ?_⟩
-  have := Moves.ProofGolf.Pigeonhole.yield_fits hl fun z hz => (List.mem_erase_of_ne (fun e : z = y => hn (e ▸ hz))).2 (hsub hz)
+  have := List.Nodup.length_le_of_subset hl fun z hz => (List.mem_erase_of_ne (fun e : z = y => hn (e ▸ hz))).2 (hsub hz)
   rw [List.length_erase_of_mem hy] at this
   have := List.length_pos_of_mem hy
   omega
@@ -41,7 +42,7 @@ theorem yield_fills {l m : List Nat} (hl : l.Nodup) (hm : m.Nodup) (hsub : l ⊆
 /-- Multiplying by a reshuffles the coprime places. -/
 theorem shuffle {a n : Nat} (ha : Nat.Coprime a n) : ((units n).map fun x => a * x % n).Perm (units n) := by
   have hnd : (units n).Nodup := List.nodup_range.filter _
-  refine yield_fills (List.pairwise_map.2 (hnd.imp_of_mem fun hx hy hxy e => hxy ?_)) hnd ?_ (by simp)
+  refine perm_of_nodup_subset_of_length_le (List.pairwise_map.2 (hnd.imp_of_mem fun hx hy hxy e => hxy ?_)) hnd ?_ (by simp)
   · intro y hy
     obtain ⟨x, hx, rfl⟩ := List.mem_map.1 hy
     have hn : 0 < n := Nat.lt_of_le_of_lt (Nat.zero_le _) (mem_units.1 hx).1

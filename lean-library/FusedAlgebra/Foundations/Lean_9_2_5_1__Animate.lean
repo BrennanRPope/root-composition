@@ -38,7 +38,8 @@ set_option linter.unusedSectionVars false
 section Slide
 variable {R : Type} [CommSemiring R]
 
-/-- **slide**: a ∘ b is b moved by a, scaled by b's stretch 1 + k·b. -/
+/-- **slide**: a ∘ b is b moved by a, scaled by b's stretch 1 + k·b.
+    Not an RCL move: the move slide was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `compose_apply` rearranged. -/
 theorem slide_by_stretch (k a b : R) : circK k a b = b + a * (1 + k * b) := by
   unfold circK; grind
 
@@ -98,7 +99,8 @@ theorem unwrap_step {p d : Int} (h1 : -(p / 2) ≤ d) (h2 : d < p - p / 2) : sho
   unfold shortStep; rw [Int.emod_eq_of_lt (by omega) (by omega)]; omega
 
 /-- **unwrap**: reading two climbs a, b only on the circle (a % p, b % p) and taking the short way round gives
-    back the true climb b − a, whenever that climb is short. -/
+    back the true climb b − a, whenever that climb is short.
+    Not an RCL move: the move unwrap was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `toIcoMod`. -/
 theorem unwrap {p a b : Int} (h1 : -(p / 2) ≤ b - a) (h2 : b - a < p - p / 2) :
     shortStep p (b % p - a % p) = b - a := by
   have e : b % p - a % p = (b - a) + p * (a / p - b / p) := by

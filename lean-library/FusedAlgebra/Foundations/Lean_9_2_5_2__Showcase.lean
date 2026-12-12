@@ -139,9 +139,9 @@ theorem geometric_plain (m : Int) : ∀ n, (m - 1) * geo m n = m ^ n - 1
   In moves: ac + bd is the first part of z·conj(w) for z = (a, b), w = (c, d) (the relative turn, **bend**'s
   `relative_turn`), and sizes multiply (**split**). A first part squared is at most the whole size². -/
 
-/-- Move chain: split the size of z·conj(w), read its first part as the relative turn, bound the part by the whole (yield_part_bound). -/
+/-- Move chain: split the size of z·conj(w), read its first part as the relative turn, bound the part by the whole (sq_le_of_add_sq_eq). -/
 theorem cauchy_schwarz (a b c d : Rat) : (a * c + b * d) * (a * c + b * d) ≤ (a * a + b * b) * (c * c + d * d) := by
-  have h := yield_part_bound_size (cmul (a, b) (conj (c, d)))
+  have h := fst_sq_le_size2 (cmul (a, b) (conj (c, d)))
   rw [size2_cmul, relative_turn] at h
   unfold size2 conj at h; simp only at h; grind
 

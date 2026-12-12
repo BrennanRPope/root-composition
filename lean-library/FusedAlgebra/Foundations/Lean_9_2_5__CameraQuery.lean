@@ -38,7 +38,8 @@ def Keeps {α β : Type} (f : α → β) (P : α → Prop) (Q : β → Prop) : P
 /-- The camera move f keeps equality: two things look the same after it only if they were the same. -/
 def KeepsEq {α β : Type} (f : α → β) : Prop := ∀ a b, f a = f b ↔ a = b
 
-/-- **test_after**: test after the camera move, conclude before it. -/
+/-- **test_after**: test after the camera move, conclude before it.
+    Not an RCL move: the move test after was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Function.Injective.eq_iff`. -/
 theorem test_after {α β : Type} {f : α → β} {P : α → Prop} {Q : β → Prop} (h : Keeps f P Q) (x : α)
     (hq : Q (f x)) : P x := (h x).1 hq
 

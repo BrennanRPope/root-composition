@@ -180,7 +180,8 @@ partial def findDial? (e : Expr) : Option Expr :=
 
 /-- **circ_ac**: close a goal `lhs = rhs` between chains of compositions on one dial, equal up to grouping,
     order and composing with 0. It reads both sides into trees, runs the normaliser and compares the sorted lists
-    by evaluation; the proof is `eq_of_normalForm_eq`. -/
+    by evaluation; the proof is `eq_of_normalForm_eq`.
+    Not an RCL move: the tactic was dropped Dec 12, 2026 as a wrapper; with the `Std.Associative` and `Std.Commutative` instances on `circK k`, Lean's `ac_rfl` does the same up to dropping zeros. -/
 elab "circ_ac" : tactic => withMainContext do
   let goal ← getMainGoal
   let ty ← instantiateMVars (← goal.getType)
