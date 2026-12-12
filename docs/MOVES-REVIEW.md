@@ -39,6 +39,8 @@ calls the move, so "real proofs" says how many of those are real theorems.
 
 ## What to look at
 
+- Duplicates of Lean and Mathlib (Dec 12, his ask): every move is checked on [MOVES-VS-MATHLIB.md](MOVES-VS-MATHLIB.md), with the closest built-in and a suggestion. Nothing is dropped until he says.
+
 - Names: do they say what the move does, in words a reader would guess? Brennan's rule (Dec 11, call): each name
   precise (longer is fine), unique and not generic, so names don't collide as the set grows. "Witness" marks a
   yield that hands back a specific object with its proof (yield minimum witness); a yield that hands back only a
