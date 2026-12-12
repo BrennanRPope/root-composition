@@ -33,6 +33,7 @@ calls the move, so "real proofs" says how many of those are real theorems.
 | yield off seam | A number one step behind a multiple of m is never a multiple of m. | 119 = 5·24 − 1, so 5 doesn't divide 119. | 1 (primes) |
 | yield climb as power | For p prime, climbing p times on dial 1 matches x to the power p, mod p. | wpow 1 x p and x^p leave the same remainder mod p. | 1 (Fermat) |
 | yield fills | If times a never lands two places on one spot, it just reshuffles the places. | Times 3 mod 10 sends 1, 3, 7, 9 to 3, 9, 1, 7. | 1 (Euler) |
+| yield above tangent | A power curve like t³ sits above its tangent line, by a square. | Tangent to t³ at 1, read at 2, is 4; the curve is at 8. | 1 (AM–GM for n numbers) |
 
 ## What to look at
 
@@ -41,3 +42,5 @@ calls the move, so "real proofs" says how many of those are real theorems.
 - Overlaps: yield fits and yield fills (Euler) rest on the same count; fills could be rewritten on fits.
 - Overlaps: the flip is the step in Cantor and Russell; the halting problem uses plain "not". The flip may stand
   as the operation's own move or fold into the diagonal's examples.
+- Overlaps: yield above tangent proves a curve is above a line; yield bound by line (Jensen) averages points that are
+  already above one. Together they are the convexity pair the size bounds will lean on.

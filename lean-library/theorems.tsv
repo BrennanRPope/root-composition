@@ -394,6 +394,10 @@ FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonh
 FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.yield_fits	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.yield_shared_hole	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_11__GolfHalting	Moves.ProofGolf.Halting.halting_by_diagonal	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM	Moves.ProofGolf.AMGM.am_gm	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM	Moves.ProofGolf.AMGM.mean_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM	Moves.ProofGolf.AMGM.sum_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM	Moves.ProofGolf.AMGM.yield_above_tangent	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat	Moves.ProofGolf.Fermat.frobenius_by_turn	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat	Moves.ProofGolf.Fermat.little_fermat	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat	Moves.ProofGolf.Fermat.yield_climb_as_power	propext, Classical.choice, Quot.sound

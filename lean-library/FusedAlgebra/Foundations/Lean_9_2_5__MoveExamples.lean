@@ -41,6 +41,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler
 import FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops
 import FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor
 import FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole
+import FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM
 
 namespace Moves.Examples
 
@@ -373,5 +374,8 @@ example : ([3, 1] : List Nat).length ≤ [1, 2, 3].length := Moves.ProofGolf.Pig
 
 -- move: yield shared hole | query | candidate | Moves.ProofGolf.Pigeonhole.yield_shared_hole
 example : ∃ p ∈ [2, 7, 11, 15], ∃ q ∈ [2, 7, 11, 15], p ≠ q ∧ p % 3 = q % 3 := Moves.ProofGolf.Pigeonhole.yield_shared_hole (n := 3) (by decide) (· % 3) (by decide) (by decide)
+
+-- move: yield above tangent | query | candidate | Moves.ProofGolf.AMGM.yield_above_tangent
+example : (1 : Rat) ^ 2 * ((2 + 1) * 2 - 2 * 1) ≤ 2 ^ (2 + 1) := Moves.ProofGolf.AMGM.yield_above_tangent (by decide) (by decide) 2
 
 end Moves.Examples

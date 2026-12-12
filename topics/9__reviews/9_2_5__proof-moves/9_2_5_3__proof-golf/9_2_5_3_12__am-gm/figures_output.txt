@@ -1,0 +1,3 @@
+AM–GM holds on the sample lists; (n+1)·b − n·a = x and a^n·x ≤ b^(n+1) on the samples
+picture: 2·8 = 16 ≤ 25; x = 2 joins: a = 5, b = 4, a²x = 50 ≤ 64, product 32
+wrote am-gm.png
