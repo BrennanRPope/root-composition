@@ -19,7 +19,11 @@ Writes:
   the block between the moves markers in topics/9__reviews/9_2_5__proof-moves/README.md, with each move's level
   (0 when it is built on no other move, else one more than the highest move it is built on; read off the Lean text,
   Brennan, Dec 10, 2026: "there should be some way to know whether something's a higher level or a lower level")
---check exits 1 if either is out of date (CI runs it).
+  the Uses cell of every row in the first two tables of docs/MOVES-REVIEW.md (Promoted, Candidates)
+Real proofs are the theorems and lemmas that call a move (examples, definitions and tactics left out); call sites
+count every mention. Brennan, Dec 12, 2026 (call): "let's add the usage counts to the index, but having it be
+automatically added would be really important."
+--check exits 1 if any of them is out of date (CI runs it).
 """
 import re, sys
 from pathlib import Path
@@ -29,6 +33,7 @@ LIB = ROOT / "lean-library" / "FusedAlgebra"
 REGISTER = LIB / "Foundations" / "Lean_9_2_5__MoveExamples.lean"
 OUT_LEAN = LIB / "Foundations" / "Lean_9_2_5__MoveCounts.lean"
 PAGE = ROOT / "topics" / "9__reviews" / "9_2_5__proof-moves" / "README.md"
+REVIEW = ROOT / "docs" / "MOVES-REVIEW.md"
 BEGIN, END = "<!-- moves:begin (written by tools/move_counts.py) -->", "<!-- moves:end -->"
 TACTICS = {"circ_ac": "circ_ac", "moves_normalize": "(moves_normalize <;> first | circ_ac | grind)"}
 
@@ -88,26 +93,32 @@ def sees(space, spaces, opens):
 
 def count(name, texts):
     """Uses of a move's Lean name: bare where the file can see its namespace, qualified anywhere. Uses inside the
-    name's own declaration, and inside tactic definitions (macro, elab), are left out."""
+    name's own declaration, and inside tactic definitions (macro, elab), are left out. Returns the number of call
+    sites and the real proofs that make them: the theorems and lemmas (not examples, definitions or tactics), as
+    (file number, short name)."""
     short = name.split(".")[-1]
     space = ".".join(name.split(".")[:-1])
     bare = re.compile(r"(?<![\w.'])" + re.escape(short) + r"(?![\w'])")
     qual = re.compile(r"(?<![\w.'])" + re.escape(name) + r"(?![\w'])") if space else None
-    n = 0
-    for spaces, opens, t in texts:
+    n, proofs = 0, set()
+    for fi, (spaces, opens, t) in enumerate(texts):
         see = sees(space, spaces, opens)
-        current = ""
+        current, kind = "", ""
         for ln in t.splitlines():
             h = HEADER.match(ln)
             if h:
                 kw, nm = h.group(3), h.group(4)
                 current = "<tactic>" if kw in ("macro", "elab", "syntax", "macro_rules") else nm.split(".")[-1]
+                kind = kw
                 if kw in ("macro", "elab", "syntax", "macro_rules"):
                     continue
             if current == "<tactic>" or current == short:
                 continue
-            n += len(bare.findall(ln)) if see else len(qual.findall(ln))
-    return n
+            k = len(bare.findall(ln)) if see else len(qual.findall(ln))
+            n += k
+            if k and kind in ("theorem", "lemma"):
+                proofs.add((fi, current))
+    return n, proofs
 
 
 def bodies(texts):
@@ -170,7 +181,9 @@ def build():
     moves = register()
     texts = sources()
     for i, mv in enumerate(moves):
-        mv["uses"] = sum(count(n, texts) for n in mv["counted"])
+        counted = [count(n, texts) for n in mv["counted"]]
+        mv["uses"] = sum(c for c, _ in counted)
+        mv["proofs"] = sorted({p for _, ps in counted for p in ps}, key=lambda p: (p[1], p[0]))
         mv["order"] = i
     levels(moves, texts)
     ranked = sorted(moves, key=lambda m: (-m["uses"], m["order"]))
@@ -194,18 +207,47 @@ def moveTable : List (String × String × Nat) := [
 
 end Moves.TryMoves
 '''
-    table = ["| Move | Kind | Status | Uses | Level | Built on | Example (the expected syntax) |",
-             "|---|---|---|---|---|---|---|"]
+    table = ["| Move | Kind | Status | Real proofs | Call sites | Level | Built on | Example (the expected syntax) |",
+             "|---|---|---|---|---|---|---|---|"]
     for m in ranked:
         ex = m["example"].replace("|", "\\|")
         on = ", ".join(m["built_on"]) or "the operation alone"
-        table.append(f'| {m["name"]} | {m["kind"]} | {m["status"]} | {m["uses"]} | {m["level"]} | {on} | `{ex}` |')
+        table.append(f'| {m["name"]} | {m["kind"]} | {m["status"]} | {len(m["proofs"])} | {m["uses"]} | {m["level"]} | {on} | `{ex}` |')
     block = BEGIN + "\n\n" + "\n".join(table) + "\n\n" + END
     page = PAGE.read_text()
     if BEGIN not in page:
         raise SystemExit(f"{PAGE}: no moves block; add the two marker lines first")
     new_page = re.sub(re.escape(BEGIN) + r".*?" + re.escape(END), lambda _: block, page, flags=re.S)
-    return lean, new_page, ranked
+    return lean, new_page, ranked, review_text(ranked)
+
+
+def uses_cell(m):
+    names = sorted({p[1] for p in m["proofs"]})
+    k = len(m["proofs"])
+    cell = f'{k} real proof{"" if k == 1 else "s"}, {m["uses"]} call site{"" if m["uses"] == 1 else "s"}'
+    if 0 < len(names) <= 5:
+        cell += " (" + ", ".join(f"`{n}`" for n in names) + ")"
+    return cell
+
+
+def review_text(ranked):
+    """MOVES-REVIEW.md with the Uses cell of each move's row written from the counts. Only the Promoted and
+    Candidates tables; a row whose move is not in the register is left as it is. The cell is found from the right
+    (Uses is fourth from the end in Promoted, third in Candidates), so a pipe in the text does not move it."""
+    by_name = {m["name"]: m for m in ranked}
+    out, section = [], ""
+    for ln in REVIEW.read_text().split("\n"):
+        if ln.startswith("## "):
+            section = ln
+        back = 4 if section.startswith("## Promoted") else 3 if section.startswith("## Candidates") else 0
+        if back and ln.startswith("| ") and not ln.startswith("|---"):
+            parts = re.split(r"(?<!\\)\|", ln)
+            key = re.sub(r"\s*\((was|merges) .*$", "", parts[1].strip())
+            if key in by_name:
+                parts[-back] = " " + uses_cell(by_name[key]) + " "
+                ln = "|".join(parts)
+        out.append(ln)
+    return "\n".join(out)
 
 
 def lean_str(s):
@@ -213,9 +255,9 @@ def lean_str(s):
 
 
 def main():
-    lean, page, ranked = build()
+    lean, page, ranked, review = build()
     if "--check" in sys.argv:
-        stale = [p for p, t in ((OUT_LEAN, lean), (PAGE, page)) if not p.exists() or p.read_text() != t]
+        stale = [p for p, t in ((OUT_LEAN, lean), (PAGE, page), (REVIEW, review)) if not p.exists() or p.read_text() != t]
         if stale:
             print("Move counts are out of date; run python3 tools/move_counts.py:", *map(str, stale), sep="\n  ")
             sys.exit(1)
@@ -223,6 +265,7 @@ def main():
         return
     OUT_LEAN.write_text(lean)
     PAGE.write_text(page)
+    REVIEW.write_text(review)
     used = sum(1 for m in ranked if m["uses"])
     print(f"{len(ranked)} moves, {used} used at least once; most used: "
           + ", ".join(f'{m["name"]} {m["uses"]}' for m in ranked[:5]))

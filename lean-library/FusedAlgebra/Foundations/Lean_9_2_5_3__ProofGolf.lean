@@ -72,6 +72,7 @@ theorem not_dvd_of_dvd_succ {m N : Nat} (hm : 2 ≤ m) (h : m ∣ N + 1) : ¬ m 
     The well-ordering of the naturals, read forwards: descent says a test that always has a smaller witness has none,
     so a test with a witness has one with no smaller witness. SQL reading: `SELECT MIN(n) WHERE P(n)`.
     Brennan, Dec 11, 2026: "Build the least move".
+    Witness: hands back an object, for an example or a counterexample; see "What a witness is for" on page 9.2.5.
 Mathlib: `Nat.find`, `Nat.find_min`. -/
 theorem yield_minimum_witness {P : Nat → Prop} (h : ∃ n, P n) : ∃ m, P m ∧ ∀ k, k < m → ¬ P k := by
   apply Classical.byContradiction; intro hno

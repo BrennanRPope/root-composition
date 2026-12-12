@@ -19,6 +19,7 @@
 namespace Moves.ProofGolf.Pigeonhole
 
 /-- **yield shared hole witness pair** (candidate): more pigeons than holes, so two different pigeons land in one hole.
+    Witness: hands back an object, for an example or a counterexample; see "What a witness is for" on page 9.2.5.
 Mathlib: `Finset.exists_ne_map_eq_of_card_lt_of_maps_to`. -/
 theorem yield_shared_hole_witness_pair {α : Type} [DecidableEq α] {P : List α} (hP : P.Nodup) {n : Nat} (f : α → Nat)
     (hf : ∀ p ∈ P, f p < n) (hmore : n < P.length) : ∃ p ∈ P, ∃ q ∈ P, p ≠ q ∧ f p = f q := by
