@@ -11,6 +11,8 @@ column, whole turns apart. Status: working. Parent: [9.2.5.3 Proof golf](../READ
 [`Lean_9_2_5_3_10__GolfPigeonhole.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_10__GolfPigeonhole.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
+*Dec 12, 2026 (move set 2.0, Brennan: "Drop those that you choose"):* the candidate yield fits was dropped as a copy; the proof now calls core Lean's `List.Nodup.length_le_of_subset` directly. See [MOVES-VS-MATHLIB.md](../../../../../docs/MOVES-VS-MATHLIB.md). The story below keeps the names it had when written.
+
 *Dec 11, 2026.* Brennan, picking the next hole: "Pigeonhole".
 
 **The result.** Proved, globally, for any pigeons, any number of holes and any way of placing them. 6 lines in all,

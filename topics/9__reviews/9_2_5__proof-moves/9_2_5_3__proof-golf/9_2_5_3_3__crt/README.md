@@ -12,6 +12,8 @@ proof, written in moves. Status: working. Parent: [9.2.5.3 Proof golf](../README
 [`Lean_9_2_5_3_3__GolfCRT.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_3__GolfCRT.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
+*Dec 12, 2026 (move set 2.0, Brennan: "Drop those that you choose"):* the candidate yield lone step witness was dropped as a copy (Mathlib's `Nat.chineseRemainder`); its lemma is now `exists_modEq_one_zero_of_coprime`. See [MOVES-VS-MATHLIB.md](../../../../../docs/MOVES-VS-MATHLIB.md). The story below keeps the names it had when written.
+
 *Dec 11, 2026.* Brennan, picking the next hole: "Chinese remainder".
 
 **The result.** 11 lines and one new candidate move, **yield lone step witness**: a number that steps one notch on one turn

@@ -12,6 +12,8 @@ written in moves. Status: working. Parent: [9.2.5.3 Proof golf](../README.md); p
 [`Lean_9_2_5_3_4__GolfEuler.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_4__GolfEuler.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
+*Dec 12, 2026 (move set 2.0, Brennan: "Drop those that you choose"):* the candidate yield fills was dropped as a copy (Mathlib's `Finset.eq_of_subset_of_card_le`); its lemma is now `perm_of_nodup_subset_of_length_le`, and the size check calls core Lean's `List.Nodup.length_le_of_subset`. See [MOVES-VS-MATHLIB.md](../../../../../docs/MOVES-VS-MATHLIB.md). The story below keeps the names it had when written.
+
 *Dec 11, 2026.* Brennan, picking the next hole: "Euler's theorem".
 
 **The result.** 38 lines in all, with the main proof 9, and one new candidate move, **yield fills**: a walk that

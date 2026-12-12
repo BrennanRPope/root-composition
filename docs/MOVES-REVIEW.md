@@ -24,18 +24,24 @@ calls the move, so "real proofs" says how many of those are real theorems.
 | Candidate | One sentence | Tiny example | Uses (real proofs) | Reviewed |
 |---|---|---|---|---|
 | view as mirrored (merges view as mirror about half, was flip, and swizzle) | Mirror a point with any number of parts across a flat mirror; the mirror is the parameter. Interface: takes the mirror's normal nrm (not zero), its level c and a point p (pairs, triples or more); returns p mirrored across nrm·x = c. Its own undo; keeps the mirror in place. Settings: flip is nrm = (1, 0), c = 1/2 (the line x = 1/2, so a goes to 1 − a, on dial −2 a combined with 1); swizzle is nrm = (1, −1), c = 0 (the line y = x, so (a, b) goes to (b, a)). | Across y = x: (3, 4) goes to (4, 3). Across x = 1/2: 0 goes to 1, 3 goes to −2. In triples, across the plane z = 0: (a, b, d) goes to (a, b, −d). | 5 (Cantor, Russell, through the flip setting) | merged on Brennan's word, Dec 12, 2026 (call); name not yet reviewed |
-| yield fits | A list with no repeats that sits inside another list is no longer than it. | [3, 1] sits inside [1, 2, 3], so 2 ≤ 3. | 2 (pigeonhole, and yield fills calls it) |  |
 | yield shared hole witness pair (was yield shared hole) | More pigeons than holes, so two different pigeons land in one hole. | 2, 7, 11, 15 by remainder mod 3: 2 and 11 share hole 2. | 1 (pigeonhole) |  |
 | yield prime divides combination count (was yield groups of p) | For p prime and 0 < k < p, p divides the count C(p, k), the number of ways to colour k of p beads (it is the count p divides, not each colouring). Interface: takes p prime, 0 < k < p and the double count k·N = p·M; returns p ∣ N, with N the combination count. Picture: put the p beads in a circle; since p is prime, each colouring has p different turns, so the colourings come in groups of p. | 5 beads, 2 coloured: 10 ways, in 2 groups of 5. Needs p prime: 4 beads, 2 coloured gives 6, and 4 does not divide 6. | 2 (Fermat, Wilson) | approved by Brennan, Dec 11, 2026 (call) |
-| yield lone step witness (was yield lone step) | For coprime m and n there is a step that is 1 on one helix and 0 on the other. | e = 10 is 1 more than a multiple of 3 and a multiple of 5. | 2 (Chinese remainder) |  |
 | yield zero count by leash | If g stays closer to f than f is to zero, f and g have the same number of zeros inside. | z⁸ and a small nudge of it both have 8 zeros in the disk. | 1 (Rouché counting zeros) |  |
-| yield link factor | Each link's stretch divides the whole chain's stretch. | The chain of 1 and 2 on dial 1 has stretch 2·3 = 6, and 3 divides it. | 1 (primes) |  |
-| yield off seam | A number one step behind a multiple of m is never a multiple of m. | 119 = 5·24 − 1, so 5 doesn't divide 119. | 1 (primes) |  |
 | yield climb as power | For p prime, climbing p times on dial 1 matches x to the power p, mod p. | wpow 1 x p and x^p leave the same remainder mod p. | 1 (Fermat) |  |
-| yield fills | If times a never lands two places on one spot, it just reshuffles the places. Now built on yield fits (fits plus the size check the other way). | Times 3 mod 10 sends 1, 3, 7, 9 to 3, 9, 1, 7. | 1 (Euler) |  |
 | yield above tangent | A power curve like t³ sits above its tangent line, by a square. | Tangent to t³ at 1, read at 2, is 4; the curve is at 8. | 1 (AM–GM for n numbers) |  |
-| yield bases ordered like powers | Two numbers that are not negative are in the same order as their equal powers. Interface: takes u, v ≥ 0, a power N + 1 and u^(N+1) ≤ v^(N+1); returns u ≤ v. Familiar name: taking a root keeps order. | 2² = 4 ≤ 9 = 3², so 2 ≤ 3. Needs both not negative: 3² ≤ (−4)², yet 3 is not ≤ −4. | 1 (Young's inequality) |  |
 | yield alternating tail between zero and first term | A sum of shrinking terms with alternating signs, a₀ − a₁ + a₂ − …, stays between 0 and its first term. Interface: takes a sequence a with every aᵢ ≥ 0 and aᵢ₊₁ ≤ aᵢ, and a length n; returns 0 ≤ a₀ − a₁ + … ± aₙ₋₁ ≤ a₀. Familiar name: Leibniz's alternating series estimate. Cut anywhere, the rest of the sum lies between 0 and the first term left out (`altSum_bracket`). | 1 − 1/2 + 1/3 = 5/6, between 0 and 1. | 1 (the bracket on its own page; aimed at the Lee–Yang cosine cut-offs) |  |
+
+## Dropped Dec 12, 2026
+
+Brennan, Dec 12, 2026, on the keep-or-drop list ([MOVES-VS-MATHLIB.md](MOVES-VS-MATHLIB.md)): "Drop those that you
+choose", then "You might need to rework the proofs already built in our moves." 39 moves left the register (move set
+2.0), each a copy or thin wrapper of a Lean or Mathlib lemma whose name reads at least as well. Among the candidates
+above, these went: yield fits (core Lean's `List.Nodup.length_le_of_subset`), yield lone step witness (Mathlib's
+`Nat.chineseRemainder`), yield link factor (`List.dvd_prod`), yield off seam (`omega`), yield fills
+(`Finset.eq_of_subset_of_card_le`) and yield bases ordered like powers (`le_of_pow_le_pow_left₀`). Their lemmas stay
+as ordinary lemmas with plain names, and the proofs that used them were reworked. Kept after all, because each is in
+an open merge proposal: yield range, is end peaked, yield bound by end, yield crossing. The full list and the reasons
+are on the comparison page.
 
 ## What to look at
 

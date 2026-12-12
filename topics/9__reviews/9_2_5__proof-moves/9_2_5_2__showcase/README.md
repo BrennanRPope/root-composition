@@ -8,6 +8,8 @@ people might think, 'Oh, of course, a geometric proof' ... what I'm trying to sh
 make ... porting geometric proofs in easy, it also is good for ... just standard proofs, like ... just doing the job
 of proving things."
 
+*Dec 12, 2026 (move set 2.0, Brennan: "Drop those that you choose"):* yield part bound and yield root of zero were dropped as copies (Mathlib's `le_add_of_nonneg_right`, `List.prod_eq_zero_iff`); their lemmas are now `sq_le_of_add_sq_eq`, `fst_sq_le_size2` and `root_of_P_eq_zero`. See [MOVES-VS-MATHLIB.md](../../../../docs/MOVES-VS-MATHLIB.md). The story below keeps the names it had when written.
+
 **The result.** Seven known theorems, each proved in Lean, most of them twice: as a chain of moves and as a plain
 core-Lean proof. On the three picture proofs the moves say what the picture says, at about the plain proof's length.
 On the four standard ones, the moves help in two (the geometric series and Cauchy–Schwarz read as one climb seen two

@@ -24,6 +24,25 @@ built-in; **22 say more**. Of the 68 duplicates and wrappers, the proposal is to
 RCL family and reads better; its doc comment names the Mathlib lemma it wraps). Seven groups of specific moves could
 merge into general moves with open parameters (below).
 
+**Done (Dec 12, 2026, his word: "Drop those that you choose"; then "You might need to rework the proofs already built
+in our moves").** 39 moves are dropped from the register. Four marked drop are kept after all, because each sits in an
+open merge proposal below and dropping it would settle that merge without him: yield range (proposal 4), is end peaked
+and yield bound by end (proposals 2 and 3), and yield crossing (proposal 6). The register now holds 51 moves.
+Core Lean has no Mathlib, so a dropped move's lemma stays in the library as an ordinary lemma, marked "Not an RCL
+move" with Mathlib's name in its doc comment. Lemmas that carried a `yield_` or `is_` name (the names RCL keeps for
+moves) were renamed to plain descriptive names: `yield_fits` is gone (core Lean's `List.Nodup.length_le_of_subset`
+does it), and `yield_part_bound` → `sq_le_of_add_sq_eq`, `yield_part_bound_size` → `fst_sq_le_size2`,
+`yield_root_of_zero` → `root_of_P_eq_zero`, `yield_link_factor` → `link_stretch_dvd_chain_stretch`, `yield_off_seam` →
+`not_dvd_of_dvd_succ`, `yield_lone_step_witness` → `exists_modEq_one_zero_of_coprime`, `yield_fills` →
+`perm_of_nodup_subset_of_length_le`, `yield_bases_ordered_like_powers` → `le_of_pow_succ_le_pow_succ`,
+`yield_bound_by_join` → `chain_bound_by_links` (and `_below`), `is_undo` → `circK_eq_zero_iff_lift_comp_eq_id`. Seven
+proofs written in moves changed, so no step calls a dropped move: pigeonhole and Euler's theorem (now core Lean's
+`List.Nodup.length_le_of_subset`), and the Chinese remainder theorem, infinitely many primes, Young's inequality,
+Gauss–Lucas and Cauchy–Schwarz in the plane (now the renamed ordinary lemmas). Lemmas with plain math names
+(`size2_cmul`, `stretch_climb`, `regroup`, `iter_add` and the like) kept their names; proofs and the kept by_lines
+tactic still call them as ordinary lemmas, as a Mathlib proof would call `Complex.normSq_mul` or `map_pow`. The dropped
+moves' entries in the table below keep their reasons as the record.
+
 **The instance.** The operation already has its commutative-monoid instance with the dial, in the Mathlib library:
 `Weighted k` (`lean-library-mathlib/FusedAlgebra/Topics/AbstractAlgebra.lean`, `Weighted.instCommMonoid`; for k = 1 it
 is Mathlib's own `PreQuasiregular`). So collapse, regroup, flatten, compose rules and the like are Mathlib's

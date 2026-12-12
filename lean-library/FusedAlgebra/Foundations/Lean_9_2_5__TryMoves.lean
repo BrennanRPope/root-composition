@@ -175,7 +175,10 @@ example (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by try_
 example (r x y : Rat) (hr : 0 < r) (h : 0 < x) : 0 < (scale r (x, y)).1 := by try_moves
 example (r : Rat) (u v : Rat × Rat) (hr : 0 < r) (h : 0 < (cmul u v).1) :
     0 < (cmul (scale r u) (scale r v)).1 := by try_moves
-example (k a b c : R) : lift k (circK k a (circK k b c)) = lift k c ⊚ lift k b ⊚ lift k a := by try_moves
+-- Since Dec 12, 2026 (move set 2.0) by_numbers is out of the register, so try_moves no longer closes this one; written
+-- out, it is lift's fact backwards and Lean's `ac_rfl` (with the `Std.Associative` and `Std.Commutative` instances).
+example (k a b c : R) : lift k (circK k a (circK k b c)) = lift k c ⊚ lift k b ⊚ lift k a := by
+  simp only [← lift_compose]; congr 1; ac_rfl
 
 end Examples
 
