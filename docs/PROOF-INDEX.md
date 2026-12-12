@@ -4,7 +4,7 @@
 
 **Rule.** Check this index before suggesting or starting a proof, and add a row (or update one) in the same push whenever a proof lands. When a proof is rewritten in moves, fill its `moves` column and its `moves version` (the rules version below).
 
-**Counts.** 652 rows: 546 places in core Lean or on pages, 106 Mathlib ports; 48 rows written in moves; 80 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Counts.** 653 rows: 547 places in core Lean or on pages, 106 Mathlib ports; 48 rows written in moves; 80 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
 ## Rules versions
 
@@ -870,3 +870,4 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | Tate curve invariants | q-expansions: E₄ and E₆ match the Tate series; c₄ = E₄, c₆ = -E₆ over ℂ; the discriminant cusp form's q-expansion is the Tate Δ | [ModularForms.lean](../lean-library-mathlib/MathlibCandidates/TateCurve/ModularForms.lean) | `qExpansion_E₄`, `qExpansion_E₆`, `curve_c₄_eq_qExpansion`, `curve_c₆_eq_qExpansion`, `qExpansion_discriminant` |  | port |
 | Triple-angle formula | (1 + xi)³ = (1 - 3x²) + (3x - x³)i (tangent triple angle) (Mathlib port of lean-library/FusedAlgebra/Topics/Lean_0_4_2__GeometryTrig.lean) | [GeometryTrig.lean](../lean-library-mathlib/FusedAlgebra/Topics/GeometryTrig.lean) | `triple_angle` |  | port |
 | Wilson's theorem | (p - 1)! ≡ -1 mod p, and its converse (Wilson's test) (Mathlib port of lean-library/FusedAlgebra/Topics/Topology/Lean_7_3_1__KummerWilson.lean) | [KummerWilson.lean](../lean-library-mathlib/FusedAlgebra/Topics/Topology/KummerWilson.lean) | `wilson`, `wilson_iff` |  | port |
+| Weighted slope and lift as monoid homs | On dial k, x ↦ 1 + k·x is a monoid hom (R, wAdd k) →* (R, ×) and x ↦ the line y = (1 + k·x)·y₀ + x is an injective monoid hom into affine maps under composition (Mathlib MonoidHom; stretch and lift compose are map_mul, climbs map_pow) | [AbstractAlgebra.lean](../lean-library-mathlib/FusedAlgebra/Topics/AbstractAlgebra.lean) | `slopeHom_apply`, `liftHom_apply`, `liftHom_linear`, `liftHom_injective` |  |  |

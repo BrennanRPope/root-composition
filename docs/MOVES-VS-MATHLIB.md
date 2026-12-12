@@ -25,13 +25,15 @@ RCL family and reads better; its doc comment names the Mathlib lemma it wraps). 
 merge into general moves with open parameters (below).
 
 **The instance.** The operation already has its commutative-monoid instance with the dial, in the Mathlib library:
-`Weighted k` (`lean-library-mathlib/FusedAlgebra/Topics/AbstractAlgebra.lean`, `Weighted.instCommMonoid`; for k = 1
-it is Mathlib's own `PreQuasiregular`). So collapse, regroup, flatten, compose rules and the like are Mathlib's
-`mul_one`, `mul_assoc`, `pow_add` on `Weighted k`. Proposed next, not yet built: the slope and the lift as monoid
-homs there, `Weighted.slopeHom : Weighted k →* R` (x ↦ 1 + k·x, from `one_add_mul_wAdd`) and
-`Weighted.liftHom : Weighted k →* (R →ᵃ[R] R)` (x ↦ the line with slope 1 + k·x and intercept x), so stretch compose,
-stretch climb, shrink and lift compose become `map_mul`, `map_pow` and `map_inv`. They were not added in this pass:
-the Mathlib build cache can't be downloaded from this machine, so they couldn't be checked before going to main.
+`Weighted k` (`lean-library-mathlib/FusedAlgebra/Topics/AbstractAlgebra.lean`, `Weighted.instCommMonoid`; for k = 1 it
+is Mathlib's own `PreQuasiregular`). So collapse, regroup, flatten, compose rules and the like are Mathlib's
+`mul_one`, `mul_assoc`, `pow_add` on `Weighted k`. Built (Dec 12, 2026; `lake build` and the axiom check pass): the
+slope and the lift as Mathlib `MonoidHom`s there, `Weighted.slopeHom : Weighted k →* R` (x ↦ 1 + k·x, from
+`one_add_mul_wAdd`) and `Weighted.liftHom : Weighted k →* (R →ᵃ[R] R)` (x ↦ the line `Weighted.line` with slope 1 +
+k·x and intercept x; the `Monoid` on affine maps is composition, `FunLike.compMonoid`), with `liftHom_linear` (the
+lift's linear part is multiplication by the slope) and `liftHom_injective`. So stretch compose, stretch climb and lift
+compose are `map_mul` and `map_pow`; shrink is `map_inv` where `Weighted k` is a group
+(`Weighted.commGroupOfPowEqZero`).
 
 **How the names were checked.** Every Lean or Mathlib name on this page was found by name in the source: Mathlib
 `master` of Dec 12, 2026, and Lean core 4.37.0-rc1. Four from the first pass were wrong or out of date and are fixed:
@@ -122,9 +124,9 @@ moves whose comment is in the core library).
 |---|---|
 | lift | `AffineMap`; with the instance, a monoid hom into `R →ᵃ[R] R`, whose `Monoid` is composition |
 | swap | `mul_comm` on `Weighted k` (affine maps in general don't commute) |
-| by_lift | `Function.Injective.eq_iff` (ours: the lift is injective on every dial) |
+| by_lift | `Function.Injective.eq_iff` with `Weighted.liftHom_injective` (ours: the lift is injective on every dial) |
 | absorb | `Function.const_comp` (core Lean) (ours: the wall −1/k) |
-| stretch_compose | `map_mul` once the slope is a hom (ours: the k) |
+| stretch_compose | `map_mul` on `Weighted.slopeHom` (ours: the k) |
 | no_twist | none found |
 | carry (tactic) | none found |
 | is unimodal | `MonotoneOn`, `AntitoneOn` (no one-hump test) |
