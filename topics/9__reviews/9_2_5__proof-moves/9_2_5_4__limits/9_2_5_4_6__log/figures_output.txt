@@ -1,0 +1,7 @@
+log 2: after 6 terms 0.6931457 ≤ log 2 ≤ 0.6931485  (math.log: 0.6931472)
+log 10: after 34 terms 2.3025791 ≤ log 10 ≤ 2.3025909  (math.log: 2.3025851)
+y =  0.10: 1 − 1/y = -9.0000, cuts [-2.302586, -2.302585], y − 1 = -0.9000  consistent
+y =  0.50: 1 − 1/y = -1.0000, cuts [-0.693147, -0.693147], y − 1 = -0.5000  consistent
+y =  2.00: 1 − 1/y = +0.5000, cuts [+0.693147, +0.693147], y − 1 = +1.0000  consistent
+y = 10.00: 1 − 1/y = +0.9000, cuts [+2.302585, +2.302586], y − 1 = +9.0000  consistent
+wrote figures/log.png

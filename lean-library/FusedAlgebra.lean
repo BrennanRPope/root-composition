@@ -48,6 +48,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_2__Arithmetic
 import FusedAlgebra.Foundations.Lean_9_2_5_4_3__Equality
 import FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct
 import FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin
+import FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Euler
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano

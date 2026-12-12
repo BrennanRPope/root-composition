@@ -39,7 +39,7 @@ corner, which shrinks just as before (right). No complex numbers are needed: the
 
 ## What comes next
 
-- **log past 2**, by exp (a + b) = exp a · exp b.
+- **log past 2**: done on [9.2.5.4.6](../9_2_5_4_6__log/README.md), by one series for every y > 0 instead.
 - **Integrals and Gamma** for the Lee–Yang peak and stretch bounds.
 
 ## Assumptions

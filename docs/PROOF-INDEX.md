@@ -4,7 +4,7 @@
 
 **Rule.** Check this index before suggesting or starting a proof, and add a row (or update one) in the same push whenever a proof lands. When a proof is rewritten in moves, fill its `moves` column and its `moves version` (the rules version below).
 
-**Counts.** 665 rows: 559 places in core Lean or on pages, 106 Mathlib ports; 60 rows written in moves; 80 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Counts.** 666 rows: 560 places in core Lean or on pages, 106 Mathlib ports; 61 rows written in moves; 80 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
 ## Rules versions
 
@@ -85,6 +85,7 @@ The move set of Root Composition Language (RCL, working name), the rules a proof
 | exp (a + b) = exp a · exp b (series product) | [Lean_9_2_5_4_4__SeriesProduct.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_4__SeriesProduct.lean) | limits 9.2.5.4.4 | 2.0 + yield equal by close points at every step |
 | exp x · exp (−x) = 1 | [Lean_9_2_5_4_4__SeriesProduct.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_4__SeriesProduct.lean) | limits 9.2.5.4.4 | 2.0 + yield equal by close points at every step |
 | cos² + sin² = 1 (from the series) | [Lean_9_2_5_4_5__Sin.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_5__Sin.lean) | limits 9.2.5.4.5 | 2.0 + yield equal by close points at every step |
+| log y ≤ y − 1 and 1 − 1/y ≤ log y (every y > 0) | [Lean_9_2_5_4_6__Log.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_6__Log.lean) | limits 9.2.5.4.6 | 2.0 + yield bound of limit by every cut, yield floor of limit by every cut |
 
 ## Proved more than once
 
@@ -784,6 +785,7 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | exp (a + b) = exp a · exp b (series product) | multiply the first M terms of each series: diagonals give (a + b)ˢ/s! by the binomial theorem, the corner i + j ≥ M is at most 2 · (\|a\| + \|b\|)ᴹ/M!, which halves away; in moves: yield equal by close points at every step | [Lean_9_2_5_4_4__SeriesProduct.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_4__SeriesProduct.lean)<br>[9_2_5_4_4__series-product](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_4__series-product/README.md) | `diag_exp`, `expSum_mul_expSum`, `product_gap_le`, `exp_add_equal_mul` | limits 9.2.5.4.4 |  |
 | exp x · exp (−x) = 1 | the series product with b = −a, then exp 0 = 1; in moves: yield equal by close points at every step | [Lean_9_2_5_4_4__SeriesProduct.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_4__SeriesProduct.lean)<br>[9_2_5_4_4__series-product](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_4__series-product/README.md) | `exp_mul_exp_neg_equal_one` | limits 9.2.5.4.4 |  |
 | cos² + sin² = 1 (from the series) | square the cos and sin series and add: on each diagonal i + j = N the pairs carry one sign cw N · (−1)ⁱ, so the diagonal is a term of exp (−1 + 1) = exp 0 and cancels past N = 0; the corners shrink by 2 · (2\|t\|)ᴹ/M!; no complex numbers; in moves: yield equal by close points at every step | [Lean_9_2_5_4_5__Sin.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_5__Sin.lean)<br>[9_2_5_4_5__sin](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_5__sin/README.md) | `diag_cos_sin`, `cos_sin_gap_le`, `cos_sq_add_sin_sq_equal_one` | limits 9.2.5.4.5 |  |
+| log y ≤ y − 1 and 1 − 1/y ≤ log y (every y > 0) | log y = 2(z + z³/3 + …), z = (y − 1)/(y + 1), one series for every y > 0; above y = 1 every cut is under 2z/(1 − z²) ≤ y − 1, below it under 2z ≤ y − 1; the lower bound is the upper bound for 1/y turned over; in moves: yield bound of limit by every cut, yield floor of limit by every cut | [Lean_9_2_5_4_6__Log.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_6__Log.lean)<br>[9_2_5_4_6__log](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_6__log/README.md) | `log_le_sub_one`, `one_sub_inv_le_log`, `log_inv_equal_neg` | limits 9.2.5.4.6 |  |
 
 ### Mathlib builds (lean-library-mathlib)
 
