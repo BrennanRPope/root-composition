@@ -21,6 +21,9 @@ Already in `FusedAlgebra.Basic` (and so not repeated): `(R, ✳, 0)` is the comm
 * `Weighted k`: a copy of `R` with the weighted mult-add `wAdd k` as multiplication, a commutative
   monoid. `Weighted.scaleHom : Weighted k →* PreQuasiregular R` is `x ↦ k * x`; in a field with
   `k ≠ 0` it is an isomorphism (`Weighted.scaleEquiv`).
+* `Weighted.slopeHom : Weighted k →* R` (`x ↦ 1 + k * x`) and `Weighted.liftHom : Weighted k →*
+  (R →ᵃ[R] R)` (`x ↦` the line with slope `1 + k * x` and intercept `x`): the slope and the lift
+  as Mathlib `MonoidHom`s; the lift is injective (`Weighted.liftHom_injective`).
 * `nilpotent_weight_inverse`, `Weighted.commGroupOfPowEqZero`: if `k ^ m = 0` then
   `(R, wAdd k)` is a commutative group. This is the fact that a nilpotent element is quasiregular
   (mathlib: `IsNilpotent.isUnit_one_add`), which is why a nil ideal sits in the Jacobson radical.
@@ -146,7 +149,59 @@ theorem scaleHom_injective [IsLeftCancelMulZero R] (hk : k ≠ 0) :
     Function.Injective (scaleHom k) := fun _ _ h ↦
   Weighted.ext (mul_left_cancel₀ hk (congrArg PreQuasiregular.val h))
 
+variable (k) in
+/-- The slope `x ↦ 1 + k * x` as a Mathlib `MonoidHom` (`Weighted k →* R`): the weighted lift
+`one_add_mul_wAdd` says it carries `wAdd k` to multiplication. Composing stretches, climbing a
+stretch and shrinking are then Mathlib's `map_mul`, `map_pow` and, on a dial where `Weighted k` is a
+group (`Weighted.commGroupOfPowEqZero`), `map_inv` with `MonoidHom.toHomUnits`. -/
+def slopeHom : Weighted k →* R where
+  toFun x := 1 + k * x.val
+  map_one' := by rw [val_one, mul_zero, add_zero]
+  map_mul' x y := by rw [val_mul, one_add_mul_wAdd]
+
+@[simp] theorem slopeHom_apply (x : Weighted k) : slopeHom k x = 1 + k * x.val := rfl
+
 end CommSemiring
+
+section CommRing
+
+variable {R : Type*} [CommRing R] {k : R}
+
+/-- The line `y = m * y₀ + b` on `R` as a Mathlib `AffineMap` (`R →ᵃ[R] R`), with linear part
+`LinearMap.mulLeft R m`. -/
+def line (m b : R) : R →ᵃ[R] R where
+  toFun y := m * y + b
+  linear := LinearMap.mulLeft R m
+  map_vadd' p v := by simp only [vadd_eq_add, LinearMap.mulLeft_apply]; ring
+
+@[simp] theorem line_apply (m b y : R) : line m b y = m * y + b := rfl
+
+variable (k) in
+/-- The lift `x ↦ y = (1 + k * x) * y₀ + x` (slope `1 + k * x`, intercept `x`) as a Mathlib
+`MonoidHom` into `R →ᵃ[R] R`, whose `Monoid` is composition (`FunLike.compMonoid`,
+`FunLike.coe_mul_eq_comp`): `wAdd k` is composition of lines. Lift compose is `map_mul`, its
+climb `map_pow`. -/
+def liftHom : Weighted k →* (R →ᵃ[R] R) where
+  toFun x := line (slopeHom k x) x.val
+  map_one' := AffineMap.ext fun y ↦ by simp
+  map_mul' x y := AffineMap.ext fun z ↦ by
+    simp only [FunLike.coe_mul_eq_comp, Function.comp_apply, line_apply, slopeHom_apply, val_mul,
+      wAdd_def]
+    ring
+
+@[simp] theorem liftHom_apply (x : Weighted k) (y : R) :
+    liftHom k x y = (1 + k * x.val) * y + x.val := rfl
+
+/-- The lift's slope is the slope hom: the linear part of `liftHom k x` is multiplication by
+`slopeHom k x`. -/
+theorem liftHom_linear (x : Weighted k) :
+    (liftHom k x).linear = LinearMap.mulLeft R (slopeHom k x) := rfl
+
+/-- The lift is injective on every dial: a line's intercept (its value at `0`) recovers `x`. -/
+theorem liftHom_injective : Function.Injective (liftHom k) := fun x y h ↦
+  Weighted.ext (by simpa using congrArg (fun f : R →ᵃ[R] R ↦ f 0) h)
+
+end CommRing
 
 section Field
 
