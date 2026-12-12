@@ -174,11 +174,11 @@ theorem e_seven_places : ofRat (27182818 / 10000000) ≤ e ∧ e ≤ ofRat (2718
   constructor
   · apply yield_floor_of_limit_by_every_cut
     intro m
-    have hs : (27182818 / 10000000 : Rat) ≤ s 10 := by decide +kernel
+    have hs : (27182818 / 10000000 : Rat) ≤ s 10 := by rw [CircleOp.E.cached_e_lower_cut_s_at_10]; decide +kernel
     exact Rat.le_trans hs (e.lo_le_hi_any 9 m)
   · apply yield_bound_of_limit_by_every_cut
     intro m
-    have hu : u 10 ≤ (27182819 / 10000000 : Rat) := by decide +kernel
+    have hu : u 10 ≤ (27182819 / 10000000 : Rat) := by rw [CircleOp.E.cached_e_upper_cut_u_at_10]; decide +kernel
     exact Rat.le_trans (e.lo_le_hi_any m 9) hu
 
 end Moves.Limits

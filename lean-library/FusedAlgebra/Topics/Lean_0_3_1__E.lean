@@ -339,6 +339,12 @@ def s (N : Nat) : Rat := rsum (fun k => 1 / (fact k : Rat)) (N + 1)
 /-- The upper partner: u N = s N + 1/(N!·N). -/
 def u (N : Nat) : Rat := s N + 1 / ((fact N : Rat) * (N : Rat))
 
+/-! Cached values (docs/CACHED-VALUES.md): computed once here, by the kernel, and cited by name after. -/
+/-- Cached: e's lower cut at N = 10 is s 10 = 9864101/3628800 = 2.71828180…. -/
+theorem cached_e_lower_cut_s_at_10 : s 10 = 9864101 / 3628800 := by decide +kernel
+/-- Cached: e's upper cut at N = 10 is u 10 = 4697191/1728000 = 2.71828182…. -/
+theorem cached_e_upper_cut_u_at_10 : u 10 = 4697191 / 1728000 := by decide +kernel
+
 theorem stair_le_s (n : Nat) (hn : 1 ≤ n) : stair n ≤ s n := by
   rw [stair_eq_cube]
   exact rsum_le _ _ _ (fun k _ => wt_le n k hn)
@@ -481,7 +487,8 @@ theorem stair_lt_succ (n : Nat) (hn : 1 ≤ n) : stair n < stair (n + 1) := by
 /-- Layer k of the 100-cube against 1/k!: k = 3 gives 0.9702/6 versus 1/6. -/
 example : wt 100 3 = 4851 / 30000 := by decide +kernel
 /-- e is trapped: s 10 = 2.71828180… and u 10 = 2.71828183…. -/
-example : (27182818 / 10000000 : Rat) < s 10 ∧ u 10 < 27182819 / 10000000 := by decide +kernel
+example : (27182818 / 10000000 : Rat) < s 10 ∧ u 10 < 27182819 / 10000000 := by
+  rw [cached_e_lower_cut_s_at_10, cached_e_upper_cut_u_at_10]; decide +kernel
 /-- The staircase at n = 100 is about 2.7048. -/
 example : (2704 / 1000 : Rat) < stair 100 ∧ stair 100 < 2705 / 1000 := by decide +kernel
 

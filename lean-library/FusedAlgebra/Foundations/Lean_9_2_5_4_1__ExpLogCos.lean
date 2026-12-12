@@ -253,6 +253,13 @@ theorem one_add_le_exp (x : Rat) (hx : 0 ≤ x) : ofRat (1 + x) ≤ exp x := by
   show 1 + x ≤ expSum x (n + expStart x) + 2 * expTerm x (n + expStart x)
   grind
 
+/-! Cached values (docs/CACHED-VALUES.md): computed once here, by the kernel, and cited by name after. -/
+/-- Cached: exp 1's lower cut at step 8 (the series to 12 terms) is 13563139/4989600 = 2.71828182…. -/
+theorem cached_exp_one_lower_cut_at_step_8 : expSum 1 (8 + expStart 1) = 13563139 / 4989600 := by decide +kernel
+/-- Cached: exp 1's upper cut at step 8 (lower cut plus twice the next term) is 651030673/239500800 = 2.71828183…. -/
+theorem cached_exp_one_upper_cut_at_step_8 :
+    expSum 1 (8 + expStart 1) + 2 * expTerm 1 (8 + expStart 1) = 651030673 / 239500800 := by decide +kernel
+
 /-- e to six places from the series: 2.718281 ≤ exp 1 ≤ 2.718282. -/
 theorem exp_one_six_places : ofRat (2718281 / 1000000) ≤ exp 1 ∧ exp 1 ≤ ofRat (2718282 / 1000000) := by
   have he : exp 1 = expOfNonneg 1 (by decide) := by simp only [exp]; rfl
@@ -260,12 +267,13 @@ theorem exp_one_six_places : ofRat (2718281 / 1000000) ≤ exp 1 ∧ exp 1 ≤ o
   constructor
   · apply yield_floor_of_limit_by_every_cut
     intro m
-    have hs : (2718281 / 1000000 : Rat) ≤ expSum 1 (8 + expStart 1) := by decide +kernel
+    have hs : (2718281 / 1000000 : Rat) ≤ expSum 1 (8 + expStart 1) := by
+      rw [cached_exp_one_lower_cut_at_step_8]; decide +kernel
     exact Rat.le_trans hs ((expOfNonneg 1 (by decide)).lo_le_hi_any 8 m)
   · apply yield_bound_of_limit_by_every_cut
     intro m
     have hu : expSum 1 (8 + expStart 1) + 2 * expTerm 1 (8 + expStart 1) ≤ (2718282 / 1000000 : Rat) := by
-      decide +kernel
+      rw [cached_exp_one_upper_cut_at_step_8]; decide +kernel
     exact Rat.le_trans ((expOfNonneg 1 (by decide)).lo_le_hi_any m 8) hu
 
 /-- 1/e to four places from the alternating series: 0.3678 ≤ exp (−1) ≤ 0.3679. -/

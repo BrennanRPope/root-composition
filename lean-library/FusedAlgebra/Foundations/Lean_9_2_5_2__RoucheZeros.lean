@@ -197,17 +197,53 @@ def lf : List (Rat × Rat) := [(3/5, 0), (-1/2, 2/5), (5, 1/5)]
 
 example : winding 64 sq64 (1/2, 0) = 8 ∧ winding 64 sq64 (5, 0) = 0 := by decide +kernel
 
+/-! Cached values (docs/CACHED-VALUES.md): each computed once here, by the kernel, and cited by name after
+(here and in the moves' usage examples). -/
+/-- Cached: the 64-point square passes through none of g's roots. -/
+theorem cached_sq64_misses_roots_of_lg : ∀ r ∈ lg, ∀ i < 64, NZ (csub (sq64 i) r) := by unfold NZ; decide +kernel
+/-- Cached: the 64-point square passes through none of f's roots. -/
+theorem cached_sq64_misses_roots_of_lf : ∀ r ∈ lf, ∀ i < 64, NZ (csub (sq64 i) r) := by unfold NZ; decide +kernel
+/-- Cached: seen from each of g's roots, the square is sampled finely enough (eighths step one at a time). -/
+theorem cached_sq64_sampled_finely_round_roots_of_lg : ∀ r ∈ lg, Fine 8 64 (reading (fun i => csub (sq64 i) r)) := by
+  decide +kernel
+/-- Cached: seen from each of f's roots, the square is sampled finely enough. -/
+theorem cached_sq64_sampled_finely_round_roots_of_lf : ∀ r ∈ lf, Fine 8 64 (reading (fun i => csub (sq64 i) r)) := by
+  decide +kernel
+/-- Cached: every partial product of g, read round the square, is sampled finely enough. -/
+theorem cached_sq64_sampled_finely_for_partial_products_of_lg : TailsFine 64 sq64 lg :=
+  ⟨by decide +kernel, by decide +kernel, by decide +kernel, trivial⟩
+/-- Cached: every partial product of f, read round the square, is sampled finely enough. -/
+theorem cached_sq64_sampled_finely_for_partial_products_of_lf : TailsFine 64 sq64 lf :=
+  ⟨by decide +kernel, by decide +kernel, by decide +kernel, trivial⟩
+/-- Cached: the square goes round each of g's roots once or not at all. -/
+theorem cached_sq64_winds_round_each_root_of_lg_once_or_not : ∀ r ∈ lg, winding 64 sq64 r = 0 ∨ winding 64 sq64 r = 8 := by
+  decide +kernel
+/-- Cached: the square goes round each of f's roots once or not at all. -/
+theorem cached_sq64_winds_round_each_root_of_lf_once_or_not : ∀ r ∈ lf, winding 64 sq64 r = 0 ∨ winding 64 sq64 r = 8 := by
+  decide +kernel
+/-- Cached: f read round the square is sampled finely enough. -/
+theorem cached_sq64_sampled_finely_for_P_lf : FineCurve 64 (fun i => P lf (sq64 i)) := by decide +kernel
+/-- Cached: g read round the square is sampled finely enough. -/
+theorem cached_sq64_sampled_finely_for_P_lg : FineCurve 64 (fun i => P lg (sq64 i)) := by decide +kernel
+/-- Cached: on the square, f stays on g's leash: 2·|f − g|² < |g|² at every sample. -/
+theorem cached_sq64_P_lf_on_leash_of_P_lg :
+    ∀ i < 64, 2 * size2 (csub (P lf (sq64 i)) (P lg (sq64 i))) < size2 (P lg (sq64 i)) := by decide +kernel
+/-- Cached: the square goes round two of g's three roots. -/
+theorem cached_sq64_winds_round_two_roots_of_lg : lg.countP (fun r => winding 64 sq64 r = 8) = 2 := by decide +kernel
+
 example : turnSum 8 64 (reading (fun i => P lg (sq64 i))) = 16 := by
-  rw [argument_principle sq64 lg (by unfold NZ; decide +kernel) (by decide +kernel)
-    ⟨by decide +kernel, by decide +kernel, by decide +kernel, trivial⟩]
+  rw [argument_principle sq64 lg cached_sq64_misses_roots_of_lg cached_sq64_sampled_finely_round_roots_of_lg
+    cached_sq64_sampled_finely_for_partial_products_of_lg]
   decide +kernel
 
 /-- Rouché counts f's roots inside the square from g's, without finding them: two. -/
 example : lf.countP (fun r => winding 64 sq64 r = 8) = 2 := by
-  rw [yield_zero_count_by_leash (n := 64) (z := sq64) (lf := lf) (lg := lg) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-    (by unfold NZ; decide +kernel) (by unfold NZ; decide +kernel) (by decide +kernel) (by decide +kernel)
-    ⟨by decide +kernel, by decide +kernel, by decide +kernel, trivial⟩
-    ⟨by decide +kernel, by decide +kernel, by decide +kernel, trivial⟩ (by decide +kernel) (by decide +kernel)]
-  decide +kernel
+  rw [yield_zero_count_by_leash (n := 64) (z := sq64) (lf := lf) (lg := lg) cached_sq64_sampled_finely_for_P_lf
+    cached_sq64_sampled_finely_for_P_lg cached_sq64_P_lf_on_leash_of_P_lg
+    cached_sq64_misses_roots_of_lf cached_sq64_misses_roots_of_lg
+    cached_sq64_sampled_finely_round_roots_of_lf cached_sq64_sampled_finely_round_roots_of_lg
+    cached_sq64_sampled_finely_for_partial_products_of_lf cached_sq64_sampled_finely_for_partial_products_of_lg
+    cached_sq64_winds_round_each_root_of_lf_once_or_not cached_sq64_winds_round_each_root_of_lg_once_or_not]
+  exact cached_sq64_winds_round_two_roots_of_lg
 
 end Moves.RoucheZeros

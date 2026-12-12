@@ -3,7 +3,7 @@
 
 Borrowed from the Equational Theories Project's `run_before_push` script (Brennan, Dec 1, 2026: one of
 the six Polymath patterns). The repo has several generated files that must be committed with a change
-(the tree map, CLAIMS.md, the claims map and open tasks, the coverage map, the theorem list and the
+(the tree map, CLAIMS.md, the cached-values list, the claims map and open tasks, the coverage map, the theorem list and the
 assumptions ledger), and forgetting one turns CI red. This runs them all in the right order.
 
     python3 tools/precheck.py           # regenerate, then the framework checks (no Lean needed)
@@ -53,6 +53,7 @@ def main():
     ok &= run("Coverage map", [PY, "tools/law_coverage.py"] + flag)
     ok &= run("Proof-move use counts (9.2.5)", [PY, "tools/move_counts.py"] + flag)
     ok &= run("Proof index (PROOF-INDEX.md)", [PY, "tools/proof_index.py"] + flag)
+    ok &= run("Cached values (CACHED-VALUES.md)", [PY, "tools/cached_values.py"] + flag)
     ok &= run("Framework checks", [PY, "tools/run_checks.py", "--framework", "--jobs", "4"])
     if not check:
         r = subprocess.run(["git", "status", "--short"], cwd=ROOT, capture_output=True, text=True)

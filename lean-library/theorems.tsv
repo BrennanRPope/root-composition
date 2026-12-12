@@ -345,6 +345,10 @@ FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche	Moves.Rouche.blend_last	propext, C
 FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche	Moves.Rouche.blend_near	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche	Moves.Rouche.blend_near_core	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche	Moves.Rouche.blend_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche	Moves.Rouche.cached_sq64_and_far_have_room_in_8_frames	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche	Moves.Rouche.cached_sq64_and_far_point_within_90	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche	Moves.Rouche.cached_sq64_to_far_frames_sampled_finely	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche	Moves.Rouche.cached_sq64_turns_once	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche	Moves.Rouche.dot_pos_of_leash	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche	Moves.Rouche.fine_reading	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche	Moves.Rouche.lagrange	propext, Classical.choice, Quot.sound
@@ -369,6 +373,18 @@ FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche	Moves.Rouche.rouche_near	propext, 
 FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche	Moves.Rouche.yield_near_octant	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche	Moves.Rouche.yield_no_turns	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.argument_principle	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.cached_sq64_P_lf_on_leash_of_P_lg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.cached_sq64_misses_roots_of_lf	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.cached_sq64_misses_roots_of_lg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.cached_sq64_sampled_finely_for_P_lf	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.cached_sq64_sampled_finely_for_P_lg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.cached_sq64_sampled_finely_for_partial_products_of_lf	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.cached_sq64_sampled_finely_for_partial_products_of_lg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.cached_sq64_sampled_finely_round_roots_of_lf	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.cached_sq64_sampled_finely_round_roots_of_lg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.cached_sq64_winds_round_each_root_of_lf_once_or_not	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.cached_sq64_winds_round_each_root_of_lg_once_or_not	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.cached_sq64_winds_round_two_roots_of_lg	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.cmul_comm'	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.cmul_rot	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__RoucheZeros	Moves.RoucheZeros.cmul_rotN	propext, Classical.choice, Quot.sound
@@ -470,6 +486,8 @@ FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.yield_minimum_w
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.yield_prime_factor	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.yield_prime_factor_descent	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.antitone_of_step	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cached_exp_one_lower_cut_at_step_8	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cached_exp_one_upper_cut_at_step_8	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cosTerm_half	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cosTerm_nonneg	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cosTerm_step_small	propext, Classical.choice, Quot.sound
@@ -1448,6 +1466,8 @@ FusedAlgebra.Topics.Lean_0_2_3__RungShape	RungShape.twist_rung1	propext, Classic
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.bernoulli	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.bernoulli_strict	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.binomial	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.cached_e_lower_cut_s_at_10	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.cached_e_upper_cut_u_at_10	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.collisions	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.fact_cast_pos	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.fall_le_pow	propext, Classical.choice, Quot.sound

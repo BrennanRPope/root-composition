@@ -216,7 +216,8 @@ theorem exp_one_sq_three_places :
   constructor
   · apply yield_floor_of_limit_by_every_cut
     intro m
-    have hs : (7389 / 1000 : Rat) ≤ expSum 1 (8 + expStart 1) * expSum 1 (8 + expStart 1) := by decide +kernel
+    have hs : (7389 / 1000 : Rat) ≤ expSum 1 (8 + expStart 1) * expSum 1 (8 + expStart 1) := by
+      rw [cached_exp_one_lower_cut_at_step_8]; decide +kernel
     have := (mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide))).lo_le_hi_any 8 m
     have hl : (mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide))).lo 8
         = expSum 1 (8 + expStart 1) * expSum 1 (8 + expStart 1) := by
@@ -226,7 +227,8 @@ theorem exp_one_sq_three_places :
   · apply yield_bound_of_limit_by_every_cut
     intro m
     have hu : (expSum 1 (8 + expStart 1) + 2 * expTerm 1 (8 + expStart 1)) *
-        (expSum 1 (8 + expStart 1) + 2 * expTerm 1 (8 + expStart 1)) ≤ (7390 / 1000 : Rat) := by decide +kernel
+        (expSum 1 (8 + expStart 1) + 2 * expTerm 1 (8 + expStart 1)) ≤ (7390 / 1000 : Rat) := by
+      rw [cached_exp_one_upper_cut_at_step_8]; decide +kernel
     have := (mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide))).lo_le_hi_any m 8
     have hh : (mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide))).hi 8
         = (expSum 1 (8 + expStart 1) + 2 * expTerm 1 (8 + expStart 1)) *

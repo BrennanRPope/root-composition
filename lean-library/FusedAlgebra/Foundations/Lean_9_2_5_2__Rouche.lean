@@ -339,13 +339,20 @@ def sq64 (i : Nat) : Rat × Rat :=
   if k < 16 then (2, -2 + s) else if k < 32 then (2 - s, 2) else if k < 48 then (-2, 2 - s) else (-2 + s, -2)
 def far (i : Nat) : Rat × Rat := cadd (sq64 i) (3/2, 0)
 instance (N : Nat) (A B : Rat × Rat) : Decidable (Room N A B) := by unfold Room; infer_instance
-example : turnSum 8 64 (reading sq64) = 8 := by decide +kernel
-example : ∀ i < 64, 0 < dot (sq64 i) (far i) := by decide +kernel
-example : ∀ i < 64, Room 8 (sq64 i) (far i) := by decide +kernel
-example : ∀ j ≤ 8, FineCurve 64 (fun i => blend 8 j (sq64 i) (far i)) := by decide +kernel
+/-! Cached values (docs/CACHED-VALUES.md): each computed once here, by the kernel, and cited by name after. -/
+/-- Cached: the 64-point square turns once (eight eighth-turns). -/
+theorem cached_sq64_turns_once : turnSum 8 64 (reading sq64) = 8 := by decide +kernel
+/-- Cached: at every sample the square and its shift by (3/2, 0) point less than 90° apart. -/
+theorem cached_sq64_and_far_point_within_90 : ∀ i < 64, 0 < dot (sq64 i) (far i) := by decide +kernel
+/-- Cached: eight frames give room enough between the square and its shift at every sample. -/
+theorem cached_sq64_and_far_have_room_in_8_frames : ∀ i < 64, Room 8 (sq64 i) (far i) := by decide +kernel
+/-- Cached: every one of the nine frames from the square to its shift is sampled finely enough. -/
+theorem cached_sq64_to_far_frames_sampled_finely : ∀ j ≤ 8, FineCurve 64 (fun i => blend 8 j (sq64 i) (far i)) := by
+  decide +kernel
 /-- The square shifted by (3/2, 0) turns once, read off the square through Rouché's own bound. Here the 45° form
     does not apply: at (−2, 0) the leash's size², 9/4, is more than half the square's, 4. -/
 example : turnSum 8 64 (reading far) = 8 := by
-  rw [rouche_blend (N := 8) (g := sq64) (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)]
-  decide +kernel
+  rw [rouche_blend (N := 8) (g := sq64) (by decide) cached_sq64_to_far_frames_sampled_finely
+    cached_sq64_and_far_point_within_90 cached_sq64_and_far_have_room_in_8_frames]
+  exact cached_sq64_turns_once
 end Moves.Rouche
