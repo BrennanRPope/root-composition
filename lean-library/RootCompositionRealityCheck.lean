@@ -24,8 +24,9 @@ that can't tell the frame's zero (C119), speed as cells per tick, and one observ
 ruler, the composition rule, light staying light, the clock rate and the boosts are then theorems, not Einstein's
 and Bondi's formulas read in. The reading that a frame's own zero covers its state of motion, the relativity principle,
 became part of axiom 2 on Dec 6, 2026, 06:20 (Brennan: "Yes, widen axiom 2"), so L1 and L5 are met: the first
-targets this sheet meets. T4 is proved for the log as a closed system, but rests on axiom 6's tick, still flagged, so
-it is partly derived. The restated L4 asks for an influence travelling exactly at c, which this sheet's example
+targets this sheet meets. T4's undoing is proved for the log as a closed system, but rests on axiom 6's tick, still
+flagged, and the restated T4 also asks for spreading among coarse cells, which this sheet doesn't hand over, so it is
+partly derived. The restated L4 asks for an influence travelling exactly at c, which this sheet's example
 doesn't show, so that goal is not proved here. Labels follow docs/claims.csv; the claim ids are in the notes.
 
 Since Dec 5, 2026 Reality Check grades a theory on the domains it claims to cover. Root Composition claims to unify,
@@ -388,10 +389,15 @@ theorem movingLog_moves : logStep movingLog ≠ movingLog := by
   have : (1 : Rat) = 0 := h
   grind
 
-/-- T4: one tick of the log is undone exactly, by the same tick run the other way, for every pull. -/
-theorem t4 : Statement .T4 model := by
-  show Goals.T4 thermo
-  refine ⟨⟨movingLog, movingLog_moves⟩, logBack, fun x => ⟨?_, ?_⟩⟩
+/-! T4 (Dec 12, 2026). Reality Check tightened T4 on Dec 6, 2026 to ask also that an ordered start (every listed state
+of one coarse cell) spreads among cells before it is undone. This sheet hands over no list of states or cells, so
+that clause is not shown and the proof of the old goal (`t4`) was taken off the sheet. The undoing half stays
+proved here (`log_undone`), and the tick changes the state (`movingLog_moves`). -/
+
+/-- The log's tick is undone exactly, by the same tick run the other way, on both sides, for every pull. -/
+theorem log_undone : ∀ x, logBack (logStep x) = x ∧ logStep (logBack x) = x := by
+  intro x
+  refine ⟨?_, ?_⟩
   · refine LogState.ext' (logBack (logStep x)) x rfl rfl ?_ rfl
     funext i
     exact tickNext_back x.k _ _ _ (x.curOff i) (x.prevOff i) (x.pullOff x.cur x.curOff i)
@@ -514,8 +520,8 @@ def answers : List Answer := [
   { id := "T2", evidence := .notYet, note := "Carnot's step is a step of the operation (C18), but the second law isn't derived." },
   { id := "T3", evidence := .notYet, note := "Nothing yet." },
   { id := "T4", evidence := .partly,
-    proofs := [``t4, ``tickNext_back, ``meeting_tick_writes, ``OwnZeroTick.tick_from_zero, ``OwnZeroTick.tick_from_rest, ``GrownHelix.writes_mirror, ``GrownHelix.writes_prev_unique, ``NoSharedZero.rezero_undone, ``AppendOnly.history_from_two],
-    note := "Proved in Lean for the closed system this sheet hands over (`t4`, Dec 5): two rows of the log on any dial, off the wall, ticking by next = now ∘ step ∘ pull, are undone exactly by the same tick run the other way, for every pull read off the current row, a meeting or not; the operation's self-writing rule (C28) is the case of one meeting with the neighbours. Partly derived, not derived: the proof doesn't use the flagged reading that a pull is a meeting, but it does use that a frame's tick reads its last two entries and the pull only the current row. That two-entry form is axiom 6's tick part, whose flag is still on (C113, C121): its reason for two entries, that the tick is a turn, holds only when the pull is a meeting. And that the universe is such a log is a hypothesis (C25). The part with nothing flagged under it is narrower: any turn at one cell that can't tell where its zero sits is undone (C119), which covers a cell turning alone and no pull between cells, so it is not the theory's whole evolution and isn't offered as met." },
+    proofs := [``log_undone, ``movingLog_moves, ``tickNext_back, ``meeting_tick_writes, ``OwnZeroTick.tick_from_zero, ``OwnZeroTick.tick_from_rest, ``GrownHelix.writes_mirror, ``GrownHelix.writes_prev_unique, ``NoSharedZero.rezero_undone, ``AppendOnly.history_from_two],
+    note := "Since Dec 6 the goal also asks an ordered start to spread among coarse cells; this sheet hands over no list of states or cells, so that is not shown and the Dec 5 proof of the old goal (`t4`) is off the sheet. The undoing is proved in Lean for the closed system this sheet hands over (`log_undone`): two rows of the log on any dial, off the wall, ticking by next = now ∘ step ∘ pull, are undone exactly by the same tick run the other way, for every pull read off the current row, a meeting or not; the operation's self-writing rule (C28) is the case of one meeting with the neighbours. Partly derived, not derived: the proof doesn't use the flagged reading that a pull is a meeting, but it does use that a frame's tick reads its last two entries and the pull only the current row. That two-entry form is axiom 6's tick part, whose flag is still on (C113, C121): its reason for two entries, that the tick is a turn, holds only when the pull is a meeting. And that the universe is such a log is a hypothesis (C25). The part with nothing flagged under it is narrower: any turn at one cell that can't tell where its zero sits is undone (C119), which covers a cell turning alone and no pull between cells, so it is not the theory's whole evolution and isn't offered as met." },
   { id := "T5", evidence := .notYet, note := "Nothing yet. Nothing here speaks to the heat capacity of a solid." },
   -- What is conserved
   { id := "C1", evidence := .partly, note := "A lossless net keeps its starting cost (C91). No energy tied to time yet." },
@@ -559,7 +565,7 @@ def theory : Theory :=
     unifies := true,
     overlap := overlap,
     -- L1 and L5 are met through the speed ruler (C122), a core result since Brennan widened axiom 2 on Dec 6,
-    -- 2026 ("Yes, widen axiom 2"). T4 (`t4`) rests on axiom 6's flagged tick, so it is not offered.
+    -- 2026 ("Yes, widen axiom 2"). T4's undoing (`log_undone`) rests on axiom 6's flagged tick, so it is not offered.
     met := [⟨.L1, l1⟩, ⟨.L5, l5⟩] }
 
 end RootCompositionCheck
