@@ -255,8 +255,8 @@ example (a b d : Rat) : Moves.Borrowed.view_as_mirrored (Moves.Borrowed.triplePa
 -- move: slide | camera | candidate | Moves.Animate.slide_by_stretch, Moves.Animate.slide_to_wall
 example (k a b : Int) : circK k a b = b + a * (1 + k * b) := slide_by_stretch k a b
 
--- move: view as scaled | camera | candidate | Moves.Animate.view_as_scaled
-example (a b : Int) : 2 * circK 6 a b = circK 3 (2 * a) (2 * b) := view_as_scaled 6 3 2 a b (by decide)
+-- move: view as scaled | camera | candidate | Moves.Animate.view_as_scaled, Moves.Animate.view_as_scaled_uniform, Moves.Animate.view_as_scaled_one_number
+example (a b : Int) : 2 * circK 6 a b = circK 3 (2 * a) (2 * b) := view_as_scaled_one_number 6 3 2 a b (by decide)
 
 -- move: unwrap | camera | candidate | Moves.Animate.unwrap, Moves.Animate.unwrap_walk, def:shortStep
 example : shortStep 12 (13 % 12 - 11 % 12) = 13 - 11 := unwrap (by decide) (by decide)

@@ -40,7 +40,8 @@ def wtot : List (Rat × Rat) → Rat
   | [] => 0
   | q :: l => q.1 + wtot l
 
-/-- **yield_bound_by_hull** (ceiling): weights at least zero and values at most M give Σ wᵢvᵢ ≤ M Σ wᵢ. -/
+/-- **yield_bound_by_hull** (ceiling): weights at least zero and values at most M give Σ wᵢvᵢ ≤ M Σ wᵢ.
+Mathlib: `Finset.sum_le_sum`, `Finset.mul_sum`. -/
 theorem yield_bound_by_hull (M : Rat) : ∀ l : List (Rat × Rat), (∀ q ∈ l, 0 ≤ q.1 ∧ q.2 ≤ M) → wsum l ≤ M * wtot l
   | [], _ => by simp [wsum, wtot]
   | q :: l, h => by

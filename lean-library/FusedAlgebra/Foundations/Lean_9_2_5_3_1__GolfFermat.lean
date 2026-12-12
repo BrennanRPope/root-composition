@@ -32,7 +32,8 @@ open CircleOp CircleOp.Cube Lean.Grind Moves
     of marked corners (a corner with k switches on, one of them marked) comes in p equal groups, one per marked
     axis: k · N = p · M. With p prime and 0 < k < p, k shares nothing with p, so p divides N itself.
     Brennan, Dec 11, 2026: "Let's build it." Renamed on his review the same day (first yield groups of p): it is the
-    count N, here the combination count C(p, k), that p divides, not each combination. -/
+    count N, here the combination count C(p, k), that p divides, not each combination.
+Mathlib: `Nat.Prime.dvd_choose_self`. -/
 theorem yield_prime_divides_combination_count {p k N M : Nat} (hp : IsPrime p) (hk0 : 0 < k) (hkp : k < p) (h : k * N = p * M) :
     p ∣ N :=
   (coprime_of_lt hp hk0 hkp).dvd_of_dvd_mul_left ⟨M, h⟩
@@ -55,7 +56,8 @@ theorem frobenius_by_turn {p : Nat} (hp : IsPrime p) (x : Int) : MEq p ((1 + x) 
 
 /-- **yield climb as power** (candidate): climb x p times on dial 1, with p prime, and you land where the plain
     p-th power lands, mod p. The climb's stretch is (1 + x)ᵖ (climb), and the p-cube keeps only its two end corners
-    mod p (`frobenius`). SQL reading: a recursive query run p times returns, mod p, what `POWER(x, p)` returns. -/
+    mod p (`frobenius`). SQL reading: a recursive query run p times returns, mod p, what `POWER(x, p)` returns.
+Mathlib: `add_pow_char`, `ZMod.pow_card`. -/
 theorem yield_climb_as_power {p : Nat} (hp : IsPrime p) (x : Int) : MEq p (wpow 1 x p) (x ^ p) := by
   have h : 1 + 1 * wpow 1 x p = (1 + 1 * x) ^ p := by rw [← stretch_lift, lift_climb, stretch_climb]
   obtain ⟨c, hc⟩ := frobenius_by_turn hp x

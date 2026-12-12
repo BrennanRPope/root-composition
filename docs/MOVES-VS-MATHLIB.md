@@ -1,161 +1,190 @@
 # RCL moves against Lean and Mathlib
 
 **What this is.** A check of every move and candidate in Root Composition Language (the 90 entries in the move
-register, `Lean_9_2_5__MoveExamples.lean`) against what Lean core and Mathlib already have. For each one: the closest
-built-in, a mark (**duplicate**: the same fact, already a lemma; **wrapper**: a thin layer over a built-in; **says
-more**: uses the operation, its k, or a picture Mathlib lacks) and a suggestion. Nothing is deleted or renamed here;
-every change waits for Brennan's yes. Status: first pass, Dec 12, 2026. Parent:
-[9.2.5 Proof moves](../topics/9__reviews/9_2_5__proof-moves/README.md); review list:
-[MOVES-REVIEW.md](MOVES-REVIEW.md).
+register, `Lean_9_2_5__MoveExamples.lean`) against Lean core and Mathlib. For each: the closest built-in, checked by
+name in the source, a mark (**duplicate**: the same fact, already a lemma; **wrapper**: a thin layer over a built-in;
+**says more**: uses the operation, its dial k, or a picture Mathlib lacks) and, for duplicates and wrappers, a
+proposal: **keep as veneer** or **drop**. Then groups of specific moves that could merge into one general move.
+Nothing is dropped, renamed or merged here; each waits for Brennan's word. Status: proposals, Dec 12, 2026. Parent:
+[9.2.5 Proof moves](../topics/9__reviews/9_2_5__proof-moves/README.md); review list: [MOVES-REVIEW.md](MOVES-REVIEW.md).
 
-*Dec 11, 2026, about 10:00 PM CT.* Brennan, on a call, on apply ("plugging in a value ... f of x"): "this just doesn't
-seem very useful ... I don't see why we would have a function like that"; "I hope that our other stuff's not like
-that, where it's just completely duplicating what's already in Lean." Offered this check, he said "Yes."
+*Dec 11, 2026, about 10:00 to 10:08 PM CT, on a call (relayed).* On apply: "this just doesn't seem very useful ... I
+hope that our other stuff's not like that, where it's just completely duplicating what's already in Lean." On the rule:
+"I think we need to draw the lines ... the names of the moves [in Mathlib] are actually better than the ones we've
+picked." Then: "I think we're creating a language here ... I'm not trying to reinvent. I might have some very thin
+veneers, and that might be okay. But at the same time, I don't wanna create like that one about apply, that was not a
+better name." And on shape: "I would like to try to make sure we're doing a good job making a function that will be
+useful, where the name makes sense, but the parameters are a little bit more open."
 
 ## The result
 
-Of 90 entries, **30 are duplicates** of a Lean or Mathlib lemma, **38 are thin wrappers** and
-**22 say more**. Together, 68 of 90 don't carry anything Mathlib lacks.
+Of 90 entries, **30 are duplicates** and **38 are thin wrappers** of a Lean or Mathlib
+built-in; **22 say more**. Of the 68 duplicates and wrappers, the proposal is to **drop
+43** (our name is no better than Mathlib's) and **keep 25 as veneers** (the name fits the
+RCL family and reads better; its doc comment names the Mathlib lemma it wraps). Seven groups of specific moves could
+merge into general moves with open parameters (below).
 
-The duplicates and wrappers fall into four families:
+**The instance.** The operation already has its commutative-monoid instance with the dial, in the Mathlib library:
+`Weighted k` (`lean-library-mathlib/FusedAlgebra/Topics/AbstractAlgebra.lean`, `Weighted.instCommMonoid`; for k = 1
+it is Mathlib's own `PreQuasiregular`). So collapse, regroup, flatten, compose rules and the like are Mathlib's
+`mul_one`, `mul_assoc`, `pow_add` on `Weighted k`. Proposed next, not yet built: the slope and the lift as monoid
+homs there, `Weighted.slopeHom : Weighted k →* R` (x ↦ 1 + k·x, from `one_add_mul_wAdd`) and
+`Weighted.liftHom : Weighted k →* (R →ᵃ[R] R)` (x ↦ the line with slope 1 + k·x and intercept x), so stretch compose,
+stretch climb, shrink and lift compose become `map_mul`, `map_pow` and `map_inv`. They were not added in this pass:
+the Mathlib build cache can't be downloaded from this machine, so they couldn't be checked before going to main.
 
-1. **Group rules** (collapse, regroup, flatten, compose rules, is undo, climb, stretch climb, shrink, swap middle):
-   once the operation is given a commutative-monoid instance and the lift is a monoid hom, Mathlib supplies all of
-   them (`mul_one`, `mul_assoc`, `pow_add`, `map_pow`, `map_inv`). Suggestion: make the instance, keep lift, swap and
-   stretch compose as the moves that say what is ours, and cite the rest.
-2. **List plumbing** (map, fold, fuse, zip, guard, filter, scan, unnest, cut, unroll): these are `List.prod`,
-   `map_list_prod`, `List.prod_append` and their neighbours. Suggestion: one veneer page that cites them, no moves.
-3. **Projections and application** (apply, read, stretch, turn, slide, solve, decline): apply is function
-   application, read and stretch are field access. Suggestion: drop apply as a move; keep read and stretch as names,
-   not moves; fold solve and decline into defer.
-4. **Known theorems used as steps** (most proof-golf yields: fits, shared hole, minimum witness, diagonal, prime
-   divides combination count, bases ordered like powers, discriminant, descent, triangle, link factor, lone step,
-   fills, off seam, root of zero, climb as power): Mathlib has each one under a standard name. Proof golf re-proves
-   known theorems on purpose, so those pages stay; the question is only whether such a step is a *move*.
-   Suggestion: a rule that a move must use the operation (its k), or a picture Mathlib lacks; a known lemma used as a
-   step is cited by its Mathlib name, not registered as a move.
+**How the names were checked.** Every Lean or Mathlib name on this page was found by name in the source: Mathlib
+`master` of Dec 12, 2026, and Lean core 4.37.0-rc1. Four from the first pass were wrong or out of date and are fixed:
+`inner_le_norm_mul_norm` is `real_inner_le_norm`; `pow_le_pow_iff_left` (ordered monoids) is `pow_le_pow_iff_left₀`
+for numbers that are not negative; `List.Subperm.perm_of_length_le` does not exist (replaced by
+`Finset.eq_of_subset_of_card_le`); `List.prod_join` is now `List.prod_flatten`. Names marked "(core Lean)" are in Lean
+itself.
 
-What says more is mostly the operation itself (lift, swap, stretch compose, absorb, the wall, view as scaled,
-defer's no-junk answer) and the turn-counting family (morph, push, blend, yield turns add, yield zero count by leash,
-yield near octant, yield within 45), which Mathlib has no discrete form of.
+## Duplicates and wrappers: keep as veneer or drop
 
-Three promoted moves are duplicates or wrappers (yield minimum witness, yield diagonal missing row witness, yield
-period divides size). Promotions are hard to back out, so each waits on his call.
+| Move | Mark | Lean or Mathlib name (checked) | Proposal | Why |
+|---|---|---|---|---|
+| apply | duplicate | function application `f x`; `AffineMap` coercion | **drop** | His example: plugging a value in is not a better name than application. The fact `compose_apply` (a ∘ b is a's line read at b) stays under lift. |
+| collapse | duplicate | `mul_one`, `one_mul` on `Weighted k`; `AffineMap.id_comp` | **drop** | `mul_one` says it as well. |
+| regroup | duplicate | `mul_assoc` on `Weighted k`; `AffineMap.comp_assoc`, `Function.comp_assoc` (core Lean) | **drop** | `mul_assoc` says it as well. |
+| flatten | duplicate | `pow_add`; `Function.iterate_add` | **drop** | `pow_add` is clearer, and "flatten" clashes with `List.flatten`. |
+| split | duplicate | `Complex.normSq_mul` | **drop** | Generic name; Mathlib's says what it is (squared sizes multiply). |
+| map | duplicate | `map_list_prod`, `MonoidHom.map_list_prod` | **drop** | Mathlib's name is the standard one. |
+| fold | duplicate | `List.prod`, `List.foldr` | **drop** | `chain` stays as the name of the product; fold adds nothing. |
+| fuse | duplicate | `List.prod_map`, `map_list_prod` | **drop** | Same as map. |
+| zip | duplicate | `List.zipWith` | **drop** | Same name, same thing. |
+| guard | duplicate | `Submonoid.list_prod_mem` | **drop** | Generic name; Mathlib's says what holds. |
+| unnest | duplicate | `List.prod_flatten` (core Lean) | **drop** | Mathlib's name is clear. |
+| cut | duplicate | `List.prod_append` (core Lean), `List.take_append_drop` (core Lean) | **drop** | Mathlib's name is clear. |
+| unroll | duplicate | `Function.iterate_add` | **drop** | Mathlib's name is clear. |
+| view as mirrored | duplicate | `Module.reflection`, `Module.reflection_reflection` | **keep as veneer** | Fits the view-as family and names the settings people know (flip, swizzle); doc comment cites Mathlib's reflection. |
+| yield part bound | duplicate | `le_add_of_nonneg_right` | **drop** | Mathlib's name says it. |
+| yield bound by discriminant | duplicate | `discrim_le_zero` | **keep as veneer** | Promoted; reads in the yield family and says what it hands back. Cites `discrim_le_zero`. |
+| descent | duplicate | `WellFounded.induction`, `Nat.strong_induction_on` | **keep as veneer** | Promoted; "descent" (Fermat's infinite descent) reads better than well-founded induction for this direction. |
+| yield root of zero | duplicate | `List.prod_eq_zero_iff` | **drop** | The name is unclear; Mathlib's is not. |
+| yield bound by triangle | duplicate | `norm_add_le`, `real_inner_le_norm` | **keep as veneer** | Promoted; the yield family's name for the triangle inequality, squared form over fractions. |
+| yield link factor | duplicate | `List.dvd_prod`, `Finset.dvd_prod_of_mem` | **drop** | It is `List.dvd_prod` after the slope; nothing to add. |
+| yield off seam | duplicate | `Nat.ModEq`, the `omega` tactic | **drop** | `omega` proves it outright. |
+| yield minimum witness | duplicate | `Nat.find`, `Nat.find_min` | **keep as veneer** | Promoted and approved by name; the witness family; cites `Nat.find`. |
+| yield climb as power | duplicate | `add_pow_char`, `ZMod.pow_card` | **keep as veneer** | It reads the climb (the operation's power) as the Frobenius; cites `add_pow_char`. |
+| yield prime divides combination count | duplicate | `Nat.Prime.dvd_choose_self` | **keep as veneer** | Name approved by him; cites Mathlib's. |
+| yield lone step witness | duplicate | `Nat.chineseRemainder` | **drop** | Mathlib's Chinese remainder is the name everyone knows. |
+| yield fills | duplicate | `Finset.eq_of_subset_of_card_le` | **drop** | Mathlib's name says it. |
+| yield diagonal missing row witness | duplicate | `Function.cantor_surjective` | **keep as veneer** | Promoted and approved by name; cites Cantor's lemma. |
+| yield fits | duplicate | `List.Nodup.length_le_of_subset` (core Lean), `Finset.card_le_card` | **drop** | Generic name; Mathlib's says it. |
+| yield shared hole witness pair | duplicate | `Finset.exists_ne_map_eq_of_card_lt_of_maps_to` | **keep as veneer** | Mathlib's name is long; ours says pigeonhole in the witness family. |
+| yield bases ordered like powers | duplicate | `pow_le_pow_iff_left₀` | **drop** | Added tonight; Mathlib's name is clear. |
+| read | wrapper | field access (`Aff.b`); an affine map at 0 | **keep as veneer** | As **view as intercept** (his earlier wording): the intercept has no Mathlib name of its own. |
+| stretch | wrapper | field access (`Aff.m`); `AffineMap.linear` | **keep as veneer** | The slope is central to the operation; `AffineMap.linear` reads worse. |
+| swap_middle | wrapper | `mul_mul_mul_comm` | **drop** | Mathlib's lemma does it. |
+| compose rules | wrapper | `mul_assoc`, `mul_comm`, `mul_one` on `Weighted k` | **drop** | The instance gives them. |
+| is undo | wrapper | `mul_eq_one_iff`, `map_eq_one_iff` | **drop** | The instance and the hom give it. |
+| turn | wrapper | right multiplication `(· * c)` | **keep as veneer** | Axiom 6's own name. |
+| climb | wrapper | `Monoid.npow` on `Weighted k`; `Function.iterate` | **keep as veneer** | The helix picture of the power; doc comment cites `npow`. |
+| stretch_climb | wrapper | `map_pow` | **drop** | The slope hom gives it. |
+| shrink | wrapper | `map_inv`, `Units.mul_inv` | **drop** | The hom gives it. |
+| solve | wrapper | `eq_div_iff`; `AffineEquiv` | **drop** | Fold into defer, which says more. |
+| test after | wrapper | `Function.Injective.eq_iff` | **drop** | Fold into by_lift. |
+| circ_ac (tactic) | wrapper | the `ac_rfl` tactic (core Lean) | **drop** | Once the operation has the instances, `ac_rfl` does it. |
+| by_lines (tactic) | wrapper | `simp only [map_mul, map_pow]` then `ac_rfl` | **keep as veneer** | The method's name; automation. |
+| by_slopes (tactic) | wrapper | `simp` with the slope hom | **keep as veneer** | Automation for the slope picture. |
+| by_numbers (tactic) | wrapper | `decide`, `ring` | **drop** | The built-ins do it. |
+| moves_normalize (tactic) | wrapper | `simp only` with a set | **keep as veneer** | Keeps the one written form. |
+| set the stretch aside | wrapper | the `positivity` and `gcongr` tactics | **keep as veneer** | One step for a job that takes two tactics. |
+| yield bound by join | wrapper | `Finset.prod_le_prod` | **drop** | Mathlib's lemma after the slope hom. |
+| bend | wrapper | `Complex.cos_two_mul` | **drop** | Mathlib's name is clear. |
+| is end peaked | wrapper | `ConvexOn.le_max_of_mem_Icc` | **drop** | Mathlib's convex form says it (see the merge proposals for the discrete form). |
+| yield bound by end | wrapper | `ConvexOn.le_max_of_mem_Icc` | **drop** | Same. |
+| GROUP BY | wrapper | `Finset.prod_one_add` | **keep as veneer** | His SQL reading; doc comment cites `Finset.prod_one_add`. |
+| filter | wrapper | `List.filter` | **drop** | Same name, same thing. |
+| yield chance range | wrapper | `unitInterval` | **keep as veneer** | The dial −1 reading of chances (see the merge proposals). |
+| scan | wrapper | `List.scanl` | **drop** | Same thing. |
+| is on wall | wrapper | `List.prod_eq_zero_iff` | **keep as veneer** | The wall is the operation's own word. |
+| yield range | wrapper | `mul_le_mul`, the `gcongr` tactic | **drop** | `gcongr` does it (see the merge proposals). |
+| halve | wrapper | `pow_mul` | **drop** | Mathlib's name is clear. |
+| decline | wrapper | `Option` (core Lean) | **drop** | Fold into defer. |
+| slide | wrapper | `compose_apply` rearranged | **drop** | Fold into lift's fact. |
+| unwrap | wrapper | `toIcoMod` | **drop** | Generic name; Mathlib's says it. |
+| yield bound by hull | wrapper | `Finset.sum_le_sum`, `Finset.mul_sum` | **keep as veneer** | Promoted; one step where Mathlib needs two (see the merge proposals). |
+| yield crossing | wrapper | `Nat.find` | **drop** | Fold into yield minimum witness. |
+| differentiate | wrapper | `Polynomial.derivative`, `Polynomial.taylor` | **drop** | Mathlib's names are standard. |
+| yield bound by line | wrapper | `ConvexOn.map_sum_le` | **keep as veneer** | A line floor needs no convexity; see the merge proposals. |
+| yield period divides size | wrapper | `MulAction.card_orbit_mul_card_stabilizer_eq_card_group`, `Function.minimalPeriod` | **keep as veneer** | Promoted and approved by name. |
+| yield above tangent | wrapper | `one_add_mul_le_pow` (Bernoulli) | **keep as veneer** | The tangent picture; cites Bernoulli. |
+| yield alternating tail between zero and first term | wrapper | `Antitone.alternating_series_le_tendsto` (infinite form only) | **keep as veneer** | Mathlib has only the infinite form; Lee–Yang needs the finite one over fractions. |
 
-## Duplicates (30)
-
-| Move | Closest built-in | Suggestion |
-|---|---|---|
-| apply | function application (`f x`) | Drop as a move (Brennan's example). Keep the fact `compose_apply` (a ∘ b is a's line read at b) under compose rules: that fact says more. |
-| collapse | `Function.id_comp`, `AffineMap.id_comp`, `mul_one` | Drop; cite the built-in. |
-| regroup | `Function.comp_assoc`, `AffineMap.comp_assoc`, `mul_assoc` | Drop; cite the built-in. |
-| flatten | `pow_add`, `Function.iterate_add` | Drop; cite the built-in. |
-| split | `Complex.normSq_mul` (squared sizes multiply) | Drop; cite the built-in. |
-| map | `map_list_prod`, `MonoidHom.map_list_prod` | Drop; one veneer citing the list lemmas. |
-| fold | `List.foldr`, `List.prod` | Keep `chain` as the name; drop fold as a move. |
-| fuse | `List.prod_map`, `map_list_prod` | Drop. |
-| zip | `List.zipWith` | Drop. |
-| guard | `Submonoid.list_prod_mem` (a property closed under the operation holds for the whole product) | Drop; cite the built-in. |
-| unnest | `List.prod_flatten` (`List.prod_join`) | Drop. |
-| cut | `List.prod_append`, `List.take_append_drop` | Drop. |
-| unroll | `Function.iterate_add` | Drop. |
-| view as mirrored | `Module.reflection` and its `reflection_reflection` (Mathlib's reflection in a hyperplane) | Keep the name as the RCL step, with Mathlib's reflection named in its doc comment; don't promote. |
-| yield part bound | `le_add_of_nonneg_right` (x² ≤ x² + y²) | Drop; cite. |
-| yield bound by discriminant | `discrim_le_zero` | Drop; cite. |
-| descent | `WellFounded.induction`, `Nat.strong_induction_on` | Drop; cite. |
-| yield root of zero | `List.prod_eq_zero_iff`, `Polynomial.eval` of a product | Drop; cite. |
-| yield bound by triangle | `norm_add_le`, `inner_le_norm_mul_norm` | Drop; cite (the repo's own triangle and Cauchy–Schwarz proofs stay as proof golf). |
-| yield link factor | `List.dvd_prod`, `Finset.dvd_prod_of_mem` | Drop; cite. |
-| yield off seam | `Nat.ModEq`, the `omega` tactic | Drop; cite. |
-| yield minimum witness | `Nat.find`, `Nat.find_min` | Keep the name as the RCL step, citing Nat.find; already promoted, so dropping needs his yes. |
-| yield climb as power | `add_pow_char` (the Frobenius), `ZMod.pow_card` | Drop; cite. |
-| yield prime divides combination count | `Nat.Prime.dvd_choose_self` | Drop; cite. |
-| yield lone step witness | `Nat.chineseRemainder` | Drop; cite. |
-| yield fills | `List.Subperm.perm_of_length_le`, `Finset.eq_of_subset_of_card_le` | Drop; cite. |
-| yield diagonal missing row witness | `Function.cantor_surjective` | Keep the name as the RCL step, citing Cantor's lemma; promoted, so dropping needs his yes. |
-| yield fits | `List.Nodup.length_le_of_subset`, `Finset.card_le_card` | Drop; cite. |
-| yield shared hole witness pair | `Finset.exists_ne_map_eq_of_card_lt_of_maps_to` (pigeonhole) | Drop; cite. |
-| yield bases ordered like powers | `pow_le_pow_iff_left` | Drop; cite. |
-
-## Thin wrappers (38)
-
-| Move | Closest built-in | Suggestion |
-|---|---|---|
-| read | a structure field (`Prod.snd`), or an affine map evaluated at 0 | Keep as a name for the intercept, not as a move. The rename to view as intercept is on hold. |
-| stretch | a structure field (`Prod.fst`), `AffineMap.linear` | Keep as a name for the slope, not as a move. |
-| swap_middle | `mul_mul_mul_comm`, the `ac_rfl` tactic | Fold into swap, or let `ac_rfl` do it. |
-| compose rules | `mul_assoc`, `mul_comm`, `mul_one` (once the operation is a `CommMonoid`) | Fold: give the operation a commutative-monoid instance and these come free. |
-| is undo | `mul_eq_one_iff`, `map_eq_one_iff` for an injective hom | Fold into the monoid instance. |
-| turn | right multiplication `(· * c)`, `Function.swap` | Keep only as axiom 6's name; as a move it is the operation with the arguments flipped. |
-| climb | `Monoid.npow`, `Function.iterate` (`f^[n]`); `lift_climb` is `map_pow` | Keep the climb as the name of the power; fold `lift_climb` into `map_pow`. |
-| stretch_climb | `map_pow` | Fold into the monoid hom. |
-| shrink | `map_inv`, `Units.mul_inv` | Fold into the monoid hom. |
-| solve | solving m·x + b = c: `eq_div_iff`, `AffineEquiv` | Fold into defer, which says more (no junk value at the wall). |
-| test after | `Function.Injective.eq_iff`, `congrArg` | Fold into by_lift. |
-| circ_ac (tactic) | `ac_rfl`, `ring` | Keep as automation; don't count tactics as moves. |
-| by_lines (tactic) | `simp only [map_mul, map_pow]` then `ac_rfl` | Keep as automation. |
-| by_slopes (tactic) | `simp` with the hom lemmas | Keep as automation. |
-| by_numbers (tactic) | `ring`, `decide`, `norm_num` | Keep as automation. |
-| moves_normalize (tactic) | `simp only` with a lemma set | Keep as automation. |
-| set the stretch aside | `positivity`, `gcongr`, `mul_pos` | Keep as automation at most; drop as a move. |
-| yield bound by join | `Finset.prod_le_prod` | Fold: it is a product bound on the slopes. |
-| bend | `Complex.cos_two_mul`, squaring a complex number | Fold into split or cite. |
-| is end peaked | `ConvexOn.le_max_of_mem_Icc` (a convex function peaks at an end) | Keep only if the discrete slope test earns it; otherwise cite. |
-| yield bound by end | `ConvexOn.le_max_of_mem_Icc` | Same as is end peaked. |
-| GROUP BY | `Finset.prod_one_add`, `Multiset.esymm` (a product of 1 + x expands into layers) | Keep only for the k^(size − 1) bookkeeping; otherwise cite. |
-| filter | `List.filter` with `List.prod` | Fold into guard. |
-| yield chance range | `unitInterval` closure (a ∘ b = a + b − ab stays in [0, 1]) | Keep as the dial −1 reading of chances, if wanted; the bound itself is Mathlib's. |
-| scan | `List.scanl` | Fold into guard. |
-| is on wall | `List.prod_eq_zero_iff` on the slopes | Fold: a chain hits the wall exactly when one slope is 0. |
-| yield range | `mul_le_mul`, `add_le_add`, the `gcongr` tactic | Fold into gcongr. |
-| halve | `pow_mul` | Fold. |
-| decline | `Option` (`some`, `none`) | Fold into defer. |
-| slide | `compose_apply` rearranged | Fold into compose_apply. |
-| unwrap | `toIcoMod` (the short way round on a circle) | Cite; keep only if the helix picture is used. |
-| yield bound by hull | `Finset.sum_le_sum` with `Finset.mul_sum` | Fold. |
-| yield crossing | `Nat.find`; `intermediate_value_Icc` for continuous curves | Fold into yield minimum witness. |
-| differentiate | `Polynomial.derivative`, `Polynomial.taylor` | Cite. |
-| yield bound by line | `ConvexOn.map_sum_le` (Jensen) with an affine floor | Fold into yield bound by hull. |
-| yield period divides size | `MulAction.card_orbit_mul_card_stabilizer_eq_card_group`, `Function.minimalPeriod` lemmas | Keep; promoted, so changing it needs his yes. Cite the orbit lemma in its doc comment. |
-| yield above tangent | `one_add_mul_le_pow` (Bernoulli) | Cite Bernoulli; keep only as the tangent-line picture. |
-| yield alternating tail between zero and first term | `Antitone.alternating_series_le_tendsto` and neighbours (the infinite form) | Keep while Lee–Yang needs the finite form over fractions; cite. |
+Kept as veneers (25): view as mirrored, yield bound by discriminant, descent, yield bound by triangle, yield minimum witness, yield climb as power, yield prime divides combination count, yield diagonal missing row witness, yield shared hole witness pair, read, stretch, turn, climb, by_lines (tactic), by_slopes (tactic), moves_normalize (tactic), set the stretch aside, GROUP BY, yield chance range, is on wall, yield bound by hull, yield bound by line, yield period divides size, yield above tangent, yield alternating tail between zero and first term. Each gets its Mathlib name in its doc comment (done in this pass for the
+moves whose comment is in the core library).
 
 ## Says more (22)
 
-| Move | Closest built-in | Why it stays |
-|---|---|---|
-| lift | `AffineMap` (a map x ↦ m·x + b) | Keep. The map a ↦ the line y = (1 + k·a)x + a is the operation's own content; Mathlib has affine maps but not this embedding. |
-| swap | `mul_comm` (once the operation is a commutative monoid) | Keep. Affine maps don't commute in general; that the lines of one dial do is ours. |
-| by_lift | `Function.Injective.eq_iff` | Keep. The general fact is Mathlib's; that this lift is injective on every dial, 0 included, is ours. |
-| absorb | `Function.const_comp` | Keep: the wall (slope 0 at −1/k) is the operation's own. |
-| stretch_compose | `map_mul` for a monoid hom | Keep: 1 + k(a ∘ b) = (1 + k·a)(1 + k·b) is the classic weighted lift, with the k. |
-| no_twist | none found | Keep. |
-| carry (tactic) | none found | Keep: carrying along a path of dials is ours. |
-| is unimodal | none found (Mathlib has `MonotoneOn`, `AntitoneOn` but no one-hump test) | Keep. |
-| yield bound by peak | none found | Keep, paired with is unimodal. |
-| swap across | none found | Keep: f after g is g after f shifted by their cross product. |
-| is commuting | `Commute` (generic, no test) | Keep: two lines commute exactly when their cross product is 0. |
-| yield wall fixed | `Function.IsFixedPt` (generic) | Keep: every line of dial k fixes −1/k. |
-| defer | none (Mathlib divides with the junk value x / 0 = 0) | Keep: answers as pairs, with no case at the wall and no junk value. |
-| view as scaled | none found | Keep: scaling the values and the dial together is the operation's own symmetry. |
-| morph | none found (Mathlib has no discrete turn count) | Keep. |
-| push | none found | Keep: z ↦ zᵐ multiplies the turn count by m. |
-| yield within 45 | none found | Keep. |
-| yield near octant | none found | Keep. |
-| blend | none found | Keep. |
-| yield no turns | none found (trivial: a curve standing still turns 0 times) | Keep, but it is a one-liner. |
-| yield turns add | none found (no discrete winding number in Mathlib) | Keep. |
-| yield zero count by leash | none found (Rouché's theorem is not in Mathlib as far as I know) | Keep. |
+| Move | Closest Lean or Mathlib name (checked) |
+|---|---|
+| lift | `AffineMap`; with the instance, a monoid hom into `R →ᵃ[R] R`, whose `Monoid` is composition |
+| swap | `mul_comm` on `Weighted k` (affine maps in general don't commute) |
+| by_lift | `Function.Injective.eq_iff` (ours: the lift is injective on every dial) |
+| absorb | `Function.const_comp` (core Lean) (ours: the wall −1/k) |
+| stretch_compose | `map_mul` once the slope is a hom (ours: the k) |
+| no_twist | none found |
+| carry (tactic) | none found |
+| is unimodal | `MonotoneOn`, `AntitoneOn` (no one-hump test) |
+| yield bound by peak | none found |
+| swap across | none found |
+| is commuting | `Commute` (generic, no cross-product test) |
+| yield wall fixed | `Function.IsFixedPt` (generic) |
+| defer | none (Mathlib divides with the junk value x / 0 = 0) |
+| view as scaled | per direction: `Matrix.diagonal`, `Matrix.mulVec_diagonal`, `Pi.mul_apply` (Mathlib has the scaling, not the dial that rescales with it) |
+| morph | none found (no discrete turn count) |
+| push | none found |
+| yield within 45 | none found |
+| yield near octant | none found |
+| blend | none found |
+| yield no turns | none found (a one-liner) |
+| yield turns add | none found |
+| yield zero count by leash | none found (Rouché's theorem is not in Mathlib) |
+
+## Groups that could merge into one general move
+
+His guideline (Dec 11, call): "making a function that will be useful, where the name makes sense, but the
+parameters are a little bit more open." His clarification (10:09 PM CT): "I still want it to be a single
+responsibility, but if it's the same action just with a different object, that's okay. That's actually probably
+preferred." So a group is flagged only when its moves do the same action on different objects or with different
+settings, as **view as mirrored** does for flip and swizzle; two different actions are never proposed as one move.
+Proposals only; the names are his call.
+
+1. **Bound a weighted average by a line.** yield bound by hull (a flat ceiling) and yield bound by line (a slanted
+   floor) do the same thing with a different line. Shape: `yield_weighted_average_beside_line (s b : R)
+   (w v : Fin n → R)`; takes weights ≥ 0 and every point (x, v) on one side of y = s·x + b; returns the weighted
+   average on that side. Settings: the hull is s = 0.
+2. **Test a one-hump shape.** is unimodal (one peak) and is end peaked (one valley, so the ends are highest) are one
+   test with the sign pattern as the setting. Shape: `is_slope_sign_pattern (pattern : up_then_down | down_then_up)
+   (d : Nat → R)`.
+3. **Bound by the extreme of that shape.** yield bound by peak and yield bound by end, likewise one yield with the
+   pattern as the setting. Shape: `yield_bound_by_extreme (pattern)`; returns the bound at the peak or at the ends.
+   (Kept apart from 2: a test and a yield are different actions.)
+4. **Keep an interval under composing.** yield range (dial k ≥ 0) and yield chance range (dial −1, chances in
+   [0, 1]) are the same action on a different dial and interval. Shape: `yield_composition_keeps_interval (k lo hi :
+   R)`; takes a, b in [lo, hi] with the dial's condition; returns a ∘ b in the interval. Settings: chance range is
+   k = −1, [0, 1].
+5. **Leash by angle.** yield within 45 and yield near octant fix the angle at 45° and eight sectors. Shape:
+   `yield_within_sector (n : Nat) (P Q)`; takes a gap under the sector's size; returns Q's sector at most one step
+   from P's. Settings: n = 8 is the octant and 45°; n = 4 is the quarter turn the blend uses.
+6. **Smallest witness.** yield crossing (the first sample above zero) is yield minimum witness with one predicate.
+   Shape: keep `yield_minimum_witness (P : Nat → Prop)` and name crossing (P i := f (i + 1) > 0) in its doc comment.
+7. **Above a tangent.** yield above tangent is fixed to the power curve t^(n+1). Shape: `yield_above_tangent
+   (f slope : R → R) (gap : R → R → R)`; takes f b − (f a + slope a·(b − a)) = gap a b and gap ≥ 0; returns f above
+   its tangent. Settings: t^(n+1), whose gap is a square times a sum of powers.
+
+Looked at and not proposed, because the actions differ: descent with yield minimum witness (one proves a statement
+for every number, the other hands back a number), and yield fits with yield shared hole witness pair (one bounds a
+length, the other hands back two points).
 
 ## Assumptions
 
-- The Mathlib names come from memory of Mathlib as of mid-2026 and were not checked with `#check` in this pass (the
-  repo's Mathlib build is not set up in this session). A name may have moved; the fact it names exists.
-- "Closest built-in" means the lemma a Mathlib user would reach for, not always a word-for-word match: Mathlib's
-  version is often more general (any monoid, any field), and ours is over fractions.
-- The six tactics are automation, not claims; they are counted as wrappers but suggested to stay as automation.
-- The marks are a judgment, made from each move's statement, not its proof.
+- "Closest" means the lemma a Mathlib user would reach for. Mathlib's version is often more general (any monoid, any
+  ordered field); ours is over fractions in core Lean.
+- The marks and proposals are judgments made from each move's statement.
 
 ## Known vs new
 
-Nothing on this page is new mathematics. The marks are ours.
+Nothing on this page is new mathematics. The marks, proposals and merge shapes are ours.

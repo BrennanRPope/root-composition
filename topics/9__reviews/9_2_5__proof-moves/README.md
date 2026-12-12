@@ -449,11 +449,32 @@ fixed settings, as its doc comment says (his ask, so readers can map them): **fl
 `view_as_mirrored (pairParts 1 (-1)) 0`, the mirror across y = x, so (a, b) goes to (b, a). Both stay as named settings,
 proved equal to the move, so Cantor and Russell build unchanged. The name is open to his review. On the same call zoom
 became **view as scaled** (`view_as_scaled`, s the parameter), with zoom named in its doc comment so readers can map it.
+Later that night (10:10 PM CT, call) it became per direction, on his word: "putting in different directions of scaling.
+As parameters, maybe. Not just one value", then "Yeah, that seems right." It now takes a scale vector s, one number per
+direction, over any index type ι as Mathlib writes it (10:12 PM: "It sounds like that's gonna be what we wanna do"),
+so a scale with the wrong number of directions doesn't type-check (each part on its own dial); uniform scaling is the constant vector (`view_as_scaled_uniform`) and zoom is one
+number on one part (`view_as_scaled_one_number`). Mathlib's name for the per-direction scale is `Matrix.diagonal`.
 
 **Single responsibility (Brennan, Dec 11, 2026, call).** "I don't want to have these massive functions that are doing
 too many things. I do want to make sure we're adhering to the single responsibility principle." Each move does one
 job. A move that does two jobs is split into two; a move that repeats another's work calls it instead. First case:
 yield fills is now built on yield fits (fills is fits plus the size check the other way), and both names stay.
+
+**Same action, open parameters (Brennan, Dec 11, 2026, 10:08 and 10:09 PM CT, call).** "I would like to try to make
+sure we're doing a good job making a function that will be useful, where the name makes sense, but the parameters are
+a little bit more open." And: "I still want it to be a single responsibility, but if it's the same action just with a
+different object, that's okay. That's actually probably preferred." So one move may take the object or the setting as
+a parameter (view as mirrored, for any number of parts), and its doc comment names the familiar settings; two
+different actions never share a move.
+
+**Draw the line with Mathlib (Brennan, Dec 11, 2026, 10:00 to 10:06 PM CT, call).** "I think we need to draw the
+lines ... the names of the moves are actually better than the ones we've picked" (Mathlib's names), and "I'm not
+trying to reinvent. I might have some very thin veneers, and that might be okay. But at the same time, I don't wanna
+create like that one about apply, that was not a better name." The rule: a move must use the operation's dial or a
+picture Mathlib lacks. Where Mathlib (or Lean itself) already has the fact, use and cite Mathlib's name; a thin veneer
+stays only when its name fits the RCL family and reads better, and its doc comment names the Mathlib lemma it wraps.
+Every move is checked against Mathlib on [MOVES-VS-MATHLIB.md](../../../docs/MOVES-VS-MATHLIB.md), with a keep or
+drop proposal for each; nothing is dropped, renamed or merged until he says.
 
 **The rename (Brennan, Dec 10: "Rename all").** Eleven moves took `is_` or `yield_` names. Each new name is the
 proved theorem; the old Lean name stays as a one-line alias, so earlier proofs and claim rows still build. Dated notes
@@ -775,6 +796,7 @@ camera or its helix while the proof is written.
 | swap across | camera | shortcut | 2 | 0 | the operation alone | `example (f g : Aff Int) : Aff.comp f g = Aff.comp ⟨1, cross (arrow f) (arrow g)⟩ (Aff.comp g f) := swap_across f g` |
 | is commuting | query | shortcut | 2 | 1 | swap across | `example (f g : Aff Int) : f ⊚ g = g ⊚ f ↔ cross (arrow f) (arrow g) = 0 := is_commuting f g` |
 | unnest | camera | candidate | 2 | 2 | fold, map | `example (k a b c d e : Int) : fold k (unnest id [[a, b], [c], [d, e]]) = fold k [fold k [a, b], fold k [c], fold k [d, e]] := unnest_fold k id _` |
+| view as scaled | camera | candidate | 2 | 0 | the operation alone | `example (a b : Int) : 2 * circK 6 a b = circK 3 (2 * a) (2 * b) := view_as_scaled_one_number 6 3 2 a b (by decide)` |
 | yield crossing | query | candidate | 2 | 0 | the operation alone | `example (f : Nat → Rat) (n : Nat) (h0 : f 0 ≤ 0) (hn : 0 < f n) : ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1) := Moves.Curves.yield_crossing f n h0 hn` |
 | yield within 45 | query | move | 2 | 2 | yield root of zero | `example (P Q : Rat × Rat) (hP : 0 < size2 P) (h : 2 * size2 (Moves.Roots.csub Q P) < size2 P) : 0 < Moves.Roots.dot P Q := (Moves.Roots.yield_within_45 hP h).1` |
 | yield no turns | query | move | 2 | 3 | unwrap, morph | `example (n : Nat) (k : Int) : Moves.Animate.turnSum 8 n (fun _ => k) = 0 := Moves.Rouche.yield_no_turns (by decide) n k` |
@@ -825,7 +847,6 @@ camera or its helix while the proof is written.
 | decline | query | candidate | 0 | 3 | read, stretch, solve | `example (f : Aff Rat) (c x : Rat) (h : solveOpt f c = some x) : f.apply x = c := decline_some h` |
 | unroll | query | candidate | 0 | 4 | yield root of zero, stretch_compose, guard | `example (k : Int) (s : Nat → Int) (m n : Nat) : unroll k s (m + n) = circK k (unroll k s m) (unroll k (fun i => s (m + i)) n) := unroll_add k s m n` |
 | slide | camera | candidate | 0 | 0 | the operation alone | `example (k a b : Int) : circK k a b = b + a * (1 + k * b) := slide_by_stretch k a b` |
-| view as scaled | camera | candidate | 0 | 0 | the operation alone | `example (a b : Int) : 2 * circK 6 a b = circK 3 (2 * a) (2 * b) := view_as_scaled 6 3 2 a b (by decide)` |
 | differentiate | camera | candidate | 0 | 2 | yield root of zero | `example (l : List (Rat × Rat)) (w h : Rat × Rat) : Moves.Roots.P l (Moves.Roots.cadd w h) = Moves.Roots.cadd (Moves.Roots.cadd (Moves.Roots.P l w) (cmul h (Moves.Roots.D l w))) (cmul (cmul h h) (Moves.Roots.E l w h)) := Moves.Roots.deriv_check l w h` |
 
 <!-- moves:end -->

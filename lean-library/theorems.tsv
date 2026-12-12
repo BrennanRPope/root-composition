@@ -205,6 +205,8 @@ FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.unwrap	propext, Cla
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.unwrap_step	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.unwrap_walk	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.view_as_scaled	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.view_as_scaled_one_number	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.view_as_scaled_uniform	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.bracket	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.decline_none	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.decline_some	propext, Classical.choice, Quot.sound

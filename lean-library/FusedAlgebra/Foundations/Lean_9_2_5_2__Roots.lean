@@ -179,7 +179,8 @@ theorem le_of_sq_le {x y : Rat} (hy : 0 ≤ y) (h : x * x ≤ y * y) : x ≤ y :
   · have := sq_lt hy (show y < x by grind); grind
 
 /-- Sizes add at most (the triangle inequality, with squared sizes and no square root): by Cauchy–Schwarz
-    (**split**, **yield_part_bound**), the reading of a along b is at most |a|·|b|. -/
+    (**split**, **yield_part_bound**), the reading of a along b is at most |a|·|b|.
+Mathlib: `norm_add_le`, `real_inner_le_norm` (the squared form over fractions). -/
 theorem yield_bound_by_triangle {a b : Rat × Rat} {A B : Rat} (hA : 0 ≤ A) (hB : 0 ≤ B) (ha : size2 a ≤ A * A)
     (hb : size2 b ≤ B * B) : size2 (cadd a b) ≤ (A + B) * (A + B) := by
   have cs := Moves.Showcase.cauchy_schwarz a.1 a.2 b.1 b.2

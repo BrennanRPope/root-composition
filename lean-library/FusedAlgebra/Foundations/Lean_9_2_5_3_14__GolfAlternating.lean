@@ -34,7 +34,8 @@ def altSum (a : Nat → Rat) : Nat → Rat
 /-- **yield alternating tail between zero and first term** (candidate): for sizes that are not negative and never
     grow, every alternating sum a 0 − a 1 + a 2 − … lies between 0 and a 0. Interface: takes a : Nat → Rat with
     0 ≤ a i and a (i + 1) ≤ a i for all i, and a length n; returns 0 ≤ altSum a n ≤ a 0. Familiar name: Leibniz's
-    alternating series estimate. -/
+    alternating series estimate.
+Mathlib: `Antitone.alternating_series_le_tendsto` (infinite form only). -/
 theorem yield_alternating_tail_between_zero_and_first :
     ∀ (n : Nat) (a : Nat → Rat), (∀ i, 0 ≤ a i) → (∀ i, a (i + 1) ≤ a i) →
       0 ≤ altSum a n ∧ altSum a n ≤ a 0

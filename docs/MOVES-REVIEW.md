@@ -39,7 +39,16 @@ calls the move, so "real proofs" says how many of those are real theorems.
 
 ## What to look at
 
-- Duplicates of Lean and Mathlib (Dec 12, his ask): every move is checked on [MOVES-VS-MATHLIB.md](MOVES-VS-MATHLIB.md), with the closest built-in and a suggestion. Nothing is dropped until he says.
+- Duplicates of Lean and Mathlib (Brennan, Dec 11, 10:00 to 10:06 PM CT, call: "I think we need to draw the lines";
+  "I might have some very thin veneers, and that might be okay. But ... I don't wanna create like that one about apply,
+  that was not a better name"). Rule: a move must use the operation's dial or a picture Mathlib lacks; otherwise cite
+  Mathlib's name. A veneer stays only when its name reads better, with the Mathlib lemma in its doc comment. Every move
+  has a keep-as-veneer or drop proposal on [MOVES-VS-MATHLIB.md](MOVES-VS-MATHLIB.md) (25 keep, 43 drop, 22 say
+  more), with names checked in Mathlib's source. Nothing is dropped, renamed or merged until he says.
+- Same action, open parameters (Brennan, Dec 11, 10:08 and 10:09 PM CT, call): "where the name makes sense, but the
+  parameters are a little bit more open"; "if it's the same action just with a different object, that's okay.
+  That's actually probably preferred." Seven such groups are proposed on the Mathlib page; two different actions
+  are never merged.
 
 - Names: do they say what the move does, in words a reader would guess? Brennan's rule (Dec 11, call): each name
   precise (longer is fine), unique and not generic, so names don't collide as the set grows. "Witness" marks a
@@ -51,7 +60,7 @@ calls the move, so "real proofs" says how many of those are real theorems.
 - Sentences: can each be read without the Lean?
 - Overlaps: yield fits and yield fills (Euler) rest on the same count. Done (Dec 11, his yes): fills is now built on
   fits, and both names stay for now.
-- Renamed on review (Dec 12, his yes): zoom → **view as scaled** (`view_as_scaled`; takes the dial k, the new dial k′ and the scale s with k′·s = k, and values a, b; returns s·(a ◯[k] b) = (s·a) ◯[k′] (s·b)). Its doc comment says it was zoom, the Three.js camera zoom. Example: 2·(a ◯[6] b) = (2a) ◯[3] (2b). Approved.
+- Renamed on review (Dec 12, his yes): zoom → **view as scaled**. Made per direction (Dec 11, 10:10 PM CT, call: "putting in different directions of scaling. As parameters, maybe. Not just one value"; "Yeah, that seems right"): `view_as_scaled` takes the dials k and k′ and the scale s, each a vector over any index type ι (any number of directions; a scale of the wrong size doesn't type-check, his 10:12 PM ask) (k′ i · s i = k i), and values a, b; returns each part s i·(a i ◯[k i] b i) = (s i·a i) ◯[k′ i] (s i·b i). Settings in its doc comment: uniform scaling (constant s, `view_as_scaled_uniform`) and zoom (one number, `view_as_scaled_one_number`; example 2·(a ◯[6] b) = (2a) ◯[3] (2b)). Mathlib: `Matrix.diagonal`, `Matrix.mulVec_diagonal`, `Pi.mul_apply`.
 - Overlaps: done (Dec 12, his word): the mirror about half and swizzle are one move, view as mirrored, for any number of parts. The mirror about half (was flip) is the step in Cantor and Russell; the halting problem uses plain "not". The flip may stand
   as the operation's own move or fold into the diagonal's examples.
 - Overlaps: yield above tangent proves a curve is above a line; yield bound by line (Jensen) averages points that are

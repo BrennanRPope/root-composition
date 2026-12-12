@@ -26,7 +26,8 @@ namespace Moves.ProofGolf.AMGM
 open Moves.Missing
 
 /-- **yield above tangent** (candidate): for a, b not negative, the curve t^(n+1) at b is at least its tangent line
-    at a, read at b. -/
+    at a, read at b.
+Mathlib: `one_add_mul_le_pow` (Bernoulli). -/
 theorem yield_above_tangent {a b : Rat} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     ∀ n : Nat, a ^ n * ((n + 1) * b - n * a) ≤ b ^ (n + 1)
   | 0 => by simp; grind

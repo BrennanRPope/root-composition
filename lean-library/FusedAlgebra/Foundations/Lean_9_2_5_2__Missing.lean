@@ -55,7 +55,8 @@ theorem drop_size (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := by
 theorem discriminate_eq {R : Type _} [CommRing R] {s p x : R} (h : x * x - s * x + p = 0) :
     s * s - 4 * p = (2 * x - s) * (2 * x - s) := by grind
 
-/-- **yield_bound_by_discriminant** (was discriminate; root form): a quadratic X² − sX + p with a root has 4p ≤ s². -/
+/-- **yield_bound_by_discriminant** (was discriminate; root form): a quadratic X² − sX + p with a root has 4p ≤ s².
+Mathlib: `discrim_le_zero`. -/
 theorem yield_bound_by_discriminant {s p x : Rat} (h : x * x - s * x + p = 0) : 4 * p ≤ s * s := by
   have := discriminate_eq h; have := sq_nonneg (2 * x - s); grind
 
@@ -104,7 +105,8 @@ theorem discriminate_stretch (k a b : Rat) :
 
 /-! ### descent: a property that always has a smaller witness has none -/
 
-/-- **descent**: if wherever P holds it also holds at something smaller, P holds nowhere. -/
+/-- **descent**: if wherever P holds it also holds at something smaller, P holds nowhere.
+Mathlib: `WellFounded.induction`, `Nat.strong_induction_on`. -/
 theorem descent {P : Nat → Prop} (h : ∀ n, P n → ∃ m, m < n ∧ P m) : ∀ n, ¬ P n := by
   intro n
   induction n using Nat.strongRecOn with

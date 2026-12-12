@@ -64,10 +64,12 @@ scoped infixr:90 " ⊚ " => Aff.comp
 /-- **lift**: the element a on dial k is the line y = (1 + k·a)·x + a. -/
 def lift (k a : R) : Aff R := lawMap k a
 
-/-- **read**: a line's intercept. -/
+/-- **read**: a line's intercept.
+Mathlib: none of its own; an affine map read at 0 (field access). -/
 def read (f : Aff R) : R := f.b
 
-/-- **stretch**: a line's slope. -/
+/-- **stretch**: a line's slope.
+Mathlib: `AffineMap.linear` (the slope). -/
 def stretch (f : Aff R) : R := f.m
 
 /-! ## 2. The moves -/
@@ -78,7 +80,8 @@ theorem read_lift (k a : R) : read (lift k a) = a := rfl
 /-- **stretch** of a lifted element is the classic lift 1 + k·a. -/
 theorem stretch_lift (k a : R) : stretch (lift k a) = 1 + k * a := rfl
 
-/-- **compose**: composing elements is composing their lines. -/
+/-- **compose**: composing elements is composing their lines.
+Mathlib: `AffineMap`; composition is the `Monoid` on `P →ᵃ[k] P`. -/
 theorem lift_compose (k a b : R) : lift k (circK k a b) = lift k a ⊚ lift k b :=
   (lawMap_comp_circK k a b).symm
 
@@ -94,7 +97,8 @@ theorem collapse_right (f : Aff R) : f ⊚ Aff.id = f := Aff.comp_id f
 /-- **regroup**: lines compose as maps, so brackets don't matter. -/
 theorem regroup (f g h : Aff R) : (f ⊚ g) ⊚ h = f ⊚ (g ⊚ h) := Aff.comp_assoc f g h
 
-/-- **swap**: on one dial, order doesn't matter. -/
+/-- **swap**: on one dial, order doesn't matter.
+Mathlib: `mul_comm` on `Weighted k` (affine maps in general don't commute). -/
 theorem swap (k a b : R) : lift k a ⊚ lift k b = lift k b ⊚ lift k a := lawMap_comm k a b
 
 /-- **swap** in the middle of four (regroup, swap, regroup). -/
@@ -102,7 +106,8 @@ theorem swap_middle (k a b c d : R) :
     (lift k a ⊚ lift k b) ⊚ (lift k c ⊚ lift k d) = (lift k a ⊚ lift k c) ⊚ (lift k b ⊚ lift k d) := by
   rw [regroup, ← regroup (lift k b), swap k b c, regroup, ← regroup]
 
-/-- The method, **by lift**: two elements are equal when their lines are. No cancellation and no case on k. -/
+/-- The method, **by lift**: two elements are equal when their lines are. No cancellation and no case on k.
+Mathlib: `Function.Injective.eq_iff` (ours: the lift is injective on every dial). -/
 theorem by_lift {k a b : R} (h : lift k a = lift k b) : a = b := by
   rw [← read_lift k a, h, read_lift]
 
@@ -114,11 +119,13 @@ theorem compose_apply (k a b : R) : circK k a b = (lift k a).apply b := by
   rw [← read_lift k (circK k a b), lift_compose, read_comp, read_lift]
 
 /-- **absorb**: a flat line (slope 0, the wall) sends everything to its intercept, so composing after it
-    changes nothing: apply, then the slope is 0. -/
+    changes nothing: apply, then the slope is 0.
+Mathlib: `Function.const_comp` (ours: the wall −1/k). -/
 theorem absorb {k a : R} (h : stretch (lift k a) = 0) (b : R) : circK k a b = a := by
   rw [compose_apply, Aff.apply, show (lift k a).m = 0 from h, Semiring.zero_mul, AddCommMonoid.zero_add]; rfl
 
-/-- **stretch** of a composite of elements: the classic weighted lift, as three moves (lift, compose, stretch). -/
+/-- **stretch** of a composite of elements: the classic weighted lift, as three moves (lift, compose, stretch).
+Mathlib: `map_mul`, once the slope is a monoid hom. -/
 theorem stretch_compose (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by
   rw [← stretch_lift, lift_compose, stretch_comp, stretch_lift, stretch_lift]
 
@@ -153,7 +160,8 @@ theorem undoes_iff (k a a' : R) : circK k a a' = 0 ↔ lift k a ⊚ lift k a' = 
 
 /-! ### turn: axiom 6's turn is composing with one fixed value -/
 
-/-- **turn** v by the fixed value c (axiom 6: turns at a cell are multiplications by its values). -/
+/-- **turn** v by the fixed value c (axiom 6: turns at a cell are multiplications by its values).
+Mathlib: right multiplication `(· * c)` on `Weighted k`. -/
 def turn (k c v : R) : R := circK k v c
 
 /-- A turn's line is the value's line followed by the fixed line. -/
@@ -175,7 +183,8 @@ def Aff.iter (f : Aff R) : Nat → Aff R
   | 0 => Aff.id
   | n + 1 => Aff.iter f n ⊚ f
 
-/-- **climb**: n copies of a, composed, is the line of a applied n times. -/
+/-- **climb**: n copies of a, composed, is the line of a applied n times.
+Mathlib: `Monoid.npow` on `Weighted k`; `Function.iterate`. -/
 theorem lift_climb (k a : R) (n : Nat) : lift k (wpow k a n) = Aff.iter (lift k a) n := by
   induction n with
   | zero => exact lift_zero k

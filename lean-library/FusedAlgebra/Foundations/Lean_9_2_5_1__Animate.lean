@@ -42,13 +42,30 @@ variable {R : Type} [CommSemiring R]
 theorem slide_by_stretch (k a b : R) : circK k a b = b + a * (1 + k * b) := by
   unfold circK; grind
 
-/-- **view as scaled** (candidate; was **zoom**, renamed on Brennan's review, Dec 12, 2026): scaling both values by s and
-    the dial by 1/s scales the result by s; s is the parameter. This is the camera **zoom** of Three.js
-    (`PerspectiveCamera.zoom`, `Object3D.scale`), so a reader looking for zoom can map it onto this move: zooming by s is
-    `view_as_scaled k (k / s) s`. The same fact as `dial_rescale` (5.5.2) and `zoom_num` (2.2.8), restated here as a
-    move. -/
-theorem view_as_scaled (k k' s a b : R) (h : k' * s = k) : s * circK k a b = circK k' (s * a) (s * b) := by
-  unfold circK; rw [← h]; grind
+/-- **view as scaled** (candidate; was **zoom**, renamed on Brennan's review, Dec 12, 2026; made per direction on his
+    word, Dec 12, 2026: "putting in different directions of scaling. As parameters, maybe. Not just one value." ... "Yeah,
+    that seems right."). Values are vectors over any index type ι (any number of directions, as Mathlib writes `ι → R`),
+    each part on its own dial; the scale is a vector s over the same ι, so a scale with the wrong number of directions
+    doesn't type-check. Scaling part i by s i and its dial by 1/(s i) scales that part of the result by s i. One move, same action,
+    different settings:
+    * **uniform scaling** is the constant vector, every s i = c (`view_as_scaled_uniform`);
+    * **zoom**, the Three.js camera zoom (`PerspectiveCamera.zoom`, `Object3D.scale`), is one number on one part
+      (`view_as_scaled_one_number`, the earlier statement); zooming by s is `view_as_scaled_one_number k (k / s) s`.
+    The same fact as `dial_rescale` (5.5.2) and `zoom_num` (2.2.8), restated here as a move.
+    Mathlib: the per-direction scale is `Matrix.diagonal s` acting by `Matrix.mulVec_diagonal`, which is the
+    part-by-part product `Pi.mul_apply`; uniform scaling is `Pi.smul_apply`. -/
+theorem view_as_scaled {ι : Type} (k k' s a b : ι → R) (h : ∀ i, k' i * s i = k i) :
+    (fun i => s i * circK (k i) (a i) (b i)) = fun i => circK (k' i) (s i * a i) (s i * b i) := by
+  funext i; unfold circK; rw [← h i]; grind
+
+/-- **view as scaled**, uniform setting: the same number c in every direction. -/
+theorem view_as_scaled_uniform {ι : Type} (k k' a b : ι → R) (c : R) (h : ∀ i, k' i * c = k i) :
+    (fun i => c * circK (k i) (a i) (b i)) = fun i => circK (k' i) (c * a i) (c * b i) :=
+  view_as_scaled k k' (fun _ => c) a b h
+
+/-- **view as scaled**, zoom setting (the earlier one-number statement): one part, scale s, dial k to k′ with k′·s = k. -/
+theorem view_as_scaled_one_number (k k' s a b : R) (h : k' * s = k) : s * circK k a b = circK k' (s * a) (s * b) :=
+  congrFun (view_as_scaled (ι := Unit) (fun _ => k) (fun _ => k') (fun _ => s) (fun _ => a) (fun _ => b) (fun _ => h)) ()
 
 end Slide
 

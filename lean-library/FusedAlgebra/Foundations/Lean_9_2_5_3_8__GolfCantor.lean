@@ -26,7 +26,8 @@ namespace Moves.ProofGolf.Cantor
 open CircleOp
 
 /-- **yield diagonal missing row witness** (candidate): a step that moves every value turns the diagonal into a sequence that
-    no row of the table is. -/
+    no row of the table is.
+Mathlib: `Function.cantor_surjective`. -/
 theorem yield_diagonal_missing_row_witness {α β : Type} (f : α → α → β) (s : β → β) (hs : ∀ b, s b ≠ b) :
     ∀ a, f a ≠ fun x => s (f x x) :=
   fun a h => hs (f a a) (congrFun h a).symm

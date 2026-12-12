@@ -123,7 +123,8 @@ variable {K : Type} [Field K]
 /-- Off the wall, dividing at the end gives `solve`'s answer. -/
 theorem defer_reads (f : Aff K) (c : K) : (solveH f c).1 / (solveH f c).2 = (c - read f) / stretch f := rfl
 
-/-- **yield_wall_fixed** (was pin): every line on dial k ≠ 0 leaves the wall −1/k where it is (the borrowed "fix", a fixed point). -/
+/-- **yield_wall_fixed** (was pin): every line on dial k ≠ 0 leaves the wall −1/k where it is (the borrowed "fix", a fixed point).
+Mathlib: `Function.IsFixedPt` (generic). -/
 theorem yield_wall_fixed (k a : K) (hk : k ≠ 0) : (lift k a).apply (-1 / k) = -1 / k := lawMap_fixes_wall k a hk
 
 /-- Old name of `yield_wall_fixed`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
@@ -148,7 +149,8 @@ theorem guard_pos_slope (k : Rat) : Guarded k (fun a => 0 < 1 + k * a) := by
   show 0 < 1 + k * circK k a b
   rw [stretch_compose]; exact Rat.mul_pos ha hb
 
-/-- **yield_chance_range** (was clamp; guard on dial −1): chances stay in [0, 1]; a ∘ b = a + b − ab is the chance of either. -/
+/-- **yield_chance_range** (was clamp; guard on dial −1): chances stay in [0, 1]; a ∘ b = a + b − ab is the chance of either.
+Mathlib: `unitInterval`. -/
 theorem yield_chance_range : Guarded (-1 : Rat) (fun a => 0 ≤ a ∧ a ≤ 1) := by
   refine ⟨by grind, fun a b ⟨a0, a1⟩ ⟨b0, b1⟩ => ?_⟩
   have h1 : 0 ≤ (1 - a) * b := Rat.mul_nonneg (by grind) b0
@@ -378,7 +380,8 @@ theorem probe {k : R} {P : R → Prop} (hP : ∀ a b, P (circK k a b) ↔ P a �
       · exact Or.inr ⟨b, hb, h⟩
 
 /-- **is_on_wall** (was probe the wall): a chain lands on the wall −1/k (its slope 1 + k·x is 0) exactly when some piece does. Needs
-    values where a product is 0 only when a factor is (whole numbers, fractions), and 1 ≠ 0. -/
+    values where a product is 0 only when a factor is (whole numbers, fractions), and 1 ≠ 0.
+Mathlib: `List.prod_eq_zero_iff`. -/
 theorem is_on_wall {k : R} (hz : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h1 : (1 : R) ≠ 0) (l : List R) :
     1 + k * fold k l = 0 ↔ ∃ a ∈ l, 1 + k * a = 0 := by
   refine probe (P := fun x => 1 + k * x = 0) (fun a b => ?_) ?_ l

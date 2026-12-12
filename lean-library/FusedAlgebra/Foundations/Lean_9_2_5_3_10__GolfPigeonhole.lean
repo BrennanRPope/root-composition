@@ -21,7 +21,8 @@ namespace Moves.ProofGolf.Pigeonhole
 theorem yield_fits {α : Type} {l m : List α} (hl : l.Nodup) (hsub : l ⊆ m) : l.length ≤ m.length :=
   hl.length_le_of_subset hsub
 
-/-- **yield shared hole witness pair** (candidate): more pigeons than holes, so two different pigeons land in one hole. -/
+/-- **yield shared hole witness pair** (candidate): more pigeons than holes, so two different pigeons land in one hole.
+Mathlib: `Finset.exists_ne_map_eq_of_card_lt_of_maps_to`. -/
 theorem yield_shared_hole_witness_pair {α : Type} [DecidableEq α] {P : List α} (hP : P.Nodup) {n : Nat} (f : α → Nat)
     (hf : ∀ p ∈ P, f p < n) (hmore : n < P.length) : ∃ p ∈ P, ∃ q ∈ P, p ≠ q ∧ f p = f q := by
   refine Classical.byContradiction fun hno => absurd (yield_fits (l := P.map f) (m := List.range n) ?_ ?_) ?_

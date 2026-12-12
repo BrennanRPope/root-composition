@@ -98,7 +98,8 @@ theorem layers_cons (k a : R) (l : List R) :
   intro n
   rw [step, layers0_succ]; grind
 
-/-- **GROUP BY**: a chain is its layers, the products of each size weighted by k^(size − 1). -/
+/-- **GROUP BY**: a chain is its layers, the products of each size weighted by k^(size − 1).
+Mathlib: `Finset.prod_one_add`. -/
 theorem chain_groupBy (k : R) (l : List R) : chain k l = layers k l l.length := by
   induction l with
   | nil => rfl
@@ -160,7 +161,8 @@ theorem order_gap_dials' (k₁ k₂ a b : R) :
 /-- The cross product turns sign when the two lines swap. -/
 theorem cross_swap (u v : R × R) : cross v u = -cross u v := by unfold cross; grind
 
-/-- Two lines commute exactly when the cross product of their arrows is 0. -/
+/-- Two lines commute exactly when the cross product of their arrows is 0.
+Mathlib: `Commute` (generic; ours is the cross-product test). -/
 theorem is_commuting (f g : Aff R) :
     Aff.comp f g = Aff.comp g f ↔ cross (arrow f) (arrow g) = 0 := by
   constructor

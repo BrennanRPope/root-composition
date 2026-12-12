@@ -46,7 +46,8 @@ theorem wtot_mapv (φ : Rat → Rat) : ∀ l : List (Rat × Rat), wtot (mapv φ 
 
 /-- **Bound by a line** (new candidate): the hull move with a slanted floor. If every point (x, φ x) sits on or above
     the line y = s·x + b, the weighted average point does too. Proved as the hull move on the heights above the
-    line, plus the line's average. -/
+    line, plus the line's average.
+Mathlib: `ConvexOn.map_sum_le` (Jensen; a line needs no convexity). -/
 theorem yield_bound_by_line (φ : Rat → Rat) (s b : Rat) (l : List (Rat × Rat)) (hw : ∀ q ∈ l, 0 ≤ q.1)
     (h : ∀ q ∈ l, s * q.2 + b ≤ φ q.2) : s * wsum l + b * wtot l ≤ wsum (mapv φ l) := by
   have k := yield_bound_by_hull_below 0 (mapv (fun x => φ x - (s * x + b)) l) (by

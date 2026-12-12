@@ -69,7 +69,8 @@ theorem yield_off_seam {m N : Nat} (hm : 2 ≤ m) (h : m ∣ N + 1) : ¬ m ∣ N
 /-- **yield minimum witness** (candidate): if some natural number passes a test, a smallest one does; nothing below it passes.
     The well-ordering of the naturals, read forwards: descent says a test that always has a smaller witness has none,
     so a test with a witness has one with no smaller witness. SQL reading: `SELECT MIN(n) WHERE P(n)`.
-    Brennan, Dec 11, 2026: "Build the least move". -/
+    Brennan, Dec 11, 2026: "Build the least move".
+Mathlib: `Nat.find`, `Nat.find_min`. -/
 theorem yield_minimum_witness {P : Nat → Prop} (h : ∃ n, P n) : ∃ m, P m ∧ ∀ k, k < m → ¬ P k := by
   apply Classical.byContradiction; intro hno
   obtain ⟨n, hn⟩ := h
