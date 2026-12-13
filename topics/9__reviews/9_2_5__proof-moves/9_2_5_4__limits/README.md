@@ -92,6 +92,7 @@ the facts about e are stated about the number itself.
 - **i: done Dec 12, 2026** on [9.2.5.4.8](9_2_5_4_8__i/README.md): the quarter turn that steps cos's and sin's sign patterns is i, and e^(it) = cos t + i sin t on brackets.
 - **Angle addition: done Dec 13, 2026** on [9.2.5.4.9](9_2_5_4_9__angle-addition/README.md): step 1 of 4 toward cos (π/2) = 0 (Brennan: "Build it in that order").
 - **cos and sin of a number: done Dec 13, 2026** on [9.2.5.4.10](9_2_5_4_10__cos-of-a-number/README.md): step 2 of 4 toward cos (π/2) = 0. cos X and sin X for any number X, with cos² + sin² = 1 and angle addition for numbers.
+- **Gregory's sum is the angle of 1 + ix: done Dec 13, 2026** on [9.2.5.4.11](9_2_5_4_11__gregory-angle/README.md): step 3 of 4 toward cos (π/2) = 0. For 0 ≤ x ≤ 1/5, cos and sin of twice Gregory's sum are (1 − x²)/(1 + x²) and 2x/(1 + x²), by short steps and angle addition.
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions
