@@ -23,6 +23,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__TryMoves
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.CameraQuery
 
@@ -78,7 +79,7 @@ theorem aside_keeps_zero_fst {r : Rat} (hr : r ≠ 0) : Keeps (scale r) (fun u =
   constructor
   · intro h
     have : r⁻¹ * (r * u.1) = u.1 := by
-      rw [← Semiring.mul_assoc, CommSemiring.mul_comm r⁻¹ r, Field.mul_inv_cancel hr, Semiring.one_mul]
+      rw [← Semiring.mul_assoc, CommSemiring.mul_comm r⁻¹ r, yield_equal_one_from_product_with_inverse .second _ hr, Semiring.one_mul]
     rw [← this, h]; grind
   · intro h; rw [h]; grind
 

@@ -46,6 +46,7 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept
 import FusedAlgebra.Foundations.Lean_0_4_3__RungOneSemiring
 import FusedAlgebra.Foundations.Lean_9_2_5__MovesNorm
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves
 
@@ -213,7 +214,7 @@ theorem flatten (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) 
 theorem stretch_climb (k a : R) (n : Nat) : stretch (Aff.iter (lift k a) n) = (1 + k * a) ^ n := by
   induction n with
   | zero => exact (Semiring.pow_zero _).symm
-  | succ n ih => rw [Aff.iter, stretch_comp, ih, stretch_lift, Semiring.pow_succ]
+  | succ n ih => rw [Aff.iter, stretch_comp, ih, stretch_lift, view_as_power_with_one_factor_split_off]
 
 /-! ### shrink: how composition subtracts, and why the twist is gone
 

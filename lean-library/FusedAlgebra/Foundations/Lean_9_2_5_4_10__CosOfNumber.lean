@@ -26,6 +26,7 @@
 -/
 
 import FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Limits.CosOfNumber
 
@@ -40,14 +41,14 @@ theorem mul_within {u U v V : Rat} (hu : -U ≤ u ∧ u ≤ U) (hv : -V ≤ v �
   have hU : 0 ≤ U := by grind
   have hV : 0 ≤ V := by grind
   by_cases h : 0 ≤ u
-  · have a := Rat.mul_le_mul_of_nonneg_left hv.2 h
-    have b := Rat.mul_le_mul_of_nonneg_left hv.1 h
-    have c := Rat.mul_le_mul_of_nonneg_right hu.2 hV
+  · have a := yield_product_monotone_in_one_input .weak .second hv.2 h
+    have b := yield_product_monotone_in_one_input .weak .second hv.1 h
+    have c := yield_product_monotone_in_one_input .weak .first hu.2 hV
     constructor <;> grind
   · have h' : 0 ≤ -u := by grind
-    have a := Rat.mul_le_mul_of_nonneg_left hv.2 h'
-    have b := Rat.mul_le_mul_of_nonneg_left hv.1 h'
-    have c := Rat.mul_le_mul_of_nonneg_right (show -u ≤ U by grind) hV
+    have a := yield_product_monotone_in_one_input .weak .second hv.2 h'
+    have b := yield_product_monotone_in_one_input .weak .second hv.1 h'
+    have c := yield_product_monotone_in_one_input .weak .first (show -u ≤ U by grind) hV
     constructor <;> grind
 
 theorem sign_within {c : Rat} (hc : c = 1 ∨ c = 0 ∨ c = -1) {u U : Rat} (hu : -U ≤ u ∧ u ≤ U) :
@@ -62,10 +63,10 @@ theorem expTerm_le_of_le {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) : ∀ k, exp
     have ih := expTerm_le_of_le hx hxy k
     have hk : (0 : Rat) < (k : Rat) + 1 := by have := Rat.natCast_nonneg (a := k); grind
     have hw := inv_nonneg_of_pos hk
-    have h1 : 0 ≤ x * ((k : Rat) + 1)⁻¹ := Rat.mul_nonneg hx hw
-    have h2 : x * ((k : Rat) + 1)⁻¹ ≤ y * ((k : Rat) + 1)⁻¹ := Rat.mul_le_mul_of_nonneg_right hxy hw
-    have h3 := Rat.mul_le_mul_of_nonneg_right ih h1
-    have h4 := Rat.mul_le_mul_of_nonneg_left h2 (Rat.le_trans (expTerm_nonneg hx k) ih)
+    have h1 : 0 ≤ x * ((k : Rat) + 1)⁻¹ := yield_product_keeps_sign_above_zero .weak hx hw
+    have h2 : x * ((k : Rat) + 1)⁻¹ ≤ y * ((k : Rat) + 1)⁻¹ := yield_product_monotone_in_one_input .weak .first hxy hw
+    have h3 := yield_product_monotone_in_one_input .weak .first ih h1
+    have h4 := yield_product_monotone_in_one_input .weak .second h2 (Rat.le_trans (expTerm_nonneg hx k) ih)
     simp only [expTerm]
     exact Rat.le_trans h3 h4
 
@@ -96,9 +97,9 @@ theorem expTerm_succ_close {s t M d : Rat} (hs : -M ≤ s ∧ s ≤ M) (ht : -M 
     have b := mul_within (expTerm_within ht (k + 1)) hd
     have hk : (0 : Rat) < ((k + 1 : Nat) : Rat) + 1 := by have := Rat.natCast_nonneg (a := k + 1); grind
     have hw := inv_nonneg_of_pos hk
-    have hwk : (((k + 1 : Nat) : Rat) + 1) * (((k + 1 : Nat) : Rat) + 1)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
+    have hwk : (((k + 1 : Nat) : Rat) + 1) * (((k + 1 : Nat) : Rat) + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
     have hk' : (0 : Rat) < (k : Rat) + 1 := by have := Rat.natCast_nonneg (a := k); grind
-    have hwk' : ((k : Rat) + 1) * ((k : Rat) + 1)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
+    have hwk' : ((k : Rat) + 1) * ((k : Rat) + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
     -- Mᵏ/k! · M = (k + 1) · Mᵏ⁺¹/(k + 1)!
     have hstep : expTerm M k * M = ((k : Rat) + 1) * expTerm M (k + 1) := by
       simp only [expTerm]
@@ -119,8 +120,9 @@ theorem expTerm_succ_close {s t M d : Rat} (hs : -M ≤ s ∧ s ≤ M) (ht : -M 
           d * expTerm M k * M + expTerm M (k + 1) * d := by
         rw [hcast]; have := congrArg (fun z => d * z) hstep; grind
       rw [e]; constructor <;> grind
-    have m1 := Rat.mul_le_mul_of_nonneg_right hS.1 hw
-    have m2 := Rat.mul_le_mul_of_nonneg_right hS.2 hw
+    have m1 := yield_product_monotone_in_one_input .weak .first hS.1 hw
+    have m2 := yield_product_monotone_in_one_input .weak .first hS.2 hw
+    simp only [Strictness.bound, ProductInput.withFactor] at m1 m2
     have e2 : (((k + 1 : Nat) : Rat) + 1) * (d * expTerm M (k + 1)) * (((k + 1 : Nat) : Rat) + 1)⁻¹ =
         d * expTerm M (k + 1) := by
       have : (((k + 1 : Nat) : Rat) + 1) * (d * expTerm M (k + 1)) * (((k + 1 : Nat) : Rat) + 1)⁻¹ =
@@ -163,7 +165,7 @@ theorem series_close_of_points_close {c : Nat → Rat} (hc : ∀ n, c n = 1 ∨ 
   have hM : 0 ≤ M := by grind
   have hd0 : 0 ≤ d := by grind
   have hB := expBound_nonneg hM
-  have hdB := Rat.mul_nonneg hd0 hB
+  have hdB := yield_product_keeps_sign_above_zero .weak hd0 hB
   -- the sums after N + 1 terms differ by at most d · (the first N terms of exp M)
   have key : ∀ N, -(d * expSum M N) ≤ seriesAt c s (N + 1) - seriesAt c t (N + 1) ∧
       seriesAt c s (N + 1) - seriesAt c t (N + 1) ≤ d * expSum M N := by
@@ -181,7 +183,7 @@ theorem series_close_of_points_close {c : Nat → Rat} (hc : ∀ n, c n = 1 ∨ 
   | zero => simp [seriesAt, rsum]; constructor <;> grind
   | succ N =>
     have h1 := key N
-    have h2 := Rat.mul_le_mul_of_nonneg_left (expSum_le_expBound hM N) hd0
+    have h2 := yield_product_monotone_in_one_input .weak .second (expSum_le_expBound hM N) hd0
     constructor <;> grind
 
 /-- **Past the start the series is settled**: once K is past exp M's start, the first K + j terms at s in [−M, M]
@@ -357,9 +359,9 @@ theorem trig_cuts_close (ε : Rat) (hε : 0 < ε) : ∃ k, trigHi c X k - trigLo
   have hB := expBound_nonneg hM
   obtain ⟨N, -, hN, hNε⟩ := expTerm_eventually_le hM 0 (show 0 < ε / 4 by grind)
   let δ := ε * (4 * (expBound M + 1))⁻¹
-  have hδ : 0 < δ := Rat.mul_pos hε (Rat.inv_pos.mpr (by grind))
+  have hδ : 0 < δ := yield_product_keeps_sign_above_zero .strict hε (yield_inverse_keeps_sign_above_zero .strict (by grind))
   have hδε : 4 * (expBound M + 1) * δ = ε := by
-    have h1 : (4 * (expBound M + 1)) * (4 * (expBound M + 1))⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
+    have h1 : (4 * (expBound M + 1)) * (4 * (expBound M + 1))⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
     have : 4 * (expBound M + 1) * δ = ε * ((4 * (expBound M + 1)) * (4 * (expBound M + 1))⁻¹) := by
       simp only [δ]; grind
     rw [this, h1]; grind
@@ -369,8 +371,8 @@ theorem trig_cuts_close (ε : Rat) (hε : 0 < ε) : ∃ k, trigHi c X k - trigLo
   have hw0 : 0 ≤ X.hi k - X.lo k := by have := X.lo_le_hi k; grind
   have hE := expTerm_le_past_start hM hN (j + expStart M)
   rw [show N + (j + expStart M) = k + expStart M by omega] at hE
-  have hm := Rat.mul_le_mul_of_nonneg_left (Rat.le_trans hw hj) hB
-  have hδ0 := Rat.le_of_lt hδ
+  have hm := yield_product_monotone_in_one_input .weak .second (Rat.le_trans hw hj) hB
+  have hδ0 := yield_weak_bound_from_strict_bound hδ
   refine ⟨k, ?_⟩
   unfold trigLo trigHi
   grind

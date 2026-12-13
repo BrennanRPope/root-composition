@@ -21,6 +21,7 @@
 
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Missing
 
@@ -31,8 +32,8 @@ open CircleOp Lean.Grind Moves.Shortcuts
 /-- A square is never below zero (rationals). -/
 theorem sq_nonneg (s : Rat) : 0 ≤ s * s := by
   rcases (Rat.le_total : (0 : Rat) ≤ s ∨ s ≤ 0) with h | h
-  · exact Rat.mul_nonneg h h
-  · have := Rat.mul_nonneg (by grind : (0 : Rat) ≤ -s) (by grind : (0 : Rat) ≤ -s); grind
+  · exact yield_product_keeps_sign_above_zero .weak h h
+  · have := yield_product_keeps_sign_above_zero .weak (by grind : (0 : Rat) ≤ -s) (by grind : (0 : Rat) ≤ -s); grind
 
 /-- **sq_le_of_add_sq_eq** (was drop): if x² + y² = S then x² ≤ S (drop the second part).
     Not an RCL move: the move yield part bound was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `le_add_of_nonneg_right`. -/
@@ -73,18 +74,18 @@ theorem yield_bound_by_discriminant_above {a s p : Rat} (ha : 0 < a) (h : ∀ t 
   have ha' : a ≠ 0 := by grind
   have e : a * (-s / (2 * a)) * (-s / (2 * a)) + s * (-s / (2 * a)) + p = p - s * s / (4 * a) := by
     rw [Rat.div_def, Rat.div_def]
-    have : (2 * a)⁻¹ * (2 * a) = 1 := Rat.inv_mul_cancel _ (by grind)
-    have : (4 * a)⁻¹ * (4 * a) = 1 := Rat.inv_mul_cancel _ (by grind)
+    have : (2 * a)⁻¹ * (2 * a) = 1 := yield_equal_one_from_product_with_inverse .first _ (by grind)
+    have : (4 * a)⁻¹ * (4 * a) = 1 := yield_equal_one_from_product_with_inverse .first _ (by grind)
     have : (4 * a)⁻¹ = (2 * a)⁻¹ * (2 * a)⁻¹ * a := by
       rw [show (4 : Rat) * a = (2 * a) * (2 * a) * a⁻¹ by
-            have : a * a⁻¹ = 1 := Rat.mul_inv_cancel _ ha'; grind]
+            have : a * a⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ ha'; grind]
       grind
     grind
   rw [e] at h0
   have h4 : s * s / (4 * a) ≤ p := by grind
   have : s * s = (s * s / (4 * a)) * (4 * a) := by
-    rw [Rat.div_def]; have : (4 * a)⁻¹ * (4 * a) = 1 := Rat.inv_mul_cancel _ (by grind); grind
-  rw [this]; have := Rat.mul_le_mul_of_nonneg_right h4 (by grind : (0 : Rat) ≤ 4 * a); grind
+    rw [Rat.div_def]; have : (4 * a)⁻¹ * (4 * a) = 1 := yield_equal_one_from_product_with_inverse .first _ (by grind); grind
+  rw [this]; have := yield_product_monotone_in_one_input .weak .first h4 (by grind : (0 : Rat) ≤ 4 * a); grind
 
 /-- Old name of `yield_bound_by_discriminant_above`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem discriminate_above {a s p : Rat} (ha : 0 < a) (h : ∀ t : Rat, 0 ≤ a * t * t + s * t + p) :

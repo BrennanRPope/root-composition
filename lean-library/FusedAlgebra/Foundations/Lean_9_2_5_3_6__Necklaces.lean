@@ -12,6 +12,7 @@
   Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.ProofGolf.Necklaces
 
@@ -43,7 +44,7 @@ theorem strings_length (a : Nat) : ∀ p, (strings a p).length = a ^ p
   | p + 1 => by
     simp only [strings, List.length_flatMap, List.length_map, strings_length a p]
     rw [show (fun _ : Nat => a ^ p) = Function.const Nat (a ^ p) from rfl, List.map_const]
-    simp [Nat.pow_succ, Nat.mul_comm]
+    simp [view_as_power_with_one_factor_split_off, Nat.mul_comm]
 
 theorem spin_perm : ∀ l : List Nat, (spin l).Perm l
   | [] => List.Perm.refl _

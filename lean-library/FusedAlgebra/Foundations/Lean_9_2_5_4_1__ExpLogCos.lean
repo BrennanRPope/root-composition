@@ -26,6 +26,7 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_4__Limits
 import FusedAlgebra.Foundations.Lean_9_2_5_3_14__GolfAlternating
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Limits
 
@@ -36,10 +37,10 @@ open Bracket Moves.ProofGolf.Alternating
 theorem neg_one_pow_even : ∀ n : Nat, ((-1 : Rat)) ^ (2 * n) = 1
   | 0 => by simp
   | n + 1 => by
-    rw [show 2 * (n + 1) = 2 * n + 1 + 1 by omega, Rat.pow_succ, Rat.pow_succ, neg_one_pow_even n]; grind
+    rw [show 2 * (n + 1) = 2 * n + 1 + 1 by omega, view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off, neg_one_pow_even n]; grind
 
 theorem neg_one_pow_odd (n : Nat) : ((-1 : Rat)) ^ (2 * n + 1) = -1 := by
-  rw [Rat.pow_succ, neg_one_pow_even n]; grind
+  rw [view_as_power_with_one_factor_split_off, neg_one_pow_even n]; grind
 
 /-- Terms that never grow are smaller further on. -/
 theorem antitone_of_step (a : Nat → Rat) (hdec : ∀ i, a (i + 1) ≤ a i) {n m : Nat} (h : n ≤ m) : a m ≤ a n := by
@@ -65,9 +66,9 @@ theorem halving_pow (b : Nat → Rat) (hhalf : ∀ j, b (j + 1) * 2 ≤ b j) : �
   | 0 => by simp
   | j + 1 => by
     have ih := halving_pow b hhalf j
-    have hp : (0 : Rat) ≤ 2 ^ j := Rat.pow_nonneg (by decide)
-    have := Rat.mul_le_mul_of_nonneg_right (hhalf j) hp
-    rw [Rat.pow_succ]
+    have hp : (0 : Rat) ≤ 2 ^ j := yield_product_keeps_sign_above_zero_power .weak (by decide)
+    have := yield_product_monotone_in_one_input .weak .first (hhalf j) hp
+    rw [view_as_power_with_one_factor_split_off]
     grind
 
 /-- Terms that halve at every step get as small as you like. -/
@@ -86,7 +87,7 @@ theorem halving_to_zero (b : Nat → Rat) (hhalf : ∀ j, b (j + 1) * 2 ≤ b j)
     rw [hcast] at this; simpa using this
   have hb0 : b 0 / ε * ε = b 0 := Rat.div_mul_cancel (by grind)
   have hle : b 0 / ε ≤ 2 ^ N := by grind
-  have := Rat.mul_le_mul_of_nonneg_right hle (Rat.le_of_lt hε)
+  have := yield_product_monotone_in_one_input .weak .first hle (yield_weak_bound_from_strict_bound hε)
   have hfin : b N * 2 ^ N ≤ ε * 2 ^ N := by grind
   exact Rat.le_of_mul_le_mul_right hfin h2pos
 
@@ -148,17 +149,17 @@ theorem ofAlternatingFrom_hi (a : Nat → Rat) (K : Nat) hpos hhalf (n : Nat) :
 
 /-- The ratio step: if 0 ≤ t, 0 ≤ r and r·2 ≤ 1, then (t·r)·2 ≤ t. -/
 theorem half_step {t r : Rat} (ht : 0 ≤ t) (hr : r * 2 ≤ 1) : t * r * 2 ≤ t := by
-  have := Rat.mul_le_mul_of_nonneg_left hr ht
+  have := yield_product_monotone_in_one_input .weak .second hr ht
   grind
 
 /-- 1/d is not negative when d is positive. -/
-theorem inv_nonneg_of_pos {d : Rat} (h : 0 < d) : 0 ≤ d⁻¹ := Rat.le_of_lt (Rat.inv_pos.mpr h)
+theorem inv_nonneg_of_pos {d : Rat} (h : 0 < d) : 0 ≤ d⁻¹ := yield_weak_bound_from_strict_bound (yield_inverse_keeps_sign_above_zero .strict h)
 
 /-- y · (1/d) · 2 ≤ 1 when 2y ≤ d and d is positive. -/
 theorem ratio_le_half {y d : Rat} (hd : 0 < d) (h : 2 * y ≤ d) : y * d⁻¹ * 2 ≤ 1 := by
   have hw := inv_nonneg_of_pos hd
-  have hdw : d * d⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
-  have := Rat.mul_le_mul_of_nonneg_right h hw
+  have hdw : d * d⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
+  have := yield_product_monotone_in_one_input .weak .first h hw
   grind
 
 /-! ## exp -/
@@ -187,7 +188,7 @@ theorem expTerm_nonneg {x : Rat} (hx : 0 ≤ x) : ∀ k, 0 ≤ expTerm x k
     have hk : (0 : Rat) < (k : Rat) + 1 := by have := Rat.natCast_nonneg (a := k); grind
     have hw := inv_nonneg_of_pos hk
     simp only [expTerm]
-    exact Rat.mul_nonneg ih (Rat.mul_nonneg hx hw)
+    exact yield_product_keeps_sign_above_zero .weak ih (yield_product_keeps_sign_above_zero .weak hx hw)
 
 /-- Past the start, each term is at most half the one before. -/
 theorem expTerm_half {x : Rat} (hx : 0 ≤ x) {k : Nat} (hk : expStart x ≤ k) :
@@ -305,13 +306,13 @@ theorem pow_le_one_of_le_one {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) : ∀ n : N
   | 0 => by simp
   | n + 1 => by
     have ih := pow_le_one_of_le_one h0 h1 n
-    have hp : 0 ≤ x ^ n := Rat.pow_nonneg h0
-    have := Rat.mul_le_mul_of_nonneg_left h1 hp
-    rw [Rat.pow_succ]; grind
+    have hp : 0 ≤ x ^ n := yield_product_keeps_sign_above_zero_power .weak h0
+    have := yield_product_monotone_in_one_input .weak .second h1 hp
+    rw [view_as_power_with_one_factor_split_off]; grind
 
 theorem logTerm_nonneg {x : Rat} (h0 : 0 ≤ x) (k : Nat) : 0 ≤ logTerm x k := by
   have hk : (0 : Rat) < (k : Rat) + 1 := by have := Rat.natCast_nonneg (a := k); grind
-  exact Rat.mul_nonneg (Rat.pow_nonneg h0) (inv_nonneg_of_pos hk)
+  exact yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero_power .weak h0) (inv_nonneg_of_pos hk)
 
 theorem logTerm_step {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) (k : Nat) : logTerm x (k + 1) ≤ logTerm x k := by
   have hk : (0 : Rat) < (k : Rat) + 1 := by have := Rat.natCast_nonneg (a := k); grind
@@ -320,13 +321,13 @@ theorem logTerm_step {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) (k : Nat) : logTerm
   have hw : (((k + 1 : Nat) : Rat) + 1)⁻¹ ≤ ((k : Rat) + 1)⁻¹ := by
     have := CircleOp.E.one_div_le_one_div hk hinv
     simpa [Rat.div_def] using this
-  have hp : 0 ≤ x ^ (k + 1) := Rat.pow_nonneg h0
+  have hp : 0 ≤ x ^ (k + 1) := yield_product_keeps_sign_above_zero_power .weak h0
   have hpx : x ^ (k + 1 + 1) ≤ x ^ (k + 1) := by
-    rw [Rat.pow_succ (n := k + 1)]
-    have := Rat.mul_le_mul_of_nonneg_left h1 hp; grind
+    rw [view_as_power_with_one_factor_split_off (n := k + 1)]
+    have := yield_product_monotone_in_one_input .weak .second h1 hp; grind
   have hw0 := inv_nonneg_of_pos hk2
-  have a1 := Rat.mul_le_mul_of_nonneg_right hpx hw0
-  have a2 := Rat.mul_le_mul_of_nonneg_left hw hp
+  have a1 := yield_product_monotone_in_one_input .weak .first hpx hw0
+  have a2 := yield_product_monotone_in_one_input .weak .second hw hp
   unfold logTerm
   exact Rat.le_trans a1 a2
 
@@ -335,14 +336,14 @@ theorem logTerm_small {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) : ∀ ε : Rat, 0 
   obtain ⟨N, hN⟩ := exists_nat_ge (1 / ε)
   refine ⟨N, ?_⟩
   have hk : (0 : Rat) < (N : Rat) + 1 := by have := Rat.natCast_nonneg (a := N); grind
-  have hpos : 0 < 1 / ε := by rw [Rat.div_def, Rat.one_mul]; exact Rat.inv_pos.mpr hε
+  have hpos : 0 < 1 / ε := by rw [Rat.div_def, Rat.one_mul]; exact yield_inverse_keeps_sign_above_zero .strict hε
   have h1e : 1 / ε ≤ (N : Rat) + 1 := by grind
   have hw : 1 / ((N : Rat) + 1) ≤ 1 / (1 / ε) := CircleOp.E.one_div_le_one_div hpos h1e
   have h2 : 1 / (1 / ε) = ε := by
     rw [Rat.div_def, Rat.div_def, Rat.one_mul, Rat.one_mul, Rat.inv_inv]
   have hp := pow_le_one_of_le_one h0 h1 (N + 1)
   have hw0 := inv_nonneg_of_pos hk
-  have := Rat.mul_le_mul_of_nonneg_right hp hw0
+  have := yield_product_monotone_in_one_input .weak .first hp hw0
   unfold logTerm
   rw [Rat.div_def, Rat.one_mul] at hw
   grind
@@ -373,7 +374,7 @@ theorem sub_half_sq_le_log_one_add (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) :
   have h2 : altSum (logTerm x) 2 = x - x * x / 2 := by
     have e1 : (((0 : Nat) : Rat) + 1)⁻¹ = 1 := by decide +kernel
     have e2 : (((1 : Nat) : Rat) + 1)⁻¹ = 1 / 2 := by decide +kernel
-    simp only [altSum, logTerm, Rat.pow_succ, Rat.pow_zero, e1, e2]
+    simp only [altSum, logTerm, view_as_power_with_one_factor_split_off, Rat.pow_zero, e1, e2]
     rw [Rat.div_def, Rat.div_def]; grind
   show x - x * x / 2 ≤ altSum (logTerm x) (2 * n + 1)
   have : (logOnePlus x h0 h1).lo 1 = altSum (logTerm x) 2 := rfl
@@ -413,18 +414,18 @@ theorem cosTerm_nonneg (t : Rat) : ∀ k, 0 ≤ cosTerm t k
     have ih := cosTerm_nonneg t k
     have hk : (0 : Rat) < (2 * (k : Rat) + 1) * (2 * (k : Rat) + 2) := by
       have := Rat.natCast_nonneg (a := k)
-      exact Rat.mul_pos (by grind) (by grind)
+      exact yield_product_keeps_sign_above_zero .strict (by grind) (by grind)
     simp only [cosTerm]
-    exact Rat.mul_nonneg ih (Rat.mul_nonneg (Moves.Missing.sq_nonneg t) (inv_nonneg_of_pos hk))
+    exact yield_product_keeps_sign_above_zero .weak ih (yield_product_keeps_sign_above_zero .weak (Moves.Missing.sq_nonneg t) (inv_nonneg_of_pos hk))
 
 /-- Once 2k + 1 ≥ t², each size is at most half the one before. -/
 theorem cosTerm_half (t : Rat) {k : Nat} (hk : t * t ≤ 2 * (k : Rat) + 1) :
     cosTerm t (k + 1) * 2 ≤ cosTerm t k := by
   have hn := Rat.natCast_nonneg (a := k)
-  have hpos : (0 : Rat) < (2 * (k : Rat) + 1) * (2 * (k : Rat) + 2) := Rat.mul_pos (by grind) (by grind)
+  have hpos : (0 : Rat) < (2 * (k : Rat) + 1) * (2 * (k : Rat) + 2) := yield_product_keeps_sign_above_zero .strict (by grind) (by grind)
   have hsq := Moves.Missing.sq_nonneg t
   have h2 : 2 * (t * t) ≤ (2 * (k : Rat) + 1) * (2 * (k : Rat) + 2) := by
-    have := Rat.mul_le_mul_of_nonneg_left (show (2 : Rat) ≤ 2 * (k : Rat) + 2 by grind) (show (0 : Rat) ≤ 2 * (k : Rat) + 1 by grind)
+    have := yield_product_monotone_in_one_input .weak .second (show (2 : Rat) ≤ 2 * (k : Rat) + 2 by grind) (show (0 : Rat) ≤ 2 * (k : Rat) + 1 by grind)
     grind
   simp only [cosTerm]
   exact half_step (cosTerm_nonneg t k) (ratio_le_half hpos h2)
@@ -444,16 +445,17 @@ def cos (t : Rat) : Bracket :=
 /-- For t² ≤ 2 the sizes never grow from the very first. -/
 theorem cosTerm_step_small (t : Rat) (ht : t * t ≤ 2) (k : Nat) : cosTerm t (k + 1) ≤ cosTerm t k := by
   have hn := Rat.natCast_nonneg (a := k)
-  have hpos : (0 : Rat) < (2 * (k : Rat) + 1) * (2 * (k : Rat) + 2) := Rat.mul_pos (by grind) (by grind)
+  have hpos : (0 : Rat) < (2 * (k : Rat) + 1) * (2 * (k : Rat) + 2) := yield_product_keeps_sign_above_zero .strict (by grind) (by grind)
   have hw := inv_nonneg_of_pos hpos
   have hww : (2 * (k : Rat) + 1) * (2 * (k : Rat) + 2) * ((2 * (k : Rat) + 1) * (2 * (k : Rat) + 2))⁻¹ = 1 :=
-    Rat.mul_inv_cancel _ (by grind)
+    yield_equal_one_from_product_with_inverse .second _ (by grind)
   have h2 : t * t ≤ (2 * (k : Rat) + 1) * (2 * (k : Rat) + 2) := by
-    have := Rat.mul_le_mul_of_nonneg_left (show (2 : Rat) ≤ 2 * (k : Rat) + 2 by grind) (show (0 : Rat) ≤ 2 * (k : Rat) + 1 by grind)
+    have := yield_product_monotone_in_one_input .weak .second (show (2 : Rat) ≤ 2 * (k : Rat) + 2 by grind) (show (0 : Rat) ≤ 2 * (k : Rat) + 1 by grind)
     grind
   have hr : t * t * ((2 * (k : Rat) + 1) * (2 * (k : Rat) + 2))⁻¹ ≤ 1 := by
-    have := Rat.mul_le_mul_of_nonneg_right h2 hw; rw [hww] at this; exact this
-  have := Rat.mul_le_mul_of_nonneg_left hr (cosTerm_nonneg t k)
+    have := yield_product_monotone_in_one_input .weak .first h2 hw
+    simp only [Strictness.bound, ProductInput.withFactor] at this; rw [hww] at this; exact this
+  have := yield_product_monotone_in_one_input .weak .second hr (cosTerm_nonneg t k)
   simp only [cosTerm]; grind
 
 /-- For t² ≤ 2, cos t is squeezed between its cuts after two and three terms:

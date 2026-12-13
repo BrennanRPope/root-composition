@@ -13,6 +13,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler
 import FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.ProofGolf.Loops
 
@@ -102,7 +103,7 @@ theorem cancel {c n u v : Nat} (hc : Nat.Coprime c n) (e : c * u % n = c * v % n
 /-- Walking k steps of "times a" from a place x on the n-turn lands on a^k·x. -/
 theorem walk_times {a n x : Nat} (hx : x < n) : ∀ k, walk (fun y => a * y % n) k x = a ^ k * x % n
   | 0 => by simp [walk, Nat.mod_eq_of_lt hx]
-  | k + 1 => by rw [walk, walk_times hx k, Nat.mul_mod_mod, Nat.pow_succ]; congr 1; grind
+  | k + 1 => by rw [walk, walk_times hx k, Nat.mul_mod_mod, view_as_power_with_one_factor_split_off]; congr 1; grind
 
 /-- **Euler's theorem by loops**: times a cuts the coprime places into loops, all of the same length d, the first d
     with a^d ≡ 1. So d divides φ(n), and a^φ(n) = (a^d)^(φ(n)/d) ≡ 1. -/

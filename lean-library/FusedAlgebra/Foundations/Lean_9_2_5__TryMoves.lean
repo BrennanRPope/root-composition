@@ -28,6 +28,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
 import FusedAlgebra.Foundations.Lean_9_2_5__MoveCounts
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.TryMoves
 
@@ -57,8 +58,8 @@ theorem stretch_aside_pos {r x : Rat} (hr : 0 < r) : 0 < r * x ↔ 0 < x := by
     rcases Classical.em (0 < x) with hx | hx
     · exact hx
     · have : x ≤ 0 := by grind
-      have := Rat.mul_le_mul_of_nonneg_left this (by grind : (0 : Rat) ≤ r); grind
-  · intro h; exact Rat.mul_pos hr h
+      have := yield_product_monotone_in_one_input .weak .second this (by grind : (0 : Rat) ≤ r); grind
+  · intro h; exact yield_product_keeps_sign_above_zero .strict hr h
 
 theorem stretch_aside_neg {r x : Rat} (hr : 0 < r) : r * x < 0 ↔ x < 0 := by
   have := stretch_aside_pos (x := -x) hr
@@ -78,7 +79,7 @@ theorem stretch_aside_cmul (r ρ : Rat) (u v : Rat × Rat) :
 theorem stretch_aside_climb (r : Rat) (u : Rat × Rat) : ∀ n, cpow (scale r u) n = scale (r ^ n) (cpow u n)
   | 0 => by unfold cpow scale; simp only [Prod.mk.injEq]; rw [Semiring.pow_zero]; constructor <;> grind
   | n + 1 => by
-    rw [cpow, cpow, stretch_aside_climb r u n, stretch_aside_cmul, Semiring.pow_succ]
+    rw [cpow, cpow, stretch_aside_climb r u n, stretch_aside_cmul, view_as_power_with_one_factor_split_off]
 
 /-- The turn of a point (which side of each axis it is on) is the turn of its arrow. -/
 theorem stretch_aside_side (r : Rat) (u : Rat × Rat) (hr : 0 < r) :
@@ -95,7 +96,7 @@ end StretchAside
     climbs, leaving a goal about the arrows alone. A product of two such stretches counts as one. It never
     unfolds `scale` itself, so the stretch stays one visible factor until a sign or a projection asks for it. -/
 macro "set_stretch_aside" : tactic =>
-  `(tactic| simp (disch := first | assumption | (apply Rat.mul_pos <;> assumption)) only [stretch_aside_pos, stretch_aside_neg, stretch_aside_cmul,
+  `(tactic| simp (disch := first | assumption | (apply yield_product_keeps_sign_above_zero .strict <;> assumption)) only [stretch_aside_pos, stretch_aside_neg, stretch_aside_cmul,
       stretch_aside_climb, stretch_aside_size, scale_fst, scale_snd])
 
 /-! ## 2. try_moves: the moves in order, most likely first -/

@@ -21,6 +21,7 @@
 -/
 
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.ProofGolf.AMGM
 open Moves.Missing
@@ -32,10 +33,10 @@ theorem yield_above_tangent {a b : Rat} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     ∀ n : Nat, a ^ n * ((n + 1) * b - n * a) ≤ b ^ (n + 1)
   | 0 => by simp; grind
   | n + 1 => by
-    have ih := Rat.mul_le_mul_of_nonneg_right (yield_above_tangent ha hb n) hb
+    have ih := yield_product_monotone_in_one_input .weak .first (yield_above_tangent ha hb n) hb
     have hsq : 0 ≤ a ^ n * ((n + 1) * ((b - a) * (b - a))) :=
-      Rat.mul_nonneg (Rat.pow_nonneg ha) (Rat.mul_nonneg (by grind) (sq_nonneg _))
-    rw [Rat.pow_succ a n, Rat.pow_succ b (n + 1)]; push_cast; grind
+      yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero_power .weak ha) (yield_product_keeps_sign_above_zero .weak (by grind) (sq_nonneg _))
+    rw [view_as_power_with_one_factor_split_off a n, view_as_power_with_one_factor_split_off b (n + 1)]; push_cast; grind
 
 /-- The mean of a list of fractions. -/
 def mean (l : List Rat) : Rat := l.sum / l.length
@@ -49,7 +50,7 @@ theorem sum_nonneg : ∀ {l : List Rat}, (∀ y ∈ l, 0 ≤ y) → 0 ≤ l.sum
 theorem mean_nonneg {l : List Rat} (h : ∀ y ∈ l, 0 ≤ y) : 0 ≤ mean l := by
   have := sum_nonneg h
   have : (0 : Rat) ≤ (l.length : Rat)⁻¹ := Lean.Grind.Field.IsOrdered.inv_nonneg_iff.2 (by exact_mod_cast Nat.zero_le _)
-  unfold mean; rw [Rat.div_def]; exact Rat.mul_nonneg ‹_› this
+  unfold mean; rw [Rat.div_def]; exact yield_product_keeps_sign_above_zero .weak ‹_› this
 
 /-- **AM–GM, by the tangent**: numbers that are not negative multiply to at most their mean to the power of how
     many there are. -/
@@ -64,7 +65,7 @@ theorem am_gm (x : Rat) (t : List Rat) (h : ∀ y ∈ x :: t, 0 ≤ y) :
     have e : ((y :: t).length + 1 : Rat) * mean (x :: y :: t) - (y :: t).length * mean (y :: t) = x := by
       simp only [mean, List.sum_cons, List.length_cons]; push_cast; grind
     rw [e] at k
-    have := Rat.mul_le_mul_of_nonneg_left ht (h x List.mem_cons_self)
+    have := yield_product_monotone_in_one_input .weak .second ht (h x List.mem_cons_self)
     simp only [List.prod_cons, List.length_cons] at *; grind
 
 /-- The picture's numbers: 1, 2 and 6 have mean 3, and 1·2·6 = 12 is at most 3³ = 27. -/

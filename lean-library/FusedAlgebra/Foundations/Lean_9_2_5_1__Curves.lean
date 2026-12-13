@@ -23,6 +23,7 @@
 
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Animate
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Curves
 
@@ -47,7 +48,7 @@ theorem yield_bound_by_hull (M : Rat) : ∀ l : List (Rat × Rat), (∀ q ∈ l,
   | q :: l, h => by
     have hq := h q (by simp)
     have ih := yield_bound_by_hull M l (fun r hr => h r (by simp [hr]))
-    have : q.1 * q.2 ≤ q.1 * M := Rat.mul_le_mul_of_nonneg_left hq.2 hq.1
+    have : q.1 * q.2 ≤ q.1 * M := yield_product_monotone_in_one_input .weak .second hq.2 hq.1
     simp only [wsum, wtot]; grind
 
 /-- Old name of `yield_bound_by_hull`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
@@ -60,7 +61,7 @@ theorem yield_bound_by_hull_below (M : Rat) : ∀ l : List (Rat × Rat), (∀ q 
   | q :: l, h => by
     have hq := h q (by simp)
     have ih := yield_bound_by_hull_below M l (fun r hr => h r (by simp [hr]))
-    have : q.1 * M ≤ q.1 * q.2 := Rat.mul_le_mul_of_nonneg_left hq.2 hq.1
+    have : q.1 * M ≤ q.1 * q.2 := yield_product_monotone_in_one_input .weak .second hq.2 hq.1
     simp only [wsum, wtot]; grind
 
 /-- Old name of `yield_bound_by_hull_below`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
@@ -84,8 +85,8 @@ theorem bez2_wsum (P₀ P₁ P₂ t : Rat) :
 
 theorem bez2_weights {t : Rat} (h0 : 0 ≤ t) (h1 : t ≤ 1) :
     0 ≤ (1 - t) * (1 - t) ∧ 0 ≤ 2 * t * (1 - t) ∧ 0 ≤ t * t :=
-  ⟨Rat.mul_nonneg (by grind) (by grind), Rat.mul_nonneg (Rat.mul_nonneg (by grind) h0) (by grind),
-   Rat.mul_nonneg h0 h0⟩
+  ⟨yield_product_keeps_sign_above_zero .weak (by grind) (by grind), yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak (by grind) h0) (by grind),
+   yield_product_keeps_sign_above_zero .weak h0 h0⟩
 
 /-- **yield_bound_by_hull_bezier_below**: on a Bézier curve (floor): if the three control values clear a floor M, so does the whole curve on
     0 ≤ t ≤ 1. -/

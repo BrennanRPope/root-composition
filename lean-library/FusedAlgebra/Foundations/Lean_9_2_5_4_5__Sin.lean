@@ -23,6 +23,7 @@
   Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Limits
 
@@ -132,7 +133,7 @@ theorem sg_cases : ∀ n, sg n = 1 ∨ sg n = -1
 
 theorem pow_eq_sg : ∀ n, ((-1 : Rat)) ^ n = sg n
   | 0 => by simp [sg]
-  | n + 1 => by rw [Rat.pow_succ, pow_eq_sg n]; simp [sg] <;> grind
+  | n + 1 => by rw [view_as_power_with_one_factor_split_off, pow_eq_sg n]; simp [sg] <;> grind
 
 theorem cw_even : ∀ k, cw (2 * k) = sg k
   | 0 => by simp [cw, sg]

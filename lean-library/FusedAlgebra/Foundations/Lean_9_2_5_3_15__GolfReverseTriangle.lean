@@ -19,6 +19,7 @@
   move. Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Roots
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.ProofGolf.ReverseTriangle
 
@@ -28,7 +29,7 @@ open Moves.Shortcuts Moves.Missing Moves.Roots
 theorem nonneg_of_pos_mul_nonneg {c x : Rat} (hc : 0 < c) (h : 0 ≤ c * x) : 0 ≤ x := by
   rcases (Rat.le_total : (0 : Rat) ≤ x ∨ x ≤ 0) with hx | hx
   · exact hx
-  · have := Rat.mul_nonneg (Rat.le_of_lt hc) (by grind : (0 : Rat) ≤ -x)
+  · have := yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hc) (by grind : (0 : Rat) ≤ -x)
     have hcx : c * x = 0 := by grind
     rcases Rat.mul_eq_zero.mp hcx with h0 | h0 <;> grind
 
@@ -44,11 +45,11 @@ theorem yield_floor_by_reverse_triangle {a b : Rat × Rat} {A B : Rat} (hB : 0 <
   have tilt := size2_nonneg (B * a.1 + A * b.1, B * a.2 + A * b.2)
   have hAB : 0 ≤ A - B := by grind
   have hA : 0 < A := by grind
-  have h2 := Rat.mul_nonneg hAB (Rat.mul_nonneg (Rat.le_of_lt hB) (show 0 ≤ size2 a - A * A by grind))
-  have h3 := Rat.mul_nonneg hAB (Rat.mul_nonneg (Rat.le_of_lt hA) (show 0 ≤ B * B - size2 b by grind))
+  have h2 := yield_product_keeps_sign_above_zero .weak hAB (yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hB) (show 0 ≤ size2 a - A * A by grind))
+  have h3 := yield_product_keeps_sign_above_zero .weak hAB (yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hA) (show 0 ≤ B * B - size2 b by grind))
   have key : 0 ≤ (A * B) * (size2 (cadd a b) - (A - B) * (A - B)) := by
     unfold size2 cadd at *; simp only at *; grind
-  have := nonneg_of_pos_mul_nonneg (Rat.mul_pos hA hB) key
+  have := nonneg_of_pos_mul_nonneg (yield_product_keeps_sign_above_zero .strict hA hB) key
   grind
 
 end Moves.ProofGolf.ReverseTriangle

@@ -49,6 +49,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_3_15__GolfReverseTriangle
 import FusedAlgebra.Foundations.Lean_9_2_5_4__Limits
 import FusedAlgebra.Foundations.Lean_9_2_5_4_3__Equality
 import FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Examples
 
@@ -268,7 +269,7 @@ example : (3 - 1) * (3 - 1) ≤ size2 (Moves.Roots.cadd (3, 0) (-1, 0)) :=
 
 -- move: yield bound of limit by every cut | query | candidate | Moves.Limits.Bracket.yield_bound_of_limit_by_every_cut
 example : Moves.Limits.e ≤ Moves.Limits.Bracket.ofRat 3 :=
-  Moves.Limits.Bracket.yield_bound_of_limit_by_every_cut _ 3 (fun n => Rat.le_of_lt (CircleOp.E.s_lt_three (n + 1)))
+  Moves.Limits.Bracket.yield_bound_of_limit_by_every_cut _ 3 (fun n => yield_weak_bound_from_strict_bound (CircleOp.E.s_lt_three (n + 1)))
 
 -- move: yield floor of limit by every cut | query | candidate | Moves.Limits.Bracket.yield_floor_of_limit_by_every_cut
 example : Moves.Limits.Bracket.ofRat 2 ≤ Moves.Limits.e :=
@@ -284,5 +285,30 @@ example (x : Moves.Limits.Bracket) : x ≈ x :=
 example (x : Moves.Limits.Bracket) : x ≈ x :=
   Moves.Limits.SeriesProduct.yield_equal_by_close_points_at_every_step x x fun n ε hε =>
     ⟨x.lo n, x.lo n, Moves.Limits.Bracket.holds_lo x n, Moves.Limits.Bracket.holds_lo x n, by grind, by grind⟩
+
+-- The Lean wrappers (page 9.2.5.5; names approved by Brennan one at a time, Dec 13, 2026). Each covers the core Lean
+-- lemmas its doc comment names, with a setting where one action covers several of them.
+
+-- move: yield product keeps sign above zero | query | candidate | Moves.yield_product_keeps_sign_above_zero, Moves.yield_product_keeps_sign_above_zero_power, def:aboveZero
+example : (0 : Rat) < 2 * 3 ∧ (0 : Rat) ≤ 2 ^ 5 :=
+  ⟨yield_product_keeps_sign_above_zero .strict (by decide) (by decide),
+   yield_product_keeps_sign_above_zero_power .weak (by decide)⟩
+
+-- move: yield product monotone in one input | query | candidate | Moves.yield_product_monotone_in_one_input, def:withFactor
+example : (2 : Rat) * 5 ≤ 3 * 5 ∧ (5 : Rat) * 2 < 5 * 3 :=
+  ⟨yield_product_monotone_in_one_input .weak .first (by decide) (by decide),
+   yield_product_monotone_in_one_input .strict .second (by decide) (by decide)⟩
+
+-- move: yield weak bound from strict bound | query | candidate | Moves.yield_weak_bound_from_strict_bound
+example : (2 : Rat) ≤ 3 := yield_weak_bound_from_strict_bound (by decide)
+
+-- move: view as power with one factor split off | camera | candidate | Moves.view_as_power_with_one_factor_split_off
+example (a : Rat) : a ^ 3 = a ^ 2 * a := view_as_power_with_one_factor_split_off a 2
+
+-- move: yield equal one from product with inverse | query | candidate | Moves.yield_equal_one_from_product_with_inverse, def:inverseProductIsOne
+example : (3 : Rat) * 3⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second 3 (by decide)
+
+-- move: yield inverse keeps sign above zero | query | candidate | Moves.yield_inverse_keeps_sign_above_zero
+example : (0 : Rat) < 4⁻¹ := yield_inverse_keeps_sign_above_zero .strict (by decide)
 
 end Moves.Examples

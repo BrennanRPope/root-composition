@@ -19,6 +19,7 @@
 
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Curves
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 namespace Moves.Jensen
 open Lean.Grind Moves.Curves
 
@@ -72,7 +73,7 @@ theorem jensen_plain (φ : Rat → Rat) (m s : Rat) (hs : ∀ x, φ m + s * (x -
   | [] => fun _ => by simp only [mapv, List.map, wsum, wtot]; grind
   | q :: l => fun hw => by
     have ih := jensen_plain φ m s hs l (fun r hr => hw r (List.mem_cons_of_mem _ hr))
-    have h1 := Rat.mul_le_mul_of_nonneg_left (hs q.2) (hw q List.mem_cons_self)
+    have h1 := yield_product_monotone_in_one_input .weak .second (hs q.2) (hw q List.mem_cons_self)
     simp only [mapv, List.map, wsum, wtot] at *; grind
 
 /-- Worked case: φ(x) = x², with the line of slope 2m at m. Jensen then says the weighted average of the squares is

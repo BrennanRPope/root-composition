@@ -23,6 +23,7 @@
   Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.ProofGolf.Alternating
 
@@ -53,13 +54,13 @@ theorem altSum_cut : ∀ (k n : Nat) (a : Nat → Rat),
     altSum a (k + n) = altSum a k + (-1) ^ k * altSum (fun i => a (k + i)) n
   | 0, n, a => by simp only [altSum, Nat.zero_add, Rat.pow_zero, Rat.one_mul]; grind
   | k + 1, n, a => by
-    rw [Nat.add_right_comm, altSum, altSum_cut k n (fun i => a (i + 1)), altSum, Rat.pow_succ]
+    rw [Nat.add_right_comm, altSum, altSum_cut k n (fun i => a (i + 1)), altSum, view_as_power_with_one_factor_split_off]
     have : (fun i => a (k + i + 1)) = fun i => a (k + 1 + i) := by funext i; congr 1; omega
     rw [this]; grind
 
 theorem neg_one_pow_mul_self : ∀ k : Nat, ((-1 : Rat) ^ k) * (-1) ^ k = 1
   | 0 => by simp
-  | k + 1 => by rw [Rat.pow_succ]; have := neg_one_pow_mul_self k; grind
+  | k + 1 => by rw [view_as_power_with_one_factor_split_off]; have := neg_one_pow_mul_self k; grind
 
 /-- The bracket: cut after k terms, and the miss lies between 0 and the first dropped size a k, with the sign of
     that term ((−1)^k). -/

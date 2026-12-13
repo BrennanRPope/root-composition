@@ -23,6 +23,7 @@
   brackets of fractions in core Lean, with an explicit bound on the corner. Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_3__Equality
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Limits.SeriesProduct
 
@@ -102,7 +103,7 @@ theorem diagIn_eq_diag (u v : Nat → Rat) (s : Nat) {Ri Rj : Nat} (hi : s + 1 �
 /-- (k + 1) · xᵏ⁺¹/(k + 1)! = x · xᵏ/k!. -/
 theorem succ_mul_expTerm (x : Rat) (k : Nat) : ((k : Rat) + 1) * expTerm x (k + 1) = x * expTerm x k := by
   have hk : ((k : Rat) + 1) ≠ 0 := by have := Rat.natCast_nonneg (a := k); grind
-  have h := Rat.mul_inv_cancel _ hk
+  have h := yield_equal_one_from_product_with_inverse .second _ hk
   show ((k : Rat) + 1) * (expTerm x k * (x * ((k : Rat) + 1)⁻¹)) = x * expTerm x k
   calc ((k : Rat) + 1) * (expTerm x k * (x * ((k : Rat) + 1)⁻¹))
       = (((k : Rat) + 1) * ((k : Rat) + 1)⁻¹) * (x * expTerm x k) := by grind
@@ -164,7 +165,7 @@ theorem diag_exp (a b : Rat) : ∀ s, diag (expTerm a) (expTerm b) s = expTerm (
     have hk : ((s : Rat) + 1) ≠ 0 := by have := Rat.natCast_nonneg (a := s); grind
     have st := diag_step a b s
     rw [diag_exp a b s] at st
-    have h := Rat.mul_inv_cancel _ hk
+    have h := yield_equal_one_from_product_with_inverse .second _ hk
     show diag (expTerm a) (expTerm b) (s + 1) = expTerm (a + b) s * ((a + b) * ((s : Rat) + 1)⁻¹)
     calc diag (expTerm a) (expTerm b) (s + 1)
         = (((s : Rat) + 1)⁻¹ * ((s : Rat) + 1)) * diag (expTerm a) (expTerm b) (s + 1) := by
@@ -239,7 +240,7 @@ theorem expTerm_sign (a : Rat) : ∀ k, expTerm a k = expTerm (size a) k ∨ exp
 /-- Two-sided bound by sizes: if u = ±U and v = ±V with U, V ≥ 0, then −U·V ≤ u·v ≤ U·V. -/
 theorem pm_mul_bound {u U v V : Rat} (hU : 0 ≤ U) (hV : 0 ≤ V) (hu : u = U ∨ u = -U) (hv : v = V ∨ v = -V) :
     -(U * V) ≤ u * v ∧ u * v ≤ U * V := by
-  have := Rat.mul_nonneg hU hV
+  have := yield_product_keeps_sign_above_zero .weak hU hV
   rcases hu with h | h <;> rcases hv with g | g <;> subst h <;> subst g <;> constructor <;> grind
 
 /-- The corner of exp a ⊗ exp b lies within the corner of exp |a| ⊗ exp |b|, either side of 0. -/
@@ -277,7 +278,7 @@ theorem corner_le_tail {A B : Rat} (hA : 0 ≤ A) (hB : 0 ≤ B) (M : Nat) :
     unfold tri
     have nn : ∀ i j, 0 ≤ (if i + j < 2 * M then expTerm A i * expTerm B j else 0) := by
       intro i j; split
-      · exact Rat.mul_nonneg (expTerm_nonneg hA i) (expTerm_nonneg hB j)
+      · exact yield_product_keeps_sign_above_zero .weak (expTerm_nonneg hA i) (expTerm_nonneg hB j)
       · exact Rat.le_refl
     calc rsum (fun i => rsum (fun j => expTerm A i * expTerm B j) M) M
         = rsum (fun i => rsum (fun j => if i + j < 2 * M then expTerm A i * expTerm B j else 0) M) M := by
@@ -314,7 +315,7 @@ theorem product_gap_le (a b : Rat) {M : Nat} (hM : expStart (size a + size b) �
 theorem expTerm_neg (y : Rat) : ∀ k, expTerm (-y) k = (-1) ^ k * expTerm y k
   | 0 => by simp [expTerm]
   | k + 1 => by
-    simp only [expTerm]; rw [expTerm_neg y k, Rat.pow_succ]; grind
+    simp only [expTerm]; rw [expTerm_neg y k, view_as_power_with_one_factor_split_off]; grind
 
 open Moves.ProofGolf.Alternating in
 theorem altSum_eq_rsum (a : Nat → Rat) : ∀ N, altSum a N = rsum (fun i => (-1) ^ i * a i) N

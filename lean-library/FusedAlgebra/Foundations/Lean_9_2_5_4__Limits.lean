@@ -29,6 +29,7 @@
   fractions with no real numbers underneath, in core Lean, and the two moves. Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Topics.Lean_0_3_1__E
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Limits
 
@@ -139,7 +140,7 @@ theorem e_gap_le (N : Nat) : u (N + 1) - s (N + 1) ≤ 1 / ((N : Rat) + 1) := by
     have := fact_pos (N + 1)
     exact Rat.natCast_le_natCast.mpr this
   have hle : (N : Rat) + 1 ≤ (fact (N + 1) : Rat) * ((N + 1 : Nat) : Rat) := by
-    have := Rat.mul_le_mul_of_nonneg_right hF (Rat.le_of_lt hN)
+    have := yield_product_monotone_in_one_input .weak .first hF (yield_weak_bound_from_strict_bound hN)
     push_cast at *; grind
   have := one_div_le_one_div hN hle
   grind
@@ -154,7 +155,7 @@ def e : Bracket where
   narrows ε hε := by
     obtain ⟨N, hN⟩ := exists_nat_ge (1 / ε)
     refine ⟨N, Rat.le_trans (e_gap_le N) ?_⟩
-    have hpos : 0 < 1 / ε := by rw [Rat.div_def, Rat.one_mul]; exact Rat.inv_pos.mpr hε
+    have hpos : 0 < 1 / ε := by rw [Rat.div_def, Rat.one_mul]; exact yield_inverse_keeps_sign_above_zero .strict hε
     have h1 : 1 / ε ≤ (N : Rat) + 1 := by grind
     have := one_div_le_one_div hpos h1
     have h2 : 1 / (1 / ε) = ε := by
@@ -163,7 +164,7 @@ def e : Bracket where
 
 /-- e ≤ 3, by **yield bound of limit by every cut**: every lower cut is under 3. -/
 theorem e_le_three : e ≤ ofRat 3 :=
-  yield_bound_of_limit_by_every_cut e 3 (fun n => Rat.le_of_lt (s_lt_three (n + 1)))
+  yield_bound_of_limit_by_every_cut e 3 (fun n => yield_weak_bound_from_strict_bound (s_lt_three (n + 1)))
 
 /-- Every staircase (1 + 1/n)ⁿ is at most e, by **yield floor of limit by every cut**. -/
 theorem stair_le_e (n : Nat) (hn : 1 ≤ n) : ofRat (stair n) ≤ e :=

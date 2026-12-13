@@ -21,6 +21,7 @@
   no `sorry`.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Limits
 
@@ -69,17 +70,17 @@ def sub (x y : Bracket) : Bracket := add x (neg y)
 def scaleOfNonneg (c : Rat) (hc : 0 ≤ c) (x : Bracket) : Bracket where
   lo n := c * x.lo n
   hi n := c * x.hi n
-  lo_le_hi n := Rat.mul_le_mul_of_nonneg_left (x.lo_le_hi n) hc
-  lo_up n := Rat.mul_le_mul_of_nonneg_left (x.lo_up n) hc
-  hi_down n := Rat.mul_le_mul_of_nonneg_left (x.hi_down n) hc
+  lo_le_hi n := yield_product_monotone_in_one_input .weak .second (x.lo_le_hi n) hc
+  lo_up n := yield_product_monotone_in_one_input .weak .second (x.lo_up n) hc
+  hi_down n := yield_product_monotone_in_one_input .weak .second (x.hi_down n) hc
   narrows ε hε := by
-    obtain ⟨n, h⟩ := x.narrows (ε * (c + 1)⁻¹) (Rat.mul_pos hε (Rat.inv_pos.mpr (by grind)))
+    obtain ⟨n, h⟩ := x.narrows (ε * (c + 1)⁻¹) (yield_product_keeps_sign_above_zero .strict hε (yield_inverse_keeps_sign_above_zero .strict (by grind)))
     refine ⟨n, ?_⟩
-    have hw : (c + 1) * (c + 1)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
+    have hw : (c + 1) * (c + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
     have hg := x.lo_le_hi n
-    have a1 := Rat.mul_le_mul_of_nonneg_left h hc
+    have a1 := yield_product_monotone_in_one_input .weak .second h hc
     have a2 : c * (ε * (c + 1)⁻¹) ≤ (c + 1) * (ε * (c + 1)⁻¹) :=
-      Rat.mul_le_mul_of_nonneg_right (by grind) (Rat.le_of_lt (Rat.mul_pos hε (Rat.inv_pos.mpr (by grind))))
+      yield_product_monotone_in_one_input .weak .first (by grind) (yield_weak_bound_from_strict_bound (yield_product_keeps_sign_above_zero .strict hε (yield_inverse_keeps_sign_above_zero .strict (by grind))))
     have a3 : (c + 1) * (ε * (c + 1)⁻¹) = ε := by
       rw [show (c + 1) * (ε * (c + 1)⁻¹) = ε * ((c + 1) * (c + 1)⁻¹) by grind, hw]; grind
     have : c * x.hi n - c * x.lo n = c * (x.hi n - x.lo n) := by grind
@@ -96,29 +97,29 @@ def mulOfNonneg (x y : Bracket) (hx : 0 ≤ x.lo 0) (hy : 0 ≤ y.lo 0) : Bracke
   lo_le_hi n := by
     have a := Rat.le_trans hx (x.lo_mono (Nat.zero_le n))
     have b := Rat.le_trans hy (y.lo_mono (Nat.zero_le n))
-    have c1 := Rat.mul_le_mul_of_nonneg_right (x.lo_le_hi n) b
-    have c2 := Rat.mul_le_mul_of_nonneg_left (y.lo_le_hi n) (Rat.le_trans a (x.lo_le_hi n))
+    have c1 := yield_product_monotone_in_one_input .weak .first (x.lo_le_hi n) b
+    have c2 := yield_product_monotone_in_one_input .weak .second (y.lo_le_hi n) (Rat.le_trans a (x.lo_le_hi n))
     exact Rat.le_trans c1 c2
   lo_up n := by
     have a := Rat.le_trans hx (x.lo_mono (Nat.zero_le n))
     have b := Rat.le_trans hy (y.lo_mono (Nat.zero_le n))
-    have c1 := Rat.mul_le_mul_of_nonneg_right (x.lo_up n) b
-    have c2 := Rat.mul_le_mul_of_nonneg_left (y.lo_up n) (Rat.le_trans a (x.lo_up n))
+    have c1 := yield_product_monotone_in_one_input .weak .first (x.lo_up n) b
+    have c2 := yield_product_monotone_in_one_input .weak .second (y.lo_up n) (Rat.le_trans a (x.lo_up n))
     exact Rat.le_trans c1 c2
   hi_down n := by
     have a := Rat.le_trans hx (x.lo_mono (Nat.zero_le (n + 1)))
     have b := Rat.le_trans hy (y.lo_mono (Nat.zero_le (n + 1)))
     have ha := Rat.le_trans a (x.lo_le_hi (n + 1))
     have hb := Rat.le_trans b (y.lo_le_hi (n + 1))
-    have c1 := Rat.mul_le_mul_of_nonneg_right (x.hi_down n) hb
-    have c2 := Rat.mul_le_mul_of_nonneg_left (y.hi_down n) (Rat.le_trans ha (x.hi_down n))
+    have c1 := yield_product_monotone_in_one_input .weak .first (x.hi_down n) hb
+    have c2 := yield_product_monotone_in_one_input .weak .second (y.hi_down n) (Rat.le_trans ha (x.hi_down n))
     exact Rat.le_trans c1 c2
   narrows ε hε := by
     -- gap = hi_x·(hi_y − lo_y) + lo_y·(hi_x − lo_x) ≤ (X + Y)·δ with X = hi_x 0, Y = hi_y 0
     have hX := Rat.le_trans hx (x.lo_le_hi 0)
     have hY := Rat.le_trans hy (y.lo_le_hi 0)
     have hS : (0 : Rat) < x.hi 0 + y.hi 0 + 1 := by grind
-    have hδ : 0 < ε * (x.hi 0 + y.hi 0 + 1)⁻¹ := Rat.mul_pos hε (Rat.inv_pos.mpr hS)
+    have hδ : 0 < ε * (x.hi 0 + y.hi 0 + 1)⁻¹ := yield_product_keeps_sign_above_zero .strict hε (yield_inverse_keeps_sign_above_zero .strict hS)
     obtain ⟨n, h1, h2⟩ := narrows_both x y _ hδ
     refine ⟨n, ?_⟩
     have a := Rat.le_trans hx (x.lo_mono (Nat.zero_le n))
@@ -128,15 +129,15 @@ def mulOfNonneg (x y : Bracket) (hx : 0 ≤ x.lo 0) (hy : 0 ≤ y.lo 0) : Bracke
     have hxh : 0 ≤ x.hi n := Rat.le_trans a (x.lo_le_hi n)
     have gx : 0 ≤ x.hi n - x.lo n := by have := x.lo_le_hi n; grind
     have gy : 0 ≤ y.hi n - y.lo n := by have := y.lo_le_hi n; grind
-    have t1 := Rat.mul_le_mul_of_nonneg_left h2 hxh
-    have t2 := Rat.mul_le_mul_of_nonneg_right hxn (Rat.le_of_lt hδ)
-    have t3 := Rat.mul_le_mul_of_nonneg_left h1 b
-    have t4 := Rat.mul_le_mul_of_nonneg_right hyn (Rat.le_of_lt hδ)
-    have hw : (x.hi 0 + y.hi 0 + 1) * (x.hi 0 + y.hi 0 + 1)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
+    have t1 := yield_product_monotone_in_one_input .weak .second h2 hxh
+    have t2 := yield_product_monotone_in_one_input .weak .first hxn (yield_weak_bound_from_strict_bound hδ)
+    have t3 := yield_product_monotone_in_one_input .weak .second h1 b
+    have t4 := yield_product_monotone_in_one_input .weak .first hyn (yield_weak_bound_from_strict_bound hδ)
+    have hw : (x.hi 0 + y.hi 0 + 1) * (x.hi 0 + y.hi 0 + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
     have t5 : (x.hi 0 + y.hi 0) * (ε * (x.hi 0 + y.hi 0 + 1)⁻¹) ≤ ε := by
       have : (x.hi 0 + y.hi 0) * (ε * (x.hi 0 + y.hi 0 + 1)⁻¹)
           ≤ (x.hi 0 + y.hi 0 + 1) * (ε * (x.hi 0 + y.hi 0 + 1)⁻¹) :=
-        Rat.mul_le_mul_of_nonneg_right (by grind) (Rat.le_of_lt hδ)
+        yield_product_monotone_in_one_input .weak .first (by grind) (yield_weak_bound_from_strict_bound hδ)
       rw [show (x.hi 0 + y.hi 0 + 1) * (ε * (x.hi 0 + y.hi 0 + 1)⁻¹)
           = ε * ((x.hi 0 + y.hi 0 + 1) * (x.hi 0 + y.hi 0 + 1)⁻¹) by grind, hw] at this
       grind
@@ -165,8 +166,8 @@ theorem mulOfNonneg_le_mulOfNonneg {x x' y y' : Bracket} (hx0 hy0 hx0' hy0') (hx
   show x.lo n * y.lo n ≤ x'.hi n * y'.hi n
   have a := Rat.le_trans hx0 (x.lo_mono (Nat.zero_le n))
   have b := Rat.le_trans hy0 (y.lo_mono (Nat.zero_le n))
-  have c1 := Rat.mul_le_mul_of_nonneg_right (hx n) b
-  have c2 := Rat.mul_le_mul_of_nonneg_left (hy n) (Rat.le_trans a (hx n))
+  have c1 := yield_product_monotone_in_one_input .weak .first (hx n) b
+  have c2 := yield_product_monotone_in_one_input .weak .second (hy n) (Rat.le_trans a (hx n))
   exact Rat.le_trans c1 c2
 
 /-- Adding fractions as numbers is adding the fractions. -/

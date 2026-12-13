@@ -27,6 +27,7 @@
 
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Roots
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Animate
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Rouche
 
@@ -103,19 +104,19 @@ theorem near_from_zero {P Q : Rat × Rat} (hP : oct P = 0) (hQ : ¬(Q.1 = 0 ∧ 
   have hv : 0 < a - b := by grind
   have e1 : (a - b) * y < (a + b) * x := by grind
   have e2 : 0 < (a - b) * x + (a + b) * y := by grind
-  have m1 := Rat.mul_lt_mul_of_pos_left e1 hu
-  have m2 := Rat.mul_lt_mul_of_pos_left e2 hv
+  have m1 := yield_product_monotone_in_one_input .strict .second e1 hu
+  have m2 := yield_product_monotone_in_one_input .strict .second e2 hv
   have hx : 0 < x := by
     have s : 0 < ((a + b) * (a + b) + (a - b) * (a - b)) * x := by grind
     have hs : 0 ≤ (a + b) * (a + b) + (a - b) * (a - b) := by
-      have := Rat.mul_pos hu hu; have := Rat.mul_pos hv hv; grind
+      have := yield_product_keeps_sign_above_zero .strict hu hu; have := yield_product_keeps_sign_above_zero .strict hv hv; grind
     rcases Classical.em (0 < x) with hx | hx
     · exact hx
-    · have := Rat.mul_le_mul_of_nonneg_left (show x ≤ 0 by grind) hs; grind
+    · have := yield_product_monotone_in_one_input .weak .second (show x ≤ 0 by grind) hs; grind
   have hy : -x ≤ y := by
     rcases Classical.em (y < -x) with hy | hy
-    · have m3 := Rat.mul_lt_mul_of_pos_left hy hu
-      have m4 : 0 ≤ b * x := Rat.mul_nonneg hb (Rat.le_of_lt hx)
+    · have m3 := yield_product_monotone_in_one_input .strict .second hy hu
+      have m4 : 0 ≤ b * x := yield_product_keeps_sign_above_zero .weak hb (yield_weak_bound_from_strict_bound hx)
       grind
     · grind
   unfold oct; dsimp only
@@ -145,14 +146,14 @@ theorem near_of_within {P Q : Rat × Rat} (hd : 0 < dot P Q) (h : size2 P * size
   constructor
   · rcases Classical.em (wedge P Q < dot P Q) with h1 | h1
     · exact h1
-    · have := Rat.mul_le_mul_of_nonneg_left (show dot P Q ≤ wedge P Q by grind) (Rat.le_of_lt hd)
-      have := Rat.mul_le_mul_of_nonneg_left (show dot P Q ≤ wedge P Q by grind)
+    · have := yield_product_monotone_in_one_input .weak .second (show dot P Q ≤ wedge P Q by grind) (yield_weak_bound_from_strict_bound hd)
+      have := yield_product_monotone_in_one_input .weak .second (show dot P Q ≤ wedge P Q by grind)
         (show 0 ≤ wedge P Q by grind)
       grind
   · rcases Classical.em (-wedge P Q < dot P Q) with h1 | h1
     · exact h1
-    · have := Rat.mul_le_mul_of_nonneg_left (show dot P Q ≤ -wedge P Q by grind) (Rat.le_of_lt hd)
-      have := Rat.mul_le_mul_of_nonneg_left (show dot P Q ≤ -wedge P Q by grind)
+    · have := yield_product_monotone_in_one_input .weak .second (show dot P Q ≤ -wedge P Q by grind) (yield_weak_bound_from_strict_bound hd)
+      have := yield_product_monotone_in_one_input .weak .second (show dot P Q ≤ -wedge P Q by grind)
         (show 0 ≤ -wedge P Q by grind)
       grind
 
@@ -222,15 +223,15 @@ theorem mul_lt_iff {c x y : Rat} (hc : 0 < c) : c * x < c * y ↔ x < y := by
   constructor
   · intro h; rcases Classical.em (x < y) with h1 | h1
     · exact h1
-    · have := Rat.mul_le_mul_of_nonneg_left (show y ≤ x by grind) (Rat.le_of_lt hc); grind
-  · intro h; exact Rat.mul_lt_mul_of_pos_left h hc
+    · have := yield_product_monotone_in_one_input .weak .second (show y ≤ x by grind) (yield_weak_bound_from_strict_bound hc); grind
+  · intro h; exact yield_product_monotone_in_one_input .strict .second h hc
 
 theorem mul_le_iff {c x y : Rat} (hc : 0 < c) : c * x ≤ c * y ↔ x ≤ y := by
   constructor
   · intro h; rcases Classical.em (x ≤ y) with h1 | h1
     · exact h1
-    · have := Rat.mul_lt_mul_of_pos_left (show y < x by grind) hc; grind
-  · intro h; exact Rat.mul_le_mul_of_nonneg_left h (Rat.le_of_lt hc)
+    · have := yield_product_monotone_in_one_input .strict .second (show y < x by grind) hc; grind
+  · intro h; exact yield_product_monotone_in_one_input .weak .second h (yield_weak_bound_from_strict_bound hc)
 
 /-- **zoom keeps the reading**: scaling a point by c > 0 keeps its octant. -/
 theorem oct_smul {c : Rat} (hc : 0 < c) (z : Rat × Rat) : oct (smul c z) = oct z := by
@@ -259,17 +260,17 @@ theorem blend_near_core {x y a b d w : Rat} (hx : 1 ≤ x) (hy : 0 ≤ y) (ha : 
     (x + y) * w < x * (x - 1) * a + y * (y + 1) * b + (2 * x * y + x - y) * d ∧
     -((x + y) * w) < x * (x - 1) * a + y * (y + 1) * b + (2 * x * y + x - y) * d := by
   have hc : 0 ≤ (2 * x * y + x - y) * d := by
-    have : 0 ≤ y * (2 * x - 1) := Rat.mul_nonneg hy (by grind)
-    exact Rat.mul_nonneg (by grind) (Rat.le_of_lt hd)
+    have : 0 ≤ y * (2 * x - 1) := yield_product_keeps_sign_above_zero .weak hy (by grind)
+    exact yield_product_keeps_sign_above_zero .weak (by grind) (yield_weak_bound_from_strict_bound hd)
   have sq : 0 ≤ (x - y - 1) * (x - y - 1) := Moves.Missing.sq_nonneg _
-  have hyy : 0 ≤ y * (y + 1) := Rat.mul_nonneg hy (by grind)
-  have hxx : 0 ≤ x * (x - 1) := Rat.mul_nonneg (by grind) (by grind)
+  have hyy : 0 ≤ y * (y + 1) := yield_product_keeps_sign_above_zero .weak hy (by grind)
+  have hxx : 0 ≤ x * (x - 1) := yield_product_keeps_sign_above_zero .weak (by grind) (by grind)
   rcases Classical.em (a ≤ b) with hab | hab
-  · have m1 := Rat.mul_le_mul_of_nonneg_left hab hyy
-    have m2 := Rat.mul_nonneg ha sq
+  · have m1 := yield_product_monotone_in_one_input .weak .second hab hyy
+    have m2 := yield_product_keeps_sign_above_zero .weak ha sq
     constructor <;> grind
-  · have m1 := Rat.mul_le_mul_of_nonneg_left (show b ≤ a by grind) hxx
-    have m2 := Rat.mul_nonneg hb sq
+  · have m1 := yield_product_monotone_in_one_input .weak .second (show b ≤ a by grind) hxx
+    have m2 := yield_product_keeps_sign_above_zero .weak hb sq
     constructor <;> grind
 
 /-- **blend**, one hop: with A and B within 90° (dot A B > 0) and enough frames, neighbouring frames of the straight

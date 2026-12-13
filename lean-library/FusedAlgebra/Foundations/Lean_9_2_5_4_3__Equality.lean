@@ -17,6 +17,7 @@
   sequences. Ours: the same on brackets of fractions in core Lean, with no quotient. Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_2__Arithmetic
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Limits
 
@@ -95,11 +96,11 @@ theorem scale_holds (c : Rat) {x : Bracket} {n : Nat} {p : Rat} (hp : x.Holds n 
   unfold scale
   split
   · rename_i hc
-    exact ⟨Rat.mul_le_mul_of_nonneg_left a hc, Rat.mul_le_mul_of_nonneg_left b hc⟩
+    exact ⟨yield_product_monotone_in_one_input .weak .second a hc, yield_product_monotone_in_one_input .weak .second b hc⟩
   · rename_i hc
     have hc' : 0 ≤ -c := by grind
-    have h1 := Rat.mul_le_mul_of_nonneg_left a hc'
-    have h2 := Rat.mul_le_mul_of_nonneg_left b hc'
+    have h1 := yield_product_monotone_in_one_input .weak .second a hc'
+    have h2 := yield_product_monotone_in_one_input .weak .second b hc'
     constructor
     · show - (-c * x.hi n) ≤ c * p; grind
     · show c * p ≤ - (-c * x.lo n); grind
@@ -111,11 +112,11 @@ theorem mulOfNonneg_holds {x y : Bracket} (hx hy) {n : Nat} {p q : Rat} (hp : x.
   have y0 := Rat.le_trans hy (y.lo_mono (Nat.zero_le n))
   constructor
   · show x.lo n * y.lo n ≤ p * q
-    exact Rat.le_trans (Rat.mul_le_mul_of_nonneg_right a y0)
-      (Rat.mul_le_mul_of_nonneg_left c (Rat.le_trans x0 a))
+    exact Rat.le_trans (yield_product_monotone_in_one_input .weak .first a y0)
+      (yield_product_monotone_in_one_input .weak .second c (Rat.le_trans x0 a))
   · show p * q ≤ x.hi n * y.hi n
-    exact Rat.le_trans (Rat.mul_le_mul_of_nonneg_right b (Rat.le_trans y0 c))
-      (Rat.mul_le_mul_of_nonneg_left d (Rat.le_trans (Rat.le_trans x0 a) b))
+    exact Rat.le_trans (yield_product_monotone_in_one_input .weak .first b (Rat.le_trans y0 c))
+      (yield_product_monotone_in_one_input .weak .second d (Rat.le_trans (Rat.le_trans x0 a) b))
 
 theorem mul_holds {x y : Bracket} {n : Nat} {p q : Rat} (hp : x.Holds n p) (hq : y.Holds n q) :
     (mul x y).Holds n (p * q) := by
@@ -220,7 +221,7 @@ theorem expTerm_one_mul_fact : ∀ k, expTerm 1 k * (fact k : Rat) = 1
   | k + 1 => by
     have ih := expTerm_one_mul_fact k
     have hk : ((k : Rat) + 1) ≠ 0 := by have := Rat.natCast_nonneg (a := k); grind
-    have hw : ((k : Rat) + 1) * ((k : Rat) + 1)⁻¹ = 1 := Rat.mul_inv_cancel _ hk
+    have hw : ((k : Rat) + 1) * ((k : Rat) + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ hk
     show expTerm 1 k * (1 * ((k : Rat) + 1)⁻¹) * (((k + 1) * fact k : Nat) : Rat) = 1
     push_cast
     rw [show expTerm 1 k * (1 * ((k : Rat) + 1)⁻¹) * (((k : Rat) + 1) * (fact k : Rat))
@@ -233,7 +234,7 @@ theorem expTerm_one (k : Nat) : expTerm 1 k = 1 / (fact k : Rat) := by
     have := fact_pos k
     have : (0 : Rat) < (fact k : Rat) := by exact_mod_cast this
     grind
-  have hw : (fact k : Rat) * (fact k : Rat)⁻¹ = 1 := Rat.mul_inv_cancel _ hf
+  have hw : (fact k : Rat) * (fact k : Rat)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ hf
   rw [Rat.div_def, Rat.one_mul]
   calc expTerm 1 k = expTerm 1 k * ((fact k : Rat) * (fact k : Rat)⁻¹) := by rw [hw]; grind
     _ = (expTerm 1 k * (fact k : Rat)) * (fact k : Rat)⁻¹ := by grind

@@ -24,6 +24,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Borrowed
 
@@ -84,7 +85,7 @@ theorem layers0_succ (k : R) (l : List R) : ∀ n, layers0 k l (n + 1) = 1 + k *
   | 0 => by simp only [layers0, layers, esymm]; grind
   | n + 1 => by
     rw [layers0, layers0_succ k l n, layers]
-    have : k ^ (n + 1) = k * k ^ n := by rw [Semiring.pow_succ]; grind
+    have : k ^ (n + 1) = k * k ^ n := by rw [view_as_power_with_one_factor_split_off]; grind
     rw [this]; grind
 
 /-- One more element: the layers of a :: l are a, the layers of l, and a times k times the layers of l. -/
@@ -187,15 +188,15 @@ variable {K : Type} [Field K]
 
 /-- The dial of a line that moves 0 is k = (m − 1)/b: the line is lawMap k b. -/
 theorem on_dial (f : Aff K) (hb : f.b ≠ 0) : f = lawMap ((f.m - 1) / f.b) f.b := by
-  have hi : f.b⁻¹ * f.b = 1 := by rw [CommSemiring.mul_comm]; exact Field.mul_inv_cancel hb
+  have hi : f.b⁻¹ * f.b = 1 := by rw [CommSemiring.mul_comm]; exact yield_equal_one_from_product_with_inverse .second _ hb
   unfold lawMap; apply Aff.ext' <;> simp only
   rw [Field.div_eq_mul_inv]; grind
 
 /-- **Commute exactly when on one dial**: two lines that move 0 commute if and only if they have the same dial. -/
 theorem comm_iff_same_dial (f g : Aff K) (hf : f.b ≠ 0) (hg : g.b ≠ 0) :
     Aff.comp f g = Aff.comp g f ↔ (f.m - 1) / f.b = (g.m - 1) / g.b := by
-  have hf' : f.b * f.b⁻¹ = 1 := Field.mul_inv_cancel hf
-  have hg' : g.b * g.b⁻¹ = 1 := Field.mul_inv_cancel hg
+  have hf' : f.b * f.b⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ hf
+  have hg' : g.b * g.b⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ hg
   rw [is_commuting]; unfold cross arrow; simp only; rw [Field.div_eq_mul_inv, Field.div_eq_mul_inv]
   constructor
   · intro h

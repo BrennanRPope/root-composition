@@ -1,5 +1,6 @@
 import FusedAlgebra.Topics.Lean_0_3_2__Pi
 import FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 /-!
 # π as a number (9.2.5.4.7)
@@ -20,9 +21,9 @@ theorem pow_le_one' {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) : ∀ n : Nat, x ^ n
   | 0 => by simp <;> grind
   | n + 1 => by
     have ih := pow_le_one' h0 h1 n
-    have hp : 0 ≤ x ^ n := Rat.pow_nonneg h0
-    rw [Rat.pow_succ]
-    have := Rat.mul_le_mul_of_nonneg_left h1 hp
+    have hp : 0 ≤ x ^ n := yield_product_keeps_sign_above_zero_power .weak h0
+    rw [view_as_power_with_one_factor_split_off]
+    have := yield_product_monotone_in_one_input .weak .second h1 hp
     grind
 
 /-- Gregory's k-th term times 2k + 1 is x^(2k+1), at most 1 for 0 ≤ x ≤ 1. -/
@@ -71,8 +72,8 @@ def pi : Bracket where
     let N := (20 * ε⁻¹).ceil.toNat
     have hN : 20 * ε⁻¹ ≤ (N : Rat) := le_ceil_toNat _
     have hεN : 20 ≤ ε * (N : Rat) := by
-      have := Rat.mul_le_mul_of_nonneg_left hN (Rat.le_of_lt hε)
-      have hm : ε * ε⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
+      have := yield_product_monotone_in_one_input .weak .second hN (yield_weak_bound_from_strict_bound hε)
+      have hm : ε * ε⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
       grind
     refine ⟨N, ?_⟩
     have hg := machin_gap_mul_le N
@@ -82,8 +83,8 @@ def pi : Bracket where
     apply Classical.byContradiction
     intro h
     have hlt : ε < machinHi N - machinLo N := by grind
-    have := Rat.mul_lt_mul_of_pos_right hlt (show (0 : Rat) < 4 * (N : Rat) + 1 by grind)
-    have h3 : 0 ≤ ε * (3 * (N : Rat) + 1) := Rat.mul_nonneg (Rat.le_of_lt hε) (by grind)
+    have := yield_product_monotone_in_one_input .strict .first hlt (show (0 : Rat) < 4 * (N : Rat) + 1 by grind)
+    have h3 : 0 ≤ ε * (3 * (N : Rat) + 1) := yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hε) (by grind)
     grind
 
 /-- π to four places, 3.1415 ≤ π ≤ 3.1416, by yield floor and yield bound of limit by every cut. -/
@@ -106,10 +107,10 @@ theorem pi_fifty_places :
   constructor
   · apply yield_floor_of_limit_by_every_cut
     intro m
-    exact Rat.le_trans (Rat.le_of_lt hl) (pi.lo_le_hi_any 22 m)
+    exact Rat.le_trans (yield_weak_bound_from_strict_bound hl) (pi.lo_le_hi_any 22 m)
   · apply yield_bound_of_limit_by_every_cut
     intro m
-    exact Rat.le_trans (pi.lo_le_hi_any m 22) (Rat.le_of_lt hh)
+    exact Rat.le_trans (pi.lo_le_hi_any m 22) (yield_weak_bound_from_strict_bound hh)
 
 /-- A check against cos at two fractions: cos is above 0 at 1.5707 and below 0 at 1.5708, and 2 · 1.5707 ≤ π ≤
     2 · 1.5708. So cos changes sign where π/2 sits, to four places. A check, not the identity cos (π/2) = 0. -/

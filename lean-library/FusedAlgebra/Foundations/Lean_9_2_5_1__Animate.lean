@@ -26,6 +26,7 @@
 -/
 
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Animate
 
@@ -76,7 +77,7 @@ variable {K : Type} [Field K]
 /-- **slide**, lerp form: a ∘ b is the lerp from b toward the wall −1/k with weight −k·a. -/
 theorem slide_to_wall (k a b : K) (hk : k ≠ 0) : circK k a b = b + (-(k * a)) * (-k⁻¹ - b) := by
   unfold circK
-  have h : k * k⁻¹ = 1 := Field.mul_inv_cancel hk
+  have h : k * k⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ hk
   grind
 
 end SlideWall
@@ -154,10 +155,10 @@ instance (p : Int) (n : Nat) (P Q : Nat → Int) : Decidable (Leash p n P Q) := 
 
 theorem mul_small {p M : Int} (hp : 0 < p) (h1 : -p < p * M) (h2 : p * M < p) : M = 0 := by
   rcases Int.lt_trichotomy M 0 with h | h | h
-  · have := Int.mul_le_mul_of_nonneg_left (show M ≤ -1 by omega) (Int.le_of_lt hp)
+  · have := Int.mul_le_mul_of_nonneg_left (show M ≤ -1 by omega) (yield_weak_bound_from_strict_bound hp)
     rw [Int.mul_neg, Int.mul_one] at this; omega
   · exact h
-  · have := Int.mul_le_mul_of_nonneg_left (show 1 ≤ M by omega) (Int.le_of_lt hp)
+  · have := Int.mul_le_mul_of_nonneg_left (show 1 ≤ M by omega) (yield_weak_bound_from_strict_bound hp)
     rw [Int.mul_one] at this; omega
 
 /-- One step of the leash: with all four short ways round less than a quarter turn, Q's step is P's step plus the

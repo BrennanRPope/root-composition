@@ -40,6 +40,7 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Shortcuts
 
@@ -111,9 +112,9 @@ structure Size (R : Type) [CommRing R] where
 
 theorem mul_le_mul' {a a' b b' : Rat} (ha : 0 ≤ a) (hb : 0 ≤ b) (h1 : a ≤ a') (h2 : b ≤ b') :
     a * b ≤ a' * b' := by
-  have := Rat.mul_le_mul_of_nonneg_left h2 ha
+  have := yield_product_monotone_in_one_input .weak .second h2 ha
   have hb' : 0 ≤ b' := by grind
-  have := Rat.mul_le_mul_of_nonneg_right h1 hb'
+  have := yield_product_monotone_in_one_input .weak .first h1 hb'
   grind
 
 /-- The sizes of a chain's links, joined at k = 1, are never negative. -/
@@ -122,7 +123,7 @@ theorem chain_nonneg (N : Size R) : ∀ l : List R, 0 ≤ chain (1 : Rat) (l.map
   | a :: l => by
     simp only [List.map_cons, chain]; unfold circK
     have h1 := N.nonneg a; have h2 := chain_nonneg N l
-    have := Rat.mul_nonneg h1 h2; grind
+    have := yield_product_keeps_sign_above_zero .weak h1 h2; grind
 
 /-- **Chain bound, from above**: the size of a chain at k = 1 is at most its links' sizes joined at k = 1. -/
 theorem chain_bound (N : Size R) : ∀ l : List R, N.n (chain 1 l) ≤ chain (1 : Rat) (l.map N.n)
@@ -135,7 +136,7 @@ theorem chain_bound (N : Size R) : ∀ l : List R, N.n (chain 1 l) ≤ chain (1 
     have e2 := N.add_le a (chain 1 l)
     have e3 := N.mul (1 * a) (chain 1 l)
     have e4 := N.mul 1 a
-    have hm := Rat.mul_le_mul_of_nonneg_left ih (N.nonneg a)
+    have hm := yield_product_monotone_in_one_input .weak .second ih (N.nonneg a)
     rw [N.one] at e4
     grind
 
@@ -169,7 +170,7 @@ theorem chain_bound_below (N : Size R) : ∀ l : List R, (∀ x ∈ l, N.n x ≤
     have e : N.n (1 + circK 1 a (chain 1 l)) = N.n (1 + a) * N.n (1 + chain 1 l) := by rw [sL, N.mul]
     have hlow := size_one_add N a
     have hp := mul_le_mul' (show 0 ≤ 1 - N.n a by grind) h0 hlow ih
-    have hnn := Rat.mul_nonneg (show 0 ≤ 1 - N.n a by grind) h0
+    have hnn := yield_product_keeps_sign_above_zero .weak (show 0 ≤ 1 - N.n a by grind) h0
     constructor <;> grind
 
 end ChainBound
@@ -200,7 +201,7 @@ theorem chain_bound_by_links (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ 
     have e4 := N.mul 1 p.1
     rw [N.one] at e4
     have hm := mul_le_mul' hn (N.nonneg _) hp ih
-    have hnn := Rat.mul_nonneg (show 0 ≤ p.2 by grind) h0
+    have hnn := yield_product_keeps_sign_above_zero .weak (show 0 ≤ p.2 by grind) h0
     constructor <;> grind
 
 /-- Old name of `chain_bound_by_links`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
@@ -225,7 +226,7 @@ theorem chain_bound_by_links_below (N : Size R) : ∀ l : List (R × Rat), (∀ 
         = N.n (1 + p.1) * N.n (1 + chain 1 (l.map Prod.fst)) := by rw [sL, N.mul]
     have hlow := size_one_add N p.1
     have hm := mul_le_mul' (show 0 ≤ 1 - p.2 by grind) h0 (show 1 - p.2 ≤ N.n (1 + p.1) by grind) ih
-    have hnn := Rat.mul_nonneg (show 0 ≤ 1 - p.2 by grind) h0
+    have hnn := yield_product_keeps_sign_above_zero .weak (show 0 ≤ 1 - p.2 by grind) h0
     constructor <;> grind
 
 /-- Old name of `chain_bound_by_links_below`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
@@ -267,7 +268,7 @@ theorem bend_from_turn (stretch c s c₀ : Rat) (hst : 0 ≤ stretch) (hu : c * 
     (h0 : 0 ≤ c₀) (hc : c₀ ≤ c) : stretch * (2 * c₀ * c₀ - 1) ≤ stretch * cos2 c s := by
   have hsq := mul_le_mul' h0 h0 hc hc
   have : 2 * c₀ * c₀ - 1 ≤ cos2 c s := by unfold cos2; grind
-  exact Rat.mul_le_mul_of_nonneg_left this hst
+  exact yield_product_monotone_in_one_input .weak .second this hst
 
 end Bend
 

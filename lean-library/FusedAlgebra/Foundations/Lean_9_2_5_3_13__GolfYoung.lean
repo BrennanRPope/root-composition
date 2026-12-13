@@ -22,6 +22,7 @@
   Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.ProofGolf.Young
 
@@ -29,7 +30,7 @@ open Moves.ProofGolf.AMGM
 
 theorem prod_replicate (a : Rat) : ∀ n : Nat, (List.replicate n a).prod = a ^ n
   | 0 => by simp
-  | n + 1 => by rw [List.replicate_succ, List.prod_cons, prod_replicate a n, Rat.pow_succ]; grind
+  | n + 1 => by rw [List.replicate_succ, List.prod_cons, prod_replicate a n, view_as_power_with_one_factor_split_off]; grind
 
 theorem sum_replicate (a : Rat) : ∀ n : Nat, (List.replicate n a).sum = n * a
   | 0 => by simp
@@ -37,11 +38,11 @@ theorem sum_replicate (a : Rat) : ∀ n : Nat, (List.replicate n a).sum = n * a
 
 theorem mul_pow (a b : Rat) : ∀ n : Nat, (a * b) ^ n = a ^ n * b ^ n
   | 0 => by simp
-  | n + 1 => by rw [Rat.pow_succ, Rat.pow_succ, Rat.pow_succ, mul_pow a b n]; grind
+  | n + 1 => by rw [view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off, mul_pow a b n]; grind
 
 theorem pow_add (a : Rat) (m : Nat) : ∀ n : Nat, a ^ (m + n) = a ^ m * a ^ n
   | 0 => by simp
-  | n + 1 => by rw [← Nat.add_assoc, Rat.pow_succ, Rat.pow_succ, pow_add a m n]; grind
+  | n + 1 => by rw [← Nat.add_assoc, view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off, pow_add a m n]; grind
 
 theorem prod_app : ∀ l₁ l₂ : List Rat, (l₁ ++ l₂).prod = l₁.prod * l₂.prod
   | [], _ => by simp
@@ -53,7 +54,7 @@ theorem sum_app : ∀ l₁ l₂ : List Rat, (l₁ ++ l₂).sum = l₁.sum + l₂
 
 theorem pow_mul (a : Rat) (m : Nat) : ∀ n : Nat, a ^ (m * n) = (a ^ m) ^ n
   | 0 => by simp
-  | n + 1 => by rw [Nat.mul_succ, pow_add, pow_mul a m n, Rat.pow_succ (a ^ m)]
+  | n + 1 => by rw [Nat.mul_succ, pow_add, pow_mul a m n, view_as_power_with_one_factor_split_off (a ^ m)]
 
 /-- Raising to a power keeps a strict order between numbers that are not negative. -/
 theorem pow_lt_pow {u v : Rat} (hu : 0 ≤ u) (huv : u < v) : ∀ N : Nat, u ^ (N + 1) < v ^ (N + 1)
@@ -61,10 +62,10 @@ theorem pow_lt_pow {u v : Rat} (hu : 0 ≤ u) (huv : u < v) : ∀ N : Nat, u ^ (
   | N + 1 => by
     have ih := pow_lt_pow hu huv N
     have h1 : u ^ (N + 1) * u ≤ u ^ (N + 1) * v :=
-      Rat.mul_le_mul_of_nonneg_left (Rat.le_of_lt huv) (Rat.pow_nonneg hu)
+      yield_product_monotone_in_one_input .weak .second (yield_weak_bound_from_strict_bound huv) (yield_product_keeps_sign_above_zero_power .weak hu)
     have h2 : u ^ (N + 1) * v < v ^ (N + 1) * v :=
-      Rat.mul_lt_mul_of_pos_right ih (by grind)
-    rw [Rat.pow_succ u (N + 1), Rat.pow_succ v (N + 1)]; grind
+      yield_product_monotone_in_one_input .strict .first ih (by grind)
+    rw [view_as_power_with_one_factor_split_off u (N + 1), view_as_power_with_one_factor_split_off v (N + 1)]; grind
 
 /-- **yield bases ordered like powers** (candidate): two numbers that are not negative are ordered the way their
     equal powers are. Interface: takes u, v ≥ 0 and u^(N+1) ≤ v^(N+1); returns u ≤ v. Familiar name: taking the
@@ -93,8 +94,8 @@ theorem young (x y : Rat) (hx : 0 ≤ x) (hy : 0 ≤ y) (m n : Nat) (hmn : 0 < m
     intro z hz
     simp only [l, List.mem_append, List.mem_replicate] at hz
     rcases hz with ⟨_, rfl⟩ | ⟨_, rfl⟩
-    · exact Rat.pow_nonneg hx
-    · exact Rat.pow_nonneg hy
+    · exact yield_product_keeps_sign_above_zero_power .weak hx
+    · exact yield_product_keeps_sign_above_zero_power .weak hy
   have key := am_gm_ne l hl hpos
   have hlen : l.length = m + n := by simp [l]
   have hprod : l.prod = (x ^ m * y ^ n) ^ (m + n) := by
@@ -110,7 +111,7 @@ theorem young (x y : Rat) (hx : 0 ≤ x) (hy : 0 ≤ y) (m n : Nat) (hmn : 0 < m
   have hm : 0 ≤ (m * x ^ (m + n) + n * y ^ (m + n)) / ((m : Rat) + n) := by
     rw [← hmean]; exact mean_nonneg hpos
   exact le_of_pow_succ_le_pow_succ
-    (Rat.mul_nonneg (Rat.pow_nonneg hx) (Rat.pow_nonneg hy)) hm N key'
+    (yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero_power .weak hx) (yield_product_keeps_sign_above_zero_power .weak hy)) hm N key'
 
 /-- The square case: x·y ≤ (x² + y²)/2. -/
 example (x y : Rat) (hx : 0 ≤ x) (hy : 0 ≤ y) : x ^ 1 * y ^ 1 ≤ (1 * x ^ 2 + 1 * y ^ 2) / 2 := by

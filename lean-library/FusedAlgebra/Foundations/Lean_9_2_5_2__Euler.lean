@@ -22,6 +22,7 @@ size and turn (polar form), so the old proof's triangle inequality and chord ≤
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
 import FusedAlgebra.Topics.Lean_0_9__FractionCore
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Euler
 
@@ -38,7 +39,7 @@ theorem euler_size (t : Rat) (n : Nat) : size2 (climbC t n) = stretch (Aff.iter 
   rw [stretch_climb]
   induction n with
   | zero => simp only [climbC, size2, Rat.pow_zero]; grind
-  | succ n ih => rw [climbC, size2_cmul, ih, Rat.pow_succ]; simp only [size2]; grind
+  | succ n ih => rw [climbC, size2_cmul, ih, view_as_power_with_one_factor_split_off]; simp only [size2]; grind
 
 /-- **The turns add.** On the helix the height after n steps is the climb of the one-step turn a on
 dial 0, which is n·a. -/
@@ -51,9 +52,9 @@ theorem pow_le_one_of (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : ∀ n : Nat, x ^
   | 0 => by simp [Rat.pow_zero]
   | n + 1 => by
     have ih := pow_le_one_of x h0 h1 n
-    have hp : 0 ≤ x ^ n := Rat.pow_nonneg h0
-    rw [Rat.pow_succ]
-    have := Rat.mul_le_mul_of_nonneg_left h1 hp
+    have hp : 0 ≤ x ^ n := yield_product_keeps_sign_above_zero_power .weak h0
+    rw [view_as_power_with_one_factor_split_off]
+    have := yield_product_monotone_in_one_input .weak .second h1 hp
     grind
 
 /-- **Read the stretch: it dies away.** Bernoulli both ways. Upward, (1 + y)ⁿ ≥ 1 + ny ≥ 1. Downward,
@@ -63,13 +64,13 @@ theorem euler_stretch_dies (y : Rat) (n : Nat) (h0 : 0 ≤ y) (hy : y ≤ 1) :
     1 ≤ (1 + y) ^ n ∧ (1 + y) ^ n * (1 - (n : Rat) * y) ≤ 1 := by
   have up := FractionCore.bernoulli y (by grind) n
   have down := FractionCore.bernoulli (-y) (by grind) n
-  have hn : 0 ≤ (n : Rat) * y := Rat.mul_nonneg (by exact_mod_cast Nat.zero_le n) h0
+  have hn : 0 ≤ (n : Rat) * y := yield_product_keeps_sign_above_zero .weak (show (0 : Rat) ≤ (n : Rat) by exact_mod_cast Nat.zero_le n) h0
   have hsq : (1 + y) ^ n * (1 + -y) ^ n ≤ 1 := by
     rw [← FractionCore.mul_pow']
-    have hlo := Rat.mul_nonneg (show (0 : Rat) ≤ 1 + y by grind) (show (0 : Rat) ≤ 1 + -y by grind)
-    exact pow_le_one_of _ hlo (by have := Rat.mul_nonneg h0 h0; grind) n
-  have hp : 0 ≤ (1 + y) ^ n := Rat.pow_nonneg (by grind)
-  have := Rat.mul_le_mul_of_nonneg_left down hp
+    have hlo := yield_product_keeps_sign_above_zero .weak (show (0 : Rat) ≤ 1 + y by grind) (show (0 : Rat) ≤ 1 + -y by grind)
+    exact pow_le_one_of _ hlo (by have := yield_product_keeps_sign_above_zero .weak h0 h0; grind) n
+  have hp : 0 ≤ (1 + y) ^ n := yield_product_keeps_sign_above_zero_power .weak (by grind)
+  have := yield_product_monotone_in_one_input .weak .second down hp
   constructor <;> grind
 
 /-- **Read the turn: the turns add to θ.** If one step (t = θ/n, so n·t = θ) turns by a with
@@ -79,8 +80,8 @@ theorem euler_turn (θ t a : Rat) (n : Nat) (ht : (n : Rat) * t = θ)
     θ - θ * (t * t) / 3 ≤ wpow 0 a n ∧ wpow 0 a n ≤ θ := by
   have hn : (0 : Rat) ≤ n := by exact_mod_cast Nat.zero_le n
   rw [euler_turns_add]
-  have h1 := Rat.mul_le_mul_of_nonneg_left ha.1 hn
-  have h2 := Rat.mul_le_mul_of_nonneg_left ha.2 hn
+  have h1 := yield_product_monotone_in_one_input .weak .second ha.1 hn
+  have h2 := yield_product_monotone_in_one_input .weak .second ha.2 hn
   constructor <;> grind
 
 /-- **The whole walk**, in moves: lift, climb (stretches multiply, turns add), read the stretch,

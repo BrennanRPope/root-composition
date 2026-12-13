@@ -20,6 +20,7 @@
 -/
 
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 namespace Moves.RoucheZeros
 open Lean.Grind Moves.Shortcuts Moves.Roots Moves.Animate Moves.Rouche
 
@@ -47,7 +48,7 @@ theorem nz_cmul {a b : Rat × Rat} (ha : NZ a) (hb : NZ b) : NZ (cmul a b) := by
       · exfalso
         have p1 : 0 < size2 a := by have := size2_nonneg a; grind
         have p2 : 0 < size2 b := by have := size2_nonneg b; grind
-        have := Rat.mul_pos p1 p2; grind
+        have := yield_product_keeps_sign_above_zero .strict p1 p2; grind
     exact hb (by have := size2_eq_zero this; rw [this]; exact ⟨rfl, rfl⟩)
 
 /-- Two directions in the first eighth multiply to a direction in the first quarter. -/
@@ -61,12 +62,12 @@ theorem oct_mul_zero {A B : Rat × Rat} (hA : oct A = 0) (hB : oct B = 0) : oct 
     · assumption
     · repeat' (first | (split at hB <;> try omega) | omega)
   have m1 : A.2 * B.2 < A.1 * B.1 := by
-    have := Rat.mul_le_mul_of_nonneg_right (Rat.le_of_lt b0.2.2) a0.2.1
-    have := Rat.mul_lt_mul_of_pos_left a0.2.2 b0.1
+    have := yield_product_monotone_in_one_input .weak .first (yield_weak_bound_from_strict_bound b0.2.2) a0.2.1
+    have := yield_product_monotone_in_one_input .strict .second a0.2.2 b0.1
     grind
   have m2 : 0 ≤ A.1 * B.2 + A.2 * B.1 := by
-    have := Rat.mul_nonneg (Rat.le_of_lt a0.1) b0.2.1
-    have := Rat.mul_nonneg a0.2.1 (Rat.le_of_lt b0.1)
+    have := yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound a0.1) b0.2.1
+    have := yield_product_keeps_sign_above_zero .weak a0.2.1 (yield_weak_bound_from_strict_bound b0.1)
     grind
   unfold oct cmul; dsimp only
   rcases Classical.em (A.1 * B.2 + A.2 * B.1 < A.1 * B.1 - A.2 * B.2) with h | h

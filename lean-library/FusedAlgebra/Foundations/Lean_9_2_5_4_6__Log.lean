@@ -1,4 +1,5 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Limits
 
@@ -25,27 +26,27 @@ theorem size_sq (z : Rat) : size z * size z = z * z := by unfold size; split <;>
 theorem size_cases (z : Rat) : z = size z ∨ z = -size z := by unfold size; split <;> grind
 
 theorem sq_nonneg' (z : Rat) : 0 ≤ z * z := by
-  have := size_sq z; have := size_nonneg z; rw [← size_sq]; exact Rat.mul_nonneg (size_nonneg z) (size_nonneg z)
+  have := size_sq z; have := size_nonneg z; rw [← size_sq]; exact yield_product_keeps_sign_above_zero .weak (size_nonneg z) (size_nonneg z)
 
 theorem pow_nonneg' {r : Rat} (hr : 0 ≤ r) : ∀ n : Nat, 0 ≤ r ^ n
   | 0 => by simp <;> grind
-  | n + 1 => by rw [Rat.pow_succ]; exact Rat.mul_nonneg (pow_nonneg' hr n) hr
+  | n + 1 => by rw [view_as_power_with_one_factor_split_off]; exact yield_product_keeps_sign_above_zero .weak (pow_nonneg' hr n) hr
 
 /-- 1 − z² = 4y/(y + 1)², so it is positive for y > 0. -/
 theorem one_sub_sq_zOf {y : Rat} (hy : 0 < y) : 0 < 1 - zOf y * zOf y := by
-  have hu : (y + 1) * (y + 1)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
-  have hpos : 0 < (y + 1)⁻¹ := Rat.inv_pos.mpr (by grind)
+  have hu : (y + 1) * (y + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
+  have hpos : 0 < (y + 1)⁻¹ := yield_inverse_keeps_sign_above_zero .strict (by grind)
   have e : 1 - zOf y * zOf y = 4 * y * ((y + 1)⁻¹ * (y + 1)⁻¹) := by unfold zOf; grind
-  rw [e]; exact Rat.mul_pos (by grind) (Rat.mul_pos hpos hpos)
+  rw [e]; exact yield_product_keeps_sign_above_zero .strict (by grind) (yield_product_keeps_sign_above_zero .strict hpos hpos)
 
 /-- 1/(2k + 1) lies in (0, 1]. -/
 theorem odd_inv_le_one (k : Nat) : 0 ≤ (2 * (k : Rat) + 1)⁻¹ ∧ (2 * (k : Rat) + 1)⁻¹ ≤ 1 := by
   have hk := Rat.natCast_nonneg (a := k)
   have hp : (0 : Rat) < 2 * (k : Rat) + 1 := by grind
-  have hd := Rat.le_of_lt (Rat.inv_pos.mpr hp)
-  have hm : (2 * (k : Rat) + 1) * (2 * (k : Rat) + 1)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
+  have hd := yield_weak_bound_from_strict_bound (yield_inverse_keeps_sign_above_zero .strict hp)
+  have hm : (2 * (k : Rat) + 1) * (2 * (k : Rat) + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
   refine ⟨hd, ?_⟩
-  have := Rat.mul_le_mul_of_nonneg_right (show (1 : Rat) ≤ 2 * (k : Rat) + 1 by grind) hd
+  have := yield_product_monotone_in_one_input .weak .first (show (1 : Rat) ≤ 2 * (k : Rat) + 1 by grind) hd
   grind
 
 section
@@ -54,13 +55,13 @@ include hD
 
 theorem tail_nonneg (n : Nat) : 0 ≤ tail z n := by
   unfold tail
-  exact Rat.mul_nonneg (Rat.mul_nonneg (by have := size_nonneg z; grind) (pow_nonneg' (sq_nonneg' z) n))
-    (Rat.le_of_lt (Rat.inv_pos.mpr hD))
+  exact yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak (by have := size_nonneg z; grind) (pow_nonneg' (sq_nonneg' z) n))
+    (yield_weak_bound_from_strict_bound (yield_inverse_keeps_sign_above_zero .strict hD))
 
 /-- The bound drops by exactly 2|z|·(z²)ⁿ from one step to the next. -/
 theorem tail_step (n : Nat) : tail z n - tail z (n + 1) = 2 * size z * (z * z) ^ n := by
-  have hm : (1 - z * z) * (1 - z * z)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
-  unfold tail; rw [Rat.pow_succ]
+  have hm : (1 - z * z) * (1 - z * z)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
+  unfold tail; rw [view_as_power_with_one_factor_split_off]
   have e : 2 * size z * (z * z) ^ n * (1 - z * z)⁻¹ - 2 * size z * ((z * z) ^ n * (z * z)) * (1 - z * z)⁻¹ =
       2 * size z * (z * z) ^ n * ((1 - z * z) * (1 - z * z)⁻¹) := by grind
   rw [e, hm]; grind
@@ -73,13 +74,13 @@ theorem atTerm_bound (z : Rat) (k : Nat) :
   have hw := pow_nonneg' (sq_nonneg' z) k
   have hs := size_nonneg z
   obtain ⟨hd0, hd1⟩ := odd_inv_le_one k
-  have hA : 0 ≤ 2 * size z * (z * z) ^ k := Rat.mul_nonneg (by grind) hw
+  have hA : 0 ≤ 2 * size z * (z * z) ^ k := yield_product_keeps_sign_above_zero .weak (by grind) hw
   have hz : z ≤ size z ∧ -size z ≤ z := by unfold size; split <;> grind
-  have hP : 0 ≤ 2 * ((z * z) ^ k * (2 * (k : Rat) + 1)⁻¹) := by have := Rat.mul_nonneg hw hd0; grind
-  have a := Rat.mul_le_mul_of_nonneg_right hz.1 hP
-  have b := Rat.mul_le_mul_of_nonneg_right hz.2 hP
-  have c := Rat.mul_le_mul_of_nonneg_left hd1 hA
-  have d := Rat.mul_nonneg hA hd0
+  have hP : 0 ≤ 2 * ((z * z) ^ k * (2 * (k : Rat) + 1)⁻¹) := by have := yield_product_keeps_sign_above_zero .weak hw hd0; grind
+  have a := yield_product_monotone_in_one_input .weak .first hz.1 hP
+  have b := yield_product_monotone_in_one_input .weak .first hz.2 hP
+  have c := yield_product_monotone_in_one_input .weak .second hd1 hA
+  have d := yield_product_keeps_sign_above_zero .weak hA hd0
   unfold atTerm
   constructor <;> grind
 
@@ -91,9 +92,9 @@ theorem pow_mul_le_one {r : Rat} (h0 : 0 ≤ r) (h1 : r ≤ 1) : ∀ n : Nat, r 
     have hp := pow_nonneg' h0 n
     have hn := Rat.natCast_nonneg (a := n)
     have hq : 0 ≤ r ^ n * ((1 - r) * (1 - r)) * ((n : Rat) + 1) :=
-      Rat.mul_nonneg (Rat.mul_nonneg hp (sq_nonneg' (1 - r))) (by grind)
+      yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak hp (sq_nonneg' (1 - r))) (by grind)
     have hc : ((n + 1 : Nat) : Rat) = (n : Rat) + 1 := by simp
-    rw [Rat.pow_succ, hc]
+    rw [view_as_power_with_one_factor_split_off, hc]
     have e : r ^ n * r * (1 + ((n : Rat) + 1) * (1 - r)) =
         r ^ n * (1 + (n : Rat) * (1 - r)) - r ^ n * ((1 - r) * (1 - r)) * ((n : Rat) + 1) := by grind
     rw [e]; grind
@@ -118,15 +119,15 @@ theorem tail_neg (z : Rat) (n : Nat) : tail (-z) n = tail z n := by
 
 /-- z for 1/y is −z for y. -/
 theorem zOf_inv {y : Rat} (hy : 0 < y) : zOf y⁻¹ = -zOf y := by
-  have h1 : y * y⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
-  have h2 : (y + 1) * (y + 1)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
-  have hyi : 0 < y⁻¹ := Rat.inv_pos.mpr hy
-  have h3 : (y⁻¹ + 1) * (y⁻¹ + 1)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
+  have h1 : y * y⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
+  have h2 : (y + 1) * (y + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
+  have hyi : 0 < y⁻¹ := yield_inverse_keeps_sign_above_zero .strict hy
+  have h3 : (y⁻¹ + 1) * (y⁻¹ + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
   -- (1/y + 1) = (y + 1)/y, so its inverse is y/(y + 1)
   have h4 : (y⁻¹ + 1)⁻¹ = y * (y + 1)⁻¹ := by
     have : (y⁻¹ + 1) * (y * (y + 1)⁻¹) = 1 := by grind
     have e : (y⁻¹ + 1)⁻¹ * ((y⁻¹ + 1) * (y * (y + 1)⁻¹)) = (y⁻¹ + 1)⁻¹ * 1 := by rw [this]
-    have h5 : (y⁻¹ + 1)⁻¹ * (y⁻¹ + 1) = 1 := Rat.inv_mul_cancel _ (by grind)
+    have h5 : (y⁻¹ + 1)⁻¹ * (y⁻¹ + 1) = 1 := yield_equal_one_from_product_with_inverse .first _ (by grind)
     grind
   unfold zOf; rw [h4]; grind
 
@@ -154,24 +155,24 @@ def log (y : Rat) (hy : 0 < y) : Bracket where
     have hD := one_sub_sq_zOf hy
     have hr0 := sq_nonneg' z
     let A := 4 * size z * (1 - z * z)⁻¹
-    have hA : 0 ≤ A := Rat.mul_nonneg (by have := size_nonneg z; grind) (Rat.le_of_lt (Rat.inv_pos.mpr hD))
-    have hden : 0 < (1 - z * z) * ε := Rat.mul_pos hD hε
+    have hA : 0 ≤ A := yield_product_keeps_sign_above_zero .weak (by have := size_nonneg z; grind) (yield_weak_bound_from_strict_bound (yield_inverse_keeps_sign_above_zero .strict hD))
+    have hden : 0 < (1 - z * z) * ε := yield_product_keeps_sign_above_zero .strict hD hε
     let n := (A * ((1 - z * z) * ε)⁻¹).ceil.toNat
     have hn : A * ((1 - z * z) * ε)⁻¹ ≤ (n : Rat) := le_ceil_toNat _
     have hnA : A ≤ (n : Rat) * ((1 - z * z) * ε) := by
-      have := Rat.mul_le_mul_of_nonneg_right hn (Rat.le_of_lt hden)
-      have hm : ((1 - z * z) * ε)⁻¹ * ((1 - z * z) * ε) = 1 := Rat.inv_mul_cancel _ (by grind)
+      have := yield_product_monotone_in_one_input .weak .first hn (yield_weak_bound_from_strict_bound hden)
+      have hm : ((1 - z * z) * ε)⁻¹ * ((1 - z * z) * ε) = 1 := yield_equal_one_from_product_with_inverse .first _ (by grind)
       grind
     have hb := pow_mul_le_one hr0 (show z * z ≤ 1 by grind) n
     have hp := pow_nonneg' hr0 n
-    have hk := Rat.mul_le_mul_of_nonneg_left hnA hp
+    have hk := yield_product_monotone_in_one_input .weak .second hnA hp
     refine ⟨n, ?_⟩
     show atSum z n + tail z n - (atSum z n - tail z n) ≤ ε
     have e : atSum z n + tail z n - (atSum z n - tail z n) = (z * z) ^ n * A := by unfold tail; grind
     rw [e]
     have hn0 := Rat.natCast_nonneg (a := n)
     have : (z * z) ^ n * ((n : Rat) * (1 - z * z)) ≤ 1 := by grind
-    have := Rat.mul_le_mul_of_nonneg_right this (Rat.le_of_lt hε)
+    have := yield_product_monotone_in_one_input .weak .first this (yield_weak_bound_from_strict_bound hε)
     grind
 
 namespace LogAll
@@ -181,29 +182,29 @@ theorem log_hi (y : Rat) (hy : 0 < y) (n : Nat) : (log y hy).hi n = atSum (zOf y
 
 /-- The cuts of log (1/y) are those of −log y. -/
 theorem log_inv_lo (y : Rat) (hy : 0 < y) (n : Nat) :
-    (log y⁻¹ (Rat.inv_pos.mpr hy)).lo n = -(log y hy).hi n := by
+    (log y⁻¹ (yield_inverse_keeps_sign_above_zero .strict hy)).lo n = -(log y hy).hi n := by
   rw [log_lo, log_hi, zOf_inv hy, atSum_neg, tail_neg]; grind
 
 theorem log_inv_hi (y : Rat) (hy : 0 < y) (n : Nat) :
-    (log y⁻¹ (Rat.inv_pos.mpr hy)).hi n = -(log y hy).lo n := by
+    (log y⁻¹ (yield_inverse_keeps_sign_above_zero .strict hy)).hi n = -(log y hy).lo n := by
   rw [log_lo, log_hi, zOf_inv hy, atSum_neg, tail_neg]; grind
 
 /-- 2z/(1 − z²) ≤ y − 1 and 2z ≤ y − 1, for every y > 0. -/
 theorem two_z_bounds {y : Rat} (hy : 0 < y) :
     2 * zOf y * (1 - zOf y * zOf y)⁻¹ ≤ y - 1 ∧ 2 * zOf y ≤ y - 1 := by
-  have hu : (y + 1) * (y + 1)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
-  have hupos : 0 < (y + 1)⁻¹ := Rat.inv_pos.mpr (by grind)
+  have hu : (y + 1) * (y + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
+  have hupos : 0 < (y + 1)⁻¹ := yield_inverse_keeps_sign_above_zero .strict (by grind)
   have hD := one_sub_sq_zOf hy
   have sq := sq_nonneg' ((y - 1) * (y + 1)⁻¹)
   have e1 : (y - 1) * (1 - zOf y * zOf y) - 2 * zOf y = 2 * (((y - 1) * (y + 1)⁻¹) * ((y - 1) * (y + 1)⁻¹)) := by
     unfold zOf; grind
   have e2 : (y - 1) - 2 * zOf y = (y - 1) * (y - 1) * (y + 1)⁻¹ := by unfold zOf; grind
-  have sq2 := Rat.mul_nonneg (sq_nonneg' (y - 1)) (Rat.le_of_lt hupos)
+  have sq2 := yield_product_keeps_sign_above_zero .weak (sq_nonneg' (y - 1)) (yield_weak_bound_from_strict_bound hupos)
   refine ⟨?_, by grind⟩
   have h : 2 * zOf y ≤ (y - 1) * (1 - zOf y * zOf y) := by grind
-  have hi := Rat.le_of_lt (Rat.inv_pos.mpr hD)
-  have := Rat.mul_le_mul_of_nonneg_right h hi
-  have hm : (1 - zOf y * zOf y) * (1 - zOf y * zOf y)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
+  have hi := yield_weak_bound_from_strict_bound (yield_inverse_keeps_sign_above_zero .strict hD)
+  have := yield_product_monotone_in_one_input .weak .first h hi
+  have hm : (1 - zOf y * zOf y) * (1 - zOf y * zOf y)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
   grind
 
 /-- With every term at or below 0, the sum of n + 1 terms is at most the first. -/
@@ -215,7 +216,7 @@ theorem atSum_le_first {z : Rat} (hz : z ≤ 0) : ∀ n, atSum z (n + 1) ≤ atT
       unfold atTerm
       have hw := pow_nonneg' (sq_nonneg' z) (n + 1)
       have hd := (odd_inv_le_one (n + 1)).1
-      have := Rat.mul_nonneg (Rat.mul_nonneg hw hd) (show (0 : Rat) ≤ -(2 * z) by grind)
+      have := yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak hw hd) (show (0 : Rat) ≤ -(2 * z) by grind)
       grind
     show atSum z (n + 1) + atTerm z (n + 1) ≤ _
     grind
@@ -254,9 +255,9 @@ open LogAll in
 theorem one_sub_inv_le_log (y : Rat) (hy : 0 < y) : ofRat (1 - y⁻¹) ≤ log y hy := by
   apply yield_floor_of_limit_by_every_cut
   intro n
-  have h := log_le_sub_one y⁻¹ (Rat.inv_pos.mpr hy) n
+  have h := log_le_sub_one y⁻¹ (yield_inverse_keeps_sign_above_zero .strict hy) n
   have e := log_inv_lo y hy n
-  change (log y⁻¹ (Rat.inv_pos.mpr hy)).lo n ≤ y⁻¹ - 1 at h
+  change (log y⁻¹ (yield_inverse_keeps_sign_above_zero .strict hy)).lo n ≤ y⁻¹ - 1 at h
   grind
 
 open LogAll in
@@ -274,10 +275,10 @@ theorem log_one_equal_zero : log 1 (by decide) ≈ ofRat 0 := by
 
 open LogAll in
 /-- **log (1/y) = −log y**: the two brackets have the same cuts. -/
-theorem log_inv_equal_neg (y : Rat) (hy : 0 < y) : log y⁻¹ (Rat.inv_pos.mpr hy) ≈ neg (log y hy) := by
+theorem log_inv_equal_neg (y : Rat) (hy : 0 < y) : log y⁻¹ (yield_inverse_keeps_sign_above_zero .strict hy) ≈ neg (log y hy) := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
-  refine ⟨(log y⁻¹ (Rat.inv_pos.mpr hy)).lo n, holds_lo _ n, ?_⟩
+  refine ⟨(log y⁻¹ (yield_inverse_keeps_sign_above_zero .strict hy)).lo n, holds_lo _ n, ?_⟩
   rw [log_inv_lo]
   exact ⟨Rat.le_refl, by have := (log y hy).lo_le_hi n; show -(log y hy).hi n ≤ -(log y hy).lo n; grind⟩
 

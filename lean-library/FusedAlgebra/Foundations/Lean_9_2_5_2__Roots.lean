@@ -32,6 +32,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Curves
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Roots
 
@@ -110,14 +111,14 @@ theorem log_deriv (l : List (Rat × Rat)) (w : Rat × Rat) :
     give a weighted sum under M·(total weight). -/
 theorem yield_bound_by_hull_step {a b v X Y M : Rat} (ha : 0 ≤ a) (hb : 0 ≤ b) (hv : v ≤ M) (hX : X ≤ M * Y) :
     a * v + b * X ≤ M * (a + b * Y) := by
-  have h1 := Rat.mul_le_mul_of_nonneg_left hv ha
-  have h2 := Rat.mul_le_mul_of_nonneg_left hX hb
+  have h1 := yield_product_monotone_in_one_input .weak .second hv ha
+  have h2 := yield_product_monotone_in_one_input .weak .second hX hb
   grind
 
 theorem N_nonneg (w : Rat × Rat) : ∀ l, 0 ≤ N l w
   | [] => Rat.le_refl
   | r :: l => by
-    simp only [N]; have := Rat.mul_nonneg (size2_nonneg (csub w r)) (N_nonneg w l)
+    simp only [N]; have := yield_product_keeps_sign_above_zero .weak (size2_nonneg (csub w r)) (N_nonneg w l)
     have := size2_nonneg (P l w); grind
 
 /-- **hull** over all the roots: if every root is in the half-plane u·z ≤ M, so is the weighted sum V. -/
@@ -157,13 +158,13 @@ theorem gauss_lucas {l : List (Rat × Rat)} {w u : Rat × Rat} {M : Rat} (hl : l
   · -- N > 0: divide by N
     by_cases hc : dot u w ≤ M
     · exact hc
-    · have := Rat.mul_lt_mul_of_pos_left (show M < dot u w by grind) hN; grind
+    · have := yield_product_monotone_in_one_input .strict .second (show M < dot u w by grind) hN; grind
   · -- N = 0: w is itself a root, so it is in the half-plane
     match l, hl with
     | r :: l', _ =>
       simp only [N] at hN
       have a := size2_nonneg (P l' w)
-      have b := Rat.mul_nonneg (size2_nonneg (csub w r)) (N_nonneg w l')
+      have b := yield_product_keeps_sign_above_zero .weak (size2_nonneg (csub w r)) (N_nonneg w l')
       obtain ⟨q, hq, e⟩ := root_of_P_eq_zero l' w (size2_eq_zero (by grind))
       rw [e]; exact hM q (List.mem_cons_of_mem r hq)
 
@@ -171,8 +172,8 @@ theorem gauss_lucas {l : List (Rat × Rat)} {w u : Rat × Rat} {M : Rat} (hl : l
 
 /-- Two order facts about squares. -/
 theorem sq_lt {x y : Rat} (hx : 0 ≤ x) (h : x < y) : x * x < y * y := by
-  have h1 := Rat.mul_le_mul_of_nonneg_left (Rat.le_of_lt h) hx
-  have h2 := Rat.mul_lt_mul_of_pos_right h (by grind : (0 : Rat) < y)
+  have h1 := yield_product_monotone_in_one_input .weak .second (yield_weak_bound_from_strict_bound h) hx
+  have h2 := yield_product_monotone_in_one_input .strict .first h (by grind : (0 : Rat) < y)
   grind
 
 theorem le_of_sq_le {x y : Rat} (hy : 0 ≤ y) (h : x * x ≤ y * y) : x ≤ y := by
@@ -189,7 +190,7 @@ theorem yield_bound_by_triangle {a b : Rat × Rat} {A B : Rat} (hA : 0 ≤ A) (h
   have hab := mul_le_mul' (size2_nonneg a) (size2_nonneg b) ha hb
   unfold size2 at hab ha hb
   have hd : a.1 * b.1 + a.2 * b.2 ≤ A * B :=
-    le_of_sq_le (Rat.mul_nonneg hA hB) (by grind)
+    le_of_sq_le (yield_product_keeps_sign_above_zero .weak hA hB) (by grind)
   unfold size2 cadd; simp only; grind
 
 /-- Powers of a fraction and of a pair. -/
@@ -213,7 +214,7 @@ theorem rp_ge_one {R : Rat} (h : 1 ≤ R) : ∀ n, 1 ≤ rp R n
   | 0 => by simp only [rp]; exact Rat.le_refl
   | n + 1 => by
     simp only [rp]; have h1 := rp_ge_one h n
-    have := Rat.mul_le_mul_of_nonneg_left h1 (by grind : (0 : Rat) ≤ R); grind
+    have := yield_product_monotone_in_one_input .weak .second h1 (by grind : (0 : Rat) ≤ R); grind
 
 /-- The lower terms of a monic polynomial, by Horner: c₀ + z(c₁ + z(c₂ + …)). -/
 def hz : List (Rat × Rat) → Rat × Rat → Rat × Rat
@@ -230,7 +231,7 @@ def gb (S R : Rat) : Nat → Rat
 
 theorem gb_nonneg {S R : Rat} (hS : 0 ≤ S) (hR : 0 ≤ R) : ∀ n, 0 ≤ gb S R n
   | 0 => Rat.le_refl
-  | n + 1 => by simp only [gb]; have := Rat.mul_nonneg hR (gb_nonneg hS hR n); grind
+  | n + 1 => by simp only [gb]; have := yield_product_keeps_sign_above_zero .weak hR (gb_nonneg hS hR n); grind
 
 theorem gap_bound {S R : Rat} (hS : 0 ≤ S) (hR : 0 ≤ R) (z : Rat × Rat) (hz2 : size2 z = R * R) :
     ∀ cs : List (Rat × Rat), (∀ c ∈ cs, size2 c ≤ S * S) →
@@ -241,8 +242,8 @@ theorem gap_bound {S R : Rat} (hS : 0 ≤ S) (hR : 0 ≤ R) (z : Rat × Rat) (hz
     have hB := gb_nonneg hS hR cs.length
     have hm : size2 (cmul z (hz cs z)) ≤ (R * gb S R cs.length) * (R * gb S R cs.length) := by
       rw [size2_cmul, hz2]
-      have := Rat.mul_le_mul_of_nonneg_left ih (Rat.mul_nonneg hR hR); grind
-    have := yield_bound_by_triangle hS (Rat.mul_nonneg hR hB) (hc c (List.mem_cons_self ..)) hm
+      have := yield_product_monotone_in_one_input .weak .second ih (yield_product_keeps_sign_above_zero .weak hR hR); grind
+    have := yield_bound_by_triangle hS (yield_product_keeps_sign_above_zero .weak hR hB) (hc c (List.mem_cons_self ..)) hm
     simp only [hz, List.length_cons, gb]; exact this
 
 theorem gb_le {S R : Rat} (hS : 0 ≤ S) (hR : 1 ≤ R) :
@@ -251,8 +252,8 @@ theorem gb_le {S R : Rat} (hS : 0 ≤ S) (hR : 1 ≤ R) :
   | n + 1 => by
     have ih := gb_le hS hR n
     have h1 := rp_ge_one hR n
-    have h2 := Rat.mul_le_mul_of_nonneg_left ih (by grind : (0 : Rat) ≤ R)
-    have h3 := Rat.mul_le_mul_of_nonneg_left h1 (Rat.mul_nonneg (by grind : (0 : Rat) ≤ R) hS)
+    have h2 := yield_product_monotone_in_one_input .weak .second ih (by grind : (0 : Rat) ≤ R)
+    have h3 := yield_product_monotone_in_one_input .weak .second h1 (yield_product_keeps_sign_above_zero .weak (by grind : (0 : Rat) ≤ R) hS)
     simp only [gb, rp]; grind
 
 /-- **The top term wins**: for a monic polynomial of degree n with lower coefficients of size at most S, on a
@@ -269,15 +270,15 @@ theorem top_term_wins {S R : Rat} {cs : List (Rat × Rat)} {z : Rat × Rat} (hS 
   have hRn := rp_ge_one hR cs.length
   rw [size2_cpow, hz2, rp_sq]
   -- R²·|gap|² ≤ (R·B)² ≤ (nS)²·Rⁿ², and 2(nS)²·Rⁿ² < R²·Rⁿ²
-  have e1 := Rat.mul_le_mul_of_nonneg_left hg (Rat.mul_nonneg hR0 hR0)
-  have e2 := mul_le_mul' (Rat.mul_nonneg hR0 hB) (Rat.mul_nonneg hR0 hB) hl hl
-  have hRn2 : (0 : Rat) < rp R cs.length * rp R cs.length := Rat.mul_pos (by grind) (by grind)
-  have e3 := Rat.mul_lt_mul_of_pos_right hbig hRn2
-  have hR2 : (0 : Rat) < R * R := Rat.mul_pos (by grind) (by grind)
+  have e1 := yield_product_monotone_in_one_input .weak .second hg (yield_product_keeps_sign_above_zero .weak hR0 hR0)
+  have e2 := mul_le_mul' (yield_product_keeps_sign_above_zero .weak hR0 hB) (yield_product_keeps_sign_above_zero .weak hR0 hB) hl hl
+  have hRn2 : (0 : Rat) < rp R cs.length * rp R cs.length := yield_product_keeps_sign_above_zero .strict (by grind) (by grind)
+  have e3 := yield_product_monotone_in_one_input .strict .first hbig hRn2
+  have hR2 : (0 : Rat) < R * R := yield_product_keeps_sign_above_zero .strict (by grind) (by grind)
   by_cases hc' : 2 * size2 (hz cs z) < rp R cs.length * rp R cs.length
   · exact hc'
-  · have e4 := Rat.mul_le_mul_of_nonneg_left (show rp R cs.length * rp R cs.length ≤ 2 * size2 (hz cs z) by grind)
-      (Rat.le_of_lt hR2)
+  · have e4 := yield_product_monotone_in_one_input .weak .second (show rp R cs.length * rp R cs.length ≤ 2 * size2 (hz cs z) by grind)
+      (yield_weak_bound_from_strict_bound hR2)
     grind
 
 /-- **The 45° leash**: a gap whose size² is under half the reference's keeps the value within 45° of the
@@ -294,14 +295,14 @@ theorem yield_within_45 {P Q : Rat × Rat} (hP : 0 < size2 P) (h : 2 * size2 (cs
   generalize size2 P = a at *
   generalize dot P (csub Q P) = b at *
   generalize size2 (csub Q P) = c at *
-  have h2 := Rat.mul_lt_mul_of_pos_left h hP
-  have aa := Rat.mul_pos hP hP
+  have h2 := yield_product_monotone_in_one_input .strict .second h hP
+  have aa := yield_product_keeps_sign_above_zero .strict hP hP
   have sq := sq_nonneg (a + 2 * b)
   have hb : 0 < a + b := by
     by_cases hc : 0 < a + b
     · exact hc
     · have hneg : a ≤ -b := by grind
-      have := mul_le_mul' (Rat.le_of_lt hP) (Rat.le_of_lt hP) hneg hneg
+      have := mul_le_mul' (yield_weak_bound_from_strict_bound hP) (yield_weak_bound_from_strict_bound hP) hneg hneg
       grind
   exact ⟨hb, by grind⟩
 

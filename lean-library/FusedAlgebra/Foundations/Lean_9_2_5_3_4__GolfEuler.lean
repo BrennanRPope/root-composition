@@ -13,6 +13,7 @@
 -/
 import FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs
 import FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.ProofGolf.Euler
 
@@ -61,7 +62,7 @@ theorem prod_shift (a n : Nat) : ∀ l : List Nat, (l.map fun x => a * x % n).pr
   | [] => rfl
   | x :: l => by
     simp only [List.map_cons, List.prod_cons, List.length_cons]
-    rw [Nat.mul_mod, prod_shift a n l, Nat.mod_mod, ← Nat.mul_mod, Nat.pow_succ]
+    rw [Nat.mul_mod, prod_shift a n l, Nat.mod_mod, ← Nat.mul_mod, view_as_power_with_one_factor_split_off]
     congr 1; grind
 
 theorem coprime_prod {n : Nat} : ∀ l : List Nat, (∀ x ∈ l, Nat.Coprime n x) → Nat.Coprime n l.prod

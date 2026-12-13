@@ -32,6 +32,7 @@ import FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
+import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Borrowed
 
@@ -150,14 +151,14 @@ theorem guard_off_wall (k : Rat) : Guarded k (fun a => 1 + k * a ≠ 0) := by
 theorem guard_pos_slope (k : Rat) : Guarded k (fun a => 0 < 1 + k * a) := by
   refine ⟨by grind, fun a b ha hb => ?_⟩
   show 0 < 1 + k * circK k a b
-  rw [stretch_compose]; exact Rat.mul_pos ha hb
+  rw [stretch_compose]; exact yield_product_keeps_sign_above_zero .strict ha hb
 
 /-- **yield_chance_range** (was clamp; guard on dial −1): chances stay in [0, 1]; a ∘ b = a + b − ab is the chance of either.
 Mathlib: `unitInterval`. -/
 theorem yield_chance_range : Guarded (-1 : Rat) (fun a => 0 ≤ a ∧ a ≤ 1) := by
   refine ⟨by grind, fun a b ⟨a0, a1⟩ ⟨b0, b1⟩ => ?_⟩
-  have h1 : 0 ≤ (1 - a) * b := Rat.mul_nonneg (by grind) b0
-  have h2 : 0 ≤ (1 - a) * (1 - b) := Rat.mul_nonneg (by grind) (by grind)
+  have h1 : 0 ≤ (1 - a) * b := yield_product_keeps_sign_above_zero .weak (by grind) b0
+  have h2 : 0 ≤ (1 - a) * (1 - b) := yield_product_keeps_sign_above_zero .weak (by grind) (by grind)
   show 0 ≤ circK (-1) a b ∧ circK (-1) a b ≤ 1
   unfold circK; constructor <;> grind
 
@@ -169,9 +170,9 @@ theorem guard_chance : Guarded (-1 : Rat) (fun a => 0 ≤ a ∧ a ≤ 1) := by
     [b₁, b₂] lands in [a₁ ∘ b₁, a₂ ∘ b₂]: one row stands for a whole range. -/
 theorem yield_range {k a₁ a₂ b₁ b₂ : Rat} (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
     circK k a₁ b₁ ≤ circK k a₂ b₂ := by
-  have s1 : a₁ * b₁ ≤ a₁ * b₂ := Rat.mul_le_mul_of_nonneg_left h₂ ha
-  have s2 : a₁ * b₂ ≤ a₂ * b₂ := Rat.mul_le_mul_of_nonneg_right h₁ (by grind)
-  have s3 : k * (a₁ * b₁) ≤ k * (a₂ * b₂) := Rat.mul_le_mul_of_nonneg_left (by grind) hk
+  have s1 : a₁ * b₁ ≤ a₁ * b₂ := yield_product_monotone_in_one_input .weak .second h₂ ha
+  have s2 : a₁ * b₂ ≤ a₂ * b₂ := yield_product_monotone_in_one_input .weak .first h₁ (by grind)
+  have s3 : k * (a₁ * b₁) ≤ k * (a₂ * b₂) := yield_product_monotone_in_one_input .weak .second (by grind) hk
   unfold circK; grind
 
 /-- Old name of `yield_range`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
