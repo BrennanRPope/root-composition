@@ -538,6 +538,7 @@ code	status	path	title	also_at	fit
 9.2.5.4.20	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_20__chain-rule	The chain rule (substitution) on number curves; e^(−u^q) as a curve; ∫₀^X q u^(q−1) e^(−u^q) du = 1 − e^(−X^q)		
 9.2.5.4.21	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_21__gamma-at-fractions	Γ at fractions: Γ(p/q) = q ∫₀^∞ u^(p−1) e^(−u^q) du out to infinity, for every fraction; q = 1 gives n!		
 9.2.5.4.22	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_22__gamma-step	Γ(s + 1) = s · Γ(s) at every fraction s = p/q, by parts out to infinity; new candidate move for areas out to infinity		
+9.2.5.4.23	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_23__gamma-same-fraction	Γ(kp/kq) = Γ(p/q): Gamma depends only on the fraction, by u = v^k term by term; new candidate move for matching rises		
 9.2.5.5	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_5__lean-wrappers	Lean wrappers: the six most-called Lean facts in the proof language (signs of products, order under multiplying, inverses, powers) under RCL names, merged by setting		
 9.3.1	O	topics/9__reviews/9_3_1__known-vs-new	already known vs new here, a running tally (Nov 28): 65 known, 31 new here, 31 unsure (127 items). What		
 9.3.2	O	topics/9__reviews/9_3_2__closed-leads-revisit	Closed leads, re-judged with the fuller theory		

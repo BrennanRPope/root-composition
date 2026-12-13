@@ -66,6 +66,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules
 import FusedAlgebra.Foundations.Lean_9_2_5_4_20__ChainRule
 import FusedAlgebra.Foundations.Lean_9_2_5_4_21__GammaAtFractions
 import FusedAlgebra.Foundations.Lean_9_2_5_4_22__GammaStep
+import FusedAlgebra.Foundations.Lean_9_2_5_4_23__GammaSameFraction
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Euler
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano

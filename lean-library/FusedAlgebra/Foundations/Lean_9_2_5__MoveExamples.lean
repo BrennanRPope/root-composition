@@ -58,6 +58,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
 import FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules
 import FusedAlgebra.Foundations.Lean_9_2_5_4_20__ChainRule
 import FusedAlgebra.Foundations.Lean_9_2_5_4_22__GammaStep
+import FusedAlgebra.Foundations.Lean_9_2_5_4_23__GammaSameFraction
 
 namespace Moves.Examples
 
@@ -429,5 +430,15 @@ example (n Q : Nat) : (Moves.Limits.GammaFractions.fracOutward (n + Q + 1) Q).to
     Moves.Limits.Bracket.scale (Moves.Limits.GammaStep.frac n Q) (Moves.Limits.GammaFractions.fracOutward n Q).toInfinity :=
   Moves.Limits.GammaStep.yield_area_to_infinity_equal_by_shrinking_bound _ _ (Moves.Limits.GammaStep.stepBound n Q)
     (Moves.Limits.GammaStep.stepBound_small n Q) (fun j => Moves.Limits.GammaStep.fracArea_step_within n Q j)
+
+-- move: yield area equal scaled area by matching rises | query | candidate | Moves.Limits.GammaSameFraction.yield_area_equal_scaled_area_by_matching_rises
+-- (used on page 9.2.5.4.23 for u = v^k: area out to Y for kp/kq is 1/k of the area out to Y^k for p/q)
+example {a b a' b' : Rat} (c : Moves.Limits.NumberCurves.NumberCurve a b)
+    (d : Moves.Limits.NumberCurves.NumberCurve a' b') (hab : a ≤ b) (hab' : a' ≤ b') (r : Rat) (hr : 0 ≤ r)
+    (F G : Nat → Rat → Rat) (hF : ∀ k, Moves.Limits.Gamma.CloseAntiderivative (F k) (c.approx k) a b)
+    (hG : ∀ k, Moves.Limits.Gamma.CloseAntiderivative (G k) (d.approx k) a' b')
+    (hFG : ∀ k, G k b' - G k a' = r * (F k b - F k a)) :
+    d.area hab' ≈ Moves.Limits.Bracket.scale r (c.area hab) :=
+  Moves.Limits.GammaSameFraction.yield_area_equal_scaled_area_by_matching_rises c d hab hab' r hr F G hF hG hFG
 
 end Moves.Examples
