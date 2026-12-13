@@ -1,6 +1,7 @@
-# Proposal: AXIOMS.md section 2.3 over fractions (waits for Brennan's yes)
+# Proposal: AXIOMS.md section 2.3 over fractions (adopted Dec 13, 2026)
 
-Status: a proposal only. AXIOMS.md is not changed. The octonion work owns edits to section 2.3; this note is for the
+Status: adopted. Brennan, Dec 13, 2026: "Reword it"; AXIOMS.md 2.3 now carries this wording (see
+[AXIOM-CHANGELOG.md](../../../../docs/AXIOM-CHANGELOG.md), Dec 13). The text below is the proposal as written on Dec 8. The octonion work owns edits to section 2.3; this note is for the
 coordinator and Brennan.
 
 **What 2.3 says now (C115):** a move u with u² = p·u + q puts the operation in the complex plane if Δ = p² + 4q is

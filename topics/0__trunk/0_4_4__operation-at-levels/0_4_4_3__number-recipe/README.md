@@ -6,7 +6,7 @@ Brennan, Dec 8, 2026 (math channel): "And I'm interested in understanding how to
 Then "Build the recipe", "And I'm wondering if we can see the full landscape of possible numbering systems", and
 the hunch: "It feels like we should be able to build all of them." (docs/INTUITIONS.md, Dec 8.)
 
-*Brought onto main Dec 13, 2026, from its Dec 8 branch, unchanged. The wording change it proposes for [AXIOMS.md](../../../../docs/AXIOMS.md) section 2.3 ([proposal](proposal_2_3.md)) still waits for Brennan's yes.*
+*Brought onto main Dec 13, 2026, from its Dec 8 branch, unchanged. The wording change it proposes for [AXIOMS.md](../../../../docs/AXIOMS.md) section 2.3 ([proposal](proposal_2_3.md)) went in the same day (Brennan, Dec 13: "Reword it").*
 
 ## The result first
 
