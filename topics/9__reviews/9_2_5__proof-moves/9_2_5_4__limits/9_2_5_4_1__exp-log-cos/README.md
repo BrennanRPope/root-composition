@@ -35,8 +35,8 @@ slow. Two shapes of series cover all three:
 | log(1 + x) | 0 ≤ x ≤ 1 | log(1 + x) ≤ x (`log_one_add_le`, bound move); x − x²/2 ≤ log(1 + x) (`sub_half_sq_le_log_one_add`, floor move); 0.4054 ≤ log 1.5 ≤ 0.4055 (`log_three_halves_four_places`) |
 | cos t | every fraction t | 1 − t²/2 ≤ cos t ≤ 1 − t²/2 + t⁴/24 for t² ≤ 2 (`cos_squeeze`); 0.5403 ≤ cos 1 ≤ 0.5404 (`cos_one_four_places`); −0.9900 ≤ cos 3 ≤ −0.9899 (`cos_three_four_places`, past t² = 2) |
 
-Every bound here is **yield bound of limit by every cut** or **yield floor of limit by every cut** (page 9.2.5.4) on a
-cut that Leibniz's estimate (**yield alternating tail between zero and first term**) or a plain sum bounds. No new
+Every bound here is **yield bound of limit by every lower bracket end** or **yield floor of limit by every upper bracket end** (page 9.2.5.4) on a
+cut that Leibniz's estimate (**yield alternating sum between zero and first term**) or a plain sum bounds. No new
 move was needed, which is the point: the two limit moves carried all of it.
 
 The shared pieces in the file: `ofAlternating` (an alternating series as a number), `ofAlternatingFrom` (the same,

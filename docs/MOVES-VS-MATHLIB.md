@@ -26,8 +26,18 @@ merge into general moves with open parameters (below).
 
 **Done (Dec 12, 2026, his word: "Drop those that you choose"; then "You might need to rework the proofs already built
 in our moves").** 39 moves are dropped from the register. Four marked drop are kept after all, because each sits in an
-open merge proposal below and dropping it would settle that merge without him: yield range (proposal 4), is end peaked
+open merge proposal below and dropping it would settle that merge without him: yield composition monotone in both inputs (proposal 4), is end peaked
 and yield bound by end (proposals 2 and 3), and yield crossing (proposal 6). The register now holds 51 moves.
+
+**Settled (Dec 12 to 13, 2026, his review, one proposal at a time).** Proposal 1 merged ("Merge them") as **yield
+weighted average on same side of line**; proposals 2 and 3 merged as **is unimodal** (peak or valley setting) and
+**yield bound by unimodal maximum**; proposal 4 not merged ("Keep both as they are"; the two do different things:
+one is monotonicity, the other keeps [0, 1] on dial −1), and yield range was renamed **yield composition monotone in
+both inputs**, a veneer over `gcongr`; proposal 5 not merged ("Keep them apart"); proposal 6: yield crossing kept as
+its own move, renamed **yield zero crossing witness** and rebuilt on yield minimum witness ("Keep it, renamed");
+proposal 7: kept for powers only until a second curve uses it ("Keep it for powers"). Also merged: yield equal by
+shared point at every step into **yield equal by close points at every step**, as its gap-zero setting. The register
+holds 48 moves after the review.
 Core Lean has no Mathlib, so a dropped move's lemma stays in the library as an ordinary lemma, marked "Not an RCL
 move" with Mathlib's name in its doc comment. Lemmas that carried a `yield_` or `is_` name (the names RCL keeps for
 moves) were renamed to plain descriptive names: `yield_fits` is gone (core Lean's `List.Nodup.length_le_of_subset`
@@ -87,7 +97,7 @@ itself.
 | yield link factor | duplicate | `List.dvd_prod`, `Finset.dvd_prod_of_mem` | **drop** | It is `List.dvd_prod` after the slope; nothing to add. |
 | yield off seam | duplicate | `Nat.ModEq`, the `omega` tactic | **drop** | `omega` proves it outright. |
 | yield minimum witness | duplicate | `Nat.find`, `Nat.find_min` | **keep as veneer** | Promoted and approved by name; the witness family; cites `Nat.find`. |
-| yield climb as power | duplicate | `add_pow_char`, `ZMod.pow_card` | **keep as veneer** | It reads the climb (the operation's power) as the Frobenius; cites `add_pow_char`. |
+| yield equal composition power and power mod prime | duplicate | `add_pow_char`, `ZMod.pow_card` | **keep as veneer** | It reads the climb (the operation's power) as the Frobenius; cites `add_pow_char`. |
 | yield prime divides combination count | duplicate | `Nat.Prime.dvd_choose_self` | **keep as veneer** | Name approved by him; cites Mathlib's. |
 | yield lone step witness | duplicate | `Nat.chineseRemainder` | **drop** | Mathlib's Chinese remainder is the name everyone knows. |
 | yield fills | duplicate | `Finset.eq_of_subset_of_card_le` | **drop** | Mathlib's name says it. |
@@ -121,7 +131,7 @@ itself.
 | yield chance range | wrapper | `unitInterval` | **keep as veneer** | The dial −1 reading of chances (see the merge proposals). |
 | scan | wrapper | `List.scanl` | **drop** | Same thing. |
 | is on wall | wrapper | `List.prod_eq_zero_iff` | **keep as veneer** | The wall is the operation's own word. |
-| yield range | wrapper | `mul_le_mul`, the `gcongr` tactic | **drop** | `gcongr` does it (see the merge proposals). |
+| yield composition monotone in both inputs | wrapper | `mul_le_mul`, the `gcongr` tactic | **drop** | `gcongr` does it (see the merge proposals). |
 | halve | wrapper | `pow_mul` | **drop** | Mathlib's name is clear. |
 | decline | wrapper | `Option` (core Lean) | **drop** | Fold into defer. |
 | slide | wrapper | `compose_apply` rearranged | **drop** | Fold into lift's fact. |
@@ -131,10 +141,10 @@ itself.
 | differentiate | wrapper | `Polynomial.derivative`, `Polynomial.taylor` | **drop** | Mathlib's names are standard. |
 | yield bound by line | wrapper | `ConvexOn.map_sum_le` | **keep as veneer** | A line floor needs no convexity; see the merge proposals. |
 | yield period divides size | wrapper | `MulAction.card_orbit_mul_card_stabilizer_eq_card_group`, `Function.minimalPeriod` | **keep as veneer** | Promoted and approved by name. |
-| yield above tangent | wrapper | `one_add_mul_le_pow` (Bernoulli) | **keep as veneer** | The tangent picture; cites Bernoulli. |
-| yield alternating tail between zero and first term | wrapper | `Antitone.alternating_series_le_tendsto` (infinite form only) | **keep as veneer** | Mathlib has only the infinite form; Lee–Yang needs the finite one over fractions. |
+| yield power curve above tangent line | wrapper | `one_add_mul_le_pow` (Bernoulli) | **keep as veneer** | The tangent picture; cites Bernoulli. |
+| yield alternating sum between zero and first term | wrapper | `Antitone.alternating_series_le_tendsto` (infinite form only) | **keep as veneer** | Mathlib has only the infinite form; Lee–Yang needs the finite one over fractions. |
 
-Kept as veneers (25): view as mirrored, yield bound by discriminant, descent, yield bound by triangle, yield minimum witness, yield climb as power, yield prime divides combination count, yield diagonal missing row witness, yield shared hole witness pair, read, stretch, turn, climb, by_lines (tactic), by_slopes (tactic), moves_normalize (tactic), set the stretch aside, GROUP BY, yield chance range, is on wall, yield bound by hull, yield bound by line, yield period divides size, yield above tangent, yield alternating tail between zero and first term. Each gets its Mathlib name in its doc comment (done in this pass for the
+Kept as veneers (25): view as mirrored, yield bound by discriminant, descent, yield bound by triangle, yield minimum witness, yield equal composition power and power mod prime, yield prime divides combination count, yield diagonal missing row witness, yield shared hole witness pair, read, stretch, turn, climb, by_lines (tactic), by_slopes (tactic), moves_normalize (tactic), set the stretch aside, GROUP BY, yield chance range, is on wall, yield bound by hull, yield bound by line, yield period divides size, yield power curve above tangent line, yield alternating sum between zero and first term. Each gets its Mathlib name in its doc comment (done in this pass for the
 moves whose comment is in the core library).
 
 ## Says more (22)
@@ -183,7 +193,7 @@ Proposals only; the names are his call.
 3. **Bound by the extreme of that shape.** yield bound by peak and yield bound by end, likewise one yield with the
    pattern as the setting. Shape: `yield_bound_by_extreme (pattern)`; returns the bound at the peak or at the ends.
    (Kept apart from 2: a test and a yield are different actions.)
-4. **Keep an interval under composing.** yield range (dial k ≥ 0) and yield chance range (dial −1, chances in
+4. **Keep an interval under composing.** yield composition monotone in both inputs (dial k ≥ 0) and yield chance range (dial −1, chances in
    [0, 1]) are the same action on a different dial and interval. Shape: `yield_composition_keeps_interval (k lo hi :
    R)`; takes a, b in [lo, hi] with the dial's condition; returns a ∘ b in the interval. Settings: chance range is
    k = −1, [0, 1].
@@ -192,7 +202,7 @@ Proposals only; the names are his call.
    from P's. Settings: n = 8 is the octant and 45°; n = 4 is the quarter turn the blend uses.
 6. **Smallest witness.** yield crossing (the first sample above zero) is yield minimum witness with one predicate.
    Shape: keep `yield_minimum_witness (P : Nat → Prop)` and name crossing (P i := f (i + 1) > 0) in its doc comment.
-7. **Above a tangent.** yield above tangent is fixed to the power curve t^(n+1). Shape: `yield_above_tangent
+7. **Above a tangent.** yield power curve above tangent line is fixed to the power curve t^(n+1). Shape: `yield_power_curve_above_tangent_line
    (f slope : R → R) (gap : R → R → R)`; takes f b − (f a + slope a·(b − a)) = gap a b and gap ≥ 0; returns f above
    its tangent. Settings: t^(n+1), whose gap is a square times a sum of powers.
 

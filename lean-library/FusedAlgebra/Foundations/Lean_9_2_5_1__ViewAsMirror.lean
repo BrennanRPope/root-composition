@@ -51,6 +51,8 @@ theorem dotParts_slide : ∀ {n : Nat} (u p : Fin n → Rat) (t : Rat),
       x = 1/2, with a seen as (a, 0) (`view_as_mirrored_half_is_flip`);
     * **swizzle** ((a, b) ↦ (b, a)) is `view_as_mirrored (pairParts 1 (-1)) 0`, the mirror across y = x
       (`view_as_mirrored_diagonal_is_swizzle`).
+    Plain words: Reflect a point across a flat mirror; doing it twice puts the point back.
+    Formal: for a normal nrm : Fin n → Rat and a level c, the reflection of p across the mirror nrm·x = c; it is its own undo and fixes every point of the mirror.
 Mathlib: `Module.reflection` (its own undo: `Module.reflection_reflection`). -/
 def view_as_mirrored {n : Nat} (nrm : Fin n → Rat) (c : Rat) (p : Fin n → Rat) : Fin n → Rat :=
   fun i => p i - 2 * (dotParts nrm p - c) / dotParts nrm nrm * nrm i

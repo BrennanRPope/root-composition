@@ -64,7 +64,7 @@ theorem circK_zero (k v : Int) : circK k v 0 = v := by simp [circK]
 theorem dial_rezero_slope (k : Int) (T : Int → Int) (h : ∀ c v, T (circK k c v) = circK k c (T v))
     (v : Int) : 1 + k * T v = (1 + k * v) * (1 + k * T 0) := by
   -- In moves (9.2.5): the map is a turn by its value at 0 (A above); a turn's slope is the product of slopes.
-  rw [← Moves.stretch_lift, rezero_is_mult (circK k) 0 (circK_zero k) T h v]   -- turn
+  rw [← Moves.stretch_view_as_line, rezero_is_mult (circK k) 0 (circK_zero k) T h v]   -- turn
   exact Moves.stretch_turn k (T 0) v                                          -- lift, compose, stretch
 
 /-! ## D. Misses kept -/

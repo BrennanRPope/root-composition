@@ -33,6 +33,8 @@ open CircleOp CircleOp.Cube Lean.Grind Moves
     axis: k · N = p · M. With p prime and 0 < k < p, k shares nothing with p, so p divides N itself.
     Brennan, Dec 11, 2026: "Let's build it." Renamed on his review the same day (first yield groups of p): it is the
     count N, here the combination count C(p, k), that p divides, not each combination.
+    Plain words: A count that splits into p equal groups, for a prime p, is divisible by p.
+    Formal: for p prime, 0 < k < p and k·N = p·M: p ∣ N (so p ∣ C(p, k)).
 Mathlib: `Nat.Prime.dvd_choose_self`. -/
 theorem yield_prime_divides_combination_count {p k N M : Nat} (hp : IsPrime p) (hk0 : 0 < k) (hkp : k < p) (h : k * N = p * M) :
     p ∣ N :=
@@ -54,26 +56,28 @@ theorem frobenius_by_turn {p : Nat} (hp : IsPrime p) (x : Int) : MEq p ((1 + x) 
 
 /-! ## The candidate move: a prime climb is a power -/
 
-/-- **yield climb as power** (candidate): climb x p times on dial 1, with p prime, and you land where the plain
+/-- **yield equal composition power and power mod prime** (candidate): climb x p times on dial 1, with p prime, and you land where the plain
     p-th power lands, mod p. The climb's stretch is (1 + x)ᵖ (climb), and the p-cube keeps only its two end corners
     mod p (`frobenius`). SQL reading: a recursive query run p times returns, mod p, what `POWER(x, p)` returns.
+    Plain words: Composing a number with itself p times on dial 1, for a prime p, lands on its p-th power once you only keep remainders mod p.
+    Formal: for p prime and x : Int, wpow 1 x p ≡ x^p (mod p).
 Mathlib: `add_pow_char`, `ZMod.pow_card`. -/
-theorem yield_climb_as_power {p : Nat} (hp : IsPrime p) (x : Int) : MEq p (wpow 1 x p) (x ^ p) := by
-  have h : 1 + 1 * wpow 1 x p = (1 + 1 * x) ^ p := by rw [← stretch_lift, lift_climb, stretch_climb]
+theorem yield_equal_composition_power_and_power_mod_prime {p : Nat} (hp : IsPrime p) (x : Int) : MEq p (wpow 1 x p) (x ^ p) := by
+  have h : 1 + 1 * wpow 1 x p = (1 + 1 * x) ^ p := by rw [← stretch_view_as_line, view_as_line_climb, stretch_climb]
   obtain ⟨c, hc⟩ := frobenius_by_turn hp x
   exact ⟨c, by simp only [Int.one_mul] at h; omega⟩
 
 /-! ## The golf: Fermat's little theorem -/
 
 /-- **Fermat's little theorem**, in moves: aᵖ ≡ a mod p. Walk up the ones on dial 0; at each step, (1 + a)ᵖ is one
-    more than the climb of a (climb), the climb is aᵖ mod p (yield climb as power), and aᵖ is a by the walk so far. -/
+    more than the climb of a (climb), the climb is aᵖ mod p (yield equal composition power and power mod prime), and aᵖ is a by the walk so far. -/
 theorem little_fermat {p : Nat} (hp : IsPrime p) : ∀ a : Nat, MEq p ((a : Int) ^ p) a
   | 0 => ⟨0, by rw [Int.natCast_zero, Int.zero_pow (by have := hp.1; omega)]; rfl⟩
   | a + 1 => by
-    have h : 1 + 1 * wpow 1 (a : Int) p = (1 + 1 * (a : Int)) ^ p := by rw [← stretch_lift, lift_climb, stretch_climb]
+    have h : 1 + 1 * wpow 1 (a : Int) p = (1 + 1 * (a : Int)) ^ p := by rw [← stretch_view_as_line, view_as_line_climb, stretch_climb]
     simp only [Int.one_mul] at h
     rw [show ((a + 1 : Nat) : Int) = 1 + a by push_cast; grind, ← h]
-    exact MEq.add (MEq.refl _ 1) (MEq.trans (yield_climb_as_power hp a) (little_fermat hp a))
+    exact MEq.add (MEq.refl _ 1) (MEq.trans (yield_equal_composition_power_and_power_mod_prime hp a) (little_fermat hp a))
 
 /-! ## Examples: p = 5 -/
 

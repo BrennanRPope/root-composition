@@ -359,24 +359,8 @@ theorem expSum_holds_in_exp (x : Rat) (m : Nat) : ∃ N0, ∀ N, N0 ≤ N → (e
     · rw [h, ← hi_eq]
       exact ⟨B.lo_le_hi_any m n, B.hi_anti hmn⟩
 
-/-! ## The move: equal by close points -/
-
-/-- **yield equal by close points at every step** (candidate move, query level): two limits are equal when at every
-    step, for every ε > 0, each has a point inside its cut and the two points are within ε. A shared point (ε = 0)
-    is the special case `yield_equal_by_shared_point_at_every_step`. -/
-theorem yield_equal_by_close_points_at_every_step (x y : Bracket)
-    (h : ∀ n (ε : Rat), 0 < ε → ∃ p q, x.Holds n p ∧ y.Holds n q ∧ p ≤ q + ε ∧ q ≤ p + ε) : x ≈ y := by
-  constructor
-  · intro n
-    by_cases hc : x.lo n ≤ y.hi n
-    · exact hc
-    · obtain ⟨p, q, hp, hq, h1, _⟩ := h n ((x.lo n - y.hi n) / 2) (by grind)
-      have := hp.1; have := hq.2; grind
-  · intro n
-    by_cases hc : y.lo n ≤ x.hi n
-    · exact hc
-    · obtain ⟨p, q, hp, hq, _, h2⟩ := h n ((y.lo n - x.hi n) / 2) (by grind)
-      have := hp.2; have := hq.1; grind
+/-! The move *yield equal by close points at every step* lives in the Equality file (Bracket namespace), with
+  *yield equal by shared point at every step* as its gap-zero setting (Dec 13, 2026 move review). -/
 
 /-! ## The series product -/
 

@@ -5,7 +5,7 @@
 ## What this is
 
 The first bounds hole: numbers that are not negative multiply to at most their mean to the power of how many there
-are. It brings one new candidate move, **yield above tangent** (a power curve sits above its tangent line), the first
+are. It brings one new candidate move, **yield power curve above tangent line** (a power curve sits above its tangent line), the first
 move in the set aimed at size bounds instead of counting. Status: working. Parent:
 [9.2.5.3 Proof golf](../README.md). Lean:
 [`Lean_9_2_5_3_12__GolfAMGM.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_12__GolfAMGM.lean),
@@ -27,9 +27,9 @@ a²·x = 50, and the curve is higher there (b³ = 64). The red gap is what the m
 
 ## The proof in moves
 
-1. **yield above tangent** (new candidate): for a, b not negative, a^n·((n+1)·b − n·a) ≤ b^(n+1). The left side is
+1. **yield power curve above tangent line** (new candidate): for a, b not negative, a^n·((n+1)·b − n·a) ≤ b^(n+1). The left side is
    the tangent line of t^(n+1) at a, read at b. One induction: each step adds (n+1)·a^n·(b − a)², a square times
-   something not negative (`yield_above_tangent`). This is Bernoulli's inequality in tangent form.
+   something not negative (`yield_power_curve_above_tangent_line`). This is Bernoulli's inequality in tangent form.
 2. **one number joins**: a list with mean a and length n gets a new number x; the new mean is b. Then
    (n+1)·b − n·a = x exactly, so the move reads a^n·x ≤ b^(n+1).
 3. The old list's product is at most a^n (the step before), so the product with x is at most a^n·x ≤ b^(n+1)
@@ -39,7 +39,7 @@ a²·x = 50, and the curve is higher there (b³ = 64). The red gap is what the m
 
 | Piece | Lines |
 |---|---|
-| `yield_above_tangent` (the new move) | 6 |
+| `yield_power_curve_above_tangent_line` (the new move) | 6 |
 | `am_gm` (the proof) | 10 |
 | `mean`, `sum_nonneg`, `mean_nonneg` (housekeeping) | 9 |
 
@@ -48,10 +48,10 @@ in moves on the [showcase](../../9_2_5_2__showcase/README.md) (by the discrimina
 
 ## What it means for the moves
 
-- **yield above tangent** is a candidate with one use. It is the bound form of convexity for powers: a curve that
+- **yield power curve above tangent line** is a candidate with one use. It is the bound form of convexity for powers: a curve that
   bends up sits above every tangent line. The same pattern (curve above its tangent, the gap a square) is what
   Laplace-type and Stirling-type estimates lean on, so it is a first step toward the Lee–Yang size bounds. It
-  differs from **yield bound by line** (Jensen's page): that move averages points that already sit above a line;
+  differs from **yield bound by line** (Jensen's page; since Dec 13, 2026 a setting of yield weighted average on same side of line): that move averages points that already sit above a line;
   this one proves that the power curve does.
 
 ## The journey
@@ -69,7 +69,7 @@ in moves on the [showcase](../../9_2_5_2__showcase/README.md) (by the discrimina
 
 - The numbers are fractions that are not negative (needed: with a negative number the product can exceed the mean's
   power).
-- `yield_above_tangent` needs a, b not negative.
+- `yield_power_curve_above_tangent_line` needs a, b not negative.
 - Nothing is checked only numerically; `figures.py` re-checks the identity and the bound on sample lists in exact
   fractions for the picture.
 

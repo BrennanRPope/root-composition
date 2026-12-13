@@ -34,7 +34,7 @@ def climbC (t : Rat) : Nat → Rat × Rat
 
 /-- **The stretches multiply.** Move chain: split's stretch part (`size2_cmul`) at each step, unwrapped
 along the climb, then read as the climb of t² on dial 1 (`stretch_climb`). -/
-theorem euler_size (t : Rat) (n : Nat) : size2 (climbC t n) = stretch (Aff.iter (lift 1 (t * t)) n) := by
+theorem euler_size (t : Rat) (n : Nat) : size2 (climbC t n) = stretch (Aff.iter (view_as_line 1 (t * t)) n) := by
   rw [stretch_climb]
   induction n with
   | zero => simp only [climbC, size2, Rat.pow_zero]; grind

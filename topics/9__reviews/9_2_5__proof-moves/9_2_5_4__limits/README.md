@@ -55,8 +55,8 @@ is to prove that piece in Mathlib on the Mac and keep the bracket version as its
 
 | Move | Interface | Familiar name |
 |---|---|---|
-| **yield bound of limit by every cut** | takes a number x and a fraction q with x.lo n ≤ q for every n; returns x ≤ q | a limit keeps a bound every term keeps (Mathlib `le_of_tendsto'`, `ciSup_le`) |
-| **yield floor of limit by every cut** | takes a number x and a fraction q with q ≤ x.hi n for every n; returns q ≤ x | a limit keeps a floor every term keeps (Mathlib `ge_of_tendsto'`, `le_ciInf`) |
+| **yield bound of limit by every lower bracket end** | takes a number x and a fraction q with x.lo n ≤ q for every n; returns x ≤ q | a limit keeps a bound every term keeps (Mathlib `le_of_tendsto'`, `ciSup_le`) |
+| **yield floor of limit by every upper bracket end** | takes a number x and a fraction q with q ≤ x.hi n for every n; returns q ≤ x | a limit keeps a floor every term keeps (Mathlib `ge_of_tendsto'`, `le_ciInf`) |
 
 Each is one line, and that is the point: once a number is its brackets, a bound on every cut is a bound on the
 number. This is the step the bounds round was missing ("every finite cut" to "the function"). They are the same
@@ -71,8 +71,8 @@ u N = s N + 1/(N!·N) comes down, and every staircase sits under every u N. Here
 
 | Result | How | Lean |
 |---|---|---|
-| e ≤ 3 | yield bound of limit by every cut, from s N < 3 | `e_le_three` |
-| (1 + 1/n)ⁿ ≤ e for every n ≥ 1 | yield floor of limit by every cut, from the staircase under every u N | `stair_le_e` |
+| e ≤ 3 | yield bound of limit by every lower bracket end, from s N < 3 | `e_le_three` |
+| (1 + 1/n)ⁿ ≤ e for every n ≥ 1 | yield floor of limit by every upper bracket end, from the staircase under every u N | `stair_le_e` |
 | 2.7182818 ≤ e ≤ 2.7182819 | one move each way, plus a kernel check of s 10 and u 10 | `e_seven_places` |
 
 Page 0.3.1 said: "core Lean has no real numbers or limits. The last step, 'so the staircase and the sums close on one

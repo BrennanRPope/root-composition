@@ -91,7 +91,10 @@ theorem oct_mul {a b : Rat × Rat} (ha : NZ a) (hb : NZ b) :
 
 /-- **Turns add when you multiply** (new candidate `yield_turns_add`): walking round a closed loop, the product of
     two moving arrows turns as many times as the two arrows together. Each arrow's eighths must step at most one
-    eighth at a time; the product needs no fineness of its own. -/
+    eighth at a time; the product needs no fineness of its own.
+    Plain words: Multiply two moving arrows round a loop, and the product turns as many times as the two arrows together.
+    Formal: for nonzero arrows a, b whose eighth-readings are fine (step at most one eighth), turnSum 8 n (reading (a·b)) = turnSum 8 n (reading a) + turnSum 8 n (reading b).
+  -/
 theorem yield_turns_add {n : Nat} {a b : Nat → Rat × Rat} (ha : ∀ i < n, NZ (a i)) (hb : ∀ i < n, NZ (b i))
     (fa : Fine 8 n (reading a)) (fb : Fine 8 n (reading b)) :
     turnSum 8 n (reading (fun i => cmul (a i) (b i))) = turnSum 8 n (reading a) + turnSum 8 n (reading b) := by
@@ -161,7 +164,10 @@ theorem turns_count_roots {n : Nat} (z : Nat → Rat × Rat) : ∀ l : List (Rat
 /-- **Rouché, counting zeros** (candidate move `yield zero count by leash`; Brennan, Dec 11: "Yes." to recording
     "compare with a simpler polynomial and borrow its zero count" as a move). Two monic polynomials given by their roots, a simple loop that misses all roots and
     is sampled finely enough, and the leash 2·|f − g|² < |g|² at every sample: f and g have the same number of roots
-    inside the loop. -/
+    inside the loop.
+    Plain words: If a simpler polynomial stays close to yours all the way round a loop, the two have the same number of roots inside it.
+    Formal: for monic f, g given by their roots, a loop z sampled finely enough that misses every root, and 2·|f − g|² < |g|² at every sample: f and g wind round the same number of times, so they have the same number of roots inside (Rouché).
+  -/
 theorem yield_zero_count_by_leash {n : Nat} {z : Nat → Rat × Rat} {lf lg : List (Rat × Rat)}
     (hFf : FineCurve n (fun i => P lf (z i))) (hFg : FineCurve n (fun i => P lg (z i)))
     (hL : ∀ i < n, 2 * size2 (csub (P lf (z i)) (P lg (z i))) < size2 (P lg (z i)))

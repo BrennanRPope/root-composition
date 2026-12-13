@@ -33,8 +33,8 @@ xy = (x + a)(y + b) − a·y − b·x − ab.
 | fractions agree | `add_ofRat`, `scale_ofRat`, `mul_ofRat` | adding or multiplying fractions as numbers gives the usual answer (any signs) |
 | first uses | `one_add_sq_le_exp_mul_exp`, `exp_one_sq_three_places`, `exp_mul_exp_neg_near_one` | (1 + x)² ≤ eˣ · eˣ for x ≥ 0; 7.389 ≤ e · e ≤ 7.390; 0.999 ≤ e · exp(−1) ≤ 1.001 |
 
-No new move was needed. The first uses each end in **yield bound of limit by every cut** or **yield floor of limit by
-every cut** (page 9.2.5.4), with the order facts carrying the bound through the sum or product. The arithmetic itself
+No new move was needed. The first uses each end in **yield bound of limit by every lower bracket end** or **yield floor of limit by
+every upper bracket end** (page 9.2.5.4), with the order facts carrying the bound through the sum or product. The arithmetic itself
 is building steps, not moves: Mathlib has the same facts (`Filter.Tendsto.add`, `Filter.Tendsto.mul`), so by the move
 set 2.0 rule they stay plain definitions and lemmas.
 

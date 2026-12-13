@@ -99,6 +99,8 @@ theorem layers_cons (k a : R) (l : List R) :
   rw [step, layers0_succ]; grind
 
 /-- **GROUP BY**: a chain is its layers, the products of each size weighted by k^(size − 1).
+    Plain words: A long chain of compositions splits into layers: the single numbers, then all products of two, of three, and so on.
+    Formal: chain k l = layers k l l.length, layer j being the sum of the j-fold products of l weighted by k^(j − 1).
 Mathlib: `Finset.prod_one_add`. -/
 theorem chain_groupBy (k : R) (l : List R) : chain k l = layers k l l.length := by
   induction l with
@@ -138,7 +140,10 @@ theorem order_gap_cross (f g : Aff R) :
     (Aff.comp f g).b - (Aff.comp g f).b = cross (arrow f) (arrow g) := by
   rw [order_gap]; rfl
 
-/-- **swap across**: f after g is g after f, then a shift by their cross product. -/
+/-- **swap across**: f after g is g after f, then a shift by their cross product.
+    Plain words: Two lines composed in either order differ only by a shift, and the shift is the cross product of their arrows.
+    Formal: for f, g : Aff R, f ⊚ g = (shift by cross (arrow f) (arrow g)) ⊚ (g ⊚ f), the shift being the line ⟨1, cross⟩.
+  -/
 theorem swap_across (f g : Aff R) :
     Aff.comp f g = Aff.comp ⟨1, cross (arrow f) (arrow g)⟩ (Aff.comp g f) := by
   unfold Aff.comp cross arrow; apply Aff.ext' <;> simp only <;> grind
@@ -162,6 +167,8 @@ theorem order_gap_dials' (k₁ k₂ a b : R) :
 theorem cross_swap (u v : R × R) : cross v u = -cross u v := by unfold cross; grind
 
 /-- Two lines commute exactly when the cross product of their arrows is 0.
+    Plain words: Test whether two lines give the same result in either order: they do exactly when their cross product is zero.
+    Formal: f ⊚ g = g ⊚ f ↔ cross (arrow f) (arrow g) = 0.
 Mathlib: `Commute` (generic; ours is the cross-product test). -/
 theorem is_commuting (f g : Aff R) :
     Aff.comp f g = Aff.comp g f ↔ cross (arrow f) (arrow g) = 0 := by

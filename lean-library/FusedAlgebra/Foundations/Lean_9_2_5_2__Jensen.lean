@@ -8,8 +8,8 @@
   The picture. A bowl-shaped curve has a straight line touching it at the average point and lying under it
   everywhere else. Averaging can't lift a point above the curve's floor: each value of φ sits on or above the line,
   so their weighted average sits on or above the line's average, and the line's average is the line at the average
-  point. Together that is the hull move with a slanted floor (`yield_bound_by_line`, new candidate, built from
-  `yield_bound_by_hull_below` and `wsum_line`). So the average of φ is at least φ of the average.
+  point. Together that is **yield weighted average on same side of line** with a slanted floor (its line setting,
+  `yield_bound_by_line`). So the average of φ is at least φ of the average.
 
   Assumption choice: convexity is taken as "a line under the curve at the average point" (a supporting line), not
   the chord form; for convex functions on an interval the two agree, but getting the line from chords needs a limit
@@ -22,41 +22,12 @@ import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 namespace Moves.Jensen
 open Lean.Grind Moves.Curves
 
-/-- Apply φ to every value, keeping the weights. -/
-def mapv (φ : Rat → Rat) (l : List (Rat × Rat)) : List (Rat × Rat) := l.map (fun q => (q.1, φ q.2))
-
-/-- **The line's average is the line at the average**: a weighted sum of y = s·x + b is s times the weighted sum
-    of x plus b times the total weight. -/
-theorem wsum_line (s b : Rat) : ∀ l : List (Rat × Rat), wsum (mapv (fun x => s * x + b) l) = s * wsum l + b * wtot l
-  | [] => by simp only [mapv, List.map, wsum, wtot]; grind
-  | q :: l => by
-    have ih := wsum_line s b l
-    simp only [mapv, List.map, wsum, wtot] at *; rw [ih]; grind
-
-theorem wsum_sub (φ ψ : Rat → Rat) : ∀ l : List (Rat × Rat),
-    wsum (mapv (fun x => φ x - ψ x) l) = wsum (mapv φ l) - wsum (mapv ψ l)
-  | [] => by simp only [mapv, List.map, wsum]; grind
-  | q :: l => by
-    have ih := wsum_sub φ ψ l
-    simp only [mapv, List.map, wsum] at *; rw [ih]; grind
-
-theorem wtot_mapv (φ : Rat → Rat) : ∀ l : List (Rat × Rat), wtot (mapv φ l) = wtot l
-  | [] => rfl
-  | q :: l => by simp only [mapv, List.map, wtot] at *; rw [← wtot_mapv φ l]; rfl
-
-/-- **Bound by a line** (new candidate): the hull move with a slanted floor. If every point (x, φ x) sits on or above
-    the line y = s·x + b, the weighted average point does too. Proved as the hull move on the heights above the
-    line, plus the line's average.
-Mathlib: `ConvexOn.map_sum_le` (Jensen; a line needs no convexity). -/
+/-- The line setting of **yield weighted average on same side of line** (was the candidate yield bound by line, merged
+    Dec 13, 2026, Brennan: "Merge them"): if every point (x, φ x) sits on or above the line y = s·x + b, the weighted
+    average point does too. Mathlib: `ConvexOn.map_sum_le` (Jensen; a line needs no convexity). -/
 theorem yield_bound_by_line (φ : Rat → Rat) (s b : Rat) (l : List (Rat × Rat)) (hw : ∀ q ∈ l, 0 ≤ q.1)
-    (h : ∀ q ∈ l, s * q.2 + b ≤ φ q.2) : s * wsum l + b * wtot l ≤ wsum (mapv φ l) := by
-  have k := yield_bound_by_hull_below 0 (mapv (fun x => φ x - (s * x + b)) l) (by
-    intro q hq
-    simp only [mapv, List.mem_map] at hq
-    obtain ⟨r, hr, rfl⟩ := hq
-    exact ⟨hw r hr, by have := h r hr; dsimp only; grind⟩)
-  rw [wsum_sub, wsum_line, wtot_mapv] at k
-  grind
+    (h : ∀ q ∈ l, s * q.2 + b ≤ φ q.2) : s * wsum l + b * wtot l ≤ wsum (mapv φ l) :=
+  yield_weighted_average_on_same_side_of_line .above φ s b l hw h
 
 /-- **Jensen's inequality, by a line under the curve**: if the line y = φ(m) + s·(x − m) touches φ at the average m
     and stays under it, the average of φ is at least φ of the average. -/

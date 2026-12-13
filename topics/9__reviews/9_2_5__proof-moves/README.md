@@ -2,7 +2,7 @@
 
 **Tree [9.2.5-W](../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave
 
-> **Names:** lift, turn, climb, stretch and read are used here as proof moves; some also mean other things in the
+> **Names:** view as line (was lift), turn, climb and stretch are used here as proof moves; some also mean other things in the
 > repo (4.4.20's turn and climb, 6.2.9.1's stretch of an error). [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md)
 > says which meaning is in play.
 
@@ -50,19 +50,19 @@ every dial.*
 
 | Move | What it is, in pictures | Lean |
 |---|---|---|
-| **lift** | the element a becomes the line y = (1 + k·a)·x + a | `lift` |
-| **compose** | composing elements is composing their lines | `lift_compose` |
-| **read** | a line's intercept gives the element back; equal lines mean equal elements | `read_lift`, `by_lift` |
+| **view as line** (was lift, renamed Dec 13, 2026: "Use view as line") | the element a becomes the line y = (1 + k·a)·x + a | `view_as_line` |
+| **compose** | composing elements is composing their lines | `view_as_line_compose` |
+| **by lift** | equal lines mean equal elements; the line's intercept gives the element back (the move read was dropped Dec 13, 2026: "Drop read"; proofs read `.b`, the line at 0) | `by_lift`, `view_as_line_intercept` |
 | **stretch** | a line's slope; composing lines multiplies slopes | `stretch_comp`, `stretch_compose` |
 | **regroup** | brackets don't matter: lines compose as maps | `regroup` |
 | **swap** | order doesn't matter, on one dial | `swap`, `swap_middle` |
-| **collapse** | 0 is the line y = x, which does nothing | `lift_zero`, `collapse_left` |
+| **collapse** | 0 is the line y = x, which does nothing | `view_as_line_zero`, `collapse_left` |
 | **squash** (now **is undo**) | a′ undoes a when their lines compose to y = x | `is_undo` (was `undoes_iff`) |
-| **turn** | compose with one fixed value: axiom 6's turn | `turn`, `lift_turn`, `turn_turn`, `stretch_turn` |
-| **climb** | n copies of a is a's line applied n times: n steps up the helix | `lift_climb`, `stretch_climb` |
+| **turn** | compose with one fixed value: axiom 6's turn | `turn`, `view_as_line_turn`, `turn_turn`, `stretch_turn` |
+| **climb** | n copies of a is a's line applied n times: n steps up the helix | `view_as_line_climb`, `stretch_climb` |
 | **flatten** | climbs add: m steps then n steps is m + n steps | `flatten` |
 | **carry** | the lift goes through a whole chain at once: every line composed, every slope multiplied | `carry` (tactic) |
-| **apply** | a ∘ b is a's line evaluated at b: the intercept of a composite is the first line at the second's intercept | `read_comp`, `compose_apply` |
+| **apply** | a ∘ b is a's line evaluated at b: the intercept of a composite is the first line at the second's intercept | `compose_intercept`, `compose_apply` |
 | **absorb** | a flat line (slope 0, at the wall) sends everything to its intercept, so composing after it changes nothing | `absorb` |
 | **solve** | a tilted line (slope ≠ 0) reaches every value c, at x = (c − intercept)/slope | `solve` |
 | **shrink** | the line that undoes a has the reciprocal slope 1/(1 + k·a): composing with a shrink is how the operation subtracts | `shrink_undo`, `no_twist` |
@@ -80,7 +80,7 @@ value; a power is a climb. The operation's own rules (grouping, either order, ze
 ```lean
 theorem flatten (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := by
   apply by_lift
-  rw [lift_climb, iter_add, lift_compose, lift_climb, lift_climb]
+  rw [view_as_line_climb, iter_add, view_as_line_compose, view_as_line_climb, view_as_line_climb]
 ```
 
 ## The two rewrites
@@ -101,7 +101,7 @@ multiply and each one reads as 1 − x.
 
 ```lean
   rw [← Moves.unstretch_neg_one (circK (-1) (circK (-1) p q) r)]   -- read: the element is 1 − its slope
-  carry [Moves.stretch_lift_neg_one]                               -- carry: slopes multiply, each is 1 − x
+  carry [Moves.stretch_view_as_line_neg_one]                               -- carry: slopes multiply, each is 1 − x
 ```
 
 The first version in moves was four lines (journey step 5); that length is what found `carry`.
@@ -121,7 +121,7 @@ Before, after the first step, nine arithmetic rules and the solver:
 After: the map is a turn by its value at 0, and a turn's slope is the product of slopes.
 
 ```lean
-  rw [← Moves.stretch_lift, rezero_is_mult (circK k) 0 (circK_zero k) T h v]   -- turn
+  rw [← Moves.stretch_view_as_line, rezero_is_mult (circK k) 0 (circK_zero k) T h v]   -- turn
   exact Moves.stretch_turn k (T 0) v                                          -- lift, compose, stretch
 ```
 
@@ -144,7 +144,7 @@ chains of moves; two had no move and keep their originals.
 
 ```lean
 theorem field_lens (P1 d P2 : Int) (h : d * P1 = 1) : circK (-d) P1 P2 = P1 :=
-  Moves.absorb (by rw [Moves.stretch_lift_neg, h, Int.sub_self]) P2
+  Moves.absorb (by rw [Moves.stretch_view_as_line_neg, h, Int.sub_self]) P2
 ```
 
 The field lens is the wall point of the figure above, seen in optics: when d·P₁ = 1 the first lens's line is flat,
@@ -192,9 +192,9 @@ named a turn, its slope is one move (`stretch_turn`) and the nine arithmetic rul
 one line to four, pushing the lift through one composition at a time and reading each letter's slope by hand:
 
 ```lean
-  rw [← Moves.stretch_lift_neg_one p, ← Moves.stretch_lift_neg_one q, ← Moves.stretch_lift_neg_one r,
+  rw [← Moves.stretch_view_as_line_neg_one p, ← Moves.stretch_view_as_line_neg_one q, ← Moves.stretch_view_as_line_neg_one r,
     ← Moves.stretch_comp, ← Moves.stretch_comp,     -- stretch: slopes multiply
-    ← Moves.lift_compose, ← Moves.lift_compose,     -- compose: the lines are one composite line
+    ← Moves.view_as_line_compose, ← Moves.view_as_line_compose,     -- compose: the lines are one composite line
     Moves.unstretch_neg_one]                        -- read: 1 − slope is the element
 ```
 
@@ -204,7 +204,7 @@ the chain one composition at a time, and each of p, q, r was read on dial −1 s
 three times: the lift respects a whole chain, not just one composition. Named as a move, **carry** (lift every
 element, compose every line, multiply every slope, in one step), the proof is two steps, the same count as the
 original `unfold circK; grind`. So the miss was a missing move, not a missing idea in the operation: carry is
-`lift_compose` and `stretch_comp` used as often as the chain needs.
+`view_as_line_compose` and `stretch_comp` used as often as the chain needs.
 
 How it was measured: steps (tactic calls) before and after. Proof-term size was tried and dropped: `grind` hides its
 work in helper lemmas, so the original's term (90 nodes) looks smaller than it is, while the moves versions spell
@@ -241,7 +241,7 @@ written down, does an item become a bound.
   journey: the order gap is the cross product of the lines' arrows (m − 1, b), and the move `swap_across` swaps any
   two lines at the price of a shift by it ([9.2.5.1](9_2_5_1__borrowed-operations/README.md)).
 - **Reading a particular dial.** Saying that on dial −1 a slope is 1 − a is a fact about the number −1, not a move;
-  it still takes one line of arithmetic (`stretch_lift_neg_one`). With carry it rides along as an extra rule
+  it still takes one line of arithmetic (`stretch_view_as_line_neg_one`). With carry it rides along as an extra rule
   instead of costing a line per letter.
 - **Order and counting steps.** About 1,000 lines of `omega` and the `Rat.mul_nonneg` family prove inequalities, and
   `decide` checks finite cases. None of these is a move of the operation yet; not yet tried.
@@ -343,7 +343,7 @@ turn. A final sum alone could go round and come back.
 
 | Move | SQL reading | Kind |
 |---|---|---|
-| lift | a view from elements to lines, (a) ↦ (1 + k·a, a) | translation |
+| view as line (was lift) | a view from elements to lines, (a) ↦ (1 + k·a, a) | translation |
 | compose | a join of two rows into one row | translation |
 | read | the column `b`; it gives the element back exactly | translation (a projection that loses nothing) |
 | stretch | the column `m`; composing multiplies it, so over a chain it is a product aggregate | translation; a product aggregate over a chain |
@@ -374,8 +374,8 @@ shorten proofs (GROUP BY for the three-way expansion and the cross product for s
 ## How to use it
 
 Import `FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves` and `open Moves`. For an identity between composites, start
-with `apply by_lift`, push `lift` through with `lift_compose` (or `carry` for a whole chain), move lines with `regroup`, `swap` and `collapse_left`
-or `collapse_right`, and finish when both sides match; the shortcut `by_lines` does all of that in one word. For a slope fact, end with `stretch_comp` and `stretch_lift`, or use `by_slopes`.
+with `apply by_lift`, push `lift` through with `view_as_line_compose` (or `carry` for a whole chain), move lines with `regroup`, `swap` and `collapse_left`
+or `collapse_right`, and finish when both sides match; the shortcut `by_lines` does all of that in one word. For a slope fact, end with `stretch_comp` and `stretch_view_as_line`, or use `by_slopes`.
 Write a comment after each group of rewrites naming the move. For an equation between two chains on one dial that
 differ only in grouping, order and zeros, `circ_ac` (import `Lean_9_2_5__Reflect`) closes it in one step. To bring a goal stated with a local copy, rung
 one's `circ` or a turn into the one form, start with `moves_normalize`.
@@ -395,9 +395,8 @@ right: all of them are moves over fractions, in
 | yield bound by join (was join) | bound each link of 1 + F = ∏(1 + xᵢ), join the bounds at k = 1 (from above) and k = −1 (from below) | Lee–Yang: the error, the Stirling factors, V | `yield_bound_by_join`, `yield_bound_by_join_below` (any bound per link; were `join_above`, `join_below`); `chain_bound`, `chain_bound_below` (exact sizes) |
 | split | a number as turn and stretch: stretches multiply, turns compose by multiplying arrows, no logarithm | Lee–Yang throughout; split then join is its "lift-and-join" | `size2_cmul`, `turn_cmul`, `relative_turn` |
 | bend | curvature = stretch × cos(2 × turn); with the turn as an arrow (c, s), cos(2 × turn) = c² − s², and a turn bound is a curvature bound | Lee–Yang: the curvature link, both sides of the saddle | `bend_double`, `bend_relative`, `bend_from_turn` |
-| is unimodal | the test: the slope changes sign at most once, which a turn that moves one way guarantees | Lee–Yang: unimodality on both sides of the saddle | `IsUnimodal`, `is_unimodal` |
-| yield bound by peak | the step that uses the test: the values rise up to the peak and fall after it, so the peak bounds them | the same | `yield_bound_by_peak` (in steps; `bound_by_peak` until Dec 10) |
-| is end peaked, yield bound by end (candidates) | the mirror pair: slopes that fall then rise put the largest value at an end; then the larger end bounds the range | not yet used | `IsEndPeaked`, `is_end_peaked`, `yield_bound_by_end` |
+| is unimodal | the test: the slope changes sign at most once, which a turn that moves one way guarantees; a setting says which way the hump goes, peak (up, then down) or valley (down, then up) | Lee–Yang: unimodality on both sides of the saddle | `is_unimodal` with `Hump.peak` (`IsUnimodal`) or `Hump.valley` (`IsValley`; was the candidate is end peaked) |
+| yield bound by unimodal maximum | the step that uses the test: a bound at the one place the largest value can sit (the peak, or the two ends of a valley) bounds every value | the same | `yield_bound_by_unimodal_maximum` (merged Dec 13, 2026 from yield bound by peak, was `bound_by_peak`, and yield bound by end) |
 | `swap_middle` | regroup, swap, regroup | four-element regroupings | already named; `by_lines` plus one swap does it too |
 | GROUP BY, swap across | expand by layers; swap lines on two dials with a shift | the open items above | [9.2.5.1](9_2_5_1__borrowed-operations/README.md) |
 
@@ -407,7 +406,7 @@ step that uses it, so each move does one thing.
 
 **Naming scheme (Brennan, Dec 10, call).** Three kinds of name, each saying what the move does:
 
-- `is_` for a yes-or-no test (`is_unimodal`, `is_end_peaked`).
+- `is_` for a yes-or-no test (`is_unimodal`, `is_commuting`).
 - `yield_` for a move that changes no shape and hands back a proved fact to assemble later, as a proof step yields a
   fact (the turnstile ⊢). His words: "I think yield ... means a lot to me ... from my math days", and on its other
   meaning in Python, "this is all about math, so I think we're okay". `yield_` is kept for those moves only.
@@ -417,7 +416,9 @@ He also asked for names that say the quality, the way `is_unimodal` does, over g
 throwing me off"). Under the scheme `bound_by_peak` became `yield_bound_by_peak`, and two candidates joined at 0 uses:
 **is end peaked** (the largest value of a range sits at an end: `IsEndPeaked`, proved from a valley-shaped run of
 slopes, `IsValley`) and **yield bound by end** (after that test, a bound at both ends bounds the whole range,
-`yield_bound_by_end`). Other moves that may fit `is_` or `yield_` were listed for his yes before any rename.
+`yield_bound_by_end`). Other moves that may fit `is_` or `yield_` were listed for his yes before any rename. (Dec 13,
+2026: the two pairs merged on his "Merge them" into **is unimodal** with a peak or valley setting and **yield bound
+by unimodal maximum**.)
 
 **Precise, unique names (Brennan, Dec 11, 2026, call, reviewing the moves).** "I like the one that's more precise. Or
 verbose because and eventually, we're gonna be having a lot of these um, steps, and I don't want to have collisions.
@@ -439,7 +440,12 @@ nothing from 2 to 6 divides 119. As a **counterexample** it breaks a claim about
 row witness hands back the flipped diagonal, so "this table lists every row" fails at that row (Cantor); yield shared
 hole witness pair hands back two different pigeons in one hole, so "every hole holds at most one pigeon" fails at
 that hole. This is said once here; each witness move's doc comment points to it. Names stay "witness" (Brennan, Dec
-12, 2026, call: "Let's leave it witness").
+12, 2026, call: "Let's leave it witness"). The words "example" and "counterexample" live only in the docs, never in a move's name
+(Brennan, Dec 13, 2026: "example is just going to be in the docs, not used in the function name").
+
+**Two explanations (Brennan, Dec 13, 2026: "The public docs should have a layman’s explanation of what the function
+does" / "As well as a formal explanation").** Every move's Lean doc comment has a *Plain words:* line, what the move
+does with no symbols, and a *Formal:* line, the exact statement; its checked example is in the register below.
 
 **View-as names (Brennan, Dec 11, 2026, call).** On flip: it "sounds pretty generic"; "maybe we should ... have
 something that indicates that we're about to do a view change ... I don't want to go full Hungarian notation here, but
@@ -496,18 +502,18 @@ on these pages keep the old names as written.
 | the commute test inside swap across | **is commuting**, its own move | `is_commuting` (`comm_iff_cross`); swap across keeps `swap_across` |
 | pin | **yield wall fixed** | `yield_wall_fixed` (`pin`) |
 | join | **yield bound by join** | `yield_bound_by_join`, `yield_bound_by_join_below` (`join_above`, `join_below`); `chain_bound` stays as the exact-size form |
-| bracket | **yield range** | `yield_range` (`bracket`) |
+| bracket | **yield composition monotone in both inputs** | `yield_composition_monotone_in_both_inputs` (`bracket`) |
 | clamp | **yield chance range** | `yield_chance_range` (`guard_chance`) |
 | drop | **yield part bound** | `yield_part_bound`, `yield_part_bound_size` (`drop`, `drop_size`) |
 | discriminate | **yield bound by discriminant** | `yield_bound_by_discriminant`, `_above`, `_stretch` (`discriminate`, `discriminate_above`, `discriminate_stretch`) |
-| hull | **yield bound by hull** | `yield_bound_by_hull`, `_below`, `_bezier`, `_bezier_below` (`hull_above`, `hull_below`, `hull_bezier_above`, `hull_bezier_below`) |
-| bisect | **yield crossing** | `yield_crossing`, `yield_crossing_find` (`bisect`, `bisect_find`) |
+| hull | **yield bound by hull**, since Dec 13 a named setting of **yield weighted average on same side of line** | `yield_weighted_average_on_same_side_of_line`; settings `yield_bound_by_hull`, `_below`, `_bezier`, `_bezier_below` (`hull_above`, `hull_below`, `hull_bezier_above`, `hull_bezier_below`) |
+| bisect | **yield crossing**, since Dec 13 **yield zero crossing witness** | `yield_zero_crossing_witness` (built on yield minimum witness), `yield_zero_crossing_witness_by_halving` (was `yield_crossing_find`, `bisect_find`) |
 
 Morph, push, slide, unwrap, split, bend, descent and the other shape-changing moves keep their verbs. Zoom changed only the
 view, so it became **view as scaled** (Brennan, Dec 12, 2026, call; its doc comment says it was zoom).
 
 What stays outside core Lean is not a move but calculus about one particular function: that sinh along the Lee–Yang
-ray really has curvature stretch × cos(2 × turn), and the derivative form of yield bound by peak (the mean value theorem). Core
+ray really has curvature stretch × cos(2 × turn), and the derivative form of yield bound by unimodal maximum (the mean value theorem). Core
 Lean has no real numbers, so it can't state those; they would come from Mathlib, as the real-number limit of the
 fraction moves.
 
@@ -576,7 +582,7 @@ marked **move** in the register:
 | yield within 45 | Rouché, the fundamental theorem's leash | a short leash keeps two arrows within 45°; two proofs |
 | yield no turns | Brouwer, the argument principle | a still arrow turns zero times; two unrelated proofs |
 | yield near octant | Rouché, and through it Brouwer and Rouché counting zeros | the angle reader; every winding proof here reads through it |
-| yield bound by hull | Gauss–Lucas, Jensen | an average stays inside the hull of its points; two proofs |
+| yield bound by hull (now a setting of yield weighted average on same side of line) | Gauss–Lucas, Jensen | an average stays inside the hull of its points; two proofs |
 | yield bound by triangle | the fundamental theorem's leash | the triangle inequality, as general as a bound gets |
 | descent | √2 irrational | Fermat's infinite descent, a whole proof method |
 | yield bound by discriminant | AM–GM | a real root bounds the product by the sum; general |
@@ -587,7 +593,7 @@ Used once but kept as candidates for now: **yield part bound** (Cauchy–Schwarz
 arithmetic), **yield root of zero** (Gauss–Lucas; general, but tied to a polynomial given by its roots, and the name
 could say more), **push** (only the fundamental theorem's chain, whose analysis is still a hypothesis), and **yield
 bound by line** (Jensen; it is the hull move with a slanted floor and may belong inside that move rather than beside
-it). Used only inside other moves' building, so kept: set the stretch aside, fold, guard, unnest, is on wall.
+it; merged into it Dec 13, 2026, as **yield weighted average on same side of line**). Used only inside other moves' building, so kept: set the stretch aside, fold, guard, unnest, is on wall.
 Everything at 0 uses stays a candidate.
 
 **Candidate move: set the stretch aside.** Brennan, Dec 10 (call): a trick used once is recorded as a candidate move
@@ -615,7 +621,7 @@ One is more about the actual data in the shapes, and the other one is more about
 the split as part of the language, he said "I feel like that's right."
 
 - A **query move** asks the data a question and leaves the shape alone. It reads a number (an intercept, a slope, an
-  order gap), answers yes or no (is unimodal, do two lines commute), or bounds a value (yield bound by peak, join).
+  order gap), answers yes or no (is unimodal, do two lines commute), or bounds a value (yield bound by unimodal maximum, join).
 - A **camera move** changes how a shape is seen, or moves it, without changing what is tested. **Rule: every camera
   move says which property it keeps**, because it counts in a proof only if it keeps what is being tested. In
   Lean ([`Lean_9_2_5__CameraQuery.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__CameraQuery.lean))
@@ -626,20 +632,19 @@ These were the "translations" of the SQL reading above; the comparisons there ar
 
 | Camera move | What it keeps | In Lean |
 |---|---|---|
-| lift | equality and composition: equal lines mean equal numbers, a chain stays a chain | `lift_keeps_eq`, `lift_compose` |
+| view as line (was lift) | equality and composition: equal lines mean equal numbers, a chain stays a chain | `view_as_line_keeps_eq`, `view_as_line_compose` |
 | regroup, swap, `swap_middle`, collapse, flatten, swap across | the value itself (each is an equation) | the moves |
 | turn by c | equality, whenever c can be undone | `turn_keeps_eq` |
-| climb | composition: m steps then n is m + n | `flatten`, `lift_climb` |
+| climb | composition: m steps then n is m + n | `flatten`, `view_as_line_climb` |
 | `circ_ac`, `by_lines`, `moves_normalize`, folding lines back to numbers | equality (chains of the rows above) | the tactics |
 | set the stretch aside (candidate) | zero crossings (radius never zero), every sign (radius positive), the ray, so the turning, and products up to one stretch. **Drops the size** | `aside_keeps_zero_fst/snd`, `aside_keeps_sign_fst/snd`, `aside_keeps_ray`, `aside_keeps_product`, `aside_drops_size` |
 
 | Query move | What it asks |
 |---|---|
-| read | the intercept, which gives the element back |
 | stretch | the slope. It loses equality: on dial 0 every line has slope 1 (`stretch_drops_eq`) |
 | cross, is commuting (`is_commuting`), `comm_iff_same_dial`, is undo (`is_undo`) | the order gap; do two lines commute; does one undo the other |
 | absorb, solve, shrink | what a slope-0 line does to the rest; which input gives c; the undoing line's slope |
-| is unimodal, yield bound by peak | does the slope change sign at most once; then the peak bounds every value |
+| is unimodal, yield bound by unimodal maximum | does the slope change sign at most once; then the top of the hump (or the two ends of a valley) bounds every value |
 | yield bound by join, `chain_bound`, bend | bounds on a chain, from bounds on its links; curvature from a turn bound |
 | GROUP BY | what each layer of the expansion adds up to (it is an equation too, so it borders on camera) |
 
@@ -728,9 +733,9 @@ separate from the repo's release version:
 - **2.0** (Dec 12): the line with Mathlib. On Brennan's word ("Drop those that you choose"), 39 moves that copy or
   thinly wrap a Lean or Mathlib lemma left the register; seven proofs in moves were reworked off them
   ([MOVES-VS-MATHLIB.md](../../../docs/MOVES-VS-MATHLIB.md)).
-- **next**: candidates not yet promoted (yield zero count by leash, yield climb as power, yield prime divides
-  combination count, view as mirrored, yield shared hole witness pair, yield above tangent, yield alternating tail
-  between zero and first term, yield floor by reverse triangle, yield bound of limit by every cut, yield floor of limit by every cut, yield equal by shared point at every step, yield equal by close points at every step, and the rest of the register's candidates), waiting for a promotion.
+- **next**: candidates not yet promoted (yield zero count by leash, yield equal composition power and power mod prime, yield prime divides
+  combination count, view as mirrored, yield shared hole witness pair, yield power curve above tangent line, yield alternating sum
+  between zero and first term, yield floor by reverse triangle, yield bound of limit by every lower bracket end, yield floor of limit by every upper bracket end, yield equal by shared point at every step, yield equal by close points at every step, and the rest of the register's candidates), waiting for a promotion.
 
 Each proof written in moves carries the version it was written under in the
 [proof index](../../../docs/PROOF-INDEX.md#rules-versions), with any candidates it leans on after a +. Moves promoted and candidates added since 1.0 wait for Brennan's review in [docs/MOVES-REVIEW.md](../../../docs/MOVES-REVIEW.md). The list,
@@ -772,61 +777,56 @@ camera or its helix while the proof is written.
 
 | Move | Kind | Status | Real proofs | Call sites | Level | Built on | Example (the expected syntax) |
 |---|---|---|---|---|---|---|---|
-| yield floor of limit by every cut | query | candidate | 20 | 23 | 0 | the operation alone | `example : Moves.Limits.Bracket.ofRat 2 ≤ Moves.Limits.e := Moves.Limits.Bracket.yield_floor_of_limit_by_every_cut _ 2 (fun n => Rat.le_trans (by decide +kernel : (2 : Rat) ≤ CircleOp.E.s 1) (Moves.Limits.e.lo_le_hi_any 0 n))` |
-| yield bound of limit by every cut | query | candidate | 19 | 22 | 0 | the operation alone | `example : Moves.Limits.e ≤ Moves.Limits.Bracket.ofRat 3 := Moves.Limits.Bracket.yield_bound_of_limit_by_every_cut _ 3 (fun n => Rat.le_of_lt (CircleOp.E.s_lt_three (n + 1)))` |
-| yield equal by shared point at every step | query | candidate | 19 | 19 | 0 | the operation alone | `example (x : Moves.Limits.Bracket) : x ≈ x := Moves.Limits.Bracket.yield_equal_by_shared_point_at_every_step x x fun n => ⟨x.lo n, Moves.Limits.Bracket.holds_lo x n, Moves.Limits.Bracket.holds_lo x n⟩` |
-| lift | camera | move | 12 | 18 | 0 | the operation alone | `example (k a b : Int) : lift k (circK k a b) = lift k a ⊚ lift k b := lift_compose k a b` |
-| stretch | query | move | 10 | 17 | 1 | lift | `example (k a b : Int) : stretch (lift k a ⊚ lift k b) = (1 + k * a) * (1 + k * b) := by rw [stretch_comp, stretch_lift, stretch_lift]` |
-| stretch_compose | query | move | 8 | 10 | 2 | lift, stretch | `example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := stretch_compose k a b` |
+| yield equal by close points at every step | query | candidate | 26 | 26 | 0 | the operation alone | `example (x : Moves.Limits.Bracket) : x ≈ x := Moves.Limits.Bracket.yield_equal_by_close_points_at_every_step x x fun n ε hε => ⟨x.lo n, x.lo n, Moves.Limits.Bracket.holds_lo x n, Moves.Limits.Bracket.holds_lo x n, by grind, by grind⟩` |
+| yield floor of limit by every upper bracket end | query | candidate | 20 | 23 | 0 | the operation alone | `example : Moves.Limits.Bracket.ofRat 2 ≤ Moves.Limits.e := Moves.Limits.Bracket.yield_floor_of_limit_by_every_upper_bracket_end _ 2 (fun n => Rat.le_trans (by decide +kernel : (2 : Rat) ≤ CircleOp.E.s 1) (Moves.Limits.e.lo_le_hi_any 0 n))` |
+| yield bound of limit by every lower bracket end | query | candidate | 19 | 22 | 0 | the operation alone | `example : Moves.Limits.e ≤ Moves.Limits.Bracket.ofRat 3 := Moves.Limits.Bracket.yield_bound_of_limit_by_every_lower_bracket_end _ 3 (fun n => Rat.le_of_lt (CircleOp.E.s_lt_three (n + 1)))` |
+| view as line | camera | move | 12 | 18 | 0 | the operation alone | `example (k a b : Int) : view_as_line k (circK k a b) = view_as_line k a ⊚ view_as_line k b := view_as_line_compose k a b` |
+| stretch | query | move | 10 | 17 | 1 | view as line | `example (k a b : Int) : stretch (view_as_line k a ⊚ view_as_line k b) = (1 + k * a) * (1 + k * b) := by rw [stretch_comp, stretch_view_as_line, stretch_view_as_line]` |
+| yield weighted average on same side of line | query | move | 11 | 11 | 0 | the operation alone | `example : 2 * Moves.Curves.wsum [(1, 3), (1, 7)] + (-1) * Moves.Curves.wtot [(1, 3), (1, 7)] ≤ Moves.Curves.wsum (Moves.Curves.mapv (fun x => x * x) [(1, 3), (1, 7)]) := Moves.Curves.yield_weighted_average_on_same_side_of_line .above (fun x => x * x) 2 (-1) _ (by decide) (fun q _ => by have := Moves.Missing.sq_nonneg (q.2 - 1); show 2 * q.2 + -1 ≤ q.2 * q.2; grind)` |
+| stretch_compose | query | move | 8 | 10 | 2 | view as line, stretch | `example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := stretch_compose k a b` |
 | set the stretch aside | camera | candidate | 6 | 8 | 0 | the operation alone | `example (r x y : Rat) (hr : 0 < r) (h : 0 < x) : 0 < (scale r (x, y)).1 := by set_stretch_aside; exact h` |
-| yield bound by hull | query | move | 8 | 8 | 0 | the operation alone | `example (t : Rat) (h0 : 0 ≤ t) (h1 : t ≤ 1) : 1 ≤ Moves.Curves.bez2 2 1 3 t := Moves.Curves.yield_bound_by_hull_bezier_below h0 h1 (by decide) (by decide) (by decide)` |
-| by_lines | camera | tactic | 0 | 7 | 4 | lift, climb, by_lift, turn | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := by by_lines` |
-| by_lift | camera | move | 7 | 7 | 2 | lift, read | `example (k a b : Int) (h : lift k a = lift k b) : a = b := by_lift h` |
+| by_lines | camera | tactic | 0 | 7 | 3 | view as line, by_lift, climb, turn | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := by by_lines` |
+| by_lift | camera | move | 7 | 7 | 1 | view as line | `example (k a b : Int) (h : view_as_line k a = view_as_line k b) : a = b := by_lift h` |
 | yield diagonal missing row witness | query | move | 4 | 7 | 0 | the operation alone | `example : ∀ n : Nat, (fun x : Nat => x * n % 2 == 1) ≠ fun x => !(x * x % 2 == 1) := Moves.ProofGolf.Cantor.yield_diagonal_missing_row_witness (fun n x => x * n % 2 == 1) _ (by decide)` |
-| read | query | move | 3 | 6 | 1 | lift | `example (k a : Int) : read (lift k a) = a := read_lift k a` |
 | view as mirrored | camera | candidate | 4 | 6 | 0 | the operation alone | `example (a b d : Rat) : Moves.Borrowed.view_as_mirrored (Moves.Borrowed.tripleParts 0 0 1) 0 (Moves.Borrowed.tripleParts a b d) = Moves.Borrowed.tripleParts a b (-d) := Moves.Borrowed.view_as_mirrored_floor a b d` |
 | morph | query | move | 5 | 6 | 0 | the operation alone | `example (p : Int) (n : Nat) (P Q : Nat → Int) (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q) (hL : Leash p n P Q) : turnSum p n Q = turnSum p n P := morph hp hP hQ hL` |
-| yield equal by close points at every step | query | candidate | 6 | 6 | 0 | the operation alone | `example (x : Moves.Limits.Bracket) : x ≈ x := Moves.Limits.SeriesProduct.yield_equal_by_close_points_at_every_step x x fun n ε hε => ⟨x.lo n, x.lo n, Moves.Limits.Bracket.holds_lo x n, Moves.Limits.Bracket.holds_lo x n, by grind, by grind⟩` |
-| turn | camera | move | 3 | 5 | 3 | lift, by_lift | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := turn_turn k c d v` |
-| climb | camera | move | 3 | 5 | 1 | lift | `example (k a : Int) (n : Nat) : lift k (wpow k a n) = Aff.iter (lift k a) n := lift_climb k a n` |
+| turn | camera | move | 3 | 5 | 2 | view as line, by_lift | `example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := turn_turn k c d v` |
+| climb | camera | move | 3 | 5 | 1 | view as line | `example (k a : Int) (n : Nat) : view_as_line k (wpow k a n) = Aff.iter (view_as_line k a) n := view_as_line_climb k a n` |
 | yield bound by discriminant | query | move | 5 | 5 | 0 | the operation alone | `example (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := Moves.Missing.yield_bound_by_discriminant (x := a) (by grind)` |
 | yield near octant | query | move | 5 | 5 | 0 | the operation alone | `example (P Q : Rat × Rat) (hP : ¬(P.1 = 0 ∧ P.2 = 0)) (hQ : ¬(Q.1 = 0 ∧ Q.2 = 0)) (h : Moves.Rouche.Near P Q) : Moves.Animate.Small 8 (Moves.Animate.shortStep 8 (Moves.Rouche.oct Q - Moves.Rouche.oct P)) := Moves.Rouche.yield_near_octant hP hQ h` |
-| swap | camera | move | 2 | 4 | 1 | lift | `example (k a b : Int) : lift k a ⊚ lift k b = lift k b ⊚ lift k a := swap k a b` |
+| swap | camera | move | 2 | 4 | 1 | view as line | `example (k a b : Int) : view_as_line k a ⊚ view_as_line k b = view_as_line k b ⊚ view_as_line k a := swap k a b` |
+| yield bound by unimodal maximum | query | shortcut | 1 | 4 | 1 | is unimodal | `example (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i) (hv : IsValley d) (a b : Nat) (M : Rat) (ha : S a ≤ M) (hb : S b ≤ M) (i : Nat) (h1 : a ≤ i) (h2 : i ≤ b) : S i ≤ M := yield_bound_by_unimodal_maximum .valley S d hS hv a b M (fun j hj => by rcases hj with h \| h <;> subst h <;> assumption) i h1 h2` |
 | descent | rule | move | 4 | 4 | 0 | the operation alone | `example (P : Nat → Prop) (h : ∀ n, P n → ∃ m, m < n ∧ P m) (n : Nat) : ¬ P n := Moves.Missing.descent h n` |
 | yield turns add | query | move | 3 | 4 | 1 | morph, yield near octant | `example : Moves.Animate.turnSum 8 16 (Moves.Rouche.reading (fun i => Moves.Shortcuts.cmul (Moves.Rouche.sqLoop i) (Moves.Rouche.sqLoop i))) = 16 := by rw [Moves.RoucheZeros.yield_turns_add (by unfold Moves.RoucheZeros.NZ; decide +kernel) (by unfold Moves.RoucheZeros.NZ; decide +kernel) (by decide +kernel) (by decide +kernel)]; decide` |
-| carry | both | tactic | 3 | 3 | 0 | the operation alone | `example (k a b : Int) : stretch (lift k (circK k a b)) = stretch (lift k a) * stretch (lift k b) := by carry` |
+| yield minimum witness | query | move | 4 | 4 | 1 | descent | `example : ∃ m, (2 ≤ m ∧ m ∣ 119) ∧ ∀ k, k < m → ¬ (2 ≤ k ∧ k ∣ 119) := Moves.ProofGolf.yield_minimum_witness ⟨119, by decide, Nat.dvd_refl 119⟩` |
+| carry | both | tactic | 3 | 3 | 0 | the operation alone | `example (k a b : Int) : stretch (view_as_line k (circK k a b)) = stretch (view_as_line k a) * stretch (view_as_line k b) := by carry` |
 | is on wall | query | candidate | 2 | 3 | 3 | stretch_compose | `example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 := (is_on_wall (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩` |
 | blend | camera | move | 1 | 3 | 1 | yield near octant | `example (N j : Nat) (A B : Rat × Rat) (hj : j < N) (hd : 0 < Moves.Roots.dot A B) (hR : Moves.Rouche.Room N A B) : Moves.Rouche.Near (Moves.Rouche.blend N j A B) (Moves.Rouche.blend N (j + 1) A B) := Moves.Rouche.blend_near hj hd hR` |
-| yield minimum witness | query | move | 3 | 3 | 1 | descent | `example : ∃ m, (2 ≤ m ∧ m ∣ 119) ∧ ∀ k, k < m → ¬ (2 ≤ k ∧ k ∣ 119) := Moves.ProofGolf.yield_minimum_witness ⟨119, by decide, Nat.dvd_refl 119⟩` |
-| by_slopes | both | tactic | 0 | 2 | 4 | lift, stretch, turn | `example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by by_slopes` |
+| by_slopes | both | tactic | 0 | 2 | 3 | view as line, stretch, turn | `example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by by_slopes` |
 | swap across | camera | shortcut | 2 | 2 | 0 | the operation alone | `example (f g : Aff Int) : Aff.comp f g = Aff.comp ⟨1, cross (arrow f) (arrow g)⟩ (Aff.comp g f) := swap_across f g` |
 | is commuting | query | shortcut | 2 | 2 | 1 | swap across | `example (f g : Aff Int) : f ⊚ g = g ⊚ f ↔ cross (arrow f) (arrow g) = 0 := is_commuting f g` |
 | view as scaled | camera | candidate | 2 | 2 | 0 | the operation alone | `example (a b : Int) : 2 * circK 6 a b = circK 3 (2 * a) (2 * b) := view_as_scaled_one_number 6 3 2 a b (by decide)` |
-| yield crossing | query | candidate | 2 | 2 | 0 | the operation alone | `example (f : Nat → Rat) (n : Nat) (h0 : f 0 ≤ 0) (hn : 0 < f n) : ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1) := Moves.Curves.yield_crossing f n h0 hn` |
 | yield within 45 | query | move | 2 | 2 | 0 | the operation alone | `example (P Q : Rat × Rat) (hP : 0 < size2 P) (h : 2 * size2 (Moves.Roots.csub Q P) < size2 P) : 0 < Moves.Roots.dot P Q := (Moves.Roots.yield_within_45 hP h).1` |
 | yield no turns | query | move | 2 | 2 | 1 | morph | `example (n : Nat) (k : Int) : Moves.Animate.turnSum 8 n (fun _ => k) = 0 := Moves.Rouche.yield_no_turns (by decide) n k` |
-| yield bound by line | query | candidate | 2 | 2 | 1 | yield bound by hull | `example : 2 * Moves.Curves.wsum [(1, 3), (1, 7)] + (-1) * Moves.Curves.wtot [(1, 3), (1, 7)] ≤ Moves.Curves.wsum (Moves.Jensen.mapv (fun x => x * x) [(1, 3), (1, 7)]) := Moves.Jensen.yield_bound_by_line (fun x => x * x) 2 (-1) _ (by decide) (fun q _ => by have := Moves.Missing.sq_nonneg (q.2 - 1); grind)` |
 | yield prime divides combination count | query | candidate | 2 | 2 | 0 | the operation alone | `example (q j : Nat) (hp : CircleOp.Cube.IsPrime (q + 1)) (hj : j < q) : q + 1 ∣ CircleOp.Cube.layer (q + 1) (j + 1) := Moves.ProofGolf.Fermat.yield_prime_divides_combination_count hp (by omega) (by omega) (CircleOp.Cube.absorb q j)` |
 | yield period divides size | query | move | 2 | 2 | 0 | the operation alone | `example : 2 ∣ ([1, 3, 7, 9] : List Nat).length := Moves.ProofGolf.Loops.yield_period_divides_size (g := fun y => 9 * y % 10) (by decide) 4 _ (by decide) (by decide) (by decide) (by decide) (fun x hx k h0 h2 => by obtain rfl : k = 1 := (by omega); revert x; decide)` |
-| yield alternating tail between zero and first term | query | candidate | 2 | 2 | 0 | the operation alone | `example : 0 ≤ Moves.ProofGolf.Alternating.altSum (fun _ => 1) 3 ∧ Moves.ProofGolf.Alternating.altSum (fun _ => 1) 3 ≤ 1 := Moves.ProofGolf.Alternating.yield_alternating_tail_between_zero_and_first 3 (fun _ => 1) (fun _ => by decide) (fun _ => Rat.le_refl)` |
+| yield alternating sum between zero and first term | query | candidate | 2 | 2 | 0 | the operation alone | `example : 0 ≤ Moves.ProofGolf.Alternating.altSum (fun _ => 1) 3 ∧ Moves.ProofGolf.Alternating.altSum (fun _ => 1) 3 ≤ 1 := Moves.ProofGolf.Alternating.yield_alternating_sum_between_zero_and_first_term 3 (fun _ => 1) (fun _ => by decide) (fun _ => Rat.le_refl)` |
 | moves_normalize | camera | tactic | 0 | 1 | 0 | the operation alone | `example (a b : Int) : circ a b = circK 1 a b := by moves_normalize` |
-| absorb | query | move | 1 | 1 | 2 | lift, stretch | `example (k a b : Int) (h : stretch (lift k a) = 0) : circK k a b = a := absorb h b` |
-| is unimodal | query | shortcut | 0 | 1 | 0 | the operation alone | `example (t d : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1)) (hd : ∀ i, 0 < d i ↔ t i < T) : IsUnimodal d := is_unimodal t d T ht hd` |
-| yield bound by peak | query | shortcut | 0 | 1 | 1 | is unimodal | `example (d S : Nat → Rat) (hu : IsUnimodal d) (hS : ∀ i, S (i + 1) = S i + d i) (i n : Nat) (hi : d i ≤ 0) : S (i + n) ≤ S i := (yield_bound_by_peak d S hu hS).2 i hi n` |
+| absorb | query | move | 1 | 1 | 2 | view as line, stretch | `example (k a b : Int) (h : stretch (view_as_line k a) = 0) : circK k a b = a := absorb h b` |
+| is unimodal | query | shortcut | 0 | 1 | 0 | the operation alone | `example (t d : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1)) (hd : ∀ i, 0 < d i ↔ t i < T) : IsUnimodal d := is_unimodal .peak t d T ht hd` |
 | GROUP BY | query | shortcut | 1 | 1 | 0 | the operation alone | `example (k : Int) (l : List Int) : chain k l = layers k l l.length := chain_groupBy k l` |
 | yield chance range | query | candidate | 1 | 1 | 0 | the operation alone | `example (l : List Rat) (hl : ∀ a ∈ l, 0 ≤ a ∧ a ≤ 1) : 0 ≤ chain (-1) l ∧ chain (-1) l ≤ 1 := guard_fold yield_chance_range l hl` |
-| yield wall fixed | query | candidate | 1 | 1 | 1 | lift | `example (k a : Rat) (hk : k ≠ 0) : (lift k a).apply (-1 / k) = -1 / k := yield_wall_fixed k a hk` |
-| yield range | query | candidate | 1 | 1 | 0 | the operation alone | `example (k a₁ a₂ b₁ b₂ : Rat) (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) : circK k a₁ b₁ ≤ circK k a₂ b₂ := yield_range hk ha hb h₁ h₂` |
+| yield wall fixed | query | candidate | 1 | 1 | 1 | view as line | `example (k a : Rat) (hk : k ≠ 0) : (view_as_line k a).apply (-1 / k) = -1 / k := yield_wall_fixed k a hk` |
+| yield composition monotone in both inputs | query | candidate | 1 | 1 | 0 | the operation alone | `example (k a₁ a₂ b₁ b₂ : Rat) (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) : circK k a₁ b₁ ≤ circK k a₂ b₂ := yield_composition_monotone_in_both_inputs hk ha hb h₁ h₂` |
 | push | camera | candidate | 1 | 1 | 1 | morph | `example (p m : Int) (n : Nat) (P : Nat → Int) (h : ∀ i < n, Small p (m * shortStep p (P ((i + 1) % n) - P (i % n)))) : turnSum p n (fun i => m * P i) = m * turnSum p n P := Moves.Curves.push P h` |
 | yield bound by triangle | query | move | 1 | 1 | 0 | the operation alone | `example (a b : Rat × Rat) (ha : size2 a ≤ 1 * 1) (hb : size2 b ≤ 2 * 2) : size2 (Moves.Roots.cadd a b) ≤ 3 * 3 := by have := Moves.Roots.yield_bound_by_triangle (A := 1) (B := 2) (by decide) (by decide) ha hb; grind` |
 | yield zero count by leash | query | candidate | 0 | 1 | 2 | morph, yield turns add | `example : Moves.RoucheZeros.lf.countP (fun r => Moves.RoucheZeros.winding 64 Moves.Rouche.sq64 r = 8) = 2 := by open Moves.RoucheZeros in rw [yield_zero_count_by_leash (n := 64) (z := Moves.Rouche.sq64) (lf := lf) (lg := lg) cached_sq64_sampled_finely_for_P_lf cached_sq64_sampled_finely_for_P_lg cached_sq64_P_lf_on_leash_of_P_lg cached_sq64_misses_roots_of_lf cached_sq64_misses_roots_of_lg cached_sq64_sampled_finely_round_roots_of_lf cached_sq64_sampled_finely_round_roots_of_lg cached_sq64_sampled_finely_for_partial_products_of_lf cached_sq64_sampled_finely_for_partial_products_of_lg cached_sq64_winds_round_each_root_of_lf_once_or_not cached_sq64_winds_round_each_root_of_lg_once_or_not] exact cached_sq64_winds_round_two_roots_of_lg` |
-| yield climb as power | query | candidate | 1 | 1 | 2 | climb, stretch | `example (p : Nat) (hp : CircleOp.Cube.IsPrime p) (x : Int) : CircleOp.Cube.MEq p (wpow 1 x p) (x ^ p) := Moves.ProofGolf.Fermat.yield_climb_as_power hp x` |
+| yield equal composition power and power mod prime | query | candidate | 1 | 1 | 2 | climb, stretch | `example (p : Nat) (hp : CircleOp.Cube.IsPrime p) (x : Int) : CircleOp.Cube.MEq p (wpow 1 x p) (x ^ p) := Moves.ProofGolf.Fermat.yield_equal_composition_power_and_power_mod_prime hp x` |
 | yield shared hole witness pair | query | candidate | 1 | 1 | 0 | the operation alone | `example : ∃ p ∈ [2, 7, 11, 15], ∃ q ∈ [2, 7, 11, 15], p ≠ q ∧ p % 3 = q % 3 := Moves.ProofGolf.Pigeonhole.yield_shared_hole_witness_pair (n := 3) (by decide) (· % 3) (by decide) (by decide)` |
-| yield above tangent | query | candidate | 1 | 1 | 0 | the operation alone | `example : (1 : Rat) ^ 2 * ((2 + 1) * 2 - 2 * 1) ≤ 2 ^ (2 + 1) := Moves.ProofGolf.AMGM.yield_above_tangent (by decide) (by decide) 2` |
+| yield power curve above tangent line | query | candidate | 1 | 1 | 0 | the operation alone | `example : (1 : Rat) ^ 2 * ((2 + 1) * 2 - 2 * 1) ≤ 2 ^ (2 + 1) := Moves.ProofGolf.AMGM.yield_power_curve_above_tangent_line (by decide) (by decide) 2` |
 | no_twist | camera | move | 0 | 0 | 0 | the operation alone | `example (t x y h k : Int) : circK t (circK t (circK t x h) (circK t y k)) (circK t x y) = circK t (circK t (circK t x h) y) (circK t x (circK t y k)) := no_twist t x y h k` |
-| is end peaked | query | candidate | 0 | 0 | 0 | the operation alone | `example (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i) (hv : IsValley d) (a b : Nat) : IsEndPeaked S a b := is_end_peaked S d hS hv a b` |
-| yield bound by end | query | candidate | 0 | 0 | 1 | is end peaked | `example (S : Nat → Rat) (a b : Nat) (M : Rat) (he : IsEndPeaked S a b) (ha : S a ≤ M) (hb : S b ≤ M) (i : Nat) (h1 : a ≤ i) (h2 : i ≤ b) : S i ≤ M := yield_bound_by_end he ha hb i h1 h2` |
-| defer | camera | candidate | 0 | 0 | 2 | read, stretch | `example (f : Aff Int) (c : Int) : applyH f (solveH f c) = (f.m * c, f.m) := defer_solve f c` |
+| defer | camera | candidate | 0 | 0 | 2 | stretch | `example (f : Aff Int) (c : Int) : applyH f (solveH f c) = (f.m * c, f.m) := defer_solve f c` |
+| yield zero crossing witness | query | candidate | 0 | 0 | 2 | yield minimum witness | `example (f : Nat → Rat) (n : Nat) (h0 : f 0 ≤ 0) (hn : 0 < f n) : ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1) := Moves.ProofGolf.yield_zero_crossing_witness f n h0 hn` |
 | yield floor by reverse triangle | query | candidate | 0 | 0 | 0 | the operation alone | `example : (3 - 1) * (3 - 1) ≤ size2 (Moves.Roots.cadd (3, 0) (-1, 0)) := Moves.ProofGolf.ReverseTriangle.yield_floor_by_reverse_triangle (A := 3) (B := 1) (by decide) (by decide) (by unfold size2; grind) (by unfold size2; grind)` |
 
 <!-- moves:end -->
@@ -839,8 +839,8 @@ camera or its helix while the proof is written.
 - The candidates and the veneer: `decline` and `defer` need a field, `swizzle` and setting the stretch aside are over pairs of fractions, `guard` and `clamp` over the fractions with their order; the rest need only a commutative semiring. The use counts are counts of names in the library's Lean files that touch the moves (comments, a name's own declaration and tactic bodies skipped), so they measure how often a move is written, not how much a proof leans on it.
 - The values form a commutative semiring (whole numbers, fractions, and anything with + and × that commute); the dial
   −1 reads need minus (a commutative ring). Nothing smooth and no logarithms.
-- Is end peaked and yield bound by end are in steps over the fractions (values Sᵢ, slopes dᵢ = Sᵢ₊₁ − Sᵢ), like
-  is unimodal; the derivative form would need the mean value theorem.
+- Is unimodal and yield bound by unimodal maximum are in steps over the fractions (values Sᵢ, slopes dᵢ = Sᵢ₊₁ − Sᵢ), like
+  the rest of the shortcuts; the derivative form would need the mean value theorem.
 - The moves are proved theorems, not new axioms; nothing in [docs/AXIOMS.md](../../../docs/AXIOMS.md) changes.
 - Only the rewrites listed here (two in round one, four in round two) and the operation's own rules are redone in
   moves. Every other theorem is untouched, including the two round-two misses.
@@ -869,6 +869,6 @@ camera or its helix while the proof is written.
 - Setting the stretch aside is the polar form z = r·u, with |z| multiplicative and the argument unchanged by a positive scale; known. Ordering tactics by measured success is ordinary proof engineering (Lean's `first` tries tactics in a fixed order).
 - Camera and query: a map that keeps a property, so a test can be done after it, is the standard notion of an invariant (or a property reflected by a map). Sorting proof steps into transformations and observations is our way of writing; the names are ours.
 - The candidates of 9.2.5.1 are known ideas under their usual names: homogeneous coordinates (`defer`), a fixed point (`pin`), an invariant kept by a closure (`guard`, `filter_guard`, `scan_guard`), interval monotonicity (`clamp`, `bracket`), repeated squaring (`halve`), an option type (`decline`), lazy unrolling of a stream (`unroll`) and the shader swizzle v.yx, which swaps a vector's parts (`swizzle`; on a complex number it is the mirror across the line y = x, i times the conjugate, not the conjugate itself). `map`, `filter`, `fold`, `zip` and `scan` are the standard functional list operations, and `map_fold` is the usual fusion rule for a homomorphism and a fold. Counting how often a lemma is used is ordinary proof engineering; letting the count set the order of a tactic's tries is our choice.
-- Is end peaked is the known fact that a quasi-convex run (falls, then rises) takes its maximum at an end of any
+- The valley setting of is unimodal is the known fact that a quasi-convex run (falls, then rises) takes its maximum at an end of any
   range; the naming scheme (`is_`, `yield_`, plain verbs) is ours, after Brennan.
 - **New here.** Nothing new as mathematics. The language is a way of writing.

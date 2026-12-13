@@ -73,12 +73,30 @@ theorem not_dvd_of_dvd_succ {m N : Nat} (hm : 2 ≤ m) (h : m ∣ N + 1) : ¬ m 
     so a test with a witness has one with no smaller witness. SQL reading: `SELECT MIN(n) WHERE P(n)`.
     Brennan, Dec 11, 2026: "Build the least move".
     Witness: hands back an object, for an example or a counterexample; see "What a witness is for" on page 9.2.5.
+    Plain words: If some whole number passes a test, there is a smallest one that does, and you get it back.
+    Formal: (∃ n, P n) → ∃ m, P m ∧ ∀ k < m, ¬ P k.
 Mathlib: `Nat.find`, `Nat.find_min`. -/
 theorem yield_minimum_witness {P : Nat → Prop} (h : ∃ n, P n) : ∃ m, P m ∧ ∀ k, k < m → ¬ P k := by
   apply Classical.byContradiction; intro hno
   obtain ⟨n, hn⟩ := h
   exact descent (P := P) (fun n hP => Classical.byContradiction fun hs =>
     hno ⟨n, hP, fun k hk hPk => hs ⟨k, hk, hPk⟩⟩) n hn
+
+/-- **yield zero crossing witness** (was yield crossing, was bisect; renamed and rebuilt on yield minimum witness,
+    Dec 13, 2026, Brennan: "Keep it, renamed").
+    Plain words: if a curve, sampled step by step, starts at or below zero and ends above it, then somewhere it steps
+    over zero, and the move hands back that step.
+    Formal: for f : ℕ → ℚ with f 0 ≤ 0 < f n there is an i < n with f i ≤ 0 < f (i + 1) (the intermediate value theorem
+    for samples). Proof: the first sample above zero is not the first one, and the sample before it is at or below zero.
+    Witness: hands back the step i. Example: x³ − 2 sampled at x = i/8 steps over zero between i = 10 and 11, so the cube
+    root of 2 is between 1.25 and 1.375. Mathlib: `intermediate_value_Icc` (on reals). -/
+theorem yield_zero_crossing_witness (f : Nat → Rat) (n : Nat) (h0 : f 0 ≤ 0) (hn : 0 < f n) :
+    ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1) := by
+  obtain ⟨m, hm, hmin⟩ := yield_minimum_witness (P := fun j => 0 < f j) ⟨n, hn⟩
+  have hm0 : m ≠ 0 := by intro h; subst h; grind
+  have hmn : m ≤ n := Classical.byContradiction fun h => hmin n (by omega) hn
+  refine ⟨m - 1, by omega, ?_, by rw [show m - 1 + 1 = m by omega]; exact hm⟩
+  have := hmin (m - 1) (by omega); grind
 
 /-! ## A prime factor, by taking the least -/
 

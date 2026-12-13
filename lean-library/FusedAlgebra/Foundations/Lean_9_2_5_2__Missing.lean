@@ -57,6 +57,8 @@ theorem discriminate_eq {R : Type _} [CommRing R] {s p x : R} (h : x * x - s * x
     s * s - 4 * p = (2 * x - s) * (2 * x - s) := by grind
 
 /-- **yield_bound_by_discriminant** (was discriminate; root form): a quadratic X² − sX + p with a root has 4p ≤ s².
+    Plain words: If a quadratic has a real root, four times its constant term is at most the square of its middle coefficient.
+    Formal: x·x − s·x + p = 0 → 4·p ≤ s·s.
 Mathlib: `discrim_le_zero`. -/
 theorem yield_bound_by_discriminant {s p x : Rat} (h : x * x - s * x + p = 0) : 4 * p ≤ s * s := by
   have := discriminate_eq h; have := sq_nonneg (2 * x - s); grind
@@ -107,6 +109,8 @@ theorem discriminate_stretch (k a b : Rat) :
 /-! ### descent: a property that always has a smaller witness has none -/
 
 /-- **descent**: if wherever P holds it also holds at something smaller, P holds nowhere.
+    Plain words: If every case where something holds gives a smaller case where it holds, it holds nowhere, because you cannot keep going down forever.
+    Formal: (∀ n, P n → ∃ m < n, P m) → ∀ n, ¬ P n.
 Mathlib: `WellFounded.induction`, `Nat.strong_induction_on`. -/
 theorem descent {P : Nat → Prop} (h : ∀ n, P n → ∃ m, m < n ∧ P m) : ∀ n, ¬ P n := by
   intro n

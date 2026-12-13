@@ -14,7 +14,7 @@ core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 *Dec 11, 2026.* Brennan, on a call: "are there some other proofs that we want to try to tackle? ... Proof golf. as
 you said it. I liked that." Then, on the pick: "let's just do Fermat's uh, little theorem and see how it goes."
 
-**The result.** The main proof is 6 lines and 3 moves (climb, yield climb as power, walk up the ones), against 11
+**The result.** The main proof is 6 lines and 3 moves (climb, yield equal composition power and power mod prime, walk up the ones), against 11
 lines for the cube proof's last step. With the one new move it needs, 9 lines against 11. A second move, built the
 same day, shortens the cube fact underneath too: turning the p axes puts the middle corners in groups of p, and
 (1 + x)ᵖ ≡ 1 + xᵖ drops from 23 lines to 10. All told, 19 lines against 34. It reads as one picture: on the helix with p steps a turn,
@@ -33,9 +33,9 @@ column.*
 
 For a prime p and every a:
 
-1. **climb** (existing move): compose a with itself p times on dial 1. Its stretch is (1 + a)ᵖ (`lift_climb`,
+1. **climb** (existing move): compose a with itself p times on dial 1. Its stretch is (1 + a)ᵖ (`view_as_line_climb`,
    `stretch_climb`), so (1 + a)ᵖ is one more than the climb.
-2. **yield climb as power** (new candidate): the climb is aᵖ, mod p. This is the p-cube keeping only its end
+2. **yield equal composition power and power mod prime** (new candidate): the climb is aᵖ, mod p. This is the p-cube keeping only its end
    corners (`frobenius_by_turn`), read through the climb.
 3. **walk up the ones**: a + 1 is a turned by 1 on dial 0. Each step, (1 + a)ᵖ ≡ 1 + aᵖ ≡ 1 + a, the last by the
    walk so far. (Plain induction; it starts at 0ᵖ = 0.)
@@ -44,10 +44,10 @@ For a prime p and every a:
 theorem little_fermat {p : Nat} (hp : IsPrime p) : ∀ a : Nat, MEq p ((a : Int) ^ p) a
   | 0 => ⟨0, by rw [Int.natCast_zero, Int.zero_pow (by have := hp.1; omega)]; rfl⟩
   | a + 1 => by
-    have h : 1 + 1 * wpow 1 (a : Int) p = (1 + 1 * (a : Int)) ^ p := by rw [← stretch_lift, lift_climb, stretch_climb]
+    have h : 1 + 1 * wpow 1 (a : Int) p = (1 + 1 * (a : Int)) ^ p := by rw [← stretch_view_as_line, view_as_line_climb, stretch_climb]
     simp only [Int.one_mul] at h
     rw [show ((a + 1 : Nat) : Int) = 1 + a by push_cast; grind, ← h]
-    exact MEq.add (MEq.refl _ 1) (MEq.trans (yield_climb_as_power hp a) (little_fermat hp a))
+    exact MEq.add (MEq.refl _ 1) (MEq.trans (yield_equal_composition_power_and_power_mod_prime hp a) (little_fermat hp a))
 ```
 
 **What the operation adds.** The cube proof reads (1 + x)ᵖ as a box. In moves it is the stretch of a climb, the
@@ -59,8 +59,8 @@ it as height without turn.
 
 | Piece | Moves version | Lines | Cube proof (7.3.1) | Lines |
 |---|---|---|---|---|
-| main proof | climb, yield climb as power, walk | **6** | `fermat` (induction on a) | **11** |
-| the new move | `yield_climb_as_power` | 3 | (inline) | 0 |
+| main proof | climb, yield equal composition power and power mod prime, walk | **6** | `fermat` (induction on a) | **11** |
+| the new move | `yield_equal_composition_power_and_power_mod_prime` | 3 | (inline) | 0 |
 | the cube fact | `frobenius_by_turn` | 9 | `frobenius` | 18 |
 | p divides the middle layers | `yield_prime_divides_combination_count` (the turn move) | 1 | `prime_dvd_middle` | 5 |
 | **total** | | **19** | | **34** |
@@ -107,7 +107,7 @@ double count is enough for the cube fact.
 Recorded with a use count on the register (`Lean_9_2_5__MoveExamples.lean`); not promoted (Brennan, Dec 10: never at
 zero uses, and only "if we feel like it's strong enough").
 
-- **yield climb as power** (`yield_climb_as_power`): climb x p times on dial 1, p prime, and you land on xᵖ, mod p.
+- **yield equal composition power and power mod prime** (`yield_equal_composition_power_and_power_mod_prime`): climb x p times on dial 1, p prime, and you land on xᵖ, mod p.
   SQL reading: a recursive query run p times returns, mod p, what `POWER(x, p)` returns. Uses: 1 (this proof).
 - **yield prime divides combination count** (`yield_prime_divides_combination_count`; first named yield groups of p, renamed on Brennan's review, Dec 11, 2026): if k·N = p·M with p prime and 0 < k < p, then p divides N. Turn reading:
   a count that comes out the same for each of p alike axes splits into p equal groups. SQL reading: `GROUP BY` the
@@ -117,7 +117,7 @@ The least move from hole one was not needed here, so it stays at 1 use.
 
 ## Assumptions
 
-- `yield_climb_as_power` and `little_fermat` need p prime (`IsPrime p` from page 7.3.1: at least 2, divisible only by
+- `yield_equal_composition_power_and_power_mod_prime` and `little_fermat` need p prime (`IsPrime p` from page 7.3.1: at least 2, divisible only by
   1 and itself). Congruence is `MEq p x y`, meaning p divides x − y in the integers.
 - The proof leans on `binomial`, `absorb`, `coprime_of_lt` and `bsum_dvd` from the cube proofs (page 7.3.1), proved
   there in core Lean.
@@ -134,6 +134,6 @@ The least move from hole one was not needed here, so it stays at 1 use.
 | The necklace proof (orbits of a rotation) | known (Golomb, *Amer. Math. Monthly* 63 (1956) 718) |
 | k·C(p,k) = p·C(p−1,k−1), so p divides the middle layers | known (the absorption identity, a textbook double count) |
 | Reading (1 + x)ᵖ as the stretch of the climb on dial 1, and the p-th power as height without turn on the p-step helix | reframing (ours) |
-| The candidate moves yield climb as power and yield prime divides combination count, and reading the double count as a turn of the axes | ours, as tools; no new mathematics |
+| The candidate moves yield equal composition power and power mod prime and yield prime divides combination count, and reading the double count as a turn of the axes | ours, as tools; no new mathematics |
 
 No new mathematics here: it is a known proof in our language, and a second hole of golf.

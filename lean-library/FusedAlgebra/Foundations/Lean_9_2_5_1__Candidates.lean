@@ -17,7 +17,7 @@
   | scan, window SUM | **scan** (in the veneer): the running totals; one guard covers every prefix | query |
   | fix | **yield_wall_fixed** (was pin): every line on dial k leaves the wall −1/k where it is | query |
   | homogeneous coordinates | **defer**: keep x as a pair (p, w) and divide once, at the end; no wall case | camera (keeps the point) |
-  | interval rows | **yield_range** (was bracket): on a dial k ≥ 0 with values ≥ 0, a range composes to a range | query |
+  | interval rows | **yield_composition_monotone_in_both_inputs** (was bracket): on a dial k ≥ 0 with values ≥ 0, a range composes to a range | query |
   | slerp (fractional climb) | **halve**: a half step, h ∘ h = a, climbs twice as fast | camera (keeps the climb) |
   | NULL | **decline**: `solve` returns nothing at the wall instead of a junk value | query |
   | lazy streams | **unroll**: fold an endless list only as far as asked; guards hold at every depth | query |
@@ -55,13 +55,13 @@ theorem fold_append (k : R) : ∀ l l' : List R, chain k (l ++ l') = circK k (ch
 /-- The lines of a list, composed in order. -/
 def foldLines (k : R) : List R → Aff R
   | [] => Aff.id
-  | a :: l => lift k a ⊚ foldLines k l
+  | a :: l => view_as_line k a ⊚ foldLines k l
 
 /-- **fuse**: lifting a fold is folding the lifts (map then fold is one fold).
     Not an RCL move: the move fuse was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.prod_map`. -/
-theorem fuse (k : R) : ∀ l : List R, lift k (chain k l) = foldLines k l
-  | [] => by simp only [chain, foldLines]; exact lift_zero k
-  | a :: l => by simp only [chain, foldLines]; rw [lift_compose, fuse k l]
+theorem fuse (k : R) : ∀ l : List R, view_as_line k (chain k l) = foldLines k l
+  | [] => by simp only [chain, foldLines]; exact view_as_line_zero k
+  | a :: l => by simp only [chain, foldLines]; rw [view_as_line_compose, fuse k l]
 
 /-- **zip**: fold two lists of the same length zipped point by point, or fold each and compose: the same. -/
 theorem zip_fold (k : R) : ∀ l l' : List R, l.length = l'.length →
@@ -110,7 +110,10 @@ def applyH (f : Aff R) (x : R × R) : R × R := (f.m * x.1 + f.b * x.2, x.2)
 def solveH (f : Aff R) (c : R) : R × R := (c - f.b, f.m)
 
 /-- **defer**: the line sends the deferred answer to (m·c, m), which reads as c. No slope-≠-0 case: at the wall
-    (m = 0) the answer is the pair (0, 0), the point with no reading, instead of a case split or a junk value. -/
+    (m = 0) the answer is the pair (0, 0), the point with no reading, instead of a case split or a junk value.
+    Plain words: Solve a line without dividing: keep the answer as a pair and read it off only at the end, so a flat line needs no special case.
+    Formal: solveH f c = (c − f.b, f.m), a pair (numerator, denominator); applyH f (solveH f c) = (f.m·c, f.m), which reads as c whenever f.m ≠ 0.
+  -/
 theorem defer_solve (f : Aff R) (c : R) : applyH f (solveH f c) = (f.m * c, f.m) := by
   unfold applyH solveH; simp only [Prod.mk.injEq]; constructor <;> grind
 
@@ -124,14 +127,16 @@ section Field
 variable {K : Type} [Field K]
 
 /-- Off the wall, dividing at the end gives `solve`'s answer. -/
-theorem defer_reads (f : Aff K) (c : K) : (solveH f c).1 / (solveH f c).2 = (c - read f) / stretch f := rfl
+theorem defer_reads (f : Aff K) (c : K) : (solveH f c).1 / (solveH f c).2 = (c - f.b) / stretch f := rfl
 
 /-- **yield_wall_fixed** (was pin): every line on dial k ≠ 0 leaves the wall −1/k where it is (the borrowed "fix", a fixed point).
+    Plain words: Every line on a nonzero dial leaves the wall point where it is.
+    Formal: for k ≠ 0, (view_as_line k a).apply (−1/k) = −1/k.
 Mathlib: `Function.IsFixedPt` (generic). -/
-theorem yield_wall_fixed (k a : K) (hk : k ≠ 0) : (lift k a).apply (-1 / k) = -1 / k := lawMap_fixes_wall k a hk
+theorem yield_wall_fixed (k a : K) (hk : k ≠ 0) : (view_as_line k a).apply (-1 / k) = -1 / k := lawMap_fixes_wall k a hk
 
 /-- Old name of `yield_wall_fixed`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
-theorem pin (k a : K) (hk : k ≠ 0) : (lift k a).apply (-1 / k) = -1 / k := by
+theorem pin (k a : K) (hk : k ≠ 0) : (view_as_line k a).apply (-1 / k) = -1 / k := by
   intros; apply yield_wall_fixed <;> assumption
 
 end Field
@@ -153,6 +158,8 @@ theorem guard_pos_slope (k : Rat) : Guarded k (fun a => 0 < 1 + k * a) := by
   rw [stretch_compose]; exact Rat.mul_pos ha hb
 
 /-- **yield_chance_range** (was clamp; guard on dial −1): chances stay in [0, 1]; a ∘ b = a + b − ab is the chance of either.
+    Plain words: On dial −1, combining two chances gives another chance, so the answer stays between 0 and 1.
+    Formal: Guarded (−1) (fun a => 0 ≤ a ∧ a ≤ 1): on dial −1, a ∘ b = a + b − ab stays in [0, 1] when a and b do.
 Mathlib: `unitInterval`. -/
 theorem yield_chance_range : Guarded (-1 : Rat) (fun a => 0 ≤ a ∧ a ≤ 1) := by
   refine ⟨by grind, fun a b ⟨a0, a1⟩ ⟨b0, b1⟩ => ?_⟩
@@ -165,19 +172,22 @@ theorem yield_chance_range : Guarded (-1 : Rat) (fun a => 0 ≤ a ∧ a ≤ 1) :
 theorem guard_chance : Guarded (-1 : Rat) (fun a => 0 ≤ a ∧ a ≤ 1) := by
   intros; apply yield_chance_range <;> assumption
 
-/-- **yield_range** (was bracket): on a dial k ≥ 0, with values ≥ 0, composition keeps order, so a row [a₁, a₂] composed with a row
-    [b₁, b₂] lands in [a₁ ∘ b₁, a₂ ∘ b₂]: one row stands for a whole range. -/
-theorem yield_range {k a₁ a₂ b₁ b₂ : Rat} (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
+/-- **yield_composition_monotone_in_both_inputs** (was bracket): on a dial k ≥ 0, with values ≥ 0, composition keeps order, so a row [a₁, a₂] composed with a row
+    [b₁, b₂] lands in [a₁ ∘ b₁, a₂ ∘ b₂]: one row stands for a whole range.
+    Plain words: On a nonnegative dial, with nonnegative numbers, making either input bigger makes the composite bigger, so one row of ranges stands for a whole range of answers.
+    Formal: for 0 ≤ k, 0 ≤ a₁ ≤ a₂ and 0 ≤ b₁ ≤ b₂: circK k a₁ b₁ ≤ circK k a₂ b₂.
+  -/
+theorem yield_composition_monotone_in_both_inputs {k a₁ a₂ b₁ b₂ : Rat} (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
     circK k a₁ b₁ ≤ circK k a₂ b₂ := by
   have s1 : a₁ * b₁ ≤ a₁ * b₂ := Rat.mul_le_mul_of_nonneg_left h₂ ha
   have s2 : a₁ * b₂ ≤ a₂ * b₂ := Rat.mul_le_mul_of_nonneg_right h₁ (by grind)
   have s3 : k * (a₁ * b₁) ≤ k * (a₂ * b₂) := Rat.mul_le_mul_of_nonneg_left (by grind) hk
   unfold circK; grind
 
-/-- Old name of `yield_range`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+/-- Old name of `yield_composition_monotone_in_both_inputs`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem bracket {k a₁ a₂ b₁ b₂ : Rat} (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
     circK k a₁ b₁ ≤ circK k a₂ b₂ := by
-  intros; apply yield_range <;> assumption
+  intros; apply yield_composition_monotone_in_both_inputs <;> assumption
 
 /-! ## Brennan's three: decline (NULL), unroll (lazy streams), swizzle
 
@@ -189,7 +199,7 @@ section Decline
 variable {K : Type} [Field K] [DecidableEq K]
 
 /-- The input that gives c, or nothing at the wall: no junk value. -/
-def solveOpt (f : Aff K) (c : K) : Option K := if stretch f = 0 then none else some ((c - read f) / stretch f)
+def solveOpt (f : Aff K) (c : K) : Option K := if stretch f = 0 then none else some ((c - f.b) / stretch f)
 
 /-- **decline**: an answer that comes back is a real answer...
     Not an RCL move: the move decline was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Option` (core Lean). -/
@@ -392,6 +402,8 @@ theorem probe {k : R} {P : R → Prop} (hP : ∀ a b, P (circK k a b) ↔ P a �
 
 /-- **is_on_wall** (was probe the wall): a chain lands on the wall −1/k (its slope 1 + k·x is 0) exactly when some piece does. Needs
     values where a product is 0 only when a factor is (whole numbers, fractions), and 1 ≠ 0.
+    Plain words: A chain of numbers lands on the wall (slope 0) exactly when one of its pieces does.
+    Formal: where products vanish only through a factor and 1 ≠ 0: 1 + k·fold k l = 0 ↔ ∃ a ∈ l, 1 + k·a = 0.
 Mathlib: `List.prod_eq_zero_iff`. -/
 theorem is_on_wall {k : R} (hz : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h1 : (1 : R) ≠ 0) (l : List R) :
     1 + k * fold k l = 0 ↔ ∃ a ∈ l, 1 + k * a = 0 := by

@@ -38,14 +38,46 @@ theorem holds_lo (x : Bracket) (n : Nat) : x.Holds n (x.lo n) := ⟨Rat.le_refl,
 theorem holds_lo_later (x : Bracket) {n m : Nat} (h : n ≤ m) : x.Holds n (x.lo m) :=
   ⟨x.lo_mono h, x.lo_le_hi_any m n⟩
 
-/-- **yield equal by shared point at every step** (candidate): if at every step some fraction sits inside both
-    brackets, the two numbers are equal. Familiar name: nested intervals that always meet pin down the same number
-    (Cauchy sequences whose difference goes to 0; Mathlib builds `Real` as their quotient). -/
+/-- **yield equal by close points at every step** (move, query level; merged Dec 13, 2026 with *yield equal by
+    shared point at every step*, which is now its gap-zero setting below; Brennan: "Merge them").
+
+    Plain words: two numbers built as shrinking brackets are the same number if, at every step, you can always find
+    a point in each bracket with the two points as close together as you like.
+
+    Formal: if for every step n and every ε > 0 there are p ∈ [x.lo n, x.hi n] and q ∈ [y.lo n, y.hi n] with
+    |p − q| ≤ ε, then x ≈ y (each is at most the other at every step).
+
+    Familiar names: nested intervals, and Cauchy sequences whose difference goes to 0 (Mathlib builds `Real` as
+    their quotient). Settings: gap zero, p = q, is `yield_equal_by_shared_point_at_every_step`.
+
+    Example: `exp_add_equal_mul` (exp (a + b) = exp a · exp b) closes the gap between the partial sums. -/
+theorem yield_equal_by_close_points_at_every_step (x y : Bracket)
+    (h : ∀ n (ε : Rat), 0 < ε → ∃ p q, x.Holds n p ∧ y.Holds n q ∧ p ≤ q + ε ∧ q ≤ p + ε) : x ≈ y := by
+  constructor
+  · intro n
+    by_cases hc : x.lo n ≤ y.hi n
+    · exact hc
+    · obtain ⟨p, q, hp, hq, h1, _⟩ := h n ((x.lo n - y.hi n) / 2) (by grind)
+      have := hp.1; have := hq.2; grind
+  · intro n
+    by_cases hc : y.lo n ≤ x.hi n
+    · exact hc
+    · obtain ⟨p, q, hp, hq, _, h2⟩ := h n ((y.lo n - x.hi n) / 2) (by grind)
+      have := hp.2; have := hq.1; grind
+
+/-- **yield equal by shared point at every step** (named setting of *yield equal by close points at every step*,
+    gap zero; kept by name, Dec 13, 2026).
+
+    Plain words: if at every step one fraction sits inside both brackets, the two numbers are equal.
+
+    Formal: (∀ n, ∃ p, x.Holds n p ∧ y.Holds n p) → x ≈ y; the close-points move with q = p.
+
+    Example: `equal_iff_shared_point` uses it for one direction. -/
 theorem yield_equal_by_shared_point_at_every_step (x y : Bracket)
-    (h : ∀ n, ∃ p, x.Holds n p ∧ y.Holds n p) : x ≈ y := by
-  constructor <;> intro n <;> obtain ⟨p, ⟨a, b⟩, ⟨c, d⟩⟩ := h n
-  · exact Rat.le_trans a d
-  · exact Rat.le_trans c b
+    (h : ∀ n, ∃ p, x.Holds n p ∧ y.Holds n p) : x ≈ y :=
+  yield_equal_by_close_points_at_every_step x y fun n ε hε => by
+    obtain ⟨p, hx, hy⟩ := h n
+    exact ⟨p, p, hx, hy, by grind, by grind⟩
 
 /-- Equal numbers share a point at every step: the larger of the two lower cuts. -/
 theorem shared_point_of_equal {x y : Bracket} (h : x ≈ y) (n : Nat) : ∃ p, x.Holds n p ∧ y.Holds n p := by

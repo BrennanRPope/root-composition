@@ -15,8 +15,8 @@
   order on the numbers rather than on the lists of cuts.
 
   **The moves (candidates).**
-  * **yield bound of limit by every cut**: if every lower cut of x is at most q, then x ≤ q.
-  * **yield floor of limit by every cut**: if every upper cut of x is at least q, then q ≤ x.
+  * **yield bound of limit by every lower bracket end**: if every lower cut of x is at most q, then x ≤ q.
+  * **yield floor of limit by every upper bracket end**: if every upper cut of x is at least q, then q ≤ x.
   These are the bridge from "every finite cut" to "the limit". With the order defined by cuts they are one line each,
   which is the point: once a number is its brackets, a bound on every cut is a bound on the number.
 
@@ -103,18 +103,23 @@ theorem le_trans {x y z : Bracket} (hxy : x ≤ y) (hyz : y ≤ z) : x ≤ z := 
   have a4 := z.hi_anti (Nat.le_max_left n m)
   grind
 
-/-- **yield bound of limit by every cut** (candidate): if every lower cut of x is at most the fraction q, then x ≤ q.
+/-- **yield bound of limit by every lower bracket end** (candidate; was *…by every cut*, renamed Dec 13, 2026, Brennan: "Use bracket end"): if every lower bracket end of x
+    is at most the fraction q, then x ≤ q.
     Interface: takes a number x (its brackets) and a fraction q with x.lo n ≤ q for every step n; returns
-    x ≤ ofRat q. Familiar name: a limit keeps a bound that every term keeps (the least upper bound of the cuts is at
+    x ≤ ofRat q. Familiar name: a limit keeps a bound that every term keeps (the least upper bound of the lower bracket ends is at
     most q).
+    Plain words: If every lower end of a number's shrinking brackets is at most q, the number itself is at most q.
+    Formal: for x : Bracket and q : Rat, (∀ n, x.lo n ≤ q) → x ≤ ofRat q.
 Mathlib: `le_of_tendsto'`, `ciSup_le` (on the real numbers). -/
-theorem yield_bound_of_limit_by_every_cut (x : Bracket) (q : Rat) (h : ∀ n, x.lo n ≤ q) : x ≤ ofRat q := h
+theorem yield_bound_of_limit_by_every_lower_bracket_end (x : Bracket) (q : Rat) (h : ∀ n, x.lo n ≤ q) : x ≤ ofRat q := h
 
-/-- **yield floor of limit by every cut** (candidate): if every upper cut of x is at least the fraction q, then
+/-- **yield floor of limit by every upper bracket end** (candidate; was *…by every cut*, renamed Dec 13, 2026): if every upper bracket end of x is at least the fraction q, then
     q ≤ x. Interface: takes a number x and a fraction q with q ≤ x.hi n for every step n; returns ofRat q ≤ x.
     Familiar name: a limit keeps a floor that every term keeps.
+    Plain words: If every upper end of a number's shrinking brackets is at least q, the number itself is at least q.
+    Formal: for x : Bracket and q : Rat, (∀ n, q ≤ x.hi n) → ofRat q ≤ x.
 Mathlib: `ge_of_tendsto'`, `le_ciInf` (on the real numbers). -/
-theorem yield_floor_of_limit_by_every_cut (x : Bracket) (q : Rat) (h : ∀ n, q ≤ x.hi n) : ofRat q ≤ x := h
+theorem yield_floor_of_limit_by_every_upper_bracket_end (x : Bracket) (q : Rat) (h : ∀ n, q ≤ x.hi n) : ofRat q ≤ x := h
 
 end Bracket
 
@@ -161,22 +166,22 @@ def e : Bracket where
       rw [Rat.div_def, Rat.div_def, Rat.one_mul, Rat.one_mul, Rat.inv_inv]
     grind
 
-/-- e ≤ 3, by **yield bound of limit by every cut**: every lower cut is under 3. -/
+/-- e ≤ 3, by **yield bound of limit by every lower bracket end**: every lower cut is under 3. -/
 theorem e_le_three : e ≤ ofRat 3 :=
-  yield_bound_of_limit_by_every_cut e 3 (fun n => Rat.le_of_lt (s_lt_three (n + 1)))
+  yield_bound_of_limit_by_every_lower_bracket_end e 3 (fun n => Rat.le_of_lt (s_lt_three (n + 1)))
 
-/-- Every staircase (1 + 1/n)ⁿ is at most e, by **yield floor of limit by every cut**. -/
+/-- Every staircase (1 + 1/n)ⁿ is at most e, by **yield floor of limit by every upper bracket end**. -/
 theorem stair_le_e (n : Nat) (hn : 1 ≤ n) : ofRat (stair n) ≤ e :=
-  yield_floor_of_limit_by_every_cut e (stair n) (fun m => stair_le_u n (m + 1) hn (by omega))
+  yield_floor_of_limit_by_every_upper_bracket_end e (stair n) (fun m => stair_le_u n (m + 1) hn (by omega))
 
 /-- e to seven places: 2.7182818 ≤ e ≤ 2.7182819, each by one move and one kernel check of a cut. -/
 theorem e_seven_places : ofRat (27182818 / 10000000) ≤ e ∧ e ≤ ofRat (27182819 / 10000000) := by
   constructor
-  · apply yield_floor_of_limit_by_every_cut
+  · apply yield_floor_of_limit_by_every_upper_bracket_end
     intro m
     have hs : (27182818 / 10000000 : Rat) ≤ s 10 := by rw [CircleOp.E.cached_e_lower_cut_s_at_10]; decide +kernel
     exact Rat.le_trans hs (e.lo_le_hi_any 9 m)
-  · apply yield_bound_of_limit_by_every_cut
+  · apply yield_bound_of_limit_by_every_lower_bracket_end
     intro m
     have hu : u 10 ≤ (27182819 / 10000000 : Rat) := by rw [CircleOp.E.cached_e_upper_cut_u_at_10]; decide +kernel
     exact Rat.le_trans (e.lo_le_hi_any m 9) hu
