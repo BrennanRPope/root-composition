@@ -50,6 +50,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4__Limits
 import FusedAlgebra.Foundations.Lean_9_2_5_4_3__Equality
 import FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral
 
 namespace Moves.Examples
 
@@ -292,5 +293,16 @@ example : (3 : Rat) * 3⁻¹ = 1 := yield_equal_one_from_product_with_inverse .s
 
 -- move: yield inverse keeps sign above zero | query | candidate | Moves.yield_inverse_keeps_sign_above_zero
 example : (0 : Rat) < 4⁻¹ := yield_inverse_keeps_sign_above_zero .strict (by decide)
+
+-- The integral (page 9.2.5.4.14, Dec 13, 2026; Brennan: "Yes build those 5 steps"). Area under a curve by halving
+-- boxes; the exact value from a curve that climbs like it.
+
+-- move: yield area equal by antiderivative | query | candidate | Moves.Limits.Integral.yield_area_equal_by_antiderivative, def:areaUnder
+theorem slope_one_zero_two : Moves.Limits.Integral.SlopeBound (fun _ => 1) 0 2 0 := by
+  intro x y _ _ _; constructor <;> grind
+example : Moves.Limits.Integral.areaUnder (fun _ => 1) 0 2 0 (by decide +kernel) (by decide +kernel) slope_one_zero_two
+    ≈ Moves.Limits.Bracket.ofRat ((fun x : Rat => x) 2 - (fun x : Rat => x) 0) :=
+  Moves.Limits.Integral.yield_area_equal_by_antiderivative (by decide +kernel) (by decide +kernel) slope_one_zero_two
+    (fun x => x) (M := 0) (by decide +kernel) (fun x y _ _ _ => by constructor <;> grind)
 
 end Moves.Examples

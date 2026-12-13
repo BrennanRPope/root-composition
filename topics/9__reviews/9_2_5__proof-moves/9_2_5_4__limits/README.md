@@ -95,6 +95,7 @@ the facts about e are stated about the number itself.
 - **Gregory's sum is the angle of 1 + ix: done Dec 13, 2026** on [9.2.5.4.11](9_2_5_4_11__gregory-angle/README.md): step 3 of 4 toward cos (π/2) = 0. For 0 ≤ x ≤ 1/5, cos and sin of twice Gregory's sum are (1 − x²)/(1 + x²) and 2x/(1 + x²), by short steps and angle addition.
 - **cos (π/2) = 0: done Dec 13, 2026** on [9.2.5.4.12](9_2_5_4_12__cos-half-pi/README.md): step 4 of 4. cos (π/2) = 0, sin (π/2) = 1, cos π = −1 and sin π = 0 for the number π: π is the turning point of cos.
 - **Euler's identity: done Dec 13, 2026** on [9.2.5.4.13](9_2_5_4_13__euler-identity/README.md): e^(iπ) + 1 = 0 at the number π. exp's series at i·s, for s near π and taken far enough, is within any ε of −1.
+- **The integral: step 1 of 5 done Dec 13, 2026** on [9.2.5.4.14](9_2_5_4_14__integral/README.md): the area under a curve with a slope bound, by left sums over halving boxes; candidate move yield area equal by antiderivative; area under x and x² from 0 to 1 is 1/2 and 1/3. Next: the rules, curves whose values are numbers, out to infinity, Gamma.
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions
