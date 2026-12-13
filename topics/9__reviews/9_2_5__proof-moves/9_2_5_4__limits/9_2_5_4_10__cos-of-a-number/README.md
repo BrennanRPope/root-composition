@@ -34,10 +34,10 @@ identity for fractions at a point of X's bracket.
 
 | Piece | Lean | What it is |
 |---|---|---|
-| terms move slowly | `expTerm_within`, `expTerm_succ_close` | for s, t in [−M, M]: \|sᵏ/k!\| ≤ Mᵏ/k!, and the (k+1)-th terms are within \|s − t\| · Mᵏ/k! |
+| terms move slowly (now on [9.2.5.4.4](../9_2_5_4_4__series-product/README.md)) | `expTerm_within`, `expTerm_succ_close` | for s, t in [−M, M]: \|sᵏ/k!\| ≤ Mᵏ/k!, and the (k+1)-th terms are within \|s − t\| · Mᵏ/k! |
 | series moves slowly | `series_close_of_points_close`, `expBound`, `expSum_le_expBound` | cos's (or sin's) partial sums at s and t are within \|s − t\| · expBound M, for every length |
 | series settled | `series_settled` | past exp M's start, more terms move the partial sum by at most 2 · Mᴷ/K! |
-| a number from cuts | `runMax`, `runMin`, `ofConsistentCuts`, `ofConsistentCuts_holds` | cuts that never cross and close in make a number |
+| a number from cuts (now on [9.2.5.4.3](../9_2_5_4_3__equality/README.md)) | `runMax`, `runMin`, `ofConsistentCuts`, `ofConsistentCuts_holds` | cuts that never cross and close in make a number |
 | cos and sin of a number | `trigLo`, `trigHi`, `trigOfNumber`, `cosOfNumber`, `sinOfNumber` | the widened cuts, and the numbers they make |
 | the one fact | `series_between_cuts`, `cosOfNumber_holds`, `sinOfNumber_holds` | partial sums at any fraction in X's step-n bracket sit in the step-n bracket of cos X (sin X) |
 | fractions as before | `cosOfNumber_ofRat_equal`, `sinOfNumber_ofRat_equal` | cos of the fraction t, as a number, is the old cos t (sin likewise) |

@@ -37,6 +37,8 @@ both hold the fraction p · q = q · p at every step, and are equal. Every law o
 | the laws | `add_comm`, `add_assoc`, `add_zero`, `sub_self`, `mul_comm`, `mul_assoc`, `mul_one`, `mul_add`, `mul_sub_add`, `mul_ofRat_equal` | swap, regroup, spread, 0 and 1 do nothing, x − x = 0, (x − y)(x + y) = x² − y² |
 | uses | `e_equal_exp_one`, `exp_zero_equal_one` | the two builds of e are one number; exp 0 = 1 exactly |
 
+Also here since Dec 13, 2026 (moved from [9.2.5.4.10](../9_2_5_4_10__cos-of-a-number/README.md) so [9.2.5.4.16](../9_2_5_4_16__number-curves/README.md) can use it): a number from cuts that never cross and close in (`runMax`, `runMin`, `ofConsistentCuts`, `ofConsistentCuts_holds`).
+
 ## What comes next
 
 - **exp(x) · exp(−x) = 1 exactly**, and exp(a + b) = exp a · exp b: done Dec 12, 2026 on

@@ -401,4 +401,109 @@ theorem exp_mul_exp_neg_equal_one (x : Rat) : mul (exp x) (exp (-x)) ≈ ofRat 1
   rw [show x + -x = 0 by grind] at h
   exact equal_trans (equal_symm h) exp_zero_equal_one
 
+/-! ## Products of things inside a window
+
+(This section and the next moved here from page 9.2.5.4.10, cos of a number, Dec 13, 2026, so the integral of
+e^(−t), page 9.2.5.4.16, can use them too.) -/
+
+/-- If u is within U of 0 and v within V of 0, then u · v is within U · V of 0. -/
+theorem mul_within {u U v V : Rat} (hu : -U ≤ u ∧ u ≤ U) (hv : -V ≤ v ∧ v ≤ V) :
+    -(U * V) ≤ u * v ∧ u * v ≤ U * V := by
+  have hU : 0 ≤ U := by grind
+  have hV : 0 ≤ V := by grind
+  by_cases h : 0 ≤ u
+  · have a := yield_product_monotone_in_one_input .weak .second hv.2 h
+    have b := yield_product_monotone_in_one_input .weak .second hv.1 h
+    have c := yield_product_monotone_in_one_input .weak .first hu.2 hV
+    constructor <;> grind
+  · have h' : 0 ≤ -u := by grind
+    have a := yield_product_monotone_in_one_input .weak .second hv.2 h'
+    have b := yield_product_monotone_in_one_input .weak .second hv.1 h'
+    have c := yield_product_monotone_in_one_input .weak .first (show -u ≤ U by grind) hV
+    constructor <;> grind
+
+theorem sign_within {c : Rat} (hc : c = 1 ∨ c = 0 ∨ c = -1) {u U : Rat} (hu : -U ≤ u ∧ u ≤ U) :
+    -U ≤ c * u ∧ c * u ≤ U := by
+  rcases hc with h | h | h <;> subst h <;> constructor <;> grind
+
+/-! ## Terms of the series: bounded, and moving slowly -/
+
+theorem expTerm_le_of_le {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) : ∀ k, expTerm x k ≤ expTerm y k
+  | 0 => Rat.le_refl
+  | k + 1 => by
+    have ih := expTerm_le_of_le hx hxy k
+    have hk : (0 : Rat) < (k : Rat) + 1 := by have := Rat.natCast_nonneg (a := k); grind
+    have hw := inv_nonneg_of_pos hk
+    have h1 : 0 ≤ x * ((k : Rat) + 1)⁻¹ := yield_product_keeps_sign_above_zero .weak hx hw
+    have h2 : x * ((k : Rat) + 1)⁻¹ ≤ y * ((k : Rat) + 1)⁻¹ := yield_product_monotone_in_one_input .weak .first hxy hw
+    have h3 := yield_product_monotone_in_one_input .weak .first ih h1
+    have h4 := yield_product_monotone_in_one_input .weak .second h2 (Rat.le_trans (expTerm_nonneg hx k) ih)
+    simp only [expTerm]
+    exact Rat.le_trans h3 h4
+
+/-- Inside [−M, M], each term sᵏ/k! is within Mᵏ/k! of 0. -/
+theorem expTerm_within {s M : Rat} (hs : -M ≤ s ∧ s ≤ M) (k : Nat) :
+    -expTerm M k ≤ expTerm s k ∧ expTerm s k ≤ expTerm M k := by
+  have hsz : size s ≤ M := by unfold size; split <;> grind
+  have hle := expTerm_le_of_le (size_nonneg s) hsz k
+  have hn := expTerm_nonneg (size_nonneg s) k
+  rcases expTerm_sign s k with h | h <;> rw [h] <;> constructor <;> grind
+
+/-- **Terms move slowly**: for s, t in [−M, M] within d, the (k+1)-th terms are within d · Mᵏ/k!. -/
+theorem expTerm_succ_close {s t M d : Rat} (hs : -M ≤ s ∧ s ≤ M) (ht : -M ≤ t ∧ t ≤ M)
+    (hd : -d ≤ s - t ∧ s - t ≤ d) :
+    ∀ k, -(d * expTerm M k) ≤ expTerm s (k + 1) - expTerm t (k + 1) ∧
+      expTerm s (k + 1) - expTerm t (k + 1) ≤ d * expTerm M k
+  | 0 => by
+    have e : ∀ x : Rat, expTerm x 1 = x := by
+      intro x
+      have h : (((0:Nat):Rat) + 1)⁻¹ = 1 := by decide +kernel
+      show 1 * (x * (((0:Nat):Rat) + 1)⁻¹) = x
+      rw [h]; grind
+    rw [e, e]; simp only [expTerm]; constructor <;> grind
+  | k + 1 => by
+    have hM : 0 ≤ M := by grind
+    have ih := expTerm_succ_close hs ht hd k
+    have a := mul_within ih hs
+    have b := mul_within (expTerm_within ht (k + 1)) hd
+    have hk : (0 : Rat) < ((k + 1 : Nat) : Rat) + 1 := by have := Rat.natCast_nonneg (a := k + 1); grind
+    have hw := inv_nonneg_of_pos hk
+    have hwk : (((k + 1 : Nat) : Rat) + 1) * (((k + 1 : Nat) : Rat) + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
+    have hk' : (0 : Rat) < (k : Rat) + 1 := by have := Rat.natCast_nonneg (a := k); grind
+    have hwk' : ((k : Rat) + 1) * ((k : Rat) + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
+    -- Mᵏ/k! · M = (k + 1) · Mᵏ⁺¹/(k + 1)!
+    have hstep : expTerm M k * M = ((k : Rat) + 1) * expTerm M (k + 1) := by
+      simp only [expTerm]
+      have : ((k : Rat) + 1) * (expTerm M k * (M * ((k : Rat) + 1)⁻¹)) =
+        expTerm M k * M * (((k : Rat) + 1) * ((k : Rat) + 1)⁻¹) := by grind
+      rw [this, hwk']; grind
+    have hcast : ((k + 1 : Nat) : Rat) = (k : Rat) + 1 := by norm_cast
+    -- the difference of the next terms is (the difference times s plus t's term times s − t) / (k + 2)
+    have hid : expTerm s (k + 1 + 1) - expTerm t (k + 1 + 1) =
+        ((expTerm s (k + 1) - expTerm t (k + 1)) * s + expTerm t (k + 1) * (s - t)) *
+          (((k + 1 : Nat) : Rat) + 1)⁻¹ := by
+      simp only [expTerm]; grind
+    have hS : -((((k + 1 : Nat) : Rat) + 1) * (d * expTerm M (k + 1))) ≤
+          (expTerm s (k + 1) - expTerm t (k + 1)) * s + expTerm t (k + 1) * (s - t) ∧
+        (expTerm s (k + 1) - expTerm t (k + 1)) * s + expTerm t (k + 1) * (s - t) ≤
+          (((k + 1 : Nat) : Rat) + 1) * (d * expTerm M (k + 1)) := by
+      have e : (((k + 1 : Nat) : Rat) + 1) * (d * expTerm M (k + 1)) =
+          d * expTerm M k * M + expTerm M (k + 1) * d := by
+        rw [hcast]; have := congrArg (fun z => d * z) hstep; grind
+      rw [e]; constructor <;> grind
+    have m1 := yield_product_monotone_in_one_input .weak .first hS.1 hw
+    have m2 := yield_product_monotone_in_one_input .weak .first hS.2 hw
+    simp only [Strictness.bound, ProductInput.withFactor] at m1 m2
+    have e2 : (((k + 1 : Nat) : Rat) + 1) * (d * expTerm M (k + 1)) * (((k + 1 : Nat) : Rat) + 1)⁻¹ =
+        d * expTerm M (k + 1) := by
+      have : (((k + 1 : Nat) : Rat) + 1) * (d * expTerm M (k + 1)) * (((k + 1 : Nat) : Rat) + 1)⁻¹ =
+        d * expTerm M (k + 1) * ((((k + 1 : Nat) : Rat) + 1) * (((k + 1 : Nat) : Rat) + 1)⁻¹) := by grind
+      rw [this, hwk]; grind
+    rw [hid]
+    constructor
+    · have := m1; rw [show -((((k + 1 : Nat) : Rat) + 1) * (d * expTerm M (k + 1))) *
+        (((k + 1 : Nat) : Rat) + 1)⁻¹ = -((((k + 1 : Nat) : Rat) + 1) * (d * expTerm M (k + 1)) *
+        (((k + 1 : Nat) : Rat) + 1)⁻¹) by grind, e2] at this; exact this
+    · rw [← e2]; exact m2
+
 end Moves.Limits.SeriesProduct

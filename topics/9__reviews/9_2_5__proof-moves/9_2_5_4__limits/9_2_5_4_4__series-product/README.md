@@ -39,6 +39,8 @@ page 9.2.5.4.3 is the case ε = 0; here the two points never quite meet, they on
 | the move | `yield_equal_by_close_points_at_every_step` (candidate, query level) | close points at every step make two numbers equal |
 | uses | `exp_add_equal_mul`, `exp_mul_exp_neg_equal_one` | exp (a + b) ≈ exp a · exp b; exp x · exp (−x) ≈ 1 |
 
+Also here since Dec 13, 2026 (moved from [9.2.5.4.10](../9_2_5_4_10__cos-of-a-number/README.md) so [9.2.5.4.16](../9_2_5_4_16__number-curves/README.md) can use them): products of things inside a window (`mul_within`, `sign_within`) and the term bounds `expTerm_le_of_le`, `expTerm_within`, `expTerm_succ_close`.
+
 ## What comes next
 
 - **sin**, and cos² + sin² = 1 by the same product: done Dec 12, 2026 on [9.2.5.4.5](../9_2_5_4_5__sin/README.md).

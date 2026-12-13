@@ -314,4 +314,76 @@ theorem exp_zero_equal_one : exp 0 ≈ ofRat 1 := by
   · show 1 ≤ expSum 0 (n + expStart 0) + 2 * expTerm 0 (n + expStart 0)
     rw [hs, s0, t0]; decide +kernel
 
+/-! ## A number from cuts that never cross
+
+(Moved here from page 9.2.5.4.10, cos of a number, Dec 13, 2026, so the integral of a number curve, page 9.2.5.4.16,
+can use it too.) -/
+
+/-- The largest of a 0, …, a n. -/
+def runMax (a : Nat → Rat) : Nat → Rat
+  | 0 => a 0
+  | n + 1 => if runMax a n ≤ a (n + 1) then a (n + 1) else runMax a n
+
+/-- The smallest of b 0, …, b n. -/
+def runMin (b : Nat → Rat) : Nat → Rat
+  | 0 => b 0
+  | n + 1 => if b (n + 1) ≤ runMin b n then b (n + 1) else runMin b n
+
+theorem le_runMax (a : Nat → Rat) : ∀ n k, k ≤ n → a k ≤ runMax a n
+  | 0, k, h => by have : k = 0 := by omega
+                  subst this; exact Rat.le_refl
+  | n + 1, k, h => by
+    have ih := le_runMax a n
+    simp only [runMax]
+    rcases Nat.lt_or_ge k (n + 1) with h' | h'
+    · have := ih k (by omega); split <;> grind
+    · have : k = n + 1 := by omega
+      subst this; split <;> grind
+
+theorem runMax_le (a : Nat → Rat) {p : Rat} : ∀ n, (∀ k, k ≤ n → a k ≤ p) → runMax a n ≤ p
+  | 0, h => h 0 (Nat.le_refl 0)
+  | n + 1, h => by
+    have ih := runMax_le a n (fun k hk => h k (by omega))
+    have := h (n + 1) (Nat.le_refl _)
+    simp only [runMax]; split <;> grind
+
+theorem runMin_le (b : Nat → Rat) : ∀ n k, k ≤ n → runMin b n ≤ b k
+  | 0, k, h => by have : k = 0 := by omega
+                  subst this; exact Rat.le_refl
+  | n + 1, k, h => by
+    have ih := runMin_le b n
+    simp only [runMin]
+    rcases Nat.lt_or_ge k (n + 1) with h' | h'
+    · have := ih k (by omega); split <;> grind
+    · have : k = n + 1 := by omega
+      subst this; split <;> grind
+
+theorem le_runMin (b : Nat → Rat) {p : Rat} : ∀ n, (∀ k, k ≤ n → p ≤ b k) → p ≤ runMin b n
+  | 0, h => h 0 (Nat.le_refl 0)
+  | n + 1, h => by
+    have ih := le_runMin b n (fun k hk => h k (by omega))
+    have := h (n + 1) (Nat.le_refl _)
+    simp only [runMin]; split <;> grind
+
+/-- A number from cuts a k (below) and b j (above) that never cross and close in: the lower cut at step n is the
+    largest a so far, the upper cut the smallest b so far. Familiar name: the completeness of nested intervals,
+    here only for cuts already known to close (no choice, no limit taken). -/
+def ofConsistentCuts (a b : Nat → Rat) (hab : ∀ k j, a k ≤ b j) (hw : ∀ ε : Rat, 0 < ε → ∃ k, b k - a k ≤ ε) :
+    Bracket where
+  lo := runMax a
+  hi := runMin b
+  lo_le_hi n := runMax_le a n (fun k _ => le_runMin b n (fun j _ => hab k j))
+  lo_up n := runMax_le a n (fun k hk => le_runMax a (n + 1) k (by omega))
+  hi_down n := le_runMin b n (fun k hk => runMin_le b (n + 1) k (by omega))
+  narrows ε hε := by
+    obtain ⟨k, hk⟩ := hw ε hε
+    have := le_runMax a k k (Nat.le_refl k)
+    have := runMin_le b k k (Nat.le_refl k)
+    exact ⟨k, by grind⟩
+
+/-- A fraction that sits between a k and b k for every k ≤ n is inside the step-n bracket. -/
+theorem ofConsistentCuts_holds (a b : Nat → Rat) hab hw {n : Nat} {p : Rat}
+    (h : ∀ k, k ≤ n → a k ≤ p ∧ p ≤ b k) : (ofConsistentCuts a b hab hw).Holds n p :=
+  ⟨runMax_le a n (fun k hk => (h k hk).1), le_runMin b n (fun k hk => (h k hk).2)⟩
+
 end Moves.Limits

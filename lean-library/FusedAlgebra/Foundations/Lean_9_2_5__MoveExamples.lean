@@ -52,6 +52,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 import FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral
 import FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules
+import FusedAlgebra.Foundations.Lean_9_2_5_4_16__NumberCurves
 
 namespace Moves.Examples
 
@@ -348,5 +349,13 @@ example : Moves.Limits.Integral.areaUnder (fun x => x) 0 1 1 (by decide +kernel)
         (Moves.Limits.IntegralRules.slopeBound_right Moves.Limits.Integral.slope_x_zero_one (by decide +kernel))) :=
   Moves.Limits.IntegralRules.yield_equal_area_and_sum_of_areas_split_at_point (by decide +kernel) (by decide +kernel)
     (by decide +kernel) _
+
+-- move: yield area of number curve equal by antiderivatives | query | candidate | Moves.Limits.NumberCurves.yield_area_of_number_curve_equal_by_antiderivatives
+example : (Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).area (by decide +kernel) ≈
+    Moves.Limits.Bracket.sub (Moves.Limits.Bracket.ofRat 1) (Moves.Limits.exp (-1)) :=
+  Moves.Limits.NumberCurves.yield_area_of_number_curve_equal_by_antiderivatives _ _
+    (Moves.Limits.NumberCurves.expNegAntiderivative 1)
+    (Moves.Limits.NumberCurves.expNegAntiderivative_close 1 (by decide +kernel)) _
+    (Moves.Limits.NumberCurves.expNegAntiderivative_ends_hold 1)
 
 end Moves.Examples

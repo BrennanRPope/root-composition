@@ -39,7 +39,7 @@ the same halving move that built e and π (`halving_to_zero`).
 ## What is still open (the next four steps)
 
 - ~~**Step 2, the rules:** areas add, scale, keep order, and split at a point.~~ Done on [9.2.5.4.15](../9_2_5_4_15__integral-rules/README.md).
-- **Step 3, curves whose values are numbers** (e^(−t), powers t^(s−1)), not just fractions.
+- ~~**Step 3, curves whose values are numbers** (e^(−t), powers t^(s−1)), not just fractions.~~ Done for e^(−t) on [9.2.5.4.16](../9_2_5_4_16__number-curves/README.md); powers come with Gamma.
 - **Step 4, out to infinity**, with a tail that shrinks like e^(−t).
 - **Step 5, Gamma:** Γ(s) = ∫₀^∞ t^(s−1) e^(−t), then Γ(s+1) = sΓ(s) and Γ(n+1) = n!. The blow-up of t^(s−1)
   near 0 for s < 1 is a nameable shape change and gets its own step.
