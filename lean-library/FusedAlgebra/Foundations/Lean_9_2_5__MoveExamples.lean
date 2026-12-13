@@ -57,6 +57,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity
 import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
 import FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules
 import FusedAlgebra.Foundations.Lean_9_2_5_4_20__ChainRule
+import FusedAlgebra.Foundations.Lean_9_2_5_4_22__GammaStep
 
 namespace Moves.Examples
 
@@ -422,5 +423,11 @@ example (Q : Nat) (X : Rat) (hX : 0 ≤ X) (L : Nat) :
       constructor <;> grind)
     (Moves.Limits.Gamma.powSlope_nonneg hX (Q + 1))
     (Moves.Limits.Gamma.negSumBound_nonneg (Moves.Limits.Gamma.X_pow_nonneg hX (Q + 1)))
+
+-- move: yield area to infinity equal by shrinking bound | query | candidate | Moves.Limits.GammaStep.yield_area_to_infinity_equal_by_shrinking_bound
+example (n Q : Nat) : (Moves.Limits.GammaFractions.fracOutward (n + Q + 1) Q).toInfinity ≈
+    Moves.Limits.Bracket.scale (Moves.Limits.GammaStep.frac n Q) (Moves.Limits.GammaFractions.fracOutward n Q).toInfinity :=
+  Moves.Limits.GammaStep.yield_area_to_infinity_equal_by_shrinking_bound _ _ (Moves.Limits.GammaStep.stepBound n Q)
+    (Moves.Limits.GammaStep.stepBound_small n Q) (fun j => Moves.Limits.GammaStep.fracArea_step_within n Q j)
 
 end Moves.Examples

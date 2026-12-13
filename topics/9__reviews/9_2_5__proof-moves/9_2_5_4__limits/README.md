@@ -103,6 +103,7 @@ the facts about e are stated about the number itself.
 - **Rules for number curves: step 1 of 4 toward Γ at fractions, done Dec 13, 2026** on [9.2.5.4.19](9_2_5_4_19__number-curve-rules/README.md): split at a point, add, scale and order for areas under number curves (four candidate moves). Road: Γ(p/q) = q ∫₀^∞ u^(p−1) e^(−u^q) du, whole powers only.
 - **The chain rule: step 2 of 4 toward Γ at fractions, done Dec 13, 2026** on [9.2.5.4.20](9_2_5_4_20__chain-rule/README.md): candidate move **yield close antiderivative along rising curve**; e^(−u^q) as a number curve; ∫₀^X q u^(q−1) e^(−u^q) du = 1 − e^(−X^q).
 - **Γ at fractions: step 3 of 4, done Dec 13, 2026** on [9.2.5.4.21](9_2_5_4_21__gamma-at-fractions/README.md): Γ(p/q) = q ∫₀^∞ u^(p−1) e^(−u^q) du as a number for every fraction; check q = 1 gives n!.
+- **Γ(s + 1) = s · Γ(s): step 4 of 4, done Dec 13, 2026** on [9.2.5.4.22](9_2_5_4_22__gamma-step/README.md): by parts at every fraction, out to infinity; new candidate move yield area to infinity equal by shrinking bound.
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions
