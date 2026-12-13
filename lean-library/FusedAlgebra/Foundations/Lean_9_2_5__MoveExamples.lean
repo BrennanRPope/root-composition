@@ -59,6 +59,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules
 import FusedAlgebra.Foundations.Lean_9_2_5_4_20__ChainRule
 import FusedAlgebra.Foundations.Lean_9_2_5_4_22__GammaStep
 import FusedAlgebra.Foundations.Lean_9_2_5_4_23__GammaSameFraction
+import FusedAlgebra.Foundations.Lean_9_2_5_4_24__FractionPowers
 
 namespace Moves.Examples
 
@@ -440,5 +441,14 @@ example {a b a' b' : Rat} (c : Moves.Limits.NumberCurves.NumberCurve a b)
     (hFG : ∀ k, G k b' - G k a' = r * (F k b - F k a)) :
     d.area hab' ≈ Moves.Limits.Bracket.scale r (c.area hab) :=
   Moves.Limits.GammaSameFraction.yield_area_equal_scaled_area_by_matching_rises c d hab hab' r hr F G hF hG hFG
+
+-- move: yield equal nonnegative numbers by equal powers | query | candidate | Moves.Limits.FractionPowers.yield_equal_nonnegative_numbers_by_equal_powers
+-- (used on page 9.2.5.4.24: any number ≥ 0 whose q-th power is T is the q-th root of T)
+example (x : Moves.Limits.Bracket) (hx : Moves.Limits.Bracket.ofRat 0 ≤ x) (Q : Nat) (T : Rat) (hT : 0 ≤ T)
+    (h : Moves.Limits.FractionPowers.powNum x (Q + 1) ≈ Moves.Limits.Bracket.ofRat T) :
+    x ≈ Moves.Limits.FractionPowers.rootNum Q T hT :=
+  Moves.Limits.FractionPowers.yield_equal_nonnegative_numbers_by_equal_powers hx
+    (Moves.Limits.FractionPowers.rootNum_nonneg Q hT) Q
+    (Moves.Limits.Bracket.equal_trans h (Moves.Limits.Bracket.equal_symm (Moves.Limits.FractionPowers.rootNum_pow Q hT)))
 
 end Moves.Examples
