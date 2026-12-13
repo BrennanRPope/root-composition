@@ -42,7 +42,7 @@ Small helpers: `inv_le_inv_of_le` (a bigger positive fraction has a smaller inve
 
 ## What is still open (the last step)
 
-- **Step 5, Gamma:** Γ(s) = ∫₀^∞ t^(s−1) e^(−t) dt, with Γ(s + 1) = sΓ(s) by integration by parts and Γ(n + 1) = n!.
+- **Step 5, Gamma:** done for whole numbers Dec 13, 2026 on [9.2.5.4.18](../9_2_5_4_18__gamma/README.md): Γ(n + 1) = n! and Γ(n + 2) = (n + 1) Γ(n + 1). Fractional s, with the blow-up of t^(s−1) near 0, is open there.
   Whole-number powers come first; the blow-up of t^(s−1) near 0 for s < 1 is its own later step. Gamma's areas will
   settle by the rules of step 2 (the area past an end is small) rather than from a known value.
 

@@ -54,6 +54,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral
 import FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules
 import FusedAlgebra.Foundations.Lean_9_2_5_4_16__NumberCurves
 import FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity
+import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
 
 namespace Moves.Examples
 
@@ -370,5 +371,12 @@ example : Moves.Limits.ToInfinity.expNegOutward.toInfinity ≈ Moves.Limits.Brac
         (Moves.Limits.Bracket.add_le_add (Moves.Limits.Bracket.le_refl _) (fun _ => by
           show Moves.Limits.ToInfinity.expNegTailBound j ≤ 2 * Moves.Limits.ToInfinity.expNegTailBound j
           have := Moves.Limits.ToInfinity.expNegTailBound_nonneg j; grind))⟩)
+
+-- move: yield close antiderivative of product | query | candidate | Moves.Limits.Gamma.yield_close_antiderivative_of_product
+example : Moves.Limits.Gamma.CloseAntiderivative (fun t => t * t) (fun t => 1 * t + t * 1) 0 1 :=
+  Moves.Limits.Gamma.yield_close_antiderivative_of_product (Moves.Limits.Gamma.close_id 0 1)
+    (Moves.Limits.Gamma.close_id 0 1) (BF := 1) (fun t _ _ => by constructor <;> grind) (Bf := 1)
+    (fun t _ _ => by constructor <;> grind) (BG := 1) (fun t _ _ => by constructor <;> grind)
+    (Moves.Limits.Gamma.slope_id 0 1) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 end Moves.Examples

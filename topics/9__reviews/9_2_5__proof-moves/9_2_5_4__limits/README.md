@@ -99,6 +99,7 @@ the facts about e are stated about the number itself.
 - **The rules of the integral: step 2 of 5 done Dec 13, 2026** on [9.2.5.4.15](9_2_5_4_15__integral-rules/README.md): areas add, scale, keep order and split at any point (four candidate moves); the split uses one grid with an edge at the split point.
 - **Curves whose values are numbers: step 3 of 5 done Dec 13, 2026** on [9.2.5.4.16](9_2_5_4_16__number-curves/README.md): a run of fraction curves with one slope bound and a halving gap; its area by antiderivatives (candidate move **yield area of number curve equal by antiderivatives**); first check ∫₀^X e^(−t) dt = 1 − e^(−X).
 - **Out to infinity: step 4 of 5 done Dec 13, 2026** on [9.2.5.4.17](9_2_5_4_17__to-infinity/README.md): areas out to farther ends that settle within a shrinking tail; the area out to infinity as a number (candidate move **yield area to infinity equal by tail bound**); first check ∫₀^∞ e^(−t) dt = 1.
+- **Gamma at whole numbers: step 5 of 5 done Dec 13, 2026** on [9.2.5.4.18](9_2_5_4_18__gamma/README.md): the product rule on number curves (candidate move **yield close antiderivative of product**, integration by parts read backwards); Γ(n + 1) = n! and Γ(n + 2) = (n + 1) Γ(n + 1). Fractional s is open (it needs t^s and the blow-up at 0).
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions
