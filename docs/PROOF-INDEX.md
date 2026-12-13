@@ -4,7 +4,7 @@
 
 **Rule.** Check this index before suggesting or starting a proof, and add a row (or update one) in the same push whenever a proof lands. When a proof is rewritten in moves, fill its `moves` column and its `moves version` (the rules version below).
 
-**Counts.** 681 rows: 575 places in core Lean or on pages, 106 Mathlib ports; 76 rows written in moves; 81 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Counts.** 682 rows: 576 places in core Lean or on pages, 106 Mathlib ports; 77 rows written in moves; 82 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
 ## Rules versions
 
@@ -102,6 +102,7 @@ The move set of Root Composition Language (RCL, working name), the rules a proof
 | Gamma at whole numbers: Γ(n + 1) = n! | [Lean_9_2_5_4_18__Gamma.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_18__Gamma.lean) | limits 9.2.5.4.18 | 2.0 + yield area of number curve equal by antiderivatives, yield area to infinity equal by tail bound, yield close antiderivative of product |
 | Area under e^(−t) from 1 to 2 | [Lean_9_2_5_4_19__NumberCurveRules.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_19__NumberCurveRules.lean) | limits 9.2.5.4.19 | 2.0 + yield equal area of number curve and sum of areas split at point |
 | Substitution check: ∫₀^X q u^(q−1) e^(−u^q) du = 1 − e^(−X^q) | [Lean_9_2_5_4_20__ChainRule.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_20__ChainRule.lean) | limits 9.2.5.4.20 | 2.0 + yield close antiderivative along rising curve, yield area of number curve equal by antiderivatives |
+| Gamma at fractions over one: Γ((n + 1)/1) = n! | [Lean_9_2_5_4_21__GammaAtFractions.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_21__GammaAtFractions.lean) | limits 9.2.5.4.21 | 2.0 + yield area of number curve monotone in heights, yield equal area of number curve and sum of areas split at point, yield area to infinity equal by tail bound |
 
 ## Proved more than once
 
@@ -192,6 +193,7 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | Tsallis pseudo-additivity | [CoinRule.lean](../topics/3__quantum/3_2__spin-i-tie/3_2_10__lean-proof/CoinRule.lean): `tsallis_indep`<br>[Lean_3_5_2__EntropyNoise.lean](../topics/3__quantum/3_5_2__entropy-noise/lean/Lean_3_5_2__EntropyNoise.lean): `tsallis_weight`<br>[Lean_5_2_1__ThermoFused.lean](../topics/5__fields/5_2_1__thermodynamics/lean/Lean_5_2_1__ThermoFused.lean): `tsallis_composes`<br>[Lean_7_5_4__InfoFused.lean](../topics/7__pure-math/7_5_4__information-theory/lean/Lean_7_5_4__InfoFused.lean): `tsallis`<br>[Lean_7_5_5__InformationFull.lean](../topics/7__pure-math/7_5_5__information-theory-full/lean/Lean_7_5_5__InformationFull.lean): `tsallis_engine` | Lean_5_2_1__ThermoFused.lean: the page where it is the subject |
 | Vieta's formulas | [Lean_5_2_3__LeeYang.lean](../topics/5__fields/5_2_3__lee-yang/lean/Lean_5_2_3__LeeYang.lean): `ring_edges_vieta`<br>[Lean_6_1_1_2__RiemannRound3.lean](../topics/6__big-problems/6_1_1__riemann/6_1_1_2__round3/lean/Lean_6_1_1_2__RiemannRound3.lean): `fused_pair, fused_disc` | Lean_6_1_1_2__RiemannRound3.lean: general pair form |
 | Wilson's theorem | [Lean_7_3_1__KummerWilson.lean](../topics/7__pure-math/7_3_1__topology/lean/Lean_7_3_1__KummerWilson.lean): `wilson, wilson_iff`<br>[Lean_9_2_5_3_2__GolfWilson.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_2__GolfWilson.lean): `wilson_in_moves, alt_layer_by_turn` | Lean_7_3_1__KummerWilson.lean: the cube proof, with the converse |
+| Γ(n + 1) = n! | [Lean_9_2_5_4_21__GammaAtFractions.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_21__GammaAtFractions.lean): `gamma_at_fraction_over_one_equal_factorial, fracArea_settle, exp_neg_antitone` |  |
 
 ## Every theorem, by branch
 
@@ -818,6 +820,7 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | Gamma at whole numbers: Γ(n + 1) = n! | Γ(n + 1) = ∫₀^∞ tⁿ e^(−t) dt = n! for every whole n, and Γ(n + 2) = (n + 1) Γ(n + 1), by an antiderivative built by parts (the product rule on number curves) and areas out to 1, 2, 3, … settling on n! | [Lean_9_2_5_4_18__Gamma.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_18__Gamma.lean)<br>[9_2_5_4_18__gamma](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_18__gamma/README.md) | `gamma_at_succ_equal_factorial`, `gamma_at_succ_recurrence`, `area_under_power_times_exp_neg`, `yield_close_antiderivative_of_product` | limits 9.2.5.4.18 |  |
 | Area under e^(−t) from 1 to 2 | ∫₁² e^(−t) dt = e^(−1) − e^(−2), by splitting ∫₀² e^(−t) dt at 1 with the number-curve split rule | [Lean_9_2_5_4_19__NumberCurveRules.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_19__NumberCurveRules.lean)<br>[9_2_5_4_19__number-curve-rules](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_19__number-curve-rules/README.md) | `area_under_exp_neg_from_one_to_two`, `yield_equal_area_of_number_curve_and_sum_of_areas_split_at_point` | limits 9.2.5.4.19 |  |
 | Substitution check: ∫₀^X q u^(q−1) e^(−u^q) du = 1 − e^(−X^q) | For every whole q ≥ 1 and fraction X ≥ 0, ∫₀^X q u^(q−1) e^(−u^q) du = 1 − e^(−X^q), by the chain rule on number curves | [Lean_9_2_5_4_20__ChainRule.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_20__ChainRule.lean)<br>[9_2_5_4_20__chain-rule](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_20__chain-rule/README.md) | `area_under_substitution_check`, `yield_close_antiderivative_along_rising_curve` | limits 9.2.5.4.20 |  |
+| Gamma at fractions over one: Γ((n + 1)/1) = n! | Γ(p/q) = q ∫₀^∞ u^(p−1) e^(−u^q) du is a number for every fraction p/q (areas out to 1, 2, 3, … settle by comparison with u^(p−1) e^(−u)), and at q = 1 it equals n! | [Lean_9_2_5_4_21__GammaAtFractions.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_21__GammaAtFractions.lean)<br>[9_2_5_4_21__gamma-at-fractions](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_21__gamma-at-fractions/README.md) | `gamma_at_fraction_over_one_equal_factorial`, `fracArea_settle`, `exp_neg_antitone` | limits 9.2.5.4.21 | yes |
 
 ### Mathlib builds (lean-library-mathlib)
 
