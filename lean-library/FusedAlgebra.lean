@@ -63,6 +63,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_16__NumberCurves
 import FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity
 import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
 import FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules
+import FusedAlgebra.Foundations.Lean_9_2_5_4_20__ChainRule
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Euler
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano

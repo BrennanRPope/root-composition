@@ -56,6 +56,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_16__NumberCurves
 import FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity
 import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
 import FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules
+import FusedAlgebra.Foundations.Lean_9_2_5_4_20__ChainRule
 
 namespace Moves.Examples
 
@@ -407,5 +408,19 @@ example : ((Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).add
 example : ((Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).scale 3).area (by decide +kernel) ≈
     Moves.Limits.Bracket.scale 3 ((Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).area (by decide +kernel)) :=
   Moves.Limits.NumberCurveRules.yield_equal_area_of_scaled_number_curve_and_scaled_area _ _ _
+
+-- move: yield close antiderivative along rising curve | query | candidate | Moves.Limits.ChainRule.yield_close_antiderivative_along_rising_curve
+example (Q : Nat) (X : Rat) (hX : 0 ≤ X) (L : Nat) :
+    Moves.Limits.Gamma.CloseAntiderivative (fun u => -Moves.Limits.expSum (-(u ^ (Q + 1))) (L + 1))
+      (fun u => -(-Moves.Limits.expSum (-(u ^ (Q + 1))) L) * (((Q : Rat) + 1) * u ^ Q)) 0 X :=
+  Moves.Limits.ChainRule.yield_close_antiderivative_along_rising_curve
+    (Moves.Limits.Gamma.close_neg (Moves.Limits.Gamma.close_expSum_neg (Moves.Limits.Gamma.X_pow_nonneg hX (Q + 1)) L))
+    (Moves.Limits.Gamma.close_pow hX Q) (Moves.Limits.ChainRule.pow_rises X (Q + 1))
+    (Moves.Limits.ChainRule.pow_mapsInto (Q + 1)) (Moves.Limits.Gamma.slope_pow (Q + 1))
+    (fun t h1 h2 => by
+      have := Moves.Limits.Gamma.expSum_neg_boundedBy (Moves.Limits.Gamma.X_pow_nonneg hX (Q + 1)) L t h1 h2
+      constructor <;> grind)
+    (Moves.Limits.Gamma.powSlope_nonneg hX (Q + 1))
+    (Moves.Limits.Gamma.negSumBound_nonneg (Moves.Limits.Gamma.X_pow_nonneg hX (Q + 1)))
 
 end Moves.Examples

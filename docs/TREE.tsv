@@ -535,6 +535,7 @@ code	status	path	title	also_at	fit
 9.2.5.4.17	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_17__to-infinity	Out to infinity: areas out to farther ends that settle within a shrinking tail; the area out to infinity as a number; ∫₀^∞ e^(−t) dt = 1		
 9.2.5.4.18	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_18__gamma	Gamma at whole numbers: the product rule (integration by parts) on number curves; Γ(n + 1) = ∫₀^∞ tⁿ e^(−t) dt = n! and Γ(n + 2) = (n + 1) Γ(n + 1)		
 9.2.5.4.19	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_19__number-curve-rules	Rules for number curves: split at a point, add, scale, order; first check ∫₁² e^(−t) dt = e^(−1) − e^(−2)		
+9.2.5.4.20	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_20__chain-rule	The chain rule (substitution) on number curves; e^(−u^q) as a curve; ∫₀^X q u^(q−1) e^(−u^q) du = 1 − e^(−X^q)		
 9.2.5.5	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_5__lean-wrappers	Lean wrappers: the six most-called Lean facts in the proof language (signs of products, order under multiplying, inverses, powers) under RCL names, merged by setting		
 9.3.1	O	topics/9__reviews/9_3_1__known-vs-new	already known vs new here, a running tally (Nov 28): 65 known, 31 new here, 31 unsure (127 items). What		
 9.3.2	O	topics/9__reviews/9_3_2__closed-leads-revisit	Closed leads, re-judged with the fuller theory		
