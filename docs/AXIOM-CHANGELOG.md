@@ -15,6 +15,26 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-13 07:10 · reworded: which positive Δ gives the split plane (2.3)
+
+- **What changed:** core result 2.3 (C115) now says that a move u² = p·u + q gives the split plane only when Δ = p² + 4q
+  is the square of a non-zero fraction; a positive Δ that is not a square gives a field with no wall (ℚ(√Δ)), and over
+  the reals the two merge into the split plane, its wall reached only as a limit. Nothing added, widened, flagged,
+  unflagged, retired or swapped.
+- **Why:** Brennan, Dec 13, 2026: "Reword it", on the proposal from the number recipe page (0.4.4.3), which reached main
+  the same night. Since Dec 8 (C123) axioms 6 and 7 read over fractions, and over fractions "Δ positive" alone does not
+  give zero divisors.
+- **Fixed:** 2.3 is now exact on fractions: two non-zero values multiply to zero exactly when Δ is a square
+  (`NumberRecipe.wall_iff`); u² = 2 has none (`root2_no_wall`), and Pell values miss its cone by 1/y² (`pell_gap`); C127.
+- **Broke or put at risk:** none known yet. No proof or label moved. Pages that read "positive Δ means a light wall" on
+  real values still hold there; on fractions they need "a square Δ".
+- **Pages and claims affected:** docs/AXIOMS.md 2.3; topics/0__trunk/0_4_4__operation-at-levels/0_4_4_3__number-recipe
+  (page note, proposal_2_3.md marked adopted). Claims C115 (already said "split: perfect squares"), C127. No claim rows
+  changed.
+- **Commit:** this push.
+
+---
+
 ### 2026-12-08 21:55 · wording only: order is a choice
 
 - **What changed:** no axiom or core result was added, widened, flagged, unflagged, retired or swapped. Heading 2.2 now
