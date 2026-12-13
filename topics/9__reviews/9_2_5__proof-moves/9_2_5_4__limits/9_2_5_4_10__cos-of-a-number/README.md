@@ -47,8 +47,8 @@ identity for fractions at a point of X's bracket.
 
 ## What is still open
 
-- **Step 4.** Step 3 is done on [9.2.5.4.11](../9_2_5_4_11__gregory-angle/README.md) (twice Gregory's sum is the angle
-  of (1 + ix)²). Left: Machin's product (5 + i)⁴ (239 − i) = 114244 (1 + i), to reach cos (π/2) = 0.
+- **Steps 3 and 4: done Dec 13, 2026** on [9.2.5.4.11](../9_2_5_4_11__gregory-angle/README.md) and
+  [9.2.5.4.12](../9_2_5_4_12__cos-half-pi/README.md): cos (π/2) = 0.
 
 ## Assumptions
 

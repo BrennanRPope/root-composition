@@ -39,8 +39,7 @@ angles are 0, so at the end they agree: cos and sin of twice Gregory's sum are t
 
 ## What is still open
 
-- **Step 4.** Machin's product: π/2 = 4·(2·G(1/5)) − 2·G(1/239). With the angles of (5 + i)² and (239 + i)² from this
-  page and angle addition for numbers, cos (π/2) = 0 and sin (π/2) = 1.
+- **Step 4: done Dec 13, 2026** on [9.2.5.4.12](../9_2_5_4_12__cos-half-pi/README.md): cos (π/2) = 0.
 
 ## Assumptions
 

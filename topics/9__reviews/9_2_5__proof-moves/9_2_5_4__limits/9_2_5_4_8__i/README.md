@@ -46,8 +46,8 @@ the series, and ties it to e^(iπ).
 
 ## What is still open
 
-- **e^(iπ) = −1 exactly.** The check above works at two fractions beside π. The identity needs cos and sin of a
-  number (they are defined at fractions), the same step page 9.2.5.4.7 left open for cos (π/2) = 0.
+- **e^(iπ) = −1 exactly.** The check above works at two fractions beside π. cos π = −1 and sin π = 0 are now proved
+  for the number π ([9.2.5.4.12](../9_2_5_4_12__cos-half-pi/README.md)); what is left is e^(it) at a number t.
 - **Why this multiplication.** The rule (a, b)(c, d) = (ac − bd, ad + bc) is chosen so that multiplying by i is the
   quarter turn and the line multiplies as before. That it is the only such rule is the classical fact that a
   turn-and-stretch of the plane is a complex number; it is not proved here.

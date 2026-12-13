@@ -36,17 +36,16 @@ its odd denominator is at most 1, so the gap is at most 20/(4N + 1) (right). Tha
 
 ## What is still open
 
-- **cos (π/2) = 0.** The check above shows cos changes sign where π/2 sits, to four places. The identity needs cos
-  of a number (cos is defined at fractions) and the step from Gregory's series to the turning: that Gregory's sum
-  at x measures the angle of 1 + ix. In the Mathlib build (`lean-library-mathlib/FusedAlgebra/Topics/Pi.lean`) that
-  step is Mathlib's `Real.hasSum_arctan`; here it is not proved yet.
-- **π as the first zero of cos** waits on the same step.
+- **cos (π/2) = 0: done Dec 13, 2026** on [9.2.5.4.12](../9_2_5_4_12__cos-half-pi/README.md), with sin (π/2) = 1,
+  cos π = −1 and sin π = 0. The step from Gregory's series to the turning is
+  [9.2.5.4.11](../9_2_5_4_11__gregory-angle/README.md) (in the Mathlib build it is Mathlib's `Real.hasSum_arctan`).
+- **π as the first zero of cos**: that cos has no zero between 0 and π/2 is not proved yet.
 
 ## Assumptions
 
 - Fractions only; no real numbers, no complex numbers beyond Gaussian integers (pairs of integers).
 - Machin's identity, the nesting and the 50 places are from page 0.3.2. That Gregory's sums measure angles is not
-  assumed here; π is the number the brackets close on, and the tie to the turning is the open step above.
+  assumed here; π is the number the brackets close on, and the tie to the turning is proved on page 9.2.5.4.11.
 
 ## Known vs new
 
