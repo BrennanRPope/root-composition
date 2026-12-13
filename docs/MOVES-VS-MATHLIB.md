@@ -61,6 +61,14 @@ for numbers that are not negative; `List.Subperm.perm_of_length_le` does not exi
 `Finset.eq_of_subset_of_card_le`); `List.prod_join` is now `List.prod_flatten`. Names marked "(core Lean)" are in Lean
 itself.
 
+**Added since (Dec 13, 2026).** Brennan: "we got rid of a lot of the functions that were thin veneers, but I think we
+should consider wrapping some of the lean functions so our language is consistent". Six thin veneers over the Lean
+facts the proof language calls most, chosen by a use count and approved by him one at a time, each with its
+settings: yield product keeps sign above zero, yield product monotone in one input, yield weak bound from strict
+bound, view as power with one factor split off, yield equal one from product with inverse, yield inverse keeps sign
+above zero. All are wrappers by this page's marks, kept on the veneer rule; the Lean and Mathlib names each covers
+are on [9.2.5.5 Lean wrappers](../topics/9__reviews/9_2_5__proof-moves/9_2_5_5__lean-wrappers/README.md).
+
 ## Duplicates and wrappers: keep as veneer or drop
 
 | Move | Mark | Lean or Mathlib name (checked) | Proposal | Why |
