@@ -44,7 +44,7 @@ bounds (`mul_within`, `sign_within`, `expTerm_le_of_le`, `expTerm_within`, `expT
 
 ## What is still open (the next two steps)
 
-- **Step 4, out to infinity**, with a tail that shrinks like e^(−t).
+- ~~**Step 4, out to infinity**, with a tail that shrinks like e^(−t).~~ Done Dec 13, 2026 on [9.2.5.4.17](../9_2_5_4_17__to-infinity/README.md): ∫₀^∞ e^(−t) dt = 1.
 - **Step 5, Gamma:** Γ(s + 1) = sΓ(s) and Γ(n + 1) = n!. Powers t^(s−1) times e^(−t) are a fraction curve times a
   number curve; the blow-up of t^(s−1) near 0 for s < 1 is its own later step.
 

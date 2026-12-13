@@ -38,7 +38,7 @@ that the end points are fractions.
 ## What is still open (the next three steps)
 
 - ~~**Step 3, curves whose values are numbers** (e^(−t), powers t^(s−1)), not just fractions.~~ Done for e^(−t) on [9.2.5.4.16](../9_2_5_4_16__number-curves/README.md); powers come with Gamma.
-- **Step 4, out to infinity**, with a tail that shrinks like e^(−t).
+- ~~**Step 4, out to infinity**, with a tail that shrinks like e^(−t).~~ Done Dec 13, 2026 on [9.2.5.4.17](../9_2_5_4_17__to-infinity/README.md).
 - **Step 5, Gamma:** Γ(s + 1) = sΓ(s) and Γ(n + 1) = n!.
 
 ## Assumptions

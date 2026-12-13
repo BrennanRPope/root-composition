@@ -53,6 +53,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 import FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral
 import FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules
 import FusedAlgebra.Foundations.Lean_9_2_5_4_16__NumberCurves
+import FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity
 
 namespace Moves.Examples
 
@@ -357,5 +358,17 @@ example : (Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).area (by
     (Moves.Limits.NumberCurves.expNegAntiderivative 1)
     (Moves.Limits.NumberCurves.expNegAntiderivative_close 1 (by decide +kernel)) _
     (Moves.Limits.NumberCurves.expNegAntiderivative_ends_hold 1)
+
+-- move: yield area to infinity equal by tail bound | query | candidate | Moves.Limits.ToInfinity.yield_area_to_infinity_equal_by_tail_bound
+example : Moves.Limits.ToInfinity.expNegOutward.toInfinity ≈ Moves.Limits.Bracket.ofRat 1 :=
+  Moves.Limits.ToInfinity.yield_area_to_infinity_equal_by_tail_bound _ _ (fun j =>
+    ⟨Moves.Limits.Bracket.le_trans (Moves.Limits.ToInfinity.expNegArea_near_one j).1
+        (Moves.Limits.Bracket.add_le_add (Moves.Limits.Bracket.le_refl _) (fun _ => by
+          show Moves.Limits.ToInfinity.expNegTailBound j ≤ 2 * Moves.Limits.ToInfinity.expNegTailBound j
+          have := Moves.Limits.ToInfinity.expNegTailBound_nonneg j; grind)),
+     Moves.Limits.Bracket.le_trans (Moves.Limits.ToInfinity.expNegArea_near_one j).2
+        (Moves.Limits.Bracket.add_le_add (Moves.Limits.Bracket.le_refl _) (fun _ => by
+          show Moves.Limits.ToInfinity.expNegTailBound j ≤ 2 * Moves.Limits.ToInfinity.expNegTailBound j
+          have := Moves.Limits.ToInfinity.expNegTailBound_nonneg j; grind))⟩)
 
 end Moves.Examples

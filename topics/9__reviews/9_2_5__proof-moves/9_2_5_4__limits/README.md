@@ -98,6 +98,7 @@ the facts about e are stated about the number itself.
 - **The integral: step 1 of 5 done Dec 13, 2026** on [9.2.5.4.14](9_2_5_4_14__integral/README.md): the area under a curve with a slope bound, by left sums over halving boxes; candidate move yield area equal by antiderivative; area under x and x² from 0 to 1 is 1/2 and 1/3. Next: the rules, curves whose values are numbers, out to infinity, Gamma.
 - **The rules of the integral: step 2 of 5 done Dec 13, 2026** on [9.2.5.4.15](9_2_5_4_15__integral-rules/README.md): areas add, scale, keep order and split at any point (four candidate moves); the split uses one grid with an edge at the split point.
 - **Curves whose values are numbers: step 3 of 5 done Dec 13, 2026** on [9.2.5.4.16](9_2_5_4_16__number-curves/README.md): a run of fraction curves with one slope bound and a halving gap; its area by antiderivatives (candidate move **yield area of number curve equal by antiderivatives**); first check ∫₀^X e^(−t) dt = 1 − e^(−X).
+- **Out to infinity: step 4 of 5 done Dec 13, 2026** on [9.2.5.4.17](9_2_5_4_17__to-infinity/README.md): areas out to farther ends that settle within a shrinking tail; the area out to infinity as a number (candidate move **yield area to infinity equal by tail bound**); first check ∫₀^∞ e^(−t) dt = 1.
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions

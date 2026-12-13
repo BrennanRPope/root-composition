@@ -294,7 +294,7 @@ theorem secondCoef_nonneg {X : Rat} (hX : 0 ≤ X) : ∀ k, 0 ≤ secondCoef X k
     have h2 := expTerm_nonneg hX k
     exact yield_product_keeps_sign_above_zero .weak (by grind) hw
 
-theorem expTerm_one (x : Rat) : expTerm x 1 = x := by
+theorem expTerm_one_eq_self (x : Rat) : expTerm x 1 = x := by
   have h : (((0:Nat):Rat) + 1)⁻¹ = 1 := by decide +kernel
   show 1 * (x * (((0:Nat):Rat) + 1)⁻¹) = x
   rw [h]; grind
@@ -306,7 +306,7 @@ theorem expTerm_second_close {s t X d : Rat} (hs : -X ≤ s ∧ s ≤ X) (ht : -
     ∀ k, -(secondCoef X k * (d * d)) ≤ expTerm s (k + 1) - expTerm t (k + 1) - expTerm t k * (s - t) ∧
       expTerm s (k + 1) - expTerm t (k + 1) - expTerm t k * (s - t) ≤ secondCoef X k * (d * d)
   | 0 => by
-    rw [expTerm_one, expTerm_one]; simp only [secondCoef, expTerm]; constructor <;> grind
+    rw [expTerm_one_eq_self, expTerm_one_eq_self]; simp only [secondCoef, expTerm]; constructor <;> grind
   | k + 1 => by
     have ih := expTerm_second_close hs ht hd k
     have a1 := mul_within hd (expTerm_succ_close hs ht hd k)
