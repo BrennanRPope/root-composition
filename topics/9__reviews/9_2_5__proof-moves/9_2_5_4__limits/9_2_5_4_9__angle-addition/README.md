@@ -40,8 +40,9 @@ which sign pattern (cw or sw) comes out.
 
 ## What is still open
 
-- **Steps 2 to 4.** cos and sin at a number (not only a fraction), the link between Gregory's sum and the angle of
-  1 + ix, and Machin's product with doubling to reach cos (π/2) = 0.
+- **Steps 3 and 4.** (Step 2, cos and sin at a number, is done on
+  [9.2.5.4.10](../9_2_5_4_10__cos-of-a-number/README.md).) The link between Gregory's sum and the angle of 1 + ix,
+  and Machin's product with doubling to reach cos (π/2) = 0.
 
 ## Assumptions
 

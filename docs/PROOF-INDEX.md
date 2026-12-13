@@ -4,7 +4,7 @@
 
 **Rule.** Check this index before suggesting or starting a proof, and add a row (or update one) in the same push whenever a proof lands. When a proof is rewritten in moves, fill its `moves` column and its `moves version` (the rules version below).
 
-**Counts.** 670 rows: 564 places in core Lean or on pages, 106 Mathlib ports; 65 rows written in moves; 81 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Counts.** 671 rows: 565 places in core Lean or on pages, 106 Mathlib ports; 66 rows written in moves; 81 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
 ## Rules versions
 
@@ -90,6 +90,7 @@ The move set of Root Composition Language (RCL, working name), the rules a proof
 | i² = −1 from the sign patterns of cos and sin | [Lean_9_2_5_4_8__I.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_8__I.lean) | limits 9.2.5.4.8 | 2.0 |
 | Euler's formula e^(it) = cos t + i sin t | [Lean_9_2_5_4_8__I.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_8__I.lean) | limits 9.2.5.4.8 | 2.0 |
 | Angle addition formulas (on bracket numbers) | [Lean_9_2_5_4_9__AngleAddition.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_9__AngleAddition.lean) | limits 9.2.5.4.9 | 2.0 + yield equal by close points at every step |
+| cos and sin of a number (continuity of cos and sin) | [Lean_9_2_5_4_10__CosOfNumber.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_10__CosOfNumber.lean) | limits 9.2.5.4.10 | 2.0 + yield equal by shared point at every step, yield equal by close points at every step |
 
 ## Proved more than once
 
@@ -795,6 +796,7 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | i² = −1 from the sign patterns of cos and sin | the quarter turn (x, y) ↦ (−y, x) steps (cos's sign, sin's sign); i = (0, 1), i·i = −1, iⁿ = (cw n, sw n); on the line no fraction q has q ∘ q = −2 | [Lean_9_2_5_4_8__I.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_8__I.lean)<br>[9_2_5_4_8__i](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_8__i/README.md) | `no_fraction_halves_the_half_turn`, `quarter_turn_twice`, `quarter_turn_steps_the_patterns`, `i_squared_equal_neg_one`, `i_pow_equal_signs` | limits 9.2.5.4.8 |  |
 | Euler's formula e^(it) = cos t + i sin t | exp's series at i·t splits term by term into cos t's and sin t's terms; its sums land in the brackets of cos t and sin t; e^(iπ) ≈ −1 checked at 3.1415 and 3.1416 | [Lean_9_2_5_4_8__I.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_8__I.lean)<br>[9_2_5_4_8__i](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_8__i/README.md) | `expITerm_parts`, `expISum_parts`, `exp_i_t_lands_in_cos_sin`, `exp_i_pi_four_places` | limits 9.2.5.4.8 |  |
 | Angle addition formulas (on bracket numbers) | cos (a + b) = cos a cos b − sin a sin b and sin (a + b) = sin a cos b + cos a sin b for the series numbers at every pair of fractions; signs add like powers of i, one product lemma with a corner within 2 (\|a\| + \|b\|)^M/M!; closed by yield equal by close points at every step | [Lean_9_2_5_4_9__AngleAddition.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_9__AngleAddition.lean)<br>[9_2_5_4_9__angle-addition](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_9__angle-addition/README.md) | `cw_sw_add`, `combo_gap_le`, `cos_add_equal`, `sin_add_equal` | limits 9.2.5.4.9 | yes |
+| cos and sin of a number (continuity of cos and sin) | cos and sin carry over from fractions to numbers: partial sums at s, t in [−M, M] differ by at most \|s − t\| · expBound M, so the series at a number's lower cut, widened by the rest and by expBound times the width, gives cuts that never cross; fractions keep their old values, equal numbers give equal values, cos² + sin² = 1 and angle addition hold for numbers | [Lean_9_2_5_4_10__CosOfNumber.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_10__CosOfNumber.lean)<br>[9_2_5_4_10__cos-of-a-number](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_10__cos-of-a-number/README.md) | `series_close_of_points_close`, `ofConsistentCuts_holds`, `cosOfNumber_holds`, `cosOfNumber_ofRat_equal`, `cosOfNumber_congr`, `cos_sq_add_sin_sq_of_number`, `cosOfNumber_add_equal`, `sinOfNumber_add_equal` | limits 9.2.5.4.10 |  |
 
 ### Mathlib builds (lean-library-mathlib)
 
