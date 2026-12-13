@@ -51,6 +51,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin
 import FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log
 import FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi
 import FusedAlgebra.Foundations.Lean_9_2_5_4_8__I
+import FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Euler
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano

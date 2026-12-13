@@ -1,0 +1,4 @@
+cw(i+j) = cw i cw j - sw i sw j and sw(i+j) = sw i cw j + cw i sw j for i, j < 8: ok
+corner within 2 (|a|+|b|)^M / M! for a = 0.7, b = 1.1, M = 6..25: ok
+cos 1.8 = -0.227202094693, sin 1.8 = 0.973847630878 (25 terms)
+wrote figures/angle-addition.png

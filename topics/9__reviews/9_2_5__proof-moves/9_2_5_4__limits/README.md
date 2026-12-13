@@ -90,6 +90,7 @@ the facts about e are stated about the number itself.
 - **log for every fraction y > 0: done Dec 12, 2026** on [9.2.5.4.6](9_2_5_4_6__log/README.md), one series past 2 and below 1.
 - **π as a number: done Dec 12, 2026** on [9.2.5.4.7](9_2_5_4_7__pi/README.md): the Machin brackets of page 0.3.2 close.
 - **i: done Dec 12, 2026** on [9.2.5.4.8](9_2_5_4_8__i/README.md): the quarter turn that steps cos's and sin's sign patterns is i, and e^(it) = cos t + i sin t on brackets.
+- **Angle addition: done Dec 13, 2026** on [9.2.5.4.9](9_2_5_4_9__angle-addition/README.md): step 1 of 4 toward cos (π/2) = 0 (Brennan: "Build it in that order").
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions
