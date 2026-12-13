@@ -55,6 +55,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules
 import FusedAlgebra.Foundations.Lean_9_2_5_4_16__NumberCurves
 import FusedAlgebra.Foundations.Lean_9_2_5_4_17__ToInfinity
 import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
+import FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules
 
 namespace Moves.Examples
 
@@ -378,5 +379,33 @@ example : Moves.Limits.Gamma.CloseAntiderivative (fun t => t * t) (fun t => 1 * 
     (Moves.Limits.Gamma.close_id 0 1) (BF := 1) (fun t _ _ => by constructor <;> grind) (Bf := 1)
     (fun t _ _ => by constructor <;> grind) (BG := 1) (fun t _ _ => by constructor <;> grind)
     (Moves.Limits.Gamma.slope_id 0 1) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+-- move: yield area of number curve monotone in heights | query | candidate | Moves.Limits.NumberCurveRules.yield_area_of_number_curve_monotone_in_heights
+example : (Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).area (by decide +kernel) ≤
+    (Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).shift.area (by decide +kernel) :=
+  Moves.Limits.NumberCurveRules.yield_area_of_number_curve_monotone_in_heights _ _ _
+    (fun t ht => ((Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).value_shift t ht).2)
+
+-- move: yield equal area of number curve and sum of areas split at point | query | candidate | Moves.Limits.NumberCurveRules.yield_equal_area_of_number_curve_and_sum_of_areas_split_at_point
+example : (Moves.Limits.NumberCurves.expNegCurve 2 (by decide +kernel)).area (by decide +kernel) ≈
+    Moves.Limits.Bracket.add
+      (((Moves.Limits.NumberCurves.expNegCurve 2 (by decide +kernel)).restrict 0 1 (by decide +kernel)
+        (by decide +kernel)).area (by decide +kernel))
+      (((Moves.Limits.NumberCurves.expNegCurve 2 (by decide +kernel)).restrict 1 2 (by decide +kernel)
+        (by decide +kernel)).area (by decide +kernel)) :=
+  Moves.Limits.NumberCurveRules.yield_equal_area_of_number_curve_and_sum_of_areas_split_at_point _
+    (by decide +kernel) (by decide +kernel)
+
+-- move: yield equal area of sum of number curves and sum of areas | query | candidate | Moves.Limits.NumberCurveRules.yield_equal_area_of_sum_of_number_curves_and_sum_of_areas
+example : ((Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).add
+      (Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel))).area (by decide +kernel) ≈
+    Moves.Limits.Bracket.add ((Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).area (by decide +kernel))
+      ((Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).area (by decide +kernel)) :=
+  Moves.Limits.NumberCurveRules.yield_equal_area_of_sum_of_number_curves_and_sum_of_areas _ _ _
+
+-- move: yield equal area of scaled number curve and scaled area | query | candidate | Moves.Limits.NumberCurveRules.yield_equal_area_of_scaled_number_curve_and_scaled_area
+example : ((Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).scale 3).area (by decide +kernel) ≈
+    Moves.Limits.Bracket.scale 3 ((Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).area (by decide +kernel)) :=
+  Moves.Limits.NumberCurveRules.yield_equal_area_of_scaled_number_curve_and_scaled_area _ _ _
 
 end Moves.Examples
