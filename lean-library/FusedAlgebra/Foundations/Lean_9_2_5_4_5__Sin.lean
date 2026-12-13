@@ -54,14 +54,14 @@ theorem sin_one_four_places : ofRat (8414 / 10000) ≤ sin 1 ∧ sin 1 ≤ ofRat
   have h1 : (0 : Rat) ≤ 1 := by decide
   simp only [sin, h1, ↓reduceDIte]
   constructor
-  · apply yield_floor_of_limit_by_every_cut
+  · apply yield_floor_of_limit_by_every_upper_bracket_end
     intro m
     have hs : (8414 / 10000 : Rat) ≤ altSum (sinTerm 1) (2 * expStart 1 + 2 * 3) := by decide +kernel
     have := (sinOfNonneg 1 h1).lo_le_hi_any 3 m
     have hl : (sinOfNonneg 1 h1).lo 3 = altSum (sinTerm 1) (2 * expStart 1 + 2 * 3) := ofAlternatingFrom_lo _ _ _ _ 3
     rw [hl] at this
     exact Rat.le_trans hs this
-  · apply yield_bound_of_limit_by_every_cut
+  · apply yield_bound_of_limit_by_every_lower_bracket_end
     intro m
     have hu : altSum (sinTerm 1) (2 * expStart 1 + (2 * 3 + 1)) ≤ (8415 / 10000 : Rat) := by decide +kernel
     have := (sinOfNonneg 1 h1).lo_le_hi_any m 3

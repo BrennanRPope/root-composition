@@ -7,7 +7,7 @@
   AM–GM: n numbers that are not negative multiply to at most their mean to the n-th power. The proof in moves is one
   new candidate move, used once per number:
 
-  * **yield above tangent** (candidate): the power curve y = t^(n+1) sits above its tangent line. At t = a the
+  * **yield power curve above tangent line** (candidate): the power curve y = t^(n+1) sits above its tangent line. At t = a the
     tangent reaches a^n·((n+1)·b − n·a) at t = b, and the curve reaches b^(n+1). One induction; each step adds
     (n+1)·a^n·(b − a)², a square times something not negative. This is Bernoulli's inequality in tangent form.
 
@@ -26,14 +26,16 @@ import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 namespace Moves.ProofGolf.AMGM
 open Moves.Missing
 
-/-- **yield above tangent** (candidate): for a, b not negative, the curve t^(n+1) at b is at least its tangent line
+/-- **yield power curve above tangent line** (candidate): for a, b not negative, the curve t^(n+1) at b is at least its tangent line
     at a, read at b.
+    Plain words: The power curve t^(n+1) sits above each of its tangent lines.
+    Formal: for 0 ≤ a, 0 ≤ b and every n: aⁿ·((n + 1)·b − n·a) ≤ b^(n+1), the tangent to t^(n+1) at a, read at b.
 Mathlib: `one_add_mul_le_pow` (Bernoulli). -/
-theorem yield_above_tangent {a b : Rat} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+theorem yield_power_curve_above_tangent_line {a b : Rat} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     ∀ n : Nat, a ^ n * ((n + 1) * b - n * a) ≤ b ^ (n + 1)
   | 0 => by simp; grind
   | n + 1 => by
-    have ih := yield_product_monotone_in_one_input .weak .first (yield_above_tangent ha hb n) hb
+    have ih := yield_product_monotone_in_one_input .weak .first (yield_power_curve_above_tangent_line ha hb n) hb
     have hsq : 0 ≤ a ^ n * ((n + 1) * ((b - a) * (b - a))) :=
       yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero_power .weak ha) (yield_product_keeps_sign_above_zero .weak (by grind) (sq_nonneg _))
     rw [view_as_power_with_one_factor_split_off a n, view_as_power_with_one_factor_split_off b (n + 1)]; push_cast; grind
@@ -60,7 +62,7 @@ theorem am_gm (x : Rat) (t : List Rat) (h : ∀ y ∈ x :: t, 0 ≤ y) :
   | nil => simp [mean]; grind
   | cons y t ih =>
     have ht := ih y (fun z hz => h z (List.mem_cons_of_mem _ hz))
-    have k := yield_above_tangent (mean_nonneg fun z hz => h z (List.mem_cons_of_mem _ hz)) (mean_nonneg h)
+    have k := yield_power_curve_above_tangent_line (mean_nonneg fun z hz => h z (List.mem_cons_of_mem _ hz)) (mean_nonneg h)
       (y :: t).length
     have e : ((y :: t).length + 1 : Rat) * mean (x :: y :: t) - (y :: t).length * mean (y :: t) = x := by
       simp only [mean, List.sum_cons, List.length_cons]; push_cast; grind

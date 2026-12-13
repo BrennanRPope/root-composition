@@ -118,13 +118,13 @@ theorem lenses_apart (P1 d P2 : Int) :
 theorem squeeze_multiplies (P1 d P2 : Int) :
     1 - d * circK (-d) P1 P2 = (1 - d * P1) * (1 - d * P2) := by
   -- In moves (9.2.5): a squeeze factor is a slope on dial −d; carry the lift through, slopes multiply.
-  rw [← Moves.stretch_lift_neg]; carry [Moves.stretch_lift_neg]
+  rw [← Moves.stretch_view_as_line_neg]; carry [Moves.stretch_view_as_line_neg]
 
 /-- the wall: a first lens that focuses exactly on the second (d·P₁ = 1) makes the second lens
     change nothing: the field lens of telescope eyepieces -/
 theorem field_lens (P1 d P2 : Int) (h : d * P1 = 1) : circK (-d) P1 P2 = P1 :=
   -- In moves (9.2.5): the first lens's line is flat (squeeze 1 − d·P₁ = 0), and a flat line absorbs.
-  Moves.absorb (by rw [Moves.stretch_lift_neg, h, Int.sub_self]) P2
+  Moves.absorb (by rw [Moves.stretch_view_as_line_neg, h, Int.sub_self]) P2
 
 /-! ## Circuits and springs: series and parallel -/
 

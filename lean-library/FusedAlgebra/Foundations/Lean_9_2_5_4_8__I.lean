@@ -152,28 +152,28 @@ theorem exp_i_pi_four_places :
   have hr : (0 : Rat) ≤ 31416 / 10000 := by decide +kernel
   obtain ⟨p1, p2⟩ := pi_four_places
   refine ⟨p1, p2, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · apply yield_floor_of_limit_by_every_cut
+  · apply yield_floor_of_limit_by_every_upper_bracket_end
     intro m
     have hs : (-10001 / 10000 : Rat) ≤ altSum (cosTerm (31415 / 10000)) (2 * cosStart (31415 / 10000) + 2 * 1) := by
       decide +kernel
     have := (cos (31415 / 10000)).lo_le_hi_any 1 m
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_lo] at this
     exact Rat.le_trans hs this
-  · apply yield_bound_of_limit_by_every_cut
+  · apply yield_bound_of_limit_by_every_lower_bracket_end
     intro m
     have hu : altSum (cosTerm (31415 / 10000)) (2 * cosStart (31415 / 10000) + (2 * 1 + 1)) ≤ (-9999 / 10000 : Rat) := by
       decide +kernel
     have := (cos (31415 / 10000)).lo_le_hi_any m 1
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_hi] at this
     exact Rat.le_trans this hu
-  · apply yield_floor_of_limit_by_every_cut
+  · apply yield_floor_of_limit_by_every_upper_bracket_end
     intro m
     have hs : (-10001 / 10000 : Rat) ≤ altSum (cosTerm (31416 / 10000)) (2 * cosStart (31416 / 10000) + 2 * 1) := by
       decide +kernel
     have := (cos (31416 / 10000)).lo_le_hi_any 1 m
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_lo] at this
     exact Rat.le_trans hs this
-  · apply yield_bound_of_limit_by_every_cut
+  · apply yield_bound_of_limit_by_every_lower_bracket_end
     intro m
     have hu : altSum (cosTerm (31416 / 10000)) (2 * cosStart (31416 / 10000) + (2 * 1 + 1)) ≤ (-9999 / 10000 : Rat) := by
       decide +kernel
@@ -181,7 +181,7 @@ theorem exp_i_pi_four_places :
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_hi] at this
     exact Rat.le_trans this hu
   · simp only [sin, hl, ↓reduceDIte]
-    apply yield_floor_of_limit_by_every_cut
+    apply yield_floor_of_limit_by_every_upper_bracket_end
     intro m
     have hs : (9 / 100000 : Rat) ≤ altSum (sinTerm (31415 / 10000)) (2 * expStart (31415 / 10000) + 2 * 1) := by
       decide +kernel
@@ -191,7 +191,7 @@ theorem exp_i_pi_four_places :
     rw [he] at this
     exact Rat.le_trans hs this
   · simp only [sin, hr, ↓reduceDIte]
-    apply yield_bound_of_limit_by_every_cut
+    apply yield_bound_of_limit_by_every_lower_bracket_end
     intro m
     have hu : altSum (sinTerm (31416 / 10000)) (2 * expStart (31416 / 10000) + (2 * 1 + 1)) ≤ (-7 / 1000000 : Rat) := by
       decide +kernel

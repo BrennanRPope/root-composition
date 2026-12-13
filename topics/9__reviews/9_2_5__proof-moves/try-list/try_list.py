@@ -52,7 +52,7 @@ MOVES = [
     ("circ_ac", "circ_ac"),
     ("by_lines", "(by_lines <;> grind)"),
     ("by_slopes", "(by_slopes <;> grind)"),
-    ("fold lines, then circ_ac", "(simp only [← lift_compose]; congr 1; circ_ac)"),
+    ("fold lines, then circ_ac", "(simp only [← view_as_line_compose]; congr 1; circ_ac)"),
     ("carry", "(carry <;> grind)"),
     ("moves_normalize, then circ_ac", "(moves_normalize; circ_ac)"),
     ("set_stretch_aside", "(set_stretch_aside <;> grind)"),

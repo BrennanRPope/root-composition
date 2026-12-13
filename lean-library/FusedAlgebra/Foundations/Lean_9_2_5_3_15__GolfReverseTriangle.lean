@@ -38,6 +38,8 @@ theorem nonneg_of_pos_mul_nonneg {c x : Rat} (hc : 0 < c) (h : 0 ≤ c * x) : 0 
     (A − B)·(A − B). Interface: takes a b : Rat × Rat and A B : Rat with 0 < B, B ≤ A, A·A ≤ |a|², |b|² ≤ B·B;
     returns (A − B)·(A − B) ≤ |a + b|². Familiar name: the reverse triangle inequality, ‖a‖ − ‖b‖ ≤ ‖a + b‖. The proof
     is one tilted sum: |B·a + A·b|² ≥ 0.
+    Plain words: Adding a small piece to a big one can only shorten it by the small piece's length.
+    Formal: for 0 < B ≤ A, A² ≤ |a|², |b|² ≤ B²: (A − B)² ≤ |a + b|².
 Mathlib: `norm_sub_norm_le`, `abs_norm_sub_norm_le` (with roots; this is the squared form over fractions). -/
 theorem yield_floor_by_reverse_triangle {a b : Rat × Rat} {A B : Rat} (hB : 0 < B) (hBA : B ≤ A)
     (ha : A * A ≤ size2 a) (hb : size2 b ≤ B * B) : (A - B) * (A - B) ≤ size2 (cadd a b) := by

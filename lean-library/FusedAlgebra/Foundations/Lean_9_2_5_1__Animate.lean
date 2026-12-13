@@ -54,6 +54,8 @@ theorem slide_by_stretch (k a b : R) : circK k a b = b + a * (1 + k * b) := by
     * **zoom**, the Three.js camera zoom (`PerspectiveCamera.zoom`, `Object3D.scale`), is one number on one part
       (`view_as_scaled_one_number`, the earlier statement); zooming by s is `view_as_scaled_one_number k (k / s) s`.
     The same fact as `dial_rescale` (5.5.2) and `zoom_num` (2.2.8), restated here as a move.
+    Plain words: Stretch each direction by its own amount while shrinking that direction's dial to match, and the result stretches the same way.
+    Formal: for s, k, k' : ι → R with k' i·s i = k i: s i·(a i ∘ on dial k i, b i) = (s i·a i) ∘ on dial k' i, (s i·b i), for every direction i.
     Mathlib: the per-direction scale is `Matrix.diagonal s` acting by `Matrix.mulVec_diagonal`, which is the
     part-by-part product `Pi.mul_apply`; uniform scaling is `Pi.smul_apply`. -/
 theorem view_as_scaled {ι : Type} (k k' s a b : ι → R) (h : ∀ i, k' i * s i = k i) :
@@ -175,7 +177,10 @@ theorem leash_step {p P P' Q Q' : Int} (hp : 0 < p) (hs : Small p (shortStep p (
   rw [this, Int.mul_zero] at e; omega
 
 /-- **morph**, one frame: blending a fine closed shape P to a fine closed shape Q, every point moving less than a
-    quarter turn, keeps the turn sum. -/
+    quarter turn, keeps the turn sum.
+    Plain words: Blend one closed shape into another; if no point moves too far, the number of times the shape winds round does not change.
+    Formal: for fine closed point lists P, Q on a circle of p steps tied by `Leash p n P Q` (every point moves less than a quarter turn), turnSum p n Q = turnSum p n P.
+  -/
 theorem morph {p : Int} {n : Nat} {P Q : Nat → Int} (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q)
     (hL : Leash p n P Q) : turnSum p n Q = turnSum p n P := by
   let r : Nat → Int := fun j => shortStep p (Q (j % n) - P (j % n))

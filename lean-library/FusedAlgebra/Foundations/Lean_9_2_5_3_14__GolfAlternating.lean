@@ -14,7 +14,7 @@
 
   **The proof in moves, global (no cases).** One induction: the sum of length n + 1 is a 0 minus the sum of the
   shifted sizes, which by the same fact lies between 0 and a 1 ≤ a 0. The new candidate is
-  **yield alternating tail between zero and first term**.
+  **yield alternating sum between zero and first term**.
 
   Known math: Leibniz's alternating series estimate (1682–1705 letters; any analysis text). Ours: the move and its
   use as the shared step of the Lee–Yang near bound. Over the fractions this covers finite sums; the cosine and
@@ -32,17 +32,19 @@ def altSum (a : Nat → Rat) : Nat → Rat
   | 0 => 0
   | n + 1 => a 0 - altSum (fun i => a (i + 1)) n
 
-/-- **yield alternating tail between zero and first term** (candidate): for sizes that are not negative and never
+/-- **yield alternating sum between zero and first term** (candidate): for sizes that are not negative and never
     grow, every alternating sum a 0 − a 1 + a 2 − … lies between 0 and a 0. Interface: takes a : Nat → Rat with
     0 ≤ a i and a (i + 1) ≤ a i for all i, and a length n; returns 0 ≤ altSum a n ≤ a 0. Familiar name: Leibniz's
     alternating series estimate.
+    Plain words: Adding and taking away shrinking amounts in turn always leaves you between zero and the first amount.
+    Formal: for a : Nat → Rat with 0 ≤ a i and a (i+1) ≤ a i: 0 ≤ a 0 − a 1 + a 2 − … (n terms) ≤ a 0.
 Mathlib: `Antitone.alternating_series_le_tendsto` (infinite form only). -/
-theorem yield_alternating_tail_between_zero_and_first :
+theorem yield_alternating_sum_between_zero_and_first_term :
     ∀ (n : Nat) (a : Nat → Rat), (∀ i, 0 ≤ a i) → (∀ i, a (i + 1) ≤ a i) →
       0 ≤ altSum a n ∧ altSum a n ≤ a 0
   | 0, a, hpos, _ => by simp only [altSum]; exact ⟨Rat.le_refl, hpos 0⟩
   | n + 1, a, hpos, hdec => by
-    have ih := yield_alternating_tail_between_zero_and_first n (fun i => a (i + 1))
+    have ih := yield_alternating_sum_between_zero_and_first_term n (fun i => a (i + 1))
       (fun i => hpos (i + 1)) (fun i => hdec (i + 1))
     have h01 := hdec 0
     simp only [altSum]
@@ -66,7 +68,7 @@ theorem neg_one_pow_mul_self : ∀ k : Nat, ((-1 : Rat) ^ k) * (-1) ^ k = 1
     that term ((−1)^k). -/
 theorem altSum_bracket (k n : Nat) (a : Nat → Rat) (hpos : ∀ i, 0 ≤ a i) (hdec : ∀ i, a (i + 1) ≤ a i) :
     0 ≤ (-1) ^ k * (altSum a (k + n) - altSum a k) ∧ (-1) ^ k * (altSum a (k + n) - altSum a k) ≤ a k := by
-  have h := yield_alternating_tail_between_zero_and_first n (fun i => a (k + i))
+  have h := yield_alternating_sum_between_zero_and_first_term n (fun i => a (k + i))
     (fun i => hpos (k + i)) (fun i => by rw [← Nat.add_assoc]; exact hdec (k + i))
   have hsq := neg_one_pow_mul_self k
   have e : (-1) ^ k * (altSum a (k + n) - altSum a k) = altSum (fun i => a (k + i)) n := by

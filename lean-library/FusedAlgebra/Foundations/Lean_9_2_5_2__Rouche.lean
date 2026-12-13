@@ -123,7 +123,10 @@ theorem near_from_zero {P Q : Rat × Rat} (hP : oct P = 0) (hQ : ¬(Q.1 = 0 ∧ 
   repeat' split
   all_goals first | omega | grind
 
-/-- **yield near octant**: two points within 45° of each other read octants at most one step apart. -/
+/-- **yield near octant**: two points within 45° of each other read octants at most one step apart.
+    Plain words: Two points within 45 degrees of each other fall in the same or neighbouring eighths of the circle.
+    Formal: for nonzero P, Q with Near P Q, the short step from oct P to oct Q is small: Small 8 (shortStep 8 (oct Q − oct P)).
+  -/
 theorem yield_near_octant {P Q : Rat × Rat} (hP : ¬(P.1 = 0 ∧ P.2 = 0)) (hQ : ¬(Q.1 = 0 ∧ Q.2 = 0))
     (h : Near P Q) : Small 8 (shortStep 8 (oct Q - oct P)) := by
   have rP := oct_range P; have rQ := oct_range Q
@@ -246,7 +249,10 @@ theorem oct_smul {c : Rat} (hc : 0 < c) (z : Rat × Rat) : oct (smul c z) = oct 
   unfold oct smul; dsimp only
   simp only [en, l1, l2, l3, l4, l5, l6]
 
-/-- Frame j of N on the straight blend from A to B: (N − j)·A + j·B (a scaled lerp, so it stays in the fractions). -/
+/-- Frame j of N on the straight blend from A to B: (N − j)·A + j·B (a scaled lerp, so it stays in the fractions).
+    Plain words: Slide from one point to another in N even steps, staying in fractions.
+    Formal: blend N j A B = (N − j)·A + j·B, the scaled straight-line interpolation; frame 0 is N·A and frame N is N·B.
+  -/
 def blend (N j : Nat) (A B : Rat × Rat) : Rat × Rat := cadd (smul ((N : Rat) - j) A) (smul (j : Rat) B)
 
 /-- Enough frames: the blend's frames are fine enough when 2N·|wedge A B| < (N² − 1)·min(|A|², |B|²). -/
@@ -321,7 +327,10 @@ theorem dot_pos_of_leash {f g : Rat × Rat} (h : size2 (csub f g) < size2 g) : 0
   have := size2_nonneg f
   unfold size2 csub dot at *; dsimp only at *; grind
 
-/-- **yield no turns**: a curve standing still turns zero times. -/
+/-- **yield no turns**: a curve standing still turns zero times.
+    Plain words: A curve that stands still does not turn at all.
+    Formal: turnSum p n (fun _ => k) = 0 for any constant point k.
+  -/
 theorem yield_no_turns {p : Int} (hp : 0 < p) (n : Nat) (k : Int) : turnSum p n (fun _ => k) = 0 := by
   unfold turnSum
   have z : shortStep p 0 = 0 := unwrap_step (by omega) (by omega)

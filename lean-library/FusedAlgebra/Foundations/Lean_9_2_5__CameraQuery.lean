@@ -7,7 +7,7 @@
   around." He agreed to having the split written into the proof language.
 
   * A **query move** asks the data a question and leaves the shape alone: it reads a number (an intercept, a slope,
-    an order gap) or answers yes or no (is unimodal, do two lines commute), or bounds a value (yield bound by peak, join).
+    an order gap) or answers yes or no (is unimodal, do two lines commute), or bounds a value (yield bound by unimodal maximum, join).
   * A **camera move** changes how a shape is seen without changing the shape: lifting numbers to lines, regrouping,
     setting a helix's stretch aside. The rule (the coordinator's condition, which he heard and agreed to): **a
     camera move must say which property it keeps**, because it only counts in a proof if it keeps what is being
@@ -52,10 +52,10 @@ section Lift
 variable {R : Type} [CommSemiring R]
 
 /-- Lifting to lines keeps equality: this is what makes `by_lines` a sound camera move. -/
-theorem lift_keeps_eq (k : R) : KeepsEq (lift k) := fun _ _ => ⟨by_lift, fun h => h ▸ rfl⟩
+theorem view_as_line_keeps_eq (k : R) : KeepsEq (view_as_line k) := fun _ _ => ⟨by_lift, fun h => h ▸ rfl⟩
 
-/-- And it carries composition to composition of lines (the move `lift_compose`), so a chain stays a chain. -/
-theorem lift_keeps_compose (k a b : R) : lift k (circK k a b) = lift k a ⊚ lift k b := lift_compose k a b
+/-- And it carries composition to composition of lines (the move `view_as_line_compose`), so a chain stays a chain. -/
+theorem view_as_line_keeps_compose (k a b : R) : view_as_line k (circK k a b) = view_as_line k a ⊚ view_as_line k b := view_as_line_compose k a b
 
 /-- Turning by c moves the shape, and keeps equality whenever c can be undone (some c′ with c ∘ c′ = 0): turn back
     by c′ and you are where you started. -/
@@ -113,7 +113,7 @@ theorem aside_drops_size : size2 (scale 2 (1, 0)) ≠ size2 ((1 : Rat), (0 : Rat
 /-- Reading the slope is a query, not a camera move: on the dial 0 every line has slope 1, so the slope alone
     cannot tell 1 from 2. This is why `by_slopes` and `carry`, which lift and then read slopes, prove only slope
     statements; they do both jobs. -/
-theorem stretch_drops_eq : stretch (lift (0 : Int) 1) = stretch (lift (0 : Int) 2) ∧ (1 : Int) ≠ 2 := by
+theorem stretch_drops_eq : stretch (view_as_line (0 : Int) 1) = stretch (view_as_line (0 : Int) 2) ∧ (1 : Int) ≠ 2 := by
   constructor
   · rfl
   · decide
@@ -125,7 +125,7 @@ example (r x y : Rat) (hr : 0 < r) (h : 0 < (scale r (x, y)).1) : 0 < x :=
   test_after (aside_keeps_sign_fst hr) (x, y) h
 
 /-- Using the rule with the lift: equal lines mean equal numbers. -/
-example (k a b : Int) (h : lift k a = lift k b) : a = b := test_after_eq (lift_keeps_eq k) h
+example (k a b : Int) (h : view_as_line k a = view_as_line k b) : a = b := test_after_eq (view_as_line_keeps_eq k) h
 
 end Examples
 

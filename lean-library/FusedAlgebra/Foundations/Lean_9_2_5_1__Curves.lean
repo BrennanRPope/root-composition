@@ -6,7 +6,8 @@
   Brennan, Dec 10, 2026: "Both" (build the showcase's three missing moves, then hull, push and bisect). These three
   were the likeliest picks of the surveys on page 9.2.5.1 (rounds 4 and 5).
 
-  * **yield_bound_by_hull** (query; was hull; Three.js `Curve`, Bézier control points): a weighted average with weights at least zero stays
+  * **yield weighted average on same side of line** (query; was yield bound by hull, was hull; merged with yield bound
+    by line Dec 13, 2026; Three.js `Curve`, Bézier control points): a weighted average with weights at least zero stays
     between its lowest and highest value, so a Bézier curve never leaves the band of its control points. This is the
     "curve never goes below a certain length" picture: put the floor under the control points and the whole curve
     clears it. De Casteljau's construction is repeated `lerp`, and `lerp t a b = a + t(b − a)` is an affine map
@@ -15,8 +16,10 @@
     multiplied by m. In the finite form of `morph` (page 9.2.5.1) angles are whole numbers on a circle of p, the loop
     is n points, and pushing multiplies each angle by m. The climb reads the same way: `wpow_lift` says climbing m
     times raises the stretch to the m-th power, which multiplies its angle by m.
-  * **yield_crossing** (query; was bisect; D3's bisector): a sampled curve that starts at or below zero and ends above it crosses zero
-    between two neighbouring samples, and halving finds the crossing.
+  * **yield zero crossing witness** (query; was yield crossing, was bisect; D3's bisector): a sampled curve that starts at
+    or below zero and ends above it crosses zero between two neighbouring samples. The move itself now lives in
+    `ProofGolf`, built on yield minimum witness (Brennan, Dec 13, 2026: "Keep it, renamed"); halving, which finds the
+    crossing, stays here as `yield_zero_crossing_witness_by_halving`.
 
   Core Lean 4 only (no mathlib, no `sorry`).
 -/
@@ -41,28 +44,65 @@ def wtot : List (Rat × Rat) → Rat
   | [] => 0
   | q :: l => q.1 + wtot l
 
-/-- **yield_bound_by_hull** (ceiling): weights at least zero and values at most M give Σ wᵢvᵢ ≤ M Σ wᵢ.
-Mathlib: `Finset.sum_le_sum`, `Finset.mul_sum`. -/
-theorem yield_bound_by_hull (M : Rat) : ∀ l : List (Rat × Rat), (∀ q ∈ l, 0 ≤ q.1 ∧ q.2 ≤ M) → wsum l ≤ M * wtot l
-  | [], _ => by simp [wsum, wtot]
-  | q :: l, h => by
+/-- Apply φ to every value, keeping the weights. -/
+def mapv (φ : Rat → Rat) (l : List (Rat × Rat)) : List (Rat × Rat) := l.map (fun q => (q.1, φ q.2))
+
+theorem mapv_id : ∀ l : List (Rat × Rat), mapv (fun x => x) l = l
+  | [] => rfl
+  | q :: l => by simp only [mapv, List.map] at *; rw [show (fun q : Rat × Rat => (q.1, q.2)) = id from rfl, List.map_id]
+
+/-- Which side of a line a height sits on: `above` means the line is at or under the height, `below` at or over it. -/
+inductive LineSide | above | below
+
+/-- `side.holds line y`: the height y is on that side of the line's height `line`. -/
+def LineSide.holds : LineSide → Rat → Rat → Prop
+  | .above, line, y => line ≤ y
+  | .below, line, y => y ≤ line
+
+/-- **yield weighted average on same side of line** (merges yield bound by hull and yield bound by line, Dec 13, 2026,
+    Brennan: "Merge them").
+    Plain words: if every point sits on the same side of a straight line, their weighted average sits on that side
+    too, as long as no weight is negative. A flat line is a ceiling or a floor (hull); a slanted line is Jensen's
+    floor (line).
+    Formal: for weights wᵢ ≥ 0, points xᵢ, heights φ(xᵢ) and the line y = s·x + b, if every φ(xᵢ) is on one side of
+    s·xᵢ + b, then Σ wᵢφ(xᵢ) is on the same side of s·Σ wᵢxᵢ + b·Σ wᵢ (convexity of half-planes).
+    Settings: hull ceiling is `below` with φ = id, s = 0, b = M (`yield_bound_by_hull`); hull floor is `above` with the
+    same (`yield_bound_by_hull_below`); line is `above` with any φ, s, b (`yield_bound_by_line`, Jensen).
+    Example: values 3 and 7 with weights 1 and 1 are both at most 7, so their sum 10 is at most 7 · 2.
+    Mathlib: `Finset.sum_le_sum`, `Finset.mul_sum`; `ConvexOn.map_sum_le` (Jensen). -/
+theorem yield_weighted_average_on_same_side_of_line (side : LineSide) (φ : Rat → Rat) (s b : Rat) :
+    ∀ l : List (Rat × Rat), (∀ q ∈ l, 0 ≤ q.1) → (∀ q ∈ l, side.holds (s * q.2 + b) (φ q.2)) →
+      side.holds (s * wsum l + b * wtot l) (wsum (mapv φ l))
+  | [], _, _ => by cases side <;> simp only [LineSide.holds, mapv, List.map, wsum, wtot] <;> grind
+  | q :: l, hw, h => by
+    have ih := yield_weighted_average_on_same_side_of_line side φ s b l (fun r hr => hw r (by simp [hr]))
+      (fun r hr => h r (by simp [hr]))
     have hq := h q (by simp)
-    have ih := yield_bound_by_hull M l (fun r hr => h r (by simp [hr]))
-    have : q.1 * q.2 ≤ q.1 * M := yield_product_monotone_in_one_input .weak .second hq.2 hq.1
-    simp only [wsum, wtot]; grind
+    have w := hw q (by simp)
+    cases side
+    · have := yield_product_monotone_in_one_input .weak .second (show s * q.2 + b ≤ φ q.2 from hq) w
+      simp only [LineSide.holds, mapv, List.map, wsum, wtot] at *; grind
+    · have := yield_product_monotone_in_one_input .weak .second (show φ q.2 ≤ s * q.2 + b from hq) w
+      simp only [LineSide.holds, mapv, List.map, wsum, wtot] at *; grind
+
+/-- Hull ceiling, a named setting of **yield weighted average on same side of line** (was yield bound by hull): weights
+    at least zero and values at most M give Σ wᵢvᵢ ≤ M Σ wᵢ. -/
+theorem yield_bound_by_hull (M : Rat) (l : List (Rat × Rat)) (h : ∀ q ∈ l, 0 ≤ q.1 ∧ q.2 ≤ M) : wsum l ≤ M * wtot l := by
+  have k := yield_weighted_average_on_same_side_of_line .below (fun x => x) 0 M l (fun q hq => (h q hq).1)
+    (fun q hq => by simp only [LineSide.holds]; have := (h q hq).2; grind)
+  simp only [LineSide.holds, mapv_id] at k; grind
 
 /-- Old name of `yield_bound_by_hull`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem hull_above (M : Rat) : ∀ l : List (Rat × Rat), (∀ q ∈ l, 0 ≤ q.1 ∧ q.2 ≤ M) → wsum l ≤ M * wtot l := by
   intros; apply yield_bound_by_hull <;> assumption
 
-/-- **yield_bound_by_hull_below** (floor): weights at least zero and values at least M give M Σ wᵢ ≤ Σ wᵢvᵢ. -/
-theorem yield_bound_by_hull_below (M : Rat) : ∀ l : List (Rat × Rat), (∀ q ∈ l, 0 ≤ q.1 ∧ M ≤ q.2) → M * wtot l ≤ wsum l
-  | [], _ => by simp [wsum, wtot]
-  | q :: l, h => by
-    have hq := h q (by simp)
-    have ih := yield_bound_by_hull_below M l (fun r hr => h r (by simp [hr]))
-    have : q.1 * M ≤ q.1 * q.2 := yield_product_monotone_in_one_input .weak .second hq.2 hq.1
-    simp only [wsum, wtot]; grind
+/-- Hull floor, a named setting of **yield weighted average on same side of line** (was yield bound by hull, below):
+    weights at least zero and values at least M give M Σ wᵢ ≤ Σ wᵢvᵢ. -/
+theorem yield_bound_by_hull_below (M : Rat) (l : List (Rat × Rat)) (h : ∀ q ∈ l, 0 ≤ q.1 ∧ M ≤ q.2) :
+    M * wtot l ≤ wsum l := by
+  have k := yield_weighted_average_on_same_side_of_line .above (fun x => x) 0 M l (fun q hq => (h q hq).1)
+    (fun q hq => by simp only [LineSide.holds]; have := (h q hq).2; grind)
+  simp only [LineSide.holds, mapv_id] at k; grind
 
 /-- Old name of `yield_bound_by_hull_below`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem hull_below (M : Rat) : ∀ l : List (Rat × Rat), (∀ q ∈ l, 0 ≤ q.1 ∧ M ≤ q.2) → M * wtot l ≤ wsum l := by
@@ -140,7 +180,10 @@ theorem push_step {p m x y : Int} (h : Small p (m * shortStep p (x - y))) :
   exact unwrap_step (by omega) (by omega)
 
 /-- **push**: pushing a loop of n points on a circle of p through z ↦ zᵐ (each angle times m) multiplies its turn
-    count by m, as long as every pushed step stays under a quarter turn. -/
+    count by m, as long as every pushed step stays under a quarter turn.
+    Plain words: Send a loop through z ↦ zᵐ and it winds round m times as often, as long as no pushed step is too big.
+    Formal: if every pushed step Small p (m·shortStep p (P (i+1) − P i)), then turnSum p n (m·P) = m·turnSum p n P.
+  -/
 theorem push {p m : Int} {n : Nat} (P : Nat → Int)
     (h : ∀ i < n, Small p (m * shortStep p (P ((i + 1) % n) - P (i % n)))) :
     turnSum p n (fun i => m * P i) = m * turnSum p n P := by
@@ -155,19 +198,6 @@ example : turnSum 64 12 (fun i => [0, 5, 11, 16, 21, 27, 32, 37, 43, 48, 53, 59]
 example : turnSum 64 12 (fun i => 2 * [0, 5, 11, 16, 21, 27, 32, 37, 43, 48, 53, 59].getD i 0) = 128 := by decide
 
 /-! ### bisect: a sign change is crossed between two neighbours -/
-
-/-- **yield_crossing** (was bisect; where): a sampled curve with f 0 ≤ 0 < f n crosses zero between some i and i + 1, with i < n. -/
-theorem yield_crossing (f : Nat → Rat) : ∀ n, f 0 ≤ 0 → 0 < f n → ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1)
-  | 0, h0, hn => absurd hn (by grind)
-  | n + 1, h0, hn => by
-    by_cases h : f n ≤ 0
-    · exact ⟨n, by omega, h, hn⟩
-    · obtain ⟨i, hi, h1, h2⟩ := yield_crossing f n h0 (by grind)
-      exact ⟨i, by omega, h1, h2⟩
-
-/-- Old name of `yield_crossing`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
-theorem bisect (f : Nat → Rat) : ∀ n, f 0 ≤ 0 → 0 < f n → ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1) := by
-  intros; apply yield_crossing <;> assumption
 
 /-- Halving search for the crossing between lo and hi (D3's bisector). `below i` says whether the sample at i is at
     or below zero; `fuel` bounds the number of halvings. -/
@@ -193,19 +223,14 @@ theorem crossAt_spec (below : Nat → Bool) : ∀ fuel lo hi, lo < hi → hi ≤
       · simp only [ite_true]
         exact crossAt_spec below fuel _ hi (by omega) (by omega) hm hh
 
-/-- **yield_crossing_find** (was bisect; how): for a sampled curve with f lo ≤ 0 < f hi, halving lands on a crossing. -/
-theorem yield_crossing_find (f : Nat → Rat) {fuel lo hi : Nat} (h1 : lo < hi) (h2 : hi ≤ lo + fuel + 1) (hl : f lo ≤ 0)
+/-- How to find the crossing that **yield zero crossing witness** (page 9.2.5.3) says is there: for a sampled curve with
+    f lo ≤ 0 < f hi, halving lands on a crossing. Was `yield_crossing_find` (bisect); renamed with its move, Dec 13, 2026. -/
+theorem yield_zero_crossing_witness_by_halving (f : Nat → Rat) {fuel lo hi : Nat} (h1 : lo < hi) (h2 : hi ≤ lo + fuel + 1) (hl : f lo ≤ 0)
     (hh : 0 < f hi) :
     f (crossAt (fun i => decide (f i ≤ 0)) fuel lo hi) ≤ 0 ∧ 0 < f (crossAt (fun i => decide (f i ≤ 0)) fuel lo hi + 1) := by
   have := crossAt_spec (fun i => decide (f i ≤ 0)) fuel lo hi h1 h2 (by simp [hl]) (by simp; grind)
   simp only [decide_eq_true_eq, decide_eq_false_iff_not] at this
   exact ⟨this.1, by grind⟩
-
-/-- Old name of `yield_crossing_find`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
-theorem bisect_find (f : Nat → Rat) {fuel lo hi : Nat} (h1 : lo < hi) (h2 : hi ≤ lo + fuel + 1) (hl : f lo ≤ 0)
-    (hh : 0 < f hi) :
-    f (crossAt (fun i => decide (f i ≤ 0)) fuel lo hi) ≤ 0 ∧ 0 < f (crossAt (fun i => decide (f i ≤ 0)) fuel lo hi + 1) := by
-  intros; apply yield_crossing_find <;> assumption
 
 /-- The cubic x³ − 2 sampled at x = i/8 (so 512 times it is i³ − 1024) changes sign between 1.25 and 1.375: the
     cube root of 2 is 1.26. -/

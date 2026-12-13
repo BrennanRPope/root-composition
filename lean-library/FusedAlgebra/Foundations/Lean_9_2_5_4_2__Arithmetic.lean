@@ -13,8 +13,8 @@
     lower cut of x)), multiply those, and take the slides back off: xy = (x + a)(y + b) − a·y − b·x − ab.
 
   The moves used: none new. The order facts below (`add_le_add`, `mulOfNonneg_le_mulOfNonneg`) are what carry a bound
-  through a sum or product, and the uses at the end each finish with **yield bound of limit by every cut** or **yield
-  floor of limit by every cut**.
+  through a sum or product, and the uses at the end each finish with **yield bound of limit by every lower bracket end** or **yield
+  floor of limit by every upper bracket end**.
 
   Known math: interval arithmetic (Moore, 1966), the sum and product of limits. Mathlib: `Real` is a field,
   `Filter.Tendsto.add`, `Filter.Tendsto.mul`. Ours: the same on brackets of fractions in core Lean. Core Lean only,
@@ -201,7 +201,7 @@ theorem exp_lo_zero_nonneg (x : Rat) (hx : 0 ≤ x) : 0 ≤ (exp x).lo 0 := by
   exact Rat.le_trans (by simp [expSum] : (0 : Rat) ≤ expSum x 0) (expSum_mono hx (Nat.zero_le _))
 
 /-- (1 + x)² ≤ eˣ · eˣ for x ≥ 0: 1 + x ≤ eˣ carried through the product, then **yield floor of limit by every
-    cut** turns the fraction (1 + x)² into a number. -/
+    upper bracket end** turns the fraction (1 + x)² into a number. -/
 theorem one_add_sq_le_exp_mul_exp (x : Rat) (hx : 0 ≤ x) :
     ofRat ((1 + x) * (1 + x)) ≤ mulOfNonneg (exp x) (exp x) (exp_lo_zero_nonneg x hx) (exp_lo_zero_nonneg x hx) := by
   have h := mulOfNonneg_le_mulOfNonneg (x := ofRat (1 + x)) (y := ofRat (1 + x))
@@ -215,7 +215,7 @@ theorem exp_one_sq_three_places :
       mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide)) ≤ ofRat (7390 / 1000) := by
   have he : exp 1 = expOfNonneg 1 (by decide) := by simp only [exp]; rfl
   constructor
-  · apply yield_floor_of_limit_by_every_cut
+  · apply yield_floor_of_limit_by_every_upper_bracket_end
     intro m
     have hs : (7389 / 1000 : Rat) ≤ expSum 1 (8 + expStart 1) * expSum 1 (8 + expStart 1) := by
       rw [cached_exp_one_lower_cut_at_step_8]; decide +kernel
@@ -225,7 +225,7 @@ theorem exp_one_sq_three_places :
       show (exp 1).lo 8 * (exp 1).lo 8 = _; rw [he]; rfl
     rw [hl] at this
     exact Rat.le_trans hs this
-  · apply yield_bound_of_limit_by_every_cut
+  · apply yield_bound_of_limit_by_every_lower_bracket_end
     intro m
     have hu : (expSum 1 (8 + expStart 1) + 2 * expTerm 1 (8 + expStart 1)) *
         (expSum 1 (8 + expStart 1) + 2 * expTerm 1 (8 + expStart 1)) ≤ (7390 / 1000 : Rat) := by
@@ -241,11 +241,11 @@ theorem exp_one_sq_three_places :
 /-- e · e⁻¹ = 1 to three places, with the general product (signs allowed): 0.999 ≤ exp 1 · exp(−1) ≤ 1.001. -/
 theorem exp_mul_exp_neg_near_one : ofRat (999 / 1000) ≤ mul (exp 1) (exp (-1)) ∧ mul (exp 1) (exp (-1)) ≤ ofRat (1001 / 1000) := by
   constructor
-  · apply yield_floor_of_limit_by_every_cut
+  · apply yield_floor_of_limit_by_every_upper_bracket_end
     intro m
     have hs : (999 / 1000 : Rat) ≤ (mul (exp 1) (exp (-1))).lo 6 := by decide +kernel
     exact Rat.le_trans hs ((mul (exp 1) (exp (-1))).lo_le_hi_any 6 m)
-  · apply yield_bound_of_limit_by_every_cut
+  · apply yield_bound_of_limit_by_every_lower_bracket_end
     intro m
     have hu : (mul (exp 1) (exp (-1))).hi 6 ≤ (1001 / 1000 : Rat) := by decide +kernel
     exact Rat.le_trans ((mul (exp 1) (exp (-1))).lo_le_hi_any m 6) hu

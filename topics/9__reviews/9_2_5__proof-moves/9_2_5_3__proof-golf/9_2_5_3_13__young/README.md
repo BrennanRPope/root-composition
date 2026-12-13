@@ -28,7 +28,7 @@ The square case m = n = 1 is x·y ≤ (x² + y²)/2.
 
 1. **One list.** Put m copies of x^(m+n) and n copies of y^(m+n) in a list. Its product is (x^m·y^n)^(m+n); its
    mean is the right side of Young.
-2. **AM–GM** (page [9.2.5.3.12](../9_2_5_3_12__am-gm/README.md), its move **yield above tangent**): the product is at
+2. **AM–GM** (page [9.2.5.3.12](../9_2_5_3_12__am-gm/README.md), its move **yield power curve above tangent line**): the product is at
    most the mean to the power m + n.
 3. **yield bases ordered like powers** (new candidate): two numbers that are not negative are ordered the way their
    equal powers are. So x^m·y^n is at most the mean. Interface: takes u, v ≥ 0 and u^(N+1) ≤ v^(N+1); returns

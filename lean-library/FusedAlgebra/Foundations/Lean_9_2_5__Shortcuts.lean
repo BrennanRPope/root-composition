@@ -9,7 +9,7 @@
 
   * **by_lines** (tactic). Prove an equation between elements by going to the lines: lift both sides, push the
     lift through every composition, turn and climb, then regroup and collapse. Before it, six proofs in
-    `ProofMoves` opened with the same `apply by_lift; rw [lift_compose, …]`; with it, four of them are one word
+    `ProofMoves` opened with the same `apply by_lift; rw [view_as_line_compose, …]`; with it, four of them are one word
     and the other two are one word and one move.
   * **by_slopes** (tactic). Read a statement about slopes 1 + k·a off the lines: write each 1 + k·a as a line's
     slope, push the lift through, multiply slopes. Four proofs in `ProofMoves` spelled this chain out.
@@ -27,11 +27,13 @@
     multiplying arrows, so no logarithm is needed. Split, then join, is the Lee–Yang page's "lift-and-join".
   * **bend** (`bend_double`, `bend_relative`, `bend_from_turn`): curvature = stretch × cos(2 × turn), with a turn
     written as its arrow (c, s), so cos(2 × turn) = c² − s²; a bound on the turn bounds the curvature.
-  * **is unimodal** (`IsUnimodal`, `is_unimodal`) and **yield bound by peak** (`yield_bound_by_peak`): a turn that moves one
-    way passes the test, and then the values rise to one peak and fall, in steps. (First one move, "one hump".)
+  * **is unimodal** (`is_unimodal`, with a peak or valley setting, `Hump`) and **yield bound by unimodal maximum**
+    (`yield_bound_by_unimodal_maximum`): a turn that moves one way passes the test, and then a bound at the one place
+    the largest value can sit (the peak, or the two ends of a valley) bounds every value, in steps. (First one move,
+    "one hump"; merged Dec 13, 2026 with is end peaked and yield bound by end.)
 
   What stays outside core Lean is calculus about particular functions (that sinh along a ray has this curvature,
-  or the derivative version of yield bound by peak), which needs the real numbers.
+  or the derivative version of yield bound by unimodal maximum), which needs the real numbers.
 
   Core Lean 4 only (no mathlib, no `sorry`).
 -/
@@ -61,17 +63,23 @@ partial def dialOf? (e : Lean.Expr) : Option Lean.Expr :=
 open Lean Meta Elab Tactic in
 /-- **by_lines**: prove `a = b` between elements through their lines: lift both sides, push the lift through
     every composition, turn and climb, then regroup and collapse. If that doesn't finish, the line goal is left
-    for one more move (usually `swap`). -/
+    for one more move (usually `swap`).
+    Plain words: Prove two numbers equal by looking at both as lines and checking the lines match.
+    Formal: a tactic: rewrites a goal a = b between elements on a dial by `view_as_line`, pushes the view through every composition, turn and climb (`carry`), regroups and closes by `by_lift`; an unfinished line goal is left open.
+  -/
 elab "by_lines" : tactic => withMainContext do
   let ty ← instantiateMVars (← (← getMainGoal).getType)
   let some k := dialOf? ty | throwError "by_lines: no composition, turn or climb on a dial in the goal"
   let kStx ← Term.exprToSyntax k
-  evalTactic (← `(tactic| (apply by_lift (k := $kStx); simp only [lift_compose, lift_turn, lift_climb, iter_add,
-      lift_zero, regroup, collapse_left, collapse_right])))
+  evalTactic (← `(tactic| (apply by_lift (k := $kStx); simp only [view_as_line_compose, view_as_line_turn, view_as_line_climb, iter_add,
+      view_as_line_zero, regroup, collapse_left, collapse_right])))
 
-/-- **by_slopes**: prove a statement about slopes 1 + k·a by reading each as a line's slope. -/
+/-- **by_slopes**: prove a statement about slopes 1 + k·a by reading each as a line's slope.
+    Plain words: Prove a fact about slopes 1 + k·a by treating each one as the slope of a line.
+    Formal: a tactic: rewrites each 1 + k·a as `stretch (view_as_line k a)` and pushes `stretch` through compositions (`stretch_compose`), leaving a goal about products of slopes.
+  -/
 macro "by_slopes" : tactic =>
-  `(tactic| simp only [← stretch_lift, lift_compose, lift_turn, stretch_comp])
+  `(tactic| simp only [← stretch_view_as_line, view_as_line_compose, view_as_line_turn, stretch_comp])
 
 section Examples
 variable {R : Type} [CommSemiring R]
@@ -82,16 +90,16 @@ example (k a b : R) : circK k a b = circK k b a := by by_lines; rw [swap]
 example (k a : R) : circK k a 0 = a := by by_lines
 example (k c d v : R) : turn k d (turn k c v) = turn k (circK k c d) v := by by_lines
 example (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := by by_lines
-example (k a a' : R) (h : lift k a ⊚ lift k a' = Aff.id) : circK k a a' = 0 := by by_lines; exact h
+example (k a a' : R) (h : view_as_line k a ⊚ view_as_line k a' = Aff.id) : circK k a a' = 0 := by by_lines; exact h
 
 -- Two of the slope proofs.
 example (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by by_slopes
-example (k c v : R) : stretch (lift k (turn k c v)) = (1 + k * v) * (1 + k * c) := by by_slopes
+example (k c v : R) : stretch (view_as_line k (turn k c v)) = (1 + k * v) * (1 + k * c) := by by_slopes
 
 -- A four-element regrouping that took a hand chain of five rewrites (`swap_middle`).
 example (k a b c d : R) :
     circK k (circK k a b) (circK k c d) = circK k (circK k a c) (circK k b d) := by
-  by_lines; rw [← regroup (lift k b), swap k b c, regroup]
+  by_lines; rw [← regroup (view_as_line k b), swap k b c, regroup]
 
 end Examples
 
@@ -272,35 +280,81 @@ theorem bend_from_turn (stretch c s c₀ : Rat) (hst : 0 ≤ stretch) (hu : c * 
 
 end Bend
 
-/-! ## 5. is unimodal, yield bound by peak: a one-way turn gives one peak
+/-! ## 5. is unimodal, yield bound by unimodal maximum: a one-way turn gives one hump
 
   The Lee–Yang page used this on both sides of the saddle: the slope has the sign of the cosine of a turn that only
   moves one way, so the slope changes sign at most once, and the function rises to one peak and then only falls.
   Brennan, Dec 10, 2026: move names "should be a verb", and "Split it that way": a test, **is unimodal** (the slope
   changes sign at most once, which a one-way turn guarantees), and a step that uses it, **yield bound by peak** (rise
   before, fall after). The two were first one move called "one hump" (`one_sign_change`, `one_hump`).
+  Dec 13, 2026 move review (Brennan: "Merge them"): the valley pair (is end peaked, yield bound by end) became the
+  `.valley` setting of the same two moves, and the bound became **yield bound by unimodal maximum**.
   Here in steps (values Sᵢ, slopes dᵢ = Sᵢ₊₁ − Sᵢ); the version with derivatives needs the mean value theorem
   (Mathlib). The cosine's sign is written as a threshold T on the turn. -/
 
 section Unimodal
 
-/-- The test: once a slope isn't positive, no later slope is (the slope changes sign at most once). -/
+/-- The peak test on slopes: once a slope isn't positive, no later slope is (the slope changes sign at most once). -/
 def IsUnimodal (d : Nat → Rat) : Prop := ∀ i j, i ≤ j → d i ≤ 0 → d j ≤ 0
 
-/-- **is unimodal**: a turn that only grows crosses a threshold once, so the test passes.
-    (Formerly `one_sign_change`, half of "one hump".) -/
-theorem is_unimodal (t d : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1))
-    (hd : ∀ i, 0 < d i ↔ t i < T) : IsUnimodal d := by
+/-- The valley test on slopes: once a slope isn't negative, no later slope is. -/
+def IsValley (d : Nat → Rat) : Prop := ∀ i j, i ≤ j → 0 ≤ d i → 0 ≤ d j
+
+/-- Which way the one hump goes: `peak` rises then falls, `valley` falls then rises. -/
+inductive Hump | peak | valley
+
+/-- The sign a slope has before the turn: positive before a peak, negative before a valley. -/
+def Hump.early : Hump → Rat → Prop
+  | .peak, x => 0 < x
+  | .valley, x => x < 0
+
+/-- The one-sign-change test for each hump setting. -/
+def IsUnimodalWith : Hump → (Nat → Rat) → Prop
+  | .peak, d => IsUnimodal d
+  | .valley, d => IsValley d
+
+/-- Where the largest value on a ≤ i ≤ b can sit. For a peak: the first index from a whose slope isn't positive
+    (or b, if every slope on the way is positive). For a valley: either end. -/
+def Hump.top : Hump → (Nat → Rat) → Nat → Nat → Nat → Prop
+  | .peak, d, a, b, j => a ≤ j ∧ j ≤ b ∧ (∀ k, a ≤ k → k < j → 0 < d k) ∧ (j < b → d j ≤ 0)
+  | .valley, _, a, b, j => j = a ∨ j = b
+
+/-- **is unimodal** (move; merged Dec 13, 2026 with *is end peaked*, Brennan: "Merge them").
+
+    Plain words: if a turn only moves one way, the slope can change sign at most once, so the values make a single
+    hump. The setting says which way the hump goes: a peak (up, then down) or a valley (down, then up).
+
+    Formal: for a nondecreasing sequence tᵢ and a threshold T, if the slope dᵢ has its early sign (positive for
+    `.peak`, negative for `.valley`) exactly when tᵢ < T, then d changes sign at most once:
+    `IsUnimodalWith hump d`.
+
+    Settings: `.peak` is the old *is unimodal* (`IsUnimodal`, formerly `one_sign_change`); `.valley` is the old
+    *is end peaked* test (`IsValley`).
+
+    Example: `is_unimodal .peak t d T ht hd : IsUnimodal d`. -/
+theorem is_unimodal (hump : Hump) (t d : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1))
+    (hd : ∀ i, hump.early (d i) ↔ t i < T) : IsUnimodalWith hump d := by
   have mono : ∀ i n, t i ≤ t (i + n) := by
     intro i n; induction n with
     | zero => exact Rat.le_refl
     | succ n ih => exact Rat.le_trans ih (ht (i + n))
-  intro i j hij hi
-  have hT : ¬ t i < T := fun h => by have := (hd i).2 h; grind
-  have hj := mono i (j - i)
-  rw [Nat.add_sub_cancel' hij] at hj
-  have : ¬ 0 < d j := fun h => by have := (hd j).1 h; grind
-  grind
+  have mono2 : ∀ i j, i ≤ j → t i ≤ t j := fun i j h => by
+    have := mono i (j - i); rwa [Nat.add_sub_cancel' h] at this
+  cases hump with
+  | peak =>
+    simp only [Hump.early] at hd
+    intro i j hij hi
+    have hT : ¬ t i < T := fun h => by have := (hd i).2 h; grind
+    have := mono2 i j hij
+    have : ¬ 0 < d j := fun h => by have := (hd j).1 h; grind
+    grind
+  | valley =>
+    simp only [Hump.early] at hd
+    intro i j hij hi
+    have hT : ¬ t i < T := fun h => by have := (hd i).2 h; grind
+    have := mono2 i j hij
+    have : ¬ d j < 0 := fun h => by have := (hd j).1 h; grind
+    grind
 
 /-- After the first slope that isn't positive, the values never rise again. -/
 theorem falls_after (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i)
@@ -330,34 +384,10 @@ theorem rises_before (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i)
   have := key (j + 1 - i) (by omega)
   rwa [Nat.add_sub_cancel' (by omega)] at this
 
-/-- **yield bound by peak**: if the slopes pass the test, the values rise up to the last positive slope and fall after
-    the first slope that isn't positive, so the peak bounds them all. (Formerly `one_hump`, the other half.) -/
-theorem yield_bound_by_peak (d S : Nat → Rat) (hu : IsUnimodal d) (hS : ∀ i, S (i + 1) = S i + d i) :
-    (∀ j, 0 < d j → ∀ i, i ≤ j → S i ≤ S (j + 1)) ∧ (∀ i, d i ≤ 0 → ∀ n, S (i + n) ≤ S i) :=
-  ⟨rises_before S d hS hu, falls_after S d hS hu⟩
-
-/-- The two together, as the Lee–Yang page uses them: a one-way turn, then yield bound by peak. -/
-example (t d S : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1)) (hd : ∀ i, 0 < d i ↔ t i < T)
-    (hS : ∀ i, S (i + 1) = S i + d i) :
-    (∀ j, 0 < d j → ∀ i, i ≤ j → S i ≤ S (j + 1)) ∧ (∀ i, d i ≤ 0 → ∀ n, S (i + n) ≤ S i) :=
-  yield_bound_by_peak d S (is_unimodal t d T ht hd) hS
-
-/-! ### is end peaked, yield bound by end (candidates, Dec 10, 2026)
-
-  Brennan's naming scheme, Dec 10 (call): `is_` for a yes-or-no test, `yield_` for a move that changes no shape and
-  hands back a proved fact to assemble later, a plain verb for a move that changes the shape. The mirror of the pair
-  above: when the slopes change sign at most once, from falling to rising, the values sink to a valley and climb out,
-  so the largest value sits at an end of the range, and the larger end bounds the whole range. -/
-
-/-- The valley test on slopes: once a slope isn't negative, no later slope is. -/
-def IsValley (d : Nat → Rat) : Prop := ∀ i j, i ≤ j → 0 ≤ d i → 0 ≤ d j
-
-/-- The largest value of S on a ≤ i ≤ b sits at an end: every value is at most one of the two end values. -/
-def IsEndPeaked (S : Nat → Rat) (a b : Nat) : Prop := ∀ i, a ≤ i → i ≤ b → S i ≤ S a ∨ S i ≤ S b
-
-/-- **is end peaked**: values whose slopes pass the valley test have their largest value at an end of any range. -/
-theorem is_end_peaked (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i) (hv : IsValley d) (a b : Nat) :
-    IsEndPeaked S a b := by
+/-- Under the valley test, every value on a ≤ i ≤ b is at most one of the two end values.
+    (Formerly the move *is end peaked*; its conclusion now lives in `yield_bound_by_unimodal_maximum`.) -/
+theorem end_peaked_of_valley (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i) (hv : IsValley d) (a b : Nat) :
+    ∀ i, a ≤ i → i ≤ b → S i ≤ S a ∨ S i ≤ S b := by
   intro i hai hib
   by_cases h : 0 ≤ d i
   · right
@@ -382,11 +412,67 @@ theorem is_end_peaked (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i) (h
         rw [← Nat.add_assoc, hS]; have := ih (by omega); grind
     have := key (i - a) (by omega); rwa [Nat.add_sub_cancel' hai] at this
 
-/-- **yield bound by end**: after the test, a bound at both ends bounds the whole range. -/
-theorem yield_bound_by_end {S : Nat → Rat} {a b : Nat} {M : Rat} (he : IsEndPeaked S a b) (ha : S a ≤ M)
-    (hb : S b ≤ M) : ∀ i, a ≤ i → i ≤ b → S i ≤ M := by
-  intro i h1 h2
-  rcases he i h1 h2 with h | h <;> grind
+/-- The first index from a, up to a + n, where P holds (core Lean has no `Nat.find`). -/
+theorem first_index_from (P : Nat → Prop) (a : Nat) :
+    ∀ n, (∃ k, a ≤ k ∧ k ≤ a + n ∧ P k) → ∃ m, a ≤ m ∧ m ≤ a + n ∧ P m ∧ ∀ k, a ≤ k → k < m → ¬ P k := by
+  intro n; induction n with
+  | zero =>
+    intro ⟨k, h1, h2, hk⟩
+    exact ⟨k, h1, h2, hk, fun k' h1' h2' => absurd h2' (by omega)⟩
+  | succ n ih =>
+    intro ⟨k, h1, h2, hk⟩
+    rcases Classical.em (∃ k, a ≤ k ∧ k ≤ a + n ∧ P k) with hsm | hsm
+    · obtain ⟨m, hm1, hm2, hm, hmin⟩ := ih hsm
+      exact ⟨m, hm1, by omega, hm, hmin⟩
+    · refine ⟨k, h1, h2, hk, fun k' h1' h2' hk' => hsm ⟨k', h1', by omega, hk'⟩⟩
+
+/-- **yield bound by unimodal maximum** (move; merged Dec 13, 2026 from *yield bound by peak* and *yield bound by
+    end*, Brennan: "Merge them").
+
+    Plain words: when the values make a single hump, you only have to check the one place the largest value can be.
+    For a peak that is the top of the hill; for a valley it is the two ends. A bound there bounds the whole range.
+
+    Formal: let Sᵢ₊₁ = Sᵢ + dᵢ with `IsUnimodalWith hump d`. If S j ≤ M at every j with `hump.top d a b j`, then
+    S i ≤ M for every a ≤ i ≤ b.
+
+    Settings: `.peak` is the old *yield bound by peak* (rise up to the peak, fall after it); `.valley` is the old
+    *yield bound by end* (a bound at both ends bounds the range).
+
+    Example: `yield_bound_by_unimodal_maximum .valley S d hS hv a b M hM i h1 h2 : S i ≤ M`. -/
+theorem yield_bound_by_unimodal_maximum (hump : Hump) (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i)
+    (hu : IsUnimodalWith hump d) (a b : Nat) (M : Rat) (hM : ∀ j, hump.top d a b j → S j ≤ M) :
+    ∀ i, a ≤ i → i ≤ b → S i ≤ M := by
+  intro i hai hib
+  cases hump with
+  | valley =>
+    rcases end_peaked_of_valley S d hS hu a b i hai hib with h | h
+    · exact Rat.le_trans h (hM a (Or.inl rfl))
+    · exact Rat.le_trans h (hM b (Or.inr rfl))
+  | peak =>
+    obtain ⟨m, hm1, hm2, hm, hmin⟩ := first_index_from (fun k => k = b ∨ d k ≤ 0) a (b - a)
+      ⟨b, by omega, by omega, Or.inl rfl⟩
+    have hmb : m ≤ b := by omega
+    have hpos : ∀ k, a ≤ k → k < m → 0 < d k := fun k h1 h2 => by
+      have := hmin k h1 h2; grind
+    have htop : Hump.top .peak d a b m :=
+      ⟨hm1, hmb, hpos, fun hlt => by rcases hm with h | h <;> grind⟩
+    have hSm := hM m htop
+    have hu' : IsUnimodal d := hu
+    refine Rat.le_trans ?_ hSm
+    by_cases him : i ≤ m
+    · by_cases heq : i = m
+      · subst heq; exact Rat.le_refl
+      · have h1 := rises_before S d hS hu' (m - 1) (hpos (m - 1) (by omega) (by omega)) i (by omega)
+        rwa [show m - 1 + 1 = m by omega] at h1
+    · have hdm : d m ≤ 0 := htop.2.2.2 (by omega)
+      have h1 := falls_after S d hS hu' m hdm (i - m)
+      rwa [Nat.add_sub_cancel' (by omega)] at h1
+
+/-- As the Lee–Yang page uses them: a one-way turn, then the peak setting. -/
+example (t d S : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1)) (hd : ∀ i, 0 < d i ↔ t i < T)
+    (hS : ∀ i, S (i + 1) = S i + d i) (a b : Nat) (M : Rat) (hM : ∀ j, Hump.top .peak d a b j → S j ≤ M) :
+    ∀ i, a ≤ i → i ≤ b → S i ≤ M :=
+  yield_bound_by_unimodal_maximum .peak S d hS (is_unimodal .peak t d T ht hd) a b M hM
 
 end Unimodal
 

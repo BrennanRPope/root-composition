@@ -38,6 +38,8 @@ theorem walk_mod {α : Type} {g : α → α} {d : Nat} {x : α} (hx : walk g d x
 
 /-- **yield period divides size** (candidate): if g keeps a set S, every place comes back after d steps, and none comes back sooner,
     then S is cut into loops of d places, so d divides the size of S.
+    Plain words: If a step shuffles a set and every element first returns after exactly d steps, the set splits into loops of d, so d divides its size.
+    Formal: for a duplicate-free list S kept by g, with walk g d x = x and walk g k x ≠ x for 0 < k < d, for every x in S: d ∣ S.length.
 Mathlib: `MulAction.card_orbit_mul_card_stabilizer_eq_card_group`, `Function.minimalPeriod`. -/
 theorem yield_period_divides_size {α : Type} [DecidableEq α] {g : α → α} {d : Nat} (hd : 0 < d) : ∀ N (S : List α), S.length ≤ N → S.Nodup →
     (∀ x ∈ S, g x ∈ S) → (∀ x ∈ S, walk g d x = x) → (∀ x ∈ S, ∀ k, 0 < k → k < d → walk g k x ≠ x) →

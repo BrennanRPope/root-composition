@@ -94,7 +94,10 @@ end StretchAside
 
 /-- **set_stretch_aside**: strip positive stretches (hypotheses `0 < r` in context) off signs, products and
     climbs, leaving a goal about the arrows alone. A product of two such stretches counts as one. It never
-    unfolds `scale` itself, so the stretch stays one visible factor until a sign or a projection asks for it. -/
+    unfolds `scale` itself, so the stretch stays one visible factor until a sign or a projection asks for it.
+    Plain words: When a size factor is known to be positive, take it off and work with the directions alone.
+    Formal: a tactic: removes factors r with `0 < r` in context from signs, products and climbs (`stretch_aside_pos`, `_neg`, `_cmul`), leaving a goal about the arrows.
+  -/
 macro "set_stretch_aside" : tactic =>
   `(tactic| simp (disch := first | assumption | (apply yield_product_keeps_sign_above_zero .strict <;> assumption)) only [stretch_aside_pos, stretch_aside_neg, stretch_aside_cmul,
       stretch_aside_climb, stretch_aside_size, scale_fst, scale_snd])
@@ -104,7 +107,7 @@ macro "set_stretch_aside" : tactic =>
 /-- **by_numbers**: the reverse of `by_lines`. An equation between chains of lines on one dial goes back to an
     equation between numbers (fold each chain of lines into the line of one composition), and `circ_ac` settles it.
     Not an RCL move: dropped Dec 12, 2026 as a wrapper (Lean's `decide` and Mathlib's `ring` do the same job). -/
-macro "by_numbers" : tactic => `(tactic| (simp only [← lift_compose]; congr 1; circ_ac))
+macro "by_numbers" : tactic => `(tactic| (simp only [← view_as_line_compose]; congr 1; circ_ac))
 
 /-- The time budget for one try, in thousands of heartbeats (the unit of `maxHeartbeats`, whose default is 200000).
     A try that uses it up stops, `try_moves` warns, and the next move runs (Brennan, Dec 10, 2026: a budget per move
@@ -178,8 +181,8 @@ example (r : Rat) (u v : Rat × Rat) (hr : 0 < r) (h : 0 < (cmul u v).1) :
     0 < (cmul (scale r u) (scale r v)).1 := by try_moves
 -- Since Dec 12, 2026 (move set 2.0) by_numbers is out of the register, so try_moves no longer closes this one; written
 -- out, it is lift's fact backwards and Lean's `ac_rfl` (with the `Std.Associative` and `Std.Commutative` instances).
-example (k a b c : R) : lift k (circK k a (circK k b c)) = lift k c ⊚ lift k b ⊚ lift k a := by
-  simp only [← lift_compose]; congr 1; ac_rfl
+example (k a b c : R) : view_as_line k (circK k a (circK k b c)) = view_as_line k c ⊚ view_as_line k b ⊚ view_as_line k a := by
+  simp only [← view_as_line_compose]; congr 1; ac_rfl
 
 end Examples
 
