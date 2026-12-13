@@ -96,6 +96,7 @@ the facts about e are stated about the number itself.
 - **cos (π/2) = 0: done Dec 13, 2026** on [9.2.5.4.12](9_2_5_4_12__cos-half-pi/README.md): step 4 of 4. cos (π/2) = 0, sin (π/2) = 1, cos π = −1 and sin π = 0 for the number π: π is the turning point of cos.
 - **Euler's identity: done Dec 13, 2026** on [9.2.5.4.13](9_2_5_4_13__euler-identity/README.md): e^(iπ) + 1 = 0 at the number π. exp's series at i·s, for s near π and taken far enough, is within any ε of −1.
 - **The integral: step 1 of 5 done Dec 13, 2026** on [9.2.5.4.14](9_2_5_4_14__integral/README.md): the area under a curve with a slope bound, by left sums over halving boxes; candidate move yield area equal by antiderivative; area under x and x² from 0 to 1 is 1/2 and 1/3. Next: the rules, curves whose values are numbers, out to infinity, Gamma.
+- **The rules of the integral: step 2 of 5 done Dec 13, 2026** on [9.2.5.4.15](9_2_5_4_15__integral-rules/README.md): areas add, scale, keep order and split at any point (four candidate moves); the split uses one grid with an edge at the split point.
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions

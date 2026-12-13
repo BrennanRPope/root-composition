@@ -51,6 +51,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_3__Equality
 import FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 import FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral
+import FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules
 
 namespace Moves.Examples
 
@@ -304,5 +305,48 @@ example : Moves.Limits.Integral.areaUnder (fun _ => 1) 0 2 0 (by decide +kernel)
     ≈ Moves.Limits.Bracket.ofRat ((fun x : Rat => x) 2 - (fun x : Rat => x) 0) :=
   Moves.Limits.Integral.yield_area_equal_by_antiderivative (by decide +kernel) (by decide +kernel) slope_one_zero_two
     (fun x => x) (M := 0) (by decide +kernel) (fun x y _ _ _ => by constructor <;> grind)
+
+-- The rules of the integral (page 9.2.5.4.15, Dec 13, 2026; step 2 of 5).
+
+-- move: yield equal area of sum and sum of areas | query | candidate | Moves.Limits.IntegralRules.yield_equal_area_of_sum_and_sum_of_areas
+theorem slope_two_x_zero_one : Moves.Limits.Integral.SlopeBound (fun x => x + x) 0 1 2 := by
+  intro x y _ _ _; constructor <;> grind
+example : Moves.Limits.Integral.areaUnder (fun x => x + x) 0 1 2 (by decide +kernel) (by decide +kernel) slope_two_x_zero_one ≈
+    Moves.Limits.Bracket.add (Moves.Limits.Integral.areaUnder (fun x => x) 0 1 1 (by decide +kernel) (by decide +kernel)
+      Moves.Limits.Integral.slope_x_zero_one)
+      (Moves.Limits.Integral.areaUnder (fun x => x) 0 1 1 (by decide +kernel) (by decide +kernel)
+      Moves.Limits.Integral.slope_x_zero_one) :=
+  Moves.Limits.IntegralRules.yield_equal_area_of_sum_and_sum_of_areas (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) _ _ _
+
+-- move: yield equal area of scaled curve and scaled area | query | candidate | Moves.Limits.IntegralRules.yield_equal_area_of_scaled_curve_and_scaled_area
+theorem slope_three_x_zero_one : Moves.Limits.Integral.SlopeBound (fun x => 3 * x) 0 1 3 := by
+  intro x y _ _ _; constructor <;> grind
+example : Moves.Limits.Integral.areaUnder (fun x => 3 * x) 0 1 3 (by decide +kernel) (by decide +kernel) slope_three_x_zero_one ≈
+    Moves.Limits.Bracket.scale 3 (Moves.Limits.Integral.areaUnder (fun x => x) 0 1 1 (by decide +kernel) (by decide +kernel)
+      Moves.Limits.Integral.slope_x_zero_one) :=
+  Moves.Limits.IntegralRules.yield_equal_area_of_scaled_curve_and_scaled_area 3 (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) _ _
+
+-- move: yield area monotone in curve | query | candidate | Moves.Limits.IntegralRules.yield_area_monotone_in_curve
+example : Moves.Limits.Integral.areaUnder (fun x => x * x) 0 1 2 (by decide +kernel) (by decide +kernel)
+      Moves.Limits.Integral.slope_sq_zero_one ≤
+    Moves.Limits.Integral.areaUnder (fun x => x) 0 1 1 (by decide +kernel) (by decide +kernel)
+      Moves.Limits.Integral.slope_x_zero_one :=
+  Moves.Limits.IntegralRules.yield_area_monotone_in_curve (by decide +kernel) (by decide +kernel) (by decide +kernel) _ _
+    (fun x hx hx1 => by
+      have := yield_product_monotone_in_one_input .weak .first hx1 hx
+      simp only [ProductInput.withFactor] at this; grind)
+
+-- move: yield equal area and sum of areas split at point | query | candidate | Moves.Limits.IntegralRules.yield_equal_area_and_sum_of_areas_split_at_point
+example : Moves.Limits.Integral.areaUnder (fun x => x) 0 1 1 (by decide +kernel) (by decide +kernel)
+      Moves.Limits.Integral.slope_x_zero_one ≈
+    Moves.Limits.Bracket.add
+      (Moves.Limits.Integral.areaUnder (fun x => x) 0 (1 / 3) 1 (by decide +kernel) (by decide +kernel)
+        (Moves.Limits.IntegralRules.slopeBound_left Moves.Limits.Integral.slope_x_zero_one (by decide +kernel)))
+      (Moves.Limits.Integral.areaUnder (fun x => x) (1 / 3) 1 1 (by decide +kernel) (by decide +kernel)
+        (Moves.Limits.IntegralRules.slopeBound_right Moves.Limits.Integral.slope_x_zero_one (by decide +kernel))) :=
+  Moves.Limits.IntegralRules.yield_equal_area_and_sum_of_areas_split_at_point (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) _
 
 end Moves.Examples

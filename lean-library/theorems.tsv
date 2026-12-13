@@ -593,6 +593,27 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.rsum_te
 FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.slope_sq_zero_one	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.slope_x_zero_one	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.yield_area_equal_by_antiderivative	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.area_holds_leftSum	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.area_independent_of_slope_bound	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.boxCount_pos	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.boxSum_append	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.boxSum_refine_close	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.boxWidth_le_of_shorter	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.boxWidth_self	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.exists_common_grid	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.leftSum_add	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.leftSum_eq_boxSum	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.leftSum_near_boxSum	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.leftSum_scale	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.natCast_mul_inv_self	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.rsum_append	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.rsum_blocks	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.slopeBound_left	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.slopeBound_right	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.yield_area_monotone_in_curve	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.yield_equal_area_and_sum_of_areas_split_at_point	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.yield_equal_area_of_scaled_curve_and_scaled_area	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.yield_equal_area_of_sum_and_sum_of_areas	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.antitone_of_step	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cached_exp_one_lower_cut_at_step_8	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cached_exp_one_upper_cut_at_step_8	propext, Classical.choice, Quot.sound
@@ -839,6 +860,8 @@ FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.turn_keeps_eq
 FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.view_as_line_keeps_compose	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.view_as_line_keeps_eq	
 FusedAlgebra.Foundations.Lean_9_2_5__MoveExamples	Moves.Examples.slope_one_zero_two	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__MoveExamples	Moves.Examples.slope_three_x_zero_one	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__MoveExamples	Moves.Examples.slope_two_x_zero_one	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.algebraicJoint	
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.eiPi	propext
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.freshLook	propext
