@@ -575,6 +575,8 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.rsum_
 FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.sin_halfPi_equal_one	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.small_le	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.small_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_13__EulerIdentity	Moves.Limits.EulerIdentity.exp_i_pi_add_one_equal_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_13__EulerIdentity	Moves.Limits.EulerIdentity.exp_i_series_lands_in_cos_sin_of_number	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.antitone_of_step	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cached_exp_one_lower_cut_at_step_8	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cached_exp_one_upper_cut_at_step_8	propext, Classical.choice, Quot.sound

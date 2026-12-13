@@ -576,6 +576,8 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi,Moves.Limits.CosHalfPi.rsum_
 FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi,Moves.Limits.CosHalfPi.sin_halfPi_equal_one,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi,Moves.Limits.CosHalfPi.small_le,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi,Moves.Limits.CosHalfPi.small_nonneg,yes,yes,yes,
+FusedAlgebra.Foundations.Lean_9_2_5_4_13__EulerIdentity,Moves.Limits.EulerIdentity.exp_i_pi_add_one_equal_zero,yes,yes,yes,
+FusedAlgebra.Foundations.Lean_9_2_5_4_13__EulerIdentity,Moves.Limits.EulerIdentity.exp_i_series_lands_in_cos_sin_of_number,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos,Moves.Limits.antitone_of_step,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos,Moves.Limits.cached_exp_one_lower_cut_at_step_8,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos,Moves.Limits.cached_exp_one_upper_cut_at_step_8,yes,yes,yes,
