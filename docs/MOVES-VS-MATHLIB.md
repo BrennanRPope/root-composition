@@ -109,6 +109,8 @@ limits, areas and Γ move below, so they get their own mark, **our numbers**: th
 on bracket numbers, where Mathlib has no version. The Mathlib column names the real-number version, for the doc
 comments' "Standard terms" lines, not as a replacement.
 
+Since then every build checks this: no move or field may reach real numbers, directly or through what it uses ([REAL-FREE.md](REAL-FREE.md)). The first run found none.
+
 Why this is different from Dec 11. The limits, areas and Γ moves were built our own way at his ask ("if we can do our
 own more efficient derivation it may be worth it"; "Limits also might rely on real numbers"). In this library each
 one is the only version, and it is finite all the way down.

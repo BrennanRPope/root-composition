@@ -1,0 +1,2 @@
+# Proof-language declarations that still reach real numbers (a to-do list; see docs/REAL-FREE.md).
+# One Lean name a line. Empty: nothing in Root Composition Language reaches real numbers.

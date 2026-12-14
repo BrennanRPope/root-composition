@@ -33,7 +33,7 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$(cat lean-library/lean-toolchain)"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Build every module and check axioms (Check.lean)
+      - name: Build every module, check axioms and no real numbers in the proof language (Check.lean)
         run: bash lean-library/build.sh
 
       - name: Every topic Lean file still builds (known old drafts listed in tools/topic_lean_known.tsv)

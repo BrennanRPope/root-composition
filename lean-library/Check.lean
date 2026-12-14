@@ -35,3 +35,90 @@ elab "#check_fused_library" : command => do
     throwError m!"theorems using sorry or other axioms: {bad}"
 
 #check_fused_library
+
+/-
+  No real numbers in Root Composition Language (Brennan, Dec 14, 2026: "I want to make sure that we don't have any
+  real number dependencies in root composition language", and "I want to make that something that happens all the
+  time for every single build").
+
+  Every declaration in the proof language's files (tree 9.2.5 and its pages, and 0.7 for the line `Aff` and its
+  `slope` field) is followed through everything it uses, directly or through the lemmas it calls, down to Lean's own
+  core. The check fails if any of them reaches a real-number or floating-point type (a name part `Real`, `NNReal`,
+  `ENNReal`, `EReal`, `Complex`, `Float` or `Float32`) or anything outside Lean's core and this library (which is
+  how Mathlib would show up). Moves that reach one today go in `tools/real_free_known.txt`, one Lean name a line,
+  as the to-do list; a name on that list that no longer reaches real numbers fails too, so the list stays current.
+  See docs/REAL-FREE.md.
+-/
+elab "#check_real_free" : command => do
+  let env ← getEnv
+  let isRcl (m : Name) : Bool :=
+    let s := m.toString
+    s.startsWith "FusedAlgebra.Foundations.Lean_9_2_5" || s == "FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept"
+  let banned : List String := ["Real", "NNReal", "ENNReal", "EReal", "Complex", "Float", "Float32"]
+  let okModule (m : Name) : Bool :=
+    let r := m.getRoot
+    r == `Init || r == `Std || r == `Lean || r == `FusedAlgebra
+  let modOf (n : Name) : Option Name :=
+    (env.getModuleIdxFor? n).map fun i => env.header.moduleNames[i.toNat]!
+  let isBad (n : Name) : Bool :=
+    n.components.any (fun c => banned.contains c.toString) ||
+      (match modOf n with | some m => !okModule m | none => false)
+  -- the proof language's own declarations
+  -- Tactic code (the automation that writes proofs, like try_moves) runs inside Lean's own elaborator, whose
+  -- machinery uses Float for timing; it is code about proofs, not mathematics, so it is counted apart, not checked.
+  let metaPrefixes : List Name := [`Lean.Expr, `Lean.Syntax, `Lean.TSyntax, `Lean.Meta, `Lean.Elab, `Lean.Core,
+    `Lean.Macro, `Lean.MacroM, `Lean.ParserDescr, `Lean.TrailingParserDescr, `Lean.Parser, `IO, `EIO, `BaseIO]
+  let isMetaCode (ci : ConstantInfo) : Bool :=
+    ci.type.getUsedConstants.any (fun c => metaPrefixes.any (fun p => p.isPrefixOf c))
+  let mut roots : Array Name := #[]
+  let mut tacticCode : Nat := 0
+  for h : i in [0:env.header.moduleNames.size] do
+    let mod := env.header.moduleNames[i]
+    unless isRcl mod do continue
+    for n in env.header.moduleData[i]!.constNames do
+      let some ci := env.find? n | continue
+      if isMetaCode ci then tacticCode := tacticCode + 1; continue
+      roots := roots.push n
+  -- everything they reach, and who uses whom
+  let mut seen : Std.HashSet Name := {}
+  let mut usedBy : Std.HashMap Name (Array Name) := {}
+  let mut stack : Array Name := roots
+  let mut bad : Array Name := #[]
+  while h : stack.size > 0 do
+    let n := stack.back
+    stack := stack.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    if isBad n then bad := bad.push n; continue
+    let some ci := env.find? n | continue
+    for d in ci.getUsedConstantsAsSet do
+      usedBy := usedBy.insert d ((usedBy.getD d #[]).push n)
+      unless seen.contains d do stack := stack.push d
+  -- walk back from every bad name to the declarations that reach it
+  let mut reaches : Std.HashMap Name Name := {}
+  let mut back : Array (Name × Name) := bad.map (fun b => (b, b))
+  while h : back.size > 0 do
+    let (n, b) := back.back
+    back := back.pop
+    if reaches.contains n then continue
+    reaches := reaches.insert n b
+    for u in usedBy.getD n #[] do
+      unless reaches.contains u do back := back.push (u, b)
+  let known : List Name :=
+    (← IO.FS.readFile "tools/real_free_known.txt").splitOn "\n"
+      |>.map (fun l => String.ofList (l.toList.filter (fun c => !c.isWhitespace))) |>.filter (fun l => !l.isEmpty && !l.startsWith "#") |>.map String.toName
+  let mut newBad : Array String := #[]
+  let mut count : Nat := 0
+  for n in roots do
+    if n.isInternalDetail then continue
+    match reaches.get? n with
+    | some b => unless known.contains n do newBad := newBad.push s!"{n} (reaches {b})"
+    | none => count := count + 1
+  let stale := known.filter (fun n => !(reaches.contains n))
+  unless newBad.isEmpty do
+    throwError m!"Root Composition Language reaches real numbers (fix it, or list it in tools/real_free_known.txt as a to-do):\n{"\n".intercalate newBad.toList}"
+  unless stale.isEmpty do
+    throwError m!"tools/real_free_known.txt lists names that no longer reach real numbers (take them off): {stale}"
+  logInfo m!"No real numbers: {count} proof-language declarations checked down to Lean's core ({tacticCode} pieces of tactic code counted apart); {known.length} on the known list."
+
+#check_real_free
