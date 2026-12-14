@@ -40,17 +40,21 @@ size ↑
 ## The proof in moves
 
 1. **Every level grows.** If level k + 1 didn't grow at x, applying it twice wouldn't either (monotone), but twice is
-   level k, which does grow: x < F_k(x) = F_{k+1}(F_{k+1}(x)) ≤ F_{k+1}(x) ≤ x, so x < x, which descent rules out
-   (`dial_levels_grow`, `WellOrderedSizes.irrefl`).
+   level k, which does grow: x < F_k(x) = F_{k+1}(F_{k+1}(x)) ≤ F_{k+1}(x) ≤ x, so x < x, which the scale's field
+   `wf` rules out (`dial_levels_grow`, `WellOrderedSizes.irrefl`).
 2. **The staircase falls.** Level k + 1 grows at F_{k+1}(x₀), and twice level k + 1 is level k, so
    F_{k+1}(x₀) < F_k(x₀) for every k.
-3. **descent along well-founded order** (new candidate move): every value of the staircase has a smaller value of
-   the staircase below it, and the scale has no endless way down, so the staircase has no values at all; but F₀(x₀)
-   is one. Contradiction.
+3. **Read the field `wf`.** Every value of the staircase has a smaller value of the staircase below it, and the
+   scale carries "no endless way down" as its field `wf`, so the staircase has no values at all; but F₀(x₀) is one.
+   Contradiction. Lean reads the field with core `WellFounded.induction`.
 
-The new move is `descent` with the order left open: `descent` is its setting lt = (<) on ℕ. Being the same action on
-a different object, it is a merge proposal for Brennan's review ([docs/MOVES-REVIEW.md](../../../../../docs/MOVES-REVIEW.md)),
-not yet a merge. It is also the move under irreflexivity (step 1), so the proof leans on one move twice.
+No new move. The first version (Dec 14) added a candidate move, descent along well-founded order (`descent` with the
+order as a parameter). Under Brennan's fields rule (Dec 14, 2026, call: "the design surface for the language now
+includes not only moves, but also fields. So any ... thing you might want to add as a move, first check to see
+whether it could be done as a field"; a field is "a property" an object carries), that move only read a property the
+scale already carries, so it was dropped the same day. The scale of sizes is a structure with fields `le`, `lt`,
+`wf`, `lt_or_ge`, `lt_of_lt_of_le`, the same way stretch became a field of a line. On ℕ, the move `descent` stays:
+there the order isn't carried by an object.
 
 ## The journey
 
@@ -58,6 +62,8 @@ not yet a merge. It is also the move under irreflexivity (step 1), so the proof 
   and that page 1.4.5's `no_descending` and `no_descending_wf` (Nov 25) did its job before the move existed.
 - The proof was written in the cloud without a Lean build: installing Lean there was stopped by a safety check.
   Brennan chose to build on his Mac Studio, which compiled it and merged it to main (commit f169ed0, 8 theorems).
+- Same day: the candidate move was dropped for the scale's field `wf` (fields rule above). This rewrite needs a Mac
+  build before it counts.
 - The first draft wasn't imported by the library's index, so a plain build would have skipped it; the import was
   added before the Mac build.
 - Not done here: the cardinals themselves. The core library has no cardinals; the scale is a structure

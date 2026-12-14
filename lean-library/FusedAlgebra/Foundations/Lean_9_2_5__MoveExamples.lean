@@ -63,7 +63,6 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_24__FractionPowers
 import FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas
 import FusedAlgebra.Foundations.Lean_9_2_5_4_27__CurveBoxes
 import FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity
-import FusedAlgebra.Foundations.Lean_9_2_5_3_16__GolfDyadicDial
 
 namespace Moves.Examples
 
@@ -249,12 +248,6 @@ example : 2 ∣ ([1, 3, 7, 9] : List Nat).length :=
 
 -- move: yield diagonal missing row witness | query | move | Moves.ProofGolf.Cantor.yield_diagonal_missing_row_witness
 example : ∀ n : Nat, (fun x : Nat => x * n % 2 == 1) ≠ fun x => !(x * x % 2 == 1) := Moves.ProofGolf.Cantor.yield_diagonal_missing_row_witness (fun n x => x * n % 2 == 1) _ (by decide)
-
--- move: descent along well-founded order | rule | candidate | Moves.ProofGolf.DyadicDial.descent_along_well_founded_order
--- (used on page 9.2.5.3.16: no size is smaller than itself, on ℕ as a scale of sizes)
-example (x : Nat) : ¬ Moves.ProofGolf.DyadicDial.natSizes.lt x x :=
-  Moves.ProofGolf.DyadicDial.descent_along_well_founded_order Moves.ProofGolf.DyadicDial.natSizes.wf
-    (P := fun y => Moves.ProofGolf.DyadicDial.natSizes.lt y y) (fun y hy => ⟨y, hy, hy⟩) x
 
 -- view as mirror about half: merged into view as mirrored above (Brennan, Dec 12, 2026)
 example : CircleOp.circK (-2) (0 : Int) 1 = 1 ∧ CircleOp.circK (-2) (1 : Int) 1 = 0 := by decide
