@@ -104,27 +104,60 @@ theorem le_trans {x y z : Bracket} (hxy : x ≤ y) (hyz : y ≤ z) : x ≤ z := 
   have a4 := z.hi_anti (Nat.le_max_left n m)
   grind
 
-/-- **yield upper bound of limit by every lower bracket end** (candidate; was *…by every cut*, renamed Dec 13, 2026, Brennan: "Use bracket end"): if every lower bracket end of x
-    is at most the fraction q, then x ≤ q.
-    Interface: takes a number x (its brackets) and a fraction q with x.lo n ≤ q for every step n; returns
-    x ≤ ofRat q. Familiar name: a limit keeps a bound that every term keeps (the least upper bound of the lower bracket ends is at
-    most q).
-    Plain words: If every lower end of a number's shrinking brackets is at most q, the number itself is at most q.
-    Formal: for x : Bracket and q : Rat, (∀ n, x.lo n ≤ q) → x ≤ ofRat q.
-Mathlib: `le_of_tendsto'`, `ciSup_le` (on the real numbers).
-    Standard terms: a limit keeps non-strict bounds (analysis; Mathlib `le_of_tendsto`); interval and ball arithmetic (computer science, numerical computing).
-    Was: yield bound of limit by every lower bracket end (naming pass, Dec 14, 2026: "All of them"). -/
-theorem yield_upper_bound_of_limit_by_every_lower_bracket_end (x : Bracket) (q : Rat) (h : ∀ n, x.lo n ≤ q) : x ≤ ofRat q := h
+/-- The bracket end on the far side of a line: the upper ends of x for `above`, the lower ends for `below`. A number is
+    on a side of q when every one of its far-side ends is. -/
+@[reducible] def _root_.Moves.LineSide.farEnd : LineSide → Bracket → Nat → Rat
+  | .above, x => x.hi
+  | .below, x => x.lo
 
-/-- **yield lower bound of limit by every upper bracket end** (candidate; was *…by every cut*, renamed Dec 13, 2026): if every upper bracket end of x is at least the fraction q, then
-    q ≤ x. Interface: takes a number x and a fraction q with q ≤ x.hi n for every step n; returns ofRat q ≤ x.
-    Familiar name: a limit keeps a floor that every term keeps.
+/-- `side.holdsNumber q x`: the number x is on that side of the fraction q (q ≤ x for `above`, x ≤ q for `below`). -/
+@[reducible] def _root_.Moves.LineSide.holdsNumber : LineSide → Rat → Bracket → Prop
+  | .above, q, x => ofRat q ≤ x
+  | .below, q, x => x ≤ ofRat q
+
+/-- **yield bound of limit by every bracket end** (candidate; merges yield upper bound of limit by every lower bracket end
+    and yield lower bound of limit by every upper bracket end, Brennan, Dec 14, 2026: "As long as they're maintaining
+    their single responsibility", "Just having different parameters"). One action, a limit keeps a bound; the side is
+    the parameter.
+    Interface: takes a side (`LineSide`: `below` for an upper bound, `above` for a lower bound), a number x (its
+    brackets) and a fraction q, with every far-side bracket end of x on that side of q; returns x on that side of q.
+    Plain words: If every upper end of a number's shrinking brackets is at least q, the number itself is at least q; if
+    every lower end is at most q, the number is at most q.
+    Formal: for side : LineSide, x : Bracket and q : Rat, (∀ n, side.holds q (side.farEnd x n)) → side.holdsNumber q x;
+    `below` reads (∀ n, x.lo n ≤ q) → x ≤ ofRat q, `above` reads (∀ n, q ≤ x.hi n) → ofRat q ≤ x.
+    Settings: upper bound is `below` (`yield_upper_bound_of_limit_by_every_lower_bracket_end`); lower bound is `above`
+    (`yield_lower_bound_of_limit_by_every_upper_bracket_end`).
+    Familiar terms: a limit keeps non-strict bounds; the least upper bound of the lower ends is at most q (supremum
+    bound), the greatest lower bound of the upper ends is at least q (infimum bound).
+    Standard terms: a limit keeps non-strict bounds (analysis; Mathlib `le_of_tendsto`, `ge_of_tendsto`, on the real
+    numbers); interval and ball arithmetic (computer science, numerical computing).
+    Was: yield upper bound of limit by every lower bracket end and yield lower bound of limit by every upper bracket
+    end (merged Dec 14, 2026). -/
+theorem yield_bound_of_limit_by_every_bracket_end (side : LineSide) (x : Bracket) (q : Rat)
+    (h : ∀ n, side.holds q (side.farEnd x n)) : side.holdsNumber q x := by
+  cases side <;> exact h
+
+/-- Upper bound, a named setting of **yield bound of limit by every bracket end** (side `below`): if every lower
+    bracket end of x is at most the fraction q, then x ≤ q.
+    Plain words: If every lower end of a number's shrinking brackets is at most q, the number itself is at most q.
+    Formal: for x : Bracket and q : Rat, (∀ n, x.lo n ≤ q) → x ≤ ofRat q. Mathlib: `le_of_tendsto'`, `ciSup_le` (on the
+    real numbers).
+    Was: the move yield upper bound of limit by every lower bracket end (merged Dec 14, 2026); before that yield bound
+    of limit by every lower bracket end (naming pass, Dec 14, 2026) and …by every cut (Dec 13, 2026). -/
+theorem yield_upper_bound_of_limit_by_every_lower_bracket_end (x : Bracket) (q : Rat) (h : ∀ n, x.lo n ≤ q) :
+    x ≤ ofRat q :=
+  yield_bound_of_limit_by_every_bracket_end .below x q h
+
+/-- Lower bound, a named setting of **yield bound of limit by every bracket end** (side `above`): if every upper
+    bracket end of x is at least the fraction q, then q ≤ x.
     Plain words: If every upper end of a number's shrinking brackets is at least q, the number itself is at least q.
-    Formal: for x : Bracket and q : Rat, (∀ n, q ≤ x.hi n) → ofRat q ≤ x.
-Mathlib: `ge_of_tendsto'`, `le_ciInf` (on the real numbers).
-    Standard terms: a limit keeps non-strict bounds (analysis; Mathlib `ge_of_tendsto`); interval and ball arithmetic (computer science, numerical computing).
-    Was: yield floor of limit by every upper bracket end (naming pass, Dec 14, 2026: "All of them"). -/
-theorem yield_lower_bound_of_limit_by_every_upper_bracket_end (x : Bracket) (q : Rat) (h : ∀ n, q ≤ x.hi n) : ofRat q ≤ x := h
+    Formal: for x : Bracket and q : Rat, (∀ n, q ≤ x.hi n) → ofRat q ≤ x. Mathlib: `ge_of_tendsto'`, `le_ciInf` (on the
+    real numbers).
+    Was: the move yield lower bound of limit by every upper bracket end (merged Dec 14, 2026); before that yield floor
+    of limit by every upper bracket end (naming pass, Dec 14, 2026) and …by every cut (Dec 13, 2026). -/
+theorem yield_lower_bound_of_limit_by_every_upper_bracket_end (x : Bracket) (q : Rat) (h : ∀ n, q ≤ x.hi n) :
+    ofRat q ≤ x :=
+  yield_bound_of_limit_by_every_bracket_end .above x q h
 
 end Bracket
 

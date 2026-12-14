@@ -159,7 +159,7 @@ theorem tOutArea_near_gamma (n Q j : Nat) :
   have sp := yield_equal_area_and_sum_of_areas_split_at_point
     (fracCurve n Q (1 + (j : Rat)) hX) ha0 (innerEnd_le j)
   have near := yield_gamma_height_area_near_zero_at_most_width n Q hX ha0 (innerEnd_le_one j) (innerEnd_le j)
-  have sub := yield_equal_area_by_power_substitution_of_gamma_height n Q (innerEnd_pos j) (innerEnd_le j)
+  have sub := yield_equal_area_by_substitution_of_gamma_height n Q (innerEnd_pos j) (innerEnd_le j)
   have tl := yield_area_to_end_within_tail_bound_of_area_to_infinity (fracOutward n Q) j
   generalize ((fracCurve n Q (1 + (j : Rat)) hX).restrict 0 (innerEnd j) Rat.le_refl (innerEnd_le j)).area ha0 = A0
     at sp near

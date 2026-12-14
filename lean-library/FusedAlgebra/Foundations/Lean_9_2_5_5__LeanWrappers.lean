@@ -50,6 +50,17 @@ inductive Strictness
   | .weak, x, y => x ≤ y
   | .strict, x, y => x < y
 
+/-- **LineSide**, a setting: which side of a line a height sits on: `above` means the line is at or under the height,
+    `below` at or over it. Shared by yield weighted average on same side of line (9.2.5.1) and yield bound of limit by
+    every bracket end (9.2.5.4); moved here from 9.2.5.1 on Dec 14, 2026 so both can read it. -/
+inductive LineSide | above | below
+  deriving DecidableEq, Repr
+
+/-- `side.holds line y`: the height y is on that side of the line's height `line`. -/
+@[reducible] def LineSide.holds : LineSide → Rat → Rat → Prop
+  | .above, line, y => line ≤ y
+  | .below, line, y => y ≤ line
+
 /-- **ProductInput**, a setting: which input of a product, `first` (the left factor) or `second` (the right one). -/
 inductive ProductInput
   | first

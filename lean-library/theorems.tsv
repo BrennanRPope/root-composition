@@ -967,8 +967,8 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.tSi
 FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.tSide_rising_at_power	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.uCurve_area_equal_uSide	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.uSide_height	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.yield_equal_area_by_power_substitution	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.yield_equal_area_by_power_substitution_of_gamma_height	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.yield_equal_area_by_substitution_of_gamma_height	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.yield_equal_area_by_substitution_of_rising_falling_power_map	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.zero_le_mul	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm	Moves.Limits.GammaTForm.zero_le_scale	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity	Moves.Limits.GammaTFormToInfinity.gamma_height_between_zero_and_one	propext, Classical.choice, Quot.sound
@@ -1299,7 +1299,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.sca
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.sq_le_sq_of	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.sub_zero_right	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.telescope_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.yield_area_of_rising_falling_equal_by_antiderivative	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.yield_area_equal_by_antiderivative_of_rising_falling	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.RisingFallingPrecision.ceiling_anti	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.RisingFallingPrecision.floor_mono	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.RisingFallingPrecision.floor_nonneg	propext, Classical.choice, Quot.sound
@@ -1347,7 +1347,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.wedge
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.wedge_gap	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.wedge_rows	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.wedge_rows_equal_columns	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.yield_area_of_box_heights_monotone_in_heights	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.yield_area_monotone_in_curve_of_box_heights	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.yield_equal_iterated_areas_by_swapping_order	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_39__GammaHalfSquare	Moves.Limits.GammaHalfSquare.bellTop_nonneg	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_39__GammaHalfSquare	Moves.Limits.GammaHalfSquare.bell_area_to_infinity_squared_equal_quarter_pi	propext, Classical.choice, Quot.sound
@@ -1574,6 +1574,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.Bracket.lo_le_hi_any	
 FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.Bracket.lo_mono	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.Bracket.lo_up	
 FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.Bracket.narrows	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.Bracket.yield_bound_of_limit_by_every_bracket_end	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.Bracket.yield_lower_bound_of_limit_by_every_upper_bracket_end	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.Bracket.yield_upper_bound_of_limit_by_every_lower_bracket_end	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.e_gap_le	propext, Classical.choice, Quot.sound

@@ -276,14 +276,9 @@ example : (3 - 1) * (3 - 1) ≤ size2 (Moves.Roots.cadd (3, 0) (-1, 0)) :=
   Moves.ProofGolf.ReverseTriangle.yield_lower_bound_by_reverse_triangle (A := 3) (B := 1) (by decide) (by decide)
     (by unfold size2; grind) (by unfold size2; grind)
 
--- move: yield upper bound of limit by every lower bracket end | query | candidate | Moves.Limits.Bracket.yield_upper_bound_of_limit_by_every_lower_bracket_end
+-- move: yield bound of limit by every bracket end | query | candidate | Moves.Limits.Bracket.yield_bound_of_limit_by_every_bracket_end, Moves.Limits.Bracket.yield_upper_bound_of_limit_by_every_lower_bracket_end, Moves.Limits.Bracket.yield_lower_bound_of_limit_by_every_upper_bracket_end
 example : Moves.Limits.e ≤ Moves.Limits.Bracket.ofRat 3 :=
-  Moves.Limits.Bracket.yield_upper_bound_of_limit_by_every_lower_bracket_end _ 3 (fun n => yield_weak_bound_from_strict_bound (CircleOp.E.s_lt_three (n + 1)))
-
--- move: yield lower bound of limit by every upper bracket end | query | candidate | Moves.Limits.Bracket.yield_lower_bound_of_limit_by_every_upper_bracket_end
-example : Moves.Limits.Bracket.ofRat 2 ≤ Moves.Limits.e :=
-  Moves.Limits.Bracket.yield_lower_bound_of_limit_by_every_upper_bracket_end _ 2
-    (fun n => Rat.le_trans (by decide +kernel : (2 : Rat) ≤ CircleOp.E.s 1) (Moves.Limits.e.lo_le_hi_any 0 n))
+  Moves.Limits.Bracket.yield_bound_of_limit_by_every_bracket_end .below _ 3 (fun n => yield_weak_bound_from_strict_bound (CircleOp.E.s_lt_three (n + 1)))
 
 -- move: yield equal by close points at every step | query | candidate | Moves.Limits.Bracket.yield_equal_by_close_points_at_every_step, Moves.Limits.Bracket.yield_equal_by_shared_point_at_every_step
 example (x : Moves.Limits.Bracket) : x ≈ x :=
@@ -318,7 +313,7 @@ example : (0 : Rat) < 4⁻¹ := yield_inverse_keeps_sign_above_zero .strict (by 
 -- The integral (page 9.2.5.4.14, Dec 13, 2026; Brennan: "Yes build those 5 steps"). Area under a curve by halving
 -- boxes; the exact value from a curve that climbs like it.
 
--- move: yield area equal by antiderivative | query | candidate | Moves.Limits.NumberCurves.yield_area_equal_by_antiderivative, Moves.Limits.Integral.yield_area_equal_by_antiderivative_of_fraction_curve, def:areaUnder
+-- move: yield area equal by antiderivative | query | candidate | Moves.Limits.NumberCurves.yield_area_equal_by_antiderivative, Moves.Limits.Integral.yield_area_equal_by_antiderivative_of_fraction_curve, def:areaUnder, Moves.Limits.HalfSquare.yield_area_equal_by_antiderivative_of_rising_falling, Moves.Limits.HalfSquare.area_under_bell_area_times_bell_equal_half_square, Moves.Limits.HalfSquare.row_area_equal_bell_times_bell_area
 theorem slope_one_zero_two : Moves.Limits.Integral.SlopeBound (fun _ => 1) 0 2 0 := by
   intro x y _ _ _; constructor <;> grind
 example : Moves.Limits.Integral.areaUnder (fun _ => 1) 0 2 0 (by decide +kernel) (by decide +kernel) slope_one_zero_two
@@ -362,7 +357,7 @@ example : ((Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).scale 3
     Moves.Limits.Bracket.scale 3 ((Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).area (by decide +kernel)) :=
   Moves.Limits.NumberCurveRules.yield_equal_area_of_scaled_curve_and_scaled_area _ _ _
 
--- move: yield area monotone in curve | query | candidate | Moves.Limits.NumberCurveRules.yield_area_monotone_in_curve, Moves.Limits.IntegralRules.yield_area_monotone_in_curve_of_fraction_curves
+-- move: yield area monotone in curve | query | candidate | Moves.Limits.NumberCurveRules.yield_area_monotone_in_curve, Moves.Limits.IntegralRules.yield_area_monotone_in_curve_of_fraction_curves, Moves.Limits.SwapOrder.yield_area_monotone_in_curve_of_box_heights, Moves.Limits.SwapOrder.bell_area_square_between
 example : Moves.Limits.Integral.areaUnder (fun x => x * x) 0 1 2 (by decide +kernel) (by decide +kernel)
       Moves.Limits.Integral.slope_sq_zero_one ≤
     Moves.Limits.Integral.areaUnder (fun x => x) 0 1 1 (by decide +kernel) (by decide +kernel)
@@ -489,13 +484,6 @@ example {a b m M : Rat} (c : Moves.Limits.NumberCurves.NumberCurve a b) (hab : a
 example : (Moves.Limits.CurveBoxes.oneCurve 0 1).area (by grind) ≈ Moves.Limits.Bracket.ofRat 1 :=
   Moves.Limits.CurveBoxes.oneCurve_area_equal_one
 
--- move: yield equal area by power substitution | query | candidate | Moves.Limits.GammaTForm.yield_equal_area_by_power_substitution, Moves.Limits.GammaTForm.yield_equal_area_by_power_substitution_of_gamma_height, def:powerPullback
--- (used on page 9.2.5.4.29: Γ's t-area on [(1 + j)^(−q), (1 + j)^q] is q times a u-area)
-example (n Q : Nat) {α β : Rat} (hα : 0 < α) (hαβ : α ≤ β) :
-    Moves.Limits.GammaTForm.tArea n Q hα hαβ ≈
-      Moves.Limits.Bracket.scale ((Q : Rat) + 1) ((Moves.Limits.GammaTForm.uCurve n Q hα hαβ).area hαβ) :=
-  Moves.Limits.GammaTForm.yield_equal_area_by_power_substitution_of_gamma_height n Q hα hαβ
-
 -- move: yield area to end within tail bound of area to infinity | query | candidate | Moves.Limits.GammaTFormToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity
 -- (used on page 9.2.5.4.29: Γ's area out to 1 + j is within its tail of Γ at fractions)
 example (n Q j : Nat) :
@@ -541,22 +529,14 @@ example := Moves.Limits.GammaStepOfNumber.yield_successive_cross_product_sum_at_
 example := Moves.Limits.GammaStepOfNumber.yield_area_by_parts_of_power_times_exp (Moves.Limits.Bracket.ofRat 1)
   (fun _ => (by decide : (0 : Rat) ≤ 1)) (a := 1) (b := 2) (by decide) (by decide)
 
--- move: yield equal area by substitution | query | candidate | Moves.Limits.AreaBySubstitution.yield_equal_area_by_substitution, Moves.Limits.AreaBySubstitution.angle_area_keeps_by_turning
+-- move: yield equal area by substitution | query | candidate | Moves.Limits.AreaBySubstitution.yield_equal_area_by_substitution, Moves.Limits.AreaBySubstitution.angle_area_keeps_by_turning, Moves.Limits.GammaTForm.yield_equal_area_by_substitution_of_rising_falling_power_map, Moves.Limits.GammaTForm.yield_equal_area_by_substitution_of_gamma_height, def:powerPullback
 -- Example (setting: turning the slope by 1/5): the area under 1/(1 + s²) from 1/5 to 5/12 is the area from 0 to 1/5.
 example := Moves.Limits.AreaBySubstitution.angle_area_keeps_by_turning (c := 1 / 5) (a := 0) (b := 1 / 5)
   (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
--- move: yield area of rising falling equal by antiderivative | query | candidate | Moves.Limits.HalfSquare.yield_area_of_rising_falling_equal_by_antiderivative, Moves.Limits.HalfSquare.area_under_bell_area_times_bell_equal_half_square, Moves.Limits.HalfSquare.row_area_equal_bell_times_bell_area
--- Example (setting Φ = A²/2): the area under A(x)·e^(−x²) from 0 to 1 is half the square of A(1).
-example := Moves.Limits.HalfSquare.area_under_bell_area_times_bell_equal_half_square 1 (by decide)
-
 -- move: yield equal iterated areas by swapping order | query | candidate | Moves.Limits.SwapOrder.yield_equal_iterated_areas_by_swapping_order, Moves.Limits.SwapOrder.wedge_rows_equal_columns
 -- Example (setting: the wedge 0 ≤ y ≤ x ≤ 1): added by rows it equals added by columns along the rays y = x·s.
 example := Moves.Limits.SwapOrder.wedge_rows_equal_columns 1 (by decide)
-
--- move: yield area of box heights monotone in heights | query | candidate | Moves.Limits.SwapOrder.yield_area_of_box_heights_monotone_in_heights, Moves.Limits.SwapOrder.bell_area_square_between
--- Example (setting R = 1): A(1)² sits between (1 − e^(−1))·π/4 and π/4.
-example := Moves.Limits.SwapOrder.bell_area_square_between 1 (by decide)
 
 -- move: yield square of area to infinity equal by shrinking bound | query | candidate | Moves.Limits.GammaHalfSquare.yield_square_of_area_to_infinity_equal_by_shrinking_bound, Moves.Limits.GammaHalfSquare.bell_area_to_infinity_squared_equal_quarter_pi, Moves.Limits.GammaHalfSquare.gamma_half_squared_equal_pi
 -- Example (setting: the bell e^(−u²)): its area out to infinity, squared, is π/4, so Γ(1/2)² = π.

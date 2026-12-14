@@ -61,7 +61,8 @@ theorem sq_le_of_le_add {X Y : Bracket} {t M : Rat} (hX0 : ofRat 0 ≤ X) (ht : 
     Familiar terms: the limit of a square is the square of the limit; a product of limits.
     Standard terms: continuity of multiplication (analysis); error propagation through a square (physics,
     engineering: δ(x²) ≈ 2x·δx); numerical stability of squaring a converged value (computer science).
-    A setting of yield area to infinity equal by shrinking bound (9.2.5.4.17) for the square; a merge candidate.
+    Kept apart from yield area to infinity equal by shrinking bound (9.2.5.4.17), Dec 14, 2026: it does two jobs
+    (squares a limit and finds the limit), so a merge would give that move two jobs.
     Mathlib: `Filter.Tendsto.mul`, `Filter.Tendsto.pow`. -/
 theorem yield_square_of_area_to_infinity_equal_by_shrinking_bound (A : OutwardAreas) (Y : Bracket) (M : Rat)
     (b : Nat → Rat) (h0 : ∀ j, ofRat 0 ≤ A.area j) (hM : ∀ j, A.area j ≤ ofRat M)

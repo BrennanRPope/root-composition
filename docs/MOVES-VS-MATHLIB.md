@@ -128,8 +128,8 @@ Uses are the register's count of real proofs that call the move.
 | yield equal one from product with inverse | wrapper | `Rat.inv_mul_cancel`, `Rat.mul_inv_cancel` (core Lean) | 54 | keep as veneer | Approved by him Dec 13. |
 | yield inverse keeps sign above zero | wrapper | `Rat.inv_pos` (core Lean); Mathlib `inv_pos`, `inv_nonneg` | 55 | keep as veneer | Approved by him Dec 13. |
 | yield equal by close points at every step | our numbers | `eq_of_forall_dist_le` (on ℝ) | 79 | keep | The equality test for our bracket numbers; Mathlib's real numbers get it from their construction. |
-| yield upper bound of limit by every lower bracket end | our numbers | `le_of_tendsto` | 19 | keep; **merge candidate** with the next | A limit keeps a bound. |
-| yield lower bound of limit by every upper bracket end | our numbers | `ge_of_tendsto` | 20 | keep; **merge candidate** with the one above | The same action from the other side (upper or lower as a setting), as is unimodal took peak and valley. |
+| yield upper bound of limit by every lower bracket end | our numbers | `le_of_tendsto` | 19 | **merged** Dec 14 into yield bound of limit by every bracket end (side `below`) | A limit keeps a bound. |
+| yield lower bound of limit by every upper bracket end | our numbers | `ge_of_tendsto` | 20 | **merged** Dec 14 into yield bound of limit by every bracket end (side `above`) | The same action from the other side (upper or lower as a setting), as is unimodal took peak and valley. |
 | yield lower bound by reverse triangle | our numbers | `abs_norm_sub_norm_le`, `norm_sub_norm_le` | 0 | keep | Built at his word ("Do the reverse triangle"); pairs with the triangle move kept as a veneer on Dec 12. |
 | yield equal area and sum of areas split at point | our numbers | `intervalIntegral.integral_add_adjacent_intervals` | 12 | keep | Only version in core Lean; Mathlib's name is long. |
 | yield area monotone in curve | our numbers | `intervalIntegral.integral_mono_on` | 6 | keep | Same. |
@@ -150,18 +150,28 @@ Uses are the register's count of real proofs that call the move.
 | yield equal iterated areas by swapping order | our numbers | `MeasureTheory.integral_integral_swap` | 2 | keep | Fubini's theorem, which the Γ(1/2)² = π proof needed. |
 | yield close antiderivative of product | our numbers | `HasDerivAt.mul` | 4 | keep | The product rule, stated with an error bound rather than a limit. |
 | yield close antiderivative along rising curve | our numbers | `HasDerivAt.comp` | 3 | keep | The chain rule, same. |
-| yield area of box heights monotone in heights | our numbers | `intervalIntegral.integral_mono_on`; our own yield area monotone in curve | 2 | **merge candidate** into yield area monotone in curve | The same action on box heights; its doc comment already says so. |
-| yield equal area by power substitution | our numbers | `MeasureTheory.integral_comp_rpow_Ioi` | 2 | **merge candidate** into yield equal area by substitution | The substitution t = u^q is one setting of substitution. |
+| yield area of box heights monotone in heights | our numbers | `intervalIntegral.integral_mono_on`; our own yield area monotone in curve | 2 | **merged** Dec 14, its box-heights setting | The same action on box heights; its doc comment already says so. |
+| yield equal area by power substitution | our numbers | `MeasureTheory.integral_comp_rpow_Ioi` | 2 | **merged** Dec 14, its rising-falling power-map setting | The substitution t = u^q is one setting of substitution. |
 | yield area equal scaled area by scaled antiderivative rises | our numbers | `intervalIntegral.integral_eq_sub_of_hasDerivAt`, used twice | 1 | keep for now | Checks a substitution when both antiderivatives are known; belongs to the substitution family. |
-| yield square of area to infinity equal by shrinking bound | our numbers | `Filter.Tendsto.pow` (the limit of a square) | 3 | **merge candidate** with yield area to infinity equal by shrinking bound | The same action on the square. |
+| yield square of area to infinity equal by shrinking bound | our numbers | `Filter.Tendsto.pow` (the limit of a square) | 3 | keep apart (Dec 14: two jobs, see below) | The same action on the square. |
 | yield equal area of box heights by squeeze | our numbers | `tendsto_of_tendsto_of_tendsto_of_le_of_le` (squeeze) | 0 | keep | Kept in round 2. |
 | yield lower box sum at most upper box sum | says more | none found (Mathlib has no lower and upper box sums) | 4 | keep | |
 | yield number curve area between lower and upper box sums | says more | none found | 2 | keep | Mathlib's integral is not built from box sums. |
-| yield area of rising falling equal by antiderivative | says more | none found | 6 | keep; **merge candidate** with yield area equal by antiderivative | A rising curve times a falling curve, sandwiched; the same action as the antiderivative move on a special shape. |
+| yield area of rising falling equal by antiderivative | says more | none found | 6 | **merged** Dec 14, its rising-falling setting | A rising curve times a falling curve, sandwiched; the same action as the antiderivative move on a special shape. |
 | yield successive cross product sum at most twice end product | says more | nearest `Finset.sum_range_by_parts` | 1 | keep | The swept area of a rising and a falling sequence; Mathlib has the identity, not this bound. |
 
 Proposed: no drops; 5 merges (the four pairs from the Γ(1/2)² pages, already flagged as merge candidates, and the two
 limit bounds), held until Brennan says. The rest kept.
+
+**Done (Dec 14, 2026).** Brennan: "I think those are good", "As long as they're maintaining their single
+responsibility", "Just having different parameters". Each pair was checked first for one action with different
+parameters. Four passed and are merged, the old names kept as named settings and named in the doc comments: the two
+limit bounds into **yield bound of limit by every bracket end** (the side, `LineSide` above or below, is the
+parameter); box heights into **yield area monotone in curve**; the rising-falling power map into **yield equal area
+by substitution**; rising falling into **yield area equal by antiderivative** (the object is the parameter in the last
+three, as for the fraction-curve settings in round 2). One stays apart: **yield square of area to infinity equal by
+shrinking bound** does two jobs (it squares a limit and finds the limit), so folding it into the area move would give
+that move two jobs. Its single-purpose form would be a square-of-a-limit move used with the area move.
 
 ### Fields added since Dec 11
 

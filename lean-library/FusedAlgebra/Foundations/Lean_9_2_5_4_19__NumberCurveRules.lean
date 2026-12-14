@@ -119,8 +119,11 @@ open Moves.Limits.NumberCurves CircleOp.E Moves
 
 /-- **yield area monotone in curve** (candidate move, query level; merges the number-curve and fraction-curve forms,
     Brennan's move review, Dec 14, 2026). Settings: curves whose heights are numbers (this theorem); fraction curves
-    (`IntegralRules.yield_area_monotone_in_curve_of_fraction_curves`).
-    Was: yield area of number curve monotone in heights.
+    (`IntegralRules.yield_area_monotone_in_curve_of_fraction_curves`); box heights
+    (`SwapOrder.yield_area_monotone_in_curve_of_box_heights`, page 9.2.5.4.38; merged Brennan, Dec 14, 2026: "Just
+    having different parameters").
+    Was: yield area of number curve monotone in heights; for the box-heights setting, yield area of box heights
+    monotone in heights.
 
     Layman's: a curve whose heights are numbers, and that is never above another such curve, has no more area under
     it. The same rule as for fraction curves (**yield area monotone in curve**); the fraction curves that close in on

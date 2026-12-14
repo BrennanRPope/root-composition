@@ -28,7 +28,7 @@ working. Parent: [9.2.5.4 Limits](../README.md). Lean:
 
 | Piece | Lean | What it is |
 |---|---|---|
-| The move | `yield_area_of_rising_falling_equal_by_antiderivative` (candidate) | area under rising × falling ≈ Φ(b) − Φ(a) when Φ's rises sit between the corner boxes |
+| The move | `yield_area_equal_by_antiderivative_of_rising_falling` (candidate) | area under rising × falling ≈ Φ(b) − Φ(a) when Φ's rises sit between the corner boxes |
 | The bell | `bellOn`, `bellArea` | e^(−t²) on [A, X] as a rising-falling curve; A(X) its area from 0 |
 | A(0) = 0 | `bellArea_zero` | the area over a single point |
 | Rise of A | `bellArea_rise` | (v − u)·e^(−v²) ≤ A(v) − A(u) ≤ (v − u)·e^(−u²) |

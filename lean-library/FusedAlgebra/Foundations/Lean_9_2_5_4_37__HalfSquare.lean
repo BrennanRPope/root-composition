@@ -10,7 +10,7 @@ the staircase of thin strips A(x)·(rise of A at x): so the area under A(x)·e^(
 (`area_under_bell_area_times_bell_equal_half_square`). The same strips, read along the ray y = x·s, give each row:
 the area under x·e^(−x²(1 + s²)) for s from 0 to 1 is e^(−x²)·A(x) (`row_area_equal_bell_times_bell_area`).
 
-Both come from one move (`yield_area_of_rising_falling_equal_by_antiderivative`): when a rule Φ rises on every
+Both come from one move (`yield_area_equal_by_antiderivative_of_rising_falling`): when a rule Φ rises on every
 piece [x, y] by at least (y − x)·rising(x)·falling(y) and at most (y − x)·rising(y)·falling(x), the area under
 rising times falling is Φ(b) − Φ(a). Every box sum is then pinned between telescoping sums of Φ.
 
@@ -106,7 +106,8 @@ theorem mul_le_ceiling (R : RisingFalling a b) (m : Nat) {x y : Rat} (hx : a ≤
   exact le_trans (bracket_mul_le_mul_of_nonneg (R.rising_nonneg y hy) (R.falling_nonneg x hx)
     (RisingFalling.le_ofRat_hi _ m) (RisingFalling.le_ofRat_hi _ m)) (mul_ofRat _ _).1
 
-/-- **yield area of rising falling equal by antiderivative** (candidate move, query level).
+/-- **The rising-falling setting of yield area equal by antiderivative** (the move is on page 9.2.5.4.16; merged
+    Brennan, Dec 14, 2026: "As long as they're maintaining their single responsibility", "Just having different parameters"). Was: the move yield area of rising falling equal by antiderivative.
 
     Layman's: if a rule Φ climbs across every short piece by at least the piece's width times the lowest height the
     curve could have there (rising part at the left end, falling part at the right end), and by at most the width
@@ -119,9 +120,9 @@ theorem mul_le_ceiling (R : RisingFalling a b) (m : Nat) {x y : Rat} (hx : a ≤
 
     Standard terms: fundamental theorem of calculus, antiderivative, Darboux integral (analysis; Mathlib
     `intervalIntegral.integral_eq_sub_of_hasDerivAt`); definite integral from an antiderivative (engineering,
-    physics); prefix sums (computer science). Merge candidate with `yield_area_equal_by_antiderivative` (page
-    9.2.5.4.16, number curves): same action on a different object. -/
-theorem yield_area_of_rising_falling_equal_by_antiderivative (R : RisingFalling a b) (Φ : Heights a b)
+    physics); prefix sums (computer science). The same action as `yield_area_equal_by_antiderivative` (page
+    9.2.5.4.16, number curves) on a different object. -/
+theorem yield_area_equal_by_antiderivative_of_rising_falling (R : RisingFalling a b) (Φ : Heights a b)
     (hlo : ∀ x y (hx : a ≤ x ∧ x ≤ b) (hy : a ≤ y ∧ y ≤ b), x ≤ y →
       scale (y - x) (mul (R.rising x hx) (R.falling y hy)) ≤ sub (Φ y hy) (Φ x hx))
     (hhi : ∀ x y (hx : a ≤ x ∧ x ≤ b) (hy : a ≤ y ∧ y ≤ b), x ≤ y →
@@ -253,7 +254,7 @@ def bellAreaSide (R : Rat) (hR : 0 ≤ R) : RisingFalling 0 R where
 theorem area_under_bell_area_times_bell_equal_half_square (R : Rat) (hR : 0 ≤ R) :
     (bellAreaSide R hR).toBoxHeights.area ≈ scale (1 / 2) (mul (bellArea R hR) (bellArea R hR)) := by
   have hh : (0 : Rat) ≤ 1 / 2 := by decide +kernel
-  refine equal_trans (yield_area_of_rising_falling_equal_by_antiderivative (bellAreaSide R hR)
+  refine equal_trans (yield_area_equal_by_antiderivative_of_rising_falling (bellAreaSide R hR)
     (fun t ht => scale (1 / 2) (mul (bellArea t ht.1) (bellArea t ht.1))) ?_ ?_) ?_
   · intro x y hx hy hxy
     show scale (y - x) (mul (bellArea x hx.1) (exp (-(y * y)))) ≤
@@ -326,7 +327,7 @@ theorem row_strip (x s t w : Rat) (hst : s ≤ t) :
 theorem row_area_equal_bell_times_bell_area (x : Rat) (hx : 0 ≤ x) :
     (rowSide x hx).toBoxHeights.area ≈ mul (exp (-(x * x))) (bellArea x hx) := by
   have E0 := bell_nonneg x
-  refine equal_trans (yield_area_of_rising_falling_equal_by_antiderivative (rowSide x hx)
+  refine equal_trans (yield_area_equal_by_antiderivative_of_rising_falling (rowSide x hx)
     (fun s hs => mul (exp (-(x * x))) (bellArea (x * s) (Rat.mul_nonneg hx hs.1))) ?_ ?_) ?_
   · intro s t hs ht hst
     show scale (t - s) (mul (ofRat x) (exp (-(x * x + (x * t) * (x * t))))) ≤

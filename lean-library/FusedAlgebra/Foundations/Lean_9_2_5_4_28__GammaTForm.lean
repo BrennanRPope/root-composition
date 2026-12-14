@@ -7,10 +7,10 @@ Brennan, Dec 14, 2026: "Yes, build those" (negative powers, then Γ written as a
 is ∫ t^(s−1) e^(−t) dt. At a fraction s = (n + 1)/q its height t^(n/q)·t^(−Q/q)·e^(−t) is a number at each t
 (fraction powers, pages 9.2.5.4.24 and 9.2.5.4.25), rising times falling, so it has a box area (page 9.2.5.4.26).
 Substituting t = u^q turns it into q times the area of u^n·e^(−u^q), the height page 9.2.5.4.21 built Γ at
-fractions from (`yield_equal_area_by_power_substitution_of_gamma_height`).
+fractions from (`yield_equal_area_by_substitution_of_gamma_height`).
 
 Move review round 2 (Dec 14, 2026, "Generalize it"): the substitution is proved once for any rising-times-falling
-height R(t)·F(t) (`yield_equal_area_by_power_substitution`, pulled-back curve `powerPullback`: u^Q·R(u^q) times
+height R(t)·F(t) (`yield_equal_area_by_substitution_of_rising_falling_power_map`, pulled-back curve `powerPullback`: u^Q·R(u^q) times
 F(u^q)), and Γ's height is its named setting.
 
 The proof: cut [α, β] into the m-th halving grid u_k; the t-cuts u_k^q cut [α^q, β^q]. Each t-piece has width
@@ -401,8 +401,10 @@ theorem scaled_grid_sums_close (P : RisingFalling α β) (ε : Rat) (hε : 0 < �
   rw [e] at h1
   grind
 
-/-- **yield equal area by power substitution** (candidate move, query level; move review round 2, Dec 14, 2026:
-    "Generalize it", from the Γ-only version to any curve).
+/-- **The rising-falling, power-map setting of yield equal area by substitution** (the move is on page 9.2.5.4.36;
+    merged Brennan, Dec 14, 2026: "As long as they're maintaining their single responsibility", "Just having different parameters"). The map is g(u) = u^q and the height is any rising part times a falling part.
+    Was: the move yield equal area by power substitution (move review round 2, Dec 14, 2026: "Generalize it", from the
+    Γ-only version to any curve).
 
     Layman's: stretching the ruler by t = u^q changes an area only by the stretch. For any height made of a rising
     part times a falling part, its area between α^q and β^q is q times the area of the same height read at u^q and
@@ -412,8 +414,8 @@ theorem scaled_grid_sums_close (P : RisingFalling α β) (ε : Rat) (hε : 0 < �
     Formal: for 0 < α ≤ β, q = Q + 1 and any rising-times-falling height R(t)·F(t) on [α^q, β^q], its box area
     ≈ q · (box area of u^Q·R(u^q)·F(u^q) on [α, β]) (`powerPullback`). Known: change of variables,
     ∫ f(t) dt = ∫ f(φ(u)) φ′(u) du, here with φ(u) = u^q. Mathlib: `intervalIntegral.integral_comp_mul_deriv`.
-    Named setting: Γ's height t^(s−1)·e^(−t), `yield_equal_area_by_power_substitution_of_gamma_height`. -/
-theorem yield_equal_area_by_power_substitution :
+    Named setting: Γ's height t^(s−1)·e^(−t), `yield_equal_area_by_substitution_of_gamma_height`. -/
+theorem yield_equal_area_by_substitution_of_rising_falling_power_map :
     T.toBoxHeights.area ≈ scale ((Q : Rat) + 1) (powerPullback Q hα hαβ T).toBoxHeights.area := by
   have hq : (0 : Rat) ≤ (Q : Rat) + 1 := by have : (0 : Rat) ≤ (Q : Rat) := (by exact_mod_cast Nat.zero_le Q); grind
   constructor
@@ -447,13 +449,13 @@ theorem pullback_tSide_height (u : Rat) (hu : α ≤ u ∧ u ≤ β) :
   exact mul_congr (equal_trans (scale_congr_of_nonneg (nonneg_pow u0 Q) (tSide_rising_at_power n Q hα hαβ hu)) h1)
     (tSide_falling_at_power n Q hα hαβ hu)
 
-/-- **Setting of `yield_equal_area_by_power_substitution` for Γ's height**: the area under t^(s−1)·e^(−t),
+/-- **Setting of `yield_equal_area_by_substitution_of_rising_falling_power_map` for Γ's height**: the area under t^(s−1)·e^(−t),
     s = (n + 1)/q, between α^q and β^q is q times the area of u^n·e^(−u^q) between α and β (fraction powers of
     pages 9.2.5.4.24 and 9.2.5.4.25; the number curve of page 9.2.5.4.21 restricted to [α, β]). -/
-theorem yield_equal_area_by_power_substitution_of_gamma_height :
+theorem yield_equal_area_by_substitution_of_gamma_height :
     tArea n Q hα hαβ ≈ scale ((Q : Rat) + 1) ((uCurve n Q hα hαβ).area hαβ) := by
   have hq : (0 : Rat) ≤ (Q : Rat) + 1 := by have : (0 : Rat) ≤ (Q : Rat) := (by exact_mod_cast Nat.zero_le Q); grind
-  refine equal_trans (yield_equal_area_by_power_substitution Q hα hαβ (tSide n Q hα hαβ)) ?_
+  refine equal_trans (yield_equal_area_by_substitution_of_rising_falling_power_map Q hα hαβ (tSide n Q hα hαβ)) ?_
   refine scale_congr_of_nonneg hq (equal_trans ?_ (equal_symm (uCurve_area_equal_uSide n Q hα hαβ)))
   exact BoxHeights.area_equal_of_same_heights _ _ fun u hu => pullback_tSide_height n Q hα hαβ u hu
 
