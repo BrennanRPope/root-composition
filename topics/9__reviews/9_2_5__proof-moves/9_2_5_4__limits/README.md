@@ -107,6 +107,8 @@ the facts about e are stated about the number itself.
 - **Γ(kp/kq) = Γ(p/q), done Dec 13, 2026** on [9.2.5.4.23](9_2_5_4_23__gamma-same-fraction/README.md): Gamma depends only on the fraction, so Γ(2/4) = Γ(1/2); new candidate move yield area equal scaled area by matching rises.
 - **Powers t^(p/q), done Dec 13, 2026** on [9.2.5.4.24](9_2_5_4_24__fraction-powers/README.md): q-th roots by halving, power rules at fractions; new candidate move yield equal nonnegative numbers by equal powers.
 - **Negative powers t^(−p/q), done Dec 14, 2026** on [9.2.5.4.25](9_2_5_4_25__negative-powers/README.md): one over a number, and the rules for negative powers.
+- **Box areas, done Dec 14, 2026** on [9.2.5.4.26](9_2_5_4_26__box-areas/README.md): the area under heights that are numbers, from floor and ceiling boxes; rising times falling always has one.
+- **Number curves and box areas agree, done Dec 14, 2026** on [9.2.5.4.27](9_2_5_4_27__curve-boxes/README.md): a curve's area sits between any floor and ceiling box sums of its values.
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions

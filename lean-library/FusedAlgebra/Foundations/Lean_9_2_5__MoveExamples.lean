@@ -60,6 +60,8 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_20__ChainRule
 import FusedAlgebra.Foundations.Lean_9_2_5_4_22__GammaStep
 import FusedAlgebra.Foundations.Lean_9_2_5_4_23__GammaSameFraction
 import FusedAlgebra.Foundations.Lean_9_2_5_4_24__FractionPowers
+import FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas
+import FusedAlgebra.Foundations.Lean_9_2_5_4_27__CurveBoxes
 
 namespace Moves.Examples
 
@@ -450,5 +452,35 @@ example (x : Moves.Limits.Bracket) (hx : Moves.Limits.Bracket.ofRat 0 ≤ x) (Q 
   Moves.Limits.FractionPowers.yield_equal_nonnegative_numbers_by_equal_powers hx
     (Moves.Limits.FractionPowers.rootNum_nonneg Q hT) Q
     (Moves.Limits.Bracket.equal_trans h (Moves.Limits.Bracket.equal_symm (Moves.Limits.FractionPowers.rootNum_pow Q hT)))
+
+-- move: yield floor box sum at most ceiling box sum | query | candidate | Moves.Limits.BoxAreas.yield_floor_box_sum_at_most_ceiling_box_sum
+-- (used on page 9.2.5.4.26: floors under any cutting stay below ceilings over any other)
+example {a b s : Rat} (H : Moves.Limits.BoxAreas.Heights a b) (L U : List (Rat × Rat × Rat × Rat))
+    (hL : Moves.Limits.BoxAreas.Pieces a b (Moves.Limits.BoxAreas.IsFloorOn H) s L)
+    (hU : Moves.Limits.BoxAreas.Pieces a b (Moves.Limits.BoxAreas.IsCeilingOn H) s U)
+    (he : Moves.Limits.BoxAreas.pieceEnd s L = Moves.Limits.BoxAreas.pieceEnd s U) :
+    Moves.Limits.BoxAreas.pieceSum s L ≤ Moves.Limits.BoxAreas.pieceSum s U :=
+  Moves.Limits.BoxAreas.yield_floor_box_sum_at_most_ceiling_box_sum H hL hU he
+
+-- move: yield equal area of box heights by squeeze | query | candidate | Moves.Limits.BoxAreas.BoxHeights.yield_equal_area_of_box_heights_by_squeeze
+-- (used on page 9.2.5.4.26: the flat height 1 on [0, 1] has area 1)
+example : Moves.Limits.BoxAreas.flatOne.toBoxHeights.area ≈ Moves.Limits.Bracket.ofRat 1 :=
+  Moves.Limits.BoxAreas.flatOne_area_equal_one
+
+-- move: yield number curve area between floor and ceiling box sums | query | candidate | Moves.Limits.CurveBoxes.yield_number_curve_area_between_floor_and_ceiling_box_sums
+-- (used on page 9.2.5.4.27 to show a curve's area and a box area agree)
+example {a b : Rat} (c : Moves.Limits.NumberCurves.NumberCurve a b) (hab : a ≤ b) (L U : List (Rat × Rat × Rat × Rat))
+    (hL : Moves.Limits.BoxAreas.Pieces a b (Moves.Limits.BoxAreas.IsFloorOn c.value) a L)
+    (heL : Moves.Limits.BoxAreas.pieceEnd a L = b)
+    (hU : Moves.Limits.BoxAreas.Pieces a b (Moves.Limits.BoxAreas.IsCeilingOn c.value) a U)
+    (heU : Moves.Limits.BoxAreas.pieceEnd a U = b) :
+    Moves.Limits.Bracket.ofRat (Moves.Limits.BoxAreas.pieceSum a L) ≤ c.area hab ∧
+      c.area hab ≤ Moves.Limits.Bracket.ofRat (Moves.Limits.BoxAreas.pieceSum a U) :=
+  Moves.Limits.CurveBoxes.yield_number_curve_area_between_floor_and_ceiling_box_sums c hab hL heL hU heU
+
+-- move: yield equal area of number curve and box heights | query | candidate | Moves.Limits.CurveBoxes.yield_equal_area_of_number_curve_and_box_heights
+-- (used on page 9.2.5.4.27: the flat curve 1 and the flat boxes 1 on [0, 1])
+example : (Moves.Limits.CurveBoxes.oneCurve 0 1).area (by grind) ≈ Moves.Limits.Bracket.ofRat 1 :=
+  Moves.Limits.CurveBoxes.oneCurve_area_equal_one
 
 end Moves.Examples
