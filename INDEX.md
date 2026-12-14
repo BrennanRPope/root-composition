@@ -151,6 +151,7 @@ Folder: [topics/1__dials/](topics/1__dials/).
 | **1.4.3-O** | Corner weights: every corner is a principal minor of one matrix; Cauchy matrices give soliton pair weights (lead; frame ours; parts DRAFT) | [folder](topics/1__dials/1_4_3__corner-weights/) |
 | **1.4.4-O** | Which parts of the cube can carry a weight? Square faces as a reordering cost give soliton pair weights (known vertex-operator picture; cube framing ours) | [folder](topics/1__dials/1_4_4__cube-weights/) |
 | **1.4.5-S** | Fractional power sets and choice grades | [folder](topics/1__dials/1_4_5__fractional-powerset/) · [page](topics/1__dials/1_4_5__fractional-powerset/index.html) |
+| **1.4.5.1-W** | The count gap (Dec 14): a set built over atoms has a count held by k atoms that is polynomial or keeps reaching √2^k; nothing half-exponential, which a half power set would need. Lean written, waiting on a build; doesn't yet rule out the half step. | [folder](topics/1__dials/1_4_5__fractional-powerset/1_4_5_1__support-count-gap/) |
 | **1.4.6-S** | Power set dials: one dial per element (merging, complement, primes, other sets) | [folder](topics/1__dials/1_4_6__fractional-powerset-dials/) · [page](topics/1__dials/1_4_6__fractional-powerset-dials/index.html) |
 
 ### 1.5 Size r, zoom and fractal dials
