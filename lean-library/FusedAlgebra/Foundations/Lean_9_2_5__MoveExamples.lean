@@ -65,6 +65,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_27__CurveBoxes
 import FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity
 import FusedAlgebra.Foundations.Lean_9_2_5_3_16__GolfDyadicDial
 import FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog
+import FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog
 
 namespace Moves.Examples
 
@@ -530,5 +531,14 @@ example : Moves.Limits.AreaLog.areaUnderReciprocal (3 * 1) (3 * 2) (by decide +k
 example : Moves.Limits.log (2 * 3) (by decide +kernel) ≈
     Moves.Limits.Bracket.add (Moves.Limits.log 2 (by decide +kernel)) (Moves.Limits.log 3 (by decide +kernel)) :=
   Moves.Limits.AreaLog.yield_log_of_product_equal_sum_of_logs (by decide +kernel) (by decide +kernel)
+
+-- move: yield log rise between inner and outer boxes | query | candidate | Moves.Limits.ExpOfLog.yield_log_rise_between_inner_and_outer_boxes
+-- Boxes under 1/x on [1, 2]: 1/2 ≤ log 2 − log 1 ≤ 1.
+example := Moves.Limits.ExpOfLog.yield_log_rise_between_inner_and_outer_boxes (a := 1) (b := 2) (by decide +kernel) (by decide +kernel)
+
+-- move: yield exp of log equal fraction | query | candidate | Moves.Limits.ExpOfLog.yield_exp_of_log_equal_fraction
+-- e undoes log at 3.
+example : Moves.Limits.PowerOfNumber.expOfNumber (Moves.Limits.log 3 (by decide +kernel)) ≈ Moves.Limits.Bracket.ofRat 3 :=
+  Moves.Limits.ExpOfLog.yield_exp_of_log_equal_fraction (by decide +kernel)
 
 end Moves.Examples

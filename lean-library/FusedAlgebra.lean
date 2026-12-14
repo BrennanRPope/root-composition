@@ -76,6 +76,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_28__GammaTForm
 import FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity
 import FusedAlgebra.Foundations.Lean_9_2_5_4_30__PowerOfNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog
+import FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Euler
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano
