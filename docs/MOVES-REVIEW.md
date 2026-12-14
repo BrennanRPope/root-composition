@@ -145,6 +145,44 @@ with its old name.
 | yield power times exp area by parts | generalized to **yield area by parts** (any rising curve times any falling curve; t^s times e^(−t) a named setting) | applied (landing 4) |
 | power substitution | generalized to the substitution t = u^q for any curve; the Gamma version becomes a use | applied (landing 5) |
 
+## Naming pass, Dec 14, 2026: standard terms
+
+Brennan asked for it on a call after round 2 (Dec 14, 2026): "let's do another pass over the name ... make sure that
+the language is uh, industry standard"; "include the um, graphics um, libraries and other engineering disciplines as
+well, not just fields of math"; "include computer science in ... the list disciplines we would translate to"; "I can
+see physics being a big one. Yes." Every move and field name was checked against the standard term in mathematics
+(and Mathlib), computer science, graphics, physics and engineering, and twelve renames were proposed. He picked
+"All of them" (Dec 14, 2026). Applied on main, with the lemmas that carry each name. Each renamed move's doc comment
+now has a "Standard terms" line (the term in each discipline) and a "Was" line with the old name.
+
+| Was | Now |
+|---|---|
+| yield equal turn counts by pointwise closeness within quarter turn | yield equal winding numbers by pointwise closeness within quarter turn |
+| yield turn count of loop raised to power equal power times turn count | yield winding number of loop raised to power equal power times winding number |
+| yield turn count of constant loop equal zero | yield winding number of constant loop equal zero |
+| yield turn count of product equal sum of turn counts | yield winding number of product equal sum of winding numbers |
+| yield composition equal reversed composition shifted by cross product | yield commutator equal translation by cross product |
+| yield floor box sum at most ceiling box sum | yield lower box sum at most upper box sum |
+| yield number curve area between floor and ceiling box sums | yield number curve area between lower and upper box sums |
+| yield floor by reverse triangle | yield lower bound by reverse triangle |
+| yield floor of limit by every upper bracket end | yield lower bound of limit by every upper bracket end |
+| yield bound of limit by every lower bracket end | yield upper bound of limit by every lower bracket end |
+| yield chance range | yield probabilistic sum stays in unit interval |
+| yield chain equals absorbing element iff some piece does | yield zero product property of chain |
+| yield shared hole witness pair | yield collision witness pair |
+| yield prime divides combination count | yield prime divides binomial coefficient |
+| yield stretch of composition equal product of stretches | yield slope of composition equal product of slopes |
+| view as composed lines | view as composed affine maps |
+| yield equal chains by equal lines | yield equal chains by equal affine maps |
+| yield equal numbers by equal lines | yield equal numbers by equal affine maps |
+| yield lines commute iff cross product is zero | yield affine maps commute iff cross product is zero |
+| yield line of composition power equal iterated line | yield affine map of composition power equal iterated affine map |
+| view as canonical composition form | view as composition normal form |
+| yield squared size of sum at most square of summed size bounds | yield squared norm of sum at most square of summed norm bounds |
+| view as mirrored | view as reflected |
+| view as line | view as affine map |
+| the field `Aff.stretch` | the field `Aff.slope` |
+
 ## What to look at
 
 - Duplicates of Lean and Mathlib (Brennan, Dec 11, 10:00 to 10:06 PM CT, call: "I think we need to draw the lines";

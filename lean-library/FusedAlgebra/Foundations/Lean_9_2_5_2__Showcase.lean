@@ -84,7 +84,7 @@ theorem pythagoras_plain (a b : Rat) : (a + b) * (a + b) - 4 * (a * b / 2) = a *
 theorem fta_chain {p : Int} {m : Nat} (F : Nat → Nat → Int) (hp : 0 < p) (N : Nat) (n : Int)
     (huge : turnSum p m (F 0) = n * p) (tiny : turnSum p m (F N) = 0)
     (fine : ∀ j ≤ N, Fine p m (F j)) (leash : ∀ j < N, CloseWithinQuarterTurn p m (F j) (F (j + 1))) : n = 0 := by
-  have h := equal_turn_counts_across_frames F hp N fine leash
+  have h := equal_winding_numbers_across_frames F hp N fine leash
   rw [tiny, huge] at h
   exact (Int.mul_eq_zero.mp h.symm).resolve_right (by omega)
 
@@ -104,7 +104,7 @@ theorem fta_huge {p n : Int} {m : Nat} (C G : Nat → Int) (hp : 0 < p) (hC : tu
   have hF : Fine p m (fun i => n * C i) := fun i hi => by
     show Small p (shortStep p (n * C ((i + 1) % m) - n * C (i % m)))
     rw [push_step (hpush i hi)]; exact hpush i hi
-  rw [yield_equal_turn_counts_by_pointwise_closeness_within_quarter_turn hp hF hG hL, yield_turn_count_of_loop_raised_to_power_equal_power_times_turn_count C hpush, hC]
+  rw [yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn hp hF hG hL, yield_winding_number_of_loop_raised_to_power_equal_power_times_winding_number C hpush, hC]
 
 /-! ## Part 2: standard proofs, no picture behind them -/
 
@@ -155,7 +155,7 @@ theorem cauchy_schwarz_plain (a b c d : Rat) :
   In moves: a is a root of X² − (a + b)X + ab, so **yield_discriminant_sign_of_quadratic** (has-a-root setting) reads 4ab ≤ (a + b)² off it. The first version of
   this page (Dec 10) had no move for this and named the missing one; it is now built (page 9.2.5.2, Missing). On the
   operation the same move says the stretch of a ∘ₖ b is at most a quarter of the square of the two stretches' sum
-  (`yield_discriminant_sign_of_quadratic_on_stretches_of_composition`). -/
+  (`yield_discriminant_sign_of_quadratic_on_slopes_of_composition`). -/
 
 /-- Move: yield_discriminant_sign_of_quadratic, has-a-root setting, at the root a. -/
 theorem am_gm (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := yield_discriminant_sign_of_quadratic_of_monic_root (x := a) (by grind)

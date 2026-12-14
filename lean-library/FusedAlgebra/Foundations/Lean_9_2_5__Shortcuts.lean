@@ -7,11 +7,11 @@
 
   Three chains recur often enough to name.
 
-  * **yield_equal_chains_by_equal_lines** (tactic). Prove an equation between elements by going to the lines: lift both sides, push the
+  * **yield_equal_chains_by_equal_affine_maps** (tactic). Prove an equation between elements by going to the lines: lift both sides, push the
     lift through every composition, turn and climb, then regroup and collapse. Before it, six proofs in
-    `ProofMoves` opened with the same `apply yield_equal_numbers_by_equal_lines; rw [view_as_line_compose, …]`; with it, four of them are one word
+    `ProofMoves` opened with the same `apply yield_equal_numbers_by_equal_affine_maps; rw [view_as_affine_map_compose, …]`; with it, four of them are one word
     and the other two are one word and one move.
-  * **view as composed lines, slopes setting** (tactic `view_as_composed_lines slopes`, was by_slopes; it lives in
+  * **view as composed affine maps, slopes setting** (tactic `view_as_composed_affine_maps slopes`, was by_slopes; it lives in
     `ProofMoves` with its move). Read a statement about slopes 1 + k·a off the lines: write each 1 + k·a as a line's
     slope, push the lift through, multiply slopes. Four proofs in `ProofMoves` spelled this chain out.
   * **chain bound** (theorem). Tonight's Lee–Yang work (page 2.2.5, "The chain form"): when an error is a
@@ -51,7 +51,7 @@ open CircleOp SlopeIntercept Lean.Grind Moves Moves.Borrowed
 
 set_option linter.unusedSectionVars false
 
-/-! ## 1. yield_equal_chains_by_equal_lines: lift, push through, regroup, collapse -/
+/-! ## 1. yield_equal_chains_by_equal_affine_maps: lift, push through, regroup, collapse -/
 
 /-- The dial of the first composition, turn or climb in an expression. -/
 partial def dialOf? (e : Lean.Expr) : Option Lean.Expr :=
@@ -62,39 +62,41 @@ partial def dialOf? (e : Lean.Expr) : Option Lean.Expr :=
     | _ => none
 
 open Lean Meta Elab Tactic in
-/-- **yield_equal_chains_by_equal_lines**: prove `a = b` between elements through their lines: lift both sides, push the lift through
+/-- **yield_equal_chains_by_equal_affine_maps**: prove `a = b` between elements through their lines: lift both sides, push the lift through
     every composition, turn and climb, then regroup and collapse. If that doesn't finish, the line goal is left
     for one more move (usually `swap`).
     Plain words: Prove two numbers equal by looking at both as lines and checking the lines match.
-    Formal: a tactic: rewrites a goal a = b between elements on a dial by `view_as_line`, pushes the view through every composition, turn and climb (`carry`), regroups and closes by `yield_equal_numbers_by_equal_lines`; an unfinished line goal is left open.
+    Formal: a tactic: rewrites a goal a = b between elements on a dial by `view_as_affine_map`, pushes the view through every composition, turn and climb (`carry`), regroups and closes by `yield_equal_numbers_by_equal_affine_maps`; an unfinished line goal is left open.
     Was: by_lines (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
-  -/
-elab "yield_equal_chains_by_equal_lines" : tactic => withMainContext do
+    Standard terms: faithful representation, equal images mean equal inputs (algebra; Mathlib `Function.Injective`); comparing by canonical form (computer science).
+    Was: yield equal chains by equal lines (naming pass, Dec 14, 2026: "All of them").
+-/
+elab "yield_equal_chains_by_equal_affine_maps" : tactic => withMainContext do
   let ty ← instantiateMVars (← (← getMainGoal).getType)
-  let some k := dialOf? ty | throwError "yield_equal_chains_by_equal_lines: no composition or climb on a dial in the goal"
+  let some k := dialOf? ty | throwError "yield_equal_chains_by_equal_affine_maps: no composition or climb on a dial in the goal"
   let kStx ← Term.exprToSyntax k
-  evalTactic (← `(tactic| (apply yield_equal_numbers_by_equal_lines (k := $kStx); simp only [view_as_line_compose, yield_line_of_composition_power_equal_iterated_line, iter_add,
-      view_as_line_zero, regroup, collapse_left, collapse_right])))
+  evalTactic (← `(tactic| (apply yield_equal_numbers_by_equal_affine_maps (k := $kStx); simp only [view_as_affine_map_compose, yield_affine_map_of_composition_power_equal_iterated_affine_map, iter_add,
+      view_as_affine_map_zero, regroup, collapse_left, collapse_right])))
 
 section Examples
 variable {R : Type} [CommSemiring R]
 
--- The six `yield_equal_numbers_by_equal_lines` proofs of `ProofMoves`, with the shortcut.
-example (k a b c : R) : circK k (circK k a b) c = circK k a (circK k b c) := by yield_equal_chains_by_equal_lines
-example (k a b : R) : circK k a b = circK k b a := by yield_equal_chains_by_equal_lines; rw [yield_composition_equal_reversed_composition_shifted_by_cross_product_same_dial]
-example (k a : R) : circK k a 0 = a := by yield_equal_chains_by_equal_lines
-example (k c d v : R) : circK k (circK k v c) d = circK k v (circK k c d) := by yield_equal_chains_by_equal_lines
-example (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := by yield_equal_chains_by_equal_lines
-example (k a a' : R) (h : view_as_line k a ⊚ view_as_line k a' = Aff.id) : circK k a a' = 0 := by yield_equal_chains_by_equal_lines; exact h
+-- The six `yield_equal_numbers_by_equal_affine_maps` proofs of `ProofMoves`, with the shortcut.
+example (k a b c : R) : circK k (circK k a b) c = circK k a (circK k b c) := by yield_equal_chains_by_equal_affine_maps
+example (k a b : R) : circK k a b = circK k b a := by yield_equal_chains_by_equal_affine_maps; rw [yield_commutator_equal_translation_by_cross_product_same_dial]
+example (k a : R) : circK k a 0 = a := by yield_equal_chains_by_equal_affine_maps
+example (k c d v : R) : circK k (circK k v c) d = circK k v (circK k c d) := by yield_equal_chains_by_equal_affine_maps
+example (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := by yield_equal_chains_by_equal_affine_maps
+example (k a a' : R) (h : view_as_affine_map k a ⊚ view_as_affine_map k a' = Aff.id) : circK k a a' = 0 := by yield_equal_chains_by_equal_affine_maps; exact h
 
 -- Two of the slope proofs.
-example (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by view_as_composed_lines slopes
-example (k c v : R) : (view_as_line k (circK k v c)).stretch = (1 + k * v) * (1 + k * c) := by view_as_composed_lines slopes
+example (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by view_as_composed_affine_maps slopes
+example (k c v : R) : (view_as_affine_map k (circK k v c)).slope = (1 + k * v) * (1 + k * c) := by view_as_composed_affine_maps slopes
 
 -- A four-element regrouping that took a hand chain of five rewrites (`swap_middle`).
 example (k a b c d : R) :
     circK k (circK k a b) (circK k c d) = circK k (circK k a c) (circK k b d) := by
-  yield_equal_chains_by_equal_lines; rw [← regroup (view_as_line k b), yield_composition_equal_reversed_composition_shifted_by_cross_product_same_dial k b c, regroup]
+  yield_equal_chains_by_equal_affine_maps; rw [← regroup (view_as_affine_map k b), yield_commutator_equal_translation_by_cross_product_same_dial k b c, regroup]
 
 end Examples
 
@@ -167,8 +169,8 @@ theorem chain_bound_below (N : Size R) : ∀ l : List R, (∀ x ∈ l, N.n x ≤
     have ha : N.n a ≤ 1 := hl a (List.mem_cons_self ..)
     have ⟨h0, ih⟩ := chain_bound_below N l (fun x hx => hl x (List.mem_cons_of_mem a hx))
     simp only [chain, List.map_cons]
-    have sR := yield_stretch_of_composition_equal_product_of_stretches_of_numbers (-1 : Rat) (N.n a) (chain (-1) (l.map N.n))
-    have sL := yield_stretch_of_composition_equal_product_of_stretches_of_numbers (1 : R) a (chain 1 l)
+    have sR := yield_slope_of_composition_equal_product_of_slopes_of_numbers (-1 : Rat) (N.n a) (chain (-1) (l.map N.n))
+    have sL := yield_slope_of_composition_equal_product_of_slopes_of_numbers (1 : R) a (chain 1 l)
     simp only [Semiring.one_mul] at sL
     have e : N.n (1 + circK 1 a (chain 1 l)) = N.n (1 + a) * N.n (1 + chain 1 l) := by rw [sL, N.mul]
     have hlow := size_one_add N a
@@ -222,8 +224,8 @@ theorem chain_bound_by_links_below (N : Size R) : ∀ l : List (R × Rat), (∀ 
     have ⟨hp, hp1⟩ := hl p (List.mem_cons_self ..)
     have ⟨h0, ih⟩ := chain_bound_by_links_below N l (fun q hq => hl q (List.mem_cons_of_mem p hq))
     simp only [chain, List.map_cons]
-    have sR := yield_stretch_of_composition_equal_product_of_stretches_of_numbers (-1 : Rat) p.2 (chain (-1) (l.map Prod.snd))
-    have sL := yield_stretch_of_composition_equal_product_of_stretches_of_numbers (1 : R) p.1 (chain 1 (l.map Prod.fst))
+    have sR := yield_slope_of_composition_equal_product_of_slopes_of_numbers (-1 : Rat) p.2 (chain (-1) (l.map Prod.snd))
+    have sL := yield_slope_of_composition_equal_product_of_slopes_of_numbers (1 : R) p.1 (chain 1 (l.map Prod.fst))
     simp only [Semiring.one_mul] at sL
     have e : N.n (1 + circK 1 p.1 (chain 1 (l.map Prod.fst)))
         = N.n (1 + p.1) * N.n (1 + chain 1 (l.map Prod.fst)) := by rw [sL, N.mul]

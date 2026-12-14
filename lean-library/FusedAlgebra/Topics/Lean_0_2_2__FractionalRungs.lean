@@ -27,7 +27,7 @@ open CircleOp
 /-- k = -1 is inclusion–exclusion: 1 - (1-a)(1-b) -/
 theorem dial_or (a b : Int) : circK (-1) a b = 1 - (1 - a) * (1 - b) := by
   -- In moves (9.2.5): read the element as 1 − its slope on dial −1, carry the lift through.
-  rw [← Moves.unstretch_neg_one (circK (-1) a b)]; view_as_composed_lines [Moves.stretch_view_as_line_neg_one]
+  rw [← Moves.unstretch_neg_one (circK (-1) a b)]; view_as_composed_affine_maps [Moves.slope_view_as_affine_map_neg_one]
 /-- three at once: layers of the cube weighted 1, k, k² (one per dimension) -/
 theorem dial_three (k a b c : Int) :
     circK k (circK k a b) c = a + b + c + k * (a * b + b * c + c * a) + k * k * (a * b * c) := by

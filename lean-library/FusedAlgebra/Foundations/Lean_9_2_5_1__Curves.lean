@@ -179,13 +179,15 @@ theorem push_step {p m x y : Int} (h : Small p (m * shortStep p (x - y))) :
   unfold Small at h
   exact unwrap_step (by omega) (by omega)
 
-/-- **yield turn count of loop raised to power equal power times turn count** (was push): pushing a loop of n points on a circle of p through z ↦ zᵐ (each angle times m) multiplies its turn
+/-- **yield winding number of loop raised to power equal power times winding number** (was push): pushing a loop of n points on a circle of p through z ↦ zᵐ (each angle times m) multiplies its turn
     count by m, as long as every pushed step stays under a quarter turn.
     Plain words: Send a loop through z ↦ zᵐ and it winds round m times as often, as long as no pushed step is too big.
     Formal: if every pushed step Small p (m·shortStep p (P (i+1) − P i)), then turnSum p n (m·P) = m·turnSum p n P.
     Was: push (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
-  -/
-theorem yield_turn_count_of_loop_raised_to_power_equal_power_times_turn_count {p m : Int} {n : Nat} (P : Nat → Int)
+    Standard terms: degree of a map is multiplicative (topology); winding number (graphics, point-in-polygon); Nyquist encirclements (control engineering); topological charge (physics).
+    Was: yield turn count of loop raised to power equal power times turn count (naming pass, Dec 14, 2026: "All of them").
+-/
+theorem yield_winding_number_of_loop_raised_to_power_equal_power_times_winding_number {p m : Int} {n : Nat} (P : Nat → Int)
     (h : ∀ i < n, Small p (m * shortStep p (P ((i + 1) % n) - P (i % n)))) :
     turnSum p n (fun i => m * P i) = m * turnSum p n P := by
   unfold turnSum

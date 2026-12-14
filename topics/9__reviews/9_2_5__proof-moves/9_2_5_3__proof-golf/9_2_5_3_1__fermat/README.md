@@ -33,7 +33,7 @@ column.*
 
 For a prime p and every a:
 
-1. **climb** (existing move): compose a with itself p times on dial 1. Its stretch is (1 + a)ᵖ (`yield_line_of_composition_power_equal_iterated_line`,
+1. **climb** (existing move): compose a with itself p times on dial 1. Its stretch is (1 + a)ᵖ (`yield_affine_map_of_composition_power_equal_iterated_affine_map`,
    `stretch_climb`), so (1 + a)ᵖ is one more than the climb.
 2. **yield equal composition power and power mod prime** (new candidate): the climb is aᵖ, mod p. This is the p-cube keeping only its end
    corners (`frobenius_by_turn`), read through the climb.
@@ -44,7 +44,7 @@ For a prime p and every a:
 theorem little_fermat {p : Nat} (hp : IsPrime p) : ∀ a : Nat, MEq p ((a : Int) ^ p) a
   | 0 => ⟨0, by rw [Int.natCast_zero, Int.zero_pow (by have := hp.1; omega)]; rfl⟩
   | a + 1 => by
-    have h : 1 + 1 * wpow 1 (a : Int) p = (1 + 1 * (a : Int)) ^ p := by rw [← stretch_view_as_line, yield_line_of_composition_power_equal_iterated_line, stretch_climb]
+    have h : 1 + 1 * wpow 1 (a : Int) p = (1 + 1 * (a : Int)) ^ p := by rw [← slope_view_as_affine_map, yield_affine_map_of_composition_power_equal_iterated_affine_map, stretch_climb]
     simp only [Int.one_mul] at h
     rw [show ((a + 1 : Nat) : Int) = 1 + a by push_cast; grind, ← h]
     exact MEq.add (MEq.refl _ 1) (MEq.trans (yield_equal_composition_power_and_power_mod_prime hp a) (little_fermat hp a))
@@ -62,7 +62,7 @@ it as height without turn.
 | main proof | climb, yield equal composition power and power mod prime, walk | **6** | `fermat` (induction on a) | **11** |
 | the new move | `yield_equal_composition_power_and_power_mod_prime` | 3 | (inline) | 0 |
 | the cube fact | `frobenius_by_turn` | 9 | `frobenius` | 18 |
-| p divides the middle layers | `yield_prime_divides_combination_count` (the turn move) | 1 | `prime_dvd_middle` | 5 |
+| p divides the middle layers | `yield_prime_divides_binomial_coefficient` (the turn move) | 1 | `prime_dvd_middle` | 5 |
 | **total** | | **19** | | **34** |
 
 Lines are the proof lines under each statement, comments and blank lines left out. The binomial theorem, the
@@ -85,7 +85,7 @@ as they are; the golf now runs through the turn versions.
 5. **What didn't come out shorter, at first.** Frobenius, the cube's middle layers being multiples of p, was left at
    18 lines. Its geometric reason is the turn of the p-cube's axes (below). Brennan, Dec 11, 2026, on the offer to
    build it: "Yeah. Let's build it."
-6. **The turn move.** Built in its counting form, `yield_prime_divides_combination_count`: k·N = p·M with 0 < k < p gives p ∣ N, in one
+6. **The turn move.** Built in its counting form, `yield_prime_divides_binomial_coefficient`: k·N = p·M with 0 < k < p gives p ∣ N, in one
    line. Fed the absorption identity, it does the middle layers inside the sum, and the cube fact comes to 9 lines.
 
 ## The turn move: groups of p
@@ -109,7 +109,7 @@ zero uses, and only "if we feel like it's strong enough").
 
 - **yield equal composition power and power mod prime** (`yield_equal_composition_power_and_power_mod_prime`): climb x p times on dial 1, p prime, and you land on xᵖ, mod p.
   SQL reading: a recursive query run p times returns, mod p, what `POWER(x, p)` returns. Uses: 1 (this proof).
-- **yield prime divides combination count** (`yield_prime_divides_combination_count`; first named yield groups of p, renamed on Brennan's review, Dec 11, 2026): if k·N = p·M with p prime and 0 < k < p, then p divides N. Turn reading:
+- **yield prime divides binomial coefficient** (`yield_prime_divides_binomial_coefficient`; first named yield groups of p, renamed on Brennan's review, Dec 11, 2026): if k·N = p·M with p prime and 0 < k < p, then p divides N. Turn reading:
   a count that comes out the same for each of p alike axes splits into p equal groups. SQL reading: `GROUP BY` the
   marked axis gives p groups of the same size. Uses: 2 (`frobenius_by_turn`; Wilson, hole three).
 
@@ -134,6 +134,6 @@ The least move from hole one was not needed here, so it stays at 1 use.
 | The necklace proof (orbits of a rotation) | known (Golomb, *Amer. Math. Monthly* 63 (1956) 718) |
 | k·C(p,k) = p·C(p−1,k−1), so p divides the middle layers | known (the absorption identity, a textbook double count) |
 | Reading (1 + x)ᵖ as the stretch of the climb on dial 1, and the p-th power as height without turn on the p-step helix | reframing (ours) |
-| The candidate moves yield equal composition power and power mod prime and yield prime divides combination count, and reading the double count as a turn of the axes | ours, as tools; no new mathematics |
+| The candidate moves yield equal composition power and power mod prime and yield prime divides binomial coefficient, and reading the double count as a turn of the axes | ours, as tools; no new mathematics |
 
 No new mathematics here: it is a known proof in our language, and a second hole of golf.

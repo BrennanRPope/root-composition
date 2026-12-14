@@ -187,8 +187,10 @@ theorem le_of_sq_le {x y : Rat} (hy : 0 ≤ y) (h : x * x ≤ y * y) : x ≤ y :
     Formal: for 0 ≤ A, 0 ≤ B, |a|² ≤ A² and |b|² ≤ B²: |a + b|² ≤ (A + B)², the triangle inequality in squared form over fractions.
 Mathlib: `norm_add_le`, `real_inner_le_norm` (the squared form over fractions).
     Was: yield bound by triangle (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
-  -/
-theorem yield_squared_size_of_sum_at_most_square_of_summed_size_bounds {a b : Rat × Rat} {A B : Rat} (hA : 0 ≤ A) (hB : 0 ≤ B) (ha : size2 a ≤ A * A)
+    Standard terms: triangle inequality for norms, squared (analysis; Mathlib `norm_sum_le`); worst-case amplitude bound (physics); worst-case error budget (engineering).
+    Was: yield squared size of sum at most square of summed size bounds (naming pass, Dec 14, 2026: "All of them").
+-/
+theorem yield_squared_norm_of_sum_at_most_square_of_summed_norm_bounds {a b : Rat × Rat} {A B : Rat} (hA : 0 ≤ A) (hB : 0 ≤ B) (ha : size2 a ≤ A * A)
     (hb : size2 b ≤ B * B) : size2 (cadd a b) ≤ (A + B) * (A + B) := by
   have cs := Moves.Showcase.cauchy_schwarz a.1 a.2 b.1 b.2
   have hab := mul_le_mul' (size2_nonneg a) (size2_nonneg b) ha hb
@@ -247,7 +249,7 @@ theorem gap_bound {S R : Rat} (hS : 0 ≤ S) (hR : 0 ≤ R) (z : Rat × Rat) (hz
     have hm : size2 (cmul z (hz cs z)) ≤ (R * gb S R cs.length) * (R * gb S R cs.length) := by
       rw [size2_cmul, hz2]
       have := yield_product_monotone_in_one_input .weak .second ih (yield_product_keeps_sign_above_zero .weak hR hR); grind
-    have := yield_squared_size_of_sum_at_most_square_of_summed_size_bounds hS (yield_product_keeps_sign_above_zero .weak hR hB) (hc c (List.mem_cons_self ..)) hm
+    have := yield_squared_norm_of_sum_at_most_square_of_summed_norm_bounds hS (yield_product_keeps_sign_above_zero .weak hR hB) (hc c (List.mem_cons_self ..)) hm
     simp only [hz, List.length_cons, gb]; exact this
 
 theorem gb_le {S R : Rat} (hS : 0 ≤ S) (hR : 1 ≤ R) :

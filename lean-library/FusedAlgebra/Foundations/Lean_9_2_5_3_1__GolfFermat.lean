@@ -28,15 +28,17 @@ open CircleOp CircleOp.Cube Lean.Grind Moves
 
 /-! ## The turn move, and the cube fact under Fermat rewritten with it (built Dec 11, after hole two) -/
 
-/-- **yield prime divides combination count** (candidate): turning the p axes of the p-cube round makes every axis alike, so a count
+/-- **yield prime divides binomial coefficient** (candidate): turning the p axes of the p-cube round makes every axis alike, so a count
     of marked corners (a corner with k switches on, one of them marked) comes in p equal groups, one per marked
     axis: k · N = p · M. With p prime and 0 < k < p, k shares nothing with p, so p divides N itself.
     Brennan, Dec 11, 2026: "Let's build it." Renamed on his review the same day (first yield groups of p): it is the
     count N, here the combination count C(p, k), that p divides, not each combination.
     Plain words: A count that splits into p equal groups, for a prime p, is divisible by p.
     Formal: for p prime, 0 < k < p and k·N = p·M: p ∣ N (so p ∣ C(p, k)).
-Mathlib: `Nat.Prime.dvd_choose_self`. -/
-theorem yield_prime_divides_combination_count {p k N M : Nat} (hp : IsPrime p) (hk0 : 0 < k) (hkp : k < p) (h : k * N = p * M) :
+Mathlib: `Nat.Prime.dvd_choose_self`.
+    Standard terms: p divides the binomial coefficient C(p, k) for 0 < k < p (number theory; Mathlib `Nat.Prime.dvd_choose_self`); freshman's dream, the Frobenius map (algebra, coding theory).
+    Was: yield prime divides combination count (naming pass, Dec 14, 2026: "All of them"). -/
+theorem yield_prime_divides_binomial_coefficient {p k N M : Nat} (hp : IsPrime p) (hk0 : 0 < k) (hkp : k < p) (h : k * N = p * M) :
     p ∣ N :=
   (coprime_of_lt hp hk0 hkp).dvd_of_dvd_mul_left ⟨M, h⟩
 
@@ -47,7 +49,7 @@ theorem frobenius_by_turn {p : Nat} (hp : IsPrime p) (x : Int) : MEq p ((1 + x) 
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by have := hp.1; omega⟩
   obtain ⟨c, hc⟩ := bsum_dvd ((q + 1 : Nat) : Int) (fun k => ((layer (q + 1) (k + 1) : Nat) : Int) * x ^ (k + 1)) q
     fun k hk => by
-      obtain ⟨m, hm⟩ := yield_prime_divides_combination_count hp (k := k + 1) (by omega) (by omega) (CircleOp.Cube.absorb q k)
+      obtain ⟨m, hm⟩ := yield_prime_divides_binomial_coefficient hp (k := k + 1) (by omega) (by omega) (CircleOp.Cube.absorb q k)
       exact ⟨m * x ^ (k + 1), by rw [hm]; push_cast; grind⟩
   refine ⟨c, ?_⟩
   rw [binomial, cubeSum, bsum, bsum_shift, layer_self, layer_zero_right]
@@ -63,7 +65,7 @@ theorem frobenius_by_turn {p : Nat} (hp : IsPrime p) (x : Int) : MEq p ((1 + x) 
     Formal: for p prime and x : Int, wpow 1 x p ≡ x^p (mod p).
 Mathlib: `add_pow_char`, `ZMod.pow_card`. -/
 theorem yield_equal_composition_power_and_power_mod_prime {p : Nat} (hp : IsPrime p) (x : Int) : MEq p (wpow 1 x p) (x ^ p) := by
-  have h : 1 + 1 * wpow 1 x p = (1 + 1 * x) ^ p := by rw [← stretch_view_as_line, yield_line_of_composition_power_equal_iterated_line, stretch_climb]
+  have h : 1 + 1 * wpow 1 x p = (1 + 1 * x) ^ p := by rw [← slope_view_as_affine_map, yield_affine_map_of_composition_power_equal_iterated_affine_map, stretch_climb]
   obtain ⟨c, hc⟩ := frobenius_by_turn hp x
   exact ⟨c, by simp only [Int.one_mul] at h; omega⟩
 
@@ -74,7 +76,7 @@ theorem yield_equal_composition_power_and_power_mod_prime {p : Nat} (hp : IsPrim
 theorem little_fermat {p : Nat} (hp : IsPrime p) : ∀ a : Nat, MEq p ((a : Int) ^ p) a
   | 0 => ⟨0, by rw [Int.natCast_zero, Int.zero_pow (by have := hp.1; omega)]; rfl⟩
   | a + 1 => by
-    have h : 1 + 1 * wpow 1 (a : Int) p = (1 + 1 * (a : Int)) ^ p := by rw [← stretch_view_as_line, yield_line_of_composition_power_equal_iterated_line, stretch_climb]
+    have h : 1 + 1 * wpow 1 (a : Int) p = (1 + 1 * (a : Int)) ^ p := by rw [← slope_view_as_affine_map, yield_affine_map_of_composition_power_equal_iterated_affine_map, stretch_climb]
     simp only [Int.one_mul] at h
     rw [show ((a + 1 : Nat) : Int) = 1 + a by push_cast; grind, ← h]
     exact MEq.add (MEq.refl _ 1) (MEq.trans (yield_equal_composition_power_and_power_mod_prime hp a) (little_fermat hp a))

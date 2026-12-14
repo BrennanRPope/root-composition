@@ -35,7 +35,7 @@ OUT_LEAN = LIB / "Foundations" / "Lean_9_2_5__MoveCounts.lean"
 PAGE = ROOT / "topics" / "9__reviews" / "9_2_5__proof-moves" / "README.md"
 REVIEW = ROOT / "docs" / "MOVES-REVIEW.md"
 BEGIN, END = "<!-- moves:begin (written by tools/move_counts.py) -->", "<!-- moves:end -->"
-TACTICS = {"circ_ac": "circ_ac", "view_as_canonical_composition_form": "(view_as_canonical_composition_form <;> first | circ_ac | grind)"}
+TACTICS = {"circ_ac": "circ_ac", "view_as_composition_normal_form": "(view_as_composition_normal_form <;> first | circ_ac | grind)"}
 
 
 def register():

@@ -43,14 +43,14 @@ section Semiring
 variable {R : Type} [CommSemiring R]
 
 /-- **yield link factor** (candidate): every link of a chain carries its stretch into the chain's stretch as a factor.
-    The chain is a fold, its stretch is the product of the links' stretches (`yield_stretch_of_composition_equal_product_of_stretches_of_numbers`), so each link's
+    The chain is a fold, its stretch is the product of the links' stretches (`yield_slope_of_composition_equal_product_of_slopes_of_numbers`), so each link's
     stretch divides it. On any dial, over any commutative semiring.
     Not an RCL move: the move yield link factor was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.dvd_prod`. -/
 theorem link_stretch_dvd_chain_stretch (k : R) : ∀ (l : List R) (a : R), a ∈ l → ∃ c, 1 + k * chain k l = (1 + k * a) * c
   | [], _, h => nomatch h
   | b :: l, a, h => by
     show ∃ c, 1 + k * circK k b (chain k l) = (1 + k * a) * c
-    rw [yield_stretch_of_composition_equal_product_of_stretches_of_numbers]
+    rw [yield_slope_of_composition_equal_product_of_slopes_of_numbers]
     cases List.mem_cons.mp h with
     | inl hab => subst hab; exact ⟨_, rfl⟩
     | inr hal =>

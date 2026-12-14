@@ -28,29 +28,31 @@ set_option linter.unusedSectionVars false
 section Semiring
 variable {R : Type} [CommSemiring R]
 
-/-- An affine map of the line y = m·x + b, stored as (slope, intercept): `f.stretch` is the slope m and `f.b` the
+/-- An affine map of the line y = m·x + b, stored as (slope, intercept): `f.slope` is the slope m and `f.b` the
     intercept b. -/
 structure Aff (R : Type) where
-  /-- **stretch**: a line's slope, read as Lean's own field access `f.stretch`.
+  /-- **slope**: a line's slope m, read as Lean's own field access `f.slope`.
       Plain words: A line's steepness: how much it multiplies what you feed it.
-      Formal: for f : Aff R, the line y = f.stretch·x + f.b; on dial k, `(view_as_line k a).stretch = 1 + k·a`, and
-      composing lines multiplies stretches (`yield_stretch_of_composition_equal_product_of_stretches`). A field, not a move (Brennan, Dec 14, 2026: "Make it a
-      field").
-      Mathlib: `AffineMap.linear` (the slope). -/
-  stretch : R
+      Formal: for f : Aff R, the line y = f.slope·x + f.b; on dial k, `(view_as_affine_map k a).slope = 1 + k·a`, and
+      composing lines multiplies slopes (`yield_slope_of_composition_equal_product_of_slopes`). A field, not a move
+      (Brennan, Dec 14, 2026: "Make it a field").
+      Standard terms: slope (mathematics, y = mx + b); the linear part of an affine map (Mathlib `AffineMap.linear`);
+      scale (graphics, Three.js `scale`); gain (signal processing and control); multiplier (dynamics).
+      Was: stretch (renamed in the naming pass, Dec 14, 2026: "All of them"). -/
+  slope : R
   /-- The intercept b: the value at x = 0. -/
   b : R
 
 /-- Apply y = m·x + b. -/
-def Aff.apply (f : Aff R) (x : R) : R := f.stretch * x + f.b
+def Aff.apply (f : Aff R) (x : R) : R := f.slope * x + f.b
 
 /-- Do g first, then f: slope m₁·m₂, intercept m₁·b₂ + b₁. -/
-def Aff.comp (f g : Aff R) : Aff R := ⟨f.stretch * g.stretch, f.stretch * g.b + f.b⟩
+def Aff.comp (f g : Aff R) : Aff R := ⟨f.slope * g.slope, f.slope * g.b + f.b⟩
 
 /-- The identity map y = 1·x + 0. -/
 def Aff.id : Aff R := ⟨1, 0⟩
 
-theorem Aff.ext' {f g : Aff R} (hm : f.stretch = g.stretch) (hb : f.b = g.b) : f = g := by
+theorem Aff.ext' {f g : Aff R} (hm : f.slope = g.slope) (hb : f.b = g.b) : f = g := by
   cases f; cases g; cases hm; cases hb; rfl
 
 /-- Composing the pairs is composing the maps. -/
@@ -75,10 +77,10 @@ def lawMap (k a : R) : Aff R := ⟨1 + k * a, a⟩
 theorem lawMap_b (k a : R) : (lawMap k a).b = a := rfl
 
 /-- Its stretch (slope) is the lift 1 + k·a. -/
-theorem lawMap_stretch (k a : R) : (lawMap k a).stretch = 1 + k * a := rfl
+theorem lawMap_slope (k a : R) : (lawMap k a).slope = 1 + k * a := rfl
 
 /-- Every law map lies on the dial line m = k·b + 1 in the (b, m) plane. -/
-theorem lawMap_on_dial_line (k a : R) : (lawMap k a).stretch = k * (lawMap k a).b + 1 := by
+theorem lawMap_on_dial_line (k a : R) : (lawMap k a).slope = k * (lawMap k a).b + 1 := by
   unfold lawMap; simp only; grind
 
 /-- The operation is composition: T_a ∘ T_b = T_(a + b + k·a·b). -/
@@ -93,7 +95,7 @@ theorem lawMap_comp_circK (k a b : R) :
 
 /-- Slopes multiply (this is the weighted lift). -/
 theorem slope_mul (k a b : R) :
-    (lawMap k (a + b + k * a * b)).stretch = (lawMap k a).stretch * (lawMap k b).stretch := by
+    (lawMap k (a + b + k * a * b)).slope = (lawMap k a).slope * (lawMap k b).slope := by
   unfold lawMap; simp only; grind
 
 /-- Intercepts combine by the operation itself. -/
@@ -123,10 +125,10 @@ variable {R : Type} [CommRing R]
 
 /-- The order gap: intercept of f∘g minus intercept of g∘f is (m₁ − 1)·b₂ − (m₂ − 1)·b₁. Slopes always agree. -/
 theorem order_gap (f g : Aff R) :
-    (Aff.comp f g).b - (Aff.comp g f).b = (f.stretch - 1) * g.b - (g.stretch - 1) * f.b := by
+    (Aff.comp f g).b - (Aff.comp g f).b = (f.slope - 1) * g.b - (g.slope - 1) * f.b := by
   unfold Aff.comp; simp only; grind
 
-theorem order_slope (f g : Aff R) : (Aff.comp f g).stretch = (Aff.comp g f).stretch := by
+theorem order_slope (f g : Aff R) : (Aff.comp f g).slope = (Aff.comp g f).slope := by
   unfold Aff.comp; simp only; grind
 
 /-- For maps on two dial lines k₁ and k₂ the order gap is b₁·b₂·(k₁ − k₂):
@@ -171,11 +173,11 @@ theorem lawMap_fixes_wall (k a : K) (hk : k ≠ 0) : (lawMap k a).apply (-1 / k)
   unfold lawMap Aff.apply; simp only; grind
 
 /-- The wall is where the slope is zero: the map that collapses the line to one point. -/
-theorem slope_zero_at_wall (k : K) (hk : k ≠ 0) : (lawMap k (-1 / k)).stretch = 0 := by
+theorem slope_zero_at_wall (k : K) (hk : k ≠ 0) : (lawMap k (-1 / k)).slope = 0 := by
   unfold lawMap; simp only; grind
 
 /-- And only there. -/
-theorem slope_zero_iff (k a : K) (hk : k ≠ 0) : (lawMap k a).stretch = 0 ↔ a = -1 / k := by
+theorem slope_zero_iff (k a : K) (hk : k ≠ 0) : (lawMap k a).slope = 0 ↔ a = -1 / k := by
   unfold lawMap; simp only; constructor <;> intro h <;> grind
 
 /-- The second dial adds a bottom row: the plane law is the map x ↦ (m·x + b)/(c·x + 1)

@@ -81,7 +81,7 @@ inductive QuadraticReading
     a·x² + s·x + p = 0 gives 4ap ≤ s², since s² − 4ap = (2ax + s)² (was yield bound by discriminant, root form);
     never negative, a > 0 and a·t² + s·t + p ≥ 0 for all t gives s² ≤ 4ap, read at the lowest point t = −s/(2a)
     (was yield bound by discriminant above). The composition setting is
-    `yield_discriminant_sign_of_quadratic_on_stretches_of_composition`. Familiar names: the discriminant b² − 4ac; the AM–GM inequality for two
+    `yield_discriminant_sign_of_quadratic_on_slopes_of_composition`. Familiar names: the discriminant b² − 4ac; the AM–GM inequality for two
     numbers; Cauchy–Schwarz by the quadratic trick.
     Mathlib: `discrim_le_zero`, `discrim_eq_sq_of_quadratic_eq_zero`.
     Was: yield bound by discriminant, yield bound by discriminant above, yield bound by discriminant stretch
@@ -122,7 +122,7 @@ theorem yield_discriminant_sign_of_quadratic_of_monic_root {s p x : Rat} (h : x 
 /-- **The composition setting** of `yield_discriminant_sign_of_quadratic`: the stretches 1 + ka and 1 + kb are the two roots of
     X² − (sum of stretches)X + (stretch of a ∘ₖ b), so the stretch of a composite is at most a quarter of the
     square of the stretches' sum (AM–GM for the two stretches). Was yield bound by discriminant stretch. -/
-theorem yield_discriminant_sign_of_quadratic_on_stretches_of_composition (k a b : Rat) :
+theorem yield_discriminant_sign_of_quadratic_on_slopes_of_composition (k a b : Rat) :
     4 * (1 + k * circK k a b) ≤ ((1 + k * a) + (1 + k * b)) * ((1 + k * a) + (1 + k * b)) := by
   apply yield_discriminant_sign_of_quadratic_of_monic_root (x := 1 + k * a)
   rw [circK_lift]; grind

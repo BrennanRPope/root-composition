@@ -5,11 +5,11 @@ unfold the operation              13/25
 view_as_directions_by_removing_positive_scale_factors                  6/25
 grind (no move)                    6/25
 circ_ac                            5/25
-yield_equal_chains_by_equal_lines                           4/25
+yield_equal_chains_by_equal_affine_maps                           4/25
 by_slopes                          4/25
 fold lines, then circ_ac           2/25
 carry                              1/25
-view_as_canonical_composition_form, then circ_ac      1/25
+view_as_composition_normal_form, then circ_ac      1/25
 
 Goal               m1  m2  m3  m4  m5  m6  m7  m8  m9   first on the list
 regroup             x   x   .   .   .   .   .   x   x   circ_ac
@@ -23,8 +23,8 @@ lift two            .   .   x   .   x   .   .   .   .   by_slopes
 lift three          .   .   .   x   .   .   .   .   .   fold lines, then circ_ac
 stretch lines       .   .   x   .   .   .   .   .   .   by_slopes
 lines only          .   .   .   x   .   .   .   .   .   fold lines, then circ_ac
-turn twice          .   x   .   .   .   x   .   x   .   yield_equal_chains_by_equal_lines
-climb split         .   x   .   .   .   .   .   .   .   yield_equal_chains_by_equal_lines
+turn twice          .   x   .   .   .   x   .   x   .   yield_equal_chains_by_equal_affine_maps
+climb split         .   x   .   .   .   .   .   .   .   yield_equal_chains_by_equal_affine_maps
 unfold              .   .   .   .   .   .   .   x   .   unfold the operation
 dial zero           .   .   .   .   .   .   .   x   .   unfold the operation
 difference          .   .   .   .   .   .   .   x   x   unfold the operation
@@ -38,5 +38,5 @@ helix climb         .   .   .   .   .   .   x   .   .   view_as_directions_by_re
 helix size          .   .   .   .   .   .   x   .   .   view_as_directions_by_removing_positive_scale_factors
 helix turn          .   .   .   .   .   .   x   .   .   view_as_directions_by_removing_positive_scale_factors
 
-m1..m9 are the moves in the order tried: m1 circ_ac; m2 yield_equal_chains_by_equal_lines; m3 by_slopes; m4 fold lines, then circ_ac; m5 carry; m6 view_as_canonical_composition_form, then circ_ac; m7 view_as_directions_by_removing_positive_scale_factors; m8 unfold the operation; m9 grind (no move)
+m1..m9 are the moves in the order tried: m1 circ_ac; m2 yield_equal_chains_by_equal_affine_maps; m3 by_slopes; m4 fold lines, then circ_ac; m5 carry; m6 view_as_composition_normal_form, then circ_ac; m7 view_as_directions_by_removing_positive_scale_factors; m8 unfold the operation; m9 grind (no move)
 25 of 25 goals closed by some move on the list

@@ -9,7 +9,7 @@
   The picture. Stand at a root r and watch a point walk round a loop: the arrow from r to the point turns once if r is
   inside, not at all if it is outside. A polynomial is the product of those arrows, one per root, and directions add
   when you multiply (`oct_mul`, read in eighths exactly over the fractions by turning both arrows to the first eighth
-  with `rot`). So the polynomial's arrow turns once for every root inside (`yield_turn_count_of_product_equal_sum_of_turn_counts`, new candidate, then
+  with `rot`). So the polynomial's arrow turns once for every root inside (`yield_winding_number_of_product_equal_sum_of_winding_numbers`, new candidate, then
   `argument_principle`). Rouché's leash says two polynomials turn alike (`rouche`, round 4), so they have the same
   number of roots inside (`yield_zero_count_by_pointwise_closeness_within_quarter_turn`). Read the other way: no turns at the edge, no root inside (`no_root_inside`).
 
@@ -90,14 +90,16 @@ theorem oct_mul {a b : Rat × Rat} (ha : NZ a) (hb : NZ b) :
   rw [e, hAB2, hAB] at k
   omega
 
-/-- **yield turn count of product equal sum of turn counts** (turns add when you multiply; new candidate `yield_turn_count_of_product_equal_sum_of_turn_counts`): walking round a closed loop, the product of
+/-- **yield winding number of product equal sum of winding numbers** (turns add when you multiply; new candidate `yield_winding_number_of_product_equal_sum_of_winding_numbers`): walking round a closed loop, the product of
     two moving arrows turns as many times as the two arrows together. Each arrow's eighths must step at most one
     eighth at a time; the product needs no fineness of its own.
     Plain words: Multiply two moving arrows round a loop, and the product turns as many times as the two arrows together.
     Formal: for nonzero arrows a, b whose eighth-readings are fine (step at most one eighth), turnSum 8 n (reading (a·b)) = turnSum 8 n (reading a) + turnSum 8 n (reading b).
     Was: yield turns add (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
-  -/
-theorem yield_turn_count_of_product_equal_sum_of_turn_counts {n : Nat} {a b : Nat → Rat × Rat} (ha : ∀ i < n, NZ (a i)) (hb : ∀ i < n, NZ (b i))
+    Standard terms: argument principle, winding number turns products into sums (complex analysis); phases add in series (control engineering, Bode plots); topological charges add (physics).
+    Was: yield turn count of product equal sum of turn counts (naming pass, Dec 14, 2026: "All of them").
+-/
+theorem yield_winding_number_of_product_equal_sum_of_winding_numbers {n : Nat} {a b : Nat → Rat × Rat} (ha : ∀ i < n, NZ (a i)) (hb : ∀ i < n, NZ (b i))
     (fa : Fine 8 n (reading a)) (fb : Fine 8 n (reading b)) :
     turnSum 8 n (reading (fun i => cmul (a i) (b i))) = turnSum 8 n (reading a) + turnSum 8 n (reading b) := by
   rcases Nat.eq_zero_or_pos n with h0 | hn
@@ -143,12 +145,12 @@ theorem argument_principle {n : Nat} (z : Nat → Rat × Rat) : ∀ l : List (Ra
     turnSum 8 n (reading (fun i => P l (z i))) = (l.map (winding n z)).sum
   | [], _, _, _ => by
     have e : reading (fun i => P [] (z i)) = fun _ => oct (1, 0) := rfl
-    rw [e, yield_turn_count_of_constant_loop_equal_zero (by decide)]; rfl
+    rw [e, yield_winding_number_of_constant_loop_equal_zero (by decide)]; rfl
   | r :: l, hz, hf, ht => by
     have hz' : ∀ q ∈ l, ∀ i < n, NZ (csub (z i) q) := fun q hq => hz q (List.mem_cons_of_mem _ hq)
     have ih := argument_principle z l hz' (fun q hq => hf q (List.mem_cons_of_mem _ hq)) ht.2
     have e : reading (fun i => P (r :: l) (z i)) = reading (fun i => cmul (csub (z i) r) (P l (z i))) := rfl
-    rw [e, yield_turn_count_of_product_equal_sum_of_turn_counts (hz r List.mem_cons_self) (fun i hi => nz_P l (fun q hq => hz' q hq i hi))
+    rw [e, yield_winding_number_of_product_equal_sum_of_winding_numbers (hz r List.mem_cons_self) (fun i hi => nz_P l (fun q hq => hz' q hq i hi))
       (hf r List.mem_cons_self) ht.1, ih]
     simp only [List.map, List.sum_cons, winding]
 

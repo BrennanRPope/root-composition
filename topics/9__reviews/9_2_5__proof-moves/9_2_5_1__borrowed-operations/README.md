@@ -28,7 +28,7 @@ core Lean, no `sorry`): fuse, guard, clamp, pin, defer, bracket, halve, decline 
 swizzle, with GROUP BY and swap across from the earlier round and map, filter, fold, zip and scan as a thin veneer
 over Lean's list functions. Each has a use count and an example in the generated table on [9.2.5](../README.md), and
 `try_moves` tries every one. The rule for admitting a move is on 9.2.5.
-Under the naming scheme, clamp, pin, bracket and probe are now **yield chance range**, **yield wall fixed**, **yield composition monotone in both inputs** and **yield chain equals absorbing element iff some piece does** (renamed Dec 10, Brennan: "Rename all"; old names kept as aliases, see [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft)).
+Under the naming scheme, clamp, pin, bracket and probe are now **yield probabilistic sum stays in unit interval**, **yield wall fixed**, **yield composition monotone in both inputs** and **yield zero product property of chain** (renamed Dec 10, Brennan: "Rename all"; old names kept as aliases, see [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft)).
 
 **Names (Dec 10, evening).** Brennan's naming scheme is on [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft):
 `is_` for yes-or-no tests, `yield_` for moves that change no shape and hand back a proved fact, plain verbs for
@@ -91,7 +91,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 | clamp / saturate | keep a value in a range | same as CHECK: a chance stays in [0, 1] under dial −1 | yes, with CHECK |
 | slerp | interpolate along a rotation, at a constant rate | a fractional climb: slope to the power t along the helix | maybe: needs powers and logs (Mathlib) |
 | dFdx / dFdy | derivatives across the screen | dual numbers (dial 0) and the jet solver ([7.2.9](../../../7__pure-math/7_2_9__jet-solver/README.md)) | have |
-| swizzle | pick or reorder parts of a vector (v.yx) | read the parts of a multi-part number (quaternions, the four-part join) | first marked no (notation only); kept as the candidate **swizzle**: swap the parts, so (3, 4) becomes (4, 3), the mirror across the line y = x. It is not the conjugate, which gives (3, −4); on a complex number swizzle is i times the conjugate. Merged (Brennan, Dec 12, 2026) into **view as mirrored**, the mirror move for any number of parts (`Lean_9_2_5_1__ViewAsMirror.lean`): swizzle is its setting nrm = (1, −1), c = 0 |
+| swizzle | pick or reorder parts of a vector (v.yx) | read the parts of a multi-part number (quaternions, the four-part join) | first marked no (notation only); kept as the candidate **swizzle**: swap the parts, so (3, 4) becomes (4, 3), the mirror across the line y = x. It is not the conjugate, which gives (3, −4); on a complex number swizzle is i times the conjugate. Merged (Brennan, Dec 12, 2026) into **view as reflected**, the mirror move for any number of parts (`Lean_9_2_5_1__ViewAsMirror.lean`): swizzle is its setting nrm = (1, −1), c = 0 |
 
 ## Worth trying first
 
@@ -140,7 +140,7 @@ form inclusion–exclusion for n events needs.
 - `arrow_lift`: a line on dial k has arrow a·(k, 1). Every line on one dial points the same way.
 - `cross_dials`: across dials k₁ and k₂ the cross product is a·b·(k₁ − k₂), and on one dial it is 0
   (`cross_same_dial`), which is swap.
-- `yield_composition_equal_reversed_composition_shifted_by_cross_product`: the new move. f after g is g after f, then a shift by their cross product, on any dials.
+- `yield_commutator_equal_translation_by_cross_product`: the new move. f after g is g after f, then a shift by their cross product, on any dials.
   `swap_across_dials` is the case of two lifts.
 - `comm_iff_cross`: two lines commute exactly when the cross product is 0.
 - `comm_iff_same_dial` (over a field): two lines that move 0 commute exactly when they have the same dial,
@@ -183,7 +183,7 @@ Reverse, a record's `with`).
 | Max, MaxBy | the largest item | **yield bound by unimodal maximum** (was yield bound by peak) |
 | Sum, Count | add up; count | `fold` on dial 0 (Count is the sum of ones) |
 | FirstOrDefault, DefaultIfEmpty, `??` | give a stand-in value when there is none | replaced by **decline**, which returns "no value" instead of a made-up one (the no-junk-values idea) |
-| record value equality | two records are equal when every field is | `Aff.ext'`: two lines are equal when slope and intercept are (page 0.7); also **yield_equal_numbers_by_equal_lines** |
+| record value equality | two records are equal when every field is | `Aff.ext'`: two lines are equal when slope and intercept are (page 0.7); also **yield_equal_numbers_by_equal_affine_maps** |
 | deconstruction, `var (m, b) = f` | take a record apart into its fields | **stretch** and **read** |
 | expression trees, deferred execution | a query kept as data and run later | the reflection behind `circ_ac`; **defer** and **unroll** |
 | immutability, init-only | a value never changes after it is made | every Lean value is immutable |
@@ -319,7 +319,7 @@ each, and on the try list (try_moves closes a slide goal and an unwrap goal by t
   short way round (`shortStep`); if the true step is short (less than half a turn), that gives back the true step.
   Along a walk of short steps, the wrapped readings give back exactly how far it climbed. This is the helix lift in
   steps: the circle is what you see, the helix is what you count.
-- **morph** (`morph`, `equal_turn_counts_across_frames`, built on unwrap): the finite form, below.
+- **morph** (`morph`, `equal_winding_numbers_across_frames`, built on unwrap): the finite form, below.
 
 ![morph: a loop blended into another, never crossing zero, keeps its turn count](figures/morph.png)
 

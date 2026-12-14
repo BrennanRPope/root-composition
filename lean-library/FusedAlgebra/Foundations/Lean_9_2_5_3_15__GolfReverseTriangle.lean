@@ -12,7 +12,7 @@
   **The proof in moves, global (no cases).** One tilted sum does all the work: B·a + A·b has a size that is not
   negative, and that one fact says the reading of a along b is at least −A·B times as much as the sizes allow. When
   a and b point opposite ways with sizes exactly A and B, the tilted sum is zero, which is why the floor is sharp.
-  The new candidate is **yield floor by reverse triangle**.
+  The new candidate is **yield lower bound by reverse triangle**.
 
   Known math: the reverse triangle inequality ‖a‖ − ‖b‖ ≤ ‖a + b‖ (any analysis text; Mathlib `norm_sub_norm_le`,
   `abs_norm_sub_norm_le`). Ours: the squared form with a floor and a ceiling as inputs, the tilted-sum proof, and the
@@ -33,15 +33,17 @@ theorem nonneg_of_pos_mul_nonneg {c x : Rat} (hc : 0 < c) (h : 0 ≤ c * x) : 0 
     have hcx : c * x = 0 := by grind
     rcases Rat.mul_eq_zero.mp hcx with h0 | h0 <;> grind
 
-/-- **yield floor by reverse triangle** (candidate): sizes take away at least: if the big part a has squared size at
+/-- **yield lower bound by reverse triangle** (candidate): sizes take away at least: if the big part a has squared size at
     least A·A, the small part b has squared size at most B·B, and 0 < B ≤ A, then a + b has squared size at least
     (A − B)·(A − B). Interface: takes a b : Rat × Rat and A B : Rat with 0 < B, B ≤ A, A·A ≤ |a|², |b|² ≤ B·B;
     returns (A − B)·(A − B) ≤ |a + b|². Familiar name: the reverse triangle inequality, ‖a‖ − ‖b‖ ≤ ‖a + b‖. The proof
     is one tilted sum: |B·a + A·b|² ≥ 0.
     Plain words: Adding a small piece to a big one can only shorten it by the small piece's length.
     Formal: for 0 < B ≤ A, A² ≤ |a|², |b|² ≤ B²: (A − B)² ≤ |a + b|².
-Mathlib: `norm_sub_norm_le`, `abs_norm_sub_norm_le` (with roots; this is the squared form over fractions). -/
-theorem yield_floor_by_reverse_triangle {a b : Rat × Rat} {A B : Rat} (hB : 0 < B) (hBA : B ≤ A)
+Mathlib: `norm_sub_norm_le`, `abs_norm_sub_norm_le` (with roots; this is the squared form over fractions).
+    Standard terms: reverse triangle inequality (analysis; Mathlib `abs_sub_abs_le_abs_sub`, `norm_sub_norm_le`); error bound (numerical computing).
+    Was: yield floor by reverse triangle (naming pass, Dec 14, 2026: "All of them"). -/
+theorem yield_lower_bound_by_reverse_triangle {a b : Rat × Rat} {A B : Rat} (hB : 0 < B) (hBA : B ≤ A)
     (ha : A * A ≤ size2 a) (hb : size2 b ≤ B * B) : (A - B) * (A - B) ≤ size2 (cadd a b) := by
   -- the tilted sum B·a + A·b has a size that is not negative
   have tilt := size2_nonneg (B * a.1 + A * b.1, B * a.2 + A * b.2)

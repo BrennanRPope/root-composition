@@ -224,7 +224,7 @@ theorem fine_reading {n : Nat} {f : Nat → Rat × Rat} (h : FineCurve n f) : Fi
     same sample of g, turn the same number of times. -/
 theorem rouche_near {n : Nat} {f g : Nat → Rat × Rat} (hf : FineCurve n f) (hg : FineCurve n g)
     (hL : ∀ i < n, CloseWithinEighthTurn (g i) (f i)) : turnSum 8 n (reading f) = turnSum 8 n (reading g) :=
-  yield_equal_turn_counts_by_pointwise_closeness_within_quarter_turn (by decide) (fine_reading hg) (fine_reading hf)
+  yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn (by decide) (fine_reading hg) (fine_reading hf)
     (fun i hi => yield_octants_at_most_one_apart_by_closeness_within_eighth_turn (hg i hi).1 (hf i hi).1 (hL i hi))
 
 /-- **Rouché, size form**: the leash 2·|f − g|² < |g|² at every sample (f within 45° of g, shown by
@@ -241,7 +241,7 @@ theorem rouche_frames {n : Nat} (F : Nat → Nat → Rat × Rat) :
     ∀ N, (∀ j ≤ N, FineCurve n (F j)) → (∀ j < N, ∀ i < n, CloseWithinEighthTurn (F j i) (F (j + 1) i)) →
       turnSum 8 n (reading (F N)) = turnSum 8 n (reading (F 0)) := by
   intro N hF hL
-  exact equal_turn_counts_across_frames (fun j => reading (F j)) (by decide) N (fun j hj => fine_reading (hF j hj))
+  exact equal_winding_numbers_across_frames (fun j => reading (F j)) (by decide) N (fun j hj => fine_reading (hF j hj))
     (fun j hj i hi => yield_octants_at_most_one_apart_by_closeness_within_eighth_turn (hF j (by omega) i hi).1 (hF (j + 1) (by omega) i hi).1 (hL j hj i hi))
 /-! ## 4. A worked check: z + (1/2, 1/3) around a square turns once, read off z by the leash -/
 
@@ -369,12 +369,14 @@ theorem rouche_through_linear_interpolation {n N : Nat} {f g : Nat → Rat × Ra
     simp only [interpolate_linearly_first_step]; exact reading_zoom hc g
   rw [e1, e0] at k; exact k
 
-/-- **yield turn count of constant loop equal zero**: a curve standing still turns zero times.
+/-- **yield winding number of constant loop equal zero**: a curve standing still turns zero times.
     Plain words: A curve that stands still does not turn at all.
     Formal: turnSum p n (fun _ => k) = 0 for any constant point k.
     Was: yield no turns (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
-  -/
-theorem yield_turn_count_of_constant_loop_equal_zero {p : Int} (hp : 0 < p) (n : Nat) (k : Int) : turnSum p n (fun _ => k) = 0 := by
+    Standard terms: winding number of a null-homotopic loop is zero (topology); winding number zero means outside (graphics, point-in-polygon); topological charge (physics).
+    Was: yield turn count of constant loop equal zero (naming pass, Dec 14, 2026: "All of them").
+-/
+theorem yield_winding_number_of_constant_loop_equal_zero {p : Int} (hp : 0 < p) (n : Nat) (k : Int) : turnSum p n (fun _ => k) = 0 := by
   unfold turnSum
   have z : shortStep p 0 = 0 := unwrap_step (by omega) (by omega)
   have : ∀ m, stepSum (fun i => shortStep p ((fun _ => k) ((i + 1) % n) - (fun _ => k) (i % n))) m = 0 := by

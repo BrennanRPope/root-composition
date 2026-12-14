@@ -9,7 +9,7 @@
   the rim, g points inward, within 90° of −z (`rim_inward`, one split of |f(z) − z|²), so by Rouché's own bound
   through linear interpolation (`rouche_through_linear_interpolation`) g turns round the rim as −z does: once. Shrinking the rim to the centre through
   frames (`rouche_frames`) keeps that turn count, but at the centre g is a single point's move, which turns zero times
-  (`yield_turn_count_of_constant_loop_equal_zero`, new candidate). One against zero.
+  (`yield_winding_number_of_constant_loop_equal_zero`, new candidate). One against zero.
 
   Discrete form: the rim and the shrinking circles are sampled, and "f moves nearby points nearly the same way" is
   the hypothesis that every frame is a fine curve and neighbouring frames are within 45°; so the conclusion reads
@@ -59,6 +59,6 @@ theorem brouwer {n R N : Nat} (hN : 0 < N) (f : Rat × Rat → Rat × Rat) (z : 
   have shrink := rouche_frames S R hSfine hSnear
   have e0 : reading (S 0) = fun _ => oct c := by funext i; unfold reading; rw [hS0]
   have eR : reading (S R) = reading (fun i => csub (f (z i)) (z i)) := by funext i; unfold reading; rw [hSR]
-  rw [e0, yield_turn_count_of_constant_loop_equal_zero (by decide), eR, rim] at shrink
+  rw [e0, yield_winding_number_of_constant_loop_equal_zero (by decide), eR, rim] at shrink
   exact hturn shrink
 end Moves.Brouwer

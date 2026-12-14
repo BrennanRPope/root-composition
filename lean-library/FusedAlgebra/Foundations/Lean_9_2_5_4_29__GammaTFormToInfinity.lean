@@ -53,7 +53,7 @@ theorem yield_area_to_end_within_tail_bound_of_area_to_infinity (A : OutwardArea
 
 /-! ## Areas between height bounds times width -/
 
-/-- **The one-box setting of yield number curve area between floor and ceiling box sums** (page 9.2.5.4.27;
+/-- **The one-box setting of yield number curve area between lower and upper box sums** (page 9.2.5.4.27;
     Brennan's move review, Dec 14, 2026: "Merge them"): one box, the floor height m and the ceiling height M.
     Was: yield number curve area between height bounds times width.
 
@@ -63,10 +63,10 @@ theorem yield_area_to_end_within_tail_bound_of_area_to_infinity (A : OutwardArea
     Formal: for a number curve c on [a, b] with ⌜m⌝ ≤ value c t ≤ ⌜M⌝ at every t, ⌜m·(b − a)⌝ ≤ area c ≤
     ⌜M·(b − a)⌝. Known: the mean value inequality for integrals. Mathlib: `intervalIntegral.integral_mono_on`,
     `MeasureTheory.norm_setIntegral_le_of_norm_le_const`. -/
-theorem yield_number_curve_area_between_floor_and_ceiling_box_sums_with_one_box {a b : Rat} (c : NumberCurve a b) (hab : a ≤ b)
+theorem yield_number_curve_area_between_lower_and_upper_box_sums_with_one_box {a b : Rat} (c : NumberCurve a b) (hab : a ≤ b)
     {m M : Rat} (hm : ∀ t ht, ofRat m ≤ c.value t ht) (hM : ∀ t ht, c.value t ht ≤ ofRat M) :
     ofRat (m * (b - a)) ≤ c.area hab ∧ c.area hab ≤ ofRat (M * (b - a)) := by
-  have h := yield_number_curve_area_between_floor_and_ceiling_box_sums c hab (L := [(b, a, b, m)]) (U := [(b, a, b, M)])
+  have h := yield_number_curve_area_between_lower_and_upper_box_sums c hab (L := [(b, a, b, m)]) (U := [(b, a, b, M)])
     ⟨Rat.le_refl, Rat.le_refl, hab, Rat.le_refl, Rat.le_refl, fun t ht _ _ => hm t ht, trivial⟩ rfl
     ⟨Rat.le_refl, Rat.le_refl, hab, Rat.le_refl, Rat.le_refl, fun t ht _ _ => hM t ht, trivial⟩ rfl
   simp only [pieceSum, Rat.add_zero] at h
@@ -102,7 +102,7 @@ theorem yield_gamma_height_area_near_zero_at_most_width (n Q : Nat) {X α : Rat}
     (h1 : α ≤ 1) (hαX : α ≤ X) :
     ofRat 0 ≤ ((fracCurve n Q X hX).restrict 0 α Rat.le_refl hαX).area h0 ∧
       ((fracCurve n Q X hX).restrict 0 α Rat.le_refl hαX).area h0 ≤ ofRat α := by
-  have h := yield_number_curve_area_between_floor_and_ceiling_box_sums_with_one_box
+  have h := yield_number_curve_area_between_lower_and_upper_box_sums_with_one_box
     ((fracCurve n Q X hX).restrict 0 α Rat.le_refl hαX) h0 (m := 0) (M := 1)
     (fun t ht => (gamma_height_between_zero_and_one n Q hX ⟨ht.1, Rat.le_trans ht.2 hαX⟩ (Rat.le_trans ht.2 h1)).1)
     (fun t ht => (gamma_height_between_zero_and_one n Q hX ⟨ht.1, Rat.le_trans ht.2 hαX⟩ (Rat.le_trans ht.2 h1)).2)
