@@ -15,6 +15,28 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-14 21:50 · split (proposed, on a branch for review): axioms 2 and 3 become four single-purpose parts
+
+- **What changed:** axiom 2, local frames, is split into a chain of three parts: 2a points and neighbours (there are
+  finitely many points, each linked to its neighbours), 2b own zero (each point reads against its own zero, a turn and a
+  size together, with no shared zero) and 2c own motion (a point's zero covers its state of motion, so no point can tell
+  it is moving). Axiom 3, agreement, keeps its one job, worded on updates: each update moves a point's zero toward its
+  neighbours'. 2a is new in words; "finitely many" is new. *Status: on branch claude/project-thread-0srs42, not on main;
+  Brennan reviews it first, and it takes a minor version only when he says.*
+- **Why:** Brennan, Dec 14, 2026, on a call: "for all axioms, I want them to be single responsibility and composable",
+  and "what we need to do is break them up into multiple simpler axioms".
+- **Fixed:** results can name exactly the part they rest on: axiom 6's turns (C119) use only 2b, the speed ruler (C122)
+  only 2c. The points and their neighbours, which every sync result used, are now stated.
+- **Broke or put at risk:** "finitely many points" rules out an infinite set of points as a starting assumption; results
+  on smooth or infinite space read as limits of finite ones (as fractions already are for real numbers, C123). Not yet
+  checked page by page; *unconfirmed* whether any page treats infinitely many points as given rather than as a limit.
+  The form of the pull and exact agreement stay open, as before. No Lean change.
+- **Pages and claims affected:** docs/AXIOMS.md section 1 (axioms 2 and 3, the opening "Words" list, Assumptions);
+  docs/axioms/axiom2_frames.png and .py; CLAUDE.md (his rule). No claim rows changed.
+- **Commit:** this push (branch).
+
+---
+
 ### 2026-12-14 21:10 · split (accepted 21:15): axiom 1 becomes three single-purpose parts on counts
 
 - **What changed:** axiom 1, the operation, is split into a chain of three parts: 1a collections (things come in finite
