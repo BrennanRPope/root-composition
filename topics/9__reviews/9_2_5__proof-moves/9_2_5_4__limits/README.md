@@ -111,6 +111,7 @@ the facts about e are stated about the number itself.
 - **Number curves and box areas agree, done Dec 14, 2026** on [9.2.5.4.27](9_2_5_4_27__curve-boxes/README.md): a curve's area sits between any floor and ceiling box sums of its values.
 - **Γ's t-form on [α, β], done Dec 14, 2026** on [9.2.5.4.28](9_2_5_4_28__gamma-t-form/README.md): substituting t = u^q, the t-area is q times the u-area.
 - **Γ's t-form out to infinity, done Dec 14, 2026** on [9.2.5.4.29](9_2_5_4_29__gamma-t-form-to-infinity/README.md): the blow-up near t = 0 bounded, and Γ(s) = ∫₀^∞ t^(s−1) e^(−t) dt at every fraction s.
+- **e and t to the power of a number, done Dec 14, 2026** on [9.2.5.4.30](9_2_5_4_30__power-of-a-number/README.md): e^X for any number X, and t^s = e^(s·log t) for any number s, with t^0 = 1 and t^(s + r) = t^s·t^r. Next: e^(log t) = t, then Γ's integral for any s.
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions
