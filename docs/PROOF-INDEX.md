@@ -4,7 +4,7 @@
 
 **Rule.** Check this index before suggesting or starting a proof, and add a row (or update one) in the same push whenever a proof lands. When a proof is rewritten in moves, fill its `moves` column and its `moves version` (the rules version below).
 
-**Counts.** 704 rows: 598 places in core Lean or on pages, 106 Mathlib ports; 97 rows written in moves; 83 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Counts.** 706 rows: 600 places in core Lean or on pages, 106 Mathlib ports; 97 rows written in moves; 83 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
 ## Rules versions
 
@@ -713,6 +713,8 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | Wilson's theorem and converse | (p−1)! ≡ −1 mod n iff n prime | [Lean_7_3_1__KummerWilson.lean](../topics/7__pure-math/7_3_1__topology/lean/Lean_7_3_1__KummerWilson.lean) | `wilson`, `wilson_iff` | rewritten in moves: proof golf 9.2.5.3.2 (wilson_in_moves); 16 lines vs 47 (wilson 30 + alt_layer 17) | yes |
 | Yor's formula (stochastic exponential) | ℰ(x)ℰ(y)=ℰ(x+y+[x,y]) stepwise | [Lean_7_2_7__MeasureProbability.lean](../topics/7__pure-math/7_2_7__measure-probability/lean/Lean_7_2_7__MeasureProbability.lean) | `yor`, `yor_step` |  |  |
 | Every N ≥ 2 has a prime factor | a number at least 2 has a prime divisor (strong induction, used for the AKS identity) | [Lean_7_3_1__CubeProofs.lean](../topics/7__pure-math/7_3_1__topology/lean/Lean_7_3_1__CubeProofs.lean) | `exists_prime_factor` |  | yes |
+| Casts ℕ → ℤ → ℚ are ring maps | casting counts to integers and integers to fractions keeps a + b + k·ab (the bridge under axiom 1, Dec 14, 2026) | [Lean_7_1_5_1__SetsFromOperation.lean](../lean-library/FusedAlgebra/Topics/Lean_7_1_5_1__SetsFromOperation.lean) | `circK_natCast_int`, `circK_intCast_rat` |  |  |
+| Clearing denominators | a fractional dial p/q is a count with unit q: q·(a ∘_{p/q} b) = q·a + q·b + p·a·b | [Lean_7_1_5_1__SetsFromOperation.lean](../lean-library/FusedAlgebra/Topics/Lean_7_1_5_1__SetsFromOperation.lean) | `fraction_dial_is_count` |  |  |
 
 ### 8 Applied
 

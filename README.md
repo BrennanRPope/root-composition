@@ -98,7 +98,7 @@ A root is what things grow from, and the operation has roots in the plain sense 
 
 ## From one rule to a theory: the axioms
 
-An **axiom** is a starting assumption, taken as true without proof. Root Composition starts from the operation above, from every point carrying its own frame (its own clock and rulers, with no shared clock for the whole universe), and from a syncing process that makes neighbouring frames tend to agree. A few more rules were added by hand because the results needed them. Each is flagged as a patch, to be derived later, and none counts as a success until it is; some have since been derived and retired.
+An **axiom** is a starting assumption, taken as true without proof. Root Composition starts from the operation above, which since Dec 14, 2026 is itself counted out of picks from finite collections (see the axioms page), from every point carrying its own frame (its own clock and rulers, with no shared clock for the whole universe), and from a syncing process that makes neighbouring frames tend to agree. A few more rules were added by hand because the results needed them. Each is flagged as a patch, to be derived later, and none counts as a success until it is; some have since been derived and retired.
 
 The axioms and their status are kept in one place, [docs/AXIOMS.md](docs/AXIOMS.md), so this page doesn't number or count them.
 

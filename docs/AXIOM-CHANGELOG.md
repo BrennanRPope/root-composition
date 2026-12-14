@@ -15,31 +15,31 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
-### 2026-12-14 21:10 · split (proposed, on a branch for review): axiom 1 becomes three single-purpose parts on counts
+### 2026-12-14 21:10 · split (accepted 21:15): axiom 1 becomes three single-purpose parts on counts
 
 - **What changed:** axiom 1, the operation, is split into a chain of three parts: 1a collections (things come in finite
   collections, counted by whole numbers), 1b combining (pick one from the first, one from the second, or one from
   each) and 1c kinds of pairing (a one-from-each pick comes in one of k kinds). a ∘ₖ b = a + b + k·ab and the lift are
   now results of counting, not assumptions. "The operation" stays the name of the whole chain, so citations of axiom 1
   keep their meaning. Signed numbers, fractions, fractional and negative dials and the other levels are built, not
-  assumed in axiom 1. *Status: on branch claude/project-thread-0srs42, not on main; Brennan reviews it first, and it
-  takes a minor version only when he says.*
+  assumed in axiom 1. Reviewed on branch claude/project-thread-0srs42 and accepted: Brennan, Dec 14,
+  2026, 21:15 (typed), "Merge it", after "this all looks good" on the call. A minor version, v0.11.0.
 - **Why:** Brennan, Dec 14, 2026, on a call: "what I want in the axioms in general is to have as little assumed as
   possible and I'd like them to be based on our finite ... work ... as opposed to anything that requires continuous
   numbers"; "I want single purpose axioms just like single purpose functions ... that can be composed with other
   axioms"; a chain "that's often used, and you can easily see the links of that chain ... I think it's okay"; then
-  "The axioms one should be broken up into its understandable, simple three components", and "I want to review it".
+  "The axioms one should be broken up into its understandable, simple three components", and "I want to review it"; on review, "this all looks good", then "Merge it".
 - **Fixed:** axiom 1 no longer assumes adding and multiplying on every level of number at once; it assumes only finite
   collections and picks. The count was already proved in core Lean on lists (`SetsFromOperation.allTheseK_length`,
   `allTheseK_complete`, `allTheseK_nodup`, `unitsIso`, `product_is_dial_gap`).
 - **Broke or put at risk:** the bridge from counts to fractions (`circK_natCast_int`, `circK_intCast_rat`,
-  `fraction_dial_is_count`) is written but not yet built in Lean (*unconfirmed until the Mac build*). Negative dials
+  `fraction_dial_is_count`) is built in core Lean (Brennan's Mac, Dec 14, 2026, commit ef1a37c2). Negative dials
   rest on unions in a universe, which are in the Mathlib build, not core Lean. A complex dial (k = i, C61) is not a
   count; it comes in through the built levels (C115), as complex values do. Nothing else known yet.
 - **Pages and claims affected:** docs/AXIOMS.md section 1 (axiom 1, the opening "Words" list, Assumptions, Levels);
   docs/axioms/axiom1_picks.png and .py; topics/7__pure-math/7_1_5__category-theory/7_1_5_1__sets-from-operation (Lean
   section 6); CLAUDE.md (his rule for axioms). No claim rows changed.
-- **Commit:** this push (branch).
+- **Commit:** edfd3a7e (draft), ef1a37c2 (Lean build), merged to main in the v0.11.0 push.
 
 ---
 

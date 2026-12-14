@@ -11,7 +11,7 @@ Every change to the axioms or the core results, with what it fixed and what it b
 little too muddy." It uses two words instead:
 
 - **Axioms:** the starting assumptions, taken as true without proof (section 1). The first is the operation
-  a ∘ₖ b = a + b + k·ab, which older pages call "the operation" and which since Dec 14 (on a branch, for review) is a
+  a ∘ₖ b = a + b + k·ab, which older pages call "the operation" and which since Dec 14, 2026 is a
   chain of three single-purpose parts on finite counts (axioms 1a to 1c); the others are local frames (each point's clock and
   rulers), their tendency to agree, and two flagged patches (turns at a cell are multiplications by its values, axiom 6, a frame's tick included; two cells combine as a product, axiom 7). Two more patches were retired: long threads (axiom 4) on Dec 2, since it follows
   from axioms 6 and 7 (C95, C98), and the log reading its last x entries (axiom 5) on Dec 4, folded into axiom 6 (C113).
@@ -35,8 +35,8 @@ Redraw with `python3 docs/axioms/axioms_map.py` and `python3 docs/axioms/axioms_
 
 ## 1. The axioms
 
-**Axiom 1, the operation: three single-purpose parts on counts** (split Dec 14, 2026, on Brennan's word, *proposed on
-a branch, waiting on his review*). His rules for axioms, Dec 14 call: "as little assumed as possible", "based on our
+**Axiom 1, the operation: three single-purpose parts on counts** (split Dec 14, 2026, on Brennan's word; he reviewed it on a
+branch and said "Merge it"). His rules for axioms, Dec 14 call: "as little assumed as possible", "based on our
 finite ... work ... as opposed to anything that requires continuous numbers", and "I want single purpose axioms just
 like single purpose functions ... that can be composed with other axioms"; a chain that is often used may stay
 together when its links are easy to see. Axiom 1 is now such a chain of three links, and "the operation" is the name
@@ -63,7 +63,7 @@ reading, not a further assumption.
   not axioms). The rule uses only adding and multiplying, so it carries over unchanged: casting counts to integers and
   integers to fractions keeps the operation, and a fractional dial p/q is a count with a unit of q,
   q·(a ∘_{p/q} b) = q·a + q·b + p·a·b (`SetsFromOperation.circK_natCast_int`, `circK_intCast_rat`,
-  `fraction_dial_is_count`; *written on the branch, waiting on a Lean build*).
+  `fraction_dial_is_count`; built in core Lean, Dec 14, 2026).
 - *Negative dials* are unions inside a finite universe of N cells, dial −1/N (heading 2.4; Mathlib build).
 - *Complex values, quaternions and the other levels* are picked by the problem's moves and built as pairs of fractions
   (core result 2.3, C115; FractionCore's turns). The levels list below is what the chain runs on once they are built.
