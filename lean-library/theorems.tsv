@@ -5688,7 +5688,10 @@ FusedAlgebra.Topics.Lean_7_1_5_1__SetsFromOperation	SetsFromOperation.allTheseK_
 FusedAlgebra.Topics.Lean_7_1_5_1__SetsFromOperation	SetsFromOperation.allTheseK_length	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_7_1_5_1__SetsFromOperation	SetsFromOperation.allTheseK_nodup	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_1_5_1__SetsFromOperation	SetsFromOperation.bothKL_length	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_5_1__SetsFromOperation	SetsFromOperation.circK_intCast_rat	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_5_1__SetsFromOperation	SetsFromOperation.circK_natCast_int	propext
 FusedAlgebra.Topics.Lean_7_1_5_1__SetsFromOperation	SetsFromOperation.flatMap_map_length	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_1_5_1__SetsFromOperation	SetsFromOperation.fraction_dial_is_count	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_7_1_5_1__SetsFromOperation	SetsFromOperation.mem_bothKL	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_1_5_1__SetsFromOperation	SetsFromOperation.nodup_bothKL	propext, Quot.sound
 FusedAlgebra.Topics.Lean_7_1_5_1__SetsFromOperation	SetsFromOperation.nodup_map_of_inj	propext, Quot.sound
