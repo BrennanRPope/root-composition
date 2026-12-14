@@ -208,6 +208,8 @@ The rows below describe the v0.1.0 names.
 | `colSide`, `colRule`, `wedgeFloor`, `wedgeCeiling`, `wedgeColumns`, `angleBox`, `lowConst`, `RisingFallingPrecision` (9.2.5.4.38) | Lean `Moves.Limits.SwapOrder`: one column x ↦ x·e^(−x²(1 + s²)) on [0, R], its exact area rule, the wedge's cell floors and ceilings, the column areas over s ∈ [0, 1], C·1/(1 + s²) on [0, 1], and (1 − e^(−R²))/2. | No clash found in the library. `grid_gap_anti` was named so to avoid `gap_anti` (9.2.5.4.2, brackets). | Dec 14, 2026 |
 | `yield_equal_iterated_areas_by_swapping_order` (9.2.5.4.38) | Candidate move: rows and columns pinned between one grid's cell sums have equal areas (Fubini). | No clash found. | Dec 14, 2026 |
 | `yield_area_of_box_heights_monotone_in_heights` (9.2.5.4.38) | Candidate move: box heights never above another's have no more area. | Same action as `yield_area_monotone_in_curve` (9.2.5.4.19) for number curves; a merge candidate, not a different idea. | Dec 14, 2026 |
+| `bellTop`, `bell_tail_eq`, `split_quarter`, `sq_add_ofRat`, `sq_gap_le` (9.2.5.4.39) | Lean `Moves.Limits.GammaHalfSquare`: one top for every bell area out to an end, the tail 4/(1 + j), π/4 split by 1 − e^(−R²), and (X + t)² = X² + t(2X + t). | No clash found in the library. | Dec 14, 2026 |
+| `yield_square_of_area_to_infinity_equal_by_shrinking_bound` (9.2.5.4.39) | Candidate move: squares of the areas out to each end closing in on Y give (area to infinity)² ≈ Y. | The square setting of `yield_area_to_infinity_equal_by_shrinking_bound` (9.2.5.4.17); a merge candidate, not a different idea. | Dec 14, 2026 |
 
 ## Not collisions, but private names for known things
 

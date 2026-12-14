@@ -555,6 +555,7 @@ code	status	path	title	also_at	fit
 9.2.5.4.36	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_36__area-by-substitution	Area by substitution (candidate move); turning keeps the angle area; the area under 1/(1 + s²) from 0 to 1 is π/4 (step 2 toward Γ(1/2)² = π)		
 9.2.5.4.37	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_37__half-square	Half the square: the bell's area A grows like half a square, and each row along y = x·s is e^(−x²)·A(x) (step 3 toward Γ(1/2)² = π)		
 9.2.5.4.38	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_38__swap-order	Swap the order: one grid over the wedge added by rows and by columns gives the same area, so (1 − e^(−R²))·π/4 ≤ A(R)² ≤ π/4 for the bell area A (step 4 toward Γ(1/2)² = π)		
+9.2.5.4.39	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_39__gamma-half-square	Γ(1/2)² = π: the bell area out to infinity squared is π/4, from A(R)² between (1 − e^(−R²))·π/4 and π/4 and squares following areas to infinity (step 5 of 5)		
 9.2.5.5	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_5__lean-wrappers	Lean wrappers: the six most-called Lean facts in the proof language (signs of products, order under multiplying, inverses, powers) under RCL names, merged by setting		
 9.3.1	O	topics/9__reviews/9_3_1__known-vs-new	already known vs new here, a running tally (Nov 28): 65 known, 31 new here, 31 unsure (127 items). What		
 9.3.2	O	topics/9__reviews/9_3_2__closed-leads-revisit	Closed leads, re-judged with the fuller theory		

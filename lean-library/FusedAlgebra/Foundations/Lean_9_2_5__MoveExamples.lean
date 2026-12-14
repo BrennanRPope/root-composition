@@ -71,6 +71,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_34__GammaStepOfNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution
 import FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare
 import FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder
+import FusedAlgebra.Foundations.Lean_9_2_5_4_39__GammaHalfSquare
 
 namespace Moves.Examples
 
@@ -556,5 +557,9 @@ example := Moves.Limits.SwapOrder.wedge_rows_equal_columns 1 (by decide)
 -- move: yield area of box heights monotone in heights | query | candidate | Moves.Limits.SwapOrder.yield_area_of_box_heights_monotone_in_heights, Moves.Limits.SwapOrder.bell_area_square_between
 -- Example (setting R = 1): A(1)² sits between (1 − e^(−1))·π/4 and π/4.
 example := Moves.Limits.SwapOrder.bell_area_square_between 1 (by decide)
+
+-- move: yield square of area to infinity equal by shrinking bound | query | candidate | Moves.Limits.GammaHalfSquare.yield_square_of_area_to_infinity_equal_by_shrinking_bound, Moves.Limits.GammaHalfSquare.bell_area_to_infinity_squared_equal_quarter_pi, Moves.Limits.GammaHalfSquare.gamma_half_squared_equal_pi
+-- Example (setting: the bell e^(−u²)): its area out to infinity, squared, is π/4, so Γ(1/2)² = π.
+example := Moves.Limits.GammaHalfSquare.gamma_half_squared_equal_pi
 
 end Moves.Examples

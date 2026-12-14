@@ -40,7 +40,7 @@ The figure's printout checks the rows and columns totals and the bounds numerica
 
 ## What is still open
 
-Step 5: let R grow. The lower bound climbs to π/4 because e^(−R²) shrinks to 0, so A(R)² → π/4. Link A to the Γ
+Step 5 is done on [9.2.5.4.39](../9_2_5_4_39__gamma-half-square/README.md): Γ(1/2)² = π. Step 5: let R grow. The lower bound climbs to π/4 because e^(−R²) shrinks to 0, so A(R)² → π/4. Link A to the Γ
 integral at 1/2 (substitute t = u²), so Γ(1/2) = 2·A(∞) and Γ(1/2)² = π.
 
 The monotone move is the box-heights version of yield area monotone in curve
