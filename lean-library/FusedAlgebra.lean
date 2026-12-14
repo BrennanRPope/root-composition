@@ -68,6 +68,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_21__GammaAtFractions
 import FusedAlgebra.Foundations.Lean_9_2_5_4_22__GammaStep
 import FusedAlgebra.Foundations.Lean_9_2_5_4_23__GammaSameFraction
 import FusedAlgebra.Foundations.Lean_9_2_5_4_24__FractionPowers
+import FusedAlgebra.Foundations.Lean_9_2_5_4_25__NegativePowers
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Euler
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano

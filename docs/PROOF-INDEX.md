@@ -4,7 +4,7 @@
 
 **Rule.** Check this index before suggesting or starting a proof, and add a row (or update one) in the same push whenever a proof lands. When a proof is rewritten in moves, fill its `moves` column and its `moves version` (the rules version below).
 
-**Counts.** 685 rows: 579 places in core Lean or on pages, 106 Mathlib ports; 80 rows written in moves; 82 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Counts.** 686 rows: 580 places in core Lean or on pages, 106 Mathlib ports; 81 rows written in moves; 82 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
 ## Rules versions
 
@@ -106,6 +106,7 @@ The move set of Root Composition Language (RCL, working name), the rules a proof
 | Gamma at fractions: Γ(s + 1) = s · Γ(s) | [Lean_9_2_5_4_22__GammaStep.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_22__GammaStep.lean) | limits 9.2.5.4.22 | 2.0 + yield close antiderivative of product, yield close antiderivative along rising curve, yield area to infinity equal by shrinking bound |
 | Gamma at fractions depends only on the fraction: Γ(kp/kq) = Γ(p/q) | [Lean_9_2_5_4_23__GammaSameFraction.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_23__GammaSameFraction.lean) | limits 9.2.5.4.23 | 2.0 + yield area equal scaled area by matching rises, yield area to infinity equal by shrinking bound |
 | Powers at fractions: t^(p/q) and its rules | [Lean_9_2_5_4_24__FractionPowers.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_24__FractionPowers.lean) | limits 9.2.5.4.24 | 2.0 + yield equal nonnegative numbers by equal powers, yield equal by close points at every step |
+| Negative powers: one over a number and t^(−p/q) | [Lean_9_2_5_4_25__NegativePowers.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_25__NegativePowers.lean) | limits 9.2.5.4.25 | 2.0 + yield equal nonnegative numbers by equal powers |
 
 ## Proved more than once
 
@@ -827,6 +828,7 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | Gamma at fractions: Γ(s + 1) = s · Γ(s) | For every fraction s = p/q, Γ(s + 1) = s Γ(s): by parts out to X the two areas differ by (1/q) X^p e^(−X^q), which shrinks like 1/X | [Lean_9_2_5_4_22__GammaStep.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_22__GammaStep.lean)<br>[9_2_5_4_22__gamma-step](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_22__gamma-step/README.md) | `gamma_at_fraction_plus_one_equal_fraction_times_gamma`, `area_by_parts_at_fraction`, `gamma_three_halves_equal_half_gamma_half` | limits 9.2.5.4.22 |  |
 | Gamma at fractions depends only on the fraction: Γ(kp/kq) = Γ(p/q) | For every fraction p/q and whole k ≥ 1, Γ(kp/kq) = Γ(p/q): with u = v^k the area out to Y for kp/kq is 1/k of the area out to Y^k for p/q, checked term by term on the e^(−t) series | [Lean_9_2_5_4_23__GammaSameFraction.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_23__GammaSameFraction.lean)<br>[9_2_5_4_23__gamma-same-fraction](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_23__gamma-same-fraction/README.md) | `gamma_at_fraction_depends_only_on_fraction`, `area_at_scaled_fraction`, `gamma_two_quarters_equal_gamma_half` | limits 9.2.5.4.23 |  |
 | Powers at fractions: t^(p/q) and its rules | For every fraction t ≥ 0, the q-th root exists as a number and is unique among numbers ≥ 0; t^(p/q) = (t^(1/q))^p depends only on the fraction, exponents add, and t^(p/1) = t^p | [Lean_9_2_5_4_24__FractionPowers.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_24__FractionPowers.lean)<br>[9_2_5_4_24__fraction-powers](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_24__fraction-powers/README.md) | `rootNum_pow`, `fracPow_depends_only_on_fraction`, `fracPow_mul`, `fracPow_over_one`, `fracPow_four_half_equal_two` | limits 9.2.5.4.24 |  |
+| Negative powers: one over a number and t^(−p/q) | For a number x ≥ c > 0, 1/x is a number with x·(1/x) = 1 and only one inverse; for a fraction t > 0, t^(−p/q) = 1/t^(p/q) depends only on the fraction, negative exponents add, t^(a+b)·t^(−b) = t^a, and it falls as t rises | [Lean_9_2_5_4_25__NegativePowers.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_25__NegativePowers.lean)<br>[9_2_5_4_25__negative-powers](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_25__negative-powers/README.md) | `mul_invNum`, `inv_unique`, `invNum_mul`, `fracPowNeg_mul`, `fracPow_mul_fracPowNeg`, `fracPowNeg_anti`, `fracPowNeg_four_half_equal_half` | limits 9.2.5.4.25 |  |
 
 ### Mathlib builds (lean-library-mathlib)
 

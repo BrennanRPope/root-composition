@@ -106,6 +106,7 @@ the facts about e are stated about the number itself.
 - **Γ(s + 1) = s · Γ(s): step 4 of 4, done Dec 13, 2026** on [9.2.5.4.22](9_2_5_4_22__gamma-step/README.md): by parts at every fraction, out to infinity; new candidate move yield area to infinity equal by shrinking bound.
 - **Γ(kp/kq) = Γ(p/q), done Dec 13, 2026** on [9.2.5.4.23](9_2_5_4_23__gamma-same-fraction/README.md): Gamma depends only on the fraction, so Γ(2/4) = Γ(1/2); new candidate move yield area equal scaled area by matching rises.
 - **Powers t^(p/q), done Dec 13, 2026** on [9.2.5.4.24](9_2_5_4_24__fraction-powers/README.md): q-th roots by halving, power rules at fractions; new candidate move yield equal nonnegative numbers by equal powers.
+- **Negative powers t^(−p/q), done Dec 14, 2026** on [9.2.5.4.25](9_2_5_4_25__negative-powers/README.md): one over a number, and the rules for negative powers.
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions
