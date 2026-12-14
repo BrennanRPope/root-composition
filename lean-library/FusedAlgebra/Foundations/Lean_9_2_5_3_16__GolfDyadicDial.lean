@@ -3,7 +3,8 @@
   well-ordered scale of sizes (tree 9.2.5.3.16)
   ==========================================================================================================
 
-  DRAFT (Dec 14, 2026): written without a local Lean build; not yet in FusedAlgebra.lean, so CI does not see it.
+  Dec 14, 2026: written in the cloud, built on Brennan's Mac Studio and merged (f169ed0); in the library and CI.
+  Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_16__dyadic-dial/.
 
   Brennan, Dec 14, 2026 (call), on looking at each open lead now that the language exists: "Start both."
   Lead 1.4.5, the fractional power set. With choice, sizes are well-ordered, and a dial of power sets

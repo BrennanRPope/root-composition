@@ -23,6 +23,8 @@ Page: [index.html](index.html), a copy you can open in a browser.
 7. Choice grades by "which rung is flat on infinite sizes": successor flat (m+1=m) <=> every infinite set D-infinite; addition flat (2m=m) strictly between; multiplication flat (m^2=m) <=> AC (Tarski 1924), the circle operation ∘₁ (called mult-add before 1.0) flat <=> AC; exponent never flat (Cantor). Landscape is a partial order (BPI vs DC incomparable).
 8. Levers: rung (real, 3 steps); symmetry group (real, landscape); DC height (real ladder, doesn't touch the dial); k (two-way switch: k=0 add rung, k>=1 mult rung); twist (no work, size arithmetic commutes); flow t (lives on growth rates).
 
+*Dec 14, 2026:* finding 3 is now proved once for every well-ordered scale of sizes, in the proof language: [9.2.5.3.16](../../9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_16__dyadic-dial/README.md) (`no_dyadic_dial_on_well_ordered_sizes`; this page's `no_dyadic_dial` is its ℕ setting).
+
 ## Verdicts
 - Fractional power set: lead worth following (open in ZF; next step: permutation model from a group with e^{c sqrt n} orbit growth).
 - Choice as position: real picture, modest lead (check whether aleph_0*m = m is its own grade, maybe in Howard–Rubin).
