@@ -5,7 +5,7 @@ register, `Lean_9_2_5__MoveExamples.lean`) against Lean core and Mathlib. For ea
 name in the source, a mark (**duplicate**: the same fact, already a lemma; **wrapper**: a thin layer over a built-in;
 **says more**: uses the operation, its dial k, or a picture Mathlib lacks) and, for duplicates and wrappers, a
 proposal: **keep as veneer** or **drop**. Then groups of specific moves that could merge into one general move.
-Nothing is dropped, renamed or merged here; each waits for Brennan's word. Status: proposals, Dec 12, 2026. Parent:
+Nothing is dropped, renamed or merged here; each waits for Brennan's word. Status: proposals, Dec 12, 2026; brought up to date Dec 14, 2026 (79 moves, [below](#brought-up-to-date-dec-14-2026)). Parent:
 [9.2.5 Proof moves](../topics/9__reviews/9_2_5__proof-moves/README.md); review list: [MOVES-REVIEW.md](MOVES-REVIEW.md).
 
 *Dec 11, 2026, about 10:00 to 10:08 PM CT, on a call (relayed).* On apply: "this just doesn't seem very useful ... I
@@ -79,6 +79,145 @@ bound, view as power with one factor split off, yield equal one from product wit
 above zero. All are wrappers by this page's marks, kept on the veneer rule; the Lean and Mathlib names each covers
 are on [9.2.5.5 Lean wrappers](../topics/9__reviews/9_2_5__proof-moves/9_2_5_5__lean-wrappers/README.md).
 
+## Brought up to date (Dec 14, 2026)
+
+*Dec 14, 2026, on a call (relayed):* "Yeah, I feel like that's a little out of date, so we should probably just uh,
+check the what we've added since then." Then: "And taken away for that matter." So this section checks every move and
+field added to the register since the Dec 11 check, by the same marks, and lists what has left. Nothing is dropped,
+renamed or merged by this section; every proposal waits for Brennan's word.
+
+**The short version.** The register holds **79 moves** now (90 on Dec 11). **41** were already checked on Dec 11, most
+of them under new names now (merged or renamed in his reviews and today's naming pass; the map is below). **38 are
+new.** Of the new ones, **24 are duplicates** (the same fact as a Mathlib lemma, proved here on our own
+bracket numbers), **10 are wrappers** (six of them the Lean veneers he approved on Dec 13) and **4 say more**.
+Seven new structures carry fields; one of them, the corner height of `RisingFalling`, replaced a move.
+
+Why the duplicates are different from Dec 11's. Almost all 24 come from the limits, areas and Γ work, which Brennan
+asked to build our own way ("if we can do our own more efficient derivation it may be worth it"; "Limits also might
+rely on real numbers"). Mathlib proves the same facts on its real numbers; core Lean has no Mathlib and no real
+numbers, so in this library the move is the only version. "Drop" for one of these would mean: stop calling it a move
+and keep the lemma under Mathlib's name, as was done for the 39 on Dec 12. Each new move's doc comment already names
+the Mathlib lemma under "Standard terms" (today's naming pass).
+
+### New since Dec 11 (38)
+
+Uses are the register's count of real proofs that call the move.
+
+| Move | Mark | Lean or Mathlib name (checked) | Uses | Proposal | Why |
+|---|---|---|---|---|---|
+| yield product keeps sign above zero | wrapper | `Rat.mul_pos`, `Rat.mul_nonneg` (core Lean); Mathlib `mul_pos` | 155 | keep as veneer | Approved by him Dec 13. |
+| yield product monotone in one input | wrapper | `Rat.mul_le_mul_of_nonneg_left`, `_right` (core Lean); Mathlib `mul_le_mul_of_nonneg_left` | 141 | keep as veneer | Approved by him Dec 13. |
+| yield weak bound from strict bound | wrapper | `Rat.le_of_lt` (core Lean); `le_of_lt` | 54 | keep as veneer | Approved by him Dec 13. |
+| view as power with one factor split off | wrapper | `Rat.pow_succ` (core Lean); `pow_succ` | 45 | keep as veneer | Approved by him Dec 13. |
+| yield equal one from product with inverse | wrapper | `Rat.inv_mul_cancel`, `Rat.mul_inv_cancel` (core Lean) | 54 | keep as veneer | Approved by him Dec 13. |
+| yield inverse keeps sign above zero | wrapper | `Rat.inv_pos` (core Lean); Mathlib `inv_pos`, `inv_nonneg` | 55 | keep as veneer | Approved by him Dec 13. |
+| yield equal by close points at every step | duplicate | `eq_of_forall_dist_le` (on ℝ) | 79 | keep as veneer | The equality test for our bracket numbers; Mathlib's real numbers get it from their construction. |
+| yield upper bound of limit by every lower bracket end | duplicate | `le_of_tendsto` | 19 | keep as veneer; **merge candidate** with the next | A limit keeps a bound. |
+| yield lower bound of limit by every upper bracket end | duplicate | `ge_of_tendsto` | 20 | keep as veneer; **merge candidate** with the one above | The same action from the other side (upper or lower as a setting), as is unimodal took peak and valley. |
+| yield lower bound by reverse triangle | duplicate | `abs_norm_sub_norm_le`, `norm_sub_norm_le` | 0 | keep as veneer | Built at his word ("Do the reverse triangle"); pairs with the triangle move kept as a veneer on Dec 12. |
+| yield equal area and sum of areas split at point | duplicate | `intervalIntegral.integral_add_adjacent_intervals` | 12 | keep as veneer | Only version in core Lean; Mathlib's name is long. |
+| yield area monotone in curve | duplicate | `intervalIntegral.integral_mono_on` | 6 | keep as veneer | Same. |
+| yield area equal by antiderivative | duplicate | `intervalIntegral.integral_eq_sub_of_hasDerivAt` | 10 | keep as veneer | The fundamental theorem of calculus; Mathlib's name reads worse. |
+| yield area to infinity equal by shrinking bound | duplicate | `MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto` | 7 | keep as veneer | Same. |
+| yield area to end within tail bound of area to infinity | duplicate | `MeasureTheory.intervalIntegral_tendsto_integral_Ioi` | 5 | keep as veneer | Mathlib states the limit; ours states the error bound. |
+| yield equal area of sum and sum of areas | duplicate | `intervalIntegral.integral_add` | 1 | keep as veneer | Same as split at point. |
+| yield equal area of scaled curve and scaled area | duplicate | `intervalIntegral.integral_const_mul` | 1 | keep as veneer | Same. |
+| yield equal area of number curve and box heights by pointwise equal heights | duplicate | `intervalIntegral.integral_congr` | 3 | keep as veneer | Same. |
+| yield area under reciprocal equal log rise | duplicate | `integral_inv_of_pos` | 2 | keep as veneer | The geometric reading of log he asked for ("The more geometric proofs, the better"). |
+| yield equal area under reciprocal by scaling both ends | duplicate | `intervalIntegral.integral_comp_mul_left` | 1 | keep as veneer | The picture behind log of a product. |
+| yield log of product equal sum of logs | duplicate | `Real.log_mul` | 2 | **drop as a move** (keep the lemma) | Mathlib's `log_mul` is short and says it. |
+| yield exp of log of fraction equal same fraction | duplicate | `Real.exp_log` | 1 | **drop as a move** (keep the lemma) | Mathlib's `exp_log` is short and says it. |
+| yield log rise between inner and outer box areas | duplicate | `Real.one_sub_inv_le_log_of_pos`, `Real.log_le_sub_one_of_pos` | 4 | keep as veneer | Kept as a shortcut in round 2; one step where Mathlib needs two. |
+| yield equal nonnegative numbers by equal positive powers | duplicate | `pow_left_inj₀` | 2 | **drop as a move** (keep the lemma) | Mathlib's name is clear. |
+| yield equal area by substitution | duplicate | `intervalIntegral.integral_comp_mul_deriv` | 3 | keep as veneer | Change of variables. |
+| yield area by parts | duplicate | `intervalIntegral.integral_mul_deriv_eq_deriv_mul` | 1 | keep as veneer | Integration by parts; Mathlib's name reads worse. |
+| yield equal iterated areas by swapping order | duplicate | `MeasureTheory.integral_integral_swap` | 2 | keep as veneer | Fubini's theorem, which the Γ(1/2)² = π proof needed. |
+| yield close antiderivative of product | duplicate | `HasDerivAt.mul` | 4 | keep as veneer | The product rule, stated with an error bound rather than a limit. |
+| yield close antiderivative along rising curve | duplicate | `HasDerivAt.comp` | 3 | keep as veneer | The chain rule, same. |
+| yield area of box heights monotone in heights | duplicate | `intervalIntegral.integral_mono_on`; our own yield area monotone in curve | 2 | **merge candidate** into yield area monotone in curve | The same action on box heights; its doc comment already says so. |
+| yield equal area by power substitution | wrapper | `MeasureTheory.integral_comp_rpow_Ioi` | 2 | **merge candidate** into yield equal area by substitution | The substitution t = u^q is one setting of substitution. |
+| yield area equal scaled area by scaled antiderivative rises | wrapper | `intervalIntegral.integral_eq_sub_of_hasDerivAt`, used twice | 1 | keep for now | Checks a substitution when both antiderivatives are known; belongs to the substitution family. |
+| yield square of area to infinity equal by shrinking bound | wrapper | `Filter.Tendsto.pow` (the limit of a square) | 3 | **merge candidate** with yield area to infinity equal by shrinking bound | The same action on the square. |
+| yield equal area of box heights by squeeze | wrapper | `tendsto_of_tendsto_of_tendsto_of_le_of_le` (squeeze) | 0 | keep as veneer | Kept in round 2. |
+| yield lower box sum at most upper box sum | says more | none found (Mathlib has no lower and upper box sums) | 4 | keep | |
+| yield number curve area between lower and upper box sums | says more | none found | 2 | keep | Mathlib's integral is not built from box sums. |
+| yield area of rising falling equal by antiderivative | says more | none found | 6 | keep; **merge candidate** with yield area equal by antiderivative | A rising curve times a falling curve, sandwiched; the same action as the antiderivative move on a special shape. |
+| yield successive cross product sum at most twice end product | says more | nearest `Finset.sum_range_by_parts` | 1 | keep | The swept area of a rising and a falling sequence; Mathlib has the identity, not this bound. |
+
+Proposed: 3 drops as moves, 5 merges (the four pairs from the Γ(1/2)² pages, already flagged as merge candidates, and
+the two limit bounds), and the rest kept.
+
+### Fields added since Dec 11
+
+His fields rule (Dec 13, 2026): "any ... thing you might want to add as a move, first check to see whether it could be
+done as a field." The new structures and their nearest Mathlib names:
+
+| Structure and fields | Added | Nearest Lean or Mathlib (checked) | Mark |
+|---|---|---|---|
+| `Aff.slope` (was the move stretch) | Dec 14 | `AffineMap.linear` | wrapper (field access); his "Make it a field" |
+| `Bracket`: `lo`, `hi`, narrowing | Dec 12 | `NonemptyInterval` (one interval, not a narrowing run); Mathlib builds `Real` from `CauSeq` | says more: our numbers without real numbers |
+| `NumberCurve`: `approx`, `slope`, `gap`, `close` | Dec 13 | none (Mathlib uses functions ℝ → ℝ) | says more |
+| `OutwardAreas`: `area`, `tail`, `settle` | Dec 13 | `MeasureTheory.IntegrableOn` on `Ioi` | says more: carries its own error bound |
+| `BoxHeights`: `height`, `floor`, `ceiling`, `closes` | Dec 14 | none (Mathlib has no lower and upper box sums) | says more |
+| `RisingFalling`: `rising`, `falling`, the corner height | Dec 14 | none | says more; the corner height replaced the move yield rising falling area at most corner box |
+| `ByPartsCurves`: the curves and rates of a by-parts step | Dec 14 | the hypotheses of `intervalIntegral.integral_mul_deriv_eq_deriv_mul` | says more: bundles them |
+| `WellOrderedSizes`: `le`, `lt`, `wf` | Dec 14 | `IsWellOrder`, `WellFoundedLT` | duplicate; open question to him whether descent should read its `wf` field |
+
+### Renamed or merged since Dec 11 (already judged on Dec 11)
+
+These keep their Dec 11 mark. The tables below use a mix of old and new names; this map ties them together.
+
+| Now | Was |
+|---|---|
+| view as affine map | lift (then view as line) |
+| view as composed affine maps | carry, by_slopes |
+| view as composition normal form | moves_normalize |
+| view as homogeneous coordinates | defer |
+| view as directions by removing positive scale factors | set the stretch aside |
+| view as reflected | flip, swizzle (then view as mirrored) |
+| yield slope of composition equal product of slopes | stretch_compose, stretch_comp |
+| yield weighted average on same side of line | yield bound by hull, yield bound by line |
+| yield equal chains by equal affine maps | by_lines |
+| yield equal numbers by equal affine maps | by_lift |
+| yield commutator equal translation by cross product | swap, swap across |
+| yield affine maps commute iff cross product is zero | is commuting |
+| yield affine map of composition power equal iterated affine map | climb |
+| yield composition with absorbing element equal absorbing element | absorb, yield wall fixed |
+| yield zero product property of chain | is on wall |
+| yield chain equal weighted sum of elementary symmetric polynomials | GROUP BY |
+| yield property holds nowhere by descent along well-founded order | descent, descent_pos |
+| yield bound by unimodal maximum | yield bound by peak, yield bound by end |
+| yield discriminant sign of quadratic | yield bound by discriminant |
+| yield squared norm of sum at most square of summed norm bounds | yield bound by triangle |
+| yield closeness within turn fraction by squared gap bound | yield within 45 |
+| yield octants at most one apart by closeness within eighth turn | yield near octant |
+| yield neighbouring interpolation steps within eighth turn | blend |
+| yield equal winding numbers by pointwise closeness within quarter turn | morph |
+| yield winding number of product equal sum of winding numbers | yield turns add |
+| yield winding number of constant loop equal zero | yield no turns |
+| yield winding number of loop raised to power equal power times winding number | push |
+| yield zero count by pointwise closeness within quarter turn | yield zero count by leash |
+| yield zero crossing witness | yield crossing |
+| yield collision witness pair | yield shared hole witness pair |
+| yield prime divides binomial coefficient | yield prime divides combination count |
+| yield probabilistic sum stays in unit interval | yield chance range |
+| yield composition monotone in both inputs | yield range |
+| yield equal composition power and power mod prime | yield climb as power |
+
+### Taken away since Dec 11
+
+- **Dec 12, 39 drops** (his "Drop those that you choose"): the rows marked **drop** in the table below, except the
+  four kept for open merges (yield composition monotone in both inputs, is end peaked, yield bound by end, yield
+  crossing). Their lemmas stay as ordinary lemmas under plain names.
+- **Dec 13, his review:** read dropped ("Drop read"); is end peaked merged into is unimodal, yield bound by end into
+  yield bound by unimodal maximum, yield bound by hull and line into one move, yield equal by shared point at every
+  step into close points.
+- **Dec 14, review round 2:** turn dropped; no_twist dropped as a move (kept in the docs); yield rising falling area at
+  most corner box dropped (now a field); six pairs of area moves merged pairwise; height bounds times width and yield
+  area over joined intervals folded in as settings; the older merges in the rename table above.
+
+The full record of every verdict is on [MOVES-REVIEW.md](MOVES-REVIEW.md).
+
 ## Duplicates and wrappers: keep as veneer or drop
 
 | Move | Mark | Lean or Mathlib name (checked) | Proposal | Why |
@@ -113,12 +252,12 @@ are on [9.2.5.5 Lean wrappers](../topics/9__reviews/9_2_5__proof-moves/9_2_5_5__
 | yield fits | duplicate | `List.Nodup.length_le_of_subset` (core Lean), `Finset.card_le_card` | **drop** | Generic name; Mathlib's says it. |
 | yield collision witness pair | duplicate | `Finset.exists_ne_map_eq_of_card_lt_of_maps_to` | **keep as veneer** | Mathlib's name is long; ours says pigeonhole in the witness family. |
 | yield bases ordered like powers | duplicate | `pow_le_pow_iff_left₀` | **drop** | Added tonight; Mathlib's name is clear. |
-| read | wrapper | field access (`Aff.b`); an affine map at 0 | **keep as veneer** | As **view as intercept** (his earlier wording): the intercept has no Mathlib name of its own. |
+| read | wrapper | field access (`Aff.b`); an affine map at 0 | **keep as veneer** | As **view as intercept** (his earlier wording): the intercept has no Mathlib name of its own. Dec 13, 2026: **dropped** in his review ("Drop read"); proofs read `.b`. |
 | stretch | wrapper | field access (`Aff.m`); `AffineMap.linear` | **keep as veneer** | The slope is central to the operation; `AffineMap.linear` reads worse. Dec 14, 2026: now the field `Aff.slope` itself, not a move (Brennan: "Make it a field"). |
 | swap_middle | wrapper | `mul_mul_mul_comm` | **drop** | Mathlib's lemma does it. |
 | compose rules | wrapper | `mul_assoc`, `mul_comm`, `mul_one` on `Weighted k` | **drop** | The instance gives them. |
 | is undo | wrapper | `mul_eq_one_iff`, `map_eq_one_iff` | **drop** | The instance and the hom give it. |
-| turn | wrapper | right multiplication `(· * c)` | **keep as veneer** | Axiom 6's own name. |
+| turn | wrapper | right multiplication `(· * c)` | **keep as veneer** | Axiom 6's own name. Dec 14, 2026: **dropped** in review round 2; its proofs use composition directly. |
 | climb | wrapper | `Monoid.npow` on `Weighted k`; `Function.iterate` | **keep as veneer** | The helix picture of the power; doc comment cites `npow`. |
 | stretch_climb | wrapper | `map_pow` | **drop** | The slope hom gives it. |
 | shrink | wrapper | `map_inv`, `Units.mul_inv` | **drop** | The hom gives it. |
@@ -164,7 +303,7 @@ moves whose comment is in the core library).
 | yield_equal_numbers_by_equal_affine_maps | `Function.Injective.eq_iff` with `Weighted.liftHom_injective` (ours: the lift is injective on every dial) |
 | absorb | `Function.const_comp` (core Lean) (ours: the wall −1/k) |
 | yield_slope_of_composition_equal_product_of_slopes_of_numbers | `map_mul` on `Weighted.slopeHom` (ours: the k) |
-| no_twist | none found |
+| no_twist | none found (Dec 14, 2026: dropped as a move in review round 2, kept in the docs as an example) |
 | carry (tactic) | none found |
 | is unimodal | `MonotoneOn`, `AntitoneOn` (no one-hump test) |
 | yield bound by peak | none found |
