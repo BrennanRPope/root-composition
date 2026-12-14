@@ -69,6 +69,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog
 import FusedAlgebra.Foundations.Lean_9_2_5_4_33__GammaOfNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_4_34__GammaStepOfNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution
+import FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare
 
 namespace Moves.Examples
 
@@ -542,5 +543,9 @@ example := Moves.Limits.GammaStepOfNumber.yield_area_by_parts_of_power_times_exp
 -- Example (setting: turning the slope by 1/5): the area under 1/(1 + s²) from 1/5 to 5/12 is the area from 0 to 1/5.
 example := Moves.Limits.AreaBySubstitution.angle_area_keeps_by_turning (c := 1 / 5) (a := 0) (b := 1 / 5)
   (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+-- move: yield area of rising falling equal by antiderivative | query | candidate | Moves.Limits.HalfSquare.yield_area_of_rising_falling_equal_by_antiderivative, Moves.Limits.HalfSquare.area_under_bell_area_times_bell_equal_half_square, Moves.Limits.HalfSquare.row_area_equal_bell_times_bell_area
+-- Example (setting Φ = A²/2): the area under A(x)·e^(−x²) from 0 to 1 is half the square of A(1).
+example := Moves.Limits.HalfSquare.area_under_bell_area_times_bell_equal_half_square 1 (by decide)
 
 end Moves.Examples

@@ -81,6 +81,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_33__GammaOfNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_4_34__GammaStepOfNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_4_35__AngleArea
 import FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution
+import FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Euler
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano
