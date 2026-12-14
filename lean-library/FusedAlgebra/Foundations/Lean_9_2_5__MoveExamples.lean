@@ -64,6 +64,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas
 import FusedAlgebra.Foundations.Lean_9_2_5_4_27__CurveBoxes
 import FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity
 import FusedAlgebra.Foundations.Lean_9_2_5_3_16__GolfDyadicDial
+import FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog
 
 namespace Moves.Examples
 
@@ -511,5 +512,23 @@ example {a b m M : Rat} (c : Moves.Limits.NumberCurves.NumberCurve a b) (hab : a
     (hm : ∀ t ht, Moves.Limits.Bracket.ofRat m ≤ c.value t ht) (hM : ∀ t ht, c.value t ht ≤ Moves.Limits.Bracket.ofRat M) :
     Moves.Limits.Bracket.ofRat (m * (b - a)) ≤ c.area hab ∧ c.area hab ≤ Moves.Limits.Bracket.ofRat (M * (b - a)) :=
   Moves.Limits.GammaTFormToInfinity.yield_number_curve_area_between_height_bounds_times_width c hab hm hM
+
+-- move: yield area under reciprocal equal log rise | query | candidate | Moves.Limits.AreaLog.yield_area_under_reciprocal_equal_log_rise
+-- (used on page 9.2.5.4.31: the area under 1/x from 1 to 2 is log 2 − log 1)
+example : Moves.Limits.AreaLog.areaUnderReciprocal 1 2 (by decide +kernel) (by decide +kernel) ≈
+    Moves.Limits.Bracket.sub (Moves.Limits.log 2 (by decide +kernel)) (Moves.Limits.log 1 (by decide +kernel)) :=
+  Moves.Limits.AreaLog.yield_area_under_reciprocal_equal_log_rise (by decide +kernel) (by decide +kernel)
+
+-- move: yield equal area under reciprocal by scaling | query | candidate | Moves.Limits.AreaLog.yield_equal_area_under_reciprocal_by_scaling
+-- (used on page 9.2.5.4.31 for log(x·y) = log x + log y)
+example : Moves.Limits.AreaLog.areaUnderReciprocal (3 * 1) (3 * 2) (by decide +kernel) (by decide +kernel) ≈
+    Moves.Limits.AreaLog.areaUnderReciprocal 1 2 (by decide +kernel) (by decide +kernel) :=
+  Moves.Limits.AreaLog.yield_equal_area_under_reciprocal_by_scaling (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+-- move: yield log of product equal sum of logs | query | candidate | Moves.Limits.AreaLog.yield_log_of_product_equal_sum_of_logs
+-- (used on page 9.2.5.4.31: log 6 = log 2 + log 3)
+example : Moves.Limits.log (2 * 3) (by decide +kernel) ≈
+    Moves.Limits.Bracket.add (Moves.Limits.log 2 (by decide +kernel)) (Moves.Limits.log 3 (by decide +kernel)) :=
+  Moves.Limits.AreaLog.yield_log_of_product_equal_sum_of_logs (by decide +kernel) (by decide +kernel)
 
 end Moves.Examples
