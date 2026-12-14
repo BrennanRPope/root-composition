@@ -7,8 +7,8 @@ Brennan, Dec 14, 2026: "Yes, build those" (negative powers, then Γ written as a
 gives an area to a number curve (curves of fractions closing in) through left sums; page 9.2.5.4.26 gives an area to
 number heights through floor and ceiling boxes. Here the two meet: a number curve's area sits over every honest floor
 sum and under every honest ceiling sum of its values, for any cutting of [a, b]
-(`yield_number_curve_area_between_floor_and_ceiling_box_sums`). So where both apply they give the same number
-(`yield_equal_area_of_number_curve_and_box_heights`).
+(`yield_number_curve_area_between_lower_and_upper_box_sums`). So where both apply they give the same number
+(`yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heights`).
 
 The proof: curve m, nudged up by its slope times a box and by its gap, is an honest ceiling on the m-th grid; nudged
 down, an honest floor. The merge of page 9.2.5.4.26 puts any floor sum under the first and any ceiling sum over the
@@ -114,7 +114,7 @@ theorem floor_sum_le_curve_area (c : NumberCurve a b) (hab : a ≤ b) {L : List 
         have h3 := boxPoint_succ a b m k
         have h4 := boxWidth_nonneg hab m
         exact curve_ceiling_ok c m _ _ h1.1 (by grind))
-    have hm' := yield_floor_box_sum_at_most_ceiling_box_sum c.value hL hU (by rw [he, gridPieces_end'])
+    have hm' := yield_lower_box_sum_at_most_upper_box_sum c.value hL hU (by rw [he, gridPieces_end'])
     rw [← gridSum_eq_pieceSum, gridSum_shift] at hm'
     unfold nudge at hm
     grind
@@ -132,33 +132,39 @@ theorem curve_area_le_ceiling_sum (c : NumberCurve a b) (hab : a ≤ b) {U : Lis
         have h3 := boxPoint_succ a b m k
         have h4 := boxWidth_nonneg hab m
         exact curve_floor_ok c m _ _ h1.1 (by grind))
-    have hm' := yield_floor_box_sum_at_most_ceiling_box_sum c.value hL hU (by rw [he, gridPieces_end'])
+    have hm' := yield_lower_box_sum_at_most_upper_box_sum c.value hL hU (by rw [he, gridPieces_end'])
     rw [← gridSum_eq_pieceSum, gridSum_shift] at hm'
     unfold nudge at hm
     grind
 
-/-- **yield number curve area between floor and ceiling box sums** (candidate move, query level).
+/-- **yield number curve area between lower and upper box sums** (candidate move, query level).
 
     Layman's: boxes that stand under a curve never add up to more than the area under it, and boxes that cover it
     never add up to less, however [a, b] is cut. Use it to trap an area between two box sums you can work out.
 
     Formal: for a number curve c on [a, b], honest floor pieces L and ceiling pieces U of c's values, each cutting
     [a, b] from a to b, ⌜pieceSum L⌝ ≤ area c ≤ ⌜pieceSum U⌝. Known: the integral lies between the lower and upper
-    Darboux sums. Mathlib: `MeasureTheory.integral_mono`, `intervalIntegral.integral_mono_on`. -/
-theorem yield_number_curve_area_between_floor_and_ceiling_box_sums (c : NumberCurve a b) (hab : a ≤ b)
+    Darboux sums; with one box, the mean value inequality for integrals (the one-box setting,
+    `GammaTFormToInfinity.yield_number_curve_area_between_lower_and_upper_box_sums_with_one_box`, was yield number
+    curve area between height bounds times width). Mathlib: `MeasureTheory.integral_mono`, `intervalIntegral.integral_mono_on`.
+    Standard terms: Darboux integral squeezed by lower and upper sums (analysis; Mathlib `intervalIntegral`); quadrature with an error bound (numerical computing, engineering).
+    Was: yield number curve area between floor and ceiling box sums (naming pass, Dec 14, 2026: "All of them"). -/
+theorem yield_number_curve_area_between_lower_and_upper_box_sums (c : NumberCurve a b) (hab : a ≤ b)
     {L U : List (Rat × Rat × Rat × Rat)} (hL : Pieces a b (IsFloorOn c.value) a L) (heL : pieceEnd a L = b)
     (hU : Pieces a b (IsCeilingOn c.value) a U) (heU : pieceEnd a U = b) :
     ofRat (pieceSum a L) ≤ c.area hab ∧ c.area hab ≤ ofRat (pieceSum a U) :=
   ⟨floor_sum_le_curve_area c hab hL heL, curve_area_le_ceiling_sum c hab hU heU⟩
 
-/-- **yield equal area of number curve and box heights** (candidate move, query level).
+/-- **yield equal area of number curve and box heights by pointwise equal heights** (candidate move, query level).
 
     Layman's: when box heights and a number curve give the same height at every point, the box area and the curve's
     area are the same number. Use it to move an area from one way of building it to the other.
 
     Formal: for a number curve c and box heights B on [a, b] with B.height t ≈ value c t at every t,
-    area c ≈ B.area. Known: the Riemann and Darboux integrals agree. Mathlib: `intervalIntegral`. -/
-theorem yield_equal_area_of_number_curve_and_box_heights (c : NumberCurve a b) (hab : a ≤ b) (B : BoxHeights a b)
+    area c ≈ B.area. Known: the Riemann and Darboux integrals agree. Mathlib: `intervalIntegral`.
+    Was: yield equal area of number curve and box heights (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+  -/
+theorem yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heights (c : NumberCurve a b) (hab : a ≤ b) (B : BoxHeights a b)
     (hH : ∀ t ht, B.height t ht ≈ c.value t ht) : c.area hab ≈ B.area :=
   Bracket.equal_symm (B.yield_equal_area_of_box_heights_by_squeeze (c.area hab) fun n m => by
     have hL := grid_pieces_from_start hab n (B.floor m) (IsFloorOn c.value) (fun k hk => by
@@ -190,7 +196,7 @@ def oneCurve (a b : Rat) : NumberCurve a b where
 /-- **Check**: the flat curve 1 on [0, 1] has the same area as the flat boxes 1 of page 9.2.5.4.26, so area 1. -/
 theorem oneCurve_area_equal_one : (oneCurve 0 1).area (by grind) ≈ ofRat 1 :=
   Bracket.equal_trans
-    (yield_equal_area_of_number_curve_and_box_heights (oneCurve 0 1) (by grind) flatOne.toBoxHeights fun t ht =>
+    (yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heights (oneCurve 0 1) (by grind) flatOne.toBoxHeights fun t ht =>
       Bracket.equal_trans (mul_ofRat_equal 1 1)
         (Bracket.equal_symm (Moves.Limits.GammaFractions.value_equal_of_holds _ t ht _
           (fun n => ⟨0, fun _ _ => by show (ofRat (1 * 1)).Holds n 1; simp only [ofRat, Holds]; grind⟩))))

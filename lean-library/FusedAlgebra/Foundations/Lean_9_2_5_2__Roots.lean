@@ -185,8 +185,12 @@ theorem le_of_sq_le {x y : Rat} (hy : 0 ≤ y) (h : x * x ≤ y * y) : x ≤ y :
     (**split**, **sq_le_of_add_sq_eq**), the reading of a along b is at most |a|·|b|.
     Plain words: Going along two pieces in a row never takes you further than the two lengths added together.
     Formal: for 0 ≤ A, 0 ≤ B, |a|² ≤ A² and |b|² ≤ B²: |a + b|² ≤ (A + B)², the triangle inequality in squared form over fractions.
-Mathlib: `norm_add_le`, `real_inner_le_norm` (the squared form over fractions). -/
-theorem yield_bound_by_triangle {a b : Rat × Rat} {A B : Rat} (hA : 0 ≤ A) (hB : 0 ≤ B) (ha : size2 a ≤ A * A)
+Mathlib: `norm_add_le`, `real_inner_le_norm` (the squared form over fractions).
+    Was: yield bound by triangle (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Standard terms: triangle inequality for norms, squared (analysis; Mathlib `norm_sum_le`); worst-case amplitude bound (physics); worst-case error budget (engineering).
+    Was: yield squared size of sum at most square of summed size bounds (naming pass, Dec 14, 2026: "All of them").
+-/
+theorem yield_squared_norm_of_sum_at_most_square_of_summed_norm_bounds {a b : Rat × Rat} {A B : Rat} (hA : 0 ≤ A) (hB : 0 ≤ B) (ha : size2 a ≤ A * A)
     (hb : size2 b ≤ B * B) : size2 (cadd a b) ≤ (A + B) * (A + B) := by
   have cs := Moves.Showcase.cauchy_schwarz a.1 a.2 b.1 b.2
   have hab := mul_le_mul' (size2_nonneg a) (size2_nonneg b) ha hb
@@ -245,7 +249,7 @@ theorem gap_bound {S R : Rat} (hS : 0 ≤ S) (hR : 0 ≤ R) (z : Rat × Rat) (hz
     have hm : size2 (cmul z (hz cs z)) ≤ (R * gb S R cs.length) * (R * gb S R cs.length) := by
       rw [size2_cmul, hz2]
       have := yield_product_monotone_in_one_input .weak .second ih (yield_product_keeps_sign_above_zero .weak hR hR); grind
-    have := yield_bound_by_triangle hS (yield_product_keeps_sign_above_zero .weak hR hB) (hc c (List.mem_cons_self ..)) hm
+    have := yield_squared_norm_of_sum_at_most_square_of_summed_norm_bounds hS (yield_product_keeps_sign_above_zero .weak hR hB) (hc c (List.mem_cons_self ..)) hm
     simp only [hz, List.length_cons, gb]; exact this
 
 theorem gb_le {S R : Rat} (hS : 0 ≤ S) (hR : 1 ≤ R) :
@@ -283,12 +287,12 @@ theorem top_term_wins {S R : Rat} {cs : List (Rat × Rat)} {z : Rat × Rat} (hS 
       (yield_weak_bound_from_strict_bound hR2)
     grind
 
-/-- **The 45° leash**: a gap whose size² is under half the reference's keeps the value within 45° of the
+/-- The 45° leash, worked out: a gap whose size² is under half the reference's keeps the value within 45° of the
     reference: the reading of Q along P is positive and cos²(angle) > 1/2. By Cauchy–Schwarz on the gap.
-    Plain words: If a point is close enough to a reference point, it points within 45 degrees of it.
-    Formal: for |P|² > 0 and 2·|Q − P|² < |P|²: 0 < P·Q and |P|²·|Q|² < 2·(P·Q)², i.e. cos²(angle) > 1/2.
-  -/
-theorem yield_within_45 {P Q : Rat × Rat} (hP : 0 < size2 P) (h : 2 * size2 (csub Q P) < size2 P) :
+    A plain lemma (was the move yield within 45); the move is its eighth-turn setting,
+    `yield_closeness_within_turn_fraction_by_squared_gap_bound` (page 9.2.5.2, Rouché), which hands this back in the
+    `CloseWithinEighthTurn` form. Formal: for |P|² > 0 and 2·|Q − P|² < |P|²: 0 < P·Q and |P|²·|Q|² < 2·(P·Q)². -/
+theorem within_eighth_turn_of_squared_gap {P Q : Rat × Rat} (hP : 0 < size2 P) (h : 2 * size2 (csub Q P) < size2 P) :
     0 < dot P Q ∧ size2 P * size2 Q < 2 * (dot P Q * dot P Q) := by
   have cs : dot P (csub Q P) * dot P (csub Q P) ≤ size2 P * size2 (csub Q P) := by
     have := Moves.Showcase.cauchy_schwarz P.1 P.2 (Q.1 - P.1) (Q.2 - P.2)
@@ -323,6 +327,6 @@ theorem fta_leash {S R : Rat} {cs : List (Rat × Rat)} {z : Rat × Rat} (hS : 0 
   have e : csub (mono cs z) (cpow z cs.length) = hz cs z := by
     unfold mono cadd csub; apply Prod.ext <;> simp only <;> grind
   have hP : 0 < size2 (cpow z cs.length) := by have := size2_nonneg (hz cs z); grind
-  exact yield_within_45 hP (by rw [e]; exact ht)
+  exact within_eighth_turn_of_squared_gap hP (by rw [e]; exact ht)
 
 end Moves.Roots

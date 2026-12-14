@@ -224,10 +224,10 @@ theorem atSum_le_first {z : Rat} (hz : z ≤ 0) : ∀ n, atSum z (n + 1) ≤ atT
 end LogAll
 
 open LogAll in
-/-- **log y ≤ y − 1** for every y > 0, by **yield bound of limit by every lower bracket end**. Above y = 1 every cut is under the
+/-- **log y ≤ y − 1** for every y > 0, by **yield upper bound of limit by every lower bracket end**. Above y = 1 every cut is under the
     whole geometric bound 2z/(1 − z²); below y = 1 every term is negative, so every cut is under the first, 2z. -/
 theorem log_le_sub_one (y : Rat) (hy : 0 < y) : log y hy ≤ ofRat (y - 1) := by
-  apply yield_bound_of_limit_by_every_lower_bracket_end
+  apply yield_upper_bound_of_limit_by_every_lower_bracket_end
   intro n
   obtain ⟨b1, b2⟩ := two_z_bounds hy
   have hD := one_sub_sq_zOf hy
@@ -253,7 +253,7 @@ theorem log_le_sub_one (y : Rat) (hy : 0 < y) : log y hy ≤ ofRat (y - 1) := by
 open LogAll in
 /-- **1 − 1/y ≤ log y** for every y > 0: the bound above for 1/y, turned over. -/
 theorem one_sub_inv_le_log (y : Rat) (hy : 0 < y) : ofRat (1 - y⁻¹) ≤ log y hy := by
-  apply yield_floor_of_limit_by_every_upper_bracket_end
+  apply yield_lower_bound_of_limit_by_every_upper_bracket_end
   intro n
   have h := log_le_sub_one y⁻¹ (yield_inverse_keeps_sign_above_zero .strict hy) n
   have e := log_inv_lo y hy n
@@ -285,13 +285,13 @@ theorem log_inv_equal_neg (y : Rat) (hy : 0 < y) : log y⁻¹ (yield_inverse_kee
 /-- log 2 to four places: 0.6931 ≤ log 2 ≤ 0.6932 (log 2 = 0.693147…). -/
 theorem log_two_four_places : ofRat (6931 / 10000) ≤ log 2 (by decide) ∧ log 2 (by decide) ≤ ofRat (6932 / 10000) := by
   constructor
-  · apply yield_floor_of_limit_by_every_upper_bracket_end
+  · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
     have hs : (6931 / 10000 : Rat) ≤ (log 2 (by decide)).lo 6 := by
       show (6931 / 10000 : Rat) ≤ LogAll.atSum (LogAll.zOf 2) 6 - LogAll.tail (LogAll.zOf 2) 6
       decide +kernel
     exact Rat.le_trans hs ((log 2 (by decide)).lo_le_hi_any 6 m)
-  · apply yield_bound_of_limit_by_every_lower_bracket_end
+  · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
     have hu : (log 2 (by decide)).hi 6 ≤ (6932 / 10000 : Rat) := by
       show LogAll.atSum (LogAll.zOf 2) 6 + LogAll.tail (LogAll.zOf 2) 6 ≤ (6932 / 10000 : Rat)
@@ -302,13 +302,13 @@ theorem log_two_four_places : ofRat (6931 / 10000) ≤ log 2 (by decide) ∧ log
 theorem log_ten_four_places :
     ofRat (23025 / 10000) ≤ log 10 (by decide) ∧ log 10 (by decide) ≤ ofRat (23026 / 10000) := by
   constructor
-  · apply yield_floor_of_limit_by_every_upper_bracket_end
+  · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
     have hs : (23025 / 10000 : Rat) ≤ (log 10 (by decide)).lo 34 := by
       show (23025 / 10000 : Rat) ≤ LogAll.atSum (LogAll.zOf 10) 34 - LogAll.tail (LogAll.zOf 10) 34
       decide +kernel
     exact Rat.le_trans hs ((log 10 (by decide)).lo_le_hi_any 34 m)
-  · apply yield_bound_of_limit_by_every_lower_bracket_end
+  · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
     have hu : (log 10 (by decide)).hi 34 ≤ (23026 / 10000 : Rat) := by
       show LogAll.atSum (LogAll.zOf 10) 34 + LogAll.tail (LogAll.zOf 10) 34 ≤ (23026 / 10000 : Rat)

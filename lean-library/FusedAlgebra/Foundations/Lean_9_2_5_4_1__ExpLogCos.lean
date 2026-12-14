@@ -15,7 +15,7 @@
   9.2.5.3.14 as `yield_alternating_sum_between_zero_and_first_term` / `altSum_bracket`. `ofAlternating` turns it into a
   number. Terms that halve from some step on shrink to 0 (`halving_to_zero`).
 
-  **The moves used.** No new moves: every bound below is **yield bound of limit by every lower bracket end** or **yield floor of
+  **The moves used.** No new moves: every bound below is **yield upper bound of limit by every lower bracket end** or **yield floor of
   limit by every upper bracket end** (page 9.2.5.4) applied to cuts that Leibniz's estimate or a plain sum bounds.
 
   Known math: the Taylor series of exp, log(1 + x) and cos, the ratio test, Leibniz's alternating series estimate.
@@ -243,10 +243,10 @@ def expOfNonpos (y : Rat) (hy : 0 ≤ y) : Bracket :=
 def exp (x : Rat) : Bracket :=
   if h : 0 ≤ x then expOfNonneg x h else expOfNonpos (-x) (by grind)
 
-/-- 1 + x ≤ eˣ for x ≥ 0, by **yield floor of limit by every upper bracket end**: every upper cut is at least the first two terms. -/
+/-- 1 + x ≤ eˣ for x ≥ 0, by **yield lower bound of limit by every upper bracket end**: every upper cut is at least the first two terms. -/
 theorem one_add_le_exp (x : Rat) (hx : 0 ≤ x) : ofRat (1 + x) ≤ exp x := by
   simp only [exp, hx, ↓reduceDIte]
-  apply yield_floor_of_limit_by_every_upper_bracket_end
+  apply yield_lower_bound_of_limit_by_every_upper_bracket_end
   intro n
   have h2 : expSum x 2 = 1 + x := by simp [expSum, expTerm]; grind
   have hm := expSum_mono hx (show 2 ≤ n + expStart x by simp only [expStart]; omega)
@@ -266,12 +266,12 @@ theorem exp_one_six_places : ofRat (2718281 / 1000000) ≤ exp 1 ∧ exp 1 ≤ o
   have he : exp 1 = expOfNonneg 1 (by decide) := by simp only [exp]; rfl
   rw [he]
   constructor
-  · apply yield_floor_of_limit_by_every_upper_bracket_end
+  · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
     have hs : (2718281 / 1000000 : Rat) ≤ expSum 1 (8 + expStart 1) := by
       rw [cached_exp_one_lower_cut_at_step_8]; decide +kernel
     exact Rat.le_trans hs ((expOfNonneg 1 (by decide)).lo_le_hi_any 8 m)
-  · apply yield_bound_of_limit_by_every_lower_bracket_end
+  · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
     have hu : expSum 1 (8 + expStart 1) + 2 * expTerm 1 (8 + expStart 1) ≤ (2718282 / 1000000 : Rat) := by
       rw [cached_exp_one_upper_cut_at_step_8]; decide +kernel
@@ -282,14 +282,14 @@ theorem exp_neg_one_four_places : ofRat (3678 / 10000) ≤ exp (-1) ∧ exp (-1)
   have he : exp (-1) = expOfNonpos 1 (by decide) := by simp only [exp]; rfl
   rw [he]
   constructor
-  · apply yield_floor_of_limit_by_every_upper_bracket_end
+  · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
     have hs : (3678 / 10000 : Rat) ≤ altSum (expTerm 1) (2 * expStart 1 + 2 * 2) := by decide +kernel
     have := (expOfNonpos 1 (by decide)).lo_le_hi_any 2 m
     simp only [expOfNonpos] at this ⊢
     rw [ofAlternatingFrom_lo] at this
     exact Rat.le_trans hs this
-  · apply yield_bound_of_limit_by_every_lower_bracket_end
+  · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
     have hu : altSum (expTerm 1) (2 * expStart 1 + (2 * 2 + 1)) ≤ (3679 / 10000 : Rat) := by decide +kernel
     have := (expOfNonpos 1 (by decide)).lo_le_hi_any m 2
@@ -352,10 +352,10 @@ theorem logTerm_small {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) : ∀ ε : Rat, 0 
 def logOnePlus (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket :=
   ofAlternating (logTerm x) (logTerm_nonneg h0) (logTerm_step h0 h1) (logTerm_small h0 h1)
 
-/-- log(1 + x) ≤ x, by **yield bound of limit by every lower bracket end**: every lower cut is at most the first term
+/-- log(1 + x) ≤ x, by **yield upper bound of limit by every lower bracket end**: every lower cut is at most the first term
     (Leibniz's estimate). -/
 theorem log_one_add_le (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : logOnePlus x h0 h1 ≤ ofRat x := by
-  apply yield_bound_of_limit_by_every_lower_bracket_end
+  apply yield_upper_bound_of_limit_by_every_lower_bracket_end
   intro n
   have h := (yield_alternating_sum_between_zero_and_first_term (2 * n) (logTerm x) (logTerm_nonneg h0)
     (logTerm_step h0 h1)).2
@@ -364,11 +364,11 @@ theorem log_one_add_le (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : logOnePlus x h0
   show altSum (logTerm x) (2 * n) ≤ x
   grind
 
-/-- x − x²/2 ≤ log(1 + x), by **yield floor of limit by every upper bracket end**: every upper cut is at least the cut after two
+/-- x − x²/2 ≤ log(1 + x), by **yield lower bound of limit by every upper bracket end**: every upper cut is at least the cut after two
     terms. -/
 theorem sub_half_sq_le_log_one_add (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) :
     ofRat (x - x * x / 2) ≤ logOnePlus x h0 h1 := by
-  apply yield_floor_of_limit_by_every_upper_bracket_end
+  apply yield_lower_bound_of_limit_by_every_upper_bracket_end
   intro n
   have h := (logOnePlus x h0 h1).lo_le_hi_any 1 n
   have h2 : altSum (logTerm x) 2 = x - x * x / 2 := by
@@ -389,11 +389,11 @@ theorem log_three_halves_four_places :
     ofRat (4054 / 10000) ≤ logOnePlus (1 / 2) half_nonneg half_le_one ∧
       logOnePlus (1 / 2) half_nonneg half_le_one ≤ ofRat (4055 / 10000) := by
   constructor
-  · apply yield_floor_of_limit_by_every_upper_bracket_end
+  · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
     have hs : (4054 / 10000 : Rat) ≤ altSum (logTerm (1 / 2)) (2 * 5) := by decide +kernel
     exact Rat.le_trans hs ((logOnePlus (1 / 2) half_nonneg half_le_one).lo_le_hi_any 5 m)
-  · apply yield_bound_of_limit_by_every_lower_bracket_end
+  · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
     have hu : altSum (logTerm (1 / 2)) (2 * 5 + 1) ≤ (4055 / 10000 : Rat) := by decide +kernel
     exact Rat.le_trans ((logOnePlus (1 / 2) half_nonneg half_le_one).lo_le_hi_any m 5) hu
@@ -459,7 +459,7 @@ theorem cosTerm_step_small (t : Rat) (ht : t * t ≤ 2) (k : Nat) : cosTerm t (k
   simp only [cosTerm]; grind
 
 /-- For t² ≤ 2, cos t is squeezed between its cuts after two and three terms:
-    1 − t²/2 ≤ cos t ≤ 1 − t²/2 + t⁴/24. Lower by **yield floor of limit by every upper bracket end**, upper by **yield bound of
+    1 − t²/2 ≤ cos t ≤ 1 − t²/2 + t⁴/24. Lower by **yield lower bound of limit by every upper bracket end**, upper by **yield bound of
     limit by every lower bracket end**, each cut bounded by Leibniz's estimate. -/
 theorem cos_squeeze (t : Rat) (ht : t * t ≤ 2) :
     ofRat (1 - t * t / 2) ≤ cos t ∧ cos t ≤ ofRat (1 - t * t / 2 + t * t * (t * t) / 24) := by
@@ -477,7 +477,7 @@ theorem cos_squeeze (t : Rat) (ht : t * t ≤ 2) :
   have hpos := cosTerm_nonneg t
   have hdec := cosTerm_step_small t ht
   constructor
-  · apply yield_floor_of_limit_by_every_upper_bracket_end
+  · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro n
     have hl := (cos t).lo_le_hi_any 1 n
     have h := (altSum_bracket 2 (2 * cosStart t) (cosTerm t) hpos hdec).1
@@ -486,7 +486,7 @@ theorem cos_squeeze (t : Rat) (ht : t * t ≤ 2) :
     show 1 - t * t / 2 ≤ (cos t).hi n
     simp only [cos] at hl ⊢; rw [ofAlternatingFrom_lo] at hl
     grind
-  · apply yield_bound_of_limit_by_every_lower_bracket_end
+  · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro n
     have hl := (cos t).lo_le_hi_any n 1
     have h := (altSum_bracket 3 (2 * cosStart t + (2 * 1 + 1) - 3) (cosTerm t) hpos hdec).1
@@ -499,13 +499,13 @@ theorem cos_squeeze (t : Rat) (ht : t * t ≤ 2) :
 /-- cos 1 to four places: 0.5403 ≤ cos 1 ≤ 0.5404. -/
 theorem cos_one_four_places : ofRat (5403 / 10000) ≤ cos 1 ∧ cos 1 ≤ ofRat (5404 / 10000) := by
   constructor
-  · apply yield_floor_of_limit_by_every_upper_bracket_end
+  · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
     have hs : (5403 / 10000 : Rat) ≤ altSum (cosTerm 1) (2 * cosStart 1 + 2 * 3) := by decide +kernel
     have := (cos 1).lo_le_hi_any 3 m
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_lo] at this
     exact Rat.le_trans hs this
-  · apply yield_bound_of_limit_by_every_lower_bracket_end
+  · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
     have hu : altSum (cosTerm 1) (2 * cosStart 1 + (2 * 3 + 1)) ≤ (5404 / 10000 : Rat) := by decide +kernel
     have := (cos 1).lo_le_hi_any m 3
@@ -515,13 +515,13 @@ theorem cos_one_four_places : ofRat (5403 / 10000) ≤ cos 1 ∧ cos 1 ≤ ofRat
 /-- Past t² = 2 too: cos 3 to four places, −0.9900 ≤ cos 3 ≤ −0.9899 (cos 3 = −0.98999…). -/
 theorem cos_three_four_places : ofRat (-9900 / 10000) ≤ cos 3 ∧ cos 3 ≤ ofRat (-9899 / 10000) := by
   constructor
-  · apply yield_floor_of_limit_by_every_upper_bracket_end
+  · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
     have hs : (-9900 / 10000 : Rat) ≤ altSum (cosTerm 3) (2 * cosStart 3 + 2 * 3) := by decide +kernel
     have := (cos 3).lo_le_hi_any 3 m
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_lo] at this
     exact Rat.le_trans hs this
-  · apply yield_bound_of_limit_by_every_lower_bracket_end
+  · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
     have hu : altSum (cosTerm 3) (2 * cosStart 3 + (2 * 3 + 1)) ≤ (-9899 / 10000 : Rat) := by decide +kernel
     have := (cos 3).lo_le_hi_any m 3

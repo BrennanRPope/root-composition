@@ -8,7 +8,7 @@
   that way." Earlier on the same call he floated "view as flipped" with a parameter for where it flips from.
 
   **The move.** A point with n parts is a map `Fin n → Rat`. A flat mirror is given by a normal `nrm` (not zero) and a
-  level c: it is every point x with nrm·x = c (a line when n = 2, a plane when n = 3). `view_as_mirrored nrm c p`
+  level c: it is every point x with nrm·x = c (a line when n = 2, a plane when n = 3). `view_as_reflected nrm c p`
   mirrors p across it. One job: a reflection. It is its own undo and leaves the mirror where it is.
 
   **Both old moves are settings of it, exactly.**
@@ -43,30 +43,32 @@ theorem dotParts_slide : ∀ {n : Nat} (u p : Fin n → Rat) (t : Rat),
     simp only [dotParts]
     rw [dotParts_slide (fun i => u i.succ) (fun i => p i.succ) t]; grind
 
-/-- **view as mirrored** (candidate): mirror the point p across the flat mirror nrm·x = c, for points with any
+/-- **view as reflected** (candidate): mirror the point p across the flat mirror nrm·x = c, for points with any
     number of parts (a line for pairs, a plane for triples). It is its own undo and keeps the mirror in place.
 
     Familiar names are this move with fixed settings:
-    * **flip** (`view_as_mirror_about_half`, a ↦ 1 − a) is `view_as_mirrored (pairParts 1 0) (1/2)`, the mirror across
-      x = 1/2, with a seen as (a, 0) (`view_as_mirrored_half_is_flip`);
-    * **swizzle** ((a, b) ↦ (b, a)) is `view_as_mirrored (pairParts 1 (-1)) 0`, the mirror across y = x
-      (`view_as_mirrored_diagonal_is_swizzle`).
+    * **flip** (`view_as_mirror_about_half`, a ↦ 1 − a) is `view_as_reflected (pairParts 1 0) (1/2)`, the mirror across
+      x = 1/2, with a seen as (a, 0) (`view_as_reflected_half_is_flip`);
+    * **swizzle** ((a, b) ↦ (b, a)) is `view_as_reflected (pairParts 1 (-1)) 0`, the mirror across y = x
+      (`view_as_reflected_diagonal_is_swizzle`).
     Plain words: Reflect a point across a flat mirror; doing it twice puts the point back.
     Formal: for a normal nrm : Fin n → Rat and a level c, the reflection of p across the mirror nrm·x = c; it is its own undo and fixes every point of the mirror.
-Mathlib: `Module.reflection` (its own undo: `Module.reflection_reflection`). -/
-def view_as_mirrored {n : Nat} (nrm : Fin n → Rat) (c : Rat) (p : Fin n → Rat) : Fin n → Rat :=
+Mathlib: `Module.reflection` (its own undo: `Module.reflection_reflection`).
+    Standard terms: reflection across a hyperplane, Householder reflection (linear algebra; Mathlib `reflection`); `reflect` (graphics, GLSL and Three.js `Vector3.reflect`); parity, mirror symmetry (physics).
+    Was: view as mirrored (naming pass, Dec 14, 2026: "All of them"). -/
+def view_as_reflected {n : Nat} (nrm : Fin n → Rat) (c : Rat) (p : Fin n → Rat) : Fin n → Rat :=
   fun i => p i - 2 * (dotParts nrm p - c) / dotParts nrm nrm * nrm i
 
 /-- Points on the mirror stay where they are. -/
-theorem view_as_mirrored_keeps_mirror {n : Nat} (nrm : Fin n → Rat) (c : Rat) (p : Fin n → Rat)
-    (hp : dotParts nrm p = c) : view_as_mirrored nrm c p = p := by
-  funext i; unfold view_as_mirrored; rw [hp]; grind
+theorem view_as_reflected_keeps_mirror {n : Nat} (nrm : Fin n → Rat) (c : Rat) (p : Fin n → Rat)
+    (hp : dotParts nrm p = c) : view_as_reflected nrm c p = p := by
+  funext i; unfold view_as_reflected; rw [hp]; grind
 
 /-- Mirroring twice gives back the point: the move is its own undo. -/
-theorem view_as_mirrored_twice {n : Nat} (nrm : Fin n → Rat) (c : Rat) (hn : dotParts nrm nrm ≠ 0)
-    (p : Fin n → Rat) : view_as_mirrored nrm c (view_as_mirrored nrm c p) = p := by
+theorem view_as_reflected_twice {n : Nat} (nrm : Fin n → Rat) (c : Rat) (hn : dotParts nrm nrm ≠ 0)
+    (p : Fin n → Rat) : view_as_reflected nrm c (view_as_reflected nrm c p) = p := by
   funext i
-  unfold view_as_mirrored
+  unfold view_as_reflected
   generalize ht : 2 * (dotParts nrm p - c) / dotParts nrm nrm = t
   have ht' : t * dotParts nrm nrm = 2 * (dotParts nrm p - c) := by rw [← ht]; exact Rat.div_mul_cancel hn
   rw [dotParts_slide nrm p t]
@@ -80,30 +82,30 @@ def pairParts (a b : Rat) : Fin 2 → Rat := fun i => if i.val = 0 then a else b
 def tripleParts (a b d : Rat) : Fin 3 → Rat := fun i => if i.val = 0 then a else if i.val = 1 then b else d
 
 /-- swizzle is the mirror across the diagonal line y = x. -/
-theorem view_as_mirrored_diagonal_is_swizzle (z : Rat × Rat) :
-    view_as_mirrored (pairParts 1 (-1)) 0 (pairParts z.1 z.2) = pairParts (swizzle z).1 (swizzle z).2 := by
+theorem view_as_reflected_diagonal_is_swizzle (z : Rat × Rat) :
+    view_as_reflected (pairParts 1 (-1)) 0 (pairParts z.1 z.2) = pairParts (swizzle z).1 (swizzle z).2 := by
   funext ⟨i, hi⟩
-  unfold view_as_mirrored swizzle pairParts
+  unfold view_as_reflected swizzle pairParts
   simp only [dotParts, Fin.succ]
   have : i = 0 ∨ i = 1 := by omega
   rcases this with rfl | rfl <;> simp <;> grind
 
 /-- The flip is the mirror across the line x = 1/2: a whole number a, seen as (a, 0), goes to (a ◯[−2] 1, 0). -/
-theorem view_as_mirrored_half_is_flip (a : Int) :
-    view_as_mirrored (pairParts 1 0) (1 / 2) (pairParts (a : Rat) 0) =
+theorem view_as_reflected_half_is_flip (a : Int) :
+    view_as_reflected (pairParts 1 0) (1 / 2) (pairParts (a : Rat) 0) =
       pairParts ((CircleOp.circK (-2) a 1 : Int) : Rat) 0 := by
   rw [Moves.ProofGolf.Cantor.view_as_mirror_about_half]
   funext ⟨i, hi⟩
-  unfold view_as_mirrored pairParts
+  unfold view_as_reflected pairParts
   simp only [dotParts, Fin.succ]
   have : i = 0 ∨ i = 1 := by omega
   rcases this with rfl | rfl <;> simp <;> push_cast <;> grind
 
 /-- In three parts the same move mirrors across a plane: across z = 0, (a, b, d) goes to (a, b, −d). -/
-theorem view_as_mirrored_floor (a b d : Rat) :
-    view_as_mirrored (tripleParts 0 0 1) 0 (tripleParts a b d) = tripleParts a b (-d) := by
+theorem view_as_reflected_floor (a b d : Rat) :
+    view_as_reflected (tripleParts 0 0 1) 0 (tripleParts a b d) = tripleParts a b (-d) := by
   funext ⟨i, hi⟩
-  unfold view_as_mirrored tripleParts
+  unfold view_as_reflected tripleParts
   simp only [dotParts, Fin.succ]
   have : i = 0 ∨ i = 1 ∨ i = 2 := by omega
   rcases this with rfl | rfl | rfl <;> simp <;> grind

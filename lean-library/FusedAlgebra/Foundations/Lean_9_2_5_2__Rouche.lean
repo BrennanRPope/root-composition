@@ -7,7 +7,7 @@
   something you think might be helpful for Li Yang, that would be a great one to start on." Rouché first.
 
   The chain: **read octant** (new) turns a point of the plane into one of eight directions, exactly over the
-  rationals, by four sign tests; **yield near octant** (new) says two points within 45° of each other read octants
+  rationals, by four sign tests; **yield octants at most one apart by closeness within eighth turn** (new; was yield near octant) says two points within 45° of each other read octants
   at most one step apart; **yield within 45** (round 3) turns the leash 2·|f − g|² < |g|² into "within 45°";
   **morph** (built on 9.2.5.1) keeps the turn count. So two fine closed sampled curves on a short leash turn the same
   number of times (`rouche`), and a long leash taken in short hops does too (`rouche_frames`).
@@ -18,9 +18,10 @@
 
   Known math: Rouché's theorem (1862) and the dog-on-a-leash lemma (Poincaré–Bohl); the discrete form with a
   quarter-turn bound on each step is the standard one behind certified winding-number computations. This is the
-  45° form (|f − g| < |g|/√2) in `rouche`; Rouché's own bound, |f − g| < |g| (90°), is `rouche_blend`, which builds
-  the in-between frames as a straight blend (new move **blend**) and proves neighbouring frames within 45°; that each
-  blended frame is itself a fine curve stays a hypothesis (the discrete form of continuity). The step from turn
+  45° form (|f − g| < |g|/√2) in `rouche`; Rouché's own bound, |f − g| < |g| (90°), is `rouche_through_linear_interpolation`, which builds
+  the in-between frames as a straight-line interpolation (the definition **interpolate linearly** and the move
+  **yield neighbouring interpolation steps within eighth turn**, split from blend in Brennan's move review, Dec 14, 2026) and proves neighbouring frames within 45°; that each
+  interpolated frame is itself a fine curve stays a hypothesis (the discrete form of continuity). The step from turn
   count to zero count (the argument principle) is not built.
   Core Lean 4 only (no mathlib, no `sorry`).
 -/
@@ -64,11 +65,13 @@ theorem oct_rot (z : Rat × Rat) (hz : ¬(z.1 = 0 ∧ z.2 = 0)) : oct (rot z) = 
 
 /-! ## 2. Within 45° reads as at most one octant apart -/
 
-/-- Within 45°: the dot part beats the wedge part both ways. -/
-def Near (P Q : Rat × Rat) : Prop := wedge P Q < dot P Q ∧ -wedge P Q < dot P Q
+/-- Within 45°: the dot part beats the wedge part both ways.
+    Was: Near (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+-/
+def CloseWithinEighthTurn (P Q : Rat × Rat) : Prop := wedge P Q < dot P Q ∧ -wedge P Q < dot P Q
 
-theorem rot_near {P Q : Rat × Rat} (h : Near P Q) : Near (rot P) (rot Q) := by
-  unfold Near wedge dot rot at *; dsimp only at *; grind
+theorem rot_near {P Q : Rat × Rat} (h : CloseWithinEighthTurn P Q) : CloseWithinEighthTurn (rot P) (rot Q) := by
+  unfold CloseWithinEighthTurn wedge dot rot at *; dsimp only at *; grind
 
 theorem rot_ne {z : Rat × Rat} (hz : ¬(z.1 = 0 ∧ z.2 = 0)) : ¬((rot z).1 = 0 ∧ (rot z).2 = 0) := by
   unfold rot; dsimp only; grind
@@ -82,7 +85,7 @@ theorem rotN_ne {z : Rat × Rat} (hz : ¬(z.1 = 0 ∧ z.2 = 0)) : ∀ m, ¬((rot
   | 0 => hz
   | m + 1 => rot_ne (rotN_ne hz m)
 
-theorem rotN_near {P Q : Rat × Rat} (h : Near P Q) : ∀ m, Near (rotN m P) (rotN m Q)
+theorem rotN_near {P Q : Rat × Rat} (h : CloseWithinEighthTurn P Q) : ∀ m, CloseWithinEighthTurn (rotN m P) (rotN m Q)
   | 0 => h
   | m + 1 => rot_near (rotN_near h m)
 
@@ -92,14 +95,14 @@ theorem oct_rotN {z : Rat × Rat} (hz : ¬(z.1 = 0 ∧ z.2 = 0)) : ∀ m : Nat, 
     simp only [rotN]; rw [oct_rot _ (rotN_ne hz m), oct_rotN hz m]; omega
 
 /-- From octant 0, a point within 45° lies in octant 7, 0 or 1. -/
-theorem near_from_zero {P Q : Rat × Rat} (hP : oct P = 0) (hQ : ¬(Q.1 = 0 ∧ Q.2 = 0)) (h : Near P Q) :
+theorem near_from_zero {P Q : Rat × Rat} (hP : oct P = 0) (hQ : ¬(Q.1 = 0 ∧ Q.2 = 0)) (h : CloseWithinEighthTurn P Q) :
     oct Q = 7 ∨ oct Q = 0 ∨ oct Q = 1 := by
   obtain ⟨a, b⟩ := P; obtain ⟨x, y⟩ := Q
   have hab : 0 < a ∧ 0 ≤ b ∧ b < a := by
     unfold oct at hP; dsimp only at hP; repeat' split at hP
     all_goals first | assumption | omega
   obtain ⟨ha, hb, hba⟩ := hab
-  unfold Near wedge dot at h; dsimp only at h hQ; obtain ⟨h1, h2⟩ := h
+  unfold CloseWithinEighthTurn wedge dot at h; dsimp only at h hQ; obtain ⟨h1, h2⟩ := h
   have hu : 0 < a + b := by grind
   have hv : 0 < a - b := by grind
   have e1 : (a - b) * y < (a + b) * x := by grind
@@ -123,12 +126,13 @@ theorem near_from_zero {P Q : Rat × Rat} (hP : oct P = 0) (hQ : ¬(Q.1 = 0 ∧ 
   repeat' split
   all_goals first | omega | grind
 
-/-- **yield near octant**: two points within 45° of each other read octants at most one step apart.
+/-- **yield octants at most one apart by closeness within eighth turn**: two points within 45° of each other read octants at most one step apart.
     Plain words: Two points within 45 degrees of each other fall in the same or neighbouring eighths of the circle.
-    Formal: for nonzero P, Q with Near P Q, the short step from oct P to oct Q is small: Small 8 (shortStep 8 (oct Q − oct P)).
+    Formal: for nonzero P, Q with CloseWithinEighthTurn P Q, the short step from oct P to oct Q is small: Small 8 (shortStep 8 (oct Q − oct P)).
+    Was: yield near octant (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
-theorem yield_near_octant {P Q : Rat × Rat} (hP : ¬(P.1 = 0 ∧ P.2 = 0)) (hQ : ¬(Q.1 = 0 ∧ Q.2 = 0))
-    (h : Near P Q) : Small 8 (shortStep 8 (oct Q - oct P)) := by
+theorem yield_octants_at_most_one_apart_by_closeness_within_eighth_turn {P Q : Rat × Rat} (hP : ¬(P.1 = 0 ∧ P.2 = 0)) (hQ : ¬(Q.1 = 0 ∧ Q.2 = 0))
+    (h : CloseWithinEighthTurn P Q) : Small 8 (shortStep 8 (oct Q - oct P)) := by
   have rP := oct_range P; have rQ := oct_range Q
   have k := near_from_zero (P := rotN (8 - oct P).toNat P) (Q := rotN (8 - oct P).toNat Q)
     (by rw [oct_rotN hP]; omega) (rotN_ne hQ _) (rotN_near h _)
@@ -141,9 +145,9 @@ theorem yield_near_octant {P Q : Rat × Rat} (hP : ¬(P.1 = 0 ∧ P.2 = 0)) (hQ 
 theorem lagrange (P Q : Rat × Rat) : size2 P * size2 Q = dot P Q * dot P Q + wedge P Q * wedge P Q := by
   unfold size2 dot wedge; grind
 
-/-- The size form of "within 45°" (what `yield_within_45` hands back) is `Near`. -/
+/-- The size form of "within 45°" (what `within_eighth_turn_of_squared_gap` hands back) is `CloseWithinEighthTurn`. -/
 theorem near_of_within {P Q : Rat × Rat} (hd : 0 < dot P Q) (h : size2 P * size2 Q < 2 * (dot P Q * dot P Q)) :
-    Near P Q := by
+    CloseWithinEighthTurn P Q := by
   rw [lagrange] at h
   have hw : wedge P Q * wedge P Q < dot P Q * dot P Q := by grind
   constructor
@@ -160,6 +164,45 @@ theorem near_of_within {P Q : Rat × Rat} (hd : 0 < dot P Q) (h : size2 P * size
         (show 0 ≤ -wedge P Q by grind)
       grind
 
+/-- **TurnFraction**, a setting: how close in angle, a quarter turn (90°) or an eighth turn (45°). -/
+inductive TurnFraction
+  | quarter
+  | eighth
+
+/-- The gap bound for each setting: |Q − P|² < |P|² for a quarter turn, 2·|Q − P|² < |P|² for an eighth. -/
+@[reducible] def TurnFraction.gapBound : TurnFraction → Rat × Rat → Rat × Rat → Prop
+  | .quarter, P, Q => size2 (csub Q P) < size2 P
+  | .eighth, P, Q => 2 * size2 (csub Q P) < size2 P
+
+/-- What each setting hands back: Q's reading along P is positive (within a quarter turn), or `CloseWithinEighthTurn`. -/
+@[reducible] def TurnFraction.close : TurnFraction → Rat × Rat → Rat × Rat → Prop
+  | .quarter, P, Q => 0 < dot P Q
+  | .eighth, P, Q => CloseWithinEighthTurn P Q
+
+/-- **yield closeness within turn fraction by squared gap bound** (merges yield within 45 and dot_pos_of_leash,
+    Brennan's move review, Dec 14, 2026: "Merge the gap rules").
+    Plain words: If a point is close enough to a reference point, it points within a quarter turn, or with a
+    tighter bound within an eighth of a turn, of it.
+    Formal: for a setting t, t.gapBound P Q → t.close P Q. Settings: quarter turn, |Q − P|² < |P|² gives 0 < P·Q
+    (was dot_pos_of_leash); eighth turn, 2·|Q − P|² < |P|² gives `CloseWithinEighthTurn P Q`, the size form of
+    within 45° (was yield within 45; `near_of_within` is its internal step). Familiar names: the Cauchy–Schwarz
+    inequality on the gap; the leash of Rouché's theorem.
+    Mathlib: `inner_mul_le_norm_mul_norm`, `real_inner_self_eq_norm_sq` (on inner product spaces).
+    Was: yield within 45 and dot_pos_of_leash. -/
+theorem yield_closeness_within_turn_fraction_by_squared_gap_bound (t : TurnFraction) {P Q : Rat × Rat}
+    (h : t.gapBound P Q) : t.close P Q := by
+  cases t with
+  | quarter =>
+    have := size2_nonneg Q
+    simp only [TurnFraction.gapBound] at h
+    show 0 < dot P Q
+    unfold size2 csub dot at *; dsimp only at *; grind
+  | eighth =>
+    simp only [TurnFraction.gapBound] at h
+    have hp : 0 < size2 P := by have := size2_nonneg (csub Q P); grind
+    have w := within_eighth_turn_of_squared_gap hp h
+    exact near_of_within w.1 w.2
+
 theorem ne_of_pos {z : Rat × Rat} (h : 0 < size2 z) : ¬(z.1 = 0 ∧ z.2 = 0) := by
   intro ⟨h1, h2⟩; unfold size2 at h; rw [h1, h2] at h; grind
 
@@ -168,40 +211,38 @@ def reading (f : Nat → Rat × Rat) : Nat → Int := fun i => oct (f i)
 
 /-- A closed sampled curve is fine when each sample is within 45° of the next (closing back to the first). -/
 def FineCurve (n : Nat) (f : Nat → Rat × Rat) : Prop :=
-  ∀ i < n, ¬((f i).1 = 0 ∧ (f i).2 = 0) ∧ Near (f i) (f ((i + 1) % n))
+  ∀ i < n, ¬((f i).1 = 0 ∧ (f i).2 = 0) ∧ CloseWithinEighthTurn (f i) (f ((i + 1) % n))
 
 theorem fine_reading {n : Nat} {f : Nat → Rat × Rat} (h : FineCurve n f) : Fine 8 n (reading f) := by
   intro i hi
   have hm : (i + 1) % n < n := Nat.mod_lt _ (by omega)
   have hi' : i % n = i := Nat.mod_eq_of_lt hi
   unfold reading; rw [hi']
-  exact yield_near_octant (h i hi).1 (h _ hm).1 (h i hi).2
+  exact yield_octants_at_most_one_apart_by_closeness_within_eighth_turn (h i hi).1 (h _ hm).1 (h i hi).2
 
 /-- **Rouché, dog-on-a-leash form, in moves**: two fine closed sampled curves, each sample of f within 45° of the
     same sample of g, turn the same number of times. -/
 theorem rouche_near {n : Nat} {f g : Nat → Rat × Rat} (hf : FineCurve n f) (hg : FineCurve n g)
-    (hL : ∀ i < n, Near (g i) (f i)) : turnSum 8 n (reading f) = turnSum 8 n (reading g) :=
-  morph (by decide) (fine_reading hg) (fine_reading hf)
-    (fun i hi => yield_near_octant (hg i hi).1 (hf i hi).1 (hL i hi))
+    (hL : ∀ i < n, CloseWithinEighthTurn (g i) (f i)) : turnSum 8 n (reading f) = turnSum 8 n (reading g) :=
+  yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn (by decide) (fine_reading hg) (fine_reading hf)
+    (fun i hi => yield_octants_at_most_one_apart_by_closeness_within_eighth_turn (hg i hi).1 (hf i hi).1 (hL i hi))
 
 /-- **Rouché, size form**: the leash 2·|f − g|² < |g|² at every sample (f within 45° of g, shown by
-    `yield_within_45`) keeps the turn count. -/
+    `yield_closeness_within_turn_fraction_by_squared_gap_bound`) keeps the turn count. -/
 theorem rouche {n : Nat} {f g : Nat → Rat × Rat} (hf : FineCurve n f) (hg : FineCurve n g)
     (hL : ∀ i < n, 2 * size2 (csub (f i) (g i)) < size2 (g i)) : turnSum 8 n (reading f) = turnSum 8 n (reading g) := by
   apply rouche_near hf hg
   intro i hi
-  have hp : 0 < size2 (g i) := by have := size2_nonneg (csub (f i) (g i)); have := hL i hi; grind
-  have w := yield_within_45 hp (hL i hi)
-  exact near_of_within w.1 w.2
+  exact yield_closeness_within_turn_fraction_by_squared_gap_bound .eighth (hL i hi)
 
 /-- **Rouché through frames** (the leash taken in short hops): frames 0, …, N, each a fine closed curve, each
     frame within 45° of the one before at every sample, keep the turn count from the first frame to the last. -/
 theorem rouche_frames {n : Nat} (F : Nat → Nat → Rat × Rat) :
-    ∀ N, (∀ j ≤ N, FineCurve n (F j)) → (∀ j < N, ∀ i < n, Near (F j i) (F (j + 1) i)) →
+    ∀ N, (∀ j ≤ N, FineCurve n (F j)) → (∀ j < N, ∀ i < n, CloseWithinEighthTurn (F j i) (F (j + 1) i)) →
       turnSum 8 n (reading (F N)) = turnSum 8 n (reading (F 0)) := by
   intro N hF hL
-  exact morph_frames (fun j => reading (F j)) (by decide) N (fun j hj => fine_reading (hF j hj))
-    (fun j hj i hi => yield_near_octant (hF j (by omega) i hi).1 (hF (j + 1) (by omega) i hi).1 (hL j hj i hi))
+  exact equal_winding_numbers_across_frames (fun j => reading (F j)) (by decide) N (fun j hj => fine_reading (hF j hj))
+    (fun j hj i hi => yield_octants_at_most_one_apart_by_closeness_within_eighth_turn (hF j (by omega) i hi).1 (hF (j + 1) (by omega) i hi).1 (hL j hj i hi))
 /-! ## 4. A worked check: z + (1/2, 1/3) around a square turns once, read off z by the leash -/
 
 /-- Sixteen points round the square of side 4 about the origin. -/
@@ -209,17 +250,17 @@ def sq16 : List (Rat × Rat) := [(2,0),(2,1),(2,2),(1,2),(0,2),(-1,2),(-2,2),(-2
 def sqLoop (i : Nat) : Rat × Rat := sq16.getD i (0,0)
 /-- The square turns once: eight octant steps. -/
 example : turnSum 8 16 (reading sqLoop) = 8 := by decide
-instance (P Q : Rat × Rat) : Decidable (Near P Q) := inferInstanceAs (Decidable (_ ∧ _))
+instance (P Q : Rat × Rat) : Decidable (CloseWithinEighthTurn P Q) := inferInstanceAs (Decidable (_ ∧ _))
 instance (n : Nat) (f : Nat → Rat × Rat) : Decidable (FineCurve n f) := by unfold FineCurve; infer_instance
 example : FineCurve 16 sqLoop := by decide +kernel
 /-- The square shifted by (1/2, 1/3): its own samples, read through Rouché. -/
 def shifted (i : Nat) : Rat × Rat := cadd (sqLoop i) (1/2, 1/3)
 example : turnSum 8 16 (reading shifted) = 8 := by
   rw [rouche (g := sqLoop) (by decide +kernel) (by decide +kernel) (by decide +kernel)]; decide
-/-! ## 5. Rouché's own bound (90°), through the blend
+/-! ## 5. Rouché's own bound (90°), through linear interpolation
 
-A leash up to 90° is taken as a run of 45° hops along the straight blend from g to f (`blend`, the scaled lerp
-(N − j)·g + j·f). With dot g f > 0 and enough frames (`Room`), neighbouring frames are within 45° (`blend_near`),
+A leash up to 90° is taken as a run of 45° hops along the straight-line interpolation from g to f (`interpolate_linearly`, the scaled lerp
+(N − j)·g + j·f). With dot g f > 0 and enough frames (`Room`), neighbouring frames are within 45° (`yield_neighbouring_interpolation_steps_within_eighth_turn`),
 whatever the sizes; zoom keeps the reading (`oct_smul`), so the end frames N·g and N·f read as g and f. -/
 
 theorem mul_lt_iff {c x y : Rat} (hc : 0 < c) : c * x < c * y ↔ x < y := by
@@ -249,18 +290,19 @@ theorem oct_smul {c : Rat} (hc : 0 < c) (z : Rat × Rat) : oct (smul c z) = oct 
   unfold oct smul; dsimp only
   simp only [en, l1, l2, l3, l4, l5, l6]
 
-/-- Frame j of N on the straight blend from A to B: (N − j)·A + j·B (a scaled lerp, so it stays in the fractions).
+/-- **interpolate linearly** (a definition; split from the move blend, Brennan's move review, Dec 14, 2026: "Split and
+    rename"). Frame j of N on the straight line from A to B: (N − j)·A + j·B (a scaled lerp, so it stays in the fractions).
     Plain words: Slide from one point to another in N even steps, staying in fractions.
-    Formal: blend N j A B = (N − j)·A + j·B, the scaled straight-line interpolation; frame 0 is N·A and frame N is N·B.
+    Formal: interpolate_linearly N j A B = (N − j)·A + j·B, the scaled straight-line interpolation; frame 0 is N·A and frame N is N·B.
   -/
-def blend (N j : Nat) (A B : Rat × Rat) : Rat × Rat := cadd (smul ((N : Rat) - j) A) (smul (j : Rat) B)
+def interpolate_linearly (N j : Nat) (A B : Rat × Rat) : Rat × Rat := cadd (smul ((N : Rat) - j) A) (smul (j : Rat) B)
 
-/-- Enough frames: the blend's frames are fine enough when 2N·|wedge A B| < (N² − 1)·min(|A|², |B|²). -/
+/-- Enough frames: the interpolation's frames are fine enough when 2N·|wedge A B| < (N² − 1)·min(|A|², |B|²). -/
 def Room (N : Nat) (A B : Rat × Rat) : Prop :=
   2 * (N : Rat) * wedge A B < ((N : Rat) * N - 1) * size2 A ∧ -(2 * (N : Rat) * wedge A B) < ((N : Rat) * N - 1) * size2 A ∧
   2 * (N : Rat) * wedge A B < ((N : Rat) * N - 1) * size2 B ∧ -(2 * (N : Rat) * wedge A B) < ((N : Rat) * N - 1) * size2 B
 
-theorem blend_near_core {x y a b d w : Rat} (hx : 1 ≤ x) (hy : 0 ≤ y) (ha : 0 ≤ a) (hb : 0 ≤ b) (hd : 0 < d)
+theorem interpolation_steps_core {x y a b d w : Rat} (hx : 1 ≤ x) (hy : 0 ≤ y) (ha : 0 ≤ a) (hb : 0 ≤ b) (hd : 0 < d)
     (h1 : 2 * (x + y) * w < ((x + y) * (x + y) - 1) * a) (h2 : -(2 * (x + y) * w) < ((x + y) * (x + y) - 1) * a)
     (h3 : 2 * (x + y) * w < ((x + y) * (x + y) - 1) * b) (h4 : -(2 * (x + y) * w) < ((x + y) * (x + y) - 1) * b) :
     (x + y) * w < x * (x - 1) * a + y * (y + 1) * b + (2 * x * y + x - y) * d ∧
@@ -279,10 +321,15 @@ theorem blend_near_core {x y a b d w : Rat} (hx : 1 ≤ x) (hy : 0 ≤ y) (ha : 
     have m2 := yield_product_keeps_sign_above_zero .weak hb sq
     constructor <;> grind
 
-/-- **blend**, one hop: with A and B within 90° (dot A B > 0) and enough frames, neighbouring frames of the straight
-    blend are within 45° of each other. -/
-theorem blend_near {N j : Nat} {A B : Rat × Rat} (hj : j < N) (hd : 0 < dot A B) (hR : Room N A B) :
-    Near (blend N j A B) (blend N (j + 1) A B) := by
+/-- **yield neighbouring interpolation steps within eighth turn** (split from blend, Brennan's move review, Dec 14,
+    2026: "Split and rename"; was blend_near).
+    Plain words: Walk in a straight line from A to B in N even steps; if A and B point less than a quarter turn apart
+    and the steps are fine enough, each step points within an eighth of a turn of the one before.
+    Formal: for j < N, dot A B > 0 and Room N A B, CloseWithinEighthTurn (interpolate_linearly N j A B)
+    (interpolate_linearly N (j + 1) A B). Familiar names: linear interpolation (lerp), a straight-line homotopy.
+    Mathlib: `AffineMap.lineMap`. -/
+theorem yield_neighbouring_interpolation_steps_within_eighth_turn {N j : Nat} {A B : Rat × Rat} (hj : j < N) (hd : 0 < dot A B) (hR : Room N A B) :
+    CloseWithinEighthTurn (interpolate_linearly N j A B) (interpolate_linearly N (j + 1) A B) := by
   have hx : (1 : Rat) ≤ (N : Rat) - j := by
     have : j + 1 ≤ N := hj
     have : ((j + 1 : Nat) : Rat) ≤ (N : Rat) := by exact_mod_cast this
@@ -291,47 +338,45 @@ theorem blend_near {N j : Nat} {A B : Rat × Rat} (hj : j < N) (hd : 0 < dot A B
   have hN : (N : Rat) = ((N : Rat) - j) + j := by grind
   obtain ⟨r1, r2, r3, r4⟩ := hR
   rw [hN] at r1 r2 r3 r4
-  have k := blend_near_core hx hy (size2_nonneg A) (size2_nonneg B) hd r1 r2 r3 r4
-  have ew : wedge (blend N j A B) (blend N (j + 1) A B) = ((N : Rat) - j + j) * wedge A B := by
-    unfold wedge blend cadd smul; dsimp only; push_cast; grind
-  have ed : dot (blend N j A B) (blend N (j + 1) A B) = ((N : Rat) - j) * ((N : Rat) - j - 1) * size2 A +
+  have k := interpolation_steps_core hx hy (size2_nonneg A) (size2_nonneg B) hd r1 r2 r3 r4
+  have ew : wedge (interpolate_linearly N j A B) (interpolate_linearly N (j + 1) A B) = ((N : Rat) - j + j) * wedge A B := by
+    unfold wedge interpolate_linearly cadd smul; dsimp only; push_cast; grind
+  have ed : dot (interpolate_linearly N j A B) (interpolate_linearly N (j + 1) A B) = ((N : Rat) - j) * ((N : Rat) - j - 1) * size2 A +
       (j : Rat) * (j + 1) * size2 B + (2 * ((N : Rat) - j) * j + ((N : Rat) - j) - j) * dot A B := by
-    unfold dot blend cadd smul size2; dsimp only; push_cast; grind
-  unfold Near; rw [ew, ed]; exact k
+    unfold dot interpolate_linearly cadd smul size2; dsimp only; push_cast; grind
+  unfold CloseWithinEighthTurn; rw [ew, ed]; exact k
 
-theorem blend_zero (N : Nat) (A B : Rat × Rat) : blend N 0 A B = smul (N : Rat) A := by
-  unfold blend cadd smul; ext <;> simp <;> grind
+theorem interpolate_linearly_first_step (N : Nat) (A B : Rat × Rat) : interpolate_linearly N 0 A B = smul (N : Rat) A := by
+  unfold interpolate_linearly cadd smul; ext <;> simp <;> grind
 
-theorem blend_last (N : Nat) (A B : Rat × Rat) : blend N N A B = smul (N : Rat) B := by
-  unfold blend cadd smul; ext <;> simp <;> grind
+theorem interpolate_linearly_last_step (N : Nat) (A B : Rat × Rat) : interpolate_linearly N N A B = smul (N : Rat) B := by
+  unfold interpolate_linearly cadd smul; ext <;> simp <;> grind
 
 theorem reading_zoom {c : Rat} (hc : 0 < c) (f : Nat → Rat × Rat) : reading (fun i => smul c (f i)) = reading f := by
   funext i; unfold reading; exact oct_smul hc (f i)
 
-/-- **Rouché, Rouché's own bound, through the blend**: f within 90° of g at every sample (dot g f > 0, which
-    |f − g| < |g| gives), with enough frames and every frame of the straight blend a fine curve, turns as g does. -/
-theorem rouche_blend {n N : Nat} {f g : Nat → Rat × Rat} (hN : 0 < N)
-    (hF : ∀ j ≤ N, FineCurve n (fun i => blend N j (g i) (f i)))
+/-- **Rouché, Rouché's own bound, through linear interpolation**: f within 90° of g at every sample (dot g f > 0, which
+    |f − g| < |g| gives), with enough frames and every frame of the straight-line interpolation a fine curve, turns as g does. -/
+theorem rouche_through_linear_interpolation {n N : Nat} {f g : Nat → Rat × Rat} (hN : 0 < N)
+    (hF : ∀ j ≤ N, FineCurve n (fun i => interpolate_linearly N j (g i) (f i)))
     (hd : ∀ i < n, 0 < dot (g i) (f i)) (hR : ∀ i < n, Room N (g i) (f i)) :
     turnSum 8 n (reading f) = turnSum 8 n (reading g) := by
-  have k := rouche_frames (fun j i => blend N j (g i) (f i)) N hF (fun j hj i hi => blend_near hj (hd i hi) (hR i hi))
+  have k := rouche_frames (fun j i => interpolate_linearly N j (g i) (f i)) N hF (fun j hj i hi => yield_neighbouring_interpolation_steps_within_eighth_turn hj (hd i hi) (hR i hi))
   have hc : (0 : Rat) < N := by exact_mod_cast hN
-  have e1 : reading (fun i => blend N N (g i) (f i)) = reading f := by
-    simp only [blend_last]; exact reading_zoom hc f
-  have e0 : reading (fun i => blend N 0 (g i) (f i)) = reading g := by
-    simp only [blend_zero]; exact reading_zoom hc g
+  have e1 : reading (fun i => interpolate_linearly N N (g i) (f i)) = reading f := by
+    simp only [interpolate_linearly_last_step]; exact reading_zoom hc f
+  have e0 : reading (fun i => interpolate_linearly N 0 (g i) (f i)) = reading g := by
+    simp only [interpolate_linearly_first_step]; exact reading_zoom hc g
   rw [e1, e0] at k; exact k
 
-/-- The leash |f − g| < |g| puts f within 90° of g. -/
-theorem dot_pos_of_leash {f g : Rat × Rat} (h : size2 (csub f g) < size2 g) : 0 < dot g f := by
-  have := size2_nonneg f
-  unfold size2 csub dot at *; dsimp only at *; grind
-
-/-- **yield no turns**: a curve standing still turns zero times.
+/-- **yield winding number of constant loop equal zero**: a curve standing still turns zero times.
     Plain words: A curve that stands still does not turn at all.
     Formal: turnSum p n (fun _ => k) = 0 for any constant point k.
-  -/
-theorem yield_no_turns {p : Int} (hp : 0 < p) (n : Nat) (k : Int) : turnSum p n (fun _ => k) = 0 := by
+    Was: yield no turns (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Standard terms: winding number of a null-homotopic loop is zero (topology); winding number zero means outside (graphics, point-in-polygon); topological charge (physics).
+    Was: yield turn count of constant loop equal zero (naming pass, Dec 14, 2026: "All of them").
+-/
+theorem yield_winding_number_of_constant_loop_equal_zero {p : Int} (hp : 0 < p) (n : Nat) (k : Int) : turnSum p n (fun _ => k) = 0 := by
   unfold turnSum
   have z : shortStep p 0 = 0 := unwrap_step (by omega) (by omega)
   have : ∀ m, stepSum (fun i => shortStep p ((fun _ => k) ((i + 1) % n) - (fun _ => k) (i % n))) m = 0 := by
@@ -357,12 +402,12 @@ theorem cached_sq64_and_far_point_within_90 : ∀ i < 64, 0 < dot (sq64 i) (far 
 /-- Cached: eight frames give room enough between the square and its shift at every sample. -/
 theorem cached_sq64_and_far_have_room_in_8_frames : ∀ i < 64, Room 8 (sq64 i) (far i) := by decide +kernel
 /-- Cached: every one of the nine frames from the square to its shift is sampled finely enough. -/
-theorem cached_sq64_to_far_frames_sampled_finely : ∀ j ≤ 8, FineCurve 64 (fun i => blend 8 j (sq64 i) (far i)) := by
+theorem cached_sq64_to_far_frames_sampled_finely : ∀ j ≤ 8, FineCurve 64 (fun i => interpolate_linearly 8 j (sq64 i) (far i)) := by
   decide +kernel
 /-- The square shifted by (3/2, 0) turns once, read off the square through Rouché's own bound. Here the 45° form
     does not apply: at (−2, 0) the leash's size², 9/4, is more than half the square's, 4. -/
 example : turnSum 8 64 (reading far) = 8 := by
-  rw [rouche_blend (N := 8) (g := sq64) (by decide) cached_sq64_to_far_frames_sampled_finely
+  rw [rouche_through_linear_interpolation (N := 8) (g := sq64) (by decide) cached_sq64_to_far_frames_sampled_finely
     cached_sq64_and_far_point_within_90 cached_sq64_and_far_have_room_in_8_frames]
   exact cached_sq64_turns_once
 end Moves.Rouche

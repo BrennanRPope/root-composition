@@ -23,7 +23,7 @@ by exactly the end value (1/q) X^p e^(−X^q). That end value shrinks like 1/X, 
 |---|---|---|
 | By parts out to X | `stepCurve_close`, `area_by_parts_at_fraction` | ∫₀^X u^(p+q−1) e^(−u^q) − s ∫₀^X u^(p−1) e^(−u^q) = −(1/q) X^p e^(−X^q), with the product rule and the chain rule move |
 | The end term shrinks | `endTerm`, `endTerm_le_zero`, `endTerm_ge` | between −2 (p + 1)!/(1 + j) and 0 at X = 1 + j |
-| **New candidate move** | `yield_area_to_infinity_equal_by_shrinking_bound` | if the areas out to farther ends close in on Y, with any shrinking gap, the area out to infinity is Y |
+| **New candidate move** (now on page 9.2.5.4.17, merged with the tail-bound form, Dec 14, 2026) | `yield_area_to_infinity_equal_by_shrinking_bound` | if the areas out to farther ends close in on Y, with any shrinking gap, the area out to infinity is Y |
 | Helper for it | `area_near_toInfinity` | the area out to infinity sits within the tail of each area out to an end |
 | **Γ(s + 1) = s Γ(s)** | `gamma_at_fraction_plus_one_equal_fraction_times_gamma` | for s = (n + 1)/(Q + 1): Γ((n + Q + 2)/(Q + 1)) = s · Γ((n + 1)/(Q + 1)) |
 | Check | `gamma_three_halves_equal_half_gamma_half` | Γ(3/2) = (1/2) Γ(1/2) |

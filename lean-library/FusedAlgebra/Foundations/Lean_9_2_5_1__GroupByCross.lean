@@ -15,7 +15,7 @@
   cross product (2×2 determinant) of their arrows, for any two lines, on a dial or not. A line on dial k has
   arrow a·(k, 1): every line on one dial points the same way, so same-dial arrows are parallel and their
   cross product is 0 (that is swap), and across two dials the cross product is a·b·(k₁ − k₂). The move
-  `swap_across` swaps two lines on any dials at the price of a shift by their cross product, and over a
+  `yield_commutator_equal_translation_by_cross_product` swaps two lines on any dials at the price of a shift by their cross product, and over a
   field, two lines that move 0 commute exactly when they lie on one dial.
 
   Core Lean 4 only (no mathlib, no `sorry`).
@@ -102,8 +102,10 @@ theorem layers_cons (k a : R) (l : List R) :
 /-- **GROUP BY**: a chain is its layers, the products of each size weighted by k^(size − 1).
     Plain words: A long chain of compositions splits into layers: the single numbers, then all products of two, of three, and so on.
     Formal: chain k l = layers k l l.length, layer j being the sum of the j-fold products of l weighted by k^(j − 1).
-Mathlib: `Finset.prod_one_add`. -/
-theorem chain_groupBy (k : R) (l : List R) : chain k l = layers k l l.length := by
+Mathlib: `Finset.prod_one_add`.
+    Was: GROUP BY (chain_groupBy) (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+  -/
+theorem yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials (k : R) (l : List R) : chain k l = layers k l l.length := by
   induction l with
   | nil => rfl
   | cons a l ih =>
@@ -113,7 +115,7 @@ theorem chain_groupBy (k : R) (l : List R) : chain k l = layers k l l.length := 
 /-- Three elements: `dial_three` as one instance of GROUP BY. -/
 theorem groupBy_three (k a b c : R) :
     chain k [a, b, c] = (a + b + c) + k * (a * b + b * c + c * a) + k * k * (a * b * c) := by
-  rw [chain_groupBy]; simp only [List.length_cons, List.length_nil, layers, esymm]; grind
+  rw [yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials]; simp only [List.length_cons, List.length_nil, layers, esymm]; grind
 
 /-- The layers in a fixed order are the chain in that order (one bracketing of three). -/
 theorem chain_three (k a b c : R) : chain k [a, b, c] = circK k a (circK k b c) := by
@@ -127,7 +129,7 @@ section Cross
 variable {R : Type} [CommRing R]
 
 /-- The arrow of a line y = m·x + b is (m − 1, b): how far it is from y = x. -/
-def arrow (f : Aff R) : R × R := (f.m - 1, f.b)
+def arrow (f : Aff R) : R × R := (f.slope - 1, f.b)
 
 /-- The cross product (2×2 determinant) of two arrows. -/
 def cross (u v : R × R) : R := u.1 * v.2 - v.1 * u.2
@@ -141,11 +143,18 @@ theorem order_gap_cross (f g : Aff R) :
     (Aff.comp f g).b - (Aff.comp g f).b = cross (arrow f) (arrow g) := by
   rw [order_gap]; rfl
 
-/-- **swap across**: f after g is g after f, then a shift by their cross product.
+/-- **yield commutator equal translation by cross product** (merges swap and swap across,
+    Brennan's move review, Dec 14, 2026: "Merge them").
     Plain words: Two lines composed in either order differ only by a shift, and the shift is the cross product of their arrows.
     Formal: for f, g : Aff R, f ⊚ g = (shift by cross (arrow f) (arrow g)) ⊚ (g ⊚ f), the shift being the line ⟨1, cross⟩.
-  -/
-theorem swap_across (f g : Aff R) :
+    Settings: two dials, shift a·b·(k₁ − k₂) (`swap_across_dials`); one dial, shift 0, which is commutativity
+    (`yield_commutator_equal_translation_by_cross_product_same_dial`, was swap, page 9.2.5).
+    Familiar names: the commutator of two affine maps is a translation; commutativity on one dial.
+    Mathlib: `mul_comm` on `Weighted k`; `AffineMap` composition (affine maps in general don't commute).
+    Was: swap across.
+    Standard terms: group commutator (algebra; Mathlib `commutatorElement`); transform order matters (graphics); commutator [A, B] (physics).
+    Was: yield composition equal reversed composition shifted by cross product (naming pass, Dec 14, 2026: "All of them"). -/
+theorem yield_commutator_equal_translation_by_cross_product (f g : Aff R) :
     Aff.comp f g = Aff.comp ⟨1, cross (arrow f) (arrow g)⟩ (Aff.comp g f) := by
   unfold Aff.comp cross arrow; apply Aff.ext' <;> simp only <;> grind
 
@@ -154,7 +163,7 @@ theorem cross_dials (k₁ k₂ a b : R) :
     cross (arrow (lawMap k₁ a)) (arrow (lawMap k₂ b)) = a * b * (k₁ * 1 - k₂ * 1) := by
   rw [arrow_lift, arrow_lift]; unfold cross; simp only; grind
 
-/-- One dial: parallel arrows, cross product 0, and swap_across is plain swap. -/
+/-- One dial: parallel arrows, cross product 0, so the shift is nothing (the same-dial setting). -/
 theorem cross_same_dial (k a b : R) : cross (arrow (lawMap k a)) (arrow (lawMap k b)) = 0 := by
   rw [cross_dials]; grind
 
@@ -170,23 +179,27 @@ theorem cross_swap (u v : R × R) : cross v u = -cross u v := by unfold cross; g
 /-- Two lines commute exactly when the cross product of their arrows is 0.
     Plain words: Test whether two lines give the same result in either order: they do exactly when their cross product is zero.
     Formal: f ⊚ g = g ⊚ f ↔ cross (arrow f) (arrow g) = 0.
-Mathlib: `Commute` (generic; ours is the cross-product test). -/
-theorem is_commuting (f g : Aff R) :
+Mathlib: `Commute` (generic; ours is the cross-product test).
+    Was: is commuting (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Standard terms: commuting elements (algebra; Mathlib `Commute`); when two transforms can be swapped (graphics); commuting observables (physics).
+    Was: yield lines commute iff cross product is zero (naming pass, Dec 14, 2026: "All of them").
+-/
+theorem yield_affine_maps_commute_iff_cross_product_is_zero (f g : Aff R) :
     Aff.comp f g = Aff.comp g f ↔ cross (arrow f) (arrow g) = 0 := by
   constructor
   · intro h; rw [← order_gap_cross, h]; grind
-  · intro h; rw [swap_across f g, h]; exact Aff.id_comp _
+  · intro h; rw [yield_commutator_equal_translation_by_cross_product f g, h]; exact Aff.id_comp _
 
-/-- Old name of `is_commuting`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+/-- Old name of `yield_affine_maps_commute_iff_cross_product_is_zero`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem comm_iff_cross (f g : Aff R) :
     Aff.comp f g = Aff.comp g f ↔ cross (arrow f) (arrow g) = 0 := by
-  intros; apply is_commuting <;> assumption
+  intros; apply yield_affine_maps_commute_iff_cross_product_is_zero <;> assumption
 
 /-- swap across in use: two lines on dials k₁ and k₂ swap at the price of a shift by a·b·(k₁ − k₂). -/
 theorem swap_across_dials (k₁ k₂ a b : R) :
     Aff.comp (lawMap k₁ a) (lawMap k₂ b)
       = Aff.comp ⟨1, a * b * (k₁ * 1 - k₂ * 1)⟩ (Aff.comp (lawMap k₂ b) (lawMap k₁ a)) := by
-  rw [swap_across, cross_dials]
+  rw [yield_commutator_equal_translation_by_cross_product, cross_dials]
 
 end Cross
 
@@ -194,27 +207,27 @@ section CrossField
 variable {K : Type} [Field K]
 
 /-- The dial of a line that moves 0 is k = (m − 1)/b: the line is lawMap k b. -/
-theorem on_dial (f : Aff K) (hb : f.b ≠ 0) : f = lawMap ((f.m - 1) / f.b) f.b := by
+theorem on_dial (f : Aff K) (hb : f.b ≠ 0) : f = lawMap ((f.slope - 1) / f.b) f.b := by
   have hi : f.b⁻¹ * f.b = 1 := by rw [CommSemiring.mul_comm]; exact yield_equal_one_from_product_with_inverse .second _ hb
   unfold lawMap; apply Aff.ext' <;> simp only
   rw [Field.div_eq_mul_inv]; grind
 
 /-- **Commute exactly when on one dial**: two lines that move 0 commute if and only if they have the same dial. -/
 theorem comm_iff_same_dial (f g : Aff K) (hf : f.b ≠ 0) (hg : g.b ≠ 0) :
-    Aff.comp f g = Aff.comp g f ↔ (f.m - 1) / f.b = (g.m - 1) / g.b := by
+    Aff.comp f g = Aff.comp g f ↔ (f.slope - 1) / f.b = (g.slope - 1) / g.b := by
   have hf' : f.b * f.b⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ hf
   have hg' : g.b * g.b⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ hg
-  rw [is_commuting]; unfold cross arrow; simp only; rw [Field.div_eq_mul_inv, Field.div_eq_mul_inv]
+  rw [yield_affine_maps_commute_iff_cross_product_is_zero]; unfold cross arrow; simp only; rw [Field.div_eq_mul_inv, Field.div_eq_mul_inv]
   constructor
   · intro h
-    have e : (f.m - 1) * g.b = (g.m - 1) * f.b := by grind
-    calc (f.m - 1) * f.b⁻¹ = (f.m - 1) * g.b * (f.b⁻¹ * g.b⁻¹) := by grind
-      _ = (g.m - 1) * f.b * (f.b⁻¹ * g.b⁻¹) := by rw [e]
-      _ = (g.m - 1) * g.b⁻¹ := by grind
+    have e : (f.slope - 1) * g.b = (g.slope - 1) * f.b := by grind
+    calc (f.slope - 1) * f.b⁻¹ = (f.slope - 1) * g.b * (f.b⁻¹ * g.b⁻¹) := by grind
+      _ = (g.slope - 1) * f.b * (f.b⁻¹ * g.b⁻¹) := by rw [e]
+      _ = (g.slope - 1) * g.b⁻¹ := by grind
   · intro h
-    calc (f.m - 1) * g.b - (g.m - 1) * f.b
-        = ((f.m - 1) * f.b⁻¹) * (f.b * g.b) - (g.m - 1) * f.b := by grind
-      _ = ((g.m - 1) * g.b⁻¹) * (f.b * g.b) - (g.m - 1) * f.b := by rw [h]
+    calc (f.slope - 1) * g.b - (g.slope - 1) * f.b
+        = ((f.slope - 1) * f.b⁻¹) * (f.b * g.b) - (g.slope - 1) * f.b := by grind
+      _ = ((g.slope - 1) * g.b⁻¹) * (f.b * g.b) - (g.slope - 1) * f.b := by rw [h]
       _ = 0 := by grind
 
 end CrossField

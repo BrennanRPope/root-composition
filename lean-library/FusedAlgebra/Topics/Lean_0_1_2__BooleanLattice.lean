@@ -33,7 +33,7 @@ theorem incl_excl3 (p q r : R) :
     circK (-1) (circK (-1) p q) r = 1 - (1 - p) * (1 - q) * (1 - r) := by
   -- In moves (9.2.5): read the whole thing as a slope on dial −1, then carry the lift through the chain.
   rw [← Moves.unstretch_neg_one (circK (-1) (circK (-1) p q) r)]   -- read: the element is 1 − its slope
-  carry [Moves.stretch_view_as_line_neg_one]                               -- carry: slopes multiply, each is 1 − x
+  view_as_composed_affine_maps [Moves.slope_view_as_affine_map_neg_one]                               -- carry: slopes multiply, each is 1 − x
 
 /-- The plane's law (x + y + k·xy)/(1 − d·xy) with k = α + β and d = αβ turns into
     multiplication under x ↦ (1 + αx)/(1 + βx). Stated cross-multiplied, so it

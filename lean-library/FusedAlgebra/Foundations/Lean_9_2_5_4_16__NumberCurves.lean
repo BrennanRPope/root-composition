@@ -12,7 +12,7 @@
   The picture for the area: curve k's left sum over 2ᵏ boxes is off from curve k's area by its error bar, and curve
   k's area is off from the true area by the gap times the length. Both halve, so the cuts close. To find the area,
   give each curve an antiderivative; if the antiderivatives' end differences close in on a number Y, the area is Y
-  (**yield area of number curve equal by antiderivatives**, candidate move). One argument for every curve; no case split.
+  (**yield area equal by antiderivative**, candidate move). One argument for every curve; no case split.
 
   First check: ∫₀^X e^(−t) dt = 1 − e^(−X) for every fraction X ≥ 0 (`area_under_exp_neg_from_zero`). Curve k is the
   partial sum of e^(−t)'s series, a polynomial; its antiderivative is −(the next partial sum). The slope bound is the
@@ -154,7 +154,11 @@ theorem area_holds (hab : a ≤ b) {n m : Nat} (h : n ≤ m) :
 
 end NumberCurve
 
-/-- **yield area of number curve equal by antiderivatives** (candidate move, query level).
+/-- **yield area equal by antiderivative** (candidate move, query level; merges the number-curve and fraction-curve
+    forms, Brennan's move review, Dec 14, 2026: "Merge them"). Settings: curves whose heights are numbers (this theorem, one
+    antiderivative F k per fraction curve of the run); one fraction curve with one F
+    (`Integral.yield_area_equal_by_antiderivative_of_fraction_curve`).
+    Was: yield area of number curve equal by antiderivatives.
 
     Layman's: to find the area under a curve whose heights are numbers, find an antiderivative for each of the
     fraction curves that close in on it. If the antiderivatives' rises from a to b close in on a number Y, the area is
@@ -164,7 +168,7 @@ end NumberCurve
     M_k (y − x)² on [a, b], if Y holds F k b − F k a at step n for all large k, then area c ≈ Y. Familiar name: the
     fundamental theorem of calculus for a uniform limit (the integral of the limit is the limit of the integrals).
     Example: ∫₀^X e^(−t) dt = 1 − e^(−X) (`area_under_exp_neg_from_zero`). -/
-theorem yield_area_of_number_curve_equal_by_antiderivatives {a b : Rat} (c : NumberCurve a b) (hab : a ≤ b)
+theorem yield_area_equal_by_antiderivative {a b : Rat} (c : NumberCurve a b) (hab : a ≤ b)
     (F : Nat → Rat → Rat)
     (hF : ∀ k, ∃ M, 0 ≤ M ∧ ∀ x y, a ≤ x → x ≤ y → y ≤ b →
       F k y - F k x - c.approx k x * (y - x) ≤ M * (y - x) * (y - x) ∧
@@ -177,7 +181,7 @@ theorem yield_area_of_number_curve_equal_by_antiderivatives {a b : Rat} (c : Num
     (fun j => by have := errBar_half a b c.slope j; grind) ε hε
   obtain ⟨N0, hN0⟩ := hY n
   obtain ⟨M, hM, hFk⟩ := hF (n + k1 + N0)
-  have heq := yield_area_equal_by_antiderivative hab c.slope_nonneg (c.approx_slope (n + k1 + N0))
+  have heq := yield_area_equal_by_antiderivative_of_fraction_curve hab c.slope_nonneg (c.approx_slope (n + k1 + N0))
     (F (n + k1 + N0)) hM hFk
   have hq := (equal_ofRat_iff _ _).mp heq (n + k1 + N0)
   simp only [Holds, areaUnder] at hq
@@ -405,7 +409,7 @@ theorem expNegAntiderivative_ends_hold (X : Rat) : ∀ n, ∃ N0, ∀ k, N0 ≤ 
     antiderivatives**. -/
 theorem area_under_exp_neg_from_zero (X : Rat) (hX : 0 ≤ X) :
     (expNegCurve X hX).area hX ≈ sub (ofRat 1) (exp (-X)) :=
-  yield_area_of_number_curve_equal_by_antiderivatives (expNegCurve X hX) hX (expNegAntiderivative X)
+  yield_area_equal_by_antiderivative (expNegCurve X hX) hX (expNegAntiderivative X)
     (expNegAntiderivative_close X hX) _ (expNegAntiderivative_ends_hold X)
 
 end Moves.Limits.NumberCurves

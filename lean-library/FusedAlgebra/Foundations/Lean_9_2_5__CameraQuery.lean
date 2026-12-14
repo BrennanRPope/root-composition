@@ -15,7 +15,7 @@
     that uses it: test in the easier view, conclude about the original.
 
   Moves that do both jobs are flagged on the page: split (a camera move to turn-and-stretch that reads the two
-  parts off at once), `by_slopes` and `carry` (lift, then read slopes).
+  parts off at once), `view_as_composed_affine_maps` and its slopes setting (lift, then read slopes).
 
   Core Lean 4 only (no mathlib, no `sorry`).
 -/
@@ -51,21 +51,23 @@ theorem test_after_eq {α β : Type} {f : α → β} (h : KeepsEq f) {a b : α} 
 section Lift
 variable {R : Type} [CommSemiring R]
 
-/-- Lifting to lines keeps equality: this is what makes `by_lines` a sound camera move. -/
-theorem view_as_line_keeps_eq (k : R) : KeepsEq (view_as_line k) := fun _ _ => ⟨by_lift, fun h => h ▸ rfl⟩
+/-- Lifting to lines keeps equality: this is what makes `yield_equal_chains_by_equal_affine_maps` a sound camera move. -/
+theorem view_as_affine_map_keeps_eq (k : R) : KeepsEq (view_as_affine_map k) := fun _ _ => ⟨yield_equal_numbers_by_equal_affine_maps, fun h => h ▸ rfl⟩
 
-/-- And it carries composition to composition of lines (the move `view_as_line_compose`), so a chain stays a chain. -/
-theorem view_as_line_keeps_compose (k a b : R) : view_as_line k (circK k a b) = view_as_line k a ⊚ view_as_line k b := view_as_line_compose k a b
+/-- And it carries composition to composition of lines (the move `view_as_affine_map_compose`), so a chain stays a chain. -/
+theorem view_as_affine_map_keeps_compose (k a b : R) : view_as_affine_map k (circK k a b) = view_as_affine_map k a ⊚ view_as_affine_map k b := view_as_affine_map_compose k a b
 
-/-- Turning by c moves the shape, and keeps equality whenever c can be undone (some c′ with c ∘ c′ = 0): turn back
-    by c′ and you are where you started. -/
-theorem turn_keeps_eq {k c c' : R} (h : circK k c c' = 0) : KeepsEq (turn k c) := by
+/-- Composing with a fixed value c on the right (a right translation, axiom 6's turn) moves the shape, and keeps
+    equality whenever c can be undone (some c′ with c ∘ c′ = 0): compose with c′ and you are where you started.
+    Was turn_keeps_eq (the move turn was dropped, Brennan's move review, Dec 14, 2026). -/
+theorem right_composition_keeps_eq {k c c' : R} (h : circK k c c' = 0) : KeepsEq (fun v => circK k v c) := by
   intro a b
   constructor
   · intro e
-    have back : ∀ v, turn k c' (turn k c v) = v := fun v => by
-      rw [turn_turn, h]; unfold turn circK; grind
-    rw [← back a, ← back b, e]
+    have back : ∀ v, circK k (circK k v c) c' = v := fun v => by
+      rw [compose_assoc, h]; unfold circK; grind
+    have e' : circK k a c = circK k b c := e
+    rw [← back a, ← back b, e']
   · intro e; rw [e]
 
 end Lift
@@ -111,9 +113,9 @@ theorem aside_drops_size : size2 (scale 2 (1, 0)) ≠ size2 ((1 : Rat), (0 : Rat
 /-! ## 4. A query move can lose what a camera move keeps -/
 
 /-- Reading the slope is a query, not a camera move: on the dial 0 every line has slope 1, so the slope alone
-    cannot tell 1 from 2. This is why `by_slopes` and `carry`, which lift and then read slopes, prove only slope
+    cannot tell 1 from 2. This is why `view_as_composed_affine_maps` and its slopes setting, which lift and then read slopes, prove only slope
     statements; they do both jobs. -/
-theorem stretch_drops_eq : stretch (view_as_line (0 : Int) 1) = stretch (view_as_line (0 : Int) 2) ∧ (1 : Int) ≠ 2 := by
+theorem stretch_drops_eq : (view_as_affine_map (0 : Int) 1).slope = (view_as_affine_map (0 : Int) 2).slope ∧ (1 : Int) ≠ 2 := by
   constructor
   · rfl
   · decide
@@ -125,7 +127,7 @@ example (r x y : Rat) (hr : 0 < r) (h : 0 < (scale r (x, y)).1) : 0 < x :=
   test_after (aside_keeps_sign_fst hr) (x, y) h
 
 /-- Using the rule with the lift: equal lines mean equal numbers. -/
-example (k a b : Int) (h : view_as_line k a = view_as_line k b) : a = b := test_after_eq (view_as_line_keeps_eq k) h
+example (k a b : Int) (h : view_as_affine_map k a = view_as_affine_map k b) : a = b := test_after_eq (view_as_affine_map_keeps_eq k) h
 
 end Examples
 

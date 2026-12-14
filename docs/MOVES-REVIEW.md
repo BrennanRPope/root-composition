@@ -14,6 +14,11 @@ that call the move, named when there are five or fewer; **call sites** count eve
 count is a word count over the Lean files, so a proof with two lemmas that call a move counts twice (Russell, for one,
 has `russell_bool` and `russell_by_flip`).
 
+**Fields first (Brennan, Dec 14, 2026, call: "the design surface for the language now includes not only moves, but
+also fields").** Before a move is added, check whether it could be a field of a structure instead; a field already
+there is checked against the rest of the language. stretch became the field `Aff.stretch` on that rule ("Make it a
+field"), so it left the move list. Details on [9.2.5](../topics/9__reviews/9_2_5__proof-moves/README.md).
+
 ## Promoted since 1.0
 
 | Move | One sentence | Tiny example | Uses (real proofs) | Set | Reviewed |
@@ -37,13 +42,13 @@ has `russell_bool` and `russell_by_flip`).
 | yield bound of limit by every lower bracket end (was …by every cut) | A number given by brackets is at most q when every lower bracket end is. Interface: takes a number x (brackets of fractions) and a fraction q with x.lo n ≤ q for every n; returns x ≤ q. Familiar name: a limit keeps a bound every term keeps (Mathlib `le_of_tendsto'`, on reals). | Every partial sum of 1/k! is under 3, so e ≤ 3. | 19 real proofs, 22 call sites | renamed by Brennan, Dec 12, 2026 ("Use bracket end"; "cut" clashes with Dedekind cuts) |
 | yield floor of limit by every upper bracket end (was …by every cut) | A number given by brackets is at least q when every upper bracket end is. Interface: takes a number x and a fraction q with q ≤ x.hi n for every n; returns q ≤ x. Familiar name: a limit keeps a floor every term keeps (Mathlib `ge_of_tendsto'`, on reals). | Every (1 + 1/n)ⁿ is under every upper bracket end of e, so (1 + 1/n)ⁿ ≤ e. | 20 real proofs, 23 call sites | renamed by Brennan, Dec 12, 2026 ("Use bracket end") |
 | yield equal by shared point at every step (now a setting of close points) | Two numbers given by brackets are equal when, at every step, some fraction sits inside both brackets. Interface: takes numbers x and y and, for each step n, a fraction p inside both brackets at step n; returns x ≈ y. Familiar name: nested intervals that always meet pin down the same number; equal Cauchy sequences (Mathlib builds `Real` as their quotient, so it has no such move). | e built from 1/k! and exp 1 built from its series share a partial sum at every step, so e = exp 1. | 19 real proofs, 19 call sites | name kept by Brennan, Dec 12, 2026 ("Keep the name"); merged Dec 13 into close points as its gap-zero setting ("Merge them") |
-| yield equal by close points at every step | Two numbers given by brackets are equal when, at every step, each has a fraction inside its bracket and the two fractions can be made as close as you like. Interface: takes numbers x and y and, for each step n and each ε > 0, fractions p inside x's bracket and q inside y's with p and q within ε; returns x ≈ y. Familiar name: two limits are equal when they come within every ε (Cauchy's test); yield equal by shared point at every step is its case ε = 0. | The product of the first M terms of e¹ and of e⁻¹ is within 2 · 2ᴹ/M! of 1, so exp 1 · exp (−1) = 1. | 51 real proofs, 52 call sites | kept by Brennan, Dec 12, 2026 ("Keep the name"); shared point merged in Dec 13 ("Merge them") |
-| yield product keeps sign above zero | Two numbers that aren't negative multiply to one that isn't negative, and two positive numbers to a positive one; the same for a power. Interface: takes a strictness s (weak: 0 ≤, strict: 0 <) and a, b above zero in that sense; returns a · b above zero (power form: aⁿ). Familiar names: `mul_nonneg`, `mul_pos`, `pow_nonneg`, `pow_pos` (page 9.2.5.5). | 2 · 3 > 0; 2⁵ ≥ 0. | 102 real proofs, 196 call sites | approved by Brennan, Dec 13, 2026 ("Maybe one function for both?", then "Sounds good") |
-| yield product monotone in one input | Multiplying both sides by the same number that isn't negative keeps the order (by a positive one keeps a strict order). Interface: takes a strictness s, which input i the factor sits beside (first: a · c, second: c · a), a bound a ≤ b (or a < b) and c above zero in the same sense; returns the two products in the same order. Familiar names: `mul_le_mul_of_nonneg_left`/`_right`, `mul_lt_mul_of_pos_left`/`_right` (page 9.2.5.5). | 2 ≤ 3, so 2 · 5 ≤ 3 · 5. | 116 real proofs, 270 call sites | approved by Brennan, Dec 13, 2026 ("Approve") |
-| yield weak bound from strict bound | A strict bound gives the weak one. Interface: takes a < b; returns a ≤ b. Familiar name: `le_of_lt` (page 9.2.5.5). | 2 < 3, so 2 ≤ 3. | 30 real proofs, 59 call sites | approved by Brennan, Dec 13, 2026 ("Approve") |
-| view as power with one factor split off | Read aⁿ⁺¹ as aⁿ times one more a. Interface: takes a and n; returns aⁿ⁺¹ = aⁿ · a. Familiar name: `pow_succ` (page 9.2.5.5). | a³ = a² · a. | 35 real proofs, 47 call sites | approved by Brennan, Dec 13, 2026 ("Approve") |
-| yield equal one from product with inverse | A number that isn't zero times its inverse is 1. Interface: takes which input holds the inverse (first: a⁻¹ · a, second: a · a⁻¹) and a ≠ 0; returns that product = 1. Familiar names: `inv_mul_cancel₀`, `mul_inv_cancel₀` (page 9.2.5.5). | 3 · 3⁻¹ = 1. | 36 real proofs, 56 call sites | approved by Brennan, Dec 13, 2026 ("Approve") |
-| yield inverse keeps sign above zero | The inverse of a number that isn't negative isn't negative, and of a positive one is positive. Interface: takes a strictness s and a above zero in that sense; returns a⁻¹ above zero. Familiar names: `inv_nonneg`, `inv_pos` (page 9.2.5.5). | 4 > 0, so 4⁻¹ > 0. | 21 real proofs, 33 call sites | approved by Brennan, Dec 13, 2026 ("Own move") |
+| yield equal by close points at every step | Two numbers given by brackets are equal when, at every step, each has a fraction inside its bracket and the two fractions can be made as close as you like. Interface: takes numbers x and y and, for each step n and each ε > 0, fractions p inside x's bracket and q inside y's with p and q within ε; returns x ≈ y. Familiar name: two limits are equal when they come within every ε (Cauchy's test); yield equal by shared point at every step is its case ε = 0. | The product of the first M terms of e¹ and of e⁻¹ is within 2 · 2ᴹ/M! of 1, so exp 1 · exp (−1) = 1. | 79 real proofs, 83 call sites | kept by Brennan, Dec 12, 2026 ("Keep the name"); shared point merged in Dec 13 ("Merge them") |
+| yield product keeps sign above zero | Two numbers that aren't negative multiply to one that isn't negative, and two positive numbers to a positive one; the same for a power. Interface: takes a strictness s (weak: 0 ≤, strict: 0 <) and a, b above zero in that sense; returns a · b above zero (power form: aⁿ). Familiar names: `mul_nonneg`, `mul_pos`, `pow_nonneg`, `pow_pos` (page 9.2.5.5). | 2 · 3 > 0; 2⁵ ≥ 0. | 155 real proofs, 309 call sites | approved by Brennan, Dec 13, 2026 ("Maybe one function for both?", then "Sounds good") |
+| yield product monotone in one input | Multiplying both sides by the same number that isn't negative keeps the order (by a positive one keeps a strict order). Interface: takes a strictness s, which input i the factor sits beside (first: a · c, second: c · a), a bound a ≤ b (or a < b) and c above zero in the same sense; returns the two products in the same order. Familiar names: `mul_le_mul_of_nonneg_left`/`_right`, `mul_lt_mul_of_pos_left`/`_right` (page 9.2.5.5). | 2 ≤ 3, so 2 · 5 ≤ 3 · 5. | 141 real proofs, 320 call sites | approved by Brennan, Dec 13, 2026 ("Approve") |
+| yield weak bound from strict bound | A strict bound gives the weak one. Interface: takes a < b; returns a ≤ b. Familiar name: `le_of_lt` (page 9.2.5.5). | 2 < 3, so 2 ≤ 3. | 54 real proofs, 115 call sites | approved by Brennan, Dec 13, 2026 ("Approve") |
+| view as power with one factor split off | Read aⁿ⁺¹ as aⁿ times one more a. Interface: takes a and n; returns aⁿ⁺¹ = aⁿ · a. Familiar name: `pow_succ` (page 9.2.5.5). | a³ = a² · a. | 45 real proofs, 63 call sites | approved by Brennan, Dec 13, 2026 ("Approve") |
+| yield equal one from product with inverse | A number that isn't zero times its inverse is 1. Interface: takes which input holds the inverse (first: a⁻¹ · a, second: a · a⁻¹) and a ≠ 0; returns that product = 1. Familiar names: `inv_mul_cancel₀`, `mul_inv_cancel₀` (page 9.2.5.5). | 3 · 3⁻¹ = 1. | 54 real proofs, 83 call sites | approved by Brennan, Dec 13, 2026 ("Approve") |
+| yield inverse keeps sign above zero | The inverse of a number that isn't negative isn't negative, and of a positive one is positive. Interface: takes a strictness s and a above zero in that sense; returns a⁻¹ above zero. Familiar names: `inv_nonneg`, `inv_pos` (page 9.2.5.5). | 4 > 0, so 4⁻¹ > 0. | 55 real proofs, 83 call sites | approved by Brennan, Dec 13, 2026 ("Own move") |
 | descent along well-founded order | If every case where something holds gives a smaller case where it holds, and the order has no endless way down, it holds nowhere. Interface: takes a well-founded order lt, a property P and, for each x with P x, a smaller y with P y; returns ¬ P x for every x. Settings: `descent` is lt = (<) on ℕ; "no strictly falling sequence" is P x = "x is a value of the sequence"; irreflexivity is P x = lt x x. Same action as `descent` on a different order, so a merge into one move is proposed, his call. Familiar name: `WellFounded.induction` (core Lean). | Sizes can't halve forever: the values P^(1/2^k)(x) would fall forever (page 9.2.5.3.16). | 2 real proofs, 2 call sites (`irrefl`, `no_dyadic_dial_on_well_ordered_sizes`) | |
 
 ## Dropped Dec 12, 2026
@@ -86,6 +91,97 @@ Brennan went through the list one move at a time, fundamental first (Dec 12, 202
   *Plain words:* line and a *Formal:* line; its example is in the register and on page 9.2.5.
 
 Moves added after this review start a new list here.
+
+## Review round 2, Dec 14, 2026
+
+Brennan went through the second list (the area rules from the Γ work, the older candidates and the names that came
+before the naming rules) and said "Yes" to sending his verdicts (Dec 14, 2026, 7:13 AM CT). All five landings are on
+main (Dec 14, 2026), so every move in this table has his verdict applied; the **Status** column says which landing
+carried it. A renamed move's Lean doc comment keeps a "Was:" line
+with its old name.
+
+| Move (old name) | Verdict | Status |
+|---|---|---|
+| yield equal area of number curve and box heights | renamed **yield equal area of number curve and box heights by pointwise equal heights** | applied (landing 1) |
+| yield area within tail of area to infinity | renamed **yield area to end within tail bound of area to infinity** | applied (landing 1) |
+| yield area equal scaled area by matching rises | renamed **yield area equal scaled area by scaled antiderivative rises** | applied (landing 1) |
+| yield equal nonnegative numbers by equal powers | renamed **yield equal nonnegative numbers by equal positive powers** | applied (landing 1) |
+| yield equal area under reciprocal by scaling | renamed **yield equal area under reciprocal by scaling both ends** | applied (landing 1) |
+| yield log rise between inner and outer boxes | kept as a shortcut, renamed **yield log rise between inner and outer box areas** | applied (landing 1) |
+| yield exp of log equal fraction | renamed **yield exp of log of fraction equal same fraction** | applied (landing 1) |
+| yield area under reciprocal equal log rise; yield log of product equal sum of logs; yield close antiderivative of product; yield close antiderivative along rising curve; yield floor box sum at most ceiling box sum; yield equal area of box heights by squeeze | kept | reviewed |
+| is on wall | renamed **yield chain equals absorbing element iff some piece does** | applied (landing 1) |
+| push | renamed **yield turn count of loop raised to power equal power times turn count** | applied (landing 1) |
+| defer | renamed **view as homogeneous coordinates** (docs name defer) | applied (landing 1) |
+| by_lift | renamed **yield equal numbers by equal lines** | applied (landing 1) |
+| is_commuting | renamed **yield lines commute iff cross product is zero** | applied (landing 1) |
+| climb (view_as_line_climb) | renamed **yield line of composition power equal iterated line** | applied (landing 1) |
+| carry (tactic) | renamed **view as composed lines** | applied (landing 1) |
+| by_lines (tactic) | renamed **yield equal chains by equal lines** | applied (landing 1) |
+| moves_normalize | renamed **view as canonical composition form** | applied (landing 1) |
+| GROUP BY (chain_groupBy) | renamed **yield chain equal weighted sum of elementary symmetric polynomials** (docs keep GROUP BY and layers) | applied (landing 1) |
+| morph | renamed **yield equal turn counts by pointwise closeness within quarter turn** | applied (landing 1) |
+| yield zero count by leash | renamed **yield zero count by pointwise closeness within quarter turn**; the Leash definition is now `CloseWithinQuarterTurn` | applied (landing 1) |
+| yield turns add | renamed **yield turn count of product equal sum of turn counts** | applied (landing 1) |
+| yield no turns | renamed **yield turn count of constant loop equal zero** | applied (landing 1) |
+| yield near octant | renamed **yield octants at most one apart by closeness within eighth turn**; the Near definition is now `CloseWithinEighthTurn` | applied (landing 1) |
+| yield bound by triangle | renamed **yield squared size of sum at most square of summed size bounds** | applied (landing 1) |
+| set the stretch aside (tactic) | renamed **view as directions by removing positive scale factors** | applied (landing 1) |
+| yield rising falling gaps stack into one box | renamed **yield successive cross product sum at most twice end product** (docs: shoelace swept area, summation by parts) | applied (landing 1) |
+| the six fraction-curve and number-curve area pairs (sum, scale, order, split, antiderivative, to infinity) | merged pairwise, the fraction-curve version a named setting: **yield equal area of sum and sum of areas**, **yield equal area of scaled curve and scaled area**, **yield area monotone in curve**, **yield equal area and sum of areas split at point**, **yield area equal by antiderivative**, **yield area to infinity equal by shrinking bound** (tail bound a setting) | applied (landing 2) |
+| height bounds times width | folds into **yield number curve area between floor and ceiling box sums** as its one-box setting | applied (landing 2) |
+| yield area over joined intervals equal sum of areas | folds into **yield equal area and sum of areas split at point** as its box-heights setting | applied (landing 2) |
+| absorb + yield wall fixed | merged: **yield composition with absorbing element equal absorbing element** | applied (landing 2) |
+| stretch_compose + stretch_comp | merged: **yield stretch of composition equal product of stretches** (settings: numbers, lines) | applied (landing 2) |
+| swap + swap across | merged: **yield composition equal reversed composition shifted by cross product** (same-dial setting, shift 0) | applied (landing 2) |
+| by_slopes | merged into **view as composed lines** as its slope setting | applied (landing 2) |
+| descent, descent_pos, descent along well-founded order | merged: **yield property holds nowhere by descent along well-founded order** (settings: whole numbers, positive whole numbers) | applied (landing 2) |
+| yield within 45 + dot_pos_of_leash | merged: **yield closeness within turn fraction by squared gap bound** (settings: quarter turn, eighth turn) | applied (landing 2) |
+| yield bound by discriminant (and its above and stretch forms) | merged: **yield discriminant sign of quadratic** (settings: has a root, never negative, on the stretches of a composition) | applied (landing 2) |
+| turn | dropped; its proofs use composition directly | applied (landing 3) |
+| no_twist | dropped as a move; kept in the docs as an example of regroup and swap | applied (landing 3) |
+| blend | split: the definition **interpolate linearly** and **yield neighbouring interpolation steps within eighth turn** | applied (landing 3) |
+| yield rising falling area at most corner box | dropped; the corner height becomes a field of `RisingFalling`, read by its uses | applied (landing 3) |
+| yield power times exp area by parts | generalized to **yield area by parts** (any rising curve times any falling curve; t^s times e^(−t) a named setting) | applied (landing 4) |
+| power substitution | generalized to the substitution t = u^q for any curve; the Gamma version becomes a use | applied (landing 5) |
+
+## Naming pass, Dec 14, 2026: standard terms
+
+Brennan asked for it on a call after round 2 (Dec 14, 2026): "let's do another pass over the name ... make sure that
+the language is uh, industry standard"; "include the um, graphics um, libraries and other engineering disciplines as
+well, not just fields of math"; "include computer science in ... the list disciplines we would translate to"; "I can
+see physics being a big one. Yes." Every move and field name was checked against the standard term in mathematics
+(and Mathlib), computer science, graphics, physics and engineering, and twelve renames were proposed. He picked
+"All of them" (Dec 14, 2026). Applied on main, with the lemmas that carry each name. Each renamed move's doc comment
+now has a "Standard terms" line (the term in each discipline) and a "Was" line with the old name.
+
+| Was | Now |
+|---|---|
+| yield equal turn counts by pointwise closeness within quarter turn | yield equal winding numbers by pointwise closeness within quarter turn |
+| yield turn count of loop raised to power equal power times turn count | yield winding number of loop raised to power equal power times winding number |
+| yield turn count of constant loop equal zero | yield winding number of constant loop equal zero |
+| yield turn count of product equal sum of turn counts | yield winding number of product equal sum of winding numbers |
+| yield composition equal reversed composition shifted by cross product | yield commutator equal translation by cross product |
+| yield floor box sum at most ceiling box sum | yield lower box sum at most upper box sum |
+| yield number curve area between floor and ceiling box sums | yield number curve area between lower and upper box sums |
+| yield floor by reverse triangle | yield lower bound by reverse triangle |
+| yield floor of limit by every upper bracket end | yield lower bound of limit by every upper bracket end |
+| yield bound of limit by every lower bracket end | yield upper bound of limit by every lower bracket end |
+| yield chance range | yield probabilistic sum stays in unit interval |
+| yield chain equals absorbing element iff some piece does | yield zero product property of chain |
+| yield shared hole witness pair | yield collision witness pair |
+| yield prime divides combination count | yield prime divides binomial coefficient |
+| yield stretch of composition equal product of stretches | yield slope of composition equal product of slopes |
+| view as composed lines | view as composed affine maps |
+| yield equal chains by equal lines | yield equal chains by equal affine maps |
+| yield equal numbers by equal lines | yield equal numbers by equal affine maps |
+| yield lines commute iff cross product is zero | yield affine maps commute iff cross product is zero |
+| yield line of composition power equal iterated line | yield affine map of composition power equal iterated affine map |
+| view as canonical composition form | view as composition normal form |
+| yield squared size of sum at most square of summed size bounds | yield squared norm of sum at most square of summed norm bounds |
+| view as mirrored | view as reflected |
+| view as line | view as affine map |
+| the field `Aff.stretch` | the field `Aff.slope` |
 
 ## What to look at
 

@@ -43,14 +43,14 @@ section Semiring
 variable {R : Type} [CommSemiring R]
 
 /-- **yield link factor** (candidate): every link of a chain carries its stretch into the chain's stretch as a factor.
-    The chain is a fold, its stretch is the product of the links' stretches (`stretch_compose`), so each link's
+    The chain is a fold, its stretch is the product of the links' stretches (`yield_slope_of_composition_equal_product_of_slopes_of_numbers`), so each link's
     stretch divides it. On any dial, over any commutative semiring.
     Not an RCL move: the move yield link factor was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.dvd_prod`. -/
 theorem link_stretch_dvd_chain_stretch (k : R) : ∀ (l : List R) (a : R), a ∈ l → ∃ c, 1 + k * chain k l = (1 + k * a) * c
   | [], _, h => nomatch h
   | b :: l, a, h => by
     show ∃ c, 1 + k * circK k b (chain k l) = (1 + k * a) * c
-    rw [stretch_compose]
+    rw [yield_slope_of_composition_equal_product_of_slopes_of_numbers]
     cases List.mem_cons.mp h with
     | inl hab => subst hab; exact ⟨_, rfl⟩
     | inr hal =>
@@ -79,7 +79,7 @@ Mathlib: `Nat.find`, `Nat.find_min`. -/
 theorem yield_minimum_witness {P : Nat → Prop} (h : ∃ n, P n) : ∃ m, P m ∧ ∀ k, k < m → ¬ P k := by
   apply Classical.byContradiction; intro hno
   obtain ⟨n, hn⟩ := h
-  exact descent (P := P) (fun n hP => Classical.byContradiction fun hs =>
+  exact Moves.Missing.yield_property_holds_nowhere_by_descent_along_well_founded_order_of_whole_numbers (P := P) (fun n hP => Classical.byContradiction fun hs =>
     hno ⟨n, hP, fun k hk hPk => hs ⟨k, hk, hPk⟩⟩) n hn
 
 /-- **yield zero crossing witness** (was yield crossing, was bisect; renamed and rebuilt on yield minimum witness,
@@ -113,7 +113,7 @@ theorem yield_prime_factor {N : Nat} (hN : 2 ≤ N) : ∃ p, IsPrime p ∧ p ∣
     all, yet N is one. 9 lines against the 4 above (plus the 4 of `yield_minimum_witness`, a reusable move). -/
 theorem yield_prime_factor_descent {N : Nat} (hN : 2 ≤ N) : ∃ p, IsPrime p ∧ p ∣ N := by
   apply Classical.byContradiction; intro hno
-  refine descent (P := fun d => 2 ≤ d ∧ d ∣ N) (fun d ⟨hd, hdN⟩ => ?_) N ⟨hN, Nat.dvd_refl N⟩
+  refine Moves.Missing.yield_property_holds_nowhere_by_descent_along_well_founded_order_of_whole_numbers (P := fun d => 2 ≤ d ∧ d ∣ N) (fun d ⟨hd, hdN⟩ => ?_) N ⟨hN, Nat.dvd_refl N⟩
   have hnp : ¬ ∀ e, e ∣ d → e = 1 ∨ e = d := fun hall => hno ⟨d, ⟨hd, hall⟩, hdN⟩
   apply Classical.byContradiction; intro hsm
   apply hnp; intro e hed

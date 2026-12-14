@@ -87,14 +87,14 @@ def pi : Bracket where
     have h3 : 0 ≤ ε * (3 * (N : Rat) + 1) := yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hε) (by grind)
     grind
 
-/-- π to four places, 3.1415 ≤ π ≤ 3.1416, by yield floor and yield bound of limit by every lower bracket end. -/
+/-- π to four places, 3.1415 ≤ π ≤ 3.1416, by yield floor and yield upper bound of limit by every lower bracket end. -/
 theorem pi_four_places : ofRat (31415 / 10000) ≤ pi ∧ pi ≤ ofRat (31416 / 10000) := by
   constructor
-  · apply yield_floor_of_limit_by_every_upper_bracket_end
+  · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
     have hs : (31415 / 10000 : Rat) ≤ pi.lo 2 := by show (31415 / 10000 : Rat) ≤ machinLo 2; decide +kernel
     exact Rat.le_trans hs (pi.lo_le_hi_any 2 m)
-  · apply yield_bound_of_limit_by_every_lower_bracket_end
+  · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
     have hu : pi.hi 2 ≤ (31416 / 10000 : Rat) := by show machinHi 2 ≤ (31416 / 10000 : Rat); decide +kernel
     exact Rat.le_trans (pi.lo_le_hi_any m 2) hu
@@ -105,10 +105,10 @@ theorem pi_fifty_places :
     pi ≤ ofRat (314159265358979323846264338327950288419716939937511 / 10 ^ 50) := by
   obtain ⟨hl, hh⟩ := machin_50_digits
   constructor
-  · apply yield_floor_of_limit_by_every_upper_bracket_end
+  · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
     exact Rat.le_trans (yield_weak_bound_from_strict_bound hl) (pi.lo_le_hi_any 22 m)
-  · apply yield_bound_of_limit_by_every_lower_bracket_end
+  · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
     exact Rat.le_trans (pi.lo_le_hi_any m 22) (yield_weak_bound_from_strict_bound hh)
 
@@ -118,25 +118,25 @@ theorem cos_changes_sign_beside_half_pi :
     ofRat (1 / 1000000) ≤ cos (15707 / 10000) ∧ cos (15708 / 10000) ≤ ofRat (-1 / 1000000) ∧
     ofRat (2 * (15707 / 10000)) ≤ pi ∧ pi ≤ ofRat (2 * (15708 / 10000)) := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · apply yield_floor_of_limit_by_every_upper_bracket_end
+  · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
     have hs : (1 / 1000000 : Rat) ≤ altSum (cosTerm (15707 / 10000)) (2 * cosStart (15707 / 10000) + 2 * 5) := by
       decide +kernel
     have := (cos (15707 / 10000)).lo_le_hi_any 5 m
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_lo] at this
     exact Rat.le_trans hs this
-  · apply yield_bound_of_limit_by_every_lower_bracket_end
+  · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
     have hu : altSum (cosTerm (15708 / 10000)) (2 * cosStart (15708 / 10000) + (2 * 5 + 1)) ≤ (-1 / 1000000 : Rat) := by
       decide +kernel
     have := (cos (15708 / 10000)).lo_le_hi_any m 5
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_hi] at this
     exact Rat.le_trans this hu
-  · apply yield_floor_of_limit_by_every_upper_bracket_end
+  · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
     have hs : (2 * (15707 / 10000) : Rat) ≤ pi.lo 2 := by show (2 * (15707 / 10000) : Rat) ≤ machinLo 2; decide +kernel
     exact Rat.le_trans hs (pi.lo_le_hi_any 2 m)
-  · apply yield_bound_of_limit_by_every_lower_bracket_end
+  · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
     have hu : pi.hi 2 ≤ (2 * (15708 / 10000) : Rat) := by show machinHi 2 ≤ (2 * (15708 / 10000) : Rat); decide +kernel
     exact Rat.le_trans (pi.lo_le_hi_any m 2) hu

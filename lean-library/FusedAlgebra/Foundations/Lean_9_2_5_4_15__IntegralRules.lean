@@ -49,7 +49,8 @@ theorem area_independent_of_slope_bound {f : Rat → Rat} {a b L L' : Rat} (hab 
     ⟨leftSum f a b n, leftSum f a b n, area_holds_leftSum hab hL hf n, area_holds_leftSum hab hL' hf' n,
       by grind, by grind⟩
 
-/-- **yield equal area of sum and sum of areas** (candidate move).
+/-- **The fraction-curve setting of yield equal area of sum and sum of areas** (the move itself, for curves whose
+    heights are numbers, is `NumberCurveRules.yield_equal_area_of_sum_and_sum_of_areas`) (Brennan's move review, Dec 14, 2026: "Merge them").
 
     Plain words: the area under f + g is the area under f plus the area under g.
 
@@ -58,7 +59,7 @@ theorem area_independent_of_slope_bound {f : Rat → Rat} {a b L L' : Rat} (hab 
 
     Familiar name: the integral is additive (linearity). Mathlib: `intervalIntegral.integral_add`.
     Example: x + x² from 0 to 1 has area 1/2 + 1/3. -/
-theorem yield_equal_area_of_sum_and_sum_of_areas {f g : Rat → Rat} {a b Lf Lg L : Rat} (hab : a ≤ b) (hLf : 0 ≤ Lf) (hLg : 0 ≤ Lg) (hL : 0 ≤ L)
+theorem yield_equal_area_of_sum_and_sum_of_areas_of_fraction_curves {f g : Rat → Rat} {a b Lf Lg L : Rat} (hab : a ≤ b) (hLf : 0 ≤ Lf) (hLg : 0 ≤ Lg) (hL : 0 ≤ L)
     (hf : SlopeBound f a b Lf) (hg : SlopeBound g a b Lg) (hfg : SlopeBound (fun x => f x + g x) a b L) :
     areaUnder (fun x => f x + g x) a b L hab hL hfg ≈ add (areaUnder f a b Lf hab hLf hf) (areaUnder g a b Lg hab hLg hg) :=
   yield_equal_by_close_points_at_every_step _ _ fun n _ _ =>
@@ -66,7 +67,9 @@ theorem yield_equal_area_of_sum_and_sum_of_areas {f g : Rat → Rat} {a b Lf Lg 
       leftSum_add f g a b n ▸ area_holds_leftSum hab hL hfg n,
       add_holds (area_holds_leftSum hab hLf hf n) (area_holds_leftSum hab hLg hg n), by grind, by grind⟩
 
-/-- **yield equal area of scaled curve and scaled area** (candidate move).
+/-- **The fraction-curve setting of yield equal area of scaled curve and scaled area** (the move itself, for curves
+    whose heights are numbers, is `NumberCurveRules.yield_equal_area_of_scaled_curve_and_scaled_area`)
+    (Brennan's move review, Dec 14, 2026: "Merge all three").
 
     Plain words: stretch a curve's height by c and its area stretches by c (and flips sign when c is negative).
 
@@ -74,7 +77,7 @@ theorem yield_equal_area_of_sum_and_sum_of_areas {f g : Rat → Rat} {a b Lf Lg 
 
     Familiar name: constants come out of the integral. Mathlib: `intervalIntegral.integral_const_mul`.
     Example: 3x from 0 to 1 has area 3 · 1/2. -/
-theorem yield_equal_area_of_scaled_curve_and_scaled_area {f : Rat → Rat} {a b L L' : Rat} (c : Rat) (hab : a ≤ b) (hL : 0 ≤ L) (hL' : 0 ≤ L')
+theorem yield_equal_area_of_scaled_curve_and_scaled_area_of_fraction_curve {f : Rat → Rat} {a b L L' : Rat} (c : Rat) (hab : a ≤ b) (hL : 0 ≤ L) (hL' : 0 ≤ L')
     (hf : SlopeBound f a b L) (hcf : SlopeBound (fun x => c * f x) a b L') :
     areaUnder (fun x => c * f x) a b L' hab hL' hcf ≈ scale c (areaUnder f a b L hab hL hf) :=
   yield_equal_by_close_points_at_every_step _ _ fun n _ _ =>
@@ -82,7 +85,8 @@ theorem yield_equal_area_of_scaled_curve_and_scaled_area {f : Rat → Rat} {a b 
       leftSum_scale c f a b n ▸ area_holds_leftSum hab hL' hcf n,
       scale_holds c (area_holds_leftSum hab hL hf n), by grind, by grind⟩
 
-/-- **yield area monotone in curve** (candidate move).
+/-- **The fraction-curve setting of yield area monotone in curve** (the move itself, for curves whose heights are
+    numbers, is `NumberCurveRules.yield_area_monotone_in_curve`) (Brennan's move review, Dec 14, 2026).
 
     Plain words: a curve that is never above another has no more area under it.
 
@@ -90,7 +94,7 @@ theorem yield_equal_area_of_scaled_curve_and_scaled_area {f : Rat → Rat} {a b 
 
     Familiar name: the integral keeps order (monotonicity). Mathlib: `intervalIntegral.integral_mono_on`.
     Example: x² ≤ x on [0, 1], so 1/3 ≤ 1/2. -/
-theorem yield_area_monotone_in_curve {f g : Rat → Rat} {a b Lf Lg : Rat} (hab : a ≤ b) (hLf : 0 ≤ Lf) (hLg : 0 ≤ Lg)
+theorem yield_area_monotone_in_curve_of_fraction_curves {f g : Rat → Rat} {a b Lf Lg : Rat} (hab : a ≤ b) (hLf : 0 ≤ Lf) (hLg : 0 ≤ Lg)
     (hf : SlopeBound f a b Lf) (hg : SlopeBound g a b Lg) (hle : ∀ x, a ≤ x → x ≤ b → f x ≤ g x) :
     areaUnder f a b Lf hab hLf hf ≤ areaUnder g a b Lg hab hLg hg := by
   intro n
@@ -280,7 +284,9 @@ theorem exists_common_grid (r s : Rat) (hr : 0 ≤ r) (hs : 0 ≤ s) :
   · push_cast; rw [toNat_cast r hr, ← num_den r]; grind
   · push_cast; rw [toNat_cast s hs, ← num_den s]; grind
 
-/-- **yield equal area and sum of areas split at point** (candidate move).
+/-- **The fraction-curve setting of yield equal area and sum of areas split at point** (the move itself, for curves
+    whose heights are numbers, is `NumberCurveRules.yield_equal_area_and_sum_of_areas_split_at_point`)
+    (Brennan's move review, Dec 14, 2026).
 
     Plain words: the area from a to c is the area from a to b plus the area from b to c, for any b in between.
     Picture: a and b and c are fractions, so one grid of equal boxes has a box edge exactly at b; on that grid the
@@ -292,7 +298,7 @@ theorem exists_common_grid (r s : Rat) (hr : 0 ≤ r) (hs : 0 ≤ s) :
     Familiar name: the integral is additive over adjacent intervals. Mathlib:
     `intervalIntegral.integral_add_adjacent_intervals`.
     Example: the area under x from 0 to 1 is the area from 0 to 1/3 plus the area from 1/3 to 1. -/
-theorem yield_equal_area_and_sum_of_areas_split_at_point {f : Rat → Rat} {a b c L : Rat} (hab : a ≤ b) (hbc : b ≤ c) (hL : 0 ≤ L)
+theorem yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve {f : Rat → Rat} {a b c L : Rat} (hab : a ≤ b) (hbc : b ≤ c) (hL : 0 ≤ L)
     (hf : SlopeBound f a c L) :
     areaUnder f a c L (Rat.le_trans hab hbc) hL hf ≈
       add (areaUnder f a b L hab hL (slopeBound_left hf hbc)) (areaUnder f b c L hbc hL (slopeBound_right hf hab)) := by

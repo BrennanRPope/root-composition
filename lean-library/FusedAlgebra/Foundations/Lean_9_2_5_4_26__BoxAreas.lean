@@ -8,7 +8,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_23__GammaSameFraction
 Brennan, Dec 14, 2026: "Yes, build those" (negative powers, then Γ written as an integral over t). The t-form of Γ
 has heights that are numbers (brackets), not fractions, so the left sums of page 9.2.5.4.14 can't see them. Here the
 area is set by honest boxes: a **floor** on a piece [x, y] is a fraction at or below every height there, a
-**ceiling** one at or above. The merge (`yield_floor_box_sum_at_most_ceiling_box_sum`) says any floor sum is at most
+**ceiling** one at or above. The merge (`yield_lower_box_sum_at_most_upper_box_sum`) says any floor sum is at most
 any ceiling sum, however the two cut [a, b]. When the halving grids' floor and ceiling sums close in, they pin one
 number, the area (`BoxHeights.area`); any honest floor sum is below it, any ceiling sum above, and the squeeze move
 (`yield_equal_area_of_box_heights_by_squeeze`) reads it off. Same heights, same area.
@@ -97,7 +97,7 @@ theorem pieceSum_flat {P : Rat → Rat → Rat → Prop} : ∀ (L : List (Rat ×
     have := pieceSum_flat rest p hL.2.2.2.2.2.2 he
     simp only [pieceSum]; grind
 
-/-- The two-list walk behind `yield_floor_box_sum_at_most_ceiling_box_sum`. -/
+/-- The two-list walk behind `yield_lower_box_sum_at_most_upper_box_sum`. -/
 theorem floor_sum_le_ceiling_sum (H : Heights a b) : ∀ (N : Nat) (L U : List (Rat × Rat × Rat × Rat)) (s : Rat),
     L.length + U.length ≤ N → Pieces a b (IsFloorOn H) s L → Pieces a b (IsCeilingOn H) s U →
     pieceEnd s L = pieceEnd s U → pieceSum s L ≤ pieceSum s U := by
@@ -153,7 +153,7 @@ theorem floor_sum_le_ceiling_sum (H : Heights a b) : ∀ (N : Nat) (L U : List (
           simp only [pieceSum] at this ⊢
           grind
 
-/-- **yield floor box sum at most ceiling box sum** (candidate move, query level).
+/-- **yield lower box sum at most upper box sum** (candidate move, query level).
 
     Layman's: cut [a, b] into boxes one way and put under each box a height that is never above the curve there; cut it
     any other way and put over each box a height that is never below the curve. The first total area is at most the
@@ -163,8 +163,10 @@ theorem floor_sum_le_ceiling_sum (H : Heights a b) : ∀ (N : Nat) (L U : List (
     point, pieceSum L ≤ pieceSum U. Proof: walk both lists from the left; cut the longer first box where the shorter
     one ends (the area is the same), compare the two first boxes (they touch, so floor ≤ ceiling), and go on.
     Familiar name: every lower Darboux sum is at most every upper Darboux sum (common refinement). Mathlib: no single
-    lemma; `MeasureTheory` builds the integral another way. -/
-theorem yield_floor_box_sum_at_most_ceiling_box_sum (H : Heights a b) {L U : List (Rat × Rat × Rat × Rat)} {s : Rat}
+    lemma; `MeasureTheory` builds the integral another way.
+    Standard terms: lower and upper Darboux sums (analysis; Mathlib `BoxIntegral`); left and right Riemann sums, interval bounds (numerical computing).
+    Was: yield floor box sum at most ceiling box sum (naming pass, Dec 14, 2026: "All of them"). -/
+theorem yield_lower_box_sum_at_most_upper_box_sum (H : Heights a b) {L U : List (Rat × Rat × Rat × Rat)} {s : Rat}
     (hL : Pieces a b (IsFloorOn H) s L) (hU : Pieces a b (IsCeilingOn H) s U) (he : pieceEnd s L = pieceEnd s U) :
     pieceSum s L ≤ pieceSum s U :=
   floor_sum_le_ceiling_sum H _ L U s (Nat.le_refl _) hL hU he
@@ -290,13 +292,13 @@ def cutHi (i : Nat) : Rat := gridSum a b (B.ceiling (diagonalPair i).2) (diagona
 theorem floor_sum_le_grid_ceiling {L : List (Rat × Rat × Rat × Rat)} (hL : Pieces a b (IsFloorOn B.height) a L)
     (he : pieceEnd a L = b) (n m : Nat) : pieceSum a L ≤ gridSum a b (B.ceiling m) n := by
   rw [gridSum_eq_pieceSum]
-  exact yield_floor_box_sum_at_most_ceiling_box_sum B.height hL
+  exact yield_lower_box_sum_at_most_upper_box_sum B.height hL
     (gridPieces_ok' B.le n _ _ (fun x y h1 h2 h3 => B.ceiling_ok m x y h1 h2 h3)) (by rw [he, gridPieces_end'])
 
 theorem grid_floor_le_ceiling_sum {U : List (Rat × Rat × Rat × Rat)} (hU : Pieces a b (IsCeilingOn B.height) a U)
     (he : pieceEnd a U = b) (n m : Nat) : gridSum a b (B.floor m) n ≤ pieceSum a U := by
   rw [gridSum_eq_pieceSum]
-  exact yield_floor_box_sum_at_most_ceiling_box_sum B.height
+  exact yield_lower_box_sum_at_most_upper_box_sum B.height
     (gridPieces_ok' B.le n _ _ (fun x y h1 h2 h3 => B.floor_ok m x y h1 h2 h3)) hU (by rw [he, gridPieces_end'])
 
 theorem grid_floor_le_grid_ceiling (n m n' m' : Nat) : gridSum a b (B.floor m) n ≤ gridSum a b (B.ceiling m') n' := by
@@ -463,6 +465,14 @@ structure RisingFalling (a b : Rat) where
   falling_nonneg : ∀ t ht, ofRat 0 ≤ falling t ht
   rises : ∀ x y hx hy, x ≤ y → rising x hx ≤ rising y hy
   falls : ∀ x y hx hy, x ≤ y → falling y hy ≤ falling x hx
+  /-- **The corner height** (a field; Brennan's move review, Dec 14, 2026: "Make it a field"; it replaces the move
+      yield rising falling area at most corner box). Every height is at most the rising part at the right end times
+      the falling part at the left end: the corner of the box the hill fits under. Filled in from the fields above,
+      so a new rising-times-falling height carries it for free. -/
+  height_at_most_corner : ∀ t ht, mul (rising t ht) (falling t ht) ≤
+      mul (rising b ⟨le, Rat.le_refl⟩) (falling a ⟨Rat.le_refl, le⟩) :=
+    fun t ht => bracket_mul_le_mul_of_nonneg (rising_nonneg t ht) (falling_nonneg t ht)
+      (rises t b ht ⟨le, Rat.le_refl⟩ ht.2) (falls a t ⟨Rat.le_refl, le⟩ ht ht.1)
 
 namespace RisingFalling
 

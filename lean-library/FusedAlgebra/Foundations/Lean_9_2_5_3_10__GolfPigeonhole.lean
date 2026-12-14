@@ -18,12 +18,14 @@
 
 namespace Moves.ProofGolf.Pigeonhole
 
-/-- **yield shared hole witness pair** (candidate): more pigeons than holes, so two different pigeons land in one hole.
+/-- **yield collision witness pair** (candidate): more pigeons than holes, so two different pigeons land in one hole.
     Witness: hands back an object, for an example or a counterexample; see "What a witness is for" on page 9.2.5.
     Plain words: Put more pigeons than holes and two different pigeons share a hole; you get the pair back.
     Formal: for a duplicate-free list P and f with f p < n for p in P, and n < P.length: ∃ p q ∈ P, p ≠ q ∧ f p = f q.
-Mathlib: `Finset.exists_ne_map_eq_of_card_lt_of_maps_to`. -/
-theorem yield_shared_hole_witness_pair {α : Type} [DecidableEq α] {P : List α} (hP : P.Nodup) {n : Nat} (f : α → Nat)
+Mathlib: `Finset.exists_ne_map_eq_of_card_lt_of_maps_to`.
+    Standard terms: pigeonhole principle (combinatorics; Mathlib `Finset.exists_ne_map_eq_of_card_lt_of_maps_to`); hash collision (computer science).
+    Was: yield shared hole witness pair (naming pass, Dec 14, 2026: "All of them"). -/
+theorem yield_collision_witness_pair {α : Type} [DecidableEq α] {P : List α} (hP : P.Nodup) {n : Nat} (f : α → Nat)
     (hf : ∀ p ∈ P, f p < n) (hmore : n < P.length) : ∃ p ∈ P, ∃ q ∈ P, p ≠ q ∧ f p = f q := by
   refine Classical.byContradiction fun hno => absurd (List.Nodup.length_le_of_subset (l₁ := P.map f) (l₂ := List.range n) ?_ ?_) ?_
   · exact List.pairwise_map.2 (hP.imp_of_mem fun hp hq hpq e => hno ⟨_, hp, _, hq, hpq, e⟩)
@@ -34,7 +36,7 @@ theorem yield_shared_hole_witness_pair {α : Type} [DecidableEq α] {P : List α
     column, so they differ by a multiple of n. -/
 theorem two_share_a_column {P : List Nat} (hP : P.Nodup) {n : Nat} (hn : 0 < n) (hlen : P.length = n + 1) :
     ∃ p ∈ P, ∃ q ∈ P, p ≠ q ∧ p % n = q % n :=
-  yield_shared_hole_witness_pair hP (· % n) (fun p _ => Nat.mod_lt p hn) (by omega)
+  yield_collision_witness_pair hP (· % n) (fun p _ => Nat.mod_lt p hn) (by omega)
 
 /-! ## Examples -/
 

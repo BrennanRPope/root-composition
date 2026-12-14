@@ -1,0 +1,479 @@
+/-
+# Area by substitution, and the angle area from 0 to 1 is π/4 (9.2.5.4.36)
+
+  Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_36__area-by-substitution/
+
+  Brennan (Dec 14, 2026): "Start Γ(1/2)² = π", then "Start it". Step 2 of 5: the area under 1/(1 + s²) from 0 to 1
+  is π/4.
+
+  The picture: bend the s-line by a map g, so a short piece [u, u + w] lands on [g u, g(u + w)], about g'(u)·w long.
+  The area over the bent pieces, height f(g u) times length g'(u)·w, adds up to the area under f(g u)·g'(u) over
+  the straight line (the move yield equal area by substitution). For the angle rate 1/(1 + s²) and the turn
+  g(u) = (u + c)/(1 − c·u) (adding the angle of 1 + ic), f(g u)·g'(u) is 1/(1 + u²) again, exactly: turning keeps
+  the angle area. Three turns give Machin's identity on areas, A(1) + A(1/239) = 4·A(1/5), and with step 1
+  (A(x) = Gregory's sum) that is π/4, Machin's own brackets for π.
+
+  Known math: integration by substitution (Leibniz); arctan addition; Machin 1706. Mathlib:
+  `intervalIntegral.integral_comp_mul_deriv`, `Real.arctan_add`. Core Lean only, no `sorry`.
+-/
+
+import FusedAlgebra.Foundations.Lean_9_2_5_4_35__AngleArea
+import FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas
+
+namespace Moves.Limits.AreaBySubstitution
+
+open Moves.Limits Moves.Limits.Bracket Moves.Limits.Integral Moves.Limits.IntegralRules Moves.Limits.GregoryAngle
+open Moves.Limits.AngleArea PiCircle Moves Moves.Limits.PiNumber CircleOp.E Moves.Limits.SeriesProduct
+open Moves.Limits.BoxAreas Moves.Limits.GammaFractions
+
+/-! ## Areas near a box sum over uneven boxes -/
+
+/-- The area does not depend on how its ends are written. -/
+theorem area_ends_congr {f : Rat → Rat} {a a' b b' L : Rat} (ha : a = a') (hb : b = b') (hab : a ≤ b) (hab' : a' ≤ b')
+    (hL : 0 ≤ L) (hf : SlopeBound f a b L) (hf' : SlopeBound f a' b' L) :
+    areaUnder f a b L hab hL hf = areaUnder f a' b' L hab' hL hf' := by
+  subst ha hb; rfl
+
+/-- One box: the area over [x, y] is f(x)·(y − x) up to L(y − x)²/2, at every step. -/
+theorem area_near_one_box {f : Rat → Rat} {x y L : Rat} (hxy : x ≤ y) (hL : 0 ≤ L) (hf : SlopeBound f x y L) :
+    ofRat (f x * (y - x) - L * (y - x) * (y - x) / 2) ≤ areaUnder f x y L hxy hL hf ∧
+      areaUnder f x y L hxy hL hf ≤ ofRat (f x * (y - x) + L * (y - x) * (y - x) / 2) := by
+  have e0 : leftSum f x y 0 = f x * (y - x) := by
+    simp [leftSum, boxCount, boxPoint, boxWidth, rsum]; grind
+  have eb : errBar x y L 0 = L * (y - x) * (y - x) / 2 := by simp [errBar, boxWidth]
+  constructor
+  · intro n
+    have h1 := (areaUnder f x y L hxy hL hf).lo_mono (Nat.zero_le n)
+    have h2 := (areaUnder f x y L hxy hL hf).lo_le_hi n
+    simp only [areaUnder, ofRat] at h1 h2 ⊢
+    rw [e0, eb] at h1; grind
+  · intro n
+    have h1 := (areaUnder f x y L hxy hL hf).hi_anti (Nat.zero_le n)
+    have h2 := (areaUnder f x y L hxy hL hf).lo_le_hi n
+    simp only [areaUnder, ofRat] at h1 h2 ⊢
+    rw [e0, eb] at h1; grind
+
+/-- The sum of heights times lengths over uneven boxes v₀ ≤ v₁ ≤ …. -/
+def unevenSum (f : Rat → Rat) (v : Nat → Rat) (k : Nat) : Rat := rsum (fun j => f (v j) * (v (j + 1) - v j)) k
+
+/-- Its error budget: L/2 times the sum of squared box lengths. -/
+def unevenErr (L : Rat) (v : Nat → Rat) (k : Nat) : Rat := rsum (fun j => L * (v (j + 1) - v j) * (v (j + 1) - v j) / 2) k
+
+theorem chain_le {v : Nat → Rat} {K : Nat} (hv : ∀ j, j < K → v j ≤ v (j + 1)) :
+    ∀ k, k ≤ K → v 0 ≤ v k ∧ v k ≤ v K := by
+  have up : ∀ k, k ≤ K → v 0 ≤ v k := by
+    intro k; induction k with
+    | zero => intro _; exact Rat.le_refl
+    | succ k ih => intro hk; exact Rat.le_trans (ih (by omega)) (hv k (by omega))
+  have down : ∀ d k, k + d = K → v k ≤ v K := by
+    intro d; induction d with
+    | zero => intro k hk; rw [show k = K by omega]; exact Rat.le_refl
+    | succ d ih => intro k hk; exact Rat.le_trans (hv k (by omega)) (ih (k + 1) (by omega))
+  intro k hk; exact ⟨up k hk, down (K - k) k (by omega)⟩
+
+/-- **Uneven boxes.** The area over [v₀, v_k] is the uneven box sum up to the error budget. -/
+theorem area_near_uneven_sum {f : Rat → Rat} {v : Nat → Rat} {L : Rat} {K : Nat} (hL : 0 ≤ L)
+    (hv : ∀ j, j < K → v j ≤ v (j + 1)) :
+    ∀ k, k ≤ K → ∀ (hk : v 0 ≤ v k) (hf : SlopeBound f (v 0) (v k) L),
+      ofRat (unevenSum f v k - unevenErr L v k) ≤ areaUnder f (v 0) (v k) L hk hL hf ∧
+        areaUnder f (v 0) (v k) L hk hL hf ≤ ofRat (unevenSum f v k + unevenErr L v k) := by
+  intro k
+  induction k with
+  | zero =>
+    intro _ hk hf
+    have := area_near_one_box (f := f) (x := v 0) (y := v 0) hk hL hf
+    simp only [unevenSum, unevenErr, rsum]
+    have e1 : f (v 0) * (v 0 - v 0) - L * (v 0 - v 0) * (v 0 - v 0) / 2 = 0 - 0 := by grind
+    have e2 : f (v 0) * (v 0 - v 0) + L * (v 0 - v 0) * (v 0 - v 0) / 2 = 0 + 0 := by grind
+    rw [e1, e2] at this; exact this
+  | succ k ih =>
+    intro hK hk hf
+    have h0k := (chain_le hv k (by omega)).1
+    have hkk := hv k (by omega)
+    have split := yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve h0k hkk hL hf
+    obtain ⟨i1, i2⟩ := ih (by omega) h0k (slopeBound_left hf hkk)
+    obtain ⟨b1, b2⟩ := area_near_one_box (f := f) hkk hL (slopeBound_right hf h0k)
+    have eS : unevenSum f v (k + 1) = unevenSum f v k + f (v k) * (v (k + 1) - v k) := by
+      simp [unevenSum, rsum]
+    have eE : unevenErr L v (k + 1) = unevenErr L v k + L * (v (k + 1) - v k) * (v (k + 1) - v k) / 2 := by
+      simp [unevenErr, rsum]
+    constructor
+    · have s1 := add_le_add i1 b1
+      have s0 := (add_ofRat (unevenSum f v k - unevenErr L v k)
+        (f (v k) * (v (k + 1) - v k) - L * (v (k + 1) - v k) * (v (k + 1) - v k) / 2)).2
+      have := le_trans s0 s1
+      have := le_of_equal_le (equal_refl _) (equal_symm split) this
+      rw [eS, eE]
+      have e : unevenSum f v k + f (v k) * (v (k + 1) - v k) - (unevenErr L v k + L * (v (k + 1) - v k) * (v (k + 1) - v k) / 2) =
+          unevenSum f v k - unevenErr L v k + (f (v k) * (v (k + 1) - v k) - L * (v (k + 1) - v k) * (v (k + 1) - v k) / 2) := by grind
+      rw [e]; exact this
+    · have s1 := add_le_add i2 b2
+      have s0 := (add_ofRat (unevenSum f v k + unevenErr L v k)
+        (f (v k) * (v (k + 1) - v k) + L * (v (k + 1) - v k) * (v (k + 1) - v k) / 2)).1
+      have := le_trans s1 s0
+      have := le_of_equal_le (equal_symm split) (equal_refl _) this
+      rw [eS, eE]
+      have e : unevenSum f v k + f (v k) * (v (k + 1) - v k) + (unevenErr L v k + L * (v (k + 1) - v k) * (v (k + 1) - v k) / 2) =
+          unevenSum f v k + unevenErr L v k + (f (v k) * (v (k + 1) - v k) + L * (v (k + 1) - v k) * (v (k + 1) - v k) / 2) := by grind
+      rw [e]; exact this
+
+/-! ## Area by substitution -/
+
+theorem le_of_le_add_every_pos {x y : Rat} (h : ∀ ε : Rat, 0 < ε → x ≤ y + ε) : x ≤ y := by
+  apply Classical.byContradiction; intro hn
+  have := h ((x - y) / 2) (by grind)
+  grind
+
+section Substitution
+
+variable {f g g' h : Rat → Rat} {a b L Lh B G M : Rat}
+
+/-- One step of the substitution: at step m the area of f over [g a, g b] is h's left sum up to C·w. -/
+theorem substitution_near (hab : a ≤ b) (hga : g a ≤ g b) (hL : 0 ≤ L)
+    (hrise : ∀ x y, a ≤ x → x ≤ y → y ≤ b → 0 ≤ g y - g x ∧ g y - g x ≤ G * (y - x))
+    (htaylor : ∀ x y, a ≤ x → x ≤ y → y ≤ b →
+      g y - g x - g' x * (y - x) ≤ M * (y - x) * (y - x) ∧ -(M * (y - x) * (y - x)) ≤ g y - g x - g' x * (y - x))
+    (hbound : ∀ u, a ≤ u → u ≤ b → -B ≤ f (g u) ∧ f (g u) ≤ B)
+    (hh : ∀ u, a ≤ u → u ≤ b → h u = f (g u) * g' u)
+    (hf : SlopeBound f (g a) (g b) L) (m : Nat) :
+    ofRat (leftSum h a b m - (B * M * (b - a) + L * G * (g b - g a) / 2) * boxWidth a b m) ≤
+        areaUnder f (g a) (g b) L hga hL hf ∧
+      areaUnder f (g a) (g b) L hga hL hf ≤
+        ofRat (leftSum h a b m + (B * M * (b - a) + L * G * (g b - g a) / 2) * boxWidth a b m) := by
+  let w := boxWidth a b m
+  let K := boxCount m
+  let v : Nat → Rat := fun j => g (boxPoint a b m j)
+  have hw : 0 ≤ w := boxWidth_nonneg hab m
+  have hKw : w * (K : Rat) = b - a := boxWidth_mul_count a b m
+  have hin : ∀ j, j < K → a ≤ boxPoint a b m j ∧ boxPoint a b m j + w ≤ b := fun j hj => box_inside hab m hj
+  have hstep : ∀ j, j < K → 0 ≤ v (j + 1) - v j ∧ v (j + 1) - v j ≤ G * w := by
+    intro j hj
+    obtain ⟨h1, h2⟩ := hin j hj
+    have := hrise (boxPoint a b m j) (boxPoint a b m j + w) h1 (by grind) h2
+    simp only [v, boxPoint_succ]
+    simp only [show ∀ u z : Rat, u + z - u = z from fun u z => by grind] at this
+    exact this
+  have hv : ∀ j, j < K → v j ≤ v (j + 1) := fun j hj => by have := (hstep j hj).1; grind
+  have e0 : v 0 = g a := by simp [v, boxPoint]; exact congrArg g (by grind)
+  have eK : v K = g b := by simp only [v, K, boxPoint_count]
+  have h0K : v 0 ≤ v K := by rw [e0, eK]; exact hga
+  have hfv : SlopeBound f (v 0) (v K) L := by rw [e0, eK]; exact hf
+  obtain ⟨s1, s2⟩ := area_near_uneven_sum (f := f) hL hv K (Nat.le_refl K) h0K hfv
+  rw [area_ends_congr e0 eK h0K hga hL hfv hf] at s1 s2
+  -- the uneven sum against h's left sum
+  have hdiff : unevenSum f v K - leftSum h a b m =
+      rsum (fun j => f (v j) * (v (j + 1) - v j) - w * h (boxPoint a b m j)) K := by
+    unfold unevenSum leftSum; rw [rsum_sub]
+  have hterm : ∀ j, j < K → f (v j) * (v (j + 1) - v j) - w * h (boxPoint a b m j) ≤ B * (M * w * w) ∧
+      -(B * (M * w * w)) ≤ f (v j) * (v (j + 1) - v j) - w * h (boxPoint a b m j) := by
+    intro j hj
+    obtain ⟨h1, h2⟩ := hin j hj
+    have ht := htaylor (boxPoint a b m j) (boxPoint a b m j + w) h1 (by grind) h2
+    simp only [show ∀ u z : Rat, u + z - u = z from fun u z => by grind] at ht
+    have hb := hbound (boxPoint a b m j) h1 (by grind)
+    have hhj := hh (boxPoint a b m j) h1 (by grind)
+    have e : f (v j) * (v (j + 1) - v j) - w * h (boxPoint a b m j) =
+        f (g (boxPoint a b m j)) * (g (boxPoint a b m j + w) - g (boxPoint a b m j) - g' (boxPoint a b m j) * w) := by
+      simp only [v, boxPoint_succ]; rw [hhj]; grind
+    rw [e]
+    exact (fun hm => ⟨hm.2, hm.1⟩) (mul_within hb ⟨by grind, by grind⟩)
+  have du := rsum_le _ (fun _ => B * (M * w * w)) K (fun j hj => (hterm j hj).1)
+  have dl := rsum_le (fun _ => -(B * (M * w * w))) _ K (fun j hj => (hterm j hj).2)
+  rw [rsum_const] at du dl
+  have eKB : (K : Rat) * (B * (M * w * w)) = B * M * (b - a) * w := by rw [← hKw]; grind
+  -- the error budget
+  have herr : unevenErr L v K ≤ L * G * w / 2 * (v K - v 0) := by
+    have hle := rsum_le (fun j => L * (v (j + 1) - v j) * (v (j + 1) - v j) / 2)
+      (fun j => L * G * w / 2 * (v (j + 1) - v j)) K (by
+        intro j hj
+        obtain ⟨d0, d1⟩ := hstep j hj
+        have := Rat.mul_le_mul_of_nonneg_left (Rat.mul_le_mul_of_nonneg_right d1 d0) hL
+        grind)
+    rw [rsum_mul, rsum_telescope] at hle
+    exact hle
+  have hE0 : 0 ≤ unevenErr L v K := by
+    have := rsum_le (fun _ => (0 : Rat)) (fun j => L * (v (j + 1) - v j) * (v (j + 1) - v j) / 2) K (by
+      intro j hj
+      obtain ⟨d0, _⟩ := hstep j hj
+      have := Rat.mul_nonneg (Rat.mul_nonneg hL d0) d0
+      grind)
+    rw [rsum_const] at this; unfold unevenErr; grind
+  rw [e0, eK] at herr
+  have hS := hdiff
+  constructor
+  · refine le_trans (ofRat_le_ofRat ?_) s1
+    grind
+  · refine le_trans s2 (ofRat_le_ofRat ?_)
+    grind
+
+/-- **Yield equal area by substitution.**
+
+    Plain words: bend the line by a rising map g. A short piece of length w at u lands on a piece about g'(u)·w
+    long at g(u), so the area under f over the bent pieces is the area under f(g u)·g'(u) over the straight ones.
+
+    Formal: for g rising on [a, b] with |g y − g x| ≤ G (y − x) and |g y − g x − g'(x)(y − x)| ≤ M (y − x)², f with
+    slope bound L on [g a, g b] and |f ∘ g| ≤ B on [a, b], and h = (f ∘ g)·g' on [a, b] with a slope bound,
+    returns areaUnder f (g a) (g b) ≈ areaUnder h a b.
+
+    Familiar name: integration by substitution, change of variables (Leibniz). Mathlib:
+    `intervalIntegral.integral_comp_mul_deriv`.
+
+    Standard terms: change of variables (mathematics), reparametrization (geometry, graphics: a curve traced at
+    another speed), pullback of a 1-form (differential geometry), u-substitution (calculus teaching).
+
+    Related: yield equal area by power substitution (page 9.2.5.4.28) does the same for the map u ↦ u^q with
+    Γ-type heights; a candidate to merge into this move as a named setting at the next review.
+
+    Example: `angle_area_keeps_by_turning` (g a turn of the plane). -/
+theorem yield_equal_area_by_substitution (hab : a ≤ b) (hga : g a ≤ g b) (hL : 0 ≤ L) (hLh : 0 ≤ Lh) (hB : 0 ≤ B)
+    (hG : 0 ≤ G) (hM : 0 ≤ M)
+    (hrise : ∀ x y, a ≤ x → x ≤ y → y ≤ b → 0 ≤ g y - g x ∧ g y - g x ≤ G * (y - x))
+    (htaylor : ∀ x y, a ≤ x → x ≤ y → y ≤ b →
+      g y - g x - g' x * (y - x) ≤ M * (y - x) * (y - x) ∧ -(M * (y - x) * (y - x)) ≤ g y - g x - g' x * (y - x))
+    (hbound : ∀ u, a ≤ u → u ≤ b → -B ≤ f (g u) ∧ f (g u) ≤ B)
+    (hh : ∀ u, a ≤ u → u ≤ b → h u = f (g u) * g' u)
+    (hf : SlopeBound f (g a) (g b) L) (hhs : SlopeBound h a b Lh) :
+    areaUnder f (g a) (g b) L hga hL hf ≈ areaUnder h a b Lh hab hLh hhs := by
+  have hC : 0 ≤ B * M * (b - a) + L * G * (g b - g a) / 2 := by
+    have := Rat.mul_nonneg (Rat.mul_nonneg hB hM) (show 0 ≤ b - a by grind)
+    have := Rat.mul_nonneg (Rat.mul_nonneg hL hG) (show 0 ≤ g b - g a by grind)
+    grind
+  have pick : ∀ (n : Nat) (ε : Rat), 0 < ε → ∃ m, n ≤ m ∧
+      (B * M * (b - a) + L * G * (g b - g a) / 2) * boxWidth a b m ≤ ε := by
+    intro n ε hε
+    obtain ⟨m0, hm0⟩ := halving_to_zero (fun j => (B * M * (b - a) + L * G * (g b - g a) / 2) * boxWidth a b j)
+      (fun j => by simp only [boxWidth]; grind) ε hε
+    refine ⟨n + m0, by omega, ?_⟩
+    have := boxWidth_anti hab (show m0 ≤ n + m0 by omega)
+    have := Rat.mul_le_mul_of_nonneg_left this hC
+    grind
+  constructor
+  · intro n
+    apply le_of_le_add_every_pos; intro ε hε
+    obtain ⟨m, hnm, hm⟩ := pick n ε hε
+    have s := (substitution_near hab hga hL hrise htaylor hbound hh hf m).2 n
+    have t := (leftSum_holds hab hLh hhs hnm).2
+    simp only [ofRat] at s; grind
+  · intro n
+    apply le_of_le_add_every_pos; intro ε hε
+    obtain ⟨m, hnm, hm⟩ := pick n ε hε
+    have s := (substitution_near hab hga hL hrise htaylor hbound hh hf m).1 n
+    have t := (leftSum_holds hab hLh hhs hnm).1
+    simp only [ofRat] at s; grind
+
+end Substitution
+
+/-! ## Turning keeps the angle area -/
+
+/-- **The turned slope**: u ↦ (u + c)/(1 − c·u), the slope of the ray to (1, u) turned by the angle of (1, c)
+    (what multiplying 1 + iu by 1 + ic does to the slope). Standard terms: tangent addition formula
+    tan(α + β) = (tan α + tan β)/(1 − tan α tan β); a Möbius (linear fractional) map; in graphics, composing two
+    rotations given by their slopes. -/
+def turnedSlope (c u : Rat) : Rat := (u + c) * (1 - c * u)⁻¹
+
+/-- Its rate: (1 + c²)/(1 − c·u)². -/
+def turnedSlopeRate (c u : Rat) : Rat := (1 + c * c) * ((1 - c * u) * (1 - c * u))⁻¹
+
+theorem inv_mul_self_pos {p : Rat} (hp : 0 < p) : p * p⁻¹ = 1 ∧ 0 < p⁻¹ :=
+  ⟨yield_equal_one_from_product_with_inverse .second _ (by grind), yield_inverse_keeps_sign_above_zero .strict hp⟩
+
+theorem inv_le_of_le {p q : Rat} (hp : 0 < p) (h : p ≤ q) : q⁻¹ ≤ p⁻¹ := by
+  obtain ⟨ip, pp⟩ := inv_mul_self_pos hp
+  obtain ⟨iq, pq⟩ := inv_mul_self_pos (show 0 < q by grind)
+  have := Rat.mul_le_mul_of_nonneg_left h (Rat.mul_nonneg (Rat.le_of_lt pp) (Rat.le_of_lt pq))
+  grind
+
+/-- The angle rate taken through the turn, times the turn's rate, is the angle rate again. -/
+theorem angleRate_turn_mul_turnedSlopeRate {c u : Rat} (hp : 0 < 1 - c * u) :
+    angleRate (turnedSlope c u) * turnedSlopeRate c u = angleRate u := by
+  obtain ⟨iP, pP⟩ := inv_mul_self_pos hp
+  obtain ⟨_, _, iQ⟩ := inv_one_add_sq u
+  obtain ⟨_, _, iX⟩ := inv_one_add_sq (turnedSlope c u)
+  obtain ⟨_, _, iR⟩ := inv_one_add_sq c
+  have e : (1 + turnedSlope c u * turnedSlope c u) * ((1 - c * u) * (1 - c * u)) = (1 + c * c) * (1 + u * u) := by
+    unfold turnedSlope; grind
+  unfold angleRate turnedSlopeRate
+  obtain ⟨iPP, _⟩ := inv_mul_self_pos (Rat.mul_pos hp hp)
+  grind
+
+theorem turn_rise {c x y : Rat} (hx : 0 < 1 - c * x) (hy : 0 < 1 - c * y) :
+    turnedSlope c y - turnedSlope c x = (1 + c * c) * (y - x) * ((1 - c * x)⁻¹ * (1 - c * y)⁻¹) := by
+  obtain ⟨ix, _⟩ := inv_mul_self_pos hx
+  obtain ⟨iy, _⟩ := inv_mul_self_pos hy
+  unfold turnedSlope; grind
+
+theorem turn_taylor {c x y : Rat} (hx : 0 < 1 - c * x) (hy : 0 < 1 - c * y) :
+    turnedSlope c y - turnedSlope c x - turnedSlopeRate c x * (y - x) =
+      c * (1 + c * c) * (y - x) * (y - x) * ((1 - c * x)⁻¹ * (1 - c * x)⁻¹ * (1 - c * y)⁻¹) := by
+  obtain ⟨ix, _⟩ := inv_mul_self_pos hx
+  obtain ⟨iy, _⟩ := inv_mul_self_pos hy
+  obtain ⟨iPP, _⟩ := inv_mul_self_pos (Rat.mul_pos hx hx)
+  unfold turnedSlope turnedSlopeRate; grind
+
+theorem mul_le_mul_of_nonneg {p q P Q : Rat} (hp : 0 ≤ p) (hpP : p ≤ P) (hq : 0 ≤ q) (hqQ : q ≤ Q) : p * q ≤ P * Q := by
+  have := Rat.mul_le_mul_of_nonneg_left hqQ hp
+  have := Rat.mul_le_mul_of_nonneg_right hpP (Rat.le_trans hq hqQ)
+  grind
+
+section Turn
+
+variable {c a b : Rat}
+
+theorem turn_room (hc : 0 ≤ c) (hcb : c * b < 1) {x : Rat} (hx : x ≤ b) :
+    1 - c * b ≤ 1 - c * x ∧ 0 < 1 - c * x := by
+  have := Rat.mul_le_mul_of_nonneg_left hx hc
+  constructor <;> grind
+
+/-- How far the turn can stretch a piece: (1 + c²)/(1 − c·b)². -/
+def turnStretch (c b : Rat) : Rat := (1 + c * c) * ((1 - c * b)⁻¹ * (1 - c * b)⁻¹)
+
+/-- How far the turn can bend: c(1 + c²)/(1 − c·b)³. -/
+def turnBend (c b : Rat) : Rat := c * (1 + c * c) * ((1 - c * b)⁻¹ * (1 - c * b)⁻¹ * (1 - c * b)⁻¹)
+
+theorem inv_room (hc : 0 ≤ c) (hcb : c * b < 1) {x : Rat} (hx : x ≤ b) :
+    0 ≤ (1 - c * x)⁻¹ ∧ (1 - c * x)⁻¹ ≤ (1 - c * b)⁻¹ := by
+  obtain ⟨h1, h2⟩ := turn_room hc hcb hx
+  exact ⟨Rat.le_of_lt (inv_mul_self_pos h2).2, inv_le_of_le (by grind) h1⟩
+
+theorem turn_rise_bound (hc : 0 ≤ c) (hcb : c * b < 1) {x y : Rat} (hxy : x ≤ y) (hy : y ≤ b) :
+    0 ≤ turnedSlope c y - turnedSlope c x ∧ turnedSlope c y - turnedSlope c x ≤ turnStretch c b * (y - x) := by
+  obtain ⟨_, px⟩ := turn_room hc hcb (Rat.le_trans hxy hy)
+  obtain ⟨_, py⟩ := turn_room hc hcb hy
+  obtain ⟨ix0, ix1⟩ := inv_room hc hcb (Rat.le_trans hxy hy)
+  obtain ⟨iy0, iy1⟩ := inv_room hc hcb hy
+  rw [turn_rise px py]
+  have hR : 0 ≤ (1 + c * c) * (y - x) := Rat.mul_nonneg (by have := Rat.mul_nonneg hc hc; grind) (by grind)
+  have hk := mul_le_mul_of_nonneg ix0 ix1 iy0 iy1
+  have hk0 := Rat.mul_nonneg ix0 iy0
+  constructor
+  · exact Rat.mul_nonneg hR hk0
+  · have := Rat.mul_le_mul_of_nonneg_left hk hR
+    unfold turnStretch; grind
+
+theorem turn_taylor_bound (hc : 0 ≤ c) (hcb : c * b < 1) {x y : Rat} (hxy : x ≤ y) (hy : y ≤ b) :
+    turnedSlope c y - turnedSlope c x - turnedSlopeRate c x * (y - x) ≤ turnBend c b * (y - x) * (y - x) ∧
+      -(turnBend c b * (y - x) * (y - x)) ≤ turnedSlope c y - turnedSlope c x - turnedSlopeRate c x * (y - x) := by
+  obtain ⟨_, px⟩ := turn_room hc hcb (Rat.le_trans hxy hy)
+  obtain ⟨_, py⟩ := turn_room hc hcb hy
+  obtain ⟨ix0, ix1⟩ := inv_room hc hcb (Rat.le_trans hxy hy)
+  obtain ⟨iy0, iy1⟩ := inv_room hc hcb hy
+  rw [turn_taylor px py]
+  have hR : 0 ≤ c * (1 + c * c) * (y - x) * (y - x) :=
+    Rat.mul_nonneg (Rat.mul_nonneg (Rat.mul_nonneg hc (by have := Rat.mul_nonneg hc hc; grind)) (by grind)) (by grind)
+  have hk2 := mul_le_mul_of_nonneg ix0 ix1 ix0 ix1
+  have hk := mul_le_mul_of_nonneg (Rat.mul_nonneg ix0 ix0) hk2 iy0 iy1
+  have hk0 := Rat.mul_nonneg (Rat.mul_nonneg ix0 ix0) iy0
+  have hB0 : 0 ≤ c * (1 + c * c) * ((1 - c * b)⁻¹ * (1 - c * b)⁻¹ * (1 - c * b)⁻¹) * (y - x) * (y - x) := by
+    have := Rat.mul_le_mul_of_nonneg_left hk hR
+    have := Rat.mul_nonneg hR hk0
+    grind
+  have := Rat.mul_le_mul_of_nonneg_left hk hR
+  have := Rat.mul_nonneg hR hk0
+  unfold turnBend; constructor <;> grind
+
+theorem turn_nonneg (hc : 0 ≤ c) (ha : 0 ≤ a) (hab : a ≤ b) (hcb : c * b < 1) : 0 ≤ turnedSlope c a := by
+  obtain ⟨_, pa⟩ := turn_room hc hcb hab
+  exact Rat.mul_nonneg (by grind) (Rat.le_of_lt (inv_mul_self_pos pa).2)
+
+theorem turn_le (hc : 0 ≤ c) (hab : a ≤ b) (hcb : c * b < 1) : turnedSlope c a ≤ turnedSlope c b := by
+  have := (turn_rise_bound hc hcb hab Rat.le_refl).1; grind
+
+/-- **Turning keeps the angle area.** The area under 1/(1 + s²) over [turnedSlope c a, turnedSlope c b] equals the area over
+    [a, b]: the turn adds the same angle to both ends, so the angle between them stays. A setting of
+    yield equal area by substitution, with g the turn and f(g u)·g'(u) = 1/(1 + u²) exactly. -/
+theorem angle_area_keeps_by_turning (hc : 0 ≤ c) (ha : 0 ≤ a) (hab : a ≤ b) (hcb : c * b < 1) :
+    areaUnder angleRate (turnedSlope c a) (turnedSlope c b) 1 (turn_le hc hab hcb) (by decide)
+        (angleRate_slope (turn_nonneg hc ha hab hcb)) ≈
+      areaUnder angleRate a b 1 hab (by decide) (angleRate_slope ha) := by
+  have hS : 0 ≤ turnStretch c b := by
+    obtain ⟨i0, _⟩ := inv_room hc hcb (Rat.le_refl (a := b))
+    exact Rat.mul_nonneg (by have := Rat.mul_nonneg hc hc; grind) (Rat.mul_nonneg i0 i0)
+  have hM : 0 ≤ turnBend c b := by
+    obtain ⟨i0, _⟩ := inv_room hc hcb (Rat.le_refl (a := b))
+    exact Rat.mul_nonneg (Rat.mul_nonneg hc (by have := Rat.mul_nonneg hc hc; grind))
+      (Rat.mul_nonneg (Rat.mul_nonneg i0 i0) i0)
+  refine yield_equal_area_by_substitution (g' := turnedSlopeRate c) (B := 1) hab (turn_le hc hab hcb) (by decide)
+    (by decide) (by decide) hS hM
+    (fun x y _ hxy hy => turn_rise_bound hc hcb hxy hy)
+    (fun x y _ hxy hy => turn_taylor_bound hc hcb hxy hy)
+    (fun u _ _ => by obtain ⟨p, q, _⟩ := inv_one_add_sq (turnedSlope c u); unfold angleRate; constructor <;> grind)
+    (fun u _ hu => (angleRate_turn_mul_turnedSlopeRate (turn_room hc hcb hu).2).symm) _ _
+
+end Turn
+
+/-! ## Machin's identity on areas, and the angle area from 0 to 1 is π/4 -/
+
+/-- The angle area from 0 to x. -/
+abbrev angleArea (x : Rat) (hx : 0 ≤ x) : Bracket := areaUnder angleRate 0 x 1 hx (by decide) (angleRate_slope Rat.le_refl)
+
+theorem equal_sub_of_add_equal {X Y W : Bracket} (h : add X Y ≈ W) : X ≈ sub W Y := by
+  have h1 : sub W Y ≈ add (add X Y) (neg Y) := add_congr (equal_symm h) (equal_refl _)
+  have h2 := add_assoc X Y (neg Y)
+  have h3 : add X (add Y (neg Y)) ≈ add X (ofRat 0) := add_congr (equal_refl X) (sub_self Y)
+  exact equal_symm (equal_trans h1 (equal_trans h2 (equal_trans h3 (add_zero X))))
+
+/-- Doubling by a turn: if turning by c carries [0, x] onto [x, y], the area to y is twice the area to x. -/
+theorem angle_area_doubles {c x y : Rat} (hc : 0 ≤ c) (hx : 0 ≤ x) (hxc : c * x < 1) (h0 : turnedSlope c 0 = x)
+    (h1 : turnedSlope c x = y) (hxy : x ≤ y) :
+    angleArea y (Rat.le_trans hx hxy) ≈ add (angleArea x hx) (angleArea x hx) := by
+  have t := angle_area_keeps_by_turning hc Rat.le_refl hx hxc
+  rw [area_ends_congr h0 h1 _ hxy (by decide +kernel) _ (angleRate_slope hx)] at t
+  exact equal_trans (yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve hx hxy (by decide +kernel)
+    (angleRate_slope Rat.le_refl)) (add_congr (equal_refl _) t)
+
+theorem fifth_turn : turnedSlope (1 / 5) 0 = 1 / 5 ∧ turnedSlope (1 / 5) (1 / 5) = 5 / 12 := by
+  unfold turnedSlope; constructor <;> decide +kernel
+
+theorem twelfth_turn : turnedSlope (5 / 12) 0 = 5 / 12 ∧ turnedSlope (5 / 12) (5 / 12) = 120 / 119 := by
+  unfold turnedSlope; constructor <;> decide +kernel
+
+theorem eighth_turn : turnedSlope 1 0 = 1 ∧ turnedSlope 1 (1 / 239) = 120 / 119 := by
+  unfold turnedSlope; constructor <;> decide +kernel
+
+/-- **Machin's identity on areas**: A(1) + A(1/239) = 4·A(1/5), by three turns. -/
+theorem angle_area_machin :
+    add (angleArea 1 (by decide +kernel)) (angleArea (1 / 239) (by decide +kernel)) ≈
+      add (add (angleArea (1 / 5) (by decide +kernel)) (angleArea (1 / 5) (by decide +kernel)))
+        (add (angleArea (1 / 5) (by decide +kernel)) (angleArea (1 / 5) (by decide +kernel))) := by
+  have d1 := angle_area_doubles (c := 1 / 5) (x := 1 / 5) (y := 5 / 12) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    fifth_turn.1 fifth_turn.2 (by decide +kernel)
+  have d2 := angle_area_doubles (c := 5 / 12) (x := 5 / 12) (y := 120 / 119) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) twelfth_turn.1 twelfth_turn.2 (by decide +kernel)
+  -- the turn by 1 carries [0, 1/239] onto [1, 120/119]
+  have t := angle_area_keeps_by_turning (c := 1) (a := 0) (b := 1 / 239) (by decide +kernel) Rat.le_refl (by decide +kernel)
+    (by decide +kernel)
+  rw [area_ends_congr eighth_turn.1 eighth_turn.2 _ (by decide +kernel) (by decide +kernel) _
+    (angleRate_slope (show (0 : Rat) ≤ 1 by decide))] at t
+  have s := yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve (a := 0) (b := 1) (c := 120 / 119)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (angleRate_slope Rat.le_refl)
+  have e1 : angleArea (120 / 119) (by decide +kernel) ≈ add (angleArea 1 (by decide +kernel)) (angleArea (1 / 239) (by decide +kernel)) :=
+    equal_trans s (add_congr (equal_refl _) t)
+  exact equal_trans (equal_symm e1) (equal_trans d2 (add_congr d1 d1))
+
+/-- **The angle area from 0 to 1 is π/4.** Plain words: the area under 1/(1 + s²) from 0 to 1, the angle of the
+    diagonal ray, is a quarter of π, with π the number built from Machin's brackets on page 9.2.5.4.7.
+    Formal: areaUnder (1/(1 + s²)) 0 1 ≈ π/4 (Mathlib: `integral_one_div_one_add_sq`, `Real.arctan_one`). -/
+theorem angle_area_to_one_equal_quarter_pi : angleArea 1 (by decide +kernel) ≈ scale (1 / 4) pi := by
+  have m := equal_sub_of_add_equal angle_area_machin
+  have g5 := area_under_angle_rate_equal_gregory_sum (x := 1 / 5) (by decide +kernel) (by decide +kernel)
+  have g239 := area_under_angle_rate_equal_gregory_sum (x := 1 / 239) (by decide +kernel) (by decide +kernel)
+  refine equal_trans m (equal_trans (add_congr (add_congr (add_congr g5 g5) (add_congr g5 g5)) (neg_congr g239)) ?_)
+  apply yield_equal_by_shared_point_at_every_step
+  intro n
+  refine ⟨4 * greg (1 / 5) (2 * n) - greg (1 / 239) (2 * n + 1), ?_, ?_⟩
+  · have l5 := holds_lo (gregory (1 / 5) (by decide +kernel) (by decide +kernel)) n
+    have h239 : (gregory (1 / 239) (by decide +kernel) (by decide +kernel)).Holds n (greg (1 / 239) (2 * n + 1)) :=
+      ⟨(gregory (1 / 239) (by decide +kernel) (by decide +kernel)).lo_le_hi n, Rat.le_refl⟩
+    have := sub_holds (add_holds (add_holds l5 l5) (add_holds l5 l5)) h239
+    simp only [gregory] at this
+    rw [show 4 * greg (1 / 5) (2 * n) - greg (1 / 239) (2 * n + 1) =
+      greg (1 / 5) (2 * n) + greg (1 / 5) (2 * n) + (greg (1 / 5) (2 * n) + greg (1 / 5) (2 * n)) -
+        greg (1 / 239) (2 * n + 1) by grind]
+    exact this
+  · have := scale_holds (1 / 4) (holds_lo pi n)
+    simp only [pi, machinLo] at this
+    rw [show 4 * greg (1 / 5) (2 * n) - greg (1 / 239) (2 * n + 1) =
+      1 / 4 * (16 * greg (1 / 5) (2 * n) - 4 * greg (1 / 239) (2 * n + 1)) by grind]
+    exact this
+
+end Moves.Limits.AreaBySubstitution

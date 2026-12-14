@@ -35,7 +35,7 @@ OUT_LEAN = LIB / "Foundations" / "Lean_9_2_5__MoveCounts.lean"
 PAGE = ROOT / "topics" / "9__reviews" / "9_2_5__proof-moves" / "README.md"
 REVIEW = ROOT / "docs" / "MOVES-REVIEW.md"
 BEGIN, END = "<!-- moves:begin (written by tools/move_counts.py) -->", "<!-- moves:end -->"
-TACTICS = {"circ_ac": "circ_ac", "moves_normalize": "(moves_normalize <;> first | circ_ac | grind)"}
+TACTICS = {"circ_ac": "circ_ac", "view_as_composition_normal_form": "(view_as_composition_normal_form <;> first | circ_ac | grind)"}
 
 
 def register():
@@ -167,7 +167,7 @@ def levels(moves, texts):
 
 
 def try_string(mv):
-    if mv["status"] == "tactic" or mv["counted"][0] == "set_stretch_aside":
+    if mv["status"] == "tactic" or mv["counted"][0] == "view_as_directions_by_removing_positive_scale_factors":
         t = mv["counted"][0]
         return TACTICS.get(t, f"({t} <;> grind)")
     alts = []

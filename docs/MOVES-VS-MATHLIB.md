@@ -49,7 +49,7 @@ does it), and `yield_part_bound` → `sq_le_of_add_sq_eq`, `yield_part_bound_siz
 proofs written in moves changed, so no step calls a dropped move: pigeonhole and Euler's theorem (now core Lean's
 `List.Nodup.length_le_of_subset`), and the Chinese remainder theorem, infinitely many primes, Young's inequality,
 Gauss–Lucas and Cauchy–Schwarz in the plane (now the renamed ordinary lemmas). Lemmas with plain math names
-(`size2_cmul`, `stretch_climb`, `regroup`, `iter_add` and the like) kept their names; proofs and the kept by_lines
+(`size2_cmul`, `stretch_climb`, `regroup`, `iter_add` and the like) kept their names; proofs and the kept yield_equal_chains_by_equal_affine_maps
 tactic still call them as ordinary lemmas, as a Mathlib proof would call `Complex.normSq_mul` or `map_pow`. The dropped
 moves' entries in the table below keep their reasons as the record.
 
@@ -96,7 +96,7 @@ are on [9.2.5.5 Lean wrappers](../topics/9__reviews/9_2_5__proof-moves/9_2_5_5__
 | unnest | duplicate | `List.prod_flatten` (core Lean) | **drop** | Mathlib's name is clear. |
 | cut | duplicate | `List.prod_append` (core Lean), `List.take_append_drop` (core Lean) | **drop** | Mathlib's name is clear. |
 | unroll | duplicate | `Function.iterate_add` | **drop** | Mathlib's name is clear. |
-| view as mirrored | duplicate | `Module.reflection`, `Module.reflection_reflection` | **keep as veneer** | Fits the view-as family and names the settings people know (flip, swizzle); doc comment cites Mathlib's reflection. |
+| view as reflected | duplicate | `Module.reflection`, `Module.reflection_reflection` | **keep as veneer** | Fits the view-as family and names the settings people know (flip, swizzle); doc comment cites Mathlib's reflection. |
 | yield part bound | duplicate | `le_add_of_nonneg_right` | **drop** | Mathlib's name says it. |
 | yield bound by discriminant | duplicate | `discrim_le_zero` | **keep as veneer** | Promoted; reads in the yield family and says what it hands back. Cites `discrim_le_zero`. |
 | descent | duplicate | `WellFounded.induction`, `Nat.strong_induction_on` | **keep as veneer** | Promoted; "descent" (Fermat's infinite descent) reads better than well-founded induction for this direction. |
@@ -106,15 +106,15 @@ are on [9.2.5.5 Lean wrappers](../topics/9__reviews/9_2_5__proof-moves/9_2_5_5__
 | yield off seam | duplicate | `Nat.ModEq`, the `omega` tactic | **drop** | `omega` proves it outright. |
 | yield minimum witness | duplicate | `Nat.find`, `Nat.find_min` | **keep as veneer** | Promoted and approved by name; the witness family; cites `Nat.find`. |
 | yield equal composition power and power mod prime | duplicate | `add_pow_char`, `ZMod.pow_card` | **keep as veneer** | It reads the climb (the operation's power) as the Frobenius; cites `add_pow_char`. |
-| yield prime divides combination count | duplicate | `Nat.Prime.dvd_choose_self` | **keep as veneer** | Name approved by him; cites Mathlib's. |
+| yield prime divides binomial coefficient | duplicate | `Nat.Prime.dvd_choose_self` | **keep as veneer** | Name approved by him; cites Mathlib's. |
 | yield lone step witness | duplicate | `Nat.chineseRemainder` | **drop** | Mathlib's Chinese remainder is the name everyone knows. |
 | yield fills | duplicate | `Finset.eq_of_subset_of_card_le` | **drop** | Mathlib's name says it. |
 | yield diagonal missing row witness | duplicate | `Function.cantor_surjective` | **keep as veneer** | Promoted and approved by name; cites Cantor's lemma. |
 | yield fits | duplicate | `List.Nodup.length_le_of_subset` (core Lean), `Finset.card_le_card` | **drop** | Generic name; Mathlib's says it. |
-| yield shared hole witness pair | duplicate | `Finset.exists_ne_map_eq_of_card_lt_of_maps_to` | **keep as veneer** | Mathlib's name is long; ours says pigeonhole in the witness family. |
+| yield collision witness pair | duplicate | `Finset.exists_ne_map_eq_of_card_lt_of_maps_to` | **keep as veneer** | Mathlib's name is long; ours says pigeonhole in the witness family. |
 | yield bases ordered like powers | duplicate | `pow_le_pow_iff_left₀` | **drop** | Added tonight; Mathlib's name is clear. |
 | read | wrapper | field access (`Aff.b`); an affine map at 0 | **keep as veneer** | As **view as intercept** (his earlier wording): the intercept has no Mathlib name of its own. |
-| stretch | wrapper | field access (`Aff.m`); `AffineMap.linear` | **keep as veneer** | The slope is central to the operation; `AffineMap.linear` reads worse. |
+| stretch | wrapper | field access (`Aff.m`); `AffineMap.linear` | **keep as veneer** | The slope is central to the operation; `AffineMap.linear` reads worse. Dec 14, 2026: now the field `Aff.slope` itself, not a move (Brennan: "Make it a field"). |
 | swap_middle | wrapper | `mul_mul_mul_comm` | **drop** | Mathlib's lemma does it. |
 | compose rules | wrapper | `mul_assoc`, `mul_comm`, `mul_one` on `Weighted k` | **drop** | The instance gives them. |
 | is undo | wrapper | `mul_eq_one_iff`, `map_eq_one_iff` | **drop** | The instance and the hom give it. |
@@ -123,12 +123,12 @@ are on [9.2.5.5 Lean wrappers](../topics/9__reviews/9_2_5__proof-moves/9_2_5_5__
 | stretch_climb | wrapper | `map_pow` | **drop** | The slope hom gives it. |
 | shrink | wrapper | `map_inv`, `Units.mul_inv` | **drop** | The hom gives it. |
 | solve | wrapper | `eq_div_iff`; `AffineEquiv` | **drop** | Fold into defer, which says more. |
-| test after | wrapper | `Function.Injective.eq_iff` | **drop** | Fold into by_lift. |
+| test after | wrapper | `Function.Injective.eq_iff` | **drop** | Fold into yield_equal_numbers_by_equal_affine_maps. |
 | circ_ac (tactic) | wrapper | the `ac_rfl` tactic (core Lean) | **drop** | Once the operation has the instances, `ac_rfl` does it. |
-| by_lines (tactic) | wrapper | `simp only [map_mul, map_pow]` then `ac_rfl` | **keep as veneer** | The method's name; automation. |
+| yield_equal_chains_by_equal_affine_maps (tactic) | wrapper | `simp only [map_mul, map_pow]` then `ac_rfl` | **keep as veneer** | The method's name; automation. |
 | by_slopes (tactic) | wrapper | `simp` with the slope hom | **keep as veneer** | Automation for the slope picture. |
 | by_numbers (tactic) | wrapper | `decide`, `ring` | **drop** | The built-ins do it. |
-| moves_normalize (tactic) | wrapper | `simp only` with a set | **keep as veneer** | Keeps the one written form. |
+| view_as_composition_normal_form (tactic) | wrapper | `simp only` with a set | **keep as veneer** | Keeps the one written form. |
 | set the stretch aside | wrapper | the `positivity` and `gcongr` tactics | **keep as veneer** | One step for a job that takes two tactics. |
 | yield bound by join | wrapper | `Finset.prod_le_prod` | **drop** | Mathlib's lemma after the slope hom. |
 | bend | wrapper | `Complex.cos_two_mul` | **drop** | Mathlib's name is clear. |
@@ -136,7 +136,7 @@ are on [9.2.5.5 Lean wrappers](../topics/9__reviews/9_2_5__proof-moves/9_2_5_5__
 | yield bound by end | wrapper | `ConvexOn.le_max_of_mem_Icc` | **drop** | Same. |
 | GROUP BY | wrapper | `Finset.prod_one_add` | **keep as veneer** | His SQL reading; doc comment cites `Finset.prod_one_add`. |
 | filter | wrapper | `List.filter` | **drop** | Same name, same thing. |
-| yield chance range | wrapper | `unitInterval` | **keep as veneer** | The dial −1 reading of chances (see the merge proposals). |
+| yield probabilistic sum stays in unit interval | wrapper | `unitInterval` | **keep as veneer** | The dial −1 reading of chances (see the merge proposals). |
 | scan | wrapper | `List.scanl` | **drop** | Same thing. |
 | is on wall | wrapper | `List.prod_eq_zero_iff` | **keep as veneer** | The wall is the operation's own word. |
 | yield composition monotone in both inputs | wrapper | `mul_le_mul`, the `gcongr` tactic | **drop** | `gcongr` does it (see the merge proposals). |
@@ -152,7 +152,7 @@ are on [9.2.5.5 Lean wrappers](../topics/9__reviews/9_2_5__proof-moves/9_2_5_5__
 | yield power curve above tangent line | wrapper | `one_add_mul_le_pow` (Bernoulli) | **keep as veneer** | The tangent picture; cites Bernoulli. |
 | yield alternating sum between zero and first term | wrapper | `Antitone.alternating_series_le_tendsto` (infinite form only) | **keep as veneer** | Mathlib has only the infinite form; Lee–Yang needs the finite one over fractions. |
 
-Kept as veneers (25): view as mirrored, yield bound by discriminant, descent, yield bound by triangle, yield minimum witness, yield equal composition power and power mod prime, yield prime divides combination count, yield diagonal missing row witness, yield shared hole witness pair, read, stretch, turn, climb, by_lines (tactic), by_slopes (tactic), moves_normalize (tactic), set the stretch aside, GROUP BY, yield chance range, is on wall, yield bound by hull, yield bound by line, yield period divides size, yield power curve above tangent line, yield alternating sum between zero and first term. Each gets its Mathlib name in its doc comment (done in this pass for the
+Kept as veneers (25): view as reflected, yield bound by discriminant, descent, yield bound by triangle, yield minimum witness, yield equal composition power and power mod prime, yield prime divides binomial coefficient, yield diagonal missing row witness, yield collision witness pair, read, stretch, turn, climb, yield_equal_chains_by_equal_affine_maps (tactic), by_slopes (tactic), view_as_composition_normal_form (tactic), set the stretch aside, GROUP BY, yield probabilistic sum stays in unit interval, is on wall, yield bound by hull, yield bound by line, yield period divides size, yield power curve above tangent line, yield alternating sum between zero and first term. Each gets its Mathlib name in its doc comment (done in this pass for the
 moves whose comment is in the core library).
 
 ## Says more (22)
@@ -161,9 +161,9 @@ moves whose comment is in the core library).
 |---|---|
 | lift | `AffineMap`; with the instance, a monoid hom into `R →ᵃ[R] R`, whose `Monoid` is composition |
 | swap | `mul_comm` on `Weighted k` (affine maps in general don't commute) |
-| by_lift | `Function.Injective.eq_iff` with `Weighted.liftHom_injective` (ours: the lift is injective on every dial) |
+| yield_equal_numbers_by_equal_affine_maps | `Function.Injective.eq_iff` with `Weighted.liftHom_injective` (ours: the lift is injective on every dial) |
 | absorb | `Function.const_comp` (core Lean) (ours: the wall −1/k) |
-| stretch_compose | `map_mul` on `Weighted.slopeHom` (ours: the k) |
+| yield_slope_of_composition_equal_product_of_slopes_of_numbers | `map_mul` on `Weighted.slopeHom` (ours: the k) |
 | no_twist | none found |
 | carry (tactic) | none found |
 | is unimodal | `MonotoneOn`, `AntitoneOn` (no one-hump test) |
@@ -188,7 +188,7 @@ His guideline (Dec 11, call): "making a function that will be useful, where the 
 parameters are a little bit more open." His clarification (10:09 PM CT): "I still want it to be a single
 responsibility, but if it's the same action just with a different object, that's okay. That's actually probably
 preferred." So a group is flagged only when its moves do the same action on different objects or with different
-settings, as **view as mirrored** does for flip and swizzle; two different actions are never proposed as one move.
+settings, as **view as reflected** does for flip and swizzle; two different actions are never proposed as one move.
 Proposals only; the names are his call.
 
 1. **Bound a weighted average by a line.** yield bound by hull (a flat ceiling) and yield bound by line (a slanted
@@ -201,7 +201,7 @@ Proposals only; the names are his call.
 3. **Bound by the extreme of that shape.** yield bound by peak and yield bound by end, likewise one yield with the
    pattern as the setting. Shape: `yield_bound_by_extreme (pattern)`; returns the bound at the peak or at the ends.
    (Kept apart from 2: a test and a yield are different actions.)
-4. **Keep an interval under composing.** yield composition monotone in both inputs (dial k ≥ 0) and yield chance range (dial −1, chances in
+4. **Keep an interval under composing.** yield composition monotone in both inputs (dial k ≥ 0) and yield probabilistic sum stays in unit interval (dial −1, chances in
    [0, 1]) are the same action on a different dial and interval. Shape: `yield_composition_keeps_interval (k lo hi :
    R)`; takes a, b in [lo, hi] with the dial's condition; returns a ∘ b in the interval. Settings: chance range is
    k = −1, [0, 1].
@@ -215,7 +215,7 @@ Proposals only; the names are his call.
    its tangent. Settings: t^(n+1), whose gap is a square times a sum of powers.
 
 Looked at and not proposed, because the actions differ: descent with yield minimum witness (one proves a statement
-for every number, the other hands back a number), and yield fits with yield shared hole witness pair (one bounds a
+for every number, the other hands back a number), and yield fits with yield collision witness pair (one bounds a
 length, the other hands back two points).
 
 ## Assumptions

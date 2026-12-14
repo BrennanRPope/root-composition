@@ -26,10 +26,10 @@ that the end points are fractions.
 
 | Piece | Lean | What it is |
 |---|---|---|
-| **yield equal area of sum and sum of areas** (candidate) | `yield_equal_area_of_sum_and_sum_of_areas` | area under f + g = area under f + area under g |
-| **yield equal area of scaled curve and scaled area** (candidate) | `yield_equal_area_of_scaled_curve_and_scaled_area` | area under c·f = c × area under f, for any fraction c |
-| **yield area monotone in curve** (candidate) | `yield_area_monotone_in_curve` | f ≤ g on [a, b] gives area under f ≤ area under g |
-| **yield equal area and sum of areas split at point** (candidate) | `yield_equal_area_and_sum_of_areas_split_at_point` | area from a to c = area from a to b + area from b to c |
+| **yield equal area of sum and sum of areas** (candidate) | `yield_equal_area_of_sum_and_sum_of_areas_of_fraction_curves` | area under f + g = area under f + area under g |
+| **yield equal area of scaled curve and scaled area** (candidate) | `yield_equal_area_of_scaled_curve_and_scaled_area_of_fraction_curve` | area under c·f = c × area under f, for any fraction c |
+| **yield area monotone in curve** (candidate) | `yield_area_monotone_in_curve_of_fraction_curves` | f ≤ g on [a, b] gives area under f ≤ area under g |
+| **yield equal area and sum of areas split at point** (candidate) | `yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve` | area from a to c = area from a to b + area from b to c |
 | The slope bound doesn't matter | `area_independent_of_slope_bound` | two slope bounds give the same area |
 | Finer boxes move a sum a little | `boxSum_refine_close` | cutting each of K boxes of width w into J moves the sum by at most L·K·w² |
 | Any even grid is near the left sums | `leftSum_near_boxSum` | K boxes of width w filling [a, b] are within L(b − a)(width at step n + w) of the left sum |

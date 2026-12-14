@@ -22,8 +22,8 @@ areas are one number.
 
 | Piece | Lean | What it is |
 |---|---|---|
-| Between box sums | `yield_number_curve_area_between_floor_and_ceiling_box_sums` (candidate move) | floor sum ≤ curve area ≤ ceiling sum, any cutting |
-| The two areas agree | `yield_equal_area_of_number_curve_and_box_heights` (candidate move) | same heights everywhere, same area |
+| Between box sums | `yield_number_curve_area_between_lower_and_upper_box_sums` (candidate move) | floor sum ≤ curve area ≤ ceiling sum, any cutting |
+| The two areas agree | `yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heights` (candidate move) | same heights everywhere, same area |
 | Grid covers | `curve_ceiling_ok`, `curve_floor_ok`, `gridSum_shift` | curve m raised (lowered) is a cover (stands under); its box sum is the left sum ± the nudge |
 | Check | `oneCurve_area_equal_one` | the flat curve 1 on [0, 1] has the flat boxes' area, 1 |
 

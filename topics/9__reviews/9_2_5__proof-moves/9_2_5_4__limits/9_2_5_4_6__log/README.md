@@ -35,8 +35,8 @@ Swapping y for 1/y flips the sign of z, so log (1/y) = −log y comes for free, 
 | closing | `LogAll.pow_mul_le_one` | rⁿ · (1 + n(1 − r)) ≤ 1 for 0 ≤ r ≤ 1 (Bernoulli turned round), so (z²)ⁿ goes to 0 |
 | log 1 | `log_one_equal_zero` | log 1 ≈ 0 |
 | log (1/y) | `log_inv_equal_neg` | log (1/y) ≈ −log y, by yield equal by shared point at every step |
-| upper bound | `log_le_sub_one` | log y ≤ y − 1 for every y > 0, by yield bound of limit by every lower bracket end |
-| lower bound | `one_sub_inv_le_log` | 1 − 1/y ≤ log y for every y > 0, by yield floor of limit by every upper bracket end |
+| upper bound | `log_le_sub_one` | log y ≤ y − 1 for every y > 0, by yield upper bound of limit by every lower bracket end |
+| lower bound | `one_sub_inv_le_log` | 1 − 1/y ≤ log y for every y > 0, by yield lower bound of limit by every upper bracket end |
 | checks | `log_two_four_places`, `log_ten_four_places` | 0.6931 ≤ log 2 ≤ 0.6932 (6 terms); 2.3025 ≤ log 10 ≤ 2.3026 (34 terms) |
 
 The upper bound splits once, at y = 1, where z changes sign: above 1 every cut sits under the whole geometric bound

@@ -83,8 +83,8 @@ theorem pythagoras_plain (a b : Rat) : (a + b) * (a + b) - 4 * (a * b / 2) = a *
     (n turns) equals that of the tiny one (0 turns), so n = 0. -/
 theorem fta_chain {p : Int} {m : Nat} (F : Nat → Nat → Int) (hp : 0 < p) (N : Nat) (n : Int)
     (huge : turnSum p m (F 0) = n * p) (tiny : turnSum p m (F N) = 0)
-    (fine : ∀ j ≤ N, Fine p m (F j)) (leash : ∀ j < N, Leash p m (F j) (F (j + 1))) : n = 0 := by
-  have h := morph_frames F hp N fine leash
+    (fine : ∀ j ≤ N, Fine p m (F j)) (leash : ∀ j < N, CloseWithinQuarterTurn p m (F j) (F (j + 1))) : n = 0 := by
+  have h := equal_winding_numbers_across_frames F hp N fine leash
   rw [tiny, huge] at h
   exact (Int.mul_eq_zero.mp h.symm).resolve_right (by omega)
 
@@ -92,7 +92,7 @@ theorem fta_chain {p : Int} {m : Nat} (F : Nat → Nat → Int) (hp : 0 < p) (N 
     reach of zero, which is where the root is. -/
 theorem fta_root {p : Int} {m : Nat} (F : Nat → Nat → Int) (hp : 0 < p) (N : Nat) (n : Int) (hn : n ≠ 0)
     (huge : turnSum p m (F 0) = n * p) (tiny : turnSum p m (F N) = 0) :
-    ¬ ((∀ j ≤ N, Fine p m (F j)) ∧ (∀ j < N, Leash p m (F j) (F (j + 1)))) :=
+    ¬ ((∀ j ≤ N, Fine p m (F j)) ∧ (∀ j < N, CloseWithinQuarterTurn p m (F j) (F (j + 1)))) :=
   fun ⟨f, l⟩ => hn (fta_chain F hp N n huge tiny f l)
 
 /-- The huge circle, by **push** and **morph**: "the top term wins" says the image of the huge circle is a short leash
@@ -100,11 +100,11 @@ theorem fta_root {p : Int} {m : Nat} (F : Nat → Nat → Int) (hp : 0 < p) (N :
     So the hypothesis `huge` of `fta_chain` becomes a leash, which is the picture's actual claim. -/
 theorem fta_huge {p n : Int} {m : Nat} (C G : Nat → Int) (hp : 0 < p) (hC : turnSum p m C = p)
     (hpush : ∀ i < m, Small p (n * shortStep p (C ((i + 1) % m) - C (i % m))))
-    (hG : Fine p m G) (hL : Leash p m (fun i => n * C i) G) : turnSum p m G = n * p := by
+    (hG : Fine p m G) (hL : CloseWithinQuarterTurn p m (fun i => n * C i) G) : turnSum p m G = n * p := by
   have hF : Fine p m (fun i => n * C i) := fun i hi => by
     show Small p (shortStep p (n * C ((i + 1) % m) - n * C (i % m)))
     rw [push_step (hpush i hi)]; exact hpush i hi
-  rw [morph hp hF hG hL, push C hpush, hC]
+  rw [yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn hp hF hG hL, yield_winding_number_of_loop_raised_to_power_equal_power_times_winding_number C hpush, hC]
 
 /-! ## Part 2: standard proofs, no picture behind them -/
 
@@ -152,13 +152,13 @@ theorem cauchy_schwarz_plain (a b c d : Rat) :
 
 /-! ### 6. AM–GM for two numbers: 4ab ≤ (a + b)²
 
-  In moves: a is a root of X² − (a + b)X + ab, so **yield_bound_by_discriminant** reads 4ab ≤ (a + b)² off it. The first version of
+  In moves: a is a root of X² − (a + b)X + ab, so **yield_discriminant_sign_of_quadratic** (has-a-root setting) reads 4ab ≤ (a + b)² off it. The first version of
   this page (Dec 10) had no move for this and named the missing one; it is now built (page 9.2.5.2, Missing). On the
   operation the same move says the stretch of a ∘ₖ b is at most a quarter of the square of the two stretches' sum
-  (`yield_bound_by_discriminant_stretch`). -/
+  (`yield_discriminant_sign_of_quadratic_on_slopes_of_composition`). -/
 
-/-- Move: yield_bound_by_discriminant at the root a. -/
-theorem am_gm (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := yield_bound_by_discriminant (x := a) (by grind)
+/-- Move: yield_discriminant_sign_of_quadratic, has-a-root setting, at the root a. -/
+theorem am_gm (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := yield_discriminant_sign_of_quadratic_of_monic_root (x := a) (by grind)
 
 theorem am_gm_plain (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := by
   have := sq_nonneg (a - b); grind
@@ -193,7 +193,7 @@ theorem sqrt2_plain : ∀ q p : Nat, 0 < q → p * p ≠ 2 * (q * q) := by
 
 /-- Move: descent. If p² = 2q² with q > 0 then p = 2r, q² = 2r² and 0 < r < q: a smaller witness. -/
 theorem sqrt2 : ∀ q p : Nat, 0 < q → p * p ≠ 2 * (q * q) := by
-  have := descent_pos (P := fun q => ∃ p, p * p = 2 * (q * q)) (fun q hq ⟨p, h⟩ => by
+  have := yield_property_holds_nowhere_by_descent_along_well_founded_order_of_positive_whole_numbers (P := fun q => ∃ p, p * p = 2 * (q * q)) (fun q hq ⟨p, h⟩ => by
     obtain ⟨r, rfl⟩ : ∃ r, p = 2 * r := ⟨p / 2, by have := even_of_sq_even (p := p) (by omega); omega⟩
     have h2 : q * q = 2 * (r * r) := by grind
     have hr : 0 < r := Nat.pos_of_ne_zero (by rintro rfl; have := Nat.mul_le_mul hq hq; simp at h2; omega)

@@ -115,39 +115,72 @@ def toInfinity (A : OutwardAreas) : Bracket :=
 
 end OutwardAreas
 
-/-- **yield area to infinity equal by tail bound** (candidate): if a number Y is within tail j of the area out to the
-    j-th end, for every j, then the area out to infinity is Y.
-    Interface: takes outward areas A and a number Y with area j ≤ Y + tail j and Y ≤ area j + tail j for every j;
-    returns A.toInfinity ≈ Y.
+/-- x ≤ y once x ≤ y + ε for every ε above 0. -/
+theorem le_of_le_add_small {x y : Bracket} (h : ∀ ε : Rat, 0 < ε → x ≤ add y (ofRat ε)) : x ≤ y := by
+  intro n
+  apply Classical.byContradiction
+  intro hn
+  have h2 := h ((x.lo n - y.hi n) * (1 / 2)) (by grind) n
+  simp only [add, ofRat] at h2
+  grind
+
+/-- The area out to infinity is within tail j of the area out to the j-th end. -/
+theorem area_near_toInfinity (A : OutwardAreas) (j : Nat) :
+    A.area j ≤ add A.toInfinity (ofRat (A.tail j)) ∧ A.toInfinity ≤ add (A.area j) (ofRat (A.tail j)) := by
+  constructor
+  · intro n
+    show (A.area j).lo n ≤ runMin A.cutHi n + A.tail j
+    have := le_runMin A.cutHi (p := (A.area j).lo n - A.tail j) n (fun i _ => by
+      simp only [OutwardAreas.cutHi]; exact A.pair_cuts_never_cross j n _ _)
+    grind
+  · intro n
+    show runMax A.cutLo n ≤ (A.area j).hi n + A.tail j
+    exact runMax_le A.cutLo n (fun i _ => by
+      simp only [OutwardAreas.cutLo]; exact A.pair_cuts_never_cross _ _ j n)
+
+/-- **yield area to infinity equal by shrinking bound** (candidate; merges the tail-bound and shrinking-bound forms, Brennan's move
+    review, Dec 14, 2026: "Merge them"): if a number Y is within b j of the area out to the j-th end, and the tail and b j together get as small as you like, then the area out to infinity is Y.
+    Interface: takes outward areas A, a number Y and bounds b : ℕ → ℚ with, for every ε > 0, some j where
+    tail j + b j ≤ ε, and area j within b j of Y for every j; returns A.toInfinity ≈ Y.
+    Plain words: The areas out to farther and farther ends close in on Y, so the whole area is Y. The gap to Y can be the tail itself (the tail-bound setting,
+    `yield_area_to_infinity_equal_by_shrinking_bound_with_tail_bound`, b = tail) or any gap that shrinks.
+    Formal: for A : OutwardAreas, Y : Bracket, b : ℕ → ℚ, (∀ ε > 0, ∃ j, A.tail j + b j ≤ ε) →
+    (∀ j, A.area j ≤ Y + b j ∧ Y ≤ A.area j + b j) → A.toInfinity ≈ Y. Familiar name: the improper integral is the
+    limit of the integrals out to X; Mathlib states such limits with `Filter.Tendsto` and
+    `MeasureTheory.intervalIntegral_tendsto_integral_Ioi`.
+    Was: yield area to infinity equal by tail bound (now its tail-bound setting). -/
+theorem yield_area_to_infinity_equal_by_shrinking_bound (A : OutwardAreas) (Y : Bracket) (b : Nat → Rat)
+    (hsmall : ∀ ε : Rat, 0 < ε → ∃ j, A.tail j + b j ≤ ε)
+    (hY : ∀ j, A.area j ≤ add Y (ofRat (b j)) ∧ Y ≤ add (A.area j) (ofRat (b j))) :
+    A.toInfinity ≈ Y := by
+  constructor
+  · apply le_of_le_add_small
+    intro ε hε
+    obtain ⟨j, hj⟩ := hsmall ε hε
+    refine le_trans (area_near_toInfinity A j).2 (le_trans (add_le_add (hY j).1 (le_refl _)) ?_)
+    intro n
+    show Y.lo n + b j + A.tail j ≤ Y.hi n + ε
+    have := Y.lo_le_hi n; grind
+  · apply le_of_le_add_small
+    intro ε hε
+    obtain ⟨j, hj⟩ := hsmall ε hε
+    refine le_trans (hY j).2 (le_trans (add_le_add (area_near_toInfinity A j).1 (le_refl _)) ?_)
+    intro n
+    show A.toInfinity.lo n + A.tail j + b j ≤ A.toInfinity.hi n + ε
+    have := A.toInfinity.lo_le_hi n; grind
+
+/-- **The tail-bound setting** of `yield_area_to_infinity_equal_by_shrinking_bound`: if a number Y is within tail j of the area out to
+    the j-th end, for every j, then the area out to infinity is Y (b = tail; the tail gets as small as you like).
     Plain words: When the area out to each end is close to Y, and the leftover past that end is what keeps them
     apart, the whole area out to infinity is exactly Y.
     Formal: for A : OutwardAreas and Y : Bracket, (∀ j, A.area j ≤ Y + A.tail j ∧ Y ≤ A.area j + A.tail j) →
-    A.toInfinity ≈ Y. Familiar name: an improper integral is the limit of the integrals out to X, as X → ∞.
-    Mathlib: `MeasureTheory.intervalIntegral_tendsto_integral_Ioi` (Lebesgue, on ℝ). -/
-theorem yield_area_to_infinity_equal_by_tail_bound (A : OutwardAreas) (Y : Bracket)
+    A.toInfinity ≈ Y. Was: yield area to infinity equal by tail bound (merged, Brennan's move review, Dec 14, 2026). -/
+theorem yield_area_to_infinity_equal_by_shrinking_bound_with_tail_bound (A : OutwardAreas) (Y : Bracket)
     (hY : ∀ j, A.area j ≤ add Y (ofRat (A.tail j)) ∧ Y ≤ add (A.area j) (ofRat (A.tail j))) :
-    A.toInfinity ≈ Y := by
-  constructor
-  · intro n
-    apply runMax_le
-    intro i _
-    show A.cutLo i ≤ Y.hi n
-    simp only [OutwardAreas.cutLo]
-    have l1 := (A.area (diagonalPair i).1).lo_mono (Nat.le_max_left (diagonalPair i).2 n)
-    have h1 := Y.hi_anti (Nat.le_max_right (diagonalPair i).2 n)
-    have s := (hY (diagonalPair i).1).1 (max (diagonalPair i).2 n)
-    simp only [add, ofRat] at s
-    grind
-  · intro n
-    apply le_runMin
-    intro i _
-    show Y.lo n ≤ A.cutHi i
-    simp only [OutwardAreas.cutHi]
-    have l1 := Y.lo_mono (Nat.le_max_right (diagonalPair i).2 n)
-    have h1 := (A.area (diagonalPair i).1).hi_anti (Nat.le_max_left (diagonalPair i).2 n)
-    have s := (hY (diagonalPair i).1).2 (max (diagonalPair i).2 n)
-    simp only [add, ofRat] at s
-    grind
+    A.toInfinity ≈ Y :=
+  yield_area_to_infinity_equal_by_shrinking_bound A Y A.tail (fun ε hε => by
+    obtain ⟨j, hj⟩ := A.tail_small (ε / 2) (by grind)
+    exact ⟨j, by grind⟩) hY
 
 /-- Areas that all sit within b j of one number Y settle among themselves within 2·b j, when b shrinks. -/
 theorem settle_of_shared_bound (A : Nat → Bracket) (Y : Bracket) (b : Nat → Rat)
@@ -321,7 +354,7 @@ def expNegOutward : OutwardAreas where
 
 /-- **∫₀^∞ e^(−t) dt = 1**, by **yield area to infinity equal by tail bound**. -/
 theorem area_under_exp_neg_to_infinity : expNegOutward.toInfinity ≈ ofRat 1 := by
-  apply yield_area_to_infinity_equal_by_tail_bound
+  apply yield_area_to_infinity_equal_by_shrinking_bound_with_tail_bound
   intro j
   have h := expNegArea_near_one j
   have h0 := expNegTailBound_nonneg j

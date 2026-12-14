@@ -30,7 +30,7 @@ for every curve and every X, no case split.
 |---|---|---|
 | A number curve | `NumberCurve`, `NumberCurve.value`, `NumberCurve.value_holds` | fraction curves with one slope bound and a halving gap; the number at each point |
 | Its area | `NumberCurve.area`, `NumberCurve.area_cut`, `NumberCurve.area_holds`, `leftSum_close` | the number the left sums close in on, with the gap carried along |
-| **yield area of number curve equal by antiderivatives** (candidate) | `yield_area_of_number_curve_equal_by_antiderivatives` | antiderivatives for each fraction curve whose rises close in on Y give area = Y |
+| **yield area equal by antiderivative** (candidate; was yield area of number curve equal by antiderivatives, merged with the fraction-curve form in Brennan's move review, Dec 14, 2026) | `yield_area_equal_by_antiderivative` | antiderivatives for each fraction curve whose rises close in on Y give area = Y |
 | e^(−t) as a number curve | `expNegCurve`, `expSumCeiling`, `expSum_succ_close`, `expSum_close_by_ceiling`, `expSum_gap_within` | the partial sums of e^(−t)'s series, no steeper than e^X's sums, settled past the start |
 | Its value is e^(−t) | `expNegCurve_value_equal_exp` | at each t in [0, X] the curve's number is e^(−t) |
 | Terms and sums bend slowly | `secondCoef`, `expTerm_second_close`, `expSum_second_close` | the second-order bound that makes −(next partial sum) an antiderivative |

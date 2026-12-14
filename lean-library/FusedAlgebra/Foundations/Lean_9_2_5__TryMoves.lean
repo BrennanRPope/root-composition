@@ -12,11 +12,11 @@
     sign, so any statement about where the point turns (which half-plane, which quadrant) can be read off u
     alone; products and climbs carry the stretch along as one factor (`stretch_aside_cmul`,
     `stretch_aside_climb`). The condition is the one the Lee–Yang page names: the radius is never zero (here,
-    positive). `set_stretch_aside` is the tactic: it strips positive stretches off signs and turns.
+    positive). `view_as_directions_by_removing_positive_scale_factors` is the tactic: it strips positive stretches off signs and turns.
   * **try_moves**: tries every move in the register, most used first, and reports which one closed the goal. The
     order comes from the use counts (`Lean_9_2_5__MoveCounts`, kept current by `tools/move_counts.py`); ties keep
     the order measured in `topics/9__reviews/9_2_5__proof-moves/try-list/`. A helix in the goal moves
-    `set_stretch_aside` to the front. Unfolding the operation and bare `grind` come last: they close more goals,
+    `view_as_directions_by_removing_positive_scale_factors` to the front. Unfolding the operation and bare `grind` come last: they close more goals,
     but a proof they close is arithmetic, not a chain of moves.
 
   Core Lean 4 only (no mathlib, no `sorry`).
@@ -92,22 +92,23 @@ theorem stretch_aside_size (r : Rat) (u : Rat × Rat) : size2 (scale r u) = r * 
 
 end StretchAside
 
-/-- **set_stretch_aside**: strip positive stretches (hypotheses `0 < r` in context) off signs, products and
+/-- **view_as_directions_by_removing_positive_scale_factors**: strip positive stretches (hypotheses `0 < r` in context) off signs, products and
     climbs, leaving a goal about the arrows alone. A product of two such stretches counts as one. It never
     unfolds `scale` itself, so the stretch stays one visible factor until a sign or a projection asks for it.
     Plain words: When a size factor is known to be positive, take it off and work with the directions alone.
     Formal: a tactic: removes factors r with `0 < r` in context from signs, products and climbs (`stretch_aside_pos`, `_neg`, `_cmul`), leaving a goal about the arrows.
+    Was: set the stretch aside (set_stretch_aside) (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
-macro "set_stretch_aside" : tactic =>
+macro "view_as_directions_by_removing_positive_scale_factors" : tactic =>
   `(tactic| simp (disch := first | assumption | (apply yield_product_keeps_sign_above_zero .strict <;> assumption)) only [stretch_aside_pos, stretch_aside_neg, stretch_aside_cmul,
       stretch_aside_climb, stretch_aside_size, scale_fst, scale_snd])
 
 /-! ## 2. try_moves: the moves in order, most likely first -/
 
-/-- **by_numbers**: the reverse of `by_lines`. An equation between chains of lines on one dial goes back to an
+/-- **by_numbers**: the reverse of `yield_equal_chains_by_equal_affine_maps`. An equation between chains of lines on one dial goes back to an
     equation between numbers (fold each chain of lines into the line of one composition), and `circ_ac` settles it.
     Not an RCL move: dropped Dec 12, 2026 as a wrapper (Lean's `decide` and Mathlib's `ring` do the same job). -/
-macro "by_numbers" : tactic => `(tactic| (simp only [← view_as_line_compose]; congr 1; circ_ac))
+macro "by_numbers" : tactic => `(tactic| (simp only [← view_as_affine_map_compose]; congr 1; circ_ac))
 
 /-- The time budget for one try, in thousands of heartbeats (the unit of `maxHeartbeats`, whose default is 200000).
     A try that uses it up stops, `try_moves` warns, and the next move runs (Brennan, Dec 10, 2026: a budget per move
@@ -142,7 +143,7 @@ def tryList (goal : Expr) : List (String × String × Nat) :=
         (moveTable.filter (! ·.1.startsWith "set the stretch aside"))
     else moveTable
   table ++ [
-    ("unfolding the operation, then grind (not a move)", "(simp only [CircleOp.circK, Moves.turn, Moves.Borrowed.chain] <;> grind)", 0),
+    ("unfolding the operation, then grind (not a move)", "(simp only [CircleOp.circK, Moves.Borrowed.chain] <;> grind)", 0),
     ("grind (not a move)", "grind", 0)]
 
 open Lean Meta Elab Tactic in
@@ -181,8 +182,8 @@ example (r : Rat) (u v : Rat × Rat) (hr : 0 < r) (h : 0 < (cmul u v).1) :
     0 < (cmul (scale r u) (scale r v)).1 := by try_moves
 -- Since Dec 12, 2026 (move set 2.0) by_numbers is out of the register, so try_moves no longer closes this one; written
 -- out, it is lift's fact backwards and Lean's `ac_rfl` (with the `Std.Associative` and `Std.Commutative` instances).
-example (k a b c : R) : view_as_line k (circK k a (circK k b c)) = view_as_line k c ⊚ view_as_line k b ⊚ view_as_line k a := by
-  simp only [← view_as_line_compose]; congr 1; ac_rfl
+example (k a b c : R) : view_as_affine_map k (circK k a (circK k b c)) = view_as_affine_map k c ⊚ view_as_affine_map k b ⊚ view_as_affine_map k a := by
+  simp only [← view_as_affine_map_compose]; congr 1; ac_rfl
 
 end Examples
 

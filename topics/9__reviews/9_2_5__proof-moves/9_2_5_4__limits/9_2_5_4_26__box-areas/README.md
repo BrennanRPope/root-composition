@@ -24,7 +24,7 @@ t^n rises.
 
 | Piece | Lean | What it is |
 |---|---|---|
-| Floors below ceilings | `yield_floor_box_sum_at_most_ceiling_box_sum` (candidate move) | any floor sum ≤ any ceiling sum, for any two cuttings of [a, b] |
+| Floors below ceilings | `yield_lower_box_sum_at_most_upper_box_sum` (candidate move) | any floor sum ≤ any ceiling sum, for any two cuttings of [a, b] |
 | The area | `BoxHeights`, `BoxHeights.area` | halving-grid floors and ceilings that close in give one number |
 | Squeeze | `yield_equal_area_of_box_heights_by_squeeze` (candidate move) | a number between every grid floor sum and ceiling sum is the area |
 | Any cutting | `floor_sum_le_area`, `area_le_ceiling_sum` | floor sums from any cutting sit below the area, ceiling sums above |

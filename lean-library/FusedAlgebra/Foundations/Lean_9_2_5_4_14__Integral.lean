@@ -11,7 +11,7 @@
   width inside a box, so the true area sits within L·(b − a)·w/2 of the left sum, w the box width. Halving the
   boxes halves that error bar, so the brackets close in on one number: the area (`areaUnder`).
 
-  To get an exact value, use a curve F that climbs like f (the move `yield_area_equal_by_antiderivative`): over
+  To get an exact value, use a curve F that climbs like f (the move `yield_area_equal_by_antiderivative_of_fraction_curve`): over
   every box, F's rise is the box's left-sum term up to a square of the width, and the rises add up to F b − F a.
   First checks: the area under x from 0 to 1 is 1/2 and under x² is 1/3.
 
@@ -188,7 +188,9 @@ theorem leftSum_holds {f : Rat → Rat} {a b L : Rat} (hab : a ≤ b) (hL : 0 �
   constructor <;> grind
 
 
-/-- **yield area equal by antiderivative** (candidate move).
+/-- **The fraction-curve setting of yield area equal by antiderivative** (one antiderivative F for one fraction curve;
+    the move itself, for curves whose heights are numbers, is `NumberCurves.yield_area_equal_by_antiderivative`)
+    (Brennan's move review, Dec 14, 2026: "Merge them").
 
     Plain words: if F climbs like f, so that over any short stretch F's rise is f's height times the length up to
     a square of the length, then the area under f from a to b is F's whole rise, F(b) − F(a).
@@ -200,7 +202,7 @@ theorem leftSum_holds {f : Rat → Rat} {a b L : Rat} (hab : a ≤ b) (hL : 0 �
     operation is `ftc` on page 7.2.1. Mathlib: `intervalIntegral.integral_eq_sub_of_hasDerivAt`.
 
     Example: `area_under_x_from_zero_to_one` (F = x²/2). -/
-theorem yield_area_equal_by_antiderivative {f : Rat → Rat} {a b L : Rat} (hab : a ≤ b) (hL : 0 ≤ L)
+theorem yield_area_equal_by_antiderivative_of_fraction_curve {f : Rat → Rat} {a b L : Rat} (hab : a ≤ b) (hL : 0 ≤ L)
     (hf : SlopeBound f a b L) (F : Rat → Rat) {M : Rat} (hM : 0 ≤ M)
     (hF : ∀ x y, a ≤ x → x ≤ y → y ≤ b →
       F y - F x - f x * (y - x) ≤ M * (y - x) * (y - x) ∧ -(M * (y - x) * (y - x)) ≤ F y - F x - f x * (y - x)) :
@@ -252,7 +254,7 @@ theorem slope_x_zero_one : SlopeBound (fun x => x) 0 1 1 := by
 /-- **The area under x from 0 to 1 is 1/2.** -/
 theorem area_under_x_from_zero_to_one :
     areaUnder (fun x => x) 0 1 1 (by decide +kernel) (by decide +kernel) slope_x_zero_one ≈ ofRat (1 / 2) := by
-  have h := yield_area_equal_by_antiderivative (by decide +kernel) (by decide +kernel) slope_x_zero_one (fun x => x * x / 2)
+  have h := yield_area_equal_by_antiderivative_of_fraction_curve (by decide +kernel) (by decide +kernel) slope_x_zero_one (fun x => x * x / 2)
     (M := 1 / 2) (by decide +kernel) (by
       intro x y _ hxy _
       have hs := yield_product_keeps_sign_above_zero .weak (show (0 : Rat) ≤ y - x by grind)
@@ -275,7 +277,7 @@ theorem slope_sq_zero_one : SlopeBound (fun x => x * x) 0 1 2 := by
 /-- **The area under x² from 0 to 1 is 1/3.** -/
 theorem area_under_sq_from_zero_to_one :
     areaUnder (fun x => x * x) 0 1 2 (by decide +kernel) (by decide +kernel) slope_sq_zero_one ≈ ofRat (1 / 3) := by
-  have h := yield_area_equal_by_antiderivative (by decide +kernel) (by decide +kernel) slope_sq_zero_one (fun x => x * x * x / 3)
+  have h := yield_area_equal_by_antiderivative_of_fraction_curve (by decide +kernel) (by decide +kernel) slope_sq_zero_one (fun x => x * x * x / 3)
     (M := 1) (by decide +kernel) (by
       intro x y hx hxy hy
       have hd : (0 : Rat) ≤ y - x := by grind

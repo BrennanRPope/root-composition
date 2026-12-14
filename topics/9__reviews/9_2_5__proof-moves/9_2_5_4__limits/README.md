@@ -55,12 +55,12 @@ is to prove that piece in Mathlib on the Mac and keep the bracket version as its
 
 | Move | Interface | Familiar name |
 |---|---|---|
-| **yield bound of limit by every lower bracket end** | takes a number x and a fraction q with x.lo n ≤ q for every n; returns x ≤ q | a limit keeps a bound every term keeps (Mathlib `le_of_tendsto'`, `ciSup_le`) |
-| **yield floor of limit by every upper bracket end** | takes a number x and a fraction q with q ≤ x.hi n for every n; returns q ≤ x | a limit keeps a floor every term keeps (Mathlib `ge_of_tendsto'`, `le_ciInf`) |
+| **yield upper bound of limit by every lower bracket end** | takes a number x and a fraction q with x.lo n ≤ q for every n; returns x ≤ q | a limit keeps a bound every term keeps (Mathlib `le_of_tendsto'`, `ciSup_le`) |
+| **yield lower bound of limit by every upper bracket end** | takes a number x and a fraction q with q ≤ x.hi n for every n; returns q ≤ x | a limit keeps a floor every term keeps (Mathlib `ge_of_tendsto'`, `le_ciInf`) |
 
 Each is one line, and that is the point: once a number is its brackets, a bound on every cut is a bound on the
 number. This is the step the bounds round was missing ("every finite cut" to "the function"). They are the same
-action in opposite directions, kept as two moves like **yield bound by triangle** and **yield floor by reverse
+action in opposite directions, kept as two moves like **yield squared norm of sum at most square of summed norm bounds** and **yield floor by reverse
 triangle**. Mathlib's versions live on its real numbers; these work on brackets of fractions in core Lean, so they are
 not copies under the move set 2.0 rule.
 
@@ -71,8 +71,8 @@ u N = s N + 1/(N!·N) comes down, and every staircase sits under every u N. Here
 
 | Result | How | Lean |
 |---|---|---|
-| e ≤ 3 | yield bound of limit by every lower bracket end, from s N < 3 | `e_le_three` |
-| (1 + 1/n)ⁿ ≤ e for every n ≥ 1 | yield floor of limit by every upper bracket end, from the staircase under every u N | `stair_le_e` |
+| e ≤ 3 | yield upper bound of limit by every lower bracket end, from s N < 3 | `e_le_three` |
+| (1 + 1/n)ⁿ ≤ e for every n ≥ 1 | yield lower bound of limit by every upper bracket end, from the staircase under every u N | `stair_le_e` |
 | 2.7182818 ≤ e ≤ 2.7182819 | one move each way, plus a kernel check of s 10 and u 10 | `e_seven_places` |
 
 Page 0.3.1 said: "core Lean has no real numbers or limits. The last step, 'so the staircase and the sums close on one
@@ -104,13 +104,24 @@ the facts about e are stated about the number itself.
 - **The chain rule: step 2 of 4 toward Γ at fractions, done Dec 13, 2026** on [9.2.5.4.20](9_2_5_4_20__chain-rule/README.md): candidate move **yield close antiderivative along rising curve**; e^(−u^q) as a number curve; ∫₀^X q u^(q−1) e^(−u^q) du = 1 − e^(−X^q).
 - **Γ at fractions: step 3 of 4, done Dec 13, 2026** on [9.2.5.4.21](9_2_5_4_21__gamma-at-fractions/README.md): Γ(p/q) = q ∫₀^∞ u^(p−1) e^(−u^q) du as a number for every fraction; check q = 1 gives n!.
 - **Γ(s + 1) = s · Γ(s): step 4 of 4, done Dec 13, 2026** on [9.2.5.4.22](9_2_5_4_22__gamma-step/README.md): by parts at every fraction, out to infinity; new candidate move yield area to infinity equal by shrinking bound.
-- **Γ(kp/kq) = Γ(p/q), done Dec 13, 2026** on [9.2.5.4.23](9_2_5_4_23__gamma-same-fraction/README.md): Gamma depends only on the fraction, so Γ(2/4) = Γ(1/2); new candidate move yield area equal scaled area by matching rises.
-- **Powers t^(p/q), done Dec 13, 2026** on [9.2.5.4.24](9_2_5_4_24__fraction-powers/README.md): q-th roots by halving, power rules at fractions; new candidate move yield equal nonnegative numbers by equal powers.
+- **Γ(kp/kq) = Γ(p/q), done Dec 13, 2026** on [9.2.5.4.23](9_2_5_4_23__gamma-same-fraction/README.md): Gamma depends only on the fraction, so Γ(2/4) = Γ(1/2); new candidate move yield area equal scaled area by scaled antiderivative rises.
+- **Powers t^(p/q), done Dec 13, 2026** on [9.2.5.4.24](9_2_5_4_24__fraction-powers/README.md): q-th roots by halving, power rules at fractions; new candidate move yield equal nonnegative numbers by equal positive powers.
 - **Negative powers t^(−p/q), done Dec 14, 2026** on [9.2.5.4.25](9_2_5_4_25__negative-powers/README.md): one over a number, and the rules for negative powers.
 - **Box areas, done Dec 14, 2026** on [9.2.5.4.26](9_2_5_4_26__box-areas/README.md): the area under heights that are numbers, from floor and ceiling boxes; rising times falling always has one.
 - **Number curves and box areas agree, done Dec 14, 2026** on [9.2.5.4.27](9_2_5_4_27__curve-boxes/README.md): a curve's area sits between any floor and ceiling box sums of its values.
 - **Γ's t-form on [α, β], done Dec 14, 2026** on [9.2.5.4.28](9_2_5_4_28__gamma-t-form/README.md): substituting t = u^q, the t-area is q times the u-area.
 - **Γ's t-form out to infinity, done Dec 14, 2026** on [9.2.5.4.29](9_2_5_4_29__gamma-t-form-to-infinity/README.md): the blow-up near t = 0 bounded, and Γ(s) = ∫₀^∞ t^(s−1) e^(−t) dt at every fraction s.
+- **e and t to the power of a number, done Dec 14, 2026** on [9.2.5.4.30](9_2_5_4_30__power-of-a-number/README.md): e^X for any number X, and t^s = e^(s·log t) for any number s, with t^0 = 1 and t^(s + r) = t^s·t^r. Next: e^(log t) = t, then Γ's integral for any s.
+- **log as the area under 1/x, done Dec 14, 2026** on [9.2.5.4.31](9_2_5_4_31__area-log/README.md): the area under 1/x from a to b equals log b − log a, so the area log and the series log are one log; scaling the x-axis keeps the area, which gives log(xy) = log x + log y. Brennan: "The more geometric proofs, the better." Next: e^(log t) = t.
+- **e^(log t) = t, done Dec 14, 2026** on [9.2.5.4.32](9_2_5_4_32__exp-of-log/README.md): the area under 1/x sits between an inner and an outer box, e sits above its tangent line, and a telescope along [1, t] closes e^(log t) onto t for every fraction t > 0, so t^1 = t. Next: Γ's integral for any s.
+- **Γ(s) for every number s, done Dec 14, 2026** on [9.2.5.4.33](9_2_5_4_33__gamma-of-number/README.md): the height is t^s (rising) times e^(−t)/t (falling), one shape for every s with no split at s = 1; halving shells near 0 and unit pieces far out telescope, so the area out to both ends settles. It does not depend on σ, and Γ(1) = 1. Candidate moves yield area over joined intervals equal sum of areas and yield rising falling area at most corner box (in move review round 2 the first merged into the split-at-point move and the second became the field `RisingFalling.height_at_most_corner`). Next: Γ(s + 1) = s·Γ(s) for every s.
+- **Γ(s + 1) = s·Γ(s) for every number s, done Dec 14, 2026** on [9.2.5.4.34](9_2_5_4_34__gamma-step-of-number/README.md): the region under the curve (t^s, e^(−t)) cut across gives Γ(s + 1), cut down gives s·Γ(s); on each piece the two cuts differ by a thin strip, the strips stack into one box that shrinks to 0, and the corners vanish at both ends. Candidate moves yield successive cross product sum at most twice end product and yield power times exp area by parts (generalized in move review round 2 to yield area by parts, for any rising curve times any falling curve).
+- **Angle area = Gregory's sum, done Dec 14, 2026** on [9.2.5.4.35](9_2_5_4_35__angle-area/README.md): the area under 1/(1 + s²) from 0 to x, for 0 ≤ x ≤ 1, is squeezed between the areas under Gregory's polynomials 1 − s² + s⁴ − …, which are Gregory's partial sums. Step 1 of 5 toward Γ(1/2)² = π.
+- **Area by substitution and π/4, done Dec 14, 2026** on [9.2.5.4.36](9_2_5_4_36__area-by-substitution/README.md): candidate move yield equal area by substitution (bend the line by g; the area under f over the bent pieces is the area under f(g u)·g'(u)); turning the slope by c keeps the angle area exactly; three turns give A(1) + A(1/239) = 4·A(1/5), so the area under 1/(1 + s²) from 0 to 1 is π/4. Step 2 of 5 toward Γ(1/2)² = π.
+- **Half the square, done Dec 14, 2026** on [9.2.5.4.37](9_2_5_4_37__half-square/README.md): candidate move yield area of rising falling equal by antiderivative (a rule Φ whose rises sit between the corner boxes is the area); the area under A(x)·e^(−x²) from 0 to R is A(R)²/2, with A the bell's area, and each row along y = x·s has area e^(−x²)·A(x). Step 3 of 5 toward Γ(1/2)² = π.
+- **Swap the order, done Dec 14, 2026** on [9.2.5.4.38](9_2_5_4_38__swap-order/README.md): candidate moves yield equal iterated areas by swapping order (one grid of cells added by rows or by columns gives the same area) and yield area of box heights monotone in heights; the wedge 0 ≤ y ≤ x ≤ R added both ways gives (1 − e^(−R²))·π/4 ≤ A(R)² ≤ π/4. Step 4 of 5 toward Γ(1/2)² = π.
+- **Γ(1/2)² = π, done Dec 14, 2026** on [9.2.5.4.39](9_2_5_4_39__gamma-half-square/README.md): candidate move yield square of area to infinity equal by shrinking bound (when the squares of the areas out to each end close in on Y, the square of the area to infinity is Y); the bell's area out to infinity squared is π/4, so Γ(1/2) · Γ(1/2) ≈ π. Step 5 of 5.
+- **The root of a number and Γ(1/2) = √π, done Dec 14, 2026** on [9.2.5.4.40](9_2_5_4_40__root-of-number/README.md): the q-th root of any number X ≥ 0 from the fraction roots of its two bracket ends; its q-th power is X and it is the only such number ≥ 0, so Γ(1/2) = √π.
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions

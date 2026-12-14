@@ -8,6 +8,11 @@ proofs." About graphics: "We could at least look to those for inspiration as far
 be useful." And the reason: "what I'm trying to do is ... use some of the applied mathematics work that's already been
 done in the world, come back to pure mathematics and then apply it again."
 
+**Disciplines (Dec 14, 2026).** The names are now checked against mathematics (with Mathlib), computer science
+(programming languages, SQL), computer graphics (shaders, WebGL, Three.js), physics and other engineering fields such
+as signal processing (Brennan, call: "I just wanted to include computer science"; "I can see physics being a big
+one"). The rule is on [9.2.5](../README.md#which-moves-come-in-and-the-veneer-rule).
+
 **The result.** Thirty operations from the three families, checked against the proof moves of
 [9.2.5](../README.md). Fourteen are already here, as a move or a library theorem under another name: map is carry, a
 join is compose, a shader's affine matrix is the lift. Thirteen are candidates that could shorten proofs. Three were first marked as
@@ -23,7 +28,7 @@ core Lean, no `sorry`): fuse, guard, clamp, pin, defer, bracket, halve, decline 
 swizzle, with GROUP BY and swap across from the earlier round and map, filter, fold, zip and scan as a thin veneer
 over Lean's list functions. Each has a use count and an example in the generated table on [9.2.5](../README.md), and
 `try_moves` tries every one. The rule for admitting a move is on 9.2.5.
-Under the naming scheme, clamp, pin, bracket and probe are now **yield chance range**, **yield wall fixed**, **yield composition monotone in both inputs** and **is on wall** (renamed Dec 10, Brennan: "Rename all"; old names kept as aliases, see [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft)).
+Under the naming scheme, clamp, pin, bracket and probe are now **yield probabilistic sum stays in unit interval**, **yield wall fixed**, **yield composition monotone in both inputs** and **yield zero product property of chain** (renamed Dec 10, Brennan: "Rename all"; old names kept as aliases, see [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft)).
 
 **Names (Dec 10, evening).** Brennan's naming scheme is on [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft):
 `is_` for yes-or-no tests, `yield_` for moves that change no shape and hand back a proved fact, plain verbs for
@@ -51,7 +56,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 | fold / reduce | combine a list into one value from a start value | a **big composition** ∘ over a list, as Mathlib's `List.prod` is for × | yes: one theorem for n elements, not one per n |
 | fold–map fusion | a fold after a map is one fold | carry for a whole list: lift of a big composition is the big product of lifts | yes: inclusion–exclusion for n events in one statement |
 | scan | a running fold: every partial result | the running turn in the helix comparison ([2.2.5](../../../2__shapes/2_2_5__shape-dial-survey/README.md), B10) | yes: a certificate for every prefix at once |
-| zipWith | combine two lists point by point | the ratio of two helices at each point; the mixed step in `no_twist` | maybe |
+| zipWith | combine two lists point by point | the ratio of two helices at each point; the mixed step (`no_twist` then, dropped as a move Dec 14, 2026) | maybe |
 | iterate | apply a step n times | **climb**, **flatten** | have |
 | fix | a value the step leaves alone | every line on dial k fixes −1/k, the wall (`lawMap_fixes_wall`, page 0.7); not yet named as a move | yes: absorb and solve could cite it instead of computing |
 | proof as a value | a proof is data passed to the next function (Curry–Howard) | the certificate row of 9.2.5's SQL reading | have |
@@ -62,7 +67,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 
 | Operation | What it does | Lines up with | Shorter? |
 |---|---|---|---|
-| view | rewrite every row, nothing lost | **lift**, **turn**, **apply** | have |
+| view | rewrite every row, nothing lost | **lift**, **turn** (dropped Dec 14, 2026: composition itself), **apply** | have |
 | join | two rows in, one row out | **compose** | have |
 | optimiser rewrites | equal queries: reassociate and reorder joins | **regroup**, **swap**, **collapse**, `circ_ac` | have |
 | recursive query | join a row with itself n times | **climb**, **flatten** | have |
@@ -86,7 +91,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 | clamp / saturate | keep a value in a range | same as CHECK: a chance stays in [0, 1] under dial −1 | yes, with CHECK |
 | slerp | interpolate along a rotation, at a constant rate | a fractional climb: slope to the power t along the helix | maybe: needs powers and logs (Mathlib) |
 | dFdx / dFdy | derivatives across the screen | dual numbers (dial 0) and the jet solver ([7.2.9](../../../7__pure-math/7_2_9__jet-solver/README.md)) | have |
-| swizzle | pick or reorder parts of a vector (v.yx) | read the parts of a multi-part number (quaternions, the four-part join) | first marked no (notation only); kept as the candidate **swizzle**: swap the parts, so (3, 4) becomes (4, 3), the mirror across the line y = x. It is not the conjugate, which gives (3, −4); on a complex number swizzle is i times the conjugate. Merged (Brennan, Dec 12, 2026) into **view as mirrored**, the mirror move for any number of parts (`Lean_9_2_5_1__ViewAsMirror.lean`): swizzle is its setting nrm = (1, −1), c = 0 |
+| swizzle | pick or reorder parts of a vector (v.yx) | read the parts of a multi-part number (quaternions, the four-part join) | first marked no (notation only); kept as the candidate **swizzle**: swap the parts, so (3, 4) becomes (4, 3), the mirror across the line y = x. It is not the conjugate, which gives (3, −4); on a complex number swizzle is i times the conjugate. Merged (Brennan, Dec 12, 2026) into **view as reflected**, the mirror move for any number of parts (`Lean_9_2_5_1__ViewAsMirror.lean`): swizzle is its setting nrm = (1, −1), c = 0 |
 
 ## Worth trying first
 
@@ -116,7 +121,7 @@ core Lean, no `sorry`.
 **GROUP BY.** `chain k l` is the big composition a₁ ∘ … ∘ aₙ (a fold), `esymm l j` is the sum of the products of
 the j-element sub-lists, and `layers k l n` is e₁ + k·e₂ + … + k^(n−1)·eₙ.
 
-- `chain_groupBy`: every chain, of any length, is its layers. One theorem in place of one per length.
+- `yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials`: every chain, of any length, is its layers. One theorem in place of one per length.
 - `stretch_chain`: the fusion step. The slope of a chain is the product of its slopes, 1 + k·(chain) = ∏(1 + k·aᵢ).
 - `groupBy_three`: the three-way expansion (`dial_three`, page 0.2.2) as the case n = 3.
 
@@ -135,7 +140,7 @@ form inclusion–exclusion for n events needs.
 - `arrow_lift`: a line on dial k has arrow a·(k, 1). Every line on one dial points the same way.
 - `cross_dials`: across dials k₁ and k₂ the cross product is a·b·(k₁ − k₂), and on one dial it is 0
   (`cross_same_dial`), which is swap.
-- `swap_across`: the new move. f after g is g after f, then a shift by their cross product, on any dials.
+- `yield_commutator_equal_translation_by_cross_product`: the new move. f after g is g after f, then a shift by their cross product, on any dials.
   `swap_across_dials` is the case of two lifts.
 - `comm_iff_cross`: two lines commute exactly when the cross product is 0.
 - `comm_iff_same_dial` (over a field): two lines that move 0 commute exactly when they have the same dial,
@@ -168,7 +173,7 @@ Reverse, a record's `with`).
 | Select | apply a function to every item | `map` (veneer), and **carry** when the function is a lift |
 | Where | keep the items that pass a test | `filter` (veneer); `filter_guard` |
 | Aggregate | combine a list from a start value | `fold` (veneer), the same as `chain` |
-| GroupBy | group items by a key | **GROUP BY** by layers (`chain_groupBy`) |
+| GroupBy | group items by a key | **GROUP BY** by layers (`yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials`) |
 | Join | match rows from two lists | **compose** |
 | Concat, Append, Prepend | glue lists together | `fold_append`: the chain of a glued list is the two chains composed |
 | Zip | pair two lists point by point | `zip` (veneer); `zip_fold'` |
@@ -178,7 +183,7 @@ Reverse, a record's `with`).
 | Max, MaxBy | the largest item | **yield bound by unimodal maximum** (was yield bound by peak) |
 | Sum, Count | add up; count | `fold` on dial 0 (Count is the sum of ones) |
 | FirstOrDefault, DefaultIfEmpty, `??` | give a stand-in value when there is none | replaced by **decline**, which returns "no value" instead of a made-up one (the no-junk-values idea) |
-| record value equality | two records are equal when every field is | `Aff.ext'`: two lines are equal when slope and intercept are (page 0.7); also **by_lift** |
+| record value equality | two records are equal when every field is | `Aff.ext'`: two lines are equal when slope and intercept are (page 0.7); also **yield_equal_numbers_by_equal_affine_maps** |
 | deconstruction, `var (m, b) = f` | take a record apart into its fields | **stretch** and **read** |
 | expression trees, deferred execution | a query kept as data and run later | the reflection behind `circ_ac`; **defer** and **unroll** |
 | immutability, init-only | a value never changes after it is made | every Lean value is immutable |
@@ -247,8 +252,8 @@ keep needing.
 
 | Graphics feature | What it does | Ours |
 |---|---|---|
-| perspective divide | divide by depth, so far things look smaller | **set the stretch aside** (perspective to orthographic) and **defer** (divide once, at the end) |
-| normalize | scale a vector to length 1 | **set the stretch aside** |
+| perspective divide | divide by depth, so far things look smaller | **view as directions by removing positive scale factors** (perspective to orthographic) and **defer** (divide once, at the end) |
+| normalize | scale a vector to length 1 | **view as directions by removing positive scale factors** |
 | dot product | how far two vectors point the same way | the real part of z times the conjugate of w (**split** and the conjugate, not **swizzle**) |
 | quaternions | turns in 3-D | the number systems and the four-part join ([0.4.4.1](../../../0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md)) |
 | scene graph (Three.js parent and child objects) | an object's place is its parent's place, then its own move | a **fold** of lifts down the path from the root |
@@ -314,7 +319,7 @@ each, and on the try list (try_moves closes a slide goal and an unwrap goal by t
   short way round (`shortStep`); if the true step is short (less than half a turn), that gives back the true step.
   Along a walk of short steps, the wrapped readings give back exactly how far it climbed. This is the helix lift in
   steps: the circle is what you see, the helix is what you count.
-- **morph** (`morph`, `morph_frames`, built on unwrap): the finite form, below.
+- **morph** (`morph`, `equal_winding_numbers_across_frames`, built on unwrap): the finite form, below.
 
 ![morph: a loop blended into another, never crossing zero, keeps its turn count](figures/morph.png)
 
@@ -464,7 +469,7 @@ Babylon.js and PlayCanvas, whose curve and camera tools match Three.js's.
   `comm_iff_same_dial` and `on_dial` need a field, the rest work on any commutative semiring or ring.
 - The links to existing moves and theorems are to Lean names on page 9.2.5 and page 0.7, which are proved.
 - The expansion formula in item 1 is checked for three elements in Lean (`dial_three`); the n-element form follows
-  from 1 + k·(a ∘ b ∘ …) = (1 + k·a)(1 + k·b)… and is now in Lean (`chain_groupBy`).
+  from 1 + k·(a ∘ b ∘ …) = (1 + k·a)(1 + k·b)… and is now in Lean (`yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials`).
 - Round 2 (LINQ, records) is a survey: the gains are judgements; SelectMany (`unnest`), Any (`probe`) and Take, Skip and TakeWhile (`cut`) are built and proved over any commutative semiring, `probe_wall` with no zero divisors and 1 ≠ 0. Items 2, 4 and 5 hold on one dial over values with no zero divisors (2) or commuting values (4, 5); across dials order matters.
 - Round 3 (graphics beyond the shaders, animation included) is a survey; slide, zoom, unwrap and morph are built (slide over any commutative semiring and, in lerp form, any field with k ≠ 0; zoom over any commutative semiring with k′·s = k; unwrap and morph over the whole numbers, with morph's hypotheses the quarter-turn conditions and the points given as readings on a p-step circle, not as points of the plane). Morph's continuous form is stated, not proved: it needs real numbers and the sampling step. The morph picture is checked numerically for its own points only. The Three.js names are from its documented API as known, not re-read line by line for this page. The identities in items 1, 2, 6 and 7 are one-line algebra over the fractions with k ≠ 0 (item 2 is proved, `dial_rescale`); item 3's turn count is the argument principle, known, and in core Lean it would be a discrete version.
 - Rounds 4 and 5 (splines; alternatives to Three.js) are surveys, and the gains are judgements, except hull, push and bisect, which are built: hull over the fractions (any weights at least zero; the Bézier form for the quadratic curve only), push over the whole numbers with angles read on a p-step circle and the quarter-turn condition on every pushed step as a hypothesis, bisect for samples at whole-number steps (the continuous intermediate value theorem is not proved; it needs real numbers). Degree elevation is a standard Bézier fact, not proved here. The names are from the libraries' documented APIs as known, not re-read line by line.

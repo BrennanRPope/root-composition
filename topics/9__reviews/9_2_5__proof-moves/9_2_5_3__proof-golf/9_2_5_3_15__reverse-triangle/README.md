@@ -6,12 +6,12 @@
 
 The fourth bounds hole, picked because the Lee–Yang hand proof below p = 4 needs a floor under a total: the big part
 minus the small part, |M₁| − |M₀| ≤ |M|. Brennan, Dec 12, 2026 (relayed): "Do the reverse triangle". One new candidate
-move, **yield floor by reverse triangle**. Status: working. Parent: [9.2.5.3 Proof golf](../README.md). Lean:
+move, **yield lower bound by reverse triangle**. Status: working. Parent: [9.2.5.3 Proof golf](../README.md). Lean:
 [`Lean_9_2_5_3_15__GolfReverseTriangle.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_15__GolfReverseTriangle.lean), core Lean only, no
 `sorry`. The needs list is [docs/LEE-YANG-BOUNDS.md](../../../../../docs/LEE-YANG-BOUNDS.md).
 
 **The result.** For pairs of fractions a and b, if a has squared size at least A·A, b has squared size at most B·B,
-and 0 < B ≤ A, then a + b has squared size at least (A − B)·(A − B) (`yield_floor_by_reverse_triangle`). In words:
+and 0 < B ≤ A, then a + b has squared size at least (A − B)·(A − B) (`yield_lower_bound_by_reverse_triangle`). In words:
 adding a small arrow to a big one can shorten it by at most the small arrow's length. Global: one argument for every
 pair, no cases on directions.
 
@@ -30,7 +30,7 @@ proof reads that worst case off one tilted sum.
    A·B, what is left over is (A − B) times two pieces that are each not negative. So A·B·(|a + b|² − (A − B)²) ≥ 0.
 3. **Cancel A·B**, which is positive.
 
-A first try, applying the triangle move **yield bound by triangle** to (a + b) and −b, gives only the ceiling form
+A first try, applying the triangle move **yield squared norm of sum at most square of summed norm bounds** to (a + b) and −b, gives only the ceiling form
 (any ceiling C on |a + b| has C ≥ A − B). Over the fractions there is no square root to turn that into a floor on
 |a + b|², so the tilted sum is the step that does the work.
 
@@ -38,13 +38,13 @@ A first try, applying the triangle move **yield bound by triangle** to (a + b) a
 
 | Piece | Lines |
 |---|---|
-| `yield_floor_by_reverse_triangle` (the new move) | 10 |
+| `yield_lower_bound_by_reverse_triangle` (the new move) | 10 |
 | `nonneg_of_pos_mul_nonneg` (cancel a positive factor) | 6 |
 
 ## What it means for the moves
 
-- **yield floor by reverse triangle** is a candidate with no use yet in a finished proof; it is built for the
-  Lee–Yang floor |M₁| − |M₀| ≤ |M| below p = 4. It is the floor that pairs with **yield bound by triangle**, the
+- **yield lower bound by reverse triangle** is a candidate with no use yet in a finished proof; it is built for the
+  Lee–Yang floor |M₁| − |M₀| ≤ |M| below p = 4. It is the floor that pairs with **yield squared norm of sum at most square of summed norm bounds**, the
   ceiling: same objects, opposite direction, so the two stay separate moves.
 - It asks 0 < B. With B = 0 there is nothing taken away and nothing to prove beyond the floor on a itself.
 - Mathlib has the root form (`norm_sub_norm_le`, `abs_norm_sub_norm_le`); this is the squared form over fractions,
@@ -62,6 +62,6 @@ A first try, applying the triangle move **yield bound by triangle** to (a + b) a
 |---|---|
 | Reverse triangle inequality | known (any analysis text; Mathlib `norm_sub_norm_le`) |
 | Proof by the tilted sum B·a + A·b | known in spirit (the equality case of Cauchy–Schwarz); this squared form not checked against print |
-| As one candidate move, the floor partner of yield bound by triangle, aimed at Lee–Yang | reframing (ours) |
+| As one candidate move, the floor partner of yield squared norm of sum at most square of summed norm bounds, aimed at Lee–Yang | reframing (ours) |
 
 No new mathematics.

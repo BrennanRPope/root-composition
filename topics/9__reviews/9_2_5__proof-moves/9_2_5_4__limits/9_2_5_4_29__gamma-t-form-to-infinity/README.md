@@ -24,8 +24,8 @@ height stays between 0 and 1, so the piece is at most α, and at most q·α on t
 |---|---|---|
 | Γ as ∫₀^∞ t^(s−1) e^(−t) dt | `yield_gamma_at_fraction_equal_t_form_area_to_infinity` | the t-form areas settle on Γ((n + 1)/q) |
 | The blow-up near 0 | `yield_gamma_height_area_near_zero_at_most_width` | the piece next to 0 is between 0 and α (u-ruler) |
-| Height bounds times width | `yield_number_curve_area_between_height_bounds_times_width` (candidate move) | m ≤ height ≤ M gives m·(b − a) ≤ area ≤ M·(b − a) |
-| Area within its tail | `yield_area_within_tail_of_area_to_infinity` (candidate move) | each area out to an end is within that end's tail of the whole |
+| Height bounds times width | `yield_number_curve_area_between_lower_and_upper_box_sums_with_one_box` (candidate move) | m ≤ height ≤ M gives m·(b − a) ≤ area ≤ M·(b − a) |
+| Area within its tail | `yield_area_to_end_within_tail_bound_of_area_to_infinity` (candidate move) | each area out to an end is within that end's tail of the whole |
 | Both ends at once | `tFormOutward`, `tOutArea_near_gamma` | the areas from (1 + j)^(−q) to (1 + j)^q, within q·(1 + 2D)/(1 + j) of Γ |
 | Check | `t_form_at_whole_numbers_equal_factorial` | at q = 1, ∫₀^∞ tⁿ e^(−t) dt = n! |
 

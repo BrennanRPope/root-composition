@@ -32,7 +32,7 @@ One argument for every curve that settles; no case split.
 | The diagonal walk | `diagonalStep`, `diagonalPair`, `diagonalPair_walk`, `diagonalPair_onto` | every pair of whole numbers on one computed walk |
 | Areas out to farther ends | `OutwardAreas`, `OutwardAreas.pair_cuts_never_cross`, `OutwardAreas.cuts_close` | areas that settle within a shrinking tail, and their widened cuts |
 | The area out to infinity | `OutwardAreas.toInfinity` | the number those cuts close in on |
-| **yield area to infinity equal by tail bound** (candidate) | `yield_area_to_infinity_equal_by_tail_bound` | a number within the tail of every area out to an end is the area out to infinity |
+| **yield area to infinity equal by shrinking bound**, tail-bound setting (candidate; was yield area to infinity equal by tail bound, merged in Brennan's move review, Dec 14, 2026) | `yield_area_to_infinity_equal_by_shrinking_bound_with_tail_bound` | a number within the tail of every area out to an end is the area out to infinity |
 | Settling from a shared bound | `settle_of_shared_bound` | areas each within b j of one number settle within 2·b j of each other |
 | 0 ≤ e^(−x) ≤ 2/(1 + x) | `expSum_neg_eventually_bounded`, `exp_neg_between_zero_and_two_over` | from e^(−x)·e^x = 1 on partial sums (`product_gap_le`) and e^x ≥ 1 + x |
 | **∫₀^∞ e^(−t) dt = 1** | `expNegArea`, `expNegArea_near_one`, `expNegOutward`, `area_under_exp_neg_to_infinity` | the areas out to 0, 1, 2, … within 2/(1 + j) of 1 |

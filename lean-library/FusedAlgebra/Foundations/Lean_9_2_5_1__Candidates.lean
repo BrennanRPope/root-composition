@@ -15,7 +15,7 @@
   | CHECK constraint | **guard**: a property closed under composition holds for every fold | query |
   | clamp / saturate | **guard** on dial −1: chances stay in [0, 1] | query |
   | scan, window SUM | **scan** (in the veneer): the running totals; one guard covers every prefix | query |
-  | fix | **yield_wall_fixed** (was pin): every line on dial k leaves the wall −1/k where it is | query |
+  | fix | **yield composition with absorbing element equal absorbing element**, wall setting (was yield wall fixed, before that pin): every line on dial k leaves the wall −1/k where it is | query |
   | homogeneous coordinates | **defer**: keep x as a pair (p, w) and divide once, at the end; no wall case | camera (keeps the point) |
   | interval rows | **yield_composition_monotone_in_both_inputs** (was bracket): on a dial k ≥ 0 with values ≥ 0, a range composes to a range | query |
   | slerp (fractional climb) | **halve**: a half step, h ∘ h = a, climbs twice as fast | camera (keeps the climb) |
@@ -56,13 +56,13 @@ theorem fold_append (k : R) : ∀ l l' : List R, chain k (l ++ l') = circK k (ch
 /-- The lines of a list, composed in order. -/
 def foldLines (k : R) : List R → Aff R
   | [] => Aff.id
-  | a :: l => view_as_line k a ⊚ foldLines k l
+  | a :: l => view_as_affine_map k a ⊚ foldLines k l
 
 /-- **fuse**: lifting a fold is folding the lifts (map then fold is one fold).
     Not an RCL move: the move fuse was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.prod_map`. -/
-theorem fuse (k : R) : ∀ l : List R, view_as_line k (chain k l) = foldLines k l
-  | [] => by simp only [chain, foldLines]; exact view_as_line_zero k
-  | a :: l => by simp only [chain, foldLines]; rw [view_as_line_compose, fuse k l]
+theorem fuse (k : R) : ∀ l : List R, view_as_affine_map k (chain k l) = foldLines k l
+  | [] => by simp only [chain, foldLines]; exact view_as_affine_map_zero k
+  | a :: l => by simp only [chain, foldLines]; rw [view_as_affine_map_compose, fuse k l]
 
 /-- **zip**: fold two lists of the same length zipped point by point, or fold each and compose: the same. -/
 theorem zip_fold (k : R) : ∀ l l' : List R, l.length = l'.length →
@@ -105,21 +105,22 @@ section Ring
 variable {R : Type} [CommRing R]
 
 /-- A line acting on a point kept as a pair (p, w), read as p / w; no division happens. -/
-def applyH (f : Aff R) (x : R × R) : R × R := (f.m * x.1 + f.b * x.2, x.2)
+def applyH (f : Aff R) (x : R × R) : R × R := (f.slope * x.1 + f.b * x.2, x.2)
 
 /-- The input that gives c, kept as a pair: (c − b, m), read as (c − b) / m. -/
-def solveH (f : Aff R) (c : R) : R × R := (c - f.b, f.m)
+def solveH (f : Aff R) (c : R) : R × R := (c - f.b, f.slope)
 
 /-- **defer**: the line sends the deferred answer to (m·c, m), which reads as c. No slope-≠-0 case: at the wall
     (m = 0) the answer is the pair (0, 0), the point with no reading, instead of a case split or a junk value.
     Plain words: Solve a line without dividing: keep the answer as a pair and read it off only at the end, so a flat line needs no special case.
-    Formal: solveH f c = (c − f.b, f.m), a pair (numerator, denominator); applyH f (solveH f c) = (f.m·c, f.m), which reads as c whenever f.m ≠ 0.
+    Formal: solveH f c = (c − f.b, f.slope), a pair (numerator, denominator); applyH f (solveH f c) = (f.slope·c, f.slope), which reads as c whenever f.slope ≠ 0.
+    Was: defer (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
-theorem defer_solve (f : Aff R) (c : R) : applyH f (solveH f c) = (f.m * c, f.m) := by
+theorem view_as_homogeneous_coordinates_solve (f : Aff R) (c : R) : applyH f (solveH f c) = (f.slope * c, f.slope) := by
   unfold applyH solveH; simp only [Prod.mk.injEq]; constructor <;> grind
 
 /-- And deferred points go through composition with no division: do g, then f. -/
-theorem defer_compose (f g : Aff R) (x : R × R) : applyH (f ⊚ g) x = applyH f (applyH g x) := by
+theorem view_as_homogeneous_coordinates_compose (f g : Aff R) (x : R × R) : applyH (f ⊚ g) x = applyH f (applyH g x) := by
   unfold applyH Aff.comp; simp only [Prod.mk.injEq]; constructor <;> grind
 
 end Ring
@@ -128,17 +129,20 @@ section Field
 variable {K : Type} [Field K]
 
 /-- Off the wall, dividing at the end gives `solve`'s answer. -/
-theorem defer_reads (f : Aff K) (c : K) : (solveH f c).1 / (solveH f c).2 = (c - f.b) / stretch f := rfl
+theorem view_as_homogeneous_coordinates_reads (f : Aff K) (c : K) : (solveH f c).1 / (solveH f c).2 = (c - f.b) / f.slope := rfl
 
-/-- **yield_wall_fixed** (was pin): every line on dial k ≠ 0 leaves the wall −1/k where it is (the borrowed "fix", a fixed point).
+/-- Wall setting of *yield composition with absorbing element equal absorbing element* (was **yield wall fixed**, before
+    that pin): on a field with k ≠ 0 the absorbing element is the wall −1/k, so every line on dial k leaves it where
+    it is (the borrowed "fix", a fixed point).
     Plain words: Every line on a nonzero dial leaves the wall point where it is.
-    Formal: for k ≠ 0, (view_as_line k a).apply (−1/k) = −1/k.
-Mathlib: `Function.IsFixedPt` (generic). -/
-theorem yield_wall_fixed (k a : K) (hk : k ≠ 0) : (view_as_line k a).apply (-1 / k) = -1 / k := lawMap_fixes_wall k a hk
+    Formal: for k ≠ 0, (view_as_affine_map k a).apply (−1/k) = −1/k; the merged move's second part with w = −1/k, read
+    through apply. Mathlib: `Function.IsFixedPt` (generic). -/
+theorem yield_composition_with_absorbing_element_equal_absorbing_element_at_wall (k a : K) (hk : k ≠ 0) :
+    (view_as_affine_map k a).apply (-1 / k) = -1 / k := lawMap_fixes_wall k a hk
 
-/-- Old name of `yield_wall_fixed`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
-theorem pin (k a : K) (hk : k ≠ 0) : (view_as_line k a).apply (-1 / k) = -1 / k := by
-  intros; apply yield_wall_fixed <;> assumption
+/-- Old name, pin, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem pin (k a : K) (hk : k ≠ 0) : (view_as_affine_map k a).apply (-1 / k) = -1 / k :=
+  yield_composition_with_absorbing_element_equal_absorbing_element_at_wall k a hk
 
 end Field
 
@@ -148,7 +152,7 @@ end Field
 theorem guard_off_wall (k : Rat) : Guarded k (fun a => 1 + k * a ≠ 0) := by
   refine ⟨by grind, fun a b ha hb => ?_⟩
   show 1 + k * circK k a b ≠ 0
-  rw [stretch_compose]
+  rw [yield_slope_of_composition_equal_product_of_slopes_of_numbers]
   intro h0
   rcases Rat.mul_eq_zero.mp h0 with h1 | h1 <;> contradiction
 
@@ -156,22 +160,24 @@ theorem guard_off_wall (k : Rat) : Guarded k (fun a => 1 + k * a ≠ 0) := by
 theorem guard_pos_slope (k : Rat) : Guarded k (fun a => 0 < 1 + k * a) := by
   refine ⟨by grind, fun a b ha hb => ?_⟩
   show 0 < 1 + k * circK k a b
-  rw [stretch_compose]; exact yield_product_keeps_sign_above_zero .strict ha hb
+  rw [yield_slope_of_composition_equal_product_of_slopes_of_numbers]; exact yield_product_keeps_sign_above_zero .strict ha hb
 
-/-- **yield_chance_range** (was clamp; guard on dial −1): chances stay in [0, 1]; a ∘ b = a + b − ab is the chance of either.
+/-- **yield_probabilistic_sum_stays_in_unit_interval** (was clamp; guard on dial −1): chances stay in [0, 1]; a ∘ b = a + b − ab is the chance of either.
     Plain words: On dial −1, combining two chances gives another chance, so the answer stays between 0 and 1.
     Formal: Guarded (−1) (fun a => 0 ≤ a ∧ a ≤ 1): on dial −1, a ∘ b = a + b − ab stays in [0, 1] when a and b do.
-Mathlib: `unitInterval`. -/
-theorem yield_chance_range : Guarded (-1 : Rat) (fun a => 0 ≤ a ∧ a ≤ 1) := by
+Mathlib: `unitInterval`.
+    Standard terms: probabilistic sum, a t-conorm (fuzzy logic); P(A or B) for independent events (probability); screen blend mode 1 − (1 − a)(1 − b) (graphics); reliability of parallel parts (engineering).
+    Was: yield chance range (naming pass, Dec 14, 2026: "All of them"). -/
+theorem yield_probabilistic_sum_stays_in_unit_interval : Guarded (-1 : Rat) (fun a => 0 ≤ a ∧ a ≤ 1) := by
   refine ⟨by grind, fun a b ⟨a0, a1⟩ ⟨b0, b1⟩ => ?_⟩
   have h1 : 0 ≤ (1 - a) * b := yield_product_keeps_sign_above_zero .weak (by grind) b0
   have h2 : 0 ≤ (1 - a) * (1 - b) := yield_product_keeps_sign_above_zero .weak (by grind) (by grind)
   show 0 ≤ circK (-1) a b ∧ circK (-1) a b ≤ 1
   unfold circK; constructor <;> grind
 
-/-- Old name of `yield_chance_range`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+/-- Old name of `yield_probabilistic_sum_stays_in_unit_interval`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem guard_chance : Guarded (-1 : Rat) (fun a => 0 ≤ a ∧ a ≤ 1) := by
-  intros; apply yield_chance_range <;> assumption
+  intros; apply yield_probabilistic_sum_stays_in_unit_interval <;> assumption
 
 /-- **yield_composition_monotone_in_both_inputs** (was bracket): on a dial k ≥ 0, with values ≥ 0, composition keeps order, so a row [a₁, a₂] composed with a row
     [b₁, b₂] lands in [a₁ ∘ b₁, a₂ ∘ b₂]: one row stands for a whole range.
@@ -200,7 +206,7 @@ section Decline
 variable {K : Type} [Field K] [DecidableEq K]
 
 /-- The input that gives c, or nothing at the wall: no junk value. -/
-def solveOpt (f : Aff K) (c : K) : Option K := if stretch f = 0 then none else some ((c - f.b) / stretch f)
+def solveOpt (f : Aff K) (c : K) : Option K := if f.slope = 0 then none else some ((c - f.b) / f.slope)
 
 /-- **decline**: an answer that comes back is a real answer...
     Not an RCL move: the move decline was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Option` (core Lean). -/
@@ -213,7 +219,7 @@ theorem decline_some {f : Aff K} {c x : K} (h : solveOpt f c = some x) : f.apply
     exact solve f c hm
 
 /-- ... and nothing comes back exactly at the wall. -/
-theorem decline_none (f : Aff K) (c : K) : solveOpt f c = none ↔ stretch f = 0 := by
+theorem decline_none (f : Aff K) (c : K) : solveOpt f c = none ↔ f.slope = 0 := by
   unfold solveOpt; split <;> simp_all
 
 end Decline
@@ -228,7 +234,7 @@ def unroll (k : R) (s : Nat → R) : Nat → R
 
 /-- **unroll**: any prefix's slope is the product of its slopes, with no limit taken. -/
 theorem unroll_stretch (k : R) (s : Nat → R) : ∀ n, 1 + k * unroll k s (n + 1) = (1 + k * unroll k s n) * (1 + k * s n)
-  | n => by simp only [unroll]; exact stretch_compose k _ _
+  | n => by simp only [unroll]; exact yield_slope_of_composition_equal_product_of_slopes_of_numbers k _ _
 
 /-- Unroll m values, then n more: the same as m + n at once (the stream shifted by m for the rest).
     Not an RCL move: the move unroll was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Function.iterate_add`. -/
@@ -379,7 +385,7 @@ Brennan, Dec 10, 2026 (call), on the top three of the LINQ survey: "Yes. I'd lik
 
 **probe** asks a whole chain a yes-or-no question by asking its pieces. It works for any test that a composition
 passes exactly when one of its two pieces does and that 0 fails, the way a product is 0 exactly when a factor is.
-Being on the wall −1/k is such a test, because the slope of a chain is the product of the slopes (`stretch_compose`).
+Being on the wall −1/k is such a test, because the slope of a chain is the product of the slopes (`yield_slope_of_composition_equal_product_of_slopes_of_numbers`).
 
 **cut** splits a chain at any point and glues it back: the chain is the chain of the first part composed with the
 chain of the rest. `cut_while` cuts where a test first fails, such as the rising part of a one-peak list. -/
@@ -401,16 +407,20 @@ theorem probe {k : R} {P : R → Prop} (hP : ∀ a b, P (circK k a b) ↔ P a �
       · exact Or.inl h
       · exact Or.inr ⟨b, hb, h⟩
 
-/-- **is_on_wall** (was probe the wall): a chain lands on the wall −1/k (its slope 1 + k·x is 0) exactly when some piece does. Needs
+/-- **yield_zero_product_property_of_chain** (was probe the wall): a chain lands on the wall −1/k (its slope 1 + k·x is 0) exactly when some piece does. Needs
     values where a product is 0 only when a factor is (whole numbers, fractions), and 1 ≠ 0.
     Plain words: A chain of numbers lands on the wall (slope 0) exactly when one of its pieces does.
     Formal: where products vanish only through a factor and 1 ≠ 0: 1 + k·fold k l = 0 ↔ ∃ a ∈ l, 1 + k·a = 0.
-Mathlib: `List.prod_eq_zero_iff`. -/
-theorem is_on_wall {k : R} (hz : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h1 : (1 : R) ≠ 0) (l : List R) :
+Mathlib: `List.prod_eq_zero_iff`.
+    Was: is on wall (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Standard terms: zero-product property, no zero divisors (algebra; Mathlib `mul_eq_zero`, `NoZeroDivisors`); absorbing element (computer science).
+    Was: yield chain equals absorbing element iff some piece does (naming pass, Dec 14, 2026: "All of them").
+-/
+theorem yield_zero_product_property_of_chain {k : R} (hz : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h1 : (1 : R) ≠ 0) (l : List R) :
     1 + k * fold k l = 0 ↔ ∃ a ∈ l, 1 + k * a = 0 := by
   refine probe (P := fun x => 1 + k * x = 0) (fun a b => ?_) ?_ l
   · show 1 + k * circK k a b = 0 ↔ _
-    rw [stretch_compose]
+    rw [yield_slope_of_composition_equal_product_of_slopes_of_numbers]
     constructor
     · exact hz _ _
     · rintro (h | h)
@@ -419,10 +429,10 @@ theorem is_on_wall {k : R} (hz : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h1
   · show ¬ (1 + k * 0 = 0)
     rw [Semiring.mul_zero, Semiring.add_zero]; exact h1
 
-/-- Old name of `is_on_wall`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+/-- Old name of `yield_zero_product_property_of_chain`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem probe_wall {k : R} (hz : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h1 : (1 : R) ≠ 0) (l : List R) :
     1 + k * fold k l = 0 ↔ ∃ a ∈ l, 1 + k * a = 0 := by
-  intros; apply is_on_wall <;> assumption
+  intros; apply yield_zero_product_property_of_chain <;> assumption
 
 /-- **cut**: a chain is the chain of its first n pieces composed with the chain of the rest.
     Not an RCL move: the move cut was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.prod_append` (core Lean). -/
@@ -437,6 +447,6 @@ theorem cut_while (k : R) (p : R → Bool) (l : List R) :
   rw [fold_is_chain, fold_is_chain, fold_is_chain, ← fold_append, List.takeWhile_append_dropWhile]
 
 example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 :=
-  (is_on_wall (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩
+  (yield_zero_product_property_of_chain (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩
 
 end Moves.Veneer

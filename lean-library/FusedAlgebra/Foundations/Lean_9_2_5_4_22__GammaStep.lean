@@ -26,15 +26,6 @@ theorem le_of_points {x y : Bracket} (h : ∀ n, ∃ p q, x.Holds n p ∧ y.Hold
   obtain ⟨p, q, hp, hq, hpq⟩ := h n
   have := hp.1; have := hq.2; grind
 
-/-- x ≤ y once x ≤ y + ε for every ε above 0. -/
-theorem le_of_le_add_small {x y : Bracket} (h : ∀ ε : Rat, 0 < ε → x ≤ add y (ofRat ε)) : x ≤ y := by
-  intro n
-  apply Classical.byContradiction
-  intro hn
-  have h2 := h ((x.lo n - y.hi n) * (1 / 2)) (by grind) n
-  simp only [add, ofRat] at h2
-  grind
-
 theorem scale_lo {c : Rat} (hc : 0 ≤ c) (x : Bracket) (n : Nat) : (scale c x).lo n = c * x.lo n := by
   unfold scale; simp only [dite_eq_left hc]; rfl
 
@@ -52,52 +43,6 @@ theorem scale_scale (a b : Rat) (x : Bracket) : scale a (scale b x) ≈ scale (a
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨a * (b * x.lo n), scale_holds a (scale_holds b (holds_lo x n)), by
       rw [show a * (b * x.lo n) = a * b * x.lo n by grind]; exact scale_holds (a * b) (holds_lo x n)⟩
-
-/-! ## Out to infinity -/
-
-/-- The area out to infinity is within tail j of the area out to the j-th end. -/
-theorem area_near_toInfinity (A : OutwardAreas) (j : Nat) :
-    A.area j ≤ add A.toInfinity (ofRat (A.tail j)) ∧ A.toInfinity ≤ add (A.area j) (ofRat (A.tail j)) := by
-  constructor
-  · intro n
-    show (A.area j).lo n ≤ runMin A.cutHi n + A.tail j
-    have := le_runMin A.cutHi (p := (A.area j).lo n - A.tail j) n (fun i _ => by
-      simp only [OutwardAreas.cutHi]; exact A.pair_cuts_never_cross j n _ _)
-    grind
-  · intro n
-    show runMax A.cutLo n ≤ (A.area j).hi n + A.tail j
-    exact runMax_le A.cutLo n (fun i _ => by
-      simp only [OutwardAreas.cutLo]; exact A.pair_cuts_never_cross _ _ j n)
-
-/-- **yield area to infinity equal by shrinking bound** (candidate): if a number Y is within b j of the area out to
-    the j-th end, and the tail and b j together get as small as you like, then the area out to infinity is Y.
-    Interface: takes outward areas A, a number Y and bounds b : ℕ → ℚ with, for every ε > 0, some j where
-    tail j + b j ≤ ε, and area j within b j of Y for every j; returns A.toInfinity ≈ Y.
-    Plain words: The areas out to farther and farther ends close in on Y, so the whole area is Y. Unlike `yield
-    area to infinity equal by tail bound`, the gap to Y need not be the tail itself: any gap that shrinks will do.
-    Formal: for A : OutwardAreas, Y : Bracket, b : ℕ → ℚ, (∀ ε > 0, ∃ j, A.tail j + b j ≤ ε) →
-    (∀ j, A.area j ≤ Y + b j ∧ Y ≤ A.area j + b j) → A.toInfinity ≈ Y. Familiar name: the improper integral is the
-    limit of the integrals out to X; Mathlib states such limits with `Filter.Tendsto` and
-    `MeasureTheory.intervalIntegral_tendsto_integral_Ioi`. -/
-theorem yield_area_to_infinity_equal_by_shrinking_bound (A : OutwardAreas) (Y : Bracket) (b : Nat → Rat)
-    (hsmall : ∀ ε : Rat, 0 < ε → ∃ j, A.tail j + b j ≤ ε)
-    (hY : ∀ j, A.area j ≤ add Y (ofRat (b j)) ∧ Y ≤ add (A.area j) (ofRat (b j))) :
-    A.toInfinity ≈ Y := by
-  constructor
-  · apply le_of_le_add_small
-    intro ε hε
-    obtain ⟨j, hj⟩ := hsmall ε hε
-    refine le_trans (area_near_toInfinity A j).2 (le_trans (add_le_add (hY j).1 (le_refl _)) ?_)
-    intro n
-    show Y.lo n + b j + A.tail j ≤ Y.hi n + ε
-    have := Y.lo_le_hi n; grind
-  · apply le_of_le_add_small
-    intro ε hε
-    obtain ⟨j, hj⟩ := hsmall ε hε
-    refine le_trans (hY j).2 (le_trans (add_le_add (area_near_toInfinity A j).1 (le_refl _)) ?_)
-    intro n
-    show A.toInfinity.lo n + A.tail j + b j ≤ A.toInfinity.hi n + ε
-    have := A.toInfinity.lo_le_hi n; grind
 
 /-! ## By parts out to X -/
 
@@ -197,7 +142,7 @@ theorem area_by_parts_at_fraction (n Q : Nat) (X : Rat) (hX : 0 ≤ X) :
     add ((fracCurve (n + Q + 1) Q X hX).area hX) (neg (scale (frac n Q) ((fracCurve n Q X hX).area hX))) ≈
       scale (overQ Q * X ^ (n + 1)) (neg (exp (-(X ^ (Q + 1))))) := by
   have hD : (stepCurve n Q X hX).area hX ≈ scale (overQ Q * X ^ (n + 1)) (neg (exp (-(X ^ (Q + 1))))) := by
-    refine yield_area_of_number_curve_equal_by_antiderivatives (stepCurve n Q X hX) hX
+    refine yield_area_equal_by_antiderivative (stepCurve n Q X hX) hX
       (fun k u => overQ Q * u ^ (n + 1) * expNegAntiderivative (X ^ (Q + 1)) k (u ^ (Q + 1)))
       (fun k => stepCurve_close n Q X hX k) _ ?_
     intro m
@@ -214,11 +159,11 @@ theorem area_by_parts_at_fraction (n Q : Nat) (X : Rat) (hX : 0 ≤ X) :
       (overQ Q * X ^ (n + 1) * expNegAntiderivative (X ^ (Q + 1)) k (X ^ (Q + 1)) -
         overQ Q * (0 : Rat) ^ (n + 1) * expNegAntiderivative (X ^ (Q + 1)) k ((0 : Rat) ^ (Q + 1)))
     rw [eq]; exact h
-  have hS := yield_equal_area_of_sum_of_number_curves_and_sum_of_areas (fracCurve (n + Q + 1) Q X hX)
+  have hS := yield_equal_area_of_sum_and_sum_of_areas (fracCurve (n + Q + 1) Q X hX)
     (((fracCurve n Q X hX).shift).scale (-frac n Q)) hX
   have hR : (((fracCurve n Q X hX).shift).scale (-frac n Q)).area hX ≈
       neg (scale (frac n Q) ((fracCurve n Q X hX).area hX)) :=
-    equal_trans (yield_equal_area_of_scaled_number_curve_and_scaled_area _ _ hX)
+    equal_trans (yield_equal_area_of_scaled_curve_and_scaled_area _ _ hX)
       (equal_trans (scale_neg_equal_neg_scale _ _)
         (neg_congr (scale_congr_of_nonneg (frac_nonneg n Q) (area_shift _ hX))))
   exact equal_trans (equal_symm (equal_trans hS (add_congr (equal_refl _) hR))) hD
