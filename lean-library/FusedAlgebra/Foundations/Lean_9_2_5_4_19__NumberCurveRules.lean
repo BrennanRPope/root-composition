@@ -117,7 +117,10 @@ open Moves.Limits Moves.Limits.Bracket Moves.Limits.Integral Moves.Limits.Integr
 open Moves.Limits.NumberCurves CircleOp.E Moves
 
 
-/-- **yield area of number curve monotone in heights** (candidate move, query level).
+/-- **yield area monotone in curve** (candidate move, query level; merges the number-curve and fraction-curve forms,
+    Brennan's move review, Dec 14, 2026). Settings: curves whose heights are numbers (this theorem); fraction curves
+    (`IntegralRules.yield_area_monotone_in_curve_of_fraction_curves`).
+    Was: yield area of number curve monotone in heights.
 
     Layman's: a curve whose heights are numbers, and that is never above another such curve, has no more area under
     it. The same rule as for fraction curves (**yield area monotone in curve**); the fraction curves that close in on
@@ -128,7 +131,7 @@ open Moves.Limits.NumberCurves CircleOp.E Moves
     sums differ by at most (gap c m + gap d m)(b − a), which goes to 0. Familiar name: the integral keeps order
     (monotonicity). Mathlib: `intervalIntegral.integral_mono_on`.
     Example: `area_equal_of_values_equal` (two ways of holding one curve give one area). -/
-theorem yield_area_of_number_curve_monotone_in_heights {a b : Rat} (c d : NumberCurve a b) (hab : a ≤ b)
+theorem yield_area_monotone_in_curve {a b : Rat} (c d : NumberCurve a b) (hab : a ≤ b)
     (hv : ∀ t (ht : a ≤ t ∧ t ≤ b), c.value t ht ≤ d.value t ht) : c.area hab ≤ d.area hab := by
   apply le_of_points_with_slack
   intro n ε hε
@@ -145,8 +148,8 @@ theorem yield_area_of_number_curve_monotone_in_heights {a b : Rat} (c d : Number
     areas, however their fraction curves are chosen. Order both ways. -/
 theorem area_equal_of_values_equal {a b : Rat} (c d : NumberCurve a b) (hab : a ≤ b)
     (hv : ∀ t (ht : a ≤ t ∧ t ≤ b), c.value t ht ≈ d.value t ht) : c.area hab ≈ d.area hab :=
-  ⟨yield_area_of_number_curve_monotone_in_heights c d hab (fun t ht => (hv t ht).1),
-    yield_area_of_number_curve_monotone_in_heights d c hab (fun t ht => (hv t ht).2)⟩
+  ⟨yield_area_monotone_in_curve c d hab (fun t ht => (hv t ht).1),
+    yield_area_monotone_in_curve d c hab (fun t ht => (hv t ht).2)⟩
 
 /-! ## Split at any point -/
 
@@ -158,7 +161,7 @@ theorem leftSum_split_close {f : Rat → Rat} {a b c L : Rat} (hab : a ≤ b) (h
         2 * (errBar a c L m + errBar a b L m + errBar b c L m) ∧
       leftSum f a b m + leftSum f b c m - leftSum f a c m ≤
         2 * (errBar a c L m + errBar a b L m + errBar b c L m) := by
-  have hE := yield_equal_area_and_sum_of_areas_split_at_point hab hbc hL hf
+  have hE := yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve hab hbc hL hf
   obtain ⟨p, hp1, hp2⟩ := shared_point_of_equal hE m
   simp only [Holds, areaUnder, add] at hp1 hp2
   have := errBar_nonneg (Rat.le_trans hab hbc) hL m
@@ -175,7 +178,12 @@ theorem three_errBars_half (a b c L : Rat) (j : Nat) :
   have h3 := errBar_half b c L j
   grind
 
-/-- **yield equal area of number curve and sum of areas split at point** (candidate move, query level).
+/-- **yield equal area and sum of areas split at point** (candidate move, query level; merges the number-curve,
+    fraction-curve and box-heights forms, Brennan's move review, Dec 14, 2026: "Merge them"). Settings: curves whose
+    heights are numbers (this theorem); fraction curves
+    (`IntegralRules.yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve`); box heights
+    (`GammaOfNumber.yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights`, was yield area over joined
+    intervals equal sum of areas). Was: yield equal area of number curve and sum of areas split at point.
 
     Layman's: for a curve whose heights are numbers, the area from a to c is the area from a to b plus the area from
     b to c, for any fraction b in between. The same rule as for fraction curves (**yield equal area and sum of areas
@@ -185,7 +193,7 @@ theorem three_errBars_half (a b c L : Rat) (j : Nat) :
     (`NumberCurve.restrict`). Familiar name: the integral is additive over adjacent intervals. Mathlib:
     `intervalIntegral.integral_add_adjacent_intervals`.
     Example: the area under e^(−u^q) out to a far end is the area out to a nearer end plus the stretch between. -/
-theorem yield_equal_area_of_number_curve_and_sum_of_areas_split_at_point {a b e : Rat} (c : NumberCurve a e)
+theorem yield_equal_area_and_sum_of_areas_split_at_point {a b e : Rat} (c : NumberCurve a e)
     (hab : a ≤ b) (hbe : b ≤ e) :
     c.area (Rat.le_trans hab hbe) ≈
       add ((c.restrict a b (Rat.le_refl) hbe).area hab) ((c.restrict b e hab (Rat.le_refl)).area hbe) := by
@@ -280,7 +288,10 @@ open Moves.Limits Moves.Limits.Bracket Moves.Limits.Integral Moves.Limits.Integr
 open Moves.Limits.NumberCurves CircleOp.E Moves
 
 
-/-- **yield equal area of sum of number curves and sum of areas** (candidate move, query level).
+/-- **yield equal area of sum and sum of areas** (candidate move, query level; merges the number-curve and
+    fraction-curve forms, Brennan's move review, Dec 14, 2026: "Merge them"). Settings: curves whose heights are
+    numbers (this theorem); fraction curves (`IntegralRules.yield_equal_area_of_sum_and_sum_of_areas_of_fraction_curves`).
+    Was: yield equal area of sum of number curves and sum of areas.
 
     Layman's: the area under the sum of two curves whose heights are numbers is the sum of their areas. The same rule
     as for fraction curves (**yield equal area of sum and sum of areas**), one fraction curve at a time.
@@ -289,14 +300,18 @@ open Moves.Limits.NumberCurves CircleOp.E Moves
     the left sum of the sum is the sum of the left sums (`leftSum_add`), one point inside both brackets. Familiar
     name: the integral is additive (linearity). Mathlib: `intervalIntegral.integral_add`.
     Example: the area under u^(n+q) e^(−u^q) − ((n + 1)/q) uⁿ e^(−u^q), in the rule Γ(s + 1) = s · Γ(s). -/
-theorem yield_equal_area_of_sum_of_number_curves_and_sum_of_areas {a b : Rat} (c d : NumberCurve a b)
+theorem yield_equal_area_of_sum_and_sum_of_areas {a b : Rat} (c d : NumberCurve a b)
     (hab : a ≤ b) : (c.add d).area hab ≈ add (c.area hab) (d.area hab) :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨leftSum (c.approx n) a b n + leftSum (d.approx n) a b n,
       leftSum_add (c.approx n) (d.approx n) a b n ▸ (c.add d).area_holds hab (Nat.le_refl n),
       add_holds (c.area_holds hab (Nat.le_refl n)) (d.area_holds hab (Nat.le_refl n))⟩
 
-/-- **yield equal area of scaled number curve and scaled area** (candidate move, query level).
+/-- **yield equal area of scaled curve and scaled area** (candidate move, query level; merges the number-curve and
+    fraction-curve forms, Brennan's move review, Dec 14, 2026: "Merge all three"). Settings: curves whose heights are
+    numbers (this theorem); fraction curves
+    (`IntegralRules.yield_equal_area_of_scaled_curve_and_scaled_area_of_fraction_curve`).
+    Was: yield equal area of scaled number curve and scaled area.
 
     Layman's: stretch a curve whose heights are numbers by a fraction r, and its area stretches by r (flipping sign
     when r is negative). The same rule as for fraction curves (**yield equal area of scaled curve and scaled area**).
@@ -304,7 +319,7 @@ theorem yield_equal_area_of_sum_of_number_curves_and_sum_of_areas {a b : Rat} (c
     Formal: for a number curve c on [a, b] and a fraction r, area (r · c) ≈ r · area c (`NumberCurve.scale`).
     Familiar name: constants come out of the integral. Mathlib: `intervalIntegral.integral_const_mul`.
     Example: ((n + 1)/q) times the area under uⁿ e^(−u^q), in the rule Γ(s + 1) = s · Γ(s). -/
-theorem yield_equal_area_of_scaled_number_curve_and_scaled_area {a b : Rat} (c : NumberCurve a b) (r : Rat)
+theorem yield_equal_area_of_scaled_curve_and_scaled_area {a b : Rat} (c : NumberCurve a b) (r : Rat)
     (hab : a ≤ b) : (c.scale r).area hab ≈ scale r (c.area hab) :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨r * leftSum (c.approx n) a b n,
@@ -336,7 +351,7 @@ theorem area_under_exp_neg_from_one_to_two :
   have h2 : (0 : Rat) ≤ 2 := by decide +kernel
   have h1 : (0 : Rat) ≤ 1 := by decide +kernel
   have h12 : (1 : Rat) ≤ 2 := by decide +kernel
-  have hs := yield_equal_area_of_number_curve_and_sum_of_areas_split_at_point (expNegCurve 2 h2) h1 h12
+  have hs := yield_equal_area_and_sum_of_areas_split_at_point (expNegCurve 2 h2) h1 h12
   have hall := area_under_exp_neg_from_zero 2 h2
   have hleft : ((expNegCurve 2 h2).restrict 0 1 (Rat.le_refl) h12).area h1 ≈ (expNegCurve 1 h1).area h1 :=
     area_equal_of_values_equal _ _ h1 (fun t ht => by

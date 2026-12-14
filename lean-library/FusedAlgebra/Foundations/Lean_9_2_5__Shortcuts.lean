@@ -11,7 +11,8 @@
     lift through every composition, turn and climb, then regroup and collapse. Before it, six proofs in
     `ProofMoves` opened with the same `apply yield_equal_numbers_by_equal_lines; rw [view_as_line_compose, …]`; with it, four of them are one word
     and the other two are one word and one move.
-  * **by_slopes** (tactic). Read a statement about slopes 1 + k·a off the lines: write each 1 + k·a as a line's
+  * **view as composed lines, slopes setting** (tactic `view_as_composed_lines slopes`, was by_slopes; it lives in
+    `ProofMoves` with its move). Read a statement about slopes 1 + k·a off the lines: write each 1 + k·a as a line's
     slope, push the lift through, multiply slopes. Four proofs in `ProofMoves` spelled this chain out.
   * **chain bound** (theorem). Tonight's Lee–Yang work (page 2.2.5, "The chain form"): when an error is a
     product of links, 1 + F = (1 + x₁)(1 + x₂)…, bound each link by its size and join the sizes with the
@@ -75,32 +76,25 @@ elab "yield_equal_chains_by_equal_lines" : tactic => withMainContext do
   evalTactic (← `(tactic| (apply yield_equal_numbers_by_equal_lines (k := $kStx); simp only [view_as_line_compose, view_as_line_turn, yield_line_of_composition_power_equal_iterated_line, iter_add,
       view_as_line_zero, regroup, collapse_left, collapse_right])))
 
-/-- **by_slopes**: prove a statement about slopes 1 + k·a by reading each as a line's slope.
-    Plain words: Prove a fact about slopes 1 + k·a by treating each one as the slope of a line.
-    Formal: a tactic: rewrites each 1 + k·a as `(view_as_line k a).stretch` and pushes `stretch` through compositions (`stretch_compose`), leaving a goal about products of slopes.
-  -/
-macro "by_slopes" : tactic =>
-  `(tactic| simp only [← stretch_view_as_line, view_as_line_compose, view_as_line_turn, stretch_comp])
-
 section Examples
 variable {R : Type} [CommSemiring R]
 
 -- The six `yield_equal_numbers_by_equal_lines` proofs of `ProofMoves`, with the shortcut.
 example (k a b c : R) : circK k (circK k a b) c = circK k a (circK k b c) := by yield_equal_chains_by_equal_lines
-example (k a b : R) : circK k a b = circK k b a := by yield_equal_chains_by_equal_lines; rw [swap]
+example (k a b : R) : circK k a b = circK k b a := by yield_equal_chains_by_equal_lines; rw [yield_composition_equal_reversed_composition_shifted_by_cross_product_same_dial]
 example (k a : R) : circK k a 0 = a := by yield_equal_chains_by_equal_lines
 example (k c d v : R) : turn k d (turn k c v) = turn k (circK k c d) v := by yield_equal_chains_by_equal_lines
 example (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := by yield_equal_chains_by_equal_lines
 example (k a a' : R) (h : view_as_line k a ⊚ view_as_line k a' = Aff.id) : circK k a a' = 0 := by yield_equal_chains_by_equal_lines; exact h
 
 -- Two of the slope proofs.
-example (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by by_slopes
-example (k c v : R) : (view_as_line k (turn k c v)).stretch = (1 + k * v) * (1 + k * c) := by by_slopes
+example (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by view_as_composed_lines slopes
+example (k c v : R) : (view_as_line k (turn k c v)).stretch = (1 + k * v) * (1 + k * c) := by view_as_composed_lines slopes
 
 -- A four-element regrouping that took a hand chain of five rewrites (`swap_middle`).
 example (k a b c d : R) :
     circK k (circK k a b) (circK k c d) = circK k (circK k a c) (circK k b d) := by
-  yield_equal_chains_by_equal_lines; rw [← regroup (view_as_line k b), swap k b c, regroup]
+  yield_equal_chains_by_equal_lines; rw [← regroup (view_as_line k b), yield_composition_equal_reversed_composition_shifted_by_cross_product_same_dial k b c, regroup]
 
 end Examples
 
@@ -173,8 +167,8 @@ theorem chain_bound_below (N : Size R) : ∀ l : List R, (∀ x ∈ l, N.n x ≤
     have ha : N.n a ≤ 1 := hl a (List.mem_cons_self ..)
     have ⟨h0, ih⟩ := chain_bound_below N l (fun x hx => hl x (List.mem_cons_of_mem a hx))
     simp only [chain, List.map_cons]
-    have sR := stretch_compose (-1 : Rat) (N.n a) (chain (-1) (l.map N.n))
-    have sL := stretch_compose (1 : R) a (chain 1 l)
+    have sR := yield_stretch_of_composition_equal_product_of_stretches_of_numbers (-1 : Rat) (N.n a) (chain (-1) (l.map N.n))
+    have sL := yield_stretch_of_composition_equal_product_of_stretches_of_numbers (1 : R) a (chain 1 l)
     simp only [Semiring.one_mul] at sL
     have e : N.n (1 + circK 1 a (chain 1 l)) = N.n (1 + a) * N.n (1 + chain 1 l) := by rw [sL, N.mul]
     have hlow := size_one_add N a
@@ -228,8 +222,8 @@ theorem chain_bound_by_links_below (N : Size R) : ∀ l : List (R × Rat), (∀ 
     have ⟨hp, hp1⟩ := hl p (List.mem_cons_self ..)
     have ⟨h0, ih⟩ := chain_bound_by_links_below N l (fun q hq => hl q (List.mem_cons_of_mem p hq))
     simp only [chain, List.map_cons]
-    have sR := stretch_compose (-1 : Rat) p.2 (chain (-1) (l.map Prod.snd))
-    have sL := stretch_compose (1 : R) p.1 (chain 1 (l.map Prod.fst))
+    have sR := yield_stretch_of_composition_equal_product_of_stretches_of_numbers (-1 : Rat) p.2 (chain (-1) (l.map Prod.snd))
+    have sL := yield_stretch_of_composition_equal_product_of_stretches_of_numbers (1 : R) p.1 (chain 1 (l.map Prod.fst))
     simp only [Semiring.one_mul] at sL
     have e : N.n (1 + circK 1 p.1 (chain 1 (l.map Prod.fst)))
         = N.n (1 + p.1) * N.n (1 + chain 1 (l.map Prod.fst)) := by rw [sL, N.mul]

@@ -29,10 +29,10 @@ infinity, checked against whole-number Γ at q = 1; then Γ(s + 1) = s Γ(s) at 
 
 | Piece | Lean | What it is |
 |---|---|---|
-| **yield area of number curve monotone in heights** (candidate) | `yield_area_of_number_curve_monotone_in_heights` | a curve that is lower at every point has less area |
-| **yield equal area of number curve and sum of areas split at point** (candidate) | `yield_equal_area_of_number_curve_and_sum_of_areas_split_at_point` | ∫ₐᵉ = ∫ₐᵇ + ∫ᵇᵉ |
-| **yield equal area of sum of number curves and sum of areas** (candidate) | `yield_equal_area_of_sum_of_number_curves_and_sum_of_areas` | ∫ (f + g) = ∫ f + ∫ g |
-| **yield equal area of scaled number curve and scaled area** (candidate) | `yield_equal_area_of_scaled_number_curve_and_scaled_area` | ∫ r·f = r · ∫ f |
+| **yield area monotone in curve** (candidate; was yield area of number curve monotone in heights; fraction curves a setting) | `yield_area_monotone_in_curve` | a curve that is lower at every point has less area |
+| **yield equal area and sum of areas split at point** (candidate; was yield equal area of number curve and sum of areas split at point; fraction curves and box heights settings) | `yield_equal_area_and_sum_of_areas_split_at_point` | ∫ₐᵉ = ∫ₐᵇ + ∫ᵇᵉ |
+| **yield equal area of sum and sum of areas** (candidate; was yield equal area of sum of number curves and sum of areas; fraction curves a setting) | `yield_equal_area_of_sum_and_sum_of_areas` | ∫ (f + g) = ∫ f + ∫ g |
+| **yield equal area of scaled curve and scaled area** (candidate; was yield equal area of scaled number curve and scaled area; fraction curves a setting) | `yield_equal_area_of_scaled_curve_and_scaled_area` | ∫ r·f = r · ∫ f |
 | Curves on a piece, sums, multiples, shifts | `restrict`, `add`, `scale`, `shift`, `value_restrict`, `value_shift`, `area_shift` | the number-curve operations the rules talk about |
 | Same heights, same area | `area_equal_of_values_equal` | two runs for one curve give one area |
 | Bracket helpers | `le_of_points_with_slack`, `right_equal_sub_of_add_equal`, `value_lo_ge`, `value_hi_le` | order from close points; L + R = S and L = T give R = S − T |

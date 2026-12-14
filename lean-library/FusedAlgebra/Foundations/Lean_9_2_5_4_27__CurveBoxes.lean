@@ -144,7 +144,9 @@ theorem curve_area_le_ceiling_sum (c : NumberCurve a b) (hab : a ≤ b) {U : Lis
 
     Formal: for a number curve c on [a, b], honest floor pieces L and ceiling pieces U of c's values, each cutting
     [a, b] from a to b, ⌜pieceSum L⌝ ≤ area c ≤ ⌜pieceSum U⌝. Known: the integral lies between the lower and upper
-    Darboux sums. Mathlib: `MeasureTheory.integral_mono`, `intervalIntegral.integral_mono_on`. -/
+    Darboux sums; with one box, the mean value inequality for integrals (the one-box setting,
+    `GammaTFormToInfinity.yield_number_curve_area_between_floor_and_ceiling_box_sums_with_one_box`, was yield number
+    curve area between height bounds times width). Mathlib: `MeasureTheory.integral_mono`, `intervalIntegral.integral_mono_on`. -/
 theorem yield_number_curve_area_between_floor_and_ceiling_box_sums (c : NumberCurve a b) (hab : a ≤ b)
     {L U : List (Rat × Rat × Rat × Rat)} (hL : Pieces a b (IsFloorOn c.value) a L) (heL : pieceEnd a L = b)
     (hU : Pieces a b (IsCeilingOn c.value) a U) (heU : pieceEnd a U = b) :

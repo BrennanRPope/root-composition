@@ -180,9 +180,9 @@ theorem yield_log_rise_between_inner_and_outer_box_areas {a b : Rat} (ha : 0 < a
   have hA := yield_area_under_reciprocal_equal_log_rise ha hab
   have hai := yield_inverse_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound ha)
   have hbi := yield_inverse_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hb)
-  have lo := yield_area_monotone_in_curve hab Rat.le_refl (inv_slope_nonneg ha) (slope_const b⁻¹ a b) (slope_inv ha)
+  have lo := yield_area_monotone_in_curve_of_fraction_curves hab Rat.le_refl (inv_slope_nonneg ha) (slope_const b⁻¹ a b) (slope_inv ha)
     (fun x hx hxb => ToInfinity.inv_le_inv_of_le (by grind) hxb)
-  have hi := yield_area_monotone_in_curve hab (inv_slope_nonneg ha) Rat.le_refl (slope_inv ha) (slope_const a⁻¹ a b)
+  have hi := yield_area_monotone_in_curve_of_fraction_curves hab (inv_slope_nonneg ha) Rat.le_refl (slope_inv ha) (slope_const a⁻¹ a b)
     (fun x hx _ => ToInfinity.inv_le_inv_of_le ha hx)
   have c1 : areaUnder (fun _ => b⁻¹) a b 0 hab Rat.le_refl (slope_const b⁻¹ a b) ≈ ofRat ((b - a) * b⁻¹) := by
     rw [show (b - a) * b⁻¹ = b⁻¹ * (b - a) by grind]; exact area_const_equal hab b⁻¹

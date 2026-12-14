@@ -29,7 +29,7 @@ is within M·(b − a)·w of it, which shrinks to nothing. So the area is F(b) �
 | The area | `areaUnder` | for f with slope bound L on [a, b], the bracket whose step-n ends are the left sum over 2ⁿ boxes minus and plus L(b − a)w/2 |
 | Halving moves the sum a little | `leftSum_succ_close` | the left sum at 2ⁿ⁺¹ boxes is within L(b − a)w/4 of the one at 2ⁿ boxes |
 | Later sums stay inside | `leftSum_holds` | every left sum from step n on lies inside the area's step-n bracket |
-| **yield area equal by antiderivative** (candidate move) | `yield_area_equal_by_antiderivative` | if \|F y − F x − f x·(y − x)\| ≤ M(y − x)² on [a, b], the area under f is F(b) − F(a) |
+| **yield area equal by antiderivative** (candidate move) | `yield_area_equal_by_antiderivative_of_fraction_curve` | if \|F y − F x − f x·(y − x)\| ≤ M(y − x)² on [a, b], the area under f is F(b) − F(a) |
 | Area under x from 0 to 1 | `area_under_x_from_zero_to_one` | equals 1/2 (F = x²/2) |
 | Area under x² from 0 to 1 | `area_under_sq_from_zero_to_one` | equals 1/3 (F = x³/3) |
 

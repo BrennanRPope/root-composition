@@ -15,7 +15,7 @@
   | CHECK constraint | **guard**: a property closed under composition holds for every fold | query |
   | clamp / saturate | **guard** on dial −1: chances stay in [0, 1] | query |
   | scan, window SUM | **scan** (in the veneer): the running totals; one guard covers every prefix | query |
-  | fix | **yield_wall_fixed** (was pin): every line on dial k leaves the wall −1/k where it is | query |
+  | fix | **yield composition with absorbing element equal absorbing element**, wall setting (was yield wall fixed, before that pin): every line on dial k leaves the wall −1/k where it is | query |
   | homogeneous coordinates | **defer**: keep x as a pair (p, w) and divide once, at the end; no wall case | camera (keeps the point) |
   | interval rows | **yield_composition_monotone_in_both_inputs** (was bracket): on a dial k ≥ 0 with values ≥ 0, a range composes to a range | query |
   | slerp (fractional climb) | **halve**: a half step, h ∘ h = a, climbs twice as fast | camera (keeps the climb) |
@@ -131,15 +131,18 @@ variable {K : Type} [Field K]
 /-- Off the wall, dividing at the end gives `solve`'s answer. -/
 theorem view_as_homogeneous_coordinates_reads (f : Aff K) (c : K) : (solveH f c).1 / (solveH f c).2 = (c - f.b) / f.stretch := rfl
 
-/-- **yield_wall_fixed** (was pin): every line on dial k ≠ 0 leaves the wall −1/k where it is (the borrowed "fix", a fixed point).
+/-- Wall setting of *yield composition with absorbing element equal absorbing element* (was **yield wall fixed**, before
+    that pin): on a field with k ≠ 0 the absorbing element is the wall −1/k, so every line on dial k leaves it where
+    it is (the borrowed "fix", a fixed point).
     Plain words: Every line on a nonzero dial leaves the wall point where it is.
-    Formal: for k ≠ 0, (view_as_line k a).apply (−1/k) = −1/k.
-Mathlib: `Function.IsFixedPt` (generic). -/
-theorem yield_wall_fixed (k a : K) (hk : k ≠ 0) : (view_as_line k a).apply (-1 / k) = -1 / k := lawMap_fixes_wall k a hk
+    Formal: for k ≠ 0, (view_as_line k a).apply (−1/k) = −1/k; the merged move's second part with w = −1/k, read
+    through apply. Mathlib: `Function.IsFixedPt` (generic). -/
+theorem yield_composition_with_absorbing_element_equal_absorbing_element_at_wall (k a : K) (hk : k ≠ 0) :
+    (view_as_line k a).apply (-1 / k) = -1 / k := lawMap_fixes_wall k a hk
 
-/-- Old name of `yield_wall_fixed`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
-theorem pin (k a : K) (hk : k ≠ 0) : (view_as_line k a).apply (-1 / k) = -1 / k := by
-  intros; apply yield_wall_fixed <;> assumption
+/-- Old name, pin, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+theorem pin (k a : K) (hk : k ≠ 0) : (view_as_line k a).apply (-1 / k) = -1 / k :=
+  yield_composition_with_absorbing_element_equal_absorbing_element_at_wall k a hk
 
 end Field
 
@@ -149,7 +152,7 @@ end Field
 theorem guard_off_wall (k : Rat) : Guarded k (fun a => 1 + k * a ≠ 0) := by
   refine ⟨by grind, fun a b ha hb => ?_⟩
   show 1 + k * circK k a b ≠ 0
-  rw [stretch_compose]
+  rw [yield_stretch_of_composition_equal_product_of_stretches_of_numbers]
   intro h0
   rcases Rat.mul_eq_zero.mp h0 with h1 | h1 <;> contradiction
 
@@ -157,7 +160,7 @@ theorem guard_off_wall (k : Rat) : Guarded k (fun a => 1 + k * a ≠ 0) := by
 theorem guard_pos_slope (k : Rat) : Guarded k (fun a => 0 < 1 + k * a) := by
   refine ⟨by grind, fun a b ha hb => ?_⟩
   show 0 < 1 + k * circK k a b
-  rw [stretch_compose]; exact yield_product_keeps_sign_above_zero .strict ha hb
+  rw [yield_stretch_of_composition_equal_product_of_stretches_of_numbers]; exact yield_product_keeps_sign_above_zero .strict ha hb
 
 /-- **yield_chance_range** (was clamp; guard on dial −1): chances stay in [0, 1]; a ∘ b = a + b − ab is the chance of either.
     Plain words: On dial −1, combining two chances gives another chance, so the answer stays between 0 and 1.
@@ -229,7 +232,7 @@ def unroll (k : R) (s : Nat → R) : Nat → R
 
 /-- **unroll**: any prefix's slope is the product of its slopes, with no limit taken. -/
 theorem unroll_stretch (k : R) (s : Nat → R) : ∀ n, 1 + k * unroll k s (n + 1) = (1 + k * unroll k s n) * (1 + k * s n)
-  | n => by simp only [unroll]; exact stretch_compose k _ _
+  | n => by simp only [unroll]; exact yield_stretch_of_composition_equal_product_of_stretches_of_numbers k _ _
 
 /-- Unroll m values, then n more: the same as m + n at once (the stream shifted by m for the rest).
     Not an RCL move: the move unroll was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Function.iterate_add`. -/
@@ -380,7 +383,7 @@ Brennan, Dec 10, 2026 (call), on the top three of the LINQ survey: "Yes. I'd lik
 
 **probe** asks a whole chain a yes-or-no question by asking its pieces. It works for any test that a composition
 passes exactly when one of its two pieces does and that 0 fails, the way a product is 0 exactly when a factor is.
-Being on the wall −1/k is such a test, because the slope of a chain is the product of the slopes (`stretch_compose`).
+Being on the wall −1/k is such a test, because the slope of a chain is the product of the slopes (`yield_stretch_of_composition_equal_product_of_stretches_of_numbers`).
 
 **cut** splits a chain at any point and glues it back: the chain is the chain of the first part composed with the
 chain of the rest. `cut_while` cuts where a test first fails, such as the rising part of a one-peak list. -/
@@ -413,7 +416,7 @@ theorem yield_chain_equals_absorbing_element_iff_some_piece_does {k : R} (hz : �
     1 + k * fold k l = 0 ↔ ∃ a ∈ l, 1 + k * a = 0 := by
   refine probe (P := fun x => 1 + k * x = 0) (fun a b => ?_) ?_ l
   · show 1 + k * circK k a b = 0 ↔ _
-    rw [stretch_compose]
+    rw [yield_stretch_of_composition_equal_product_of_stretches_of_numbers]
     constructor
     · exact hz _ _
     · rintro (h | h)

@@ -10,7 +10,7 @@ some fraction σ > 0, with no split at s = 1:
 
 * **One shape.** The height is t^s (rising, from page 9.2.5.4.30) times e^(−t)/t (falling), a `RisingFalling`
   shape on any [a, b] with 0 < a, so its area comes from boxes (page 9.2.5.4.27).
-* **Joining.** Areas over touching intervals add (`yield_area_over_joined_intervals_equal_sum_of_areas`).
+* **Joining.** Areas over touching intervals add (`yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights`).
 * **Near 0, halving shells.** On [2^(−(k+1)), 2^(−k)] the area is at most 32/σ² · (1/k − 1/(k+1)), since t^s at
   the right end is e^(−s·k·log 2) and e above a term of its series gives 8/(σ²k²).
 * **Far out, unit pieces.** On [u, u + 1] the area is at most 2^(K+1)(K+2)! · (1/u − 1/(u+1)) for a whole number
@@ -216,7 +216,8 @@ theorem pieces_widen {a b A C : Rat} {P P' : Rat → Rat → Rat → Prop} (hA :
     exact ⟨by grind, hL.2.1, hL.2.2.1, hL.2.2.2.1, by grind, hP x y h hL.1 hL.2.2.2.2.1 hL.2.2.2.2.2.1,
       pieces_widen hA hC hP rest p hL.2.2.2.2.2.2⟩
 
-/-- **yield area over joined intervals equal sum of areas** (candidate move, query level).
+/-- **The box-heights setting of yield equal area and sum of areas split at point** (the move is on page 9.2.5.4.19;
+    Brennan's move review, Dec 14, 2026: "Merge them"). Was: yield area over joined intervals equal sum of areas.
 
     Layman's: the area from a to c is the area from a to b plus the area from b to c. Lay the boxes of the two
     pieces side by side and they are boxes for the whole.
@@ -224,7 +225,7 @@ theorem pieces_widen {a b A C : Rat} {P P' : Rat → Rat → Rat → Prop} (hA :
     Formal: for box heights B on [a, c], B₁ on [a, b] and B₂ on [b, c] with the same heights where they overlap,
     B.area ≈ B₁.area + B₂.area. Familiar name: additivity of the integral over adjacent intervals. Mathlib:
     `intervalIntegral.integral_add_adjacent_intervals`. -/
-theorem yield_area_over_joined_intervals_equal_sum_of_areas {a b c : Rat} (B : BoxHeights a c) (B1 : BoxHeights a b)
+theorem yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights {a b c : Rat} (B : BoxHeights a c) (B1 : BoxHeights a b)
     (B2 : BoxHeights b c) (h1 : ∀ t (ht : a ≤ t ∧ t ≤ c) (ht1 : a ≤ t ∧ t ≤ b), B1.height t ht1 ≈ B.height t ht)
     (h2 : ∀ t (ht : a ≤ t ∧ t ≤ c) (ht2 : b ≤ t ∧ t ≤ c), B2.height t ht2 ≈ B.height t ht) :
     B.area ≈ add B1.area B2.area := by
@@ -322,7 +323,7 @@ def gammaPiece (S : Bracket) (hS : ofRat 0 ≤ S) {a b : Rat} (ha : 0 < a) (hab 
 theorem gammaPiece_join (S : Bracket) (hS : ofRat 0 ≤ S) {a b c : Rat} (ha : 0 < a) (hab : a ≤ b) (hbc : b ≤ c) :
     gammaPiece S hS ha (Rat.le_trans hab hbc) ≈
       add (gammaPiece S hS ha hab) (gammaPiece S hS (lt_le_trans ha hab) hbc) :=
-  yield_area_over_joined_intervals_equal_sum_of_areas _ _ _ (fun _ _ _ => equal_refl _) (fun _ _ _ => equal_refl _)
+  yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights _ _ _ (fun _ _ _ => equal_refl _) (fun _ _ _ => equal_refl _)
 
 
 /-! ## One box over a piece -/

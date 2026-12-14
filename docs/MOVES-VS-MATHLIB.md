@@ -163,7 +163,7 @@ moves whose comment is in the core library).
 | swap | `mul_comm` on `Weighted k` (affine maps in general don't commute) |
 | yield_equal_numbers_by_equal_lines | `Function.Injective.eq_iff` with `Weighted.liftHom_injective` (ours: the lift is injective on every dial) |
 | absorb | `Function.const_comp` (core Lean) (ours: the wall −1/k) |
-| stretch_compose | `map_mul` on `Weighted.slopeHom` (ours: the k) |
+| yield_stretch_of_composition_equal_product_of_stretches_of_numbers | `map_mul` on `Weighted.slopeHom` (ours: the k) |
 | no_twist | none found |
 | carry (tactic) | none found |
 | is unimodal | `MonotoneOn`, `AntitoneOn` (no one-hump test) |

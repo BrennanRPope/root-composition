@@ -51,7 +51,7 @@ GOALS = [
 MOVES = [
     ("circ_ac", "circ_ac"),
     ("yield_equal_chains_by_equal_lines", "(yield_equal_chains_by_equal_lines <;> grind)"),
-    ("by_slopes", "(by_slopes <;> grind)"),
+    ("view_as_composed_lines slopes", "(view_as_composed_lines slopes <;> grind)"),
     ("fold lines, then circ_ac", "(simp only [← view_as_line_compose]; congr 1; circ_ac)"),
     ("carry", "(carry <;> grind)"),
     ("view_as_canonical_composition_form, then circ_ac", "(view_as_canonical_composition_form; circ_ac)"),

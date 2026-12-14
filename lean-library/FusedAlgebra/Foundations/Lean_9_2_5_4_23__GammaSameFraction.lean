@@ -45,8 +45,8 @@ theorem yield_area_equal_scaled_area_by_scaled_antiderivative_rises {a b a' b' :
       grind) ε hε
   obtain ⟨M, hM, hFk⟩ := hF (n + k1)
   obtain ⟨M', hM', hGk⟩ := hG (n + k1)
-  have eF := yield_area_equal_by_antiderivative hab c.slope_nonneg (c.approx_slope (n + k1)) (F (n + k1)) hM hFk
-  have eG := yield_area_equal_by_antiderivative hab' d.slope_nonneg (d.approx_slope (n + k1)) (G (n + k1)) hM' hGk
+  have eF := yield_area_equal_by_antiderivative_of_fraction_curve hab c.slope_nonneg (c.approx_slope (n + k1)) (F (n + k1)) hM hFk
+  have eG := yield_area_equal_by_antiderivative_of_fraction_curve hab' d.slope_nonneg (d.approx_slope (n + k1)) (G (n + k1)) hM' hGk
   have qF := (equal_ofRat_iff _ _).mp eF (n + k1)
   have qG := (equal_ofRat_iff _ _).mp eG (n + k1)
   simp only [Holds, areaUnder] at qF qG

@@ -124,7 +124,8 @@ theorem squeeze_multiplies (P1 d P2 : Int) :
     change nothing: the field lens of telescope eyepieces -/
 theorem field_lens (P1 d P2 : Int) (h : d * P1 = 1) : circK (-d) P1 P2 = P1 :=
   -- In moves (9.2.5): the first lens's line is flat (squeeze 1 − d·P₁ = 0), and a flat line absorbs.
-  Moves.absorb (by rw [Moves.stretch_view_as_line_neg, h, Int.sub_self]) P2
+  (Moves.yield_composition_with_absorbing_element_equal_absorbing_element
+    (by rw [Moves.stretch_view_as_line_neg, h, Int.sub_self]) P2).1
 
 /-! ## Circuits and springs: series and parallel -/
 

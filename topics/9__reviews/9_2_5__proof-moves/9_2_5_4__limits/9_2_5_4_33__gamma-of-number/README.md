@@ -33,7 +33,7 @@ pieces that shrink.
 
 | Piece | Lean | What it is |
 |---|---|---|
-| Joining areas | `yield_area_over_joined_intervals_equal_sum_of_areas` (candidate move) | area on [a, c] ≈ area on [a, b] + area on [b, c] |
+| Joining areas | `yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights` (candidate move) | area on [a, c] ≈ area on [a, b] + area on [b, c] |
 | Corner box | `yield_rising_falling_area_at_most_corner_box` (candidate move) | rising × falling area ≤ (rising at b)(falling at a)(b − a) |
 | The shape | `gammaShape`, `gammaPiece`, `gammaPiece_join` | t^s · e^(−t)/t on [a, b], 0 < a |
 | Near 0 | `inner_shell_le`, `near_le` | shells ≤ 32/σ² · (1/k − 1/(k+1)) |

@@ -149,7 +149,7 @@ def zeroCurve (a b : Rat) : NumberCurve a b where
   close _ _ _ _ _ _ := by constructor <;> grind
 
 theorem zeroCurve_area (a b : Rat) (hab : a ≤ b) : (zeroCurve a b).area hab ≈ ofRat 0 :=
-  yield_area_of_number_curve_equal_by_antiderivatives (zeroCurve a b) hab (fun _ _ => 0)
+  yield_area_equal_by_antiderivative (zeroCurve a b) hab (fun _ _ => 0)
     (fun _ => ⟨0, Rat.le_refl, fun _ _ _ _ _ => by
       show (0 : Rat) - 0 - 0 * _ ≤ 0 * _ * _ ∧ -(0 * _ * _) ≤ (0 : Rat) - 0 - 0 * _
       constructor <;> grind⟩)
@@ -175,7 +175,7 @@ theorem gammaPiece_le (n : Nat) {j m : Nat} (h : j ≤ m) :
   have hj := natEnd_nonneg j
   have hm := natEnd_nonneg m
   have hjm := natEnd_le h
-  have sp := yield_equal_area_of_number_curve_and_sum_of_areas_split_at_point
+  have sp := yield_equal_area_and_sum_of_areas_split_at_point
     (gammaCurve n (1 + (m : Rat)) hm) hj hjm
   have hL : ((gammaCurve n (1 + (m : Rat)) hm).restrict 0 (1 + (j : Rat)) Rat.le_refl hjm).area hj ≈
       (gammaCurve n (1 + (j : Rat)) hj).area hj :=
@@ -206,14 +206,14 @@ theorem fracPiece_between (n Q : Nat) {j m : Nat} (h : j ≤ m) :
   have hm := natEnd_nonneg m
   constructor
   · refine le_trans (zeroCurve_area _ _ (natEnd_le h)).2
-      (yield_area_of_number_curve_monotone_in_heights _ _ (natEnd_le h) (fun t ht => ?_))
+      (yield_area_monotone_in_curve _ _ (natEnd_le h) (fun t ht => ?_))
     have h0 : 0 ≤ t := by grind
     refine le_of_equal_le (equal_symm (zeroCurve_value _ _ t ht))
       (equal_symm (fracCurve_value n Q _ hm t ⟨h0, ht.2⟩)) ?_
     exact le_trans (zero_le_scale_zero (pow_between h0 ht.2 n).1)
       (scale_le_scale_of_nonneg (pow_between h0 ht.2 n).1
         (exp_neg_between_zero_and_two_over _ (pow_between h0 ht.2 (Q + 1)).1).1)
-  · refine le_trans (yield_area_of_number_curve_monotone_in_heights _
+  · refine le_trans (yield_area_monotone_in_curve _
       ((gammaCurve n (1 + (m : Rat)) hm).restrict (1 + (j : Rat)) (1 + (m : Rat)) hj Rat.le_refl)
       (natEnd_le h) (fun t ht => ?_)) (gammaPiece_le n h)
     have h0 : 0 ≤ t := by grind
@@ -228,7 +228,7 @@ theorem fracArea_settle (n Q : Nat) (j m : Nat) (h : j ≤ m) :
   have hj := natEnd_nonneg j
   have hm := natEnd_nonneg m
   have hjm := natEnd_le h
-  have sp := yield_equal_area_of_number_curve_and_sum_of_areas_split_at_point
+  have sp := yield_equal_area_and_sum_of_areas_split_at_point
     (fracCurve n Q (1 + (m : Rat)) hm) hj hjm
   have hL : ((fracCurve n Q (1 + (m : Rat)) hm).restrict 0 (1 + (j : Rat)) Rat.le_refl hjm).area hj ≈
       fracArea n Q j :=
@@ -261,7 +261,7 @@ theorem gamma_at_fraction_over_one_equal_factorial (n : Nat) : gammaAtFraction n
   unfold gammaAtFraction
   rw [show ((0 : Nat) : Rat) + 1 = 1 by grind]
   refine equal_trans (scale_one_equal _) ?_
-  apply yield_area_to_infinity_equal_by_tail_bound
+  apply yield_area_to_infinity_equal_by_shrinking_bound_with_tail_bound
   intro j
   have hj := natEnd_nonneg j
   have same : fracArea n 0 j ≈ gammaArea n j :=

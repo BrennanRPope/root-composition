@@ -53,7 +53,9 @@ theorem yield_area_to_end_within_tail_bound_of_area_to_infinity (A : OutwardArea
 
 /-! ## Areas between height bounds times width -/
 
-/-- **yield number curve area between height bounds times width** (candidate move, query level).
+/-- **The one-box setting of yield number curve area between floor and ceiling box sums** (page 9.2.5.4.27;
+    Brennan's move review, Dec 14, 2026: "Merge them"): one box, the floor height m and the ceiling height M.
+    Was: yield number curve area between height bounds times width.
 
     Layman's: if a curve stays between heights m and M on [a, b], its area is between m·(b − a) and M·(b − a).
     Use it to bound a piece of area you only need to keep small.
@@ -61,7 +63,7 @@ theorem yield_area_to_end_within_tail_bound_of_area_to_infinity (A : OutwardArea
     Formal: for a number curve c on [a, b] with ⌜m⌝ ≤ value c t ≤ ⌜M⌝ at every t, ⌜m·(b − a)⌝ ≤ area c ≤
     ⌜M·(b − a)⌝. Known: the mean value inequality for integrals. Mathlib: `intervalIntegral.integral_mono_on`,
     `MeasureTheory.norm_setIntegral_le_of_norm_le_const`. -/
-theorem yield_number_curve_area_between_height_bounds_times_width {a b : Rat} (c : NumberCurve a b) (hab : a ≤ b)
+theorem yield_number_curve_area_between_floor_and_ceiling_box_sums_with_one_box {a b : Rat} (c : NumberCurve a b) (hab : a ≤ b)
     {m M : Rat} (hm : ∀ t ht, ofRat m ≤ c.value t ht) (hM : ∀ t ht, c.value t ht ≤ ofRat M) :
     ofRat (m * (b - a)) ≤ c.area hab ∧ c.area hab ≤ ofRat (M * (b - a)) := by
   have h := yield_number_curve_area_between_floor_and_ceiling_box_sums c hab (L := [(b, a, b, m)]) (U := [(b, a, b, M)])
@@ -100,7 +102,7 @@ theorem yield_gamma_height_area_near_zero_at_most_width (n Q : Nat) {X α : Rat}
     (h1 : α ≤ 1) (hαX : α ≤ X) :
     ofRat 0 ≤ ((fracCurve n Q X hX).restrict 0 α Rat.le_refl hαX).area h0 ∧
       ((fracCurve n Q X hX).restrict 0 α Rat.le_refl hαX).area h0 ≤ ofRat α := by
-  have h := yield_number_curve_area_between_height_bounds_times_width
+  have h := yield_number_curve_area_between_floor_and_ceiling_box_sums_with_one_box
     ((fracCurve n Q X hX).restrict 0 α Rat.le_refl hαX) h0 (m := 0) (M := 1)
     (fun t ht => (gamma_height_between_zero_and_one n Q hX ⟨ht.1, Rat.le_trans ht.2 hαX⟩ (Rat.le_trans ht.2 h1)).1)
     (fun t ht => (gamma_height_between_zero_and_one n Q hX ⟨ht.1, Rat.le_trans ht.2 hαX⟩ (Rat.le_trans ht.2 h1)).2)
@@ -154,7 +156,7 @@ theorem tOutArea_near_gamma (n Q j : Nat) :
   have hτ := overOnePlus_nonneg (gammaConst_nonneg n) j
   have hX := natEnd_nonneg j
   -- the split at the inner end
-  have sp := yield_equal_area_of_number_curve_and_sum_of_areas_split_at_point
+  have sp := yield_equal_area_and_sum_of_areas_split_at_point
     (fracCurve n Q (1 + (j : Rat)) hX) ha0 (innerEnd_le j)
   have near := yield_gamma_height_area_near_zero_at_most_width n Q hX ha0 (innerEnd_le_one j) (innerEnd_le j)
   have sub := yield_equal_area_by_power_substitution n Q (innerEnd_pos j) (innerEnd_le j)
@@ -193,7 +195,7 @@ def tFormOutward (n Q : Nat) : OutwardAreas where
     tail at most 2q·D/(1 + j). Known: Euler's integral for Γ. Mathlib: `Real.Gamma_eq_integral`. -/
 theorem yield_gamma_at_fraction_equal_t_form_area_to_infinity (n Q : Nat) :
     (tFormOutward n Q).toInfinity ≈ gammaAtFraction n Q := by
-  apply yield_area_to_infinity_equal_by_tail_bound
+  apply yield_area_to_infinity_equal_by_shrinking_bound_with_tail_bound
   intro j
   have h := tOutArea_near_gamma n Q j
   have hb := overOnePlus_nonneg (tFormBound_nonneg n Q) j

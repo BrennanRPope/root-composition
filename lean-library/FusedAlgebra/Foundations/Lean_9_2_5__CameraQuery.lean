@@ -15,7 +15,7 @@
     that uses it: test in the easier view, conclude about the original.
 
   Moves that do both jobs are flagged on the page: split (a camera move to turn-and-stretch that reads the two
-  parts off at once), `by_slopes` and `carry` (lift, then read slopes).
+  parts off at once), `view_as_composed_lines` and its slopes setting (lift, then read slopes).
 
   Core Lean 4 only (no mathlib, no `sorry`).
 -/
@@ -111,7 +111,7 @@ theorem aside_drops_size : size2 (scale 2 (1, 0)) ≠ size2 ((1 : Rat), (0 : Rat
 /-! ## 4. A query move can lose what a camera move keeps -/
 
 /-- Reading the slope is a query, not a camera move: on the dial 0 every line has slope 1, so the slope alone
-    cannot tell 1 from 2. This is why `by_slopes` and `carry`, which lift and then read slopes, prove only slope
+    cannot tell 1 from 2. This is why `view_as_composed_lines` and its slopes setting, which lift and then read slopes, prove only slope
     statements; they do both jobs. -/
 theorem stretch_drops_eq : (view_as_line (0 : Int) 1).stretch = (view_as_line (0 : Int) 2).stretch ∧ (1 : Int) ≠ 2 := by
   constructor

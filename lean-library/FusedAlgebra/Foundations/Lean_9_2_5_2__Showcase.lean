@@ -152,13 +152,13 @@ theorem cauchy_schwarz_plain (a b c d : Rat) :
 
 /-! ### 6. AM–GM for two numbers: 4ab ≤ (a + b)²
 
-  In moves: a is a root of X² − (a + b)X + ab, so **yield_bound_by_discriminant** reads 4ab ≤ (a + b)² off it. The first version of
+  In moves: a is a root of X² − (a + b)X + ab, so **yield_discriminant_sign_of_quadratic** (has-a-root setting) reads 4ab ≤ (a + b)² off it. The first version of
   this page (Dec 10) had no move for this and named the missing one; it is now built (page 9.2.5.2, Missing). On the
   operation the same move says the stretch of a ∘ₖ b is at most a quarter of the square of the two stretches' sum
-  (`yield_bound_by_discriminant_stretch`). -/
+  (`yield_discriminant_sign_of_quadratic_on_stretches_of_composition`). -/
 
-/-- Move: yield_bound_by_discriminant at the root a. -/
-theorem am_gm (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := yield_bound_by_discriminant (x := a) (by grind)
+/-- Move: yield_discriminant_sign_of_quadratic, has-a-root setting, at the root a. -/
+theorem am_gm (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := yield_discriminant_sign_of_quadratic_of_monic_root (x := a) (by grind)
 
 theorem am_gm_plain (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := by
   have := sq_nonneg (a - b); grind
@@ -193,7 +193,7 @@ theorem sqrt2_plain : ∀ q p : Nat, 0 < q → p * p ≠ 2 * (q * q) := by
 
 /-- Move: descent. If p² = 2q² with q > 0 then p = 2r, q² = 2r² and 0 < r < q: a smaller witness. -/
 theorem sqrt2 : ∀ q p : Nat, 0 < q → p * p ≠ 2 * (q * q) := by
-  have := descent_pos (P := fun q => ∃ p, p * p = 2 * (q * q)) (fun q hq ⟨p, h⟩ => by
+  have := yield_property_holds_nowhere_by_descent_along_well_founded_order_of_positive_whole_numbers (P := fun q => ∃ p, p * p = 2 * (q * q)) (fun q hq ⟨p, h⟩ => by
     obtain ⟨r, rfl⟩ : ∃ r, p = 2 * r := ⟨p / 2, by have := even_of_sq_even (p := p) (by omega); omega⟩
     have h2 : q * q = 2 * (r * r) := by grind
     have hr : 0 < r := Nat.pos_of_ne_zero (by rintro rfl; have := Nat.mul_le_mul hq hq; simp at h2; omega)

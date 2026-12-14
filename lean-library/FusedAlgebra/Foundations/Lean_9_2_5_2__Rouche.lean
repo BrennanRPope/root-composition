@@ -144,7 +144,7 @@ theorem yield_octants_at_most_one_apart_by_closeness_within_eighth_turn {P Q : R
 theorem lagrange (P Q : Rat × Rat) : size2 P * size2 Q = dot P Q * dot P Q + wedge P Q * wedge P Q := by
   unfold size2 dot wedge; grind
 
-/-- The size form of "within 45°" (what `yield_within_45` hands back) is `CloseWithinEighthTurn`. -/
+/-- The size form of "within 45°" (what `within_eighth_turn_of_squared_gap` hands back) is `CloseWithinEighthTurn`. -/
 theorem near_of_within {P Q : Rat × Rat} (hd : 0 < dot P Q) (h : size2 P * size2 Q < 2 * (dot P Q * dot P Q)) :
     CloseWithinEighthTurn P Q := by
   rw [lagrange] at h
@@ -162,6 +162,45 @@ theorem near_of_within {P Q : Rat × Rat} (hd : 0 < dot P Q) (h : size2 P * size
       have := yield_product_monotone_in_one_input .weak .second (show dot P Q ≤ -wedge P Q by grind)
         (show 0 ≤ -wedge P Q by grind)
       grind
+
+/-- **TurnFraction**, a setting: how close in angle, a quarter turn (90°) or an eighth turn (45°). -/
+inductive TurnFraction
+  | quarter
+  | eighth
+
+/-- The gap bound for each setting: |Q − P|² < |P|² for a quarter turn, 2·|Q − P|² < |P|² for an eighth. -/
+@[reducible] def TurnFraction.gapBound : TurnFraction → Rat × Rat → Rat × Rat → Prop
+  | .quarter, P, Q => size2 (csub Q P) < size2 P
+  | .eighth, P, Q => 2 * size2 (csub Q P) < size2 P
+
+/-- What each setting hands back: Q's reading along P is positive (within a quarter turn), or `CloseWithinEighthTurn`. -/
+@[reducible] def TurnFraction.close : TurnFraction → Rat × Rat → Rat × Rat → Prop
+  | .quarter, P, Q => 0 < dot P Q
+  | .eighth, P, Q => CloseWithinEighthTurn P Q
+
+/-- **yield closeness within turn fraction by squared gap bound** (merges yield within 45 and dot_pos_of_leash,
+    Brennan's move review, Dec 14, 2026: "Merge the gap rules").
+    Plain words: If a point is close enough to a reference point, it points within a quarter turn, or with a
+    tighter bound within an eighth of a turn, of it.
+    Formal: for a setting t, t.gapBound P Q → t.close P Q. Settings: quarter turn, |Q − P|² < |P|² gives 0 < P·Q
+    (was dot_pos_of_leash); eighth turn, 2·|Q − P|² < |P|² gives `CloseWithinEighthTurn P Q`, the size form of
+    within 45° (was yield within 45; `near_of_within` is its internal step). Familiar names: the Cauchy–Schwarz
+    inequality on the gap; the leash of Rouché's theorem.
+    Mathlib: `inner_mul_le_norm_mul_norm`, `real_inner_self_eq_norm_sq` (on inner product spaces).
+    Was: yield within 45 and dot_pos_of_leash. -/
+theorem yield_closeness_within_turn_fraction_by_squared_gap_bound (t : TurnFraction) {P Q : Rat × Rat}
+    (h : t.gapBound P Q) : t.close P Q := by
+  cases t with
+  | quarter =>
+    have := size2_nonneg Q
+    simp only [TurnFraction.gapBound] at h
+    show 0 < dot P Q
+    unfold size2 csub dot at *; dsimp only at *; grind
+  | eighth =>
+    simp only [TurnFraction.gapBound] at h
+    have hp : 0 < size2 P := by have := size2_nonneg (csub Q P); grind
+    have w := within_eighth_turn_of_squared_gap hp h
+    exact near_of_within w.1 w.2
 
 theorem ne_of_pos {z : Rat × Rat} (h : 0 < size2 z) : ¬(z.1 = 0 ∧ z.2 = 0) := by
   intro ⟨h1, h2⟩; unfold size2 at h; rw [h1, h2] at h; grind
@@ -188,14 +227,12 @@ theorem rouche_near {n : Nat} {f g : Nat → Rat × Rat} (hf : FineCurve n f) (h
     (fun i hi => yield_octants_at_most_one_apart_by_closeness_within_eighth_turn (hg i hi).1 (hf i hi).1 (hL i hi))
 
 /-- **Rouché, size form**: the leash 2·|f − g|² < |g|² at every sample (f within 45° of g, shown by
-    `yield_within_45`) keeps the turn count. -/
+    `yield_closeness_within_turn_fraction_by_squared_gap_bound`) keeps the turn count. -/
 theorem rouche {n : Nat} {f g : Nat → Rat × Rat} (hf : FineCurve n f) (hg : FineCurve n g)
     (hL : ∀ i < n, 2 * size2 (csub (f i) (g i)) < size2 (g i)) : turnSum 8 n (reading f) = turnSum 8 n (reading g) := by
   apply rouche_near hf hg
   intro i hi
-  have hp : 0 < size2 (g i) := by have := size2_nonneg (csub (f i) (g i)); have := hL i hi; grind
-  have w := yield_within_45 hp (hL i hi)
-  exact near_of_within w.1 w.2
+  exact yield_closeness_within_turn_fraction_by_squared_gap_bound .eighth (hL i hi)
 
 /-- **Rouché through frames** (the leash taken in short hops): frames 0, …, N, each a fine closed curve, each
     frame within 45° of the one before at every sample, keep the turn count from the first frame to the last. -/
@@ -324,11 +361,6 @@ theorem rouche_blend {n N : Nat} {f g : Nat → Rat × Rat} (hN : 0 < N)
   have e0 : reading (fun i => blend N 0 (g i) (f i)) = reading g := by
     simp only [blend_zero]; exact reading_zoom hc g
   rw [e1, e0] at k; exact k
-
-/-- The leash |f − g| < |g| puts f within 90° of g. -/
-theorem dot_pos_of_leash {f g : Rat × Rat} (h : size2 (csub f g) < size2 g) : 0 < dot g f := by
-  have := size2_nonneg f
-  unfold size2 csub dot at *; dsimp only at *; grind
 
 /-- **yield turn count of constant loop equal zero**: a curve standing still turns zero times.
     Plain words: A curve that stands still does not turn at all.

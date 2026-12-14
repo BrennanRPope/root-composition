@@ -261,7 +261,7 @@ def stepPiece (S : Bracket) (hS : ofRat 0 ≤ S) {a b : Rat} (ha : 0 < a) (hab :
 theorem stepPiece_join (S : Bracket) (hS : ofRat 0 ≤ S) {a b c : Rat} (ha : 0 < a) (hab : a ≤ b) (hbc : b ≤ c) :
     stepPiece S hS ha (Rat.le_trans hab hbc) ≈
       add (stepPiece S hS ha hab) (stepPiece S hS (lt_le_trans ha hab) hbc) :=
-  yield_area_over_joined_intervals_equal_sum_of_areas _ _ _ (fun _ _ _ => equal_refl _) (fun _ _ _ => equal_refl _)
+  yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights _ _ _ (fun _ _ _ => equal_refl _) (fun _ _ _ => equal_refl _)
 
 /-- The corner t^s·e^(−t) of the region at one end. -/
 def cornerTerm (S : Bracket) {t : Rat} (ht : 0 < t) : Bracket := mul (powOfNumber t ht S) (exp (-t))

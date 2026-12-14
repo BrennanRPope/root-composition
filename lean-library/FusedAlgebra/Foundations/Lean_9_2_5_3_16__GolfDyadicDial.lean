@@ -12,8 +12,8 @@
   standing in for the sizes (`no_dyadic_dial`). Here the same argument runs once for every well-ordered scale of
   sizes, with no case split: one move, descent, does the work.
 
-  **The move.** `descent_along_well_founded_order` (candidate): the `descent` move with the order as a parameter.
-  `descent` is its setting lt = (<) on ℕ. Whether to merge the two is Brennan's call (docs/MOVES-REVIEW.md).
+  **The move.** `yield_property_holds_nowhere_by_descent_along_well_founded_order` (page 9.2.5.2, Missing): descent with the order as a parameter, first built here as
+  descent along well-founded order and merged with descent on Brennan's review (Dec 14, 2026: "Merge all three").
 
   Known math: the ZFC obstruction is the standard well-ordering argument (page 1.4.5, finding 3). What is new here
   is only that it is written once, in moves, for every well-ordered scale.
@@ -23,21 +23,6 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 
 namespace Moves.ProofGolf.DyadicDial
-
-/-- **descent along well-founded order** (candidate, Dec 14, 2026): `descent` with the order as a parameter.
-    Plain words: If every case where something holds gives a smaller case where it holds, and the order has no
-    endless way down, it holds nowhere.
-    Formal: WellFounded lt → (∀ x, P x → ∃ y, lt y x ∧ P y) → ∀ x, ¬ P x.
-    Covers: `descent` (lt = (<) on ℕ); "no strictly falling sequence" (P x = "x is a value of the sequence");
-    irreflexivity of a well-founded order (P x = lt x x).
-Mathlib/core: `WellFounded.induction`. -/
-theorem descent_along_well_founded_order {α : Type} {lt : α → α → Prop} (wf : WellFounded lt)
-    {P : α → Prop} (h : ∀ x, P x → ∃ y, lt y x ∧ P y) : ∀ x, ¬ P x := by
-  intro x
-  refine wf.induction (C := fun x => ¬ P x) x ?_
-  intro x ih hx
-  obtain ⟨y, hy, hP⟩ := h x hx
-  exact ih y hy hP
 
 /-- A scale of sizes: `lt` strict and well-founded (every falling chain stops), `le` the matching weak order, any two
     sizes compared. Cardinals under choice are one; ℕ is another. -/
@@ -50,7 +35,7 @@ structure WellOrderedSizes (α : Type) where
 
 /-- No size is smaller than itself: descent with P x = lt x x. -/
 theorem WellOrderedSizes.irrefl {α : Type} (S : WellOrderedSizes α) (x : α) : ¬ S.lt x x :=
-  descent_along_well_founded_order S.wf (P := fun y => S.lt y y) (fun y hy => ⟨y, hy, hy⟩) x
+  Moves.Missing.yield_property_holds_nowhere_by_descent_along_well_founded_order S.wf (P := fun y => S.lt y y) (fun y hy => ⟨y, hy, hy⟩) x
 
 /-- In a halving dial (level k + 1 composed with itself is level k, every level monotone, the top level strictly
     growing, as Cantor's X < P(X)), every level strictly grows. -/
@@ -84,7 +69,7 @@ theorem no_dyadic_dial_on_well_ordered_sizes {α : Type} (S : WellOrderedSizes �
     have h := levels (k + 1) (F (k + 1) start)
     rw [half k start] at h
     exact h
-  refine descent_along_well_founded_order S.wf (P := fun x => ∃ k, F k start = x) ?_ (F 0 start) ⟨0, rfl⟩
+  refine Moves.Missing.yield_property_holds_nowhere_by_descent_along_well_founded_order S.wf (P := fun x => ∃ k, F k start = x) ?_ (F 0 start) ⟨0, rfl⟩
   intro x hx
   obtain ⟨k, rfl⟩ := hx
   exact ⟨F (k + 1) start, fall k, k + 1, rfl⟩

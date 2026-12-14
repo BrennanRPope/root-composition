@@ -127,16 +127,16 @@ with its old name.
 | yield bound by triangle | renamed **yield squared size of sum at most square of summed size bounds** | applied (landing 1) |
 | set the stretch aside (tactic) | renamed **view as directions by removing positive scale factors** | applied (landing 1) |
 | yield rising falling gaps stack into one box | renamed **yield successive cross product sum at most twice end product** (docs: shoelace swept area, summation by parts) | applied (landing 1) |
-| the six fraction-curve and number-curve area pairs (sum, scale, order, split, antiderivative, to infinity) | merged pairwise, the fraction-curve version a named setting: **yield equal area of sum and sum of areas**, **yield equal area of scaled curve and scaled area**, **yield area monotone in curve**, **yield equal area and sum of areas split at point**, **yield area equal by antiderivative**, **yield area to infinity equal by shrinking bound** (tail bound a setting) | landing 2 |
-| height bounds times width | folds into **yield number curve area between floor and ceiling box sums** as its one-box setting | landing 2 |
-| yield area over joined intervals equal sum of areas | folds into **yield equal area and sum of areas split at point** as its box-heights setting | landing 2 |
-| absorb + yield wall fixed | merged: **yield composition with absorbing element equal absorbing element** | landing 2 |
-| stretch_compose + stretch_comp | merged: **yield stretch of composition equal product of stretches** (settings: numbers, lines) | landing 2 |
-| swap + swap across | merged: **yield composition equal reversed composition shifted by cross product** (same-dial setting, shift 0) | landing 2 |
-| by_slopes | merged into **view as composed lines** as its slope setting | landing 2 |
-| descent, descent_pos, descent along well-founded order | merged: **yield property holds nowhere by descent along well-founded order** (settings: whole numbers, positive whole numbers) | landing 2 |
-| yield within 45 + dot_pos_of_leash | merged: **yield closeness within turn fraction by squared gap bound** (settings: quarter turn, eighth turn) | landing 2 |
-| yield bound by discriminant (and its above and stretch forms) | merged: **yield discriminant sign of quadratic** (settings: has a root, never negative, on the stretches of a composition) | landing 2 |
+| the six fraction-curve and number-curve area pairs (sum, scale, order, split, antiderivative, to infinity) | merged pairwise, the fraction-curve version a named setting: **yield equal area of sum and sum of areas**, **yield equal area of scaled curve and scaled area**, **yield area monotone in curve**, **yield equal area and sum of areas split at point**, **yield area equal by antiderivative**, **yield area to infinity equal by shrinking bound** (tail bound a setting) | applied (landing 2) |
+| height bounds times width | folds into **yield number curve area between floor and ceiling box sums** as its one-box setting | applied (landing 2) |
+| yield area over joined intervals equal sum of areas | folds into **yield equal area and sum of areas split at point** as its box-heights setting | applied (landing 2) |
+| absorb + yield wall fixed | merged: **yield composition with absorbing element equal absorbing element** | applied (landing 2) |
+| stretch_compose + stretch_comp | merged: **yield stretch of composition equal product of stretches** (settings: numbers, lines) | applied (landing 2) |
+| swap + swap across | merged: **yield composition equal reversed composition shifted by cross product** (same-dial setting, shift 0) | applied (landing 2) |
+| by_slopes | merged into **view as composed lines** as its slope setting | applied (landing 2) |
+| descent, descent_pos, descent along well-founded order | merged: **yield property holds nowhere by descent along well-founded order** (settings: whole numbers, positive whole numbers) | applied (landing 2) |
+| yield within 45 + dot_pos_of_leash | merged: **yield closeness within turn fraction by squared gap bound** (settings: quarter turn, eighth turn) | applied (landing 2) |
+| yield bound by discriminant (and its above and stretch forms) | merged: **yield discriminant sign of quadratic** (settings: has a root, never negative, on the stretches of a composition) | applied (landing 2) |
 | turn | dropped; its proofs use composition directly | landing 3 |
 | no_twist | dropped as a move; kept in the docs as an example of regroup and swap | landing 3 |
 | blend | split: the definition **interpolate linearly** and **yield neighbouring interpolation steps within eighth turn** | landing 3 |

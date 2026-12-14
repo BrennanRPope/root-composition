@@ -135,7 +135,7 @@ form inclusion–exclusion for n events needs.
 - `arrow_lift`: a line on dial k has arrow a·(k, 1). Every line on one dial points the same way.
 - `cross_dials`: across dials k₁ and k₂ the cross product is a·b·(k₁ − k₂), and on one dial it is 0
   (`cross_same_dial`), which is swap.
-- `swap_across`: the new move. f after g is g after f, then a shift by their cross product, on any dials.
+- `yield_composition_equal_reversed_composition_shifted_by_cross_product`: the new move. f after g is g after f, then a shift by their cross product, on any dials.
   `swap_across_dials` is the case of two lifts.
 - `comm_iff_cross`: two lines commute exactly when the cross product is 0.
 - `comm_iff_same_dial` (over a field): two lines that move 0 commute exactly when they have the same dial,

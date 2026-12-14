@@ -15,7 +15,7 @@
   cross product (2×2 determinant) of their arrows, for any two lines, on a dial or not. A line on dial k has
   arrow a·(k, 1): every line on one dial points the same way, so same-dial arrows are parallel and their
   cross product is 0 (that is swap), and across two dials the cross product is a·b·(k₁ − k₂). The move
-  `swap_across` swaps two lines on any dials at the price of a shift by their cross product, and over a
+  `yield_composition_equal_reversed_composition_shifted_by_cross_product` swaps two lines on any dials at the price of a shift by their cross product, and over a
   field, two lines that move 0 commute exactly when they lie on one dial.
 
   Core Lean 4 only (no mathlib, no `sorry`).
@@ -143,11 +143,16 @@ theorem order_gap_cross (f g : Aff R) :
     (Aff.comp f g).b - (Aff.comp g f).b = cross (arrow f) (arrow g) := by
   rw [order_gap]; rfl
 
-/-- **swap across**: f after g is g after f, then a shift by their cross product.
+/-- **yield composition equal reversed composition shifted by cross product** (merges swap and swap across,
+    Brennan's move review, Dec 14, 2026: "Merge them").
     Plain words: Two lines composed in either order differ only by a shift, and the shift is the cross product of their arrows.
     Formal: for f, g : Aff R, f ⊚ g = (shift by cross (arrow f) (arrow g)) ⊚ (g ⊚ f), the shift being the line ⟨1, cross⟩.
-  -/
-theorem swap_across (f g : Aff R) :
+    Settings: two dials, shift a·b·(k₁ − k₂) (`swap_across_dials`); one dial, shift 0, which is commutativity
+    (`yield_composition_equal_reversed_composition_shifted_by_cross_product_same_dial`, was swap, page 9.2.5).
+    Familiar names: the commutator of two affine maps is a translation; commutativity on one dial.
+    Mathlib: `mul_comm` on `Weighted k`; `AffineMap` composition (affine maps in general don't commute).
+    Was: swap across. -/
+theorem yield_composition_equal_reversed_composition_shifted_by_cross_product (f g : Aff R) :
     Aff.comp f g = Aff.comp ⟨1, cross (arrow f) (arrow g)⟩ (Aff.comp g f) := by
   unfold Aff.comp cross arrow; apply Aff.ext' <;> simp only <;> grind
 
@@ -156,7 +161,7 @@ theorem cross_dials (k₁ k₂ a b : R) :
     cross (arrow (lawMap k₁ a)) (arrow (lawMap k₂ b)) = a * b * (k₁ * 1 - k₂ * 1) := by
   rw [arrow_lift, arrow_lift]; unfold cross; simp only; grind
 
-/-- One dial: parallel arrows, cross product 0, and swap_across is plain swap. -/
+/-- One dial: parallel arrows, cross product 0, so the shift is nothing (the same-dial setting). -/
 theorem cross_same_dial (k a b : R) : cross (arrow (lawMap k a)) (arrow (lawMap k b)) = 0 := by
   rw [cross_dials]; grind
 
@@ -179,7 +184,7 @@ theorem yield_lines_commute_iff_cross_product_is_zero (f g : Aff R) :
     Aff.comp f g = Aff.comp g f ↔ cross (arrow f) (arrow g) = 0 := by
   constructor
   · intro h; rw [← order_gap_cross, h]; grind
-  · intro h; rw [swap_across f g, h]; exact Aff.id_comp _
+  · intro h; rw [yield_composition_equal_reversed_composition_shifted_by_cross_product f g, h]; exact Aff.id_comp _
 
 /-- Old name of `yield_lines_commute_iff_cross_product_is_zero`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem comm_iff_cross (f g : Aff R) :
@@ -190,7 +195,7 @@ theorem comm_iff_cross (f g : Aff R) :
 theorem swap_across_dials (k₁ k₂ a b : R) :
     Aff.comp (lawMap k₁ a) (lawMap k₂ b)
       = Aff.comp ⟨1, a * b * (k₁ * 1 - k₂ * 1)⟩ (Aff.comp (lawMap k₂ b) (lawMap k₁ a)) := by
-  rw [swap_across, cross_dials]
+  rw [yield_composition_equal_reversed_composition_shifted_by_cross_product, cross_dials]
 
 end Cross
 

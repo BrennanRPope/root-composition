@@ -185,7 +185,7 @@ theorem substCheck_close (Q : Nat) (X : Rat) (hX : 0 ≤ X) (k : Nat) :
     ∫₀^(X^q) e^(−t) dt = 1 − e^(−X^q). -/
 theorem area_under_substitution_check (Q : Nat) (X : Rat) (hX : 0 ≤ X) :
     (substCheckCurve Q X hX).area hX ≈ sub (ofRat 1) (exp (-(X ^ (Q + 1)))) := by
-  refine yield_area_of_number_curve_equal_by_antiderivatives (substCheckCurve Q X hX) hX
+  refine yield_area_equal_by_antiderivative (substCheckCurve Q X hX) hX
     (fun k u => expNegAntiderivative (X ^ (Q + 1)) k (u ^ (Q + 1))) (fun k => substCheck_close Q X hX k) _ ?_
   intro n
   obtain ⟨N0, hN0⟩ := expNegAntiderivative_ends_hold (X ^ (Q + 1)) n

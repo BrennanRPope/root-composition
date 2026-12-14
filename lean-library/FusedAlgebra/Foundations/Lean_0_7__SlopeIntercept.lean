@@ -34,7 +34,7 @@ structure Aff (R : Type) where
   /-- **stretch**: a line's slope, read as Lean's own field access `f.stretch`.
       Plain words: A line's steepness: how much it multiplies what you feed it.
       Formal: for f : Aff R, the line y = f.stretch·x + f.b; on dial k, `(view_as_line k a).stretch = 1 + k·a`, and
-      composing lines multiplies stretches (`stretch_comp`). A field, not a move (Brennan, Dec 14, 2026: "Make it a
+      composing lines multiplies stretches (`yield_stretch_of_composition_equal_product_of_stretches`). A field, not a move (Brennan, Dec 14, 2026: "Make it a
       field").
       Mathlib: `AffineMap.linear` (the slope). -/
   stretch : R

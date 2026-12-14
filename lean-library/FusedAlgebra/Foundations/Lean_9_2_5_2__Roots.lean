@@ -285,12 +285,12 @@ theorem top_term_wins {S R : Rat} {cs : List (Rat × Rat)} {z : Rat × Rat} (hS 
       (yield_weak_bound_from_strict_bound hR2)
     grind
 
-/-- **The 45° leash**: a gap whose size² is under half the reference's keeps the value within 45° of the
+/-- The 45° leash, worked out: a gap whose size² is under half the reference's keeps the value within 45° of the
     reference: the reading of Q along P is positive and cos²(angle) > 1/2. By Cauchy–Schwarz on the gap.
-    Plain words: If a point is close enough to a reference point, it points within 45 degrees of it.
-    Formal: for |P|² > 0 and 2·|Q − P|² < |P|²: 0 < P·Q and |P|²·|Q|² < 2·(P·Q)², i.e. cos²(angle) > 1/2.
-  -/
-theorem yield_within_45 {P Q : Rat × Rat} (hP : 0 < size2 P) (h : 2 * size2 (csub Q P) < size2 P) :
+    A plain lemma (was the move yield within 45); the move is its eighth-turn setting,
+    `yield_closeness_within_turn_fraction_by_squared_gap_bound` (page 9.2.5.2, Rouché), which hands this back in the
+    `CloseWithinEighthTurn` form. Formal: for |P|² > 0 and 2·|Q − P|² < |P|²: 0 < P·Q and |P|²·|Q|² < 2·(P·Q)². -/
+theorem within_eighth_turn_of_squared_gap {P Q : Rat × Rat} (hP : 0 < size2 P) (h : 2 * size2 (csub Q P) < size2 P) :
     0 < dot P Q ∧ size2 P * size2 Q < 2 * (dot P Q * dot P Q) := by
   have cs : dot P (csub Q P) * dot P (csub Q P) ≤ size2 P * size2 (csub Q P) := by
     have := Moves.Showcase.cauchy_schwarz P.1 P.2 (Q.1 - P.1) (Q.2 - P.2)
@@ -325,6 +325,6 @@ theorem fta_leash {S R : Rat} {cs : List (Rat × Rat)} {z : Rat × Rat} (hS : 0 
   have e : csub (mono cs z) (cpow z cs.length) = hz cs z := by
     unfold mono cadd csub; apply Prod.ext <;> simp only <;> grind
   have hP : 0 < size2 (cpow z cs.length) := by have := size2_nonneg (hz cs z); grind
-  exact yield_within_45 hP (by rw [e]; exact ht)
+  exact within_eighth_turn_of_squared_gap hP (by rw [e]; exact ht)
 
 end Moves.Roots

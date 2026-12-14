@@ -332,11 +332,11 @@ theorem gammaEnd_holds (X : Rat) : ∀ n m, ∃ N0, ∀ L, N0 ≤ L → (gammaEn
     exact ⟨N0 + N1, fun L hL => add_holds (neg_holds (scale_holds _ (hN0 (L + 1) (by omega))))
       (scale_holds _ (hN1 (L + 1) (by omega)))⟩
 
-/-- **∫₀^X tⁿ e^(−t) dt = n! + (the far-end value)**, for every whole n and fraction X ≥ 0, by **yield area of
-    number curve equal by antiderivatives** with the antiderivative by parts. -/
+/-- **∫₀^X tⁿ e^(−t) dt = n! + (the far-end value)**, for every whole n and fraction X ≥ 0, by **yield area equal by
+    antiderivative** with the antiderivative by parts. -/
 theorem area_under_power_times_exp_neg (n : Nat) (X : Rat) (hX : 0 ≤ X) :
     (gammaCurve n X hX).area hX ≈ add (gammaEnd n X) (ofRat (fact n : Rat)) := by
-  apply yield_area_of_number_curve_equal_by_antiderivatives (gammaCurve n X hX) hX
+  apply yield_area_equal_by_antiderivative (gammaCurve n X hX) hX
     (fun k => gammaAnti n (expStart X + k)) (fun k => gammaAnti_close hX n (expStart X + k))
   intro m
   obtain ⟨N0, hN0⟩ := gammaEnd_holds X n m
@@ -548,7 +548,7 @@ def gammaAtSucc (n : Nat) : Bracket := (gammaOutward n).toInfinity
 
 /-- **Γ(n + 1) = n!**, by **yield area to infinity equal by tail bound**. -/
 theorem gamma_at_succ_equal_factorial (n : Nat) : gammaAtSucc n ≈ ofRat (fact n : Rat) := by
-  apply yield_area_to_infinity_equal_by_tail_bound
+  apply yield_area_to_infinity_equal_by_shrinking_bound_with_tail_bound
   intro j
   have h := gammaArea_near_factorial n j
   have h0 := overOnePlus_nonneg (gammaConst_nonneg n) j
