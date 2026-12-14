@@ -27,7 +27,7 @@ built from roots, which needs nothing new. The two should agree once exp(log t) 
 | Piece | Lean | What it is |
 |---|---|---|
 | A number to a whole power | `powNum`, `powNum_holds`, `powNum_add`, `powNum_mul`, `powNum_ofRat`, `powNum_nonneg` | x^k by repeated products; x^a x^b = x^(a+b), (x^a)^b = x^(ab) |
-| **New candidate move** | `yield_equal_nonnegative_numbers_by_equal_powers` | x ≥ 0, y ≥ 0 and x^q = y^q give x = y |
+| **New candidate move** | `yield_equal_nonnegative_numbers_by_equal_positive_powers` | x ≥ 0, y ≥ 0 and x^q = y^q give x = y |
 | The q-th root by halving | `rootNum`, `rootCuts`, `halveForRoot`, `rootCuts_inv`, `rootNum_pow` | a number r ≥ 0 with r^q = t |
 | Roots are unique | `equal_root_of_pow` | any number ≥ 0 whose q-th power is t is that root |
 | t^(p/q) | `fracPow` | (t^(1/q))^p |

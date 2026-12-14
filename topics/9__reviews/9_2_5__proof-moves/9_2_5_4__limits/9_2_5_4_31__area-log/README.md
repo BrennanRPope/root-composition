@@ -30,7 +30,7 @@ line of work (e^(log t) = t, then Γ's integral for any s), the geometric route 
 |---|---|---|
 | The area under 1/x | `areaUnderReciprocal` | left sums of 1/x on [a, b], 0 < a ≤ b, as a number |
 | Area equals series log | `yield_area_under_reciprocal_equal_log_rise` (candidate move) | area from a to b ≈ log b − log a |
-| Scaling | `yield_equal_area_under_reciprocal_by_scaling` (candidate move) | area from c·a to c·b ≈ area from a to b, c > 0 |
+| Scaling | `yield_equal_area_under_reciprocal_by_scaling_both_ends` (candidate move) | area from c·a to c·b ≈ area from a to b, c > 0 |
 | log of a product | `yield_log_of_product_equal_sum_of_logs` (candidate move) | log(x·y) ≈ log x + log y, x, y > 0 |
 
 ## Assumptions

@@ -9,9 +9,9 @@
   The picture. Stand at a root r and watch a point walk round a loop: the arrow from r to the point turns once if r is
   inside, not at all if it is outside. A polynomial is the product of those arrows, one per root, and directions add
   when you multiply (`oct_mul`, read in eighths exactly over the fractions by turning both arrows to the first eighth
-  with `rot`). So the polynomial's arrow turns once for every root inside (`yield_turns_add`, new candidate, then
+  with `rot`). So the polynomial's arrow turns once for every root inside (`yield_turn_count_of_product_equal_sum_of_turn_counts`, new candidate, then
   `argument_principle`). Rouché's leash says two polynomials turn alike (`rouche`, round 4), so they have the same
-  number of roots inside (`yield_zero_count_by_leash`). Read the other way: no turns at the edge, no root inside (`no_root_inside`).
+  number of roots inside (`yield_zero_count_by_pointwise_closeness_within_quarter_turn`). Read the other way: no turns at the edge, no root inside (`no_root_inside`).
 
   One argument for every polynomial and every loop; the hypotheses are sampling ones (each arrow and each partial
   product steps at most one eighth between samples) and "the loop goes round each root once or not at all" (a simple
@@ -90,13 +90,14 @@ theorem oct_mul {a b : Rat × Rat} (ha : NZ a) (hb : NZ b) :
   rw [e, hAB2, hAB] at k
   omega
 
-/-- **Turns add when you multiply** (new candidate `yield_turns_add`): walking round a closed loop, the product of
+/-- **yield turn count of product equal sum of turn counts** (turns add when you multiply; new candidate `yield_turn_count_of_product_equal_sum_of_turn_counts`): walking round a closed loop, the product of
     two moving arrows turns as many times as the two arrows together. Each arrow's eighths must step at most one
     eighth at a time; the product needs no fineness of its own.
     Plain words: Multiply two moving arrows round a loop, and the product turns as many times as the two arrows together.
     Formal: for nonzero arrows a, b whose eighth-readings are fine (step at most one eighth), turnSum 8 n (reading (a·b)) = turnSum 8 n (reading a) + turnSum 8 n (reading b).
+    Was: yield turns add (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
-theorem yield_turns_add {n : Nat} {a b : Nat → Rat × Rat} (ha : ∀ i < n, NZ (a i)) (hb : ∀ i < n, NZ (b i))
+theorem yield_turn_count_of_product_equal_sum_of_turn_counts {n : Nat} {a b : Nat → Rat × Rat} (ha : ∀ i < n, NZ (a i)) (hb : ∀ i < n, NZ (b i))
     (fa : Fine 8 n (reading a)) (fb : Fine 8 n (reading b)) :
     turnSum 8 n (reading (fun i => cmul (a i) (b i))) = turnSum 8 n (reading a) + turnSum 8 n (reading b) := by
   rcases Nat.eq_zero_or_pos n with h0 | hn
@@ -142,12 +143,12 @@ theorem argument_principle {n : Nat} (z : Nat → Rat × Rat) : ∀ l : List (Ra
     turnSum 8 n (reading (fun i => P l (z i))) = (l.map (winding n z)).sum
   | [], _, _, _ => by
     have e : reading (fun i => P [] (z i)) = fun _ => oct (1, 0) := rfl
-    rw [e, yield_no_turns (by decide)]; rfl
+    rw [e, yield_turn_count_of_constant_loop_equal_zero (by decide)]; rfl
   | r :: l, hz, hf, ht => by
     have hz' : ∀ q ∈ l, ∀ i < n, NZ (csub (z i) q) := fun q hq => hz q (List.mem_cons_of_mem _ hq)
     have ih := argument_principle z l hz' (fun q hq => hf q (List.mem_cons_of_mem _ hq)) ht.2
     have e : reading (fun i => P (r :: l) (z i)) = reading (fun i => cmul (csub (z i) r) (P l (z i))) := rfl
-    rw [e, yield_turns_add (hz r List.mem_cons_self) (fun i hi => nz_P l (fun q hq => hz' q hq i hi))
+    rw [e, yield_turn_count_of_product_equal_sum_of_turn_counts (hz r List.mem_cons_self) (fun i hi => nz_P l (fun q hq => hz' q hq i hi))
       (hf r List.mem_cons_self) ht.1, ih]
     simp only [List.map, List.sum_cons, winding]
 
@@ -168,8 +169,9 @@ theorem turns_count_roots {n : Nat} (z : Nat → Rat × Rat) : ∀ l : List (Rat
     inside the loop.
     Plain words: If a simpler polynomial stays close to yours all the way round a loop, the two have the same number of roots inside it.
     Formal: for monic f, g given by their roots, a loop z sampled finely enough that misses every root, and 2·|f − g|² < |g|² at every sample: f and g wind round the same number of times, so they have the same number of roots inside (Rouché).
+    Was: yield zero count by leash (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
-theorem yield_zero_count_by_leash {n : Nat} {z : Nat → Rat × Rat} {lf lg : List (Rat × Rat)}
+theorem yield_zero_count_by_pointwise_closeness_within_quarter_turn {n : Nat} {z : Nat → Rat × Rat} {lf lg : List (Rat × Rat)}
     (hFf : FineCurve n (fun i => P lf (z i))) (hFg : FineCurve n (fun i => P lg (z i)))
     (hL : ∀ i < n, 2 * size2 (csub (P lf (z i)) (P lg (z i))) < size2 (P lg (z i)))
     (zf : ∀ r ∈ lf, ∀ i < n, NZ (csub (z i) r)) (zg : ∀ r ∈ lg, ∀ i < n, NZ (csub (z i) r))
@@ -245,7 +247,7 @@ example : turnSum 8 64 (reading (fun i => P lg (sq64 i))) = 16 := by
 
 /-- Rouché counts f's roots inside the square from g's, without finding them: two. -/
 example : lf.countP (fun r => winding 64 sq64 r = 8) = 2 := by
-  rw [yield_zero_count_by_leash (n := 64) (z := sq64) (lf := lf) (lg := lg) cached_sq64_sampled_finely_for_P_lf
+  rw [yield_zero_count_by_pointwise_closeness_within_quarter_turn (n := 64) (z := sq64) (lf := lf) (lg := lg) cached_sq64_sampled_finely_for_P_lf
     cached_sq64_sampled_finely_for_P_lg cached_sq64_P_lf_on_leash_of_P_lg
     cached_sq64_misses_roots_of_lf cached_sq64_misses_roots_of_lg
     cached_sq64_sampled_finely_round_roots_of_lf cached_sq64_sampled_finely_round_roots_of_lg

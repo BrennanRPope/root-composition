@@ -34,14 +34,14 @@ still a hypothesis is turning that 45° bound into the whole-number angle readin
 
 **Round 4 (Dec 10, evening): Rouché's theorem is proved in moves, and the angle reader is built.** Brennan: start
 step two with a proof that is mostly ours and might help Lee–Yang. Rouché (a big term holding a smaller one on a
-leash keeps the turn count) is four steps: yield within 45, a bridge, the new **yield near octant**, and morph. Three
+leash keeps the turn count) is four steps: yield within 45, a bridge, the new **yield octants at most one apart by closeness within eighth turn**, and morph. Three
 of the four were already built; the fourth is the reader round 3 was missing, which reads a point as one of eight
 directions exactly over the fractions. See [Round 4](#round-4-rouchés-theorem-and-the-angle-reader-dec-10).
 
 **Round 5 (Dec 10, night): Brouwer's fixed point theorem in the plane is proved in moves, and Rouché's own bound
 with it.** A map of the disc into itself with no fixed point would have to turn round the rim once and also not at
 all. The rim step needed Rouché with the full 90° leash, so a new move, **blend**, takes a long leash as 45° hops; a
-second new candidate, **yield no turns**, says a point standing still turns zero times. See
+second new candidate, **yield turn count of constant loop equal zero**, says a point standing still turns zero times. See
 [Round 5](#round-5-brouwers-fixed-point-theorem-and-rouchés-own-bound-dec-10).
 
 **Round 6 (Dec 10, night): Jensen's inequality is proved in moves, in 2 lines against the plain proof's 5.** The
@@ -52,7 +52,7 @@ slanted floor, **yield bound by line** (new candidate). With it Jensen is one li
 **Round 7 (Dec 11): Rouché now counts zeros, not just turns.** Brennan: "Let's work on the rouche proof now". The
 missing link was the argument principle, built here for a polynomial given by its roots: directions add when you
 multiply, so a polynomial turns once round a loop for every root inside. With it, Rouché's leash gives "same number
-of roots inside", and "no turns at the edge, so no root inside" is a theorem. One new candidate, **yield turns add**.
+of roots inside", and "no turns at the edge, so no root inside" is a theorem. One new candidate, **yield turn count of product equal sum of turn counts**.
 See [Round 7](#round-7-rouché-counting-zeros-dec-11).
 
 **Round 8 (Dec 11): Euler's identity, reworked in moves.** Brennan: "I know we do have a proof of Euler already ...
@@ -143,10 +143,10 @@ come first; Euclid's proof (a prime factor of n! + 1 is bigger than n) uses no m
 | Cauchy–Schwarz (plane) | standard | split, bend's relative turn; round 2 adds drop | 5, now 3 | 1 | `inner_mul_le_norm_mul_norm` | was **drop a part** (built); still 2 lines longer, spent unfolding the pair into its parts |
 | AM–GM (two numbers) | standard | none; round 2: discriminate | —, now 1 | 1 | `nlinarith [sq_nonneg (a - b)]` | was the **discriminant reading** (built as discriminate) |
 | √2 irrational | standard | none; round 2: descent | —, now 9 | 16 | `irrational_sqrt_two` | was **descent** (built) |
-| Rouché (dog on a leash) | standard | round 4: yield within 45, yield near octant (new), morph | 5, plus 73 for the reader, built once | not written (it would be the reader and morph again, unnamed) | not checked | the angle reader: **yield near octant** (new candidate, built) |
-| Rouché, counting zeros | standard | round 7: rot (to the first eighth), split's directions-add (`oct_mul`), yield turns add (new), unwrap (telescope), fold over the roots, yield no turns, then round 4's `rouche` | 4 for Rouché itself; 11 for the argument principle; about 50 for the two new pieces, built once | not written | not checked | the step from turns to zeros: **yield turns add** (new candidate, built) |
+| Rouché (dog on a leash) | standard | round 4: yield within 45, yield octants at most one apart by closeness within eighth turn (new), morph | 5, plus 73 for the reader, built once | not written (it would be the reader and morph again, unnamed) | not checked | the angle reader: **yield octants at most one apart by closeness within eighth turn** (new candidate, built) |
+| Rouché, counting zeros | standard | round 7: rot (to the first eighth), split's directions-add (`oct_mul`), yield turn count of product equal sum of turn counts (new), unwrap (telescope), fold over the roots, yield turn count of constant loop equal zero, then round 4's `rouche` | 4 for Rouché itself; 11 for the argument principle; about 50 for the two new pieces, built once | not written | not checked | the step from turns to zeros: **yield turn count of product equal sum of turn counts** (new candidate, built) |
 | Euler's identity | standard | round 8: lift, climb (split's stretch part, `stretch_climb`, and turns adding on dial 0), read the stretch (Bernoulli both ways), read the turn | 2 for the walk; 21 in its four reads, plus a 7-line helper | none (the old proof is on paper: about 35 lines of argument, 5 steps) | `Complex.tendsto_one_add_div_pow_exp` | the longest read, the stretch dying away, may be a move: **read a climb that dies away** (noted, not built) |
-| Brouwer (plane) | picture | round 5: split (`rim_inward`), blend (new), yield near octant, morph (as `rouche_frames`), yield no turns (new) | 6 | not written (the same steps, unnamed) | not checked | the rim's 90° leash: **blend** (new candidate, built) |
+| Brouwer (plane) | picture | round 5: split (`rim_inward`), blend (new), yield octants at most one apart by closeness within eighth turn, morph (as `rouche_frames`), yield turn count of constant loop equal zero (new) | 6 | not written (the same steps, unnamed) | not checked | the rim's 90° leash: **blend** (new candidate, built) |
 | Jensen's inequality | standard | round 6: yield bound by hull, inside yield bound by line (new) | 7, now 2 | 5 (`jensen_plain`) | `ConvexOn.map_sum_le` | the hull move with a slanted floor: **yield bound by line** (new candidate, built) |
 | Gauss–Lucas | standard | round 3: split (`log_deriv`), yield bound by hull, read | 20, plus 17 in its two move steps | not written (the same steps, unnamed) | not checked | the case "the critical point is a root": **yield root of zero** (new candidate) |
 
@@ -232,7 +232,7 @@ zero on its own. Proved:
 
 1. **top term wins** (`top_term_wins`): for a monic polynomial of degree n with lower coefficients of size at most S,
    on a circle of radius R ≥ 1 with 2(nS)² < R², twice the gap's size² is below the top term's. One estimate for
-   the whole circle. The gap is bounded by Horner's rule with **yield bound by triangle** (`yield_bound_by_triangle`,
+   the whole circle. The gap is bounded by Horner's rule with **yield squared size of sum at most square of summed size bounds** (`yield_squared_size_of_sum_at_most_square_of_summed_size_bounds`,
    new candidate: sizes add at most, from Cauchy–Schwarz, so split and yield part bound).
 2. **yield within 45** (`yield_within_45`, new candidate): a gap under 1/√2 of the reference keeps the value within
    45° of it (cos² of the angle above ½) and never 0.
@@ -258,8 +258,8 @@ Step-two candidates, with a rough guess at how much the current moves cover:
 
 | Proof | Moves it would use | Rough coverage | Why it might help Lee–Yang |
 |---|---|---|---|
-| Rouché's theorem (two functions, one leash) | push, morph, yield within 45, yield bound by triangle | about 80%; missing the same angle reader. **Done in round 4:** three of four steps were ours; the reader was the new one | it is the winding route the Lee–Yang far piece would need: a big term holding a smaller one on a leash |
-| Brouwer's fixed point theorem in the plane | morph, unwrap, is on wall-style tests | about 70%; missing "a loop that shrinks to a point has turn count 0" as a move. **Done in round 5:** that move (yield no turns) plus blend for the rim | a no-zero argument on a disc, the same shape as a lower bound held across a region |
+| Rouché's theorem (two functions, one leash) | push, morph, yield within 45, yield squared size of sum at most square of summed size bounds | about 80%; missing the same angle reader. **Done in round 4:** three of four steps were ours; the reader was the new one | it is the winding route the Lee–Yang far piece would need: a big term holding a smaller one on a leash |
+| Brouwer's fixed point theorem in the plane | morph, unwrap, yield chain equals absorbing element iff some piece does-style tests | about 70%; missing "a loop that shrinks to a point has turn count 0" as a move. **Done in round 5:** that move (yield turn count of constant loop equal zero) plus blend for the rim | a no-zero argument on a disc, the same shape as a lower bound held across a region |
 | Jensen's inequality (convex functions and averages) | yield bound by hull, is unimodal | about 85%. **Done in round 6:** the hull move did the work; the new piece is its slanted-floor form, yield bound by line | a lower bound from convexity, one argument for a whole range |
 | Jensen's formula (zeros and averages of log size) | split, the helix lift | about 40%; needs logarithms and averages round a circle | counts zeros inside a circle from sizes on it |
 
@@ -279,7 +279,7 @@ the dog goes round the post as many times as you do. Here you are g, the dog is 
 1. **yield within 45** (round 3): a leash shorter than 1/√2 of your distance keeps the dog within 45° of you.
 2. A bridge (`near_of_within`): that size bound, rewritten with Lagrange's identity (the stretch part of split), says
    the dot part beats the turn part both ways.
-3. **yield near octant** (new candidate, `yield_near_octant`): two points within 45° read octants at most one step
+3. **yield octants at most one apart by closeness within eighth turn** (new candidate, `yield_octants_at_most_one_apart_by_closeness_within_eighth_turn`): two points within 45° read octants at most one step
    apart. The reader (`oct`) asks four sign questions (x, y, x − y, x + y) and needs no square roots or angles.
    Turning by 45° is exact over the fractions as (x, y) ↦ (x − y, x + y) (a turn plus a stretch by √2), so the
    eight octants are one octant turned (`oct_rot`), and the 45° fact is proved once, from octant 0
@@ -337,7 +337,7 @@ round the centre the arrows all match the centre's arrow and don't turn at all. 
    curve to the other has neighbouring frames within 45° once N is large enough (`blend_near`); zoom keeps the
    reading, so the end frames read as g and f. So the arrows round the rim turn as −z does.
 3. **morph** through the shrinking circles (`rouche_frames`): the turn count stays.
-4. **yield no turns** (new candidate): a single point's arrow turns zero times.
+4. **yield turn count of constant loop equal zero** (new candidate): a single point's arrow turns zero times.
 
 `blend_near` is one inequality for every frame: with x = N − j and y = j, the frames' dot part is
 x(x − 1)|A|² + y(y + 1)|B|² + (2xy + x − y)·dot(A, B), and x(x − 1) + y(y + 1) is (N² − 1)/2 plus (x − y − 1)²/2.
@@ -410,23 +410,23 @@ all, no root is inside.
 1. **Directions add, read in eighths** (`oct_mul`): the product's eighth is the two eighths added, or one more. Proved
    once, globally: turn both arrows into the first eighth with `rot` (round 4's 45° turn, which commutes with
    multiplying), where two directions under 45° multiply to one under 90° (`oct_mul_zero`, one product inequality).
-2. **yield turns add** (new candidate, `yield_turns_add`): round a closed loop, the product of two arrows turns as many
+2. **yield turn count of product equal sum of turn counts** (new candidate, `yield_turn_count_of_product_equal_sum_of_turn_counts`): round a closed loop, the product of two arrows turns as many
    times as the two together. Each step of the product is the two steps plus the change in the "one more" bit, and
    that bit's changes **unwrap** (telescope) to zero round a closed loop. The two arrows must step at most one eighth
    at a time; the product needs nothing of its own.
-3. **The argument principle** (`argument_principle`): a **fold** of yield turns add over the root list, starting from
-   the constant 1, which turns zero times (**yield no turns**, round 5; its second use).
-4. **Rouché counting zeros** (`yield_zero_count_by_leash`, 4 lines; recorded Dec 11 as the candidate move **yield
+3. **The argument principle** (`argument_principle`): a **fold** of yield turn count of product equal sum of turn counts over the root list, starting from
+   the constant 1, which turns zero times (**yield turn count of constant loop equal zero**, round 5; its second use).
+4. **Rouché counting zeros** (`yield_zero_count_by_pointwise_closeness_within_quarter_turn`, 4 lines; recorded Dec 11 as the candidate move **yield
    zero count by leash**, Brennan's "Yes." to keeping "compare with a simpler polynomial and borrow its zero count"
    as a move; it has no use yet beyond its worked check, and the Lee–Yang comparison would be its first): round 4's `rouche` gives equal turns; the argument principle
    turns each side into 8 times the number of roots inside. And `no_root_inside`: zero turns means no root inside.
 
 A worked check: the square of side 4 round 0, sampled at 64 points; g has roots at 1/2 and −1/2 + i/2 (inside) and 5
-(outside); f has each root nudged by up to a fifth. g turns 16 eighths (two full turns), and `yield_zero_count_by_leash` reads off
+(outside); f has each root nudged by up to a fifth. g turns 16 eighths (two full turns), and `yield_zero_count_by_pointwise_closeness_within_quarter_turn` reads off
 that f has two roots inside without finding them. All checked by `decide` in the kernel.
 
 **Coverage.** Of the four steps, two are moves we had (fold, rouche) and one leans on moves we had (rot and unwrap
-inside yield turns add); the new piece is yield turns add, with directions-add as its core. Yield no turns gets its
+inside yield turn count of product equal sum of turn counts); the new piece is yield turn count of product equal sum of turn counts, with directions-add as its core. Yield no turns gets its
 second use, from a different proof than the one it was built for.
 
 **Lines.** Rouché itself is 4 lines; the argument principle is 11; the two new pieces are about 50 lines between them,

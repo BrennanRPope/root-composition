@@ -11,7 +11,7 @@ Default budget (moveBudget):
   stretch lines      closed by stretch [query] (15 uses so far)
   lines only         closed by by_numbers [camera] (0 uses so far)
   turn twice         closed by compose rules [camera] (15 uses so far)
-  climb split        closed by by_lines [camera] (7 uses so far)
+  climb split        closed by yield_equal_chains_by_equal_lines [camera] (7 uses so far)
   unfold             closed by read [query] (6 uses so far)
   dial zero          closed by unfolding the operation, then grind (not a move) (0 uses so far)
   difference         closed by compose rules [camera] (15 uses so far)
@@ -30,7 +30,7 @@ Default budget (moveBudget):
 Small budget (try_moves 20), on every goal:
   regroup            closed by compose rules [camera] (15 uses so far)
                        skipped, out of budget: stretch [query]
-  reorder two        closed by by_lift [camera] (7 uses so far)
+  reorder two        closed by yield_equal_numbers_by_equal_lines [camera] (7 uses so far)
                        skipped, out of budget: stretch [query]
                        skipped, out of budget: compose rules [camera]
                        skipped, out of budget: stretch_compose [query]
@@ -38,8 +38,8 @@ Small budget (try_moves 20), on every goal:
                        skipped, out of budget: stretch [query]
                        skipped, out of budget: compose rules [camera]
                        skipped, out of budget: stretch_compose [query]
-                       skipped, out of budget: by_lines [camera]
-                       skipped, out of budget: by_lift [camera]
+                       skipped, out of budget: yield_equal_chains_by_equal_lines [camera]
+                       skipped, out of budget: yield_equal_numbers_by_equal_lines [camera]
                        skipped, out of budget: read [query]
                        skipped, out of budget: turn [camera]
                        skipped, out of budget: fold [camera]
@@ -66,8 +66,8 @@ Small budget (try_moves 20), on every goal:
                        skipped, out of budget: stretch [query]
                        skipped, out of budget: compose rules [camera]
                        skipped, out of budget: stretch_compose [query]
-                       skipped, out of budget: by_lines [camera]
-                       skipped, out of budget: by_lift [camera]
+                       skipped, out of budget: yield_equal_chains_by_equal_lines [camera]
+                       skipped, out of budget: yield_equal_numbers_by_equal_lines [camera]
                        skipped, out of budget: read [query]
                        skipped, out of budget: turn [camera]
                        skipped, out of budget: fold [camera]
@@ -91,7 +91,7 @@ Small budget (try_moves 20), on every goal:
                        skipped, out of budget: unroll [query]
                        skipped, out of budget: swizzle [camera]
                        skipped, out of budget: unfolding the operation, then grind (not a move)
-  drop zero          closed by by_lines [camera] (7 uses so far)
+  drop zero          closed by yield_equal_chains_by_equal_lines [camera] (7 uses so far)
                        skipped, out of budget: stretch [query]
                        skipped, out of budget: compose rules [camera]
                        skipped, out of budget: stretch_compose [query]
@@ -102,7 +102,7 @@ Small budget (try_moves 20), on every goal:
                        skipped, out of budget: stretch [query]
                        skipped, out of budget: compose rules [camera]
                        skipped, out of budget: stretch_compose [query]
-                       skipped, out of budget: by_lift [camera]
+                       skipped, out of budget: yield_equal_numbers_by_equal_lines [camera]
                        skipped, out of budget: read [query]
                        skipped, out of budget: turn [camera]
                        skipped, out of budget: fold [camera]
@@ -153,7 +153,7 @@ Small budget (try_moves 20), on every goal:
                        skipped, out of budget: stretch [query]
                        skipped, out of budget: compose rules [camera]
                        skipped, out of budget: stretch_compose [query]
-                       skipped, out of budget: by_lift [camera]
+                       skipped, out of budget: yield_equal_numbers_by_equal_lines [camera]
   lines only         closed by nothing closed it
                        skipped, out of budget: lift [camera]
                        skipped, out of budget: stretch [query]
@@ -181,8 +181,8 @@ Small budget (try_moves 20), on every goal:
   climb split        closed by flatten [camera] (1 uses so far)
                        skipped, out of budget: stretch [query]
                        skipped, out of budget: compose rules [camera]
-                       skipped, out of budget: by_lines [camera]
-                       skipped, out of budget: by_lift [camera]
+                       skipped, out of budget: yield_equal_chains_by_equal_lines [camera]
+                       skipped, out of budget: yield_equal_numbers_by_equal_lines [camera]
                        skipped, out of budget: read [query]
                        skipped, out of budget: turn [camera]
                        skipped, out of budget: test after [rule]
@@ -192,12 +192,12 @@ Small budget (try_moves 20), on every goal:
                        skipped, out of budget: stretch [query]
                        skipped, out of budget: compose rules [camera]
                        skipped, out of budget: stretch_compose [query]
-                       skipped, out of budget: by_lift [camera]
+                       skipped, out of budget: yield_equal_numbers_by_equal_lines [camera]
   dial zero          closed by nothing closed it
                        skipped, out of budget: stretch [query]
                        skipped, out of budget: compose rules [camera]
                        skipped, out of budget: stretch_compose [query]
-                       skipped, out of budget: by_lift [camera]
+                       skipped, out of budget: yield_equal_numbers_by_equal_lines [camera]
                        skipped, out of budget: read [query]
                        skipped, out of budget: turn [camera]
                        skipped, out of budget: fold [camera]
@@ -220,7 +220,7 @@ Small budget (try_moves 20), on every goal:
   difference         closed by nothing closed it
                        skipped, out of budget: stretch [query]
                        skipped, out of budget: compose rules [camera]
-                       skipped, out of budget: by_lift [camera]
+                       skipped, out of budget: yield_equal_numbers_by_equal_lines [camera]
                        skipped, out of budget: read [query]
                        skipped, out of budget: turn [camera]
                        skipped, out of budget: test after [rule]
@@ -236,7 +236,7 @@ Small budget (try_moves 20), on every goal:
                        skipped, out of budget: stretch [query]
                        skipped, out of budget: compose rules [camera]
                        skipped, out of budget: stretch_compose [query]
-                       skipped, out of budget: by_lift [camera]
+                       skipped, out of budget: yield_equal_numbers_by_equal_lines [camera]
                        skipped, out of budget: read [query]
                        skipped, out of budget: turn [camera]
                        skipped, out of budget: fold [camera]
@@ -291,8 +291,8 @@ Small budget (try_moves 20), on every goal:
                        skipped, out of budget: stretch [query]
                        skipped, out of budget: compose rules [camera]
                        skipped, out of budget: stretch_compose [query]
-                       skipped, out of budget: by_lines [camera]
-                       skipped, out of budget: by_lift [camera]
+                       skipped, out of budget: yield_equal_chains_by_equal_lines [camera]
+                       skipped, out of budget: yield_equal_numbers_by_equal_lines [camera]
                        skipped, out of budget: read [query]
                        skipped, out of budget: turn [camera]
                        skipped, out of budget: fold [camera]

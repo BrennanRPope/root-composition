@@ -18,7 +18,7 @@ open Moves.Limits.ToInfinity Moves.Limits.GammaFractions Moves.Limits.GammaStep 
 
 /-! ## Two areas whose antiderivatives rise alike -/
 
-/-- **yield area equal scaled area by matching rises** (candidate): two number curves whose antiderivatives rise by
+/-- **yield area equal scaled area by scaled antiderivative rises** (candidate): two number curves whose antiderivatives rise by
     r times as much, curve by curve, have areas r times apart.
     Interface: takes number curves c on [a, b] and d on [a', b'], a factor r ≥ 0, antiderivatives F k of c's curves
     and G k of d's curves, with G k b' − G k a' = r · (F k b − F k a) for every k; returns area d ≈ r · area c.
@@ -27,8 +27,10 @@ open Moves.Limits.ToInfinity Moves.Limits.GammaFractions Moves.Limits.GammaStep 
     Formal: (∀ k, CloseAntiderivative (F k) (c.approx k) a b) → (∀ k, CloseAntiderivative (G k) (d.approx k) a' b') →
     (∀ k, G k b' − G k a' = r (F k b − F k a)) → d.area ≈ r · c.area. Familiar name: change of variables in an
     integral, ∫ f(g(v)) g'(v) dv = ∫ f(u) du, when both antiderivatives are in hand; Mathlib has
-    `intervalIntegral.integral_comp_mul_deriv`. -/
-theorem yield_area_equal_scaled_area_by_matching_rises {a b a' b' : Rat} (c : NumberCurve a b)
+    `intervalIntegral.integral_comp_mul_deriv`.
+    Was: yield area equal scaled area by matching rises (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+  -/
+theorem yield_area_equal_scaled_area_by_scaled_antiderivative_rises {a b a' b' : Rat} (c : NumberCurve a b)
     (d : NumberCurve a' b') (hab : a ≤ b) (hab' : a' ≤ b') (r : Rat) (hr : 0 ≤ r) (F G : Nat → Rat → Rat)
     (hF : ∀ k, CloseAntiderivative (F k) (c.approx k) a b) (hG : ∀ k, CloseAntiderivative (G k) (d.approx k) a' b')
     (hFG : ∀ k, G k b' - G k a' = r * (F k b - F k a)) :
@@ -162,7 +164,7 @@ theorem area_at_scaled_fraction (n Q K : Nat) (Y : Rat) (hY : 0 ≤ Y) :
         (X_pow_nonneg hY (K + 1))) := by
   have hZ := X_pow_nonneg hY (K + 1)
   have hk : (0 : Rat) < (K : Rat) + 1 := by have := Rat.natCast_nonneg (a := K); grind
-  refine yield_area_equal_scaled_area_by_matching_rises _ _ hZ hY _ (inv_nonneg_of_pos hk)
+  refine yield_area_equal_scaled_area_by_scaled_antiderivative_rises _ _ hZ hY _ (inv_nonneg_of_pos hk)
     (fun k => seriesPrim n Q (expStart ((Y ^ (K + 1)) ^ (Q + 1)) + k))
     (fun k => seriesPrim ((K + 1) * n + K) ((K + 1) * Q + K) (expStart (Y ^ ((K + 1) * Q + K + 1)) + k))
     (fun k => by rw [fracCurve_approx]; exact seriesPrim_close hZ n Q _)

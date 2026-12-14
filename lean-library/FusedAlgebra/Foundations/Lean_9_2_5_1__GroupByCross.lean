@@ -102,8 +102,10 @@ theorem layers_cons (k a : R) (l : List R) :
 /-- **GROUP BY**: a chain is its layers, the products of each size weighted by k^(size − 1).
     Plain words: A long chain of compositions splits into layers: the single numbers, then all products of two, of three, and so on.
     Formal: chain k l = layers k l l.length, layer j being the sum of the j-fold products of l weighted by k^(j − 1).
-Mathlib: `Finset.prod_one_add`. -/
-theorem chain_groupBy (k : R) (l : List R) : chain k l = layers k l l.length := by
+Mathlib: `Finset.prod_one_add`.
+    Was: GROUP BY (chain_groupBy) (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+  -/
+theorem yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials (k : R) (l : List R) : chain k l = layers k l l.length := by
   induction l with
   | nil => rfl
   | cons a l ih =>
@@ -113,7 +115,7 @@ theorem chain_groupBy (k : R) (l : List R) : chain k l = layers k l l.length := 
 /-- Three elements: `dial_three` as one instance of GROUP BY. -/
 theorem groupBy_three (k a b c : R) :
     chain k [a, b, c] = (a + b + c) + k * (a * b + b * c + c * a) + k * k * (a * b * c) := by
-  rw [chain_groupBy]; simp only [List.length_cons, List.length_nil, layers, esymm]; grind
+  rw [yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials]; simp only [List.length_cons, List.length_nil, layers, esymm]; grind
 
 /-- The layers in a fixed order are the chain in that order (one bracketing of three). -/
 theorem chain_three (k a b c : R) : chain k [a, b, c] = circK k a (circK k b c) := by
@@ -170,17 +172,19 @@ theorem cross_swap (u v : R × R) : cross v u = -cross u v := by unfold cross; g
 /-- Two lines commute exactly when the cross product of their arrows is 0.
     Plain words: Test whether two lines give the same result in either order: they do exactly when their cross product is zero.
     Formal: f ⊚ g = g ⊚ f ↔ cross (arrow f) (arrow g) = 0.
-Mathlib: `Commute` (generic; ours is the cross-product test). -/
-theorem is_commuting (f g : Aff R) :
+Mathlib: `Commute` (generic; ours is the cross-product test).
+    Was: is commuting (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+  -/
+theorem yield_lines_commute_iff_cross_product_is_zero (f g : Aff R) :
     Aff.comp f g = Aff.comp g f ↔ cross (arrow f) (arrow g) = 0 := by
   constructor
   · intro h; rw [← order_gap_cross, h]; grind
   · intro h; rw [swap_across f g, h]; exact Aff.id_comp _
 
-/-- Old name of `is_commuting`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+/-- Old name of `yield_lines_commute_iff_cross_product_is_zero`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem comm_iff_cross (f g : Aff R) :
     Aff.comp f g = Aff.comp g f ↔ cross (arrow f) (arrow g) = 0 := by
-  intros; apply is_commuting <;> assumption
+  intros; apply yield_lines_commute_iff_cross_product_is_zero <;> assumption
 
 /-- swap across in use: two lines on dials k₁ and k₂ swap at the price of a shift by a·b·(k₁ − k₂). -/
 theorem swap_across_dials (k₁ k₂ a b : R) :
@@ -204,7 +208,7 @@ theorem comm_iff_same_dial (f g : Aff K) (hf : f.b ≠ 0) (hg : g.b ≠ 0) :
     Aff.comp f g = Aff.comp g f ↔ (f.stretch - 1) / f.b = (g.stretch - 1) / g.b := by
   have hf' : f.b * f.b⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ hf
   have hg' : g.b * g.b⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ hg
-  rw [is_commuting]; unfold cross arrow; simp only; rw [Field.div_eq_mul_inv, Field.div_eq_mul_inv]
+  rw [yield_lines_commute_iff_cross_product_is_zero]; unfold cross arrow; simp only; rw [Field.div_eq_mul_inv, Field.div_eq_mul_inv]
   constructor
   · intro h
     have e : (f.stretch - 1) * g.b = (g.stretch - 1) * f.b := by grind

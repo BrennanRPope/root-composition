@@ -13,7 +13,7 @@ read as the area under 1/x from 1 to t, shown equal to the series log of page 9.
   argument for every a and b: the series' partial sums, read along z = (x − 1)/(x + 1) by the chain rule (page
   9.2.5.4.20), rise at the rate (1 − z^(2K))/x, which squeezes onto 1/x as K grows.
 * **Scaling.** The area under 1/x from c·a to c·b equals the area from a to b
-  (`yield_equal_area_under_reciprocal_by_scaling`): the left sums agree box for box.
+  (`yield_equal_area_under_reciprocal_by_scaling_both_ends`): the left sums agree box for box.
 * **log(x·y) = log x + log y** for fractions x, y > 0 (`yield_log_of_product_equal_sum_of_logs`), from scaling
   and log 1 = 0.
 
@@ -447,11 +447,13 @@ theorem leftSum_reciprocal_scale {a b c : Rat} (ha : 0 < a) (hab : a ≤ b) (hc 
     yield_equal_one_from_product_with_inverse .second _ (by grind)
   grind
 
-/-- **yield equal area under reciprocal by scaling** (candidate move, query level).
+/-- **yield equal area under reciprocal by scaling both ends** (candidate move, query level).
     Layman's: multiply both ends a and b by any c > 0 and the area under 1/x stays the same.
     Formal: for 0 < a ≤ b and c > 0, ∫_{ca}^{cb} dx/x ≈ ∫_a^b dx/x; the left sums are equal box for box.
-    Familiar name: scale invariance of dx/x (the substitution x = c u). Mathlib: `integral_comp_mul_left`. -/
-theorem yield_equal_area_under_reciprocal_by_scaling {a b c : Rat} (ha : 0 < a) (hab : a ≤ b) (hc : 0 < c) :
+    Familiar name: scale invariance of dx/x (the substitution x = c u). Mathlib: `integral_comp_mul_left`.
+    Was: yield equal area under reciprocal by scaling (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+  -/
+theorem yield_equal_area_under_reciprocal_by_scaling_both_ends {a b c : Rat} (ha : 0 < a) (hab : a ≤ b) (hc : 0 < c) :
     areaUnderReciprocal (c * a) (c * b) (yield_product_keeps_sign_above_zero .strict hc ha)
       (yield_product_monotone_in_one_input .weak .second hab (yield_weak_bound_from_strict_bound hc)) ≈
       areaUnderReciprocal a b ha hab := by
@@ -467,7 +469,7 @@ theorem log_rise_scale {a b c : Rat} (ha : 0 < a) (hab : a ≤ b) (hc : 0 < c) :
     sub (log (c * b) (yield_product_keeps_sign_above_zero .strict hc (by grind)))
       (log (c * a) (yield_product_keeps_sign_above_zero .strict hc ha)) ≈ sub (log b (by grind)) (log a ha) :=
   equal_trans (equal_symm (yield_area_under_reciprocal_equal_log_rise _ _))
-    (equal_trans (yield_equal_area_under_reciprocal_by_scaling ha hab hc)
+    (equal_trans (yield_equal_area_under_reciprocal_by_scaling_both_ends ha hab hc)
       (yield_area_under_reciprocal_equal_log_rise ha hab))
 
 /-! ## From brackets to points -/

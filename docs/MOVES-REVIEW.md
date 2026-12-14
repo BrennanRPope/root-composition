@@ -92,6 +92,58 @@ Brennan went through the list one move at a time, fundamental first (Dec 12, 202
 
 Moves added after this review start a new list here.
 
+## Review round 2, Dec 14, 2026
+
+Brennan went through the second list (the area rules from the Γ work, the older candidates and the names that came
+before the naming rules) and said "Yes" to sending his verdicts (Dec 14, 2026, 7:13 AM CT). They are applied on main
+in five landings; the **Status** column says which are in. A renamed move's Lean doc comment keeps a "Was:" line
+with its old name.
+
+| Move (old name) | Verdict | Status |
+|---|---|---|
+| yield equal area of number curve and box heights | renamed **yield equal area of number curve and box heights by pointwise equal heights** | applied (landing 1) |
+| yield area within tail of area to infinity | renamed **yield area to end within tail bound of area to infinity** | applied (landing 1) |
+| yield area equal scaled area by matching rises | renamed **yield area equal scaled area by scaled antiderivative rises** | applied (landing 1) |
+| yield equal nonnegative numbers by equal powers | renamed **yield equal nonnegative numbers by equal positive powers** | applied (landing 1) |
+| yield equal area under reciprocal by scaling | renamed **yield equal area under reciprocal by scaling both ends** | applied (landing 1) |
+| yield log rise between inner and outer boxes | kept as a shortcut, renamed **yield log rise between inner and outer box areas** | applied (landing 1) |
+| yield exp of log equal fraction | renamed **yield exp of log of fraction equal same fraction** | applied (landing 1) |
+| yield area under reciprocal equal log rise; yield log of product equal sum of logs; yield close antiderivative of product; yield close antiderivative along rising curve; yield floor box sum at most ceiling box sum; yield equal area of box heights by squeeze | kept | reviewed |
+| is on wall | renamed **yield chain equals absorbing element iff some piece does** | applied (landing 1) |
+| push | renamed **yield turn count of loop raised to power equal power times turn count** | applied (landing 1) |
+| defer | renamed **view as homogeneous coordinates** (docs name defer) | applied (landing 1) |
+| by_lift | renamed **yield equal numbers by equal lines** | applied (landing 1) |
+| is_commuting | renamed **yield lines commute iff cross product is zero** | applied (landing 1) |
+| climb (view_as_line_climb) | renamed **yield line of composition power equal iterated line** | applied (landing 1) |
+| carry (tactic) | renamed **view as composed lines** | applied (landing 1) |
+| by_lines (tactic) | renamed **yield equal chains by equal lines** | applied (landing 1) |
+| moves_normalize | renamed **view as canonical composition form** | applied (landing 1) |
+| GROUP BY (chain_groupBy) | renamed **yield chain equal weighted sum of elementary symmetric polynomials** (docs keep GROUP BY and layers) | applied (landing 1) |
+| morph | renamed **yield equal turn counts by pointwise closeness within quarter turn** | applied (landing 1) |
+| yield zero count by leash | renamed **yield zero count by pointwise closeness within quarter turn**; the Leash definition is now `CloseWithinQuarterTurn` | applied (landing 1) |
+| yield turns add | renamed **yield turn count of product equal sum of turn counts** | applied (landing 1) |
+| yield no turns | renamed **yield turn count of constant loop equal zero** | applied (landing 1) |
+| yield near octant | renamed **yield octants at most one apart by closeness within eighth turn**; the Near definition is now `CloseWithinEighthTurn` | applied (landing 1) |
+| yield bound by triangle | renamed **yield squared size of sum at most square of summed size bounds** | applied (landing 1) |
+| set the stretch aside (tactic) | renamed **view as directions by removing positive scale factors** | applied (landing 1) |
+| yield rising falling gaps stack into one box | renamed **yield successive cross product sum at most twice end product** (docs: shoelace swept area, summation by parts) | applied (landing 1) |
+| the six fraction-curve and number-curve area pairs (sum, scale, order, split, antiderivative, to infinity) | merged pairwise, the fraction-curve version a named setting: **yield equal area of sum and sum of areas**, **yield equal area of scaled curve and scaled area**, **yield area monotone in curve**, **yield equal area and sum of areas split at point**, **yield area equal by antiderivative**, **yield area to infinity equal by shrinking bound** (tail bound a setting) | landing 2 |
+| height bounds times width | folds into **yield number curve area between floor and ceiling box sums** as its one-box setting | landing 2 |
+| yield area over joined intervals equal sum of areas | folds into **yield equal area and sum of areas split at point** as its box-heights setting | landing 2 |
+| absorb + yield wall fixed | merged: **yield composition with absorbing element equal absorbing element** | landing 2 |
+| stretch_compose + stretch_comp | merged: **yield stretch of composition equal product of stretches** (settings: numbers, lines) | landing 2 |
+| swap + swap across | merged: **yield composition equal reversed composition shifted by cross product** (same-dial setting, shift 0) | landing 2 |
+| by_slopes | merged into **view as composed lines** as its slope setting | landing 2 |
+| descent, descent_pos, descent along well-founded order | merged: **yield property holds nowhere by descent along well-founded order** (settings: whole numbers, positive whole numbers) | landing 2 |
+| yield within 45 + dot_pos_of_leash | merged: **yield closeness within turn fraction by squared gap bound** (settings: quarter turn, eighth turn) | landing 2 |
+| yield bound by discriminant (and its above and stretch forms) | merged: **yield discriminant sign of quadratic** (settings: has a root, never negative, on the stretches of a composition) | landing 2 |
+| turn | dropped; its proofs use composition directly | landing 3 |
+| no_twist | dropped as a move; kept in the docs as an example of regroup and swap | landing 3 |
+| blend | split: the definition **interpolate linearly** and **yield neighbouring interpolation steps within eighth turn** | landing 3 |
+| yield rising falling area at most corner box | dropped; the corner height becomes a field of `RisingFalling`, read by its uses | landing 3 |
+| yield power times exp area by parts | generalized to **yield area by parts** (any rising curve times any falling curve; t^s times e^(−t) a named setting) | landing 4 |
+| power substitution | generalized to the substitution t = u^q for any curve; the Gamma version becomes a use | landing 5 |
+
 ## What to look at
 
 - Duplicates of Lean and Mathlib (Brennan, Dec 11, 10:00 to 10:06 PM CT, call: "I think we need to draw the lines";

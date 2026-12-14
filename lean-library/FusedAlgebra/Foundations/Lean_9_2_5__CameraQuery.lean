@@ -51,8 +51,8 @@ theorem test_after_eq {α β : Type} {f : α → β} (h : KeepsEq f) {a b : α} 
 section Lift
 variable {R : Type} [CommSemiring R]
 
-/-- Lifting to lines keeps equality: this is what makes `by_lines` a sound camera move. -/
-theorem view_as_line_keeps_eq (k : R) : KeepsEq (view_as_line k) := fun _ _ => ⟨by_lift, fun h => h ▸ rfl⟩
+/-- Lifting to lines keeps equality: this is what makes `yield_equal_chains_by_equal_lines` a sound camera move. -/
+theorem view_as_line_keeps_eq (k : R) : KeepsEq (view_as_line k) := fun _ _ => ⟨yield_equal_numbers_by_equal_lines, fun h => h ▸ rfl⟩
 
 /-- And it carries composition to composition of lines (the move `view_as_line_compose`), so a chain stays a chain. -/
 theorem view_as_line_keeps_compose (k a b : R) : view_as_line k (circK k a b) = view_as_line k a ⊚ view_as_line k b := view_as_line_compose k a b

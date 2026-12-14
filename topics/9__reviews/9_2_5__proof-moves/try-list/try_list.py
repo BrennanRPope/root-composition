@@ -50,12 +50,12 @@ GOALS = [
 # already closed the goal); grind alone is measured last, as the baseline with no move.
 MOVES = [
     ("circ_ac", "circ_ac"),
-    ("by_lines", "(by_lines <;> grind)"),
+    ("yield_equal_chains_by_equal_lines", "(yield_equal_chains_by_equal_lines <;> grind)"),
     ("by_slopes", "(by_slopes <;> grind)"),
     ("fold lines, then circ_ac", "(simp only [← view_as_line_compose]; congr 1; circ_ac)"),
     ("carry", "(carry <;> grind)"),
-    ("moves_normalize, then circ_ac", "(moves_normalize; circ_ac)"),
-    ("set_stretch_aside", "(set_stretch_aside <;> grind)"),
+    ("view_as_canonical_composition_form, then circ_ac", "(view_as_canonical_composition_form; circ_ac)"),
+    ("view_as_directions_by_removing_positive_scale_factors", "(view_as_directions_by_removing_positive_scale_factors <;> grind)"),
     ("unfold the operation", "(simp only [circK, turn, chain] <;> grind)"),
     ("grind (no move)", "grind"),
 ]

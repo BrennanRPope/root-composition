@@ -151,7 +151,7 @@ theorem expOfNumber_le_inv_expTerm {X : Bracket} {v : Rat} (hv : 0 < v) (h : X �
 
 theorem log_mono {x y : Rat} (hx : 0 < x) (hxy : x ≤ y) : log x hx ≤ log y (lt_le_trans hx hxy) := by
   apply le_of_zero_le_sub
-  have hb := (yield_log_rise_between_inner_and_outer_boxes hx hxy).1
+  have hb := (yield_log_rise_between_inner_and_outer_box_areas hx hxy).1
   have hy : 0 < y := lt_le_trans hx hxy
   have h0 : (0 : Rat) ≤ (y - x) * y⁻¹ :=
     yield_product_keeps_sign_above_zero .weak (by grind) (yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt hy))
@@ -733,7 +733,7 @@ theorem toInfinity_equal_of_close (A : OutwardAreas) (Y : Bracket) (q : Nat → 
     intro δ hδ
     obtain ⟨j1, h1⟩ := A.tail_small (δ * (1/4)) (by grind)
     obtain ⟨J, hJ⟩ := hq (δ * (1/4)) (by grind)
-    have w := (Moves.Limits.GammaTFormToInfinity.yield_area_within_tail_of_area_to_infinity A j1).2
+    have w := (Moves.Limits.GammaTFormToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity A j1).2
     have s := (A.settle j1 (max j1 J) (Nat.le_max_left _ _)).1
     have hm := (h (max j1 J)).1
     have c := le_trans w (add_le_add (le_trans s (add_le_add hm (le_refl _))) (le_refl _)) n
@@ -746,7 +746,7 @@ theorem toInfinity_equal_of_close (A : OutwardAreas) (Y : Bracket) (q : Nat → 
     intro δ hδ
     obtain ⟨j1, h1⟩ := A.tail_small (δ * (1/4)) (by grind)
     obtain ⟨J, hJ⟩ := hq (δ * (1/4)) (by grind)
-    have w := (Moves.Limits.GammaTFormToInfinity.yield_area_within_tail_of_area_to_infinity A j1).1
+    have w := (Moves.Limits.GammaTFormToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity A j1).1
     have s := (A.settle j1 (max j1 J) (Nat.le_max_left _ _)).2
     have hm := (h (max j1 J)).2
     have c := le_trans hm (add_le_add (le_trans s (add_le_add w (le_refl _))) (le_refl _)) n
@@ -762,7 +762,7 @@ theorem gammaOfNumber_independent (S : Bracket) {σ σ' : Rat} (hσ0 : 0 < σ) (
   have hC : 0 ≤ nearConst σ' + farConst (wholeAbove S) := by
     have := nearConst_nonneg hσ0'; have := farConst_nonneg (wholeAbove S); grind
   exact toInfinity_equal_of_close _ B.toInfinity (fun j => (nearConst σ' + farConst (wholeAbove S)) * overNext j)
-    (overNext_small _ hC) (fun j => Moves.Limits.GammaTFormToInfinity.yield_area_within_tail_of_area_to_infinity B j)
+    (overNext_small _ hC) (fun j => Moves.Limits.GammaTFormToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity B j)
 
 end Number
 
@@ -843,7 +843,7 @@ theorem gamma_of_number_at_one_equal_one :
   refine equal_trans (toInfinity_equal_of_close _ B.toInfinity (fun j => (2 + 2 * c) * overNext j)
     (overNext_small _ (by grind)) (fun j => ?_)) hY
   have sp := gamma_one_step_split j
-  have w := Moves.Limits.GammaTFormToInfinity.yield_area_within_tail_of_area_to_infinity B j
+  have w := Moves.Limits.GammaTFormToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity B j
   have eα : Moves.Limits.GammaTFormToInfinity.innerEnd j = overNext j := by
     simp only [Moves.Limits.GammaTFormToInfinity.innerEnd, overNext]; rw [Rat.add_comm]
   have eB : B.tail j = 2 * c * overNext j := by

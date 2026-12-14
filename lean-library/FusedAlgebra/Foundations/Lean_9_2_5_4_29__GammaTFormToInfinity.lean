@@ -29,15 +29,17 @@ open Moves.Limits.Gamma CircleOp.E Moves
 
 /-! ## Areas out to infinity sit within their tail of the whole -/
 
-/-- **yield area within tail of area to infinity** (candidate move, query level).
+/-- **yield area to end within tail bound of area to infinity** (candidate move, query level).
 
     Layman's: the area out to any end is within that end's leftover of the whole area out to infinity. Use it to
     trade the area to infinity for an area you can work out, at a known cost.
 
     Formal: for outward areas A and any j, A.area j ≤ A.toInfinity + A.tail j and A.toInfinity ≤ A.area j +
     A.tail j. Known: ∫₀^X f is within ∫_X^∞ |f| of ∫₀^∞ f. Mathlib: `MeasureTheory.integral_Ioi_eq_integral_Ioc_add_Ioi`
-    (for the split; the bound is then `norm_integral_le_integral_norm`). -/
-theorem yield_area_within_tail_of_area_to_infinity (A : OutwardAreas) (j : Nat) :
+    (for the split; the bound is then `norm_integral_le_integral_norm`).
+    Was: yield area within tail of area to infinity (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+  -/
+theorem yield_area_to_end_within_tail_bound_of_area_to_infinity (A : OutwardAreas) (j : Nat) :
     A.area j ≤ add A.toInfinity (ofRat (A.tail j)) ∧ A.toInfinity ≤ add (A.area j) (ofRat (A.tail j)) := by
   constructor
   · intro k
@@ -156,7 +158,7 @@ theorem tOutArea_near_gamma (n Q j : Nat) :
     (fracCurve n Q (1 + (j : Rat)) hX) ha0 (innerEnd_le j)
   have near := yield_gamma_height_area_near_zero_at_most_width n Q hX ha0 (innerEnd_le_one j) (innerEnd_le j)
   have sub := yield_equal_area_by_power_substitution n Q (innerEnd_pos j) (innerEnd_le j)
-  have tl := yield_area_within_tail_of_area_to_infinity (fracOutward n Q) j
+  have tl := yield_area_to_end_within_tail_bound_of_area_to_infinity (fracOutward n Q) j
   generalize ((fracCurve n Q (1 + (j : Rat)) hX).restrict 0 (innerEnd j) Rat.le_refl (innerEnd_le j)).area ha0 = A0
     at sp near
   generalize hA1 : (uCurve n Q (innerEnd_pos j) (innerEnd_le j)).area (innerEnd_le j) = A1 at sub

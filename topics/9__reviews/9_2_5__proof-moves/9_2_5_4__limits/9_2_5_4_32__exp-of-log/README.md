@@ -26,10 +26,10 @@ Brennan, Dec 14, 2026: "The more geometric proofs, the better." The proof is two
 
 | Piece | Lean | What it is |
 |---|---|---|
-| Inner and outer boxes | `yield_log_rise_between_inner_and_outer_boxes` (candidate move) | (b − a)/b ≤ log b − log a ≤ (b − a)/a, 0 < a ≤ b |
+| Inner and outer boxes | `yield_log_rise_between_inner_and_outer_box_areas` (candidate move) | (b − a)/b ≤ log b − log a ≤ (b − a)/a, 0 < a ≤ b |
 | The chain | `expLogAt_floor`, `expLogAt_ceiling`, `expLog_between` | the telescoped bounds above |
 | y ≥ 1 | `expLog_equal_of_one_le` | e^(log y) ≈ y |
-| e undoes log | `yield_exp_of_log_equal_fraction` (candidate move) | e^(log t) ≈ t for every fraction t > 0 |
+| e undoes log | `yield_exp_of_log_of_fraction_equal_same_fraction` (candidate move) | e^(log t) ≈ t for every fraction t > 0 |
 | t^1 = t | `powOfNumber_one_equal` | the power of a number at 1 is t |
 
 ## Assumptions

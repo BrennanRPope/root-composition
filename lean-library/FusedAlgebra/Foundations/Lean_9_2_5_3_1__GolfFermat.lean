@@ -63,7 +63,7 @@ theorem frobenius_by_turn {p : Nat} (hp : IsPrime p) (x : Int) : MEq p ((1 + x) 
     Formal: for p prime and x : Int, wpow 1 x p ≡ x^p (mod p).
 Mathlib: `add_pow_char`, `ZMod.pow_card`. -/
 theorem yield_equal_composition_power_and_power_mod_prime {p : Nat} (hp : IsPrime p) (x : Int) : MEq p (wpow 1 x p) (x ^ p) := by
-  have h : 1 + 1 * wpow 1 x p = (1 + 1 * x) ^ p := by rw [← stretch_view_as_line, view_as_line_climb, stretch_climb]
+  have h : 1 + 1 * wpow 1 x p = (1 + 1 * x) ^ p := by rw [← stretch_view_as_line, yield_line_of_composition_power_equal_iterated_line, stretch_climb]
   obtain ⟨c, hc⟩ := frobenius_by_turn hp x
   exact ⟨c, by simp only [Int.one_mul] at h; omega⟩
 
@@ -74,7 +74,7 @@ theorem yield_equal_composition_power_and_power_mod_prime {p : Nat} (hp : IsPrim
 theorem little_fermat {p : Nat} (hp : IsPrime p) : ∀ a : Nat, MEq p ((a : Int) ^ p) a
   | 0 => ⟨0, by rw [Int.natCast_zero, Int.zero_pow (by have := hp.1; omega)]; rfl⟩
   | a + 1 => by
-    have h : 1 + 1 * wpow 1 (a : Int) p = (1 + 1 * (a : Int)) ^ p := by rw [← stretch_view_as_line, view_as_line_climb, stretch_climb]
+    have h : 1 + 1 * wpow 1 (a : Int) p = (1 + 1 * (a : Int)) ^ p := by rw [← stretch_view_as_line, yield_line_of_composition_power_equal_iterated_line, stretch_climb]
     simp only [Int.one_mul] at h
     rw [show ((a + 1 : Nat) : Int) = 1 + a by push_cast; grind, ← h]
     exact MEq.add (MEq.refl _ 1) (MEq.trans (yield_equal_composition_power_and_power_mod_prime hp a) (little_fermat hp a))

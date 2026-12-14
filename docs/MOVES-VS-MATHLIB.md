@@ -49,7 +49,7 @@ does it), and `yield_part_bound` → `sq_le_of_add_sq_eq`, `yield_part_bound_siz
 proofs written in moves changed, so no step calls a dropped move: pigeonhole and Euler's theorem (now core Lean's
 `List.Nodup.length_le_of_subset`), and the Chinese remainder theorem, infinitely many primes, Young's inequality,
 Gauss–Lucas and Cauchy–Schwarz in the plane (now the renamed ordinary lemmas). Lemmas with plain math names
-(`size2_cmul`, `stretch_climb`, `regroup`, `iter_add` and the like) kept their names; proofs and the kept by_lines
+(`size2_cmul`, `stretch_climb`, `regroup`, `iter_add` and the like) kept their names; proofs and the kept yield_equal_chains_by_equal_lines
 tactic still call them as ordinary lemmas, as a Mathlib proof would call `Complex.normSq_mul` or `map_pow`. The dropped
 moves' entries in the table below keep their reasons as the record.
 
@@ -123,12 +123,12 @@ are on [9.2.5.5 Lean wrappers](../topics/9__reviews/9_2_5__proof-moves/9_2_5_5__
 | stretch_climb | wrapper | `map_pow` | **drop** | The slope hom gives it. |
 | shrink | wrapper | `map_inv`, `Units.mul_inv` | **drop** | The hom gives it. |
 | solve | wrapper | `eq_div_iff`; `AffineEquiv` | **drop** | Fold into defer, which says more. |
-| test after | wrapper | `Function.Injective.eq_iff` | **drop** | Fold into by_lift. |
+| test after | wrapper | `Function.Injective.eq_iff` | **drop** | Fold into yield_equal_numbers_by_equal_lines. |
 | circ_ac (tactic) | wrapper | the `ac_rfl` tactic (core Lean) | **drop** | Once the operation has the instances, `ac_rfl` does it. |
-| by_lines (tactic) | wrapper | `simp only [map_mul, map_pow]` then `ac_rfl` | **keep as veneer** | The method's name; automation. |
+| yield_equal_chains_by_equal_lines (tactic) | wrapper | `simp only [map_mul, map_pow]` then `ac_rfl` | **keep as veneer** | The method's name; automation. |
 | by_slopes (tactic) | wrapper | `simp` with the slope hom | **keep as veneer** | Automation for the slope picture. |
 | by_numbers (tactic) | wrapper | `decide`, `ring` | **drop** | The built-ins do it. |
-| moves_normalize (tactic) | wrapper | `simp only` with a set | **keep as veneer** | Keeps the one written form. |
+| view_as_canonical_composition_form (tactic) | wrapper | `simp only` with a set | **keep as veneer** | Keeps the one written form. |
 | set the stretch aside | wrapper | the `positivity` and `gcongr` tactics | **keep as veneer** | One step for a job that takes two tactics. |
 | yield bound by join | wrapper | `Finset.prod_le_prod` | **drop** | Mathlib's lemma after the slope hom. |
 | bend | wrapper | `Complex.cos_two_mul` | **drop** | Mathlib's name is clear. |
@@ -152,7 +152,7 @@ are on [9.2.5.5 Lean wrappers](../topics/9__reviews/9_2_5__proof-moves/9_2_5_5__
 | yield power curve above tangent line | wrapper | `one_add_mul_le_pow` (Bernoulli) | **keep as veneer** | The tangent picture; cites Bernoulli. |
 | yield alternating sum between zero and first term | wrapper | `Antitone.alternating_series_le_tendsto` (infinite form only) | **keep as veneer** | Mathlib has only the infinite form; Lee–Yang needs the finite one over fractions. |
 
-Kept as veneers (25): view as mirrored, yield bound by discriminant, descent, yield bound by triangle, yield minimum witness, yield equal composition power and power mod prime, yield prime divides combination count, yield diagonal missing row witness, yield shared hole witness pair, read, stretch, turn, climb, by_lines (tactic), by_slopes (tactic), moves_normalize (tactic), set the stretch aside, GROUP BY, yield chance range, is on wall, yield bound by hull, yield bound by line, yield period divides size, yield power curve above tangent line, yield alternating sum between zero and first term. Each gets its Mathlib name in its doc comment (done in this pass for the
+Kept as veneers (25): view as mirrored, yield bound by discriminant, descent, yield bound by triangle, yield minimum witness, yield equal composition power and power mod prime, yield prime divides combination count, yield diagonal missing row witness, yield shared hole witness pair, read, stretch, turn, climb, yield_equal_chains_by_equal_lines (tactic), by_slopes (tactic), view_as_canonical_composition_form (tactic), set the stretch aside, GROUP BY, yield chance range, is on wall, yield bound by hull, yield bound by line, yield period divides size, yield power curve above tangent line, yield alternating sum between zero and first term. Each gets its Mathlib name in its doc comment (done in this pass for the
 moves whose comment is in the core library).
 
 ## Says more (22)
@@ -161,7 +161,7 @@ moves whose comment is in the core library).
 |---|---|
 | lift | `AffineMap`; with the instance, a monoid hom into `R →ᵃ[R] R`, whose `Monoid` is composition |
 | swap | `mul_comm` on `Weighted k` (affine maps in general don't commute) |
-| by_lift | `Function.Injective.eq_iff` with `Weighted.liftHom_injective` (ours: the lift is injective on every dial) |
+| yield_equal_numbers_by_equal_lines | `Function.Injective.eq_iff` with `Weighted.liftHom_injective` (ours: the lift is injective on every dial) |
 | absorb | `Function.const_comp` (core Lean) (ours: the wall −1/k) |
 | stretch_compose | `map_mul` on `Weighted.slopeHom` (ours: the k) |
 | no_twist | none found |

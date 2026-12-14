@@ -31,7 +31,7 @@ One argument for every s > 0, with no split at s = 1 and no case by case.
 
 | Piece | Lean | What it is |
 |---|---|---|
-| Strips stack | `yield_rising_falling_gaps_stack_into_one_box` (candidate move) | Σ (r(i+1)f(i) − r(i)f(i+1)) ≤ 2·r(k)·f(0) for rising r, falling f |
+| Strips stack | `yield_successive_cross_product_sum_at_most_twice_end_product` (candidate move) | Σ (r(i+1)f(i) − r(i)f(i+1)) ≤ 2·r(k)·f(0) for rising r, falling f |
 | By parts on [a, b] | `yield_power_times_exp_area_by_parts` (candidate move) | ∫ t^s e^(−t) = s·∫ t^(s−1) e^(−t) + a^s e^(−a) − b^s e^(−b) |
 | Two boxes | `rising_falling_area_between_corner_boxes` | the two-sided form of the corner box, a helper |
 | One piece | `piece_gap`, `pow_rise_ge`, `pow_rise_le`, `exp_drop_ge`, `exp_drop_le` | the two cuts differ by at most one strip |

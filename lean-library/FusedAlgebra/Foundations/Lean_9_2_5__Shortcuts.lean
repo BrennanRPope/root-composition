@@ -7,9 +7,9 @@
 
   Three chains recur often enough to name.
 
-  * **by_lines** (tactic). Prove an equation between elements by going to the lines: lift both sides, push the
+  * **yield_equal_chains_by_equal_lines** (tactic). Prove an equation between elements by going to the lines: lift both sides, push the
     lift through every composition, turn and climb, then regroup and collapse. Before it, six proofs in
-    `ProofMoves` opened with the same `apply by_lift; rw [view_as_line_compose, …]`; with it, four of them are one word
+    `ProofMoves` opened with the same `apply yield_equal_numbers_by_equal_lines; rw [view_as_line_compose, …]`; with it, four of them are one word
     and the other two are one word and one move.
   * **by_slopes** (tactic). Read a statement about slopes 1 + k·a off the lines: write each 1 + k·a as a line's
     slope, push the lift through, multiply slopes. Four proofs in `ProofMoves` spelled this chain out.
@@ -50,7 +50,7 @@ open CircleOp SlopeIntercept Lean.Grind Moves Moves.Borrowed
 
 set_option linter.unusedSectionVars false
 
-/-! ## 1. by_lines: lift, push through, regroup, collapse -/
+/-! ## 1. yield_equal_chains_by_equal_lines: lift, push through, regroup, collapse -/
 
 /-- The dial of the first composition, turn or climb in an expression. -/
 partial def dialOf? (e : Lean.Expr) : Option Lean.Expr :=
@@ -61,17 +61,18 @@ partial def dialOf? (e : Lean.Expr) : Option Lean.Expr :=
     | _ => none
 
 open Lean Meta Elab Tactic in
-/-- **by_lines**: prove `a = b` between elements through their lines: lift both sides, push the lift through
+/-- **yield_equal_chains_by_equal_lines**: prove `a = b` between elements through their lines: lift both sides, push the lift through
     every composition, turn and climb, then regroup and collapse. If that doesn't finish, the line goal is left
     for one more move (usually `swap`).
     Plain words: Prove two numbers equal by looking at both as lines and checking the lines match.
-    Formal: a tactic: rewrites a goal a = b between elements on a dial by `view_as_line`, pushes the view through every composition, turn and climb (`carry`), regroups and closes by `by_lift`; an unfinished line goal is left open.
+    Formal: a tactic: rewrites a goal a = b between elements on a dial by `view_as_line`, pushes the view through every composition, turn and climb (`carry`), regroups and closes by `yield_equal_numbers_by_equal_lines`; an unfinished line goal is left open.
+    Was: by_lines (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
-elab "by_lines" : tactic => withMainContext do
+elab "yield_equal_chains_by_equal_lines" : tactic => withMainContext do
   let ty ← instantiateMVars (← (← getMainGoal).getType)
-  let some k := dialOf? ty | throwError "by_lines: no composition, turn or climb on a dial in the goal"
+  let some k := dialOf? ty | throwError "yield_equal_chains_by_equal_lines: no composition, turn or climb on a dial in the goal"
   let kStx ← Term.exprToSyntax k
-  evalTactic (← `(tactic| (apply by_lift (k := $kStx); simp only [view_as_line_compose, view_as_line_turn, view_as_line_climb, iter_add,
+  evalTactic (← `(tactic| (apply yield_equal_numbers_by_equal_lines (k := $kStx); simp only [view_as_line_compose, view_as_line_turn, yield_line_of_composition_power_equal_iterated_line, iter_add,
       view_as_line_zero, regroup, collapse_left, collapse_right])))
 
 /-- **by_slopes**: prove a statement about slopes 1 + k·a by reading each as a line's slope.
@@ -84,13 +85,13 @@ macro "by_slopes" : tactic =>
 section Examples
 variable {R : Type} [CommSemiring R]
 
--- The six `by_lift` proofs of `ProofMoves`, with the shortcut.
-example (k a b c : R) : circK k (circK k a b) c = circK k a (circK k b c) := by by_lines
-example (k a b : R) : circK k a b = circK k b a := by by_lines; rw [swap]
-example (k a : R) : circK k a 0 = a := by by_lines
-example (k c d v : R) : turn k d (turn k c v) = turn k (circK k c d) v := by by_lines
-example (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := by by_lines
-example (k a a' : R) (h : view_as_line k a ⊚ view_as_line k a' = Aff.id) : circK k a a' = 0 := by by_lines; exact h
+-- The six `yield_equal_numbers_by_equal_lines` proofs of `ProofMoves`, with the shortcut.
+example (k a b c : R) : circK k (circK k a b) c = circK k a (circK k b c) := by yield_equal_chains_by_equal_lines
+example (k a b : R) : circK k a b = circK k b a := by yield_equal_chains_by_equal_lines; rw [swap]
+example (k a : R) : circK k a 0 = a := by yield_equal_chains_by_equal_lines
+example (k c d v : R) : turn k d (turn k c v) = turn k (circK k c d) v := by yield_equal_chains_by_equal_lines
+example (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := by yield_equal_chains_by_equal_lines
+example (k a a' : R) (h : view_as_line k a ⊚ view_as_line k a' = Aff.id) : circK k a a' = 0 := by yield_equal_chains_by_equal_lines; exact h
 
 -- Two of the slope proofs.
 example (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by by_slopes
@@ -99,7 +100,7 @@ example (k c v : R) : (view_as_line k (turn k c v)).stretch = (1 + k * v) * (1 +
 -- A four-element regrouping that took a hand chain of five rewrites (`swap_middle`).
 example (k a b c d : R) :
     circK k (circK k a b) (circK k c d) = circK k (circK k a c) (circK k b d) := by
-  by_lines; rw [← regroup (view_as_line k b), swap k b c, regroup]
+  yield_equal_chains_by_equal_lines; rw [← regroup (view_as_line k b), swap k b c, regroup]
 
 end Examples
 

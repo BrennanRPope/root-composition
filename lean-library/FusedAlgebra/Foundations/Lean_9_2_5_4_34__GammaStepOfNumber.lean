@@ -133,7 +133,7 @@ theorem le_add_of_equal_add {P Q R X : Bracket} (e : R ≈ add P Q) (h : P ≤ X
 theorem pow_rise_ge (S : Bracket) (hS : ofRat 0 ≤ S) {x y : Rat} (hx : 0 < x) (hy : 0 < y) (hxy : x ≤ y) :
     add (powOfNumber x hx S) (mul (mul S (powOfNumber x hx S)) (mul (ofRat (y - x)) (ofRat y⁻¹))) ≤
       powOfNumber y hy S := by
-  have hl : ofRat ((y - x) * y⁻¹) ≤ sub (log y hy) (log x hx) := (yield_log_rise_between_inner_and_outer_boxes hx hxy).1
+  have hl : ofRat ((y - x) * y⁻¹) ≤ sub (log y hy) (log x hx) := (yield_log_rise_between_inner_and_outer_box_areas hx hxy).1
   have hw : 0 ≤ (y - x) * y⁻¹ :=
     yield_product_keeps_sign_above_zero .weak (by grind) (yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt hy))
   have hZ : ofRat 0 ≤ mul S (sub (log y hy) (log x hx)) := zero_le_mul hS (le_trans (zero_le_ofRat hw) hl)
@@ -148,7 +148,7 @@ theorem pow_rise_ge (S : Bracket) (hS : ofRat 0 ≤ S) {x y : Rat} (hx : 0 < x) 
 theorem pow_rise_le (S : Bracket) (hS : ofRat 0 ≤ S) {x y : Rat} (hx : 0 < x) (hy : 0 < y) (hxy : x ≤ y) :
     powOfNumber y hy S ≤
       add (powOfNumber x hx S) (mul (mul S (powOfNumber y hy S)) (mul (ofRat (y - x)) (ofRat x⁻¹))) := by
-  have hb := yield_log_rise_between_inner_and_outer_boxes hx hxy
+  have hb := yield_log_rise_between_inner_and_outer_box_areas hx hxy
   have hl : ofRat ((y - x) * y⁻¹) ≤ sub (log y hy) (log x hx) := hb.1
   have hu : sub (log y hy) (log x hx) ≤ ofRat ((y - x) * x⁻¹) := hb.2
   have hw : 0 ≤ (y - x) * y⁻¹ :=
@@ -321,7 +321,7 @@ theorem anti_from_steps (f : Nat → Bracket) (hf : ∀ k, f (k + 1) ≤ f k) : 
   | 0 => le_refl _
   | k + 1 => le_trans (hf k) (anti_from_steps f hf k)
 
-/-- **yield rising falling gaps stack into one box** (candidate move, query level).
+/-- **yield successive cross product sum at most twice end product** (candidate move, query level).
 
 Layman's: when a rising list r and a falling list f are both at least 0, the corner gaps
 r(i+1)·f(i) − r(i)·f(i+1), added up over all steps, never come to more than twice the one big
@@ -329,8 +329,10 @@ box r(k)·f(0). Thin strips along a staircase fit inside one rectangle.
 
 Formal: for r, f : ℕ → ℝ≥0 with r monotone and f antitone,
 Σ_{i<k} (r(i+1)·f(i) − r(i)·f(i+1)) ≤ 2·r(k)·f(0). It is the bookkeeping behind summation by
-parts (Abel summation); Mathlib's nearest is `Finset.sum_range_by_parts`. -/
-theorem yield_rising_falling_gaps_stack_into_one_box (r f : Nat → Bracket) (hr0 : ∀ k, ofRat 0 ≤ r k)
+parts (Abel summation); Mathlib's nearest is `Finset.sum_range_by_parts`.
+    Was: yield rising falling gaps stack into one box (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+  -/
+theorem yield_successive_cross_product_sum_at_most_twice_end_product (r f : Nat → Bracket) (hr0 : ∀ k, ofRat 0 ≤ r k)
     (hf0 : ∀ k, ofRat 0 ≤ f k) (hr : ∀ k, r k ≤ r (k + 1)) (hf : ∀ k, f (k + 1) ≤ f k) (k : Nat) :
     bsum (fun i => sub (mul (r (i + 1)) (f i)) (mul (r i) (f (i + 1)))) k ≤ mul (ofRat 2) (mul (r k) (f 0)) := by
   have hfa := anti_from_steps f hf
@@ -501,12 +503,12 @@ theorem byPartsGap_equal_zero (S : Bracket) (hS : ofRat 0 ≤ S) {a b : Rat} (ha
   have G := gap_within_stack S hS ha hw (N + 1)
   have Eq := byPartsGap_end_congr S hS ha hend (le_gridAt hw (N + 1)) hab
   -- the stacked strips are at most the box K
-  have s1 := yield_rising_falling_gaps_stack_into_one_box (fun k => gridPow S ha hw k)
+  have s1 := yield_successive_cross_product_sum_at_most_twice_end_product (fun k => gridPow S ha hw k)
     (fun k => exp (-gridAt a ((b - a) * overNext N) k)) (fun _ => expOfNumber_nonneg _)
     (fun k => (exp_neg_between_zero_and_two_over _ (Rat.le_of_lt (gridAt_pos ha hw k))).1)
     (fun k => pow_rises S hS _ _ (gridAt_le_succ hw k))
     (fun k => exp_neg_antitone (Rat.le_of_lt (gridAt_pos ha hw k)) (gridAt_le_succ hw k)) (N + 1)
-  have s2 := yield_rising_falling_gaps_stack_into_one_box (fun k => gridPow S ha hw k)
+  have s2 := yield_successive_cross_product_sum_at_most_twice_end_product (fun k => gridPow S ha hw k)
     (fun k => fallingPart (gridAt a ((b - a) * overNext N) k)) (fun _ => expOfNumber_nonneg _)
     (fun k => fallingPart_nonneg (gridAt_pos ha hw k))
     (fun k => pow_rises S hS _ _ (gridAt_le_succ hw k))
@@ -675,7 +677,7 @@ theorem gamma_of_number_add_one_equal_mul (S : Bracket) {σ : Rat} (hσ0 : 0 < �
   show gammaStep (add S (ofRat 1)) (zero_le_add_one hS) j ≤ _ ∧ _ ≤ add (gammaStep (add S (ofRat 1)) (zero_le_add_one hS) j) _
   have hj := overNext_pos j
   have BP := gammaPiece_succ_equal S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)
-  have W := Moves.Limits.GammaTFormToInfinity.yield_area_within_tail_of_area_to_infinity
+  have W := Moves.Limits.GammaTFormToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity
     (gammaOutward S hS hσ0 hσ (le_wholeAbove S)) j
   have hτ : 0 ≤ (nearConst σ + farConst (wholeAbove S)) * overNext j :=
     yield_product_keeps_sign_above_zero .weak hT (Rat.le_of_lt hj)

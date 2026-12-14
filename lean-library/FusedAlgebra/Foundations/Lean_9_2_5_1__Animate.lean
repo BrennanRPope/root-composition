@@ -149,11 +149,13 @@ def turnSum (p : Int) (n : Nat) (P : Nat → Int) : Int :=
 /-- A fine shape: each step to the next point is less than a quarter turn. -/
 def Fine (p : Int) (n : Nat) (P : Nat → Int) : Prop := ∀ i < n, Small p (shortStep p (P ((i + 1) % n) - P (i % n)))
 
-/-- A short leash: each point of Q is less than a quarter turn from the same point of P. -/
-def Leash (p : Int) (n : Nat) (P Q : Nat → Int) : Prop := ∀ i < n, Small p (shortStep p (Q i - P i))
+/-- A short leash: each point of Q is less than a quarter turn from the same point of P.
+    Was: Leash (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+-/
+def CloseWithinQuarterTurn (p : Int) (n : Nat) (P Q : Nat → Int) : Prop := ∀ i < n, Small p (shortStep p (Q i - P i))
 
 instance (p : Int) (n : Nat) (P : Nat → Int) : Decidable (Fine p n P) := by unfold Fine; infer_instance
-instance (p : Int) (n : Nat) (P Q : Nat → Int) : Decidable (Leash p n P Q) := by unfold Leash; infer_instance
+instance (p : Int) (n : Nat) (P Q : Nat → Int) : Decidable (CloseWithinQuarterTurn p n P Q) := by unfold CloseWithinQuarterTurn; infer_instance
 
 theorem mul_small {p M : Int} (hp : 0 < p) (h1 : -p < p * M) (h2 : p * M < p) : M = 0 := by
   rcases Int.lt_trichotomy M 0 with h | h | h
@@ -176,13 +178,14 @@ theorem leash_step {p P P' Q Q' : Int} (hp : 0 < p) (hs : Small p (shortStep p (
   have := mul_small (M := M) hp (by omega) (by omega)
   rw [this, Int.mul_zero] at e; omega
 
-/-- **morph**, one frame: blending a fine closed shape P to a fine closed shape Q, every point moving less than a
+/-- **yield equal turn counts by pointwise closeness within quarter turn** (was morph), one frame: blending a fine closed shape P to a fine closed shape Q, every point moving less than a
     quarter turn, keeps the turn sum.
     Plain words: Blend one closed shape into another; if no point moves too far, the number of times the shape winds round does not change.
-    Formal: for fine closed point lists P, Q on a circle of p steps tied by `Leash p n P Q` (every point moves less than a quarter turn), turnSum p n Q = turnSum p n P.
+    Formal: for fine closed point lists P, Q on a circle of p steps tied by `CloseWithinQuarterTurn p n P Q` (every point moves less than a quarter turn), turnSum p n Q = turnSum p n P.
+    Was: morph (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
-theorem morph {p : Int} {n : Nat} {P Q : Nat → Int} (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q)
-    (hL : Leash p n P Q) : turnSum p n Q = turnSum p n P := by
+theorem yield_equal_turn_counts_by_pointwise_closeness_within_quarter_turn {p : Int} {n : Nat} {P Q : Nat → Int} (hp : 0 < p) (hP : Fine p n P) (hQ : Fine p n Q)
+    (hL : CloseWithinQuarterTurn p n P Q) : turnSum p n Q = turnSum p n P := by
   let r : Nat → Int := fun j => shortStep p (Q (j % n) - P (j % n))
   have step : ∀ i < n, shortStep p (Q ((i + 1) % n) - Q (i % n)) =
       shortStep p (P ((i + 1) % n) - P (i % n)) + (r (i + 1) - r i) := by
@@ -197,12 +200,12 @@ theorem morph {p : Int} {n : Nat} {P Q : Nat → Int} (hp : 0 < p) (hP : Fine p 
 
 /-- **morph** through keyframes: frames F 0, …, F N, each fine, each frame a short leash from the one before, keep
     the turn sum from the first frame to the last. -/
-theorem morph_frames {p : Int} {n : Nat} (F : Nat → Nat → Int) (hp : 0 < p) :
-    ∀ N, (∀ j ≤ N, Fine p n (F j)) → (∀ j < N, Leash p n (F j) (F (j + 1))) → turnSum p n (F N) = turnSum p n (F 0)
+theorem equal_turn_counts_across_frames {p : Int} {n : Nat} (F : Nat → Nat → Int) (hp : 0 < p) :
+    ∀ N, (∀ j ≤ N, Fine p n (F j)) → (∀ j < N, CloseWithinQuarterTurn p n (F j) (F (j + 1))) → turnSum p n (F N) = turnSum p n (F 0)
   | 0, _, _ => rfl
   | N + 1, hF, hL => by
-    rw [morph hp (hF N (by omega)) (hF (N + 1) (by omega)) (hL N (by omega)),
-      morph_frames F hp N (fun j hj => hF j (by omega)) (fun j hj => hL j (by omega))]
+    rw [yield_equal_turn_counts_by_pointwise_closeness_within_quarter_turn hp (hF N (by omega)) (hF (N + 1) (by omega)) (hL N (by omega)),
+      equal_turn_counts_across_frames F hp N (fun j hj => hF j (by omega)) (fun j hj => hL j (by omega))]
 
 /-- The turn sum is a whole number of turns: p times an integer. -/
 theorem turnSum_whole (p : Int) (n : Nat) (P : Nat → Int) : p ∣ turnSum p n P := by
@@ -234,7 +237,7 @@ example : turnSum 16 6 (fun i => [0, 3, 5, 8, 11, 13].getD i 0) = 16 := by decid
 
 -- The same loop pushed out of shape (two points moved by 1 step, a sixteenth of a turn) still turns once.
 example : turnSum 16 6 (fun i => [0, 3, 6, 8, 10, 13].getD i 0) = 16 := by
-  rw [morph (P := fun i => [0, 3, 5, 8, 11, 13].getD i 0) (by decide) (by decide) (by decide) (by decide)]; decide
+  rw [yield_equal_turn_counts_by_pointwise_closeness_within_quarter_turn (P := fun i => [0, 3, 5, 8, 11, 13].getD i 0) (by decide) (by decide) (by decide) (by decide)]; decide
 
 end Examples
 

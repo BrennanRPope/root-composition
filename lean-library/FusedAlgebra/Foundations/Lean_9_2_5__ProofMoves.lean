@@ -10,14 +10,14 @@
 
     view as line  an element a becomes the line y = (1 + k·a)·x + a      `view_as_line` (was lift)
     compose   composing elements is composing their lines                 `view_as_line_compose`
-    intercept a line's intercept gives the element back (no longer a move)  `view_as_line_intercept`, `by_lift`
+    intercept a line's intercept gives the element back (no longer a move)  `view_as_line_intercept`, `yield_equal_numbers_by_equal_lines`
     stretch   a line's slope; slopes multiply                             `stretch_compose`
     regroup   brackets don't matter (lines compose as maps)               `regroup`
     swap      order doesn't matter on one dial                            `swap`, `swap_middle`
     collapse  0 is the line y = x, which does nothing                     `view_as_line_zero`, `collapse_left`
     squash    a' undoes a when their lines compose to y = x               `circK_eq_zero_iff_view_as_line_comp_eq_id` (was `undoes_iff`)
     turn      compose with one fixed value (axiom 6's turn)               `turn`, `view_as_line_turn`, `turn_turn`
-    climb     n copies of a is the line of a applied n times              `view_as_line_climb`
+    climb     n copies of a is the line of a applied n times              `yield_line_of_composition_power_equal_iterated_line`
     flatten   climbs add: heights on the helix add                        `flatten`
     carry     push the lift through a whole chain at once                 `carry` (tactic)
     apply     a ∘ b is a's line evaluated at b                            `compose_intercept`, `compose_apply`
@@ -116,8 +116,10 @@ theorem swap_middle (k a b c d : R) :
 /-- The method, **by lift**: two elements are equal when their lines are. No cancellation and no case on k.
     Plain words: Two numbers are equal when their lines are equal, so you can prove equality with lines instead.
     Formal: view_as_line k a = view_as_line k b → a = b, on every dial (k = 0 included).
-Mathlib: `Function.Injective.eq_iff` (ours: the lift is injective on every dial). -/
-theorem by_lift {k a b : R} (h : view_as_line k a = view_as_line k b) : a = b := by
+Mathlib: `Function.Injective.eq_iff` (ours: the lift is injective on every dial).
+    Was: by_lift (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+  -/
+theorem yield_equal_numbers_by_equal_lines {k a b : R} (h : view_as_line k a = view_as_line k b) : a = b := by
   rw [← view_as_line_intercept k a, h, view_as_line_intercept]
 
 /-- The intercept of a composite line is the first line evaluated at the second's intercept (a plain lemma). -/
@@ -148,17 +150,17 @@ theorem stretch_compose (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k
 /-- Grouping: lift, compose, regroup, compose back, read.
     Not an RCL move: the move compose rules was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `mul_assoc`, `mul_comm`, `mul_one` on `Weighted k`. -/
 theorem compose_assoc (k a b c : R) : circK k (circK k a b) c = circK k a (circK k b c) := by
-  apply by_lift
+  apply yield_equal_numbers_by_equal_lines
   rw [view_as_line_compose, view_as_line_compose, regroup, view_as_line_compose, view_as_line_compose]
 
 /-- Either order: lift, compose, swap, compose back, read. -/
 theorem compose_comm (k a b : R) : circK k a b = circK k b a := by
-  apply by_lift
+  apply yield_equal_numbers_by_equal_lines
   rw [view_as_line_compose, swap, view_as_line_compose]
 
 /-- Zero does nothing: lift, compose, collapse, read. -/
 theorem compose_zero (k a : R) : circK k a 0 = a := by
-  apply by_lift
+  apply yield_equal_numbers_by_equal_lines
   rw [view_as_line_compose, view_as_line_zero, collapse_right]
 
 /-! ### squash: undoing -/
@@ -168,7 +170,7 @@ theorem compose_zero (k a : R) : circK k a 0 = a := by
 theorem circK_eq_zero_iff_view_as_line_comp_eq_id (k a a' : R) : circK k a a' = 0 ↔ view_as_line k a ⊚ view_as_line k a' = Aff.id := by
   constructor
   · intro h; rw [← view_as_line_compose, h, view_as_line_zero]
-  · intro h; apply by_lift; rw [view_as_line_compose, h, view_as_line_zero]
+  · intro h; apply yield_equal_numbers_by_equal_lines; rw [view_as_line_compose, h, view_as_line_zero]
 
 /-- Old name of `circK_eq_zero_iff_view_as_line_comp_eq_id`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem undoes_iff (k a a' : R) : circK k a a' = 0 ↔ view_as_line k a ⊚ view_as_line k a' = Aff.id := by
@@ -187,7 +189,7 @@ theorem view_as_line_turn (k c v : R) : view_as_line k (turn k c v) = view_as_li
 
 /-- Two turns in a row are one turn, by the composite value. -/
 theorem turn_turn (k c d v : R) : turn k d (turn k c v) = turn k (circK k c d) v := by
-  apply by_lift
+  apply yield_equal_numbers_by_equal_lines
   rw [view_as_line_turn, view_as_line_turn, view_as_line_turn, view_as_line_compose, regroup]
 
 /-- A turn stretches every slope by the same factor, its value's slope. -/
@@ -204,8 +206,10 @@ def Aff.iter (f : Aff R) : Nat → Aff R
 /-- **climb**: n copies of a, composed, is the line of a applied n times.
     Plain words: Composing a number with itself n times is the same as applying its line n times.
     Formal: view_as_line k (wpow k a n) = Aff.iter (view_as_line k a) n.
-Mathlib: `Monoid.npow` on `Weighted k`; `Function.iterate`. -/
-theorem view_as_line_climb (k a : R) (n : Nat) : view_as_line k (wpow k a n) = Aff.iter (view_as_line k a) n := by
+Mathlib: `Monoid.npow` on `Weighted k`; `Function.iterate`.
+    Was: climb (view_as_line_climb) (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+  -/
+theorem yield_line_of_composition_power_equal_iterated_line (k a : R) (n : Nat) : view_as_line k (wpow k a n) = Aff.iter (view_as_line k a) n := by
   induction n with
   | zero => exact view_as_line_zero k
   | succ n ih => rw [wpow, view_as_line_compose, ih, Aff.iter]
@@ -219,8 +223,8 @@ theorem iter_add (f : Aff R) (m n : Nat) : Aff.iter f (m + n) = Aff.iter f m ⊚
 /-- **flatten**: climbs add. Climbing m steps and then n steps is climbing m + n: heights on the helix add.
     Not an RCL move: the move flatten was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `pow_add`; `Function.iterate_add`. -/
 theorem flatten (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := by
-  apply by_lift
-  rw [view_as_line_climb, iter_add, view_as_line_compose, view_as_line_climb, view_as_line_climb]
+  apply yield_equal_numbers_by_equal_lines
+  rw [yield_line_of_composition_power_equal_iterated_line, iter_add, view_as_line_compose, yield_line_of_composition_power_equal_iterated_line, yield_line_of_composition_power_equal_iterated_line]
 
 /-- A climb's slope is the slope to the n-th power (the classic `wpow_lift`, as climb then stretch).
     Not an RCL move: the move stretch_climb was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `map_pow`. -/
@@ -298,21 +302,23 @@ end Field
   once: lift every element, compose every line, multiply every slope, in one move. `carry` is that move. It may
   take extra rules, such as a dial's reading of a slope. -/
 
-/-- **carry** (tactic).
+/-- **view as composed lines** (tactic; was carry).
     Plain words: Push "view as line" through a whole chain at once: every number becomes its line, every composition becomes composing lines, every slope multiplies.
-    Formal: a tactic: `simp only [view_as_line_compose, stretch_comp]`, with optional extra rewrite rules `carry [r₁, …]`.
-    Example: `carry` closes `view_as_line k (circK k a b) = view_as_line k a ⊚ view_as_line k b`. -/
-syntax "carry" (" [" Lean.Parser.Tactic.simpLemma,* "]")? : tactic
+    Formal: a tactic: `simp only [view_as_line_compose, stretch_comp]`, with optional extra rewrite rules `view_as_composed_lines [r₁, …]`.
+    Example: `view_as_composed_lines` closes `view_as_line k (circK k a b) = view_as_line k a ⊚ view_as_line k b`.
+    Was: carry (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+  -/
+syntax "view_as_composed_lines" (" [" Lean.Parser.Tactic.simpLemma,* "]")? : tactic
 macro_rules
-  | `(tactic| carry) => `(tactic| simp only [Moves.view_as_line_compose, Moves.stretch_comp])
-  | `(tactic| carry [$ls,*]) => `(tactic| simp only [Moves.view_as_line_compose, Moves.stretch_comp, $ls,*])
+  | `(tactic| view_as_composed_lines) => `(tactic| simp only [Moves.view_as_line_compose, Moves.stretch_comp])
+  | `(tactic| view_as_composed_lines [$ls,*]) => `(tactic| simp only [Moves.view_as_line_compose, Moves.stretch_comp, $ls,*])
 
 /-! ## 5. One written form
 
   Brennan, Dec 9, 2026 (call): "Yes, 100%. I would love to have it have that worked out as part of our
   offering or product". The moves state their results in one form: an element is the operator `circK k a b`,
   a slope is `1 + k * a`. The lemmas below carry the `moves_norm` mark (declared in
-  `Lean_9_2_5__MovesNorm`), and `moves_normalize` rewrites a goal into that form. Files that keep a local copy
+  `Lean_9_2_5__MovesNorm`), and `view_as_canonical_composition_form` rewrites a goal into that form. Files that keep a local copy
   of the operation add their own `moves_norm` bridge, so every copy lands on the same definition. -/
 
 section NormalForm
@@ -340,10 +346,11 @@ variable {K : Type} [Field K]
 
 end NormalFormField
 
-/-- **moves_normalize**: rewrite a goal into the one written form (the `moves_norm` set), and nothing else.
+/-- **view_as_canonical_composition_form**: rewrite a goal into the one written form (the `moves_norm` set), and nothing else.
     Plain words: Rewrite a goal into the one standard written form, and do nothing else.
     Formal: a tactic: `simp only [moves_norm]`, the simp set of the one written form.
+    Was: moves_normalize (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
-macro "moves_normalize" : tactic => `(tactic| simp only [moves_norm])
+macro "view_as_canonical_composition_form" : tactic => `(tactic| simp only [moves_norm])
 
 end Moves

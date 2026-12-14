@@ -8,7 +8,7 @@ gives an area to a number curve (curves of fractions closing in) through left su
 number heights through floor and ceiling boxes. Here the two meet: a number curve's area sits over every honest floor
 sum and under every honest ceiling sum of its values, for any cutting of [a, b]
 (`yield_number_curve_area_between_floor_and_ceiling_box_sums`). So where both apply they give the same number
-(`yield_equal_area_of_number_curve_and_box_heights`).
+(`yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heights`).
 
 The proof: curve m, nudged up by its slope times a box and by its gap, is an honest ceiling on the m-th grid; nudged
 down, an honest floor. The merge of page 9.2.5.4.26 puts any floor sum under the first and any ceiling sum over the
@@ -151,14 +151,16 @@ theorem yield_number_curve_area_between_floor_and_ceiling_box_sums (c : NumberCu
     ofRat (pieceSum a L) ≤ c.area hab ∧ c.area hab ≤ ofRat (pieceSum a U) :=
   ⟨floor_sum_le_curve_area c hab hL heL, curve_area_le_ceiling_sum c hab hU heU⟩
 
-/-- **yield equal area of number curve and box heights** (candidate move, query level).
+/-- **yield equal area of number curve and box heights by pointwise equal heights** (candidate move, query level).
 
     Layman's: when box heights and a number curve give the same height at every point, the box area and the curve's
     area are the same number. Use it to move an area from one way of building it to the other.
 
     Formal: for a number curve c and box heights B on [a, b] with B.height t ≈ value c t at every t,
-    area c ≈ B.area. Known: the Riemann and Darboux integrals agree. Mathlib: `intervalIntegral`. -/
-theorem yield_equal_area_of_number_curve_and_box_heights (c : NumberCurve a b) (hab : a ≤ b) (B : BoxHeights a b)
+    area c ≈ B.area. Known: the Riemann and Darboux integrals agree. Mathlib: `intervalIntegral`.
+    Was: yield equal area of number curve and box heights (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+  -/
+theorem yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heights (c : NumberCurve a b) (hab : a ≤ b) (B : BoxHeights a b)
     (hH : ∀ t ht, B.height t ht ≈ c.value t ht) : c.area hab ≈ B.area :=
   Bracket.equal_symm (B.yield_equal_area_of_box_heights_by_squeeze (c.area hab) fun n m => by
     have hL := grid_pieces_from_start hab n (B.floor m) (IsFloorOn c.value) (fun k hk => by
@@ -190,7 +192,7 @@ def oneCurve (a b : Rat) : NumberCurve a b where
 /-- **Check**: the flat curve 1 on [0, 1] has the same area as the flat boxes 1 of page 9.2.5.4.26, so area 1. -/
 theorem oneCurve_area_equal_one : (oneCurve 0 1).area (by grind) ≈ ofRat 1 :=
   Bracket.equal_trans
-    (yield_equal_area_of_number_curve_and_box_heights (oneCurve 0 1) (by grind) flatOne.toBoxHeights fun t ht =>
+    (yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heights (oneCurve 0 1) (by grind) flatOne.toBoxHeights fun t ht =>
       Bracket.equal_trans (mul_ofRat_equal 1 1)
         (Bracket.equal_symm (Moves.Limits.GammaFractions.value_equal_of_holds _ t ht _
           (fun n => ⟨0, fun _ _ => by show (ofRat (1 * 1)).Holds n 1; simp only [ofRat, Holds]; grind⟩))))

@@ -60,7 +60,7 @@ is to prove that piece in Mathlib on the Mac and keep the bracket version as its
 
 Each is one line, and that is the point: once a number is its brackets, a bound on every cut is a bound on the
 number. This is the step the bounds round was missing ("every finite cut" to "the function"). They are the same
-action in opposite directions, kept as two moves like **yield bound by triangle** and **yield floor by reverse
+action in opposite directions, kept as two moves like **yield squared size of sum at most square of summed size bounds** and **yield floor by reverse
 triangle**. Mathlib's versions live on its real numbers; these work on brackets of fractions in core Lean, so they are
 not copies under the move set 2.0 rule.
 
@@ -104,8 +104,8 @@ the facts about e are stated about the number itself.
 - **The chain rule: step 2 of 4 toward Γ at fractions, done Dec 13, 2026** on [9.2.5.4.20](9_2_5_4_20__chain-rule/README.md): candidate move **yield close antiderivative along rising curve**; e^(−u^q) as a number curve; ∫₀^X q u^(q−1) e^(−u^q) du = 1 − e^(−X^q).
 - **Γ at fractions: step 3 of 4, done Dec 13, 2026** on [9.2.5.4.21](9_2_5_4_21__gamma-at-fractions/README.md): Γ(p/q) = q ∫₀^∞ u^(p−1) e^(−u^q) du as a number for every fraction; check q = 1 gives n!.
 - **Γ(s + 1) = s · Γ(s): step 4 of 4, done Dec 13, 2026** on [9.2.5.4.22](9_2_5_4_22__gamma-step/README.md): by parts at every fraction, out to infinity; new candidate move yield area to infinity equal by shrinking bound.
-- **Γ(kp/kq) = Γ(p/q), done Dec 13, 2026** on [9.2.5.4.23](9_2_5_4_23__gamma-same-fraction/README.md): Gamma depends only on the fraction, so Γ(2/4) = Γ(1/2); new candidate move yield area equal scaled area by matching rises.
-- **Powers t^(p/q), done Dec 13, 2026** on [9.2.5.4.24](9_2_5_4_24__fraction-powers/README.md): q-th roots by halving, power rules at fractions; new candidate move yield equal nonnegative numbers by equal powers.
+- **Γ(kp/kq) = Γ(p/q), done Dec 13, 2026** on [9.2.5.4.23](9_2_5_4_23__gamma-same-fraction/README.md): Gamma depends only on the fraction, so Γ(2/4) = Γ(1/2); new candidate move yield area equal scaled area by scaled antiderivative rises.
+- **Powers t^(p/q), done Dec 13, 2026** on [9.2.5.4.24](9_2_5_4_24__fraction-powers/README.md): q-th roots by halving, power rules at fractions; new candidate move yield equal nonnegative numbers by equal positive powers.
 - **Negative powers t^(−p/q), done Dec 14, 2026** on [9.2.5.4.25](9_2_5_4_25__negative-powers/README.md): one over a number, and the rules for negative powers.
 - **Box areas, done Dec 14, 2026** on [9.2.5.4.26](9_2_5_4_26__box-areas/README.md): the area under heights that are numbers, from floor and ceiling boxes; rising times falling always has one.
 - **Number curves and box areas agree, done Dec 14, 2026** on [9.2.5.4.27](9_2_5_4_27__curve-boxes/README.md): a curve's area sits between any floor and ceiling box sums of its values.
@@ -115,7 +115,7 @@ the facts about e are stated about the number itself.
 - **log as the area under 1/x, done Dec 14, 2026** on [9.2.5.4.31](9_2_5_4_31__area-log/README.md): the area under 1/x from a to b equals log b − log a, so the area log and the series log are one log; scaling the x-axis keeps the area, which gives log(xy) = log x + log y. Brennan: "The more geometric proofs, the better." Next: e^(log t) = t.
 - **e^(log t) = t, done Dec 14, 2026** on [9.2.5.4.32](9_2_5_4_32__exp-of-log/README.md): the area under 1/x sits between an inner and an outer box, e sits above its tangent line, and a telescope along [1, t] closes e^(log t) onto t for every fraction t > 0, so t^1 = t. Next: Γ's integral for any s.
 - **Γ(s) for every number s, done Dec 14, 2026** on [9.2.5.4.33](9_2_5_4_33__gamma-of-number/README.md): the height is t^s (rising) times e^(−t)/t (falling), one shape for every s with no split at s = 1; halving shells near 0 and unit pieces far out telescope, so the area out to both ends settles. It does not depend on σ, and Γ(1) = 1. Candidate moves yield area over joined intervals equal sum of areas and yield rising falling area at most corner box. Next: Γ(s + 1) = s·Γ(s) for every s.
-- **Γ(s + 1) = s·Γ(s) for every number s, done Dec 14, 2026** on [9.2.5.4.34](9_2_5_4_34__gamma-step-of-number/README.md): the region under the curve (t^s, e^(−t)) cut across gives Γ(s + 1), cut down gives s·Γ(s); on each piece the two cuts differ by a thin strip, the strips stack into one box that shrinks to 0, and the corners vanish at both ends. Candidate moves yield rising falling gaps stack into one box and yield power times exp area by parts.
+- **Γ(s + 1) = s·Γ(s) for every number s, done Dec 14, 2026** on [9.2.5.4.34](9_2_5_4_34__gamma-step-of-number/README.md): the region under the curve (t^s, e^(−t)) cut across gives Γ(s + 1), cut down gives s·Γ(s); on each piece the two cuts differ by a thin strip, the strips stack into one box that shrinks to 0, and the corners vanish at both ends. Candidate moves yield successive cross product sum at most twice end product and yield power times exp area by parts.
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions

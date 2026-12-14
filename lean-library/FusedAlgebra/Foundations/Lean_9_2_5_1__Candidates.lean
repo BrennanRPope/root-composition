@@ -114,12 +114,13 @@ def solveH (f : Aff R) (c : R) : R × R := (c - f.b, f.stretch)
     (m = 0) the answer is the pair (0, 0), the point with no reading, instead of a case split or a junk value.
     Plain words: Solve a line without dividing: keep the answer as a pair and read it off only at the end, so a flat line needs no special case.
     Formal: solveH f c = (c − f.b, f.stretch), a pair (numerator, denominator); applyH f (solveH f c) = (f.stretch·c, f.stretch), which reads as c whenever f.stretch ≠ 0.
+    Was: defer (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
-theorem defer_solve (f : Aff R) (c : R) : applyH f (solveH f c) = (f.stretch * c, f.stretch) := by
+theorem view_as_homogeneous_coordinates_solve (f : Aff R) (c : R) : applyH f (solveH f c) = (f.stretch * c, f.stretch) := by
   unfold applyH solveH; simp only [Prod.mk.injEq]; constructor <;> grind
 
 /-- And deferred points go through composition with no division: do g, then f. -/
-theorem defer_compose (f g : Aff R) (x : R × R) : applyH (f ⊚ g) x = applyH f (applyH g x) := by
+theorem view_as_homogeneous_coordinates_compose (f g : Aff R) (x : R × R) : applyH (f ⊚ g) x = applyH f (applyH g x) := by
   unfold applyH Aff.comp; simp only [Prod.mk.injEq]; constructor <;> grind
 
 end Ring
@@ -128,7 +129,7 @@ section Field
 variable {K : Type} [Field K]
 
 /-- Off the wall, dividing at the end gives `solve`'s answer. -/
-theorem defer_reads (f : Aff K) (c : K) : (solveH f c).1 / (solveH f c).2 = (c - f.b) / f.stretch := rfl
+theorem view_as_homogeneous_coordinates_reads (f : Aff K) (c : K) : (solveH f c).1 / (solveH f c).2 = (c - f.b) / f.stretch := rfl
 
 /-- **yield_wall_fixed** (was pin): every line on dial k ≠ 0 leaves the wall −1/k where it is (the borrowed "fix", a fixed point).
     Plain words: Every line on a nonzero dial leaves the wall point where it is.
@@ -401,12 +402,14 @@ theorem probe {k : R} {P : R → Prop} (hP : ∀ a b, P (circK k a b) ↔ P a �
       · exact Or.inl h
       · exact Or.inr ⟨b, hb, h⟩
 
-/-- **is_on_wall** (was probe the wall): a chain lands on the wall −1/k (its slope 1 + k·x is 0) exactly when some piece does. Needs
+/-- **yield_chain_equals_absorbing_element_iff_some_piece_does** (was probe the wall): a chain lands on the wall −1/k (its slope 1 + k·x is 0) exactly when some piece does. Needs
     values where a product is 0 only when a factor is (whole numbers, fractions), and 1 ≠ 0.
     Plain words: A chain of numbers lands on the wall (slope 0) exactly when one of its pieces does.
     Formal: where products vanish only through a factor and 1 ≠ 0: 1 + k·fold k l = 0 ↔ ∃ a ∈ l, 1 + k·a = 0.
-Mathlib: `List.prod_eq_zero_iff`. -/
-theorem is_on_wall {k : R} (hz : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h1 : (1 : R) ≠ 0) (l : List R) :
+Mathlib: `List.prod_eq_zero_iff`.
+    Was: is on wall (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+  -/
+theorem yield_chain_equals_absorbing_element_iff_some_piece_does {k : R} (hz : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h1 : (1 : R) ≠ 0) (l : List R) :
     1 + k * fold k l = 0 ↔ ∃ a ∈ l, 1 + k * a = 0 := by
   refine probe (P := fun x => 1 + k * x = 0) (fun a b => ?_) ?_ l
   · show 1 + k * circK k a b = 0 ↔ _
@@ -419,10 +422,10 @@ theorem is_on_wall {k : R} (hz : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h1
   · show ¬ (1 + k * 0 = 0)
     rw [Semiring.mul_zero, Semiring.add_zero]; exact h1
 
-/-- Old name of `is_on_wall`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
+/-- Old name of `yield_chain_equals_absorbing_element_iff_some_piece_does`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem probe_wall {k : R} (hz : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h1 : (1 : R) ≠ 0) (l : List R) :
     1 + k * fold k l = 0 ↔ ∃ a ∈ l, 1 + k * a = 0 := by
-  intros; apply is_on_wall <;> assumption
+  intros; apply yield_chain_equals_absorbing_element_iff_some_piece_does <;> assumption
 
 /-- **cut**: a chain is the chain of its first n pieces composed with the chain of the rest.
     Not an RCL move: the move cut was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.prod_append` (core Lean). -/
@@ -437,6 +440,6 @@ theorem cut_while (k : R) (p : R → Bool) (l : List R) :
   rw [fold_is_chain, fold_is_chain, fold_is_chain, ← fold_append, List.takeWhile_append_dropWhile]
 
 example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 :=
-  (is_on_wall (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩
+  (yield_chain_equals_absorbing_element_iff_some_piece_does (fun x y => Int.mul_eq_zero.mp) (by decide) _).mpr ⟨b, by simp, h⟩
 
 end Moves.Veneer

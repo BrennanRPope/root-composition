@@ -7,7 +7,7 @@ Brennan, Dec 13, 2026 ("Build t^s next"): powers t^s for fractional s, the bridg
 Built from whole powers and roots only, the way the Γ pages use only whole powers:
 
 * `powNum x k`: a number to a whole power, by repeated products of brackets.
-* `yield_equal_nonnegative_numbers_by_equal_powers` (candidate move): two numbers ≥ 0 with equal q-th powers are
+* `yield_equal_nonnegative_numbers_by_equal_positive_powers` (candidate move): two numbers ≥ 0 with equal q-th powers are
   equal. One argument: if one were above the other, their q-th powers would be kept apart by a fixed gap.
 * `rootNum Q T`: the q-th root of a fraction T ≥ 0 (q = Q + 1), as a number, by halving [0, 1 + T] and keeping the
   half where the cut's q-th power passes T. Its q-th power is T.
@@ -117,13 +117,15 @@ theorem le_of_powNum_le {x y : Bracket} (_hx : ofRat 0 ≤ x) (hy : ofRat 0 ≤ 
     generalize y.hi n ^ (Q + 1) = B at *
     grind
 
-/-- **yield equal nonnegative numbers by equal powers** (candidate).
+/-- **yield equal nonnegative numbers by equal positive powers** (candidate).
     Interface: takes numbers x ≥ 0 and y ≥ 0 and a whole Q with x^(Q+1) = y^(Q+1); returns x = y.
     Plain words: two numbers at or above zero whose squares (or cubes, or any q-th powers) are equal are themselves
     equal. If one were above the other, their powers would be kept apart by a fixed gap.
     Formal: 0 ≤ x → 0 ≤ y → x^q ≈ y^q → x ≈ y, q = Q + 1 ≥ 1. Familiar name: injectivity of x ↦ x^q on [0, ∞), the
-    uniqueness of nonnegative q-th roots. Mathlib: `pow_left_injective`, `NNReal.pow_left_injective`. -/
-theorem yield_equal_nonnegative_numbers_by_equal_powers {x y : Bracket} (hx : ofRat 0 ≤ x) (hy : ofRat 0 ≤ y)
+    uniqueness of nonnegative q-th roots. Mathlib: `pow_left_injective`, `NNReal.pow_left_injective`.
+    Was: yield equal nonnegative numbers by equal powers (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+  -/
+theorem yield_equal_nonnegative_numbers_by_equal_positive_powers {x y : Bracket} (hx : ofRat 0 ≤ x) (hy : ofRat 0 ≤ y)
     (Q : Nat) (h : powNum x (Q + 1) ≈ powNum y (Q + 1)) : x ≈ y :=
   ⟨le_of_powNum_le hx hy Q h.1, le_of_powNum_le hy hx Q h.2⟩
 
@@ -229,7 +231,7 @@ def fracPow (T : Rat) (hT : 0 ≤ T) (p Q : Nat) : Bracket := powNum (rootNum Q 
 /-- Every number ≥ 0 whose q-th power is T is the root. -/
 theorem equal_root_of_pow {x : Bracket} (hx : ofRat 0 ≤ x) (Q : Nat) {T : Rat} (hT : 0 ≤ T)
     (h : powNum x (Q + 1) ≈ ofRat T) : x ≈ rootNum Q T hT :=
-  yield_equal_nonnegative_numbers_by_equal_powers hx (rootNum_nonneg Q hT) Q
+  yield_equal_nonnegative_numbers_by_equal_positive_powers hx (rootNum_nonneg Q hT) Q
     (equal_trans h (equal_symm (rootNum_pow Q hT)))
 
 /-- **Whole powers come back**: T^(p/1) = T^p. -/

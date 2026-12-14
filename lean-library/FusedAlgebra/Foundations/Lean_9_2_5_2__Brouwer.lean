@@ -9,7 +9,7 @@
   the rim, g points inward, within 90° of −z (`rim_inward`, one split of |f(z) − z|²), so by Rouché's own bound
   through the blend (`rouche_blend`) g turns round the rim as −z does: once. Shrinking the rim to the centre through
   frames (`rouche_frames`) keeps that turn count, but at the centre g is a single point's move, which turns zero times
-  (`yield_no_turns`, new candidate). One against zero.
+  (`yield_turn_count_of_constant_loop_equal_zero`, new candidate). One against zero.
 
   Discrete form: the rim and the shrinking circles are sampled, and "f moves nearby points nearly the same way" is
   the hypothesis that every frame is a fine curve and neighbouring frames are within 45°; so the conclusion reads
@@ -48,7 +48,7 @@ theorem brouwer {n R N : Nat} (hN : 0 < N) (f : Rat × Rat → Rat × Rat) (z : 
     (hturn : turnSum 8 n (reading (fun i => smul (-1) (z i))) ≠ 0)
     (hdisc : ∀ i < n, size2 (f (z i)) ≤ size2 (z i))
     (S : Nat → Nat → Rat × Rat) (hSR : ∀ i, S R i = csub (f (z i)) (z i)) (hS0 : ∀ i, S 0 i = c)
-    (hSfine : ∀ r ≤ R, FineCurve n (S r)) (hSnear : ∀ r < R, ∀ i < n, Near (S r i) (S (r + 1) i))
+    (hSfine : ∀ r ≤ R, FineCurve n (S r)) (hSnear : ∀ r < R, ∀ i < n, CloseWithinEighthTurn (S r i) (S (r + 1) i))
     (hBfine : ∀ j ≤ N, FineCurve n (fun i => blend N j (smul (-1) (z i)) (csub (f (z i)) (z i))))
     (hRoom : ∀ i < n, Room N (smul (-1) (z i)) (csub (f (z i)) (z i))) : False := by
   -- the rim: the moves turn as −z does (Rouché through the blend)
@@ -59,6 +59,6 @@ theorem brouwer {n R N : Nat} (hN : 0 < N) (f : Rat × Rat → Rat × Rat) (z : 
   have shrink := rouche_frames S R hSfine hSnear
   have e0 : reading (S 0) = fun _ => oct c := by funext i; unfold reading; rw [hS0]
   have eR : reading (S R) = reading (fun i => csub (f (z i)) (z i)) := by funext i; unfold reading; rw [hSR]
-  rw [e0, yield_no_turns (by decide), eR, rim] at shrink
+  rw [e0, yield_turn_count_of_constant_loop_equal_zero (by decide), eR, rim] at shrink
   exact hturn shrink
 end Moves.Brouwer

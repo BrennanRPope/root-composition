@@ -131,7 +131,7 @@ def uCurve : NumberCurve α β :=
 
 theorem uCurve_area_equal_uSide :
     (uCurve n Q hα hαβ).area hαβ ≈ (uSide n Q hα hαβ).toBoxHeights.area :=
-  yield_equal_area_of_number_curve_and_box_heights _ hαβ _ fun u hu => by
+  yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heights _ hαβ _ fun u hu => by
     have h1 := uSide_height n Q hα hαβ u hu
     have h2 := fracCurve_value n Q β (Rat.le_trans (Rat.le_of_lt hα) hαβ) u
       ⟨Rat.le_trans (Rat.le_of_lt hα) hu.1, hu.2⟩

@@ -118,7 +118,7 @@ theorem lenses_apart (P1 d P2 : Int) :
 theorem squeeze_multiplies (P1 d P2 : Int) :
     1 - d * circK (-d) P1 P2 = (1 - d * P1) * (1 - d * P2) := by
   -- In moves (9.2.5): a squeeze factor is a slope on dial −d; carry the lift through, slopes multiply.
-  rw [← Moves.stretch_view_as_line_neg]; carry [Moves.stretch_view_as_line_neg]
+  rw [← Moves.stretch_view_as_line_neg]; view_as_composed_lines [Moves.stretch_view_as_line_neg]
 
 /-- the wall: a first lens that focuses exactly on the second (d·P₁ = 1) makes the second lens
     change nothing: the field lens of telescope eyepieces -/

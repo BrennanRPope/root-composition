@@ -30,7 +30,7 @@ proof reads that worst case off one tilted sum.
    A·B, what is left over is (A − B) times two pieces that are each not negative. So A·B·(|a + b|² − (A − B)²) ≥ 0.
 3. **Cancel A·B**, which is positive.
 
-A first try, applying the triangle move **yield bound by triangle** to (a + b) and −b, gives only the ceiling form
+A first try, applying the triangle move **yield squared size of sum at most square of summed size bounds** to (a + b) and −b, gives only the ceiling form
 (any ceiling C on |a + b| has C ≥ A − B). Over the fractions there is no square root to turn that into a floor on
 |a + b|², so the tilted sum is the step that does the work.
 
@@ -44,7 +44,7 @@ A first try, applying the triangle move **yield bound by triangle** to (a + b) a
 ## What it means for the moves
 
 - **yield floor by reverse triangle** is a candidate with no use yet in a finished proof; it is built for the
-  Lee–Yang floor |M₁| − |M₀| ≤ |M| below p = 4. It is the floor that pairs with **yield bound by triangle**, the
+  Lee–Yang floor |M₁| − |M₀| ≤ |M| below p = 4. It is the floor that pairs with **yield squared size of sum at most square of summed size bounds**, the
   ceiling: same objects, opposite direction, so the two stay separate moves.
 - It asks 0 < B. With B = 0 there is nothing taken away and nothing to prove beyond the floor on a itself.
 - Mathlib has the root form (`norm_sub_norm_le`, `abs_norm_sub_norm_le`); this is the squared form over fractions,
@@ -62,6 +62,6 @@ A first try, applying the triangle move **yield bound by triangle** to (a + b) a
 |---|---|
 | Reverse triangle inequality | known (any analysis text; Mathlib `norm_sub_norm_le`) |
 | Proof by the tilted sum B·a + A·b | known in spirit (the equality case of Cauchy–Schwarz); this squared form not checked against print |
-| As one candidate move, the floor partner of yield bound by triangle, aimed at Lee–Yang | reframing (ours) |
+| As one candidate move, the floor partner of yield squared size of sum at most square of summed size bounds, aimed at Lee–Yang | reframing (ours) |
 
 No new mathematics.

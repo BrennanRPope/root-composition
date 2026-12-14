@@ -163,15 +163,17 @@ theorem area_const_equal {a b : Rat} (hab : a ≤ b) (c : Rat) :
   rw [equal_ofRat_iff]; intro n
   rw [← leftSum_const c a b n]; exact area_holds_leftSum hab Rat.le_refl (slope_const c a b) n
 
-/-- **yield log rise between inner and outer boxes** (candidate move, query level).
+/-- **yield log rise between inner and outer box areas** (shortcut, query level).
 
     Layman's: on [a, b] the curve 1/x sits between the heights 1/b and 1/a, so the area under it, which is
     log b − log a, is at least the inner box (b − a)/b and at most the outer box (b − a)/a.
 
     Formal: for fractions 0 < a ≤ b, (b − a)·b⁻¹ ≤ log b − log a ≤ (b − a)·a⁻¹, by area monotone in the curve against
     the flat curves 1/b and 1/a and the area log (page 9.2.5.4.31). Familiar names: 1 − 1/x ≤ log x ≤ x − 1 at
-    x = b/a. Mathlib: `Real.one_sub_inv_le_log_of_pos`, `Real.log_le_sub_one_of_pos`. -/
-theorem yield_log_rise_between_inner_and_outer_boxes {a b : Rat} (ha : 0 < a) (hab : a ≤ b) :
+    x = b/a. Mathlib: `Real.one_sub_inv_le_log_of_pos`, `Real.log_le_sub_one_of_pos`.
+    Was: yield log rise between inner and outer boxes (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+  -/
+theorem yield_log_rise_between_inner_and_outer_box_areas {a b : Rat} (ha : 0 < a) (hab : a ≤ b) :
     ofRat ((b - a) * b⁻¹) ≤ sub (log b (by grind)) (log a ha) ∧
       sub (log b (by grind)) (log a ha) ≤ ofRat ((b - a) * a⁻¹) := by
   have hb : 0 < b := by grind
@@ -256,7 +258,7 @@ theorem rise_between (hy : 1 ≤ y) (N j : Nat) :
       sub (log (cutPoint y N (j + 1)) (cutPoint_pos hy N (j + 1))) (log (cutPoint y N j) (cutPoint_pos hy N j)) ≤
         ofRat ((y - 1) * (N : Rat)⁻¹ * (cutPoint y N j)⁻¹) := by
   have hs := cutPoint_succ y N j
-  have h := yield_log_rise_between_inner_and_outer_boxes (cutPoint_pos hy N j)
+  have h := yield_log_rise_between_inner_and_outer_box_areas (cutPoint_pos hy N j)
     (show cutPoint y N j ≤ cutPoint y N (j + 1) by have := step_nonneg hy N; grind)
   rw [show cutPoint y N (j + 1) - cutPoint y N j = (y - 1) * (N : Rat)⁻¹ by grind] at h
   exact h
@@ -479,7 +481,7 @@ theorem equal_inv_of_mul_equal_one {V : Bracket} {B : Rat} (hB : B ≠ 0) (h : m
   have := mul_ofRat_equal 1 B⁻¹
   rw [show (1 : Rat) * B⁻¹ = B⁻¹ by grind] at this; exact this
 
-/-- **yield exp of log equal fraction** (candidate move, query level).
+/-- **yield exp of log of fraction equal same fraction** (candidate move, query level).
 
     Layman's: e undoes log: for every fraction t above 0, e to the power log t is t again. The proof is two pictures:
     the area under 1/x sits between an inner and an outer box, and the curve e^u sits above its tangent line 1 + u.
@@ -488,8 +490,10 @@ theorem equal_inv_of_mul_equal_one {V : Bracket} {B : Rat} (hB : B ≠ 0) (h : m
 
     Formal: for a fraction t > 0, expOfNumber (log t) ≈ t. For y ≥ 1: (y + Δ)/(1 + Δ) ≤ e^(log y) ≤ (y − Δ)/(1 − Δ),
     Δ = (y − 1)/N, then N → ∞. For any t: t = (t + 1)/(1 + 1/t) with both at least 1, and log of a product is the sum
-    of logs (page 9.2.5.4.31), so no case split. Familiar name: exp ∘ log = id. Mathlib: `Real.exp_log`. -/
-theorem yield_exp_of_log_equal_fraction {t : Rat} (ht : 0 < t) : expOfNumber (log t ht) ≈ ofRat t := by
+    of logs (page 9.2.5.4.31), so no case split. Familiar name: exp ∘ log = id. Mathlib: `Real.exp_log`.
+    Was: yield exp of log equal fraction (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+  -/
+theorem yield_exp_of_log_of_fraction_equal_same_fraction {t : Rat} (ht : 0 < t) : expOfNumber (log t ht) ≈ ofRat t := by
   have hti := yield_inverse_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound ht)
   have et : t * t⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
   have hA : 1 ≤ t + 1 := by grind
@@ -519,6 +523,6 @@ theorem yield_exp_of_log_equal_fraction {t : Rat} (ht : 0 < t) : expOfNumber (lo
 
 /-- t to the power 1 is t: the power of a number (page 9.2.5.4.30) agrees with t itself. Mathlib: `Real.rpow_one`. -/
 theorem powOfNumber_one_equal {t : Rat} (ht : 0 < t) : powOfNumber t ht (ofRat 1) ≈ ofRat t :=
-  equal_trans (expOfNumber_congr (equal_trans (mul_comm _ _) (mul_one _))) (yield_exp_of_log_equal_fraction ht)
+  equal_trans (expOfNumber_congr (equal_trans (mul_comm _ _) (mul_one _))) (yield_exp_of_log_of_fraction_equal_same_fraction ht)
 
 end Moves.Limits.ExpOfLog

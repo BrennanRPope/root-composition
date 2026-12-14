@@ -83,8 +83,8 @@ theorem pythagoras_plain (a b : Rat) : (a + b) * (a + b) - 4 * (a * b / 2) = a *
     (n turns) equals that of the tiny one (0 turns), so n = 0. -/
 theorem fta_chain {p : Int} {m : Nat} (F : Nat → Nat → Int) (hp : 0 < p) (N : Nat) (n : Int)
     (huge : turnSum p m (F 0) = n * p) (tiny : turnSum p m (F N) = 0)
-    (fine : ∀ j ≤ N, Fine p m (F j)) (leash : ∀ j < N, Leash p m (F j) (F (j + 1))) : n = 0 := by
-  have h := morph_frames F hp N fine leash
+    (fine : ∀ j ≤ N, Fine p m (F j)) (leash : ∀ j < N, CloseWithinQuarterTurn p m (F j) (F (j + 1))) : n = 0 := by
+  have h := equal_turn_counts_across_frames F hp N fine leash
   rw [tiny, huge] at h
   exact (Int.mul_eq_zero.mp h.symm).resolve_right (by omega)
 
@@ -92,7 +92,7 @@ theorem fta_chain {p : Int} {m : Nat} (F : Nat → Nat → Int) (hp : 0 < p) (N 
     reach of zero, which is where the root is. -/
 theorem fta_root {p : Int} {m : Nat} (F : Nat → Nat → Int) (hp : 0 < p) (N : Nat) (n : Int) (hn : n ≠ 0)
     (huge : turnSum p m (F 0) = n * p) (tiny : turnSum p m (F N) = 0) :
-    ¬ ((∀ j ≤ N, Fine p m (F j)) ∧ (∀ j < N, Leash p m (F j) (F (j + 1)))) :=
+    ¬ ((∀ j ≤ N, Fine p m (F j)) ∧ (∀ j < N, CloseWithinQuarterTurn p m (F j) (F (j + 1)))) :=
   fun ⟨f, l⟩ => hn (fta_chain F hp N n huge tiny f l)
 
 /-- The huge circle, by **push** and **morph**: "the top term wins" says the image of the huge circle is a short leash
@@ -100,11 +100,11 @@ theorem fta_root {p : Int} {m : Nat} (F : Nat → Nat → Int) (hp : 0 < p) (N :
     So the hypothesis `huge` of `fta_chain` becomes a leash, which is the picture's actual claim. -/
 theorem fta_huge {p n : Int} {m : Nat} (C G : Nat → Int) (hp : 0 < p) (hC : turnSum p m C = p)
     (hpush : ∀ i < m, Small p (n * shortStep p (C ((i + 1) % m) - C (i % m))))
-    (hG : Fine p m G) (hL : Leash p m (fun i => n * C i) G) : turnSum p m G = n * p := by
+    (hG : Fine p m G) (hL : CloseWithinQuarterTurn p m (fun i => n * C i) G) : turnSum p m G = n * p := by
   have hF : Fine p m (fun i => n * C i) := fun i hi => by
     show Small p (shortStep p (n * C ((i + 1) % m) - n * C (i % m)))
     rw [push_step (hpush i hi)]; exact hpush i hi
-  rw [morph hp hF hG hL, push C hpush, hC]
+  rw [yield_equal_turn_counts_by_pointwise_closeness_within_quarter_turn hp hF hG hL, yield_turn_count_of_loop_raised_to_power_equal_power_times_turn_count C hpush, hC]
 
 /-! ## Part 2: standard proofs, no picture behind them -/
 

@@ -22,7 +22,7 @@ and every k.
 
 | Piece | Lean | What it is |
 |---|---|---|
-| **New candidate move** | `yield_area_equal_scaled_area_by_matching_rises` | if, curve by curve, d's antiderivative rises r times as much as c's, then area d = r · area c |
+| **New candidate move** | `yield_area_equal_scaled_area_by_scaled_antiderivative_rises` | if, curve by curve, d's antiderivative rises r times as much as c's, then area d = r · area c |
 | Series antiderivatives | `seriesPrim`, `seriesPrim_close`, `seriesPrim_zero` | u^n times the first L terms of e^(−u^q) has antiderivative Σ (−1)^i/i! · u^(n+qi+1)/(n+qi+1) |
 | The substitution, term by term | `seriesPrim_scaled` | the kp/kq antiderivative at v is 1/k times the p/q antiderivative at v^k |
 | Out to any end | `area_at_scaled_fraction` | ∫₀^Y v^(kp−1) e^(−v^(kq)) dv = (1/k) ∫₀^(Y^k) u^(p−1) e^(−u^q) du |
