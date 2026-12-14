@@ -28,8 +28,24 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 - **Fixed:** results can name exactly the part they rest on: axiom 6's turns (C119) use only 2b, the speed ruler (C122)
   only 2c. The points and their neighbours, which every sync result used, are now stated.
 - **Broke or put at risk:** "finitely many points" rules out an infinite set of points as a starting assumption; results
-  on smooth or infinite space read as limits of finite ones (as fractions already are for real numbers, C123). Not yet
-  checked page by page; *unconfirmed* whether any page treats infinitely many points as given rather than as a limit.
+  on smooth or infinite space read as limits of finite ones (as fractions already are for real numbers, C123). *Checked
+  Dec 14, 2026* (Brennan: "Check it first"), on the pages that cite axioms 2 and 3 and the physics pages on space,
+  without changing any page: two results take a continuum of points as given. **C80** (4.4.29.30, the ruler check:
+  sync fair to sliding points smoothly gives Einstein's equation by Lovelock's theorem) needs a smooth 4D manifold;
+  under 2a it becomes a limit statement that waits on an open problem in discrete gravity (does a finite net's sync
+  cost converge to a relabelling-fair one?), which C81 (4.4.29.31) already names as its one unproven piece. **C110**
+  (4.4.29.37, knots in a smooth soup, already a forced fit) defines the soup as a field with no grid and uses Derrick's
+  scaling, which exists only on a continuum; on a grid the grain itself holds a knot's size. Its numbers come from a
+  finite grid, so it restates as a grid-spacing-to-zero limit with a check that the knot size converges. Restatable
+  with little work, since finite grids already back them: the 1/r pull and tides (4.4.29.18), the light and Mercury
+  numbers in C69 (4.4.29.21), Saint-Venant on 4.4.29.20, Schur's theorem in C13 (4.2.2, needs a discrete curvature
+  version), C95's "any share of syncing threads" (the break scale grows as the share falls), the critical point in
+  C84 and C90 (the agreement length is capped at the net's size), and Lean on ℤ-indexed rows (`LeaningHelix`,
+  `OwnZeroTick.magic_step`), which are local rules that hold on a large enough ring. Already finite or already a
+  limit: the particle, knock-out, wave and mass results on periodic nets (C75, C78, C99, C100, C101, C103, C86, C89,
+  C91, C93, C113, C70) and the Dirac steps (C132, C133), which 2a supports. "Fails for infinite cells" in C108 means
+  infinite-dimensional cell records, not infinitely many points; 2a keeps the joint of all cells finite. One caveat:
+  4.4.29.14's kept turns use a held edge; on a closed finite net the total winding is zero.
   The form of the pull and exact agreement stay open, as before. No Lean change.
 - **Pages and claims affected:** docs/AXIOMS.md section 1 (axioms 2 and 3, the opening "Words" list, Assumptions);
   docs/axioms/axiom2_frames.png and .py; CLAUDE.md (his rule). No claim rows changed.
