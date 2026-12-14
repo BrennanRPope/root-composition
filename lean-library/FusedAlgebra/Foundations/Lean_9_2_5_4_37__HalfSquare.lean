@@ -63,12 +63,6 @@ theorem sub_zero_right (X : Bracket) {Z : Bracket} (hZ : Z ≈ ofRat 0) : sub X 
     ⟨X.lo n + -0, add_holds (holds_lo X n) (neg_holds (ofRat_holds 0 n)), by
       rw [show X.lo n + -0 = X.lo n by grind]; exact holds_lo X n⟩
 
-theorem zero_le_scale_of {c : Rat} (hc : 0 ≤ c) {X : Bracket} (hX : ofRat 0 ≤ X) : ofRat 0 ≤ scale c X := by
-  have := ofRat_le_scale hc hX
-  rwa [show c * 0 = 0 by grind] at this
-
-theorem zero_le_sub_of_le' {A B : Bracket} (h : A ≤ B) : ofRat 0 ≤ sub B A := zero_le_sub_of_le h
-
 /-! ## Telescoping sums of rises -/
 
 /-- Box sums under every rise add up under the whole rise. -/
@@ -197,44 +191,16 @@ def bellArea (X : Rat) (hX : 0 ≤ X) : Bracket := (bellOn 0 X Rat.le_refl hX).t
 theorem bellArea_congr {u v : Rat} (h : u = v) (hu : 0 ≤ u) (hv : 0 ≤ v) : bellArea u hu ≈ bellArea v hv := by
   subst h; exact equal_refl _
 
-/-- One box: the bell's area on [u, v] is between (v − u)·e^(−v²) and (v − u)·e^(−u²). -/
+/-- One box (from the corner boxes of a rising-falling curve): the bell's area on [u, v] is between (v − u)·e^(−v²) and (v − u)·e^(−u²). -/
 theorem bellOn_area_between {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) :
     scale (v - u) (exp (-(v * v))) ≤ (bellOn u v hu huv).toBoxHeights.area ∧
     (bellOn u v hu huv).toBoxHeights.area ≤ scale (v - u) (exp (-(u * u))) := by
-  have hw : 0 ≤ v - u := by grind
-  have hu' : u ≤ u ∧ u ≤ v := ⟨Rat.le_refl, huv⟩
-  have hv' : u ≤ v ∧ v ≤ v := ⟨huv, Rat.le_refl⟩
-  constructor
-  · apply le_of_holds_below (fun m => (v - u) * (exp (-(v * v))).lo m) (fun m => scale_holds _ (holds_lo _ m))
-    intro m
-    have hL : Pieces u v (IsFloorOn (bellOn u v hu huv).toBoxHeights.height) u
-        [(v, u, v, (bellOn u v hu huv).floor m u v)] :=
-      ⟨Rat.le_refl, Rat.le_refl, huv, Rat.le_refl, Rat.le_refl,
-        (bellOn u v hu huv).floor_ok m u v Rat.le_refl huv Rat.le_refl, trivial⟩
-    have h := (bellOn u v hu huv).toBoxHeights.floor_sum_le_area hL (by simp [pieceEnd])
-    simp only [pieceSum] at h
-    refine le_trans (fun _ => ?_) h
-    show (v - u) * (exp (-(v * v))).lo m ≤ (bellOn u v hu huv).floor m u v * (v - u) + 0
-    unfold RisingFalling.floor; rw [loAt_of hu', loAt_of hv']
-    show (v - u) * _ ≤ max (1 : Rat) 0 * max ((exp (-(v * v))).lo m) 0 * (v - u) + 0
-    have hm : (exp (-(v * v))).lo m ≤ max ((exp (-(v * v))).lo m) 0 := by grind
-    have := Rat.mul_le_mul_of_nonneg_left hm hw
-    have h1 : max (1 : Rat) 0 = 1 := by decide +kernel
-    rw [h1]; grind
-  · apply le_of_holds_above (fun m => (v - u) * (exp (-(u * u))).hi m)
-      (fun m => scale_holds _ ⟨(exp _).lo_le_hi m, Rat.le_refl⟩)
-    intro m
-    have hU : Pieces u v (IsCeilingOn (bellOn u v hu huv).toBoxHeights.height) u
-        [(v, u, v, (bellOn u v hu huv).ceiling m u v)] :=
-      ⟨Rat.le_refl, Rat.le_refl, huv, Rat.le_refl, Rat.le_refl,
-        (bellOn u v hu huv).ceiling_ok m u v Rat.le_refl huv Rat.le_refl, trivial⟩
-    have h := (bellOn u v hu huv).toBoxHeights.area_le_ceiling_sum hU (by simp [pieceEnd])
-    simp only [pieceSum] at h
-    refine le_trans h (fun _ => ?_)
-    show (bellOn u v hu huv).ceiling m u v * (v - u) + 0 ≤ (v - u) * (exp (-(u * u))).hi m
-    unfold RisingFalling.ceiling; rw [hiAt_of hu', hiAt_of hv']
-    show (1 : Rat) * (exp (-(u * u))).hi m * (v - u) + 0 ≤ _
-    grind
+  obtain ⟨l, r⟩ := rising_falling_area_between_corner_boxes (bellOn u v hu huv)
+  have e : ∀ X : Bracket, mul (mul (ofRat 1) X) (ofRat (v - u)) ≈ scale (v - u) X := fun X =>
+    yield_equal_by_shared_point_at_every_step _ _ fun n =>
+      ⟨1 * X.lo n * (v - u), mul_holds (mul_holds (ofRat_holds 1 n) (holds_lo X n)) (ofRat_holds _ n), by
+        rw [show 1 * X.lo n * (v - u) = (v - u) * X.lo n by grind]; exact scale_holds _ (holds_lo X n)⟩
+  exact ⟨le_trans (e _).2 l, le_trans r (e _).1⟩
 
 theorem scale_zero_equal (X : Bracket) : scale 0 X ≈ ofRat 0 :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
@@ -258,11 +224,11 @@ theorem bellArea_rise {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) :
 
 theorem bellArea_nonneg {x : Rat} (hx : 0 ≤ x) : ofRat 0 ≤ bellArea x hx := by
   have r := (bellArea_rise (u := 0) Rat.le_refl hx).1
-  have z := zero_le_scale_of (show 0 ≤ x - 0 by grind) (bell_nonneg x)
+  have z := zero_le_scale (show 0 ≤ x - 0 by grind) (bell_nonneg x)
   exact le_trans (le_trans z r) (sub_zero_right _ bellArea_zero).1
 
 theorem bellArea_mono {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) : bellArea u hu ≤ bellArea v (Rat.le_trans hu huv) :=
-  le_of_zero_le_sub (le_trans (zero_le_scale_of (by grind) (bell_nonneg v)) (bellArea_rise hu huv).1)
+  le_of_zero_le_sub (le_trans (zero_le_scale (by grind) (bell_nonneg v)) (bellArea_rise hu huv).1)
 
 /-! ## Half the square -/
 
@@ -298,7 +264,7 @@ theorem area_under_bell_area_times_bell_equal_half_square (R : Rat) (hR : 0 ≤ 
     have half : bellArea x hx.1 ≤ scale (1 / 2) (add (bellArea y hy.1) (bellArea x hx.1)) :=
       le_trans (half_add_self _).2 (scale_le_scale_of_nonneg hh (add_le_add mono (le_refl _)))
     refine le_trans (scale_mul_right _ _ _).1 (le_trans (bracket_mul_le_mul_of_nonneg Ax0
-      (zero_le_scale_of (by grind) (bell_nonneg y)) half rise.1) ?_)
+      (zero_le_scale (by grind) (bell_nonneg y)) half rise.1) ?_)
     refine le_trans (mul_scale_left _ _ _).1 (le_trans (scale_le_scale_of_nonneg hh (mul_sub_add _ _).1) ?_)
     exact (scale_sub _ _ _).1
   · intro x y hx hy hxy
@@ -309,11 +275,11 @@ theorem area_under_bell_area_times_bell_equal_half_square (R : Rat) (hR : 0 ≤ 
     have Ax0 := bellArea_nonneg hx.1
     have Ay0 := bellArea_nonneg hy.1
     have D0 : ofRat 0 ≤ sub (bellArea y hy.1) (bellArea x hx.1) :=
-      le_trans (zero_le_scale_of (by grind) (bell_nonneg y)) rise.1
+      le_trans (zero_le_scale (by grind) (bell_nonneg y)) rise.1
     have half : scale (1 / 2) (add (bellArea y hy.1) (bellArea x hx.1)) ≤ bellArea y hy.1 :=
       le_trans (scale_le_scale_of_nonneg hh (add_le_add (le_refl _) mono)) (half_add_self _).1
     have S0 : ofRat 0 ≤ scale (1 / 2) (add (bellArea y hy.1) (bellArea x hx.1)) :=
-      zero_le_scale_of hh (add_nonneg Ay0 Ax0)
+      zero_le_scale hh (add_nonneg Ay0 Ax0)
     refine le_trans (scale_sub _ _ _).2 (le_trans (scale_le_scale_of_nonneg hh (mul_sub_add _ _).2) ?_)
     refine le_trans (scale_mul_right _ _ _).1 (le_trans (bracket_mul_le_mul_of_nonneg D0 S0 rise.2 half) ?_)
     exact (mul_scale_left _ _ _).1

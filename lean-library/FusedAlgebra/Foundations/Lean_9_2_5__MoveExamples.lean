@@ -70,6 +70,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_33__GammaOfNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_4_34__GammaStepOfNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution
 import FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare
+import FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder
 
 namespace Moves.Examples
 
@@ -547,5 +548,13 @@ example := Moves.Limits.AreaBySubstitution.angle_area_keeps_by_turning (c := 1 /
 -- move: yield area of rising falling equal by antiderivative | query | candidate | Moves.Limits.HalfSquare.yield_area_of_rising_falling_equal_by_antiderivative, Moves.Limits.HalfSquare.area_under_bell_area_times_bell_equal_half_square, Moves.Limits.HalfSquare.row_area_equal_bell_times_bell_area
 -- Example (setting Φ = A²/2): the area under A(x)·e^(−x²) from 0 to 1 is half the square of A(1).
 example := Moves.Limits.HalfSquare.area_under_bell_area_times_bell_equal_half_square 1 (by decide)
+
+-- move: yield equal iterated areas by swapping order | query | candidate | Moves.Limits.SwapOrder.yield_equal_iterated_areas_by_swapping_order, Moves.Limits.SwapOrder.wedge_rows_equal_columns
+-- Example (setting: the wedge 0 ≤ y ≤ x ≤ 1): added by rows it equals added by columns along the rays y = x·s.
+example := Moves.Limits.SwapOrder.wedge_rows_equal_columns 1 (by decide)
+
+-- move: yield area of box heights monotone in heights | query | candidate | Moves.Limits.SwapOrder.yield_area_of_box_heights_monotone_in_heights, Moves.Limits.SwapOrder.bell_area_square_between
+-- Example (setting R = 1): A(1)² sits between (1 − e^(−1))·π/4 and π/4.
+example := Moves.Limits.SwapOrder.bell_area_square_between 1 (by decide)
 
 end Moves.Examples
