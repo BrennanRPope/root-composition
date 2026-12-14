@@ -694,6 +694,24 @@ running total), `zip_fold'` (zipping two lists and folding equals folding each a
 [`Lean_9_2_5_1__Candidates.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Candidates.lean),
 namespace `Moves.Veneer`.
 
+**Names checked against standard terms (rule).** Brennan, Dec 14, 2026 (call), after the second review round:
+"let's do another pass over the name ... and make sure that the language is uh, industry standard"; "I'd like to
+include the um, graphics um, libraries and other engineering disciplines as well, not just fields of math"; "I just
+wanted to include computer science in ... the list disciplines we would translate to"; "I can see physics being a big
+one." Every move and field name is checked against the standard terms of these disciplines, and a name that has a
+standard term in one of them follows it, unless the term collides or says less than the name:
+
+- **Mathematics**, with Mathlib's names (the line with Mathlib above still holds);
+- **computer science**: programming languages (functional and C#'s LINQ, surveyed on
+  [9.2.5.1](9_2_5_1__borrowed-operations/README.md)), SQL and relational algebra, algorithms and data structures;
+- **computer graphics**: shader languages (GLSL, HLSL), WebGL and Three.js, splines and animation;
+- **physics**;
+- **other engineering fields**: signal processing and control first.
+
+Renames from the check wait for his pick, one at a time, under the naming rules above (precise, unique, formal terms,
+no person names, fields before moves, no duplicates). A move's doc comment names the standard term in each discipline
+where one exists.
+
 **No monads, on purpose.** The language leaves monads out so it stays readable: Brennan wants it usable "by normal
 mortals" (relayed from the same call). A step that might fail returns an option (`decline`), and a stream is a list
 read lazily by `unroll`; nothing needs a monad's bind. Performance tuning waits.

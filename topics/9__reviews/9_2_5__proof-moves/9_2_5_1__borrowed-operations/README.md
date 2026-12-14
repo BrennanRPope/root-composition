@@ -8,6 +8,11 @@ proofs." About graphics: "We could at least look to those for inspiration as far
 be useful." And the reason: "what I'm trying to do is ... use some of the applied mathematics work that's already been
 done in the world, come back to pure mathematics and then apply it again."
 
+**Disciplines (Dec 14, 2026).** The names are now checked against mathematics (with Mathlib), computer science
+(programming languages, SQL), computer graphics (shaders, WebGL, Three.js), physics and other engineering fields such
+as signal processing (Brennan, call: "I just wanted to include computer science"; "I can see physics being a big
+one"). The rule is on [9.2.5](../README.md#which-moves-come-in-and-the-veneer-rule).
+
 **The result.** Thirty operations from the three families, checked against the proof moves of
 [9.2.5](../README.md). Fourteen are already here, as a move or a library theorem under another name: map is carry, a
 join is compose, a shader's affine matrix is the lift. Thirteen are candidates that could shorten proofs. Three were first marked as
