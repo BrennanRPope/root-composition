@@ -18,6 +18,11 @@ below is written by `tools/cached_values.py` (CI runs it with `--check`). Parent
   2.7182818 ≤ s 10 then costs one comparison of two fractions, and any later bound reuses the same value.
 - **Keep it next to the definition it computes**, in the same file, under a line that points here, so a reader
   finds the value where the object is built.
+- **Every number in the name is in the statement** (Brennan, Dec 14, 2026, closing the off-by-one gap: "those are
+  the kind of gaps I want to close immediately"). `cached_e_lower_cut_s_at_10` must state something about `s 10`;
+  the script fails if a name says 10 and the statement works out step 9. A number that means something the statement
+  says another way (90 in `..._within_90`, stated as a positive dot product) needs a doc-comment line
+  `Name: 90 is ...` saying what it stands for.
 - **Every cached value has a doc comment** starting "Cached:" that says the value in plain words; the script
   fails without one.
 - A cached value is not a proof move: it holds one fact about one object, so it is not on the moves register

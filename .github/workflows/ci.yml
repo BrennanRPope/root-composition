@@ -49,6 +49,9 @@ jobs:
             exit 1
           fi
 
+      - name: Theorem list page is current (THEOREMS.md matches theorems.tsv and every doc comment)
+        run: (cd lean-library && python3 tools/theorems_md.py --check)
+
   checks:
     name: Framework checks (tools/checks_framework.txt)
     runs-on: ubuntu-latest
@@ -83,8 +86,11 @@ jobs:
       - name: Proof index is current (docs/proof-index.tsv names real files and Lean theorems; PROOF-INDEX.md current)
         run: python tools/proof_index.py --check
 
-      - name: Cached values are listed (docs/CACHED-VALUES.md current; every cached_ theorem has a doc comment)
+      - name: Cached values are listed (docs/CACHED-VALUES.md current; every cached_ theorem has a doc comment; numbers in names match statements)
         run: python tools/cached_values.py --check
+
+      - name: Hand-run checks' saved outputs are newer than their code (tools/saved_outputs.tsv)
+        run: python tools/saved_outputs.py --check
 
       - name: Run the framework checks and compare with the saved output
         # Only the checks that test the framework itself (the cube, the rungs, the dials, the circle
