@@ -48,7 +48,7 @@ field"), so it left the move list. Details on [9.2.5](../topics/9__reviews/9_2_5
 | yield weak bound from strict bound | A strict bound gives the weak one. Interface: takes a < b; returns a ≤ b. Familiar name: `le_of_lt` (page 9.2.5.5). | 2 < 3, so 2 ≤ 3. | 50 real proofs, 104 call sites | approved by Brennan, Dec 13, 2026 ("Approve") |
 | view as power with one factor split off | Read aⁿ⁺¹ as aⁿ times one more a. Interface: takes a and n; returns aⁿ⁺¹ = aⁿ · a. Familiar name: `pow_succ` (page 9.2.5.5). | a³ = a² · a. | 43 real proofs, 60 call sites | approved by Brennan, Dec 13, 2026 ("Approve") |
 | yield equal one from product with inverse | A number that isn't zero times its inverse is 1. Interface: takes which input holds the inverse (first: a⁻¹ · a, second: a · a⁻¹) and a ≠ 0; returns that product = 1. Familiar names: `inv_mul_cancel₀`, `mul_inv_cancel₀` (page 9.2.5.5). | 3 · 3⁻¹ = 1. | 53 real proofs, 81 call sites | approved by Brennan, Dec 13, 2026 ("Approve") |
-| yield inverse keeps sign above zero | The inverse of a number that isn't negative isn't negative, and of a positive one is positive. Interface: takes a strictness s and a above zero in that sense; returns a⁻¹ above zero. Familiar names: `inv_nonneg`, `inv_pos` (page 9.2.5.5). | 4 > 0, so 4⁻¹ > 0. | 55 real proofs, 82 call sites | approved by Brennan, Dec 13, 2026 ("Own move") |
+| yield inverse keeps sign above zero | The inverse of a number that isn't negative isn't negative, and of a positive one is positive. Interface: takes a strictness s and a above zero in that sense; returns a⁻¹ above zero. Familiar names: `inv_nonneg`, `inv_pos` (page 9.2.5.5). | 4 > 0, so 4⁻¹ > 0. | 54 real proofs, 82 call sites | approved by Brennan, Dec 13, 2026 ("Own move") |
 | descent along well-founded order | If every case where something holds gives a smaller case where it holds, and the order has no endless way down, it holds nowhere. Interface: takes a well-founded order lt, a property P and, for each x with P x, a smaller y with P y; returns ¬ P x for every x. Settings: `descent` is lt = (<) on ℕ; "no strictly falling sequence" is P x = "x is a value of the sequence"; irreflexivity is P x = lt x x. Same action as `descent` on a different order, so a merge into one move is proposed, his call. Familiar name: `WellFounded.induction` (core Lean). | Sizes can't halve forever: the values P^(1/2^k)(x) would fall forever (page 9.2.5.3.16). | 2 real proofs, 2 call sites (`irrefl`, `no_dyadic_dial_on_well_ordered_sizes`) | |
 
 ## Dropped Dec 12, 2026
@@ -95,8 +95,9 @@ Moves added after this review start a new list here.
 ## Review round 2, Dec 14, 2026
 
 Brennan went through the second list (the area rules from the Γ work, the older candidates and the names that came
-before the naming rules) and said "Yes" to sending his verdicts (Dec 14, 2026, 7:13 AM CT). They are applied on main
-in five landings; the **Status** column says which are in. A renamed move's Lean doc comment keeps a "Was:" line
+before the naming rules) and said "Yes" to sending his verdicts (Dec 14, 2026, 7:13 AM CT). All five landings are on
+main (Dec 14, 2026), so every move in this table has his verdict applied; the **Status** column says which landing
+carried it. A renamed move's Lean doc comment keeps a "Was:" line
 with its old name.
 
 | Move (old name) | Verdict | Status |
@@ -141,8 +142,8 @@ with its old name.
 | no_twist | dropped as a move; kept in the docs as an example of regroup and swap | applied (landing 3) |
 | blend | split: the definition **interpolate linearly** and **yield neighbouring interpolation steps within eighth turn** | applied (landing 3) |
 | yield rising falling area at most corner box | dropped; the corner height becomes a field of `RisingFalling`, read by its uses | applied (landing 3) |
-| yield power times exp area by parts | generalized to **yield area by parts** (any rising curve times any falling curve; t^s times e^(−t) a named setting) | landing 4 |
-| power substitution | generalized to the substitution t = u^q for any curve; the Gamma version becomes a use | landing 5 |
+| yield power times exp area by parts | generalized to **yield area by parts** (any rising curve times any falling curve; t^s times e^(−t) a named setting) | applied (landing 4) |
+| power substitution | generalized to the substitution t = u^q for any curve; the Gamma version becomes a use | applied (landing 5) |
 
 ## What to look at
 

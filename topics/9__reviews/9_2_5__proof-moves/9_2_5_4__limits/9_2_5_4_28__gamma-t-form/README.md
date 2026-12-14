@@ -21,10 +21,11 @@ u-ruler, and those close in: the two areas differ by exactly the stretch q.
 
 | Piece | Lean | What it is |
 |---|---|---|
-| Power substitution | `yield_equal_area_by_power_substitution` (candidate move) | t-area on [α^q, β^q] ≈ q · u-area on [α, β] |
+| Power substitution, any curve | `yield_equal_area_by_power_substitution` (candidate move; move review round 2, Dec 14, 2026: "Generalize it"), `powerPullback` | for any rising-times-falling height R(t)·F(t), its area on [α^q, β^q] ≈ q · area of u^Q·R(u^q)·F(u^q) on [α, β] |
+| Setting: Γ's height | `yield_equal_area_by_power_substitution_of_gamma_height`, `pullback_tSide_height` | t-area on [α^q, β^q] ≈ q · area of u^n·e^(−u^q) on [α, β] |
 | Both sides as rising times falling | `uSide`, `tSide`, `uCurve_area_equal_uSide` | u^(n+Q) times u^(−Q)·e^(−u^q); t^(n/q) times t^(−Q/q)·e^(−t) |
 | Width of a stretched box | `pow_succ_sub_between` | q·v^Q·(u − v) ≤ u^q − v^q ≤ q·u^Q·(u − v) |
-| Box sums compared | `scaled_floor_le_tArea`, `tArea_le_scaled_ceiling`, `scaled_sums_close` | t-area between q times u-floor and u-ceiling sums, which close in |
+| Box sums compared | `scaled_pullback_floor_le_area`, `area_le_scaled_pullback_ceiling`, `scaled_grid_sums_close`, `grid_sums_around_area` | t-area between q times u-floor and u-ceiling sums, which close in |
 | Pieces along a map | `mapPieces`, `mapPieces_ok`, `mapPieces_sum`, `mapPieces_end` | the cuts u_k^q as box pieces on the t-ruler |
 
 ## Assumptions

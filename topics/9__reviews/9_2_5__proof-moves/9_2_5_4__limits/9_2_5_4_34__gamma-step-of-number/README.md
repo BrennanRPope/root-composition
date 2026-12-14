@@ -32,10 +32,11 @@ One argument for every s > 0, with no split at s = 1 and no case by case.
 | Piece | Lean | What it is |
 |---|---|---|
 | Strips stack | `yield_successive_cross_product_sum_at_most_twice_end_product` (candidate move) | Σ (r(i+1)f(i) − r(i)f(i+1)) ≤ 2·r(k)·f(0) for rising r, falling f |
-| By parts on [a, b] | `yield_power_times_exp_area_by_parts` (candidate move) | ∫ t^s e^(−t) = s·∫ t^(s−1) e^(−t) + a^s e^(−a) − b^s e^(−b) |
+| By parts, any curves | `ByPartsCurves.yield_area_by_parts` (candidate move; was yield power times exp area by parts, generalized in Brennan's move review, Dec 14, 2026: "Generalize it") | for U rising, V falling with rates c·R₁F₁ and R₂F₂ (rising × falling, the fields of `ByPartsCurves`): ∫ U·(−V') = c·∫ R₁F₁·V + U(a)V(a) − U(b)V(b) |
+| By parts for Γ | `yield_area_by_parts_of_power_times_exp` (setting, built from `powerTimesExp`) | ∫ t^s e^(−t) = s·∫ t^(s−1) e^(−t) + a^s e^(−a) − b^s e^(−b) |
 | Two boxes | `rising_falling_area_between_corner_boxes` | the two-sided form of the corner box, a helper |
-| One piece | `piece_gap`, `pow_rise_ge`, `pow_rise_le`, `exp_drop_ge`, `exp_drop_le` | the two cuts differ by at most one strip |
-| Gap is 0 | `byPartsGap_equal_zero` | the gap on [a, b] is within (b − a)/(N + 1) times one box, for every N |
+| One piece | `ByPartsCurves.piece_gap`; for Γ the rate fields come from `pow_rise_ge`, `pow_rise_le`, `exp_drop_ge`, `exp_drop_le` | the two cuts differ by at most one strip |
+| Gap is 0 | `ByPartsCurves.gapOn_whole_equal_zero` | the gap on [a, b] is within (b − a)/(N + 1) times one box, for every N |
 | Step on [a, b] | `gammaPiece_succ_equal` | Γ(s + 1)'s piece ≈ s·Γ(s)'s piece + the two corners |
 | Corners vanish | `inner_corner_le`, `outer_corner_le` | corner at 2^(−(j+1)) ≤ 32/σ²/(j+1); at j + 1 ≤ (K+1)!/(j+1) |
 | Γ(s + 1) = s·Γ(s) | `gamma_of_number_add_one_equal_mul` | the step out to infinity, for every s ≥ σ > 0 |

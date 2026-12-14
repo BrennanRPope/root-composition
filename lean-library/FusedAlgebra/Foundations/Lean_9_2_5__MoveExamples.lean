@@ -485,12 +485,12 @@ example {a b m M : Rat} (c : Moves.Limits.NumberCurves.NumberCurve a b) (hab : a
 example : (Moves.Limits.CurveBoxes.oneCurve 0 1).area (by grind) ≈ Moves.Limits.Bracket.ofRat 1 :=
   Moves.Limits.CurveBoxes.oneCurve_area_equal_one
 
--- move: yield equal area by power substitution | query | candidate | Moves.Limits.GammaTForm.yield_equal_area_by_power_substitution
+-- move: yield equal area by power substitution | query | candidate | Moves.Limits.GammaTForm.yield_equal_area_by_power_substitution, Moves.Limits.GammaTForm.yield_equal_area_by_power_substitution_of_gamma_height, def:powerPullback
 -- (used on page 9.2.5.4.29: Γ's t-area on [(1 + j)^(−q), (1 + j)^q] is q times a u-area)
 example (n Q : Nat) {α β : Rat} (hα : 0 < α) (hαβ : α ≤ β) :
     Moves.Limits.GammaTForm.tArea n Q hα hαβ ≈
       Moves.Limits.Bracket.scale ((Q : Rat) + 1) ((Moves.Limits.GammaTForm.uCurve n Q hα hαβ).area hαβ) :=
-  Moves.Limits.GammaTForm.yield_equal_area_by_power_substitution n Q hα hαβ
+  Moves.Limits.GammaTForm.yield_equal_area_by_power_substitution_of_gamma_height n Q hα hαβ
 
 -- move: yield area to end within tail bound of area to infinity | query | candidate | Moves.Limits.GammaTFormToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity
 -- (used on page 9.2.5.4.29: Γ's area out to 1 + j is within its tail of Γ at fractions)
@@ -532,9 +532,9 @@ example := Moves.Limits.GammaStepOfNumber.yield_successive_cross_product_sum_at_
   (fun _ => Moves.Limits.Bracket.ofRat 1) (fun _ => Moves.Limits.Bracket.ofRat 1)
   (fun _ _ => (by decide : (0 : Rat) ≤ 1)) (fun _ _ => (by decide : (0 : Rat) ≤ 1)) (fun _ => Moves.Limits.Bracket.le_refl _) (fun _ => Moves.Limits.Bracket.le_refl _) 3
 
--- move: yield power times exp area by parts | query | candidate | Moves.Limits.GammaStepOfNumber.yield_power_times_exp_area_by_parts
--- Example: s = 1 on [1, 2]: the area under t·e^(−t) is the area under e^(−t) plus 1·e^(−1) − 2·e^(−2).
-example := Moves.Limits.GammaStepOfNumber.yield_power_times_exp_area_by_parts (Moves.Limits.Bracket.ofRat 1)
+-- move: yield area by parts | query | candidate | Moves.Limits.GammaStepOfNumber.ByPartsCurves.yield_area_by_parts, Moves.Limits.GammaStepOfNumber.yield_area_by_parts_of_power_times_exp, def:ByPartsCurves
+-- Example (setting t^s times e^(−t)): s = 1 on [1, 2]: the area under t·e^(−t) is the area under e^(−t) plus 1·e^(−1) − 2·e^(−2).
+example := Moves.Limits.GammaStepOfNumber.yield_area_by_parts_of_power_times_exp (Moves.Limits.Bracket.ofRat 1)
   (fun _ => (by decide : (0 : Rat) ≤ 1)) (a := 1) (b := 2) (by decide) (by decide)
 
 end Moves.Examples
