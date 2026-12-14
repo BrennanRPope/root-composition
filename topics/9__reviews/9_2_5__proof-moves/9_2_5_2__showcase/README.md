@@ -296,7 +296,7 @@ mostly ours, with one move worth adding.
 
 **What is still missing.**
 - *Rouché's own bound.* This is the 45° form, |f − g| < |g|/√2. Rouché's bound is |f − g| < |g| (90°). Built in
-  round 5 (`rouche_blend`, new move blend).
+  round 5 (`rouche_through_linear_interpolation`, new move blend).
 - *Turn count to zero count.* The argument principle (turn count = zeros inside) is not built, so the theorem says
   "the same turn count", not "the same number of zeros".
 - *The fundamental theorem.* The reader closes round 3's gap from 45° to readings. What remains there is the turn count
@@ -310,7 +310,7 @@ mostly ours, with one move worth adding.
   bound |J| ≥ √2·L is proved, `rouche` turns it into "F turns as J does" along any fine sampled path, with no new
   argument. The open piece is still that lower bound on |J|.
 - *The certified sweep's leash is the 90° one.* `gamma_rouche_cert.py` checks |Φ − K| < |K|; the 45° form asks for
-  more, but round 5's `rouche_blend` takes the 90° leash itself, so it carries over to the certificate's form too,
+  more, but round 5's `rouche_through_linear_interpolation` takes the 90° leash itself, so it carries over to the certificate's form too,
   given fine samples.
 - *Exact winding counts.* The reader turns sampled angles into whole numbers with no floating point. The Lee–Yang
   turn counts (the helix comparison, the one-way winding of V) are counted in floating point today; with certified
@@ -333,13 +333,13 @@ round the centre the arrows all match the centre's arrow and don't turn at all. 
 
 1. **split** (`rim_inward`): on the rim, 2·dot(−z, f(z) − z) = |z|² − |f(z)|² + |f(z) − z|², so a map into the disc
    that moves the point pushes it within 90° of −z.
-2. **blend** (new move, `rouche_blend`): Rouché with the full 90° leash. The straight blend (N − j)·g + j·f from one
-   curve to the other has neighbouring frames within 45° once N is large enough (`blend_near`); zoom keeps the
+2. **blend** (new move, `rouche_through_linear_interpolation`): Rouché with the full 90° leash. The straight blend (N − j)·g + j·f from one
+   curve to the other has neighbouring frames within 45° once N is large enough (`yield_neighbouring_interpolation_steps_within_eighth_turn`); zoom keeps the
    reading, so the end frames read as g and f. So the arrows round the rim turn as −z does.
 3. **morph** through the shrinking circles (`rouche_frames`): the turn count stays.
 4. **yield turn count of constant loop equal zero** (new candidate): a single point's arrow turns zero times.
 
-`blend_near` is one inequality for every frame: with x = N − j and y = j, the frames' dot part is
+`yield_neighbouring_interpolation_steps_within_eighth_turn` is one inequality for every frame: with x = N − j and y = j, the frames' dot part is
 x(x − 1)|A|² + y(y + 1)|B|² + (2xy + x − y)·dot(A, B), and x(x − 1) + y(y + 1) is (N² − 1)/2 plus (x − y − 1)²/2.
 A worked check: the square of side 4 shifted by (3/2, 0) turns once, read through Rouché's own bound with 8 blend
 frames over 64 samples; the 45° form can't do this one.
@@ -354,7 +354,7 @@ reads: some sampled point is fixed, or the sampling is too coarse. The continuou
 
 **What could carry over to Lee–Yang.** Less than Rouché. Brouwer runs "turns once at the edge, so a zero inside";
 Lee–Yang needs the other direction, "no turns at the edge, so no zero inside", which is the argument principle, not
-built. What does carry over is blend: the certificate's 90° leash can now be fed to `rouche_blend` as it stands.
+built. What does carry over is blend: the certificate's 90° leash can now be fed to `rouche_through_linear_interpolation` as it stands.
 
 ## Round 6: Jensen's inequality (Dec 10)
 
@@ -433,7 +433,7 @@ second use, from a different proof than the one it was built for.
 built once.
 
 **What could carry over to Lee–Yang.** The direction Lee–Yang needs, "no turns at the edge, so no zero inside", is
-now a theorem, and the turn count it starts from can come straight from `rouche` or `rouche_blend` once the far-piece
+now a theorem, and the turn count it starts from can come straight from `rouche` or `rouche_through_linear_interpolation` once the far-piece
 lower bound is proved. One gap is still open and should be said plainly: here a polynomial is given by its roots.
 The Lee–Yang polynomial is given by its coefficients, and its roots are not fractions, so turning "it has these
 coefficients" into "it is this product of root arrows" needs the factorisation, which is the fundamental theorem of
@@ -538,7 +538,7 @@ arithmetic on dial 0. The stretch read is the only new work.
   The conclusion is equal turn sums of the octant readings, not equal zero counts (the argument principle is not
   built). `rouche_frames` takes its in-between frames and their fineness as hypotheses. The worked square check is
   computed by `decide` in the kernel.
-- Rouché's own bound (`rouche_blend`, round 5) needs dot g f > 0 at every sample, enough blend frames (`Room`: 2N·|wedge|
+- Rouché's own bound (`rouche_through_linear_interpolation`, round 5) needs dot g f > 0 at every sample, enough blend frames (`Room`: 2N·|wedge|
   below (N² − 1) times the smaller size²) and every blend frame a fine curve (a hypothesis). Brouwer (round 5) is the
   discrete form described in the round; the rim samples must go round the centre (−z has a nonzero turn sum), which
   is a hypothesis, and the worked checks are computed by `decide` in the kernel.

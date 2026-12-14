@@ -7,7 +7,7 @@
 
   The winding proof. If f maps the disc into itself with no fixed point, its move g(w) = f(w) − w is never zero. On
   the rim, g points inward, within 90° of −z (`rim_inward`, one split of |f(z) − z|²), so by Rouché's own bound
-  through the blend (`rouche_blend`) g turns round the rim as −z does: once. Shrinking the rim to the centre through
+  through linear interpolation (`rouche_through_linear_interpolation`) g turns round the rim as −z does: once. Shrinking the rim to the centre through
   frames (`rouche_frames`) keeps that turn count, but at the centre g is a single point's move, which turns zero times
   (`yield_turn_count_of_constant_loop_equal_zero`, new candidate). One against zero.
 
@@ -42,17 +42,17 @@ theorem rim_inward {z w : Rat × Rat} (hd : size2 w ≤ size2 z) (hm : ¬((csub 
     z i that go round the centre (−z turns a nonzero number of times), let f map those points into the disc, and
     shrink the rim to the centre through frames S R (the rim's moves f(z) − z), …, S 0 (a single point's move c).
     If every frame is a fine curve (so no sampled point is fixed) and neighbouring frames are within 45°, and the
-    rim's blend to −z has enough fine frames, we reach a contradiction: some sampled point is fixed, or the sampling
+    rim's straight-line interpolation to −z has enough fine frames, we reach a contradiction: some sampled point is fixed, or the sampling
     is too coarse. -/
 theorem brouwer {n R N : Nat} (hN : 0 < N) (f : Rat × Rat → Rat × Rat) (z : Nat → Rat × Rat) (c : Rat × Rat)
     (hturn : turnSum 8 n (reading (fun i => smul (-1) (z i))) ≠ 0)
     (hdisc : ∀ i < n, size2 (f (z i)) ≤ size2 (z i))
     (S : Nat → Nat → Rat × Rat) (hSR : ∀ i, S R i = csub (f (z i)) (z i)) (hS0 : ∀ i, S 0 i = c)
     (hSfine : ∀ r ≤ R, FineCurve n (S r)) (hSnear : ∀ r < R, ∀ i < n, CloseWithinEighthTurn (S r i) (S (r + 1) i))
-    (hBfine : ∀ j ≤ N, FineCurve n (fun i => blend N j (smul (-1) (z i)) (csub (f (z i)) (z i))))
+    (hBfine : ∀ j ≤ N, FineCurve n (fun i => interpolate_linearly N j (smul (-1) (z i)) (csub (f (z i)) (z i))))
     (hRoom : ∀ i < n, Room N (smul (-1) (z i)) (csub (f (z i)) (z i))) : False := by
-  -- the rim: the moves turn as −z does (Rouché through the blend)
-  have rim := rouche_blend (f := fun i => csub (f (z i)) (z i)) (g := fun i => smul (-1) (z i)) hN hBfine
+  -- the rim: the moves turn as −z does (Rouché through linear interpolation)
+  have rim := rouche_through_linear_interpolation (f := fun i => csub (f (z i)) (z i)) (g := fun i => smul (-1) (z i)) hN hBfine
     (fun i hi => rim_inward (hdisc i hi) (by have := (hSfine R (Nat.le_refl R) i hi).1; rw [hSR] at this; exact this))
     hRoom
   -- the shrink: the moves turn as a single point's move does, which is not at all

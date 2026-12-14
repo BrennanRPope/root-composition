@@ -16,17 +16,17 @@
     swap      order doesn't matter on one dial                            `swap`, `swap_middle`
     collapse  0 is the line y = x, which does nothing                     `view_as_line_zero`, `collapse_left`
     squash    a' undoes a when their lines compose to y = x               `circK_eq_zero_iff_view_as_line_comp_eq_id` (was `undoes_iff`)
-    turn      compose with one fixed value (axiom 6's turn)               `turn`, `view_as_line_turn`, `turn_turn`
     climb     n copies of a is the line of a applied n times              `yield_line_of_composition_power_equal_iterated_line`
     flatten   climbs add: heights on the helix add                        `flatten`
     carry     push the lift through a whole chain at once                 `carry` (tactic)
     apply     a ∘ b is a's line evaluated at b                            `compose_intercept`, `compose_apply`
     absorb    a flat line (slope 0) swallows whatever comes in            `yield_composition_with_absorbing_element_equal_absorbing_element`
     solve     a tilted line (slope ≠ 0) reaches every value               `solve`
-    shrink    the undoing line has the reciprocal slope; no twist          `shrink_undo`, `no_twist`
+    shrink    the undoing line has the reciprocal slope                    `shrink_undo`
 
   The names follow the proof gallery's moves (9.2.2) where it had one: lift, regroup, swap, collapse, squash,
-  flatten. Turn is axiom 6's word; climb is the gallery's "extrude" for powers, renamed for the helix picture.
+  flatten. Axiom 6's turn (composing with one fixed value) is composition on the right, a right translation; the
+  move turn was dropped (Brennan's move review, Dec 14, 2026: "Drop turn"). Climb is the gallery's "extrude" for powers, renamed for the helix picture.
 
   The one place arithmetic is done is the line itself (section 1, on page 0.7's `Aff`): composing two lines is a
   ring computation, done once. Every proof above it is a chain of moves, with no `unfold circK; grind`.
@@ -82,7 +82,10 @@ theorem view_as_line_intercept (k a : R) : (view_as_line k a).b = a := rfl
 theorem stretch_view_as_line (k a : R) : (view_as_line k a).stretch = 1 + k * a := rfl
 
 /-- **compose**: composing elements is composing their lines.
-Mathlib: `AffineMap`; composition is the `Monoid` on `P →ᵃ[k] P`. -/
+    Composing every value with one fixed value c on the right, v ↦ v ∘ₖ c, is a right translation: axiom 6's turn
+    at a cell (was the move turn, with `view_as_line_turn` this fact and `turn_turn` the regroup, dropped in Brennan's
+    move review, Dec 14, 2026: "Drop turn").
+Mathlib: `AffineMap`; composition is the `Monoid` on `P →ᵃ[k] P`; right translation is `(· * c)` on `Weighted k`. -/
 theorem view_as_line_compose (k a b : R) : view_as_line k (circK k a b) = view_as_line k a ⊚ view_as_line k b :=
   (lawMap_comp_circK k a b).symm
 
@@ -176,7 +179,10 @@ theorem compose_assoc (k a b c : R) : circK k (circK k a b) c = circK k a (circK
   apply yield_equal_numbers_by_equal_lines
   rw [view_as_line_compose, view_as_line_compose, regroup, view_as_line_compose, view_as_line_compose]
 
-/-- Either order: lift, compose, swap, compose back, read. -/
+/-- Either order: lift, compose, swap, compose back, read.     Example (was the move no_twist, kept here as an example of regroup and swap, Brennan's move review, Dec 14, 2026:
+    "Drop it"): stepping x by h and y by k, F(x∘h, y∘k) ∘ F(x, y) = F(x∘h, y) ∘ F(x, y∘k) on one dial, by regrouping
+    and swapping only (`ac_rfl`, with the `Std.Associative` and `Std.Commutative` instances below).
+  -/
 theorem compose_comm (k a b : R) : circK k a b = circK k b a := by
   apply yield_equal_numbers_by_equal_lines
   rw [view_as_line_compose, yield_composition_equal_reversed_composition_shifted_by_cross_product_same_dial, view_as_line_compose]
@@ -198,26 +204,6 @@ theorem circK_eq_zero_iff_view_as_line_comp_eq_id (k a a' : R) : circK k a a' = 
 /-- Old name of `circK_eq_zero_iff_view_as_line_comp_eq_id`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem undoes_iff (k a a' : R) : circK k a a' = 0 ↔ view_as_line k a ⊚ view_as_line k a' = Aff.id := by
   intros; apply circK_eq_zero_iff_view_as_line_comp_eq_id <;> assumption
-
-/-! ### turn: axiom 6's turn is composing with one fixed value -/
-
-/-- **turn** v by the fixed value c (axiom 6: turns at a cell are multiplications by its values).
-    Plain words: Move a value by composing it with a fixed value c, as turning by c.
-    Formal: turn k c v = circK k v c (right composition by c on dial k).
-Mathlib: right multiplication `(· * c)` on `Weighted k`. -/
-def turn (k c v : R) : R := circK k v c
-
-/-- A turn's line is the value's line followed by the fixed line. -/
-theorem view_as_line_turn (k c v : R) : view_as_line k (turn k c v) = view_as_line k v ⊚ view_as_line k c := view_as_line_compose k v c
-
-/-- Two turns in a row are one turn, by the composite value. -/
-theorem turn_turn (k c d v : R) : turn k d (turn k c v) = turn k (circK k c d) v := by
-  apply yield_equal_numbers_by_equal_lines
-  rw [view_as_line_turn, view_as_line_turn, view_as_line_turn, view_as_line_compose, regroup]
-
-/-- A turn stretches every slope by the same factor, its value's slope. -/
-theorem stretch_turn (k c v : R) : (view_as_line k (turn k c v)).stretch = (1 + k * v) * (1 + k * c) := by
-  rw [view_as_line_turn, yield_stretch_of_composition_equal_product_of_stretches, stretch_view_as_line, stretch_view_as_line]
 
 /-! ### climb and flatten: the discrete helix -/
 
@@ -272,17 +258,6 @@ theorem shrink_undo {k a a' : R} (h : circK k a a' = 0) : (view_as_line k a).str
 
 instance (k : R) : Std.Associative (circK k) := ⟨compose_assoc k⟩
 instance (k : R) : Std.Commutative (circK k) := ⟨compose_comm k⟩
-
-/-- **no twist** in the operation's own steps: stepping x by h and y by k, the mixed difference taken by
-    composing (shrinking to undo, here written without undoing as F(x∘h, y∘k) ∘ F(x, y) = F(x∘h, y) ∘ F(x, y∘k))
-    is the identity. Only grouping and either order: regroup and swap.
-    Plain words: Stepping two inputs and comparing the two orders of stepping leaves no twist: the result is the same.
-    Formal: for the operation on dial t, F(x∘h, y∘k) ∘ F(x, y) = F(x∘h, y) ∘ F(x, y∘k), proved by regrouping and swapping only.
-  -/
-theorem no_twist (t x y h k : R) :
-    circK t (circK t (circK t x h) (circK t y k)) (circK t x y)
-      = circK t (circK t (circK t x h) y) (circK t x (circK t y k)) := by
-  ac_rfl
 
 end Semiring
 
@@ -346,7 +321,7 @@ macro_rules
 syntax "view_as_composed_lines" &"slopes" : tactic
 macro_rules
   | `(tactic| view_as_composed_lines slopes) => `(tactic| simp only [← Moves.stretch_view_as_line,
-      Moves.view_as_line_compose, Moves.view_as_line_turn, Moves.yield_stretch_of_composition_equal_product_of_stretches])
+      Moves.view_as_line_compose, Moves.yield_stretch_of_composition_equal_product_of_stretches])
 
 /-! ## 5. One written form
 
@@ -365,9 +340,6 @@ variable {R : Type} [CommSemiring R]
 /-- The rung-one standalone copy (page 0.4.3) is the core `circ`, and so `circK 1`. -/
 @[moves_norm] theorem norm_rungOne_circ (a b : R) : RungOne.circ a b = circK 1 a b :=
   (circK_one a b).symm
-
-/-- A turn is the operator with the fixed value second. -/
-@[moves_norm] theorem norm_turn (k c v : R) : turn k c v = circK k v c := rfl
 
 attribute [moves_norm] stretch_view_as_line view_as_line_intercept
 

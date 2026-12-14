@@ -51,7 +51,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 | fold / reduce | combine a list into one value from a start value | a **big composition** ∘ over a list, as Mathlib's `List.prod` is for × | yes: one theorem for n elements, not one per n |
 | fold–map fusion | a fold after a map is one fold | carry for a whole list: lift of a big composition is the big product of lifts | yes: inclusion–exclusion for n events in one statement |
 | scan | a running fold: every partial result | the running turn in the helix comparison ([2.2.5](../../../2__shapes/2_2_5__shape-dial-survey/README.md), B10) | yes: a certificate for every prefix at once |
-| zipWith | combine two lists point by point | the ratio of two helices at each point; the mixed step in `no_twist` | maybe |
+| zipWith | combine two lists point by point | the ratio of two helices at each point; the mixed step (`no_twist` then, dropped as a move Dec 14, 2026) | maybe |
 | iterate | apply a step n times | **climb**, **flatten** | have |
 | fix | a value the step leaves alone | every line on dial k fixes −1/k, the wall (`lawMap_fixes_wall`, page 0.7); not yet named as a move | yes: absorb and solve could cite it instead of computing |
 | proof as a value | a proof is data passed to the next function (Curry–Howard) | the certificate row of 9.2.5's SQL reading | have |
@@ -62,7 +62,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 
 | Operation | What it does | Lines up with | Shorter? |
 |---|---|---|---|
-| view | rewrite every row, nothing lost | **lift**, **turn**, **apply** | have |
+| view | rewrite every row, nothing lost | **lift**, **turn** (dropped Dec 14, 2026: composition itself), **apply** | have |
 | join | two rows in, one row out | **compose** | have |
 | optimiser rewrites | equal queries: reassociate and reorder joins | **regroup**, **swap**, **collapse**, `circ_ac` | have |
 | recursive query | join a row with itself n times | **climb**, **flatten** | have |

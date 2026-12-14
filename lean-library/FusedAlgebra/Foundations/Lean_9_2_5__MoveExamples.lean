@@ -77,7 +77,7 @@ open CircleOp SlopeIntercept Lean.Grind Moves Moves.Shortcuts Moves.Borrowed Mov
 -- The tactics, in the measured order (page 9.2.5, Try-list).
 
 -- move: yield equal chains by equal lines | camera | tactic | yield_equal_chains_by_equal_lines
-example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := by yield_equal_chains_by_equal_lines
+example (k c d v : Int) : circK k (circK k v c) d = circK k v (circK k c d) := by yield_equal_chains_by_equal_lines
 
 -- move: view as composed lines | both | tactic | view_as_composed_lines
 example (k a b : Int) : (view_as_line k (circK k a b)).stretch = (view_as_line k a).stretch * (view_as_line k b).stretch := by view_as_composed_lines
@@ -109,15 +109,8 @@ example (k a b : Int) : (view_as_line k a ⊚ view_as_line k b).stretch = (1 + k
 example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) :=
   yield_stretch_of_composition_equal_product_of_stretches_of_numbers k a b
 
--- move: turn | camera | move | Moves.turn_turn, Moves.view_as_line_turn, def:turn
-example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := turn_turn k c d v
-
 -- move: yield line of composition power equal iterated line | camera | move | Moves.yield_line_of_composition_power_equal_iterated_line, def:wpow
 example (k a : Int) (n : Nat) : view_as_line k (wpow k a n) = Aff.iter (view_as_line k a) n := yield_line_of_composition_power_equal_iterated_line k a n
-
--- move: no_twist | camera | move | Moves.no_twist
-example (t x y h k : Int) : circK t (circK t (circK t x h) (circK t y k)) (circK t x y)
-    = circK t (circK t (circK t x h) y) (circK t x (circK t y k)) := no_twist t x y h k
 
 -- The shortcuts (page 9.2.5, Shortcuts).
 
@@ -211,10 +204,10 @@ example (P Q : Rat × Rat) (hP : ¬(P.1 = 0 ∧ P.2 = 0)) (hQ : ¬(Q.1 = 0 ∧ Q
     Moves.Animate.Small 8 (Moves.Animate.shortStep 8 (Moves.Rouche.oct Q - Moves.Rouche.oct P)) :=
   Moves.Rouche.yield_octants_at_most_one_apart_by_closeness_within_eighth_turn hP hQ h
 
--- move: blend | camera | move | Moves.Rouche.blend_near, Moves.Rouche.blend_zero, Moves.Rouche.blend_last, def:blend, def:Room
+-- move: yield neighbouring interpolation steps within eighth turn | query | move | Moves.Rouche.yield_neighbouring_interpolation_steps_within_eighth_turn, Moves.Rouche.interpolate_linearly_first_step, Moves.Rouche.interpolate_linearly_last_step, def:interpolate_linearly, def:Room
 example (N j : Nat) (A B : Rat × Rat) (hj : j < N) (hd : 0 < Moves.Roots.dot A B) (hR : Moves.Rouche.Room N A B) :
-    Moves.Rouche.CloseWithinEighthTurn (Moves.Rouche.blend N j A B) (Moves.Rouche.blend N (j + 1) A B) :=
-  Moves.Rouche.blend_near hj hd hR
+    Moves.Rouche.CloseWithinEighthTurn (Moves.Rouche.interpolate_linearly N j A B) (Moves.Rouche.interpolate_linearly N (j + 1) A B) :=
+  Moves.Rouche.yield_neighbouring_interpolation_steps_within_eighth_turn hj hd hR
 
 -- move: yield turn count of constant loop equal zero | query | move | Moves.Rouche.yield_turn_count_of_constant_loop_equal_zero
 example (n : Nat) (k : Int) : Moves.Animate.turnSum 8 n (fun _ => k) = 0 := Moves.Rouche.yield_turn_count_of_constant_loop_equal_zero (by decide) n k
@@ -532,11 +525,6 @@ example := Moves.Limits.ExpOfLog.yield_log_rise_between_inner_and_outer_box_area
 -- e undoes log at 3.
 example : Moves.Limits.PowerOfNumber.expOfNumber (Moves.Limits.log 3 (by decide +kernel)) ≈ Moves.Limits.Bracket.ofRat 3 :=
   Moves.Limits.ExpOfLog.yield_exp_of_log_of_fraction_equal_same_fraction (by decide +kernel)
-
--- move: yield rising falling area at most corner box | query | candidate | Moves.Limits.GammaOfNumber.yield_rising_falling_area_at_most_corner_box
--- The flat height 1 on [0, 1] (rising 1 times falling 1) sits under the box 1 · 1 · 1.
-example : Moves.Limits.BoxAreas.flatOne.toBoxHeights.area ≤ Moves.Limits.Bracket.ofRat (1 * 1 * (1 - 0)) :=
-  Moves.Limits.GammaOfNumber.yield_rising_falling_area_at_most_corner_box _ (fun _ => Rat.le_refl) (fun _ => Rat.le_refl)
 
 -- move: yield successive cross product sum at most twice end product | query | candidate | Moves.Limits.GammaStepOfNumber.yield_successive_cross_product_sum_at_most_twice_end_product
 -- Example: with r and f both the constant 1, the gaps are all 0 and stay under the box 2·1·1.

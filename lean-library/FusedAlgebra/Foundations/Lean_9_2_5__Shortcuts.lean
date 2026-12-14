@@ -55,7 +55,7 @@ set_option linter.unusedSectionVars false
 
 /-- The dial of the first composition, turn or climb in an expression. -/
 partial def dialOf? (e : Lean.Expr) : Option Lean.Expr :=
-  if e.isAppOfArity ``CircleOp.circK 5 || e.isAppOfArity ``Moves.turn 5 || e.isAppOfArity ``CircleOp.wpow 5 then
+  if e.isAppOfArity ``CircleOp.circK 5 || e.isAppOfArity ``CircleOp.wpow 5 then
     some (e.getArg! 2)
   else match e with
     | .app f a => (dialOf? f).orElse fun _ => dialOf? a
@@ -71,9 +71,9 @@ open Lean Meta Elab Tactic in
   -/
 elab "yield_equal_chains_by_equal_lines" : tactic => withMainContext do
   let ty ← instantiateMVars (← (← getMainGoal).getType)
-  let some k := dialOf? ty | throwError "yield_equal_chains_by_equal_lines: no composition, turn or climb on a dial in the goal"
+  let some k := dialOf? ty | throwError "yield_equal_chains_by_equal_lines: no composition or climb on a dial in the goal"
   let kStx ← Term.exprToSyntax k
-  evalTactic (← `(tactic| (apply yield_equal_numbers_by_equal_lines (k := $kStx); simp only [view_as_line_compose, view_as_line_turn, yield_line_of_composition_power_equal_iterated_line, iter_add,
+  evalTactic (← `(tactic| (apply yield_equal_numbers_by_equal_lines (k := $kStx); simp only [view_as_line_compose, yield_line_of_composition_power_equal_iterated_line, iter_add,
       view_as_line_zero, regroup, collapse_left, collapse_right])))
 
 section Examples
@@ -83,13 +83,13 @@ variable {R : Type} [CommSemiring R]
 example (k a b c : R) : circK k (circK k a b) c = circK k a (circK k b c) := by yield_equal_chains_by_equal_lines
 example (k a b : R) : circK k a b = circK k b a := by yield_equal_chains_by_equal_lines; rw [yield_composition_equal_reversed_composition_shifted_by_cross_product_same_dial]
 example (k a : R) : circK k a 0 = a := by yield_equal_chains_by_equal_lines
-example (k c d v : R) : turn k d (turn k c v) = turn k (circK k c d) v := by yield_equal_chains_by_equal_lines
+example (k c d v : R) : circK k (circK k v c) d = circK k v (circK k c d) := by yield_equal_chains_by_equal_lines
 example (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) (wpow k a n) := by yield_equal_chains_by_equal_lines
 example (k a a' : R) (h : view_as_line k a ⊚ view_as_line k a' = Aff.id) : circK k a a' = 0 := by yield_equal_chains_by_equal_lines; exact h
 
 -- Two of the slope proofs.
 example (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by view_as_composed_lines slopes
-example (k c v : R) : (view_as_line k (turn k c v)).stretch = (1 + k * v) * (1 + k * c) := by view_as_composed_lines slopes
+example (k c v : R) : (view_as_line k (circK k v c)).stretch = (1 + k * v) * (1 + k * c) := by view_as_composed_lines slopes
 
 -- A four-element regrouping that took a hand chain of five rewrites (`swap_middle`).
 example (k a b c d : R) :

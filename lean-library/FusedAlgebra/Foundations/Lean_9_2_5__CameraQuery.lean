@@ -57,15 +57,17 @@ theorem view_as_line_keeps_eq (k : R) : KeepsEq (view_as_line k) := fun _ _ => �
 /-- And it carries composition to composition of lines (the move `view_as_line_compose`), so a chain stays a chain. -/
 theorem view_as_line_keeps_compose (k a b : R) : view_as_line k (circK k a b) = view_as_line k a ⊚ view_as_line k b := view_as_line_compose k a b
 
-/-- Turning by c moves the shape, and keeps equality whenever c can be undone (some c′ with c ∘ c′ = 0): turn back
-    by c′ and you are where you started. -/
-theorem turn_keeps_eq {k c c' : R} (h : circK k c c' = 0) : KeepsEq (turn k c) := by
+/-- Composing with a fixed value c on the right (a right translation, axiom 6's turn) moves the shape, and keeps
+    equality whenever c can be undone (some c′ with c ∘ c′ = 0): compose with c′ and you are where you started.
+    Was turn_keeps_eq (the move turn was dropped, Brennan's move review, Dec 14, 2026). -/
+theorem right_composition_keeps_eq {k c c' : R} (h : circK k c c' = 0) : KeepsEq (fun v => circK k v c) := by
   intro a b
   constructor
   · intro e
-    have back : ∀ v, turn k c' (turn k c v) = v := fun v => by
-      rw [turn_turn, h]; unfold turn circK; grind
-    rw [← back a, ← back b, e]
+    have back : ∀ v, circK k (circK k v c) c' = v := fun v => by
+      rw [compose_assoc, h]; unfold circK; grind
+    have e' : circK k a c = circK k b c := e
+    rw [← back a, ← back b, e']
   · intro e; rw [e]
 
 end Lift

@@ -463,6 +463,14 @@ structure RisingFalling (a b : Rat) where
   falling_nonneg : ∀ t ht, ofRat 0 ≤ falling t ht
   rises : ∀ x y hx hy, x ≤ y → rising x hx ≤ rising y hy
   falls : ∀ x y hx hy, x ≤ y → falling y hy ≤ falling x hx
+  /-- **The corner height** (a field; Brennan's move review, Dec 14, 2026: "Make it a field"; it replaces the move
+      yield rising falling area at most corner box). Every height is at most the rising part at the right end times
+      the falling part at the left end: the corner of the box the hill fits under. Filled in from the fields above,
+      so a new rising-times-falling height carries it for free. -/
+  height_at_most_corner : ∀ t ht, mul (rising t ht) (falling t ht) ≤
+      mul (rising b ⟨le, Rat.le_refl⟩) (falling a ⟨Rat.le_refl, le⟩) :=
+    fun t ht => bracket_mul_le_mul_of_nonneg (rising_nonneg t ht) (falling_nonneg t ht)
+      (rises t b ht ⟨le, Rat.le_refl⟩ ht.2) (falls a t ⟨Rat.le_refl, le⟩ ht ht.1)
 
 namespace RisingFalling
 

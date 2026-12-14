@@ -143,7 +143,7 @@ def tryList (goal : Expr) : List (String × String × Nat) :=
         (moveTable.filter (! ·.1.startsWith "set the stretch aside"))
     else moveTable
   table ++ [
-    ("unfolding the operation, then grind (not a move)", "(simp only [CircleOp.circK, Moves.turn, Moves.Borrowed.chain] <;> grind)", 0),
+    ("unfolding the operation, then grind (not a move)", "(simp only [CircleOp.circK, Moves.Borrowed.chain] <;> grind)", 0),
     ("grind (not a move)", "grind", 0)]
 
 open Lean Meta Elab Tactic in

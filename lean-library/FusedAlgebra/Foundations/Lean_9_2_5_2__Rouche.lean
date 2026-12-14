@@ -18,9 +18,10 @@
 
   Known math: Rouché's theorem (1862) and the dog-on-a-leash lemma (Poincaré–Bohl); the discrete form with a
   quarter-turn bound on each step is the standard one behind certified winding-number computations. This is the
-  45° form (|f − g| < |g|/√2) in `rouche`; Rouché's own bound, |f − g| < |g| (90°), is `rouche_blend`, which builds
-  the in-between frames as a straight blend (new move **blend**) and proves neighbouring frames within 45°; that each
-  blended frame is itself a fine curve stays a hypothesis (the discrete form of continuity). The step from turn
+  45° form (|f − g| < |g|/√2) in `rouche`; Rouché's own bound, |f − g| < |g| (90°), is `rouche_through_linear_interpolation`, which builds
+  the in-between frames as a straight-line interpolation (the definition **interpolate linearly** and the move
+  **yield neighbouring interpolation steps within eighth turn**, split from blend in Brennan's move review, Dec 14, 2026) and proves neighbouring frames within 45°; that each
+  interpolated frame is itself a fine curve stays a hypothesis (the discrete form of continuity). The step from turn
   count to zero count (the argument principle) is not built.
   Core Lean 4 only (no mathlib, no `sorry`).
 -/
@@ -256,10 +257,10 @@ example : FineCurve 16 sqLoop := by decide +kernel
 def shifted (i : Nat) : Rat × Rat := cadd (sqLoop i) (1/2, 1/3)
 example : turnSum 8 16 (reading shifted) = 8 := by
   rw [rouche (g := sqLoop) (by decide +kernel) (by decide +kernel) (by decide +kernel)]; decide
-/-! ## 5. Rouché's own bound (90°), through the blend
+/-! ## 5. Rouché's own bound (90°), through linear interpolation
 
-A leash up to 90° is taken as a run of 45° hops along the straight blend from g to f (`blend`, the scaled lerp
-(N − j)·g + j·f). With dot g f > 0 and enough frames (`Room`), neighbouring frames are within 45° (`blend_near`),
+A leash up to 90° is taken as a run of 45° hops along the straight-line interpolation from g to f (`interpolate_linearly`, the scaled lerp
+(N − j)·g + j·f). With dot g f > 0 and enough frames (`Room`), neighbouring frames are within 45° (`yield_neighbouring_interpolation_steps_within_eighth_turn`),
 whatever the sizes; zoom keeps the reading (`oct_smul`), so the end frames N·g and N·f read as g and f. -/
 
 theorem mul_lt_iff {c x y : Rat} (hc : 0 < c) : c * x < c * y ↔ x < y := by
@@ -289,18 +290,19 @@ theorem oct_smul {c : Rat} (hc : 0 < c) (z : Rat × Rat) : oct (smul c z) = oct 
   unfold oct smul; dsimp only
   simp only [en, l1, l2, l3, l4, l5, l6]
 
-/-- Frame j of N on the straight blend from A to B: (N − j)·A + j·B (a scaled lerp, so it stays in the fractions).
+/-- **interpolate linearly** (a definition; split from the move blend, Brennan's move review, Dec 14, 2026: "Split and
+    rename"). Frame j of N on the straight line from A to B: (N − j)·A + j·B (a scaled lerp, so it stays in the fractions).
     Plain words: Slide from one point to another in N even steps, staying in fractions.
-    Formal: blend N j A B = (N − j)·A + j·B, the scaled straight-line interpolation; frame 0 is N·A and frame N is N·B.
+    Formal: interpolate_linearly N j A B = (N − j)·A + j·B, the scaled straight-line interpolation; frame 0 is N·A and frame N is N·B.
   -/
-def blend (N j : Nat) (A B : Rat × Rat) : Rat × Rat := cadd (smul ((N : Rat) - j) A) (smul (j : Rat) B)
+def interpolate_linearly (N j : Nat) (A B : Rat × Rat) : Rat × Rat := cadd (smul ((N : Rat) - j) A) (smul (j : Rat) B)
 
-/-- Enough frames: the blend's frames are fine enough when 2N·|wedge A B| < (N² − 1)·min(|A|², |B|²). -/
+/-- Enough frames: the interpolation's frames are fine enough when 2N·|wedge A B| < (N² − 1)·min(|A|², |B|²). -/
 def Room (N : Nat) (A B : Rat × Rat) : Prop :=
   2 * (N : Rat) * wedge A B < ((N : Rat) * N - 1) * size2 A ∧ -(2 * (N : Rat) * wedge A B) < ((N : Rat) * N - 1) * size2 A ∧
   2 * (N : Rat) * wedge A B < ((N : Rat) * N - 1) * size2 B ∧ -(2 * (N : Rat) * wedge A B) < ((N : Rat) * N - 1) * size2 B
 
-theorem blend_near_core {x y a b d w : Rat} (hx : 1 ≤ x) (hy : 0 ≤ y) (ha : 0 ≤ a) (hb : 0 ≤ b) (hd : 0 < d)
+theorem interpolation_steps_core {x y a b d w : Rat} (hx : 1 ≤ x) (hy : 0 ≤ y) (ha : 0 ≤ a) (hb : 0 ≤ b) (hd : 0 < d)
     (h1 : 2 * (x + y) * w < ((x + y) * (x + y) - 1) * a) (h2 : -(2 * (x + y) * w) < ((x + y) * (x + y) - 1) * a)
     (h3 : 2 * (x + y) * w < ((x + y) * (x + y) - 1) * b) (h4 : -(2 * (x + y) * w) < ((x + y) * (x + y) - 1) * b) :
     (x + y) * w < x * (x - 1) * a + y * (y + 1) * b + (2 * x * y + x - y) * d ∧
@@ -319,10 +321,15 @@ theorem blend_near_core {x y a b d w : Rat} (hx : 1 ≤ x) (hy : 0 ≤ y) (ha : 
     have m2 := yield_product_keeps_sign_above_zero .weak hb sq
     constructor <;> grind
 
-/-- **blend**, one hop: with A and B within 90° (dot A B > 0) and enough frames, neighbouring frames of the straight
-    blend are within 45° of each other. -/
-theorem blend_near {N j : Nat} {A B : Rat × Rat} (hj : j < N) (hd : 0 < dot A B) (hR : Room N A B) :
-    CloseWithinEighthTurn (blend N j A B) (blend N (j + 1) A B) := by
+/-- **yield neighbouring interpolation steps within eighth turn** (split from blend, Brennan's move review, Dec 14,
+    2026: "Split and rename"; was blend_near).
+    Plain words: Walk in a straight line from A to B in N even steps; if A and B point less than a quarter turn apart
+    and the steps are fine enough, each step points within an eighth of a turn of the one before.
+    Formal: for j < N, dot A B > 0 and Room N A B, CloseWithinEighthTurn (interpolate_linearly N j A B)
+    (interpolate_linearly N (j + 1) A B). Familiar names: linear interpolation (lerp), a straight-line homotopy.
+    Mathlib: `AffineMap.lineMap`. -/
+theorem yield_neighbouring_interpolation_steps_within_eighth_turn {N j : Nat} {A B : Rat × Rat} (hj : j < N) (hd : 0 < dot A B) (hR : Room N A B) :
+    CloseWithinEighthTurn (interpolate_linearly N j A B) (interpolate_linearly N (j + 1) A B) := by
   have hx : (1 : Rat) ≤ (N : Rat) - j := by
     have : j + 1 ≤ N := hj
     have : ((j + 1 : Nat) : Rat) ≤ (N : Rat) := by exact_mod_cast this
@@ -331,35 +338,35 @@ theorem blend_near {N j : Nat} {A B : Rat × Rat} (hj : j < N) (hd : 0 < dot A B
   have hN : (N : Rat) = ((N : Rat) - j) + j := by grind
   obtain ⟨r1, r2, r3, r4⟩ := hR
   rw [hN] at r1 r2 r3 r4
-  have k := blend_near_core hx hy (size2_nonneg A) (size2_nonneg B) hd r1 r2 r3 r4
-  have ew : wedge (blend N j A B) (blend N (j + 1) A B) = ((N : Rat) - j + j) * wedge A B := by
-    unfold wedge blend cadd smul; dsimp only; push_cast; grind
-  have ed : dot (blend N j A B) (blend N (j + 1) A B) = ((N : Rat) - j) * ((N : Rat) - j - 1) * size2 A +
+  have k := interpolation_steps_core hx hy (size2_nonneg A) (size2_nonneg B) hd r1 r2 r3 r4
+  have ew : wedge (interpolate_linearly N j A B) (interpolate_linearly N (j + 1) A B) = ((N : Rat) - j + j) * wedge A B := by
+    unfold wedge interpolate_linearly cadd smul; dsimp only; push_cast; grind
+  have ed : dot (interpolate_linearly N j A B) (interpolate_linearly N (j + 1) A B) = ((N : Rat) - j) * ((N : Rat) - j - 1) * size2 A +
       (j : Rat) * (j + 1) * size2 B + (2 * ((N : Rat) - j) * j + ((N : Rat) - j) - j) * dot A B := by
-    unfold dot blend cadd smul size2; dsimp only; push_cast; grind
+    unfold dot interpolate_linearly cadd smul size2; dsimp only; push_cast; grind
   unfold CloseWithinEighthTurn; rw [ew, ed]; exact k
 
-theorem blend_zero (N : Nat) (A B : Rat × Rat) : blend N 0 A B = smul (N : Rat) A := by
-  unfold blend cadd smul; ext <;> simp <;> grind
+theorem interpolate_linearly_first_step (N : Nat) (A B : Rat × Rat) : interpolate_linearly N 0 A B = smul (N : Rat) A := by
+  unfold interpolate_linearly cadd smul; ext <;> simp <;> grind
 
-theorem blend_last (N : Nat) (A B : Rat × Rat) : blend N N A B = smul (N : Rat) B := by
-  unfold blend cadd smul; ext <;> simp <;> grind
+theorem interpolate_linearly_last_step (N : Nat) (A B : Rat × Rat) : interpolate_linearly N N A B = smul (N : Rat) B := by
+  unfold interpolate_linearly cadd smul; ext <;> simp <;> grind
 
 theorem reading_zoom {c : Rat} (hc : 0 < c) (f : Nat → Rat × Rat) : reading (fun i => smul c (f i)) = reading f := by
   funext i; unfold reading; exact oct_smul hc (f i)
 
-/-- **Rouché, Rouché's own bound, through the blend**: f within 90° of g at every sample (dot g f > 0, which
-    |f − g| < |g| gives), with enough frames and every frame of the straight blend a fine curve, turns as g does. -/
-theorem rouche_blend {n N : Nat} {f g : Nat → Rat × Rat} (hN : 0 < N)
-    (hF : ∀ j ≤ N, FineCurve n (fun i => blend N j (g i) (f i)))
+/-- **Rouché, Rouché's own bound, through linear interpolation**: f within 90° of g at every sample (dot g f > 0, which
+    |f − g| < |g| gives), with enough frames and every frame of the straight-line interpolation a fine curve, turns as g does. -/
+theorem rouche_through_linear_interpolation {n N : Nat} {f g : Nat → Rat × Rat} (hN : 0 < N)
+    (hF : ∀ j ≤ N, FineCurve n (fun i => interpolate_linearly N j (g i) (f i)))
     (hd : ∀ i < n, 0 < dot (g i) (f i)) (hR : ∀ i < n, Room N (g i) (f i)) :
     turnSum 8 n (reading f) = turnSum 8 n (reading g) := by
-  have k := rouche_frames (fun j i => blend N j (g i) (f i)) N hF (fun j hj i hi => blend_near hj (hd i hi) (hR i hi))
+  have k := rouche_frames (fun j i => interpolate_linearly N j (g i) (f i)) N hF (fun j hj i hi => yield_neighbouring_interpolation_steps_within_eighth_turn hj (hd i hi) (hR i hi))
   have hc : (0 : Rat) < N := by exact_mod_cast hN
-  have e1 : reading (fun i => blend N N (g i) (f i)) = reading f := by
-    simp only [blend_last]; exact reading_zoom hc f
-  have e0 : reading (fun i => blend N 0 (g i) (f i)) = reading g := by
-    simp only [blend_zero]; exact reading_zoom hc g
+  have e1 : reading (fun i => interpolate_linearly N N (g i) (f i)) = reading f := by
+    simp only [interpolate_linearly_last_step]; exact reading_zoom hc f
+  have e0 : reading (fun i => interpolate_linearly N 0 (g i) (f i)) = reading g := by
+    simp only [interpolate_linearly_first_step]; exact reading_zoom hc g
   rw [e1, e0] at k; exact k
 
 /-- **yield turn count of constant loop equal zero**: a curve standing still turns zero times.
@@ -393,12 +400,12 @@ theorem cached_sq64_and_far_point_within_90 : ∀ i < 64, 0 < dot (sq64 i) (far 
 /-- Cached: eight frames give room enough between the square and its shift at every sample. -/
 theorem cached_sq64_and_far_have_room_in_8_frames : ∀ i < 64, Room 8 (sq64 i) (far i) := by decide +kernel
 /-- Cached: every one of the nine frames from the square to its shift is sampled finely enough. -/
-theorem cached_sq64_to_far_frames_sampled_finely : ∀ j ≤ 8, FineCurve 64 (fun i => blend 8 j (sq64 i) (far i)) := by
+theorem cached_sq64_to_far_frames_sampled_finely : ∀ j ≤ 8, FineCurve 64 (fun i => interpolate_linearly 8 j (sq64 i) (far i)) := by
   decide +kernel
 /-- The square shifted by (3/2, 0) turns once, read off the square through Rouché's own bound. Here the 45° form
     does not apply: at (−2, 0) the leash's size², 9/4, is more than half the square's, 4. -/
 example : turnSum 8 64 (reading far) = 8 := by
-  rw [rouche_blend (N := 8) (g := sq64) (by decide) cached_sq64_to_far_frames_sampled_finely
+  rw [rouche_through_linear_interpolation (N := 8) (g := sq64) (by decide) cached_sq64_to_far_frames_sampled_finely
     cached_sq64_and_far_point_within_90 cached_sq64_and_far_have_room_in_8_frames]
   exact cached_sq64_turns_once
 end Moves.Rouche

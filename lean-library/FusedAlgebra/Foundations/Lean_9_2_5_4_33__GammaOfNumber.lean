@@ -343,20 +343,16 @@ theorem zero_le_area_of_nonneg {a b : Rat} (B : BoxHeights a b) (h0 : ∀ t ht, 
 theorem rising_falling_area_nonneg {a b : Rat} (R : RisingFalling a b) : ofRat 0 ≤ R.toBoxHeights.area :=
   zero_le_area_of_nonneg _ fun t ht => zero_le_mul (R.rising_nonneg t ht) (R.falling_nonneg t ht)
 
-/-- **yield rising falling area at most corner box** (candidate move, query level).
-
-    Layman's: a hill made of a rising part times a falling part never pokes above one box: the rising part at its
-    highest (the right end) times the falling part at its highest (the left end), as wide as the interval.
-
-    Formal: for R : RisingFalling a b with rising part at b at most r and falling part at a at most f,
-    the area of R is at most r · f · (b − a). Familiar name: bounding an integral by its sup times the length.
-    Mathlib: `intervalIntegral.integral_mono_on` with `intervalIntegral.integral_const`. -/
-theorem yield_rising_falling_area_at_most_corner_box {a b : Rat} (R : RisingFalling a b) {r f : Rat}
+/-- The area of a rising-times-falling height is at most its corner box, r · f · (b − a), read off the field
+    `RisingFalling.height_at_most_corner` (was the move yield rising falling area at most corner box, dropped in
+    Brennan's move review, Dec 14, 2026: the corner height is now a field). Familiar name: bounding an integral by
+    its sup times the length. Mathlib: `intervalIntegral.integral_mono_on` with `intervalIntegral.integral_const`. -/
+theorem rising_falling_area_at_most_corner_box {a b : Rat} (R : RisingFalling a b) {r f : Rat}
     (hr : R.rising b ⟨R.le, Rat.le_refl⟩ ≤ ofRat r) (hf : R.falling a ⟨Rat.le_refl, R.le⟩ ≤ ofRat f) :
     R.toBoxHeights.area ≤ ofRat (r * f * (b - a)) :=
-  area_le_one_box _ fun t ht => le_of_equal_le (equal_refl _) (mul_ofRat_equal r f)
-    (bracket_mul_le_mul_of_nonneg (R.rising_nonneg t ht) (R.falling_nonneg t ht)
-      (le_trans (R.rises t b ht _ ht.2) hr) (le_trans (R.falls a t _ ht ht.1) hf))
+  area_le_one_box _ fun t ht => le_trans (R.height_at_most_corner t ht)
+    (le_of_equal_le (equal_refl _) (mul_ofRat_equal r f)
+      (bracket_mul_le_mul_of_nonneg (R.rising_nonneg _ _) (R.falling_nonneg _ _) hr hf))
 
 /-! ## Signs and small facts -/
 
@@ -445,7 +441,7 @@ theorem innerEnd_succ_le (j : Nat) : innerEnd (j + 1) ≤ innerEnd j := by
 theorem inner_shell_le (S : Bracket) (hS : ofRat 0 ≤ S) {σ : Rat} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ S) (k : Nat)
     (hk : 1 ≤ k) (hx : 0 < ((2:Rat) ^ (k + 1))⁻¹) (hxy : ((2:Rat) ^ (k + 1))⁻¹ ≤ ((2:Rat) ^ k)⁻¹) :
     gammaPiece S hS hx hxy ≤ ofRat (32 * (σ * σ)⁻¹ * ((k:Rat)⁻¹ - ((k:Rat) + 1)⁻¹)) := by
-  refine le_trans (yield_rising_falling_area_at_most_corner_box (gammaShape S hS hx hxy)
+  refine le_trans (rising_falling_area_at_most_corner_box (gammaShape S hS hx hxy)
     (pow_inv_two_pow_le S hS hσ0 hσ k hk _) (fallingPart_le hx)) (fun _ => ?_)
   show _ ≤ _
   have hw := two_pow_pos k
@@ -524,7 +520,7 @@ theorem far_piece_le (S : Bracket) (hS : ofRat 0 ≤ S) {K : Nat} (hK : S ≤ of
     gammaPiece S hS hu0 hle ≤ ofRat ((2:Rat) ^ (K + 1) * (fact (K + 2) : Rat) * (u⁻¹ - (u + 1)⁻¹)) := by
   have hF : (0:Rat) < (fact (K + 2) : Rat) := by exact_mod_cast fact_pos (K + 2)
   have hr := pow_le_whole_of_one_le S hK (lt_le_trans hu0 hle) (show 1 ≤ u + 1 by grind)
-  refine le_trans (yield_rising_falling_area_at_most_corner_box (gammaShape S hS hu0 hle) (r := (u + 1) ^ K) hr
+  refine le_trans (rising_falling_area_at_most_corner_box (gammaShape S hS hu0 hle) (r := (u + 1) ^ K) hr
     (fallingPart_le_inv_expTerm hu0 (K + 2))) (fun _ => ?_)
   show _ ≤ _
   simp only [ofRat]
@@ -610,7 +606,7 @@ theorem farConst_nonneg (K : Nat) : 0 ≤ farConst K := by
 
 /-- A piece of no width holds no area. -/
 theorem zero_width_area_le_zero {a : Rat} (R : RisingFalling a a) : R.toBoxHeights.area ≤ ofRat 0 :=
-  le_trans (yield_rising_falling_area_at_most_corner_box R (r := (R.rising a ⟨R.le, Rat.le_refl⟩).hi 0)
+  le_trans (rising_falling_area_at_most_corner_box R (r := (R.rising a ⟨R.le, Rat.le_refl⟩).hi 0)
       (f := (R.falling a ⟨Rat.le_refl, R.le⟩).hi 0) (fun n => lo_le_hi_any _ n 0) (fun n => lo_le_hi_any _ n 0))
     (fun _ => by simp only [ofRat]; grind)
 

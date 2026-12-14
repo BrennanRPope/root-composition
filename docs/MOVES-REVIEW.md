@@ -137,10 +137,10 @@ with its old name.
 | descent, descent_pos, descent along well-founded order | merged: **yield property holds nowhere by descent along well-founded order** (settings: whole numbers, positive whole numbers) | applied (landing 2) |
 | yield within 45 + dot_pos_of_leash | merged: **yield closeness within turn fraction by squared gap bound** (settings: quarter turn, eighth turn) | applied (landing 2) |
 | yield bound by discriminant (and its above and stretch forms) | merged: **yield discriminant sign of quadratic** (settings: has a root, never negative, on the stretches of a composition) | applied (landing 2) |
-| turn | dropped; its proofs use composition directly | landing 3 |
-| no_twist | dropped as a move; kept in the docs as an example of regroup and swap | landing 3 |
-| blend | split: the definition **interpolate linearly** and **yield neighbouring interpolation steps within eighth turn** | landing 3 |
-| yield rising falling area at most corner box | dropped; the corner height becomes a field of `RisingFalling`, read by its uses | landing 3 |
+| turn | dropped; its proofs use composition directly | applied (landing 3) |
+| no_twist | dropped as a move; kept in the docs as an example of regroup and swap | applied (landing 3) |
+| blend | split: the definition **interpolate linearly** and **yield neighbouring interpolation steps within eighth turn** | applied (landing 3) |
+| yield rising falling area at most corner box | dropped; the corner height becomes a field of `RisingFalling`, read by its uses | applied (landing 3) |
 | yield power times exp area by parts | generalized to **yield area by parts** (any rising curve times any falling curve; t^s times e^(−t) a named setting) | landing 4 |
 | power substitution | generalized to the substitution t = u^q for any curve; the Gamma version becomes a use | landing 5 |
 

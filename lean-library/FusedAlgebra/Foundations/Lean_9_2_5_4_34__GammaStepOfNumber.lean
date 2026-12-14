@@ -188,7 +188,7 @@ theorem exp_drop_le {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) : exp (-x) ≤ ad
 /-- The area under a rising-times-falling height on [a, b] sits between two corner boxes:
 the low box uses the rising part's start and the falling part's end, the high box the
 rising part's end and the falling part's start. A two-sided form of
-`yield_rising_falling_area_at_most_corner_box`, kept as a helper so there is one move. -/
+`rising_falling_area_at_most_corner_box` (which reads the corner-height field). -/
 theorem rising_falling_area_between_corner_boxes {a b : Rat} (R : RisingFalling a b) :
     mul (mul (R.rising a ⟨Rat.le_refl, R.le⟩) (R.falling b ⟨R.le, Rat.le_refl⟩)) (ofRat (b - a)) ≤ R.toBoxHeights.area ∧
       R.toBoxHeights.area ≤ mul (mul (R.rising b ⟨R.le, Rat.le_refl⟩) (R.falling a ⟨Rat.le_refl, R.le⟩)) (ofRat (b - a)) := by
@@ -203,7 +203,7 @@ theorem rising_falling_area_between_corner_boxes {a b : Rat} (R : RisingFalling 
       simpa only [pieceSum, Rat.add_zero] using this
   · exact le_of_holds_above (fun m => (R.rising b ⟨R.le, Rat.le_refl⟩).hi m * (R.falling a ⟨Rat.le_refl, R.le⟩).hi m * (b - a))
       (fun m => mul_holds (mul_holds (holds_hi' _ m) (holds_hi' _ m)) (ofRat_holds _ m))
-      (fun m => yield_rising_falling_area_at_most_corner_box R (RisingFalling.le_ofRat_hi _ m) (RisingFalling.le_ofRat_hi _ m))
+      (fun m => rising_falling_area_at_most_corner_box R (RisingFalling.le_ofRat_hi _ m) (RisingFalling.le_ofRat_hi _ m))
 
 /-! ## The by-parts gap on one piece, as plain algebra -/
 
