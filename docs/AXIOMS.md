@@ -11,7 +11,8 @@ Every change to the axioms or the core results, with what it fixed and what it b
 little too muddy." It uses two words instead:
 
 - **Axioms:** the starting assumptions, taken as true without proof (section 1). The first is the operation
-  a ∘ₖ b = a + b + k·ab, which older pages call "the operation"; the others are local frames (each point's clock and
+  a ∘ₖ b = a + b + k·ab, which older pages call "the operation" and which since Dec 14, 2026 is a
+  chain of three single-purpose parts on finite counts (axioms 1a to 1c); the others are local frames (each point's clock and
   rulers), their tendency to agree, and two flagged patches (turns at a cell are multiplications by its values, axiom 6, a frame's tick included; two cells combine as a product, axiom 7). Two more patches were retired: long threads (axiom 4) on Dec 2, since it follows
   from axioms 6 and 7 (C95, C98), and the log reading its last x entries (axiom 5) on Dec 4, folded into axiom 6 (C113).
 - **Core results:** the main path from the axioms to what we observe (section 2). A core result proved in Lean
@@ -34,8 +35,43 @@ Redraw with `python3 docs/axioms/axioms_map.py` and `python3 docs/axioms/axioms_
 
 ## 1. The axioms
 
-**Axiom 1, the operation: a ∘ₖ b = a + b + k·a·b**, with the lift **1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b)**: the slopes m = 1 + k·a multiply.
-The element a on dial k is the line y = mx + b with m = 1 + k·a and b = a (C05).
+**Axiom 1, the operation: three single-purpose parts on counts** (split Dec 14, 2026, on Brennan's word; he reviewed it on a
+branch and said "Merge it"). His rules for axioms, Dec 14 call: "as little assumed as possible", "based on our
+finite ... work ... as opposed to anything that requires continuous numbers", and "I want single purpose axioms just
+like single purpose functions ... that can be composed with other axioms"; a chain that is often used may stay
+together when its links are easy to see. Axiom 1 is now such a chain of three links, and "the operation" is the name
+of the whole chain, so pages that cite axiom 1 still mean the same thing.
+
+<p align="center"><img src="axioms/axiom1_picks.png" width="80%" alt="A grid of (1 + a) by (1 + b) cells with the 'pick nothing' corner taken away: a row of picks from A only, a column of picks from B only, and a block of one-of-each picks, doubled at dial 2"></p>
+
+- **Axiom 1a, collections:** things come in finite collections, counted by whole numbers.
+- **Axiom 1b, combining:** two collections combine by picking one from the first, one from the second, or one from
+  each.
+- **Axiom 1c, kinds of pairing:** a one-from-each pick comes in one of k kinds (k a whole number; k = 0 is no
+  pairing at all).
+
+**What the chain gives (proved, core Lean, on finite lists):** counting the picks gives **a ∘ₖ b = a + b + k·a·b**,
+complete and with no repeats (`SetsFromOperation.allTheseK_length`, `allTheseK_complete`, `allTheseK_nodup`). The
+lift **1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b)** is the grid in the picture: add a "pick nothing" to each collection, take
+the (1 + a) by (1 + b) grid, and remove the corner where nothing is picked from either (`CircleOp.circ_lift'`); dial k is
+dial 1 on k copies (`unitsIso`, `circK_scale`), and the one-of-each block alone is the Cartesian product
+(`product_is_dial_gap`, C117). The element a on dial k is the line y = mx + b with m = 1 + k·a and b = a (C05): a
+reading, not a further assumption.
+
+**What is no longer assumed here, and where it comes from instead:**
+- *Signed numbers and fractions* are built from counts (differences and ratios; Lean's `Int` and `Rat` are definitions,
+  not axioms). The rule uses only adding and multiplying, so it carries over unchanged: casting counts to integers and
+  integers to fractions keeps the operation, and a fractional dial p/q is a count with a unit of q,
+  q·(a ∘_{p/q} b) = q·a + q·b + p·a·b (`SetsFromOperation.circK_natCast_int`, `circK_intCast_rat`,
+  `fraction_dial_is_count`; built in core Lean, Dec 14, 2026).
+- *Negative dials* are unions inside a finite universe of N cells, dial −1/N (heading 2.4; Mathlib build).
+- *Complex values, quaternions and the other levels* are picked by the problem's moves and built as pairs of fractions
+  (core result 2.3, C115; FractionCore's turns). The levels list below is what the chain runs on once they are built.
+- *Order mattering* (quaternions, matrices, lines on different dials) is a property of those built levels, by exactly
+  k·(ab − ba); counting alone is order-free (A × B and B × A are the same size).
+
+*Before (Nov 2026 to Dec 14, 2026):* **a ∘ₖ b = a + b + k·a·b** was itself the axiom, on values of any level, with
+"k is a number"; since Dec 8 its values had fraction parts. It assumed adding and multiplying on every level at once.
 
 - **Axioms 2 and 3, local frames that tend to agree** (local clocks added Dec 1, 2026, 20:08, widened to frames at 22:05,
   both on Brennan's yes). His words: "let's move it
@@ -190,10 +226,10 @@ The element a on dial k is the line y = mx + b with m = 1 + k·a and b = a (C05)
   (mod 5 a polynomial impostor survives), and no log (a log lets the tear back in); and it fails for infinite cells
   ([3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md), C108;
   [4.4.29.32.1](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/README.md)).
-- **Assumptions:** k is a number (the dial). Values a, b can be any of the levels below, with fraction parts (real numbers enter only as limits of fractions, Dec 8). Each point has its own clock,
+- **Assumptions:** finite collections, combined by picking from one, the other or both, with k kinds of pairing (axioms 1a to 1c; k a whole number, fractional and negative dials built from counts as above). Values on the other levels are built, with fraction parts (real numbers enter only as limits of fractions, Dec 8). Each point has its own clock,
   and its own rulers, synced as one frame, whose own zero covers its state of motion; frames tend to agree with their neighbours; turns at a cell are multiplications by its values, which follows from each point's own zero, turn and size both, and a frame's tick is one of them, reading its last two entries (axiom 6, flagged for the tick, which rests on a pull being a meeting with the neighbours; axiom 5 folded in Dec 4); two cells combine as a product, which follows from every record being a value with one zero and meetings that group and whose placements keep each value (axiom 7, flagged for the last two and for three or more cells). Complex values and the number of dimensions follow (C82). Nothing else is assumed: no length unit, no time direction, no
   shared clock.
-- **Levels it runs on, unchanged** ([0.4.4](../topics/0__trunk/0_4_4__operation-at-levels/README.md), C23): fractions (real
+- **Levels it runs on once they are built** ([0.4.4](../topics/0__trunk/0_4_4__operation-at-levels/README.md), C23): fractions (real
   numbers as their limit), complex numbers, **quaternions**, matrices and tensors. On quaternions and matrices order matters, by exactly
   k·(ab − ba). The half turn (spin ½) falls out at the quaternion and 2×2 levels. Octonions keep only grouping two at a
   time, because the quaternions under them don't commute; sedenions lose that too (C124). *Today's lesson:* the quaternion level was already in the axioms (Brennan's catch, Dec 1),
