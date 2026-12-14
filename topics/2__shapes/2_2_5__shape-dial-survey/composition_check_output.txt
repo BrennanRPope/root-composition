@@ -1,0 +1,53 @@
+Q1  one composition = one averaging (exact Beta step, 300-digit balls)
+    step ratio gap 0.0e+00; G_0 = sin(s)/s at p = 1.25, 1.5, 3, 7.5: gap 0.0e+00  -> PASS
+Q2  Polya-Schur: step down is a multiplier sequence, step up is not
+    beta =  0.75: Phi_beta has 18 zeros in |x| < 60, 0 real; nearest 0.651 -5.904i
+    beta =   1.0: Phi_beta has 18 zeros in |x| < 60, 0 real; nearest 0.000 -6.283i
+    beta =  1.25: Phi_beta has 18 zeros in |x| < 60, 0 real; nearest -0.579 -6.618i
+    beta =   2.0: Phi_beta has 18 zeros in |x| < 60, 0 real; nearest -2.089 -7.461i
+    beta =  2.75: Phi_beta has 18 zeros in |x| < 60, 0 real; nearest -3.419 -8.157i
+    beta =   4.0: Phi_beta has 16 zeros in |x| < 60, 0 real; nearest -5.439 -9.129i
+    beta =   6.5: Phi_beta has 16 zeros in |x| < 60, 0 real; nearest -9.118 -10.691i
+    beta =  10.0: Phi_beta has 14 zeros in |x| < 60, 0 real; nearest -13.884 -12.429i
+    (1 + x)^12 with step-up weights has non-real roots: [12, 12, 12] (beta = 1, 2, 5.5)
+    step down (x + beta) e^x identity exact: True  -> PASS
+Q3  each composition lowers the wave by one power of s; the centre term stays at s^-(p+1)
+    p = 3.0, a = 1: wave slope -2.006 (pred -2), centre slope -4.030 (pred -4.0), centre size -6.083 (pred -6.000)
+    p = 3.0, a = 2: wave slope -3.012 (pred -3), centre slope -4.031 (pred -4.0), centre size -12.128 (pred -12.000)
+    p = 3.0, a = 3: wave slope -4.020 (pred -4), centre slope -4.031 (pred -4.0), centre size -18.191 (pred -18.000)
+    p = 3.0, a = 4: wave slope -5.029 (pred -5), centre slope -4.031 (pred -4.0), centre size -24.255 (pred -24.000)
+    p = 3.0, a = 5: wave slope -6.039 (pred -6), centre slope -4.031 (pred -4.0), centre size -30.319 (pred -30.000)
+    p = 2.5, a = 1: wave slope -2.006 (pred -2), centre slope -3.524 (pred -3.5), centre size -2.370 (pred -2.350)
+    p = 2.5, a = 2: wave slope -3.012 (pred -3), centre slope -3.524 (pred -3.5), centre size -4.739 (pred -4.700)
+    p = 2.5, a = 3: wave slope -4.020 (pred -4), centre slope -3.525 (pred -3.5), centre size -7.110 (pred -7.050)
+    p = 2.5, a = 4: wave slope -5.031 (pred -5), centre slope -3.525 (pred -3.5), centre size -9.480 (pred -9.400)
+    p = 2.5, a = 5: wave slope -6.042 (pred -6), centre slope -3.525 (pred -3.5), centre size -11.851 (pred -11.750)
+    p = 4.0, a = 1: wave slope -2.006 (pred -2), no centre term: |mean|/amplitude <= 4.5e-07
+    p = 4.0, a = 2: wave slope -3.012 (pred -3), no centre term: |mean|/amplitude <= 6.5e-07
+    p = 4.0, a = 3: wave slope -4.018 (pred -4), no centre term: |mean|/amplitude <= 9.2e-07
+    p = 4.0, a = 4: wave slope -5.024 (pred -5), no centre term: |mean|/amplitude <= 1.3e-06
+    p = 4.0, a = 5: wave slope -6.030 (pred -6), no centre term: |mean|/amplitude <= 2.1e-06
+    -> PASS
+Q4  the cutoff sits at a = p, not at a whole number of compositions
+    p = 1.25: at a = p - 0.02 off-line zeros in |s| < 100: 0; first break in |s| < 50, 100, 150: a = 1.29, a = 1.28, a = 1.28; two-part picture predicts 1.28, 1.28, 1.28
+    p = 1.5: at a = p - 0.02 off-line zeros in |s| < 100: 0; first break in |s| < 50, 100, 150: a = 1.67, a = 1.64, a = 1.63; two-part picture predicts 1.66, 1.63, 1.62
+    p = 1.75: at a = p - 0.02 off-line zeros in |s| < 100: 0; first break in |s| < 50, 100, 150: a = 2.23, a = 2.13, a = 2.10; two-part picture predicts 2.22, 2.13, 2.09
+    p = 2.5: at a = p - 0.02 off-line zeros in |s| < 100: 0; first break in |s| < 50, 100, 150: a = 3.36, a = 3.12, a = 3.03; two-part picture predicts 3.31, 3.10, 3.03
+    p = 3.0: at a = p - 0.02 off-line zeros in |s| < 100: 0; first break in |s| < 50, 100, 150: a = 4.40, a = 3.93, a = 3.78; two-part picture predicts 4.32, 3.91, 3.77
+    even p, far past a = p: p = 2, a = 4.5: 0 off, p = 2, a = 7.0: 0 off, p = 4, a = 7.0: 0 off, p = 4, a = 9.5: 0 off
+    -> PASS
+Q5  one composition can take real zeros off the line (p = 1.5: a = 1 -> 2; p = 3: a = 3.5 -> 4.5)
+    p = 1.5: off-line zeros 0 of 31 -> 30 of 30; p = 3: 0 of 30 -> 18 of 29  -> PASS
+Q6  Cayley-Dickson doubling against the operation (exact fractions)
+    real         ordered True   commute True   group True   alternative True   sizes multiply True 
+    complex      ordered False  commute True   group True   alternative True   sizes multiply True 
+    quaternions  ordered False  commute False  group True   alternative True   sizes multiply True 
+    octonions    ordered False  commute False  group False  alternative True   sizes multiply True 
+    sedenions    ordered False  commute False  group False  alternative False  sizes multiply False
+    sedenion zero divisor (e1 + e10)(e4 - e15) = 0
+    lift 1 + k(x o y) = (1 + kx)(1 + ky) at every level, k = 1, -2, 1/3: True
+    side-by-side o_k (k = 1, 2, -1/2, 5/3) always has values that compose onto the wall: True; it is the split doubling: True; the usual doubling (complex) has none: True
+    powers of one element group and commute on octonions and sedenions: True  -> PASS
+Q7  polish: Newton on the series for off-line zeros; G against scipy quadrature
+    Newton moves at most 0.0e+00; series vs quadrature gap 9.3e-16  -> PASS
+7 of 7 pass (476 s)
