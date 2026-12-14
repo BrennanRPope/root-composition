@@ -114,6 +114,7 @@ the facts about e are stated about the number itself.
 - **e and t to the power of a number, done Dec 14, 2026** on [9.2.5.4.30](9_2_5_4_30__power-of-a-number/README.md): e^X for any number X, and t^s = e^(s·log t) for any number s, with t^0 = 1 and t^(s + r) = t^s·t^r. Next: e^(log t) = t, then Γ's integral for any s.
 - **log as the area under 1/x, done Dec 14, 2026** on [9.2.5.4.31](9_2_5_4_31__area-log/README.md): the area under 1/x from a to b equals log b − log a, so the area log and the series log are one log; scaling the x-axis keeps the area, which gives log(xy) = log x + log y. Brennan: "The more geometric proofs, the better." Next: e^(log t) = t.
 - **e^(log t) = t, done Dec 14, 2026** on [9.2.5.4.32](9_2_5_4_32__exp-of-log/README.md): the area under 1/x sits between an inner and an outer box, e sits above its tangent line, and a telescope along [1, t] closes e^(log t) onto t for every fraction t > 0, so t^1 = t. Next: Γ's integral for any s.
+- **Γ(s) for every number s, done Dec 14, 2026** on [9.2.5.4.33](9_2_5_4_33__gamma-of-number/README.md): the height is t^s (rising) times e^(−t)/t (falling), one shape for every s with no split at s = 1; halving shells near 0 and unit pieces far out telescope, so the area out to both ends settles. It does not depend on σ, and Γ(1) = 1. Candidate moves yield area over joined intervals equal sum of areas and yield rising falling area at most corner box. Next: Γ(s + 1) = s·Γ(s) for every s.
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions

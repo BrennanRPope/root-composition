@@ -549,6 +549,7 @@ code	status	path	title	also_at	fit
 9.2.5.4.30	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_30__power-of-a-number	e and t to the power of a number: e^X for any number X, t^s = e^(s·log t), t^(s+r) = t^s·t^r		
 9.2.5.4.31	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_31__area-log	log as the area under 1/x: equals the series log, scaling leaves it unchanged, log(xy) = log x + log y		
 9.2.5.4.32	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_32__exp-of-log	e^(log t) = t for every fraction t > 0 by boxes under 1/x and a telescope; t^1 = t		
+9.2.5.4.33	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_33__gamma-of-number	Γ(s) for every number s > 0: one rising-times-falling shape, halving shells near 0, unit pieces far out		
 9.2.5.5	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_5__lean-wrappers	Lean wrappers: the six most-called Lean facts in the proof language (signs of products, order under multiplying, inverses, powers) under RCL names, merged by setting		
 9.3.1	O	topics/9__reviews/9_3_1__known-vs-new	already known vs new here, a running tally (Nov 28): 65 known, 31 new here, 31 unsure (127 items). What		
 9.3.2	O	topics/9__reviews/9_3_2__closed-leads-revisit	Closed leads, re-judged with the fuller theory		

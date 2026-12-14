@@ -66,6 +66,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity
 import FusedAlgebra.Foundations.Lean_9_2_5_3_16__GolfDyadicDial
 import FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog
 import FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog
+import FusedAlgebra.Foundations.Lean_9_2_5_4_33__GammaOfNumber
 
 namespace Moves.Examples
 
@@ -540,5 +541,15 @@ example := Moves.Limits.ExpOfLog.yield_log_rise_between_inner_and_outer_boxes (a
 -- e undoes log at 3.
 example : Moves.Limits.PowerOfNumber.expOfNumber (Moves.Limits.log 3 (by decide +kernel)) ≈ Moves.Limits.Bracket.ofRat 3 :=
   Moves.Limits.ExpOfLog.yield_exp_of_log_equal_fraction (by decide +kernel)
+
+-- move: yield area over joined intervals equal sum of areas | query | candidate | Moves.Limits.GammaOfNumber.yield_area_over_joined_intervals_equal_sum_of_areas
+-- (used on page 9.2.5.4.33: Γ's area on [1, 3] is its area on [1, 2] plus its area on [2, 3], here at s = 1)
+example := Moves.Limits.GammaOfNumber.gammaPiece_join (Moves.Limits.Bracket.ofRat 1) (fun _ => (by decide : (0 : Rat) ≤ 1))
+  (a := 1) (b := 2) (c := 3) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+-- move: yield rising falling area at most corner box | query | candidate | Moves.Limits.GammaOfNumber.yield_rising_falling_area_at_most_corner_box
+-- The flat height 1 on [0, 1] (rising 1 times falling 1) sits under the box 1 · 1 · 1.
+example : Moves.Limits.BoxAreas.flatOne.toBoxHeights.area ≤ Moves.Limits.Bracket.ofRat (1 * 1 * (1 - 0)) :=
+  Moves.Limits.GammaOfNumber.yield_rising_falling_area_at_most_corner_box _ (fun _ => Rat.le_refl) (fun _ => Rat.le_refl)
 
 end Moves.Examples
