@@ -97,6 +97,7 @@ import FusedAlgebra.Topics.Lean_0_3_1__E
 import FusedAlgebra.Topics.Lean_8_4_1__Finance
 import FusedAlgebra.Topics.Lean_0_3_3__FusedConstants
 import FusedAlgebra.Topics.Lean_0_2_2__FractionalRungs
+import FusedAlgebra.Topics.Lean_0_2_2_1__EveryHeightWalk
 import FusedAlgebra.Topics.Lean_0_3_6__Infinities
 import FusedAlgebra.Topics.Lean_7_5_4__InformationTheory
 import FusedAlgebra.Topics.Lean_0_4_1__Landscape
