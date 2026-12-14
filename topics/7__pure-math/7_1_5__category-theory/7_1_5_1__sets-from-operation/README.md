@@ -76,6 +76,10 @@ What looks new, if anything, is small: the product read as the dial gap, negativ
 
 Brennan's words: "the sets with properties actually might be a really important idea", "we just need to handle the slipperiness... go to the work and actually handle it", and "relational algebra might have fixed a lot of it". Page [7.1.5.1.1](7_1_5_1_1__properties-log/README.md) does it: in the append-only log a property may only test entries already written, and then Russell's paradox goes away (nothing contains itself, no set of everything), extensional equality divides entries into sets, and relational division returns a product's factor, all in Lean. Known math (the iterative picture, type theory, Codd), read through the log. Its miss matches this page's: a whole-number log builds only finite sets.
 
+## Round 3: axiom 1 rests on these counts (Dec 14, 2026, on a branch for review)
+
+Brennan asked for axioms that assume as little as possible, rest on finite work and do one job each. The tagged count here became the ground of axiom 1: finite collections (1a), combined by picking from one, the other or both (1b), with k kinds of pairing (1c); see [docs/AXIOMS.md](../../../../docs/AXIOMS.md) section 1. Section 6 of the Lean file adds the bridge from counts to signed numbers and fractions: casting counts to integers and integers to fractions keeps the operation (`circK_natCast_int`, `circK_intCast_rat`), and a fractional dial p/q is a count with a unit of q, q·(a ∘_{p/q} b) = q·a + q·b + p·a·b (`fraction_dial_is_count`). Written on the branch; waiting on a Lean build. Known math (casts are ring maps); the reading as axiom 1's bridge is ours.
+
 ## Assumptions
 
 - Finite sets throughout, except `op_infinite`, which works in ZFC (Mathlib's cardinals use choice), and `measure_union_indep`, which works in any finite measure space with B measurable.
@@ -95,7 +99,7 @@ Brennan's words: "the sets with properties actually might be a really important 
 
 ## Lean
 
-- Core Lean: [Lean_7_1_5_1__SetsFromOperation.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_7_1_5_1__SetsFromOperation.lean) (tagged counts, product as dial gap, units, power sets, division).
+- Core Lean: [Lean_7_1_5_1__SetsFromOperation.lean](../../../../lean-library/FusedAlgebra/Topics/Lean_7_1_5_1__SetsFromOperation.lean) (tagged counts, product as dial gap, units, power sets, division, and from Dec 14 the bridge from counts to integers and fractions).
 - Mathlib: [SetsFromOperation.lean](../../../../lean-library-mathlib/FusedAlgebra/Topics/SetsFromOperation.lean) (the same with Fintype, unions in a universe, the union miss, the overlap dial and the three-set miss, infinite sizes counted and measured, the tensor tie).
 
 ## Sources

@@ -254,4 +254,37 @@ def pickLabel (t : Option (These α β)) : Option β := label (toPair t)
 theorem pickLabel_both (a : α) (b : β) : pickLabel (some (These.both a b)) = some b := rfl
 theorem pickLabel_this (a : α) : pickLabel (some (These.this a) : Option (These α β)) = none := rfl
 
+/-! ## 6. From counts to signed numbers and fractions (axiom 1 on counts, Dec 14, 2026)
+
+  Axiom 1 is stated on counts: finite collections (1a), combined by picking from one, the other or both (1b), with
+  k kinds of pairing (1c); `allTheseK_length` gives the count a ◯[k] b. These show the same rule carries over to
+  differences of counts and to fractions with nothing new assumed: casting counts to integers, and integers to
+  fractions, keeps the operation, and a fractional dial p/q is a count with a unit of q. Known math (casts are ring
+  maps); the reading as axiom 1's bridge is ours. -/
+
+/-- **Counts to integers keep the operation:** the count a ◯[k] b, read as an integer, is the operation on integers. -/
+theorem circK_natCast_int (k a b : Nat) :
+    ((circK k a b : Nat) : Int) = circK (k : Int) (a : Int) (b : Int) := by
+  first
+    | simp only [circK, Int.natCast_add, Int.natCast_mul]
+    | (unfold circK; push_cast; rfl)
+    | simp [circK]
+
+/-- **Integers to fractions keep the operation.** -/
+theorem circK_intCast_rat (k a b : Int) :
+    ((circK k a b : Int) : Rat) = circK (k : Rat) (a : Rat) (b : Rat) := by
+  first
+    | simp only [circK, Rat.intCast_add, Rat.intCast_mul]
+    | (unfold circK; push_cast; rfl)
+    | simp [circK]
+
+/-- **A fractional dial is a count with a unit:** q·(a ◯[p/q] b) = q·a + q·b + p·a·b, the picks of A and of B each
+    counted q times and the one-of-each picks in p kinds. -/
+theorem fraction_dial_is_count (p q a b : Nat) (hq : q ≠ 0) :
+    (q : Rat) * circK ((p : Rat) / q) a b = ((q * a + q * b + p * a * b : Nat) : Rat) := by
+  have hq' : (q : Rat) ≠ 0 := by
+    intro h; exact hq (by exact_mod_cast h)
+  simp only [circK, Rat.natCast_add, Rat.natCast_mul]
+  grind
+
 end SetsFromOperation
