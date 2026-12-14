@@ -88,11 +88,22 @@ Each line: what swapping in the height-s version means, whether it is real or a 
 
 ![survey leads](figures/f5_survey_leads.png)
 
+## In Root Composition Language (Lean, started Dec 14, 2026)
+
+Brennan asked for e_s at every height in RCL as one global argument. The walk is Lévy's: walk in n steps with L(y) = log(1 + y), shift by the height (g_s(y) = y/(1 − s·y/2), a shift by −s/2 on the 1/y ruler), walk back out with E(x) = e^x − 1.
+
+- **Proved so far (built on the Mac, Dec 14, 2026; no `sorry`):** [`Lean_0_2_2_1__EveryHeightWalk.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_0_2_2_1__EveryHeightWalk.lean). For any maps, the walk falls step by step once one step out after the shift sits below the shift (`yield_height_walk_falls_by_step_below_shift`), climbs in the mirror case, and is exact at height 0, so e_0 = 2 (`yield_height_walk_exact_at_height_zero`). Repeating a curve n times is core Lean's `Nat.repeat`; no new move.
+- **The one fact still to write in Lean:** for s > 0 the step inequality is "the ruler step 1/w − 1/(e^w − 1) grows as w grows", equivalently 2·sinh(w/2) ≥ w. It holds for every s and every start at once, and has a derivative-free proof: S(t) = sinh(t)/t has nonnegative coefficients, so S(d/2) ≤ S(b/2) ≤ S(a/2)·S(b/2) for 0 < a < b, d = b − a. Checked numerically: at n = 1000, 2.27092 ≤ e_½ ≤ 2.27114, and the walk sits about 0.113/n above e_½.
+- **Waiting on:** number-level exp and log (the t^s work), then the tail bound for the other side of the bracket (from 1/log(1 + y) ≥ 1/y + 2/5 on (0, 1]).
+- **Tried and dropped:** a cubic correction to g_s (right sign of the step, no clean global proof) and adding the log term to the ruler (the sign flips near s = 1/5, an arbitrary split).
+- **Assumptions:** the Lean theorems assume only that F keeps order and the step inequality; nothing about e or log yet.
+- **Known vs new:** the walk is Lévy's (1928), regular iteration is Szekeres (1958); the reduction of its monotonicity to 2·sinh(w/2) ≥ w and the sinh-product proof are ours as far as we know (unsure).
+
 ## Already known vs new here
 
 - **Already known:** regular iteration of e^x − 1 (Szekeres 1958, Écalle, Lévy 1928), divergence of the formal fractional iterates (Baker; Szekeres 1963), Julia's iterative logarithm and its divergent series (Erdős–Jabotinsky 1960), extended Fatou parametrizations, Tsallis q-logarithm and q-product (Tsallis 1988, Borges 2004), resurgence and renormalons.
 - **New here:** e_s = 1 + E^s(1) from the n-cube build and its 1/n error law; the hypernatural logarithm as a named family with bend −s, the composition law, and ln_s(XY) = (ln_s X) +⁽¹⁻ˢ⁾ (ln_s Y); applying the entire-in-s argument to e_s and its Taylor coefficients; the comparison with Tsallis; the survey readings (entropy family, running-coupling reading, 2π question, Poisson floor).
-- **Not done:** no Lean (the integer-height identities are already covered by `../lean/` and the e page); item 3 is unchecked.
+- **Not done:** the fractional-height Lean is under way (section above); the integer-height identities are already covered by `../lean/` and the e page; item 3 is unchecked.
 
 ## Files
 
