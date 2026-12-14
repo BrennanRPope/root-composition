@@ -127,7 +127,7 @@ section Cross
 variable {R : Type} [CommRing R]
 
 /-- The arrow of a line y = m·x + b is (m − 1, b): how far it is from y = x. -/
-def arrow (f : Aff R) : R × R := (f.m - 1, f.b)
+def arrow (f : Aff R) : R × R := (f.stretch - 1, f.b)
 
 /-- The cross product (2×2 determinant) of two arrows. -/
 def cross (u v : R × R) : R := u.1 * v.2 - v.1 * u.2
@@ -194,27 +194,27 @@ section CrossField
 variable {K : Type} [Field K]
 
 /-- The dial of a line that moves 0 is k = (m − 1)/b: the line is lawMap k b. -/
-theorem on_dial (f : Aff K) (hb : f.b ≠ 0) : f = lawMap ((f.m - 1) / f.b) f.b := by
+theorem on_dial (f : Aff K) (hb : f.b ≠ 0) : f = lawMap ((f.stretch - 1) / f.b) f.b := by
   have hi : f.b⁻¹ * f.b = 1 := by rw [CommSemiring.mul_comm]; exact yield_equal_one_from_product_with_inverse .second _ hb
   unfold lawMap; apply Aff.ext' <;> simp only
   rw [Field.div_eq_mul_inv]; grind
 
 /-- **Commute exactly when on one dial**: two lines that move 0 commute if and only if they have the same dial. -/
 theorem comm_iff_same_dial (f g : Aff K) (hf : f.b ≠ 0) (hg : g.b ≠ 0) :
-    Aff.comp f g = Aff.comp g f ↔ (f.m - 1) / f.b = (g.m - 1) / g.b := by
+    Aff.comp f g = Aff.comp g f ↔ (f.stretch - 1) / f.b = (g.stretch - 1) / g.b := by
   have hf' : f.b * f.b⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ hf
   have hg' : g.b * g.b⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ hg
   rw [is_commuting]; unfold cross arrow; simp only; rw [Field.div_eq_mul_inv, Field.div_eq_mul_inv]
   constructor
   · intro h
-    have e : (f.m - 1) * g.b = (g.m - 1) * f.b := by grind
-    calc (f.m - 1) * f.b⁻¹ = (f.m - 1) * g.b * (f.b⁻¹ * g.b⁻¹) := by grind
-      _ = (g.m - 1) * f.b * (f.b⁻¹ * g.b⁻¹) := by rw [e]
-      _ = (g.m - 1) * g.b⁻¹ := by grind
+    have e : (f.stretch - 1) * g.b = (g.stretch - 1) * f.b := by grind
+    calc (f.stretch - 1) * f.b⁻¹ = (f.stretch - 1) * g.b * (f.b⁻¹ * g.b⁻¹) := by grind
+      _ = (g.stretch - 1) * f.b * (f.b⁻¹ * g.b⁻¹) := by rw [e]
+      _ = (g.stretch - 1) * g.b⁻¹ := by grind
   · intro h
-    calc (f.m - 1) * g.b - (g.m - 1) * f.b
-        = ((f.m - 1) * f.b⁻¹) * (f.b * g.b) - (g.m - 1) * f.b := by grind
-      _ = ((g.m - 1) * g.b⁻¹) * (f.b * g.b) - (g.m - 1) * f.b := by rw [h]
+    calc (f.stretch - 1) * g.b - (g.stretch - 1) * f.b
+        = ((f.stretch - 1) * f.b⁻¹) * (f.b * g.b) - (g.stretch - 1) * f.b := by grind
+      _ = ((g.stretch - 1) * g.b⁻¹) * (f.b * g.b) - (g.stretch - 1) * f.b := by rw [h]
       _ = 0 := by grind
 
 end CrossField

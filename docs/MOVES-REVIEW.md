@@ -14,6 +14,11 @@ that call the move, named when there are five or fewer; **call sites** count eve
 count is a word count over the Lean files, so a proof with two lemmas that call a move counts twice (Russell, for one,
 has `russell_bool` and `russell_by_flip`).
 
+**Fields first (Brennan, Dec 14, 2026, call: "the design surface for the language now includes not only moves, but
+also fields").** Before a move is added, check whether it could be a field of a structure instead; a field already
+there is checked against the rest of the language. stretch became the field `Aff.stretch` on that rule ("Make it a
+field"), so it left the move list. Details on [9.2.5](../topics/9__reviews/9_2_5__proof-moves/README.md).
+
 ## Promoted since 1.0
 
 | Move | One sentence | Tiny example | Uses (real proofs) | Set | Reviewed |

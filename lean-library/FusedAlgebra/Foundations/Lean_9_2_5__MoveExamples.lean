@@ -78,7 +78,7 @@ example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := by b
 example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by by_slopes
 
 -- move: carry | both | tactic | carry
-example (k a b : Int) : stretch (view_as_line k (circK k a b)) = stretch (view_as_line k a) * stretch (view_as_line k b) := by carry
+example (k a b : Int) : (view_as_line k (circK k a b)).stretch = (view_as_line k a).stretch * (view_as_line k b).stretch := by carry
 
 -- move: moves_normalize | camera | tactic | moves_normalize
 example (a b : Int) : circ a b = circK 1 a b := by moves_normalize
@@ -91,8 +91,8 @@ example (r x y : Rat) (hr : 0 < r) (h : 0 < x) : 0 < (scale r (x, y)).1 := by se
 -- move: view as line | camera | move | Moves.view_as_line_compose, def:view_as_line
 example (k a b : Int) : view_as_line k (circK k a b) = view_as_line k a ⊚ view_as_line k b := view_as_line_compose k a b
 
--- move: stretch | query | move | Moves.stretch_view_as_line, Moves.stretch_comp, def:stretch
-example (k a b : Int) : stretch (view_as_line k a ⊚ view_as_line k b) = (1 + k * a) * (1 + k * b) := by
+-- stretch is the `Aff.stretch` field, not a move (Brennan, Dec 14, 2026: "Make it a field"); its lemmas stay:
+example (k a b : Int) : (view_as_line k a ⊚ view_as_line k b).stretch = (1 + k * a) * (1 + k * b) := by
   rw [stretch_comp, stretch_view_as_line, stretch_view_as_line]
 
 -- move: swap | camera | move | Moves.swap
@@ -102,7 +102,7 @@ example (k a b : Int) : view_as_line k a ⊚ view_as_line k b = view_as_line k b
 example (k a b : Int) (h : view_as_line k a = view_as_line k b) : a = b := by_lift h
 
 -- move: absorb | query | move | Moves.absorb
-example (k a b : Int) (h : stretch (view_as_line k a) = 0) : circK k a b = a := absorb h b
+example (k a b : Int) (h : (view_as_line k a).stretch = 0) : circK k a b = a := absorb h b
 
 -- move: stretch_compose | query | move | Moves.stretch_compose
 example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := stretch_compose k a b
@@ -153,7 +153,7 @@ example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 :=
 example (k a : Rat) (hk : k ≠ 0) : (view_as_line k a).apply (-1 / k) = -1 / k := yield_wall_fixed k a hk
 
 -- move: defer | camera | candidate | Moves.Borrowed.defer_solve, Moves.Borrowed.defer_compose, Moves.Borrowed.defer_reads, def:applyH, def:solveH
-example (f : Aff Int) (c : Int) : applyH f (solveH f c) = (f.m * c, f.m) := defer_solve f c
+example (f : Aff Int) (c : Int) : applyH f (solveH f c) = (f.stretch * c, f.stretch) := defer_solve f c
 
 -- move: yield composition monotone in both inputs | query | candidate | Moves.Borrowed.yield_composition_monotone_in_both_inputs, Moves.Borrowed.bracket
 example (k a₁ a₂ b₁ b₂ : Rat) (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
