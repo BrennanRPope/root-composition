@@ -88,22 +88,36 @@ renamed or merged by this section; every proposal waits for Brennan's word.
 
 **The short version.** The register holds **79 moves** now (90 on Dec 11). **41** were already checked on Dec 11, most
 of them under new names now (merged or renamed in his reviews and today's naming pass; the map is below). **38 are
-new.** Of the new ones, **24 are duplicates** (the same fact as a Mathlib lemma, proved here on our own
-bracket numbers), **10 are wrappers** (six of them the Lean veneers he approved on Dec 13) and **4 say more**.
-Seven new structures carry fields; one of them, the corner height of `RisingFalling`, replaced a move.
+new.** Of the new ones, **6 are wrappers** (the Lean veneers he approved on Dec 13, over core Lean's fraction lemmas),
+**28 are the same fact as a Mathlib lemma but stated on our own numbers** and **4 say more**. Seven new structures
+carry fields; one of them, the corner height of `RisingFalling`, replaced a move.
 
-Why the duplicates are different from Dec 11's. Almost all 24 come from the limits, areas and Γ work, which Brennan
-asked to build our own way ("if we can do our own more efficient derivation it may be worth it"; "Limits also might
-rely on real numbers"). Mathlib proves the same facts on its real numbers; core Lean has no Mathlib and no real
-numbers, so in this library the move is the only version. "Drop" for one of these would mean: stop calling it a move
-and keep the lemma under Mathlib's name, as was done for the 39 on Dec 12. Each new move's doc comment already names
-the Mathlib lemma under "Standard terms" (today's naming pass).
+**Correction (Dec 14, 2026, same evening).** The first version of this section marked the 28 as duplicates (24) and
+wrappers (4) and proposed dropping three of them as moves in favour of Mathlib's names: yield log of product equal sum
+of logs (`Real.log_mul`), yield exp of log of fraction equal same fraction (`Real.exp_log`) and yield equal nonnegative
+numbers by equal positive powers (`pow_left_inj₀`). Brennan caught it (call, relayed): "let's be careful about that
+because I thought log of a product, exp of log, and equal numbers from equal powers all had real numbers as
+dependencies." Checked: ours do not use real numbers. The log move is stated for fractions x, y > 0 with log the
+library's own series on brackets (`Lean_9_2_5_4_31__AreaLog.lean`); exp of log is stated for a fraction t > 0 and
+returns a bracket number (`Lean_9_2_5_4_32__ExpOfLog.lean`); equal powers is stated for bracket numbers x, y ≥ 0
+(`Lean_9_2_5_4_24__FractionPowers.lean`). It is Mathlib's versions that rest on real numbers: `Real.log_mul` and
+`Real.exp_log` are facts about ℝ, and `pow_left_inj₀` needs an ordered type with true equality, which our bracket
+numbers (equal up to ≈) are not. So taking Mathlib's name would swap a finite fact for a real-number one, which his
+finite rule (axioms resting "on our finite ... work ... as opposed to anything that requires continuous numbers")
+rules out. None of the three is a duplicate, and the three drop proposals are **withdrawn**. The same holds for every
+limits, areas and Γ move below, so they get their own mark, **our numbers**: the fact Mathlib proves on ℝ, proved here
+on bracket numbers, where Mathlib has no version. The Mathlib column names the real-number version, for the doc
+comments' "Standard terms" lines, not as a replacement.
+
+Why this is different from Dec 11. The limits, areas and Γ moves were built our own way at his ask ("if we can do our
+own more efficient derivation it may be worth it"; "Limits also might rely on real numbers"). In this library each
+one is the only version, and it is finite all the way down.
 
 ### New since Dec 11 (38)
 
 Uses are the register's count of real proofs that call the move.
 
-| Move | Mark | Lean or Mathlib name (checked) | Uses | Proposal | Why |
+| Move | Mark | Lean or Mathlib name (checked; for our numbers, Mathlib's real-number version) | Uses | Proposal | Why |
 |---|---|---|---|---|---|
 | yield product keeps sign above zero | wrapper | `Rat.mul_pos`, `Rat.mul_nonneg` (core Lean); Mathlib `mul_pos` | 155 | keep as veneer | Approved by him Dec 13. |
 | yield product monotone in one input | wrapper | `Rat.mul_le_mul_of_nonneg_left`, `_right` (core Lean); Mathlib `mul_le_mul_of_nonneg_left` | 141 | keep as veneer | Approved by him Dec 13. |
@@ -111,41 +125,41 @@ Uses are the register's count of real proofs that call the move.
 | view as power with one factor split off | wrapper | `Rat.pow_succ` (core Lean); `pow_succ` | 45 | keep as veneer | Approved by him Dec 13. |
 | yield equal one from product with inverse | wrapper | `Rat.inv_mul_cancel`, `Rat.mul_inv_cancel` (core Lean) | 54 | keep as veneer | Approved by him Dec 13. |
 | yield inverse keeps sign above zero | wrapper | `Rat.inv_pos` (core Lean); Mathlib `inv_pos`, `inv_nonneg` | 55 | keep as veneer | Approved by him Dec 13. |
-| yield equal by close points at every step | duplicate | `eq_of_forall_dist_le` (on ℝ) | 79 | keep as veneer | The equality test for our bracket numbers; Mathlib's real numbers get it from their construction. |
-| yield upper bound of limit by every lower bracket end | duplicate | `le_of_tendsto` | 19 | keep as veneer; **merge candidate** with the next | A limit keeps a bound. |
-| yield lower bound of limit by every upper bracket end | duplicate | `ge_of_tendsto` | 20 | keep as veneer; **merge candidate** with the one above | The same action from the other side (upper or lower as a setting), as is unimodal took peak and valley. |
-| yield lower bound by reverse triangle | duplicate | `abs_norm_sub_norm_le`, `norm_sub_norm_le` | 0 | keep as veneer | Built at his word ("Do the reverse triangle"); pairs with the triangle move kept as a veneer on Dec 12. |
-| yield equal area and sum of areas split at point | duplicate | `intervalIntegral.integral_add_adjacent_intervals` | 12 | keep as veneer | Only version in core Lean; Mathlib's name is long. |
-| yield area monotone in curve | duplicate | `intervalIntegral.integral_mono_on` | 6 | keep as veneer | Same. |
-| yield area equal by antiderivative | duplicate | `intervalIntegral.integral_eq_sub_of_hasDerivAt` | 10 | keep as veneer | The fundamental theorem of calculus; Mathlib's name reads worse. |
-| yield area to infinity equal by shrinking bound | duplicate | `MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto` | 7 | keep as veneer | Same. |
-| yield area to end within tail bound of area to infinity | duplicate | `MeasureTheory.intervalIntegral_tendsto_integral_Ioi` | 5 | keep as veneer | Mathlib states the limit; ours states the error bound. |
-| yield equal area of sum and sum of areas | duplicate | `intervalIntegral.integral_add` | 1 | keep as veneer | Same as split at point. |
-| yield equal area of scaled curve and scaled area | duplicate | `intervalIntegral.integral_const_mul` | 1 | keep as veneer | Same. |
-| yield equal area of number curve and box heights by pointwise equal heights | duplicate | `intervalIntegral.integral_congr` | 3 | keep as veneer | Same. |
-| yield area under reciprocal equal log rise | duplicate | `integral_inv_of_pos` | 2 | keep as veneer | The geometric reading of log he asked for ("The more geometric proofs, the better"). |
-| yield equal area under reciprocal by scaling both ends | duplicate | `intervalIntegral.integral_comp_mul_left` | 1 | keep as veneer | The picture behind log of a product. |
-| yield log of product equal sum of logs | duplicate | `Real.log_mul` | 2 | **drop as a move** (keep the lemma) | Mathlib's `log_mul` is short and says it. |
-| yield exp of log of fraction equal same fraction | duplicate | `Real.exp_log` | 1 | **drop as a move** (keep the lemma) | Mathlib's `exp_log` is short and says it. |
-| yield log rise between inner and outer box areas | duplicate | `Real.one_sub_inv_le_log_of_pos`, `Real.log_le_sub_one_of_pos` | 4 | keep as veneer | Kept as a shortcut in round 2; one step where Mathlib needs two. |
-| yield equal nonnegative numbers by equal positive powers | duplicate | `pow_left_inj₀` | 2 | **drop as a move** (keep the lemma) | Mathlib's name is clear. |
-| yield equal area by substitution | duplicate | `intervalIntegral.integral_comp_mul_deriv` | 3 | keep as veneer | Change of variables. |
-| yield area by parts | duplicate | `intervalIntegral.integral_mul_deriv_eq_deriv_mul` | 1 | keep as veneer | Integration by parts; Mathlib's name reads worse. |
-| yield equal iterated areas by swapping order | duplicate | `MeasureTheory.integral_integral_swap` | 2 | keep as veneer | Fubini's theorem, which the Γ(1/2)² = π proof needed. |
-| yield close antiderivative of product | duplicate | `HasDerivAt.mul` | 4 | keep as veneer | The product rule, stated with an error bound rather than a limit. |
-| yield close antiderivative along rising curve | duplicate | `HasDerivAt.comp` | 3 | keep as veneer | The chain rule, same. |
-| yield area of box heights monotone in heights | duplicate | `intervalIntegral.integral_mono_on`; our own yield area monotone in curve | 2 | **merge candidate** into yield area monotone in curve | The same action on box heights; its doc comment already says so. |
-| yield equal area by power substitution | wrapper | `MeasureTheory.integral_comp_rpow_Ioi` | 2 | **merge candidate** into yield equal area by substitution | The substitution t = u^q is one setting of substitution. |
-| yield area equal scaled area by scaled antiderivative rises | wrapper | `intervalIntegral.integral_eq_sub_of_hasDerivAt`, used twice | 1 | keep for now | Checks a substitution when both antiderivatives are known; belongs to the substitution family. |
-| yield square of area to infinity equal by shrinking bound | wrapper | `Filter.Tendsto.pow` (the limit of a square) | 3 | **merge candidate** with yield area to infinity equal by shrinking bound | The same action on the square. |
-| yield equal area of box heights by squeeze | wrapper | `tendsto_of_tendsto_of_tendsto_of_le_of_le` (squeeze) | 0 | keep as veneer | Kept in round 2. |
+| yield equal by close points at every step | our numbers | `eq_of_forall_dist_le` (on ℝ) | 79 | keep | The equality test for our bracket numbers; Mathlib's real numbers get it from their construction. |
+| yield upper bound of limit by every lower bracket end | our numbers | `le_of_tendsto` | 19 | keep; **merge candidate** with the next | A limit keeps a bound. |
+| yield lower bound of limit by every upper bracket end | our numbers | `ge_of_tendsto` | 20 | keep; **merge candidate** with the one above | The same action from the other side (upper or lower as a setting), as is unimodal took peak and valley. |
+| yield lower bound by reverse triangle | our numbers | `abs_norm_sub_norm_le`, `norm_sub_norm_le` | 0 | keep | Built at his word ("Do the reverse triangle"); pairs with the triangle move kept as a veneer on Dec 12. |
+| yield equal area and sum of areas split at point | our numbers | `intervalIntegral.integral_add_adjacent_intervals` | 12 | keep | Only version in core Lean; Mathlib's name is long. |
+| yield area monotone in curve | our numbers | `intervalIntegral.integral_mono_on` | 6 | keep | Same. |
+| yield area equal by antiderivative | our numbers | `intervalIntegral.integral_eq_sub_of_hasDerivAt` | 10 | keep | The fundamental theorem of calculus; Mathlib's name reads worse. |
+| yield area to infinity equal by shrinking bound | our numbers | `MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto` | 7 | keep | Same. |
+| yield area to end within tail bound of area to infinity | our numbers | `MeasureTheory.intervalIntegral_tendsto_integral_Ioi` | 5 | keep | Mathlib states the limit; ours states the error bound. |
+| yield equal area of sum and sum of areas | our numbers | `intervalIntegral.integral_add` | 1 | keep | Same as split at point. |
+| yield equal area of scaled curve and scaled area | our numbers | `intervalIntegral.integral_const_mul` | 1 | keep | Same. |
+| yield equal area of number curve and box heights by pointwise equal heights | our numbers | `intervalIntegral.integral_congr` | 3 | keep | Same. |
+| yield area under reciprocal equal log rise | our numbers | `integral_inv_of_pos` | 2 | keep | The geometric reading of log he asked for ("The more geometric proofs, the better"). |
+| yield equal area under reciprocal by scaling both ends | our numbers | `intervalIntegral.integral_comp_mul_left` | 1 | keep | The picture behind log of a product. |
+| yield log of product equal sum of logs | our numbers | `Real.log_mul` | 2 | keep | Stated on fractions and our series log; Mathlib's is about ℝ (drop withdrawn, see the correction above). |
+| yield exp of log of fraction equal same fraction | our numbers | `Real.exp_log` | 1 | keep | Stated on a fraction and our exp; Mathlib's is about ℝ (drop withdrawn). |
+| yield log rise between inner and outer box areas | our numbers | `Real.one_sub_inv_le_log_of_pos`, `Real.log_le_sub_one_of_pos` | 4 | keep | Kept as a shortcut in round 2; one step where Mathlib needs two. |
+| yield equal nonnegative numbers by equal positive powers | our numbers | `pow_left_inj₀` | 2 | keep | Stated on bracket numbers, equal up to ≈; Mathlib's needs true equality (drop withdrawn). |
+| yield equal area by substitution | our numbers | `intervalIntegral.integral_comp_mul_deriv` | 3 | keep | Change of variables. |
+| yield area by parts | our numbers | `intervalIntegral.integral_mul_deriv_eq_deriv_mul` | 1 | keep | Integration by parts; Mathlib's name reads worse. |
+| yield equal iterated areas by swapping order | our numbers | `MeasureTheory.integral_integral_swap` | 2 | keep | Fubini's theorem, which the Γ(1/2)² = π proof needed. |
+| yield close antiderivative of product | our numbers | `HasDerivAt.mul` | 4 | keep | The product rule, stated with an error bound rather than a limit. |
+| yield close antiderivative along rising curve | our numbers | `HasDerivAt.comp` | 3 | keep | The chain rule, same. |
+| yield area of box heights monotone in heights | our numbers | `intervalIntegral.integral_mono_on`; our own yield area monotone in curve | 2 | **merge candidate** into yield area monotone in curve | The same action on box heights; its doc comment already says so. |
+| yield equal area by power substitution | our numbers | `MeasureTheory.integral_comp_rpow_Ioi` | 2 | **merge candidate** into yield equal area by substitution | The substitution t = u^q is one setting of substitution. |
+| yield area equal scaled area by scaled antiderivative rises | our numbers | `intervalIntegral.integral_eq_sub_of_hasDerivAt`, used twice | 1 | keep for now | Checks a substitution when both antiderivatives are known; belongs to the substitution family. |
+| yield square of area to infinity equal by shrinking bound | our numbers | `Filter.Tendsto.pow` (the limit of a square) | 3 | **merge candidate** with yield area to infinity equal by shrinking bound | The same action on the square. |
+| yield equal area of box heights by squeeze | our numbers | `tendsto_of_tendsto_of_tendsto_of_le_of_le` (squeeze) | 0 | keep | Kept in round 2. |
 | yield lower box sum at most upper box sum | says more | none found (Mathlib has no lower and upper box sums) | 4 | keep | |
 | yield number curve area between lower and upper box sums | says more | none found | 2 | keep | Mathlib's integral is not built from box sums. |
 | yield area of rising falling equal by antiderivative | says more | none found | 6 | keep; **merge candidate** with yield area equal by antiderivative | A rising curve times a falling curve, sandwiched; the same action as the antiderivative move on a special shape. |
 | yield successive cross product sum at most twice end product | says more | nearest `Finset.sum_range_by_parts` | 1 | keep | The swept area of a rising and a falling sequence; Mathlib has the identity, not this bound. |
 
-Proposed: 3 drops as moves, 5 merges (the four pairs from the Γ(1/2)² pages, already flagged as merge candidates, and
-the two limit bounds), and the rest kept.
+Proposed: no drops; 5 merges (the four pairs from the Γ(1/2)² pages, already flagged as merge candidates, and the two
+limit bounds), held until Brennan says. The rest kept.
 
 ### Fields added since Dec 11
 
