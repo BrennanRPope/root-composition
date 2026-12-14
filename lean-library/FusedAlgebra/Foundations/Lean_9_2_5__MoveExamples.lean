@@ -62,6 +62,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_23__GammaSameFraction
 import FusedAlgebra.Foundations.Lean_9_2_5_4_24__FractionPowers
 import FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas
 import FusedAlgebra.Foundations.Lean_9_2_5_4_27__CurveBoxes
+import FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity
 
 namespace Moves.Examples
 
@@ -482,5 +483,26 @@ example {a b : Rat} (c : Moves.Limits.NumberCurves.NumberCurve a b) (hab : a ≤
 -- (used on page 9.2.5.4.27: the flat curve 1 and the flat boxes 1 on [0, 1])
 example : (Moves.Limits.CurveBoxes.oneCurve 0 1).area (by grind) ≈ Moves.Limits.Bracket.ofRat 1 :=
   Moves.Limits.CurveBoxes.oneCurve_area_equal_one
+
+-- move: yield equal area by power substitution | query | candidate | Moves.Limits.GammaTForm.yield_equal_area_by_power_substitution
+-- (used on page 9.2.5.4.29: Γ's t-area on [(1 + j)^(−q), (1 + j)^q] is q times a u-area)
+example (n Q : Nat) {α β : Rat} (hα : 0 < α) (hαβ : α ≤ β) :
+    Moves.Limits.GammaTForm.tArea n Q hα hαβ ≈
+      Moves.Limits.Bracket.scale ((Q : Rat) + 1) ((Moves.Limits.GammaTForm.uCurve n Q hα hαβ).area hαβ) :=
+  Moves.Limits.GammaTForm.yield_equal_area_by_power_substitution n Q hα hαβ
+
+-- move: yield area within tail of area to infinity | query | candidate | Moves.Limits.GammaTFormToInfinity.yield_area_within_tail_of_area_to_infinity
+-- (used on page 9.2.5.4.29: Γ's area out to 1 + j is within its tail of Γ at fractions)
+example (n Q j : Nat) :
+    Moves.Limits.GammaFractions.fracArea n Q j ≤ Moves.Limits.Bracket.add (Moves.Limits.GammaFractions.fracOutward n Q).toInfinity
+      (Moves.Limits.Bracket.ofRat ((Moves.Limits.GammaFractions.fracOutward n Q).tail j)) :=
+  (Moves.Limits.GammaTFormToInfinity.yield_area_within_tail_of_area_to_infinity (Moves.Limits.GammaFractions.fracOutward n Q) j).1
+
+-- move: yield number curve area between height bounds times width | query | candidate | Moves.Limits.GammaTFormToInfinity.yield_number_curve_area_between_height_bounds_times_width
+-- (used on page 9.2.5.4.29 for the blow-up near t = 0: heights between 0 and 1 on [0, α] give an area at most α)
+example {a b m M : Rat} (c : Moves.Limits.NumberCurves.NumberCurve a b) (hab : a ≤ b)
+    (hm : ∀ t ht, Moves.Limits.Bracket.ofRat m ≤ c.value t ht) (hM : ∀ t ht, c.value t ht ≤ Moves.Limits.Bracket.ofRat M) :
+    Moves.Limits.Bracket.ofRat (m * (b - a)) ≤ c.area hab ∧ c.area hab ≤ Moves.Limits.Bracket.ofRat (M * (b - a)) :=
+  Moves.Limits.GammaTFormToInfinity.yield_number_curve_area_between_height_bounds_times_width c hab hm hM
 
 end Moves.Examples

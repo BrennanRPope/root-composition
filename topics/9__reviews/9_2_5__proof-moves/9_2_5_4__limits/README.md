@@ -109,6 +109,8 @@ the facts about e are stated about the number itself.
 - **Negative powers t^(−p/q), done Dec 14, 2026** on [9.2.5.4.25](9_2_5_4_25__negative-powers/README.md): one over a number, and the rules for negative powers.
 - **Box areas, done Dec 14, 2026** on [9.2.5.4.26](9_2_5_4_26__box-areas/README.md): the area under heights that are numbers, from floor and ceiling boxes; rising times falling always has one.
 - **Number curves and box areas agree, done Dec 14, 2026** on [9.2.5.4.27](9_2_5_4_27__curve-boxes/README.md): a curve's area sits between any floor and ceiling box sums of its values.
+- **Γ's t-form on [α, β], done Dec 14, 2026** on [9.2.5.4.28](9_2_5_4_28__gamma-t-form/README.md): substituting t = u^q, the t-area is q times the u-area.
+- **Γ's t-form out to infinity, done Dec 14, 2026** on [9.2.5.4.29](9_2_5_4_29__gamma-t-form-to-infinity/README.md): the blow-up near t = 0 bounded, and Γ(s) = ∫₀^∞ t^(s−1) e^(−t) dt at every fraction s.
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions
