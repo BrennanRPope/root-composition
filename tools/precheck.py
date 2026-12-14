@@ -47,6 +47,9 @@ def main():
             ok &= run("Theorem list (THEOREMS.md)", [PY, "tools/theorems_md.py"], cwd=os.path.join(ROOT, "lean-library"))
         if os.path.exists(built):
             ok &= run("Assumptions ledger", [PY, "tools/assumptions.py"] + flag)
+    if check:
+        ok &= run("Theorem list page (THEOREMS.md) matches theorems.tsv and the doc comments",
+                  [PY, "tools/theorems_md.py", "--check"], cwd=os.path.join(ROOT, "lean-library"))
     ok &= run("Tree codes", [PY, "tools/tree.py"])
     ok &= run("Claims table (CLAIMS.md, headlines.csv)", [PY, "tools/claims.py"] + flag)
     ok &= run("Claims map and open tasks", [PY, "tools/claims_map.py"] + flag)
@@ -54,6 +57,7 @@ def main():
     ok &= run("Proof-move use counts (9.2.5)", [PY, "tools/move_counts.py"] + flag)
     ok &= run("Proof index (PROOF-INDEX.md)", [PY, "tools/proof_index.py"] + flag)
     ok &= run("Cached values (CACHED-VALUES.md)", [PY, "tools/cached_values.py"] + flag)
+    ok &= run("Hand-run checks' saved outputs (saved_outputs.tsv)", [PY, "tools/saved_outputs.py"] + flag)
     ok &= run("Framework checks", [PY, "tools/run_checks.py", "--framework", "--jobs", "4"])
     if not check:
         r = subprocess.run(["git", "status", "--short"], cwd=ROOT, capture_output=True, text=True)

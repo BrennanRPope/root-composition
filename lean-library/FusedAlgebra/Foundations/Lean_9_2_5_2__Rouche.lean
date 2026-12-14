@@ -397,7 +397,8 @@ instance (N : Nat) (A B : Rat × Rat) : Decidable (Room N A B) := by unfold Room
 /-! Cached values (docs/CACHED-VALUES.md): each computed once here, by the kernel, and cited by name after. -/
 /-- Cached: the 64-point square turns once (eight eighth-turns). -/
 theorem cached_sq64_turns_once : turnSum 8 64 (reading sq64) = 8 := by decide +kernel
-/-- Cached: at every sample the square and its shift by (3/2, 0) point less than 90° apart. -/
+/-- Cached: at every sample the square and its shift by (3/2, 0) point less than 90° apart.
+Name: 90 is the angle in degrees; the statement says it as a positive dot product. -/
 theorem cached_sq64_and_far_point_within_90 : ∀ i < 64, 0 < dot (sq64 i) (far i) := by decide +kernel
 /-- Cached: eight frames give room enough between the square and its shift at every sample. -/
 theorem cached_sq64_and_far_have_room_in_8_frames : ∀ i < 64, Room 8 (sq64 i) (far i) := by decide +kernel

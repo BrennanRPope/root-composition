@@ -1,5 +1,9 @@
 import re,glob,collections,sys
-tsv=[l.split('\t') for l in open('build/theorems.tsv').read().strip().split('\n')]
+# --check (Brennan, Dec 14, 2026: close the gap where a doc comment changed and THEOREMS.md went stale while CI
+# passed): rebuild the page in memory from the committed theorems.tsv (CI has just checked it equals the build's)
+# and fail if THEOREMS.md differs. Without --check, write THEOREMS.md from build/theorems.tsv as before.
+CHECK='--check' in sys.argv
+tsv=[l.split('\t') for l in open('theorems.tsv' if CHECK else 'build/theorems.tsv').read().strip().split('\n')]
 order=['FusedAlgebra.Lean_0_1__Base','FusedAlgebra.Lean_0_2_1__Rungs','FusedAlgebra.Lean_0_1_2__Cube']
 mods=sorted(set(r[0] for r in tsv), key=lambda m:(order.index(m) if m in order else 9, m))
 docs={}
@@ -17,5 +21,11 @@ for mod in mods:
         d=docs.get((f,short))
         out.append(f'- `{n}`' + (f': {d}' if d else ''))
     out.append('')
+if CHECK:
+    if open('THEOREMS.md').read()!='\n'.join(out):
+        print('THEOREMS.md is stale (a theorem or its doc comment changed): run (cd lean-library && python3 tools/theorems_md.py)')
+        sys.exit(1)
+    print('THEOREMS.md is current')
+    sys.exit(0)
 open('THEOREMS.md','w').write('\n'.join(out))
 print(len(tsv),'theorems,',sum(1 for r in tsv if docs.get((r[0].replace('.','/')+'.lean', r[1].split('.')[-1]))),'with a docstring')
