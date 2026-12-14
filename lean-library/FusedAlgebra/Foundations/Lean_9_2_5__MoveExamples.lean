@@ -67,6 +67,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_3_16__GolfDyadicDial
 import FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog
 import FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog
 import FusedAlgebra.Foundations.Lean_9_2_5_4_33__GammaOfNumber
+import FusedAlgebra.Foundations.Lean_9_2_5_4_34__GammaStepOfNumber
 
 namespace Moves.Examples
 
@@ -551,5 +552,16 @@ example := Moves.Limits.GammaOfNumber.gammaPiece_join (Moves.Limits.Bracket.ofRa
 -- The flat height 1 on [0, 1] (rising 1 times falling 1) sits under the box 1 · 1 · 1.
 example : Moves.Limits.BoxAreas.flatOne.toBoxHeights.area ≤ Moves.Limits.Bracket.ofRat (1 * 1 * (1 - 0)) :=
   Moves.Limits.GammaOfNumber.yield_rising_falling_area_at_most_corner_box _ (fun _ => Rat.le_refl) (fun _ => Rat.le_refl)
+
+-- move: yield rising falling gaps stack into one box | query | candidate | Moves.Limits.GammaStepOfNumber.yield_rising_falling_gaps_stack_into_one_box
+-- Example: with r and f both the constant 1, the gaps are all 0 and stay under the box 2·1·1.
+example := Moves.Limits.GammaStepOfNumber.yield_rising_falling_gaps_stack_into_one_box
+  (fun _ => Moves.Limits.Bracket.ofRat 1) (fun _ => Moves.Limits.Bracket.ofRat 1)
+  (fun _ _ => (by decide : (0 : Rat) ≤ 1)) (fun _ _ => (by decide : (0 : Rat) ≤ 1)) (fun _ => Moves.Limits.Bracket.le_refl _) (fun _ => Moves.Limits.Bracket.le_refl _) 3
+
+-- move: yield power times exp area by parts | query | candidate | Moves.Limits.GammaStepOfNumber.yield_power_times_exp_area_by_parts
+-- Example: s = 1 on [1, 2]: the area under t·e^(−t) is the area under e^(−t) plus 1·e^(−1) − 2·e^(−2).
+example := Moves.Limits.GammaStepOfNumber.yield_power_times_exp_area_by_parts (Moves.Limits.Bracket.ofRat 1)
+  (fun _ => (by decide : (0 : Rat) ≤ 1)) (a := 1) (b := 2) (by decide) (by decide)
 
 end Moves.Examples

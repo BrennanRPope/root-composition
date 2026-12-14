@@ -48,7 +48,8 @@ pieces that shrink.
   [9.2.5.4.30](../9_2_5_4_30__power-of-a-number/README.md)'s e^(s·log t); areas are
   [9.2.5.4.26](../9_2_5_4_26__box-areas/README.md)'s boxes; the limit out to both ends is
   [9.2.5.4.17](../9_2_5_4_17__to-infinity/README.md)'s outward areas.
-- Open: Γ(s + 1) = s·Γ(s) for every s, and Γ(1/2)² = π.
+- Γ(s + 1) = s·Γ(s) for every s is proved on [9.2.5.4.34](../9_2_5_4_34__gamma-step-of-number/README.md). Open:
+  Γ(1/2)² = π.
 
 ## Known vs new
 
