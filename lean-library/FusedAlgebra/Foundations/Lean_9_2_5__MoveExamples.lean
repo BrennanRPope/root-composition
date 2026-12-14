@@ -538,6 +538,12 @@ example := Moves.Limits.AreaBySubstitution.angle_area_keeps_by_turning (c := 1 /
 -- Example (setting: the wedge 0 ≤ y ≤ x ≤ 1): added by rows it equals added by columns along the rays y = x·s.
 example := Moves.Limits.SwapOrder.wedge_rows_equal_columns 1 (by decide)
 
+-- move: yield limit of squares equal square of limit | query | candidate | Moves.Limits.GammaHalfSquare.yield_limit_of_squares_equal_square_of_limit, def:Moves.Limits.ToInfinity.OutwardAreas.squares
+-- Example (setting: the bell e^(−u²) out to each end, every area between 0 and its top): the squares of its areas
+-- settle on the square of its area out to infinity.
+example := Moves.Limits.GammaHalfSquare.yield_limit_of_squares_equal_square_of_limit _ _
+  Moves.Limits.GammaHalfSquare.bell_outward_nonneg Moves.Limits.GammaHalfSquare.bell_outward_le_top
+
 -- move: yield square of area to infinity equal by shrinking bound | query | candidate | Moves.Limits.GammaHalfSquare.yield_square_of_area_to_infinity_equal_by_shrinking_bound, Moves.Limits.GammaHalfSquare.bell_area_to_infinity_squared_equal_quarter_pi, Moves.Limits.GammaHalfSquare.gamma_half_squared_equal_pi
 -- Example (setting: the bell e^(−u²)): its area out to infinity, squared, is π/4, so Γ(1/2)² = π.
 example := Moves.Limits.GammaHalfSquare.gamma_half_squared_equal_pi

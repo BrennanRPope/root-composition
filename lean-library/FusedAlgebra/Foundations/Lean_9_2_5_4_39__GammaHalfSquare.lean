@@ -9,9 +9,10 @@ pinned the square of the bell's area out to R between (1 − e^(−R²))·π/4 a
 like 1/R, the areas out to each end close in on the area to infinity, and so its square is π/4. Doubling gives
 `gamma_half_squared_equal_pi`: Γ(1/2) · Γ(1/2) ≈ π.
 
-The new candidate move `yield_square_of_area_to_infinity_equal_by_shrinking_bound` says: when the squares of the
-areas out to each end close in on Y, the square of the area to infinity is Y (the limit of a square is the square of
-the limit).
+The new candidate move `yield_limit_of_squares_equal_square_of_limit` says the limit of the squares is the square of
+the limit. Chained with yield area to infinity equal by shrinking bound it gives the candidate
+`yield_square_of_area_to_infinity_equal_by_shrinking_bound`: when the squares of the areas out to each end close in
+on Y, the square of the area to infinity is Y.
 
 Known math: Γ(1/2) = √π, the Gaussian integral ∫₀^∞ e^(−x²) dx = √π/2. Mathlib: `Real.Gamma_one_half_eq`,
 `integral_gaussian`, `Filter.Tendsto.mul`. Ours: on brackets of fractions in core Lean, with no square root and no
@@ -47,9 +48,98 @@ theorem sq_le_of_le_add {X Y : Bracket} {t M : Rat} (hX0 : ofRat 0 ≤ X) (ht : 
   le_trans (bracket_mul_le_mul_of_nonneg hX0 hX0 h h)
     (le_trans (sq_add_ofRat Y t).1 (add_le_add (le_refl _) (sq_gap_le ht hY)))
 
-/-! ## The move -/
+/-! ## The square of a limit -/
 
-/-- **yield square of area to infinity equal by shrinking bound** (candidate move, query level).
+theorem bound_nonneg_of_between {A : OutwardAreas} {M : Rat} (h0 : ∀ j, ofRat 0 ≤ A.area j)
+    (hM : ∀ j, A.area j ≤ ofRat M) : 0 ≤ M :=
+  le_of_ofRat_between (h0 0) (hM 0)
+
+/-- A tail t small enough keeps t·(2M + t) under any ε > 0. -/
+theorem small_square_tail (M ε : Rat) (m0 : 0 ≤ M) (hε : 0 < ε) :
+    ∃ δ : Rat, 0 < δ ∧ ∀ t : Rat, 0 ≤ t → t ≤ δ → t * (2 * M + t) ≤ ε := by
+  have c0 : (0 : Rat) < 2 * M + 1 + ε := by grind
+  refine ⟨ε / (2 * M + 1 + ε), ?_, fun t t0 ht => ?_⟩
+  · rw [Rat.div_def]; exact Rat.mul_pos hε (Rat.inv_pos.mpr c0)
+  · have hd : ε / (2 * M + 1 + ε) * (2 * M + 1 + ε) = ε := Rat.div_mul_cancel (by grind)
+    have hsplit : ε / (2 * M + 1 + ε) * (2 * M + 1 + ε)
+        = ε / (2 * M + 1 + ε) * (2 * M + 1) + ε / (2 * M + 1 + ε) * ε := Rat.mul_add _ _ _
+    have dpos : 0 ≤ ε / (2 * M + 1 + ε) := Rat.le_trans t0 ht
+    have de : 0 ≤ ε / (2 * M + 1 + ε) * ε := Rat.mul_nonneg dpos (Rat.le_of_lt hε)
+    have d1 : ε / (2 * M + 1 + ε) ≤ 1 := by
+      rcases (Rat.le_total : ε / (2 * M + 1 + ε) ≤ 1 ∨ 1 ≤ ε / (2 * M + 1 + ε)) with h | h
+      · exact h
+      · have := Rat.mul_le_mul_of_nonneg_right h (Rat.le_of_lt c0)
+        grind
+    have e1 : t * (2 * M + t) ≤ t * (2 * M + 1) := Rat.mul_le_mul_of_nonneg_left (by grind) t0
+    have e2 : t * (2 * M + 1) ≤ ε / (2 * M + 1 + ε) * (2 * M + 1) :=
+      Rat.mul_le_mul_of_nonneg_right ht (by grind)
+    grind
+
+/-- **The squares of outward areas**: when every area out to an end sits between 0 and M, their squares are outward
+    areas too, with the tail t grown to t·(2M + t) (the gap between two squares, (X + t)² − X² ≤ t·(2M + t)). -/
+def _root_.Moves.Limits.ToInfinity.OutwardAreas.squares (A : OutwardAreas) (M : Rat) (h0 : ∀ j, ofRat 0 ≤ A.area j)
+    (hM : ∀ j, A.area j ≤ ofRat M) : OutwardAreas where
+  area j := mul (A.area j) (A.area j)
+  tail j := A.tail j * (2 * M + A.tail j)
+  tail_nonneg j := by
+    have t0 := A.tail_nonneg j
+    have m0 := bound_nonneg_of_between h0 hM
+    exact Rat.mul_nonneg t0 (by grind)
+  tail_small ε hε := by
+    obtain ⟨δ, hδ, hsq⟩ := small_square_tail M ε (bound_nonneg_of_between h0 hM) hε
+    obtain ⟨j, hj⟩ := A.tail_small δ hδ
+    exact ⟨j, hsq _ (A.tail_nonneg j) hj⟩
+  settle j m hjm :=
+    ⟨sq_le_of_le_add (h0 j) (A.tail_nonneg j) (hM m) (A.settle j m hjm).1,
+      sq_le_of_le_add (h0 m) (A.tail_nonneg j) (hM j) (A.settle j m hjm).2⟩
+
+theorem toInfinity_between {A : OutwardAreas} {M : Rat} (h0 : ∀ j, ofRat 0 ≤ A.area j)
+    (hM : ∀ j, A.area j ≤ ofRat M) : ofRat 0 ≤ A.toInfinity ∧ A.toInfinity ≤ ofRat M := by
+  constructor
+  · exact le_of_le_add_small fun ε hε => by
+      obtain ⟨j, hj⟩ := A.tail_small ε hε
+      exact le_trans (h0 j) (le_trans (area_near_toInfinity A j).1 (add_le_add (le_refl _) (ofRat_le_ofRat hj)))
+  · exact le_of_le_add_small fun ε hε => by
+      obtain ⟨j, hj⟩ := A.tail_small ε hε
+      refine le_trans (area_near_toInfinity A j).2 (le_trans (add_le_add (hM j) (ofRat_le_ofRat hj)) ?_)
+      intro n; show M + ε ≤ M + ε; exact Rat.le_refl
+
+/-- **yield limit of squares equal square of limit** (candidate move, query level; split out of yield square of area
+    to infinity equal by shrinking bound, Dec 14, 2026, so each move does one job: Brennan's single responsibility,
+    "I don't want to have these massive functions that are doing too many things").
+
+    Interface: takes outward areas A and a bound M with 0 ≤ A.area j ≤ M for every j; returns
+    (A.squares M).toInfinity ≈ A.toInfinity · A.toInfinity.
+
+    Layman's: if the areas out to farther and farther ends settle on a number, their squares settle on that number's
+    square. Squaring moves a value that is off by t by at most t·(2M + t), which still shrinks to nothing.
+
+    Formal: for A : OutwardAreas and M : ℚ with ofRat 0 ≤ A.area j ≤ ofRat M for every j,
+    lim (A.area j)² ≈ (lim A.area j)², the limit taken out to infinity (`toInfinity`).
+
+    Familiar terms: the limit of a square is the square of the limit; a product of limits.
+    Standard terms: continuity of multiplication (analysis; Mathlib `Filter.Tendsto.pow`, `Filter.Tendsto.mul`, on the
+    real numbers); error propagation through a square (physics, engineering: δ(x²) ≈ 2x·δx); numerical stability of
+    squaring a converged value (computer science). -/
+theorem yield_limit_of_squares_equal_square_of_limit (A : OutwardAreas) (M : Rat) (h0 : ∀ j, ofRat 0 ≤ A.area j)
+    (hM : ∀ j, A.area j ≤ ofRat M) : (A.squares M h0 hM).toInfinity ≈ mul A.toInfinity A.toInfinity := by
+  have T := toInfinity_between h0 hM
+  refine yield_area_to_infinity_equal_by_shrinking_bound (A.squares M h0 hM) (mul A.toInfinity A.toInfinity)
+    (fun j => A.tail j * (2 * M + A.tail j)) (fun ε hε => ?_) (fun j => ?_)
+  · obtain ⟨j, hj⟩ := (A.squares M h0 hM).tail_small (ε / 2) (by grind)
+    refine ⟨j, ?_⟩
+    show A.tail j * (2 * M + A.tail j) + A.tail j * (2 * M + A.tail j) ≤ ε
+    have hj' : A.tail j * (2 * M + A.tail j) ≤ ε / 2 := hj
+    have e : ε / 2 + ε / 2 = ε := by grind
+    grind
+  · exact ⟨sq_le_of_le_add (h0 j) (A.tail_nonneg j) T.2 (area_near_toInfinity A j).1,
+      sq_le_of_le_add T.1 (A.tail_nonneg j) (hM j) (area_near_toInfinity A j).2⟩
+
+/-! ## The square move, now a chain of two moves -/
+
+/-- **yield square of area to infinity equal by shrinking bound** (candidate move, query level; since Dec 14, 2026 a
+    chain of two single-job moves: **yield limit of squares equal square of limit**, then **yield area to infinity
+    equal by shrinking bound** on the squares).
 
     Layman's: if the areas out to farther and farther ends stay between 0 and M, and their squares close in on Y,
     then the square of the whole area out to infinity is Y.
@@ -58,44 +148,21 @@ theorem sq_le_of_le_add {X Y : Bracket} {t M : Rat} (hX0 : ofRat 0 ≤ X) (ht : 
     Y ≤ (A.area j)² + b j and (A.area j)² ≤ Y + b j for every j, and b j + tail j·(2M + tail j) as small as you like,
     A.toInfinity² ≈ Y.
 
-    Familiar terms: the limit of a square is the square of the limit; a product of limits.
-    Standard terms: continuity of multiplication (analysis); error propagation through a square (physics,
-    engineering: δ(x²) ≈ 2x·δx); numerical stability of squaring a converged value (computer science).
-    Kept apart from yield area to infinity equal by shrinking bound (9.2.5.4.17), Dec 14, 2026: it does two jobs
-    (squares a limit and finds the limit), so a merge would give that move two jobs.
+    Familiar terms: the limit of a square is the square of the limit, then the limit found by a shrinking bound.
+    Kept apart from yield area to infinity equal by shrinking bound (9.2.5.4.17), Dec 14, 2026: it did two jobs
+    (squares a limit and finds the limit); the first job is now its own move.
     Mathlib: `Filter.Tendsto.mul`, `Filter.Tendsto.pow`. -/
 theorem yield_square_of_area_to_infinity_equal_by_shrinking_bound (A : OutwardAreas) (Y : Bracket) (M : Rat)
     (b : Nat → Rat) (h0 : ∀ j, ofRat 0 ≤ A.area j) (hM : ∀ j, A.area j ≤ ofRat M)
     (hsmall : ∀ ε : Rat, 0 < ε → ∃ j, b j + A.tail j * (2 * M + A.tail j) ≤ ε)
     (hY : ∀ j, Y ≤ add (mul (A.area j) (A.area j)) (ofRat (b j)) ∧ mul (A.area j) (A.area j) ≤ add Y (ofRat (b j))) :
-    mul A.toInfinity A.toInfinity ≈ Y := by
-  have T0 : ofRat 0 ≤ A.toInfinity := le_of_le_add_small fun ε hε => by
-    obtain ⟨j, hj⟩ := A.tail_small ε hε
-    exact le_trans (h0 j) (le_trans (area_near_toInfinity A j).1 (add_le_add (le_refl _) (ofRat_le_ofRat hj)))
-  have TM : A.toInfinity ≤ ofRat M := le_of_le_add_small fun ε hε => by
-    obtain ⟨j, hj⟩ := A.tail_small ε hε
-    refine le_trans (area_near_toInfinity A j).2 (le_trans (add_le_add (hM j) (ofRat_le_ofRat hj)) ?_)
-    intro n; show M + ε ≤ M + ε; exact Rat.le_refl
-  constructor
-  · apply le_of_le_add_small
-    intro ε hε
-    obtain ⟨j, hj⟩ := hsmall ε hε
-    have tj := A.tail_nonneg j
-    have s := sq_le_of_le_add T0 tj (hM j) (area_near_toInfinity A j).2
-    refine le_trans s (le_trans (add_le_add (hY j).2 (le_refl _)) ?_)
-    intro n
-    show Y.lo n + b j + A.tail j * (2 * M + A.tail j) ≤ Y.hi n + ε
-    have := Y.lo_le_hi n; grind
-  · apply le_of_le_add_small
-    intro ε hε
-    obtain ⟨j, hj⟩ := hsmall ε hε
-    have tj := A.tail_nonneg j
-    have s := sq_le_of_le_add (h0 j) tj TM (area_near_toInfinity A j).1
-    refine le_trans (hY j).1 (le_trans (add_le_add s (le_refl _)) ?_)
-    intro n
-    show (mul A.toInfinity A.toInfinity).lo n + A.tail j * (2 * M + A.tail j) + b j ≤
-      (mul A.toInfinity A.toInfinity).hi n + ε
-    have := (mul A.toInfinity A.toInfinity).lo_le_hi n; grind
+    mul A.toInfinity A.toInfinity ≈ Y :=
+  equal_trans (equal_symm (yield_limit_of_squares_equal_square_of_limit A M h0 hM))
+    (yield_area_to_infinity_equal_by_shrinking_bound (A.squares M h0 hM) Y b
+      (fun ε hε => by
+        obtain ⟨j, hj⟩ := hsmall ε hε
+        exact ⟨j, by show A.tail j * (2 * M + A.tail j) + b j ≤ ε; grind⟩)
+      (fun j => ⟨(hY j).2, (hY j).1⟩))
 
 /-! ## The bell out to each end is Γ(1/2)'s area -/
 

@@ -153,7 +153,7 @@ Uses are the register's count of real proofs that call the move.
 | yield area of box heights monotone in heights | our numbers | `intervalIntegral.integral_mono_on`; our own yield area monotone in curve | 2 | **merged** Dec 14, its box-heights setting | The same action on box heights; its doc comment already says so. |
 | yield equal area by power substitution | our numbers | `MeasureTheory.integral_comp_rpow_Ioi` | 2 | **merged** Dec 14, its rising-falling power-map setting | The substitution t = u^q is one setting of substitution. |
 | yield area equal scaled area by scaled antiderivative rises | our numbers | `intervalIntegral.integral_eq_sub_of_hasDerivAt`, used twice | 1 | keep for now | Checks a substitution when both antiderivatives are known; belongs to the substitution family. |
-| yield square of area to infinity equal by shrinking bound | our numbers | `Filter.Tendsto.pow` (the limit of a square) | 3 | keep apart (Dec 14: two jobs, see below) | The same action on the square. |
+| yield square of area to infinity equal by shrinking bound | our numbers | `Filter.Tendsto.pow` (the limit of a square) | 3 | split (Dec 14: two jobs, see below) | Now the chain of yield limit of squares equal square of limit (Mathlib `Filter.Tendsto.pow`) and the area move. |
 | yield equal area of box heights by squeeze | our numbers | `tendsto_of_tendsto_of_tendsto_of_le_of_le` (squeeze) | 0 | keep | Kept in round 2. |
 | yield lower box sum at most upper box sum | says more | none found (Mathlib has no lower and upper box sums) | 4 | keep | |
 | yield number curve area between lower and upper box sums | says more | none found | 2 | keep | Mathlib's integral is not built from box sums. |
@@ -171,7 +171,9 @@ parameter); box heights into **yield area monotone in curve**; the rising-fallin
 by substitution**; rising falling into **yield area equal by antiderivative** (the object is the parameter in the last
 three, as for the fraction-curve settings in round 2). One stays apart: **yield square of area to infinity equal by
 shrinking bound** does two jobs (it squares a limit and finds the limit), so folding it into the area move would give
-that move two jobs. Its single-purpose form would be a square-of-a-limit move used with the area move.
+that move two jobs. Its single-purpose form is now built: the candidate **yield limit of squares equal square of
+limit** (Mathlib's `Filter.Tendsto.pow`, on our brackets with no real numbers) does the first job, and the old move is
+re-proved as that move followed by the area move.
 
 ### Fields added since Dec 11
 
