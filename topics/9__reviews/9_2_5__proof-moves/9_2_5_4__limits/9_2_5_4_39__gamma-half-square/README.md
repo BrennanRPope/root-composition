@@ -38,8 +38,8 @@ The figure's printout checks the gap and the value numerically ([`figures_output
 ## What is still open
 
 The five steps are done. The move is the square setting of yield area to infinity equal by shrinking bound
-([9.2.5.4.17](../9_2_5_4_17__to-infinity/README.md)); a candidate to merge at the next review. Γ(1/2) itself is √π; we state its square because the
-library has no square root of a bracket yet.
+([9.2.5.4.17](../9_2_5_4_17__to-infinity/README.md)); a candidate to merge at the next review. Γ(1/2) = √π itself is on
+[9.2.5.4.40](../9_2_5_4_40__root-of-number/README.md), which adds the root of a number.
 
 ## Assumptions
 

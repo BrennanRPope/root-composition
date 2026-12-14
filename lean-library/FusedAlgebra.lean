@@ -84,6 +84,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution
 import FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare
 import FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder
 import FusedAlgebra.Foundations.Lean_9_2_5_4_39__GammaHalfSquare
+import FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Euler
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano

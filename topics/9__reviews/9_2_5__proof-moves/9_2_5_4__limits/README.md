@@ -121,6 +121,7 @@ the facts about e are stated about the number itself.
 - **Half the square, done Dec 14, 2026** on [9.2.5.4.37](9_2_5_4_37__half-square/README.md): candidate move yield area of rising falling equal by antiderivative (a rule Φ whose rises sit between the corner boxes is the area); the area under A(x)·e^(−x²) from 0 to R is A(R)²/2, with A the bell's area, and each row along y = x·s has area e^(−x²)·A(x). Step 3 of 5 toward Γ(1/2)² = π.
 - **Swap the order, done Dec 14, 2026** on [9.2.5.4.38](9_2_5_4_38__swap-order/README.md): candidate moves yield equal iterated areas by swapping order (one grid of cells added by rows or by columns gives the same area) and yield area of box heights monotone in heights; the wedge 0 ≤ y ≤ x ≤ R added both ways gives (1 − e^(−R²))·π/4 ≤ A(R)² ≤ π/4. Step 4 of 5 toward Γ(1/2)² = π.
 - **Γ(1/2)² = π, done Dec 14, 2026** on [9.2.5.4.39](9_2_5_4_39__gamma-half-square/README.md): candidate move yield square of area to infinity equal by shrinking bound (when the squares of the areas out to each end close in on Y, the square of the area to infinity is Y); the bell's area out to infinity squared is π/4, so Γ(1/2) · Γ(1/2) ≈ π. Step 5 of 5.
+- **The root of a number and Γ(1/2) = √π, done Dec 14, 2026** on [9.2.5.4.40](9_2_5_4_40__root-of-number/README.md): the q-th root of any number X ≥ 0 from the fraction roots of its two bracket ends; its q-th power is X and it is the only such number ≥ 0, so Γ(1/2) = √π.
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions
