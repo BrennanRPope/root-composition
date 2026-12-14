@@ -4,7 +4,7 @@
 
 **Rule.** Check this index before suggesting or starting a proof, and add a row (or update one) in the same push whenever a proof lands. When a proof is rewritten in moves, fill its `moves` column and its `moves version` (the rules version below).
 
-**Counts.** 703 rows: 597 places in core Lean or on pages, 106 Mathlib ports; 97 rows written in moves; 83 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Counts.** 704 rows: 598 places in core Lean or on pages, 106 Mathlib ports; 97 rows written in moves; 83 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
 ## Rules versions
 
@@ -377,6 +377,7 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | Ulam–von Neumann conjugacy (logistic map r = 4) | n steps of the logistic map at r = 4 are n steps of squaring, folded | [Lean_1_6_4__ChaosComposition.lean](../topics/1__dials/1_6_4__chaos-composition/lean/Lean_1_6_4__ChaosComposition.lean) | `logistic_iter_fold` |  |  |
 | Weyl commutation relation | Shift and multiply q-commute: yx = q·xy with q = λ^a | [Lean_1_6_1__OrderDial.lean](../topics/1__dials/1_6_1__order-dial/lean/Lean_1_6_1__OrderDial.lean) | `weyl` |  |  |
 | No halving dial of power sets on well-ordered sizes | ℕ standing in for the well-ordered sizes: no monotone dyadic dial F : ℕ → ℕ → ℕ | [Lean_1_4_5__FractionalPowerset.lean](../lean-library/FusedAlgebra/Topics/Lean_1_4_5__FractionalPowerset.lean)<br>[1_4_5__fractional-powerset](../topics/1__dials/1_4_5__fractional-powerset/README.md) | `no_dyadic_dial`, `dial_inflationary`, `no_descending` |  | yes |
+| Count gap for sets built over atoms | the count of elements held by k atoms (from the field exactCount, read with the cube's layers) is at most a polynomial in k, or for m as large as you like at least 2^m at k = 2m | [Lean_1_4_5_1__SupportCountGap.lean](../lean-library/FusedAlgebra/Topics/Lean_1_4_5_1__SupportCountGap.lean)<br>[1_4_5_1__support-count-gap](../topics/1__dials/1_4_5__fractional-powerset/1_4_5_1__support-count-gap/README.md) | `support_count_gap`, `held_polynomial_when_support_bounded`, `held_at_least_power_of_two_when_support_size_occurs`, `middle_layer_at_least_power_of_two` |  |  |
 
 ### 2 Shapes
 

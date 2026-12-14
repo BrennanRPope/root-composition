@@ -25,6 +25,8 @@ Page: [index.html](index.html), a copy you can open in a browser.
 
 *Dec 14, 2026:* finding 3 is now proved once for every well-ordered scale of sizes, in the proof language: [9.2.5.3.16](../../9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_16__dyadic-dial/README.md) (`no_dyadic_dial_on_well_ordered_sizes`; this page's `no_dyadic_dial` is its ℕ setting).
 
+*Dec 14, 2026, choice-free side:* the count gap ([1.4.5.1](1_4_5_1__support-count-gap/README.md)): read a set built over atoms by how many elements k atoms hold; that count is polynomial or keeps reaching √2^k, never half-exponential. Not yet a ruling on the half step.
+
 ## Verdicts
 - Fractional power set: lead worth following (open in ZF; next step: permutation model from a group with e^{c sqrt n} orbit growth).
 - Choice as position: real picture, modest lead (check whether aleph_0*m = m is its own grade, maybe in Howard–Rubin).

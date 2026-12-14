@@ -157,6 +157,7 @@ import FusedAlgebra.Topics.Biology.Lean_8_2_9__Population
 import FusedAlgebra.Topics.Biology.Lean_8_2_10__Ecology
 import FusedAlgebra.Topics.Biology.Lean_8_2_11__Behaviour
 import FusedAlgebra.Topics.Lean_1_4_5__FractionalPowerset
+import FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap
 import FusedAlgebra.Topics.Lean_0_4_2__NumberPlane
 import FusedAlgebra.Topics.Lean_0_4_2__GeometryTrig
 import FusedAlgebra.Topics.Lean_0_4_2__EarlyScience
