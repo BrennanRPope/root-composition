@@ -113,7 +113,7 @@ theorem aside_drops_size : size2 (scale 2 (1, 0)) ≠ size2 ((1 : Rat), (0 : Rat
 /-- Reading the slope is a query, not a camera move: on the dial 0 every line has slope 1, so the slope alone
     cannot tell 1 from 2. This is why `by_slopes` and `carry`, which lift and then read slopes, prove only slope
     statements; they do both jobs. -/
-theorem stretch_drops_eq : stretch (view_as_line (0 : Int) 1) = stretch (view_as_line (0 : Int) 2) ∧ (1 : Int) ≠ 2 := by
+theorem stretch_drops_eq : (view_as_line (0 : Int) 1).stretch = (view_as_line (0 : Int) 2).stretch ∧ (1 : Int) ≠ 2 := by
   constructor
   · rfl
   · decide

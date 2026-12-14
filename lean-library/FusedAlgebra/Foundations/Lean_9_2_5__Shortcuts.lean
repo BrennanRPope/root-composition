@@ -76,7 +76,7 @@ elab "by_lines" : tactic => withMainContext do
 
 /-- **by_slopes**: prove a statement about slopes 1 + k·a by reading each as a line's slope.
     Plain words: Prove a fact about slopes 1 + k·a by treating each one as the slope of a line.
-    Formal: a tactic: rewrites each 1 + k·a as `stretch (view_as_line k a)` and pushes `stretch` through compositions (`stretch_compose`), leaving a goal about products of slopes.
+    Formal: a tactic: rewrites each 1 + k·a as `(view_as_line k a).stretch` and pushes `stretch` through compositions (`stretch_compose`), leaving a goal about products of slopes.
   -/
 macro "by_slopes" : tactic =>
   `(tactic| simp only [← stretch_view_as_line, view_as_line_compose, view_as_line_turn, stretch_comp])
@@ -94,7 +94,7 @@ example (k a a' : R) (h : view_as_line k a ⊚ view_as_line k a' = Aff.id) : cir
 
 -- Two of the slope proofs.
 example (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by by_slopes
-example (k c v : R) : stretch (view_as_line k (turn k c v)) = (1 + k * v) * (1 + k * c) := by by_slopes
+example (k c v : R) : (view_as_line k (turn k c v)).stretch = (1 + k * v) * (1 + k * c) := by by_slopes
 
 -- A four-element regrouping that took a hand chain of five rewrites (`swap_middle`).
 example (k a b c d : R) :

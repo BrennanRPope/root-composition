@@ -70,12 +70,6 @@ scoped infixr:90 " ⊚ " => Aff.comp
     Example: on dial 1, the number 2 is the line y = 3x + 2. -/
 def view_as_line (k a : R) : Aff R := lawMap k a
 
-/-- **stretch**: a line's slope.
-    Plain words: A line's steepness: how much it multiplies what you feed it.
-    Formal: for f : Aff R (y = m·x + b), `stretch f = f.m`; on dial k, `stretch (view_as_line k a) = 1 + k·a`.
-Mathlib: `AffineMap.linear` (the slope). -/
-def stretch (f : Aff R) : R := f.m
-
 /-! ## 2. The moves -/
 
 /-- A line viewed from a number keeps the number as its intercept, on every dial, dial 0 included. A plain lemma, not a
@@ -83,16 +77,18 @@ def stretch (f : Aff R) : R := f.m
     read"); the intercept is the line evaluated at 0. -/
 theorem view_as_line_intercept (k a : R) : (view_as_line k a).b = a := rfl
 
-/-- **stretch** of a number viewed as a line is the classic lift 1 + k·a. -/
-theorem stretch_view_as_line (k a : R) : stretch (view_as_line k a) = 1 + k * a := rfl
+/-- The stretch (the `Aff.stretch` field, a line's slope) of a number viewed as a line is the classic lift 1 + k·a.
+    A plain lemma about the field, not a move: stretch became a field on Dec 14, 2026 (Brennan: "Make it a field"). -/
+theorem stretch_view_as_line (k a : R) : (view_as_line k a).stretch = 1 + k * a := rfl
 
 /-- **compose**: composing elements is composing their lines.
 Mathlib: `AffineMap`; composition is the `Monoid` on `P →ᵃ[k] P`. -/
 theorem view_as_line_compose (k a b : R) : view_as_line k (circK k a b) = view_as_line k a ⊚ view_as_line k b :=
   (lawMap_comp_circK k a b).symm
 
-/-- **stretch** multiplies: the slope of a composite line is the product of the slopes. -/
-theorem stretch_comp (f g : Aff R) : stretch (f ⊚ g) = stretch f * stretch g := rfl
+/-- Stretch multiplies: the slope of a composite line is the product of the slopes. A plain lemma about the
+    `Aff.stretch` field. Mathlib: `AffineMap.linear_comp` (ours: `AffineMap.linear` is the slope). -/
+theorem stretch_comp (f g : Aff R) : (f ⊚ g).stretch = f.stretch * g.stretch := rfl
 
 /-- **collapse**: the element 0 is the line y = x. -/
 theorem view_as_line_zero (k : R) : view_as_line k 0 = Aff.id := lawMap_zero k
@@ -135,10 +131,10 @@ theorem compose_apply (k a b : R) : circK k a b = (view_as_line k a).apply b := 
 /-- **absorb**: a flat line (slope 0, the wall) sends everything to its intercept, so composing after it
     changes nothing: apply, then the slope is 0.
     Plain words: A flat line sends everything to one value, so anything composed after it is swallowed.
-    Formal: if stretch (view_as_line k a) = 0, i.e. 1 + k·a = 0, then circK k a b = a for every b.
+    Formal: if (view_as_line k a).stretch = 0, i.e. 1 + k·a = 0, then circK k a b = a for every b.
 Mathlib: `Function.const_comp` (ours: the wall −1/k). -/
-theorem absorb {k a : R} (h : stretch (view_as_line k a) = 0) (b : R) : circK k a b = a := by
-  rw [compose_apply, Aff.apply, show (view_as_line k a).m = 0 from h, Semiring.zero_mul, AddCommMonoid.zero_add]; rfl
+theorem absorb {k a : R} (h : (view_as_line k a).stretch = 0) (b : R) : circK k a b = a := by
+  rw [compose_apply, Aff.apply, show (view_as_line k a).stretch = 0 from h, Semiring.zero_mul, AddCommMonoid.zero_add]; rfl
 
 /-- **stretch** of a composite of elements: the classic weighted lift, as three moves (lift, compose, stretch).
     Plain words: The steepness of a composite is the product of the two steepnesses.
@@ -195,7 +191,7 @@ theorem turn_turn (k c d v : R) : turn k d (turn k c v) = turn k (circK k c d) v
   rw [view_as_line_turn, view_as_line_turn, view_as_line_turn, view_as_line_compose, regroup]
 
 /-- A turn stretches every slope by the same factor, its value's slope. -/
-theorem stretch_turn (k c v : R) : stretch (view_as_line k (turn k c v)) = (1 + k * v) * (1 + k * c) := by
+theorem stretch_turn (k c v : R) : (view_as_line k (turn k c v)).stretch = (1 + k * v) * (1 + k * c) := by
   rw [view_as_line_turn, stretch_comp, stretch_view_as_line, stretch_view_as_line]
 
 /-! ### climb and flatten: the discrete helix -/
@@ -228,7 +224,7 @@ theorem flatten (k a : R) (m n : Nat) : wpow k a (m + n) = circK k (wpow k a m) 
 
 /-- A climb's slope is the slope to the n-th power (the classic `wpow_lift`, as climb then stretch).
     Not an RCL move: the move stretch_climb was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `map_pow`. -/
-theorem stretch_climb (k a : R) (n : Nat) : stretch (Aff.iter (view_as_line k a) n) = (1 + k * a) ^ n := by
+theorem stretch_climb (k a : R) (n : Nat) : (Aff.iter (view_as_line k a) n).stretch = (1 + k * a) ^ n := by
   induction n with
   | zero => exact (Semiring.pow_zero _).symm
   | succ n ih => rw [Aff.iter, stretch_comp, ih, stretch_view_as_line, view_as_power_with_one_factor_split_off]
@@ -244,7 +240,7 @@ theorem stretch_climb (k a : R) (n : Nat) : stretch (Aff.iter (view_as_line k a)
 
 /-- **shrink**: the line that undoes a has the reciprocal slope: (1 + k·a)(1 + k·a') = 1.
     Not an RCL move: the move shrink was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `map_inv`, `Units.mul_inv`. -/
-theorem shrink_undo {k a a' : R} (h : circK k a a' = 0) : stretch (view_as_line k a) * stretch (view_as_line k a') = 1 := by
+theorem shrink_undo {k a a' : R} (h : circK k a a' = 0) : (view_as_line k a).stretch * (view_as_line k a').stretch = 1 := by
   rw [stretch_view_as_line, stretch_view_as_line, ← stretch_compose, h, Semiring.mul_zero, Semiring.add_zero]
 
 instance (k : R) : Std.Associative (circK k) := ⟨compose_assoc k⟩
@@ -269,15 +265,15 @@ section Ring
 variable {R : Type} [CommRing R]
 
 /-- On dial −1 a slope reads 1 − a: the chance that an event doesn't happen. -/
-theorem stretch_view_as_line_neg_one (a : R) : stretch (view_as_line (-1) a) = 1 - a := by
+theorem stretch_view_as_line_neg_one (a : R) : (view_as_line (-1) a).stretch = 1 - a := by
   rw [stretch_view_as_line]; grind
 
 /-- …and reading the chance back: 1 minus the slope gives the element. -/
-theorem unstretch_neg_one (a : R) : 1 - stretch (view_as_line (-1) a) = a := by
+theorem unstretch_neg_one (a : R) : 1 - (view_as_line (-1) a).stretch = a := by
   rw [stretch_view_as_line_neg_one]; grind
 
 /-- On dial −d a slope reads 1 − d·a: the squeeze factor of a lens of power a over a gap d (page 0.4.2). -/
-theorem stretch_view_as_line_neg (d a : R) : stretch (view_as_line (-d) a) = 1 - d * a := by
+theorem stretch_view_as_line_neg (d a : R) : (view_as_line (-d) a).stretch = 1 - d * a := by
   rw [stretch_view_as_line]; grind
 
 end Ring
@@ -288,8 +284,8 @@ variable {K : Type} [Field K]
 /-- **solve**: a tilted line (slope ≠ 0) reaches every value c, at x = (c − intercept)/slope. The line's one
     piece of field arithmetic, done once.
     Not an RCL move: the move solve was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `eq_div_iff`; `AffineEquiv`. -/
-theorem solve (f : Aff K) (c : K) (h : stretch f ≠ 0) : f.apply ((c - f.b) / stretch f) = c := by
-  simp only [Aff.apply, stretch] at *; grind
+theorem solve (f : Aff K) (c : K) (h : f.stretch ≠ 0) : f.apply ((c - f.b) / f.stretch) = c := by
+  simp only [Aff.apply] at *; grind
 
 end Field
 

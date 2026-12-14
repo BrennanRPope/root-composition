@@ -105,17 +105,17 @@ section Ring
 variable {R : Type} [CommRing R]
 
 /-- A line acting on a point kept as a pair (p, w), read as p / w; no division happens. -/
-def applyH (f : Aff R) (x : R × R) : R × R := (f.m * x.1 + f.b * x.2, x.2)
+def applyH (f : Aff R) (x : R × R) : R × R := (f.stretch * x.1 + f.b * x.2, x.2)
 
 /-- The input that gives c, kept as a pair: (c − b, m), read as (c − b) / m. -/
-def solveH (f : Aff R) (c : R) : R × R := (c - f.b, f.m)
+def solveH (f : Aff R) (c : R) : R × R := (c - f.b, f.stretch)
 
 /-- **defer**: the line sends the deferred answer to (m·c, m), which reads as c. No slope-≠-0 case: at the wall
     (m = 0) the answer is the pair (0, 0), the point with no reading, instead of a case split or a junk value.
     Plain words: Solve a line without dividing: keep the answer as a pair and read it off only at the end, so a flat line needs no special case.
-    Formal: solveH f c = (c − f.b, f.m), a pair (numerator, denominator); applyH f (solveH f c) = (f.m·c, f.m), which reads as c whenever f.m ≠ 0.
+    Formal: solveH f c = (c − f.b, f.stretch), a pair (numerator, denominator); applyH f (solveH f c) = (f.stretch·c, f.stretch), which reads as c whenever f.stretch ≠ 0.
   -/
-theorem defer_solve (f : Aff R) (c : R) : applyH f (solveH f c) = (f.m * c, f.m) := by
+theorem defer_solve (f : Aff R) (c : R) : applyH f (solveH f c) = (f.stretch * c, f.stretch) := by
   unfold applyH solveH; simp only [Prod.mk.injEq]; constructor <;> grind
 
 /-- And deferred points go through composition with no division: do g, then f. -/
@@ -128,7 +128,7 @@ section Field
 variable {K : Type} [Field K]
 
 /-- Off the wall, dividing at the end gives `solve`'s answer. -/
-theorem defer_reads (f : Aff K) (c : K) : (solveH f c).1 / (solveH f c).2 = (c - f.b) / stretch f := rfl
+theorem defer_reads (f : Aff K) (c : K) : (solveH f c).1 / (solveH f c).2 = (c - f.b) / f.stretch := rfl
 
 /-- **yield_wall_fixed** (was pin): every line on dial k ≠ 0 leaves the wall −1/k where it is (the borrowed "fix", a fixed point).
     Plain words: Every line on a nonzero dial leaves the wall point where it is.
@@ -200,7 +200,7 @@ section Decline
 variable {K : Type} [Field K] [DecidableEq K]
 
 /-- The input that gives c, or nothing at the wall: no junk value. -/
-def solveOpt (f : Aff K) (c : K) : Option K := if stretch f = 0 then none else some ((c - f.b) / stretch f)
+def solveOpt (f : Aff K) (c : K) : Option K := if f.stretch = 0 then none else some ((c - f.b) / f.stretch)
 
 /-- **decline**: an answer that comes back is a real answer...
     Not an RCL move: the move decline was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Option` (core Lean). -/
@@ -213,7 +213,7 @@ theorem decline_some {f : Aff K} {c x : K} (h : solveOpt f c = some x) : f.apply
     exact solve f c hm
 
 /-- ... and nothing comes back exactly at the wall. -/
-theorem decline_none (f : Aff K) (c : K) : solveOpt f c = none ↔ stretch f = 0 := by
+theorem decline_none (f : Aff K) (c : K) : solveOpt f c = none ↔ f.stretch = 0 := by
   unfold solveOpt; split <;> simp_all
 
 end Decline

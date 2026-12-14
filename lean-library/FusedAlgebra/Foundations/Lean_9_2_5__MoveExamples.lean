@@ -63,6 +63,8 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_24__FractionPowers
 import FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas
 import FusedAlgebra.Foundations.Lean_9_2_5_4_27__CurveBoxes
 import FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity
+import FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog
+import FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog
 
 namespace Moves.Examples
 
@@ -78,7 +80,7 @@ example (k c d v : Int) : turn k d (turn k c v) = turn k (circK k c d) v := by b
 example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by by_slopes
 
 -- move: carry | both | tactic | carry
-example (k a b : Int) : stretch (view_as_line k (circK k a b)) = stretch (view_as_line k a) * stretch (view_as_line k b) := by carry
+example (k a b : Int) : (view_as_line k (circK k a b)).stretch = (view_as_line k a).stretch * (view_as_line k b).stretch := by carry
 
 -- move: moves_normalize | camera | tactic | moves_normalize
 example (a b : Int) : circ a b = circK 1 a b := by moves_normalize
@@ -91,8 +93,8 @@ example (r x y : Rat) (hr : 0 < r) (h : 0 < x) : 0 < (scale r (x, y)).1 := by se
 -- move: view as line | camera | move | Moves.view_as_line_compose, def:view_as_line
 example (k a b : Int) : view_as_line k (circK k a b) = view_as_line k a ⊚ view_as_line k b := view_as_line_compose k a b
 
--- move: stretch | query | move | Moves.stretch_view_as_line, Moves.stretch_comp, def:stretch
-example (k a b : Int) : stretch (view_as_line k a ⊚ view_as_line k b) = (1 + k * a) * (1 + k * b) := by
+-- stretch is the `Aff.stretch` field, not a move (Brennan, Dec 14, 2026: "Make it a field"); its lemmas stay:
+example (k a b : Int) : (view_as_line k a ⊚ view_as_line k b).stretch = (1 + k * a) * (1 + k * b) := by
   rw [stretch_comp, stretch_view_as_line, stretch_view_as_line]
 
 -- move: swap | camera | move | Moves.swap
@@ -102,7 +104,7 @@ example (k a b : Int) : view_as_line k a ⊚ view_as_line k b = view_as_line k b
 example (k a b : Int) (h : view_as_line k a = view_as_line k b) : a = b := by_lift h
 
 -- move: absorb | query | move | Moves.absorb
-example (k a b : Int) (h : stretch (view_as_line k a) = 0) : circK k a b = a := absorb h b
+example (k a b : Int) (h : (view_as_line k a).stretch = 0) : circK k a b = a := absorb h b
 
 -- move: stretch_compose | query | move | Moves.stretch_compose
 example (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := stretch_compose k a b
@@ -153,7 +155,7 @@ example (a b c : Int) (h : 1 + 2 * b = 0) : 1 + 2 * fold 2 [a, b, c] = 0 :=
 example (k a : Rat) (hk : k ≠ 0) : (view_as_line k a).apply (-1 / k) = -1 / k := yield_wall_fixed k a hk
 
 -- move: defer | camera | candidate | Moves.Borrowed.defer_solve, Moves.Borrowed.defer_compose, Moves.Borrowed.defer_reads, def:applyH, def:solveH
-example (f : Aff Int) (c : Int) : applyH f (solveH f c) = (f.m * c, f.m) := defer_solve f c
+example (f : Aff Int) (c : Int) : applyH f (solveH f c) = (f.stretch * c, f.stretch) := defer_solve f c
 
 -- move: yield composition monotone in both inputs | query | candidate | Moves.Borrowed.yield_composition_monotone_in_both_inputs, Moves.Borrowed.bracket
 example (k a₁ a₂ b₁ b₂ : Rat) (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
@@ -504,5 +506,32 @@ example {a b m M : Rat} (c : Moves.Limits.NumberCurves.NumberCurve a b) (hab : a
     (hm : ∀ t ht, Moves.Limits.Bracket.ofRat m ≤ c.value t ht) (hM : ∀ t ht, c.value t ht ≤ Moves.Limits.Bracket.ofRat M) :
     Moves.Limits.Bracket.ofRat (m * (b - a)) ≤ c.area hab ∧ c.area hab ≤ Moves.Limits.Bracket.ofRat (M * (b - a)) :=
   Moves.Limits.GammaTFormToInfinity.yield_number_curve_area_between_height_bounds_times_width c hab hm hM
+
+-- move: yield area under reciprocal equal log rise | query | candidate | Moves.Limits.AreaLog.yield_area_under_reciprocal_equal_log_rise
+-- (used on page 9.2.5.4.31: the area under 1/x from 1 to 2 is log 2 − log 1)
+example : Moves.Limits.AreaLog.areaUnderReciprocal 1 2 (by decide +kernel) (by decide +kernel) ≈
+    Moves.Limits.Bracket.sub (Moves.Limits.log 2 (by decide +kernel)) (Moves.Limits.log 1 (by decide +kernel)) :=
+  Moves.Limits.AreaLog.yield_area_under_reciprocal_equal_log_rise (by decide +kernel) (by decide +kernel)
+
+-- move: yield equal area under reciprocal by scaling | query | candidate | Moves.Limits.AreaLog.yield_equal_area_under_reciprocal_by_scaling
+-- (used on page 9.2.5.4.31 for log(x·y) = log x + log y)
+example : Moves.Limits.AreaLog.areaUnderReciprocal (3 * 1) (3 * 2) (by decide +kernel) (by decide +kernel) ≈
+    Moves.Limits.AreaLog.areaUnderReciprocal 1 2 (by decide +kernel) (by decide +kernel) :=
+  Moves.Limits.AreaLog.yield_equal_area_under_reciprocal_by_scaling (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+-- move: yield log of product equal sum of logs | query | candidate | Moves.Limits.AreaLog.yield_log_of_product_equal_sum_of_logs
+-- (used on page 9.2.5.4.31: log 6 = log 2 + log 3)
+example : Moves.Limits.log (2 * 3) (by decide +kernel) ≈
+    Moves.Limits.Bracket.add (Moves.Limits.log 2 (by decide +kernel)) (Moves.Limits.log 3 (by decide +kernel)) :=
+  Moves.Limits.AreaLog.yield_log_of_product_equal_sum_of_logs (by decide +kernel) (by decide +kernel)
+
+-- move: yield log rise between inner and outer boxes | query | candidate | Moves.Limits.ExpOfLog.yield_log_rise_between_inner_and_outer_boxes
+-- Boxes under 1/x on [1, 2]: 1/2 ≤ log 2 − log 1 ≤ 1.
+example := Moves.Limits.ExpOfLog.yield_log_rise_between_inner_and_outer_boxes (a := 1) (b := 2) (by decide +kernel) (by decide +kernel)
+
+-- move: yield exp of log equal fraction | query | candidate | Moves.Limits.ExpOfLog.yield_exp_of_log_equal_fraction
+-- e undoes log at 3.
+example : Moves.Limits.PowerOfNumber.expOfNumber (Moves.Limits.log 3 (by decide +kernel)) ≈ Moves.Limits.Bracket.ofRat 3 :=
+  Moves.Limits.ExpOfLog.yield_exp_of_log_equal_fraction (by decide +kernel)
 
 end Moves.Examples
