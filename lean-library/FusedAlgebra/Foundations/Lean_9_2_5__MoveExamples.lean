@@ -68,6 +68,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_31__AreaLog
 import FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog
 import FusedAlgebra.Foundations.Lean_9_2_5_4_33__GammaOfNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_4_34__GammaStepOfNumber
+import FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution
 
 namespace Moves.Examples
 
@@ -536,5 +537,10 @@ example := Moves.Limits.GammaStepOfNumber.yield_successive_cross_product_sum_at_
 -- Example (setting t^s times e^(−t)): s = 1 on [1, 2]: the area under t·e^(−t) is the area under e^(−t) plus 1·e^(−1) − 2·e^(−2).
 example := Moves.Limits.GammaStepOfNumber.yield_area_by_parts_of_power_times_exp (Moves.Limits.Bracket.ofRat 1)
   (fun _ => (by decide : (0 : Rat) ≤ 1)) (a := 1) (b := 2) (by decide) (by decide)
+
+-- move: yield equal area by substitution | query | candidate | Moves.Limits.AreaBySubstitution.yield_equal_area_by_substitution, Moves.Limits.AreaBySubstitution.angle_area_keeps_by_turning
+-- Example (setting: turning the slope by 1/5): the area under 1/(1 + s²) from 1/5 to 5/12 is the area from 0 to 1/5.
+example := Moves.Limits.AreaBySubstitution.angle_area_keeps_by_turning (c := 1 / 5) (a := 0) (b := 1 / 5)
+  (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 end Moves.Examples
