@@ -41,6 +41,8 @@ The figure's printout checks both panels numerically ([`figures_output.txt`](fig
 
 ## What is still open
 
+Done the same day: the telescope, on [9.2.5.4.42](../9_2_5_4_42__stirling-remainder/README.md).
+
 The next rungs (on [docs/LEE-YANG-BOUNDS.md](../../../../../docs/LEE-YANG-BOUNDS.md)): add the steps up (a telescope over
 log n!, which needs log of a product of whole numbers, already a move) to get d(n) falling with d(n) − 1/(12n)
 rising, so d(n) settles on a number C with C + 1/(12n + 1) < d(n) < C + 1/(12n); then C = log √(2π) from

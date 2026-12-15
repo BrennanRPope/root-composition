@@ -20,7 +20,7 @@ are checked numerically; each still has hand steps open (see the survey page). N
 
 | Bound, in plain words | Likely rests on | In moves? |
 |---|---|---|
-| The peak: the integrand's high point, times the width of its bump, is at most the full size. | Stirling's formula with an explicit remainder (Robbins, 1955) | **started** Dec 15: Robbins' step for every n ≥ 1 ([9.2.5.4.41](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_41__stirling-step/README.md)); the telescope to the remainder is next (ladder below) |
+| The peak: the integrand's high point, times the width of its bump, is at most the full size. | Stirling's formula with an explicit remainder (Robbins, 1955) | **started** Dec 15: Robbins' step ([9.2.5.4.41](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_41__stirling-step/README.md)) and Stirling with remainder ([9.2.5.4.42](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_42__stirling-remainder/README.md)); C = log √(2π) is next (ladder below) |
 | Stretch backward: along the exact steepest path the step length is at most 1. | Steepest-descent path bounds (Olver, *Asymptotics and Special Functions*, ch. 4; Boyd, 1994) | no |
 | Stretch forward: the step length is at most 1 + √(1 + 1/q)·σ. | Same as above | no |
 | Tails: the far ends add at most e^(−x), because log(1 + x) ≤ x. | The tangent line of log (concavity) | **yes** at fractions, Dec 12: log(1 + x) ≤ x and 1 + x ≤ eˣ for the numbers themselves ([9.2.5.4.1](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_1__exp-log-cos/README.md)); the sum of the far ends still needs integrals |
@@ -66,8 +66,8 @@ then let's work on [that]. I want to work our way fundamental to more complex st
 | 0 | Triangle, reverse triangle, AM–GM, Young, Cauchy–Schwarz, alternating cut, tangent bounds, exp, log, cos, areas, Γ, Γ(1/2) = √π | the operation, brackets of fractions | in moves |
 | 1 | A sum under a geometric series sits under its total (comparison test) | rung 0 | **done** Dec 15: candidate yield partial sum at most geometric series by termwise bound ([9.2.5.4.41](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_41__stirling-step/README.md)) |
 | 2 | Robbins' step: (n + ½)·log(1 + 1/n) − 1 between 1/(3(2n + 1)²) and 1/(12n) − 1/(12(n + 1)) | rung 1, log's series | **done** Dec 15 ([9.2.5.4.41](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_41__stirling-step/README.md)) |
-| 3 | Stirling with remainder: log n! = (n + ½)·log n − n + C + r(n), 1/(12n + 1) < r(n) < 1/(12n) | rung 2 added up (a telescope), log of a product | next |
-| 4 | C = log √(2π) | rung 3, Γ(1/2) = √π through Wallis' product | after rung 3 |
+| 3 | Stirling with remainder: log n! = (n + ½)·log n − n + C + r(n), 1/(12n + 1) < r(n) < 1/(12n) | rung 2 added up (a telescope), log of a product | **done** Dec 15 (≤ form): candidate yield bound across many steps by telescoping step bounds ([9.2.5.4.42](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_42__stirling-remainder/README.md)) |
+| 4 | C = log √(2π) | rung 3, Γ(1/2) = √π through Wallis' product | next |
 | 5 | sinh(z)/z increases (series with terms at or above 0 rises) | rung 0 | open, independent of 3 and 4 |
 | 6 | Beta moments, B(a, b) = Γ(a)Γ(b)/Γ(a + b) | Γ, swapping order, substitution | open |
 | 7 | Watson's lemma with its error; the far ends' sums | rungs 0 and 6, areas out to infinity | open |
