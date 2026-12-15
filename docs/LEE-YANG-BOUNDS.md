@@ -3,7 +3,7 @@
 **What this is.** A short list of the size bounds that the two Lee–Yang hand proofs lean on, each in plain words with
 the known inequality it most likely rests on, and whether it is in moves (Root Composition Language) yet. It is the
 map for bound proof golf: build these as moves first, then write Lee–Yang itself in the language. Status: working
-list, Dec 12, 2026. Parents: [proof golf (9.2.5.3)](../topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/README.md)
+list, Dec 12, 2026, refreshed Dec 15, 2026 (the ladder below). Parents: [proof golf (9.2.5.3)](../topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/README.md)
 and the Lee–Yang work on the
 [shape-dial survey (2.2.5, section N3)](../topics/2__shapes/2_2_5__shape-dial-survey/README.md).
 
@@ -20,7 +20,7 @@ are checked numerically; each still has hand steps open (see the survey page). N
 
 | Bound, in plain words | Likely rests on | In moves? |
 |---|---|---|
-| The peak: the integrand's high point, times the width of its bump, is at most the full size. | Stirling's formula with an explicit remainder (Robbins, 1955) | no; needs Gamma |
+| The peak: the integrand's high point, times the width of its bump, is at most the full size. | Stirling's formula with an explicit remainder (Robbins, 1955) | **started** Dec 15: Robbins' step for every n ≥ 1 ([9.2.5.4.41](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_41__stirling-step/README.md)); the telescope to the remainder is next (ladder below) |
 | Stretch backward: along the exact steepest path the step length is at most 1. | Steepest-descent path bounds (Olver, *Asymptotics and Special Functions*, ch. 4; Boyd, 1994) | no |
 | Stretch forward: the step length is at most 1 + √(1 + 1/q)·σ. | Same as above | no |
 | Tails: the far ends add at most e^(−x), because log(1 + x) ≤ x. | The tangent line of log (concavity) | **yes** at fractions, Dec 12: log(1 + x) ≤ x and 1 + x ≤ eˣ for the numbers themselves ([9.2.5.4.1](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_1__exp-log-cos/README.md)); the sum of the far ends still needs integrals |
@@ -36,7 +36,7 @@ are checked numerically; each still has hand steps open (see the survey page). N
 | The far bound: each end is at most its own size. | Triangle inequality | yes, squared form |
 | Near p = 1: the error of the first terms is small. | Watson's lemma, with its error term | no |
 | A floor under the total: the big part minus the small part. | Reverse triangle inequality, \|M₁\| − \|M₀\| ≤ \|M\| | **yes**, squared form: [9.2.5.3.15](../topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_15__reverse-triangle/README.md), Dec 12 (candidate **yield lower bound by reverse triangle**; the one line from the triangle move only gives a ceiling form over the fractions, so the floor takes a tilted sum) |
-| The end pieces in closed form. | Beta-function moments | no; needs Gamma |
+| The end pieces in closed form. | Beta-function moments | no; Gamma for every number s is in moves ([9.2.5.4.33](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_33__gamma-of-number/README.md)), and swapping order and substitution too, so B(a, b) = Γ(a)Γ(b)/Γ(a + b) is reachable (ladder below) |
 
 ## Bounds used along the way
 
@@ -49,12 +49,30 @@ are checked numerically; each still has hand steps open (see the survey page). N
 ## Gaps in the language
 
 - **Limits: started Dec 12, 2026** ([9.2.5.4](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/README.md)). A number is now its brackets of fractions, and two candidate moves (yield upper bound of limit by every lower bracket end, yield lower bound of limit by every upper bracket end) carry a bound from every cut to the number; e is the first one built. exp and cos at every fraction and log(1 + x) for 0 ≤ x ≤ 1 followed the same day ([9.2.5.4.1](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_1__exp-log-cos/README.md)), with 1 + x ≤ eˣ and log(1 + x) ≤ x proved for the numbers themselves. Adding and multiplying numbers followed ([9.2.5.4.2](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_2__arithmetic/README.md)), then equality of numbers with the usual laws ([9.2.5.4.3](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_3__equality/README.md)) and the series product, exp (a + b) = exp a · exp b ([9.2.5.4.4](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_4__series-product/README.md)), then sin with cos² + sin² = 1 ([9.2.5.4.5](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_5__sin/README.md)) and log for every fraction y > 0 ([9.2.5.4.6](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_6__log/README.md)) and π as a number ([9.2.5.4.7](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_7__pi/README.md)) and i with e^(it) = cos t + i sin t ([9.2.5.4.8](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_8__i/README.md)) and angle addition ([9.2.5.4.9](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_9__angle-addition/README.md)) and cos and sin of a number ([9.2.5.4.10](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_10__cos-of-a-number/README.md)). Still open: integrals and Gamma.
-- **No Gamma yet.** exp, log and cos exist at fractional points, and numbers can now be added and multiplied
-  (9.2.5.4.2), but Gamma needs an integral. This sits under the peak bound, the stretch bounds and the Beta moments.
-- **No integrals.** The bounds are on integrals along a path. Over the fractions the closest thing is a finite sum
-  (a Riemann sum); the step to the integral is the same missing limit.
+- **Integrals and Gamma: done Dec 13 to 14, 2026.** Areas under curves and out to infinity
+  ([9.2.5.4.14](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_14__integral/README.md) to 9.2.5.4.17), Γ(s) for every number s
+  ([9.2.5.4.33](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_33__gamma-of-number/README.md)), Γ(s + 1) = s·Γ(s) (9.2.5.4.34), swapping the order of two
+  areas (9.2.5.4.38) and Γ(1/2) = √π ([9.2.5.4.40](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_40__root-of-number/README.md)).
 - **The steepest path itself** is defined by an equation with exp in it; without exp the path is not a thing the
   language can name.
+
+## The ladder, from the most basic piece up (Dec 15, 2026)
+
+Brennan, Dec 15, 2026, on a call: "work on the bound moves as much as we can, if there's anything they depend on,
+then let's work on [that]. I want to work our way fundamental to more complex stuff."
+
+| Rung | Piece | Needs | Status |
+|---|---|---|---|
+| 0 | Triangle, reverse triangle, AM–GM, Young, Cauchy–Schwarz, alternating cut, tangent bounds, exp, log, cos, areas, Γ, Γ(1/2) = √π | the operation, brackets of fractions | in moves |
+| 1 | A sum under a geometric series sits under its total (comparison test) | rung 0 | **done** Dec 15: candidate yield partial sum at most geometric series by termwise bound ([9.2.5.4.41](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_41__stirling-step/README.md)) |
+| 2 | Robbins' step: (n + ½)·log(1 + 1/n) − 1 between 1/(3(2n + 1)²) and 1/(12n) − 1/(12(n + 1)) | rung 1, log's series | **done** Dec 15 ([9.2.5.4.41](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_41__stirling-step/README.md)) |
+| 3 | Stirling with remainder: log n! = (n + ½)·log n − n + C + r(n), 1/(12n + 1) < r(n) < 1/(12n) | rung 2 added up (a telescope), log of a product | next |
+| 4 | C = log √(2π) | rung 3, Γ(1/2) = √π through Wallis' product | after rung 3 |
+| 5 | sinh(z)/z increases (series with terms at or above 0 rises) | rung 0 | open, independent of 3 and 4 |
+| 6 | Beta moments, B(a, b) = Γ(a)Γ(b)/Γ(a + b) | Γ, swapping order, substitution | open |
+| 7 | Watson's lemma with its error; the far ends' sums | rungs 0 and 6, areas out to infinity | open |
+| 8 | The steepest path as an object, and its step bounds | exp and log of a number on a path | open |
+| 9 | The peak bound, then Lee–Yang in moves | rungs 3 to 8 | open |
 
 ## Known vs new
 

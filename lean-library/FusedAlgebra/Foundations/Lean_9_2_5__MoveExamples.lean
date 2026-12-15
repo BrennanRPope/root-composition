@@ -72,6 +72,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution
 import FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare
 import FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder
 import FusedAlgebra.Foundations.Lean_9_2_5_4_39__GammaHalfSquare
+import FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep
 
 namespace Moves.Examples
 
@@ -547,5 +548,10 @@ example := Moves.Limits.GammaHalfSquare.yield_limit_of_squares_equal_square_of_l
 -- move: yield square of area to infinity equal by shrinking bound | query | shortcut | Moves.Limits.GammaHalfSquare.yield_square_of_area_to_infinity_equal_by_shrinking_bound, Moves.Limits.GammaHalfSquare.bell_area_to_infinity_squared_equal_quarter_pi, Moves.Limits.GammaHalfSquare.gamma_half_squared_equal_pi
 -- Example (setting: the bell e^(−u²)): its area out to infinity, squared, is π/4, so Γ(1/2)² = π.
 example := Moves.Limits.GammaHalfSquare.gamma_half_squared_equal_pi
+
+-- move: yield partial sum at most geometric series by termwise bound | query | candidate | Moves.Limits.StirlingStep.yield_partial_sum_at_most_geometric_series_by_termwise_bound
+-- Example (setting: log's atanh series past its first term, each 1/(2k + 1) rounded up to 1/3): Robbins' Stirling step,
+-- (n + ½)·log(1 + 1/n) − 1 between 1/(3(2n + 1)²) and 1/(12n) − 1/(12(n + 1)), here at n = 1.
+example := Moves.Limits.StirlingStep.stirling_step 1 (by decide)
 
 end Moves.Examples
