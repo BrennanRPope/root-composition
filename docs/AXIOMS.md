@@ -13,7 +13,7 @@ little too muddy." It uses two words instead:
 - **Axioms:** the starting assumptions, taken as true without proof (section 1). The first is the operation
   a ∘ₖ b = a + b + k·ab, which older pages call "the operation" and which since Dec 14, 2026 is a
   chain of three single-purpose parts on finite counts (axioms 1a to 1c); the others are local frames (finitely many points with neighbours, each with its own clock and
-  rulers and its own state of motion, axioms 2a to 2c, split Dec 14 and accepted Dec 15), their tendency to agree (axiom 3), and two flagged patches (turns at a cell are multiplications by its values, axiom 6, a frame's tick included; two cells combine as a product, axiom 7). Two more patches were retired: long threads (axiom 4) on Dec 2, since it follows
+  rulers and its own state of motion, axioms 2a to 2c, split Dec 14 and accepted Dec 15), their tendency to agree (axiom 3), and their meetings (a pull is a meeting, axiom 6; records are values and meeting nothing changes nothing, axioms 7a and 7b; proposed on a branch Dec 15), flagged where they are readings, not derived. Two more patches were retired: long threads (axiom 4) on Dec 2, since it follows
   from axioms 6 and 7 (C95, C98), and the log reading its last x entries (axiom 5) on Dec 4, folded into axiom 6 (C113).
 - **Core results:** the main path from the axioms to what we observe (section 2). A core result proved in Lean
   is a **core theorem**. Each core result is a heading, and the quicker follow-ons that lean on it sit under it as
@@ -170,6 +170,43 @@ stretch, below). Pages that cite "axiom 2" or "axioms 1 to 3" keep their meaning
   add more such motions (standard linear algebra, not Lean). So x = 2 exactly and μ = 1. Still flagged: the reading is a
   choice. The cost: lossy runs (μ < 1) carry a time direction, and a lossless update rings and never settles. Replaces
   22:05's "the update reads as few past entries as it can", which this now gives.
+
+**Axioms 6 and 7, meetings: three single-purpose parts** (split Dec 15, 2026, *proposed on a branch, waiting on
+Brennan's review*). His rule, Dec 14 call: "for all axioms, I want them to be single responsibility and composable";
+for axiom 7, "if we ... have to loosen axiom seven, that ... means ... we probably need to split it up into smaller,
+more simple axioms." Since Dec 5 most of what axioms 6 and 7 said has been proved from axiom 2b plus a few readings
+(C119, C120, C121, Lean). This split keeps only those readings as axioms, one job each, and lists what is proved as
+the core results it already is.
+
+<p align="center"><img src="axioms/axiom67_parts.png" width="96%" alt="Four panels: 6, a cell and its two neighbours meet, and the meeting gives the cell's next tick; 7a, cells a and b meet and their record is one value of the same kind; 7b, a meeting the empty record gives a back; and what follows: turns multiply, a tick is a turn, two cells combine as a product"></p>
+
+- **Axiom 6, a pull is a meeting:** the pull on a cell is that cell meeting its neighbours. *Flagged:* a reading, not
+  derived; a cubic pull and sine sync pass every other rule tried (C121). The flag would come off if axiom 3's
+  agreement were shown linear in the differences.
+- **Axiom 7a, records are values:** a meeting's record is a value the operation acts on, in the same set as a cell's
+  values (axiom 1 read on records; with 2b, each record has one zero, and moving a cell's zero moves the record's).
+- **Axiom 7b, meeting nothing changes nothing:** a cell meeting the empty cell leaves its record as it was,
+  J(a, e) = a, as a ∘ 0 = a does for the operation. *Flagged.* Since Dec 8 this one line is known to say exactly
+  what the Dec 5 wording said in two, "meetings group" and "meetings lose nothing" (`OneJointZero.zero_meets_iff`),
+  and those two are independent of each other (`fifth_passes_but_not_grouping`, `absr_passes_and_groups_but_loses`),
+  so the two-rule wording carried a hidden link; 7b states the one fact both come from.
+
+What the old wording said that is now proved, kept as core results and no longer assumed:
+
+- **Turns are multiplications** by a cell's values: from 2b alone (C119, `NoSharedZero.rezero_is_mult`), on any set.
+- **A frame's tick is one of those turns**, reading its last two entries (what was axiom 5): from 2b and 6 (C121,
+  C113).
+- **Two cells combine as a product** (the tensor product over fractions), and the four-product record: from 2b, 7a
+  and 7b (C120, Lean for two cells). *Open:* three or more cells, checked by numbers, not yet in Lean.
+- **Values have fraction parts**: from axiom 1's counts (1a to 1c, the fraction dial built from counts, Dec 14).
+
+Nothing is loosened: 6 says what the Dec 5 tick reading said, 7a says what the Dec 5 "every record is a value in one
+set" said (one zero per record was already axiom 2 on records), and 7b is equivalent to the Dec 5 pair "meetings group,
+meetings lose nothing" (Lean). Every result the old wording gave still follows, now from named parts (C82's complex
+values, C98's threads). Pages that cite "axiom 6" or "axiom 7" keep their meaning: axiom 7 is the chain 7a to 7b.
+
+*Before (Dec 2 to Dec 15, 2026), kept as it was:*
+
 - **Axiom 6, turns at a cell are multiplications by its values (flagged: a patch, unproven until derived).** Added
   Dec 2, 2026, 05:48, on Brennan's word, replacing the earlier axiom 6 ("values are complex", 05:24 to 05:48). His
   words: "remove the axiom of use complex numbers because it doesn't really read like an axiom, and then put in place
@@ -256,7 +293,7 @@ stretch, below). Pages that cite "axiom 2" or "axioms 1 to 3" keep their meaning
   ([3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md), C108;
   [4.4.29.32.1](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/README.md)).
 - **Assumptions:** finite collections, combined by picking from one, the other or both, with k kinds of pairing (axioms 1a to 1c; k a whole number, fractional and negative dials built from counts as above). Values on the other levels are built, with fraction parts (real numbers enter only as limits of fractions, Dec 8). Finitely many points, each with neighbours (axiom 2a); each has its own clock
-  and its own rulers, one frame (2b), whose own zero covers its state of motion (2c); frames tend to agree with their neighbours (3); turns at a cell are multiplications by its values, which follows from each point's own zero, turn and size both, and a frame's tick is one of them, reading its last two entries (axiom 6, flagged for the tick, which rests on a pull being a meeting with the neighbours; axiom 5 folded in Dec 4); two cells combine as a product, which follows from every record being a value with one zero and meetings that group and whose placements keep each value (axiom 7, flagged for the last two and for three or more cells). Complex values and the number of dimensions follow (C82). Nothing else is assumed: no length unit, no time direction, no
+  and its own rulers, one frame (2b), whose own zero covers its state of motion (2c); frames tend to agree with their neighbours (3); a pull is a meeting with the neighbours (axiom 6, flagged); a meeting's record is a value in the same set (7a) and meeting the empty cell changes nothing (7b, flagged; proposed on a branch Dec 15). Turns as multiplications (from 2b), a frame's tick as one of them (from 2b and 6; axiom 5 folded in Dec 4) and two cells as a product (from 2b, 7a and 7b; three or more cells checked by numbers) follow. Complex values and the number of dimensions follow (C82). Nothing else is assumed: no length unit, no time direction, no
   shared clock.
 - **Levels it runs on once they are built** ([0.4.4](../topics/0__trunk/0_4_4__operation-at-levels/README.md), C23): fractions (real
   numbers as their limit), complex numbers, **quaternions**, matrices and tensors. On quaternions and matrices order matters, by exactly

@@ -15,6 +15,33 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-15 13:40 · split (proposed, on a branch for review): axioms 6 and 7 become three single-purpose parts
+
+- **What changed:** axiom 6 keeps only the reading it was still flagged for: **6, a pull is a meeting** (the pull on a
+  cell is that cell meeting its neighbours). Axiom 7 becomes a chain of two: **7a, records are values** (a meeting's
+  record is a value the operation acts on, in the same set as a cell's) and **7b, meeting nothing changes nothing**
+  (J(a, e) = a). What the old wording stated but is proved moves out of the axioms to the core results it already
+  was: turns are multiplications (C119, from 2b), a frame's tick is one of them (C121, from 2b and 6), two cells
+  combine as a product (C120, from 2b, 7a and 7b), values have fraction parts (axiom 1's counts). *Status: on branch
+  claude/project-thread-0srs42, not on main; Brennan reviews it first. He chose to release 6 and 7 together (Dec 15,
+  "Release 6 and 7 together"), as a minor version only when he says.*
+- **Why:** Brennan, Dec 14, 2026, on a call: "for all axioms, I want them to be single responsibility and
+  composable"; for axiom 7, "if we ... have to loosen axiom seven ... we probably need to split it up into smaller,
+  more simple axioms." Dec 15: "We should draft axioms 6 and 7".
+- **Fixed:** the axioms now state only what is assumed: three short readings in place of two long entries that each
+  mixed a proved rule with an unproved one. The Dec 5 pair "meetings group" and "meetings lose nothing" are two
+  independent rules that together say exactly one thing (`OneJointZero.zero_meets_iff`, Lean, Dec 8), so 7b states that
+  one thing, the meetings' version of a ∘ 0 = a.
+- **Broke or put at risk:** none known yet. Each result the old wording gave still follows from the named parts
+  (C82, C98, C113, C119, C120, C121). Three or more cells in a product stay checked by numbers only, not Lean, as
+  before. 7b is equivalent to the old pair only given the one-zero rules, which 7a with 2b supplies; if 7a were
+  dropped, 7b alone would not give the product. No Lean change.
+- **Pages and claims affected:** docs/AXIOMS.md section 1 (axioms 6 and 7, the opening "Words" list, Assumptions);
+  docs/axioms/axiom67_parts.png and .py; CLAUDE.md (axiom 7 as a chain). No claim rows changed.
+- **Commit:** this push (branch).
+
+---
+
 ### 2026-12-14 21:50 · split (accepted Dec 15, 13:03): axioms 2 and 3 become four single-purpose parts
 
 - **What changed:** axiom 2, local frames, is split into a chain of three parts: 2a points and neighbours (there are
