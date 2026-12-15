@@ -4620,6 +4620,10 @@ FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice	BudgetPrice.loop_unchanged_by_pr
 FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice	BudgetPrice.numeraire	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice	BudgetPrice.potential_game	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice	BudgetPrice.shadow_price_is_potential	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__SlideFairGrid	SlideFairGrid.curvature_of_slide_eq_curvature	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__SlideFairGrid	SlideFairGrid.forwardDifference_comm	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__SlideFairGrid	SlideFairGrid.forwardDifference_reverse3	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__SlideFairGrid	SlideFairGrid.forwardDifference_sum3	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_1__TurnsBuilt	TurnsBuilt.Clock.cube_keeps	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_1__TurnsBuilt	TurnsBuilt.Clock.cube_not_undone	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_1__TurnsBuilt	TurnsBuilt.Clock.home_forces_degree_one	propext, Classical.choice, Quot.sound
@@ -4825,10 +4829,13 @@ FusedAlgebra.Topics.Lean_4_4_29_37__TwistCost	CircleOp.TwistCost.commuting_no_tw
 FusedAlgebra.Topics.Lean_4_4_29_37__TwistCost	CircleOp.TwistCost.derrick_balance	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_37__TwistCost	CircleOp.TwistCost.derrick_equal_iff	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_37__TwistCost	CircleOp.TwistCost.four_mul_le	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_37__TwistCost	CircleOp.TwistCost.grid_spacing_is_dilation	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_37__TwistCost	CircleOp.TwistCost.lift_order_gap_sq	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_37__TwistCost	CircleOp.TwistCost.no_twist_shrinks	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_37__TwistCost	CircleOp.TwistCost.sq_eq_zero'	propext
 FusedAlgebra.Topics.Lean_4_4_29_37__TwistCost	CircleOp.TwistCost.sq_nonneg'	propext
+FusedAlgebra.Topics.Lean_4_4_29_37__TwistCost	CircleOp.TwistCost.stretch_cost_scales_with_grid_spacing	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_37__TwistCost	CircleOp.TwistCost.twist_cost_scales_inverse_with_grid_spacing	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_38__LocalK	LocalK.carry_loop	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_38__LocalK	LocalK.carry_slope	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_38__LocalK	LocalK.loop_trivial	propext, Classical.choice, Quot.sound

@@ -86,4 +86,29 @@ theorem no_twist_shrinks (e2 l l' : Int) (he : 0 < e2) (hl : l' < l) : l' * e2 <
   have e : (l - l') * e2 = l * e2 - l' * e2 := by grind
   omega
 
+/-! ## On a finite grid (Dec 15, 2026): the grid spacing is Derrick's dilation
+
+  Axiom 2a (finitely many points) makes the smooth soup a limit of grids. On a cubic grid of spacing h, the page's
+  costs are sums over links and squares: a link's change d is read per unit length (d/h), a square's twist w (the
+  solid angle the field sweeps over it) per unit area (w/h²), and each is counted over a cell's volume h³. So the same
+  lattice data, read at spacing h, costs h·S + T/h, where S and T are pure sums over the grid with no h in them. That
+  is exactly the size dependence Derrick's argument needs (l above is the spacing), with no limit taken: shrinking
+  the spacing shrinks the knot, and the balance and the no-twist collapse hold on every grid. -/
+
+/-- On a grid of spacing h, one link's stretch cost, (d/h)² over a cell of volume h³, is h·d². -/
+theorem stretch_cost_scales_with_grid_spacing (d h : Rat) (hh : h ≠ 0) :
+    (d / h) * (d / h) * (h * h * h) = h * (d * d) := by
+  grind
+
+/-- On a grid of spacing h, one square's twist cost, (w/h²)² over a cell of volume h³, is w²/h. -/
+theorem twist_cost_scales_inverse_with_grid_spacing (w h : Rat) (hh : h ≠ 0) :
+    (w / (h * h)) * (w / (h * h)) * (h * h * h) = w * w / h := by
+  grind
+
+/-- So fixed lattice data read at spacing h costs h·S + T/h, and h times that is h²·S + T: Derrick's form with the
+    grid spacing as the size (`derrick_balance`, `no_twist_shrinks` then hold on every grid). -/
+theorem grid_spacing_is_dilation (S T h : Rat) (hh : h ≠ 0) :
+    h * (h * S + T / h) = h * h * S + T := by
+  grind
+
 end CircleOp.TwistCost

@@ -13,6 +13,57 @@
 
 ![The extra source the fair sync cost needs in empty space, (2c − 1) times Newton's field energy: −1 for the exponential patch, 0 for frame sync's c = 1/2, inside GW250114's allowed c ≥ 1/3; the clock-ruler budget, held at 1 by the patch and leaking as 1 − U²/4 under frame sync down to zero at the horizon; the ringing at spin 0.68, −15% tone and 0.68 of the cycles for the patch, Kerr's exactly for frame sync](figures/rc1_ruler_check.png)
 
+## On a finite grid (Dec 15, 2026)
+
+> Brennan, Dec 15, 2026, on a call, after axiom 2a (finitely many points) was kept: "The ones we know have an issue,
+> let's go ahead and start working on those." This page was one: it needs a sync cost fair to sliding the points
+> around, and on a finite net that fairness was the open piece [4.4.29.31](../4_4_29_31__lovelock-assumptions/README.md)
+> names (C81).
+
+**Result. The open step is now split in two, and each half is settled. At first order, the rung Fierz–Pauli's cost
+(C69) and Deser's route stand on, the loop-turn sync cost is exactly fair to sliding the points on any finite grid:
+proved in Lean, one argument for every grid. Past first order it cannot be exact on a fixed curved grid (known), but
+the whole sum of loop turns tends to the smooth, fair one as the cells shrink (known, Cheeger, Müller and Schrader
+1984), so Einstein's equation is the field equation of the grid's limit and this page's results stand as limit
+statements. Two pieces stay unproven: the convergence theorem is proved for curved space with no time direction
+(Riemannian), not yet for spacetime, and it needs cells that don't flatten.**
+
+![Left two: the curvature of a stretched patch on a grid, before and after every point slides by a wiggle, the same
+square by square; third: the plain sync sum charges the slide; right: on a jittered sphere the cap's total loop turn
+tends to the smooth curvature as cells shrink, while each cell's own curvature keeps its scatter](figures/rc2_grid.png)
+
+**1. What exactly was missing.** Lovelock's theorem needs a cost that charges nothing for sliding points smoothly
+(L3b on 4.4.29.31). On smooth space that is a symmetry; on finitely many points there is no smooth slide, only moving
+each point a little, and the question the change log asked was: does a finite net's sync cost converge to a fair one?
+
+**2. First order, exact on the grid (G1, Lean).** Moving every point by a small amount ξ changes the rulers' table
+by the slide's strain Δᵢξⱼ + Δⱼξᵢ (Δ is the change over one cell). The curvature a loop of cells measures at first
+order is built from second differences of the table. Every slide's contribution cancels, because one step along i then
+one along j lands where j then i does, so the differences commute. That is the whole proof
+([`curvature_of_slide_eq_curvature`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_30__SlideFairGrid.lean)),
+for any grid, any size and any number of directions, finite or not. Checked on a 4D periodic grid with whole numbers:
+all 256 components at all 625 points unchanged, exactly. The plain sync sum, Σh², goes from 749,018 to 2,179,190 under
+the same slide (G2, the miss 4.4.29.31 kept). This is the grid form of Saint-Venant's compatibility, which
+[`SpaceCurve.strain_flat`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_20__SpaceCurve.lean) proves for one
+wave; linearised Regge calculus keeps the same symmetry on a flat lattice (Roček and Williams 1981).
+
+**3. Past first order, not exact on a fixed grid (kept, known).** Once the cells are curved, moving a point changes
+the loop turns round it a little, so the exact fairness is gone on any fixed grid (Bahr and Dittrich 2009). We didn't
+look for a way round this: it is a property of finite nets, and it bounds what the theory can claim cell by cell.
+
+**4. The whole converges (G3, known).** What survives is the sum. Cheeger, Müller and Schrader (1984) proved that the
+loop-turn totals of piecewise-flat nets approximating a smooth curved space tend to its smooth curvature integrals as
+the cells shrink, for cells that don't flatten, and that the cell-by-cell version is false. The check shows both on a
+sphere: the total loop turn in a cap tends to 2π(1 − cos 1) (error 0.057 to 0.001 as cells shrink sixteenfold), while
+each cell's own curvature keeps a scatter of about 0.045 around the smooth value at every size. The Regge action is the
+total these theorems cover, so the net's cost tends to Einstein and Hilbert's, which is fair, and Lovelock's theorem
+applies to the limit. Solutions follow too, to second order in the cell size in the cases tried (Brewin and Gentle
+2001, Kasner), though not proved in general.
+
+**What it means.** C80 holds again, read as a limit: exact on any finite grid at first order, and Einstein's equation
+for the grid's limit at every order. Nothing here needs an axiom change. What is left open, for a later round: the
+convergence theorem for spacetime (one time direction), and whether the axioms keep cells from flattening.
+
 ## The journey
 
 **1. Where 4.4.29.21 stopped.** The whole-frame sync page found the stretch at first order: sync a whole frame (a clock and three rulers), use the cheapest cost that doesn't charge for relabelling, and the cost is Fierz–Pauli's, which makes space stretch as much as clocks slow (γ = 1). Fierz–Pauli is the lowest-order piece. It says nothing about U², which is where the spin check found the miss. The axioms page already noted where the next order might come from: "frame sync's own self-coupling past first order (Deser's completion gives general relativity instead)". This page does that check.
@@ -49,21 +100,37 @@ We also checked the shortcut, keeping the exponential clock but giving the ruler
 - Lovelock's conditions: the cost is local in the frames, has at most two derivatives, and lives in four dimensions. Higher-derivative costs would add terms that matter only at much higher curvature.
 - Empty space outside the hole, no cosmological constant (it is far too small to matter here).
 - The ringing of a Kerr hole is Kerr's by definition; the comparison with GW250114 uses the published δ values.
-- Checked symbolically and numerically; nothing here is proved in Lean.
+- Checked symbolically and numerically. On a finite grid (Dec 15): the first-order fairness is proved in Lean for any
+  grid whose steps commute (square, cubic or periodic); the limit at every order rests on Cheeger, Müller and
+  Schrader's theorem, which is proved for Riemannian (no time direction) piecewise-flat nets whose cells don't flatten.
+  That it carries to spacetime, and that the axioms keep cells from flattening, are **unproven**. Convergence of
+  solutions is checked in the literature (Kasner), not proved.
 
 ## Known vs new
 
 - **Known:** Lovelock 1971 (Einstein's equation is the only fair two-derivative one in four dimensions); Deser 1970 (self-coupled Fierz–Pauli gives general relativity; also Gupta 1954, Kraichnan 1955, Feynman); Birkhoff, Kerr, Carter and Robinson; Schwarzschild's isotropic form; the exponential metric's source as a negative scalar-field energy (Papapetrou, Yilmaz, and later work on it as a wormhole).
 - **Ours (reframing):** reading the fair cost as the frame-sync axiom's own working assumption carried to every order, so the near-hole stretch comes out of axioms 2 and 3 with nothing added; and the reading of the exponential patch as gravity's energy counted twice.
+- **Known (Dec 15 section):** linearised curvature is blind to a slide (Saint-Venant 1864; on a flat lattice, Roček
+  and Williams 1981); exact fairness breaks on curved fixed lattices (Bahr and Dittrich 2009); the whole loop-turn sum
+  converges, cells don't (Cheeger, Müller and Schrader 1984); Regge solutions converge to second order in tested cases
+  (Brewin and Gentle 2001). **Ours:** the Lean proof on any commuting grid, and sorting C80 into an exact first-order
+  part and a limit under axiom 2a.
 - Row C80 in [CLAIMS.md](../../../../../docs/CLAIMS.md).
 
 ## Checks
 
 `python3 tools/run_checks.py topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_30__ruler-check/checks.py` (about a minute) writes `checks_output.txt` and `results.json`; `python3 figure.py` in this folder redraws the figure.
+`python3 tools/run_checks.py topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_30__ruler-check/checks_grid.py`
+(a few seconds) runs the finite-grid checks G1 to G3 into `checks_grid_output.txt`; `python3 figure_grid.py` redraws
+`figures/rc2_grid.png`.
 
 ## Sources
 
 - D. Lovelock, J. Math. Phys. 12, 498 (1971).
 - S. Deser, Gen. Rel. Grav. 1, 9 (1970); S. N. Gupta, Phys. Rev. 96, 1683 (1954); R. H. Kraichnan, Phys. Rev. 98, 1118 (1955).
 - R. P. Kerr, Phys. Rev. Lett. 11, 237 (1963); B. Carter, Phys. Rev. Lett. 26, 331 (1971); D. C. Robinson, Phys. Rev. Lett. 34, 905 (1975).
+- J. Cheeger, W. Müller and R. Schrader, Commun. Math. Phys. 92, 405 (1984), "On the curvature of piecewise flat
+  spaces" (doi:10.1007/BF01210729).
+- M. Roček and R. M. Williams, Phys. Lett. B 104, 31 (1981); B. Bahr and B. Dittrich, Phys. Rev. D 80, 124030 (2009).
+- L. C. Brewin and A. P. Gentle, Class. Quantum Grav. 18, 517 (2001), [gr-qc/0006017](https://arxiv.org/abs/gr-qc/0006017).
 - LIGO–Virgo–KAGRA, [arXiv:2509.08099](https://arxiv.org/abs/2509.08099) (GW250114's ringdown bounds).
