@@ -289,7 +289,7 @@ Page: [6.4.1-O](../topics/6__big-problems/6_4_1__three-body/README.md) · no cla
 
 | Picture | What it shows |
 |---|---|
-| <img src="../topics/6__big-problems/6_4_1__three-body/figures/fig10b-unlisted-polished.svg" width="260" alt="Figure 10b. The 6 polished orbits whose loop types are not in the 2017 list."> | Figure 10b. The 6 polished orbits whose loop types are not in the 2017 list. `fig10b-unlisted-polished.svg` |
+| <img src="../topics/6__big-problems/6_4_1__three-body/figures/fig10b-unlisted-polished.png" width="260" alt="Figure 10b. The 6 polished orbits whose loop types are not in the 2017 list."> | Figure 10b. The 6 polished orbits whose loop types are not in the 2017 list. `fig10b-unlisted-polished.png` |
 | <img src="../topics/6__big-problems/6_4_1__three-body/figures/fig12-polishing-every-orbit.svg" width="260" alt="Figure 12. Polishing every orbit: Newton steps on half a lap, in 34-digit arithmetic."> | Figure 12. Polishing every orbit: Newton steps on half a lap, in 34-digit arithmetic. `fig12-polishing-every-orbit.svg` |
 | <img src="../topics/6__big-problems/6_4_1__three-body/figures/fig13-loop-types-re-read.svg" width="260" alt="Figure 13. Re-reading the loop types: 11 words were cut short by coarse sampling."> | Figure 13. Re-reading the loop types: 11 words were cut short by coarse sampling. `fig13-loop-types-re-read.svg` |
 

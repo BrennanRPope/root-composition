@@ -1,4 +1,5 @@
 """Round 8 checks: re-reads the saved outputs and re-derives the key numbers."""
+import gzip
 import json, numpy as np, mpmath as mp
 mp.mp.dps = 20
 R = []
@@ -16,7 +17,7 @@ for n in ('1', '2', '3'):
 rho = mp.zetazero(1); ap = mp.findroot(lambda x: mp.zeta(x) - 0.02, rho + 0.02/mp.zeta(rho, derivative=1))
 chk("a-point zeta = 0.02 near rho_1 recomputed", abs(complex(ap) - complex(*[r for r in q['1']['rows'] if r['q'] == -0.02][0]['apoint'])) < 1e-8)
 
-c = json.load(open('calogero.json'))
+c = json.load(gzip.open('calogero.json.gz', 'rt'))
 chk("CM identity n=3 (symbolic)", c['cm_identity_n3']); chk("CM identity n=4 (symbolic)", c['cm_identity_n4'])
 chk("Lax matrix nilpotent: ||L^n|| < 1e-8", c['lax_pow_n'] < 1e-8)
 chk("zeros at time t = eigenvalues of Z0 + t L0 (5 times, < 1e-5)", max(e[1] for e in c['eig_formula_errors']) < 1e-5)

@@ -7,6 +7,7 @@ Claim checked here: zddot_k = -8 sum_{j!=k} 1/(z_k-z_j)^3      (second-order rat
 and the CM Lax matrix  L_kk = zdot_k,  L_jk = 2/(z_j - z_k)... is nilpotent along the flow,
 so z(t) = eigenvalues of Z0 + t L0.
 """
+import gzip
 import json, numpy as np, sympy as sp, mpmath as mp
 from numpy.polynomial import polynomial as Pl
 
@@ -94,5 +95,5 @@ print(f"closest pair among first {M}: gamma_{k+1}, gamma_{k+2}, gap {gaps[k]:.4f
 print(f"rewind: first pair leaves the real line at t = {first}")
 out.update({'gammas30': gam, 'rewind_t': ts.tolist(), 'traj_re': ordered.real.tolist(), 'traj_im': ordered.imag.tolist(),
             'first_complex_t': None if first is None else float(first), 'closest_gap': float(gaps[k]), 'closest_index': k+1})
-json.dump(out, open('calogero.json', 'w'))
+json.dump(out, gzip.open('calogero.json.gz', 'wt'))
 print('saved')

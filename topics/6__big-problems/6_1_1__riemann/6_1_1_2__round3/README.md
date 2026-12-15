@@ -219,7 +219,7 @@ library on Nov 26 as `FusedAlgebra.Topics.Lean_6_1_1_2__RiemannRound3` (namespac
 |---|---|
 | `zeros_lehmer.py` → `zeros_lehmer.json` | zeros 6551–6870, around Lehmer's pair |
 | `rewind.py` → `rewind.json` | the rewind of the first 5,000 zeros and of Lehmer's window |
-| `roads.py` → `roads.json` | the toy fused rewind, the Kerr turn, the barrier chain, S(T) |
+| `roads.py` → `roads.json.gz` | the toy fused rewind, the Kerr turn, the barrier chain, S(T) |
 | `figures.py` → `figures/` | 7 pictures |
 | `checks.py` → `checks_output.txt` | 23 checks |
 | `lean/Lean_6_1_1_2__RiemannRound3.lean` | 10 theorems, compiled in the shared library |

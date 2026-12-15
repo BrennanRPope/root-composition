@@ -1,7 +1,8 @@
 """DRAFT. Why does each run cost a fixed time? Cut every catalog orbit into its runs (boundaries halfway between the
 last letter of one run and the first letter of the next), and measure each run's duration (at the common energy),
 the line-ups with body 3 in the middle (not written in the word), and the close passes (a pair distance at a local
-minimum) inside it. Writes runcost.json."""
+minimum) inside it. Writes runcost.json.gz."""
+import gzip
 import json, os, sys, ctypes, numpy as np
 from multiprocessing import Pool
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
@@ -49,7 +50,7 @@ def one(o):
 if __name__ == '__main__':
     d = json.load(open(os.path.join(H, 'data', 'li-liao-695.json')))
     with Pool(4) as P: R = [x for x in P.map(one, d) if x]
-    json.dump(R, open(os.path.join(H, 'runcost.json'), 'w'))
+    json.dump(R, gzip.open(os.path.join(H, 'runcost.json.gz'), 'wt'))
     allr = [r for o in R for r in o['runs']]
     for k in range(1, 6):
         x = [r for r in allr if r['k'] == k]

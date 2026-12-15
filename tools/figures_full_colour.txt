@@ -1,0 +1,6 @@
+# sha256	where  (figures kept in full colour because 256 colours would visibly change them;
+# written by tools/shrink_figures.py)
+77fcad44b165abcc78644694ea7cd46580d7b539c5fa2f86446efd0f342cd4d2	topics/1__dials/1_5_4__fractal-dials/png/p6_dial_map.png
+fd9c451a501f1ce2a8e74b25dae9b01fc3bc7e399c008cfd4512dc97ff0c3423	topics/6__big-problems/6_1_1__riemann/6_1_1_28__unified-hypothesis/figures/fig_bath_three_level.png
+fc6b9567c0ddfdb8d2bf82e52f88e26e6a3bdb8d7cb27135b18508cef6856403	topics/6__big-problems/6_1_1__riemann/6_1_1_28__unified-hypothesis/figures/fig_bath_two_level_averaged.png
+44513d92a6767cfb67e796c9648939de93e16bda21d91640a3fa3d672723b521	topics/7__pure-math/7_2_2__complex-analysis/figures/phase.png

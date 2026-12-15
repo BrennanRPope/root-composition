@@ -58,6 +58,7 @@ def main():
     ok &= run("Proof index (PROOF-INDEX.md)", [PY, "tools/proof_index.py"] + flag)
     ok &= run("Cached values (CACHED-VALUES.md)", [PY, "tools/cached_values.py"] + flag)
     ok &= run("Hand-run checks' saved outputs (saved_outputs.tsv)", [PY, "tools/saved_outputs.py"] + flag)
+    ok &= run("Figures saved small (figures_full_colour.txt)", [PY, "tools/shrink_figures.py"] + flag)
     ok &= run("Framework checks", [PY, "tools/run_checks.py", "--framework", "--jobs", "4"])
     if not check:
         r = subprocess.run(["git", "status", "--short"], cwd=ROOT, capture_output=True, text=True)

@@ -79,7 +79,7 @@ def root(f, a, b, xtol=1e-12, maxit=200):
 P = os.path.join(DS, "pantheon")
 tab = np.genfromtxt(os.path.join(P, "PantheonPlusSH0ES.dat"), names=True, dtype=None, encoding=None)
 zhd, zhel, mb = tab["zHD"], tab["zHEL"], tab["m_b_corr"]
-raw = np.loadtxt(os.path.join(P, "PantheonPlusSH0ES_STAT+SYS.cov"))
+raw = np.loadtxt(os.path.join(P, "PantheonPlusSH0ES_STAT+SYS.cov.gz"))
 n_ = int(raw[0]); cov = raw[1:].reshape(n_, n_)
 mask = zhd > 0.01
 zhd, zhel, mb = zhd[mask], zhel[mask], mb[mask]

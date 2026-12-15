@@ -1,6 +1,7 @@
 """Round-2 checks. Run after round2.py."""
+import gzip
 import json, numpy as np
-R=json.load(open("round2.json")); R1=json.load(open("union_ifs.json")); out=[]
+R=json.load(gzip.open("round2.json.gz", "rt")); R1=json.load(open("union_ifs.json")); out=[]
 ok=lambda n,c,i="": out.append((n,bool(c),i))
 for name,r in R["R1"].items():
     d=[x[1] for x in r["sdim_S"]]

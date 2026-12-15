@@ -1,3 +1,4 @@
+import gzip
 import json, numpy as np, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -48,7 +49,7 @@ fig.suptitle("The q-gas's zeros start out as ζ's a-points: right of the line fo
 fig.tight_layout(); fig.savefig(F+'fig1-qgas-apoints.png', dpi=110); plt.close(fig)
 
 # ---------- fig2 Calogero-Moser rewind ----------
-d = json.load(open('calogero.json'))
+d = json.load(gzip.open('calogero.json.gz', 'rt'))
 t = np.array(d['rewind_t']); re = np.array(d['traj_re']); im = np.array(d['traj_im'])
 fig, axs = plt.subplots(1, 2, figsize=(15, 5.4), gridspec_kw={'width_ratios': [1.6, 1]})
 ax = axs[0]

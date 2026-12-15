@@ -27,7 +27,7 @@ Each of the 57 links in `laws.py` is tagged:
 ## Files
 
 - `data/gallery_all.json`: proof gallery rerun on the current library (3,026 entries).
-- `data/extract.jsonl`: theorem → constants used, from the proof engine's Extract (3,003 theorems).
+- `data/extract.jsonl.gz`: theorem → constants used, from the proof engine's Extract (3,003 theorems).
 - `proof_uses.py` → `proof_uses.json`, `proof_uses_output.txt`: body flow and null, body matrix, family graph at thresholds, strongest edges, move matrix.
 - `orders.py` → `orders.json`, `orders_output.txt`: best orders (exact search over subsets, fewest back uses), 300-draw nulls, pair counts, example lists.
 - `laws.py` → `laws.json`, `laws_output.txt`: 39 laws, 57 tagged links, shape flow along links.
@@ -42,12 +42,12 @@ Each of the 57 links in `laws.py` is tagged:
 cd lean && LEAN_PATH=../../../../lean-library/build lean ShapeDependencies.lean   # after bash lean-library/build.sh from the repo root
 
 # Analysis
-python3 -I proof_uses.py data/gallery_all.json data/extract.jsonl
-python3 -I orders.py data/gallery_all.json data/extract.jsonl
+python3 -I proof_uses.py data/gallery_all.json data/extract.jsonl.gz
+python3 -I orders.py data/gallery_all.json data/extract.jsonl.gz
 python3 -I laws.py data/gallery_all.json
 python3 -I figures.py
 ```
 
-To regenerate the two data files: build a copy of the library with every module compiled (Electromagnetism and SizeDialResidual had no .olean when this was run), build the proof engine against it, run its Extract to get `extract.jsonl`, and run the gallery scripts. The gallery's `degree.py` needs a memo on its definition expansion (key `(id(defs), short, tuple(ds))`), or it runs for many minutes; `cluster.py` needs a fallback field for modules it does not list.
+To regenerate the two data files: build a copy of the library with every module compiled (Electromagnetism and SizeDialResidual had no .olean when this was run), build the proof engine against it, run its Extract to get `extract.jsonl` (stored here gzipped as `data/extract.jsonl.gz`), and run the gallery scripts. The gallery's `degree.py` needs a memo on its definition expansion (key `(id(defs), short, tuple(ds))`), or it runs for many minutes; `cluster.py` needs a fallback field for modules it does not list.
 
 Nothing here was pushed to the repository.
