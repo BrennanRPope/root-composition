@@ -88,7 +88,7 @@ RES["D"] = D
 
 # ============================================================== E. return-distance landscape
 print("== E. return-distance landscape (Suvakov slice)")
-L = np.load(os.path.join(HERE, "landscape.npz"))
+L = load_landscape()
 check("E0 grid", np.isfinite(L["dabs"]).sum() > 1e5, f"{np.isfinite(L['dabs']).sum()} starts, each run to T = {float(L['Tmax']):.0f}")
 M = json.load(open(os.path.join(HERE, "minima.json")))
 found = [f for f in M["results"] if f["res"] < 1e-8 and f["T"] > 1]
