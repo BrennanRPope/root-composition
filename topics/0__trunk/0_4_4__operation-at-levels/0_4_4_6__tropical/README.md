@@ -1,17 +1,17 @@
 # Tropical numbers: the operation becomes a tropical line, and the wall becomes its corner (Dec 15, 2026)
 
-**Tree [0.4.4.6-W](../../../../docs/TREE.md)** · working · 0 Trunk: the operation › 0.4 The landscape of fused laws › 0.4.4 The operation at more levels · round 6 of [0.4.4](../README.md) · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
+**Tree [0.4.4.6-S](../../../../docs/TREE.md)** · solid · 0 Trunk: the operation › 0.4 The landscape of fused laws › 0.4.4 The operation at more levels · round 6 of [0.4.4](../README.md) · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
 **What this is.** The operation a ∘ₖ b = a + b + k·ab worked out in tropical numbers (min-plus), with a Lean proof in
 Root Composition Language and exact checks. It closes the open item "Prove a tropical slice in Lean" on
 [0.4.4.1 number jobs](../0_4_4_1__number-jobs/README.md) and [0.4.4.3 the number recipe](../0_4_4_3__number-recipe/README.md),
-where tropical numbers were listed as unproven. Status: **working** until the Lean file builds (it was written in a
-session that can't run Lean; a Mac build is needed). Parent: [0.4.4](../README.md).
+where tropical numbers were listed as unproven. Status: **solid**; the Lean file built on the Mac on Dec 15, 2026 and is
+on main. Parent: [0.4.4](../README.md).
 
 Brennan, Dec 15, 2026 (call): "let's go ahead and work on tropical."
 
 Lean: [`Lean_0_4_4_6__Tropical.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_0_4_4_6__Tropical.lean)
-(no `sorry`, no real numbers; **not built yet**). Checks: [`checks.py`](checks.py) →
+(no `sorry`, no real numbers; built Dec 15, 2026). Checks: [`checks.py`](checks.py) →
 [`checks_output.txt`](checks_output.txt), **14 of 14 pass** (exact fractions, p = 2, 3, 5). Pictures:
 [`figures.py`](figures.py) → [`figures/`](figures/).
 
@@ -93,7 +93,6 @@ Neither is in the move register yet; both wait for a second real use.
 
 ## Open
 
-- Build the Lean file on the Mac and regenerate the theorem list (docs/SETUP.md step 5); then this page can go S.
 - Prove the three-term equality off the tropical line (check T2) in Lean.
 - Newton polygon in RCL: the zero count from coefficients, p-adic first.
 
