@@ -15,6 +15,29 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-15 14:25 · corrected: wording left out of date by the axiom 6 and 7 split
+
+- **What changed:** wording only; no axiom or core result was added, dropped or reflagged. (1) Two cells combine as a
+  product (C120, core result 2.10) holds in Lean for any number of cells since Dec 8 (`ManyCells.multi_is_mix`); the
+  split's "three or more cells, not yet in Lean" and 2.10's "for two cells" and "partly derived" were out of date, and
+  2.10 now reads as derived from axioms 2b and 7a to 7c. (2) The tick result (C121) is from 2b, **2c** and 6: its proof
+  moves a frame's rest, which is its state of motion (`OwnZeroTick.tick_from_rest`); the split had said 2b and 6. (3)
+  "Pages that cite axiom 6 keep their meaning" was false: before Dec 15 "axiom 6" meant turns are multiplications (now
+  C119 and C121), since Dec 15 it means only "a pull is a meeting". AXIOMS.md now says so, and the claim sentences of
+  C82, C104, C112, C119, C120 and C121 name the old rule as "old axiom 6" or "old axiom 7". (4) AXIOMS.md section 4's
+  entry for axioms 6 and 7 now names the three flagged readings (6, 7b, 7c). The picture axiom67_parts.png shows 2c on
+  the tick and 2b and 7a under "meeting nothing changes nothing".
+- **Why:** Brennan, Dec 15, on a call: "is there anything that we've done so far that is not correct now that we have
+  the axioms written the way we do?"; a read-only check found these five, and he said "You can just put those fixes
+  right on main."
+- **What it fixed:** the axiom list no longer understates what is proved (any number of cells) or under-credits the
+  tick (2c), and older pages' "axiom 6" can't be read as proving that a pull is a meeting.
+- **What it broke or put at risk:** none known. About 30 older pages still say "axiom 6" in the old sense; they are
+  dated and kept as written, with AXIOMS.md's note saying how to read them.
+- **Pages and claims affected:** docs/AXIOMS.md (section 1's axioms 6 and 7, 2.10, section 4), docs/claims.csv (C82,
+  C104, C112, C119, C120, C121), docs/axioms/axiom67_parts.py and .png.
+- **Commit:** this push (no version change).
+
 ### 2026-12-15 13:40 · split (accepted 13:41): axioms 6 and 7 become four single-purpose parts
 
 - **What changed:** axiom 6 keeps only the reading it was still flagged for: **6, a pull is a meeting** (the pull on a

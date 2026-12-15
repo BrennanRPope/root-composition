@@ -38,8 +38,8 @@ arrow(ax, (0.5, 0.65), (0.5, 0.05)); arrow(ax, (2.5, 0.65), (2.5, 0.05), ORANGE)
 cell(ax, 0.5, -0.25, "mark a"); cell(ax, 2.5, -0.25, "mark a'", ORANGE, w=0.9)
 ax.text(1.5, -0.25, "≠", ha="center", va="center", fontsize=18)
 
-ax = axes[4]; frame(ax, "what follows (proved, not assumed)\nwith axiom 2b, own zero")
-for y, t in ((1.1, "turns are multiplications  (2b)"), (0.5, "a tick is one of those turns  (2b + 6)"),
-             (-0.1, "two cells combine as a product\n    (2b + 7a + 7b + 7c)"), (-0.85, "meeting nothing changes nothing\n    (7b + 7c)")):
+ax = axes[4]; frame(ax, "what follows (proved, not assumed)\nwith axioms 2b and 2c")
+for y, t in ((1.1, "turns are multiplications  (2b)"), (0.5, "a tick is one of those turns  (2b + 2c + 6)"),
+             (-0.1, "two cells combine as a product\n    (2b + 7a + 7b + 7c)"), (-0.85, "meeting nothing changes nothing\n    (7b + 7c, given 2b + 7a)")):
     ax.text(-0.4, y, "✓ " + t, ha="left", va="center", fontsize=10.5, color=GREEN)
 plt.tight_layout(); plt.savefig("axiom67_parts.png", dpi=110)
