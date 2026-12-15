@@ -4,7 +4,8 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant
 # Rung 4 through Gamma: Γ at the half steps (page 9.2.5.4.44)
 
 Brennan, Dec 15, 2026: "Through Gamma", then "let's try both and see which one we like best at the end". This is the
-Gamma route to Stirling's constant; the Wallis route is page 9.2.5.4.45. Both end on the shared page 9.2.5.4.43.
+Gamma route to Stirling's constant, and the one that proves it; page 9.2.5.4.45 keeps Wallis' integrals as the source of
+the reciprocal rule (Brennan: "Let's keep them both as progenitors of their rules").
 
 The picture. Take the bell e^(−u²) and weigh it by uᵐ: the area Mₘ under uᵐ e^(−u²) from 0 out to infinity is half
 of Γ((m + 1)/2) (page 9.2.5.4.21). Under the bell, uⁿ e^(−u²) (λ − u)² is never below 0, so its area is not either.

@@ -7,7 +7,7 @@
 The shared end of rung 4 of the bound ladder toward Lee–Yang: the number C that the Stirling gaps settle on
 ([9.2.5.4.42](../9_2_5_4_42__stirling-remainder/README.md)) is log √(2π), once a route pins π between Wallis ratios.
 Brennan, Dec 15, 2026, on a call: "let's try both and see which one we like best at the end" (a route through Gamma
-and one through Wallis). The Gamma route is [9.2.5.4.44](../9_2_5_4_44__half-gamma-steps/README.md). No new move.
+and one through Wallis). Both were built; Brennan then said "Let's keep them both as progenitors of their rules". The constant is proved once, through Gamma on [9.2.5.4.44](../9_2_5_4_44__half-gamma-steps/README.md); Wallis' integrals stay on [9.2.5.4.45](../9_2_5_4_45__wallis-sine-powers/README.md) as the source of the reciprocal rule. No new move.
 Status: working. Parent: [9.2.5.4 Limits](../README.md); the ladder is on
 [docs/LEE-YANG-BOUNDS.md](../../../../../docs/LEE-YANG-BOUNDS.md). Lean:
 [`Lean_9_2_5_4_43__StirlingConstant.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_43__StirlingConstant.lean), core Lean only, no `sorry`.

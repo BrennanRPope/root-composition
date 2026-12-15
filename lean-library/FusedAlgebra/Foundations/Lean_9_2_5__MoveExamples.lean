@@ -76,6 +76,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_39__GammaHalfSquare
 import FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep
 import FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder
 import FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps
+import FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers
 
 namespace Moves.Examples
 
@@ -571,5 +572,10 @@ example := Moves.Limits.StirlingRemainder.gap_run_above 0 3
 -- move: yield middle moment bound by completed square | query | candidate | Moves.Limits.GammaHalfSteps.yield_middle_moment_bound_by_completed_square
 -- Example (n = 0, λ = 1): 2·M₁ ≤ M₀ + M₂ for the bell's moments, the area under e^(−u²)·(1 − u)² never below 0.
 example := Moves.Limits.GammaHalfSteps.yield_middle_moment_bound_by_completed_square 0 (l := 1) (by decide)
+
+-- move: yield close antiderivative of reciprocal | query | candidate | Moves.Limits.WallisSinePowers.yield_close_antiderivative_of_reciprocal
+-- Example (setting: G(s) = 1 + s², whose rate is 2s): the reciprocal 1/(1 + s²) has rate −2s/(1 + s²)², the rule behind the
+-- half-angle walk of the quarter circle; here its use on the angle rate 2/(1 + s²).
+example := Moves.Limits.WallisSinePowers.close_halfAngleRate
 
 end Moves.Examples
