@@ -200,16 +200,22 @@ the core results it already is.
 What the old wording said that is now proved, kept as core results and no longer assumed:
 
 - **Turns are multiplications** by a cell's values: from 2b alone (C119, `NoSharedZero.rezero_is_mult`), on any set.
-- **A frame's tick is one of those turns**, reading its last two entries (what was axiom 5): from 2b and 6 (C121,
-  C113).
+- **A frame's tick is one of those turns**, reading its last two entries (what was axiom 5): from 2b, 2c and 6
+  (C121, C113; the proof moves a frame's rest as well as its zero, `OwnZeroTick.tick_from_rest`, and a frame's rest is
+  its state of motion, 2c).
 - **Two cells combine as a product** (the tensor product over fractions), and the four-product record: from 2b and
-  7a to 7c (C120, Lean for two cells). *Open:* three or more cells, checked by numbers, not yet in Lean.
+  7a to 7c (C120, Lean, for any number of cells since Dec 8: every adding record of n cells is a mix of the 2^n
+  products, `ManyCells.multi_is_mix`, `ManyCells.mix_unique`).
 - **Values have fraction parts**: from axiom 1's counts (1a to 1c, the fraction dial built from counts, Dec 14).
 
 Nothing is loosened: 6 says what the Dec 5 tick reading said, 7a says what the Dec 5 "every record is a value in one
 set" said (one zero per record was already axiom 2 on records), and 7b and 7c are the Dec 5 pair "meetings group" and
 "meetings lose nothing", now each its own part. Every result the old wording gave still follows, now from named parts (C82's complex
-values, C98's threads). Pages that cite "axiom 6" or "axiom 7" keep their meaning: axiom 7 is the chain 7a to 7c.
+values, C98's threads). Pages that cite "axiom 7" keep their meaning: axiom 7 is the chain 7a to 7c. **Pages and
+claims written before Dec 15, 2026 that cite "axiom 6" mean the old rule**, turns at a cell are multiplications by its
+values together with the tick; that is now the core results above (C119, C121), and "axiom 6" since Dec 15 means only
+"a pull is a meeting". So "axiom 6 follows from axiom 2" on an older page means "turns are multiplications follows from
+2b", not that a pull being a meeting is proved.
 
 *Before (Dec 2 to Dec 15, 2026), kept as it was:*
 
@@ -283,7 +289,8 @@ values, C98's threads). Pages that cite "axiom 6" or "axiom 7" keep their meanin
   ([4.4.29.32.1.3](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md), C120, Lean on any sets and two-part cells). The first two rules read axioms 1 and 2 on
   records; "meetings group" and "meetings lose nothing" are new readings. **Still flagged**, for those two readings
   and for records of three or more cells, which are checked by numbers only (eight products of three cells span all
-  eight directions), not in Lean. The old reading below drops.
+  eight directions), not in Lean [corrected Dec 15, 2026: this line was out of date from Dec 8, when Lean proved any
+  number of cells, `ManyCells.multi_is_mix`]. The old reading below drops.
   *Before (Dec 3, 21:23 to Dec 5, 02:51, swapped from round 4's "no tear at the wall"):* for finite cells, the product
   follows once **the joint is built from a cell's entries and numbers by the operation itself**, on its dials, with no
   log. Dial 0 adds and dial 1 multiplies after a shift by one, so this is the same as "built by adding and multiplying"
@@ -398,11 +405,11 @@ Sync of rates sees only differences, so it can't stretch space at first order; f
 
 Values are complex: axioms 1 to 3 with flagged axioms 6 and 7 rule out real, quaternion and octonion values (Dec 2, on Brennan's word; the ingredients proved in Lean with fraction parts Dec 7, `WhyComplex.rungs_picked`: octonions don't group, no fraction squares to −1, two quaternion cells share no central quarter turn and two complex cells do; the step from the axioms to these facts is argued on the page, and the 16-of-16 count for complex cells and sync's single turn still checked only). One complex dial is exactly one time and three space directions (C47). Pages: 4.4.29.32, 4.5.5.1.
 
-### 2.10 Two cells combine as the tensor product, partly derived (C108, C111 · checked; the step to adding in Lean)
+### 2.10 Two cells combine as the tensor product (C120 · Lean, from axioms 2b and 7a to 7c, any number of cells; earlier routes C108, C111)
 
-A core result since Dec 3, 20:40 (Brennan: "That feels like something we need to have as part of our core results"). For finite cells, the product is forced once the joint is built from a cell's entries and numbers by the operation itself (no log); no order between cells follows from local frames, the wall rules out the side-by-side joint, and sync picks the complex half. Partly derived until that reading is derived: it is axiom 7's own reading (it replaced "no tear at the wall", which is independent of the operation, on Dec 3, 21:23), and it fails for infinite cells; the step from the reading to adding is in Lean for every finite cell. Since Dec 5, 02:51 axiom 7 rests on four rules instead (every record a value with one zero, meetings that group and lose nothing; C120), which give the product, and the four-product record, for two cells in Lean. Page: [3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md). *On fractions (Dec 8):* its Lean holds over any ring, fractions included; the one step that used smoothness, Dec 3's "no tear at the wall" (round 4), is not needed now, and its witness map, which divides by |det|, a square root, isn't even a fraction map (√2 for det = 1 + i, `FractionCore.no_rat_root2`).
+A core result since Dec 3, 20:40 (Brennan: "That feels like something we need to have as part of our core results"). For finite cells, the product is forced once the joint is built from a cell's entries and numbers by the operation itself (no log); no order between cells follows from local frames, the wall rules out the side-by-side joint, and sync picks the complex half. Partly derived until that reading is derived: it is axiom 7's own reading (it replaced "no tear at the wall", which is independent of the operation, on Dec 3, 21:23), and it fails for infinite cells; the step from the reading to adding is in Lean for every finite cell. Since Dec 5, 02:51 axiom 7 rests on four rules instead (every record a value with one zero, meetings that group and lose nothing; C120), which give the product, and the four-product record, in Lean, for any number of cells since Dec 8 (`ManyCells.multi_is_mix`). Since the Dec 15 split those rules are axioms 2b and 7a to 7c, so the product is derived from the axioms, two of which (7b, 7c) are flagged readings; the older reading above is no longer needed. Page: [3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md). *On fractions (Dec 8):* its Lean holds over any ring, fractions included; the one step that used smoothness, Dec 3's "no tear at the wall" (round 4), is not needed now, and its witness map, which divides by |det|, a square root, isn't even a fraction map (√2 for det = 1 + i, `FractionCore.no_rat_root2`).
 
-- **Entanglement from flagged axioms 6 and 7** (C98 · checked; the algebra in Lean): any meeting beyond local turns leaves a thread that local turns can't open or close, and a reading that keeps its entry settles the far end and sends nothing; with C95 this replaces axiom 4 (retired Dec 2, 19:36, Brennan: "Retire it"); the algebra is in Lean. Axiom 7 is the tensor product, ordinary quantum theory's source of entanglement, so this is a tidy-up of the assumptions, not an explanation of entanglement. Page: 3.3.3.2.
+- **Entanglement from flagged axioms 6 and 7** (C98 · checked; the algebra in Lean): any meeting beyond local turns leaves a thread that local turns can't open or close, and a reading that keeps its entry settles the far end and sends nothing; with C95 this replaces axiom 4 (retired Dec 2, 19:36, Brennan: "Retire it"); the algebra is in Lean. The tensor product (from axioms 2b and 7a to 7c, C120) is ordinary quantum theory's source of entanglement, so this is a tidy-up of the assumptions, not an explanation of entanglement. Page: 3.3.3.2.
 
 The full list, with every theorem, is [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](../lean-library/THEOREMS.md).
 
@@ -449,11 +456,13 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   (untested).
 - **Three space dimensions: now from complex values** (Dec 2). The operation adds none (4.2.4, C46); complex values give
   1 + 3 (0.4.4 G3; C47), and complex values follow from the axioms with flagged axioms 6 and 7 (C82).
-- **Axioms 6 and 7, turns are multiplications by values; cells combine as a product** (added flagged, Dec 2, 05:48,
-  replacing "values are complex"). *Might come from:* axiom 7 from the log having neighbours, not places, so a pair's
+- **Axioms 6, 7b and 7c, the flagged readings: a pull is a meeting; meetings group; meetings lose nothing** (since the
+  Dec 15 split, section 1). Before Dec 15, axioms 6 and 7 were "turns are multiplications by values" and "cells combine
+  as a product" (added flagged, Dec 2, 05:48, replacing "values are complex"); rounds 6 and 7 below derived both from
+  the readings that are now axioms 2b, 2c, 6 and 7a to 7c, and the history follows. *Might come from:* axiom 7 from the log having neighbours, not places, so a pair's
   record is the joint record of its two cells (this was axiom 4's thread; since axiom 4 is now derived from axiom 7,
   C98, that route would be circular, and axiom 7 needs a reason of its own); axiom 6 from the lift, 1 + k(a∘b) = (1 + ka)(1 + kb),
-  which already makes each step a multiplication. Neither is derived yet. Axiom 7's own reason, Dec 3: for finite cells
+  which already makes each step a multiplication. Neither was derived yet (Dec 3). Axiom 7's own reason, Dec 3: for finite cells
   it narrows to one reading, the joint is built from a cell's entries and numbers by the operation itself (3.3.3.3.1,
   C111); no tear at the wall, frames, charts, the append-only log and a log on one dial were tried and don't supply it.
   Axiom 6's, Dec 3: the same reading gives it once a turn uses the cell's value once (then a turn multiplies the slope
@@ -475,12 +484,12 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   reading above. Moves by turn alone let size-dependent turns through. What stays open is the tick part (section 1).
   Round 7 on the tick (Dec 5, 02:45 to 03:00; adopted 03:06, "Both"): own zero on a frame's record and rest gives the
   no-pull tick as the dual turn; a pull that is a meeting is linear (C121, Lean). What stays open is why a pull is a
-  meeting; a cubic pull keeps every other rule tried.
+  meeting (now axiom 6); a cubic pull keeps every other rule tried.
   Axiom 7, round 7 (Dec 5, 02:30 to 02:43; adopted 02:51, "Swap it"): one zero per record, meetings that group and
   lose nothing, and every record a value in one set give the product and the four-product record (C120, Lean for two
-  cells), replacing "built by the operation itself". "Lose nothing" means each placement keeps its value (corrected
-  Dec 5, 03:06: no adding record keeps the pair itself). What stays open is why meetings group and lose nothing, and three
-  or more cells in Lean (section 1).
+  cells; any number of cells in Lean since Dec 8, `ManyCells.multi_is_mix`), replacing "built by the operation itself".
+  "Lose nothing" means each placement keeps its value (corrected Dec 5, 03:06: no adding record keeps the pair itself).
+  What stays open is why meetings group and lose nothing (now axioms 7b and 7c, section 1).
 - **The sizes ħ and G.** The log's cell fixes only cell/tick = c (C53).
 - **Newton's static pull** in 4.2.4's frame dragging. *Might come from:* the slack test's width field (4.4.29.16),
   or the sync pull of local clocks (4.4.29.18).

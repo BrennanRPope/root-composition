@@ -137,17 +137,17 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C35 | theorem | 2 | ready | new, bound | A dial that pushes back gives time no direction: carrying values between dials and writing value and dial by the … | C01, C30 |
 | C36 | theorem | 2 | ready | reframing | Counting the down-sets of a causal set with weights, pieces side by side multiply and two points of weights k·a and … | C01 |
 | C55 | theorem | 1 | ready | reframing | A writer of the operation's log hides its order and cost: an event's seed composed with the values just below it is … | C01, C04, C27 |
-| C82 | theorem | 2 | ready | reframing | With flagged axioms 6 (turns at a cell are multiplications by its values) and 7 (two cells combine as a product), we … | C01, C47, C70 |
+| C82 | theorem | 2 | ready | reframing | With turns as multiplications (C119) and two cells as a product (C120), both from axioms 2b and 7a to 7c, we argue … | C01, C47, C70 |
 | C102 | theorem | 2 | ready | reframing, bound, **forced fit** | With flagged axiom 5's write next = cur + μ(cur − prev) + pull(cur) (since folded into axiom 6's tick, C113), the last … | C27, C29 |
-| C104 | theorem | 2 | ready | reframing, bound | Flagged axiom 6 is exactly closure (a cell changes only by the operation's own steps, which are the multiplications by … | C02, C82 |
+| C104 | theorem | 2 | ready | reframing, bound | Old axiom 6, turns are multiplications (now derived, C119), is exactly closure (a cell changes only by the operation's … | C02, C82 |
 | C105 | theorem | 2 | ready | reframing, bound | Flagged axiom 7 narrows to one unproven piece: side by side two cells meet only by a plain sum, and since each cell's … | C02, C82 |
 | C106 | theorem | 2 | ready | reframing, bound | The commutator gives a turn but no shared i: a ∘ₖ b − b ∘ₖ a = k·(ab − ba), one dial's line maps commute, two dials … | C02, C104 |
 | C107 | theorem | 1 | ready | reframing, bound | A dial chosen cell by cell is units: the lift forces dials to combine by multiplying slopes, so a value carried round … | C02, C03 |
-| C112 | theorem | 2 | ready | reframing, bound | Flagged axiom 6 follows from axiom 7's reading on one dial for values that never wrap (an earlier route; now C119), … | C02, C104, C111 |
+| C112 | theorem | 2 | ready | reframing, bound | Turns are multiplications (old axiom 6) follow from axiom 7's reading on one dial for values that never wrap (an … | C02, C104, C111 |
 | C114 | theorem | 2 | ready | reframing | Read the lift as the Doppler factor squared and the operation's wall is light speed: speed is light exactly at the … | C04, C10 |
-| C119 | theorem | 2 | ready | reframing, bound | Flagged axiom 6 follows from axiom 2 read as 'a frame's zero is its own': a turn whose rule can't tell where the zero … | C02, C112 |
-| C120 | theorem | 2 | ready | reframing, bound | Flagged axiom 7 follows if every record is a value in one set under the operation, a record has one zero (axiom 2), … | C02, C105, C111, C119 |
-| C121 | theorem | 2 | ready | reframing, bound | Flagged axiom 6's tick part follows if a frame's last two entries and its rest carry its own zero (axiom 2) and a pull … | C113, C115, C119, C120 |
+| C119 | theorem | 2 | ready | reframing, bound | Turns are multiplications (old axiom 6) by axiom 2b, own zero: a turn whose rule can't tell where the zero sits is … | C02, C112 |
+| C120 | theorem | 2 | ready | reframing, bound | Two cells combine as a product (old axiom 7) if records are values in one set (7a) with one zero (2b), and meetings … | C02, C105, C111, C119 |
+| C121 | theorem | 2 | ready | reframing, bound | A frame's tick is a turn (old axiom 6's tick part) if a frame's last two entries and its rest carry its own zero … | C113, C115, C119, C120 |
 | C122 | theorem | 2 | ready | reframing | With axiom 2's own zero covering a frame's motion (the relativity principle, read into axiom 2 on Dec 6, 2026), a … | C27, C115, C119 |
 | C13 | checked result | 2 | ready | reframing, bound | A dial that varies only by place cannot give non-constant curvature in 3D or 4D (Schur's theorem), so the smallest … | C05, C12 |
 | C32 | checked result | 1 | ready | known, bound | In 1+1 dimensions a boost adds to the rapidity and leaves every proper-time rung dⁿθ/dτⁿ unchanged, while each lab … | C10 |
@@ -317,14 +317,14 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
         C74 [checked result, known, write-up draft] With rulers composing like clocks at every order, the lift makes gravity's whole jet the …   (also uses C69)
             C77 [checked result, new, bound] With the exponential clock (retired Dec 2, 2026; C79, C80) a record is held, not …
             C79 [checked result, new, bound] The flagged exponential clock and rulers, spun with an unproven Newman–Janis recipe, …
-        C104 [theorem, reframing, bound] Flagged axiom 6 is exactly closure (a cell changes only by the operation's own steps, …   (also uses C82)
+        C104 [theorem, reframing, bound] Old axiom 6, turns are multiplications (now derived, C119), is exactly closure (a cell …   (also uses C82)
         C105 [theorem, reframing, bound] Flagged axiom 7 narrows to one unproven piece: side by side two cells meet only by a …   (also uses C82)
         C106 [theorem, reframing, bound] The commutator gives a turn but no shared i: a ∘ₖ b − b ∘ₖ a = k·(ab − ba), one dial's …   (also uses C104)
         C107 [theorem, reframing, bound] A dial chosen cell by cell is units: the lift forces dials to combine by multiplying …   (also uses C03)
         C108 [checked result, reframing, bound, write-up draft] For finite cells, flagged axiom 7's product follows from the operation and one reading, …   (also uses C04, C82, C105)
         C109 [theorem, known] Waves χ(a) = φ(1 + k·a), for any multiplicative φ, turn the operation into a product and …   (also uses C40)
         C111 [theorem, reframing, bound] No tear at the wall, C108's one reading, is independent of the operation, no frame or …   (also uses C04, C104, C108)
-        C112 [theorem, reframing, bound] Flagged axiom 6 follows from axiom 7's reading on one dial for values that never wrap …   (also uses C104, C111)
+        C112 [theorem, reframing, bound] Turns are multiplications (old axiom 6) follow from axiom 7's reading on one dial for …   (also uses C104, C111)
         C115 [theorem, reframing] The problem's moves pick the number system: a move with u² = p·u + q puts the operation …   (also uses C07, C10, C33, C114)
             C116 [theorem, known, bound] No grouped home holds the octonions: the operation at k = 1 fails to group on the …
             C124 [theorem, reframing, bound] Doubling with the operation pays one property per step (a double commutes only if its …   (also uses C116)
@@ -341,8 +341,8 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
                 C138 [theorem, unsure] Grains that each carry their own new unit square keep their own number systems side by …
         C117 [theorem, reframing, write-up draft] The Cartesian product is the operation's cross term: picking from A, from B or from both …   (also uses C03)
             C118 [theorem, reframing, write-up draft] Power sets compose by the operation at dial 1: the subsets of A ⊔ B are pairs of …   (also uses C02)
-        C119 [theorem, reframing, bound] Flagged axiom 6 follows from axiom 2 read as 'a frame's zero is its own': a turn whose …   (also uses C112)
-        C120 [theorem, reframing, bound] Flagged axiom 7 follows if every record is a value in one set under the operation, a …   (also uses C105, C111, C119)
+        C119 [theorem, reframing, bound] Turns are multiplications (old axiom 6) by axiom 2b, own zero: a turn whose rule can't …   (also uses C112)
+        C120 [theorem, reframing, bound] Two cells combine as a product (old axiom 7) if records are values in one set (7a) with …   (also uses C105, C111, C119)
     C03 [theorem, known] At k = 0 the operation is plain addition, and for every k, k·(a ∘ₖ b) = (k·a) ∘₁ (k·b), …
         C48 [checked result, reframing] Stam's graphics fluid is Navier–Stokes with the grain as a viscosity: on Burgers every …   (also uses C04)
             C49 [checked result, known, bound] The grain is not one viscosity in 2D: graphics runs of a shear layer match Navier–Stokes …
@@ -400,7 +400,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
     C34 [theorem, reframing, bound] An explicit step of y′ = λy multiplies by its lift 1 + kλ and, for a real rate, neither …   (also uses C33)
     C35 [theorem, new, bound] A dial that pushes back gives time no direction: carrying values between dials and …   (also uses C30)
         C113 [theorem, reframing, bound] Axiom 5's form (folded into axiom 6) follows with x = 2 once a frame with no pull runs …   (also uses C78)
-            C121 [theorem, reframing, bound] Flagged axiom 6's tick part follows if a frame's last two entries and its rest carry its …   (also uses C115, C119, C120)
+            C121 [theorem, reframing, bound] A frame's tick is a turn (old axiom 6's tick part) if a frame's last two entries and its …   (also uses C115, C119, C120)
                 C136 [theorem, unsure] Axiom 6's tick (λ² = t·λ − 1, t = 2 − w with w the pull) can lose its turning dimension …   (also uses C135)
                 C139 [theorem, unsure, bound] With the tick's pull a meeting with neighbours (axiom 6), which keeps a frame's own zero …   (also uses C136)
     C36 [theorem, reframing] Counting the down-sets of a causal set with weights, pieces side by side multiply and …
@@ -416,7 +416,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
     C45 [checked result, reframing, bound] Only so(3, 1) among all so(p, q) is one complex algebra (its centroid holds an i), and …   (also uses C23)
     C47 [checked result, reframing] A single complex dial is exactly one time and three space directions: of the real, …   (also uses C23, C45)
     C55 [theorem, reframing] A writer of the operation's log hides its order and cost: an event's seed composed with …   (also uses C04, C27)
-    C82 [theorem, reframing] With flagged axioms 6 (turns at a cell are multiplications by its values) and 7 (two …   (also uses C47, C70)
+    C82 [theorem, reframing] With turns as multiplications (C119) and two cells as a product (C120), both from axioms …   (also uses C47, C70)
         C83 [checked result, reframing, bound] Quark colour can't be the frame's three rulers: SO(3) makes two quarks a colour-neutral …
             C85 [checked result, reframing, bound] The cubic cell grid does not give quark colour: straight held-quark strands run cheapest …
             C92 [checked result, reframing, bound] The two-coil crowd binds quarks the abelian way: a lone odd strand's cost grows with the …   (also uses C85)
@@ -757,7 +757,7 @@ A writer of the operation's log hides its order and cost: an event's seed compos
 
 ### C82 · theorem · reframing
 
-With flagged axioms 6 (turns at a cell are multiplications by its values) and 7 (two cells combine as a product), we argue axioms 1 to 3 pick complex values; Lean proves the ingredients (octonions break grouping; reals and quaternions can't hold the one quarter turn neighbouring cells must share), while the step from the axioms is argued on the page; local tomography then comes out (checked).
+With turns as multiplications (C119) and two cells as a product (C120), both from axioms 2b and 7a to 7c, we argue axioms 1 to 3 pick complex values; Lean proves the ingredients (octonions break grouping; reals and quaternions can't hold the one quarter turn neighbouring cells must share), while the step from the axioms is argued on the page; local tomography then comes out (checked).
 
 - **Page:** [4.4.29.32-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/README.md) Why complex: with two readings (now flagged axioms 6 and 7), the other axioms pick complex values; octonions break the operation's grouping (axiom 1), reals and quaternions can't hold the one quarter turn that the clock axioms and sync ask every cell to share; local tomography comes out (write-up ready)
 - **Lean:** `WhyComplex.rungs_picked`, `WhyComplex.real_no_turn`, `WhyComplex.quat_central`, `WhyComplex.pair_central`, `WhyComplex.quat_pair_no_shared`, `WhyComplex.complex_pair_shared`, `WhyComplex.rebit_hidden`, `NumberJobs.oct_not_grouped`
@@ -802,7 +802,7 @@ With flagged axiom 5's write next = cur + μ(cur − prev) + pull(cur) (since fo
 
 ### C104 · theorem · reframing · bound
 
-Flagged axiom 6 is exactly closure (a cell changes only by the operation's own steps, which are the multiplications by slopes on either side); the split rung keeps every law yet has a quarter turn that is no step, so the laws don't imply closure, and under closure no rung where sums of squares vanish only trivially can turn.
+Old axiom 6, turns are multiplications (now derived, C119), is exactly closure (a cell changes only by the operation's own steps, which are the multiplications by slopes on either side); the split rung keeps every law yet has a quarter turn that is no step, so the laws don't imply closure, and under closure no rung where sums of squares vanish only trivially can turn.
 
 - **Page:** [4.4.29.32.1-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/README.md) Deriving axioms 6 and 7: axiom 6 is exactly closure (a cell changes only by the operation's own steps), which the laws don't imply (split-rung no-go) and under which reals can't turn; axiom 7 follows from meetings through k·ab, unshared turning directions and records that add slopes, the last unproven (write-up ready)
 - **Lean:** `ReadingsFromCore.right_mult_is_step`, `ReadingsFromCore.left_mult_is_step`, `ReadingsFromCore.quarter_needs_value`, `ReadingsFromCore.dial_on_rung`, `ReadingsFromCore.no_quarter_on_line`, `ReadingsFromCore.no_four_clock`, `ReadingsFromCore.no_three_clock`, `ReadingsFromCore.split_turn_not_step`, `ReadingsFromCore.i_step_turns`, `ReadingsFromCore.turn_not_symmetry`
@@ -868,7 +868,7 @@ No tear at the wall, C108's one reading, is independent of the operation, no fra
 
 ### C112 · theorem · reframing · bound
 
-Flagged axiom 6 follows from axiom 7's reading on one dial for values that never wrap (an earlier route; now C119), once a built turn can be undone by a built turn, or is smooth both ways at the wall: a built turn is C·(slope)^d and either forces d = 1, a multiplication; keeping information alone isn't enough (the cube keeps it, yet nothing built undoes it).
+Turns are multiplications (old axiom 6) follow from axiom 7's reading on one dial for values that never wrap (an earlier route; now C119), once a built turn can be undone by a built turn, or is smooth both ways at the wall: a built turn is C·(slope)^d and either forces d = 1, a multiplication; keeping information alone isn't enough (the cube keeps it, yet nothing built undoes it).
 
 - **Page:** [4.4.29.32.1.1-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_1__turns-built/README.md) Turns built by the operation: axiom 7's reading gives axiom 6 once a turn uses the value once (an earlier route; axiom 6 now rests on axiom 2's own zero) (write-up ready)
 - **Lean:** `TurnsBuilt.slope_circ`, `TurnsBuilt.once_is_mult`, `TurnsBuilt.place_by_place`, `TurnsBuilt.swap_not_built`, `TurnsBuilt.cube_slope`, `TurnsBuilt.cube_keeps_op`, `TurnsBuilt.cube_not_mult`, `TurnsBuilt.Clock.one_dial_form`, `TurnsBuilt.Clock.home_forces_degree_one`, `TurnsBuilt.Clock.subst_deg`, `TurnsBuilt.Clock.ticks_deg`, `TurnsBuilt.Clock.home_turn_is_mult`, `TurnsBuilt.Clock.undone_turn_is_mult`, `TurnsBuilt.Clock.square_loses`, `TurnsBuilt.Clock.cube_keeps`, `TurnsBuilt.Clock.cube_not_undone`, `TurnsBuilt.Smooth.steep_at_wall`, `TurnsBuilt.Smooth.no_smooth_undo`, `TurnsBuilt.Smooth.one_power_undo`
@@ -922,7 +922,7 @@ No grouped home holds the octonions: the operation at k = 1 fails to group on th
 
 ### C119 · theorem · reframing · bound
 
-Flagged axiom 6 follows from axiom 2 read as 'a frame's zero is its own': a turn whose rule can't tell where the zero sits is composition with one fixed value, so it multiplies the slope and is undone for free, on any set, grainy or finite, with no smoothness and no 'built by the operation'; if the zero moves only by turns, not sizes, size-dependent (Kerr-type) turns and conjugation escape.
+Turns are multiplications (old axiom 6) by axiom 2b, own zero: a turn whose rule can't tell where the zero sits is composition with one fixed value, so it multiplies the slope and is undone for free, on any set, grainy or finite, with no smoothness and no 'built by the operation'; if the zero moves only by turns, not sizes, size-dependent (Kerr-type) turns and conjugation escape.
 
 - **Page:** [4.4.29.32.1.2-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_2__no-shared-zero/README.md) No shared zero: a turn that can't tell where a cell's zero sits is a multiplication, so axiom 2's own zeros give axiom 6 with no smoothness; moves by turn alone let size-dependent turns through (write-up ready)
 - **Lean:** `NoSharedZero.rezero_is_mult`, `NoSharedZero.mult_rezero`, `NoSharedZero.rezero_iff`, `NoSharedZero.rezero_undone`, `NoSharedZero.dial_rezero_slope`, `NoSharedZero.cube_moves_zero`, `NoSharedZero.square_moves_zero`, `NoSharedZero.conj_real_rezero`, `NoSharedZero.conj_not_mult`, `NoSharedZero.normscale_phase_rezero`, `NoSharedZero.normscale_not_mult`, `NoSharedZero.normscale_moves_zero`
@@ -933,7 +933,7 @@ Flagged axiom 6 follows from axiom 2 read as 'a frame's zero is its own': a turn
 
 ### C120 · theorem · reframing · bound
 
-Flagged axiom 7 follows if every record is a value in one set under the operation, a record has one zero (axiom 2), and meetings group and each placement keeps information (these two independent, together J(a, e) = a): the joint is then the operation, and every adding record of n cells reads off the 2^n products (blind to two flipped cells), while a·b, a·b̄ and a·b·c lose more.
+Two cells combine as a product (old axiom 7) if records are values in one set (7a) with one zero (2b), and meetings group (7b) and keep information (7c) (independent, together J(a, e) = a): the joint is then the operation, and every adding record of n cells reads off the 2^n products (blind to two flipped cells), while a·b, a·b̄ and a·b·c lose more.
 
 - **Page:** [4.4.29.32.1.3-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md) One joint zero: if the pair's record has one zero, the joint is one record moved by the two cells' placements, the product for number cells with no floor; then meetings grouping and keeping information make the placement the value itself, so the joint is the operation (tripling and conjugation fail) (write-up ready)
 - **Lean:** `OneJointZero.joint_from_zero`, `OneJointZero.numbers_joint`, `OneJointZero.numbers_joint_adds`, `OneJointZero.pair_not_one_zero`, `OneJointZero.pair_two_zeros`, `OneJointZero.product_one_zero`, `OneJointZero.cube_mul`, `OneJointZero.nrm_mul`, `OneJointZero.triple_keeps_reals`, `OneJointZero.triple_mult`, `OneJointZero.triple_witness`, `OneJointZero.place_zero`, `OneJointZero.meet_zero`, `OneJointZero.grouping_idem`, `OneJointZero.grouping_keeps_is_op`, `OneJointZero.triple_not_idem`, `OneJointZero.conj_not_idem`, `OneJointZero.bilinear_factors`, `OneJointZero.shared_is_mix`, `OneJointZero.conj_is_mix`, `OneJointZero.shared_loses`, `OneJointZero.conj_loses`, `OneJointZero.four_keeps_witnesses`, `OneJointZero.four_flip`, `OneJointZero.adding_flip`, `ManyCells.multi_is_mix`, `ManyCells.mix_unique`, `ManyCells.prods_three`, `ManyCells.three_is_mix`, `ManyCells.three_span`, `ManyCells.three_flip`, `ManyCells.three_reading_flip`, `ManyCells.triple_loses`, `OneJointZero.rules_split`, `OneJointZero.split_rules`, `OneJointZero.split_groups_iff`, `OneJointZero.split_both_iff`, `OneJointZero.zero_meets_iff`, `OneJointZero.conj_mult`, `OneJointZero.conj_keeps`, `OneJointZero.fifth_mult`, `OneJointZero.fifth_keeps_reals`, `OneJointZero.fifth_keeps_sizes`, `OneJointZero.fifth_fixes_i`, `OneJointZero.fifth_not_idem`, `OneJointZero.fifth_passes_but_not_grouping`, `OneJointZero.absr_mult`, `OneJointZero.absr_idem`, `OneJointZero.absr_loses`, `OneJointZero.absr_passes_and_groups_but_loses`, `OneJointZero.crush_mult`, `OneJointZero.crush_idem`, `OneJointZero.crush_loses`
@@ -944,7 +944,7 @@ Flagged axiom 7 follows if every record is a value in one set under the operatio
 
 ### C121 · theorem · reframing · bound
 
-Flagged axiom 6's tick part follows if a frame's last two entries and its rest carry its own zero (axiom 2) and a pull is a meeting with the neighbours: the no-pull tick is the dual turn on (step, now) and a built pull is linear; that reading doesn't follow from the other axioms (a cubic pull and sine sync pass them all).
+A frame's tick is a turn (old axiom 6's tick part) if a frame's last two entries and its rest carry its own zero (axioms 2b and 2c) and a pull is a meeting with the neighbours (axiom 6 since Dec 15): the no-pull tick is the dual turn on (step, now) and a built pull is linear; that reading doesn't follow from the other axioms (a cubic pull and sine sync pass them all).
 
 - **Page:** [4.4.29.32.1.4-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md) Own-zero tick: with a frame's own zero on its last two entries and its rest, the tick sees only the step and with no pull is the dual turn on (step, now); centred pulls are out, neighbour pulls give circular or hyperbolic waves, and a pull that is a meeting is linear (losing nothing and the wall don't force it) (write-up ready)
 - **Lean:** `OwnZeroTick.tick_from_zero`, `OwnZeroTick.tick_from_rest`, `OwnZeroTick.dial0_tick`, `OwnZeroTick.tick0_zero`, `OwnZeroTick.tick0_rest`, `OwnZeroTick.dual_tick`, `OwnZeroTick.meeting_loses`, `OwnZeroTick.spring_moves_zero`, `OwnZeroTick.ring3_zero`, `OwnZeroTick.cubic2_zero`, `OwnZeroTick.cubic2_not_linear`, `OwnZeroTick.any_pull_undone`, `OwnZeroTick.built_linear`, `OwnZeroTick.cubic_not_built`, `OwnZeroTick.magic_step`, `OwnZeroTick.lone_rezero_const`, `OwnZeroTick.cring3_zero`, `OwnZeroTick.cring3_mirror`, `OwnZeroTick.cring3_back`, `OwnZeroTick.phase_pull_not_linear`, `OwnZeroTick.built_phase`
