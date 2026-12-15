@@ -24,7 +24,8 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
   was: turns are multiplications (C119, from 2b), a frame's tick is one of them (C121, from 2b and 6), two cells
   combine as a product (C120, from 2b, 7a and 7b), values have fraction parts (axiom 1's counts). *Status: on branch
   claude/project-thread-0srs42, not on main; Brennan reviews it first. He chose to release 6 and 7 together (Dec 15,
-  "Release 6 and 7 together"), as a minor version only when he says.*
+  "Release 6 and 7 together"), as a minor version only when he says, and not before something important is done
+  (Dec 15: "I don't want to release 13 until we have done something important").*
 - **Why:** Brennan, Dec 14, 2026, on a call: "for all axioms, I want them to be single responsibility and
   composable"; for axiom 7, "if we ... have to loosen axiom seven ... we probably need to split it up into smaller,
   more simple axioms." Dec 15: "We should draft axioms 6 and 7".
