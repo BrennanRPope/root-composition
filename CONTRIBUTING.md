@@ -410,7 +410,8 @@ A check that fails on your machine but passes in CI is usually a setup problem: 
 Releases are made automatically, and cutting one is the maintainer's call. To cut one, add a `## vX.Y.Z` section to
 [CHANGELOG.md](CHANGELOG.md), set the same number in [VERSION](VERSION) and in `version:` in
 [CITATION.cff](CITATION.cff), and push to main. The release workflow then tags it and publishes the GitHub release,
-and Zenodo archives that snapshot under a new permanent DOI. Pushes that leave VERSION unchanged make no release. The
+and Zenodo archives that snapshot under a new permanent DOI. Pushes that leave VERSION unchanged make no release. An axiom change alone doesn't call for one: it goes to main
+when ready, and a release waits for a result worth announcing, on Brennan's word (Dec 15, 2026). The
 [version history](CHANGELOG.md#version-history) at the top of CHANGELOG.md lists every release with its DOI; once
 Zenodo mints a new one, add it there.
 

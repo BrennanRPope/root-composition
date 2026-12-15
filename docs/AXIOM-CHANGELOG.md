@@ -6,7 +6,7 @@ aren't every single change... I feel like we do need the finer granularity of a 
 rules and I kind of forget what rules I had... how they fixed certain things, and then I broke other things").
 
 [AXIOMS.md](AXIOMS.md) says what the axioms and core results are now; this page says how they got there.
-[CHANGELOG.md](../CHANGELOG.md) groups changes by release; any axiom change means the next release is a minor version.
+[CHANGELOG.md](../CHANGELOG.md) groups changes by release; axiom changes no longer raise the version by themselves. Since Dec 15, 2026 (Brennan: "Yes, work that way"): axiom changes go to main when they are ready, with no version change, and a release comes only when there is a result worth announcing, on Brennan's word.
 
 **Adding an entry.** Every change to the axioms or the core results (added, widened, flagged, unflagged, retired,
 swapped, renamed) gets an entry here in the same push as the change to AXIOMS.md, on top of the list. Fill in each line;

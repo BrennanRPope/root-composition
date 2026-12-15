@@ -34,6 +34,7 @@ evidence for the change in the pull request itself.
 - Each release adds a `## vX.Y.Z` section to [CHANGELOG.md](../CHANGELOG.md), and the release workflow tags it and
   publishes it; Zenodo archives each release under its own DOI, listed in the changelog's version history.
 - Releases are minor bumps (0.1.0, 0.2.0, …) until 1.0. There are no patch releases.
+- Since Dec 15, 2026 (Brennan: "Yes, work that way"), axiom changes go to main when they are ready, with no version change; a release comes only when there is a result worth announcing, and only on his word (Dec 15: "I don't want to release 13 until we have done something important"). This replaces the Dec 2 rule that every axiom change raises the minor version.
 - After 1.0, changing a definition, notation or theorem name means 2.0; new results that leave the base untouched
   come as 1.x releases.
 
