@@ -1,12 +1,13 @@
 """Pictures for Riemann round 7.  Colour key: blue = our reading, orange = known (literature),
 grey = reference, red = where a road stops / the hypothesis fails."""
+import gzip
 import json, math, numpy as np, matplotlib
 import mpmath as mp
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Rectangle
 B, O, G_, R, GR = '#1f77b4', '#ff7f0e', '#888888', '#d62728', '#2ca02c'
 plt.rcParams.update({'font.size': 10, 'axes.spines.top': False, 'axes.spines.right': False})
-PG = json.load(open('prime_gas.json')); FI = json.load(open('fisher.json')); HP = json.load(open('hilbert_polya.json'))
+PG = json.load(open('prime_gas.json')); FI = json.load(gzip.open('fisher.json.gz', 'rt')); HP = json.load(open('hilbert_polya.json'))
 RM = json.load(open('rmt.json')); TR = json.load(open('trace.json')); SS = json.load(open('solved_shapes.json'))
 
 # ---------- fig0: atlas of solved shapes

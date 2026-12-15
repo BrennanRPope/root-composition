@@ -1,4 +1,5 @@
 """DRAFT. Pictures for the twin-orbit and period-rule follow-up. Orange = known, blue = ours, red = does not work."""
+import gzip
 import json, os, sys, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.argv = sys.argv[:1] + sys.argv[1:]
 import figures as F
@@ -27,7 +28,7 @@ def fig12():
     f.suptitle('One word, two orbits: each pair differs under every symmetry (path, size swings, stability)', y=1.0)
     save(f, 'fig12-one-word-two-orbits.png'); return mstar
 def fig13():
-    R = json.load(open(os.path.join(H, 'runcost.json'))); pr = json.load(open(os.path.join(H, 'period_runs.json')))['cost per run length']['coeffs']
+    R = json.load(gzip.open(os.path.join(H, 'runcost.json.gz'), 'rt')); pr = json.load(open(os.path.join(H, 'period_runs.json')))['cost per run length']['coeffs']
     allr = [r for o in R for r in o['runs']]
     f, ax = plt.subplots(1, 3, figsize=(18, 4.8))
     a = ax[0]

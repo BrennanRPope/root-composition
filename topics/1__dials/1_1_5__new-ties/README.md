@@ -206,7 +206,7 @@ Asked for by Brennan (voice, Nov 27): "let's just keep looking at this and seein
 more useful", "when I say more useful, more applicable to other scenarios."
 
 Checks: [`checks2.py`](checks2.py) → [`checks2_output.txt`](checks2_output.txt), **22 of 22 pass**. Numbers:
-[`round2.py`](round2.py) → `round2.json`. Pictures: [`figures2.py`](figures2.py). Lean:
+[`round2.py`](round2.py) → `round2.json.gz`. Pictures: [`figures2.py`](figures2.py). Lean:
 [`lean/Lean_1_1_5__NewTies.lean`](lean/Lean_1_1_5__NewTies.lean), 10 theorems (12 after round 3), core Lean, no `sorry`. Not compiled in the
 workspace that wrote it; **compiled clean on Nov 27 in the shared library** as `FusedAlgebra.Topics.Lean_1_1_5__NewTies` (namespace
 `CircleOp.NewTies`), all 12 theorems including the three `decide` counts, no proof changed.

@@ -3,9 +3,10 @@ For each order we count back edges (uses that run from a later shape to an earli
 Exact search: all 720 orders of the six bodies; dynamic programming over subsets for the
 eleven lead moves. Null: labels shuffled within each Lean module (2,000 draws), best order
 recomputed each time. Output: orders.json, orders_output.txt."""
+import gzip
 import json, sys, random, itertools, collections, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
-G = json.load(open(sys.argv[1])); EX = [json.loads(l) for l in open(sys.argv[2])]
+G = json.load(open(sys.argv[1])); EX = [json.loads(l) for l in (gzip.open(sys.argv[2], 'rt') if sys.argv[2].endswith('.gz') else open(sys.argv[2]))]
 P = {p["name"]: p for p in G["proofs"]}
 edges = sorted({(c, x["name"]) for x in EX if x["name"] in P for c in x["consts"] if c in P and c != x["name"]})
 lines = []

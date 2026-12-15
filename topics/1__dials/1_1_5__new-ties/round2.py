@@ -1,4 +1,5 @@
-"""Round 2: lower bound construction, generalizations, and a learning-rule scenario. Saves round2.json."""
+"""Round 2: lower bound construction, generalizations, and a learning-rule scenario. Saves round2.json.gz."""
+import gzip
 from fractions import Fraction as F
 import numpy as np, json, itertools, math
 from scipy.optimize import brentq
@@ -136,4 +137,4 @@ R["R5"]=dict(counts=cnt,H_bits=Hs,growth=growth,bits_per_trial_max=math.log2(gro
              D_measure_est=hrw_bits*math.log(2)/lam, lyapunov=lam)
 print("R5 learning: distinct states",cnt[-3:],"growth/trial %.4f (%.3f bits), all-differ %.3f bits, H_n increment %.3f bits"%(growth,math.log2(growth),math.log2(3),hrw_bits))
 print("   set dimension %.4f, measure dimension est %.4f"%(Dr,hrw_bits*math.log(2)/lam))
-json.dump(R,open("round2.json","w"),indent=1,default=float)
+json.dump(R,gzip.open("round2.json.gz","wt"),indent=1,default=float)

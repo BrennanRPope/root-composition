@@ -1,6 +1,7 @@
 """Checks for Riemann round 3 (DRAFT). Run: python3 checks.py > checks_output.txt"""
+import gzip
 import json, re, os, numpy as np, mpmath as mp
-rw = json.load(open('rewind.json')); rd = json.load(open('roads.json'))
+rw = json.load(open('rewind.json')); rd = json.load(gzip.open('roads.json.gz', 'rt'))
 res = []
 def check(name, ok, info=''):
     res.append(bool(ok)); print(('PASS ' if ok else 'FAIL ') + name + (f'   [{info}]' if info else ''))

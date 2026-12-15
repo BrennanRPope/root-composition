@@ -1,8 +1,9 @@
 """Round 7 checks: every number quoted in the README, re-read from the saved runs or recomputed."""
+import gzip
 import json, math
 import numpy as np, mpmath as mp
 from sympy import divisors, mobius
-PG = json.load(open('prime_gas.json')); FI = json.load(open('fisher.json')); HP = json.load(open('hilbert_polya.json'))
+PG = json.load(open('prime_gas.json')); FI = json.load(gzip.open('fisher.json.gz', 'rt')); HP = json.load(open('hilbert_polya.json'))
 RM = json.load(open('rmt.json')); TR = json.load(open('trace.json')); SS = json.load(open('solved_shapes.json'))
 CC = json.load(open('count_check.json'))
 res = []

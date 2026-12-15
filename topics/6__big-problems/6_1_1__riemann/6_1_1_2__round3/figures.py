@@ -1,12 +1,13 @@
 """Pictures for Riemann round 3. Colour key: blue = our reading, orange = already known, grey = reference,
 red = where a road stops."""
+import gzip
 import json, numpy as np, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Circle
 from scipy.special import ellipk
 B, O, G, R, GR = '#1f77b4', '#ff7f0e', '#888888', '#d62728', '#2ca02c'
 plt.rcParams.update({'font.size': 10, 'axes.spines.top': False, 'axes.spines.right': False})
-rw = json.load(open('rewind.json')); rd = json.load(open('roads.json'))
+rw = json.load(open('rewind.json')); rd = json.load(gzip.open('roads.json.gz', 'rt'))
 
 # ---------------- fig0: map
 fig, ax = plt.subplots(figsize=(12, 6.2)); ax.axis('off'); ax.set_xlim(0, 12); ax.set_ylim(0, 6.3)

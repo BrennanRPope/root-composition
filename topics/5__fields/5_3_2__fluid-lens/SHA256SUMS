@@ -6,10 +6,10 @@ aa2d238b6ad19e855e29d62f6d28541c6f6634586d54701da790a0c6d0652142  ./churn_result
 696a3b5dd4992cc910684cac1dfd29675c76c2ed64135586550b8c692913ad9b  ./examples_churn.py
 5faae4dfed56f75cfdd9974b02c54955cca6b8067672a413feda3b2091af0fb5  ./examples_results.json
 f51f620cde47b086dd901d2901779075c0621680e88705dd6cf74235c6ddf29f  ./examples_swirl.py
-4f1f6f5d747f35798dbc54c634fe34b1c76ff04280dd2325a2ee913299ff39d8  ./figures/ex2-swirl-vortex-crowd.png
-c8a7af21c4fff49b7427aba9c695125915059e2c51e9af4bf886bc2522be47ff  ./figures/ex3-churning-dial.png
-662a923e1dce8e538124e00d276d21468ec431e239db9333a6c84d18db7e3a13  ./figures/exA-churning-setting.png
-09b1d291728445ad183525d10d9f2d0771e7358254fdb3e6922868cc3278e079  ./figures/exB-shock-and-swirl-check.png
+41f04fc52fcb40386b93522baeb0430b95d17138256bd10fd75226816fc2e61a  ./figures/ex2-swirl-vortex-crowd.png
+30aff1d3f7da5a07eedfd70ef4c0b7024ed7ac093b6e6a3db5f3ee56fe020ec0  ./figures/ex3-churning-dial.png
+bfd4cce1c2a01740d8bd4b028f42c7b69ff390814bdef55546a034ffa168b34b  ./figures/exA-churning-setting.png
+475d326a370b77e30410527b1353204e76660289e0c32a6400c351d066bde1b6  ./figures/exB-shock-and-swirl-check.png
 3be68eaac5a0530afa2aa354bf36fc193e17595d97aa31518619b63c3c52afaf  ./figures_swirl.py
 7c698acd6a386d45c10e3fa5e118565f1047ddfa2108e05a362be06ffe9b866b  ./fluid_lens.py
 789d1292d70bdd3123af3c7330a32dec2b23ea471555dc3403699a2874e57280  ./swirl_results.json

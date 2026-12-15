@@ -6,7 +6,7 @@ aren't every single change... I feel like we do need the finer granularity of a 
 rules and I kind of forget what rules I had... how they fixed certain things, and then I broke other things").
 
 [AXIOMS.md](AXIOMS.md) says what the axioms and core results are now; this page says how they got there.
-[CHANGELOG.md](../CHANGELOG.md) groups changes by release; any axiom change means the next release is a minor version.
+[CHANGELOG.md](../CHANGELOG.md) groups changes by release; axiom changes no longer raise the version by themselves. Since Dec 15, 2026 (Brennan: "Yes, work that way"): axiom changes go to main when they are ready, with no version change, and a release comes only when there is a result worth announcing, on Brennan's word.
 
 **Adding an entry.** Every change to the axioms or the core results (added, widened, flagged, unflagged, retired,
 swapped, renamed) gets an entry here in the same push as the change to AXIOMS.md, on top of the list. Fill in each line;
@@ -24,8 +24,9 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
   was: turns are multiplications (C119, from 2b), a frame's tick is one of them (C121, from 2b and 6), two cells
   combine as a product (C120, from 2b, 7a and 7b), values have fraction parts (axiom 1's counts). *Status: on branch
   claude/project-thread-0srs42, not on main; Brennan reviews it first. He chose to release 6 and 7 together (Dec 15,
-  "Release 6 and 7 together"), as a minor version only when he says, and not before something important is done
-  (Dec 15: "I don't want to release 13 until we have done something important").*
+  "Release 6 and 7 together"); under his Dec 15 release rule it goes to main when he says, with no version
+  change, and v0.13.0 waits for a result worth announcing ("I don't want to release 13 until we have done something
+  important").*
 - **Why:** Brennan, Dec 14, 2026, on a call: "for all axioms, I want them to be single responsibility and
   composable"; for axiom 7, "if we ... have to loosen axiom seven ... we probably need to split it up into smaller,
   more simple axioms." Dec 15: "We should draft axioms 6 and 7".
