@@ -10,8 +10,8 @@ d(n) = log n! − (n + ½)·log n + n of page 9.2.5.4.42 give exactly
 
     log(2·w(n)) = 4·d(n) − 2·d(2n).
 
-Both gaps sit within 1/(12n) of C, so log(2·w(n)) is within 1/(3n) of 2C. If π is pinned between w(n)·(1 − 1/(k + 1))
-and w(n) along whole numbers n ≥ k + 1, the only number left for 2C is log 2π, so
+Both gaps sit within 1/(12n) of C, so log(2·w(n)) is within 1/(3n) of 2C. If π ≤ w(n) ≤ (1 + 1/(k + 1))·π along whole
+numbers n ≥ k + 1, the only number left for 2C is log 2π, so
 
     e^(2C) = 2π, that is, C = log √(2π).
 
