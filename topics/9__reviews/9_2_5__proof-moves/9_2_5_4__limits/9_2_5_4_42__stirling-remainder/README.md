@@ -42,8 +42,8 @@ The figure's printout checks both panels numerically ([`figures_output.txt`](fig
 
 ## What is still open
 
-- **C = log √(2π)** (rung 4): Γ(1/2) = √π is proved ([9.2.5.4.40](../9_2_5_4_40__root-of-number/README.md)); the
-  link is Wallis' product, or Γ(n + ½) against n!.
+- **C = log √(2π)** (rung 4) is proved through Wallis on [9.2.5.4.43](../9_2_5_4_43__stirling-constant/README.md) and
+  [9.2.5.4.45](../9_2_5_4_45__wallis-sine-powers/README.md).
 - The settling run is built with the limit builder of page 9.2.5.4.17 (`OutwardAreas.toInfinity`), whose name speaks
   of areas though it takes any run of numbers that settle. A general name for it is a question for the move review.
 

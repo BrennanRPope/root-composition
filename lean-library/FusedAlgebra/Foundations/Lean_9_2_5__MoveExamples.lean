@@ -74,6 +74,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder
 import FusedAlgebra.Foundations.Lean_9_2_5_4_39__GammaHalfSquare
 import FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep
 import FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder
+import FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers
 
 namespace Moves.Examples
 
@@ -559,5 +560,10 @@ example := Moves.Limits.StirlingStep.stirling_step 1 (by decide)
 -- Example (setting: the Stirling gaps d(n) = log n! − (n + ½)·log n + n, above side, ceiling staircase 1/(12n)):
 -- over any run of steps, d(n) ≤ d(n + m) + (1/(12n) − 1/(12(n + m))); here n = 1, m = 3.
 example := Moves.Limits.StirlingRemainder.gap_run_above 0 3
+
+-- move: yield close antiderivative of reciprocal | query | candidate | Moves.Limits.WallisSinePowers.yield_close_antiderivative_of_reciprocal
+-- Example (setting: G(s) = 1 + s², whose rate is 2s): the reciprocal 1/(1 + s²) has rate −2s/(1 + s²)², the rule behind the
+-- half-angle walk of the quarter circle; here its use on the angle rate 2/(1 + s²).
+example := Moves.Limits.WallisSinePowers.close_halfAngleRate
 
 end Moves.Examples

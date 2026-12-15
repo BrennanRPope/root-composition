@@ -33,16 +33,6 @@ open Moves.Limits.ToInfinity CircleOp.E CircleOp.Cube Moves
 
 /-! ## The quarter circle walked by fractions -/
 
-theorem one_add_sq_pos (s : Rat) : 0 < 1 + s * s := by
-  have := Moves.Limits.LogAll.sq_nonneg' s; grind
-
-/-- The angle rate times 1 + s² is 1. -/
-theorem angleRate_mul (s : Rat) : angleRate s * (1 + s * s) = 1 := by
-  unfold angleRate; exact Rat.inv_mul_cancel _ (by have := one_add_sq_pos s; grind)
-
-theorem angleRate_pos (s : Rat) : 0 < angleRate s := by
-  unfold angleRate; exact Rat.inv_pos.mpr (one_add_sq_pos s)
-
 /-- **The rate of the angle along the half-angle slope**, 2/(1 + s²) (the angle doubles the half-angle). -/
 def halfAngleRate (s : Rat) : Rat := 2 * angleRate s
 
@@ -54,8 +44,8 @@ def halfAngleCosine (s : Rat) : Rat := halfAngleRate s - 1
 
 /-- On [0, 1]: 1/2 ≤ 1/(1 + s²) ≤ 1. -/
 theorem angleRate_between {s : Rat} (h0 : 0 ≤ s) (h1 : s ≤ 1) : 1 / 2 ≤ angleRate s ∧ angleRate s ≤ 1 := by
-  have e := angleRate_mul s
-  have p := angleRate_pos s
+  have e : angleRate s * (1 + s * s) = 1 := (Rat.mul_comm _ _).trans (GregoryAngle.inv_one_add_sq s).2.2
+  have p : 0 < angleRate s := (GregoryAngle.inv_one_add_sq s).1
   have q := Moves.Limits.LogAll.sq_nonneg' s
   have ss : s * s ≤ 1 := by
     have := yield_product_monotone_in_one_input .weak .first h1 h0
@@ -69,7 +59,7 @@ theorem angleRate_between {s : Rat} (h0 : 0 ≤ s) (h1 : s ≤ 1) : 1 / 2 ≤ an
 theorem halfAngle_circle (s : Rat) :
     halfAngleCosine s * halfAngleCosine s + halfAngleSine s * halfAngleSine s = 1 := by
   unfold halfAngleCosine halfAngleSine halfAngleRate
-  have e := angleRate_mul s
+  have e : angleRate s * (1 + s * s) = 1 := (Rat.mul_comm _ _).trans (GregoryAngle.inv_one_add_sq s).2.2
   generalize angleRate s = a at e ⊢
   have : (2 * a - 1) * (2 * a - 1) + s * (2 * a) * (s * (2 * a)) = 4 * a * (a * (1 + s * s)) - 4 * a + 1 := by grind
   rw [this, e]; grind
@@ -79,7 +69,7 @@ theorem halfAngle_ranges {s : Rat} (h0 : 0 ≤ s) (h1 : s ≤ 1) :
     (0 ≤ halfAngleSine s ∧ halfAngleSine s ≤ 1) ∧ (0 ≤ halfAngleCosine s ∧ halfAngleCosine s ≤ 1) ∧
     (1 ≤ halfAngleRate s ∧ halfAngleRate s ≤ 2) := by
   obtain ⟨l, u⟩ := angleRate_between h0 h1
-  have e := angleRate_mul s
+  have e : angleRate s * (1 + s * s) = 1 := (Rat.mul_comm _ _).trans (GregoryAngle.inv_one_add_sq s).2.2
   unfold halfAngleSine halfAngleCosine halfAngleRate
   generalize angleRate s = a at l u e ⊢
   have d := Moves.Limits.LogAll.sq_nonneg' (1 - s)
@@ -96,8 +86,8 @@ theorem halfAngle_ranges {s : Rat} (h0 : 0 ≤ s) (h1 : s ≤ 1) :
 /-- The angle rates at two points: 1/(1 + y²) − 1/(1 + x²) = −(y − x)(x + y)/((1 + x²)(1 + y²)). -/
 theorem angleRate_sub (x y : Rat) :
     angleRate y - angleRate x = -(angleRate x * angleRate y * ((y - x) * (x + y))) := by
-  have ex := angleRate_mul x
-  have ey := angleRate_mul y
+  have ex : angleRate x * (1 + x * x) = 1 := (Rat.mul_comm _ _).trans (GregoryAngle.inv_one_add_sq x).2.2
+  have ey : angleRate y * (1 + y * y) = 1 := (Rat.mul_comm _ _).trans (GregoryAngle.inv_one_add_sq y).2.2
   generalize angleRate x = a at ex ⊢
   generalize angleRate y = b at ey ⊢
   have : -(a * b * ((y - x) * (x + y))) = b * (a * (1 + x * x)) - a * (b * (1 + y * y)) := by grind
@@ -106,8 +96,8 @@ theorem angleRate_sub (x y : Rat) :
 /-- The sine at two points: y/(1 + y²) − x/(1 + x²) = (y − x)(1 − xy)/((1 + x²)(1 + y²)). -/
 theorem sineHalf_sub (x y : Rat) :
     y * angleRate y - x * angleRate x = angleRate x * angleRate y * ((y - x) * (1 - x * y)) := by
-  have ex := angleRate_mul x
-  have ey := angleRate_mul y
+  have ex : angleRate x * (1 + x * x) = 1 := (Rat.mul_comm _ _).trans (GregoryAngle.inv_one_add_sq x).2.2
+  have ey : angleRate y * (1 + y * y) = 1 := (Rat.mul_comm _ _).trans (GregoryAngle.inv_one_add_sq y).2.2
   generalize angleRate x = a at ex ⊢
   generalize angleRate y = b at ey ⊢
   have : a * b * ((y - x) * (1 - x * y)) = y * b * (a * (1 + x * x)) - x * a * (b * (1 + y * y)) := by grind
@@ -172,7 +162,7 @@ theorem halfAngleSine_rises : RisesOn halfAngleSine 0 1 := by
     Formal: from CloseAntiderivative G g on [a, b], 1 ≤ G, |G| ≤ BG, |g| ≤ Bg and a slope bound L for G, returns
     CloseAntiderivative (1/G) (−g · (1/G)²). The error is (1/G(x))²·(1/G(y)) · (−G(x)·E_G + g(x)(y − x)(G(y) − G(x))),
     E_G the error for G, so at most (BG·M_G + Bg·L)(y − x)².
-    Familiar names: the reciprocal rule, the quotient rule. Mathlib: `HasDerivAt.inv`. -/
+    Standard terms: the reciprocal rule, the quotient rule (calculus); Mathlib `HasDerivAt.inv`. -/
 theorem yield_close_antiderivative_of_reciprocal {G g : Rat → Rat} {a b BG Bg L : Rat}
     (hG : CloseAntiderivative G g a b) (h1 : ∀ t, a ≤ t → t ≤ b → 1 ≤ G t) (hBG : BoundedBy G a b BG)
     (hBg : BoundedBy g a b Bg) (hL : SlopeBound G a b L) (hBG0 : 0 ≤ BG) (hBg0 : 0 ≤ Bg) (hL0 : 0 ≤ L) :
@@ -260,7 +250,7 @@ theorem close_halfAngleSine :
     (fun t ht ht1 => by have := halfAngle_ranges ht ht1; constructor <;> grind) halfAngleRate_slope
     (by decide) (by decide) (by decide) (by decide)
   refine close_congr (close_same_rise p (fun t => by unfold halfAngleSine; rfl)) (fun t _ _ => ?_)
-  have e := angleRate_mul t
+  have e : angleRate t * (1 + t * t) = 1 := (Rat.mul_comm _ _).trans (GregoryAngle.inv_one_add_sq t).2.2
   unfold halfAngleCosine halfAngleSine halfAngleRate
   generalize angleRate t = a at e ⊢
   have : 1 * (2 * a) + t * -(t * (2 * a) * (2 * a)) = (2 * a - 1) * (2 * a) + 2 * a * (2 - 2 * (a * (1 + t * t))) := by
@@ -618,10 +608,10 @@ theorem wallisRatio_mul_middle (n : Nat) (hn : 0 < n) :
     ((n : Rat) * middleShare n * middleShare n) * wallisRatio n = 1 := by
   have F := middleShare_factorials n
   have hn' : (0 : Rat) < (n : Rat) := Rat.natCast_pos.mpr hn
-  have Fp := fact_pos' (2 * n)
+  have Fp := fact_cast_pos (2 * n)
   have u : (n : Rat)⁻¹ * (n : Rat) = 1 := Rat.inv_mul_cancel _ (by grind)
   have w : (((fact (2 * n) : Rat) ^ 2)⁻¹) * ((fact (2 * n) : Rat) ^ 2) = 1 :=
-    Rat.inv_mul_cancel _ (by have := pow_pos' Fp 2; grind)
+    Rat.inv_mul_cancel _ (by have := GammaTForm.pow_pos_of_pos Fp 2; grind)
   have p2 : ((fact (2 * n) : Rat) ^ 2) = (fact (2 * n) : Rat) * (fact (2 * n) : Rat) := by
     rw [Rat.pow_succ, Rat.pow_succ, Rat.pow_zero]; grind
   have p4 : ((fact n : Rat) ^ 4) = (fact n : Rat) * (fact n : Rat) * ((fact n : Rat) * (fact n : Rat)) := by
@@ -643,13 +633,6 @@ theorem wallisRatio_mul_middle (n : Nat) (hn : 0 < n) :
 
 theorem pi_nonneg : ofRat 0 ≤ pi :=
   le_trans (fun n => by simp only [ofRat]; grind) pi_four_places.1
-
-/-- A larger stretch of a number at least 0 is at least as large. -/
-theorem scale_le_scale_of_le {a b : Rat} {X : Bracket} (hX : ofRat 0 ≤ X) (hab : a ≤ b) : scale a X ≤ scale b X := by
-  have h0 := scale_le_scale_of_nonneg (show 0 ≤ b - a by grind) hX
-  have e1 : scale b X ≈ add (scale a X) (scale (b - a) X) := by bracket_ring_scaled
-  have e2 : add (scale a X) (scale (b - a) (ofRat 0)) ≈ scale a X := by bracket_ring_scaled
-  exact le_trans e2.2 (le_trans (add_le_add (le_refl _) h0) e1.2)
 
 /-- **π is at most every Wallis ratio**: from I_{2n} ≤ I_{2n−1}. -/
 theorem pi_le_wallisRatio (k : Nat) : pi ≤ ofRat (wallisRatio (k + 1)) := by
@@ -720,7 +703,7 @@ theorem wallisRatio_le (k : Nat) :
     have := ToInfinity.inv_le_inv_of_le (show (0 : Rat) < (k : Rat) + 1 by grind) (show (k : Rat) + 1 ≤ 2 * ((k : Rat) + 1) by grind)
     grind
   rw [val] at e1
-  exact le_trans e1.2 (le_trans B (le_trans e2.1 (scale_le_scale_of_le pi_nonneg mono)))
+  exact le_trans e1.2 (le_trans B (le_trans e2.1 (GammaTForm.scale_le_scale_of_factor (by have := Rat.inv_pos.mpr (show (0 : Rat) < 2 * ((k : Rat) + 1) by grind); grind) mono pi_nonneg)))
 
 /-! ## Stirling's constant through Wallis -/
 
