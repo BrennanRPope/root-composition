@@ -13,7 +13,7 @@ little too muddy." It uses two words instead:
 - **Axioms:** the starting assumptions, taken as true without proof (section 1). The first is the operation
   a ∘ₖ b = a + b + k·ab, which older pages call "the operation" and which since Dec 14, 2026 is a
   chain of three single-purpose parts on finite counts (axioms 1a to 1c); the others are local frames (finitely many points with neighbours, each with its own clock and
-  rulers and its own state of motion, axioms 2a to 2c; proposed on a branch Dec 14), their tendency to agree (axiom 3), and two flagged patches (turns at a cell are multiplications by its values, axiom 6, a frame's tick included; two cells combine as a product, axiom 7). Two more patches were retired: long threads (axiom 4) on Dec 2, since it follows
+  rulers and its own state of motion, axioms 2a to 2c, split Dec 14 and accepted Dec 15), their tendency to agree (axiom 3), and two flagged patches (turns at a cell are multiplications by its values, axiom 6, a frame's tick included; two cells combine as a product, axiom 7). Two more patches were retired: long threads (axiom 4) on Dec 2, since it follows
   from axioms 6 and 7 (C95, C98), and the log reading its last x entries (axiom 5) on Dec 4, folded into axiom 6 (C113).
 - **Core results:** the main path from the axioms to what we observe (section 2). A core result proved in Lean
   is a **core theorem**. Each core result is a heading, and the quicker follow-ons that lean on it sit under it as
@@ -73,8 +73,8 @@ reading, not a further assumption.
 *Before (Nov 2026 to Dec 14, 2026):* **a ∘ₖ b = a + b + k·a·b** was itself the axiom, on values of any level, with
 "k is a number"; since Dec 8 its values had fraction parts. It assumed adding and multiplying on every level at once.
 
-**Axioms 2 and 3, local frames that tend to agree: four single-purpose parts** (split Dec 14, 2026, *proposed on a
-branch, waiting on Brennan's review*). His rule, Dec 14 call: "for all axioms, I want them to be single responsibility
+**Axioms 2 and 3, local frames that tend to agree: four single-purpose parts** (split Dec 14, 2026; accepted Dec 15, 2026: he
+reviewed it on a branch and said "Merge it"). His rule, Dec 14 call: "for all axioms, I want them to be single responsibility
 and composable." Each part below does one job, and results cite only the parts they use.
 
 <p align="center"><img src="axioms/axiom2_frames.png" width="96%" alt="Four panels on the same six points: 2a the points and their links; 2b a clock at each point with its own hand and size; 2c the same clocks with two points moving, which no point can tell; 3 each hand turned part of the way toward its neighbours'"></p>

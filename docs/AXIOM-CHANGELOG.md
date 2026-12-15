@@ -15,14 +15,14 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
-### 2026-12-14 21:50 · split (proposed, on a branch for review): axioms 2 and 3 become four single-purpose parts
+### 2026-12-14 21:50 · split (accepted Dec 15, 13:03): axioms 2 and 3 become four single-purpose parts
 
 - **What changed:** axiom 2, local frames, is split into a chain of three parts: 2a points and neighbours (there are
   finitely many points, each linked to its neighbours), 2b own zero (each point reads against its own zero, a turn and a
   size together, with no shared zero) and 2c own motion (a point's zero covers its state of motion, so no point can tell
   it is moving). Axiom 3, agreement, keeps its one job, worded on updates: each update moves a point's zero toward its
-  neighbours'. 2a is new in words; "finitely many" is new. *Status: on branch claude/project-thread-0srs42, not on main;
-  Brennan reviews it first, and it takes a minor version only when he says.*
+  neighbours'. 2a is new in words; "finitely many" is new. *Status: accepted. Brennan reviewed it on a branch and
+  said "Merge it" (Dec 15, 2026, 13:03), released as v0.12.0.*
 - **Why:** Brennan, Dec 14, 2026, on a call: "for all axioms, I want them to be single responsibility and composable",
   and "what we need to do is break them up into multiple simpler axioms".
 - **Fixed:** results can name exactly the part they rest on: axiom 6's turns (C119) use only 2b, the speed ruler (C122)
@@ -52,7 +52,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 - **Pages and claims affected:** docs/AXIOMS.md section 1 (axioms 2 and 3, the opening "Words" list, Assumptions);
   docs/axioms/axiom2_frames.png and .py; CLAUDE.md (his rule); claims C80 and C110 (importance-hinges notes only, no
   label or score change).
-- **Commit:** this push (branch).
+- **Commit:** 0c055f8b, 47bc7796 and 22c9f59e (branch), merged to main in the v0.12.0 push on Dec 15, 2026.
 
 ---
 
