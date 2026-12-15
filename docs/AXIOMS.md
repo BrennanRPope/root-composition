@@ -83,8 +83,8 @@ and composable." Each part below does one job, and results cite only the parts t
   neighbours. *New in words:* every earlier statement took the points and their neighbours for granted; "finitely
   many" follows his finite rule (Dec 14) and the grainy space of axiom 6's note. Smooth space, where it appears, is a
   limit of finite ones. *Kept on his word, Dec 15, 2026* ("Keep finitely many"), after a check of the pages that use
-  space: two results took a continuum as given and now read as limits, the ruler check (C80, waiting on an open step in
-  discrete gravity) and the smooth-soup knots (C110, a grid-spacing limit); see the change log.
+  space: two results took a continuum as given and now read as limits, the ruler check (C80) and the smooth-soup knots (C110), both now
+  restated and checked as grid limits (Dec 15, 4.4.29.30, 4.4.29.37); see the change log.
 - **Axiom 2b, own zero:** each point reads everything against its own zero, a turn and a size together (its clock and
   rulers, one frame). There is no shared zero, and re-zeroing every point changes nothing that can be compared
   (`ClockSync.LocalClocks`, `relink_covariant`, `loop_invariant`). Axiom 6's turns come from this part alone (C119,
@@ -553,8 +553,10 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   Brennan. **What C80 leans on** (4.4.29.31, C81, Dec 2): of Lovelock's conditions, the axioms give a metric with one
   time direction, locality, and fairness to turning each frame (no shared clock forces loop turns; a plain sync sum
   fails) and to renaming cells; smoothness and second order hold only far above the cell; four dimensions follows from complex
-  values, derived (C82) from flagged axioms 6 and 7. One piece stays unproven and is the hardest: fairness to sliding points smoothly in four dimensions, which a
-  lattice of cells gets only approximately (Regge; Bahr and Dittrich 2009). Lovelock also leaves a cosmological
+  values, derived (C82) from flagged axioms 6 and 7. Fairness to sliding points in four dimensions was the hardest piece. On a finite grid (Dec 15) it holds exactly at
+  first order on every grid (`SlideFairGrid.curvature_of_slide_eq_curvature`), cannot hold exactly past first order on
+  a fixed curved grid (Bahr and Dittrich 2009, kept), and holds for whole-region loop-turn totals as the grid refines
+  (Cheeger, Müller and Schrader 1984, proved for positive signature; spacetime signature still unproven here). Lovelock also leaves a cosmological
   constant free.
 - **Does agreeing have momentum?** The axioms say frames tend to agree, not whether that agreement rings. Relaxing sync
   gives gravity's statics but carries no wave; the Hulse–Taylor decay and GW170817 need a ringing sync at light speed

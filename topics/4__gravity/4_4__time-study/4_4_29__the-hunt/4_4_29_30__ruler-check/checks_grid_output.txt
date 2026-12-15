@@ -1,0 +1,14 @@
+G1 slide leaves every curvature component unchanged: PASS  largest change over all 256 components and 625 points: 0 (curvature itself nonzero at 89016 entries)
+G2 plain sync sum is not fair to the slide (kept miss): PASS  sum h^2 before 749018, after 2179190
+
+G3 cap of polar angle 1 on a jittered refined icosahedron; smooth total 2 pi (1 - cos 1) = 2.888366
+   cell size   total deficit   whole error   scatter of each cell's curvature about 1
+     0.27590        2.945761     +0.057396   0.0412
+     0.13828        2.909603     +0.021237   0.0427
+     0.06918        2.887997     -0.000369   0.0467
+     0.03460        2.892913     +0.004547   0.0530
+     0.01730        2.889326     +0.000960   0.0460
+G3a the whole converges: total loop turn in the cap tends to the smooth curvature: PASS  error 0.0574 -> 0.0010
+G3b cell by cell does not: each cell's curvature keeps its scatter as cells shrink: PASS  scatter 0.0412 -> 0.0460
+
+4 of 4 checks pass
