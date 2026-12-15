@@ -440,6 +440,7 @@ code	status	path	title	also_at	fit
 7.3.3	S	topics/7__pure-math/7_3_3__toric	Toric geometry and the primes		
 7.4.1	S	topics/7__pure-math/7_4_1__primes	The birth of a prime		
 7.4.2	S	topics/7__pure-math/7_4_2__elliptic	Elliptic curves lead		
+7.4.2.1	W	topics/7__pure-math/7_4_2__elliptic/7_4_2_1__tate-uniformisation	Tate's uniformisation: where the operation meets the Tate curve		
 7.4.3	O	topics/7__pure-math/7_4_3__hat-primes	The hat tile and the primes: can a never-repeating surface map to the primes?		
 7.4.3.1	O	topics/7__pure-math/7_4_3__hat-primes/7_4_3_1__hidden-space	a hidden space built from all the primes		
 7.4.4	S	topics/7__pure-math/7_4_4__q-across	q across knots, primes, counting and physics (Nov 25, 2026)		

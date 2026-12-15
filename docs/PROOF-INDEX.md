@@ -4,7 +4,7 @@
 
 **Rule.** Check this index before suggesting or starting a proof, and add a row (or update one) in the same push whenever a proof lands. When a proof is rewritten in moves, fill its `moves` column and its `moves version` (the rules version below).
 
-**Counts.** 716 rows: 610 places in core Lean or on pages, 106 Mathlib ports; 99 rows written in moves; 84 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Counts.** 717 rows: 611 places in core Lean or on pages, 106 Mathlib ports; 99 rows written in moves; 84 results proved in more than one place. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
 ## Rules versions
 
@@ -727,6 +727,7 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | Every N ≥ 2 has a prime factor | a number at least 2 has a prime divisor (strong induction, used for the AKS identity) | [Lean_7_3_1__CubeProofs.lean](../topics/7__pure-math/7_3_1__topology/lean/Lean_7_3_1__CubeProofs.lean) | `exists_prime_factor` |  | yes |
 | Casts ℕ → ℤ → ℚ are ring maps | casting counts to integers and integers to fractions keeps a + b + k·ab (the bridge under axiom 1, Dec 14, 2026) | [Lean_7_1_5_1__SetsFromOperation.lean](../lean-library/FusedAlgebra/Topics/Lean_7_1_5_1__SetsFromOperation.lean) | `circK_natCast_int`, `circK_intCast_rat` |  |  |
 | Clearing denominators | a fractional dial p/q is a count with unit q: q·(a ∘_{p/q} b) = q·a + q·b + p·a·b | [Lean_7_1_5_1__SetsFromOperation.lean](../lean-library/FusedAlgebra/Topics/Lean_7_1_5_1__SetsFromOperation.lean) | `fraction_dial_is_count` |  |  |
+| Tate curve invariant differential | Tate's series satisfy u·dX/du = X + 2Y (coefficient by coefficient), so dX/(2Y + X) pulls back to du/u | [Lean_7_4_2_1__TateDifferential.lean](../lean-library/FusedAlgebra/Topics/Lean_7_4_2_1__TateDifferential.lean) | `euler_operator_on_divisor_share`, `euler_operator_on_coefficient`, `tate_euler_operator_qn`, `nodal_euler_operator`, `nodal_euler_operator_in_operation_coordinate` |  |  |
 
 ### 8 Applied
 
