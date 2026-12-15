@@ -26,6 +26,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
 import FusedAlgebra.Foundations.Lean_9_2_5__TryMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
+import FusedAlgebra.Foundations.Lean_9_2_5_1__InvariantDerivative
 import FusedAlgebra.Foundations.Lean_9_2_5_1__ViewAsMirror
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Animate
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Curves
@@ -158,6 +159,12 @@ example (f : Aff Int) (c : Int) : applyH f (solveH f c) = (f.slope * c, f.slope)
 -- move: yield composition monotone in both inputs | query | candidate | Moves.Borrowed.yield_composition_monotone_in_both_inputs, Moves.Borrowed.bracket
 example (k a₁ a₂ b₁ b₂ : Rat) (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
     circK k a₁ b₁ ≤ circK k a₂ b₂ := yield_composition_monotone_in_both_inputs hk ha hb h₁ h₂
+
+-- move: invariant derivative | query | candidate | Moves.InvariantDerivative.invariant_derivative_equal_slope_times_derivative, Moves.InvariantDerivative.invariant_derivative_commutes_with_composition, def:invariant_derivative
+example (p : List Int) (a : Int) :
+    Moves.InvariantDerivative.invariant_derivative 1 p a
+      = (view_as_affine_map 1 a).slope * Moves.InvariantDerivative.polynomial_derivative p a :=
+  Moves.InvariantDerivative.invariant_derivative_equal_slope_times_derivative 1 p a
 
 -- move: view as reflected | camera | candidate | Moves.Borrowed.view_as_reflected_keeps_mirror, Moves.Borrowed.view_as_reflected_twice, Moves.Borrowed.view_as_reflected_diagonal_is_swizzle, Moves.Borrowed.view_as_reflected_half_is_flip, Moves.Borrowed.view_as_reflected_floor, def:view_as_reflected, Moves.Borrowed.swizzle_twice, Moves.Borrowed.swizzle_size, Moves.Borrowed.swizzle_cmul, def:swizzle, Moves.ProofGolf.Cantor.view_as_mirror_about_half, Moves.ProofGolf.Cantor.view_as_mirror_about_half_moves
 example (a b d : Rat) : Moves.Borrowed.view_as_reflected (Moves.Borrowed.tripleParts 0 0 1) 0 (Moves.Borrowed.tripleParts a b d) =

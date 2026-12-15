@@ -5,6 +5,9 @@
 3. The per-divisor identities d*d = d + 2C(d,2), (-d)*d = d - 2C(d+1,2), 0 = -2d + 2d for d <= 200.
 4. The goal, numerically: at sample q, u, v with |q| < |u|, |v|, |uv| < 1, the chord rule on the
    curve takes phi(u) and phi(v) to phi(uv). This is the homomorphism step still to be proved.
+5. Step 2, the operation's half (TateFormalLogarithm and the candidate field InvariantDerivative): for symbolic k,
+   (a) the invariant derivative (1 + k a) d/da commutes with composing by b, on a general polynomial of degree 6;
+   (b) the helix lift log(1 + k a)/k has coefficients (-k)^n/(n + 1) and invariant derivative 1, through a^12.
 """
 import sympy as sp
 import mpmath as mp
@@ -57,6 +60,20 @@ for qq, uu, vv in [(mp.mpf('0.01'), mp.mpf('0.3'), mp.mpf('0.5')),
 rep("4a phi(u), phi(v), phi(uv) lie on E_q at 3 sample (q, u, v)", worst_on < mp.mpf('1e-30'), "max error %s" % mp.nstr(worst_on, 3))
 rep("4b chord rule: phi(u) + phi(v) = phi(uv) at the same samples (the step still to prove)",
     worst_add < mp.mpf('1e-30'), "max error %s" % mp.nstr(worst_add, 3))
+
+a, b, k, x = sp.symbols('a b k x')
+cs = sp.symbols('c0:7')
+f = sum(c*x**i for i, c in enumerate(cs))
+D = lambda expr, var: (1 + k*var)*sp.diff(expr, var)
+lhs = D(f.subs(x, a + b + k*a*b), a)
+rhs = D(f, x).subs(x, a + b + k*a*b)
+rep("5a invariant derivative commutes with composition (degree 6, symbolic k)", sp.expand(lhs - rhs) == 0)
+M = 12
+L = sp.series(sp.log(1 + k*a)/k, a, 0, M + 1).removeO()
+okc = all(sp.simplify(L.coeff(a, n + 1) - (-k)**n/(n + 1)) == 0 for n in range(M)) and L.coeff(a, 0) == 0
+DL = sp.expand((1 + k*a)*sp.diff(L, a))
+okd = all(sp.simplify(DL.coeff(a, n) - (1 if n == 0 else 0)) == 0 for n in range(M))
+rep("5b helix lift: coefficients (-k)^n/(n+1) and invariant derivative 1 through a^%d" % M, okc and okd)
 
 line = "%d of %d checks pass" % (npass, ntot)
 print(line); out.append(line)

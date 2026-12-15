@@ -10,8 +10,9 @@
     Y(u) = u²/(1−u)³ + Σ_{n≥1} qⁿ Σ_{d∣n} (C(d,2)·uᵈ − C(d+1,2)·u⁻ᵈ + d)
   (the series of the Lean FLT project's `TateCurve.X`, `TateCurve.Y`; Silverman, Advanced Topics, V.1).
   The slope u is the operation's own coordinate: on dial 1 the element a is the map with slope
-  u = 1 + a (`SlopeIntercept.lawMap_slope`), and composing elements multiplies slopes
-  (`SlopeIntercept.slope_mul`).
+  u = 1 + a (`Moves.slope_view_as_affine_map`), and composing elements multiplies slopes
+  (`Moves.yield_slope_of_composition_equal_product_of_slopes_of_numbers`). The operator u·d/du is the candidate field
+  `Moves.InvariantDerivative.invariant_derivative` on dial 1 (page 9.2.5.1).
 
   The statement (known math; Silverman, Advanced Topics, V.3; written in the FLT project as a remark,
   not proved there):

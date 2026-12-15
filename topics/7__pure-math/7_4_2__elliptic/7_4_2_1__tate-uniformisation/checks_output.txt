@@ -3,4 +3,6 @@ PASS 2 Y^2 + XY = X^3 + a4 X + a6 through q^6
 PASS 3 per-divisor identities for d = 0..200
 PASS 4a phi(u), phi(v), phi(uv) lie on E_q at 3 sample (q, u, v)   max error 8.38e-35
 PASS 4b chord rule: phi(u) + phi(v) = phi(uv) at the same samples (the step still to prove)   max error 9.76e-38
-5 of 5 checks pass
+PASS 5a invariant derivative commutes with composition (degree 6, symbolic k)
+PASS 5b helix lift: coefficients (-k)^n/(n+1) and invariant derivative 1 through a^12
+7 of 7 checks pass
