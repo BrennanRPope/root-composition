@@ -258,8 +258,10 @@ numbers, far too coarse to say which cohomology classes are algebraic (Hodge). *
 
 **L11. Entropy of affine branches from their shared centres** ([chaos-composition](../../1__dials/1_6_4__chaos-composition/README.md) §6).
 Affine maps commute exactly when they share a centre, so a family of branches is a trace monoid (Cartier–Foata), and its
-entropy is log of 1 over the smallest root of 1 + Σ[(1 − t)^m − 1], one term per centre class. Not found in print as an
-affine statement in three searches; a few lines from Cartier–Foata, so likely folklore.
+entropy is log of 1 over the smallest root of 1 + Σ[(1 − t)^m − 1], one term per centre class. **Known** (corrected
+Dec 15, 2026; first marked not found in print after three searches): Choffrut (1988) for the affine representation,
+Bárány–Szvák (2021) and Bárány–Verma (2025) for self-similar sets with common fixed points. Our weighted-average proof
+is our formalization ([chaos-composition](../../1__dials/1_6_4__chaos-composition/README.md) §6).
 
 - **Quantum gravity.** The natural conduit is counting histories up to reordering of independent events: a trace is a
   causal order (Viennot's heaps of pieces are posets, as causal sets are). That conduit is already in use: heaps of
@@ -348,7 +350,7 @@ quantum root −0.3538307955298137265. Cost under a second.
 | Draws until Σ xᵖ passes 1 | Known problem; closed form elementary | Newman and Klamkin 1959; checks S5–S6 |
 | k = −1/χ and restricting as conditioning | Known facts, our reading | Schanuel 1991; Propp 2003 |
 | Least negative size (S − 2)/4 to reach CHSH value S | Known | Morris et al. PRA 105, 032202 (2022); arXiv:2106.07945; check S7 |
-| L11: entropy of affine branches from shared centres (trace monoid) | **Not found in print**; corollary of Cartier–Foata; no lever | `chaos-composition/` checks F'1–F'4 |
+| L11: entropy of affine branches from shared centres (trace monoid) | **Known** (Choffrut 1988; Bárány–Szvák 2021; Bárány–Verma 2025; corrected Dec 15); no lever | `chaos-composition/` checks F'1–F'4 |
 | L12: Asano's Lee–Yang proof read as union-find; k = 1 as the dial gas's switch | **Reading not found in print**; renaming of Asano 1970; no lever | `union-find/` checks C1–C9 |
 | L13: dial square = Newton on y² + ky + d; m-fold = König order m | **Not found as a group-law statement**; likely folklore; no lever | `entropy-topology/` checks A1–A3 |
 | L14: real Newton circle degree = 2 − r | **Not found stated**; two lines from Lefschetz; restates Pólya's RH criterion, no lever | `entropy-topology/` checks C1–C2, F2 |

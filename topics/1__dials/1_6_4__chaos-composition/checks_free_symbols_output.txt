@@ -1,0 +1,8 @@
+PASS  2 maps, one centre: free-symbol composites [2, 3, 4, 5, 6, 7, 8], Cartier-Foata [2, 3, 4, 5, 6, 7, 8]
+PASS  2 maps, two centres: free-symbol composites [2, 4, 8, 16, 32, 64, 128], Cartier-Foata [2, 4, 8, 16, 32, 64, 128]
+PASS  3 maps, two share: free-symbol composites [3, 8, 21, 55, 144, 377, 987], Cartier-Foata [3, 8, 21, 55, 144, 377, 987]
+PASS  3 maps, three centres: free-symbol composites [3, 9, 27, 81, 243, 729], Cartier-Foata [3, 9, 27, 81, 243, 729]
+PASS  4 maps, two pairs: free-symbol composites [4, 14, 48, 164, 560, 1912], Cartier-Foata [4, 14, 48, 164, 560, 1912]
+PASS  4 maps, a pair and two singles: free-symbol composites [4, 15, 56, 209, 780, 2911], Cartier-Foata [4, 15, 56, 209, 780, 2911]
+PASS  4 maps, three share: free-symbol composites [4, 13, 41, 129, 406, 1278], Cartier-Foata [4, 13, 41, 129, 406, 1278]
+7 of 7 pass

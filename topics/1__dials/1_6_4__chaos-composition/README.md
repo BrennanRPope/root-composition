@@ -9,11 +9,12 @@
 Asked for by Brennan: chaos next, "in the same frame", after he chose category theory as the frame for the composition
 work ("Yeah, I want to use category theory as the frame for the composition work").
 
-Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **52 of 52 pass** (sympy, numpy, mpmath).
+Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **52 of 52 pass** (sympy, numpy, mpmath). Plus [`checks_free_symbols.py`](checks_free_symbols.py) → [`checks_free_symbols_output.txt`](checks_free_symbols_output.txt), **7 of 7 pass** (plain Python, integers only).
 Lean: [`lean/Lean_1_6_4__ChaosComposition.lean`](lean/Lean_1_6_4__ChaosComposition.lean), **23 theorems**, core Lean 4.37, no `sorry`, standard
 axioms only; compiled in the shared library as `FusedAlgebra.Topics.Lean_1_6_4__ChaosComposition` (namespace `CircleOp.ChaosComposition`; imports `Dynamics` and `OrderDial`), all 23 theorems, no proof changed.
 Pictures: [`figures.py`](figures.py) → [`figures/`](figures/). Colour key: **orange = known, blue = known pieces in our
-reading, green = not found in print.**
+reading, green = not found in print.** (Dec 15, 2026: the green trace-monoid items of §6 turned out to be in print;
+see *Known vs new*.)
 
 ## The answer first
 
@@ -27,11 +28,14 @@ two maps, but chaos can't happen without order.**
    distinct branch compositions grows. Branches that share a centre commute, so only the bag of letters matters: n + 1
    composites and entropy 0. Branches with different centres give a different composite for every word: 2ⁿ composites
    and entropy log 2. Both are proved in Lean.
-3. **In between (not found in print).** When some branches share a centre, the composites form a *trace monoid* (letters
-   commute exactly when their maps share a centre). The entropy is then read off the pattern of shared centres by the
-   Cartier–Foata polynomial. Three maps with two sharing a centre grow like φ², and four maps sharing in pairs grow like
-   2 + √2. The counting is Cartier–Foata's (1969); stating it for affine maps through their centres is ours, as far as
-   three searches found. It needs the maps to stay apart: with large slopes, accidental coincidences cut the count.
+3. **In between (known; our formalization of the proof).** When some branches share a centre, the composites form a
+   *trace monoid* (letters commute exactly when their maps share a centre). The entropy is then read off the pattern of
+   shared centres by the Cartier–Foata polynomial. Three maps with two sharing a centre grow like φ², and four maps
+   sharing in pairs grow like 2 + √2. This is in print: Choffrut (1988) represents these monoids faithfully by affine
+   maps that share a fixed point within each group, and Bárány–Szvák (2021) and Bárány–Verma (2025) use the same
+   block structure for self-similar sets. Ours is a short proof (§6, *Why the count is exact*): a composite is a
+   weighted average of the start point and the centres, and each run toward one centre leaves one telescoped weight.
+   It needs the maps to stay apart: special slopes make accidental coincidences that cut the count.
 
 Four smaller results:
 
@@ -48,7 +52,7 @@ Four smaller results:
   a linked list whose last node points back into itself (the ρ of Pollard's factoring method). After the fold, the
   logistic map's left/right record is the Gray code of the angle's binary digits.
 
-Tried against the main goals: the one not-in-print item opens no lead on quantum gravity or the Millennium problems
+Tried against the main goals: the trace-monoid item (now known) opens no lead on quantum gravity or the Millennium problems
 ([new-facts-levers](../../9__reviews/9_3_4__new-facts-levers/README.md) §9).
 
 ## 1. The frame: a dynamical system is a functor
@@ -218,6 +222,61 @@ F'2). Exact counts of composites for slopes 1/10, 1/11, 1/13, 1/17 match the tra
 giving 986 composites where the trace count is 987 (F'4). The same kind of accident at special slopes is Garsia's
 (1962) for Bernoulli convolutions. The right panel of figure 7 shows one: at s = 1/φ the count grows like φⁿ, not 2ⁿ (F5).
 
+### Why the count is exact: each run leaves one weight (Dec 15, 2026)
+
+![Two composites drawn as weighted averages: each run toward a centre adds one weight](figures/fig12-run-weights.png)
+
+*Figure 12. A (slope 1/2) and A′ (slope 1/3) share the centre a; B (slope 1/2) has the centre b. Each bar is one
+composite, which sends x to a weighted average of x (grey), a (blue) and b (orange). Each maximal run toward one centre
+adds one weight: the stretch left before the run minus the stretch left after it. Swapping letters inside a run (middle)
+gives the same weights, so the same map; moving a letter across a run boundary (bottom) gives new weights.*
+
+**Statement.** Take branches f_i(x) = s_i·x + (1 − s_i)·c_k(i), with s_i ≠ 1 and c_k(i) the centre of map i. Compose a
+word as f_w = f_i₁ ∘ f_i₂ ∘ ⋯ ∘ f_iₙ. Treat the slopes and the centres as free symbols. Then two words of the same
+length give the same map **exactly when they are the same trace**: the same maximal runs of shared-centre letters, in
+the same order, with the same letters in each run (order inside a run is free). So the number of distinct composites
+of length n is the Cartier–Foata count above, for every n and every centre pattern.
+
+**The non-collision hypothesis, stated exactly.** Actual numbers give the same count unless they satisfy one of the
+countably many polynomial equations "weights of trace u = weights of trace v" for two different traces of the same
+length. Algebraically independent slopes and centres avoid all of them, and so does almost every choice. The slopes
+1/2, 1/3, 1/5 hit one at length 7 (F'4).
+
+**Proof (one picture, no cases).**
+
+1. *A composite is a weighted average.* f_w(x) = S·x + Σ_k W_k·c_k, where S is the product of all the slopes (the
+   stretch left) and the weights satisfy S + Σ_k W_k = 1. Each letter i, reached with stretch S_before, adds
+   S_before·(1 − s_i) to the weight of its centre.
+2. *Each run telescopes.* Along a maximal run of letters toward one centre, those additions sum to (stretch before
+   the run) − (stretch after the run), whatever the order of the letters inside it. So W_k is a sum over the runs
+   toward c_k of (stretch before) − (stretch after).
+3. *Read the weights back.* The stretch before each run is a product of more slopes than the one before it, so as free
+   symbols they are all different and nothing cancels. Sort the run boundaries by how many slopes they hold: each
+   consecutive pair is one run, the centre it sits under is the run's centre, and the ratio of the two products is the
+   run's letters. That is the trace. ∎
+
+Checked with free symbols, no numbers: [`checks_free_symbols.py`](checks_free_symbols.py) →
+[`checks_free_symbols_output.txt`](checks_free_symbols_output.txt), 7 of 7 centre patterns match the Cartier–Foata
+counts (3, 8, 21, 55, 144, 377, 987 for three maps with two sharing). Not yet proved in Lean (next step, on a branch).
+
+**How it compares with the proofs in print (Brennan, Dec 15: "does it rely on more or less tricks", "I'm wondering if
+the cognitive complexity would be lower in our proof").** Counted the way a code reviewer counts cognitive complexity:
+ideas held at once, nesting, special cases, outside results called.
+
+| | Our weighted-average proof | Choffrut (1988) | Bárány–Verma (2025) |
+|---|---|---|---|
+| What it proves | Faithful for free symbols, hence off an exact list of accidents | Faithful for one integer choice | Separation for almost every parameter, to get a dimension |
+| Ideas held at once | 3 (weighted average, telescoping run, read back) | 5 (free-product normal form, prime-coded slopes with independent exponent vectors, unique factorization, minimal counterexample, cancel the first block) | 8 or more (block form, analytic families, transversality, covering lemmas, exceptional-set dimension, …) |
+| Nesting | 1 (one pass over the runs) | 2 (a descent around a cancellation step) | 3 or more (estimates inside covering arguments) |
+| Special cases | 0 | 0, but the numbers are hand-built | Equal-ratio and unequal-ratio pairs handled apart |
+| Outside results | 0 | Unique prime factorization | Hochman, Breuillard–Varjú, Feng–Hu, Kamalutdinov–Tetenov, Perron–Frobenius |
+
+So ours uses fewer tricks and is easier to hold in your head, and it is global. It is not a free win: Choffrut also
+proves the converse (which partially commutative monoids fit 2×2 matrices at all) and gives concrete integers, and
+Bárány–Verma need quantitative separation for dimension, which an exact algebraic statement doesn't give. The
+comparison is of the faithfulness step only. Choffrut's scan is partly unreadable, so his column is from its readable
+steps; Bárány–Verma's is from their arXiv version.
+
 ### Turning the order dial partway
 
 ![Left: the growth rate of the weighted count for six values of q. Right: long-run entropy against q, a step at q = 1](figures/fig11-order-dial-switch.png)
@@ -295,8 +354,10 @@ Brennan's first question in this thread was about data structures. Chaos answers
 
 - **The frame holds and says something definite.** Iteration is the one-arrow functor. Conjugacy and factors are
   natural transformations. Order is invisible to iteration and indispensable to entropy.
-- **Small not-in-print item:** entropy of affine branches from their centre pattern (§6). It is a direct use of
-  Cartier–Foata, so it is small; it needs separation, and it is checked numerically, not proved in Lean.
+- **Entropy of affine branches from their centre pattern (§6) is known** (Choffrut 1988; Bárány–Szvák 2021;
+  Bárány–Verma 2025), so it is not a new result (Dec 15 correction; this page first called it not found in print).
+  What is ours is a shorter proof: a composite is a weighted average of the centres, and each run leaves one
+  telescoped weight. Checked with free symbols; the Lean proof is the next step.
 - **Nothing new on Feigenbaum,** and the dial adds no chaos of its own: it is one system at r = 2.
 - **The order dial is a switch for chaos (§6, Nov 27).** Partway turns give entropy 0. In-between amounts of chaos come
   only from which maps share a centre. Not a lead: it closes the question of whether q gives a smooth amount of chaos.
@@ -318,8 +379,9 @@ Brennan's first question in this thread was about data structures. Chaos answers
   with full branches (doubling, logistic r = 4). For an affine family it is the growth of the semigroup the maps
   generate, which is the entropy of the branch shift only when composites don't collide.
 - The trace-monoid count (§6) **assumes separation**: no two words outside the trace relations give the same map.
-  Checked exactly with fractions for small slopes (1/10 to 1/17) up to length 8, not proved in general. It fails for
-  large slopes (F'4).
+  For free-symbol slopes and centres this is proved on the page (*Why the count is exact*) and checked
+  (`checks_free_symbols.py`); for actual numbers it holds off an exact list of polynomial accidents. Checked exactly
+  with fractions for small slopes (1/10 to 1/17) up to length 8. It fails at special slopes (F'4). Not yet in Lean.
 - Lyapunov exponents (C1, C2, E3), the lap-count entropies (G1–G3), Feigenbaum's δ and α (D3, D4) and the
   bifurcation picture are numerical. The lap counts use a grid of 2²⁰ points; G2 and G3 read growth ratios at n = 10–12.
 - Mathlib names in §8 are from memory, not re-checked today.
@@ -338,7 +400,7 @@ Brennan's first question in this thread was about data structures. Chaos answers
 | f ∘ g and g ∘ f conjugate through g (`order_invisible`) | Known | Williams 1973 (shift equivalence) |
 | Affine commutator is a shift by the wedge; Lyapunov reads only the abelian shadow | Known group theory; wedge reading ours | affine group ax + b; `order-dial/` |
 | Entropy as growth of branch composites; free branches log 2, commuting branches 0 | Known | standard symbolic dynamics |
-| **Entropy of affine branches from the pattern of shared centres (trace monoid, Cartier–Foata)** | **Not found in print** (three searches, Nov 27) | Cartier and Foata 1969 for the count; this page, checks F'1–F'4 |
+| **Entropy of affine branches from the pattern of shared centres (trace monoid, Cartier–Foata)** | **Known** (found Dec 15; first marked not found in print, Nov 27). The weighted-average proof is our formalization | Cartier and Foata 1969 (count); Choffrut 1988 (affine representation); Bárány–Szvák 2021 and Bárány–Verma 2025 (self-similar sets with common fixed points); this page, checks F'1–F'4 and `checks_free_symbols.py` |
 | Coincidences at special slopes (s = 1/φ: growth φ) | Known | Garsia 1962 |
 | Feigenbaum δ, α; renormalization | Known; no link to the dial | Feigenbaum 1978; checks D1–D4 |
 | Topological entropy from laps; period-3 window at log φ | Known | Milnor and Thurston 1988 |
@@ -354,16 +416,35 @@ freeness criteria for two affine maps (Bergelson, Misiurewicz and Senti; arXiv:2
 groups (Bouillard and Mairesse), and probabilistic concurrent systems (Abbes, arXiv:2111.00507). None states the affine
 centre-pattern formula. Because it follows in a few lines from Cartier–Foata, it may well be folklore.
 
+**Dec 15 searches (after the Dec 8 review asked for a proper check):** "free product of free commutative semigroups
+affine group common fixed point"; "iterated function system commuting maps same fixed point exact overlaps trace
+monoid"; "trace monoids linear representation upper triangular matrices". These found it. Choffrut (1988) shows a
+trace monoid has a faithful 2×2 integer representation exactly when it is a free commutative monoid times a free
+product of free commutative monoids, using affine maps z ↦ xz + y, with letters in one free factor sharing the ratio
+y/(x − 1), that is, sharing a fixed point. Bárány and Szvák (2021) treat {αx, βx, γx + (1 − γ)}; their dimension
+equation α^s + β^s + γ^s − α^s·β^s = 1 is the weighted Cartier–Foata polynomial of "three maps, two share".
+Bárány and Verma (2025) treat the general case; their equation Σ_i Π_j (1 − λ_ij^s) = N − 1 is the weighted
+Cartier–Foata polynomial 1 + Σ_i [Π_j (1 − λ_ij^s) − 1] = 0. Neither names Cartier–Foata or trace monoids, as far as
+we read. The Nov 27 "not found in print" label was wrong.
+
 ## Files
 
+- `checks_free_symbols.py` → `checks_free_symbols_output.txt`: the weighted-average proof checked with free symbols,
+  7 centre patterns against the Cartier–Foata counts (Dec 15, 2026).
 - `checks.py` → `checks_output.txt`: 52 checks in sections A–J (A: dial as units; B: fold; C: Lyapunov; D: period
   doubling; E: order invisible; F, F': branch growth and centre patterns; G: laps; H: Pollard rho; I: streams and Gray code; J: the order dial q).
-- `figures.py` → `figures/fig1` to `fig11`.
+- `figures.py` → `figures/fig1` to `fig11`; `fig12_run_weights.py` → `figures/fig12-run-weights.png`.
 - `lean/Lean_1_6_4__ChaosComposition.lean`: 23 theorems (copy of the library module `FusedAlgebra/Topics/Lean_1_6_4__ChaosComposition.lean`).
 
 ## References
 
+- B. Bárány and E. Szvák, On the dimension of self-similar measures with complicated overlaps, Math. Nachr. 294
+  (2021) 657–671, arXiv:1902.04028.
+- B. Bárány and M. Verma, Hausdorff dimension of self-similar measures and sets with common fixed point structure
+  (2025), arXiv:2507.05835.
 - P. Cartier and D. Foata, *Problèmes combinatoires de commutation et réarrangements*, Lecture Notes in Math. 85 (1969).
+- C. Choffrut, A remark on the representation of the free partially commutative monoid, Séminaire Lotharingien de
+  Combinatoire 19 (1988), Publ. IRMA Strasbourg 361/S-19, 5–12.
 - M. Feigenbaum, Quantitative universality for a class of nonlinear transformations, J. Stat. Phys. 19 (1978).
 - A. Garsia, Arithmetic properties of Bernoulli convolutions, Trans. Amer. Math. Soc. 102 (1962).
 - F. W. Lawvere and S. Schanuel, *Conceptual Mathematics* (1997).
