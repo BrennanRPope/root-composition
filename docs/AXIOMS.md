@@ -12,8 +12,8 @@ little too muddy." It uses two words instead:
 
 - **Axioms:** the starting assumptions, taken as true without proof (section 1). The first is the operation
   a ∘ₖ b = a + b + k·ab, which older pages call "the operation" and which since Dec 14, 2026 is a
-  chain of three single-purpose parts on finite counts (axioms 1a to 1c); the others are local frames (each point's clock and
-  rulers), their tendency to agree, and two flagged patches (turns at a cell are multiplications by its values, axiom 6, a frame's tick included; two cells combine as a product, axiom 7). Two more patches were retired: long threads (axiom 4) on Dec 2, since it follows
+  chain of three single-purpose parts on finite counts (axioms 1a to 1c); the others are local frames (finitely many points with neighbours, each with its own clock and
+  rulers and its own state of motion, axioms 2a to 2c; proposed on a branch Dec 14), their tendency to agree (axiom 3), and two flagged patches (turns at a cell are multiplications by its values, axiom 6, a frame's tick included; two cells combine as a product, axiom 7). Two more patches were retired: long threads (axiom 4) on Dec 2, since it follows
   from axioms 6 and 7 (C95, C98), and the log reading its last x entries (axiom 5) on Dec 4, folded into axiom 6 (C113).
 - **Core results:** the main path from the axioms to what we observe (section 2). A core result proved in Lean
   is a **core theorem**. Each core result is a heading, and the quicker follow-ons that lean on it sit under it as
@@ -72,6 +72,35 @@ reading, not a further assumption.
 
 *Before (Nov 2026 to Dec 14, 2026):* **a ∘ₖ b = a + b + k·a·b** was itself the axiom, on values of any level, with
 "k is a number"; since Dec 8 its values had fraction parts. It assumed adding and multiplying on every level at once.
+
+**Axioms 2 and 3, local frames that tend to agree: four single-purpose parts** (split Dec 14, 2026, *proposed on a
+branch, waiting on Brennan's review*). His rule, Dec 14 call: "for all axioms, I want them to be single responsibility
+and composable." Each part below does one job, and results cite only the parts they use.
+
+<p align="center"><img src="axioms/axiom2_frames.png" width="96%" alt="Four panels on the same six points: 2a the points and their links; 2b a clock at each point with its own hand and size; 2c the same clocks with two points moving, which no point can tell; 3 each hand turned part of the way toward its neighbours'"></p>
+
+- **Axiom 2a, points and neighbours:** there are finitely many points, and each is linked to some others, its
+  neighbours. *New in words:* every earlier statement took the points and their neighbours for granted; "finitely
+  many" follows his finite rule (Dec 14) and the grainy space of axiom 6's note. Smooth space, where it appears, is a
+  limit of finite ones. *Kept on his word, Dec 15, 2026* ("Keep finitely many"), after a check of the pages that use
+  space: two results took a continuum as given and now read as limits, the ruler check (C80, waiting on an open step in
+  discrete gravity) and the smooth-soup knots (C110, a grid-spacing limit); see the change log.
+- **Axiom 2b, own zero:** each point reads everything against its own zero, a turn and a size together (its clock and
+  rulers, one frame). There is no shared zero, and re-zeroing every point changes nothing that can be compared
+  (`ClockSync.LocalClocks`, `relink_covariant`, `loop_invariant`). Axiom 6's turns come from this part alone (C119,
+  `NoSharedZero.rezero_is_mult`).
+- **Axiom 2c, own motion:** a point's zero also covers its state of motion, so no point can tell it is moving (the
+  relativity principle). The speed ruler comes from this part (C122, `SpeedRuler.frame_change_is_turn`).
+- **Axiom 3, agreement:** neighbouring zeros tend to agree: each update moves a point's zero toward its neighbours'.
+  They tend to be the same, not shared. The form of the pull stays open (rate or phase sync, below; whether it is a
+  meeting, which axiom 6's flag carries), and so does whether it settles to exact agreement (section 5). A turn held
+  round a loop of neighbours can't be synced away (`ClockSync.loop_invariant`).
+
+Nothing is loosened: 2b and 2c say what the Dec 1 to Dec 6 wording said, 2a says out loud what it took for granted,
+and 3 is unchanged. Working assumptions outside the axioms stay outside (the cheapest sync cost behind the space
+stretch, below). Pages that cite "axiom 2" or "axioms 1 to 3" keep their meaning: axiom 2 is the chain 2a to 2c.
+
+*Before (Dec 1 to Dec 14, 2026), kept as it was:*
 
 - **Axioms 2 and 3, local frames that tend to agree** (local clocks added Dec 1, 2026, 20:08, widened to frames at 22:05,
   both on Brennan's yes). His words: "let's move it
@@ -226,8 +255,8 @@ reading, not a further assumption.
   (mod 5 a polynomial impostor survives), and no log (a log lets the tear back in); and it fails for infinite cells
   ([3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md), C108;
   [4.4.29.32.1](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/README.md)).
-- **Assumptions:** finite collections, combined by picking from one, the other or both, with k kinds of pairing (axioms 1a to 1c; k a whole number, fractional and negative dials built from counts as above). Values on the other levels are built, with fraction parts (real numbers enter only as limits of fractions, Dec 8). Each point has its own clock,
-  and its own rulers, synced as one frame, whose own zero covers its state of motion; frames tend to agree with their neighbours; turns at a cell are multiplications by its values, which follows from each point's own zero, turn and size both, and a frame's tick is one of them, reading its last two entries (axiom 6, flagged for the tick, which rests on a pull being a meeting with the neighbours; axiom 5 folded in Dec 4); two cells combine as a product, which follows from every record being a value with one zero and meetings that group and whose placements keep each value (axiom 7, flagged for the last two and for three or more cells). Complex values and the number of dimensions follow (C82). Nothing else is assumed: no length unit, no time direction, no
+- **Assumptions:** finite collections, combined by picking from one, the other or both, with k kinds of pairing (axioms 1a to 1c; k a whole number, fractional and negative dials built from counts as above). Values on the other levels are built, with fraction parts (real numbers enter only as limits of fractions, Dec 8). Finitely many points, each with neighbours (axiom 2a); each has its own clock
+  and its own rulers, one frame (2b), whose own zero covers its state of motion (2c); frames tend to agree with their neighbours (3); turns at a cell are multiplications by its values, which follows from each point's own zero, turn and size both, and a frame's tick is one of them, reading its last two entries (axiom 6, flagged for the tick, which rests on a pull being a meeting with the neighbours; axiom 5 folded in Dec 4); two cells combine as a product, which follows from every record being a value with one zero and meetings that group and whose placements keep each value (axiom 7, flagged for the last two and for three or more cells). Complex values and the number of dimensions follow (C82). Nothing else is assumed: no length unit, no time direction, no
   shared clock.
 - **Levels it runs on once they are built** ([0.4.4](../topics/0__trunk/0_4_4__operation-at-levels/README.md), C23): fractions (real
   numbers as their limit), complex numbers, **quaternions**, matrices and tensors. On quaternions and matrices order matters, by exactly
