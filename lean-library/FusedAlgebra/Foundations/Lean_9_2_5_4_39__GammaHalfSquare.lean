@@ -137,8 +137,8 @@ theorem yield_limit_of_squares_equal_square_of_limit (A : OutwardAreas) (M : Rat
 
 /-! ## The square move, now a chain of two moves -/
 
-/-- **yield square of area to infinity equal by shrinking bound** (candidate move, query level; since Dec 14, 2026 a
-    chain of two single-job moves: **yield limit of squares equal square of limit**, then **yield area to infinity
+/-- **yield square of area to infinity equal by shrinking bound** (shortcut, query level; Brennan, Dec 15, 2026: "Keep
+    as shortcut"). A named chain of two single-job moves: **yield limit of squares equal square of limit**, then **yield area to infinity
     equal by shrinking bound** on the squares).
 
     Layman's: if the areas out to farther and farther ends stay between 0 and M, and their squares close in on Y,
@@ -150,7 +150,7 @@ theorem yield_limit_of_squares_equal_square_of_limit (A : OutwardAreas) (M : Rat
 
     Familiar terms: the limit of a square is the square of the limit, then the limit found by a shrinking bound.
     Kept apart from yield area to infinity equal by shrinking bound (9.2.5.4.17), Dec 14, 2026: it did two jobs
-    (squares a limit and finds the limit); the first job is now its own move.
+    (squares a limit and finds the limit); the first job is now its own move and this name stays as the shortcut.
     Mathlib: `Filter.Tendsto.mul`, `Filter.Tendsto.pow`. -/
 theorem yield_square_of_area_to_infinity_equal_by_shrinking_bound (A : OutwardAreas) (Y : Bracket) (M : Rat)
     (b : Nat → Rat) (h0 : ∀ j, ofRat 0 ≤ A.area j) (hM : ∀ j, A.area j ≤ ofRat M)

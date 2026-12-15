@@ -544,7 +544,7 @@ example := Moves.Limits.SwapOrder.wedge_rows_equal_columns 1 (by decide)
 example := Moves.Limits.GammaHalfSquare.yield_limit_of_squares_equal_square_of_limit _ _
   Moves.Limits.GammaHalfSquare.bell_outward_nonneg Moves.Limits.GammaHalfSquare.bell_outward_le_top
 
--- move: yield square of area to infinity equal by shrinking bound | query | candidate | Moves.Limits.GammaHalfSquare.yield_square_of_area_to_infinity_equal_by_shrinking_bound, Moves.Limits.GammaHalfSquare.bell_area_to_infinity_squared_equal_quarter_pi, Moves.Limits.GammaHalfSquare.gamma_half_squared_equal_pi
+-- move: yield square of area to infinity equal by shrinking bound | query | shortcut | Moves.Limits.GammaHalfSquare.yield_square_of_area_to_infinity_equal_by_shrinking_bound, Moves.Limits.GammaHalfSquare.bell_area_to_infinity_squared_equal_quarter_pi, Moves.Limits.GammaHalfSquare.gamma_half_squared_equal_pi
 -- Example (setting: the bell e^(−u²)): its area out to infinity, squared, is π/4, so Γ(1/2)² = π.
 example := Moves.Limits.GammaHalfSquare.gamma_half_squared_equal_pi
 

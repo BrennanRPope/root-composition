@@ -173,7 +173,7 @@ three, as for the fraction-curve settings in round 2). One stays apart: **yield 
 shrinking bound** does two jobs (it squares a limit and finds the limit), so folding it into the area move would give
 that move two jobs. Its single-purpose form is now built: the candidate **yield limit of squares equal square of
 limit** (Mathlib's `Filter.Tendsto.pow`, on our brackets with no real numbers) does the first job, and the old move is
-re-proved as that move followed by the area move.
+re-proved as that move followed by the area move, kept as a shortcut (Brennan, Dec 15, 2026: "Keep as shortcut").
 
 ### Fields added since Dec 11
 
