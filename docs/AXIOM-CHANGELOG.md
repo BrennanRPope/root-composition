@@ -46,9 +46,12 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
   C91, C93, C113, C70) and the Dirac steps (C132, C133), which 2a supports. "Fails for infinite cells" in C108 means
   infinite-dimensional cell records, not infinitely many points; 2a keeps the joint of all cells finite. One caveat:
   4.4.29.14's kept turns use a held edge; on a closed finite net the total winding is zero.
-  The form of the pull and exact agreement stay open, as before. No Lean change.
+  The form of the pull and exact agreement stay open, as before. No Lean change. **Kept, Dec 15, 2026 07:28**
+  (Brennan, typed, after the check: "Keep finitely many"): 2a keeps "finitely many points"; C80 and C110 now carry
+  that reading in their importance-hinges notes.
 - **Pages and claims affected:** docs/AXIOMS.md section 1 (axioms 2 and 3, the opening "Words" list, Assumptions);
-  docs/axioms/axiom2_frames.png and .py; CLAUDE.md (his rule). No claim rows changed.
+  docs/axioms/axiom2_frames.png and .py; CLAUDE.md (his rule); claims C80 and C110 (importance-hinges notes only, no
+  label or score change).
 - **Commit:** this push (branch).
 
 ---

@@ -82,7 +82,9 @@ and composable." Each part below does one job, and results cite only the parts t
 - **Axiom 2a, points and neighbours:** there are finitely many points, and each is linked to some others, its
   neighbours. *New in words:* every earlier statement took the points and their neighbours for granted; "finitely
   many" follows his finite rule (Dec 14) and the grainy space of axiom 6's note. Smooth space, where it appears, is a
-  limit of finite ones.
+  limit of finite ones. *Kept on his word, Dec 15, 2026* ("Keep finitely many"), after a check of the pages that use
+  space: two results took a continuum as given and now read as limits, the ruler check (C80, waiting on an open step in
+  discrete gravity) and the smooth-soup knots (C110, a grid-spacing limit); see the change log.
 - **Axiom 2b, own zero:** each point reads everything against its own zero, a turn and a size together (its clock and
   rulers, one frame). There is no shared zero, and re-zeroing every point changes nothing that can be compared
   (`ClockSync.LocalClocks`, `relink_covariant`, `loop_invariant`). Axiom 6's turns come from this part alone (C119,
