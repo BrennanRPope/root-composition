@@ -493,12 +493,6 @@ theorem sinePowerArea_step (m : Nat) :
 
 /-! ## The even and odd areas in closed form -/
 
-/-- **cₙ = (2n)!/(4ⁿ·(n!)²)**, the middle binomial coefficient over 4ⁿ, built one step at a time:
-    c₀ = 1, c_{n+1} = cₙ·(2n + 1)/(2n + 2). -/
-def middleShare : Nat → Rat
-  | 0 => 1
-  | n + 1 => middleShare n * ((2 * (n : Rat) + 1) * (2 * (n : Rat) + 2)⁻¹)
-
 /-- The odd areas' values, one step at a time: o₀ = 1, o_{n+1} = oₙ·(2n + 2)/(2n + 3). -/
 def oddShare : Nat → Rat
   | 0 => 1
@@ -539,25 +533,6 @@ theorem sinePowerArea_odd : ∀ n : Nat, sinePowerArea (2 * n + 1) ≈ ofRat (od
         rw [show 2 * (n : Rat) + 1 + 2 = 2 * (n : Rat) + 3 by grind]; grind
       rw [this]; exact equal_refl _
 
-theorem middleShare_pos : ∀ n, 0 < middleShare n
-  | 0 => by decide
-  | n + 1 => by
-    have hn := Rat.natCast_nonneg (a := n)
-    simp only [middleShare]
-    exact Rat.mul_pos (middleShare_pos n)
-      (Rat.mul_pos (by grind) (Rat.inv_pos.mpr (by grind)))
-
-/-- (2n + 2)·c_{n+1} = (2n + 1)·cₙ. -/
-theorem middleShare_succ_mul (n : Nat) :
-    (2 * (n : Rat) + 2) * middleShare (n + 1) = (2 * (n : Rat) + 1) * middleShare n := by
-  have hn := Rat.natCast_nonneg (a := n)
-  have u : (2 * (n : Rat) + 2)⁻¹ * (2 * (n : Rat) + 2) = 1 := Rat.inv_mul_cancel _ (by grind)
-  simp only [middleShare]
-  generalize (2 * (n : Rat) + 2)⁻¹ = v at u ⊢
-  have : (2 * (n : Rat) + 2) * (middleShare n * ((2 * (n : Rat) + 1) * v)) =
-      (2 * (n : Rat) + 1) * middleShare n * (v * (2 * (n : Rat) + 2)) := by grind
-  rw [this, u]; grind
-
 /-- oₙ·(2n + 1)·cₙ = 1: the odd and even areas are tied (I_{2n+1}·I_{2n} = π/(2(2n + 1))). -/
 theorem oddShare_mul_middle : ∀ n : Nat, oddShare n * ((2 * (n : Rat) + 1) * middleShare n) = 1
   | 0 => by simp only [oddShare, middleShare]; push_cast; grind
@@ -571,68 +546,7 @@ theorem oddShare_mul_middle : ∀ n : Nat, oddShare n * ((2 * (n : Rat) + 1) * m
       simp only [oddShare]; push_cast; grind
     rw [e, u, st]; grind
 
-/-- One fraction can't have two different partners giving 1. -/
-theorem eq_of_mul_eq_one {x y z : Rat} (hy : x * y = 1) (hz : x * z = 1) : y = z :=
-  calc y = y * (x * z) := by rw [hz]; grind
-    _ = (x * y) * z := by grind
-    _ = z := by rw [hy]; grind
-
-/-- 16ⁿ = 4ⁿ·4ⁿ. -/
-theorem sixteen_pow_eq (n : Nat) : (16 : Rat) ^ n = (4 : Rat) ^ n * (4 : Rat) ^ n := by
-  induction n with
-  | zero => rw [Rat.pow_zero, Rat.pow_zero]; grind
-  | succ n ih => rw [Rat.pow_succ, Rat.pow_succ, ih]; grind
-
-/-- cₙ·4ⁿ·(n!)² = (2n)!. -/
-theorem middleShare_factorials : ∀ n : Nat,
-    middleShare n * ((4 : Rat) ^ n * ((fact n : Rat) * (fact n : Rat))) = (fact (2 * n) : Rat)
-  | 0 => by decide +kernel
-  | n + 1 => by
-    have hn := Rat.natCast_nonneg (a := n)
-    have ih := middleShare_factorials n
-    have u : (2 * (n : Rat) + 2)⁻¹ * (2 * (n : Rat) + 2) = 1 := Rat.inv_mul_cancel _ (by grind)
-    rw [show 2 * (n + 1) = 2 * n + 1 + 1 by omega]
-    simp only [middleShare, fact]
-    push_cast
-    rw [Rat.pow_succ, ← ih]
-    generalize (2 * (n : Rat) + 2)⁻¹ = v at u ⊢
-    generalize middleShare n = c
-    generalize (4 : Rat) ^ n = Q
-    generalize (fact n : Rat) = f
-    have e : c * ((2 * (n : Rat) + 1) * v) * (Q * 4 * (((n : Rat) + 1) * f * (((n : Rat) + 1) * f))) =
-        c * (Q * (f * f)) * (2 * (n : Rat) + 1) * (2 * (n : Rat) + 2) * (v * (2 * (n : Rat) + 2)) := by grind
-    rw [e, u]; grind
-
-/-- **The Wallis ratio from the middle share**: n·cₙ²·w(n) = 1 for n ≥ 1, so w(n) = 1/(n·cₙ²). -/
-theorem wallisRatio_mul_middle (n : Nat) (hn : 0 < n) :
-    ((n : Rat) * middleShare n * middleShare n) * wallisRatio n = 1 := by
-  have F := middleShare_factorials n
-  have hn' : (0 : Rat) < (n : Rat) := Rat.natCast_pos.mpr hn
-  have Fp := fact_cast_pos (2 * n)
-  have u : (n : Rat)⁻¹ * (n : Rat) = 1 := Rat.inv_mul_cancel _ (by grind)
-  have w : (((fact (2 * n) : Rat) ^ 2)⁻¹) * ((fact (2 * n) : Rat) ^ 2) = 1 :=
-    Rat.inv_mul_cancel _ (by have := GammaTForm.pow_pos_of_pos Fp 2; grind)
-  have p2 : ((fact (2 * n) : Rat) ^ 2) = (fact (2 * n) : Rat) * (fact (2 * n) : Rat) := by
-    rw [Rat.pow_succ, Rat.pow_succ, Rat.pow_zero]; grind
-  have p4 : ((fact n : Rat) ^ 4) = (fact n : Rat) * (fact n : Rat) * ((fact n : Rat) * (fact n : Rat)) := by
-    rw [Rat.pow_succ, Rat.pow_succ, Rat.pow_succ, Rat.pow_succ, Rat.pow_zero]; grind
-  unfold wallisRatio
-  rw [sixteen_pow_eq, p4, p2]
-  rw [p2] at w
-  generalize ((fact (2 * n) : Rat) * (fact (2 * n) : Rat))⁻¹ = W at w ⊢
-  generalize (n : Rat)⁻¹ = v at u ⊢
-  generalize (fact (2 * n) : Rat) = Fv at F w
-  generalize middleShare n = c at F ⊢
-  generalize (4 : Rat) ^ n = Q at F ⊢
-  generalize (fact n : Rat) = f at F ⊢
-  have e : (n : Rat) * c * c * (Q * Q * (f * f * (f * f)) * (v * W)) =
-      (v * (n : Rat)) * (W * ((c * (Q * (f * f))) * (c * (Q * (f * f))))) := by grind
-  rw [e, u, F, w]; grind
-
 /-! ## Wallis' squeeze -/
-
-theorem pi_nonneg : ofRat 0 ≤ pi :=
-  le_trans (fun n => by simp only [ofRat]; grind) pi_four_places.1
 
 /-- **π is at most every Wallis ratio**: from I_{2n} ≤ I_{2n−1}. -/
 theorem pi_le_wallisRatio (k : Nat) : pi ≤ ofRat (wallisRatio (k + 1)) := by
@@ -703,7 +617,7 @@ theorem wallisRatio_le (k : Nat) :
     have := ToInfinity.inv_le_inv_of_le (show (0 : Rat) < (k : Rat) + 1 by grind) (show (k : Rat) + 1 ≤ 2 * ((k : Rat) + 1) by grind)
     grind
   rw [val] at e1
-  exact le_trans e1.2 (le_trans B (le_trans e2.1 (GammaTForm.scale_le_scale_of_factor (by have := Rat.inv_pos.mpr (show (0 : Rat) < 2 * ((k : Rat) + 1) by grind); grind) mono pi_nonneg)))
+  exact le_trans e1.2 (le_trans B (le_trans e2.1 (GammaTForm.scale_le_scale_of_factor (by have := Rat.inv_pos.mpr (show (0 : Rat) < 2 * ((k : Rat) + 1) by grind); grind) mono GammaHalfSquare.pi_nonneg)))
 
 /-! ## Stirling's constant through Wallis -/
 

@@ -37,7 +37,7 @@ the ladder is on [docs/LEE-YANG-BOUNDS.md](../../../../../docs/LEE-YANG-BOUNDS.m
 | The rates | `close_halfAngleRate`, `close_halfAngleSine`, `close_halfAngleCosine`, `close_sine_pow`, `close_sine_pow_cos` | ρ' = −σρ, σ' = κρ, κ' = −σρ, and the rate of σ^(m+1)·κ |
 | The areas | `sinePowerArea`, `sinePowerArea_zero`, `sinePowerArea_one`, `sinePowerArea_anti` | Iₘ, I₀ = π/2, I₁ = 1, I_(m+1) ≤ Iₘ |
 | The reduction | `sine_power_reduction`, `sinePowerArea_step` | (m + 1)·Iₘ − (m + 2)·I_(m+2) = 0 |
-| Closed forms | `sinePowerArea_even`, `sinePowerArea_odd`, `middleShare_factorials`, `wallisRatio_mul_middle` | I₂ₙ = cₙ·π/2, I₂ₙ₊₁ = oₙ, and w(n)·n·cₙ² = 1 |
+| Closed forms | `sinePowerArea_even`, `sinePowerArea_odd`, `oddShare_mul_middle` | I₂ₙ = cₙ·π/2 and I₂ₙ₊₁ = oₙ with oₙ·(2n + 1)·cₙ = 1; cₙ and w(n) = 1/(n·cₙ²) are page 43's |
 | The squeeze | `pi_le_wallisRatio`, `wallisRatio_le` | π ≤ w(k + 1) ≤ (1 + 1/(k + 1))·π |
 | **The constant** | `exp_of_twice_stirling_constant_equal_two_pi_through_sine_powers` | e^(2C) ≈ 2π |
 

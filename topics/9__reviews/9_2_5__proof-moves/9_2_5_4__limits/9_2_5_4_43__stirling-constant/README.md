@@ -29,6 +29,7 @@ Status: working. Parent: [9.2.5.4 Limits](../README.md); the ladder is on
 |---|---|---|
 | The ratio | `wallisRatio`, `wallisRatio_pos` | w(n) = 16ⁿ·(n!)⁴·(n·((2n)!)²)⁻¹, above 0 |
 | Log of a power | `log_pow` | log xᵐ = m·log x |
+| The middle share | `middleShare`, `middleShare_factorials`, `wallisRatio_mul_middle` | cₙ = (2n)!/(4ⁿ(n!)²) built step by step, and w(n) = 1/(n·cₙ²), the form both routes pin |
 | The identity | `log_two_wallisRatio` | log(2·w(n)) = 4·d(n) − 2·d(2n) |
 | Its pins | `log_two_wallisRatio_le`, `le_log_two_wallisRatio` | within the Stirling staircases of 4C − 2C |
 | **The constant** | `exp_of_twice_stirling_constant_equal_two_pi` | from any pin of π between Wallis ratios along n ≥ k + 1, e^(2C) ≈ 2π |
