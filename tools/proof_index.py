@@ -2,13 +2,16 @@
 """Proof index: docs/proof-index.tsv -> docs/PROOF-INDEX.md.
 
 Every known theorem proved in the repo (in Lean or on a page) has one row per place it is proved.
-Columns: name, statement, form (lean/paper/both), file ("; "-separated), lean (comma-separated
+Columns: id (the proof's permanent id, P0001, ...; new rows take the next free number), claim (the claim it
+proves: a supporting claim K... from docs/supporting-claims.tsv, which names the core claims it backs), name, statement, form (lean/paper/both), file ("; "-separated), lean (comma-separated
 theorem names), moves (showcase entry and line counts when written in moves), moves version (the
 rules version in force when it was written in moves, from docs/moves-versions.tsv, then " + " and any
 candidate moves it also leans on), copy ("port" for a
 Mathlib port of a core file), duplicate (a group name when the same result is proved in more than
 one place), keep (on one row of each group: "keep: <reason>", or "keep both: <reason>" on every row
-of a group whose copies differ in strength).
+of a group whose copies differ in strength), proof novelty (the route: known, reframing, new after a literature search,
+or unsure) and scope (general, special case or value). The meaning of every column is in docs/terms.tsv; the data
+model that joins this file to the claims is docs/data-model/README.md (tools/data_model.py checks the links).
 
     python3 tools/proof_index.py          # check paths and Lean names, write docs/PROOF-INDEX.md
     python3 tools/proof_index.py --check  # change nothing; fail if a path or name is missing or the page is stale
@@ -86,8 +89,28 @@ def text(path):
     return _cache[path]
 
 
+NOVELTY = ("known", "reframing", "new", "unsure")
+SCOPE = ("general", "special case", "value")
+FORM = ("lean", "paper", "both")
+
+
 def check(rows, versions=()):
     errors = []
+    seen = set()
+    for r in rows:
+        if not re.fullmatch(r"P\d{4,5}", r["id"]):
+            errors.append(f"line {r['line']}: id '{r['id']}' is not P followed by a number (take the next free one)")
+        elif r["id"] in seen:
+            errors.append(f"line {r['line']}: id {r['id']} is used twice")
+        seen.add(r["id"])
+        if not re.fullmatch(r"[CK]\d{2,4}", r["claim"]):
+            errors.append(f"line {r['line']}: claim '{r['claim']}' should be a K id from docs/supporting-claims.tsv")
+        if r["proof novelty"] not in NOVELTY:
+            errors.append(f"line {r['line']}: proof novelty '{r['proof novelty']}' is not one of {', '.join(NOVELTY)}")
+        if r["scope"] not in SCOPE:
+            errors.append(f"line {r['line']}: scope '{r['scope']}' is not one of {', '.join(SCOPE)}")
+        if r["form"] not in FORM:
+            errors.append(f"line {r['line']}: form '{r['form']}' is not one of {', '.join(FORM)}")
     known = {v["version"] for v in versions}
     names = register_names() if versions else set()
     for r in rows:
@@ -122,6 +145,11 @@ def cell(s):
     return s.replace("|", "\\|")
 
 
+def by_label(rows, col, values):
+    c = collections.Counter(r[col] for r in rows)
+    return ", ".join(f"{c[v]} {v}" for v in values if c[v])
+
+
 def render(rows, versions=()):
     groups = collections.OrderedDict()
     for r in rows:
@@ -140,10 +168,20 @@ def render(rows, versions=()):
                "in [CLAIMS.md](CLAIMS.md), not here. Generated from [proof-index.tsv](proof-index.tsv) by "
                "`python3 tools/proof_index.py`; edit the TSV, never this page.\n")
     out.append("**Rule.** Check this index before suggesting or starting a proof, and add a row (or update one) in the "
-               "same push whenever a proof lands. When a proof is rewritten in moves, fill its `moves` column and its `moves version` (the rules version below).\n")
+               "same push whenever a proof lands: the next free id, the claim it proves (a K row of "
+               "[supporting-claims.tsv](supporting-claims.tsv), new or existing), its route and its scope. When a proof is "
+               "rewritten in moves, fill its `moves` column and its `moves version` (the rules version below).\n")
+    out.append("**Labels (Dec 15, 2026, Brennan: \"take that same claim idea and put it on the proofs\").** Each row is a "
+               "proof of one claim, in the [data model](data-model/README.md). **Route**: *known*, the textbook proof; "
+               "*reframing*, the proof runs through the operation (the dial, the lift, the cube, lines y = mx + b) or is "
+               "written in moves; *unsure*, only a literature search could say; *new* is given only after one. **Scope**: "
+               "*general*, a whole family; *special case*, one case of a bigger theorem; *value*, one number or finite check. "
+               "Labels were first set by reading each row's statement and Lean names (Dec 15, 2026), not by a literature "
+               "search. Every word is defined in [terms.tsv](terms.tsv).\n")
     out.append(f"**Counts.** {len(rows)} rows: {n_core} places in core Lean or on pages, "
                f"{len(rows) - n_core} Mathlib ports; {len(moves)} rows written in moves; "
-               f"{len(groups)} results proved in more than one place. Rows were gathered by a search of every branch "
+               f"{len(groups)} results proved in more than one place. "
+               f"By route: {by_label(rows, 'proof novelty', NOVELTY)}. By scope: {by_label(rows, 'scope', SCOPE)}. Rows were gathered by a search of every branch "
                "(Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name "
                "in its file may still be missing, so add it when you find it.\n")
     out.append("## Rules versions\n")
@@ -200,12 +238,13 @@ def render(rows, versions=()):
         if not rs:
             continue
         out.append(f"### {BRANCHES[b]}\n")
-        out.append("| Theorem | Statement | Where | Lean | Moves | Dup |\n|---|---|---|---|---|---|")
+        out.append("| Id | Theorem | Statement | Route | Scope | Where | Lean | Moves | Dup |\n|---|---|---|---|---|---|---|---|---|")
         for r in rs:
             where = "<br>".join(link(p) for p in files(r))
             lean = ", ".join(f"`{x.strip()}`" for x in r["lean"].split(",") if x.strip())
             dup = "port" if r["copy"] else ("yes" if r["duplicate"] else "")
-            out.append(f"| {cell(r['name'])} | {cell(r['statement'])} | {where} | {cell(lean)} | "
+            out.append(f"| {r['id']} | {cell(r['name'])} | {cell(r['statement'])} | {r['proof novelty']} | {r['scope']} | "
+                       f"{where} | {cell(lean)} | "
                        f"{cell(r['moves'])} | {dup} |")
         out.append("")
     return "\n".join(out)

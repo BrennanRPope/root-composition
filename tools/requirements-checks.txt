@@ -12,3 +12,4 @@ cypari2
 pyscf
 scikit-image
 python-flint
+jsonschema

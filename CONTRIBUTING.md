@@ -335,6 +335,13 @@ the figures.
   moves yet, and the results proved more than once. When a proof lands, add or update its row in
   `docs/proof-index.tsv` in the same push and run `python3 tools/proof_index.py` (CI runs it with `--check`, which
   also checks that every file and Lean name in the table exists). Don't delete a duplicate without Brennan's yes.
+- Each row of the proof index is a proof of one claim (Brennan, Dec 15, 2026: "take that same claim idea and put it
+  on the proofs"). A new row takes the next free id (P...), the claim it proves (an existing K row of
+  `docs/supporting-claims.tsv`, or a new one with the next free K id), its route (`proof novelty`: known, reframing,
+  unsure; new only after a literature search) and its scope (general, special case, value). A new move needs a row
+  in `docs/move-labels.tsv` and a new field a row in `docs/fields.tsv`. Run `python3 tools/data_model.py --check`
+  (CI does); every word is defined in `docs/terms.tsv` and the model is described in
+  [docs/data-model](docs/data-model/README.md).
 - The library in [`lean-library/`](lean-library/README.md) uses core Lean 4 only (no Mathlib), at the version pinned
   in `lean-library/lean-toolchain`.
 - Put a new file under `lean-library/FusedAlgebra/Topics/`, start it with `import FusedAlgebra.Lean_0_1__Base` and

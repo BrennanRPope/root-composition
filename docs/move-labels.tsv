@@ -1,0 +1,82 @@
+move	novelty	importance	importance-why
+yield equal chains by equal affine maps	reframing	0	
+view as composed affine maps	reframing	0	
+view as composition normal form	reframing	0	
+view as directions by removing positive scale factors	known	1	
+view as affine map	reframing	0	
+yield equal numbers by equal affine maps	reframing	0	
+yield composition with absorbing element equal absorbing element	reframing	0	
+yield slope of composition equal product of slopes	reframing	0	
+yield affine map of composition power equal iterated affine map	reframing	0	
+is unimodal	known	1	
+yield bound by unimodal maximum	known	1	
+yield chain equal weighted sum of elementary symmetric polynomials	reframing	2	Base 2 (one composite chain expands into every subset product at once, joining the binomial, inclusion-exclusion and Mayer expansions)
+yield commutator equal translation by cross product	reframing	2	Base 2 (the order gap of two lines on different dials is the turn that claim C106 reads: a turn but no shared i)
+yield affine maps commute iff cross product is zero	reframing	1	
+yield probabilistic sum stays in unit interval	reframing	1	
+yield zero product property of chain	reframing	0	
+view as homogeneous coordinates	known	1	
+yield composition monotone in both inputs	reframing	1	
+invariant derivative	reframing	2	Base 2 (ties the operation to calculus: the derivative made to commute with composing, the same rate as the Tate curve invariant differential)
+view as reflected	known	1	
+view as scaled	known	1	
+yield equal winding numbers by pointwise closeness within quarter turn	known	1	
+yield discriminant sign of quadratic	known	1	
+yield property holds nowhere by descent along well-founded order	known	1	
+yield weighted average on same side of line	known	1	
+yield winding number of loop raised to power equal power times winding number	known	1	
+yield zero crossing witness	known	1	
+yield squared norm of sum at most square of summed norm bounds	known	1	
+yield closeness within turn fraction by squared gap bound	known	1	
+yield octants at most one apart by closeness within eighth turn	known	1	
+yield neighbouring interpolation steps within eighth turn	known	1	
+yield winding number of constant loop equal zero	known	1	
+yield winding number of product equal sum of winding numbers	known	1	
+yield zero count by pointwise closeness within quarter turn	known	1	
+yield minimum witness	known	1	
+yield equal composition power and power mod prime	reframing	1	
+yield prime divides binomial coefficient	known	1	
+yield period divides size	known	1	
+yield diagonal missing row witness	known	1	
+yield collision witness pair	known	1	
+yield power curve above tangent line	known	1	
+yield alternating sum between zero and first term	known	1	
+yield lower bound by reverse triangle	known	1	
+yield bound of limit by every bracket end	known	1	
+yield equal by close points at every step	known	1	
+yield product keeps sign above zero	known	1	
+yield product monotone in one input	known	1	
+yield weak bound from strict bound	known	1	
+view as power with one factor split off	known	1	
+yield equal one from product with inverse	known	1	
+yield inverse keeps sign above zero	known	1	
+yield area equal by antiderivative	known	1	
+yield equal area of sum and sum of areas	known	1	
+yield equal area of scaled curve and scaled area	known	1	
+yield area monotone in curve	known	1	
+yield equal area and sum of areas split at point	known	1	
+yield area to infinity equal by shrinking bound	known	1	
+yield close antiderivative of product	known	1	
+yield close antiderivative along rising curve	known	1	
+yield area equal scaled area by scaled antiderivative rises	known	1	
+yield equal nonnegative numbers by equal positive powers	known	1	
+yield lower box sum at most upper box sum	known	1	
+yield equal area of box heights by squeeze	known	1	
+yield number curve area between lower and upper box sums	known	1	
+yield equal area of number curve and box heights by pointwise equal heights	known	1	
+yield area to end within tail bound of area to infinity	known	1	
+yield area under reciprocal equal log rise	known	1	
+yield equal area under reciprocal by scaling both ends	known	1	
+yield log of product equal sum of logs	known	1	
+yield log rise between inner and outer box areas	known	1	
+yield exp of log of fraction equal same fraction	known	1	
+yield successive cross product sum at most twice end product	known	1	
+yield area by parts	known	1	
+yield equal area by substitution	known	1	
+yield equal iterated areas by swapping order	known	1	
+yield limit of squares equal square of limit	known	1	
+yield square of area to infinity equal by shrinking bound	known	1	
+yield partial sum at most geometric series by termwise bound	known	1	
+yield bound across many steps by telescoping step bounds	known	1	
+yield middle moment bound by completed square	known	1	
+yield close antiderivative of reciprocal	known	1	

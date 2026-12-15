@@ -1,0 +1,32 @@
+# Builds the Root Composition data kit by hand (Actions tab, "Data kit", Run workflow): the whole model as JSON,
+# a CSV per table, use counts and the Python and R loaders, uploaded as a downloadable artifact.
+# Every push runs only the quick check (ci.yml, tools/data_model.py --check); a release attaches the kit itself
+# (release.yml). Brennan, Dec 15, 2026: "not every merge needs a build".
+name: Data kit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Build the data kit
+        run: |
+          python -m pip install jsonschema
+          python tools/data_model.py --kit kit
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: root-composition-data
+          path: kit/
