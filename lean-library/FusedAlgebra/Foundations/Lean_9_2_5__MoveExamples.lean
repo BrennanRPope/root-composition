@@ -74,6 +74,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder
 import FusedAlgebra.Foundations.Lean_9_2_5_4_39__GammaHalfSquare
 import FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep
 import FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder
+import FusedAlgebra.Topics.Lean_1_6_4__BranchRuns
 
 namespace Moves.Examples
 
@@ -559,5 +560,27 @@ example := Moves.Limits.StirlingStep.stirling_step 1 (by decide)
 -- Example (setting: the Stirling gaps d(n) = log n! − (n + ½)·log n + n, above side, ceiling staircase 1/(12n)):
 -- over any run of steps, d(n) ≤ d(n + m) + (1/(12n) − 1/(12(n + m))); here n = 1, m = 3.
 example := Moves.Limits.StirlingRemainder.gap_run_above 0 3
+
+-- move: view as affine combination of start and centres | camera | candidate | CircleOp.BranchRuns.view_as_affine_combination_of_start_and_centres, def:CircleOp.BranchRuns.wordMap, def:CircleOp.BranchRuns.runWeightSum
+-- Example (setting: branches 0 and 2 share centre 0, branch 1 pulls to centre 1; apply 1, then 2, then 0): the
+-- start point keeps weight s₀s₂s₁, the run of letters 0 and 2 puts 1 − s₀s₂ on centre 0, and letter 1 puts
+-- s₀s₂(1 − s₁) on centre 1.
+example (s c : Nat → Int) (x : Int) :
+    (CircleOp.BranchRuns.wordMap (fun i => i % 2) s c [0, 2, 1]).apply x =
+      CircleOp.BranchRuns.slopeProduct s [0, 2, 1] * x +
+        ((1 - s 0 * (s 2 * 1)) * c 0 + ((s 0 * (s 2 * 1) - s 0 * (s 2 * 1) * (s 1 * 1)) * c 1 + 0)) :=
+  by simpa [CircleOp.BranchRuns.sharedCentreRunLetters, CircleOp.BranchRuns.runWeightSum,
+    CircleOp.BranchRuns.slopeProduct] using
+    (CircleOp.BranchRuns.view_as_affine_combination_of_start_and_centres (fun i => i % 2) s c [0, 2, 1] x).1
+
+-- move: yield equal shared centre runs by equal coefficient records | query | candidate | CircleOp.BranchRuns.yield_equal_shared_centre_runs_by_equal_coefficient_records, def:CircleOp.BranchRuns.runsCoef
+-- Example (setting: free slopes and centres): two words with the same free-symbol composite have the same runs.
+example (κ : Nat → Nat) (w v : List Nat)
+    (h : CircleOp.BranchRuns.coefficientRecord κ CircleOp.BranchRuns.Bag.zero w =
+      CircleOp.BranchRuns.coefficientRecord κ CircleOp.BranchRuns.Bag.zero v) :
+    CircleOp.BranchRuns.sharedCentreRuns κ w = CircleOp.BranchRuns.sharedCentreRuns κ v := by
+  rw [CircleOp.BranchRuns.coefficientRecord_eq_runsCoef, CircleOp.BranchRuns.coefficientRecord_eq_runsCoef] at h
+  exact CircleOp.BranchRuns.yield_equal_shared_centre_runs_by_equal_coefficient_records _ _ _
+    (CircleOp.BranchRuns.valid_sharedCentreRuns κ w) (CircleOp.BranchRuns.valid_sharedCentreRuns κ v) h
 
 end Moves.Examples

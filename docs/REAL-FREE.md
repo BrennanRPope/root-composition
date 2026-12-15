@@ -10,7 +10,7 @@
 
 `#check_real_free` in `lean-library/Check.lean` runs as the last step of `lean-library/build.sh`, which CI runs on every push and pull request.
 
-- **Roots:** every declaration in the proof-language modules (`FusedAlgebra.Foundations.Lean_9_2_5*`) and in the slope-intercept module that holds the fields (`Lean_0_7__SlopeIntercept`).
+- **Roots:** every declaration in the proof-language modules (`FusedAlgebra.Foundations.Lean_9_2_5*`) in the slope-intercept module that holds the fields (`Lean_0_7__SlopeIntercept`), and in page 1.6.4's branch runs module (`FusedAlgebra.Topics.Lean_1_6_4__BranchRuns`, home of two candidate moves, Dec 15, 2026).
 - **Walk:** from each root, through everything its statement and its proof use, and everything those use, down to Lean's core. Indirect use counts: a move that uses a lemma that uses a real number fails.
 - **Fails on:** any name with a part `Real`, `NNReal`, `ENNReal`, `EReal`, `Complex`, `Float` or `Float32`, and anything from outside Lean's core and this library (so any Mathlib name fails too).
 - **Set apart:** tactic code (the pieces whose type is Lean's elaborator or `IO`, such as `try_moves` and the reflection behind it). It runs while Lean checks a proof and is never part of what a proof states or uses; it touches `Float` only inside Lean's own elaborator. It is counted in the check's output.

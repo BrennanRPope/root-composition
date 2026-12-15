@@ -3490,6 +3490,27 @@ FusedAlgebra.Topics.Lean_1_6_1__OrderDial	OrderDial.stretch_order_free	propext, 
 FusedAlgebra.Topics.Lean_1_6_1__OrderDial	OrderDial.wall_absorbs	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_6_1__OrderDial	OrderDial.weyl	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_6_1__OrderDial	OrderDial.xxyy_inversions	
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.Bag.add_assoc	propext, Quot.sound
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.Bag.add_comm	propext, Quot.sound
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.Bag.add_left_cancel	propext, Quot.sound
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.Bag.add_ne_self	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.Bag.le_add	propext
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.Bag.le_antisymm	Quot.sound
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.Bag.le_trans	
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.coefficientRecord_eq_runsCoef	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.free_symbol_composites_equal_iff_same_shared_centre_runs	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.head_boundary_le	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.intercept_wordMap	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.runsCoef_at_start	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.runsCoef_support	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.sharedCentreRuns_eq_map	propext, Quot.sound
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.sharedCentreRuns_swap_of_shared_centre	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.slope_add_weights	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.slope_wordMap	propext
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.term_telescope	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.valid_sharedCentreRuns	propext
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.view_as_affine_combination_of_start_and_centres	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_1_6_4__BranchRuns	CircleOp.BranchRuns.yield_equal_shared_centre_runs_by_equal_coefficient_records	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_6_4__ChaosComposition	CircleOp.ChaosComposition.affine_centre_transfer	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_6_4__ChaosComposition	CircleOp.ChaosComposition.affine_orders	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_6_4__ChaosComposition	CircleOp.ChaosComposition.dial_iter_units	propext, Classical.choice, Quot.sound

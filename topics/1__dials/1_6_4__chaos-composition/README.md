@@ -257,7 +257,15 @@ length. Algebraically independent slopes and centres avoid all of them, and so d
 
 Checked with free symbols, no numbers: [`checks_free_symbols.py`](checks_free_symbols.py) →
 [`checks_free_symbols_output.txt`](checks_free_symbols_output.txt), 7 of 7 centre patterns match the Cartier–Foata
-counts (3, 8, 21, 55, 144, 377, 987 for three maps with two sharing). Not yet proved in Lean (next step, on a branch).
+counts (3, 8, 21, 55, 144, 377, 987 for three maps with two sharing).
+
+Proved in Lean, in Root Composition Language moves:
+[`Lean_1_6_4__BranchRuns.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_1_6_4__BranchRuns.lean) (21 theorems,
+core Lean, no real numbers). Step 1 is the camera move *view as affine combination of start and centres* (any
+commutative ring; the weights add to 1). Steps 2 and 3 are `coefficientRecord_eq_runsCoef` (each run leaves one
+telescoped weight) and the query move *yield equal shared centre runs by equal coefficient records* (the weights read
+back to the runs). Together: `free_symbol_composites_equal_iff_same_shared_centre_runs`. Both moves are candidates on
+page 9.2.5 until the move review promotes them.
 
 **How it compares with the proofs in print (Brennan, Dec 15: "does it rely on more or less tricks", "I'm wondering if
 the cognitive complexity would be lower in our proof").** Counted the way a code reviewer counts cognitive complexity:
@@ -435,6 +443,7 @@ we read. The Nov 27 "not found in print" label was wrong.
   doubling; E: order invisible; F, F': branch growth and centre patterns; G: laps; H: Pollard rho; I: streams and Gray code; J: the order dial q).
 - `figures.py` → `figures/fig1` to `fig11`; `fig12_run_weights.py` → `figures/fig12-run-weights.png`.
 - `lean/Lean_1_6_4__ChaosComposition.lean`: 23 theorems (copy of the library module `FusedAlgebra/Topics/Lean_1_6_4__ChaosComposition.lean`).
+- Library module `FusedAlgebra/Topics/Lean_1_6_4__BranchRuns.lean`: 21 theorems, branch runs (Dec 15, 2026), no copy here.
 
 ## References
 

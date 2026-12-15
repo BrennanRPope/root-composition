@@ -41,8 +41,8 @@ elab "#check_fused_library" : command => do
   real number dependencies in root composition language", and "I want to make that something that happens all the
   time for every single build").
 
-  Every declaration in the proof language's files (tree 9.2.5 and its pages, and 0.7 for the line `Aff` and its
-  `slope` field) is followed through everything it uses, directly or through the lemmas it calls, down to Lean's own
+  Every declaration in the proof language's files (tree 9.2.5 and its pages, 0.7 for the line `Aff` and its
+  `slope` field, and 1.6.4's branch runs, home of two candidate moves) is followed through everything it uses, directly or through the lemmas it calls, down to Lean's own
   core. The check fails if any of them reaches a real-number or floating-point type (a name part `Real`, `NNReal`,
   `ENNReal`, `EReal`, `Complex`, `Float` or `Float32`) or anything outside Lean's core and this library (which is
   how Mathlib would show up). Moves that reach one today go in `tools/real_free_known.txt`, one Lean name a line,
@@ -53,7 +53,8 @@ elab "#check_real_free" : command => do
   let env ← getEnv
   let isRcl (m : Name) : Bool :=
     let s := m.toString
-    s.startsWith "FusedAlgebra.Foundations.Lean_9_2_5" || s == "FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept"
+    s.startsWith "FusedAlgebra.Foundations.Lean_9_2_5" || s == "FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept" ||
+      s == "FusedAlgebra.Topics.Lean_1_6_4__BranchRuns"  -- page 1.6.4's two candidate moves live here
   let banned : List String := ["Real", "NNReal", "ENNReal", "EReal", "Complex", "Float", "Float32"]
   let okModule (m : Name) : Bool :=
     let r := m.getRoot
