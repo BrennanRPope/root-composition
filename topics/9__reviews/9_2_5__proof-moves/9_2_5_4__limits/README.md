@@ -128,6 +128,10 @@ the facts about e are stated about the number itself.
 - **Stirling's formula with remainder, done Dec 15, 2026** on [9.2.5.4.42](9_2_5_4_42__stirling-remainder/README.md): candidate
   move yield bound across many steps by telescoping step bounds; C + 1/(12n + 1) ≤ log n! − (n + ½)·log n + n ≤ C + 1/(12n)
   for every n ≥ 1, C the number the gaps settle on (rung 3 of the Lee–Yang bound ladder).
+- **C = log √(2π) through Gamma, done Dec 15, 2026** on [9.2.5.4.43](9_2_5_4_43__stirling-constant/README.md) (the
+  shared end: Wallis ratios pinning π give e^(2C) = 2π) and [9.2.5.4.44](9_2_5_4_44__half-gamma-steps/README.md):
+  candidate move yield middle moment bound by completed square; the bell's moments, Γ at the half steps, and the squeeze
+  at n = κ² pin π (rung 4 of the Lee–Yang bound ladder).
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions

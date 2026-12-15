@@ -561,6 +561,8 @@ code	status	path	title	also_at	fit
 9.2.5.4.40	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_40__root-of-number	The root of a number: the q-th root of any number X ≥ 0 from fraction roots of its two bracket ends, and Γ(1/2) = √π		
 9.2.5.4.41	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_41__stirling-step	The Stirling step: Robbins' bound on (n + ½)·log(1 + 1/n), between 1/(3(2n + 1)²) and 1/(12n) − 1/(12(n + 1)), for every n ≥ 1		
 9.2.5.4.42	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_42__stirling-remainder	Stirling's formula with Robbins' remainder: C + 1/(12n + 1) ≤ log n! − (n + ½)·log n + n ≤ C + 1/(12n) for every n ≥ 1, by telescoping Robbins' steps		
+9.2.5.4.43	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_43__stirling-constant	Stirling's constant from Wallis ratios: if π is pinned between Wallis ratios, the Stirling gaps give e^(2C) = 2π, that is C = log √(2π)		
+9.2.5.4.44	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_44__half-gamma-steps	Rung 4 through Gamma: the bell's moments bounded by a completed square, Γ at the half steps, π pinned between Wallis ratios at n = κ², so C = log √(2π)		
 9.2.5.5	W	topics/9__reviews/9_2_5__proof-moves/9_2_5_5__lean-wrappers	Lean wrappers: the six most-called Lean facts in the proof language (signs of products, order under multiplying, inverses, powers) under RCL names, merged by setting		
 9.3.1	O	topics/9__reviews/9_3_1__known-vs-new	already known vs new here, a running tally (Nov 28): 65 known, 31 new here, 31 unsure (127 items). What		
 9.3.2	O	topics/9__reviews/9_3_2__closed-leads-revisit	Closed leads, re-judged with the fuller theory		

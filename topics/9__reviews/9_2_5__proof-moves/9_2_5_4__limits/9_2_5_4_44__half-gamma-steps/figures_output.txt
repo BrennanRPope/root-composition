@@ -1,0 +1,26 @@
+n=0  least of lambda^2 M_n - 2 lambda M_(n+1) + M_(n+2) over lambda in [0, 10]: 0.161034227  (>= 0: True)
+n=1  least of lambda^2 M_n - 2 lambda M_(n+1) + M_(n+2) over lambda in [0, 10]: 0.107308036  (>= 0: True)
+n=2  least of lambda^2 M_n - 2 lambda M_(n+1) + M_(n+2) over lambda in [0, 10]: 0.100481775  (>= 0: True)
+n=3  least of lambda^2 M_n - 2 lambda M_(n+1) + M_(n+2) over lambda in [0, 10]: 0.116427284  (>= 0: True)
+n=4  least of lambda^2 M_n - 2 lambda M_(n+1) + M_(n+2) over lambda in [0, 10]: 0.157183422  (>= 0: True)
+n=5  least of lambda^2 M_n - 2 lambda M_(n+1) + M_(n+2) over lambda in [0, 10]: 0.238837389  (>= 0: True)
+Gamma(0 + 1) = 1.000000  N! = 1
+Gamma(1 + 1) = 1.000000  N! = 1
+Gamma(2 + 1) = 2.000000  N! = 2
+Gamma(3 + 1) = 6.000000  N! = 6
+Gamma(4 + 1) = 24.000000  N! = 24
+Gamma(5 + 1) = 120.000000  N! = 120
+Gamma(0 + 1/2) = 1.772453851  c_n n! Gamma(1/2) = 1.772453851
+Gamma(1 + 1/2) = 0.886226925  c_n n! Gamma(1/2) = 0.886226925
+Gamma(2 + 1/2) = 1.329340388  c_n n! Gamma(1/2) = 1.329340388
+Gamma(3 + 1/2) = 3.323350970  c_n n! Gamma(1/2) = 3.323350970
+Gamma(4 + 1/2) = 11.631728397  c_n n! Gamma(1/2) = 11.631728397
+Gamma(5 + 1/2) = 52.342777785  c_n n! Gamma(1/2) = 52.342777785
+kappa=1  pi <= w(kappa^2) = 4.000000000 <= (1 + 1/kappa) pi = 6.283185307  True
+kappa=2  pi <= w(kappa^2) = 3.343673469 <= (1 + 1/kappa) pi = 4.712388980  True
+kappa=3  pi <= w(kappa^2) = 3.230036466 <= (1 + 1/kappa) pi = 4.188790205  True
+kappa=4  pi <= w(kappa^2) = 3.191057433 <= (1 + 1/kappa) pi = 3.926990817  True
+kappa=5  pi <= w(kappa^2) = 3.173164070 <= (1 + 1/kappa) pi = 3.769911184  True
+kappa=6  pi <= w(kappa^2) = 3.163484491 <= (1 + 1/kappa) pi = 3.665191429  True
+kappa=7  pi <= w(kappa^2) = 3.157661867 <= (1 + 1/kappa) pi = 3.590391604  True
+kappa=8  pi <= w(kappa^2) = 3.153888374 <= (1 + 1/kappa) pi = 3.534291735  True
