@@ -133,3 +133,15 @@ def canon(w):
         for u in (v, ab(v)):
             for k in range(max(1, len(u))): cands.add(u[k:] + u[:k])
     return min(cands, key=lambda s: (len(s), s)) if cands else ""
+
+def load_landscape():
+    """Open landscape.npz, remaking it first if it is missing. The file (about 17 MB) isn't kept in the repo
+    (Brennan, Dec 15, 2026: "let's just store the way to regenerate the 3 body data"); run_landscape.py
+    rebuilds it from tb.c in about 6½ minutes on 8 cores, longer on fewer."""
+    path = os.path.join(HERE, "landscape.npz")
+    if not os.path.exists(path):
+        import subprocess, sys
+        print("landscape.npz is not in the repo; remaking it with run_landscape.py (about 6½ minutes) ...",
+              file=sys.stderr, flush=True)
+        subprocess.run([sys.executable, os.path.join(HERE, "run_landscape.py")], check=True, cwd=HERE)
+    return np.load(path)

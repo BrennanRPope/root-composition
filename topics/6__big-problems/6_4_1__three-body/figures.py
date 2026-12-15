@@ -180,7 +180,7 @@ for ax_i, (k, d) in enumerate(sorted(best.items())[:2]):
 save(fig, "fig8-action-minimums.png")
 
 # ------------------------------------------------------------ fig9 landscape
-L = np.load(os.path.join(HERE, "landscape.npz")); E = RES["E"]
+L = load_landscape(); E = RES["E"]
 fig, axs = plt.subplots(1, 2, figsize=(17, 7.6), layout="constrained")
 for ax, key, title in ((axs[0], "dabs", "A. How close each start comes back (dark = closer)"), (axs[1], "tabs", "B. When it comes closest (time)")):
     F = L[key]

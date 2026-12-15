@@ -1,9 +1,10 @@
-"""DRAFT: return-distance landscape over the Suvakov slice (p1, p2), absolute and rotation-free. Writes landscape.npz."""
+"""DRAFT: return-distance landscape over the Suvakov slice (p1, p2), absolute and rotation-free. Writes landscape.npz
+(700 x 700 grid to time 40 by default, about 6½ minutes on four cores; the file is not kept in the repo)."""
 import sys, time, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tbpy import *
 import numpy as np
-N = int(sys.argv[1]) if len(sys.argv) > 1 else 600
+N = int(sys.argv[1]) if len(sys.argv) > 1 else 700  # 700 x 700 is the grid the page and checks use
 Tmax = float(sys.argv[2]) if len(sys.argv) > 2 else 40.0
 g = (np.arange(N) + 0.5) / N * 0.8
 P1, P2 = np.meshgrid(g, g, indexing="xy")
