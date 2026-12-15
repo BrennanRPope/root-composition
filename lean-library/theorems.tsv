@@ -2943,6 +2943,54 @@ FusedAlgebra.Topics.Lean_0_4_4_5__GainLose	GainLose.tick_channel_int	propext, Cl
 FusedAlgebra.Topics.Lean_0_4_4_5__GainLose	GainLose.tick_channel_rat	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_5__GainLose	GainLose.tick_ghost	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_5__GainLose	GainLose.tick_ghost_no_pull	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.AddValuation.map_add	
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.AddValuation.map_mul	
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.AddValuation.map_one	
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.AddValuation.map_zero	
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.fin_add_fin	
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.fin_add_top	
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.fin_le_fin	
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.fin_mul_fin	
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.fin_mul_top	
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.le_top_eq	
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.one_eq_fin_zero	
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.top_add	
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.top_le_fin	
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.top_mul	
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.tropical_add_assoc	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.tropical_add_comm	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.tropical_add_le_add	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.tropical_add_zero	propext
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.tropical_eq_neg_of_mul_eq_one	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.tropical_eq_one_of_mul_self_eq_one	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.tropical_eq_sum_of_bounds	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.tropical_le_refl	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.tropical_le_trans	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.tropical_left_distrib	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.tropical_mul_assoc	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.tropical_mul_comm	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.tropical_mul_one	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.tropical_mul_zero	propext
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.tropical_one_mul	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.tropical_right_distrib	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.tropical_zero_mul	propext
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.TropicalInt.zero_eq_top	
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.tropical_compose_fin	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.tropical_compose_top_dial	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.tropical_slope_fin	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.yield_composition_equal_sum_where_slope_equal_one	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.yield_no_absorbing_element_in_tropical_numbers	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.yield_tropical_composition_equal_tropical_sum_above_corner	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.yield_tropical_composition_grouped_ordered_with_identity	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.yield_tropical_slope_equal_one_where_dial_plus_value_nonnegative	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.yield_tropical_slope_never_tropical_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.yield_valuation_of_composition_at_least_tropical_composition	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.yield_valuation_of_neg_equal_valuation	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.yield_valuation_of_neg_one_equal_tropical_one	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.yield_valuation_of_slope_of_composition_equal_tropical_product	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.yield_valuation_of_sum_equal_tropical_sum_when_valuations_differ	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.yield_valuation_of_wall_equal_neg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.yield_valuation_of_wall_equal_negative_valuation_of_dial	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.assoc	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.circ_zero	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.full_turn_home	propext, Classical.choice, Quot.sound

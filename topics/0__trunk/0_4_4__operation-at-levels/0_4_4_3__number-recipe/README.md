@@ -117,7 +117,7 @@ Frobenius says the grouped division systems are just ℝ, ℂ and ℍ; over the 
 
 - Bott's period 8 in Lean (needs dimension counting, or a Mathlib build).
 - Ostrowski's theorem in Lean, so that "only reals and p-adics" moves to derived.
-- A tropical slice in Lean (still open from 0.4.4.1).
+- A tropical slice in Lean (still open from 0.4.4.1): written on [0.4.4.6](../0_4_4_6__tropical/README.md), Dec 15, 2026, waiting for its Lean build.
 - A generic version of section A (any table, the operation groups iff the table does) could go to Reality Check as
   a reusable target; not done from here.
 
