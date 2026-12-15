@@ -75,6 +75,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder
 import FusedAlgebra.Foundations.Lean_9_2_5_4_39__GammaHalfSquare
 import FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep
 import FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder
+import FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps
 
 namespace Moves.Examples
 
@@ -566,5 +567,9 @@ example := Moves.Limits.StirlingStep.stirling_step 1 (by decide)
 -- Example (setting: the Stirling gaps d(n) = log n! − (n + ½)·log n + n, above side, ceiling staircase 1/(12n)):
 -- over any run of steps, d(n) ≤ d(n + m) + (1/(12n) − 1/(12(n + m))); here n = 1, m = 3.
 example := Moves.Limits.StirlingRemainder.gap_run_above 0 3
+
+-- move: yield middle moment bound by completed square | query | candidate | Moves.Limits.GammaHalfSteps.yield_middle_moment_bound_by_completed_square
+-- Example (n = 0, λ = 1): 2·M₁ ≤ M₀ + M₂ for the bell's moments, the area under e^(−u²)·(1 − u)² never below 0.
+example := Moves.Limits.GammaHalfSteps.yield_middle_moment_bound_by_completed_square 0 (l := 1) (by decide)
 
 end Moves.Examples

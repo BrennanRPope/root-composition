@@ -1,0 +1,387 @@
+import FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant
+
+/-!
+# Rung 4 through Gamma: Γ at the half steps (page 9.2.5.4.44)
+
+Brennan, Dec 15, 2026: "Through Gamma", then "let's try both and see which one we like best at the end". This is the
+Gamma route to Stirling's constant; the Wallis route is page 9.2.5.4.45. Both end on the shared page 9.2.5.4.43.
+
+The picture. Take the bell e^(−u²) and weigh it by uᵐ: the area Mₘ under uᵐ e^(−u²) from 0 out to infinity is half
+of Γ((m + 1)/2) (page 9.2.5.4.21). Under the bell, uⁿ e^(−u²) (λ − u)² is never below 0, so its area is not either.
+Opened up, that area is λ²·Mₙ − 2λ·M_{n+1} + M_{n+2}:
+
+    2λ · M_{n+1} ≤ λ² · Mₙ + M_{n+2}      for every fraction λ ≥ 0,
+
+the middle moment is bounded by a completed square (candidate move). Together with the half step
+Γ(s + 1) = s·Γ(s) (page 9.2.5.4.22), Γ(1) = 1 and Γ(1/2)² = π (page 9.2.5.4.39), every Γ at a half step is a
+fraction times 1 or a fraction times Γ(1/2):
+
+    Γ(N + 1) = N!,    Γ(n + 1/2) = (the middle binomial share) · n! · Γ(1/2).
+
+At n = κ², the bound with λ = κ centred on Γ(n + 1/2) gives π ≤ w(n), and centred on Γ(n + 1) gives
+w(n) ≤ (1 + 1/κ)·π, where w is the Wallis ratio. The choice n = κ² makes λ = √n a fraction, so no square root is ever taken. Page 9.2.5.4.43 turns
+the squeeze into e^(2C) = 2π.
+
+Known math: the Cauchy–Schwarz inequality for moments, which gives the log-convexity of Γ (Bohr–Mollerup), and
+Wallis' squeeze through Γ at half-integers. Mathlib: `Real.Gamma`, `Real.convexOn_log_Gamma`,
+`Real.Gamma_one_half_eq`, `Real.tendsto_prod_pi_div_two`. Ours: on fractions in core Lean, from the bell's moments and
+the completed square, with no square root; no `sorry`.
+-/
+
+namespace Moves.Limits.GammaHalfSteps
+
+open Moves.Limits Moves.Limits.Bracket Moves.Limits.Integral Moves.Limits.SeriesProduct Moves.Limits.NumberCurves
+open Moves.Limits.NumberCurveRules Moves.Limits.Gamma Moves.Limits.ChainRule Moves.Limits.ToInfinity
+open Moves.Limits.GammaFractions Moves.Limits.GammaStep Moves.Limits.GammaSameFraction Moves.Limits.GammaTForm
+open Moves.Limits.GammaHalfSquare Moves.Limits.RootOfNumber Moves.Limits.StirlingConstant
+open Moves.Limits.StirlingRemainder Moves.Limits.GammaOfNumber Moves.Limits.BoxAreas Moves.Limits.NegativePowers
+open Moves.Limits.PowerOfNumber Moves.Limits.ExpOfLog Moves.Limits.StirlingStep Moves.Limits.AreaLog
+open CircleOp.E CircleOp.Cube Moves
+
+/-- Out to the end 1 + j: 2λ · A(n+1) ≤ λ² · A(n) + A(n+2), where A(m) is the area under u^m e^(−u²). -/
+theorem midpoint_at_end (n : Nat) (l : Rat) (j : Nat) :
+    scale (2 * l) (fracArea (n + 1) 1 j) ≤ add (scale (l * l) (fracArea n 1 j)) (fracArea (n + 2) 1 j) := by
+  have hX := natEnd_nonneg j
+  let c0 := fracCurve n 1 (1 + (j : Rat)) hX
+  let c1 := fracCurve (n + 1) 1 (1 + (j : Rat)) hX
+  let c2 := fracCurve (n + 2) 1 (1 + (j : Rat)) hX
+  let h := ((c0.scale (l * l)).add c2).add (c1.scale (-(2 * l)))
+  have hv : ∀ u (hu : 0 ≤ u ∧ u ≤ 1 + (j : Rat)), ofRat 0 ≤ h.value u hu := by
+    intro u hu
+    let V := (expNegPowCurve 1 (1 + (j : Rat)) hX).value u hu
+    have hf : 0 ≤ u ^ n * ((l - u) * (l - u)) :=
+      yield_product_keeps_sign_above_zero .weak (pow_between hu.1 hu.2 n).1 (GregoryAngle.sq_nonneg_q _)
+    have hV : ofRat 0 ≤ V :=
+      le_trans (exp_neg_between_zero_and_two_over _ (pow_between hu.1 hu.2 (1 + 1)).1).1
+        (expNegPowCurve_value_equal_exp 1 _ hX u hu).2
+    have eq : h.value u hu ≈ scale (u ^ n * ((l - u) * (l - u))) V :=
+      yield_equal_by_shared_point_at_every_step _ _ fun k => by
+        refine ⟨h.approx k u, h.value_holds u hu (Nat.le_refl k), ?_⟩
+        have hp := scale_holds (u ^ n * ((l - u) * (l - u)))
+          ((expNegPowCurve 1 (1 + (j : Rat)) hX).value_holds u hu (Nat.le_refl k))
+        have e : h.approx k u = u ^ n * ((l - u) * (l - u)) * (expNegPowCurve 1 (1 + (j : Rat)) hX).approx k u := by
+          show l * l * (u ^ n * _) + u ^ (n + 1 + 1) * _ + -(2 * l) * (u ^ (n + 1) * _) = _
+          rw [Rat.pow_succ, Rat.pow_succ]
+          generalize u ^ n = P
+          generalize (expNegPowCurve 1 (1 + (j : Rat)) hX).approx k u = E
+          grind
+        rw [e]; exact hp
+    exact le_trans (zero_le_scale hf hV) eq.2
+  have h0 : ofRat 0 ≤ h.area hX :=
+    le_trans (zeroCurve_area 0 _ hX).2
+      (yield_area_monotone_in_curve (zeroCurve 0 _) h hX (fun u hu => le_trans (zeroCurve_value 0 _ u hu).1 (hv u hu)))
+  have hA : h.area hX ≈ add (add (scale (l * l) (fracArea n 1 j)) (fracArea (n + 2) 1 j))
+      (scale (-(2 * l)) (fracArea (n + 1) 1 j)) :=
+    equal_trans (yield_equal_area_of_sum_and_sum_of_areas _ _ hX)
+      (add_congr (equal_trans (yield_equal_area_of_sum_and_sum_of_areas _ _ hX)
+        (add_congr (yield_equal_area_of_scaled_curve_and_scaled_area _ _ hX) (equal_refl _)))
+        (yield_equal_area_of_scaled_curve_and_scaled_area _ _ hX))
+  have hS : add (add (scale (l * l) (fracArea n 1 j)) (fracArea (n + 2) 1 j))
+      (scale (-(2 * l)) (fracArea (n + 1) 1 j)) ≈
+      sub (add (scale (l * l) (fracArea n 1 j)) (fracArea (n + 2) 1 j)) (scale (2 * l) (fracArea (n + 1) 1 j)) := by
+    bracket_ring_scaled
+  exact le_of_zero_le_sub (le_trans h0 (le_trans hA.1 hS.1))
+
+/-- An inequality c · B(j) ≤ d · A(j) + C(j) at every end carries over to the areas out to infinity, once the tails,
+    weighted the same way, get as small as you like. -/
+theorem le_to_infinity_of_le_at_ends (A B C : OutwardAreas) {c d : Rat} (hc : 0 ≤ c) (hd : 0 ≤ d)
+    (h : ∀ j, scale c (B.area j) ≤ add (scale d (A.area j)) (C.area j))
+    (hsmall : ∀ ε, 0 < ε → ∃ j, c * B.tail j + d * A.tail j + C.tail j ≤ ε) :
+    scale c B.toInfinity ≤ add (scale d A.toInfinity) C.toInfinity := by
+  apply le_of_le_add_small
+  intro ε hε
+  obtain ⟨j, hj⟩ := hsmall ε hε
+  have s1 := scale_le_scale_of_nonneg hc (area_near_toInfinity B j).2
+  have e1 : scale c (add (B.area j) (ofRat (B.tail j))) ≈ add (scale c (B.area j)) (ofRat (c * B.tail j)) := by
+    bracket_ring_scaled
+  have s2 := add_le_add (h j) (le_refl (ofRat (c * B.tail j)))
+  have s3 := add_le_add (add_le_add (scale_le_scale_of_nonneg hd (area_near_toInfinity A j).1)
+    (area_near_toInfinity C j).1) (le_refl (ofRat (c * B.tail j)))
+  have e2 : add (add (scale d (add A.toInfinity (ofRat (A.tail j)))) (add C.toInfinity (ofRat (C.tail j))))
+      (ofRat (c * B.tail j)) ≈
+      add (add (scale d A.toInfinity) C.toInfinity) (ofRat (c * B.tail j + d * A.tail j + C.tail j)) := by
+    bracket_ring_scaled
+  exact le_trans s1 (le_trans e1.1 (le_trans s2 (le_trans s3 (le_trans e2.1
+    (add_le_add (le_refl _) (ofRat_le_ofRat hj))))))
+
+/-- The tail of the area under u^m e^(−u²) past 1 + j. -/
+theorem fracOutward_tail (m Q j : Nat) : (fracOutward m Q).tail j = 2 * overOnePlus (gammaConst m) j := rfl
+
+/-- **yield middle moment bound by completed square** (candidate move, query level).
+
+    Plain words: the area under uⁿ e^(−u²) · (λ − u)² is never below 0, since the curve isn't; opened up, it says the
+    middle area is at most an average of its two neighbours.
+
+    Formal: for every n and every fraction λ ≥ 0, with Mₘ = ∫₀^∞ uᵐ e^(−u²) du (`fracOutward m 1`),
+    2λ · M_{n+1} ≤ λ² · Mₙ + M_{n+2}. At each end 1 + j it is the area of a curve at or above 0
+    (`midpoint_at_end`); the tails close it (`le_to_infinity_of_le_at_ends`).
+
+    Standard terms: the Cauchy–Schwarz inequality for moments (M_{n+1}² ≤ Mₙ·M_{n+2}, here for every λ, so no square
+    root), the log-convexity of Γ; Mathlib `Real.convexOn_log_Gamma`, `inner_mul_le_norm_mul_norm`.
+    Example: `pi_le_wallisRatio` and `wallisRatio_le`, with λ = κ at n = κ². -/
+theorem yield_middle_moment_bound_by_completed_square (n : Nat) {l : Rat} (hl : 0 ≤ l) :
+    scale (2 * l) (fracOutward (n + 1) 1).toInfinity ≤
+      add (scale (l * l) (fracOutward n 1).toInfinity) (fracOutward (n + 2) 1).toInfinity := by
+  have h2l : 0 ≤ 2 * l := by grind
+  have hll : 0 ≤ l * l := GregoryAngle.sq_nonneg_q l
+  refine le_to_infinity_of_le_at_ends _ _ _ h2l hll (fun j => midpoint_at_end n l j) ?_
+  intro ε hε
+  obtain ⟨j, hj⟩ := overOnePlus_small (2 * l * gammaConst (n + 1) + l * l * gammaConst n + gammaConst (n + 2)) ε hε
+  refine ⟨j, ?_⟩
+  rw [fracOutward_tail, fracOutward_tail, fracOutward_tail]
+  unfold overOnePlus at hj ⊢
+  generalize (1 + (j : Rat))⁻¹ = w at hj ⊢
+  have : 2 * l * (2 * (gammaConst (n + 1) * w)) + l * l * (2 * (gammaConst n * w)) + 2 * (gammaConst (n + 2) * w) =
+      2 * ((2 * l * gammaConst (n + 1) + l * l * gammaConst n + gammaConst (n + 2)) * w) := by grind
+  grind
+
+/-! ## The same bound on Γ at the half steps -/
+
+/-- 2λ · Γ((n + 2)/2) ≤ λ² · Γ((n + 1)/2) + Γ((n + 3)/2) for every fraction λ ≥ 0. -/
+theorem gamma_half_midpoint (n : Nat) {l : Rat} (hl : 0 ≤ l) :
+    scale (2 * l) (gammaAtFraction (n + 1) 1) ≤
+      add (scale (l * l) (gammaAtFraction n 1)) (gammaAtFraction (n + 2) 1) := by
+  have h := scale_le_scale_of_nonneg (show (0 : Rat) ≤ ((1 : Nat) : Rat) + 1 by decide +kernel) (yield_middle_moment_bound_by_completed_square n hl)
+  unfold gammaAtFraction
+  have e1 : scale (2 * l) (scale (((1 : Nat) : Rat) + 1) (fracOutward (n + 1) 1).toInfinity) ≈
+      scale (((1 : Nat) : Rat) + 1) (scale (2 * l) (fracOutward (n + 1) 1).toInfinity) := by bracket_ring_scaled
+  have e2 : scale (((1 : Nat) : Rat) + 1)
+      (add (scale (l * l) (fracOutward n 1).toInfinity) (fracOutward (n + 2) 1).toInfinity) ≈
+      add (scale (l * l) (scale (((1 : Nat) : Rat) + 1) (fracOutward n 1).toInfinity))
+        (scale (((1 : Nat) : Rat) + 1) (fracOutward (n + 2) 1).toInfinity) := by bracket_ring_scaled
+  exact le_trans e1.1 (le_trans h e2.1)
+
+/-- Γ(1) = 1, read at the half steps: Γ(2/2) is Γ(1/1). -/
+theorem gamma_half_at_one : gammaAtFraction 1 1 ≈ ofRat 1 :=
+  equal_trans (gamma_at_fraction_depends_only_on_fraction 0 0 1) (gamma_at_fraction_over_one_equal_factorial 0)
+
+/-- The half-step factor: Γ((m + 3)/2) = ((m + 1)/2) · Γ((m + 1)/2). -/
+theorem frac_half (m : Nat) : frac m 1 = ((m : Rat) + 1) * (1 / 2) := by
+  simp only [frac, overQ]; rw [show (((1 : Nat) : Rat) + 1)⁻¹ = 1 / 2 by decide +kernel]
+
+/-- **Γ at the odd half steps**: Γ(N + 1) = N!, walked up two half steps at a time from Γ(1) = 1. -/
+theorem gamma_half_odd : ∀ N : Nat, gammaAtFraction (2 * N + 1) 1 ≈ ofRat (fact N : Rat)
+  | 0 => gamma_half_at_one
+  | N + 1 => by
+    have h := gamma_at_fraction_plus_one_equal_fraction_times_gamma (2 * N + 1) 1
+    rw [show 2 * N + 1 + 1 + 1 = 2 * (N + 1) + 1 by omega] at h
+    refine equal_trans h (equal_trans (scale_congr_of_nonneg (frac_nonneg _ _) (gamma_half_odd N))
+      (equal_trans (scale_ofRat_equal _ _) ?_))
+    have e : frac (2 * N + 1) 1 * (fact N : Rat) = (fact (N + 1) : Rat) := by
+      rw [frac_half]; simp only [fact]; push_cast
+      generalize (fact N : Rat) = F; grind
+    rw [e]; exact equal_refl _
+
+/-- **Γ at the even half steps**: Γ(n + 1/2) = (the middle binomial share) · n! · Γ(1/2), walked up from Γ(1/2). -/
+theorem gamma_half_even : ∀ n : Nat,
+    gammaAtFraction (2 * n) 1 ≈ scale (middleShare n * (fact n : Rat)) (gammaAtFraction 0 1)
+  | 0 => by
+    have e : middleShare 0 * (fact 0 : Rat) = 1 := by simp only [middleShare, fact]; decide +kernel
+    rw [e]; exact equal_symm (scale_one_equal _)
+  | n + 1 => by
+    have h := gamma_at_fraction_plus_one_equal_fraction_times_gamma (2 * n) 1
+    rw [show 2 * n + 1 + 1 = 2 * (n + 1) by omega] at h
+    refine equal_trans h (equal_trans (scale_congr_of_nonneg (frac_nonneg _ _) (gamma_half_even n))
+      (equal_trans (scale_scale _ _ _) ?_))
+    have m := middleShare_succ_mul n
+    have e : frac (2 * n) 1 * (middleShare n * (fact n : Rat)) = middleShare (n + 1) * (fact (n + 1) : Rat) := by
+      rw [frac_half]; simp only [fact]; push_cast
+      generalize (fact n : Rat) = F
+      generalize middleShare (n + 1) = c' at m ⊢
+      generalize middleShare n = c at m ⊢
+      have m' := congrArg (· * (F * (1 / 2))) m
+      grind
+    rw [e]; exact equal_refl _
+
+/-! ## The squeeze on π -/
+
+theorem equal_scale_inv_scale {a : Rat} (ha : 0 < a) (X : Bracket) : X ≈ scale a⁻¹ (scale a X) := by
+  refine equal_symm (equal_trans (scale_scale _ _ _) ?_)
+  rw [show a⁻¹ * a = 1 from (Rat.mul_comm _ _).trans (Rat.mul_inv_cancel _ (by grind))]
+  exact scale_one_equal _
+
+theorem le_ofRat_of_scale_le {a b : Rat} {X : Bracket} (ha : 0 < a) (h : scale a X ≤ ofRat b) :
+    X ≤ ofRat (a⁻¹ * b) :=
+  le_trans (equal_scale_inv_scale ha X).1 (scale_le_ofRat (by have := Rat.inv_pos.mpr ha; grind) h)
+
+theorem ofRat_le_of_le_scale {a b : Rat} {X : Bracket} (ha : 0 < a) (h : ofRat b ≤ scale a X) :
+    ofRat (a⁻¹ * b) ≤ X :=
+  le_trans (ofRat_le_scale (by have := Rat.inv_pos.mpr ha; grind) h) (equal_scale_inv_scale ha X).2
+
+/-- w ≤ y once x · w = 1 and x · y ≥ 1, for w ≥ 0. -/
+theorem le_of_mul_eq_one_le {x w y : Rat} (hw : 0 ≤ w) (hx : x * w = 1) (h : 1 ≤ x * y) : w ≤ y := by
+  have m := yield_product_monotone_in_one_input .weak .second h hw
+  simp only [ProductInput.withFactor] at m
+  have : w * (x * y) = (x * w) * y := by grind
+  rw [this, hx] at m; grind
+
+/-- **π ≤ w(n)** when n = κ²: the bound at the middle of Γ(n), Γ(n + 1/2), Γ(n + 1) with λ = κ. -/
+theorem pi_le_wallisRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N : Rat) + 1) :
+    pi ≤ ofRat (wallisRatio (N + 1)) := by
+  have h2k : 0 ≤ 2 * k := by grind
+  have hkk : 0 ≤ k * k := GregoryAngle.sq_nonneg_q k
+  have hkpos : 0 < k := by
+    have : (0 : Rat) ≤ (N : Rat) := Rat.natCast_nonneg
+    by_cases h0 : k = 0
+    · subst h0; grind
+    · grind
+  have Y := gamma_half_midpoint (2 * N + 1) hk
+  rw [show 2 * N + 1 + 1 = 2 * (N + 1) by omega, show 2 * N + 1 + 2 = 2 * (N + 1) + 1 by omega] at Y
+  have L : scale (2 * k) (scale (middleShare (N + 1) * (fact (N + 1) : Rat)) (gammaAtFraction 0 1)) ≤
+      add (scale (k * k) (ofRat (fact N : Rat))) (ofRat (fact (N + 1) : Rat)) :=
+    le_trans (scale_congr_of_nonneg h2k (gamma_half_even (N + 1))).2
+      (le_trans Y (add_le_add (scale_le_scale_of_nonneg hkk (gamma_half_odd N).1) (gamma_half_odd (N + 1)).1))
+  have e1 : scale (2 * k) (scale (middleShare (N + 1) * (fact (N + 1) : Rat)) (gammaAtFraction 0 1)) ≈
+      scale (2 * k * (middleShare (N + 1) * (fact (N + 1) : Rat))) (gammaAtFraction 0 1) := scale_scale _ _ _
+  have e2 : add (scale (k * k) (ofRat (fact N : Rat))) (ofRat (fact (N + 1) : Rat)) ≈
+      ofRat (k * k * (fact N : Rat) + (fact (N + 1) : Rat)) := by bracket_ring_scaled
+  have hc := middleShare_pos (N + 1)
+  have hF := fact_cast_pos (N + 1)
+  have ha : 0 < 2 * k * (middleShare (N + 1) * (fact (N + 1) : Rat)) :=
+    Rat.mul_pos (by grind) (Rat.mul_pos hc hF)
+  have G := le_ofRat_of_scale_le ha (le_trans e1.2 (le_trans L e2.1))
+  generalize hr : (2 * k * (middleShare (N + 1) * (fact (N + 1) : Rat)))⁻¹ *
+    (k * k * (fact N : Rat) + (fact (N + 1) : Rat)) = r at G
+  have sq := bracket_mul_le_mul_of_nonneg gamma_half_nonneg gamma_half_nonneg G G
+  refine le_trans (gamma_half_squared_equal_pi).2 (le_trans sq (le_trans (mul_ofRat_equal r r).1 (ofRat_le_ofRat ?_)))
+  -- r · (k · middle share) = 1, so r² = 1/(n · middle share²) = w(n)
+  have rk : (k * middleShare (N + 1)) * r = 1 := by
+    rw [← hr]
+    have fs : (fact (N + 1) : Rat) = ((N : Rat) + 1) * (fact N : Rat) := by simp only [fact]; push_cast; rfl
+    rw [fs] at ha ⊢; rw [hsq]
+    generalize (fact N : Rat) = F at ha ⊢
+    generalize middleShare (N + 1) = c at ha ⊢
+    have i := Rat.mul_inv_cancel _ (show 2 * k * (c * (((N : Rat) + 1) * F)) ≠ 0 by grind)
+    generalize (2 * k * (c * (((N : Rat) + 1) * F)))⁻¹ = v at i ⊢
+    grind
+  have W := wallisRatio_mul_middle (N + 1) (by omega)
+  have one : ((N + 1 : Nat) : Rat) * middleShare (N + 1) * middleShare (N + 1) * (r * r) = 1 := by
+    have cN : ((N + 1 : Nat) : Rat) = k * k := by rw [hsq]; push_cast; rfl
+    rw [cN]
+    generalize middleShare (N + 1) = c at rk ⊢
+    have : k * k * c * c * (r * r) = (k * c * r) * (k * c * r) := by grind
+    rw [this, rk]; grind
+  rw [eq_of_mul_eq_one one W]; exact Rat.le_refl
+
+/-- **w(n) ≤ (1 + 1/κ) · π** when n = κ² and κ ≥ 1: the bound at the middle of Γ(n + 1/2), Γ(n + 1), Γ(n + 3/2)
+    with λ = κ. -/
+theorem wallisRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k = (N : Rat) + 1) :
+    ofRat (wallisRatio (N + 1)) ≤ scale (1 + k⁻¹) pi := by
+  have h2k : 0 ≤ 2 * k := by grind
+  have hkk : 0 ≤ k * k := GregoryAngle.sq_nonneg_q k
+  have Y := gamma_half_midpoint (2 * (N + 1)) (show 0 ≤ k by grind)
+  rw [show 2 * (N + 1) + 2 = 2 * (N + 2) by omega] at Y
+  have L : ofRat (2 * k * (fact (N + 1) : Rat)) ≤
+      add (scale (k * k) (scale (middleShare (N + 1) * (fact (N + 1) : Rat)) (gammaAtFraction 0 1)))
+        (scale (middleShare (N + 2) * (fact (N + 2) : Rat)) (gammaAtFraction 0 1)) :=
+    le_trans (ofRat_le_scale h2k (gamma_half_odd (N + 1)).2)
+      (le_trans Y (add_le_add (scale_le_scale_of_nonneg hkk (gamma_half_even (N + 1)).1) (gamma_half_even (N + 2)).1))
+  have e : add (scale (k * k) (scale (middleShare (N + 1) * (fact (N + 1) : Rat)) (gammaAtFraction 0 1)))
+        (scale (middleShare (N + 2) * (fact (N + 2) : Rat)) (gammaAtFraction 0 1)) ≈
+      scale (k * k * (middleShare (N + 1) * (fact (N + 1) : Rat)) + middleShare (N + 2) * (fact (N + 2) : Rat))
+        (gammaAtFraction 0 1) := by bracket_ring_scaled
+  -- the coefficient: (the middle share) · (N + 1)! · (2n + 1/2), n = N + 1
+  have m := middleShare_succ_mul (N + 1)
+  have fs : (fact (N + 2) : Rat) = ((N : Rat) + 2) * (fact (N + 1) : Rat) := by
+    simp only [fact]; push_cast; grind
+  have hc := middleShare_pos (N + 1)
+  have hF := fact_cast_pos (N + 1)
+  have ea : k * k * (middleShare (N + 1) * (fact (N + 1) : Rat)) + middleShare (N + 2) * (fact (N + 2) : Rat) =
+      middleShare (N + 1) * (fact (N + 1) : Rat) * (2 * ((N : Rat) + 1) + 1 / 2) := by
+    rw [fs, hsq]
+    have c2 : ((N + 1 : Nat) : Rat) = (N : Rat) + 1 := by push_cast; rfl
+    rw [c2] at m
+    generalize (fact (N + 1) : Rat) = F
+    generalize middleShare (N + 2) = c' at m ⊢
+    generalize middleShare (N + 1) = c at m ⊢
+    have m' := congrArg (· * (F * (1 / 2))) m
+    grind
+  rw [ea] at e
+  generalize hP : middleShare (N + 1) * (fact (N + 1) : Rat) = P at e hc hF L
+  have hP0 : 0 < P := by rw [← hP]; exact Rat.mul_pos hc hF
+  have hd : (0 : Rat) < 2 * ((N : Rat) + 1) + 1 / 2 := by have : (0 : Rat) ≤ (N : Rat) := Rat.natCast_nonneg; grind
+  have ha : 0 < P * (2 * ((N : Rat) + 1) + 1 / 2) := Rat.mul_pos hP0 hd
+  have G := ofRat_le_of_le_scale ha (le_trans L e.1)
+  generalize hr : (P * (2 * ((N : Rat) + 1) + 1 / 2))⁻¹ * (2 * k * (fact (N + 1) : Rat)) = r at G
+  have hr0 : 0 ≤ r := by
+    rw [← hr]
+    exact yield_product_keeps_sign_above_zero .weak (by have := Rat.inv_pos.mpr ha; grind)
+      (yield_product_keeps_sign_above_zero .weak h2k (by grind))
+  have sq := le_trans (ofRat_mul_le hr0 hr0 G G) (gamma_half_squared_equal_pi).1
+  have ht : 0 ≤ 1 + k⁻¹ := by have := Rat.inv_pos.mpr (show (0 : Rat) < k by grind); grind
+  refine le_trans (ofRat_le_ofRat ?_) (ofRat_le_scale ht sq)
+  -- w(n) ≤ (1 + 1/κ) · r²: with n = κ², this is (2n + 1/2)² ≤ 4n(n + κ)
+  have W := wallisRatio_mul_middle (N + 1) (by omega)
+  have cN : ((N + 1 : Nat) : Rat) = k * k := by rw [hsq]; push_cast; rfl
+  rw [cN] at W
+  have hw0 : 0 ≤ wallisRatio (N + 1) := Rat.le_of_lt (wallisRatio_pos N)
+  refine le_of_mul_eq_one_le hw0 W ?_
+  -- r · (P · (2n + 1/2)) = 2κ · (N + 1)!, and P = (the middle share) · (N + 1)!
+  have ri : r * (P * (2 * ((N : Rat) + 1) + 1 / 2)) = 2 * k * (fact (N + 1) : Rat) := by
+    rw [← hr]
+    have i := Rat.mul_inv_cancel _ (show P * (2 * ((N : Rat) + 1) + 1 / 2) ≠ 0 by grind)
+    generalize (P * (2 * ((N : Rat) + 1) + 1 / 2))⁻¹ = v at i ⊢
+    grind
+  have kk : k * k⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
+  rw [← hP] at ri
+  rw [← hsq] at ri
+  generalize (fact (N + 1) : Rat) = F at ri hF
+  generalize middleShare (N + 1) = c at ri hc W ⊢
+  generalize k⁻¹ = ki at kk ⊢
+  -- r · c · (2κ² + 1/2) = 2κ, so (k c r)² · (1 + 1/κ) = 4κ²(κ² + κ)/(2κ² + 1/2)² ≥ 1
+  have rc : r * c * (2 * (k * k) + 1 / 2) = 2 * k := by
+    have : r * (c * F * (2 * (k * k) + 1 / 2)) = (r * c * (2 * (k * k) + 1 / 2)) * F := by grind
+    rw [this] at ri
+    have hFi := Rat.mul_inv_cancel _ (show F ≠ 0 by grind)
+    have := congrArg (· * F⁻¹) ri
+    generalize F⁻¹ = Fi at this hFi
+    grind
+  generalize hq : r * c = q at rc ⊢
+  have goal : k * k * c * c * ((1 + ki) * (r * r)) = (q * q) * (k * k + k) := by
+    rw [← hq]
+    have : k * k * ki = k := by rw [Rat.mul_assoc, kk, Rat.mul_one]
+    grind
+  rw [goal]
+  -- q · (2κ² + 1/2) = 2κ, so q² (κ² + κ) ≥ 1 ⇔ (2κ² + 1/2)² ≤ 4κ²(κ² + κ)
+  have k2 : 1 ≤ k * k := by
+    have := yield_product_monotone_in_one_input .weak .second hk (show (0 : Rat) ≤ k by grind)
+    simp only [ProductInput.withFactor] at this; grind
+  have k3 : k * k ≤ k * k * k := by
+    have := yield_product_monotone_in_one_input .weak .second hk (show (0 : Rat) ≤ k * k by grind)
+    simp only [ProductInput.withFactor] at this; grind
+  have poly : (2 * (k * k) + 1 / 2) * (2 * (k * k) + 1 / 2) ≤ 4 * (k * k) * (k * k + k) := by
+    have : 4 * (k * k) * (k * k + k) = 4 * (k * k) * (k * k) + 4 * (k * k * k) := by grind
+    rw [this]; grind
+  have hD : 0 ≤ (2 * (k * k) + 1 / 2) * (2 * (k * k) + 1 / 2) := GregoryAngle.sq_nonneg_q _
+  have hqq : 0 ≤ q * q := GregoryAngle.sq_nonneg_q q
+  have m1 := yield_product_monotone_in_one_input .weak .second poly hqq
+  simp only [ProductInput.withFactor] at m1
+  have sqe : q * q * ((2 * (k * k) + 1 / 2) * (2 * (k * k) + 1 / 2)) = 4 * (k * k) := by
+    have : q * q * ((2 * (k * k) + 1 / 2) * (2 * (k * k) + 1 / 2)) =
+        (q * (2 * (k * k) + 1 / 2)) * (q * (2 * (k * k) + 1 / 2)) := by grind
+    rw [this, show q * (2 * (k * k) + 1 / 2) = 2 * k by rw [← rc]]
+    grind
+  rw [sqe] at m1
+  -- 4κ² ≤ q² · 4κ²(κ² + κ), so 1 ≤ q²(κ² + κ)
+  have h4 : 0 < 4 * (k * k) := by grind
+  have := Rat.mul_inv_cancel _ (show 4 * (k * k) ≠ 0 by grind)
+  have m2 := yield_product_monotone_in_one_input .weak .second m1 (Rat.le_of_lt (Rat.inv_pos.mpr h4))
+  simp only [ProductInput.withFactor] at m2
+  generalize (4 * (k * k))⁻¹ = v at this m2
+  have : v * (q * q * (4 * (k * k) * (k * k + k))) = (4 * (k * k) * v) * (q * q * (k * k + k)) := by grind
+  grind
+
+/-! ## e^(2C) = 2π through Γ at the half steps -/
+
+/-- **e^(2C) = 2π through Γ at the half steps**, so C = log √(2π): the squeeze on π at n = (k + 1)², handed to the
+    shared end on page 9.2.5.4.43. -/
+theorem exp_of_twice_stirling_constant_equal_two_pi_through_half_gamma :
+    expOfNumber (scale 2 stirlingConstant) ≈ scale 2 pi := by
+  have cast : ∀ k : Nat, ((k : Rat) + 1) * ((k : Rat) + 1) = ((k * k + 2 * k : Nat) : Rat) + 1 := fun k => by
+    push_cast; grind
+  have hk1 : ∀ k : Nat, (1 : Rat) ≤ (k : Rat) + 1 := fun k => by have : (0 : Rat) ≤ (k : Rat) := Rat.natCast_nonneg; grind
+  refine exp_of_twice_stirling_constant_equal_two_pi (fun k => k * k + 2 * k + 1) (fun k => by grind)
+    (fun k => pi_le_wallisRatio (k * k + 2 * k) (by have := hk1 k; grind) (cast k))
+    (fun k => wallisRatio_le (k * k + 2 * k) (hk1 k) (cast k))
+
+end Moves.Limits.GammaHalfSteps
