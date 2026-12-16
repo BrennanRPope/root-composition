@@ -6426,6 +6426,24 @@ FusedAlgebra.Topics.Lean_7_4_3__HatPrimes	CircleOp.HatPrimes.period_13
 FusedAlgebra.Topics.Lean_7_4_3__HatPrimes	CircleOp.HatPrimes.period_7	
 FusedAlgebra.Topics.Lean_7_4_3__HatPrimes	CircleOp.HatPrimes.refl_first	
 FusedAlgebra.Topics.Lean_7_4_3__HatPrimes	CircleOp.HatPrimes.union_rule	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial	WholeNumberDial.composition_mod_dial_eq_sum_mod_dial	propext
+FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial	WholeNumberDial.composition_of_nonzero_ge	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial	WholeNumberDial.divides_on_dial_of_slope_dvd	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial	WholeNumberDial.eq_of_slope_eq	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial	WholeNumberDial.every_irreducible_is_prime_on_dial_iff_le_two	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial	WholeNumberDial.fermat_quotient_composes_on_dial	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial	WholeNumberDial.fermat_quotient_mod_eq_sum_mod	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial	WholeNumberDial.hilbert_example_on_dial_four	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial	WholeNumberDial.irreducible_is_prime_of_slopes_closed	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial	WholeNumberDial.irreducible_is_prime_on_dial_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial	WholeNumberDial.irreducible_not_prime_on_dial	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial	WholeNumberDial.irreducible_of_lt	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial	WholeNumberDial.not_divides_on_dial_witness	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial	WholeNumberDial.self_composition_on_dial_two	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial	WholeNumberDial.slope_of_composition_mod_dial_squared_eq_slope_of_sum	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial	WholeNumberDial.slope_square_on_dial_two	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial	WholeNumberDial.slopes_closed_under_divisors_iff	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial	WholeNumberDial.two_splittings_on_dial	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.S2_rows_bell	propext, Classical.choice
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.alternating_corners	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_7_5_1__Combinatorics	Combinatorics.arrangements	

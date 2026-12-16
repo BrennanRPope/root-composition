@@ -20,7 +20,7 @@ Rigor says how sure we are; importance says how much a row matters (Brennan, Dec
 |---|---|---|---|---|---|
 | C26 | open | result | Open: shifting a non-spinning black hole's source along its axis by i·a (the Newman–Janis shift) gives Kerr in the … | Base 3 if it holds: it would explain why the Newman–Janis shift works, a puzzle in gravity, from i being a dial setting. | Open: the page says the operation does not explain it yet. |
 
-By importance: 8 at 0 (foundation), 29 at 1 (restates), 104 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 101 scores hinge on open work; each says how in its entry below.
+By importance: 8 at 0 (foundation), 29 at 1 (restates), 104 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 102 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -59,7 +59,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 |---|---|---|---|---|---|---|
 | C01 | theorem | 0 | ready | known | The operation a ∘ₖ b = a + b + k·ab is commutative and associative, with 0 as its identity, over any commutative ring … | – |
 | C02 | theorem | 0 | ready | known | The lift turns the operation into multiplication: 1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b). | C01 |
-| C03 | theorem | 0 | ready | known | At k = 0 the operation is plain addition, and for every k, k·(a ∘ₖ b) = (k·a) ∘₁ (k·b), so every nonzero dial is the … | C01 |
+| C03 | theorem | 0 | ready | known | At k = 0 the operation is plain addition, and for every k, k·(a ∘ₖ b) = (k·a) ∘₁ (k·b), so wherever k can be divided … | C01 |
 | C04 | theorem | 0 | ready | known | Over a field with k ≠ 0, the wall −1/k absorbs everything (a ∘ₖ (−1/k) = −1/k); at k = 1 the wall −1 has no way back, … | C01, C02 |
 | C05 | theorem | 0 | ready | known | The element a on dial k is the line y = mx + b with slope m = 1 + k·a and intercept b = a; composing two such lines … | C01, C02, C04 |
 | C06 | theorem | 0 | ready | known | Two lines on dials k₁ and k₂ give composites whose intercepts differ by a·b·(k₁ − k₂) in the two orders, so for … | C05 |
@@ -473,11 +473,11 @@ The lift turns the operation into multiplication: 1 + k·(a ∘ₖ b) = (1 + k·
 
 ### C03 · theorem · known
 
-At k = 0 the operation is plain addition, and for every k, k·(a ∘ₖ b) = (k·a) ∘₁ (k·b), so every nonzero dial is the operation at k = 1 in other units.
+At k = 0 the operation is plain addition, and for every k, k·(a ∘ₖ b) = (k·a) ∘₁ (k·b), so wherever k can be divided by every nonzero dial is the operation at k = 1 in other units; over whole numbers it can't be undone and the dial carries content (unique splitting only at k = 0, 1, 2).
 
 - **Page:** [0.1.1-S](../topics/0__trunk/0_1_1__axioms/README.md) Mult-add as an axiom: what follows (write-up ready)
-- **Lean:** `CircleOp.circK_weight_zero`, `CircleOp.circK_scale`
-- **Importance 0 (foundation):** Foundation: every nonzero dial is the operation at k = 1 in other units.
+- **Lean:** `CircleOp.circK_weight_zero`, `CircleOp.circK_scale`, `WholeNumberDial.every_irreducible_is_prime_on_dial_iff_le_two`
+- **Importance 0 (foundation):** Foundation: wherever k can be divided by *Hinges on:*  every nonzero dial is the operation at k = 1 in other units.
 - **Uses:** C01
 - **Sources and notes:** Rescaling of formal group laws; one curved and one flat one-parameter subgroup of the ax + b group
 

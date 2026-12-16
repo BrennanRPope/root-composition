@@ -331,3 +331,4 @@ import FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe
 import FusedAlgebra.Topics.Lean_0_4_4_6__Tropical
 import FusedAlgebra.Topics.Lean_7_4_2_1__TateDifferential
 import FusedAlgebra.Topics.Lean_7_4_2_1__TateFormalLogarithm
+import FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial

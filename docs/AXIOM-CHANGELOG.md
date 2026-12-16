@@ -15,6 +15,27 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-16 · narrowed in wording: core result C03 holds wherever k can be divided by
+
+- **What changed:** wording only; no axiom or core result was added, dropped or reflagged. C03 (section 2.1, "one
+  curved dial and one flat one, up to scale") now says the rescaling k·(a ∘ₖ b) = (k·a) ∘₁ (k·b) makes every nonzero
+  dial the same up to units *wherever k can be divided by*, and that over whole numbers it can't be undone: there
+  splitting into unsplittable pieces is unique only on dials 0, 1 and 2 (new page 7.4.5, Lean
+  `WholeNumberDial.every_irreducible_is_prime_on_dial_iff_le_two`, added to C03's Lean column). The same condition
+  was added to README's scope line and its "Said plainly" paragraph.
+- **Why:** Brennan, Dec 16, 2026: "Start on item 1", the first recommendation of the generalist review that morning
+  (a whole-number dial page and Lean file); the review's point was that the old sentence holds only where k is
+  invertible. The C03 and README wording came with that item in the coordinator's brief.
+- **What it fixed:** C03 no longer reads as true over the whole numbers, where it isn't (dial 4 has Hilbert's
+  441 = 9·49 = 21·21 and dial 1 has unique factorisation).
+- **What it broke or put at risk:** none known yet. The Lean behind C03 is unchanged; the new file adds theorems and
+  changes none. Pages that say "every dial is the same up to units" without the condition may still exist
+  (not swept).
+- **Pages and claims affected:** C03; README.md; AXIOMS.md 2.1; new page 7.4.5.
+- **Commit:** on branch `claude/project-thread-kztt7d` (the commit that adds page 7.4.5).
+
+---
+
 ### 2026-12-16 · corrected: core result 2.10 is partly derived, not derived
 
 - **What changed:** wording only; no axiom or core result was added, dropped or reflagged. Core result 2.10 (two cells

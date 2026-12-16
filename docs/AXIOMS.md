@@ -337,7 +337,7 @@ section 3 the numerical ones; the sort is logged in [AXIOM-CHANGELOG.md](AXIOM-C
 
 The operation has identity 0 and is commutative and associative over commuting values (`CircleOp.circK_comm`, `circK_assoc`, `circK_zero`), and the lift 1 + k·a turns it into plain multiplication: 1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b) (`CircleOp.circK_lift`). Nearly everything below goes through the lift. Page: [0.1](../topics/0__trunk/).
 
-- **One curved dial and one flat one, up to scale** (C03 · Lean): `circK_weight_zero`, `circK_scale`. Page: 0.1.
+- **One curved dial and one flat one, up to scale, wherever k can be divided by** (C03 · Lean): `circK_weight_zero`, `circK_scale`. Page: 0.1. Over whole numbers the rescaling can't be undone and the dials differ: splitting is unique only on dials 0, 1 and 2 (`WholeNumberDial.every_irreducible_is_prime_on_dial_iff_le_two`, page [7.4.5](../topics/7__pure-math/7_4_5__whole-number-dial/README.md)).
 - **The wall −1/k absorbs everything** (C04 · Lean): `circK_wall`, `no_circInv_at_wall`. Page: 0.1. Heading 2.6 reads the wall as light speed.
 - **Strains compose by the operation (stretch ratios multiply)** (4.4.29.16 · Lean): `Springs.stretches_compose`. Page: 4.4.29.16.
 - **The jet: rates on one step combine by the operation** (C33 · Lean): `JetSolver.sample_hom`. Page: 7.2.9.
