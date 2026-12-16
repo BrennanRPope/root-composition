@@ -55,6 +55,6 @@ def total(p,s,c=0.0):
   return tot+rest,tru+rest,worst,rest,phase
 if __name__=='__main__':
   print('Skeleton on the exact steepest path, worst over 24 s (stretch majorant: 1 backward, 1 + sqrt(1+1/q) sigma forward):')
-  for p,c in ((4,0),(4,1),(5,0),(8,0),(20,0),(100,0),(1000,0)):
+  for p,c in ((2.2,0),(2.5,0),(3,0),(3,0.9),(3.5,0),(4,0),(4,1),(5,0),(8,0),(20,0),(100,0),(1000,0)):
     w=max((total(p,s,c)+(s,)) for s in np.geomspace(0.05,6*np.sqrt(p)+30,24))
     print('  p=%-5g a=p-%g  total %.3f  (true stretch %.3f; max j/majorant %.3f; flat leg %.2g; path check %.1e) at s=%.3g'%(p,c,*w))

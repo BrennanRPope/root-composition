@@ -20,7 +20,7 @@ are checked numerically; each still has hand steps open (see the survey page). N
 
 | Bound, in plain words | Likely rests on | In moves? |
 |---|---|---|
-| The peak: the integrand's high point, times the width of its bump, is at most the full size. | Stirling's formula with an explicit remainder (Robbins, 1955) | **started** Dec 15: Robbins' step ([9.2.5.4.41](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_41__stirling-step/README.md)) and Stirling with remainder ([9.2.5.4.42](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_42__stirling-remainder/README.md)); C = log √(2π) is next (ladder below) |
+| The peak: the integrand's high point, times the width of its bump, is at most the full size. | **Proved on paper Dec 16, 2026** ([2.2.5](../topics/2__shapes/2_2_5__shape-dial-survey/README.md), B1): the gap is exactly a sum of Stirling remainders (Binet's function μ), and it splits into two areas that are each ≥ 0, by Binet's formula (positive kernel), the partial fractions of coth and Pólya's criterion (a falling, convex curve has a cosine area ≥ 0). Robbins' whole-number bound is not enough: the peak needs Γ at complex points | no: needs rungs 10 to 12 below; the constant C = log √(2π) (rung 4) is used |
 | Stretch backward: along the exact steepest path the step length is at most 1. | Steepest-descent path bounds (Olver, *Asymptotics and Special Functions*, ch. 4; Boyd, 1994) | no |
 | Stretch forward: the step length is at most 1 + √(1 + 1/q)·σ. | Same as above | no |
 | Tails: the far ends add at most e^(−x), because log(1 + x) ≤ x. | The tangent line of log (concavity) | **yes** at fractions, Dec 12: log(1 + x) ≤ x and 1 + x ≤ eˣ for the numbers themselves ([9.2.5.4.1](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_1__exp-log-cos/README.md)); the sum of the far ends still needs integrals |
@@ -53,6 +53,7 @@ are checked numerically; each still has hand steps open (see the survey page). N
   ([9.2.5.4.14](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_14__integral/README.md) to 9.2.5.4.17), Γ(s) for every number s
   ([9.2.5.4.33](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_33__gamma-of-number/README.md)), Γ(s + 1) = s·Γ(s) (9.2.5.4.34), swapping the order of two
   areas (9.2.5.4.38) and Γ(1/2) = √π ([9.2.5.4.40](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_40__root-of-number/README.md)).
+- **Γ at complex points** (Dec 16, 2026). The peak bound is proved on paper, but it compares Γ at 1 + is and a + is with Stirling's main terms, so it needs Γ off the real line (or its size as an infinite product); the language has Γ only at numbers above zero.
 - **The steepest path itself** is defined by an equation with exp in it; without exp the path is not a thing the
   language can name.
 
@@ -72,7 +73,10 @@ then let's work on [that]. I want to work our way fundamental to more complex st
 | 6 | Beta moments, B(a, b) = Γ(a)Γ(b)/Γ(a + b) | Γ, swapping order, substitution | open |
 | 7 | Watson's lemma with its error; the far ends' sums | rungs 0 and 6, areas out to infinity | open |
 | 8 | The steepest path as an object, and its step bounds | exp and log of a number on a path | open |
-| 9 | The peak bound, then Lee–Yang in moves | rungs 3 to 8 | open |
+| 9 | The peak bound, then Lee–Yang in moves | rungs 3 to 8, and 10 to 12 for the peak | open; the peak bound is proved on paper (Dec 16, 2026) |
+| 10 | Γ at complex points, z = x + is with x > 0 (or its size as a product, \|Γ(x + is)\|² = Γ(x)²·Π (1 + s²/(x + n)²)⁻¹), and Binet's formula μ(z) = ∫ k(t) e^(−zt) dt | Γ, areas, cos and sin at numbers | open (added Dec 16, 2026: the peak needs it) |
+| 11 | The partial fractions of the Binet kernel, k(t) = Σ 2/(t² + (2πn)²) (Euler's partial fractions of coth) | rung 0, sums of areas | open (added Dec 16, 2026) |
+| 12 | Pólya's criterion: a falling, convex curve has a cosine area ≥ 0 (by parts twice) | areas by parts, cos | open (added Dec 16, 2026) |
 
 ## Known vs new
 

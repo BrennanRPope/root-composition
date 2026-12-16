@@ -6,7 +6,7 @@
 
 **Labels (Dec 15, 2026, Brennan: "take that same claim idea and put it on the proofs").** Each row is a proof of one claim, in the [data model](data-model/README.md). **Route**: *known*, the textbook proof; *reframing*, the proof runs through the operation (the dial, the lift, the cube, lines y = mx + b) or is written in moves; *unsure*, only a literature search could say; *new* is given only after one. **Scope**: *general*, a whole family; *special case*, one case of a bigger theorem; *value*, one number or finite check. Labels were first set by reading each row's statement and Lean names (Dec 15, 2026), not by a literature search. Every word is defined in [terms.tsv](terms.tsv).
 
-**Counts.** 722 rows: 616 places in core Lean or on pages, 106 Mathlib ports; 102 rows written in moves; 84 results proved in more than one place. By route: 399 known, 321 reframing, 2 unsure. By scope: 508 general, 163 special case, 51 value. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Counts.** 723 rows: 617 places in core Lean or on pages, 106 Mathlib ports; 102 rows written in moves; 84 results proved in more than one place. By route: 399 known, 321 reframing, 3 unsure. By scope: 509 general, 163 special case, 51 value. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
 ## Rules versions
 
@@ -411,6 +411,7 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | P0159 | Standard affine charts cover projective space | Three charts cover P²; transitions satisfy the cocycle condition | known | special case | [Lean_2_1_1__ProjectivePlane.lean](../topics/2__shapes/2_1_1__tesseract/Lean_2_1_1__ProjectivePlane.lean) | `chart_injective`, `chart_cover`, `chart_trans`, `trans_cocycle` |  | yes |
 | P0160 | Standard affine charts cover projective space | Two charts cover P¹ and four cover P¹ × P¹; cocycle conditions | known | special case | [Lean_2_1_1__ToricCharts.lean](../topics/2__shapes/2_1_1__tesseract/Lean_2_1_1__ToricCharts.lean) | `chart1_cover`, `chart2_cover`, `trans1_cocycle`, `trans2_cocycle` |  | yes |
 | P0161 | Taylor's theorem (remainder bound) | If \|g^(n+1)\| ≤ M on [x₀, x₀+h], g is within the Taylor polynomial bound (Mathlib) | known | general | [LeeYangNearZone.lean](../topics/2__shapes/2_2_5__shape-dial-survey/lean/LeeYangNearZone.lean) | `taylor_cell` |  | yes |
+| P0723 | Peak bound for B(1 + is, a) (Lee–Yang B1) | For every a > 1 and real s, e^(Re h(u*))·√(2π/K) ≤ \|Γ(a)Γ(1 + is)/Γ(1 + a + is)\|: the gap is exactly μ(a − 1) + Re μ(1 + is) − Re μ(a + is) (μ Binet’s function), split into two areas that are each ≥ 0 (positive kernel; Pólya’s criterion with the partial fractions of coth) | unsure | general | [2_2_5__shape-dial-survey](../topics/2__shapes/2_2_5__shape-dial-survey/README.md) |  |  |  |
 
 ### 3 Quantum
 

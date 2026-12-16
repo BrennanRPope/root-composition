@@ -1,4 +1,9 @@
 Skeleton on the exact steepest path, worst over 24 s (stretch majorant: 1 backward, 1 + sqrt(1+1/q) sigma forward):
+  p=2.2   a=p-0  total 6.200  (true stretch 6.199; max j/majorant 1.000; flat leg 6.2; path check 3.4e-11) at s=38.9
+  p=2.5   a=p-0  total 1.429  (true stretch 0.964; max j/majorant 1.000; flat leg 0.27; path check 5.6e-11) at s=2.9
+  p=3     a=p-0  total 0.962  (true stretch 0.588; max j/majorant 1.000; flat leg 0.067; path check 3.5e-11) at s=2.2
+  p=3     a=p-0.9  total 0.595  (true stretch 0.401; max j/majorant 1.000; flat leg 0.054; path check 1.0e-10) at s=2.2
+  p=3.5   a=p-0  total 0.763  (true stretch 0.446; max j/majorant 1.000; flat leg 0.038; path check 2.3e-11) at s=2.22
   p=4     a=p-0  total 0.631  (true stretch 0.357; max j/majorant 1.000; flat leg 0.022; path check 1.6e-11) at s=2.25
   p=4     a=p-1  total 0.441  (true stretch 0.263; max j/majorant 1.000; flat leg 0.018; path check 3.5e-11) at s=2.25
   p=5     a=p-0  total 0.466  (true stretch 0.253; max j/majorant 1.000; flat leg 0.0081; path check 9.5e-12) at s=2.29
