@@ -103,7 +103,10 @@ bash lean-library/build.sh                     # needs Lean, see docs/SETUP.md
 
 **Before you push,** run `python3 tools/precheck.py`. It rebuilds every generated file (the tree, CLAIMS.md, the
 claims map and open tasks, the coverage map) and runs the framework checks, so CI doesn't go red over a file you
-forgot. Add `--lean` if you changed the Lean library, or `--check` to change nothing and only report.
+forgot. Add `--lean` if you changed the Lean library, or `--check` to change nothing and only report. Run it after
+your last change, since CI only sees a push once it is on main, and push when it ends "All steps passed". `--fast`
+leaves out the framework checks and takes seconds. A framework check that fails only because a Python library is
+missing on your machine is reported as skipped; CI installs the libraries and runs it.
 
 ## Design principles
 

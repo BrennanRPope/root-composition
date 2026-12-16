@@ -152,6 +152,7 @@ lake exe cache get && lake build && lake env lean Check.lean
 | a check script or what it prints | `python3 tools/run_checks.py <path>` | its saved `*_output.txt`, and the folder's `SHA256SUMS` if it has one |
 | a Lean file in the library | `bash lean-library/build.sh`, then the three checks in step 3 | `lean-library/theorems.tsv` (copy of `build/theorems.tsv`), `lean-library/THEOREMS.md`, `ASSUMPTIONS.md`, `assumptions.csv` |
 | any file in a folder with a `SHA256SUMS` | `cd <folder> && sha256sum -c SHA256SUMS` | the updated `SHA256SUMS` |
+| anything, as the last step before a push to main | `python3 tools/precheck.py` (`--fast` for the generated files and figures only, in seconds) | whatever it changes; push when it ends "All steps passed" |
 
 To regenerate the theorem list and the ledger after a library change:
 

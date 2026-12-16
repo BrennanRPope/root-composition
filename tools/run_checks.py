@@ -22,6 +22,7 @@ only when named by path. --shard K/N runs every N-th script starting at the K-th
 quick run across N jobs with nothing left out.
 A script listed in tools/checks_needing_packages.txt with a Python module CI does not install is
 reported as SKIP (not a failure) while that module can't be imported; it runs as soon as it can.
+It exits 1 when a check fails and 3 when every failure is a missing Python module (CI treats both as red).
 A check line listed in tools/checks_known_stale.txt (it tests a snapshot of a file that a later round
 changed, such as an older theorem count in a topic's Lean file) is reported as STALE, not counted as a
 failure, and lowers the saved pass count by one. Every other line still has to pass.
@@ -287,14 +288,18 @@ def main():
     later = [s for s in scripts if s.resolve() in alone]
     results = []
     missing = {}
+    missing_only = []  # failed scripts whose only trouble is a missing module
 
     def report(script, ok, note, dt):
         rel = script.relative_to(ROOT)
         print(f"{'PASS' if ok else 'FAIL'}  {rel}  ({dt:.0f}s)  {note}", flush=True)
         results.append(ok)
         if not ok:
-            for mod in re.findall(r"No module named '([A-Za-z0-9_]+)", note):
+            mods = re.findall(r"No module named '([A-Za-z0-9_]+)", note)
+            for mod in mods:
                 missing[mod] = missing.get(mod, 0) + 1
+            if mods:
+                missing_only.append(script)
 
     with cf.ThreadPoolExecutor(a.jobs) as ex:
         for r in ex.map(run, pooled):
@@ -310,7 +315,9 @@ def main():
         print(f"{sum(missing.values())} of the failures are a missing Python module ({names}), not a failed check. "
               "Install the check libraries with: python3 -m pip install -r tools/requirements-checks.txt "
               "(see docs/SETUP.md).")
-    sys.exit(1 if bad else 0)
+    # Exit 3 when every failure is a missing library: still a failure (CI installs them), but precheck.py can tell
+    # "this machine lacks a library" apart from "a check broke" and say so instead of turning red.
+    sys.exit(0 if not bad else 3 if len(missing_only) == bad else 1)
 
 
 if __name__ == "__main__":

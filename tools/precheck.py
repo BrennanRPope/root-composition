@@ -9,6 +9,15 @@ assumptions ledger), and forgetting one turns CI red. This runs them all in the 
     python3 tools/precheck.py           # regenerate, then the framework checks (no Lean needed)
     python3 tools/precheck.py --lean    # also build the Lean library and refresh the theorem list
     python3 tools/precheck.py --check   # change nothing; fail on anything stale, like CI does
+    python3 tools/precheck.py --fast    # without the framework checks: the generated files and figures (seconds)
+
+Run it after your last change and before every push to main, and push only when it ends "All steps passed".
+CI checks a push only once it has landed on main: on Dec 15 and 16, 2026 main went red six times because new
+figures were pushed in full colour after the last precheck run (the figure step here would have shrunk them).
+
+If the framework checks fail only because a Python library is missing on this machine (a fresh session often
+lacks scipy, sympy or mpmath), that is reported as skipped, not as a failure: CI installs the libraries and runs
+them. Any other failure still fails.
 
 The framework checks need the check libraries first (docs/SETUP.md):
     python3 -m pip install -r tools/requirements-checks.txt
@@ -36,6 +45,7 @@ def run(label, cmd, cwd=ROOT):
 def main():
     check = "--check" in sys.argv
     lean = "--lean" in sys.argv
+    fast = "--fast" in sys.argv
     flag = ["--check"] if check else []
     ok = True
     if lean:
@@ -60,11 +70,22 @@ def main():
     ok &= run("Cached values (CACHED-VALUES.md)", [PY, "tools/cached_values.py"] + flag)
     ok &= run("Hand-run checks' saved outputs (saved_outputs.tsv)", [PY, "tools/saved_outputs.py"] + flag)
     ok &= run("Figures saved small (figures_full_colour.txt)", [PY, "tools/shrink_figures.py"] + flag)
-    ok &= run("Framework checks", [PY, "tools/run_checks.py", "--framework", "--jobs", "4"])
+    skipped = ""
+    if not fast:
+        print("\n== Framework checks\n   $ " + " ".join([PY, "tools/run_checks.py", "--framework", "--jobs", "4"]), flush=True)
+        r = subprocess.run([PY, "tools/run_checks.py", "--framework", "--jobs", "4"], cwd=ROOT)
+        if r.returncode == 3:
+            skipped = ("\nSkipped here: the framework checks that need a Python library this machine lacks "
+                       "(listed above). CI installs them and runs them.")
+        elif r.returncode:
+            print(f"!! Framework checks failed (exit {r.returncode})")
+            ok = False
     if not check:
         r = subprocess.run(["git", "status", "--short"], cwd=ROOT, capture_output=True, text=True)
         if r.stdout.strip():
             print("\nFiles changed or added (commit the generated ones with your change):\n" + r.stdout)
+    if skipped:
+        print(skipped)
     print("\nAll steps passed." if ok else "\nSome steps failed; see the !! lines above.")
     sys.exit(0 if ok else 1)
 
