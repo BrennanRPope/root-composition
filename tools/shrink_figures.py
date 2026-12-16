@@ -77,8 +77,14 @@ def shrink_bytes(data):
 
 
 def tracked(pattern):
-    r = subprocess.run(["git", "ls-files", "-z", pattern], cwd=ROOT, capture_output=True, check=True)
-    return [ROOT / p for p in r.stdout.decode().split("\0") if p]
+    """Files git tracks, and new files not yet added (unless .gitignore leaves them out).
+
+    New files count too: a figure made after the last commit is not tracked until `git add`, and when only
+    tracked files were read, running this before `git add` left the new figures full colour, which then
+    turned main red once they were committed (six CI runs on Dec 15 and 16, 2026)."""
+    r = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", pattern],
+                       cwd=ROOT, capture_output=True, check=True)
+    return sorted({ROOT / p for p in r.stdout.decode().split("\0") if p and (ROOT / p).is_file()})
 
 
 def do_file(path):
