@@ -49,6 +49,10 @@ What is parked, and why:
 - **The Yang–Mills reading** ([6.3](../topics/6__big-problems/6_3__yang-mills-gap/README.md)): the Lean there proves Casimir
   arithmetic, and nothing in it bears on the mass gap itself. This list has no entry of its own to tag.
 
+Every parked lead, with all its pages, Lean files and claims, where it stood and what brings it back, is kept in one
+place: [PARKED-LEADS.md](PARKED-LEADS.md). It also lists the nearby leads that nothing on record parks, for Brennan to
+decide.
+
 Still going: the dark-energy question (the entry "The dial as a rolling dark-energy field" below), the Lee–Yang result
 read for magnets (part of the Lee–Yang paper), and [Reality Check](REALITY-CHECK.md) as a tool for screening theories.
 
