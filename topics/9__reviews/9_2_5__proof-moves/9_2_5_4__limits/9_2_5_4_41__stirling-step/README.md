@@ -61,7 +61,7 @@ rising, so d(n) settles on a number C with C + 1/(12n + 1) < d(n) < C + 1/(12n);
   1/(12n + 1) < log n! − (n + ½)·log n + n − log √(2π) < 1/(12n) (H. Robbins, "A remark on Stirling's formula",
   *Amer. Math. Monthly* 62 (1955) 26–29). Mathlib: `Stirling.log_stirlingSeq_diff_le_geo_sum`,
   `geom_sum_Ico_le_of_lt_one`.
-- **Reframed (ours):** the step proved on brackets of fractions in core Lean, with no real numbers. Not new math.
+- **Reframed (ours):** the step proved on brackets of fractions in core Lean, with no real-number type. Not new math.
 
 ## Files
 

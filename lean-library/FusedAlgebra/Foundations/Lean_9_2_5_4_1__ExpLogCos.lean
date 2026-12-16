@@ -20,7 +20,7 @@
 
   Known math: the Taylor series of exp, log(1 + x) and cos, the ratio test, Leibniz's alternating series estimate.
   Mathlib: `Real.exp`, `Real.log`, `Real.cos`, `Real.add_one_le_exp`, `Real.log_le_sub_one_of_pos`,
-  `Real.cos_bound`. Ours: each function as brackets of fractions in core Lean, with no real numbers underneath.
+  `Real.cos_bound`. Ours: each function as brackets of fractions in core Lean, with no real-number type underneath.
   Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4__Limits

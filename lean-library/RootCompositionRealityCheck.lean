@@ -29,8 +29,8 @@ flagged, and the restated T4 also asks for spreading among coarse cells, which t
 partly derived. The restated L4 asks for an influence travelling exactly at c, which this sheet's example
 doesn't show, so that goal is not proved here. Labels follow docs/claims.csv; the claim ids are in the notes.
 
-Since Dec 5, 2026 Reality Check grades a theory on the domains it claims to cover. Root Composition claims to unify,
-so this sheet sets `unifies := true`: it is graded on every domain, which is every target (69 since Dec 6, 2026), and it
+Since Dec 5, 2026 Reality Check grades a theory on the domains it claims to cover. Root Composition is graded on
+every domain, so this sheet sets `unifies := true` (the standard it is held to, not a result): it is graded on every domain, which is every target (69 since Dec 6, 2026), and it
 is also asked for the overlap tier (O1 black hole interiors, O2 the very early universe, O3 black hole entropy).
 Those three are consistency requirements, not measurements, and are never counted in the score. All three are
 answered not yet.
@@ -550,7 +550,7 @@ def answers : List Answer := [
 
 /-- Answers to Reality Check's overlap tier: consistency requirements for where domains meet (black hole
 interiors, the very early universe, black hole entropy). They are not measurements and are never counted in the
-score; a theory that claims to unify is asked for them. Nothing here yet, said plainly. -/
+score; a theory graded on every domain is asked for them. Nothing here yet, said plainly. -/
 def overlap : List Answer := [
   { id := "O1", evidence := .notYet,
     note := "Nothing yet. The horizon-free exponential clock that once spoke to this was retired on Dec 2, 2026 (C74, C79, C80)." },
@@ -560,7 +560,7 @@ def overlap : List Answer := [
 
 def theory : Theory :=
   { name := "Root Composition", answers := answers, model := model,
-    -- Root Composition claims to unify, so it is graded on every domain (all 69 targets) and is asked for the
+    -- Root Composition is graded on every domain (all 69 targets; a standard, not a result) and is asked for the
     -- overlap tier too (Reality Check, Dec 5, 2026: docs/DOMAINS.md there).
     unifies := true,
     overlap := overlap,

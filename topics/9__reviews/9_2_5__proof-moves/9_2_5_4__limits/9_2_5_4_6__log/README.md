@@ -53,7 +53,7 @@ and 2z ≤ y − 1. The lower bound is the upper bound for 1/y turned over.
 ## Assumptions
 
 - y is a fraction with y > 0. Equality is the relation ≈ of page 9.2.5.4.3; −x is `neg` of page 9.2.5.4.2.
-- No real numbers, no quotient. The four-place checks are computed exactly by the Lean kernel.
+- No real-number type, no quotient. The four-place checks are computed exactly by the Lean kernel.
 
 ## Known vs new
 

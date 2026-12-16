@@ -137,7 +137,9 @@ theorem tsallis_engine (s : Rat → Rat) (k : Rat) (hs : ∀ x y, s (x * y) = ci
     shan s (outer xs ys) = circK k (shan s xs) (shan s ys) := by
   rw [outer_shan_w s k hs, hx, hy]; unfold circK; grind
 
-/-- Shannon is the k = 0 corner of the same lemma. -/
+/-- Shannon is the k = 0 corner of the same lemma.
+    Vacuous as stated (Dec 16, 2026 review): x = 0 in hs gives s 0 = s 0 + s y, so s is 0 everywhere. A usable
+    version asks the rule only for nonzero x and y; not yet restated. -/
 theorem shannon_engine (s : Rat → Rat) (hs : ∀ x y, s (x * y) = s x + s y)
     (xs ys : List Rat) (hx : lsum xs = 1) (hy : lsum ys = 1) :
     shan s (outer xs ys) = shan s xs + shan s ys := by
@@ -154,7 +156,10 @@ theorem joint_mass (xs ys : List Rat) (hx : lsum xs = 1) (hy : lsum ys = 1) :
 
 /-- If R adds over independent sources and E turns + into ◯[k], then E∘R composes
     by ◯[k].  With R = Rényi of order α and E(x) = (e^{kx} − 1)/k this is
-    Sharma–Mittal H_{α,β}, k = 1 − β. -/
+    Sharma–Mittal H_{α,β}, k = 1 − β.
+    Vacuous for k ≠ 0 as stated (Dec 16, 2026 review): over fractions, 1 + k·E would turn + into ×, and the only
+    such maps from fractions to fractions are 0 and 1, so E is constant; the Sharma–Mittal reading needs real
+    numbers. At k = 0 it is the plain additive case. -/
 theorem sm_compose (E : Rat → Rat) (k : Rat) (hE : ∀ x y, E (x + y) = circK k (E x) (E y))
     (RA RB RAB : Rat) (hR : RAB = RA + RB) : E RAB = circK k (E RA) (E RB) := by
   rw [hR, hE]

@@ -2,7 +2,7 @@
   FusedAlgebra.Foundations.Lean_9_2_5_4__Limits: limits in moves (tree 9.2.5.4)
 
   Brennan, Dec 12, 2026 (relayed): "Work out limits". The gap under the Lee–Yang bounds (docs/LEE-YANG-BOUNDS.md):
-  core Lean has fractions but no real numbers, so exp, log, cos, Gamma and integrals were out of reach, and a bound
+  core Lean has fractions but no real-number type, so exp, log, cos, Gamma and integrals were out of reach, and a bound
   proved for "every finite cut" of a series could not be said of the function itself.
 
   **The idea.** A number that fractions can't hit exactly is given by its brackets: a lower fraction and an upper
@@ -26,7 +26,7 @@
 
   Known math: nested intervals (Cantor, Weierstrass, Bolzano; the completeness of the real line). Mathlib builds the
   reals as Cauchy sequences (`Real`, `CauSeq`) and has `le_of_tendsto`, `ge_of_tendsto`, `ciSup_le`. Ours: brackets of
-  fractions with no real numbers underneath, in core Lean, and the two moves. Core Lean only, no `sorry`.
+  fractions with no real-number type underneath, in core Lean, and the two moves. Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Topics.Lean_0_3_1__E
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers

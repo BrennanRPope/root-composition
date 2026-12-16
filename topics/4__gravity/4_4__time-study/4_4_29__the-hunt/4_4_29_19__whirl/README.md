@@ -41,7 +41,7 @@ level (0.4.4). Put them together and the sign flip has a home.
 So the 360° sign flip is not a picture laid on top: it is a held turn of the kind the clock axioms already keep,
 carried by the quaternion level of the operation. The rule-it-out question, whether the whirl alone gives the 720°
 return, is answered no (W2): the whirl's turning is whole. The 720° return comes from the knot and the loop of strings,
-from the axioms with nothing tuned, so nothing here is a forced fit. What is *not* shown is that the clocks on the
+which the axioms allow; no number is fitted, so nothing here is a forced fit. What is *not* shown is that the clocks on the
 strings are quaternion-valued in nature: the axioms allow it (the operation runs on quaternions), they don't force it.
 
 ## What it means for the hunt

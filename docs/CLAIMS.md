@@ -12,7 +12,7 @@ Rigor says how sure we are; importance says how much a row matters (Brennan, Dec
 
 | Id | Rung | Kind | Claim | Why it scores 3 | Hinges on |
 |---|---|---|---|---|---|
-| C25 | open | result | Hypothesis: the universe is an append-only log of steps of the operation, so information is never lost away from the … | Base 3 if it holds: it would derive time's arrow from the operation (entropy as how hard the record is to read back), which the operation wasn't built for. | Open: the information half follows from flagged axiom 5 and the read-back difficulty grows when its memory dial μ < 1 (C102), but nothing sets which side of 1 μ is on, so the arrow is not derived. |
+| C25 | open | result | Hypothesis: the universe is an append-only log of steps of the operation, so information is never lost away from the … | Base 3 if it holds: it would derive time's arrow from the operation (entropy as how hard the record is to read back), which the operation wasn't built for. The famous-problem flag is conditional: no check of the hypothesis yet. | Open: the information half follows from flagged axiom 5 and the read-back difficulty grows when its memory dial μ < 1 (C102), but nothing sets which side of 1 μ is on, so the arrow is not derived. |
 
 **Gravity and quantum gravity**
 
@@ -29,7 +29,7 @@ The few theorems to read first, all proved in Lean. The same list is [headlines.
 - **C01** (importance 0) The operation a ∘ₖ b = a + b + k·ab is commutative and associative, with 0 as its identity, over any commutative ring and for every dial k.
 - **C02** (importance 0) The lift turns the operation into multiplication: 1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b).
 - **C05** (importance 0) The element a on dial k is the line y = mx + b with slope m = 1 + k·a and intercept b = a; composing two such lines gives the line of a ∘ₖ b, every one keeps the centre −1/k fixed, and the slope is 0 exactly at a = −1/k.
-- **C10** (importance 2) Velocity addition (u + v)/(1 + uv) is the operation in disguise, d(u ⊕ v) = d(u) ∘₁ d(v) with d(u) = 2u/(1 − u), and as the two-dial point k = 0, d = −1/c² its walls are the light cone ±c.
+- **C10** (importance 2) Velocity addition (u + v)/(1 + uv) is the operation after the change of variable d(u) = 2u/(1 − u), d(u ⊕ v) = d(u) ∘₁ d(v) with d(u) = 2u/(1 − u), and as the two-dial point k = 0, d = −1/c² its walls are the light cone ±c.
 - **C12** (importance 1) In Schwarzschild's metric the clock and radial-ruler deficits are circle inverses, (−2x) ∘₁ (2x/(1 − 2x)) = 0 with x = M/r, and full light bending forces γ = 1, taking the post-Newtonian bending fraction (1 + γ)/2 as an input.
 - **C115** (importance 2) The problem's moves pick the number system: a move with u² = p·u + q puts the operation in a complex, dual or split plane by the sign of p² + 4q (split: perfect squares), and the built four-part join holds every associative system the theory uses as a slice: split, complex, dual, the quaternions, the biquaternions (with space's central quarter turn), vectors (dot plus wedge) and a Grassmann pair.
 - **C117** (importance 2) The Cartesian product is the operation's cross term: picking from A, from B or from both counts (1+a)(1+b) − 1 = a ∘₁ b, so |A × B| is dial 1 minus dial 0, and dial k is k labelled kinds of 'both', with k(a ∘ₖ b) = (ka) ∘₁ (kb).
@@ -47,7 +47,7 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 | **position** | 2 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 18 known, 106 known results read through the operation, 8 not found in print, 11 unsure. 76 are bounds. Write-ups: 136 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 18 known, 107 known results read through the operation, 6 not found in print, 12 unsure. 76 are bounds. Write-ups: 136 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -105,7 +105,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 
 | Id | Rung | Importance | Write-up | Novelty | Claim | Uses |
 |---|---|---|---|---|---|---|
-| C21 | theorem | 1 | ready | new | In the corner [0, 1]ⁿ the region x₁ ∘ₖ … ∘ₖ xₙ ≤ 1 is the whole cube at k = −1 and the simplex at k = 0, so the … | C01 |
+| C21 | theorem | 1 | ready | unsure | In the corner [0, 1]ⁿ the region x₁ ∘ₖ … ∘ₖ xₙ ≤ 1 is the whole cube at k = −1 and the simplex at k = 0, so the … | C01 |
 | C22 | position | 1 | ready | new | For a spin spread evenly over the n-dimensional ℓp ball every zero of its field function is real exactly when n ≤ 1 + … | – |
 
 ### 3 · [Quantum](../topics/3__quantum/)
@@ -126,7 +126,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 
 | Id | Rung | Importance | Write-up | Novelty | Claim | Uses |
 |---|---|---|---|---|---|---|
-| C10 | theorem | 2 | ready | reframing | Velocity addition (u + v)/(1 + uv) is the operation in disguise, d(u ⊕ v) = d(u) ∘₁ d(v) with d(u) = 2u/(1 − u), and … | C02, C07 |
+| C10 | theorem | 2 | ready | reframing | Velocity addition (u + v)/(1 + uv) is the operation after the change of variable d(u) = 2u/(1 − u), d(u ⊕ v) = d(u) ∘₁ … | C02, C07 |
 | C11 | theorem | 1 | ready | reframing | Two boosts in different directions leave a twist with tan(ω/2) = q(u × v)/(1 − q(u·v)), both parts coming from the one … | C10 |
 | C12 | theorem | 1 | ready | reframing | In Schwarzschild's metric the clock and radial-ruler deficits are circle inverses, (−2x) ∘₁ (2x/(1 − 2x)) = 0 with x = … | C04, C10 |
 | C27 | theorem | 2 | ready | known, bound | The operation alone gives no arrow of time: the undo of a ∘ₖ b is the undo of a composed with the undo of b, and it is … | C01 |
@@ -134,7 +134,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C29 | theorem | 1 | ready | reframing | Every write next = last ∘ₖ old reads back exactly, so uneven-memory logs like L(t+1) = L(t) ∘ₖ L(t−2) erase nothing; a … | C01 |
 | C30 | theorem | 2 | ready | reframing, bound | Written on whole maps y = mx + b, the self-writing log carries its own dial k = (m − 1)/b: a composite's dial is the … | C01, C28 |
 | C31 | theorem | 2 | ready | reframing, bound | No derivative rung of a worldline (velocity, acceleration, jerk, ...) can combine under boosts by power or any higher … | – |
-| C35 | theorem | 2 | ready | new, bound | A dial that pushes back gives time no direction: carrying values between dials and writing value and dial by the … | C01, C30 |
+| C35 | theorem | 2 | ready | reframing, bound | A dial that pushes back gives time no direction: carrying values between dials and writing value and dial by the … | C01, C30 |
 | C36 | theorem | 2 | ready | reframing | Counting the down-sets of a causal set with weights, pieces side by side multiply and two points of weights k·a and … | C01 |
 | C55 | theorem | 1 | ready | reframing | A writer of the operation's log hides its order and cost: an event's seed composed with the values just below it is … | C01, C04, C27 |
 | C82 | theorem | 2 | ready | reframing | With turns as multiplications (C119) and two cells as a product (C120), both from axioms 2b and 7a to 7c, we argue … | C01, C47, C70 |
@@ -305,7 +305,7 @@ The same rows as links back to the operation, for following what rests on what. 
 ```
 C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and associative, with 0 as its …
     C02 [theorem, known] The lift turns the operation into multiplication: 1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b).
-        C10 [theorem, reframing] Velocity addition (u + v)/(1 + uv) is the operation in disguise, d(u ⊕ v) = d(u) ∘₁ d(v) …   (also uses C07)
+        C10 [theorem, reframing] Velocity addition (u + v)/(1 + uv) is the operation after the change of variable d(u) = …   (also uses C07)
             C11 [theorem, reframing] Two boosts in different directions leave a twist with tan(ω/2) = q(u × v)/(1 − q(u·v)), …
             C32 [checked result, known, bound] In 1+1 dimensions a boost adds to the rapidity and leaves every proper-time rung dⁿθ/dτⁿ …
             C81 [checked result, reframing, bound] Of Lovelock's conditions, the axioms give a metric with one time direction, locality, …   (also uses C80)
@@ -377,7 +377,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
     C18 [theorem, reframing] Two Curzon–Ahlborn steps make one Carnot step: with s² = T_c/T_h, (1 − s) ∘₋₁ (1 − s) = …
     C19 [theorem, reframing] With r² = 2 the dial h = r − 1 satisfies h ∘₁ h = 1, and the fixed points of partnering …
         C20 [theorem, reframing, bound] The operation's dials halve the power set by joining but never by iteration: a dial rule …
-    C21 [theorem, new] In the corner [0, 1]ⁿ the region x₁ ∘ₖ … ∘ₖ xₙ ≤ 1 is the whole cube at k = −1 and the …
+    C21 [theorem, unsure] In the corner [0, 1]ⁿ the region x₁ ∘ₖ … ∘ₖ xₙ ≤ 1 is the whole cube at k = −1 and the …
     C24 [checked result, new, bound] Proofs through the operation are not shorter: on six known results, the route through …
     C27 [theorem, known, bound] The operation alone gives no arrow of time: the undo of a ∘ₖ b is the undo of a composed …
         C56 [checked result, reframing, bound] Of eight traces a writer of the operation's log would leave, the record shows its rules …   (also uses C28, C29, C55)
@@ -398,7 +398,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
     C33 [theorem, reframing] On a jet with step k (ε² = k·ε, two samples k apart), relative rates on one step combine …
         C39 [checked result, reframing, bound] At k = 0 the heat equation's own time series can diverge (Kovalevskaya's example, u(x, …   (also uses C34)
     C34 [theorem, reframing, bound] An explicit step of y′ = λy multiplies by its lift 1 + kλ and, for a real rate, neither …   (also uses C33)
-    C35 [theorem, new, bound] A dial that pushes back gives time no direction: carrying values between dials and …   (also uses C30)
+    C35 [theorem, reframing, bound] A dial that pushes back gives time no direction: carrying values between dials and …   (also uses C30)
         C113 [theorem, reframing, bound] Axiom 5's form (folded into axiom 6) follows with x = 2 once a frame with no pull runs …   (also uses C78)
             C121 [theorem, reframing, bound] A frame's tick is a turn (old axiom 6's tick part) if a frame's last two entries and its …   (also uses C115, C119, C120)
                 C136 [theorem, unsure] Axiom 6's tick (λ² = t·λ − 1, t = 2 − w with w the pull) can lose its turning dimension …   (also uses C135)
@@ -546,7 +546,7 @@ At k = 1 the operation is Mathlib's PreQuasiregular multiplication, and an eleme
 
 ### C10 · theorem · reframing
 
-Velocity addition (u + v)/(1 + uv) is the operation in disguise, d(u ⊕ v) = d(u) ∘₁ d(v) with d(u) = 2u/(1 − u), and as the two-dial point k = 0, d = −1/c² its walls are the light cone ±c.
+Velocity addition (u + v)/(1 + uv) is the operation after the change of variable d(u) = 2u/(1 − u), d(u ⊕ v) = d(u) ∘₁ d(v) with d(u) = 2u/(1 − u), and as the two-dial point k = 0, d = −1/c² its walls are the light cone ±c.
 
 - **Page:** [4.1.1-S](../topics/4__gravity/4_1_1__relativity/README.md) Special relativity's velocity addition through the circle operation (Nov 25, 2026) (write-up ready)
 - **Lean:** `Relativity.dop_vel`, `Relativity.landscape_walls`
@@ -624,7 +624,7 @@ The operation's dials halve the power set by joining but never by iteration: a d
 - **Uses:** C19
 - **Sources and notes:** In Lean the size rule is for whole-number sizes; the version for infinite sizes is not formalised. The size obstruction under choice is standard (well-ordered sizes can't descend forever); without choice it goes away (Jech–Sochor; Karagila 2014) and building the dial there is an open lead. That the operation's dials miss the iteration half is ours and elementary
 
-### C21 · theorem · new
+### C21 · theorem · unsure
 
 In the corner [0, 1]ⁿ the region x₁ ∘ₖ … ∘ₖ xₙ ≤ 1 is the whole cube at k = −1 and the simplex at k = 0, so the operation's own dial runs from cube to simplex.
 
@@ -633,7 +633,7 @@ In the corner [0, 1]ⁿ the region x₁ ∘ₖ … ∘ₖ xₙ ≤ 1 is the whol
 - **Checks:** [`topics/2__shapes/2_2_10__cube-simplex-sphere/checks.py`](../topics/2__shapes/2_2_10__cube-simplex-sphere/checks.py) (CI)
 - **Importance 1 (restates):** Base 1: a new shape family, cube to simplex on one dial, but it explains nothing outside itself yet. *Hinges on:* Rises if the cube-to-simplex dial is used by another result.
 - **Uses:** C01
-- **Sources and notes:** The region itself is in 2.2.9; reading it as a cube-to-simplex dial was not found in print
+- **Sources and notes:** The region itself is in 2.2.9; reading it as a cube-to-simplex dial was not found in print; a Dec 8 2026 review judged it folklore-level (a two-line check)
 
 ### C27 · theorem · known · bound
 
@@ -711,7 +711,7 @@ An explicit step of y′ = λy multiplies by its lift 1 + kλ and, for a real ra
 - **Uses:** C01, C33
 - **Sources and notes:** Absolute stability region of forward Euler (Dahlquist 1963); the explicit heat-step limit (Courant, Friedrichs and Lewy 1928; von Neumann analysis). New here is only the reading: the stability region is centred on the operation's wall. Proved for real rates; the complex disc (the oscillator) is checked in checks.py. Split on Dec 1, 2026: the k = 0 divergence is now C39.
 
-### C35 · theorem · new · bound
+### C35 · theorem · reframing · bound
 
 A dial that pushes back gives time no direction: carrying values between dials and writing value and dial by the operation with roles swapped gives a two-way rule that undoes exactly, returns the plain operation on a uniform dial, and is its own time reverse with nothing undone or mirrored, as Einstein's equations are; started smooth it does not clump (checked, not proved).
 
@@ -1538,7 +1538,7 @@ A crossing that moves strand i to (1 − t)x_i + t·x_{i+1} is a step of the ope
 
 With each point's clock a whole frame (clock plus three rulers) synced at the cheapest cost that doesn't charge for sliding points (general relativity's own assumption), space stretches as much as clocks slow (γ = 1), and with the lift's clock rate e^(−U) light bends 1.751″ and Mercury turns 42.98″ a century, general relativity's numbers; syncing rates alone stretches cells only by U².
 
-- **Page:** [4.4.29.21-S](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_21__sync-stretch/README.md) Can the stretch come free from clock sync? Not from syncing rates (only differences are real, so the stretch is U squared; Lean); yes if each point syncs a whole frame with the cheapest cost fair to moving points (Fierz-Pauli): gamma = 1, nothing tuned, and the fixed spacetime budget follows; with the lift's clock rate, Mercury turns in full; axiom 2 widened to frames on Brennan's yes (Dec 1, 22:05) (write-up ready)
+- **Page:** [4.4.29.21-S](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_21__sync-stretch/README.md) Can the stretch come free from clock sync? Not from syncing rates (only differences are real, so the stretch is U squared; Lean); yes if each point syncs a whole frame with the cheapest cost fair to moving points (Fierz-Pauli, GR's own assumption, so expected): gamma = 1, and the fixed spacetime budget follows; with the lift's clock rate, Mercury turns in full; axiom 2 widened to frames on Brennan's yes (Dec 1, 22:05) (write-up ready)
 - **Lean:** `SyncStretch.shift_blind`, `SyncStretch.frame_sync_gamma_one`, `SyncStretch.cheapest_ratio`
 - **Checks:** [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_21__sync-stretch/checks.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_21__sync-stretch/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (unifies clocks and rulers as one synced frame and gives light bending and Mercury, through the known Fierz–Pauli route, whose fair cost is general relativity's own assumption). *Hinges on:* Rises to base 3 if the fair quadratic sync cost comes from the operation instead of being chosen, or if the frame's 1 + 3 shape is derived from C47's complex dial.
@@ -1956,7 +1956,7 @@ For a spin spread evenly over the n-dimensional ℓp ball every zero of its fiel
 - **Lean:** [`rule_of_alternatesBelow`](../topics/9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangCore.lean) (Mathlib)
 - **Checks:** [`topics/2__shapes/2_2_5__shape-dial-survey/checks.py`](../topics/2__shapes/2_2_5__shape-dial-survey/checks.py) (by hand)
 - **Importance 1 (restates):** Base 1: the zeros rule is a hypothesis and the operation reading is put in; no lead yet. *Hinges on:* Moves only if the rule n ≤ 1 + p² is proved and the operation's region is what proves it.
-- **Sources and notes:** Built on Pólya, Laguerre, and Cartwright and Levinson; every even p is Pólya 1927 (J. reine angew. Math. 158) and p = 1 is very likely Popov and Sedletskii (unconfirmed); the rule at other non-even p was not found in print. The Lean theorem is conditional on named analytic inputs (Pólya's base case, the climb, the break and the interval certificates)
+- **Sources and notes:** Built on Pólya, Laguerre, and Cartwright and Levinson; every even p is Pólya 1927 (J. reine angew. Math. 158) and p = 1 is very likely Popov and Sedletskii (unconfirmed); the rule at other non-even p was not found in the searches recorded on page 2.2.5 (latest Dec 8, 2026; not checked with a specialist). The Lean theorem is conditional on named analytic inputs (Pólya's base case, the climb, the break and the interval certificates)
 
 ## Open
 
@@ -1968,7 +1968,7 @@ Hypothesis: the universe is an append-only log of steps of the operation, so inf
 
 - **Page:** [4.4.19-O](../topics/4__gravity/4_4__time-study/4_4_19__append-only-log/README.md) Is the universe an append-only log? Information kept, entropy as scattering, time's arrow as hard reading (write-up ready)
 - **Checks:** [`topics/4__gravity/4_4__time-study/4_4_19__append-only-log/checks.py`](../topics/4__gravity/4_4__time-study/4_4_19__append-only-log/checks.py) (by hand)
-- **Importance 3 (core):** Base 3 if it holds: it would derive time's arrow from the operation (entropy as how hard the record is to read back), which the operation wasn't built for. *Hinges on:* Open: the information half follows from flagged axiom 5 and the read-back difficulty grows when its memory dial μ < 1 (C102), but nothing sets which side of 1 μ is on, so the arrow is not derived.
+- **Importance 3 (core):** Base 3 if it holds: it would derive time's arrow from the operation (entropy as how hard the record is to read back), which the operation wasn't built for. The famous-problem flag is conditional: no check of the hypothesis yet. *Hinges on:* Open: the information half follows from flagged axiom 5 and the read-back difficulty grows when its memory dial μ < 1 (C102), but nothing sets which side of 1 μ is on, so the arrow is not derived.
 - **Uses:** C04, C05, C27, C28, C29
 - **Sources and notes:** The checks pass on the pieces the operation can test. The operation alone gives no arrow, now proved (C27); the self-writing log and uneven memory are proved in C28 and C29. With flagged axiom 5 the information half follows and reading back costs ln(1/μ) per clock per step, but the arrow only moves into the memory dial's side of 1 (C102). The hypothesis itself is about the universe and stays open. Related: Landauer, Kolmogorov–Sinai entropy, Bennett's logical depth, Barbour's Janus point
 

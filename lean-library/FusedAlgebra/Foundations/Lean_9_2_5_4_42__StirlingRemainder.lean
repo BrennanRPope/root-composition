@@ -12,7 +12,7 @@ step bounds**) shows the gaps settle on one number C, and for every n ≥ 1:
 
     C + 1/(12n + 1) ≤ log n! − (n + ½)·log n + n ≤ C + 1/(12n).
 
-That C = log √(2π) is the next rung. Core Lean only, no real numbers.
+That C = log √(2π) is the next rung. Core Lean only, no real-number type.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep
 import FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber

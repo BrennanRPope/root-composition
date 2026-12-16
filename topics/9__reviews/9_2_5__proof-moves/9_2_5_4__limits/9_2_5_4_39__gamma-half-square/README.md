@@ -5,7 +5,7 @@
 ## What this is
 
 Step 5 of 5 (Brennan's ask, Dec 14, 2026: "Start Γ(1/2)² = π"): Γ(1/2) · Γ(1/2) ≈ π, proved on brackets of fractions
-with no square root and no real numbers. Two candidate moves: yield limit of squares equal square of limit (split out Dec 14,
+with no square root and no real-number type. Two candidate moves: yield limit of squares equal square of limit (split out Dec 14,
 2026, single responsibility) and the shortcut yield square of area to infinity equal by shrinking bound, the chain
 of that move and the area move. Builds on [9.2.5.4.38](../9_2_5_4_38__swap-order/README.md) (A(R)² between (1 − e^(−R²))·π/4 and
 π/4) and [9.2.5.4.21](../9_2_5_4_21__gamma-at-fractions/README.md) (Γ at fractions as an area to infinity). Status: working. Parent:
@@ -60,7 +60,7 @@ kept as a shortcut (Brennan, Dec 15, 2026: "Keep as shortcut"). Γ(1/2) = √π 
   the limit of a square is the square of the limit. Mathlib: `Real.Gamma_one_half_eq`, `integral_gaussian`,
   `Filter.Tendsto.mul`.
 - **Reframed (ours):** the whole chain from Machin's π to the Gaussian integral runs on brackets of fractions in core
-  Lean, with box sums and telescopes, no real numbers, no measure theory and no polar coordinates. Not new math.
+  Lean, with box sums and telescopes, no real-number type, no measure theory and no polar coordinates. Not new math.
 
 ## Files
 

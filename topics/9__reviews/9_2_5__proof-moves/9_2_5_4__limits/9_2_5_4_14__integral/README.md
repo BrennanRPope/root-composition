@@ -55,7 +55,7 @@ the same halving move that built e and π (`halving_to_zero`).
 
 - **Known:** the Riemann integral and Riemann sums; the fundamental theorem of calculus (Newton and Leibniz).
   Mathlib: `intervalIntegral`, `intervalIntegral.integral_eq_sub_of_hasDerivAt` (on the reals).
-- **Reframed (ours):** the area built as a number by brackets of fractions in core Lean with no real numbers, slope
+- **Reframed (ours):** the area built as a number by brackets of fractions in core Lean with no real-number type, slope
   bounds in place of continuity, and the fundamental theorem as a move that asks for a square-sized error. The
   discrete fundamental theorem by the operation is on [7.2.1](../../../../7__pure-math/7_2_1__calculus/). Not new
   math.

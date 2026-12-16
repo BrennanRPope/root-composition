@@ -9,7 +9,7 @@ should be able to derive that also from this theory." Also: "I'm wondering if fr
 
 ## The result in three sentences
 
-Frame dragging now comes out of the theory with nothing from gravity put in except Newton's static pull: boost
+Frame dragging comes out once γ = 1 is in place (from frame sync, 4.4.29.21, on a chosen cost), with Newton's static pull as the only other gravity input: boost
 Newton's field with the curvature dial's boost and a drag term appears, of size 2(1+γ)·U·u/c², whose half-curl is
 exactly the Lense–Thirring turn, matching Gravity Probe B, LAGEOS and the double pulsar. And yes, it is tied to the
 speed of light: the drag is first order in the dial q = −1/c² and vanishes at the Galilean dial q = 0. The

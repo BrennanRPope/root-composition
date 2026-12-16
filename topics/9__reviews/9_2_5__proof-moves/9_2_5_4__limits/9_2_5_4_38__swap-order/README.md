@@ -59,7 +59,7 @@ The monotone move is the box-heights version of yield area monotone in curve
 - **Known:** Fubini's theorem for Darboux integrals on a rectangle; the classical proof of ∫₀^∞ e^(−x²) dx = √π/2
   by the substitution y = x·s (Laplace's route, without polar coordinates). Mathlib: `MeasureTheory.integral_prod`,
   `intervalIntegral_intervalIntegral_swap`, `integral_gaussian`.
-- **Reframed (ours):** proved on brackets of fractions in core Lean with box sums, no real numbers and no measure
+- **Reframed (ours):** proved on brackets of fractions in core Lean with box sums, no real-number type and no measure
   theory. Not new math.
 
 ## Files

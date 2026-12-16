@@ -13,7 +13,7 @@ core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
 *Dec 11, 2026.* Brennan, on a call: "Yeah, let's do Wilson first."
 
-**The result.** 16 lines against 47 for the cube proof (Wilson 9 against 30, the alternating layers 7 against 17),
+**The result.** 16 top-level lines against 47 for the cube proof (Wilson 9 against 30, the alternating layers 7 against 17); the short version cites moves proved separately and the cube proof is self-contained, so this is not a like-for-like length comparison,
 with no new move: the turn move (yield prime divides binomial coefficient) does the work it did for Fermat, so it now has 2 uses.
 
 ![Wilson's theorem by the turn, p = 7](figures/wilson_turn.png)

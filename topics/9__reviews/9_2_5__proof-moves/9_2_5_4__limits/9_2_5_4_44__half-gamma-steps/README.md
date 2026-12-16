@@ -45,7 +45,7 @@ The figure's printout checks the square, the closed forms and the squeeze numeri
 ## Assumptions
 
 - The areas are page 9.2.5.4.21's Γ at fractions (areas out to infinity built by page 9.2.5.4.17); Γ(1/2)² = π is page
-  9.2.5.4.39's, and Γ(1/2) ≥ 0 page 9.2.5.4.40's. π is page 9.2.5.4.7's. No real numbers and no square roots.
+  9.2.5.4.39's, and Γ(1/2) ≥ 0 page 9.2.5.4.40's. π is page 9.2.5.4.7's. No real-number type and no square roots.
 - The squeeze is proved only at square n = κ²; page 43 needs it along some n ≥ k + 1 for every k, which (k + 1)² meets.
 
 ## Known vs new
@@ -54,7 +54,7 @@ The figure's printout checks the square, the closed forms and the squeeze numeri
   Γ(n + ½) = (2n)!·√π/(4ⁿ·n!); Wallis' squeeze through Γ at half-integers. Mathlib: `Real.Gamma`,
   `Real.convexOn_log_Gamma`, `Real.Gamma_one_half_eq`, `Real.tendsto_prod_pi_div_two`.
 - **Reframed (ours):** the squeeze from the bell's moments and one completed square, at square n so no root is taken;
-  core Lean, no real numbers. Not new math.
+  core Lean, no real-number type. Not new math.
 
 ## Files
 

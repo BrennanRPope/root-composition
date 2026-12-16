@@ -21,6 +21,15 @@ A version changes only when VERSION is bumped, not with each commit. Every new D
 | [v0.2.0](#v020) | Nov 27, 2026 | [10.5281/zenodo.24589932](https://doi.org/10.5281/zenodo.24589932) | Headline: shared-centre fractals (new ties, DRAFT). The two-layer names (Fused Hyperoperation Algebra and Affine Composition Theory), 89 new topic folders, a Mathlib version of the library. Lean library 3,875 theorems in 181 modules. |
 | [v0.1.0](#v010) | Nov 25, 2026 | [10.5281/zenodo.24539305](https://doi.org/10.5281/zenodo.24539305) | First public release: the a + b + k·ab framework, a Lean library of 3,003 theorems in 119 modules, lens results for gravity and electromagnetism, and the licenses. |
 
+## Corrections to earlier notes (Dec 16, 2026)
+
+Brennan asked for no overclaims (Dec 15 to 16, 2026: "I just wanna make sure we're not over claiming anything", then "Fix all 51"). These notes correct wording in earlier release notes below, which are kept as written:
+
+- **v0.10.0, Lee–Yang:** "the rule proved for every p from 1.1 to 50" is computer-assisted and not refereed: hand-derived bounds plus certified interval arithmetic in Python, not in Lean or CI. In Lean the rule is a conditional theorem from named inputs, for 1.1 ≤ p ≤ 8.
+- **v0.10.0, proof golf:** the Rouché and Brouwer entries are discrete (sampled) versions of Rouché's theorem and Brouwer's theorem in the plane, and the golf line counts set top-level proofs that cite moves against self-contained ones, so they are not like-for-like.
+- **v0.12.0, no real numbers:** the check is that Root Composition Language uses no real-number type (no Mathlib ℝ or ℂ, no Float). Limits are built as nested intervals of fractions, so real numbers appear only as those brackets.
+- **Citation text:** "over 4,000 theorems" is replaced by "several thousand statements, most of them short identities".
+
 ## v0.12.0
 
 Twelfth release (Dec 15, 2026). A minor version because the axioms changed: axioms 2 and 3 were split into four single-purpose parts, logged in [docs/AXIOM-CHANGELOG.md](https://github.com/BrennanRPope/root-composition/blob/v0.12.0/docs/AXIOM-CHANGELOG.md). Brennan reviewed it on a branch first and said "Merge it".

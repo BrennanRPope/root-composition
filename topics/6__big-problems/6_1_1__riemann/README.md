@@ -28,7 +28,7 @@ Colour key in every picture: **blue = our reading, orange = already known, grey 
 ## The result in two sentences
 
 Our tools don't open a road to proving the Riemann hypothesis: every road I tried either turns out to be a known road
-in our notation, or ends at the same wall the known roads end at. One small thing is new and proved: running our
+in our notation, or ends at the same wall the known roads end at. One small thing may be new (a hand argument, not in Lean, with one step checked numerically to 100; not found in one search): running our
 Lee–Yang step identity *upward* from Riemann's function throws every zero off the line, so that route is closed, and the
 reason is the same "push beats wave" mechanism we found on the Lee–Yang page.
 
@@ -103,7 +103,7 @@ circle, which is the line Re s = 1/2. Right: how the rotation angles spread.*
 - **Verdict: a known theorem in our picture** (pass 2), and a fair picture of what a proof for zeta would have to
   find: an object whose "factors" are all elliptic.
 
-### 4. The Lee–Yang ladder, run upward from Riemann's function (new, proved)
+### 4. The Lee–Yang ladder, run upward from Riemann's function (hand argument, not in Lean; not found in one search)
 
 ![One step up](figures/fig4-one-step-up.png)
 

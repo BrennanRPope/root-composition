@@ -12,8 +12,8 @@ Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), *
 
 **Partly, and further than before. The operation supplies every structural piece of the full Born rule: amplitudes multiply along a
 path (the lift is a homomorphism), alternatives add (k = 0), the turn that mixes outcomes is the operation at the dial i, and those
-three together force chance = |amplitude|² for complex amplitudes, any number of outcomes and any basis a turn reaches. Nothing
-from quantum mechanics is unproven. What is still assumed is one plain-sounding rule: an outcome's chance depends only on that
+three together force chance = |amplitude|² for complex amplitudes, any number of outcomes and any basis a turn reaches. Complex
+amplitudes are taken as given. What else is assumed is one plain-sounding rule: an outcome's chance depends only on that
 outcome's own amplitude. That rule can be weakened to "no signalling through the shared rotation", which today's Bell page
 already has. The half turn falls out too, once "opposite settings exclude each other" is given, which is a fact about spin, not
 about the operation.**

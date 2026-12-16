@@ -146,7 +146,10 @@ theorem tsallis_engine (s : Rat → Rat) (k : Rat) (hs : ∀ x y, s (x * y) = ci
 
 /-- If R adds over independent sources and E turns + into ◯[k], then E∘R composes
     by ◯[k].  With R = Rényi of order α and E(x) = (e^{kx} − 1)/k this is
-    Sharma–Mittal H_{α,β}, k = 1 − β. -/
+    Sharma–Mittal H_{α,β}, k = 1 − β.
+    Vacuous for k ≠ 0 as stated (Dec 16, 2026 review): over fractions, 1 + k·E would turn + into ×, and the only
+    such maps from fractions to fractions are 0 and 1, so E is constant; the Sharma–Mittal reading needs real
+    numbers. At k = 0 it is the plain additive case. -/
 theorem sm_compose (E : Rat → Rat) (k : Rat) (hE : ∀ x y, E (x + y) = circK k (E x) (E y))
     (RA RB RAB : Rat) (hR : RAB = RA + RB) : E RAB = circK k (E RA) (E RB) := by
   rw [hR, hE]

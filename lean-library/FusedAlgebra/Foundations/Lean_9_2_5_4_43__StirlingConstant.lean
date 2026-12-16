@@ -15,7 +15,7 @@ numbers n ≥ k + 1, the only number left for 2C is log 2π, so
 
     e^(2C) = 2π, that is, C = log √(2π).
 
-Core Lean only, no real numbers.
+Core Lean only, no real-number type.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder
 

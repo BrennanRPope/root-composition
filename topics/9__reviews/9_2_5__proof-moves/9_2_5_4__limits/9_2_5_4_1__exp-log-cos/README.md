@@ -67,7 +67,7 @@ plain lemmas.
 - **Known:** the Taylor series of exp, log(1 + x) and cos; Leibniz's alternating series estimate; the ratio test;
   1 + x ≤ eˣ and log(1 + x) ≤ x. Mathlib: `Real.exp`, `Real.log`, `Real.cos`, `Real.add_one_le_exp`,
   `Real.log_le_sub_one_of_pos`, `Real.cos_bound`.
-- **Reframed (ours):** each function as brackets of fractions in core Lean with no real numbers underneath, with every
+- **Reframed (ours):** each function as brackets of fractions in core Lean with no real-number type underneath, with every
   bound carried from the cuts to the number by one of the two limit moves. Not new math.
 
 ## Files
