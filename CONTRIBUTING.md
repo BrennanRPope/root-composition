@@ -288,7 +288,25 @@ A topic is one question, with its answer and its evidence, in one folder.
    the README's [plain-words opening](README.md#it-starts-with-y--mx--b).
 3. **Add a check script,** `checks.py`, that tests every claim it can, and save its output next to it (see the next
    section).
-4. **Add the pictures** and the script that draws them (`figures.py` by convention).
+4. **Add the pictures** and the script that draws them (`figures.py` by convention). The script saves every
+   figure as a 256-colour palette PNG itself, when it makes it, so only small figures ever reach the repo (Brennan,
+   Dec 16, 2026: "put only the 256 color figures into the repo ... Whenever you're generating the figures").
+   With matplotlib:
+
+   ```python
+   import io
+   from PIL import Image
+
+   def save_small(fig, path, **kw):
+       """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
+       buf = io.BytesIO()
+       fig.savefig(buf, format="png", **kw)
+       Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+   ```
+
+   `tools/shrink_figures.py --check` in CI only catches a figure that slipped through; it isn't the way to make
+   one small. A figure whose colours visibly band at 256 colours (a smooth rainbow shading) goes on
+   `tools/figures_full_colour.txt` instead, by running `python3 tools/shrink_figures.py`.
 5. **Register it.** Add its row to [docs/TREE.tsv](docs/TREE.tsv) and to its branch line's table in INDEX.md with a
    one-line verdict, then run `python3 tools/tree.py`.
 6. **Record the novelty.** Known vs new in the README or a row in docs/KNOWN-VS-NEW.md. If anything is marked new,
