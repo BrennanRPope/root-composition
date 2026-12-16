@@ -514,3 +514,4 @@ K512	Tate curve invariant differential	1
 K513	Invariant derivative commutes with translation	1		
 K514	Formal logarithm of the multiplicative group is unique	1		
 K515	Saddle estimate of the Beta function B(1 + is, a) is at most its size	1		
+K516	Stretch of the steepest path of the Beta integrand B(1 + is, a) is at most 1 on the back leg and at most the real path's on the forward leg	1		

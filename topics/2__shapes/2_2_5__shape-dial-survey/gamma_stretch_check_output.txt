@@ -1,0 +1,10 @@
+574 cases: p in [1.03, 2000], a in [p-1, p] (q > 0.02), s in [0.01, 500]
+S0 path check, largest |h(u)-h(u*)+sigma^2/2|/(1+sigma^2):      2.9e-08
+S1 principal-branch identity, largest relative error:          6.8e-07
+S2 closed form j = sigma/(sqrt(qL)|v|), largest error:         5.4e-13
+S3 back leg: smallest cos(arg v), cos(arg lam v) (need >= 0):  0.1639 ;  largest j on the back leg 1.000000 (need <= 1)
+S4 forward leg to depth pi: smallest Im w/|w| and 1-|w| (need > 0): 5.69e-07
+S5 forward leg: largest j/J 1.000000 (need <= 1); largest J/(1+sqrt(L/q) sigma) 0.999749 (need <= 1); largest sqrt(L/q)/sqrt(1+1/q) 0.999998 (need <= 1)
+S6 p=4 s=2.25: formula exact down to depth 4.338 (pi = 3.142...); past it the gap is 4.712389 = 2 pi s/q = 4.712389; largest j/J past it 1.0073
+S6 p=8 s=5: formula exact down to depth 4.614 (pi = 3.142...); past it the gap is 4.487990 = 2 pi s/q = 4.487990; largest j/J past it 1.0084
+S6 p=20 s=3: formula exact down to depth 4.406 (pi = 3.142...); past it the gap is 0.992082 = 2 pi s/q = 0.992082; largest j/J past it 1.0163
