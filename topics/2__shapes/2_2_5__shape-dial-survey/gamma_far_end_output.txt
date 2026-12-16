@@ -1,0 +1,12 @@
+True distance |F/centre - 1| (must stay under 1), worst over 45 s in [0.05, 200], and its value at s = 200:
+  p=1.1  a=p-0   worst 1.001 at s= 5.57;  at s=200 0.991;  far-end share p^(1-p) = 0.991
+  p=1.2  a=p-0   worst 0.977 at s= 5.57;  at s=200 0.964;  far-end share p^(1-p) = 0.964
+  p=1.3  a=p-0   worst 0.958 at s= 4.61;  at s=200 0.924;  far-end share p^(1-p) = 0.924
+  p=1.5  a=p-0   worst 0.882 at s= 4.61;  at s=200 0.817;  far-end share p^(1-p) = 0.816
+  p=2    a=p-0   worst 0.657 at s= 3.82;  at s=200 0.500;  far-end share p^(1-p) = 0.500
+  p=2.5  a=p-0   worst 0.480 at s= 3.16;  at s=200 0.253;  far-end share p^(1-p) = 0.253
+  p=3    a=p-0   worst 0.356 at s= 2.62;  at s=200 0.111;  far-end share p^(1-p) = 0.111
+  p=4    a=p-0   worst 0.214 at s= 2.17;  at s=200 0.016;  far-end share p^(1-p) = 0.016
+  p=1.2  a=p-0.5 worst 0.359 at s= 3.82;  at s=200 0.048;  far-end share p^(1-p) = 0.964
+  p=1.5  a=p-1   worst 0.146 at s= 2.62;  at s=200 0.002;  far-end share p^(1-p) = 0.816
+  p=2    a=p-1   worst 0.224 at s= 2.62;  at s=200 0.002;  far-end share p^(1-p) = 0.500

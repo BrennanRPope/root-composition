@@ -8,7 +8,10 @@ traced by RK4 in sigma from u* both ways (classical saddle-point method with exp
 Asymptotics and Special Functions, ch. 4; for Gamma, Boyd 1994. Known math, not ours). So the weight along the path
 is exactly  peak * e^{-sigma^2/2},  and the only new thing to bound is the stretch  j(sigma) = |du/dsigma| sqrt(K).
   Backward leg: from u* to the end point u = 0 (where h -> -infinity).    Tested majorant: j <= 1.
-  Forward leg:  from u* until depth Im u = -2 pi, then flat to the right.  Tested majorant: j <= 1 + gamma sigma,
+  Forward leg:  from u* until depth Im u = -D, then flat to the right, D = min(p pi/2, 2 pi). (Dec 16: was D = 2 pi.
+                In x = e^{-u/p} the flat leg is the ray at angle D/p into x = 0; D = p pi/2 makes it the ray at angle
+                pi/2, the far end's own steepest direction for e^{isx}. D = 2 pi made it the ray at angle 2 pi/p, which
+                turns into a non-decaying half-turn as p -> 2: the bound at p = 2 fell from 704 to 1.13.)  Tested majorant: j <= 1 + gamma sigma,
                 gamma = sqrt(1 + 1/q), the path's far-out speed at s = 0 (there h ~ -u, so sigma^2/2 ~ u and j ~ sqrt(K) sigma).
 The remainder majorant is the one of gamma_bell.py B3 with the weight replaced by peak e^{-sigma^2/2} (peak from B1)
 and |du| by the stretch majorant; the flat leg past depth 2 pi uses the true weight (its share is printed).
@@ -39,7 +42,7 @@ def total(p,s,c=0.0):
   q,lmh,Eg,us,K,d,h,hp=setup(p,s,c)
   W=lambda u: 1j*s*(p*np.expm1(-u/p)+u-Eg); lpk=h(us).real-lmh
   tot=0; tru=0; worst=0; phase=0
-  legs=((-1,lambda u: u.real<1e-7),(1,lambda u: u.imag<-2*np.pi))
+  legs=((-1,lambda u: u.real<1e-7),(1,lambda u: u.imag<-min(p*np.pi/2,2*np.pi)))
   for sign,stop in legs:
     S,U,J=trace(us,d,K,hp,sign,stop); x=U.real; y=-U.imag
     phase=max(phase,np.max(np.abs((h(U)-h(us)).imag)),np.max(np.abs((h(U)-h(us)).real+S**2/2)/(1+S**2)))
@@ -55,6 +58,6 @@ def total(p,s,c=0.0):
   return tot+rest,tru+rest,worst,rest,phase
 if __name__=='__main__':
   print('Skeleton on the exact steepest path, worst over 24 s (stretch majorant: 1 backward, 1 + sqrt(1+1/q) sigma forward):')
-  for p,c in ((2.2,0),(2.5,0),(3,0),(3,0.9),(3.5,0),(4,0),(4,1),(5,0),(8,0),(20,0),(100,0),(1000,0)):
+  for p,c in ((1.5,0),(2,0),(2.2,0),(2.5,0),(3,0),(3,0.9),(3.5,0),(4,0),(4,1),(5,0),(8,0),(20,0),(100,0),(1000,0)):
     w=max((total(p,s,c)+(s,)) for s in np.geomspace(0.05,6*np.sqrt(p)+30,24))
     print('  p=%-5g a=p-%g  total %.3f  (true stretch %.3f; max j/majorant %.3f; flat leg %.2g; path check %.1e) at s=%.3g'%(p,c,*w))
