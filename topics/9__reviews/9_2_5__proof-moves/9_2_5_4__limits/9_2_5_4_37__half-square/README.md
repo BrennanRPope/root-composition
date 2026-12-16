@@ -61,7 +61,7 @@ The move is the rising-falling version of yield area equal by antiderivative
   the double integral instead of using polar coordinates. Mathlib: `intervalIntegral.integral_eq_sub_of_hasDerivAt`,
   `integral_gaussian`.
 - **Reframed (ours):** proved on brackets of fractions in core Lean, with box sums and telescopes, no derivative and
-  no real numbers. Not new math.
+  no real-number type. Not new math.
 
 ## Files
 

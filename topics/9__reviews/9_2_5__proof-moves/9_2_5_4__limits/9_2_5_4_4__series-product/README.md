@@ -51,7 +51,7 @@ Also here since Dec 13, 2026 (moved from [9.2.5.4.10](../9_2_5_4_10__cos-of-a-nu
 
 - a and b are fractions; exp is the bracket of page 9.2.5.4.1. Equality is the relation ≈ of page 9.2.5.4.3, not
   Lean's `=`.
-- No real numbers, no quotient, no choice across steps: the closing step M is worked out from the halving of the
+- No real-number type, no quotient, no choice across steps: the closing step M is worked out from the halving of the
   terms of exp (|a| + |b|).
 
 ## Known vs new

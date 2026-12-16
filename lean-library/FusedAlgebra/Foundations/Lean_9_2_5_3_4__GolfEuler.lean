@@ -4,8 +4,8 @@
   Brennan, Dec 11, 2026, picking the next hole: "Euler's theorem".
 
   Euler's theorem: if a shares no factor with n, then a^φ(n) ≡ 1 mod n, where φ(n) counts the places on the n-step
-  turn that share no factor with n. The repo had φ(30) and φ(210) computed but no proof of the theorem, so this is a
-  first proof. The picture: on the n-step turn, multiplying by a moves the coprime places among themselves with no
+  turn that share no factor with n. The repo had φ(30) and φ(210) computed but no proof of the theorem, so this is the
+  first proof of it in this repo. The picture: on the n-step turn, multiplying by a moves the coprime places among themselves with no
   two landing together, so it only reshuffles them (a candidate move, yield fills). Multiply all the coprime places
   before and after the shuffle: the products agree, and the after-product has an extra a for each place.
 

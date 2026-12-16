@@ -41,7 +41,7 @@ The figure's printout checks the pin and the identity numerically ([`figures_out
 - The theorem takes the pin as a hypothesis: for every k, some N(k) ≥ k + 1 with π ≤ w(N(k)) ≤ (1 + 1/(k + 1))·π.
   The Gamma route proves it at N(k) = (k + 1)².
 - log, exp and π are the bracket numbers of pages 9.2.5.4.6, 9.2.5.4.32 and 9.2.5.4.7; the gaps and C are page
-  9.2.5.4.42's. No real numbers.
+  9.2.5.4.42's. No real-number type.
 
 ## Known vs new
 

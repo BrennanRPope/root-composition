@@ -21,7 +21,7 @@ them, and in a surprising way:
   (ab = (a ∘ b − a − b)/k). So the operation and the table are the same information, and the only thing the operation
   filters on is grouping. Proved in Lean for every table over any additive group (`circ_assoc_iff`,
   `circ_comm_iff`, `table_from_circ`, `dial_groups_iff`).
-- **So the hunch holds for every grouped system, and fails exactly at grouping.** Every Clifford algebra, at every
+- **So the operation keeps every grouped system, the doubling recipe builds the Clifford algebras, and it fails exactly at grouping.** Every Clifford algebra, at every
   size and every mix of squares (+1, −1 and 0), is built by one repeated step and passes (`cl_groups`,
   `cl_circ_groups`). The octonions, the sedenions, Lie tables and Jordan tables don't group, so the operation can't
   hold them; that is a bound, not a gap ([C116](../0_4_4_1__number-jobs/README.md), C124 on

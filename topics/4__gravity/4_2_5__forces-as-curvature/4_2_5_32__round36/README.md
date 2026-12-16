@@ -29,7 +29,7 @@ Rounds 1 to 35 put the operation on a 3-sphere, where it is the quaternion sandw
    - Run down with only the Standard Model's particles, the three couplings never meet at one point. Hypercharge meets the weak force near 10¹³ GeV, hypercharge meets colour near 2 × 10¹⁴ GeV, and the weak force meets colour near 10¹⁷ GeV. Forcing a single meeting predicts sin²θ_W = 0.208 at the Z mass, where 0.231 is measured.
    - Textbook SO(10) models fix this with a stage in between (for example SU(4) × SU(2) × SU(2)) or with new particles. The operation doesn't supply either yet.
 
-**Does this open a lead? Yes, within the build.** For the first time the operation's own symmetry holds colour, the weak force and hypercharge together, with the measured charges and cancelled anomalies. The only thing chosen is the size of the sphere the operation lives on. The physics of SO(10) is textbook, so this isn't new physics. But it turns round 33's dead end into three concrete questions:
+**Does this open a lead? Yes, within the build.** With the operation's sphere version put on a 10-sphere, its rotations (SO(10), as for any round 10-sphere) hold colour, the weak force and hypercharge together, with the measured charges and cancelled anomalies. The size of the sphere is chosen to fit, not derived. The physics of SO(10) is textbook, so this isn't new physics. But it turns round 33's dead end into three concrete questions:
 - Does anything in the axioms pick a 10-sphere over a 3-sphere?
 - Does the way the operation's symmetry breaks give a stage in between that makes the couplings meet?
 - Can anything pick the hand? Round 32's answer was no, and that still holds here.

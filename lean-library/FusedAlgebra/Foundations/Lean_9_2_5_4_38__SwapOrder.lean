@@ -18,7 +18,7 @@ whose area to 1 is π/4 (page 35). One grid of small cells added both ways gives
 Known math: Fubini's theorem for Riemann (Darboux) integrals on a rectangle, and the classical proof of
 ∫₀^∞ e^(−x²) dx = √π/2 by the substitution y = x·s instead of polar coordinates. Mathlib: `MeasureTheory.integral_prod`,
 `intervalIntegral_intervalIntegral_swap`, `integral_gaussian`. Ours: on brackets of fractions in core Lean, with
-box sums and no real numbers, no `sorry`. Assumptions: 0 ≤ R; the column heights are monotone in each cell (they are:
+box sums and no real-number type, no `sorry`. Assumptions: 0 ≤ R; the column heights are monotone in each cell (they are:
 x·e^(−x²(1 + s²)) rises then falls in x and falls in s).
 -/
 

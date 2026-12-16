@@ -45,7 +45,7 @@ corner, which shrinks just as before (right). No complex numbers are needed: the
 ## Assumptions
 
 - t is a fraction; cos is the bracket of page 9.2.5.4.1. Equality is the relation ≈ of page 9.2.5.4.3.
-- No real numbers, no complex numbers, no quotient.
+- No real-number type, no complex numbers, no quotient.
 
 ## Known vs new
 

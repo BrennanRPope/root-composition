@@ -54,7 +54,7 @@ module is missing.
 python3 tools/run_checks.py --framework
 ```
 
-The last line should read `18 of 18 check scripts pass.` Each line before it is `PASS` or `FAIL`, the script, its time,
+The last line should read `N of N check scripts pass.`, with the same number twice Each line before it is `PASS` or `FAIL`, the script, its time,
 and either its pass count or the reason it failed.
 
 **Rerun one check.** Name its script. For example, the Boolean lattice, the theory's shape:

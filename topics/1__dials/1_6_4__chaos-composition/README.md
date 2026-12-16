@@ -271,7 +271,7 @@ ideas held at once, nesting, special cases, outside results called.
 | Special cases | 0 | 0, but the numbers are hand-built | Equal-ratio and unequal-ratio pairs handled apart |
 | Outside results | 0 | Unique prime factorization | Hochman, Breuillard–Varjú, Feng–Hu, Kamalutdinov–Tetenov, Perron–Frobenius |
 
-So ours uses fewer tricks and is easier to hold in your head, and it is global. It is not a free win: Choffrut also
+The three proofs prove different statements, and this table is our own count, not an outside judgement. On that count ours uses fewer tricks and is easier to hold in your head, and it is global. It is not a free win: Choffrut also
 proves the converse (which partially commutative monoids fit 2×2 matrices at all) and gives concrete integers, and
 Bárány–Verma need quantitative separation for dimension, which an exact algebraic statement doesn't give. The
 comparison is of the faithfulness step only. Choffrut's scan is partly unreadable, so his column is from its readable

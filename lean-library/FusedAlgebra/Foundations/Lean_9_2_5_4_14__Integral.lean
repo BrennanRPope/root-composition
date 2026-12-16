@@ -16,7 +16,7 @@
   First checks: the area under x from 0 to 1 is 1/2 and under x² is 1/3.
 
   Known math: all of it (Riemann sums, Newton and Leibniz). Ours: the route, an area built as a number by brackets
-  of fractions in core Lean with no real numbers, and slope bounds in place of continuity. Mathlib has
+  of fractions in core Lean with no real-number type, and slope bounds in place of continuity. Mathlib has
   `intervalIntegral` and `intervalIntegral.integral_eq_sub_of_hasDerivAt` on the reals. The discrete form by the
   operation is `ftc` on page 7.2.1. Core Lean only, no `sorry`.
 -/

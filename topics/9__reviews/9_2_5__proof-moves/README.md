@@ -1,4 +1,4 @@
-# Proof moves: a proof language made of the operation's own steps
+# Proof moves: a curated vocabulary of named Lean lemmas, starting from the operation's own steps
 
 **Tree [9.2.5-W](../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave
 

@@ -23,7 +23,7 @@ And Brennan's hunch that "we're starting to sound like the dials in our law" hol
 - **the width:** it sets the odds (width²) and the information (−2 × log of the width);
 - **the angle:** it only matters when two arrows are added (interference).
 
-The Bloch helix of a qubit can be built from the axioms alone.
+The Bloch helix of a qubit can be drawn with the operation on the complex dial.
 
 ![Odds from not knowing where it started](figures/wo1_odds_from_the_start.png)
 

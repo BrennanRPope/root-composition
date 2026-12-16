@@ -58,7 +58,7 @@ The figure's printout checks both panels numerically ([`figures_output.txt`](fig
 
 - **Known:** H. Robbins, "A remark on Stirling's formula", *Amer. Math. Monthly* 62 (1955) 26–29; telescoping sums.
   Mathlib: `Stirling.stirlingSeq`, `Stirling.log_stirlingSeq_diff_hasSum`, `Finset.sum_range_sub`.
-- **Reframed (ours):** proved on brackets of fractions in core Lean, with no real numbers, and with the fall proved for
+- **Reframed (ours):** proved on brackets of fractions in core Lean, with no real-number type, and with the fall proved for
   any fractions N and F. Not new math.
 
 ## Files

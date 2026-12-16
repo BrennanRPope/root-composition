@@ -2,7 +2,7 @@
 
 **Tree [3.1.8-S](../../../../docs/TREE.md)** · solid · 3 Quantum › 3.1 Why quantum needs i
 
-**Verdict.** Rotations on their own don't force it, because real-number quantum mechanics also evolves by rotations. Add two textbook facts, energy = ħ × turning rate and "only energy differences matter", and a five-line proof follows: every Hamiltonian must turn states with one and the same quarter turn J (J² = −1). That J does the job of i in Schrödinger's equation, and it is shared by the whole world, which rules out real quantum mechanics with independent parts.
+**Verdict.** Rotations on their own don't force it, because real-number quantum mechanics also evolves by rotations. Add two textbook facts, energy = ħ × turning rate and "only energy differences matter", and two more assumptions stated below (A5, A6), and a five-line proof follows: every Hamiltonian must turn states with one and the same quarter turn J (J² = −1). That J does the job of i in Schrödinger's equation, and it is shared by the whole world, which rules out real quantum mechanics with independent parts under the usual tensor product.
 
 Asked by Brennan (Nov 26): "I really want to prove quantum mechanics requires complex numbers because the steps along the way are rotations."
 

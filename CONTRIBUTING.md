@@ -97,7 +97,7 @@ Lean version, and the commands for the checks and the Lean build. The short vers
 
 ```
 python3 -m pip install -r tools/requirements-checks.txt
-python3 tools/run_checks.py --framework        # expect: 18 of 18 check scripts pass.
+python3 tools/run_checks.py --framework        # expect: every framework check passes.
 bash lean-library/build.sh                     # needs Lean, see docs/SETUP.md
 ```
 
@@ -159,6 +159,19 @@ Brennan's words: "I prefer to use existing work to try to figure this out as opp
   see where it doesn't fit"). When a parameter, piece or form is chosen to match a target instead of derived, the page
   is flagged **forced fit** on the tree and the claim in the `forced-fit` column of the claims table, each saying what
   was tuned, against what, and where it broke ([docs/TREE.md](docs/TREE.md)).
+
+### Saying no more than is shown (Brennan, Dec 16, 2026: "I just wanna make sure we're not over claiming anything"; then "Fix all 51")
+
+Six house rules from the Dec 15, 2026 review, one for each way a sentence here has said more than its evidence. A reviewer checks a change against them.
+
+1. **Say which step Lean checks.** Beside a physics or modelling result, "Lean: X" is not enough when X is only the last algebra step. Write "Lean checks the last step; *the field equation* is a hypothesis", naming what enters as a hypothesis.
+2. **Name the chosen piece in the opening.** A page that chose or fitted a form (a cost, a size, a rule picked to give γ = 1) says so in its first lines, not only in a lower section. Never write "nothing tuned" or "from the axioms alone" when a piece was chosen.
+3. **Keep "proved" for proofs.** A hand argument is "shown by hand"; a result resting on interval arithmetic or other computation is "computer-assisted"; neither is refereed until it is; and "proved in Lean" means a Lean theorem with no named input standing in for the hard step.
+4. **No counts that stand in for depth.** Don't put "65 checks, 22 Lean theorems" beside a claim, or a theorem total in a citation or summary. Where a count is really needed, generate it and say what kind of statements it counts (most are short identities).
+5. **Names don't speak for statements.** Where a Lean name or page title promises more than the statement (`NoFreyCurve`, "Rouché", "a proof language"), the sentence beside it says what is actually stated: a reduction, a discrete or sampled version, a vocabulary of named lemmas.
+6. **Current state first, history after.** A current-facing description (README, FOR-MATHEMATICIANS, AXIOMS, an S page's opening) says what holds now in one place. Dated notes ("Dec 9: …") go in the changelogs or the page's own history section, and open problems are marked as future work, apart from results.
+
+Also: "not found in print" says which searches it rests on ("in the searches recorded on this page"); "new" in the novelty column means a real search found nothing, not that the reading is ours.
 
 ### Test against observations, not against another theory's readings (Brennan, Dec 2, 2026)
 

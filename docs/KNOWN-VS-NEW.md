@@ -7,7 +7,7 @@ after searching, never that nobody has it.*
 
 ## The answer first
 
-- **83 known, 34 new here, 39 unsure** (156 items so far; the time study's five rows were lit-checked Nov 28, see below).
+- **84 known, 33 new here, 39 unsure** (156 items so far; the time study's five rows were lit-checked Nov 28, see below).
 - The core operation, the two-dial law and most physics rounds are known math or physics. **20 of the known items are new
   framings of known results**, which is real work but not a new result.
 - What's new here is mostly **links between fields** and **formal (Lean) work**, plus a few results: the fused hyperoperation
@@ -30,7 +30,7 @@ Rules for sorting:
 - **New here:** a real search found nothing, or the audit found the pieces but not the link. Say exactly what's new.
 - **Unsure:** the search was thin or not done. These are the next literature checks.
 
-## Known (83)
+## Known (84)
 
 | # | Item | What's known, or exactly what's new here | Where | Added |
 |---|---|---|---|---|
@@ -119,8 +119,9 @@ Rules for sorting:
 | K45 | A linear recurrence run backward has the reciprocal polynomial, and is conjugate to its reverse only if its spectrum is closed under inversion (invertible is not reversible); the number of expanding directions is a conjugacy invariant; Narayana's cows grow by the supergolden (Pisot) ratio; causal sets: order + number = geometry, sequential growth with label invariance and Bell causality, Λ ~ 1/√V, sprinkling keeps Lorentz invariance, Kleitman–Rothschild dominance, no quantum dynamics yet | Lamb-Roberts 1998; Devaney 1976; Katok-Hasselblatt 1995; OEIS A000930; Bombelli et al. 1987; Rideout-Sorkin 2000; Sorkin 1991; Ahmed et al. 2004; Dowker-Henson-Sorkin 2004; Kleitman-Rothschild 1975; Surya 2019 | `time-study/written-edge` | 2026-11-30 |
 | K46 | Newton's forward differences and falling factorials; dual numbers with ε² = kε and the time-scale product rule; Taylor-mode automatic differentiation; forward Euler's stability disc and backward Euler; symmetric (adjoint) one-step methods and Crank–Nicolson; the explicit heat-step limit; Kovalevskaya's divergent heat series; leapfrog and upwind exact at Courant 1; related rates; Gaussian integral by polar coordinates. New is only the reading: the time step is the operation, backward Euler's slope is the operation's inverse, the stability disc is centred on the wall | Boole 1860; Jordan 1939; Hilger 1988; Moore 1966; Dahlquist 1963; Hairer-Lubich-Wanner 2006; Crank-Nicolson 1947; Courant-Friedrichs-Lewy 1928; Kovalevskaya 1875; Stewart, Calculus | `7_2_9__jet-solver` | 2026-12-01 |
 | K47 | The twist cost of a smooth field is the squared commutator of its currents (Skyrme 1961), on a 2-sphere the Faddeev–Niemi term (1997); with it Hopf knots are stable at a size set by the two strengths (Battye–Sutcliffe 1998), without it Derrick's scaling (1964) shrinks them; pressure scales as volume and only squeezes; decay rate = assault frequency × Gamow factor (1928) | new framing: the stretch cost as sync and the twist cost as the operation's order gap, so the clock net's collapses and the Skyrme term are one fact; decay read as soup hits | `4_4_29_37__smooth-soup-knots` | 2026-12-03 |
+| NT | Explicit shared-centre dims | link: explicit families and plane version (line formula Barany-Verma 2025); known, moved from New here on Dec 16, 2026 (FOR-MATHEMATICIANS corrected Dec 15) | `prior-art-audit` | 2026-11-27 |
 
-## New here (34)
+## New here (33)
 
 | # | Item | What's known, or exactly what's new here | Where | Added |
 |---|---|---|---|---|
@@ -133,7 +134,6 @@ Rules for sorting:
 | M108 | No non-decreasing f with f(f(n)) = 2^n on N | nothing found after a real search | `prior-art-audit` | 2026-11-27 |
 | M189 | (log n)/n^2 constant | link: the constant not found (Zolotarev 1957 unread) | `prior-art-audit` | 2026-11-27 |
 | M67 | TL tangles and parabola | nothing found after a real search | `prior-art-audit` | 2026-11-27 |
-| NT | Explicit shared-centre dims | link: explicit families and plane version (line formula Barany-Verma 2025) | `prior-art-audit` | 2026-11-27 |
 | A03 | Size consistency k=1 | link: cross-link | `prior-art-audit` | 2026-11-27 |
 | A10 | Madelung exceptions | link: cross-link | `prior-art-audit` | 2026-11-27 |
 | G1 | One law: kinetics, synapse, AMH | link: cross-link | `prior-art-audit` | 2026-11-27 |

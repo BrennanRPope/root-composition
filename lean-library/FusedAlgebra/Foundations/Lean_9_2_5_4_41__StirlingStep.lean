@@ -12,7 +12,7 @@
   which adds up in closed form. At y = (n + 1)/n, z = 1/(2n + 1), and the ceiling's extra piece is exactly
   1/(12n) − 1/(12(n + 1)), which is what makes Stirling's remainder telescope.
 
-  Core Lean only; no real numbers.
+  Core Lean only; no real-number type.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log
 import FusedAlgebra.Topics.Lean_0_3_1__E

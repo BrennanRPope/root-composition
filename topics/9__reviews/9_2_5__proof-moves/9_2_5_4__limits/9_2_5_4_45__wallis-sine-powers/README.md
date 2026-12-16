@@ -48,7 +48,7 @@ The figure's printout checks I₀, I₁, the reduction, the fall and the circle 
 
 - The areas are page 9.2.5.4.14's areas of fraction curves on [0, 1] with a slope bound; the rates are the close
   antiderivatives of pages 9.2.5.4.18 and 9.2.5.4.20. π is page 9.2.5.4.7's, met here through page 9.2.5.4.36's angle
-  area. No real numbers.
+  area. No real-number type.
 - The reciprocal rule asks G ≥ 1 on the interval, which 1 + s² meets; it is stated in that form, not for any G ≠ 0.
 
 ## Known vs new
@@ -57,7 +57,7 @@ The figure's printout checks I₀, I₁, the reduction, the fall and the circle 
   half-angle (Weierstrass) substitution; the reciprocal rule. Mathlib: `integral_sin_pow`, `Real.Wallis.W`,
   `Real.tendsto_prod_pi_div_two`, `HasDerivAt.inv`.
 - **Reframed (ours):** the whole route on fraction curves, with the circle walked by fractions so no root or sine of a
-  number appears; core Lean, no real numbers. Not new math.
+  number appears; core Lean, no real-number type. Not new math.
 
 ## Files
 

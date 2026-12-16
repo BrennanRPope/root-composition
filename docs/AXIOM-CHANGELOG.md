@@ -15,6 +15,23 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-16 · corrected: core result 2.10 is partly derived, not derived
+
+- **What changed:** wording only; no axiom or core result was added, dropped or reflagged. Core result 2.10 (two cells
+  combine as the tensor product, C120) now reads "partly derived: it follows from axioms 2b and 7a to 7c, two of which
+  (7b, 7c) are flagged readings". The Dec 15 entry below had made it "derived from the axioms, two of which (7b, 7c)
+  are flagged readings", which contradicts the definition the README uses (derived means no flagged axiom or unproven
+  piece in the chain). Also reworded: the half-turn lines in sections 2 and 3 (when a value's lift squares to −1, two
+  steps give −1 and four give 1, the sign pattern of a spin-½ half turn; reading it as spin is our interpretation) and
+  the Penrose spin-network line (the lift supplies the 2j+1 weights; the coefficients are the standard Racah ones).
+- **Why:** Brennan, Dec 15 to 16, 2026: "I just wanna make sure we're not over claiming anything", then "Fix all 51"
+  (the Dec 15 review's overclaim list, items 2, 8 and 33).
+- **What it fixed:** one definition of "derived" across the README and AXIOMS.md.
+- **What it broke or put at risk:** none known yet. The Lean is unchanged.
+- **Pages and claims affected:** docs/AXIOMS.md sections 2.10 and 3; README.md; C120's row already states the
+  axioms it rests on.
+- **Commit:** this push.
+
 ### 2026-12-15 14:25 · corrected: wording left out of date by the axiom 6 and 7 split
 
 - **What changed:** wording only; no axiom or core result was added, dropped or reflagged. (1) Two cells combine as a

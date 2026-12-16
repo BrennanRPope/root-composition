@@ -13,7 +13,7 @@ The picture. Walk the quarter circle by the slope s of the half-angle ray, s fro
 (cos θ, sin θ) = ((1 − s²)/(1 + s²), 2s/(1 + s²)), a fraction for every fraction s (the rational parametrization of
 the circle), and the angle grows at the rate 2/(1 + s²), twice the angle rate of page 9.2.5.4.35. So the area under
 sinᵐ θ over the quarter turn is the area under (2s/(1 + s²))ᵐ · 2/(1 + s²) for s from 0 to 1: a fraction curve, with
-no square root, no sine as a number and no real numbers.
+no square root, no sine as a number and no real-number type.
 
 Three facts about these areas Iₘ (from which Wallis' squeeze follows in a few lines; one proof per fact, so it is left to page 9.2.5.4.44):
 - I₀ = π/2 (twice the angle area to 1, page 9.2.5.4.36) and I₁ = 1;
