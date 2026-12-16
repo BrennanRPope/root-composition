@@ -1,0 +1,350 @@
+/-
+  FusedAlgebra.Foundations.Lean_9_2_5_1__LevelSets: cover, restrict, act, glue: the sheaf pattern as moves (tree 9.2.5.1)
+  ====================================================================================================================
+
+  Brennan, Dec 16, 2026 (call, 11:05 to 11:12 AM CT, passed on word for word by his main channel): a way to
+  "decompose into higher dimensions into lower dimensions into simpler ways of displaying things that otherwise
+  wouldn't be able to be seen", a 3D graph as a series of 2D slices, 4D as a grid of 2D slices; "more broad ... part of
+  the actual root composition language. As a way to decompose and view as slices"; "And then aggregated, like you can
+  look at the whole thing and put it back together"; "I'm thinking you'll be able to slice it apart make some
+  transformation and then put it all back together." Told that the standard version is a sheaf (cover a thing with
+  pieces, work on each piece, glue them back with one rule: where two pieces overlap they agree), with the way of
+  slicing as a parameter, he said "I like it", and to build it that way from the start: "I think so because it'll be
+  more accessible to everyone." And: "I'm not trying to like come up with something that no one's ever thought of
+  before. But I do think it's an important idea that you can view and then do simple things that you know how to do
+  and then put it back into a view a bigger view."
+
+  Plain picture. Cover the thing with pieces (patches). The pieces may overlap or not. Keep only what each piece
+  sees (restrict). Do something simple on each piece (act). Then glue the pieces back into one whole: this works
+  exactly when the pieces agree wherever they overlap. Slicing is the special cover with no overlaps: pick a
+  measurement (a key) and take, for each value, the points that measure exactly that value (a level set). In polar
+  coordinates, fixing the radius gives a circle and fixing the angle gives a ray, so a slice is "fix the value of a
+  function", not "pull off an axis", and it works in any coordinates. For slices there is also a total: the
+  operation's big composition of the whole is the big composition of each slice's own total (Cavalieri, Fubini).
+
+  Single responsibility, two fields and six candidate moves:
+
+  | piece | what it does | kind |
+  |---|---|---|
+  | `Piece.patch` (field) | which points this piece covers | field |
+  | `Piece.localSection` (field) | the values this piece holds on its points | field |
+  | **cover by level sets** | the slicing kind: one patch per value of a key, no overlaps | candidate move (a cover) |
+  | **restrict to cover** | give each patch the whole's values, kept on that patch | candidate move (shape-changing) |
+  | **is agreeing on overlaps** | test: wherever two pieces both cover a point, their values match | candidate move (test) |
+  | **glue pieces** | one whole from the pieces: at each point, the first covering piece's value | candidate move (shape-changing) |
+  | **yield glued pieces agree with every piece** | if the pieces agree on overlaps, the glued whole matches every piece | candidate move (fact) |
+  | **yield chain of whole equal chain of level set chains** | for slices: total of the whole = total of the slices' totals | candidate move (fact, uses the operation) |
+
+  The way of slicing is the cover, a parameter: level sets of any key (`cover_by_level_sets`), overlapping patches
+  (any list of tests), residues mod p (the key x mod p, as with elliptic curves mod p). Fields first (Brennan, Dec 14,
+  2026): what a piece covers and what it holds are its two fields, read as `piece.patch` and `piece.localSection`;
+  restricting and gluing change shape, so they are moves. The act step is Lean's own `List.map` over the pieces (the
+  move map was dropped as a copy, Dec 12, 2026), so it is not a new move. The whole chain cover → restrict → act →
+  glue is split-apply-combine; it is not yet a shortcut, since no proof uses it (shortcuts name chains that recur). A
+  grid of slices (4D as rows and columns of 2D slices) is a cover by level sets of a pair of keys, laid out in rows and
+  columns; the layout is a way of drawing, not a proof step, so it is not a move. Restricting and then gluing gives
+  the whole back (`yield_glued_restriction_equal_original`), so glue undoes restrict.
+
+  Standard terms. Mathematics: a sheaf on a finite space (topology, algebraic geometry): an open cover, restriction
+  maps, the locality and gluing axioms, a global section from compatible local sections; level set, fiber (fibre) or
+  preimage f⁻¹(c), cross-section; for smooth keys, a foliation by level sets (differential geometry); reduction mod p
+  (number theory, the local-global idea); partitions of unity (analysis, gluing by weights instead). The total from
+  slices: Cavalieri's principle, Fubini's theorem, the fiberwise sum (Mathlib `Finset.sum_fiberwise`). Computer
+  science: SQL `WHERE key = c` (one slice), `GROUP BY key` (all slices), `UNION ALL` or a `COALESCE` join (glue), an
+  aggregate of per-group aggregates; map-reduce; split-apply-combine; divide and conquer; domain decomposition with
+  halo exchange (parallel computing: pieces that overlap must agree on the overlap). Graphics and visualization:
+  slicing a volume, texture atlases with seams, tiled rendering, small multiples or faceting. Physics: a foliation of
+  spacetime by constant-time slices; coordinate charts of an atlas agreeing on overlaps. Signal processing: the
+  overlap-add method (cut a signal into overlapping windows, filter each, add back), analysis and resynthesis.
+  Conjugation (transform, work, transform back) is the same pattern with one piece. Mathlib: `TopCat.Sheaf`,
+  `TopCat.Sheaf.existsUnique_gluing`, `Set.preimage`, `Finset.fiberwise`, `Finset.sum_fiberwise`.
+
+  Known math: all of it, the standard sheaf pattern (Leray, Cartan; Grothendieck for general covers), the fiberwise
+  sum, Cavalieri and Fubini; credited, not new. The restatement through the operation's big composition is ours.
+  Added as candidates on the coordinator's word, passing on Brennan's call (Dec 16, 2026), with 0 uses, for his
+  review; nothing is promoted. Finite lists of points, any key type with decidable equality, generic commutative
+  semiring for the totals, so no real numbers. Core Lean 4 only (no mathlib, no `sorry`).
+-/
+
+import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
+
+namespace Moves.LevelSets
+
+open CircleOp Moves Moves.Borrowed Lean.Grind
+
+set_option linter.unusedSectionVars false
+
+/-- A piece of a cover: a patch and the values held on it.
+    Plain words: one piece of the whole, with a rule for which points it covers and what it says at those points.
+    Formal: a pair (U, s) with U : α → Bool a patch and s : α → β a section, read only on the points where U holds. -/
+structure Piece (α β : Type) where
+  /-- Which points this piece covers.
+      Standard terms: an open set of a cover (topology); a chart's domain (geometry); a `WHERE` clause (SQL);
+      a tile or window (graphics, signal processing). -/
+  patch : α → Bool
+  /-- The values this piece holds, read on its patch.
+      Standard terms: a local section (sheaf theory); a chart's coordinates (geometry); one group's rows (SQL);
+      one panel's data (faceting). -/
+  localSection : α → β
+
+variable {α β κ : Type}
+
+/-- **cover by level sets**: the slicing kind of cover, one patch for each listed value of a key.
+    Plain words: pick a measurement and some values of it; each value's patch is the points that measure exactly
+    that value. Fixing the radius gives circles, fixing the angle gives rays, fixing z gives flat layers, fixing
+    x mod p gives the residues mod p. The patches never overlap.
+    Formal: `cover_by_level_sets key levels = levels.map (fun c x => decide (key x = c))`, the level sets (fibers)
+    key⁻¹(c) for c in levels.
+    Standard terms: level sets or fibers of a function, a partition by values (mathematics; Mathlib `Set.preimage`,
+    `Finset.fiberwise`); a foliation (geometry); `GROUP BY key` (SQL); the shuffle by key (map-reduce); slicing a volume,
+    small multiples (graphics). -/
+def cover_by_level_sets [DecidableEq κ] (key : α → κ) (levels : List κ) : List (α → Bool) :=
+  levels.map (fun c x => decide (key x = c))
+
+/-- What the slicing cover holds: each patch is the level set of one listed value. -/
+theorem cover_by_level_sets_patch_iff [DecidableEq κ] (key : α → κ) (levels : List κ) {U : α → Bool}
+    (hU : U ∈ cover_by_level_sets key levels) : ∃ c ∈ levels, ∀ x, U x = true ↔ key x = c := by
+  simp only [cover_by_level_sets, List.mem_map] at hU
+  obtain ⟨c, hc, rfl⟩ := hU
+  exact ⟨c, hc, fun x => by simp⟩
+
+/-- **restrict to cover**: give each patch of a cover the whole's values, kept on that patch.
+    Plain words: cut the whole along the cover, so each piece knows only its own part.
+    Formal: `restrict_to_cover cover f = cover.map (fun U => ⟨U, f⟩)`; a piece's values are read only where its
+    patch holds.
+    Standard terms: restriction maps of a sheaf, f|_U (mathematics); `WHERE` per group, split (SQL, split-apply-combine);
+    domain decomposition (parallel computing); windowing (signal processing). -/
+def restrict_to_cover (cover : List (α → Bool)) (f : α → β) : List (Piece α β) :=
+  cover.map (fun U => ⟨U, f⟩)
+
+/-- What restricting keeps: every piece holds the whole's values. -/
+theorem restrict_to_cover_keeps_values (cover : List (α → Bool)) (f : α → β) {p : Piece α β}
+    (hp : p ∈ restrict_to_cover cover f) : p.localSection = f := by
+  simp only [restrict_to_cover, List.mem_map] at hp
+  obtain ⟨U, _, rfl⟩ := hp
+  rfl
+
+/-- **is agreeing on overlaps**: on the listed points, wherever two pieces both cover a point, their values match.
+    Plain words: check the seams: where pieces overlap, they must say the same thing.
+    Formal: `∀ x ∈ xs, ∀ p ∈ ps, ∀ q ∈ ps, p.patch x → q.patch x → p.localSection x = q.localSection x`, as a Bool.
+    Standard terms: compatible local sections, agreeing on overlaps U ∩ V (sheaf theory); a consistent atlas
+    (geometry); halo cells in agreement (parallel computing); seamless tiles (graphics). -/
+def is_agreeing_on_overlaps [DecidableEq β] (ps : List (Piece α β)) (xs : List α) : Bool :=
+  xs.all (fun x => ps.all (fun p => ps.all (fun q =>
+    !(p.patch x && q.patch x) || decide (p.localSection x = q.localSection x))))
+
+/-- The test, read as a statement: wherever two pieces both cover a listed point, their values match. -/
+theorem is_agreeing_on_overlaps_iff [DecidableEq β] (ps : List (Piece α β)) (xs : List α) :
+    is_agreeing_on_overlaps ps xs = true ↔ ∀ x ∈ xs, ∀ p ∈ ps, ∀ q ∈ ps,
+      p.patch x = true → q.patch x = true → p.localSection x = q.localSection x := by
+  simp only [is_agreeing_on_overlaps, List.all_eq_true, Bool.or_eq_true, Bool.not_eq_true',
+    Bool.and_eq_false_iff, decide_eq_true_eq]
+  constructor
+  · intro h x hx p hp q hq hpx hqx
+    rcases h x hx p hp q hq with (h1 | h1) | h1
+    · simp_all
+    · simp_all
+    · exact h1
+  · intro h x hx p hp q hq
+    by_cases hpx : p.patch x = true
+    · by_cases hqx : q.patch x = true
+      · exact Or.inr (h x hx p hp q hq hpx hqx)
+      · exact Or.inl (Or.inr (by simpa using hqx))
+    · exact Or.inl (Or.inl (by simpa using hpx))
+
+/-- **glue pieces**: one whole from the pieces: at each point, the value of the first piece that covers it.
+    Plain words: put the pieces back together; outside every piece, use the fallback value.
+    Formal: `glue_pieces ps d x = (ps.find? (·.patch x)).elim d (·.localSection x)`.
+    When the pieces agree on overlaps, which covering piece is read does not matter
+    (`yield_glued_pieces_agree_with_every_piece`).
+    Standard terms: gluing compatible sections into a global section (sheaf theory); `COALESCE` over the pieces,
+    `UNION ALL` (SQL); combine (split-apply-combine); reduce (map-reduce); stitching tiles (graphics); overlap-add
+    (signal processing). -/
+def glue_pieces (ps : List (Piece α β)) (d : β) (x : α) : β :=
+  match ps.find? (fun p => p.patch x) with
+  | some p => p.localSection x
+  | none => d
+
+/-- Restricting and then gluing gives back the whole on every covered point (glue undoes restrict). -/
+theorem yield_glued_restriction_equal_original (cover : List (α → Bool)) (f : α → β) (d : β) (x : α)
+    (hx : cover.any (fun U => U x)) : glue_pieces (restrict_to_cover cover f) d x = f x := by
+  unfold glue_pieces
+  cases h : (restrict_to_cover cover f).find? (fun p => p.patch x) with
+  | some p =>
+    have hp := List.mem_of_find?_eq_some h
+    simp only [restrict_to_cover, List.mem_map] at hp
+    obtain ⟨U, _, rfl⟩ := hp
+    rfl
+  | none =>
+    rw [List.find?_eq_none] at h
+    simp only [List.any_eq_true] at hx
+    obtain ⟨U, hU, hUx⟩ := hx
+    have := h ⟨U, f⟩ (List.mem_map.mpr ⟨U, hU, rfl⟩)
+    simp_all
+
+/-- **yield glued pieces agree with every piece**: if the pieces agree on overlaps at the listed points, the glued
+    whole matches every piece on its own patch there.
+    Plain words: when the seams match, the put-back whole says what each piece said.
+    Formal: `is_agreeing_on_overlaps ps xs → x ∈ xs → p ∈ ps → p.patch x → glue_pieces ps d x = p.localSection x`.
+    Standard terms: the gluing axiom of a sheaf (mathematics; Mathlib `TopCat.Sheaf.existsUnique_gluing`); a join that
+    returns each group's own rows (SQL). Uniqueness, the locality axiom, is `yield_glued_restriction_equal_original`'s
+    partner: two wholes that match on every piece are equal on the covered points. -/
+theorem yield_glued_pieces_agree_with_every_piece [DecidableEq β] (ps : List (Piece α β)) (xs : List α) (d : β)
+    (hagree : is_agreeing_on_overlaps ps xs = true) {x : α} (hx : x ∈ xs) {p : Piece α β} (hp : p ∈ ps)
+    (hpx : p.patch x = true) : glue_pieces ps d x = p.localSection x := by
+  unfold glue_pieces
+  cases h : ps.find? (fun q => q.patch x) with
+  | some q =>
+    have hq := List.mem_of_find?_eq_some h
+    have hqx : q.patch x = true := by simpa using List.find?_some h
+    simp only [is_agreeing_on_overlaps, List.all_eq_true] at hagree
+    have := hagree x hx q hq p hp
+    simp only [hqx, hpx, Bool.and_self, Bool.not_true, Bool.false_or, decide_eq_true_eq] at this
+    exact this
+  | none =>
+    rw [List.find?_eq_none] at h
+    exact absurd hpx (by simpa using h p hp)
+
+/-! ## Slices: the cover with no overlaps, and the total from the slices -/
+
+section Totals
+variable {R : Type} [CommSemiring R]
+
+/-- The big composition does not see order: any reshuffle has the same total (dial k).
+    Dial 1 is `CircleOp.foldCirc_perm`; this is the same fact on every dial. Mathlib: `List.Perm.prod_eq`. -/
+theorem chain_perm (k : R) {l l' : List R} (h : l.Perm l') : chain k l = chain k l' := by
+  induction h with
+  | nil => rfl
+  | cons x _ ih => simp only [chain]; rw [ih]
+  | swap x y l => simp only [chain]; unfold circK; grind
+  | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+
+/-- The total of two lists run together is the composition of their totals (dial k). -/
+theorem chain_append (k : R) : ∀ l l' : List R, chain k (l ++ l') = circK k (chain k l) (chain k l')
+  | [], l' => by simp only [List.nil_append, chain]; unfold circK; grind
+  | a :: l, l' => by simp only [List.cons_append, chain]; rw [chain_append k l l', circK_assoc]
+
+variable [DecidableEq κ]
+
+/-- The points of each slice, run together. -/
+def sliceMembers (key : α → κ) (levels : List κ) (xs : List α) : List α :=
+  levels.flatMap (fun c => xs.filter (fun x => decide (key x = c)))
+
+/-- Taking out one value first leaves the other slices as they were. -/
+theorem sliceMembers_drop_level {key : α → κ} {c : κ} :
+    ∀ (cs : List κ), c ∉ cs → ∀ xs : List α,
+      sliceMembers key cs (xs.filter (fun x => !decide (key x = c))) = sliceMembers key cs xs
+  | [], _, _ => rfl
+  | d :: cs, h, xs => by
+    have hd : d ≠ c := fun e => h (e ▸ List.mem_cons_self ..)
+    have hcs : c ∉ cs := fun m => h (List.mem_cons_of_mem _ m)
+    have ih := sliceMembers_drop_level (key := key) cs hcs xs
+    simp only [sliceMembers, List.flatMap_cons] at ih ⊢
+    rw [ih, List.filter_filter]
+    congr 1
+    apply List.filter_congr
+    intro x _
+    by_cases hx : key x = d
+    · simp [hx, hd]
+    · simp [hx]
+
+/-- The slices of a cover by level sets hold every point once, when every point's key is listed once. -/
+theorem sliceMembers_perm (key : α → κ) :
+    ∀ (levels : List κ) (xs : List α), levels.Nodup → (∀ x ∈ xs, key x ∈ levels) →
+      (sliceMembers key levels xs).Perm xs
+  | [], xs, _, hcov => by
+    cases xs with
+    | nil => exact List.Perm.refl _
+    | cons x _ => exact absurd (hcov x (List.mem_cons_self ..)) (List.not_mem_nil)
+  | c :: cs, xs, hnd, hcov => by
+    have hc : c ∉ cs := (List.nodup_cons.mp hnd).1
+    have hcs : cs.Nodup := (List.nodup_cons.mp hnd).2
+    have hrest : ∀ x ∈ xs.filter (fun x => !decide (key x = c)), key x ∈ cs := by
+      intro x hx
+      rw [List.mem_filter] at hx
+      have hne : key x ≠ c := by simpa using hx.2
+      rcases List.mem_cons.mp (hcov x hx.1) with e | m
+      · exact absurd e hne
+      · exact m
+    have ih := sliceMembers_perm key cs _ hcs hrest
+    rw [sliceMembers_drop_level cs hc xs] at ih
+    show (xs.filter (fun x => decide (key x = c)) ++ sliceMembers key cs xs).Perm xs
+    exact (List.Perm.append_left _ ih).trans (List.filter_append_perm _ xs)
+
+/-- The total over the slices run together is the total of the slices' totals. -/
+theorem chain_sliceMembers (k : R) (key : α → κ) (val : α → R) (xs : List α) :
+    ∀ levels : List κ, chain k ((sliceMembers key levels xs).map val)
+      = chain k (levels.map (fun c => chain k ((xs.filter (fun x => decide (key x = c))).map val)))
+  | [] => rfl
+  | c :: cs => by
+    have ih := chain_sliceMembers k key val xs cs
+    simp only [sliceMembers] at ih ⊢
+    simp only [List.flatMap_cons, List.map_append, List.map_cons, chain]
+    rw [chain_append, ih]
+
+/-- **yield chain of whole equal chain of level set chains**: if every point's key is one of the listed values, each
+    listed once, the operation's big composition of a value over the whole list is the big composition of the
+    slices' own big compositions.
+    Plain words: total each slice, then total the slices, and you get the total of the whole. Add up a solid slice by
+    slice (Cavalieri), on any dial of the operation.
+    Formal: `levels.Nodup → (∀ x ∈ xs, key x ∈ levels) → chain k (xs.map val)
+      = chain k (levels.map (fun c => chain k ((xs.filter (key · = c)).map val)))`, the slices being the patches of
+    `cover_by_level_sets key levels`.
+    Standard terms: the fiberwise sum (mathematics; Mathlib `Finset.sum_fiberwise`, `Finset.prod_fiberwise`, for + and
+    ×, not the operation); Cavalieri's principle and Fubini's theorem (the whole from its slices); `SUM` over
+    `GROUP BY` then over the groups (SQL); reduce (map-reduce); combine (split-apply-combine). -/
+theorem yield_chain_of_whole_equal_chain_of_level_set_chains (k : R) (key : α → κ) (val : α → R)
+    (levels : List κ) (xs : List α) (hnd : levels.Nodup) (hcov : ∀ x ∈ xs, key x ∈ levels) :
+    chain k (xs.map val)
+      = chain k (levels.map (fun c => chain k ((xs.filter (fun x => decide (key x = c))).map val))) := by
+  rw [← chain_sliceMembers k key val xs levels]
+  exact (chain_perm k ((sliceMembers_perm key levels xs hnd hcov).map val)).symm
+
+end Totals
+
+/-! ## Examples: a 5 × 5 grid of whole-number points, sliced into circles and rays, and glued back -/
+
+/-- The grid points (x, y) with −2 ≤ x, y ≤ 2. -/
+def grid5 : List (Int × Int) :=
+  [-2, -1, 0, 1, 2].flatMap (fun x => [-2, -1, 0, 1, 2].map (fun y => (x, y)))
+
+/-- Squared radius x² + y²: fixing it gives a circle (no square roots needed). -/
+def radiusSq (p : Int × Int) : Int := p.1 * p.1 + p.2 * p.2
+
+/-- The direction of a point, with the positive scale removed: (x, y) divided by gcd(x, y). Fixing it gives a ray
+    from the centre (the centre itself is its own slice, (0, 0)). -/
+def direction (p : Int × Int) : Int × Int :=
+  let g : Int := Int.ofNat (Int.gcd p.1 p.2)
+  (p.1 / g, p.2 / g)
+
+/-- The squared radii met on the grid. -/
+def radiusLevels : List Int := [0, 1, 2, 4, 5, 8]
+
+/-- Polar slices, radius fixed: the six circles through the grid hold 1, 4, 4, 4, 8 and 4 points. -/
+example : (cover_by_level_sets radiusSq radiusLevels).map (fun U => (grid5.filter U).length) = [1, 4, 4, 4, 8, 4] := by
+  decide
+
+/-- Polar slices, angle fixed: the ray through (1, 1) holds (1, 1) and (2, 2). -/
+example : (cover_by_level_sets direction [(1, 1)]).map (fun U => grid5.filter U) = [[(1, 1), (2, 2)]] := by
+  decide
+
+/-- Act on each slice, then glue: double the height x + y on every circle; the glued whole is the doubled height. -/
+example : (grid5.map (glue_pieces ((restrict_to_cover (cover_by_level_sets radiusSq radiusLevels)
+      (fun p : Int × Int => p.1 + p.2)).map (fun pc => ⟨pc.patch, fun p => 2 * pc.localSection p⟩)) 0))
+    = grid5.map (fun p => 2 * (p.1 + p.2)) := by
+  decide
+
+/-- Two overlapping patches (the left half x ≤ 0 and the right half x ≥ 0) that agree on the seam x = 0. -/
+example : is_agreeing_on_overlaps
+    [(⟨fun p => decide (p.1 ≤ 0), fun p => p.1 * p.1 + p.2⟩ : Piece (Int × Int) Int),
+     ⟨fun p => decide (0 ≤ p.1), fun p => p.1 * p.1 + p.2⟩] grid5 = true := by
+  decide
+
+/-- Totals from slices: the big composition on dial 1 of the heights x + y over the grid, circle by circle. -/
+example : chain (1 : Int) (grid5.map (fun p => p.1 + p.2))
+    = chain 1 (radiusLevels.map (fun c => chain 1 ((grid5.filter (fun x => decide (radiusSq x = c))).map
+        (fun p => p.1 + p.2)))) :=
+  yield_chain_of_whole_equal_chain_of_level_set_chains 1 radiusSq _ radiusLevels grid5 (by decide) (by decide)
+
+end Moves.LevelSets

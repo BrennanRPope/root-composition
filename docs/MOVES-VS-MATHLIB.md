@@ -190,6 +190,21 @@ done as a field." The new structures and their nearest Mathlib names:
 | `RisingFalling`: `rising`, `falling`, the corner height | Dec 14 | none | says more; the corner height replaced the move yield rising falling area at most corner box |
 | `ByPartsCurves`: the curves and rates of a by-parts step | Dec 14 | the hypotheses of `intervalIntegral.integral_mul_deriv_eq_deriv_mul` | says more: bundles them |
 | `WellOrderedSizes`: `le`, `lt`, `wf` | Dec 14 | `IsWellOrder`, `WellFoundedLT` | duplicate; open question to him whether descent should read its `wf` field |
+| `Piece`: `patch`, `localSection` (the sheaf pattern) | Dec 16 | a section over an open set in `TopCat.Presheaf` (Mathlib's sheaves are over topological spaces and categories, not finite lists) | wrapper of the idea, not of a Mathlib structure: finite, no topology needed |
+
+### The sheaf pattern (Dec 16, 2026)
+
+Brennan's slice-act-glue idea (call, Dec 16, 2026: "slice it apart make some transformation and then put it all back
+together"; "I like it" to building it as a sheaf). Six candidates in `Lean_9_2_5_1__LevelSets.lean`, checked by name:
+
+| Candidate | Nearest Lean or Mathlib (checked) | Mark | Proposal |
+|---|---|---|---|
+| cover by level sets | `Set.preimage f {c}`, `Finset.fiberwise`, `Finset.filter` | wrapper | keep as veneer: the name says what it is for, and it is the cover parameter of the pattern |
+| restrict to cover | `TopCat.Presheaf` restriction maps (on open sets) | wrapper | keep as veneer: finite, no topology |
+| is agreeing on overlaps | `TopCat.Presheaf.IsCompatible` | wrapper | keep as veneer, same reason |
+| glue pieces | the glued section from `TopCat.Sheaf.existsUnique_gluing` | wrapper | keep as veneer, same reason |
+| yield glued pieces agree with every piece | `TopCat.Sheaf.existsUnique_gluing` | wrapper | keep as veneer, same reason |
+| yield chain of whole equal chain of level set chains | `Finset.sum_fiberwise`, `Finset.prod_fiberwise` (for + and × only) | says more: the operation's big composition on any dial | keep |
 
 ### Renamed or merged since Dec 11 (already judged on Dec 11)
 

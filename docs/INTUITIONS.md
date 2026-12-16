@@ -9,6 +9,26 @@ them, what led to it as far as we can tell, what we tried, and how it came out, 
 the idea was already in print, so that nobody reads a match with the literature as a discovery. Context marked
 *(guess)* is our reconstruction, not something he said. Newest first; add an entry whenever a hunch steers the work.
 
+## Dec 16, 2026
+
+### Slice it apart, act, and put it back together
+
+- *His words (call, Dec 16, 2026, relayed from his main chat):* "decompose into higher dimensions into lower dimensions
+  into simpler ways of displaying things"; "slice it apart make some transformation and then put it all back
+  together". On building it as the sheaf pattern: "I like it"; "it'll be more accessible to everyone"; "I'm not trying
+  to like come up with something that no one's ever thought of before".
+- *Context:* he pictured a 3D shape as 2D slices and a 4D one as a grid of slices, and asked the polar question:
+  fixing the radius gives a circle, fixing the angle gives a ray. *(guess)* The Root Composition Language had a
+  Fubini move for areas and a GROUP BY, but no general way to cut by any key and glue back.
+- *Tried:* slicing written as fixing the value of a function (the key), on the sheaf pattern: cover, restrict, act on
+  each piece, glue where overlaps agree, with the key as the parameter. One field and six candidate moves on
+  [9.2.5.1](../topics/9__reviews/9_2_5__proof-moves/9_2_5_1__borrowed-operations/README.md) (round 6), proved in core Lean.
+  The radius key gives the circles and the direction key the rays on a 5 × 5 grid.
+- *How it came out:* built as candidates, with no real proof using them yet. The act in the middle is plain `map`,
+  and the whole chain is split-apply-combine, not yet a shortcut.
+- *Known:* yes. Sheaves (Leray, Cartan, Grothendieck), level sets and fibers, Cavalieri and Fubini, SQL `GROUP BY`,
+  split-apply-combine. Only stating the totals fact for the big composition on any dial is a reframing.
+
 ## Dec 12, 2026
 
 ### Keep things finite until there is a limit to point to

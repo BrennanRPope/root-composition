@@ -462,6 +462,55 @@ Left out: the boolean operations of solid geometry (union, intersection, differe
 step found yet); D3's contours (marching squares) and Blender's subdivision surfaces, which work cell by cell by design;
 Babylon.js and PlayCanvas, whose curve and camera tools match Three.js's.
 
+## Round 6: slicing and gluing, the sheaf pattern (Dec 16, 2026)
+
+Brennan, on a call (relayed from his main chat): "decompose into higher dimensions into lower dimensions into simpler
+ways of displaying things"; a 3D shape as 2D slices, 4D as a grid of slices; and in polar terms, fixing the radius
+gives a circle and fixing the angle gives a ray. Then "put it back together": "slice it apart make some
+transformation and then put it all back together". He liked building it on the sheaf pattern ("I like it"; "it'll be
+more accessible to everyone"; "I'm not trying to like come up with something that no one's ever thought of before").
+This is a standard idea, credited below, not a new one.
+
+**The pattern.** Cover the space with pieces, restrict a function to each piece, act on each piece, and glue the
+pieces back where their overlaps agree. The slicing kind is a parameter: slicing is *fixing the value of a function*
+(the key), so the radius key gives circles, the direction key gives rays, and a pair of keys gives a grid. Lean:
+[`Lean_9_2_5_1__LevelSets.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__LevelSets.lean),
+core Lean 4, standard axioms only.
+
+| Name | Kind | What it does, in plain words |
+|---|---|---|
+| `Piece` (fields `patch`, `localSection`) | field | One piece: where it lives (a yes-or-no test per point) and what it says there. |
+| cover by level sets | candidate (query) | Given a key and a list of values, one patch per value: the points where the key takes that value. |
+| restrict to cover | candidate (camera) | Cuts a function into one piece per patch. |
+| is agreeing on overlaps | candidate (query) | Tests, on a list of points, that any two pieces give the same value wherever both apply. |
+| glue pieces | candidate (camera) | Puts pieces back into one function: at each point, the first piece whose patch holds it. Proof: `yield_glued_restriction_equal_original` (cut then glue gives back the original on every covered point). |
+| yield glued pieces agree with every piece | candidate (query) | If the pieces agree on overlaps, the glued function matches each piece on its patch. |
+| yield chain of whole equal chain of level set chains | candidate (query) | The big composition of a list on dial k equals the composition of each slice's composition, for distinct levels that cover the keys. |
+
+**What was already there.** Fubini for areas (`yield equal iterated areas by swapping order`), splitting an area at a
+point, GROUP BY by layer (section above), and list flattening (`unnest`, dropped Dec 12 as a copy of
+`List.flatMap`). Not there: slicing by fixing a function's value, and gluing.
+
+**Answers to the questions asked.**
+
+- *Is the middle step a new move?* No. Acting on each piece is Lean's `List.map` over the pieces (or the act
+  inside each local section); map was dropped as a copy on Dec 12, so it stays a plain Lean function.
+- *Is the whole chain a shortcut?* Not yet. It is split-apply-combine (Wickham 2011), map-reduce, SQL's
+  `GROUP BY` with an aggregate; it becomes a shortcut once a real proof uses the chain.
+- *One slice alone* is `List.filter`, SQL's `WHERE`: no new move.
+- *The grid display* of a 4D shape is a cover by a pair of keys; drawing it is a picture, not a proof step, so no
+  move (Tufte's small multiples).
+- *Polar* works: the key x² + y² gives the circles and the direction key gives the rays (examples in the Lean file
+  on a 5 × 5 grid of whole-number points: circle counts 1, 4, 4, 4, 8, 4; the ray through (1, 1) holds (1, 1) and
+  (2, 2)).
+- *Fourier analysis* also decomposes and resynthesises, but into a sum of parts, not a partition of the space; its
+  signal-processing cousin overlap-add is closer to gluing. Not built here.
+
+**Standard names.** Level set, fiber, preimage (mathematics); foliation and cross-section (geometry);
+`WHERE`, `GROUP BY`, `UNION` (SQL); split-apply-combine and map-reduce (computing); small multiples (graphics);
+restriction, gluing, sheaf (Leray 1946, Cartan, Grothendieck); Cavalieri's principle and Fubini's theorem for
+totals by slices; conjugation (cut, act, put back) for the act-in-the-middle shape.
+
 ## Assumptions
 
 - Most of this is a catalogue, not a result: every "yes" is a judgement about which proofs would get shorter,
@@ -473,6 +522,10 @@ Babylon.js and PlayCanvas, whose curve and camera tools match Three.js's.
 - Round 2 (LINQ, records) is a survey: the gains are judgements; SelectMany (`unnest`), Any (`probe`) and Take, Skip and TakeWhile (`cut`) are built and proved over any commutative semiring, `probe_wall` with no zero divisors and 1 ≠ 0. Items 2, 4 and 5 hold on one dial over values with no zero divisors (2) or commuting values (4, 5); across dials order matters.
 - Round 3 (graphics beyond the shaders, animation included) is a survey; slide, zoom, unwrap and morph are built (slide over any commutative semiring and, in lerp form, any field with k ≠ 0; zoom over any commutative semiring with k′·s = k; unwrap and morph over the whole numbers, with morph's hypotheses the quarter-turn conditions and the points given as readings on a p-step circle, not as points of the plane). Morph's continuous form is stated, not proved: it needs real numbers and the sampling step. The morph picture is checked numerically for its own points only. The Three.js names are from its documented API as known, not re-read line by line for this page. The identities in items 1, 2, 6 and 7 are one-line algebra over the fractions with k ≠ 0 (item 2 is proved, `dial_rescale`); item 3's turn count is the argument principle, known, and in core Lean it would be a discrete version.
 - Rounds 4 and 5 (splines; alternatives to Three.js) are surveys, and the gains are judgements, except hull, push and bisect, which are built: hull over the fractions (any weights at least zero; the Bézier form for the quadratic curve only), push over the whole numbers with angles read on a p-step circle and the quarter-turn condition on every pushed step as a hypothesis, bisect for samples at whole-number steps (the continuous intermediate value theorem is not proved; it needs real numbers). Degree elevation is a standard Bézier fact, not proved here. The names are from the libraries' documented APIs as known, not re-read line by line.
+- Round 6 (the sheaf pattern): the covers are finite lists of patches given as yes-or-no tests, not open sets of a
+  topology; gluing takes the first piece that holds a point, so it is well defined without assuming agreement, and
+  agreement is a hypothesis only of `yield_glued_pieces_agree_with_every_piece`. The totals fact needs the levels
+  distinct and covering every key; it uses classical logic (`Classical.choice`) through list lemmas.
 - The three families were read from what they are known for (standard library functions, SQL clauses, shader
   built-ins); no one language's documentation was quoted.
 
@@ -486,6 +539,10 @@ Babylon.js and PlayCanvas, whose curve and camera tools match Three.js's.
 - **Known (round 3).** Lerp, look-at, perspective projection, scene graphs, easing and blending are standard graphics (any textbook, and libraries such as Three.js). Homotopy invariance of the winding number and its reparametrization invariance are standard complex analysis. Reading a ∘ b as a lerp toward the wall is the affine map written about its fixed point, which is known; naming it as a move is ours. The finite morph is the discrete dog-on-a-leash lemma (Poincaré–Bohl, a case of Rouché's theorem), the step behind certified winding-number computations; unwrapping a phase from readings with short steps is standard (phase unwrapping, numpy's `unwrap`).
 - **Known (rounds 4 and 5).** The convex hull property, degree elevation, the hodograph and de Casteljau's algorithm are standard (Farin, Curves and Surfaces for CAGD); positivity by Bernstein coefficients is a known certificate in verified computation. The argument principle, the intermediate value theorem, Rouché's theorem, Minkowski sums and stereographic projection are textbook. That a quadratic Bézier's control polygon is "two lines" bounding the curve is known; Brennan's call picture is that fact.
 - **Known (built from rounds 4 and 5).** Hull is the convex hull property of Bernstein weights; push is the winding number of zᵐ∘γ being m times that of γ, in a discrete form; bisect is the discrete intermediate value theorem and binary search. Proving them in core Lean and naming them as moves is ours.
+- **Known (round 6).** Restriction and gluing are the sheaf axioms (Leray 1946; Cartan; Grothendieck), on finite
+  covers here; level sets and fibers are textbook; totals by slices are Cavalieri's principle and Fubini's theorem,
+  and in finite form Mathlib's `Finset.sum_fiberwise`. Split-apply-combine is Wickham (2011). Stating the totals fact
+  for the big composition on any dial k (sums at k = 0, products after the lift) is a reframing.
 - **Reframing.** Lining each of them up with a move of the operation, and asking which would shorten proofs here.
 - **Tried in Lean, also known.** ∏(1 + k·aᵢ) = Σ kʲ·eⱼ is the generating function of the elementary symmetric
   functions. That the commutator of two maps y = m·x + b is a shift by (m₁ − 1)·b₂ − (m₂ − 1)·b₁, and that two

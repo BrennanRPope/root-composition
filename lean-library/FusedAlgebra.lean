@@ -17,6 +17,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__TryMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
 import FusedAlgebra.Foundations.Lean_9_2_5_1__InvariantDerivative
+import FusedAlgebra.Foundations.Lean_9_2_5_1__LevelSets
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Animate
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Curves
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing

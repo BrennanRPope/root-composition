@@ -27,6 +27,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__TryMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
 import FusedAlgebra.Foundations.Lean_9_2_5_1__InvariantDerivative
+import FusedAlgebra.Foundations.Lean_9_2_5_1__LevelSets
 import FusedAlgebra.Foundations.Lean_9_2_5_1__ViewAsMirror
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Animate
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Curves
@@ -167,6 +168,45 @@ example (p : List Int) (a : Int) :
     Moves.InvariantDerivative.invariant_derivative 1 p a
       = (view_as_affine_map 1 a).slope * Moves.InvariantDerivative.polynomial_derivative p a :=
   Moves.InvariantDerivative.invariant_derivative_equal_slope_times_derivative 1 p a
+
+-- move: cover by level sets | query | candidate | Moves.LevelSets.cover_by_level_sets_patch_iff, def:Moves.LevelSets.cover_by_level_sets
+-- Example (setting: the 5 × 5 grid, key x² + y²): fixing the squared radius slices the grid into six circles.
+example : (Moves.LevelSets.cover_by_level_sets Moves.LevelSets.radiusSq Moves.LevelSets.radiusLevels).map
+    (fun U => (Moves.LevelSets.grid5.filter U).length) = [1, 4, 4, 4, 8, 4] := by decide
+
+-- move: restrict to cover | camera | candidate | Moves.LevelSets.restrict_to_cover_keeps_values, def:Moves.LevelSets.restrict_to_cover
+-- Example: every piece of a restriction holds the whole's values (here the height x + y), read on its own patch.
+example (cover : List (Int × Int → Bool)) (p : Moves.LevelSets.Piece (Int × Int) Int)
+    (hp : p ∈ Moves.LevelSets.restrict_to_cover cover (fun q => q.1 + q.2)) : p.localSection = fun q => q.1 + q.2 :=
+  Moves.LevelSets.restrict_to_cover_keeps_values cover _ hp
+
+-- move: is agreeing on overlaps | query | candidate | Moves.LevelSets.is_agreeing_on_overlaps_iff, def:Moves.LevelSets.is_agreeing_on_overlaps
+-- Example (setting: the left half x ≤ 0 and the right half x ≥ 0 of the grid, overlapping on x = 0): they agree there.
+example : Moves.LevelSets.is_agreeing_on_overlaps
+    [(⟨fun p => decide (p.1 ≤ 0), fun p => p.1 * p.1 + p.2⟩ : Moves.LevelSets.Piece (Int × Int) Int),
+     ⟨fun p => decide (0 ≤ p.1), fun p => p.1 * p.1 + p.2⟩] Moves.LevelSets.grid5 = true := by decide
+
+-- move: glue pieces | camera | candidate | Moves.LevelSets.yield_glued_restriction_equal_original, def:Moves.LevelSets.glue_pieces
+-- Example: restrict the height x + y to the circles, glue it back, and read it at (1, 2): 3, the height itself.
+example : Moves.LevelSets.glue_pieces (Moves.LevelSets.restrict_to_cover
+    (Moves.LevelSets.cover_by_level_sets Moves.LevelSets.radiusSq Moves.LevelSets.radiusLevels)
+    (fun q : Int × Int => q.1 + q.2)) 0 (1, 2) = 3 := by decide
+
+-- move: yield glued pieces agree with every piece | query | candidate | Moves.LevelSets.yield_glued_pieces_agree_with_every_piece
+-- Example: two pieces that agree on overlaps; the glued whole matches the second piece wherever it covers.
+example (ps : List (Moves.LevelSets.Piece Int Int)) (xs : List Int)
+    (h : Moves.LevelSets.is_agreeing_on_overlaps ps xs = true) (x : Int) (hx : x ∈ xs)
+    (p : Moves.LevelSets.Piece Int Int) (hp : p ∈ ps) (hpx : p.patch x = true) :
+    Moves.LevelSets.glue_pieces ps 0 x = p.localSection x :=
+  Moves.LevelSets.yield_glued_pieces_agree_with_every_piece ps xs 0 h hx hp hpx
+
+-- move: yield chain of whole equal chain of level set chains | query | candidate | Moves.LevelSets.yield_chain_of_whole_equal_chain_of_level_set_chains
+-- Example (setting: dial 1, the heights x + y on the grid, sliced into circles): total circle by circle.
+example : chain (1 : Int) (Moves.LevelSets.grid5.map (fun p => p.1 + p.2))
+    = chain 1 (Moves.LevelSets.radiusLevels.map (fun c => chain 1 ((Moves.LevelSets.grid5.filter
+        (fun x => decide (Moves.LevelSets.radiusSq x = c))).map (fun p => p.1 + p.2)))) :=
+  Moves.LevelSets.yield_chain_of_whole_equal_chain_of_level_set_chains 1 Moves.LevelSets.radiusSq _
+    Moves.LevelSets.radiusLevels Moves.LevelSets.grid5 (by decide) (by decide)
 
 -- move: view as reflected | camera | candidate | Moves.Borrowed.view_as_reflected_keeps_mirror, Moves.Borrowed.view_as_reflected_twice, Moves.Borrowed.view_as_reflected_diagonal_is_swizzle, Moves.Borrowed.view_as_reflected_half_is_flip, Moves.Borrowed.view_as_reflected_floor, def:view_as_reflected, Moves.Borrowed.swizzle_twice, Moves.Borrowed.swizzle_size, Moves.Borrowed.swizzle_cmul, def:swizzle, Moves.ProofGolf.Cantor.view_as_mirror_about_half, Moves.ProofGolf.Cantor.view_as_mirror_about_half_moves
 example (a b d : Rat) : Moves.Borrowed.view_as_reflected (Moves.Borrowed.tripleParts 0 0 1) 0 (Moves.Borrowed.tripleParts a b d) =

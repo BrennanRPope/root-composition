@@ -24,3 +24,5 @@ WellOrderedSizes.le	WellOrderedSizes	lean-library/FusedAlgebra/Foundations/Lean_
 WellOrderedSizes.lt	WellOrderedSizes	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_16__GolfDyadicDial.lean	known	1		Strictly below, between two sizes.
 WellOrderedSizes.wf	WellOrderedSizes	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_16__GolfDyadicDial.lean	known	1		No endless strictly falling run of sizes. Open question to Brennan whether descent should read this field.
 SupportProfile.exactCount	SupportProfile	lean-library/FusedAlgebra/Topics/Lean_1_4_5_1__SupportCountGap.lean	reframing	1		For each size m, how many elements need exactly one given group of m atoms; summed over the cube layers it counts what k atoms hold.
+Piece.patch	Piece	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__LevelSets.lean	known	0		Where one piece of the sheaf pattern lives: a yes-or-no test for each point (the open set of a sheaf, here any finite patch).
+Piece.localSection	Piece	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__LevelSets.lean	known	0		What one piece says on its patch: the local section of a sheaf, read only where the patch says yes.
