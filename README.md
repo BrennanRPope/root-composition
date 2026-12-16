@@ -8,15 +8,27 @@
 [![sorry: 0](https://img.shields.io/badge/sorry-0-brightgreen)](ASSUMPTIONS.md)
 [![Reality Check](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FBrennanRPope%2Froot-composition%2Freality-check-results%2Fbadge.json)](https://github.com/BrennanRPope/root-composition/blob/reality-check-results/REALITY-CHECK.md)
 
-Root Composition is an open-source mathematics project. It starts from the straight line y = mx + b that everyone meets in school, finds one simple rule inside it,
+**What this project is for.** Root Composition studies one binary operation, a ∘ₖ b = a + b + k·ab, as a common language for the places in mathematics and physics where things compose. The operation is classical: it is Jacobson's circle operation and the multiplicative formal group law, and through 1 + k(a ∘ₖ b) = (1 + ka)(1 + kb) it is ordinary multiplication in shifted coordinates. The project asks how far that one rule reaches: which known composition rules it reproduces, which classifications it organises, and where it stops. Its theorems are checked in Lean 4, and where a page leans on a result it does not prove, the page names it.
 
-    a ∘ₖ b = a + b + k·ab
+**What it offers.**
+- **A lens:** results organised around the operation, with each step read as a turn plus a stretch (a point moving along a helix).
+- **A proof language:** a curated vocabulary of named Lean lemmas ("proof moves") that starts from the operation's own steps, so that a proof reads as a chain of named moves.
+- **A test bed:** known theorems rewritten in that language beside their usual proofs, line for line, and one open problem where it is being tried.
 
-and follows that rule through mathematics and physics to see how much it explains and where it stops. Most of the pieces turn out to be known mathematics, and the project says so wherever they are. Proofs are checked by computer in [Lean](https://lean-lang.org/), calculations are scripts anyone can rerun, and the results that failed are kept beside the ones that worked.
+**What is established.** A library of several thousand machine-checked statements in core Lean 4 with no Mathlib, most of them short identities. Among them:
+- the operation's algebra, and its picture as lines y = (1 + ka)x + a sharing the fixed point −1/k;
+- velocity addition (after the change of variable d(u) = 2u/(1 − u)), Cartesian products and power sets as instances of the operation;
+- the classification of two-dimensional number systems, and which multiplication tables the operation preserves;
+- π, e, Γ(1/2)² = π, Stirling's formula with Robbins' remainder and Wallis's product, built from fractions with no real-number type;
+- Fermat's Last Theorem for exponent 4, Wilson's theorem and Kummer's theorem on the carries in binomial coefficients.
+
+These are known results, reframed or reformalised, and each is labelled as such. One result may be new: a rule for when the Lee–Yang property holds on the ℓp ball (all zeros real exactly when n ≤ 1 + p² or p is even). It is computer-assisted for 1.1 ≤ p ≤ 50, not refereed, and conditional in Lean on named analytic inputs; its proof uses Pólya's and Laguerre's tools rather than the operation.
+
+**What is not claimed.** The physics models here are built on axioms chosen so that known physics comes out. They show where the operation fits; they are not a derivation of physics from first principles, and they do not unify quantum mechanics and gravity.
+
+**Where to go next.** [Key results](docs/CLAIMS.md) (each with its evidence and novelty label) · [The axioms](docs/AXIOMS.md) · [How to check everything](docs/SETUP.md) · [For mathematicians](docs/FOR-MATHEMATICIANS.md) · [Open problems](docs/OPEN-TASKS.md), kept apart from results · How to cite: the DOI badge above.
 
 > *"This work is all about changing perspective in a way that is repeatable and consistent and deterministic."* (Brennan Pope, Nov 30, 2026)
-
-**First time here?** Read this page, then [docs/AXIOMS.md](docs/AXIOMS.md), the one-page picture of the starting assumptions and what follows from them. (The Lean badge above counts the proof checker's own built-in axioms, not the theory's; the theory's axioms are listed only on that page.)
 
 ## What this is
 
