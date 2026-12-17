@@ -110,6 +110,7 @@ def conv (k : R) : List (R × S) → List (R × S) → List (R × S)
   | [], _ => []
   | (a, w) :: f, g => shiftBy k a w g ++ conv k f g
 
+omit [CommRing R] in
 theorem transform_append (χ : R → S) (f g : List (R × S)) :
     transform χ (f ++ g) = transform χ f + transform χ g := by
   induction f with

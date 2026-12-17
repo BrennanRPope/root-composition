@@ -210,7 +210,7 @@ theorem circK_eq_zero_iff_view_as_affine_map_comp_eq_id (k a a' : R) : circK k a
 
 /-- Old name of `circK_eq_zero_iff_view_as_affine_map_comp_eq_id`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem undoes_iff (k a a' : R) : circK k a a' = 0 ↔ view_as_affine_map k a ⊚ view_as_affine_map k a' = Aff.id := by
-  intros; apply circK_eq_zero_iff_view_as_affine_map_comp_eq_id <;> assumption
+  intros; apply circK_eq_zero_iff_view_as_affine_map_comp_eq_id
 
 /-! ### climb and flatten: the discrete helix -/
 

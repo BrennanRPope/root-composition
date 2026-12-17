@@ -25,7 +25,7 @@ namespace Moves.ProofGolf.Pigeonhole
 Mathlib: `Finset.exists_ne_map_eq_of_card_lt_of_maps_to`.
     Standard terms: pigeonhole principle (combinatorics; Mathlib `Finset.exists_ne_map_eq_of_card_lt_of_maps_to`); hash collision (computer science).
     Was: yield shared hole witness pair (naming pass, Dec 14, 2026: "All of them"). -/
-theorem yield_collision_witness_pair {α : Type} [DecidableEq α] {P : List α} (hP : P.Nodup) {n : Nat} (f : α → Nat)
+theorem yield_collision_witness_pair {α : Type} {P : List α} (hP : P.Nodup) {n : Nat} (f : α → Nat)
     (hf : ∀ p ∈ P, f p < n) (hmore : n < P.length) : ∃ p ∈ P, ∃ q ∈ P, p ≠ q ∧ f p = f q := by
   refine Classical.byContradiction fun hno => absurd (List.Nodup.length_le_of_subset (l₁ := P.map f) (l₂ := List.range n) ?_ ?_) ?_
   · exact List.pairwise_map.2 (hP.imp_of_mem fun hp hq hpq e => hno ⟨_, hp, _, hq, hpq, e⟩)

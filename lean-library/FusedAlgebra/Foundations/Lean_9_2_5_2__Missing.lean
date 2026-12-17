@@ -49,7 +49,7 @@ theorem fst_sq_le_size2 (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := sq_le_of_add
 
 /-- Old name of `fst_sq_le_size2`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem drop_size (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := by
-  intros; apply fst_sq_le_size2 <;> assumption
+  intros; apply fst_sq_le_size2
 
 /-! ### discriminate: read a quadratic's discriminant -/
 

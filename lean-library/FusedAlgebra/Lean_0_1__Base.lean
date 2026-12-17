@@ -246,7 +246,7 @@ theorem sumL_map_cons (a : R) (gs : List (List R)) :
 theorem one_add_foldCirc_eq_corners (l : List R) :
     1 + foldCirc l = sumL ((groups l).map prodL) := by
   induction l with
-  | nil => simp only [foldCirc, groups, List.map, prodL, sumL] <;> grind
+  | nil => simp only [foldCirc, groups, List.map, prodL, sumL]
   | cons a l ih =>
     simp only [foldCirc, groups, List.map_append]
     rw [sumL_append, sumL_map_cons, ← ih]

@@ -194,7 +194,7 @@ theorem engine_cascade (Qh e1 e2 : Rat) :
   unfold circK; grind
 
 /-- Carnot: η(Th,Tc) = η(Th,Tm) ◯[−1] η(Tm,Tc); the lift 1 − η is Tc/Th. -/
-theorem carnot_series (h m c : Rat) (hh : h ≠ 0) (hm : m ≠ 0) :
+theorem carnot_series (h m c : Rat) (hm : m ≠ 0) :
     1 - c / h = circK (-1) (1 - m / h) (1 - c / m) := by
   unfold circK; grind
 
@@ -210,7 +210,7 @@ theorem fridge_cascade (Qc u1 u2 : Rat) :
 
 /-- Running an engine backwards is the circle inverse:
     u = η/(1 − η) = circInv(−η). -/
-theorem reverse_is_inverse (eta : Rat) (h : 1 - eta ≠ 0) :
+theorem reverse_is_inverse (eta : Rat) :
     eta / (1 - eta) = circInv (-eta) := by
   unfold circInv; grind
 
@@ -424,9 +424,9 @@ theorem chain3_disc (a b : Rat) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) 
 
 /-- With i·i = −1, the operation at (k, q) read in units i·a is the operation at (i·k, −q):
     numerator…
-    The hypothesis is not used: the identity holds for every i (the Mathlib copy drops it). Over ℚ no i
-    has i·i = −1, so as stated here it is vacuous (Dec 8, 2026 review); read the Mathlib copy. -/
-theorem wick_num (i k a b : Rat) (hi : i * i = -1) :
+    The identity holds for every i, so it takes no hypothesis on i (the Dec 8, 2026 review found the old
+    i·i = −1 hypothesis vacuous over ℚ; dropped Dec 17, 2026, as the Mathlib copy does). -/
+theorem wick_num (i k a b : Rat) :
     i * a + i * b + k * (i * a) * (i * b) = i * (a + b + (i * k) * a * b) := by grind
 
 /-- …and denominator.  On the k = 0 axis thermal tanh addition (two walls)

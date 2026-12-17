@@ -17,6 +17,8 @@ Asked which linters the core library could use, he said "Look into it", then, on
 
 The counts are the first run's and will change as the library does; the build log has the current ones.
 
+On Dec 17, 2026, on his "Fix everything", the proof-tidiness, unused-input and doc warnings were cleared: every step that never ran was removed, unused inputs were dropped (or the instance marked `omit` where a section supplies it), `MultAdd.Toric.P2.P2` became `CircleOp.Toric.P2.Point` (the old name stays as a deprecated alias), and the eleven fields got plain-words and formal docs.
+
 ## Why these and not others
 
 Measured on a full build on Dec 17, 2026 before turning anything on. Left off:

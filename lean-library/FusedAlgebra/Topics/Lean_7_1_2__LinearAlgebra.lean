@@ -161,9 +161,7 @@ theorem circ_not_comm :
   intro h
   have h1 := congrArg M2.a h
   revert h1
-  first
-    | decide
-    | (simp only [circ, add, mul]; grind)
+  decide
 
 /-! ## 4. Rotations: the orthogonal condition is Xᵀ ◯[k] X = 0 -/
 
@@ -347,7 +345,7 @@ theorem det_one_add_skew (s : K) : det (add one (skew s)) = 1 + s * s := by
 
 /-- The Cayley transform of a skew matrix is the rational rotation
     [[p, q], [−q, p]] with p = (1 − s²)/(1 + s²), q = 2s/(1 + s²). -/
-theorem cayley_eq (s : K) (h : 1 + s * s ≠ 0) :
+theorem cayley_eq (s : K) :
     cayley s = ⟨(1 - s * s) / (1 + s * s), 2 * s / (1 + s * s),
                 -(2 * s) / (1 + s * s), (1 - s * s) / (1 + s * s)⟩ := by
   apply M2.ext' <;>
@@ -359,7 +357,7 @@ theorem cayley_eq (s : K) (h : 1 + s * s ≠ 0) :
 /-- The Cayley transform is circle-operation subtraction of S from its transpose: I + (Sᵀ ⊟ S). -/
 theorem cayley_is_msub (s : K) (h : 1 + s * s ≠ 0) :
     cayley s = add one (msubM (transpose (skew s)) (skew s)) := by
-  rw [cayley_eq s h]
+  rw [cayley_eq s]
   apply M2.ext' <;>
   · simp only [msubM, mul, inv]
     rw [det_one_add_skew]

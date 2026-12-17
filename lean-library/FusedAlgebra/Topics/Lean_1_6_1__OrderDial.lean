@@ -60,7 +60,7 @@ theorem app_comp (p q : Int × Int) (x : Int) : app (comp p q) x = app p (app q 
   simp only [app, comp, circ]; grind
 
 theorem comp_id (p : Int × Int) : comp p (0, 0) = p ∧ comp (0, 0) p = p := by
-  simp only [comp, circ]; constructor <;> (apply Prod.ext <;> simp <;> grind)
+  simp only [comp, circ]; constructor <;> (apply Prod.ext <;> simp)
 
 theorem comp_assoc (p q r : Int × Int) : comp (comp p q) r = comp p (comp q r) := by
   simp only [comp, circ]; apply Prod.ext <;> simp <;> grind

@@ -62,7 +62,7 @@ theorem osculating_small : (0 : Rat) * (0 - 1) / 2 = 0 ∧ (1 : Rat) * (1 - 1) /
 theorem half_order_wall (k : Rat) (hk : k ≠ 0) : 1 - k * (2 / k) / 2 = 0 := by grind
 
 /-- Arrhenius ratios over successive steps multiply (as exponents, they add). -/
-theorem arrhenius_steps (r1 r2 r3 : Rat) (h1 : r1 ≠ 0) (h2 : r2 ≠ 0) :
+theorem arrhenius_steps (r1 r2 r3 : Rat) (h2 : r2 ≠ 0) :
     (r2 / r1) * (r3 / r2) = r3 / r1 := by grind
 
 end ChemRates

@@ -177,7 +177,7 @@ theorem yield_probabilistic_sum_stays_in_unit_interval : Guarded (-1 : Rat) (fun
 
 /-- Old name of `yield_probabilistic_sum_stays_in_unit_interval`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem guard_chance : Guarded (-1 : Rat) (fun a => 0 ≤ a ∧ a ≤ 1) := by
-  intros; apply yield_probabilistic_sum_stays_in_unit_interval <;> assumption
+  intros; apply yield_probabilistic_sum_stays_in_unit_interval
 
 /-- **yield_composition_monotone_in_both_inputs** (was bracket): on a dial k ≥ 0, with values ≥ 0, composition keeps order, so a row [a₁, a₂] composed with a row
     [b₁, b₂] lands in [a₁ ∘ b₁, a₂ ∘ b₂]: one row stands for a whole range.

@@ -177,7 +177,7 @@ theorem rsum_add (f g : Nat → Rat) : ∀ m, rsum (fun k => f k + g k) m = rsum
   | m + 1 => by simp only [rsum]; rw [rsum_add f g m]; grind
 
 theorem rsum_mul (c : Rat) (f : Nat → Rat) : ∀ m, rsum (fun k => c * f k) m = c * rsum f m
-  | 0 => by simp [rsum] <;> grind
+  | 0 => by simp [rsum]
   | m + 1 => by simp only [rsum]; rw [rsum_mul c f m]; grind
 
 theorem rsum_shift (f : Nat → Rat) : ∀ m, rsum f (m + 1) = f 0 + rsum (fun k => f (k + 1)) m

@@ -282,15 +282,15 @@ theorem rebit_hidden :
   refine ⟨?_, ?_, ?_⟩
   · intro i j k l
     match i, j, k, l with
-    | 0, 0, _, _ => simp [kron, Y] <;> grind
-    | 1, 1, _, _ => simp [kron, Y] <;> grind
-    | 0, 1, 0, 0 => simp [kron, Y] <;> grind
-    | 0, 1, 1, 1 => simp [kron, Y] <;> grind
+    | 0, 0, _, _ => simp [kron, Y]
+    | 1, 1, _, _ => simp [kron, Y]
+    | 0, 1, 0, 0 => simp [kron, Y]
+    | 0, 1, 1, 1 => simp [kron, Y]
     | 0, 1, 0, 1 => simp [kron, Y] <;> grind
-    | 0, 1, 1, 0 => simp [kron, Y] <;> grind
-    | 1, 0, 0, 0 => simp [kron, Y] <;> grind
-    | 1, 0, 1, 1 => simp [kron, Y] <;> grind
-    | 1, 0, 0, 1 => simp [kron, Y] <;> grind
+    | 0, 1, 1, 0 => simp [kron, Y]
+    | 1, 0, 0, 0 => simp [kron, Y]
+    | 1, 0, 1, 1 => simp [kron, Y]
+    | 1, 0, 0, 1 => simp [kron, Y]
     | 1, 0, 1, 0 => simp [kron, Y] <;> grind
   · simp [kron, Y]; grind
   · intro A B hA hB

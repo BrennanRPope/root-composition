@@ -27,8 +27,20 @@ namespace Moves.ProofGolf.DyadicDial
 /-- A scale of sizes: `lt` strict and well-founded (every falling chain stops), `le` the matching weak order, any two
     sizes compared. Cardinals under choice are one; ℕ is another. -/
 structure WellOrderedSizes (α : Type) where
+  /-- **le**: at most, between two sizes.
+      Plain words: One size is at most another.
+      Formal: le : α → α → Prop, the weak order matching `lt` (`lt_or_ge`, `lt_of_lt_of_le`).
+      Standard terms: ≤ (order theory); non-strict comparison (computer science). -/
   le : α → α → Prop
+  /-- **lt**: strictly below, between two sizes.
+      Plain words: One size is strictly smaller than another.
+      Formal: lt : α → α → Prop, well-founded (`wf`); any two sizes compare: lt x y ∨ le y x.
+      Standard terms: < (order theory); strict comparison (computer science). -/
   lt : α → α → Prop
+  /-- **wf**: no endless strictly falling run.
+      Plain words: You can't keep finding a strictly smaller size forever; every falling chain stops.
+      Formal: WellFounded lt.
+      Standard terms: well-founded relation (set theory); terminating descent (computer science). -/
   wf : WellFounded lt
   lt_or_ge : ∀ x y, lt x y ∨ le y x
   lt_of_lt_of_le : ∀ {x y z}, lt x y → le y z → lt x z

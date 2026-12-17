@@ -154,6 +154,7 @@ structure Eis (R : Type) where
   a : R
   b : R
 
+omit [Lean.Grind.CommRing R] in
 theorem Eis.ext' {x y : Eis R} (h1 : x.a = y.a) (h2 : x.b = y.b) : x = y := by
   cases x; cases y; dsimp only at h1 h2; subst h1; subst h2; rfl
 
@@ -190,6 +191,7 @@ structure Mob (R : Type) where
   γ : R
   δ : R
 
+omit [Lean.Grind.CommRing R] in
 theorem Mob.ext' {x y : Mob R} (h1 : x.α = y.α) (h2 : x.β = y.β) (h3 : x.γ = y.γ)
     (h4 : x.δ = y.δ) : x = y := by
   cases x; cases y; dsimp only at h1 h2 h3 h4; subst h1; subst h2; subst h3; subst h4; rfl

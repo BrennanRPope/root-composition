@@ -133,6 +133,7 @@ variable {α β : Type} [DecidableEq α] [DecidableEq β]
 /-- The product of two lists, as a relation. -/
 def prodL (A : List α) (B : List β) : List (α × β) := A.flatMap (fun a => B.map (fun b => (a, b)))
 
+omit [DecidableEq α] [DecidableEq β] in
 theorem mem_prodL (A : List α) (B : List β) (a : α) (b : β) :
     (a, b) ∈ prodL A B ↔ a ∈ A ∧ b ∈ B := by
   simp [prodL]

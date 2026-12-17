@@ -189,11 +189,13 @@ theorem chart2_trans (c d : Bool × Bool) (v : K × K)
     chart2 d (trans2 c d v) = chart2 c v := by
   simp [chart2, trans2, chart1_trans c.1 d.1 v.1 h1, chart1_trans c.2 d.2 v.2 h2]
 
+omit [DecidableEq K] in
 /-- The cocycle condition: c → d → e equals c → e, so the gluing is
 consistent on every triple overlap. -/
 theorem trans1_cocycle (c d e : Bool) (x : K) : trans1 d e (trans1 c d x) = trans1 c e x := by
   cases c <;> cases d <;> cases e <;> simp [trans1] <;> grind
 
+omit [DecidableEq K] in
 theorem trans2_cocycle (c d e : Bool × Bool) (v : K × K) :
     trans2 d e (trans2 c d v) = trans2 c e v := by
   simp [trans2, trans1_cocycle]

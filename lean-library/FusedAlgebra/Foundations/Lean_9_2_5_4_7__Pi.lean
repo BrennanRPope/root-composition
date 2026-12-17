@@ -18,7 +18,7 @@ open Bracket PiCircle Moves.ProofGolf.Alternating
 namespace PiNumber
 
 theorem pow_le_one' {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) : ∀ n : Nat, x ^ n ≤ 1
-  | 0 => by simp <;> grind
+  | 0 => by simp
   | n + 1 => by
     have ih := pow_le_one' h0 h1 n
     have hp : 0 ≤ x ^ n := yield_product_keeps_sign_above_zero_power .weak h0

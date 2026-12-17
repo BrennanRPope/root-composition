@@ -76,7 +76,7 @@ theorem path_jones_wenzl (m : Nat) (d x : Int) :
 private theorem cheb_pair (d : Int) (m : Nat) :
     jw m d 1 = cheb (m + 1) d ∧ jw (m + 1) d 1 = cheb (m + 2) d := by
   induction m with
-  | zero => constructor <;> simp only [jw, cheb] <;> grind
+  | zero => constructor <;> simp only [jw, cheb]
   | succ m ih =>
     obtain ⟨h0, h1⟩ := ih
     refine ⟨h1, ?_⟩

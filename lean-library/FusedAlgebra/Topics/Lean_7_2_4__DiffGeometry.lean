@@ -60,11 +60,11 @@ theorem central_chart (K c1 c2 r1 r2 : Int) :
 
 /-- The same with the chart point written as (1, r): (1, r₁)(1, r₂) = (1 − K r₁r₂, r₁ + r₂). -/
 theorem central_chart_unit (K r1 r2 : Int) : rmul K (1, r1) (1, r2) = (1 - K * r1 * r2, r1 + r2) := by
-  simp only [rmul]; ext <;> simp <;> grind
+  simp only [rmul]; ext <;> simp
 
 /-- Flat case K = 0: the line t = 1 is carried to itself and chart values add (Galilean shear). -/
 theorem flat_adds (s1 s2 : Int) : rmul 0 (1, s1) (1, s2) = (1, s1 + s2) := by
-  simp only [rmul]; ext <;> simp <;> grind
+  simp only [rmul]; ext <;> simp
 
 /-- Sphere K = 1: the unit circle is closed under turns (complex multiplication). -/
 theorem sphere_closed (c1 s1 c2 s2 : Int) (h1 : c1 * c1 + s1 * s1 = 1) (h2 : c2 * c2 + s2 * s2 = 1) :

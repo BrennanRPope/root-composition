@@ -56,11 +56,11 @@ theorem oct_mul_zero {A B : Rat × Rat} (hA : oct A = 0) (hB : oct B = 0) : oct 
   have a0 : 0 < A.1 ∧ 0 ≤ A.2 ∧ A.2 < A.1 := by
     unfold oct at hA; split at hA
     · assumption
-    · repeat' (first | (split at hA <;> try omega) | omega)
+    · repeat' (first | (split at hA) | omega)
   have b0 : 0 < B.1 ∧ 0 ≤ B.2 ∧ B.2 < B.1 := by
     unfold oct at hB; split at hB
     · assumption
-    · repeat' (first | (split at hB <;> try omega) | omega)
+    · repeat' (first | (split at hB) | omega)
   have m1 : A.2 * B.2 < A.1 * B.1 := by
     have := yield_product_monotone_in_one_input .weak .first (yield_weak_bound_from_strict_bound b0.2.2) a0.2.1
     have := yield_product_monotone_in_one_input .strict .second a0.2.2 b0.1

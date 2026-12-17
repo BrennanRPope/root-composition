@@ -58,7 +58,7 @@ theorem zoom_disc (k d lam : R) : disc (lam * k) (lam * lam * d) = (lam * lam) *
 
 /-! ### 3. Turning by i: two walls ↔ no wall, the border stays put -/
 
-theorem turn_num (i k a b : R) (hi : i * i = -1) :
+theorem turn_num (i k a b : R) :
     circK k (i * a) (i * b) = i * circK (i * k) a b := by
   unfold circK; grind
 

@@ -57,6 +57,7 @@ structure DualNumber (R : Type) where
 
 namespace DualNumber
 
+omit [CommSemiring R] in
 theorem ext' {x y : DualNumber R} (hv : x.value = y.value) (ht : x.tangent = y.tangent) : x = y := by
   cases x; cases y; cases hv; cases ht; rfl
 

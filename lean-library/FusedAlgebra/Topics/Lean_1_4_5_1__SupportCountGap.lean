@@ -42,6 +42,11 @@ open CircleOp.Cube CircleOp.E
     Field: `exactCount m`, the number of its elements whose least support is exactly one given m-set of atoms.
     Plain words: for each size m, how many elements need exactly that particular group of m atoms. -/
 structure SupportProfile where
+  /-- **exactCount**: the count of elements whose least support is exactly one given m-set of atoms.
+      Plain words: For each size m, how many elements need exactly that particular group of m atoms.
+      Formal: exactCount : ℕ → ℕ; summed over the cube layers, Σ_{m<n} C(k, m)·exactCount m counts the elements held
+      by k given atoms with least support of fewer than n atoms (`heldBelow`).
+      Standard terms: support (model theory, nominal sets); exact-support count (combinatorics). -/
   exactCount : Nat → Nat
 
 /-- The elements held by k given atoms whose least support has fewer than n atoms: the m-sets inside the k atoms
@@ -227,7 +232,7 @@ def powersetOfAtoms : SupportProfile where
 /-- The atoms sit on the low side: no element needs more than one atom. -/
 theorem atoms_polynomial (k : Nat) : atoms.held k ≤ (1 + 1) * (1 * (k + 1) ^ 1) :=
   held_polynomial_when_support_bounded atoms (d := 1) (B := 1)
-    (fun m hm => by show (if m = 1 then 1 else 0) = 0; rw [if_neg (by omega)])
+    (fun m hm => by show (if m = 1 then 1 else 0) = 0; rw [ite_eq_right (by omega)])
     (fun m _ => by show (if m = 1 then 1 else 0) ≤ 1; split <;> omega) k
 
 /-- The power set sits on the high side: every support size occurs. -/

@@ -108,6 +108,7 @@ theorem circ_zero (T : V → V → V) (h : Biadd T) (a : V) : circ T 0 a = a ∧
 theorem table_from_circ (T : V → V → V) (a b : V) : T a b = circ T a b - a - b := by
   simp only [circ]; grind
 
+omit [IntModule V] in
 /-- With a dial s = k·(·), k undoable (s' undoes s): k·product groups exactly when the product does. -/
 theorem dial_groups_iff (mul : V → V → V) (s s' : V → V) (hs : ∀ x, s' (s x) = x)
     (hl : ∀ a b, mul (s a) b = s (mul a b)) (hr : ∀ a b, mul a (s b) = s (mul a b)) :
@@ -164,7 +165,7 @@ theorem wall_iff (p q : Rat) :
   · rintro ⟨t, ht⟩
     refine ⟨⟨t + p, -2⟩, ⟨t - p, 2⟩, ?_, ?_, ?_⟩
     · intro h; have := congrArg Pl.y h; simp at this <;> grind
-    · intro h; have := congrArg Pl.y h; simp at this <;> grind
+    · intro h; have := congrArg Pl.y h; simp at this
     · simp only [pmul]; ext <;> simp <;> grind
 
 /-- u² = 2: Δ = 8 > 0, which the sign rule calls split, yet over fractions no two nonzero values multiply to zero. -/

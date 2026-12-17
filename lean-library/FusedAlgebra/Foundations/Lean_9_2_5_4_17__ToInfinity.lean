@@ -67,10 +67,23 @@ theorem diagonalPair_onto (a b : Nat) : ∃ i, diagonalPair i = (a, b) := by
 /-- **Areas out to farther ends**: area j is the area out to the j-th end; past end j, every later area stays within
     tail j of it (both ways), and the tails get as small as you like. -/
 structure OutwardAreas where
+  /-- **area**: the area out to each end.
+      Plain words: The area out to end 0, 1, 2, ..., each a number pinned by a bracket.
+      Formal: area : ℕ → Bracket; area j is the area out to the j-th end.
+      Standard terms: partial integral ∫₀^{x_j} (analysis); truncated integral. -/
   area : Nat → Bracket
+  /-- **tail**: the error bound past each end.
+      Plain words: A fraction that bounds everything past end j, and shrinks below any fraction.
+      Formal: tail : ℕ → ℚ with 0 ≤ tail j (`tail_nonneg`) and ∀ ε > 0, ∃ j, tail j ≤ ε (`tail_small`).
+      Standard terms: tail bound (analysis); truncation error (numerical analysis). -/
   tail : Nat → Rat
   tail_nonneg : ∀ j, 0 ≤ tail j
   tail_small : ∀ ε : Rat, 0 < ε → ∃ j, tail j ≤ ε
+  /-- **settle**: later areas stay within the tail of earlier ones.
+      Plain words: Areas further out stay within the tail of earlier ones, so the area to infinity carries its own
+      error bound.
+      Formal: ∀ j m, j ≤ m → area j ≤ area m + tail j ∧ area m ≤ area j + tail j.
+      Standard terms: Cauchy condition for an improper integral (analysis). -/
   settle : ∀ j m, j ≤ m → area j ≤ add (area m) (ofRat (tail j)) ∧ area m ≤ add (area j) (ofRat (tail j))
 
 namespace OutwardAreas

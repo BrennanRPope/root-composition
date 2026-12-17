@@ -1253,7 +1253,7 @@ theorem emb_intertwines {E1 E2 E3 E4 : Pair → Pair} (h : Works E1 E2 E3 E4) (w
 
 theorem lin_zero {E : Pair → Pair} (hl : Lin E) : E ⟨0, 0⟩ = ⟨0, 0⟩ := by
   have e : (⟨0, 0⟩ : Pair) = psc 0 ⟨0, 0⟩ := by ext <;> simp <;> grind
-  rw [e, hl.2]; ext <;> simp <;> grind
+  rw [e, hl.2]; ext <;> simp
 
 theorem emb_add (E2 E3 : Pair → Pair) (w c d : Pair) :
     emb E2 E3 w (c + d) = emb E2 E3 w c + emb E2 E3 w d := by

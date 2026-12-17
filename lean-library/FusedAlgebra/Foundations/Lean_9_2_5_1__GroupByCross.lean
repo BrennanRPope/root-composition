@@ -193,7 +193,7 @@ theorem yield_affine_maps_commute_iff_cross_product_is_zero (f g : Aff R) :
 /-- Old name of `yield_affine_maps_commute_iff_cross_product_is_zero`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
 theorem comm_iff_cross (f g : Aff R) :
     Aff.comp f g = Aff.comp g f ↔ cross (arrow f) (arrow g) = 0 := by
-  intros; apply yield_affine_maps_commute_iff_cross_product_is_zero <;> assumption
+  intros; apply yield_affine_maps_commute_iff_cross_product_is_zero
 
 /-- swap across in use: two lines on dials k₁ and k₂ swap at the price of a shift by a·b·(k₁ − k₂). -/
 theorem swap_across_dials (k₁ k₂ a b : R) :

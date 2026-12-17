@@ -25,14 +25,14 @@ theorem lift_11 (k q a b : Int) :
     (1 + k * a) * (1 + k * b) + a * (-(q * b)) = (1 - q * a * b) + k * (a + b + k * a * b) := by grind
 
 /-- top-right entry: (1 + ka) b + a = N -/
-theorem lift_12 (k q a b : Int) : (1 + k * a) * b + a * 1 = a + b + k * a * b := by grind
+theorem lift_12 (k a b : Int) : (1 + k * a) * b + a * 1 = a + b + k * a * b := by grind
 
 /-- bottom-left entry: −q a (1 + kb) − q b = −q N -/
 theorem lift_21 (k q a b : Int) :
     (-(q * a)) * (1 + k * b) + 1 * (-(q * b)) = -q * (a + b + k * a * b) := by grind
 
 /-- bottom-right entry: −q a b + 1 = D -/
-theorem lift_22 (k q a b : Int) : (-(q * a)) * b + 1 * 1 = 1 - q * a * b := by grind
+theorem lift_22 (q a b : Int) : (-(q * a)) * b + 1 * 1 = 1 - q * a * b := by grind
 
 /-- Cayley–Hamilton for G: G² = kG − qI, entry by entry -/
 theorem cayley_hamilton (k q : Int) :

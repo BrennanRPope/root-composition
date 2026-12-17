@@ -119,7 +119,7 @@ def boost (q : Rat) (u : C) : M := ⟨C.one, u, C.smul (-q) (C.conj u), C.one⟩
 /-- At q = −1 on the real axis it is the relativity page's [[1, u], [u, 1]]. -/
 theorem boost_real (u : Rat) :
     boost (-1) ⟨u, 0⟩ = ⟨⟨1, 0⟩, ⟨u, 0⟩, ⟨u, 0⟩, ⟨1, 0⟩⟩ := by
-  ext <;> simp [boost, C.one, C.smul, C.conj] <;> grind
+  ext <;> simp [boost, C.one, C.smul, C.conj]
 
 /-- The two entries that carry the twist: X ± iY. -/
 def tX (q : Rat) (u v : C) : Rat := 1 - q * dot u v
@@ -146,7 +146,7 @@ theorem entry_br (q : Rat) (u v : C) :
 /-- The diagonal entries are conjugates. -/
 theorem diag_conj (q : Rat) (u v : C) :
     (M.mul (boost q u) (boost q v)).a = C.conj (M.mul (boost q u) (boost q v)).d := by
-  rw [boost_mul]; ext <;> simp [C.conj] <;> grind
+  rw [boost_mul]; ext <;> simp [C.conj]
 
 /-- In one dimension at q = −1 this is the relativity page's (1 + uv)·B(u ⊕ v). -/
 theorem boost_mul_real (u v : Rat) :
@@ -243,8 +243,7 @@ def twist (q : Rat) (u v : C) : C :=
   C.smul (1 / C.nsq (den q u v)) (C.mul (C.conj (den q u v)) (C.conj (den q u v)))
 
 /-- The twist is exactly the unit-circle point (cos ω, sin ω) of section 3. -/
-theorem twist_eq (q : Rat) (u v : C)
-    (h : tX q u v * tX q u v + tY q u v * tY q u v ≠ 0) :
+theorem twist_eq (q : Rat) (u v : C) :
     twist q u v = ⟨cosT q u v, sinT q u v⟩ := by
   unfold twist cosT sinT den
   generalize tX q u v = X at *

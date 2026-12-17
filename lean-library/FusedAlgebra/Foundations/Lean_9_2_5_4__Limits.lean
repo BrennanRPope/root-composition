@@ -38,11 +38,25 @@ open CircleOp.E CircleOp.Cube
 /-- A number given by shrinking brackets of fractions: lower cuts that only climb, upper cuts that only come down,
     lower under upper at every step, and a gap that gets as small as you like. -/
 structure Bracket where
+  /-- **lo**: the lower cuts of the bracket.
+      Plain words: The lower ends of a run of fractions that pins a number, rising step by step.
+      Formal: lo : ℕ → ℚ with lo n ≤ lo (n + 1) (`lo_up`) and lo n ≤ hi n (`lo_le_hi`).
+      Standard terms: lower Dedekind cut, lower bound of a nested-interval sequence. -/
   lo : Nat → Rat
+  /-- **hi**: the upper cuts of the bracket.
+      Plain words: The upper ends of the same run, falling step by step.
+      Formal: hi : ℕ → ℚ with hi (n + 1) ≤ hi n (`hi_down`) and lo n ≤ hi n (`lo_le_hi`).
+      Standard terms: upper Dedekind cut, upper bound of a nested-interval sequence. -/
   hi : Nat → Rat
   lo_le_hi : ∀ n, lo n ≤ hi n
   lo_up : ∀ n, lo n ≤ lo (n + 1)
   hi_down : ∀ n, hi (n + 1) ≤ hi n
+  /-- **narrows**: the gap closes.
+      Plain words: The gap between the ends gets below any fraction, so the bracket pins one number with no real
+      numbers underneath.
+      Formal: ∀ ε : ℚ, 0 < ε → ∃ n, hi n − lo n ≤ ε.
+      Standard terms: nested intervals with lengths tending to zero (analysis); interval arithmetic convergence
+      (computer science). -/
   narrows : ∀ ε : Rat, 0 < ε → ∃ n, hi n - lo n ≤ ε
 
 namespace Bracket
