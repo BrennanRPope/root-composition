@@ -6,7 +6,7 @@
 
 **Labels (Dec 15, 2026, Brennan: "take that same claim idea and put it on the proofs").** Each row is a proof of one claim, in the [data model](data-model/README.md). **Route**: *known*, the textbook proof; *reframing*, the proof runs through the operation (the dial, the lift, the cube, lines y = mx + b) or is written in moves; *unsure*, only a literature search could say; *new* is given only after one. **Scope**: *general*, a whole family; *special case*, one case of a bigger theorem; *value*, one number or finite check. Labels were first set by reading each row's statement and Lean names (Dec 15, 2026), not by a literature search. Every word is defined in [terms.tsv](terms.tsv).
 
-**Counts.** 743 rows: 637 places in core Lean or on pages, 106 Mathlib ports; 119 rows written in moves; 87 results proved in more than one place. By route: 405 known, 334 reframing, 4 unsure. By scope: 529 general, 163 special case, 51 value. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
+**Counts.** 744 rows: 638 places in core Lean or on pages, 106 Mathlib ports; 119 rows written in moves; 87 results proved in more than one place. By route: 405 known, 335 reframing, 4 unsure. By scope: 530 general, 163 special case, 51 value. Rows were gathered by a search of every branch (Dec 11, 2026) and every Lean name is checked against its file; a result with no literature name in its file may still be missing, so add it when you find it.
 
 ## Rules versions
 
@@ -468,6 +468,7 @@ Each group lists every place. **Keep** marks the copy we suggest keeping and why
 | P0190 | Tsallis pseudo-additivity | S_q(A,B) = S_A + S_B + (1 − q)S_A S_B for independent parts | reframing | general | [Lean_3_5_2__EntropyNoise.lean](../topics/3__quantum/3_5_2__entropy-noise/lean/Lean_3_5_2__EntropyNoise.lean) | `tsallis_weight` |  | yes |
 | P0191 | Tsirelson's bound | 2(\|a\|²\|b+d\|² + \|c\|²\|b−d\|²) − S² is a sum of squares, so S² ≤ 8 for unit directions; attained at 2√2 | known | general | [Lean_3_3_3__Entanglement.lean](../lean-library/FusedAlgebra/Topics/Lean_3_3_3__Entanglement.lean) | `chsh_sos`, `half_turn_never_more`, `half_turn_reaches` |  |  |
 | P0192 | ℂ ⊗ ℂ ≅ ℂ × ℂ (idempotent splitting) | Two commuting quarter turns: u = iA·iB squares to 1; (1 ∓ u)/2 are orthogonal idempotents | known | general | [Lean_3_3_3_3__ProductForced.lean](../lean-library/FusedAlgebra/Topics/Lean_3_3_3_3__ProductForced.lean) | `split_square_one`, `split_idem_same`, `split_idem_opp`, `split_orth`, `split_same`, `split_opposite` |  |  |
+| P0746 | Local-reading gap for every size and kind | Joint count minus product of local counts is x·y·(x − 1)·(y − 1)·n·(2 − n)/4; for every whole n at once it is zero only at n = 0 (tallies) and n = 2 (complex), positive only at n = 1 (real hides a record), negative from n = 3 on (quaternion lacks room) | reframing | general | [Lean_3_1_5__EIPi.lean](../lean-library/FusedAlgebra/Topics/Lean_3_1_5__EIPi.lean) | `local_reading_gap`, `kind_factor_sign`, `positive_times_sign`, `local_reading_exact_iff`, `local_reading_hides_iff`, `local_reading_lacks_room_iff`, `complex_reads_exact`, `tally_reads_exact`, `real_hides_record`, `quaternion_lacks_room` |  |  |
 
 ### 4 Gravity
 
