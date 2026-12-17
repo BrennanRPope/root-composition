@@ -4,7 +4,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
 
 namespace Moves.Limits
 
-open Bracket BracketQuotient Moves.Limits.SeriesProduct
+open Bracket ComposableReals Moves.Limits.SeriesProduct
 
 namespace LogAll
 
@@ -260,8 +260,8 @@ theorem one_sub_inv_le_log (y : Rat) (hy : 0 < y) : ofRat (1 - y⁻¹) ≤ log y
 
 open LogAll in
 /-- **log 1 = 0**: z = 0, so every cut is 0. -/
-theorem log_one_equal_zero : (log 1 (by decide) : GluedNumber) = 0 := by
-  apply GluedNumber.sound
+theorem log_one_equal_zero : (log 1 (by decide) : ComposableReal) = 0 := by
+  apply ComposableReal.sound
   rw [equal_ofRat_iff]
   intro n
   have hz : zOf 1 = 0 := by decide +kernel
@@ -275,8 +275,8 @@ theorem log_one_equal_zero : (log 1 (by decide) : GluedNumber) = 0 := by
 open LogAll in
 /-- **log (1/y) = −log y**: the two brackets have the same cuts. -/
 theorem log_inv_equal_neg (y : Rat) (hy : 0 < y) :
-    (log y⁻¹ (yield_inverse_keeps_sign_above_zero .strict hy) : GluedNumber) = -(log y hy : GluedNumber) := by
-  apply GluedNumber.sound
+    (log y⁻¹ (yield_inverse_keeps_sign_above_zero .strict hy) : ComposableReal) = -(log y hy : ComposableReal) := by
+  apply ComposableReal.sound
   apply yield_equal_by_shared_point_at_every_step
   intro n
   refine ⟨(log y⁻¹ (yield_inverse_keeps_sign_above_zero .strict hy)).lo n, holds_lo _ n, ?_⟩

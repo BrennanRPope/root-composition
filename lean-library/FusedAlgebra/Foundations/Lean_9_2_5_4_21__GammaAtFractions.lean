@@ -83,7 +83,7 @@ theorem sub_le_ofRat {x y : Bracket} {p q : Rat} (hx : x ≤ ofRat p) (hy : ofRa
 
 /-- **e^(−y) ≤ e^(−x) for 0 ≤ x ≤ y**: e^(−x) = e^(−y) · e^(y−x), and e^(y−x) ≥ 1 + (y − x) ≥ 1. -/
 theorem exp_neg_antitone {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) : exp (-y) ≤ exp (-x) := by
-  have e := BracketQuotient.GluedNumber.exact (exp_add_equal_mul (-y) (y - x))
+  have e := ComposableReals.ComposableReal.exact (exp_add_equal_mul (-y) (y - x))
   rw [show -y + (y - x) = -x by grind] at e
   refine le_trans ?_ e.2
   apply le_of_points_with_slack

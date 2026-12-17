@@ -41,7 +41,7 @@ theorem sixteen_pow : ∀ n : Nat, (16 : Rat) ^ n = 2 ^ (4 * n)
 theorem log_pow (x : Rat) (hx : 0 < x) : ∀ m : Nat, log (x ^ m) (pow_pos_of_pos hx m) ≈ scale (m : Rat) (log x hx)
   | 0 => by
     rw [log_congr (y' := 1) (hy' := by decide) (by simp)]
-    refine equal_trans (BracketQuotient.GluedNumber.exact log_one_equal_zero) ?_
+    refine equal_trans (ComposableReals.ComposableReal.exact log_one_equal_zero) ?_
     apply equal_of_points; intro n
     exact ⟨0, 0, ofRat_holds 0 n, by
       have := holds_lo (log x hx) n
@@ -97,7 +97,7 @@ theorem log_two_wallisRatio (m : Nat) :
   have L := equal_trans (yield_log_of_product_equal_sum_of_logs p1 (Rat.mul_pos p2 (Rat.mul_pos p3 p4')))
     (add_congr (log_pow 2 h2 _) (equal_trans (yield_log_of_product_equal_sum_of_logs p2 (Rat.mul_pos p3 p4'))
       (add_congr (log_pow _ hf 4) (equal_trans (yield_log_of_product_equal_sum_of_logs p3 p4')
-        (add_congr (BracketQuotient.GluedNumber.exact (log_inv_equal_neg _ hn)) (equal_trans (BracketQuotient.GluedNumber.exact (log_inv_equal_neg _ p4)) (neg_congr (log_pow _ hF 2))))))))
+        (add_congr (ComposableReals.ComposableReal.exact (log_inv_equal_neg _ hn)) (equal_trans (ComposableReals.ComposableReal.exact (log_inv_equal_neg _ p4)) (neg_congr (log_pow _ hF 2))))))))
   refine equal_trans L ?_
   -- the gaps, with log 2n = log 2 + log n
   have e2n : ((2 * m + 1 + 1 : Nat) : Rat) = 2 * ((m + 1 : Nat) : Rat) := by push_cast; grind

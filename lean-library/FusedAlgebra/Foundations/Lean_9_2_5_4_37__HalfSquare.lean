@@ -308,7 +308,7 @@ def rowSide (x : Rat) (hx : 0 ≤ x) : RisingFalling 0 1 where
     (by have := sq_le_sq_of (Rat.mul_nonneg hx hs.1) (Rat.mul_le_mul_of_nonneg_left hst hx); grind)
 
 theorem exp_split (p q : Rat) : exp (-(p + q)) ≈ mul (exp (-p)) (exp (-q)) := by
-  rw [show -(p + q) = -p + -q by grind]; exact BracketQuotient.GluedNumber.exact (exp_add_equal_mul _ _)
+  rw [show -(p + q) = -p + -q by grind]; exact ComposableReals.ComposableReal.exact (exp_add_equal_mul _ _)
 
 /-- The row's strip identity: (t − s)·x·e^(−(x² + w)) = e^(−x²)·((x t − x s)·e^(−w)). -/
 theorem row_strip (x s t w : Rat) (hst : s ≤ t) :

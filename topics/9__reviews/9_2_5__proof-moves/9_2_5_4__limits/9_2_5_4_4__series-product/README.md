@@ -37,7 +37,7 @@ page 9.2.5.4.3 is the case ε = 0; here the two points never quite meet, they on
 | the gap | `product_gap_le` | the gap is at most 2 · (\|a\| + \|b\|)ᴹ/M! once M is past the start |
 | partial sums inside | `expSum_holds_in_exp` | far enough along, a partial sum sits inside any cut of exp x, either sign of x |
 | the move | `yield_equal_by_close_points_at_every_step` (candidate, query level) | close points at every step make two numbers equal |
-| uses | `exp_add_equal_mul`, `exp_mul_exp_neg_equal_one` | exp (a + b) = exp a · exp b; exp x · exp (−x) = 1, as glued numbers |
+| uses | `exp_add_equal_mul`, `exp_mul_exp_neg_equal_one` | exp (a + b) = exp a · exp b; exp x · exp (−x) = 1, as composable reals |
 
 Also here since Dec 13, 2026 (moved from [9.2.5.4.10](../9_2_5_4_10__cos-of-a-number/README.md) so [9.2.5.4.16](../9_2_5_4_16__number-curves/README.md) can use them): products of things inside a window (`mul_within`, `sign_within`) and the term bounds `expTerm_le_of_le`, `expTerm_within`, `expTerm_succ_close`.
 
@@ -50,7 +50,7 @@ Also here since Dec 13, 2026 (moved from [9.2.5.4.10](../9_2_5_4_10__cos-of-a-nu
 ## Assumptions
 
 - a and b are fractions; exp is the bracket of page 9.2.5.4.1. The proof shows the brackets equal (≈ of page
-  9.2.5.4.3); the statement is a plain `=` between the glued numbers of page [9.2.5.4.53](../9_2_5_4_53__bracket-quotient/README.md) (Dec 17, 2026).
+  9.2.5.4.3); the statement is a plain `=` between the composable reals of page [9.2.5.4.53](../9_2_5_4_53__composable-reals/README.md) (Dec 17, 2026).
 - No real-number type, no quotient, no choice across steps: the closing step M is worked out from the halving of the
   terms of exp (|a| + |b|).
 

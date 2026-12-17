@@ -27,7 +27,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Limits
 
-open Bracket BracketQuotient Moves.ProofGolf.Alternating CircleOp.E Moves.Limits.SeriesProduct
+open Bracket ComposableReals Moves.ProofGolf.Alternating CircleOp.E Moves.Limits.SeriesProduct
 
 /-! ## sin -/
 
@@ -369,8 +369,8 @@ end Trig
 open Trig in
 /-- **cos² t + sin² t = 1**: at every step, (first M terms of cos)² + (first M of sin)² sits in the cuts and is within
     2 · (2|t|)ᴹ/M! of 1, by **yield equal by close points at every step**. -/
-theorem cos_sq_add_sin_sq_equal_one (t : Rat) : (cos t : GluedNumber) * cos t + (sin t : GluedNumber) * sin t = 1 := by
-  apply GluedNumber.sound
+theorem cos_sq_add_sin_sq_equal_one (t : Rat) : (cos t : ComposableReal) * cos t + (sin t : ComposableReal) * sin t = 1 := by
+  apply ComposableReal.sound
   apply yield_equal_by_close_points_at_every_step
   intro n ε hε
   have hc : 0 ≤ size t + size t := Rat.add_nonneg (size_nonneg t) (size_nonneg t)

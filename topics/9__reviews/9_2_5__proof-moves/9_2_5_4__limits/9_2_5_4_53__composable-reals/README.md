@@ -1,20 +1,25 @@
-# Equal brackets glued into one number (Dec 17, 2026)
+# Composable reals: equal brackets glued into one number (Dec 17, 2026)
 
-**Tree [9.2.5.4.53-W](../../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves › 9.2.5.4 Limits · Lean: `Lean_9_2_5_4_53__BracketQuotient.lean`
+**Tree [9.2.5.4.53-W](../../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves › 9.2.5.4 Limits · Lean: `Lean_9_2_5_4_53__ComposableReals.lean`
 
 ## What this is
 
-Brackets that are equal (≈) glued into one number, so numbers are a commutative ring with plain `=`, and complex
+Composable reals: brackets that are equal (≈) glued into one number, so numbers are a commutative ring with plain `=`, and complex
 numbers whose parts are numbers come for free from the library's one complex record. This is the groundwork for
 rungs 8 to 10 of the bound ladder toward Lee–Yang ([docs/LEE-YANG-BOUNDS.md](../../../../../docs/LEE-YANG-BOUNDS.md)),
 which need complex numbers on paths. Brennan's pick (Dec 17, 2026): glue equal brackets first, "the one that's
 better later". Status: working. Parent: [9.2.5.4 Limits](../README.md). Lean:
-[`Lean_9_2_5_4_53__BracketQuotient.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_53__BracketQuotient.lean),
+[`Lean_9_2_5_4_53__ComposableReals.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_53__ComposableReals.lean),
 core Lean only, no `sorry`, no real-number type.
+
+**The name.** Brennan, Dec 17, 2026: "Composable reals" (they were "glued numbers" on the day they were built).
+The standard terms they cover are constructive reals and computable reals; the nearest Lean library is Alex
+Meiburg's ComputableReal (`Computableℝ`), the same quotient but built on Mathlib's real numbers, which the
+no-reals check forbids, so it is credited, not used. Coq's CoRN is the main constructive library outside Lean.
 
 ## The picture
 
-![Two builds of e, the series and compound interest, close in with different brackets that share a point at every step; glued, they are one number](figures/bracket-quotient.png)
+![Two builds of e, the series and compound interest, close in with different brackets that share a point at every step; glued, they are one number](figures/composable-reals.png)
 
 A number is a run of shrinking brackets of fractions (page [9.2.5.4](../README.md)). The same number can be built
 many ways: e from its series and e from compound interest have different brackets at every step, but the brackets
@@ -27,13 +32,13 @@ among them, works over numbers without carrying equality proofs by hand.
 
 | Lean | Statement | Moves |
 |---|---|---|
-| `GluedNumber` | the quotient of brackets by ≈ | Lean's `Quotient` |
-| `sound`, `exact`, `mk_eq_mk_iff` | same glued number exactly when the brackets are equal | — |
-| `+`, `-`, `*` on glued numbers | sums, negatives and products of classes | the congruences `add_congr`, `neg_congr`, `mul_congr` of page 9.2.5.4.3 |
+| `ComposableReal` | the quotient of brackets by ≈ | Lean's `Quotient` |
+| `sound`, `exact`, `mk_eq_mk_iff` | same composable real exactly when the brackets are equal | — |
+| `+`, `-`, `*` on composable reals | sums, negatives and products of classes | the congruences `add_congr`, `neg_congr`, `mul_congr` of page 9.2.5.4.3 |
 | `add_comm`, `add_assoc`, `add_zero`, `mul_comm`, `mul_assoc`, `mul_one`, `left_distrib`, `zero_mul`, `neg_add_cancel` | the ring laws with `=` | each is the bracket law of page 9.2.5.4.3 glued, or `bracket_ring` |
-| `instance : Lean.Grind.CommRing GluedNumber` | glued numbers are a commutative ring in core Lean's sense | — |
-| `ComplexNumber` | `Cx GluedNumber`: complex numbers whose parts are numbers | the shared record of page 7.2.2 |
-| `Coe Bracket GluedNumber` | a bracket read as its glued number, `(x : GluedNumber)` | — |
+| `instance : Lean.Grind.CommRing ComposableReal` | composable reals are a commutative ring in core Lean's sense | — |
+| `ComplexNumber` | `Cx ComposableReal`: complex numbers whose parts are numbers | the shared record of page 7.2.2 |
+| `Coe Bracket ComposableReal` | a bracket read as its composable real, `(x : ComposableReal)` | — |
 | usage example | i · i = −1 for them, as a setting of page 7.2.2's `I_mul_I` | — |
 
 ## Cleanups made on the way
@@ -50,11 +55,11 @@ Brennan's standing rule (Dec 17, 2026): refactor as soon as we notice, and take 
   `Cx.add` and `Cx.mul`, its i is `Cx.I`, and i · i = −1 is page 7.2.2's new `I_mul_I` (any commutative ring), set
   at fractions. Theorem names and statements on page 9.2.5.4.8 keep their meaning.
 - **One way to state equality (moving under way, Dec 17, 2026).** Older number pages state their identities with
-  ≈; they are moving to plain `=` between glued numbers one page at a time, keeping theorem names, with the proofs
-  still showing the brackets equal and `GluedNumber.sound` gluing them. Pages
+  ≈; they are moving to plain `=` between composable reals one page at a time, keeping theorem names, with the proofs
+  still showing the brackets equal and `ComposableReal.sound` gluing them. Pages
   [9.2.5.4.4](../9_2_5_4_4__series-product/README.md) (exp (a + b) = exp a · exp b),
   [9.2.5.4.5](../9_2_5_4_5__sin/README.md) (cos² + sin² = 1) and [9.2.5.4.6](../9_2_5_4_6__log/README.md)
-  (log 1 = 0, log (1/y) = −log y) are moved; pages not yet moved read these back as ≈ with `GluedNumber.exact`.
+  (log 1 = 0, log (1/y) = −log y) are moved; pages not yet moved read these back as ≈ with `ComposableReal.exact`.
   To make this possible the page builds right after the equality page 9.2.5.4.3.
 
 ## Assumptions
@@ -73,4 +78,4 @@ library's generic complex record and `grind` work over numbers. A reframing, not
 
 ## Files
 
-- [`figures.py`](figures.py), [`figures_output.txt`](figures_output.txt), [`figures/bracket-quotient.png`](figures/bracket-quotient.png)
+- [`figures.py`](figures.py), [`figures_output.txt`](figures_output.txt), [`figures/composable-reals.png`](figures/composable-reals.png)
