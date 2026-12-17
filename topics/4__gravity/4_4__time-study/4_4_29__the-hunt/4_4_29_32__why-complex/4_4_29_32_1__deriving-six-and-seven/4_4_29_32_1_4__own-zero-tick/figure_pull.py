@@ -1,5 +1,16 @@
 """Figure for 4.4.29.32.1.4 round 2: a cubic pull passes the wall; a built pull at strength 1 rides it; strength 2 blows up."""
 import numpy as np
+import io
+from PIL import Image
+
+
+def save_small(fig, path, **kw):
+    """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", **kw)
+    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -35,4 +46,4 @@ for a, (M, title) in zip(ax, panels):
 fig.text(0.5, -0.02, "Colour: the cell's value (log scale, red up, blue down). Dashed: one cell per tick, the wall.",
          ha="center", fontsize=9)
 fig.tight_layout()
-fig.savefig("figures/pull_meeting.png", dpi=110, bbox_inches="tight")
+save_small(fig, "figures/pull_meeting.png", dpi=110, bbox_inches="tight")
