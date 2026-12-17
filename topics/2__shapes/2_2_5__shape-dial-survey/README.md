@@ -2651,8 +2651,12 @@ meets the Kummer leash's range (shaded) with a little overlap.
   p = 2, 0.27 at p = 4): locating the path by hand now costs almost nothing. What is left is mostly the flat leg
   (0.79 of the 1.00 at p = 1.33), and that is not a loose step. It is the far end's own wave (the end x = 0 of the
   original integral), whose integrand keeps one phase along the flat leg, so its size is real; tilting the flat leg
-  either way only made it larger (miss kept). So the size bound stops near p ≈ 1.3, and below that the angle form
-  (Re(F/C) > 0, the half-plane) has to take over, as planned.
+  either way only made it larger (miss kept). How close is that to the truth? The true size max |F/C − 1|
+  ([`gamma_true_distance.py`](gamma_true_distance.py)) is 0.96 at p = 1.3, 0.67 at p = 2 and 0.21 at p = 4, so the hand
+  bound is within about 4% of it near p = 1.3, and the true size itself passes 1 near p ≈ 1.13: no size bound at all
+  can go lower. So the size bound stops near p ≈ 1.3, and below that the angle form (Re(F/C) > 0, the half-plane)
+  has to take over, as planned. Its true margin there is small (0.06 at p = 1.3, 0.014 at p = 1.1), because the far
+  end's wave, of size p^(1−p) next to the centre's 1, turns all the way round as s grows.
   ![The path pinned by boxes](figures/fig62-lee-yang-bent-ray-boxes.png)
 
   *Figure 62.* The steepest path at p = a = 2 and s = 2.41, the worst s, traced (solid) with the hand boxes at nine
