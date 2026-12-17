@@ -68,6 +68,30 @@ cheapest state exists for every set of kept counts (stability, which `KeptTurns.
 the antiparticle weighs what the particle does, and that energy has weight (4.4.29.25). The forced-fit flag stays on
 this page until those are settled.
 
+**Second pass: can finitely many states give "a cheapest state exists"? (Dec 17, 2026.)** Brennan's rule for the
+physics pieces is one job each, and "several assumptions holding up one result is a code smell". The first of the three
+assumptions looked derivable from the repo's finite counts (axioms 1a and 2a), since a finite set always has a
+cheapest member. It is, but not the way hoped, and the miss is the useful part.
+
+![Three panels: in a finite world where pairs never run out, the energy can't leave a band, so pairs are free; with room
+for N pairs, a cheapest state exists for either sign; as the room grows, the cheapest energy keeps one floor only if a
+pair costs at least zero](figures/cs_finite_floor.png)
+
+1. *Finitely many states and pairs that never run out: pairs are free.* With N states the energies lie in a band
+   (`OneSignMass.finite_energies_bounded`), and adding 2B + 1 pairs would leave any band of width 2B unless a pair costs
+   nothing (`bounded_world_free_pairs`, `finite_world_free_pairs`). So a finite world must run out of room for pairs.
+2. *With room for N pairs, a cheapest state exists for either sign* (`packed_world_has_cheapest`): the empty state if
+   pairs cost something, the packed one if they pay. Finiteness gives a cheapest state for free, so on its own it
+   can't fix the sign.
+3. *The sign comes back from one floor for every size.* As the room grows, the cheapest energy stays above one bound
+   for every size of world exactly when a pair costs at least zero (`uniform_floor_iff`).
+
+So the assumption changes shape rather than going away: "a cheapest state exists" in an endless world becomes **"one
+energy floor for every size of world"**, a statement about finite worlds only. It is one job, and it is the stability of
+matter in its plainest form (known: Dyson and Lenard 1967, Lieb and Thirring 1975, for real matter). What it would take
+to derive it: a bound on a world's energy per point that comes from axiom 3 (zeros pull toward their neighbours) rather
+than from a choice.
+
 ## Forced fit
 
 - **Tuned:** Every mass slows its clock the same way (a lag of the same sign), put in so every pair attracts.
@@ -85,13 +109,13 @@ this page until those are settled.
 
 ## Lean
 
-`lean-library/FusedAlgebra/Topics/Lean_4_4_29_18__ClockSync.lean` (core Lean, no `sorry`). It makes the local-turn assumption explicit as a structure, `LocalClocks` (each point its own clock and inverse, no shared clock), and proves `relink_covariant`, `loop_invariant`, `link_syncs_away`, `series_springs`, `tidal_trace`, `tidal_axis_along`, `tidal_axis_across` and `schwarzschild_g00`. `Lean_4_4_29_18__OneSignMass.lean` (Dec 17): `negative_pair_runs_away`, `pair_energy_nonneg`, `mass_nonneg` and `countingWorld_hasCheapest`. Everything else on this page is numerical.
+`lean-library/FusedAlgebra/Topics/Lean_4_4_29_18__ClockSync.lean` (core Lean, no `sorry`). It makes the local-turn assumption explicit as a structure, `LocalClocks` (each point its own clock and inverse, no shared clock), and proves `relink_covariant`, `loop_invariant`, `link_syncs_away`, `series_springs`, `tidal_trace`, `tidal_axis_along`, `tidal_axis_across` and `schwarzschild_g00`. `Lean_4_4_29_18__OneSignMass.lean` (Dec 17): `negative_pair_runs_away`, `pair_energy_nonneg`, `mass_nonneg` and `countingWorld_hasCheapest`, and, for finite worlds, `finite_world_free_pairs`, `packed_world_has_cheapest` and `uniform_floor_iff`. Everything else on this page is numerical.
 
 ## Known vs new
 
 - **Known:** gravitational time dilation and its slope as the weak-field pull, tides as its second derivative (Einstein 1911; any GR text); the tidal tensor (3xᵢxⱼ − r²δᵢⱼ)/r⁵; Kuramoto synchronization (Kuramoto 1975); gauge invariance making a uniform phase offset pure gauge, and Stueckelberg masses (Ruegg and Ruiz-Altaba 2004); Yukawa screening from an on-site term; spin-0 exchange attracting like sources; Nordström's scalar gravity and why it fails (Deruelle 2011); the PPN framework and bounds (Will 2014; Bertotti et al. 2003; Park et al. 2017); the exponential metric (Yilmaz; Misner 1995 on its field equations).
 - **Reframing (ours):** reading Newton's pull and tides as rungs 1 and 2 of a net of local clocks that tend to agree; the shared-clock-screens result as a test of the no-shared-clock fold; the operation's lift as the rule that gives β = 1.
-- **Known (Dec 17):** positive energy and vacuum stability (Bondi 1957 on negative mass); the antiparticle's equal mass (CPT). **Ours:** the statement on the repo's kept counts, in core Lean, and the chain to one sign of clock slowing.
+- **Known (Dec 17):** positive energy and vacuum stability (Bondi 1957 on negative mass); the antiparticle's equal mass (CPT); stability of matter as one floor for every size (Dyson and Lenard 1967, Lieb and Thirring 1975). **Ours:** the statement on the repo's kept counts, in core Lean, and the chain to one sign of clock slowing.
 - **Possibly new, small:** the series-spring sync stiffness K·s/(K + s) is elementary, but the literature check found no source stating it in these words.
 
 ## Files

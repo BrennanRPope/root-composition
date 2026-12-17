@@ -32,7 +32,7 @@ pieces = [  # (label, colour, bundle it came from or None)
     ("fair to sliding points", NA, None),
     ("energy and momentum kept", NA, None),
     ("energy has weight", NA, None),
-    ("a cheapest state exists", NA, "every mass slows\nits clock alike"),
+    ("one energy floor for every size", NA, "every mass slows\nits clock alike"),
     ("antiparticle weighs the same", NA, "every mass slows\nits clock alike"),
     ("ħ (measured)", ME, "the sizes ħ and G"),
     ("G (measured)", ME, "the sizes ħ and G"),

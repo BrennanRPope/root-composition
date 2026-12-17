@@ -32,7 +32,7 @@ is a candidate for the same move: one plain principle in, the form out.
 | Two cells as a product; threads (C120, C98) | Flagged axioms 7b and 7c | 7c as the *nothing lost* half of local reading; 7b as *composing systems doesn't depend on order of gathering*, the structure every operational theory assumes | Second step below: local reading does 7c's job but not 7b's (conjugation passes it and fails grouping). The mix-of-products part never needed either | medium for 7c, low for 7b |
 | Space stretches as clocks slow, γ = 1; light bending, Mercury (C69, C80) | The cheapest sync cost that doesn't charge for sliding points, which is general relativity's own assumption | Weak-field gravity derived from frames, with *sliding points is only relabelling* as the principle | Both halves proved at first order (4.4.29.30): loop turns are fair on any finite grid, and fairness plus energy and momentum kept leave one field equation, which gives γ = 1 for any still mass (Lean, Dec 17). Still assumed: the five-term list and the still mass's source | medium |
 | Redshift: energy priced by clock rate (C70) | An unproven coupling of energy to clocks | Redshift from *energy is counted in turns* plus *nothing is lost round a loop* (the repo's append-only log and `loop_invariant`) | Bondi's photon cycle is proved in Lean on two cells (4.4.29.25, Dec 17): nothing lost round a loop forces the light factor 1/(1 + g), and stacked drops compose by the operation. Still assumed: energy falls like mass (energy has weight) | medium |
-| Every mass pulls the same way (4.4.29.18) | A chosen sign: every mass slows its clock alike | Attraction from *the cheapest state can't decay* (`KeptTurns.cheapest_cannot_decay`), which would make kept turn counts one sign | Proved in Lean (4.4.29.18, Dec 17): a pair of negative rest energy leaves no cheapest state, so a cheapest state for every kept count forces mass ≥ 0. Still assumed: that cheapest state exists, the antiparticle's equal mass, energy has weight | medium |
+| Every mass pulls the same way (4.4.29.18) | A chosen sign: every mass slows its clock alike | Attraction from *the cheapest state can't decay* (`KeptTurns.cheapest_cannot_decay`), which would make kept turn counts one sign | Proved in Lean (4.4.29.18, Dec 17): a pair of negative rest energy leaves no cheapest state, so a cheapest state for every kept count forces mass ≥ 0. Still assumed: one energy floor for every size of world (what "a cheapest state exists" becomes for finite worlds, Lean), the antiparticle's equal mass, energy has weight | medium |
 | A pull is a meeting (axiom 6, C121) | Flagged reading; a cubic pull and sine sync pass every other rule | Linear pulls from *nothing outruns the wall*: with threads, a nonlinear update would let a far reading send a signal (Gisin 1990; Polchinski 1991) | Rebuild that argument on two cells; it is circular until threads rest on local reading (row 5) and not on axiom 6 | medium |
 | One time, three space (C47) | Three requirements held, not derived | A result, once complex values and the wall are | Rows 4 and 1 | follows |
 | Particle rope: stiffnesses 8 and 1/4, the loose coil, colour (4.4.29.4 to 4.4.29.14) | Tuned to the particle list | A model whose particle list is an output | A principle fixing the stiffness ratio. One lead: k = i commutes with one coil and anticommutes with the other, so the ratio might be algebra, not a knob. Landau's lowest-order rule gives the width cost's shape (w² − 1)², but not its knob | low |
@@ -202,7 +202,11 @@ on the antiparticle weighing what the particle does, and on energy having weight
 **What it could become.** The antiparticle's equal mass is the mirror of the third step (reading backwards is
 conjugation); a proof that the mirror keeps energy would remove one assumption. The cheapest state's existence could
 come from the operation's finite counts (axiom 2a): with finitely many states per kept count, a cheapest one always
-exists, which `KeptTurns` could prove outright.
+exists. Tried the same day (second pass on the page): it does, but only because a finite world runs out of room, and
+then a cheapest state exists for either sign (`OneSignMass.packed_world_has_cheapest`); a finite world where pairs
+never run out has free pairs (`finite_world_free_pairs`). The sign comes back from *one energy floor for every size of
+world* (`uniform_floor_iff`), so that is what the assumption becomes: one job, finite, and known as stability of matter.
+Deriving the floor from axiom 3's pull is the next step there.
 
 ## One job each: every physics axiom and named assumption
 
@@ -233,7 +237,7 @@ below are this page's and the model pages' working assumptions.
 | fair to sliding points | named | yes | |
 | energy and momentum kept | named | yes | |
 | energy has weight | named | yes | |
-| every mass slows its clock alike | forced fit | **no, three** | step 6 split it: *a cheapest state exists*; *the antiparticle weighs the same*; *energy has weight*, plus a proved chain |
+| every mass slows its clock alike | forced fit | **no, three** | step 6 split it: *one energy floor for every size of world* (first written as "a cheapest state exists"); *the antiparticle weighs the same*; *energy has weight*, plus a proved chain |
 | the sizes ħ and G | measured | **no, two** | two measured sizes, listed apart |
 | the rope's two stiffnesses | fit | **no, two** | two fitted numbers, listed apart |
 
@@ -244,7 +248,7 @@ below are this page's and the model pages' working assumptions.
 | Complex values, record count d² (steps 1 to 3) | 6: axioms 6, 7b, 7c; square array, own mirror, a meeting is of two | *A meeting is of two* could come from axiom 1b, which combines exactly two collections; *a square array* from a record holding one entry per pair of a cell's choices (1b again). That would leave the three axioms. |
 | γ = 1 (step 4) | 7: axioms 2b, 2c; two-index field, linear, two slides, fair to slides, energy and momentum kept | *Fair to sliding points* is axiom 2c said for fields and should be derived from it. *At most two slides* could come from axiom 2a (a point sees only its neighbours, so at most two steps meet in a loop). *Kept* could come from 7c. *Linear* is the weak-field limit and stays an assumption until the strong field is done. |
 | Redshift (step 5) | 2: energy and momentum kept, energy has weight | *Kept* from 7c as above; *energy has weight* from the frame sync of 4.4.29.21, if a still frame can't tell gravity from acceleration. |
-| One sign of mass (step 6) | 3: a cheapest state exists, the antiparticle weighs the same, energy has weight | *A cheapest state exists* from finite counts (axioms 1a and 2a): a finite set always has a cheapest member, provable in `KeptTurns`. *The antiparticle weighs the same* from the mirror of step 3, if the mirror keeps energy. |
+| One sign of mass (step 6) | 3: one energy floor for every size of world, the antiparticle weighs the same, energy has weight | *A cheapest state exists* was tried from finite counts (axioms 1a and 2a): a finite world always has one, for either sign, so it became *one energy floor for every size of world* (Lean); deriving that floor from axiom 3 is next. *The antiparticle weighs the same* from the mirror of step 3, if the mirror keeps energy. |
 | The rope particle (4.4.29.15) | 4: ħ, G, two stiffnesses | ħ and G are sizes to measure, not derive. The two stiffnesses are fits; the dial k = i giving one of them is the nearest lead. This result is the weakest held. |
 
 The two lone axioms most results lean on are 7c (through *kept*) and 2a (through finite counts and neighbours). If

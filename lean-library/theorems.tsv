@@ -4656,10 +4656,16 @@ FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.PairWorld.pair_energ
 FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.PairWorld.pair_keeps_count	
 FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.addPairs_count	
 FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.addPairs_energy	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.bounded_world_free_pairs	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.countingWorld_hasCheapest	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.finite_energies_bounded	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.finite_world_free_pairs	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.mass_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.natAbs_le_sum	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.negative_pair_runs_away	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.packed_world_has_cheapest	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.pair_energy_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.uniform_floor_iff	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_19__Whirl	Whirl.flat_no_spin	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_19__Whirl	Whirl.four_pi_lift	
 FusedAlgebra.Topics.Lean_4_4_29_19__Whirl	Whirl.hands_opposite	propext, Classical.choice, Quot.sound

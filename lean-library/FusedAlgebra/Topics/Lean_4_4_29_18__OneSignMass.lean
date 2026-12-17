@@ -20,6 +20,12 @@
        (`mass_nonneg`);
     3. the kept miss: the rule only bounds the sign; a world whose pairs cost any nonnegative amount has a cheapest
        state (`countingWorld_hasCheapest`), so it picks no mass.
+    4. finitely many states don't give the rule for free (Dec 17, second pass): in a finite world where a pair can
+       always be added, pairs cost nothing (`finite_world_free_pairs`, through `bounded_world_free_pairs`), so a finite
+       world must run out of room for pairs; with room for N pairs, a cheapest state exists whatever the sign
+       (`packed_world_has_cheapest`), and the sign comes back only from one floor for every size of world:
+       the cheapest energy stays above one bound as the room grows exactly when the pair's rest energy is at least
+       zero (`uniform_floor_iff`). So "a cheapest state exists" becomes the finite rule "one floor for every size".
   With 4.4.29.25's Bondi cycle (energy is what slows clocks, given that energy has weight), every mass then slows its
   clock the same way, and like offsets attract.
 
@@ -106,5 +112,75 @@ theorem countingWorld_hasCheapest (m : Nat) : HasCheapest (countingWorld m) := b
   show ((0 : Nat) : Int) * (2 * (m : Int)) ≤ (u : Int) * (2 * (m : Int))
   have : (0 : Int) ≤ (u : Int) * (2 * (m : Int)) := Int.mul_nonneg (Int.natCast_nonneg _) (by omega)
   simpa using this
+
+/-! ### Finite worlds: what finitely many states give, and what they don't -/
+
+/-- Every entry of a list is at most the sum of the entries' sizes. -/
+theorem natAbs_le_sum {α : Type} (f : α → Int) :
+    ∀ (l : List α) (x : α), x ∈ l → (f x).natAbs ≤ (l.map (fun y => (f y).natAbs)).sum
+  | [], _, h => by cases h
+  | y :: l, x, h => by
+    simp only [List.map_cons, List.sum_cons]
+    rcases List.mem_cons.mp h with rfl | h
+    · omega
+    · have := natAbs_le_sum f l x h; omega
+
+/-- **Finitely many states have bounded energies.** With N states, every energy lies between −B and B, for B the sum
+of the energies' sizes. -/
+theorem finite_energies_bounded (N : Nat) (e : Fin N → Int) :
+    ∃ B : Int, ∀ i, e i ≤ B ∧ -B ≤ e i := by
+  refine ⟨((List.finRange N).map (fun y => (e y).natAbs)).sum, fun i => ?_⟩
+  have := natAbs_le_sum e (List.finRange N) i (List.mem_finRange i)
+  omega
+
+/-- **Bounded energies and pairs that can always be added: the pairs are free.** If every energy lies between −B and
+B and a pair can be added to every state, then 2B + 1 pairs would move the energy by more than 2B unless a pair costs
+nothing. -/
+theorem bounded_world_free_pairs (w : PairWorld S K) (B : Int) (hB : ∀ s, w.energy s ≤ B ∧ -B ≤ w.energy s)
+    (s : S) : w.pairEnergy = 0 := by
+  have hs := hB s
+  have hn := hB (addPairs w (2 * B + 1).toNat s)
+  rw [addPairs_energy] at hn
+  have h2 : ((2 * B + 1).toNat : Int) = 2 * B + 1 := Int.toNat_of_nonneg (by omega)
+  rw [h2] at hn
+  refine Classical.byContradiction fun hp => ?_
+  rcases (by omega : 1 ≤ w.pairEnergy ∨ w.pairEnergy ≤ -1) with h | h
+  · have := Int.mul_le_mul_of_nonneg_left h (by omega : (0:Int) ≤ 2 * B + 1); omega
+  · have := Int.mul_le_mul_of_nonneg_left h (by omega : (0:Int) ≤ 2 * B + 1); omega
+
+/-- **A finite world can't make pairs without limit unless they are free (kept miss).** With finitely many states, a
+pair move that works on every state forces the pair's rest energy to be zero. So in a finite world, making pairs must
+run out of room, and the runaway of `negative_pair_runs_away` can't happen inside one world. -/
+theorem finite_world_free_pairs {N : Nat} (w : PairWorld (Fin N) K) (s : Fin N) : w.pairEnergy = 0 := by
+  obtain ⟨B, hB⟩ := finite_energies_bounded N w.energy
+  exact bounded_world_free_pairs w B hB s
+
+/-- **With room for N pairs, a cheapest state exists whatever the sign (kept miss).** The states are the number of
+pairs made, 0 to N, with energy j·p: if p ≥ 0 the empty state is cheapest, and if p < 0 the packed one is. Finiteness
+gives a cheapest state for free, so on its own it can't fix the sign. -/
+theorem packed_world_has_cheapest (N : Nat) (p : Int) :
+    ∃ j, j ≤ N ∧ ∀ k, k ≤ N → (j : Int) * p ≤ k * p := by
+  by_cases hp : 0 ≤ p
+  · exact ⟨0, Nat.zero_le _, fun k _ => by simpa using Int.mul_nonneg (Int.natCast_nonneg k) hp⟩
+  · refine ⟨N, Nat.le_refl _, fun k hk => ?_⟩
+    have : (k : Int) ≤ N := by omega
+    exact Int.mul_le_mul_of_nonpos_right this (by omega : p ≤ 0)
+
+/-- **One floor for every size of world gives the sign back.** As the room N grows, the cheapest energy j·p (j ≤ N)
+stays above one bound B for every N exactly when the pair's rest energy p is at least zero. This is the finite form of
+"a cheapest state exists": one floor that doesn't depend on how big the world is. -/
+theorem uniform_floor_iff (p : Int) :
+    (∃ B : Int, ∀ N j : Nat, j ≤ N → B ≤ j * p) ↔ 0 ≤ p := by
+  constructor
+  · intro ⟨B, h⟩
+    refine Classical.byContradiction fun hp => ?_
+    have hp : p ≤ -1 := by omega
+    have h1 := h (-B + 1).toNat (-B + 1).toNat (Nat.le_refl _)
+    have h2 : ((-B + 1).toNat : Int) ≥ -B + 1 := Int.self_le_toNat _
+    have h3 : (((-B + 1).toNat : Nat) : Int) * p ≤ ((-B + 1).toNat : Int) * (-1) :=
+      Int.mul_le_mul_of_nonneg_left hp (Int.natCast_nonneg _)
+    omega
+  · intro hp
+    exact ⟨0, fun _ j _ => Int.mul_nonneg (Int.natCast_nonneg j) hp⟩
 
 end OneSignMass
