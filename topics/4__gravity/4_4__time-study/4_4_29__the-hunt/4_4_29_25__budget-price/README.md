@@ -8,6 +8,41 @@
 
 ![Price of supply cell by cell; price of energy against clock rate with the measurements; the frame budget's price; neighbour-only heat trading; news of a price; what is left after local trading, and the field as a game](figures/bp1_budget_price.png)
 
+## Bondi's photon cycle (Dec 17, 2026)
+
+> Brennan, Dec 17, 2026: "Let's fix the physics models so they don't use axioms chosen so known physics comes out",
+> then "Keep pushing on all open threads". The physics ledger ([PHYSICS-WITHOUT-TUNING.md](../../../../../docs/PHYSICS-WITHOUT-TUNING.md))
+> listed this page's link of energy to clocks as unproven: the assumption below that energy couples to clocks the same
+> way for every mass.
+
+**Result. A loop fixes the redshift. Send energy up as light, turn it into mass at the top, drop it, and turn it back.
+If the loop gained or lost anything it would do so on every lap, forever. It returns every energy unchanged exactly
+when the light's factor r and the drop's gain g satisfy r·(1 + g) = 1, and no other factor does. Stacked drops compose
+by the operation. Proved in core Lean, for whole numbers and fractions alike.**
+
+![Left: energy E goes up from the bottom cell as light and arrives as r·E, turns into mass, falls and arrives as
+r·E·(1 + g); the loop closes only if r·(1 + g) = 1. Right: with drop gain one tenth, energy over ten laps grows for
+r = 1, stays at 1 for r = 1/(1 + g) and drains for r = 4/5](figures/bp2_bondi_cycle.png)
+
+**1. The loop.** One lap multiplies energy by r·(1 + g)
+([`BondiCycle.cycle_closes_iff`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_25__BondiCycle.lean)), so n laps multiply it by (r·(1 + g))ⁿ (`laps_eq`). Light that kept its energy
+on the way up (r = 1) would make a store that grows by g every lap. Nothing lost and nothing gained round a loop, the
+same rule as the kept turns of 4.4.29.18 (`ClockSync.loop_invariant`), allows only r = 1/(1 + g), and that factor is
+unique (`closing_factor_unique`).
+
+**2. Stacked drops.** Light that closes the loop over a lower drop g₁ and an upper drop g₂ closes it over the whole
+drop g₁ ∘₁ g₂ = g₁ + g₂ + g₁g₂ (`stacked_cycle_closes`). The drops compose by the operation, which is why many small
+drops add up to the lift's e^Φ and not to 1 + Φ. Composing shifts this way is already `GeneralRelativity.redshifts_fuse`.
+
+**3. From energy to clocks.** If light's energy is counted in turns per tick, the factor r is the ratio of the two
+cells' tick rates: a clock at the top runs fast by 1 + g. That is this page's result, energy priced by clock rate, now
+reached without choosing the coupling.
+
+**The miss, kept.** The loop needs one thing it doesn't prove: that energy falls, gaining g per unit like any mass
+(energy has weight, Einstein 1907 and 1911). With that and "nothing lost round a loop" the redshift is forced. Without
+it, light could ignore the drop and the loop says nothing. So the coupling is now one plain statement, the same for
+every kind of energy, instead of a chosen one.
+
 ## The journey
 
 **1. What does the theory keep fixed? (panel 1)** An economist starts with the budget. The axioms keep three totals. The total supply (mass-energy): there is no shared clock, so shifting every clock together changes nothing, and that symmetry is what keeps a total (Noether; Gauss's law in the field's own terms). The turns held around loops (4.4.29.14, 4.4.29.18). And, since frames sync (axiom 2 as widened on Dec 1), the frame budget per cell, rate × length = 1 (4.4.29.21). Each budget, written as a constraint on the cheapest field, gets a Lagrange multiplier: its shadow price, the economist's "what would one more unit be worth here."
@@ -50,6 +85,7 @@ Full printout: [checks_output.txt](checks_output.txt).
 
 ## Assumptions
 
+- Bondi's cycle (Dec 17): energy of any kind falls like mass, gaining g per unit (energy has weight, assumed); light's energy is its turns per tick of the local clock; a still field, so a lap is the same every time.
 - Weak (linear) fields on the lattices (T1, T2a, T4, T5, T6); the cost is the quadratic sync cost of 4.4.29.18 and 4.4.29.21. Energy couples to clocks the same way for every mass, the unproven piece of docs/AXIOMS.md section 4.
 - T2b uses general relativity's exact constant-density interior (Schwarzschild 1916) to see what happens in a strong field. That is unproven, as an outside check, not derived from the axioms.
 - T3's heat model gives each cell a fixed heat capacity and lets packets redshift by the ratio of clock rates; the clock rates are put in by hand, not solved for.
@@ -61,9 +97,12 @@ Full printout: [checks_output.txt](checks_output.txt).
 
 `FusedAlgebra/Topics/Lean_4_4_29_25__BudgetPrice.lean` (core Lean, no mathlib): `shadow_price_is_potential` (one more unit of supply raises the best cost by the price difference, exactly), `frame_budget_price` and `frame_budget_free` (with the fair cost the frame budget's price is the push, zero without one), `numeraire` (only relative prices are real), `potential_game` and `best_response_cheapest` (mutual sync is a potential game; a best response is the cheapest place, by exactly 4K·t²), `loop_unchanged_by_prices` and `gradient_loop_one` (repricing never changes a loop's product; rates from prices multiply to one).
 
+`FusedAlgebra/Topics/Lean_4_4_29_25__BondiCycle.lean` (Dec 17): `cycle_closes_iff`, `closing_factor_unique`, `laps_eq` and `stacked_cycle_closes` (Bondi's photon cycle, any commutative ring).
+
 ## Known vs new
 
 - **Known:** the lapse (clock rate) is the Lagrange multiplier of general relativity's energy constraint (Arnowitt, Deser and Misner, 1959–62); gravitational redshift (Pound and Rebka 1960, Pound and Snider 1965, Vessot et al. 1980, GPS); Tolman–Ehrenfest (1930): temperature × clock rate is uniform in equilibrium; Jacobson (1995, 2007) on ρ + p as what spacetime's budget responds to; Euler's relation ρ + p = Ts + μn; shadow prices and complementary slackness (Kantorovich, Koopmans; network-flow duality: node potentials are prices); only relative prices are real (Walras's numeraire); potential games (Monderer and Shapley 1996); arbitrage as the curvature of exchange rates (Malaney 1996, Ilinski 1997).
+- **Known (Dec 17):** the photon-cycle argument for redshift (Einstein 1911; Bondi 1964). **Ours:** the loop in core Lean, its link to the kept-turn rule, and stacked drops composing by the operation.
 - **Reframing:** the theory's three budgets and their prices on one page, in the theory's terms: clock offset = price of supply, clock rate = price of energy, push = price of the frame budget; held turns as permanent arbitrage; the frame-sync state as the field's Nash equilibrium; neighbour-only pricing as the speed limit.
 - **New:** nothing beyond the theory's own reading. The checks (the bad-trade count for "same local temperature", the factor-two gap between bills and the shared potential, the one-sided drift) are small worked numbers, not new physics.
 

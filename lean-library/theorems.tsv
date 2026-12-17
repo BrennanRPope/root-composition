@@ -4651,6 +4651,10 @@ FusedAlgebra.Topics.Lean_4_4_29_23__WholeJet	WholeJet.jets_agree_first_two
 FusedAlgebra.Topics.Lean_4_4_29_23__WholeJet	WholeJet.jets_split_from_three	
 FusedAlgebra.Topics.Lean_4_4_29_23__WholeJet	WholeJet.power_not_assoc	
 FusedAlgebra.Topics.Lean_4_4_29_23__WholeJet	WholeJet.tower_grouping	
+FusedAlgebra.Topics.Lean_4_4_29_25__BondiCycle	BondiCycle.closing_factor_unique	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_25__BondiCycle	BondiCycle.cycle_closes_iff	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_25__BondiCycle	BondiCycle.laps_eq	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_25__BondiCycle	BondiCycle.stacked_cycle_closes	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice	BudgetPrice.best_response_cheapest	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice	BudgetPrice.frame_budget_free	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice	BudgetPrice.frame_budget_price	propext, Classical.choice, Quot.sound
