@@ -78,6 +78,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep
 import FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder
 import FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps
 import FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers
+import FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument
 
 namespace Moves.Examples
 
@@ -617,5 +618,10 @@ example := Moves.Limits.GammaHalfSteps.yield_middle_moment_bound_by_completed_sq
 -- Example (setting: G(s) = 1 + s², whose rate is 2s): the reciprocal 1/(1 + s²) has rate −2s/(1 + s²)², the rule behind the
 -- half-angle walk of the quarter circle; here its use on the angle rate 2/(1 + s²).
 example := Moves.Limits.WallisSinePowers.close_halfAngleRate
+
+-- move: yield power sum monotone in argument for nonnegative coefficients | query | candidate | Moves.Limits.SinhOverArgument.yield_power_sum_monotone_in_argument_for_nonnegative_coefficients
+-- Example (setting: coefficients (1 − (−1)^(k+1))/(k+1)!, the series of sinh z / z): the power sum rises with z,
+-- which is rung 5 of the Lee–Yang bound ladder, y · sinh x ≤ x · sinh y.
+example := @Moves.Limits.SinhOverArgument.odd_part_cross_le
 
 end Moves.Examples

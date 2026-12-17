@@ -33,7 +33,7 @@ are checked numerically; each still has hand steps open (see the survey page). N
 
 | Bound, in plain words | Likely rests on | In moves? |
 |---|---|---|
-| The weight ratio only grows, so the leash only tightens. | Convexity: sinh(z)/z increases | no |
+| The weight ratio only grows, so the leash only tightens. | Convexity: sinh(z)/z increases | **yes**, Dec 17: y · sinh x ≤ x · sinh y with sinh a bracket of fractions ([9.2.5.4.46](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_46__sinh-over-argument/README.md)) |
 | Near the middle, cos is squeezed between two cuts of its Taylor series. | Alternating series estimate (Leibniz) | **yes** for every finite cut: [9.2.5.3.14](../topics/9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_14__alternating/README.md), Dec 12; and for cos itself when t² ≤ 2 (`cos_squeeze`, [9.2.5.4.1](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_1__exp-log-cos/README.md)) |
 | The far bound: each end is at most its own size. | Triangle inequality | yes, squared form |
 | Near p = 1: the error of the first terms is small. | Watson's lemma, with its error term | no |
@@ -77,7 +77,7 @@ then let's work on [that]. I want to work our way fundamental to more complex st
 | 2 | Robbins' step: (n + ½)·log(1 + 1/n) − 1 between 1/(3(2n + 1)²) and 1/(12n) − 1/(12(n + 1)) | rung 1, log's series | **done** Dec 15 ([9.2.5.4.41](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_41__stirling-step/README.md)) |
 | 3 | Stirling with remainder: log n! = (n + ½)·log n − n + C + r(n), 1/(12n + 1) < r(n) < 1/(12n) | rung 2 added up (a telescope), log of a product | **done** Dec 15 (≤ form): candidate yield bound across many steps by telescoping step bounds ([9.2.5.4.42](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_42__stirling-remainder/README.md)) |
 | 4 | C = log √(2π) | rung 3, Γ(1/2) = √π through Wallis' product | **done** Dec 15, through Gamma: candidate yield middle moment bound by completed square ([9.2.5.4.43](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_43__stirling-constant/README.md), [9.2.5.4.44](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_44__half-gamma-steps/README.md)); Wallis' integrals kept beside it as the source of yield close antiderivative of reciprocal ([9.2.5.4.45](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_45__wallis-sine-powers/README.md)) |
-| 5 | sinh(z)/z increases (series with terms at or above 0 rises) | rung 0 | open, independent of 3 and 4 |
+| 5 | sinh(z)/z increases (series with terms at or above 0 rises) | rung 0 | **done** Dec 17: candidate yield power sum monotone in argument for nonnegative coefficients ([9.2.5.4.46](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_46__sinh-over-argument/README.md)) |
 | 6 | Beta moments, B(a, b) = Γ(a)Γ(b)/Γ(a + b) | Γ, swapping order, substitution | open |
 | 7 | Watson's lemma with its error; the far ends' sums | rungs 0 and 6, areas out to infinity | open |
 | 8 | The steepest path as an object, and its step bounds | exp and log of a number on a path | open |
