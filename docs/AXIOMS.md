@@ -45,10 +45,16 @@ of the whole chain, so pages that cite axiom 1 still mean the same thing.
 <p align="center"><img src="axioms/axiom1_picks.png" width="80%" alt="A grid of (1 + a) by (1 + b) cells with the 'pick nothing' corner taken away: a row of picks from A only, a column of picks from B only, and a block of one-of-each picks, doubled at dial 2"></p>
 
 - **Axiom 1a, collections:** things come in finite collections, counted by whole numbers.
-- **Axiom 1b, combining:** two collections combine by picking one from the first, one from the second, or one from
-  each.
-- **Axiom 1c, kinds of pairing:** a one-from-each pick comes in one of k kinds (k a whole number; k = 0 is no
-  pairing at all).
+- **Axiom 1b, side picks:** a combined pick takes one from the first collection or one from the second (this
+  alone gives a + b, plain adding).
+- **Axiom 1c, pair picks:** a combined pick may also take one from each, in one of k kinds (k a whole number; this
+  gives the term k·a·b).
+
+*Reworded Dec 17, 2026* (Brennan: "Make both"), so each part gives one term of a + b + k·a·b. *Before (Dec 14 to Dec
+17), kept as it was:* 1b, combining: "two collections combine by picking one from the first, one from the second, or
+one from each"; 1c, kinds of pairing: "a one-from-each pick comes in one of k kinds (k a whole number; k = 0 is no
+pairing at all)". The count and every result are unchanged; the k = 0 clause is no longer needed, since with no kinds
+there are no pair picks.
 
 **What the chain gives (proved, core Lean, on finite lists):** counting the picks gives **a ∘ₖ b = a + b + k·a·b**,
 complete and with no repeats (`SetsFromOperation.allTheseK_length`, `allTheseK_complete`, `allTheseK_nodup`). The
@@ -79,9 +85,11 @@ and composable." Each part below does one job, and results cite only the parts t
 
 <p align="center"><img src="axioms/axiom2_frames.png" width="96%" alt="Four panels on the same six points: 2a the points and their links; 2b a clock at each point with its own hand and size; 2c the same clocks with two points moving, which no point can tell; 3 each hand turned part of the way toward its neighbours'"></p>
 
-- **Axiom 2a, points and neighbours:** there are finitely many points, and each is linked to some others, its
-  neighbours. *New in words:* every earlier statement took the points and their neighbours for granted; "finitely
-  many" follows his finite rule (Dec 14) and the grainy space of axiom 6's note. Smooth space, where it appears, is a
+- **Axiom 2a, points and neighbours:** each point is linked to some others, its neighbours. The points are a
+  collection, so by axiom 1a there are finitely many. *New in words:* every earlier statement took the points and
+  their neighbours for granted; finiteness follows his finite rule (Dec 14) and the grainy space of axiom 6's note.
+  *Reworded Dec 17, 2026* (Brennan: "Make both"): "finitely many" left 2a because it repeated 1a; it was "there are
+  finitely many points, and each is linked to some others, its neighbours". Smooth space, where it appears, is a
   limit of finite ones. *Kept on his word, Dec 15, 2026* ("Keep finitely many"), after a check of the pages that use
   space: two results took a continuum as given and now read as limits, the ruler check (C80) and the smooth-soup knots (C110), both now
   restated and checked as grid limits (Dec 15, 4.4.29.30, 4.4.29.37); see the change log.
@@ -305,7 +313,7 @@ values together with the tick; that is now the core results above (C119, C121), 
   (mod 5 a polynomial impostor survives), and no log (a log lets the tear back in); and it fails for infinite cells
   ([3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md), C108;
   [4.4.29.32.1](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/README.md)).
-- **Assumptions:** finite collections, combined by picking from one, the other or both, with k kinds of pairing (axioms 1a to 1c; k a whole number, fractional and negative dials built from counts as above). Values on the other levels are built, with fraction parts (real numbers enter only as limits of fractions, Dec 8). Finitely many points, each with neighbours (axiom 2a); each has its own clock
+- **Assumptions:** finite collections, combined by picking from one, the other or both, with k kinds of pairing (axioms 1a to 1c; k a whole number, fractional and negative dials built from counts as above). Values on the other levels are built, with fraction parts (real numbers enter only as limits of fractions, Dec 8). Finitely many points (a collection, axiom 1a), each with neighbours (axiom 2a); each has its own clock
   and its own rulers, one frame (2b), whose own zero covers its state of motion (2c); frames tend to agree with their neighbours (3); a pull is a meeting with the neighbours (axiom 6, flagged); a meeting's record is a value in the same set (7a); meetings group (7b, flagged) and lose nothing (7c, flagged; split Dec 15). Turns as multiplications (from 2b), a frame's tick as one of them (from 2b and 6; axiom 5 folded in Dec 4) and two cells as a product (from 2b and 7a to 7c; three or more cells checked by numbers) follow. Complex values and the number of dimensions follow (C82). Nothing else is assumed: no length unit, no time direction, no
   shared clock.
 - **Levels it runs on once they are built** ([0.4.4](../topics/0__trunk/0_4_4__operation-at-levels/README.md), C23): fractions (real
@@ -353,10 +361,11 @@ The element a on dial k is the line y = mx + b with slope m = 1 + k·a and inter
 - **The order-free slice of straight-line maps is the operation** (C88 · Lean; a core result from Dec 2, 14:39, Brennan: "Add it that way"): if every element a acts as a line y = m·x + a and a then x always equals x then a, the slope is 1 + k·a, so the rule is a + b + k·ab and every element holds −1/k fixed. Order-free is a nice, known slice of the theory, not all of it (Brennan, Dec 2, 18:56: "it's not everything"): full straight-line maps, each with its own slope and offset, compose in an order that matters, and they stay central (the core where order matters, heading 2.2; mixed dials; quaternions; frames). Lean: `StraightLines.straight_comm_forces_slope`, `straight_comm_is_operation`. Page: [6.1.1.30.1](../topics/6__big-problems/6_1_1__riemann/6_1_1_30__reported-proof-method/6_1_1_30_1__level-two-dial/README.md).
 - **Why that slice is order-free: one wall forces the operation** (C96 · Lean; a core result from Dec 2, 18:56, Brennan: "Keep both"): over any numbers you can divide, if chaining two one-number elements y = m(a)·x + a gives another element's line, 0 does nothing and at most one element has slope 0, then the slope is 1 + k·a; order-freeness comes out instead of going in. It covers only families where each element is one number; once elements need more (their own slope and offset, mixed dials, matrices), order matters and stays in the theory. Lean: `OneWall.one_wall_forces_slope`, `one_wall_commutes`, `fixed_point_is_wall`. Page: [6.1.1.30.1.1](../topics/6__big-problems/6_1_1__riemann/6_1_1_30__reported-proof-method/6_1_1_30_1__level-two-dial/6_1_1_30_1_1__one-wall/README.md).
 
-### 2.3 The problem's moves pick the number system (C115 · Lean; the join is partly derived)
+### 2.3 The problem's moves pick the number system (C115 · Lean; derived)
 
-The problem's moves pick the number system, and one built home holds them all (a core result since Dec 4, 15:30, Brennan: "Number systems are extremely core"). A move with u² = p·u + q puts the operation in the complex plane if p² + 4q < 0, the dual plane if it is 0, the split plane if it is the square of a non-zero fraction, and a field with no wall (ℚ(√Δ), Δ = p² + 4q) if it is positive but not a square; over the reals the last two merge into the split plane, its wall reached only as a limit (reworded Dec 13, Brennan: "Reword it"; C127, `NumberRecipe.wall_iff`, `root2_no_wall`, `pell_gap`, page [0.4.4.3](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_3__number-recipe/README.md)); the built four-part join holds split, complex, dual and the quaternions as slices along one move each, and the Grassmann numbers as two anticommuting rays that each square to zero (added Dec 4, 16:04, Brennan: "Add Grassmann"). The biquaternions sit there too, as the quaternions with space's central quarter turn, and so do vectors, whose product is the dot product plus the wedge (both added Dec 8, Brennan: "Add both"). Derived for the planes; partly derived in the join (it rests on flagged axiom 6's reading and a hand-written join). Lean: `NumberJobs.move_complex`, `move_dual`, `move_split`, `plane_lift`, `split_in_join`, `complex_in_join`, `dual_in_join`, `quaternions_in_join`, `grassmann_in_join`, `biquaternions_in_join`, `vector_product`, `dot_part`, `wedge_part`, `vector_circ`. Page: [0.4.4.1](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md).
+The problem's moves pick the number system, and one built home holds them all (a core result since Dec 4, 15:30, Brennan: "Number systems are extremely core"). A move with u² = p·u + q puts the operation in the complex plane if p² + 4q < 0, the dual plane if it is 0, the split plane if it is the square of a non-zero fraction, and a field with no wall (ℚ(√Δ), Δ = p² + 4q) if it is positive but not a square; over the reals the last two merge into the split plane, its wall reached only as a limit (reworded Dec 13, Brennan: "Reword it"; C127, `NumberRecipe.wall_iff`, `root2_no_wall`, `pell_gap`, page [0.4.4.3](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_3__number-recipe/README.md)); the built four-part join holds split, complex, dual and the quaternions as slices along one move each, and the Grassmann numbers as two anticommuting rays that each square to zero (added Dec 4, 16:04, Brennan: "Add Grassmann"). The biquaternions sit there too, as the quaternions with space's central quarter turn, and so do vectors, whose product is the dot product plus the wedge (both added Dec 8, Brennan: "Add both"). Derived from axiom 1's three parts: in the join the four maps are only witnesses that each system has a home, so nothing from physics is needed. Reading the slices as physics (the −1 slice as a cell's mass) is the separate result *Number systems in physics* below, split off Dec 17, 2026 (Brennan: "Split it"); until then this heading said "the join is partly derived". Lean: `NumberJobs.move_complex`, `move_dual`, `move_split`, `plane_lift`, `split_in_join`, `complex_in_join`, `dual_in_join`, `quaternions_in_join`, `grassmann_in_join`, `biquaternions_in_join`, `vector_product`, `dot_part`, `wedge_part`, `vector_circ`. Page: [0.4.4.1](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md).
 
+- **Number systems in physics** (C144 · a position: the algebra in Lean, the reading not proved; rests on flagged axiom 6). The join's slices read as physics: the −1 slice as a cell's mass turn, the +1 slices as speed flips, their square-zero sum as a light ray. The wave rule G = a·s1 + b·s2 + c·s3 + m·mt done twice is a² + b² + c² − m² (Klein–Gordon with a mass gap), and in Lean its −m² is this heading's −1 slice: `LeaningHelix.Zigzag.space_wave` is proved from `NumberJobs.complex_in_join` in `Lean_4_4_20_1__MassReading.lean`, which imports 0.4.4.1, so the physics side depends on the math side (Brennan, Dec 17: "Can we make sure we are depending on the math side in the physics work?"). Its five physics supports, none needed by C115: flagged axiom 6, the hand-written join of 4.4.20.1 (findings 15 to 19), velocity addition (C10), jet steps (C33) and the wall as light speed (C114). Standard terms: Dyson's threefold way (1962) for quantum theory over the real, complex or quaternion numbers; local tomography (Hardy and Wootters 2012) for the step that rules out real numbers (2.9). Name chosen Dec 17 (Brennan: "I'll leave the name of the physics side up to you"). Page: [4.4.20.1](../topics/4__gravity/4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md).
 - **Runs unchanged on matrices, number systems, tensors; every signature allowed** (C23 · checked). Page: 0.4.4.
 - **The half turn on quaternions** (0.4.4 · Lean): for a quaternion value whose lift squares to −1, two steps give −1 and four give 1, the sign pattern of a spin-½ half turn (`CircleOp.LawNonComm.*`); reading it as spin is our interpretation. Page: 0.4.4.
 - **Penrose's spin-network chances, with the lift supplying the 2j+1 weights** (C44 · checked; the coefficients are the standard Racah ones). Page: 4.5.5.
@@ -422,23 +431,24 @@ The full list, with every theorem, is [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](.
 **The picture.** Each box on the left should do one job, and each math core result on the right shows how many
 assumptions hold it up. Axiom 1's three parts hold up all five, as one chain whose links are easy to see, which his
 axiom rule allows. Green boxes are not assumptions: witnesses an existence proof writes out, or an input a theorem takes
-("for any map φ that..."). Orange boxes are facts cited or checked, not yet derived from the finite work. The two grey
-lines are dashed because the claims table lists them under number systems while the Lean proof doesn't use them. The
+("for any map φ that..."). Orange boxes are facts cited or checked, not yet derived from the finite work. The grey boxes
+are physics: they hold up only *Number systems in physics* (C144), the reading of 2.3 split off Dec 17, 2026 (dotted
+arrow), not 2.3 itself. The
 same audit for the physics axioms (2b, 2c, 6, 7b, 7c) and their named assumptions is on
 [PHYSICS-WITHOUT-TUNING.md](PHYSICS-WITHOUT-TUNING.md#one-job-each-every-physics-axiom-and-named-assumption);
 axioms 3 and 7a are counted in neither table yet.
 
 ![Math axioms and pieces on the left, one job each, with lines to the five math core results they hold up, each with
-its count; dashed grey lines for pieces the claims table lists under number systems but the proof doesn't use](axioms/one_job_each_math.png)
+its count; grey physics pieces hold up only the reading of number systems in physics, which leans on 2.3](axioms/one_job_each_math.png)
 
 **The pieces.**
 
 | Piece | Kind | One job? | What it could become, and what that would take |
 |---|---|---|---|
 | 1a collections | axiom | yes | Every later "finitely many" is this axiom at work. |
-| 1b combining | axiom | yes, but it shares a job with 1c | 1b names the one-from-each pick, and 1c then has to qualify it ("k = 0 is no pairing at all"), a careful clause, which is his sign to split. It could become *1b, side picks: a combined pick takes one from the first or one from the second* (giving a + b) and *1c, pair picks: a pick may also take one from each, in one of k kinds* (giving k·a·b). Each part would then give one term of a + b + k·ab, and k = 0 would need no clause. The Lean count already works this way (`TheseK`: two side constructors and one tagged pair). Proposed below, not made. |
-| 1c kinds of pairing | axiom | yes | As above. |
-| 2a points and neighbours | axiom | yes, with one repeated word | "Finitely many" repeats 1a. It could become *points are linked to some others, their neighbours*, finite because the points are a collection (1a). Proposed below, not made. |
+| 1b side picks | axiom | yes | One from the first or one from the second, giving a + b. Reworded Dec 17 (Brennan: "Make both"): it used to name the one-from-each pick too, so 1c had to qualify it ("k = 0 is no pairing at all"). Now each part gives one term, as the Lean count already did (`TheseK`: two side constructors and one tagged pair). |
+| 1c pair picks | axiom | yes | One from each, in one of k kinds, giving k·a·b; k = 0 needs no clause. |
+| 2a points and neighbours | axiom | yes | Reworded Dec 17: "finitely many" repeated 1a and was taken out; the points are finite because they are a collection (1a). |
 | the join's four maps (2.3) | witnesses | not an assumption | Four 4×4 maps on fractions written out to show the systems sit inside one home. An existence proof writes its witnesses by hand; they are built from fractions, so from axiom 1. |
 | a map that keeps products (2.5) | theorem input | not an assumption | The Fourier theorems hold "for any φ with φ(x·y) = φ(x)·φ(y)", so nothing about the world is assumed. |
 | Mathlib's finite sets (2.4) | library | yes | Two corollaries (unions inside a universe, every union at its overlap dial) are proved in the Mathlib build. They are finite counts, so they could be redone in core Lean on lists and in Root Composition Language, one proof per fact. |
@@ -450,19 +460,19 @@ its count; dashed grey lines for pieces the claims table lists under number syst
 
 | Result | Under it | What a split or derivation would take |
 |---|---|---|
-| 2.1 the lift (C01, C02) | 3: axioms 1a, 1b, 1c | Nothing to cut: the count *is* the chain. With the 1b/1c rewording, 1b alone gives dial 0 (adding) and 1c adds the cross term. |
+| 2.1 the lift (C01, C02) | 3: axioms 1a, 1b, 1c | Nothing to cut: the count *is* the chain. Since the Dec 17 rewording, 1b alone gives dial 0 (adding) and 1c adds the cross term. |
 | 2.2 lines y = mx + b (C05, C06) | 3: the same chain | Nothing to cut: the line is a reading of an element, not an assumption. The order-free theorems below it (C88, C96) are if-then statements, so their conditions are inputs, not assumptions. |
-| 2.3 number systems (C115) | 3 assumed (axioms 1a to 1c, through `plane_lift`); the claims table lists 8 | The table also lists flagged axiom 6, the "hand-written join" and three physics results (speeds C10, jets C33, the light wall C114). The Lean file uses none of them: they are where the systems get *used*, and the join's maps are witnesses. Axiom 6 enters only when one slice is *read* as a cell's mass turn, which is physics. So the math result could be labelled derived, with "partly derived" kept for that reading only. Needs his yes, since it changes a core result's label. |
+| 2.3 number systems (C115) | 3: axioms 1a to 1c, through `plane_lift` | Done Dec 17 (Brennan: "Split it"). The claims table used to list 8: flagged axiom 6, the "hand-written join" and three physics results (speeds C10, jets C33, the light wall C114) as well. The Lean file uses none of them, so the math result is now derived, and those five hold up the separate reading *Number systems in physics* (C144), which imports 2.3 in Lean. |
 | 2.4 sets (C117, C118) | 3: the same chain (C117 compares dial 1 with dial 0, so it uses 1c) | The heading needs nothing more. Its Mathlib corollaries add the library (above); moving the two finite ones into core Lean would bring them to 3 as well. |
 | 2.5 Fourier (C109) | 3 plus one theorem input for the proved form; the integral form and the mod-p cycle add three cited or checked pieces | Primitive roots from whole-number work would remove one piece. The integral form stays a checked limit. |
 
 So the math side is in better shape than the physics side: every heading stands on axiom 1's one chain, and what sits
 above three is either a library (Mathlib), a limit to continuous numbers, or a record that lists more than the proof
-uses. The work that would cut the most is the number-systems relabel (8 listed to 3), then moving the finite Mathlib
+uses. The number-systems split (8 listed to 3, done Dec 17) was the biggest cut; next come moving the finite Mathlib
 corollaries into core Lean, then primitive roots.
 
-**Proposed axiom rewordings, for Brennan's yes (not made).** Neither changes what follows from the axioms; each takes a
-repeated or qualified word out.
+**Axiom rewordings, made Dec 17, 2026** (Brennan: "Make both"). Neither changes what follows from the axioms; each
+takes a repeated or qualified word out.
 
 1. **Axiom 1b and 1c, one term each.** 1b: *a combined pick takes one from the first collection or one from the
    second.* 1c: *a combined pick may also take one from each, in one of k kinds.* Together they still count

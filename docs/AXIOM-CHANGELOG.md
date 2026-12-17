@@ -15,6 +15,61 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-17 · reworded: axioms 1b and 1c (one term each) and 2a (without "finitely many")
+
+- **What changed:** wording only; no axiom was added, dropped or reflagged, and no result changed. Axiom 1b,
+  *combining* ("two collections combine by picking one from the first, one from the second, or one from each"), is
+  now 1b, *side picks*: a combined pick takes one from the first collection or one from the second. Axiom 1c, *kinds
+  of pairing* ("a one-from-each pick comes in one of k kinds (k a whole number; k = 0 is no pairing at all)"), is now
+  1c, *pair picks*: a combined pick may also take one from each, in one of k kinds. Axiom 2a lost "there are finitely
+  many points"; it now reads "each point is linked to some others, its neighbours", and the points are finite because
+  they are a collection (1a). The old wordings are kept on AXIOMS.md.
+- **Why:** the math one-job-each audit found that 1b named the one-from-each pick that 1c then had to qualify (the
+  k = 0 clause, a careful clause, his sign to split), and that 2a's "finitely many" repeated 1a. Brennan, Dec 17,
+  2026, on the proposal: "Make both".
+- **What it fixed:** each part of axiom 1 now gives one term of a + b + k·a·b (1b alone is plain adding, 1c the cross
+  term), matching the Lean count (`SetsFromOperation.TheseK`: two side constructors and one tagged pair), and k = 0
+  needs no clause. Finiteness is stated once, in 1a.
+- **What it broke or put at risk:** none known yet. The count theorems (`allTheseK_length`, `allTheseK_complete`,
+  `allTheseK_nodup`) are unchanged. Pages that quoted "finitely many points" from 2a (the ruler check, C80, and the
+  smooth-soup knots, C110, both read as grid limits) keep their meaning, since finiteness now comes from 1a; the
+  smooth-soup page and the grid file's note were updated. Pages that say "1b combining" or "1c kinds of pairing" in
+  dated history keep those names.
+- **Pages and claims affected:** docs/AXIOMS.md (sections 1 and 2, the one-job-each table and the proposal, now
+  marked made), its two pictures (axiom2_frames.png, one_job_each_math.png), page 7.1.5.1 and its Lean note, page
+  4.4.29.37, the note in `Lean_4_4_29_30__SlideFairGrid.lean`. No claim row changes.
+- **Commit:** this push (the commit that adds this entry).
+
+### 2026-12-17 · split: core result 2.3 (number systems, C115) is derived; its physics reading is C144
+
+- **What changed:** no axiom was added, dropped or reflagged. Core result 2.3 (C115, "the problem's moves pick the
+  number system") was split in two. The math result keeps its id and is now labelled derived from axiom 1's three
+  parts: its claim row depends on C02 and C07 only, and the join's four maps are witnesses. The physics reading, the
+  join's −1 slice as a cell's mass turn (with the +1 slices as speed flips and their square-zero sum as a light ray),
+  is a new position row, C144, *Number systems in physics*, listed in AXIOMS.md as a corollary under 2.3. Its five
+  physics supports moved there from C115: flagged axiom 6, the hand-written join of 4.4.20.1, C10, C33 and C114. In
+  Lean, `LeaningHelix.Zigzag.space_wave` moved (same name and statement) to the new file
+  `Lean_4_4_20_1__MassReading.lean`, which imports 0.4.4.1 and proves it in three named steps (`speed_twice`,
+  `speed_mass_anticommute` and the math result's `NumberJobs.complex_in_join`), so the physics side depends on the
+  math side.
+- **Why:** Brennan, Dec 17, 2026, on the math one-job-each audit: "What would be your suggestion? It seems we may need
+  to split apart some things to avoid the party derived label", then "Split it"; then "Can we make sure we are
+  depending on the math side in the physics work?" and, on the name, "I'll leave the name of the physics side up to
+  you".
+- **What it fixed:** 2.3 no longer carries "partly derived" only because a math proof and a physics reading shared one
+  entry; its count of supports drops from 8 listed to the 3 the proof uses. The −m² in the wave rule is now visibly the
+  math result's −1 in Lean.
+- **What it broke or put at risk:** none known yet. C144 is a position, so no theorem row may use it; C121 and C122
+  still list C115, which they use only for its math (the two-part value rule), so they were left as they are
+  (*unconfirmed* that no wording on their pages leans on the reading). Anything that cited "2.3 is partly derived" now
+  reads the old label.
+- **Pages and claims affected:** C115, C144 (new); AXIOMS.md (2.3 and the one-job-each section, figure
+  `axioms/one_job_each_math.png`); pages 0.4.4.1 and 4.4.20.1; lean-library `Lean_4_4_20_1__LeaningHelix.lean` and the
+  new `Lean_4_4_20_1__MassReading.lean`.
+- **Commit:** the commit that adds this entry, on main.
+
+---
+
 ### 2026-12-17 · cited: core result C121 now uses C119's proof for its rest step
 
 - **What changed:** no axiom or core result was added, dropped or reflagged. C121's rest step,

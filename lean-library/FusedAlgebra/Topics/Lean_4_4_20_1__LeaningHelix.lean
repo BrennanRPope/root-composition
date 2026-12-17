@@ -91,7 +91,8 @@
   N. In `Zigzag`, full space from two copies of the plane (Brennan, Dec 4: "Try full space"). A value is a pair of
      plane values. `s1`, `s2`, `s3`: three speed flips, each a plane flip inside the copies joined with a sign, a swap or
      nothing across them; `mt`: the mass turn. `space_flip_twice`: along every direction of the sphere the speed flip
-     done twice is nothing. The mass turn done twice is −1 (proved as `NumberJobs.complex_in_join`). `space_wave`: the rule done twice is
+     done twice is nothing. The mass turn done twice is −1 (proved as `NumberJobs.complex_in_join`). `space_wave` (now in
+     `Lean_4_4_20_1__MassReading.lean`, built on 0.4.4.1's complex slice): the rule done twice is
      a² + b² + c² − m², the wave rule with mass in full space. `one_plane_too_small`: no map on one plane anticommutes
      with both flips and the quarter turn, so the second copy is needed.
   O. In `Zigzag`, is the join forced? (Brennan, Dec 4: "Check it"). `no_turn_one`, `no_turn_three`: on one or three
@@ -1095,13 +1096,8 @@ theorem space_flip_twice (a b c : Rat) (h : a * a + b * b + c * c = 1) (x : Pair
 
 -- `space_mass_twice` (The mass turn done twice is −1): same statement as `NumberJobs.complex_in_join`, kept there (one proof per fact, Dec 17, 2026).
 
-/-- The first-order rule in space with mass m, built: G = a·s1 + b·s2 + c·s3 + m·mass, with a, b, c the rates of change
-along the three directions. Done twice it is a² + b² + c² − m²: ∂ₜ² = ∂ₓ² + ∂ᵧ² + ∂_z² − m², Klein–Gordon in full
-space with mass m. -/
-theorem space_wave (a b c m : Rat) (x : Pair) :
-    let G : Pair → Pair := fun v => sp a b c v + psc m (mt v)
-    G (G x) = psc (a * a + b * b + c * c - m * m) x := by
-  intro G; simp only [G, sp, psc, s1, s2, s3, mt, flip, undo]; ext <;> simp <;> grind
+-- `space_wave` (the wave rule with mass in full space) is proved in `Lean_4_4_20_1__MassReading.lean`, from the math
+-- result's complex slice (`NumberJobs.complex_in_join`), so the physics reading depends on the math side (Dec 17, 2026).
 
 /-- One plane is too small: a real map z ↦ α·z + β·undo z that anticommutes with both plane flips and the quarter turn
 is zero. So a mass in full space can't fit in one copy. -/

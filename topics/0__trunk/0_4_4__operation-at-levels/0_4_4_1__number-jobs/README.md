@@ -49,13 +49,13 @@ flagged axiom or a hand-built piece), **unproven** (used, not proved here).
 | System | Its job | Where we already use it | Switch to it when | Label |
 |---|---|---|---|---|
 | Reals | amounts and readouts; the order-free slice | every readout; C88 and C96 (the order-free slice is the operation); C23 | you report a number | derived (C01, C88) |
-| Complex | clocks, waves, amplitudes | C82 (values are complex, 4.4.29.32); C61 (Feynman's weight at k = i, 4.4.28); C109 (Fourier, 7.2.11); C47 (one complex dial = 1 time + 3 space, 4.5.5.1) | a move done twice turns you round (Δ < 0) | derived here as a slice (`move_complex`); in the join partly derived (mass turn rests on flagged axiom 6) |
-| Split | speed, boosts, the light wall | C10 (velocity addition, 4.1.1); C114 (the wall is light speed, 4.4.20.1) | a move done twice puts you back (Δ > 0) | derived here (`move_split`); in the join partly derived |
-| Dual | rates, derivatives, first-order change; Galileo at s = 0 | C33 (jets, 7.2.9); the light ray s1 + mt | a move done twice is nothing (Δ = 0) | derived here (`move_dual`); in the join partly derived |
-| Quaternions | spin, turns in 3D, the half turn | `LawNonComm` (0.4.4); the Dirac four-part form (4.4.20.1, findings 16 to 19); 3.2 | moves stop commuting but still group | partly derived (`quaternions_in_join`) |
-| Grassmann | matter that can't share a state (Pauli exclusion); anticommuting rays | new here: two rays in the join, each squares to zero, they anticommute | swapping two moves flips the sign and repeating one kills it | partly derived (`grassmann_in_join`), new here; core since Dec 4, 16:04 (Brennan: "Add Grassmann") |
-| Biquaternions | the quaternions with a central i: Pauli matrices, 2×2 complex matrices, Lorentz boosts and turns together | new here: the quaternions plus space's central quarter turn (0.4.4.2) | you need turns and an i that commutes with everything | partly derived (`biquaternions_in_join`); core since Dec 8 (Brennan: "Add both") |
-| Vectors | directions in space; their product is dot plus wedge | the space flips s1, s2, s3 (4.4.20.1); C23 | you multiply two directions | partly derived (`vector_product`, `dot_part`, `wedge_part`); core since Dec 8 |
+| Complex | clocks, waves, amplitudes | C82 (values are complex, 4.4.29.32); C61 (Feynman's weight at k = i, 4.4.28); C109 (Fourier, 7.2.11); C47 (one complex dial = 1 time + 3 space, 4.5.5.1) | a move done twice turns you round (Δ < 0) | derived (`move_complex`, `complex_in_join`); reading it as a cell's mass turn is C144 |
+| Split | speed, boosts, the light wall | C10 (velocity addition, 4.1.1); C114 (the wall is light speed, 4.4.20.1) | a move done twice puts you back (Δ > 0) | derived (`move_split`, `split_in_join`); reading it as a speed flip is C144 |
+| Dual | rates, derivatives, first-order change; Galileo at s = 0 | C33 (jets, 7.2.9); the light ray s1 + mt | a move done twice is nothing (Δ = 0) | derived (`move_dual`, `dual_in_join`); reading it as a light ray is C144 |
+| Quaternions | spin, turns in 3D, the half turn | `LawNonComm` (0.4.4); the Dirac four-part form (4.4.20.1, findings 16 to 19); 3.2 | moves stop commuting but still group | derived (`quaternions_in_join`); its spin job is a reading (C144) |
+| Grassmann | matter that can't share a state (Pauli exclusion); anticommuting rays | new here: two rays in the join, each squares to zero, they anticommute | swapping two moves flips the sign and repeating one kills it | derived (`grassmann_in_join`), new here; the exclusion job is a reading (C144); core since Dec 4, 16:04 (Brennan: "Add Grassmann") |
+| Biquaternions | the quaternions with a central i: Pauli matrices, 2×2 complex matrices, Lorentz boosts and turns together | new here: the quaternions plus space's central quarter turn (0.4.4.2) | you need turns and an i that commutes with everything | derived (`biquaternions_in_join`); its boost-and-turn job is a reading (C144); core since Dec 8 (Brennan: "Add both") |
+| Vectors | directions in space; their product is dot plus wedge | the space flips s1, s2, s3 (4.4.20.1); C23 | you multiply two directions | derived (`vector_product`, `dot_part`, `wedge_part`); reading them as space's directions is C144; core since Dec 8 |
 | Octonions | the operation runs on them and groups two at a time; the last exceptional Jordan home (Albert algebra); outside it, 9 + 1 directions (G3 in 0.4.4) and Hopf invariant one (7.3.1) | 0.4.4 N1; 0.4.4.2 (doubling: they lose grouping because quaternions don't commute) | only two values meet at a time | bound, proved (`no_grouped_home`, `Doubling.oc_alt_left`, `Doubling.oc_not_assoc'`); as cell values they would need axiom 7 loosened |
 | Sedenions | extra walls: two values off the wall compose onto it, both at its real level | 0.4.4 N3; 0.4.4.2 | never inside the operation | proved (`Doubling.se_zero_divisor`, `se_zero_divisor_imaginary`) |
 | Tropical | the coldest view: sums become max or min | 9.3.2 (Maslov dequantization: ∘ₖ with a + b + 1/k is a semiring at every k); 8.3.4 (Liebig's law of the minimum); 3.4.1 | only the biggest term matters | derived for tropical integers: proved in Lean on 0.4.4.6 (Dec 15, 2026: the operation is a tropical line with its corner at the wall), with valuations in place of Maslov's limit (credit: Maslov, Litvinov) |
@@ -116,9 +116,12 @@ Worked examples, all from results we already have:
 
 - **Section A** (`plane_*`, `move_*`, `psize_*`) holds over any commutative ring for the plane algebra; the three
   `move_*` theorems are over the integers (the sign test needs an order).
-- **Section B** (`*_in_join`, `space_i`) works in 4.4.20.1's join on pairs of Gaussian rationals. Its pieces rest on
-  flagged axiom 6's reading (the undo applied to every value), and finding 16's join is written by hand, not derived
-  from the tensor product (3.3.3.3) in Lean. Hence "partly derived".
+- **Section B** (`*_in_join`, `space_i`) works in 4.4.20.1's join on pairs of Gaussian rationals. As math the join's
+  four maps are witnesses, written out by hand and built from fractions, so the slices are derived from axiom 1
+  (relabelled Dec 17, 2026, Brennan: "Split it"; until then this said "partly derived"). Reading the slices as
+  physics (the mass turn as a cell's mass, the join as space's) rests on flagged axiom 6's reading and on the join not
+  yet being derived from the tensor product (3.3.3.3) in Lean: that reading is the separate result *Number systems in
+  physics* (C144, page 4.4.20.1), whose Lean file imports this one.
 - **Section C** (`oct_not_grouped`, `no_grouped_home`) uses the Cayley–Dickson product on integer octonions with k = 1;
   it shows no faithful copy exists, not that octonions are useless elsewhere.
 - That the join's 16 products span all real 4×4 matrices is checked numerically (rank 16), not in Lean.

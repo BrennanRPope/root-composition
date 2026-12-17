@@ -4614,7 +4614,6 @@ FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.same_tick_ra
 FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.selfPow_hom	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.selfPow_lift	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.space_flip_twice	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.space_wave	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.speed_is_flip	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.speed_one_every_way	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.Zigzag.speed_turns	propext, Classical.choice, Quot.sound
@@ -4637,6 +4636,9 @@ FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.hyper_compose	prope
 FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.hyper_speed_below_one	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.mass_shell	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix	LeaningHelix.tilted_phase	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__MassReading	LeaningHelix.Zigzag.space_wave	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__MassReading	LeaningHelix.Zigzag.speed_mass_anticommute	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_20_1__MassReading	LeaningHelix.Zigzag.speed_twice	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_20__GrownHelix	GrownHelix.copies_mem	
 FusedAlgebra.Topics.Lean_4_4_20__GrownHelix	GrownHelix.copies_val	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_20__GrownHelix	GrownHelix.fold_append	propext

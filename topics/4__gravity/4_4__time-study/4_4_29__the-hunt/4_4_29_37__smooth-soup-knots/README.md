@@ -45,7 +45,7 @@ Planck's constant over their own energy, about five decades apart.
 
 ## As a grid limit (Dec 15, 2026)
 
-Axiom 2a (kept Dec 15) says there are finitely many points, so the smooth soup is a limit of grids. Restated that
+The points are finitely many (axiom 2a kept "finitely many" on Dec 15; since Dec 17 it comes from 1a, as the points are a collection), so the smooth soup is a limit of grids. Restated that
 way, the result holds and gets sharper.
 
 - **The grid spacing is the stretch that balances the two costs.** For fixed lattice data, the page's own energy at

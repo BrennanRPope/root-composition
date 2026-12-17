@@ -256,8 +256,8 @@ theorem pickLabel_this (a : α) : pickLabel (some (These.this a) : Option (These
 
 /-! ## 6. From counts to signed numbers and fractions (axiom 1 on counts, Dec 14, 2026)
 
-  Axiom 1 is stated on counts: finite collections (1a), combined by picking from one, the other or both (1b), with
-  k kinds of pairing (1c); `allTheseK_length` gives the count a ◯[k] b. These show the same rule carries over to
+  Axiom 1 is stated on counts: finite collections (1a), combined by picking from one or the other (1b) or from
+  both, in one of k kinds (1c); `allTheseK_length` gives the count a ◯[k] b. These show the same rule carries over to
   differences of counts and to fractions with nothing new assumed: casting counts to integers, and integers to
   fractions, keeps the operation, and a fractional dial p/q is a count with a unit of q. Known math (casts are ring
   maps); the reading as axiom 1's bridge is ours. -/

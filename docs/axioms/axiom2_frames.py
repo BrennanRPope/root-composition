@@ -17,7 +17,7 @@ def base(ax, title):
 def clock(ax,p,a,r,color="#2a6fdb"):
     c=plt.Circle(p,r,fill=False,color=color,lw=2); ax.add_patch(c)
     ax.plot([p[0],p[0]+r*np.cos(a)],[p[1],p[1]+r*np.sin(a)],color=color,lw=2)
-ax=axes[0]; base(ax,"2a  points and neighbours\n(finitely many, linked)")
+ax=axes[0]; base(ax,"2a  points and neighbours\n(a collection, 1a; linked)")
 for p in pts: ax.plot(*p,"o",color="#333333",ms=8)
 ax=axes[1]; base(ax,"2b  own zero\n(each clock's hand and size its own)")
 for p,a,r in zip(pts,ang,size): clock(ax,p,a,r)
