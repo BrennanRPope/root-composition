@@ -14,9 +14,10 @@
      counts (checks B1–B4);
   5. the same test for every size and every kind of value at once (added Dec 17, 2026): with n the
      number of fraction parts per entry (0 plain tallies, 1 real, 2 complex, 4 quaternion), the
-     joint count minus the product of local counts is x·y·(x − 1)·(y − 1)·n·(2 − n)/4. It is zero
-     only for n = 0 and n = 2, positive for real (a hidden record) and negative for quaternion
-     (no room for the local reads). Known (Wootters 1990; Hardy 2001; Masanes and Müller 2011);
+     joint count minus the product of local counts is x·y·(x − 1)·(y − 1)·n·(2 − n)/4. For every
+     whole n at once (one argument, `local_reading_exact_iff` and its two neighbours) it is zero
+     only for n = 0 and n = 2, positive only for n = 1 (real: a hidden record) and negative from
+     n = 3 on (quaternion is n = 4: no room for the local reads). Known (Wootters 1990; Hardy 2001; Masanes and Müller 2011);
      the one-line identity in n is our packaging. Page: docs/PHYSICS-WITHOUT-TUNING.md.
 -/
 namespace EIPi
@@ -139,20 +140,69 @@ theorem size_factor_pos (x y : Int) (hx : 2 ≤ x) (hy : 2 ≤ y) :
     0 < x * y * (x - 1) * (y - 1) :=
   Int.mul_pos (Int.mul_pos (Int.mul_pos (by omega) (by omega)) (by omega)) (by omega)
 
+/-- The kind factor n·(2 − n), read for every whole number n of extra parts at once: positive only at n = 1,
+zero only at n = 0 and n = 2, and negative from n = 3 on. -/
+theorem kind_factor_sign (n : Int) (hn : 0 ≤ n) :
+    (0 < n * (2 - n) ↔ n = 1) ∧ (n * (2 - n) = 0 ↔ n = 0 ∨ n = 2) ∧ (n * (2 - n) < 0 ↔ 3 ≤ n) := by
+  rcases (show n = 0 ∨ n = 1 ∨ n = 2 ∨ 3 ≤ n by omega) with h | h | h | h
+  · subst h; decide
+  · subst h; decide
+  · subst h; decide
+  · have p : 0 < n * (n - 2) := Int.mul_pos (by omega) (by omega)
+    have e : n * (2 - n) = -(n * (n - 2)) := by grind
+    refine ⟨⟨fun h' => by omega, fun h' => by omega⟩, ⟨fun h' => by omega, fun h' => by omega⟩,
+      ⟨fun _ => h, fun _ => by omega⟩⟩
+
+/-- A positive factor keeps the sign of what it multiplies: positive, zero or negative. -/
+theorem positive_times_sign (P q : Int) (hP : 0 < P) :
+    (0 < P * q ↔ 0 < q) ∧ (P * q = 0 ↔ q = 0) ∧ (P * q < 0 ↔ q < 0) := by
+  rcases Int.lt_trichotomy q 0 with h | h | h
+  · have : P * q < 0 := Int.mul_neg_of_pos_of_neg hP h
+    refine ⟨⟨fun h' => by omega, fun h' => by omega⟩, ⟨fun h' => by omega, fun h' => by omega⟩,
+      ⟨fun _ => h, fun _ => this⟩⟩
+  · subst h; simp
+  · have : 0 < P * q := Int.mul_pos hP h
+    refine ⟨⟨fun _ => h, fun _ => this⟩, ⟨fun h' => by omega, fun h' => by omega⟩,
+      ⟨fun h' => by omega, fun h' => by omega⟩⟩
+
+/-- **Read locally, exactly: only tallies and complex values.** For two cells of two or more states each and any
+whole number n of extra parts, the pair's parameters are exactly the products of the cells' ones only at n = 0 and
+n = 2. One argument for every n and every size. -/
+theorem local_reading_exact_iff (n x y : Int) (hn : 0 ≤ n) (hx : 2 ≤ x) (hy : 2 ≤ y) :
+    2 * twiceCount n (x * y) = twiceCount n x * twiceCount n y ↔ n = 0 ∨ n = 2 := by
+  have g := local_reading_gap n x y
+  have s := (positive_times_sign _ (n * (2 - n)) (size_factor_pos x y hx hy)).2.1
+  rw [← (kind_factor_sign n hn).2.1, ← s]
+  omega
+
+/-- **Hiding a record: only n = 1, real values.** The pair holds more parameters than the products of its cells'
+reads fix, so something about the pair can't be read cell by cell. -/
+theorem local_reading_hides_iff (n x y : Int) (hn : 0 ≤ n) (hx : 2 ≤ x) (hy : 2 ≤ y) :
+    twiceCount n x * twiceCount n y < 2 * twiceCount n (x * y) ↔ n = 1 := by
+  have g := local_reading_gap n x y
+  have s := (positive_times_sign _ (n * (2 - n)) (size_factor_pos x y hx hy)).1
+  rw [← (kind_factor_sign n hn).1, ← s]
+  omega
+
+/-- **Lacking room: every n from 3 on (quaternions are n = 4).** The products of the cells' reads outnumber the
+pair's parameters, so the pair can't keep them all. -/
+theorem local_reading_lacks_room_iff (n x y : Int) (hn : 0 ≤ n) (hx : 2 ≤ x) (hy : 2 ≤ y) :
+    2 * twiceCount n (x * y) < twiceCount n x * twiceCount n y ↔ 3 ≤ n := by
+  have g := local_reading_gap n x y
+  have s := (positive_times_sign _ (n * (2 - n)) (size_factor_pos x y hx hy)).2.2
+  rw [← (kind_factor_sign n hn).2.2, ← s]
+  omega
+
 /-- Real values: once both cells have two or more states, the joint record has directions that
 no product of local reads sees (one for two rebits, `two_rebits`). -/
 theorem real_hides_record (x y : Int) (hx : 2 ≤ x) (hy : 2 ≤ y) :
-    twiceCount 1 x * twiceCount 1 y < 2 * twiceCount 1 (x * y) := by
-  have h := local_reading_gap 1 x y
-  have p := size_factor_pos x y hx hy
-  grind
+    twiceCount 1 x * twiceCount 1 y < 2 * twiceCount 1 (x * y) :=
+  (local_reading_hides_iff 1 x y (by decide) hx hy).2 rfl
 
 /-- Quaternion values: the products of local reads outnumber the joint record's directions, so
 the local reads can't all sit in it (36 against 28 for two cells, `two_quaterbits`). -/
 theorem quaternion_lacks_room (x y : Int) (hx : 2 ≤ x) (hy : 2 ≤ y) :
-    2 * twiceCount 4 (x * y) < twiceCount 4 x * twiceCount 4 y := by
-  have h := local_reading_gap 4 x y
-  have p := size_factor_pos x y hx hy
-  grind
+    2 * twiceCount 4 (x * y) < twiceCount 4 x * twiceCount 4 y :=
+  (local_reading_lacks_room_iff 4 x y (by decide) hx hy).2 (by decide)
 
 end EIPi

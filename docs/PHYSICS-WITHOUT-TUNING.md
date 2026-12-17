@@ -29,7 +29,7 @@ is a candidate for the same move: one plain principle in, the form out.
 | Clock rate e^(−U) (4.4.29.23) | The lift: pulls compose by multiplying | Already principled | Nothing new | done |
 | ħ and G (C53) | Measured | Measured numbers, stated as such; one ratio between them could become a prediction | A cell count that fixes one ratio (C53's area bound is a start) | low |
 | Complex values (C82) | Flagged axioms 6, 7b, 7c, and the quarter turn read from C70 | Complex values from one plain rule, *a pair is read locally*, which is axiom 1b's picture applied to readings | Proved today for every size and kind (below); still to do: rule out plain tallies without axiom 6 | high |
-| Two cells as a product; threads (C120, C98) | Flagged axioms 7b and 7c | The product from *a pair is read locally*, so 7b and 7c become results | A Lean route from local reading to C120's statement (every adding record is a mix of products) | medium |
+| Two cells as a product; threads (C120, C98) | Flagged axioms 7b and 7c | 7c as the *nothing lost* half of local reading; 7b as *composing systems doesn't depend on order of gathering*, the structure every operational theory assumes | Second step below: local reading does 7c's job but not 7b's (conjugation passes it and fails grouping). The mix-of-products part never needed either | medium for 7c, low for 7b |
 | Space stretches as clocks slow, γ = 1; light bending, Mercury (C69, C80) | The cheapest sync cost that doesn't charge for sliding points, which is general relativity's own assumption | Weak-field gravity derived from frames, with *sliding points is only relabelling* as the principle | The fair half is proved on any finite grid (4.4.29.30). The other half: show loop turns are the only fair cost at lowest order (the Fierz–Pauli uniqueness, now cited) | medium |
 | Redshift: energy priced by clock rate (C70) | An unproven coupling of energy to clocks | Redshift from *energy is counted in turns* plus *nothing is lost round a loop* (the repo's append-only log and `loop_invariant`) | Rebuild Bondi's photon cycle (1964; Einstein 1911) on two cells in fractions | medium |
 | Every mass pulls the same way (4.4.29.18) | A chosen sign: every mass slows its clock alike | Attraction from *the cheapest state can't decay* (`KeptTurns.cheapest_cannot_decay`), which would make kept turn counts one sign | Show a kept count of the other sign could decay, untested | medium |
@@ -55,7 +55,7 @@ second, or one of each) applied to readings, and it is the counting form of loca
 *Left: the sign of (joint count − product of local counts) for every size at once. Right: the two-state case the repo
 already checked. Redraw with `python3 docs/physics-without-tuning/local_reading.py`.*
 
-**The result (Lean, core, integers only; build pending on the Mac).** Let n be the number of fraction parts per
+**The result (Lean, core, integers only; built Dec 17).** Let n be the number of fraction parts per
 entry: 0 plain tallies, 1 real, 2 complex, 4 quaternion. A d-state cell's self-adjoint values have
 d + n·d(d − 1)/2 fraction coordinates. For an x-state cell and a y-state cell,
 
@@ -75,8 +75,44 @@ not on local reading alone. Closing that needs a reason a cell has more than fin
 between, from axiom 2b's turns without the pull.
 
 **What it changes, if it holds up.** C82 stops needing the quarter turn read from C70 (the energy coupling that is
-itself on this ledger), and the flagged axioms 7b and 7c could become results of one unflagged rule. That rule is
-single-purpose, finite and free of real numbers.
+itself on this ledger). The hope that flagged axioms 7b and 7c would both become results of this one rule did not
+hold up; the second step shows what it gives and what it doesn't.
+
+## Second step: what local reading gives back of axioms 7b and 7c
+
+**The journey.** The first step proved the gap's sign for four kinds. Brennan's "Keep pushing" (Dec 17) set the next
+question: if local reading stood in for flagged axioms 7b and 7c, which of their consequences would come back? The
+plan was a Lean route from local reading to C120's product result. Reading the Lean behind C120 first changed the
+plan: the product part of C120 (every reading that adds in each cell is a mix of the 2^n products,
+`ManyCells.multi_is_mix`) uses neither 7b nor 7c. What 7b and 7c do is narrower: with 2b and 7a they make a cell's
+placement in a record the value itself, so the joint is the operation (`OneJointZero.split_both_iff`).
+
+<p align="center"><img src="physics-without-tuning/what_local_reading_gives.png" width="100%" alt="Left: a pair is read locally splits into nothing hidden, which rules out real values, and nothing lost, which is axiom 7c's job and rules out n of 3 or more; a dashed box says axiom 7b is not reached, because conjugation passes both halves and fails grouping. Right: a circle with a cell turning by i upward and its record turning by minus i downward"></p>
+
+*Left: the two halves of local reading and what each reaches. Right: the witness that 7b is left over. Redraw with
+`python3 docs/physics-without-tuning/what_local_reading_gives.py`.*
+
+**The result (Lean, core, integers only, built Dec 17).** One argument now covers every whole number n of parts at
+once, not just the four kinds: the pair fits its cells' reads exactly only at n = 0 and n = 2
+(`EIPi.local_reading_exact_iff`), hides a record only at n = 1 (`local_reading_hides_iff`), and lacks room for every n
+from 3 on (`local_reading_lacks_room_iff`). The two earlier cases, `real_hides_record` and `quaternion_lacks_room`,
+are now one-line instances of these. So local reading is two single-purpose halves, one for each sign of n·(2 − n):
+
+- **Nothing hidden** (the pair holds no more than its cells' reads fix) rules out real values. No axiom does this job
+  today; C82 does it with an argued step and the quarter turn read from C70.
+- **Nothing lost** (the pair keeps every product of its cells' reads) rules out n ≥ 3. It is axiom 7c's job, read on
+  counts instead of on marks.
+
+**The miss, kept.** Neither half gives grouping (7b). Conjugation, i ↦ −i, multiplies, keeps every value, real and
+size, and fits every count, yet fails grouping (`OneJointZero.conj_mult`, `conj_keeps`, `conj_reals_sizes`,
+`conj_not_idem`, all proved before today). What 7b really says, for complex cells, is that a record turns the same
+way its cells do. Local reading can't see that, because a mirror image has the same counts.
+
+**What 7b could become.** Grouping is the order-free gathering of systems, (A with B) with C the same as A with
+(B with C). Every operational theory assumes it as part of what composing means (Hardy 2001; Chiribella, D'Ariano and
+Perinotti 2011), so it is a framework assumption rather than one tuned to make known physics come out. It would still
+be unproven here. Taking it off the flag list would take a reason, from the operation, that a record and its cells
+share one turning sense; C82's shared quarter turn is the closest thing the repo has.
 
 ## Assumptions
 
@@ -95,11 +131,21 @@ single-purpose, finite and free of real numbers.
 - Reframing: the gap as one identity, x·y·(x − 1)·(y − 1)·n·(2 − n)/4, for every size and kind at once, proved in core
   Lean on integers; reading local reading as axiom 1b applied to readings. We have not found the identity in this
   form in print, but it is a short calculation and may well be known.
-- New, unsure: using it to replace flagged axioms 7b and 7c.
+- Reframing: splitting local reading into its two halves by the sign of n·(2 − n), with each half's job among the
+  axioms. The witness that 7b is not reached (conjugation) is the repo's own, from Dec 8.
+- New, unsure: reading 7c as local reading's *nothing lost* half, and adding the *nothing hidden* half as an axiom.
 
 ## Proposed axiom change, for Brennan's yes (not made)
 
-Replace flagged axioms 7b (meetings group) and 7c (meetings lose nothing) with one plain rule: **a pair is read
-locally** (whatever can be told about two cells can be told by reading each one and their one-of-each correlations).
-The swap would be made only once Lean shows 7b's and 7c's results (C120) follow from it; until then the axioms stay
-as they are.
+The first step proposed swapping flagged axioms 7b and 7c for one rule, *a pair is read locally*. The second step
+shows that swap would lose 7b's job, so it is withdrawn. In its place, two smaller changes, each single-purpose:
+
+1. **Add "nothing hidden"** as its own axiom: whatever can be told about a pair can be told from its cells' reads and
+   their one-of-each correlations. It would turn C82's argued step (complex rather than real) into a proved one and
+   drop C82's reliance on the quarter turn read from C70. It would be flagged as unproven (the local-tomography
+   principle, from Hardy 2001), not as tuned.
+2. **Reword 7c's note, not its rule:** say that 7c is local reading's *nothing lost* half, with its count
+   consequence (no n ≥ 3). No change to what 7c says.
+
+7b stays as it is, flagged, with this page's note on what it would take. Plain tallies (n = 0) still pass both halves,
+so ruling them out still goes through axiom 6's tick (C113, C121). Nothing here changes an axiom until Brennan says so.
