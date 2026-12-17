@@ -1,6 +1,6 @@
 # The try list
 
-Part of [9.2.5 Proof moves: a proof language made of the operation's own steps](../README.md).
+Part of [9.2.5 Proof moves: a curated vocabulary of named Lean lemmas, starting from the operation's own steps](../README.md).
 
 ## What this is
 

@@ -22,7 +22,7 @@ DS = os.path.join(HERE, "..", "5_5_3__dark-sector", "data")
 P = os.path.join(DS, "pantheon")
 tab = np.genfromtxt(os.path.join(P, "PantheonPlusSH0ES.dat"), names=True, dtype=None, encoding=None)
 zhd, zhel, mb = tab["zHD"], tab["zHEL"], tab["m_b_corr"]
-raw = np.loadtxt(os.path.join(P, "PantheonPlusSH0ES_STAT+SYS.cov"))
+raw = np.loadtxt(os.path.join(P, "PantheonPlusSH0ES_STAT+SYS.cov.gz"))
 n = int(raw[0]); cov = raw[1:].reshape(n, n)
 mask = zhd > 0.01
 zhd, zhel, mb = zhd[mask], zhel[mask], mb[mask]

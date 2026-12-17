@@ -1,8 +1,9 @@
-"""Round 3 computations other than the 5,000-zero rewind. -> roads.json
+"""Round 3 computations other than the 5,000-zero rewind. -> roads.json.gz
 T1 fused rewind on an exact toy polynomial (coefficients flow linearly; roots fold)
 T2 the Kerr turn: imaginary ring average J0(aD) (forward) vs real ring average I0(aD) (rewind)
 T3 barrier chain with random phases = Euler product: mean |zeta| and log|zeta| spread vs the chain
 T4 far zone: S(T) at the first 5,000 zeros"""
+import gzip
 import json, numpy as np, mpmath as mp
 from numpy.polynomial import polynomial as P
 from math import factorial
@@ -121,5 +122,5 @@ mp.mp.dps = 20
 S = [float(n - 1.5 - mp.siegeltheta(mp.mpf(g)) / mp.pi) for n, g in enumerate(Z, start=1)]
 R['T4'] = {'gamma': [float(g) for g in Z], 'S': S}
 print('T4 S range', min(S), max(S))
-json.dump(R, open('roads.json', 'w'))
+json.dump(R, gzip.open('roads.json.gz', 'wt'))
 print('done')

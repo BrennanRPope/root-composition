@@ -12,8 +12,8 @@ little too muddy." It uses two words instead:
 
 - **Axioms:** the starting assumptions, taken as true without proof (section 1). The first is the operation
   a ∘ₖ b = a + b + k·ab, which older pages call "the operation" and which since Dec 14, 2026 is a
-  chain of three single-purpose parts on finite counts (axioms 1a to 1c); the others are local frames (each point's clock and
-  rulers), their tendency to agree, and two flagged patches (turns at a cell are multiplications by its values, axiom 6, a frame's tick included; two cells combine as a product, axiom 7). Two more patches were retired: long threads (axiom 4) on Dec 2, since it follows
+  chain of three single-purpose parts on finite counts (axioms 1a to 1c); the others are local frames (finitely many points with neighbours, each with its own clock and
+  rulers and its own state of motion, axioms 2a to 2c, split Dec 14 and accepted Dec 15), their tendency to agree (axiom 3), and their meetings (a pull is a meeting, axiom 6; records are values, meetings group and lose nothing, axioms 7a to 7c; split Dec 15), flagged where they are readings, not derived. Two more patches were retired: long threads (axiom 4) on Dec 2, since it follows
   from axioms 6 and 7 (C95, C98), and the log reading its last x entries (axiom 5) on Dec 4, folded into axiom 6 (C113).
 - **Core results:** the main path from the axioms to what we observe (section 2). A core result proved in Lean
   is a **core theorem**. Each core result is a heading, and the quicker follow-ons that lean on it sit under it as
@@ -72,6 +72,35 @@ reading, not a further assumption.
 
 *Before (Nov 2026 to Dec 14, 2026):* **a ∘ₖ b = a + b + k·a·b** was itself the axiom, on values of any level, with
 "k is a number"; since Dec 8 its values had fraction parts. It assumed adding and multiplying on every level at once.
+
+**Axioms 2 and 3, local frames that tend to agree: four single-purpose parts** (split Dec 14, 2026; accepted Dec 15, 2026: he
+reviewed it on a branch and said "Merge it"). His rule, Dec 14 call: "for all axioms, I want them to be single responsibility
+and composable." Each part below does one job, and results cite only the parts they use.
+
+<p align="center"><img src="axioms/axiom2_frames.png" width="96%" alt="Four panels on the same six points: 2a the points and their links; 2b a clock at each point with its own hand and size; 2c the same clocks with two points moving, which no point can tell; 3 each hand turned part of the way toward its neighbours'"></p>
+
+- **Axiom 2a, points and neighbours:** there are finitely many points, and each is linked to some others, its
+  neighbours. *New in words:* every earlier statement took the points and their neighbours for granted; "finitely
+  many" follows his finite rule (Dec 14) and the grainy space of axiom 6's note. Smooth space, where it appears, is a
+  limit of finite ones. *Kept on his word, Dec 15, 2026* ("Keep finitely many"), after a check of the pages that use
+  space: two results took a continuum as given and now read as limits, the ruler check (C80) and the smooth-soup knots (C110), both now
+  restated and checked as grid limits (Dec 15, 4.4.29.30, 4.4.29.37); see the change log.
+- **Axiom 2b, own zero:** each point reads everything against its own zero, a turn and a size together (its clock and
+  rulers, one frame). There is no shared zero, and re-zeroing every point changes nothing that can be compared
+  (`ClockSync.LocalClocks`, `relink_covariant`, `loop_invariant`). Axiom 6's turns come from this part alone (C119,
+  `NoSharedZero.rezero_is_mult`).
+- **Axiom 2c, own motion:** a point's zero also covers its state of motion, so no point can tell it is moving (the
+  relativity principle). The speed ruler comes from this part (C122, `SpeedRuler.frame_change_is_turn`).
+- **Axiom 3, agreement:** neighbouring zeros tend to agree: each update moves a point's zero toward its neighbours'.
+  They tend to be the same, not shared. The form of the pull stays open (rate or phase sync, below; whether it is a
+  meeting, which axiom 6's flag carries), and so does whether it settles to exact agreement (section 5). A turn held
+  round a loop of neighbours can't be synced away (`ClockSync.loop_invariant`).
+
+Nothing is loosened: 2b and 2c say what the Dec 1 to Dec 6 wording said, 2a says out loud what it took for granted,
+and 3 is unchanged. Working assumptions outside the axioms stay outside (the cheapest sync cost behind the space
+stretch, below). Pages that cite "axiom 2" or "axioms 1 to 3" keep their meaning: axiom 2 is the chain 2a to 2c.
+
+*Before (Dec 1 to Dec 14, 2026), kept as it was:*
 
 - **Axioms 2 and 3, local frames that tend to agree** (local clocks added Dec 1, 2026, 20:08, widened to frames at 22:05,
   both on Brennan's yes). His words: "let's move it
@@ -141,6 +170,55 @@ reading, not a further assumption.
   add more such motions (standard linear algebra, not Lean). So x = 2 exactly and μ = 1. Still flagged: the reading is a
   choice. The cost: lossy runs (μ < 1) carry a time direction, and a lossless update rings and never settles. Replaces
   22:05's "the update reads as few past entries as it can", which this now gives.
+
+**Axioms 6 and 7, meetings: four single-purpose parts** (split Dec 15, 2026; accepted Dec 15: his rule for 7b,
+"Think of axioms and single responsibility functions. We don't want to duplicate. Each should be single
+responsibility and composable"). His rule, Dec 14 call: "for all axioms, I want them to be single responsibility and composable";
+for axiom 7, "if we ... have to loosen axiom seven, that ... means ... we probably need to split it up into smaller,
+more simple axioms." Since Dec 5 most of what axioms 6 and 7 said has been proved from axiom 2b plus a few readings
+(C119, C120, C121, Lean). This split keeps only those readings as axioms, one job each, and lists what is proved as
+the core results it already is.
+
+<p align="center"><img src="axioms/axiom67_parts.png" width="100%" alt="Five panels: 6, a cell and its two neighbours meet, and the meeting gives the cell's next tick; 7a, cells a and b meet and their record is one value of the same kind; 7b, (a meet b) meet c equals a meet (b meet c); 7c, two different values leave two different marks; and what follows: turns multiply, a tick is a turn, two cells combine as a product"></p>
+
+- **Axiom 6, a pull is a meeting:** the pull on a cell is that cell meeting its neighbours. *Flagged:* a reading, not
+  derived; a cubic pull and sine sync pass every other rule tried (C121). The flag would come off if axiom 3's
+  agreement were shown linear in the differences.
+- **Axiom 7a, records are values:** a meeting's record is a value the operation acts on, in the same set as a cell's
+  values (axiom 1 read on records; with 2b, each record has one zero, and moving a cell's zero moves the record's).
+- **Axiom 7b, meetings group:** meeting a with b and then with c leaves the same record as meeting a with b-and-c
+  already met; the brackets don't matter. *Flagged.*
+- **Axiom 7c, meetings lose nothing:** different values leave different marks in a meeting's record, so each cell's
+  placement keeps its value. *Flagged.*
+- 7b and 7c are independent: a placement can pass every other rule and fail grouping (the fifth power z⁵/|z|⁴), or
+  group and lose the sign (the size map), so neither follows from the other (`fifth_passes_but_not_grouping`,
+  `absr_passes_and_groups_but_loses`). Together, with 2b and 7a, they give one consequence, meeting the empty cell
+  changes nothing, J(a, e) = a, the meetings' version of a ∘ 0 = a (`OneJointZero.zero_meets_iff`). That line is a
+  corollary, not an axiom: it bundles both jobs and only means them given 7a's one-zero rules, so stating it in their
+  place would tie it to 7a (Brennan, Dec 15: "Each should be single responsibility and composable").
+
+What the old wording said that is now proved, kept as core results and no longer assumed:
+
+- **Turns are multiplications** by a cell's values: from 2b alone (C119, `NoSharedZero.rezero_is_mult`), on any set.
+- **A frame's tick is one of those turns**, reading its last two entries (what was axiom 5): from 2b, 2c and 6
+  (C121, C113; the proof moves a frame's rest as well as its zero, `OwnZeroTick.tick_from_rest`, and a frame's rest is
+  its state of motion, 2c).
+- **Two cells combine as a product** (the tensor product over fractions), and the four-product record: from 2b and
+  7a to 7c (C120, Lean, for any number of cells since Dec 8: every adding record of n cells is a mix of the 2^n
+  products, `ManyCells.multi_is_mix`, `ManyCells.mix_unique`).
+- **Values have fraction parts**: from axiom 1's counts (1a to 1c, the fraction dial built from counts, Dec 14).
+
+Nothing is loosened: 6 says what the Dec 5 tick reading said, 7a says what the Dec 5 "every record is a value in one
+set" said (one zero per record was already axiom 2 on records), and 7b and 7c are the Dec 5 pair "meetings group" and
+"meetings lose nothing", now each its own part. Every result the old wording gave still follows, now from named parts (C82's complex
+values, C98's threads). Pages that cite "axiom 7" keep their meaning: axiom 7 is the chain 7a to 7c. **Pages and
+claims written before Dec 15, 2026 that cite "axiom 6" mean the old rule**, turns at a cell are multiplications by its
+values together with the tick; that is now the core results above (C119, C121), and "axiom 6" since Dec 15 means only
+"a pull is a meeting". So "axiom 6 follows from axiom 2" on an older page means "turns are multiplications follows from
+2b", not that a pull being a meeting is proved.
+
+*Before (Dec 2 to Dec 15, 2026), kept as it was:*
+
 - **Axiom 6, turns at a cell are multiplications by its values (flagged: a patch, unproven until derived).** Added
   Dec 2, 2026, 05:48, on Brennan's word, replacing the earlier axiom 6 ("values are complex", 05:24 to 05:48). His
   words: "remove the axiom of use complex numbers because it doesn't really read like an axiom, and then put in place
@@ -211,7 +289,8 @@ reading, not a further assumption.
   ([4.4.29.32.1.3](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md), C120, Lean on any sets and two-part cells). The first two rules read axioms 1 and 2 on
   records; "meetings group" and "meetings lose nothing" are new readings. **Still flagged**, for those two readings
   and for records of three or more cells, which are checked by numbers only (eight products of three cells span all
-  eight directions), not in Lean. The old reading below drops.
+  eight directions), not in Lean [corrected Dec 15, 2026: this line was out of date from Dec 8, when Lean proved any
+  number of cells, `ManyCells.multi_is_mix`]. The old reading below drops.
   *Before (Dec 3, 21:23 to Dec 5, 02:51, swapped from round 4's "no tear at the wall"):* for finite cells, the product
   follows once **the joint is built from a cell's entries and numbers by the operation itself**, on its dials, with no
   log. Dial 0 adds and dial 1 multiplies after a shift by one, so this is the same as "built by adding and multiplying"
@@ -226,12 +305,12 @@ reading, not a further assumption.
   (mod 5 a polynomial impostor survives), and no log (a log lets the tear back in); and it fails for infinite cells
   ([3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md), C108;
   [4.4.29.32.1](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/README.md)).
-- **Assumptions:** finite collections, combined by picking from one, the other or both, with k kinds of pairing (axioms 1a to 1c; k a whole number, fractional and negative dials built from counts as above). Values on the other levels are built, with fraction parts (real numbers enter only as limits of fractions, Dec 8). Each point has its own clock,
-  and its own rulers, synced as one frame, whose own zero covers its state of motion; frames tend to agree with their neighbours; turns at a cell are multiplications by its values, which follows from each point's own zero, turn and size both, and a frame's tick is one of them, reading its last two entries (axiom 6, flagged for the tick, which rests on a pull being a meeting with the neighbours; axiom 5 folded in Dec 4); two cells combine as a product, which follows from every record being a value with one zero and meetings that group and whose placements keep each value (axiom 7, flagged for the last two and for three or more cells). Complex values and the number of dimensions follow (C82). Nothing else is assumed: no length unit, no time direction, no
+- **Assumptions:** finite collections, combined by picking from one, the other or both, with k kinds of pairing (axioms 1a to 1c; k a whole number, fractional and negative dials built from counts as above). Values on the other levels are built, with fraction parts (real numbers enter only as limits of fractions, Dec 8). Finitely many points, each with neighbours (axiom 2a); each has its own clock
+  and its own rulers, one frame (2b), whose own zero covers its state of motion (2c); frames tend to agree with their neighbours (3); a pull is a meeting with the neighbours (axiom 6, flagged); a meeting's record is a value in the same set (7a); meetings group (7b, flagged) and lose nothing (7c, flagged; split Dec 15). Turns as multiplications (from 2b), a frame's tick as one of them (from 2b and 6; axiom 5 folded in Dec 4) and two cells as a product (from 2b and 7a to 7c; three or more cells checked by numbers) follow. Complex values and the number of dimensions follow (C82). Nothing else is assumed: no length unit, no time direction, no
   shared clock.
 - **Levels it runs on once they are built** ([0.4.4](../topics/0__trunk/0_4_4__operation-at-levels/README.md), C23): fractions (real
   numbers as their limit), complex numbers, **quaternions**, matrices and tensors. On quaternions and matrices order matters, by exactly
-  k·(ab − ba). The half turn (spin ½) falls out at the quaternion and 2×2 levels. Octonions keep only grouping two at a
+  k·(ab − ba). When a value's lift squares to −1 (quaternion and 2×2 levels), two steps give −1 and four give 1, the sign pattern of a spin-½ half turn; reading it as spin is our interpretation. Octonions keep only grouping two at a
   time, because the quaternions under them don't commute; sedenions lose that too (C124). *Today's lesson:* the quaternion level was already in the axioms (Brennan's catch, Dec 1),
   so anything built from quaternions follows from the axioms as it stands.
 - **Lean:** Base (`CircleOp.circK`) proves the core over commuting numbers. `CircleOp.LawNonComm` proves the same
@@ -258,7 +337,7 @@ section 3 the numerical ones; the sort is logged in [AXIOM-CHANGELOG.md](AXIOM-C
 
 The operation has identity 0 and is commutative and associative over commuting values (`CircleOp.circK_comm`, `circK_assoc`, `circK_zero`), and the lift 1 + k·a turns it into plain multiplication: 1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b) (`CircleOp.circK_lift`). Nearly everything below goes through the lift. Page: [0.1](../topics/0__trunk/).
 
-- **One curved dial and one flat one, up to scale** (C03 · Lean): `circK_weight_zero`, `circK_scale`. Page: 0.1.
+- **One curved dial and one flat one, up to scale, wherever k can be divided by** (C03 · Lean): `circK_weight_zero`, `circK_scale`. Page: 0.1. Over whole numbers the rescaling can't be undone and the dials differ: splitting is unique only on dials 0, 1 and 2 (`WholeNumberDial.every_irreducible_is_prime_on_dial_iff_le_two`, page [7.4.5](../topics/7__pure-math/7_4_5__whole-number-dial/README.md)).
 - **The wall −1/k absorbs everything** (C04 · Lean): `circK_wall`, `no_circInv_at_wall`. Page: 0.1. Heading 2.6 reads the wall as light speed.
 - **Strains compose by the operation (stretch ratios multiply)** (4.4.29.16 · Lean): `Springs.stretches_compose`. Page: 4.4.29.16.
 - **The jet: rates on one step combine by the operation** (C33 · Lean): `JetSolver.sample_hom`. Page: 7.2.9.
@@ -279,8 +358,8 @@ The element a on dial k is the line y = mx + b with slope m = 1 + k·a and inter
 The problem's moves pick the number system, and one built home holds them all (a core result since Dec 4, 15:30, Brennan: "Number systems are extremely core"). A move with u² = p·u + q puts the operation in the complex plane if p² + 4q < 0, the dual plane if it is 0, the split plane if it is the square of a non-zero fraction, and a field with no wall (ℚ(√Δ), Δ = p² + 4q) if it is positive but not a square; over the reals the last two merge into the split plane, its wall reached only as a limit (reworded Dec 13, Brennan: "Reword it"; C127, `NumberRecipe.wall_iff`, `root2_no_wall`, `pell_gap`, page [0.4.4.3](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_3__number-recipe/README.md)); the built four-part join holds split, complex, dual and the quaternions as slices along one move each, and the Grassmann numbers as two anticommuting rays that each square to zero (added Dec 4, 16:04, Brennan: "Add Grassmann"). The biquaternions sit there too, as the quaternions with space's central quarter turn, and so do vectors, whose product is the dot product plus the wedge (both added Dec 8, Brennan: "Add both"). Derived for the planes; partly derived in the join (it rests on flagged axiom 6's reading and a hand-written join). Lean: `NumberJobs.move_complex`, `move_dual`, `move_split`, `plane_lift`, `split_in_join`, `complex_in_join`, `dual_in_join`, `quaternions_in_join`, `grassmann_in_join`, `biquaternions_in_join`, `vector_product`, `dot_part`, `wedge_part`, `vector_circ`. Page: [0.4.4.1](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md).
 
 - **Runs unchanged on matrices, number systems, tensors; every signature allowed** (C23 · checked). Page: 0.4.4.
-- **The half turn on quaternions** (0.4.4 · Lean): the spin-½ half turn falls out when the values are quaternions (`CircleOp.LawNonComm.*`). Page: 0.4.4.
-- **Penrose's spin-network chances from the axioms** (C44 · checked). Page: 4.5.5.
+- **The half turn on quaternions** (0.4.4 · Lean): for a quaternion value whose lift squares to −1, two steps give −1 and four give 1, the sign pattern of a spin-½ half turn (`CircleOp.LawNonComm.*`); reading it as spin is our interpretation. Page: 0.4.4.
+- **Penrose's spin-network chances, with the lift supplying the 2j+1 weights** (C44 · checked; the coefficients are the standard Racah ones). Page: 4.5.5.
 - *Where it stops:* no grouped home holds the octonions (C116, in Limits). Doubling says why: a doubled level groups only if the level below commutes, so the octonions keep the lift and grouping two at a time and lose full grouping; the operation's Jordan form ends at the 3×3 octonion matrices (C124, C125, in Limits; page [0.4.4.2](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_2__doubling/README.md)).
 
 ### 2.4 Sets: the Cartesian product is the operation's cross term (C117 · Lean)
@@ -326,11 +405,11 @@ Sync of rates sees only differences, so it can't stretch space at first order; f
 
 Values are complex: axioms 1 to 3 with flagged axioms 6 and 7 rule out real, quaternion and octonion values (Dec 2, on Brennan's word; the ingredients proved in Lean with fraction parts Dec 7, `WhyComplex.rungs_picked`: octonions don't group, no fraction squares to −1, two quaternion cells share no central quarter turn and two complex cells do; the step from the axioms to these facts is argued on the page, and the 16-of-16 count for complex cells and sync's single turn still checked only). One complex dial is exactly one time and three space directions (C47). Pages: 4.4.29.32, 4.5.5.1.
 
-### 2.10 Two cells combine as the tensor product, partly derived (C108, C111 · checked; the step to adding in Lean)
+### 2.10 Two cells combine as the tensor product (C120 · Lean, from axioms 2b and 7a to 7c, any number of cells; earlier routes C108, C111)
 
-A core result since Dec 3, 20:40 (Brennan: "That feels like something we need to have as part of our core results"). For finite cells, the product is forced once the joint is built from a cell's entries and numbers by the operation itself (no log); no order between cells follows from local frames, the wall rules out the side-by-side joint, and sync picks the complex half. Partly derived until that reading is derived: it is axiom 7's own reading (it replaced "no tear at the wall", which is independent of the operation, on Dec 3, 21:23), and it fails for infinite cells; the step from the reading to adding is in Lean for every finite cell. Since Dec 5, 02:51 axiom 7 rests on four rules instead (every record a value with one zero, meetings that group and lose nothing; C120), which give the product, and the four-product record, for two cells in Lean. Page: [3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md). *On fractions (Dec 8):* its Lean holds over any ring, fractions included; the one step that used smoothness, Dec 3's "no tear at the wall" (round 4), is not needed now, and its witness map, which divides by |det|, a square root, isn't even a fraction map (√2 for det = 1 + i, `FractionCore.no_rat_root2`).
+A core result since Dec 3, 20:40 (Brennan: "That feels like something we need to have as part of our core results"). For finite cells, the product is forced once the joint is built from a cell's entries and numbers by the operation itself (no log); no order between cells follows from local frames, the wall rules out the side-by-side joint, and sync picks the complex half. Partly derived until that reading is derived: it is axiom 7's own reading (it replaced "no tear at the wall", which is independent of the operation, on Dec 3, 21:23), and it fails for infinite cells; the step from the reading to adding is in Lean for every finite cell. Since Dec 5, 02:51 axiom 7 rests on four rules instead (every record a value with one zero, meetings that group and lose nothing; C120), which give the product, and the four-product record, in Lean, for any number of cells since Dec 8 (`ManyCells.multi_is_mix`). Since the Dec 15 split those rules are axioms 2b and 7a to 7c, so the product is partly derived: it follows from axioms 2b and 7a to 7c, two of which (7b, 7c) are flagged readings; the older reading above is no longer needed. Page: [3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md). *On fractions (Dec 8):* its Lean holds over any ring, fractions included; the one step that used smoothness, Dec 3's "no tear at the wall" (round 4), is not needed now, and its witness map, which divides by |det|, a square root, isn't even a fraction map (√2 for det = 1 + i, `FractionCore.no_rat_root2`).
 
-- **Entanglement from flagged axioms 6 and 7** (C98 · checked; the algebra in Lean): any meeting beyond local turns leaves a thread that local turns can't open or close, and a reading that keeps its entry settles the far end and sends nothing; with C95 this replaces axiom 4 (retired Dec 2, 19:36, Brennan: "Retire it"); the algebra is in Lean. Axiom 7 is the tensor product, ordinary quantum theory's source of entanglement, so this is a tidy-up of the assumptions, not an explanation of entanglement. Page: 3.3.3.2.
+- **Entanglement from flagged axioms 6 and 7** (C98 · checked; the algebra in Lean): any meeting beyond local turns leaves a thread that local turns can't open or close, and a reading that keeps its entry settles the far end and sends nothing; with C95 this replaces axiom 4 (retired Dec 2, 19:36, Brennan: "Retire it"); the algebra is in Lean. The tensor product (from axioms 2b and 7a to 7c, C120) is ordinary quantum theory's source of entanglement, so this is a tidy-up of the assumptions, not an explanation of entanglement. Page: 3.3.3.2.
 
 The full list, with every theorem, is [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](../lean-library/THEOREMS.md).
 
@@ -377,11 +456,13 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   (untested).
 - **Three space dimensions: now from complex values** (Dec 2). The operation adds none (4.2.4, C46); complex values give
   1 + 3 (0.4.4 G3; C47), and complex values follow from the axioms with flagged axioms 6 and 7 (C82).
-- **Axioms 6 and 7, turns are multiplications by values; cells combine as a product** (added flagged, Dec 2, 05:48,
-  replacing "values are complex"). *Might come from:* axiom 7 from the log having neighbours, not places, so a pair's
+- **Axioms 6, 7b and 7c, the flagged readings: a pull is a meeting; meetings group; meetings lose nothing** (since the
+  Dec 15 split, section 1). Before Dec 15, axioms 6 and 7 were "turns are multiplications by values" and "cells combine
+  as a product" (added flagged, Dec 2, 05:48, replacing "values are complex"); rounds 6 and 7 below derived both from
+  the readings that are now axioms 2b, 2c, 6 and 7a to 7c, and the history follows. *Might come from:* axiom 7 from the log having neighbours, not places, so a pair's
   record is the joint record of its two cells (this was axiom 4's thread; since axiom 4 is now derived from axiom 7,
   C98, that route would be circular, and axiom 7 needs a reason of its own); axiom 6 from the lift, 1 + k(a∘b) = (1 + ka)(1 + kb),
-  which already makes each step a multiplication. Neither is derived yet. Axiom 7's own reason, Dec 3: for finite cells
+  which already makes each step a multiplication. Neither was derived yet (Dec 3). Axiom 7's own reason, Dec 3: for finite cells
   it narrows to one reading, the joint is built from a cell's entries and numbers by the operation itself (3.3.3.3.1,
   C111); no tear at the wall, frames, charts, the append-only log and a log on one dial were tried and don't supply it.
   Axiom 6's, Dec 3: the same reading gives it once a turn uses the cell's value once (then a turn multiplies the slope
@@ -403,12 +484,12 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   reading above. Moves by turn alone let size-dependent turns through. What stays open is the tick part (section 1).
   Round 7 on the tick (Dec 5, 02:45 to 03:00; adopted 03:06, "Both"): own zero on a frame's record and rest gives the
   no-pull tick as the dual turn; a pull that is a meeting is linear (C121, Lean). What stays open is why a pull is a
-  meeting; a cubic pull keeps every other rule tried.
+  meeting (now axiom 6); a cubic pull keeps every other rule tried.
   Axiom 7, round 7 (Dec 5, 02:30 to 02:43; adopted 02:51, "Swap it"): one zero per record, meetings that group and
   lose nothing, and every record a value in one set give the product and the four-product record (C120, Lean for two
-  cells), replacing "built by the operation itself". "Lose nothing" means each placement keeps its value (corrected
-  Dec 5, 03:06: no adding record keeps the pair itself). What stays open is why meetings group and lose nothing, and three
-  or more cells in Lean (section 1).
+  cells; any number of cells in Lean since Dec 8, `ManyCells.multi_is_mix`), replacing "built by the operation itself".
+  "Lose nothing" means each placement keeps its value (corrected Dec 5, 03:06: no adding record keeps the pair itself).
+  What stays open is why meetings group and lose nothing (now axioms 7b and 7c, section 1).
 - **The sizes ħ and G.** The log's cell fixes only cell/tick = c (C53).
 - **Newton's static pull** in 4.2.4's frame dragging. *Might come from:* the slack test's width field (4.4.29.16),
   or the sync pull of local clocks (4.4.29.18).
@@ -472,8 +553,10 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   Brennan. **What C80 leans on** (4.4.29.31, C81, Dec 2): of Lovelock's conditions, the axioms give a metric with one
   time direction, locality, and fairness to turning each frame (no shared clock forces loop turns; a plain sync sum
   fails) and to renaming cells; smoothness and second order hold only far above the cell; four dimensions follows from complex
-  values, derived (C82) from flagged axioms 6 and 7. One piece stays unproven and is the hardest: fairness to sliding points smoothly in four dimensions, which a
-  lattice of cells gets only approximately (Regge; Bahr and Dittrich 2009). Lovelock also leaves a cosmological
+  values, derived (C82) from flagged axioms 6 and 7. Fairness to sliding points in four dimensions was the hardest piece. On a finite grid (Dec 15) it holds exactly at
+  first order on every grid (`SlideFairGrid.curvature_of_slide_eq_curvature`), cannot hold exactly past first order on
+  a fixed curved grid (Bahr and Dittrich 2009, kept), and holds for whole-region loop-turn totals as the grid refines
+  (Cheeger, Müller and Schrader 1984, proved for positive signature; spacetime signature still unproven here). Lovelock also leaves a cosmological
   constant free.
 - **Does agreeing have momentum?** The axioms say frames tend to agree, not whether that agreement rings. Relaxing sync
   gives gravity's statics but carries no wave; the Hulse–Taylor decay and GW170817 need a ringing sync at light speed

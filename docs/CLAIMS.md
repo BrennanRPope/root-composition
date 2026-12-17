@@ -12,7 +12,7 @@ Rigor says how sure we are; importance says how much a row matters (Brennan, Dec
 
 | Id | Rung | Kind | Claim | Why it scores 3 | Hinges on |
 |---|---|---|---|---|---|
-| C25 | open | result | Hypothesis: the universe is an append-only log of steps of the operation, so information is never lost away from the … | Base 3 if it holds: it would derive time's arrow from the operation (entropy as how hard the record is to read back), which the operation wasn't built for. | Open: the information half follows from flagged axiom 5 and the read-back difficulty grows when its memory dial μ < 1 (C102), but nothing sets which side of 1 μ is on, so the arrow is not derived. |
+| C25 | open | result | Hypothesis: the universe is an append-only log of steps of the operation, so information is never lost away from the … | Base 3 if it holds: it would derive time's arrow from the operation (entropy as how hard the record is to read back), which the operation wasn't built for. The famous-problem flag is conditional: no check of the hypothesis yet. | Open: the information half follows from flagged axiom 5 and the read-back difficulty grows when its memory dial μ < 1 (C102), but nothing sets which side of 1 μ is on, so the arrow is not derived. |
 
 **Gravity and quantum gravity**
 
@@ -20,7 +20,7 @@ Rigor says how sure we are; importance says how much a row matters (Brennan, Dec
 |---|---|---|---|---|---|
 | C26 | open | result | Open: shifting a non-spinning black hole's source along its axis by i·a (the Newman–Janis shift) gives Kerr in the … | Base 3 if it holds: it would explain why the Newman–Janis shift works, a puzzle in gravity, from i being a dial setting. | Open: the page says the operation does not explain it yet. |
 
-By importance: 8 at 0 (foundation), 29 at 1 (restates), 104 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 101 scores hinge on open work; each says how in its entry below.
+By importance: 8 at 0 (foundation), 29 at 1 (restates), 104 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 102 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -29,7 +29,7 @@ The few theorems to read first, all proved in Lean. The same list is [headlines.
 - **C01** (importance 0) The operation a ∘ₖ b = a + b + k·ab is commutative and associative, with 0 as its identity, over any commutative ring and for every dial k.
 - **C02** (importance 0) The lift turns the operation into multiplication: 1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b).
 - **C05** (importance 0) The element a on dial k is the line y = mx + b with slope m = 1 + k·a and intercept b = a; composing two such lines gives the line of a ∘ₖ b, every one keeps the centre −1/k fixed, and the slope is 0 exactly at a = −1/k.
-- **C10** (importance 2) Velocity addition (u + v)/(1 + uv) is the operation in disguise, d(u ⊕ v) = d(u) ∘₁ d(v) with d(u) = 2u/(1 − u), and as the two-dial point k = 0, d = −1/c² its walls are the light cone ±c.
+- **C10** (importance 2) Velocity addition (u + v)/(1 + uv) is the operation after the change of variable d(u) = 2u/(1 − u), d(u ⊕ v) = d(u) ∘₁ d(v) with d(u) = 2u/(1 − u), and as the two-dial point k = 0, d = −1/c² its walls are the light cone ±c.
 - **C12** (importance 1) In Schwarzschild's metric the clock and radial-ruler deficits are circle inverses, (−2x) ∘₁ (2x/(1 − 2x)) = 0 with x = M/r, and full light bending forces γ = 1, taking the post-Newtonian bending fraction (1 + γ)/2 as an input.
 - **C115** (importance 2) The problem's moves pick the number system: a move with u² = p·u + q puts the operation in a complex, dual or split plane by the sign of p² + 4q (split: perfect squares), and the built four-part join holds every associative system the theory uses as a slice: split, complex, dual, the quaternions, the biquaternions (with space's central quarter turn), vectors (dot plus wedge) and a Grassmann pair.
 - **C117** (importance 2) The Cartesian product is the operation's cross term: picking from A, from B or from both counts (1+a)(1+b) − 1 = a ∘₁ b, so |A × B| is dial 1 minus dial 0, and dial k is k labelled kinds of 'both', with k(a ∘ₖ b) = (ka) ∘₁ (kb).
@@ -47,7 +47,7 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 | **position** | 2 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 18 known, 106 known results read through the operation, 8 not found in print, 11 unsure. 76 are bounds. Write-ups: 136 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 18 known, 107 known results read through the operation, 6 not found in print, 12 unsure. 76 are bounds. Write-ups: 136 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -59,7 +59,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 |---|---|---|---|---|---|---|
 | C01 | theorem | 0 | ready | known | The operation a ∘ₖ b = a + b + k·ab is commutative and associative, with 0 as its identity, over any commutative ring … | – |
 | C02 | theorem | 0 | ready | known | The lift turns the operation into multiplication: 1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b). | C01 |
-| C03 | theorem | 0 | ready | known | At k = 0 the operation is plain addition, and for every k, k·(a ∘ₖ b) = (k·a) ∘₁ (k·b), so every nonzero dial is the … | C01 |
+| C03 | theorem | 0 | ready | known | At k = 0 the operation is plain addition, and for every k, k·(a ∘ₖ b) = (k·a) ∘₁ (k·b), so wherever k can be divided … | C01 |
 | C04 | theorem | 0 | ready | known | Over a field with k ≠ 0, the wall −1/k absorbs everything (a ∘ₖ (−1/k) = −1/k); at k = 1 the wall −1 has no way back, … | C01, C02 |
 | C05 | theorem | 0 | ready | known | The element a on dial k is the line y = mx + b with slope m = 1 + k·a and intercept b = a; composing two such lines … | C01, C02, C04 |
 | C06 | theorem | 0 | ready | known | Two lines on dials k₁ and k₂ give composites whose intercepts differ by a·b·(k₁ − k₂) in the two orders, so for … | C05 |
@@ -105,7 +105,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 
 | Id | Rung | Importance | Write-up | Novelty | Claim | Uses |
 |---|---|---|---|---|---|---|
-| C21 | theorem | 1 | ready | new | In the corner [0, 1]ⁿ the region x₁ ∘ₖ … ∘ₖ xₙ ≤ 1 is the whole cube at k = −1 and the simplex at k = 0, so the … | C01 |
+| C21 | theorem | 1 | ready | unsure | In the corner [0, 1]ⁿ the region x₁ ∘ₖ … ∘ₖ xₙ ≤ 1 is the whole cube at k = −1 and the simplex at k = 0, so the … | C01 |
 | C22 | position | 1 | ready | new | For a spin spread evenly over the n-dimensional ℓp ball every zero of its field function is real exactly when n ≤ 1 + … | – |
 
 ### 3 · [Quantum](../topics/3__quantum/)
@@ -126,7 +126,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 
 | Id | Rung | Importance | Write-up | Novelty | Claim | Uses |
 |---|---|---|---|---|---|---|
-| C10 | theorem | 2 | ready | reframing | Velocity addition (u + v)/(1 + uv) is the operation in disguise, d(u ⊕ v) = d(u) ∘₁ d(v) with d(u) = 2u/(1 − u), and … | C02, C07 |
+| C10 | theorem | 2 | ready | reframing | Velocity addition (u + v)/(1 + uv) is the operation after the change of variable d(u) = 2u/(1 − u), d(u ⊕ v) = d(u) ∘₁ … | C02, C07 |
 | C11 | theorem | 1 | ready | reframing | Two boosts in different directions leave a twist with tan(ω/2) = q(u × v)/(1 − q(u·v)), both parts coming from the one … | C10 |
 | C12 | theorem | 1 | ready | reframing | In Schwarzschild's metric the clock and radial-ruler deficits are circle inverses, (−2x) ∘₁ (2x/(1 − 2x)) = 0 with x = … | C04, C10 |
 | C27 | theorem | 2 | ready | known, bound | The operation alone gives no arrow of time: the undo of a ∘ₖ b is the undo of a composed with the undo of b, and it is … | C01 |
@@ -134,20 +134,20 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C29 | theorem | 1 | ready | reframing | Every write next = last ∘ₖ old reads back exactly, so uneven-memory logs like L(t+1) = L(t) ∘ₖ L(t−2) erase nothing; a … | C01 |
 | C30 | theorem | 2 | ready | reframing, bound | Written on whole maps y = mx + b, the self-writing log carries its own dial k = (m − 1)/b: a composite's dial is the … | C01, C28 |
 | C31 | theorem | 2 | ready | reframing, bound | No derivative rung of a worldline (velocity, acceleration, jerk, ...) can combine under boosts by power or any higher … | – |
-| C35 | theorem | 2 | ready | new, bound | A dial that pushes back gives time no direction: carrying values between dials and writing value and dial by the … | C01, C30 |
+| C35 | theorem | 2 | ready | reframing, bound | A dial that pushes back gives time no direction: carrying values between dials and writing value and dial by the … | C01, C30 |
 | C36 | theorem | 2 | ready | reframing | Counting the down-sets of a causal set with weights, pieces side by side multiply and two points of weights k·a and … | C01 |
 | C55 | theorem | 1 | ready | reframing | A writer of the operation's log hides its order and cost: an event's seed composed with the values just below it is … | C01, C04, C27 |
-| C82 | theorem | 2 | ready | reframing | With flagged axioms 6 (turns at a cell are multiplications by its values) and 7 (two cells combine as a product), we … | C01, C47, C70 |
+| C82 | theorem | 2 | ready | reframing | With turns as multiplications (C119) and two cells as a product (C120), both from axioms 2b and 7a to 7c, we argue … | C01, C47, C70 |
 | C102 | theorem | 2 | ready | reframing, bound, **forced fit** | With flagged axiom 5's write next = cur + μ(cur − prev) + pull(cur) (since folded into axiom 6's tick, C113), the last … | C27, C29 |
-| C104 | theorem | 2 | ready | reframing, bound | Flagged axiom 6 is exactly closure (a cell changes only by the operation's own steps, which are the multiplications by … | C02, C82 |
+| C104 | theorem | 2 | ready | reframing, bound | Old axiom 6, turns are multiplications (now derived, C119), is exactly closure (a cell changes only by the operation's … | C02, C82 |
 | C105 | theorem | 2 | ready | reframing, bound | Flagged axiom 7 narrows to one unproven piece: side by side two cells meet only by a plain sum, and since each cell's … | C02, C82 |
 | C106 | theorem | 2 | ready | reframing, bound | The commutator gives a turn but no shared i: a ∘ₖ b − b ∘ₖ a = k·(ab − ba), one dial's line maps commute, two dials … | C02, C104 |
 | C107 | theorem | 1 | ready | reframing, bound | A dial chosen cell by cell is units: the lift forces dials to combine by multiplying slopes, so a value carried round … | C02, C03 |
-| C112 | theorem | 2 | ready | reframing, bound | Flagged axiom 6 follows from axiom 7's reading on one dial for values that never wrap (an earlier route; now C119), … | C02, C104, C111 |
+| C112 | theorem | 2 | ready | reframing, bound | Turns are multiplications (old axiom 6) follow from axiom 7's reading on one dial for values that never wrap (an … | C02, C104, C111 |
 | C114 | theorem | 2 | ready | reframing | Read the lift as the Doppler factor squared and the operation's wall is light speed: speed is light exactly at the … | C04, C10 |
-| C119 | theorem | 2 | ready | reframing, bound | Flagged axiom 6 follows from axiom 2 read as 'a frame's zero is its own': a turn whose rule can't tell where the zero … | C02, C112 |
-| C120 | theorem | 2 | ready | reframing, bound | Flagged axiom 7 follows if every record is a value in one set under the operation, a record has one zero (axiom 2), … | C02, C105, C111, C119 |
-| C121 | theorem | 2 | ready | reframing, bound | Flagged axiom 6's tick part follows if a frame's last two entries and its rest carry its own zero (axiom 2) and a pull … | C113, C115, C119, C120 |
+| C119 | theorem | 2 | ready | reframing, bound | Turns are multiplications (old axiom 6) by axiom 2b, own zero: a turn whose rule can't tell where the zero sits is … | C02, C112 |
+| C120 | theorem | 2 | ready | reframing, bound | Two cells combine as a product (old axiom 7) if records are values in one set (7a) with one zero (2b), and meetings … | C02, C105, C111, C119 |
+| C121 | theorem | 2 | ready | reframing, bound | A frame's tick is a turn (old axiom 6's tick part) if a frame's last two entries and its rest carry its own zero … | C113, C115, C119, C120 |
 | C122 | theorem | 2 | ready | reframing | With axiom 2's own zero covering a frame's motion (the relativity principle, read into axiom 2 on Dec 6, 2026), a … | C27, C115, C119 |
 | C13 | checked result | 2 | ready | reframing, bound | A dial that varies only by place cannot give non-constant curvature in 3D or 4D (Schur's theorem), so the smallest … | C05, C12 |
 | C32 | checked result | 1 | ready | known, bound | In 1+1 dimensions a boost adds to the rapidity and leaves every proper-time rung dⁿθ/dτⁿ unchanged, while each lab … | C10 |
@@ -178,8 +178,8 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C76 | checked result | 2 | ready | reframing, bound | A cell drops below the vacuum only when a record of its own jitter is used (classical frames never can), by E_max(1 − … | C28 |
 | C77 | checked result | 2 | ready | new, bound | With the exponential clock (retired Dec 2, 2026; C79, C80) a record is held, not destroyed (out after ~2∫e^(2M/r)dr; a … | C74 |
 | C79 | checked result | 2 | ready | new, bound, **forced fit** | The flagged exponential clock and rulers, spun with an unproven Newman–Janis recipe, ring about 15% low at GW250114's … | C74 |
-| C80 | checked result | 2 | ready | reframing | Whole-frame sync kept fair to relabelling at every order (general relativity's defining assumption, so this is Deser's … | C69 |
-| C81 | checked result | 2 | ready | reframing, bound | Of Lovelock's conditions for Einstein's equation, the axioms give a metric with one time direction, locality, fairness … | C10, C80 |
+| C80 | checked result | 2 | ready | reframing | Whole-frame sync kept fair to relabelling (Deser's known route) gives Einstein's equation: empty space needs rulers … | C69 |
+| C81 | checked result | 2 | ready | reframing, bound | Of Lovelock's conditions, the axioms give a metric with one time direction, locality, fairness to turning frames (no … | C10, C80 |
 | C83 | checked result | 2 | ready | reframing, bound | Quark colour can't be the frame's three rulers: SO(3) makes two quarks a colour-neutral pair with fractional charge, … | C82 |
 | C84 | checked result | 2 | ready | reframing | The clock net the axioms build (unit complex clocks on a 3D grid, link cost 1 − cos, lossless x = 2) is the 3D XY … | C82 |
 | C85 | checked result | 1 | ready | reframing, bound, **forced fit** | The cubic cell grid does not give quark colour: straight held-quark strands run cheapest along a grid axis, where the … | C83 |
@@ -195,7 +195,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C100 | checked result | 2 | ready | reframing, bound, **forced fit** | On one row of the clock net (own clocks, sync at cost 1 − cos, motion from flagged axiom 5, since folded into axiom … | C03, C69, C75, C99 |
 | C101 | checked result | 2 | ready | reframing, bound, **forced fit** | On the 3D clock net every ring of kept turn shrinks away (at light speed with axiom 5's momentum, now axiom 6's tick, … | C03, C61, C75, C78, C86, C87, C100 |
 | C103 | checked result | 2 | ready | reframing, bound, **forced fit** | On the 3D clock net a trefoil of kept turn shrinks away like a ring: with flagged axiom 5's momentum (now axiom 6's … | C03, C75, C100, C101 |
-| C110 | checked result | 2 | ready | reframing, **forced fit** | Comparing neighbours through the operation gives a smooth field a stretch cost (sync) and a twist cost (the squared … | C101, C103 |
+| C110 | checked result | 2 | ready | reframing, **forced fit** | Comparing neighbours through the operation gives a stretch cost (sync) and a twist cost (the squared order gap, … | C101, C103 |
 | C74 | checked result | 2 | draft | known, **forced fit** | With rulers composing like clocks at every order, the lift makes gravity's whole jet the exponential metric, equal to … | C02, C69 |
 | C25 | open | 3 | ready | unsure | Hypothesis: the universe is an append-only log of steps of the operation, so information is never lost away from the … | C04, C05, C27, C28, C29 |
 | C26 | open | 3 | ready | unsure | Open: shifting a non-spinning black hole's source along its axis by i·a (the Newman–Janis shift) gives Kerr in the … | C12 |
@@ -305,26 +305,26 @@ The same rows as links back to the operation, for following what rests on what. 
 ```
 C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and associative, with 0 as its …
     C02 [theorem, known] The lift turns the operation into multiplication: 1 + k·(a ∘ₖ b) = (1 + k·a)(1 + k·b).
-        C10 [theorem, reframing] Velocity addition (u + v)/(1 + uv) is the operation in disguise, d(u ⊕ v) = d(u) ∘₁ d(v) …   (also uses C07)
+        C10 [theorem, reframing] Velocity addition (u + v)/(1 + uv) is the operation after the change of variable d(u) = …   (also uses C07)
             C11 [theorem, reframing] Two boosts in different directions leave a twist with tan(ω/2) = q(u × v)/(1 − q(u·v)), …
             C32 [checked result, known, bound] In 1+1 dimensions a boost adds to the rapidity and leaves every proper-time rung dⁿθ/dτⁿ …
-            C81 [checked result, reframing, bound] Of Lovelock's conditions for Einstein's equation, the axioms give a metric with one time …   (also uses C80)
+            C81 [checked result, reframing, bound] Of Lovelock's conditions, the axioms give a metric with one time direction, locality, …   (also uses C80)
             C123 [theorem, reframing, bound] With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame close, …   (also uses C109, C122)
         C15 [checked result, reframing] One ordered matrix chain, whose lift is (1 + kX)(1 + kY), is Feynman's checkerboard at k …
         C69 [checked result, reframing] With each point's clock a whole frame (clock plus three rulers) synced at the cheapest …   (also uses C47)
-            C80 [checked result, reframing] Whole-frame sync kept fair to relabelling at every order (general relativity's defining …
+            C80 [checked result, reframing] Whole-frame sync kept fair to relabelling (Deser's known route) gives Einstein's …
         C70 [checked result, reframing] The price of one more unit of energy at a place is its clock rate: the shadow price of …   (also uses C69)
         C74 [checked result, known, write-up draft] With rulers composing like clocks at every order, the lift makes gravity's whole jet the …   (also uses C69)
             C77 [checked result, new, bound] With the exponential clock (retired Dec 2, 2026; C79, C80) a record is held, not …
             C79 [checked result, new, bound] The flagged exponential clock and rulers, spun with an unproven Newman–Janis recipe, …
-        C104 [theorem, reframing, bound] Flagged axiom 6 is exactly closure (a cell changes only by the operation's own steps, …   (also uses C82)
+        C104 [theorem, reframing, bound] Old axiom 6, turns are multiplications (now derived, C119), is exactly closure (a cell …   (also uses C82)
         C105 [theorem, reframing, bound] Flagged axiom 7 narrows to one unproven piece: side by side two cells meet only by a …   (also uses C82)
         C106 [theorem, reframing, bound] The commutator gives a turn but no shared i: a ∘ₖ b − b ∘ₖ a = k·(ab − ba), one dial's …   (also uses C104)
         C107 [theorem, reframing, bound] A dial chosen cell by cell is units: the lift forces dials to combine by multiplying …   (also uses C03)
         C108 [checked result, reframing, bound, write-up draft] For finite cells, flagged axiom 7's product follows from the operation and one reading, …   (also uses C04, C82, C105)
         C109 [theorem, known] Waves χ(a) = φ(1 + k·a), for any multiplicative φ, turn the operation into a product and …   (also uses C40)
         C111 [theorem, reframing, bound] No tear at the wall, C108's one reading, is independent of the operation, no frame or …   (also uses C04, C104, C108)
-        C112 [theorem, reframing, bound] Flagged axiom 6 follows from axiom 7's reading on one dial for values that never wrap …   (also uses C104, C111)
+        C112 [theorem, reframing, bound] Turns are multiplications (old axiom 6) follow from axiom 7's reading on one dial for …   (also uses C104, C111)
         C115 [theorem, reframing] The problem's moves pick the number system: a move with u² = p·u + q puts the operation …   (also uses C07, C10, C33, C114)
             C116 [theorem, known, bound] No grouped home holds the octonions: the operation at k = 1 fails to group on the …
             C124 [theorem, reframing, bound] Doubling with the operation pays one property per step (a double commutes only if its …   (also uses C116)
@@ -341,8 +341,8 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
                 C138 [theorem, unsure] Grains that each carry their own new unit square keep their own number systems side by …
         C117 [theorem, reframing, write-up draft] The Cartesian product is the operation's cross term: picking from A, from B or from both …   (also uses C03)
             C118 [theorem, reframing, write-up draft] Power sets compose by the operation at dial 1: the subsets of A ⊔ B are pairs of …   (also uses C02)
-        C119 [theorem, reframing, bound] Flagged axiom 6 follows from axiom 2 read as 'a frame's zero is its own': a turn whose …   (also uses C112)
-        C120 [theorem, reframing, bound] Flagged axiom 7 follows if every record is a value in one set under the operation, a …   (also uses C105, C111, C119)
+        C119 [theorem, reframing, bound] Turns are multiplications (old axiom 6) by axiom 2b, own zero: a turn whose rule can't …   (also uses C112)
+        C120 [theorem, reframing, bound] Two cells combine as a product (old axiom 7) if records are values in one set (7a) with …   (also uses C105, C111, C119)
     C03 [theorem, known] At k = 0 the operation is plain addition, and for every k, k·(a ∘ₖ b) = (k·a) ∘₁ (k·b), …
         C48 [checked result, reframing] Stam's graphics fluid is Navier–Stokes with the grain as a viscosity: on Burgers every …   (also uses C04)
             C49 [checked result, known, bound] The grain is not one viscosity in 2D: graphics runs of a shear layer match Navier–Stokes …
@@ -353,7 +353,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
                 C99 [checked result, reframing, bound] Knocking out one axiom at a time, the frozen particles of C75 need axioms 2, 3, 6 and 7 …   (also uses C78, C82)
         C100 [checked result, reframing, bound] On one row of the clock net (own clocks, sync at cost 1 − cos, motion from flagged axiom …   (also uses C69, C75, C99)
         C101 [checked result, reframing, bound] On the 3D clock net every ring of kept turn shrinks away (at light speed with axiom 5's …   (also uses C61, C75, C78, C86, C87, C100)
-            C110 [checked result, reframing] Comparing neighbours through the operation gives a smooth field a stretch cost (sync) …   (also uses C103)
+            C110 [checked result, reframing] Comparing neighbours through the operation gives a stretch cost (sync) and a twist cost …   (also uses C103)
         C103 [checked result, reframing, bound] On the 3D clock net a trefoil of kept turn shrinks away like a ring: with flagged axiom …   (also uses C75, C100, C101)
     C04 [theorem, known] Over a field with k ≠ 0, the wall −1/k absorbs everything (a ∘ₖ (−1/k) = −1/k); at k = 1 …   (also uses C02)
         C12 [theorem, reframing] In Schwarzschild's metric the clock and radial-ruler deficits are circle inverses, (−2x) …   (also uses C10)
@@ -377,7 +377,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
     C18 [theorem, reframing] Two Curzon–Ahlborn steps make one Carnot step: with s² = T_c/T_h, (1 − s) ∘₋₁ (1 − s) = …
     C19 [theorem, reframing] With r² = 2 the dial h = r − 1 satisfies h ∘₁ h = 1, and the fixed points of partnering …
         C20 [theorem, reframing, bound] The operation's dials halve the power set by joining but never by iteration: a dial rule …
-    C21 [theorem, new] In the corner [0, 1]ⁿ the region x₁ ∘ₖ … ∘ₖ xₙ ≤ 1 is the whole cube at k = −1 and the …
+    C21 [theorem, unsure] In the corner [0, 1]ⁿ the region x₁ ∘ₖ … ∘ₖ xₙ ≤ 1 is the whole cube at k = −1 and the …
     C24 [checked result, new, bound] Proofs through the operation are not shorter: on six known results, the route through …
     C27 [theorem, known, bound] The operation alone gives no arrow of time: the undo of a ∘ₖ b is the undo of a composed …
         C56 [checked result, reframing, bound] Of eight traces a writer of the operation's log would leave, the record shows its rules …   (also uses C28, C29, C55)
@@ -398,9 +398,9 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
     C33 [theorem, reframing] On a jet with step k (ε² = k·ε, two samples k apart), relative rates on one step combine …
         C39 [checked result, reframing, bound] At k = 0 the heat equation's own time series can diverge (Kovalevskaya's example, u(x, …   (also uses C34)
     C34 [theorem, reframing, bound] An explicit step of y′ = λy multiplies by its lift 1 + kλ and, for a real rate, neither …   (also uses C33)
-    C35 [theorem, new, bound] A dial that pushes back gives time no direction: carrying values between dials and …   (also uses C30)
+    C35 [theorem, reframing, bound] A dial that pushes back gives time no direction: carrying values between dials and …   (also uses C30)
         C113 [theorem, reframing, bound] Axiom 5's form (folded into axiom 6) follows with x = 2 once a frame with no pull runs …   (also uses C78)
-            C121 [theorem, reframing, bound] Flagged axiom 6's tick part follows if a frame's last two entries and its rest carry its …   (also uses C115, C119, C120)
+            C121 [theorem, reframing, bound] A frame's tick is a turn (old axiom 6's tick part) if a frame's last two entries and its …   (also uses C115, C119, C120)
                 C136 [theorem, unsure] Axiom 6's tick (λ² = t·λ − 1, t = 2 − w with w the pull) can lose its turning dimension …   (also uses C135)
                 C139 [theorem, unsure, bound] With the tick's pull a meeting with neighbours (axiom 6), which keeps a frame's own zero …   (also uses C136)
     C36 [theorem, reframing] Counting the down-sets of a causal set with weights, pieces side by side multiply and …
@@ -416,7 +416,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
     C45 [checked result, reframing, bound] Only so(3, 1) among all so(p, q) is one complex algebra (its centroid holds an i), and …   (also uses C23)
     C47 [checked result, reframing] A single complex dial is exactly one time and three space directions: of the real, …   (also uses C23, C45)
     C55 [theorem, reframing] A writer of the operation's log hides its order and cost: an event's seed composed with …   (also uses C04, C27)
-    C82 [theorem, reframing] With flagged axioms 6 (turns at a cell are multiplications by its values) and 7 (two …   (also uses C47, C70)
+    C82 [theorem, reframing] With turns as multiplications (C119) and two cells as a product (C120), both from axioms …   (also uses C47, C70)
         C83 [checked result, reframing, bound] Quark colour can't be the frame's three rulers: SO(3) makes two quarks a colour-neutral …
             C85 [checked result, reframing, bound] The cubic cell grid does not give quark colour: straight held-quark strands run cheapest …
             C92 [checked result, reframing, bound] The two-coil crowd binds quarks the abelian way: a lone odd strand's cost grows with the …   (also uses C85)
@@ -473,11 +473,11 @@ The lift turns the operation into multiplication: 1 + k·(a ∘ₖ b) = (1 + k·
 
 ### C03 · theorem · known
 
-At k = 0 the operation is plain addition, and for every k, k·(a ∘ₖ b) = (k·a) ∘₁ (k·b), so every nonzero dial is the operation at k = 1 in other units.
+At k = 0 the operation is plain addition, and for every k, k·(a ∘ₖ b) = (k·a) ∘₁ (k·b), so wherever k can be divided by every nonzero dial is the operation at k = 1 in other units; over whole numbers it can't be undone and the dial carries content (unique splitting only at k = 0, 1, 2).
 
 - **Page:** [0.1.1-S](../topics/0__trunk/0_1_1__axioms/README.md) Mult-add as an axiom: what follows (write-up ready)
-- **Lean:** `CircleOp.circK_weight_zero`, `CircleOp.circK_scale`
-- **Importance 0 (foundation):** Foundation: every nonzero dial is the operation at k = 1 in other units.
+- **Lean:** `CircleOp.circK_weight_zero`, `CircleOp.circK_scale`, `WholeNumberDial.every_irreducible_is_prime_on_dial_iff_le_two`
+- **Importance 0 (foundation):** Foundation: wherever k can be divided by *Hinges on:*  every nonzero dial is the operation at k = 1 in other units.
 - **Uses:** C01
 - **Sources and notes:** Rescaling of formal group laws; one curved and one flat one-parameter subgroup of the ax + b group
 
@@ -546,7 +546,7 @@ At k = 1 the operation is Mathlib's PreQuasiregular multiplication, and an eleme
 
 ### C10 · theorem · reframing
 
-Velocity addition (u + v)/(1 + uv) is the operation in disguise, d(u ⊕ v) = d(u) ∘₁ d(v) with d(u) = 2u/(1 − u), and as the two-dial point k = 0, d = −1/c² its walls are the light cone ±c.
+Velocity addition (u + v)/(1 + uv) is the operation after the change of variable d(u) = 2u/(1 − u), d(u ⊕ v) = d(u) ∘₁ d(v) with d(u) = 2u/(1 − u), and as the two-dial point k = 0, d = −1/c² its walls are the light cone ±c.
 
 - **Page:** [4.1.1-S](../topics/4__gravity/4_1_1__relativity/README.md) Special relativity's velocity addition through the circle operation (Nov 25, 2026) (write-up ready)
 - **Lean:** `Relativity.dop_vel`, `Relativity.landscape_walls`
@@ -624,7 +624,7 @@ The operation's dials halve the power set by joining but never by iteration: a d
 - **Uses:** C19
 - **Sources and notes:** In Lean the size rule is for whole-number sizes; the version for infinite sizes is not formalised. The size obstruction under choice is standard (well-ordered sizes can't descend forever); without choice it goes away (Jech–Sochor; Karagila 2014) and building the dial there is an open lead. That the operation's dials miss the iteration half is ours and elementary
 
-### C21 · theorem · new
+### C21 · theorem · unsure
 
 In the corner [0, 1]ⁿ the region x₁ ∘ₖ … ∘ₖ xₙ ≤ 1 is the whole cube at k = −1 and the simplex at k = 0, so the operation's own dial runs from cube to simplex.
 
@@ -633,7 +633,7 @@ In the corner [0, 1]ⁿ the region x₁ ∘ₖ … ∘ₖ xₙ ≤ 1 is the whol
 - **Checks:** [`topics/2__shapes/2_2_10__cube-simplex-sphere/checks.py`](../topics/2__shapes/2_2_10__cube-simplex-sphere/checks.py) (CI)
 - **Importance 1 (restates):** Base 1: a new shape family, cube to simplex on one dial, but it explains nothing outside itself yet. *Hinges on:* Rises if the cube-to-simplex dial is used by another result.
 - **Uses:** C01
-- **Sources and notes:** The region itself is in 2.2.9; reading it as a cube-to-simplex dial was not found in print
+- **Sources and notes:** The region itself is in 2.2.9; reading it as a cube-to-simplex dial was not found in print; a Dec 8 2026 review judged it folklore-level (a two-line check)
 
 ### C27 · theorem · known · bound
 
@@ -711,7 +711,7 @@ An explicit step of y′ = λy multiplies by its lift 1 + kλ and, for a real ra
 - **Uses:** C01, C33
 - **Sources and notes:** Absolute stability region of forward Euler (Dahlquist 1963); the explicit heat-step limit (Courant, Friedrichs and Lewy 1928; von Neumann analysis). New here is only the reading: the stability region is centred on the operation's wall. Proved for real rates; the complex disc (the oscillator) is checked in checks.py. Split on Dec 1, 2026: the k = 0 divergence is now C39.
 
-### C35 · theorem · new · bound
+### C35 · theorem · reframing · bound
 
 A dial that pushes back gives time no direction: carrying values between dials and writing value and dial by the operation with roles swapped gives a two-way rule that undoes exactly, returns the plain operation on a uniform dial, and is its own time reverse with nothing undone or mirrored, as Einstein's equations are; started smooth it does not clump (checked, not proved).
 
@@ -757,7 +757,7 @@ A writer of the operation's log hides its order and cost: an event's seed compos
 
 ### C82 · theorem · reframing
 
-With flagged axioms 6 (turns at a cell are multiplications by its values) and 7 (two cells combine as a product), we argue axioms 1 to 3 pick complex values; Lean proves the ingredients (octonions break grouping; reals and quaternions can't hold the one quarter turn neighbouring cells must share), while the step from the axioms is argued on the page; local tomography then comes out (checked).
+With turns as multiplications (C119) and two cells as a product (C120), both from axioms 2b and 7a to 7c, we argue axioms 1 to 3 pick complex values; Lean proves the ingredients (octonions break grouping; reals and quaternions can't hold the one quarter turn neighbouring cells must share), while the step from the axioms is argued on the page; local tomography then comes out (checked).
 
 - **Page:** [4.4.29.32-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/README.md) Why complex: with two readings (now flagged axioms 6 and 7), the other axioms pick complex values; octonions break the operation's grouping (axiom 1), reals and quaternions can't hold the one quarter turn that the clock axioms and sync ask every cell to share; local tomography comes out (write-up ready)
 - **Lean:** `WhyComplex.rungs_picked`, `WhyComplex.real_no_turn`, `WhyComplex.quat_central`, `WhyComplex.pair_central`, `WhyComplex.quat_pair_no_shared`, `WhyComplex.complex_pair_shared`, `WhyComplex.rebit_hidden`, `NumberJobs.oct_not_grouped`
@@ -802,7 +802,7 @@ With flagged axiom 5's write next = cur + μ(cur − prev) + pull(cur) (since fo
 
 ### C104 · theorem · reframing · bound
 
-Flagged axiom 6 is exactly closure (a cell changes only by the operation's own steps, which are the multiplications by slopes on either side); the split rung keeps every law yet has a quarter turn that is no step, so the laws don't imply closure, and under closure no rung where sums of squares vanish only trivially can turn.
+Old axiom 6, turns are multiplications (now derived, C119), is exactly closure (a cell changes only by the operation's own steps, which are the multiplications by slopes on either side); the split rung keeps every law yet has a quarter turn that is no step, so the laws don't imply closure, and under closure no rung where sums of squares vanish only trivially can turn.
 
 - **Page:** [4.4.29.32.1-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/README.md) Deriving axioms 6 and 7: axiom 6 is exactly closure (a cell changes only by the operation's own steps), which the laws don't imply (split-rung no-go) and under which reals can't turn; axiom 7 follows from meetings through k·ab, unshared turning directions and records that add slopes, the last unproven (write-up ready)
 - **Lean:** `ReadingsFromCore.right_mult_is_step`, `ReadingsFromCore.left_mult_is_step`, `ReadingsFromCore.quarter_needs_value`, `ReadingsFromCore.dial_on_rung`, `ReadingsFromCore.no_quarter_on_line`, `ReadingsFromCore.no_four_clock`, `ReadingsFromCore.no_three_clock`, `ReadingsFromCore.split_turn_not_step`, `ReadingsFromCore.i_step_turns`, `ReadingsFromCore.turn_not_symmetry`
@@ -868,7 +868,7 @@ No tear at the wall, C108's one reading, is independent of the operation, no fra
 
 ### C112 · theorem · reframing · bound
 
-Flagged axiom 6 follows from axiom 7's reading on one dial for values that never wrap (an earlier route; now C119), once a built turn can be undone by a built turn, or is smooth both ways at the wall: a built turn is C·(slope)^d and either forces d = 1, a multiplication; keeping information alone isn't enough (the cube keeps it, yet nothing built undoes it).
+Turns are multiplications (old axiom 6) follow from axiom 7's reading on one dial for values that never wrap (an earlier route; now C119), once a built turn can be undone by a built turn, or is smooth both ways at the wall: a built turn is C·(slope)^d and either forces d = 1, a multiplication; keeping information alone isn't enough (the cube keeps it, yet nothing built undoes it).
 
 - **Page:** [4.4.29.32.1.1-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_1__turns-built/README.md) Turns built by the operation: axiom 7's reading gives axiom 6 once a turn uses the value once (an earlier route; axiom 6 now rests on axiom 2's own zero) (write-up ready)
 - **Lean:** `TurnsBuilt.slope_circ`, `TurnsBuilt.once_is_mult`, `TurnsBuilt.place_by_place`, `TurnsBuilt.swap_not_built`, `TurnsBuilt.cube_slope`, `TurnsBuilt.cube_keeps_op`, `TurnsBuilt.cube_not_mult`, `TurnsBuilt.Clock.one_dial_form`, `TurnsBuilt.Clock.home_forces_degree_one`, `TurnsBuilt.Clock.subst_deg`, `TurnsBuilt.Clock.ticks_deg`, `TurnsBuilt.Clock.home_turn_is_mult`, `TurnsBuilt.Clock.undone_turn_is_mult`, `TurnsBuilt.Clock.square_loses`, `TurnsBuilt.Clock.cube_keeps`, `TurnsBuilt.Clock.cube_not_undone`, `TurnsBuilt.Smooth.steep_at_wall`, `TurnsBuilt.Smooth.no_smooth_undo`, `TurnsBuilt.Smooth.one_power_undo`
@@ -922,7 +922,7 @@ No grouped home holds the octonions: the operation at k = 1 fails to group on th
 
 ### C119 · theorem · reframing · bound
 
-Flagged axiom 6 follows from axiom 2 read as 'a frame's zero is its own': a turn whose rule can't tell where the zero sits is composition with one fixed value, so it multiplies the slope and is undone for free, on any set, grainy or finite, with no smoothness and no 'built by the operation'; if the zero moves only by turns, not sizes, size-dependent (Kerr-type) turns and conjugation escape.
+Turns are multiplications (old axiom 6) by axiom 2b, own zero: a turn whose rule can't tell where the zero sits is composition with one fixed value, so it multiplies the slope and is undone for free, on any set, grainy or finite, with no smoothness and no 'built by the operation'; if the zero moves only by turns, not sizes, size-dependent (Kerr-type) turns and conjugation escape.
 
 - **Page:** [4.4.29.32.1.2-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_2__no-shared-zero/README.md) No shared zero: a turn that can't tell where a cell's zero sits is a multiplication, so axiom 2's own zeros give axiom 6 with no smoothness; moves by turn alone let size-dependent turns through (write-up ready)
 - **Lean:** `NoSharedZero.rezero_is_mult`, `NoSharedZero.mult_rezero`, `NoSharedZero.rezero_iff`, `NoSharedZero.rezero_undone`, `NoSharedZero.dial_rezero_slope`, `NoSharedZero.cube_moves_zero`, `NoSharedZero.square_moves_zero`, `NoSharedZero.conj_real_rezero`, `NoSharedZero.conj_not_mult`, `NoSharedZero.normscale_phase_rezero`, `NoSharedZero.normscale_not_mult`, `NoSharedZero.normscale_moves_zero`
@@ -933,7 +933,7 @@ Flagged axiom 6 follows from axiom 2 read as 'a frame's zero is its own': a turn
 
 ### C120 · theorem · reframing · bound
 
-Flagged axiom 7 follows if every record is a value in one set under the operation, a record has one zero (axiom 2), and meetings group and each placement keeps information (these two independent, together J(a, e) = a): the joint is then the operation, and every adding record of n cells reads off the 2^n products (blind to two flipped cells), while a·b, a·b̄ and a·b·c lose more.
+Two cells combine as a product (old axiom 7) if records are values in one set (7a) with one zero (2b), and meetings group (7b) and keep information (7c) (independent, together J(a, e) = a): the joint is then the operation, and every adding record of n cells reads off the 2^n products (blind to two flipped cells), while a·b, a·b̄ and a·b·c lose more.
 
 - **Page:** [4.4.29.32.1.3-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md) One joint zero: if the pair's record has one zero, the joint is one record moved by the two cells' placements, the product for number cells with no floor; then meetings grouping and keeping information make the placement the value itself, so the joint is the operation (tripling and conjugation fail) (write-up ready)
 - **Lean:** `OneJointZero.joint_from_zero`, `OneJointZero.numbers_joint`, `OneJointZero.numbers_joint_adds`, `OneJointZero.pair_not_one_zero`, `OneJointZero.pair_two_zeros`, `OneJointZero.product_one_zero`, `OneJointZero.cube_mul`, `OneJointZero.nrm_mul`, `OneJointZero.triple_keeps_reals`, `OneJointZero.triple_mult`, `OneJointZero.triple_witness`, `OneJointZero.place_zero`, `OneJointZero.meet_zero`, `OneJointZero.grouping_idem`, `OneJointZero.grouping_keeps_is_op`, `OneJointZero.triple_not_idem`, `OneJointZero.conj_not_idem`, `OneJointZero.bilinear_factors`, `OneJointZero.shared_is_mix`, `OneJointZero.conj_is_mix`, `OneJointZero.shared_loses`, `OneJointZero.conj_loses`, `OneJointZero.four_keeps_witnesses`, `OneJointZero.four_flip`, `OneJointZero.adding_flip`, `ManyCells.multi_is_mix`, `ManyCells.mix_unique`, `ManyCells.prods_three`, `ManyCells.three_is_mix`, `ManyCells.three_span`, `ManyCells.three_flip`, `ManyCells.three_reading_flip`, `ManyCells.triple_loses`, `OneJointZero.rules_split`, `OneJointZero.split_rules`, `OneJointZero.split_groups_iff`, `OneJointZero.split_both_iff`, `OneJointZero.zero_meets_iff`, `OneJointZero.conj_mult`, `OneJointZero.conj_keeps`, `OneJointZero.fifth_mult`, `OneJointZero.fifth_keeps_reals`, `OneJointZero.fifth_keeps_sizes`, `OneJointZero.fifth_fixes_i`, `OneJointZero.fifth_not_idem`, `OneJointZero.fifth_passes_but_not_grouping`, `OneJointZero.absr_mult`, `OneJointZero.absr_idem`, `OneJointZero.absr_loses`, `OneJointZero.absr_passes_and_groups_but_loses`, `OneJointZero.crush_mult`, `OneJointZero.crush_idem`, `OneJointZero.crush_loses`
@@ -944,7 +944,7 @@ Flagged axiom 7 follows if every record is a value in one set under the operatio
 
 ### C121 · theorem · reframing · bound
 
-Flagged axiom 6's tick part follows if a frame's last two entries and its rest carry its own zero (axiom 2) and a pull is a meeting with the neighbours: the no-pull tick is the dual turn on (step, now) and a built pull is linear; that reading doesn't follow from the other axioms (a cubic pull and sine sync pass them all).
+A frame's tick is a turn (old axiom 6's tick part) if a frame's last two entries and its rest carry its own zero (axioms 2b and 2c) and a pull is a meeting with the neighbours (axiom 6 since Dec 15): the no-pull tick is the dual turn on (step, now) and a built pull is linear; that reading doesn't follow from the other axioms (a cubic pull and sine sync pass them all).
 
 - **Page:** [4.4.29.32.1.4-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md) Own-zero tick: with a frame's own zero on its last two entries and its rest, the tick sees only the step and with no pull is the dual turn on (step, now); centred pulls are out, neighbour pulls give circular or hyperbolic waves, and a pull that is a meeting is linear (losing nothing and the wall don't force it) (write-up ready)
 - **Lean:** `OwnZeroTick.tick_from_zero`, `OwnZeroTick.tick_from_rest`, `OwnZeroTick.dial0_tick`, `OwnZeroTick.tick0_zero`, `OwnZeroTick.tick0_rest`, `OwnZeroTick.dual_tick`, `OwnZeroTick.meeting_loses`, `OwnZeroTick.spring_moves_zero`, `OwnZeroTick.ring3_zero`, `OwnZeroTick.cubic2_zero`, `OwnZeroTick.cubic2_not_linear`, `OwnZeroTick.any_pull_undone`, `OwnZeroTick.built_linear`, `OwnZeroTick.cubic_not_built`, `OwnZeroTick.magic_step`, `OwnZeroTick.lone_rezero_const`, `OwnZeroTick.cring3_zero`, `OwnZeroTick.cring3_mirror`, `OwnZeroTick.cring3_back`, `OwnZeroTick.phase_pull_not_linear`, `OwnZeroTick.built_phase`
@@ -1538,7 +1538,7 @@ A crossing that moves strand i to (1 − t)x_i + t·x_{i+1} is a step of the ope
 
 With each point's clock a whole frame (clock plus three rulers) synced at the cheapest cost that doesn't charge for sliding points (general relativity's own assumption), space stretches as much as clocks slow (γ = 1), and with the lift's clock rate e^(−U) light bends 1.751″ and Mercury turns 42.98″ a century, general relativity's numbers; syncing rates alone stretches cells only by U².
 
-- **Page:** [4.4.29.21-S](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_21__sync-stretch/README.md) Can the stretch come free from clock sync? Not from syncing rates (only differences are real, so the stretch is U squared; Lean); yes if each point syncs a whole frame with the cheapest cost fair to moving points (Fierz-Pauli): gamma = 1, nothing tuned, and the fixed spacetime budget follows; with the lift's clock rate, Mercury turns in full; axiom 2 widened to frames on Brennan's yes (Dec 1, 22:05) (write-up ready)
+- **Page:** [4.4.29.21-S](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_21__sync-stretch/README.md) Can the stretch come free from clock sync? Not from syncing rates (only differences are real, so the stretch is U squared; Lean); yes if each point syncs a whole frame with the cheapest cost fair to moving points (Fierz-Pauli, GR's own assumption, so expected): gamma = 1, and the fixed spacetime budget follows; with the lift's clock rate, Mercury turns in full; axiom 2 widened to frames on Brennan's yes (Dec 1, 22:05) (write-up ready)
 - **Lean:** `SyncStretch.shift_blind`, `SyncStretch.frame_sync_gamma_one`, `SyncStretch.cheapest_ratio`
 - **Checks:** [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_21__sync-stretch/checks.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_21__sync-stretch/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (unifies clocks and rulers as one synced frame and gives light bending and Mercury, through the known Fierz–Pauli route, whose fair cost is general relativity's own assumption). *Hinges on:* Rises to base 3 if the fair quadratic sync cost comes from the operation instead of being chosen, or if the frame's 1 + 3 shape is derived from C47's complex dial.
@@ -1609,23 +1609,25 @@ The flagged exponential clock and rulers, spun with an unproven Newman–Janis r
 
 ### C80 · checked result · reframing
 
-Whole-frame sync kept fair to relabelling at every order (general relativity's defining assumption, so this is Deser's known route) has Einstein's equation as its field equation: empty space needs rulers e^(2U − cU²) with c = 1/2, the spinning hole is Kerr's and rings as GW250114 did; the exponential patch is that frame plus gravity's own energy counted again.
+Whole-frame sync kept fair to relabelling (Deser's known route) gives Einstein's equation: empty space needs rulers e^(2U − cU²) with c = 1/2, the spinning hole is Kerr's and rings as GW250114 did, and the exponential patch counts gravity's energy twice; on a finite grid this holds as the grid refines, with first order exact on every grid.
 
 - **Page:** [4.4.29.30-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_30__ruler-check/README.md) The ruler check: whole-frame sync, kept fair to relabelling at every order (4.4.29.21's own assumption), gives the near-hole ruler stretch with nothing added, and gives Einstein's (c = 1/2, Lovelock); that frame is Kerr and rings as GW250114 did; the exponential patch is the same frame plus gravity's own energy counted again as a negative source; the throat gives way to a horizon (write-up ready)
-- **Checks:** [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_30__ruler-check/checks.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_30__ruler-check/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (unifies: the frame-sync axiom's own fairness, carried to every order, supplies the near-hole stretch the spin check found missing, and sorts the exponential patch as an added source). *Hinges on:* Rises if the fairness assumption is derived from the operation rather than assumed; the throat-based results (C77) would need redoing if C74 gives way.
+- **Lean:** [`curvature_of_slide_eq_curvature`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_30__SlideFairGrid.lean) (Mathlib)
+- **Checks:** [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_30__ruler-check/checks.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_30__ruler-check/checks.py) (by hand), [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_30__ruler-check/checks_grid.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_30__ruler-check/checks_grid.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (unifies: the frame-sync axiom's own fairness, carried to every order, supplies the near-hole stretch the spin check found missing, and sorts the exponential patch as an added source). *Hinges on:* Rises if the fairness assumption is derived from the operation rather than assumed; the throat-based results (C77) would need redoing if C74 gives way. Under axiom 2a (finitely many points) it is a grid limit (Dec 15, 2026): first order is exact on any grid, full order holds only for whole-region totals as the grid refines; open: the spacetime-signature version of that convergence and that the axioms keep cells from flattening.
 - **Uses:** C69
-- **Sources and notes:** Lovelock 1971; Deser 1970, Gupta 1954, Kraichnan 1955 (fair self-coupled spin 2 is general relativity); Birkhoff; Kerr 1963, Carter 1971, Robinson 1975; LVK 2025 (arXiv:2509.08099). Ours: the route from axioms 2 and 3 and the reading of the exponential patch as a double count.
+- **Sources and notes:** Lovelock 1971; Deser 1970, Gupta 1954, Kraichnan 1955 (fair self-coupled spin 2 is general relativity); Birkhoff; Kerr 1963, Carter 1971, Robinson 1975; LVK 2025 (arXiv:2509.08099). Ours: the route from axioms 2 and 3 and the reading of the exponential patch as a double count.; Saint-Venant compatibility; Rocek and Williams 1981; Cheeger, Müller and Schrader 1984 (curvature totals converge); Bahr and Dittrich 2009; Brewin and Gentle 2001. Ours: the grid version of slide fairness in Lean.
 
 ### C81 · checked result · reframing · bound
 
-Of Lovelock's conditions for Einstein's equation, the axioms give a metric with one time direction, locality, fairness to turning each frame (no shared clock forces loop turns over a plain sync sum, which fails) and to renaming cells; smoothness and second order hold only far above the cell; four dimensions follows from complex values (C82); fairness to sliding points in 4D stays unproven.
+Of Lovelock's conditions, the axioms give a metric with one time direction, locality, fairness to turning frames (no shared clock forces loop turns) and to renaming cells; smoothness and second order hold far above the cell; 4D follows from complex values (C82); fairness to sliding points holds exactly at first order on any grid, and fully only as the grid refines.
 
 - **Page:** [4.4.29.31-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_31__lovelock-assumptions/README.md) Lovelock's assumptions, one at a time: the axioms give a metric with one time direction, locality, and fairness to turning frames (no shared clock forces loop turns; a plain sync sum fails) and to renaming cells; smoothness and second order hold far above the cell; four dimensions follows from complex values (flagged axioms 6 and 7, C82); fairness to sliding points smoothly in four dimensions stays unproven, the hardest (write-up ready)
+- **Lean:** [`curvature_of_slide_eq_curvature`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_30__SlideFairGrid.lean) (Mathlib)
 - **Checks:** [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_31__lovelock-assumptions/checks.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_31__lovelock-assumptions/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (a sharp edge: names the one unproven piece left between the axioms and Einstein's equation). *Hinges on:* Rises if fairness to sliding points in four dimensions is derived from the cells; the plain-sum miss stays either way.
+- **Importance 2 (unifies):** Base 2 (a sharp edge: names the one unproven piece left between the axioms and Einstein's equation). *Hinges on:* Rises if the fine-grid convergence of loop-turn totals is shown for spacetime signature from the cells; exact fairness past first order on a fixed curved grid is ruled out (Bahr and Dittrich), and the plain-sum miss stays either way.
 - **Uses:** C10, C80
-- **Sources and notes:** Lovelock 1971; Noether 1918; Wilson 1974 (loop products); Regge 1961; Rocek and Williams 1981; Bahr and Dittrich 2009 (relabelling broken on curved lattices). Ours: the sorting against the axioms and no shared clock forcing loop turns.
+- **Sources and notes:** Lovelock 1971; Noether 1918; Wilson 1974 (loop products); Regge 1961; Rocek and Williams 1981; Bahr and Dittrich 2009 (relabelling broken on curved lattices). Ours: the sorting against the axioms and no shared clock forcing loop turns.; Cheeger, Müller and Schrader 1984.
 
 ### C83 · checked result · reframing · bound
 
@@ -1818,12 +1820,12 @@ On the 3D clock net a trefoil of kept turn shrinks away like a ring: with flagge
 
 ### C110 · checked result · reframing
 
-Comparing neighbours through the operation gives a smooth field a stretch cost (sync) and a twist cost (the squared order gap, Skyrme's term) that vanishes for commuting values; with both a Hopf knot holds one size set by √(k₄/k₂), without the twist cost it shrinks away, as every ring and knot on the clock net did.
+Comparing neighbours through the operation gives a stretch cost (sync) and a twist cost (the squared order gap, Skyrme's term) that vanishes for commuting values; with both a Hopf knot holds one size set by √(k₄/k₂), steady as the grid refines, and without the twist cost it shrinks away, as every knot on the clock net did.
 
 - **Page:** [4.4.29.37-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_37__smooth-soup-knots/README.md) Knots in a smooth soup: comparing neighbours through the operation gives a stretch cost (sync) and a twist cost (the order gap squared, the Skyrme term); with both a Hopf knot holds one size, without the twist cost it shrinks; pressure can't hold it; decay as soup hits fits one hit rate but can't be told from the standard picture (write-up ready)
-- **Lean:** [`lift_order_gap_sq`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`commuting_no_twist`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`derrick_balance`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`derrick_equal_iff`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`no_twist_shrinks`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib)
-- **Checks:** [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_37__smooth-soup-knots/checks.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_37__smooth-soup-knots/checks.py) (by hand)
-- **Importance 2 (unifies):** Base 2 (unifies: the clock net's collapses and the Skyrme term turn out to be one fact, the order gap's square, absent where values commute and present where they don't). *Hinges on:* Would reach 3 if the axioms themselves said to charge the order gap and fixed k₄/k₂, so the knot's size in metres came out of the theory.
+- **Lean:** [`lift_order_gap_sq`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`commuting_no_twist`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`derrick_balance`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`derrick_equal_iff`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`no_twist_shrinks`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`stretch_cost_scales_with_grid_spacing`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`twist_cost_scales_inverse_with_grid_spacing`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib), [`grid_spacing_is_dilation`](../lean-library/FusedAlgebra/Topics/Lean_4_4_29_37__TwistCost.lean) (Mathlib)
+- **Checks:** [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_37__smooth-soup-knots/checks.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_37__smooth-soup-knots/checks.py) (by hand), [`topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_37__smooth-soup-knots/checks_grid.py`](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_37__smooth-soup-knots/checks_grid.py) (by hand)
+- **Importance 2 (unifies):** Base 2 (unifies: the clock net's collapses and the Skyrme term turn out to be one fact, the order gap's square, absent where values commute and present where they don't). *Hinges on:* Would reach 3 if the axioms themselves said to charge the order gap and fixed k₄/k₂, so the knot's size in metres came out of the theory. Under axiom 2a (finitely many points) it is a grid limit (Dec 15, 2026): grid spacing is exactly the scaling that balances the costs (Lean), and the knot size is checked steady over five spacings; a proof that the grid minimum converges is open.
 - **Forced fit:** Tuned: the twist cost's strength k₄ (only k₄/k₂ matters; it sets the size) and the 2-sphere target, borrowed from Faddeev and Niemi. Against: a knot with a size of its own. Where it broke: nothing in the axioms says to charge the order gap; without that reading the knot shrinks away.
 - **Uses:** C101, C103
 - **Sources and notes:** Skyrme 1961; Faddeev and Niemi 1997 (hep-th/9610193); Battye and Sutcliffe 1998 (hep-th/9808129); Sutcliffe 2007 (arXiv:0705.1468) and 2010 (arXiv:1003.0023, the commutator form); Derrick 1964; Berg and Lüscher 1981 (lattice charge). Ours: the stretch cost read as sync and the twist cost as the operation's order gap, and the relaxed knot with and without it.
@@ -1954,7 +1956,7 @@ For a spin spread evenly over the n-dimensional ℓp ball every zero of its fiel
 - **Lean:** [`rule_of_alternatesBelow`](../topics/9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangCore.lean) (Mathlib)
 - **Checks:** [`topics/2__shapes/2_2_5__shape-dial-survey/checks.py`](../topics/2__shapes/2_2_5__shape-dial-survey/checks.py) (by hand)
 - **Importance 1 (restates):** Base 1: the zeros rule is a hypothesis and the operation reading is put in; no lead yet. *Hinges on:* Moves only if the rule n ≤ 1 + p² is proved and the operation's region is what proves it.
-- **Sources and notes:** Built on Pólya, Laguerre, and Cartwright and Levinson; every even p is Pólya 1927 (J. reine angew. Math. 158) and p = 1 is very likely Popov and Sedletskii (unconfirmed); the rule at other non-even p was not found in print. The Lean theorem is conditional on named analytic inputs (Pólya's base case, the climb, the break and the interval certificates)
+- **Sources and notes:** Built on Pólya, Laguerre, and Cartwright and Levinson; every even p is Pólya 1927 (J. reine angew. Math. 158) and p = 1 is very likely Popov and Sedletskii (unconfirmed); the rule at other non-even p was not found in the searches recorded on page 2.2.5 (latest Dec 8, 2026; not checked with a specialist). The Lean theorem is conditional on named analytic inputs (Pólya's base case, the climb, the break and the interval certificates)
 
 ## Open
 
@@ -1966,7 +1968,7 @@ Hypothesis: the universe is an append-only log of steps of the operation, so inf
 
 - **Page:** [4.4.19-O](../topics/4__gravity/4_4__time-study/4_4_19__append-only-log/README.md) Is the universe an append-only log? Information kept, entropy as scattering, time's arrow as hard reading (write-up ready)
 - **Checks:** [`topics/4__gravity/4_4__time-study/4_4_19__append-only-log/checks.py`](../topics/4__gravity/4_4__time-study/4_4_19__append-only-log/checks.py) (by hand)
-- **Importance 3 (core):** Base 3 if it holds: it would derive time's arrow from the operation (entropy as how hard the record is to read back), which the operation wasn't built for. *Hinges on:* Open: the information half follows from flagged axiom 5 and the read-back difficulty grows when its memory dial μ < 1 (C102), but nothing sets which side of 1 μ is on, so the arrow is not derived.
+- **Importance 3 (core):** Base 3 if it holds: it would derive time's arrow from the operation (entropy as how hard the record is to read back), which the operation wasn't built for. The famous-problem flag is conditional: no check of the hypothesis yet. *Hinges on:* Open: the information half follows from flagged axiom 5 and the read-back difficulty grows when its memory dial μ < 1 (C102), but nothing sets which side of 1 μ is on, so the arrow is not derived.
 - **Uses:** C04, C05, C27, C28, C29
 - **Sources and notes:** The checks pass on the pieces the operation can test. The operation alone gives no arrow, now proved (C27); the self-writing log and uneven memory are proved in C28 and C29. With flagged axiom 5 the information half follows and reading back costs ln(1/μ) per clock per step, but the arrow only moves into the memory dial's side of 1 (C102). The hypothesis itself is about the universe and stays open. Related: Landauer, Kolmogorov–Sinai entropy, Bennett's logical depth, Barbour's Janus point
 

@@ -12,8 +12,11 @@ Builds on `hypersphere/` (Kepler orbits as great circles, the plane dial as 1/ra
 turn = dial × enclosed area). Checks: `checks.py` → `checks_output.txt`, **23 of 23 pass** (E1 and E2d there report the first reading, 57 listed and 9 not; the polished reading in section 9 is 60 and 6) (numpy, scipy; the C integrator
 `tb.c` is built as `libtb.so`). Landscape: `run_landscape.py` then `refine_minima.py`. Pictures: `figures.py` → `figures/`.
 Colour key: **orange = known, blue = ours** (a reading, a check or a find, not a new theorem), red = does not work.
-No Lean in this pass. Build the integrator first: `gcc -O3 -fopenmp -shared -fPIC -o libtb.so tb.c -lm`. `landscape.npz` (16 MB) can be
-regenerated in about 6½ minutes; Li and Liao's word list is downloaded into `data/` by `checks.py` if it is missing.
+No Lean in this pass. Build the integrator first: `gcc -O3 -fopenmp -shared -fPIC -o libtb.so tb.c -lm`. `landscape.npz` (about 17 MB) isn't kept in the repo (Brennan, Dec 15, 2026: "let's just store the way to
+regenerate the 3 body data"): `python3 run_landscape.py` remakes it in about 6½ minutes, and `checks.py`, `figures.py` and
+`refine_minima.py` run it for you if the file is missing. A remake on another machine (Dec 15, 2026) matched the old file to
+about a billionth at half the starts; a few chaotic starts drift further, as three-body runs do, and `checks.py` uses only the
+count of starts, which matched exactly. Li and Liao's word list is downloaded into `data/` by `checks.py` if it is missing.
 
 ## The short answer
 

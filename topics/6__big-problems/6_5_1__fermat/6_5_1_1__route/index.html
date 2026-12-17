@@ -70,7 +70,7 @@ a{color:var(--pr)}
 <div class="top">
 <div>
 <h1>Fermat's Last Theorem, broken into the pieces Wiles's proof needs</h1>
-<p class="lead">27 of the 40 pieces are proved here in Lean, including all of exponents 3 and 4 and everything about the Frey curve. The 13 left are the deep middle of the proof: modularity, Mazur and Ribet. A Lean theorem joins it all up: Fermat for every exponent follows from one statement, that the Frey curve cannot exist.</p>
+<p class="lead">27 of the 40 pieces are proved here in Lean, including all of exponents 3 and 4 and the Frey curve's algebraic facts (discriminant, c₄, semistability). The 13 left are the deep middle of the proof: modularity, Mazur and Ribet, none of them proved here. A Lean theorem reduces Fermat for every exponent n ≥ 3 to Fermat for primes p ≥ 5 on normalised triples, the statement named <code>NoFreyCurve</code>; despite its name, no curve appears in that statement.</p>
 </div>
 <div class="tally">
 <div><span class="big" id="tallyNum">27 of 40</span> <span class="mute">pieces proved in Lean</span></div>
@@ -93,7 +93,7 @@ a{color:var(--pr)}
 <li><div><b>At every bad prime the curve pinches into the circle-operation node, never a cusp.</b> No prime divides both Δ and c₄ = A² + AB + B². At the node, three points lie on one line exactly when their coordinates combine by the circle operation to zero. This is semistability, and it is the circle operation's own shape. <span class="tag p p">proved</span></div></li>
 <li><div><b>Near each pinch the curve is a circle-operation cylinder glued into a torus</b> (Tate's curve, u ~ q·u). The gluing size q has a p-th power exponent, so the p-torsion points line up without anything new at that prime: the bad primes become invisible to E[p] (Hellegouarch, Frey, Serre). <span class="tag k">known</span></div></li>
 <li><div><b>At the good primes the curve is not the circle operation.</b> Frobenius turns instead of stretching (a<sub>p</sub>² &lt; 4p), the turning country found in the elliptic work. Wiles and Taylor–Wiles prove the curve is modular here, with Langlands–Tunnell, the 3–5 switch and R = T. Mazur supplies irreducibility. <span class="tag o">out of reach</span></div></li>
-<li><div><b>Ribet strips the invisible primes from the level, leaving 2.</b> The modular curve X₀(2) is a sphere, genus 0, so it carries no weight-2 cusp form to match. Contradiction. The genus count is proved here; Ribet is not. <span class="tag o">out of reach</span></div></li>
+<li><div><b>Ribet strips the invisible primes from the level, leaving 2.</b> The modular curve X₀(2) is a sphere, genus 0, so it carries no weight-2 cusp form to match. Contradiction. Given the standard genus formula (cited, not proved here), the genus count for X₀(2) is checked in Lean; Ribet is not proved here. <span class="tag o">out of reach</span></div></li>
 </ol>
 </div></section>
 

@@ -47,7 +47,7 @@ width.
 ## Known vs new
 
 - **Known:** Euler's identity e^(iπ) + 1 = 0 (Euler 1748). Mathlib: `Complex.exp_pi_mul_I`.
-- **Reframed (ours):** the whole route on brackets of fractions in core Lean with no real numbers, i read as the
+- **Reframed (ours):** the whole route on brackets of fractions in core Lean with no real-number type, i read as the
   missing half of the operation's half turn (page 9.2.5.4.8), and the identity stated as a limit of brackets. Not new
   math. Other versions in the repo: the compound-interest proof on
   [0.3.4](../../../../0__trunk/0_3_4__euler-identity/README.md) and the discrete Gaussian-integer version on

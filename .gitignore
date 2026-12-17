@@ -12,3 +12,4 @@ topics/6__big-problems/6_4_2__three-body-word-formula/libtbm.so
 topics/6__big-problems/6_4_4__three-body-conley/libtbvar.so
 topics/6__big-problems/6_4_4__three-body-conley/meanindex.jsonl
 .venv/
+topics/6__big-problems/6_4_1__three-body/landscape.npz

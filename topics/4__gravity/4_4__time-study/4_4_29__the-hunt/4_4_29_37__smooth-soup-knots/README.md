@@ -32,7 +32,8 @@ is sync, and a twist cost, which is the square of the operation's order gap. Wit
 own; with the stretch cost alone it shrinks away.** The twist cost is exactly the Skyrme term that particle physicists
 have used since 1961, and it is zero whenever values commute, which is why every ring and knot on the clock net
 shrank (4.4.29.36, 4.4.29.36.1). Its strength is a free knob, so the size it sets is a forced fit, and whether the
-operation should charge its order gap at all is a new reading, not in the axioms.
+operation should charge its order gap at all is a new reading, not in the axioms. With finitely many points (axiom 2a), the soup is a
+grid, and the result holds as a grid limit: the knot's size stays put as the grid refines ([below](#as-a-grid-limit-dec-15-2026)).
 
 A hot soup's pressure cannot be the push-back: pressure squeezes, so it only shrinks a knot faster. And decay as soup
 hits fits well with one hit rate, about 10²¹ per second, but that is the same number as the standard picture of a
@@ -41,6 +42,31 @@ thread size on their own. Entanglement forming in attoseconds and nuclear decay 
 Planck's constant over their own energy, about five decades apart.
 
 ![The knot: two linked lines, held with the twist cost, collapsed without it](figures/fig1_knot.png)
+
+## As a grid limit (Dec 15, 2026)
+
+Axiom 2a (kept Dec 15) says there are finitely many points, so the smooth soup is a limit of grids. Restated that
+way, the result holds and gets sharper.
+
+- **The grid spacing is the stretch that balances the two costs.** For fixed lattice data, the page's own energy at
+  spacing h is h·S + T/h, with S the stretch sum and T the twist sum. Doubling the spacing doubles the stretch cost
+  and halves the twist cost, exactly. So the spacing plays the part of Derrick's dilation, and `derrick_balance` and
+  `no_twist_shrinks` apply on every grid with the scale read as h. Proved in Lean over fractions
+  (`stretch_cost_scales_with_grid_spacing`, `twist_cost_scales_inverse_with_grid_spacing`,
+  `grid_spacing_is_dilation`), and checked to 12 digits on the page's own energy (K1).
+- **The knot keeps one size as the grid refines.** In the same box (side 8, k₂ = k₄ = 1), relaxed at five spacings
+  from 0.2 down to 0.08, the core radius stays between 1.20 and 1.22 (within 1.5%, about what two different starts at one spacing
+  give), and the energy settles toward
+  about 279.7, each refinement moving it less, roughly as h² (K2, K3).
+- **Without the twist cost it shrinks to the grain on every grid.** At spacings 0.2, 0.133 and 0.1, the knot's core
+  falls under two cells and its charge goes to zero (K4). On a grid the shrinking stops only at the grain, where the
+  knot unwinds.
+
+What this does not prove: that the grid minimum converges to a smooth minimum as h → 0. That is a Γ-convergence
+question, open here; the five spacings are a check, not a proof. The box is held fixed, so its own effect on the
+virial balance (about 15%) is the same at every spacing and is not a grid effect.
+
+![Core radius steady over five spacings, energy settling as h² falls, and the knot collapsing without the twist cost](figures/fig5_grid.png)
 
 ## The journey
 
@@ -183,8 +209,9 @@ rate × tear chance**. Labels: unproven (borrowed whole), adapted (borrowed and 
 
 ## Assumptions
 
-- The soup is treated as a continuum written on a fine periodic grid (spacing 0.1, box 8 to 9.6 in units of
-  √(k₄/k₂)); the box and the grid shift the virial balance by about 15% and the energy by well under 1%, checked only
+- The soup is written on a periodic grid (spacing 0.1 for the first runs, 0.2 to 0.08 for the grid-limit check of
+  Dec 15; box 8 to 9.6 in units of √(k₄/k₂)); under axiom 2a the grid is the real thing and the smooth field is its
+  limit, checked at five spacings but not proved to converge; the box and the grid shift the virial balance by about 15% and the energy by well under 1%, checked only
   by the two-start agreement.
 - Values are unit quaternions held to the 2-sphere u = n·(i, j, k) (borrowed), so each cell carries a direction n.
 - Only the static energy is minimised (arrested flow); how a knot moves, and the grains, are not modelled.
@@ -200,13 +227,16 @@ rate × tear chance**. Labels: unproven (borrowed whole), adapted (borrowed and 
   Gamow's tunnelling factor (1928) and the assault frequency; time ≈ ħ/energy.
 - **Reframing:** reading the stretch cost as sync and the twist cost as the operation's order gap, so that the clock
   net's collapses and the Skyrme term are one fact seen from two sides; reading decay as soup hits.
+- **Known:** reading the lattice spacing as Derrick's scale (standard in lattice Skyrme and Faddeev–Niemi work).
 - **New (as far as we found):** none of the mathematics. The labelled scoping of the soup-hit picture is ours.
 
 ## Files
 
 - [`knots.py`](knots.py): the field, the two costs, the solid-angle charge, the flow
-- [`runs.py`](runs.py), `runs_*.txt`, `runs_*.json`: the four relaxations
+- [`runs.py`](runs.py), `runs_*.txt`, `runs_*.json`: the relaxations (the first four, and the grid-limit runs of Dec 15)
 - [`slices.py`](slices.py) → [`knot_slices.npz`](knot_slices.npz): cuts of the final fields for the pictures
 - [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt)
+- [`checks_grid.py`](checks_grid.py) → [`checks_grid_output.txt`](checks_grid_output.txt): the grid-limit checks K1 to K4 (Dec 15)
+- [`figure_grid.py`](figure_grid.py) → [`figures/fig5_grid.png`](figures/fig5_grid.png)
 - [`decay/`](decay/): the decay scoping script, output and fit
 - [`figures.py`](figures.py) → [`figures/`](figures/)

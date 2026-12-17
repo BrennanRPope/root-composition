@@ -43,7 +43,7 @@ its odd denominator is at most 1, so the gap is at most 20/(4N + 1) (right). Tha
 
 ## Assumptions
 
-- Fractions only; no real numbers, no complex numbers beyond Gaussian integers (pairs of integers).
+- Fractions only; no real-number type, no complex numbers beyond Gaussian integers (pairs of integers).
 - Machin's identity, the nesting and the 50 places are from page 0.3.2. That Gregory's sums measure angles is not
   assumed here; π is the number the brackets close on, and the tie to the turning is proved on page 9.2.5.4.11.
 

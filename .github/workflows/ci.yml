@@ -86,11 +86,17 @@ jobs:
       - name: Proof index is current (docs/proof-index.tsv names real files and Lean theorems; PROOF-INDEX.md current)
         run: python tools/proof_index.py --check
 
+      - name: Data model holds together (schema 0.1.0, every claim, proof, move, field and term linked; docs/data-model)
+        run: python tools/data_model.py --check
+
       - name: Cached values are listed (docs/CACHED-VALUES.md current; every cached_ theorem has a doc comment; numbers in names match statements)
         run: python tools/cached_values.py --check
 
       - name: Hand-run checks' saved outputs are newer than their code (tools/saved_outputs.tsv)
         run: python tools/saved_outputs.py --check
+
+      - name: Figures are saved small (256-colour PNGs, pictures in pages too; full-colour ones listed in tools/figures_full_colour.txt)
+        run: python tools/shrink_figures.py --check
 
       - name: Run the framework checks and compare with the saved output
         # Only the checks that test the framework itself (the cube, the rungs, the dials, the circle

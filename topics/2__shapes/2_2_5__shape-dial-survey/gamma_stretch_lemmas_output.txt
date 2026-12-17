@@ -1,0 +1,1 @@
+wedge: max |Psi|/(L|v|^2/2) = 0.999874 (need <= 1);  box: max |Psi(v)|/Psi_L(-|v|) = 0.999754 (need <= 1)

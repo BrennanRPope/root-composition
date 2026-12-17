@@ -50,14 +50,27 @@ jobs:
           fi
           if grep -q '[^[:space:]]' notes.md; then echo "Using CHANGELOG notes."; else echo "No CHANGELOG section; GitHub will write notes."; : > notes.md; fi
 
-      - name: Create the tag and publish the release
+      - uses: actions/setup-python@v6
+        if: steps.v.outputs.exists == 'false'
+        with:
+          python-version: "3.13"
+
+      # The download kit (docs/data-model): the whole model as JSON, a CSV per table, use counts and the loaders.
+      # Built only for a release or by hand (data-kit.yml), never on an ordinary push.
+      - name: Build the data kit
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          python -m pip install jsonschema
+          python tools/data_model.py --kit kit
+
+      - name: Create the tag and publish the release, with the data kit attached
         if: steps.v.outputs.exists == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
           V: ${{ steps.v.outputs.version }}
         run: |
           if [ -s notes.md ]; then
-            gh release create "v$V" --target "$GITHUB_SHA" --title "v$V" --notes-file notes.md
+            gh release create "v$V" --target "$GITHUB_SHA" --title "v$V" --notes-file notes.md kit/*
           else
-            gh release create "v$V" --target "$GITHUB_SHA" --title "v$V" --generate-notes
+            gh release create "v$V" --target "$GITHUB_SHA" --title "v$V" --generate-notes kit/*
           fi

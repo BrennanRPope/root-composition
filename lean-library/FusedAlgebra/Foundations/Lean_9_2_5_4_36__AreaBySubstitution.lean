@@ -221,8 +221,10 @@ theorem substitution_near (hab : a ≤ b) (hga : g a ≤ g b) (hL : 0 ≤ L)
     Standard terms: change of variables (mathematics), reparametrization (geometry, graphics: a curve traced at
     another speed), pullback of a 1-form (differential geometry), u-substitution (calculus teaching).
 
-    Related: yield equal area by power substitution (page 9.2.5.4.28) does the same for the map u ↦ u^q with
-    Γ-type heights; a candidate to merge into this move as a named setting at the next review.
+    Settings: f and g fraction maps with the bounds above (this theorem); rising-times-falling heights with the map
+    u ↦ u^q (`GammaTForm.yield_equal_area_by_substitution_of_rising_falling_power_map`, page 9.2.5.4.28), and Γ's
+    height there (`GammaTForm.yield_equal_area_by_substitution_of_gamma_height`). Merged Brennan, Dec 14, 2026: "As long as they're maintaining their single responsibility", "Just having different parameters".
+    Was (for the power-map setting): yield equal area by power substitution.
 
     Example: `angle_area_keeps_by_turning` (g a turn of the plane). -/
 theorem yield_equal_area_by_substitution (hab : a ≤ b) (hga : g a ≤ g b) (hL : 0 ≤ L) (hLh : 0 ≤ Lh) (hB : 0 ≤ B)

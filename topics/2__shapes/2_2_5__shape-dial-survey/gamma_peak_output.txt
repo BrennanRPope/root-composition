@@ -1,0 +1,5 @@
+P1 identity: largest relative error 1.8e-13 over p in 4..1000, a = p, p - 1/2, p - 1 and 11 s
+P2 kernel: k(t) vs its partial fractions at t = 0.1, 1, 10: 0.083319447750 / 0.083319447750, 0.081976706869 / 0.081976706869, 0.040004540199 / 0.040004540199
+P3 first area  mu(q) - Re mu(a+is): smallest seen 8.342e-08 (proved >= 0 pointwise)
+P4 second area Re mu(1+is):          smallest seen 8.333e-08 (proved >= 0 by Polya)
+   convexity margin 1 - 1/(2 pi^2) = 0.9493

@@ -52,8 +52,8 @@ axes; histories with the same number of kicks but different axes and order cance
 
 ## Does it open a lead?
 
-**Yes.** Superposition no longer has to be added to the operation from outside; it is there in the lift, and the operation then gives quantum's
-pairs-only interference, not the all-orders kind ruled out by experiment. The two remaining outside pieces are the square (Born
+**Yes.** Superposition no longer has to be added to the operation from outside; it is there in the lift. Given the square rule (still an outside piece, below), interference is quantum's
+pairs-only kind, not the all-orders kind ruled out by experiment. The two remaining outside pieces are the square (Born
 rule) and when histories count as indistinguishable. The natural next test is the first: whether the half-turn reading of
 `../4_4_2_5__quantum/` Q6 forces the square, rather than some other power, from the axioms alone.
 

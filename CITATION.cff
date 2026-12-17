@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Root Composition Theory"
 type: software
-version: 0.11.0
+version: 0.12.0
 doi: 10.5281/zenodo.24539304
 authors:
   - family-names: Pope
@@ -16,7 +16,7 @@ abstract: >-
   product term. The repository gathers proofs, numerical checks, figures and
   write-ups across counting, primes, probability, relativity, gravity,
   electromagnetism and topology, with a shared machine-checked library of
-  over 4,000 theorems in core Lean 4. Code is under Apache-2.0; write-ups,
+  several thousand statements in core Lean 4, most of them short identities. Code is under Apache-2.0; write-ups,
   notes, pages, figures and generated data are under CC-BY-4.0.
 keywords:
   - composition laws

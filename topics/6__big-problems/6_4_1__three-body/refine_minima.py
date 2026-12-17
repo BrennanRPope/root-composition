@@ -5,9 +5,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import numpy as np
 from multiprocessing import Pool
 from scipy.ndimage import minimum_filter
-from tbpy import refine
+from tbpy import refine, load_landscape
 
-L = np.load(os.path.join(HERE, "landscape.npz"))
+L = load_landscape()
 def minima(F, thr):
     G = np.where(np.isfinite(F), F, 9); m = (G == minimum_filter(G, size=7)) & (G < thr)
     return list(zip(*np.nonzero(m)))

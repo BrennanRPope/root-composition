@@ -1,0 +1,28 @@
+field	structure	file	novelty	importance	importance-why	meaning
+Aff.slope	Aff	lean-library/FusedAlgebra/Foundations/Lean_0_7__SlopeIntercept.lean	known	0		A line's slope m in y = mx + b; for the element a on dial k it is the lift 1 + k·a. Was the move stretch (Dec 14, 2026: "Make it a field").
+Aff.b	Aff	lean-library/FusedAlgebra/Foundations/Lean_0_7__SlopeIntercept.lean	known	0		A line's intercept b in y = mx + b; for the element a it is a itself.
+Bracket.lo	Bracket	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4__Limits.lean	known	1		The lower ends of a run of fractions that pins a number, rising step by step.
+Bracket.hi	Bracket	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4__Limits.lean	known	1		The upper ends of the same run, falling step by step.
+Bracket.narrows	Bracket	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4__Limits.lean	known	1		The gap between the ends gets below any fraction: a number with no real numbers underneath.
+NumberCurve.approx	NumberCurve	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_16__NumberCurves.lean	known	1		Fraction-valued curves that approach the curve, one per step.
+NumberCurve.slope	NumberCurve	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_16__NumberCurves.lean	known	1		A bound on how fast every approximating curve can change.
+NumberCurve.gap	NumberCurve	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_16__NumberCurves.lean	known	1		How far step k may sit from later steps; it halves each step.
+NumberCurve.close	NumberCurve	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_16__NumberCurves.lean	known	1		Later steps stay within the gap of earlier ones at every point.
+OutwardAreas.area	OutwardAreas	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_17__ToInfinity.lean	known	1		The area out to each end 0, 1, 2, ..., each a number.
+OutwardAreas.tail	OutwardAreas	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_17__ToInfinity.lean	known	1		A fraction bounding everything past end j, shrinking below any fraction.
+OutwardAreas.settle	OutwardAreas	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_17__ToInfinity.lean	known	1		Areas further out stay within the tail of earlier ones: the area to infinity carries its own error bound.
+BoxHeights.height	BoxHeights	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_26__BoxAreas.lean	known	1		The heights of a curve, each a number.
+BoxHeights.floor	BoxHeights	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_26__BoxAreas.lean	known	1		A fraction at or below the curve on each box.
+BoxHeights.ceiling	BoxHeights	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_26__BoxAreas.lean	known	1		A fraction at or above the curve on each box.
+BoxHeights.closes	BoxHeights	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_26__BoxAreas.lean	known	1		Upper and lower box sums come within any fraction of each other.
+RisingFalling.rising	RisingFalling	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_26__BoxAreas.lean	known	1		A curve that never falls.
+RisingFalling.falling	RisingFalling	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_26__BoxAreas.lean	known	1		A curve that never rises.
+RisingFalling.height_at_most_corner	RisingFalling	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_26__BoxAreas.lean	known	1		The corner height: their product stays under the box corner. Replaced the move yield rising falling area at most corner box (Dec 14, 2026).
+ByPartsCurves.rising	ByPartsCurves	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_34__GammaStepOfNumber.lean	known	1		The rising curve of a by-parts step; its rate and drop come with it.
+ByPartsCurves.falling	ByPartsCurves	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_34__GammaStepOfNumber.lean	known	1		The falling curve of a by-parts step; its rate and drop come with it.
+WellOrderedSizes.le	WellOrderedSizes	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_16__GolfDyadicDial.lean	known	1		At most, between two sizes.
+WellOrderedSizes.lt	WellOrderedSizes	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_16__GolfDyadicDial.lean	known	1		Strictly below, between two sizes.
+WellOrderedSizes.wf	WellOrderedSizes	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_16__GolfDyadicDial.lean	known	1		No endless strictly falling run of sizes. Open question to Brennan whether descent should read this field.
+SupportProfile.exactCount	SupportProfile	lean-library/FusedAlgebra/Topics/Lean_1_4_5_1__SupportCountGap.lean	reframing	1		For each size m, how many elements need exactly one given group of m atoms; summed over the cube layers it counts what k atoms hold.
+Piece.patch	Piece	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__LevelSets.lean	known	0		Where one piece of the sheaf pattern lives: a yes-or-no test for each point (the open set of a sheaf, here any finite patch).
+Piece.localSection	Piece	lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__LevelSets.lean	known	0		What one piece says on its patch: the local section of a sheaf, read only where the patch says yes.

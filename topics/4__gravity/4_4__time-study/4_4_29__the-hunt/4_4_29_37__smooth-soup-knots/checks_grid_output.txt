@@ -1,0 +1,19 @@
+K1 spacing is dilation: stretch x2, twist x1/2 when the spacing doubles: PASS  ratios 2.000000000000, 0.500000000000
+
+   spacing   steps   energy   core radius   charge
+    0.2000    1200    278.7         1.212   -0.992
+    0.1600    1200    279.1         1.208   -0.995
+    0.1333    1200    279.4         1.210   -0.997
+    0.1000    1900    279.6         1.208   -0.998
+    0.1000    1600    279.6         1.217   -0.998
+    0.0800    1200    279.7         1.201   -0.999
+K2 the knot keeps one size as the grid refines: PASS  core radius 1.201 to 1.217, spread 1.32%
+K3 the energy settles: each refinement changes it less: PASS  energies [278.7, 279.1, 279.4, 279.6, 279.7], changes [0.4, 0.3, 0.2, 0.1]
+
+   without the twist cost (k4 = 0):
+   spacing 0.2000: core radius 0.000, charge -0.000 after 600 steps
+   spacing 0.1333: core radius 0.000, charge -0.000 after 600 steps
+   spacing 0.1000: core radius 0.116, charge -0.019 after 400 steps
+K4 with no twist cost the knot shrinks to the grain and unwinds on every grid: PASS  core under two cells, charge near 0
+
+4 of 4 checks pass

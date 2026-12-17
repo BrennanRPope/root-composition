@@ -13,7 +13,7 @@ Guide for reviewers and agents:
 
 ## Start here
 
-- [CLAIMS.md](docs/CLAIMS.md): the core claims, one sentence each: five headline theorems first, then every row grouped by tree branch, strongest first, plus the tree from the operation
+- [CLAIMS.md](docs/CLAIMS.md): the core claims, one sentence each: the headline theorems first, then every row grouped by tree branch, strongest first, plus the tree from the operation
 - [claims.csv](docs/claims.csv): the full table as CSV, UTF-8 (id, branch, rung, write-up, headline, claim, evidence, novelty, kind, page, lean, checks, depends, sources, proved, promote)
 - [headlines.csv](docs/headlines.csv): the headline theorems only, generated from claims.csv
 - [README.md](README.md): the idea, from y = mx + b, and where it sits in known mathematics

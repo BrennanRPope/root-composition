@@ -1,0 +1,9 @@
+1. Centre B(1+is, a) from the shift and whole-number Beta values; error vs the bound s*a/(n-1)*|...|
+   35 points (a 1.05 to 20, s 0.1 to 100): true error / bound at most 0.9953 (must be <= 1); disc misses 0 at every point
+2. Binet from Robbins steps summed: f as an area, and the sum vs log Gamma minus Stirling (comparison only)
+   z = 3.0  |f - area| = 6.5e-32  |sum - reference| = 2.6e-31
+   z = (1.0 + 2.0j)  |f - area| = 9.1e-32  |sum - reference| = 2.1e-31
+   z = (0.5 + 7.0j)  |f - area| = 2.3e-31  |sum - reference| = 1.0e-30
+   z = (4.0 + 0.3j)  |f - area| = 1.4e-31  |sum - reference| = 6.5e-31
+3. Miss: B1 term by term in that sum (q 0.01 to 1000, s 0 to 10^4, first 300 terms)
+   negative terms at 491 of 3550 points, all with q from 3.56 up; worst term -0.00466 at (q, s, k) = (1000.0, 2.72, 0)

@@ -1,0 +1,525 @@
+id	name	importance	importance-why	backs
+K001	2 ↑ⁿ 2 = 4	1		
+K002	Absorption identity	1		
+K003	Affine maps commute iff (commutator is a translation)	0		C06
+K004	Affine group composition (ax + b group)	0		C05
+K005	Alternating series bounds (Gregory–Leibniz series)	1		
+K006	Angle addition formulas	1		
+K007	Bernoulli's inequality	2	Base 2 (part of the claim tying fraction-valued turns and boosts to frame changes in relativity)	C123
+K008	Bianchi identity (lattice, one tetrahedron)	2	Base 2 (grouping read as lattice curvature, tying the operation to gauge theory)	C132
+K009	Binomial square (Euclid II.4)	1		
+K010	Binomial theorem	1		
+K011	Biquaternions have zero divisors	2	Base 2 (one step of the doubling ladder that ties the operation to the Cayley-Dickson algebras)	C124
+K012	Bondi k-calculus (Doppler factors multiply)	1		C140
+K013	Brahmagupta–Fibonacci identity	2	Base 2 (the operation's moves pick the complex, dual or split number system)	C115 C135
+K014	Cantor's theorem	1		
+K015	Cassini's identity	1		
+K016	Cauchy condensation test	1		
+K017	Cayley–Dickson doubling loses commutativity then associativity	2	Base 2 (one step of the doubling ladder that ties the operation to the Cayley-Dickson algebras)	C124
+K018	Cayley–Hamilton (3×3)	1		
+K019	Centralizer of i in the quaternions is ℂ	2	Base 2 (readings onto one cell separate complex pairs from quaternion pairs)	C137
+K020	Circle composition lift (Jacobson)	0		C02
+K021	Classification of planar number systems	2	Base 2 (the operation's moves pick the complex, dual or split number system)	C115
+K022	e as a limit of (1+1/n)^n	2	Base 2 (part of the claim tying fraction-valued turns and boosts to frame changes in relativity)	C123
+K023	Consecutive integers are coprime	2	Base 2 (the shift carries the operation's whole cost in prime exponents)	C141
+K024	Constant-force competing-risks split (actuarial)	1		
+K025	Continued-fraction comparison rule	1		C142
+K026	Convergence of Σ 1/n² (bound 2)	1		
+K027	Degen eight-square identity	2	Base 2 (one step of the doubling ladder that ties the operation to the Cayley-Dickson algebras)	C124
+K028	Density of rational Lorentz boosts	2	Base 2 (part of the claim tying fraction-valued turns and boosts to frame changes in relativity)	C123
+K029	det(I + tM) principal-minor expansion (3×3)	1		
+K030	Divergence of the harmonic series (Oresme)	1		
+K031	Double-angle formula	1		
+K032	e < 3	1		
+K033	Einstein velocity addition	2	Base 2 (part of the claim tying fraction-valued turns and boosts to frame changes in relativity)	C10 C11 C114 C123
+K034	Pythagorean triples (Euclid's formula)	1		
+K035	Euler's arctangent formula	1		
+K036	Euler's identity	1		
+K037	Finite continued fraction of a rational (Euclid's algorithm)	1		C142
+K038	Fisher equation	1		
+K039	Flexible identity (octonions, sedenions)	2	Base 2 (one step of the doubling ladder that ties the operation to the Cayley-Dickson algebras)	C124
+K040	Leibniz product rule	2	Base 2 (the discrete product rule's corner term is the dial's k·ab term, joining finite calculus and the operation)	C33
+K041	Geometric product ab = a·b + a∧b (Clifford)	2	Base 2 (the operation's moves pick the complex, dual or split number system)	C115
+K042	Geometric series	1		
+K043	Gullstrand's equation	1		
+K044	Hermann's formula	1		
+K045	Hirota two-soliton phase factor	1		
+K046	Hopf map is U(1)-invariant	2	Base 2 (the operation's unit shell closes into the Hopf fibration)	C131
+K047	Hutton's formula	1		
+K048	Inclusion–exclusion	1		C21
+K049	Irrationality of √2	2	Base 2 (part of the claim tying fraction-valued turns and boosts to frame changes in relativity)	C123 C72
+K050	Irrationality of √3	2	Base 2 (part of the claim tying fraction-valued turns and boosts to frame changes in relativity)	C123
+K051	Jacobi identity (cross product)	2	Base 2 (Jacobi gap pins the cross product as the only rotation-kept table)	C130
+K052	Quasi-regular elements (Perlis–Jacobson)	0		C04
+K053	Jordan identity (octonions)	2	Base 2 (the symmetric operation is the Jordan product through the lift)	C125
+K054	Julia Robinson: addition definable from multiplication and successor	1		
+K055	Kernel of a connected graph Laplacian is the constants	2	Base 2 (every connected cluster of grains keeps exactly one ghost)	C139
+K056	Law of cosines	2	Base 2 (the law of cosines as the half turn ties spin-network chances to geometry; claim C44)	C44
+K057	Laws of exponents	1		
+K058	Lorentz boosts keep the interval	2	Base 2 (part of the claim tying fraction-valued turns and boosts to frame changes in relativity)	C123
+K059	Machin's formula	1		
+K060	Monotonicity of (1+1/n)^n	1		
+K061	Niven's theorem (special cases)	2	Base 2 (part of the claim tying fraction-valued turns and boosts to frame changes in relativity)	C123
+K062	Octonions are alternative	2	Base 2 (one step of the doubling ladder that ties the operation to the Cayley-Dickson algebras)	C124
+K063	Octonions are not associative	2	Base 2 (octonion failure feeds the argument that the axioms pick complex values)	C116 C124 C82
+K064	Octonions do not embed in an associative algebra	1		C116
+K065	Pap generated semiring distributivity	0		
+K066	Parallel resistance formula	1		
+K067	Peano non-uniqueness (x' = 2√x)	1		
+K068	Philip Hall's theorem (Möbius function via chains)	1		
+K069	Product expansion over subsets	1		
+K070	Pythagorean theorem	1		
+K071	Rational parametrization of the circle	2	Base 2 (part of the claim tying fraction-valued turns and boosts to frame changes in relativity)	C123 C140
+K072	Rational parametrization of the hyperbola	2	Base 2 (part of the claim tying fraction-valued turns and boosts to frame changes in relativity)	C123
+K073	Resistor ladder gives Fibonacci ratios	1		
+K074	Restricted Euler invariant dynamics (Vieillefosse)	1		
+K075	Ring maps out of a product pick one factor	2	Base 2 (grains keep their own number systems side by side)	C138
+K076	Ring maps ℚ[u]/(f) → ℚ are rational roots of f	2	Base 2 (sizes multiplying ties the operation's levels to norm forms and their readings)	C135
+K077	Sedenions have zero divisors	2	Base 2 (one step of the doubling ladder that ties the operation to the Cayley-Dickson algebras)	C124
+K078	Sum of odd numbers is a square (Galileo's odd-number rule)	1		
+K079	Tangent addition formula	1		
+K080	Tangent of a sum of n angles	1		
+K081	Triple-angle formula	1		
+K082	Velocity-gradient invariants Q and R	1		
+K083	ℚ(√−w) ≅ ℚ(√−w′) iff w/w′ is a rational square	2	Base 2 (grains keep their own number systems side by side)	C138
+K084	Anharmonic (cross-ratio) group	1		
+K085	Cauchy determinant (3×3)	1		
+K086	Cayley–Hamilton	1		
+K087	Cyclotomic identity (low degree)	1		
+K088	det(I + tM) principal-minor expansion (3×3)	1		
+K089	Dirichlet eta–zeta relation (finite form)	1		
+K090	Doubling map is the binary shift	1		
+K091	Euler's binary product identity	1		
+K092	Fermat's little theorem	1		
+K093	Generalized binomial coefficient product formula	1		
+K094	Hoffman–Ihara letter product	1		
+K095	Jones–Wenzl recursion = Chebyshev U (Viennot heaps)	1		
+K096	Lattice gas–Ising correspondence	1		
+K097	Multinomial theorem	1		
+K098	Necklace identity	1		
+K099	q-integer addition rule	1		
+K100	q-integer power identity	1		
+K101	Quantum-statistics occupation fluctuation	1		
+K102	Semiconjugacy carries orbits	1		
+K103	Shift equivalence identity	1		
+K104	Tangent of a sum of n angles	1		
+K105	Ulam–von Neumann conjugacy (logistic map r = 4)	1		
+K106	Weyl commutation relation	1		
+K107	Cross-ratio invariance under Möbius maps	1		
+K108	Euler four-square identity	2	Base 2 (quaternion norms multiplying is the step that ties the four-part join to its lift; claim C135)	C135
+K109	Fock's projection (hydrogen on S³)	1		
+K110	Group law on the cuspidal cubic is additive	1		
+K111	Group law on the nodal cubic is multiplicative	1		
+K112	KP line-soliton dispersion relation	1		
+K113	Number of k-subsets is C(n, k)	1		
+K114	Affine charts cover projective space	1		
+K115	Taylor's theorem	1		
+K116	2×2 purity identity	1		
+K117	Carnot efficiencies compose	1		
+K118	CHSH inequality (Bell)	2	Base 2 (the local-hidden-variable bound marks a sharp edge between product tables and entanglement; claim C71)	C71
+K119	Descartes' theorem (total angular defect 4π)	1		
+K120	Determinant multiplicativity	2	Base 2 (local turns scale the table determinant, which separates entangled from product states; claim C98)	C98
+K121	Feynman checkerboard continuum limit	1		
+K122	Grouping (chain) rule for entropy	1		
+K123	Hardy's parameter count K_AB = K_A·K_B	1		
+K124	Heisenberg group commutator = symplectic area	1		
+K125	Ising decimation	1		
+K126	Kramers–Wannier duality	1		
+K127	MacWilliams identity (repetition code, n = 3)	1		
+K128	Mermin inequality	2	Base 2 (three-party local bound, the same sharp edge as CHSH; claim C71)	C71
+K129	Nishimori line	1		
+K130	Parseval identity (Pauli channel)	1		
+K131	Pauli channel eigenvalues multiply under composition	1		
+K132	Piling-up lemma	1		
+K133	Shoelace formula	1		
+K134	Singlet is not a product state	2	Base 2 (the singlet's nonzero determinant is the sharp edge where products stop; claim C72)	C72
+K135	Tsallis entropy violates Shannon's grouping axiom	1		
+K136	Tsallis pseudo-additivity	1		
+K137	Tsirelson's bound	2	Base 2 (the quantum ceiling 2 root 2 bounds how far the half turn can push CHSH; claim C72)	C72
+K138	ℂ ⊗ ℂ ≅ ℂ × ℂ (idempotent splitting)	2	Base 2 (two commuting quarter turns split into the split-complex idempotents, joining complex and split systems; claim C108)	C108
+K139	Geodetic precession 3/2	1		
+K140	Bondi k-calculus	2	Base 2 (the lift of a unit boost is Bondi's Doppler factor squared, tying the lift to relativity; claim C122)	C122
+K141	PPN γ from a scalar coupling	1		
+K142	Cosmological redshift composition	1		
+K143	Cross-ratio conformal invariance	1		
+K144	Derrick's theorem (virial balance)	1		
+K145	Einstein / Galileo velocity addition	2	Base 2 (Einstein and Galileo addition as two dial settings of one frame-change law; claim C122)	C122
+K146	Friedmann equation	1		
+K147	Gyroscope steady precession (Euler/Lagrange)	1		
+K148	Ignatowski / Lévy-Leblond relativity without light postulate	2	Base 2 (a frame-change group with isotropy is forced to be Lorentz or Galileo, the operation's dial; claim C122)	C122
+K149	Kerr circular-orbit period	1		
+K150	Kerr epicyclic frequencies	1		
+K151	Kerr horizon angular velocity	1		
+K152	Larmor precession	1		
+K153	Leapfrog/lattice d'Alembert	2	Base 2 (every fused pair of left and right movers solves the lattice wave rule, tying the operation to d'Alembert; claim C28)	C28
+K154	Lovelock / contracted Bianchi	1		
+K155	Møller's centre-of-mass shift / Møller radius	1		
+K156	Nordtvedt effect	1		
+K157	Photon sphere and shadow	1		
+K158	PPN light bending	1		C12
+K159	PPN perihelion formula	1		
+K160	Ptolemy's relation	1		
+K161	Quaternion centre is real (Frobenius-type)	2	Base 2 (a quaternion commuting with i and j is real, the sharp edge of the grouped non-commuting systems; claim C82)	C82
+K162	Raychaudhuri equation	1		
+K163	Relativistic acceleration transform	1		C32
+K164	Rodrigues rotation composition	1		
+K165	Schur's lemma (isotropic Einstein tensor)	1		
+K166	Schwarzschild g_tt·g_rr=−1, horizon r=2M	1		C12
+K167	Schwarzschild ISCO factor	1		
+K168	Schwarzschild isotropic form	1		
+K169	SU(2) Casimir	2	Base 2 (the SU(2) Casimir is the operation's self-composition at dial 2; claim C44)	C44
+K170	Thomas–Wigner rotation	1		C11
+K171	Weyl/Bach strut force	1		
+K172	Acyclic orientations of a cycle (Stanley)	1		
+K173	AM–GM	1		
+K174	Asymptotic freedom (one-loop b₀)	1		
+K175	Banks–Zaks fixed point	1		
+K176	Beraha numbers non-integer	1		
+K177	Born–Infeld field bound	1		
+K178	Carnot efficiency in series	1		
+K179	Carnot refrigerator COP	1		
+K180	Cauchy functional equation (knob images)	1		
+K181	Chromatic polynomial of the cycle	1		
+K182	Cole–Hopf transform	1		
+K183	Redshift power	1		
+K184	Current conservation from antisymmetry	1		
+K185	Curzon–Ahlborn efficiency	1		C18
+K186	d'Alembert solution / parallelogram rule	1		
+K187	Determinantal point process hole probability	1		
+K188	Diamond-lattice golden fixed point	1		
+K189	Diamond-lattice Potts RG fixed points (Chang–Roeder–Shrock)	1		
+K190	Discrete Stokes theorem	1		
+K191	DPP variance / Fano factor	1		
+K192	Equipartition	1		
+K193	Exponential quintessence fixed point (Copeland–Liddle–Wands)	1		
+K194	Fermi–Dirac / Bose–Einstein grand partition	1		
+K195	Harmonic functions as real parts of analytic f	1		
+K196	Heat equation explicit-step limit	1		
+K197	Hess's law	1		
+K198	Higgs (Mexican hat) mass	1		
+K199	Ising ring partition function	1		
+K200	Jarzynski equality (composition)	1		
+K201	Lee–Yang for two ferromagnetic spins	1		
+K202	Lorentz invariants of EM field	1		
+K203	Low-dissipation max-power efficiency (Esposito; Schmiedl–Seifert)	1		
+K204	Magnetism from boosted electric field	1		
+K205	Pagels–Tomboulis exponent map	1		
+K206	Partition function multiplicativity	1		
+K207	Pauling residual entropy of ice	1		
+K208	q-logarithm product law	1		
+K209	Radiation shields	1		
+K210	Relativistic Doppler composition	2	Base 2 (ties relativistic Doppler composition to the circle operation, so boosts compose as one move)	C16
+K211	Rényi additivity	1		
+K212	Spinor sign flip (2π rotation = −1)	1		
+K213	Third law / unattainability of T=0	1		
+K214	Vieta's formulas	1		
+K215	Wave equation Lorentz (not Galilean) invariance	2	Base 2 (the dial value c²q = −1 is exactly where the wave equation keeps its form, picking Lorentz over Galilean)	C16
+K216	Yukawa effective dimension	1		
+K217	Cole–Hopf corner defect	1		
+K218	Dyadic model energy conservation	1		
+K219	Eisenstein integers Euclidean / Bézout	1		
+K220	Eisenstein's criterion (Φ₇ irreducible)	1		
+K221	Euclid's lemma	1		
+K222	Euler's lemma (cubes in Z[√−3])	1		
+K223	Euler's totient (wheel counts)	1		
+K224	Fermat's Last Theorem n=3 (Euler)	1		
+K225	Fermat's Last Theorem n=4 (Fermat descent)	1		
+K226	Fermionic primon gas	1		
+K227	FLT n=3 first case	1		
+K228	Reduction of FLT to prime exponents	1		
+K229	Frey curve invariants	1		
+K230	Frey curve semistability	1		
+K231	Gauss–Bonnet	1		
+K232	Gram's law / Rosser's rule / Turing's method (counting step)	1		
+K233	Ihara zeta / Ramanujan graph criterion	1		
+K234	Laguerre inequality (quadratic case)	1		
+K235	Minimal model criterion (v(c₄) = 0)	1		
+K236	Non-unique factorization in Z[√−5] (Lamé gap)	1		
+K237	Point count over F_{p²} via Frobenius	1		
+K238	Rolle's theorem (zero counting)	1		
+K239	Selberg λ ≥ 1/4 completion	1		
+K240	Shell-model helicity conservation	1		
+K241	Sophie Germain auxiliary prime (p=5)	1		
+K242	Split multiplicative reduction criterion	1		
+K243	Split multiplicative reduction of the Frey curve	1		
+K244	Structure of n-torsion (finite abelian group)	1		
+K245	SU(2) Casimir ratio	1		
+K246	Sum of two cubes factorization	1		
+K247	Torsion structure lemma	1		
+K248	Weil/Hasse point count	1		
+K249	Ad-invariance of Killing-type form	1		
+K250	AKS binomial primality identity	1		
+K251	Alexander polynomial of T(2,n)	1		
+K252	Bayes' rule (odds form)	1		
+K253	Binomial distribution	1		
+K254	Boolean absorption laws	1		
+K255	BSC cascade	1		
+K256	Campbell's exponential coding cost	1		
+K257	Categorical product in partial maps	1		
+K258	Cayley map (tan addition)	1		
+K259	Cayley transform	1		
+K260	Chebyshev composition	1		
+K261	Chebyshev–Joukowski identity	1		
+K262	Clifford periodicity (count)	1		
+K263	Conway rational tangles	1		
+K264	Cumulant additivity / CLT shape scaling	1		
+K265	Data processing inequality (BEC, BSC)	1		
+K266	De Morgan (Hamacher t-norm/conorm)	1		
+K267	De Morgan's law	1		
+K268	Derangement formula (inclusion–exclusion)	1		
+K269	det(I+kA) expansion (char. poly)	1		
+K270	Euler characteristic multiplicativity	1		
+K271	Euler product for ζ	1		
+K272	Every complex number has a square root	1		
+K273	Exponential formula / Bell numbers	1		
+K274	Fatou coordinate (parabolic flow)	1		
+K275	Fourier convolution theorem (on the operation's group)	2	Base 2 (characters of the operation turn its combination into a product, tying Fourier analysis to the dial)	C109
+K276	Freshman's dream (Frobenius mod p)	1		
+K277	Frobenius theorem (real division algebras, count)	1		
+K278	FTC and power rule (textbook examples)	1		
+K279	Fundamental theorem of calculus (discrete)	1		
+K280	Hamming codes are perfect	1		
+K281	Hedge / multiplicative weights regret bound	1		
+K282	Higham's θ_n / γ_n bound (Lemma 3.1)	1		
+K283	Hopf invariant one (Adams–Atiyah 2-adic step)	2	Base 2 (commuting circle powers force 2^n divides 3^n minus 1, so a topology number n in 1, 2, 4 comes out of the operation)	
+K284	Horner's scheme	1		
+K285	Hyperbolic half-plane dilation isometry	1		
+K286	Inclusion–exclusion on finite differences	1		
+K287	Independence polynomial of disjoint union / join	1		
+K288	Independence: E[f(X)g(Y)] = Ef·Eg	1		
+K289	Jones polynomial at t=±1	1		
+K290	Jones polynomial of trefoil / figure-eight / Hopf link	1		
+K291	Kauffman bracket of a kink	1		
+K292	Kelly criterion	1		
+K293	Knot polynomials multiplicative under connected sum	1		
+K294	Kraft equality for full binary trees	1		
+K295	Kraft inequality (product of codes)	1		
+K296	Kummer's theorem	1		
+K297	Legendre sieve (Möbius inclusion–exclusion)	1		
+K298	Logistic map r=4 conjugate to T₂	1		
+K299	Lucas's theorem	1		
+K300	Matrix determinant lemma	1		
+K301	Möbius (Ungar) gyroaddition, collinear	1		
+K302	Neumann series	1		
+K303	Newton reciprocal iteration	1		
+K304	Newton's forward difference formula	1		
+K305	Owen multilinear extension	1		
+K306	Poincaré–Klein disc map	1		
+K307	Points on a circle over F_p	1		
+K308	Real zeros of Chebyshev polynomials	1		
+K309	Resolvent identity	1		
+K310	Russell's paradox (diagonal argument)	1		
+K311	Series–parallel reliability / Potts bonds	1		
+K312	Shannon additivity	1		
+K313	Shannon one-time pad	1		
+K314	Shapley value (2 and 3 players) and efficiency	1		
+K315	Sign balance of permutations	1		
+K316	Sterbenz lemma (window)	1		
+K317	Stirling numbers of the first kind	1		
+K318	Strong data processing (BSC)	1		
+K319	Sugeno λ-measure	1		
+K320	Tangent double-angle (stereographic→gnomonic)	1		
+K321	Two-channel cascade determinant	1		
+K322	U_q(sl₂) relations	1		
+K323	Von Neumann stability (explicit heat scheme)	1		C34
+K324	Weierstrass product bound	1		
+K325	Wheatstone bridge reduction	1		
+K326	Wilson's theorem	1		
+K327	Chinese remainder theorem	1		
+K328	Euler's theorem	1		
+K329	Euler's theorem (by loops)	1		
+K330	Fermat's little theorem (by necklaces)	1		
+K331	Bézout's identity (by the least)	1		
+K332	Cantor's theorem (by the flip)	1		
+K333	Russell's paradox (by the flip)	1		
+K334	Pigeonhole principle	1		
+K335	Halting problem	1		
+K336	Yor's formula (stochastic exponential)	1		
+K337	AM–HM / power mean	1		
+K338	Beddington–DeAngelis / Crowley–Martin functional responses	1		
+K339	Beverton–Holt composition	1		
+K340	Bliss independence	1		
+K341	Dalton's law	1		
+K342	Eigen error threshold	1		
+K343	Gordon growth model	1		
+K344	Haldane map function	1		
+K345	Michaelis–Menten = Herrnstein hyperbola	1		
+K346	Horeau duplication	1		
+K347	Hückel 4n+2 / Möbius 4n rules	1		
+K348	Hückel spectra (benzene, cyclobutadiene, Möbius)	1		
+K349	Kosambi map function	1		
+K350	Luther's rule (electrochemistry)	1		
+K351	Mayer cluster expansion (three pairs)	1		
+K352	Mediant inequality	1		
+K353	MWC binding polynomial	1		
+K354	Rescorla–Wagner learning rule	1		
+K355	Schild / Paton–Rang dose ratio	2	Base 2 (unifies: same-site dose ratios adding and separate-site ratios multiplying are one dial of the operation, at 0 and 1)	
+K356	van der Waals critical compressibility	1		
+K357	Von Bertalanffy growth / allometry	1		
+K358	Zimm–Bragg helix–coil model	1		
+K359	Argument principle	1		
+K360	Brouwer fixed point theorem (2D)	1		
+K361	Catalan's identity	1		
+K362	Cauchy–Schwarz inequality	1		
+K363	Convex hull property (Bézier curves)	1		
+K364	De Casteljau's algorithm	1		
+K365	Discriminant criterion (quadratic)	1		
+K366	Elliptic divisibility recurrence for Lucas sequences	1		
+K367	Euler characteristic of a connected sum	1		
+K368	Euler characteristic of a product	1		
+K369	Fundamental theorem of algebra	1		
+K370	Gauss–Lucas theorem	1		
+K371	Homotopy invariance of the winding number	1		
+K372	Infinite descent	1		
+K373	Intermediate value theorem (discrete)	1		
+K374	Jacobson radical characterisation	1		
+K375	Jensen's inequality	1		
+K376	Kummer's relation	1		
+K377	Lagrange's identity	1		
+K378	Lucas sequence addition formula	1		
+K379	Lucas sequence U(1,-1) is Fibonacci	1		
+K380	Lucas sequences at Q = 1 are Chebyshev polynomials	1		
+K381	Odd numbers make squares	1		
+K382	Rouché's theorem	1		
+K383	Support function of a Minkowski sum	1		
+K384	Tate normal form (5-torsion)	1		
+K385	Triangle inequality	1		
+K386	Vajda's identity	1		
+K387	Winding number of a product	1		
+K388	Winding number of zᵐ ∘ γ	1		
+K389	(1 + 1/n)ⁿ is increasing	1		
+K390	Additivity of cumulants	1		
+K391	AKS primality criterion	1		
+K392	Alternating subset sum vanishes	1		
+K393	AM–HM inequality (two points)	1		
+K394	Bayes' theorem (odds form)	1		
+K395	Bienaymé formula	1		
+K396	Characteristic polynomial of 2×2 and 3×3 matrices	1		
+K397	Chebyshev's sum inequality (two points)	1		
+K398	Clebsch–Gordan decomposition (dimension count)	1		
+K399	Convergence of Σ 1/n²	1		
+K400	De Morgan's laws	1		
+K401	Eisenstein integers are Euclidean	1		
+K402	Euclid II.4	1		
+K403	Euler's cube lemma	1		
+K404	Exponential series for e	1		
+K405	Fermat's Last Theorem (n = 3)	1		
+K406	Fermat's Last Theorem (n = 4)	1		
+K407	Fermat's right triangle theorem	1		
+K408	Finite-difference identity Σ(-1)^k C(n,k)(c-k)^m	1		
+K409	First supplement to quadratic reciprocity	1		
+K410	Freshman's dream	1		
+K411	Frey discriminant valuation	1		
+K412	Fréchet inequalities	1		
+K413	Fundamental theorem of calculus (discrete)	1		
+K414	Gaussian binomial at q = 1	1		
+K415	Genus of X₀(2)	1		
+K416	Gordon growth formula	1		
+K417	Gregory–Leibniz series	1		
+K418	Hopf invariant one theorem	1		
+K419	Julia Robinson's identity	1		
+K420	Legendre's formula (digit-sum form)	1		
+K421	Lifting-the-exponent lemma (p = 2)	1		
+K422	Machin's formula	1		
+K423	Machin-like formulas	1		
+K424	MacWilliams identity	1		
+K425	Minimal model criterion (v(c₄) = 0)	1		
+K426	Newton's forward difference formula	1		
+K427	Newton's identities	1		
+K428	Nilpotent elements are quasiregular	1		
+K429	Odd numbers make squares	1		
+K430	Pascal's rule	1		
+K431	Points of P² and P¹×P¹ over F_q	1		
+K432	Power mean inequality (two points)	1		
+K433	Prime divides middle binomial coefficients	1		
+K434	Restricted Euler invariant (Vieillefosse)	1		
+K435	Skewness and kurtosis of sums scale as 1/n	1		
+K436	Sum of binomial coefficients	1		
+K437	Tate curve discriminant	1		
+K438	Tate curve has split multiplicative reduction	1		
+K439	Tate curve invariants	1		
+K440	Tate curve invariants	1		
+K441	Wilson's theorem	1		
+K442	Euclid's theorem (infinitely many primes)	1		
+K443	Every N ≥ 2 has a prime factor	1		
+K444	Well-ordering principle (least element)	1		
+K445	AM–GM (n variables)	1		
+K446	Bernoulli's inequality	1		
+K447	Young's inequality	1		
+K448	Alternating series bounds (Leibniz's estimate)	1		
+K449	Weighted slope and lift as monoid homs	0		
+K450	Reverse triangle inequality	1		
+K451	e as a number (nested brackets)	1		
+K452	exp at a fraction (1 + x ≤ eˣ)	1		
+K453	log(1 + x) ≤ x at a fraction	1		
+K454	cos at a fraction (squeezed by its cuts)	1		
+K455	Sum and product of numbers (interval arithmetic)	1		
+K456	e · e and e · exp(−1) as numbers	1		
+K457	Numbers form a field-like ring under equality (laws of arithmetic)	1		
+K458	e = exp 1 (two builds of e agree)	1		
+K459	exp (a + b) = exp a · exp b (series product)	1		
+K460	exp x · exp (−x) = 1	1		
+K461	cos² + sin² = 1 (from the series)	1		
+K462	log y ≤ y − 1 and 1 − 1/y ≤ log y (every y > 0)	1		
+K463	π as one number (Machin brackets close)	1		
+K464	i² = −1 from the sign patterns of cos and sin	1		
+K465	Euler's formula e^(it) = cos t + i sin t	1		
+K466	cos and sin of a number (continuity of cos and sin)	1		
+K467	Gregory's sum is the angle of 1 + ix (arctan and the tangent half-angle formulas)	1		
+K468	cos (π/2) = 0 (π is the turning point of cos)	1		
+K469	Fundamental theorem of calculus (area under a curve)	1		
+K470	Integral is linear, keeps order and adds over adjacent intervals	1		
+K471	Area under e^(−t) from 0 to X is 1 − e^(−X)	1		
+K472	Area under e^(−t) from 0 to infinity is 1	1		
+K473	Gamma at whole numbers: Γ(n + 1) = n!	1		
+K474	Area under e^(−t) from 1 to 2	1		
+K475	Substitution check: ∫₀^X q u^(q−1) e^(−u^q) du = 1 − e^(−X^q)	1		
+K476	Γ(n + 1) = n!	1		
+K477	Gamma at fractions: Γ(s + 1) = s · Γ(s)	1		
+K478	Gamma at fractions depends only on the fraction: Γ(kp/kq) = Γ(p/q)	1		
+K479	Powers at fractions: t^(p/q) and its rules	1		
+K480	Negative powers: one over a number and t^(−p/q)	1		
+K481	Box areas: the area under number heights	1		
+K482	Number curves and box areas agree	1		
+K483	Gamma's t-form on [α, β] by power substitution	1		
+K484	Gamma at fractions as Euler's integral: Γ(s) = ∫₀^∞ t^(s−1) e^(−t) dt	1		
+K485	No halving dial of power sets on well-ordered sizes	1		C20
+K486	e to a number and t to a number: e^(X+Y) = e^X·e^Y, t^(s+r) = t^s·t^r	1		
+K487	log as the area under 1/x: area log = series log, log(xy) = log x + log y	1		
+K488	e^(log t) = t	1		
+K489	Γ(s) as an integral for every number s	1		
+K490	Γ(s + 1) = s·Γ(s) for every number s	1		
+K491	Area under 1/(1 + s²) is Gregory's sum (arctan as an integral)	1		
+K492	Area under 1/(1 + s²) from 0 to 1 is π/4 (Machin's identity as areas)	1		
+K493	Area under A·e^(−x²) is half the square of A; each row along y = x·s is e^(−x²)·A(x)	1		
+K494	Bell area squared between (1 − e^(−R²))·π/4 and π/4 (Fubini on the wedge)	1		
+K495	Γ(1/2)² = π (Gaussian integral squared)	1		
+K496	Γ(1/2) = √π (and the q-th root of a number)	1		
+K497	Count gap for sets built over atoms	1		
+K498	Casts ℕ → ℤ → ℚ are ring maps	0		
+K499	Clearing denominators	0		
+K500	Stirling step (Robbins' bound on (n + ½)·log(1 + 1/n))	1		
+K501	Tropical integers form a commutative semiring	1		
+K502	The operation in tropical numbers is min(A, B, K + A + B)	1		
+K503	No absorbing element in tropical numbers	1		
+K504	Valuation of a composite is at least the tropical composite (tropicalization)	1		
+K505	Strict triangle inequality for a valuation	1		
+K506	Stirling's formula with Robbins' remainder	1		
+K507	Stirling's constant from Wallis ratios	1		
+K508	Wallis' squeeze through Γ at half steps and Stirling's constant	1		
+K509	Wallis' integrals	1		
+K510	Saint-Venant compatibility	1		
+K511	Lattice energy scaling with grid spacing (Derrick dilation on a grid)	1		
+K512	Tate curve invariant differential	1		
+K513	Invariant derivative commutes with translation	1		
+K514	Formal logarithm of the multiplicative group is unique	1		
+K515	Saddle estimate of the Beta function B(1 + is, a) is at most its size	1		
+K516	Stretch of the steepest path of the Beta integrand B(1 + is, a) is at most 1 on the back leg and at most the real path's on the forward leg	1		
+K517	Unique factorisation in the whole-number dial holds exactly at k ≤ 2	1		
+K518	Fermat quotient composes on dial p	1		
+K519	The whole-number dial is addition mod k	1		
+K520	Glued restriction gives back the original, and totals split by level sets	1		
+K521	Verlet keeps the step	1		
+K522	Newton's second law, unit mass: the pull is the second step	1		
+K523	Verlet is fair to frames	1		
+K524	Verlet has no time direction	1		

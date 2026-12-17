@@ -51,14 +51,6 @@ theorem mapv_id : ∀ l : List (Rat × Rat), mapv (fun x => x) l = l
   | [] => rfl
   | q :: l => by simp only [mapv, List.map] at *; rw [show (fun q : Rat × Rat => (q.1, q.2)) = id from rfl, List.map_id]
 
-/-- Which side of a line a height sits on: `above` means the line is at or under the height, `below` at or over it. -/
-inductive LineSide | above | below
-
-/-- `side.holds line y`: the height y is on that side of the line's height `line`. -/
-def LineSide.holds : LineSide → Rat → Rat → Prop
-  | .above, line, y => line ≤ y
-  | .below, line, y => y ≤ line
-
 /-- **yield weighted average on same side of line** (merges yield bound by hull and yield bound by line, Dec 13, 2026,
     Brennan: "Merge them").
     Plain words: if every point sits on the same side of a straight line, their weighted average sits on that side

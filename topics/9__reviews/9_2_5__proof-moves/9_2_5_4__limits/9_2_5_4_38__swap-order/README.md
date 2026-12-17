@@ -29,7 +29,7 @@ working. Parent: [9.2.5.4 Limits](../README.md). Lean:
 | Piece | Lean | What it is |
 |---|---|---|
 | Swap move | `yield_equal_iterated_areas_by_swapping_order` (candidate) | rows and columns pinned between one grid's cell sums have equal areas |
-| Monotone move | `yield_area_of_box_heights_monotone_in_heights` (candidate) | a curve never above another has no more area |
+| Monotone move | `yield_area_monotone_in_curve_of_box_heights` (candidate) | a curve never above another has no more area |
 | Columns | `col_area_equal_rule` | area under x·e^(−x²(1 + s²)) on [0, R] ≈ (1 − e^(−R²(1 + s²)))/(2(1 + s²)) |
 | Rows equal columns | `wedge_rows_equal_columns` | the wedge added by rows equals it added by columns |
 | Angle heights | `angle_box_area` | area under C·1/(1 + s²) on [0, 1] ≈ C times the angle area |
@@ -59,7 +59,7 @@ The monotone move is the box-heights version of yield area monotone in curve
 - **Known:** Fubini's theorem for Darboux integrals on a rectangle; the classical proof of ∫₀^∞ e^(−x²) dx = √π/2
   by the substitution y = x·s (Laplace's route, without polar coordinates). Mathlib: `MeasureTheory.integral_prod`,
   `intervalIntegral_intervalIntegral_swap`, `integral_gaussian`.
-- **Reframed (ours):** proved on brackets of fractions in core Lean with box sums, no real numbers and no measure
+- **Reframed (ours):** proved on brackets of fractions in core Lean with box sums, no real-number type and no measure
   theory. Not new math.
 
 ## Files

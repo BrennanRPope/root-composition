@@ -21,8 +21,8 @@ Builds on, and doesn't redo: [`bridge-survey/`](../../9__reviews/9_3_6__bridge-s
 ## The result first
 
 **The theory meets every one of these theories through the same few pieces of the operation, and in four places the meeting is the same
-mathematics, not a look-alike.** None of the big theories is *built on* the operation. But the operation's symmetry on a 10-sphere is the
-SO(10) of grand unification and of heterotic string models, its twist family is the Cartan–Schouten family behind torsion and
+mathematics, not a look-alike.** None of the big theories is *built on* the operation. If the operation's sphere version is put on a 10-sphere (a size chosen to fit, not derived), its rotations are the
+SO(10) of grand unification and of heterotic string models (as for any round 10-sphere), its twist family is the Cartan–Schouten family behind torsion and
 Englert's 11-dimensional supergravity solution, and its 3-sphere is the SU(2) of loop quantum gravity and spin foams.
 
 ![pb1](figures/pb1_bridge_map.png)
@@ -57,10 +57,10 @@ with an SU(4) bundle on the six hidden directions. They meet at SO(10) with matt
 248 splits as 45 + 15 + 60 + 64 + 64 under SO(10) × SU(4) (check B3). The 64 = 16 × 4 is where heterotic generations come from.
 C: one 16, plotted by hypercharge and charge. It is one generation plus a right-handed neutrino, with every anomaly cancelled (B2).*
 
-- **SO(10) grand unification: the same thing (B2, round 36).** The operation's symmetry on a 10-sphere *is* SO(10), and one hand of its
+- **SO(10) grand unification: the same thing (B2, round 36).** Put on a 10-sphere (a choice made to fit), the operation's sphere version has the rotations SO(10), and one hand of its
   spinor is exactly Q, u^c, d^c, L, e^c and ν^c with the measured hypercharges. sin²θ_W = 3/8 where SO(10) holds. This is
-  textbook SO(10) (Georgi 1975; Fritzsch and Minkowski 1975). What is ours is that it is the operation's own symmetry. The size of the
-  sphere is still chosen, not derived.
+  textbook SO(10) (Georgi 1975; Fritzsch and Minkowski 1975). Only the route through the sphere turn is ours, and the size of the
+  sphere is chosen, not derived.
 - **Heterotic string: the same group and the same 16, by another road (B3).** The heterotic string has E8 × E8 in ten spacetime
   dimensions. Curling up six of them with an SU(4) bundle leaves SO(10), and matter comes in 16s tagged by SU(4)'s 4 (Braun, He,
   Ovrut and Pantev, *A Heterotic Standard Model*, 2005). So string models and the operation land on *the same* SO(10) and *the same* 16.

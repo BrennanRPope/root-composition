@@ -7,10 +7,11 @@ Edge  : T -> U when U's compiled proof uses theorem T ("U needs T"). No hand ste
 Output: proof_uses.json and proof_uses_output.txt (family graph, body graph, cycles,
         layers, and a fair null: family labels shuffled within each Lean module).
 """
+import gzip
 import json, random, sys, pathlib, collections
 HERE = pathlib.Path(__file__).resolve().parent
 G = json.load(open(sys.argv[1]))
-EX = [json.loads(l) for l in open(sys.argv[2])]
+EX = [json.loads(l) for l in (gzip.open(sys.argv[2], 'rt') if sys.argv[2].endswith('.gz') else open(sys.argv[2]))]
 out_lines = []
 def say(*a):
     s = " ".join(str(x) for x in a); print(s); out_lines.append(s)

@@ -6,12 +6,142 @@ aren't every single change... I feel like we do need the finer granularity of a 
 rules and I kind of forget what rules I had... how they fixed certain things, and then I broke other things").
 
 [AXIOMS.md](AXIOMS.md) says what the axioms and core results are now; this page says how they got there.
-[CHANGELOG.md](../CHANGELOG.md) groups changes by release; any axiom change means the next release is a minor version.
+[CHANGELOG.md](../CHANGELOG.md) groups changes by release; axiom changes no longer raise the version by themselves. Since Dec 15, 2026 (Brennan: "Yes, work that way"): axiom changes go to main when they are ready, with no version change, and a release comes only when there is a result worth announcing, on Brennan's word.
 
 **Adding an entry.** Every change to the axioms or the core results (added, widened, flagged, unflagged, retired,
 swapped, renamed) gets an entry here in the same push as the change to AXIOMS.md, on top of the list. Fill in each line;
 write "none known yet" rather than leaving one out. Times are UTC. Anything not confirmed from the repo is marked
 *unconfirmed*. Results tested and not added are not entries: they live in AXIOMS.md sections 4 to 6.
+
+---
+
+### 2026-12-16 · narrowed in wording: core result C03 holds wherever k can be divided by
+
+- **What changed:** wording only; no axiom or core result was added, dropped or reflagged. C03 (section 2.1, "one
+  curved dial and one flat one, up to scale") now says the rescaling k·(a ∘ₖ b) = (k·a) ∘₁ (k·b) makes every nonzero
+  dial the same up to units *wherever k can be divided by*, and that over whole numbers it can't be undone: there
+  splitting into unsplittable pieces is unique only on dials 0, 1 and 2 (new page 7.4.5, Lean
+  `WholeNumberDial.every_irreducible_is_prime_on_dial_iff_le_two`, added to C03's Lean column). The same condition
+  was added to README's scope line and its "Said plainly" paragraph.
+- **Why:** Brennan, Dec 16, 2026: "Start on item 1", the first recommendation of the generalist review that morning
+  (a whole-number dial page and Lean file); the review's point was that the old sentence holds only where k is
+  invertible. The C03 and README wording came with that item in the coordinator's brief.
+- **What it fixed:** C03 no longer reads as true over the whole numbers, where it isn't (dial 4 has Hilbert's
+  441 = 9·49 = 21·21 and dial 1 has unique factorisation).
+- **What it broke or put at risk:** none known yet. The Lean behind C03 is unchanged; the new file adds theorems and
+  changes none. Pages that say "every dial is the same up to units" without the condition may still exist
+  (not swept).
+- **Pages and claims affected:** C03; README.md; AXIOMS.md 2.1; new page 7.4.5.
+- **Commit:** on branch `claude/project-thread-kztt7d` (the commit that adds page 7.4.5).
+
+---
+
+### 2026-12-16 · corrected: core result 2.10 is partly derived, not derived
+
+- **What changed:** wording only; no axiom or core result was added, dropped or reflagged. Core result 2.10 (two cells
+  combine as the tensor product, C120) now reads "partly derived: it follows from axioms 2b and 7a to 7c, two of which
+  (7b, 7c) are flagged readings". The Dec 15 entry below had made it "derived from the axioms, two of which (7b, 7c)
+  are flagged readings", which contradicts the definition the README uses (derived means no flagged axiom or unproven
+  piece in the chain). Also reworded: the half-turn lines in sections 2 and 3 (when a value's lift squares to −1, two
+  steps give −1 and four give 1, the sign pattern of a spin-½ half turn; reading it as spin is our interpretation) and
+  the Penrose spin-network line (the lift supplies the 2j+1 weights; the coefficients are the standard Racah ones).
+- **Why:** Brennan, Dec 15 to 16, 2026: "I just wanna make sure we're not over claiming anything", then "Fix all 51"
+  (the Dec 15 review's overclaim list, items 2, 8 and 33).
+- **What it fixed:** one definition of "derived" across the README and AXIOMS.md.
+- **What it broke or put at risk:** none known yet. The Lean is unchanged.
+- **Pages and claims affected:** docs/AXIOMS.md sections 2.10 and 3; README.md; C120's row already states the
+  axioms it rests on.
+- **Commit:** this push.
+
+### 2026-12-15 14:25 · corrected: wording left out of date by the axiom 6 and 7 split
+
+- **What changed:** wording only; no axiom or core result was added, dropped or reflagged. (1) Two cells combine as a
+  product (C120, core result 2.10) holds in Lean for any number of cells since Dec 8 (`ManyCells.multi_is_mix`); the
+  split's "three or more cells, not yet in Lean" and 2.10's "for two cells" and "partly derived" were out of date, and
+  2.10 now reads as derived from axioms 2b and 7a to 7c. (2) The tick result (C121) is from 2b, **2c** and 6: its proof
+  moves a frame's rest, which is its state of motion (`OwnZeroTick.tick_from_rest`); the split had said 2b and 6. (3)
+  "Pages that cite axiom 6 keep their meaning" was false: before Dec 15 "axiom 6" meant turns are multiplications (now
+  C119 and C121), since Dec 15 it means only "a pull is a meeting". AXIOMS.md now says so, and the claim sentences of
+  C82, C104, C112, C119, C120 and C121 name the old rule as "old axiom 6" or "old axiom 7". (4) AXIOMS.md section 4's
+  entry for axioms 6 and 7 now names the three flagged readings (6, 7b, 7c). The picture axiom67_parts.png shows 2c on
+  the tick and 2b and 7a under "meeting nothing changes nothing".
+- **Why:** Brennan, Dec 15, on a call: "is there anything that we've done so far that is not correct now that we have
+  the axioms written the way we do?"; a read-only check found these five, and he said "You can just put those fixes
+  right on main."
+- **What it fixed:** the axiom list no longer understates what is proved (any number of cells) or under-credits the
+  tick (2c), and older pages' "axiom 6" can't be read as proving that a pull is a meeting.
+- **What it broke or put at risk:** none known. About 30 older pages still say "axiom 6" in the old sense; they are
+  dated and kept as written, with AXIOMS.md's note saying how to read them.
+- **Pages and claims affected:** docs/AXIOMS.md (section 1's axioms 6 and 7, 2.10, section 4), docs/claims.csv (C82,
+  C104, C112, C119, C120, C121), docs/axioms/axiom67_parts.py and .png.
+- **Commit:** this push (no version change).
+
+### 2026-12-15 13:40 · split (accepted 13:41): axioms 6 and 7 become four single-purpose parts
+
+- **What changed:** axiom 6 keeps only the reading it was still flagged for: **6, a pull is a meeting** (the pull on a
+  cell is that cell meeting its neighbours). Axiom 7 becomes a chain of three: **7a, records are values** (a meeting's
+  record is a value the operation acts on, in the same set as a cell's), **7b, meetings group** and **7c, meetings
+  lose nothing** (different values leave different marks). What the old wording stated but is proved moves out of the
+  axioms to the core results it already was: turns are multiplications (C119, from 2b), a frame's tick is one of them
+  (C121, from 2b and 6), two cells combine as a product (C120, from 2b and 7a to 7c), values have fraction parts
+  (axiom 1's counts). *Status: accepted and on main, with no version change (his Dec 15 release rule); v0.13.0 waits
+  for a result worth announcing ("I don't want to release 13 until we have done something important").*
+- **Why:** Brennan, Dec 14, 2026, on a call: "for all axioms, I want them to be single responsibility and
+  composable"; for axiom 7, "if we ... have to loosen axiom seven ... we probably need to split it up into smaller,
+  more simple axioms." Dec 15: "We should draft axioms 6 and 7". The draft first merged 7b and 7c into one line,
+  meeting nothing changes nothing (J(a, e) = a, `OneJointZero.zero_meets_iff`). Asked which to keep, he answered:
+  "Think of axioms and single responsibility functions. We don't want to duplicate. Each should be single
+  responsibility and composable." Grouping and losing nothing are independent (Lean), so each is one job, and the one
+  line does both and only means them given 7a's one-zero rules; it stays as their corollary.
+- **Fixed:** the axioms now state only what is assumed: four short parts in place of two long entries that each mixed
+  a proved rule with an unproved one, and each result can cite only the parts it uses.
+- **Broke or put at risk:** none known yet. Each result the old wording gave still follows from the named parts
+  (C82, C98, C113, C119, C120, C121). Three or more cells in a product stay checked by numbers only, not Lean, as
+  before. No Lean change.
+- **Pages and claims affected:** docs/AXIOMS.md section 1 (axioms 6 and 7, the opening "Words" list, Assumptions);
+  docs/axioms/axiom67_parts.png and .py; CLAUDE.md (axiom 7 as a chain). No claim rows changed.
+- **Commit:** 8cb1faf0 and later commits on branch claude/project-thread-0srs42, merged to main Dec 15, 2026.
+
+---
+
+### 2026-12-14 21:50 · split (accepted Dec 15, 13:03): axioms 2 and 3 become four single-purpose parts
+
+- **What changed:** axiom 2, local frames, is split into a chain of three parts: 2a points and neighbours (there are
+  finitely many points, each linked to its neighbours), 2b own zero (each point reads against its own zero, a turn and a
+  size together, with no shared zero) and 2c own motion (a point's zero covers its state of motion, so no point can tell
+  it is moving). Axiom 3, agreement, keeps its one job, worded on updates: each update moves a point's zero toward its
+  neighbours'. 2a is new in words; "finitely many" is new. *Status: accepted. Brennan reviewed it on a branch and
+  said "Merge it" (Dec 15, 2026, 13:03), released as v0.12.0.*
+- **Why:** Brennan, Dec 14, 2026, on a call: "for all axioms, I want them to be single responsibility and composable",
+  and "what we need to do is break them up into multiple simpler axioms".
+- **Fixed:** results can name exactly the part they rest on: axiom 6's turns (C119) use only 2b, the speed ruler (C122)
+  only 2c. The points and their neighbours, which every sync result used, are now stated.
+- **Broke or put at risk:** "finitely many points" rules out an infinite set of points as a starting assumption; results
+  on smooth or infinite space read as limits of finite ones (as fractions already are for real numbers, C123). *Checked
+  Dec 14, 2026* (Brennan: "Check it first"), on the pages that cite axioms 2 and 3 and the physics pages on space,
+  without changing any page: two results take a continuum of points as given. **C80** (4.4.29.30, the ruler check:
+  sync fair to sliding points smoothly gives Einstein's equation by Lovelock's theorem) needs a smooth 4D manifold;
+  under 2a it becomes a limit statement that waits on an open problem in discrete gravity (does a finite net's sync
+  cost converge to a relabelling-fair one?), which C81 (4.4.29.31) already names as its one unproven piece. **C110**
+  (4.4.29.37, knots in a smooth soup, already a forced fit) defines the soup as a field with no grid and uses Derrick's
+  scaling, which exists only on a continuum; on a grid the grain itself holds a knot's size. Its numbers come from a
+  finite grid, so it restates as a grid-spacing-to-zero limit with a check that the knot size converges. Restatable
+  with little work, since finite grids already back them: the 1/r pull and tides (4.4.29.18), the light and Mercury
+  numbers in C69 (4.4.29.21), Saint-Venant on 4.4.29.20, Schur's theorem in C13 (4.2.2, needs a discrete curvature
+  version), C95's "any share of syncing threads" (the break scale grows as the share falls), the critical point in
+  C84 and C90 (the agreement length is capped at the net's size), and Lean on ℤ-indexed rows (`LeaningHelix`,
+  `OwnZeroTick.magic_step`), which are local rules that hold on a large enough ring. Already finite or already a
+  limit: the particle, knock-out, wave and mass results on periodic nets (C75, C78, C99, C100, C101, C103, C86, C89,
+  C91, C93, C113, C70) and the Dirac steps (C132, C133), which 2a supports. "Fails for infinite cells" in C108 means
+  infinite-dimensional cell records, not infinitely many points; 2a keeps the joint of all cells finite. One caveat:
+  4.4.29.14's kept turns use a held edge; on a closed finite net the total winding is zero.
+  The form of the pull and exact agreement stay open, as before. No Lean change. **Kept, Dec 15, 2026 07:28**
+  (Brennan, typed, after the check: "Keep finitely many"): 2a keeps "finitely many points"; C80 and C110 now carry
+  that reading in their importance-hinges notes.
+- **Pages and claims affected:** docs/AXIOMS.md section 1 (axioms 2 and 3, the opening "Words" list, Assumptions);
+  docs/axioms/axiom2_frames.png and .py; CLAUDE.md (his rule); claims C80 and C110 (importance-hinges notes only, no
+  label or score change).
+- **Commit:** 0c055f8b, 47bc7796 and 22c9f59e (branch), merged to main in the v0.12.0 push on Dec 15, 2026.
 
 ---
 

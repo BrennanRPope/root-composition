@@ -515,7 +515,7 @@ on Brennan's yes. The whirl page also gained the loop sign: a held −1 survives
 **22:00.** Can the stretch come free from clock sync ([4.4.29.21](4_4_29_21__sync-stretch/README.md))? Not from
 syncing rates: the dance ripples out to 1/r, but only differences between clocks are real, so cells stretch by U², far
 too little. Yes if each point syncs a whole frame, clock and rulers together, with the cheapest cost that doesn't charge
-for moving points: γ = 1 with nothing tuned, and the fixed spacetime budget per cell follows from it. Asked, not added.
+for moving points (the Fierz–Pauli cost, general relativity's own assumption): γ = 1, as expected, and the fixed spacetime budget per cell follows from it. Asked, not added.
 
 **22:15.** Brennan, 22:05: "Make it a frame". Axiom 2 now gives each point its own frame, a clock and three rulers
 synced as one piece, and the stretch (γ = 1) is a core result. With it Mercury turns its full 42.98″ too, with nothing

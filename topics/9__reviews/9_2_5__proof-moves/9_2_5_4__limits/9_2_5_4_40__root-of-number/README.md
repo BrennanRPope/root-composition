@@ -53,7 +53,7 @@ The log and t^s still take fraction bases only (page 30); `rootOfNumber` gives r
 - **Known:** q-th roots of nonnegative reals by nested intervals; (x − y)^q ≤ x^q − y^q; Γ(1/2) = √π. Mathlib:
   `Real.sqrt`, `NNReal.rpow`, `Real.Gamma_one_half_eq`.
 - **Reframed (ours):** the root of a number built from fraction roots of its two bracket ends, in core Lean, so
-  Γ(1/2) = √π holds with no real numbers. Not new math.
+  Γ(1/2) = √π holds with no real-number type. Not new math.
 
 ## Files
 

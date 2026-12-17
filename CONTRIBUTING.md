@@ -97,13 +97,16 @@ Lean version, and the commands for the checks and the Lean build. The short vers
 
 ```
 python3 -m pip install -r tools/requirements-checks.txt
-python3 tools/run_checks.py --framework        # expect: 18 of 18 check scripts pass.
+python3 tools/run_checks.py --framework        # expect: every framework check passes.
 bash lean-library/build.sh                     # needs Lean, see docs/SETUP.md
 ```
 
 **Before you push,** run `python3 tools/precheck.py`. It rebuilds every generated file (the tree, CLAIMS.md, the
 claims map and open tasks, the coverage map) and runs the framework checks, so CI doesn't go red over a file you
-forgot. Add `--lean` if you changed the Lean library, or `--check` to change nothing and only report.
+forgot. Add `--lean` if you changed the Lean library, or `--check` to change nothing and only report. Run it after
+your last change, since CI only sees a push once it is on main, and push when it ends "All steps passed". `--fast`
+leaves out the framework checks and takes seconds. A framework check that fails only because a Python library is
+missing on your machine is reported as skipped; CI installs the libraries and runs it.
 
 ## Design principles
 
@@ -159,6 +162,19 @@ Brennan's words: "I prefer to use existing work to try to figure this out as opp
   see where it doesn't fit"). When a parameter, piece or form is chosen to match a target instead of derived, the page
   is flagged **forced fit** on the tree and the claim in the `forced-fit` column of the claims table, each saying what
   was tuned, against what, and where it broke ([docs/TREE.md](docs/TREE.md)).
+
+### Saying no more than is shown (Brennan, Dec 16, 2026: "I just wanna make sure we're not over claiming anything"; then "Fix all 51")
+
+Six house rules from the Dec 15, 2026 review, one for each way a sentence here has said more than its evidence. A reviewer checks a change against them.
+
+1. **Say which step Lean checks.** Beside a physics or modelling result, "Lean: X" is not enough when X is only the last algebra step. Write "Lean checks the last step; *the field equation* is a hypothesis", naming what enters as a hypothesis.
+2. **Name the chosen piece in the opening.** A page that chose or fitted a form (a cost, a size, a rule picked to give γ = 1) says so in its first lines, not only in a lower section. Never write "nothing tuned" or "from the axioms alone" when a piece was chosen.
+3. **Keep "proved" for proofs.** A hand argument is "shown by hand"; a result resting on interval arithmetic or other computation is "computer-assisted"; neither is refereed until it is; and "proved in Lean" means a Lean theorem with no named input standing in for the hard step.
+4. **No counts that stand in for depth.** Don't put "65 checks, 22 Lean theorems" beside a claim, or a theorem total in a citation or summary. Where a count is really needed, generate it and say what kind of statements it counts (most are short identities).
+5. **Names don't speak for statements.** Where a Lean name or page title promises more than the statement (`NoFreyCurve`, "Rouché", "a proof language"), the sentence beside it says what is actually stated: a reduction, a discrete or sampled version, a vocabulary of named lemmas.
+6. **Current state first, history after.** A current-facing description (README, FOR-MATHEMATICIANS, AXIOMS, an S page's opening) says what holds now in one place. Dated notes ("Dec 9: …") go in the changelogs or the page's own history section, and open problems are marked as future work, apart from results.
+
+Also: "not found in print" says which searches it rests on ("in the searches recorded on this page"); "new" in the novelty column means a real search found nothing, not that the reading is ours.
 
 ### Test against observations, not against another theory's readings (Brennan, Dec 2, 2026)
 
@@ -272,7 +288,25 @@ A topic is one question, with its answer and its evidence, in one folder.
    the README's [plain-words opening](README.md#it-starts-with-y--mx--b).
 3. **Add a check script,** `checks.py`, that tests every claim it can, and save its output next to it (see the next
    section).
-4. **Add the pictures** and the script that draws them (`figures.py` by convention).
+4. **Add the pictures** and the script that draws them (`figures.py` by convention). The script saves every
+   figure as a 256-colour palette PNG itself, when it makes it, so only small figures ever reach the repo (Brennan,
+   Dec 16, 2026: "put only the 256 color figures into the repo ... Whenever you're generating the figures").
+   With matplotlib:
+
+   ```python
+   import io
+   from PIL import Image
+
+   def save_small(fig, path, **kw):
+       """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
+       buf = io.BytesIO()
+       fig.savefig(buf, format="png", **kw)
+       Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+   ```
+
+   `tools/shrink_figures.py --check` in CI only catches a figure that slipped through; it isn't the way to make
+   one small. A figure whose colours visibly band at 256 colours (a smooth rainbow shading) goes on
+   `tools/figures_full_colour.txt` instead, by running `python3 tools/shrink_figures.py`.
 5. **Register it.** Add its row to [docs/TREE.tsv](docs/TREE.tsv) and to its branch line's table in INDEX.md with a
    one-line verdict, then run `python3 tools/tree.py`.
 6. **Record the novelty.** Known vs new in the README or a row in docs/KNOWN-VS-NEW.md. If anything is marked new,
@@ -335,6 +369,13 @@ the figures.
   moves yet, and the results proved more than once. When a proof lands, add or update its row in
   `docs/proof-index.tsv` in the same push and run `python3 tools/proof_index.py` (CI runs it with `--check`, which
   also checks that every file and Lean name in the table exists). Don't delete a duplicate without Brennan's yes.
+- Each row of the proof index is a proof of one claim (Brennan, Dec 15, 2026: "take that same claim idea and put it
+  on the proofs"). A new row takes the next free id (P...), the claim it proves (an existing K row of
+  `docs/supporting-claims.tsv`, or a new one with the next free K id), its route (`proof novelty`: known, reframing,
+  unsure; new only after a literature search) and its scope (general, special case, value). A new move needs a row
+  in `docs/move-labels.tsv` and a new field a row in `docs/fields.tsv`. Run `python3 tools/data_model.py --check`
+  (CI does); every word is defined in `docs/terms.tsv` and the model is described in
+  [docs/data-model](docs/data-model/README.md).
 - The library in [`lean-library/`](lean-library/README.md) uses core Lean 4 only (no Mathlib), at the version pinned
   in `lean-library/lean-toolchain`.
 - Put a new file under `lean-library/FusedAlgebra/Topics/`, start it with `import FusedAlgebra.Lean_0_1__Base` and
@@ -410,7 +451,8 @@ A check that fails on your machine but passes in CI is usually a setup problem: 
 Releases are made automatically, and cutting one is the maintainer's call. To cut one, add a `## vX.Y.Z` section to
 [CHANGELOG.md](CHANGELOG.md), set the same number in [VERSION](VERSION) and in `version:` in
 [CITATION.cff](CITATION.cff), and push to main. The release workflow then tags it and publishes the GitHub release,
-and Zenodo archives that snapshot under a new permanent DOI. Pushes that leave VERSION unchanged make no release. The
+and Zenodo archives that snapshot under a new permanent DOI. Pushes that leave VERSION unchanged make no release. An axiom change alone doesn't call for one: it goes to main
+when ready, and a release waits for a result worth announcing, on Brennan's word (Dec 15, 2026). The
 [version history](CHANGELOG.md#version-history) at the top of CHANGELOG.md lists every release with its DOI; once
 Zenodo mints a new one, add it there.
 

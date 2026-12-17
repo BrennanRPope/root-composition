@@ -58,7 +58,7 @@ flagged axiom or a hand-built piece), **unproven** (used, not proved here).
 | Vectors | directions in space; their product is dot plus wedge | the space flips s1, s2, s3 (4.4.20.1); C23 | you multiply two directions | partly derived (`vector_product`, `dot_part`, `wedge_part`); core since Dec 8 |
 | Octonions | the operation runs on them and groups two at a time; the last exceptional Jordan home (Albert algebra); outside it, 9 + 1 directions (G3 in 0.4.4) and Hopf invariant one (7.3.1) | 0.4.4 N1; 0.4.4.2 (doubling: they lose grouping because quaternions don't commute) | only two values meet at a time | bound, proved (`no_grouped_home`, `Doubling.oc_alt_left`, `Doubling.oc_not_assoc'`); as cell values they would need axiom 7 loosened |
 | Sedenions | extra walls: two values off the wall compose onto it, both at its real level | 0.4.4 N3; 0.4.4.2 | never inside the operation | proved (`Doubling.se_zero_divisor`, `se_zero_divisor_imaginary`) |
-| Tropical | the coldest view: sums become max or min | 9.3.2 (Maslov dequantization: ∘ₖ with a + b + 1/k is a semiring at every k); 8.3.4 (Liebig's law of the minimum); 3.4.1 | only the biggest term matters | unproven here (known math: Maslov, Litvinov) |
+| Tropical | the coldest view: sums become max or min | 9.3.2 (Maslov dequantization: ∘ₖ with a + b + 1/k is a semiring at every k); 8.3.4 (Liebig's law of the minimum); 3.4.1 | only the biggest term matters | derived for tropical integers: proved in Lean on 0.4.4.6 (Dec 15, 2026: the operation is a tropical line with its corner at the wall), with valuations in place of Maslov's limit (credit: Maslov, Litvinov) |
 | p-adic | graininess and divisibility; values that wrap round | 2.5 §4 (height of the formal group, Lubin–Tate); 1.1.5 (ping-pong valuations) | divisibility by a prime is the question | unproven here; axiom 6 says values don't wrap round, so mod-p values sit outside it |
 | Surreal | ordered infinities and infinitesimals | 0.2.3 (rung shape table), 0.3.5 (hyperexponentials in print) | you need sizes beyond every real | unproven, cited only; the dual unit is the operation's cheaper infinitesimal |
 
@@ -109,7 +109,7 @@ Worked examples, all from results we already have:
 
 ## Open
 
-- Prove a tropical slice in Lean (Maslov's semiring at the cold end of the dial, 9.3.2) so it can move to derived.
+- Prove a tropical slice in Lean (Maslov's semiring at the cold end of the dial, 9.3.2) so it can move to derived. Done on [0.4.4.6](../0_4_4_6__tropical/README.md) (Dec 15, 2026), with valuations in place of the limit.
 - The surreal numbers have no route from the operation yet; say so wherever they come up.
 
 ## Assumptions

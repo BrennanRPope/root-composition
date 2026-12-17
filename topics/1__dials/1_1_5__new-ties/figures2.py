@@ -1,8 +1,9 @@
+import gzip
 import json, numpy as np, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 plt.rcParams.update({"font.size":11})
 GREEN="#2e9e5b"; BLUE="#2f6db5"; ORANGE="#e08a1e"; GREY="#999999"; RED="#c0392b"
-R=json.load(open("round2.json")); R1=json.load(open("union_ifs.json"))
+R=json.load(gzip.open("round2.json.gz", "rt")); R1=json.load(open("union_ifs.json"))
 
 # Fig 7 sandwich
 fig,ax=plt.subplots(figsize=(10,5.5))

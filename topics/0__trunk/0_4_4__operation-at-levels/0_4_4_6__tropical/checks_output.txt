@@ -1,0 +1,16 @@
+PASS  T1 v(a o_k b) >= tropical (v a) o_(v k) (v b), p = 2, 3, 5  12000 samples
+PASS  T2 equality whenever the tropical minimum is attained once  10406 such samples
+PASS  T2b on the tropical line (a tie) the bound can be strict  841 of 1594 ties strict
+PASS  T3 slopes exact: v(1 + k(a o b)) = v(1 + k a) + v(1 + k b)  
+PASS  T4a tropical composition: either order  
+PASS  T4b tropical composition: grouping  
+PASS  T4c tropical composition: INF (the tropical zero) does nothing  
+PASS  T5 tropical slopes multiply: S(A o B) = S(A) + S(B), S(A) = min(0, K + A)  
+PASS  T6a no tropical slope is INF (no flat line, so no wall)  
+PASS  T6b the would-be wall -K does not absorb: T_0(3, 0) = 0 but T_0(-2, 0) = -2  
+PASS  T7 where K + A >= 0, A o_K B = min(A, B)  
+PASS  T7b there it is idempotent: A o A = A  
+PASS  T8 v(-1/k) = -v(k): the tropical line's vertex (-v k, -v k) is the wall's valuation  
+PASS  T9 at K = 0 the three winning regions meet only at the vertex (0, 0)  
+
+14/14 pass

@@ -2,7 +2,8 @@
 --  no elliptic curve appears in its definition, so flt_of_no_frey_curve is the reduction lemma, not a statement
 --  about Frey curves.
 /-
-  FermatRoute: the whole of Fermat's Last Theorem, minus exactly one deep step.
+  FermatRoute: Fermat's Last Theorem reduced to its prime-exponent case (NoFreyCurve), which holds the
+  deep step (modularity, Ribet, Mazur), not proved here.
 
   This file joins the three proof files:
     Lean_6_5_1__Fermat4.lean     exponent 4 (Fermat's descent)            fully proved

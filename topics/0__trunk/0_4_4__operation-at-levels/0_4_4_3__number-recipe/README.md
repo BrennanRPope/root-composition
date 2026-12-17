@@ -21,7 +21,7 @@ them, and in a surprising way:
   (ab = (a ∘ b − a − b)/k). So the operation and the table are the same information, and the only thing the operation
   filters on is grouping. Proved in Lean for every table over any additive group (`circ_assoc_iff`,
   `circ_comm_iff`, `table_from_circ`, `dial_groups_iff`).
-- **So the hunch holds for every grouped system, and fails exactly at grouping.** Every Clifford algebra, at every
+- **So the operation keeps every grouped system, the doubling recipe builds the Clifford algebras, and it fails exactly at grouping.** Every Clifford algebra, at every
   size and every mix of squares (+1, −1 and 0), is built by one repeated step and passes (`cl_groups`,
   `cl_circ_groups`). The octonions, the sedenions, Lie tables and Jordan tables don't group, so the operation can't
   hold them; that is a bound, not a gap ([C116](../0_4_4_1__number-jobs/README.md), C124 on
@@ -117,7 +117,7 @@ Frobenius says the grouped division systems are just ℝ, ℂ and ℍ; over the 
 
 - Bott's period 8 in Lean (needs dimension counting, or a Mathlib build).
 - Ostrowski's theorem in Lean, so that "only reals and p-adics" moves to derived.
-- A tropical slice in Lean (still open from 0.4.4.1).
+- A tropical slice in Lean (still open from 0.4.4.1): done on [0.4.4.6](../0_4_4_6__tropical/README.md), Dec 15, 2026.
 - A generic version of section A (any table, the operation groups iff the table does) could go to Reality Check as
   a reusable target; not done from here.
 

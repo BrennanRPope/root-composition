@@ -13,12 +13,12 @@ Added row by row (over x) it gives A(R)²/2 (page 37). Added column by column (o
 (1 − e^(−R²(1 + s²)))/(2(1 + s²)), which sits between (1 − e^(−R²))/2 and 1/2 times the angle height 1/(1 + s²),
 whose area to 1 is π/4 (page 35). One grid of small cells added both ways gives the same total, so the two agree
 (`yield_equal_iterated_areas_by_swapping_order`), and comparing column heights compares areas
-(`yield_area_of_box_heights_monotone_in_heights`).
+(`yield_area_monotone_in_curve_of_box_heights`).
 
 Known math: Fubini's theorem for Riemann (Darboux) integrals on a rectangle, and the classical proof of
 ∫₀^∞ e^(−x²) dx = √π/2 by the substitution y = x·s instead of polar coordinates. Mathlib: `MeasureTheory.integral_prod`,
 `intervalIntegral_intervalIntegral_swap`, `integral_gaussian`. Ours: on brackets of fractions in core Lean, with
-box sums and no real numbers, no `sorry`. Assumptions: 0 ≤ R; the column heights are monotone in each cell (they are:
+box sums and no real-number type, no `sorry`. Assumptions: 0 ≤ R; the column heights are monotone in each cell (they are:
 x·e^(−x²(1 + s²)) rises then falls in x and falls in s).
 -/
 
@@ -128,7 +128,8 @@ theorem yield_equal_iterated_areas_by_swapping_order {a b c d : Rat} (X : BoxHei
       obtain ⟨nx, ns, m, hg⟩ := hgap ε hε
       exact ⟨_, _, sHi nx ns m, xLo nx ns m, hg⟩
 
-/-- **yield area of box heights monotone in heights** (candidate move, query level).
+/-- **The box-heights setting of yield area monotone in curve** (the move is on page 9.2.5.4.19; merged Brennan, Dec 14, 2026: "As long as they're maintaining their single responsibility", "Just having different parameters").
+    Was: the move yield area of box heights monotone in heights.
 
     Layman's: if one curve is never above another, its area is not bigger.
 
@@ -136,8 +137,8 @@ theorem yield_equal_iterated_areas_by_swapping_order {a b c d : Rat} (X : BoxHei
 
     Familiar terms: monotonicity of the integral. Standard terms: integral monotone (analysis); a lower envelope has
     less area (graphics); a smaller density has less mass (physics). The same action as yield area monotone in curve
-    (9.2.5.4.19), on box heights; a merge candidate. Mathlib: `MeasureTheory.integral_mono`. -/
-theorem yield_area_of_box_heights_monotone_in_heights {a b : Rat} (B B' : BoxHeights a b)
+    (9.2.5.4.19), on box heights. Mathlib: `MeasureTheory.integral_mono`. -/
+theorem yield_area_monotone_in_curve_of_box_heights {a b : Rat} (B B' : BoxHeights a b)
     (h : ∀ t ht, B.height t ht ≤ B'.height t ht) : B.area ≤ B'.area :=
   le_of_gap_squeeze fun ε hε => by
     obtain ⟨N, hN⟩ := B.closes ε hε
@@ -238,7 +239,7 @@ theorem col_strip (s : Rat) {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) :
 /-- **Each column**: the area under x·e^(−x²(1 + s²)) for x from 0 to R is (1 − e^(−R²(1 + s²)))/(2(1 + s²)). -/
 theorem col_area_equal_rule (R : Rat) (hR : 0 ≤ R) (s : Rat) :
     (colSide R hR s).toBoxHeights.area ≈ colRule s R := by
-  refine equal_trans (yield_area_of_rising_falling_equal_by_antiderivative (colSide R hR s)
+  refine equal_trans (yield_area_equal_by_antiderivative_of_rising_falling (colSide R hR s)
     (fun x _ => colRule s x) (fun x y hx _ hxy => (col_strip s hx.1 hxy).1) (fun x y hx _ hxy => (col_strip s hx.1 hxy).2)) ?_
   apply sub_zero_right
   show scale _ (sub (ofRat 1) (exp (-(0 * 0 + (0 * s) * (0 * s))))) ≈ ofRat 0
@@ -353,7 +354,7 @@ def wedgeColumns : RisingFalling 0 1 where
   falling_nonneg s _ := zero_le_area_of_nonneg _ fun t ht =>
     zero_le_mul ((colSide R hR s).rising_nonneg t ht) ((colSide R hR s).falling_nonneg t ht)
   rises _ _ _ _ _ := le_refl _
-  falls s _ hs _ hss := yield_area_of_box_heights_monotone_in_heights _ _ fun t ht => col_height_anti ht.1 hs.1 hss
+  falls s _ hs _ hss := yield_area_monotone_in_curve_of_box_heights _ _ fun t ht => col_height_anti ht.1 hs.1 hss
 
 theorem one_mul_equal (X : Bracket) : mul (ofRat 1) X ≈ X := equal_trans (mul_comm _ _) (mul_one X)
 
@@ -509,7 +510,7 @@ theorem angle_box_area (C : Bracket) (hC : ofRat 0 ≤ C) :
     yield_equal_by_shared_point_at_every_step _ _ fun n =>
       ⟨c * (C.lo n * r), scale_holds c (mul_holds (holds_lo C n) (ofRat_holds r n)), by
         rw [show c * (C.lo n * r) = C.lo n * (c * r) by grind]; exact mul_holds (holds_lo C n) (ofRat_holds _ n)⟩
-  refine equal_trans (yield_area_of_rising_falling_equal_by_antiderivative (angleBox C hC)
+  refine equal_trans (yield_area_equal_by_antiderivative_of_rising_falling (angleBox C hC)
     (fun s hs => mul C (angleArea s hs.1)) ?_ ?_) ?_
   · intro x y hx hy hxy
     show scale (y - x) (mul C (ofRat (angleRate y))) ≤ sub (mul C (angleArea y hy.1)) (mul C (angleArea x hx.1))
@@ -590,8 +591,8 @@ theorem bell_area_square_between :
     scale (1 / 4) (mul (sub (ofRat 1) (exp (-(R * R)))) pi) ≤ mul (bellArea R hR) (bellArea R hR) ∧
       mul (bellArea R hR) (bellArea R hR) ≤ scale (1 / 4) pi := by
   have fub := equal_trans (equal_symm (area_under_bell_area_times_bell_equal_half_square R hR)) (wedge_rows_equal_columns R hR)
-  have up := yield_area_of_box_heights_monotone_in_heights _ _ (wedge_col_le R hR)
-  have dn := yield_area_of_box_heights_monotone_in_heights _ _ (wedge_col_ge R hR)
+  have up := yield_area_monotone_in_curve_of_box_heights _ _ (wedge_col_le R hR)
+  have dn := yield_area_monotone_in_curve_of_box_heights _ _ (wedge_col_ge R hR)
   have q := angle_area_to_one_equal_quarter_pi
   have h2 : (0 : Rat) ≤ 2 := by decide
   constructor

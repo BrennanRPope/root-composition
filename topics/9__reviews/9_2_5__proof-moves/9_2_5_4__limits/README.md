@@ -122,6 +122,20 @@ the facts about e are stated about the number itself.
 - **Swap the order, done Dec 14, 2026** on [9.2.5.4.38](9_2_5_4_38__swap-order/README.md): candidate moves yield equal iterated areas by swapping order (one grid of cells added by rows or by columns gives the same area) and yield area of box heights monotone in heights; the wedge 0 ≤ y ≤ x ≤ R added both ways gives (1 − e^(−R²))·π/4 ≤ A(R)² ≤ π/4. Step 4 of 5 toward Γ(1/2)² = π.
 - **Γ(1/2)² = π, done Dec 14, 2026** on [9.2.5.4.39](9_2_5_4_39__gamma-half-square/README.md): candidate move yield square of area to infinity equal by shrinking bound (when the squares of the areas out to each end close in on Y, the square of the area to infinity is Y); the bell's area out to infinity squared is π/4, so Γ(1/2) · Γ(1/2) ≈ π. Step 5 of 5.
 - **The root of a number and Γ(1/2) = √π, done Dec 14, 2026** on [9.2.5.4.40](9_2_5_4_40__root-of-number/README.md): the q-th root of any number X ≥ 0 from the fraction roots of its two bracket ends; its q-th power is X and it is the only such number ≥ 0, so Γ(1/2) = √π.
+- **The Stirling step, done Dec 15, 2026** on [9.2.5.4.41](9_2_5_4_41__stirling-step/README.md): candidate move yield partial sum
+  at most geometric series by termwise bound; (n + ½)·log(1 + 1/n) − 1 between 1/(3(2n + 1)²) and 1/(12n) − 1/(12(n + 1))
+  for every n ≥ 1 (Robbins, 1955), the first rung of the bound ladder toward Lee–Yang.
+- **Stirling's formula with remainder, done Dec 15, 2026** on [9.2.5.4.42](9_2_5_4_42__stirling-remainder/README.md): candidate
+  move yield bound across many steps by telescoping step bounds; C + 1/(12n + 1) ≤ log n! − (n + ½)·log n + n ≤ C + 1/(12n)
+  for every n ≥ 1, C the number the gaps settle on (rung 3 of the Lee–Yang bound ladder).
+- **C = log √(2π) through Gamma, done Dec 15, 2026** on [9.2.5.4.43](9_2_5_4_43__stirling-constant/README.md) (the
+  shared end: Wallis ratios pinning π give e^(2C) = 2π) and [9.2.5.4.44](9_2_5_4_44__half-gamma-steps/README.md):
+  candidate move yield middle moment bound by completed square; the bell's moments, Γ at the half steps, and the squeeze
+  at n = κ² pin π (rung 4 of the Lee–Yang bound ladder).
+- **Wallis' integrals, done Dec 15, 2026** on [9.2.5.4.45](9_2_5_4_45__wallis-sine-powers/README.md): candidate move
+  yield close antiderivative of reciprocal; the quarter circle walked by the half-angle slope gives the sine power areas as
+  fraction curve areas, with I₀ = π/2, I₁ = 1 and the reduction. Kept beside the Gamma route as the source of its move
+  (Brennan: "Let's keep them both as progenitors of their rules").
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions

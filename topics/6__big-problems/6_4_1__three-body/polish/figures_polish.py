@@ -94,5 +94,5 @@ for n, i in enumerate(un):
     ax.frame(xticks=[], yticks=[])
     for b in range(3): ax.plot(R[::3, b, 0], R[::3, b, 1], color=cols[b], width=1.1, opacity=0.85)
     F.text(cx + 170, cy + 325, f"T = {T:.2f}, {len(A[i]['word'])}-letter word, {P[i]['digits']} digits", size=13, anchor="middle")
-F.save(os.path.join(FIG, "fig10b-unlisted-polished.svg"))
+F.save(os.path.join(FIG, "fig10b-unlisted-polished.svg"))  # 9 MB; the repo keeps only fig10b-unlisted-polished.png (Dec 15, 2026 trim)
 print("ok")

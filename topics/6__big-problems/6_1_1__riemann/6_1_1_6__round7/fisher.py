@@ -5,6 +5,7 @@ with logzeta continued along horizontal lines from Re = 4 (the usual convention;
 numerically verified RH up to these heights, Re beta > 1/2 is free of cuts).
 Fisher zeros = zeros of Z_q in Re beta > 1/2.  At q = 0 they are the Riemann zeros (on the edge).
 """
+import gzip
 import json, math
 import numpy as np
 import mpmath as mp
@@ -110,5 +111,5 @@ if __name__ == '__main__':
         res[str(q)] = {'zeros': refined, 'absZ': np.log10(np.abs(Z)+1e-300).tolist()}
     rz = [float(mp.im(mp.zetazero(n))) for n in range(1, 11)]
     res['riemann'] = rz
-    json.dump(res, open('fisher.json', 'w'))
+    json.dump(res, gzip.open('fisher.json.gz', 'wt'))
     print("saved")

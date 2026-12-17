@@ -1,0 +1,78 @@
+term	meaning	where	former names	look-alikes	since
+claim	The unit of the model: one sentence the repo stands on or proves. Every proof proves one claim.	claims		a claim in a paper (a statement with priority); here a claim can be known math	0.1.0
+core claim	A claim the theory rests on or that bounds the operation, listed in docs/claims.csv with an id C01, C02, ...	claims.role = core		core result (a core claim on the main path in docs/AXIOMS.md section 2)	0.1.0
+supporting claim	A known result from the literature that the repo proves somewhere, listed in docs/supporting-claims.tsv with an id K001, K002, ... Its novelty is always known.	claims.role = supporting	a row of the proof index	lemma (a grain of Lean code, not a kind of claim)	0.1.0
+supporting	The role of a supporting claim.	claims.role			0.1.0
+backs	The core claims that a supporting claim helps prove, found where a proof's Lean names are also named by a core claim.	claims.backs			0.1.0
+depends	The core claims a core claim uses.	claims.depends			0.1.0
+proof	One place where one claim is proved: a Lean file, a page or both. A result proved in three places has three proofs.	proofs	a row of the proof index	proof in Lean (a single theorem); here a proof can name several Lean theorems	0.1.0
+proof novelty	Whether the route of a proof is ours: known, reframing, new or unsure. The result itself can be known while its route is a reframing.	proofs.novelty			0.1.0
+scope	How much of the claim a proof covers: general, special case or value.	proofs.scope			0.1.0
+general	A proof for a whole family: every n, every ring, every prime, any number of terms.	proofs.scope			0.1.0
+special case	A proof of one case or a small instance of a bigger theorem (n = 3, two variables, one fixed dial).	proofs.scope			0.1.0
+value	A proof that works out one number or one finite check (a decide computation, a constant).	proofs.scope		value of a cell (axiom 7a), value in a field of numbers	0.1.0
+form	Where a proof lives: lean (a Lean file), paper (a page only) or both.	proofs.form			0.1.0
+lean	A proof in a Lean file, checked by the build.	proofs.form			0.1.0
+both	For a proof, in a Lean file and on a page; for a move, a camera and a query at once.	proofs.form; moves.kind			0.1.0
+rigor	How far a proof is checked: proven when its form is lean or both, paper when it lives only on a page. Worked out from form, never typed by hand.	proofs.rigor		rigor in the sense of a proof's level of detail	0.1.0
+port	A Mathlib port of a core Lean file: the same proof again in lean-library-mathlib.	proofs.port	copy = port	port in networking	0.1.0
+duplicate group	The name shared by proofs of one result in more than one place (Mathlib ports aside).	proofs.duplicate_group	duplicate		0.1.0
+keep	On a duplicate group, the copy suggested to keep and why. Nothing is deleted without Brennan's yes.	proofs.keep			0.1.0
+evidence	How a core claim is backed: proven, checked or hypothesis.	claims.evidence			0.1.0
+proven	Proved in Lean with no sorry and only the three standard axioms.	claims.evidence; proofs.rigor		proven in everyday speech (shown well enough)	0.1.0
+checked	Checked by a runnable script, numeric or exact, not proved.	claims.evidence			0.1.0
+hypothesis	An idea under test; the checks cover only pieces of it.	claims.evidence			0.1.0
+paper	A proof written on a page and not checked by Lean.	proofs.rigor; proofs.form			0.1.0
+novelty	Whether a claim, proof, move or field is ours: known, reframing, new or unsure.	claims.novelty; proofs.novelty; moves.novelty; fields.novelty			0.1.0
+known	Known mathematics or physics, with sources; for a proof, the standard textbook route.	novelty			0.1.0
+reframing	A known result read through the operation; the reading is ours. A proof is a reframing when it runs through the operation (the dial, the lift, the cube, lines y = mx + b) or is written in moves.	novelty			0.1.0
+new	Not found in print after searching; never a claim of priority. Only given after a literature search.	novelty			0.1.0
+unsure	Not settled; needs an expert's look or a literature search.	novelty			0.1.0
+kind	What a core claim does: result, bound or position.	claims.kind			0.1.0
+result	A claim that something holds.	claims.kind			0.1.0
+bound	A claim that marks where the operation stops or what it can't do.	claims.kind		bound in analysis (an inequality); a bound row is often one	0.1.0
+position	A reading or stance we hold that is not proved through the operation; listed apart from the claims and used by no row.	claims.kind			0.1.0
+importance	How much a claim, move or field matters to the theory, 0 to 3, by docs/IMPORTANCE.md: 0 foundation, 1 restates, 2 unifies, 3 core.	claims.importance; moves.importance; fields.importance			0.1.0
+foundation	Importance 0: the operation's own algebra; everything rests on it, it explains nothing beyond itself.	importance = 0			0.1.0
+restates	Importance 1: one known fact in the operation's notation, or a self-contained fact that reaches nothing outside its page.	importance = 1			0.1.0
+unifies	Importance 2: joins facts known apart into one move, or marks a sharp edge of the operation's reach.	importance = 2			0.1.0
+core	Importance 3: explains something the operation wasn't built for, or a real lead on a famous problem.	importance = 3		core Lean (the library without Mathlib); core result	0.1.0
+importance-why	One line opening "Base N" that gives the reason for an importance of 2 or 3.	claims.importance_why; moves.importance_why; fields.importance_why			0.1.0
+famous	The famous problem a core claim gives a real lead on, which adds one to its importance.	claims.famous			0.1.0
+forced fit	A parameter, piece or form chosen to match a target instead of derived. Kept with where it broke.	claims.forced_fit; pages.forced_fit			0.1.0
+headline	A theorem row picked for the front of CLAIMS.md.	claims.headline			0.1.0
+write-up	Whether a claim's page is finished (ready) or still rough (draft).	claims.write_up			0.1.0
+ready	The claim's page is finished enough to read as the account of the work.	claims.write_up			0.1.0
+draft	The claim's page is still rough; its rung is unaffected.	claims.write_up	DRAFT (an old page mark)		0.1.0
+rung	Where a core claim sits on the ladder worked out from its labels: theorem, checked result, position, open.	claims.rung		rung of the hyperoperation ladder (addition, multiplication, ...)	0.1.0
+theorem	The rung of a core claim proved in Lean.	claims.rung			0.1.0
+checked result	The rung of a core claim checked by a script, not proved.	claims.rung			0.1.0
+open	The rung of a core claim still open: a hypothesis, or one that uses an open claim.	claims.rung		open, the status mark O	0.1.0
+core result	A core claim on the main path from the axioms to what we observe, listed in docs/AXIOMS.md section 2; a core result proved in Lean is a core theorem.	claims.core_result			0.1.0
+axiom	A starting assumption, taken as true without proof. Listed only in docs/AXIOMS.md; the model reads them from there.	axioms	law (Dec 1, 2026: "I don't want to use the word law anymore")	axiom in Lean (an unproved declaration; CI forbids them)	0.1.0
+flagged	An axiom that is a reading or a patch, not yet derived.	axioms.flagged			0.1.0
+Lean theorem	A theorem or lemma in the Lean library, by its full name, with the axioms it rests on.	lean_theorems		lemma (a Lean keyword; same thing here)	0.1.0
+uses	How often something is used: for a move, call sites in Lean proofs and the real proofs that make them; for a Lean theorem, mentions of its short name in other Lean code; for a field, Lean files besides its own that name its structure. Worked out when the kit is built, never stored by hand.	moves.uses; lean_theorems.uses; fields.uses	use count		0.1.0
+move	A named step of Root Composition Language: a camera (changes how we look) or a query (asks and hands back a proved fact). Listed in the move register.	moves		move in a game	0.1.0
+move status	Where a move stands: move (promoted), candidate (used, not yet promoted), shortcut (a common chain of moves) or tactic.	moves.status			0.1.0
+candidate	A move in the register that is not yet promoted; promoted once a real proof uses it, never at zero uses.	moves.status			0.1.0
+shortcut	A common chain of moves kept under one name.	moves.status			0.1.0
+tactic	A move that runs as a Lean tactic.	moves.status			0.1.0
+camera	A move that changes how we look at an object (view as ...).	moves.kind			0.1.0
+query	A move that tests or hands back a proved fact (is ..., yield ...).	moves.kind			0.1.0
+rule	A move that is a proof rule, such as descent along a well-founded order.	moves.kind			0.1.0
+field	A part a structure holds, read by Lean's field access; checked before adding a move (Dec 13, 2026: "first check to see whether it could be done as a field").	fields		field in algebra (a ring where every nonzero element has an inverse); physics field	0.1.0
+page	A page of the repo tree, by its permanent code (0.1.1), with its status mark.	pages			0.1.0
+status mark	Where a page stands: W working, O open, S solid, X dead end kept.	pages.status	DRAFT		0.1.0
+W	Page mark: working.	pages.status			0.1.0
+O	Page mark: open.	pages.status		the rung open	0.1.0
+S	Page mark: solid.	pages.status			0.1.0
+X	Page mark: a dead end, kept.	pages.status			0.1.0
+operation	The theory's one operation, a ∘ₖ b = a + b + k·ab (axiom 1).	(the whole model)	the law; mult-add	circle operation in ring theory (k = 1 or −1)	0.1.0
+dial	The number k in a ∘ₖ b.	(the whole model)			0.1.0
+lift	The map a ↦ 1 + k·a, which turns the operation into multiplication.	(the whole model)			0.1.0
+derived	Proved in Lean from the axioms (Reality Check's fit label).	(Reality Check labels)			0.1.0
+unproven	Leaned on without proof here: another theory's result, data processed through another theory, or our own unproved guess.	(Reality Check labels)	borrowed (Dec 3, 2026)		0.1.0
+RCL	Root Composition Language: proofs written as chains of moves.	moves; fields	the proof language		0.1.0
+moves version	The version of the move set a proof was written under, from docs/moves-versions.tsv; separate from the repo's release version and the schema version.	proofs.moves_version	rules version		0.1.0
+schema version	The version of this data model (docs/data-model/root-composition.schema.json), separate from the repo's release version.	schema_version			0.1.0
