@@ -147,6 +147,9 @@ the facts about e are stated about the number itself.
 - **Rows equal columns for a rising-times-falling surface, done Dec 17, 2026** on [9.2.5.4.49](9_2_5_4_49__swap-rising-falling/README.md):
   a setting of yield equal iterated areas by swapping order for every such surface on a rectangle, with a
   two-direction telescope (stage 6c, part 1, of rung 6).
+- **B(a, b)·Γ(a + b) = Γ(a)·Γ(b), done Dec 17, 2026** on [9.2.5.4.50](9_2_5_4_50__beta-times-gamma/README.md):
+  rows of one surface are pieces of Γ(a), columns pieces of Γ(a + b), pinned between pieces and whole numbers and
+  pushed out to the quarter-plane through products of shell steps (stage 6c, part 2, finishing rung 6).
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions

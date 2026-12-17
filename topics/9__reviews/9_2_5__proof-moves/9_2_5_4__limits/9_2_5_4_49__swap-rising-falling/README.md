@@ -6,8 +6,8 @@
 
 Stage 6c, part 1, of rung 6 on the bound ladder toward Lee–Yang ([docs/LEE-YANG-BOUNDS.md](../../../../../docs/LEE-YANG-BOUNDS.md)):
 on a rectangle, a surface whose height is a rising part times a falling part has the same area whether you add up its
-rows or its columns. This is the swap that B(a, b) Γ(a + b) = Γ(a) Γ(b) needs; part 2 (next) pushes the rectangle
-out to the whole quarter-plane. It is a setting of the candidate move `yield_equal_iterated_areas_by_swapping_order`
+rows or its columns. This is the swap that B(a, b) Γ(a + b) = Γ(a) Γ(b) needs; part 2 ([9.2.5.4.50](../9_2_5_4_50__beta-times-gamma/README.md)) pushes
+the rectangle out to the whole quarter-plane. It is a setting of the candidate move `yield_equal_iterated_areas_by_swapping_order`
 ([9.2.5.4.38](../9_2_5_4_38__swap-order/README.md)), now for every such surface instead of one. No new move. Status:
 working. Parent: [9.2.5.4 Limits](../README.md). Lean:
 [`Lean_9_2_5_4_49__SwapRisingFalling.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_49__SwapRisingFalling.lean),
