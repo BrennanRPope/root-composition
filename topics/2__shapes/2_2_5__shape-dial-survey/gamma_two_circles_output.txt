@@ -1,0 +1,18 @@
+TC1  better of the two tests, worst over s (passes if below 1)
+  p 1.08  worst 0.989 at s 5.98 (size 0.996, circle 0.989, |Far/C| 0.94)  ok
+  p 1.10  worst 0.825 at s 5.98 (size 0.992, circle 0.825, |Far/C| 0.94)  ok
+  p 1.15  worst 0.857 at s 5.78 (size 0.985, circle 0.857, |Far/C| 0.92)  ok
+  p 1.20  worst 0.787 at s 5.68 (size 0.972, circle 0.787, |Far/C| 0.91)  ok
+  p 1.30  worst 0.454 at s 5.35 (size 0.946, circle 0.454, |Far/C| 0.87)  ok
+  p 1.50  worst 0.365 at s 1.68 (size 0.376, circle 0.365, |Far/C| 0.93)  ok
+  p 2.00  worst 0.390 at s 1.85 (size 0.390, circle 0.408, |Far/C| 0.81)  ok
+  p 2.50  worst 0.376 at s 2.04 (size 0.376, circle 0.419, |Far/C| 0.48)  ok
+  p 3.00  worst 0.313 at s 2.04 (size 0.313, circle 0.380, |Far/C| 0.16)  ok
+  p 3.50  worst 0.221 at s 1.68 (size 0.221, circle 0.434, |Far/C| 0.60)  ok
+  p 3.90  worst 0.219 at s 2.04 (size 0.219, circle 0.306, |Far/C| 0.07)  ok
+TC2  the waves near s = 2 pi k: worst of the better test over s in 2 pi k - 0.6 .. 2 pi k + 0.3
+  p 1.005  k=1 0.872  k=2 0.307  k=3 0.327
+  p 1.020  k=1 1.000  k=2 0.876  k=3 0.531
+  p 1.050  k=1 0.999  k=2 0.367  k=3 0.046
+  p 1.080  k=1 0.989  k=2 0.138  k=3 0.012
+  p 1.120  k=1 0.955  k=2 0.036  k=3 0.006
