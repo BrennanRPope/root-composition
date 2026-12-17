@@ -1,7 +1,7 @@
 /-
   Fused Hyperoperation Algebra: e, i and π from one dial (topics/3__quantum/3_1__why-i/3_1_5__e-i-pi).
   Core Lean 4 only (no mathlib), no `sorry`, no imports.
-  Library path: FusedAlgebra/Topics/Lean_3_1_5__EIPi.lean (compiled, 17 theorems, standard axioms only).
+  Library path: FusedAlgebra/Topics/Lean_3_1_5__EIPi.lean (compiled, standard axioms only).
 
   Only exact integer identities live here. The limits (e as the chain of n tiny steps,
   π as the half-turn) are numerical and are checked in ../checks.py (A1–A11).
@@ -11,7 +11,13 @@
      four copies give 0, which lifts to 1 (check A10);
   4. local tomography as the circle operation of parameter counts: (K_A − 1) ∘₁ (K_B − 1) = K_A·K_B − 1,
      true for complex counts (n²), false for real (n(n+1)/2) and quaternionic (n(2n−1))
-     counts (checks B1–B4).
+     counts (checks B1–B4);
+  5. the same test for every size and every kind of value at once (added Dec 17, 2026): with n the
+     number of fraction parts per entry (0 plain tallies, 1 real, 2 complex, 4 quaternion), the
+     joint count minus the product of local counts is x·y·(x − 1)·(y − 1)·n·(2 − n)/4. It is zero
+     only for n = 0 and n = 2, positive for real (a hidden record) and negative for quaternion
+     (no room for the local reads). Known (Wootters 1990; Hardy 2001; Masanes and Müller 2011);
+     the one-line identity in n is our packaging. Page: docs/PHYSICS-WITHOUT-TUNING.md.
 -/
 namespace EIPi
 
@@ -103,5 +109,50 @@ theorem two_rebits : Kr 4 = 10 ∧ Kr 2 * Kr 2 = 9 := by decide
 
 /-- Two quaternionic bits: 28 parameters, but local products give 6·6 = 36 cells. -/
 theorem two_quaterbits : Kq 4 = 28 ∧ Kq 2 * Kq 2 = 36 := by decide
+
+/-! ## 5. One identity for every size and every kind of value (Dec 17, 2026) -/
+
+/-- Twice the number of fraction coordinates of a d-by-d self-adjoint value whose entries have n
+fraction parts: d on the diagonal, and n parts for each of the d(d − 1)/2 entries above it.
+n = 0 gives plain tallies (d), 1 real (d(d + 1)/2), 2 complex (d²), 4 quaternion (d(2d − 1)). -/
+def twiceCount (n d : Int) : Int := 2 * d + n * d * (d - 1)
+
+/-- **The local-reading gap.** Four times (joint count − product of local counts) for an x-cell
+and a y-cell is x·y·(x − 1)·(y − 1)·n·(2 − n): one parabola in n, zero at n = 0 and n = 2. -/
+theorem local_reading_gap (n x y : Int) :
+    2 * twiceCount n (x * y) - twiceCount n x * twiceCount n y
+      = x * y * (x - 1) * (y - 1) * (n * (2 - n)) := by
+  unfold twiceCount; grind
+
+/-- Complex values: local reads fix the joint record exactly, for every size. -/
+theorem complex_reads_exact (x y : Int) :
+    2 * twiceCount 2 (x * y) = twiceCount 2 x * twiceCount 2 y := by
+  unfold twiceCount; grind
+
+/-- Plain tallies: local reads fix the joint record too (the classical case also passes). -/
+theorem tally_reads_exact (x y : Int) :
+    2 * twiceCount 0 (x * y) = twiceCount 0 x * twiceCount 0 y := by
+  unfold twiceCount; grind
+
+/-- Two cells of two or more states each give a positive size factor x·y·(x − 1)·(y − 1). -/
+theorem size_factor_pos (x y : Int) (hx : 2 ≤ x) (hy : 2 ≤ y) :
+    0 < x * y * (x - 1) * (y - 1) :=
+  Int.mul_pos (Int.mul_pos (Int.mul_pos (by omega) (by omega)) (by omega)) (by omega)
+
+/-- Real values: once both cells have two or more states, the joint record has directions that
+no product of local reads sees (one for two rebits, `two_rebits`). -/
+theorem real_hides_record (x y : Int) (hx : 2 ≤ x) (hy : 2 ≤ y) :
+    twiceCount 1 x * twiceCount 1 y < 2 * twiceCount 1 (x * y) := by
+  have h := local_reading_gap 1 x y
+  have p := size_factor_pos x y hx hy
+  grind
+
+/-- Quaternion values: the products of local reads outnumber the joint record's directions, so
+the local reads can't all sit in it (36 against 28 for two cells, `two_quaterbits`). -/
+theorem quaternion_lacks_room (x y : Int) (hx : 2 ≤ x) (hy : 2 ≤ y) :
+    2 * twiceCount 4 (x * y) < twiceCount 4 x * twiceCount 4 y := by
+  have h := local_reading_gap 4 x y
+  have p := size_factor_pos x y hx hy
+  grind
 
 end EIPi
