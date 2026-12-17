@@ -391,10 +391,15 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
       planes (3.3.3.3, C107), written out by hand here rather than taken from that page.
     - **Light speed every way.** Along every direction (a, b, c) of the sphere a² + b² + c² = 1 the speed flip done
       twice is nothing (`space_flip_twice`): a measured speed is ±1 in every direction of space.
-    - **Mass is a turn.** The mass turn done twice is −1 (`space_mass_twice`), so mass makes the four parts circle.
+    - **Mass is a turn.** The mass turn done twice is −1 (`NumberJobs.complex_in_join`, the complex slice of core
+      result 2.3; it was `space_mass_twice` here), so mass makes the four parts circle.
     - **The rule comes out right.** G = a·s1 + b·s2 + c·s3 + m·mass done twice is a² + b² + c² − m² (`space_wave`):
       ∂ₜ² = ∂ₓ² + ∂ᵧ² + ∂_z² − m², Klein–Gordon in full space, a mass gap. This is the known real four-component
-      (Majorana) form of Dirac's rule; four real parts is the smallest that works.
+      (Majorana) form of Dirac's rule; four real parts is the smallest that works. Since Dec 17, 2026 `space_wave` is
+      proved in `Lean_4_4_20_1__MassReading.lean` from the math side: the speeds done twice (`speed_twice`), the speeds
+      and the mass turn anticommuting (`speed_mass_anticommute`), and the number-systems result's −1 slice
+      (`NumberJobs.complex_in_join`). Reading that −1 as a mass is the position *Number systems in physics* (C144),
+      split from core result 2.3 (C115) on Brennan's "Split it"; the math result needs none of this page's physics.
     - **One plane is too small.** No real map on one plane anticommutes with both plane flips and the quarter turn
       (`one_plane_too_small`), so the second copy is needed, as finding 14's `plane_is_full` said for complex 2 × 2.
     - **What it uses:** the same as finding 15 (axiom 6's flagged reading, the undo applied to every value) and the

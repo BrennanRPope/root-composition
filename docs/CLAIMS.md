@@ -20,7 +20,7 @@ Rigor says how sure we are; importance says how much a row matters (Brennan, Dec
 |---|---|---|---|---|---|
 | C26 | open | result | Open: shifting a non-spinning black hole's source along its axis by i·a (the Newman–Janis shift) gives Kerr in the … | Base 3 if it holds: it would explain why the Newman–Janis shift works, a puzzle in gravity, from i being a dial setting. | Open: the page says the operation does not explain it yet. |
 
-By importance: 8 at 0 (foundation), 29 at 1 (restates), 104 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 102 scores hinge on open work; each says how in its entry below.
+By importance: 8 at 0 (foundation), 30 at 1 (restates), 104 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 103 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -44,10 +44,10 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 |---|---|---|---|
 | **theorem** | 67 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
 | **checked result** | 72 | checked by a runnable script (numeric or exact), not proved | evidence checked |
-| **position** | 2 | a reading we stand behind but haven't proved through the operation | kind position |
+| **position** | 3 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 18 known, 107 known results read through the operation, 6 not found in print, 12 unsure. 76 are bounds. Write-ups: 136 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 18 known, 108 known results read through the operation, 6 not found in print, 12 unsure. 76 are bounds. Write-ups: 137 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -65,7 +65,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C06 | theorem | 0 | ready | known | Two lines on dials k₁ and k₂ give composites whose intercepts differ by a·b·(k₁ − k₂) in the two orders, so for … | C05 |
 | C07 | theorem | 2 | ready | known | The two-dial law (a + b + k·ab)/(1 − d·ab) is associative, is the map x ↦ (m·x + b)/(c·x + 1) with m = 1 + k·a, b = a … | C01, C05 |
 | C08 | theorem | 1 | ready | reframing | On the fused hyperoperation ladder, rung n is commutative exactly at n = 1, 2, associative exactly at n = 1, 2, has an … | C01 |
-| C115 | theorem | 2 | ready | reframing | The problem's moves pick the number system: a move with u² = p·u + q puts the operation in a complex, dual or split … | C02, C07, C10, C33, C114 |
+| C115 | theorem | 2 | ready | reframing | The problem's moves pick the number system: a move with u² = p·u + q puts the operation in a complex, dual or split … | C02, C07 |
 | C116 | theorem | 1 | ready | known, bound | No grouped home holds the octonions: the operation at k = 1 fails to group on the octonion units e1, e2, e4, so no … | C115 |
 | C123 | theorem | 2 | ready | reframing, bound | With fraction values (axioms 6 and 7 since Dec 8), turns and changes of frame close, half-speeds compose by the … | C10, C109, C122 |
 | C124 | theorem | 2 | ready | reframing, bound | Doubling with the operation pays one property per step (a double commutes only if its conjugate is plain, groups only … | C115, C116 |
@@ -197,6 +197,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C103 | checked result | 2 | ready | reframing, bound, **forced fit** | On the 3D clock net a trefoil of kept turn shrinks away like a ring: with flagged axiom 5's momentum (now axiom 6's … | C03, C75, C100, C101 |
 | C110 | checked result | 2 | ready | reframing, **forced fit** | Comparing neighbours through the operation gives a stretch cost (sync) and a twist cost (the squared order gap, … | C101, C103 |
 | C74 | checked result | 2 | draft | known, **forced fit** | With rulers composing like clocks at every order, the lift makes gravity's whole jet the exponential metric, equal to … | C02, C69 |
+| C144 | position | 1 | ready | reframing | Number systems in physics: the number-systems result's slices (C115) are read as physics in the built join, the −1 … | C115, C10, C33, C114 |
 | C25 | open | 3 | ready | unsure | Hypothesis: the universe is an append-only log of steps of the operation, so information is never lost away from the … | C04, C05, C27, C28, C29 |
 | C26 | open | 3 | ready | unsure | Open: shifting a non-spinning black hole's source along its axis by i·a (the Newman–Janis shift) gives Kerr in the … | C12 |
 
@@ -325,7 +326,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
         C109 [theorem, known] Waves χ(a) = φ(1 + k·a), for any multiplicative φ, turn the operation into a product and …   (also uses C40)
         C111 [theorem, reframing, bound] No tear at the wall, C108's one reading, is independent of the operation, no frame or …   (also uses C04, C104, C108)
         C112 [theorem, reframing, bound] Turns are multiplications (old axiom 6) follow from axiom 7's reading on one dial for …   (also uses C104, C111)
-        C115 [theorem, reframing] The problem's moves pick the number system: a move with u² = p·u + q puts the operation …   (also uses C07, C10, C33, C114)
+        C115 [theorem, reframing] The problem's moves pick the number system: a move with u² = p·u + q puts the operation …   (also uses C07)
             C116 [theorem, known, bound] No grouped home holds the octonions: the operation at k = 1 fails to group on the …
             C124 [theorem, reframing, bound] Doubling with the operation pays one property per step (a double commutes only if its …   (also uses C116)
                 C125 [checked result, reframing, bound] The operation made symmetric is the Jordan product through the lift at every doubling …
@@ -906,8 +907,8 @@ The problem's moves pick the number system: a move with u² = p·u + q puts the 
 - **Lean:** `NumberJobs.plane_assoc`, `NumberJobs.plane_lift`, `NumberJobs.move_square`, `NumberJobs.psize_mul`, `NumberJobs.move_complex`, `NumberJobs.move_dual`, `NumberJobs.move_split`, `NumberJobs.split_in_join`, `NumberJobs.complex_in_join`, `NumberJobs.dual_in_join`, `NumberJobs.quaternions_in_join`, `NumberJobs.space_i`, `NumberJobs.grassmann_in_join`, `NumberJobs.biquaternions_in_join`, `NumberJobs.vector_product`, `NumberJobs.dot_part`, `NumberJobs.wedge_part`, `NumberJobs.vector_circ`
 - **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/checks.py) (by hand)
 - **Importance 2 (unifies):** Base 2 (unifies): one rule picks complex, dual or split from the moves, and one built home holds every associative system the theory uses, which also answers why it has both circular turns and a hyperbolic lean. *Hinges on:* Would rise if the join were derived from the tensor product (3.3.3.3) in Lean and a tropical slice proved, so every system's job came from the axioms.
-- **Uses:** C02, C07, C10, C33, C114
-- **Sources and notes:** Lean shows the split case only when p² + 4q is a perfect square over the integers. Classical sorting of 2D real algebras by a discriminant (Kantor and Solodovnikov 1989); Cl(3,1) ≅ M4(R) (Lounesto 2001); Frobenius 1878, Hurwitz 1898. The join is 4.4.20.1's (findings 15 to 19), whose pieces rest on flagged axiom 6's reading and a hand-written join: in the join the systems are partly derived. Ours: the operation's lift running through each plane, the tie to C07's wall split, and the reading of 'which number system' as a workflow step picked by the moves. Core result since Dec 4, 15:30 (Brennan: "Number systems are extremely core"); the Grassmann pair, new here, joined the core result Dec 4, 16:04 (Brennan: "Add Grassmann"), resting on flagged axiom 6 like the rest of the join. The three planes as the complex, dual and split geometries (Yaglom 1968, Complex Numbers in Geometry). Biquaternions (Hamilton 1853) and vectors as dot plus wedge (Clifford 1878) joined the core result Dec 8 (Brennan: "Add both"), proved in the join on page 0.4.4.2.
+- **Uses:** C02, C07
+- **Sources and notes:** Lean shows the split case only when p² + 4q is a perfect square over the integers. Classical sorting of 2D real algebras by a discriminant (Kantor and Solodovnikov 1989); Cl(3,1) ≅ M4(R) (Lounesto 2001); Frobenius 1878, Hurwitz 1898. The join is 4.4.20.1's (findings 15 to 19); here its four maps are only witnesses that each system has a home, and the math needs nothing from physics: derived from axiom 1's three parts. Reading the join's −1 slice as a cell's mass, with its physics supports, is the separate result C144 (Number systems in physics), split off Dec 17, 2026 (Brennan: "Split it"). Ours: the operation's lift running through each plane, the tie to C07's wall split, and the reading of 'which number system' as a workflow step picked by the moves. Core result since Dec 4, 15:30 (Brennan: "Number systems are extremely core"); the Grassmann pair, new here, joined the core result Dec 4, 16:04 (Brennan: "Add Grassmann"). The three planes as the complex, dual and split geometries (Yaglom 1968, Complex Numbers in Geometry). Biquaternions (Hamilton 1853) and vectors as dot plus wedge (Clifford 1878) joined the core result Dec 8 (Brennan: "Add both"), proved in the join on page 0.4.4.2.
 
 ### C116 · theorem · known · bound
 
@@ -1957,6 +1958,19 @@ For a spin spread evenly over the n-dimensional ℓp ball every zero of its fiel
 - **Checks:** [`topics/2__shapes/2_2_5__shape-dial-survey/checks.py`](../topics/2__shapes/2_2_5__shape-dial-survey/checks.py) (by hand)
 - **Importance 1 (restates):** Base 1: the zeros rule is a hypothesis and the operation reading is put in; no lead yet. *Hinges on:* Moves only if the rule n ≤ 1 + p² is proved and the operation's region is what proves it.
 - **Sources and notes:** Built on Pólya, Laguerre, and Cartwright and Levinson; every even p is Pólya 1927 (J. reine angew. Math. 158) and p = 1 is very likely Popov and Sedletskii (unconfirmed); the rule at other non-even p was not found in the searches recorded on page 2.2.5 (latest Dec 8, 2026; not checked with a specialist). The Lean theorem is conditional on named analytic inputs (Pólya's base case, the climb, the break and the interval certificates)
+
+### C144 · position · reframing
+
+Number systems in physics: the number-systems result's slices (C115) are read as physics in the built join, the −1 slice as a cell's mass turn, the +1 slices as speed flips and their square-zero sum as a light ray, so the wave rule's −m² is that −1 slice and Klein–Gordon with a mass gap follows.
+
+- **What is proved, and what is only a reading:** Lean proves the algebra without the reading, built on the math side: lean-library/FusedAlgebra/Topics/Lean_4_4_20_1__MassReading.lean imports 0.4.4.1 and proves space_wave (G = a·s1 + b·s2 + c·s3 + m·mt done twice is a² + b² + c² − m²) in three named steps, the last being NumberJobs.complex_in_join (the −1 slice). That the −1 slice is a cell's mass, and that the join is space's, is the reading.
+- **Would move up with:** A Lean theorem deriving the join from the operation's tensor product (3.3.3.3) and the mass turn's tick from axioms 2b and 2c without flagged axiom 6, so the slices' physics jobs come from the axioms.
+- **Page:** [4.4.20.1-S](../topics/4__gravity/4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md) A leaning helix: is a particle's speed the tilt of its clock? (write-up ready)
+- **Lean:** `LeaningHelix.Zigzag.space_wave`, `LeaningHelix.Zigzag.speed_mass_anticommute`, `LeaningHelix.Zigzag.speed_twice`
+- **Checks:** [`topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/checks.py`](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/checks.py) (by hand)
+- **Importance 1 (restates):** Base 1: reads the math result's slices as mass, speed and light; it restates a known structure (Dirac's equation in Majorana form) on the operation rather than explaining something new. *Hinges on:* Would rise to 2 if the join were derived from the tensor product (3.3.3.3) in Lean and axiom 6's flag came off by derivation.
+- **Uses:** C115, C10, C33, C114
+- **Sources and notes:** Split from C115 on Dec 17, 2026 (Brennan: "Split it"; name left to us: "I'll leave the name of the physics side up to you"). Standard terms: Dyson's threefold way (1962: quantum theory over the real, complex or quaternion numbers); local tomography (Hardy and Wootters 2012) for the step that rules out real numbers; the Majorana form of Dirac's equation and Cl(3,1) ≅ M4(R) (Lounesto 2001) for the join. Physics supports, none needed by C115: flagged axiom 6 (a pull is a meeting, its tick), the hand-written join of 4.4.20.1 (findings 15 to 19), velocity addition as the operation (C10), jet steps (C33) and the wall as light speed (C114).
 
 ## Open
 
