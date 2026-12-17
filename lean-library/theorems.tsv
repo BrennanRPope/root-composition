@@ -4652,6 +4652,14 @@ FusedAlgebra.Topics.Lean_4_4_29_18__ClockSync	ClockSync.series_springs	propext, 
 FusedAlgebra.Topics.Lean_4_4_29_18__ClockSync	ClockSync.tidal_axis_across	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_18__ClockSync	ClockSync.tidal_axis_along	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_18__ClockSync	ClockSync.tidal_trace	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.PairWorld.pair_energy	
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.PairWorld.pair_keeps_count	
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.addPairs_count	
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.addPairs_energy	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.countingWorld_hasCheapest	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.mass_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.negative_pair_runs_away	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.pair_energy_nonneg	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_19__Whirl	Whirl.flat_no_spin	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_19__Whirl	Whirl.four_pi_lift	
 FusedAlgebra.Topics.Lean_4_4_29_19__Whirl	Whirl.hands_opposite	propext, Classical.choice, Quot.sound

@@ -39,6 +39,35 @@ Each point of the net keeps its own clock, its own zero of turn (the local-turn 
 - **Space must stretch too.** A clock field alone is a scalar, so it fails light bending and Mercury, as Nordström's theory did. The next test: does the slack field (the net drawn in, 4.4.29.16) stretch space by the same amount as the clocks slow (γ = 1)? If it does, the two together are the weak-field metric.
 - **Coils and supercoils as rungs (lead, untested).** A coil's turn per length is a first derivative of the frame; a supercoil (writhe) is set by how the axis curves, a second derivative of position (Frenet–Serret). So the first two supercoiling levels map onto the first two jet rungs. That is known differential geometry; whether it carries the pull's rungs is for the yarn test.
 
+## Why one sign (Dec 17, 2026)
+
+> Brennan, Dec 17, 2026: "Let's fix the physics models so they don't use axioms chosen so known physics comes out",
+> then "Keep pushing on all open threads". This page's forced fit (below) is that every mass slows its clock the same
+> way. The ledger on [PHYSICS-WITHOUT-TUNING.md](../../../../../docs/PHYSICS-WITHOUT-TUNING.md) proposed the kept-turn
+> rule, *a cheapest state can't decay*, as the plain principle that could replace it.
+
+**Result. If every set of kept counts has a cheapest state, no kind can carry negative mass. A pair of negative rest
+energy could be added without touching any kept count and would lower the energy every time, with no floor. Proved in
+core Lean. With 4.4.29.25's Bondi cycle (energy is what slows clocks), every mass then slows its clock the same way.**
+
+![Energy against particle–antiparticle pairs added with the kept counts unchanged: positive mass climbs from a floor,
+zero mass stays level, negative mass falls with no floor](figures/cs_one_sign.png)
+
+**1. The runaway.** Adding a pair keeps every kept count and moves the energy by the pair's rest energy. If that is
+below zero, n pairs push the energy below any bound you name
+([`OneSignMass.negative_pair_runs_away`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_18__OneSignMass.lean)). Nothing could be the cheapest state with those counts.
+
+**2. One sign.** So a cheapest state for every set of kept counts forces every pair's rest energy to be at least zero
+(`pair_energy_nonneg`). If the antiparticle has the particle's rest energy (its mirror twin), every kind's rest energy
+is at least zero (`mass_nonneg`). Read through the Bondi cycle, every source of clock slowing then has one sign, which is
+the forced fit, now a consequence.
+
+**The miss, kept.** The rule only bounds the sign. A world whose pairs cost any nonnegative amount has a cheapest state
+(`countingWorld_hasCheapest`), so the rule picks no mass. It also leans on three things it doesn't prove: that a
+cheapest state exists for every set of kept counts (stability, which `KeptTurns.cheapest_cannot_decay` only uses), that
+the antiparticle weighs what the particle does, and that energy has weight (4.4.29.25). The forced-fit flag stays on
+this page until those are settled.
+
 ## Forced fit
 
 - **Tuned:** Every mass slows its clock the same way (a lag of the same sign), put in so every pair attracts.
@@ -56,12 +85,13 @@ Each point of the net keeps its own clock, its own zero of turn (the local-turn 
 
 ## Lean
 
-`lean-library/FusedAlgebra/Topics/Lean_4_4_29_18__ClockSync.lean` (core Lean, no `sorry`). It makes the local-turn assumption explicit as a structure, `LocalClocks` (each point its own clock and inverse, no shared clock), and proves `relink_covariant`, `loop_invariant`, `link_syncs_away`, `series_springs`, `tidal_trace`, `tidal_axis_along`, `tidal_axis_across` and `schwarzschild_g00`. Everything else on this page is numerical.
+`lean-library/FusedAlgebra/Topics/Lean_4_4_29_18__ClockSync.lean` (core Lean, no `sorry`). It makes the local-turn assumption explicit as a structure, `LocalClocks` (each point its own clock and inverse, no shared clock), and proves `relink_covariant`, `loop_invariant`, `link_syncs_away`, `series_springs`, `tidal_trace`, `tidal_axis_along`, `tidal_axis_across` and `schwarzschild_g00`. `Lean_4_4_29_18__OneSignMass.lean` (Dec 17): `negative_pair_runs_away`, `pair_energy_nonneg`, `mass_nonneg` and `countingWorld_hasCheapest`. Everything else on this page is numerical.
 
 ## Known vs new
 
 - **Known:** gravitational time dilation and its slope as the weak-field pull, tides as its second derivative (Einstein 1911; any GR text); the tidal tensor (3xᵢxⱼ − r²δᵢⱼ)/r⁵; Kuramoto synchronization (Kuramoto 1975); gauge invariance making a uniform phase offset pure gauge, and Stueckelberg masses (Ruegg and Ruiz-Altaba 2004); Yukawa screening from an on-site term; spin-0 exchange attracting like sources; Nordström's scalar gravity and why it fails (Deruelle 2011); the PPN framework and bounds (Will 2014; Bertotti et al. 2003; Park et al. 2017); the exponential metric (Yilmaz; Misner 1995 on its field equations).
 - **Reframing (ours):** reading Newton's pull and tides as rungs 1 and 2 of a net of local clocks that tend to agree; the shared-clock-screens result as a test of the no-shared-clock fold; the operation's lift as the rule that gives β = 1.
+- **Known (Dec 17):** positive energy and vacuum stability (Bondi 1957 on negative mass); the antiparticle's equal mass (CPT). **Ours:** the statement on the repo's kept counts, in core Lean, and the chain to one sign of clock slowing.
 - **Possibly new, small:** the series-spring sync stiffness K·s/(K + s) is elementary, but the literature check found no source stating it in these words.
 
 ## Files
