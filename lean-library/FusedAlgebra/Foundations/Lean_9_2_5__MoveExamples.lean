@@ -79,6 +79,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder
 import FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps
 import FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers
 import FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument
+import FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate
 
 namespace Moves.Examples
 
@@ -397,7 +398,7 @@ example : ((Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).add
       ((Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).area (by decide +kernel)) :=
   Moves.Limits.NumberCurveRules.yield_equal_area_of_sum_and_sum_of_areas _ _ _
 
--- move: yield equal area of scaled curve and scaled area | query | candidate | Moves.Limits.NumberCurveRules.yield_equal_area_of_scaled_curve_and_scaled_area, Moves.Limits.IntegralRules.yield_equal_area_of_scaled_curve_and_scaled_area_of_fraction_curve
+-- move: yield equal area of scaled curve and scaled area | query | candidate | Moves.Limits.NumberCurveRules.yield_equal_area_of_scaled_curve_and_scaled_area, Moves.Limits.IntegralRules.yield_equal_area_of_scaled_curve_and_scaled_area_of_fraction_curve, Moves.Limits.GammaWithRate.yield_equal_area_of_scaled_curve_and_scaled_area_of_rising_falling, Moves.Limits.GammaWithRate.yield_equal_area_of_scaled_curve_and_scaled_area_of_outward_areas, def:scaledHeights, def:scaledOutward
 theorem slope_three_x_zero_one : Moves.Limits.Integral.SlopeBound (fun x => 3 * x) 0 1 3 := by
   intro x y _ _ _; constructor <;> grind
 example : Moves.Limits.Integral.areaUnder (fun x => 3 * x) 0 1 3 (by decide +kernel) (by decide +kernel) slope_three_x_zero_one ≈
@@ -581,7 +582,9 @@ example := Moves.Limits.GammaStepOfNumber.yield_successive_cross_product_sum_at_
 example := Moves.Limits.GammaStepOfNumber.yield_area_by_parts_of_power_times_exp (Moves.Limits.Bracket.ofRat 1)
   (fun _ => (by decide : (0 : Rat) ≤ 1)) (a := 1) (b := 2) (by decide) (by decide)
 
--- move: yield equal area by substitution | query | candidate | Moves.Limits.AreaBySubstitution.yield_equal_area_by_substitution, Moves.Limits.AreaBySubstitution.angle_area_keeps_by_turning, Moves.Limits.GammaTForm.yield_equal_area_by_substitution_of_rising_falling_power_map, Moves.Limits.GammaTForm.yield_equal_area_by_substitution_of_gamma_height, def:powerPullback
+-- move: yield equal area by substitution | query | candidate | Moves.Limits.AreaBySubstitution.yield_equal_area_by_substitution, Moves.Limits.AreaBySubstitution.angle_area_keeps_by_turning, Moves.Limits.GammaTForm.yield_equal_area_by_substitution_of_rising_falling_power_map, Moves.Limits.GammaTForm.yield_equal_area_by_substitution_of_gamma_height, def:powerPullback, Moves.Limits.GammaWithRate.yield_equal_area_by_substitution_of_rising_falling_linear_map, def:linearPullback
+-- Example (setting: stretching the ruler by c): Γ's area on [ca, cb] is c^s times the area under t^(s−1)·e^(−ct) on [a, b].
+example := @Moves.Limits.GammaWithRate.gamma_piece_equal_scaled_rate_piece
 -- Example (setting: turning the slope by 1/5): the area under 1/(1 + s²) from 1/5 to 5/12 is the area from 0 to 1/5.
 example := Moves.Limits.AreaBySubstitution.angle_area_keeps_by_turning (c := 1 / 5) (a := 0) (b := 1 / 5)
   (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
