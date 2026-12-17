@@ -34,6 +34,10 @@
   H. Round 5. `noSignal_iff`: a pull that sends no signal (two collections with the same mix stay alike after a
      tick, Gisin's argument with steering assumed) is exactly a straight line; `noSignal_linear` with no pull at rest;
      `cubic_pull_signals`; `built_noSignal`. No signalling does axiom 6's linearity job, given steering.
+  I. Round 6. Steering built on two cells: `far_reading_keeps_mix` (any far frame leaves the near mix c·ΦΦᵀ);
+     `steer_two_frames`, `readings_flat`, `readings_turned` (one shared record leaves {c, c} or {c + 1, c − 1}, the same
+     mix); `steeredNoSignal_iff_noSignal` (no signal through that record is all of round 5's assumption);
+     `cubic_steered_signals`; miss kept: `tally_reads_flat` (a tally can't be steered).
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 namespace OwnZeroTick
@@ -288,4 +292,153 @@ theorem built_noSignal (t : Built) (d2 : Int) : NoSignal (fun d1 => t.eval d1 d2
   have : (fun d1 => t.eval d1 d2) = fun d => t.count.2 * d2 + d * t.count.1 := by
     funext d; rw [built_linear]; grind
   rw [this]; exact line_noSignal _ _
+
+/-! ## I. Round 6: steering built on two cells (Dec 17, 2026)
+
+Round 5 assumed steering. Here it is built on the joint record of two cells (the product, C120), with whole-number
+amplitudes. A joint record Φ holds an entry for each pair (near value, far value). Reading the far cell along a far
+vector u leaves the near cell holding Φ u. Whatever far frame is read, the near cell's mix is the same, c·ΦΦᵀ
+(`far_reading_keeps_mix`): nothing here changes, the linear theory's own no-signalling. On the plain shared record
+Φ = [[1, 0], [0, 1]], the flat far frame leaves the near cell in {(1, 0), (0, 1)} and the turned frame leaves it in
+{(1, 1), (1, −1)}, the same mix (`steer_two_frames`). Read the near cell's displacement as the expected value of
+D = c·I + σₓ: the flat collection reads {c, c} and the turned one {c + 1, c − 1} (`readings_flat`,
+`readings_turned`). So a pull that can't be used to signal through this one record gives
+F(c + 1) + F(c − 1) = F(c) + F(c) at every c, and that is already the whole of round 5's assumption
+(`steeredNoSignal_iff_noSignal`): the pull is a straight line. At c = 1 the two collections are {2, 0} and {1, 1}.
+Miss kept: a tally, a record whose vectors have one nonzero entry, always reads c (`tally_reads_flat`), so a plain
+tally can't be steered; it takes the superposed vector (1, 1). -/
+
+/-- **A two-cell joint record.** Plain words: the shared record of a near cell and a far cell, with a whole-number
+entry for each pair (near value, far value), the product of two two-entry records. Formally: a 2×2 integer matrix
+Φ = [[e00, e01], [e10, e11]], rows near, columns far. -/
+structure JointRecord2 where
+  e00 : Int
+  e01 : Int
+  e10 : Int
+  e11 : Int
+
+/-- **Steer: read the far cell along u.** Plain words: reading the far cell along the far vector u leaves the near
+cell holding the column mix Φ u. Formally: Φ u = (e00·u₁ + e01·u₂, e10·u₁ + e11·u₂), the partial contraction. -/
+def JointRecord2.steer (Φ : JointRecord2) (u : Int × Int) : Int × Int :=
+  (Φ.e00 * u.1 + Φ.e01 * u.2, Φ.e10 * u.1 + Φ.e11 * u.2)
+
+/-- **A collection's mix.** Plain words: what every local reading of the near cell can see of a collection of
+two-entry records. Formally: Σ v vᵀ, given by its entries (1,1), (1,2), (2,2) (the unnormalised density matrix). -/
+def nearMix (l : List (Int × Int)) : Int × Int × Int :=
+  ((l.map fun v => v.1 * v.1).sum, (l.map fun v => v.1 * v.2).sum, (l.map fun v => v.2 * v.2).sum)
+
+/-- **A far reading keeps the near mix.** For any joint record and any far frame u, u' (orthogonal, each entry
+squared summing to c), the near cell's mix is c·ΦΦᵀ, whatever the frame: the linear theory sends no signal. -/
+theorem far_reading_keeps_mix (Φ : JointRecord2) (u u' : Int × Int) (c : Int)
+    (h1 : u.1 * u.1 + u'.1 * u'.1 = c) (h2 : u.2 * u.2 + u'.2 * u'.2 = c) (h3 : u.1 * u.2 + u'.1 * u'.2 = 0) :
+    nearMix [Φ.steer u, Φ.steer u'] =
+      (c * (Φ.e00 * Φ.e00 + Φ.e01 * Φ.e01), c * (Φ.e00 * Φ.e10 + Φ.e01 * Φ.e11),
+       c * (Φ.e10 * Φ.e10 + Φ.e11 * Φ.e11)) := by
+  obtain ⟨a, b, p, q⟩ := Φ
+  obtain ⟨x, y⟩ := u
+  obtain ⟨x', y'⟩ := u'
+  simp only [nearMix, JointRecord2.steer, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] at h1 h2 h3 ⊢
+  subst h1
+  refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp only <;> grind
+
+/-- The plain shared record [[1, 0], [0, 1]]. -/
+def sharedRecord : JointRecord2 := ⟨1, 0, 0, 1⟩
+/-- The flat far frame {(1, 0), (0, 1)} and the turned far frame {(1, 1), (1, −1)}. -/
+def frameFlat : List (Int × Int) := [(1, 0), (0, 1)]
+def frameTurned : List (Int × Int) := [(1, 1), (1, -1)]
+
+/-- **Two far readings, one mix here.** The flat frame leaves the near cell in {(1, 0), (0, 1)}, the turned frame in
+{(1, 1), (1, −1)}; per unit of the frame's length (1 and 2) both mixes are the identity. -/
+theorem steer_two_frames :
+    frameFlat.map sharedRecord.steer = [(1, 0), (0, 1)] ∧ frameTurned.map sharedRecord.steer = [(1, 1), (1, -1)] ∧
+    nearMix (frameFlat.map sharedRecord.steer) = (1, 0, 1) ∧
+    nearMix (frameTurned.map sharedRecord.steer) = (2 * 1, 2 * 0, 2 * 1) := by decide
+
+/-- **The displacement reading.** Plain words: the near cell's displacement, read as the expected value of
+D = c·I + σₓ (c at rest, one step either way along the superposed axis). Formally:
+(c·|v|² + 2·v₁·v₂) / |v|². -/
+def dispReading (c : Int) (v : Int × Int) : Int :=
+  (c * (v.1 * v.1 + v.2 * v.2) + 2 * v.1 * v.2) / (v.1 * v.1 + v.2 * v.2)
+
+theorem readings_flat (c : Int) : (frameFlat.map sharedRecord.steer).map (dispReading c) = [c, c] := by
+  simp [frameFlat, sharedRecord, JointRecord2.steer, dispReading]
+
+theorem readings_turned (c : Int) :
+    (frameTurned.map sharedRecord.steer).map (dispReading c) = [c + 1, c - 1] := by
+  simp [frameTurned, sharedRecord, JointRecord2.steer, dispReading]
+  omega
+
+/-- **A tally can't be steered.** A record with one nonzero entry always reads its rest value c, so a far reading
+over tallies leaves only {c, c, …}: steering needs a superposed vector such as (1, 1). -/
+theorem tally_reads_flat (c : Int) (v : Int × Int) (h : v.1 * v.2 = 0) (hn : v.1 * v.1 + v.2 * v.2 ≠ 0) :
+    dispReading c v = c := by
+  have z : 2 * v.1 * v.2 = 0 := by rw [Int.mul_assoc, h, Int.mul_zero]
+  simp only [dispReading]
+  rw [z, Int.add_zero, Int.mul_ediv_cancel _ hn]
+
+/-- **No signal through the shared record.** Plain words: whichever far frame is read, one tick of the pull F gives
+the same total here. Formally: for every rest value c, Σ F over the flat readings equals Σ F over the turned ones. -/
+def SteeredNoSignal (F : Int → Int) : Prop :=
+  ∀ c : Int, (((frameFlat.map sharedRecord.steer).map (dispReading c)).map F).sum =
+    (((frameTurned.map sharedRecord.steer).map (dispReading c)).map F).sum
+
+/-- A pull whose second difference vanishes everywhere is a straight line. -/
+theorem secondDiff_line (F : Int → Int) (h : ∀ c, F (c + 1) + F (c - 1) = F c + F c) (d : Int) :
+    F d = F 0 + d * (F 1 - F 0) := by
+  have up : ∀ n : Nat, F (n : Int) = F 0 + n * (F 1 - F 0) ∧ F ((n : Int) + 1) = F 0 + ((n : Int) + 1) * (F 1 - F 0) := by
+    intro n
+    induction n with
+    | zero => simp; grind
+    | succ m ih =>
+      obtain ⟨a, b⟩ := ih
+      have hm := h ((m : Int) + 1)
+      have e : (m : Int) + 1 - 1 = m := by omega
+      rw [e] at hm
+      push_cast
+      constructor
+      · exact b
+      · grind
+  have down : ∀ n : Nat, F (-(n : Int)) = F 0 + (-(n : Int)) * (F 1 - F 0) ∧
+      F (-(n : Int) + 1) = F 0 + (-(n : Int) + 1) * (F 1 - F 0) := by
+    intro n
+    induction n with
+    | zero => simp; grind
+    | succ m ih =>
+      obtain ⟨a, b⟩ := ih
+      have hm := h (-(m : Int))
+      have e1 : -(m : Int) - 1 = -((m : Int) + 1) := by omega
+      have e2 : -((m : Int) + 1) + 1 = -(m : Int) := by omega
+      rw [e1] at hm
+      push_cast
+      rw [e2]
+      constructor
+      · grind
+      · exact a
+  rcases Int.eq_nat_or_neg d with ⟨n, rfl | rfl⟩
+  · exact (up n).1
+  · exact (down n).1
+
+/-- **Steering does round 5's whole job.** No signal through this one shared record is exactly no signal for every
+pair of collections with the same mix: both say the pull is a straight line. -/
+theorem steeredNoSignal_iff_noSignal (F : Int → Int) : SteeredNoSignal F ↔ NoSignal F := by
+  constructor
+  · intro h
+    apply (noSignal_iff F).2
+    apply secondDiff_line
+    intro c
+    have p := h c
+    rw [readings_flat, readings_turned] at p
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Int.add_zero] at p
+    omega
+  · intro h c
+    rw [readings_flat, readings_turned]
+    have l := (noSignal_iff F).1 h
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Int.add_zero]
+    rw [l c, l (c + 1), l (c - 1)]
+    grind
+
+/-- **The cubic pull signals through the shared record**: at rest value 1 the two far frames leave {1, 1} and
+{2, 0} here, and one tick of w·d³ tells them apart (2w against 8w). -/
+theorem cubic_steered_signals (w : Int) (hw : w ≠ 0) : ¬ SteeredNoSignal (fun d => w * d ^ 3) :=
+  fun h => cubic_pull_signals w hw ((steeredNoSignal_iff_noSignal _).1 h)
 end OwnZeroTick
