@@ -6,18 +6,13 @@ count d, (2, 0) complex with count d^2, and (6, 6) with count d^3. Real values (
 for a 2-state cell and a 3-state cell read as a 6-state pair, the joint count against the product of the cells'
 counts. Saved as a 256-colour palette PNG (the repo's figure rule). Run: python3 which_records_read_locally.py
 """
-import io
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from PIL import Image
 
 
-def save_small(fig, path, **kw):
-    """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", **kw)
-    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 
 
 def count(n2, n3, d):

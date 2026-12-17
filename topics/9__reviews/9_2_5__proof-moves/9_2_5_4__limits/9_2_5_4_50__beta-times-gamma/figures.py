@@ -9,21 +9,16 @@ number, Γ(2)·Γ(3/2) = √π/2 (known math, printed for comparison).
 Steps: Γ from 2^(−(j+1)) to j + 1, Beta from 2^(−(j+1)) to 2^(j+1), as on pages 9.2.5.4.33 and 9.2.5.4.48.
 Run from this folder: python3 figures.py
 """
-import io
 import math
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from PIL import Image
 from scipy import integrate
 
 
-def save_small(fig, path, **kw):
-    """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", **kw)
-    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 
 
 a, b = 2.0, 1.5

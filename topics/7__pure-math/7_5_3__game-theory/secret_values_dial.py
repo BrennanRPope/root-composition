@@ -1,6 +1,5 @@
 # Dec 17, 2026 (Brennan: "secret valuation"). Checks with exact fractions, then draws secret_values_dial.png.
 """Secret (private) values read through a ∘ₖ b = a + b + k·ab: the dial's exponential family of value laws."""
-import io
 from fractions import Fraction as F
 circ = lambda a, b, k: a + b + k * a * b
 # Survival (chance a secret value exceeds v): S(v) = (1 + k v)^(-alpha), the dial's exponential.
@@ -27,10 +26,8 @@ print("all checks pass")
 
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from PIL import Image
-def save_small(fig, path, **kw):
-    buf = io.BytesIO(); fig.savefig(buf, format="png", **kw)
-    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 import math
 fig, ax = plt.subplots(1, 2, figsize=(11, 4.2))
 xs = [i / 100 for i in range(0, 401)]

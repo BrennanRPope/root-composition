@@ -1,18 +1,13 @@
 """Physics axioms and named assumptions, one job each: what each feeds.
 Left: the pieces (axioms in blue, named assumptions in green, measured sizes in grey, fits in orange).
 Right: the results that use them. Bundles that did more than one job are drawn as a bracket of their parts."""
-import io
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from PIL import Image
 
 
-def save_small(fig, path, **kw):
-    """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", **kw)
-    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 
 
 AX, NA, ME, FI = "#4a7bd0", "#3a9a5b", "#8a8a8a", "#e08a2c"

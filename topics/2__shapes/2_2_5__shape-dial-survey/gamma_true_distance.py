@@ -4,12 +4,16 @@ Prints, per p (a = p): the largest |F/centre - 1| (disc test: must be < 1) and t
 (half-plane test: must be > 0; weaker, and enough for the Phragmen-Lindelof finish), over 120 s in [0.05, 400]."""
 import mpmath as mp, numpy as np, sys, json
 mp.mp.dps=20
-def ratio(p,s,c=0):
-  a=mp.mpf(p)-c;q=a-1;z=1j*s;P=mp.mpf(p)
-  F=P*mp.quad(lambda x:(1-x**P)**q*x**(P-1)*mp.exp(1j*s*P*(x-1)),mp.linspace(0,1,8+int(s*p/2)))
+def centre(p,s,c=0):
+  """The Gamma centre m_hat e^{is Eg} at a = p - c (shared: gamma_two_circles.py imports it)."""
+  a=mp.mpf(p)-c;z=1j*s;P=mp.mpf(p)
   m=mp.exp(mp.loggamma(a)+mp.loggamma(1+z)-mp.loggamma(1+a+z))
   Eg=P*mp.expm1(mp.loggamma(1+z+1/P)-mp.loggamma(1+a+z+1/P)-mp.loggamma(1+z)+mp.loggamma(1+a+z))+mp.digamma(1+a+z)-mp.digamma(1+z)
-  return complex(F/(m*mp.exp(1j*s*Eg)))
+  return m*mp.exp(1j*s*Eg)
+def ratio(p,s,c=0):
+  q=mp.mpf(p)-c-1;P=mp.mpf(p)
+  F=P*mp.quad(lambda x:(1-x**P)**q*x**(P-1)*mp.exp(1j*s*P*(x-1)),mp.linspace(0,1,8+int(s*p/2)))
+  return complex(F/centre(p,s,c))
 if __name__=='__main__':
   S=np.geomspace(0.05,400,120); out={}
   print('p      max|F/C-1| (at s)     min Re(F/C) (at s)    far share p^(1-p)')
