@@ -54,7 +54,7 @@ for every n (`two_splittings_on_dial`); in slopes it says (k − 1)²·(2k − 1
 
 ## 3. The Fermat quotient lands on dial p
 
-For a prime p and a not divisible by p, Fermat's little theorem gives a whole number q(a) with a^(p−1) = 1 + p·q(a): q(a) is the element whose slope on dial p is a^(p−1). Since (ab)^(p−1) = a^(p−1)·b^(p−1) and slopes multiply, q(ab) = q(a) ∘ₚ q(b) exactly (`fermat_quotient_composes_on_dial`). Mod p the corner term drops and this is Eisenstein's logarithm rule q(ab) ≡ q(a) + q(b) (`fermat_quotient_mod_eq_sum_mod`). The Lean takes the existence of q(a) as a hypothesis; the repo's own Fermat little theorem (proof index P0646) is stated for integers mod p, and joining the two is left for later.
+For a prime p and a not divisible by p, Fermat's little theorem gives a whole number q(a) with a^(p−1) = 1 + p·q(a): q(a) is the element whose slope on dial p is a^(p−1). Since (ab)^(p−1) = a^(p−1)·b^(p−1) and slopes multiply, q(ab) = q(a) ∘ₚ q(b) exactly (`fermat_quotient_composes_on_dial`). Mod p the corner term drops and this is Eisenstein's logarithm rule q(ab) ≡ q(a) + q(b) (`fermat_quotient_mod_eq_sum_mod`). The Lean here takes the existence of q(a) as a hypothesis (the rule is the general `power_quotient_composes_on_dial`, for any dial and any power); page [7.4.7](../7_4_7__fermat-quotient-witt/README.md) discharges it for every prime from the repo's own Fermat by necklaces (`fermat_quotient_composes_on_dial_of_prime`), climbs to dial p², and finds dial p inside the Witt vectors.
 
 ## 4. Dial 2 squares slopes
 
@@ -70,8 +70,8 @@ a ∘₂ a = 2(a² + a), the slope form of (1 + 2a)² = 1 + 4(a² + a) (`self_co
 ## Open leads (future work)
 
 - **The transfer principle** (review item 2): state, for every dial at once, which results move between dials by the change of units (anywhere k can be divided by) and which can't. This page is the first instance of the "can't" side.
-- **Join the Fermat quotient to the repo's own little Fermat theorem,** so the hypothesis in section 3 is discharged inside the library.
-- **The relabelling between dials 3 and 4,** built explicitly rather than read off the class group.
+- **Join the Fermat quotient to the repo's own little Fermat theorem:** done on page [7.4.7](../7_4_7__fermat-quotient-witt/README.md) (Dec 17, 2026).
+- **The relabelling between dials 3 and 4,** built explicitly rather than read off the class group. Page [7.4.6](../7_4_6__congruence-monoids/README.md) proves the other half: no dial from 0 to 2 relabels to any dial from 3 up.
 
 ## Moves and fields
 
@@ -81,7 +81,7 @@ Uses the slopes-multiply move `Moves.yield_slope_of_composition_equal_product_of
 
 - Whole numbers (`Nat`) only; no fractions, real numbers or Mathlib.
 - The Lean proves "every atom is prime" for k ≤ 2 and "some atom is not prime" for k ≥ 3. That this is the same as unique factorisation (for a cancellative monoid where every element splits into atoms) is standard and not formalised.
-- Section 3 takes the existence of the Fermat quotient (Fermat's little theorem) as a hypothesis.
+- Section 3 takes the existence of the Fermat quotient (Fermat's little theorem) as a hypothesis here; page 7.4.7 proves it for every prime.
 - The class-group reading and the relabelling of dials 3 and 4 are shown by hand from the cited theorems, not proved or checked here. The one-length bound for dials 3, 4, 6 and its failure on dial 5 are checked numerically below 4000 only (check 8).
 
 ## Known vs new

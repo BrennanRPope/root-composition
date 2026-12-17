@@ -476,7 +476,7 @@ The lift turns the operation into multiplication: 1 + k·(a ∘ₖ b) = (1 + k·
 At k = 0 the operation is plain addition, and for every k, k·(a ∘ₖ b) = (k·a) ∘₁ (k·b), so wherever k can be divided by every nonzero dial is the operation at k = 1 in other units; over whole numbers it can't be undone and the dial carries content (unique splitting only at k = 0, 1, 2).
 
 - **Page:** [0.1.1-S](../topics/0__trunk/0_1_1__axioms/README.md) Mult-add as an axiom: what follows (write-up ready)
-- **Lean:** `CircleOp.circK_weight_zero`, `CircleOp.circK_scale`, `WholeNumberDial.every_irreducible_is_prime_on_dial_iff_le_two`
+- **Lean:** `CircleOp.circK_weight_zero`, `CircleOp.circK_scale`, `WholeNumberDial.every_irreducible_is_prime_on_dial_iff_le_two`, `CongruenceMonoids.no_relabelling_between_low_and_high_dials`
 - **Importance 0 (foundation):** Foundation: wherever k can be divided by *Hinges on:*  every nonzero dial is the operation at k = 1 in other units.
 - **Uses:** C01
 - **Sources and notes:** Rescaling of formal group laws; one curved and one flat one-parameter subgroup of the ax + b group

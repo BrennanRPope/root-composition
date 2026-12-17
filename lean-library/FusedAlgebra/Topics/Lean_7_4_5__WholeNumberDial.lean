@@ -256,16 +256,27 @@ theorem hilbert_example_on_dial_four :
 
 /-! ## 3. The Fermat quotient lands on dial p -/
 
+/-- **A power quotient composes on the dial**: if aⁿ = 1 + k·qa, bⁿ = 1 + k·qb and (ab)ⁿ = 1 + k·qab, with k ≥ 1,
+    then qab = qa ∘ₖ qb exactly.
+    Plain words: when a power of a lands on a slope of dial k, the element under it composes on dial k as the
+    numbers multiply.
+    Formal: on the numbers whose n-th power is 1 mod k, a ↦ (aⁿ − 1)/k is a monoid map from (×) to (ℕ, ∘ₖ).
+    Standard terms: the Fermat quotient (n = p − 1, k = p) and its higher versions (k = p², …). -/
+theorem power_quotient_composes_on_dial {k n a b qa qb qab : Nat} (hk : 0 < k)
+    (ha : a ^ n = 1 + k * qa) (hb : b ^ n = 1 + k * qb) (hab : (a * b) ^ n = 1 + k * qab) :
+    qab = circK k qa qb :=
+  eq_of_slope_eq hk (by
+    rw [Moves.yield_slope_of_composition_equal_product_of_slopes_of_numbers, ← ha, ← hb, ← hab, Nat.mul_pow])
+
 /-- **The Fermat quotient composes on dial p**: write a^(p−1) = 1 + p·q(a) (Fermat's little theorem says such a
-    whole number q(a) exists when p is prime and does not divide a; that step is a hypothesis here). Then
-    q(ab) = q(a) ∘ₚ q(b) exactly.
+    whole number q(a) exists when p is prime and does not divide a; that step is discharged on page 7.4.7,
+    `FermatQuotientWitt.fermat_quotient_composes_on_dial_of_prime`). Then q(ab) = q(a) ∘ₚ q(b) exactly.
     Plain words: the Fermat quotient turns multiplying into composing on dial p, with nothing left over.
     Formal: q is a monoid map from the numbers prime to p, under ×, to (ℕ, ∘ₚ). -/
 theorem fermat_quotient_composes_on_dial {p a b qa qb qab : Nat} (hp : 0 < p)
     (ha : a ^ (p - 1) = 1 + p * qa) (hb : b ^ (p - 1) = 1 + p * qb) (hab : (a * b) ^ (p - 1) = 1 + p * qab) :
     qab = circK p qa qb :=
-  eq_of_slope_eq hp (by
-    rw [Moves.yield_slope_of_composition_equal_product_of_slopes_of_numbers, ← ha, ← hb, ← hab, Nat.mul_pow])
+  power_quotient_composes_on_dial hp ha hb hab
 
 /-- **Eisenstein's logarithm rule** (1850): q(ab) ≡ q(a) + q(b) mod p, because dial p is addition mod p. -/
 theorem fermat_quotient_mod_eq_sum_mod {p a b qa qb qab : Nat} (hp : 0 < p)

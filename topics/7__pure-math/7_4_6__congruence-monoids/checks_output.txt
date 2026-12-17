@@ -1,0 +1,7 @@
+PASS 1 origin-moved rule: (a+bx)(a+by) = a + b(c + ax + ay + bxy), b <= 40
+PASS 2 moving the origin to e = (1 - a)/b gives dial b exactly; e is the identity
+PASS 3 the origin is a whole number exactly at a = 1 (b <= 200)   origins: M(1,6): 0; M(3,6): -1/3; M(4,6): -1/2; M(6,6): -5/6; M(1,10): 0; M(5,10): -2/5; M(6,10): -1/2; M(10,10): -9/10; M(1,12): 0; M(4,12): -1/4; M(9,12): -2/3; M(12,12): -11/12
+PASS 4 multiples raise the dial: (mx) o_k (my) = m (x o_km y)
+PASS 5 dials 0-2 split uniquely below 3000, dials 3-12 don't: no low dial relabels a high one
+PASS 6 the textbook element splits into 2 and into D(units mod k) pieces, so elasticity >= D/2, k = 3..20   whole-number cross-check at k = [3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 16, 18, 20] | k=3 D=2 lengths [2] | k=4 D=2 lengths [2] | k=5 D=4 lengths [2, 4] | k=6 D=2 lengths [2] | k=7 D=6 lengths [2, 6] | k=8 D=3 lengths [2, 3] | k=9 D=6 lengths [2, 6] | k=10 D=4 lengths [2, 4] | k=11 D=10 lengths [2, 10] | k=12 D=3 lengths [2, 3] | k=13 D=12 lengths [2, 12] | k=14 D=6 lengths [2, 6] | k=15 D=5 lengths [2, 4, 5] | k=16 D=5 lengths [2, 4, 5] | k=17 D=16 lengths [2, 16] | k=18 D=6 lengths [2, 6] | k=19 D=18 lengths [2, 18] | k=20 D=5 lengths [2, 4, 5]
+6 of 6 checks pass

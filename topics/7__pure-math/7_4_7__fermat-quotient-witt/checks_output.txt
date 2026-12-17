@@ -1,0 +1,9 @@
+PASS 1 a^(p-1) = 1 + p q(a) for every prime p < 60 and a < 300 it doesn't divide
+PASS 2 q(ab) = q(a) o_p q(b) exactly, primes p < 30, a, b < 120   example p=5: q(2)=3, q(3)=16, q(6)=259 = 3 + 16 + 5*3*16
+PASS 3 Wieferich bases are closed under product (p < 30, below 2000)   first ones: p=2: [1, 5, 9, 13]; p=3: [1, 8, 10, 17]; p=5: [1, 7, 18, 24]; p=7: [1, 18, 19, 30]
+PASS 4 the second quotient composes on dial p^2 (p < 20, a, b < 40)
+PASS 5 ghost x0^p + p x1 is multiplicative under the Witt product; same x0 and same ghost means same vector
+PASS 6 one-units multiply as dial p: (1, x)(1, y) = (1, x o_p y), ghost = slope 1 + p x
+PASS 7 the whole number a has ghost a^p + p(-a q(a)) = a: its Witt coordinate is -a q(a) (p < 40, a < 500)
+PASS 8 the Witt carry ((x+y)^n - x^n - y^n)/n is whole for every prime n < 60 and breaks for every composite n < 40   at n = 4, x = y = 1: 2^4 - 2 = 14, not a multiple of 4
+8 of 8 checks pass
