@@ -33,7 +33,7 @@ is a candidate for the same move: one plain principle in, the form out.
 | Space stretches as clocks slow, γ = 1; light bending, Mercury (C69, C80) | The cheapest sync cost that doesn't charge for sliding points, which is general relativity's own assumption | Weak-field gravity derived from frames, with *sliding points is only relabelling* as the principle | Both halves proved at first order (4.4.29.30): loop turns are fair on any finite grid, and fairness plus energy and momentum kept leave one field equation, which gives γ = 1 for any still mass (Lean, Dec 17); kept itself now follows from reciprocity (step 7). Still assumed: the five-term list, reciprocity and the still mass's source | medium |
 | Redshift: energy priced by clock rate (C70) | An unproven coupling of energy to clocks | Redshift from *energy is counted in turns* plus *nothing is lost round a loop* (the repo's append-only log and `loop_invariant`) | Bondi's photon cycle is proved in Lean on two cells (4.4.29.25, Dec 17): nothing lost round a loop forces the light factor 1/(1 + g), and stacked drops compose by the operation. Still assumed: energy falls like mass (energy has weight) | medium |
 | Every mass pulls the same way (4.4.29.18) | A chosen sign: every mass slows its clock alike | Attraction from *the cheapest state can't decay* (`KeptTurns.cheapest_cannot_decay`), which would make kept turn counts one sign | Proved in Lean (4.4.29.18, Dec 17): a pair of negative rest energy leaves no cheapest state, so a cheapest state for every kept count forces mass ≥ 0. Still assumed: one energy floor for every size of world (what "a cheapest state exists" becomes for finite worlds, Lean), the antiparticle's equal mass, energy has weight | medium |
-| A pull is a meeting (axiom 6, C121) | Flagged reading; a cubic pull and sine sync pass every other rule | Linear pulls from *nothing outruns the wall*: with threads, a nonlinear update would let a far reading send a signal (Gisin 1990; Polchinski 1991) | Rebuild that argument on two cells; it is circular until threads rest on local reading (row 5) and not on axiom 6 | medium |
+| A pull is a meeting (axiom 6, C121) | Flagged reading; a cubic pull and sine sync pass every other rule | Linear pulls from *nothing outruns the wall*: with threads, a nonlinear update would let a far reading send a signal (Gisin 1990; Polchinski 1991) | Whole-number core proved (`OwnZeroTick.noSignal_iff`, eighth step); left: build steering on the product of two cells, so threads rest on local reading (row 5) and not on axiom 6 | medium |
 | One time, three space (C47) | Three requirements held, not derived | A result, once complex values and the wall are | Rows 4 and 1 | follows |
 | Particle rope: stiffnesses 8 and 1/4, the loose coil, colour (4.4.29.4 to 4.4.29.14) | Tuned to the particle list | A model whose particle list is an output | A principle fixing the stiffness ratio. One lead: k = i commutes with one coil and anticommutes with the other, so the ratio might be algebra, not a knob. Landau's lowest-order rule gives the width cost's shape (w² − 1)², but not its knob | low |
 
@@ -224,6 +224,22 @@ Bianchi identity. Write-up and figure: [4.4.29.30](../topics/4__gravity/4_4__tim
 axiom 3's pull is shown to be going downhill on one cost, the same step that would retire flagged axiom 6; and it is
 Newton's action equals reaction, the Newton work's open rung. Redshift's *kept* (round a loop) is a separate piece
 still to do.
+
+## Eighth step: a pull that sends no signal is linear
+
+**The journey.** Axiom 6 reads a pull as a meeting, which makes it linear; rounds 2 and 3 of the own-zero-tick page
+showed that every other rule there lets a cubic pull through. The plain principle that rules it out is that a far
+reading can't send a signal (Gisin 1990; Polchinski 1991). Lean now proves the whole-number core of it: a pull sends
+no signal, meaning any two collections with the same size and sum keep the same total, exactly when it is a straight
+line (`OwnZeroTick.noSignal_iff`), and with no pull at rest it is linear (`noSignal_linear`). One comparison, n beside
+zeros against n ones, does every n at once. The cubic pull fails on {2, 0} against {1, 1}, 8 against 2
+(`cubic_pull_signals`). Write-up and figure: [4.4.29.32.1.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md), section "Round 5".
+
+**The miss, and what it could become.** The argument needs a far reading that can leave a cell in either of two
+collections with the same mix (steering; Hughston, Jozsa and Wootters 1993), and that is assumed here. On a plain tally
+it fails, since a classical mix splits only one way. Building one steering pair on the product of two cells (C120) with
+complex values would make axiom 6's linearity a consequence of *nothing outruns the wall*, so its flag could be
+proposed for retirement, on Brennan's word.
 
 ## Standing on the math side: number systems
 

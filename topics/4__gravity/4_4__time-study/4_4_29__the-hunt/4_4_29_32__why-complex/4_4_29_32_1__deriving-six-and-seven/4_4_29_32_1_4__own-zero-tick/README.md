@@ -161,6 +161,41 @@ Still open: a meeting of phases that turns by a whole number round the clock (it
 stay in with the adopted reading; whether it gives slow clocks near a mass is untested. Nothing here derives the
 reading itself: that is still round 3's independence result.
 
+## Round 5: no signalling makes a pull linear (Dec 17, 2026)
+
+> Brennan, Dec 17, 2026: "Let's fix the physics models so they don't use axioms chosen so known physics comes out",
+> then "Keep pushing on all open threads". The physics ledger
+> ([PHYSICS-WITHOUT-TUNING.md](../../../../../../../docs/PHYSICS-WITHOUT-TUNING.md)) listed axiom 6's linearity as a
+> reading chosen to fit, with Gisin's no-signalling argument as the plain principle that could replace it.
+
+**Result. A pull that can't be used to send a signal is a straight line, proved in core Lean with whole numbers, and
+with no pull at rest it is linear. The cubic pull that rounds 2 and 3 couldn't rule out sends a signal. So no
+signalling does axiom 6's linearity job, given one assumption: a far reading can leave a cell in either of two
+collections of values with the same mix.**
+
+![Two collections with the same mix, {2, 0} and {1, 1}: before the tick both total 2; after a straight-line pull both
+still total 2, so nothing is sent; after the cubic pull one totals 8 and the other 2, so the far reading's choice shows
+here](figures/no_signal_pull.png)
+
+20. **The picture.** Two cells share a thread. A reading on the far cell can leave this cell in the collection
+    {2, 0} or in {1, 1}: the same count and the same sum, so from here the two are the same mix. If one tick of the
+    pull made them differ, the far reading's choice would show here at once, a signal faster than the wall allows.
+21. **No signal is a straight line.** A pull sends no signal when any two collections of the same size and sum keep
+    the same total after a tick ([`OwnZeroTick.NoSignal`](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean)). One comparison covers every n ≥ 0 at once: n beside
+    n − 1 zeros has the mix of n ones, so F(n) = F(0) + n·(F(1) − F(0)); its mirror, −n beside n against two zeros,
+    covers the rest (`noSignal_iff`). With no pull at rest, F(d) = d·F(1) (`noSignal_linear`).
+22. **The cubic signals; meetings don't.** {2, 0} against {1, 1} gives 8w against 2w under w·d³
+    (`cubic_pull_signals`), while every pull built by meetings is a straight line and sends nothing
+    (`built_noSignal`). So the class round 2 got from "a pull is a meeting" is exactly the class no signalling allows.
+
+**The miss, and what it would take.** The argument needs a far reading that can pick between two collections with the
+same mix. That is steering (Schrödinger 1935; Hughston, Jozsa and Wootters 1993), and here it is assumed, not built.
+On a plain tally it fails: a classical mix splits into its parts only one way, so every pull is safe and nothing is
+forced. It needs the joint record of two cells, which axioms 2b and 7a to 7c already give as the product (C120, Lean),
+and a record with more than one way to split, which complex values have (steps 1 to 3 of the physics ledger). Building
+one steering pair on the product in Lean would make axiom 6's linearity a consequence of no signalling, and would let
+its flag be proposed for retirement, on Brennan's word.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -186,6 +221,8 @@ Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS
 - Section F: integers, a ring of three; sine sync and its reach are checked numerically only.
 - Section G: integers, a clock of n grains standing in for a turn; the sine and rate-sync rows are checked
   numerically only, and slow clocks near a mass are 4.4.29.18's numerical result.
+- Section H: integers, with whole-number weights (a collection repeats values); steering, a far reading leaving
+  this cell in either of two collections with the same mix, is assumed (Hughston, Jozsa and Wootters 1993).
 - Modelling readings: a pull on a cell is its meeting with its neighbours' displacements, built by the operation
   (round 2); a frame's history entries share the frame's zero (axiom 2 on a record, as in C120); the frame's
   zero of rate is its own too (axiom 2 on the step); a tick reads only the last two entries (C113).
@@ -202,11 +239,15 @@ Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS
   meeting, which makes it linear while keeping information and the wall don't, and the round 3 bound that the
   operation and the other axioms don't force that reading; round 4's link that the same reading picks rate sync over
   phase sync (that a pull added to a phase can't be linear is elementary).
+- Known (round 5): a nonlinear update would let entangled cells signal (Gisin 1990; Polchinski 1991); every
+  decomposition of a mixed state can be steered (Schrödinger 1935; Hughston, Jozsa and Wootters 1993); functions that
+  respect averages are affine (elementary). Ours: the core-Lean whole-number proof, with one comparison for every n and
+  its mirror, and the reading that it does axiom 6's linearity job.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py). Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py). Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources

@@ -25,6 +25,15 @@
      undone. `built_linear`, `cubic_not_built`: a pull built from the neighbour displacements by the operation (a
      meeting) is a whole-number mix of them, so it is linear, and the cubic isn't built. `magic_step`: at strength 1
      a wave moves exactly one cell per tick.
+  F. Round 3. `lone_rezero_const`: a pull that can't see a neighbour's lone zero shift is constant, so neighbours'
+     zeros are synced (axiom 3) before a pull exists. `cring3_zero`, `cring3_mirror`, `cring3_back`: a cubic pull
+     toward both neighbours keeps the own zero, the mirror and the undo, yet isn't a meeting, so "a pull is a
+     meeting" isn't derived from them.
+  G. Round 4. `phase_pull_not_linear`, `built_phase`: a pull added to a phase can't be linear unless zero, while a
+     meeting of phases is a whole-number turn round the clock.
+  H. Round 5. `noSignal_iff`: a pull that sends no signal (two collections with the same mix stay alike after a
+     tick, Gisin's argument with steering assumed) is exactly a straight line; `noSignal_linear` with no pull at rest;
+     `cubic_pull_signals`; `built_noSignal`. No signalling does axiom 6's linearity job, given steering.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 namespace OwnZeroTick
@@ -210,4 +219,73 @@ theorem built_phase (n d1 d2 : Int) (t : Built) : (t.eval (d1 + n) d2) % n = (t.
   have : t.count.1 * (d1 + n) + t.count.2 * d2 = (t.count.1 * d1 + t.count.2 * d2) + n * t.count.1 := by
     rw [Int.mul_add, Int.mul_comm t.count.1 n]; omega
   rw [this, Int.add_mul_emod_self_left]
+/-! ## H. Round 5: no signalling makes a pull linear (Dec 17, 2026)
+
+Gisin's argument (1990), with whole-number weights. A far reading can leave a cell in either of two collections of
+values with the same count and the same sum, the same mix (steering, Hughston–Jozsa–Wootters 1993, assumed here). If
+one tick of the pull F told the two collections apart, the far reading would have sent a signal. So a pull that sends
+no signal gives the same total over any two collections of the same size and sum (`NoSignal`), and that holds exactly
+when F is a straight line (`noSignal_iff`). With no pull at rest it is linear (`noSignal_linear`). The cubic pull
+signals (`cubic_pull_signals`), and every pull built by meetings sends none (`built_noSignal`). -/
+
+/-- **A pull that sends no signal.** Plain words: any two collections of values with the same count and the same
+sum, the same mix seen from afar, give the same total after one tick of the pull, so a far reading that picks one
+collection or the other can't be told from here. Formally: for all lists l, l' of whole numbers with equal length and
+equal sum, Σ F(l) = Σ F(l'). -/
+def NoSignal (F : Int → Int) : Prop :=
+  ∀ l l' : List Int, l.length = l'.length → l.sum = l'.sum → (l.map F).sum = (l'.map F).sum
+
+theorem sum_map_line (a b : Int) (l : List Int) :
+    (l.map (fun d => a + d * b)).sum = l.length * a + l.sum * b := by
+  induction l with
+  | nil => simp
+  | cons x t ih => simp only [List.map_cons, List.sum_cons, List.length_cons, ih]; push_cast; grind
+
+/-- A straight-line pull sends no signal: its total over a collection depends only on the count and the sum. -/
+theorem line_noSignal (a b : Int) : NoSignal (fun d => a + d * b) := by
+  intro l l' hl hs
+  rw [sum_map_line, sum_map_line, hl, hs]
+
+/-- For whole numbers n ≥ 0: n beside n − 1 zeros has the mix of n ones, so F(n) = F(0) + n·(F(1) − F(0)). -/
+theorem noSignal_nat (F : Int → Int) (h : NoSignal F) (n : Nat) : F n = F 0 + n * (F 1 - F 0) := by
+  cases n with
+  | zero => simp
+  | succ m =>
+    have p := h ((m + 1 : Nat) :: List.replicate m 0) (List.replicate (m + 1) 1) (by simp) (by simp)
+    simp [List.map_replicate] at p
+    push_cast at p ⊢
+    grind
+
+/-- **No signal, exactly when the pull is a straight line.** One comparison covers every n ≥ 0 at once, and its
+mirror (−n beside n has the mix of two zeros) covers the rest. -/
+theorem noSignal_iff (F : Int → Int) : NoSignal F ↔ ∀ d, F d = F 0 + d * (F 1 - F 0) := by
+  constructor
+  · intro h d
+    rcases Int.eq_nat_or_neg d with ⟨n, rfl | rfl⟩
+    · exact noSignal_nat F h n
+    · have p := h [-(n : Int), n] [0, 0] (by simp) (by simp; omega)
+      simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] at p
+      have q := noSignal_nat F h n
+      grind
+  · intro hF
+    have : F = fun d => F 0 + d * (F 1 - F 0) := funext hF
+    rw [this]; exact line_noSignal _ _
+
+/-- **With no pull at rest, linear.** A pull that sends no signal and is zero at zero displacement is F(d) = d·F(1). -/
+theorem noSignal_linear (F : Int → Int) (h : NoSignal F) (h0 : F 0 = 0) (d : Int) : F d = d * F 1 := by
+  rw [(noSignal_iff F).mp h d, h0]; grind
+
+/-- **The cubic pull signals.** The collections {2, 0} and {1, 1} have the same mix, but one tick of w·d³ gives 8w
+against 2w: a far reading could choose which, and be seen. -/
+theorem cubic_pull_signals (w : Int) (hw : w ≠ 0) : ¬ NoSignal (fun d => w * d ^ 3) := by
+  intro h
+  have p := h [2, 0] [1, 1] (by simp) (by simp)
+  simp at p
+  omega
+
+/-- **A pull built by meetings sends no signal**, in each displacement (`built_linear` makes it a straight line). -/
+theorem built_noSignal (t : Built) (d2 : Int) : NoSignal (fun d1 => t.eval d1 d2) := by
+  have : (fun d1 => t.eval d1 d2) = fun d => t.count.2 * d2 + d * t.count.1 := by
+    funext d; rw [built_linear]; grind
+  rw [this]; exact line_noSignal _ _
 end OwnZeroTick

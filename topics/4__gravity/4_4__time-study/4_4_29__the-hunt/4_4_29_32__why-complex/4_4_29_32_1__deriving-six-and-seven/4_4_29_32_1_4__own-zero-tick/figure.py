@@ -1,5 +1,16 @@
 """Figure for 4.4.29.32.1.4: the tick sees only the step; with no pull it is the dual turn; neighbour pulls give circles or hyperbolas."""
 import numpy as np
+import io
+from PIL import Image
+
+
+def save_small(fig, path, **kw):
+    """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", **kw)
+    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -48,4 +59,4 @@ ax[2].set_title("A wave's tick: size 1, three planes")
 ax[2].legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), fontsize=8)
 
 fig.tight_layout()
-fig.savefig("figures/own_zero_tick.png", dpi=110, bbox_inches="tight")
+save_small(fig, "figures/own_zero_tick.png", dpi=110, bbox_inches="tight")
