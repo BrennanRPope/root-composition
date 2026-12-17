@@ -4635,6 +4635,18 @@ FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice	BudgetPrice.loop_unchanged_by_pr
 FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice	BudgetPrice.numeraire	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice	BudgetPrice.potential_game	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice	BudgetPrice.shadow_price_is_potential	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.along_einstein	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.along_einstein_identity	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.along_eta	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.conserved_iff	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.divergence_fair	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.fair_iff	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.fieldEq_slide	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.gamma_one	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.gamma_one_witness	propext
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.sgn_values	propext
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.time_einstein	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.trace_einstein	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_30__SlideFairGrid	SlideFairGrid.curvature_of_slide_eq_curvature	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_30__SlideFairGrid	SlideFairGrid.forwardDifference_comm	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_30__SlideFairGrid	SlideFairGrid.forwardDifference_reverse3	propext, Classical.choice, Quot.sound

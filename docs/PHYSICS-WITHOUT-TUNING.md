@@ -30,7 +30,7 @@ is a candidate for the same move: one plain principle in, the form out.
 | ħ and G (C53) | Measured | Measured numbers, stated as such; one ratio between them could become a prediction | A cell count that fixes one ratio (C53's area bound is a start) | low |
 | Complex values (C82) | Flagged axioms 6, 7b, 7c, and the quarter turn read from C70 | Complex values from one plain rule, *a pair is read locally*, which is axiom 1b's picture applied to readings | Proved today for every size and kind (below); still to do: rule out plain tallies without axiom 6 | high |
 | Two cells as a product; threads (C120, C98) | Flagged axioms 7b and 7c | 7c as the *nothing lost* half of local reading; 7b as *composing systems doesn't depend on order of gathering*, the structure every operational theory assumes | Second step below: local reading does 7c's job but not 7b's (conjugation passes it and fails grouping). The mix-of-products part never needed either | medium for 7c, low for 7b |
-| Space stretches as clocks slow, γ = 1; light bending, Mercury (C69, C80) | The cheapest sync cost that doesn't charge for sliding points, which is general relativity's own assumption | Weak-field gravity derived from frames, with *sliding points is only relabelling* as the principle | The fair half is proved on any finite grid (4.4.29.30). The other half: show loop turns are the only fair cost at lowest order (the Fierz–Pauli uniqueness, now cited) | medium |
+| Space stretches as clocks slow, γ = 1; light bending, Mercury (C69, C80) | The cheapest sync cost that doesn't charge for sliding points, which is general relativity's own assumption | Weak-field gravity derived from frames, with *sliding points is only relabelling* as the principle | Both halves proved at first order (4.4.29.30): loop turns are fair on any finite grid, and fairness plus energy and momentum kept leave one field equation, which gives γ = 1 for any still mass (Lean, Dec 17). Still assumed: the five-term list and the still mass's source | medium |
 | Redshift: energy priced by clock rate (C70) | An unproven coupling of energy to clocks | Redshift from *energy is counted in turns* plus *nothing is lost round a loop* (the repo's append-only log and `loop_invariant`) | Rebuild Bondi's photon cycle (1964; Einstein 1911) on two cells in fractions | medium |
 | Every mass pulls the same way (4.4.29.18) | A chosen sign: every mass slows its clock alike | Attraction from *the cheapest state can't decay* (`KeptTurns.cheapest_cannot_decay`), which would make kept turn counts one sign | Show a kept count of the other sign could decay, untested | medium |
 | A pull is a meeting (axiom 6, C121) | Flagged reading; a cubic pull and sine sync pass every other rule | Linear pulls from *nothing outruns the wall*: with threads, a nonlinear update would let a far reading send a signal (Gisin 1990; Polchinski 1991) | Rebuild that argument on two cells; it is circular until threads rest on local reading (row 5) and not on axiom 6 | medium |
@@ -151,6 +151,24 @@ stand where Hardy's simplicity axiom stands, and it comes from the operation's s
 reading, not a theorem: it would need a proof that a meeting of three always splits into meetings of two in the
 record, which the operation's grouping suggests but doesn't yet give. If it held, claims 1 to 3 together would give
 the count, and local reading would then pick tallies or complex values on its own, real values included out.
+
+## Fourth step: γ = 1 from two plain rules
+
+**The journey.** The ledger had γ = 1 half done: loop turns are fair to sliding points on any grid, but the converse,
+that fairness picks the loop-turn equation, was cited from Fierz and Pauli. The first try asked fairness alone to do
+it. It doesn't: it leaves a curvature part and a pure trace part free. The second rule needed is that a still mass keeps
+its energy and momentum, which is a plain principle and not tuned to anything.
+
+**The result (Lean, core, whole numbers, built Dec 17).** Of the five coefficients of a two-derivative field equation,
+fairness ties three (`FairFieldEquation.fair_iff`) and conservation one more (`conserved_iff`), leaving the linearised
+Einstein equation. For any still mass, every solution stretches space across a wave as much as it slows clocks
+(`gamma_one`), and solutions exist (`gamma_one_witness`). Write-up, figure and assumptions:
+[4.4.29.30](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_30__ruler-check/README.md), section "The one
+fair field equation".
+
+**What it could become.** The two assumptions left are both checkable here. The five-term list is a finite count that
+Lean could do outright. Energy and momentum kept could come from the operation's own "nothing lost" reading (axiom 7c),
+which would tie this model to the quantum side's step 2.
 
 ## Assumptions
 
