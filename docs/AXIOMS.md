@@ -201,7 +201,7 @@ What the old wording said that is now proved, kept as core results and no longer
 
 - **Turns are multiplications** by a cell's values: from 2b alone (C119, `NoSharedZero.rezero_is_mult`), on any set.
 - **A frame's tick is one of those turns**, reading its last two entries (what was axiom 5): from 2b, 2c and 6
-  (C121, C113; the proof moves a frame's rest as well as its zero, `OwnZeroTick.tick_from_rest`, and a frame's rest is
+  (C121, C113; the proof moves a frame's rest as well as its zero, with C119's `NoSharedZero.rezero_is_mult` read on the step, and a frame's rest is
   its state of motion, 2c).
 - **Two cells combine as a product** (the tensor product over fractions), and the four-product record: from 2b and
   7a to 7c (C120, Lean, for any number of cells since Dec 8: every adding record of n cells is a mix of the 2^n

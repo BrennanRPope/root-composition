@@ -18,6 +18,8 @@ mark where the operation stops.
 [leads list](LEADS.md#the-list), pages [5.5.2](../topics/5__fields/5_5_2__dial-potential/README.md), [4.2.5.25](../topics/4__gravity/4_2_5__forces-as-curvature/4_2_5_25__round29/README.md)), the Lee–Yang result read for magnets (part of the
 Lee–Yang paper), and [Reality Check](REALITY-CHECK.md) as a tool for screening theories.
 
+**Being reworked (Dec 17, 2026):** on Brennan's word, "Let's fix the physics models so they don't use axioms chosen so known physics comes out", the tuned piece of each physics model is now listed beside a plain principle that could replace it, in [PHYSICS-WITHOUT-TUNING.md](PHYSICS-WITHOUT-TUNING.md). The entries below stay parked as written until a model there rests on a principle.
+
 ## Newton's G and the gravity-flow dictionary
 
 - **Where it stood:** closed twice. The one-loop running of G is exactly the weighted circle operation, and it turns out
