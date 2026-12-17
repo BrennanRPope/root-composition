@@ -4737,7 +4737,6 @@ FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.ring3_zero	prope
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.spring_moves_zero	
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.tick0_rest	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.tick0_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.tick_from_rest	
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.tick_from_zero	
 FusedAlgebra.Topics.Lean_4_4_29_32_1__ReadingsFromCore	ReadingsFromCore.J_sq	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1__ReadingsFromCore	ReadingsFromCore.circ_order_gap	propext, Classical.choice, Quot.sound
