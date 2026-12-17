@@ -13,9 +13,14 @@ pins each point of the path in a small box for each sig, with no traced path. On
 The remainder |e^W - 1 - W| is bounded as in gamma_hand_total.py (Taylor's integral remainder, min-ed with the crude
 bound). The flat leg at depth D = min(p pi/2, pi) starts no further left than relation I allows at y = D, and its
 integrand is explicit there.
-ONE STEP IS TESTED, NOT PROVED: the forward leg moves outward (x and y never fall) and the back leg inward. The test
-at the bottom traces 360 paths (p 1.05 to 100, s 0.02 to 2000) and finds no exception, and the forward leg also stays
-in the wedge Re v <= 0, Re(lam v) <= 0, opposite to the back leg's (proved) wedge.
+THE OUTWARD STEP (Dec 17, proved on paper): the forward leg moves outward (x and y never fall) and the back leg inward.
+In zeta = 1/(e^u - 1) = A'(u), h'(u) = q zeta - (1+is), the saddle is the corner zeta* = (1+is)/q, and the steepest path
+moves by d zeta/d sigma = sigma zeta(1+zeta)/h'. x rises iff Re h' < 0 and y rises iff Im h' < 0, i.e. iff zeta is in the
+quarter-plane Q = {Re zeta < 1/q, Im zeta < s/q}. On Q's vertical wall the velocity's real part is
+-sigma Im(zeta)(1 + 2/q)/|h'| < 0, on its horizontal wall the imaginary part is -sigma (s/q)(1 + 2 Re zeta)/|h'| < 0,
+wherever Im zeta > 0 and Re zeta > -1/2, which is exactly the image of Fable's box (0 < y < pi, Re u > 0). So the forward
+leg, which starts into Q, never leaves it; the back leg's quarter-plane (both inequalities reversed) traps it the same way.
+Checked below: velocities on the walls at 200,000 random points, and 360 traced paths.
 STILL COMPUTED: the sums over sig (8,000 points per leg), the flat leg's sum, the constants E[g] and |m| (mpmath),
 and the sampling of s (24 values from 0.05 to 1000). Floating point.
 """
@@ -79,6 +84,14 @@ def total(p,s,c0=0.0):
   Wu=W(u); lw=h(u).real-lmh
   rest=(rem(np.abs(Wu),Wu.real,lw,'int')*du).sum()
   return tot+rest,rest
+def barrier_test(N=200000):
+  rng=np.random.default_rng(1); worst=[-1.0]*4
+  for _ in range(N):
+    p=1+10**rng.uniform(-2,2); q=p-1; s=10**rng.uniform(-2,3.5)
+    for k,z in enumerate((1/q+1j*rng.uniform(0,s/q), rng.uniform(-0.5,1/q)+1j*s/q,
+                          1/q+1j*s/q*(1+10**rng.uniform(-3,3)), 1/q*(1+10**rng.uniform(-3,3))+1j*s/q)):
+      v=z*(1+z)/(q*z-(1+1j*s)); c=(v.real, v.imag, -v.real, -v.imag)[k]/abs(v); worst[k]=max(worst[k],c)
+  return worst
 def monotone_test():
   from gamma_steep_path import trace
   from gamma_hand_total import trace_to_depth
@@ -99,4 +112,5 @@ if __name__=='__main__':
   with mpr.Pool(len(P)) as pool: res=pool.map(run,P)
   print('worst over 24 s in [0.05, 1000] at a = p; must stay under 1')
   for p,w in res: print(f'  p = {p:5}: total {w[0]:.3f} at s = {w[2]:.2f}  (flat leg {w[1]:.3f})')
+  w=barrier_test(); print('outward part of the velocity on the four walls, largest (must be <= 0):',[round(x,6) for x in w])
   n,bad=monotone_test(); print(f'outward/inward legs and the forward wedge: {n} traced paths, {bad} exceptions')
