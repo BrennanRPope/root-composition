@@ -564,6 +564,124 @@ theorem innerEnd_anti (j : Nat) : ∀ d, innerEnd (j + d) ≤ innerEnd j
 theorem outerEnd_mono (j d : Nat) : outerEnd j ≤ outerEnd (j + d) := by
   simp only [outerEnd]; push_cast; have := Rat.natCast_nonneg (a := d); grind
 
+/-- **Shell bounds**: pieces of area over [x, y] (0 < x ≤ y) that join, and two chains of ends, inner ends falling
+    toward 0 and outer ends rising, with each shell between neighbouring ends holding at most a constant times
+    1/(k + 1) − 1/(k + 2). Plain words: if every ring of an area, near 0 and far out, is small enough that the rings
+    telescope, the area out to both ends settles. Formal: from these fields, `ShellBounds.outward` is an
+    `OutwardAreas` whose step-j area is the piece from inner j to outer j, with tail (nearC + farC)/(j + 1).
+    Standard terms: comparison test for improper integrals, dyadic (shell) decomposition (analysis). Used for Γ
+    (this page) and B(a, b) (page 9.2.5.4.48). -/
+structure ShellBounds where
+  piece : (x y : Rat) → 0 < x → x ≤ y → Bracket
+  piece_nonneg : ∀ x y hx hxy, ofRat 0 ≤ piece x y hx hxy
+  piece_join : ∀ {x y z : Rat} (hx : 0 < x) (hxy : x ≤ y) (hyz : y ≤ z),
+    piece x z hx (Rat.le_trans hxy hyz) ≈ add (piece x y hx hxy) (piece y z (lt_le_trans hx hxy) hyz)
+  piece_zero : ∀ x hx, piece x x hx Rat.le_refl ≤ ofRat 0
+  inner : Nat → Rat
+  outer : Nat → Rat
+  inner_pos : ∀ j, 0 < inner j
+  inner_succ_le : ∀ j, inner (j + 1) ≤ inner j
+  inner_le_outer : ∀ j, inner j ≤ outer j
+  outer_le_succ : ∀ j, outer j ≤ outer (j + 1)
+  nearC : Rat
+  farC : Rat
+  nearC_nonneg : 0 ≤ nearC
+  farC_nonneg : 0 ≤ farC
+  near_shell : ∀ k, piece (inner (k + 1)) (inner k) (inner_pos (k + 1)) (inner_succ_le k) ≤
+    ofRat (nearC * (overNext k - overNext (k + 1)))
+  far_shell : ∀ k, piece (outer k) (outer (k + 1)) (lt_le_trans (inner_pos k) (inner_le_outer k)) (outer_le_succ k) ≤
+    ofRat (farC * (overNext k - overNext (k + 1)))
+
+namespace ShellBounds
+
+variable (B : ShellBounds)
+
+theorem inner_anti (j : Nat) : ∀ d, B.inner (j + d) ≤ B.inner j
+  | 0 => Rat.le_refl
+  | d + 1 => Rat.le_trans (B.inner_succ_le (j + d)) (inner_anti j d)
+
+theorem outer_mono (j : Nat) : ∀ d, B.outer j ≤ B.outer (j + d)
+  | 0 => Rat.le_refl
+  | d + 1 => Rat.le_trans (outer_mono j d) (B.outer_le_succ (j + d))
+
+theorem outer_pos (j : Nat) : 0 < B.outer j := lt_le_trans (B.inner_pos j) (B.inner_le_outer j)
+
+/-- The band between the inner ends of steps j and j + d holds at most nearC · (1/(j+1) − 1/(j+d+1)). -/
+theorem near_band (j : Nat) : ∀ d, B.piece (B.inner (j + d)) (B.inner j) (B.inner_pos (j + d)) (B.inner_anti j d) ≤
+    ofRat (B.nearC * (overNext j - overNext (j + d)))
+  | 0 => le_trans (B.piece_zero _ _) (fun _ => by simp only [ofRat]; grind)
+  | d + 1 => by
+    have J := B.piece_join (B.inner_pos (j + (d + 1))) (B.inner_succ_le (j + d)) (B.inner_anti j d)
+    have sh := B.near_shell (j + d)
+    have ih := near_band j d
+    refine le_of_equal_le (equal_symm J) (equal_refl _) (le_trans (add_le_add sh ih) ?_)
+    intro n
+    simp only [add, ofRat]
+    grind
+
+/-- The band between the outer ends of steps j and j + d holds at most farC · (1/(j+1) − 1/(j+d+1)). -/
+theorem far_band (j : Nat) : ∀ d, B.piece (B.outer j) (B.outer (j + d)) (B.outer_pos j) (B.outer_mono j d) ≤
+    ofRat (B.farC * (overNext j - overNext (j + d)))
+  | 0 => le_trans (B.piece_zero _ _) (fun _ => by simp only [ofRat]; grind)
+  | d + 1 => by
+    have J := B.piece_join (B.outer_pos j) (B.outer_mono j d) (B.outer_le_succ (j + d))
+    have f := B.far_shell (j + d)
+    have ih := far_band j d
+    refine le_of_equal_le (equal_symm J) (equal_refl _) (le_trans (add_le_add ih f) ?_)
+    intro n
+    simp only [add, ofRat]
+    grind
+
+/-- The area out to step j: from inner j to outer j. -/
+def step (j : Nat) : Bracket := B.piece (B.inner j) (B.outer j) (B.inner_pos j) (B.inner_le_outer j)
+
+theorem step_split (j d : Nat) :
+    B.step (j + d) ≈ add (B.piece (B.inner (j + d)) (B.inner j) (B.inner_pos (j + d)) (B.inner_anti j d))
+      (add (B.step j) (B.piece (B.outer j) (B.outer (j + d)) (B.outer_pos j) (B.outer_mono j d))) :=
+  equal_trans (B.piece_join (B.inner_pos (j + d)) (B.inner_anti j d)
+      (Rat.le_trans (B.inner_le_outer j) (B.outer_mono j d)))
+    (add_congr (equal_refl _) (B.piece_join (B.inner_pos j) (B.inner_le_outer j) (B.outer_mono j d)))
+
+theorem step_settle (j m : Nat) (h : j ≤ m) :
+    B.step j ≤ add (B.step m) (ofRat ((B.nearC + B.farC) * overNext j)) ∧
+      B.step m ≤ add (B.step j) (ofRat ((B.nearC + B.farC) * overNext j)) := by
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h
+  have sp := B.step_split j d
+  have I0 := B.piece_nonneg _ _ (B.inner_pos (j + d)) (B.inner_anti j d)
+  have O0 := B.piece_nonneg _ _ (B.outer_pos j) (B.outer_mono j d)
+  have I1 := B.near_band j d
+  have O1 := B.far_band j d
+  have c1 := B.nearC_nonneg
+  have c2 := B.farC_nonneg
+  have p1 := yield_product_keeps_sign_above_zero .weak c1 (Rat.le_of_lt (overNext_pos (j + d)))
+  have p2 := yield_product_keeps_sign_above_zero .weak c2 (Rat.le_of_lt (overNext_pos (j + d)))
+  have q1 := yield_product_keeps_sign_above_zero .weak c1 (Rat.le_of_lt (overNext_pos j))
+  have q2 := yield_product_keeps_sign_above_zero .weak c2 (Rat.le_of_lt (overNext_pos j))
+  constructor
+  · refine le_trans ?_ (add_le_add sp.2 (le_refl _))
+    intro n
+    have a := I0 n; have b := O0 n; have c := (B.step j).lo_le_hi n
+    simp only [add, ofRat] at a b c ⊢
+    grind
+  · refine le_trans sp.1 ?_
+    intro n
+    have a := I1 n; have b := O1 n; have c := (B.step j).lo_le_hi n
+    simp only [add, ofRat] at a b c ⊢
+    grind
+
+/-- **The area out to both ends** from shell bounds: steps j with tail (nearC + farC)/(j + 1). -/
+def outward : OutwardAreas where
+  area := B.step
+  tail j := (B.nearC + B.farC) * overNext j
+  tail_nonneg j := yield_product_keeps_sign_above_zero .weak (show 0 ≤ B.nearC + B.farC by
+    have := B.nearC_nonneg; have := B.farC_nonneg; grind) (Rat.le_of_lt (overNext_pos j))
+  tail_small ε hε := by
+    obtain ⟨J, hJ⟩ := overNext_small (B.nearC + B.farC) (by have := B.nearC_nonneg; have := B.farC_nonneg; grind) ε hε
+    exact ⟨J, hJ J (Nat.le_refl _)⟩
+  settle := B.step_settle
+
+end ShellBounds
+
 variable (S : Bracket) (hS : ofRat 0 ≤ S) {σ : Rat} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ S) {K : Nat} (hK : S ≤ ofRat (K : Rat))
 
 /-- The constant of the shells near 0: 32/σ². -/
@@ -586,93 +704,43 @@ theorem zero_width_area_le_zero {a : Rat} (R : RisingFalling a a) : R.toBoxHeigh
       (f := (R.falling a ⟨Rat.le_refl, R.le⟩).hi 0) (fun n => lo_le_hi_any _ n 0) (fun n => lo_le_hi_any _ n 0))
     (fun _ => by simp only [ofRat]; grind)
 
-include hσ0 hσ in
-/-- The area between the inner ends of steps j and j + d is at most 32/σ² · (1/(j+1) − 1/(j+d+1)). -/
-theorem near_le (j : Nat) : ∀ d, gammaPiece S hS (innerEnd_pos (j + d)) (innerEnd_anti j d) ≤
-    ofRat (nearConst σ * (overNext j - overNext (j + d)))
-  | 0 => le_trans (zero_width_area_le_zero _) (fun _ => by simp only [ofRat]; grind)
-  | d + 1 => by
-    have J := gammaPiece_join S hS (innerEnd_pos (j + (d + 1))) (innerEnd_succ_le (j + d)) (innerEnd_anti j d)
-    have sh := inner_shell_le S hS hσ0 hσ (j + d + 1) (by omega) (innerEnd_pos (j + d + 1)) (innerEnd_succ_le (j + d))
-    have ih := near_le j d
-    have e1 : ((j + d + 1 : Nat) : Rat)⁻¹ = overNext (j + d) := by simp only [overNext]; push_cast; rfl
-    have e2 : (((j + d + 1 : Nat) : Rat) + 1)⁻¹ = overNext (j + (d + 1)) := by
-      simp only [overNext]; congr 1
-    rw [e1, e2] at sh
-    refine le_of_equal_le (equal_symm J) (equal_refl _) (le_trans (add_le_add sh ih) ?_)
-    intro n
-    simp only [add, ofRat, nearConst]
-    grind
 
-include hK in
-/-- The area between the outer ends of steps j and j + d is at most 2^(K+1)(K+2)! · (1/(j+1) − 1/(j+d+1)). -/
-theorem far_le (j : Nat) : ∀ d, gammaPiece S hS (lt_le_trans (by decide +kernel) (one_le_outerEnd j)) (outerEnd_mono j d) ≤
-    ofRat (farConst K * (overNext j - overNext (j + d)))
-  | 0 => le_trans (zero_width_area_le_zero _) (fun _ => by simp only [ofRat]; grind)
-  | d + 1 => by
-    have J := gammaPiece_join S hS (lt_le_trans (by decide +kernel) (one_le_outerEnd j)) (outerEnd_mono j d)
-      (show outerEnd (j + d) ≤ outerEnd (j + (d + 1)) by simp only [outerEnd]; push_cast; grind)
+include hσ0 hσ hK in
+/-- **Γ's shells**: halving shells near 0 hold at most 32/σ² · (1/k − 1/(k+1)), unit pieces far out at most
+    2^(K+1)(K+2)! · (1/u − 1/(u+1)). -/
+def gammaShells : ShellBounds where
+  piece _ _ hx hxy := gammaPiece S hS hx hxy
+  piece_nonneg _ _ hx hxy := rising_falling_area_nonneg (gammaShape S hS hx hxy)
+  piece_join hx hxy hyz := gammaPiece_join S hS hx hxy hyz
+  piece_zero _ hx := zero_width_area_le_zero (gammaShape S hS hx Rat.le_refl)
+  inner := innerEnd
+  outer := outerEnd
+  inner_pos := innerEnd_pos
+  inner_succ_le := innerEnd_succ_le
+  inner_le_outer := innerEnd_le_outerEnd
+  outer_le_succ j := by simp only [outerEnd]; push_cast; grind
+  nearC := nearConst σ
+  farC := farConst K
+  nearC_nonneg := nearConst_nonneg hσ0
+  farC_nonneg := farConst_nonneg K
+  near_shell k := by
+    have sh := inner_shell_le S hS hσ0 hσ (k + 1) (by omega) (innerEnd_pos (k + 1)) (innerEnd_succ_le k)
+    have e1 : ((k + 1 : Nat) : Rat)⁻¹ = overNext k := by simp only [overNext]; push_cast; rfl
+    have e2 : (((k + 1 : Nat) : Rat) + 1)⁻¹ = overNext (k + 1) := by simp only [overNext]
+    rw [e1, e2] at sh
+    exact sh
+  far_shell k := by
     have fp : ∀ {u b : Rat} (hb : u + 1 = b) (hu : 1 ≤ u) (hu0 : 0 < u) (hle : u ≤ b),
         gammaPiece S hS hu0 hle ≤ ofRat (farConst K * (u⁻¹ - b⁻¹)) := by
       intro u b hb hu hu0 hle; subst hb; exact far_piece_le S hS hK hu hu0 hle
-    have f := fp (u := outerEnd (j + d)) (b := outerEnd (j + (d + 1))) (by simp only [outerEnd]; push_cast; grind)
-      (one_le_outerEnd _) (lt_le_trans (by decide +kernel) (one_le_outerEnd _))
-      (by simp only [outerEnd]; push_cast; grind)
-    have ih := far_le j d
-    refine le_of_equal_le (equal_symm J) (equal_refl _) (le_trans (add_le_add ih f) ?_)
-    intro n
-    simp only [add, ofRat, overNext, outerEnd] at ih f ⊢
-    grind
+    exact fp (u := outerEnd k) (b := outerEnd (k + 1)) (by simp only [outerEnd]; push_cast; grind)
+      (one_le_outerEnd _) _ _
 
 /-- The area out to step j: from 2^(−(j+1)) to j + 1. -/
 def gammaStep (j : Nat) : Bracket := gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)
 
-/-- The step-(j+d) area is the near band, the step-j area and the far band. -/
-theorem gammaStep_split (j d : Nat) :
-    gammaStep S hS (j + d) ≈ add (gammaPiece S hS (innerEnd_pos (j + d)) (innerEnd_anti j d))
-      (add (gammaStep S hS j) (gammaPiece S hS (lt_le_trans (by decide +kernel) (one_le_outerEnd j)) (outerEnd_mono j d))) :=
-  equal_trans (gammaPiece_join S hS (innerEnd_pos (j + d)) (innerEnd_anti j d)
-      (Rat.le_trans (innerEnd_le_outerEnd j) (outerEnd_mono j d)))
-    (add_congr (equal_refl _) (gammaPiece_join S hS (innerEnd_pos j) (innerEnd_le_outerEnd j) (outerEnd_mono j d)))
-
-include hσ0 hσ hK in
-theorem gammaStep_settle (j m : Nat) (h : j ≤ m) :
-    gammaStep S hS j ≤ add (gammaStep S hS m) (ofRat ((nearConst σ + farConst K) * overNext j)) ∧
-      gammaStep S hS m ≤ add (gammaStep S hS j) (ofRat ((nearConst σ + farConst K) * overNext j)) := by
-  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h
-  have sp := gammaStep_split S hS j d
-  have I0 := rising_falling_area_nonneg (gammaShape S hS (innerEnd_pos (j + d)) (innerEnd_anti j d))
-  have O0 := rising_falling_area_nonneg (gammaShape S hS (lt_le_trans (by decide +kernel) (one_le_outerEnd j)) (outerEnd_mono j d))
-  have I1 := near_le S hS hσ0 hσ j d
-  have O1 := far_le S hS hK j d
-  have c1 := nearConst_nonneg hσ0
-  have c2 := farConst_nonneg K
-  have p1 := yield_product_keeps_sign_above_zero .weak c1 (Rat.le_of_lt (overNext_pos (j + d)))
-  have p2 := yield_product_keeps_sign_above_zero .weak c2 (Rat.le_of_lt (overNext_pos (j + d)))
-  have q1 := yield_product_keeps_sign_above_zero .weak c1 (Rat.le_of_lt (overNext_pos j))
-  have q2 := yield_product_keeps_sign_above_zero .weak c2 (Rat.le_of_lt (overNext_pos j))
-  constructor
-  · refine le_trans ?_ (add_le_add sp.2 (le_refl _))
-    intro n
-    have a := I0 n; have b := O0 n; have c := (gammaStep S hS j).lo_le_hi n
-    simp only [add, ofRat, gammaPiece] at a b c ⊢
-    grind
-  · refine le_trans sp.1 ?_
-    intro n
-    have a := I1 n; have b := O1 n; have c := (gammaStep S hS j).lo_le_hi n
-    simp only [add, ofRat, gammaPiece] at a b c ⊢
-    grind
-
-/-- **Γ's areas out to both ends**: steps j with tail (32/σ² + 2^(K+1)(K+2)!)/(j + 1). -/
-def gammaOutward : OutwardAreas where
-  area := gammaStep S hS
-  tail j := (nearConst σ + farConst K) * overNext j
-  tail_nonneg j := yield_product_keeps_sign_above_zero .weak (show 0 ≤ nearConst σ + farConst K by have := nearConst_nonneg hσ0; have := farConst_nonneg K; grind)
-    (Rat.le_of_lt (overNext_pos j))
-  tail_small ε hε := by
-    obtain ⟨J, hJ⟩ := overNext_small (nearConst σ + farConst K) (by have := nearConst_nonneg hσ0; have := farConst_nonneg K; grind) ε hε
-    exact ⟨J, hJ J (Nat.le_refl _)⟩
-  settle := gammaStep_settle S hS hσ0 hσ hK
+/-- **Γ's areas out to both ends**: steps j with tail (32/σ² + 2^(K+1)(K+2)!)/(j + 1), from Γ's shells. -/
+def gammaOutward : OutwardAreas := (gammaShells S hS hσ0 hσ hK).outward
 
 end Assemble
 

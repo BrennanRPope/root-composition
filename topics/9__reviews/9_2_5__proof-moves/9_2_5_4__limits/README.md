@@ -142,6 +142,8 @@ the facts about e are stated about the number itself.
 - **Γ with a rate, done Dec 17, 2026** on [9.2.5.4.47](9_2_5_4_47__gamma-with-rate/README.md): settings of yield
   equal area of scaled curve and scaled area (rising-falling and outward areas) and of yield equal area by substitution
   (linear map); the area under t^(s−1) e^(−ct) is c^(−s) Γ(s) (stage 6a of rung 6, Beta moments).
+- **B(a, b) as a number, done Dec 17, 2026** on [9.2.5.4.48](9_2_5_4_48__beta-of-number/README.md): no new move;
+  halving shells near 0 and doubling shells far out, through one shell builder shared with Γ (stage 6b of rung 6).
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions

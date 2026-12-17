@@ -36,9 +36,10 @@ pieces that shrink.
 | Joining areas | `yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights` (candidate move) | area on [a, c] ≈ area on [a, b] + area on [b, c] |
 | Corner box | `rising_falling_area_at_most_corner_box` (candidate move) | rising × falling area ≤ (rising at b)(falling at a)(b − a) |
 | The shape | `gammaShape`, `gammaPiece`, `gammaPiece_join` | t^s · e^(−t)/t on [a, b], 0 < a |
-| Near 0 | `inner_shell_le`, `near_le` | shells ≤ 32/σ² · (1/k − 1/(k+1)) |
-| Far out | `far_piece_le`, `far_le` | pieces ≤ 2^(K+1)(K+2)! · (1/u − 1/(u+1)) |
-| Γ(s) | `gammaOutward`, `gammaOfNumber` | the areas out to both ends and the number they settle on |
+| Near 0 | `inner_shell_le` | shells ≤ 32/σ² · (1/k − 1/(k+1)) |
+| Far out | `far_piece_le` | pieces ≤ 2^(K+1)(K+2)! · (1/u − 1/(u+1)) |
+| Shells to infinity | `ShellBounds`, `ShellBounds.near_band`, `ShellBounds.far_band`, `ShellBounds.step_settle`, `ShellBounds.outward` | any pieces that join, with shells near 0 and far out each bounded by a constant times 1/(k + 1) − 1/(k + 2), settle out to both ends (Dec 17, 2026: shared with B(a, b), page 9.2.5.4.48) |
+| Γ(s) | `gammaShells`, `gammaOutward`, `gammaOfNumber` | the areas out to both ends and the number they settle on |
 | No dependence on σ | `gammaOfNumber_independent` | any two σ give equal Γ(s) |
 | Γ(1) = 1 | `gamma_of_number_at_one_equal_one` | matches 0! = 1 from the t-form |
 
