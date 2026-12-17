@@ -57,7 +57,7 @@ theorem pow_le_one_of_le_one (C : Bracket) (hC : ofRat 0 ≤ C) {t : Rat} (ht : 
     powOfNumber t ht C ≤ ofRat 1 := by
   have m := pow_rises C hC ht (by decide : (0:Rat) < 1) h1
   have e : powOfNumber 1 (by decide) C ≈ ofRat 1 :=
-    equal_trans (expOfNumber_congr (equal_trans (mul_congr (equal_refl C) log_one_equal_zero)
+    equal_trans (expOfNumber_congr (equal_trans (mul_congr (equal_refl C) (BracketQuotient.GluedNumber.exact log_one_equal_zero))
       (equal_trans (mul_comm _ _) (zero_mul_equal C)))) expOfNumber_zero_equal_one
   exact le_of_equal_le (equal_refl _) e m
 
@@ -99,7 +99,7 @@ theorem powOfNumber_base_eq {x y : Rat} (h : x = y) (hx : 0 < x) (hy : 0 < y) (S
 theorem pow_mul_inv_pow (A B : Bracket) {u : Rat} (hu : 0 < u) (hu' : 0 < u⁻¹) :
     mul (powOfNumber u hu A) (powOfNumber u⁻¹ hu' (add A B)) ≈ powOfNumber u⁻¹ hu' B := by
   have eL : log u hu ≈ neg (log u⁻¹ hu') := by
-    have h := log_inv_equal_neg u⁻¹ hu'
+    have h := BracketQuotient.GluedNumber.exact (log_inv_equal_neg u⁻¹ hu')
     have e : (u⁻¹)⁻¹ = u := by grind
     exact equal_trans (log_congr_eq e.symm hu _) h
   refine equal_trans (equal_symm (expOfNumber_add_equal_mul _ _)) (expOfNumber_congr ?_)

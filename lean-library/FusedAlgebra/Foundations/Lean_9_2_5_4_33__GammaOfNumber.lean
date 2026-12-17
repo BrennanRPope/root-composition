@@ -140,7 +140,7 @@ theorem two_pow_pos : ∀ k : Nat, (0 : Rat) < 2 ^ k
 /-- **log 2^k ≥ k/2**: each doubling adds log 2 ≥ 1/2. -/
 theorem half_k_le_log_two_pow : ∀ k : Nat, ofRat ((k : Rat) * (1 / 2)) ≤ log (2 ^ k) (two_pow_pos k)
   | 0 => by
-    have := log_one_equal_zero
+    have := BracketQuotient.GluedNumber.exact log_one_equal_zero
     have e := log_congr_eq (show (2 : Rat) ^ 0 = 1 by decide +kernel) (two_pow_pos 0) (by decide +kernel)
     intro n; have := (equal_trans e this).2 n; simp only [ofRat] at this ⊢; push_cast; grind
   | k + 1 => by
@@ -356,7 +356,7 @@ theorem mul_le_of_le_nonpos {S L : Bracket} {c σ : Rat} (hS : ofRat 0 ≤ S) (h
 
 theorem log_inv_two_pow_le (k : Nat) :
     log ((2:Rat) ^ k)⁻¹ (yield_inverse_keeps_sign_above_zero .strict (two_pow_pos k)) ≤ ofRat (-((k:Rat) * (1/2))) :=
-  le_of_equal_le (equal_symm (log_inv_equal_neg _ (two_pow_pos k))) (equal_refl _)
+  le_of_equal_le (equal_symm (BracketQuotient.GluedNumber.exact (log_inv_equal_neg _ (two_pow_pos k)))) (equal_refl _)
     (neg_le_ofRat_neg (half_k_le_log_two_pow k))
 
 theorem expTerm_two (v : Rat) : expTerm v 2 = v * v * (1/2) := by

@@ -58,6 +58,10 @@ theorem ind {P : GluedNumber → Prop} (h : ∀ x, P (mk x)) (a : GluedNumber) :
 /-- A fraction as a glued number. -/
 def ofQ (q : Rat) : GluedNumber := mk (ofRat q)
 
+/-- A bracket read as the number it describes, so `(x : GluedNumber)` is `mk x`: older pages state their
+    identities of brackets as plain equations this way. -/
+instance : Coe Bracket GluedNumber := ⟨mk⟩
+
 instance : Add GluedNumber :=
   ⟨Quotient.lift₂ (fun x y => mk (add x y)) fun _ _ _ _ hx hy => sound (add_congr hx hy)⟩
 instance : Neg GluedNumber :=

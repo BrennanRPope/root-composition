@@ -33,6 +33,7 @@ among them, works over numbers without carrying equality proofs by hand.
 | `add_comm`, `add_assoc`, `add_zero`, `mul_comm`, `mul_assoc`, `mul_one`, `left_distrib`, `zero_mul`, `neg_add_cancel` | the ring laws with `=` | each is the bracket law of page 9.2.5.4.3 glued, or `bracket_ring` |
 | `instance : Lean.Grind.CommRing GluedNumber` | glued numbers are a commutative ring in core Lean's sense | — |
 | `ComplexNumber` | `Cx GluedNumber`: complex numbers whose parts are numbers | the shared record of page 7.2.2 |
+| `Coe Bracket GluedNumber` | a bracket read as its glued number, `(x : GluedNumber)` | — |
 | usage example | i · i = −1 for them, as a setting of page 7.2.2's `I_mul_I` | — |
 
 ## Cleanups made on the way
@@ -48,6 +49,13 @@ Brennan's standing rule (Dec 17, 2026): refactor as soon as we notice, and take 
   own sum and product, the same as page 7.2.2's `Cx` at fractions. `Pt` is now `Cx Rat`; its sums and products are
   `Cx.add` and `Cx.mul`, its i is `Cx.I`, and i · i = −1 is page 7.2.2's new `I_mul_I` (any commutative ring), set
   at fractions. Theorem names and statements on page 9.2.5.4.8 keep their meaning.
+- **One way to state equality (moving under way, Dec 17, 2026).** Older number pages state their identities with
+  ≈; they are moving to plain `=` between glued numbers one page at a time, keeping theorem names, with the proofs
+  still showing the brackets equal and `GluedNumber.sound` gluing them. Pages
+  [9.2.5.4.4](../9_2_5_4_4__series-product/README.md) (exp (a + b) = exp a · exp b),
+  [9.2.5.4.5](../9_2_5_4_5__sin/README.md) (cos² + sin² = 1) and [9.2.5.4.6](../9_2_5_4_6__log/README.md)
+  (log 1 = 0, log (1/y) = −log y) are moved; pages not yet moved read these back as ≈ with `GluedNumber.exact`.
+  To make this possible the page builds right after the equality page 9.2.5.4.3.
 
 ## Assumptions
 
