@@ -357,7 +357,7 @@ theorem sinePowerArea_zero : sinePowerArea 0 ≈ scale (1 / 2) pi := by
     (show (0 : Rat) ≤ 1 by decide) (show (0 : Rat) ≤ 4 by decide) (angleRate_slope Rat.le_refl) halfAngleRate_slope
   have e3 := scale_congr_of_nonneg (show (0 : Rat) ≤ 2 by decide) angle_area_to_one_equal_quarter_pi
   refine equal_trans e1 (equal_trans e2 (equal_trans e3 ?_))
-  bracket_ring_scaled
+  bracket_ring
 
 /-- **I₁ = 1**: the area under the sine over a quarter turn is the cosine's whole drop, from 1 to 0. -/
 theorem sinePowerArea_one : sinePowerArea 1 ≈ ofRat 1 := by
@@ -488,10 +488,10 @@ theorem sinePowerArea_step (m : Nat) :
       (scale (((m : Rat) + 2)⁻¹) (add (scale ((m : Rat) + 1) (sinePowerArea m))
         (scale (-((m : Rat) + 2)) (sinePowerArea (m + 2))))) := by
     generalize ((m : Rat) + 2)⁻¹ = u at inv ⊢
-    bracket_ring_scaled
+    bracket_ring
   refine equal_trans e (equal_trans (sub_congr (equal_refl _) (scale_congr_of_nonneg
     (Rat.le_of_lt (Rat.inv_pos.mpr (show (0 : Rat) < (m : Rat) + 2 by grind))) R)) ?_)
-  bracket_ring_scaled
+  bracket_ring
 
 /-! ## The even and odd areas in closed form -/
 
@@ -506,7 +506,7 @@ theorem two_n_one_cast (n : Nat) : ((2 * n + 1 : Nat) : Rat) = 2 * (n : Rat) + 1
 
 /-- **I_{2n} = cₙ · π/2.** -/
 theorem sinePowerArea_even : ∀ n : Nat, sinePowerArea (2 * n) ≈ scale (middleShare n * (1 / 2)) pi
-  | 0 => equal_trans sinePowerArea_zero (by simp only [middleShare]; bracket_ring_scaled)
+  | 0 => equal_trans sinePowerArea_zero (by simp only [middleShare]; bracket_ring)
   | n + 1 => by
     have hn := Rat.natCast_nonneg (a := n)
     rw [show 2 * (n + 1) = 2 * n + 2 by omega]
@@ -515,7 +515,7 @@ theorem sinePowerArea_even : ∀ n : Nat, sinePowerArea (2 * n) ≈ scale (middl
     refine equal_trans st (equal_trans (scale_congr_of_nonneg ?_ (sinePowerArea_even n)) ?_)
     · have := Rat.inv_pos.mpr (show (0 : Rat) < 2 * (n : Rat) + 2 by grind)
       exact Rat.le_of_lt (Rat.mul_pos (by grind) this)
-    · simp only [middleShare]; bracket_ring_scaled
+    · simp only [middleShare]; bracket_ring
 
 /-- **I_{2n+1} = oₙ.** -/
 theorem sinePowerArea_odd : ∀ n : Nat, sinePowerArea (2 * n + 1) ≈ ofRat (oddShare n)
