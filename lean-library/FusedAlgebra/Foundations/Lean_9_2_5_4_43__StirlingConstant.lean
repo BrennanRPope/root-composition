@@ -54,7 +54,7 @@ theorem log_pow (x : Rat) (hx : 0 < x) : ∀ m : Nat, log (x ^ m) (pow_pos_of_po
     have hm : (0 : Rat) ≤ (m : Rat) := by exact_mod_cast Nat.zero_le m
     have e : ((m + 1 : Nat) : Rat) = (m : Rat) + 1 := by push_cast; rfl
     rw [e]
-    bracket_ring_scaled
+    bracket_ring
 
 /-! ## The Wallis ratio and the gaps -/
 
@@ -121,7 +121,7 @@ theorem log_two_wallisRatio (m : Nat) :
   have e4 : ((4 : Nat) : Rat) = 4 := by decide
   have e2 : ((2 : Nat) : Rat) = 2 := by decide
   rw [e4, e2]
-  bracket_ring_scaled
+  bracket_ring
 
 /-! ## Twice the Wallis ratio is within 1/(3n) of 2C -/
 
@@ -135,7 +135,7 @@ theorem log_two_wallisRatio_le (m : Nat) :
   have b := scale_le_scale_of_nonneg (show (0 : Rat) ≤ 2 by decide) (stirling_with_remainder (2 * m + 1)).1
   refine le_trans (sub_mono a b) (equal_of_points ?_).1
   intro n
-  exact ⟨_, _, by holds_chain_scaled, by holds_chain_scaled, by grind⟩
+  exact ⟨_, _, by holds_chain, by holds_chain, by grind⟩
 
 theorem le_log_two_wallisRatio (m : Nat) :
     add (scale 2 stirlingConstant) (ofRat (4 * floorStair m - 2 * ceilStair (2 * m + 1))) ≤
@@ -145,7 +145,7 @@ theorem le_log_two_wallisRatio (m : Nat) :
   have b := scale_le_scale_of_nonneg (show (0 : Rat) ≤ 2 by decide) (stirling_with_remainder (2 * m + 1)).2
   refine le_trans (equal_of_points ?_).1 (sub_mono a b)
   intro n
-  exact ⟨_, _, by holds_chain_scaled, by holds_chain_scaled, by grind⟩
+  exact ⟨_, _, by holds_chain, by holds_chain, by grind⟩
 
 /-! ## The Wallis ratio from the middle binomial share -/
 
@@ -275,7 +275,7 @@ theorem scale_ofRat_equal (c q : Rat) : scale c (ofRat q) ≈ ofRat (c * q) := b
   apply equal_of_points; intro n
   exact ⟨c * q, c * q, by rw [show c * q = c * q from rfl]; exact scale_holds c (ofRat_holds q n), ofRat_holds _ n, rfl⟩
 
-theorem scale_swap (c d : Rat) (X : Bracket) : scale c (scale d X) ≈ scale d (scale c X) := by bracket_ring_scaled
+theorem scale_swap (c d : Rat) (X : Bracket) : scale c (scale d X) ≈ scale d (scale c X) := by bracket_ring
 
 /-- Any fraction a > 0 at most 2π has log a at most 2C (π is at most every Wallis ratio). -/
 theorem log_le_of_le_two_pi (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k) (hup : ∀ k, pi ≤ ofRat (wallisRatio (N k)))

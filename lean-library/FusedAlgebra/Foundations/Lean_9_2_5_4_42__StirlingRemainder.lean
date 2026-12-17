@@ -27,19 +27,6 @@ theorem cast_succ' (k : Nat) : ((k + 1 : Nat) : Rat) = (k : Rat) + 1 := by push_
 
 /-! ## Bracket helpers -/
 
-/-- Walk a number's build, scalings included, down to points at step n. -/
-macro "holds_chain_scaled" : tactic => `(tactic| repeat (first
-  | with_reducible apply sub_holds | with_reducible apply add_holds | with_reducible apply mul_holds
-  | with_reducible apply neg_holds | with_reducible apply scale_holds | with_reducible apply ofRat_holds
-  | apply holds_lo))
-
-/-- An identity of numbers, scalings included, that is an identity of fractions at every step. -/
-macro "bracket_ring_scaled" : tactic =>
-  `(tactic| (apply equal_of_points; intro n; apply Exists.intro; apply Exists.intro; refine ⟨?ha, ?hb, ?hc⟩; (case ha => holds_chain_scaled); (case hb => holds_chain_scaled); (case hc => grind)))
-
-theorem sub_congr {x x' y y' : Bracket} (hx : x ≈ x') (hy : y ≈ y') : sub x y ≈ sub x' y' :=
-  add_congr hx (neg_congr hy)
-
 theorem log_congr {y y' : Rat} {hy : 0 < y} {hy' : 0 < y'} (e : y = y') : log y hy = log y' hy' := by
   subst e; rfl
 
@@ -117,7 +104,7 @@ theorem gapAt_fall (N F : Rat) (hN : 0 < N) (hF : 0 < F) (hL : 0 < (N + 1) * N�
       (scale_congr_of_nonneg c0 e2)) (equal_refl _)
   refine equal_trans ?_ (add_congr (equal_symm r) (equal_refl _))
   unfold gapAt
-  bracket_ring_scaled
+  bracket_ring
 
 /-! ## Gaps at whole numbers -/
 

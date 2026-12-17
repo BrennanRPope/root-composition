@@ -31,21 +31,7 @@ open Moves.Limits.LogAll Moves.Limits.FractionPowers Moves.Limits.ExpOfLog Moves
 open CircleOp.Cube Moves.Limits.Gamma Moves.Limits.ToInfinity Moves.Limits.GammaTForm Moves.Limits.NumberCurves Moves
 open Moves.Limits.GammaOfNumber
 
-/-! ## Bracket tools: identities by points, orders by what is left over -/
-
-/-- Two numbers that hold the same fraction at every step are equal. -/
-theorem equal_of_points {x y : Bracket} (h : ∀ n, ∃ p q, x.Holds n p ∧ y.Holds n q ∧ p = q) : x ≈ y :=
-  yield_equal_by_shared_point_at_every_step x y fun n => by
-    obtain ⟨p, q, hp, hq, e⟩ := h n; exact ⟨p, hp, e ▸ hq⟩
-
-/-- Walk a number's build (sums, differences, products, fractions) down to points at step n. -/
-macro "holds_chain" : tactic => `(tactic| repeat (first
-  | with_reducible apply sub_holds | with_reducible apply add_holds | with_reducible apply mul_holds
-  | with_reducible apply neg_holds | with_reducible apply ofRat_holds | apply holds_lo))
-
-/-- An identity of numbers that is an identity of fractions at every step. -/
-macro "bracket_ring" : tactic =>
-  `(tactic| (apply equal_of_points; intro n; apply Exists.intro; apply Exists.intro; refine ⟨?ha, ?hb, ?hc⟩; (case ha => holds_chain); (case hb => holds_chain); (case hc => grind)))
+/-! ## Bracket tools: orders by what is left over -/
 
 theorem add_nonneg {x y : Bracket} (hx : ofRat 0 ≤ x) (hy : ofRat 0 ≤ y) : ofRat 0 ≤ add x y := fun n => by
   have a := hx n; have b := hy n; simp only [add, ofRat] at a b ⊢; grind

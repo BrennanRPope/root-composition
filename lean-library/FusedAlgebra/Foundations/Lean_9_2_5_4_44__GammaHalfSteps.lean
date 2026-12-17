@@ -80,7 +80,7 @@ theorem midpoint_at_end (n : Nat) (l : Rat) (j : Nat) :
   have hS : add (add (scale (l * l) (fracArea n 1 j)) (fracArea (n + 2) 1 j))
       (scale (-(2 * l)) (fracArea (n + 1) 1 j)) ≈
       sub (add (scale (l * l) (fracArea n 1 j)) (fracArea (n + 2) 1 j)) (scale (2 * l) (fracArea (n + 1) 1 j)) := by
-    bracket_ring_scaled
+    bracket_ring
   exact le_of_zero_le_sub (le_trans h0 (le_trans hA.1 hS.1))
 
 /-- An inequality c · B(j) ≤ d · A(j) + C(j) at every end carries over to the areas out to infinity, once the tails,
@@ -94,14 +94,14 @@ theorem le_to_infinity_of_le_at_ends (A B C : OutwardAreas) {c d : Rat} (hc : 0 
   obtain ⟨j, hj⟩ := hsmall ε hε
   have s1 := scale_le_scale_of_nonneg hc (yield_area_to_end_within_tail_bound_of_area_to_infinity B j).2
   have e1 : scale c (add (B.area j) (ofRat (B.tail j))) ≈ add (scale c (B.area j)) (ofRat (c * B.tail j)) := by
-    bracket_ring_scaled
+    bracket_ring
   have s2 := add_le_add (h j) (le_refl (ofRat (c * B.tail j)))
   have s3 := add_le_add (add_le_add (scale_le_scale_of_nonneg hd (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).1)
     (yield_area_to_end_within_tail_bound_of_area_to_infinity C j).1) (le_refl (ofRat (c * B.tail j)))
   have e2 : add (add (scale d (add A.toInfinity (ofRat (A.tail j)))) (add C.toInfinity (ofRat (C.tail j))))
       (ofRat (c * B.tail j)) ≈
       add (add (scale d A.toInfinity) C.toInfinity) (ofRat (c * B.tail j + d * A.tail j + C.tail j)) := by
-    bracket_ring_scaled
+    bracket_ring
   exact le_trans s1 (le_trans e1.1 (le_trans s2 (le_trans s3 (le_trans e2.1
     (add_le_add (le_refl _) (ofRat_le_ofRat hj))))))
 
@@ -145,11 +145,11 @@ theorem gamma_half_midpoint (n : Nat) {l : Rat} (hl : 0 ≤ l) :
   have h := scale_le_scale_of_nonneg (show (0 : Rat) ≤ ((1 : Nat) : Rat) + 1 by decide +kernel) (yield_middle_moment_bound_by_completed_square n hl)
   unfold gammaAtFraction
   have e1 : scale (2 * l) (scale (((1 : Nat) : Rat) + 1) (fracOutward (n + 1) 1).toInfinity) ≈
-      scale (((1 : Nat) : Rat) + 1) (scale (2 * l) (fracOutward (n + 1) 1).toInfinity) := by bracket_ring_scaled
+      scale (((1 : Nat) : Rat) + 1) (scale (2 * l) (fracOutward (n + 1) 1).toInfinity) := by bracket_ring
   have e2 : scale (((1 : Nat) : Rat) + 1)
       (add (scale (l * l) (fracOutward n 1).toInfinity) (fracOutward (n + 2) 1).toInfinity) ≈
       add (scale (l * l) (scale (((1 : Nat) : Rat) + 1) (fracOutward n 1).toInfinity))
-        (scale (((1 : Nat) : Rat) + 1) (fracOutward (n + 2) 1).toInfinity) := by bracket_ring_scaled
+        (scale (((1 : Nat) : Rat) + 1) (fracOutward (n + 2) 1).toInfinity) := by bracket_ring
   exact le_trans e1.1 (le_trans h e2.1)
 
 /-- Γ(1) = 1, read at the half steps: Γ(2/2) is Γ(1/1). -/
@@ -235,7 +235,7 @@ theorem pi_le_wallisRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N :
   have e1 : scale (2 * k) (scale (middleShare (N + 1) * (fact (N + 1) : Rat)) (gammaAtFraction 0 1)) ≈
       scale (2 * k * (middleShare (N + 1) * (fact (N + 1) : Rat))) (gammaAtFraction 0 1) := scale_scale _ _ _
   have e2 : add (scale (k * k) (ofRat (fact N : Rat))) (ofRat (fact (N + 1) : Rat)) ≈
-      ofRat (k * k * (fact N : Rat) + (fact (N + 1) : Rat)) := by bracket_ring_scaled
+      ofRat (k * k * (fact N : Rat) + (fact (N + 1) : Rat)) := by bracket_ring
   have hc := middleShare_pos (N + 1)
   have hF := fact_cast_pos (N + 1)
   have ha : 0 < 2 * k * (middleShare (N + 1) * (fact (N + 1) : Rat)) :=
@@ -280,7 +280,7 @@ theorem wallisRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k = (N : Ra
   have e : add (scale (k * k) (scale (middleShare (N + 1) * (fact (N + 1) : Rat)) (gammaAtFraction 0 1)))
         (scale (middleShare (N + 2) * (fact (N + 2) : Rat)) (gammaAtFraction 0 1)) ≈
       scale (k * k * (middleShare (N + 1) * (fact (N + 1) : Rat)) + middleShare (N + 2) * (fact (N + 2) : Rat))
-        (gammaAtFraction 0 1) := by bracket_ring_scaled
+        (gammaAtFraction 0 1) := by bracket_ring
   -- the coefficient: (the middle share) · (N + 1)! · (2n + 1/2), n = N + 1
   have m := middleShare_succ_mul (N + 1)
   have fs : (fact (N + 2) : Rat) = ((N : Rat) + 2) * (fact (N + 1) : Rat) := by

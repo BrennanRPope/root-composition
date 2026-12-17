@@ -14,7 +14,7 @@
 
   Known math: the equality of Cauchy sequences (Cauchy, Méray, Cantor); nested intervals; interval arithmetic's
   containment property (Moore, 1966). Mathlib: `Real` is a field (`Real.instField`), built as a quotient of Cauchy
-  sequences. Ours: the same on brackets of fractions in core Lean, with no quotient. Core Lean only, no `sorry`.
+  sequences. Ours: the same on brackets of fractions in core Lean; the quotient itself (equal brackets glued into one number) is page 9.2.5.4.53. Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_2__Arithmetic
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
@@ -159,6 +159,25 @@ theorem mul_holds {x y : Bracket} {n : Nat} {p q : Rat} (hp : x.Holds n p) (hq :
   have e : (p + -x.lo 0) * (q + -y.lo 0) - -x.lo 0 * q - -y.lo 0 * p - -x.lo 0 * -y.lo 0 = p * q := by grind
   rw [e] at h2; exact h2
 
+/-! ## Identities of numbers from identities of fractions -/
+
+/-- Two numbers that hold the same fraction at every step are equal (the shared-point move,
+    with the two fractions named separately so a fraction identity can join them). -/
+theorem equal_of_points {x y : Bracket} (h : ∀ n, ∃ p q, x.Holds n p ∧ y.Holds n q ∧ p = q) : x ≈ y :=
+  yield_equal_by_shared_point_at_every_step x y fun n => by
+    obtain ⟨p, q, hp, hq, e⟩ := h n; exact ⟨p, hp, e ▸ hq⟩
+
+/-- Walk a number's build (sums, differences, products, scalings, fractions) down to points at step n. -/
+macro "holds_chain" : tactic => `(tactic| repeat (first
+  | with_reducible apply sub_holds | with_reducible apply add_holds | with_reducible apply mul_holds
+  | with_reducible apply neg_holds | with_reducible apply scale_holds | with_reducible apply ofRat_holds
+  | apply holds_lo))
+
+/-- An identity of numbers that is an identity of fractions at every step: both sides are walked
+    down to fractions at step n (`holds_chain`) and the fractions are matched by `grind`. -/
+macro "bracket_ring" : tactic =>
+  `(tactic| (apply equal_of_points; intro n; apply Exists.intro; apply Exists.intro; refine ⟨?ha, ?hb, ?hc⟩; (case ha => holds_chain); (case hb => holds_chain); (case hc => grind)))
+
 /-! ## Equal inputs give equal outputs -/
 
 theorem add_congr {x x' y y' : Bracket} (hx : x ≈ x') (hy : y ≈ y') : add x y ≈ add x' y' := by
@@ -181,50 +200,34 @@ theorem mul_congr {x x' y y' : Bracket} (hx : x ≈ x') (hy : y ≈ y') : mul x 
   obtain ⟨q, hq, hq'⟩ := shared_point_of_equal hy n
   exact ⟨p * q, mul_holds hp hq, mul_holds hp' hq'⟩
 
+theorem sub_congr {x x' y y' : Bracket} (hx : x ≈ x') (hy : y ≈ y') : sub x y ≈ sub x' y' :=
+  add_congr hx (neg_congr hy)
+
 /-! ## The usual laws, each from the same identity on fractions -/
 
-theorem add_comm (x y : Bracket) : add x y ≈ add y x :=
-  yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨x.lo n + y.lo n, add_holds (holds_lo x n) (holds_lo y n),
-      by rw [show x.lo n + y.lo n = y.lo n + x.lo n by grind]; exact add_holds (holds_lo y n) (holds_lo x n)⟩
+theorem add_comm (x y : Bracket) : add x y ≈ add y x := by
+  bracket_ring
 
-theorem add_assoc (x y z : Bracket) : add (add x y) z ≈ add x (add y z) :=
-  yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨x.lo n + y.lo n + z.lo n, add_holds (add_holds (holds_lo x n) (holds_lo y n)) (holds_lo z n),
-      by rw [show x.lo n + y.lo n + z.lo n = x.lo n + (y.lo n + z.lo n) by grind]
-         exact add_holds (holds_lo x n) (add_holds (holds_lo y n) (holds_lo z n))⟩
+theorem add_assoc (x y z : Bracket) : add (add x y) z ≈ add x (add y z) := by
+  bracket_ring
 
-theorem add_zero (x : Bracket) : add x (ofRat 0) ≈ x :=
-  yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨x.lo n, by rw [show x.lo n = x.lo n + 0 by grind]; exact add_holds (holds_lo x n) (ofRat_holds 0 n),
-      holds_lo x n⟩
+theorem add_zero (x : Bracket) : add x (ofRat 0) ≈ x := by
+  bracket_ring
 
-theorem sub_self (x : Bracket) : sub x x ≈ ofRat 0 :=
-  yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨0, by rw [show (0 : Rat) = x.lo n - x.lo n by grind]; exact sub_holds (holds_lo x n) (holds_lo x n),
-      ofRat_holds 0 n⟩
+theorem sub_self (x : Bracket) : sub x x ≈ ofRat 0 := by
+  bracket_ring
 
-theorem mul_comm (x y : Bracket) : mul x y ≈ mul y x :=
-  yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨x.lo n * y.lo n, mul_holds (holds_lo x n) (holds_lo y n),
-      by rw [show x.lo n * y.lo n = y.lo n * x.lo n by grind]; exact mul_holds (holds_lo y n) (holds_lo x n)⟩
+theorem mul_comm (x y : Bracket) : mul x y ≈ mul y x := by
+  bracket_ring
 
-theorem mul_assoc (x y z : Bracket) : mul (mul x y) z ≈ mul x (mul y z) :=
-  yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨x.lo n * y.lo n * z.lo n, mul_holds (mul_holds (holds_lo x n) (holds_lo y n)) (holds_lo z n),
-      by rw [show x.lo n * y.lo n * z.lo n = x.lo n * (y.lo n * z.lo n) by grind]
-         exact mul_holds (holds_lo x n) (mul_holds (holds_lo y n) (holds_lo z n))⟩
+theorem mul_assoc (x y z : Bracket) : mul (mul x y) z ≈ mul x (mul y z) := by
+  bracket_ring
 
-theorem mul_one (x : Bracket) : mul x (ofRat 1) ≈ x :=
-  yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨x.lo n, by rw [show x.lo n = x.lo n * 1 by grind]; exact mul_holds (holds_lo x n) (ofRat_holds 1 n),
-      holds_lo x n⟩
+theorem mul_one (x : Bracket) : mul x (ofRat 1) ≈ x := by
+  bracket_ring
 
-theorem mul_add (x y z : Bracket) : mul x (add y z) ≈ add (mul x y) (mul x z) :=
-  yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨x.lo n * (y.lo n + z.lo n), mul_holds (holds_lo x n) (add_holds (holds_lo y n) (holds_lo z n)),
-      by rw [show x.lo n * (y.lo n + z.lo n) = x.lo n * y.lo n + x.lo n * z.lo n by grind]
-         exact add_holds (mul_holds (holds_lo x n) (holds_lo y n)) (mul_holds (holds_lo x n) (holds_lo z n))⟩
+theorem mul_add (x y z : Bracket) : mul x (add y z) ≈ add (mul x y) (mul x z) := by
+  bracket_ring
 
 /-- Fractions as numbers multiply as fractions, exactly. -/
 theorem mul_ofRat_equal (p q : Rat) : mul (ofRat p) (ofRat q) ≈ ofRat (p * q) :=
@@ -235,12 +238,8 @@ theorem le_of_equal_le {x x' y y' : Bracket} (hx : x ≈ x') (hy : y ≈ y') (h 
   le_trans hx.2 (le_trans h hy.1)
 
 /-- (x − y)(x + y) = x·x − y·y, from the same identity on fractions. -/
-theorem mul_sub_add (x y : Bracket) : mul (sub x y) (add x y) ≈ sub (mul x x) (mul y y) :=
-  yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨(x.lo n - y.lo n) * (x.lo n + y.lo n),
-      mul_holds (sub_holds (holds_lo x n) (holds_lo y n)) (add_holds (holds_lo x n) (holds_lo y n)),
-      by rw [show (x.lo n - y.lo n) * (x.lo n + y.lo n) = x.lo n * x.lo n - y.lo n * y.lo n by grind]
-         exact sub_holds (mul_holds (holds_lo x n) (holds_lo x n)) (mul_holds (holds_lo y n) (holds_lo y n))⟩
+theorem mul_sub_add (x y : Bracket) : mul (sub x y) (add x y) ≈ sub (mul x x) (mul y y) := by
+  bracket_ring
 
 end Bracket
 
