@@ -21,3 +21,28 @@ Builds on math-theory/information-theory/ ([page copy](../7_5_4__information-the
 No new lead on its own merits; the pass explains where each weight comes from and makes information theory a derived branch of the measure picture. Worth revisiting only if a bent landscape law describes a real coding cost.
 
 Polish (Nov 26): the Z-channel cascade capacities in check 7 (bounded search at xatol 1e-5) re-maximised to 1e-14 and checked against the closed form log₂(1 + (1−p)p^(p/(1−p))), p = 1 − 0.7ⁿ: confirmed 0.504, 0.314, 0.206, 0.138, 0.094, 0.065 (largest error 2×10⁻¹² bits before, 2×10⁻¹⁶ after), under 0.01 s; `polish.py`, `polish_output.txt`.
+
+## The one-time pad and the wall (Dec 17, 2026)
+
+Brennan, Dec 17: "Let's look into the math of secret information", then "Sure" to keeping this picture here.
+
+![pad and wall](secret_wall.png)
+
+A one-time pad hides a message by composing it with a key picked evenly at random and used once (Vernam 1917); it is
+perfectly secret on any finite group (Shannon 1949). On the numbers mod a prime p with k ≠ 0, the slope view
+a ↦ 1 + k·a turns ∘ₖ into multiplication mod p, so a ∘ₖ pad is a multiplication pad (grade: same thing, see
+[ANALOGY-GRADES.md](../../../docs/ANALOGY-GRADES.md)). Every row of the table (left) is a reshuffle, so a known key
+can be undone, except the wall a = −1/k, which absorbs every key. That leaves p − 1 keys for p messages, one short of
+Shannon's key-count bound, and the picture shows where the bound bites: an ordinary message spreads evenly (middle),
+the wall always comes out as itself (right). With messages spread over all p values the eavesdropper learns exactly
+"is it the wall?", the binary entropy of 1/p (0.592 bits at p = 7). Mod p, only k = 0 (plain addition, no wall)
+hides every message. Key exchange and secret sharing transfer unchanged through the same slope view, so they add
+nothing. Not a lead: a bounding picture of where the operation keeps information and where it doesn't.
+
+Checks and figure: `secret_wall.py` → `secret_wall_output.txt`, `secret_wall.png` (p = 7, k = 1).
+
+**Assumptions.** Messages and keys mod a prime p, keys even and used once; checked by script for p = 7, k = 1 only,
+not proved in Lean.
+
+**Known vs new.** Known: Vernam (1917), Shannon (1949) perfect secrecy and the key-count bound. The wall-as-leak
+reading through the dial is ours as a picture only; the fact is Shannon's bound on a group with one absorbing element.
