@@ -30,7 +30,7 @@ is a candidate for the same move: one plain principle in, the form out.
 | ħ and G (C53) | Measured | Measured numbers, stated as such; one ratio between them could become a prediction | A cell count that fixes one ratio (C53's area bound is a start) | low |
 | Complex values (C82) | Flagged axioms 6, 7b, 7c, and the quarter turn read from C70 | Complex values from one plain rule, *a pair is read locally*, which is axiom 1b's picture applied to readings | Proved today for every size and kind (below); still to do: rule out plain tallies without axiom 6 | high |
 | Two cells as a product; threads (C120, C98) | Flagged axioms 7b and 7c | 7c as the *nothing lost* half of local reading; 7b as *composing systems doesn't depend on order of gathering*, the structure every operational theory assumes | Second step below: local reading does 7c's job but not 7b's (conjugation passes it and fails grouping). The mix-of-products part never needed either | medium for 7c, low for 7b |
-| Space stretches as clocks slow, γ = 1; light bending, Mercury (C69, C80) | The cheapest sync cost that doesn't charge for sliding points, which is general relativity's own assumption | Weak-field gravity derived from frames, with *sliding points is only relabelling* as the principle | Both halves proved at first order (4.4.29.30): loop turns are fair on any finite grid, and fairness plus energy and momentum kept leave one field equation, which gives γ = 1 for any still mass (Lean, Dec 17). Still assumed: the five-term list and the still mass's source | medium |
+| Space stretches as clocks slow, γ = 1; light bending, Mercury (C69, C80) | The cheapest sync cost that doesn't charge for sliding points, which is general relativity's own assumption | Weak-field gravity derived from frames, with *sliding points is only relabelling* as the principle | Both halves proved at first order (4.4.29.30): loop turns are fair on any finite grid, and fairness plus energy and momentum kept leave one field equation, which gives γ = 1 for any still mass (Lean, Dec 17); kept itself now follows from reciprocity (step 7). Still assumed: the five-term list, reciprocity and the still mass's source | medium |
 | Redshift: energy priced by clock rate (C70) | An unproven coupling of energy to clocks | Redshift from *energy is counted in turns* plus *nothing is lost round a loop* (the repo's append-only log and `loop_invariant`) | Bondi's photon cycle is proved in Lean on two cells (4.4.29.25, Dec 17): nothing lost round a loop forces the light factor 1/(1 + g), and stacked drops compose by the operation. Still assumed: energy falls like mass (energy has weight) | medium |
 | Every mass pulls the same way (4.4.29.18) | A chosen sign: every mass slows its clock alike | Attraction from *the cheapest state can't decay* (`KeptTurns.cheapest_cannot_decay`), which would make kept turn counts one sign | Proved in Lean (4.4.29.18, Dec 17): a pair of negative rest energy leaves no cheapest state, so a cheapest state for every kept count forces mass ≥ 0. Still assumed: one energy floor for every size of world (what "a cheapest state exists" becomes for finite worlds, Lean), the antiparticle's equal mass, energy has weight | medium |
 | A pull is a meeting (axiom 6, C121) | Flagged reading; a cubic pull and sine sync pass every other rule | Linear pulls from *nothing outruns the wall*: with threads, a nonlinear update would let a far reading send a signal (Gisin 1990; Polchinski 1991) | Rebuild that argument on two cells; it is circular until threads rest on local reading (row 5) and not on axiom 6 | medium |
@@ -208,6 +208,23 @@ never run out has free pairs (`finite_world_free_pairs`). The sign comes back fr
 world* (`uniform_floor_iff`), so that is what the assumption becomes: one job, finite, and known as stability of matter.
 Deriving the floor from axiom 3's pull is the next step there.
 
+## Seventh step: energy kept, from the cost's shape
+
+**The journey.** The one-job audit below hoped *energy and momentum kept* would come from axiom 7c. It doesn't, and
+Lean shows why: a fair field equation sends a slide and no table at all to the same answer
+(`FairFieldEquation.fair_forgets_slides`), so the equation is built to forget, and 7c's "nothing lost" is about a
+meeting's record, not an equation's divergence. The route that works is the cost itself. A field equation that is the
+slope of one cost is reciprocal (what one table does along another equals the reverse), which holds exactly when two
+coefficients agree (`reciprocal_iff`). Fair and reciprocal is again the linearised Einstein equation
+(`fair_reciprocal_iff`), and every source it can have keeps its energy and momentum (`source_kept`), the linear
+Bianchi identity. Write-up and figure: [4.4.29.30](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_30__ruler-check/README.md), section "Energy kept, derived".
+
+**What it could become.** γ = 1 still has seven pieces, but *kept*, a claim about matter, is replaced by
+*reciprocal*, a claim about the cost's shape that the frame-sync page already carries. It would be derived outright if
+axiom 3's pull is shown to be going downhill on one cost, the same step that would retire flagged axiom 6; and it is
+Newton's action equals reaction, the Newton work's open rung. Redshift's *kept* (round a loop) is a separate piece
+still to do.
+
 ## Standing on the math side: number systems
 
 > Brennan, Dec 17, 2026: "Is there a name for number systems analysis in physics? Can we make sure we are depending on
@@ -271,7 +288,8 @@ below are this page's and the model pages' working assumptions.
 | nothing hidden | proposed axiom | yes | held on his "Not yet" |
 | the five-term field equation | named | **no, three** | split: *the field is a two-index array*; *the pull is linear in the field*; *at most two slides (derivatives)* |
 | fair to sliding points | named | yes | |
-| energy and momentum kept | named | yes | |
+| energy and momentum kept | named | yes | for γ = 1, derived since step 7 from *reciprocal*; still a piece under redshift (round a loop) |
+| reciprocal (the field equation is one cost's slope) | named | yes | step 7; the cost's shape, which the frame-sync page already uses |
 | energy has weight | named | yes | |
 | every mass slows its clock alike | forced fit | **no, three** | step 6 split it: *one energy floor for every size of world* (first written as "a cheapest state exists"); *the antiparticle weighs the same*; *energy has weight*, plus a proved chain |
 | the sizes ħ and G | measured | **no, two** | two measured sizes, listed apart |
@@ -282,13 +300,14 @@ below are this page's and the model pages' working assumptions.
 | Result | Under it | What a split or derivation would take |
 |---|---|---|
 | Complex values, record count d² (steps 1 to 3) | 6: axioms 6, 7b, 7c; square array, own mirror, a meeting is of two | *A meeting is of two* could come from axiom 1b, which combines exactly two collections; *a square array* from a record holding one entry per pair of a cell's choices (1b again). That would leave the three axioms. |
-| γ = 1 (step 4) | 7: axioms 2b, 2c; two-index field, linear, two slides, fair to slides, energy and momentum kept | *Fair to sliding points* is axiom 2c said for fields and should be derived from it. *At most two slides* could come from axiom 2a (a point sees only its neighbours, so at most two steps meet in a loop). *Kept* could come from 7c. *Linear* is the weak-field limit and stays an assumption until the strong field is done. |
+| γ = 1 (step 4) | 7: axioms 2b, 2c; two-index field, linear, two slides, fair to slides, reciprocal (step 7 put this in place of *energy and momentum kept*, which now follows) | *Fair to sliding points* is axiom 2c said for fields and should be derived from it. *At most two slides* could come from axiom 2a (a point sees only its neighbours, so at most two steps meet in a loop). *Kept* was tried from 7c and can't come from it (step 7); it follows from *reciprocal*, which could come from axiom 3's pull if that is a cost's slope. *Linear* is the weak-field limit and stays an assumption until the strong field is done. |
 | Redshift (step 5) | 2: energy and momentum kept, energy has weight | *Kept* from 7c as above; *energy has weight* from the frame sync of 4.4.29.21, if a still frame can't tell gravity from acceleration. |
 | One sign of mass (step 6) | 3: one energy floor for every size of world, the antiparticle weighs the same, energy has weight | *A cheapest state exists* was tried from finite counts (axioms 1a and 2a): a finite world always has one, for either sign, so it became *one energy floor for every size of world* (Lean); deriving that floor from axiom 3 is next. *The antiparticle weighs the same* from the mirror of step 3, if the mirror keeps energy. |
 | The rope particle (4.4.29.15) | 4: ħ, G, two stiffnesses | ħ and G are sizes to measure, not derive. The two stiffnesses are fits; the dial k = i giving one of them is the nearest lead. This result is the weakest held. |
 
-The two lone axioms most results lean on are 7c (through *kept*) and 2a (through finite counts and neighbours). If
-those two derivations land, γ = 1 drops to five pieces, redshift to one and one sign of mass to one or two.
+The lone axiom most results lean on is 2a (through finite counts and neighbours); 7c turned out not to reach
+*kept* (step 7), and axiom 3 is the better source for *reciprocal*. If those derivations land, γ = 1 drops to five
+pieces, redshift to one and one sign of mass to one or two.
 
 ## Assumptions
 

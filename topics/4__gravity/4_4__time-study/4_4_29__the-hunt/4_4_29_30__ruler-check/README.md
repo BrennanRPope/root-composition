@@ -101,6 +101,44 @@ points, which the section above proves on any grid, plus energy and momentum kep
 tuned one. What stays assumed: that the five terms are the whole list (Fierz and Pauli), and that a still mass is a
 source in the time-time entry only. This changes no axiom and no core result.
 
+## Energy kept, derived (Dec 17, 2026)
+
+> Brennan, Dec 17, 2026: "Keep pushing on all open threads". The one-job audit on
+> [PHYSICS-WITHOUT-TUNING.md](../../../../../docs/PHYSICS-WITHOUT-TUNING.md) listed *energy and momentum kept* as one
+> of the seven pieces under γ = 1, with axiom 7c (meetings lose nothing) as the hoped-for source.
+
+**Result. Energy and momentum kept no longer has to be put in. If the field equation is the slope of one sync cost,
+which is what the frame-sync page already uses, it is reciprocal, and fair plus reciprocal gives the same one equation
+as before. Every source that equation can have then keeps its energy and momentum. Axiom 7c is not the route, and the
+miss shows why.**
+
+![Left: the five coefficient boxes; fairness ties three, reciprocity (c = e) ties the fourth, and an arrow says every
+source then keeps its energy and momentum, as a consequence. Right, the miss: a slide and no table at all go into the
+fair equation and come out as the same answer, so the equation forgets slides and can't be the place where nothing is
+lost](figures/rc4_energy_kept.png)
+
+**1. The miss: 7c first.** The plan was to read *kept* off axiom 7c, "different values leave different marks". It
+can't work on the field equation, because a fair equation is built to forget: a slide and no table at all give the
+same answer, though the slide is not the empty table
+([`FairFieldEquation.fair_forgets_slides`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_30__FairFieldEquation.lean)). So the equation itself never keeps every difference, and 7c,
+which is about a meeting's record, has nothing to say about a field equation's divergence. Kept had to come from
+somewhere else.
+
+**2. Reciprocity.** A cost gives a field equation by its slope, and a slope is reciprocal: what table h does along
+table h′ equals what h′ does along h. Pairing the general five-term equation with a second table
+(`pair_fieldEq`) shows reciprocity holds exactly when the c and e coefficients agree (`reciprocal_iff`). Fairness
+already ties c = a and e = −d, so c = e forces d = −a, the conservation condition, and the four ties together are the
+linearised Einstein equation again (`fair_reciprocal_iff`).
+
+**3. Kept follows.** That equation's divergence is zero for every ruler table, so any source it equals has none:
+energy and momentum kept (`source_kept`), the linear form of the Bianchi identity. It comes out, rather than going in.
+
+**What it could become.** Reciprocity is one piece, but it is the cost's own shape, not a fact about matter. It would
+be derived if axiom 3's pull (frames tend to agree) were shown to be going downhill on one cost, which is the same
+question that would retire flagged axiom 6 (a pull is a meeting). Reciprocity is also Newton's action equals
+reaction, so the Newton work's open rung (law 3 from meetings) is the same lead from the other side. The *kept* that
+redshift uses (round a loop, step 5) is a separate piece and is not covered by this.
+
 ## The journey
 
 **1. Where 4.4.29.21 stopped.** The whole-frame sync page found the stretch at first order: sync a whole frame (a clock and three rulers), use the cheapest cost that doesn't charge for relabelling, and the cost is Fierz–Pauli's, which makes space stretch as much as clocks slow (γ = 1). Fierz–Pauli is the lowest-order piece. It says nothing about U², which is where the spin check found the miss. The axioms page already noted where the next order might come from: "frame sync's own self-coupling past first order (Deser's completion gives general relativity instead)". This page does that check.
@@ -137,7 +175,8 @@ We also checked the shortcut, keeping the exponential clock but giving the ruler
 - Lovelock's conditions: the cost is local in the frames, has at most two derivatives, and lives in four dimensions. Higher-derivative costs would add terms that matter only at much higher curvature.
 - Dec 17 section: a field equation with two derivatives, linear in the ruler table, with constant coefficients, is
   a sum of the five Fierz–Pauli terms (assumed, the standard list); a still mass is a source in the time-time entry
-  only; the source keeps energy and momentum. Proved one wave at a time, with whole-number directions.
+  only; the source keeps energy and momentum (since the second Dec 17 section, derived from reciprocity instead:
+  the equation is the slope of one cost). Proved one wave at a time, with whole-number directions.
 - Empty space outside the hole, no cosmological constant (it is far too small to matter here).
 - The ringing of a Kerr hole is Kerr's by definition; the comparison with GW250114 uses the published δ values.
 - Checked symbolically and numerically. On a finite grid (Dec 15): the first-order fairness is proved in Lean for any
@@ -158,6 +197,10 @@ We also checked the shortcut, keeping the exponential clock but giving the ruler
 - **Known (Dec 17 section):** the uniqueness of the linear field equation (Fierz and Pauli 1939; Feynman, Lectures on
   Gravitation; Weinberg 1972) and γ = 1 in linearised general relativity. **Ours:** the core-Lean whole-number proof,
   and the miss that fairness alone leaves two coefficients, so conservation is the second rule needed.
+- **Known (energy kept section):** a gauge-invariant equation from an action has identically zero divergence, so its
+  source is conserved (Noether's second theorem, 1918; the linearised Bianchi identity, Weinberg 1972, ch. 7).
+  **Ours:** the core-Lean whole-number proof, and the miss that axiom 7c can't supply it (a fair equation forgets
+  slides).
 - Row C80 in [CLAIMS.md](../../../../../docs/CLAIMS.md).
 
 ## Checks
@@ -167,7 +210,8 @@ We also checked the shortcut, keeping the exponential clock but giving the ruler
 (a few seconds) runs the finite-grid checks G1 to G3 into `checks_grid_output.txt`; `python3 figure_grid.py` redraws
 `figures/rc2_grid.png`.
 The Dec 17 section is the Lean file `FairFieldEquation` (built with the library); `python3 figure_fair.py` redraws
-`figures/rc3_fair_equation.png`.
+`figures/rc3_fair_equation.png`. The energy-kept section is in the same Lean file; `python3 figure_kept.py` redraws
+`figures/rc4_energy_kept.png`.
 
 ## Sources
 
