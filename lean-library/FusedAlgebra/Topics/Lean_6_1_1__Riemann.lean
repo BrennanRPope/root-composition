@@ -18,6 +18,7 @@
      sections 4 and 5 of the README.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 
 namespace CircleOp.Riemann
 open CircleOp
@@ -110,14 +111,7 @@ theorem localFactor_reciprocal (k d u : K) (hd : d ≠ 0)
 
 end Field
 
-/-- Squares of integers are nonnegative (local helper). -/
-theorem int_sq_nonneg (a : Int) : 0 ≤ a * a := by
-  rcases Int.le_total 0 a with h | h
-  · exact Int.mul_nonneg h h
-  · have h' : 0 ≤ -a := Int.neg_nonneg_of_nonpos h
-    have := Int.mul_nonneg h' h'
-    rw [Int.neg_mul_neg] at this
-    exact this
+-- `int_sq_nonneg` (Squares of integers are nonnegative (local helper)): same statement as `CircleOp.JetFields.sq_nonneg_int`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Elliptic side, no integer root: if 0 < d and k² < 4d then 1 + k·u + d·u² ≠ 0
     for every integer u.  (4d·(1 + ku + du²) = (2du + k)² + (4d − k²) > 0.) -/
@@ -128,7 +122,7 @@ theorem elliptic_no_int_root (k d : Int) (_hd : 0 < d) (hk : k * k < 4 * d) (u :
       = (2 * d * u + k) * (2 * d * u + k) + (4 * d - k * k) := by
     grind
   rw [h, Int.mul_zero] at key
-  have hs := int_sq_nonneg (2 * d * u + k)
+  have hs := CircleOp.JetFields.sq_nonneg_int (2 * d * u + k)
   omega
 
 /-- The genus-1 curve y² = x³ + x + 1 at p = 5: a = p + 1 − #E = −3 (#E = 9),

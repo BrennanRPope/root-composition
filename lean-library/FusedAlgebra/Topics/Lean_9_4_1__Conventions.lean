@@ -77,9 +77,7 @@ theorem circle_conventions (a b : R) :
     circK 1 a b = a + b + a * b ∧ circK (-1) a b = a + b - a * b := by
   unfold circK; constructor <;> grind
 
-/-- k = 0 is plain addition. -/
-theorem circle_zero (a b : R) : circK 0 a b = a + b := by
-  unfold circK; grind
+-- `circle_zero` (k = 0 is plain addition): same statement as `ShapeDependencies.addition_is_dial_zero`, kept there (one proof per fact, Dec 17, 2026).
 
 end Circle
 

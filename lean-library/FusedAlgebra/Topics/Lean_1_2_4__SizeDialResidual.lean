@@ -49,10 +49,7 @@ open scoped CircleOp
 section Weight
 variable {R : Type} [Lean.Grind.CommRing R]
 
-/-- **A size weight is a twist.** Weighing two dials by w and combining by the circle operation is the
-    twisted circle operation at k = w, scaled by w. -/
-theorem weight_is_twist (w t s : R) : circ (w * t) (w * s) = w * circK w t s :=
-  (circK_scale w t s).symm
+-- `weight_is_twist`: same statement as `ZoomDial.zoom_is_twist`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- **Weighing does not commute with merging.** Union of the weighted dials vs the
     weighted union dial: the gap is t·s·w·(w − 1). -/

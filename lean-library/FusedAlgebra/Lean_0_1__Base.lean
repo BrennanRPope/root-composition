@@ -60,8 +60,7 @@ theorem circ_zero (a : R) : circ a 0 = a := by
 theorem zero_circ (a : R) : circ 0 a = a := by
   unfold circ; grind
 
-/-- The circle operation is never less than its two pieces added: the corner a·b is extra. -/
-theorem circ_excess (a b : R) : circ a b = (a + b) + a * b := rfl
+-- `circ_excess` (The circle operation is never less than its two pieces added): same statement as `CircleOp.circ_def`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ### The weighted family a ◯[k] b = a + b + k·a·b -/
 

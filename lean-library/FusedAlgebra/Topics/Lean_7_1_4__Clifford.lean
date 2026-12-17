@@ -35,6 +35,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_7_1_3__GroupsLie
+import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 
 namespace CliffordW
 open CircleOp
@@ -184,20 +185,15 @@ theorem circ_dial_null (c : Int) :
 
 /-! ## 4. The three 2-D Clifford algebras, and Clifford's ω -/
 
-/-- Squares are nonnegative (core Int has no named lemma for this). -/
-theorem sq_nonneg' (x : Int) : 0 ≤ x * x := by
-  rcases Int.le_total 0 x with h | h
-  · exact Int.mul_nonneg h h
-  · have := Int.mul_nonneg (Int.neg_nonneg_of_nonpos h) (Int.neg_nonneg_of_nonpos h)
-    simpa [Int.neg_mul_neg] using this
+-- `sq_nonneg'` (Squares are nonnegative (core Int has no named lemma for this)): same statement as `CircleOp.JetFields.sq_nonneg_int`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem sq_eq_zero' (x : Int) (h : x * x = 0) : x = 0 := by
   rcases Int.mul_eq_zero.mp h with h | h <;> exact h
 
 /-- κ = −1 (complex numbers): the norm vanishes only at 0, so the wall stays one point. -/
 theorem complex_no_zero_norm (x y : Int) (h : x * x + y * y = 0) : x = 0 ∧ y = 0 := by
-  have hx : 0 ≤ x * x := sq_nonneg' x
-  have hy : 0 ≤ y * y := sq_nonneg' y
+  have hx : 0 ≤ x * x := CircleOp.JetFields.sq_nonneg_int x
+  have hy : 0 ≤ y * y := CircleOp.JetFields.sq_nonneg_int y
   have hx0 : x * x = 0 := by omega
   have hy0 : y * y = 0 := by omega
   exact ⟨sq_eq_zero' x hx0, sq_eq_zero' y hy0⟩
@@ -221,10 +217,10 @@ theorem omega_split (u v : Int × Int) :
 /-- The quaternion case: the norm of x₀ + x₁i + x₂j + x₃k vanishes only at 0. -/
 theorem quaternion_no_zero_norm (a b c d : Int) (h : a * a + b * b + c * c + d * d = 0) :
     a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 := by
-  have ha : 0 ≤ a * a := sq_nonneg' a
-  have hb : 0 ≤ b * b := sq_nonneg' b
-  have hc : 0 ≤ c * c := sq_nonneg' c
-  have hd : 0 ≤ d * d := sq_nonneg' d
+  have ha : 0 ≤ a * a := CircleOp.JetFields.sq_nonneg_int a
+  have hb : 0 ≤ b * b := CircleOp.JetFields.sq_nonneg_int b
+  have hc : 0 ≤ c * c := CircleOp.JetFields.sq_nonneg_int c
+  have hd : 0 ≤ d * d := CircleOp.JetFields.sq_nonneg_int d
   refine ⟨sq_eq_zero' a (by omega), sq_eq_zero' b (by omega),
     sq_eq_zero' c (by omega), sq_eq_zero' d (by omega)⟩
 

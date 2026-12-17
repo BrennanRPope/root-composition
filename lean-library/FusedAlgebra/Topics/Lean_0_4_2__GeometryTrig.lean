@@ -129,7 +129,7 @@ theorem triple_angle (x : Int) :
 theorem law_of_cosines_norm (k a b : Int) : norm k 1 a b = a * a + k * a * b + b * b := by
   unfold norm; grind
 
-theorem law_of_cosines_right_angle (a b : Int) : norm 0 1 a b = a * a + b * b := norm_complex a b
+-- `law_of_cosines_right_angle`: same statement as `SimpleLaws.norm_complex`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- on the border (k = ±2, angle 180° or 0°) the triangle is flat: c = a + b or c = a − b -/
 theorem flat_triangle_open (a b : Int) : norm 2 1 a b = (a + b) * (a + b) := by unfold norm; grind

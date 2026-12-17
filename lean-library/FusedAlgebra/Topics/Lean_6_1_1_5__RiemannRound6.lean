@@ -30,12 +30,9 @@ variable {R : Type} [Lean.Grind.CommRing R]
 
 /-! ## 1. Odds (or ratio) with curvature -/
 
-/-- The local factor 1 + k(tu) + d(tu)² has discriminant t²(k² − 4d): the sign of Δ is kept. -/
-theorem disc_scaling (k d t : R) : (t * k) * (t * k) - 4 * (t * t * d) = t * t * (k * k - 4 * d) := by
-  grind
+-- `disc_scaling` (The local factor 1 + k(tu) + d(tu)² has discriminant t²(k² − 4d)): same statement as `CircleOp.DialAudit.discriminant_scales`, kept there (one proof per fact, Dec 17, 2026).
 
-/-- The scaled point (tk, t²d) stays on the parabola d = c k² through (k, d), cleared of division. -/
-theorem parabola (k d t : R) : (t * t * d) * (k * k) = d * ((t * k) * (t * k)) := by grind
+-- `parabola` (The scaled point (tk, t²d) stays on the parabola d = c k² through (k, d), cleared of division): same statement as `CircleOp.DialAudit.ratio_unit_free`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## 2. Height with curvature -/
 

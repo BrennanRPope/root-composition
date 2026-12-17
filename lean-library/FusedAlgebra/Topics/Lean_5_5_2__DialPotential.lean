@@ -36,24 +36,18 @@ set_option linter.unusedSectionVars false
 section Ring
 variable {R : Type} [CommRing R]
 
-/-- Flip: the dial −k is the dial k seen through a ↦ −a. -/
-theorem dial_flip (k a b : R) : circK (-k) a b = -(circK k (-a) (-b)) := by
-  unfold circK; grind
+-- `dial_flip` (Flip): same statement as `Conventions.circle_mirror`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Rescaling: if k'·s = k, the dial k' on (s·a, s·b) is s times the dial k on (a, b). -/
 theorem dial_rescale (k k' s a b : R) (h : k' * s = k) :
     circK k' (s * a) (s * b) = s * circK k a b := by
   unfold circK; rw [← h]; grind
 
-/-- At weight zero the dial is plain addition: the symmetric point. -/
-theorem dial_zero (a b : R) : circK 0 a b = a + b := by
-  unfold circK; grind
+-- `dial_zero` (At weight zero the dial is plain addition): same statement as `ShapeDependencies.addition_is_dial_zero`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## 3. The mirror well -/
 
-/-- A dial against its mirror: k ◯ (−k) = −k². -/
-theorem circ_mirror (k : R) : circ k (-k) = -(k * k) := by
-  unfold circ; grind
+-- `circ_mirror` (A dial against its mirror): same statement as `CircleOp.Rulecraft.thermostat_residue`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The mirror well: the square of (k ◯ (−k) + k0²). -/
 def well (k0 k : R) : R := (circ k (-k) + k0 * k0) * (circ k (-k) + k0 * k0)

@@ -48,7 +48,7 @@ def halfAngleCosine (s : Rat) : Rat := halfAngleRate s - 1
 theorem angleRate_between {s : Rat} (h0 : 0 ≤ s) (h1 : s ≤ 1) : 1 / 2 ≤ angleRate s ∧ angleRate s ≤ 1 := by
   have e : angleRate s * (1 + s * s) = 1 := (Rat.mul_comm _ _).trans (GregoryAngle.inv_one_add_sq s).2.2
   have p : 0 < angleRate s := (GregoryAngle.inv_one_add_sq s).1
-  have q := Moves.Limits.LogAll.sq_nonneg' s
+  have q := Moves.Missing.sq_nonneg s
   have ss : s * s ≤ 1 := by
     have := yield_product_monotone_in_one_input .weak .first h1 h0
     simp only [ProductInput.withFactor] at this; grind
@@ -74,7 +74,7 @@ theorem halfAngle_ranges {s : Rat} (h0 : 0 ≤ s) (h1 : s ≤ 1) :
   have e : angleRate s * (1 + s * s) = 1 := (Rat.mul_comm _ _).trans (GregoryAngle.inv_one_add_sq s).2.2
   unfold halfAngleSine halfAngleCosine halfAngleRate
   generalize angleRate s = a at l u e ⊢
-  have d := Moves.Limits.LogAll.sq_nonneg' (1 - s)
+  have d := Moves.Missing.sq_nonneg (1 - s)
   have ad := yield_product_keeps_sign_above_zero .weak (show (0 : Rat) ≤ a by grind) d
   have sa := yield_product_keeps_sign_above_zero .weak h0 (show (0 : Rat) ≤ 2 * a by grind)
   have k : s * (2 * a) = 1 - a * ((1 - s) * (1 - s)) := by
@@ -221,17 +221,17 @@ theorem close_one_add_sq (a b : Rat) : CloseAntiderivative (fun t => 1 + t * t) 
     have : 1 + y * y - (1 + x * x) - 2 * x * (y - x) = 1 * (y - x) * (y - x) := by grind
     show 1 + y * y - (1 + x * x) - 2 * x * (y - x) ≤ 1 * (y - x) * (y - x) ∧
       -(1 * (y - x) * (y - x)) ≤ 1 + y * y - (1 + x * x) - 2 * x * (y - x)
-    have q := LogAll.sq_nonneg' (y - x)
+    have q := Moves.Missing.sq_nonneg (y - x)
     rw [this]; constructor <;> grind⟩
 
 /-- **The rate's rate**: 2/(1 + s²) changes at the rate −sin · rate. -/
 theorem close_halfAngleRate :
     CloseAntiderivative halfAngleRate (fun t => -(halfAngleSine t * halfAngleRate t)) 0 1 := by
   have r := yield_close_antiderivative_of_reciprocal (close_one_add_sq 0 1) (BG := 2) (Bg := 2) (L := 2)
-    (fun t ht _ => by have := LogAll.sq_nonneg' t; grind)
+    (fun t ht _ => by have := Moves.Missing.sq_nonneg t; grind)
     (fun t ht ht1 => by
       have := yield_product_monotone_in_one_input .weak .first ht1 ht
-      have := LogAll.sq_nonneg' t; simp only [ProductInput.withFactor] at *; constructor <;> grind)
+      have := Moves.Missing.sq_nonneg t; simp only [ProductInput.withFactor] at *; constructor <;> grind)
     (fun t ht ht1 => by constructor <;> grind)
     (fun x y hx hxy hy => by
       have m1 := yield_product_monotone_in_one_input .weak .first (show x + y ≤ 2 by grind) (show (0 : Rat) ≤ y - x by grind)

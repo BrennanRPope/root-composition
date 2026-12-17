@@ -147,7 +147,7 @@ dimension it stays at 1/N (blue). Right: turning one piece alone keeps the two w
 and trades weight between them.*
 
 - **Already known (orange):** a weight w gives w(t ∘_w u) = (wt) ∘₁ (wu). This is `circK_scale` in Base, used as
-  `ZoomDial.zoom_is_twist` and `SizeDialResidual.weight_is_twist` (W1). The weights rᵢᴰ are the natural measure of the
+  `ZoomDial.zoom_is_twist` (W1; `SizeDialResidual.weight_is_twist` was the same statement and was merged into it, Dec 17, 2026). The weights rᵢᴰ are the natural measure of the
   set. Moran's equation says the free energy is zero: Bowen's equation (1979), the soft maximum of log rᵢ at
   temperature 1/D is exactly 0 (W5).
 - **New here (blue):** three readings, all checked.

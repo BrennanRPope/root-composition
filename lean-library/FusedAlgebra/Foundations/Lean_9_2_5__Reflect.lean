@@ -56,7 +56,7 @@ def swapM : OpTerm → OpTerm
 
 theorem swapM_sound (k : R) (ρ : Nat → R) (e : OpTerm) : denote k ρ (swapM e) = denote k ρ e := by
   cases e <;> simp only [swapM, denote]
-  exact compose_comm k _ _
+  exact CircleOp.circK_comm k _ _
 
 /-- **regroup** as a function: (a ∘ b) ∘ c becomes a ∘ (b ∘ c) at the top. -/
 def regroupM : OpTerm → OpTerm
@@ -65,7 +65,7 @@ def regroupM : OpTerm → OpTerm
 
 theorem regroupM_sound (k : R) (ρ : Nat → R) (e : OpTerm) : denote k ρ (regroupM e) = denote k ρ e := by
   match e with
-  | .op (.op a b) c => simp only [regroupM, denote]; exact (compose_assoc k _ _ _).symm
+  | .op (.op a b) c => simp only [regroupM, denote]; exact (CircleOp.circK_assoc k _ _ _).symm
   | .op (.var _) _ | .op .zero _ | .var _ | .zero => rfl
 
 /-- **collapse** as a function: composing with 0 does nothing, so 0 ∘ a and a ∘ 0 become a. -/
@@ -76,8 +76,8 @@ def collapseM : OpTerm → OpTerm
 
 theorem collapseM_sound (k : R) (ρ : Nat → R) (e : OpTerm) : denote k ρ (collapseM e) = denote k ρ e := by
   match e with
-  | .op .zero a => simp only [collapseM, denote]; rw [compose_comm]; exact (compose_zero k _).symm
-  | .op (.var _) .zero | .op (.op _ _) .zero => simp only [collapseM, denote]; exact (compose_zero k _).symm
+  | .op .zero a => simp only [collapseM, denote]; rw [CircleOp.circK_comm]; exact (CircleOp.circK_zero k _).symm
+  | .op (.var _) .zero | .op (.op _ _) .zero => simp only [collapseM, denote]; exact (CircleOp.circK_zero k _).symm
   | .op (.var _) (.var _) | .op (.var _) (.op _ _) | .op (.op _ _) (.var _) | .op (.op _ _) (.op _ _)
   | .var _ | .zero => rfl
 
@@ -110,18 +110,18 @@ def denoteList (k : R) (ρ : Nat → R) : List Nat → R
 theorem denoteList_append (k : R) (ρ : Nat → R) (l₁ l₂ : List Nat) :
     denoteList k ρ (l₁ ++ l₂) = circK k (denoteList k ρ l₁) (denoteList k ρ l₂) := by
   induction l₁ with
-  | nil => simp only [List.nil_append, denoteList]; rw [compose_comm]; exact (compose_zero k _).symm
-  | cons i l ih => simp only [List.cons_append, denoteList]; rw [ih, compose_assoc]
+  | nil => simp only [List.nil_append, denoteList]; rw [CircleOp.circK_comm]; exact (CircleOp.circK_zero k _).symm
+  | cons i l ih => simp only [List.cons_append, denoteList]; rw [ih, CircleOp.circK_assoc]
 
 theorem leaves_sound (k : R) (ρ : Nat → R) (e : OpTerm) : denote k ρ e = denoteList k ρ (leaves e) := by
   induction e with
-  | var i => simp only [denote, leaves, denoteList]; exact (compose_zero k _).symm
+  | var i => simp only [denote, leaves, denoteList]; exact (CircleOp.circK_zero k _).symm
   | zero => rfl
   | op a b iha ihb => simp only [denote, leaves]; rw [denoteList_append, iha, ihb]
 
 /-- Swapping two neighbours deep in a chain: x ∘ (y ∘ r) = y ∘ (x ∘ r). -/
 theorem swap_inner (k x y r : R) : circK k x (circK k y r) = circK k y (circK k x r) := by
-  rw [← compose_assoc, compose_comm k x y, compose_assoc]
+  rw [← CircleOp.circK_assoc, CircleOp.circK_comm k x y, CircleOp.circK_assoc]
 
 theorem insertAtom_sound (k : R) (ρ : Nat → R) (i : Nat) (l : List Nat) :
     denoteList k ρ (insertAtom i l) = denoteList k ρ (i :: l) := by

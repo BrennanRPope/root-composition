@@ -164,11 +164,9 @@ theorem gyroscope_steady (m g l I1 I3 w3 Wp : Rat) (h : Wp * (I3 * w3) = m * g *
 
 /-! ## 7. Larmor: precession keeps length and tilt -/
 
-theorem larmor_keeps_length (B S : Q) : dot3 S (cross3 B S) = 0 := by
-  simp [dot3, cross3]; grind
+-- `larmor_keeps_length`: same statement as `Precession.cross_perp_right`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem larmor_keeps_tilt (B S : Q) : dot3 B (cross3 B S) = 0 := by
-  simp [dot3, cross3]; grind
+-- `larmor_keeps_tilt`: same statement as `Precession.cross_perp_left`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## 8. Spinning BTZ: drag speed from the two temperatures -/
 

@@ -29,6 +29,6 @@ order (EM, then special relativity, then gravity: "general relativity... stood o
   Compiled against the shared library's build/ (imports Base, Topics.Lean_5_2_1__Thermodynamics, Topics.Lean_4_1_1__Relativity, Topics.Lean_4_1_2__TwistedBoosts).
   NOT yet merged into lean-library: to fold in, copy to FusedAlgebra/Topics/Lean_5_1_1__Electromagnetism.lean, add
   FusedAlgebra.Topics.Lean_5_1_1__Electromagnetism to build.sh after GRBridges (needs TwistedBoosts earlier, which it is) and an import line in
-  FusedAlgebra.lean, then ./build.sh. It defines its own local sq_nn (Electromagnetism.sq_nn), so no name clash.
+  FusedAlgebra.lean, then ./build.sh. It uses the shared square lemma Moves.Missing.sq_nonneg (its own local copy was merged into that one, Dec 17, 2026).
 - figures.py -> figures/*.svg (history, dial, field, circle, holonomy, commute, corner, one, walls).
 - build_page.py -> index.html.

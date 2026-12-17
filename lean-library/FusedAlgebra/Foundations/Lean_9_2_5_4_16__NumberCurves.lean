@@ -89,7 +89,7 @@ theorem leftSum_close {f g : Rat → Rat} {a b e : Rat} (hab : a ≤ b)
   have hc := boxWidth_mul_count a b n
   unfold leftSum
   rw [← rsum_sub]
-  have hle := rsum_ge_sum_le (f := fun k => boxWidth a b n * g (boxPoint a b n k) - boxWidth a b n * f (boxPoint a b n k))
+  have hle := CircleOp.E.rsum_le (f := fun k => boxWidth a b n * g (boxPoint a b n k) - boxWidth a b n * f (boxPoint a b n k))
     (g := fun _ => boxWidth a b n * e) (boxCount n) (fun k hk => by
       have hin := box_inside hab n hk
       have hd := h (boxPoint a b n k) hin.1 (by grind)

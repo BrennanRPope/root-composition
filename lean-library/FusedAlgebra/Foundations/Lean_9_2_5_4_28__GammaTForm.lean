@@ -72,10 +72,7 @@ theorem pow_succ_sub_between {u v : Rat} (hv : 0 ≤ v) (h : v ≤ u) : ∀ Q : 
     constructor <;> grind
 
 
-/-- u^(n+Q) = u^n · u^Q. -/
-theorem pow_add_split (u : Rat) (n : Nat) : ∀ Q : Nat, u ^ (n + Q) = u ^ n * u ^ Q
-  | 0 => by simp only [Nat.add_zero, Rat.pow_zero]; grind
-  | Q + 1 => by rw [← Nat.add_assoc, Rat.pow_succ, Rat.pow_succ, pow_add_split u n Q]; grind
+-- `pow_add_split` (u^(n+Q) = u^n · u^Q): same statement as `Moves.Limits.GammaStep.pow_split`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem lt_le_trans {a b c : Rat} (h1 : a < b) (h2 : b ≤ c) : a < c := by grind
 
@@ -125,7 +122,7 @@ theorem uSide_height (u : Rat) (hu : α ≤ u ∧ u ≤ β) :
   have e1 := mul_ofRat_equal_scale (u ^ (n + Q)) (scale ((u ^ Q)⁻¹) (exp (-(u ^ (Q + 1)))))
   have e2 := Moves.Limits.GammaStep.scale_scale (u ^ (n + Q)) ((u ^ Q)⁻¹) (exp (-(u ^ (Q + 1))))
   have e3 : u ^ (n + Q) * (u ^ Q)⁻¹ = u ^ n := by
-    rw [pow_add_split, Rat.mul_assoc, mul_inv_one (pow_pos_of_pos u0 Q)]; grind
+    rw [Moves.Limits.GammaStep.pow_split, Rat.mul_assoc, mul_inv_one (pow_pos_of_pos u0 Q)]; grind
   rw [e3] at e2
   exact equal_trans e1 e2
 
@@ -205,7 +202,7 @@ theorem mapPieces_sum (p h : Nat → Rat) : ∀ c i,
   | 0, i => by simp only [mapPieces, pieceSum, rsum]
   | c + 1, i => by
     simp only [mapPieces, pieceSum]
-    rw [mapPieces_sum p h c (i + 1), rsum_front]
+    rw [mapPieces_sum p h c (i + 1), CircleOp.E.rsum_shift]
     have e : ∀ k, i + 1 + k = i + (k + 1) := fun k => by omega
     simp only [e, Nat.add_zero]
 
@@ -232,7 +229,7 @@ theorem le_of_close_fraction_bounds {x y : Bracket}
 
 /-! ## The two box sums, term by term -/
 
-theorem nonneg_pow {x : Rat} (x0 : 0 ≤ x) (k : Nat) : 0 ≤ x ^ k := (Moves.Limits.Gamma.pow_between x0 Rat.le_refl k).1
+-- `nonneg_pow`: same statement as `Moves.Limits.Gamma.X_pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The t-cuts u_k^q of a u-grid run from α^q to β^q, in order. -/
 theorem tCuts_ok (Q : Nat) {α β : Rat} (hα : 0 < α) (hαβ : α ≤ β) (N : Nat) (h : Nat → Rat)
@@ -258,13 +255,9 @@ theorem tCuts_sum (Q : Nat) {α β : Rat} (N : Nat) (h : Nat → Rat) :
 
 /-! ## Power substitution for any curve -/
 
-/-- A scaled number's lower end, for a factor at or above 0. -/
-theorem scale_lo_of_nonneg {c : Rat} (hc : 0 ≤ c) (x : Bracket) (m : Nat) : (scale c x).lo m = c * x.lo m := by
-  unfold scale; rw [dite_eq_left_of_eq_true (eq_true hc)]; rfl
+-- `scale_lo_of_nonneg` (A scaled number's lower end, for a factor at or above 0): same statement as `Moves.Limits.GammaStep.scale_lo`, kept there (one proof per fact, Dec 17, 2026).
 
-/-- A scaled number's upper end, for a factor at or above 0. -/
-theorem scale_hi_of_nonneg {c : Rat} (hc : 0 ≤ c) (x : Bracket) (m : Nat) : (scale c x).hi m = c * x.hi m := by
-  unfold scale; rw [dite_eq_left_of_eq_true (eq_true hc)]; rfl
+-- `scale_hi_of_nonneg` (A scaled number's upper end, for a factor at or above 0): same statement as `Moves.Limits.GammaStep.scale_hi`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- One floor piece: q·p·(floor)·w is under (floor)·Δt, since Δt ≥ q·p·w. -/
 theorem floor_piece {p r f w D : Rat} (Q : Nat) (p0 : 0 ≤ p) (hD : ((Q : Rat) + 1) * p * w ≤ D) :
@@ -297,13 +290,13 @@ def powerPullback : RisingFalling α β where
   le := hαβ
   rising u hu := scale (u ^ Q) (T.rising (u ^ (Q + 1)) (pow_in Q hα hu))
   falling u hu := T.falling (u ^ (Q + 1)) (pow_in Q hα hu)
-  rising_nonneg u hu := zero_le_scale (nonneg_pow (Rat.le_of_lt (lt_le_trans hα hu.1)) Q) (T.rising_nonneg _ _)
+  rising_nonneg u hu := zero_le_scale (Moves.Limits.Gamma.X_pow_nonneg (Rat.le_of_lt (lt_le_trans hα hu.1)) Q) (T.rising_nonneg _ _)
   falling_nonneg _ _ := T.falling_nonneg _ _
   rises x y hx hy hxy := by
     have x0 : 0 ≤ x := Rat.le_of_lt (lt_le_trans hα hx.1)
     have y0 : 0 ≤ y := Rat.le_trans x0 hxy
-    exact le_trans (scale_le_scale_of_factor (nonneg_pow x0 Q) (pow_le_pow_of_le x0 hxy Q) (T.rising_nonneg _ _))
-      (scale_le_scale_of_nonneg (nonneg_pow y0 Q) (T.rises _ _ _ _ (pow_le_pow_of_le x0 hxy (Q + 1))))
+    exact le_trans (scale_le_scale_of_factor (Moves.Limits.Gamma.X_pow_nonneg x0 Q) (pow_le_pow_of_le x0 hxy Q) (T.rising_nonneg _ _))
+      (scale_le_scale_of_nonneg (Moves.Limits.Gamma.X_pow_nonneg y0 Q) (T.rises _ _ _ _ (pow_le_pow_of_le x0 hxy (Q + 1))))
   falls x y hx hy hxy := T.falls _ _ _ _ (pow_le_pow_of_le (Rat.le_of_lt (lt_le_trans hα hx.1)) hxy (Q + 1))
 
 /-- Any floor grid sum of a rising-times-falling curve is under its area; any ceiling grid sum over it. -/
@@ -336,7 +329,7 @@ theorem scaled_pullback_floor_le_area (N m : Nat) :
   rw [tCuts_sum]
   unfold gridSum
   rw [← rsum_mul]
-  apply rsum_ge_sum_le
+  apply CircleOp.E.rsum_le
   intro k hk
   have hx := boxPoint_in hαβ N (show k ≤ boxCount N by omega)
   have hy := boxPoint_in hαβ N (show k + 1 ≤ boxCount N by omega)
@@ -349,8 +342,8 @@ theorem scaled_pullback_floor_le_area (N m : Nat) :
   unfold RisingFalling.floor
   rw [loAt_of hx, loAt_of hy, loAt_of (pow_in Q hα hx), loAt_of (pow_in Q hα hy)]
   show ((Q : Rat) + 1) * (max ((scale _ _).lo m) 0 * _ * _) ≤ _
-  rw [scale_lo_of_nonneg (nonneg_pow x0 Q)]
-  exact floor_piece Q (nonneg_pow x0 Q) hpow
+  rw [Moves.Limits.GammaStep.scale_lo (Moves.Limits.Gamma.X_pow_nonneg x0 Q)]
+  exact floor_piece Q (Moves.Limits.Gamma.X_pow_nonneg x0 Q) hpow
 
 /-- The t-area is under q times any ceiling grid sum of the pulled-back curve. -/
 theorem area_le_scaled_pullback_ceiling (N m : Nat) :
@@ -368,7 +361,7 @@ theorem area_le_scaled_pullback_ceiling (N m : Nat) :
   rw [tCuts_sum]
   unfold gridSum
   rw [← rsum_mul]
-  apply rsum_ge_sum_le
+  apply CircleOp.E.rsum_le
   intro k hk
   have hx := boxPoint_in hαβ N (show k ≤ boxCount N by omega)
   have hy := boxPoint_in hαβ N (show k + 1 ≤ boxCount N by omega)
@@ -384,7 +377,7 @@ theorem area_le_scaled_pullback_ceiling (N m : Nat) :
   unfold RisingFalling.ceiling
   rw [hiAt_of hx, hiAt_of hy, hiAt_of (pow_in Q hα hx), hiAt_of (pow_in Q hα hy)]
   show _ ≤ ((Q : Rat) + 1) * ((scale _ _).hi m * _ * _)
-  rw [scale_hi_of_nonneg (nonneg_pow y0 Q)]
+  rw [Moves.Limits.GammaStep.scale_hi (Moves.Limits.Gamma.X_pow_nonneg y0 Q)]
   exact ceiling_piece Q r0 f0 hpow
 
 /-- Floor and ceiling q-sums of a rising-times-falling curve close in on each other. -/
@@ -442,11 +435,11 @@ variable (n Q : Nat) {α β : Rat} (hα : 0 < α) (hαβ : α ≤ β)
 theorem pullback_tSide_height (u : Rat) (hu : α ≤ u ∧ u ≤ β) :
     (powerPullback Q hα hαβ (tSide n Q hα hαβ)).height u hu ≈ (uSide n Q hα hαβ).height u hu := by
   have u0 : 0 ≤ u := Rat.le_of_lt (lt_le_trans hα hu.1)
-  have e : u ^ Q * u ^ n = u ^ (n + Q) := by rw [pow_add_split]; grind
+  have e : u ^ Q * u ^ n = u ^ (n + Q) := by rw [Moves.Limits.GammaStep.pow_split]; grind
   have h1 : scale (u ^ Q) (ofRat (u ^ n)) ≈ ofRat (u ^ (n + Q)) := by
     have := equal_trans (equal_symm (mul_ofRat_equal_scale (u ^ Q) (ofRat (u ^ n)))) (mul_ofRat (u ^ Q) (u ^ n))
     rwa [e] at this
-  exact mul_congr (equal_trans (scale_congr_of_nonneg (nonneg_pow u0 Q) (tSide_rising_at_power n Q hα hαβ hu)) h1)
+  exact mul_congr (equal_trans (scale_congr_of_nonneg (Moves.Limits.Gamma.X_pow_nonneg u0 Q) (tSide_rising_at_power n Q hα hαβ hu)) h1)
     (tSide_falling_at_power n Q hα hαβ hu)
 
 /-- **Setting of `yield_equal_area_by_substitution_of_rising_falling_power_map` for Γ's height**: the area under t^(s−1)·e^(−t),

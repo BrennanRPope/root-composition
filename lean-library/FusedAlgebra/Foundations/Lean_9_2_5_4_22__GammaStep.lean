@@ -241,7 +241,7 @@ theorem fracArea_step_within (n Q j : Nat) :
   have I : add (fracArea (n + Q + 1) Q j) (neg (scale (frac n Q) (fracArea n Q j))) ≈ endTerm n Q (1 + (j : Rat)) :=
     area_by_parts_at_fraction n Q (1 + (j : Rat)) hX
   have hW := right_equal_sub_of_add_equal (equal_trans (add_comm _ _) I) (equal_refl _)
-  have near0 := area_near_toInfinity (fracOutward n Q) j
+  have near0 := yield_area_to_end_within_tail_bound_of_area_to_infinity (fracOutward n Q) j
   have Y1 := endTerm_le_zero n Q hX
   have Y2 := endTerm_ge n Q j
   constructor

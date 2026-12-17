@@ -62,19 +62,7 @@ section Peano
 open CircFound CircFound.FusedPeano
 variable {N : Type} [FusedPeano N]
 
-/-- `FusedPeano.circ_sadd` (`madd_sadd` before 1.0; axioms/lean/Axioms/FusedPeano.lean), "rung 2 distributes
-    over rung 1", proved there by induction from the fused Peano axioms. Here it is
-    rederived from the unified law: every model is a copy of Nat (`toN_surjective`),
-    counting carries the model's sadd and circ to `RungOne.sadd` and `RungOne.circ`
-    (`toN_sadd`, `toN_circ`), and on Nat the unified law holds. -/
-theorem madd_sadd_from_unified (a b c : N) :
-    circ a (sadd b c) = sadd (circ a b) (circ a c) := by
-  obtain ⟨x, rfl⟩ := toN_surjective (N := N) a
-  obtain ⟨y, rfl⟩ := toN_surjective (N := N) b
-  obtain ⟨z, rfl⟩ := toN_surjective (N := N) c
-  have h := RungOne.circ_sadd_distrib x y z
-  unfold RungOne.circ RungOne.sadd at h
-  rw [← toN_sadd, ← toN_circ, ← toN_circ, ← toN_circ, ← toN_sadd, h]
+-- `madd_sadd_from_unified`: same statement as `CircFound.FusedPeano.circ_sadd`, kept there (one proof per fact, Dec 17, 2026).
 
 end Peano
 
@@ -85,7 +73,7 @@ end Peano
 theorem fadd_eq {R : Type} [CommRing R] (a b : R) :
     AbstractAlgebra.fadd a b = RungOne.sadd a b := rfl
 
-/-- `AbstractAlgebra.circ_fadd_distrib` (`multAdd_fadd_distrib` before 1.0) is an instance of the unified law. -/
+/-- `RungOneLineage.multAdd_fadd_distrib_from_unified` (`multAdd_fadd_distrib` before 1.0) is an instance of the unified law. -/
 theorem multAdd_fadd_distrib_from_unified {R : Type} [CommRing R] (a b c : R) :
     CircleOp.circ a (AbstractAlgebra.fadd b c)
       = AbstractAlgebra.fadd (CircleOp.circ a b) (CircleOp.circ a c) :=
@@ -104,7 +92,7 @@ theorem fused_ring_from_unified {R : Type} [CommRing R] :
 theorem sAdd_eq {R : Type} [CommSemiring R] (a b : R) :
     PvsNP.sAdd a b = RungOne.sadd a b := rfl
 
-/-- `PvsNP.circ_sAdd_distrib` (`multAdd_sAdd_distrib` before 1.0) is an instance of the unified law. -/
+/-- `RungOneLineage.multAdd_sAdd_distrib_from_unified` (`multAdd_sAdd_distrib` before 1.0) is an instance of the unified law. -/
 theorem multAdd_sAdd_distrib_from_unified {R : Type} [CommSemiring R] (a b c : R) :
     CircleOp.circ a (PvsNP.sAdd b c) = PvsNP.sAdd (CircleOp.circ a b) (CircleOp.circ a c) :=
   RungOne.circ_sadd_distrib a b c

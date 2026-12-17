@@ -91,9 +91,7 @@ theorem letter_centre (u z : R) (h : (1 - u) * z = 1) : u * z + 1 = z := by grin
 
 /-! ## 5. The link dial -/
 
-/-- A degree-2 link 1 + k u + d u² splits as (1 − α u)(1 − β u) when α + β = −k and αβ = d. -/
-theorem link_split (α β u : R) :
-    (1 - α * u) * (1 - β * u) = 1 + (-(α + β)) * u + (α * β) * (u * u) := by grind
+-- `link_split` (A degree-2 link 1 + k u + d u² splits as (1 − α u)(1 − β u) when α + β = −k and αβ = d): same statement as `CircleOp.RiemannElliptic.pair_product`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## 6. The hypernatural log as a Laguerre dial -/
 

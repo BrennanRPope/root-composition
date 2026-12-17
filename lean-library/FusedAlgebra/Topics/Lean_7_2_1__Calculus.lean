@@ -124,16 +124,14 @@ theorem rate_product (h p q F G F' G' : R)
     F' * G' = (F * G) * (1 + h * circK h p q) := by
   rw [hF, hG, circK_lift]; grind
 
-/-- Weight 0 (step size 0) is ordinary calculus: rates just add. -/
-theorem rate_product_limit (p q : R) : circK 0 p q = p + q := circK_weight_zero p q
+-- `rate_product_limit` (Weight 0 (step size 0) is ordinary calculus): same statement as `CircleOp.circK_weight_zero`, kept there (one proof per fact, Dec 17, 2026).
 
-/-- The time-scale exponential after n steps: 1 + h·p^(◯[h]n) = (1 + h·p)ⁿ. -/
-theorem ts_exp (h p : R) (n : Nat) : 1 + h * wpow h p n = (1 + h * p) ^ n := wpow_lift h p n
+-- `ts_exp` (The time-scale exponential after n steps): same statement as `CircleOp.wpow_lift`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- e_p · e_q = e_(p ◯[h] q): the exponential turns the circle operation with dial k into ×. -/
 theorem ts_exp_mul (h p q : R) (n : Nat) :
     (1 + h * wpow h p n) * (1 + h * wpow h q n) = 1 + h * wpow h (circK h p q) n := by
-  rw [ts_exp, ts_exp, ts_exp, ← mul_pow', circK_lift]
+  rw [CircleOp.wpow_lift, CircleOp.wpow_lift, CircleOp.wpow_lift, ← mul_pow', circK_lift]
 
 end Semiring
 

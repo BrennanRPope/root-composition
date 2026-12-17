@@ -24,6 +24,7 @@
 -/
 
 import FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber
+import FusedAlgebra.Foundations.Lean_9_2_5_4_16__NumberCurves
 
 namespace Moves.Limits.GregoryAngle
 
@@ -98,10 +99,7 @@ theorem neg_one_pow_cases : ∀ n : Nat, ((-1 : Rat)) ^ n = 1 ∨ ((-1 : Rat)) ^
   | 0 => by simp
   | n + 1 => by rw [view_as_power_with_one_factor_split_off]; rcases neg_one_pow_cases n with h | h <;> rw [h] <;> grind
 
-theorem sq_nonneg_q (z : Rat) : 0 ≤ z * z := by
-  rcases (Rat.le_total : (0:Rat) ≤ z ∨ z ≤ 0) with h | h
-  · exact yield_product_keeps_sign_above_zero .weak h h
-  · have := yield_product_keeps_sign_above_zero .weak (show 0 ≤ -z by grind) (show 0 ≤ -z by grind); grind
+-- `sq_nonneg_q`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Σ_{k<n} (−1)ᵏ·a^(2k), the start of 1/(1 + a²). -/
 def geoAlt (a : Rat) : Nat → Rat
@@ -159,11 +157,11 @@ theorem evenSum_gap {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) (n
   grind
 
 theorem inv_one_add_sq (a : Rat) : 0 < (1 + a * a)⁻¹ ∧ (1 + a * a)⁻¹ ≤ 1 ∧ (1 + a * a) * (1 + a * a)⁻¹ = 1 := by
-  have hp : 0 < 1 + a * a := by have := sq_nonneg_q a; grind
+  have hp : 0 < 1 + a * a := by have := Moves.Missing.sq_nonneg a; grind
   have hi : (1 + a * a) * (1 + a * a)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
   have hpos : 0 < (1 + a * a)⁻¹ := yield_inverse_keeps_sign_above_zero .strict hp
   refine ⟨hpos, ?_, hi⟩
-  have := yield_product_keeps_sign_above_zero .weak (sq_nonneg_q a) (yield_weak_bound_from_strict_bound hpos)
+  have := yield_product_keeps_sign_above_zero .weak (Moves.Missing.sq_nonneg a) (yield_weak_bound_from_strict_bound hpos)
   grind
 
 /-- **A short step of Gregory's sum**: for 0 ≤ a ≤ b ≤ 1/5 and h = b − a, the first n terms move by
@@ -226,7 +224,7 @@ theorem greg_step_close {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1
     have k4 := yield_product_monotone_in_one_input .weak .second (show b + a ≤ 2 / 5 by grind) hh
     grind
   have hD2 := yield_product_monotone_in_one_input .weak .second hD hh
-  have hhh := sq_nonneg_q (b - a)
+  have hhh := Moves.Missing.sq_nonneg (b - a)
   have e : greg b n - greg a n - (b - a) * (1 + a * a)⁻¹ =
       (greg b n - greg a n - (b - a) * geoAlt a n) + (b - a) * (geoAlt a n - (1 + a * a)⁻¹) := by grind
   rw [e]
@@ -255,7 +253,7 @@ theorem expTerm_two_shift {s : Rat} (h0 : 0 ≤ s) (h1 : s ≤ 1) : ∀ j, expTe
     have a : (((0 : Nat) : Rat) + 1)⁻¹ = 1 := by decide +kernel
     have b : (((1 : Nat) : Rat) + 1)⁻¹ = 1 / 2 := by decide +kernel
     show 1 * (s * (((0 : Nat) : Rat) + 1)⁻¹) * (s * (((1 : Nat) : Rat) + 1)⁻¹) ≤ s * s * 1
-    rw [a, b]; have := sq_nonneg_q s; grind
+    rw [a, b]; have := Moves.Missing.sq_nonneg s; grind
   | j + 1 => by
     have ih := expTerm_two_shift h0 h1 j
     have hj : (0 : Rat) < (j : Rat) + 1 := by have := Rat.natCast_nonneg (a := j); grind
@@ -271,7 +269,7 @@ theorem expTerm_two_shift {s : Rat} (h0 : 0 ≤ s) (h1 : s ≤ 1) : ∀ j, expTe
     have hE := expTerm_nonneg (show (0 : Rat) ≤ 1 by grind) j
     have hS := expTerm_nonneg h0 (j + 2)
     have m1 := yield_product_monotone_in_one_input .weak .first ih r0
-    have m2 := yield_product_monotone_in_one_input .weak .second r1 (yield_product_keeps_sign_above_zero .weak (sq_nonneg_q s) hE)
+    have m2 := yield_product_monotone_in_one_input .weak .second r1 (yield_product_keeps_sign_above_zero .weak (Moves.Missing.sq_nonneg s) hE)
     show expTerm s (j + 2) * (s * (((j + 2 : Nat) : Rat) + 1)⁻¹) ≤ s * s * (expTerm 1 j * (1 * ((j : Rat) + 1)⁻¹))
     grind
 
@@ -300,21 +298,18 @@ theorem series_past_two {c : Nat → Rat} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c
   intro j
   obtain ⟨lo, hi⟩ := key j
   have hB := expSum_le_expBound (show (0 : Rat) ≤ 1 by grind) j
-  have := yield_product_monotone_in_one_input .weak .second (Rat.le_trans hB expBound_one_le) (sq_nonneg_q w)
+  have := yield_product_monotone_in_one_input .weak .second (Rat.le_trans hB expBound_one_le) (Moves.Missing.sq_nonneg w)
   constructor <;> grind
 
-theorem expTerm_one_eq (w : Rat) : expTerm w 1 = w := by
-  have h : (((0:Nat):Rat) + 1)⁻¹ = 1 := by decide +kernel
-  show 1 * (w * (((0:Nat):Rat) + 1)⁻¹) = w
-  rw [h]; grind
+-- `expTerm_one_eq`: same statement as `Moves.Limits.NumberCurves.expTerm_one_eq_self`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem cos_two_terms (w : Rat) : seriesAt cw w 2 = 1 := by
   show rsum (fun k => cw k * expTerm w k) 2 = 1
-  simp only [rsum, cw, expTerm_one_eq]; simp [expTerm] <;> grind
+  simp only [rsum, cw, Moves.Limits.NumberCurves.expTerm_one_eq_self]; simp [expTerm] <;> grind
 
 theorem sin_two_terms (w : Rat) : seriesAt sw w 2 = w := by
   show rsum (fun k => sw k * expTerm w k) 2 = w
-  simp only [rsum, sw, expTerm_one_eq]; simp [expTerm] <;> grind
+  simp only [rsum, sw, Moves.Limits.NumberCurves.expTerm_one_eq_self]; simp [expTerm] <;> grind
 
 
 /-! ## The turning of 1 + iy, without square roots: w(y) = (1 + iy)²/(1 + y²) -/
@@ -341,8 +336,8 @@ theorem w_unit (y : Rat) : wr y * wr y + wi y * wi y = 1 := by
 
 theorem w_bounds (y : Rat) : (-1 ≤ wr y ∧ wr y ≤ 1) ∧ (-1 ≤ wi y ∧ wi y ≤ 1) := by
   have hu := w_unit y
-  have a := sq_nonneg_q (wr y)
-  have b := sq_nonneg_q (wi y)
+  have a := Moves.Missing.sq_nonneg (wr y)
+  have b := Moves.Missing.sq_nonneg (wi y)
   have sq_le : ∀ z : Rat, z * z ≤ 1 → -1 ≤ z ∧ z ≤ 1 := by
     intro z hz
     constructor
@@ -398,7 +393,7 @@ theorem turn_close {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1 / 5)
   have hAB := yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hA0) (yield_weak_bound_from_strict_bound hB0)
   have hAB1 : (1 + a * a)⁻¹ * (1 + b * b)⁻¹ ≤ 1 := by
     have := yield_product_monotone_in_one_input .weak .first hA1 (yield_weak_bound_from_strict_bound hB0); grind
-  have hhh := sq_nonneg_q (b - a)
+  have hhh := Moves.Missing.sq_nonneg (b - a)
   -- 1 − tr = 2h²·A·B
   have er : 1 - tr a b = 2 * ((b - a) * (b - a)) * ((1 + a * a)⁻¹ * (1 + b * b)⁻¹) := by
     unfold tr wr wi
@@ -430,7 +425,7 @@ theorem greg_zero : ∀ n, greg 0 n = 0
     rw [view_as_power_with_one_factor_split_off]; grind
 
 theorem pow_two_le_one {a : Rat} (ha : 0 ≤ a) (h1 : a ≤ 1) (n : Nat) : a ^ (2 * n) ≤ 1 := by
-  exact Moves.Limits.PiNumber.pow_le_one' ha h1 _
+  exact Moves.Limits.pow_le_one_of_le_one ha h1 _
 
 /-- Gregory's sum at a ≤ 1/5 stays within 1/2 of 0. -/
 theorem greg_small {a : Rat} (ha : 0 ≤ a) (hb : a ≤ 1 / 5) (n : Nat) : -(1 / 2) ≤ greg a n ∧ greg a n ≤ 1 / 2 := by

@@ -1,4 +1,5 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
+import FusedAlgebra.Foundations.Lean_9_2_5_4_21__GammaAtFractions
 
 /-!
 # Powers t^s at fractions s (page 9.2.5.4.24)
@@ -55,13 +56,7 @@ theorem powNum_one (x : Bracket) : powNum x 1 ≈ x :=
 
 theorem holds_hi' (x : Bracket) (n : Nat) : x.Holds n (x.hi n) := ⟨x.lo_le_hi n, Rat.le_refl⟩
 
-theorem one_le_pow' {u : Rat} (hu : 1 ≤ u) : ∀ n : Nat, 1 ≤ u ^ n
-  | 0 => by rw [Rat.pow_zero]; exact Rat.le_refl
-  | n + 1 => by
-    have ih := one_le_pow' hu n
-    have m := yield_product_monotone_in_one_input .weak .second ih (show (0 : Rat) ≤ u by grind)
-    simp only [ProductInput.withFactor] at m
-    rw [Rat.pow_succ]; grind
+-- `one_le_pow'`: same statement as `Moves.Limits.GammaFractions.one_le_pow`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- A power of a number ≥ 0 is ≥ 0. -/
 theorem powNum_nonneg {x : Bracket} (hx : ofRat 0 ≤ x) (k : Nat) : ofRat 0 ≤ powNum x k := by
@@ -158,7 +153,7 @@ theorem rootCuts_inv (Q : Nat) {T : Rat} (hT : 0 ≤ T) : ∀ n,
       (rootCuts Q T n).1 ^ (Q + 1) ≤ T ∧ T < (rootCuts Q T n).2 ^ (Q + 1)
   | 0 => by
     show (0 : Rat) ≤ 0 ∧ (0 : Rat) ≤ 1 + T ∧ 1 + T ≤ 1 + T ∧ (0 : Rat) ^ (Q + 1) ≤ T ∧ T < (1 + T) ^ (Q + 1)
-    have h1 := one_le_pow' (show (1 : Rat) ≤ 1 + T by grind) Q
+    have h1 := Moves.Limits.GammaFractions.one_le_pow (show (1 : Rat) ≤ 1 + T by grind) Q
     have m := yield_product_monotone_in_one_input .weak .second h1 (show (0 : Rat) ≤ 1 + T by grind)
     simp only [ProductInput.withFactor] at m
     rw [Rat.pow_succ, Rat.pow_succ]

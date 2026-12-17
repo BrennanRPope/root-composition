@@ -38,10 +38,7 @@ theorem odd_squares (n : Nat) : stepSum (fun i => 2 * (i : Int) + 1) n = (n : In
     intro i _; simp only [Int.natCast_add, Int.natCast_one]; grind
   rw [stepSum_congr n layer]; exact (stepSum_telescope (fun j : Nat => (j : Int) * j) n).trans (by simp)
 
-/-- Plain proof: induction on n. -/
-theorem odd_squares_plain : ∀ n : Nat, stepSum (fun i => 2 * (i : Int) + 1) n = (n : Int) * n
-  | 0 => rfl
-  | n + 1 => by simp only [stepSum]; rw [odd_squares_plain n]; simp only [Int.natCast_add, Int.natCast_one]; grind
+-- `odd_squares_plain` (Plain proof): same statement as `Moves.Showcase.odd_squares`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ### 2. Pythagoras by rearrangement
 
@@ -129,10 +126,7 @@ theorem geometric (m : Int) (n : Nat) : (m - 1) * geo m n = m ^ n - 1 := by
   rw [show 1 + (m - 1) * 1 = m by omega] at h
   rw [geo_is_climb]; omega
 
-/-- Plain proof: induction on n. -/
-theorem geometric_plain (m : Int) : ∀ n, (m - 1) * geo m n = m ^ n - 1
-  | 0 => by simp [geo]
-  | n + 1 => by rw [geo, Int.pow_succ]; have := geometric_plain m n; grind
+-- `geometric_plain` (Plain proof): same statement as `Moves.Showcase.geometric`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ### 5. Cauchy–Schwarz in the plane: (ac + bd)² ≤ (a² + b²)(c² + d²)
 
@@ -145,10 +139,7 @@ theorem cauchy_schwarz (a b c d : Rat) : (a * c + b * d) * (a * c + b * d) ≤ (
   rw [size2_cmul, relative_turn] at h
   unfold size2 conj at h; simp only at h; grind
 
-/-- Plain proof: the gap is the square (ad − bc)². -/
-theorem cauchy_schwarz_plain (a b c d : Rat) :
-    (a * c + b * d) * (a * c + b * d) ≤ (a * a + b * b) * (c * c + d * d) := by
-  have := sq_nonneg (a * d - b * c); grind
+-- `cauchy_schwarz_plain` (Plain proof): same statement as `Moves.Showcase.cauchy_schwarz`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ### 6. AM–GM for two numbers: 4ab ≤ (a + b)²
 
@@ -160,8 +151,7 @@ theorem cauchy_schwarz_plain (a b c d : Rat) :
 /-- Move: yield_discriminant_sign_of_quadratic, has-a-root setting, at the root a. -/
 theorem am_gm (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := yield_discriminant_sign_of_quadratic_of_monic_root (x := a) (by grind)
 
-theorem am_gm_plain (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := by
-  have := sq_nonneg (a - b); grind
+-- `am_gm_plain`: same statement as `Moves.Showcase.am_gm`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ### 7. √2 is not a fraction
 
@@ -173,23 +163,7 @@ theorem even_of_sq_even {p : Nat} (h : (p * p) % 2 = 0) : p % 2 = 0 := by
   · exact h0
   · rw [Nat.mul_mod, h1] at h; simp at h
 
-theorem sqrt2_plain : ∀ q p : Nat, 0 < q → p * p ≠ 2 * (q * q) := by
-  intro q
-  induction q using Nat.strongRecOn with
-  | _ q ih =>
-    intro p hq h
-    have hp : p % 2 = 0 := even_of_sq_even (by omega)
-    obtain ⟨r, rfl⟩ : ∃ r, p = 2 * r := ⟨p / 2, by omega⟩
-    have h2 : q * q = 2 * (r * r) := by grind
-    have hr : 0 < r := by
-      rcases Nat.eq_zero_or_pos r with h0 | h0
-      · subst h0; have := Nat.mul_le_mul hq hq; simp at h2; omega
-      · exact h0
-    have hrq : r < q := by
-      rcases Nat.lt_or_ge r q with h0 | h0
-      · exact h0
-      · have := Nat.mul_le_mul h0 h0; have := Nat.mul_le_mul hr hr; omega
-    exact ih r hrq q hr h2
+-- `sqrt2_plain`: same statement as `Moves.Showcase.sqrt2`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Move: descent. If p² = 2q² with q > 0 then p = 2r, q² = 2r² and 0 < r < q: a smaller witness. -/
 theorem sqrt2 : ∀ q p : Nat, 0 < q → p * p ≠ 2 * (q * q) := by

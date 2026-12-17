@@ -67,8 +67,7 @@ theorem russell_members (P : Log) (n : Nat) (h : IsRussell P n) (i : Nat) :
     refine ⟨hi, ?_⟩
     rw [h i]; simp [not_mem_self]
 
-/-- **…and is not a member of itself, with no contradiction.** -/
-theorem russell_not_self (P : Log) (n : Nat) : ¬ mem P n n := not_mem_self P n
+-- `russell_not_self` (**…and is not a member of itself, with no contradiction.**): same statement as `PropertiesLog.not_mem_self`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- A log with Russell's property at every entry exists (every test says yes), so the rule is
 consistent with it. -/

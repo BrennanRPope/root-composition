@@ -555,7 +555,7 @@ theorem bsum_add_scaled (c1 c2 : Nat → Bracket) (S : Bracket) : ∀ k,
     refine equal_trans (add_congr (bsum_add_scaled c1 c2 S k) (equal_refl _)) ?_
     bracket_ring
 
-theorem ofRat_le_ofRat {p q : Rat} (h : p ≤ q) : ofRat p ≤ ofRat q := fun _ => h
+-- `ofRat_le_ofRat`: same statement as `Moves.Limits.GammaFractions.ofRat_le_ofRat`, kept there (one proof per fact, Dec 17, 2026).
 
 section Grid
 variable {w : Rat} (hw : 0 ≤ w)
@@ -591,7 +591,7 @@ theorem gap_within_stack : ∀ k,
     have c0 : ofRat 0 ≤ C.gridCross hw k := C.crossPair_nonneg _ _ _ _ (C.gridIn_le_succ hw k)
     have wide : mul (ofRat (C.gridIn w (k + 1) - C.gridIn w k)) (C.gridCross hw k) ≤ mul (ofRat w) (C.gridCross hw k) :=
       bracket_mul_le_mul_of_nonneg (zero_le_ofRat (by have := C.gridIn_le_succ hw k; grind)) c0
-        (ofRat_le_ofRat (C.gridIn_step_le hw k)) (le_refl _)
+        (Moves.Limits.GammaFractions.ofRat_le_ofRat (C.gridIn_step_le hw k)) (le_refl _)
     have st := chain_step J ih ⟨le_trans (neg_anti wide) P.1, le_trans P.2 wide⟩
     have E : add (mul (ofRat w) (bsum (C.gridCross hw) k)) (mul (ofRat w) (C.gridCross hw k)) ≈
         mul (ofRat w) (bsum (C.gridCross hw) (k + 1)) := by
@@ -825,7 +825,7 @@ theorem outer_corner_le (S : Bracket) {K : Nat} (hK : S ≤ ofRat (K : Rat)) (j 
   rw [this]; exact Rat.le_refl
 
 
-theorem id_mul_add (S X Z : Bracket) : mul S (add X Z) ≈ add (mul S X) (mul S Z) := by bracket_ring
+-- `id_mul_add`: same statement as `Moves.Limits.Bracket.mul_add`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem id_solve {A P Ea Eb : Bracket} (h : A ≈ add P (sub Ea Eb)) : P ≈ add A (sub Eb Ea) := by
   refine equal_trans ?_ (add_congr (equal_symm h) (equal_refl _))
@@ -866,7 +866,7 @@ theorem gamma_of_number_add_one_equal_mul (S : Bracket) {σ : Rat} (hσ0 : 0 < �
   show gammaStep (add S (ofRat 1)) (zero_le_add_one hS) j ≤ _ ∧ _ ≤ add (gammaStep (add S (ofRat 1)) (zero_le_add_one hS) j) _
   have hj := overNext_pos j
   have BP := gammaPiece_succ_equal S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)
-  have W := Moves.Limits.GammaTFormToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity
+  have W := Moves.Limits.ToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity
     (gammaOutward S hS hσ0 hσ (le_wholeAbove S)) j
   have hτ : 0 ≤ (nearConst σ + farConst (wholeAbove S)) * overNext j :=
     yield_product_keeps_sign_above_zero .weak hT (Rat.le_of_lt hj)
@@ -884,12 +884,12 @@ theorem gamma_of_number_add_one_equal_mul (S : Bracket) {σ : Rat} (hσ0 : 0 < �
       add (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)) (ofRat ((nearConst σ + farConst (wholeAbove S)) * overNext j)) := W.2
   have BP' : (gammaStep (add S (ofRat 1)) (zero_le_add_one hS) j) ≈ add (mul S (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j))) (sub (cornerTerm S (innerEnd_pos j)) (cornerTerm S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j)))) := BP
   have s2 : mul S (add (gammaOfNumber S hσ0 hσ) (ofRat ((nearConst σ + farConst (wholeAbove S)) * overNext j))) ≤ add (mul S (gammaOfNumber S hσ0 hσ)) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove S)) * overNext j))) :=
-    le_of_equal_le (equal_symm (id_mul_add S (gammaOfNumber S hσ0 hσ) (ofRat ((nearConst σ + farConst (wholeAbove S)) * overNext j)))) (equal_refl _) (add_le_add (le_refl _) mS)
+    le_of_equal_le (equal_symm (Moves.Limits.Bracket.mul_add S (gammaOfNumber S hσ0 hσ) (ofRat ((nearConst σ + farConst (wholeAbove S)) * overNext j)))) (equal_refl _) (add_le_add (le_refl _) mS)
   have up : (gammaStep (add S (ofRat 1)) (zero_le_add_one hS) j) ≤ add (add (mul S (gammaOfNumber S hσ0 hσ)) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove S)) * overNext j)))) (sub (cornerTerm S (innerEnd_pos j)) (cornerTerm S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j)))) :=
     le_of_equal_le (equal_symm BP') (equal_refl _)
       (add_le_add (le_trans (mul_le_mul_left_of_nonneg hS W1) s2) (le_refl _))
   have s4 : mul S (add (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)) (ofRat ((nearConst σ + farConst (wholeAbove S)) * overNext j))) ≤ add (mul S (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j))) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove S)) * overNext j))) :=
-    le_of_equal_le (equal_symm (id_mul_add S (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)) (ofRat ((nearConst σ + farConst (wholeAbove S)) * overNext j)))) (equal_refl _) (add_le_add (le_refl _) mS)
+    le_of_equal_le (equal_symm (Moves.Limits.Bracket.mul_add S (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)) (ofRat ((nearConst σ + farConst (wholeAbove S)) * overNext j)))) (equal_refl _) (add_le_add (le_refl _) mS)
   have dn : mul S (gammaOfNumber S hσ0 hσ) ≤ add (add (gammaStep (add S (ofRat 1)) (zero_le_add_one hS) j) (sub (cornerTerm S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j))) (cornerTerm S (innerEnd_pos j)))) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove S)) * overNext j))) :=
     le_trans (le_trans (mul_le_mul_left_of_nonneg hS W2) s4)
       (add_le_add (le_of_equal_le (equal_refl _) (id_solve BP') (le_refl _)) (le_refl _))

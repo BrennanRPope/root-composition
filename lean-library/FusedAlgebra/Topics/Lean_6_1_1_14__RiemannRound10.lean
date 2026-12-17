@@ -46,15 +46,7 @@ theorem jet3 (k a b c : Int) :
 theorem fold_at_minus_one (a b c : Int) :
     (1 - a) * (1 - b) * (1 - c) = 1 - (a + b + c) + (a * b + b * c + c * a) - a * b * c := by grind
 
-/-- Newton's inequality for two variables: 4 e2 ≤ e1². -/
-theorem newton2 (a b : Int) : 4 * (a * b) ≤ (a + b) * (a + b) := by
-  have h : 0 ≤ (a - b) * (a - b) := by
-    rcases Int.le_total 0 (a - b) with hx | hx
-    · exact Int.mul_nonneg hx hx
-    · have h' := Int.mul_nonneg (Int.neg_nonneg_of_nonpos hx) (Int.neg_nonneg_of_nonpos hx)
-      rw [Int.neg_mul_neg] at h'
-      exact h'
-  grind
+-- `newton2` (Newton's inequality for two variables): same statement as `CircleOp.TwistCost.four_mul_le`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Rung 3 read in log coordinates: exponents add. -/
 theorem rung3_log_mult (a m n : Nat) : a ^ (m + n) = a ^ m * a ^ n := Nat.pow_add a m n

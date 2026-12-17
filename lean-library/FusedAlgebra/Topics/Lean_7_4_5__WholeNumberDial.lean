@@ -25,7 +25,7 @@
   4. **Dial 2 squares slopes**: a ∘₂ a = 2(a² + a), the slope form of (1 + 2a)² = 1 + 4(a² + a)
      (`self_composition_on_dial_two`).
 
-  Moves used: the slopes-multiply move `Moves.yield_slope_of_composition_equal_product_of_slopes_of_numbers`
+  Moves used: the slopes-multiply fact for numbers, `CircleOp.circK_lift` (the move's numbers form, merged into it Dec 17, 2026)
   (page 9.2.5). Euclid's lemma is `CircleOp.Cube.euclid` (page 7.3.1). No new moves or fields.
 
   Known mathematics throughout: arithmetical congruence monoids (Hilbert's monoid 1 mod 4; Banister, Chaika,
@@ -80,7 +80,7 @@ theorem composition_mod_dial_eq_sum_mod_dial (k a b : Nat) : circK k a b % k = (
 theorem slope_of_composition_mod_dial_squared_eq_slope_of_sum (k a b : Nat) :
     ((1 + k * a) * (1 + k * b)) % (k * k) = (1 + k * (a + b)) % (k * k) := by
   have h : (1 + k * a) * (1 + k * b) = 1 + k * (a + b) + k * k * (a * b) := by
-    rw [← Moves.yield_slope_of_composition_equal_product_of_slopes_of_numbers, circK_def]; grind
+    rw [← CircleOp.circK_lift, circK_def]; grind
   rw [h, Nat.add_mul_mod_self_left]
 
 /-! ## 2. Unique splitting: dials 0, 1, 2 against every dial from 3 up -/
@@ -179,7 +179,7 @@ theorem divides_on_dial_of_slope_dvd {k v x : Nat} (hk : 0 < k) (hc : SlopesClos
   obtain ⟨e, he⟩ := h
   obtain ⟨c, rfl⟩ := hc e x ⟨1 + k * v, by rw [he, Nat.mul_comm]⟩
   exact ⟨c, eq_of_slope_eq hk (by
-    rw [Moves.yield_slope_of_composition_equal_product_of_slopes_of_numbers]; exact he.symm)⟩
+    rw [CircleOp.circK_lift]; exact he.symm)⟩
 
 /-- **Where slopes are closed under divisors, every unsplittable value is prime** (k ≥ 1). Read on slopes: the
     slope of an unsplittable v is a prime number (a divisor of it is a slope, so it splits v), and a prime number
@@ -195,14 +195,14 @@ theorem irreducible_is_prime_of_slopes_closed {k v : Nat} (hk : 0 < k) (hc : Slo
       obtain ⟨j, rfl⟩ := hc d v ⟨e, he⟩
       obtain ⟨i, rfl⟩ := hc e v ⟨1 + k * j, by rw [he, Nat.mul_comm]⟩
       have hvji : v = circK k j i := eq_of_slope_eq hk (by
-        rw [Moves.yield_slope_of_composition_equal_product_of_slopes_of_numbers]; exact he)
+        rw [CircleOp.circK_lift]; exact he)
       rcases hv.2 j i hvji.symm with h | h
       · left; subst h; simp
       · right; subst h; rw [he]; simp
   refine ⟨hv.1, fun x y ⟨c, hxy⟩ => ?_⟩
   have hprod : 1 + k * v ∣ (1 + k * x) * (1 + k * y) := ⟨1 + k * c, by
-    rw [← Moves.yield_slope_of_composition_equal_product_of_slopes_of_numbers,
-      ← Moves.yield_slope_of_composition_equal_product_of_slopes_of_numbers, hxy]⟩
+    rw [← CircleOp.circK_lift,
+      ← CircleOp.circK_lift, hxy]⟩
   by_cases hx : 1 + k * v ∣ 1 + k * x
   · exact Or.inl (divides_on_dial_of_slope_dvd hk hc hx)
   · exact Or.inr (divides_on_dial_of_slope_dvd hk hc (Cube.euclid slope_prime hx hprod))
@@ -265,7 +265,7 @@ theorem fermat_quotient_composes_on_dial {p a b qa qb qab : Nat} (hp : 0 < p)
     (ha : a ^ (p - 1) = 1 + p * qa) (hb : b ^ (p - 1) = 1 + p * qb) (hab : (a * b) ^ (p - 1) = 1 + p * qab) :
     qab = circK p qa qb :=
   eq_of_slope_eq hp (by
-    rw [Moves.yield_slope_of_composition_equal_product_of_slopes_of_numbers, ← ha, ← hb, ← hab, Nat.mul_pow])
+    rw [CircleOp.circK_lift, ← ha, ← hb, ← hab, Nat.mul_pow])
 
 /-- **Eisenstein's logarithm rule** (1850): q(ab) ≡ q(a) + q(b) mod p, because dial p is addition mod p. -/
 theorem fermat_quotient_mod_eq_sum_mod {p a b qa qb qab : Nat} (hp : 0 < p)
@@ -282,6 +282,6 @@ theorem self_composition_on_dial_two (a : Nat) : circK 2 a a = 2 * (a * a + a) :
   rw [circK_def]; grind
 
 theorem slope_square_on_dial_two (a : Nat) : (1 + 2 * a) * (1 + 2 * a) = 1 + 4 * (a * a + a) := by
-  rw [← Moves.yield_slope_of_composition_equal_product_of_slopes_of_numbers, self_composition_on_dial_two]; grind
+  rw [← CircleOp.circK_lift, self_composition_on_dial_two]; grind
 
 end WholeNumberDial

@@ -19,6 +19,7 @@
 
 import FusedAlgebra.Foundations.Lean_9_2_5_4_35__AngleArea
 import FusedAlgebra.Foundations.Lean_9_2_5_4_26__BoxAreas
+import FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog
 
 namespace Moves.Limits.AreaBySubstitution
 
@@ -119,10 +120,7 @@ theorem area_near_uneven_sum {f : Rat → Rat} {v : Nat → Rat} {L : Rat} {K : 
 
 /-! ## Area by substitution -/
 
-theorem le_of_le_add_every_pos {x y : Rat} (h : ∀ ε : Rat, 0 < ε → x ≤ y + ε) : x ≤ y := by
-  apply Classical.byContradiction; intro hn
-  have := h ((x - y) / 2) (by grind)
-  grind
+-- `le_of_le_add_every_pos`: same statement as `Moves.Limits.ExpOfLog.le_of_le_add_every`, kept there (one proof per fact, Dec 17, 2026).
 
 section Substitution
 
@@ -251,13 +249,13 @@ theorem yield_equal_area_by_substitution (hab : a ≤ b) (hga : g a ≤ g b) (hL
     grind
   constructor
   · intro n
-    apply le_of_le_add_every_pos; intro ε hε
+    apply Moves.Limits.ExpOfLog.le_of_le_add_every; intro ε hε
     obtain ⟨m, hnm, hm⟩ := pick n ε hε
     have s := (substitution_near hab hga hL hrise htaylor hbound hh hf m).2 n
     have t := (leftSum_holds hab hLh hhs hnm).2
     simp only [ofRat] at s; grind
   · intro n
-    apply le_of_le_add_every_pos; intro ε hε
+    apply Moves.Limits.ExpOfLog.le_of_le_add_every; intro ε hε
     obtain ⟨m, hnm, hm⟩ := pick n ε hε
     have s := (substitution_near hab hga hL hrise htaylor hbound hh hf m).1 n
     have t := (leftSum_holds hab hLh hhs hnm).1
@@ -279,11 +277,7 @@ def turnedSlopeRate (c u : Rat) : Rat := (1 + c * c) * ((1 - c * u) * (1 - c * u
 theorem inv_mul_self_pos {p : Rat} (hp : 0 < p) : p * p⁻¹ = 1 ∧ 0 < p⁻¹ :=
   ⟨yield_equal_one_from_product_with_inverse .second _ (by grind), yield_inverse_keeps_sign_above_zero .strict hp⟩
 
-theorem inv_le_of_le {p q : Rat} (hp : 0 < p) (h : p ≤ q) : q⁻¹ ≤ p⁻¹ := by
-  obtain ⟨ip, pp⟩ := inv_mul_self_pos hp
-  obtain ⟨iq, pq⟩ := inv_mul_self_pos (show 0 < q by grind)
-  have := Rat.mul_le_mul_of_nonneg_left h (Rat.mul_nonneg (Rat.le_of_lt pp) (Rat.le_of_lt pq))
-  grind
+-- `inv_le_of_le`: same statement as `Moves.Limits.ToInfinity.inv_le_inv_of_le`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The angle rate taken through the turn, times the turn's rate, is the angle rate again. -/
 theorem angleRate_turn_mul_turnedSlopeRate {c u : Rat} (hp : 0 < 1 - c * u) :
@@ -335,7 +329,7 @@ def turnBend (c b : Rat) : Rat := c * (1 + c * c) * ((1 - c * b)⁻¹ * (1 - c *
 theorem inv_room (hc : 0 ≤ c) (hcb : c * b < 1) {x : Rat} (hx : x ≤ b) :
     0 ≤ (1 - c * x)⁻¹ ∧ (1 - c * x)⁻¹ ≤ (1 - c * b)⁻¹ := by
   obtain ⟨h1, h2⟩ := turn_room hc hcb hx
-  exact ⟨Rat.le_of_lt (inv_mul_self_pos h2).2, inv_le_of_le (by grind) h1⟩
+  exact ⟨Rat.le_of_lt (inv_mul_self_pos h2).2, Moves.Limits.ToInfinity.inv_le_inv_of_le (by grind) h1⟩
 
 theorem turn_rise_bound (hc : 0 ≤ c) (hcb : c * b < 1) {x y : Rat} (hxy : x ≤ y) (hy : y ≤ b) :
     0 ≤ turnedSlope c y - turnedSlope c x ∧ turnedSlope c y - turnedSlope c x ≤ turnStretch c b * (y - x) := by

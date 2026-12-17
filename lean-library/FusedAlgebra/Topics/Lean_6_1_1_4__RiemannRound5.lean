@@ -62,10 +62,7 @@ theorem necklace_two (c : R) : c + (c * c - c) = c * c := by grind
 
 /-! ## 3. Light -/
 
-/-- A boost multiplies the light-cone coordinates by λ and μ with λμ = 1, so x·p is kept:
-    the Berry–Keating orbits xp = E are boost orbits. -/
-theorem boost_keeps_xp (lam mu a b : R) (h : lam * mu = 1) : (lam * a) * (mu * b) = a * b := by
-  grind
+-- `boost_keeps_xp` (A boost multiplies the light-cone coordinates by λ and μ with λμ = 1, so x·p is kept): same statement as `CellUnit.patch_kept`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Wick rotation turns the zero speed v into i·v. With i² = −1, (i v)(−i v) = v²:
     the same speed, at a right angle, so the zero leaves the line. -/

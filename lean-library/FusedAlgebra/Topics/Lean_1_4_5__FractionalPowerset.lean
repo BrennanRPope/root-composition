@@ -122,16 +122,7 @@ theorem dial_inflationary (F : Nat → Nat → Nat)
       rw [← half k x] at h2
       omega
 
-theorem no_dyadic_dial (F : Nat → Nat → Nat)
-    (mono : ∀ k x y, x ≤ y → F k x ≤ F k y)
-    (half : ∀ k x, F (k + 1) (F (k + 1) x) = F k x)
-    (grow : ∀ x, x < F 0 x) : False := by
-  have infl := dial_inflationary F mono half grow
-  apply no_descending (fun k => F k 0)
-  intro k
-  have := infl (k + 1) (F (k + 1) 0)
-  rw [half k 0] at this
-  exact this
+-- `no_dyadic_dial`: same statement as `Moves.ProofGolf.DyadicDial.no_dyadic_dial_nat`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## 4. Which rung is flat on infinite sizes
 

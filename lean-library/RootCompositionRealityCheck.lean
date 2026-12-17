@@ -358,7 +358,7 @@ theorem l5 : Statement .L5 model := by
     show (NumberJobs.pmul 0 1 ⟨d.t, d.x⟩ (turnOf 1 v.D)).x * rate v.D = d.t
     rw [hx, clock_line, ← turnOf_rate 1 v.D (by grind)]
     have hne : (turnOf 1 v.D).x ≠ 0 := by
-      have hp : v.D * v.D + 1 ≠ 0 := by have := SpeedRuler.sq_nn v.D; grind
+      have hp : v.D * v.D + 1 ≠ 0 := by have := Moves.Missing.sq_nonneg v.D; grind
       unfold turnOf; simp only; intro h0
       have : (v.D * v.D + 1) / (2 * v.D) * (2 * v.D) = v.D * v.D + 1 := Rat.div_mul_cancel (by grind)
       rw [h0] at this; grind

@@ -51,7 +51,7 @@ theorem midpoint_at_end (n : Nat) (l : Rat) (j : Nat) :
     intro u hu
     let V := (expNegPowCurve 1 (1 + (j : Rat)) hX).value u hu
     have hf : 0 ≤ u ^ n * ((l - u) * (l - u)) :=
-      yield_product_keeps_sign_above_zero .weak (pow_between hu.1 hu.2 n).1 (GregoryAngle.sq_nonneg_q _)
+      yield_product_keeps_sign_above_zero .weak (pow_between hu.1 hu.2 n).1 (Moves.Missing.sq_nonneg _)
     have hV : ofRat 0 ≤ V :=
       le_trans (exp_neg_between_zero_and_two_over _ (pow_between hu.1 hu.2 (1 + 1)).1).1
         (expNegPowCurve_value_equal_exp 1 _ hX u hu).2
@@ -92,12 +92,12 @@ theorem le_to_infinity_of_le_at_ends (A B C : OutwardAreas) {c d : Rat} (hc : 0 
   apply le_of_le_add_small
   intro ε hε
   obtain ⟨j, hj⟩ := hsmall ε hε
-  have s1 := scale_le_scale_of_nonneg hc (area_near_toInfinity B j).2
+  have s1 := scale_le_scale_of_nonneg hc (yield_area_to_end_within_tail_bound_of_area_to_infinity B j).2
   have e1 : scale c (add (B.area j) (ofRat (B.tail j))) ≈ add (scale c (B.area j)) (ofRat (c * B.tail j)) := by
     bracket_ring_scaled
   have s2 := add_le_add (h j) (le_refl (ofRat (c * B.tail j)))
-  have s3 := add_le_add (add_le_add (scale_le_scale_of_nonneg hd (area_near_toInfinity A j).1)
-    (area_near_toInfinity C j).1) (le_refl (ofRat (c * B.tail j)))
+  have s3 := add_le_add (add_le_add (scale_le_scale_of_nonneg hd (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).1)
+    (yield_area_to_end_within_tail_bound_of_area_to_infinity C j).1) (le_refl (ofRat (c * B.tail j)))
   have e2 : add (add (scale d (add A.toInfinity (ofRat (A.tail j)))) (add C.toInfinity (ofRat (C.tail j))))
       (ofRat (c * B.tail j)) ≈
       add (add (scale d A.toInfinity) C.toInfinity) (ofRat (c * B.tail j + d * A.tail j + C.tail j)) := by
@@ -124,7 +124,7 @@ theorem yield_middle_moment_bound_by_completed_square (n : Nat) {l : Rat} (hl : 
     scale (2 * l) (fracOutward (n + 1) 1).toInfinity ≤
       add (scale (l * l) (fracOutward n 1).toInfinity) (fracOutward (n + 2) 1).toInfinity := by
   have h2l : 0 ≤ 2 * l := by grind
-  have hll : 0 ≤ l * l := GregoryAngle.sq_nonneg_q l
+  have hll : 0 ≤ l * l := Moves.Missing.sq_nonneg l
   refine le_to_infinity_of_le_at_ends _ _ _ h2l hll (fun j => midpoint_at_end n l j) ?_
   intro ε hε
   obtain ⟨j, hj⟩ := overOnePlus_small (2 * l * gammaConst (n + 1) + l * l * gammaConst n + gammaConst (n + 2)) ε hε
@@ -220,7 +220,7 @@ theorem le_of_mul_eq_one_le {x w y : Rat} (hw : 0 ≤ w) (hx : x * w = 1) (h : 1
 theorem pi_le_wallisRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N : Rat) + 1) :
     pi ≤ ofRat (wallisRatio (N + 1)) := by
   have h2k : 0 ≤ 2 * k := by grind
-  have hkk : 0 ≤ k * k := GregoryAngle.sq_nonneg_q k
+  have hkk : 0 ≤ k * k := Moves.Missing.sq_nonneg k
   have hkpos : 0 < k := by
     have : (0 : Rat) ≤ (N : Rat) := Rat.natCast_nonneg
     by_cases h0 : k = 0
@@ -269,7 +269,7 @@ theorem pi_le_wallisRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N :
 theorem wallisRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k = (N : Rat) + 1) :
     ofRat (wallisRatio (N + 1)) ≤ scale (1 + k⁻¹) pi := by
   have h2k : 0 ≤ 2 * k := by grind
-  have hkk : 0 ≤ k * k := GregoryAngle.sq_nonneg_q k
+  have hkk : 0 ≤ k * k := Moves.Missing.sq_nonneg k
   have Y := gamma_half_midpoint (2 * (N + 1)) (show 0 ≤ k by grind)
   rw [show 2 * (N + 1) + 2 = 2 * (N + 2) by omega] at Y
   have L : ofRat (2 * k * (fact (N + 1) : Rat)) ≤
@@ -353,8 +353,8 @@ theorem wallisRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k = (N : Ra
   have poly : (2 * (k * k) + 1 / 2) * (2 * (k * k) + 1 / 2) ≤ 4 * (k * k) * (k * k + k) := by
     have : 4 * (k * k) * (k * k + k) = 4 * (k * k) * (k * k) + 4 * (k * k * k) := by grind
     rw [this]; grind
-  have hD : 0 ≤ (2 * (k * k) + 1 / 2) * (2 * (k * k) + 1 / 2) := GregoryAngle.sq_nonneg_q _
-  have hqq : 0 ≤ q * q := GregoryAngle.sq_nonneg_q q
+  have hD : 0 ≤ (2 * (k * k) + 1 / 2) * (2 * (k * k) + 1 / 2) := Moves.Missing.sq_nonneg _
+  have hqq : 0 ≤ q * q := Moves.Missing.sq_nonneg q
   have m1 := yield_product_monotone_in_one_input .weak .second poly hqq
   simp only [ProductInput.withFactor] at m1
   have sqe : q * q * ((2 * (k * k) + 1 / 2) * (2 * (k * k) + 1 / 2)) = 4 * (k * k) := by

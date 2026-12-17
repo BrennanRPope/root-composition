@@ -76,7 +76,7 @@ elab "yield_equal_chains_by_equal_affine_maps" : tactic => withMainContext do
   let some k := dialOf? ty | throwError "yield_equal_chains_by_equal_affine_maps: no composition or climb on a dial in the goal"
   let kStx ← Term.exprToSyntax k
   evalTactic (← `(tactic| (apply yield_equal_numbers_by_equal_affine_maps (k := $kStx); simp only [view_as_affine_map_compose, yield_affine_map_of_composition_power_equal_iterated_affine_map, iter_add,
-      view_as_affine_map_zero, regroup, collapse_left, collapse_right])))
+      view_as_affine_map_zero, SlopeIntercept.Aff.comp_assoc, SlopeIntercept.Aff.id_comp, SlopeIntercept.Aff.comp_id])))
 
 section Examples
 variable {R : Type} [CommSemiring R]
@@ -96,7 +96,7 @@ example (k c v : R) : (view_as_affine_map k (circK k v c)).slope = (1 + k * v) *
 -- A four-element regrouping that took a hand chain of five rewrites (`swap_middle`).
 example (k a b c d : R) :
     circK k (circK k a b) (circK k c d) = circK k (circK k a c) (circK k b d) := by
-  yield_equal_chains_by_equal_affine_maps; rw [← regroup (view_as_affine_map k b), yield_commutator_equal_translation_by_cross_product_same_dial k b c, regroup]
+  yield_equal_chains_by_equal_affine_maps; rw [← SlopeIntercept.Aff.comp_assoc (view_as_affine_map k b), yield_commutator_equal_translation_by_cross_product_same_dial k b c, SlopeIntercept.Aff.comp_assoc]
 
 end Examples
 
@@ -169,8 +169,8 @@ theorem chain_bound_below (N : Size R) : ∀ l : List R, (∀ x ∈ l, N.n x ≤
     have ha : N.n a ≤ 1 := hl a (List.mem_cons_self ..)
     have ⟨h0, ih⟩ := chain_bound_below N l (fun x hx => hl x (List.mem_cons_of_mem a hx))
     simp only [chain, List.map_cons]
-    have sR := yield_slope_of_composition_equal_product_of_slopes_of_numbers (-1 : Rat) (N.n a) (chain (-1) (l.map N.n))
-    have sL := yield_slope_of_composition_equal_product_of_slopes_of_numbers (1 : R) a (chain 1 l)
+    have sR := CircleOp.circK_lift (-1 : Rat) (N.n a) (chain (-1) (l.map N.n))
+    have sL := CircleOp.circK_lift (1 : R) a (chain 1 l)
     simp only [Semiring.one_mul] at sL
     have e : N.n (1 + circK 1 a (chain 1 l)) = N.n (1 + a) * N.n (1 + chain 1 l) := by rw [sL, N.mul]
     have hlow := size_one_add N a
@@ -209,10 +209,7 @@ theorem chain_bound_by_links (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ 
     have hnn := yield_product_keeps_sign_above_zero .weak (show 0 ≤ p.2 by grind) h0
     constructor <;> grind
 
-/-- Old name of `chain_bound_by_links`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
-theorem join_above (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1 ≤ p.2) →
-    0 ≤ chain (1 : Rat) (l.map Prod.snd) ∧ N.n (chain 1 (l.map Prod.fst)) ≤ chain (1 : Rat) (l.map Prod.snd) := by
-  intros; apply chain_bound_by_links <;> assumption
+-- `join_above`: same statement as `Moves.Shortcuts.chain_bound_by_links`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- **chain_bound_by_links_below** (from below): if every bound is at most 1, the size of 1 + chain is at least 1 − (the bounds joined
     at k = −1), and that lower bound is never negative. -/
@@ -224,8 +221,8 @@ theorem chain_bound_by_links_below (N : Size R) : ∀ l : List (R × Rat), (∀ 
     have ⟨hp, hp1⟩ := hl p (List.mem_cons_self ..)
     have ⟨h0, ih⟩ := chain_bound_by_links_below N l (fun q hq => hl q (List.mem_cons_of_mem p hq))
     simp only [chain, List.map_cons]
-    have sR := yield_slope_of_composition_equal_product_of_slopes_of_numbers (-1 : Rat) p.2 (chain (-1) (l.map Prod.snd))
-    have sL := yield_slope_of_composition_equal_product_of_slopes_of_numbers (1 : R) p.1 (chain 1 (l.map Prod.fst))
+    have sR := CircleOp.circK_lift (-1 : Rat) p.2 (chain (-1) (l.map Prod.snd))
+    have sL := CircleOp.circK_lift (1 : R) p.1 (chain 1 (l.map Prod.fst))
     simp only [Semiring.one_mul] at sL
     have e : N.n (1 + circK 1 p.1 (chain 1 (l.map Prod.fst)))
         = N.n (1 + p.1) * N.n (1 + chain 1 (l.map Prod.fst)) := by rw [sL, N.mul]
@@ -234,11 +231,7 @@ theorem chain_bound_by_links_below (N : Size R) : ∀ l : List (R × Rat), (∀ 
     have hnn := yield_product_keeps_sign_above_zero .weak (show 0 ≤ 1 - p.2 by grind) h0
     constructor <;> grind
 
-/-- Old name of `chain_bound_by_links_below`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
-theorem join_below (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1 ≤ p.2 ∧ p.2 ≤ 1) →
-    0 ≤ 1 - chain (-1 : Rat) (l.map Prod.snd) ∧
-      1 - chain (-1 : Rat) (l.map Prod.snd) ≤ N.n (1 + chain 1 (l.map Prod.fst)) := by
-  intros; apply chain_bound_by_links_below <;> assumption
+-- `join_below`: same statement as `Moves.Shortcuts.chain_bound_by_links_below`, kept there (one proof per fact, Dec 17, 2026).
 
 end Join
 

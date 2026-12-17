@@ -46,7 +46,7 @@ theorem expTerm_le_pow {s : Rat} (hs : 0 ≤ s) : ∀ k, expTerm s k ≤ s ^ k
       simp only [ProductInput.withFactor] at this; exact this
     have h0 : 0 ≤ s * ((k : Rat) + 1)⁻¹ :=
       yield_product_keeps_sign_above_zero .weak hs (yield_inverse_keeps_sign_above_zero .weak (by grind))
-    have hp : 0 ≤ s ^ k := pow_nonneg' hs k
+    have hp : 0 ≤ s ^ k := Moves.Limits.Gamma.X_pow_nonneg hs k
     have a := yield_product_monotone_in_one_input .weak .first ih h0
     have b := yield_product_monotone_in_one_input .weak .second h1 hp
     simp only [ProductInput.withFactor] at a b
@@ -93,7 +93,7 @@ theorem expOfNumber_le_ofRat {X : Bracket} {u c : Rat} (h0 : ofRat 0 ≤ X) (hu 
     let N := n + expStart (cutBound X)
     have hl := (expOfNumber_holds X hs (N := n + expStart (cutBound X)) (Nat.le_refl _)).1
     have hg := expSum_mul_one_sub_le hs0 (by grind) N
-    have hpow : 0 ≤ s ^ N := pow_nonneg' hs0 N
+    have hpow : 0 ≤ s ^ N := Moves.Limits.Gamma.X_pow_nonneg hs0 N
     have hE : 0 ≤ expSum s N := by
       have := expSum_mono hs0 (Nat.zero_le N); simp [expSum] at this; grind
     have a := yield_product_monotone_in_one_input .weak .second (show 1 - u ≤ 1 - s by grind) hE
@@ -115,17 +115,7 @@ theorem expOfNumber_le_ofRat {X : Bracket} {u c : Rat} (h0 : ofRat 0 ≤ X) (hu 
 
 /-! ## Numbers: products keep floors and ceilings -/
 
-theorem mul_floor {X Y : Bracket} {a b : Rat} (ha : 0 ≤ a) (hb : 0 ≤ b) (hX : ofRat a ≤ X) (hY : ofRat b ≤ Y) :
-    ofRat (a * b) ≤ mul X Y := by
-  intro n
-  show a * b ≤ (mul X Y).hi n
-  have h := (mul_holds (holds_hi' X n) (holds_hi' Y n)).2
-  have hx : a ≤ X.hi n := hX n
-  have hy : b ≤ Y.hi n := hY n
-  have c1 := yield_product_monotone_in_one_input .weak .first hx hb
-  have c2 := yield_product_monotone_in_one_input .weak .second hy (Rat.le_trans ha hx)
-  simp only [ProductInput.withFactor] at c1 c2
-  grind
+-- `mul_floor`: same statement as `Moves.Limits.NegativePowers.ofRat_mul_le`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- A number between 0 and a has, at every step, a point between 0 and a. -/
 theorem point_between {X : Bracket} {a : Rat} (h0 : ofRat 0 ≤ X) (hX : X ≤ ofRat a) (ha : 0 ≤ a) (n : Nat) :
@@ -150,18 +140,16 @@ theorem mul_ceiling {X Y : Bracket} {a b : Rat} (hX0 : ofRat 0 ≤ X) (hY0 : ofR
 
 /-! ## Boxes under 1/x -/
 
-/-- The area under a flat line at height c over [a, b] is c · (b − a). -/
-theorem slope_const (c a b : Rat) : SlopeBound (fun _ => c) a b 0 := fun x y _ _ _ => by
-  constructor <;> grind
+-- `slope_const` (The area under a flat line at height c over [a, b] is c · (b − a)): same statement as `Moves.Limits.ChainRule.slope_const`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem leftSum_const (c a b : Rat) (n : Nat) : leftSum (fun _ => c) a b n = c * (b - a) := by
   unfold leftSum
   rw [rsum_const, ← boxWidth_mul_count a b n]; grind
 
 theorem area_const_equal {a b : Rat} (hab : a ≤ b) (c : Rat) :
-    areaUnder (fun _ => c) a b 0 hab Rat.le_refl (slope_const c a b) ≈ ofRat (c * (b - a)) := by
+    areaUnder (fun _ => c) a b 0 hab Rat.le_refl (Moves.Limits.ChainRule.slope_const c a b) ≈ ofRat (c * (b - a)) := by
   rw [equal_ofRat_iff]; intro n
-  rw [← leftSum_const c a b n]; exact area_holds_leftSum hab Rat.le_refl (slope_const c a b) n
+  rw [← leftSum_const c a b n]; exact area_holds_leftSum hab Rat.le_refl (Moves.Limits.ChainRule.slope_const c a b) n
 
 /-- **yield log rise between inner and outer box areas** (shortcut, query level).
 
@@ -180,13 +168,13 @@ theorem yield_log_rise_between_inner_and_outer_box_areas {a b : Rat} (ha : 0 < a
   have hA := yield_area_under_reciprocal_equal_log_rise ha hab
   have hai := yield_inverse_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound ha)
   have hbi := yield_inverse_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hb)
-  have lo := yield_area_monotone_in_curve_of_fraction_curves hab Rat.le_refl (inv_slope_nonneg ha) (slope_const b⁻¹ a b) (slope_inv ha)
+  have lo := yield_area_monotone_in_curve_of_fraction_curves hab Rat.le_refl (inv_slope_nonneg ha) (Moves.Limits.ChainRule.slope_const b⁻¹ a b) (slope_inv ha)
     (fun x hx hxb => ToInfinity.inv_le_inv_of_le (by grind) hxb)
-  have hi := yield_area_monotone_in_curve_of_fraction_curves hab (inv_slope_nonneg ha) Rat.le_refl (slope_inv ha) (slope_const a⁻¹ a b)
+  have hi := yield_area_monotone_in_curve_of_fraction_curves hab (inv_slope_nonneg ha) Rat.le_refl (slope_inv ha) (Moves.Limits.ChainRule.slope_const a⁻¹ a b)
     (fun x hx _ => ToInfinity.inv_le_inv_of_le ha hx)
-  have c1 : areaUnder (fun _ => b⁻¹) a b 0 hab Rat.le_refl (slope_const b⁻¹ a b) ≈ ofRat ((b - a) * b⁻¹) := by
+  have c1 : areaUnder (fun _ => b⁻¹) a b 0 hab Rat.le_refl (Moves.Limits.ChainRule.slope_const b⁻¹ a b) ≈ ofRat ((b - a) * b⁻¹) := by
     rw [show (b - a) * b⁻¹ = b⁻¹ * (b - a) by grind]; exact area_const_equal hab b⁻¹
-  have c2 : areaUnder (fun _ => a⁻¹) a b 0 hab Rat.le_refl (slope_const a⁻¹ a b) ≈ ofRat ((b - a) * a⁻¹) := by
+  have c2 : areaUnder (fun _ => a⁻¹) a b 0 hab Rat.le_refl (Moves.Limits.ChainRule.slope_const a⁻¹ a b) ≈ ofRat ((b - a) * a⁻¹) := by
     rw [show (b - a) * a⁻¹ = a⁻¹ * (b - a) by grind]; exact area_const_equal hab a⁻¹
   exact ⟨le_of_equal_le c1 hA lo, le_of_equal_le hA c2 hi⟩
 
@@ -282,7 +270,7 @@ theorem expLogAt_floor (hy : 1 ≤ y) (N : Nat) :
       (yield_weak_bound_from_strict_bound (cutPoint_pos hy N 1))
     have ha : 0 ≤ cutPoint y N (j + 1) * (cutPoint y N 1)⁻¹ :=
       yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hP) h1i
-    have hm := mul_floor ha (by grind) ih hE
+    have hm := Moves.Limits.NegativePowers.ofRat_mul_le ha (by grind) ih hE
     have e1 : cutPoint y N (j + 1) * (cutPoint y N (j + 1))⁻¹ = 1 :=
       yield_equal_one_from_product_with_inverse .second _ (by grind)
     have hs := cutPoint_succ y N (j + 1)

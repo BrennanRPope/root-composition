@@ -23,7 +23,7 @@ open CircleOp
 
 open scoped CircleOp
 
--- LIBRARY: first_order_compose (First order: conversions over consecutive times compose at k = −1) was an exact twin of ThermoFused.ratio_series and is removed.
+-- LIBRARY: first_order_compose (First order: conversions over consecutive times compose at k = −1) was an exact twin of InfoFused.gini_simpson and is removed.
 
 /-- Parallel channels at a fixed time: survivals multiply too. -/
 theorem parallel_channels (sa sb : Rat) : circK (-1) (1 - sa) (1 - sb) = 1 - sa * sb := by
@@ -56,7 +56,7 @@ theorem osculating_small : (0 : Rat) * (0 - 1) / 2 = 0 ∧ (1 : Rat) * (1 - 1) /
 
 -- LIBRARY: qlog_two (q-logarithm with q = 2 (order-2 survival): ln₂ x = 1 − 1/x. Cleared form of ln₂(xy) = ln₂ x ◯[−1] ln₂ y: (1 − 1/(xy)) = circK (−1) (1 − 1/x) (1 − 1/y)) was an exact twin of InformationFull.qlog_neg_one and is removed.
 
--- LIBRARY: qlog_zero (q-logarithm with q = 0: ln₀ x = x − 1, and ln₀(xy) = ln₀ x ◯ ln₀ y (k = 1 − 0 = 1)) was an exact twin of ThermoFused.partition_square (also ThermoFused.hess) and is removed.
+-- LIBRARY: qlog_zero (q-logarithm with q = 0: ln₀ x = x − 1, and ln₀(xy) = ln₀ x ◯ ln₀ y (k = 1 − 0 = 1)) was an exact twin of ThermoFused.partition_square and is removed.
 
 /-- Order ½ empties in finite time: s^(1/2) = 1 − kt/2 hits 0 at t = 2/k. Cleared: k·(2/k) = 2. -/
 theorem half_order_wall (k : Rat) (hk : k ≠ 0) : 1 - k * (2 / k) / 2 = 0 := by grind

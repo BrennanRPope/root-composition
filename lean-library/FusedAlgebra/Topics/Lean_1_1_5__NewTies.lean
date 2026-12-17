@@ -51,10 +51,7 @@ theorem commute_iff (c₁ s₁ c₂ s₂ : Int) (h₁ : s₁ ≠ 1) (h₂ : s₂
       · exact absurd (by grind) h₂
   · intro e x; subst e; exact same_centre_commute c₁ s₁ s₂ x
 
-/-- 4. The lower bound's key step: the first-return generators have total weight 1 exactly when
-    the shared-centre dimension equation holds, (1/P − 1)(1/Q − 1) = 1 ↔ P + Q = 1, cleared of fractions. -/
-theorem lower_bound_key (P Q : Int) : (1 - P) * (1 - Q) = P * Q ↔ P + Q = 1 := by
-  constructor <;> intro h <;> grind
+-- `lower_bound_key` (4): same statement as `CircleOp.NewTies.first_return_threshold`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- 5. One map per box: 1 + Σ[(1 − wᵢ) − 1] = 1 − Σ wᵢ, Moran's equation. -/
 theorem moran_special (ws : List Int) :

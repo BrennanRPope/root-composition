@@ -54,8 +54,7 @@ variable {R : Type} [CommSemiring R]
 /-- Lifting to lines keeps equality: this is what makes `yield_equal_chains_by_equal_affine_maps` a sound camera move. -/
 theorem view_as_affine_map_keeps_eq (k : R) : KeepsEq (view_as_affine_map k) := fun _ _ => ⟨yield_equal_numbers_by_equal_affine_maps, fun h => h ▸ rfl⟩
 
-/-- And it carries composition to composition of lines (the move `view_as_affine_map_compose`), so a chain stays a chain. -/
-theorem view_as_affine_map_keeps_compose (k a b : R) : view_as_affine_map k (circK k a b) = view_as_affine_map k a ⊚ view_as_affine_map k b := view_as_affine_map_compose k a b
+-- `view_as_affine_map_keeps_compose`: same statement as `Moves.view_as_affine_map_compose`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Composing with a fixed value c on the right (a right translation, axiom 6's turn) moves the shape, and keeps
     equality whenever c can be undone (some c′ with c ∘ c′ = 0): compose with c′ and you are where you started.
@@ -65,7 +64,7 @@ theorem right_composition_keeps_eq {k c c' : R} (h : circK k c c' = 0) : KeepsEq
   constructor
   · intro e
     have back : ∀ v, circK k (circK k v c) c' = v := fun v => by
-      rw [compose_assoc, h]; unfold circK; grind
+      rw [CircleOp.circK_assoc, h]; unfold circK; grind
     have e' : circK k a c = circK k b c := e
     rw [← back a, ← back b, e']
   · intro e; rw [e]
@@ -101,9 +100,7 @@ theorem aside_keeps_sign_snd {r : Rat} (hr : 0 < r) : Keeps (scale r) (fun u => 
 theorem aside_keeps_ray (r : Rat) (u : Rat × Rat) : (scale r u).1 * u.2 - (scale r u).2 * u.1 = 0 := by
   simp only [scale_fst, scale_snd]; grind
 
-/-- Turning composes the same way after the move: products of points are products of arrows, up to one stretch. -/
-theorem aside_keeps_product (r ρ : Rat) (u v : Rat × Rat) :
-    cmul (scale r u) (scale ρ v) = scale (r * ρ) (cmul u v) := stretch_aside_cmul r ρ u v
+-- `aside_keeps_product` (Turning composes the same way after the move): same statement as `Moves.TryMoves.stretch_aside_cmul`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- **What it drops: the size.** A stretch of 2 multiplies the squared size by 4, so the move cannot be used to
     test a size. Kept as a bound on the move. -/
