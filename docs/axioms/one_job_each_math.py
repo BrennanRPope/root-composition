@@ -20,8 +20,8 @@ def save_small(fig, path, **kw):
 AX, WI, CI, PH = "#4a7bd0", "#3a9a5b", "#e08a2c", "#8a8a8a"
 pieces = [  # (label, colour, results it holds up, results that only list it)
     ("1a collections", AX, [0, 1, 2, 3, 4], []),
-    ("1b combining  (shares 'one from each' with 1c)", AX, [0, 1, 2, 3, 4], []),
-    ("1c kinds of pairing", AX, [0, 1, 2, 3, 4], []),
+    ("1b side picks  (a + b)", AX, [0, 1, 2, 3, 4], []),
+    ("1c pair picks  (k·ab)", AX, [0, 1, 2, 3, 4], []),
     ("the join's four maps  (witnesses; space's, in the reading)", WI, [2, 5], []),
     ("a map that keeps products  (theorem input)", WI, [4], []),
     ("Mathlib finite sets  (2 corollaries)", CI, [3], []),

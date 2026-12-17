@@ -6,7 +6,7 @@
   finite grid (Dec 15, 2026)", and its grid_checks.py. Core Lean only (no mathlib), no `sorry`, no real numbers.
 
   Brennan, Dec 15, 2026, on a call: "The ones we know have an issue, let's go ahead and start working on those."
-  Background: axiom 2a says there are finitely many points. C80 (Einstein's equation from frame sync) leaned on a sync
+  Background: there are finitely many points (axiom 2a; a collection, axiom 1a). C80 (Einstein's equation from frame sync) leaned on a sync
   cost that charges nothing for sliding the points around, and on a finite net that fairness was the open piece C81
   names. This file proves the part of it that holds exactly on any grid.
 

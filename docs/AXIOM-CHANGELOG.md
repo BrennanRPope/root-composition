@@ -15,6 +15,31 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-17 · reworded: axioms 1b and 1c (one term each) and 2a (without "finitely many")
+
+- **What changed:** wording only; no axiom was added, dropped or reflagged, and no result changed. Axiom 1b,
+  *combining* ("two collections combine by picking one from the first, one from the second, or one from each"), is
+  now 1b, *side picks*: a combined pick takes one from the first collection or one from the second. Axiom 1c, *kinds
+  of pairing* ("a one-from-each pick comes in one of k kinds (k a whole number; k = 0 is no pairing at all)"), is now
+  1c, *pair picks*: a combined pick may also take one from each, in one of k kinds. Axiom 2a lost "there are finitely
+  many points"; it now reads "each point is linked to some others, its neighbours", and the points are finite because
+  they are a collection (1a). The old wordings are kept on AXIOMS.md.
+- **Why:** the math one-job-each audit found that 1b named the one-from-each pick that 1c then had to qualify (the
+  k = 0 clause, a careful clause, his sign to split), and that 2a's "finitely many" repeated 1a. Brennan, Dec 17,
+  2026, on the proposal: "Make both".
+- **What it fixed:** each part of axiom 1 now gives one term of a + b + k·a·b (1b alone is plain adding, 1c the cross
+  term), matching the Lean count (`SetsFromOperation.TheseK`: two side constructors and one tagged pair), and k = 0
+  needs no clause. Finiteness is stated once, in 1a.
+- **What it broke or put at risk:** none known yet. The count theorems (`allTheseK_length`, `allTheseK_complete`,
+  `allTheseK_nodup`) are unchanged. Pages that quoted "finitely many points" from 2a (the ruler check, C80, and the
+  smooth-soup knots, C110, both read as grid limits) keep their meaning, since finiteness now comes from 1a; the
+  smooth-soup page and the grid file's note were updated. Pages that say "1b combining" or "1c kinds of pairing" in
+  dated history keep those names.
+- **Pages and claims affected:** docs/AXIOMS.md (sections 1 and 2, the one-job-each table and the proposal, now
+  marked made), its two pictures (axiom2_frames.png, one_job_each_math.png), page 7.1.5.1 and its Lean note, page
+  4.4.29.37, the note in `Lean_4_4_29_30__SlideFairGrid.lean`. No claim row changes.
+- **Commit:** this push (the commit that adds this entry).
+
 ### 2026-12-17 · split: core result 2.3 (number systems, C115) is derived; its physics reading is C144
 
 - **What changed:** no axiom was added, dropped or reflagged. Core result 2.3 (C115, "the problem's moves pick the
