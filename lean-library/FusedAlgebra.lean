@@ -99,6 +99,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_48__BetaOfNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_4_49__SwapRisingFalling
 import FusedAlgebra.Foundations.Lean_9_2_5_4_50__BetaTimesGamma
 import FusedAlgebra.Foundations.Lean_9_2_5_4_51__WatsonError
+import FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Euler
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano
