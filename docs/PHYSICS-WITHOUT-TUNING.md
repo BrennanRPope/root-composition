@@ -204,14 +204,62 @@ conjugation); a proof that the mirror keeps energy would remove one assumption. 
 come from the operation's finite counts (axiom 2a): with finitely many states per kept count, a cheapest one always
 exists, which `KeptTurns` could prove outright.
 
+## One job each: every physics axiom and named assumption
+
+> Brennan, Dec 17, 2026: "Just like with the math side of things, I'd like to make sure the axioms are single
+> responsibility, simple, and composable", then "I think if there are multiple assumptions holding up one axiom, that
+> is a code smell".
+
+**The picture.** Each box on the left should do one job. Where an older name did several (a bracket), it is now
+listed as its parts. Each result on the right shows how many pieces hold it up; more than one is a sign that the result
+should be split or its pieces derived, not a finished state.
+
+![Physics axioms and named assumptions on the left, one job each, with brackets where an old bundle was split; lines
+to the five results they hold up, each with its count](physics-without-tuning/one_job_each.png)
+
+**The pieces.** Axioms are listed on [AXIOMS.md](AXIOMS.md) and change only on Brennan's word; the named assumptions
+below are this page's and the model pages' working assumptions.
+
+| Piece | Kind | One job? | Note |
+|---|---|---|---|
+| 2b own zero (clock and rulers) | axiom | yes | "a turn and a size together" reads like two jobs, but it is one zero, one complex value; γ = 1 needs them as one frame |
+| 2c own motion | axiom | yes | the relativity principle |
+| 6 a pull is a meeting | axiom, flagged | yes | a reading; off if axiom 3's pull is shown linear |
+| 7b meetings group, 7c meetings lose nothing | axioms, flagged | yes | independent of each other (Lean) |
+| records are self-adjoint arrays | named | **no, two** | split: *a record is a square array*; *a record equals its mirror* (the mirror is the repo's conjugation, step 3) |
+| a meeting is of two | named | yes | pairs only, no entries for sets of three |
+| nothing hidden | proposed axiom | yes | held on his "Not yet" |
+| the five-term field equation | named | **no, three** | split: *the field is a two-index array*; *the pull is linear in the field*; *at most two slides (derivatives)* |
+| fair to sliding points | named | yes | |
+| energy and momentum kept | named | yes | |
+| energy has weight | named | yes | |
+| every mass slows its clock alike | forced fit | **no, three** | step 6 split it: *a cheapest state exists*; *the antiparticle weighs the same*; *energy has weight*, plus a proved chain |
+| the sizes ħ and G | measured | **no, two** | two measured sizes, listed apart |
+| the rope's two stiffnesses | fit | **no, two** | two fitted numbers, listed apart |
+
+**The results and what holds them up.**
+
+| Result | Under it | What a split or derivation would take |
+|---|---|---|
+| Complex values, record count d² (steps 1 to 3) | 6: axioms 6, 7b, 7c; square array, own mirror, a meeting is of two | *A meeting is of two* could come from axiom 1b, which combines exactly two collections; *a square array* from a record holding one entry per pair of a cell's choices (1b again). That would leave the three axioms. |
+| γ = 1 (step 4) | 7: axioms 2b, 2c; two-index field, linear, two slides, fair to slides, energy and momentum kept | *Fair to sliding points* is axiom 2c said for fields and should be derived from it. *At most two slides* could come from axiom 2a (a point sees only its neighbours, so at most two steps meet in a loop). *Kept* could come from 7c. *Linear* is the weak-field limit and stays an assumption until the strong field is done. |
+| Redshift (step 5) | 2: energy and momentum kept, energy has weight | *Kept* from 7c as above; *energy has weight* from the frame sync of 4.4.29.21, if a still frame can't tell gravity from acceleration. |
+| One sign of mass (step 6) | 3: a cheapest state exists, the antiparticle weighs the same, energy has weight | *A cheapest state exists* from finite counts (axioms 1a and 2a): a finite set always has a cheapest member, provable in `KeptTurns`. *The antiparticle weighs the same* from the mirror of step 3, if the mirror keeps energy. |
+| The rope particle (4.4.29.15) | 4: ħ, G, two stiffnesses | ħ and G are sizes to measure, not derive. The two stiffnesses are fits; the dial k = i giving one of them is the nearest lead. This result is the weakest held. |
+
+The two lone axioms most results lean on are 7c (through *kept*) and 2a (through finite counts and neighbours). If
+those two derivations land, γ = 1 drops to five pieces, redshift to one and one sign of mass to one or two.
+
 ## Assumptions
 
-- The count of fraction coordinates of a self-adjoint d-by-d value is taken as the size of a cell's record; that
-  records are self-adjoint values is the standard reading of states (known), not derived here. The third step splits
+- The count of fraction coordinates of a self-adjoint d-by-d value is taken as the size of a cell's record. That
+  records are self-adjoint values is the standard reading of states (known), not derived here; it does two jobs and is
+  listed as two pieces in "One job each": a record is a square array, and a record equals its mirror. The third step splits
   it into three claims: the mirror-fixed diagonal is proved, the mirror is the repo's conjugation, and pairs only
   (no entries for sets of three) stays an assumption.
 - "Products of local reads" spanning at most K_A·K_B directions, and the joint record needing exactly that many for
   local reading, is the linear-algebra step of local tomography (Hardy 2001), argued, not in Lean.
+- The named assumptions of every step are listed one job each, with their counts, in "One job each".
 - Every principle in the "could rest on" column is a candidate, untested unless the row says otherwise. Results from
   outside the repo (Fierz–Pauli, Bondi, Gisin) are unproven here until derived from the repo's own work.
 
