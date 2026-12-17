@@ -6,4 +6,5 @@ worst over 24 s in [0.05, 1000] at a = p; must stay under 1
   p =     4: total 0.514 at s = 2.41  (flat leg 0.107)
   p =     8: total 0.251 at s = 3.71  (flat leg 0.018)
   p =    20: total 0.084 at s = 5.70  (flat leg 0.000)
+outward part of the velocity on the four walls, largest (must be <= 0): [-2e-06, -0.0, -1e-06, -2e-05]
 outward/inward legs and the forward wedge: 360 traced paths, 0 exceptions
