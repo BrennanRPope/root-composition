@@ -144,6 +144,9 @@ the facts about e are stated about the number itself.
   (linear map); the area under t^(s−1) e^(−ct) is c^(−s) Γ(s) (stage 6a of rung 6, Beta moments).
 - **B(a, b) as a number, done Dec 17, 2026** on [9.2.5.4.48](9_2_5_4_48__beta-of-number/README.md): no new move;
   halving shells near 0 and doubling shells far out, through one shell builder shared with Γ (stage 6b of rung 6).
+- **Rows equal columns for a rising-times-falling surface, done Dec 17, 2026** on [9.2.5.4.49](9_2_5_4_49__swap-rising-falling/README.md):
+  a setting of yield equal iterated areas by swapping order for every such surface on a rectangle, with a
+  two-direction telescope (stage 6c, part 1, of rung 6).
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions

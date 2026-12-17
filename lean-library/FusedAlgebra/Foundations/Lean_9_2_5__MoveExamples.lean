@@ -81,6 +81,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers
 import FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument
 import FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate
 import FusedAlgebra.Foundations.Lean_9_2_5_4_48__BetaOfNumber
+import FusedAlgebra.Foundations.Lean_9_2_5_4_49__SwapRisingFalling
 
 namespace Moves.Examples
 
