@@ -196,6 +196,44 @@ and a record with more than one way to split, which complex values have (steps 1
 one steering pair on the product in Lean would make axiom 6's linearity a consequence of no signalling, and would let
 its flag be proposed for retirement, on Brennan's word.
 
+## Round 6: steering built on two cells (Dec 17, 2026)
+
+> Brennan, Dec 17, 2026, on a call, to "Should the proof that could clear axiom 6's flag get started?": "Yes."
+
+**Result. Round 5's one assumption is now built. One shared record of two cells, read far away in two frames, leaves
+this cell in two collections with the same mix, and the displacements they carry are {c, c} and {c + 1, c − 1}. A
+pull that can't signal through that one record is a straight line, exactly as round 5 found for every pair of
+collections at once. Core Lean, whole numbers.**
+
+![One shared record [[1, 0], [0, 1]]: read flat far away, this cell holds (1, 0) or (0, 1); read turned, it holds (1, 1)
+or (1, −1); both mixes are the same circle; the displacements are {1, 1} and {2, 0} at rest value 1](figures/steering_two_cells.png)
+
+23. **The shared record.** Two cells share a record Φ with a whole-number entry for each pair (near value, far value),
+    the product of two two-entry records (C120). Reading the far cell along a far vector u leaves this cell holding
+    Φ u ([`OwnZeroTick.JointRecord2.steer`](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean)).
+24. **Nothing here changes.** Whatever far frame is read (two orthogonal vectors of equal length c), this cell's mix is
+    c·ΦΦᵀ (`far_reading_keeps_mix`), for every record at once. That is the linear theory's own no-signalling.
+25. **Two collections, one mix.** On Φ = [[1, 0], [0, 1]] the flat frame leaves {(1, 0), (0, 1)} and the turned frame
+    leaves {(1, 1), (1, −1)}, the same mix per unit of length (`steer_two_frames`). Read the displacement as the
+    expected value of D = c·I + σₓ: the flat pair reads {c, c}, the turned pair {c + 1, c − 1} (`readings_flat`,
+    `readings_turned`). At c = 1 these are round 5's {1, 1} and {2, 0}.
+26. **That one record does round 5's whole job.** No signal through it means F(c + 1) + F(c − 1) = F(c) + F(c) at every
+    c, a vanishing second difference, and that already makes F a straight line (`secondDiff_line`), the same as
+    no signal for every pair of collections (`steeredNoSignal_iff_noSignal`). The cubic pull signals through it
+    (`cubic_steered_signals`).
+
+**Misses kept.** A tally, a record whose vectors have one nonzero entry, always reads its rest value
+(`tally_reads_flat`): steering needs the superposed vector (1, 1), so it lives in records with signed (or complex)
+amplitudes, not plain counts. And the first try at the general step, n collections of n values, would need an
+orthogonal whole-number frame containing (1, 1, …, 1) for every n, which needs roots of unity; the second difference
+at one shared pair made it unnecessary.
+
+**What it still rests on, and what it could become.** Three reading rules, each standard and each a candidate to
+derive: a far reading along u leaves Φ u (the update after a reading), the displacement is a linear reading of the
+cell's mix (an expected value), and each member of a collection is pulled by its own reading. With them, the straight-line
+part of axiom 6's "a pull is a meeting" follows from *nothing outruns the wall*. Narrowing axiom 6's flag to what
+is still unproven (the whole-number build of a pull from meetings) is an axiom change, waiting for Brennan's word.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -223,6 +261,8 @@ Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS
   numerically only, and slow clocks near a mass are 4.4.29.18's numerical result.
 - Section H: integers, with whole-number weights (a collection repeats values); steering, a far reading leaving
   this cell in either of two collections with the same mix, is assumed (Hughston, Jozsa and Wootters 1993).
+- Section I: whole-number amplitudes; a far reading along u leaves Φ u, the displacement is the expected value of
+  D = c·I + σₓ, and each member of a collection is pulled by its own reading (standard reading rules, assumed).
 - Modelling readings: a pull on a cell is its meeting with its neighbours' displacements, built by the operation
   (round 2); a frame's history entries share the frame's zero (axiom 2 on a record, as in C120); the frame's
   zero of rate is its own too (axiom 2 on the step); a tick reads only the last two entries (C113).
@@ -242,12 +282,15 @@ Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS
 - Known (round 5): a nonlinear update would let entangled cells signal (Gisin 1990; Polchinski 1991); every
   decomposition of a mixed state can be steered (Schrödinger 1935; Hughston, Jozsa and Wootters 1993); functions that
   respect averages are affine (elementary). Ours: the core-Lean whole-number proof, with one comparison for every n and
-  its mirror, and the reading that it does axiom 6's linearity job.
+  its mirror, and the reading that it does axiom 6's linearity job. Known (round 6): steering and the
+  basis-independence of the far reading (Schrödinger 1935; Hughston, Jozsa and Wootters 1993; the maximally entangled
+  pair). Ours: the core-Lean whole-number version, and that one shared pair's second difference already gives the
+  whole of round 5.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py). Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py). Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources

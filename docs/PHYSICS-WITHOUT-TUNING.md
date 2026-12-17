@@ -33,7 +33,7 @@ is a candidate for the same move: one plain principle in, the form out.
 | Space stretches as clocks slow, γ = 1; light bending, Mercury (C69, C80) | The cheapest sync cost that doesn't charge for sliding points, which is general relativity's own assumption | Weak-field gravity derived from frames, with *sliding points is only relabelling* as the principle | Both halves proved at first order (4.4.29.30): loop turns are fair on any finite grid, and fairness plus energy and momentum kept leave one field equation, which gives γ = 1 for any still mass (Lean, Dec 17); kept itself now follows from reciprocity (step 7). Still assumed: the five-term list, reciprocity and the still mass's source | medium |
 | Redshift: energy priced by clock rate (C70) | An unproven coupling of energy to clocks | Redshift from *energy is counted in turns* plus *nothing is lost round a loop* (the repo's append-only log and `loop_invariant`) | Bondi's photon cycle is proved in Lean on two cells (4.4.29.25, Dec 17): nothing lost round a loop forces the light factor 1/(1 + g), and stacked drops compose by the operation. Still assumed: energy falls like mass (energy has weight) | medium |
 | Every mass pulls the same way (4.4.29.18) | A chosen sign: every mass slows its clock alike | Attraction from *the cheapest state can't decay* (`KeptTurns.cheapest_cannot_decay`), which would make kept turn counts one sign | Proved in Lean (4.4.29.18, Dec 17): a pair of negative rest energy leaves no cheapest state, so a cheapest state for every kept count forces mass ≥ 0. Still assumed: one energy floor for every size of world (what "a cheapest state exists" becomes for finite worlds, Lean), the antiparticle's equal mass, energy has weight | medium |
-| A pull is a meeting (axiom 6, C121) | Flagged reading; a cubic pull and sine sync pass every other rule | Linear pulls from *nothing outruns the wall*: with threads, a nonlinear update would let a far reading send a signal (Gisin 1990; Polchinski 1991) | Whole-number core proved (`OwnZeroTick.noSignal_iff`, eighth step); left: build steering on the product of two cells, so threads rest on local reading (row 5) and not on axiom 6 | medium |
+| A pull is a meeting (axiom 6, C121) | Flagged reading; a cubic pull and sine sync pass every other rule | Linear pulls from *nothing outruns the wall*: with threads, a nonlinear update would let a far reading send a signal (Gisin 1990; Polchinski 1991) | Proved, steering included (`OwnZeroTick.steeredNoSignal_iff_noSignal`, eighth step); left: three standard reading rules, and narrowing the flag waits for Brennan's word | medium |
 | One time, three space (C47) | Three requirements held, not derived | A result, once complex values and the wall are | Rows 4 and 1 | follows |
 | Particle rope: stiffnesses 8 and 1/4, the loose coil, colour (4.4.29.4 to 4.4.29.14) | Tuned to the particle list | A model whose particle list is an output | A principle fixing the stiffness ratio. One lead: k = i commutes with one coil and anticommutes with the other, so the ratio might be algebra, not a knob. Landau's lowest-order rule gives the width cost's shape (w² − 1)², but not its knob | low |
 
@@ -240,6 +240,14 @@ collections with the same mix (steering; Hughston, Jozsa and Wootters 1993), and
 it fails, since a classical mix splits only one way. Building one steering pair on the product of two cells (C120) with
 complex values would make axiom 6's linearity a consequence of *nothing outruns the wall*, so its flag could be
 proposed for retirement, on Brennan's word.
+
+**Steering built (Dec 17, 2026, his "Yes." on a call).** One shared record of two cells, [[1, 0], [0, 1]], read far
+away in a flat or a turned frame, leaves this cell in {(1, 0), (0, 1)} or {(1, 1), (1, −1)}, the same mix, with
+displacements {c, c} and {c + 1, c − 1} (`OwnZeroTick.readings_turned`). No signal through that one record already
+makes the pull a straight line (`steeredNoSignal_iff_noSignal`), and any far frame leaves the near mix unchanged
+(`far_reading_keeps_mix`). What is still assumed is three standard reading rules (the update after a far reading, the
+displacement as an expected value, each member pulled by its own reading). Narrowing axiom 6's flag to what is still
+unproven is an axiom change, waiting for his word.
 
 ## Standing on the math side: number systems
 

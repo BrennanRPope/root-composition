@@ -4965,8 +4965,10 @@ FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.cubic2_not_linea
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.cubic2_zero	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.cubic_not_built	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.cubic_pull_signals	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.cubic_steered_signals	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.dial0_tick	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.dual_tick	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.far_reading_keeps_mix	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.line_noSignal	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.lone_rezero_const	
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.magic_step	propext, Classical.choice, Quot.sound
@@ -4975,9 +4977,15 @@ FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.noSignal_iff	pro
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.noSignal_linear	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.noSignal_nat	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.phase_pull_not_linear	propext
+FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.readings_flat	propext
+FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.readings_turned	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.ring3_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.secondDiff_line	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.spring_moves_zero	
+FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.steer_two_frames	
+FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.steeredNoSignal_iff_noSignal	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.sum_map_line	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.tally_reads_flat	propext
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.tick0_rest	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.tick0_zero	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick	OwnZeroTick.tick_from_zero	
