@@ -1532,6 +1532,30 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOver
 FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.sinh_holds	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.sinh_over_argument_monotone	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.yield_power_sum_monotone_in_argument_for_nonnegative_coefficients	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.boxPoint_scale	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.ceiling_sum_scale	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.floor_sum_scale	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.gammaPiece_ends	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.gammaRateStep_equal	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.gamma_height_at_scaled	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.gamma_piece_equal_scaled_rate_piece	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.gamma_with_rate_equal_scaled_gamma	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.gridSum_mul_left	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.height_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.inner_le_outer_rate	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.inner_rate_pos	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.linear_in	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.mul_le_add_of_le_add	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.powOfNumber_mul_base	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.pow_neg_mul_pow	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.rateConst_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.rateFalling_falls	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.rateFalling_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.scaled_settle	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.share_against	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.yield_equal_area_by_substitution_of_rising_falling_linear_map	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.yield_equal_area_of_scaled_curve_and_scaled_area_of_outward_areas	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.yield_equal_area_of_scaled_curve_and_scaled_area_of_rising_falling	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct	Moves.Limits.SeriesProduct.altSum_eq_rsum	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct	Moves.Limits.SeriesProduct.corner_bound	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct	Moves.Limits.SeriesProduct.corner_le_tail	propext, Classical.choice, Quot.sound
@@ -4627,6 +4651,10 @@ FusedAlgebra.Topics.Lean_4_4_29_23__WholeJet	WholeJet.jets_agree_first_two
 FusedAlgebra.Topics.Lean_4_4_29_23__WholeJet	WholeJet.jets_split_from_three	
 FusedAlgebra.Topics.Lean_4_4_29_23__WholeJet	WholeJet.power_not_assoc	
 FusedAlgebra.Topics.Lean_4_4_29_23__WholeJet	WholeJet.tower_grouping	
+FusedAlgebra.Topics.Lean_4_4_29_25__BondiCycle	BondiCycle.closing_factor_unique	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_25__BondiCycle	BondiCycle.cycle_closes_iff	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_25__BondiCycle	BondiCycle.laps_eq	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_25__BondiCycle	BondiCycle.stacked_cycle_closes	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice	BudgetPrice.best_response_cheapest	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice	BudgetPrice.frame_budget_free	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice	BudgetPrice.frame_budget_price	propext, Classical.choice, Quot.sound
@@ -4635,6 +4663,18 @@ FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice	BudgetPrice.loop_unchanged_by_pr
 FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice	BudgetPrice.numeraire	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice	BudgetPrice.potential_game	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_25__BudgetPrice	BudgetPrice.shadow_price_is_potential	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.along_einstein	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.along_einstein_identity	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.along_eta	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.conserved_iff	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.divergence_fair	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.fair_iff	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.fieldEq_slide	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.gamma_one	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.gamma_one_witness	propext
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.sgn_values	propext
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.time_einstein	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.trace_einstein	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_30__SlideFairGrid	SlideFairGrid.curvature_of_slide_eq_curvature	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_30__SlideFairGrid	SlideFairGrid.forwardDifference_comm	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_30__SlideFairGrid	SlideFairGrid.forwardDifference_reverse3	propext, Classical.choice, Quot.sound
