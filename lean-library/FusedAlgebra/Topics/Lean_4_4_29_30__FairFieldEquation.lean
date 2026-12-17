@@ -20,13 +20,18 @@
     2. a fair equation's divergence is (a + d)·k_ν·(k²·tr h − khk) (`divergence_fair`); so it also **keeps energy and
        momentum** (no divergence, for every wave and table) exactly when d = −a (`conserved_iff`). Fair and conserved
        leaves one overall scale: the linearised Einstein equation (`einstein`);
+    2b. **energy kept, derived**: the equation is reciprocal (what table h does along h' equals what h' does along h)
+       exactly when c = e (`reciprocal_iff`); fair and reciprocal gives the same one equation (`fair_reciprocal_iff`),
+       so every source it equals has no divergence (`source_kept`), the linearised Bianchi identity. Conservation is
+       no longer an input. A fair equation forgets slides (`fair_forgets_slides`), so axiom 7c can't be the route;
     3. **γ = 1**: for a still mass and any wave that doesn't change in time, every solution stretches space across the
        wave exactly as much as it slows clocks, h_nn = |n|²·h₀₀ (`gamma_one`), and solutions exist
        (`gamma_one_witness`).
 
   Known math: Fierz and Pauli (1939); the field-equation form of the uniqueness is textbook (Feynman, Lectures on
   Gravitation; Weinberg 1972, ch. 7; Deser 1970). That the five terms are the full list is assumed here, as is the
-  still mass's source sitting in the time-time entry only. Ours: the core-Lean, whole-number proof.
+  still mass's source sitting in the time-time entry only. Reciprocity (the equation is the slope of one sync cost) replaces conservation as
+  the input: Noether's second theorem in its linear form (known). Ours: the core-Lean, whole-number proof.
 -/
 namespace FairFieldEquation
 
@@ -204,5 +209,101 @@ is not empty. -/
 theorem gamma_one_witness (μ ν : Fin 4) :
     einstein (unit 1) (fun i j => if i = j then 1 else 0) μ ν = if μ = 0 ∧ ν = 0 then 2 else 0 := by
   revert μ ν; decide
+
+/-! ## Energy kept, derived from reciprocity (Dec 17, 2026)
+
+Conservation was an input to `conserved_iff`. Here it becomes a consequence: a field equation that is the slope of
+one sync cost is reciprocal (c = e), and fair plus reciprocal already gives d = −a, so every source it can equal keeps
+its energy and momentum. Axiom 7c could not do this job: a fair equation forgets slides (`fair_forgets_slides`). -/
+
+/-- The flat-table pairing of two ruler tables, Σ_{μν} η_μ η_ν h'_{μν} E_{μν}: how much of E lies along h'. -/
+def pair (h' E : Fin 4 → Fin 4 → Int) : Int := sum4 (fun μ => sum4 (fun ν => sgn μ * sgn ν * h' μ ν * E μ ν))
+
+/-- A ruler table reads the same either way round. -/
+def Symm (h : Fin 4 → Fin 4 → Int) : Prop := ∀ μ ν, h μ ν = h ν μ
+
+/-- The two wave-run tables paired: Σ_ν η_ν (k·h')_ν (k·h)_ν. -/
+def khkh (k : Fin 4 → Int) (h' h : Fin 4 → Fin 4 → Int) : Int := sum4 (fun ν => sgn ν * kh k h' ν * kh k h ν)
+
+theorem pair_fieldEq (a b c d e : Int) (k : Fin 4 → Int) (h h' : Fin 4 → Fin 4 → Int) (s : Symm h') :
+    pair h' (fieldEq a b c d e k h) =
+      a * dot k k * pair h' h + 2 * b * khkh k h' h + c * khk k h' * tr h + d * dot k k * tr h' * tr h
+        + e * tr h' * khk k h := by
+  obtain ⟨h0, h1, h2, h3⟩ := sgn_values
+  have s01 := s 0 1; have s02 := s 0 2; have s03 := s 0 3
+  have s12 := s 1 2; have s13 := s 1 3; have s23 := s 2 3
+  simp only [pair, fieldEq, khkh, khk, kh, tr, dot, eta, sum4, Fin.isValue, Fin.reduceEq, ite_true, ite_false,
+    h0, h1, h2, h3]
+  rw [s01, s02, s03, s12, s13, s23]
+  grind
+
+theorem pair_comm (h h' : Fin 4 → Fin 4 → Int) : pair h h' = pair h' h := by
+  simp only [pair, sum4]; grind
+
+theorem khkh_comm (k : Fin 4 → Int) (h h' : Fin 4 → Fin 4 → Int) : khkh k h h' = khkh k h' h := by
+  simp only [khkh, sum4]; grind
+
+/-- **Reciprocity, exactly when two coefficients agree.** A field equation is reciprocal (what table h does along h'
+equals what h' does along h, for every wave and every pair of tables that read the same either way round) exactly
+when c = e. This is what it means for the equation to be the slope of one sync cost. -/
+theorem reciprocal_iff (a b c d e : Int) :
+    (∀ k h h', Symm h → Symm h' → pair h' (fieldEq a b c d e k h) = pair h (fieldEq a b c d e k h')) ↔ c = e := by
+  constructor
+  · intro H
+    let t11 : Fin 4 → Fin 4 → Int := fun i j => if i = 1 ∧ j = 1 then 1 else 0
+    let t22 : Fin 4 → Fin 4 → Int := fun i j => if i = 2 ∧ j = 2 then 1 else 0
+    have s11 : Symm t11 := by intro μ ν; simp only [t11]; grind
+    have s22 : Symm t22 := by intro μ ν; simp only [t22]; grind
+    have p := H (unit 1) t22 t11 s22 s11
+    rw [pair_fieldEq _ _ _ _ _ _ _ _ s11, pair_fieldEq _ _ _ _ _ _ _ _ s22] at p
+    have v1 : pair t11 t22 = 0 := by decide
+    have v2 : pair t22 t11 = 0 := by decide
+    have v3 : khkh (unit 1) t11 t22 = 0 := by decide
+    have v4 : khkh (unit 1) t22 t11 = 0 := by decide
+    have v5 : khk (unit 1) t11 = 1 := by decide
+    have v6 : khk (unit 1) t22 = 0 := by decide
+    have v7 : tr t11 = 1 := by decide
+    have v8 : tr t22 = 1 := by decide
+    rw [v1, v2, v3, v4, v5, v6, v7, v8] at p
+    omega
+  · rintro rfl k h h' sh sh'
+    rw [pair_fieldEq _ _ _ _ _ _ _ _ sh', pair_fieldEq _ _ _ _ _ _ _ _ sh, pair_comm h h', khkh_comm k h h']
+    grind
+
+/-- **Fair and reciprocal: the linearised Einstein equation, with energy kept for free.** Fairness ties three
+coefficients and reciprocity one more, so b = −a, c = a, d = −a and e = a: the same one equation that fairness and
+conservation gave (`conserved_iff`), now with conservation as a consequence instead of an input. -/
+theorem fair_reciprocal_iff (a b c d e : Int) :
+    ((∀ k ξ μ ν, fieldEq a b c d e k (slide k ξ) μ ν = 0) ∧
+      (∀ k h h', Symm h → Symm h' → pair h' (fieldEq a b c d e k h) = pair h (fieldEq a b c d e k h'))) ↔
+      b = -a ∧ c = a ∧ d = -a ∧ e = a := by
+  rw [fair_iff, reciprocal_iff]; omega
+
+/-- **Energy and momentum kept, derived.** For the fair and reciprocal field equation, any source T it equals has
+no divergence, for every wave and every ruler table: the source keeps its energy and momentum because the equation
+cannot be solved otherwise (the linearised Bianchi identity). -/
+theorem source_kept (a : Int) (k : Fin 4 → Int) (h T : Fin 4 → Fin 4 → Int)
+    (hE : ∀ μ ν, fieldEq a (-a) a (-a) a k h μ ν = T μ ν) (ν : Fin 4) : divergence T k ν = 0 := by
+  have hT : T = fun μ ν => fieldEq a (-a) a (-a) a k h μ ν := by funext μ ν; exact (hE μ ν).symm
+  subst hT
+  have q := divergence_fair a (-a) k h ν
+  rw [Int.neg_neg] at q
+  show divergence (fieldEq a (-a) a (-a) a k h) k ν = 0
+  rw [q]; grind
+
+/-- **Why "lose nothing" can't be the route.** A fair field equation sends a slide to the same answer as no table
+at all, though the slide is not the zero table: fairness means the equation forgets slides, so the equation itself
+can never keep every difference, which is what axiom 7c asks of a meeting's record. -/
+theorem fair_forgets_slides (a d : Int) :
+    (fun μ ν => fieldEq a (-a) a d (-d) (unit 1) (slide (unit 1) (unit 2)) μ ν) =
+      (fun μ ν => fieldEq a (-a) a d (-d) (unit 1) (fun _ _ => 0) μ ν) ∧
+      slide (unit 1) (unit 2) ≠ (fun _ _ => 0) := by
+  refine ⟨?_, ?_⟩
+  · funext μ ν
+    rw [((fair_iff a (-a) a d (-d)).mpr ⟨rfl, rfl, rfl⟩) (unit 1) (unit 2) μ ν]
+    simp [fieldEq, khk, kh, tr, sum4]
+  · intro hz
+    have := congrFun (congrFun hz 1) 2
+    revert this; decide
 
 end FairFieldEquation

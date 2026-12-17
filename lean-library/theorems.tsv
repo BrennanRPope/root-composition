@@ -4833,11 +4833,18 @@ FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.along_ei
 FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.along_eta	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.conserved_iff	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.divergence_fair	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.fair_forgets_slides	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.fair_iff	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.fair_reciprocal_iff	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.fieldEq_slide	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.gamma_one	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.gamma_one_witness	propext
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.khkh_comm	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.pair_comm	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.pair_fieldEq	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.reciprocal_iff	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.sgn_values	propext
+FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.source_kept	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.time_einstein	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_30__FairFieldEquation	FairFieldEquation.trace_einstein	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_30__SlideFairGrid	SlideFairGrid.curvature_of_slide_eq_curvature	propext, Classical.choice, Quot.sound
