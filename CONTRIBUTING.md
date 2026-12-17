@@ -221,6 +221,12 @@ of, before it counts as a result.
 6. **Lean proofs: no `sorry`, standard axioms only** (propext, Classical.choice, Quot.sound). `lean-library/build.sh`
    checks this for the core library through `Check.lean`, and the CI workflow runs it on every push and pull request,
    along with the framework checks. The Mathlib build workflow checks the mathlib edition on GitHub.
+   **No new use of choice** (Brennan, Dec 17, 2026: "I want everything in root composition to be constructive, and
+   not reliant on choice. That needs to be the new bar."): a new declaration in the core library may not reach
+   `Classical.choice`, directly or through what it uses (`by_contra`, `Classical.em`, `grind`, `omega` and core
+   lemmas about `Rat` all do today). `#check_choice_free` in `Check.lean` fails the build otherwise; older
+   declarations are on the to-do list `lean-library/tools/choice_known.txt`, which may only shrink. See
+   [docs/CHOICE-FREE.md](docs/CHOICE-FREE.md).
 7. **A labeled picture for each result.** Label the axes, the curves and the key points, so the result can be seen and
    not only read. Keep the script that makes the figure next to it.
 8. **Honest status.** Numeric checks are evidence, not proof; only the Lean library proves anything. Say which one a

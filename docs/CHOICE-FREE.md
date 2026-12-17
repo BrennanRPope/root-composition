@@ -1,0 +1,95 @@
+# No choice in Root Composition (constructive proofs)
+
+**What this is.** The rule that the library's definitions and proofs do not rest on `Classical.choice`, the check
+that holds every new declaration to it on every build, and the plan for taking choice out of the older ones. Status:
+the check is on (a ratchet: the count can only go down); the older declarations are a to-do list. Parent: the
+library's checks in [lean-library/Check.lean](../lean-library/Check.lean), beside [REAL-FREE.md](REAL-FREE.md); the
+to-do list is [lean-library/tools/choice_known.txt](../lean-library/tools/choice_known.txt). First case: the numbers
+of page [9.2.5.4.53](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_53__computable-reals/README.md),
+computable reals now, constructive reals once they are free of choice.
+
+## His words (Brennan, Dec 17, 2026)
+
+"I want everything in root composition to be constructive, and not reliant on choice. That needs to be the new
+bar." On the numbers, the same call: "maybe right now they're computable reals, but then our target, our goal is
+constructive reals", and "maybe we should go the extra mile and make them actually constructive reals."
+
+## The picture
+
+A proof by choice says "one of these exists, take it" or "it can't fail, so it holds" without ever showing which one
+or how. A constructive proof always shows its work: every step can be run. Lean's `Classical.choice` is the one axiom
+that lets a proof skip the showing; excluded middle (`Classical.em`), proof by contradiction on an open question
+(`by_contra`) and Lean's automatic provers `grind` and `omega` all lean on it. `propext` (equal statements are equal)
+and `Quot.sound` (gluing classes, as the computable reals do) are allowed: both are standard in constructive Lean
+work and neither picks anything.
+
+## What is checked
+
+`#check_choice_free` in `lean-library/Check.lean` runs in `lean-library/build.sh`, which CI runs on every push.
+
+- **Roots:** every declaration written in the core library (theorems, definitions, instances), as in the other
+  checks. Tactic code is counted apart, as in the real-free check.
+- **Walk:** each declaration is followed through everything its statement and its proof use, down to Lean's core;
+  indirect use counts.
+- **Fails on:** a declaration that reaches `Classical.choice` and is not on `tools/choice_known.txt`; and a listed
+  name that no longer reaches choice or no longer exists. So no new use can come in, and the list only shrinks.
+- **Writes:** `build/choice-uses.txt` (every declaration that still reaches choice) and `build/choice-by-page.tsv`
+  (the count by page).
+- **After removing a use:** `python3 tools/choice_known.py` takes the freed names off the list; it never adds one.
+  After renaming a listed declaration, swap the name in the list by hand.
+
+The Mathlib builds (`lean-library-mathlib/` and the topic files that import Mathlib, 57 files with 413 theorems on
+Dec 17, 2026) are outside this check: Mathlib's real numbers and most of its lemmas are classical, so those files
+cannot meet the bar while they rest on Mathlib. The topic drafts compiled by `tools/topic_lean.py` are outside it too;
+their checked versions are in the library.
+
+## The measurement (Dec 17, 2026, main at 1b200ea6)
+
+- **Whole core library:** 7125 of 10661 declarations reach choice; 3536 are free of it. Of the 7109 theorems, 6163
+  reach it and 946 do not. Of 346 pages (Lean modules), 8 are free of it entirely.
+- **By branch** (declarations reaching choice, of all): 0 trunk 934 of 1758; 1 dials 348 of 499; 2 shapes 169 of
+  261; 3 quantum 317 of 612; 4 gravity 991 of 1714; 5 fields 370 of 430; 6 famous problems 324 of 583; 7 pure math
+  1085 of 1827; 8 applied 306 of 361; 9 reviews, which holds the proof language and the numbers, 2281 of 2616.
+- **The numbers** (limits, pages 9.2.5.4.*): 1796 of 1846 declarations reach choice.
+- **Where it enters** (theorems reaching choice, which can show several routes at once):
+  - a classical step inside our own compiled proofs, mostly the ones `grind` and `by_contra` write: 5438;
+  - `grind`: 5309; `omega`: 1738;
+  - core Lean's fraction lemmas (`Rat`), which reach choice through the greatest common divisor that keeps
+    fractions in lowest terms (`Nat.gcd` is defined by well-founded recursion, whose lemmas use choice): 3064;
+  - other core `Nat`/`Int` lemmas: 953;
+  - only through core library lemmas, with no classical step of our own: 731.
+- **Real choice functions** (picking an element, not just excluded middle): three pages define something by
+  `Classical.choose`: addition, multiplication and the read-back in `Lean_0_1_1__FusedPeano`, the inverse in
+  `Lean_0_1_1__CircleRing`, and the inverse relabelling in `Lean_7_4_6__CongruenceMonoids`. These are the only
+  `noncomputable` definitions in the library.
+- **The good news:** core Lean's whole-number lemmas about `Int` (ring laws, order, cancellation) use only `propext`.
+  So fractions built as pairs of whole numbers, compared by cross-multiplying, can be free of choice without
+  rewriting arithmetic from scratch; it is lowest terms and the provers that bring choice in.
+
+## The plan, fundamental first (his order rule)
+
+1. **The ratchet** (on): no new use, count reported every build.
+2. **Sets and foundations** (branch 0.1 and 7.1.5): define fused addition and multiplication and the circle
+   inverse by construction instead of by `Classical.choose`, then the set pages. Small, and it removes the only
+   noncomputable definitions.
+3. **Choice-free fractions:** a fraction layer of whole-number pairs compared by cross-multiplying (no lowest terms
+   needed for correctness; reducing can be a speed step proved separately), proved from core's `Int` lemmas.
+   Brackets move onto it, so the computable reals stop depending on core `Rat`.
+4. **Choice-free provers:** our own ring normaliser and linear-inequality prover whose soundness is proved once
+   without choice (proof by reflection), to stand in for `grind` and `omega`; until they exist, proofs are written
+   out by hand from `Int` lemmas. This is the largest piece, and it is shared by everything after it.
+5. **The numbers:** brackets, equality and arithmetic (pages 9.2.5.4.1 to 9.2.5.4.3), the computable reals
+   (9.2.5.4.53), then exp, sin and log and the pages that build on them; when 9.2.5.4.53's cone is free of choice,
+   it is renamed to constructive reals.
+6. **Everything else,** branch by branch, fundamental first, each page's count falling to zero.
+
+## Assumptions
+
+The check sees what Lean records as used (`getUsedConstants` of each declaration's type and value). A name that
+only appears in a comment is not a dependency. Counting by declaration, not by line, is what the to-do list tracks.
+
+## Known vs new
+
+Known: constructive mathematics (Brouwer, Bishop), constructive reals (Bishop 1967; CoRN in Coq), and
+`#print axioms` in Lean, which lists the axioms a declaration rests on. New here: the same walk run over a whole
+library on every build as a list that can only shrink.

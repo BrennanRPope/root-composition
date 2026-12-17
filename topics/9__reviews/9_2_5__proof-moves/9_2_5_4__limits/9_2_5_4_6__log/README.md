@@ -33,8 +33,8 @@ Swapping y for 1/y flips the sign of z, so log (1/y) = −log y comes for free, 
 |---|---|---|
 | log | `log y hy`, `LogAll.zOf`, `LogAll.atTerm`, `LogAll.tail` | the bracket: partial sum of 2z^(2k+1)/(2k + 1) ∓ 2\|z\|(z²)ⁿ/(1 − z²), for every fraction y > 0 |
 | closing | `LogAll.pow_mul_le_one` | rⁿ · (1 + n(1 − r)) ≤ 1 for 0 ≤ r ≤ 1 (Bernoulli turned round), so (z²)ⁿ goes to 0 |
-| log 1 | `log_one_equal_zero` | log 1 = 0 as composable reals |
-| log (1/y) | `log_inv_equal_neg` | log (1/y) = −log y as composable reals, by yield equal by shared point at every step |
+| log 1 | `log_one_equal_zero` | log 1 = 0 as computable reals |
+| log (1/y) | `log_inv_equal_neg` | log (1/y) = −log y as computable reals, by yield equal by shared point at every step |
 | upper bound | `log_le_sub_one` | log y ≤ y − 1 for every y > 0, by yield upper bound of limit by every lower bracket end |
 | lower bound | `one_sub_inv_le_log` | 1 − 1/y ≤ log y for every y > 0, by yield lower bound of limit by every upper bracket end |
 | checks | `log_two_four_places`, `log_ten_four_places` | 0.6931 ≤ log 2 ≤ 0.6932 (6 terms); 2.3025 ≤ log 10 ≤ 2.3026 (34 terms) |
@@ -53,7 +53,7 @@ and 2z ≤ y − 1. The lower bound is the upper bound for 1/y turned over.
 ## Assumptions
 
 - y is a fraction with y > 0. The proofs show the brackets equal (≈ of page 9.2.5.4.3); the statements are plain
-  `=` between the composable reals of page [9.2.5.4.53](../9_2_5_4_53__composable-reals/README.md) (Dec 17, 2026).
+  `=` between the computable reals of page [9.2.5.4.53](../9_2_5_4_53__computable-reals/README.md) (Dec 17, 2026).
 - No real-number type. The four-place checks are computed exactly by the Lean kernel.
 
 ## Known vs new

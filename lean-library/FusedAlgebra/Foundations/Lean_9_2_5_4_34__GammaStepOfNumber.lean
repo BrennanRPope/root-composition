@@ -153,14 +153,14 @@ theorem pow_rise_le (S : Bracket) (hS : ofRat 0 ≤ S) {x y : Rat} (hx : 0 < x) 
 /-- e^(−t) falls across [x, y] by at least e^(−y)·(y − x). -/
 theorem exp_drop_ge {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) : add (exp (-y)) (mul (exp (-y)) (ofRat (y - x))) ≤ exp (-x) := by
   have e : exp (-x) ≈ mul (exp (-y)) (exp (y - x)) := by
-    have := ComposableReals.ComposableReal.exact (exp_add_equal_mul (-y) (y - x)); rwa [show -y + (y - x) = -x by grind] at this
+    have := BracketComputableReals.BracketComputableReal.exact (exp_add_equal_mul (-y) (y - x)); rwa [show -y + (y - x) = -x by grind] at this
   exact le_of_equal_le (id_one_add_w _ _) (equal_symm e)
     (mul_le_mul_left_of_nonneg (exp_neg_between_zero_and_two_over y (by grind)).1 (one_add_le_exp (y - x) (by grind)))
 
 /-- e^(−t) falls across [x, y] by at most e^(−x)·(y − x). -/
 theorem exp_drop_le {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) : exp (-x) ≤ add (exp (-y)) (mul (exp (-x)) (ofRat (y - x))) := by
   have e : exp (-y) ≈ mul (exp (-x)) (exp (-(y - x))) := by
-    have := ComposableReals.ComposableReal.exact (exp_add_equal_mul (-x) (-(y - x))); rwa [show -x + -(y - x) = -y by grind] at this
+    have := BracketComputableReals.BracketComputableReal.exact (exp_add_equal_mul (-x) (-(y - x))); rwa [show -x + -(y - x) = -y by grind] at this
   have h1 : sub (ofRat 1) (ofRat (y - x)) ≤ exp (-(y - x)) :=
     le_of_equal_le (equal_refl _)
       (equal_trans (expOfNumber_congr ((equal_ofRat_iff _ _).2 fun n => neg_holds (ofRat_holds _ n)))

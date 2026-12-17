@@ -23,12 +23,12 @@
   brackets of fractions in core Lean, with an explicit bound on the corner. Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_3__Equality
-import FusedAlgebra.Foundations.Lean_9_2_5_4_53__ComposableReals
+import FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketComputableReals
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Limits.SeriesProduct
 
-open Moves.Limits Moves.Limits.Bracket Moves.Limits.ComposableReals CircleOp.E
+open Moves.Limits Moves.Limits.Bracket Moves.Limits.BracketComputableReals CircleOp.E
 
 /-! ## Finite sums: swap, match, single point -/
 
@@ -367,8 +367,8 @@ theorem expSum_holds_in_exp (x : Rat) (m : Nat) : ∃ N0, ∀ N, N0 ≤ N → (e
 
 /-- **exp (a + b) = exp a · exp b** (the series product): at every step, exp (a + b)'s partial sum and the product of
     exp a's and exp b's partial sums lie in the cuts, and they differ only by the corner, which shrinks. -/
-theorem exp_add_equal_mul (a b : Rat) : (exp (a + b) : ComposableReal) = exp a * exp b := by
-  apply ComposableReal.sound
+theorem exp_add_equal_mul (a b : Rat) : (exp (a + b) : BracketComputableReal) = exp a * exp b := by
+  apply BracketComputableReal.sound
   apply yield_equal_by_close_points_at_every_step
   intro n ε hε
   have hc : 0 ≤ size a + size b := Rat.add_nonneg (size_nonneg a) (size_nonneg b)
@@ -397,9 +397,9 @@ theorem exp_add_equal_mul (a b : Rat) : (exp (a + b) : ComposableReal) = exp a *
     mul_holds (h2 M (by omega)) (h3 M (by omega)), ?_, ?_⟩ <;> grind
 
 /-- **exp x · exp (−x) = 1**: the series product with b = −a, and exp 0 = 1. -/
-theorem exp_mul_exp_neg_equal_one (x : Rat) : (exp x : ComposableReal) * exp (-x) = 1 := by
+theorem exp_mul_exp_neg_equal_one (x : Rat) : (exp x : BracketComputableReal) * exp (-x) = 1 := by
   rw [← exp_add_equal_mul, show x + -x = 0 by grind]
-  exact ComposableReal.sound exp_zero_equal_one
+  exact BracketComputableReal.sound exp_zero_equal_one
 
 /-! ## Products of things inside a window
 

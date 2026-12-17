@@ -124,6 +124,84 @@ elab "#check_real_free" : command => do
 #check_real_free
 
 /-
+  Choice-free ratchet (Brennan, Dec 17, 2026: "I want everything in root composition to be constructive, and not
+  reliant on choice. That needs to be the new bar."). Every declaration written in this library is followed through
+  everything it uses, directly or through the lemmas it calls, down to Lean's own core. A declaration that reaches
+  `Classical.choice` (through the axiom itself, excluded middle `Classical.em`, a proof by contradiction, `grind`,
+  `omega`, or a core lemma that uses one of these) must be on `tools/choice_known.txt`, the to-do list, which can
+  only shrink: a declaration not on it that reaches choice fails the build, and a name on it that no longer reaches
+  choice (or no longer exists) fails too, so the list stays current. `propext` and `Quot.sound` are allowed. Tactic
+  code is counted apart, as in the real-free check. The current list is written to build/choice-uses.txt and a count by page to build/choice-by-page.tsv. See
+  docs/CHOICE-FREE.md.
+-/
+elab "#check_choice_free" : command => do
+  let env ← getEnv
+  let metaPrefixes : List Name := [`Lean.Expr, `Lean.Syntax, `Lean.TSyntax, `Lean.Meta, `Lean.Elab, `Lean.Core,
+    `Lean.Macro, `Lean.MacroM, `Lean.ParserDescr, `Lean.TrailingParserDescr, `Lean.Parser, `IO, `EIO, `BaseIO]
+  let isMetaCode (ci : ConstantInfo) : Bool :=
+    ci.type.getUsedConstants.any (fun c => metaPrefixes.any (fun p => p.isPrefixOf c))
+  -- which constants reach Classical.choice, worked out once for everything (iterative, so deep chains are fine)
+  let mut dep : Std.HashMap Name Bool := {}
+  let mut roots : Array Name := #[]
+  let mut modOf : Std.HashMap Name Name := {}
+  let mut tacticCode : Nat := 0
+  for h : i in [0:env.header.moduleNames.size] do
+    let mod := env.header.moduleNames[i]
+    unless (`FusedAlgebra).isPrefixOf mod do continue
+    for n in env.header.moduleData[i]!.constNames do
+      if n.isInternalDetail then continue
+      let some ci := env.find? n | continue
+      let some _ ← liftCoreM (findDeclarationRanges? n) | continue
+      if isMetaCode ci then tacticCode := tacticCode + 1; continue
+      roots := roots.push n
+      modOf := modOf.insert n mod
+  for root in roots do
+    if dep.contains root then continue
+    let mut stack : Array (Name × Bool) := #[(root, false)]
+    while h : stack.size > 0 do
+      let (n, done) := stack.back
+      stack := stack.pop
+      if done then
+        let mut r := n == ``Classical.choice
+        if let some ci := env.find? n then
+          for c in ci.getUsedConstantsAsSet do
+            if dep.getD c false then r := true; break
+        dep := dep.insert n r
+      else
+        if dep.contains n then continue
+        dep := dep.insert n false
+        stack := stack.push (n, true)
+        if let some ci := env.find? n then
+          for c in ci.getUsedConstantsAsSet do
+            unless dep.contains c do stack := stack.push (c, false)
+  let uses := (roots.filter (dep.getD · false)).map toString |>.qsort (· < ·)
+  IO.FS.createDirAll "build"
+  IO.FS.writeFile "build/choice-uses.txt" (String.join (uses.toList.map (· ++ "\n")))
+  -- by page: module, declarations reaching choice, declarations in all
+  let mut byMod : Std.HashMap Name (Nat × Nat) := {}
+  for n in roots do
+    let m := modOf.getD n .anonymous
+    let (u, t) := byMod.getD m (0, 0)
+    byMod := byMod.insert m (if dep.getD n false then u + 1 else u, t + 1)
+  let pageRows := (byMod.toList.map fun (m, (u, t)) => s!"{m}\t{u}\t{t}").toArray.qsort (· < ·)
+  IO.FS.writeFile "build/choice-by-page.tsv"
+    ("module\tuses_choice\tdeclarations\n" ++ String.join (pageRows.toList.map (· ++ "\n")))
+  let knownList : List String :=
+    (← IO.FS.readFile "tools/choice_known.txt").splitOn "\n"
+      |>.map (fun l => String.ofList (l.toList.filter (fun c => !c.isWhitespace))) |>.filter (fun l => !l.isEmpty && !l.startsWith "#")
+  let known : Std.HashSet String := Std.HashSet.ofList knownList
+  let useSet : Std.HashSet String := Std.HashSet.ofList uses.toList
+  let newUses := uses.filter (fun n => !known.contains n)
+  let stale := knownList.filter (fun n => !useSet.contains n)
+  unless newUses.isEmpty do
+    throwError m!"{newUses.size} declarations reach Classical.choice and are not on tools/choice_known.txt (prove them without choice, see docs/CHOICE-FREE.md; the list may only shrink): {newUses.toList.take 50}"
+  unless stale.isEmpty do
+    throwError m!"tools/choice_known.txt lists {stale.length} names that no longer reach Classical.choice or no longer exist (take them off with python3 tools/choice_known.py from the repo root; after a rename, swap the name): {stale.take 50}"
+  logInfo m!"Choice: {uses.size} of {roots.size} declarations still reach Classical.choice, all on the known list; {roots.size - uses.size} are free of it ({tacticCode} pieces of tactic code counted apart)."
+
+#check_choice_free
+
+/-
   Identical statements (Brennan, Dec 14, 2026: "I don't want to have two different ways to prove the same thing";
   turned on Dec 17, 2026: "Turn them on"). Lists every group of theorems whose statements are exactly the same
   term, as a warning only: it fails nothing and deletes nothing (deletes wait for his yes). The full list goes to

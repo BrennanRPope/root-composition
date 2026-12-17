@@ -237,7 +237,7 @@ theorem inv_pow_mul_pow (S : Bracket) {c : Rat} (hc : 0 < c) (hc' : 0 < c⁻¹) 
     mul (powOfNumber c⁻¹ hc' S) (powOfNumber c hc S) ≈ ofRat 1 := by
   have e : powOfNumber c⁻¹ hc' S ≈ powOfNumber c hc (neg S) := by
     unfold powOfNumber
-    refine expOfNumber_congr (equal_trans (mul_congr (equal_refl S) (ComposableReals.ComposableReal.exact (log_inv_equal_neg c hc))) ?_)
+    refine expOfNumber_congr (equal_trans (mul_congr (equal_refl S) (BracketComputableReals.BracketComputableReal.exact (log_inv_equal_neg c hc))) ?_)
     bracket_ring
   exact equal_trans (mul_congr e (equal_refl _)) (pow_neg_mul_pow S hc)
 
@@ -249,7 +249,7 @@ theorem col_height_identity {t w : Rat} (ht : 0 < t) (hw : 0 < w) (hc : 0 < 1 + 
   have e1 := powOfNumber_mul_base (add A B) hc ht hct
   have ee : exp (-((1 + w) * t)) ≈ mul (exp (-t)) (exp (-(t * w))) := by
     have e : -((1 + w) * t) = -t + -(t * w) := by grind
-    rw [e]; exact ComposableReals.ComposableReal.exact (exp_add_equal_mul _ _)
+    rw [e]; exact BracketComputableReals.BracketComputableReal.exact (exp_add_equal_mul _ _)
   have q : w⁻¹ * (1 + w) * ((1 + w) * t)⁻¹ = (t * w)⁻¹ := by
     have i1 : (1 + w) * (1 + w)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
     have i2 : t * t⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)

@@ -191,7 +191,7 @@ theorem add_sub_equal (X Y : Bracket) : add X (sub Y X) ≈ Y :=
 
 /-- e^(log 1) = 1. -/
 theorem exp_log_one : expOfNumber (log 1 (by decide)) ≈ ofRat 1 :=
-  equal_trans (expOfNumber_congr (ComposableReals.ComposableReal.exact log_one_equal_zero)) expOfNumber_zero_equal_one
+  equal_trans (expOfNumber_congr (BracketComputableReals.BracketComputableReal.exact log_one_equal_zero)) expOfNumber_zero_equal_one
 
 /-! ## The telescope on [1, y] -/
 
