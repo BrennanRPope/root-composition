@@ -1,6 +1,5 @@
 # Dec 17, 2026 (Brennan: "secret information in game theory"). Checks with exact fractions, then draws bluffing_two_dials.png.
 """Hidden information in betting games, read through a ∘ₖ b = a + b + k·ab (exact fractions)."""
-import io
 from fractions import Fraction as F
 from itertools import product
 circ = lambda a, b, k: a + b + k * a * b
@@ -25,10 +24,8 @@ print("all checks pass")
 
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from PIL import Image
-def save_small(fig, path, **kw):
-    buf = io.BytesIO(); fig.savefig(buf, format="png", **kw)
-    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 fig, ax = plt.subplots(1, 2, figsize=(11, 4.2))
 n = range(0, 5)
 ax[0].semilogy(n, [3**i for i in n], "o-", color="tab:red", label="pot size (dial 2: slope 1 + 2f = 3)")

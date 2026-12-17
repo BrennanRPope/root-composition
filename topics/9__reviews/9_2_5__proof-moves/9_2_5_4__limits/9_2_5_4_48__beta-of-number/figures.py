@@ -8,19 +8,14 @@ The printout compares the area with Γ(a)Γ(b)/Γ(a + b) (what stage 6c will pro
 [0, 1] form x^(a-1)(1-x)^(b-1) at a, b ≥ 1, where it has no spike.
 Run from this folder: python3 figures.py
 """
-import io
 import math
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from PIL import Image
 
 
-def save_small(fig, path, **kw):
-    """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", **kw)
-    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 
 
 def h(w, a, b):

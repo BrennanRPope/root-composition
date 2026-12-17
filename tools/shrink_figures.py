@@ -10,7 +10,8 @@ A figure whose colours would visibly change (a smooth rainbow shading, such as a
 bands) is kept in full colour and listed in tools/figures_full_colour.txt with the hash of its bytes.
 
     python3 tools/shrink_figures.py            # shrink new or full-colour figures, files and pictures baked into pages
-    python3 tools/shrink_figures.py --check    # fail if a figure is full colour and not on the keep list (CI runs this)
+    python3 tools/shrink_figures.py --check    # fail if a figure is full colour and not on the keep list (CI runs this),
+                                               # or a script carries its own copy of the 256-colour saver
 
 The check reads only each PNG's header, so it is quick. After making figures, run the script once and commit
 what it changes; a folder with a SHA256SUMS needs it regenerated for the files that changed.
@@ -115,8 +116,18 @@ def main():
             print(f"full-colour figure not on tools/figures_full_colour.txt: {b}")
         for b in big:
             print(f"SVG over {MAX_SVG / 1e6:.0f} MB, save it as a PNG instead: {b}")
+        # One saver for every figure script (Brennan, Dec 17, 2026: "anytime we see an inconsistency or an
+        # opportunity for centralization, I want to take it"): a script imports tools/figure_save.py.
+        own = ["tools/figure_save.py", "tools/shrink_figures.py"]
+        copies = [str(p.relative_to(ROOT)) for p in tracked("*.py")
+                  if str(p.relative_to(ROOT)) not in own and "quantize(256)" in p.read_text(encoding="utf-8", errors="replace")]
+        for c in copies:
+            print(f"own copy of the 256-colour saver, import save_small from tools/figure_save.py instead: {c}")
         if bad or big:
             print("Run python3 tools/shrink_figures.py and commit what it changes.")
+        if copies:
+            print("The import is two lines; tools/figure_save.py's docstring and CONTRIBUTING.md step 4 have them.")
+        if bad or big or copies:
             sys.exit(1)
         print(f"All {len(pngs)} figures and the pictures in {len(pages)} pages are small or on the keep list.")
         return

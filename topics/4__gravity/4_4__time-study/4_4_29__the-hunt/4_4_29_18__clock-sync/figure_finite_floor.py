@@ -2,18 +2,13 @@
 1. a finite world where a pair can always be added: the energy can only take finitely many values, so pairs are free;
 2. a world with room for N pairs: a cheapest state exists for either sign (the empty one or the packed one);
 3. growing the room: the cheapest energy keeps one floor for every size only when a pair costs at least zero."""
-import io
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from PIL import Image
 
 
-def save_small(fig, path, **kw):
-    """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", **kw)
-    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 
 
 fig, ax = plt.subplots(1, 3, figsize=(13, 4.2))

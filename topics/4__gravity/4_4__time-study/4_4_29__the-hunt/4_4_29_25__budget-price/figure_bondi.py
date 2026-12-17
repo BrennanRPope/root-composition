@@ -5,21 +5,16 @@ r*E*(1 + g). The loop returns E unchanged only when r*(1 + g) = 1 (cycle_closes_
 loops that don't close, (r(1 + g))^n (laps_eq), against the one that does. Saved as a 256-colour palette PNG (the
 repo's figure rule). Run: python3 figure_bondi.py
 """
-import io
 import os
 from fractions import Fraction
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch
-from PIL import Image
 
 
-def save_small(fig, path, **kw):
-    """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", **kw)
-    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 
 
 here = os.path.dirname(os.path.abspath(__file__))

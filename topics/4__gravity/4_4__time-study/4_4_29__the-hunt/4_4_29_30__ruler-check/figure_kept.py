@@ -6,19 +6,14 @@ momentum then follows for every source (source_kept) instead of being put in. Ri
 A fair equation sends a slide and the empty table to the same answer (fair_forgets_slides), so the equation itself
 can't keep every difference. Saved as a 256-colour palette PNG (the repo's figure rule). Run: python3 figure_kept.py
 """
-import io
 import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from PIL import Image
 
 
-def save_small(fig, path, **kw):
-    """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", **kw)
-    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 
 
 here = os.path.dirname(os.path.abspath(__file__))

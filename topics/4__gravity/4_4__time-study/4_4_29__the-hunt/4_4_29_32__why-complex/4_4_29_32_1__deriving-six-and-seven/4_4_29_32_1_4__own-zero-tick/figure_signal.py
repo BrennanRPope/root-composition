@@ -5,19 +5,14 @@ After one tick of the pull, a straight-line pull gives the two the same total, s
 8 against 2, so the far reading's choice is seen here (cubic_pull_signals). Saved as a 256-colour palette PNG (the
 repo's figure rule). Run: python3 figure_signal.py
 """
-import io
 import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from PIL import Image
 
 
-def save_small(fig, path, **kw):
-    """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", **kw)
-    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 
 
 here = os.path.dirname(os.path.abspath(__file__))

@@ -1,14 +1,9 @@
 """Figure for 4.4.29.32.1.4 round 2: a cubic pull passes the wall; a built pull at strength 1 rides it; strength 2 blows up."""
 import numpy as np
-import io
-from PIL import Image
 
 
-def save_small(fig, path, **kw):
-    """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", **kw)
-    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 
 
 import matplotlib

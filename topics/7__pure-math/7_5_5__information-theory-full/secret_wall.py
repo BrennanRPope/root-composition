@@ -3,7 +3,6 @@
 Checks: the slope view turns a ∘ₖ b into multiplication mod p; the wall a = −1/k absorbs every key; every other
 message is spread evenly; the leak over all p messages is the binary entropy of 1/p. Draws secret_wall.png.
 """
-import io
 from collections import Counter
 from math import log2
 
@@ -32,16 +31,11 @@ try:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from PIL import Image
+    import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+    from figure_save import save_small
 except ImportError:
     print("figure skipped (matplotlib or Pillow missing)")
 else:
-    def save_small(fig, path, **kw):
-        """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
-        buf = io.BytesIO()
-        fig.savefig(buf, format="png", **kw)
-        Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
-
     fig, ax = plt.subplots(1, 3, figsize=(13, 4.2))
     T = [[op(a, b) for b in range(p)] for a in range(p)]
     ax[0].imshow(T, cmap="viridis")

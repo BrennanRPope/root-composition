@@ -4,23 +4,19 @@ Colour key: green = the regular monoid (origin on a whole number) and the dials 
 origin between whole numbers, and the dials that split many ways with one length, red = how far splitting can
 stretch, grey = numbers outside the monoid.
 """
-import io, os
+import os
 from fractions import Fraction
 from math import gcd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from PIL import Image
 
 GREEN, ORANGE, RED, GREY = "#2e7d32", "#ef6c00", "#c62828", "#9e9e9e"
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(os.path.join(HERE, "figures"), exist_ok=True)
 
-def save_small(fig, path, **kw):
-    """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", **kw)
-    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 
 # Figure 1: the congruence monoids mod 6 and mod 10, each with the origin of its dial marked.
 fig, axes = plt.subplots(2, 1, figsize=(9.5, 5.2))
