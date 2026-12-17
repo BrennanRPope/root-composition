@@ -1,10 +1,11 @@
-worst over 24 s in [0.05, 1000] at a = p; must stay under 1
-  p =   1.5: total 1.119 at s = 3.71  (flat leg 0.703)
-  p =     2: total 1.003 at s = 2.41  (flat leg 0.328)
-  p =   2.5: total 0.833 at s = 2.41  (flat leg 0.237)
-  p =     3: total 0.698 at s = 2.41  (flat leg 0.176)
-  p =     4: total 0.514 at s = 2.41  (flat leg 0.107)
-  p =     8: total 0.251 at s = 3.71  (flat leg 0.018)
-  p =    20: total 0.084 at s = 5.70  (flat leg 0.000)
+worst over 31 s in [0.05, 1000] (24 spread out, 7 more in [2, 8]) at a = p; must stay under 1
+  p =  1.33: total 0.998 at s = 4.00  (flat leg 0.789)
+  p =   1.5: total 0.946 at s = 4.00  (flat leg 0.721)
+  p =     2: total 0.747 at s = 3.00  (flat leg 0.398)
+  p =   2.5: total 0.547 at s = 3.00  (flat leg 0.267)
+  p =     3: total 0.428 at s = 3.00  (flat leg 0.187)
+  p =     4: total 0.299 at s = 2.41  (flat leg 0.102)
+  p =     8: total 0.132 at s = 2.41  (flat leg 0.029)
+  p =    20: total 0.044 at s = 4.00  (flat leg 0.002)
 outward part of the velocity on the four walls, largest (must be <= 0): [-2e-06, -0.0, -1e-06, -2e-05]
 outward/inward legs and the forward wedge: 360 traced paths, 0 exceptions
