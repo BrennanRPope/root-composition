@@ -1,5 +1,6 @@
 """Figures 53-55 for N3, composition count.  Reads composition_check.json (run composition_check.py first)."""
-import json, math
+import io, json, math
+from PIL import Image
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -10,6 +11,13 @@ D = json.load(open("composition_check.json"))
 R = D["results"]
 BLUE, RED, GREY, ORANGE, GREEN = "#2b6cb0", "#c53030", "#888888", "#dd6b20", "#2f855a"
 plt.rcParams.update({"font.size": 10})
+
+
+def save_small(fig, path, **kw):
+    """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", **kw)
+    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
 
 
 def traj_panel(ax, key, p, title):
@@ -63,7 +71,7 @@ ax.set_title("D. The break: measured (dots), two-part picture (lines), a = p dot
 ax.set_xlim(25, 440)
 fig.suptitle("Figure 53. Zeros of G_a as the composition count a crosses p", fontsize=12)
 fig.tight_layout()
-fig.savefig("figures/fig53-lee-yang-composition-zeros.png", dpi=130)
+save_small(fig, "figures/fig53-lee-yang-composition-zeros.png", dpi=130)
 plt.close(fig)
 
 # ---------------------------------------------------------------- figure 32
@@ -107,7 +115,7 @@ ax.set_title("C. p = 3 at the centre term's scale (dashed −6a): a = 4 still\nr
 ax.legend(fontsize=8)
 fig.suptitle("Figure 54. Why the cutoff is a = p: each composition is one averaging", fontsize=12)
 fig.tight_layout()
-fig.savefig("figures/fig54-lee-yang-composition-mechanism.png", dpi=130)
+save_small(fig, "figures/fig54-lee-yang-composition-mechanism.png", dpi=130)
 plt.close(fig)
 
 # ---------------------------------------------------------------- figure 33
@@ -155,6 +163,6 @@ ax.set_title("C. Lee–Yang: the edge a = p is a slope,\nnot a stair at whole a 
 ax.legend(fontsize=8, loc="upper left")
 fig.suptitle("Figure 55. Composition steps against doubling steps", fontsize=12)
 fig.tight_layout()
-fig.savefig("figures/fig55-lee-yang-composition-vs-doubling.png", dpi=130)
+save_small(fig, "figures/fig55-lee-yang-composition-vs-doubling.png", dpi=130)
 plt.close(fig)
 print("figures 53-55 written")

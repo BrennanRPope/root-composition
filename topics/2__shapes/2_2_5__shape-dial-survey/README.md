@@ -2648,8 +2648,7 @@ at a = p: each composition lowers the rim's wave by one power of s, while the ce
 composition, stays at s^−(p+1), so the wave loses exactly when a passes p. That picture predicts where the first zero leaves
 the line to within 0.08. But the edge is a smooth slope in a, not a whole number of steps; it is Erdélyi's endpoint
 expansion read one step at a time (a reframing); no single composition keeps zeros real on its own (Pólya–Schur); and it
-doesn't touch the open near zone. **Cayley–Dickson doubling is not a composition step at any k**, so that parallel is an
-analogy, not a lead.
+doesn't touch the open near zone. All of this is checked numerically only: it locates the cutoff, it doesn't prove it.
 
 #### How the test went
 
@@ -2676,13 +2675,8 @@ analogy, not a lead.
    (a − p) ln R = ln(p^a Γ(a + 1)) − ln(a Γ(p + 1) |sin(πp/2)|), within 0.08 at p = 1.25, 1.5, 1.75, 2.5 and 3 for R = 50,
    100 and 150 (Q4, figure 53D). One whole composition past the edge breaks most of the zeros at once: at p = 1.5, a = 1 has
    0 of 31 off the line and a = 2 has 30 of 30 (Q5).
-5. **Cayley–Dickson.** Each doubling makes a new product, and the operation rides on every level through the lift
-   1 + k(x ∘ y) = (1 + kx)(1 + ky), at every k (Q6). To be a composition step, doubling would have to be ∘_k applied to two
-   copies of a level. Done side by side, that always gives the split doubling (an element squaring to +1, values that
-   compose onto the wall), never ℂ, at every k tried (1, 2, −1/2, 5/3). The losses come at fixed whole steps: order at ℂ,
-   commuting at ℍ, grouping at 𝕆, alternativity and multiplying sizes at 𝕊 ((e₁ + e₁₀)(e₄ − e₁₅) = 0). And the Lee–Yang
-   composites are powers of one element, which group and commute at every level, so those losses can't reach them. The one
-   shared shape is that both ladders are closed downward (fewer steps keep what more steps keep), which is generic.
+5. **Cayley–Dickson: an analogy only.** Composing two copies of a level gives the split numbers, never the next doubling,
+   so the ladder toward the octonions isn't a composition count (Q6, figure 55B).
 6. **Polish.** Newton on the series moves no off-line zero by more than 1e−8, and the series matches scipy quadrature
    to 9e−16 (Q7).
 
@@ -2712,9 +2706,8 @@ edge.
   doesn't. That answers this page's open question ("does composition explain the a ≤ p cutoff?") as: it explains *where*
   the cutoff is, through the kink of order p meeting the count; it doesn't prove the holding side, because the step alone
   keeps nothing real and the near zone is untouched. Label: **adapted** (known asymptotics, read through the operation's
-  composition). Worth keeping as a bound: composition alone can't carry Lee–Yang.
-- **Cayley–Dickson as composition: analogy only.** Doubling builds the level the operation runs on; composing copies of a
-  level gives the split numbers, not the next level. Not a lead.
+  composition). Worth keeping as a bound: composition alone can't carry Lee–Yang. Proving the holding side is future
+  work, taken up in the sections below.
 
 #### Assumptions
 
