@@ -114,10 +114,50 @@ Perinotti 2011), so it is a framework assumption rather than one tuned to make k
 be unproven here. Taking it off the flag list would take a reason, from the operation, that a record and its cells
 share one turning sense; C82's shared quarter turn is the closest thing the repo has.
 
+## Third step: where the count of a record comes from
+
+**The journey.** Both steps so far took one thing as given: a d-state cell's record has d + n·d(d − 1)/2 parts, the
+count of a self-adjoint d-by-d value with n fraction parts per entry. Brennan's "Not yet" (Dec 17) on adding
+*nothing hidden* as an axiom set this step: try to get that count from the operation first. Read slowly, the count
+makes three separate claims:
+
+1. **Pairs only.** A record has one entry for each state and one for each pair of states, and none for sets of three
+   or more.
+2. **Backwards is the mirror.** Reading a pair (j, i) is reading (i, j) backwards, which is conjugation.
+3. **A state's own entry is its own mirror,** so it keeps only the mirror-fixed part: one part.
+
+**The result (Lean, core, integers only, built Dec 17).** The third claim is now a theorem: a complex or quaternion
+value equal to its mirror has no imaginary parts (`EIPi.complex_mirror_fixed_iff`, `quaternion_mirror_fixed_iff`).
+The second is the conjugation the repo already has. For the first, the test was to let a record also carry n₃ parts
+for each set of three states and ask local reading to choose. One argument covers every whole n₂ and n₃: the pair
+fits its cells' reads at every size exactly when (n₂, n₃) is (0, 0), (2, 0) or (6, 6), counts d, d² and d³
+(`EIPi.local_reading_with_triples_iff`, `triples_count_is_cube`). Cells of sizes 2 and 2, and 2 and 3, already force
+n₂·(n₂ − 2)·(n₂ − 6) = 0.
+
+<p align="center"><img src="physics-without-tuning/which_records_read_locally.png" width="100%" alt="Left: bars for a 2-state cell with a 3-state cell, joint count against products of the cells' counts, for tallies (fits), real (hides), complex (fits), quaternion (no room) and a record with entries for triples (fits, 216 parts). Right: dots showing a record with one entry per state, plus one per pair, plus one per set of three, counts d, d squared and d cubed"></p>
+
+*Left: who reads locally, for a 2-state cell beside a 3-state cell. Right: the three records local reading allows.
+Redraw with `python3 docs/physics-without-tuning/which_records_read_locally.py`.*
+
+**The miss, kept.** Local reading doesn't force pairs only. A record with six parts for every set of three states
+reads locally just as well as the complex one; its count is d³. This is known from the other side: Hardy (2001) found
+that local reading allows counts N^r and picked r = 2 with a separate "simplicity" axiom, and pairs only is Sorkin's
+(1994) condition of no third-order interference. So claim 1 is not derived, and the count of a record still rests on
+it.
+
+**What claim 1 could become.** The operation joins two things at a time. If an entry in a record is one meeting, and a
+meeting is of two, a record has entries for single states and for pairs and none for triples. That reading would
+stand where Hardy's simplicity axiom stands, and it comes from the operation's shape, not from a target. It is a
+reading, not a theorem: it would need a proof that a meeting of three always splits into meetings of two in the
+record, which the operation's grouping suggests but doesn't yet give. If it held, claims 1 to 3 together would give
+the count, and local reading would then pick tallies or complex values on its own, real values included out.
+
 ## Assumptions
 
 - The count of fraction coordinates of a self-adjoint d-by-d value is taken as the size of a cell's record; that
-  records are self-adjoint values is the standard reading of states (known), not derived here.
+  records are self-adjoint values is the standard reading of states (known), not derived here. The third step splits
+  it into three claims: the mirror-fixed diagonal is proved, the mirror is the repo's conjugation, and pairs only
+  (no entries for sets of three) stays an assumption.
 - "Products of local reads" spanning at most K_A·K_B directions, and the joint record needing exactly that many for
   local reading, is the linear-algebra step of local tomography (Hardy 2001), argued, not in Lean.
 - Every principle in the "could rest on" column is a candidate, untested unless the row says otherwise. Results from
@@ -133,6 +173,9 @@ share one turning sense; C82's shared quarter turn is the closest thing the repo
   form in print, but it is a short calculation and may well be known.
 - Reframing: splitting local reading into its two halves by the sign of n·(2 − n), with each half's job among the
   axioms. The witness that 7b is not reached (conjugation) is the repo's own, from Dec 8.
+- Known: local reading allows counts N^r (Hardy 2001), and pairs only is no third-order interference (Sorkin 1994).
+  Reframing: the exact list (0, 0), (2, 0), (6, 6) for entries up to sets of three, in one core Lean argument.
+- New, unsure: reading pairs only as "a meeting is of two", in place of Hardy's simplicity axiom.
 - New, unsure: reading 7c as local reading's *nothing lost* half, and adding the *nothing hidden* half as an axiom.
 
 ## Proposed axiom change, for Brennan's yes (not made)

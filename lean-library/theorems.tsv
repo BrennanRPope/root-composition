@@ -3703,6 +3703,7 @@ FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.G_lift_hom	propext, Classical.choice, 
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.circK_assoc	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.circK_zero	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.complex_counts	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.complex_mirror_fixed_iff	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.complex_reads_exact	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.counts_circ	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.dial_is_direction	propext, Classical.choice, Quot.sound
@@ -3717,12 +3718,16 @@ FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.local_reading_exact_iff	propext, Class
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.local_reading_gap	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.local_reading_hides_iff	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.local_reading_lacks_room_iff	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.local_reading_with_triples_iff	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.positive_times_sign	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.q_lifts_to_i	
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.quaternion_lacks_room	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.quaternion_mirror_fixed_iff	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.real_hides_record	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.sixCount_pairs_only	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.size_factor_pos	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.tally_reads_exact	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.triples_count_is_cube	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.two_quarter_turns	
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.two_quaterbits	
 FusedAlgebra.Topics.Lean_3_1_5__EIPi	EIPi.two_qubits	

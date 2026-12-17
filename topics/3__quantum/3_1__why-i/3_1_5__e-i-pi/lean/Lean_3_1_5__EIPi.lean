@@ -19,6 +19,11 @@
      only for n = 0 and n = 2, positive only for n = 1 (real: a hidden record) and negative from
      n = 3 on (quaternion is n = 4: no room for the local reads). Known (Wootters 1990; Hardy 2001; Masanes and Müller 2011);
      the one-line identity in n is our packaging. Page: docs/PHYSICS-WITHOUT-TUNING.md.
+  6. where the count comes from (added Dec 17, 2026): if a record may also carry n₃ parts for each set
+     of three states, local reading at every size leaves exactly three records, counts d, d² and d³
+     (`local_reading_with_triples_iff`). So local reading alone does not rule out entries for triples;
+     "pairs only" is a separate reading (Sorkin 1994, no third-order interference). A value that is its
+     own mirror (conjugate) has one part, for complex and quaternion values alike.
 -/
 namespace EIPi
 
@@ -204,5 +209,51 @@ the local reads can't all sit in it (36 against 28 for two cells, `two_quaterbit
 theorem quaternion_lacks_room (x y : Int) (hx : 2 ≤ x) (hy : 2 ≤ y) :
     2 * twiceCount 4 (x * y) < twiceCount 4 x * twiceCount 4 y :=
   (local_reading_lacks_room_iff 4 x y (by decide) hx hy).2 (by decide)
+
+/-! ## 6. Where the count comes from: singles, pairs, and no triples (Dec 17, 2026) -/
+
+/-- Six times the parameter count of a d-state cell whose record has one tally for each state, n₂ parts for each
+pair of states and n₃ parts for each set of three: 6d + 3n₂·d(d − 1) + n₃·d(d − 1)(d − 2). With n₃ = 0 this is three
+times `twiceCount`. -/
+def sixCount (n₂ n₃ d : Int) : Int := 6 * d + 3 * n₂ * d * (d - 1) + n₃ * d * (d - 1) * (d - 2)
+
+/-- With no entries for sets of three, the count is the pairs-only count of section 5. -/
+theorem sixCount_pairs_only (n d : Int) : sixCount n 0 d = 3 * twiceCount n d := by
+  unfold sixCount twiceCount; grind
+
+/-- **Local reading allows exactly three records when sets of three may carry parts.** For whole numbers n₂ and n₃,
+the pair fits its cells' reads at every size exactly when (n₂, n₃) is (0, 0) (tallies, count d), (2, 0) (complex,
+count d²) or (6, 6) (count d³, with entries for every set of three). One argument: the cells of sizes 2 and 2, and 2
+and 3, already force n₂·(n₂ − 2)·(n₂ − 6) = 0. -/
+theorem local_reading_with_triples_iff (n₂ n₃ : Int) :
+    (∀ x y : Int, 6 * sixCount n₂ n₃ (x * y) = sixCount n₂ n₃ x * sixCount n₂ n₃ y) ↔
+      (n₂ = 0 ∧ n₃ = 0) ∨ (n₂ = 2 ∧ n₃ = 0) ∨ (n₂ = 6 ∧ n₃ = 6) := by
+  constructor
+  · intro h
+    have h22 := h 2 2
+    have h23 := h 2 3
+    unfold sixCount at h22 h23
+    have e1 : 4 * n₃ = n₂ * n₂ - 2 * n₂ := by grind
+    have e2 : n₂ * ((n₂ - 2) * (n₂ - 6)) = 0 := by grind
+    rcases Int.mul_eq_zero.mp e2 with z | z
+    · subst z; left; constructor <;> grind
+    · rcases Int.mul_eq_zero.mp z with z | z
+      · right; left; constructor <;> grind
+      · right; right; constructor <;> grind
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) x y <;> unfold sixCount <;> grind
+
+/-- The record with entries for sets of three has the cube count: 6 + 3·6·(d² − d) + 6·(d − 1)(d − 2)·d = 6d³. -/
+theorem triples_count_is_cube (d : Int) : sixCount 6 6 d = 6 * (d * d * d) := by
+  unfold sixCount; grind
+
+/-- A complex value read backwards is its conjugate; a value that is its own mirror has one part: it is a plain
+number. -/
+theorem complex_mirror_fixed_iff (z : Int × Int) : (z.1, -z.2) = z ↔ z.2 = 0 := by
+  rcases z with ⟨a, b⟩; simp only [Prod.mk.injEq]; constructor <;> intro h <;> grind
+
+/-- The same for quaternions: a quaternion that is its own mirror (conjugate) has one part. -/
+theorem quaternion_mirror_fixed_iff (q : Int × Int × Int × Int) :
+    (q.1, -q.2.1, -q.2.2.1, -q.2.2.2) = q ↔ q.2.1 = 0 ∧ q.2.2.1 = 0 ∧ q.2.2.2 = 0 := by
+  rcases q with ⟨a, b, c, d⟩; simp only [Prod.mk.injEq]; constructor <;> intro h <;> grind
 
 end EIPi
