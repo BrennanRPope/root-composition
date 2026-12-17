@@ -1,0 +1,8 @@
+random graphs: 400; min D = -5.8775e-39 (must be >= 0); max I3 over 80 = 9.1835e-41 (must be <= 0); identity I3 = -h*D holds
+K12b graph, q=2: I3 = -0.00015346  (MMI needs <= 0)
+K12b graph, q=3: I3 = 3.25114e-5  (MMI needs <= 0)
+PASS D >= 0 on 400 random networks
+PASS I3 <= 0 on 80 random networks
+PASS 2-state K12b keeps monogamy
+PASS 3-state Potts K12b breaks it
+4/4 pass

@@ -4846,6 +4846,46 @@ FusedAlgebra.Topics.Lean_4_4_30__AppendOnly	AppendOnly.readBack_is_write	propext
 FusedAlgebra.Topics.Lean_4_4_30__AppendOnly	AppendOnly.readBack_write	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_30__AppendOnly	AppendOnly.wall_forgets	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_30__AppendOnly	AppendOnly.write_readBack	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.Q_cons	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.Q_nil	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.Q_zero_exps	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.W_cons	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.W_minus_eq	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.W_nil	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.W_plus_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.alpha_eq_coords	propext
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.check_double_edge	
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.dot_eq_coord_sum	propext
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.foldl_add_map	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.griffiths_first_inequality	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.griffiths_sum_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.lsum_add	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.lsum_congr	
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.lsum_map	propext
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.lsum_mul_left	propext
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.lsum_mul_right	propext
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.moment4_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.moment_eq_moment4	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.moment_nonneg_all_exponents	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.mono_bump	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.neg_one_pow_cases	propext
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.neg_two_pow	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.ones_mem_signs	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.pin_dot	propext
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.pin_minus_is_flipped	propext
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.pin_plus_is_oddFrame	propext
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.pinned_terminals	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.prodBelow_congr	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.prodBelow_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.prodBelow_one	propext
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.signs_quad	propext
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.sumConfigs_add	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.sumConfigs_congr	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.sumConfigs_mul_left	propext
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.sumConfigs_vprod	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.two_pow_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.vprod_bumpAt	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths	FuzzyGriffiths.zero_pow_cases	propext
 FusedAlgebra.Topics.Lean_4_5_4__FuzzyFrame	FuzzyFrame.flip_copy4	
 FusedAlgebra.Topics.Lean_4_5_4__FuzzyFrame	FuzzyFrame.last_is_neg_v4	
 FusedAlgebra.Topics.Lean_4_5_4__FuzzyFrame	FuzzyFrame.moments_nonneg	

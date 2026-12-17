@@ -60,7 +60,7 @@ Each would be unblocked once one claim it uses is proved. Proving that one first
 - **C81** waits on **C80**: Of Lovelock's conditions, the axioms give a metric with one time direction, locality, fairness to turning frames (no shared clock forces loop turns) and to renaming cells; smoothness and second order hold far above the cell; 4D follows from complex values (C82); fairness to sliding points holds exactly at first order on any grid, and fully only as the grid refines.
 - **C131** waits on **C130**: Tables of 5 and 6 parts exist inside the split octonions (grouping two at a time, not fully, with a flat multiplying size and zero divisors) and 7 parts has none; the operation's unit shell closes into a sphere only in 1, 2, 4 and 8 parts, the Hopf reading loses a frame's own zero of turn, and lowering k loses no dimension: gaining and losing dimensions hold in form, not derived.
 
-## 3. Open pages: 272 pages with a named gap
+## 3. Open pages: 273 pages with a named gap
 
 Each page marked O on the [tree](TREE.md) says what is missing near its top. Anyone may pick one up.
 
@@ -164,7 +164,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 
 </details>
 
-<details><summary>Branch 4: 135 open pages</summary>
+<details><summary>Branch 4: 136 open pages</summary>
 
 - [4.2.3](../topics/4__gravity/4_2_3__curved-space/README.md) Curved space from the theory: counting and the river
 - [4.2.4](../topics/4__gravity/4_2_4__gravity-from-theory/README.md) Gravity from the theory: frame dragging and the inverse-square law (Nov 25, 2026)
@@ -297,6 +297,7 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 - [4.5.1.3](../topics/4__gravity/4_5_1__bridges-study/4_5_1_3__helix-from-operation/README.md) Deriving the Kerr helix from the axioms (on the d dial)
 - [4.5.2](../topics/4__gravity/4_5_2__physics-bridges/README.md) Bridges between Root Composition Theory and the major physics theories
 - [4.5.4](../topics/4__gravity/4_5_4__holographic-entropy-cube/README.md) Free exploration: spacetime is the entanglement pattern that passes a hypercube test
+- [4.5.4.1](../topics/4__gravity/4_5_4__holographic-entropy-cube/4_5_4_1__fuzzy-monogamy/README.md) Fuzzy monogamy: a soft minimal cut still obeys monogamy of mutual information (Dec 17, 2026)
 - [4.5.5](../topics/4__gravity/4_5_5__spin-networks/README.md) Penrose's spin networks: from angles to distances
 - [4.5.5.1](../topics/4__gravity/4_5_5__spin-networks/4_5_5_1__one-dial/README.md) Why only one complex dial?
 - [4.6.1](../topics/4__gravity/4_6_1__warp-bubble/README.md) Warp bubbles, wormholes and artificial gravity through the circle operation (Nov 25–26, 2026)

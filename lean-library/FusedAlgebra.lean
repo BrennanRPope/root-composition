@@ -231,6 +231,7 @@ import FusedAlgebra.Topics.Lean_2_1_3__Hypersphere
 import FusedAlgebra.Topics.Lean_4_5_4__HoloGluing
 import FusedAlgebra.Topics.Lean_4_5_4__HoloGluingField
 import FusedAlgebra.Topics.Lean_4_5_4__FuzzyFrame
+import FusedAlgebra.Topics.Lean_4_5_4_1__FuzzyGriffiths
 import FusedAlgebra.Topics.Lean_9_3_3__FreshLook
 import FusedAlgebra.Topics.Lean_3_4_2_1__CutIndependence
 import FusedAlgebra.Topics.Lean_6_3__YangMillsGap

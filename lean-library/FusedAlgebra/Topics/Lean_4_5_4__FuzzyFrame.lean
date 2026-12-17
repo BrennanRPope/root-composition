@@ -11,8 +11,9 @@
        on S' a moment only depends on the exponents' parities and on
        whether a single coordinate is used, so this is the whole content).
   The analytic step, Griffiths' first inequality for single-site measures
-  with nonnegative moments, is a standard theorem (Ginibre 1970) and is
-  not formalized here.
+  with nonnegative moments (Ginibre 1970), is proved for this site, with
+  the moments for every exponent, in `Lean_4_5_4_1__FuzzyGriffiths.lean`
+  (page 4.5.4.1, Dec 17, 2026).
 -/
 
 namespace FuzzyFrame

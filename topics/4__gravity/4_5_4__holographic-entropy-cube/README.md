@@ -419,7 +419,12 @@ into inverses before `grind`, and `FuzzyFrame.moments_nonneg` uses `decide +kern
 
 **Which steps can't be formalized in this library.** The Ryu–Takayanagi formula (a physical assumption), the
 hyperbolic-geometry part of the shadow lemma (core Lean has no hyperbolic plane, logarithms or exponentials), and
-Griffiths' first inequality for general graphs (a real but sizeable formalization; Mathlib would make it feasible).
+the power series of exp used to expand the Boltzmann weights.
+
+**Dec 17 update.** Griffiths' first inequality is no longer cited. For this four-copy site it is now proved in core
+Lean over the integers, on any multigraph and with the four terminals pinned, and the moments are proved for every
+exponent, not only up to 3: see round 1, [4.5.4.1 Fuzzy monogamy](4_5_4_1__fuzzy-monogamy/README.md), and
+`lean-library/FusedAlgebra/Topics/Lean_4_5_4_1__FuzzyGriffiths.lean`. The exp series is the one step left outside Lean.
 
 ## Already known vs new here (third pass)
 
@@ -439,4 +444,5 @@ Griffiths' first inequality for general graphs (a real but sizeable formalizatio
 
 1. Try the same four-copy idea on the cyclic five-party rule (it needs a 2⁵-copy frame; whether one with the right
    parity structure exists is the question).
-2. Write the fuzzy-monogamy theorem as a short note (nothing goes out without your yes).
+2. Write the fuzzy-monogamy theorem as a short note (nothing goes out without your yes). Dec 17: written up as
+   [4.5.4.1](4_5_4_1__fuzzy-monogamy/README.md), with the proof checked line by line and the Griffiths step in Lean.
