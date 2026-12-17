@@ -64,6 +64,43 @@ applies to the limit. Solutions follow too, to second order in the cell size in 
 for the grid's limit at every order. Nothing here needs an axiom change. What is left open, for a later round: the
 convergence theorem for spacetime (one time direction), and whether the axioms keep cells from flattening.
 
+## The one fair field equation (Dec 17, 2026)
+
+> Brennan, Dec 17, 2026: "Let's fix the physics models so they don't use axioms chosen so known physics comes out",
+> then "Keep pushing on all open threads". The ledger on [PHYSICS-WITHOUT-TUNING.md](../../../../../docs/PHYSICS-WITHOUT-TUNING.md)
+> listed γ = 1 as half done: the section above proves that loop turns are fair to sliding the points, but not that
+> fairness picks them. The Fierz–Pauli uniqueness that would close it was cited, not proved.
+
+**Result. Two plain rules pick the field equation, and γ = 1 follows, proved in core Lean with whole numbers. A
+field equation with two derivatives, linear in the ruler table, has five coefficients. Being fair to sliding the
+points ties three of them; keeping energy and momentum ties one more; one overall scale is left, and that equation is
+the linearised Einstein equation. For any still mass, every solution of it stretches space across a wave exactly as
+much as it slows clocks.**
+
+![Left: five coefficient boxes a to e; fairness to sliding points ties b, c and e, leaving two; keeping energy and
+momentum ties d, leaving one, the linearised Einstein equation. Right: in the Lean witness solution the clock's slowing
+and the two rulers across the wave stretch by the same amount, γ = 1](figures/rc3_fair_equation.png)
+
+**1. The miss that set this up.** The first try was to ask fairness alone to pick the equation. It doesn't. A slide
+leaves three leftovers in the general equation, with coefficients a + b, b + c and d + e
+([`FairFieldEquation.fieldEq_slide`](../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_30__FairFieldEquation.lean)), so fairness ties b = −a, c = a and e = −d and nothing more
+(`fair_iff`). Two coefficients stay free: the curvature part and a pure trace part.
+
+**2. The second rule.** A source that keeps its energy and momentum has no divergence, so its field equation must have
+none for every ruler table. A fair equation's divergence is (a + d)·k_ν·(k²·tr h − khk) (`divergence_fair`), which
+vanishes for every table exactly when d = −a (`conserved_iff`). One scale is left. Fierz and Pauli (1939) found the
+same uniqueness for the cost; this is its field-equation form.
+
+**3. γ = 1.** For a still mass (energy density only) and any wave that doesn't change in time, the time-time equation,
+the trace and the equation read along a direction n across the wave together give h_nn = |n|²·h₀₀ for every solution
+(`gamma_one`), and solutions exist (`gamma_one_witness`, the clock slowed by 1 and each ruler stretched by 1). That is
+space stretching as much as clocks slow, γ = 1, the light-bending factor, with no constant chosen to match it.
+
+**What it means.** C69's γ = 1 no longer leans on a cited uniqueness at first order: it rests on fairness to sliding
+points, which the section above proves on any grid, plus energy and momentum kept, which is a plain principle and not a
+tuned one. What stays assumed: that the five terms are the whole list (Fierz and Pauli), and that a still mass is a
+source in the time-time entry only. This changes no axiom and no core result.
+
 ## The journey
 
 **1. Where 4.4.29.21 stopped.** The whole-frame sync page found the stretch at first order: sync a whole frame (a clock and three rulers), use the cheapest cost that doesn't charge for relabelling, and the cost is Fierz–Pauli's, which makes space stretch as much as clocks slow (γ = 1). Fierz–Pauli is the lowest-order piece. It says nothing about U², which is where the spin check found the miss. The axioms page already noted where the next order might come from: "frame sync's own self-coupling past first order (Deser's completion gives general relativity instead)". This page does that check.
@@ -98,6 +135,9 @@ We also checked the shortcut, keeping the exponential clock but giving the ruler
 
 - Axioms 2 and 3 widened to frames, with the working assumption 4.4.29.21 lists: the sync cost charges nothing for relabelling. Here it is taken at every order, not only the lowest.
 - Lovelock's conditions: the cost is local in the frames, has at most two derivatives, and lives in four dimensions. Higher-derivative costs would add terms that matter only at much higher curvature.
+- Dec 17 section: a field equation with two derivatives, linear in the ruler table, with constant coefficients, is
+  a sum of the five Fierz–Pauli terms (assumed, the standard list); a still mass is a source in the time-time entry
+  only; the source keeps energy and momentum. Proved one wave at a time, with whole-number directions.
 - Empty space outside the hole, no cosmological constant (it is far too small to matter here).
 - The ringing of a Kerr hole is Kerr's by definition; the comparison with GW250114 uses the published δ values.
 - Checked symbolically and numerically. On a finite grid (Dec 15): the first-order fairness is proved in Lean for any
@@ -115,6 +155,9 @@ We also checked the shortcut, keeping the exponential clock but giving the ruler
   converges, cells don't (Cheeger, Müller and Schrader 1984); Regge solutions converge to second order in tested cases
   (Brewin and Gentle 2001). **Ours:** the Lean proof on any commuting grid, and sorting C80 into an exact first-order
   part and a limit under axiom 2a.
+- **Known (Dec 17 section):** the uniqueness of the linear field equation (Fierz and Pauli 1939; Feynman, Lectures on
+  Gravitation; Weinberg 1972) and γ = 1 in linearised general relativity. **Ours:** the core-Lean whole-number proof,
+  and the miss that fairness alone leaves two coefficients, so conservation is the second rule needed.
 - Row C80 in [CLAIMS.md](../../../../../docs/CLAIMS.md).
 
 ## Checks
@@ -123,6 +166,8 @@ We also checked the shortcut, keeping the exponential clock but giving the ruler
 `python3 tools/run_checks.py topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_30__ruler-check/checks_grid.py`
 (a few seconds) runs the finite-grid checks G1 to G3 into `checks_grid_output.txt`; `python3 figure_grid.py` redraws
 `figures/rc2_grid.png`.
+The Dec 17 section is the Lean file `FairFieldEquation` (built with the library); `python3 figure_fair.py` redraws
+`figures/rc3_fair_equation.png`.
 
 ## Sources
 
