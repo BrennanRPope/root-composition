@@ -519,3 +519,7 @@ K517	Unique factorisation in the whole-number dial holds exactly at k ≤ 2	1
 K518	Fermat quotient composes on dial p	1		
 K519	The whole-number dial is addition mod k	1		
 K520	Glued restriction gives back the original, and totals split by level sets	1		
+K521	Verlet keeps the step	1		
+K522	Newton's second law, unit mass: the pull is the second step	1		
+K523	Verlet is fair to frames	1		
+K524	Verlet has no time direction	1		

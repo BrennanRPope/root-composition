@@ -3,7 +3,12 @@
   ====================================================================
 
   Companion: topics/6__big-problems/6_2_9__granularity-dial/6_2_9_3__particles-on-dial/6_2_9_3_1__with-momentum/
-  6_2_9_3_1_1__two-entries/README.md and its checks.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no imports.
+  6_2_9_3_1_1__two-entries/README.md and its checks.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`.
+
+  One proof per fact (Brennan, Dec 14, 2026: "I don't want to have two different ways to prove the same thing"):
+  `verlet_undoes`, `verlet_free_steady` and `second_difference_is_pull` keep their names and statements here, and are
+  now read on dial 0 off the proofs in moves on page 9.2.5.6 (`Moves.Motion.tick_reverses`,
+  `Moves.Motion.pull_is_second_step`).
 
   Axiom 5 (flagged) says each point's next entry is written from its last x entries, with x = 2 used so far and a
   memory dial μ. This file asks whether "no time direction" (a run read backwards obeys the same rule; C35 makes time
@@ -42,6 +47,8 @@
      tick passes; a three- or four-entry tick passes only if it ignores every entry past the second. So a frame's tick
      that is a two-part turn (axiom 6's kind) reads two entries, and the speed-up rule is no turn of any plane.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_6__Motion
+
 open Lean.Grind
 namespace TwoEntries
 
@@ -88,7 +95,11 @@ def momentum {R : Type} [CommRing R] (μ : R) (F : R → R) (a b : R) : R := a +
 
 /-- With μ = 1 (the Verlet step, no loss) it undoes itself for every pull F. -/
 theorem verlet_undoes {R : Type} [CommRing R] (F : R → R) (a b : R) : momentum 1 F a (momentum 1 F a b) = b := by
-  unfold momentum; grind
+  -- read on dial 0, where the momentum rule is the tick and −y undoes y; then the tick has no time direction (9.2.5.6)
+  have e : ∀ y, momentum 1 F a y = Moves.Motion.tick 0 a (-y) (F a) := by
+    intro y; rw [Moves.Motion.tick_dial_zero]; unfold momentum; grind
+  rw [e, e]
+  exact Moves.Motion.tick_reverses (Moves.Motion.undo_dial_zero b) (Moves.Motion.undo_dial_zero _)
 
 /-- And no other memory dial does, once there is any pull at all. -/
 theorem undoing_forces_no_loss {R : Type} [CommRing R] (hdom : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (μ : R) (F : R → R)
@@ -156,11 +167,19 @@ theorem steady_forces_no_loss (μ : Int) (h : ∀ r m : Int, momentum μ (fun _ 
 
 /-- With no loss and no pull, every run is a steady clock: each step repeats the last change. -/
 theorem verlet_free_steady (a b : Int) : momentum 1 (fun _ => 0) a b - a = a - b := by
-  simp only [momentum]; grind
+  -- the pull is the second step (9.2.5.6), with no pull, read on dial 0
+  have h := Moves.Motion.pull_is_second_step (p := 0)
+    (Moves.Motion.tick_is_pulled (y := a) (f := 0) (Moves.Motion.undo_dial_zero b)) (Moves.Motion.undo_dial_zero a)
+  simp only [Moves.Motion.tick_dial_zero, CircleOp.circK_weight_zero] at h
+  simp only [momentum]; omega
 
 /-- With no loss, whatever departs from a steady clock is the pull: the second difference is F. -/
 theorem second_difference_is_pull (F : Int → Int) (a b : Int) : momentum 1 F a b - 2 * a + b = F a := by
-  simp only [momentum]; grind
+  -- the pull is the second step (9.2.5.6), read on dial 0
+  have h := Moves.Motion.pull_is_second_step
+    (Moves.Motion.tick_is_pulled (y := a) (f := F a) (Moves.Motion.undo_dial_zero b)) (Moves.Motion.undo_dial_zero a)
+  simp only [Moves.Motion.tick_dial_zero, CircleOp.circK_weight_zero] at h
+  simp only [momentum]; omega
 
 /-- A three-entry linear rule that keeps every steady clock also runs the geometric run 1, c, c², c³, … -/
 theorem three_steady_geometric (a b c : Int)

@@ -1723,6 +1723,21 @@ FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers	Moves.yield_product_keeps_si
 FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers	Moves.yield_product_keeps_sign_above_zero_power	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers	Moves.yield_product_monotone_in_one_input	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers	Moves.yield_weak_bound_from_strict_bound	
+FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.cancel_right_of_undo	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.position_compose	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.position_succ	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.position_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.pull_is_second_step	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.pulled_in_steady_frame	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.run_with_no_pull_is_steady	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.steady_run_is_pulled_by_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.tick_dial_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.tick_is_pulled	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.tick_reverses	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.undo_dial_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.undo_run_undoes	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.view_as_affine_map_position	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.wpow_compose	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.aside_drops_size	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.aside_keeps_product	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.aside_keeps_ray	propext, Classical.choice, Quot.sound
