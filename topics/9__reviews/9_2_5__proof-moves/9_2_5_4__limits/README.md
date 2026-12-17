@@ -150,6 +150,10 @@ the facts about e are stated about the number itself.
 - **B(a, b)·Γ(a + b) = Γ(a)·Γ(b), done Dec 17, 2026** on [9.2.5.4.50](9_2_5_4_50__beta-times-gamma/README.md):
   rows of one surface are pieces of Γ(a), columns pieces of Γ(a + b), pinned between pieces and whole numbers and
   pushed out to the quarter-plane through products of shell steps (stage 6c, part 2, finishing rung 6).
+- **Watson's lemma with its error, done Dec 17, 2026** on [9.2.5.4.51](9_2_5_4_51__watson-error/README.md):
+  a curve held within K·t^(λ+N−1)·e^(−xt) of its first N power terms has its area out to infinity held within
+  K·x^(−(λ+N))·Γ(λ+N) of their Γ sum, for every x above 0 (candidate **yield area to infinity within dominating
+  area to infinity**; rung 7).
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions
