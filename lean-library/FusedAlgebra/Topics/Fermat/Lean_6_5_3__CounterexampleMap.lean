@@ -155,7 +155,7 @@ theorem disc_two_part (a m c : Int) {v p : Nat} (h8 : 8 ≤ 2 * p * v) :
 /-- C2. For a prime p ≥ 5 and v ≥ 1, p never divides 2pv − 8: the exponent of 2 in the
     minimal discriminant is never a multiple of p, so the mod-p representation stays ramified
     at 2 and the level cannot drop below 2. (The odd primes all drop: FreyPieces 3g.) -/
-theorem two_exponent_not_multiple {p v : Nat} (hp : IsPrime p) (h5 : 5 ≤ p) (hv : 1 ≤ v) :
+theorem two_exponent_not_multiple {p v : Nat} (hp : IsPrime p) (h5 : 5 ≤ p) :
     ¬ (p : Int) ∣ 2 * (p : Int) * v - 8 := by
   intro h
   have hpv : (p : Int) ∣ 2 * (p : Int) * v := ⟨2 * v, by grind⟩

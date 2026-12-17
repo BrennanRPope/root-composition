@@ -5,7 +5,7 @@
 ## What this is
 
 The second hole of proof golf: Fermat's little theorem, aᵖ ≡ a (mod p) for a prime p, rewritten in as few moves as
-we can and drawn on the helix. The repo already proved it on the p-cube (`CircleOp.Cube.fermat`, page 7.3.1); that
+we can and drawn on the helix. The repo already proved it on the p-cube (`CircleOp.Cube.fermat`, page 7.3.1; since Dec 17, 2026 the moves proof `Moves.ProofGolf.Fermat.little_fermat` is the one kept, one proof per fact); that
 proof stays as it is, and this page puts the moves version beside it. Status: working. Parent:
 [9.2.5.3 Proof golf](../README.md) (hole one, infinitely many primes). Lean:
 [`Lean_9_2_5_3_1__GolfFermat.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_1__GolfFermat.lean),
@@ -36,7 +36,7 @@ For a prime p and every a:
 1. **climb** (existing move): compose a with itself p times on dial 1. Its stretch is (1 + a)ᵖ (`yield_affine_map_of_composition_power_equal_iterated_affine_map`,
    `stretch_climb`), so (1 + a)ᵖ is one more than the climb.
 2. **yield equal composition power and power mod prime** (new candidate): the climb is aᵖ, mod p. This is the p-cube keeping only its end
-   corners (`frobenius_by_turn`), read through the climb.
+   corners (`frobenius_by_turn` until Dec 17, 2026; now the cube's own `CircleOp.Cube.frobenius`), read through the climb.
 3. **walk up the ones**: a + 1 is a turned by 1 on dial 0. Each step, (1 + a)ᵖ ≡ 1 + aᵖ ≡ 1 + a, the last by the
    walk so far. (Plain induction; it starts at 0ᵖ = 0.)
 
@@ -64,6 +64,11 @@ it as height without turn.
 | the cube fact | `frobenius_by_turn` | 9 | `frobenius` | 18 |
 | p divides the middle layers | `yield_prime_divides_binomial_coefficient` (the turn move) | 1 | `prime_dvd_middle` | 5 |
 | **total** | | **19** | | **34** |
+
+One proof per fact (Brennan, Dec 17, 2026): the table is kept as the record of the comparison, but the library now
+holds one proof of each line. Fermat's little theorem is proved only by the moves version, `little_fermat` (the cube's
+`fermat` was removed); the cube fact is proved only by the cube's `frobenius`, which page 7.3.1 needs first, so
+`frobenius_by_turn` was removed and the moves proof calls `frobenius`.
 
 Lines are the proof lines under each statement, comments and blank lines left out. The binomial theorem, the
 absorption identity k·C(n,k) = n·C(n−1,k−1) and the coprimality lemma underneath are shared and not counted on either
@@ -111,7 +116,7 @@ zero uses, and only "if we feel like it's strong enough").
   SQL reading: a recursive query run p times returns, mod p, what `POWER(x, p)` returns. Uses: 1 (this proof).
 - **yield prime divides binomial coefficient** (`yield_prime_divides_binomial_coefficient`; first named yield groups of p, renamed on Brennan's review, Dec 11, 2026): if k·N = p·M with p prime and 0 < k < p, then p divides N. Turn reading:
   a count that comes out the same for each of p alike axes splits into p equal groups. SQL reading: `GROUP BY` the
-  marked axis gives p groups of the same size. Uses: 2 (`frobenius_by_turn`; Wilson, hole three).
+  marked axis gives p groups of the same size. Uses: 1 (Wilson, hole three; it was 2 while `frobenius_by_turn` stood).
 
 The least move from hole one was not needed here, so it stays at 1 use.
 

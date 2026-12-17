@@ -94,9 +94,7 @@ theorem sq_diff_is_xor {x y : Rat} (hx : IsInd x) (hy : IsInd y) :
     (x - y) * (x - y) = circK (-2) x y := by
   unfold IsInd at *; unfold circK; grind
 
-/-- De Morgan: "not (A or B)" = "not A and not B"; complement x ↦ 1 − x turns ◯[−1] into ×. -/
-theorem de_morgan (x y : Rat) : 1 - circK (-1) x y = (1 - x) * (1 - y) := by
-  unfold circK; grind
+-- `de_morgan` (De Morgan): same statement as `InfoFused.survival`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The complement conjugates OR into AND: 1 − ((1−x) ◯[−1] (1−y)) = x·y. -/
 theorem de_morgan_and (x y : Rat) : 1 - circK (-1) (1 - x) (1 - y) = x * y := by

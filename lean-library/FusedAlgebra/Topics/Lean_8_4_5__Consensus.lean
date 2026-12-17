@@ -20,6 +20,7 @@
   LIBRARY NOTE: in the shared library the circle operation, the circle operation with dial k and the weighted power (circK, wpow) come from FusedAlgebra.Lean_0_1__Base; the local copies were removed.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Topics.Lean_7_5_4__InformationTheory
 
 namespace ConsensusFused
 
@@ -28,17 +29,12 @@ open CircleOp
 
 /-! ## 0. The algebra -/
 
-/-- k = −1 is "at least one of two independent events". -/
-theorem either (a b : Rat) : circK (-1) a b = 1 - (1 - a) * (1 - b) := circK_either a b
+-- `either` (k = −1 is "at least one of two independent events"): same statement as `InfoFused.union_rule`, kept there (one proof per fact, Dec 17, 2026).
 
-/-- The circle power climbs the cube: 1 + k·(a ◯[k] … ◯[k] a) = (1 + k·a)^n. -/
-theorem mpow_lift (k a : Rat) (n : Nat) : 1 + k * wpow k a n = pw (1 + k * a) n := by
-  induction n with
-  | zero => simp only [wpow, pw]; grind
-  | succ n ih => rw [wpow, circK_lift, ih, pw]
+-- `mpow_lift` (The circle power climbs the cube): same statement as `InfoFused.climb`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem mpow_lift1 (a : Rat) (n : Nat) : 1 + wpow 1 a n = pw (1 + a) n := by
-  have h := mpow_lift 1 a n
+  have h := InfoFused.climb 1 a n
   simp only [Rat.one_mul] at h; exact h
 
 /-! ## 1. Proof of work: depth is a circle power, 1/2 is the identity
@@ -142,13 +138,7 @@ theorem linear_keeps : (1/5 : Rat) < 4/5 := by decide +kernel
 
 /-! ## 6. Slashing and long-range attacks: k = −1 powers -/
 
-/-- m independent watchers each catching a double vote with chance d:
-    caught = d ◯[−1] d ◯[−1] … = 1 − (1 − d)^m.  Same for the share of an old
-    validator set that has left after t epochs at churn c. -/
-theorem caught (d : Rat) (m : Nat) : wpow (-1) d m = 1 - pw (1 - d) m := by
-  have h := mpow_lift (-1) d m
-  have e : (1 : Rat) + -1 * d = 1 - d := by grind
-  rw [e] at h; grind
+-- `caught` (m independent watchers each catching a double vote with chance d): same statement as `InfoFused.series_system`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## 7. Verifiable delay functions: doubling up the cube
 

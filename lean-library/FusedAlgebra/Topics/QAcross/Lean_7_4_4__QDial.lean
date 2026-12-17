@@ -124,12 +124,7 @@ theorem qnum_at_neg_one (n : Nat) :
     · rw [e, qnum_succ, h1]; decide
     · rw [e, qnum_succ, qnum_succ, h1]; decide
 
-/-- The parity law is ◯ at k = −2: on {0, 1} it is "exclusive or".
-    Same truth table as StatFused.xor_table, which is over Rat; this one is over Int. -/
-theorem parity_xor :
-    circK (-2 : Int) 0 0 = 0 ∧ circK (-2 : Int) 0 1 = 1 ∧
-    circK (-2 : Int) 1 0 = 1 ∧ circK (-2 : Int) 1 1 = 0 := by
-  unfold circK; decide
+-- `parity_xor` (The parity law is ◯ at k = −2): same statement as `YangMillsGap.parity_dial_xor`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The failure union at k = −1 on {0, 1} is "or".
     Same truth table as StatFused.or_table, which is over Rat; this one is over Int. -/

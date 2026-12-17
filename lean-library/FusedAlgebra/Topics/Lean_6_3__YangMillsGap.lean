@@ -21,6 +21,7 @@
      in any ring: the order gap is k² times the commutator (non-abelian links).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 
 namespace YangMillsGap
 open CircleOp
@@ -54,35 +55,15 @@ end CommRingPart
 section NonCommutative
 variable {R : Type} [Lean.Grind.Ring R]
 
-/-- 7. Non-abelian links: the order gap of the lifts is k² times the commutator.
-    Stated for an arbitrary (possibly non-commutative) ring via `Lean.Grind.Ring`.
-    (Compiled Nov 26: the products are expanded by hand before `grind`, which
-    does not normalize non-commutative products.) -/
-theorem lift_order_gap (k A B : R) (hk : ∀ X : R, k * X = X * k) :
-    (1 + k * A) * (1 + k * B) - (1 + k * B) * (1 + k * A) = k * k * (A * B - B * A) := by
-  have hA : k * A * (k * B) = k * k * (A * B) := by
-    rw [Lean.Grind.Semiring.mul_assoc, ← Lean.Grind.Semiring.mul_assoc A, ← hk A,
-      Lean.Grind.Semiring.mul_assoc, Lean.Grind.Semiring.mul_assoc]
-  have hB : k * B * (k * A) = k * k * (B * A) := by
-    rw [Lean.Grind.Semiring.mul_assoc, ← Lean.Grind.Semiring.mul_assoc B, ← hk B,
-      Lean.Grind.Semiring.mul_assoc, Lean.Grind.Semiring.mul_assoc]
-  simp only [Lean.Grind.Semiring.left_distrib, Lean.Grind.Semiring.right_distrib,
-    Lean.Grind.Semiring.mul_one, Lean.Grind.Semiring.one_mul, hA, hB]
-  grind
+-- `lift_order_gap` (7): same statement as `CircleOp.TwistCost.lift_order_gap_sq`, kept there (one proof per fact, Dec 17, 2026).
 end NonCommutative
 
-/-- Squares are nonnegative over Rat (same proof as DialPointProcesses.sq_nonneg'). -/
-theorem rat_sq_nonneg (s : Rat) : 0 ≤ s * s := by
-  rcases (@Rat.le_total 0 s) with h | h
-  · exact Rat.mul_nonneg h h
-  · have h1 : 0 ≤ -s := by grind
-    have := Rat.mul_nonneg h1 h1
-    grind
+-- `rat_sq_nonneg` (Squares are nonnegative over Rat (same proof as Moves.Missing.sq_nonneg)): same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- 1'. Over the rationals: d > 0 and Δ < 0 force v(x) > 0 for every x (no wall, circle class). -/
 theorem circle_class_no_wall (k d x : Rat) (hd : 0 < d) (hD : k * k - 4 * d < 0) :
     0 < 1 + k * x + d * x * x := by
-  have sq := rat_sq_nonneg (2 * d * x + k)
+  have sq := Moves.Missing.sq_nonneg (2 * d * x + k)
   have key : 4 * d * (1 + k * x + d * x * x) = (2 * d * x + k) * (2 * d * x + k) - (k * k - 4 * d) := by
     grind
   have pos : 0 < 4 * d * (1 + k * x + d * x * x) := by grind

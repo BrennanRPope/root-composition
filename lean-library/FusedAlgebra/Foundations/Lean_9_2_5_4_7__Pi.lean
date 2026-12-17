@@ -17,14 +17,7 @@ open Bracket PiCircle Moves.ProofGolf.Alternating
 
 namespace PiNumber
 
-theorem pow_le_one' {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) : ∀ n : Nat, x ^ n ≤ 1
-  | 0 => by simp <;> grind
-  | n + 1 => by
-    have ih := pow_le_one' h0 h1 n
-    have hp : 0 ≤ x ^ n := yield_product_keeps_sign_above_zero_power .weak h0
-    rw [view_as_power_with_one_factor_split_off]
-    have := yield_product_monotone_in_one_input .weak .second h1 hp
-    grind
+-- `pow_le_one'`: same statement as `Moves.Limits.pow_le_one_of_le_one`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Gregory's k-th term times 2k + 1 is x^(2k+1), at most 1 for 0 ≤ x ≤ 1. -/
 theorem gt_mul_le_one {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) (k : Nat) :
@@ -34,7 +27,7 @@ theorem gt_mul_le_one {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) (k : Nat) :
     have : (0 : Rat) < ((2 * k + 1 : Nat) : Rat) := by exact_mod_cast (by omega : 0 < 2 * k + 1)
     grind
   rw [Rat.div_mul_cancel hd]
-  exact pow_le_one' h0 h1 _
+  exact Moves.Limits.pow_le_one_of_le_one h0 h1 _
 
 /-- One more term of Gregory's sum at an even count adds the term itself. -/
 theorem greg_even_succ (x : Rat) (N : Nat) : greg x (2 * N + 1) = greg x (2 * N) + gt x (2 * N) := by

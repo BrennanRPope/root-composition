@@ -1,4 +1,5 @@
 import FusedAlgebra.Topics.Lean_0_9__FractionCore
+import FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse
 
 /-
   0.9.2 Continued fractions: exact numbers you can compare and stream
@@ -61,8 +62,7 @@ theorem shift_bumps (a : Int) (r : List Int) : cfv (a + 1) r = 1 + cfv a r := by
 theorem dial_reads_one (k a b : Rat) : k * opk k a b = opk 1 (k * a) (k * b) := by
   unfold opk; grind
 
-theorem inv_pos (x : Rat) (hx : 0 < x) : 0 < 1 / x := by
-  rw [Rat.lt_div_iff hx]; grind
+-- `inv_pos`: same statement as `CircleOp.OsgoodInverse.one_div_pos`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem inv_lt_one (x : Rat) (hx : 1 < x) : 1 / x < 1 := by
   rw [Rat.div_lt_iff (by grind)]; grind
@@ -85,7 +85,7 @@ theorem tail_gt_one : ∀ (t : Int) (r : List Int), good (t :: r) → 1 < cfv t 
     simp only [good] at h
     have h1 := tail_gt_one s r h.2
     have : ((1 : Int) : Rat) ≤ (t : Rat) := Rat.intCast_le_intCast.mpr h.1
-    have := inv_pos _ (by grind : (0 : Rat) < cfv s r)
+    have := CircleOp.OsgoodInverse.one_div_pos _ (by grind : (0 : Rat) < cfv s r)
     simp only [cfv]; grind
 
 theorem below_next (a : Int) (r : List Int) (h : good r) : cfv a r < a + 1 := by
@@ -99,7 +99,7 @@ theorem at_least (a : Int) (r : List Int) (h : good r) : (a : Rat) ≤ cfv a r :
   cases r with
   | nil => simp [cfv]
   | cons t r =>
-    have := inv_pos _ (by have := tail_gt_one t r h; grind : (0 : Rat) < cfv t r)
+    have := CircleOp.OsgoodInverse.one_div_pos _ (by have := tail_gt_one t r h; grind : (0 : Rat) < cfv t r)
     simp only [cfv]; grind
 
 /-- The first term decides when the first terms differ. -/
@@ -125,7 +125,7 @@ theorem good_tail (t : Int) (r : List Int) (h : good (t :: r)) : good r := by
   | cons s r => exact h.2
 
 theorem gap_pos (t : Int) (r : List Int) (h : good (t :: r)) : 0 < 1 / cfv t r :=
-  inv_pos _ (by have := tail_gt_one t r h; grind)
+  CircleOp.OsgoodInverse.one_div_pos _ (by have := tail_gt_one t r h; grind)
 
 /-- The term rule. The first terms decide when they differ; when they agree, the number with the larger tail is the
     smaller, and an empty tail counts as infinite. Repeated down the expansion, this is the rule "the first differing

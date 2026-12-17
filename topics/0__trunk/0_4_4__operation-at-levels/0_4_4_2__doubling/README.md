@@ -127,7 +127,7 @@ without a light cone. Whether that has a physical reading is open; nothing here 
 
 - The Lean theorems hold over any commutative ring R (fractions included); the witnesses use whole numbers.
 - `se_zero_divisor_imaginary` concludes (real part)·|v|² = 0; over fractions |v|² is a sum of squares, zero only for
-  v = 0. That last step is stated, not proved here (it is `FractionCore.sq_nonneg` sixteen times).
+  v = 0. That last step is stated, not proved here (it is `Moves.Missing.sq_nonneg` sixteen times).
 - Checked only, not proved: the two-at-a-time loss identity, the Jordan identity on sedenions, the Hermitian 3×3 and
   4×4 tables, the least-stretch picture (floats, picture only).
 - Artin's theorem is cited, not proved here.

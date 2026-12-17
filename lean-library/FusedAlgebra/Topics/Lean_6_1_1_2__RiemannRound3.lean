@@ -32,8 +32,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 /-- Vieta: a pair of roots is the fused point (s, p) = (a + b, a·b). -/
 theorem fused_pair (a b z : R) : (z - a) * (z - b) = z * z - (a + b) * z + a * b := by grind
 
-/-- The discriminant of the fused point is the squared gap. -/
-theorem fused_disc (a b : R) : (a + b) * (a + b) - 4 * (a * b) = (a - b) * (a - b) := by grind
+-- `fused_disc` (The discriminant of the fused point is the squared gap): same statement as `DialSweep.dial_discriminant`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- A conjugate pair x ± i·y, multiplied out without i: the fused point (2x, x² + y²). -/
 theorem conj_pair (x y z : R) : (z - x) * (z - x) + y * y = z * z - (2 * x) * z + (x * x + y * y) := by grind

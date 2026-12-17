@@ -15,7 +15,7 @@
   library theorem to use. They are tsallis_two_is_union, weights_compose and
   linear_entropy_parallel (all InfoFused.gini_simpson), tsallis_weight
   (InfoFused.tsallis at k = 1 − q), carnot_weight (ThermoFused.carnot_series)
-  and decimation (QuantumNoise.bit_flip). Nothing else changed.
+  and decimation (InfoFused.bsc_polarization). Nothing else changed.
 
   What this file proves, by part:
    1. The entropy weight.  Certainty absorbs under a ◯[k] b exactly when k = −1,
@@ -48,6 +48,11 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_3_5_1__QuantumNoise
 import FusedAlgebra.Topics.Lean_7_5_4__InformationTheory
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
+import FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos
+import FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces
+import FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents
 
 namespace EntropyNoise
 
@@ -55,27 +60,13 @@ open CircleOp
 
 /-! ## Small order facts on Rat (core has no `nlinarith`) -/
 
-theorem sq_nn (s : Rat) : 0 ≤ s * s := by
-  rcases (@Rat.le_total 0 s) with h | h
-  · exact Rat.mul_nonneg h h
-  · have h1 : 0 ≤ -s := by grind
-    have := Rat.mul_nonneg h1 h1
-    grind
+-- `sq_nn`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem pow_nn {x : Rat} (hx : 0 ≤ x) : ∀ n : Nat, 0 ≤ x ^ n
-  | 0 => by rw [Rat.pow_zero]; grind
-  | n + 1 => by rw [Rat.pow_succ]; exact Rat.mul_nonneg (pow_nn hx n) hx
+-- `pow_nn`: same statement as `Moves.Limits.Gamma.X_pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem pow_le_one' {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) : ∀ n : Nat, x ^ n ≤ 1
-  | 0 => by rw [Rat.pow_zero]; grind
-  | n + 1 => by
-    rw [Rat.pow_succ]
-    have ih := pow_le_one' h0 h1 n
-    have := Rat.mul_le_mul_of_nonneg_left h1 (pow_nn h0 n)
-    grind
+-- `pow_le_one'`: same statement as `Moves.Limits.pow_le_one_of_le_one`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem mul_ne_zero' {a b : Rat} (ha : a ≠ 0) (hb : b ≠ 0) : a * b ≠ 0 := by
-  intro h; rcases Rat.mul_eq_zero.mp h with h' | h' <;> contradiction
+-- `mul_ne_zero'`: same statement as `FreyPieces.rat_mul_ne_zero`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- |a·b| ≤ u whenever |a| ≤ u and |b| ≤ 1, written without `abs`. -/
 theorem mul_bound (a b u : Rat) (h1 : a ≤ u) (h2 : -a ≤ u) (hb1 : b ≤ 1) (hb2 : -1 ≤ b) :
@@ -143,10 +134,7 @@ theorem div_pow' (x c : Rat) : ∀ n : Nat, (x / c) ^ n = x ^ n / c ^ n
     rw [Rat.pow_succ, Rat.pow_succ, Rat.pow_succ, div_pow' x c n]
     rw [Rat.div_def, Rat.div_def, Rat.div_def, Rat.inv_mul_rev]; grind
 
-/-- Escort of an escort: P_b(P_a(p)) = P_{ab}(p), when the normalizers are nonzero. -/
-theorem pow_ne_zero' {Z : Rat} (h : Z ≠ 0) : ∀ n : Nat, Z ^ n ≠ 0
-  | 0 => by rw [Rat.pow_zero]; decide
-  | n + 1 => by rw [Rat.pow_succ]; exact mul_ne_zero' (pow_ne_zero' h n) h
+-- `pow_ne_zero'` (Escort of an escort): same statement as `PrimeExponents.pow_ne`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem escort_escort (l : List Rat) (a b : Nat)
     (ha : InfoFused.lsum (l.map (fun y => y ^ a)) ≠ 0) :
@@ -166,7 +154,7 @@ theorem escort_escort (l : List Rat) (a b : Nat)
   intro x _
   simp only [Function.comp]
   rw [hpow]
-  have hZb : Z ^ b ≠ 0 := pow_ne_zero' ha b
+  have hZb : Z ^ b ≠ 0 := PrimeExponents.pow_ne _ ha b
   generalize InfoFused.lsum (List.map (fun x => x ^ (a * b)) l) = S
   generalize x ^ (a * b) = X
   generalize Z ^ b = W at hZb
@@ -227,7 +215,7 @@ theorem octahedron_in_ball (x y z u v w : Rat)
 
 /-- Ball inside the cube. -/
 theorem ball_in_cube (x y z : Rat) (h : x * x + y * y + z * z ≤ 1) : x * x ≤ 1 := by
-  have := sq_nn y; have := sq_nn z; grind
+  have := Moves.Missing.sq_nonneg y; have := Moves.Missing.sq_nonneg z; grind
 
 /-- Composition multiplies coordinates (QuantumNoise.comp_lx …), and a coordinate
     of a real channel lies in [−1, 1].  So composing never leaves the ball … -/
@@ -235,9 +223,9 @@ theorem compose_stays_in_ball (ax ay az bx b_y bz : Rat)
     (hx : bx * bx ≤ 1) (hy : b_y * b_y ≤ 1) (hz : bz * bz ≤ 1) :
     (ax * bx) * (ax * bx) + (ay * b_y) * (ay * b_y) + (az * bz) * (az * bz)
       ≤ ax * ax + ay * ay + az * az := by
-  have e1 := Rat.mul_le_mul_of_nonneg_left hx (sq_nn ax)
-  have e2 := Rat.mul_le_mul_of_nonneg_left hy (sq_nn ay)
-  have e3 := Rat.mul_le_mul_of_nonneg_left hz (sq_nn az)
+  have e1 := Rat.mul_le_mul_of_nonneg_left hx (Moves.Missing.sq_nonneg ax)
+  have e2 := Rat.mul_le_mul_of_nonneg_left hy (Moves.Missing.sq_nonneg ay)
+  have e3 := Rat.mul_le_mul_of_nonneg_left hz (Moves.Missing.sq_nonneg az)
   grind
 
 /-- … nor the octahedron … -/
@@ -248,9 +236,7 @@ theorem compose_stays_in_octahedron (ax ay az bx b_y bz u v w : Rat)
       (az * bz ≤ w ∧ -(az * bz) ≤ w) :=
   ⟨mul_bound ax bx u hx hx' bx1 bx2, mul_bound ay b_y v hy hy' by1 by2, mul_bound az bz w hz hz' bz1 bz2⟩
 
-/-- … nor any cube max|λᵢ| ≤ c about the centre (classical capacity cannot rise). -/
-theorem compose_stays_in_cube (a b c : Rat) (h1 : a ≤ c) (h2 : -a ≤ c) (hb1 : b ≤ 1) (hb2 : -1 ≤ b) :
-    a * b ≤ c ∧ -(a * b) ≤ c := mul_bound a b c h1 h2 hb1 hb2
+-- `compose_stays_in_cube` (… nor any cube max|λᵢ| ≤ c about the centre (classical capacity cannot rise)): same statement as `EntropyNoise.mul_bound`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Series: the collision sum of a composed channel, through Parseval. -/
 theorem collision_series (p q : Pauli) (hp : p.i + p.x + p.y + p.z = 1) (hq : q.i + q.x + q.y + q.z = 1) :
@@ -314,8 +300,8 @@ theorem cancellation_hides (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) :
     rw [Rat.pow_succ, Rat.pow_succ]
     have hc : 0 ≤ (1 + x) / 2 := by grind
     have e := Rat.mul_le_mul_of_nonneg_right ih hc
-    have hxn := pow_nn h0 n
-    have hxn1 := pow_le_one' h0 h1 n
+    have hxn := Moves.Limits.Gamma.X_pow_nonneg h0 n
+    have hxn1 := Moves.Limits.pow_le_one_of_le_one h0 h1 n
     have key : 0 ≤ (1 - x) * (1 - x ^ n) := Rat.mul_nonneg (by grind) (by grind)
     grind
 
@@ -352,7 +338,7 @@ theorem alarm_one_coin (p q : Rat) (hpq : p + q = 1) (hp : p ≠ 0) (hq : q ≠ 
     have : p * q * q + p * p * q = p * q * (q + p) := by grind
     rw [this]; grind
   rw [e]
-  have hpq0 : p * q ≠ 0 := mul_ne_zero' hp hq
+  have hpq0 : p * q ≠ 0 := FreyPieces.rat_mul_ne_zero hp hq
   rw [Rat.div_def]
   calc p * q * q * (p * q)⁻¹ = q * ((p * q) * (p * q)⁻¹) := by grind
     _ = q := by rw [Rat.mul_inv_cancel _ hpq0]; grind
@@ -403,6 +389,6 @@ theorem kw_lens_polar (p : Rat) :
     _ = p * (1 - p)⁻¹ := by rw [this]; grind
 
 /- Bonds in series (summing out a spin) multiply tanh K: the bit-flip law,
-   QuantumNoise.bit_flip (was decimation). -/
+   InfoFused.bsc_polarization (was decimation). -/
 
 end EntropyNoise

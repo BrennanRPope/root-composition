@@ -204,7 +204,7 @@ theorem yield_tropical_composition_grouped_ordered_with_identity (K : TropicalIn
     (∀ A B C : TropicalInt, circK K (circK K A B) C = circK K A (circK K B C)) ∧
     (∀ A B : TropicalInt, circK K A B = circK K B A) ∧
     (∀ A : TropicalInt, circK K A 0 = A) :=
-  ⟨compose_assoc K, compose_comm K, compose_zero K⟩
+  ⟨CircleOp.circK_assoc K, CircleOp.circK_comm K, CircleOp.circK_zero K⟩
 
 /-! ## 3. No wall: the wall becomes a corner -/
 

@@ -40,7 +40,11 @@ structure Aff (R : Type) where
       scale (graphics, Three.js `scale`); gain (signal processing and control); multiplier (dynamics).
       Was: stretch (renamed in the naming pass, Dec 14, 2026: "All of them"). -/
   slope : R
-  /-- The intercept b: the value at x = 0. -/
+  /-- **b**: a line's intercept b, read as Lean's own field access `f.b`.
+      Plain words: Where the line crosses the vertical axis: what you get back when you feed it zero.
+      Formal: for f : Aff R, `f.apply 0 = f.b`; on dial k, `(view_as_affine_map k a).b = a`, the element itself.
+      Standard terms: intercept (mathematics, y = mx + b); the translation part of an affine map (Mathlib
+      `AffineMap`); offset or bias (graphics, machine learning). -/
   b : R
 
 /-- Apply y = m·x + b. -/
@@ -52,6 +56,7 @@ def Aff.comp (f g : Aff R) : Aff R := ⟨f.slope * g.slope, f.slope * g.b + f.b�
 /-- The identity map y = 1·x + 0. -/
 def Aff.id : Aff R := ⟨1, 0⟩
 
+omit [CommSemiring R] in
 theorem Aff.ext' {f g : Aff R} (hm : f.slope = g.slope) (hb : f.b = g.b) : f = g := by
   cases f; cases g; cases hm; cases hb; rfl
 

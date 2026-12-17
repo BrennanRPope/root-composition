@@ -123,10 +123,7 @@ theorem sandwich_mirror_maps (A B O : R × R) (ai bi oi : R)
   have h := sandwich_mirror A.1 A.2 B.1 B.2 O.2 ai bi oi ha hb
   show (oi, -(O.2 * oi)) = (ai * (A.1 * oi * B.1) * bi,
     ai * (A.1 * oi * B.1) * -(B.2 * bi) + (ai * (A.1 * oi * B.2 + (A.1 * -(O.2 * oi) + A.2)) + -(A.2 * ai)))
-  first
-    | exact Prod.ext h.1 h.2
-    | (rw [← h.1, ← h.2])
-    | (simp only [Prod.mk.injEq]; exact h)
+  exact Prod.ext h.1 h.2
 
 end Maps
 

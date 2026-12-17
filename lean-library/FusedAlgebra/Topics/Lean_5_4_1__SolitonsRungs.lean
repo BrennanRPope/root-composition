@@ -126,8 +126,7 @@ theorem tri_nonneg (n : Int) : 0 ≤ n * (n - 1) := by
     rw [e]
     exact Int.mul_nonneg (by omega) (by omega)
 
-/-- the lattice weight q^(n(n−1)/2) is free of q only for n = 0 and n = 1 -/
-theorem tri_zero_iff (n : Int) : n * (n - 1) = 0 ↔ n = 0 ∨ n = 1 := rung_three_body_zero n
+-- `tri_zero_iff` (the lattice weight q^(n(n−1)/2) is free of q only for n = 0 and n = 1): same statement as `SolitonsRungs.rung_three_body_zero`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- two waves: the exponent n₁(n₁−1) + n₂(n₂−1) vanishes exactly on the unit square {0,1}²,
     the corners of the circle-operation cube -/
@@ -139,10 +138,10 @@ theorem face_iff (n1 n2 : Int) :
   · intro e
     have z1 : n1 * (n1 - 1) = 0 := by omega
     have z2 : n2 * (n2 - 1) = 0 := by omega
-    exact ⟨(tri_zero_iff n1).mp z1, (tri_zero_iff n2).mp z2⟩
+    exact ⟨(SolitonsRungs.rung_three_body_zero n1).mp z1, (SolitonsRungs.rung_three_body_zero n2).mp z2⟩
   · intro hn
-    have z1 := (tri_zero_iff n1).mpr hn.1
-    have z2 := (tri_zero_iff n2).mpr hn.2
+    have z1 := (SolitonsRungs.rung_three_body_zero n1).mpr hn.1
+    have z2 := (SolitonsRungs.rung_three_body_zero n2).mpr hn.2
     omega
 
 /-- the two-wave theta series on the lattice points 0..3 in each direction, written out:

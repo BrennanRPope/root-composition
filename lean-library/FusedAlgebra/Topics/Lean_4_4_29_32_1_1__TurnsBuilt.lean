@@ -3,7 +3,7 @@
   =====================================================================================
 
   Companion: topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/
-  4_4_29_32_1_1__turns-built/README.md and its checks.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no imports.
+  4_4_29_32_1_1__turns-built/README.md and its checks.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`; it imports only the shared square lemma (one proof per fact, Dec 17, 2026).
 
   Axiom 6 says a cell's value turns only by multiplication by values. Axiom 7 now rests on one reading (3.3.3.3.1): the
   joint is built from entries and numbers by the operation itself. This file asks whether that reading, applied to a
@@ -30,6 +30,7 @@
      and its undo both be smooth at every value, the wall s = 0 included, also forces d = 1, on rationals: C·s^d with
      d ≥ 2 is flat at the wall, so its undo's slope there is unbounded. Away from the wall the cube's undo is smooth.
 -/
+import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 open Lean.Grind
 namespace TurnsBuilt
 
@@ -270,15 +271,11 @@ theorem undone_turn_is_mult (t s : T1) (undo : ∀ v, (s.subst t).eval v = v) :
 theorem square_loses (v : Int) : circ v v = circ (-2 - v) (-2 - v) := by
   simp only [circ]; grind
 
-theorem sq_nonneg' (x : Int) : 0 ≤ x * x := by
-  rcases Int.le_total 0 x with h | h
-  · exact Int.mul_nonneg h h
-  · have := Int.mul_nonneg (Int.neg_nonneg_of_nonpos h) (Int.neg_nonneg_of_nonpos h)
-    rw [Int.neg_mul_neg] at this; exact this
+-- `sq_nonneg'`: same statement as `CircleOp.JetFields.sq_nonneg_int`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem sq_add_pos (x y : Int) (h : x * x + x * y + y * y = 0) : x = 0 ∧ y = 0 := by
-  have h1 : 0 ≤ (2 * x + y) * (2 * x + y) := sq_nonneg' _
-  have h2 : 0 ≤ y * y := sq_nonneg' _
+  have h1 : 0 ≤ (2 * x + y) * (2 * x + y) := CircleOp.JetFields.sq_nonneg_int _
+  have h2 : 0 ≤ y * y := CircleOp.JetFields.sq_nonneg_int _
   have e : (2 * x + y) * (2 * x + y) + 3 * (y * y) = 4 * (x * x + x * y + y * y) := by grind
   have hy : y * y = 0 := by omega
   have hy0 : y = 0 := by

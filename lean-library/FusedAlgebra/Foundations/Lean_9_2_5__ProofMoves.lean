@@ -12,9 +12,9 @@
     compose   composing elements is composing their lines                 `view_as_affine_map_compose`
     intercept a line's intercept gives the element back (no longer a move)  `view_as_affine_map_intercept`, `yield_equal_numbers_by_equal_affine_maps`
     slope     a line's slope; slopes multiply (was stretch)            `yield_slope_of_composition_equal_product_of_slopes`
-    regroup   brackets don't matter (lines compose as maps)               `regroup`
+    regroup   brackets don't matter (lines compose as maps)               `Aff.comp_assoc`
     swap      order doesn't matter on one dial                            `swap`, `swap_middle`
-    collapse  0 is the line y = x, which does nothing                     `view_as_affine_map_zero`, `collapse_left`
+    collapse  0 is the line y = x, which does nothing                     `view_as_affine_map_zero`, `Aff.id_comp`, `Aff.comp_id`
     squash    a' undoes a when their lines compose to y = x               `circK_eq_zero_iff_view_as_affine_map_comp_eq_id` (was `undoes_iff`)
     climb     n copies of a is the line of a applied n times              `yield_affine_map_of_composition_power_equal_iterated_affine_map`
     flatten   climbs add: heights on the helix add                        `flatten`
@@ -108,13 +108,10 @@ theorem yield_slope_of_composition_equal_product_of_slopes (f g : Aff R) :
 /-- **collapse**: the element 0 is the line y = x. -/
 theorem view_as_affine_map_zero (k : R) : view_as_affine_map k 0 = Aff.id := lawMap_zero k
 
-/-- Not an RCL move: the move collapse was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `mul_one`, `one_mul`; `AffineMap.id_comp`. -/
-theorem collapse_left (f : Aff R) : Aff.id ⊚ f = f := Aff.id_comp f
-theorem collapse_right (f : Aff R) : f ⊚ Aff.id = f := Aff.comp_id f
+-- `collapse_left` (Not an RCL move): same statement as `SlopeIntercept.Aff.id_comp`, kept there (one proof per fact, Dec 17, 2026).
+-- `collapse_right`: same statement as `SlopeIntercept.Aff.comp_id`, kept there (one proof per fact, Dec 17, 2026).
 
-/-- **regroup**: lines compose as maps, so brackets don't matter.
-    Not an RCL move: the move regroup was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `mul_assoc`; `AffineMap.comp_assoc`. -/
-theorem regroup (f g h : Aff R) : (f ⊚ g) ⊚ h = f ⊚ (g ⊚ h) := Aff.comp_assoc f g h
+-- `regroup` (**regroup**): same statement as `SlopeIntercept.Aff.comp_assoc`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Same-dial setting of *yield commutator equal translation by cross product* (was **swap**): on
     one dial the cross product is 0, so the shift is nothing and order doesn't matter.
@@ -129,7 +126,7 @@ theorem yield_commutator_equal_translation_by_cross_product_same_dial (k a b : R
     Not an RCL move: the move swap_middle was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `mul_mul_mul_comm`. -/
 theorem swap_middle (k a b c d : R) :
     (view_as_affine_map k a ⊚ view_as_affine_map k b) ⊚ (view_as_affine_map k c ⊚ view_as_affine_map k d) = (view_as_affine_map k a ⊚ view_as_affine_map k c) ⊚ (view_as_affine_map k b ⊚ view_as_affine_map k d) := by
-  rw [regroup, ← regroup (view_as_affine_map k b), yield_commutator_equal_translation_by_cross_product_same_dial k b c, regroup, ← regroup]
+  rw [SlopeIntercept.Aff.comp_assoc, ← SlopeIntercept.Aff.comp_assoc (view_as_affine_map k b), yield_commutator_equal_translation_by_cross_product_same_dial k b c, SlopeIntercept.Aff.comp_assoc, ← SlopeIntercept.Aff.comp_assoc]
 
 /-- The method, **by lift**: two elements are equal when their lines are. No cancellation and no case on k.
     Plain words: Two numbers are equal when their lines are equal, so you can prove equality with lines instead.
@@ -168,36 +165,15 @@ theorem yield_composition_with_absorbing_element_equal_absorbing_element {k w : 
   refine ⟨left, ?_⟩
   rw [show circK k b w = circK k w b from by unfold circK; grind]; exact left
 
-/-- Numbers setting of *yield slope of composition equal product of slopes*: the classic weighted lift, as
-    three moves (lift, compose, the lines setting).
-    Plain words: The steepness of a composite of two numbers is the product of their two steepnesses.
-    Formal: 1 + k·(a ∘ₖ b) = (1 + k·a)·(1 + k·b).
-    Was: stretch_compose. -/
-theorem yield_slope_of_composition_equal_product_of_slopes_of_numbers (k a b : R) :
-    1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by
-  rw [← slope_view_as_affine_map, view_as_affine_map_compose, yield_slope_of_composition_equal_product_of_slopes,
-    slope_view_as_affine_map, slope_view_as_affine_map]
+-- `yield_slope_of_composition_equal_product_of_slopes_of_numbers` (Numbers setting of *yield slope of composition equal product of slopes*): same statement as `CircleOp.circK_lift`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ### The operation's own rules (grouping, either order, zero), as chains of moves -/
 
-/-- Grouping: lift, compose, regroup, compose back, read.
-    Not an RCL move: the move compose rules was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `mul_assoc`, `mul_comm`, `mul_one` on `Weighted k`. -/
-theorem compose_assoc (k a b c : R) : circK k (circK k a b) c = circK k a (circK k b c) := by
-  apply yield_equal_numbers_by_equal_affine_maps
-  rw [view_as_affine_map_compose, view_as_affine_map_compose, regroup, view_as_affine_map_compose, view_as_affine_map_compose]
+-- `compose_assoc` (Grouping): same statement as `CircleOp.circK_assoc`, kept there (one proof per fact, Dec 17, 2026).
 
-/-- Either order: lift, compose, swap, compose back, read.     Example (was the move no_twist, kept here as an example of regroup and swap, Brennan's move review, Dec 14, 2026:
-    "Drop it"): stepping x by h and y by k, F(x∘h, y∘k) ∘ F(x, y) = F(x∘h, y) ∘ F(x, y∘k) on one dial, by regrouping
-    and swapping only (`ac_rfl`, with the `Std.Associative` and `Std.Commutative` instances below).
-  -/
-theorem compose_comm (k a b : R) : circK k a b = circK k b a := by
-  apply yield_equal_numbers_by_equal_affine_maps
-  rw [view_as_affine_map_compose, yield_commutator_equal_translation_by_cross_product_same_dial, view_as_affine_map_compose]
+-- `compose_comm` (Either order): same statement as `CircleOp.circK_comm`, kept there (one proof per fact, Dec 17, 2026).
 
-/-- Zero does nothing: lift, compose, collapse, read. -/
-theorem compose_zero (k a : R) : circK k a 0 = a := by
-  apply yield_equal_numbers_by_equal_affine_maps
-  rw [view_as_affine_map_compose, view_as_affine_map_zero, collapse_right]
+-- `compose_zero` (Zero does nothing): same statement as `CircleOp.circK_zero`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ### squash: undoing -/
 
@@ -208,9 +184,7 @@ theorem circK_eq_zero_iff_view_as_affine_map_comp_eq_id (k a a' : R) : circK k a
   · intro h; rw [← view_as_affine_map_compose, h, view_as_affine_map_zero]
   · intro h; apply yield_equal_numbers_by_equal_affine_maps; rw [view_as_affine_map_compose, h, view_as_affine_map_zero]
 
-/-- Old name of `circK_eq_zero_iff_view_as_affine_map_comp_eq_id`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
-theorem undoes_iff (k a a' : R) : circK k a a' = 0 ↔ view_as_affine_map k a ⊚ view_as_affine_map k a' = Aff.id := by
-  intros; apply circK_eq_zero_iff_view_as_affine_map_comp_eq_id <;> assumption
+-- `undoes_iff`: same statement as `Moves.circK_eq_zero_iff_view_as_affine_map_comp_eq_id`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ### climb and flatten: the discrete helix -/
 
@@ -235,8 +209,8 @@ theorem yield_affine_map_of_composition_power_equal_iterated_affine_map (k a : R
 /-- Applying a line m + n times is m times and then n times. -/
 theorem iter_add (f : Aff R) (m n : Nat) : Aff.iter f (m + n) = Aff.iter f m ⊚ Aff.iter f n := by
   induction n with
-  | zero => rw [Nat.add_zero, Aff.iter, collapse_right]
-  | succ n ih => rw [← Nat.add_assoc, Aff.iter, Aff.iter, ih, regroup]
+  | zero => rw [Nat.add_zero, Aff.iter, SlopeIntercept.Aff.comp_id]
+  | succ n ih => rw [← Nat.add_assoc, Aff.iter, Aff.iter, ih, SlopeIntercept.Aff.comp_assoc]
 
 /-- **flatten**: climbs add. Climbing m steps and then n steps is climbing m + n: heights on the helix add.
     Not an RCL move: the move flatten was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `pow_add`; `Function.iterate_add`. -/
@@ -263,10 +237,10 @@ theorem stretch_climb (k a : R) (n : Nat) : (Aff.iter (view_as_affine_map k a) n
 /-- **shrink**: the line that undoes a has the reciprocal slope: (1 + k·a)(1 + k·a') = 1.
     Not an RCL move: the move shrink was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `map_inv`, `Units.mul_inv`. -/
 theorem shrink_undo {k a a' : R} (h : circK k a a' = 0) : (view_as_affine_map k a).slope * (view_as_affine_map k a').slope = 1 := by
-  rw [slope_view_as_affine_map, slope_view_as_affine_map, ← yield_slope_of_composition_equal_product_of_slopes_of_numbers, h, Semiring.mul_zero, Semiring.add_zero]
+  rw [slope_view_as_affine_map, slope_view_as_affine_map, ← CircleOp.circK_lift, h, Semiring.mul_zero, Semiring.add_zero]
 
-instance (k : R) : Std.Associative (circK k) := ⟨compose_assoc k⟩
-instance (k : R) : Std.Commutative (circK k) := ⟨compose_comm k⟩
+instance (k : R) : Std.Associative (circK k) := ⟨CircleOp.circK_assoc k⟩
+instance (k : R) : Std.Commutative (circK k) := ⟨CircleOp.circK_comm k⟩
 
 end Semiring
 

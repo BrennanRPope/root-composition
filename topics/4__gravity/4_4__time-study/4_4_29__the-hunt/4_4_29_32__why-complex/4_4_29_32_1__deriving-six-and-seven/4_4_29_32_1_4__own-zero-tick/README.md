@@ -57,7 +57,7 @@ as a value with one zero. A frame's last two entries are a record. Does that clo
    the step is the operation's own displacement. The proof works on any group: no smoothness, grainy or finite
    included. Brute force on the integers mod 3: of all 3⁹ = 19,683 ticks, exactly 27 pass (checks.py).
 3. **The frame's own rest.** The step is a rate, and axiom 2's frame keeps its own zero of rate too: moving it by c
-   moves every step by c. That is round 6's theorem again, one level up (`tick_from_rest`): h(step) = step ∘ w with one
+   moves every step by c. That is round 6's theorem again, one level up (`NoSharedZero.rezero_is_mult`, the same theorem; one proof since Dec 17, 2026): h(step) = step ∘ w with one
    fixed w, so next = now ∘ step ∘ w. Mod 3, exactly 3 ticks of the 27 pass, one for each w; on the units mod 7 the
    step rules that pass are exactly the 6 multiplications.
 4. **On dial 0 that's the steady clock.** next = 2·now − before + w (`dial0_tick`), the step axiom 5 had and

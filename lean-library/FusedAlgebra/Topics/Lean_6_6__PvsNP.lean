@@ -4,7 +4,7 @@
   Core Lean 4 only (no mathlib), no `sorry`. Written for Lean 4.37.
 
   LIBRARY NOTE: written here Nov 25 and compiled on the first try (20 theorems). Near
-  neighbours, not twins: StatFused.de_morgan is the same law over Rat with x ↦ 1 − x;
+  neighbours, not twins: InfoFused.survival is the same law over Rat with x ↦ 1 − x;
   gf2_lift_de_morgan is the GF(2) lift itself. QDial.qnum_at_zero/at_one/at_neg_one give
   the dial values of q-integers; np_point/sharpP_point/parityP_point give them for a list
   of witnesses.
@@ -100,14 +100,7 @@ def sAdd (a b : R) : R := a + b + 1
 theorem sAdd_lift (a b : R) : 1 + sAdd a b = (1 + a) + (1 + b) := by
   unfold sAdd; grind
 
-/-- On the shifted ruler, ◯ distributes over sAdd (the semiring law, moved by x ↦ 1 + x).
-  Lineage: one of four earlier proofs of the rung-1 distributive law; the unified,
-    standalone proof is `RungOne.circ_sadd_distrib` (Foundations.Lean_0_4_3__RungOneSemiring), and
-    Foundations.Lean_0_4_3__RungOneLineage rederives this one from it. Standard name: the distributive
-    law of the transported ring (generated semiring with g(x) = 1 + x). -/
-theorem circ_sAdd_distrib (a b c : R) :
-    circ a (sAdd b c) = sAdd (circ a b) (circ a c) := by
-  unfold circ sAdd; grind
+-- `circ_sAdd_distrib` (On the shifted ruler, ◯ distributes over sAdd (the semiring law, moved by x ↦ 1 + x)): same statement as `RungOneLineage.multAdd_sAdd_distrib_from_unified`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Ordinary evaluation with + and ×. -/
 def eval (env : Nat → R) : Circ R → R

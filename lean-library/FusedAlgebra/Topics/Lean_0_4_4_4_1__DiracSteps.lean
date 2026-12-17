@@ -1,4 +1,5 @@
 import FusedAlgebra.Topics.Lean_0_4_4_4__Monopole
+import FusedAlgebra.Topics.Lean_7_2_6__Dynamics
 
 /-
   0.4.4.4.1 Dirac's steps: does grouping force a magnetic charge into whole turns?
@@ -118,14 +119,11 @@ theorem one_pow' (n : Nat) : (1 : R) ^ n = 1 := by
   | zero => exact Semiring.pow_zero 1
   | succ n ih => rw [Semiring.pow_succ, ih]; grind
 
-theorem pow_mul' (w : R) (m n : Nat) : w ^ (m * n) = (w ^ m) ^ n := by
-  induction n with
-  | zero => rw [Nat.mul_zero, Semiring.pow_zero, Semiring.pow_zero]
-  | succ n ih => rw [Nat.mul_succ, pow_add', ih, Semiring.pow_succ]
+-- `pow_mul'`: same statement as `Dynamics.pow_mul_R`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- When the charge's turn w has order N (w^N = 1), every whole number of turns groups. -/
 theorem whole_turns_allowed (w : R) (N m : Nat) (hN : w ^ N = 1) : w ^ (N * m) = 1 := by
-  rw [pow_mul', hN, one_pow']
+  rw [Dynamics.pow_mul_R, hN, one_pow']
 
 /-- And nothing else does: if no smaller positive power of w is 1, a charge q groups only when N divides q. -/
 theorem only_whole_turns (w : R) (N q : Nat) (hN0 : 0 < N) (hN : w ^ N = 1)
@@ -182,7 +180,7 @@ theorem uniform_needs_zero (Q : R)
 theorem uniform_on_grains (w : R) (ρ : Nat) : (∀ V : Nat, w ^ (ρ * V) = 1) ↔ w ^ ρ = 1 := by
   constructor
   · intro h; simpa using h 1
-  · intro h V; rw [pow_mul', h, one_pow']
+  · intro h V; rw [Dynamics.pow_mul_R, h, one_pow']
 
 /-! ## D. What a unit alone does -/
 

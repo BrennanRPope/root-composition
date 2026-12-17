@@ -16,7 +16,7 @@ Page: [index.html](index.html), a copy you can open in a browser.
 ## Findings
 1. Finite wall: no non-decreasing f: N->N with f(f(n)) = 2^n (fails at n=0,1). From n=2 up a strictly increasing one exists (3,4,8,9,10,11,16,32,64,128,129,...).
 2. With choice, a monotone half power set needs k < F(k) < 2^k, so GCH kills it; in Merimovich's gap-2 world (2^l = l^{++} for all l, from a large cardinal) successor is a half power set. Square root of "jump d rungs" exists iff d even (Lean: half_shift_even).
-3. With choice, no dyadic dial: halvings P^{1/2^k}(k) strictly decrease forever; impossible for well-ordered sizes (Lean: no_dyadic_dial on N).
+3. With choice, no dyadic dial: halvings P^{1/2^k}(k) strictly decrease forever; impossible for well-ordered sizes (Lean: `Moves.ProofGolf.DyadicDial.no_dyadic_dial_nat` on N, page 9.2.5.3.16; this page's own copy, no_dyadic_dial, was merged there, one proof per fact, Dec 17, 2026).
 4. Without choice: obstruction gone (Jech–Sochor; Karagila 2014 with DC_k). No result found either way: open.
 5. Natural constructions blocked: half iterate of e^x - 1 = x + x^2/4 + x^3/48 + 0 + x^5/3840 - 7x^6/92160 (Baker 1958, OEIS A052104); n!*coef = 1/2 at n=2, negative at n=6.
 6. Mostowski model: subsets of atoms with least support of size n number 2*3^n; power set turns orbit growth o(n) into ~2^{o(n)} per support (pairs: 2^{2n^2}). Heuristic: a half step needs a symmetry group with orbit growth between polynomial and exponential (e.g. S_inf wr S_inf, partition numbers ~ e^{c sqrt n}); Macpherson/Simon gaps constrain.

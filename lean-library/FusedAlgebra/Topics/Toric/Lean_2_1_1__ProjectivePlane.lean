@@ -51,7 +51,7 @@ variable {K : Type} [Field K] [DecidableEq K]
 
 /-- A point [x:y:z] of P². `inl (a, b)` is [a:b:1]; `inr (some u)` is [1:u:0];
 `inr none` is [0:1:0]. -/
-abbrev P2 (K : Type) := Sum (K × K) (Option K)
+abbrev Point (K : Type) := Sum (K × K) (Option K)
 
 /-- The three cones of the fan: c0 = ⟨e₁, e₂⟩, c1 = ⟨e₂, -e₁-e₂⟩, c2 = ⟨-e₁-e₂, e₁⟩. -/
 inductive Cone | c0 | c1 | c2
@@ -61,13 +61,15 @@ open Cone
 
 /-- The three charts, one per cone of the fan of P² (rays e₁, e₂, -e₁-e₂).
 c0 sees (x/z, y/z), c1 sees (z/x, y/x), c2 sees (z/y, x/y). -/
-def chart : Cone → K × K → P2 K
+def chart : Cone → K × K → Point K
   | c0, (a, b) => .inl (a, b)
   | c1, (v, u) => if v = 0 then .inr (some u) else .inl (v⁻¹, u * v⁻¹)
   | c2, (t, s) => if t = 0 then (if s = 0 then .inr none else .inr (some s⁻¹))
                   else .inl (s * t⁻¹, t⁻¹)
 
+omit [DecidableEq K] in
 theorem inv_inv' (x : K) : (x⁻¹)⁻¹ = x := by grind
+omit [DecidableEq K] in
 theorem inv_ne (x : K) (h : x ≠ 0) : x⁻¹ ≠ 0 := by grind
 
 /-- Each chart is injective. -/
@@ -81,14 +83,14 @@ theorem chart_injective (c : Cone) (v w : K × K) (h : chart c v = chart c w) : 
     all_goals grind
 
 /-- The three charts cover P². -/
-theorem chart_cover (p : P2 K) : ∃ c v, chart c v = p := by
+theorem chart_cover (p : Point K) : ∃ c v, chart c v = p := by
   rcases p with ⟨a, b⟩ | _ | u
   · exact ⟨c0, (a, b), rfl⟩
   · exact ⟨c2, (0, 0), by simp [chart]⟩
   · exact ⟨c1, (0, u), by simp [chart]⟩
 
 /-- A point lies in chart c. -/
-def InChart (c : Cone) (p : P2 K) : Prop := ∃ v, chart c v = p
+def InChart (c : Cone) (p : Point K) : Prop := ∃ v, chart c v = p
 
 /-- Transition maps. Every one is a monomial map: a matrix in GL₂(ℤ) acting on
 exponents, so unlike P¹ × P¹ a chart change can mix the two coordinates. -/
@@ -127,10 +129,12 @@ theorem inChart_iff (c d : Cone) (v : K × K) : InChart d (chart c v) ↔ Dom c 
     all_goals (repeat' split at hw) <;> simp_all <;> grind
   · intro h; exact ⟨_, chart_trans c d v h⟩
 
+omit [DecidableEq K] in
 /-- The cocycle condition, from injectivity: c → d → e equals c → e on the
 triple overlap. -/
 theorem trans_cocycle (c d e : Cone) (v : K × K) (hd : Dom c d v) (he : Dom c e v) :
     trans d e (trans c d v) = trans c e v := by
+  classical
   have hde : Dom d e (trans c d v) := by
     rw [← inChart_iff, chart_trans c d v hd, inChart_iff]; exact he
   apply chart_injective e
@@ -148,23 +152,27 @@ theorem torus_in_all (c d : Cone) (x y : K) (hx : x ≠ 0) (hy : y ≠ 0) :
 
 /-! Circle-operation coordinates: a = 1 + u, b = 1 + w. -/
 
+omit [DecidableEq K] in
 /-- In circle-operation coordinates, the chart change c0 → c1, (a, b) ↦ (1/a, b/a),
 is (u, w) ↦ (u⁻, w ◯ u⁻): the circle inverse, then a circle operation. -/
 theorem trans01_circ (u w : K) (h : 1 + u ≠ 0) :
     trans c0 c1 (1 + u, 1 + w) = (1 + circInv u, 1 + circ w (circInv u)) := by
   simp only [trans, circ, circInv, Prod.mk.injEq]; constructor <;> grind
 
+omit [DecidableEq K] in
 theorem trans02_circ (u w : K) (h : 1 + w ≠ 0) :
     trans c0 c2 (1 + u, 1 + w) = (1 + circInv w, 1 + circ u (circInv w)) := by
   simp only [trans, circ, circInv, Prod.mk.injEq]; constructor <;> grind
 
 /-! Windings x ↦ xⁿ. -/
 
+omit [DecidableEq K] in
 theorem inv_pow' (x : K) (n : Nat) : (x⁻¹) ^ n = (x ^ n)⁻¹ := by
   induction n with
   | zero => grind
   | succ n ih => rw [Semiring.pow_succ, Semiring.pow_succ, ih]; grind
 
+omit [DecidableEq K] in
 theorem pow_succ_eq_zero (x : K) (n : Nat) : x ^ (n + 1) = 0 ↔ x = 0 := by
   induction n with
   | zero => grind
@@ -174,11 +182,12 @@ theorem pow_succ_eq_zero (x : K) (n : Nat) : x ^ (n + 1) = 0 ↔ x = 0 := by
 def pw (n : Nat) (v : K × K) : K × K := (v.1 ^ n, v.2 ^ n)
 
 /-- The winding [x:y:z] ↦ [xⁿ:yⁿ:zⁿ] on P² itself. -/
-def wind (n : Nat) : P2 K → P2 K
+def wind (n : Nat) : Point K → Point K
   | .inl (a, b) => .inl (a ^ n, b ^ n)
   | .inr (some u) => .inr (some (u ^ n))
   | .inr none => .inr none
 
+omit [DecidableEq K] in
 /-- Windings commute with every chart change: monomial maps commute with
 x ↦ xⁿ. -/
 theorem trans_wind (c d : Cone) (n : Nat) (v : K × K) :

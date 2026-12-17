@@ -35,7 +35,7 @@ theorem loss_two (l1 l2 : Rat) : 1 - (1 - l1) * (1 - l2) = circK (-1) l1 l2 := b
 theorem loss_n (l : Rat) (n : Nat) : 1 - (1 - l) ^ n = wpow (-1) l n := by
   rw [wpow_neg_one]
 
--- LIBRARY: yield_lift (The lift: yields are 1 − loss and multiply) was an exact twin of StatFused.de_morgan (also InfoFused.survival) and is removed.
+-- LIBRARY: yield_lift (The lift: yields are 1 − loss and multiply) was an exact twin of InfoFused.survival and is removed.
 
 /-- Losses compose in any grouping (associativity of the fold). -/
 theorem loss_assoc (a b c : Rat) : circK (-1) (circK (-1) a b) c = circK (-1) a (circK (-1) b c) :=

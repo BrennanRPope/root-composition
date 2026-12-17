@@ -17,6 +17,8 @@ Asked which linters the core library could use, he said "Look into it", then, on
 
 The counts are the first run's and will change as the library does; the build log has the current ones.
 
+On Dec 17, 2026, on his "Fix everything", the proof-tidiness, unused-input and doc warnings were cleared: every step that never ran was removed, unused inputs were dropped (or the instance marked `omit` where a section supplies it), `MultAdd.Toric.P2.P2` became `CircleOp.Toric.P2.Point` (the old name stays as a deprecated alias), and the eleven fields got plain-words and formal docs. Later the same day the identical-statement groups were merged: 135 of the 136 now have one proof each (185 copies removed, each leaving a one-line note naming the copy kept, and every reference moved to it). The last group, `NoSharedZero.rezero_is_mult` (C119) and `OwnZeroTick.tick_from_rest` (C121), was merged after his "Keep pushing on all open threads": C121 now cites C119's proof (logged in [AXIOM-CHANGELOG.md](AXIOM-CHANGELOG.md)). All four checks now report nothing on the core library.
+
 ## Why these and not others
 
 Measured on a full build on Dec 17, 2026 before turning anything on. Left off:

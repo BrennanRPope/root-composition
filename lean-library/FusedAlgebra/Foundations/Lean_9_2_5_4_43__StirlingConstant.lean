@@ -334,7 +334,7 @@ theorem le_log_of_two_pi_le (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k)
 
 theorem two_pi_hi_pos (i : Nat) : 0 < (scale 2 pi).hi i := by
   have p := pi_four_places.1 i
-  rw [scale_hi_of_nonneg (by decide)]
+  rw [Moves.Limits.GammaStep.scale_hi (by decide)]
   simp only [ofRat] at p
   grind
 

@@ -67,10 +67,23 @@ theorem diagonalPair_onto (a b : Nat) : ∃ i, diagonalPair i = (a, b) := by
 /-- **Areas out to farther ends**: area j is the area out to the j-th end; past end j, every later area stays within
     tail j of it (both ways), and the tails get as small as you like. -/
 structure OutwardAreas where
+  /-- **area**: the area out to each end.
+      Plain words: The area out to end 0, 1, 2, ..., each a number pinned by a bracket.
+      Formal: area : ℕ → Bracket; area j is the area out to the j-th end.
+      Standard terms: partial integral ∫₀^{x_j} (analysis); truncated integral. -/
   area : Nat → Bracket
+  /-- **tail**: the error bound past each end.
+      Plain words: A fraction that bounds everything past end j, and shrinks below any fraction.
+      Formal: tail : ℕ → ℚ with 0 ≤ tail j (`tail_nonneg`) and ∀ ε > 0, ∃ j, tail j ≤ ε (`tail_small`).
+      Standard terms: tail bound (analysis); truncation error (numerical analysis). -/
   tail : Nat → Rat
   tail_nonneg : ∀ j, 0 ≤ tail j
   tail_small : ∀ ε : Rat, 0 < ε → ∃ j, tail j ≤ ε
+  /-- **settle**: later areas stay within the tail of earlier ones.
+      Plain words: Areas further out stay within the tail of earlier ones, so the area to infinity carries its own
+      error bound.
+      Formal: ∀ j m, j ≤ m → area j ≤ area m + tail j ∧ area m ≤ area j + tail j.
+      Standard terms: Cauchy condition for an improper integral (analysis). -/
   settle : ∀ j m, j ≤ m → area j ≤ add (area m) (ofRat (tail j)) ∧ area m ≤ add (area j) (ofRat (tail j))
 
 namespace OutwardAreas
@@ -124,8 +137,18 @@ theorem le_of_le_add_small {x y : Bracket} (h : ∀ ε : Rat, 0 < ε → x ≤ a
   simp only [add, ofRat] at h2
   grind
 
-/-- The area out to infinity is within tail j of the area out to the j-th end. -/
-theorem area_near_toInfinity (A : OutwardAreas) (j : Nat) :
+/-- **yield area to end within tail bound of area to infinity** (candidate move, query level).
+
+    Layman's: the area out to any end is within that end's leftover of the whole area out to infinity. Use it to
+    trade the area to infinity for an area you can work out, at a known cost.
+
+    Formal: for outward areas A and any j, A.area j ≤ A.toInfinity + A.tail j and A.toInfinity ≤ A.area j +
+    A.tail j. Known: ∫₀^X f is within ∫_X^∞ |f| of ∫₀^∞ f. Mathlib: `MeasureTheory.integral_Ioi_eq_integral_Ioc_add_Ioi`
+    (for the split; the bound is then `norm_integral_le_integral_norm`).
+    Was: yield area within tail of area to infinity (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
+    Was also the helper `area_near_toInfinity` here, the same statement (one proof per fact, Dec 17, 2026).
+  -/
+theorem yield_area_to_end_within_tail_bound_of_area_to_infinity (A : OutwardAreas) (j : Nat) :
     A.area j ≤ add A.toInfinity (ofRat (A.tail j)) ∧ A.toInfinity ≤ add (A.area j) (ofRat (A.tail j)) := by
   constructor
   · intro n
@@ -157,14 +180,14 @@ theorem yield_area_to_infinity_equal_by_shrinking_bound (A : OutwardAreas) (Y : 
   · apply le_of_le_add_small
     intro ε hε
     obtain ⟨j, hj⟩ := hsmall ε hε
-    refine le_trans (area_near_toInfinity A j).2 (le_trans (add_le_add (hY j).1 (le_refl _)) ?_)
+    refine le_trans (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).2 (le_trans (add_le_add (hY j).1 (le_refl _)) ?_)
     intro n
     show Y.lo n + b j + A.tail j ≤ Y.hi n + ε
     have := Y.lo_le_hi n; grind
   · apply le_of_le_add_small
     intro ε hε
     obtain ⟨j, hj⟩ := hsmall ε hε
-    refine le_trans (hY j).2 (le_trans (add_le_add (area_near_toInfinity A j).1 (le_refl _)) ?_)
+    refine le_trans (hY j).2 (le_trans (add_le_add (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).1 (le_refl _)) ?_)
     intro n
     show A.toInfinity.lo n + A.tail j + b j ≤ A.toInfinity.hi n + ε
     have := A.toInfinity.lo_le_hi n; grind

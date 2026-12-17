@@ -89,13 +89,6 @@ theorem neutral_identity (z : R) : pw z 0 - 1 = 0 := by simp only [pw]; grind
 
 end Charge
 
-/-- Rotation (the phase e^{iQφ}) in Gaussian-rational coordinates: if both
-    factors lie on the unit circle, so does their product. The excess of a
-    point of the circle is never the wall −1 unless the point is 0. -/
-theorem circle_closed (a b c d : Rat) (h1 : a * a + b * b = 1) (h2 : c * c + d * d = 1) :
-    (a * c - b * d) * (a * c - b * d) + (a * d + b * c) * (a * d + b * c) = 1 := by
-  have : (a * c - b * d) * (a * c - b * d) + (a * d + b * c) * (a * d + b * c)
-      = (a * a + b * b) * (c * c + d * d) := by grind
-  rw [this, h1, h2]; grind
+-- `circle_closed` (Rotation (the phase e^{iQφ}) in Gaussian-rational coordinates): same statement as `LeaningHelix.Spin.turns_stay_turns`, kept there (one proof per fact, Dec 17, 2026).
 
 end ChemConservation

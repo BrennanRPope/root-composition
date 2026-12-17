@@ -16,6 +16,7 @@
   the distance to the border. That is the bottleneck: linger ~ 1/√(4q − k²).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 
 namespace LeeYangSpill
 
@@ -50,18 +51,13 @@ theorem border_orbit (u x t : R) :
 
 end Ring
 
-/-- A square is never negative. -/
-theorem sq_nonneg' (a : Int) : 0 ≤ a * a := by
-  rcases Int.le_total 0 a with h | h
-  · exact Int.mul_nonneg h h
-  · have := Int.mul_nonneg (Int.neg_nonneg_of_nonpos h) (Int.neg_nonneg_of_nonpos h)
-    simpa [Int.neg_mul_neg] using this
+-- `sq_nonneg'` (A square is never negative): same statement as `CircleOp.JetFields.sq_nonneg_int`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- On the turning side the slowest step is bounded below by the distance to the border:
     4q·(1 + k·a + q·a²) ≥ 4q − k² for every a. -/
 theorem slowest_step (k q a : Int) : 4 * q * (1 + k * a + q * a * a) ≥ 4 * q - k * k := by
   have h := wall_square k q a
-  have hs := sq_nonneg' (2 * q * a + k)
+  have hs := CircleOp.JetFields.sq_nonneg_int (2 * q * a + k)
   omega
 
 /-- On the turning side the step never stalls: if q > 0 and 4q > k², the step size is positive. -/

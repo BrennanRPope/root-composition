@@ -27,6 +27,7 @@
   function) are checked numerically in ../checks.py.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 
 namespace ThermoFused
 
@@ -34,12 +35,7 @@ open CircleOp
 
 /-! ## 0. Two small helpers -/
 
-theorem sq_nonneg' (s : Rat) : 0 ≤ s * s := by
-  rcases (@Rat.le_total 0 s) with h | h
-  · exact Rat.mul_nonneg h h
-  · have h1 : 0 ≤ -s := by grind
-    have := Rat.mul_nonneg h1 h1
-    grind
+-- `sq_nonneg'`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- All products xᵢ·yⱼ: the states of two independent systems side by side. -/
 def outer : List Rat → List Rat → List Rat
@@ -64,10 +60,7 @@ theorem outer_sum (xs ys : List Rat) : sumL (outer xs ys) = sumL xs * sumL ys :=
 theorem partition_square (ZA ZB : Rat) : ZA * ZB - 1 = circ (ZA - 1) (ZB - 1) := by
   unfold circ; grind
 
-/-- The joint partition function of two systems is the product of theirs
-    (the weights of joint states are products of weights). -/
-theorem partition_multiplies (wA wB : List Rat) :
-    sumL (outer wA wB) = sumL wA * sumL wB := outer_sum wA wB
+-- `partition_multiplies`: same statement as `ThermoFused.outer_sum`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Put each ground state first with weight 1 (energies measured from it).
     Then the joint partition function is 1 + (zA ◯ zB), where z is the sum of
@@ -89,9 +82,7 @@ theorem free_energy_adds {G : Type} [Add G] (L : Rat → G)
     to the identity: a composite's entropy also goes to 0. -/
 theorem third_law_identity : circ (0 : Rat) 0 = 0 := circ_zero 0
 
-/-- Residual entropy: ground-state degeneracies compose by the circle operation of g − 1. -/
-theorem residual_degeneracy (g1 g2 : Rat) : g1 * g2 - 1 = circ (g1 - 1) (g2 - 1) :=
-  partition_square g1 g2
+-- `residual_degeneracy` (Residual entropy): same statement as `ThermoFused.partition_square`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Pauling's ice: W = (3/2)^N, so W − 1 is the circle power (1/2)^(◯N). -/
 theorem pauling_ice (n : Nat) : 1 + mpow (1/2 : Rat) n = (3/2) ^ n := by
@@ -194,7 +185,7 @@ theorem engine_cascade (Qh e1 e2 : Rat) :
   unfold circK; grind
 
 /-- Carnot: η(Th,Tc) = η(Th,Tm) ◯[−1] η(Tm,Tc); the lift 1 − η is Tc/Th. -/
-theorem carnot_series (h m c : Rat) (hh : h ≠ 0) (hm : m ≠ 0) :
+theorem carnot_series (h m c : Rat) (hm : m ≠ 0) :
     1 - c / h = circK (-1) (1 - m / h) (1 - c / m) := by
   unfold circK; grind
 
@@ -210,7 +201,7 @@ theorem fridge_cascade (Qc u1 u2 : Rat) :
 
 /-- Running an engine backwards is the circle inverse:
     u = η/(1 − η) = circInv(−η). -/
-theorem reverse_is_inverse (eta : Rat) (h : 1 - eta ≠ 0) :
+theorem reverse_is_inverse (eta : Rat) :
     eta / (1 - eta) = circInv (-eta) := by
   unfold circInv; grind
 
@@ -227,10 +218,7 @@ theorem carnot_fridge (h c : Rat) (hc : c ≠ 0) : 1 + (h - c) / c = h / c := by
 theorem curzon_ahlborn_half (s : Rat) : circK (-1) (1 - s) (1 - s) = 1 - s * s := by
   unfold circK; grind
 
-/-- CA engines in series also compose by ◯[−1] (and so do Otto cycles, whose
-    1 − η = r^(1−γ) multiplies with the compression ratios). -/
-theorem ratio_series (s1 s2 : Rat) : 1 - s1 * s2 = circK (-1) (1 - s1) (1 - s2) := by
-  unfold circK; grind
+-- `ratio_series`: same statement as `InfoFused.gini_simpson`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The second law composes: stages below their Carnot bounds (1 − ηᵢ ≥ rᵢ,
     rᵢ = T_out/T_in ≥ 0) make a cascade below the overall bound 1 − r₁r₂. -/
@@ -277,10 +265,7 @@ theorem qlog_qsum (f : Rat → Rat) (hf : ∀ u v, f (u * v) = f u * f v) (k u v
     (f (u * v) - 1) / k = circK k ((f u - 1) / k) ((f v - 1) / k) := by
   rw [hf]; unfold circK; grind
 
-/-- Rényi entropy log(1 + k·S)/k adds: the log of the lift. -/
-theorem renyi_adds {G : Type} [Add G] (L : Rat → G) (hL : ∀ x y, L (x * y) = L x + L y)
-    (k SA SB : Rat) : L (1 + k * circK k SA SB) = L (1 + k * SA) + L (1 + k * SB) := by
-  rw [circK_lift, hL]
+-- `renyi_adds` (Rényi entropy log(1 + k·S)/k adds): same statement as `InfoFused.linearize`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## 6. The Ising chain: series is parity, parallel is velocity, duality is the lens -/
 
@@ -293,10 +278,7 @@ theorem decimation_num (X1 X2 : Rat) : (X1 * X2 + 1) - (X1 + X2) = (X1 - 1) * (X
 theorem decimation_den (X1 X2 : Rat) : (X1 * X2 + 1) + (X1 + X2) = (X1 + 1) * (X2 + 1) := by
   grind
 
-/-- In the chance p that two linked spins disagree (tanh K = 1 − 2p), bonds in
-    series compose at k = −2, the parity weight (Matsui's piling-up rule). -/
-theorem ising_series (p1 p2 : Rat) : 1 - 2 * circK (-2) p1 p2 = (1 - 2 * p1) * (1 - 2 * p2) := by
-  unfold circK; grind
+-- `ising_series`: same statement as `InfoFused.bsc_polarization`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The lens of velocity addition, M(t) = (1 − t)/(1 + t). -/
 def lens (t : Rat) : Rat := (1 - t) / (1 + t)
@@ -383,7 +365,7 @@ theorem bond_zero_T (x y : Rat) : 1 + 0 * x + 0 * y + x * y = 1 + x * y := by gr
 /-- Two spins, ferromagnetic (0 ≤ a < 1): Z = 1 + 2az + z² has no real zero. -/
 theorem two_spin_no_real_zero (a z : Rat) (h0 : 0 ≤ a) (h1 : a < 1) :
     0 < 1 + 2 * a * z + z * z := by
-  have hs := sq_nonneg' (z + a)
+  have hs := Moves.Missing.sq_nonneg (z + a)
   have hp := Rat.mul_pos (show (0 : Rat) < 1 - a by grind) (show (0 : Rat) < 1 + a by grind)
   grind
 
@@ -424,9 +406,9 @@ theorem chain3_disc (a b : Rat) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) 
 
 /-- With i·i = −1, the operation at (k, q) read in units i·a is the operation at (i·k, −q):
     numerator…
-    The hypothesis is not used: the identity holds for every i (the Mathlib copy drops it). Over ℚ no i
-    has i·i = −1, so as stated here it is vacuous (Dec 8, 2026 review); read the Mathlib copy. -/
-theorem wick_num (i k a b : Rat) (hi : i * i = -1) :
+    The identity holds for every i, so it takes no hypothesis on i (the Dec 8, 2026 review found the old
+    i·i = −1 hypothesis vacuous over ℚ; dropped Dec 17, 2026, as the Mathlib copy does). -/
+theorem wick_num (i k a b : Rat) :
     i * a + i * b + k * (i * a) * (i * b) = i * (a + b + (i * k) * a * b) := by grind
 
 /-- …and denominator.  On the k = 0 axis thermal tanh addition (two walls)
@@ -444,7 +426,6 @@ theorem jarzynski_composes (xs ys : List Rat) :
     sumL (outer xs ys) - 1 = circ (sumL xs - 1) (sumL ys - 1) := by
   rw [outer_sum]; unfold circ; grind
 
-/-- Hess's law: coupled reactions multiply equilibrium constants. -/
-theorem hess (K1 K2 : Rat) : K1 * K2 - 1 = circ (K1 - 1) (K2 - 1) := partition_square K1 K2
+-- `hess` (Hess's law): same statement as `ThermoFused.partition_square`, kept there (one proof per fact, Dec 17, 2026).
 
 end ThermoFused

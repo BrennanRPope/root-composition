@@ -38,15 +38,15 @@
 -/
 
 import FusedAlgebra.Topics.Lean_7_2_11__FourierBridge
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung
+import FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity
+import FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder
+import FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse
 
 namespace FractionCore
 
-/-- A fraction times itself is never negative. -/
-theorem sq_nonneg (c : Rat) : 0 ≤ c * c := by
-  rcases @Rat.le_total 0 c with h | h
-  · exact Rat.mul_nonneg h h
-  · have h' : 0 ≤ -c := by grind
-    have := Rat.mul_nonneg h' h'; grind
+-- `sq_nonneg` (A fraction times itself is never negative): same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## A. Turns with fraction parts -/
 
@@ -62,7 +62,7 @@ theorem turn_closed (x y : Rat × Rat) (hx : x.1 * x.1 + x.2 * x.2 = 1) (hy : y.
 /-- Every fraction t gives a turn with fraction parts (the half-angle substitution). -/
 theorem turn_param (t : Rat) :
     ((1 - t * t) / (1 + t * t)) * ((1 - t * t) / (1 + t * t)) + (2 * t / (1 + t * t)) * (2 * t / (1 + t * t)) = 1 := by
-  have h : 1 + t * t ≠ 0 := by have := sq_nonneg t; grind
+  have h : 1 + t * t ≠ 0 := by have := Moves.Missing.sq_nonneg t; grind
   grind
 
 /-! ## B. Boosts with fraction parts -/
@@ -93,7 +93,7 @@ theorem boost_param (t : Rat) (h : t * t ≠ 1) :
 theorem boost_speed (t : Rat) (h : t * t ≠ 1) :
     (2 * t / (1 - t * t)) / ((1 + t * t) / (1 - t * t)) = 2 * t / (1 + t * t) := by
   have h1 : 1 - t * t ≠ 0 := by grind
-  have h2 : 1 + t * t ≠ 0 := by have := sq_nonneg t; grind
+  have h2 : 1 + t * t ≠ 0 := by have := Moves.Missing.sq_nonneg t; grind
   grind
 
 /-- Half-speeds compose by velocity addition, u = (s + t)/(1 + s·t), the operation at its wall. -/
@@ -114,11 +114,10 @@ theorem boost_half (s t : Rat) (hs : s * s ≠ 1) (ht : t * t ≠ 1) (hst : 1 + 
 
 /-- The speed of half-speed t, and the sine of the turn with half-angle tangent t. -/
 def sp (t : Rat) : Rat := 2 * t / (1 + t * t)
-/-- 1 + x² is positive. -/
-theorem den_pos (x : Rat) : 0 < 1 + x * x := by have := sq_nonneg x; grind
+-- `den_pos` (1 + x² is positive): same statement as `Moves.Limits.SwapOrder.col_c_pos`, kept there (one proof per fact, Dec 17, 2026).
 /-- The gap between two speeds. -/
 theorem sp_diff (x y : Rat) : sp y - sp x = 2 * (y - x) * (1 - x * y) / ((1 + x * x) * (1 + y * y)) := by
-  have hx := den_pos x; have hy := den_pos y
+  have hx := Moves.Limits.SwapOrder.col_c_pos x; have hy := Moves.Limits.SwapOrder.col_c_pos y
   simp only [sp]; grind
 /-- a ≤ c·D gives a/D ≤ c for positive D. -/
 theorem div_le_of (a c D : Rat) (hD : 0 < D) (h : a ≤ c * D) : a / D ≤ c := by
@@ -136,7 +135,7 @@ theorem le_div_of (a c D : Rat) (hD : 0 < D) (h : c * D ≤ a) : c ≤ a / D := 
     · grind
 /-- Speed grows with half-speed on [0, 1]. -/
 theorem sp_mono (x y : Rat) (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) : sp x ≤ sp y := by
-  have hD : 0 < (1 + x * x) * (1 + y * y) := Rat.mul_pos (den_pos x) (den_pos y)
+  have hD : 0 < (1 + x * x) * (1 + y * y) := Rat.mul_pos (Moves.Limits.SwapOrder.col_c_pos x) (Moves.Limits.SwapOrder.col_c_pos y)
   have hxy1 : x * y ≤ 1 := by
     have h1 := Rat.mul_le_mul_of_nonneg_left hy hx
     rw [Rat.mul_one] at h1
@@ -149,10 +148,10 @@ theorem sp_mono (x y : Rat) (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) : sp x
   rw [← sp_diff] at h4; grind
 /-- Speed grows at most twice as fast as half-speed on [0, 1]. -/
 theorem sp_lip (x y : Rat) (hx : 0 ≤ x) (hxy : x ≤ y) (_hy : y ≤ 1) : sp y - sp x ≤ 2 * (y - x) := by
-  have hD : 0 < (1 + x * x) * (1 + y * y) := Rat.mul_pos (den_pos x) (den_pos y)
+  have hD : 0 < (1 + x * x) * (1 + y * y) := Rat.mul_pos (Moves.Limits.SwapOrder.col_c_pos x) (Moves.Limits.SwapOrder.col_c_pos y)
   have hxy0 : 0 ≤ x * y := Rat.mul_nonneg hx (by grind)
   have hD1 : 1 ≤ (1 + x * x) * (1 + y * y) := by
-    have := sq_nonneg x; have := sq_nonneg y; have := Rat.mul_nonneg (sq_nonneg x) (sq_nonneg y); grind
+    have := Moves.Missing.sq_nonneg x; have := Moves.Missing.sq_nonneg y; have := Rat.mul_nonneg (Moves.Missing.sq_nonneg x) (Moves.Missing.sq_nonneg y); grind
   have h2 : 0 ≤ 2 * (y - x) := by grind
   have key : 2 * (y - x) * (1 - x * y) ≤ 2 * (y - x) * ((1 + x * x) * (1 + y * y)) := by
     apply Rat.mul_le_mul_of_nonneg_left _ h2; grind
@@ -290,13 +289,9 @@ theorem tsirelson_not_exact : ¬ ∃ s : Rat, s * s = 8 := by
 
 /-! ## E. The exponential as a limit: e trapped between fractions the operation builds -/
 
-theorem mul_pow' (x y : Rat) : ∀ n : Nat, (x * y) ^ n = x ^ n * y ^ n
-  | 0 => by simp [Rat.pow_zero]
-  | n + 1 => by rw [Rat.pow_succ, Rat.pow_succ, Rat.pow_succ, mul_pow' x y n]; grind
+-- `mul_pow'`: same statement as `Moves.ProofGolf.Young.mul_pow`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem one_pow' : ∀ n : Nat, (1 : Rat) ^ n = 1
-  | 0 => by simp [Rat.pow_zero]
-  | n + 1 => by rw [Rat.pow_succ, one_pow' n, Rat.mul_one]
+-- `one_pow'`: same statement as `Moves.Limits.GammaTFormToInfinity.one_pow_rat`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Bernoulli's inequality on fractions. -/
 theorem bernoulli (x : Rat) (hx : -1 ≤ x) : ∀ n : Nat, 1 + (n : Rat) * x ≤ (1 + x) ^ n
@@ -323,12 +318,11 @@ def up (n : Nat) : Rat := (1 + 1 / (n : Rat)) ^ (n + 1)
 
 theorem npos (n : Nat) (hn : 1 ≤ n) : (0 : Rat) < n := by exact_mod_cast hn
 
-theorem inv_pos' (x : Rat) (h : 0 < x) : 0 < 1 / x := by
-  rw [Rat.lt_div_iff h]; rw [Rat.zero_mul]; decide
+-- `inv_pos'`: same statement as `CircleOp.OsgoodInverse.one_div_pos`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The step 1 + 1/n is at least 1 and positive. -/
 theorem step_ge (n : Nat) (hn : 1 ≤ n) : 1 ≤ 1 + 1 / (n : Rat) ∧ 0 < 1 + 1 / (n : Rat) := by
-  have h := inv_pos' _ (npos n hn)
+  have h := CircleOp.OsgoodInverse.one_div_pos _ (npos n hn)
   generalize 1 / (n : Rat) = y at h ⊢
   constructor <;> grind
 
@@ -357,13 +351,13 @@ theorem low_step (n : Nat) (hn : 1 ≤ n) : low n ≤ low (n + 1) := by
   have hcast : ((n + 1 : Nat) : Rat) = N + 1 := by push_cast; rw [hNdef]
   unfold low; rw [hcast, hNdef, Rat.pow_succ]
   have hq := recip N hN; have hr := recip (N + 1) hN1
-  have hq0 := inv_pos' N hN; have hr0 := inv_pos' (N + 1) hN1
+  have hq0 := CircleOp.OsgoodInverse.one_div_pos N hN; have hr0 := CircleOp.OsgoodInverse.one_div_pos (N + 1) hN1
   generalize 1 / N = q at hq hq0 ⊢
   generalize 1 / (N + 1) = r at hr hr0 ⊢
   -- w = N·r, the inverse of 1 + q
   have hw : 0 < N * r := Rat.mul_pos hN hr0
   have hvw : (1 + q) * (N * r) = 1 := by grind
-  have hP : (1 + q) ^ n * (N * r) ^ n = 1 := by rw [← mul_pow', hvw, one_pow']
+  have hP : (1 + q) ^ n * (N * r) ^ n = 1 := by rw [← Moves.ProofGolf.Young.mul_pow, hvw, Moves.Limits.GammaTFormToInfinity.one_pow_rat]
   have hrr : r * r ≤ 1 := by
     have h1 : r ≤ 1 := by
       have := Rat.mul_le_mul_of_nonneg_left (show (1:Rat) ≤ N + 1 by grind) (Rat.le_of_lt hr0); grind
@@ -371,7 +365,7 @@ theorem low_step (n : Nat) (hn : 1 ≤ n) : low n ≤ low (n + 1) := by
   have hx : -1 ≤ -(r * r) := by grind
   have huw : (1 + r) * (N * r) = 1 + -(r * r) := by grind
   have hb := bernoulli _ hx n
-  rw [← huw, mul_pow', hNdef] at hb
+  rw [← huw, Moves.ProofGolf.Young.mul_pow, hNdef] at hb
   have hb2 := Rat.mul_le_mul_of_nonneg_right hb (show 0 ≤ 1 + r by grind)
   have hpoly : 1 ≤ (1 + N * -(r * r)) * (1 + r) := by
     have he : (1 + N * -(r * r)) * (1 + r) = 1 + r * r * r := by grind
@@ -390,13 +384,13 @@ theorem up_step (n : Nat) (hn : 1 ≤ n) : up (n + 1) ≤ up n := by
   have hcast : ((n + 1 : Nat) : Rat) = N + 1 := by push_cast; rw [hNdef]
   unfold up; rw [hcast, hNdef]
   have hq := recip N hN; have hr := recip (N + 1) hN1; have hs := recip (N + 2) hN2
-  have hq0 := inv_pos' N hN; have hr0 := inv_pos' (N + 1) hN1; have hs0 := inv_pos' (N + 2) hN2
+  have hq0 := CircleOp.OsgoodInverse.one_div_pos N hN; have hr0 := CircleOp.OsgoodInverse.one_div_pos (N + 1) hN1; have hs0 := CircleOp.OsgoodInverse.one_div_pos (N + 2) hN2
   generalize 1 / N = q at hq hq0 ⊢
   generalize 1 / (N + 1) = r at hr hr0 ⊢
   generalize 1 / (N + 2) = t at hs hs0
   have hw : 0 < (N + 1) * t := Rat.mul_pos hN1 hs0
   have hQ : (1 + r) ^ (n + 1 + 1) * ((N + 1) * t) ^ (n + 1 + 1) = 1 := by
-    rw [← mul_pow', show (1 + r) * ((N + 1) * t) = 1 by grind, one_pow']
+    rw [← Moves.ProofGolf.Young.mul_pow, show (1 + r) * ((N + 1) * t) = 1 by grind, Moves.Limits.GammaTFormToInfinity.one_pow_rat]
   have hx : -1 ≤ q * t := by have := Rat.mul_pos hq0 hs0; grind
   have hb := bernoulli _ hx (n + 1)
   rw [hcast] at hb
@@ -408,7 +402,7 @@ theorem up_step (n : Nat) (hn : 1 ≤ n) : up (n + 1) ≤ up n := by
   apply cancel_pos _ _ (((N + 1) * t) ^ (n + 1 + 1)) (Rat.pow_pos hw)
   rw [hQ]
   have key : ∀ w : Rat, (1 + q) * w = 1 + q * t → (1 + q) ^ (n + 1) * w ^ (n + 1 + 1) = (1 + q * t) ^ (n + 1) * w := by
-    intro w hw'; rw [Rat.pow_succ w (n + 1), ← hw', mul_pow', Rat.mul_assoc]
+    intro w hw'; rw [Rat.pow_succ w (n + 1), ← hw', Moves.ProofGolf.Young.mul_pow, Rat.mul_assoc]
   have := key _ hvw
   rw [this]
   exact Rat.le_trans hpoly hb2

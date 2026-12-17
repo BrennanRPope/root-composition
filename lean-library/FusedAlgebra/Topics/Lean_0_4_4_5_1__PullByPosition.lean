@@ -1,4 +1,5 @@
 import FusedAlgebra.Topics.Lean_0_4_4_5__GainLose
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 
 /-
   0.4.4.5.1 Pull by position: a number system whose new unit's square varies from grain to grain
@@ -115,7 +116,7 @@ theorem complex_dual_reading (c : Rat × Rat × Rat × Rat) :
   constructor
   · intro h
     rcases h with ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
-    · have := FractionCore.sq_nonneg c2; exfalso; grind
+    · have := Moves.Missing.sq_nonneg c2; exfalso; grind
     · have : c4 * c4 = 0 := by grind
       exact ⟨h1, h2, h3, sqz this⟩
   · intro ⟨h1, h2, h3, h4⟩; right; subst h1; subst h2; subst h3; subst h4; grind
@@ -152,15 +153,15 @@ theorem transport_mul (p q p' q' : Rat) (r : Rat × Rat) (h : umul p' q' r r = (
 theorem no_complex_to_dual : ¬ ∃ r : Rat × Rat, umul 0 0 r r = (-1, 0) := by
   intro ⟨⟨r1, r2⟩, h⟩
   simp only [umul, Prod.mk.injEq] at h
-  have := FractionCore.sq_nonneg r1; grind
+  have := Moves.Missing.sq_nonneg r1; grind
 
 /-- Dual to complex: the ghost must go to a value of the complex grain squaring to 0, and only 0 does. -/
 theorem dual_to_complex_drops (r : Rat × Rat) (h : umul 0 (-1) r r = (0, 0)) : r = (0, 0) := by
   obtain ⟨r1, r2⟩ := r
   simp only [umul, Prod.mk.injEq] at h ⊢
   obtain ⟨h1, h2⟩ := h
-  have e1 := FractionCore.sq_nonneg r1
-  have e2 := FractionCore.sq_nonneg r2
+  have e1 := Moves.Missing.sq_nonneg r1
+  have e2 := Moves.Missing.sq_nonneg r2
   have hab : r1 * r2 = 0 := by grind
   rcases Rat.mul_eq_zero.1 hab with h | h
   · subst h; exact ⟨rfl, sqz (by grind)⟩
@@ -177,7 +178,7 @@ theorem transport_pulls (w w' : Rat) (hw : 0 < w) :
     have hxy : x * y = 0 := by grind
     rcases Rat.mul_eq_zero.1 hxy with hx | hy
     · subst hx; exact ⟨y, by grind⟩
-    · subst hy; have := FractionCore.sq_nonneg x; exfalso; grind
+    · subst hy; have := Moves.Missing.sq_nonneg x; exfalso; grind
   · intro ⟨y, hy⟩
     exact ⟨(0, y), by simp only [umul, Prod.mk.injEq]; constructor <;> grind⟩
 
@@ -229,10 +230,10 @@ theorem connected_only_common (n x : Rat × Rat × Rat × Rat)
   -- the energy: Σ xᵢ·pullᵢ = −Σ nᵢ (x_{i+1} − xᵢ)²
   have energy : n0 * ((x1 - x0) * (x1 - x0)) + n1 * ((x2 - x1) * (x2 - x1)) + n2 * ((x3 - x2) * (x3 - x2))
       + n3 * ((x0 - x3) * (x0 - x3)) = 0 := by grind
-  have s0 : 0 ≤ n0 * ((x1 - x0) * (x1 - x0)) := Rat.mul_nonneg (by grind) (FractionCore.sq_nonneg _)
-  have s1 : 0 ≤ n1 * ((x2 - x1) * (x2 - x1)) := Rat.mul_nonneg (by grind) (FractionCore.sq_nonneg _)
-  have s2 : 0 ≤ n2 * ((x3 - x2) * (x3 - x2)) := Rat.mul_nonneg (by grind) (FractionCore.sq_nonneg _)
-  have s3 : 0 ≤ n3 * ((x0 - x3) * (x0 - x3)) := Rat.mul_nonneg (by grind) (FractionCore.sq_nonneg _)
+  have s0 : 0 ≤ n0 * ((x1 - x0) * (x1 - x0)) := Rat.mul_nonneg (by grind) (Moves.Missing.sq_nonneg _)
+  have s1 : 0 ≤ n1 * ((x2 - x1) * (x2 - x1)) := Rat.mul_nonneg (by grind) (Moves.Missing.sq_nonneg _)
+  have s2 : 0 ≤ n2 * ((x3 - x2) * (x3 - x2)) := Rat.mul_nonneg (by grind) (Moves.Missing.sq_nonneg _)
+  have s3 : 0 ≤ n3 * ((x0 - x3) * (x0 - x3)) := Rat.mul_nonneg (by grind) (Moves.Missing.sq_nonneg _)
   have z0 : n0 * ((x1 - x0) * (x1 - x0)) = 0 := by grind
   have z1 : n1 * ((x2 - x1) * (x2 - x1)) = 0 := by grind
   have z2 : n2 * ((x3 - x2) * (x3 - x2)) = 0 := by grind

@@ -27,7 +27,7 @@ open scoped CircleOp
 section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
-theorem star_def (a b : R) : a ◯ b = a + b + a * b := rfl
+-- `star_def`: same statement as `ShapeDependencies.circ_needs_add_and_mul`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## 1. Helix–coil is the dial gas -/
 
@@ -129,9 +129,7 @@ theorem mwc_c_one (L a : R) (n : Nat) :
 
 /-! ## 4. Copying fidelity -/
 
-/-- A mistake survives two checks only if both miss: catches combine by the "or" law. -/
-theorem catch_two (c₁ c₂ : R) : 1 - circK (-1) c₁ c₂ = (1 - c₁) * (1 - c₂) := by
-  unfold circK; grind
+-- `catch_two` (A mistake survives two checks only if both miss): same statement as `HoloGluing.complement_mul`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem catch_three (c₁ c₂ c₃ : R) :
     1 - circK (-1) (circK (-1) c₁ c₂) c₃ = (1 - c₁) * (1 - c₂) * (1 - c₃) := by

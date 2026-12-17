@@ -26,6 +26,8 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics
 import FusedAlgebra.Topics.Lean_4_1_1__Relativity
 import FusedAlgebra.Topics.Lean_4_1_2__TwistedBoosts
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix
 
 namespace Electromagnetism
 open CircleOp ThermoFused Relativity
@@ -329,36 +331,27 @@ theorem charge_conserved (k : Fin 4 → Rat) (F : Fin 4 → Fin 4 → Rat)
 
 /-! ## 6. Born–Infeld's field cap -/
 
-theorem sq_nn (s : Rat) : 0 ≤ s * s := by
-  rcases (@Rat.le_total 0 s) with h | h
-  · exact Rat.mul_nonneg h h
-  · have h1 : 0 ≤ -s := by grind
-    have := Rat.mul_nonneg h1 h1
-    grind
+-- `sq_nn`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem sq_pos' (b : Rat) (hb : b ≠ 0) : 0 < b * b := by
-  have h := sq_nn b
-  have hne : b * b ≠ 0 := by
-    intro h0; rcases Rat.mul_eq_zero.mp h0 with h1 | h1 <;> exact hb h1
-  grind
+-- `sq_pos'`: same statement as `LeaningHelix.Spin.sq_pos'`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- With E² = b²D²/(b² + D²), the field stays below the wall b² (stated with the positive
     denominator cleared): b²·D² < b²·(b² + D²). -/
 theorem bi_cap (b D : Rat) (hb : b ≠ 0) : b * b * (D * D) < b * b * (b * b + D * D) := by
-  have h1 := sq_pos' b hb
+  have h1 := LeaningHelix.Spin.sq_pos' b hb
   have h2 : 0 < (b * b) * (b * b) := Rat.mul_pos h1 h1
   grind
 
 /-- The denominator b² + D² is positive. -/
 theorem bi_den_pos (b D : Rat) (hb : b ≠ 0) : 0 < b * b + D * D := by
-  have h1 := sq_pos' b hb
-  have h2 := sq_nn D
+  have h1 := LeaningHelix.Spin.sq_pos' b hb
+  have h2 := Moves.Missing.sq_nonneg D
   grind
 
 /-- And the exact inverse: with e = E²/b² = D²/(b² + D²), D²/b² = e/(1 − e). -/
 theorem bi_inverse (b D : Rat) (hb : b ≠ 0) :
     (D * D / (b * b + D * D)) / (1 - D * D / (b * b + D * D)) = D * D / (b * b) := by
-  have hb2 : b * b ≠ 0 := by have := sq_pos' b hb; grind
+  have hb2 : b * b ≠ 0 := by have := LeaningHelix.Spin.sq_pos' b hb; grind
   have hden : b * b + D * D ≠ 0 := by have := bi_den_pos b D hb; grind
   have e1 : 1 - D * D / (b * b + D * D) = b * b / (b * b + D * D) := by grind
   rw [e1]

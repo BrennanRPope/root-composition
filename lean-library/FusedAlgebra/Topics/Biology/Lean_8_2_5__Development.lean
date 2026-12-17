@@ -15,6 +15,7 @@
   statement changed.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Topics.Lean_7_2_6__Dynamics
 
 namespace Development
 open CircleOp Lean.Grind
@@ -26,13 +27,10 @@ open scoped CircleOp
 section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
--- LIBRARY: star_def was an exact twin of MolecularBiology.star_def and is removed.
+-- LIBRARY: star_def was an exact twin of ShapeDependencies.circ_needs_add_and_mul and is removed.
 
 -- LIBRARY: pow_mul' is an exact twin of Dynamics.pow_mul_R, kept because later proofs here use it and Dynamics is not imported.
-theorem pow_mul' (a : R) (m n : Nat) : a ^ (m * n) = (a ^ m) ^ n := by
-  induction n with
-  | zero => rw [Nat.mul_zero, Semiring.pow_zero, Semiring.pow_zero]
-  | succ n ih => rw [Nat.mul_succ, pow_add', ih, Semiring.pow_succ]
+-- `pow_mul'`: same statement as `Dynamics.pow_mul_R`, kept there (one proof per fact, Dec 17, 2026).
 
 -- LIBRARY: mpow_mpow (**Powers compose.** mpow(mpow(x, a), b) = mpow(x, a·b)) was an exact twin of Dynamics.mpow_mpow and is removed.
 
@@ -47,7 +45,7 @@ theorem gompertz_steps (l n : Nat) (x : R) : 1 + iter l n x = (1 + x) ^ (l ^ n) 
   | zero => simp only [iter]; rw [Nat.pow_zero, Semiring.pow_one]
   | succ n ih =>
     simp only [iter]
-    rw [mpow_lift, ih, ← pow_mul', Nat.pow_succ]
+    rw [mpow_lift, ih, ← Dynamics.pow_mul_R, Nat.pow_succ]
 
 /-- Von Bertalanffy growth (power 3): size/asymptote = (1 + x)³ = 1 + mpow(x, 3). -/
 theorem bertalanffy (x : R) : (1 + x) ^ 3 = 1 + mpow x 3 := (mpow_lift x 3).symm

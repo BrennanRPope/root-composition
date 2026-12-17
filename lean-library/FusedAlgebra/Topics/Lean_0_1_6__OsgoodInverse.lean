@@ -228,7 +228,7 @@ theorem fan_step (c n : Nat) : fan c (n + 1) = fan c n + root c n + root c (n + 
     rw [e1, e2] <;> grind
   · have e1 : n + 1 - c = 0 := by omega
     have e2 : n - c = 0 := by omega
-    rw [e1, e2] <;> simp
+    rw [e1, e2]
 
 /-- Every fan member starts at 0. -/
 theorem fan_zero (c : Nat) : fan c 0 = 0 := by

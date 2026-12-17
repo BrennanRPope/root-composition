@@ -16,6 +16,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log
 import FusedAlgebra.Topics.Lean_0_3_1__E
+import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
 
 namespace Moves.Limits.StirlingStep
 
@@ -59,7 +60,7 @@ theorem atSum_eq_rsum (z : Rat) : ∀ m, atSum z m = rsum (atTerm z) m
 
 theorem atTerm_nonneg {z : Rat} (hz : 0 ≤ z) (k : Nat) : 0 ≤ atTerm z k := by
   unfold atTerm
-  exact Rat.mul_nonneg (Rat.mul_nonneg (by grind) (pow_nonneg' (sq_nonneg' z) k)) (odd_inv_le_one k).1
+  exact Rat.mul_nonneg (Rat.mul_nonneg (by grind) (Moves.Limits.Gamma.X_pow_nonneg (Moves.Missing.sq_nonneg z) k)) (odd_inv_le_one k).1
 
 theorem atSum_two (z : Rat) : atSum z 2 = 2 * z + 2 * z * (z * z) * 3⁻¹ := by
   simp only [atSum, atTerm, Rat.pow_zero, Rat.pow_one]
@@ -79,7 +80,7 @@ theorem atSum_mono {z : Rat} (hz : 0 ≤ z) : ∀ m, atSum z 2 ≤ atSum z (m + 
 theorem atTerm_succ_le {z : Rat} (hz : 0 ≤ z) (k : Nat) :
     atTerm z (k + 1) ≤ 2 * z * (z * z) * 3⁻¹ * (z * z) ^ k := by
   unfold atTerm
-  have hp : 0 ≤ 2 * z * (z * z) ^ (k + 1) := Rat.mul_nonneg (by grind) (pow_nonneg' (sq_nonneg' z) _)
+  have hp : 0 ≤ 2 * z * (z * z) ^ (k + 1) := Rat.mul_nonneg (by grind) (Moves.Limits.Gamma.X_pow_nonneg (Moves.Missing.sq_nonneg z) _)
   have hk : (2 * ((k + 1 : Nat) : Rat) + 1)⁻¹ ≤ 3⁻¹ := by
     have h3 : (3 : Rat) ≤ 2 * ((k + 1 : Nat) : Rat) + 1 := by
       have := Rat.natCast_nonneg (a := k); push_cast; grind
@@ -97,14 +98,14 @@ theorem atTerm_succ_le {z : Rat} (hz : 0 ≤ z) (k : Nat) :
 theorem atSum_le_cap {z : Rat} (hz : 0 ≤ z) (hz1 : z * z < 1) (m : Nat) :
     atSum z m ≤ 2 * z + 2 * z * (z * z) * 3⁻¹ * (1 - z * z)⁻¹ := by
   have hw : 0 ≤ (1 - z * z)⁻¹ := Rat.le_of_lt (Rat.inv_pos.mpr (by grind))
-  have hc : 0 ≤ 2 * z * (z * z) * 3⁻¹ := Rat.mul_nonneg (Rat.mul_nonneg (by grind) (sq_nonneg' z)) (by grind)
+  have hc : 0 ≤ 2 * z * (z * z) * 3⁻¹ := Rat.mul_nonneg (Rat.mul_nonneg (by grind) (Moves.Missing.sq_nonneg z)) (by grind)
   cases m with
   | zero => show (0 : Rat) ≤ _; exact Rat.add_nonneg (by grind) (Rat.mul_nonneg hc hw)
   | succ m =>
     have g := yield_partial_sum_at_most_geometric_series_by_termwise_bound (fun k => atTerm z (k + 1))
       (2 * z * (z * z) * 3⁻¹) (z * z) hz1 (atTerm_succ_le hz) m
     have hrest : 0 ≤ 2 * z * (z * z) * 3⁻¹ * (z * z) ^ m * (1 - z * z)⁻¹ :=
-      Rat.mul_nonneg (Rat.mul_nonneg hc (pow_nonneg' (sq_nonneg' z) m)) hw
+      Rat.mul_nonneg (Rat.mul_nonneg hc (Moves.Limits.Gamma.X_pow_nonneg (Moves.Missing.sq_nonneg z) m)) hw
     have shift : ∀ m, atSum z (m + 1) = atTerm z 0 + rsum (fun k => atTerm z (k + 1)) m := by
       intro m; induction m with
       | zero => simp [atSum, rsum]; grind
@@ -119,11 +120,11 @@ theorem tail_ge_two_terms {z : Rat} (hz : 0 ≤ z) (hz1 : z * z < 1) (m : Nat) :
   unfold tail
   have hs : size z = z := by unfold size; split <;> grind
   rw [hs]
-  have hp : 0 ≤ 2 * z * (z * z) ^ m := Rat.mul_nonneg (by grind) (pow_nonneg' (sq_nonneg' z) m)
+  have hp : 0 ≤ 2 * z * (z * z) ^ m := Rat.mul_nonneg (by grind) (Moves.Limits.Gamma.X_pow_nonneg (Moves.Missing.sq_nonneg z) m)
   have hw : (1 - z * z) * (1 - z * z)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
   have hle : 1 + z * z ≤ (1 - z * z)⁻¹ := by
     have hpos : 0 < (1 - z * z)⁻¹ := Rat.inv_pos.mpr (by grind)
-    have h4 : 0 ≤ (z * z) * (z * z) := sq_nonneg' _
+    have h4 : 0 ≤ (z * z) * (z * z) := Moves.Missing.sq_nonneg _
     have : (1 + z * z) * (1 - z * z) ≤ 1 := by grind
     have := Rat.mul_le_mul_of_nonneg_right this (Rat.le_of_lt hpos)
     grind
@@ -147,12 +148,12 @@ theorem log_between_two_terms_and_geometric_cap (y : Rat) (hy : 1 ≤ y) :
     have step : atSum (zOf y) (m + 2) = atSum (zOf y) m + atTerm (zOf y) m + atTerm (zOf y) (m + 1) := rfl
     have t1 : atTerm (zOf y) m ≤ 2 * zOf y * (zOf y * zOf y) ^ m := by
       unfold atTerm
-      have hp : 0 ≤ 2 * zOf y * (zOf y * zOf y) ^ m := Rat.mul_nonneg (by grind) (pow_nonneg' (sq_nonneg' _) m)
+      have hp : 0 ≤ 2 * zOf y * (zOf y * zOf y) ^ m := Rat.mul_nonneg (by grind) (Moves.Limits.Gamma.X_pow_nonneg (Moves.Missing.sq_nonneg _) m)
       have := Rat.mul_le_mul_of_nonneg_left (odd_inv_le_one m).2 hp
       grind
     have t2 : atTerm (zOf y) (m + 1) ≤ 2 * zOf y * (zOf y * zOf y) ^ m * (zOf y * zOf y) := by
       unfold atTerm
-      have hp : 0 ≤ 2 * zOf y * (zOf y * zOf y) ^ (m + 1) := Rat.mul_nonneg (by grind) (pow_nonneg' (sq_nonneg' _) _)
+      have hp : 0 ≤ 2 * zOf y * (zOf y * zOf y) ^ (m + 1) := Rat.mul_nonneg (by grind) (Moves.Limits.Gamma.X_pow_nonneg (Moves.Missing.sq_nonneg _) _)
       have := Rat.mul_le_mul_of_nonneg_left (odd_inv_le_one (m + 1)).2 hp
       rw [Rat.pow_succ] at this; grind
     grind

@@ -60,8 +60,7 @@ theorem circ_zero (a : R) : circ a 0 = a := by
 theorem zero_circ (a : R) : circ 0 a = a := by
   unfold circ; grind
 
-/-- The circle operation is never less than its two pieces added: the corner a·b is extra. -/
-theorem circ_excess (a b : R) : circ a b = (a + b) + a * b := rfl
+-- `circ_excess` (The circle operation is never less than its two pieces added): same statement as `CircleOp.circ_def`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ### The weighted family a ◯[k] b = a + b + k·a·b -/
 
@@ -246,7 +245,7 @@ theorem sumL_map_cons (a : R) (gs : List (List R)) :
 theorem one_add_foldCirc_eq_corners (l : List R) :
     1 + foldCirc l = sumL ((groups l).map prodL) := by
   induction l with
-  | nil => simp only [foldCirc, groups, List.map, prodL, sumL] <;> grind
+  | nil => simp only [foldCirc, groups, List.map, prodL, sumL]
   | cons a l ih =>
     simp only [foldCirc, groups, List.map_append]
     rw [sumL_append, sumL_map_cons, ← ih]

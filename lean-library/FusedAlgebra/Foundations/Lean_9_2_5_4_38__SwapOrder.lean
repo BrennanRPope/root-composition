@@ -32,17 +32,7 @@ open Moves.Limits.AngleArea Moves.Limits.IntegralRules Moves.Limits.PiNumber
 
 /-! ## Squeezes and finitely many conditions at once -/
 
-/-- X ≤ Y when, for every ε > 0, some u is at least X and some l is at most Y with u − l ≤ ε. -/
-theorem le_of_gap_squeeze {X Y : Bracket} (h : ∀ ε : Rat, 0 < ε → ∃ l u : Rat, X ≤ ofRat u ∧ ofRat l ≤ Y ∧ u - l ≤ ε) :
-    X ≤ Y := by
-  intro n
-  by_cases hc : X.lo n ≤ Y.hi n
-  · exact hc
-  · have hlt : Y.hi n < X.lo n := Rat.not_le.mp hc
-    obtain ⟨l, u, hu, hl, hg⟩ := h ((X.lo n - Y.hi n) / 2) (by grind)
-    have h1 : X.lo n ≤ u := hu n
-    have h2 : l ≤ Y.hi n := hl n
-    grind
+-- `le_of_gap_squeeze` (X ≤ Y when, for every ε > 0, some u is at least X and some l is at most Y with u − l ≤ ε): same statement as `Moves.Limits.GammaTForm.le_of_close_fraction_bounds`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Finitely many conditions, each true from some point on, are all true from one point on. -/
 theorem eventually_all_of (P : Nat → Nat → Prop) (h : ∀ k, ∃ m0, ∀ m, m0 ≤ m → P k m) :
@@ -121,10 +111,10 @@ theorem yield_equal_iterated_areas_by_swapping_order {a b c d : Rat} (X : BoxHei
   have sHi : ∀ nx ns m, S.area ≤ ofRat (gridSum a b (fun x0 x1 => gridSum c d (ce m x0 x1) ns) nx) := fun nx ns m => by
     rw [gridSum_swap]; exact area_le_grid_ceiling_of S _ (fun s0 s1 h1 h2 h3 => (hS nx m s0 s1 h1 h2 h3).2) ns
   constructor
-  · exact le_of_gap_squeeze fun ε hε => by
+  · exact Moves.Limits.GammaTForm.le_of_close_fraction_bounds fun ε hε => by
       obtain ⟨nx, ns, m, hg⟩ := hgap ε hε
       exact ⟨_, _, xHi nx ns m, sLo nx ns m, hg⟩
-  · exact le_of_gap_squeeze fun ε hε => by
+  · exact Moves.Limits.GammaTForm.le_of_close_fraction_bounds fun ε hε => by
       obtain ⟨nx, ns, m, hg⟩ := hgap ε hε
       exact ⟨_, _, sHi nx ns m, xLo nx ns m, hg⟩
 
@@ -140,7 +130,7 @@ theorem yield_equal_iterated_areas_by_swapping_order {a b c d : Rat} (X : BoxHei
     (9.2.5.4.19), on box heights. Mathlib: `MeasureTheory.integral_mono`. -/
 theorem yield_area_monotone_in_curve_of_box_heights {a b : Rat} (B B' : BoxHeights a b)
     (h : ∀ t ht, B.height t ht ≤ B'.height t ht) : B.area ≤ B'.area :=
-  le_of_gap_squeeze fun ε hε => by
+  Moves.Limits.GammaTForm.le_of_close_fraction_bounds fun ε hε => by
     obtain ⟨N, hN⟩ := B.closes ε hε
     obtain ⟨m, hm⟩ := hN N (Nat.le_refl _)
     exact ⟨gridSum a b (B.floor m) N, gridSum a b (B.ceiling m) N,
@@ -158,7 +148,7 @@ theorem sub_le_of_le_add {A B C : Bracket} (h : C ≤ add A B) : sub C A ≤ B :
 
 theorem col_q (t s : Rat) : t * t + (t * s) * (t * s) = (t * t) * (1 + s * s) := by grind
 
-theorem col_c_pos (s : Rat) : 0 < 1 + s * s := by have := GregoryAngle.sq_nonneg_q s; grind
+theorem col_c_pos (s : Rat) : 0 < 1 + s * s := by have := Moves.Missing.sq_nonneg s; grind
 
 theorem col_q_mono {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) (s : Rat) :
     x * x + (x * s) * (x * s) ≤ y * y + (y * s) * (y * s) := by
@@ -216,7 +206,7 @@ theorem col_strip (s : Rat) {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) :
   have hk0 : 0 ≤ (2 * (1 + s * s))⁻¹ := by have := inv_pos_rat h2c; grind
   have hq := col_q_mono hx hxy s
   have hqx := row_nonneg x s
-  have hsq := GregoryAngle.sq_nonneg_q (y - x)
+  have hsq := Moves.Missing.sq_nonneg (y - x)
   have kd : 2 * ((2 * (1 + s * s))⁻¹ * (y * y + (y * s) * (y * s) - (x * x + (x * s) * (x * s)))) = y * y - x * x := by
     rw [col_q, col_q]; grind
   have e := col_rule_sub (2 * (1 + s * s))⁻¹ (exp (-(x * x + (x * s) * (x * s)))) (exp (-(y * y + (y * s) * (y * s))))
@@ -259,7 +249,7 @@ theorem gridSum_le_of {a b : Rat} (hab : a ≤ b) (h h' : Rat → Rat → Rat) (
     (hh : ∀ k, k < boxCount n → h (boxPoint a b n k) (boxPoint a b n (k + 1)) ≤ h' (boxPoint a b n k) (boxPoint a b n (k + 1))) :
     gridSum a b h n ≤ gridSum a b h' n := by
   unfold gridSum
-  exact rsum_ge_sum_le _ fun k hk => Rat.mul_le_mul_of_nonneg_right (hh k hk) (boxWidth_nonneg hab n)
+  exact CircleOp.E.rsum_le _ _ _ fun k hk => Rat.mul_le_mul_of_nonneg_right (hh k hk) (boxWidth_nonneg hab n)
 
 theorem gridSum_nonneg_of {a b : Rat} (hab : a ≤ b) (h : Rat → Rat → Rat) (n : Nat) (hh : ∀ x y, 0 ≤ h x y) :
     0 ≤ gridSum a b h n := by
@@ -324,7 +314,7 @@ theorem col_height_anti {t s s' : Rat} (ht : 0 ≤ t) (hs : 0 ≤ s) (hss : s �
   refine mul_le_mul_left_of_nonneg (fun _ => ht) (exp_neg_antitone (row_nonneg t s) ?_)
   rw [col_q, col_q]
   have h1 := sq_le_sq_of hs hss
-  have h2 := GregoryAngle.sq_nonneg_q t
+  have h2 := Moves.Missing.sq_nonneg t
   exact Rat.mul_le_mul_of_nonneg_left (by grind) h2
 
 theorem cell_floor (m : Nat) {x0 x1 s s1 t : Rat} (h0 : 0 ≤ x0) (h01 : x0 ≤ x1) (h1R : x1 ≤ R) (hs : 0 ≤ s)
@@ -428,7 +418,7 @@ theorem wedge_gap (ε : Rat) (hε : 0 < ε) : ∃ nx ns m,
     rw [← rsum_sub]; apply rsum_congr; intro k _; grind
   have tel := rsum_telescope (fun k => Cm (sj k)) K
   have bound : rsum (fun k => Cp (sj k) - Cm (sj k)) K ≤ rsum (fun _ => ε / 2) K :=
-    rsum_ge_sum_le _ fun k hk => hM M (Nat.le_refl _) k (by omega) (by omega)
+    CircleOp.E.rsum_le _ _ _ fun k hk => hM M (Nat.le_refl _) k (by omega) (by omega)
   rw [rsum_const] at bound
   have hw0 : 0 ≤ w := boxWidth_nonneg (by decide) ns
   have hwK : w * (K : Rat) = 1 - 0 := boxWidth_mul_count 0 1 ns
@@ -457,7 +447,7 @@ end Wedge
 
 theorem angleRate_anti {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) : angleRate y ≤ angleRate x := by
   unfold angleRate
-  exact ToInfinity.inv_le_inv_of_le (by have := GregoryAngle.sq_nonneg_q x; grind) (by have := sq_le_sq_of hx hxy; grind)
+  exact ToInfinity.inv_le_inv_of_le (by have := Moves.Missing.sq_nonneg x; grind) (by have := sq_le_sq_of hx hxy; grind)
 
 theorem angleRate_nonneg (s : Rat) : 0 ≤ angleRate s := Rat.le_of_lt (GregoryAngle.inv_one_add_sq s).1
 
@@ -472,9 +462,9 @@ theorem angleArea_rise {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) :
   have piece : areaUnder angleRate u v 1 huv (by decide) hs ≈ sub (angleArea v hv) (angleArea u hu) :=
     right_equal_sub_of_add_equal (equal_symm split) (equal_refl _)
   have lo := yield_area_monotone_in_curve_of_fraction_curves huv Rat.le_refl (by decide)
-    (ExpOfLog.slope_const (angleRate v) u v) hs (fun x hx hxv => angleRate_anti (by grind) hxv)
+    (Moves.Limits.ChainRule.slope_const (angleRate v) u v) hs (fun x hx hxv => angleRate_anti (by grind) hxv)
   have hi := yield_area_monotone_in_curve_of_fraction_curves huv (by decide) Rat.le_refl hs
-    (ExpOfLog.slope_const (angleRate u) u v) (fun x hx _ => angleRate_anti hu hx)
+    (Moves.Limits.ChainRule.slope_const (angleRate u) u v) (fun x hx _ => angleRate_anti hu hx)
   have c1 := ExpOfLog.area_const_equal huv (angleRate v)
   have c2 := ExpOfLog.area_const_equal huv (angleRate u)
   rw [show (v - u) * angleRate v = angleRate v * (v - u) by grind,
@@ -483,9 +473,9 @@ theorem angleArea_rise {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) :
 
 theorem angleArea_zero : angleArea 0 Rat.le_refl ≈ ofRat 0 := by
   have lo := yield_area_monotone_in_curve_of_fraction_curves (Rat.le_refl : (0 : Rat) ≤ 0) Rat.le_refl (by decide)
-    (ExpOfLog.slope_const 0 0 0) (angleRate_slope (a := 0) (b := 0) Rat.le_refl) (fun x _ _ => angleRate_nonneg x)
+    (Moves.Limits.ChainRule.slope_const 0 0 0) (angleRate_slope (a := 0) (b := 0) Rat.le_refl) (fun x _ _ => angleRate_nonneg x)
   have hi := yield_area_monotone_in_curve_of_fraction_curves (Rat.le_refl : (0 : Rat) ≤ 0) (by decide) Rat.le_refl
-    (angleRate_slope (a := 0) (b := 0) Rat.le_refl) (ExpOfLog.slope_const 1 0 0)
+    (angleRate_slope (a := 0) (b := 0) Rat.le_refl) (Moves.Limits.ChainRule.slope_const 1 0 0)
     (fun x _ _ => by unfold angleRate; exact (GregoryAngle.inv_one_add_sq x).2.1)
   have c1 := ExpOfLog.area_const_equal (Rat.le_refl : (0 : Rat) ≤ 0) 0
   have c2 := ExpOfLog.area_const_equal (Rat.le_refl : (0 : Rat) ≤ 0) 1
@@ -548,7 +538,7 @@ variable (R : Rat) (hR : 0 ≤ R)
 def lowConst : Bracket := scale (1 / 2) (sub (ofRat 1) (exp (-(R * R))))
 
 theorem lowConst_nonneg : ofRat 0 ≤ lowConst R :=
-  zero_le_scale (by decide +kernel) (zero_le_sub_of_le (exp_neg_le_one (GregoryAngle.sq_nonneg_q R)))
+  zero_le_scale (by decide +kernel) (zero_le_sub_of_le (exp_neg_le_one (Moves.Missing.sq_nonneg R)))
 
 theorem half_nonneg' : ofRat 0 ≤ ofRat (1 / 2) := fun _ => by show (0 : Rat) ≤ 1 / 2; decide +kernel
 
@@ -577,7 +567,7 @@ theorem wedge_col_ge (s : Rat) (hs : 0 ≤ s ∧ s ≤ 1) :
           (2 * (1 + s * s))⁻¹ * (1 - (exp (-(R * R))).lo n) by rw [col_factor]; grind]
         exact scale_holds _ (sub_holds (ofRat_holds 1 n) (holds_lo _ n))⟩
   have Es : exp (-(R * R + (R * s) * (R * s))) ≤ exp (-(R * R)) :=
-    exp_neg_antitone (GregoryAngle.sq_nonneg_q R) (by have := GregoryAngle.sq_nonneg_q (R * s); grind)
+    exp_neg_antitone (Moves.Missing.sq_nonneg R) (by have := Moves.Missing.sq_nonneg (R * s); grind)
   exact le_trans e.1 (le_trans (scale_le_scale_of_nonneg hk0 (sub_le_sub_left Es))
     (le_trans (col_area_equal_rule R hR s).2 (one_mul_equal _).2))
 

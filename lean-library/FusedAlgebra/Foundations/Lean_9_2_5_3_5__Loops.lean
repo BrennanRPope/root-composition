@@ -41,12 +41,13 @@ theorem walk_mod {α : Type} {g : α → α} {d : Nat} {x : α} (hx : walk g d x
     Plain words: If a step shuffles a set and every element first returns after exactly d steps, the set splits into loops of d, so d divides its size.
     Formal: for a duplicate-free list S kept by g, with walk g d x = x and walk g k x ≠ x for 0 < k < d, for every x in S: d ∣ S.length.
 Mathlib: `MulAction.card_orbit_mul_card_stabilizer_eq_card_group`, `Function.minimalPeriod`. -/
-theorem yield_period_divides_size {α : Type} [DecidableEq α] {g : α → α} {d : Nat} (hd : 0 < d) : ∀ N (S : List α), S.length ≤ N → S.Nodup →
+theorem yield_period_divides_size {α : Type} {g : α → α} {d : Nat} (hd : 0 < d) : ∀ N (S : List α), S.length ≤ N → S.Nodup →
     (∀ x ∈ S, g x ∈ S) → (∀ x ∈ S, walk g d x = x) → (∀ x ∈ S, ∀ k, 0 < k → k < d → walk g k x ≠ x) →
     d ∣ S.length
   | _, [], _, _, _, _, _ => Nat.dvd_zero d
   | 0, _ :: _, h, _, _, _, _ => by simp at h
   | N + 1, x :: T, hN, hnd, hin, hper, hfree => by
+    classical
     have hx : x ∈ x :: T := List.mem_cons_self
     have inS : ∀ k, walk g k x ∈ x :: T := fun k => by
       induction k with

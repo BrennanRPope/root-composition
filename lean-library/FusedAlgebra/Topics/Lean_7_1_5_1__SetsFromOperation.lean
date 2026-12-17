@@ -265,18 +265,12 @@ theorem pickLabel_this (a : α) : pickLabel (some (These.this a) : Option (These
 /-- **Counts to integers keep the operation:** the count a ◯[k] b, read as an integer, is the operation on integers. -/
 theorem circK_natCast_int (k a b : Nat) :
     ((circK k a b : Nat) : Int) = circK (k : Int) (a : Int) (b : Int) := by
-  first
-    | simp only [circK, Int.natCast_add, Int.natCast_mul]
-    | (unfold circK; push_cast; rfl)
-    | simp [circK]
+  simp only [circK, Int.natCast_add, Int.natCast_mul]
 
 /-- **Integers to fractions keep the operation.** -/
 theorem circK_intCast_rat (k a b : Int) :
     ((circK k a b : Int) : Rat) = circK (k : Rat) (a : Rat) (b : Rat) := by
-  first
-    | simp only [circK, Rat.intCast_add, Rat.intCast_mul]
-    | (unfold circK; push_cast; rfl)
-    | simp [circK]
+  simp only [circK, Rat.intCast_add, Rat.intCast_mul]
 
 /-- **A fractional dial is a count with a unit:** q·(a ◯[p/q] b) = q·a + q·b + p·a·b, the picks of A and of B each
     counted q times and the one-of-each picks in p kinds. -/

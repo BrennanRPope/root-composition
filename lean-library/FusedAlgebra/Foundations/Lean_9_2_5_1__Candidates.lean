@@ -140,9 +140,7 @@ theorem view_as_homogeneous_coordinates_reads (f : Aff K) (c : K) : (solveH f c)
 theorem yield_composition_with_absorbing_element_equal_absorbing_element_at_wall (k a : K) (hk : k ≠ 0) :
     (view_as_affine_map k a).apply (-1 / k) = -1 / k := lawMap_fixes_wall k a hk
 
-/-- Old name, pin, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
-theorem pin (k a : K) (hk : k ≠ 0) : (view_as_affine_map k a).apply (-1 / k) = -1 / k :=
-  yield_composition_with_absorbing_element_equal_absorbing_element_at_wall k a hk
+-- `pin`: same statement as `Moves.Borrowed.yield_composition_with_absorbing_element_equal_absorbing_element_at_wall`, kept there (one proof per fact, Dec 17, 2026).
 
 end Field
 
@@ -152,7 +150,7 @@ end Field
 theorem guard_off_wall (k : Rat) : Guarded k (fun a => 1 + k * a ≠ 0) := by
   refine ⟨by grind, fun a b ha hb => ?_⟩
   show 1 + k * circK k a b ≠ 0
-  rw [yield_slope_of_composition_equal_product_of_slopes_of_numbers]
+  rw [CircleOp.circK_lift]
   intro h0
   rcases Rat.mul_eq_zero.mp h0 with h1 | h1 <;> contradiction
 
@@ -160,7 +158,7 @@ theorem guard_off_wall (k : Rat) : Guarded k (fun a => 1 + k * a ≠ 0) := by
 theorem guard_pos_slope (k : Rat) : Guarded k (fun a => 0 < 1 + k * a) := by
   refine ⟨by grind, fun a b ha hb => ?_⟩
   show 0 < 1 + k * circK k a b
-  rw [yield_slope_of_composition_equal_product_of_slopes_of_numbers]; exact yield_product_keeps_sign_above_zero .strict ha hb
+  rw [CircleOp.circK_lift]; exact yield_product_keeps_sign_above_zero .strict ha hb
 
 /-- **yield_probabilistic_sum_stays_in_unit_interval** (was clamp; guard on dial −1): chances stay in [0, 1]; a ∘ b = a + b − ab is the chance of either.
     Plain words: On dial −1, combining two chances gives another chance, so the answer stays between 0 and 1.
@@ -175,9 +173,7 @@ theorem yield_probabilistic_sum_stays_in_unit_interval : Guarded (-1 : Rat) (fun
   show 0 ≤ circK (-1) a b ∧ circK (-1) a b ≤ 1
   unfold circK; constructor <;> grind
 
-/-- Old name of `yield_probabilistic_sum_stays_in_unit_interval`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
-theorem guard_chance : Guarded (-1 : Rat) (fun a => 0 ≤ a ∧ a ≤ 1) := by
-  intros; apply yield_probabilistic_sum_stays_in_unit_interval <;> assumption
+-- `guard_chance`: same statement as `Moves.Borrowed.yield_probabilistic_sum_stays_in_unit_interval`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- **yield_composition_monotone_in_both_inputs** (was bracket): on a dial k ≥ 0, with values ≥ 0, composition keeps order, so a row [a₁, a₂] composed with a row
     [b₁, b₂] lands in [a₁ ∘ b₁, a₂ ∘ b₂]: one row stands for a whole range.
@@ -191,10 +187,7 @@ theorem yield_composition_monotone_in_both_inputs {k a₁ a₂ b₁ b₂ : Rat} 
   have s3 : k * (a₁ * b₁) ≤ k * (a₂ * b₂) := yield_product_monotone_in_one_input .weak .second (by grind) hk
   unfold circK; grind
 
-/-- Old name of `yield_composition_monotone_in_both_inputs`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
-theorem bracket {k a₁ a₂ b₁ b₂ : Rat} (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
-    circK k a₁ b₁ ≤ circK k a₂ b₂ := by
-  intros; apply yield_composition_monotone_in_both_inputs <;> assumption
+-- `bracket`: same statement as `Moves.Borrowed.yield_composition_monotone_in_both_inputs`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## Brennan's three: decline (NULL), unroll (lazy streams), swizzle
 
@@ -234,7 +227,7 @@ def unroll (k : R) (s : Nat → R) : Nat → R
 
 /-- **unroll**: any prefix's slope is the product of its slopes, with no limit taken. -/
 theorem unroll_stretch (k : R) (s : Nat → R) : ∀ n, 1 + k * unroll k s (n + 1) = (1 + k * unroll k s n) * (1 + k * s n)
-  | n => by simp only [unroll]; exact yield_slope_of_composition_equal_product_of_slopes_of_numbers k _ _
+  | n => by simp only [unroll]; exact CircleOp.circK_lift k _ _
 
 /-- Unroll m values, then n more: the same as m + n at once (the stream shifted by m for the rest).
     Not an RCL move: the move unroll was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Function.iterate_add`. -/
@@ -420,7 +413,7 @@ theorem yield_zero_product_property_of_chain {k : R} (hz : ∀ x y : R, x * y = 
     1 + k * fold k l = 0 ↔ ∃ a ∈ l, 1 + k * a = 0 := by
   refine probe (P := fun x => 1 + k * x = 0) (fun a b => ?_) ?_ l
   · show 1 + k * circK k a b = 0 ↔ _
-    rw [yield_slope_of_composition_equal_product_of_slopes_of_numbers]
+    rw [CircleOp.circK_lift]
     constructor
     · exact hz _ _
     · rintro (h | h)
@@ -429,10 +422,7 @@ theorem yield_zero_product_property_of_chain {k : R} (hz : ∀ x y : R, x * y = 
   · show ¬ (1 + k * 0 = 0)
     rw [Semiring.mul_zero, Semiring.add_zero]; exact h1
 
-/-- Old name of `yield_zero_product_property_of_chain`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
-theorem probe_wall {k : R} (hz : ∀ x y : R, x * y = 0 → x = 0 ∨ y = 0) (h1 : (1 : R) ≠ 0) (l : List R) :
-    1 + k * fold k l = 0 ↔ ∃ a ∈ l, 1 + k * a = 0 := by
-  intros; apply yield_zero_product_property_of_chain <;> assumption
+-- `probe_wall`: same statement as `Moves.Veneer.yield_zero_product_property_of_chain`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- **cut**: a chain is the chain of its first n pieces composed with the chain of the rest.
     Not an RCL move: the move cut was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.prod_append` (core Lean). -/

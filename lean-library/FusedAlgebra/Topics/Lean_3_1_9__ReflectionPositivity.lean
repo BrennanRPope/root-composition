@@ -23,16 +23,14 @@
   wAdd and wAdd_lift renamed to the library's CircleOp, circK and circK_lift; no proof changed).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 
 namespace CircleOp
 namespace ReflectionPositivity
 
 open Lean.Grind
 
-theorem sq_nn (x : Rat) : 0 ≤ x * x := by
-  have h := OrderedRing.sq_nonneg (a := x)
-  have e : x ^ 2 = x * x := by grind
-  rw [e] at h; exact h
+-- `sq_nn`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## 1. The chain's multiplier -/
 
@@ -66,8 +64,8 @@ theorem sitePair_square (T F : Bool → Bool → Rat) (hT : ∀ a b, T a b = T b
 theorem site_rp (T F : Bool → Bool → Rat) (hT : ∀ a b, T a b = T b a) : 0 ≤ sitePair T F := by
   rw [sitePair_square T F hT]
   simp only [sumB]
-  have := sq_nn (F false false * T false false + F false true * T true false)
-  have := sq_nn (F true false * T false true + F true true * T true true)
+  have := Moves.Missing.sq_nonneg (F false false * T false false + F false true * T true false)
+  have := Moves.Missing.sq_nonneg (F true false * T false true + F true true * T true true)
   grind
 
 /-! ## 3. Link reflection: a positive slice -/
@@ -81,19 +79,19 @@ theorem link_rp (t11 t12 t22 f1 f2 : Rat) (h11 : 0 ≤ t11) (h22 : 0 ≤ t22)
   unfold linkPair
   by_cases h0 : t11 = 0
   · subst h0
-    have hs := sq_nn t12
+    have hs := Moves.Missing.sq_nonneg t12
     have ht : t12 * t12 = 0 := by grind
     have : t12 = 0 := by
       rcases Rat.mul_eq_zero.mp ht with h | h <;> exact h
     subst this
-    have := Rat.mul_nonneg (Rat.mul_nonneg h22 (sq_nn f2)) (show (0:Rat) ≤ 1 by decide)
+    have := Rat.mul_nonneg (Rat.mul_nonneg h22 (Moves.Missing.sq_nonneg f2)) (show (0:Rat) ≤ 1 by decide)
     grind
   · have hpos : 0 < t11 := by grind
     have key : t11 * (f1 * t11 * f1 + f1 * t12 * f2 + f2 * t12 * f1 + f2 * t22 * f2)
         = (t11 * f1 + t12 * f2) * (t11 * f1 + t12 * f2) + (t11 * t22 - t12 * t12) * (f2 * f2) := by
       grind
-    have hA := sq_nn (t11 * f1 + t12 * f2)
-    have hB := Rat.mul_nonneg (show 0 ≤ t11 * t22 - t12 * t12 by grind) (sq_nn f2)
+    have hA := Moves.Missing.sq_nonneg (t11 * f1 + t12 * f2)
+    have hB := Rat.mul_nonneg (show 0 ≤ t11 * t22 - t12 * t12 by grind) (Moves.Missing.sq_nonneg f2)
     have hprod : 0 ≤ t11 * (f1 * t11 * f1 + f1 * t12 * f2 + f2 * t12 * f1 + f2 * t22 * f2) := by
       rw [key]; grind
     by_cases hneg : 0 ≤ f1 * t11 * f1 + f1 * t12 * f2 + f2 * t12 * f1 + f2 * t22 * f2
@@ -200,7 +198,7 @@ theorem feynman_pairing_negative (ki c : Rat) (hi : ki ≠ 0) (hc : c ≠ 0) :
     intro h; rcases Rat.mul_eq_zero.mp h with h1 | h1
     · exact hi h1
     · exact hc h1
-  have hs := sq_nn (ki * c)
+  have hs := Moves.Missing.sq_nonneg (ki * c)
   have hne : ki * c * (ki * c) ≠ 0 := by
     intro h; rcases Rat.mul_eq_zero.mp h with h1 | h1 <;> exact hk h1
   unfold cmul
@@ -251,9 +249,7 @@ theorem shift_rotation_shared (h₁ h₂ c : Rat) :
 
 /-! ## 8. The identity's side of the wall -/
 
-theorem positive_side_closed (k a b : Rat) (ha : 0 < 1 + k * a) (hb : 0 < 1 + k * b) :
-    0 < 1 + k * circK k a b := by
-  rw [circK_lift]; exact Rat.mul_pos ha hb
+-- `positive_side_closed`: same statement as `MeasureProbability.wall_blocks`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The ∘ₖ inverse −a/(1 + k·a) stays on the positive side: its multiplier is 1/(1 + k·a). -/
 theorem positive_side_inverse (k a : Rat) (ha : 0 < 1 + k * a) :
@@ -262,8 +258,7 @@ theorem positive_side_inverse (k a : Rat) (ha : 0 < 1 + k * a) :
   have e : 1 + k * (-a / (1 + k * a)) = (1 + k * a)⁻¹ := by grind
   exact ⟨e, by rw [e]; exact Rat.inv_pos.mpr ha⟩
 
-theorem wall_absorbs (k b : Rat) (hk : k ≠ 0) : circK k (-1 / k) b = -1 / k := by
-  unfold circK; grind
+-- `wall_absorbs`: same statement as `DialPointProcesses.wall_absorbs`, kept there (one proof per fact, Dec 17, 2026).
 
 end ReflectionPositivity
 end CircleOp

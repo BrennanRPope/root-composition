@@ -523,3 +523,9 @@ K521	Verlet keeps the step	1
 K522	Newton's second law, unit mass: the pull is the second step	1		
 K523	Verlet is fair to frames	1		
 K524	Verlet has no time direction	1		
+K525	Congruence monoid is the dial with its origin moved	1		
+K526	Multiples on dial k compose on dial k·m	1		
+K527	No relabelling between dials ≤ 2 and dials ≥ 3	1		
+K528	Wieferich bases closed under product; second quotient on dial p²	1		
+K529	Length-two Witt one-units multiply as dial p	1		
+K530	Whole number a has Witt coordinate −a·q(a)	1		

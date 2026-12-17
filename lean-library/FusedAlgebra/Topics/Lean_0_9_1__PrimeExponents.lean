@@ -2,6 +2,9 @@
 --  nonzero fractions, and op_adds and opn_arrow take the slopes' exponent form as hypotheses. That the exponent map
 --  is one to one is not proved here.
 import FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung
+import FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity
 
 /-
   0.9.1 Prime exponents: the fraction core with one axis per prime
@@ -154,7 +157,7 @@ theorem ev_neg (ps : List Rat) (h : ∀ p ∈ ps, p ≠ 0) (v : Nat → Int) : e
 
 /-- n times an arrow names the n-th power. -/
 theorem ev_smul : ∀ (ps : List Rat), (∀ p ∈ ps, p ≠ 0) → ∀ (n : Nat) v, ev ps (vsmul n v) = (ev ps v) ^ n
-  | [], _, n, v => by simp [ev, FractionCore.one_pow']
+  | [], _, n, v => by simp [ev, Moves.Limits.GammaTFormToInfinity.one_pow_rat]
   | p :: ps, h, n, v => by
     have hp : p ≠ 0 := h p (by simp)
     have ht : ∀ q ∈ ps, q ≠ 0 := fun q hq => h q (by simp [hq])
@@ -162,7 +165,7 @@ theorem ev_smul : ∀ (ps : List Rat), (∀ p ∈ ps, p ≠ 0) → ∀ (n : Nat)
     rw [zp_smul p hp]
     have := ev_smul ps ht n (fun i => v (i + 1))
     change ev ps (fun i => (n : Int) * v (i + 1)) = _ at this
-    rw [this, FractionCore.mul_pow']
+    rw [this, Moves.ProofGolf.Young.mul_pow]
 
 /-! ## B. The operation is adding arrows (on slopes) -/
 
@@ -238,7 +241,7 @@ theorem odd_two_blocks (w y : Rat) (hw : 0 < w) (hy : y ≠ 0) :
   intro hr
   have hpos : 0 < 2 * w * (y * y) := by
     have : 0 < y * y := by
-      have h0 := FractionCore.sq_nonneg y
+      have h0 := Moves.Missing.sq_nonneg y
       have h1 : y * y ≠ 0 := by intro h0; exact hy ((Rat.mul_eq_zero.1 h0).elim id id)
       exact Rat.lt_of_le_of_ne h0 (Ne.symm h1)
     have := Rat.mul_pos (Rat.mul_pos (by decide : (0 : Rat) < 2) hw) this; exact this

@@ -29,8 +29,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 
 /-! ## 1. The prime gas -/
 
-/-- Fermi local factor: 1 + u = (1 − u²)/(1 − u), so Z_F = ζ(β)/ζ(2β). Cleared: -/
-theorem fermi_local (u : R) : (1 + u) * (1 - u) = 1 - u * u := by grind
+-- `fermi_local` (Fermi local factor): same statement as `PowersetDials.euler_squarefree`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Gaussian binomial [2 choose 1]_q = 1 + q vanishes at q = −1: two distinct primes in a word
     cancel at the q = −1 end of the order dial. -/

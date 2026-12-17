@@ -84,9 +84,7 @@ theorem yield_bound_by_hull (M : Rat) (l : List (Rat × Rat)) (h : ∀ q ∈ l, 
     (fun q hq => by simp only [LineSide.holds]; have := (h q hq).2; grind)
   simp only [LineSide.holds, mapv_id] at k; grind
 
-/-- Old name of `yield_bound_by_hull`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
-theorem hull_above (M : Rat) : ∀ l : List (Rat × Rat), (∀ q ∈ l, 0 ≤ q.1 ∧ q.2 ≤ M) → wsum l ≤ M * wtot l := by
-  intros; apply yield_bound_by_hull <;> assumption
+-- `hull_above`: same statement as `Moves.Curves.yield_bound_by_hull`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Hull floor, a named setting of **yield weighted average on same side of line** (was yield bound by hull, below):
     weights at least zero and values at least M give M Σ wᵢ ≤ Σ wᵢvᵢ. -/
@@ -96,9 +94,7 @@ theorem yield_bound_by_hull_below (M : Rat) (l : List (Rat × Rat)) (h : ∀ q �
     (fun q hq => by simp only [LineSide.holds]; have := (h q hq).2; grind)
   simp only [LineSide.holds, mapv_id] at k; grind
 
-/-- Old name of `yield_bound_by_hull_below`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
-theorem hull_below (M : Rat) : ∀ l : List (Rat × Rat), (∀ q ∈ l, 0 ≤ q.1 ∧ M ≤ q.2) → M * wtot l ≤ wsum l := by
-  intros; apply yield_bound_by_hull_below <;> assumption
+-- `hull_below`: same statement as `Moves.Curves.yield_bound_by_hull_below`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- One step of de Casteljau: the point a fraction t of the way from a to b, y = mx + b with slope 1 − t in a. -/
 def lerp (t a b : Rat) : Rat := a + t * (b - a)
@@ -131,10 +127,7 @@ theorem yield_bound_by_hull_bezier_below {M P₀ P₁ P₂ t : Rat} (h0 : 0 ≤ 
     rcases hq with rfl | rfl | rfl <;> exact ⟨by assumption, by assumption⟩)
   rw [w] at this; rw [e]; grind
 
-/-- Old name of `yield_bound_by_hull_bezier_below`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
-theorem hull_bezier_below {M P₀ P₁ P₂ t : Rat} (h0 : 0 ≤ t) (h1 : t ≤ 1)
-    (hP₀ : M ≤ P₀) (hP₁ : M ≤ P₁) (hP₂ : M ≤ P₂) : M ≤ bez2 P₀ P₁ P₂ t := by
-  intros; apply yield_bound_by_hull_bezier_below <;> assumption
+-- `hull_bezier_below`: same statement as `Moves.Curves.yield_bound_by_hull_bezier_below`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- **yield_bound_by_hull_bezier**: on a Bézier curve (ceiling). -/
 theorem yield_bound_by_hull_bezier {M P₀ P₁ P₂ t : Rat} (h0 : 0 ≤ t) (h1 : t ≤ 1)
@@ -146,10 +139,7 @@ theorem yield_bound_by_hull_bezier {M P₀ P₁ P₂ t : Rat} (h0 : 0 ≤ t) (h1
     rcases hq with rfl | rfl | rfl <;> exact ⟨by assumption, by assumption⟩)
   rw [w] at this; rw [e]; grind
 
-/-- Old name of `yield_bound_by_hull_bezier`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
-theorem hull_bezier_above {M P₀ P₁ P₂ t : Rat} (h0 : 0 ≤ t) (h1 : t ≤ 1)
-    (hP₀ : P₀ ≤ M) (hP₁ : P₁ ≤ M) (hP₂ : P₂ ≤ M) : bez2 P₀ P₁ P₂ t ≤ M := by
-  intros; apply yield_bound_by_hull_bezier <;> assumption
+-- `hull_bezier_above`: same statement as `Moves.Curves.yield_bound_by_hull_bezier`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ### push: a loop pushed through z ↦ zᵐ turns m times as often -/
 

@@ -151,9 +151,7 @@ theorem scale_wall (k : K) (hk : k ≠ 0) : (scaleIso k hk).toFun (-1 / k) = -1 
 
 end Field
 
-/-- On the integers x ↦ k·x is an injective homomorphism (Int, ◯[k]) → (Int, ◯): weight k is
-    the sub-monoid kℤ of the circle operation. -/
-theorem int_scale_hom (k a b : Int) : k * circK k a b = circ (k * a) (k * b) := circK_scale k a b
+-- `int_scale_hom` (On the integers x ↦ k·x is an injective homomorphism (Int, ◯[k]) → (Int, ◯)): same statement as `LandscapeMap.dial_is_multadd`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem int_scale_inj (k : Int) (hk : k ≠ 0) (a b : Int) (h : k * a = k * b) : a = b :=
   Int.eq_of_mul_eq_mul_left hk h
@@ -258,13 +256,7 @@ theorem fadd_group : CommGroupLaws (fadd (R := R)) (-1) :=
     ident := fun a => by unfold fadd; grind
     inv := fun a => ⟨-a - 2, by unfold fadd; grind⟩ }
 
-/-- The circle operation distributes over shifted addition.
-  Lineage: one of four earlier proofs of the rung-1 distributive law; the unified,
-    standalone proof is `RungOne.circ_sadd_distrib` (Foundations.Lean_0_4_3__RungOneSemiring), and
-    Foundations.Lean_0_4_3__RungOneLineage rederives this one from it. Standard name: the distributive
-    law of the transported ring (generated semiring with g(x) = 1 + x). -/
-theorem circ_fadd_distrib (a b c : R) : circ a (fadd b c) = fadd (circ a b) (circ a c) := by
-  unfold circ fadd; grind
+-- `circ_fadd_distrib` (The circle operation distributes over shifted addition): same statement as `RungOneLineage.multAdd_fadd_distrib_from_unified`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The fused zero −1 absorbs under the fused product (it is the wall). -/
 theorem fused_zero_absorbs (a : R) : circ a (-1) = -1 := by unfold circ; grind

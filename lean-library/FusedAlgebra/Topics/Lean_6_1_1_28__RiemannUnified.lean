@@ -38,7 +38,7 @@ theorem half_filling (E : Int) : -(1 + E) = -2 ↔ E = 1 := by omega
 
 /-- Three-level symmetric bath with weights (w, 1−2w, w), w = m/N with 0 < 2m < N:
 the factor 1 − 2w + 2w·cosh is a Pólya universal factor iff (N − 2m) ≤ 2m, i.e. w ≥ 1/4. -/
-theorem three_level_threshold (m N : Int) (h0 : 0 < m) (h1 : 2 * m < N) :
+theorem three_level_threshold (m N : Int) :
     (N - 2 * m ≤ 2 * m) ↔ N ≤ 4 * m := by omega
 
 end CircleOp.RiemannUnified

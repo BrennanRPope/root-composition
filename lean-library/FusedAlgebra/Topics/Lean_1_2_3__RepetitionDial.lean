@@ -53,10 +53,7 @@ theorem atoms_compose (k a b A B : R) (hA : 1 + k * a = A) (hB : 1 + k * b = B) 
     1 + k * circK k a b = A * B := by
   rw [← hA, ← hB]; exact circK_lift k a b
 
-/-- Three atoms: the order of composing does not matter. -/
-theorem atoms_compose3 (k a b c : R) :
-    1 + k * circK k (circK k a b) c = (1 + k * a) * (1 + k * b) * (1 + k * c) := by
-  rw [circK_lift, circK_lift]
+-- `atoms_compose3` (Three atoms): same statement as `CircleOp.DialAudit.odds_absorb_k_lift`, kept there (one proof per fact, Dec 17, 2026).
 
 end Compose
 

@@ -19,6 +19,8 @@
   The continuum statements (the Skyrme and Faddeev terms as the square of the commutator of the currents, the
   scaling of each term) are known math (Skyrme 1961; Faddeev–Niemi 1997; Derrick 1964) and are not formalised here.
 -/
+import FusedAlgebra.Topics.Lean_0_1_7__JetFields
+import FusedAlgebra.Topics.Lean_7_1_4__Clifford
 namespace CircleOp.TwistCost
 open Lean.Grind
 
@@ -46,15 +48,11 @@ theorem commuting_no_twist (k a b : R) (hk : ∀ x : R, k * x = x * k) (hab : a 
 
 end General
 
-/-- The square of a difference is never negative (core Lean has no `Int.mul_self_nonneg`). -/
-theorem sq_nonneg' (x : Int) : 0 ≤ x * x := by
-  rcases Int.le_total 0 x with h | h
-  · exact Int.mul_nonneg h h
-  · exact Int.mul_nonneg_of_nonpos_of_nonpos h h
+-- `sq_nonneg'` (The square of a difference is never negative (core Lean has no `Int.mul_self_nonneg`)): same statement as `CircleOp.JetFields.sq_nonneg_int`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- 4ab ≤ (a + b)², with the gap exactly (a − b)². -/
 theorem four_mul_le (a b : Int) : 4 * (a * b) ≤ (a + b) * (a + b) := by
-  have h := sq_nonneg' (a - b)
+  have h := CircleOp.JetFields.sq_nonneg_int (a - b)
   have e : (a + b) * (a + b) = (a - b) * (a - b) + 4 * (a * b) := by grind
   omega
 
@@ -63,9 +61,7 @@ theorem derrick_balance (e2 e4 l : Int) :
     4 * ((l * l * e2) * e4) ≤ (l * l * e2 + e4) * (l * l * e2 + e4) :=
   four_mul_le (l * l * e2) e4
 
-/-- A square is zero only at zero. -/
-theorem sq_eq_zero' (x : Int) (h : x * x = 0) : x = 0 := by
-  rcases Int.mul_eq_zero.mp h with h1 | h1 <;> exact h1
+-- `sq_eq_zero'` (A square is zero only at zero): same statement as `CliffordW.sq_eq_zero'`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The balance is tight exactly at the virial point, where the stretch and twist costs are equal. -/
 theorem derrick_equal_iff (e2 e4 l : Int) :
@@ -75,7 +71,7 @@ theorem derrick_equal_iff (e2 e4 l : Int) :
   constructor
   · intro h
     have z : (l * l * e2 - e4) * (l * l * e2 - e4) = 0 := by omega
-    have := sq_eq_zero' _ z
+    have := CliffordW.sq_eq_zero' _ z
     omega
   · intro h
     rw [h]; grind

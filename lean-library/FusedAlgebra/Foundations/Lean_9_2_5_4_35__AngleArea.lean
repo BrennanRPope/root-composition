@@ -31,7 +31,7 @@ open PiCircle Moves Moves.Limits.PiNumber
 def angleRate (s : Rat) : Rat := (1 + s * s)⁻¹
 
 theorem two_mul_le_one_add_sq (x : Rat) : 2 * x ≤ 1 + x * x := by
-  have := sq_nonneg_q (x - 1); grind
+  have := Moves.Missing.sq_nonneg (x - 1); grind
 
 /-- For 0 ≤ x, x/(1 + x²) ≤ 1/2. -/
 theorem mul_angleRate_le_half {x : Rat} (_hx : 0 ≤ x) : x * angleRate x ≤ 1 / 2 := by
@@ -95,18 +95,12 @@ theorem pow_spread {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) :
     simp only [ProductInput.withFactor] at m3 m4 m5
     rw [e]; push_cast; constructor <;> grind
 
-theorem neg_one_pow_cases : ∀ n : Nat, ((-1 : Rat)) ^ n = 1 ∨ ((-1 : Rat)) ^ n = -1
-  | 0 => by left; decide +kernel
-  | n + 1 => by
-    rw [view_as_power_with_one_factor_split_off]
-    rcases neg_one_pow_cases n with h | h <;> rw [h]
-    · right; decide +kernel
-    · left; decide +kernel
+-- `neg_one_pow_cases`: same statement as `Moves.Limits.GregoryAngle.neg_one_pow_cases`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- A signed term ±d with |d| ≤ D stays within ±D. -/
 theorem signed_within {d D : Rat} (n : Nat) (h1 : -D ≤ d) (h2 : d ≤ D) :
     -D ≤ ((-1 : Rat)) ^ n * d ∧ ((-1 : Rat)) ^ n * d ≤ D := by
-  rcases neg_one_pow_cases n with h | h <;> rw [h] <;> constructor <;> grind
+  rcases Moves.Limits.GregoryAngle.neg_one_pow_cases n with h | h <;> rw [h] <;> constructor <;> grind
 
 /-- **Slope bound of Gregory's polynomial** on [0, x], x ≤ 1: the first n terms change by at most n² times the
     distance. -/
@@ -195,7 +189,7 @@ theorem geoAlt_even_le {s : Rat} (m : Nat) : geoAlt s (2 * m) ≤ angleRate s :=
   obtain ⟨hp, _, _⟩ := inv_one_add_sq s
   have hpow : 0 ≤ s ^ (2 * (2 * m)) := by
     rw [show 2 * (2 * m) = 2 * m + 2 * m by omega, Lean.Grind.Semiring.pow_add]
-    exact sq_nonneg_q (s ^ (2 * m))
+    exact Moves.Missing.sq_nonneg (s ^ (2 * m))
   have := yield_product_keeps_sign_above_zero .weak hpow (yield_weak_bound_from_strict_bound hp)
   unfold angleRate at e this ⊢; grind
 
@@ -205,7 +199,7 @@ theorem angleRate_le_geoAlt_odd {s : Rat} (m : Nat) : angleRate s ≤ geoAlt s (
   obtain ⟨hp, _, _⟩ := inv_one_add_sq s
   have hpow : 0 ≤ s ^ (2 * (2 * m + 1)) := by
     rw [show 2 * (2 * m + 1) = (2 * m + 1) + (2 * m + 1) by omega, Lean.Grind.Semiring.pow_add]
-    exact sq_nonneg_q (s ^ (2 * m + 1))
+    exact Moves.Missing.sq_nonneg (s ^ (2 * m + 1))
   have := yield_product_keeps_sign_above_zero .weak hpow (yield_weak_bound_from_strict_bound hp)
   unfold angleRate at e this ⊢; grind
 

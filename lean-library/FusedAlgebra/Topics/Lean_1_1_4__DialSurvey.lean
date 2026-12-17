@@ -62,11 +62,7 @@ theorem odds_complement (t : Rat) (ht : t ≠ 0) (ht1 : 1 + t ≠ 0) :
     1 - t / (1 + t) = (1 / t) / (1 + 1 / t) := by
   grind
 
-/-- The uniform dial 2^a − 1 is the exponent a read through the circle-operation ruler:
-    dials combine by the circle operation exactly when exponents add. -/
-theorem exponent_ruler (a b : Nat) :
-    circ ((2 : Int) ^ a - 1) (2 ^ b - 1) = 2 ^ (a + b) - 1 := by
-  unfold circ; rw [Int.pow_add]; grind
+-- `exponent_ruler` (The uniform dial 2^a − 1 is the exponent a read through the circle-operation ruler): same statement as `SimpleLaws.nonempty_subsets`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## 3. k acting on per-element dials: how many copies an element may have -/
 

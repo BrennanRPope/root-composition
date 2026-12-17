@@ -408,6 +408,6 @@ theorem kw_lens_polar (p : Rat) :
 
 /-- Bonds in series (summing out a spin) multiply tanh K: the bit-flip law. -/
 theorem decimation (p q : Rat) : 1 - 2 * circK (-2) p q = (1 - 2 * p) * (1 - 2 * q) :=
-  QuantumNoise.bit_flip p q
+  InfoFused.bsc_polarization p q
 
 end EntropyNoise

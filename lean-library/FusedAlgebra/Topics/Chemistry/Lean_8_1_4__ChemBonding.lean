@@ -19,6 +19,8 @@
   helpers one_pow_rat and sq_nonneg_rat stay local like the other topics' Rat helpers.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity
 
 namespace ChemBonding
 open CircleOp
@@ -51,19 +53,9 @@ theorem split_asymmetry (α β S : Rat) :
     (α - β) - α * (1 - S) = α * S - β ∧ α * (1 + S) - (α + β) = α * S - β := by
   constructor <;> grind
 
-/-- 1ⁿ = 1 over Rat (core has no lemma by this name). -/
-theorem one_pow_rat (n : Nat) : (1 : Rat) ^ n = 1 := by
-  induction n with
-  | zero => rfl
-  | succ m ih => rw [Rat.pow_succ, ih]; grind
+-- `one_pow_rat` (1ⁿ = 1 over Rat (core has no lemma by this name)): same statement as `Moves.Limits.GammaTFormToInfinity.one_pow_rat`, kept there (one proof per fact, Dec 17, 2026).
 
-/-- Squares are nonnegative over Rat. -/
-theorem sq_nonneg_rat (y : Rat) : 0 ≤ y * y := by
-  rcases (Rat.le_total : (0 : Rat) ≤ y ∨ y ≤ 0) with h | h
-  · exact Rat.mul_nonneg h h
-  · have h2 : 0 ≤ -y := by grind
-    have := Rat.mul_nonneg h2 h2
-    grind
+-- `sq_nonneg_rat` (Squares are nonnegative over Rat): same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The chain recurrence at landscape point (k, q): P 0 = 1, P 1 = k. -/
 def chainP (k q : Rat) : Nat → Rat
@@ -87,7 +79,7 @@ theorem cassini (k q : Rat) (n : Nat) :
 /-- A plain carbon chain (q = 1) has invariant 1 at every length. -/
 theorem huckel_unimodular (x : Rat) (n : Nat) :
     chainP x 1 (n + 1) * chainP x 1 (n + 1) - chainP x 1 (n + 2) * chainP x 1 n = 1 := by
-  rw [cassini]; exact one_pow_rat (n + 1)
+  rw [cassini]; exact Moves.Limits.GammaTFormToInfinity.one_pow_rat (n + 1)
 
 /-- Butadiene (4 carbons): P 4 = x⁴ − 3x² + 1, whose roots are ±φ, ±1/φ (golden ratio). -/
 theorem butadiene (x : Rat) : chainP x 1 4 = x ^ 4 - 3 * x ^ 2 + 1 := by
@@ -105,7 +97,7 @@ theorem band_square (t x : Rat) : 4 * (t * t - x * t + 1) = (2 * t - x) * (2 * t
 theorem no_root_in_band (t x : Rat) (h : x * x < 4) : t * t - x * t + 1 ≠ 0 := by
   intro h0
   have hs := band_square t x
-  have hn : 0 ≤ (2 * t - x) * (2 * t - x) := sq_nonneg_rat _
+  have hn : 0 ≤ (2 * t - x) * (2 * t - x) := Moves.Missing.sq_nonneg _
   have : 0 < 4 - x * x := by grind
   grind
 

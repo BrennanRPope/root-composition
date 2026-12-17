@@ -3,7 +3,7 @@
   =====================================================================
 
   Companion: topics/4__gravity/4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md.
-  Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`, no imports.
+  Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`; its only import is the shared `sq_nonneg` lemma (one proof per fact, Dec 17, 2026).
 
   A lean of a clock's time direction is a pair (a, b): the new time direction is a·(time) + b·(space), and its speed
   is b / a. Two ways to lean: circular (a² + b² = r², the way axiom 6's turns turn) or hyperbolic (a² − b² = 1).
@@ -91,7 +91,7 @@
   N. In `Zigzag`, full space from two copies of the plane (Brennan, Dec 4: "Try full space"). A value is a pair of
      plane values. `s1`, `s2`, `s3`: three speed flips, each a plane flip inside the copies joined with a sign, a swap or
      nothing across them; `mt`: the mass turn. `space_flip_twice`: along every direction of the sphere the speed flip
-     done twice is nothing. `space_mass_twice`: the mass turn done twice is −1. `space_wave`: the rule done twice is
+     done twice is nothing. The mass turn done twice is −1 (proved as `NumberJobs.complex_in_join`). `space_wave`: the rule done twice is
      a² + b² + c² − m², the wave rule with mass in full space. `one_plane_too_small`: no map on one plane anticommutes
      with both flips and the quarter turn, so the second copy is needed.
   O. In `Zigzag`, is the join forced? (Brennan, Dec 4: "Check it"). `no_turn_one`, `no_turn_three`: on one or three
@@ -126,6 +126,7 @@
      `speed_top`: it reaches c at cos k = 0; `speed_rest`: 0 at cos k = 1; `massless_light`: with no turn weight every
      moving wave goes at light speed. Known: Feynman checkerboard, quantum walks. Rests on axiom 6's tick and axiom 7 (flagged).
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 namespace LeaningHelix
 
 /-! ## A. A circular lean: no speed limit, and moving clocks run fast -/
@@ -401,20 +402,16 @@ theorem light_moved_across (c s : Rat) (hs : s ≠ 0) : turnAcross c s ⟨1, 1, 
   simp only [turnAcross] at this
   exact hs (by grind)
 
-/-- A square is never negative. -/
-theorem sqn (x : Rat) : 0 ≤ x * x := by
-  rcases @Rat.le_total 0 x with h | h
-  · exact Rat.mul_nonneg h h
-  · have := Rat.mul_nonneg (show 0 ≤ -x by grind) (show 0 ≤ -x by grind); grind
+-- `sqn` (A square is never negative): same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- **At the wall the writer has to sit at the centre.** If the centre moves at light speed (1 along x) and the writer adds a turning velocity u, then u and its half-turn opposite −u can't both keep the writer at or below light unless u = 0, for every axis, propeller included. -/
 theorem wall_writer_centred (ux uy uz : Rat)
     (h₁ : (1 + ux) * (1 + ux) + uy * uy + uz * uz ≤ 1)
     (h₂ : (1 - ux) * (1 - ux) + uy * uy + uz * uz ≤ 1) :
     ux = 0 ∧ uy = 0 ∧ uz = 0 := by
-  have a := sqn ux
-  have b := sqn uy
-  have c := sqn uz
+  have a := Moves.Missing.sq_nonneg ux
+  have b := Moves.Missing.sq_nonneg uy
+  have c := Moves.Missing.sq_nonneg uz
   have hx : ux * ux = 0 := by grind
   have hy : uy * uy = 0 := by grind
   have hz : uz * uz = 0 := by grind
@@ -1096,9 +1093,7 @@ twice is nothing. -/
 theorem space_flip_twice (a b c : Rat) (h : a * a + b * b + c * c = 1) (x : Pair) : sp a b c (sp a b c x) = x := by
   simp only [sp, psc, s1, s2, s3, flip, undo]; ext <;> simp <;> grind
 
-/-- The mass turn done twice is −1. -/
-theorem space_mass_twice (x : Pair) : mt (mt x) = psc (-1) x := by
-  simp only [mt, psc, flip, undo]; ext <;> simp <;> grind
+-- `space_mass_twice` (The mass turn done twice is −1): same statement as `NumberJobs.complex_in_join`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The first-order rule in space with mass m, built: G = a·s1 + b·s2 + c·s3 + m·mass, with a, b, c the rates of change
 along the three directions. Done twice it is a² + b² + c² − m²: ∂ₜ² = ∂ₓ² + ∂ᵧ² + ∂_z² − m², Klein–Gordon in full
@@ -1152,12 +1147,7 @@ theorem det_sq (x : M3) : det3 (x * x) = det3 x * det3 x := by
     g*a + h*d + i*g, g*b + h*e + i*h, g*c + h*f + i*i⟩ = det3 ⟨a, b, c, d, e, f, g, h, i⟩ * det3 ⟨a, b, c, d, e, f, g, h, i⟩
   simp only [det3]; grind
 
-theorem sq_nn3 (r : Rat) : 0 ≤ r * r := by
-  rcases (@Rat.le_total 0 r) with h | h
-  · exact Rat.mul_nonneg h h
-  · have h1 : 0 ≤ -r := by grind
-    have := Rat.mul_nonneg h1 h1
-    grind
+-- `sq_nn3`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- No mass turn on three real parts: nothing squares to −1. -/
 theorem no_turn_three (B : M3) : B * B ≠ negI := by
@@ -1165,12 +1155,10 @@ theorem no_turn_three (B : M3) : B * B ≠ negI := by
   have h1 := det_sq B
   rw [hB] at h1
   have : det3 negI = -1 := by simp [det3, negI]; grind
-  have := sq_nn3 (det3 B)
+  have := Moves.Missing.sq_nonneg (det3 B)
   grind
 
-/-- Nor on one real part. -/
-theorem no_turn_one (b : Rat) : b * b ≠ -1 := by
-  have := sq_nn3 b; grind
+-- `no_turn_one` (Nor on one real part): same statement as `WhyComplex.real_no_turn`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ### P. Every working four-part system holds the built one -/
 
@@ -1253,7 +1241,7 @@ theorem emb_intertwines {E1 E2 E3 E4 : Pair → Pair} (h : Works E1 E2 E3 E4) (w
 
 theorem lin_zero {E : Pair → Pair} (hl : Lin E) : E ⟨0, 0⟩ = ⟨0, 0⟩ := by
   have e : (⟨0, 0⟩ : Pair) = psc 0 ⟨0, 0⟩ := by ext <;> simp <;> grind
-  rw [e, hl.2]; ext <;> simp <;> grind
+  rw [e, hl.2]; ext <;> simp
 
 theorem emb_add (E2 E3 : Pair → Pair) (w c d : Pair) :
     emb E2 E3 w (c + d) = emb E2 E3 w c + emb E2 E3 w d := by
@@ -1377,21 +1365,16 @@ def speed (D : Rat) : Rat := mag (Wall.speed (D * D))
 /-- The moving clock's rate against a resting one: 2D/(D² + 1), the 1/a of the lean (a² = (s + 1)²/(4s), s = D²). -/
 def rate (D : Rat) : Rat := 2 * D / (D * D + 1)
 
-theorem sq_nn (r : Rat) : 0 ≤ r * r := by
-  rcases (@Rat.le_total 0 r) with h | h
-  · exact Rat.mul_nonneg h h
-  · have h1 : 0 ≤ -r := by grind
-    have := Rat.mul_nonneg h1 h1
-    grind
+-- `sq_nn`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem den_pos (D : Rat) : 0 < D * D + 1 := by have := sq_nn D; grind
+theorem den_pos (D : Rat) : 0 < D * D + 1 := by have := Moves.Missing.sq_nonneg D; grind
 
 theorem mag_sq (x : Rat) : mag x * mag x = x * x := by unfold mag; split <;> grind
 
 theorem speed_eq (D : Rat) : speed D = mag ((D * D - 1) / (D * D + 1)) := by
   unfold speed Wall.speed; rfl
 
-theorem cancel (x y d : Rat) (hd : d ≠ 0) (h : x * d = y * d) : x = y := Front.cancel' x y d hd h
+-- `cancel`: same statement as `LeaningHelix.Front.cancel'`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The speed squared, times (D² + 1)², is (D² − 1)². -/
 theorem speed_sq (D : Rat) :
@@ -1491,7 +1474,7 @@ theorem rate_pos (D : Rat) (h : 0 < D) : 0 < rate D := by
 theorem rate_sq (D : Rat) : rate D * rate D = 1 - speed D * speed D := by
   have hp := den_pos D
   have hne : (D * D + 1) * (D * D + 1) ≠ 0 := by have := Rat.mul_pos hp hp; grind
-  apply cancel _ _ _ hne
+  apply LeaningHelix.Front.cancel' _ _ _ hne
   have hs := speed_sq D
   have hr : rate D * (D * D + 1) = 2 * D := by unfold rate; exact Rat.div_mul_cancel (by grind)
   grind
@@ -1748,14 +1731,14 @@ def speedSq (c p : Rat) : Rat := c * c * (1 - p * p) / (1 - c * c * p * p)
 
 /-- With a turn weight (s ≠ 0, so c² < 1), no wave outruns c: speed² ≤ c² < 1. -/
 theorem speed_below (c p : Rat) (hc : c * c < 1) (hp : p * p ≤ 1) : speedSq c p ≤ c * c := by
-  have h0 := Doppler.sq_nn c
+  have h0 := Moves.Missing.sq_nonneg c
   have hd : 0 < 1 - c * c * p * p := by
     have : c * c * (p * p) ≤ c * c * 1 := Rat.mul_le_mul_of_nonneg_left hp h0
     grind
   have hm : speedSq c p * (1 - c * c * p * p) = c * c * (1 - p * p) := by
     unfold speedSq; exact Rat.div_mul_cancel (by grind)
   have key : c * c * (1 - p * p) ≤ c * c * (1 - c * c * p * p) := by
-    have h1 : 0 ≤ c * c * (p * p) := Rat.mul_nonneg h0 (Doppler.sq_nn p)
+    have h1 : 0 ≤ c * c * (p * p) := Rat.mul_nonneg h0 (Moves.Missing.sq_nonneg p)
     have h2 : c * c * (p * p) * (c * c) ≤ c * c * (p * p) * 1 :=
       Rat.mul_le_mul_of_nonneg_left (Rat.le_of_lt hc) h1
     grind

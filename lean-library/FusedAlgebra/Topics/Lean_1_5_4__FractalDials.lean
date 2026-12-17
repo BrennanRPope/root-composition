@@ -137,7 +137,7 @@ than 3·3ᵐ. Dust pieces never touch, and below dimension 1 every such dust is 
 same Cantor set (Brouwer), so topology cannot tell them apart there. -/
 
 theorem same_dimension_gasket_dust (k : Nat) : 9 ^ k = 3 ^ (2 * k) ∧ 4 ^ k = 2 ^ (2 * k) := by
-  constructor <;> rw [Nat.pow_mul] <;> rfl
+  constructor <;> rw [Nat.pow_mul]
 
 /-- distinct corners of the level-m gasket -/
 def gasketVertices : Nat → Nat

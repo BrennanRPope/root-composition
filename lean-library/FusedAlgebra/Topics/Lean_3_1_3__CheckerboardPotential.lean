@@ -42,8 +42,8 @@ theorem tick_factor (k v : Int) (t : M2) :
   simp only [mul, add, smul, one, scalar, circ, M2.mk.injEq]
   -- core-only normalisation; with mathlib this whole line is `refine ⟨?_, ?_, ?_, ?_⟩ <;> ring`
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    simp only [Int.mul_add, Int.add_mul, Int.mul_one, Int.one_mul, Int.mul_zero, Int.zero_mul,
-      Int.add_zero, Int.zero_add, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm,
+    simp only [Int.mul_add, Int.mul_one, Int.mul_zero,
+      Int.add_zero, Int.zero_add, Int.mul_comm, Int.mul_left_comm,
       Int.add_assoc, Int.add_comm, Int.add_left_comm]
 
 /-! ## 2. Each path: the sum over insertion subsets is the product -/

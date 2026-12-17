@@ -30,6 +30,10 @@
   LIBRARY NOTE: the circle operation and circle-operation subtraction (msub, Fisher's rule) come from FusedAlgebra.Lean_0_1__Base; wrapped in namespace FinanceCircle.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
+import FusedAlgebra.Foundations.Lean_9_2_5_4_21__GammaAtFractions
+import FusedAlgebra.Foundations.Lean_9_2_5_4_24__FractionPowers
 
 namespace FinanceCircle
 
@@ -52,41 +56,19 @@ theorem gordon (q j : Rat) (h : q * (1 + j) = 1) : ∀ N, j * gsum q N = 1 - q ^
     have ih := gordon q j h N
     rw [Rat.pow_succ]
     grind
-theorem sq_nonneg' (s : Rat) : 0 ≤ s * s := by
-  rcases (@Rat.le_total 0 s) with h | h
-  · exact Rat.mul_nonneg h h
-  · have h1 : 0 ≤ -s := by grind
-    have := Rat.mul_nonneg h1 h1
-    grind
+-- `sq_nonneg'`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem pow_nonneg' {x : Rat} (hx : 0 ≤ x) : ∀ n : Nat, 0 ≤ x ^ n
-  | 0 => by rw [Rat.pow_zero]; grind
-  | n + 1 => by rw [Rat.pow_succ]; exact Rat.mul_nonneg (pow_nonneg' hx n) hx
+-- `pow_nonneg'`: same statement as `Moves.Limits.Gamma.X_pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem one_le_pow {q : Rat} (hq : 1 ≤ q) : ∀ n : Nat, 1 ≤ q ^ n
-  | 0 => by rw [Rat.pow_zero]; grind
-  | n + 1 => by
-    rw [Rat.pow_succ]
-    have ih := one_le_pow hq n
-    have h0 : 0 ≤ q ^ n := by grind
-    have := Rat.mul_le_mul_of_nonneg_left hq h0
-    grind
+-- `one_le_pow`: same statement as `Moves.Limits.GammaFractions.one_le_pow`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem pow_le_pow' {x y : Rat} (hy : 0 ≤ y) (hxy : y ≤ x) : ∀ n : Nat, y ^ n ≤ x ^ n
-  | 0 => by grind
-  | n + 1 => by
-    rw [Rat.pow_succ, Rat.pow_succ]
-    have ih := pow_le_pow' hy hxy n
-    have a := Rat.mul_le_mul_of_nonneg_left hxy (pow_nonneg' hy n)
-    have b := Rat.mul_le_mul_of_nonneg_left ih (by grind : (0:Rat) ≤ x)
-    rw [Rat.mul_comm x, Rat.mul_comm x] at b
-    grind
+-- `pow_le_pow'`: same statement as `Moves.Limits.FractionPowers.pow_le_pow_of_le`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem cheb {x y : Rat} (hx : 0 ≤ x) (hy : 0 ≤ y) (n : Nat) : 0 ≤ (x ^ n - y ^ n) * (x - y) := by
   rcases (@Rat.le_total y x) with h | h
-  · have := pow_le_pow' hy h n
+  · have := Moves.Limits.FractionPowers.pow_le_pow_of_le hy h n
     exact Rat.mul_nonneg (by grind) (by grind)
-  · have := pow_le_pow' hx h n
+  · have := Moves.Limits.FractionPowers.pow_le_pow_of_le hx h n
     have := Rat.mul_nonneg (by grind : (0:Rat) ≤ y ^ n - x ^ n) (by grind : (0:Rat) ≤ y - x)
     grind
 
@@ -101,7 +83,7 @@ theorem power_mean {x y : Rat} (hx : 0 ≤ x) (hy : 0 ≤ y) : ∀ n : Nat, ((x 
     grind
 
 theorem drag_le (m s : Rat) : (1 + m + s) * (1 + m - s) ≤ (1 + m) ^ 2 := by
-  rw [drag]; have h := sq_nonneg' s
+  rw [drag]; have h := Moves.Missing.sq_nonneg s
   rw [Rat.pow_succ, Rat.pow_succ, Rat.pow_zero, Rat.one_mul, Rat.pow_succ, Rat.pow_succ, Rat.pow_zero, Rat.one_mul]
   grind
 
@@ -117,7 +99,7 @@ theorem am_hm {u v x y : Rat} (hu : 0 < u) (hv : 0 < v) (hx : x * u = 1) (hy : y
     rcases (@Rat.le_total 0 y) with h | h
     · exact h
     · have := Rat.mul_le_mul_of_nonneg_left (Rat.le_of_lt hv) (by grind : (0:Rat) ≤ -y); grind
-  have p := Rat.mul_nonneg (Rat.mul_nonneg hx0 hy0) (sq_nonneg' (u - v))
+  have p := Rat.mul_nonneg (Rat.mul_nonneg hx0 hy0) (Moves.Missing.sq_nonneg (u - v))
   -- (x + y)(u + v) = 2 + xv + yu >= 4, and c (u + v) = 2
   have e : (x + y) * (u + v) = x * u + y * v + (x * v + y * u) := by grind
   have p' : 0 ≤ x * v + y * u - 2 := by rw [key]; exact p
@@ -153,7 +135,7 @@ theorem average_factors {u v x y d : Rat} (hu : 0 < u) (hv : 0 < v) (hx : x * u 
     rcases (@Rat.le_total 0 c) with h | h
     · exact h
     · have := Rat.mul_le_mul_of_nonneg_left (Rat.le_of_lt hpos) (by grind : (0:Rat) ≤ -c); grind
-  have h2 := pow_le_pow' hc0 h1 n
+  have h2 := Moves.Limits.FractionPowers.pow_le_pow_of_le hc0 h1 n
   have h3 := power_mean hx0 hy0 n
   grind
 
@@ -170,21 +152,21 @@ theorem mall_growth : ∀ rs : List Rat, mall rs = growth rs - 1
   | r :: rs => by simp only [mall, growth, circ]; rw [mall_growth rs]; grind
 
 theorem gsum_le (q j : Rat) (h : q * (1 + j) = 1) (hq : 0 ≤ q) (N : Nat) : j * gsum q N ≤ 1 := by
-  rw [gordon q j h N]; have := pow_nonneg' hq N; grind
+  rw [gordon q j h N]; have := Moves.Limits.Gamma.X_pow_nonneg hq N; grind
 
 theorem gsum_pole {q : Rat} (hq : 1 ≤ q) : ∀ N : Nat, (N : Rat) ≤ gsum q N
   | 0 => by simp [gsum]
   | N + 1 => by
     simp only [gsum]
     have := gsum_pole hq N
-    have := one_le_pow hq (N + 1)
+    have := Moves.Limits.GammaFractions.one_le_pow hq (N + 1)
     have : ((N + 1 : Nat) : Rat) = (N : Rat) + 1 := by simp
     grind
 
 theorem lowest_rate_wins {x y : Rat} (hy : 0 ≤ y) (hxy : y ≤ x) (n : Nat) :
     x ^ n / 2 ≤ (x ^ n + y ^ n) / 2 ∧ (x ^ n + y ^ n) / 2 ≤ x ^ n := by
-  have := pow_nonneg' hy n
-  have := pow_le_pow' hy hxy n
+  have := Moves.Limits.Gamma.X_pow_nonneg hy n
+  have := Moves.Limits.FractionPowers.pow_le_pow_of_le hy hxy n
   constructor <;> grind
 
 

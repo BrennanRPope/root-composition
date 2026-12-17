@@ -106,9 +106,7 @@ theorem units_den (q lam a b : Int) : den q (lam * a) (lam * b) = den (lam * lam
 /-- the dial: k·(a ◯[k] b) = (k a) ◯ (k b); every k ≠ 0 on the straight line is the circle operation in other units -/
 theorem dial_is_multadd (k a b : Int) : k * circK k a b = circ (k * a) (k * b) := circK_scale k a b
 
-/-- the KdV soliton corner: A(f − 1) with f − 1 = e₁ + e₂ + A e₁e₂ is the plain circle operation of A e₁ and A e₂
-    (each wave moved by its phase shift log A) -/
-theorem kdv_phase_shift (A e1 e2 : Int) : A * circK A e1 e2 = circ (A * e1) (A * e2) := circK_scale A e1 e2
+-- `kdv_phase_shift` (the KdV soliton corner): same statement as `LandscapeMap.dial_is_multadd`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ### 5. Hirzebruch's χ_y line: (u + v + (1 − y)uv)/(1 + y uv) sits at (1 − y, −y), on c₂ = c₁ − 1;
     its discriminant (1 − y)² + 4y = (1 + y)² vanishes only at y = −1, the Euler characteristic. -/

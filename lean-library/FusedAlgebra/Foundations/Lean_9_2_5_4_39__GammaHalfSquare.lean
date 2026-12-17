@@ -98,10 +98,10 @@ theorem toInfinity_between {A : OutwardAreas} {M : Rat} (h0 : ∀ j, ofRat 0 ≤
   constructor
   · exact le_of_le_add_small fun ε hε => by
       obtain ⟨j, hj⟩ := A.tail_small ε hε
-      exact le_trans (h0 j) (le_trans (area_near_toInfinity A j).1 (add_le_add (le_refl _) (ofRat_le_ofRat hj)))
+      exact le_trans (h0 j) (le_trans (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).1 (add_le_add (le_refl _) (ofRat_le_ofRat hj)))
   · exact le_of_le_add_small fun ε hε => by
       obtain ⟨j, hj⟩ := A.tail_small ε hε
-      refine le_trans (area_near_toInfinity A j).2 (le_trans (add_le_add (hM j) (ofRat_le_ofRat hj)) ?_)
+      refine le_trans (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).2 (le_trans (add_le_add (hM j) (ofRat_le_ofRat hj)) ?_)
       intro n; show M + ε ≤ M + ε; exact Rat.le_refl
 
 /-- **yield limit of squares equal square of limit** (candidate move, query level; split out of yield square of area
@@ -132,8 +132,8 @@ theorem yield_limit_of_squares_equal_square_of_limit (A : OutwardAreas) (M : Rat
     have hj' : A.tail j * (2 * M + A.tail j) ≤ ε / 2 := hj
     have e : ε / 2 + ε / 2 = ε := by grind
     grind
-  · exact ⟨sq_le_of_le_add (h0 j) (A.tail_nonneg j) T.2 (area_near_toInfinity A j).1,
-      sq_le_of_le_add T.1 (A.tail_nonneg j) (hM j) (area_near_toInfinity A j).2⟩
+  · exact ⟨sq_le_of_le_add (h0 j) (A.tail_nonneg j) T.2 (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).1,
+      sq_le_of_le_add T.1 (A.tail_nonneg j) (hM j) (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).2⟩
 
 /-! ## The square move, now a chain of two moves -/
 
@@ -199,7 +199,7 @@ theorem pi_le_four : pi ≤ ofRat 4 := le_trans pi_four_places.2 (ofRat_le_ofRat
 /-- π/4 · e^(−R²) ≤ 2/(1 + R²). -/
 theorem quarter_exp_pi_le (R : Rat) :
     scale (1 / 4) (mul (exp (-(R * R))) pi) ≤ ofRat (1 / 4 * (2 * (1 + R * R)⁻¹ * 4)) := by
-  have e := exp_neg_between_zero_and_two_over (R * R) (GregoryAngle.sq_nonneg_q R)
+  have e := exp_neg_between_zero_and_two_over (R * R) (Moves.Missing.sq_nonneg R)
   refine scale_le_ofRat (by decide +kernel) (le_trans (bracket_mul_le_mul_of_nonneg e.1 pi_nonneg e.2 pi_le_four) ?_)
   exact (mul_ofRat _ _).1
 

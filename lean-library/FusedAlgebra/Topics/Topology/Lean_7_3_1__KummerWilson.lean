@@ -32,6 +32,7 @@
   LIBRARY NOTE: imports the topology CubeProofs module; fact now comes from FusedAlgebra.Lean_0_1_2__Cube.
 -/
 import FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs
+import FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat
 
 namespace CircleOp.Cube
 
@@ -421,7 +422,7 @@ theorem alt_layer {p : Nat} (hp : IsPrime p) : ∀ k, k ≤ p - 1 →
 theorem fermat_unit {p : Nat} (hp : IsPrime p) (a : Nat) (ha : ¬ p ∣ a) :
     MEq p ((a : Int) ^ (p - 1)) 1 := by
   obtain ⟨q, hq⟩ : ∃ q, p = q + 1 := ⟨p - 1, by have := hp.1; omega⟩
-  have h := fermat hp a
+  have h := Moves.ProofGolf.Fermat.little_fermat hp a
   unfold MEq at h ⊢
   have e : (a : Int) ^ p - a = (a : Int) * ((a : Int) ^ (p - 1) - 1) := by
     rw [hq, Nat.add_sub_cancel, Int.pow_succ]; grind

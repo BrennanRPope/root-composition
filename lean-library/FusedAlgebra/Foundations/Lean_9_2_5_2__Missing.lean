@@ -40,16 +40,12 @@ theorem sq_nonneg (s : Rat) : 0 ≤ s * s := by
 theorem sq_le_of_add_sq_eq {x y S : Rat} (h : x * x + y * y = S) : x * x ≤ S := by
   have := sq_nonneg y; grind
 
-/-- Old name of `sq_le_of_add_sq_eq`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
-theorem drop {x y S : Rat} (h : x * x + y * y = S) : x * x ≤ S := by
-  intros; apply sq_le_of_add_sq_eq <;> assumption
+-- `drop`: same statement as `Moves.Missing.sq_le_of_add_sq_eq`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- **fst_sq_le_size2** (was drop on a size): the first part squared is at most the size². -/
 theorem fst_sq_le_size2 (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := sq_le_of_add_sq_eq (y := z.2) rfl
 
-/-- Old name of `fst_sq_le_size2`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
-theorem drop_size (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := by
-  intros; apply fst_sq_le_size2 <;> assumption
+-- `drop_size`: same statement as `Moves.Missing.fst_sq_le_size2`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ### discriminate: read a quadratic's discriminant -/
 

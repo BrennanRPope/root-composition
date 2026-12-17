@@ -146,8 +146,7 @@ theorem union_grows (p q : Rat) (hp : p ≤ 1) (hq : 0 ≤ q) : p ≤ circK (-1)
 
 /-! ## 2. Entropy -/
 
-/-- Hartley: typical-set sizes multiply, so bits add (log₂ of 2ᵐ·2ⁿ is m + n). -/
-theorem hartley (m n : Nat) : pw (2 : Rat) (m + n) = pw (2 : Rat) m * pw (2 : Rat) n := pw_add 2 m n
+-- `hartley` (Hartley): same statement as `InfoFused.parallel_capacity`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Shannon additivity for independent sources, H(X,Y) = H(X) + H(Y),
     proved for any L with L(xy) = L(x) + L(y) and both distributions summing to 1.
@@ -163,10 +162,7 @@ theorem joint_sums_to_one (ps rs : List Rat) (hp : lsum ps = 1) (hr : lsum rs = 
     lsum (outer ps rs) = 1 := by
   rw [outer_sum, hp, hr]; grind
 
-/-- Power sums multiply.  With xᵢ = pᵢ^q and yⱼ = rⱼ^q (and (pr)^q = p^q·r^q for
-    real powers), this is Σ (pᵢrⱼ)^q = (Σ pᵢ^q)(Σ rⱼ^q) (K5). -/
-theorem power_sums_multiply (ws vs : List Rat) : lsum (outer ws vs) = lsum ws * lsum vs :=
-  outer_sum ws vs
+-- `power_sums_multiply` (Power sums multiply): same statement as `InfoFused.outer_sum`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Tsallis pseudo-additivity, S_q(A,B) = S_A + S_B + (1 − q)·S_A·S_B.
     With k = 1 − q, Tsallis entropy is S = (P − 1)/k where P is the power sum.
@@ -190,10 +186,7 @@ theorem renyi_additive (L : Rat → Rat) (hL : ∀ x y, L (x * y) = L x + L y)
 theorem gini_simpson (QA QB : Rat) : 1 - QA * QB = circK (-1) (1 - QA) (1 - QB) := by
   unfold circK; grind
 
-/-- Landmark q = 0 (k = 1): S₀ = N − 1, support sizes multiply, so N − 1 combines by the circle operation:
-    the N×M grid minus its unit corner. -/
-theorem support_count (N M : Rat) : N * M - 1 = circ (N - 1) (M - 1) := by
-  unfold circ; grind
+-- `support_count` (Landmark q = 0 (k = 1)): same statement as `ThermoFused.partition_square`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Landmark q = 1 (k = 0): Shannon, plain addition. -/
 theorem shannon_weight (a b : Rat) : circK 0 a b = a + b := by unfold circK; grind
@@ -208,24 +201,16 @@ theorem uniform_tsallis_is_fused_power (N : Rat) (m : Nat) : wpow 1 (N - 1) m = 
 
 /-! ## 3. Compression -/
 
-/-- Kraft sums of two prefix codes multiply when you concatenate codewords (K5),
-    and the slack 1 − K composes like failure chances (k = −1). -/
-theorem kraft_slack (KA KB : Rat) : 1 - KA * KB = circK (-1) (1 - KA) (1 - KB) := by
-  unfold circK; grind
+-- `kraft_slack`: same statement as `InfoFused.gini_simpson`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The concatenated code still satisfies Kraft. -/
 theorem kraft_product (KA KB : Rat) (h0 : 0 ≤ KA) (hA : KA ≤ 1) (hB : KB ≤ 1) : KA * KB ≤ 1 := by
   have h := Rat.mul_nonneg h0 (show (0 : Rat) ≤ 1 - KB by grind)
   grind
 
-/-- Campbell's exponential cost: M = Σ pᵢ·D^(t·ℓᵢ) multiplies for concatenated
-    independent sources (K5 on the weights), so M − 1 composes by the plain circle operation. -/
-theorem campbell (MA MB : Rat) : MA * MB - 1 = circ (MA - 1) (MB - 1) := by
-  unfold circ; grind
+-- `campbell` (Campbell's exponential cost): same statement as `ThermoFused.partition_square`, kept there (one proof per fact, Dec 17, 2026).
 
-/-- Expected length adds for concatenated codes (the k = 0 shadow of Campbell):
-    Σᵢⱼ pᵢrⱼ(ℓᵢ + mⱼ) = Σ pℓ + Σ rm when both sum to 1.  Stated on the grid sums. -/
-theorem lengths_add (EA EB : Rat) : circK 0 EA EB = EA + EB := shannon_weight EA EB
+-- `lengths_add` (Expected length adds for concatenated codes (the k = 0 shadow of Campbell)): same statement as `InfoFused.shannon_weight`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## 4. Channels: the alphabet ladder k = −(1 + c) -/
 
@@ -269,9 +254,7 @@ theorem ladder_binary (e1 e2 : Rat) : circK (-(1 + 1)) e1 e2 = circK (-2) e1 e2 
 theorem ladder_four (e1 e2 : Rat) : circK (-(1 + 1/3)) e1 e2 = circK (-4/3) e1 e2 := by
   unfold circK; grind
 
-/-- Binary erasure channel: erasures compose by the union rule and capacity
-    1 − e multiplies exactly. -/
-theorem bec_capacity (e1 e2 : Rat) : 1 - circK (-1) e1 e2 = (1 - e1) * (1 - e2) := survival e1 e2
+-- `bec_capacity` (Binary erasure channel): same statement as `InfoFused.survival`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## 5. Data processing: a cascade is never better than its worst link -/
 
@@ -333,9 +316,7 @@ theorem hamming_perfect (r m : Nat) (h : m + r + 1 = 2 ^ r) :
 theorem check_node (p q : Rat) : -2 * circK (-2) p q = circ (-2 * p) (-2 * q) := by
   unfold circK circ; grind
 
-/-- Variable node: posterior odds multiply, so o − 1 combines by the circle operation. -/
-theorem variable_node (o1 o2 : Rat) : o1 * o2 - 1 = circ (o1 - 1) (o2 - 1) := by
-  unfold circ; grind
+-- `variable_node` (Variable node): same statement as `ThermoFused.partition_square`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Odds product in ρ coordinates (ρ = (o−1)/(o+1)), with denominators cleared:
     numerator and denominator of the velocity sum. -/

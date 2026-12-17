@@ -110,7 +110,7 @@ theorem lucas_somos4 (P Q : R) (m : Nat) :
         - (P * P - Q) * (lucas P Q (m + 2) * lucas P Q (m + 2)) := by
   cases m with
   | zero =>
-    simp only [lucas, Nat.zero_add]; grind
+    simp only [lucas]; grind
   | succ e =>
     have h := lucas_eds P Q 1 e
     have h2 : lucas P Q 2 = P := by simp only [lucas]; grind

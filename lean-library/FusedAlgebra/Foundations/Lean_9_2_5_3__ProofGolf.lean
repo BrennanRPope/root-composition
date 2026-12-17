@@ -50,7 +50,7 @@ theorem link_stretch_dvd_chain_stretch (k : R) : ∀ (l : List R) (a : R), a ∈
   | [], _, h => nomatch h
   | b :: l, a, h => by
     show ∃ c, 1 + k * circK k b (chain k l) = (1 + k * a) * c
-    rw [yield_slope_of_composition_equal_product_of_slopes_of_numbers]
+    rw [CircleOp.circK_lift]
     cases List.mem_cons.mp h with
     | inl hab => subst hab; exact ⟨_, rfl⟩
     | inr hal =>
@@ -108,19 +108,7 @@ theorem yield_prime_factor {N : Nat} (hN : 2 ≤ N) : ∃ p, IsPrime p ∧ p ∣
   have := Nat.le_of_dvd (by omega) hed; have := Nat.pos_of_dvd_of_pos hed (by omega)
   exact hmin e (by omega) ⟨by omega, Nat.dvd_trans hed hdN⟩
 
-/-- The first round's version, kept beside it: every number from 2 up has a prime factor, by **descent**: a factor
-    of N that is at least 2 and not prime has a smaller such factor, so if none were prime there would be none at
-    all, yet N is one. 9 lines against the 4 above (plus the 4 of `yield_minimum_witness`, a reusable move). -/
-theorem yield_prime_factor_descent {N : Nat} (hN : 2 ≤ N) : ∃ p, IsPrime p ∧ p ∣ N := by
-  apply Classical.byContradiction; intro hno
-  refine Moves.Missing.yield_property_holds_nowhere_by_descent_along_well_founded_order_of_whole_numbers (P := fun d => 2 ≤ d ∧ d ∣ N) (fun d ⟨hd, hdN⟩ => ?_) N ⟨hN, Nat.dvd_refl N⟩
-  have hnp : ¬ ∀ e, e ∣ d → e = 1 ∨ e = d := fun hall => hno ⟨d, ⟨hd, hall⟩, hdN⟩
-  apply Classical.byContradiction; intro hsm
-  apply hnp; intro e hed
-  apply Classical.byContradiction; intro hne
-  have he0 : e ≠ 0 := by rintro rfl; rw [Nat.zero_dvd] at hed; omega
-  have hle := Nat.le_of_dvd (by omega) hed
-  exact hsm ⟨e, by omega, by omega, Nat.dvd_trans hed hdN⟩
+-- `yield_prime_factor_descent` (The first round's version, kept beside it): same statement as `Moves.ProofGolf.yield_prime_factor`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## The chain: 1, 2, …, n composed on dial 1 -/
 
@@ -167,28 +155,9 @@ theorem dvd_fac : ∀ {m n : Nat}, 1 ≤ m → m ≤ n → m ∣ fac n
     · rw [h]; exact Nat.dvd_mul_right _ _
     · exact Nat.dvd_trans (dvd_fac h1 (by omega)) (Nat.dvd_mul_left _ _)
 
-/-- Every number from 2 up has a prime factor: strong induction on the number. -/
-theorem prime_factor_plain : ∀ N : Nat, 2 ≤ N → ∃ p, IsPrime p ∧ p ∣ N := by
-  intro N
-  induction N using Nat.strongRecOn with
-  | _ N ih =>
-    intro hN
-    by_cases hp : ∀ d, d ∣ N → d = 1 ∨ d = N
-    · exact ⟨N, ⟨hN, hp⟩, Nat.dvd_refl N⟩
-    · apply Classical.byContradiction; intro hno
-      apply hp; intro d hd
-      apply Classical.byContradiction; intro hne
-      have hd0 : d ≠ 0 := by rintro rfl; rw [Nat.zero_dvd] at hd; omega
-      have hle := Nat.le_of_dvd (by omega) hd
-      obtain ⟨p, hpp, hpd⟩ := ih d (by omega) (by omega)
-      exact hno ⟨p, hpp, Nat.dvd_trans hpd hd⟩
+-- `prime_factor_plain` (Every number from 2 up has a prime factor): same statement as `Moves.ProofGolf.yield_prime_factor`, kept there (one proof per fact, Dec 17, 2026).
 
-/-- Plain proof: a prime factor p of n! + 1 can't be at most n, since then it would divide both n! and n! + 1. -/
-theorem infinitely_many_primes_plain (n : Nat) : ∃ p, n < p ∧ IsPrime p := by
-  obtain ⟨p, hp, hpd⟩ := prime_factor_plain (fac n + 1) (by have := fac_pos n; omega)
-  refine ⟨p, Nat.gt_of_not_le fun hle => ?_, hp⟩
-  have h1 := (Nat.dvd_add_right (dvd_fac (by have := hp.1; omega) hle)).mp hpd
-  have := Nat.le_of_dvd (by decide) h1; have := hp.1; omega
+-- `infinitely_many_primes_plain` (Plain proof): same statement as `Moves.ProofGolf.infinitely_many_primes`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## Examples: the chain for n = 2 is 1 ∘ 2 ∘ 3 ∘ 4 = 119 = 5! − 1 = 7 · 17 -/
 

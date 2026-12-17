@@ -353,21 +353,7 @@ theorem frobenius {p : Nat} (hp : IsPrime p) (x : Int) : MEq p ((1 + x) ^ p) (1 
   push_cast at hc ⊢
   omega
 
-/-- **Fermat's little theorem.** aᵖ ≡ a (mod p) for every natural number a.
-    Each step a → a + 1 adds one circle-operation unit, and frobenius says the p-th
-    power passes straight through it mod p. -/
-theorem fermat {p : Nat} (hp : IsPrime p) : ∀ a : Nat, MEq p ((a : Int) ^ p) a := by
-  have hp1 : 1 ≤ p := by have := hp.1; omega
-  intro a
-  induction a with
-  | zero =>
-    obtain ⟨q, hq⟩ : ∃ q, p = q + 1 := ⟨p - 1, by omega⟩
-    rw [hq]; simp [Int.pow_succ]; exact MEq.refl _ _
-  | succ a ih =>
-    have h := frobenius hp (a : Int)
-    have e : ((a + 1 : Nat) : Int) = 1 + (a : Int) := by push_cast; grind
-    rw [e]
-    exact MEq.trans h (MEq.add (MEq.refl _ 1) ih)
+-- `fermat` (**Fermat's little theorem.** aᵖ ≡ a (mod p) for every natural number a): same statement as `Moves.ProofGolf.Fermat.little_fermat`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## Small checks -/
 

@@ -85,7 +85,7 @@ theorem iter_lucas (k q a : R) (n : Nat) :
          - (1 + k * a + q * a * a) * lucas (2 + k * a) (1 + k * a + q * a * a) n) := by
   induction n with
   | zero =>
-    simp only [iter, step, lucas, Nat.zero_add, Prod.mk.injEq]
+    simp only [iter, step, lucas, Prod.mk.injEq]
     constructor <;> grind
   | succ n ih =>
     show step k q a (iter k q a (n + 1)) = _
@@ -117,7 +117,7 @@ theorem lucas_add_pair (P Q : R) (m n : Nat) :
     lucas P Q (m + n + 2) = lucas P Q (m + 1) * lucas P Q (n + 2) - Q * lucas P Q m * lucas P Q (n + 1) := by
   induction n with
   | zero =>
-    simp only [lucas, Nat.add_zero, Nat.zero_add]
+    simp only [lucas, Nat.add_zero]
     constructor <;> grind
   | succ n ih =>
     obtain ⟨h1, h2⟩ := ih
@@ -167,7 +167,7 @@ theorem lucas_five_golden (P : R) : lucas P 1 5 = (P * P - P - 1) * (P * P + P -
 theorem multadd_den_one (a : R) (n : Nat) :
     lucas (2 + a) (1 + a) (n + 1) - (1 + a) * lucas (2 + a) (1 + a) n = 1 := by
   induction n with
-  | zero => simp only [lucas, Nat.zero_add]; grind
+  | zero => simp only [lucas]; grind
   | succ n ih => rw [show n + 1 + 1 = n + 2 from rfl, lucas_succ_succ]; grind
 
 /-- The circle operation's counting pair is ((1 + a)^(n+1) − 1, 1), via the Lucas formula. -/

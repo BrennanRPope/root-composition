@@ -25,9 +25,9 @@ open CircleOp
 
 open scoped CircleOp
 
--- LIBRARY: ratio_series (Coupled steps: ratios (K, or forward/backward rate ratios) multiply, so ratio − 1 combines by the circle operation) was an exact twin of InfoFused.campbell and is removed.
+-- LIBRARY: ratio_series (Coupled steps: ratios (K, or forward/backward rate ratios) multiply, so ratio − 1 combines by the circle operation) was an exact twin of ThermoFused.partition_square and is removed.
 
--- LIBRARY: bv_one_sided (One-sided Butler–Volmer (α = 1): with x = e^(Fη/RT), adding overpotentials multiplies x, so the current i/i₀ = x − 1 combines by the circle operation) was an exact twin of InfoFused.campbell and is removed.
+-- LIBRARY: bv_one_sided (One-sided Butler–Volmer (α = 1): with x = e^(Fη/RT), adding overpotentials multiplies x, so the current i/i₀ = x − 1 combines by the circle operation) was an exact twin of ThermoFused.partition_square and is removed.
 
 /-- Luther's rule: the combined potential m = (n₁E₁ + n₂E₂)/(n₁ + n₂) balances the two couples. -/
 theorem luther_balance (n1 n2 E1 E2 : Rat) (h : n1 + n2 ≠ 0) :

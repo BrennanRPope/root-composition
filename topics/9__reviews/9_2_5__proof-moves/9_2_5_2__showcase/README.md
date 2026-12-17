@@ -132,6 +132,11 @@ smaller witness (`sqrt2`, 9 lines).
 Not built: the infinitude of primes. Core Lean has no prime numbers, so the definitions and the factor lemma would
 come first; Euclid's proof (a prime factor of n! + 1 is bigger than n) uses no move either.
 
+One proof per fact (Brennan, Dec 17, 2026): the plain proofs named on this page (`odd_squares_plain`,
+`geometric_plain`, `cauchy_schwarz_plain`, `am_gm_plain`, `sqrt2_plain`) proved the same statements as the moves
+proofs, so the library now keeps only the moves proofs. The page keeps the plain proofs' descriptions and line
+counts as the record of the comparison.
+
 ## Side by side
 
 | Proof | Kind | Moves used | Lines, moves (proof only) | Lines, plain core Lean | Plain Mathlib, as known | Where the moves don't help, and the move that would |

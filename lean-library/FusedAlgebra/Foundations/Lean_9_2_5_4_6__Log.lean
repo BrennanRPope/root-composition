@@ -1,5 +1,6 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
 
 namespace Moves.Limits
 
@@ -25,12 +26,9 @@ theorem size_sq (z : Rat) : size z * size z = z * z := by unfold size; split <;>
 
 theorem size_cases (z : Rat) : z = size z ∨ z = -size z := by unfold size; split <;> grind
 
-theorem sq_nonneg' (z : Rat) : 0 ≤ z * z := by
-  have := size_sq z; have := size_nonneg z; rw [← size_sq]; exact yield_product_keeps_sign_above_zero .weak (size_nonneg z) (size_nonneg z)
+-- `sq_nonneg'`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem pow_nonneg' {r : Rat} (hr : 0 ≤ r) : ∀ n : Nat, 0 ≤ r ^ n
-  | 0 => by simp <;> grind
-  | n + 1 => by rw [view_as_power_with_one_factor_split_off]; exact yield_product_keeps_sign_above_zero .weak (pow_nonneg' hr n) hr
+-- `pow_nonneg'`: same statement as `Moves.Limits.Gamma.X_pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- 1 − z² = 4y/(y + 1)², so it is positive for y > 0. -/
 theorem one_sub_sq_zOf {y : Rat} (hy : 0 < y) : 0 < 1 - zOf y * zOf y := by
@@ -55,7 +53,7 @@ include hD
 
 theorem tail_nonneg (n : Nat) : 0 ≤ tail z n := by
   unfold tail
-  exact yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak (by have := size_nonneg z; grind) (pow_nonneg' (sq_nonneg' z) n))
+  exact yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak (by have := size_nonneg z; grind) (Moves.Limits.Gamma.X_pow_nonneg (Moves.Missing.sq_nonneg z) n))
     (yield_weak_bound_from_strict_bound (yield_inverse_keeps_sign_above_zero .strict hD))
 
 /-- The bound drops by exactly 2|z|·(z²)ⁿ from one step to the next. -/
@@ -71,7 +69,7 @@ end
 /-- Each term is at most 2|z|·(z²)ᵏ either side of 0. -/
 theorem atTerm_bound (z : Rat) (k : Nat) :
     -(2 * size z * (z * z) ^ k) ≤ atTerm z k ∧ atTerm z k ≤ 2 * size z * (z * z) ^ k := by
-  have hw := pow_nonneg' (sq_nonneg' z) k
+  have hw := Moves.Limits.Gamma.X_pow_nonneg (Moves.Missing.sq_nonneg z) k
   have hs := size_nonneg z
   obtain ⟨hd0, hd1⟩ := odd_inv_le_one k
   have hA : 0 ≤ 2 * size z * (z * z) ^ k := yield_product_keeps_sign_above_zero .weak (by grind) hw
@@ -89,10 +87,10 @@ theorem pow_mul_le_one {r : Rat} (h0 : 0 ≤ r) (h1 : r ≤ 1) : ∀ n : Nat, r 
   | 0 => by simp <;> grind
   | n + 1 => by
     have ih := pow_mul_le_one h0 h1 n
-    have hp := pow_nonneg' h0 n
+    have hp := Moves.Limits.Gamma.X_pow_nonneg h0 n
     have hn := Rat.natCast_nonneg (a := n)
     have hq : 0 ≤ r ^ n * ((1 - r) * (1 - r)) * ((n : Rat) + 1) :=
-      yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak hp (sq_nonneg' (1 - r))) (by grind)
+      yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak hp (Moves.Missing.sq_nonneg (1 - r))) (by grind)
     have hc : ((n + 1 : Nat) : Rat) = (n : Rat) + 1 := by simp
     rw [view_as_power_with_one_factor_split_off, hc]
     have e : r ^ n * r * (1 + ((n : Rat) + 1) * (1 - r)) =
@@ -153,7 +151,7 @@ def log (y : Rat) (hy : 0 < y) : Bracket where
   narrows ε hε := by
     let z := zOf y
     have hD := one_sub_sq_zOf hy
-    have hr0 := sq_nonneg' z
+    have hr0 := Moves.Missing.sq_nonneg z
     let A := 4 * size z * (1 - z * z)⁻¹
     have hA : 0 ≤ A := yield_product_keeps_sign_above_zero .weak (by have := size_nonneg z; grind) (yield_weak_bound_from_strict_bound (yield_inverse_keeps_sign_above_zero .strict hD))
     have hden : 0 < (1 - z * z) * ε := yield_product_keeps_sign_above_zero .strict hD hε
@@ -164,7 +162,7 @@ def log (y : Rat) (hy : 0 < y) : Bracket where
       have hm : ((1 - z * z) * ε)⁻¹ * ((1 - z * z) * ε) = 1 := yield_equal_one_from_product_with_inverse .first _ (by grind)
       grind
     have hb := pow_mul_le_one hr0 (show z * z ≤ 1 by grind) n
-    have hp := pow_nonneg' hr0 n
+    have hp := Moves.Limits.Gamma.X_pow_nonneg hr0 n
     have hk := yield_product_monotone_in_one_input .weak .second hnA hp
     refine ⟨n, ?_⟩
     show atSum z n + tail z n - (atSum z n - tail z n) ≤ ε
@@ -195,11 +193,11 @@ theorem two_z_bounds {y : Rat} (hy : 0 < y) :
   have hu : (y + 1) * (y + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
   have hupos : 0 < (y + 1)⁻¹ := yield_inverse_keeps_sign_above_zero .strict (by grind)
   have hD := one_sub_sq_zOf hy
-  have sq := sq_nonneg' ((y - 1) * (y + 1)⁻¹)
+  have sq := Moves.Missing.sq_nonneg ((y - 1) * (y + 1)⁻¹)
   have e1 : (y - 1) * (1 - zOf y * zOf y) - 2 * zOf y = 2 * (((y - 1) * (y + 1)⁻¹) * ((y - 1) * (y + 1)⁻¹)) := by
     unfold zOf; grind
   have e2 : (y - 1) - 2 * zOf y = (y - 1) * (y - 1) * (y + 1)⁻¹ := by unfold zOf; grind
-  have sq2 := yield_product_keeps_sign_above_zero .weak (sq_nonneg' (y - 1)) (yield_weak_bound_from_strict_bound hupos)
+  have sq2 := yield_product_keeps_sign_above_zero .weak (Moves.Missing.sq_nonneg (y - 1)) (yield_weak_bound_from_strict_bound hupos)
   refine ⟨?_, by grind⟩
   have h : 2 * zOf y ≤ (y - 1) * (1 - zOf y * zOf y) := by grind
   have hi := yield_weak_bound_from_strict_bound (yield_inverse_keeps_sign_above_zero .strict hD)
@@ -214,7 +212,7 @@ theorem atSum_le_first {z : Rat} (hz : z ≤ 0) : ∀ n, atSum z (n + 1) ≤ atT
     have ih := atSum_le_first hz n
     have : atTerm z (n + 1) ≤ 0 := by
       unfold atTerm
-      have hw := pow_nonneg' (sq_nonneg' z) (n + 1)
+      have hw := Moves.Limits.Gamma.X_pow_nonneg (Moves.Missing.sq_nonneg z) (n + 1)
       have hd := (odd_inv_le_one (n + 1)).1
       have := yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak hw hd) (show (0 : Rat) ≤ -(2 * z) by grind)
       grind

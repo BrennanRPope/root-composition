@@ -34,8 +34,8 @@ open CircleOp
 
 /-! ## 2. The three channel rules -/
 
-theorem amplitude_damping (g h : Rat) : 1 - circK (-1) g h = (1 - g) * (1 - h) := by unfold circK; grind
-theorem bit_flip (p q : Rat) : 1 - 2 * circK (-2) p q = (1 - 2 * p) * (1 - 2 * q) := by unfold circK; grind
+-- `amplitude_damping`: same statement as `InfoFused.survival`, kept there (one proof per fact, Dec 17, 2026).
+-- `bit_flip`: same statement as `InfoFused.bsc_polarization`, kept there (one proof per fact, Dec 17, 2026).
 theorem depolarizing (p q : Rat) : 1 - 4/3 * circK (-4/3) p q = (1 - 4/3 * p) * (1 - 4/3 * q) := by unfold circK; grind
 /-- The rule from the call, p + q − pq, is the k = −1 rule. It is right for amplitude
     damping. For bit-flips it is off by exactly p·q. -/
