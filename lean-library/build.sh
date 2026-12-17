@@ -35,10 +35,15 @@ for f in $(find FusedAlgebra -name '*.lean'); do
 done
 [ "$missing" = 0 ] || exit 1
 export LEAN_PATH="$PWD/build"
+# Extra core-Lean linters, as warnings only (Brennan, Dec 17, 2026: "Turn them on"): a proof step that never runs,
+# a decidability input a theorem's statement never uses, and a namespace repeated in a name (P2.P2).
+# See docs/LINTERS.md.
+lint=(-Dlinter.extra=true -Dlinter.extra.unreachableTactic=true -Dlinter.extra.unusedDecidableInType=true
+  -Dlinter.extra.dupNamespace=true -Dlinter.extra.unnecessarySeqFocus=false)
 for m in "${mods[@]}"; do
   f="$(echo "$m" | tr . /).lean"; o="build/$(echo "$m" | tr . /).olean"
   mkdir -p "$(dirname "$o")"
   echo "== $m"
-  lean -o "$o" "$f"
+  lean "${lint[@]}" -o "$o" "$f"
 done
 echo "All modules compiled."

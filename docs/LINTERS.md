@@ -1,0 +1,38 @@
+# Linters on the core Lean library
+
+**What this is.** The extra checks that run on the core library (`lean-library/`, core Lean, no Mathlib) beyond Lean's default warnings: four of them, all warnings only, so they never fail a build. Each one ties to a rule of Brennan's. Status: on, every push (Dec 17, 2026). Parent: [What CI checks](CI-COVERAGE.md); the checks live in [lean-library/build.sh](../lean-library/build.sh), [lean-library/Check.lean](../lean-library/Check.lean) and [lean-library/tools/batteries_lint.sh](../lean-library/tools/batteries_lint.sh).
+
+## His words (Brennan, Dec 17, 2026)
+
+Asked which linters the core library could use, he said "Look into it", then, on the four recommended, "Turn them on". They are on as warnings only: nothing fails the build, and nothing is deleted or changed because of them.
+
+## What is checked
+
+| Check | Where | His rule it serves | Flagged on Dec 17, 2026 |
+|---|---|---|---|
+| Identical statements: groups of theorems whose statements are exactly the same | `#check_identical_statements` in Check.lean; full list in `lean-library/build/identical-statements.tsv` | One proof per fact; no two ways to prove the same thing (Dec 14) | 136 groups, 322 theorems |
+| Proof tidiness: a proof step that never runs, a decidability input the statement never uses, a namespace repeated in a name | Core Lean's extra linters `linter.extra.unreachableTactic`, `unusedDecidableInType`, `dupNamespace`, switched on in build.sh | Elegance (Dec 9); unique, precise names (Dec 11) | 34, 13 and 1 |
+| Unused inputs: a theorem or definition that takes an argument it never uses | Batteries' `unusedArguments`, run by `tools/batteries_lint.sh` after the build | Clean move interfaces: name, inputs, return value (Dec 11) | 26 (3 in the proof language) |
+| Move and field docs: each move in [move-labels.tsv](move-labels.tsv) and each field in [fields.tsv](fields.tsv) has a doc comment with a plain-words part ("Plain words:", "In plain words:" or "Layman's:") and a formal part ("Formal:" or "Formally:"); a field passes on its own doc comment or its structure's | `#check_move_docs` in Check.lean | A layman's and a formal explanation for every move (Dec 11) | 0 moves; 11 fields |
+
+The counts are the first run's and will change as the library does; the build log has the current ones.
+
+## Why these and not others
+
+Measured on a full build on Dec 17, 2026 before turning anything on. Left off:
+
+- **Lean's doc linter on everything** (`linter.missingDocs`, Batteries' `docBlame`): 1,041 and about 4,300 warnings, nearly all on helper lemmas and examples. Every move was already documented, so the move-doc check above covers the rule without the noise.
+- **Unused names inside tactic proofs** (`linter.unusedVariables.analyzeTactics`): 277 warnings, all cosmetic.
+- **Redundant `<;>`** (`linter.extra.unnecessarySeqFocus`): 80 warnings, cosmetic.
+- **Mathlib's style linters** (line length, file headers and so on): they live in Mathlib, which the core library may not use.
+- Batteries' other environment linters (simp normal form, instance checks, tautologies) found nothing.
+
+No standard linter checks names for precision or collisions; the repo's own name checks stay as they are.
+
+## No real numbers, no Mathlib
+
+The Lean linters are part of core Lean. Batteries needs only core Lean (no Mathlib, no real numbers), and the library never imports it: `batteries_lint.sh` builds it into `lean-library/build/batteries` and imports it only from a throwaway lint file, so the [no-real-numbers check](REAL-FREE.md) on the proof language is unaffected. If Batteries has no release for the pinned Lean version yet, the script says so and skips.
+
+## Running them
+
+`bash lean-library/build.sh` prints the first three kinds of warning as it goes; then `bash lean-library/tools/batteries_lint.sh` lists the unused arguments. Both exit 0 on warnings.

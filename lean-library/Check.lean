@@ -122,3 +122,80 @@ elab "#check_real_free" : command => do
   logInfo m!"No real numbers: {count} proof-language declarations checked down to Lean's core ({tacticCode} pieces of tactic code counted apart); {known.length} on the known list."
 
 #check_real_free
+
+/-
+  Identical statements (Brennan, Dec 14, 2026: "I don't want to have two different ways to prove the same thing";
+  turned on Dec 17, 2026: "Turn them on"). Lists every group of theorems whose statements are exactly the same
+  term, as a warning only: it fails nothing and deletes nothing (deletes wait for his yes). The full list goes to
+  build/identical-statements.tsv. Only exact matches are caught: two statements that differ by a renamed variable
+  order or an unfolded definition are not. See docs/LINTERS.md.
+-/
+elab "#check_identical_statements" : command => do
+  let env ← getEnv
+  let mut byStatement : Std.HashMap Expr (Array Name) := {}
+  for h : i in [0:env.header.moduleNames.size] do
+    let mod := env.header.moduleNames[i]
+    unless (`FusedAlgebra).isPrefixOf mod do continue
+    for n in env.header.moduleData[i]!.constNames do
+      let some ci := env.find? n | continue
+      unless ci matches ConstantInfo.thmInfo _ do continue
+      if n.isInternalDetail then continue
+      let some _ ← liftCoreM (findDeclarationRanges? n) | continue
+      byStatement := byStatement.insert ci.type ((byStatement.getD ci.type #[]).push n)
+  let groups := (byStatement.toList.filterMap fun (_, ns) =>
+    if ns.size > 1 then some ((ns.qsort Name.lt).toList.map toString) else none).toArray.qsort
+      (fun a b => a.head! < b.head!)
+  IO.FS.createDirAll "build"
+  IO.FS.writeFile "build/identical-statements.tsv"
+    (String.join (groups.toList.map fun g => "\t".intercalate g ++ "\n"))
+  if groups.isEmpty then
+    logInfo m!"No two theorems have the same statement."
+  else
+    logWarning m!"{groups.size} groups of theorems have exactly the same statement ({groups.foldl (· + ·.length) 0} theorems; list in build/identical-statements.tsv). Report only: nothing is deleted without Brennan's yes."
+
+#check_identical_statements
+
+/-
+  Move and field docs (Brennan, Dec 11, 2026: each move's docs give "a layman’s explanation" "As well as a formal
+  explanation"; turned on Dec 17, 2026: "Turn them on"). For every move in docs/move-labels.tsv and every field in
+  docs/fields.tsv, some declaration of that name (a theorem, a definition, or the tactic's syntax) must carry a doc
+  comment with a plain-words part ("Plain words:", "In plain words:" or "Layman's:") and a formal part ("Formal:"
+  or "Formally:"). Warning only. See docs/LINTERS.md.
+-/
+elab "#check_move_docs" : command => do
+  let env ← getEnv
+  let firstCol (path : String) : IO (List String) := do
+    return ((← IO.FS.readFile path).splitOn "\n").drop 1 |>.filter (· ≠ "") |>.map
+      (fun l => String.ofList ((l.splitOn "\t").head!.toList.filter (fun c => c != '\r')))
+  let moves := (← firstCol "../docs/move-labels.tsv").map (fun m => (m.replace " " "_").replace "-" "_")
+  let fields ← firstCol "../docs/fields.tsv"
+  let plain := ["Plain words:", "In plain words:", "Layman's:", "Layman:"]
+  let formal := ["Formal:", "Formally:"]
+  let has (d : String) (keys : List String) : Bool := keys.any (fun k => (d.splitOn k).length > 1)
+  -- every documented declaration of the library, by its full name
+  let mut docs : Array (String × String) := #[]
+  for h : i in [0:env.header.moduleNames.size] do
+    unless (`FusedAlgebra).isPrefixOf env.header.moduleNames[i] do continue
+    for n in env.header.moduleData[i]!.constNames do
+      if n.isInternalDetail then continue
+      if let some d ← liftCoreM (findDocString? env n) then docs := docs.push (n.toString, d)
+  let mut missing : Array String := #[]
+  let mut missingMoves : Nat := 0
+  for (item, isMove) in moves.map (·, true) ++ fields.map (·, false) do
+    -- a move may be written as a theorem, a family of theorems (name_suffix) or tactic syntax; a field as Type.field
+    -- (tactic syntax gets a capitalised kind name, so moves match without case); a field passes on its own doc
+    -- comment or on its structure's
+    let parent := String.intercalate "." ((item.splitOn ".").dropLast)
+    let fits (n : String) : Bool :=
+      if isMove then (n.toLower.splitOn item.toLower).length > 1
+      else n == item || n.endsWith ("." ++ item) || n == parent || n.endsWith ("." ++ parent)
+    let found := docs.filter (fun (n, _) => fits n)
+    unless found.any (fun (_, d) => has d plain && has d formal) do
+      missing := missing.push (if found.isEmpty then s!"{item} (no doc comment found)" else item)
+      if isMove then missingMoves := missingMoves + 1
+  if missing.isEmpty then
+    logInfo m!"Every move and field has a plain-words and a formal explanation ({moves.length} moves, {fields.length} fields)."
+  else
+    logWarning m!"{missingMoves} of {moves.length} moves and {missing.size - missingMoves} of {fields.length} fields lack a plain-words or a formal part in their doc comment: {missing}"
+
+#check_move_docs
