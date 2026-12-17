@@ -62,6 +62,7 @@
 
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_2_1__Rungs
+import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 
 namespace CircleOp.Rulecraft
 
@@ -120,17 +121,12 @@ end Field
 
 /-! ## 3. Balance on the integers: the even split is largest -/
 
-theorem sq_nonneg' (d : Int) : 0 ≤ d * d := by
-  rcases Int.le_total 0 d with h | h
-  · exact Int.mul_nonneg h h
-  · have h' : 0 ≤ -d := by omega
-    have := Int.mul_nonneg h' h'
-    rwa [Int.neg_mul_neg] at this
+-- `sq_nonneg'`: same statement as `CircleOp.JetFields.sq_nonneg_int`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem balance_le (s d : Int) : (s + d) * (s - d) ≤ s * s := by
   have h1 : (s + d) * (s - d) = s * s - d * d := by
     rw [Int.add_mul, Int.mul_sub, Int.mul_sub, Int.mul_comm d s]; omega
-  have h2 := sq_nonneg' d
+  have h2 := CircleOp.JetFields.sq_nonneg_int d
   omega
 
 /-! ## 4. The fused exponent rung does not commute -/

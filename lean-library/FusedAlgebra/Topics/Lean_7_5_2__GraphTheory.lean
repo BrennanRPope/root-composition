@@ -144,9 +144,9 @@ theorem colouring_is_wall (v : Rat) : (-1) ◯ v = -1 := neg_one_absorbs v
 
 /-! # 2. Two-terminal reliability: the dial pair (×, ◯₋₁) -/
 
--- LIBRARY: parallel_rel (parallel works if either works) was an exact twin of InfoFused.union_rule (also ConsensusFused.either) and is removed.
+-- LIBRARY: parallel_rel (parallel works if either works) was an exact twin of InfoFused.union_rule and is removed.
 
--- LIBRARY: series_fails (a series pair fails by ◯₋₁) was an exact twin of ThermoFused.ratio_series (also InfoFused.kraft_slack) and is removed.
+-- LIBRARY: series_fails (a series pair fails by ◯₋₁) was an exact twin of InfoFused.gini_simpson and is removed.
 
 /-- In odds against, u = 1/p − 1, series is the plain circle operation. -/
 theorem series_odds (p₁ p₂ : Rat) (h1 : p₁ ≠ 0) (h2 : p₂ ≠ 0) :

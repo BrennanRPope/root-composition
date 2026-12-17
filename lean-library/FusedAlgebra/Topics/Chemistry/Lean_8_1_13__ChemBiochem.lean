@@ -52,7 +52,7 @@ theorem isobole (k a b : Rat) (h : b * (1 + k * a) = 1 - a) : circK k a b = 1 :=
 theorem series_rate (t1 t2 t3 : Rat) (h : t1 + t2 + t3 ≠ 0) : (1 / (t1 + t2 + t3)) * (t1 + t2 + t3) = 1 := by
   grind
 
--- LIBRARY: proofreading (Proofreading: two discrimination stages multiply the odds, so odds − 1 combines by the circle operation) was an exact twin of InfoFused.campbell and is removed.
+-- LIBRARY: proofreading (Proofreading: two discrimination stages multiply the odds, so odds − 1 combines by the circle operation) was an exact twin of ThermoFused.partition_square and is removed.
 
 /-- Nitrogenase: 6 of 8 electrons reach ammonia, 3/4. -/
 theorem nitrogenase_electrons : 6 * 4 = 3 * (8 : Nat) ∧ 2 * 3 + 2 = (8 : Nat) := by decide

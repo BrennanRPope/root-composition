@@ -171,10 +171,10 @@ theorem yield_area_equal_by_antiderivative_of_rising_falling (R : RisingFalling 
 
 theorem sq_le_sq_of {u v : Rat} (hu : 0 ≤ u) (h : u ≤ v) : u * u ≤ v * v := mul_le_mul_of_nonneg hu h hu h
 
-theorem bell_nonneg (t : Rat) : ofRat 0 ≤ exp (-(t * t)) := (exp_neg_between_zero_and_two_over _ (GregoryAngle.sq_nonneg_q t)).1
+theorem bell_nonneg (t : Rat) : ofRat 0 ≤ exp (-(t * t)) := (exp_neg_between_zero_and_two_over _ (Moves.Missing.sq_nonneg t)).1
 
 theorem bell_falls {u v : Rat} (hu : 0 ≤ u) (h : u ≤ v) : exp (-(v * v)) ≤ exp (-(u * u)) :=
-  exp_neg_antitone (GregoryAngle.sq_nonneg_q u) (sq_le_sq_of hu h)
+  exp_neg_antitone (Moves.Missing.sq_nonneg u) (sq_le_sq_of hu h)
 
 /-- **The bell on [A, X]**, A ≥ 0: height 1 times the falling e^(−t²). -/
 def bellOn (A X : Rat) (hA : 0 ≤ A) (hAX : A ≤ X) : RisingFalling A X where
@@ -294,7 +294,7 @@ theorem area_under_bell_area_times_bell_equal_half_square (R : Rat) (hR : 0 ≤ 
 /-! ## Rows: the ray y = x·s -/
 
 theorem row_nonneg (x s : Rat) : 0 ≤ x * x + (x * s) * (x * s) := by
-  have := GregoryAngle.sq_nonneg_q x; have := GregoryAngle.sq_nonneg_q (x * s); grind
+  have := Moves.Missing.sq_nonneg x; have := Moves.Missing.sq_nonneg (x * s); grind
 
 /-- **The row at x ≥ 0**: s ↦ x·e^(−(x² + (x s)²)) on [0, 1]. -/
 def rowSide (x : Rat) (hx : 0 ≤ x) : RisingFalling 0 1 where

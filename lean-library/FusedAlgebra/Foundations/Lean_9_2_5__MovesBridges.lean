@@ -57,6 +57,6 @@ end
 /-! ## The normaliser at work: two copies written in different files meet in one form -/
 
 example (k a b : Int) : FreshLook.circ k a b = EIPi.circK k b a := by
-  view_as_composition_normal_form; exact compose_comm k a b
+  view_as_composition_normal_form; exact CircleOp.circK_comm k a b
 
 end Moves.Bridges

@@ -56,19 +56,15 @@
 
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 
 namespace WhyComplex
 
-/-- A fraction times itself is never negative. -/
-theorem sq_nonneg (c : Rat) : 0 ≤ c * c := by
-  rcases @Rat.le_total 0 c with h | h
-  · exact Rat.mul_nonneg h h
-  · have h' : 0 ≤ -c := by grind
-    have := Rat.mul_nonneg h' h'; grind
+-- `sq_nonneg` (A fraction times itself is never negative): same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- **Reals: no quarter turn.** No fraction squares to −1, so a cell of plain numbers has no J. -/
 theorem real_no_turn (c : Rat) : c * c ≠ -1 := by
-  have := sq_nonneg c; grind
+  have := Moves.Missing.sq_nonneg c; grind
 
 /-! ## Quaternions with fraction parts -/
 

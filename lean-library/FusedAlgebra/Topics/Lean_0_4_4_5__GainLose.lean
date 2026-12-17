@@ -1,4 +1,5 @@
 import FusedAlgebra.Topics.Lean_0_9__FractionCore
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 
 /-
   0.4.4.5 Gain and lose: one knob that builds and breaks number shapes
@@ -235,11 +236,11 @@ theorem shell_bounded (s : Rat) (hs : s < 0) (x : (Rat × Rat) × (Rat × Rat)) 
     x.1.1 * x.1.1 ≤ 1 ∧ x.1.2 * x.1.2 ≤ 1 ∧ (-s) * (x.2.1 * x.2.1) ≤ 1 ∧ (-s) * (x.2.2 * x.2.2) ≤ 1 := by
   obtain ⟨⟨a1, a2⟩, ⟨b1, b2⟩⟩ := x
   simp only [dnorm] at h ⊢
-  have e1 := FractionCore.sq_nonneg a1
-  have e2 := FractionCore.sq_nonneg a2
+  have e1 := Moves.Missing.sq_nonneg a1
+  have e2 := Moves.Missing.sq_nonneg a2
   have ns : (0 : Rat) ≤ -s := by grind
-  have e3 : (0 : Rat) ≤ (-s) * (b1 * b1) := Rat.mul_nonneg ns (FractionCore.sq_nonneg b1)
-  have e4 : (0 : Rat) ≤ (-s) * (b2 * b2) := Rat.mul_nonneg ns (FractionCore.sq_nonneg b2)
+  have e3 : (0 : Rat) ≤ (-s) * (b1 * b1) := Rat.mul_nonneg ns (Moves.Missing.sq_nonneg b1)
+  have e4 : (0 : Rat) ≤ (-s) * (b2 * b2) := Rat.mul_nonneg ns (Moves.Missing.sq_nonneg b2)
   refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
 
 /-! ## E. Averages over mirror choices (complex) -/
@@ -290,7 +291,7 @@ end Ring
 
 /-- Complex (u² = −1): no reading down to fractions. -/
 theorem complex_no_channel (r : Rat) : ¬ (r * r = 0 * r + -1) := by
-  have := FractionCore.sq_nonneg r; grind
+  have := Moves.Missing.sq_nonneg r; grind
 
 /-- The root-2 field (u² = 2): no reading down to fractions. -/
 theorem root2_no_channel (r : Rat) : ¬ (r * r = 0 * r + 2) := by
@@ -346,7 +347,7 @@ theorem pair_readings (r : Rat × Rat) (h : cmul r r = (-1, 0)) : r = (0, 1) ∨
     rcases Rat.mul_eq_zero.1 this with h | h
     · left; congr 1; grind
     · right; congr 1; grind
-  · subst hv; have := FractionCore.sq_nonneg u; grind
+  · subst hv; have := Moves.Missing.sq_nonneg u; grind
 
 /-! ## D. Picking a direction, and the quaternion pair -/
 
@@ -377,7 +378,7 @@ theorem quaternion_pair_no_reading :
   have hd : d = 0 := by grind
   have hb : b = 0 := by grind
   subst hb; subst hc; subst hd
-  have := FractionCore.sq_nonneg a; grind
+  have := Moves.Missing.sq_nonneg a; grind
 
 /-- Quaternions averaged over turns by 1, i, j, k (g·q·ḡ) give 4 × their plain part. -/
 theorem quat_average (q : Rat × Rat × Rat × Rat) :

@@ -26,7 +26,7 @@ open scoped CircleOp
 section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
--- LIBRARY: star_def was an exact twin of MolecularBiology.star_def and is removed.
+-- LIBRARY: star_def was an exact twin of ShapeDependencies.circ_needs_add_and_mul and is removed.
 
 /-! ## 1. Haldane -/
 
@@ -63,8 +63,7 @@ theorem reri (k e₁ e₂ : R) : circK k e₁ e₂ - e₁ - e₂ = k * (e₁ * e
 
 -- LIBRARY: risk_multiplicative (k = 1: relative risks multiply) was an exact twin of LeeYang.edge_gas_free and is removed.
 
-/-- k = 0: excess risks add. -/
-theorem risk_additive (e₁ e₂ : R) : circK 0 e₁ e₂ = e₁ + e₂ := by unfold circK; grind
+-- `risk_additive` (k = 0): same statement as `ShapeDependencies.addition_is_dial_zero`, kept there (one proof per fact, Dec 17, 2026).
 
 -- LIBRARY: affected_children (Children of two carriers: at least one affected among n is wpow(−1, 1/4, n), stated for any per-child risk p) was an exact twin of Metabolism.limitation_pow and is removed.
 

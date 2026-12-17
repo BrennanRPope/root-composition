@@ -56,7 +56,7 @@ In the dial's words, the slope 1 + p·x that page 7.4.5 built from the operation
 
 ## 4. Where the dial stops: the Witt carry
 
-The Witt sum (x₀, x₁) + (y₀, y₁) has first coordinate x₀ + y₀ and must subtract the carry ((x₀ + y₀)ᵖ − x₀ᵖ − y₀ᵖ)/p from the second. That carry is a whole number for every x₀, y₀ because p is prime (`witt_carry_divisible_by_prime`): it is the freshman's dream in two variables, read off the repo's little Fermat three times. The repo's one-variable form (1 + x)ᵖ ≡ 1 + xᵖ is `frobenius_by_turn` (proof golf [9.2.5.3.1](../../9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_1__fermat/README.md)); this is not a second proof of it. At 4 the carry breaks (`witt_carry_not_divisible_at_four`), and check 8 finds a break at every composite below 40.
+The Witt sum (x₀, x₁) + (y₀, y₁) has first coordinate x₀ + y₀ and must subtract the carry ((x₀ + y₀)ᵖ − x₀ᵖ − y₀ᵖ)/p from the second. That carry is a whole number for every x₀, y₀ because p is prime (`witt_carry_divisible_by_prime`): it is the freshman's dream in two variables, read off the repo's little Fermat three times. The repo's one-variable form (1 + x)ᵖ ≡ 1 + xᵖ is `CircleOp.Cube.frobenius` (page 7.3.1; proof golf [9.2.5.3.1](../../9__reviews/9_2_5__proof-moves/9_2_5_3__proof-golf/9_2_5_3_1__fermat/README.md) rewrote it with the turn); this is not a second proof of it. At 4 the carry breaks (`witt_carry_not_divisible_at_four`), and check 8 finds a break at every composite below 40.
 
 So the one-units, the dial part, work on any dial k; the moment you want to add, k has to be prime. That is the precise sense in which the dial is the multiplicative half of the p-adic numbers.
 
@@ -65,7 +65,7 @@ So the one-units, the dial part, work on any dial k; the moment you want to add,
 - **The hypothesis on page 7.4.5 was the first target.** It said "joining the two is left for later". The repo's little Fermat (P0646) is stated mod p for integers, and the quickest join turned out not to go through it but through Fermat by necklaces, which is stated as a divisibility of whole numbers, plus Euclid. One subtraction (aᵖ − a = a·(a^(p−1) − 1)) needed care on whole numbers; it went through the power p = (p − 1) + 1.
 - **The dial-p² step came free.** We expected to need a new lemma for Wieferich closure; page 7.4.6's multiples-raise-the-dial did it in one line.
 - **The Witt product was written first, the dial was found in it.** Setting x₀ = y₀ = 1 in Witt's product formula gives x₁ + y₁ + p·x₁·y₁, which is ∘ₚ letter for letter. That was the point of the avenue, and it held.
-- **The carry was a duplicate risk.** The first draft proved p ∣ (x + y)ᵖ − xᵖ − yᵖ as a new fact. The proof index has the freshman's dream already (P0381, P0647), in one variable. The two-variable form is a different statement, so it stays, but it is now read straight off little Fermat and its doc comment points at the one-variable proof.
+- **The carry was a duplicate risk.** The first draft proved p ∣ (x + y)ᵖ − xᵖ − yᵖ as a new fact. The proof index has the freshman's dream already (P0381), in one variable. The two-variable form is a different statement, so it stays, but it is now read straight off little Fermat and its doc comment points at the one-variable proof.
 
 ## Open leads (future work)
 
@@ -75,7 +75,7 @@ So the one-units, the dial part, work on any dial k; the moment you want to add,
 
 ## Moves and fields
 
-Uses the slopes-multiply move `Moves.yield_slope_of_composition_equal_product_of_slopes_of_numbers` (through page 7.4.5's `power_quotient_composes_on_dial`), Fermat by necklaces `Moves.ProofGolf.Necklaces.fermat_by_necklaces`, little Fermat `Moves.ProofGolf.Fermat.little_fermat`, Euclid's lemma `CircleOp.Cube.euclid`, and page 7.4.6's `multiples_of_dial_compose_on_dial_squared`. No new moves or fields. `fermatQuotient`, `WittVectorLengthTwo`, `ghostOne` and `wittProduct` are local definitions in the page's namespace. None reaches real numbers.
+Uses the slopes-multiply fact for numbers `CircleOp.circK_lift` (the move's numbers form; through page 7.4.5's `power_quotient_composes_on_dial`), Fermat by necklaces `Moves.ProofGolf.Necklaces.fermat_by_necklaces`, little Fermat `Moves.ProofGolf.Fermat.little_fermat`, Euclid's lemma `CircleOp.Cube.euclid`, and page 7.4.6's `multiples_of_dial_compose_on_dial_squared`. No new moves or fields. `fermatQuotient`, `WittVectorLengthTwo`, `ghostOne` and `wittProduct` are local definitions in the page's namespace. None reaches real numbers.
 
 ## Assumptions
 

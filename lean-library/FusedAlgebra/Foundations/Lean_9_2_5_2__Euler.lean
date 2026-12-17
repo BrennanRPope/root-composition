@@ -23,6 +23,8 @@ size and turn (polar form), so the old proof's triangle inequality and chord ≤
 import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
 import FusedAlgebra.Topics.Lean_0_9__FractionCore
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung
+import FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos
 
 namespace Moves.Euler
 
@@ -47,15 +49,7 @@ theorem euler_turns_add (a : Rat) : ∀ n : Nat, wpow 0 a n = (n : Rat) * a
   | 0 => by simp [wpow]
   | n + 1 => by rw [wpow, euler_turns_add a n]; unfold circK; push_cast; grind
 
-/-- A fraction in [0, 1] stays at most 1 when raised to a power. -/
-theorem pow_le_one_of (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : ∀ n : Nat, x ^ n ≤ 1
-  | 0 => by simp [Rat.pow_zero]
-  | n + 1 => by
-    have ih := pow_le_one_of x h0 h1 n
-    have hp : 0 ≤ x ^ n := yield_product_keeps_sign_above_zero_power .weak h0
-    rw [view_as_power_with_one_factor_split_off]
-    have := yield_product_monotone_in_one_input .weak .second h1 hp
-    grind
+-- `pow_le_one_of` (A fraction in [0, 1] stays at most 1 when raised to a power): same statement as `Moves.Limits.pow_le_one_of_le_one`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- **Read the stretch: it dies away.** Bernoulli both ways. Upward, (1 + y)ⁿ ≥ 1 + ny ≥ 1. Downward,
 (1 + y)ⁿ(1 − y)ⁿ = (1 − y²)ⁿ ≤ 1 and (1 − y)ⁿ ≥ 1 − ny, so (1 + y)ⁿ(1 − ny) ≤ 1. With y = θ²/n² this
@@ -66,9 +60,9 @@ theorem euler_stretch_dies (y : Rat) (n : Nat) (h0 : 0 ≤ y) (hy : y ≤ 1) :
   have down := FractionCore.bernoulli (-y) (by grind) n
   have hn : 0 ≤ (n : Rat) * y := yield_product_keeps_sign_above_zero .weak (show (0 : Rat) ≤ (n : Rat) by exact_mod_cast Nat.zero_le n) h0
   have hsq : (1 + y) ^ n * (1 + -y) ^ n ≤ 1 := by
-    rw [← FractionCore.mul_pow']
+    rw [← Moves.ProofGolf.Young.mul_pow]
     have hlo := yield_product_keeps_sign_above_zero .weak (show (0 : Rat) ≤ 1 + y by grind) (show (0 : Rat) ≤ 1 + -y by grind)
-    exact pow_le_one_of _ hlo (by have := yield_product_keeps_sign_above_zero .weak h0 h0; grind) n
+    exact Moves.Limits.pow_le_one_of_le_one hlo (by have := yield_product_keeps_sign_above_zero .weak h0 h0; grind) n
   have hp : 0 ≤ (1 + y) ^ n := yield_product_keeps_sign_above_zero_power .weak (by grind)
   have := yield_product_monotone_in_one_input .weak .second down hp
   constructor <;> grind

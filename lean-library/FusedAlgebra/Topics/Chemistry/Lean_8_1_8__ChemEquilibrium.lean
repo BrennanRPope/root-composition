@@ -18,6 +18,7 @@
   the Rat helper sq_nonneg_rat stays local like the other topics' Rat helpers.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 
 namespace ChemEquilibrium
 open CircleOp
@@ -39,26 +40,20 @@ theorem two_site_disc (ω : Rat) : 2 * 2 - 4 * ω * 1 = 4 * (1 - ω) := by grind
 theorem two_site_square (ω x : Rat) : ω * (ω * x * x + 2 * x + 1) = (ω * x + 1) * (ω * x + 1) + (ω - 1) := by
   grind
 
-theorem sq_nonneg_rat (y : Rat) : 0 ≤ y * y := by
-  rcases (Rat.le_total : (0 : Rat) ≤ y ∨ y ≤ 0) with h | h
-  · exact Rat.mul_nonneg h h
-  · have h2 : 0 ≤ -y := by grind
-    have := Rat.mul_nonneg h2 h2
-    grind
+-- `sq_nonneg_rat`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Cooperative pairs (ω > 1) have no real binding zero. -/
 theorem cooperative_no_real_zero (ω x : Rat) (h : 1 < ω) : ω * x * x + 2 * x + 1 ≠ 0 := by
   intro h0
   have e := two_site_square ω x
-  have s := sq_nonneg_rat (ω * x + 1)
+  have s := Moves.Missing.sq_nonneg (ω * x + 1)
   rw [h0] at e
   grind
 
 /-- Independent pair (ω = 1): the polynomial is (1 + x)², a double zero at x = −1. -/
 theorem independent_double_zero (x : Rat) : 1 * x * x + 2 * x + 1 = (1 + x) * (1 + x) := by grind
 
-/-- The dial folded over n copies of x: 1 + k·(fold) = (1 + kx)^n (library wpow_lift). -/
-theorem fold_lift (k x : Rat) (n : Nat) : 1 + k * wpow k x n = (1 + k * x) ^ n := wpow_lift k x n
+-- `fold_lift` (The dial folded over n copies of x): same statement as `CircleOp.ReflectionPositivity.slices_lift`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- MWC with exclusive binding: k·(1 + fold) = (k − 1) + (1 + kx)^n, i.e. L = k − 1. -/
 theorem fold_is_mwc (k x : Rat) (n : Nat) : k * (1 + wpow k x n) = (k - 1) + (1 + k * x) ^ n := by

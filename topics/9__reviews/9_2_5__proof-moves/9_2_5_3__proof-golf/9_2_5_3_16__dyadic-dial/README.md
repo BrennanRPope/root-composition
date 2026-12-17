@@ -7,8 +7,8 @@
 The choice half of the fractional power set lead, written once in moves for every well-ordered scale of sizes. With
 the axiom of choice, sizes are well-ordered, and there is no dial of power sets P^(1/2), P^(1/4), …: the values
 P^(1/2^k)(x) would have to fall forever. Status: working. Parent: [9.2.5.3 Proof golf](../README.md); the lead:
-page [1.4.5](../../../../1__dials/1_4_5__fractional-powerset/README.md), whose `no_dyadic_dial` proves the same with ℕ
-standing in for the sizes. Lean:
+page [1.4.5](../../../../1__dials/1_4_5__fractional-powerset/README.md), whose `no_dyadic_dial` proved the same with ℕ
+standing in for the sizes (that copy was merged into `no_dyadic_dial_nat` here, one proof per fact, Dec 17, 2026). Lean:
 [`Lean_9_2_5_3_16__GolfDyadicDial.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_16__GolfDyadicDial.lean),
 core Lean only, no `sorry`.
 

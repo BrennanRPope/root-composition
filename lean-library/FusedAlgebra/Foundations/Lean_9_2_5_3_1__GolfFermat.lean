@@ -5,9 +5,10 @@
   Brennan, Dec 11, 2026, on a call, after the first hole: "are there some other proofs that we want to try to
   tackle? ... Proof golf"; then, on the pick: "let's just do Fermat's uh, little theorem and see how it goes."
 
-  The repo already proves Fermat's little theorem (`CircleOp.Cube.fermat`, page 7.3.1), through the p-cube:
-  (1 + x)ᵖ ≡ 1 + xᵖ mod p (`frobenius`), then a walk up from 0. That proof is kept as it is. This file rewrites it
-  in moves.
+  Page 7.3.1 proved Fermat's little theorem through the p-cube: (1 + x)ᵖ ≡ 1 + xᵖ mod p (`CircleOp.Cube.frobenius`),
+  then a walk up from 0. This file rewrote it in moves, and since Dec 17, 2026 (one proof per fact) the moves proof
+  here, `little_fermat`, is the library's only proof of it; the p-cube fact `CircleOp.Cube.frobenius` stays on page
+  7.3.1 and this proof uses it.
 
   **The idea in moves.** Climb x p times on dial 1 (compose x with itself p times). The climb's stretch is (1 + x)ᵖ
   (`stretch_climb`), and on the p-cube every middle layer is a multiple of p, so mod p only the two end corners are
@@ -42,19 +43,7 @@ theorem yield_prime_divides_binomial_coefficient {p k N M : Nat} (hp : IsPrime p
     p ∣ N :=
   (coprime_of_lt hp hk0 hkp).dvd_of_dvd_mul_left ⟨M, h⟩
 
-/-- The cube fact under Fermat, (1 + x)ᵖ ≡ 1 + xᵖ, rewritten with the turn: cut the climb's stretch into the
-    p-cube's corner layers; the turn puts every middle layer in groups of p, so only the two end corners are
-    left. The library's `frobenius` (page 7.3.1) is kept as it is; the golf now runs through this one. -/
-theorem frobenius_by_turn {p : Nat} (hp : IsPrime p) (x : Int) : MEq p ((1 + x) ^ p) (1 + x ^ p) := by
-  obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by have := hp.1; omega⟩
-  obtain ⟨c, hc⟩ := bsum_dvd ((q + 1 : Nat) : Int) (fun k => ((layer (q + 1) (k + 1) : Nat) : Int) * x ^ (k + 1)) q
-    fun k hk => by
-      obtain ⟨m, hm⟩ := yield_prime_divides_binomial_coefficient hp (k := k + 1) (by omega) (by omega) (CircleOp.Cube.absorb q k)
-      exact ⟨m * x ^ (k + 1), by rw [hm]; push_cast; grind⟩
-  refine ⟨c, ?_⟩
-  rw [binomial, cubeSum, bsum, bsum_shift, layer_self, layer_zero_right]
-  simp only [Int.natCast_one, Int.pow_zero, Int.one_mul, Int.mul_one]
-  omega
+-- `frobenius_by_turn` (The cube fact under Fermat, (1 + x)ᵖ ≡ 1 + xᵖ, rewritten with the turn): same statement as `CircleOp.Cube.frobenius`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## The candidate move: a prime climb is a power -/
 
@@ -66,7 +55,7 @@ theorem frobenius_by_turn {p : Nat} (hp : IsPrime p) (x : Int) : MEq p ((1 + x) 
 Mathlib: `add_pow_char`, `ZMod.pow_card`. -/
 theorem yield_equal_composition_power_and_power_mod_prime {p : Nat} (hp : IsPrime p) (x : Int) : MEq p (wpow 1 x p) (x ^ p) := by
   have h : 1 + 1 * wpow 1 x p = (1 + 1 * x) ^ p := by rw [← slope_view_as_affine_map, yield_affine_map_of_composition_power_equal_iterated_affine_map, stretch_climb]
-  obtain ⟨c, hc⟩ := frobenius_by_turn hp x
+  obtain ⟨c, hc⟩ := CircleOp.Cube.frobenius hp x
   exact ⟨c, by simp only [Int.one_mul] at h; omega⟩
 
 /-! ## The golf: Fermat's little theorem -/

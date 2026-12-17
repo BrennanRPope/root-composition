@@ -38,9 +38,7 @@ open Moves.Limits.LogAll Moves.Limits.ToInfinity CircleOp.E Moves
 
 /-! ## Powers on [−X, X] -/
 
-theorem one_pow_rat : ∀ n : Nat, (1 : Rat) ^ n = 1
-  | 0 => by simp
-  | n + 1 => by rw [view_as_power_with_one_factor_split_off, one_pow_rat n]; grind
+-- `one_pow_rat`: same statement as `Moves.Limits.GammaTFormToInfinity.one_pow_rat`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- tⁿ stays within Xⁿ of 0 on [−X, X]. -/
 theorem pow_within {X : Rat} : ∀ n : Nat, BoundedBy (fun t => t ^ n) (-X) X (X ^ n)
@@ -114,8 +112,8 @@ theorem atRateSum_within : ∀ K : Nat, BoundedBy (fun z => atRateSum z K) (-1) 
   | K + 1 => fun t ht ht1 => by
     have ih : -(2 * (K : Rat)) ≤ atRateSum t K ∧ atRateSum t K ≤ 2 * (K : Rat) := atRateSum_within K t ht ht1
     have hp : -(1 ^ (2 * K)) ≤ t ^ (2 * K) ∧ t ^ (2 * K) ≤ (1 : Rat) ^ (2 * K) := pow_within (X := 1) (2 * K) t ht ht1
-    have h0 := pow_nonneg' (sq_nonneg' t) K
-    rw [one_pow_rat, ← sq_pow] at hp
+    have h0 := Moves.Limits.Gamma.X_pow_nonneg (Moves.Missing.sq_nonneg t) K
+    rw [Moves.Limits.GammaTFormToInfinity.one_pow_rat, ← sq_pow] at hp
     show -(2 * ((K + 1 : Nat) : Rat)) ≤ atRateSum t (K + 1) ∧ atRateSum t (K + 1) ≤ 2 * ((K + 1 : Nat) : Rat)
     simp only [atRateSum]; push_cast; constructor <;> grind
 
@@ -192,7 +190,7 @@ theorem close_zOf {a b : Rat} (ha : 0 ≤ a) : CloseAntiderivative zOf zRate a b
     rw [this, hvu]; grind
   have w1 := mul_unit (yield_weak_bound_from_strict_bound hu0) hu1 (yield_weak_bound_from_strict_bound hv0) hv1
   have w := mul_unit (yield_weak_bound_from_strict_bound hu0) hu1 w1.1 w1.2
-  have hdd := sq_nonneg' (y - x)
+  have hdd := Moves.Missing.sq_nonneg (y - x)
   have m := yield_product_monotone_in_one_input .weak .first w.2 hdd
   have m0 := yield_product_keeps_sign_above_zero .weak w.1 hdd
   simp only [ProductInput.withFactor] at m
@@ -246,7 +244,7 @@ theorem inv_sub_rate_between {a b x : Rat} (ha : 0 < a) (hax : a ≤ x) (hxb : x
   rw [e]
   have r1 := rises_zOf (yield_weak_bound_from_strict_bound ha) a x Rat.le_refl hax hxb
   have r2 := rises_zOf (yield_weak_bound_from_strict_bound ha) x b hax hxb Rat.le_refl
-  have hp := pow_between (sq_nonneg' (zOf x)) (sq_le_sqTop r1 r2) K
+  have hp := pow_between (Moves.Missing.sq_nonneg (zOf x)) (sq_le_sqTop r1 r2) K
   have hi := inv_le_inv_of_le ha hax
   have hi0 := yield_weak_bound_from_strict_bound (yield_inverse_keeps_sign_above_zero .strict hx)
   have m1 := yield_product_monotone_in_one_input .weak .first hi hp.1
@@ -329,7 +327,7 @@ theorem log_holds_atSum {y : Rat} (hy : 0 < y) {n K : Nat} (h : n ≤ K) : (log 
 theorem pow_small_of_count {s C ε : Rat} (h0 : 0 ≤ s) (h1 : s ≤ 1) (hε : 0 < ε) (K : Nat)
     (hCK : C ≤ (K : Rat) * ((1 - s) * ε)) : C * s ^ K ≤ ε := by
   have hb := pow_mul_le_one h0 h1 K
-  have hp := pow_nonneg' h0 K
+  have hp := Moves.Limits.Gamma.X_pow_nonneg h0 K
   have e : s ^ K * (1 + (K : Rat) * (1 - s)) = s ^ K + s ^ K * ((K : Rat) * (1 - s)) := by grind
   have hb2 : s ^ K * ((K : Rat) * (1 - s)) ≤ 1 := by grind
   have m1 := yield_product_monotone_in_one_input .weak .first hCK hp
@@ -369,8 +367,8 @@ theorem sqTop_facts {a b : Rat} (ha : 0 < a) (hb : 0 < b) :
     0 ≤ sqTop (zOf a) (zOf b) ∧ sqTop (zOf a) (zOf b) < 1 := by
   have h1 := one_sub_sq_zOf ha
   have h2 := one_sub_sq_zOf hb
-  have s1 := sq_nonneg' (zOf a)
-  have s2 := sq_nonneg' (zOf b)
+  have s1 := Moves.Missing.sq_nonneg (zOf a)
+  have s2 := Moves.Missing.sq_nonneg (zOf b)
   unfold sqTop; split <;> constructor <;> grind
 
 /-- **yield area under reciprocal equal log rise** (candidate move, query level).
@@ -509,7 +507,7 @@ theorem yield_log_of_product_equal_sum_of_logs {x y : Rat} (hx : 0 < x) (hy : 0 
   have hqy : y * (1 + y)⁻¹ ≤ y := by
     have := yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hy) (yield_weak_bound_from_strict_bound hi)
     have e : y - y * (1 + y)⁻¹ = y * y * (1 + y)⁻¹ := by grind
-    have := yield_product_keeps_sign_above_zero .weak (sq_nonneg' y) (yield_weak_bound_from_strict_bound hi)
+    have := yield_product_keeps_sign_above_zero .weak (Moves.Missing.sq_nonneg y) (yield_weak_bound_from_strict_bound hi)
     grind
   have hq1 : y * (1 + y)⁻¹ ≤ 1 := by
     have := yield_weak_bound_from_strict_bound hi

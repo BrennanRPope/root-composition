@@ -230,7 +230,7 @@ theorem gamma_at_fraction_depends_only_on_fraction (n Q K : Nat) :
       grind)
     (fun j => by
       have E := fracArea_at_scaled_fraction n Q K j
-      have near0 := area_near_toInfinity (fracOutward n Q) (scaledEnd K j)
+      have near0 := yield_area_to_end_within_tail_bound_of_area_to_infinity (fracOutward n Q) (scaledEnd K j)
       constructor
       · refine le_of_equal_le (equal_symm E) (equal_refl _) ?_
         intro m

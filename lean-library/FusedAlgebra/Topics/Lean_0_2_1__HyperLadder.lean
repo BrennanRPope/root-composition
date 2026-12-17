@@ -252,9 +252,7 @@ theorem circ_sadd_left (a b c : Nat) : circ a (sadd b c) = sadd (circ a b) (circ
 theorem circ_sadd_right (a b c : Nat) : circ (sadd a b) c = sadd (circ a c) (circ b c) := by
   unfold circ sadd; grind
 
-/-- Rung 3 distributes over rung 2 on the right ((xy)^z = x^z y^z, fused). -/
-theorem fexp_circ_right' (a b c : Nat) : fexp (circ a b) c = circ (fexp a c) (fexp b c) :=
-  fexp_circ_right a b c
+-- `fexp_circ_right'` (Rung 3 distributes over rung 2 on the right ((xy)^z = x^z y^z, fused)): same statement as `CircleOp.fexp_circ_right`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- … but not on the left (x^(yz) ≠ x^y · x^z). -/
 theorem fexp_circ_left_fails : fexp 1 (circ 1 2) ≠ circ (fexp 1 1) (fexp 1 2) := by decide
@@ -306,7 +304,7 @@ theorem lad_right_dist_le_two (n : Nat) (hn : n ≤ 2) :
   | 2, _ =>
     intro a b c
     show lad 3 (lad 2 a b) c = lad 2 (lad 3 a c) (lad 3 b c)
-    simp only [lad_eq_fexp, lad_eq_circ]; exact fexp_circ_right' a b c
+    simp only [lad_eq_fexp, lad_eq_circ]; exact CircleOp.fexp_circ_right a b c
 
 /-- …and fails at the fourth (rung 4 over rung 3). Whether it fails at every higher rung is
     open in Lean; the checks show it failing at rung 5 over rung 4 by tower height. -/

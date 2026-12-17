@@ -140,6 +140,7 @@ import FusedAlgebra.Topics.Lean_1_2_3__RepetitionDial
 import FusedAlgebra.Topics.Lean_1_5_2__ZoomDial
 import FusedAlgebra.Topics.Lean_9_4_1__Conventions
 import FusedAlgebra.Topics.Lean_1_6_1__OrderDial
+import FusedAlgebra.Foundations.Lean_0_4_3__RungOneLineage
 import Lean
 
 open Lean Elab Command Meta
@@ -190,7 +191,7 @@ deprecated_alias MultAdd.multAddInv_multAdd := CircleOp.circInv_circ
 deprecated_alias MultAdd.multAdd_assoc := CircleOp.circ_assoc
 deprecated_alias MultAdd.multAdd_comm := CircleOp.circ_comm
 deprecated_alias MultAdd.multAdd_def := CircleOp.circ_def
-deprecated_alias MultAdd.multAdd_excess := CircleOp.circ_excess
+deprecated_alias MultAdd.multAdd_excess := CircleOp.circ_def
 deprecated_alias MultAdd.multAdd_lift := CircleOp.circ_lift
 deprecated_alias MultAdd.multAdd_lift' := CircleOp.circ_lift'
 deprecated_alias MultAdd.multAdd_multAddInv := CircleOp.circ_circInv
@@ -541,7 +542,7 @@ deprecated_alias MultAdd.tet_pos := CircleOp.tet_pos
 deprecated_alias AbstractAlgebra.int_multAdd_units := AbstractAlgebra.int_circ_units
 deprecated_alias AbstractAlgebra.mpow_multAdd := AbstractAlgebra.mpow_circ
 deprecated_alias AbstractAlgebra.multAdd_commMonoid := AbstractAlgebra.circ_commMonoid
-deprecated_alias AbstractAlgebra.multAdd_fadd_distrib := AbstractAlgebra.circ_fadd_distrib
+deprecated_alias AbstractAlgebra.multAdd_fadd_distrib := RungOneLineage.multAdd_fadd_distrib_from_unified
 deprecated_alias AbstractAlgebra.multAdd_not_distrib_add := AbstractAlgebra.circ_not_distrib_add
 deprecated_alias AbstractAlgebra.multAdd_one_wall_mod7 := AbstractAlgebra.circ_one_wall_mod7
 deprecated_alias AbstractAlgebra.multAdd_unit_iff := AbstractAlgebra.circ_unit_iff
@@ -590,10 +591,10 @@ deprecated_alias MultAdd.Calculus.newton := CircleOp.Calculus.newton
 deprecated_alias MultAdd.Calculus.pascal_sum := CircleOp.Calculus.pascal_sum
 deprecated_alias MultAdd.Calculus.product_rule_step := CircleOp.Calculus.product_rule_step
 deprecated_alias MultAdd.Calculus.rate_product := CircleOp.Calculus.rate_product
-deprecated_alias MultAdd.Calculus.rate_product_limit := CircleOp.Calculus.rate_product_limit
+deprecated_alias MultAdd.Calculus.rate_product_limit := CircleOp.circK_weight_zero
 deprecated_alias MultAdd.Calculus.step_iff := CircleOp.Calculus.step_iff
 deprecated_alias MultAdd.Calculus.sumTo := CircleOp.Calculus.sumTo
-deprecated_alias MultAdd.Calculus.ts_exp := CircleOp.Calculus.ts_exp
+deprecated_alias MultAdd.Calculus.ts_exp := CircleOp.wpow_lift
 deprecated_alias MultAdd.Calculus.ts_exp_mul := CircleOp.Calculus.ts_exp_mul
 deprecated_alias MultAdd.Calculus.ts_inverse := CircleOp.Calculus.ts_inverse
 
@@ -630,7 +631,7 @@ deprecated_alias DataCenterFused.foldMA_split := DataCenterFused.foldCirc_split
 deprecated_alias DataCenterFused.foldMA_swap := DataCenterFused.foldCirc_swap
 
 -- FusedAlgebra.Topics.Lean_5_5_2__DialPotential
-deprecated_alias DialPotential.multAdd_mirror := DialPotential.circ_mirror
+deprecated_alias DialPotential.multAdd_mirror := CircleOp.Rulecraft.thermostat_residue
 
 -- FusedAlgebra.Topics.Lean_1_1_4__DialSurvey
 deprecated_alias MultAdd.DialSurvey.M1 := CircleOp.DialSurvey.M1
@@ -639,7 +640,7 @@ deprecated_alias MultAdd.DialSurvey.M3 := CircleOp.DialSurvey.M3
 deprecated_alias MultAdd.DialSurvey.bose_exponents := CircleOp.DialSurvey.bose_exponents
 deprecated_alias MultAdd.DialSurvey.cyclotomic_z2 := CircleOp.DialSurvey.cyclotomic_z2
 deprecated_alias MultAdd.DialSurvey.cyclotomic_z3 := CircleOp.DialSurvey.cyclotomic_z3
-deprecated_alias MultAdd.DialSurvey.exponent_ruler := CircleOp.DialSurvey.exponent_ruler
+deprecated_alias MultAdd.DialSurvey.exponent_ruler := SimpleLaws.nonempty_subsets
 deprecated_alias MultAdd.DialSurvey.fall := CircleOp.DialSurvey.fall
 deprecated_alias MultAdd.DialSurvey.fall_full := CircleOp.DialSurvey.fall_full
 deprecated_alias MultAdd.DialSurvey.fall_vanish := CircleOp.DialSurvey.fall_vanish
@@ -768,11 +769,11 @@ deprecated_alias FinanceMultAdd.gsum_pole := FinanceCircle.gsum_pole
 deprecated_alias FinanceMultAdd.lowest_rate_wins := FinanceCircle.lowest_rate_wins
 deprecated_alias FinanceMultAdd.mall := FinanceCircle.mall
 deprecated_alias FinanceMultAdd.mall_growth := FinanceCircle.mall_growth
-deprecated_alias FinanceMultAdd.one_le_pow := FinanceCircle.one_le_pow
-deprecated_alias FinanceMultAdd.pow_le_pow' := FinanceCircle.pow_le_pow'
-deprecated_alias FinanceMultAdd.pow_nonneg' := FinanceCircle.pow_nonneg'
+deprecated_alias FinanceMultAdd.one_le_pow := Moves.Limits.GammaFractions.one_le_pow
+deprecated_alias FinanceMultAdd.pow_le_pow' := Moves.Limits.FractionPowers.pow_le_pow_of_le
+deprecated_alias FinanceMultAdd.pow_nonneg' := Moves.Limits.Gamma.X_pow_nonneg
 deprecated_alias FinanceMultAdd.power_mean := FinanceCircle.power_mean
-deprecated_alias FinanceMultAdd.sq_nonneg' := FinanceCircle.sq_nonneg'
+deprecated_alias FinanceMultAdd.sq_nonneg' := Moves.Missing.sq_nonneg
 
 -- FusedAlgebra.Topics.Lean_1_4_5__FractionalPowerset
 deprecated_alias FractionalPowerset.flat_madd_iff_flat_mul := FractionalPowerset.flat_circ_iff_flat_mul
@@ -1079,7 +1080,7 @@ deprecated_alias MultAdd.NSContinuum.stretch := CircleOp.NSContinuum.stretch
 -- FusedAlgebra.Topics.Lean_7_2_5__Numerical
 deprecated_alias Numerical.hornerMA := Numerical.hornerCirc
 deprecated_alias Numerical.hornerMA_eq := Numerical.hornerCirc_eq
-deprecated_alias Numerical.multAdd_bound := Numerical.circ_bound
+deprecated_alias Numerical.multAdd_bound := ComplexAnalysis.corner_bound
 deprecated_alias Numerical.multAdd_sensitivity := Numerical.circ_sensitivity
 
 -- FusedAlgebra.Topics.Lean_1_6_1__OrderDial
@@ -1232,8 +1233,8 @@ deprecated_alias PiMultAdd.machin_nested := PiCircle.machin_nested
 deprecated_alias PiMultAdd.machin_slopes := PiCircle.machin_slopes
 deprecated_alias PiMultAdd.mul_assoc' := PiCircle.mul_assoc'
 deprecated_alias PiMultAdd.multAdd_self_zero := PiCircle.circ_self_zero
-deprecated_alias PiMultAdd.neg_one_pow_even := PiCircle.neg_one_pow_even
-deprecated_alias PiMultAdd.neg_one_pow_odd := PiCircle.neg_one_pow_odd
+deprecated_alias PiMultAdd.neg_one_pow_even := Moves.Limits.neg_one_pow_even
+deprecated_alias PiMultAdd.neg_one_pow_odd := Moves.Limits.neg_one_pow_odd
 deprecated_alias PiMultAdd.norm_conj := PiCircle.norm_conj
 deprecated_alias PiMultAdd.norm_mul := PiCircle.norm_mul
 deprecated_alias PiMultAdd.parity_twice := PiCircle.parity_twice
@@ -1251,7 +1252,7 @@ deprecated_alias PiMultAdd.toG := PiCircle.toG
 deprecated_alias PvsNP.foldMA_ones := PvsNP.foldCirc_ones
 deprecated_alias PvsNP.gf2MultAdd := PvsNP.gf2Circle
 deprecated_alias PvsNP.gf2_multAdd_is_or := PvsNP.gf2_circ_is_or
-deprecated_alias PvsNP.multAdd_sAdd_distrib := PvsNP.circ_sAdd_distrib
+deprecated_alias PvsNP.multAdd_sAdd_distrib := RungOneLineage.multAdd_sAdd_distrib_from_unified
 
 -- FusedAlgebra.Topics.QAcross.Lean_7_4_4__Partitions
 deprecated_alias QPartitions.eulerMA := QPartitions.eulerCirc
@@ -1272,7 +1273,7 @@ deprecated_alias MultAdd.Rulecraft.fused_price_expand := CircleOp.Rulecraft.fuse
 deprecated_alias MultAdd.Rulecraft.fused_price_step := CircleOp.Rulecraft.fused_price_step
 deprecated_alias MultAdd.Rulecraft.panel_grid := CircleOp.Rulecraft.panel_grid
 deprecated_alias MultAdd.Rulecraft.recovery := CircleOp.Rulecraft.recovery
-deprecated_alias MultAdd.Rulecraft.sq_nonneg' := CircleOp.Rulecraft.sq_nonneg'
+deprecated_alias MultAdd.Rulecraft.sq_nonneg' := CircleOp.JetFields.sq_nonneg_int
 deprecated_alias MultAdd.Rulecraft.thermostat_residue := CircleOp.Rulecraft.thermostat_residue
 
 -- FusedAlgebra.Topics.Lean_5_4_1__SolitonsRungs
@@ -1312,7 +1313,7 @@ deprecated_alias MultAdd.Cube.cubeSum := CircleOp.Cube.cubeSum
 deprecated_alias MultAdd.Cube.digitProd := CircleOp.Cube.digitProd
 deprecated_alias MultAdd.Cube.divmod_of_eq := CircleOp.Cube.divmod_of_eq
 deprecated_alias MultAdd.Cube.exists_prime_factor := CircleOp.Cube.exists_prime_factor
-deprecated_alias MultAdd.Cube.fermat := CircleOp.Cube.fermat
+deprecated_alias MultAdd.Cube.fermat := Moves.ProofGolf.Fermat.little_fermat
 deprecated_alias MultAdd.Cube.frobenius := CircleOp.Cube.frobenius
 deprecated_alias MultAdd.Cube.layer_zero_left := CircleOp.Cube.layer_zero_left
 deprecated_alias MultAdd.Cube.lucas := CircleOp.Cube.lucas

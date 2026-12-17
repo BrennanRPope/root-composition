@@ -75,7 +75,7 @@ The known theorem says more: the elasticity (longest over shortest, over all slo
 
 ## Moves and fields
 
-Uses the move `Moves.Animate.view_as_scaled_one_number` (page 9.2.5.1) and `Moves.compose_zero`, and page 7.4.5's words (DividesOnDial, IsIrreducibleOnDial, IsPrimeOnDial) and its unique-splitting theorem. No new moves or fields. `originMovedComposition` and `DialRelabelling` are local definitions in the page's namespace. None reaches real numbers.
+Uses the move `Moves.Animate.view_as_scaled_one_number` (page 9.2.5.1) and zero doing nothing (`CircleOp.circK_zero`), and page 7.4.5's words (DividesOnDial, IsIrreducibleOnDial, IsPrimeOnDial) and its unique-splitting theorem. No new moves or fields. `originMovedComposition` and `DialRelabelling` are local definitions in the page's namespace. None reaches real numbers.
 
 ## Assumptions
 

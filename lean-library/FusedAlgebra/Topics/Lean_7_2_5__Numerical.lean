@@ -14,11 +14,14 @@
   * Newton's division-free inverse is v ↦ v ◯ (−(u ◯ v)), and the residual squares: e ↦ −e²;
   * Goldschmidt's factors fold to −e^(2ⁿ);
   * a chain of circle operations is a chain of Horner (fma) steps, and Bernoulli: a^(◯n) ≥ n·a.
-  LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_2_5__Numerical.lean; merged unchanged. circ_bound states the same as ComplexAnalysis.corner_bound but is kept,
-  because a later proof here uses it and this file does not import ComplexAnalysis; sq_nonneg_rat
-  and pow_nonneg_rat stay as local Rat helpers like the ones in Finance and Thermodynamics.
+  LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_2_5__Numerical.lean; merged unchanged. Since Dec 17, 2026 (one proof per fact) this file imports
+  ComplexAnalysis and uses its corner_bound in place of its own circ_bound, and uses the shared Rat helpers
+  (Moves.Missing.sq_nonneg and Moves.Limits.Gamma.X_pow_nonneg) in place of its local copies.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
+import FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis
 
 namespace Numerical
 
@@ -174,10 +177,7 @@ theorem inverse_lift (u : K) (h : 1 + u ≠ 0) : (1 + circInv u) * (1 + u) = 1 :
 
 end Field
 
-theorem sq_nonneg_rat (s : Rat) : 0 ≤ s * s := by
-  rcases (Rat.le_total : (0:Rat) ≤ s ∨ s ≤ 0) with h | h
-  · exact Rat.mul_nonneg h h
-  · have := Rat.mul_nonneg (by grind : (0:Rat) ≤ -s) (by grind : (0:Rat) ≤ -s); grind
+-- `sq_nonneg_rat`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem nonneg_of_mul_pos {x y : Rat} (hy : 0 < y) (h : 0 ≤ x * y) : 0 ≤ x := by
   rcases (Rat.le_total : (0:Rat) ≤ x ∨ x ≤ 0) with hx | hx
@@ -219,14 +219,7 @@ theorem sterbenz_window_neg {a b : Rat} (h0 : a ≤ 0) (h1 : -1 ≤ 2 * a) (hb :
 
 /-! ## 5. Error bounds: θₙ stays inside ±((1+u)ⁿ − 1), and (1+u)ⁿ − 1 ≤ nu/(1 − nu) -/
 
-/-- |a| ≤ u and |t| ≤ M give |a ◯ t| ≤ u ◯ M (the corner of the bounds bounds the corner). -/
-theorem circ_bound {a t u M : Rat} (ha1 : -u ≤ a) (ha2 : a ≤ u) (ht1 : -M ≤ t) (ht2 : t ≤ M) :
-    -(u ◯ M) ≤ a ◯ t ∧ a ◯ t ≤ u ◯ M := by
-  have p1 := Rat.mul_nonneg (by grind : (0:Rat) ≤ u - a) (by grind : (0:Rat) ≤ M + t)
-  have p2 := Rat.mul_nonneg (by grind : (0:Rat) ≤ u + a) (by grind : (0:Rat) ≤ M - t)
-  have p3 := Rat.mul_nonneg (by grind : (0:Rat) ≤ u + a) (by grind : (0:Rat) ≤ M + t)
-  have p4 := Rat.mul_nonneg (by grind : (0:Rat) ≤ u - a) (by grind : (0:Rat) ≤ M - t)
-  unfold circ; constructor <;> grind
+-- `circ_bound` (|a| ≤ u and |t| ≤ M give |a ◯ t| ≤ u ◯ M (the corner of the bounds bounds the corner)): same statement as `ComplexAnalysis.corner_bound`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem mpow_nonneg {u : Rat} (hu : 0 ≤ u) : ∀ n, 0 ≤ mpow u n
   | 0 => by simp only [mpow]; grind
@@ -247,18 +240,16 @@ theorem theta_bound {u : Rat} (hu : 0 ≤ u) : ∀ (ds : List Rat), (∀ d ∈ d
     have hm : mpow u (ds.length + 1) = u ◯ mpow u ds.length := by
       rw [mpow, circ_comm]
     rw [hm]
-    exact circ_bound hd.1 hd.2 ih.1 ih.2
+    exact ComplexAnalysis.corner_bound _ _ _ _ hd.1 hd.2 ih.1 ih.2
 
-theorem pow_nonneg_rat {x : Rat} (hx : 0 ≤ x) : ∀ n : Nat, 0 ≤ x ^ n
-  | 0 => by rw [Rat.pow_zero]; grind
-  | n + 1 => by rw [Rat.pow_succ]; exact Rat.mul_nonneg (pow_nonneg_rat hx n) hx
+-- `pow_nonneg_rat`: same statement as `Moves.Limits.Gamma.X_pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- (1 + u)ⁿ(1 − nu) ≤ 1 for u ≥ 0: the γₙ bound without division. -/
 theorem gamma_lift {u : Rat} (hu : 0 ≤ u) : ∀ n : Nat, (1 + u) ^ n * (1 - n * u) ≤ 1
   | 0 => by rw [Rat.pow_zero]; grind
   | n + 1 => by
     have ih := gamma_lift hu n
-    have hp := pow_nonneg_rat (by grind : (0:Rat) ≤ 1 + u) n
+    have hp := Moves.Limits.Gamma.X_pow_nonneg (by grind : (0:Rat) ≤ 1 + u) n
     rw [Rat.pow_succ]
     have hsq := Rat.mul_nonneg hu hu
     have step : (1 + u) * (1 - ((n + 1 : Nat) : Rat) * u) ≤ 1 - n * u := by
@@ -284,7 +275,7 @@ theorem bernoulli {a : Rat} (ha : -1 ≤ a) : ∀ n : Nat, (n : Rat) * a ≤ mpo
     have hn : (0:Rat) ≤ (n : Rat) := by exact_mod_cast Nat.zero_le n
     have hm : 0 ≤ (mpow a n - n * a) * (1 + a) :=
       Rat.mul_nonneg (by grind) (by grind)
-    have hsq : 0 ≤ (n : Rat) * (a * a) := Rat.mul_nonneg hn (sq_nonneg_rat a)
+    have hsq : 0 ≤ (n : Rat) * (a * a) := Rat.mul_nonneg hn (Moves.Missing.sq_nonneg a)
     push_cast; grind
 
 end Numerical

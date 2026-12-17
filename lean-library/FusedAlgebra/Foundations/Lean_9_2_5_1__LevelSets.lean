@@ -68,6 +68,7 @@
 
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
+import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
 
 namespace Moves.LevelSets
 
@@ -220,10 +221,7 @@ theorem chain_perm (k : R) {l l' : List R} (h : l.Perm l') : chain k l = chain k
   | swap x y l => simp only [chain]; unfold circK; grind
   | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
 
-/-- The total of two lists run together is the composition of their totals (dial k). -/
-theorem chain_append (k : R) : ∀ l l' : List R, chain k (l ++ l') = circK k (chain k l) (chain k l')
-  | [], l' => by simp only [List.nil_append, chain]; unfold circK; grind
-  | a :: l, l' => by simp only [List.cons_append, chain]; rw [chain_append k l l', circK_assoc]
+-- `chain_append` (The total of two lists run together is the composition of their totals (dial k)): same statement as `Moves.Borrowed.fold_append`, kept there (one proof per fact, Dec 17, 2026).
 
 variable [DecidableEq κ]
 
@@ -281,7 +279,7 @@ theorem chain_sliceMembers (k : R) (key : α → κ) (val : α → R) (xs : List
     have ih := chain_sliceMembers k key val xs cs
     simp only [sliceMembers] at ih ⊢
     simp only [List.flatMap_cons, List.map_append, List.map_cons, chain]
-    rw [chain_append, ih]
+    rw [Moves.Borrowed.fold_append, ih]
 
 /-- **yield chain of whole equal chain of level set chains**: if every point's key is one of the listed values, each
     listed once, the operation's big composition of a value over the whole list is the big composition of the

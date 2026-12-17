@@ -44,6 +44,7 @@
   LIBRARY NOTE: copied from pi/lean/PiFromMultAdd.lean (Nov 25) as Topics/Lean_0_3_2__Pi.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos
 
 namespace PiCircle
 open CircleOp
@@ -246,14 +247,9 @@ theorem div_le_div_of {a a' b d : Rat} (hb : 0 < b) (hbd : b ≤ d) (ha' : 0 ≤
   have s2 := Rat.mul_le_mul_of_nonneg_left hbd hq
   grind
 
-theorem neg_one_pow_even (m : Nat) : ((-1 : Rat)) ^ (2 * m) = 1 := by
-  induction m with
-  | zero => decide +kernel
-  | succ m ih =>
-    rw [show 2 * (m + 1) = 2 * m + 1 + 1 by omega, Rat.pow_succ, Rat.pow_succ, ih]; decide +kernel
+-- `neg_one_pow_even`: same statement as `Moves.Limits.neg_one_pow_even`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem neg_one_pow_odd (m : Nat) : ((-1 : Rat)) ^ (2 * m + 1) = -1 := by
-  rw [Rat.pow_succ, neg_one_pow_even]; decide +kernel
+-- `neg_one_pow_odd`: same statement as `Moves.Limits.neg_one_pow_odd`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem gt_nonneg (x : Rat) (h0 : 0 ≤ x) (k : Nat) : 0 ≤ gt x k := by
   unfold gt
@@ -283,7 +279,7 @@ theorem term_shrink (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) (k : Nat) : gt x (k 
 
 theorem greg_two (x : Rat) (m : Nat) :
     greg x (2 * m + 2) = greg x (2 * m) + gt x (2 * m) - gt x (2 * m + 1) := by
-  rw [show 2 * m + 2 = (2 * m + 1) + 1 by omega, greg, greg, neg_one_pow_even, neg_one_pow_odd]
+  rw [show 2 * m + 2 = (2 * m + 1) + 1 by omega, greg, greg, Moves.Limits.neg_one_pow_even, Moves.Limits.neg_one_pow_odd]
   grind
 
 /-- even partial sums climb -/
@@ -296,7 +292,7 @@ theorem greg_even_up (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) (m : Nat) :
 /-- each odd partial sum sits above the even one before it -/
 theorem greg_odd_above (x : Rat) (h0 : 0 ≤ x) (m : Nat) :
     greg x (2 * m) ≤ greg x (2 * m + 1) := by
-  rw [greg, neg_one_pow_even]
+  rw [greg, Moves.Limits.neg_one_pow_even]
   have := gt_nonneg x h0 (2 * m)
   grind
 
@@ -304,7 +300,7 @@ theorem greg_odd_above (x : Rat) (h0 : 0 ≤ x) (m : Nat) :
 theorem greg_odd_down (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) (m : Nat) :
     greg x (2 * m + 3) ≤ greg x (2 * m + 1) := by
   rw [show 2 * m + 3 = (2 * m + 2) + 1 by omega, greg, greg_two, greg,
-    show 2 * m + 2 = 2 * (m + 1) by omega, neg_one_pow_even, neg_one_pow_even]
+    show 2 * m + 2 = 2 * (m + 1) by omega, Moves.Limits.neg_one_pow_even, Moves.Limits.neg_one_pow_even]
   have := term_shrink x h0 h1 (2 * m + 1)
   rw [show 2 * m + 1 + 1 = 2 * (m + 1) by omega] at this
   grind

@@ -34,6 +34,7 @@
   LIBRARY NOTE: the hyperoperation H here is the general ladder; its rung-2 identity is the lift proved in FusedAlgebra.Lean_0_1__Base.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse
 
 namespace FusedConstants
 
@@ -134,15 +135,11 @@ theorem fused_one_one (r : Nat) : H r (1 + 1) (1 + 1) - 1 = 3 := by
 
 /-! ### Base 2 never touches the diagonal at a whole height -/
 
-theorem lt_two_pow' : ∀ n : Nat, n < 2 ^ n
-  | 0 => by decide
-  | n + 1 => by
-      have ih := lt_two_pow' n
-      rw [Nat.pow_succ]; omega
+-- `lt_two_pow'`: same statement as `CircleOp.OsgoodInverse.lt_pow2`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- On every rung from power up (r ≥ 2), the base-2 curve is above the diagonal. -/
 theorem base_two_clears : ∀ k n : Nat, n < H (k + 2) 2 n
-  | 0, n => by rw [show 0 + 2 = 2 from rfl, H_pow]; exact lt_two_pow' n
+  | 0, n => by rw [show 0 + 2 = 2 from rfl, H_pow]; exact CircleOp.OsgoodInverse.lt_pow2 n
   | k + 1, 0 => by
       show 0 < H (k + 3) 2 0
       rw [H_zero]; decide

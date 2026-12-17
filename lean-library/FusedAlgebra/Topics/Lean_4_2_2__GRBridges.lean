@@ -29,11 +29,7 @@ open scoped CircleOp
 
 /-! ## 1. Boosts in Cl(1,1): light-cone parts compose by the circle operation -/
 
-/-- The product (1 + β₁σ)(1 + β₂σ) with σ² = 1 has scalar part 1 + β₁β₂ and σ-part β₁ + β₂. -/
-theorem boost_product (b1 b2 : Rat) :
-    (1 + b1 * b2) + (b1 + b2) = (1 + b1) * (1 + b2) ∧
-    (1 + b1 * b2) - (b1 + b2) = (1 - b1) * (1 - b2) := by
-  constructor <;> grind
+-- `boost_product` (The product (1 + β₁σ)(1 + β₂σ) with σ² = 1 has scalar part 1 + β₁β₂ and σ-part β₁ + β₂): same statement as `InfoFused.velocity_corners`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The forward light-cone part (scalar + σ) of a product is 1 + (β₁ ◯ β₂). -/
 theorem forward_part_circ (b1 b2 : Rat) : (1 + b1 * b2) + (b1 + b2) = 1 + (b1 ◯ b2) := by

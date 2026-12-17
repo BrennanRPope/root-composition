@@ -216,9 +216,7 @@ theorem cayley_weighted (k s : K) :
     apply M2.ext' <;> simp only [M2.smul, M2.skew] <;> grind
   rw [e, M2.cayley]
 
-/-- The weighted inverse: off the weighted wall, a ◯[k] (−a/(1 + k·a)) = 0. -/
-theorem winv (k a : K) (h : 1 + k * a ≠ 0) : circK k a (-a / (1 + k * a)) = 0 := by
-  unfold circK; grind
+-- `winv` (The weighted inverse): same statement as `CircleOp.Calculus.ts_inverse`, kept there (one proof per fact, Dec 17, 2026).
 
 end Field
 

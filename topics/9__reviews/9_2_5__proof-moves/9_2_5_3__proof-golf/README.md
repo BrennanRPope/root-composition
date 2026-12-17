@@ -75,8 +75,10 @@ multiple of everything below the top link; the element, read off the same line, 
 
 Lines are the proof lines under each statement, comments and blank lines left out. The main proof is shorter and
 says what the picture says, and the whole is now slightly shorter. The moves version also leaves behind three
-reusable moves, one of which works on every dial. The first round's 9-line factor step is kept in the Lean file as
-`yield_prime_factor_descent`.
+reusable moves, one of which works on every dial. The first round's 9-line factor step was kept in the Lean file as
+`yield_prime_factor_descent`. One proof per fact (Brennan, Dec 17, 2026): the table stays as the record, but the
+library now keeps only the moves proofs; the plain copies (`prime_factor_plain`, `infinitely_many_primes_plain`) and
+the descent round were removed.
 
 ## The journey
 

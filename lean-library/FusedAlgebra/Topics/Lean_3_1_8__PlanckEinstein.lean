@@ -17,14 +17,15 @@
   First compiled in the shared library on Nov 27, as FusedAlgebra.Topics.Lean_3_1_8__PlanckEinstein
   (namespace CircleOp.PlanckEinstein, the library's convention; no proof changed).
 -/
+import FusedAlgebra.Topics.Lean_3_1_8__EnergyShift
 namespace CircleOp.PlanckEinstein
 open Lean.Grind
 
 variable {R : Type} [Ring R]
 
-theorem dbl_sub (a b : R) (h : -(a + a) = -(b + b)) : (a - b) + (a - b) = 0 := by grind
-theorem eq_of_sub (a b : R) (h : a - b = 0) : a = b := by grind
-theorem add_comm' (a b : R) : a + b = b + a := by grind
+-- `dbl_sub`: same statement as `CircleOp.EnergyShift.dbl_sub`, kept there (one proof per fact, Dec 17, 2026).
+-- `eq_of_sub`: same statement as `CircleOp.EnergyShift.eq_of_sub`, kept there (one proof per fact, Dec 17, 2026).
+-- `add_comm'`: same statement as `CircleOp.EnergyShift.add_comm'`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- If a commutes with x and y, it commutes with x*y. -/
 theorem comm_mul (a x y : R) (hx : x * a = a * x) (hy : y * a = a * y) :
@@ -47,32 +48,23 @@ theorem rate_sq_quadratic (Z J x : R) (hx : x * J = J * x) (hxZ : x * Z = Z * x)
       ← Semiring.mul_assoc]
   rw [h1, h2, h3, Semiring.left_distrib x]; grind
 
-theorem J_comm_anticomm (J B : R) (hJ : J * J = -1) :
-    J * (B * J + J * B) = (B * J + J * B) * J := by
-  have e1 : J * (B * J + J * B) = J * B * J + (J * J) * B := by grind
-  have e2 : (B * J + J * B) * J = B * (J * J) + J * B * J := by grind
-  rw [e1, e2, hJ]; grind
+-- `J_comm_anticomm`: same statement as `CircleOp.EnergyShift.J_comm_anticomm`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- [J', H] = 0 from J'² = −1 and BJ' + J'B = −2sH, with s central and cancellable. -/
 theorem J_comm_H (J B H s : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
     (canc : ∀ x : R, s * x = 0 → x = 0) (sJ : s * J = J * s) (hJ : J * J = -1)
     (hBJ : B * J + J * B = -(s * H + s * H)) : J * H = H * J := by
-  have h := J_comm_anticomm J B hJ
+  have h := CircleOp.EnergyShift.J_comm_anticomm J B hJ
   rw [hBJ, Ring.mul_neg, Ring.neg_mul, Semiring.left_distrib, Semiring.right_distrib] at h
   have e1 : J * (s * H) = s * (J * H) := by rw [← Semiring.mul_assoc, ← sJ, Semiring.mul_assoc]
   have e2 : s * H * J = s * (H * J) := Semiring.mul_assoc _ _ _
   rw [e1, e2] at h
-  have d := no2 _ (dbl_sub _ _ h)
+  have d := no2 _ (CircleOp.EnergyShift.dbl_sub _ _ h)
   have : s * (J * H - H * J) = 0 := by
     rw [Ring.sub_eq_add_neg, Semiring.left_distrib, Ring.mul_neg, ← Ring.sub_eq_add_neg]; exact d
-  exact eq_of_sub _ _ (canc _ this)
+  exact CircleOp.EnergyShift.eq_of_sub _ _ (canc _ this)
 
-theorem comm_sq (J H : R) (h : J * H = H * J) : H * H * J = J * (H * H) := by
-  calc H * H * J = H * (H * J) := Semiring.mul_assoc _ _ _
-    _ = H * (J * H) := by rw [h]
-    _ = (H * J) * H := (Semiring.mul_assoc _ _ _).symm
-    _ = (J * H) * H := by rw [h]
-    _ = J * (H * H) := Semiring.mul_assoc _ _ _
+-- `comm_sq`: same statement as `CircleOp.EnergyShift.comm_sq`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- [B, H] = 0 (energy conservation) also with a rest term m²: B² = −(s²H² + m²). -/
 theorem B_comm_H (J B H s m2 : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
@@ -84,20 +76,20 @@ theorem B_comm_H (J B H s m2 : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
   have sq : (s * s * (H * H) + m2) * J = J * (s * s * (H * H) + m2) := by
     rw [Semiring.right_distrib, Semiring.left_distrib, mJ]
     have : s * s * (H * H) * J = J * (s * s * (H * H)) :=
-      comm_mul J (s * s) (H * H) (comm_mul J s s sJ sJ) (comm_sq J H hJH)
+      comm_mul J (s * s) (H * H) (comm_mul J s s sJ sJ) (CircleOp.EnergyShift.comm_sq J H hJH)
     rw [this]
   have h : B * (B * J + J * B) = (B * J + J * B) * B := by
     have e1 : B * (B * J + J * B) = (B * B) * J + B * J * B := by grind
     have e2 : (B * J + J * B) * B = B * J * B + J * (B * B) := by grind
-    rw [e1, e2, hB, Ring.neg_mul, Ring.mul_neg, sq, add_comm']
+    rw [e1, e2, hB, Ring.neg_mul, Ring.mul_neg, sq, CircleOp.EnergyShift.add_comm']
   rw [hBJ, Ring.mul_neg, Ring.neg_mul, Semiring.left_distrib, Semiring.right_distrib] at h
   have e1 : B * (s * H) = s * (B * H) := by rw [← Semiring.mul_assoc, ← sB, Semiring.mul_assoc]
   have e2 : s * H * B = s * (H * B) := Semiring.mul_assoc _ _ _
   rw [e1, e2] at h
-  have d := no2 _ (dbl_sub _ _ h)
+  have d := no2 _ (CircleOp.EnergyShift.dbl_sub _ _ h)
   have : s * (B * H - H * B) = 0 := by
     rw [Ring.sub_eq_add_neg, Semiring.left_distrib, Ring.mul_neg, ← Ring.sub_eq_add_neg]; exact d
-  exact eq_of_sub _ _ (canc _ this)
+  exact CircleOp.EnergyShift.eq_of_sub _ _ (canc _ this)
 
 /-- M := B − sJ'H anticommutes with J'. -/
 theorem M_anticomm_J (J B H s : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
@@ -174,6 +166,6 @@ theorem planck_einstein (J B H s m2 : R) (no2 : ∀ x : R, x + x = 0 → x = 0)
   rw [h0, Semiring.mul_zero] at h
   constructor
   · grind
-  · exact eq_of_sub _ _ h0
+  · exact CircleOp.EnergyShift.eq_of_sub _ _ h0
 
 end CircleOp.PlanckEinstein

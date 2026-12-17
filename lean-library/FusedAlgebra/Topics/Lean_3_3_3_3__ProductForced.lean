@@ -82,16 +82,12 @@ theorem joint_mul (fa fa' gb gb' : J) (hc : gb * fa' = fa' * gb) :
   rw [Semiring.mul_assoc fa gb (fa' * gb'), ← Semiring.mul_assoc gb fa' gb', hc,
     Semiring.mul_assoc fa' gb gb', ← Semiring.mul_assoc fa fa' (gb * gb')]
 
-/-- 4a. The lift joins the two cells: 1 + k(fa ∘ gb) = (1 + k·fa)(1 + k·gb), the operation's k·ab term being the
-    joint product fa · gb. (The lift of 0.4.4, read in the joint.) -/
-theorem joint_lift (k fa gb : J) (hk : ∀ x : J, k * x = x * k) :
-    1 + k * circN k fa gb = (1 + k * fa) * (1 + k * gb) :=
-  CircleOp.LawNonComm.lift k fa gb hk
+-- `joint_lift` (4a): same statement as `CircleOp.LawNonComm.lift`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- 4b. With commuting images the joined slopes commute too: order between the two cells drops out of the lift. -/
 theorem joined_slopes_commute (k fa gb : J) (hk : ∀ x : J, k * x = x * k) (hc : fa * gb = gb * fa) :
     (1 + k * fa) * (1 + k * gb) = (1 + k * gb) * (1 + k * fa) := by
-  rw [← joint_lift k fa gb hk, ← joint_lift k gb fa hk, order_free_of_commute k fa gb hc]
+  rw [← CircleOp.LawNonComm.lift k fa gb hk, ← CircleOp.LawNonComm.lift k gb fa hk, order_free_of_commute k fa gb hc]
 
 end Noncomm
 

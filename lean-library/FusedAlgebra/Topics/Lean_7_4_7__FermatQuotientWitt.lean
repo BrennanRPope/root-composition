@@ -23,7 +23,7 @@
      carry ((x₀ + y₀)ᵖ − x₀ᵖ − y₀ᵖ)/p is a whole number only because p is prime (`witt_carry_divisible_by_prime`,
      from little Fermat); at k = 4 it is not (`witt_carry_not_divisible_at_four`).
 
-  Moves used: the slopes-multiply move (through page 7.4.5), `view_as_scaled_one_number` (through page 7.4.6).
+  Moves used: the slopes-multiply fact `CircleOp.circK_lift` (through page 7.4.5), `view_as_scaled_one_number` (through page 7.4.6).
   Little Fermat: `Moves.ProofGolf.Necklaces.fermat_by_necklaces` (Nat) and `Moves.ProofGolf.Fermat.little_fermat`
   (Int, the proof index's P0646). Euclid: `CircleOp.Cube.euclid`. No new moves or fields.
 
@@ -166,8 +166,8 @@ theorem ghost_one_of_number_with_minus_number_times_fermat_quotient {p a q : Nat
 
 /-- **The Witt carry is a whole number because p is prime**: p divides (x₀ + y₀)ᵖ − x₀ᵖ − y₀ᵖ. From little Fermat
     three times: each power is its base mod p. (The carry is the second coordinate the Witt sum subtracts.) This is
-    the freshman's dream in two variables; the repo's one-variable form (1 + x)ᵖ ≡ 1 + xᵖ is `frobenius_by_turn`
-    (proof golf 9.2.5.3.1), and this form is read off little Fermat (`little_fermat`), not proved a second way. -/
+    the freshman's dream in two variables; the repo's one-variable form (1 + x)ᵖ ≡ 1 + xᵖ is `CircleOp.Cube.frobenius`
+    (page 7.3.1, rewritten with the turn in proof golf 9.2.5.3.1), and this form is read off little Fermat (`little_fermat`), not proved a second way. -/
 theorem witt_carry_divisible_by_prime {p : Nat} (hp : IsPrime p) (x y : Nat) :
     (p : Int) ∣ ((x : Int) + y) ^ p - (x : Int) ^ p - (y : Int) ^ p := by
   have hxy := Moves.ProofGolf.Fermat.little_fermat hp (x + y)

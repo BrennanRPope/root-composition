@@ -75,7 +75,7 @@ a ∘₂ a = 2(a² + a), the slope form of (1 + 2a)² = 1 + 4(a² + a) (`self_co
 
 ## Moves and fields
 
-Uses the slopes-multiply move `Moves.yield_slope_of_composition_equal_product_of_slopes_of_numbers` (page 9.2.5) and Euclid's lemma `CircleOp.Cube.euclid` (page 7.3.1). No new moves or fields; the words DividesOnDial, IsIrreducibleOnDial and IsPrimeOnDial are local definitions in the page's namespace, and the shape SlopesClosedUnderDivisors is a definition there too. None reaches real numbers.
+Uses the slopes-multiply move in its numbers form, `CircleOp.circK_lift` (page 9.2.5) and Euclid's lemma `CircleOp.Cube.euclid` (page 7.3.1). No new moves or fields; the words DividesOnDial, IsIrreducibleOnDial and IsPrimeOnDial are local definitions in the page's namespace, and the shape SlopesClosedUnderDivisors is a definition there too. None reaches real numbers.
 
 ## Assumptions
 

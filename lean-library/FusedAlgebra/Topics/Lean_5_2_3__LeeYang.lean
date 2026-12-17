@@ -21,6 +21,7 @@
      never at Q = −1 (the parity point): there the count is ±(2ⁿ − 2).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps
 
 namespace LeeYang
 open CircleOp
@@ -196,9 +197,7 @@ theorem ring_zero_family (k z c : R) :
 theorem ring_family_wall (k z : R) : (1 + k * z) ^ 2 - 0 * (z * (k - 1)) = (1 + k * z) ^ 2 := by
   grind
 
-/-- c = 4 is the edge of the zero arc (the eigenvalue discriminant). -/
-theorem ring_family_edge (k z : R) :
-    (1 + k * z) ^ 2 - 4 * (z * (k - 1)) = k ^ 2 * z ^ 2 + (4 - 2 * k) * z + 1 := ring_disc k z
+-- `ring_family_edge` (c = 4 is the edge of the zero arc (the eigenvalue discriminant)): same statement as `LeeYang.ring_disc`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- In ζ = k·z the family reads k·(ζ² + 1) + (2k − c(k − 1))·ζ = 0 after multiplying by k: so
     ζ + 1/ζ = c(1 − 1/k) − 2 runs from −2 (the wall, c = 0) to 2 − 4/k (c = 4). -/
@@ -297,12 +296,7 @@ theorem ring_zero_at_q1 (n : Nat) : pottsRing (1 : R) (-1) (n + 1) = 0 := by
   have : (0 : R) ^ (n + 1) = 0 := by grind
   rw [this]; grind
 
-theorem one_pow' (n : Nat) : (1 : R) ^ n = 1 := by
-  induction n with
-  | zero => grind
-  | succ n ih =>
-    have : (1 : R) ^ (n + 1) = 1 ^ n * 1 := by grind
-    rw [this, ih]; grind
+-- `one_pow'`: same statement as `DiracSteps.one_pow'`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- q = 2 (the circle operation, k = 1) is a zero exactly for odd rings. -/
 theorem ring_zero_at_q2_odd (m : Nat) : pottsRing (2 : R) (-1) (2 * m + 1) = 0 := by
@@ -318,7 +312,7 @@ theorem ring_zero_at_q2_odd (m : Nat) : pottsRing (2 : R) (-1) (2 * m + 1) = 0 :
       rw [e]
       have : ((-1 : R)) ^ (2 * m + 1 + 2) = (-1) ^ (2 * m + 1) * ((-1) * (-1)) := by grind
       rw [this, ih]; grind
-  have h1' : (1 : R) ^ (2 * m + 1) = 1 := one_pow' _
+  have h1' : (1 : R) ^ (2 * m + 1) = 1 := DiracSteps.one_pow' _
   rw [this, h1']; grind
 
 theorem ring_at_q2_even (m : Nat) : pottsRing (2 : R) (-1) (2 * m) = 2 := by
@@ -334,7 +328,7 @@ theorem ring_at_q2_even (m : Nat) : pottsRing (2 : R) (-1) (2 * m) = 2 := by
       rw [e]
       have : ((-1 : R)) ^ (2 * m + 2) = (-1) ^ (2 * m) * ((-1) * (-1)) := by grind
       rw [this, ih]; grind
-  have h1' : (1 : R) ^ (2 * m) = 1 := one_pow' _
+  have h1' : (1 : R) ^ (2 * m) = 1 := DiracSteps.one_pow' _
   rw [this, h1']; grind
 
 /-- q = −1 (parity, k = −2): the ring gives (−1)ⁿ(2ⁿ − 2), the signed number of acyclic

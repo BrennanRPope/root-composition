@@ -178,8 +178,10 @@ def z0 : Pair := ⟨0, 0⟩
 theorem split_in_join (x : Pair) : s1 (s1 x) = x := by
   simp only [s1, undo]; ext <;> simp
 
-/-- The mass turn squares to −1: the complex unit is in the join (finding 16's `space_mass_twice`). -/
-theorem complex_in_join (x : Pair) : Z.mt (Z.mt x) = psc (-1) x := space_mass_twice x
+/-- The mass turn squares to −1: the complex unit is in the join. This is also finding 16's fact that the mass turn
+done twice is −1 (it was `LeaningHelix.Zigzag.space_mass_twice` there; one proof per fact, Dec 17, 2026). -/
+theorem complex_in_join (x : Pair) : Z.mt (Z.mt x) = psc (-1) x := by
+  simp only [LeaningHelix.Zigzag.mt, psc, LeaningHelix.Zigzag.flip, undo]; ext <;> simp <;> grind
 
 /-- A light ray: a speed Z.flip plus the mass turn. -/
 def ray (x : Pair) : Pair := s1 x + Z.mt x

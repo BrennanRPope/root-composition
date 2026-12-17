@@ -173,11 +173,7 @@ theorem yield_lower_box_sum_at_most_upper_box_sum (H : Heights a b) {L U : List 
 
 /-! ## Even grids -/
 
-theorem rsum_front (f : Nat → Rat) : ∀ c, rsum f (c + 1) = f 0 + rsum (fun k => f (k + 1)) c
-  | 0 => by simp only [rsum]; grind
-  | c + 1 => by
-    have ih := rsum_front f c
-    simp only [rsum] at ih ⊢; grind
+-- `rsum_front`: same statement as `CircleOp.E.rsum_shift`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem boxPoint_succ (a b : Rat) (n i : Nat) : boxPoint a b n (i + 1) = boxPoint a b n i + boxWidth a b n := by
   simp only [boxPoint]; push_cast; grind
@@ -225,7 +221,7 @@ theorem gridPieces_sum (a b : Rat) (n : Nat) (h : Rat → Rat → Rat) :
   | 0, i => by simp only [gridPieces, pieceSum, rsum]
   | c + 1, i => by
     simp only [gridPieces, pieceSum]
-    rw [gridPieces_sum a b n h c (i + 1), rsum_front, boxPoint_succ a b n i]
+    rw [gridPieces_sum a b n h c (i + 1), CircleOp.E.rsum_shift, boxPoint_succ a b n i]
     have e : ∀ k, i + 1 + k = i + (k + 1) := fun k => by omega
     simp only [e, Nat.add_zero]
     grind
@@ -441,7 +437,7 @@ theorem rising_falling_telescope (A A' B B' : Nat → Rat) (N : Nat) {α β δ :
     have t3' : β * (A' (k + 1) - A (k + 1)) ≤ β * δ := t3
     have t4' : α * (B' k - B k) ≤ α * δ := t4
     simp only [g]; push_cast; grind
-  have hs := rsum_ge_sum_le N step
+  have hs := CircleOp.E.rsum_le _ _ N step
   rw [rsum_telescope g N] at hs
   have t5 := yield_product_monotone_in_one_input .weak .second (hAle N (Nat.le_refl N)) hβ
   have t6 := yield_product_monotone_in_one_input .weak .second (Rat.le_trans (hBB' 0 (by omega)) (hBle 0 (by omega))) hα

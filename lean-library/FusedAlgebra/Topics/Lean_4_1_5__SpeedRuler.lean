@@ -50,6 +50,7 @@
 -/
 import FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 
 namespace SpeedRuler
 
@@ -208,24 +209,15 @@ theorem size_speed (p q : Rat) (z : V) (hz : z.x ≠ 0) :
 theorem wall_absorbs (p q : Rat) (z w : V) (h : psize p q z = 0) : psize p q (pmul p q z w) = 0 := by
   rw [psize_mul, h]; grind
 
-theorem sq_nn (r : Rat) : 0 ≤ r * r := by
-  rcases (@Rat.le_total 0 r) with h | h
-  · exact Rat.mul_nonneg h h
-  · have h1 : 0 ≤ -r := by grind
-    have := Rat.mul_nonneg h1 h1
-    grind
+-- `sq_nn`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem sq_pos (r : Rat) (h : r ≠ 0) : 0 < r * r := by
-  have := sq_nn r
-  rcases Rat.le_iff_lt_or_eq.mp this with h1 | h1
-  · exact h1
-  · exfalso; rcases Rat.mul_eq_zero.mp h1.symm with h2 | h2 <;> contradiction
+-- `sq_pos`: same statement as `LeaningHelix.Spin.sq_pos'`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- With p = 0 and q·c² = 1, a ray moves at speed c exactly when its size is zero. -/
 theorem light_iff_wall (q c : Rat) (hq : q * (c * c) = 1) (z : V) (hz : z.x ≠ 0) :
     speed z * speed z = c * c ↔ psize 0 q z = 0 := by
   rw [size_speed 0 q z hz]
-  have hx := sq_pos z.x hz
+  have hx := LeaningHelix.Spin.sq_pos' z.x hz
   constructor
   · intro e; rw [e, hq]; grind
   · intro e
@@ -240,10 +232,10 @@ theorem light_iff_wall (q c : Rat) (hq : q * (c * c) = 1) (z : V) (hz : z.x ≠ 
 theorem below_light_iff (q c : Rat) (hq : q * (c * c) = 1) (z : V) (hz : z.x ≠ 0) :
     speed z * speed z < c * c ↔ 0 < psize 0 q z := by
   rw [size_speed 0 q z hz]
-  have hx := sq_pos z.x hz
+  have hx := LeaningHelix.Spin.sq_pos' z.x hz
   have hc : 0 < c * c := by
     have : c ≠ 0 := by intro h0; subst h0; grind
-    exact sq_pos c this
+    exact LeaningHelix.Spin.sq_pos' c this
   have hq0 : 0 < q := by
     rcases (@Rat.le_total q 0) with h1 | h1
     · have := Rat.mul_le_mul_of_nonneg_right h1 (Rat.le_of_lt hc); grind
@@ -275,7 +267,7 @@ theorem below_light_iff (q c : Rat) (hq : q * (c * c) = 1) (z : V) (hz : z.x ≠
 /-- A ray of positive size has a clock part. -/
 theorem clock_part_of_size (q : Rat) (hq : 0 ≤ q) (z : V) (h : 0 < psize 0 q z) : z.x ≠ 0 := by
   intro h0
-  have := Rat.mul_nonneg hq (sq_nn z.y)
+  have := Rat.mul_nonneg hq (Moves.Missing.sq_nonneg z.y)
   unfold psize at h; rw [h0] at h; grind
 
 /-- **Light stays light.** A ray at speed c, after any change of frame that leaves it a clock part, is at c. -/
@@ -298,8 +290,8 @@ theorem galileo_no_light (z : V) (h : psize 0 0 z = 0) : z.x = 0 := by
 /-- On a complex plane (q < 0) only the zero value has size zero: no speed is shared, and none is a limit. -/
 theorem circle_no_light (q : Rat) (hq : q < 0) (z : V) (h : psize 0 q z = 0) : z.x = 0 ∧ z.y = 0 := by
   unfold psize at h
-  have h1 := sq_nn z.x
-  have h2 := sq_nn z.y
+  have h1 := Moves.Missing.sq_nonneg z.x
+  have h2 := Moves.Missing.sq_nonneg z.y
   have h3 : 0 ≤ -q * (z.y * z.y) := Rat.mul_nonneg (by grind) h2
   have ex : z.x * z.x = 0 := by grind
   have ey : -q * (z.y * z.y) = 0 := by grind
@@ -418,7 +410,7 @@ r² = 1 − q·v². With q = 1/c² that is r²·c² = c² − v². -/
 theorem clock_rate (q : Rat) (z : V) (hz : z.x ≠ 0) (h : psize 0 q z = 1) :
     (1 / z.x) * (1 / z.x) = 1 - q * (speed z * speed z) := by
   rw [size_speed 0 q z hz] at h
-  have hx := sq_pos z.x hz
+  have hx := LeaningHelix.Spin.sq_pos' z.x hz
   generalize speed z * speed z = s at *
   have e : (1 / z.x) * (1 / z.x) * (z.x * z.x) = 1 := by
     have : 1 / z.x * z.x = 1 := Rat.div_mul_cancel hz
@@ -483,14 +475,14 @@ theorem turn_is_turnOf (q c : Rat) (hq : q * (c * c) = 1) (z : V) (h : psize 0 q
   · simp only; rw [hy, hM]; generalize plus c z = P at *; grind
 
 theorem turnOf_speed (c D : Rat) (hD : D ≠ 0) : speed (turnOf c D) = c * (D * D - 1) / (D * D + 1) := by
-  have hp : D * D + 1 ≠ 0 := by have := sq_nn D; grind
+  have hp : D * D + 1 ≠ 0 := by have := Moves.Missing.sq_nonneg D; grind
   unfold speed turnOf; simp only; grind
 
 /-- The clock rate of the turn by D: one over its clock part, 2D/(D² + 1). -/
 def rate (D : Rat) : Rat := 2 * D / (D * D + 1)
 
 theorem turnOf_rate (c D : Rat) (hD : D ≠ 0) : 1 / (turnOf c D).x = rate D := by
-  have hp : D * D + 1 ≠ 0 := by have := sq_nn D; grind
+  have hp : D * D + 1 ≠ 0 := by have := Moves.Missing.sq_nonneg D; grind
   unfold turnOf rate; simp only; grind
 
 /-- Positive below light. -/
@@ -499,7 +491,7 @@ theorem rate_pos (D : Rat) (h : 0 < D) : 0 < rate D := LeaningHelix.Doppler.rate
 /-- The same direction with no division, at c = 1: D = 0 is the wall itself, a ray of light. -/
 def clockRay (D : Rat) : V := ⟨D * D + 1, D * D - 1⟩
 
-theorem ray_clock (D : Rat) : (clockRay D).x ≠ 0 := by have := sq_nn D; unfold clockRay; simp only; grind
+theorem ray_clock (D : Rat) : (clockRay D).x ≠ 0 := by have := Moves.Missing.sq_nonneg D; unfold clockRay; simp only; grind
 
 /-- A ray is its turn in other units. -/
 theorem ray_is_turn (D : Rat) (hD : D ≠ 0) : clockRay D = ⟨2 * D * (turnOf 1 D).x, 2 * D * (turnOf 1 D).y⟩ := by
@@ -517,7 +509,7 @@ theorem ray_speed_sq_lt (D : Rat) : speed (clockRay D) * speed (clockRay D) < 1 
   rw [below_light_iff 1 1 (by grind) (clockRay D) (ray_clock D), ray_size]
   constructor
   · intro h h0; subst h0; grind
-  · intro h; have := sq_pos D h; grind
+  · intro h; have := LeaningHelix.Spin.sq_pos' D h; grind
 
 /-- It is light exactly at D = 0, the wall. -/
 theorem ray_speed_sq_eq (D : Rat) : speed (clockRay D) * speed (clockRay D) = 1 * 1 ↔ D = 0 := by
@@ -536,7 +528,7 @@ theorem ray_chain_speed (D E : Rat) : speed (pmul 0 1 (clockRay D) (clockRay E))
 theorem rate_sq_ray (D : Rat) (hD : D ≠ 0) :
     rate D * rate D = 1 - speed (clockRay D) * speed (clockRay D) := by
   have hx : (turnOf 1 D).x ≠ 0 := by
-    have hp : D * D + 1 ≠ 0 := by have := sq_nn D; grind
+    have hp : D * D + 1 ≠ 0 := by have := Moves.Missing.sq_nonneg D; grind
     unfold turnOf; simp only; intro h0
     have : (D * D + 1) / (2 * D) * (2 * D) = D * D + 1 := Rat.div_mul_cancel (by grind)
     rw [h0] at this; grind

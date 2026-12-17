@@ -91,8 +91,7 @@ end Ring
 
 /-! ## 5. Finite checks over the integers -/
 
-/-- y² = x³ + x + 1 over F₅ has a₅ = −3; its factor 1 + 3u + 5u² is elliptic: 9 < 20. -/
-theorem genus1_p5_elliptic' : (3 : Int) * 3 < 4 * 5 := by decide
+-- `genus1_p5_elliptic'` (y² = x³ + x + 1 over F₅ has a₅ = −3): same statement as `CircleOp.Riemann.genus1_p5_elliptic`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Over F₂₅ the same curve has 25 + 1 − D₂(−3, q = 5) = 25 + 1 − (9 − 10) = 27 points. -/
 theorem genus1_p25_count : (25 : Int) + 1 - ((-3) * (-3) - 2 * 5) = 27 := by decide

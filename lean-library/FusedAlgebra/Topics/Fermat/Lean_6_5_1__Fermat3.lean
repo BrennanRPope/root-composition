@@ -43,6 +43,7 @@
   LIBRARY NOTE: copied from fermat/lean/Fermat3.lean (Nov 25) as Topics/Fermat/Lean_6_5_1__Fermat3.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 open CircleOp
 
 namespace Fermat3
@@ -309,10 +310,7 @@ theorem N_conj (x : Eis) : N (conj x) = N x := by
 theorem mul_conj (x : Eis) : x * conj x = ⟨N x, 0⟩ := by
   ext <;> simp [conj, N] <;> grind
 
-theorem sq_nonneg' (x : Int) : 0 ≤ x * x := by
-  rcases Int.le_total 0 x with h | h
-  · exact Int.mul_nonneg h h
-  · exact Int.mul_nonneg_of_nonpos_of_nonpos h h
+-- `sq_nonneg'`: same statement as `CircleOp.JetFields.sq_nonneg_int`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem sq_pos' {x : Int} (h : x ≠ 0) : 0 < x * x := by
   rcases Int.lt_or_gt_of_ne h with h | h
@@ -323,14 +321,14 @@ theorem four_N (x : Eis) : 4 * N x = (2 * x.re - x.im) * (2 * x.re - x.im) + 3 *
   simp only [N]; grind
 
 theorem N_nonneg (x : Eis) : 0 ≤ N x := by
-  have h1 := sq_nonneg' (2 * x.re - x.im)
-  have h2 := sq_nonneg' x.im
+  have h1 := CircleOp.JetFields.sq_nonneg_int (2 * x.re - x.im)
+  have h2 := CircleOp.JetFields.sq_nonneg_int x.im
   have := four_N x
   omega
 
 theorem eq_zero_of_N {x : Eis} (h : N x = 0) : x = 0 := by
   have h4 := four_N x
-  have h1 := sq_nonneg' (2 * x.re - x.im)
+  have h1 := CircleOp.JetFields.sq_nonneg_int (2 * x.re - x.im)
   have him : x.im = 0 := by
     apply Classical.byContradiction; intro hne
     have := sq_pos' hne
@@ -369,8 +367,8 @@ theorem N_of_isUnit {u : Eis} (h : IsUnit u) : N u = 1 := by
   exact Int.eq_one_of_mul_eq_one_right (N_nonneg u) this.symm
 
 theorem small_of_sq_le_one {b : Int} (h : b * b ≤ 1) : b = -1 ∨ b = 0 ∨ b = 1 := by
-  have h1 := sq_nonneg' (b - 2)
-  have h2 := sq_nonneg' (b + 2)
+  have h1 := CircleOp.JetFields.sq_nonneg_int (b - 2)
+  have h2 := CircleOp.JetFields.sq_nonneg_int (b + 2)
   have : -1 ≤ b ∧ b ≤ 1 := by grind
   omega
 
@@ -378,7 +376,7 @@ theorem small_of_sq_le_one {b : Int} (h : b * b ≤ 1) : b = -1 ∨ b = 0 ∨ b 
 theorem units_list {u : Eis} (h : N u = 1) :
     u = ⟨1, 0⟩ ∨ u = ⟨-1, 0⟩ ∨ u = ⟨0, 1⟩ ∨ u = ⟨0, -1⟩ ∨ u = ⟨1, 1⟩ ∨ u = ⟨-1, -1⟩ := by
   have h4 := four_N u
-  have h1 := sq_nonneg' (2 * u.re - u.im)
+  have h1 := CircleOp.JetFields.sq_nonneg_int (2 * u.re - u.im)
   have hb : u.im * u.im ≤ 1 := by omega
   obtain ⟨a, b⟩ := u
   simp only [N] at h h4 hb
@@ -744,7 +742,7 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
   have hodd := odd_norm hpar
   have hN1 : 1 ≤ p^2 + 3*q^2 := by
     have := Eis.sq_pos' hp0
-    have := Eis.sq_nonneg' q
+    have := CircleOp.JetFields.sq_nonneg_int q
     grind
   by_cases h3 : (3 : Int) ∣ p
   · -- Case B: 3 ∣ p
@@ -828,7 +826,7 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
           · omega
         · omega
       have hQ : 1 ≤ (q^2 + 3*r^2).natAbs := by
-        have := Eis.sq_nonneg' q
+        have := CircleOp.JetFields.sq_nonneg_int q
         have := Eis.sq_pos' hr0
         have : 1 ≤ q^2 + 3*r^2 := by grind
         omega

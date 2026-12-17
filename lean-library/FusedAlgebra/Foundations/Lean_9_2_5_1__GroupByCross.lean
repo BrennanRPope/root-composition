@@ -167,11 +167,7 @@ theorem cross_dials (k₁ k₂ a b : R) :
 theorem cross_same_dial (k a b : R) : cross (arrow (lawMap k a)) (arrow (lawMap k b)) = 0 := by
   rw [cross_dials]; grind
 
-/-- `order_gap_dials` (page 0.7) read as a determinant. -/
-theorem order_gap_dials' (k₁ k₂ a b : R) :
-    (Aff.comp (lawMap k₁ a) (lawMap k₂ b)).b - (Aff.comp (lawMap k₂ b) (lawMap k₁ a)).b
-      = a * b * (k₁ - k₂) := by
-  rw [order_gap_cross, cross_dials]; grind
+-- `order_gap_dials'` (`order_gap_dials` (page 0.7) read as a determinant): same statement as `SlopeIntercept.order_gap_dials`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The cross product turns sign when the two lines swap. -/
 theorem cross_swap (u v : R × R) : cross v u = -cross u v := by unfold cross; grind
@@ -190,10 +186,7 @@ theorem yield_affine_maps_commute_iff_cross_product_is_zero (f g : Aff R) :
   · intro h; rw [← order_gap_cross, h]; grind
   · intro h; rw [yield_commutator_equal_translation_by_cross_product f g, h]; exact Aff.id_comp _
 
-/-- Old name of `yield_affine_maps_commute_iff_cross_product_is_zero`, kept so earlier proofs still build (Brennan, Dec 10, 2026: "Rename all"). -/
-theorem comm_iff_cross (f g : Aff R) :
-    Aff.comp f g = Aff.comp g f ↔ cross (arrow f) (arrow g) = 0 := by
-  intros; apply yield_affine_maps_commute_iff_cross_product_is_zero
+-- `comm_iff_cross`: same statement as `Moves.Borrowed.yield_affine_maps_commute_iff_cross_product_is_zero`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- swap across in use: two lines on dials k₁ and k₂ swap at the price of a shift by a·b·(k₁ − k₂). -/
 theorem swap_across_dials (k₁ k₂ a b : R) :

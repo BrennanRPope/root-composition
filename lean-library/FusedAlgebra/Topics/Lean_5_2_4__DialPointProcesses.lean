@@ -29,6 +29,7 @@
   stays local like the other topics' Rat helpers.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 
 namespace DialPointProcesses
 
@@ -143,17 +144,12 @@ theorem mode_fano (k x : Rat) (hx : x ≠ 0) : modeVar k x / x = 1 + k * x := by
   unfold modeVar
   rw [Rat.div_def, Rat.mul_comm x, Rat.mul_assoc, Rat.mul_inv_cancel x hx]; grind
 
-theorem sq_nonneg' (s : Rat) : 0 ≤ s * s := by
-  rcases (@Rat.le_total 0 s) with h | h
-  · exact Rat.mul_nonneg h h
-  · have h1 : 0 ≤ -s := by grind
-    have := Rat.mul_nonneg h1 h1
-    grind
+-- `sq_nonneg'`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- Fermion side (k ≤ 0) is sub-Poisson, boson side (k ≥ 0) super-Poisson. -/
 theorem fermion_subpoisson (k x : Rat) (hk : k ≤ 0) : modeVar k x ≤ x := by
   rw [modeVar_expand]
-  have h := sq_nonneg' x
+  have h := Moves.Missing.sq_nonneg x
   have : k * (x * x) ≤ 0 := by
     have h2 : 0 ≤ (-k) * (x * x) := Rat.mul_nonneg (by grind) h
     grind
@@ -161,7 +157,7 @@ theorem fermion_subpoisson (k x : Rat) (hk : k ≤ 0) : modeVar k x ≤ x := by
 
 theorem boson_superpoisson (k x : Rat) (hk : 0 ≤ k) : x ≤ modeVar k x := by
   rw [modeVar_expand]
-  have : 0 ≤ k * (x * x) := Rat.mul_nonneg hk (sq_nonneg' x)
+  have : 0 ≤ k * (x * x) := Rat.mul_nonneg hk (Moves.Missing.sq_nonneg x)
   grind
 
 /-- Total variance over the modes of a region. -/

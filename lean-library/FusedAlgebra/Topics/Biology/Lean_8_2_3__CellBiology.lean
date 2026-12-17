@@ -24,7 +24,7 @@ open scoped CircleOp
 section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
--- LIBRARY: star_def was an exact twin of MolecularBiology.star_def and is removed.
+-- LIBRARY: star_def was an exact twin of ShapeDependencies.circ_needs_add_and_mul and is removed.
 
 /-! ## 1. Bliss independence -/
 

@@ -25,7 +25,7 @@
      relabelling (`every_irreducible_is_prime_transfers`, `no_relabelling_between_low_and_high_dials`,
      `no_relabelling_from_high_to_low_dial`).
 
-  Moves used: `Moves.Animate.view_as_scaled_one_number` (page 9.2.5.1), `Moves.compose_zero`. Page 7.4.5's words
+  Moves used: `Moves.Animate.view_as_scaled_one_number` (page 9.2.5.1), `CircleOp.circK_zero`. Page 7.4.5's words
   (DividesOnDial, IsIrreducibleOnDial, IsPrimeOnDial) and its unique-splitting theorem. No new moves or fields.
 
   Known mathematics throughout (arithmetical congruence monoids: Banister, Chaika, Chapman and Meyerson 2007;
@@ -66,7 +66,7 @@ theorem origin_moved_composition_eq_dial_after_shift {a b c e : Int} (hb : b ≠
 theorem moved_origin_is_identity {a b c e : Int} (hb : b ≠ 0) (hc : a * a = a + b * c) (he : b * e = 1 - a)
     (x : Int) : c + a * x + a * e + b * x * e = x := by
   have h := origin_moved_composition_eq_dial_after_shift hb hc he x e
-  rw [Int.sub_self, Moves.compose_zero] at h
+  rw [Int.sub_self, CircleOp.circK_zero] at h
   omega
 
 /-- **The origin sits on a whole number exactly at residue 1**: for a residue 1 ≤ a ≤ b, an integer e with

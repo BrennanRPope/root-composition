@@ -11,6 +11,7 @@
   base's lift (circ_lift).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 
 namespace EllipticS3
 open CircleOp
@@ -45,15 +46,10 @@ theorem circ_is_1x1 (a b : Int) : (1 + a) * (1 + b) = 1 + circ a b := (circ_lift
 
 /-! ### 2. The turning country has no real wall: no rational eigenvalue when k² < 4q -/
 
-theorem sq_nonneg_rat (x : Rat) : 0 ≤ x * x := by
-  rcases (Rat.le_total : (0 : Rat) ≤ x ∨ x ≤ 0) with h | h
-  · exact Rat.mul_nonneg h h
-  · have h' : 0 ≤ -x := by grind
-    have := Rat.mul_nonneg h' h'
-    grind
+-- `sq_nonneg_rat`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem turning_no_wall (k q l : Rat) (h : k * k < 4 * q) : l * l - k * l + q ≠ 0 := by
-  have hs := sq_nonneg_rat (2 * l - k)
+  have hs := Moves.Missing.sq_nonneg (2 * l - k)
   intro h0
   have : 4 * (l * l - k * l + q) = (2 * l - k) * (2 * l - k) + (4 * q - k * k) := by grind
   grind

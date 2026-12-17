@@ -26,13 +26,11 @@ open scoped CircleOp
 section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
--- LIBRARY: star_def was an exact twin of MolecularBiology.star_def and is removed.
+-- LIBRARY: star_def was an exact twin of ShapeDependencies.circ_needs_add_and_mul and is removed.
 
 -- LIBRARY: reed_frost (Reed–Frost: infection chance from I infectives) was an exact twin of Metabolism.limitation_pow and is removed.
 
-/-- Two interventions: transmission kept is (1 − e₁)(1 − e₂) = 1 − (e₁ "or" e₂). -/
-theorem interventions (e₁ e₂ : R) : (1 - e₁) * (1 - e₂) = 1 - circK (-1) e₁ e₂ := by
-  unfold circK; grind
+-- `interventions` (Two interventions): same statement as `GranularityDial.retention_compose`, kept there (one proof per fact, Dec 17, 2026).
 
 -- LIBRARY: seasons_growth (Growth factors multiply across seasons, so growth excesses r = R − 1 combine by ◯) was an exact twin of ChemQuantum.fragments_circ and is removed.
 

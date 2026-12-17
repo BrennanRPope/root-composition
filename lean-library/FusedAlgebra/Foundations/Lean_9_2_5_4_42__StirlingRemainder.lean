@@ -204,7 +204,7 @@ theorem fall_between (j : Nat) :
   constructor
   · intro n
     have b := B1 n
-    simp only [fall, sub, add, neg, ofRat, scale_lo_of_nonneg hc, scale_hi_of_nonneg hc] at b ⊢
+    simp only [fall, sub, add, neg, ofRat, Moves.Limits.GammaStep.scale_lo hc, Moves.Limits.GammaStep.scale_hi hc] at b ⊢
     have m := Rat.mul_le_mul_of_nonneg_left b hc
     generalize (2 * ((j + 1 : Nat) : Rat) + 1)⁻¹ = S at *
     generalize ((j + 1 : Nat) : Rat) + 1 / 2 = c at *
@@ -215,7 +215,7 @@ theorem fall_between (j : Nat) :
   · intro n
     have b := B2 n
     simp only [fall, sub, add, neg, ofRat] at b ⊢
-    rw [scale_lo_of_nonneg hc]
+    rw [Moves.Limits.GammaStep.scale_lo hc]
     have m := Rat.mul_le_mul_of_nonneg_left b hc
     unfold ceilStair
     rw [cast_succ' (j + 1)]
@@ -296,7 +296,7 @@ theorem stirling_with_remainder (j : Nat) :
     have hvu : floorStair (j + k) ≤ ceilStair (j + k) :=
       inv_le_inv_of_le (by have := nat_pos (j + k); grind) (by grind)
     have hjk : ceilStair (j + k) ≤ ε / 2 := by rw [Nat.add_comm]; grind
-    have a := (area_near_toInfinity gaps (j + k)).2
+    have a := (yield_area_to_end_within_tail_bound_of_area_to_infinity gaps (j + k)).2
     have b := gap_run_below j k
     have s1 : add stirlingConstant (ofRat (floorStair j)) ≤
         add (add (gap (j + k)) (ofRat (ceilStair (j + k)))) (ofRat (floorStair j)) :=
@@ -312,6 +312,6 @@ theorem stirling_with_remainder (j : Nat) :
     have s4 : add (gap j) (ofRat (ceilStair (j + k) + floorStair (j + k))) ≤ add (gap j) (ofRat ε) := by
       intro n; have := (gap j).lo_le_hi n; simp only [add, ofRat]; grind
     exact le_trans s1 (le_trans s3 (le_trans s2 s4))
-  · exact (area_near_toInfinity gaps j).1
+  · exact (yield_area_to_end_within_tail_bound_of_area_to_infinity gaps j).1
 
 end Moves.Limits.StirlingRemainder

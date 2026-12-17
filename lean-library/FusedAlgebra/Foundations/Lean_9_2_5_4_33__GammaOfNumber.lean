@@ -73,15 +73,7 @@ theorem expOfNumber_mono {X Y : Bracket} (h : X ≤ Y) : expOfNumber X ≤ expOf
   have := mul_le_mul_left_of_nonneg (expOfNumber_nonneg X) h1
   exact le_of_equal_le (mul_one _) (equal_symm e) this
 
-theorem expTerm_nonneg {v : Rat} (hv : 0 ≤ v) : ∀ p, 0 ≤ expTerm v p
-  | 0 => by simp [expTerm]; decide
-  | p + 1 => by
-    have := expTerm_nonneg hv p
-    have hk : (0 : Rat) ≤ ((p : Rat) + 1)⁻¹ := by
-      have : (0 : Rat) ≤ (p : Rat) := Rat.natCast_nonneg
-      exact yield_inverse_keeps_sign_above_zero .weak (by grind)
-    simp only [expTerm]
-    exact yield_product_keeps_sign_above_zero .weak this (yield_product_keeps_sign_above_zero .weak hv hk)
+-- `expTerm_nonneg`: same statement as `Moves.Limits.expTerm_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem expTerm_pos {v : Rat} (hv : 0 < v) : ∀ p, 0 < expTerm v p
   | 0 => by simp [expTerm]; decide
@@ -93,23 +85,7 @@ theorem expTerm_pos {v : Rat} (hv : 0 < v) : ∀ p, 0 < expTerm v p
     simp only [expTerm]
     exact yield_product_keeps_sign_above_zero .strict this (yield_product_keeps_sign_above_zero .strict hv hk)
 
-theorem expTerm_mono_base {v s : Rat} (hv : 0 ≤ v) (h : v ≤ s) : ∀ p, expTerm v p ≤ expTerm s p
-  | 0 => Rat.le_refl
-  | p + 1 => by
-    have ih := expTerm_mono_base hv h p
-    have hv0 := expTerm_nonneg hv p
-    have hs0 := expTerm_nonneg (Rat.le_trans hv h) p
-    have hk : (0 : Rat) ≤ ((p : Rat) + 1)⁻¹ := by
-      have : (0 : Rat) ≤ (p : Rat) := Rat.natCast_nonneg
-      exact yield_inverse_keeps_sign_above_zero .weak (by grind)
-    have a := yield_product_monotone_in_one_input .weak .first h hk
-    simp only [ProductInput.withFactor] at a
-    have b := yield_product_monotone_in_one_input .weak .first ih (yield_product_keeps_sign_above_zero .weak hv hk)
-    simp only [ProductInput.withFactor] at b
-    have c := yield_product_monotone_in_one_input .weak .second a hs0
-    simp only [ProductInput.withFactor] at c
-    simp only [expTerm]
-    exact Rat.le_trans b c
+-- `expTerm_mono_base`: same statement as `Moves.Limits.SeriesProduct.expTerm_le_of_le`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- **e below one over a term of its series**: if X ≤ −v with v > 0, then e^X ≤ p!/v^p for every p. -/
 theorem expOfNumber_le_inv_expTerm {X : Bracket} {v : Rat} (hv : 0 < v) (h : X ≤ ofRat (-v)) (p : Nat) :
@@ -125,7 +101,7 @@ theorem expOfNumber_le_inv_expTerm {X : Bracket} {v : Rat} (hv : 0 < v) (h : X �
     let N := n + expStart (cutBound (neg X)) + p + 1
     have hh := (expOfNumber_holds (neg X) (holds_hi' (neg X) n) (N := N) (by omega)).2
     have h1 := expTerm_le_expSum (x := s) (by grind) (k := p) (L := N) (by omega)
-    have h2 := expTerm_mono_base (Rat.le_of_lt hv) hvs p
+    have h2 := Moves.Limits.SeriesProduct.expTerm_le_of_le (Rat.le_of_lt hv) hvs p
     grind
   have hone : mul (expOfNumber X) (expOfNumber (neg X)) ≈ ofRat 1 :=
     equal_trans (equal_symm (expOfNumber_add_equal_mul X (neg X)))
@@ -137,7 +113,7 @@ theorem expOfNumber_le_inv_expTerm {X : Bracket} {v : Rat} (hv : 0 < v) (h : X �
   by_cases ha : a ≤ 0
   · exact Rat.le_trans ha hwi
   · have haX : ofRat a ≤ expOfNumber X := fun m => (expOfNumber X).lo_le_hi_any n m
-    have hm := mul_floor (by grind) (Rat.le_of_lt hw) haX hE
+    have hm := Moves.Limits.NegativePowers.ofRat_mul_le (by grind) (Rat.le_of_lt hw) haX hE
     have := le_of_equal_le (equal_refl _) hone hm 0
     simp only [ofRat] at this
     have e : expTerm v p * (expTerm v p)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
@@ -730,7 +706,7 @@ theorem toInfinity_equal_of_close (A : OutwardAreas) (Y : Bracket) (q : Nat → 
     intro δ hδ
     obtain ⟨j1, h1⟩ := A.tail_small (δ * (1/4)) (by grind)
     obtain ⟨J, hJ⟩ := hq (δ * (1/4)) (by grind)
-    have w := (Moves.Limits.GammaTFormToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity A j1).2
+    have w := (Moves.Limits.ToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity A j1).2
     have s := (A.settle j1 (max j1 J) (Nat.le_max_left _ _)).1
     have hm := (h (max j1 J)).1
     have c := le_trans w (add_le_add (le_trans s (add_le_add hm (le_refl _))) (le_refl _)) n
@@ -743,7 +719,7 @@ theorem toInfinity_equal_of_close (A : OutwardAreas) (Y : Bracket) (q : Nat → 
     intro δ hδ
     obtain ⟨j1, h1⟩ := A.tail_small (δ * (1/4)) (by grind)
     obtain ⟨J, hJ⟩ := hq (δ * (1/4)) (by grind)
-    have w := (Moves.Limits.GammaTFormToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity A j1).1
+    have w := (Moves.Limits.ToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity A j1).1
     have s := (A.settle j1 (max j1 J) (Nat.le_max_left _ _)).2
     have hm := (h (max j1 J)).2
     have c := le_trans hm (add_le_add (le_trans s (add_le_add w (le_refl _))) (le_refl _)) n
@@ -759,7 +735,7 @@ theorem gammaOfNumber_independent (S : Bracket) {σ σ' : Rat} (hσ0 : 0 < σ) (
   have hC : 0 ≤ nearConst σ' + farConst (wholeAbove S) := by
     have := nearConst_nonneg hσ0'; have := farConst_nonneg (wholeAbove S); grind
   exact toInfinity_equal_of_close _ B.toInfinity (fun j => (nearConst σ' + farConst (wholeAbove S)) * overNext j)
-    (overNext_small _ hC) (fun j => Moves.Limits.GammaTFormToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity B j)
+    (overNext_small _ hC) (fun j => Moves.Limits.ToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity B j)
 
 end Number
 
@@ -840,7 +816,7 @@ theorem gamma_of_number_at_one_equal_one :
   refine equal_trans (toInfinity_equal_of_close _ B.toInfinity (fun j => (2 + 2 * c) * overNext j)
     (overNext_small _ (by grind)) (fun j => ?_)) hY
   have sp := gamma_one_step_split j
-  have w := Moves.Limits.GammaTFormToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity B j
+  have w := Moves.Limits.ToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity B j
   have eα : Moves.Limits.GammaTFormToInfinity.innerEnd j = overNext j := by
     simp only [Moves.Limits.GammaTFormToInfinity.innerEnd, overNext]; rw [Rat.add_comm]
   have eB : B.tail j = 2 * c * overNext j := by

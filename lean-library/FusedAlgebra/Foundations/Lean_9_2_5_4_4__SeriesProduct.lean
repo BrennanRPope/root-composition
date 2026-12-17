@@ -76,8 +76,7 @@ theorem rsum_stable (f : Nat → Rat) (L : Nat) (hz : ∀ k, L ≤ k → f k = 0
       subst this; rfl
     · simp only [rsum]; rw [rsum_stable f L hz M h', hz M h']; grind
 
-theorem rsum_ge_sum_le {f g : Nat → Rat} (m : Nat) (h : ∀ k, k < m → f k ≤ g k) : rsum f m ≤ rsum g m :=
-  rsum_le f g m h
+-- `rsum_ge_sum_le`: same statement as `CircleOp.E.rsum_le`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## Diagonals of a product of two series -/
 
