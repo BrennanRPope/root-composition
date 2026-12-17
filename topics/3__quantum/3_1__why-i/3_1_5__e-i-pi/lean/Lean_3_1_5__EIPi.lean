@@ -1,3 +1,5 @@
+import FusedAlgebra.Topics.Lean_7_1_4__Clifford
+import FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs
 /-
   Fused Hyperoperation Algebra: e, i and π from one dial (topics/3__quantum/3_1__why-i/3_1_5__e-i-pi).
   Core Lean 4 only (no mathlib), no `sorry`, no imports.
@@ -246,14 +248,17 @@ theorem local_reading_with_triples_iff (n₂ n₃ : Int) :
 theorem triples_count_is_cube (d : Int) : sixCount 6 6 d = 6 * (d * d * d) := by
   unfold sixCount; grind
 
-/-- A complex value read backwards is its conjugate; a value that is its own mirror has one part: it is a plain
-number. -/
-theorem complex_mirror_fixed_iff (z : Int × Int) : (z.1, -z.2) = z ↔ z.2 = 0 := by
-  rcases z with ⟨a, b⟩; simp only [Prod.mk.injEq]; constructor <;> intro h <;> grind
+/-- **A value that is its own mirror has one part, in every plane.** The mirror is the math side's conjugation
+`CliffordW.tconj p` of the plane whose move squares as u² = p·u + q (7.1.4; the planes themselves are the number
+systems of core result 2.3, `NumberJobs.move_complex`, `move_dual`, `move_split`). Read backwards, a value is its
+mirror; one that equals it has no second part, whatever the plane: complex (p = 0, q = −1), split or dual. -/
+theorem plane_mirror_fixed_iff (p : Int) (z : Int × Int) : CliffordW.tconj p z = z ↔ z.2 = 0 := by
+  rcases z with ⟨a, b⟩; simp only [CliffordW.tconj, Prod.mk.injEq]; constructor <;> intro h <;> grind
 
-/-- The same for quaternions: a quaternion that is its own mirror (conjugate) has one part. -/
-theorem quaternion_mirror_fixed_iff (q : Int × Int × Int × Int) :
-    (q.1, -q.2.1, -q.2.2.1, -q.2.2.2) = q ↔ q.2.1 = 0 ∧ q.2.2.1 = 0 ∧ q.2.2.2 = 0 := by
-  rcases q with ⟨a, b, c, d⟩; simp only [Prod.mk.injEq]; constructor <;> intro h <;> grind
+/-- The same for quaternions, with the math side's quaternion conjugation `NumberJobs.qc` (0.4.4.1): a quaternion
+that is its own mirror has one part. -/
+theorem quaternion_mirror_fixed_iff (q : NumberJobs.Q4) :
+    NumberJobs.qc q = q ↔ q.2.1 = 0 ∧ q.2.2.1 = 0 ∧ q.2.2.2 = 0 := by
+  rcases q with ⟨a, b, c, d⟩; simp only [NumberJobs.qc, Prod.mk.injEq]; constructor <;> intro h <;> grind
 
 end EIPi

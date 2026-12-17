@@ -1,3 +1,4 @@
+import FusedAlgebra.Lean_0_1__Base
 /-
   4.4.29.25 The price of the cell budget, by a second road: Bondi's photon cycle
   ===============================================================================
@@ -74,7 +75,10 @@ an upper drop g₂ with factor r₂, then light sent straight up through both, w
 the whole drop g₁ ∘₁ g₂ = g₁ + g₂ + g₁g₂. -/
 theorem stacked_cycle_closes (r₁ r₂ g₁ g₂ : R) (h₁ : r₁ * (1 + g₁) = 1) (h₂ : r₂ * (1 + g₂) = 1) :
     r₁ * r₂ * (1 + (g₁ + g₂ + g₁ * g₂)) = 1 := by
-  have e : r₁ * r₂ * (1 + (g₁ + g₂ + g₁ * g₂)) = (r₁ * (1 + g₁)) * (r₂ * (1 + g₂)) := by grind
+  -- the operation's lift (core result 2.1, `CircleOp.circ_lift`): 1 + (g₁ ∘ g₂) = (1 + g₁)(1 + g₂)
+  have hl : 1 + (g₁ + g₂ + g₁ * g₂) = (1 + g₁) * (1 + g₂) := CircleOp.circ_lift g₁ g₂
+  rw [hl]
+  have e : r₁ * r₂ * ((1 + g₁) * (1 + g₂)) = (r₁ * (1 + g₁)) * (r₂ * (1 + g₂)) := by grind
   rw [e, h₁, h₂]; grind
 
 end BondiCycle

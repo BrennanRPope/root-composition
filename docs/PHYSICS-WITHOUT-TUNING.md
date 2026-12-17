@@ -127,7 +127,7 @@ makes three separate claims:
 3. **A state's own entry is its own mirror,** so it keeps only the mirror-fixed part: one part.
 
 **The result (Lean, core, integers only, built Dec 17).** The third claim is now a theorem: a complex or quaternion
-value equal to its mirror has no imaginary parts (`EIPi.complex_mirror_fixed_iff`, `quaternion_mirror_fixed_iff`).
+value equal to its mirror has no imaginary parts (`EIPi.plane_mirror_fixed_iff`, `quaternion_mirror_fixed_iff`).
 The second is the conjugation the repo already has. For the first, the test was to let a record also carry n₃ parts
 for each set of three states and ask local reading to choose. One argument covers every whole n₂ and n₃: the pair
 fits its cells' reads at every size exactly when (n₂, n₃) is (0, 0), (2, 0) or (6, 6), counts d, d² and d³
@@ -208,6 +208,39 @@ never run out has free pairs (`finite_world_free_pairs`). The sign comes back fr
 world* (`uniform_floor_iff`), so that is what the assumption becomes: one job, finite, and known as stability of matter.
 Deriving the floor from axiom 3's pull is the next step there.
 
+## Standing on the math side: number systems
+
+> Brennan, Dec 17, 2026: "Is there a name for number systems analysis in physics? Can we make sure we are depending on
+> the math side in the physics work?"
+
+**Names in the literature.** Which number system a physical theory's values live in has three standard names, each for
+one part of the question:
+
+- **Dyson's "threefold way"** (Dyson 1962): quantum theory comes in a real, a complex and a quaternion form, and which
+  one a system uses is fixed by its symmetries. The repo's real, complex and quaternion slices of the join (core result
+  2.3) are these three.
+- **Local tomography** (Wootters 1990; Hardy 2001): a pair is fully read from its parts' reads and their correlations.
+  It is what rules out the real form and keeps the complex one; the first step above calls it *local reading*, and its
+  two halves are 7c (*nothing lost*) and the held *nothing hidden*.
+- **Hypercomplex numbers and Clifford algebras** (Study, Clifford): the planes picked by the sign of a move's square,
+  complex (−1), split (+1) and dual (0), which is the rule of core result 2.3 and of the math page 7.1.4.
+
+**Which physics results now stand on the math side.** The rule: where a physics result uses a number-system fact, it
+imports the math core result in Lean and cites it, and does not prove the fact again.
+
+| Physics result | Number-system fact it uses | Math result it now stands on | Status |
+|---|---|---|---|
+| Complex, not real or quaternion values (step 1, 4.4.29.32) | the octonions don't group | `NumberJobs.oct_not_grouped`, `no_grouped_home` (2.3) | imports, already |
+| Records read locally have count d² (step 3) | a value equal to its mirror has one part | `CliffordW.tconj` (7.1.4) and `NumberJobs.qc` (2.3); `EIPi.plane_mirror_fixed_iff` now holds for every plane, complex, split and dual at once | imports, Dec 17 |
+| Speeds compose, wall at light speed (4.1.5) | the split plane | `NumberJobs` (2.3) | imports, already |
+| Redshift by stacked drops (step 5) | climbs compose by the operation | `CircleOp.circ_lift` (2.1) | imports, Dec 17 |
+| γ = 1 (step 4) | one time and three space directions, the sign pattern (−, +, +, +) | none yet | **can't yet**: the math side allows every sign pattern (C23); which one holds comes from C82, a physics result on flagged axioms 6 and 7. It would take C82 resting on the math side's join alone. |
+| One sign of mass (step 6) | none: whole numbers and counts only | axiom 1a's counts | nothing to import |
+| The rope particle (4.4.29.15) | the dial k = i for one stiffness (a lead) | the operation (`Base`) | the lead, if it lands, would import the complex slice of 2.3 |
+
+The math side is splitting core result 2.3 into a math result (the number systems, from axiom 1's three parts) and a
+separate physics reading. The rows above point at the math part; when the split lands, their links move with it.
+
 ## One job each: every physics axiom and named assumption
 
 > Brennan, Dec 17, 2026: "Just like with the math side of things, I'd like to make sure the axioms are single
@@ -270,7 +303,7 @@ those two derivations land, γ = 1 drops to five pieces, redshift to one and one
 
 ## Known vs new
 
-- Known: local tomography picks complex (and classical) theories among real, complex and quaternionic ones
+- Known: Dyson's threefold way (Dyson 1962) names the real, complex and quaternion forms. Local tomography picks complex (and classical) theories among real, complex and quaternionic ones
   (Wootters 1990; Hardy 2001; Masanes and Müller 2011; Chiribella, D'Ariano and Perinotti 2011). The parameter
   counts are standard.
 - Reframing: the gap as one identity, x·y·(x − 1)·(y − 1)·n·(2 − n)/4, for every size and kind at once, proved in core
