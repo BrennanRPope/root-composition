@@ -136,7 +136,7 @@ def kin : Kinematics ratScalars where
 For T4 the sheet hands over the log as a closed system. A state is two consecutive rows of values on one dial, all
 off the wall, together with the pull the cells feel. One tick writes each cell's next entry from its last two and
 the pull read off the current row, next = now ∘ step ∘ pull with step = now ∘ undo(before): the form axiom 2's own
-zero and own rest give a two-entry tick (`OwnZeroTick.tick_from_zero`, `tick_from_rest`, C121). The pull is any
+zero and own rest give a two-entry tick (`OwnZeroTick.tick_from_zero`, `NoSharedZero.rezero_is_mult`, C121). The pull is any
 function of the current row that stays off the wall; it is not asked to be a meeting, so nothing here uses that
 reading. The operation's self-writing rule next ∘ prev = left ∘ right (`GrownHelix.writes`, C28) is the case where
 the pull is one meeting with the two neighbours (`meeting_tick_writes`). No finite list of states, coarse cells or
@@ -520,7 +520,7 @@ def answers : List Answer := [
   { id := "T2", evidence := .notYet, note := "Carnot's step is a step of the operation (C18), but the second law isn't derived." },
   { id := "T3", evidence := .notYet, note := "Nothing yet." },
   { id := "T4", evidence := .partly,
-    proofs := [``log_undone, ``movingLog_moves, ``tickNext_back, ``meeting_tick_writes, ``OwnZeroTick.tick_from_zero, ``OwnZeroTick.tick_from_rest, ``GrownHelix.writes_mirror, ``GrownHelix.writes_prev_unique, ``NoSharedZero.rezero_undone, ``AppendOnly.history_from_two],
+    proofs := [``log_undone, ``movingLog_moves, ``tickNext_back, ``meeting_tick_writes, ``OwnZeroTick.tick_from_zero, ``NoSharedZero.rezero_is_mult, ``GrownHelix.writes_mirror, ``GrownHelix.writes_prev_unique, ``NoSharedZero.rezero_undone, ``AppendOnly.history_from_two],
     note := "Since Dec 6 the goal also asks an ordered start to spread among coarse cells; this sheet hands over no list of states or cells, so that is not shown and the Dec 5 proof of the old goal (`t4`) is off the sheet. The undoing is proved in Lean for the closed system this sheet hands over (`log_undone`): two rows of the log on any dial, off the wall, ticking by next = now ∘ step ∘ pull, are undone exactly by the same tick run the other way, for every pull read off the current row, a meeting or not; the operation's self-writing rule (C28) is the case of one meeting with the neighbours. Partly derived, not derived: the proof doesn't use the flagged reading that a pull is a meeting, but it does use that a frame's tick reads its last two entries and the pull only the current row. That two-entry form is axiom 6's tick part, whose flag is still on (C113, C121): its reason for two entries, that the tick is a turn, holds only when the pull is a meeting. And that the universe is such a log is a hypothesis (C25). The part with nothing flagged under it is narrower: any turn at one cell that can't tell where its zero sits is undone (C119), which covers a cell turning alone and no pull between cells, so it is not the theory's whole evolution and isn't offered as met." },
   { id := "T5", evidence := .notYet, note := "Nothing yet. Nothing here speaks to the heat capacity of a solid." },
   -- What is conserved

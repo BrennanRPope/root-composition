@@ -38,6 +38,7 @@
 
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_4_5_4__FuzzyFrame
+import FusedAlgebra.Topics.Lean_5_2_3__LeeYang
 
 open CircleOp FuzzyFrame
 
@@ -171,10 +172,7 @@ theorem neg_two_pow (k : Nat) : (-2 : Int) ^ k = (-1) ^ k * 2 ^ k := by
   | zero => rfl
   | succ k ih => rw [Int.pow_succ, ih, Int.pow_succ, Int.pow_succ]; grind
 
-theorem neg_one_pow_cases (k : Nat) : (-1 : Int) ^ k = 1 ∨ (-1 : Int) ^ k = -1 := by
-  induction k with
-  | zero => simp
-  | succ k ih => rcases ih with h | h <;> simp [Int.pow_succ, h]
+-- `neg_one_pow_cases`: same statement as `LeeYang.neg_one_pow_cases`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem zero_pow_cases (k : Nat) : (0 : Int) ^ k = 0 ∨ (0 : Int) ^ k = 1 := by
   cases k with
@@ -191,10 +189,10 @@ theorem moment4_nonneg (n : Exps) : 0 ≤ moment4 n := by
     rw [← signs_quad, lsum_map]; rfl
   rw [h]
   simp only [pts, lsum, one_pow', neg_two_pow]
-  have hp0 := neg_one_pow_cases (n 0)
-  have hp1 := neg_one_pow_cases (n 1)
-  have hp2 := neg_one_pow_cases (n 2)
-  have hp3 := neg_one_pow_cases (n 3)
+  have hp0 := LeeYang.neg_one_pow_cases (n 0)
+  have hp1 := LeeYang.neg_one_pow_cases (n 1)
+  have hp2 := LeeYang.neg_one_pow_cases (n 2)
+  have hp3 := LeeYang.neg_one_pow_cases (n 3)
   have hz0 := zero_pow_cases (n 0)
   have hz1 := zero_pow_cases (n 1)
   have hz2 := zero_pow_cases (n 2)
@@ -543,6 +541,6 @@ theorem pinned_terminals (N : Nat) (T : List (Fin 4 × Nat)) (E : List (Nat × N
   have h2 := W_minus_eq N T E hT m
   refine ⟨h1, h2, ?_⟩
   rw [h2]
-  rcases neg_one_pow_cases (count4 T) with h | h <;> rw [h] <;> omega
+  rcases LeeYang.neg_one_pow_cases (count4 T) with h | h <;> rw [h] <;> omega
 
 end FuzzyGriffiths

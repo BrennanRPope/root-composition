@@ -11,7 +11,7 @@
 
   A. `tick_from_zero`: if moving the frame's zero by c moves both entries by c and the next entry by c, the tick sees
      only the step between the entries (built by the operation): next = now ∘ h(step).
-  B. `tick_from_rest`: if, besides, moving the frame's zero of rate (its rest) by c moves the step by c, then
+  B. `NoSharedZero.rezero_is_mult` (round 6's theorem, read on the step): if, besides, moving the frame's zero of rate (its rest) by c moves the step by c, then
      h(step) = step ∘ w with one fixed w: next = now ∘ step ∘ w, the steady clock plus a constant pull.
   C. `dial0_tick`, `dual_tick`: on dial 0 over the integers that is next = 2·now − before + w, and on the pair
      (step, now) it is multiplication by the dual value 1 + ε after a shift by w: the last two entries are one two-part
@@ -26,6 +26,7 @@
      meeting) is a whole-number mix of them, so it is linear, and the cubic isn't built. `magic_step`: at strength 1
      a wave moves exactly one cell per tick.
 -/
+import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 namespace OwnZeroTick
 
 /-! ## A–B. A tick that can't tell where the frame's zero, or its rest, sits -/
@@ -44,13 +45,9 @@ theorem tick_from_zero (assoc : ∀ a b c, op (op a b) c = op a (op b c)) (op_e 
   rw [ey] at hx
   exact hx
 
-/-- If moving the frame's rest by c moves the step by c, the step rule is one fixed multiplication. -/
-theorem tick_from_rest (op_e : ∀ a, op a e = a) (H : X → X) (h : ∀ c s, H (op c s) = op c (H s)) :
-    ∀ s, H s = op s (H e) := by
-  intro s
-  have hs := h s e
-  rw [op_e] at hs
-  exact hs
+-- `tick_from_rest` (if moving the frame's rest by c moves the step by c, the step rule is one fixed multiplication):
+-- same statement as `NoSharedZero.rezero_is_mult`, kept there; round 6's theorem one level up, read on the step
+-- (one proof per fact, Dec 17, 2026).
 end General
 
 /-! ## C. Dial 0: the steady clock, and the dual turn -/

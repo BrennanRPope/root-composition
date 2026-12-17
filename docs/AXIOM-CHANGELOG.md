@@ -15,6 +15,23 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-17 · cited: core result C121 now uses C119's proof for its rest step
+
+- **What changed:** no axiom or core result was added, dropped or reflagged. C121's rest step,
+  `OwnZeroTick.tick_from_rest`, had exactly the same Lean statement as C119's `NoSharedZero.rezero_is_mult`, so its
+  proof was removed and C121 now cites `NoSharedZero.rezero_is_mult` (claims.csv, AXIOMS.md, page
+  4.4.29.32.1.4 and the Reality Check entry). The own-zero tick file imports the no-shared-zero file for it.
+- **Why:** Brennan, Dec 14, 2026: "I don't want to have two different ways to prove the same thing"; Dec 17: "Fix
+  everything" (the new linters' identical-statement warnings), then "Keep pushing on all open threads". This was the
+  last of the 136 flagged groups.
+- **What it fixed:** the identical-statement linter reports no groups; one proof per fact holds across the core library.
+- **What it broke or put at risk:** none known yet. C121 now depends on the file behind C119, which it already leaned on
+  in words ("round 6's theorem again, one level up"). The old name is gone, not aliased.
+- **Pages and claims affected:** C121 (C119 unchanged); AXIOMS.md; page 4.4.29.32.1.4.
+- **Commit:** the commit that adds this entry, on main.
+
+---
+
 ### 2026-12-16 · narrowed in wording: core result C03 holds wherever k can be divided by
 
 - **What changed:** wording only; no axiom or core result was added, dropped or reflagged. C03 (section 2.1, "one
