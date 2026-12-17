@@ -33,3 +33,40 @@
 Not a mathematical lead: every proof was already a log-of-a-product proof. A small practical lead as a
 game-design tool: the dial game is a one-knob synergy model with a closed-form fair credit rule and a
 cube picture of where every point comes from.
+
+## Secrets: bluffing and secret values (Dec 17, 2026)
+
+Brennan, Dec 17: "I was thinking about secret information in game theory", "Can we also look at secret valuation",
+then "Add it". Two pictures; both are known mathematics, and only the ∘ₖ reading is ours.
+
+**Bluffing runs on two dials.** Bets are fractions of the pot. Two called bets f then g grow the pot by
+(1 + 2f)(1 + 2g) = 1 + 2(f ∘₂ g), and the bettor's total outlay is f ∘₂ g (dial 2). The caller defends 1/(1 + f) of
+the time per street, so reaches showdown 1/(1 + f ∘₁ g) of the time (dial 1). The gap between the dials is exactly
+the corner term f·g. The bluff share that leaves the caller indifferent, f/(1 + 2f), is minus the dial-2 inverse of f;
+it tends to 1/2, minus dial 2's wall, so a betting range is never more than half bluffs.
+
+![bluffing on two dials](bluffing_two_dials.png)
+
+**Secret values are one dial.** If the chance a private value is above v is (1 + k·v)^(−α), then k < 0 (α = −1) is the
+uniform law, k = 0 the exponential and k > 0 the Pareto; the information rent is a straight line, so the best reserve
+price is r = 1/(k(α − 1)) (Myerson 1981). Measured with the dial, a rising-price auction forgets the price it has
+passed: P(V > t ∘ₖ u | V > t) = P(V > u), so a bidder still in looks like a fresh one. At k = 0 this is the
+exponential's memorylessness; log(1 + k·V) is exponential, so the whole family is that in the slope view.
+
+![secret values on one dial](secret_values_dial.png)
+
+Checks: `bluffing_two_dials.py` → `bluffing_two_dials_output.txt`, `secret_values_dial.py` →
+`secret_values_dial_output.txt` (exact fractions; each script also draws its figure). Not a lead: both are the slope
+view of known results. Misses kept in the research notes: cheap talk (plain addition), hide-and-seek (the one-time
+pad, see [7.5.5](../7_5_5__information-theory-full/README.md)), truth-telling auctions, revenue equivalence and the
+winner's curse (no dial in any of them).
+
+**Assumptions.** Bets are called fractions of the current pot, one bettor and one caller, standard indifference
+conditions; independent private values from the family above. Checked with exact fractions on a few bet sizes and
+five value laws; not proved in Lean.
+
+**Known vs new.** Known: von Neumann and Morgenstern (1944) on bluffing; Chen and Ankenman, *The Mathematics of Poker*
+(2006), minimum defence and geometric bet sizing; Vickrey (1961) and Myerson (1981) on auctions and reserve prices;
+the generalized Pareto law and its threshold stability (Pickands 1975; Balkema and de Haan 1974); its use as a shape
+knob in auction theory (Cole and Roughgarden 2014). New here only as a picture: two dials in one hand with the corner
+as their gap, and the auction restarting on ∘ₖ.
