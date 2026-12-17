@@ -216,7 +216,8 @@ Deriving the floor from axiom 3's pull is the next step there.
 
 **The picture.** Each box on the left should do one job. Where an older name did several (a bracket), it is now
 listed as its parts. Each result on the right shows how many pieces hold it up; more than one is a sign that the result
-should be split or its pieces derived, not a finished state.
+should be split or its pieces derived, not a finished state. The same count for the math axioms and core results is on
+[AXIOMS.md](AXIOMS.md#one-job-each-what-holds-up-the-math-axioms-and-core-results).
 
 ![Physics axioms and named assumptions on the left, one job each, with brackets where an old bundle was split; lines
 to the five results they hold up, each with its count](physics-without-tuning/one_job_each.png)

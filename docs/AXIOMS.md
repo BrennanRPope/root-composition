@@ -413,6 +413,63 @@ A core result since Dec 3, 20:40 (Brennan: "That feels like something we need to
 
 The full list, with every theorem, is [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](../lean-library/THEOREMS.md).
 
+## One job each: what holds up the math axioms and core results
+
+> Brennan, Dec 17, 2026: "Just like with the math side of things, I'd like to make sure the axioms are single
+> responsibility, simple, and composable", then "I think if there are multiple assumptions holding up one axiom, that
+> is a code smell", and "Math axioms should get the same count I think."
+
+**The picture.** Each box on the left should do one job, and each math core result on the right shows how many
+assumptions hold it up. Axiom 1's three parts hold up all five, as one chain whose links are easy to see, which his
+axiom rule allows. Green boxes are not assumptions: witnesses an existence proof writes out, or an input a theorem takes
+("for any map φ that..."). Orange boxes are facts cited or checked, not yet derived from the finite work. The two grey
+lines are dashed because the claims table lists them under number systems while the Lean proof doesn't use them. The
+same audit for the physics axioms (2b, 2c, 6, 7b, 7c) and their named assumptions is on
+[PHYSICS-WITHOUT-TUNING.md](PHYSICS-WITHOUT-TUNING.md#one-job-each-every-physics-axiom-and-named-assumption);
+axioms 3 and 7a are counted in neither table yet.
+
+![Math axioms and pieces on the left, one job each, with lines to the five math core results they hold up, each with
+its count; dashed grey lines for pieces the claims table lists under number systems but the proof doesn't use](axioms/one_job_each_math.png)
+
+**The pieces.**
+
+| Piece | Kind | One job? | What it could become, and what that would take |
+|---|---|---|---|
+| 1a collections | axiom | yes | Every later "finitely many" is this axiom at work. |
+| 1b combining | axiom | yes, but it shares a job with 1c | 1b names the one-from-each pick, and 1c then has to qualify it ("k = 0 is no pairing at all"), a careful clause, which is his sign to split. It could become *1b, side picks: a combined pick takes one from the first or one from the second* (giving a + b) and *1c, pair picks: a pick may also take one from each, in one of k kinds* (giving k·a·b). Each part would then give one term of a + b + k·ab, and k = 0 would need no clause. The Lean count already works this way (`TheseK`: two side constructors and one tagged pair). Proposed below, not made. |
+| 1c kinds of pairing | axiom | yes | As above. |
+| 2a points and neighbours | axiom | yes, with one repeated word | "Finitely many" repeats 1a. It could become *points are linked to some others, their neighbours*, finite because the points are a collection (1a). Proposed below, not made. |
+| the join's four maps (2.3) | witnesses | not an assumption | Four 4×4 maps on fractions written out to show the systems sit inside one home. An existence proof writes its witnesses by hand; they are built from fractions, so from axiom 1. |
+| a map that keeps products (2.5) | theorem input | not an assumption | The Fourier theorems hold "for any φ with φ(x·y) = φ(x)·φ(y)", so nothing about the world is assumed. |
+| Mathlib's finite sets (2.4) | library | yes | Two corollaries (unions inside a universe, every union at its overlap dial) are proved in the Mathlib build. They are finite counts, so they could be redone in core Lean on lists and in Root Composition Language, one proof per fact. |
+| Mathlib's measures (2.4) | library, continuous numbers | yes | One corollary (measured infinite sets) rests on measure theory. It reads as a limit of the finite unions, and stays a limit. |
+| real integrals and complex powers (2.5) | checked numerically | no, two | The integral form of the transform and the wave m^(iω/k). Both are limits of the weighted-point form, which is proved; they stay checked limits. |
+| a full cycle for every prime (2.5) | cited (primitive roots) | yes | Lean checks p = 7 and 13. The general fact could come from whole-number work: a degree-d rule has at most d roots mod p, plus counting how often each cycle length occurs. That would make the mod-p cycle derived for every prime at once. |
+
+**The results and what holds them up.**
+
+| Result | Under it | What a split or derivation would take |
+|---|---|---|
+| 2.1 the lift (C01, C02) | 3: axioms 1a, 1b, 1c | Nothing to cut: the count *is* the chain. With the 1b/1c rewording, 1b alone gives dial 0 (adding) and 1c adds the cross term. |
+| 2.2 lines y = mx + b (C05, C06) | 3: the same chain | Nothing to cut: the line is a reading of an element, not an assumption. The order-free theorems below it (C88, C96) are if-then statements, so their conditions are inputs, not assumptions. |
+| 2.3 number systems (C115) | 3 assumed (axioms 1a to 1c, through `plane_lift`); the claims table lists 8 | The table also lists flagged axiom 6, the "hand-written join" and three physics results (speeds C10, jets C33, the light wall C114). The Lean file uses none of them: they are where the systems get *used*, and the join's maps are witnesses. Axiom 6 enters only when one slice is *read* as a cell's mass turn, which is physics. So the math result could be labelled derived, with "partly derived" kept for that reading only. Needs his yes, since it changes a core result's label. |
+| 2.4 sets (C117, C118) | 3: the same chain (C117 compares dial 1 with dial 0, so it uses 1c) | The heading needs nothing more. Its Mathlib corollaries add the library (above); moving the two finite ones into core Lean would bring them to 3 as well. |
+| 2.5 Fourier (C109) | 3 plus one theorem input for the proved form; the integral form and the mod-p cycle add three cited or checked pieces | Primitive roots from whole-number work would remove one piece. The integral form stays a checked limit. |
+
+So the math side is in better shape than the physics side: every heading stands on axiom 1's one chain, and what sits
+above three is either a library (Mathlib), a limit to continuous numbers, or a record that lists more than the proof
+uses. The work that would cut the most is the number-systems relabel (8 listed to 3), then moving the finite Mathlib
+corollaries into core Lean, then primitive roots.
+
+**Proposed axiom rewordings, for Brennan's yes (not made).** Neither changes what follows from the axioms; each takes a
+repeated or qualified word out.
+
+1. **Axiom 1b and 1c, one term each.** 1b: *a combined pick takes one from the first collection or one from the
+   second.* 1c: *a combined pick may also take one from each, in one of k kinds.* Together they still count
+   a + b + k·a·b with no repeats, and 1b alone is plain adding.
+2. **Axiom 2a without "finitely many".** *Each point is linked to some others, its neighbours.* Finiteness comes from
+   1a, since the points are a collection.
+
 ## 3. Merged into section 2
 
 Until Dec 4, 2026 this section listed the core results checked only numerically. They now sit in section 2's story,
