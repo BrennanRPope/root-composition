@@ -1524,6 +1524,14 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSi
 FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.unit_mul_within	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.unit_pow_between	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.yield_close_antiderivative_of_reciprocal	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.expSum_sub_neg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.expTerm_sub_neg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.oddCoeff_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.odd_part_cross_le	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.sinh_cross_le	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.sinh_holds	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.sinh_over_argument_monotone	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.yield_power_sum_monotone_in_argument_for_nonnegative_coefficients	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct	Moves.Limits.SeriesProduct.altSum_eq_rsum	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct	Moves.Limits.SeriesProduct.corner_bound	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_4__SeriesProduct	Moves.Limits.SeriesProduct.corner_le_tail	propext, Classical.choice, Quot.sound

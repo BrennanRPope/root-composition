@@ -1,0 +1,5 @@
+y*odd(x) <= x*odd(y) on 13x13 fraction grid, partial sums 1,2,5,9,14 terms: failures 0
+z=0.5  sinh(z)/z = 1.042190611  partial odd sum/(2z) at 20 terms = 1.042190611
+z=1  sinh(z)/z = 1.175201194  partial odd sum/(2z) at 20 terms = 1.175201194
+z=2  sinh(z)/z = 1.813430204  partial odd sum/(2z) at 20 terms = 1.813430204
+z=3  sinh(z)/z = 3.339291642  partial odd sum/(2z) at 20 terms = 3.339291642

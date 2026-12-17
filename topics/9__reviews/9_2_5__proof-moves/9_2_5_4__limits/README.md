@@ -136,6 +136,9 @@ the facts about e are stated about the number itself.
   yield close antiderivative of reciprocal; the quarter circle walked by the half-angle slope gives the sine power areas as
   fraction curve areas, with I₀ = π/2, I₁ = 1 and the reduction. Kept beside the Gamma route as the source of its move
   (Brennan: "Let's keep them both as progenitors of their rules").
+- **sinh(z)/z rises, done Dec 17, 2026** on [9.2.5.4.46](9_2_5_4_46__sinh-over-argument/README.md): candidate move
+  yield power sum monotone in argument for nonnegative coefficients; y · sinh x ≤ x · sinh y for 0 ≤ x ≤ y, with sinh a
+  bracket of fractions (rung 5 of the Lee–Yang bound ladder).
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions
