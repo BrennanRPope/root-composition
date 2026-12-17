@@ -11,6 +11,44 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 16, 2026
 
+### Patterns among unlike things ("metaphorical analysis")
+
+- *His words (Dec 16, 2026, evening, in the math channel):* a possible new branch of maths, finding patterns among
+  dissimilar concepts to find underlying truths; "Look deeper into it"; "I'm not sure if property theory or
+  metaphorical analysis are the right terms, but you see what I mean"; "they kind of go hand in hand"; "Views and
+  shapes".
+- *Context:* the same evening the shape-dial survey's Cayley–Dickson parallel was cut to one line marked "an analogy
+  only": the numbers 1, 2, 4, 8 lined up with the composition counts, but composing two levels never gives the next
+  doubling ([2.2.5](../topics/2__shapes/2_2_5__shape-dial-survey/README.md)). *(guess)* That raised the question of
+  how to tell a real likeness from a coincidence, which his cross-field naming rule for moves already leans on.
+- *Tried:* a survey of prior art and a test: an analogy is real to the extent that a map between the two sides commutes
+  with the composition step. The dial shows four of the five grades on its own: the slope view a ↦ 1 + k·a is the same
+  thing as multiplication when k can be divided by, a faithful corner (the odd numbers) for k = 2 on whole numbers, and
+  a collapse at k = 0; Cayley–Dickson is likeness only ([ANALOGY-GRADES.md](ANALOGY-GRADES.md)).
+- *How it came out:* the test works as a writing rule for the repo. Most of the ground is taken: what looked open is a
+  standard number for how much carries over along a partial map, not tried here.
+- *Known:* yes. Functors and homomorphisms (category theory); Weil's 1940 "Rosetta stone" letter and the Langlands
+  programme; Banach's "analogies between analogies" (via Ulam); Pólya (1954); Gentner's structure mapping (1983);
+  Lakoff and Núñez (2000).
+
+### An element defined only by its properties ("property theory")
+
+- *His words (Dec 16, 2026, evening, in the math channel):* "Another thing I wanted to look at was property theory";
+  "Sort of like the opposite of set theory"; "Where an element of the set is only defined by its properties"; "It's a
+  lot like pattern matching in c#"; on structural typing, matching by the shape of properties rather than the declared
+  name: "Yes that idea!"
+- *Context:* *(guess)* he is a software architect, and the Root Composition Language had just gained fields (a field
+  is a property an object carries) beside its moves.
+- *Tried:* a survey. It is not the opposite of set theory but its mirror: a set of things and the set of properties
+  they share fix each other (a Galois connection), and the useful objects are where both agree. The repo's rule that
+  a number system comes in only if it groups is one column of such a things-by-properties table.
+- *How it came out:* known ground, with one use proposed and not built: a field-completeness check for the language
+  (two objects that agree on every field must not be told apart by any move), finite and real-free
+  ([ANALOGY-GRADES.md](ANALOGY-GRADES.md)).
+- *Known:* yes. Leibniz's identity of indiscernibles and bundle theory; property theories (Bealer 1982, Turner 1987);
+  formal concept analysis (Wille 1982); the Yoneda lemma; structural typing and record subtyping (Cardelli 1984, Wand
+  1987).
+
 ### Slice it apart, act, and put it back together
 
 - *His words (call, Dec 16, 2026, relayed from his main chat):* "decompose into higher dimensions into lower dimensions
