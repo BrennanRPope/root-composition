@@ -154,6 +154,8 @@ the facts about e are stated about the number itself.
   a curve held within K·t^(λ+N−1)·e^(−xt) of its first N power terms has its area out to infinity held within
   K·x^(−(λ+N))·Γ(λ+N) of their Γ sum, for every x above 0 (candidate **yield area to infinity within dominating
   area to infinity**; rung 7).
+- **The far end's sum, done Dec 17, 2026** on [9.2.5.4.52](9_2_5_4_52__exp-tail/README.md): the area under e^(−t)
+  from X out to infinity is e^(−X), for every fraction X ≥ 0 (settings only; the far ends' sums of rung 7).
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.
 
 ## Assumptions

@@ -1734,6 +1734,11 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_51__WatsonError	Moves.Limits.WatsonError.w
 FusedAlgebra.Foundations.Lean_9_2_5_4_51__WatsonError	Moves.Limits.WatsonError.within_scale	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_51__WatsonError	Moves.Limits.WatsonError.within_symm	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_51__WatsonError	Moves.Limits.WatsonError.yield_area_to_infinity_within_dominating_area_to_infinity	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail	Moves.Limits.ExpTail.area_under_exp_neg_from_point_to_infinity	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail	Moves.Limits.ExpTail.area_under_exp_neg_on_piece	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail	Moves.Limits.ExpTail.expNegAntiderivative_piece_ends_hold	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail	Moves.Limits.ExpTail.le_end	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail	Moves.Limits.ExpTail.tailArea_near	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin	Moves.Limits.Trig.altSum_holds	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin	Moves.Limits.Trig.altSum_succ	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin	Moves.Limits.Trig.corners_bound	propext, Classical.choice, Quot.sound

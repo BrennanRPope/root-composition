@@ -1,0 +1,7 @@
+X = 1: e^(-X) = 0.367879
+j =  0: area to X + j = 0.000000, gap = 3.679e-01, bound = 2.000e+00
+j =  1: area to X + j = 0.232544, gap = 1.353e-01, bound = 1.000e+00
+j =  5: area to X + j = 0.365401, gap = 2.479e-03, bound = 3.333e-01
+j = 10: area to X + j = 0.367863, gap = 1.670e-05, bound = 1.818e-01
+j = 40: area to X + j = 0.367879, gap = 1.563e-18, bound = 4.878e-02
+all gaps under their bounds: True
