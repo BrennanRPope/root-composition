@@ -42,7 +42,7 @@ theorem plane_lift (α β x y : R) :
     let N := x + y + (α + β) * x * y
     let D := 1 - (α * β) * x * y
     (D + α * N) * ((1 + β * x) * (1 + β * y)) = ((1 + α * x) * (1 + α * y)) * (D + β * N) := by
-  intro N D; grind
+  intro N D; dsimp only [N, D]; constructive_ring
 
 /-- Three steps on the plane, numerator: corners weighted by the Lucas numbers
     U₁ = 1, U₂ = k, U₃ = k² − d. (The two-step law is N/D; one more step with z
@@ -51,14 +51,14 @@ theorem plane_chain3_num (k d x y z : R) :
     let N := x + y + k * x * y
     let D := 1 - d * x * y
     N + D * z + k * N * z = (x + y + z) + k * (x*y + x*z + y*z) + (k * k - d) * (x*y*z) := by
-  intro N D; grind
+  intro N D; dsimp only [N, D]; constructive_ring
 
 /-- Three steps on the plane, denominator: 1 − d·(U₁·e₂ + U₂·e₃). -/
 theorem plane_chain3_den (k d x y z : R) :
     let N := x + y + k * x * y
     let D := 1 - d * x * y
     D - d * N * z = 1 - d * ((x*y + x*z + y*z) + k * (x*y*z)) := by
-  intro N D; grind
+  intro N D; dsimp only [N, D]; constructive_ring
 
 /-- The tangent of a sum of three angles, (k, d) = (0, 1): odd corners with
     alternating signs over even corners. -/
@@ -66,14 +66,14 @@ theorem tangent3 (x y z : R) :
     let N := x + y
     let D := 1 - x * y
     (N + D * z) = (x + y + z) - x*y*z ∧ (D - N * z) = 1 - (x*y + x*z + y*z) := by
-  intro N D; constructor <;> grind
+  intro N D; dsimp only [N, D]; constructor <;> constructive_ring
 
 /-- Relativistic velocity addition, (k, d) = (0, −1): odd corners over even corners. -/
 theorem velocity3 (x y z : R) :
     let N := x + y
     let D := 1 + x * y
     (N + D * z) = (x + y + z) + x*y*z ∧ (D + N * z) = 1 + (x*y + x*z + y*z) := by
-  intro N D; constructor <;> grind
+  intro N D; dsimp only [N, D]; constructor <;> constructive_ring
 
 end Comm
 
@@ -87,7 +87,12 @@ def ncirc (k a b : R) : R := a + b + k * a * b
     factors in chain order. -/
 theorem nchain3_corners (k a b c : R) :
     ncirc k (ncirc k a b) c = (a + b + c) + k * (a * b + a * c + b * c) + k * k * (a * b * c) := by
-  unfold ncirc; grind
+  unfold ncirc
+  -- Order matters here, so the steps are written out: distribute, then move c past the rank-2 corner a·b.
+  simp only [Lean.Grind.Semiring.left_distrib, Lean.Grind.Semiring.right_distrib, Lean.Grind.Semiring.mul_assoc,
+    Lean.Grind.Semiring.add_assoc]
+  rw [← Lean.Grind.Semiring.add_assoc (k * (a * b)) c, Lean.Grind.Semiring.add_comm (k * (a * b)) c,
+    Lean.Grind.Semiring.add_assoc c]
 
 /-- Rota and Hall in one line: if no chain is longer than 2 steps (η³ = 0, as for the
     strict zeta function of a poset of rank 2), the way back of η under the circle
@@ -96,8 +101,15 @@ theorem nchain3_corners (k a b c : R) :
 theorem way_back_of_strict_zeta (η : R) (h : η * η * η = 0) :
     ncirc 1 η (-η + η * η) = 0 := by
   unfold ncirc
-  -- grind is given the identity with η generalised, since the hypothesis h distracts it
-  have e : ∀ x : R, x + (-x + x * x) + 1 * x * (-x + x * x) = x * x * x := by intro x; grind
+  -- The identity with η generalised: x − x cancels, then x·x + x·(−x) = x·(x − x) = 0.
+  have e : ∀ x : R, x + (-x + x * x) + 1 * x * (-x + x * x) = x * x * x := by
+    intro x
+    simp only [Lean.Grind.Semiring.one_mul, Lean.Grind.Semiring.left_distrib, Lean.Grind.Semiring.mul_assoc,
+      ← Lean.Grind.Semiring.add_assoc]
+    rw [Lean.Grind.Semiring.add_comm x (-x), Lean.Grind.Ring.neg_add_cancel, Lean.Grind.Semiring.add_comm 0,
+      Lean.Grind.Semiring.add_zero, ← Lean.Grind.Semiring.left_distrib, Lean.Grind.Semiring.add_comm x (-x),
+      Lean.Grind.Ring.neg_add_cancel, Lean.Grind.Semiring.mul_zero, Lean.Grind.Semiring.add_comm 0,
+      Lean.Grind.Semiring.add_zero]
   rw [e, h]
 
 end NonComm

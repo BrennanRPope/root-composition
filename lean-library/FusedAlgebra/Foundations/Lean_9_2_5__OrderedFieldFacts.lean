@@ -327,6 +327,18 @@ theorem eq_of_mul_eq_one {x y a : α} (hx : x * a = 1) (hy : y * a = 1) : x = y 
 theorem inv_one : (1 : α)⁻¹ = 1 := by
   rw [← mul_one ((1 : α)⁻¹)]; exact inv_mul_cancel 1 (fun e => Field.zero_ne_one e.symm)
 
+/-- Clearing a denominator: if a·c = b with c ≠ 0, then a = b / c. -/
+theorem eq_div_of_mul_eq {a b c : α} (hc : c ≠ 0) (h : a * c = b) : a = b / c := by
+  rw [div_def, ← h, mul_assoc, mul_inv_cancel c hc, mul_one]
+
+/-- Clearing a denominator: if a = c·b with b ≠ 0, then a / b = c. -/
+theorem div_eq_of_eq_mul {a b c : α} (hb : b ≠ 0) (h : a = c * b) : a / b = c := by
+  rw [h, div_def, mul_assoc, mul_inv_cancel b hb, mul_one]
+
+/-- A nonzero number times its reciprocal is one: a·(1/a) = 1. -/
+theorem mul_one_div_cancel {a : α} (h : a ≠ 0) : a * (1 / a) = 1 := by
+  rw [div_def, one_mul, mul_inv_cancel a h]
+
 variable [DecidableEq α]
 
 theorem inv_inv (a : α) : a⁻¹⁻¹ = a :=

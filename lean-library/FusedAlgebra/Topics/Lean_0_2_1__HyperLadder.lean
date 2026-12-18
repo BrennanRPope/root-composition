@@ -340,19 +340,27 @@ theorem tet_two_mod42 : ∀ z, hyp 4 2 (z + 3) % 42 = 16
   | z + 1 => by
     have ih := tet_two_mod42 z
     show hyp 3 2 (hyp 4 2 (z + 3)) % 42 = 16
-    rw [hyp_pow]; exact two_pow_mod42' _ (by omega)
+    rw [hyp_pow]; exact two_pow_mod42' _ (by rw [← Nat.mod_mod_of_dvd _ (by decide : 6 ∣ 42), ih])
 
 /-- On every rung from 4 up, H_n(2, y) leaves 16 on division by 42 once y ≥ 3. -/
-theorem hyp_two_mod42 : ∀ m z, hyp (m + 4) 2 (z + 3) % 42 = 16
-  | 0, z => tet_two_mod42 z
-  | m + 1, 0 => by
-    show hyp (m + 4) 2 (hyp (m + 5) 2 2) % 42 = 16
-    rw [hyp_two_two (m + 4)]; exact hyp_two_mod42 m 1
-  | m + 1, z + 1 => by
-    have ihz : hyp (m + 5) 2 (z + 3) % 42 = 16 := hyp_two_mod42 (m + 1) z
-    show hyp (m + 4) 2 (hyp (m + 5) 2 (z + 3)) % 42 = 16
-    obtain ⟨w, hw⟩ : ∃ w, hyp (m + 5) 2 (z + 3) = w + 3 := ⟨hyp (m + 5) 2 (z + 3) - 3, by constructive_linarith⟩
-    rw [hw]; exact hyp_two_mod42 m w
+theorem hyp_two_mod42 : ∀ m z, hyp (m + 4) 2 (z + 3) % 42 = 16 := by
+  intro m
+  induction m with
+  | zero => exact tet_two_mod42
+  | succ m ih =>
+    intro z
+    induction z with
+    | zero =>
+      show hyp (m + 4) 2 (hyp (m + 5) 2 2) % 42 = 16
+      rw [hyp_two_two (m + 4)]; exact ih 1
+    | succ z ihz =>
+      have ihz' : hyp (m + 5) 2 (z + 3) % 42 = 16 := ihz
+      have h16 := Nat.mod_le (hyp (m + 5) 2 (z + 3)) 42
+      rw [ihz'] at h16
+      show hyp (m + 4) 2 (hyp (m + 5) 2 (z + 3)) % 42 = 16
+      obtain ⟨w, hw⟩ : ∃ w, hyp (m + 5) 2 (z + 3) = w + 3 :=
+        ⟨hyp (m + 5) 2 (z + 3) - 3, (Nat.sub_add_cancel (Nat.le_trans (by decide : 3 ≤ 16) h16)).symm⟩
+      rw [hw]; exact ih w
 
 /-- A base that leaves 1 mod 3 keeps leaving 1 mod 3 on every rung from 3 up. -/
 theorem hyp_mod3 : ∀ m x y, x % 3 = 1 → hyp (m + 3) x y % 3 = 1
@@ -369,27 +377,35 @@ theorem pow_mod7_cycle (x : Nat) (h3 : x ^ 3 % 7 = 1) : ∀ q, x ^ (3 * q + 1) %
       pow_mod7_cycle x h3 q, h3, Nat.mul_one, Nat.mod_mod]
 
 /-- A base x with x ≡ 1 (mod 3) and x³ ≡ 1 (mod 7) passes its remainder mod 7 up every rung from 4. -/
-theorem hyp_mod7 : ∀ m x y, x % 3 = 1 → x ^ 3 % 7 = 1 → hyp (m + 4) x (y + 1) % 7 = x % 7
-  | 0, x, y, hx, h3 => by
+theorem hyp_mod7 : ∀ m x y, x % 3 = 1 → x ^ 3 % 7 = 1 → hyp (m + 4) x (y + 1) % 7 = x % 7 := by
+  intro m
+  induction m with
+  | zero =>
+    intro x y hx h3
     show hyp 3 x (hyp 4 x y) % 7 = x % 7
     rw [hyp_pow]
     have ht : hyp 4 x y % 3 = 1 := hyp_mod3 1 x y hx
-    obtain ⟨q, hq⟩ : ∃ q, hyp 4 x y = 3 * q + 1 := ⟨hyp 4 x y / 3, by constructive_linarith⟩
+    obtain ⟨q, hq⟩ : ∃ q, hyp 4 x y = 3 * q + 1 := ⟨hyp 4 x y / 3, (Nat.div_add_mod _ 3).symm.trans (by rw [ht])⟩
     rw [hq]; exact pow_mod7_cycle x h3 q
-  | m + 1, x, 0, _, _ => by
-    show hyp (m + 4) x (hyp (m + 5) x 0) % 7 = x % 7
-    rw [show hyp (m + 5) x 0 = 1 from rfl, hyp_one (m + 2) x]
-  | m + 1, x, y + 1, hx, h3 => by
-    have ihy := hyp_mod7 (m + 1) x y hx h3
+  | succ m ih =>
+    intro x y hx h3
     have hx0 : x % 7 ≠ 0 := by
       intro h0; rw [Nat.pow_mod, h0] at h3; exact absurd h3 (by decide)
-    show hyp (m + 4) x (hyp (m + 5) x (y + 1)) % 7 = x % 7
-    obtain ⟨w, hw⟩ : ∃ w, hyp (m + 5) x (y + 1) = w + 1 :=
-      ⟨hyp (m + 5) x (y + 1) - 1, by
-        have : hyp (m + 1 + 4) x (y + 1) % 7 = x % 7 := ihy
-        have : hyp (m + 5) x (y + 1) ≠ 0 := by intro hz; simp_all
-        omega⟩
-    rw [hw]; exact hyp_mod7 m x w hx h3
+    induction y with
+    | zero =>
+      show hyp (m + 4) x (hyp (m + 5) x 0) % 7 = x % 7
+      rw [show hyp (m + 5) x 0 = 1 from rfl, hyp_one (m + 2) x]
+    | succ y ihy =>
+      show hyp (m + 4) x (hyp (m + 5) x (y + 1)) % 7 = x % 7
+      obtain ⟨w, hw⟩ : ∃ w, hyp (m + 5) x (y + 1) = w + 1 :=
+        ⟨hyp (m + 5) x (y + 1) - 1, by
+          have hne : hyp (m + 5) x (y + 1) ≠ 0 := by
+            intro hz
+            have h1 : hyp (m + 5) x (y + 1) % 7 = x % 7 := ihy
+            rw [hz, Nat.zero_mod] at h1
+            exact hx0 h1.symm
+          exact (Nat.sub_add_cancel (Nat.pos_of_ne_zero hne)).symm⟩
+      rw [hw]; exact ih x w hx h3
 
 theorem hyp_pos : ∀ m x y, 1 ≤ x → 1 ≤ hyp (m + 3) x y
   | 0, x, y, hx => by rw [hyp_pow]; exact Nat.pow_pos hx
@@ -407,18 +423,20 @@ theorem hyp_right_dist_fails (m : Nat) :
     rw [hyp_one (m + 3) x]
   rw [hd, hd, hd, hyp_two_two (m + 3)] at h
   have hP : hyp (m + 4) 2 3 % 42 = 16 := hyp_two_mod42 m 0
-  obtain ⟨p, hp⟩ : ∃ p, hyp (m + 4) 2 3 = p + 1 := ⟨hyp (m + 4) 2 3 - 1, by constructive_linarith⟩
+  obtain ⟨p, hp⟩ : ∃ p, hyp (m + 4) 2 3 = p + 1 :=
+    ⟨hyp (m + 4) 2 3 - 1, (Nat.sub_add_cancel (Nat.le_trans (by decide : 1 ≤ 16) (hP ▸ Nat.mod_le _ 42))).symm⟩
   have hQ : 1 ≤ hyp (m + 4) 3 3 := hyp_pos (m + 1) 3 3 (by decide)
-  obtain ⟨q, hq⟩ : ∃ q, hyp (m + 4) 3 3 = q + 1 := ⟨hyp (m + 4) 3 3 - 1, by constructive_linarith⟩
-  have hP3 : hyp (m + 4) 2 3 % 3 = 1 := by omega
+  obtain ⟨q, hq⟩ : ∃ q, hyp (m + 4) 3 3 = q + 1 := ⟨hyp (m + 4) 3 3 - 1, (Nat.sub_add_cancel hQ).symm⟩
+  have hP3 : hyp (m + 4) 2 3 % 3 = 1 := by rw [← Nat.mod_mod_of_dvd _ (by decide : 3 ∣ 42), hP]
+  have hP2 : hyp (m + 4) 2 3 % 7 = 2 := by rw [← Nat.mod_mod_of_dvd _ (by decide : 7 ∣ 42), hP]
   have hP7 : hyp (m + 4) 2 3 ^ 3 % 7 = 1 := by
-    rw [Nat.pow_mod, show hyp (m + 4) 2 3 % 7 = 2 by omega]
+    rw [Nat.pow_mod, hP2]
   have L := hyp_mod7 m _ p hP3 hP7
   rw [← hp] at L
   have R := hyp_mod7 m 4 q (by decide) (by decide)
   rw [← hq] at R
-  rw [h] at L
-  omega
+  rw [h, R, hP2] at L
+  exact absurd L (by decide)
 
 /-- The same, read on the fused ladder: rung n + 1 over rung n, right side, fails at 1, 2, 1 for n ≥ 4. -/
 theorem lad_right_dist_fails_high (m : Nat) :
@@ -437,9 +455,9 @@ theorem lad_right_dist_iff (n : Nat) :
   constructor
   · intro h
     match n with
-    | 0 => constructive_linarith
-    | 1 => constructive_linarith
-    | 2 => constructive_linarith
+    | 0 => decide
+    | 1 => decide
+    | 2 => decide
     | 3 => exact absurd h lad_right_dist_three_fails
     | m + 4 => exact absurd (h 1 2 1) (lad_right_dist_fails_high m)
   · exact lad_right_dist_le_two n
@@ -452,7 +470,7 @@ def transport {β : Type} (f : Nat → β) (g : β → Nat) (op : β → β → 
 
 /-- Every rung is the ordinary hyperoperation transported by x ↦ x + 1 and back. -/
 theorem lad_eq_transport (n : Nat) : lad n = transport (· + 1) (· - 1) (hyp n) := by
-  funext a b; show lad n a b = hyp n (a + 1) (b + 1) - 1; have := lad_lift n a b; omega
+  funext a b; show lad n a b = hyp n (a + 1) (b + 1) - 1; rw [← lad_lift n a b, Nat.add_sub_cancel]
 
 /-- Transport keeps commutativity, whatever the maps. -/
 theorem transport_comm {β : Type} (f : Nat → β) (g : β → Nat) (op : β → β → β)
@@ -473,7 +491,7 @@ theorem not_transport_of_comm (n : Nat) (hn : n = 0 ∨ 3 ≤ n) {β : Type} (f 
     lad n ≠ transport f g op := by
   intro heq
   have hc : IsComm (lad n) := by rw [heq]; exact transport_comm f g op h
-  rcases (lad_comm_iff n).1 hc with h1 | h2 <;> omega
+  rcases (lad_comm_iff n).1 hc with h1 | h1 <;> subst h1 <;> rcases hn with h | h <;> exact absurd h (by decide)
 
 /-! ## Part B. The height ladder, for any flow -/
 
@@ -601,33 +619,48 @@ def saddK (k a b : K) : K := a + b + 1 / k
 
 /-- Its lift: 1 + k(a ⊕ₖ b) = (1 + ka) + (1 + kb). -/
 theorem saddK_lift (k a b : K) (hk : k ≠ 0) : 1 + k * saddK k a b = (1 + k * a) + (1 + k * b) := by
-  unfold saddK; grind
+  unfold saddK
+  calc 1 + k * (a + b + 1 / k) = 1 + k * a + k * b + k * (1 / k) := by constructive_ring
+    _ = (1 + k * a) + (1 + k * b) := by rw [OrderedFieldFacts.mul_one_div_cancel hk]; constructive_ring
 
 /-- Rung 1 at dial k is rung 1 rescaled: k(a ⊕ₖ b) = (ka) + (kb) + 1. -/
 theorem saddK_scale (k a b : K) (hk : k ≠ 0) : k * saddK k a b = k * a + k * b + 1 := by
-  unfold saddK; grind
+  unfold saddK
+  calc k * (a + b + 1 / k) = k * a + k * b + k * (1 / k) := by constructive_ring
+    _ = k * a + k * b + 1 := by rw [OrderedFieldFacts.mul_one_div_cancel hk]
 
 /-- Rung 3 at dial k, at the whole-number lift 1 + kb = m: ((1 + ka)^m − 1)/k. -/
 def fexpK (k a : K) (m : Nat) : K := ((1 + k * a) ^ m - 1) / k
 
 theorem fexpK_lift (k a : K) (m : Nat) (hk : k ≠ 0) : 1 + k * fexpK k a m = (1 + k * a) ^ m := by
-  unfold fexpK; grind
+  unfold fexpK
+  rw [OrderedFieldFacts.mul_comm k (((1 + k * a) ^ m - 1) / k), OrderedFieldFacts.div_mul_cancel hk]
+  constructive_ring
 
 /-- Rung 3 is rung 2 iterated, at every dial k ≠ 0. -/
 theorem fexpK_succ (k a : K) (m : Nat) (hk : k ≠ 0) :
     fexpK k a (m + 1) = circK k a (fexpK k a m) := by
-  unfold fexpK circK; rw [Lean.Grind.Semiring.pow_succ]; grind
+  have hs : k * fexpK k a m = (1 + k * a) ^ m - 1 := by
+    unfold fexpK; rw [OrderedFieldFacts.mul_comm k, OrderedFieldFacts.div_mul_cancel hk]
+  unfold circK
+  show ((1 + k * a) ^ (m + 1) - 1) / k = _
+  apply OrderedFieldFacts.div_eq_of_eq_mul hk
+  rw [Lean.Grind.Semiring.pow_succ]
+  calc (1 + k * a) ^ m * (1 + k * a) - 1 = a * k + ((1 + k * a) ^ m - 1) + k * a * ((1 + k * a) ^ m - 1) := by
+        constructive_ring
+    _ = a * k + k * fexpK k a m + k * a * (k * fexpK k a m) := by rw [hs]
+    _ = (a + fexpK k a m + k * a * fexpK k a m) * k := by constructive_ring
 
 /-- Rung 3 at dial k is the k = 1 rung rescaled. -/
 theorem fexpK_scale (k a : K) (m : Nat) (hk : k ≠ 0) :
     k * fexpK k a m = (1 + k * a) ^ m - 1 := by
-  unfold fexpK; grind
+  unfold fexpK; rw [OrderedFieldFacts.mul_comm k, OrderedFieldFacts.div_mul_cancel hk]
 
 /-- At k = 0 the lift 1 + kx sends everything to 1, so nothing can be transported along it. -/
 theorem lift_zero_not_injective : ¬ ∀ x y : K, (1 + 0 * x = 1 + 0 * y → x = y) := by
   intro h
   have := h 0 1 (by constructive_ring)
-  exact (show (0 : K) ≠ 1 by grind) this
+  exact Field.zero_ne_one (α := K) this
 
 end Dial
 

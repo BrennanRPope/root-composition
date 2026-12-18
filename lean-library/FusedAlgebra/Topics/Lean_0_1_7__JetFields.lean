@@ -54,6 +54,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 
 namespace CircleOp.JetFields
 
@@ -110,11 +111,11 @@ def twoPt (k : R) (x : WDual R) : R × R := (x.re, x.re + k * x.du)
 theorem twoPt_mul (k : R) (x y : WDual R) :
     twoPt k (wmul k x y) = ((twoPt k x).1 * (twoPt k y).1, (twoPt k x).2 * (twoPt k y).2) := by
   obtain ⟨a, b⟩ := x; obtain ⟨c, d⟩ := y
-  simp only [twoPt, wmul, Prod.mk.injEq]; constructor <;> grind
+  simp only [twoPt, wmul, Prod.mk.injEq]; constructor <;> first | trivial | constructive_ring
 
 /-- At weight 0 the two points coincide: the secant has become the tangent. -/
 theorem twoPt_weight_zero (x : WDual R) : twoPt 0 x = (x.re, x.re) := by
-  simp only [twoPt, Prod.mk.injEq]; constructor <;> grind
+  simp only [twoPt, Prod.mk.injEq]; constructor <;> first | trivial | constructive_ring
 
 /-- **Discrete Leibniz with the corner.** If f(x+h) = f₀ + h·f' and
     g(x+h) = g₀ + h·g', then (fg)(x+h) = f₀g₀ + h·(the ε-part of the product in
@@ -139,13 +140,13 @@ theorem twoPt_ofTwoPt (k : K) (hk : k ≠ 0) (p : K × K) : twoPt k (ofTwoPt k p
   obtain ⟨a, b⟩ := p
   simp only [twoPt, ofTwoPt, Prod.mk.injEq]
   refine ⟨trivial, ?_⟩
-  grind
+  rw [OrderedFieldFacts.mul_comm k, OrderedFieldFacts.div_mul_cancel hk]; constructive_ring
 
 theorem ofTwoPt_twoPt (k : K) (hk : k ≠ 0) (x : WDual K) : ofTwoPt k (twoPt k x) = x := by
   obtain ⟨a, b⟩ := x
   simp only [twoPt, ofTwoPt, WDual.mk.injEq]
   refine ⟨trivial, ?_⟩
-  grind
+  exact OrderedFieldFacts.div_eq_of_eq_mul hk (by constructive_ring)
 
 /-- **The wall is a zero at the second point.** If 1 + ka = 0, the unit 1 + aε
     has no inverse in R[ε]/(ε² − kε): read at x + k, it is 0. -/
@@ -157,13 +158,20 @@ theorem wall_no_inverse (k a : K) (hw : 1 + k * a = 0) (y : WDual K) :
   have e : 1 * y.re + k * (1 * y.du + a * y.re + k * a * y.du)
       = (1 + k * a) * (y.re + k * y.du) := by constructive_ring
   rw [e, hw] at h2
-  grind
+  -- read at the second point, 0 would equal 1
+  exact Field.zero_ne_one (calc (0 : K) = 0 * (y.re + k * y.du) := by constructive_ring
+    _ = 1 + k * 0 := h2
+    _ = 1 := by constructive_ring)
 
 /-- Off the wall, the inverse under the circle operation with dial k is −a/(1 + ka). -/
 theorem off_wall_inverse (k a : K) (hw : 1 + k * a ≠ 0) :
     wmul k ⟨1, a⟩ ⟨1, -a / (1 + k * a)⟩ = ⟨1, 0⟩ := by
   simp only [wmul, WDual.mk.injEq]
-  constructor <;> grind
+  have hq : -a / (1 + k * a) * (1 + k * a) = -a := OrderedFieldFacts.div_mul_cancel hw
+  refine ⟨by constructive_ring, ?_⟩
+  calc 1 * (-a / (1 + k * a)) + a * 1 + k * a * (-a / (1 + k * a))
+      = -a / (1 + k * a) * (1 + k * a) + a := by constructive_ring
+    _ = 0 := by rw [hq]; constructive_ring
 
 end WDualField
 
@@ -275,7 +283,7 @@ theorem det_diag_cube (h a b c : R) :
 theorem diag_layers (a b c : R) :
     (diag3 a b c).tr = a + b + c ∧ (diag3 a b c).e2 = a*b + a*c + b*c ∧
     (diag3 a b c).det = a*b*c := by
-  simp only [diag3, M3.tr, M3.e2, M3.det, det9]; refine ⟨?_, ?_, ?_⟩ <;> grind
+  simp only [diag3, M3.tr, M3.e2, M3.det, det9]; refine ⟨?_, ?_, ?_⟩ <;> first | trivial | constructive_ring
 
 /-- Cayley–Hamilton, entrywise: X³ − P·X² + Q·X − R·I = 0. -/
 theorem cayley_hamilton (X : M3 R) :
@@ -293,14 +301,16 @@ theorem cayley_hamilton (X : M3 R) :
 theorem tr_sq_traceless (X : M3 R) (h0 : X.tr = 0) : (X.mul X).tr = -2 * X.e2 := by
   obtain ⟨a, b, c, d, e, f, g, k, i⟩ := X
   simp only [M3.mul, M3.tr, M3.e2] at h0 ⊢
-  have : i = -a - e := by grind
+  have : i = -a - e := calc i = (a + e + i) - a - e := by constructive_ring
+    _ = -a - e := by rw [h0]; constructive_ring
   subst this; constructive_ring
 
 /-- For an incompressible gradient, tr(X³) = 3R. -/
 theorem tr_cube_traceless (X : M3 R) (h0 : X.tr = 0) : (X.mul (X.mul X)).tr = 3 * X.det := by
   obtain ⟨a, b, c, d, e, f, g, k, i⟩ := X
   simp only [M3.mul, M3.tr, M3.det, det9] at h0 ⊢
-  have : i = -a - e := by grind
+  have : i = -a - e := calc i = (a + e + i) - a - e := by constructive_ring
+    _ = -a - e := by rw [h0]; constructive_ring
   subst this; constructive_ring
 
 /-- The vorticity vector ω = curl u read off the gradient. -/
@@ -330,7 +340,8 @@ theorem e2_vorticity_strain (X : M3 R) (h0 : X.tr = 0) :
     8 * X.e2 = 2 * vsq X.vort - X.symm2.fsq := by
   obtain ⟨a, b, c, d, e, f, g, k, i⟩ := X
   simp only [M3.tr] at h0
-  have : i = -a - e := by grind
+  have : i = -a - e := calc i = (a + e + i) - a - e := by constructive_ring
+    _ = -a - e := by rw [h0]; constructive_ring
   subst this
   simp only [M3.e2, vsq, M3.vort, M3.symm2, M3.fsq]; constructive_ring
 
@@ -341,7 +352,8 @@ theorem det_vorticity_strain (X : M3 R) (h0 : X.tr = 0) :
     8 * X.det = X.symm2.det + quad X.symm2 X.vort := by
   obtain ⟨a, b, c, d, e, f, g, k, i⟩ := X
   simp only [M3.tr] at h0
-  have : i = -a - e := by grind
+  have : i = -a - e := calc i = (a + e + i) - a - e := by constructive_ring
+    _ = -a - e := by rw [h0]; constructive_ring
   subst this
   simp only [M3.det, det9, quad, M3.vort, M3.symm2]; constructive_ring
 
@@ -429,7 +441,8 @@ theorem re_traceless (X : M3 R) : (reStep X).tr = 0 := by
 theorem re_dQ (X : M3 R) (h0 : X.tr = 0) : dE2 X (reStep X) = 9 * X.det := by
   obtain ⟨a, b, c, d, e, f, g, k, i⟩ := X
   simp only [M3.tr] at h0
-  have : i = -a - e := by grind
+  have : i = -a - e := calc i = (a + e + i) - a - e := by constructive_ring
+    _ = -a - e := by rw [h0]; constructive_ring
   subst this
   simp only [dE2, reStep, M3.mul, M3.tr, M3.det, det9]; constructive_ring
 
@@ -437,7 +450,8 @@ theorem re_dQ (X : M3 R) (h0 : X.tr = 0) : dE2 X (reStep X) = 9 * X.det := by
 theorem re_dR (X : M3 R) (h0 : X.tr = 0) : dDet X (reStep X) = -2 * X.e2^2 := by
   obtain ⟨a, b, c, d, e, f, g, k, i⟩ := X
   simp only [M3.tr] at h0
-  have : i = -a - e := by grind
+  have : i = -a - e := calc i = (a + e + i) - a - e := by constructive_ring
+    _ = -a - e := by rw [h0]; constructive_ring
   subst this
   simp only [dDet, reStep, M3.mul, M3.tr, M3.e2, det9]; constructive_ring
 

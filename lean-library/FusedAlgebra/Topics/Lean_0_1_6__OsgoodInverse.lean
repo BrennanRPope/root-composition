@@ -62,7 +62,10 @@ variable {K : Type} [Field K]
 /-- The clock of the Riccati climb: reciprocals of the lift. -/
 theorem recip_diff (u v : K) (hu : u ≠ 0) (hv : v ≠ 0) :
     1 / v - 1 / u = (u - v) / (u * v) := by
-  grind
+  apply OrderedFieldFacts.eq_div_of_mul_eq (OrderedFieldFacts.mul_ne_zero hu hv)
+  calc (1 / v - 1 / u) * (u * v) = u * (1 / v * v) - v * (1 / u * u) := by constructive_ring
+    _ = u - v := by
+      rw [OrderedFieldFacts.div_mul_cancel hv, OrderedFieldFacts.div_mul_cancel hu]; constructive_ring
 
 /-- The solution of y' = (1+y)², y(0) = 0. -/
 def ric (t : K) : K := t / (1 - t)
@@ -70,13 +73,23 @@ def ric (t : K) : K := t / (1 - t)
 /-- Under the lift it is a reciprocal: 1 + y = 1/(1 − t). The time left, 1 − t,
     is the clock. -/
 theorem ric_lift (t : K) (h : 1 - t ≠ 0) : 1 + ric t = 1 / (1 - t) := by
-  unfold ric; grind
+  unfold ric
+  apply OrderedFieldFacts.eq_div_of_mul_eq h
+  calc (1 + t / (1 - t)) * (1 - t) = (1 - t) + t / (1 - t) * (1 - t) := by constructive_ring
+    _ = 1 := by rw [OrderedFieldFacts.div_mul_cancel h]; constructive_ring
 
 /-- **The exact difference law.** y(t+h) − y(t) = h·(1+y(t))(1+y(t+h)):
     the trapezoid-free discrete form of y' = (1+y)², with no error term. -/
 theorem ric_step (t h : K) (h1 : 1 - t ≠ 0) (h2 : 1 - (t + h) ≠ 0) :
     ric (t + h) - ric t = h * (1 + ric t) * (1 + ric (t + h)) := by
-  unfold ric; grind
+  have e : ric (t + h) - ric t = (1 + ric (t + h)) - (1 + ric t) := by constructive_ring
+  rw [e, ric_lift t h1, ric_lift (t + h) h2]
+  have hA := OrderedFieldFacts.div_mul_cancel (a := (1 : K)) h1
+  have hB := OrderedFieldFacts.div_mul_cancel (a := (1 : K)) h2
+  calc 1 / (1 - (t + h)) - 1 / (1 - t)
+        = 1 / (1 - (t + h)) * (1 / (1 - t) * (1 - t)) - 1 / (1 - t) * (1 / (1 - (t + h)) * (1 - (t + h))) := by
+          rw [hA, hB]; constructive_ring
+    _ = h * (1 / (1 - t)) * (1 / (1 - (t + h))) := by constructive_ring
 
 /-- The same law in the circle operation: the step is h times the lift of y(t) ◯ y(t+h). -/
 theorem ric_step_circ (t h : K) (h1 : 1 - t ≠ 0) (h2 : 1 - (t + h) ≠ 0) :
@@ -87,7 +100,17 @@ theorem ric_step_circ (t h : K) (h1 : 1 - t ≠ 0) (h2 : 1 - (t + h) ≠ 0) :
     lowers 1/(1+y) by exactly h. -/
 theorem riccati_clock_step (a b h : K) (ha : 1 + a ≠ 0) (hb : 1 + b ≠ 0)
     (hs : b - a = h * (1 + a) * (1 + b)) : 1 / (1 + b) = 1 / (1 + a) - h := by
-  grind
+  have hP := OrderedFieldFacts.div_mul_cancel (a := (1 : K)) ha
+  have hQ := OrderedFieldFacts.div_mul_cancel (a := (1 : K)) hb
+  have key : 1 / (1 + a) - 1 / (1 + b) = h := by
+    calc 1 / (1 + a) - 1 / (1 + b)
+          = 1 / (1 + a) * (1 / (1 + b) * (1 + b)) - 1 / (1 + b) * (1 / (1 + a) * (1 + a)) := by
+            rw [hP, hQ]; constructive_ring
+      _ = 1 / (1 + a) * (1 / (1 + b)) * (b - a) := by constructive_ring
+      _ = 1 / (1 + a) * (1 / (1 + b)) * (h * (1 + a) * (1 + b)) := by rw [hs]
+      _ = h * (1 / (1 + a) * (1 + a)) * (1 / (1 + b) * (1 + b)) := by constructive_ring
+      _ = h := by rw [hP, hQ]; constructive_ring
+  rw [← key]; constructive_ring
 
 /-- n·h without casts. -/
 def steps (h : K) : Nat → K
@@ -109,8 +132,8 @@ theorem riccati_clock (y : Nat → K) (h : K)
   | zero => intro _; show 1 / (1 + y 0) = 1 / (1 + y 0) - 0; constructive_ring
   | succ n ih =>
     intro hne
-    have h1 := ih (fun k hk => hne k (by constructive_linarith))
-    have h2 := riccati_clock_step (y n) (y (n + 1)) h (hne n (by constructive_linarith)) (hne (n + 1) (by constructive_linarith)) (hs n)
+    have h1 := ih (fun k hk => hne k (Nat.le_succ_of_le hk))
+    have h2 := riccati_clock_step (y n) (y (n + 1)) h (hne n (Nat.le_succ n)) (hne (n + 1) (Nat.le_refl _)) (hs n)
     show 1 / (1 + y (n + 1)) = 1 / (1 + y 0) - (steps h n + h)
     rw [h2, h1]; constructive_ring
 
@@ -126,9 +149,17 @@ theorem riccati_hits_wall (y : Nat → K) (h : K) (m : Nat)
   rw [hstart] at hc
   have hm := hne m (Nat.le_refl m)
   have hz : 1 / (1 + y m) = 0 := by rw [hc]; constructive_ring
-  have hone : (1 + y m) * (1 / (1 + y m)) = 1 := by grind
-  rw [hz] at hone
-  grind
+  have hone := OrderedFieldFacts.div_mul_cancel (a := (1 : K)) hm
+  rw [hz, OrderedFieldFacts.zero_mul] at hone
+  exact Field.zero_ne_one (α := K) hone
+
+/-- The mirrored walk reaches the wall exactly when the climb blows up:
+    1 + (−u/(1+u)) = 1/(1+u). -/
+theorem mirror_lift (u : K) (hu : 1 + u ≠ 0) : 1 + circInv u = 1 / (1 + u) := by
+  unfold circInv
+  apply OrderedFieldFacts.eq_div_of_mul_eq hu
+  calc (1 + -u / (1 + u)) * (1 + u) = (1 + u) + -u / (1 + u) * (1 + u) := by constructive_ring
+    _ = 1 := by rw [OrderedFieldFacts.div_mul_cancel hu]; constructive_ring
 
 /-- **The mirror.** Through the circle inverse v = −u/(1+u), a Riccati step
     is a step of exactly −h: the climb to infinity is a walk at constant speed
@@ -136,14 +167,9 @@ theorem riccati_hits_wall (y : Nat → K) (h : K) (m : Nat)
     swapped by the circle inverse. -/
 theorem mirror_step (a b h : K) (ha : 1 + a ≠ 0) (hb : 1 + b ≠ 0)
     (hs : b - a = h * (1 + a) * (1 + b)) : circInv b - circInv a = -h := by
-  have hc := riccati_clock_step a b h ha hb hs
-  unfold circInv
-  grind
-
-/-- The mirrored walk reaches the wall exactly when the climb blows up:
-    1 + (−u/(1+u)) = 1/(1+u). -/
-theorem mirror_lift (u : K) (hu : 1 + u ≠ 0) : 1 + circInv u = 1 / (1 + u) := by
-  unfold circInv; grind
+  have e : circInv b - circInv a = (1 + circInv b) - (1 + circInv a) := by constructive_ring
+  rw [e, mirror_lift b hb, mirror_lift a ha, riccati_clock_step a b h ha hb hs]
+  constructive_ring
 
 /-- **The rung-1 climb never reaches the wall.** If yₙ₊₁ = yₙ ◯ h then
     1 + yₙ = (1 + y₀)(1 + h)ⁿ: the clock log₁₊ y advances by log(1+h) per step
@@ -157,8 +183,14 @@ theorem rung1_lift (y : Nat → K) (h : K) (hs : ∀ n, y (n + 1) = circ (y n) h
 
 end Field
 
-/-- On the rationals the rung-1 climb stays on the safe side of the wall forever. -/
-theorem rung1_never_wall (y : Nat → Rat) (h : Rat) (hh : 0 < 1 + h) (h0 : 0 < 1 + y 0)
+section OrderedField
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
+/-- In any ordered field (the fractions among them) the rung-1 climb stays on the safe side of the wall forever. -/
+theorem rung1_never_wall (y : Nat → α) (h : α) (hh : 0 < 1 + h) (h0 : 0 < 1 + y 0)
     (hs : ∀ n, y (n + 1) = circ (y n) h) : ∀ n, 0 < 1 + y n := by
   intro n
   induction n with
@@ -166,42 +198,43 @@ theorem rung1_never_wall (y : Nat → Rat) (h : Rat) (hh : 0 < 1 + h) (h0 : 0 < 
   | succ n ih =>
     have e : 1 + y (n + 1) = (1 + y n) * (1 + h) := by rw [hs n, circ_lift]
     rw [e]
-    have := Rat.mul_lt_mul_of_pos_left hh ih
-    constructive_linarith
+    exact OrderedFieldFacts.mul_pos ih hh
 
 /-- With h = 1/4 the Riccati clock started at 1 reads 0 after 4 steps:
     the climb from y₀ = 0 blows up at step 4 = 1/h. -/
-theorem steps_quarter : steps (1 / 4 : Rat) 4 = 1 := by
-  decide +kernel
+theorem steps_quarter : steps (1 / 4 : α) 4 = 1 := by
+  show 0 + 1 / 4 + 1 / 4 + 1 / 4 + 1 / 4 = (1 : α)
+  have e : (0 : α) + 1 / 4 + 1 / 4 + 1 / 4 + 1 / 4 = 1 / 4 * 4 := by constructive_ring
+  rw [e]; exact OrderedFieldFacts.div_mul_cancel (OrderedFieldFacts.ofNat_ne_zero 3)
 
-theorem riccati_quarter_blows_up (y : Nat → Rat) (h0 : y 0 = 0)
+theorem riccati_quarter_blows_up (y : Nat → α) (h0 : y 0 = 0)
     (hs : ∀ n, y (n + 1) - y n = (1 / 4) * (1 + y n) * (1 + y (n + 1))) :
     ¬ (∀ k, k ≤ 4 → 1 + y k ≠ 0) :=
-  riccati_hits_wall y (1 / 4) 4 hs (by rw [h0, steps_quarter] <;> decide +kernel)
+  riccati_hits_wall y (1 / 4) 4 hs (by
+    rw [h0, steps_quarter, OrderedFieldFacts.add_zero, OrderedFieldFacts.div_def, OrderedFieldFacts.one_mul,
+      OrderedFieldFacts.inv_one])
 
 /-- The continuous climb passes every height before t = 1:
     y(1 − 1/(M+2)) = M + 1. -/
-theorem ric_near_one (M : Nat) : ric (1 - 1 / ((M : Rat) + 2)) = (M : Rat) + 1 := by
-  have h0 : (0 : Rat) ≤ (M : Rat) := by exact_mod_cast Nat.zero_le M
-  have hM : (M : Rat) + 2 ≠ 0 := by constructive_linarith
-  have hwq : 1 / ((M : Rat) + 2) * ((M : Rat) + 2) = 1 := by grind
-  have hw0 : 1 / ((M : Rat) + 2) ≠ 0 := by intro h; rw [h] at hwq; constructive_linarith
+theorem ric_near_one (M : Nat) : ric (1 - 1 / ((M : α) + 2)) = (M : α) + 1 := by
+  have h0 : (0 : α) ≤ (M : α) := OrderedFieldFacts.natCast_nonneg
+  have hp : (0 : α) < (M : α) + 2 := by constructive_linarith
+  have hM : (M : α) + 2 ≠ 0 := OrderedFieldFacts.ne_of_gt hp
+  have hw0 : 1 / ((M : α) + 2) ≠ 0 := OrderedFieldFacts.ne_of_gt (OrderedFieldFacts.one_div_pos hp)
   unfold ric
-  have e : (1 : Rat) - (1 - 1 / ((M : Rat) + 2)) = 1 / ((M : Rat) + 2) := by constructive_ring
+  have e : (1 : α) - (1 - 1 / ((M : α) + 2)) = 1 / ((M : α) + 2) := by constructive_ring
   rw [e]
-  grind
+  apply OrderedFieldFacts.div_eq_of_eq_mul hw0
+  calc 1 - 1 / ((M : α) + 2) = ((M : α) + 2) * (1 / ((M : α) + 2)) - 1 / ((M : α) + 2) := by
+        rw [OrderedFieldFacts.mul_one_div_cancel hM]
+    _ = ((M : α) + 1) * (1 / ((M : α) + 2)) := by constructive_ring
 
 /-- … and that time is still before 1: the time left 1/(M+2) is positive. -/
-theorem time_left_pos (M : Nat) : 0 < 1 / ((M : Rat) + 2) := by
-  have h0 : (0 : Rat) ≤ (M : Rat) := by exact_mod_cast Nat.zero_le M
-  have hp : (0 : Rat) ≤ (M : Rat) + 2 := by constructive_linarith
-  have hM : (M : Rat) + 2 ≠ 0 := by constructive_linarith
-  apply Classical.byContradiction
-  intro hn
-  have hle : 1 / ((M : Rat) + 2) ≤ 0 := by grind
-  have hmul := Rat.mul_le_mul_of_nonneg_left hle hp
-  have e : ((M : Rat) + 2) * (1 / ((M : Rat) + 2)) = 1 := by grind
-  constructive_linarith
+theorem time_left_pos (M : Nat) : 0 < 1 / ((M : α) + 2) := by
+  have h0 : (0 : α) ≤ (M : α) := OrderedFieldFacts.natCast_nonneg
+  exact OrderedFieldFacts.one_div_pos (by constructive_linarith)
+
+end OrderedField
 
 /-! ## 3. Non-uniqueness out of 0: x' = 2√x versus x' = x
 
@@ -222,13 +255,15 @@ theorem root_sq (c n : Nat) : root c n ^ 2 = fan c n := rfl
 /-- **Every fan member solves the trapezoid scheme of x' = 2√x.** -/
 theorem fan_step (c n : Nat) : fan c (n + 1) = fan c n + root c n + root c (n + 1) := by
   unfold fan root
-  by_cases h : c ≤ n
-  · obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le h
-    have e1 : c + m + 1 - c = m + 1 := by omega
-    have e2 : c + m - c = m := by omega
-    rw [e1, e2] <;> constructive_ring
-  · have e1 : n + 1 - c = 0 := by constructive_linarith
-    have e2 : n - c = 0 := by constructive_linarith
+  match Nat.lt_or_ge n c with
+  | .inr h =>
+    obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le h
+    have e1 : c + m + 1 - c = m + 1 := by rw [Nat.add_assoc, Nat.add_sub_cancel_left]
+    have e2 : c + m - c = m := Nat.add_sub_cancel_left c m
+    rw [e1, e2]; constructive_ring
+  | .inl h =>
+    have e1 : n + 1 - c = 0 := Nat.sub_eq_zero_of_le h
+    have e2 : n - c = 0 := Nat.sub_eq_zero_of_le (Nat.le_of_lt h)
     rw [e1, e2]
 
 /-- Every fan member starts at 0. -/
@@ -242,13 +277,22 @@ theorem fan_distinct (c d : Nat) (h : c < d) : fan c ≠ fan d := by
   have hd := congrFun heq d
   unfold fan at hd
   rw [Nat.sub_self] at hd
-  obtain ⟨k, hk⟩ : ∃ k, d - c = k + 1 := ⟨d - c - 1, by constructive_linarith⟩
-  rw [hk] at hd
-  grind
+  obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_lt h
+  have e : d - c = k + 1 := by rw [hk, Nat.add_assoc, Nat.add_sub_cancel_left]
+  rw [e] at hd
+  have e2 : (k + 1) ^ 2 = (k * k + 2 * k) + 1 := by constructive_ring
+  rw [e2] at hd
+  exact Nat.succ_ne_zero _ hd
+
+section OrderedField
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 /-- **Lipschitz means unique.** The trapezoid scheme of x' = x,
     x(n+1) − x(n) = (h/2)(x(n) + x(n+1)), started at 0 stays at 0 (for h ≠ 2). -/
-theorem lipschitz_unique (x : Nat → Rat) (h : Rat) (hh : 2 - h ≠ 0) (h0 : x 0 = 0)
+theorem lipschitz_unique (x : Nat → α) (h : α) (hh : 2 - h ≠ 0) (h0 : x 0 = 0)
     (hs : ∀ n, x (n + 1) - x n = h / 2 * (x n + x (n + 1))) : ∀ n, x n = 0 := by
   intro n
   induction n with
@@ -256,9 +300,15 @@ theorem lipschitz_unique (x : Nat → Rat) (h : Rat) (hh : 2 - h ≠ 0) (h0 : x 
   | succ n ih =>
     have e := hs n
     rw [ih] at e
-    have hp : x (n + 1) * (2 - h) = 0 := by constructive_linarith
-    have hq : x (n + 1) = x (n + 1) * (2 - h) / (2 - h) := by grind
-    rw [hq, hp]; constructive_linarith
+    have h2 : h / 2 * 2 = h := OrderedFieldFacts.div_mul_cancel (OrderedFieldFacts.ofNat_ne_zero 1)
+    have hp : x (n + 1) * (2 - h) = 0 := by
+      calc x (n + 1) * (2 - h) = 2 * (x (n + 1) - 0) - h / 2 * 2 * x (n + 1) := by rw [h2]; constructive_ring
+        _ = 2 * (h / 2 * (0 + x (n + 1))) - h / 2 * 2 * x (n + 1) := by rw [e]
+        _ = 0 := by constructive_ring
+    calc x (n + 1) = x (n + 1) * ((2 - h) * (2 - h)⁻¹) := by
+          rw [OrderedFieldFacts.mul_inv_cancel _ hh, OrderedFieldFacts.mul_one]
+      _ = x (n + 1) * (2 - h) * (2 - h)⁻¹ := by constructive_ring
+      _ = 0 := by rw [hp]; constructive_ring
 
 /-! ## 4. The test moves down one rung exactly (Cauchy condensation)
 
@@ -266,38 +316,40 @@ theorem lipschitz_unique (x : Nat → Rat) (h : Rat) (hh : 2 - h ≠ 0) (h0 : x 
   ∫ dx/g(E(x)): the test for f = (1+s)·g is the test for g∘E, one rung down.
   The discrete form is Cauchy condensation: sample at the points
   1 + 1^(◯j) = 2ʲ, weight each sample by the block length 2ʲ (the lift
-  factor). -/
+  factor). Stated in any ordered field; the fractions are one. -/
 
 /-- Σ_{i<len} a(s + i). -/
-def fsum (a : Nat → Rat) (s : Nat) : Nat → Rat
+def fsum (a : Nat → α) (s : Nat) : Nat → α
   | 0 => 0
   | len + 1 => fsum a s len + a (s + len)
 
-theorem fsum_append (a : Nat → Rat) (s m : Nat) :
+theorem fsum_append (a : Nat → α) (s m : Nat) :
     ∀ n, fsum a s (m + n) = fsum a s m + fsum a (s + m) n
   | 0 => by show fsum a s m = fsum a s m + 0; constructive_ring
   | n + 1 => by
     show fsum a s (m + n) + a (s + (m + n)) = fsum a s m + (fsum a (s + m) n + a (s + m + n))
     rw [fsum_append a s m n]
-    have e : s + m + n = s + (m + n) := by constructive_linarith
+    have e : s + m + n = s + (m + n) := Nat.add_assoc s m n
     rw [e]; constructive_ring
 
-theorem fsum_mono (a b : Nat → Rat) (s : Nat) :
+theorem fsum_mono (a b : Nat → α) (s : Nat) :
     ∀ len, (∀ i, i < len → a (s + i) ≤ b (s + i)) → fsum a s len ≤ fsum b s len
-  | 0 => fun _ => by show (0 : Rat) ≤ 0; constructive_linarith
+  | 0 => fun _ => OrderedFieldFacts.le_refl
   | len + 1 => fun h => by
-    have ih := fsum_mono a b s len (fun i hi => h i (by constructive_linarith))
-    have hl := h len (by constructive_linarith)
+    have ih := fsum_mono a b s len (fun i hi => h i (Nat.lt_succ_of_lt hi))
+    have hl := h len (Nat.lt_succ_self len)
     show fsum a s len + a (s + len) ≤ fsum b s len + b (s + len)
     constructive_linarith
 
-theorem fsum_nonneg (a : Nat → Rat) (ha : ∀ k, 0 ≤ a k) (s : Nat) : ∀ len, 0 ≤ fsum a s len
-  | 0 => by show (0 : Rat) ≤ 0; constructive_linarith
+theorem fsum_nonneg (a : Nat → α) (ha : ∀ k, 0 ≤ a k) (s : Nat) : ∀ len, 0 ≤ fsum a s len
+  | 0 => OrderedFieldFacts.le_refl
   | len + 1 => by
     have ih := fsum_nonneg a ha s len
     have := ha (s + len)
     show 0 ≤ fsum a s len + a (s + len)
     constructive_linarith
+
+end OrderedField
 
 theorem one_le_pow2 : ∀ j : Nat, 1 ≤ 2 ^ j
   | 0 => by decide
@@ -306,36 +358,50 @@ theorem one_le_pow2 : ∀ j : Nat, 1 ≤ 2 ^ j
 theorem pow2_succ (j : Nat) : 2 ^ (j + 1) = 2 ^ j + 2 ^ j := by
   rw [Nat.pow_succ]; constructive_linarith
 
+section OrderedField
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
 /-- A constant over a block of length 2ʲ sums to 2ʲ·c. -/
-theorem const_block (c : Rat) (j : Nat) : ∀ s, fsum (fun _ => c) s (2 ^ j) = (2 : Rat) ^ j * c := by
+theorem const_block (c : α) (j : Nat) : ∀ s, fsum (fun _ => c) s (2 ^ j) = (2 : α) ^ j * c := by
   induction j with
-  | zero => intro s; show (0 : Rat) + c = (2 : Rat) ^ 0 * c; constructive_ring
+  | zero => intro s; show (0 : α) + c = (2 : α) ^ 0 * c; constructive_ring
   | succ j ih =>
     intro s
-    rw [pow2_succ, fsum_append, ih s, ih (s + 2 ^ j), Rat.pow_succ]
+    rw [pow2_succ, fsum_append, ih s, ih (s + 2 ^ j), OrderedFieldFacts.pow_succ]
     constructive_ring
+
+end OrderedField
 
 /-- **The blocks are the circle-operation lattice.** The j-th block starts at
     2ʲ = 1 + 1^(◯j), the lift of the j-fold circle operation of 1. -/
 theorem block_start (j : Nat) : 2 ^ j = mpow (1 : Nat) j + 1 :=
   (CircleOp.NSContinuum.mpow_one_nat j).symm
 
+section OrderedField
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
 /-- The j-th block [2ʲ, 2ʲ⁺¹). -/
-def blk (a : Nat → Rat) (j : Nat) : Rat := fsum a (2 ^ j) (2 ^ j)
+def blk (a : Nat → α) (j : Nat) : α := fsum a (2 ^ j) (2 ^ j)
 
 /-- The terms only shrink from index 1 on. -/
-def Antitone1 (a : Nat → Rat) : Prop := ∀ i k, 1 ≤ i → i ≤ k → a k ≤ a i
+def Antitone1 (a : Nat → α) : Prop := ∀ i k, 1 ≤ i → i ≤ k → a k ≤ a i
 
-theorem blk_le (a : Nat → Rat) (ha : Antitone1 a) (j : Nat) :
-    blk a j ≤ (2 : Rat) ^ j * a (2 ^ j) := by
+theorem blk_le (a : Nat → α) (ha : Antitone1 a) (j : Nat) :
+    blk a j ≤ (2 : α) ^ j * a (2 ^ j) := by
   unfold blk
   rw [← const_block (a (2 ^ j)) j (2 ^ j)]
   apply fsum_mono
   intro i _
-  exact ha (2 ^ j) (2 ^ j + i) (one_le_pow2 j) (by constructive_linarith)
+  exact ha (2 ^ j) (2 ^ j + i) (one_le_pow2 j) (Nat.le_add_right _ _)
 
-theorem le_blk (a : Nat → Rat) (ha : Antitone1 a) (j : Nat) :
-    (2 : Rat) ^ j * a (2 ^ (j + 1)) ≤ blk a j := by
+theorem le_blk (a : Nat → α) (ha : Antitone1 a) (j : Nat) :
+    (2 : α) ^ j * a (2 ^ (j + 1)) ≤ blk a j := by
   unfold blk
   rw [← const_block (a (2 ^ (j + 1))) j (2 ^ j)]
   apply fsum_mono
@@ -345,9 +411,9 @@ theorem le_blk (a : Nat → Rat) (ha : Antitone1 a) (j : Nat) :
   exact ha (2 ^ j + i) (2 ^ (j + 1)) (by constructive_linarith) (by constructive_linarith)
 
 /-- Dyadic partial sums: a(1) + … + a(2ⁿ − 1). -/
-def dsum (a : Nat → Rat) (n : Nat) : Rat := fsum a 1 (2 ^ n - 1)
+def dsum (a : Nat → α) (n : Nat) : α := fsum a 1 (2 ^ n - 1)
 
-theorem dsum_succ (a : Nat → Rat) (n : Nat) : dsum a (n + 1) = dsum a n + blk a n := by
+theorem dsum_succ (a : Nat → α) (n : Nat) : dsum a (n + 1) = dsum a n + blk a n := by
   unfold dsum blk
   have h1 := one_le_pow2 n
   have e : 2 ^ (n + 1) - 1 = (2 ^ n - 1) + 2 ^ n := by rw [pow2_succ]; constructive_linarith
@@ -356,42 +422,45 @@ theorem dsum_succ (a : Nat → Rat) (n : Nat) : dsum a (n + 1) = dsum a n + blk 
   rw [e2]
 
 /-- Condensed partial sums: Σ_{j<n} 2ʲ·a(2ʲ). -/
-def csum (a : Nat → Rat) : Nat → Rat
+def csum (a : Nat → α) : Nat → α
   | 0 => 0
-  | n + 1 => csum a n + (2 : Rat) ^ n * a (2 ^ n)
+  | n + 1 => csum a n + (2 : α) ^ n * a (2 ^ n)
 
 /-- **Upper squeeze.** a(1) + … + a(2ⁿ − 1) ≤ Σ_{j<n} 2ʲ·a(2ʲ). -/
-theorem dsum_le_csum (a : Nat → Rat) (ha : Antitone1 a) : ∀ n, dsum a n ≤ csum a n
-  | 0 => by show fsum a 1 (2 ^ 0 - 1) ≤ 0; show (0 : Rat) ≤ 0; constructive_linarith
+theorem dsum_le_csum (a : Nat → α) (ha : Antitone1 a) : ∀ n, dsum a n ≤ csum a n
+  | 0 => by show fsum a 1 (2 ^ 0 - 1) ≤ 0; exact OrderedFieldFacts.le_refl
   | n + 1 => by
     rw [dsum_succ]
     have ih := dsum_le_csum a ha n
     have hb := blk_le a ha n
-    show dsum a n + blk a n ≤ csum a n + (2 : Rat) ^ n * a (2 ^ n)
+    show dsum a n + blk a n ≤ csum a n + (2 : α) ^ n * a (2 ^ n)
     constructive_linarith
 
 /-- **Lower squeeze.** Σ_{j≤n} 2ʲ·a(2ʲ) ≤ a(1) + 2·(a(1) + … + a(2ⁿ − 1)). -/
-theorem csum_le_dsum (a : Nat → Rat) (ha : Antitone1 a) :
+theorem csum_le_dsum (a : Nat → α) (ha : Antitone1 a) :
     ∀ n, csum a (n + 1) ≤ a 1 + 2 * dsum a n
   | 0 => by
-    show 0 + (2 : Rat) ^ 0 * a (2 ^ 0) ≤ a 1 + 2 * fsum a 1 (2 ^ 0 - 1)
-    show 0 + (2 : Rat) ^ 0 * a 1 ≤ a 1 + 2 * 0
+    show 0 + (2 : α) ^ 0 * a (2 ^ 0) ≤ a 1 + 2 * fsum a 1 (2 ^ 0 - 1)
+    show 0 + (2 : α) ^ 0 * a 1 ≤ a 1 + 2 * 0
+    rw [OrderedFieldFacts.pow_zero]
     constructive_linarith
   | n + 1 => by
     have ih := csum_le_dsum a ha n
     have hb := le_blk a ha n
     rw [dsum_succ]
-    show csum a (n + 1) + (2 : Rat) ^ (n + 1) * a (2 ^ (n + 1)) ≤ a 1 + 2 * (dsum a n + blk a n)
-    rw [Rat.pow_succ]
+    show csum a (n + 1) + (2 : α) ^ (n + 1) * a (2 ^ (n + 1)) ≤ a 1 + 2 * (dsum a n + blk a n)
+    rw [OrderedFieldFacts.pow_succ]
+    have e : (2 : α) ^ n * 2 * a (2 ^ (n + 1)) = 2 * ((2 : α) ^ n * a (2 ^ (n + 1))) := by constructive_ring
+    rw [e]
     constructive_linarith
 
 /-- **The test is the same one rung down.** For shrinking nonnegative terms,
     the dyadic partial sums are bounded iff the condensed sums are. -/
-theorem condensation (a : Nat → Rat) (ha : Antitone1 a) (hpos : ∀ k, 0 ≤ a k) :
+theorem condensation (a : Nat → α) (ha : Antitone1 a) (hpos : ∀ k, 0 ≤ a k) :
     (∃ B, ∀ n, csum a n ≤ B) ↔ (∃ B, ∀ n, dsum a n ≤ B) := by
   constructor
   · intro ⟨B, hB⟩
-    exact ⟨B, fun n => Rat.le_trans (dsum_le_csum a ha n) (hB n)⟩
+    exact ⟨B, fun n => OrderedFieldFacts.le_trans (dsum_le_csum a ha n) (hB n)⟩
   · intro ⟨B, hB⟩
     refine ⟨a 1 + 2 * B, fun n => ?_⟩
     have hB0 : 0 ≤ B := by
@@ -400,19 +469,27 @@ theorem condensation (a : Nat → Rat) (ha : Antitone1 a) (hpos : ∀ k, 0 ≤ a
       constructive_linarith
     have h1 := hpos 1
     cases n with
-    | zero => show (0 : Rat) ≤ a 1 + 2 * B; constructive_linarith
+    | zero => show (0 : α) ≤ a 1 + 2 * B; constructive_linarith
     | succ n =>
       have := csum_le_dsum a ha n
       have := hB n
       constructive_linarith
 
+end OrderedField
+
 theorem lt_pow2 : ∀ n : Nat, n < 2 ^ n
   | 0 => by decide
   | n + 1 => by have := lt_pow2 n; have := one_le_pow2 n; rw [Nat.pow_succ]; constructive_linarith
 
+section OrderedField
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
 /-- Every partial sum a(1) + … + a(N) sits under a dyadic one, so the dyadic
     sums decide boundedness of all partial sums. -/
-theorem fsum_le_dsum (a : Nat → Rat) (hpos : ∀ k, 0 ≤ a k) (N : Nat) :
+theorem fsum_le_dsum (a : Nat → α) (hpos : ∀ k, 0 ≤ a k) (N : Nat) :
     fsum a 1 N ≤ dsum a N := by
   unfold dsum
   have h := lt_pow2 N
@@ -423,114 +500,117 @@ theorem fsum_le_dsum (a : Nat → Rat) (hpos : ∀ k, 0 ≤ a k) (N : Nat) :
 
 /-! ### Instances: rung 0 passes, one power past it fails -/
 
-/-- The naturals inside the rationals, without casts. -/
-def nr : Nat → Rat
+/-- The naturals inside the ordered field, without casts. -/
+def nr : Nat → α
   | 0 => 0
   | k + 1 => nr k + 1
 
-theorem nr_add (m : Nat) : ∀ n, nr (m + n) = nr m + nr n
+theorem nr_add (m : Nat) : ∀ n, nr (m + n) = (nr m + nr n : α)
   | 0 => by show nr m = nr m + 0; constructive_ring
   | n + 1 => by show nr (m + n) + 1 = nr m + (nr n + 1); rw [nr_add m n]; constructive_ring
 
-theorem nr_nonneg : ∀ k, 0 ≤ nr k
-  | 0 => by show (0 : Rat) ≤ 0; constructive_linarith
-  | k + 1 => by have := nr_nonneg k; show 0 ≤ nr k + 1; constructive_linarith
+theorem nr_nonneg : ∀ k, (0 : α) ≤ nr k
+  | 0 => OrderedFieldFacts.le_refl
+  | k + 1 => by have : (0 : α) ≤ nr k := nr_nonneg k; show 0 ≤ nr k + 1; constructive_linarith
 
-theorem nr_pos (k : Nat) (hk : 1 ≤ k) : 0 < nr k := by
-  obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by constructive_linarith⟩
-  have := nr_nonneg m
+theorem nr_pos (k : Nat) (hk : 1 ≤ k) : (0 : α) < nr k := by
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hk
+  have := nr_nonneg (α := α) m
   show 0 < nr m + 1
   constructive_linarith
 
-theorem nr_mono (i k : Nat) (h : i ≤ k) : nr i ≤ nr k := by
+theorem nr_mono (i k : Nat) (h : i ≤ k) : (nr i : α) ≤ nr k := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h
   rw [nr_add]
-  have := nr_nonneg d
+  have := nr_nonneg (α := α) d
   constructive_linarith
 
-theorem nr_pow2 : ∀ j, nr (2 ^ j) = (2 : Rat) ^ j
-  | 0 => by show nr 1 = (2 : Rat) ^ 0; show (0 : Rat) + 1 = (2 : Rat) ^ 0; constructive_ring
-  | j + 1 => by rw [pow2_succ, nr_add, nr_pow2 j, Rat.pow_succ]; constructive_ring
+theorem nr_pow2 : ∀ j, nr (2 ^ j) = (2 : α) ^ j
+  | 0 => by show (0 : α) + 1 = (2 : α) ^ 0; constructive_ring
+  | j + 1 => by rw [pow2_succ, nr_add, nr_pow2 j, OrderedFieldFacts.pow_succ]; constructive_ring
 
-theorem one_div_pos (p : Rat) (hp : 0 < p) : 0 < 1 / p := by
-  apply Classical.byContradiction
-  intro hn
-  have hle : 1 / p ≤ 0 := by constructive_linarith
-  have hmul := Rat.mul_le_mul_of_nonneg_left hle (by constructive_linarith : (0 : Rat) ≤ p)
-  have e : p * (1 / p) = 1 := by grind
-  constructive_linarith
+/-- Same fact as `OrderedFieldFacts.one_div_pos`, with the number named (callers pass it); one proof. -/
+theorem one_div_pos (p : α) (hp : 0 < p) : 0 < 1 / p := OrderedFieldFacts.one_div_pos hp
 
 /-- The harmonic terms 1/k: the discrete ∫ ds/s, rung 0. -/
-def harm (k : Nat) : Rat := 1 / nr k
+def harm (k : Nat) : α := 1 / nr k
 
-theorem harm_nonneg (k : Nat) : 0 ≤ harm k := by
+theorem harm_nonneg (k : Nat) : (0 : α) ≤ harm k := by
   unfold harm
-  rcases Nat.eq_zero_or_pos k with h | h
-  · subst h; show (0 : Rat) ≤ 1 / 0; decide +kernel
-  · have := one_div_pos (nr k) (nr_pos k h)
-    constructive_linarith
+  match k with
+  | 0 => show (0 : α) ≤ 1 / 0; rw [OrderedFieldFacts.div_def, Field.inv_zero, OrderedFieldFacts.mul_zero];
+         exact OrderedFieldFacts.le_refl
+  | k + 1 => exact OrderedFieldFacts.le_of_lt (one_div_pos _ (nr_pos (k + 1) (Nat.succ_le_succ (Nat.zero_le k))))
 
-theorem harm_anti : Antitone1 harm := by
+theorem harm_anti : Antitone1 (harm (α := α)) := by
   intro i k hi hik
-  unfold harm
-  exact PiCircle.div_le_div_of (nr_pos i hi) (nr_mono i k hik)
-    (by decide +kernel : (0 : Rat) ≤ 1) (Rat.le_refl)
+  exact OrderedFieldFacts.one_div_le_one_div (nr_pos i hi) (nr_mono i k hik)
+
+theorem pow2_pos (n : Nat) : (0 : α) < (2 : α) ^ n := by
+  have := nr_pos (α := α) (2 ^ n) (one_le_pow2 n); rw [nr_pow2] at this; exact this
 
 /-- One rung down, the harmonic terms become all ones: 2ʲ · (1/2ʲ) = 1. -/
-theorem csum_harm : ∀ n, csum harm n = nr n
+theorem csum_harm : ∀ n, csum (harm (α := α)) n = nr n
   | 0 => rfl
   | n + 1 => by
-    show csum harm n + (2 : Rat) ^ n * (1 / nr (2 ^ n)) = nr n + 1
-    rw [csum_harm n, nr_pow2]
-    have hp : (2 : Rat) ^ n ≠ 0 := by
-      have := nr_pos (2 ^ n) (one_le_pow2 n); rw [nr_pow2] at this; constructive_linarith
-    grind
+    show csum harm n + (2 : α) ^ n * (1 / nr (2 ^ n)) = nr n + 1
+    rw [csum_harm n, nr_pow2, OrderedFieldFacts.mul_one_div_cancel (OrderedFieldFacts.ne_of_gt (pow2_pos n))]
 
 /-- **Rung 0 passes.** 1 + 1/2 + … + 1/(2ⁿ − 1) ≥ n/2: the clock never stops. -/
-theorem harmonic_grows (n : Nat) : nr n ≤ 2 * dsum harm n := by
-  have h := csum_le_dsum harm harm_anti n
+theorem harmonic_grows (n : Nat) : (nr n : α) ≤ 2 * dsum harm n := by
+  have h := csum_le_dsum (harm (α := α)) harm_anti n
   rw [csum_harm] at h
-  have h1 : harm 1 = 1 := by show 1 / nr 1 = 1; show 1 / ((0 : Rat) + 1) = 1; decide +kernel
-  show nr n ≤ 2 * dsum harm n
-  have : nr (n + 1) = nr n + 1 := rfl
+  have h1 : harm 1 = (1 : α) := by
+    show 1 / ((0 : α) + 1) = 1
+    rw [OrderedFieldFacts.zero_add, OrderedFieldFacts.div_def, OrderedFieldFacts.one_mul, OrderedFieldFacts.inv_one]
+  have : (nr (n + 1) : α) = nr n + 1 := rfl
   constructive_linarith
 
 /-- The inverse squares 1/k²: one full power past rung 0. -/
-def isq (k : Nat) : Rat := 1 / (nr k * nr k)
+def isq (k : Nat) : α := 1 / (nr k * nr k)
 
-theorem isq_anti : Antitone1 isq := by
+theorem isq_anti : Antitone1 (isq (α := α)) := by
   intro i k hi hik
   unfold isq
-  have hp := nr_pos i hi
-  have hm := nr_mono i k hik
-  have hpk : 0 ≤ nr k := nr_nonneg k
-  have s1 := Rat.mul_le_mul_of_nonneg_left hm (by constructive_linarith : (0 : Rat) ≤ nr i)
-  have s2 := Rat.mul_le_mul_of_nonneg_left hm hpk
-  have hpp : 0 < nr i * nr i := by
-    have := Rat.mul_lt_mul_of_pos_left hp hp; constructive_linarith
-  have hle : nr i * nr i ≤ nr k * nr k := by constructive_linarith
-  exact PiCircle.div_le_div_of hpp hle (by decide +kernel : (0 : Rat) ≤ 1) (Rat.le_refl)
+  have hp := nr_pos (α := α) i hi
+  have hm := nr_mono (α := α) i k hik
+  have hpk : (0 : α) ≤ nr k := nr_nonneg k
+  have s1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hm (OrderedFieldFacts.le_of_lt hp)
+  have s2 := OrderedFieldFacts.mul_le_mul_of_nonneg_right hm hpk
+  exact OrderedFieldFacts.one_div_le_one_div (OrderedFieldFacts.mul_pos hp hp) (OrderedFieldFacts.le_trans s1 s2)
 
 /-- One rung down, the inverse squares become a geometric series:
     Σ_{j<n} 2ʲ/4ʲ = 2 − 2/2ⁿ. -/
-theorem csum_isq : ∀ n, csum isq n = 2 - 2 * (1 / (2 : Rat) ^ n)
-  | 0 => by show (0 : Rat) = 2 - 2 * (1 / (2 : Rat) ^ 0); grind
+theorem csum_isq : ∀ n, csum (isq (α := α)) n = 2 - 2 * (1 / (2 : α) ^ n)
+  | 0 => by
+    show (0 : α) = 2 - 2 * (1 / (2 : α) ^ 0)
+    rw [OrderedFieldFacts.pow_zero, OrderedFieldFacts.div_def, OrderedFieldFacts.one_mul, OrderedFieldFacts.inv_one]
+    constructive_ring
   | n + 1 => by
-    show csum isq n + (2 : Rat) ^ n * (1 / (nr (2 ^ n) * nr (2 ^ n))) = 2 - 2 * (1 / (2 : Rat) ^ (n + 1))
-    rw [csum_isq n, nr_pow2, Rat.pow_succ]
-    have hp : (2 : Rat) ^ n ≠ 0 := by
-      have := nr_pos (2 ^ n) (one_le_pow2 n); rw [nr_pow2] at this; constructive_linarith
-    grind
+    show csum isq n + (2 : α) ^ n * (1 / (nr (2 ^ n) * nr (2 ^ n))) = 2 - 2 * (1 / (2 : α) ^ (n + 1))
+    rw [csum_isq n, nr_pow2, OrderedFieldFacts.pow_succ]
+    have hP : (2 : α) ^ n ≠ 0 := OrderedFieldFacts.ne_of_gt (pow2_pos n)
+    have h2 : (2 : α) ≠ 0 := OrderedFieldFacts.ofNat_ne_zero 1
+    have hw := OrderedFieldFacts.mul_one_div_cancel hP
+    have hh := OrderedFieldFacts.mul_one_div_cancel h2
+    rw [OrderedFieldFacts.div_def (1 : α) ((2 : α) ^ n * (2 : α) ^ n), OrderedFieldFacts.inv_mul_rev,
+      OrderedFieldFacts.div_def (1 : α) ((2 : α) ^ n * 2), OrderedFieldFacts.inv_mul_rev,
+      OrderedFieldFacts.div_def (1 : α) ((2 : α) ^ n)]
+    rw [OrderedFieldFacts.div_def, OrderedFieldFacts.one_mul] at hw hh
+    calc 2 - 2 * (1 * ((2 : α) ^ n)⁻¹) + (2 : α) ^ n * (1 * (((2 : α) ^ n)⁻¹ * ((2 : α) ^ n)⁻¹))
+          = 2 - 2 * ((2 : α) ^ n)⁻¹ + ((2 : α) ^ n * ((2 : α) ^ n)⁻¹) * ((2 : α) ^ n)⁻¹ := by constructive_ring
+      _ = 2 - (2 * (2 : α)⁻¹) * ((2 : α) ^ n)⁻¹ := by rw [hw, hh]; constructive_ring
+      _ = 2 - 2 * (1 * ((2 : α)⁻¹ * ((2 : α) ^ n)⁻¹)) := by constructive_ring
 
 /-- **One power past rung 0 fails the test (the sum converges).**
     1 + 1/4 + 1/9 + … + 1/(2ⁿ − 1)² ≤ 2 for every n. -/
-theorem inverse_squares_bounded (n : Nat) : dsum isq n ≤ 2 := by
-  have h := dsum_le_csum isq isq_anti n
+theorem inverse_squares_bounded (n : Nat) : dsum (isq (α := α)) n ≤ 2 := by
+  have h := dsum_le_csum (isq (α := α)) isq_anti n
   rw [csum_isq] at h
-  have hp : 0 < (2 : Rat) ^ n := by
-    have := nr_pos (2 ^ n) (one_le_pow2 n); rw [nr_pow2] at this; exact this
-  have := one_div_pos _ hp
+  have := one_div_pos _ (pow2_pos (α := α) n)
   constructive_linarith
+
+end OrderedField
 
 /-! ## 5. Direction decides: same speed, opposite outcomes -/
 

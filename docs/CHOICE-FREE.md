@@ -388,6 +388,15 @@ their checked versions are in the library.
   decidable equality instead of `grind`, with two small field facts beside it (an inverse from a·b = 1, the inverse of a
   product of nonzero numbers; core's versions reach choice). Leftovers on 0.3.3, 0.3.6 and 0.4.2 lost `simp` and
   `omega`. 48 names came off (4053 on main, after batch B's pass, to 4005).
+- **Dec 18, 2026: the trunk's first pages, field-generic.** Pages 0.1.2, 0.1.6, 0.1.7 and 0.2.1 and the slope moves on
+  page 9.2.5 lost `grind` and `omega`. Field identities clear their denominators with two new facts in
+  `OrderedFieldFacts` (`eq_div_of_mul_eq`, `div_eq_of_eq_mul`, plus `mul_one_div_cancel`) and then call
+  `constructive_ring`; the order-and-sum parts of page 0.1.6 (harmonic and inverse-square sums, condensation, Lipschitz
+  uniqueness) now hold over any ordered field, with the `Rat` versions as settings. Page 0.2.1's remainders mod 42 and 7
+  recurse by nested induction, because a two-argument recursion compiles to well-founded recursion, which reaches choice;
+  `constructive_linarith` with `%` facts reaches choice too, so those steps use `Nat.mod_mod_of_dvd` and `Nat.div_add_mod`.
+  Page 0.1.2's two order-matters identities are written out by hand (no noncommutative prover yet; `Lean.Grind.Ring.mul_neg`
+  reaches choice). 93 names came off (4005 to 3912).
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

@@ -260,7 +260,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.view_as_scaled_one_
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.view_as_scaled_uniform	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Animate	Moves.Animate.yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.decline_none	propext
-FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.decline_some	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.decline_some	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.fold_append	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.fuse	propext
 FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates	Moves.Borrowed.guard_fold	propext
@@ -2138,7 +2138,9 @@ FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.add_pos
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.add_pos_of_pos_of_nonneg	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.add_zero	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.div_def	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.div_eq_of_eq_mul	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.div_mul_cancel	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.eq_div_of_mul_eq	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.eq_neg_of_add_eq_zero	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.eq_of_mul_eq_one	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.eq_of_sub_eq_zero	
@@ -2180,6 +2182,7 @@ FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_ne_
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_neg	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_nonneg	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_one	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_one_div_cancel	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_pos	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_zero	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.natCast_add	
@@ -2230,12 +2233,12 @@ FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.norm_rungOne_circ	propext
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.norm_rungOne_circK	
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.shrink_undo	propext
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.slope_view_as_affine_map	
-FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.slope_view_as_affine_map_neg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.slope_view_as_affine_map_neg_one	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.solve	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.slope_view_as_affine_map_neg	propext
+FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.slope_view_as_affine_map_neg_one	propext
+FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.solve	propext
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.stretch_climb	
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.swap_middle	propext
-FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.unstretch_neg_one	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.unstretch_neg_one	propext
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.view_as_affine_map_compose	propext
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.view_as_affine_map_intercept	
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.view_as_affine_map_zero	propext
@@ -2853,67 +2856,68 @@ FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.two_e
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.wieferich_1093_3511	
 FusedAlgebra.Topics.Fermat.Lean_6_5_3__CounterexampleMap	CounterexampleMap.znorm_mul	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.chain4_corners	propext
-FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.incl_excl3	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.nchain3_corners	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.plane_chain3_den	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.plane_chain3_num	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.plane_lift	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.tangent3	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.velocity3	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.way_back_of_strict_zeta	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.blk_le	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.incl_excl3	propext
+FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.nchain3_corners	
+FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.plane_chain3_den	propext
+FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.plane_chain3_num	propext
+FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.plane_lift	propext
+FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.tangent3	propext
+FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.velocity3	propext
+FusedAlgebra.Topics.Lean_0_1_2__BooleanLattice	BooleanLattice.way_back_of_strict_zeta	
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.blk_le	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.block_start	propext
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.condensation	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.const_block	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.csum_harm	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.csum_isq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.csum_le_dsum	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.dsum_le_csum	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.dsum_succ	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fan_distinct	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fan_step	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.condensation	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.const_block	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.csum_harm	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.csum_isq	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.csum_le_dsum	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.dsum_le_csum	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.dsum_succ	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fan_distinct	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fan_step	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fan_zero	propext
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fsum_append	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fsum_le_dsum	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fsum_mono	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fsum_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.harm_anti	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.harm_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.harmonic_grows	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.inverse_squares_bounded	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.isq_anti	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.le_blk	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.lipschitz_unique	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fsum_append	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fsum_le_dsum	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fsum_mono	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.fsum_nonneg	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.harm_anti	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.harm_nonneg	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.harmonic_grows	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.inverse_squares_bounded	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.isq_anti	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.le_blk	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.lipschitz_unique	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.lt_pow2	propext
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.mirror_lift	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.mirror_step	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.nr_add	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.nr_mono	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.nr_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.nr_pos	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.nr_pow2	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.one_div_pos	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.mirror_lift	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.mirror_step	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.nr_add	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.nr_mono	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.nr_nonneg	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.nr_pos	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.nr_pow2	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.one_div_pos	
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.one_le_pow2	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.pow2_pos	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.pow2_succ	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.rad_out	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.rad_speed	propext
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.recip_diff	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.ric_lift	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.ric_near_one	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.ric_step	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.ric_step_circ	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.riccati_clock	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.riccati_clock_step	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.riccati_hits_wall	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.riccati_quarter_blows_up	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.recip_diff	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.ric_lift	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.ric_near_one	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.ric_step	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.ric_step_circ	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.riccati_clock	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.riccati_clock_step	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.riccati_hits_wall	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.riccati_quarter_blows_up	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.root_sq	
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.rot_perp	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.rot_speed	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.rung1_lift	propext
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.rung1_never_wall	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.rung1_never_wall	propext
 FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.steps_add	propext
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.steps_quarter	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.time_left_pos	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.steps_quarter	propext
+FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse	CircleOp.OsgoodInverse.time_left_pos	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.box_minor_zero	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.cayley_hamilton	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.cube_depth_one	propext
@@ -2922,24 +2926,24 @@ FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.det2_step	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.det_diag_cube	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.det_expand	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.det_one_add_smul	propext
-FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.det_vorticity_strain	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.diag_layers	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.det_vorticity_strain	propext
+FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.diag_layers	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.diff_leibniz	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.dual_inverse	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.dual_units_add	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.e2_expand	propext
-FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.e2_vorticity_strain	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.e2_vorticity_strain	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.eps_sq	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.jma_lift	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.leibniz2	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.minor_is_divergence	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.nilpotent_inverse	propext
-FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.ofTwoPt_twoPt	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.off_wall_inverse	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.ofTwoPt_twoPt	propext
+FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.off_wall_inverse	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.re2_frozen	propext
-FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.re_conserved	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.re_dQ	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.re_dR	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.re_conserved	propext
+FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.re_dQ	propext
+FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.re_dR	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.re_traceless	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.shift_is_corner	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.sq_nonneg_int	propext
@@ -2950,14 +2954,14 @@ FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.sym_e2_nonpos	prope
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.sym_e2_sumsq	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.sym_tr_cube	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.tr_cube_2d	propext
-FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.tr_cube_traceless	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.tr_sq_traceless	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.twoPt_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.twoPt_ofTwoPt	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.twoPt_weight_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.tr_cube_traceless	propext
+FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.tr_sq_traceless	propext
+FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.twoPt_mul	propext
+FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.twoPt_ofTwoPt	propext
+FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.twoPt_weight_zero	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.units_circ	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.units_circK	propext
-FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.wall_no_inverse	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.wall_no_inverse	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.wmul_assoc	propext
 FusedAlgebra.Topics.Lean_0_1_7__JetFields	CircleOp.JetFields.wmul_comm	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.Flow.B_assoc	propext
@@ -2981,9 +2985,9 @@ FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.arrow_values
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.circ_not_dist_add	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.circ_sadd_left	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.circ_sadd_right	propext
-FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.fexpK_lift	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.fexpK_scale	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.fexpK_succ	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.fexpK_lift	propext
+FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.fexpK_scale	
+FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.fexpK_succ	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.fexp_circ_left_fails	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.ftet_fexp_left_fails	
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.ftet_fexp_right_fails	
@@ -2991,12 +2995,12 @@ FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.hyp_arrow	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.hyp_five	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.hyp_four	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.hyp_mod3	propext
-FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.hyp_mod7	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.hyp_mod7	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.hyp_one_left	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.hyp_pos	propext
-FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.hyp_right_dist_fails	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.hyp_right_dist_fails	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.hyp_succ	
-FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.hyp_two_mod42	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.hyp_two_mod42	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.hyp_two_two	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_arrow	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_assoc_iff	propext
@@ -3008,14 +3012,14 @@ FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_eq_fexp	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_eq_fpent	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_eq_ftet	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_eq_sadd	propext
-FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_eq_transport	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_eq_transport	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_identity_iff	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_left_absorb_iff	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_left_dist_iff	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_one_one	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_one_zero	
-FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_right_dist_fails_high	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_right_dist_iff	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_right_dist_fails_high	propext
+FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_right_dist_iff	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_right_dist_le_two	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_right_dist_three_fails	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_right_id_iff	propext
@@ -3025,15 +3029,15 @@ FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_zero
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_zero_left	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_zero_one_one	
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lad_zero_right	
-FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lift_zero_not_injective	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.not_transport_of_comm	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.lift_zero_not_injective	propext
+FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.not_transport_of_comm	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.pow_mod7_cycle	propext
-FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.saddK_lift	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.saddK_scale	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.saddK_lift	propext
+FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.saddK_scale	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.sadd_assoc'	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.sadd_comm'	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.sadd_not_height	propext
-FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.tet_two_mod42	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.tet_two_mod42	propext
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.transport_assoc	
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.transport_comm	
 FusedAlgebra.Topics.Lean_0_2_1__HyperLadder	HyperLadder.two_pow_mod42	propext
@@ -3044,7 +3048,7 @@ FusedAlgebra.Topics.Lean_0_2_2_1__EveryHeightWalk	EveryHeightWalk.yield_height_w
 FusedAlgebra.Topics.Lean_0_2_2_1__EveryHeightWalk	EveryHeightWalk.yield_height_walk_falls_by_step_below_shift	
 FusedAlgebra.Topics.Lean_0_2_2_1__EveryHeightWalk	EveryHeightWalk.yield_repeat_monotone_by_monotone_step	
 FusedAlgebra.Topics.Lean_0_2_2_1__EveryHeightWalk	EveryHeightWalk.yield_repeat_out_undoes_repeat_in	
-FusedAlgebra.Topics.Lean_0_2_2__FractionalRungs	FractionalRungs.dial_or	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_2_2__FractionalRungs	FractionalRungs.dial_or	propext
 FusedAlgebra.Topics.Lean_0_2_2__FractionalRungs	FractionalRungs.dial_three	propext
 FusedAlgebra.Topics.Lean_0_2_2__FractionalRungs	FractionalRungs.fuse_add	propext
 FusedAlgebra.Topics.Lean_0_2_2__FractionalRungs	FractionalRungs.fuse_max	propext, Classical.choice, Quot.sound
@@ -3061,7 +3065,7 @@ FusedAlgebra.Topics.Lean_0_2_3__RungShape	RungShape.flow_zero	propext
 FusedAlgebra.Topics.Lean_0_2_3__RungShape	RungShape.ruled_rung1	propext
 FusedAlgebra.Topics.Lean_0_2_3__RungShape	RungShape.ruled_rung1'	propext
 FusedAlgebra.Topics.Lean_0_2_3__RungShape	RungShape.sheet_diagonal	
-FusedAlgebra.Topics.Lean_0_2_3__RungShape	RungShape.sheet_dial	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_2_3__RungShape	RungShape.sheet_dial	propext
 FusedAlgebra.Topics.Lean_0_2_3__RungShape	RungShape.sheet_edges	propext
 FusedAlgebra.Topics.Lean_0_2_3__RungShape	RungShape.sheet_iff_line	
 FusedAlgebra.Topics.Lean_0_2_3__RungShape	RungShape.sheet_rung0	propext
@@ -3216,7 +3220,7 @@ FusedAlgebra.Topics.Lean_0_4_2__EarlyScience	SimpleLaws.boyle_gain_loss	propext
 FusedAlgebra.Topics.Lean_0_4_2__EarlyScience	SimpleLaws.boyle_partner	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_2__EarlyScience	SimpleLaws.constant_product	propext
 FusedAlgebra.Topics.Lean_0_4_2__EarlyScience	SimpleLaws.cooling	propext
-FusedAlgebra.Topics.Lean_0_4_2__EarlyScience	SimpleLaws.field_lens	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_2__EarlyScience	SimpleLaws.field_lens	propext
 FusedAlgebra.Topics.Lean_0_4_2__EarlyScience	SimpleLaws.inverse_square	propext
 FusedAlgebra.Topics.Lean_0_4_2__EarlyScience	SimpleLaws.kepler_third	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_2__EarlyScience	SimpleLaws.ladder_fib	propext, Classical.choice, Quot.sound
@@ -3228,7 +3232,7 @@ FusedAlgebra.Topics.Lean_0_4_2__EarlyScience	SimpleLaws.nonempty_subsets	propext
 FusedAlgebra.Topics.Lean_0_4_2__EarlyScience	SimpleLaws.parallel_is_inverted_addition	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_2__EarlyScience	SimpleLaws.product_error	propext
 FusedAlgebra.Topics.Lean_0_4_2__EarlyScience	SimpleLaws.product_error_corner	propext
-FusedAlgebra.Topics.Lean_0_4_2__EarlyScience	SimpleLaws.squeeze_multiplies	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_2__EarlyScience	SimpleLaws.squeeze_multiplies	propext
 FusedAlgebra.Topics.Lean_0_4_2__GeometryTrig	SimpleLaws.angle_addition	propext
 FusedAlgebra.Topics.Lean_0_4_2__GeometryTrig	SimpleLaws.box_corners	propext
 FusedAlgebra.Topics.Lean_0_4_2__GeometryTrig	SimpleLaws.cube_layers	propext

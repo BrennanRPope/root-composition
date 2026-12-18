@@ -255,15 +255,15 @@ variable {R : Type} [CommRing R]
 
 /-- On dial −1 a slope reads 1 − a: the chance that an event doesn't happen. -/
 theorem slope_view_as_affine_map_neg_one (a : R) : (view_as_affine_map (-1) a).slope = 1 - a := by
-  rw [slope_view_as_affine_map]; grind
+  rw [slope_view_as_affine_map]; constructive_ring
 
 /-- …and reading the chance back: 1 minus the slope gives the element. -/
 theorem unstretch_neg_one (a : R) : 1 - (view_as_affine_map (-1) a).slope = a := by
-  rw [slope_view_as_affine_map_neg_one]; grind
+  rw [slope_view_as_affine_map_neg_one]; constructive_ring
 
 /-- On dial −d a slope reads 1 − d·a: the squeeze factor of a lens of power a over a gap d (page 0.4.2). -/
 theorem slope_view_as_affine_map_neg (d a : R) : (view_as_affine_map (-d) a).slope = 1 - d * a := by
-  rw [slope_view_as_affine_map]; grind
+  rw [slope_view_as_affine_map]; constructive_ring
 
 end Ring
 
@@ -274,7 +274,8 @@ variable {K : Type} [Field K]
     piece of field arithmetic, done once.
     Not an RCL move: the move solve was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `eq_div_iff`; `AffineEquiv`. -/
 theorem solve (f : Aff K) (c : K) (h : f.slope ≠ 0) : f.apply ((c - f.b) / f.slope) = c := by
-  simp only [Aff.apply] at *; grind
+  show f.slope * ((c - f.b) / f.slope) + f.b = c
+  rw [OrderedFieldFacts.mul_comm f.slope, OrderedFieldFacts.div_mul_cancel h]; constructive_ring
 
 end Field
 
