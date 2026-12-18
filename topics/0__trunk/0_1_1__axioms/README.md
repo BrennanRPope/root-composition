@@ -26,7 +26,7 @@ A set with 0, +, − and the primitive ⊕, plus one constant w (the wall):
 | M3 | a ⊕ w = w | the wall: a side of length 0 flattens any box (w is −1) |
 | M4 | a ⊕ (b + c) = (a ⊕ b) + (a ⊕ c) − a | cut a box in two along one side; the shared unit strip is counted once |
 
-For fractions add more: F1, 0 ≠ w; F2, a map back with a ⊕ back(a) = 0 for every a off the wall; F3, back(w) = w; and F4, back(back(a)) = a. Until Dec 18, 2026, F2 only said a way back exists and the reciprocal was picked out of it with the axiom of choice; on Brennan's yes ("Yes to both") the field carries the map, the way constructive algebra states a field, so nothing here needs choice. F3 is the 1/0 = 0 convention core Lean's fields ask for. F4 holds on each side of the wall separately from F1 to F3, but joining the sides needs "every a is on the wall or off it", which constructive logic doesn't give for free; it is the involution law of Bergstra and Tucker's meadows.
+For fractions add more: F1, 0 ≠ w; F2, a map back with a ⊕ back(a) = 0 for every a off the wall; F3, back(w) = w; and F4, a test that tells whether a is on the wall. Until Dec 18, 2026, F2 only said a way back exists and the reciprocal was picked out of it with the axiom of choice; on Brennan's yes ("Yes to both") the field carries the map, the way constructive algebra states a field, so nothing here needs choice. F3 is the 1/0 = 0 convention core Lean's fields ask for. F4 is there because constructive logic doesn't give "every a is on the wall or off it" for free; with it the field is a discrete field (Mines, Richman and Ruitenburg). On Brennan's pick (Dec 18, 2026: "Switch to zero test") it replaced the earlier F4, back(back(a)) = a, the involution law of Bergstra and Tucker's meadows, which is now proved one side of the wall at a time (`back_back`). Every number system the library uses already has the test.
 
 **Proved:** "0 is the identity of ⊕" is not needed as an axiom; it follows from M4. **Proved:** M1, M2, M3 and M4 are each independent, with a counter-model for each: 2×2 matrices break only M1; a three-number algebra with x·x = y, y·y = x breaks only M2; whole numbers with a ⊕ b = a + b + 2ab (your weighted family at k = 2) break only M3, because its wall would be −1/2; whole numbers with a ⊕ b = a·b break only M4.
 
@@ -58,7 +58,7 @@ Level 1 (all **proved**):
   - M3 → a·w = −a → a·1 = a
   - → every mult-add ring is a commutative ring, and in it a + b + ab is exactly ⊕
   - → every commutative ring is a mult-add ring, and the round trip changes nothing
-- F1–F4 → a reciprocal a⁻¹ built from the map back, with a⁻¹⁻¹ = a by F4 → every mult-add field is a field
+- F1–F4 → a reciprocal a⁻¹ built from the map back, with back(back(a)) = a proved by the F4 test, so a⁻¹⁻¹ = a → every mult-add field is a field
 
 Level 2 (all **proved**):
 

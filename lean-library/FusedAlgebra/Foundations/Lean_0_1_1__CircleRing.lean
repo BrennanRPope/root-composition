@@ -27,7 +27,7 @@
   * in that ring the library's circle operation a + b + ab IS the primitive ◯ (`add_add_mul_eq_circ`),
   * every commutative ring is a circle-operation ring (`ofCommRing`), and going there and
     back changes nothing (`roundtrip_circ`, `roundtrip_mul`),
-  * a circle-operation field (one more axiom: everything off the wall has a way back) is a
+  * a circle-operation field (everything off the wall has a way back, and we can tell what is on the wall) is a
     field (`instField`).
 
   LIBRARY NOTE: copied from axioms/lean/Axioms/MultAddRing.lean (Nov 25) as Foundations/Lean_0_1_1__CircleRing.
@@ -288,17 +288,22 @@ theorem roundtrip_wall (R : Type) [CircRing R] :
                                        (every box off the wall can be undone,
                                         and the field says how)
     F3  back w = w                     (the wall has no way back; back leaves it where it is)
-    F4  back (back a) = a              (undoing the undo gives a back)
+    F4  every a is on the wall or off it, and we can tell which
+                                       (a test: `is_wall a` decides a = w)
 
   F2 carries the way back as data, a map, rather than only saying one exists (Dec 18, 2026, Brennan's yes:
   "Yes to both"). Saying it exists and then picking one needed the axiom of choice (`Classical.choose`); carrying
   the map is how constructive algebra states a field (a "discrete field" with its inverse given), and it is what
   makes the reciprocal below choice-free. F3 is the convention that makes 1/0 = 0, the one core Lean's
-  `Lean.Grind.Field` asks for (`inv_zero`); the existence form of F2 is kept as the theorem `way_back`. F4 follows
-  from F1 to F3 on each side of the wall separately (off it, way backs are unique; on it, F3), but joining the two
-  sides needs "every a is on the wall or off it", which constructive logic doesn't give for free, so F4 is stated.
-  It is the involution law of Bergstra and Tucker's meadows (zero-totalised fields), and it gives 1/(1/a) = a
-  without splitting cases (`inv_inv'`).
+  `Lean.Grind.Field` asks for (`inv_zero`); the existence form of F2 is kept as the theorem `way_back`.
+  F4 is the test that says which side of the wall an element is on (Dec 18, 2026, Brennan's pick: "Switch to zero
+  test"). Constructive logic doesn't give "on the wall or off it" for free, so a field states it, carried as data
+  like F2's map; with it the field is a discrete field in the sense of Mines, Richman and Ruitenburg. It replaced
+  an earlier F4, back (back a) = a, the involution law of Bergstra and Tucker's meadows, which is now the theorem
+  `back_back`, proved one side of the wall at a time (on it by F3, off it because way backs are unique). The test
+  assumes a little more than that rule did, but every number system the library uses has it already (fractions,
+  whole numbers, integers, finite fields), and later facts such as 1/(ab) = (1/a)(1/b) need it anyway. No instance
+  may fill it with classical decidability: the choice check would catch it.
 -/
 
 class CircField (R : Type) extends CircRing R where
@@ -306,7 +311,7 @@ class CircField (R : Type) extends CircRing R where
   back : R → R
   circ_back : ∀ a, a ≠ wall → circ a (back a) = zero
   back_wall : back wall = wall
-  back_back : ∀ a, back (back a) = a
+  is_wall : ∀ a, Decidable (a = wall)
 
 namespace CircField
 
@@ -327,6 +332,25 @@ theorem zero_ne_one' : (0 : R) ≠ 1 := by
 
 /-- F2 in its existence form: everything off the wall has a way back. -/
 theorem way_back (a : R) (h : a ≠ wall) : ∃ b, circ a b = zero := ⟨back a, circ_back a h⟩
+
+instance (a : R) : Decidable (a = wall) := is_wall a
+
+/-- Way backs are unique: if a ◯ b = 0 and a ◯ c = 0 then b = c. -/
+theorem way_back_unique {a b c : R} (hb : circ a b = zero) (hc : circ a c = zero) : b = c := by
+  calc b = circ zero b := (zero_circ b).symm
+    _ = circ (circ a c) b := by rw [hc]
+    _ = circ (circ a b) c := by rw [circ_assoc, circ_comm c b, ← circ_assoc]
+    _ = c := by rw [hb, zero_circ]
+
+/-- Undoing the undo gives a back: back (back a) = a, one side of the wall at a time. -/
+theorem back_back (a : R) : back (back a) = a :=
+  match is_wall a with
+  | .isTrue h => by rw [h, back_wall, back_wall]
+  | .isFalse h =>
+    have hb : back a ≠ wall := fun e => zero_ne_wall (R := R) (by
+      rw [← circ_back a h, e, circ_wall])
+    way_back_unique (a := back a)
+      (circ_back (back a) hb) (by rw [circ_comm]; exact circ_back a h)
 
 /-- The reciprocal, built from the way back: if (a − 1) ◯ b = 0 then a·(1 + b) = 1. -/
 def inv (a : R) : R := 1 + back (a + wall)

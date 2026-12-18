@@ -325,7 +325,7 @@ example : ∃ p ∈ [2, 7, 11, 15], ∃ q ∈ [2, 7, 11, 15], p ≠ q ∧ p % 3 
 example : (1 : Rat) ^ 2 * ((2 + 1) * 2 - 2 * 1) ≤ 2 ^ (2 + 1) := Moves.ProofGolf.AMGM.yield_power_curve_above_tangent_line (by decide) (by decide) 2
 
 -- move: yield alternating sum between zero and first term | query | candidate | Moves.ProofGolf.Alternating.yield_alternating_sum_between_zero_and_first_term
-example : 0 ≤ Moves.ProofGolf.Alternating.altSum (fun _ => 1) 3 ∧ Moves.ProofGolf.Alternating.altSum (fun _ => 1) 3 ≤ 1 :=
+example : 0 ≤ Moves.ProofGolf.Alternating.altSum (fun _ => (1 : Rat)) 3 ∧ Moves.ProofGolf.Alternating.altSum (fun _ => (1 : Rat)) 3 ≤ 1 :=
   Moves.ProofGolf.Alternating.yield_alternating_sum_between_zero_and_first_term 3 (fun _ => 1) (fun _ => by decide) (fun _ => Rat.le_refl)
 
 -- move: yield lower bound by reverse triangle | query | candidate | Moves.ProofGolf.ReverseTriangle.yield_lower_bound_by_reverse_triangle
