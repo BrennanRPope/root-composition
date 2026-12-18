@@ -338,9 +338,6 @@ theorem le_gridAt {a w : 𝕜} (hw : 0 ≤ w) (k : Nat) : a ≤ gridAt a w k := 
 theorem gridAt_le_succ {a w : 𝕜} (hw : 0 ≤ w) (k : Nat) : gridAt a w k ≤ gridAt a w (k + 1) := by
   simp only [gridAt]; rw [OrderedFieldFacts.natCast_add, Semiring.natCast_one]; constructive_linarith
 
-theorem gridAt_pos {a w : 𝕜} (ha : 0 < a) (hw : 0 ≤ w) (k : Nat) : 0 < gridAt a w k :=
-  OrderedFieldFacts.lt_of_lt_of_le ha (le_gridAt hw k)
-
 theorem id_gap_join {P P1 P2 Q Q1 Q2 : Bracket 𝕜} (S Ea Eb Ec : Bracket 𝕜) (hP : P ≈ add P1 P2) (hQ : Q ≈ add Q1 Q2) :
     sub (sub P (mul S Q)) (sub Ea Ec) ≈
       add (sub (sub P1 (mul S Q1)) (sub Ea Eb)) (sub (sub P2 (mul S Q2)) (sub Eb Ec)) := by
@@ -582,10 +579,6 @@ theorem gapOn_join {x y z : 𝕜} (hx : a ≤ x) (hxy : x ≤ y) (hyz : y ≤ z)
   id_gap_join C.scale _ _ _
     (yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights _ _ _ (fun _ _ _ => equal_refl _) (fun _ _ _ => equal_refl _))
     (yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights _ _ _ (fun _ _ _ => equal_refl _) (fun _ _ _ => equal_refl _))
-
-theorem gapOn_end_congr {x y y' : 𝕜} (hx : a ≤ x) (h : y = y') (hxy : x ≤ y) (hy : y ≤ b) (hxy' : x ≤ y')
-    (hy' : y' ≤ b) : C.gapOn hx hxy hy ≈ C.gapOn hx hxy' hy' := by
-  subst h; exact equal_refl _
 
 end Part
 

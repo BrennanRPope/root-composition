@@ -51,29 +51,20 @@ def seriesAt (c : Nat → α) (s : α) (N : Nat) : α := rsum (fun k => c k * ex
 theorem seriesAt_succ (c : Nat → α) (s : α) (N : Nat) :
     seriesAt c s (N + 1) = seriesAt c s N + c N * expTerm s N := rfl
 
-/-- One bound for every partial sum of exp M: the cut at the start (the rest halves). -/
-def expBound (M : α) : α := expSum M (expStart M) + 2 * expTerm M (expStart M)
-
-theorem expSum_le_expBound {M : α} (hM : 0 ≤ M) (N : Nat) : expSum M N ≤ expBound M := by
-  unfold expBound
-  have hE := expTerm_nonneg hM (expStart M)
-  rcases Nat.lt_or_ge N (expStart M) with h | h
-  · have := expSum_mono hM (Nat.le_of_lt h); constructive_linarith
-  · have := expSum_tail_le hM (Nat.le_refl (expStart M)) (N - expStart M)
-    rw [show expStart M + (N - expStart M) = N by constructive_linarith] at this; exact this
-
-theorem expBound_nonneg {M : α} (hM : 0 ≤ M) : 0 ≤ expBound M := by
-  have := expSum_le_expBound hM 0; simp only [expSum] at this; exact this
+-- `expBound`, `expSum_le_expBound`, `expBound_nonneg`: the same definition and facts as `NumberCurves.expSumCeiling`,
+-- `NumberCurves.expSum_le_ceiling` and `NumberCurves.expSumCeiling_nonneg` (page 9.2.5.4.16), kept there (one proof
+-- per fact, Dec 18, 2026): every partial sum of exp M sits under the sum up to its start plus twice its start term.
 
 /-- **The series moves slowly**: for s, t in [−M, M] within d, the partial sums of cos (or sin) are within
-    d · expBound M. -/
+    d · `expSumCeiling M` (page 9.2.5.4.16). -/
 theorem series_close_of_points_close {c : Nat → α} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c n = -1)
     {s t M d : α} (hs : -M ≤ s ∧ s ≤ M) (ht : -M ≤ t ∧ t ≤ M) (hd : -d ≤ s - t ∧ s - t ≤ d) (N : Nat) :
-    -(d * expBound M) ≤ seriesAt c s N - seriesAt c t N ∧ seriesAt c s N - seriesAt c t N ≤ d * expBound M := by
+    -(d * NumberCurves.expSumCeiling M) ≤ seriesAt c s N - seriesAt c t N ∧
+      seriesAt c s N - seriesAt c t N ≤ d * NumberCurves.expSumCeiling M := by
   have hM : 0 ≤ M := by constructive_linarith
   have hd0 : 0 ≤ d := by constructive_linarith
-  have hB := expBound_nonneg hM
-  have hdB : 0 ≤ d * expBound M := yield_product_keeps_sign_above_zero .weak hd0 hB
+  have hB := NumberCurves.expSumCeiling_nonneg hM
+  have hdB : 0 ≤ d * NumberCurves.expSumCeiling M := yield_product_keeps_sign_above_zero .weak hd0 hB
   -- the sums after N + 1 terms differ by at most d · (the first N terms of exp M)
   have key : ∀ N, -(d * expSum M N) ≤ seriesAt c s (N + 1) - seriesAt c t (N + 1) ∧
       seriesAt c s (N + 1) - seriesAt c t (N + 1) ≤ d * expSum M N := by
@@ -91,12 +82,12 @@ theorem series_close_of_points_close {c : Nat → α} (hc : ∀ n, c n = 1 ∨ c
       constructor <;> constructive_linarith
   cases N with
   | zero =>
-    show -(d * expBound M) ≤ (0 : α) - 0 ∧ (0 : α) - 0 ≤ d * expBound M
+    show -(d * NumberCurves.expSumCeiling M) ≤ (0 : α) - 0 ∧ (0 : α) - 0 ≤ d * NumberCurves.expSumCeiling M
     constructor <;> constructive_linarith
   | succ N =>
     have h1 := key N
-    have h2 : d * expSum M N ≤ d * expBound M :=
-      yield_product_monotone_in_one_input .weak .second (expSum_le_expBound hM N) hd0
+    have h2 : d * expSum M N ≤ d * NumberCurves.expSumCeiling M :=
+      yield_product_monotone_in_one_input .weak .second (NumberCurves.expSum_le_ceiling hM N) hd0
     constructor <;> constructive_linarith
 
 /-- **Past the start the series is settled**: once K is past exp M's start, the first K + j terms at s in [−M, M]
@@ -140,16 +131,16 @@ section TrigOfNumber
 
 variable (c : Nat → α) (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c n = -1) (X : Bracket α)
 
-/-- Cut k from below: the series at X's lower cut, to k + start terms, less the rest and less expBound times the
+/-- Cut k from below: the series at X's lower cut, to k + start terms, less the rest and less `expSumCeiling` times the
     bracket's width. -/
 def trigLo (k : Nat) : α :=
   seriesAt c (X.lo k) (k + expStart (cutBound X)) - 2 * expTerm (cutBound X) (k + expStart (cutBound X))
-    - expBound (cutBound X) * (X.hi k - X.lo k)
+    - NumberCurves.expSumCeiling (cutBound X) * (X.hi k - X.lo k)
 
 /-- Cut k from above: the same, plus. -/
 def trigHi (k : Nat) : α :=
   seriesAt c (X.lo k) (k + expStart (cutBound X)) + 2 * expTerm (cutBound X) (k + expStart (cutBound X))
-    + expBound (cutBound X) * (X.hi k - X.lo k)
+    + NumberCurves.expSumCeiling (cutBound X) * (X.hi k - X.lo k)
 
 include hc in
 /-- **The partial sums sit between the cuts**: at any fraction s inside X's step-n bracket, the series to N terms
@@ -202,17 +193,17 @@ theorem expTerm_eventually_le {M : α} (hM : 0 ≤ M) (N0 : Nat) {ε : α} (hε 
 
 theorem trig_cuts_close (ε : α) (hε : 0 < ε) : ∃ k, trigHi c X k - trigLo c X k ≤ ε := by
   have hM : 0 ≤ cutBound X := OrderedFieldFacts.add_nonneg (size_nonneg _) (size_nonneg _)
-  have hB := expBound_nonneg hM
+  have hB := NumberCurves.expSumCeiling_nonneg hM
   have h01 := OrderedFieldFacts.zero_lt_one (α := α)
   obtain ⟨N, -, hN, hNε⟩ := expTerm_eventually_le hM 0 (show 0 < ε / 4 by constructive_linarith)
-  have hpos : (0 : α) < 4 * (expBound (cutBound X) + 1) := by constructive_linarith
-  obtain ⟨δ, hδdef⟩ : ∃ δ, δ = ε * (4 * (expBound (cutBound X) + 1))⁻¹ := ⟨_, rfl⟩
+  have hpos : (0 : α) < 4 * (NumberCurves.expSumCeiling (cutBound X) + 1) := by constructive_linarith
+  obtain ⟨δ, hδdef⟩ : ∃ δ, δ = ε * (4 * (NumberCurves.expSumCeiling (cutBound X) + 1))⁻¹ := ⟨_, rfl⟩
   have hδ : 0 < δ := hδdef ▸ yield_product_keeps_sign_above_zero .strict hε (yield_inverse_keeps_sign_above_zero .strict hpos)
-  have hδε : 4 * (expBound (cutBound X) + 1) * δ = ε := by
-    have h1 : (4 * (expBound (cutBound X) + 1)) * (4 * (expBound (cutBound X) + 1))⁻¹ = 1 :=
+  have hδε : 4 * (NumberCurves.expSumCeiling (cutBound X) + 1) * δ = ε := by
+    have h1 : (4 * (NumberCurves.expSumCeiling (cutBound X) + 1)) * (4 * (NumberCurves.expSumCeiling (cutBound X) + 1))⁻¹ = 1 :=
       yield_equal_one_from_product_with_inverse .second _ (OrderedFieldFacts.ne_of_gt hpos)
-    have : 4 * (expBound (cutBound X) + 1) * δ =
-        ε * ((4 * (expBound (cutBound X) + 1)) * (4 * (expBound (cutBound X) + 1))⁻¹) := by
+    have : 4 * (NumberCurves.expSumCeiling (cutBound X) + 1) * δ =
+        ε * ((4 * (NumberCurves.expSumCeiling (cutBound X) + 1)) * (4 * (NumberCurves.expSumCeiling (cutBound X) + 1))⁻¹) := by
       rw [hδdef]; constructive_ring
     rw [this, h1]; constructive_ring
   obtain ⟨j, hj⟩ := X.narrows δ hδ
@@ -221,7 +212,7 @@ theorem trig_cuts_close (ε : α) (hε : 0 < ε) : ∃ k, trigHi c X k - trigLo 
   have hw0 : 0 ≤ X.hi k - X.lo k := by have := X.lo_le_hi k; constructive_linarith
   have hE := expTerm_le_past_start hM hN (j + expStart (cutBound X))
   rw [show N + (j + expStart (cutBound X)) = k + expStart (cutBound X) by constructive_linarith] at hE
-  have hm : expBound (cutBound X) * (X.hi k - X.lo k) ≤ expBound (cutBound X) * δ :=
+  have hm : NumberCurves.expSumCeiling (cutBound X) * (X.hi k - X.lo k) ≤ NumberCurves.expSumCeiling (cutBound X) * δ :=
     yield_product_monotone_in_one_input .weak .second (OrderedFieldFacts.le_trans hw hj) hB
   have hδ0 := yield_weak_bound_from_strict_bound hδ
   refine ⟨k, ?_⟩

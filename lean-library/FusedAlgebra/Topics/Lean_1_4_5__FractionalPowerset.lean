@@ -35,6 +35,8 @@
   files. It imports nothing, so it can build anywhere in the order. No exact twins.
 -/
 
+import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+
 namespace FractionalPowerset
 
 /-! ## 1. The finite wall -/
@@ -97,10 +99,9 @@ theorem no_descending (s : Nat → Nat) (h : ∀ k, s (k + 1) < s k) : False := 
 
 theorem no_descending_wf {α : Type} (lt : α → α → Prop) (wf : WellFounded lt)
     (s : Nat → α) (h : ∀ k, lt (s (k + 1)) (s k)) : False := by
-  have key : ∀ a, ∀ k, s k ≠ a := fun a =>
-    wf.induction (C := fun x => ∀ k, s k ≠ x) a
-      (fun x ih k hk => ih (s (k + 1)) (hk ▸ h k) (k + 1) rfl)
-  exact key (s 0) 0 rfl
+  -- The descent move with P x = "x is a value of the sequence" (one proof per fact).
+  exact Moves.Missing.yield_property_holds_nowhere_by_descent_along_well_founded_order wf
+    (P := fun x => ∃ k, s k = x) (fun _ ⟨k, hk⟩ => ⟨s (k + 1), hk ▸ h k, k + 1, rfl⟩) (s 0) ⟨0, rfl⟩
 
 /-- `F k` plays the role of `P^(1/2^k)`: each level composed with itself
     gives the level above, all levels are monotone, and the top level

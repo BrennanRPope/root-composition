@@ -44,6 +44,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_0_1_7__JetFields
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 open CircleOp
 
 namespace Fermat3
@@ -906,7 +907,7 @@ theorem step {x y z : Int} (hs : Sol x y z) (hz : z % 2 = 0) :
 /-- No primitive solution exists (infinite descent on |xyz|). -/
 theorem no_sol : ∀ n : Nat, ∀ x y z : Int, (x * y * z).natAbs = n → ¬ Sol x y z := by
   intro n
-  induction n using Nat.strongRecOn with
+  induction n using WholeNumberFacts.strong_induction with
   | _ n ih =>
     intro x y z hn hs
     have key : ∀ x y z : Int, Sol x y z → z % 2 = 0 → (x * y * z).natAbs = n → False := by

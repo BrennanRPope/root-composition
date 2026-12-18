@@ -15,7 +15,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
-### 2026-12-18 · moved: axiom 7c to the core results (2.15), draft on a branch
+### 2026-12-18 · moved: axiom 7c to the core results (2.15)
 
 - **What changed:** axiom 7c, "meetings lose nothing", becomes core result 2.15, "Meetings lose nothing". With a meeting
   as core result 2.13 defines it (axiom 1's combined pick), the record keeps both cells (`record_keeps_both`, new),
@@ -36,7 +36,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 - **Pages and claims affected:** docs/AXIOMS.md (section 1's 7c bullet and the independence bullet, the opening
   summary, the assumptions line, section 4's flagged-readings line, new section 2.15); round 15 on page 4.4.29.32.1.3;
   K565, P0790; claims that cite axiom 7c (C120 and its dependents) now mean 2.15.
-- **Commit:** on branch claude/project-thread-grdfdh, not merged; the merge waits on Brennan's word.
+- **Commit:** merged to main Dec 18, 2026, 19:20 UTC (Brennan, typed: "Yes" to "Should I merge core result 2.15 to main?").
 
 ### 2026-12-18 · moved: axiom 7b to the core results (2.14)
 

@@ -83,7 +83,7 @@ def scaledHeights : BoxHeights a b where
   floor m x y := max (K.lo m) 0 * R.floor m x y
   ceiling m x y := K.hi m * R.ceiling m x y
   floor_ok m x y hx hxy hy t ht h1 h2 :=
-    le_trans (mul_ofRat _ _).2 (bracket_mul_le_mul_of_nonneg (fun _ => HalfSquare.le_max_right _ _)
+    le_trans (mul_ofRat _ _).2 (bracket_mul_le_mul_of_nonneg (fun _ => OrderedFieldFacts.le_max_right _ _)
       (fun _ => RisingFallingPrecision.floor_nonneg R m x y) (RisingFalling.ofRat_max_lo_le K hK m)
       (R.floor_ok m x y hx hxy hy t ht h1 h2))
   ceiling_ok m x y hx hxy hy t ht h1 h2 :=
@@ -112,9 +112,9 @@ def scaledHeights : BoxHeights a b where
     have hh : K.hi (max m1 NK) ≤ K.hi 0 := hi_anti K (Nat.zero_le _)
     have hh0 : 0 ≤ K.hi (max m1 NK) := hK _
     have hl := K.lo_le_hi (max m1 NK)
-    have ml := HalfSquare.le_max_right (K.lo (max m1 NK)) 0
-    have ml' := HalfSquare.le_max_left (K.lo (max m1 NK)) 0
-    have mh := HalfSquare.max_le hl hh0
+    have ml := OrderedFieldFacts.le_max_right (K.lo (max m1 NK)) 0
+    have ml' := OrderedFieldFacts.le_max_left (K.lo (max m1 NK)) 0
+    have mh := OrderedFieldFacts.max_le hl hh0
     have p1 := mul_le_mul_of_nonneg hh0 hh (show 0 ≤ gridSum a b (R.ceiling (max m1 NK)) n -
       gridSum a b (R.floor (max m1 NK)) n by constructive_linarith) (show _ ≤ ε * (2 * (K.hi 0 + 1))⁻¹ by constructive_linarith)
     have p2 := mul_le_mul_of_nonneg (show 0 ≤ K.hi (max m1 NK) - max (K.lo (max m1 NK)) 0 by constructive_linarith)
@@ -143,7 +143,7 @@ theorem yield_equal_area_of_scaled_curve_and_scaled_area_of_rising_falling :
   constructor
   · show ofRat (gridSum a b (fun x y => max (K.lo m) 0 * R.floor m x y) n) ≤ _
     rw [gridSum_mul_left]
-    exact le_trans (mul_ofRat _ _).2 (bracket_mul_le_mul_of_nonneg (fun _ => HalfSquare.le_max_right _ _)
+    exact le_trans (mul_ofRat _ _).2 (bracket_mul_le_mul_of_nonneg (fun _ => OrderedFieldFacts.le_max_right _ _)
       (fun _ => F0) (RisingFalling.ofRat_max_lo_le K hK m) G.1)
   · show _ ≤ ofRat (gridSum a b (fun x y => K.hi m * R.ceiling m x y) n)
     rw [gridSum_mul_left]
@@ -395,11 +395,11 @@ theorem pow_neg_mul_pow : mul (powOfNumber c hc (neg S)) (powOfNumber c hc S) �
     (equal_trans (powOfNumber_congr c hc (equal_trans (add_comm _ _) (sub_self S))) (powOfNumber_zero_equal_one c hc))
 
 include hc in
-theorem inner_rate_pos (j : Nat) : 0 < innerEnd j * c⁻¹ := OrderedFieldFacts.mul_pos (innerEnd_pos j) (inv_pos_rat hc)
+theorem inner_rate_pos (j : Nat) : 0 < innerEnd j * c⁻¹ := OrderedFieldFacts.mul_pos (innerEnd_pos j) (OrderedFieldFacts.inv_pos_of_pos hc)
 
 include hc in
 theorem inner_le_outer_rate (j : Nat) : innerEnd j * c⁻¹ ≤ outerEnd j * c⁻¹ :=
-  OrderedFieldFacts.mul_le_mul_of_nonneg_right (innerEnd_le_outerEnd j) (OrderedFieldFacts.le_of_lt (inv_pos_rat hc))
+  OrderedFieldFacts.mul_le_mul_of_nonneg_right (innerEnd_le_outerEnd j) (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos hc))
 
 /-- The area under t^(s−1)·e^(−ct) out to step j: from 2^(−(j+1))/c to (j + 1)/c. -/
 def gammaRateStep (j : Nat) : Bracket Rat :=

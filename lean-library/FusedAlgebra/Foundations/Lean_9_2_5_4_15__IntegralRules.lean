@@ -17,8 +17,8 @@
 
   Since Dec 18, 2026 everything here holds in any ordered field with whole numbers above every element (the
   fractions of page 9.2.5.7, or core's `Rat`), proved without choice. Until then the split used that a, b and c are
-  fractions, so b − a and c − b are whole numbers of one 1/D (`exists_common_grid`, kept at `Rat`); the edge of a
-  fine grid near b replaced it.
+  fractions, so b − a and c − b are whole numbers of one 1/D (`exists_common_grid`, on `Rat`); the edge of a fine grid
+  near b replaced it, and the unused grid fact was deleted on Brennan's yes (Dec 18, 2026).
 
   Known math: all of it (linearity, monotonicity and additivity of the Riemann integral). Ours: the route on brackets
   in core Lean. Core Lean only, no `sorry`.
@@ -581,24 +581,5 @@ theorem yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve {f : 
   constructor <;> constructive_linarith
 
 end Generic
-
-/-- Two lengths that are fractions fit one grid: both are whole numbers of boxes of width 1/D. Stated on core's
-    `Rat` (it reads the numerator and denominator), so it reaches choice; the split no longer uses it. -/
-theorem exists_common_grid (r s : Rat) (hr : 0 ≤ r) (hs : 0 ≤ s) :
-    ∃ u v D : Nat, 0 < D ∧ r * (D : Rat) = (u : Rat) ∧ s * (D : Rat) = (v : Rat) := by
-  have num_den : ∀ q : Rat, q * (q.den : Rat) = (q.num : Rat) := by
-    intro q
-    have h1 : q = (q.num : Rat) / (q.den : Rat) := by rw [← Rat.mkRat_eq_div, Rat.mkRat_self]
-    have h3 : (q.den : Rat) * (q.den : Rat)⁻¹ = 1 := Rat.mul_inv_cancel _ (by exact_mod_cast q.den_nz)
-    rw [Rat.div_def] at h1
-    conv => lhs; rw [h1]
-    grind
-  have toNat_cast : ∀ q : Rat, 0 ≤ q → ((q.num.toNat : Nat) : Rat) = (q.num : Rat) := by
-    intro q hq
-    have := Int.toNat_of_nonneg (Rat.num_nonneg.mpr hq)
-    rw [← this]; push_cast; rfl
-  refine ⟨r.num.toNat * s.den, s.num.toNat * r.den, r.den * s.den, Nat.mul_pos r.den_pos s.den_pos, ?_, ?_⟩
-  · push_cast; rw [toNat_cast r hr, ← num_den r]; grind
-  · push_cast; rw [toNat_cast s hs, ← num_den s]; grind
 
 end Moves.Limits.IntegralRules

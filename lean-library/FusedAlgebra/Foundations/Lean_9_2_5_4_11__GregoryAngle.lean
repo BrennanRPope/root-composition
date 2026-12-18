@@ -25,6 +25,7 @@
 
 import FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_4_16__NumberCurves
+import FusedAlgebra.Foundations.Lean_9_2_5_4_24__FractionPowers
 
 namespace Moves.Limits.GregoryAngle
 
@@ -51,15 +52,8 @@ set_option linter.unusedSectionVars false
 
 /-! ## Gregory's sum moves like h/(1 + a²) over a short step -/
 
-theorem pow_le_pow_of_le {a b : α} (ha : 0 ≤ a) (hab : a ≤ b) : ∀ n : Nat, a ^ n ≤ b ^ n
-  | 0 => by rw [OrderedFieldFacts.pow_zero, OrderedFieldFacts.pow_zero]; exact OrderedFieldFacts.le_refl
-  | n + 1 => by
-    have ih := pow_le_pow_of_le ha hab n
-    have h0 : 0 ≤ a ^ n := yield_product_keeps_sign_above_zero_power .weak ha
-    rw [view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off]
-    have s1 := yield_product_monotone_in_one_input .weak .second hab h0
-    have s2 := yield_product_monotone_in_one_input .weak .first ih (show 0 ≤ b by gregory_arith)
-    gregory_arith
+-- `pow_le_pow_of_le`: same statement as `Moves.Limits.FractionPowers.pow_le_pow_of_le` (page 9.2.5.4.24), kept there
+-- (one proof per fact, Dec 18, 2026): 0 ≤ a ≤ b gives aⁿ ≤ bⁿ.
 
 /-- The step of a power: (n + 1)·aⁿ·h ≤ bⁿ⁺¹ − aⁿ⁺¹ ≤ (n + 1)·bⁿ·h, h = b − a. -/
 theorem pow_step_between {a b : α} (ha : 0 ≤ a) (hab : a ≤ b) : ∀ n : Nat,
@@ -73,7 +67,7 @@ theorem pow_step_between {a b : α} (ha : 0 ≤ a) (hab : a ≤ b) : ∀ n : Nat
     have hb : 0 ≤ b := by gregory_arith
     have hh : 0 ≤ b - a := by gregory_arith
     have han : 0 ≤ a ^ n := yield_product_keeps_sign_above_zero_power .weak ha
-    have hle := pow_le_pow_of_le ha hab (n + 1)
+    have hle := FractionPowers.pow_le_pow_of_le ha hab (n + 1)
     have e2 : a ^ (n + 1) = a ^ n * a := view_as_power_with_one_factor_split_off a n
     have e3 : b ^ (n + 1) = b ^ n * b := view_as_power_with_one_factor_split_off b n
     have e1 : b ^ (n + 1 + 1) - a ^ (n + 1 + 1) = b * (b ^ n * b - a ^ n * a) + a ^ n * a * (b - a) := by
@@ -136,7 +130,7 @@ theorem evenSum_le {a b : α} (ha : 0 ≤ a) (hab : a ≤ b) : ∀ n, evenSum a 
   | 0 => OrderedFieldFacts.le_refl
   | n + 1 => by
     have ih := evenSum_le ha hab n
-    have := pow_le_pow_of_le ha hab (2 * n)
+    have := FractionPowers.pow_le_pow_of_le ha hab (2 * n)
     simp only [evenSum]; gregory_arith
 
 /-- The even powers drift apart slowly: (1 − a²)(1 − b²)·(Σ b^(2k) − Σ a^(2k)) ≤ b² − a². -/
@@ -144,7 +138,7 @@ theorem evenSum_gap {a b : α} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) (n 
     (1 - a * a) * ((1 - b * b) * (evenSum b n - evenSum a n)) ≤ b * b - a * a := by
   have hP := evenSum_mul b n
   have hQ := evenSum_mul a n
-  have hpow := pow_le_pow_of_le ha hab (2 * n)
+  have hpow := FractionPowers.pow_le_pow_of_le ha hab (2 * n)
   have hB : 0 ≤ b ^ (2 * n) := yield_product_keeps_sign_above_zero_power .weak (by gregory_arith)
   have hbb : b * b ≤ 1 := by
     have := yield_product_monotone_in_one_input .weak .second hb (show 0 ≤ b by gregory_arith); gregory_arith
@@ -546,7 +540,7 @@ theorem greg_step_close {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1
   rw [e]
   constructor <;> gregory_arith
 
-theorem expBound_one_le : expBound (1 : Rat) ≤ 3 := by decide +kernel
+theorem expBound_one_le : NumberCurves.expSumCeiling (1 : Rat) ≤ 3 := by decide +kernel
 
 /-! ## One step: the measured angle moves by at most a constant times h² -/
 
@@ -699,7 +693,7 @@ theorem walk {h : Rat} (h0 : 0 ≤ h) (L : Nat) (hL : (L : Rat) * h ≤ 1 / 5) (
     have hst := trig_step ha hab hb n N hN
     have hd : ((j : Rat) + 1) * h - (j : Rat) * h = h := by gregory_arith
     rw [hd] at hst
-    have hp := pow_le_pow_of_le ha (show (j : Rat) * h ≤ (L : Rat) * h by gregory_arith) (2 * n)
+    have hp := FractionPowers.pow_le_pow_of_le ha (show (j : Rat) * h ≤ (L : Rat) * h by gregory_arith) (2 * n)
     have hpm := yield_product_monotone_in_one_input .weak .second hp h0
     have : 2 * (2 * expTerm (2 : Rat) N) + 16 * (64 * (h * h) + 2 * (h * ((j : Rat) * h) ^ (2 * n))) ≤ e := by
       show _ ≤ 4 * expTerm (2 : Rat) N + 16 * (64 * (h * h) + 2 * (h * ((L : Rat) * h) ^ (2 * n))); grind

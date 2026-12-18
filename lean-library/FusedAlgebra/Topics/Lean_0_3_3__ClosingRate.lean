@@ -29,7 +29,7 @@ theorem ladder {α : Type} (f s : α → α) (G : Nat → α → α)
     then after j steps it is at least (p/q)^j times the start. -/
 theorem grow (d : Nat → Nat) (p q : Nat) (h : ∀ j, p * d j ≤ q * d (j + 1)) :
     ∀ j, p ^ j * d 0 ≤ q ^ j * d j
-  | 0 => by simp
+  | 0 => by rw [Nat.pow_zero, Nat.pow_zero]; exact Nat.le_refl _
   | j + 1 => by
       have ih := grow d p q h j
       have hj := h j

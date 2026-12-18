@@ -299,7 +299,8 @@ theorem pi_le_wallisRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N :
     generalize (middleShare (N + 1) : Rat) = c at rk ⊢
     have : k * k * c * c * (r * r) = (k * c * r) * (k * c * r) := by constructive_ring
     rw [this, rk]; constructive_ring
-  rw [eq_of_mul_eq_one one W]; exact OrderedFieldFacts.le_refl
+  rw [OrderedFieldFacts.eq_of_mul_eq_one ((OrderedFieldFacts.mul_comm _ _).trans one)
+    ((OrderedFieldFacts.mul_comm _ _).trans W)]; exact OrderedFieldFacts.le_refl
 
 /-- **w(n) ≤ (1 + 1/κ) · π** when n = κ² and κ ≥ 1: the bound at the middle of Γ(n + 1/2), Γ(n + 1), Γ(n + 3/2)
     with λ = κ. -/

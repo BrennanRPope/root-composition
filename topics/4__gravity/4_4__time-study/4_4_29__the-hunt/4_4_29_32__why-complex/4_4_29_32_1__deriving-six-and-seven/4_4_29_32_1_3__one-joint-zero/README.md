@@ -342,8 +342,8 @@ a line in a with slope 1 + k·b, flat where k·b = −1.*
    gives a line in a with slope 1 + k·b, flat at b = −1. 7c is about the record, which keeps the cells; reading the
    record as one number is a reading, and it can lose them.
 51. **What is left.** 7c follows from 2.13's meeting with nothing new assumed, so it can be core result 2.15
-   (docs/AXIOMS.md, draft on a branch, merge on Brennan's word). With 7a, 7b and 7c all core results, axiom 7 would
-   have no part left: what stays a reading is 2.13's, that nature's interactions are meetings in this sense.
+   (docs/AXIOMS.md; merged Dec 18, Brennan: "Yes"). With 7a, 7b and 7c all core results, axiom 7 has no part
+   left: what stays a reading is 2.13's, that nature's interactions are meetings in this sense.
 
 ## What it means
 

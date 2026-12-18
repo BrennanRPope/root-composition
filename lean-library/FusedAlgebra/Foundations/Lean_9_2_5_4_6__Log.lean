@@ -43,13 +43,6 @@ def atSum (z : α) : Nat → α
 /-- A bound on the rest past n terms: 2|z|·(z²)ⁿ/(1 − z²), the geometric series with every 1/(2k + 1) set to 1. -/
 def tail (z : α) (n : Nat) : α := 2 * size z * (z * z) ^ n * (1 - z * z)⁻¹
 
-theorem size_sq (z : α) : size z * size z = z * z := by unfold size; split <;> constructive_ring
-
-theorem size_cases (z : α) : z = size z ∨ z = -size z := by
-  unfold size; split
-  · exact Or.inl rfl
-  · exact Or.inr (by constructive_ring)
-
 -- `sq_nonneg'`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 -- `pow_nonneg'`: same statement as `OrderedFieldFacts.pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).

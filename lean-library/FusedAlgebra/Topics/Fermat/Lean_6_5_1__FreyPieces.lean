@@ -31,6 +31,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_7_4_2__Elliptic
 import FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 
 namespace FreyPieces
 open CircleOp
@@ -557,7 +558,7 @@ theorem frey_disc_pth_power {a b c Δ : Int} {p : Nat} (hΔ : 256 * Δ = (a ^ p 
 /-- Pull every factor q out of a nonzero M: M = q^k·m with q ∤ m. -/
 theorem factor_out {q : Nat} (hq : 2 ≤ q) : ∀ M, M ≠ 0 → ∃ k m, M = q ^ k * m ∧ ¬ q ∣ m := by
   intro M
-  induction M using Nat.strongRecOn with
+  induction M using WholeNumberFacts.strong_induction with
   | _ M ih =>
     intro hM
     by_cases hd : q ∣ M

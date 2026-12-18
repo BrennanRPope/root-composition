@@ -24,6 +24,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 
 namespace CutIndependence
 
@@ -102,8 +103,8 @@ theorem step_closes_r2 : mm (step 0) (step 0) = (-1, 0, 0, -1) := by decide
 
 /-- At q = 1 ([2] = 2) the sequence is u n = n: it never vanishes, so nothing truncates. -/
 theorem u_at_two (n : Nat) : u 2 n = n := by
-  induction n using Nat.strongRecOn with
-  | ind n ih =>
+  induction n using WholeNumberFacts.strong_induction with
+  | h n ih =>
     match n with
     | 0 => rfl
     | 1 => rfl

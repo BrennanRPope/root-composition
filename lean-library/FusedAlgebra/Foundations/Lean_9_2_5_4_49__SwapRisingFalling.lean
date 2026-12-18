@@ -218,8 +218,8 @@ theorem cell_floor_le {m : Nat} {x0 x1 y0 y1 x y : Rat} (hx0 : a ≤ x0) (hx1 : 
   have q0 : c ≤ y0 ∧ y0 ≤ d := ⟨hy0, by constructive_linarith⟩
   have q1 : c ≤ y1 ∧ y1 ≤ d := ⟨by constructive_linarith, hy1⟩
   unfold cellFloor; rw [loAt2_of p0 q0, loAt2_of p1 q1]
-  refine Bracket.le_trans (mul_ofRat _ _).2 (bracket_mul_le_mul_of_nonneg (fun _ => HalfSquare.le_max_right _ _)
-    (fun _ => HalfSquare.le_max_right _ _) ?_ ?_)
+  refine Bracket.le_trans (mul_ofRat _ _).2 (bracket_mul_le_mul_of_nonneg (fun _ => OrderedFieldFacts.le_max_right _ _)
+    (fun _ => OrderedFieldFacts.le_max_right _ _) ?_ ?_)
   · exact Bracket.le_trans (RisingFalling.ofRat_max_lo_le _ (S.rising_nonneg x0 y0 p0 q0) m)
       (S.rises x0 y0 x y p0 q0 hx hy h0 k0)
   · exact Bracket.le_trans (RisingFalling.ofRat_max_lo_le _ (S.falling_nonneg x1 y1 p1 q1) m)
@@ -291,19 +291,19 @@ theorem cell_sums_gap (p n g : Nat) {δ : Rat} (hδ1 : δ ≤ 1)
   have xm : ∀ j, j < M → xp j ≤ xp (j + 1) := fun j _ => boxPoint_mono S.le_x n (Nat.le_succ j)
   have ym : ∀ i, i < N → yp i ≤ yp (i + 1) := fun i _ => boxPoint_mono S.le_y g (Nat.le_succ i)
   exact grid_telescope A A' B B' N M hα hβ (δ := δ)
-    (fun i j _ _ => by simp only [A]; exact HalfSquare.le_max_right _ _)
+    (fun i j _ _ => by simp only [A]; exact OrderedFieldFacts.le_max_right _ _)
     (fun i j hi hj => by
       have := S.rising_lo_le_hi (xin j hj) (yin i hi) hb hd (xin j hj).2 (yin i hi).2 p 0
-      simp only [A]; exact HalfSquare.max_le this hα)
+      simp only [A]; exact OrderedFieldFacts.max_le this hα)
     (fun i j hi hj => by
-      have := (hw i j hi hj).1; have := HalfSquare.le_max_left (loAt2 S.rising p (xp j) (yp i)) 0
+      have := (hw i j hi hj).1; have := OrderedFieldFacts.le_max_left (loAt2 S.rising p (xp j) (yp i)) 0
       simp only [A, A']; constructive_linarith)
     (fun i j hi hj => by
       have := S.rising_lo_le_hi (xin j (by constructive_linarith)) (yin i (by constructive_linarith)) (xin (j + 1) (by constructive_linarith)) (yin (i + 1) (by constructive_linarith))
         (xm j hj) (ym i hi) p p
       have h2 := S.rising_hi_nonneg (xin (j + 1) (by constructive_linarith)) (yin (i + 1) (by constructive_linarith)) p
-      simp only [A, A']; exact HalfSquare.max_le this h2)
-    (fun i j _ _ => by simp only [B]; exact HalfSquare.le_max_right _ _)
+      simp only [A, A']; exact OrderedFieldFacts.max_le this h2)
+    (fun i j _ _ => by simp only [B]; exact OrderedFieldFacts.le_max_right _ _)
     (fun i j hi hj => by
       have e1 := (hw i j hi hj).2
       have e2 := S.falling_lo_le_hi ha hc (xin j hj) (yin i hi) (xin j hj).1 (yin i hi).1 p 0
@@ -313,15 +313,15 @@ theorem cell_sums_gap (p n g : Nat) {δ : Rat} (hδ1 : δ ≤ 1)
     (fun i j hi hj => by
       have := S.falling_lo_le_hi (xin j hj) (yin i hi) (xin j hj) (yin i hi) OrderedFieldFacts.le_refl OrderedFieldFacts.le_refl p p
       have h2 := S.falling_hi_nonneg (xin j hj) (yin i hi) p
-      simp only [B, B']; exact HalfSquare.max_le this h2)
+      simp only [B, B']; exact OrderedFieldFacts.max_le this h2)
     (fun i j hi hj => by
-      have := (hw i j hi hj).2; have := HalfSquare.le_max_left (loAt2 S.falling p (xp j) (yp i)) 0
+      have := (hw i j hi hj).2; have := OrderedFieldFacts.le_max_left (loAt2 S.falling p (xp j) (yp i)) 0
       simp only [B, B']; constructive_linarith)
     (fun i j hi hj => by
       have := S.falling_lo_le_hi (xin j (by constructive_linarith)) (yin i (by constructive_linarith)) (xin (j + 1) (by constructive_linarith)) (yin (i + 1) (by constructive_linarith))
         (xm j hj) (ym i hi) p p
       have h2 := S.falling_hi_nonneg (xin j (by constructive_linarith)) (yin i (by constructive_linarith)) p
-      simp only [B, B']; exact HalfSquare.max_le this h2)
+      simp only [B, B']; exact OrderedFieldFacts.max_le this h2)
 
 /-- **The cell sums close in.** On fine enough grids in both directions, at a fine enough precision, the ceiling sum
     over the cells is within ε of the floor sum. -/
@@ -357,18 +357,18 @@ theorem cells_close (ε : Rat) (hε : 0 < ε) : ∃ G, ∀ n g, G ≤ n → G �
   have hD : 0 < D := by constructive_linarith
   let δ := ε * D⁻¹
   have hδe : δ = ε * D⁻¹ := rfl
-  have hDi := inv_pos_rat hD
+  have hDi := OrderedFieldFacts.inv_pos_of_pos hD
   have hδ : 0 < δ := OrderedFieldFacts.mul_pos hε hDi
   have hδ1 : δ ≤ 1 := by
     have := yield_product_monotone_in_one_input .weak .first (show ε ≤ D by constructive_linarith) (OrderedFieldFacts.le_of_lt hDi)
     simp only [ProductInput.withFactor, Strictness.bound] at this
     have : ε * D⁻¹ ≤ D * D⁻¹ := this
-    have := mul_inv_one hD; show ε * D⁻¹ ≤ 1; constructive_linarith
+    have := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hD); show ε * D⁻¹ ≤ 1; constructive_linarith
   have hδK : δ * K ≤ ε / 2 := by
     have := yield_product_monotone_in_one_input .weak .second (show (0 : Rat) ≤ 2 + 2 * ε by constructive_linarith) (OrderedFieldFacts.le_of_lt hδ)
     simp only [ProductInput.withFactor, Strictness.bound] at this
     have : δ * 0 ≤ δ * (2 + 2 * ε) := this
-    have hDD := mul_inv_one hD
+    have hDD := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hD)
     have e : δ * D = 2 * (δ * K) + δ * (2 + 2 * ε) := by
       show ε * D⁻¹ * (2 * K + 2 + 2 * ε) = 2 * (ε * D⁻¹ * K) + ε * D⁻¹ * (2 + 2 * ε); constructive_ring
     have e2 : δ * D = ε := by

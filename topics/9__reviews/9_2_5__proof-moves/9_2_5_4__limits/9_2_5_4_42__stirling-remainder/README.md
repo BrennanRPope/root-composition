@@ -34,6 +34,7 @@ bounds**. Status: working. Parent: [9.2.5.4 Limits](../README.md); the ladder is
 | The move | `yield_bound_across_many_steps_by_telescoping_step_bounds` (candidate) | if every step of a chain of numbers is bounded (above or below) by a staircase's drop, every run of steps is bounded by the drop over that run |
 | The fall | `gapAt_fall`, `gap_fall` | gap(N) = gap(N + 1) + ((N + ½)·log((N + 1)/N) − 1), from the product rule of log |
 | The fall's bounds | `fall_between`, `floor_drop_le` | floor drop ≤ fall ≤ ceiling drop, for every n ≥ 1 |
+| Steps proved elsewhere, cited here since Dec 18, 2026 | `ToInfinity.inv_le_inv_of_le` ([9.2.5.4.17](../9_2_5_4_17__to-infinity/README.md)), core's `Lean.Grind.Semiring.natCast_succ` | 0 < p ≤ q gives 1/q ≤ 1/p, so the staircase drops 1/(12n) fall as n grows; the whole number k + 1 is the field's k + 1. Picture: a rectangle of area 1 gets lower as it gets wider; one more step along the counting line lands one unit further on the number line |
 | Runs | `gap_run_above`, `gap_run_below` | the move applied to the gaps |
 | Stirling's constant | `stirlingConstant` | the number the gaps settle on |
 | **Stirling with remainder** | `stirling_with_remainder` | C + 1/(12n + 1) ≤ log n! − (n + ½)·log n + n ≤ C + 1/(12n), every n ≥ 1 |
