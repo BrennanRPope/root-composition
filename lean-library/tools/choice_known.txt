@@ -339,14 +339,8 @@ CircleOp.Cube.Val.mul
 CircleOp.Cube.Val.unique
 CircleOp.Cube.aks_middle
 CircleOp.Cube.alt_layer
-CircleOp.Cube.binomial
 CircleOp.Cube.blockCount_eq
-CircleOp.Cube.bsum_add
-CircleOp.Cube.bsum_congr
-CircleOp.Cube.bsum_dvd
 CircleOp.Cube.bsum_meq
-CircleOp.Cube.bsum_mul
-CircleOp.Cube.bsum_shift
 CircleOp.Cube.carries
 CircleOp.Cube.carries_dsum
 CircleOp.Cube.carries_eq
@@ -360,7 +354,6 @@ CircleOp.Cube.dvd_fact
 CircleOp.Cube.euclid
 CircleOp.Cube.exists_prime_factor
 CircleOp.Cube.fermat_unit
-CircleOp.Cube.frobenius
 CircleOp.Cube.kummer
 CircleOp.Cube.layer_pos
 CircleOp.Cube.layer_val_dsum
@@ -4711,7 +4704,6 @@ Moves.ProofGolf.DyadicDial.dial_levels_grow
 Moves.ProofGolf.DyadicDial.no_dyadic_dial_nat
 Moves.ProofGolf.DyadicDial.no_dyadic_dial_on_well_ordered_sizes
 Moves.ProofGolf.Fermat.little_fermat
-Moves.ProofGolf.Fermat.yield_equal_composition_power_and_power_mod_prime
 Moves.ProofGolf.Necklaces.fermat_by_necklaces
 Moves.ProofGolf.Necklaces.mem_strings
 Moves.ProofGolf.Necklaces.strings_nodup

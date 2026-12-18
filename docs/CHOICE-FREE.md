@@ -225,6 +225,7 @@ their checked versions are in the library.
   by the least (9.2.5.3.7), decides it classically and stays on the list; WholeNumberFacts' Bézout is the constructive
   one. 9 names came off.
 - **Bézout (Dec 18, 2026).** The proof-golf `bezout` (9.2.5.3.7) keeps its name and statement and now takes x and y from `WholeNumberFacts.bezout`, Euclid's walk, putting the signs back with a·sign(a) = |a|: one Bézout in the repo, resting on propext and Quot.sound only. The least-number proof it replaced is in the git history; yield minimum witness keeps three real uses (Euler by loops, the zero crossing, the prime factor).
+- **The cube's binomial sums (Dec 18, 2026).** On the cube page (7.3.1), the box sums `bsum_add`, `bsum_mul`, `bsum_shift`, `bsum_congr` and `bsum_dvd`, the corner count `binomial` ((1 + x)ⁿ = Σ C(n,k) xᵏ) and `frobenius` ((1 + x)ᵖ ≡ 1 + xᵖ mod p) are rewritten with `show` and `constructive_ring` in place of simp, grind, omega and push_cast. Same statements; they rest on propext and Quot.sound at most.
 - **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
   facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
 

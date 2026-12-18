@@ -282,28 +282,33 @@ def bsum (f : Nat → Int) : Nat → Int
   | m + 1 => bsum f m + f m
 
 theorem bsum_add (f g : Nat → Int) : ∀ m, bsum (fun k => f k + g k) m = bsum f m + bsum g m
-  | 0 => by simp [bsum]
-  | m + 1 => by simp only [bsum]; rw [bsum_add f g m]; grind
+  | 0 => (Int.add_zero 0).symm
+  | m + 1 => by
+    show bsum (fun k => f k + g k) m + (f m + g m) = (bsum f m + f m) + (bsum g m + g m)
+    rw [bsum_add f g m]; constructive_ring
 
 theorem bsum_mul (c : Int) (f : Nat → Int) : ∀ m, bsum (fun k => c * f k) m = c * bsum f m
-  | 0 => by simp [bsum]
-  | m + 1 => by simp only [bsum]; rw [bsum_mul c f m]; grind
+  | 0 => (Int.mul_zero c).symm
+  | m + 1 => by
+    show bsum (fun k => c * f k) m + c * f m = c * (bsum f m + f m)
+    rw [bsum_mul c f m]; constructive_ring
 
 theorem bsum_shift (f : Nat → Int) : ∀ m, bsum f (m + 1) = f 0 + bsum (fun k => f (k + 1)) m
-  | 0 => by simp [bsum]
+  | 0 => by show (0 : Int) + f 0 = f 0 + 0; rw [Int.zero_add, Int.add_zero]
   | m + 1 => by
-    rw [bsum, bsum_shift f m]; simp only [bsum]; grind
+    show bsum f (m + 1) + f (m + 1) = f 0 + (bsum (fun k => f (k + 1)) m + f (m + 1))
+    rw [bsum_shift f m]; constructive_ring
 
 theorem bsum_congr (f g : Nat → Int) : ∀ m, (∀ k, k < m → f k = g k) → bsum f m = bsum g m
   | 0, _ => rfl
   | m + 1, h => by
-    simp only [bsum]; rw [bsum_congr f g m (fun k hk => h k (by omega)), h m (by omega)]
+    show bsum f m + f m = bsum g m + g m
+    rw [bsum_congr f g m (fun k hk => h k (Nat.lt_succ_of_lt hk)), h m (Nat.lt_succ_self m)]
 
 theorem bsum_dvd (d : Int) (f : Nat → Int) : ∀ m, (∀ k, k < m → d ∣ f k) → d ∣ bsum f m
-  | 0, _ => ⟨0, by simp [bsum]⟩
-  | m + 1, h => by
-    simp only [bsum]
-    exact Int.dvd_add (bsum_dvd d f m (fun k hk => h k (by omega))) (h m (by omega))
+  | 0, _ => ⟨0, (Int.mul_zero d).symm⟩
+  | m + 1, h =>
+    Int.dvd_add (bsum_dvd d f m (fun k hk => h k (Nat.lt_succ_of_lt hk))) (h m (Nat.lt_succ_self m))
 
 /-- The cube sum: every corner of the n-cube, weighted x per switch that is on. -/
 def cubeSum (n : Nat) (x : Int) : Int := bsum (fun k => (layer n k : Int) * x ^ k) (n + 1)
@@ -313,46 +318,55 @@ def cubeSum (n : Nat) (x : Int) : Int := bsum (fun k => (layer n k : Int) * x ^ 
 theorem binomial : ∀ n x, (1 + x) ^ n = cubeSum n x := by
   intro n x
   induction n with
-  | zero => simp [cubeSum, bsum, layer]
+  | zero =>
+    show (1 + x) ^ 0 = 0 + ((layer 0 0 : Nat) : Int) * x ^ 0
+    rw [Int.pow_zero, Int.pow_zero]; decide
   | succ n ih =>
-    have hT : bsum (fun k => (layer n (k + 1) : Int) * x ^ (k + 1)) (n + 1) = cubeSum n x - 1 := by
-      have hc : cubeSum n x = 1 + bsum (fun k => (layer n (k + 1) : Int) * x ^ (k + 1)) n := by
-        unfold cubeSum; rw [bsum_shift]; simp [layer_zero_right]
-      rw [hc, bsum, layer_eq_zero n (n + 1) (by omega)]; simp; omega
-    have step : cubeSum (n + 1) x = x * cubeSum n x + cubeSum n x := by
-      unfold cubeSum
+    have hc : cubeSum n x = 1 + bsum (fun k => (layer n (k + 1) : Int) * x ^ (k + 1)) n := by
+      show bsum (fun k => (layer n k : Int) * x ^ k) (n + 1) = _
       rw [bsum_shift]
-      have e : (fun k => ((layer (n + 1) (k + 1) : Nat) : Int) * x ^ (k + 1)) =
-          (fun k => x * ((layer n k : Int) * x ^ k) + (layer n (k + 1) : Int) * x ^ (k + 1)) := by
-        funext k; rw [layer_succ_succ, Int.natCast_add, Int.pow_succ]; grind
-      rw [e, bsum_add, bsum_mul]
-      have hT' := hT; unfold cubeSum at hT'
-      rw [hT']; simp [layer_zero_right]; grind
-    rw [Int.pow_succ, ih, step]; grind
+      show ((layer n 0 : Nat) : Int) * x ^ 0 + _ = _
+      rw [layer_zero_right, Int.natCast_one, Int.pow_zero, Int.one_mul]
+    have hT : bsum (fun k => (layer n (k + 1) : Int) * x ^ (k + 1)) (n + 1) = cubeSum n x - 1 := by
+      show bsum (fun k => (layer n (k + 1) : Int) * x ^ (k + 1)) n
+          + ((layer n (n + 1) : Nat) : Int) * x ^ (n + 1) = _
+      rw [hc, layer_eq_zero n (n + 1) (Nat.lt_succ_self n), Int.natCast_zero]; constructive_ring
+    have e : (fun k => ((layer (n + 1) (k + 1) : Nat) : Int) * x ^ (k + 1)) =
+        (fun k => x * ((layer n k : Int) * x ^ k) + (layer n (k + 1) : Int) * x ^ (k + 1)) := by
+      funext k
+      show ((layer n k + layer n (k + 1) : Nat) : Int) * x ^ (k + 1) = _
+      rw [Int.natCast_add, Int.pow_succ]; constructive_ring
+    have step : cubeSum (n + 1) x = x * cubeSum n x + cubeSum n x := by
+      show bsum (fun k => ((layer (n + 1) k : Nat) : Int) * x ^ k) (n + 1 + 1) = _
+      rw [bsum_shift, e, bsum_add, bsum_mul, hT]
+      show ((layer (n + 1) 0 : Nat) : Int) * x ^ 0 + (x * cubeSum n x + (cubeSum n x - 1)) = _
+      rw [layer_zero_right, Int.natCast_one, Int.pow_zero]; constructive_ring
+    rw [Int.pow_succ, ih, step]; constructive_ring
 
 /-! ## Fermat's little theorem -/
 
 /-- **Circle powers are plain powers mod p.** (1 + x)ᵖ ≡ 1 + xᵖ: in the
     p-cube only the two end corners survive mod p. -/
 theorem frobenius {p : Nat} (hp : IsPrime p) (x : Int) : MEq p ((1 + x) ^ p) (1 + x ^ p) := by
-  obtain ⟨q, hq⟩ : ∃ q, p = q + 1 := ⟨p - 1, by have := hp.1; omega⟩
-  rw [binomial]
-  unfold cubeSum
-  rw [hq, bsum, bsum_shift]
-  have hmid : (p : Int) ∣ bsum (fun k => ((layer (q + 1) (k + 1) : Nat) : Int) * x ^ (k + 1)) q := by
+  obtain ⟨q, hq⟩ : ∃ q, p = q + 1 := ⟨p - 1, (Nat.sub_add_cancel (Nat.le_trans (Nat.le_succ 1) hp.1)).symm⟩
+  have hmid : ((q + 1 : Nat) : Int) ∣ bsum (fun k => ((layer (q + 1) (k + 1) : Nat) : Int) * x ^ (k + 1)) q := by
     apply bsum_dvd
     intro k hk
-    have := prime_dvd_middle hp (k := k + 1) (by omega) (by omega)
-    rw [hq] at this
-    obtain ⟨c, hc⟩ := this
-    exact ⟨c * x ^ (k + 1), by rw [hc, hq]; push_cast; grind⟩
+    have h := prime_dvd_middle hp (k := k + 1) (Nat.succ_pos k) (by rw [hq]; exact Nat.succ_lt_succ hk)
+    rw [hq] at h
+    obtain ⟨c, hc⟩ := h
+    exact ⟨(c : Int) * x ^ (k + 1), by rw [hc, Int.natCast_mul]; constructive_ring⟩
   obtain ⟨c, hc⟩ := hmid
   refine ⟨c, ?_⟩
-  rw [layer_self, layer_zero_right, ← hq]
-  simp only [Int.natCast_one, Int.pow_zero, Int.one_mul, Int.mul_one]
-  rw [hq] at hc ⊢
-  push_cast at hc ⊢
-  omega
+  rw [binomial, hq]
+  show bsum (fun k => ((layer (q + 1) k : Nat) : Int) * x ^ k) (q + 1)
+      + ((layer (q + 1) (q + 1) : Nat) : Int) * x ^ (q + 1) - (1 + x ^ (q + 1)) = ((q + 1 : Nat) : Int) * c
+  rw [bsum_shift]
+  show ((layer (q + 1) 0 : Nat) : Int) * x ^ 0
+      + bsum (fun k => ((layer (q + 1) (k + 1) : Nat) : Int) * x ^ (k + 1)) q
+      + ((layer (q + 1) (q + 1) : Nat) : Int) * x ^ (q + 1) - (1 + x ^ (q + 1)) = _
+  rw [hc, layer_self, layer_zero_right, Int.natCast_one, Int.pow_zero]
+  constructive_ring
 
 -- `fermat` (**Fermat's little theorem.** aᵖ ≡ a (mod p) for every natural number a): same statement as `Moves.ProofGolf.Fermat.little_fermat`, kept there (one proof per fact, Dec 17, 2026).
 
