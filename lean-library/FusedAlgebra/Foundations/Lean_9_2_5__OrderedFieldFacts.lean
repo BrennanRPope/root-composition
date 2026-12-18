@@ -351,6 +351,12 @@ theorem inv_mul_rev (a b : α) : (a * b)⁻¹ = b⁻¹ * a⁻¹ :=
   else eq_of_mul_eq_one (a := a * b) (inv_mul_cancel _ (mul_ne_zero ha hb)) (by
     rw [mul_assoc, ← mul_assoc a⁻¹, inv_mul_cancel a ha, one_mul, inv_mul_cancel b hb])
 
+/-- Zero product property: in a field, a product is zero only when a factor is (the second factor is
+    a⁻¹·(a·b) once a ≠ 0). -/
+theorem eq_zero_or_eq_zero_of_mul_eq_zero {a b : α} (h : a * b = 0) : a = 0 ∨ b = 0 :=
+  if ha : a = 0 then Or.inl ha
+  else Or.inr (by rw [← one_mul b, ← inv_mul_cancel a ha, mul_assoc, h, mul_zero])
+
 end FieldFacts
 
 section OrderedFieldFacts

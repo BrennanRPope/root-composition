@@ -534,20 +534,20 @@ theorem angle_area_to_one_equal_quarter_pi : angleArea 1 (by decide +kernel) ≈
   refine equal_trans m (equal_trans (add_congr (add_congr (add_congr g5 g5) (add_congr g5 g5)) (neg_congr g239)) ?_)
   apply yield_equal_by_shared_point_at_every_step
   intro n
-  refine ⟨4 * greg (1 / 5) (2 * n) - greg (1 / 239) (2 * n + 1), ?_, ?_⟩
+  refine ⟨4 * greg (1 / 5 : Rat) (2 * n) - greg (1 / 239 : Rat) (2 * n + 1), ?_, ?_⟩
   · have l5 := holds_lo (gregory (1 / 5) (by decide +kernel) (by decide +kernel)) n
-    have h239 : (gregory (1 / 239) (by decide +kernel) (by decide +kernel)).Holds n (greg (1 / 239) (2 * n + 1)) :=
+    have h239 : (gregory (1 / 239) (by decide +kernel) (by decide +kernel)).Holds n (greg (1 / 239 : Rat) (2 * n + 1)) :=
       ⟨(gregory (1 / 239) (by decide +kernel) (by decide +kernel)).lo_le_hi n, OrderedFieldFacts.le_refl⟩
     have := sub_holds (add_holds (add_holds l5 l5) (add_holds l5 l5)) h239
     simp only [gregory] at this
-    rw [show 4 * greg (1 / 5) (2 * n) - greg (1 / 239) (2 * n + 1) =
-      greg (1 / 5) (2 * n) + greg (1 / 5) (2 * n) + (greg (1 / 5) (2 * n) + greg (1 / 5) (2 * n)) -
-        greg (1 / 239) (2 * n + 1) by constructive_linarith]
+    rw [show 4 * greg (1 / 5 : Rat) (2 * n) - greg (1 / 239 : Rat) (2 * n + 1) =
+      greg (1 / 5 : Rat) (2 * n) + greg (1 / 5 : Rat) (2 * n) + (greg (1 / 5 : Rat) (2 * n) + greg (1 / 5 : Rat) (2 * n)) -
+        greg (1 / 239 : Rat) (2 * n + 1) by constructive_linarith]
     exact this
   · have := scale_holds (1 / 4) (holds_lo pi n)
     simp only [pi, machinLo] at this
-    rw [show 4 * greg (1 / 5) (2 * n) - greg (1 / 239) (2 * n + 1) =
-      1 / 4 * (16 * greg (1 / 5) (2 * n) - 4 * greg (1 / 239) (2 * n + 1)) by constructive_linarith]
+    rw [show 4 * greg (1 / 5 : Rat) (2 * n) - greg (1 / 239 : Rat) (2 * n + 1) =
+      1 / 4 * (16 * greg (1 / 5 : Rat) (2 * n) - 4 * greg (1 / 239 : Rat) (2 * n + 1)) by constructive_linarith]
     exact this
 
 end Moves.Limits.AreaBySubstitution

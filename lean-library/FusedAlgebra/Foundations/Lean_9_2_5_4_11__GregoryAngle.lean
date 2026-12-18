@@ -544,7 +544,7 @@ theorem expBound_one_le : NumberCurves.expSumCeiling (1 : Rat) ≤ 3 := by decid
 
 /-! ## One step: the measured angle moves by at most a constant times h² -/
 
-theorem greg_zero : ∀ n, greg 0 n = 0
+theorem greg_zero : ∀ n, greg (0 : Rat) n = 0
   | 0 => rfl
   | n + 1 => by
     simp only [greg, greg_zero n, gt]
@@ -646,8 +646,8 @@ theorem trig_step {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1 / 5) 
 
 /-- The walk starts at (1, 0): Gregory's sum at 0 is 0, so the angle is 0. -/
 theorem walk_start (n j : Nat) :
-    Fr 0 (seriesAt cw (2 * greg 0 n) (j + 2)) (seriesAt sw (2 * greg 0 n) (j + 2)) = 1 ∧
-      Fi 0 (seriesAt cw (2 * greg 0 n) (j + 2)) (seriesAt sw (2 * greg 0 n) (j + 2)) = 0 := by
+    Fr 0 (seriesAt cw (2 * greg (0 : Rat) n) (j + 2)) (seriesAt sw (2 * greg (0 : Rat) n) (j + 2)) = 1 ∧
+      Fi 0 (seriesAt cw (2 * greg (0 : Rat) n) (j + 2)) (seriesAt sw (2 * greg (0 : Rat) n) (j + 2)) = 0 := by
   rw [greg_zero, show (2 : Rat) * 0 = 0 by gregory_arith]
   obtain ⟨c, s⟩ := series_at_zero_eq (α := Rat) j
   obtain ⟨w1, w2⟩ := w_zero (α := Rat)

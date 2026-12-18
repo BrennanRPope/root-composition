@@ -117,19 +117,29 @@ theorem circle_closed (a b : G) (ha : G.norm (G.add G.one a) = 1) (hb : G.norm (
     G.norm (G.add G.one (gma a b)) = 1 := by
   rw [gma_lift, norm_mul, ha, hb]; rfl
 
-/-- On the real line (Rat), the circle (1 + x)² = 1 is exactly the two points 0 and −2. -/
-theorem circle_real_points (x : Rat) : (1 + x) * (1 + x) = 1 ↔ x = 0 ∨ x = -2 := by
+section CircleRealPoints
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+attribute [local instance] OrderedFieldFacts.decEqOfDecLE
+
+/-- On an ordered line (the fractions, say), the circle (1 + x)² = 1 is exactly the two points 0 and −2. -/
+theorem circle_real_points (x : α) : (1 + x) * (1 + x) = 1 ↔ x = 0 ∨ x = -2 := by
   constructor
   · intro h
-    have h2 : x * (x + 2) = 0 := by constructive_linarith
-    rcases Rat.mul_eq_zero.mp h2 with h3 | h3
+    have h2 : x * (x + 2) = 0 := calc x * (x + 2) = (1 + x) * (1 + x) - 1 := by constructive_ring
+      _ = 0 := by rw [h]; constructive_ring
+    rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h2 with h3 | h3
     · exact Or.inl h3
-    · exact Or.inr (by constructive_linarith)
-  · rintro (h | h) <;> subst h <;> decide +kernel
+    · exact Or.inr (calc x = (x + 2) - 2 := by constructive_ring
+        _ = -2 := by rw [h3]; constructive_ring)
+  · rintro (h | h) <;> subst h <;> constructive_ring
 
 /-- in circle-operation units: x ◯ x = 0 (a half turn twice is a full turn) exactly at 0 and −2 -/
-theorem circ_self_zero (x : Rat) : circ x x = 0 ↔ x = 0 ∨ x = -2 := by
+theorem circ_self_zero (x : α) : circ x x = 0 ↔ x = 0 ∨ x = -2 := by
   rw [← circle_real_points]; unfold circ; constructor <;> intro h <;> constructive_linarith
+
+end CircleRealPoints
 
 /-! ## 3. The lens: the turning law is the circle operation
 
@@ -178,7 +188,8 @@ theorem quarter_on_circle : G.norm (G.add G.one q4) = 1 := by decide
 theorem slope_one_twice : tl ⟨1, 1⟩ ⟨1, 1⟩ = ⟨2, 0⟩ := by decide
 theorem slope_one_four : tl (tl (tl ⟨1, 1⟩ ⟨1, 1⟩) ⟨1, 1⟩) ⟨1, 1⟩ = ⟨0, -4⟩ := by decide
 /-- the parity point is its own way back: (−2) ◯ (−2) = 0 -/
-theorem parity_twice : circ (-2 : Rat) (-2) = 0 := by decide +kernel
+theorem parity_twice {R : Type} [Lean.Grind.CommRing R] : circ (-2 : R) (-2) = 0 := by
+  unfold circ; constructive_ring
 
 /-! ## 5. Steps that land exactly on the eighth turn (the 45° ray, slope 1)
 
@@ -222,120 +233,121 @@ theorem cross_1000 : firstCross 1000 4000 0 G.one = 3142 := by decide +kernel
   The way back from the circle operation to addition is L(a) = a − a²/2 + a³/3 − …  At a = i·x its
   imaginary part is x − x³/3 + x⁵/5 − … (Gregory's series). -/
 
-/-- Gregory's k-th term x^(2k+1)/(2k+1) -/
-def gt (x : Rat) (k : Nat) : Rat := x ^ (2 * k + 1) / ((2 * k + 1 : Nat) : Rat)
+section OrderedField
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+open OrderedFieldFacts (le_refl le_trans)
+
+/-- Gregory's k-th term x^(2k+1)/(2k+1), in any ordered field (the fractions are the usual setting) -/
+def gt (x : α) (k : Nat) : α := x ^ (2 * k + 1) / ((2 * k + 1 : Nat) : α)
 
 /-- Gregory's partial sums: Σ_{k<n} (−1)^k x^(2k+1)/(2k+1) -/
-def greg (x : Rat) : Nat → Rat
+def greg (x : α) : Nat → α
   | 0 => 0
   | n + 1 => greg x n + (-1) ^ n * gt x n
 
-/-- a'/d ≤ a/b when 0 < b ≤ d and 0 ≤ a' ≤ a -/
-theorem div_le_div_of {a a' b d : Rat} (hb : 0 < b) (hbd : b ≤ d) (ha' : 0 ≤ a') (haa : a' ≤ a) :
+/-- a'/d ≤ a/b when 0 < b ≤ d and 0 ≤ a' ≤ a: a'/d times b stays under a'/d times d = a' ≤ a -/
+theorem div_le_div_of {a a' b d : α} (hb : 0 < b) (hbd : b ≤ d) (ha' : 0 ≤ a') (haa : a' ≤ a) :
     a' / d ≤ a / b := by
-  have hd : 0 < d := by constructive_linarith
-  have e1 : a' / d * d = a' := Rat.div_mul_cancel (by constructive_linarith)
-  have e2 : a / b * b = a := Rat.div_mul_cancel (by constructive_linarith)
-  apply Classical.byContradiction
-  intro h
-  have h' : a / b < a' / d := by grind
+  have hd : 0 < d := OrderedFieldFacts.lt_of_lt_of_le hb hbd
   have hq : 0 ≤ a' / d := by
-    apply Classical.byContradiction; intro hn
-    have : a' / d < 0 := by constructive_linarith
-    have := Rat.mul_lt_mul_of_pos_left this hd
-    constructive_linarith
-  have s1 := Rat.mul_lt_mul_of_pos_left h' hb
-  have s2 := Rat.mul_le_mul_of_nonneg_left hbd hq
-  constructive_linarith
+    rw [OrderedFieldFacts.div_def]
+    exact OrderedFieldFacts.mul_nonneg ha' (OrderedFieldFacts.inv_nonneg_of_nonneg (OrderedFieldFacts.le_of_lt hd))
+  apply OrderedFieldFacts.le_div_of_mul_le hb
+  have h := OrderedFieldFacts.mul_le_mul_of_nonneg_left hbd hq
+  rw [OrderedFieldFacts.div_mul_cancel (OrderedFieldFacts.ne_of_gt hd)] at h
+  exact le_trans h haa
 
 -- `neg_one_pow_even`: same statement as `Moves.Limits.neg_one_pow_even`, kept there (one proof per fact, Dec 17, 2026).
 
 -- `neg_one_pow_odd`: same statement as `Moves.Limits.neg_one_pow_odd`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem gt_nonneg (x : Rat) (h0 : 0 ≤ x) (k : Nat) : 0 ≤ gt x k := by
+/-- 2k + 1 > 0, read in the field -/
+private theorem odd_pos (k : Nat) : (0 : α) < ((2 * k + 1 : Nat) : α) :=
+  OrderedFieldFacts.natCast_pos.mpr (Nat.succ_pos _)
+
+theorem gt_nonneg (x : α) (h0 : 0 ≤ x) (k : Nat) : 0 ≤ gt x k := by
   unfold gt
-  have hp : 0 ≤ x ^ (2 * k + 1) := Rat.pow_nonneg h0
-  have hd : (0 : Rat) < ((2 * k + 1 : Nat) : Rat) := by exact_mod_cast (by constructive_linarith : 0 < 2 * k + 1)
-  have := div_le_div_of hd (Rat.le_refl) (Rat.le_refl) hp
-  have e : (0 : Rat) / ((2 * k + 1 : Nat) : Rat) = 0 := by constructive_linarith
-  constructive_linarith
+  rw [OrderedFieldFacts.div_def]
+  exact OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.pow_nonneg h0)
+    (OrderedFieldFacts.inv_nonneg_of_nonneg (OrderedFieldFacts.le_of_lt (odd_pos k)))
 
 /-- the terms shrink for 0 ≤ x ≤ 1 -/
-theorem term_shrink (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) (k : Nat) : gt x (k + 1) ≤ gt x k := by
+theorem term_shrink (x : α) (h0 : 0 ≤ x) (h1 : x ≤ 1) (k : Nat) : gt x (k + 1) ≤ gt x k := by
   unfold gt
-  have hp : 0 ≤ x ^ (2 * k + 1) := Rat.pow_nonneg h0
+  have hp : 0 ≤ x ^ (2 * k + 1) := OrderedFieldFacts.pow_nonneg h0
   have hx2 : x * x ≤ 1 := by
-    have := Rat.mul_le_mul_of_nonneg_left h1 h0
+    have := OrderedFieldFacts.mul_le_mul_of_nonneg_left h1 h0
     constructive_linarith
   have hpow : x ^ (2 * (k + 1) + 1) = x ^ (2 * k + 1) * (x * x) := by
-    rw [show 2 * (k + 1) + 1 = 2 * k + 1 + 1 + 1 by constructive_linarith, Rat.pow_succ, Rat.pow_succ]; constructive_ring
+    rw [show 2 * (k + 1) + 1 = 2 * k + 1 + 1 + 1 from rfl, OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_succ]
+    constructive_ring
   have hle : x ^ (2 * (k + 1) + 1) ≤ x ^ (2 * k + 1) := by
     rw [hpow]
-    have := Rat.mul_le_mul_of_nonneg_left hx2 hp
+    have := OrderedFieldFacts.mul_le_mul_of_nonneg_left hx2 hp
     constructive_linarith
-  have hb : (0 : Rat) < ((2 * k + 1 : Nat) : Rat) := by exact_mod_cast (by constructive_linarith : 0 < 2 * k + 1)
-  have hbd : ((2 * k + 1 : Nat) : Rat) ≤ ((2 * (k + 1) + 1 : Nat) : Rat) := by
-    exact_mod_cast (by constructive_linarith : 2 * k + 1 ≤ 2 * (k + 1) + 1)
-  exact div_le_div_of hb hbd (Rat.pow_nonneg h0) hle
+  have hbd : ((2 * k + 1 : Nat) : α) ≤ ((2 * (k + 1) + 1 : Nat) : α) :=
+    OrderedFieldFacts.natCast_le_natCast_of_le (Nat.le_add_right (2 * k + 1) 2)
+  exact div_le_div_of (odd_pos k) hbd (OrderedFieldFacts.pow_nonneg h0) hle
 
-theorem greg_two (x : Rat) (m : Nat) :
+theorem greg_two (x : α) (m : Nat) :
     greg x (2 * m + 2) = greg x (2 * m) + gt x (2 * m) - gt x (2 * m + 1) := by
-  rw [show 2 * m + 2 = (2 * m + 1) + 1 by constructive_linarith, greg, greg, Moves.Limits.neg_one_pow_even, Moves.Limits.neg_one_pow_odd]
+  rw [show 2 * m + 2 = (2 * m + 1) + 1 from rfl, greg, greg, Moves.Limits.neg_one_pow_even, Moves.Limits.neg_one_pow_odd]
   constructive_ring
 
 /-- even partial sums climb -/
-theorem greg_even_up (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) (m : Nat) :
+theorem greg_even_up (x : α) (h0 : 0 ≤ x) (h1 : x ≤ 1) (m : Nat) :
     greg x (2 * m) ≤ greg x (2 * m + 2) := by
   rw [greg_two]
   have := term_shrink x h0 h1 (2 * m)
   constructive_linarith
 
 /-- each odd partial sum sits above the even one before it -/
-theorem greg_odd_above (x : Rat) (h0 : 0 ≤ x) (m : Nat) :
+theorem greg_odd_above (x : α) (h0 : 0 ≤ x) (m : Nat) :
     greg x (2 * m) ≤ greg x (2 * m + 1) := by
   rw [greg, Moves.Limits.neg_one_pow_even]
   have := gt_nonneg x h0 (2 * m)
   constructive_linarith
 
 /-- odd partial sums fall -/
-theorem greg_odd_down (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) (m : Nat) :
+theorem greg_odd_down (x : α) (h0 : 0 ≤ x) (h1 : x ≤ 1) (m : Nat) :
     greg x (2 * m + 3) ≤ greg x (2 * m + 1) := by
-  rw [show 2 * m + 3 = (2 * m + 2) + 1 by constructive_linarith, greg, greg_two, greg,
-    show 2 * m + 2 = 2 * (m + 1) by constructive_linarith, Moves.Limits.neg_one_pow_even, Moves.Limits.neg_one_pow_even]
+  rw [show 2 * m + 3 = (2 * m + 2) + 1 from rfl, greg, greg_two, greg,
+    show 2 * m + 2 = 2 * (m + 1) by rw [Nat.mul_succ], Moves.Limits.neg_one_pow_even, Moves.Limits.neg_one_pow_even]
   have := term_shrink x h0 h1 (2 * m + 1)
-  rw [show 2 * m + 1 + 1 = 2 * (m + 1) by constructive_linarith] at this
+  rw [show 2 * m + 1 + 1 = 2 * (m + 1) by rw [Nat.mul_succ]] at this
   constructive_linarith
 
 /-- so [even sum, odd sum] is a nested interval: every even sum sits below every odd sum -/
-theorem greg_even_le_odd (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) (m n : Nat) :
+theorem greg_even_le_odd (x : α) (h0 : 0 ≤ x) (h1 : x ≤ 1) (m n : Nat) :
     greg x (2 * m) ≤ greg x (2 * n + 1) := by
   have up : ∀ a b, a ≤ b → greg x (2 * a) ≤ greg x (2 * b) := by
     intro a b hab
     induction b with
-    | zero => have : a = 0 := by constructive_linarith
-              subst this; exact Rat.le_refl
+    | zero => rw [Nat.le_zero.mp hab]; exact le_refl
     | succ b ih =>
       rcases Nat.lt_or_ge a (b + 1) with h | h
-      · have := ih (by constructive_linarith)
+      · have := ih (Nat.le_of_lt_succ h)
         have := greg_even_up x h0 h1 b
-        rw [show 2 * (b + 1) = 2 * b + 2 by constructive_linarith]; exact Rat.le_trans ‹_› this
-      · have : a = b + 1 := by constructive_linarith
-        subst this; exact Rat.le_refl
+        rw [show 2 * (b + 1) = 2 * b + 2 by rw [Nat.mul_succ]]; exact le_trans ‹_› this
+      · rw [Nat.le_antisymm hab h]; exact le_refl
   have down : ∀ a b, a ≤ b → greg x (2 * b + 1) ≤ greg x (2 * a + 1) := by
     intro a b hab
     induction b with
-    | zero => have : a = 0 := by constructive_linarith
-              subst this; exact Rat.le_refl
+    | zero => rw [Nat.le_zero.mp hab]; exact le_refl
     | succ b ih =>
       rcases Nat.lt_or_ge a (b + 1) with h | h
-      · have := ih (by constructive_linarith)
+      · have := ih (Nat.le_of_lt_succ h)
         have := greg_odd_down x h0 h1 b
-        rw [show 2 * (b + 1) + 1 = 2 * b + 3 by constructive_linarith]; exact Rat.le_trans this ‹_›
-      · have : a = b + 1 := by constructive_linarith
-        subst this; exact Rat.le_refl
+        rw [show 2 * (b + 1) + 1 = 2 * b + 3 by rw [Nat.mul_succ]]; exact le_trans this ‹_›
+      · rw [Nat.le_antisymm hab h]; exact le_refl
   rcases Nat.lt_or_ge m n with h | h
-  · exact Rat.le_trans (up m n (by constructive_linarith)) (greg_odd_above x h0 n)
-  · exact Rat.le_trans (greg_odd_above x h0 m) (down n m h)
+  · exact le_trans (up m n (Nat.le_of_lt h)) (greg_odd_above x h0 n)
+  · exact le_trans (greg_odd_above x h0 m) (down n m h)
+
+end OrderedField
 
 /-! ## 8. The Machin interval, computed by the kernel
 
@@ -347,8 +359,8 @@ def machinHi (N : Nat) : Rat := 16 * greg (1 / 5) (2 * N + 1) - 4 * greg (1 / 23
 
 theorem machin_lo_le_hi (N : Nat) : machinLo N ≤ machinHi N := by
   unfold machinLo machinHi
-  have a := greg_odd_above (1 / 5) (by decide +kernel) N
-  have b := greg_odd_above (1 / 239) (by decide +kernel) N
+  have a := greg_odd_above (1 / 5 : Rat) (by decide +kernel) N
+  have b := greg_odd_above (1 / 239 : Rat) (by decide +kernel) N
   constructive_linarith
 
 /-- the Machin intervals nest: the lower end climbs and the upper end falls with N -/

@@ -5,7 +5,7 @@
   STATUS: NOT COMPILED. No Lean toolchain in the workspace where this was written
   (Nov 25, 2026). Every statement is also checked as an exact algebraic identity in
   ../symbolic_checks.py (sympy). Proofs follow the pattern of the compiled library
-  (`unfold` then `grind`, whose ring solver handles CommRing and Field goals).
+  (`unfold` then `constructive_ring`; field goals clear their denominator first).
 
   What the real-height sheet needs (the regular iterate of e^x − 1) lives in the reals
   and is checked numerically in ../rung_shape.py; here are the exact pieces at whole rungs.
@@ -58,7 +58,13 @@ theorem axis_rung1 (a : R) : circ a 0 - a = 0 := by
 theorem flow_heights_add (s t x y z : R)
     (h1 : y * (2 - t * x) = 2 * x) (h2 : z * (2 - s * y) = 2 * y) :
     2 * (z * (2 - (s + t) * x)) = 2 * (2 * x) := by
-  grind
+  -- write 2x as y·(2 − t·x), so the two steps' factors multiply out
+  calc 2 * (z * (2 - (s + t) * x)) = z * (2 * (2 - t * x) - s * (2 * x)) := by constructive_ring
+    _ = z * (2 * (2 - t * x) - s * (y * (2 - t * x))) := by rw [h1]
+    _ = z * (2 - s * y) * (2 - t * x) := by constructive_ring
+    _ = 2 * y * (2 - t * x) := by rw [h2]
+    _ = 2 * (y * (2 - t * x)) := by constructive_ring
+    _ = 2 * (2 * x) := by rw [h1]
 
 /-- Whole rung height 0 is the identity of the near-identity flow. -/
 theorem flow_zero (x : R) : x * (2 - 0 * x) = 2 * x := by constructive_ring
@@ -75,7 +81,9 @@ theorem sheet_rung0 (a c : K) : a + (c - a) = c := by constructive_ring
 
 /-- Rung 1 slice: a ◯ b = c is the hyperbola b = (c − a)/(1 + a). -/
 theorem sheet_rung1 (a c : K) (h : 1 + a ≠ 0) : circ a ((c - a) / (1 + a)) = c := by
-  unfold circ; grind
+  unfold circ
+  calc a + (c - a) / (1 + a) + a * ((c - a) / (1 + a)) = a + (c - a) / (1 + a) * (1 + a) := by constructive_ring
+    _ = c := by rw [OrderedFieldFacts.div_mul_cancel h]; constructive_ring
 
 /-- Corner-dial slice: a ◯[t] b = c is b = (c − a)/(1 + t·a). -/
 theorem sheet_dial (t a c : K) (h : 1 + t * a ≠ 0) : circK t a ((c - a) / (1 + t * a)) = c := by
@@ -87,8 +95,8 @@ theorem sheet_edges (c : K) : circ c 0 = c ∧ circ 0 c = c := by
   unfold circ; constructor <;> constructive_ring
 
 /-- The near-identity flow in closed form: φ_t(x) = 2x/(2 − t x) satisfies its defining relation. -/
-theorem flow_closed (t x : K) (h : 2 - t * x ≠ 0) : (2 * x / (2 - t * x)) * (2 - t * x) = 2 * x := by
-  grind
+theorem flow_closed (t x : K) (h : 2 - t * x ≠ 0) : (2 * x / (2 - t * x)) * (2 - t * x) = 2 * x :=
+  OrderedFieldFacts.div_mul_cancel h
 
 end Field
 
@@ -148,7 +156,10 @@ variable {R : Type} [CommRing R]
 theorem sheet_rung1_lens (a b c : R) : circ a b = c ↔ (1 + a) * (1 + b) = 1 + c := by
   constructor
   · intro h; rw [← circ_lift, h]
-  · intro h; have e := circ_lift a b; grind
+  · intro h
+    calc circ a b = (1 + circ a b) - 1 := by constructive_ring
+      _ = 1 + c - 1 := by rw [circ_lift, h]
+      _ = c := by constructive_ring
 
 end Ring
 

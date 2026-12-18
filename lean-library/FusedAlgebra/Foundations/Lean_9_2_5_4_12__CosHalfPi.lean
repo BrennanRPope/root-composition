@@ -144,8 +144,8 @@ theorem halfPi_equal_machinAngle : halfPi ≈ machinAngle := by
   refine ⟨_, hp, ?_⟩
   have e : (1 / 2 : Rat) * pi.lo n =
       angleFifth.lo n + angleFifth.lo n + (angleFifth.lo n + angleFifth.lo n) + -angleSmall.hi n := by
-    show (1 / 2 : Rat) * machinLo n = 2 * greg (1 / 5) (2 * n) + 2 * greg (1 / 5) (2 * n) +
-      (2 * greg (1 / 5) (2 * n) + 2 * greg (1 / 5) (2 * n)) + -(2 * greg (1 / 239) (2 * n + 1))
+    show (1 / 2 : Rat) * machinLo n = 2 * greg (1 / 5 : Rat) (2 * n) + 2 * greg (1 / 5 : Rat) (2 * n) +
+      (2 * greg (1 / 5 : Rat) (2 * n) + 2 * greg (1 / 5 : Rat) (2 * n)) + -(2 * greg (1 / 239 : Rat) (2 * n + 1))
     unfold machinLo; constructive_linarith
   rw [e]; exact hY
 

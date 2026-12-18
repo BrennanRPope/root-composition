@@ -72,7 +72,9 @@ theorem slide_fixed (f : Int → Int) (x : Int) : f x = x ↔ slide f (x - 1) = 
   unfold slide
   have : 1 + (x - 1) = x := by constructive_linarith
   rw [this]
-  omega
+  constructor
+  · intro h; rw [h]
+  · intro h; exact Int.le_antisymm (by constructive_linarith) (by constructive_linarith)
 
 /-- The gap between the curve and the diagonal is the same before and after. -/
 theorem slide_gap (f : Int → Int) (y : Int) : slide f y - y = f (1 + y) - (1 + y) := by
@@ -135,21 +137,21 @@ theorem fused_one_one (r : Nat) : H r (1 + 1) (1 + 1) - 1 = 3 := by
 -- `lt_two_pow'`: same statement as `CircleOp.OsgoodInverse.lt_pow2`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- On every rung from power up (r ≥ 2), the base-2 curve is above the diagonal. -/
-theorem base_two_clears : ∀ k n : Nat, n < H (k + 2) 2 n
-  | 0, n => by rw [show 0 + 2 = 2 from rfl, H_pow]; exact CircleOp.OsgoodInverse.lt_pow2 n
-  | k + 1, 0 => by
-      show 0 < H (k + 3) 2 0
-      rw [H_zero]; decide
-  | k + 1, n + 1 => by
+theorem base_two_clears (k : Nat) : ∀ n : Nat, n < H (k + 2) 2 n := by
+  -- outer induction on the rung, inner on the count (a recursion on the pair would reach choice)
+  induction k with
+  | zero => intro n; rw [show 0 + 2 = 2 from rfl, H_pow]; exact CircleOp.OsgoodInverse.lt_pow2 n
+  | succ k ihk =>
+    intro n
+    induction n with
+    | zero => show 0 < H (k + 3) 2 0; rw [H_zero]; decide
+    | succ n ih_n =>
       show n + 1 < H (k + 3) 2 (n + 1)
       rw [H_succ]
-      have ih_n := base_two_clears (k + 1) n
-      have ih_k := base_two_clears k (H (k + 3) 2 n)
+      have ih_k := ihk (H (k + 3) 2 n)
       change n < H (k + 3) 2 n at ih_n
       constructive_linarith
 
-/-- The base-2 tower on every rung from tetration up climbs at every step
-    (tower step n+1 = previous rung applied to tower step n), so it never settles. -/
 theorem base_two_tower_climbs (k n : Nat) : H (k + 3) 2 n < H (k + 3) 2 (n + 1) := by
   rw [H_succ]
   exact base_two_clears k (H (k + 3) 2 n)
