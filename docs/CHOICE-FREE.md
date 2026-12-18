@@ -319,6 +319,13 @@ their checked versions are in the library.
   9.2.5.4.41 to move to `OrderedFieldFacts`: `one_le_natCast`, `inv_le_inv_of_pos_le` and `natCast_ofNat` (a
   numeral-only cast rule, so `simp only [natCast_add, natCast_mul, natCast_ofNat]` does `push_cast`'s job in any
   ordered field).
+- **Dec 18, 2026: batch E, second pass (after batches A and C landed).** With Γ's first steps, the integral rules and
+  the angle rate now general, page 9.2.5.4.46 (sinh(z)/z rises) is wholly free of choice, and so are page 9.2.5.4.45's
+  quarter circle walked by fractions, the reciprocal rule, the sine-power areas Iₘ, I₁ = 1, the reduction
+  (m + 2)·I_{m+2} = (m + 1)·Iₘ and I_{2n+1} = oₙ, and page 9.2.5.4.44's Γ at the half steps and the move from ends
+  to infinity. The angle rate's own law (1 + s²)·1/(1 + s²) = 1 is taken from the inverse's law, not from
+  `GregoryAngle.inv_one_add_sq` (still on `Rat`). What stays on these pages reads π (page 9.2.5.4.7), log
+  (9.2.5.4.6) or the scaling facts of page 9.2.5.4.28.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

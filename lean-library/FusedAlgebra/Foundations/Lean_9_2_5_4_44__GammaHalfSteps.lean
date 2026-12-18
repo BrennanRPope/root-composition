@@ -83,9 +83,15 @@ theorem midpoint_at_end (n : Nat) (l : Rat) (j : Nat) :
     bracket_ring
   exact le_of_zero_le_sub (le_trans h0 (le_trans hA.1 hS.1))
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
+  [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
 /-- An inequality c · B(j) ≤ d · A(j) + C(j) at every end carries over to the areas out to infinity, once the tails,
     weighted the same way, get as small as you like. -/
-theorem le_to_infinity_of_le_at_ends (A B C : OutwardAreas) {c d : Rat} (hc : 0 ≤ c) (hd : 0 ≤ d)
+theorem le_to_infinity_of_le_at_ends (A B C : OutwardAreas α) {c d : α} (hc : 0 ≤ c) (hd : 0 ≤ d)
     (h : ∀ j, scale c (B.area j) ≤ add (scale d (A.area j)) (C.area j))
     (hsmall : ∀ ε, 0 < ε → ∃ j, c * B.tail j + d * A.tail j + C.tail j ≤ ε) :
     scale c B.toInfinity ≤ add (scale d A.toInfinity) C.toInfinity := by
@@ -105,8 +111,11 @@ theorem le_to_infinity_of_le_at_ends (A B C : OutwardAreas) {c d : Rat} (hc : 0 
   exact le_trans s1 (le_trans e1.1 (le_trans s2 (le_trans s3 (le_trans e2.1
     (add_le_add (le_refl _) (ofRat_le_ofRat hj))))))
 
+
 /-- The tail of the area under u^m e^(−u²) past 1 + j. -/
-theorem fracOutward_tail (m Q j : Nat) : (fracOutward (α := Rat) m Q).tail j = 2 * overOnePlus (gammaConst m) j := rfl
+theorem fracOutward_tail (m Q j : Nat) : (fracOutward (α := α) m Q).tail j = 2 * overOnePlus (gammaConst m) j := rfl
+
+end Generic
 
 /-- **yield middle moment bound by completed square** (candidate move, query level).
 
@@ -152,56 +161,74 @@ theorem gamma_half_midpoint (n : Nat) {l : Rat} (hl : 0 ≤ l) :
         (scale (((1 : Nat) : Rat) + 1) (fracOutward (n + 2) 1).toInfinity) := by bracket_ring
   exact le_trans e1.1 (le_trans h e2.1)
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
+  [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
 /-- Γ(1) = 1, read at the half steps: Γ(2/2) is Γ(1/1). -/
-theorem gamma_half_at_one : gammaAtFraction 1 1 ≈ ofRat (1 : Rat) :=
-  equal_trans (gamma_at_fraction_depends_only_on_fraction 0 0 1) (gamma_at_fraction_over_one_equal_factorial 0)
+theorem gamma_half_at_one : gammaAtFraction 1 1 ≈ ofRat (1 : α) := by
+  have h := equal_trans (gamma_at_fraction_depends_only_on_fraction (α := α) 0 0 1)
+    (gamma_at_fraction_over_one_equal_factorial 0)
+  rwa [show ((fact 0 : Nat) : α) = 1 from Semiring.natCast_one] at h
 
 /-- The half-step factor: Γ((m + 3)/2) = ((m + 1)/2) · Γ((m + 1)/2). -/
-theorem frac_half (m : Nat) : frac m 1 = ((m : Rat) + 1) * (1 / 2) := by
+theorem frac_half (m : Nat) : frac m 1 = ((m : α) + 1) * (1 / 2) := by
   simp only [frac, overQ]
-  rw [Lean.Grind.Semiring.natCast_one, show (1 : Rat) + 1 = 2 by constructive_ring]; constructive_linarith
+  rw [Lean.Grind.Semiring.natCast_one, show (1 : α) + 1 = 2 by constructive_ring]; constructive_linarith
 
 /-- **Γ at the odd half steps**: Γ(N + 1) = N!, walked up two half steps at a time from Γ(1) = 1. -/
-theorem gamma_half_odd : ∀ N : Nat, gammaAtFraction (2 * N + 1) 1 ≈ ofRat (fact N : Rat)
-  | 0 => gamma_half_at_one
+theorem gamma_half_odd : ∀ N : Nat, gammaAtFraction (2 * N + 1) 1 ≈ ofRat (fact N : α)
+  | 0 => by rw [show ((fact 0 : Nat) : α) = 1 from Semiring.natCast_one]; exact gamma_half_at_one
   | N + 1 => by
-    have h := gamma_at_fraction_plus_one_equal_fraction_times_gamma (α := Rat) (2 * N + 1) 1
+    have h := gamma_at_fraction_plus_one_equal_fraction_times_gamma (α := α) (2 * N + 1) 1
     rw [show 2 * N + 1 + 1 + 1 = 2 * (N + 1) + 1 by constructive_linarith] at h
     refine equal_trans h (equal_trans (scale_congr_of_nonneg (frac_nonneg _ _) (gamma_half_odd N))
       (equal_trans (scale_ofRat_equal _ _) ?_))
-    have e : frac (2 * N + 1) 1 * (fact N : Rat) = (fact (N + 1) : Rat) := by
+    have e : frac (2 * N + 1) 1 * (fact N : α) = (fact (N + 1) : α) := by
       rw [frac_half]; simp only [fact, OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_add, natCast_ofNat]
-      generalize (fact N : Rat) = F; constructive_linarith
+      generalize (fact N : α) = F; constructive_linarith
     rw [e]; exact equal_refl _
 
 /-- **Γ at the even half steps**: Γ(n + 1/2) = (the middle binomial share) · n! · Γ(1/2), walked up from Γ(1/2). -/
 theorem gamma_half_even : ∀ n : Nat,
-    gammaAtFraction (2 * n) 1 ≈ scale (middleShare n * (fact n : Rat)) (gammaAtFraction 0 1)
+    gammaAtFraction (2 * n) 1 ≈ scale (middleShare n * (fact n : α)) (gammaAtFraction 0 1)
   | 0 => by
-    have e : middleShare 0 * (fact 0 : Rat) = 1 := by
-      show (1 : Rat) * ((1 : Nat) : Rat) = 1; rw [Lean.Grind.Semiring.natCast_one]; constructive_ring
+    have e : middleShare 0 * (fact 0 : α) = 1 := by
+      show (1 : α) * ((1 : Nat) : α) = 1; rw [Lean.Grind.Semiring.natCast_one]; constructive_ring
     rw [e]; exact equal_symm (scale_one_equal _)
   | n + 1 => by
-    have h := gamma_at_fraction_plus_one_equal_fraction_times_gamma (α := Rat) (2 * n) 1
+    have h := gamma_at_fraction_plus_one_equal_fraction_times_gamma (α := α) (2 * n) 1
     rw [show 2 * n + 1 + 1 = 2 * (n + 1) by constructive_linarith] at h
     refine equal_trans h (equal_trans (scale_congr_of_nonneg (frac_nonneg _ _) (gamma_half_even n))
       (equal_trans (scale_scale _ _ _) ?_))
-    have m := middleShare_succ_mul (α := Rat) n
-    have e : frac (2 * n) 1 * (middleShare n * (fact n : Rat)) = middleShare (n + 1) * (fact (n + 1) : Rat) := by
+    have m := middleShare_succ_mul (α := α) n
+    have e : frac (2 * n) 1 * (middleShare n * (fact n : α)) = middleShare (n + 1) * (fact (n + 1) : α) := by
       rw [frac_half]; simp only [fact, OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_add, natCast_ofNat]
-      generalize (fact n : Rat) = F
-      generalize (middleShare (n + 1) : Rat) = c' at m ⊢
-      generalize (middleShare n : Rat) = c at m ⊢
-      have m' : (2 * (n : Rat) + 2) * c' * (F * (1 / 2)) = (2 * (n : Rat) + 1) * c * (F * (1 / 2)) := by rw [m]
+      generalize (fact n : α) = F
+      generalize (middleShare (n + 1) : α) = c' at m ⊢
+      generalize (middleShare n : α) = c at m ⊢
+      have m' : (2 * (n : α) + 2) * c' * (F * (1 / 2)) = (2 * (n : α) + 1) * c * (F * (1 / 2)) := by rw [m]
       constructive_linarith
     rw [e]; exact equal_refl _
 
+end Generic
+
 /-! ## The squeeze on π -/
 
-theorem equal_scale_inv_scale {a : Rat} (ha : 0 < a) (X : Bracket Rat) : X ≈ scale a⁻¹ (scale a X) := by
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
+  [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
+theorem equal_scale_inv_scale {a : α} (ha : 0 < a) (X : Bracket α) : X ≈ scale a⁻¹ (scale a X) := by
   refine equal_symm (equal_trans (scale_scale _ _ _) ?_)
   rw [show a⁻¹ * a = 1 from (OrderedFieldFacts.mul_comm _ _).trans (OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith)))]
   exact scale_one_equal _
+
+end Generic
 
 theorem le_ofRat_of_scale_le {a b : Rat} {X : Bracket Rat} (ha : 0 < a) (h : scale a X ≤ ofRat b) :
     X ≤ ofRat (a⁻¹ * b) :=
@@ -214,12 +241,15 @@ theorem ofRat_le_of_le_scale {a b : Rat} {X : Bracket Rat} (ha : 0 < a) (h : ofR
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
+  [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 /-- w ≤ y once x · w = 1 and x · y ≥ 1, for w ≥ 0. -/
 theorem le_of_mul_eq_one_le {x w y : α} (hw : 0 ≤ w) (hx : x * w = 1) (h : 1 ≤ x * y) : w ≤ y := by
   have m := OrderedFieldFacts.mul_le_mul_of_nonneg_left h hw
   have : w * (x * y) = (x * w) * y := by constructive_ring
   rw [this, hx] at m; constructive_linarith
+
 
 end Generic
 

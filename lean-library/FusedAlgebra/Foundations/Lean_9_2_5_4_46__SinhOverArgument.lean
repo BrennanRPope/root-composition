@@ -22,6 +22,12 @@ namespace Moves.Limits.SinhOverArgument
 open Moves.Limits Moves.Limits.Bracket Moves.Limits.SeriesProduct Moves.Limits.Gamma Moves.Limits.GammaStep
 open Moves.Limits.GammaSameFraction CircleOp.E Moves
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
+  [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
 /-- **yield power sum monotone in argument for nonnegative coefficients** (candidate move).
 
     Layman's: a sum a₀ + a₁z + a₂z² + … whose coefficients are all at or above 0 can only grow as z grows
@@ -29,16 +35,10 @@ open Moves.Limits.GammaSameFraction CircleOp.E Moves
     Formal: for `a k ≥ 0` and `0 ≤ x ≤ y`, `Σ_{k<N} a k · xᵏ ≤ Σ_{k<N} a k · yᵏ` for every N.
     Standard terms: absolutely monotone function (Bernstein); power series with nonnegative coefficients.
     Example: the series of sinh z / z, which is how page 9.2.5.4.46 shows it rises. -/
-theorem yield_power_sum_monotone_in_argument_for_nonnegative_coefficients (a : Nat → Rat)
-    (ha : ∀ k, 0 ≤ a k) {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) (N : Nat) :
+theorem yield_power_sum_monotone_in_argument_for_nonnegative_coefficients (a : Nat → α)
+    (ha : ∀ k, 0 ≤ a k) {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) (N : Nat) :
     rsum (fun k => a k * x ^ k) N ≤ rsum (fun k => a k * y ^ k) N :=
   rsum_le _ _ N fun k _ => yield_product_monotone_in_one_input .weak .second (pow_between hx hxy k).2 (ha k)
-
-section Generic
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
-  [OrderedFieldFacts.WholeNumbersUnbounded α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 /-- The odd coefficients of exp: (1 − (−1)ʲ)/j!, which is 2/j! for odd j and 0 for even j. -/
 def oddCoeff (j : Nat) : α := (1 - (-1) ^ j) * expTerm (1 : α) j
@@ -50,15 +50,14 @@ theorem oddCoeff_nonneg (j : Nat) : (0 : α) ≤ oddCoeff j := by
     · rw [neg_one_pow_odd]; constructive_linarith
   exact yield_product_keeps_sign_above_zero .weak h1 (expTerm_nonneg (by constructive_linarith) j)
 
-end Generic
 
 /-- One term of exp's series at z minus the same term at −z is the odd coefficient times zᵏ. -/
-theorem expTerm_sub_neg (z : Rat) (k : Nat) : expTerm z k - expTerm (-z) k = oddCoeff k * z ^ k := by
+theorem expTerm_sub_neg (z : α) (k : Nat) : expTerm z k - expTerm (-z) k = oddCoeff k * z ^ k := by
   rw [expTerm_neg, show expTerm z k = expTerm (1 * z) k by rw [OrderedFieldFacts.one_mul], expTerm_mul, oddCoeff]
   constructive_ring
 
 /-- The odd part of exp's partial sums is z times a power sum whose coefficients are at or above 0. -/
-theorem expSum_sub_neg (z : Rat) (N : Nat) :
+theorem expSum_sub_neg (z : α) (N : Nat) :
     expSum z (N + 1) - expSum (-z) (N + 1) = z * rsum (fun k => oddCoeff (k + 1) * z ^ k) N := by
   rw [expSum_eq_rsum, expSum_eq_rsum, ← rsum_sub, rsum_shift, ← rsum_mul]
   have h0 : expTerm z 0 - expTerm (-z) 0 = 0 := by simp only [expTerm]; constructive_ring
@@ -68,7 +67,7 @@ theorem expSum_sub_neg (z : Rat) (N : Nat) :
   constructive_ring
 
 /-- Division-free form at the partial sums: y · (odd part at x) ≤ x · (odd part at y), for 0 ≤ x ≤ y. -/
-theorem odd_part_cross_le {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) (N : Nat) :
+theorem odd_part_cross_le {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) (N : Nat) :
     y * (expSum x (N + 1) - expSum (-x) (N + 1)) ≤ x * (expSum y (N + 1) - expSum (-y) (N + 1)) := by
   rw [expSum_sub_neg, expSum_sub_neg]
   have hm := yield_power_sum_monotone_in_argument_for_nonnegative_coefficients (fun k => oddCoeff (k + 1))
@@ -81,12 +80,6 @@ theorem odd_part_cross_le {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) (N : Nat) :
   rw [show y * (x * P) = x * y * P by constructive_ring, show x * (y * Q) = x * y * Q by constructive_ring]
   exact this
 
-section Generic
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
-  [OrderedFieldFacts.WholeNumbersUnbounded α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
-
 /-- **sinh z** as a bracket of fractions: half of exp z minus exp (−z). -/
 def sinh (z : α) : Bracket α := scale (1 / 2) (sub (exp z) (exp (-z)))
 
@@ -97,10 +90,9 @@ theorem sinh_holds (z : α) (n : Nat) : ∃ N0, ∀ N, N0 ≤ N →
   obtain ⟨B, hB⟩ := expSum_holds_in_exp (-z) n
   exact ⟨A + B, fun N hN => scale_holds _ (sub_holds (hA _ (by constructive_linarith)) (hB _ (by constructive_linarith)))⟩
 
-end Generic
 
 /-- **sinh(z)/z rises, division-free**: for 0 ≤ x ≤ y, y · sinh x ≤ x · sinh y. -/
-theorem sinh_cross_le {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) : scale y (sinh x) ≤ scale x (sinh y) := by
+theorem sinh_cross_le {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) : scale y (sinh x) ≤ scale x (sinh y) := by
   apply le_of_points
   intro n
   obtain ⟨A, hA⟩ := sinh_holds x n
@@ -112,7 +104,7 @@ theorem sinh_cross_le {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) : scale y (sinh
   constructive_linarith
 
 /-- **sinh(z)/z rises** (rung 5): for 0 < x ≤ y, sinh x / x ≤ sinh y / y. -/
-theorem sinh_over_argument_monotone {x y : Rat} (hx : 0 < x) (hxy : x ≤ y) :
+theorem sinh_over_argument_monotone {x y : α} (hx : 0 < x) (hxy : x ≤ y) :
     scale x⁻¹ (sinh x) ≤ scale y⁻¹ (sinh y) := by
   apply le_of_points
   intro n
@@ -135,5 +127,7 @@ theorem sinh_over_argument_monotone {x y : Rat} (hx : 0 < x) (hxy : x ≤ y) :
   have e2 : (1 / 2) * (x⁻¹ * y⁻¹) * (x * Q) = y⁻¹ * ((1 / 2) * Q) := by
     rw [show (1 / 2) * (x⁻¹ * y⁻¹) * (x * Q) = y⁻¹ * ((1 / 2) * Q) * (x * x⁻¹) by constructive_ring, hxi]; constructive_ring
   rw [e1, e2] at hm; exact hm
+
+end Generic
 
 end Moves.Limits.SinhOverArgument
