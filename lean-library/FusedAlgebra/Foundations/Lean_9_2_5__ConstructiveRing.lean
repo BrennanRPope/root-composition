@@ -28,6 +28,10 @@
     2. Signed monomials and lists of them, each operation proved sound.
     3. The normaliser and the check, proved sound.
     4. The tactic `constructive_ring`.
+    5. Grouping, order and a unit: `constructive_ac`.
+    6. Linear comparisons of integers and whole numbers: `constructive_linarith`.
+    7. Linear comparisons in an ordered field (the fractions, or any type with core Lean's ordered-field classes):
+       the same tactic, with number denominators cleared by a step proved sound once.
 -/
 
 import Lean
@@ -1087,32 +1091,664 @@ partial def linarithSplit (g : MVarId) (done : Array Expr) (depth : Nat) : Tacti
       return
   linarithCore g
 
-/-- **constructive_linarith**: prove a linear comparison of integers (or whole numbers) from the comparisons in
-context, without choice. The goal is negated, everything is read as `0 ≤ linear form`, a nonnegative combination
-summing to a negative number is found by Fourier–Motzkin elimination, and the combination is checked by
-`constructive_ring`. -/
+/-! ## 7. Linear comparisons in an ordered field -/
+
+section OrderFacts
+universe u
+variable {α : Type u} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+
+theorem lt_irrefl' (a : α) : ¬ a < a := fun h => ((Std.LawfulOrderLT.lt_iff a a).mp h).2 (Std.IsPreorder.le_refl a)
+
+theorem le_of_lt' {a b : α} (h : a < b) : a ≤ b := ((Std.LawfulOrderLT.lt_iff a b).mp h).1
+
+theorem lt_of_le_of_lt' {a b c : α} (h1 : a ≤ b) (h2 : b < c) : a < c := by
+  have ⟨h2a, h2b⟩ := (Std.LawfulOrderLT.lt_iff b c).mp h2
+  exact (Std.LawfulOrderLT.lt_iff a c).mpr ⟨Std.IsPreorder.le_trans _ _ _ h1 h2a,
+    fun h => h2b (Std.IsPreorder.le_trans _ _ _ h h1)⟩
+
+theorem lt_of_lt_of_le' {a b c : α} (h1 : a < b) (h2 : b ≤ c) : a < c := by
+  have ⟨h1a, h1b⟩ := (Std.LawfulOrderLT.lt_iff a b).mp h1
+  exact (Std.LawfulOrderLT.lt_iff a c).mpr ⟨Std.IsPreorder.le_trans _ _ _ h1a h2,
+    fun h => h1b (Std.IsPreorder.le_trans _ _ _ h2 h)⟩
+
+theorem add_le_add_right' {a b : α} (h : a ≤ b) (c : α) : a + c ≤ b + c := (OrderedAdd.add_le_left_iff c).mp h
+
+theorem add_lt_add_right' {a b : α} (h : a < b) (c : α) : a + c < b + c := by
+  have ⟨h1, h2⟩ := (Std.LawfulOrderLT.lt_iff a b).mp h
+  exact (Std.LawfulOrderLT.lt_iff _ _).mpr ⟨add_le_add_right' h1 c, fun h' => h2 ((OrderedAdd.add_le_left_iff c).mpr h')⟩
+
+theorem sub_nonneg_of_le' {a b : α} (h : a ≤ b) : 0 ≤ b - a := by
+  have := add_le_add_right' h (-a)
+  rwa [add_neg_cancel', ← Ring.sub_eq_add_neg] at this
+
+theorem sub_pos_of_lt' {a b : α} (h : a < b) : 0 < b - a := by
+  have := add_lt_add_right' h (-a)
+  rwa [add_neg_cancel', ← Ring.sub_eq_add_neg] at this
+
+theorem le_of_eq' {a b : α} (h : a = b) : a ≤ b := h ▸ Std.IsPreorder.le_refl a
+
+theorem lt_of_not_le' {a b : α} (h : ¬ a ≤ b) : b < a :=
+  (Std.LawfulOrderLT.lt_iff b a).mpr ⟨(Std.IsLinearPreorder.le_total a b).resolve_left h, h⟩
+
+theorem le_of_not_lt' {a b : α} [Decidable (b ≤ a)] (h : ¬ a < b) : b ≤ a :=
+  Decidable.byContradiction fun hn =>
+    h ((Std.LawfulOrderLT.lt_iff a b).mpr ⟨(Std.IsLinearPreorder.le_total a b).resolve_right hn, hn⟩)
+
+/-- A goal `a ≤ b`, by refuting `b < a` (needs only that `≤` can be decided). -/
+theorem le_of_lt_imp_false {a b : α} [Decidable (a ≤ b)] (h : b < a → False) : a ≤ b :=
+  Decidable.byContradiction fun hn => h (lt_of_not_le' hn)
+
+/-- A goal `a < b`, by refuting `b ≤ a` (no decision needed: the order is total). -/
+theorem lt_of_le_imp_false {a b : α} (h : b ≤ a → False) : a < b :=
+  (Std.LawfulOrderLT.lt_iff a b).mpr ⟨(Std.IsLinearPreorder.le_total a b).resolve_right h, h⟩
+
+theorem add_nonneg' {a b : α} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a + b := by
+  have := add_le_add_right' ha b
+  rw [zero_add'] at this
+  exact Std.IsPreorder.le_trans _ _ _ hb this
+
+theorem add_pos_of_pos_of_nonneg' {a b : α} (ha : 0 < a) (hb : 0 ≤ b) : 0 < a + b := by
+  have := add_lt_add_right' ha b
+  rw [zero_add'] at this
+  exact lt_of_le_of_lt' hb this
+
+theorem add_pos_of_nonneg_of_pos' {a b : α} (ha : 0 ≤ a) (hb : 0 < b) : 0 < a + b := by
+  rw [Semiring.add_comm]; exact add_pos_of_pos_of_nonneg' hb ha
+
+theorem zero_lt_one' : (0 : α) < 1 := OrderedRing.zero_lt_one
+
+theorem ofNat_nonneg' (n : Nat) : 0 ≤ (OfNat.ofNat n : α) := by
+  induction n with
+  | zero => exact Std.IsPreorder.le_refl _
+  | succ n ih => rw [Semiring.ofNat_succ]; exact add_nonneg' ih (le_of_lt' zero_lt_one')
+
+theorem ofNat_pos' (n : Nat) : 0 < (OfNat.ofNat (n + 1) : α) := by
+  rw [Semiring.ofNat_succ]; exact add_pos_of_nonneg_of_pos' (ofNat_nonneg' n) zero_lt_one'
+
+/-- `n · a ≥ 0` for `a ≥ 0`, by adding `a` to itself (no multiplication rule needed). -/
+theorem ofNat_mul_nonneg (n : Nat) {a : α} (ha : 0 ≤ a) : 0 ≤ (OfNat.ofNat n : α) * a := by
+  induction n with
+  | zero => rw [Semiring.zero_mul]; exact Std.IsPreorder.le_refl _
+  | succ n ih => rw [Semiring.ofNat_succ, Semiring.right_distrib, Semiring.one_mul]; exact add_nonneg' ih ha
+
+theorem ofNat_mul_pos (n : Nat) {a : α} (ha : 0 < a) : 0 < (OfNat.ofNat (n + 1) : α) * a := by
+  rw [Semiring.ofNat_succ, Semiring.right_distrib, Semiring.one_mul]
+  exact add_pos_of_nonneg_of_pos' (ofNat_mul_nonneg n (le_of_lt' ha)) ha
+
+theorem ofNat_ne_zero' (n : Nat) : (OfNat.ofNat (n + 1) : α) ≠ 0 := by
+  intro h; have := ofNat_pos' (α := α) n; rw [h] at this; exact lt_irrefl' _ this
+
+end OrderFacts
+
+/-! ### Clearing number denominators -/
+
+/-- An expression in a field: a ring tree plus inverses and quotients by a numeral or an atom. -/
+inductive FExpr where
+  | atom : Nat → FExpr
+  | num : Nat → FExpr
+  | add : FExpr → FExpr → FExpr
+  | mul : FExpr → FExpr → FExpr
+  | neg : FExpr → FExpr
+  | sub : FExpr → FExpr → FExpr
+  | pow : FExpr → Nat → FExpr
+  | invNum : Nat → FExpr
+  | invAtom : Nat → FExpr
+  | divNum : FExpr → Nat → FExpr
+  | divAtom : FExpr → Nat → FExpr
+  deriving Repr, Inhabited
+
+section FDenote
+universe u
+variable {α : Type u} [Field α]
+
+def FExpr.denote (ρ : Nat → α) : FExpr → α
+  | .atom i => ρ i
+  | .num n => OfNat.ofNat n
+  | .add a b => a.denote ρ + b.denote ρ
+  | .mul a b => a.denote ρ * b.denote ρ
+  | .neg a => -a.denote ρ
+  | .sub a b => a.denote ρ - b.denote ρ
+  | .pow a n => a.denote ρ ^ n
+  | .invNum n => (OfNat.ofNat n : α)⁻¹
+  | .invAtom i => (ρ i)⁻¹
+  | .divNum a n => a.denote ρ / OfNat.ofNat n
+  | .divAtom a i => a.denote ρ / ρ i
+
+/-- Atoms `2i` are `ρ i`, atoms `2i + 1` are its inverse. -/
+def extEnv (ρ : Nat → α) : Nat → α
+  | 0 => ρ 0
+  | 1 => (ρ 0)⁻¹
+  | k + 2 => extEnv (fun j => ρ (j + 1)) k
+
+theorem extEnv_even (ρ : Nat → α) (i : Nat) : extEnv ρ (2 * i) = ρ i := by
+  induction i generalizing ρ with
+  | zero => rfl
+  | succ i ih => exact ih (fun j => ρ (j + 1))
+
+theorem extEnv_odd (ρ : Nat → α) (i : Nat) : extEnv ρ (2 * i + 1) = (ρ i)⁻¹ := by
+  induction i generalizing ρ with
+  | zero => rfl
+  | succ i ih => exact ih (fun j => ρ (j + 1))
+
+end FDenote
+
+/-- The product of a list of numerals, as a ring tree. -/
+def numProd : List Nat → RExpr
+  | [] => .num 1
+  | n :: l => .mul (.num n) (numProd l)
+
+/-- A list repeated `n` times. -/
+def repeatList (l : List Nat) : Nat → List Nat
+  | 0 => []
+  | n + 1 => repeatList l n ++ l
+
+/-- Clear the number denominators: `(numProd D) · e = body`, with `body` free of inverses of numerals. -/
+def FExpr.clear : FExpr → List Nat × RExpr
+  | .atom i => ([], .atom (2 * i))
+  | .num n => ([], .num n)
+  | .add a b => (a.clear.1 ++ b.clear.1,
+      .add (.mul (numProd b.clear.1) a.clear.2) (.mul (numProd a.clear.1) b.clear.2))
+  | .sub a b => (a.clear.1 ++ b.clear.1,
+      .sub (.mul (numProd b.clear.1) a.clear.2) (.mul (numProd a.clear.1) b.clear.2))
+  | .mul a b => (a.clear.1 ++ b.clear.1, .mul a.clear.2 b.clear.2)
+  | .neg a => (a.clear.1, .neg a.clear.2)
+  | .pow a n => (repeatList a.clear.1 n, .pow a.clear.2 n)
+  | .invNum 0 => ([], .num 0)
+  | .invNum (n + 1) => ([n + 1], .num 1)
+  | .invAtom i => ([], .atom (2 * i + 1))
+  | .divNum _ 0 => ([], .num 0)
+  | .divNum a (n + 1) => (a.clear.1 ++ [n + 1], a.clear.2)
+  | .divAtom a i => (a.clear.1, .mul a.clear.2 (.atom (2 * i + 1)))
+
+/-- Every factor of a denominator list is at least one. -/
+def allPos : List Nat → Bool
+  | [] => true
+  | n :: l => (n != 0) && allPos l
+
+section ClearSound
+universe u
+variable {α : Type u} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+
+theorem numProd_append (σ : Nat → α) (l m : List Nat) :
+    (numProd (l ++ m)).denote σ = (numProd l).denote σ * (numProd m).denote σ := by
+  induction l with
+  | nil => show (numProd m).denote σ = 1 * (numProd m).denote σ; rw [Semiring.one_mul]
+  | cons n l ih =>
+    show (OfNat.ofNat n : α) * (numProd (l ++ m)).denote σ = (OfNat.ofNat n * (numProd l).denote σ) * _
+    rw [ih, Semiring.mul_assoc]
+
+theorem numProd_repeat (σ : Nat → α) (l : List Nat) (n : Nat) :
+    (numProd (repeatList l n)).denote σ = (numProd l).denote σ ^ n := by
+  induction n with
+  | zero => show (OfNat.ofNat 1 : α) = _ ^ 0; rw [Semiring.pow_zero]
+  | succ n ih => show (numProd (repeatList l n ++ l)).denote σ = _; rw [numProd_append, ih, Semiring.pow_succ]
+
+theorem mul_pow' (a b : α) (n : Nat) : (a * b) ^ n = a ^ n * b ^ n := by
+  induction n with
+  | zero => rw [Semiring.pow_zero, Semiring.pow_zero, Semiring.pow_zero, Semiring.mul_one]
+  | succ n ih => rw [Semiring.pow_succ, Semiring.pow_succ, Semiring.pow_succ, ih]; constructive_ring
+
+theorem mul_inv_ofNat (n : Nat) : (OfNat.ofNat (n + 1) : α) * (OfNat.ofNat (n + 1) : α)⁻¹ = 1 :=
+  Field.mul_inv_cancel (ofNat_ne_zero' n)
+
+theorem inv_ofNat_zero : (OfNat.ofNat 0 : α)⁻¹ = 0 := Field.inv_zero
+
+/-- Clearing is sound: the product of the denominators times the expression is the cleared body. -/
+theorem FExpr.clear_sound (ρ : Nat → α) (e : FExpr) :
+    (numProd e.clear.1).denote (extEnv ρ) * e.denote ρ = e.clear.2.denote (extEnv ρ) := by
+  induction e with
+  | atom i => show 1 * ρ i = extEnv ρ (2 * i); rw [Semiring.one_mul, extEnv_even]
+  | num n => show (1 : α) * OfNat.ofNat n = OfNat.ofNat n; rw [Semiring.one_mul]
+  | add a b iha ihb =>
+    show (numProd (a.clear.1 ++ b.clear.1)).denote (extEnv ρ) * (a.denote ρ + b.denote ρ) =
+      (numProd b.clear.1).denote (extEnv ρ) * a.clear.2.denote (extEnv ρ) +
+        (numProd a.clear.1).denote (extEnv ρ) * b.clear.2.denote (extEnv ρ)
+    rw [numProd_append, ← iha, ← ihb]; constructive_ring
+  | sub a b iha ihb =>
+    show (numProd (a.clear.1 ++ b.clear.1)).denote (extEnv ρ) * (a.denote ρ - b.denote ρ) =
+      (numProd b.clear.1).denote (extEnv ρ) * a.clear.2.denote (extEnv ρ) -
+        (numProd a.clear.1).denote (extEnv ρ) * b.clear.2.denote (extEnv ρ)
+    rw [numProd_append, ← iha, ← ihb]; constructive_ring
+  | mul a b iha ihb =>
+    show (numProd (a.clear.1 ++ b.clear.1)).denote (extEnv ρ) * (a.denote ρ * b.denote ρ) =
+      a.clear.2.denote (extEnv ρ) * b.clear.2.denote (extEnv ρ)
+    rw [numProd_append, ← iha, ← ihb]; constructive_ring
+  | neg a iha =>
+    show (numProd a.clear.1).denote (extEnv ρ) * -a.denote ρ = -a.clear.2.denote (extEnv ρ)
+    rw [← iha]; constructive_ring
+  | pow a n iha =>
+    show (numProd (repeatList a.clear.1 n)).denote (extEnv ρ) * a.denote ρ ^ n = a.clear.2.denote (extEnv ρ) ^ n
+    rw [numProd_repeat, ← iha, mul_pow']
+  | invNum n =>
+    cases n with
+    | zero => show (1 : α) * (OfNat.ofNat 0 : α)⁻¹ = OfNat.ofNat 0; rw [inv_ofNat_zero, Semiring.one_mul]
+    | succ n =>
+      show (OfNat.ofNat (n + 1) * 1 : α) * (OfNat.ofNat (n + 1) : α)⁻¹ = 1
+      rw [Semiring.mul_one, mul_inv_ofNat]
+  | invAtom i => show (1 : α) * (ρ i)⁻¹ = extEnv ρ (2 * i + 1); rw [Semiring.one_mul, extEnv_odd]
+  | divNum a n iha =>
+    cases n with
+    | zero =>
+      show (1 : α) * (a.denote ρ / OfNat.ofNat 0) = OfNat.ofNat 0
+      rw [Field.div_eq_mul_inv, inv_ofNat_zero, Semiring.mul_zero, Semiring.mul_zero]
+    | succ n =>
+      show (numProd (a.clear.1 ++ [n + 1])).denote (extEnv ρ) * (a.denote ρ / OfNat.ofNat (n + 1)) =
+        a.clear.2.denote (extEnv ρ)
+      rw [numProd_append, ← iha, Field.div_eq_mul_inv]
+      show _ * (OfNat.ofNat (n + 1) * 1 : α) * _ = _
+      have h := mul_inv_ofNat (α := α) n
+      apply eq_of_sub_eq_mul_sub ((numProd a.clear.1).denote (extEnv ρ) * a.denote ρ) h
+      constructive_ring
+  | divAtom a i iha =>
+    show (numProd a.clear.1).denote (extEnv ρ) * (a.denote ρ / ρ i) =
+      a.clear.2.denote (extEnv ρ) * extEnv ρ (2 * i + 1)
+    rw [extEnv_odd, ← iha, Field.div_eq_mul_inv]; constructive_ring
+
+theorem allPos_append (l m : List Nat) (hl : allPos l = true) (hm : allPos m = true) : allPos (l ++ m) = true := by
+  induction l with
+  | nil => exact hm
+  | cons n l ih =>
+    simp only [List.cons_append, allPos, Bool.and_eq_true] at hl ⊢; exact ⟨hl.1, ih hl.2⟩
+
+theorem allPos_repeat (l : List Nat) (hl : allPos l = true) (n : Nat) : allPos (repeatList l n) = true := by
+  induction n with
+  | zero => rfl
+  | succ n ih => exact allPos_append _ _ ih hl
+
+theorem FExpr.clear_allPos (e : FExpr) : allPos e.clear.1 = true := by
+  induction e with
+  | atom | num | invAtom => rfl
+  | add a b iha ihb | sub a b iha ihb | mul a b iha ihb => exact allPos_append _ _ iha ihb
+  | neg a iha => exact iha
+  | pow a n iha => exact allPos_repeat _ iha n
+  | invNum n => cases n <;> rfl
+  | divNum a n iha => cases n with
+    | zero => rfl
+    | succ n => exact allPos_append _ _ iha rfl
+  | divAtom a i iha => exact iha
+
+theorem numProd_mul_nonneg (σ : Nat → α) (l : List Nat) {x : α} (hx : 0 ≤ x) : 0 ≤ (numProd l).denote σ * x := by
+  induction l with
+  | nil => show 0 ≤ (1 : α) * x; rw [Semiring.one_mul]; exact hx
+  | cons n l ih =>
+    show 0 ≤ (OfNat.ofNat n * (numProd l).denote σ : α) * x
+    rw [Semiring.mul_assoc]; exact ofNat_mul_nonneg n ih
+
+theorem numProd_mul_pos (σ : Nat → α) (l : List Nat) (hl : allPos l = true) {x : α} (hx : 0 < x) :
+    0 < (numProd l).denote σ * x := by
+  induction l with
+  | nil => show 0 < (1 : α) * x; rw [Semiring.one_mul]; exact hx
+  | cons n l ih =>
+    simp only [allPos, Bool.and_eq_true] at hl
+    show 0 < (OfNat.ofNat n * (numProd l).denote σ : α) * x
+    rw [Semiring.mul_assoc]
+    cases n with
+    | zero => exact absurd hl.1 (by decide)
+    | succ n => exact ofNat_mul_pos n (ih hl.2)
+
+/-- A hypothesis `a ≤ b`, read as `0 ≤ body` with the number denominators cleared. -/
+theorem fact_le (ρ : Nat → α) (a b : FExpr) (h : a.denote ρ ≤ b.denote ρ) :
+    0 ≤ (FExpr.sub b a).clear.2.denote (extEnv ρ) := by
+  rw [← FExpr.clear_sound]; exact numProd_mul_nonneg _ _ (sub_nonneg_of_le' h)
+
+/-- A hypothesis `a < b`, read as `0 < body`. -/
+theorem fact_lt (ρ : Nat → α) (a b : FExpr) (h : a.denote ρ < b.denote ρ) :
+    0 < (FExpr.sub b a).clear.2.denote (extEnv ρ) := by
+  rw [← FExpr.clear_sound]; exact numProd_mul_pos _ _ (FExpr.clear_allPos _) (sub_pos_of_lt' h)
+
+theorem t_smul_nn (σ : Nat → α) (c : Nat) {x : RExpr} (h : 0 ≤ x.denote σ) : 0 ≤ (RExpr.mul (.num c) x).denote σ :=
+  ofNat_mul_nonneg c h
+
+theorem t_smul_pos (σ : Nat → α) (c : Nat) {x : RExpr} (h : 0 < x.denote σ) :
+    0 < (RExpr.mul (.num (c + 1)) x).denote σ := ofNat_mul_pos c h
+
+theorem t_add_nn (σ : Nat → α) {x y : RExpr} (h1 : 0 ≤ x.denote σ) (h2 : 0 ≤ y.denote σ) :
+    0 ≤ (RExpr.add x y).denote σ := add_nonneg' h1 h2
+
+theorem t_add_pn (σ : Nat → α) {x y : RExpr} (h1 : 0 < x.denote σ) (h2 : 0 ≤ y.denote σ) :
+    0 < (RExpr.add x y).denote σ := add_pos_of_pos_of_nonneg' h1 h2
+
+theorem t_add_np (σ : Nat → α) {x y : RExpr} (h1 : 0 ≤ x.denote σ) (h2 : 0 < y.denote σ) :
+    0 < (RExpr.add x y).denote σ := add_pos_of_nonneg_of_pos' h1 h2
+
+theorem t_add_pp (σ : Nat → α) {x y : RExpr} (h1 : 0 < x.denote σ) (h2 : 0 < y.denote σ) :
+    0 < (RExpr.add x y).denote σ := add_pos_of_pos_of_nonneg' h1 (le_of_lt' h2)
+
+/-- The last step: a sum at least zero that equals a negative number. -/
+theorem t_contra_nn (σ : Nat → α) (S : RExpr) (k : Nat) (h : 0 ≤ S.denote σ)
+    (hc : RExpr.check S (.neg (.num (k + 1))) = true) : False := by
+  have e := RExpr.eq_of_check σ _ _ hc
+  rw [e] at h
+  have := add_pos_of_nonneg_of_pos' h (ofNat_pos' (α := α) k)
+  have z : -(OfNat.ofNat (k + 1) : α) + OfNat.ofNat (k + 1) = 0 := Ring.neg_add_cancel _
+  exact lt_irrefl' (0 : α) (z ▸ this)
+
+/-- The last step: a sum above zero that equals zero or a negative number. -/
+theorem t_contra_pos (σ : Nat → α) (S : RExpr) (k : Nat) (h : 0 < S.denote σ)
+    (hc : RExpr.check S (.neg (.num k)) = true) : False := by
+  have e := RExpr.eq_of_check σ _ _ hc
+  rw [e] at h
+  have := add_pos_of_pos_of_nonneg' h (ofNat_nonneg' (α := α) k)
+  have z : -(OfNat.ofNat k : α) + OfNat.ofNat k = 0 := Ring.neg_add_cancel _
+  exact lt_irrefl' (0 : α) (z ▸ this)
+
+end ClearSound
+
+open Lean Meta Elab Tactic
+
+/-- Read an expression of a field `α` into a field tree (as data and as a term), collecting atoms. -/
+partial def reifyF (α : Expr) (e : Expr) : StateT (Array Expr) MetaM (FExpr × Expr) := do
+  let atomIdx (x : Expr) : StateT (Array Expr) MetaM Nat := do
+    let atoms ← get
+    match ← atoms.findIdxM? (fun a => withReducible (isDefEq a x)) with
+    | some i => return i
+    | none => set (atoms.push x); return atoms.size
+  let numeral? (x : Expr) : Option Nat :=
+    if x.isAppOfArity ``OfNat.ofNat 3 && x.getArg! 0 == α then (x.getArg! 1).rawNatLit? else none
+  let bin (c : Name) (k : FExpr → FExpr → FExpr) (a b : Expr) : StateT (Array Expr) MetaM (FExpr × Expr) := do
+    let (ra, ea) ← reifyF α a
+    let (rb, eb) ← reifyF α b
+    return (k ra rb, mkApp2 (mkConst c) ea eb)
+  let e ← instantiateMVars e
+  if e.isAppOfArity ``HAdd.hAdd 6 && e.getArg! 0 == α && e.getArg! 1 == α then
+    return ← bin ``FExpr.add .add (e.getArg! 4) (e.getArg! 5)
+  if e.isAppOfArity ``HMul.hMul 6 && e.getArg! 0 == α && e.getArg! 1 == α then
+    return ← bin ``FExpr.mul .mul (e.getArg! 4) (e.getArg! 5)
+  if e.isAppOfArity ``HSub.hSub 6 && e.getArg! 0 == α && e.getArg! 1 == α then
+    return ← bin ``FExpr.sub .sub (e.getArg! 4) (e.getArg! 5)
+  if e.isAppOfArity ``Neg.neg 3 && e.getArg! 0 == α then
+    let (ra, ea) ← reifyF α (e.getArg! 2)
+    return (.neg ra, mkApp (mkConst ``FExpr.neg) ea)
+  if e.isAppOfArity ``HPow.hPow 6 && e.getArg! 0 == α then
+    if let some n := (← instantiateMVars (e.getArg! 5)).nat? then
+      let (ra, ea) ← reifyF α (e.getArg! 4)
+      return (.pow ra n, mkApp2 (mkConst ``FExpr.pow) ea (mkNatLit n))
+  if e.isAppOfArity ``HDiv.hDiv 6 && e.getArg! 0 == α && e.getArg! 1 == α then
+    let (ra, ea) ← reifyF α (e.getArg! 4)
+    let b := e.getArg! 5
+    if let some n := numeral? b then return (.divNum ra n, mkApp2 (mkConst ``FExpr.divNum) ea (mkNatLit n))
+    let j ← atomIdx b
+    return (.divAtom ra j, mkApp2 (mkConst ``FExpr.divAtom) ea (mkNatLit j))
+  if e.isAppOfArity ``Inv.inv 3 && e.getArg! 0 == α then
+    let b := e.getArg! 2
+    if let some n := numeral? b then return (.invNum n, mkApp (mkConst ``FExpr.invNum) (mkNatLit n))
+    let j ← atomIdx b
+    return (.invAtom j, mkApp (mkConst ``FExpr.invAtom) (mkNatLit j))
+  if let some n := numeral? e then return (.num n, mkApp (mkConst ``FExpr.num) (mkNatLit n))
+  let i ← atomIdx e
+  return (.atom i, mkApp (mkConst ``FExpr.atom) (mkNatLit i))
+
+/-- A polynomial with whole-number coefficients, for the search only: monomial (sorted atom numbers) ↦ coefficient. -/
+abbrev MPoly := List (List Nat × Int)
+
+def MPoly.addTerm (p : MPoly) (m : List Nat) (c : Int) : MPoly :=
+  if decide (c = 0) then p else
+  match p.find? (fun t => decide (t.1 = m)) with
+  | some (_, d) => let r := p.filter (fun t => !decide (t.1 = m)); if decide (c + d = 0) then r else (m, c + d) :: r
+  | none => (m, c) :: p
+
+def MPoly.add (p q : MPoly) : MPoly := q.foldl (fun acc t => acc.addTerm t.1 t.2) p
+def MPoly.scale (c : Int) (p : MPoly) : MPoly := if decide (c = 0) then [] else p.map (fun t => (t.1, c * t.2))
+/-- Insertion sort of atom numbers by structural recursion (core's `mergeSort` reaches choice through
+well-founded recursion). -/
+def sortAtoms : List Nat → List Nat
+  | [] => []
+  | x :: xs => insert x (sortAtoms xs)
+where
+  insert (x : Nat) : List Nat → List Nat
+    | [] => [x]
+    | y :: ys => if x ≤ y then x :: y :: ys else y :: insert x ys
+
+def MPoly.mul (p q : MPoly) : MPoly :=
+  p.foldl (fun acc t => q.foldl (fun acc u => acc.addTerm (sortAtoms (t.1 ++ u.1)) (t.2 * u.2)) acc) []
+
+partial def RExpr.mpoly : RExpr → MPoly
+  | .atom i => [([i], 1)]
+  | .num n => if decide (n = 0) then [] else [([], n)]
+  | .add a b => a.mpoly.add b.mpoly
+  | .sub a b => a.mpoly.add (b.mpoly.scale (-1))
+  | .neg a => a.mpoly.scale (-1)
+  | .mul a b => a.mpoly.mul b.mpoly
+  | .pow a n => (List.range n).foldl (fun acc _ => acc.mul a.mpoly) [([], 1)]
+
+/-- A fact `0 ≤ form` or `0 < form` over numbered monomials, with the multiples of the input facts that made it. -/
+structure FLinFact where
+  form : LinForm
+  comb : Array Nat
+  strict : Bool
+
+/-- Fourier–Motzkin with strict and weak facts. -/
+def fourierMotzkinF (facts : Array FLinFact) (nVars : Nat) (fuel : Nat := 4000) : Option FLinFact := Id.run do
+  let bad (f : FLinFact) : Bool := f.form.isConst && (f.form.const < 0 || (f.strict && decide (f.form.const = 0)))
+  let mut cur := facts
+  for f in cur do
+    if bad f then return some f
+  for j in List.range nVars do
+    let pos := cur.filter (fun f => f.form.get j > 0)
+    let neg := cur.filter (fun f => f.form.get j < 0)
+    let mut next := cur.filter (fun f => decide (f.form.get j = 0))
+    for p in pos do
+      for q in neg do
+        let a := (q.form.get j).natAbs
+        let b := (p.form.get j).natAbs
+        let g := Nat.gcd a b
+        let a := a / g
+        let b := b / g
+        let form := (p.form.scale a).add (q.form.scale b)
+        let n := max p.comb.size q.comb.size
+        let comb := (List.range n).toArray.map (fun i => a * p.comb.getD i 0 + b * q.comb.getD i 0)
+        let f : FLinFact := ⟨form, comb, p.strict || q.strict⟩
+        if bad f then return some f
+        next := next.push f
+    if next.size > fuel then return none
+    cur := next
+  return none
+
+/-- The comparisons of `α` in context, as `(a, b, strict, proof of a ≤ b or a < b)`. -/
+def fieldFactsOf (α : Expr) (h : Expr) (ty : Expr) : MetaM (Array (Expr × Expr × Bool × Expr)) := do
+  let ty ← instantiateMVars ty
+  let isα (t : Expr) : MetaM Bool := withReducible (isDefEq t α)
+  match ty.getAppFnArgs with
+  | (``LE.le, #[t, _, a, b]) => if ← isα t then return #[(a, b, false, h)] else return #[]
+  | (``LT.lt, #[t, _, a, b]) => if ← isα t then return #[(a, b, true, h)] else return #[]
+  | (``GE.ge, #[t, _, a, b]) => if ← isα t then return #[(b, a, false, h)] else return #[]
+  | (``GT.gt, #[t, _, a, b]) => if ← isα t then return #[(b, a, true, h)] else return #[]
+  | (``Eq, #[t, a, b]) =>
+    if ← isα t then
+      return #[(a, b, false, ← mkAppM ``le_of_eq' #[h]), (b, a, false, ← mkAppM ``le_of_eq' #[← mkEqSymm h])]
+    else return #[]
+  | (``Not, #[p]) =>
+    match p.getAppFnArgs with
+    | (``LE.le, #[t, _, a, b]) | (``GE.ge, #[t, _, b, a]) =>
+      if ← isα t then return #[(b, a, true, ← mkAppM ``lt_of_not_le' #[h])] else return #[]
+    | (``LT.lt, #[t, _, a, b]) | (``GT.gt, #[t, _, b, a]) =>
+      if ← isα t then
+        try return #[(b, a, false, ← mkAppM ``le_of_not_lt' #[h])] catch _ => return #[]
+      else return #[]
+    | _ => return #[]
+  | _ => return #[]
+
+/-- Close `False` from the comparisons of the ordered field `α` in context. -/
+def fieldLinarithCore (α : Expr) (g : MVarId) : MetaM Unit := g.withContext do
+  let u ← getDecLevel α
+  let mut raw : Array (Expr × Expr × Bool × Expr) := #[]
+  for d in ← getLCtx do
+    if d.isImplementationDetail then continue
+    raw := raw ++ (← fieldFactsOf α d.toExpr d.type)
+  if raw.isEmpty then throwError "constructive_linarith: no comparisons of {α} in context"
+  let reifyAll : StateT (Array Expr) MetaM (Array ((FExpr × Expr) × (FExpr × Expr))) :=
+    raw.mapM (fun r => do return (← reifyF α r.1, ← reifyF α r.2.1))
+  let (trees, atoms) ← reifyAll.run #[]
+  let d := raw[0]!.1
+  let atomList ← mkListLit α atoms.toList
+  let ρ ← withLocalDeclD `i (mkConst ``Nat) fun i =>
+    mkLambdaFVars #[i] (mkAppN (mkConst ``atomAt [u]) #[α, d, atomList, i])
+  let σ ← mkAppOptM ``extEnv #[α, none, ρ]
+  -- each fact as 0 ≤ body or 0 < body
+  let mut proofs : Array Expr := #[]
+  let mut bodies : Array RExpr := #[]
+  let mut stricts : Array Bool := #[]
+  for i in List.range raw.size do
+    let (_, _, strict, pf) := raw[i]!
+    let ((fa, ea), (fb, eb)) := trees[i]!
+    let lem := if strict then ``fact_lt else ``fact_le
+    let p ← mkAppOptM lem #[α, none, none, none, none, none, none, ρ, ea, eb, pf]
+    proofs := proofs.push p
+    bodies := bodies.push (FExpr.sub fb fa).clear.2
+    stricts := stricts.push strict
+  -- monomials as variables
+  let polys := bodies.map RExpr.mpoly
+  let mut mons : Array (List Nat) := #[]
+  for p in polys do
+    for (m, _) in p do
+      if !m.isEmpty && !(mons.contains m) then mons := mons.push m
+  let forms : Array LinForm := polys.map fun (p : MPoly) =>
+    ⟨mons.map (fun m => (p.find? (fun t => t.1 == m)).map (·.2) |>.getD 0),
+     ((p.find? (fun t => t.1.isEmpty)).map (·.2)).getD 0⟩
+  let inputs : Array FLinFact := (List.range forms.size).toArray.map fun i =>
+    ⟨forms[i]!, (List.range forms.size).toArray.map (fun j => if i = j then 1 else 0), stricts[i]!⟩
+  let some res := fourierMotzkinF inputs mons.size
+    | throwError "constructive_linarith: no combination of the comparisons in context gives a contradiction"
+  -- the sum of the multiples, with its proof
+  let mut acc : Option (Expr × Expr × Bool × RExpr) := none   -- tree term, proof, strict, tree data
+  for i in List.range raw.size do
+    let c := res.comb.getD i 0
+    if c == 0 then continue
+    let bodyE := mkAppN (mkConst ``Prod.snd [0, 0]) #[mkApp (mkConst ``List [0]) (mkConst ``Nat), mkConst ``RExpr,
+      mkApp (mkConst ``FExpr.clear) (mkApp2 (mkConst ``FExpr.sub) (trees[i]!.2.2) (trees[i]!.1.2))]
+    let (tE, tP, tS) ← if stricts[i]! then
+        pure (mkApp2 (mkConst ``RExpr.mul) (mkApp (mkConst ``RExpr.num) (mkNatLit c)) bodyE,
+          ← mkAppOptM ``t_smul_pos #[α, none, none, none, none, none, none, σ, mkNatLit (c - 1), bodyE, proofs[i]!], true)
+      else
+        pure (mkApp2 (mkConst ``RExpr.mul) (mkApp (mkConst ``RExpr.num) (mkNatLit c)) bodyE,
+          ← mkAppOptM ``t_smul_nn #[α, none, none, none, none, none, none, σ, mkNatLit c, bodyE, proofs[i]!], false)
+    let tD := RExpr.mul (.num c) bodies[i]!
+    match acc with
+    | none => acc := some (tE, tP, tS, tD)
+    | some (sE, sP, sS, sD) =>
+      let lem := match sS, tS with
+        | false, false => ``t_add_nn | true, false => ``t_add_pn | false, true => ``t_add_np | true, true => ``t_add_pp
+      let p ← mkAppOptM lem #[α, none, none, none, none, none, none, σ, sE, tE, sP, tP]
+      acc := some (mkApp2 (mkConst ``RExpr.add) sE tE, p, sS || tS, RExpr.add sD tD)
+  let some (sE, sP, sS, sD) := acc | throwError "constructive_linarith: empty certificate"
+  let K := res.form.const
+  let k : Nat := if sS then (-K).toNat else (-K - 1).toNat
+  let target : RExpr := .neg (.num (if sS then k else k + 1))
+  unless RExpr.check sD target do throwError "constructive_linarith: the certificate did not check"
+  let hc ← mkEqRefl (mkConst ``Bool.true)
+  let lem := if sS then ``t_contra_pos else ``t_contra_nn
+  let pf ← mkAppOptM lem #[α, none, none, none, none, none, none, σ, sE, mkNatLit k, sP, hc]
+  g.assign pf
+
+/-- Whether `t` carries the ordered-field instances the field search needs. -/
+def isOrderedField (t : Expr) : MetaM Bool := do
+  try
+    let _ ← mkAppOptM ``zero_lt_one' #[t, none, none, none, none, none, none]
+    return true
+  catch _ => return false
+
+/-- The ordered field the comparisons in context are about, if any. -/
+def orderedFieldInContext (g : MVarId) : MetaM (Option Expr) := g.withContext do
+  for d in ← getLCtx do
+    if d.isImplementationDetail then continue
+    let ty ← whnfR (← instantiateMVars d.type)
+    let ty := match ty.getAppFnArgs with | (``Not, #[p]) => p | _ => ty
+    let t? := match ty.getAppFnArgs with
+      | (``LE.le, #[t, _, _, _]) | (``LT.lt, #[t, _, _, _]) | (``GE.ge, #[t, _, _, _]) | (``GT.gt, #[t, _, _, _])
+      | (``Eq, #[t, _, _]) => some t
+      | _ => none
+    if let some t := t? then
+      if ← isOrderedField t then return some t
+  return none
+
+/-- Turn a comparison goal over an ordered field into `False`, with the goal's negation in context. -/
+partial def fieldGoalsToFalse (g : MVarId) : MetaM (List (MVarId × Option Expr)) := g.withContext do
+  let ty ← whnfR (← instantiateMVars (← g.getType))
+  match ty.getAppFnArgs with
+  | (``Eq, #[t, _, _]) =>
+    if ← isOrderedField t then
+      let gs ← g.apply (← mkConstWithFreshMVarLevels ``Std.IsPartialOrder.le_antisymm)
+      return (← gs.mapM fieldGoalsToFalse).flatten
+    else return [(g, none)]
+  | (``LE.le, #[t, _, _, _]) =>
+    if ← isOrderedField t then
+      let [g'] ← g.apply (← mkConstWithFreshMVarLevels ``le_of_lt_imp_false) | throwError "constructive_linarith: could not negate the goal"
+      let (_, g') ← g'.intro1P
+      return [(g', some t)]
+    else return [(g, none)]
+  | (``LT.lt, #[t, _, _, _]) =>
+    if ← isOrderedField t then
+      let [g'] ← g.apply (← mkConstWithFreshMVarLevels ``lt_of_le_imp_false) | throwError "constructive_linarith: could not negate the goal"
+      let (_, g') ← g'.intro1P
+      return [(g', some t)]
+    else return [(g, none)]
+  | (``Not, #[_]) => let (_, g') ← g.intro1P; return [(g', none)]
+  | _ =>
+    if ty.isFalse then return [(g, none)] else
+    if ty.isArrow then let (_, g') ← g.intro1P; return ← fieldGoalsToFalse g'
+    throwError "constructive_linarith: the goal is not a comparison: {ty}"
+
+/-- The field version: prove a linear comparison in an ordered field (fractions, or any type with core's
+ordered-field classes) from the comparisons in context. -/
+def fieldLinarith (g : MVarId) : MetaM Unit := do
+  for (g, t?) in ← fieldGoalsToFalse g do
+    let t ← match t? with
+      | some t => pure t
+      | none => match ← orderedFieldInContext g with
+        | some t => pure t
+        | none => throwError "constructive_linarith: no ordered field in context"
+    fieldLinarithCore t g
+
+/-- The integer search (section 6) as a tactic step. -/
+def intLinarith : TacticM Unit := do
+  evalTactic (← `(tactic| intros))
+  evalTactic (← `(tactic| first
+    | refine Int.le_antisymm ?_ ?_
+    | refine Nat.le_antisymm ?_ ?_
+    | skip))
+  for g in ← getGoals do
+    setGoals [g]
+    evalTactic (← `(tactic| first
+      | refine Int.not_lt.mp (fun _ => ?_)
+      | refine Int.not_le.mp (fun _ => ?_)
+      | refine Nat.le_of_not_lt (fun _ => ?_)
+      | refine Nat.gt_of_not_le (fun _ => ?_)
+      | intro _
+      | skip))
+    let g ← getMainGoal
+    let g ← if ← isDefEq (← g.getType) (mkConst ``False) then pure g else g.exfalso
+    let g ← addDivModFacts g
+    linarithSplit g #[] 4
+
+/-- **constructive_linarith**: prove a linear comparison from the comparisons in context, without choice: of
+integers or whole numbers (section 6), or in an ordered field such as the fractions (section 7). The goal is negated,
+everything is read as `0 ≤ form` or `0 < form`, a nonnegative combination summing to a negative number (or to zero
+from a strict fact) is found by Fourier–Motzkin elimination, and the combination is checked by the ring prover. -/
 syntax "constructive_linarith" : tactic
 
 elab_rules : tactic
   | `(tactic| constructive_linarith) => do
     evalTactic (← `(tactic| intros))
-    evalTactic (← `(tactic| first
-      | refine Int.le_antisymm ?_ ?_
-      | refine Nat.le_antisymm ?_ ?_
-      | skip))
-    for g in ← getGoals do
-      setGoals [g]
-      evalTactic (← `(tactic| first
-        | refine Int.not_lt.mp (fun _ => ?_)
-        | refine Int.not_le.mp (fun _ => ?_)
-        | refine Nat.le_of_not_lt (fun _ => ?_)
-        | refine Nat.gt_of_not_le (fun _ => ?_)
-        | intro _
-        | skip))
-      let g ← getMainGoal
-      let g ← if ← isDefEq (← g.getType) (mkConst ``False) then pure g else g.exfalso
-      let g ← addDivModFacts g
-      linarithSplit g #[] 4
+    let g ← getMainGoal
+    let ty ← whnfR (← instantiateMVars (← g.getType))
+    let t? := match ty.getAppFnArgs with
+      | (``LE.le, #[t, _, _, _]) | (``LT.lt, #[t, _, _, _]) | (``Eq, #[t, _, _]) => some t
+      | _ => none
+    if let some t := t? then
+      if ← isOrderedField t then
+        -- An ordered-field goal goes to the field mode first; when its facts don't close it, the
+        -- integer facts in context may still contradict each other, so the integer mode gets a try.
+        let s ← saveState
+        try fieldLinarith g; return
+        catch e =>
+          s.restore
+          try intLinarith; return
+          catch _ => s.restore; throw e
+    let s ← saveState
+    try intLinarith
+    catch e =>
+      s.restore
+      try fieldLinarith g catch _ => throw e
 
 /-! ## The tactic at work -/
 

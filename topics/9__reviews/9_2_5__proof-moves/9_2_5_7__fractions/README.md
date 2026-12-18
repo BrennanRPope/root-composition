@@ -32,18 +32,23 @@ identities after cross-multiplying are done by the choice-free ring prover `cons
   of fractions directly; `fraction_ring` proves a fraction identity from pairs.
 - Order: reflexive, transitive, total, antisymmetric; < as ≤ and not ≥; adding keeps the order; products of
   nonnegatives are nonnegative.
-- All 137 declarations of the page are free of `Classical.choice` (checked on every build by `#check_choice_free`).
+- A field and an ordered field in core Lean's own terms (Dec 18, 2026): the inverse undoes multiplication away from 0,
+  undoing the inverse gives the fraction back, powers by integers of either sign, and the instances
+  `Lean.Grind.Field`, `Std.IsLinearOrder`, `Std.LawfulOrderLT`, `Lean.Grind.OrderedAdd` and `Lean.Grind.OrderedRing`.
+- So the choice-free linear-arithmetic prover `constructive_linarith` (page 9.2.5, section 7 of its prover) works on
+  fractions: from `x ≤ ε / 2` and `0 < ε` it proves `x < ε`, clearing the number denominators itself.
+- Every declaration of the page is free of `Classical.choice` (checked on every build by `#check_choice_free`).
 
 ## Next
 
 The rest of the lemmas the number pages use about core fractions (74 names, most used: `le_refl`, `le_of_lt`,
-`le_trans`, `mul_nonneg`, `pow_succ`), a linear-arithmetic prover for the steps `grind` and `omega` do now, and then the
-brackets and the computable reals moved onto these fractions, page by page.
+`le_trans`, `mul_nonneg`, `pow_succ`), and then the brackets and the computable reals moved onto these fractions, page
+by page, with `constructive_linarith` and `constructive_ring` taking the steps `grind` does now.
 
 ## Assumptions
 
 None beyond core Lean's whole numbers. The inverse of 0 is set to 0, a convention (as in core Lean and Mathlib), not a
-claim.
+claim; it is also what core Lean's field class asks for.
 
 ## Known vs new
 

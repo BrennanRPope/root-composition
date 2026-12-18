@@ -126,8 +126,15 @@ their checked versions are in the library.
   docs/AXIOMS.md; these are the pages' own setups. Page 9.2.5's own one-dial grouping tactic `circ_ac` merged into
   `constructive_ac`, which now drops the unit when the operation has a `Std.LawfulIdentity` instance (0 on every dial).
   Count: 6811 → 6756.
-- **Next:** the rest of the fraction lemmas the number pages use, `constructive_linarith` on fractions (for `grind`'s
-  inequality steps), then the numbers.
+- **Dec 18, 2026: linear arithmetic on fractions** (step 4, the field half). `constructive_linarith` now works in any
+  ordered field given by core Lean's own classes (`Lean.Grind.Field` with `Std.IsLinearOrder`, `Std.LawfulOrderLT` and
+  `Lean.Grind.OrderedRing`), as well as on integers and whole numbers. Strict and weak comparisons are kept apart, so
+  a strict fact can rule out a sum of zero; nonlinear products are read as their own unknowns once multiplied out, so
+  `c * (y - x)` and `c * y - c * x` are the same; and number denominators are cleared inside the proof: each fact is
+  multiplied by its denominators, `(2 * 3) * (a / 2 + b / 3) = 3 * a + 2 * b`, by a clearing step proved sound once
+  from the inverse's own law (no case split on zero). The fractions of page 9.2.5.7 became a field and an ordered
+  field in those classes, so the prover runs on them, with proofs that use `propext` and `Quot.sound` only.
+- **Next:** the rest of the fraction lemmas the number pages use, then the numbers moved onto the fractions.
 
 ## Assumptions
 

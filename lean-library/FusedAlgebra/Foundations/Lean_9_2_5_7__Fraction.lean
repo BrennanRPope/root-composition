@@ -390,6 +390,126 @@ theorem mul_nonneg {x y : Fraction} : 0 ≤ x → 0 ≤ y → 0 ≤ x * y := by
     rw [Int.zero_mul, Int.mul_one] at this; exact this
   rw [Int.natCast_zero, Int.zero_mul, Int.mul_one]; exact Int.mul_nonneg h1' h2'
 
+/-! ## Inverses, powers by whole numbers, and the ordered-field classes -/
+
+theorem inv_zero : (0 : Fraction)⁻¹ = 0 := rfl
+
+theorem num_eq_zero_of_mk_eq_zero {p : FractionPair} (h : mk p = 0) : p.num = 0 := by
+  have h' : p.num * 1 = 0 * p.den := Quotient.exact h
+  rw [Int.mul_one, Int.zero_mul] at h'; exact h'
+
+theorem mul_inv_cancel {x : Fraction} (hx : x ≠ 0) : x * x⁻¹ = 1 := by
+  induction x using ind
+  rename_i p
+  have hn : p.num ≠ 0 := fun h0 => hx (Quotient.sound (show p.num * 1 = 0 * p.den by
+    rw [h0, Int.zero_mul, Int.zero_mul]))
+  show mk (FractionPair.mul p (FractionPair.inv p)) = mk ⟨1, 1, one_pos⟩
+  apply Quotient.sound
+  unfold FractionPair.inv
+  by_cases hp : 0 < p.num
+  · rw [dite_eq_left hp]; show p.num * p.den * 1 = 1 * (p.den * p.num); constructive_ring
+  · by_cases hm : p.num < 0
+    · rw [dite_eq_right hp, dite_eq_left hm]
+      show p.num * -p.den * 1 = 1 * (p.den * -p.num); constructive_ring
+    · exact absurd (Int.le_antisymm (Int.not_lt.mp hp) (Int.not_lt.mp hm)) hn
+
+theorem inv_one : (1 : Fraction)⁻¹ = 1 := rfl
+
+theorem inv_inv (x : Fraction) : x⁻¹⁻¹ = x := by
+  induction x using ind
+  rename_i p
+  show mk (FractionPair.inv (FractionPair.inv p)) = mk p
+  apply Quotient.sound
+  unfold FractionPair.inv
+  by_cases hp : 0 < p.num
+  · rw [dite_eq_left hp, dite_eq_left p.den_pos]; show p.num * p.den = p.num * p.den; rfl
+  · by_cases hm : p.num < 0
+    · rw [dite_eq_right hp, dite_eq_left hm]
+      have h1 : ¬ 0 < -p.den := fun h => Int.lt_irrefl _ (Int.lt_trans (Int.neg_neg_of_pos p.den_pos) h)
+      have h2 : -p.den < 0 := Int.neg_neg_of_pos p.den_pos
+      rw [dite_eq_right h1, dite_eq_left h2]
+      show (- -p.num) * p.den = p.num * (- -p.den); constructive_ring
+    · have h0 : p.num = 0 := Int.le_antisymm (Int.not_lt.mp hp) (Int.not_lt.mp hm)
+      rw [dite_eq_right hp, dite_eq_right hm]
+      show (0 : Int) * p.den = p.num * 1; rw [h0, Int.zero_mul, Int.zero_mul]
+
+/-- Powers by a whole number of any sign. -/
+def zpow (x : Fraction) : Int → Fraction
+  | .ofNat n => x ^ n
+  | .negSucc n => (x ^ (n + 1))⁻¹
+
+instance : HPow Fraction Int Fraction := ⟨zpow⟩
+
+theorem zero_ne_one : (0 : Fraction) ≠ 1 := by
+  intro h
+  have h' : (0 : Int) * 1 = 1 * 1 := Quotient.exact h
+  exact absurd h' (by decide)
+
+instance field : Lean.Grind.Field Fraction where
+  div_eq_mul_inv _ _ := rfl
+  zero_ne_one := zero_ne_one
+  inv_zero := inv_zero
+  mul_inv_cancel := mul_inv_cancel
+  zpow_zero _ := rfl
+  zpow_succ _ _ := rfl
+  zpow_neg x n := by
+    cases n with
+    | ofNat n =>
+      cases n with
+      | zero => show x ^ 0 = (x ^ 0)⁻¹; rfl
+      | succ n => rfl
+    | negSucc n => show x ^ (n + 1) = (x ^ (n + 1))⁻¹⁻¹; rw [inv_inv]
+
+theorem add_le_left_iff {a b : Fraction} (c : Fraction) : a ≤ b ↔ a + c ≤ b + c := by
+  constructor
+  · intro h; rw [add_comm a, add_comm b]; exact add_le_add_left h c
+  · intro h
+    have := add_le_add_left h (-c)
+    have e : ∀ x : Fraction, -c + (x + c) = x := fun x => by constructive_ring
+    rwa [e, e] at this
+
+theorem mul_lt_mul_of_pos_left {a b c : Fraction} (h : a < b) (hc : 0 < c) : c * a < c * b := by
+  induction a using ind; induction b using ind; induction c using ind
+  rename_i p q r
+  simp only [mk_mul, mk_lt, ofNat_eq] at h hc ⊢
+  dsimp only [FractionPair.mul]
+  have hr : 0 < r.num := by
+    have : 0 * r.den < r.num * 1 := hc
+    rwa [Int.zero_mul, Int.mul_one] at this
+  have k : 0 < r.num * r.den := Int.mul_pos hr r.den_pos
+  have a1 := Int.mul_lt_mul_of_pos_right h k
+  calc r.num * p.num * (r.den * q.den) = p.num * q.den * (r.num * r.den) := by constructive_ring
+    _ < q.num * p.den * (r.num * r.den) := a1
+    _ = r.num * q.num * (r.den * p.den) := by constructive_ring
+
+theorem mul_lt_mul_of_pos_right {a b c : Fraction} (h : a < b) (hc : 0 < c) : a * c < b * c := by
+  rw [mul_comm a, mul_comm b]; exact mul_lt_mul_of_pos_left h hc
+
+instance : Std.IsLinearOrder Fraction where
+  le_refl := le_refl
+  le_trans _ _ _ := le_trans
+  le_antisymm _ _ := le_antisymm
+  le_total := le_total
+
+instance : Std.LawfulOrderLT Fraction where
+  lt_iff _ _ := lt_iff_le_not_le
+
+instance : Lean.Grind.OrderedAdd Fraction where
+  add_le_left_iff := add_le_left_iff
+
+instance : Lean.Grind.OrderedRing Fraction where
+  zero_lt_one := by decide
+  mul_lt_mul_of_pos_left := mul_lt_mul_of_pos_left
+  mul_lt_mul_of_pos_right := mul_lt_mul_of_pos_right
+
+/-! ## The linear-arithmetic prover at work on fractions (section 7 of page 9.2.5's prover) -/
+
+example (a b c : Fraction) (h1 : a ≤ b) (h2 : b < c) : a < c := by constructive_linarith
+example (x ε : Fraction) (h : 0 < ε) (hx : x ≤ ε / 2) : x < ε := by constructive_linarith
+example (a b : Fraction) (h : a / 2 + b / 3 ≤ 1) (ha : 0 ≤ a) : b ≤ 3 := by constructive_linarith
+example (a : Fraction) (h : ¬ a < 1 / 3) : 1 ≤ 3 * a := by constructive_linarith
+example (x y c : Fraction) (h : c * x ≤ c * y) : 0 ≤ c * (y - x) := by constructive_linarith
+
 end Fraction
 
 end Moves
