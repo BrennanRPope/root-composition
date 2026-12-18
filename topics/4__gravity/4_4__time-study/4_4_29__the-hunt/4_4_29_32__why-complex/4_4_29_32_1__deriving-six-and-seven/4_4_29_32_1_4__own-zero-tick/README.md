@@ -11,7 +11,8 @@
 three standard reading rules it used are derived in round 7 and came off the flag the same day (Brennan: "Take them
 off"); the flag stays only on building the pull from meetings, which round 8 derives from locality, own zero and no
 signalling on the pair (Dec 18, 2026); round 9 builds that last from a shared record (Dec 18, 2026); the flag came off
-the same day (Brennan: "Yes, it should come off").**
+the same day (Brennan: "Yes, it should come off"); round 10 derives that no signalling from locality (axiom 3a) and
+counting by members (Dec 18, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -280,7 +281,7 @@ no signalling rules out is everything but the quadratic.
 
 **What it still rests on, and what it could become.** The rules are now consequences, not assumptions, but each
 rests on a plainer one: that a cell's mix, Σ v vᵀ, is everything here that a reading can see; that a far reading
-touches only the far cell (locality on unlinked records); and no signalling as a principle (used directly, not through
+touches only the far cell (locality on unlinked records, axiom 3a since Dec 18, 2026); and no signalling as a principle (used directly, not through
 C98, which leans on axiom 6, so nothing goes round in a circle). Those are smaller and single-purpose. The first could
 become a derivation from axiom 2's own zero (the mix as what a frame keeps), the second is the shape of a meeting of
 two, and the third is *nothing outruns the wall*. The three rules came off axiom 6's flag on Dec 18, 2026 (Brennan:
@@ -375,12 +376,53 @@ two of the four joint values.
 `midpoint_affine`: round 8 gets its midpoints from the comparison {c + v, c − v} beside {c, c}, round 9 from the
 record. Round 8's three separate comparisons are gone (one proof per fact).
 
-**What it still rests on, and what it could become.** Locality (the wall), axiom 2's own zero, and no signalling
+**What it still rests on, and what it could become.** Locality (axiom 3a since Dec 18, 2026), axiom 2's own zero, and no signalling
 through one shared record: the same principle rounds 5 to 7 already rest on, now with no special version for the pair.
 The record's four joint values are two neighbours each one step up or down; larger steps are the whole-number a and b.
 On dial k the argument is untested. **Axiom 6's flag came off** on this (Dec 18, 2026, Brennan: "Yes, it should come
 off"), and C121 now says the meeting reading follows once no far reading may signal
 ([AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
+
+## Round 10: no signalling from locality (Dec 18, 2026)
+
+**Result. For the pull, no signalling is not a separate assumption. A tick worked out from this cell's own record,
+counted member by member over whichever frame the far cell was read in, gives one total for every far frame, and that
+is no signalling (`localTick_iff_noSignal`). The same holds for the pair (`localPairTick_iff_steeredPairNoSignal`), so
+the pull is the rest plus a meeting from own zero (axiom 2b), locality (axiom 3a) and counting by members (axiom 1b)
+(`pull_is_meeting_local`). One place still uses no signalling directly: the form of a reading (round 7's rule 2).**
+
+![The far cell is read in the flat frame or the turned frame. The members left here differ ({c, c} or {c + 1, c − 1}),
+but this cell's record is the same (axiom 3a). A tick worked out from the record and summed over members must give one
+total; a cubic gives two, so it reads the far frame](figures/local_tick.png)
+
+36. **What locality says about the far frame.** Axiom 3a: an update at a point reads only that point and its
+    neighbours. The far cell is not a neighbour, so the frame it was read in is not an input to the tick here. Put
+    plainly in Lean: the tick is some function T of this cell's record alone (`LocalTick`, `LocalPairTick`), and the
+    record does not change when the far frame does, since a far reading writes nothing here.
+37. **Counting by members.** Axiom 1b (rule 3 of round 7) adds a total over a collection member by member. The members
+    left here do change with the far frame: {c, c} in the flat frame, {c + 1, c − 1} in the turned one (round 6,
+    `steer_two_frames`). So the same T has to equal both sums.
+38. **That is no signalling.** Both sums equal to one T is exactly "the flat and turned totals match", round 6's
+    steered no signal, and the step back is just T := the flat total (`localTick_steeredNoSignal`,
+    `localTick_iff_noSignal`). On the pair the same two lines give round 9's steered no signal
+    (`localPairTick_iff_steeredPairNoSignal`), so round 9's proof finishes the job (`pull_is_meeting_local`).
+
+**Miss kept.** The first try read "the tick reads only this cell" as "the tick reads only the members here", and that
+gets nothing: the members already differ between frames (`steer_two_frames`), so a tick of the members is free to
+differ too, and the cubic does (2w·c³ flat, 2w·c³ + 6w·c turned). Locality has to be read on the record, the thing a
+far reading leaves untouched, not on the members, which a far reading picks.
+
+**Refactor flagged.** `readings_turned` used `omega`, which reaches choice; it now uses `constructive_ring` and exact
+division, so it and `steeredNoSignal_iff_noSignal` came off the choice to-do list.
+
+**What it still rests on, and what it could become.** Honestly, this shows that no signalling on these records and
+"the far frame is not an input" (axiom 3a read on the record) are the same statement, so the work moved from an extra
+assumption into locality, where it already lived; nothing new is assumed. Two things are still open. Round 7's rule 2
+(a reading's total over a collection depends only on its mix) still assumes no signalling over every collection with
+that mix, not just the two far frames here. Deriving it the same way needs steering with larger far frames, so that
+every such collection is left by some far reading (Hughston, Jozsa and Wootters in general): that is the next step,
+and if it fails, no signalling for readings would be named as its own small piece for Brennan's yes. And moving
+axiom 6 from the axioms to a core result also waits on his yes. On dial k the argument is untested.
 
 ## What it means
 
@@ -416,13 +458,16 @@ Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS
 - Section J: whole numbers. Rule 3 assumes totals add over side picks (axiom 1b). Rule 1 assumes a far reading adds
   over joint records and, on unlinked records, scales the near part by a weight of the far part. Rule 2 assumes a
   reading sends no signal: its total over a collection depends only on the mix Σ v vᵀ.
-- Section K: whole numbers. A pull reads only the cell and its two neighbours (locality, the wall); it keeps the
+- Section K: whole numbers. A pull reads only the cell and its two neighbours (locality, axiom 3a); it keeps the
   frame's own zero (axiom 2); it sends no signal on the pair of differences (equal count and equal sums, each
   coordinate apart, give equal totals), built in section L. Dial k is untested.
 - Section L: whole numbers. The near pair is two neighbours, each one step up or down (four joint values), with a far
   cell on the plain shared record; a far reading along u leaves u here; each displacement is the expected value of a
   whole-number weight (round 7's rule 2); a pull sends no signal through this record (two far frames, same total).
   Dial k is untested.
+- Section M: whole numbers. Locality (axiom 3a) is read on the record: the tick is a function of this cell's record
+  alone, and a far reading leaves that record unchanged; totals add member by member (axiom 1b). Round 7's rule 2
+  still assumes no signalling directly. Dial k is untested.
 - Modelling readings: a pull on a cell is its meeting with its neighbours' displacements, built by the operation
   (round 2); a frame's history entries share the frame's zero (axiom 2 on a record, as in C120); the frame's
   zero of rate is its own too (axiom 2 on the step); a tick reads only the last two entries (C113).
@@ -454,12 +499,15 @@ Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS
   a pull a meeting with the neighbours, with the cross term as the rival only the pair rules out. Known (round 9):
   steering a correlated pair, Jensen's equation (midpoints) on ℤ² forcing an affine map (elementary). Ours: the
   core-Lean, choice-free proof that one shared record of two neighbours and a far cell gives all of no signal on the
-  pair, and the miss that steering each neighbour alone lets the cross term through.
+  pair, and the miss that steering each neighbour alone lets the cross term through. Known (round 10): no signalling as
+a consequence of locality, the far frame not being an input to local physics (standard in quantum foundations; Gisin
+1990, Polchinski 1991). Ours: the core-Lean, choice-free statement that a tick of the local record summed by members is
+exactly steered no signal, so the pull's meeting rests on own zero, locality and additivity.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py). Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py). Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources

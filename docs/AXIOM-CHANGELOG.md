@@ -15,6 +15,31 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-18 · split: axiom 3 into 3a, locality, and 3b, agreement
+
+- **What changed:** axiom 3 is now two parts. **3a, locality:** an update at a point reads only that point and its
+  neighbours, and changes no other point. **3b, agreement:** each update moves a point's zero toward its neighbours'
+  (the old wording, now saying only the direction). Axiom 6's entry now names 3a where it said "locality (the wall)".
+  Nothing is added or loosened: the old axiom 3 already said an update moves toward the neighbours, so it read only
+  them. No claim row changed; pages citing "axiom 3" mean the chain 3a to 3b.
+- **Why:** Brennan, Dec 18, 2026, 14:56 UTC, spoken: "Yes.", to "I suggest starting with locality as its own piece,
+  since axioms 3 and 6 both lean on it. Should I start there?", then "I just really feel like the concepts should be
+  split up in those axioms, and so we can make them as simple as possible." It is the first step the axiom review of
+  the same day proposed ([axiom-review](axiom-review/README.md)).
+- **What it fixed:** axiom 3 did three jobs; it now does one per part (settling to exact agreement stays section 5's
+  open question, not part of the axiom). Axiom 6's proof leaned on locality without an axiom naming it, and its page
+  called it "the wall", which it is not (the wall is how fast effects travel; locality is what one update may touch).
+- **What it broke or put at risk:** none known yet. Locality that also forbids changing a far point is a sharper
+  statement than the old axiom 3 made out loud; *unconfirmed* whether any page relied on an update writing to a
+  non-neighbour (none found in the axiom page or the own-zero-tick page).
+- **Pages and claims affected:** docs/AXIOMS.md (axioms 2 and 3 heading, 3a, 3b, axiom 6's entry, the one-job table),
+  docs/PHYSICS-WITHOUT-TUNING.md (one-job table), page 4.4.29.32.1.4 (rounds 7 and 9, Assumptions K), the Lean file's
+  comments (`OwnZeroTick`), docs/axiom-review/README.md. No claim row changed.
+- **Commit:** this push (the commit that adds this entry; on branch claude/project-thread-grdfdh until Brennan says
+  to merge).
+
+---
+
 ### 2026-12-18 · unflagged: axiom 6 (a pull is a meeting)
 
 - **What changed:** axiom 6 is no longer flagged. Its last flagged piece, that the pull is built from meetings with the

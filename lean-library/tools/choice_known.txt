@@ -5017,8 +5017,6 @@ OrderDial.weyl
 OwnZeroTick.cubic_pull_signals
 OwnZeroTick.cubic_steered_signals
 OwnZeroTick.far_reading_keeps_mix
-OwnZeroTick.readings_turned
-OwnZeroTick.steeredNoSignal_iff_noSignal
 PathNames.chain3_dial
 PathNames.chain4_landscape
 PathNames.circ_one_assoc
