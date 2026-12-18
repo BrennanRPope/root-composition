@@ -276,27 +276,34 @@ says what a tree means. The moves become functions on trees, each with a proof t
 - `regroupM`, regroup as a program: (a ∘ b) ∘ c becomes a ∘ (b ∘ c) (`regroupM_sound`);
 - `collapseM`, collapse as a program: drop a composition with 0 (`collapseM_sound`).
 
-The normaliser runs all three at once. On one dial a chain remembers only which elements went in, so its normal
-form is its list of atoms, zeros dropped, sorted (`normalForm`). `normalForm_sound` proves a tree means what its
-normal form means, and `eq_of_normalForm_eq` turns equal lists into equal chains. The tactic `circ_ac` reads both
-sides of a goal into trees, runs the normaliser and compares the two lists by running the program, so the proof is
-an evaluation, not a search. A composition on a different dial is read as an atom.
+The normaliser runs all three at once. On one dial a chain remembers only which elements went in, so it is read as
+a bag of atoms with the zeros dropped, and two chains are equal when their bags are. That is the tactic
+`constructive_ac` (`Lean_9_2_5__ConstructiveRing`, section 5): it reads both sides of a goal into trees, lists their
+leaves, and checks the two lists hold the same atoms by running the program, so the proof is an evaluation, not a
+search. It works for any operation with `Std.Associative` and `Std.Commutative` instances, and drops the unit when
+there is a `Std.LawfulIdentity` instance (0 on every dial, in `Lean_9_2_5__ProofMoves`). A composition on a
+different dial is read as an atom. Until Dec 18, 2026 this page had its own one-dial normaliser and tactic,
+`circ_ac` (leaves sorted, `normalForm`, `eq_of_normalForm_eq`); on Brennan's yes ("Yes to both") it merged into
+`constructive_ac` with the unit as its parameter, so there is one tactic for the job and it needs no choice.
 
 Timing (`timing/run_timing.sh`, saved in `timing/timing_output.txt`; each file is five random equations with both
-sides shuffled and regrouped, whole `lean` run, about 0.6 s of it the import):
+sides shuffled and regrouped, whole `lean` run, about 0.4 s of it the import; rerun Dec 18, 2026 after the merge):
 
-| elements | `unfold circK; grind` | `ac_rfl` | `circ_ac` |
+| elements | `unfold circK; grind` | `ac_rfl` | `constructive_ac` |
 |---|---|---|---|
-| 8 | 1.8 s | 0.6 s | 0.7 s |
-| 10 | fails after 18 s | 0.6 s | 0.8 s |
-| 12 | fails after 82 s | 0.7 s | 0.7 s |
-| 160 | not tried | 8.3 s | 8.3 s |
+| 8 | 1.1 s | 0.5 s | 0.5 s |
+| 10 | fails after 13 s | 0.5 s | 0.5 s |
+| 12 | fails after 52 s | 0.5 s | 0.5 s |
+| 80 | not tried | 1.6 s | 1.0 s |
+| 160 | not tried | 5.8 s | 3.0 s |
 
 The library's usual proof, expanding the operation and calling `grind`, multiplies everything out (a chain of n
-elements has 2ⁿ terms) and stops working at ten elements. `circ_ac` never expands: it is as fast as Lean's own
-`ac_rfl`, which is the same idea built into Lean. It also handles composing with 0, which `ac_rfl` doesn't (`ac_rfl`
-fails on 0 ∘ a = a unless 0 is registered as an identity). At 160 elements about 1 s is reading the statement; the
-rest of both tactics' time is building and checking the proof.
+elements has 2ⁿ terms) and stops working at ten elements. `constructive_ac` never expands, and at 160 elements it takes
+half the time of Lean's own `ac_rfl`, which is the same idea built into Lean (and reaches choice). It also handles
+composing with 0, which `ac_rfl` doesn't (`ac_rfl` fails on 0 ∘ a = a unless 0 is registered as an identity). At 160
+elements about 0.3 s is reading the statement. The first merged version was slow on long chains (13 s at 40
+elements, failing at 80) because it matched its proof against the goal in the elaborator; it now hands that check to
+Lean's kernel, which is the faster checker for it. The old `circ_ac` took 8.3 s at 160 elements on the Dec 9 run.
 
 ## The moves in SQL terms
 
@@ -359,7 +366,7 @@ turn. A final sum alone could go round and come back.
 | absorb | a row with m = 0 makes every later join return its own b | rewrite rule |
 | solve | the reverse lookup x = (c − b)/m, for m ≠ 0 | translation (needs division) |
 | shrink | the inverse row (1/m, −b/m) | translation (needs division) |
-| `circ_ac` | sort each chain's atoms (ORDER BY) and compare the two lists | a canonical form, as a query optimiser keeps one |
+| `constructive_ac` | compare each chain's atoms as a bag (GROUP BY atom, COUNT) | a canonical form, as a query optimiser keeps one |
 | helix comparison | SUM of turning steps with a HAVING check | comparison (aggregate) |
 | least | MIN(n) over the rows that pass a filter; no smaller row passes (page 9.2.5.3) | query (aggregate) |
 
@@ -377,7 +384,7 @@ Import `FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves` and `open Moves`. For a
 with `apply yield_equal_numbers_by_equal_affine_maps`, push `lift` through with `view_as_affine_map_compose` (or `carry` for a whole chain), move lines with `regroup`, `swap` and `collapse_left`
 or `collapse_right`, and finish when both sides match; the shortcut `yield_equal_chains_by_equal_affine_maps` does all of that in one word. For a slope fact, end with `yield_slope_of_composition_equal_product_of_slopes` and `slope_view_as_affine_map`, or use `by_slopes`.
 Write a comment after each group of rewrites naming the move. For an equation between two chains on one dial that
-differ only in grouping, order and zeros, `circ_ac` (import `Lean_9_2_5__Reflect`) closes it in one step. To bring a goal stated with a local copy, rung
+differ only in grouping, order and zeros, `constructive_ac` closes it in one step. To bring a goal stated with a local copy, rung
 one's `circ` or a turn into the one form, start with `view_as_composition_normal_form`.
 
 ## Shortcuts: named chains of moves (draft)
@@ -530,7 +537,7 @@ fraction moves.
 
 How it went. The first `yield_equal_chains_by_equal_affine_maps`, a plain macro (`apply yield_equal_numbers_by_equal_affine_maps; simp only [...]`), failed on every goal: `apply
 yield_equal_numbers_by_equal_affine_maps` leaves the dial unknown, and the rewrites can't match an unknown dial. The fix reads the dial off the goal
-first, as `circ_ac` does. The chain bound needed one fact the Lee–Yang page didn't write down: a size sends 0 to 0.
+first, as `circ_ac` did (now `constructive_ac`). The chain bound needed one fact the Lee–Yang page didn't write down: a size sends 0 to 0.
 And split and bend were first listed as needing Mathlib, because the Lee–Yang page wrote them with a logarithm and
 a cosine. Writing a turn as its arrow removed both: arrows multiply, and the cosine of a double turn is c² − s².
 
@@ -546,7 +553,7 @@ library's recurring shapes and counts what closes ([saved output](try-list/try_l
 | Order | Entry | Closes | Why it sits here |
 |---|---|---|---|
 | 0 | `view_as_directions_by_removing_positive_scale_factors`, when a helix point is in the goal | 6 of the 6 helix goals | goes first only when a helix shows up, as asked; it closes nothing else |
-| 1 | `circ_ac` | 5 of 25 | every regroup and reorder; reflection, so fast |
+| 1 | `circ_ac` (now `constructive_ac`) | 5 of 25 | every regroup and reorder; reflection, so fast |
 | 2 | `yield_equal_chains_by_equal_affine_maps` | 4 | turns and climbs as well as regroups; ties `by_slopes` and is broader |
 | 3 | `by_slopes` | 4 | slope identities, and lifts read as slopes |
 | 4 | fold lines back to numbers, then `circ_ac` | 2 | the reverse of `yield_equal_chains_by_equal_affine_maps`: equations between chains of lines |
@@ -560,13 +567,13 @@ Together they close all 25 goals; the moves alone (entries 0 to 7) close 21. Ent
 raw odds. They come last on purpose, because a proof they close is not a chain of moves, and `try_moves` says so
 when one of them wins. That is one call, easy to flip.
 
-The table is the first order, measured before the use counts existed; it is kept as the record. **Since the use
+The table is the first order, measured before the use counts existed; it is kept as the record. The measuring script ([`try-list/try_list.py`](try-list/try_list.py)) was brought up to the renamed moves on Dec 18, 2026 (the naming pass of Dec 14 had renamed lift, stretch and carry, and dropped turn, so one goal went), and its current counts are in [`try-list/try_list_output.txt`](try-list/try_list_output.txt): 24 of 24 goals closed, `constructive_ac` still closes every regroup, reorder and zero. **Since the use
 counts (Dec 10):** `try_moves` reads its order from the generated count table (`Lean_9_2_5__MoveCounts.lean`, written
 by [`tools/move_counts.py`](../../../tools/move_counts.py) and checked on every CI run), most used first. Every move
 in the register is on it, the shortcuts and the candidates at 0 uses too, so the earlier note that shortcuts taking
 arguments are applied by hand no longer holds: `try_moves` tries each one by `apply` and by `rw`, then `grind` on what
 is left. Setting the stretch aside still goes first when a helix point is in the goal. A new tactic, `by_numbers`,
-folds lines back to numbers and finishes with `circ_ac` (the old entry 4, named). Unfolding the operation and `grind`
+folds lines back to numbers and finishes with `constructive_ac` (the old entry 4, named). Unfolding the operation and `grind`
 alone stay last, as fallbacks, and `try_moves` says when one of them wins.
 
 **A time budget per move (Dec 10).** Brennan, on a call, about moves that could run on forever: a budget per move is
@@ -647,7 +654,7 @@ These were the "translations" of the SQL reading above; the comparisons there ar
 | regroup, swap, `swap_middle`, collapse, flatten, swap across | the value itself (each is an equation) | the moves |
 | composing with c on the right (axiom 6's turn) | equality, whenever c can be undone | `right_composition_keeps_eq` |
 | climb | composition: m steps then n is m + n | `flatten`, `yield_affine_map_of_composition_power_equal_iterated_affine_map` |
-| `circ_ac`, `yield_equal_chains_by_equal_affine_maps`, `view_as_composition_normal_form`, folding lines back to numbers | equality (chains of the rows above) | the tactics |
+| `constructive_ac`, `yield_equal_chains_by_equal_affine_maps`, `view_as_composition_normal_form`, folding lines back to numbers | equality (chains of the rows above) | the tactics |
 | view as directions by removing positive scale factors (candidate) | zero crossings (radius never zero), every sign (radius positive), the ray, so the turning, and products up to one stretch. **Drops the size** | `aside_keeps_zero_fst/snd`, `aside_keeps_sign_fst/snd`, `aside_keeps_ray`, `aside_keeps_product`, `aside_drops_size` |
 
 | Query move | What it asks |
@@ -791,7 +798,7 @@ a higher level. And there should be some way to know whether something's a highe
 level is read off the Lean text, not set by hand: level 0 is a move built on no other move, only on the operation
 itself; otherwise a move sits one above the highest move its theorems, tactic or definitions mention. The "Built on"
 column names those moves. The levels say how each move is proved here, so the operation's own rules (compose rules),
-proved through the lift, sit above the lift; the lift, fold, regroup, setting the stretch aside, `circ_ac` and the
+proved through the lift, sit above the lift; the lift, fold, regroup, setting the stretch aside, `constructive_ac` and the
 other level-0 moves are the floor. On Dec 10 the levels run from 0 to 4: `yield_equal_chains_by_equal_affine_maps`, `by_slopes` and the guard family
 (`filter`, `scan`, `clamp`, `unroll`) are the highest.
 The model is Three.js over WebGL: Three.js gives simple objects (a mesh, a camera) built from WebGL's lower calls, and
@@ -912,7 +919,7 @@ camera or its helix while the proof is written.
 - Only the rewrites listed here (two in round one, four in round two) and the operation's own rules are redone in
   moves. Every other theorem is untouched, including the two round-two misses.
 - `solve` needs a field (division); `absorb` and `apply` need only a semiring.
-- `circ_ac` works on one dial at a time and only proves equations that hold by grouping, order and zeros; anything
+- `constructive_ac` works on one operation at a time and only proves equations that hold by grouping, order and the unit; anything
   that needs the dial's arithmetic (a slope reading, an inverse) is outside it. The timings are one machine's
   wall-clock runs, not a benchmark.
 - The SQL reading is notation. None of it runs, and the helix comparison it sketches is the numerical check B10 of

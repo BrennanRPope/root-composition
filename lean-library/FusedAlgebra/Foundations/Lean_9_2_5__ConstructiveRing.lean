@@ -18,8 +18,8 @@
   every product of the left side in a bag, and every product of the right side in with its sign turned over. A
   product meeting its own opposite in the bag cancels with it. The equation holds when the bag ends up empty.
 
-  Credit: reflection is the standard technique behind Lean's `ring`, `grind` and `omega`, and behind this page's
-  `circ_ac`; nothing here is new as mathematics. The difference from `grind`'s normaliser is only that nothing is
+  Credit: reflection is the standard technique behind Lean's `ring`, `grind` and `omega`, and behind the one-dial
+  `circ_ac` that `constructive_ac` (section 5) replaced on Dec 18, 2026; nothing here is new as mathematics. The difference from `grind`'s normaliser is only that nothing is
   sorted and no proof argues by contradiction. Numerals are kept as that many copies of 1, so the prover is meant for
   identities with small constants (the library's ring laws); a large constant makes a long list.
 
@@ -606,31 +606,43 @@ elab "constructive_ring" : tactic => withMainContext do
     throwError "constructive_ring: could not match the goal with the trees read from it"
   goal.assign pf
 
-/-! ## 5. Grouping and order only: `constructive_ac`
+/-! ## 5. Grouping, order and a unit: `constructive_ac`
 
   The same idea for one associative, commutative operation (what core Lean's `ac_rfl` does): read both sides into
   trees of the operation, list their leaves, and check that the two lists hold the same atoms the same number of
   times. Core's `ac_rfl` reaches choice through the bit operations its sorting uses; this check only removes one
-  atom at a time. A leaf list is folded with "nothing" as a unit, so removing the last atom needs no case split. -/
+  atom at a time. A leaf list is folded with "nothing" as a unit, so removing the last atom needs no case split.
+  When the operation has a unit (a `Std.LawfulIdentity` instance), copies of the unit are dropped as leaves, so
+  `x ∘ 0 ∘ y = y ∘ x` closes too; that is the parameter that took over `circ_ac` (Dec 18, 2026, Brennan's yes:
+  one tactic for grouping, order and dropping a unit, on any operation, in place of one written for `circK` only). -/
 
-/-- A tree of one operation over numbered atoms. -/
+/-- A tree of one operation over numbered atoms, with the operation's unit as a leaf of its own. -/
 inductive ACExpr where
   | atom (i : Nat)
   | op (a b : ACExpr)
+  | unit
 
 section AC
 universe v
-variable {α : Type v} (f : α → α → α)
+variable {α : Type v} (f : α → α → α) (u : α)
 
-/-- What a tree means for the operation `f`. -/
+/-- What a tree means for the operation `f` with unit `u`. -/
 def ACExpr.denote (ρ : Nat → α) : ACExpr → α
   | .atom i => ρ i
   | .op a b => f (a.denote ρ) (b.denote ρ)
+  | .unit => u
 
-/-- The leaves of a tree, left to right. -/
+/-- The leaves of a tree, left to right, with the unit left out. -/
 def ACExpr.leaves : ACExpr → List Nat
   | .atom i => [i]
   | .op a b => a.leaves ++ b.leaves
+  | .unit => []
+
+/-- Whether a tree has no unit leaf (needed when the operation has no unit). -/
+def ACExpr.noUnit : ACExpr → Bool
+  | .atom _ => true
+  | .op a b => a.noUnit && b.noUnit
+  | .unit => false
 
 /-- The operation on "maybe a value", with nothing as its unit. -/
 def acJoin : Option α → Option α → Option α
@@ -658,7 +670,7 @@ def acSameBag : List Nat → List Nat → Bool
     | some m' => acSameBag l m'
     | none => false
 
-variable {f}
+variable {f} {u}
 
 theorem acJoin_assoc (hA : ∀ a b c, f (f a b) c = f a (f b c)) :
     ∀ x y z : Option α, acJoin f (acJoin f x y) z = acJoin f x (acJoin f y z)
@@ -672,6 +684,13 @@ theorem acJoin_comm (hC : ∀ a b, f a b = f b a) : ∀ x y : Option α, acJoin 
   | some a, none => rfl
   | some a, some b => congrArg some (hC a b)
 
+theorem acJoin_getD (hL : ∀ a, f u a = a) (hR : ∀ a, f a u = a) :
+    ∀ x y : Option α, (acJoin f x y).getD u = f (x.getD u) (y.getD u)
+  | none, none => (hL u).symm
+  | none, some b => (hL b).symm
+  | some a, none => (hR a).symm
+  | some _, some _ => rfl
+
 theorem acList_append (hA : ∀ a b c, f (f a b) c = f a (f b c)) (ρ : Nat → α) :
     ∀ l m : List Nat, acList f ρ (l ++ m) = acJoin f (acList f ρ l) (acList f ρ m)
   | [], m => by
@@ -682,11 +701,22 @@ theorem acList_append (hA : ∀ a b c, f (f a b) c = f a (f b c)) (ρ : Nat → 
     rw [acList_append hA ρ l m, acJoin_assoc hA]
 
 theorem ACExpr.acList_leaves (hA : ∀ a b c, f (f a b) c = f a (f b c)) (ρ : Nat → α) :
-    ∀ e : ACExpr, acList f ρ e.leaves = some (e.denote f ρ)
+    ∀ e : ACExpr, e.noUnit = true → acList f ρ e.leaves = some (e.denote f u ρ)
+  | .atom _, _ => rfl
+  | .op a b, h => by
+    have ⟨ha, hb⟩ := Bool.and_eq_true_iff.mp h
+    show acList f ρ (a.leaves ++ b.leaves) = _
+    rw [acList_append hA, ACExpr.acList_leaves hA ρ a ha, ACExpr.acList_leaves hA ρ b hb]; rfl
+  | .unit, h => nomatch h
+
+theorem ACExpr.acList_leaves_unit (hA : ∀ a b c, f (f a b) c = f a (f b c)) (hL : ∀ a, f u a = a)
+    (hR : ∀ a, f a u = a) (ρ : Nat → α) : ∀ e : ACExpr, (acList f ρ e.leaves).getD u = e.denote f u ρ
   | .atom _ => rfl
   | .op a b => by
-    show acList f ρ (a.leaves ++ b.leaves) = _
-    rw [acList_append hA, ACExpr.acList_leaves hA ρ a, ACExpr.acList_leaves hA ρ b]; rfl
+    show (acList f ρ (a.leaves ++ b.leaves)).getD u = _
+    rw [acList_append hA, acJoin_getD hL hR, ACExpr.acList_leaves_unit hA hL hR ρ a,
+      ACExpr.acList_leaves_unit hA hL hR ρ b]; rfl
+  | .unit => rfl
 
 theorem acRemove_sound (hA : ∀ a b c, f (f a b) c = f a (f b c)) (hC : ∀ a b, f a b = f b a) (ρ : Nat → α)
     (x : Nat) : ∀ l l' : List Nat, acRemove x l = some l' →
@@ -720,30 +750,45 @@ theorem acSameBag_sound (hA : ∀ a b c, f (f a b) c = f a (f b c)) (hC : ∀ a 
       rw [acSameBag_sound hA hC ρ l m' h]
     · cases h
 
-/-- **Soundness**: when the leaves match as bags, the two trees mean the same thing. -/
+/-- **Soundness**: when neither tree has a unit leaf and the leaves match as bags, the two trees mean the same
+thing. -/
 theorem ACExpr.eq_of_sameBag (hA : ∀ a b c, f (f a b) c = f a (f b c)) (hC : ∀ a b, f a b = f b a)
-    (ρ : Nat → α) (a b : ACExpr) (h : acSameBag a.leaves b.leaves = true) : a.denote f ρ = b.denote f ρ :=
+    (ρ : Nat → α) (a b : ACExpr) (hn : (a.noUnit && b.noUnit) = true)
+    (h : acSameBag a.leaves b.leaves = true) : a.denote f u ρ = b.denote f u ρ :=
+  have ⟨ha, hb⟩ := Bool.and_eq_true_iff.mp hn
   Option.some.inj (by
-    rw [← ACExpr.acList_leaves hA ρ a, ← ACExpr.acList_leaves hA ρ b]
+    rw [← ACExpr.acList_leaves hA ρ a ha, ← ACExpr.acList_leaves hA ρ b hb]
     exact acSameBag_sound hA hC ρ _ _ h)
+
+/-- **Soundness with a unit**: when the operation has unit `u`, the unit leaves drop out and matching bags of the
+remaining leaves are enough. -/
+theorem ACExpr.eq_of_sameBag_unit (hA : ∀ a b c, f (f a b) c = f a (f b c)) (hC : ∀ a b, f a b = f b a)
+    (hL : ∀ a, f u a = a) (hR : ∀ a, f a u = a) (ρ : Nat → α) (a b : ACExpr)
+    (h : acSameBag a.leaves b.leaves = true) : a.denote f u ρ = b.denote f u ρ := by
+  rw [← ACExpr.acList_leaves_unit hA hL hR ρ a, ← ACExpr.acList_leaves_unit hA hL hR ρ b,
+    acSameBag_sound hA hC ρ _ _ h]
 
 end AC
 
-/-- Read an expression into a tree of the operation `op`, collecting atoms. -/
-partial def reifyAC (op : Expr) (e : Expr) : StateT (Array Expr) MetaM (ACExpr × Expr) := do
+/-- Read an expression into a tree of the operation `op`, collecting atoms; subterms equal to the unit (when one is
+given) become unit leaves. -/
+partial def reifyAC (op : Expr) (unit? : Option Expr) (e : Expr) : StateT (Array Expr) MetaM (ACExpr × Expr) := do
   if e.isApp && e.appFn!.isApp && e.appFn!.appFn! == op then
-    let (ra, ea) ← reifyAC op e.appFn!.appArg!
-    let (rb, eb) ← reifyAC op e.appArg!
+    let (ra, ea) ← reifyAC op unit? e.appFn!.appArg!
+    let (rb, eb) ← reifyAC op unit? e.appArg!
     return (.op ra rb, mkApp2 (mkConst ``ACExpr.op) ea eb)
+  if let some u := unit? then
+    if ← withReducible (isDefEq e u) then return (.unit, mkConst ``ACExpr.unit)
   let atoms ← get
-  match ← atoms.findIdxM? (fun a => isDefEq a e) with
+  match ← atoms.findIdxM? (fun a => withReducible (isDefEq a e)) with
   | some i => return (.atom i, mkApp (mkConst ``ACExpr.atom) (mkNatLit i))
   | none =>
     set (atoms.push e)
     return (.atom atoms.size, mkApp (mkConst ``ACExpr.atom) (mkNatLit atoms.size))
 
 /-- **constructive_ac**: close `lhs = rhs` when the two sides are equal up to grouping and order of one operation
-that has `Std.Associative` and `Std.Commutative` instances (the same interface as core's `ac_rfl`), without choice. -/
+that has `Std.Associative` and `Std.Commutative` instances (the same interface as core's `ac_rfl`), and, when the
+operation also has a `Std.LawfulIdentity` instance, up to dropping copies of its unit; without choice. -/
 elab "constructive_ac" : tactic => withMainContext do
   let goal ← getMainGoal
   let ty := (← instantiateMVars (← goal.getType)).cleanupAnnotations
@@ -758,18 +803,32 @@ elab "constructive_ac" : tactic => withMainContext do
           found := some (op, iA, iC)
   let some (op, iA, iC) := found
     | throwError "constructive_ac: no operation with Std.Associative and Std.Commutative instances heads either side"
-  let (((ra, ea), (rb, eb)), atoms) ← (do return (← reifyAC op lhs, ← reifyAC op rhs)).run #[]
+  -- the unit, if the operation has one
+  let unitMV ← mkFreshExprMVar α
+  let iU? ← synthInstance? (mkAppN (mkConst ``Std.LawfulIdentity [u.succ]) #[α, op, unitMV])
+  let unit? ← match iU? with
+    | some _ => pure (some (← instantiateMVars unitMV))
+    | none => pure none
+  let (((ra, ea), (rb, eb)), atoms) ← (do return (← reifyAC op unit? lhs, ← reifyAC op unit? rhs)).run #[]
   unless acSameBag ra.leaves rb.leaves do
-    throwError "constructive_ac: the two sides differ after regrouping and reordering"
+    throwError "constructive_ac: the two sides differ after regrouping, reordering and dropping the unit"
   let atomList ← mkListLit α atoms.toList
   let ρ ← withLocalDeclD `i (mkConst ``Nat) fun i => do
     mkLambdaFVars #[i] (mkAppN (mkConst ``atomAt [u]) #[α, lhs, atomList, i])
   let hA := mkAppN (mkConst ``Std.Associative.assoc [u.succ]) #[α, op, iA]
   let hC := mkAppN (mkConst ``Std.Commutative.comm [u.succ]) #[α, op, iC]
-  let pf := mkAppN (mkConst ``ACExpr.eq_of_sameBag [u]) #[α, op, hA, hC, ρ, ea, eb, ← mkEqRefl (mkConst ``Bool.true)]
-  unless ← isDefEq (← inferType pf) ty do
-    throwError "constructive_ac: could not match the goal with the trees read from it"
-  goal.assign pf
+  let pf ← match unit?, iU? with
+    | some uE, some iU =>
+      let hL ← mkAppOptM ``Std.LawfulLeftIdentity.left_id #[α, α, op, uE, ← mkAppOptM ``Std.LawfulIdentity.toLawfulLeftIdentity #[α, op, uE, iU]]
+      let hR ← mkAppOptM ``Std.LawfulRightIdentity.right_id #[α, α, op, uE, ← mkAppOptM ``Std.LawfulIdentity.toLawfulRightIdentity #[α, op, uE, iU]]
+      pure (mkAppN (mkConst ``ACExpr.eq_of_sameBag_unit [u]) #[α, op, uE, hA, hC, hL, hR, ρ, ea, eb,
+        ← mkEqRefl (mkConst ``Bool.true)])
+    | _, _ =>
+      pure (mkAppN (mkConst ``ACExpr.eq_of_sameBag [u]) #[α, op, lhs, hA, hC, ρ, ea, eb,
+        ← mkEqRefl (mkConst ``Bool.true), ← mkEqRefl (mkConst ``Bool.true)])
+  -- The trees were read from the goal itself, so the proof's type unfolds to the goal; the kernel checks that
+  -- (fast), rather than the elaborator's `isDefEq` (slow on long chains: 3 s at 40 elements).
+  goal.assign (← mkExpectedTypeHint pf ty)
 
 /-! ## 6. Linear comparisons: `constructive_linarith`
 
@@ -1074,6 +1133,7 @@ example (a b : Nat) : (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by constructive
 example {R : Type} [CommSemiring R] (k a b : R) : a + b + k * a * b = b + a + k * b * a := by constructive_ring
 
 example (a b c : Nat) : a + (b + c) = c + b + a := by constructive_ac
+example (a b : Nat) : a + 0 + (0 + b) = b + a := by constructive_ac
 example (a b c : Int) (h1 : a ≤ b) (h2 : b < c) : a < c := by constructive_linarith
 example (n m : Nat) (h : 2 * n + 3 ≤ m) : n < m := by constructive_linarith
 example (n : Nat) (h : 2 ≤ n) : n = n - 2 + 2 := by constructive_linarith

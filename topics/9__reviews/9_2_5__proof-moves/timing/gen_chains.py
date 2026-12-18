@@ -6,7 +6,7 @@ def tree(xs):
     s=random.randint(1,len(xs)-1)
     return f"circK k ({tree(xs[:s])}) ({tree(xs[s:])})"
 method=sys.argv[1]; n=int(sys.argv[2]); reps=int(sys.argv[3])
-tac={"ac":"ac_rfl","grind":"unfold circK; grind","reflect":"circ_ac"}[method]
+tac={"ac":"ac_rfl","grind":"unfold circK; grind","reflect":"constructive_ac"}[method]
 names=[f"x{i}" for i in range(n)]
 out=["import FusedAlgebra.Foundations.Lean_9_2_5__Reflect","open CircleOp Moves.Reflect","variable {R : Type} [Lean.Grind.CommSemiring R]"]
 for r in range(reps):
