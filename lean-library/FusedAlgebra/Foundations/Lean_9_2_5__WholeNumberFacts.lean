@@ -133,6 +133,10 @@ theorem Coprime.mul {m n k : Nat} (H1 : Coprime m k) (H2 : Coprime n k) : Coprim
     _ = (m : Int) * n * (a * c) + k * (m * a * d + b) + (k * b) * (n * c + k * d) - k * b := by constructive_ring
     _ = (m : Int) * n * (a * c) + k * (m * a * d + b) := by rw [← e2]; constructive_ring
 
+/-- A number coprime to two numbers is coprime to their product. -/
+theorem Coprime.mul_right {k m n : Nat} (H1 : Coprime k m) (H2 : Coprime k n) : Coprime k (m * n) :=
+  Coprime.symm (Coprime.mul (Coprime.symm H1) (Coprime.symm H2))
+
 /-- A power of a number coprime to k is coprime to k. -/
 theorem Coprime.pow_left {m k : Nat} (n : Nat) (H1 : Coprime m k) : Coprime (m ^ n) k := by
   induction n with

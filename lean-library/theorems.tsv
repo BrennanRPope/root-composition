@@ -415,7 +415,11 @@ FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.sqrt2	propext, Cl
 FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.tilted_sides	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.collision_of_holes	propext
 FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.length_dropHole	
+FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.length_le_of_nodup_subset	propext
 FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.mem_dropHole_of_ne	
+FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.perm_cons_dropHole	
+FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.perm_of_nodup_of_mem_iff	propext
+FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.perm_of_subset_of_length_le	propext
 FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.two_share_a_column	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.yield_collision_witness_pair	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_11__GolfHalting	Moves.ProofGolf.Halting.halting_by_diagonal	propext, Quot.sound
@@ -454,18 +458,18 @@ FusedAlgebra.Foundations.Lean_9_2_5_3_2__GolfWilson	Moves.ProofGolf.Wilson.wilso
 FusedAlgebra.Foundations.Lean_9_2_5_3_3__GolfCRT	Moves.ProofGolf.CRT.crt	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_3__GolfCRT	Moves.ProofGolf.CRT.crt_unique	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_3__GolfCRT	Moves.ProofGolf.CRT.exists_modEq_one_zero_of_coprime	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler	Moves.ProofGolf.Euler.coprime_prod	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler	Moves.ProofGolf.Euler.euler	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler	Moves.ProofGolf.Euler.mem_units	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler	Moves.ProofGolf.Euler.perm_of_nodup_subset_of_length_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler	Moves.ProofGolf.Euler.prod_shift	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler	Moves.ProofGolf.Euler.shuffle	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler	Moves.ProofGolf.Euler.coprime_prod	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler	Moves.ProofGolf.Euler.euler	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler	Moves.ProofGolf.Euler.mem_units	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler	Moves.ProofGolf.Euler.perm_of_nodup_subset_of_length_le	propext
+FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler	Moves.ProofGolf.Euler.prod_shift	propext
+FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler	Moves.ProofGolf.Euler.shuffle	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.cancel	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.euler_by_loops	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.euler_by_loops	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.walk_add	propext
 FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.walk_mod	propext
 FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.walk_times	propext
-FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.yield_period_divides_size	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops	Moves.ProofGolf.Loops.yield_period_divides_size	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.fermat_by_necklaces	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.mem_strings	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.spin_fixed	propext, Quot.sound
@@ -487,7 +491,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.infinitely_many
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.link_divides	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.link_stretch_dvd_chain_stretch	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.not_dvd_of_dvd_succ	propext
-FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.yield_minimum_witness	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.yield_minimum_witness	
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.yield_prime_factor	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.yield_zero_crossing_witness	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.cosOfNumber_add_equal	propext, Classical.choice, Quot.sound
@@ -2203,6 +2207,7 @@ FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Coprime.d
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Coprime.exists_combination	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Coprime.mul	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Coprime.mul_dvd_of_dvd_of_dvd	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Coprime.mul_right	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Coprime.pow_left	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.Coprime.symm	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts	WholeNumberFacts.bezout	propext, Quot.sound

@@ -20,12 +20,12 @@ namespace Moves.ProofGolf.Pigeonhole
 
 /-- A list of holes with the first copy of hole a taken out (core's `List.erase`, rebuilt here so the pigeonhole below
     needs no classical step). -/
-def dropHole (a : Nat) : List Nat → List Nat
+def dropHole {β : Type} [DecidableEq β] (a : β) : List β → List β
   | [] => []
   | b :: l => if b = a then l else b :: dropHole a l
 
 /-- A hole other than a is still there after a is taken out. -/
-theorem mem_dropHole_of_ne {a x : Nat} : ∀ {l : List Nat}, x ∈ l → x ≠ a → x ∈ dropHole a l
+theorem mem_dropHole_of_ne {β : Type} [DecidableEq β] {a x : β} : ∀ {l : List β}, x ∈ l → x ≠ a → x ∈ dropHole a l
   | b :: l, hx, hxa => by
     by_cases hb : b = a
     · rw [dropHole, if_pos hb]
@@ -38,7 +38,7 @@ theorem mem_dropHole_of_ne {a x : Nat} : ∀ {l : List Nat}, x ∈ l → x ≠ a
       | tail _ h => exact List.mem_cons_of_mem _ (mem_dropHole_of_ne h hxa)
 
 /-- Taking out a hole that is there leaves one hole fewer. -/
-theorem length_dropHole {a : Nat} : ∀ {l : List Nat}, a ∈ l → (dropHole a l).length + 1 = l.length
+theorem length_dropHole {β : Type} [DecidableEq β] {a : β} : ∀ {l : List β}, a ∈ l → (dropHole a l).length + 1 = l.length
   | b :: l, ha => by
     by_cases hb : b = a
     · rw [dropHole, if_pos hb]; rfl
@@ -47,9 +47,19 @@ theorem length_dropHole {a : Nat} : ∀ {l : List Nat}, a ∈ l → (dropHole a 
       | head => exact absurd rfl hb
       | tail _ h => exact congrArg (· + 1) (length_dropHole h)
 
+/-- A list holding a is a reshuffle of a followed by the list with a taken out. -/
+theorem perm_cons_dropHole {β : Type} [DecidableEq β] {a : β} : ∀ {l : List β}, a ∈ l → l.Perm (a :: dropHole a l)
+  | b :: l, ha => by
+    by_cases hb : b = a
+    · rw [dropHole, if_pos hb]; subst hb; exact List.Perm.refl _
+    · rw [dropHole, if_neg hb]
+      cases ha with
+      | head => exact absurd rfl hb
+      | tail _ h => exact (List.Perm.cons b (perm_cons_dropHole h)).trans (List.Perm.swap a b _)
+
 /-- The pigeonhole with the holes listed: pigeons all landing in a list of holes shorter than the pigeons' list
     collide. Proved by taking out the first pigeon's hole, step by step, with no classical step. -/
-theorem collision_of_holes {α : Type} (f : α → Nat) : ∀ {P : List α} {H : List Nat}, P.Nodup →
+theorem collision_of_holes {α β : Type} [DecidableEq β] (f : α → β) : ∀ {P : List α} {H : List β}, P.Nodup →
     (∀ p ∈ P, f p ∈ H) → H.length < P.length → ∃ p ∈ P, ∃ q ∈ P, p ≠ q ∧ f p = f q
   | [], _, _, _, hl => absurd hl (Nat.not_lt_zero _)
   | a :: P, H, hP, hf, hl => by
@@ -64,6 +74,36 @@ theorem collision_of_holes {α : Type} (f : α → Nat) : ∀ {P : List α} {H :
         (fun p hp => mem_dropHole_of_ne (hf p (List.mem_cons_of_mem _ hp)) fun e => hno ⟨p, hp, e.symm⟩)
         (Nat.lt_of_succ_lt_succ (by rw [Nat.succ_eq_add_one, hlen]; exact hl))
       exact ⟨p, List.mem_cons_of_mem _ hp, q, List.mem_cons_of_mem _ hq, hpq, e⟩
+
+/-- A list with no repeats inside another list is at most as long (core's `List.Nodup.length_le_of_subset` reaches
+    choice): otherwise two of its places would share a place of the other. -/
+theorem length_le_of_nodup_subset {β : Type} [DecidableEq β] {m l : List β} (hm : m.Nodup) (hsub : m ⊆ l) :
+    m.length ≤ l.length :=
+  match Nat.lt_or_ge l.length m.length with
+  | .inl hlt => by
+    obtain ⟨p, -, q, -, hpq, e⟩ := collision_of_holes id hm (fun p hp => hsub hp) hlt
+    exact absurd e hpq
+  | .inr h => h
+
+/-- A list with no repeats inside a list at most as long is a reshuffle of it, built by taking out one place at a time
+    (core's `List.perm_ext_iff_of_nodup` reaches choice). -/
+theorem perm_of_subset_of_length_le {β : Type} [DecidableEq β] :
+    ∀ {l m : List β}, l.Nodup → l ⊆ m → m.length ≤ l.length → l.Perm m
+  | [], m, _, _, hlen => by
+    have := List.eq_nil_of_length_eq_zero (Nat.eq_zero_of_le_zero hlen); subst this; exact List.Perm.nil
+  | a :: l, m, hl, hsub, hlen => by
+    have ham : a ∈ m := hsub List.mem_cons_self
+    have hal : a ∉ l := (List.nodup_cons.1 hl).1
+    have hlen' := length_dropHole ham
+    have hrest := perm_of_subset_of_length_le (m := dropHole a m) (List.nodup_cons.1 hl).2
+      (fun z hz => mem_dropHole_of_ne (hsub (List.mem_cons_of_mem _ hz)) fun e => hal (e ▸ hz))
+      (Nat.le_of_succ_le_succ (by rw [Nat.succ_eq_add_one, hlen']; exact hlen))
+    exact (hrest.cons a).trans (perm_cons_dropHole ham).symm
+
+/-- Two lists with no repeats and the same members are reshuffles of each other. -/
+theorem perm_of_nodup_of_mem_iff {β : Type} [DecidableEq β] {l m : List β} (hl : l.Nodup) (hm : m.Nodup)
+    (h : ∀ y, y ∈ l ↔ y ∈ m) : l.Perm m :=
+  perm_of_subset_of_length_le hl (fun y hy => (h y).1 hy) (length_le_of_nodup_subset hm fun y hy => (h y).2 hy)
 
 /-- **yield collision witness pair** (candidate): more pigeons than holes, so two different pigeons land in one hole.
     Witness: hands back an object, for an example or a counterexample; see "What a witness is for" on page 9.2.5.

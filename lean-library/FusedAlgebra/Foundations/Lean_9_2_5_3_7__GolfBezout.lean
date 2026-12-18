@@ -22,6 +22,9 @@ def Makes (a b n : Int) : Prop := ∃ x y : Int, n = a * x + b * y
 
 /-- **Bézout by the least**: the least positive number that a and b make is their gcd. -/
 theorem bezout {a b : Int} (h : a ≠ 0 ∨ b ≠ 0) : ∃ x y : Int, a * x + b * y = Int.gcd a b := by
+  -- "a and b make n" is not a test that can be checked directly, so this proof decides it classically; the
+  -- constructive Bézout is WholeNumberFacts.bezout (Euclid's walk).
+  classical
   obtain ⟨d, ⟨hd, x, y, hxy⟩, hmin⟩ := yield_minimum_witness (P := fun n : Nat => 0 < n ∧ Makes a b n)
     ⟨a.natAbs + b.natAbs, by omega, a.sign, b.sign, by rw [Int.mul_sign_self, Int.mul_sign_self]; push_cast; rfl⟩
   -- everything a and b make is a multiple of d: the remainder is made too, and smaller than d

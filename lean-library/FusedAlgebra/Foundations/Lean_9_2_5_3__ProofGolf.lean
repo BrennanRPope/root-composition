@@ -69,18 +69,27 @@ theorem not_dvd_of_dvd_succ {m N : Nat} (hm : 2 ≤ m) (h : m ∣ N + 1) : ¬ m 
 /-! ## least: the smallest witness (built Dec 11, after the first round) -/
 
 /-- **yield minimum witness** (candidate): if some natural number passes a test, a smallest one does; nothing below it passes.
-    The well-ordering of the naturals, read forwards: descent says a test that always has a smaller witness has none,
-    so a test with a witness has one with no smaller witness. SQL reading: `SELECT MIN(n) WHERE P(n)`.
-    Brennan, Dec 11, 2026: "Build the least move".
+    The well-ordering of the naturals, read forwards: try 0, 1, 2, … in turn; the first number that passes is the
+    smallest. SQL reading: `SELECT MIN(n) WHERE P(n)`.
+    Brennan, Dec 11, 2026: "Build the least move". Dec 18, 2026: the test must be one that can be decided, so the
+    search runs without choice (Brennan, Dec 17: "I want everything in root composition to be constructive"); before,
+    it was proved by descent and contradiction for any test.
     Witness: hands back an object, for an example or a counterexample; see "What a witness is for" on page 9.2.5.
-    Plain words: If some whole number passes a test, there is a smallest one that does, and you get it back.
-    Formal: (∃ n, P n) → ∃ m, P m ∧ ∀ k < m, ¬ P k.
+    Plain words: If some whole number passes a test you can check, there is a smallest one that does, and you get it back.
+    Formal: for a decidable P, (∃ n, P n) → ∃ m, P m ∧ ∀ k < m, ¬ P k.
 Mathlib: `Nat.find`, `Nat.find_min`. -/
-theorem yield_minimum_witness {P : Nat → Prop} (h : ∃ n, P n) : ∃ m, P m ∧ ∀ k, k < m → ¬ P k := by
-  apply Classical.byContradiction; intro hno
+theorem yield_minimum_witness {P : Nat → Prop} [DecidablePred P] (h : ∃ n, P n) :
+    ∃ m, P m ∧ ∀ k, k < m → ¬ P k := by
+  have search : ∀ n, (∃ m, P m ∧ ∀ k, k < m → ¬ P k) ∨ (∀ k, k < n → ¬ P k) := fun n => by
+    induction n with
+    | zero => exact Or.inr fun k hk => absurd hk (Nat.not_lt_zero k)
+    | succ n ih =>
+      rcases ih with hfound | hnone
+      · exact Or.inl hfound
+      · exact if hn : P n then Or.inl ⟨n, hn, hnone⟩ else
+          Or.inr fun k hk => (Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hk)).elim (hnone k) fun e hk' => hn (e ▸ hk')
   obtain ⟨n, hn⟩ := h
-  exact Moves.Missing.yield_property_holds_nowhere_by_descent_along_well_founded_order_of_whole_numbers (P := P) (fun n hP => Classical.byContradiction fun hs =>
-    hno ⟨n, hP, fun k hk hPk => hs ⟨k, hk, hPk⟩⟩) n hn
+  exact (search (n + 1)).elim id fun hnone => absurd hn (hnone n (Nat.lt_succ_self n))
 
 /-- **yield zero crossing witness** (was yield crossing, was bisect; renamed and rebuilt on yield minimum witness,
     Dec 13, 2026, Brennan: "Keep it, renamed").

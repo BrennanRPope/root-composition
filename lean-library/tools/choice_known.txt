@@ -4711,16 +4711,8 @@ Moves.ProofGolf.DyadicDial.WellOrderedSizes.irrefl
 Moves.ProofGolf.DyadicDial.dial_levels_grow
 Moves.ProofGolf.DyadicDial.no_dyadic_dial_nat
 Moves.ProofGolf.DyadicDial.no_dyadic_dial_on_well_ordered_sizes
-Moves.ProofGolf.Euler.coprime_prod
-Moves.ProofGolf.Euler.euler
-Moves.ProofGolf.Euler.mem_units
-Moves.ProofGolf.Euler.perm_of_nodup_subset_of_length_le
-Moves.ProofGolf.Euler.prod_shift
-Moves.ProofGolf.Euler.shuffle
 Moves.ProofGolf.Fermat.little_fermat
 Moves.ProofGolf.Fermat.yield_equal_composition_power_and_power_mod_prime
-Moves.ProofGolf.Loops.euler_by_loops
-Moves.ProofGolf.Loops.yield_period_divides_size
 Moves.ProofGolf.Necklaces.fermat_by_necklaces
 Moves.ProofGolf.Necklaces.mem_strings
 Moves.ProofGolf.Necklaces.strings_nodup
@@ -4744,7 +4736,6 @@ Moves.ProofGolf.dvd_fac
 Moves.ProofGolf.infinitely_many_primes
 Moves.ProofGolf.link_divides
 Moves.ProofGolf.link_stretch_dvd_chain_stretch
-Moves.ProofGolf.yield_minimum_witness
 Moves.ProofGolf.yield_prime_factor
 Moves.ProofGolf.yield_zero_crossing_witness
 Moves.Reflect.collapseM

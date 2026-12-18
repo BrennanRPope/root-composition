@@ -41,13 +41,12 @@ theorem walk_mod {α : Type} {g : α → α} {d : Nat} {x : α} (hx : walk g d x
     Plain words: If a step shuffles a set and every element first returns after exactly d steps, the set splits into loops of d, so d divides its size.
     Formal: for a duplicate-free list S kept by g, with walk g d x = x and walk g k x ≠ x for 0 < k < d, for every x in S: d ∣ S.length.
 Mathlib: `MulAction.card_orbit_mul_card_stabilizer_eq_card_group`, `Function.minimalPeriod`. -/
-theorem yield_period_divides_size {α : Type} {g : α → α} {d : Nat} (hd : 0 < d) : ∀ N (S : List α), S.length ≤ N → S.Nodup →
+theorem yield_period_divides_size {α : Type} [DecidableEq α] {g : α → α} {d : Nat} (hd : 0 < d) : ∀ N (S : List α), S.length ≤ N → S.Nodup →
     (∀ x ∈ S, g x ∈ S) → (∀ x ∈ S, walk g d x = x) → (∀ x ∈ S, ∀ k, 0 < k → k < d → walk g k x ≠ x) →
     d ∣ S.length
   | _, [], _, _, _, _, _ => Nat.dvd_zero d
   | 0, _ :: _, h, _, _, _, _ => by simp at h
   | N + 1, x :: T, hN, hnd, hin, hper, hfree => by
-    classical
     have hx : x ∈ x :: T := List.mem_cons_self
     have inS : ∀ k, walk g k x ∈ x :: T := fun k => by
       induction k with
@@ -68,10 +67,17 @@ theorem yield_period_divides_size {α : Type} {g : α → α} {d : Nat} (hd : 0 
       rw [show d - 1 + 1 = d by constructive_linarith, hper y hy, ← hk, ← walk_add] at e
       exact e ▸ hmemL _
     have hperm : (x :: T).Perm (L ++ S') := by
-      refine (List.perm_ext_iff_of_nodup hnd (List.nodup_append.2 ⟨hLnd, hnd.filter _, ?_⟩)).2 fun y => ?_
-      · intro a ha b hb e; subst e; simp [ha] at hb
+      refine Pigeonhole.perm_of_nodup_of_mem_iff hnd (List.nodup_append.2 ⟨hLnd, hnd.filter _, ?_⟩) fun y => ?_
+      · intro a ha b hb e; subst e
+        have hc := (List.mem_filter.1 hb).2
+        rw [List.contains_iff_mem.2 ha] at hc; exact absurd hc (by decide)
       · constructor
-        · intro hy; by_cases h : y ∈ L <;> simp [h, hy]
+        · intro hy; by_cases h : y ∈ L
+          · exact List.mem_append.2 (Or.inl h)
+          · refine List.mem_append.2 (Or.inr (List.mem_filter.2 ⟨hy, ?_⟩))
+            cases hc : L.contains y with
+            | false => rfl
+            | true => exact absurd (List.contains_iff_mem.1 hc) h
         · intro hy; rcases List.mem_append.1 hy with h | h
           · obtain ⟨k, -, rfl⟩ := List.mem_map.1 h; exact inS k
           · exact (List.mem_filter.1 h).1

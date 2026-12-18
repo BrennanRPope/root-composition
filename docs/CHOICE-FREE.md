@@ -217,6 +217,13 @@ their checked versions are in the library.
   `WholeNumberFacts.x`. On it: the Chinese remainder theorem (page 9.2.5.3.3, whole page), the cube page's congruence
   facts and primes (7.3.1), the loops page's cancel step and its meeting step (which now reuses the pigeonhole), and
   Fermat's binomial step. 12 names came off.
+- **Dec 18, 2026: Euler and the loops.** Euler's theorem (page 9.2.5.3.4) and Euler by loops (9.2.5.3.5) are free of
+  choice. "A list with no repeats inside one at most as long is a reshuffle of it" is now built by taking out one place
+  at a time, on the pigeonhole page, which now works for any type whose members can be told apart. The loops theorem
+  asks for that too (a `DecidableEq` input), and **yield minimum witness** now asks for a test that can be decided: it
+  tries 0, 1, 2, … in turn instead of arguing by contradiction. The one use with a test that can't be checked, Bézout
+  by the least (9.2.5.3.7), decides it classically and stays on the list; WholeNumberFacts' Bézout is the constructive
+  one. 9 names came off.
 - **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
   facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
