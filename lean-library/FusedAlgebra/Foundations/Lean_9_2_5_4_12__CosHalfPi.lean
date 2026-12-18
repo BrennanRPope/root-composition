@@ -53,11 +53,11 @@ theorem hasAngle_congr {X Y : Bracket Rat} {c s : Rat} (h : X ≈ Y) (hX : HasAn
 theorem hasAngle_values {X : Bracket Rat} {c s c' s' : Rat} (hX : HasAngle X c s) (hc : c = c') (hs : s = s') :
     HasAngle X c' s' := by subst hc; subst hs; exact hX
 
-theorem cw_mul_sg (n : Nat) : cw n * sg n = cw n := by
-  have h := cw_mul_add n 0
+theorem cw_mul_sg (n : Nat) : (cw n * sg n : Rat) = cw n := by
+  have h := cw_mul_add (α := Rat) n 0
   simp only [Nat.add_zero] at h
-  have a : cw 0 = 1 := rfl
-  have b : sw 0 = 0 := rfl
+  have a : (cw 0 : Rat) = 1 := rfl
+  have b : (sw 0 : Rat) = 0 := rfl
   rw [a, b] at h; grind
 
 theorem cp_neg (t : Rat) (n : Nat) : cp (-t) n = cp t n := by

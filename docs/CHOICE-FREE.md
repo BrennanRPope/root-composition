@@ -186,6 +186,11 @@ their checked versions are in the library.
   stay at fractions. The whole-number steps that used `omega` (an even-or-odd split, m ≤ n from 2m ≤ 2n + 1, one
   live term in a sum) now use core's choice-free `Nat` lemmas. `constructive_linarith` now reads both halves of an
   `∧` hypothesis (such as −U ≤ u ∧ u ≤ U), which these pages and the batches use often.
+- **Dec 18, 2026: sin in any ordered field.** Page 9.2.5.4.5's sin, the sign patterns standing in for powers of
+  i, and the partial-sum form of cos² + sin² = 1 are stated over the ordered-field classes; sin 1 to four places
+  and cos² + sin² = 1 for the computable reals stay at fractions. The step that puts an alternating sum inside its
+  bracket was proved twice (for exp below zero and for sin); it now lives once on page 9.2.5.4.4 as
+  `altSum_holds`, with the even-or-odd split it needs (`nat_even_or_odd`). 42 names came off the list.
 - **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
   facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
 

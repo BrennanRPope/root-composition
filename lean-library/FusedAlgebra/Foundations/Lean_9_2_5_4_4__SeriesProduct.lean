@@ -351,6 +351,36 @@ theorem expSum_neg_eq_altSum (y : α) (N : Nat) : expSum (-y) N = altSum (expTer
   rw [expSum_eq_rsum, altSum_eq_rsum]
   exact rsum_congr N (fun k _ => expTerm_neg y k)
 
+/-- Every whole number is even or odd: N = 2q or N = 2q + 1. -/
+theorem nat_even_or_odd (N : Nat) : ∃ q, N = 2 * q ∨ N = 2 * q + 1 := by
+  have hd := Nat.div_add_mod N 2
+  refine ⟨N / 2, ?_⟩
+  rcases Nat.mod_two_eq_zero_or_one N with h0 | h1
+  · left; rw [h0] at hd; constructive_linarith
+  · right; rw [h1] at hd; constructive_linarith
+
+/-- Far enough along, every alternating sum lies inside the alternating bracket at step m. (Moved here from page
+    9.2.5.4.5, sin, Dec 18, 2026, so exp's partial sums use it too.) -/
+theorem altSum_holds (a : Nat → α) (K : Nat) hpos hhalf (m k : Nat) (hk : 2 * K + 2 * m ≤ k) :
+    (ofAlternatingFrom a K hpos hhalf).Holds m (Moves.ProofGolf.Alternating.altSum a k) := by
+  let B := ofAlternatingFrom a K hpos hhalf
+  obtain ⟨n, hn⟩ : ∃ n, k = 2 * K + 2 * n ∨ k = 2 * K + (2 * n + 1) := by
+    obtain ⟨q, hq⟩ := nat_even_or_odd (k - 2 * K)
+    have hc : k - 2 * K + 2 * K = k := Nat.sub_add_cancel (Nat.le_trans (Nat.le_add_right _ _) hk)
+    rcases hq with h | h
+    · exact ⟨q, Or.inl (by constructive_linarith)⟩
+    · exact ⟨q, Or.inr (by constructive_linarith)⟩
+  have hmn : m ≤ n := by
+    by_cases hle : m ≤ n
+    · exact hle
+    · have : n + 1 ≤ m := Nat.lt_of_not_le hle
+      rcases hn with h | h <;> constructive_linarith
+  rcases hn with h | h
+  · rw [h, ← ofAlternatingFrom_lo a K hpos hhalf n]
+    exact ⟨B.lo_mono hmn, B.lo_le_hi_any n m⟩
+  · rw [h, ← ofAlternatingFrom_hi a K hpos hhalf n]
+    exact ⟨B.lo_le_hi_any m n, B.hi_anti hmn⟩
+
 /-- Far enough along, the partial sums of x's series lie inside every cut of exp x. -/
 theorem expSum_holds_in_exp (x : α) (m : Nat) : ∃ N0, ∀ N, N0 ≤ N → (exp x).Holds m (expSum x N) := by
   by_cases hx : 0 ≤ x
@@ -367,30 +397,7 @@ theorem expSum_holds_in_exp (x : α) (m : Nat) : ∃ N0, ∀ N, N0 ≤ N → (ex
     have hxN : expSum x N = Moves.ProofGolf.Alternating.altSum (expTerm (-x)) N := by
       rw [← expSum_neg_eq_altSum, OrderedFieldFacts.neg_neg]
     rw [hxN]
-    let B := expOfNonpos (-x) hy
-    have lo_eq : ∀ n, B.lo n = Moves.ProofGolf.Alternating.altSum (expTerm (-x)) (2 * expStart (-x) + 2 * n) :=
-      fun n => ofAlternatingFrom_lo _ _ _ _ n
-    have hi_eq : ∀ n, B.hi n = Moves.ProofGolf.Alternating.altSum (expTerm (-x)) (2 * expStart (-x) + (2 * n + 1)) :=
-      fun n => ofAlternatingFrom_hi _ _ _ _ n
-    show B.lo m ≤ _ ∧ _ ≤ B.hi m
-    obtain ⟨n, hn⟩ : ∃ n, N = 2 * expStart (-x) + 2 * n ∨ N = 2 * expStart (-x) + (2 * n + 1) := by
-      have hd := Nat.div_add_mod (N - 2 * expStart (-x)) 2
-      have hc : N - 2 * expStart (-x) + 2 * expStart (-x) = N :=
-        Nat.sub_add_cancel (Nat.le_trans (Nat.le_add_right _ _) hN)
-      refine ⟨(N - 2 * expStart (-x)) / 2, ?_⟩
-      rcases Nat.mod_two_eq_zero_or_one (N - 2 * expStart (-x)) with h0 | h1
-      · left; rw [h0] at hd; constructive_linarith
-      · right; rw [h1] at hd; constructive_linarith
-    have hmn : m ≤ n := by
-      by_cases hle : m ≤ n
-      · exact hle
-      · have : n + 1 ≤ m := Nat.lt_of_not_le hle
-        rcases hn with h | h <;> constructive_linarith
-    rcases hn with h | h
-    · rw [h, ← lo_eq]
-      exact ⟨B.lo_mono hmn, B.lo_le_hi_any n m⟩
-    · rw [h, ← hi_eq]
-      exact ⟨B.lo_le_hi_any m n, B.hi_anti hmn⟩
+    exact altSum_holds (expTerm (-x)) (expStart (-x)) _ _ m N hN
 
 /-! The move *yield equal by close points at every step* lives in the Equality file (Bracket namespace), with
   *yield equal by shared point at every step* as its gap-zero setting (Dec 13, 2026 move review). -/
