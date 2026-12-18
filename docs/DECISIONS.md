@@ -1,0 +1,108 @@
+# Project decisions
+
+**What this is.** The project's standing decisions for contributors: each rule, when it was adopted and why. The rules
+themselves are applied in [CONTRIBUTING.md](../CONTRIBUTING.md), and the tools that enforce some of them are named
+beside each one. This page is the place to look up the reason behind a rule; it is kept by hand, newest decisions
+within each group last. Changes to the axioms and core results have their own log,
+[AXIOM-CHANGELOG.md](AXIOM-CHANGELOG.md), and releases are described in [CHANGELOG.md](../CHANGELOG.md).
+
+## Scope and claims
+
+- **An idea, not a catalog** (Nov 30, 2026). The work stays one theory. Each addition must explain something it was
+  not built for; a fact added only for its own sake stays out of the core. Reason: a theory is a compression, and a
+  catalog of facts does not compress.
+- **Geometric before it counts** (Nov 30, 2026). An outcome counts as a result only with a geometric underpinning the
+  project is sure of, so every operation carries its picture beside its equation.
+- **Core claims are listed and reviewable** (Nov 30, 2026). [claims.csv](claims.csv) lists the claims the theory
+  stands on, with evidence, novelty and importance labels ([IMPORTANCE.md](IMPORTANCE.md), Dec 1, 2026). Reason: a
+  reader should be able to review the theory claim by claim.
+- **Saying no more than is shown** (Dec 16, 2026). Six house rules against overclaiming, in
+  [CONTRIBUTING.md](../CONTRIBUTING.md#saying-no-more-than-is-shown), adopted after a review found sentences that said
+  more than their evidence.
+- **Test against observations, not another theory's readings** (Dec 2, 2026). Compare predictions with observations
+  refitted with the project's own model; where that can't be done, mark the comparison unproven. Reason: a number
+  already inferred with another theory assumes the answer.
+- **Label forced fits** (Dec 1, 2026). A parameter, piece or form chosen to match a target is flagged as a forced fit,
+  with what was tuned, against what, and where it broke. Reason: trying fits is how one learns where a model fails,
+  and that is only useful when the fit is visible.
+- **Fit labels** (Dec 3, 2026). Derived, partly derived, adapted, unproven, the same labels as the companion
+  Reality Check repo ([REALITY-CHECK.md](REALITY-CHECK.md)). "Unproven" replaced the older "borrowed".
+- **Known versus new** (Nov 25, 2026). Build on published work first, follow the literature's names and notation, and
+  label anything beyond it as new ([KNOWN-VS-NEW.md](KNOWN-VS-NEW.md)).
+
+## Axioms and words
+
+- **"Axioms" and "core results", not "the law"** (Dec 1, 2026). The theory's starting assumptions are axioms, listed
+  only in [AXIOMS.md](AXIOMS.md); the main path from them to what is observed is the core results (Dec 4, 2026). Reason:
+  "law" was ambiguous. Lean identifiers and older file names keep the old word; folders were renamed (Dec 5, 2026).
+- **One list of axioms** (Dec 2, 2026). Only AXIOMS.md says how many axioms there are or lists them. Reason: one place
+  to change, nothing else goes stale.
+- **An axiom change log** (Dec 2, 2026). Every change to the axioms or core results gets an entry in
+  [AXIOM-CHANGELOG.md](AXIOM-CHANGELOG.md): what changed, why, what it fixed, what it put at risk.
+- **Nothing added to the axioms or core results without the maintainer's approval** (Dec 1, 2026). A proved theorem
+  does not change them by itself.
+- **Single-purpose, composable axioms** (Dec 14, 2026). Axioms assume as little as possible, rest on the finite work
+  rather than on continuous numbers, and each does one job. An axiom that needs much careful qualifying should be
+  split; a chain of parts used together may keep one name when its links are easy to see. The same holds for the
+  physics axioms and named assumptions (Dec 17, 2026): several assumptions holding up one axiom is a sign it should be
+  split or derived.
+- **Number systems are chosen by the problem's moves** (Dec 4, 2026). Before calculating, square each move and read
+  the sign; see [0.4.4.1](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md).
+- **Notation: y = mx + b** (Nov 30, 2026). Affine maps are written with school algebra's letters
+  ([0.7](../topics/0__trunk/0_7__slope-intercept/README.md)).
+- **No person names for things** (Dec 18, 2026). New moves, fields, pages and results get descriptive names, not
+  eponyms; where a standard name is an eponym, the doc comment says "also called ...". Existing names are changed as
+  pages are touched. Credit to the people behind a result stays in the text and citations.
+
+## Proofs and the proof language
+
+- **Prove in Lean as soon as a statement is exact; write the rule-it-out test first** (Dec 1, 2026).
+- **Core Lean 4 only** in the core library, unless a file says otherwise.
+- **Root Composition Language** (Dec 11, 2026). Proofs are written as chains of named moves. Move and field names are
+  precise and unique, use formal mathematical terms rather than person names or picture words, and are checked against
+  standard names in mathematics, physics, computer science and engineering (Dec 14, 2026). Each move does one thing;
+  general moves with parameters are preferred to near-duplicates. Each public move and field has a plain-words and a
+  formal doc comment (Dec 13, 2026). Before adding a move, check whether it could be a field (Dec 13, 2026). A move
+  that only renames a Mathlib lemma is kept only when its name fits the language and reads better.
+- **Candidate moves** (Dec 11, 2026). One-off proof tricks are recorded as candidates with a use count and promoted
+  only once a real proof uses them. Reason: promotions are hard to reverse, so the move set is kept clean.
+- **Proof index** (Dec 11, 2026). [PROOF-INDEX.md](PROOF-INDEX.md) lists every known theorem the repo proves, so none is
+  proved twice. Duplicates are marked, and none is deleted without the maintainer's approval.
+- **One proof per fact** (Dec 14, 2026). Where a proof already exists, an RCL proof replaces it rather than sitting
+  beside it.
+- **Global proofs preferred** (Dec 10, 2026). One argument for a whole range; split into regions only where a nameable
+  change in shape occurs, never at arbitrary number ranges.
+- **Geometric proofs preferred** (Dec 13, 2026). Every step shows both the equation and what it does to the shape.
+- **Derive, don't cite** (Dec 16, 2026). In the Lee–Yang work and wherever possible, a known fact is derived from the
+  repo's finite work rather than cited; otherwise it is marked plainly as an assumption.
+- **No real numbers in Root Composition Language** (Dec 14, 2026). No move or field may reach Real, Complex, Float or
+  Mathlib; `#check_real_free` checks every build ([REAL-FREE.md](REAL-FREE.md)).
+- **No choice** (Dec 17, 2026). Everything in Root Composition is to be constructive; no new declaration may reach
+  `Classical.choice`, and the to-do list only shrinks ([CHOICE-FREE.md](CHOICE-FREE.md)). The project's own reals are
+  called constructive reals (Dec 18, 2026).
+- **Cached values** (Dec 12, 2026). A concrete value another proof needs is stated once as a `cached_` theorem
+  ([CACHED-VALUES.md](CACHED-VALUES.md)).
+- **Linters** (Dec 17, 2026). Four extra checks run as warnings only ([LINTERS.md](LINTERS.md)); none becomes a build
+  failure without the maintainer's approval.
+
+## Repository and process
+
+- **The repo is a tree** (Nov 30, 2026). Every page has a permanent code and a status mark ([TREE.md](TREE.md)).
+- **A README for every named effort** (Dec 10, 2026), so any piece can later be split off on its own.
+- **Data model** (Dec 15, 2026). The unit of the claims table is a claim; proofs, theorems, moves, fields, axioms,
+  pages and terms are joined to it ([data-model](data-model/README.md)).
+- **256-colour figures** (Dec 15 to 16, 2026). Every script saves its figures as 256-colour palette PNGs when it makes
+  them, through the one shared saver. Reason: keep the repository small; every release is archived whole.
+- **No running counts that go stale** (Dec 14, 2026). Link to a list instead of writing how many items it holds.
+- **Refactor as soon as an inconsistency is noticed** (Dec 17, 2026). Take every chance to centralize or make things
+  consistent, in code, proofs and prose, and say so in the change.
+- **Prefer the option that is better in the long run** (Dec 17, 2026), over the quicker one.
+- **Checks: only framework checks run on every push** (Nov 29, 2026); research and slow checks run by hand
+  ([CI-COVERAGE.md](CI-COVERAGE.md)). Run `python3 tools/precheck.py` before every push to main (Dec 16, 2026), since CI
+  only sees a push once it has landed.
+- **Releases** (Dec 15, 2026). Axiom changes go to main when ready, with no version change. A new version is released
+  only for a result worth announcing, and only by the maintainer; each version should stand on its own as finished
+  work, with open leads marked as future work.
+- **Pages are written for contributors** (Dec 18, 2026). Pages state the project's goals, decisions, results and open
+  questions as the project would state them to an outside contributor: no quotes of individuals, call notes or
+  personal remarks. Decisions and their reasons are recorded here.

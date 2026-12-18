@@ -40,7 +40,7 @@ The equations and the shapes say the same thing, and the [aggregate page, 0.1.9]
 
 **Where to go next.** [The axioms and core results](docs/AXIOMS.md) · [Key results](docs/CLAIMS.md) (each with its evidence and novelty label) · [How to check everything](docs/SETUP.md) · [For mathematicians](docs/FOR-MATHEMATICIANS.md) · [Open problems](docs/OPEN-TASKS.md), kept apart from results · How to cite: the DOI badge above.
 
-> *"This work is all about changing perspective in a way that is repeatable and consistent and deterministic."* (Brennan Pope, Nov 30, 2026)
+> *This work is about changing perspective in a way that is repeatable, consistent and deterministic.*
 
 ## Contents
 
@@ -60,7 +60,7 @@ The equations and the shapes say the same thing, and the [aggregate page, 0.1.9]
 
 ## The guiding principle: an idea, not a catalog
 
-More than anything, this project tries to stay one idea, a theory, rather than a catalog of facts (Brennan, Nov 30, 2026). A theory is a compression: it stays small while what it explains grows. So each addition has to explain something it wasn't built for, and a fact added only for its own sake stays out of the core. One more rule runs through it: an outcome counts only when it is geometric, with a geometric underpinning we're sure of, which is why every operation carries its picture beside its equation.
+More than anything, this project tries to stay one idea, a theory, rather than a catalog of facts. A theory is a compression: it stays small while what it explains grows. So each addition has to explain something it wasn't built for, and a fact added only for its own sake stays out of the core. One more rule runs through it: an outcome counts only when it is geometric, with a geometric underpinning we're sure of, which is why every operation carries its picture beside its equation.
 
 ## It starts with y = mx + b
 
@@ -210,7 +210,7 @@ Cite all versions with DOI [10.5281/zenodo.24539304](https://doi.org/10.5281/zen
 
 **Brennan Pope** came up with the circle-operation picture and the idea of one standard toolkit, set the questions, chose what to pursue, and reviewed every result. He is the author.
 
-**Built with Claude, Anthropic's AI, as a working partner.** Claude wrote nearly all of the Lean proofs and framework checks and ran the tests. Brennan set the questions, chose what to pursue, and reviewed every result.
+**Built with Claude, Anthropic's AI, as a working partner.** Claude wrote nearly all of the Lean proofs and framework checks and ran the tests, under the author's direction and review.
 
 ### License
 
