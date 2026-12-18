@@ -35,7 +35,16 @@
      is ρ∘ρ = ρ and losing nothing is ρ one-to-one. `fifth_passes_but_not_grouping`, `absr_passes_and_groups_but_loses`:
      each is independent of the rest and of the other. `zero_meets_iff`: together they are one line, the zero record is
      a zero for meetings.
+  H. Round 13 (Dec 18): records are values, read from axiom 1. If a meeting of two cells is axiom 1's combined pick of
+     their collections (sides by 1b, tagged pairs by 1c), its record is again a collection (`combine_groups`,
+     `combine_empty_left`, `combine_empty_right`), its count is a value on the same dial with one zero
+     (`combine_zero_unique`), and moving a cell's zero moves the record's, so section E's rules hold with the placement
+     the value itself (`combine_meets_record_rules`); the brackets part of axiom 7b comes free. Miss kept:
+     `pairs_only_empty_absorbs`, `pairs_only_no_zero`: a record of pairs alone (1c without 1b) has no zero, since the
+     empty cell wipes it out. Choice-free.
 -/
+import FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory
+
 namespace OneJointZero
 
 /-! ## A. One joint zero -/
@@ -438,4 +447,95 @@ theorem absr_passes_and_groups_but_loses :
     (split_groups_iff (· * ·) 1 Int.mul_one Int.mul_assoc absr absr_mult h1).mpr absr_idem, fun h => ?_⟩
   have := h (-1) 1 (by decide)
   exact absr_loses.2.2 this
+
+/-! ## H. Round 13: records are values, read from axiom 1
+
+Read a meeting of two cells as axiom 1's combined pick of their collections: one from the first alone, one from the
+second alone, or one of each with one of k kinds (`CategoryTheory.TheseK`). Then the record is a collection again,
+its count is a value on the same dial, the empty collection is its one zero, and the record groups. What is left
+assumed is that reading itself. -/
+section RecordsFromCombine
+open CategoryTheory CircleOp
+
+variable {κ α β γ : Type}
+
+/-- Regroup a pick from three collections: ((A with B) with C) to (A with (B with C)). A triple carries two kinds,
+which swap places. -/
+def combineGroupTo : TheseK κ (TheseK κ α β) γ → TheseK κ α (TheseK κ β γ)
+  | .this (.this a) => .this a
+  | .this (.that b) => .that (.this b)
+  | .this (.both i a b) => .both i a (.this b)
+  | .that c => .that (.that c)
+  | .both j (.this a) c => .both j a (.that c)
+  | .both j (.that b) c => .that (.both j b c)
+  | .both j (.both i a b) c => .both i a (.both j b c)
+
+/-- Regroup back: (A with (B with C)) to ((A with B) with C). -/
+def combineGroupInv : TheseK κ α (TheseK κ β γ) → TheseK κ (TheseK κ α β) γ
+  | .this a => .this (.this a)
+  | .that (.this b) => .this (.that b)
+  | .that (.that c) => .that c
+  | .that (.both j b c) => .both j (.that b) c
+  | .both i a (.this b) => .this (.both i a b)
+  | .both j a (.that c) => .both j (.this a) c
+  | .both i a (.both j b c) => .both j (.both i a b) c
+
+/-- **Combined picks group, on every dial.** The record of (A with B) then C is the record of A with (B with C), up
+to a one-to-one regrouping of picks: seven corners each side, a triple tagged by two kinds. -/
+theorem combine_groups : Nonempty (Iso (TheseK κ (TheseK κ α β) γ) (TheseK κ α (TheseK κ β γ))) :=
+  ⟨{ to := combineGroupTo
+     inv := combineGroupInv
+     left := by
+       intro t; rcases t with (a | b | ⟨i, a, b⟩) | c | ⟨j, (a | b | ⟨i, a, b⟩), c⟩ <;> rfl
+     right := by
+       intro t; rcases t with a | (b | c | ⟨j, b, c⟩) | ⟨i, a, (b | c | ⟨j, b, c⟩)⟩ <;> rfl }⟩
+
+/-- **The empty collection is a zero on the left**: combining nothing with B gives B back, one to one. -/
+theorem combine_empty_left : Nonempty (Iso (TheseK κ Empty β) β) :=
+  ⟨{ to := fun t => match t with
+       | .this e => nomatch e
+       | .that b => b
+       | .both _ e _ => nomatch e
+     inv := .that
+     left := by intro t; rcases t with e | b | ⟨_, e, _⟩ <;> first | exact nomatch e | rfl
+     right := fun _ => rfl }⟩
+
+/-- **The empty collection is a zero on the right.** -/
+theorem combine_empty_right : Nonempty (Iso (TheseK κ α Empty) α) :=
+  ⟨{ to := fun t => match t with
+       | .this a => a
+       | .that e => nomatch e
+       | .both _ _ e => nomatch e
+     inv := .this
+     left := by intro t; rcases t with a | e | ⟨_, _, e⟩ <;> first | exact nomatch e | rfl
+     right := fun _ => rfl }⟩
+
+/-- **One zero.** On counts, the combined pick's zero is unique: any z with z ◯[k] b = b for every b is 0, because
+z = z ◯[k] 0. -/
+theorem combine_zero_unique {R : Type} [Lean.Grind.CommSemiring R] (k z : R) (h : ∀ b, circK k z b = b) : z = 0 :=
+  (circK_zero k z).symm.trans (h 0)
+
+/-- **The record rules of section E hold for the combined pick**, with the placement the value itself: the zero
+record is the zero, and moving either cell's zero by c moves the record's by c. -/
+theorem combine_meets_record_rules {R : Type} [Lean.Grind.CommSemiring R] (k : R) :
+    circK k 0 0 = 0 ∧ (∀ c a b, circK k (circK k c a) b = circK k c (circK k a b)) ∧
+      ∀ d a b, circK k a (circK k d b) = circK k d (circK k a b) :=
+  ⟨circK_zero k 0, circK_assoc k, fun d a b => by
+    rw [← circK_assoc, circK_comm k a d, circK_assoc]⟩
+
+/-- **Miss kept: pairs alone lose the zero.** A record of tagged pairs only (1c without 1b's side picks) is empty as
+soon as one cell is: the empty cell wipes the record out instead of leaving it alone. -/
+theorem pairs_only_empty_absorbs : Nonempty (Iso (κ × Empty × β) Empty) :=
+  ⟨{ to := fun p => nomatch p.2.1
+     inv := fun e => nomatch e
+     left := fun p => nomatch p.2.1
+     right := fun e => nomatch e }⟩
+
+/-- **Miss kept, on counts**: with pairs alone, k·0·b, the empty cell is not a zero. -/
+theorem pairs_only_no_zero (k : Int) : ¬ ∀ b : Int, k * 0 * b = b := fun h => by
+  have h1 := h 1
+  rw [Int.mul_zero, Int.zero_mul] at h1
+  exact absurd h1 (by decide)
+
+end RecordsFromCombine
 end OneJointZero

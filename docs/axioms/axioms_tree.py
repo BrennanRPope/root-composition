@@ -5,29 +5,27 @@ docs/claims.csv's `depends` column says, so you can read what rests on what by g
 21:20: "you could see which things depended on other things. From just how it goes up. The up the tree."). The
 limits branch off to the side. Only rows with a claim id are drawn, and only links between drawn rows; a row whose
 drawn dependencies are all missing hangs from the root. Rerun after any change to docs/AXIOMS.md's lists or to the
-`depends` column of a row drawn here."""
-import csv, os
+`depends` column of a row drawn here. The lists come from docs/axioms/axioms_lists.py."""
+import os, sys, pathlib
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
+from axioms_lists import read, claims, SHORT
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# Core results with a claim id (docs/AXIOMS.md sections 2 and 3), and the limits (its Limits section), in short words.
-CORE = {
-    'C01': 'identity,\ngrouping', 'C02': 'lift: slopes\nmultiply', 'C03': 'one curved\ndial', 'C04': 'the wall\nabsorbs',
-    'C05': 'y = mx + b', 'C06': 'order gap\nacross dials', 'C88': 'order-free\nslice', 'C96': 'one wall',
-    'C10': 'velocity\naddition', 'C114': 'wall =\nlight speed', 'C122': 'speed\nruler', 'C27': 'no arrow\nalone', 'C28': 'log reads\nback', 'C29': 'log erases\nnothing',
-    'C33': 'the jet', 'C109': 'Fourier', 'C115': 'moves pick the\nnumber system', 'C117': 'set product =\ncross term', 'C118': 'power sets\ncompose', 'C69': 'space stretches\nwith clocks', 'C70': 'price of energy\n= clock rate',
-    'C23': 'levels,\nsignatures', 'C47': 'one complex\ndial = 1 + 3', 'C61': 'Feynman\nweight', 'C82': 'values are\ncomplex',
-    'C98': 'entanglement', 'C108': 'tensor product\n(partly derived)', 'C44': 'spin\nnetworks', 'C60': 'collapse as\nbookkeeping',
-    'C48': 'graphics fluid\n= NS',
-}
-# The headings of docs/AXIOMS.md section 2 (Dec 4, 2026 sort); every other core row is a corollary under one of them.
-HEADINGS = {'C01', 'C02', 'C05', 'C06', 'C115', 'C117', 'C109', 'C10', 'C114', 'C28', 'C29', 'C69', 'C82', 'C47', 'C108'}
-LIMITS = {
-    'C107': 'local k is\nonly units', 'C13': 'no curvature from\na dial by place', 'C67': 'no braids',
-    'C31': 'no rung composes\nunder boosts', 'C20': 'halving by join,\nnot iteration', 'C35': 'a dial that pushes\nback: no arrow', 'C116': 'no grouped home\nfor octonions',
-}
-rows = {r['id']: r for r in csv.DictReader(open(os.path.join(HERE, '..', 'claims.csv'), encoding='utf-8-sig'))}
+# Read from docs/AXIOMS.md (section 2 and the Limits table) by axioms_lists.py, so the tree follows the page.
+headings, cors, limits = read()
+rows = claims()
+CORE = {}
+for h in headings:
+    for i in h['ids']:
+        CORE[i] = SHORT.get(i, h['label'])
+for c in cors:
+    for i in c['ids']:
+        CORE.setdefault(i, c['label'])
+HEADINGS = {i for h in headings for i in h['ids']}
+LIMITS = {l['id']: l['label'] for l in limits}
 drawn = list(CORE) + list(LIMITS)
 deps = {i: [d for d in rows[i]['depends'].split() if d in drawn] for i in drawn}
 depth = {}
@@ -38,21 +36,24 @@ def level(i):
 for i in drawn: level(i)
 
 top = max(depth.values())
+per = lambda group: max(sum(1 for i in group if depth[i] == lv) for lv in range(1, top + 1))
+W = max(10.4, 2.0 * per(CORE))            # width of the core results, enough for the fullest level
+L0, LW = W / 2 + 2.3, max(6.9, 2.3 * per(LIMITS) + 0.4)   # where the limits start, and their width
 pos = {}
 for lv in range(1, top + 1):
     # order each level by where its dependencies sit, so fewer lines cross
     mean = lambda i: sum(pos[d][0] for d in deps[i]) / len(deps[i]) if deps[i] else 0.0
     core = sorted([i for i in CORE if depth[i] == lv], key=lambda i: (mean(i), int(i[1:])))
     for j, i in enumerate(core):
-        pos[i] = (-5.2 + 10.4 * (j + 0.5) / len(core), lv)
+        pos[i] = (-W / 2 + W * (j + 0.5) / len(core), lv)
     side = sorted([i for i in LIMITS if depth[i] == lv], key=lambda i: int(i[1:]))
     for j, i in enumerate(side):
-        pos[i] = (7.7 + 2.45 * j, lv)
+        pos[i] = (L0 + 0.2 + (LW - 0.4) * (j + 0.5) / len(side), lv)
 
-fig, ax = plt.subplots(figsize=(15, 13.5)); ax.axis('off')
-ax.set_xlim(-6.6, 13.6); ax.set_ylim(-0.6, top + 1.2)
-ax.add_patch(plt.Rectangle((6.6, 0.55), 6.9, top + 0.1, fc='#5b6573', alpha=0.07, ec='none'))
-ax.text(10.05, top + 0.85, 'limits: where the theory stops', ha='center', fontsize=12, weight='bold', color='#5b6573')
+fig, ax = plt.subplots(figsize=(15 * (W + LW + 3.5) / 20.2, max(9.0, 1.4 * (top + 1.8)))); ax.axis('off')
+ax.set_xlim(-W / 2 - 1.4, L0 + LW + 0.3); ax.set_ylim(-0.6, top + 1.2)
+ax.add_patch(plt.Rectangle((L0, 0.55), LW, top + 0.1, fc='#5b6573', alpha=0.07, ec='none'))
+ax.text(L0 + LW / 2, top + 0.85, 'limits: where the theory stops', ha='center', fontsize=12, weight='bold', color='#5b6573')
 ax.text(0, top + 0.85, 'core results', ha='center', fontsize=12, weight='bold', color='#1f2a36')
 root = (0, 0)
 for i in drawn:
@@ -64,18 +65,18 @@ for i in drawn:
 for i in drawn:
     x, y = pos[i]
     if i in LIMITS: col, txt = '#5b6573', LIMITS[i]
-    else: col, txt = ('#2a9d6f' if rows[i]['evidence'] == 'proven' else '#3d7cc9'), CORE[i]
+    else: col, txt = ('#2a9d6f' if rows[i]['evidence'] == 'proven' and rows[i]['kind'] != 'position' else '#3d7cc9'), CORE[i]
     head = i in HEADINGS
     ax.text(x, y, f'{txt}\n({i})', ha='center', va='center', fontsize=9.2 if head else 8.2, color='#1f2a36', zorder=3,
             weight='bold' if head else 'normal',
             bbox=dict(boxstyle='round,pad=0.3', fc='#eef7f2' if head and col == '#2a9d6f' else '#eef3fb' if head else 'white',
                       ec=col, lw=3.0 if head else 1.1))
-ax.text(0, 0, 'AXIOMS   a ∘ₖ b = a + b + k·ab   (with local frames that tend to agree, and the flagged patches)',
+ax.text(0, 0, 'AXIOMS   a ∘ₖ b = a + b + k·ab   (with local frames, locality and agreement, and records that meet)',
         ha='center', va='center', fontsize=10.5, color='white', weight='bold', zorder=3,
         bbox=dict(boxstyle='round,pad=0.5', fc='#1f2a36', ec='#1f2a36'))
-ax.text(3.5, -0.5, 'Each box sits one level above the highest result it rests on (claims.csv, depends). Green: proved in Lean.   '
-        'Blue: checked numerically.   Thick, bold: a core result heading; thin: a corollary.   Grey, dashed: limits.', ha='center', fontsize=9.5, color='#44505c')
-ax.text(3.5, top + 1.15, 'What rests on what: the axioms and the core results from the side (Dec 4, 2026)', ha='center',
+ax.text((L0 + LW - W / 2) / 2, -0.5, 'Each box sits one level above the highest result it rests on (claims.csv, depends). Green: proved in Lean.   '
+        'Blue: checked numerically, or a reading not proved.   Thick, bold: a core result heading; thin: a corollary.   Grey, dashed: limits.', ha='center', fontsize=9.5, color='#44505c')
+ax.text((L0 + LW - W / 2) / 2, top + 1.15, 'What rests on what: the axioms and the core results from the side', ha='center',
         fontsize=15, weight='bold', color='#1f2a36')
-plt.savefig(os.path.join(HERE, 'axioms_tree.png'), dpi=100, bbox_inches='tight', facecolor='white')
+save_small(fig, os.path.join(HERE, 'axioms_tree.png'), dpi=100, bbox_inches='tight', facecolor='white')
 print('levels', top, 'drawn', len(drawn))

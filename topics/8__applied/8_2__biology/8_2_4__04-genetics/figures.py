@@ -14,7 +14,7 @@ K=np.linspace(-0.5,1.5,50); ax[1].plot(-2*K,-4+4*K,color=S4)
 for (k,q),lab in (((-2,0),"Haldane"),((0,-4),"Kosambi")):
     ax[1].plot(k,q,"o",ms=9,color=S4,mec="white",mew=2); ax[1].annotate(lab,(k,q),xytext=(10,4),textcoords="offset points",fontsize=10,color=INK)
 ax[1].plot(-1,2,"x",ms=9,color=MUTE,mew=2); ax[1].annotate("off the line: r = ½ is not\nabsorbing (½ ↦ 0.93)",(-1,2),xytext=(10,-6),textcoords="offset points",fontsize=9,color=MUTE)
-ax[1].set_xlabel("dial k"); ax[1].set_ylabel("curvature dial d"); ax[1].set_title("Map-function lens laws lie on 2k + d = −4")
+ax[1].set_xlabel("dial k"); ax[1].set_ylabel("determinant dial d"); ax[1].set_title("Map-function lens laws lie on 2k + d = −4")
 save(fig,"figures/f1_linkage_wall.png")
 # f2 G x E
 fig,ax=plt.subplots(figsize=(7.2,4.2))

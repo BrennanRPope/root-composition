@@ -30,7 +30,10 @@ Most axioms pass. The work left is in four places, ordered by how much each woul
    conjugation breaks (PHYSICS-WITHOUT-TUNING.md, second step). Stating only that would say what is actually assumed.
 4. **Axiom 7a, and the named piece "a meeting is of two", could both be axiom 1 read on meetings.** If a meeting is a
    combined pick of two collections (1b, 1c), its record is a value of the same kind and there are only pairs.
-   Untested.
+   *Tested Dec 18 (round 13, [one joint zero](../../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md), Lean):* read that way, the record
+   groups for every k, the empty cell is its one zero, and 7a's rules hold. "Only pairs" fails if it means a record of
+   pairs alone: then the empty cell wipes the record out, so the side picks (1b) carry the zero. What stays assumed is
+   that a meeting is the combined pick, so 7a would become that one line. No axiom has changed.
 
 ## Each axiom
 
@@ -42,7 +45,7 @@ Most axioms pass. The work left is in four places, ordered by how much each woul
 | 2a points and neighbours | yes | passes | Finiteness comes from 1a. It is also the natural home of locality (see 3 and 6). |
 | 2b own zero | yes | passes | "A turn and a size together" reads like two jobs, but it is one zero, one value; γ = 1 needs them as one frame. |
 | 2c own motion | yes | passes | The relativity principle. Deriving it from 2b would be circular, since the speed ruler (C122) uses 2c. |
-| 7a records are values | yes | could be derived | A meeting's record as a combined pick of the two cells' collections (axiom 1 on meetings) would make it a value of the same kind. Take: a Lean statement that the joint record of two cells is a pick count by 1b and 1c. Untested. |
+| 7a records are values | yes | could be derived | A meeting's record as a combined pick of the two cells' collections (axiom 1 on meetings) would make it a value of the same kind. Take: a Lean statement that the joint record of two cells is a pick count by 1b and 1c. Tested Dec 18: follows once a meeting is read as the combined pick (round 13); that reading stays assumed. |
 | 7b meetings group | **no, two** | split | Brackets on counts come from the operation's grouping (`CircleOp.circK_assoc`); what is left is *a record turns the same way its cells do*. Take: check that the C120 and `OneJointZero` proofs use only that, then reword 7b to it. Untested. |
 | 7c meetings lose nothing | yes | passes | It is local reading's *nothing lost* half; the note saying so (not the rule) still waits on his word. |
 | 3 agreement | **no, three** | split | (a) *An update reads only a point and its neighbours* (locality, also used by axiom 6's proof as "a far reading touches only the far cell"); (b) *it pulls toward them, not away* (a pull, not a push; the push runs away with no cheapest state, so this might come from the energy floor of step 6, untested); (c) *settles to exact agreement*, which C82 reads in and which is better kept as section 5's open question than inside the axiom. |

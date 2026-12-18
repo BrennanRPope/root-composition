@@ -1,8 +1,8 @@
-"""Round 5, pair 1: the height dial s (hypernatural log) with the homothety k on the prime cube.
+"""Round 5, pair 1: the height dial s (hypernatural log) with the trace dial k on the prime cube.
 
 Two ways to bend the logarithm:
   height s:    ln_s(X) = E^(-s)(X - 1), E(x) = e^x - 1   (regular iteration; ln_1 = log, ln_0 = X - 1)
-  homothety k: l_k(X)  = (1 - X^(-k))/k                  (l_0 = log; turns x into the circle op o_(-k))
+  trace dial k: l_k(X)  = (1 - X^(-k))/k                  (l_0 = log; turns x into the circle op o_(-k))
 Both start u - (bend/2)u^2 with bend s and 1 + k, so they are tangent when s = 1 + k.
 
 (A) l_k undoes the prime cube exactly: l_k(Z_k) = (1 - prod_p(1 - k p^-s))/k, a corner sum with

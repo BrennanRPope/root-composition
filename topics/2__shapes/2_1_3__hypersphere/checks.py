@@ -559,7 +559,7 @@ hbar, c, kB = 1.054571817e-34, 2.99792458e8, 1.380649e-23
 Lam = 1.1056e-52
 Rds = math.sqrt(3 / Lam)
 T = hbar * c / (2 * math.pi * kB * Rds)
-check("G3 de Sitter: temperature = 1 / (great-circle length of the 4-sphere); curvature dial d = Λ/3 = 1/R² (k = 0)",
+check("G3 de Sitter: temperature = 1 / (great-circle length of the 4-sphere); determinant dial d = Λ/3 = 1/R² (k = 0)",
       1e-30 < T < 1e-29 and abs(1 / Rds ** 2 - Lam / 3) < 1e-60, f"R = {Rds:.3e} m, T = {T:.2e} K")
 
 print()

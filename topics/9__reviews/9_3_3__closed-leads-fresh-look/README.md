@@ -70,7 +70,7 @@ in `SORT.md`. In short:
   tool changes (rotation curves, the Higgs mass, Danish fire claims), or they are known results restated.
 - **Where a newer tool bears on the piece that failed**, the five reworks below take it up, most fundamental first.
 - **Settled by later pages (10):** the twist is now the holonomy, a reading, not a dial; "the twist forces i" is
-  answered by the curvature dial and the hypersphere (i is the step that stays on the circle); "d collapses into one
+  answered by the determinant dial and the hypersphere (i is the step that stays on the circle); "d collapses into one
   Cayley–Klein label" is answered by the design rule (d is a base dial; the label is a reading); the finite half power
   set by `no_functor_half`; fractal size by the similarity ratio and growth degree; det(I + kA) by corner weights;
   "framework forces gravity" by the order dial and precession; Feigenbaum by R2; thermodynamics by S1; epidemics by R4.
@@ -90,7 +90,7 @@ at 0.
 
 - **Old closure** (`dial-survey/`, `shape-directions/`): rescale x → λx and k → k/λ, so k by itself carries no number,
   only a sign. Tested with ∘ₖ alone.
-- **Fresh look.** With the curvature dial, rescaling sends (k, d) to (k/λ, d/λ²) (F1.1). So the number d/k² survives,
+- **Fresh look.** With the determinant dial, rescaling sends (k, d) to (k/λ, d/λ²) (F1.1). So the number d/k² survives,
   and the height-flow fingerprint reads it: the generator's iterative residue is 1/3 − 4d/(3k²) (F1.2, built from k
   and d as the design rule asks), unchanged by any rescaling (F1.3), and stuck at 1/3 when d = 0 (F1.4).
 - **Already known vs new here.** Iterative residues are Écalle's. The formula was already in `height-flow/` after the design-rule
@@ -167,7 +167,7 @@ to one of our conic laws.
   weights, note that KdV solitons are the m → 1 limit of cnoidal waves, so the soliton corner weights should continue
   to m < 1 as theta-function weights (known KdV theory, not yet tied to our cube). Followed up in [`elliptic-modulus/`](../../1__dials/1_3_2__elliptic-modulus/README.md) (DRAFT).
 - **Naming.** "Edwards parameter" and "Jacobi's modulus m" are the existing names. The literature writes the Edwards
-  parameter as d, which clashes with our curvature dial, so this page writes it out in words. It is not added to the
+  parameter as d, which clashes with our determinant dial, so this page writes it out in words. It is not added to the
   dial list; if it is adopted, the design rule makes it an input.
 
 ### F4. "Tunnelling glues by ∘₋₁ only approximately" (physics)
@@ -201,12 +201,12 @@ value as the ∘₁ power; dots are simulated barriers.
 - **Already known vs new here.** The physics is known: Landauer's resistance R/T (1970); Anderson, Thouless, Abrahams and
   Fisher's ∘₂ rule for the phase-averaged resistance and the additive log (1980); transfer matrices as hyperbolic
   motions; the product formula for Legendre functions on the hyperbolic plane. Ours: reading the three standard
-  averages as three settings of the homothety k on the odds dial, and the composition as a hyperbolic triangle whose
+  averages as three settings of the trace dial k on the odds dial, and the composition as a hyperbolic triangle whose
   angle is the loop phase.
 - **Verdict: opens a lead.** It is exact, it is geometric (a triangle in the hyperbolic plane), and k = 2 is forced by
   the physics, not fitted. It also gives the hypersphere page a hyperbolic twin. Next steps: check whether the full
   spread of t along a chain is a flow on the dial (the known one-dimensional DMPK equation is the natural comparison),
-  and whether the curvature dial d is what sets the geometry of the barrier triangle.
+  and whether the determinant dial d is what sets the geometry of the barrier triangle.
 - **Inputs and readings.** The inputs are each barrier's odds t₁, t₂ (base dials) and the loop phase φ (a setting).
   The pair's odds t and the lengths D are readings.
 - Worked up in [`tunnelling/`](../../3__quantum/3_5_3__tunnelling/README.md) (Nov 26).

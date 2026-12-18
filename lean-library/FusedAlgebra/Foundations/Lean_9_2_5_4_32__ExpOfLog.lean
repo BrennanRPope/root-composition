@@ -190,7 +190,7 @@ theorem add_sub_equal (X Y : Bracket Rat) : add X (sub Y X) ≈ Y :=
       rw [show X.lo n + (Y.lo n - X.lo n) = Y.lo n by grind] at this; exact this, holds_lo Y n⟩
 
 /-- e^(log 1) = 1. -/
-theorem exp_log_one : expOfNumber (log 1 (by decide)) ≈ ofRat (1 : Rat) :=
+theorem exp_log_one : expOfNumber (log (1 : Rat) (by decide)) ≈ ofRat (1 : Rat) :=
   equal_trans (expOfNumber_congr (BracketConstructiveReals.BracketConstructiveReal.exact log_one_equal_zero)) expOfNumber_zero_equal_one
 
 /-! ## The telescope on [1, y] -/

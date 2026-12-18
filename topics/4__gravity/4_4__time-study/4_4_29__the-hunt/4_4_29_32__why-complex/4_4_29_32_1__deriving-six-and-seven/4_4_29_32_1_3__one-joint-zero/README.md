@@ -197,6 +197,51 @@ from the operation and the other rules, or is each independent, with a counterex
    new readings can be traded for one: the joint's zero acts as a zero, which is axiom 2's own zero read on a meeting
    in full rather than in part. That trade is a proposal, not a change; no axiom has changed.
 
+**Round 13 (Dec 18): records are values, read from axiom 1.** Brennan, Dec 18, 12:13 CT, asked which axiom to try
+to derive next: "7a, records are values". The axiom review (docs/axiom-review/README.md, item 4) had guessed that
+7a is axiom 1 read on meetings. The test: read a meeting of two cells as axiom 1's combined pick of their collections,
+and see how much of 7a comes out.
+
+![Three panels: a meeting as a combined pick of 2 and 3 items on dial 2, giving 17; the empty cell leaving B alone with side picks and wiping it out with pairs alone; the seven corners of three cells, the same under either grouping](figures/combine.png)
+
+*Left: cells A (two items) and B (three) meet on dial k = 2. The record lists A's items alone, B's alone (1b), and
+each pair in one of two kinds (1c): 2 + 3 + 2·2·3 = 17 = 2 ∘₂ 3. Middle: the empty cell meets B. With the side picks
+the record is B again (green); with pairs alone it is empty for every B (red). At k = 1 a record of pairs alone does
+have a zero, but it is the one-point cell, not the empty one (grey). Right: three cells give seven corners, a pair
+carrying k kinds and the triple k², whichever two meet first.*
+
+27. **The reading.** A meeting of two cells is axiom 1's combined pick of their collections: one item of the first
+   alone, one of the second alone, or one of each in one of k kinds (`CategoryTheory.TheseK`, the same type that
+   counts the operation on page 7.1.5).
+28. **The record is a value of the same kind.** A combined pick of two collections is itself a collection (1a), and its
+   count is a ∘ₖ b (`SetsFromOperation.allTheseK_length`, page 7.1.5.1), a value on the same dial. So it can meet a
+   third cell, which is what 7a asks.
+29. **One zero, the empty cell** (`combine_empty_left`, `combine_empty_right`, `combine_zero_unique`, in section H of
+   [Lean_4_4_29_32_1_3__OneJointZero.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__OneJointZero.lean)).
+   Combining nothing with B gives B back, one to one, on either side. On counts there is no other zero: any z with
+   z ∘ₖ b = b for every b is 0, since z = z ∘ₖ 0.
+30. **Moving a cell's zero moves the record's** (`combine_groups`, `combine_meets_record_rules`). Regrouping the picks
+   of three cells, ((A with B) with C) to (A with (B with C)), is one to one for every k: seven corners each side, and
+   a triple's two kinds swap places. On counts this is the record rules of section E with the placement the value
+   itself: J(e, e) = e, J(c ∘ a, b) = c ∘ J(a, b), J(a, d ∘ b) = d ∘ J(a, b). So section E's assumed rules hold for
+   this reading, and the brackets part of axiom 7b comes free (the review's item 3 said the same from
+   `CircleOp.circK_assoc`).
+31. **Miss kept: pairs alone lose the zero** (`pairs_only_empty_absorbs`, `pairs_only_no_zero`). A record of the tagged
+   pairs only, 1c without 1b, is empty as soon as one cell is: k·0·b = 0, so the empty cell wipes the record out
+   instead of leaving it alone. The side picks are what make the empty cell the record's zero. The review's
+   proposal said "there are only pairs"; read as a record of pairs only, that reading fails, and this bounds it.
+32. **Miss kept, from round 1: the side-by-side pair** (`pair_two_zeros`, section C). Keeping the two cells as a pair
+   (a, b), rather than one combined collection, keeps two zeros. So 7a needs the meeting to be one combined pick, not a
+   pair of cells.
+33. **What is left assumed.** Everything 7a says follows once a meeting is axiom 1's combined pick. That reading is
+   still a statement about meetings, so this is a reduction, not a full derivation: 7a's three parts (same set, one
+   zero, the zero moves) become one line that uses only axiom 1's own pick. It is close to the old floor of
+   3.3.3.3.1, "built by the operation itself", but narrower: it names which build (the combined pick) and shows why
+   the side picks matter. Two things it doesn't reach yet. Cells in the physics hold complex values, not counts of
+   collections, and a record of two two-part cells has four parts, so "the same set" there means values at every
+   size, read through the number system (0.4.4.1), not one fixed set. And 7b's other job (a record turns the way its
+   cells do) and 7c are not touched.
+
 ## What it means
 
 Axiom 7's floor ("built by the operation itself") can be swapped for things already near the axioms: axiom 1's one
@@ -204,6 +249,10 @@ operation acting on every record, axiom 2's own zero applied to a meeting's reco
 operation's grouping applied to meetings, and a meeting keeping information (the theme of the whole project). Together
 they give the joint as the operation, and the four-product record as the one every other adding record can be read from (not one that keeps the pair: flipping both cells gives the same record). Axiom 7 stays
 flagged; no axiom has changed.
+
+Round 13 (Dec 18) reads 7a itself from axiom 1: if a meeting is axiom 1's combined pick of the cells' collections,
+the record is a value of the same kind with the empty cell as its one zero, and it groups. A record of pairs alone
+fails (its zero is gone), so the side picks carry 7a's zero. The reading that a meeting is that pick is what remains.
 
 Round 5 bounds that swap. The two readings are independent of the rest and of each other, so neither can be dropped
 as it stands; but together they are the single line J(a, e) = a, the meeting's zero acting as a zero, which is closer
@@ -231,6 +280,10 @@ to axiom 2 than either reading alone.
   holds on any set whose operation groups and has a right zero. That z⁵/|z|⁴ keeps information is checked on 1089
   Gaussian fractions and argued from the roots of unity in Q(i), not in Lean; "passes sync" means only that it fixes i.
 
+- Round 13: finite collections (lists or finite types) and counts in any commutative semiring for the count theorems.
+  The reading: a meeting of two cells is axiom 1's combined pick of their collections. Complex-valued cells and
+  records with more parts are not covered by this round. Choice-free.
+
 ## Known vs new
 
 - Known: a bilinear map out of two one-dimensional spaces is a·b times a fixed vector, and the tensor product is the
@@ -254,11 +307,16 @@ to axiom 2 than either reading alone.
   the one-zero rules into ρ(a)·ρ(b), the two independence witnesses for axiom 7's readings (the fifth power chosen to
   fix i), and `zero_meets_iff`, trading the two readings for the meeting's zero acting as a zero.
 
+- Known for round 13: A + B + K×A×B is a symmetric monoidal product on finite sets with the empty set as unit (for
+  k = 1 it is the coproduct-plus-product, `These` in Haskell); the product A×B alone has the one-point set as unit
+  and the empty set as zero (absorbing). Ours (reframing): reading axiom 7a as this monoidal structure applied to
+  meetings, with the tagged associator for every k, and the pairs-only record as the named miss.
+
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
 Figures: [figure.py](figure.py), [figure_grouping.py](figure_grouping.py), [figure_records.py](figure_records.py),
-[figure_many.py](figure_many.py), [figure_readings.py](figure_readings.py). Lean:
+[figure_many.py](figure_many.py), [figure_readings.py](figure_readings.py), [figure_combine.py](figure_combine.py). Lean:
 [Lean_4_4_29_32_1_3__OneJointZero.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__OneJointZero.lean),
 [Lean_4_4_29_32_1_3__ManyCells.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__ManyCells.lean).
 

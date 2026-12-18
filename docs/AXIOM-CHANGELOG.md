@@ -15,6 +15,27 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-18 · added: the undo as core result 2.12
+
+- **What changed:** new core result 2.12, "The undo: the operation run backwards" (C145). An element that carries an
+  undo has exactly one, on both sides; removing a known part is deterministic on every dial (the difference
+  a ⊖ₖ b = a ∘ₖ b⁻); the wall has none; on whole numbers only 0 has an undo, yet the known-part answer
+  (a − b)/(1 + k·b) is unique when it exists. No axiom changed, and nothing is renumbered.
+- **Why:** Brennan, Dec 18, 2026, 17:52 UTC, in the main chat: "Make it a core result", to "Should I add the undo
+  to the core results in the axioms page?". He had the undo in his first version of the theory and "had trouble
+  figuring out the best way to do it" (Dec 18 call). Framed as built from ∘ₖ and its zero alone, so the theory is
+  still one operation.
+- **What it fixed:** the undo was written at least eight ways across the repo (the dial-1 circle inverse and
+  subtraction with Lean's 1/0 = 0, a field on page 0.1.1, the grown helix's and motion's undos, the move
+  `shrink_undo`, the whole-number undo of sets). It is now one result for every dial and number system, carried as a
+  field, in core Lean, free of choice and of real numbers, with the dial-1 forms as its k = 1 case.
+- **What it broke or put at risk:** none known yet. The older copies are grouped in the proof index, not deleted
+  (deletes wait for Brennan's yes). Splitting a value with no part known still needs a choice everywhere except whole
+  numbers on dials 0 to 2; that bound is kept, not fixed.
+- **Pages and claims affected:** docs/AXIOMS.md (section 2's story note, new 2.12, the "what holds them up" table),
+  C145 in docs/claims.csv, page 0.1.8.
+- **Commit:** this push (the commit that adds this entry).
+
 ### 2026-12-18 · moved: axiom 6 to the core results (2.11)
 
 - **What changed:** axiom 6, "a pull is a meeting", is no longer an axiom. It becomes core result 2.11, "A pull is a

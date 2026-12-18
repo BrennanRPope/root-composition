@@ -30,16 +30,24 @@ open Moves.Limits.CurveBoxes Moves.Limits.Gamma
 
 /-! ## Squares of nearby numbers -/
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
 /-- (X + t)² = X² + t·(2X + t). -/
-theorem sq_add_ofRat (X : Bracket Rat) (t : Rat) :
+theorem sq_add_ofRat (X : Bracket α) (t : α) :
     mul (add X (ofRat t)) (add X (ofRat t)) ≈ add (mul X X) (mul (ofRat t) (add (add X X) (ofRat t))) := by
   bracket_ring
+
+end Generic
+
 
 /-- t·(2X + t) ≤ t·(2M + t) when 0 ≤ t and X ≤ M. -/
 theorem sq_gap_le {X : Bracket Rat} {t M : Rat} (ht : 0 ≤ t) (hX : X ≤ ofRat M) :
     mul (ofRat t) (add (add X X) (ofRat t)) ≤ ofRat (t * (2 * M + t)) := by
   have h : add (add X X) (ofRat t) ≤ ofRat (2 * M + t) := fun n => by
-    have := hX n; simp only [add, ofRat] at this ⊢; grind
+    have := hX n; simp only [add, ofRat] at this ⊢; constructive_linarith
   exact le_trans (mul_le_mul_left_of_nonneg (zero_le_ofRat ht) h) (mul_ofRat _ _).1
 
 /-- (X + t)² ≤ X² + t·(2M + t) for 0 ≤ X ≤ M and 0 ≤ t. -/
@@ -54,26 +62,33 @@ theorem bound_nonneg_of_between {A : OutwardAreas} {M : Rat} (h0 : ∀ j, ofRat 
     (hM : ∀ j, A.area j ≤ ofRat M) : 0 ≤ M :=
   le_of_ofRat_between (h0 0) (hM 0)
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
 /-- A tail t small enough keeps t·(2M + t) under any ε > 0. -/
-theorem small_square_tail (M ε : Rat) (m0 : 0 ≤ M) (hε : 0 < ε) :
-    ∃ δ : Rat, 0 < δ ∧ ∀ t : Rat, 0 ≤ t → t ≤ δ → t * (2 * M + t) ≤ ε := by
-  have c0 : (0 : Rat) < 2 * M + 1 + ε := by grind
+theorem small_square_tail (M ε : α) (m0 : 0 ≤ M) (hε : 0 < ε) :
+    ∃ δ : α, 0 < δ ∧ ∀ t : α, 0 ≤ t → t ≤ δ → t * (2 * M + t) ≤ ε := by
+  have c0 : (0 : α) < 2 * M + 1 + ε := by constructive_linarith
   refine ⟨ε / (2 * M + 1 + ε), ?_, fun t t0 ht => ?_⟩
-  · rw [Rat.div_def]; exact Rat.mul_pos hε (Rat.inv_pos.mpr c0)
-  · have hd : ε / (2 * M + 1 + ε) * (2 * M + 1 + ε) = ε := Rat.div_mul_cancel (by grind)
+  · rw [OrderedFieldFacts.div_def]; exact OrderedFieldFacts.mul_pos hε (OrderedFieldFacts.inv_pos.mpr c0)
+  · have hd : ε / (2 * M + 1 + ε) * (2 * M + 1 + ε) = ε := OrderedFieldFacts.div_mul_cancel (by constructive_linarith)
     have hsplit : ε / (2 * M + 1 + ε) * (2 * M + 1 + ε)
-        = ε / (2 * M + 1 + ε) * (2 * M + 1) + ε / (2 * M + 1 + ε) * ε := Rat.mul_add _ _ _
-    have dpos : 0 ≤ ε / (2 * M + 1 + ε) := Rat.le_trans t0 ht
-    have de : 0 ≤ ε / (2 * M + 1 + ε) * ε := Rat.mul_nonneg dpos (Rat.le_of_lt hε)
+        = ε / (2 * M + 1 + ε) * (2 * M + 1) + ε / (2 * M + 1 + ε) * ε := OrderedFieldFacts.mul_add _ _ _
+    have dpos : 0 ≤ ε / (2 * M + 1 + ε) := OrderedFieldFacts.le_trans t0 ht
+    have de : 0 ≤ ε / (2 * M + 1 + ε) * ε := OrderedFieldFacts.mul_nonneg dpos (OrderedFieldFacts.le_of_lt hε)
     have d1 : ε / (2 * M + 1 + ε) ≤ 1 := by
-      rcases (Rat.le_total : ε / (2 * M + 1 + ε) ≤ 1 ∨ 1 ≤ ε / (2 * M + 1 + ε)) with h | h
+      rcases (OrderedFieldFacts.le_total : ε / (2 * M + 1 + ε) ≤ 1 ∨ 1 ≤ ε / (2 * M + 1 + ε)) with h | h
       · exact h
-      · have := Rat.mul_le_mul_of_nonneg_right h (Rat.le_of_lt c0)
-        grind
-    have e1 : t * (2 * M + t) ≤ t * (2 * M + 1) := Rat.mul_le_mul_of_nonneg_left (by grind) t0
+      · have := OrderedFieldFacts.mul_le_mul_of_nonneg_right h (OrderedFieldFacts.le_of_lt c0)
+        constructive_linarith
+    have e1 : t * (2 * M + t) ≤ t * (2 * M + 1) := OrderedFieldFacts.mul_le_mul_of_nonneg_left (by constructive_linarith) t0
     have e2 : t * (2 * M + 1) ≤ ε / (2 * M + 1 + ε) * (2 * M + 1) :=
-      Rat.mul_le_mul_of_nonneg_right ht (by grind)
-    grind
+      OrderedFieldFacts.mul_le_mul_of_nonneg_right ht (by constructive_linarith)
+    constructive_linarith
+
+end Generic
 
 /-- **The squares of outward areas**: when every area out to an end sits between 0 and M, their squares are outward
     areas too, with the tail t grown to t·(2M + t) (the gap between two squares, (X + t)² − X² ≤ t·(2M + t)). -/
@@ -84,7 +99,7 @@ def _root_.Moves.Limits.ToInfinity.OutwardAreas.squares (A : OutwardAreas) (M : 
   tail_nonneg j := by
     have t0 := A.tail_nonneg j
     have m0 := bound_nonneg_of_between h0 hM
-    exact Rat.mul_nonneg t0 (by grind)
+    exact OrderedFieldFacts.mul_nonneg t0 (by constructive_linarith)
   tail_small ε hε := by
     obtain ⟨δ, hδ, hsq⟩ := small_square_tail M ε (bound_nonneg_of_between h0 hM) hε
     obtain ⟨j, hj⟩ := A.tail_small δ hδ
@@ -93,8 +108,13 @@ def _root_.Moves.Limits.ToInfinity.OutwardAreas.squares (A : OutwardAreas) (M : 
     ⟨sq_le_of_le_add (h0 j) (A.tail_nonneg j) (hM m) (A.settle j m hjm).1,
       sq_le_of_le_add (h0 m) (A.tail_nonneg j) (hM j) (A.settle j m hjm).2⟩
 
-theorem toInfinity_between {A : OutwardAreas} {M : Rat} (h0 : ∀ j, ofRat (0 : Rat) ≤ A.area j)
-    (hM : ∀ j, A.area j ≤ ofRat M) : ofRat (0 : Rat) ≤ A.toInfinity ∧ A.toInfinity ≤ ofRat M := by
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
+theorem toInfinity_between {A : OutwardAreas α} {M : α} (h0 : ∀ j, ofRat (0 : α) ≤ A.area j)
+    (hM : ∀ j, A.area j ≤ ofRat M) : ofRat (0 : α) ≤ A.toInfinity ∧ A.toInfinity ≤ ofRat M := by
   constructor
   · exact le_of_le_add_small fun ε hε => by
       obtain ⟨j, hj⟩ := A.tail_small ε hε
@@ -102,7 +122,9 @@ theorem toInfinity_between {A : OutwardAreas} {M : Rat} (h0 : ∀ j, ofRat (0 : 
   · exact le_of_le_add_small fun ε hε => by
       obtain ⟨j, hj⟩ := A.tail_small ε hε
       refine le_trans (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).2 (le_trans (add_le_add (hM j) (ofRat_le_ofRat hj)) ?_)
-      intro n; show M + ε ≤ M + ε; exact Rat.le_refl
+      intro n; show M + ε ≤ M + ε; exact OrderedFieldFacts.le_refl
+
+end Generic
 
 /-- **yield limit of squares equal square of limit** (candidate move, query level; split out of yield square of area
     to infinity equal by shrinking bound, Dec 14, 2026, so each move does one job: Brennan's single responsibility,
@@ -126,12 +148,12 @@ theorem yield_limit_of_squares_equal_square_of_limit (A : OutwardAreas) (M : Rat
   have T := toInfinity_between h0 hM
   refine yield_area_to_infinity_equal_by_shrinking_bound (A.squares M h0 hM) (mul A.toInfinity A.toInfinity)
     (fun j => A.tail j * (2 * M + A.tail j)) (fun ε hε => ?_) (fun j => ?_)
-  · obtain ⟨j, hj⟩ := (A.squares M h0 hM).tail_small (ε / 2) (by grind)
+  · obtain ⟨j, hj⟩ := (A.squares M h0 hM).tail_small (ε / 2) (by constructive_linarith)
     refine ⟨j, ?_⟩
     show A.tail j * (2 * M + A.tail j) + A.tail j * (2 * M + A.tail j) ≤ ε
     have hj' : A.tail j * (2 * M + A.tail j) ≤ ε / 2 := hj
-    have e : ε / 2 + ε / 2 = ε := by grind
-    grind
+    have e : ε / 2 + ε / 2 = ε := by constructive_linarith
+    constructive_linarith
   · exact ⟨sq_le_of_le_add (h0 j) (A.tail_nonneg j) T.2 (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).1,
       sq_le_of_le_add T.1 (A.tail_nonneg j) (hM j) (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).2⟩
 
@@ -161,7 +183,7 @@ theorem yield_square_of_area_to_infinity_equal_by_shrinking_bound (A : OutwardAr
     (yield_area_to_infinity_equal_by_shrinking_bound (A.squares M h0 hM) Y b
       (fun ε hε => by
         obtain ⟨j, hj⟩ := hsmall ε hε
-        exact ⟨j, by show A.tail j * (2 * M + A.tail j) + b j ≤ ε; grind⟩)
+        exact ⟨j, by show A.tail j * (2 * M + A.tail j) + b j ≤ ε; constructive_linarith⟩)
       (fun j => ⟨(hY j).2, (hY j).1⟩))
 
 /-! ## The bell out to each end is Γ(1/2)'s area -/
@@ -171,8 +193,8 @@ theorem fracArea_equal_bellArea (j : Nat) : fracArea 0 1 j ≈ bellArea (1 + (j 
   yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heights _ (natEnd_nonneg j) _ fun t ht => by
     show mul (ofRat (1 : Rat)) (exp (-(t * t))) ≈ (fracCurve 0 1 _ _).value t ht
     refine equal_trans ?_ (equal_symm (fracCurve_value 0 1 _ _ t ht))
-    rw [show t ^ (1 + 1) = t * t by rw [Rat.pow_succ, Rat.pow_succ, Rat.pow_zero, Rat.one_mul],
-      show t ^ 0 = 1 from Rat.pow_zero t]
+    rw [show t ^ (1 + 1) = t * t by rw [OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_zero, OrderedFieldFacts.one_mul],
+      show t ^ 0 = 1 from OrderedFieldFacts.pow_zero t]
     exact equal_trans (one_mul_equal _) (equal_symm (scale_one_equal _))
 
 theorem bell_outward_nonneg (j : Nat) : ofRat (0 : Rat) ≤ (fracOutward 0 1).area j :=
@@ -188,7 +210,7 @@ theorem bellTop_nonneg : 0 ≤ bellTop := le_of_ofRat_between (bell_outward_nonn
 
 theorem bell_tail_eq (j : Nat) : (fracOutward 0 1).tail j = 4 * (1 + (j : Rat))⁻¹ := by
   show 2 * overOnePlus (gammaConst 0) j = _
-  simp only [overOnePlus, gammaConst]; grind
+  simp only [overOnePlus, gammaConst]; constructive_linarith
 
 /-! ## The error past each end shrinks like 1/(1 + j) -/
 
@@ -203,9 +225,17 @@ theorem quarter_exp_pi_le (R : Rat) :
   refine scale_le_ofRat (by decide +kernel) (le_trans (bracket_mul_le_mul_of_nonneg e.1 pi_nonneg e.2 pi_le_four) ?_)
   exact (mul_ofRat _ _).1
 
-theorem split_quarter (E P : Bracket Rat) :
-    mul (ofRat (1 / 4 : Rat)) P ≈ add (mul (ofRat (1 / 4 : Rat)) (mul (sub (ofRat (1 : Rat)) E) P)) (mul (ofRat (1 / 4 : Rat)) (mul E P)) := by
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
+theorem split_quarter (E P : Bracket α) :
+    mul (ofRat (1 / 4 : α)) P ≈ add (mul (ofRat (1 / 4 : α)) (mul (sub (ofRat (1 : α)) E) P)) (mul (ofRat (1 / 4 : α)) (mul E P)) := by
   bracket_ring
+
+end Generic
+
 
 /-- π/4 ≤ A(1 + j)² + 2/(1 + j), and A(1 + j)² ≤ π/4. -/
 theorem bell_square_near_quarter_pi (j : Nat) :
@@ -215,11 +245,11 @@ theorem bell_square_near_quarter_pi (j : Nat) :
   have st := bell_area_square_between (1 + (j : Rat)) (natEnd_nonneg j)
   have eq := mul_congr (fracArea_equal_bellArea j) (fracArea_equal_bellArea j)
   have small : 1 / 4 * (2 * (1 + (1 + (j : Rat)) * (1 + (j : Rat)))⁻¹ * 4) ≤ 2 * (1 + (j : Rat))⁻¹ := by
-    have := ToInfinity.inv_le_inv_of_le (show (0 : Rat) < 1 + (j : Rat) by grind)
-      (show 1 + (j : Rat) ≤ 1 + (1 + (j : Rat)) * (1 + (j : Rat)) by have := Rat.mul_nonneg hj hj; grind)
-    grind
+    have := ToInfinity.inv_le_inv_of_le (show (0 : Rat) < 1 + (j : Rat) by constructive_linarith)
+      (show 1 + (j : Rat) ≤ 1 + (1 + (j : Rat)) * (1 + (j : Rat)) by have := OrderedFieldFacts.mul_nonneg hj hj; constructive_linarith)
+    constructive_linarith
   have two0 : (0 : Rat) ≤ 2 * (1 + (j : Rat))⁻¹ := by
-    have := inv_pos_rat (show (0 : Rat) < 1 + (j : Rat) by grind); grind
+    have := inv_pos_rat (show (0 : Rat) < 1 + (j : Rat) by constructive_linarith); constructive_linarith
   constructor
   · -- π/4 = π/4·(1 − e^(−R²)) + π/4·e^(−R²)
     have sp : scale (1 / 4) pi ≈ add (scale (1 / 4) (mul (sub (ofRat (1 : Rat)) (exp (-((1 + (j : Rat)) * (1 + (j : Rat)))))) pi))
@@ -240,8 +270,8 @@ theorem bell_area_to_infinity_squared_equal_quarter_pi :
   obtain ⟨j, hj⟩ := overOnePlus_small (1 + 2 * (2 * bellTop + 4)) ε hε
   refine ⟨j, ?_⟩
   have hjn := Rat.natCast_nonneg (a := j)
-  have ip := inv_pos_rat (show (0 : Rat) < 1 + (j : Rat) by grind)
-  have i1 := ToInfinity.inv_le_inv_of_le (show (0 : Rat) < 1 by decide) (show (1 : Rat) ≤ 1 + (j : Rat) by grind)
+  have ip := inv_pos_rat (show (0 : Rat) < 1 + (j : Rat) by constructive_linarith)
+  have i1 := ToInfinity.inv_le_inv_of_le (show (0 : Rat) < 1 by decide) (show (1 : Rat) ≤ 1 + (j : Rat) by constructive_linarith)
   rw [show (1 : Rat)⁻¹ = 1 by decide +kernel] at i1
   rw [bell_tail_eq]
   have bt := bellTop_nonneg
@@ -250,9 +280,9 @@ theorem bell_area_to_infinity_squared_equal_quarter_pi :
   generalize (1 + (j : Rat))⁻¹ = x at ip i1 hj ⊢
   generalize bellTop = B at bt hj ⊢
   have key : 4 * x * (2 * B + 4 * x) ≤ 4 * x * (2 * B + 4) :=
-    mul_le_mul_of_nonneg (by grind) Rat.le_refl (by grind) (by grind)
-  have id : 2 * x + 4 * x * (2 * B + 4) = 2 * ((1 + 2 * (2 * B + 4)) * x) := by grind
-  grind
+    mul_le_mul_of_nonneg (by constructive_linarith) OrderedFieldFacts.le_refl (by constructive_linarith) (by constructive_linarith)
+  have id : 2 * x + 4 * x * (2 * B + 4) = 2 * ((1 + 2 * (2 * B + 4)) * x) := by constructive_linarith
+  constructive_linarith
 
 /-- **Γ(1/2)² = π**: Γ(1/2) = 2 · ∫₀^∞ e^(−u²) du (page 9.2.5.4.21, t = u²), and that area squared is π/4. -/
 theorem gamma_half_squared_equal_pi : mul (gammaAtFraction 0 1) (gammaAtFraction 0 1) ≈ pi := by

@@ -1,6 +1,6 @@
 # The repetition dial (FHA 1.0 checklist, item 1) — Nov 25, 2026
 
-**Tree [1.2.3-S](../../../docs/TREE.md)** · solid · 1 Dials › 1.2 Homothety dial k
+**Tree [1.2.3-S](../../../docs/TREE.md)** · solid · 1 Dials › 1.2 Trace dial k
 
 > **Names:** some words or symbols on this page (mult-add, rung, Tsallis q) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 

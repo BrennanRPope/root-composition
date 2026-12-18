@@ -72,7 +72,7 @@ save(fig, "fig1-i-and-pi-on-the-sphere.png")
 fig, ax = plt.subplots(figsize=(13, 4.6))
 ax.axis("off")
 rows = [("", "k route (Nov 25 page)", "Sphere route (this page)", "Verdict"),
-        ("i", "chain ∘ₖ steps at homothety k; size is\n1 + Re(k)·ε; keeping size forces Re k = 0",
+        ("i", "chain ∘ₖ steps at trace dial k; size is\n1 + Re(k)·ε; keeping size forces Re k = 0",
          "the sphere is the set of size-1 lifts;\nits tangent at 1 is i, and i² = −1", "same fact, one line shorter"),
         ("π", "the k = i flow first lands on the\nwall's mirror point at x = π",
          "distance from 1 to the opposite\npoint −1, in every dimension", "same fact, shorter"),
@@ -234,7 +234,7 @@ d = np.linspace(-1, 1, 5)
 axs[3].plot(d, d, color=OURS, label="excess / area = curvature")
 axs[3].plot([0.25, -1], [0.33013 / (4 * 0.33080), -0.39874 / 0.39872], "o", color=KNOWN, label="measured triangles")
 axs[3].legend(fontsize=9)
-axs[3].set_xlabel("curvature = 1/R²  (the curvature dial d, at k = 0)"); axs[3].set_ylabel("(angle sum − π) ÷ area")
+axs[3].set_xlabel("curvature = 1/R²  (the determinant dial d, at k = 0)"); axs[3].set_ylabel("(angle sum − π) ÷ area")
 axs[3].set_title("one line: angle excess = curvature × area\n(dots: sphere R = 2 and hyperbolic, P1, P2)")
 fig.suptitle("Figure 8. Curvature is the sphere's 1/radius² (d at k = 0). Flat is R = ∞; hyperbolic is an imaginary radius (Lambert 1766)", y=1.04)
 save(fig, "fig8-curvature-is-one-over-radius-squared.png")

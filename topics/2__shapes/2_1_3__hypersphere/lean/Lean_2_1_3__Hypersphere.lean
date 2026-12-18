@@ -38,7 +38,7 @@
        The 4v² is v² (special relativity) + 3v² (gravity pulls on energy): ../2_1_3_1__orbits/twov/checks_twov.py.
     9. Gravity's 6 through the double copy (ours, on known parts; ../2_1_3_1__orbits/dcopy/checks_dcopy.py): the Kerr–Schild
        probe shell has (k·p)² = E² + 2E·p + p²; the pieces add 0, 4 and 2, so 6 = 2 + 2² and 1 + 3 = 2².
-       (There k is the light-like Kerr–Schild direction, not the homothety.)
+       (There k is the light-like Kerr–Schild direction, not the trace dial.)
 -/
 import FusedAlgebra.Lean_0_1__Base
 

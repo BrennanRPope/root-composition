@@ -6,7 +6,7 @@ BLUE='#2f6fb3'; ORANGE='#e08a2e'; GREY='#9aa0a6'
 
 # Fig 1: coverage grid
 names=['1. Affine Composition Theory','2. Conic Composition Theory','3. Affine Sphere Composition Theory','4. Unit Ball Composition Theory','(now) Affine Composition Theory']
-parts=['core law\n∘ₖ','homothety\nk','curvature\ndial d','conics &\nwalls','round→pointy\nℓp shapes','simplex','cubic\nform C','affine\nsphere','rungs','order\n(on a dial)']
+parts=['core law\n∘ₖ','trace\ndial k','determinant\ndial d','conics &\nwalls','round→pointy\nℓp shapes','simplex','cubic\nform C','affine\nsphere','rungs','order\n(on a dial)']
 # 2 full, 1 partial, 0 none
 M=np.array([
  [2,2,2,2,1,1,2,2,1,2],

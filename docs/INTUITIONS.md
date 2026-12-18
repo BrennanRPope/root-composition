@@ -9,6 +9,67 @@ them, what led to it as far as we can tell, what we tried, and how it came out, 
 the idea was already in print, so that nobody reads a match with the literature as a discovery. Context marked
 *(guess)* is our reconstruction, not something he said. Newest first; add an entry whenever a hunch steers the work.
 
+## Dec 18, 2026
+
+### Beneath addition and subtraction: the dials pick how a value can be taken apart
+
+- *His words (Dec 18, 2026):* "Remember that at certain dial values, order and grouping are choices"; "I think we
+  could have a version of the operations at each level, for both composition and decomposition"; "the grid would fall
+  out of it, simplified for the level you are working at"; then "This is really fundamental stuff we are dealing with
+  here, perhaps even more fundamental that addition and subtraction itself" and "that is where I think this work
+  really sits".
+- *Context:* his old "structural log", a record of how a value was built that "stays with you", which he found "very
+  limited how you can decompose"; the aggregate work had just shown that what a composed value remembers depends on
+  whether the operation commutes and groups at the dial values in use *(guess: the decomposition trouble from his
+  first version of the undo, a couple of decades ago)*.
+- *Tried:* one compose (evaluate a tree) and one decompose (fill the cut branch with the identity), defined once on
+  trees; the list level (order kept, grouping forgotten) and the bag level (both forgotten) proved as what they become
+  when the operation groups and when it also commutes ([0.1.9](../topics/0__trunk/0_1_9__aggregate/README.md),
+  `CompositionTree.eval_eq_foldr_leaves`, `eval_eq_of_perm_leaves`, `eval_fill_of_comm`).
+- *How it came out:* the levels fall out as he said, and his structural log is exactly the tree rung, the one that is
+  needed where grouping fails. Addition and subtraction sit at the bottom rung, dial k = 0, where both order and
+  grouping are free. That the work sits beneath them is his hunch, not a claim: what is shown is that one definition
+  covers every rung and the rung is set by the dials. The list rung is proved in general but only checked, not
+  proved, for an actual number system where order matters.
+- *Known:* free magma, free monoid and free commutative monoid, and quotienting one into the next, are standard
+  algebra; using the dials to pick the rung, with compose and decompose defined once at the top, is a reframing.
+
+### An aggregate built on the operation, the grain of each dial, and s and p as WHERE and HAVING
+
+- *His words (Dec 18, 2026):* "There may be an aggregate operation that relies on the weighted circle operation",
+  "Explore the aggregate", "We do need to understand the grain of each dial", "It's still technically built on one
+  operation"; then on s and p: "s and p being merged into one exponent dial seems like a big deal" and "Something like
+  a similar condition in a where and a having clause in sql".
+- *Context:* naming the dials after keeping them "as part of the same bounded context"; the grain is the
+  data-warehouse word for what one row stands for *(guess: from his years of database work)*.
+- *Tried:* a grain table for every dial, and the operation folded over a list on both dials
+  ([0.1.9](../topics/0__trunk/0_1_9__aggregate/README.md)).
+- *How it came out:* the aggregate already existed on dial k (`chain`, copied under several names). On both dials it
+  works by carrying a pair and dividing once at the end, like SQL's AVG; on d = 0 no division is needed. The
+  aggregate carries no dial of its own: k, d, s and p are settings of the law, t and r are columns, q is a swapped
+  pair, D is a result. His WHERE and HAVING picture held up: s and p are one definition used at two grains (along an
+  axis, across the axes); with the same height at both grains the rollup collapses, with different heights both
+  numbers are needed. One reading, that s counts repetitions, was a miss.
+- *Known:* the quadratic algebra, homogeneous coordinates and the distributive/algebraic split of aggregates are
+  known; the grain table and the two-grain reading of s and p are a reframing.
+
+### The undo, and decomposing without choices
+
+- *His words (Dec 18, 2026, on a call):* "I had the undo in my theory originally when I was first looking at this a
+  couple decades ago. And I had trouble figuring out the best way to do it." "I was able to compose things ...
+  deterministically, but whenever I went to go decompose them, then I had to choose different ways to do it. Or else
+  it wasn't really interoperable." And: "whenever you have vector you have like the dot product and this other kinds
+  of products and you could have um divisions and other types of division to with the same structure."
+- *Context:* asked whether the core operation was too sparse ("there might be a little bit more to the core"), with
+  the reverse circle operation as the first thing to add.
+- *Tried:* four ways to define the undo; the undo carried as a field won, built choice-free for every dial and
+  number system ([0.1.8](../topics/0__trunk/0_1_8__undo/README.md)).
+- *How it came out:* his old trouble splits cleanly. Removing a known part is always one answer, also on whole
+  numbers. Splitting with no part known leaves exactly one free choice (one part); a canonical rule removes it only
+  on whole numbers on dials 0 to 2, and elsewhere recording the parts is the deterministic fix. His vector picture
+  fits: the operation is like a product you can divide by a known factor, except at the wall.
+- *Known:* the quasi-inverse and invertible elements are known math; the packaging is a reframing.
+
 ## Dec 16, 2026
 
 ### Patterns among unlike things ("metaphorical analysis")
