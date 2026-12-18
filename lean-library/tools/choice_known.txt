@@ -4655,7 +4655,6 @@ Moves.ProofGolf.Young.prod_replicate
 Moves.ProofGolf.Young.sum_app
 Moves.ProofGolf.Young.sum_replicate
 Moves.ProofGolf.Young.young
-Moves.ProofGolf.yield_zero_crossing_witness
 Moves.Reflect.collapseM
 Moves.Reflect.collapseM_sound
 Moves.Reflect.regroupM

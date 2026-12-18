@@ -503,7 +503,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf,Moves.ProofGolf.link_stretch_dv
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf,Moves.ProofGolf.not_dvd_of_dvd_succ,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf,Moves.ProofGolf.yield_minimum_witness,,,,
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf,Moves.ProofGolf.yield_prime_factor,yes,,,
-FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf,Moves.ProofGolf.yield_zero_crossing_witness,yes,yes,yes,
+FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf,Moves.ProofGolf.yield_zero_crossing_witness,,,,
 FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber,Moves.Limits.CosOfNumber.cosOfNumber_add_equal,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber,Moves.Limits.CosOfNumber.cosOfNumber_congr,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber,Moves.Limits.CosOfNumber.cosOfNumber_holds,yes,yes,yes,

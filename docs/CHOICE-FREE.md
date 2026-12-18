@@ -261,8 +261,12 @@ their checked versions are in the library.
   and x² on [0, 1] likewise, so the move examples still use them on `Rat` until page 9.2.5.4.15 (batch A) moves.
   Core `Rat` facts kept for now because batch pages use them: `le_ceil_toNat` (pages 11, 33, 35) and the `Rat` cached
   values of e.
-- **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3) and `yield_zero_crossing_witness` stated on
-  them; the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
+- **The zero crossing, for any order** (Dec 18, 2026; 6303 → 6302). `yield_zero_crossing_witness` was stated on core
+  `Rat`; it now holds for any linear order with a zero and decidable ≤ and <, so it applies to our fractions and to
+  `Rat` alike, and is free of choice. On the way, the pure order facts of `OrderedFieldFacts` (≤ reflexive and
+  transitive, < from not ≥, and the rest that need no arithmetic) got their own section asking only for a linear order,
+  so any ordered type can use them (core's `Std.not_lt` reaches choice; ours does not).
+- **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
 

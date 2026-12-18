@@ -502,7 +502,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.link_stretch_dv
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.not_dvd_of_dvd_succ	propext
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.yield_minimum_witness	
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.yield_prime_factor	propext
-FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.yield_zero_crossing_witness	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.yield_zero_crossing_witness	
 FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.cosOfNumber_add_equal	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.cosOfNumber_congr	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.cosOfNumber_holds	propext, Classical.choice, Quot.sound

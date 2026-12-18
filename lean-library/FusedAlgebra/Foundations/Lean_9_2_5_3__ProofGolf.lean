@@ -98,14 +98,18 @@ theorem yield_minimum_witness {P : Nat → Prop} [DecidablePred P] (h : ∃ n, P
     Formal: for f : ℕ → ℚ with f 0 ≤ 0 < f n there is an i < n with f i ≤ 0 < f (i + 1) (the intermediate value theorem
     for samples). Proof: the first sample above zero is not the first one, and the sample before it is at or below zero.
     Witness: hands back the step i. Example: x³ − 2 sampled at x = i/8 steps over zero between i = 10 and 11, so the cube
-    root of 2 is between 1.25 and 1.375. Mathlib: `intermediate_value_Icc` (on reals). -/
-theorem yield_zero_crossing_witness (f : Nat → Rat) (n : Nat) (h0 : f 0 ≤ 0) (hn : 0 < f n) :
+    root of 2 is between 1.25 and 1.375. Mathlib: `intermediate_value_Icc` (on reals). Stated for any linear order with a zero and decidable ≤ and <, so it
+    holds on our fractions (page 9.2.5.7) and on core `Rat` alike. -/
+theorem yield_zero_crossing_witness {α : Type _} [LE α] [LT α] [Zero α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
+    [DecidableLT α] [DecidableLE α] (f : Nat → α) (n : Nat) (h0 : f 0 ≤ 0) (hn : 0 < f n) :
     ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1) := by
   obtain ⟨m, hm, hmin⟩ := yield_minimum_witness (P := fun j => 0 < f j) ⟨n, hn⟩
-  have hm0 : m ≠ 0 := by intro h; subst h; grind
-  have hmn : m ≤ n := Classical.byContradiction fun h => hmin n (by constructive_linarith) hn
-  refine ⟨m - 1, by omega, ?_, by rw [show m - 1 + 1 = m by omega]; exact hm⟩
-  have := hmin (m - 1) (by omega); grind
+  have hmn : m ≤ n := match Nat.lt_or_ge n m with
+    | .inl h => absurd hn (hmin n h)
+    | .inr h => h
+  cases m with
+  | zero => exact absurd hm (OrderedFieldFacts.not_lt.mpr h0)
+  | succ k => exact ⟨k, Nat.lt_of_lt_of_le (Nat.lt_succ_self k) hmn, OrderedFieldFacts.not_lt.mp (hmin k (Nat.lt_succ_self k)), hm⟩
 
 /-! ## A prime factor, by taking the least -/
 

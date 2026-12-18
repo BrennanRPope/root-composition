@@ -114,10 +114,10 @@ theorem intCast_natCast (n : Nat) : (Int.cast (n : Int) : α) = Nat.cast n := Ri
 
 end RingFacts
 
-/-! ## 2. Order facts in an ordered ring -/
+/-! ## 2. Order facts in a linear order (no arithmetic needed), then in an ordered ring -/
 
-section OrderFacts
-variable {α : Type u} [CommRing α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+section LinearOrderFacts
+variable {α : Type u} [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
 
 theorem le_refl {a : α} : a ≤ a := Std.IsPreorder.le_refl a
 
@@ -162,6 +162,11 @@ theorem lt_of_le_imp_false {a b : α} (h : b ≤ a → False) : a < b :=
 theorem lt_or_eq_of_le {a b : α} [Decidable (b ≤ a)] (h : a ≤ b) : a < b ∨ a = b :=
   if hb : b ≤ a then .inr (Std.IsPartialOrder.le_antisymm a b h hb)
   else .inl ((Std.LawfulOrderLT.lt_iff a b).mpr ⟨h, hb⟩)
+
+end LinearOrderFacts
+
+section OrderFacts
+variable {α : Type u} [CommRing α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
 
 theorem add_le_add_right {a b : α} (h : a ≤ b) (c : α) : a + c ≤ b + c := (OrderedAdd.add_le_left_iff c).mp h
 
