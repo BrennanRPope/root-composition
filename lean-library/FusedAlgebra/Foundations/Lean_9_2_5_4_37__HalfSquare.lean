@@ -26,8 +26,9 @@ open Moves.Limits.NumberCurves Moves.Limits.NumberCurveRules Moves.Limits.BoxAre
 open Moves.Limits.GammaFractions Moves.Limits.GammaOfNumber Moves.Limits.GammaStepOfNumber Moves.Limits.AreaBySubstitution CircleOp.E Moves
 
 -- To move to OrderedFieldFacts
--- The order facts of core's `max` on a decidable linear order (`maxOfLe`, which `Rat`'s `max` is), proved without
--- choice by splitting on the decidable comparison. Mathlib: `le_max_left`, `le_max_right`, `max_le`.
+-- The order facts of core's `max` and `min` on a decidable linear order (`maxOfLe` and `minOfLe`, which `Rat`'s `max`
+-- and `min` are), proved without choice by splitting on the decidable comparison. Mathlib: `le_max_left`,
+-- `le_max_right`, `max_le`, `min_le_left`, `min_le_right`, `lt_min`.
 
 section MaxFacts
 variable {α : Type} [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [DecidableLE α]
@@ -53,6 +54,29 @@ theorem max_le {a b c : α} (ha : a ≤ c) (hb : b ≤ c) : max a b ≤ c := by
   split
   · exact hb
   · exact ha
+
+attribute [local instance] minOfLe
+
+theorem min_le_left (a b : α) : min a b ≤ a := by
+  show (if a ≤ b then a else b) ≤ a
+  split
+  · exact Std.IsPreorder.le_refl a
+  · rename_i h
+    rcases Std.IsLinearPreorder.le_total a b with h' | h'
+    · exact absurd h' h
+    · exact h'
+
+theorem min_le_right (a b : α) : min a b ≤ b := by
+  show (if a ≤ b then a else b) ≤ b
+  split
+  · assumption
+  · exact Std.IsPreorder.le_refl b
+
+theorem lt_min {a b c : α} (hb : a < b) (hc : a < c) : a < min b c := by
+  show a < (if b ≤ c then b else c)
+  split
+  · exact hb
+  · exact hc
 
 end MaxFacts
 
