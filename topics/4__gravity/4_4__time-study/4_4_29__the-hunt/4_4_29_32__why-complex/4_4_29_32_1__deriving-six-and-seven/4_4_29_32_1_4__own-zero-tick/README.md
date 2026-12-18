@@ -7,6 +7,8 @@
 > I think we can just keep working on it until we run into an answer."
 
 **Adopted (Dec 5, 03:06, Brennan: "Both"): axiom 6's tick part now rests on "a pull is a meeting with the neighbours".**
+**Narrowed (Dec 18, 2026, Brennan: "Narrow the flag"): the pull's straight-line part is proved (rounds 5 and 6); the
+flag stays on building the pull from meetings and on three standard reading rules.**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -231,8 +233,10 @@ at one shared pair made it unnecessary.
 **What it still rests on, and what it could become.** Three reading rules, each standard and each a candidate to
 derive: a far reading along u leaves Φ u (the update after a reading), the displacement is a linear reading of the
 cell's mix (an expected value), and each member of a collection is pulled by its own reading. With them, the straight-line
-part of axiom 6's "a pull is a meeting" follows from *nothing outruns the wall*. Narrowing axiom 6's flag to what
-is still unproven (the whole-number build of a pull from meetings) is an axiom change, waiting for Brennan's word.
+part of axiom 6's "a pull is a meeting" follows from *nothing outruns the wall*. Axiom 6's flag was narrowed to
+what is still unproven on Dec 18, 2026 (Brennan: "Narrow the flag"): the straight-line pull is listed as proved, and
+the build of a pull from meetings with the neighbours stays flagged with these three reading rules
+([AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
 ## What it means
 
