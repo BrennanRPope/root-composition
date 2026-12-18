@@ -212,7 +212,7 @@ theorem pair_eq (t : Rat) (i j : Nat) :
     because Σ (−1)ⁱ/i! · 1/j! over i + j = N is the N-th term of exp (−1 + 1) = exp (0 : Rat) (the series product). -/
 theorem diag_cos_sin (t : Rat) (N : Nat) :
     diag (cp t) (cp t) N + diag (sp t) (sp t) N = cw N * pw t N * expTerm (0 : Rat) N := by
-  have hd := diag_exp (-1) 1 N
+  have hd := diag_exp (-1 : Rat) 1 N
   rw [show (-1 : Rat) + 1 = 0 by decide +kernel] at hd
   rw [← hd]
   unfold diag diagIn

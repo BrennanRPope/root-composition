@@ -180,6 +180,12 @@ their checked versions are in the library.
   old way. `inv_one` joined the field facts. The cached values and the decimal checks stay at fractions, so pages
   that pass a bare numeral to `exp`, `cos` and their pieces now write it as `(1 : Rat)` (13 pages, a mechanical
   sweep). 39 names came off the list.
+- **Dec 18, 2026: the series product in any ordered field.** Page 9.2.5.4.4's finite sums, diagonals, square,
+  triangle and corner, and the bounds that make the corner shrink, are stated once over the ordered-field classes;
+  only exp(a + b) = exp a · exp b and exp x · exp(−x) = 1, which are about the computable reals over fractions,
+  stay at fractions. The whole-number steps that used `omega` (an even-or-odd split, m ≤ n from 2m ≤ 2n + 1, one
+  live term in a sum) now use core's choice-free `Nat` lemmas. `constructive_linarith` now reads both halves of an
+  `∧` hypothesis (such as −U ≤ u ∧ u ≤ U), which these pages and the batches use often.
 - **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
   facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
 

@@ -1420,7 +1420,7 @@ def fourierMotzkinF (facts : Array FLinFact) (nVars : Nat) (fuel : Nat := 4000) 
   return none
 
 /-- The comparisons of `α` in context, as `(a, b, strict, proof of a ≤ b or a < b)`. -/
-def fieldFactsOf (α : Expr) (h : Expr) (ty : Expr) : MetaM (Array (Expr × Expr × Bool × Expr)) := do
+partial def fieldFactsOf (α : Expr) (h : Expr) (ty : Expr) : MetaM (Array (Expr × Expr × Bool × Expr)) := do
   let ty ← instantiateMVars ty
   let isα (t : Expr) : MetaM Bool := withReducible (isDefEq t α)
   match ty.getAppFnArgs with
@@ -1441,6 +1441,10 @@ def fieldFactsOf (α : Expr) (h : Expr) (ty : Expr) : MetaM (Array (Expr × Expr
         try return #[(b, a, false, ← mkAppM ``OrderedFieldFacts.le_of_not_lt #[h])] catch _ => return #[]
       else return #[]
     | _ => return #[]
+  | (``And, #[p, q]) =>
+    -- both halves of a conjunction (such as `-U ≤ u ∧ u ≤ U`) are facts too
+    return (← fieldFactsOf α (mkApp3 (mkConst ``And.left) p q h) p) ++
+      (← fieldFactsOf α (mkApp3 (mkConst ``And.right) p q h) q)
   | _ => return #[]
 
 /-- Close `False` from the comparisons of the ordered field `α` in context. -/
@@ -1646,6 +1650,7 @@ example {R : Type} [CommSemiring R] (k a b : R) : a + b + k * a * b = b + a + k 
 example (a b c : Nat) : a + (b + c) = c + b + a := by constructive_ac
 example (a b : Nat) : a + 0 + (0 + b) = b + a := by constructive_ac
 example (a b c : Int) (h1 : a ≤ b) (h2 : b < c) : a < c := by constructive_linarith
+example (u U : Rat) (h : -U ≤ u ∧ u ≤ U) : 0 ≤ U := by constructive_linarith
 example (n m : Nat) (h : 2 * n + 3 ≤ m) : n < m := by constructive_linarith
 example (n : Nat) (h : 2 ≤ n) : n = n - 2 + 2 := by constructive_linarith
 example (n : Nat) : n % 3 < 3 ∧ True := ⟨by constructive_linarith, trivial⟩
