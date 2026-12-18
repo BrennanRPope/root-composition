@@ -266,6 +266,13 @@ their checked versions are in the library.
   `Rat` alike, and is free of choice. On the way, the pure order facts of `OrderedFieldFacts` (≤ reflexive and
   transitive, < from not ≥, and the rest that need no arithmetic) got their own section asking only for a linear order,
   so any ordered type can use them (core's `Std.not_lt` reaches choice; ours does not).
+- **Complex numbers over any ring** (Dec 18, 2026; 6302 → 6276). Page 7.2.2's ring section (i·i = −1, the lift of the
+  circle operation to the complex plane, the Eisenstein and Möbius records, the walls and Cayley's map) now uses
+  `constructive_ring` in place of `grind`; the two facts with a hypothesis (an affine map fixing the wall, Cayley's
+  map with i² = −1) go through a difference that the ring prover shows is the hypothesis times something, so it is 0.
+  With this, the complex numbers whose parts are computable reals built on our fractions (page 9.2.5.4.53) are free of
+  choice: their ring laws and i·i = −1 check with `propext` and `Quot.sound` only. The page's `Rat` section is left for
+  branch 7's turn.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

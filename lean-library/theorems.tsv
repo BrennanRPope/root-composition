@@ -6470,44 +6470,44 @@ FusedAlgebra.Topics.Lean_7_2_1__Calculus	CircleOp.Calculus.ts_exp_mul	propext
 FusedAlgebra.Topics.Lean_7_2_1__Calculus	CircleOp.Calculus.ts_inverse	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Cx.ext'	
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Eis.ext'	
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.I_mul_I	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.I_mul_I	propext
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.Mob.ext'	
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.affine_compose	propext
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.affine_fixing_wall	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.cayley_tan	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.circle_closed	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.circle_equation	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.affine_fixing_wall	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.cayley_tan	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.circle_closed	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.circle_equation	propext
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.corner_bound	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.double_wall_adds	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.eis_root_three	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.eis_roots_total	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.fixed_points_are_walls	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.double_wall_adds	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.eis_root_three	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.eis_roots_total	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.fixed_points_are_walls	propext
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.fold_bound	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.fold_wall_iff_int	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.fold_wall_of_mem	propext
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.gauss_root_four	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.gauss_root_four	propext
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.gauss_root_steps	propext
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.gauss_roots_on_circle	propext
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.gauss_roots_total	propext
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.ma_assoc	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.ma_comm	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.ma_lift	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.ma_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.mroot_of_unity	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.normSq_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.omega_cubed	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.ma_assoc	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.ma_comm	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.ma_lift	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.ma_zero	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.mroot_of_unity	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.normSq_mul	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.omega_cubed	propext
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.prodL_eq_zero_int	propext
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.size_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.spin_about_wall	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.step_is_turned_w	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.spin_about_wall	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.step_is_turned_w	propext
 FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.tate_glue	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.trans_compose	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.trans_det	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.trans_type	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.two_walls_circ	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.two_walls_lift	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.wall_distance_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.wall_fixed	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.trans_compose	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.trans_det	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.trans_type	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.two_walls_circ	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.two_walls_lift	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.wall_distance_mul	propext
+FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis	ComplexAnalysis.wall_fixed	propext
 FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.M2.ext'	
 FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.character_op	
 FusedAlgebra.Topics.Lean_7_2_3__FunctionalAnalysis	FunctionalAnalysis.cube_zero_qi	propext, Classical.choice, Quot.sound
