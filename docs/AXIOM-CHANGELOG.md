@@ -31,11 +31,11 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
   together, and that reading (nature's interactions are meetings in this sense) is now the one assumption where axiom 7
   was. 2.10's product now rests on 2b and 2.13 to 2.15. Bound kept: the record's count, one number, loses a cell at the
   absorbing value k·b = −1 (`count_absorbs_at_minus_inverse`, `count_loses_at_absorbing`), so results that read 7c on
-  counts rather than records should be checked, *unconfirmed* whether any does. No claims row: 2.15 cites supporting
-  claim K565; a row waits on Brennan's yes.
+  counts rather than records should be checked, *unconfirmed* whether any does. Claims row C148 added the same day
+  (Brennan, typed: "Yes").
 - **Pages and claims affected:** docs/AXIOMS.md (section 1's 7c bullet and the independence bullet, the opening
   summary, the assumptions line, section 4's flagged-readings line, new section 2.15); round 15 on page 4.4.29.32.1.3;
-  K565, P0790; claims that cite axiom 7c (C120 and its dependents) now mean 2.15.
+  K565, P0790, C148; claims that cite axiom 7c (C120 and its dependents) now mean 2.15.
 - **Commit:** merged to main Dec 18, 2026, 19:20 UTC (Brennan, typed: "Yes" to "Should I merge core result 2.15 to main?").
 
 ### 2026-12-18 · moved: axiom 7b to the core results (2.14)
