@@ -8,6 +8,25 @@
 [![sorry: 0](https://img.shields.io/badge/sorry-0-brightgreen)](ASSUMPTIONS.md)
 [![Reality Check](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FBrennanRPope%2Froot-composition%2Freality-check-results%2Fbadge.json)](https://github.com/BrennanRPope/root-composition/blob/reality-check-results/REALITY-CHECK.md)
 
+<p align="center"><img src="topics/0__trunk/0_1_9__aggregate/core.png" width="62%" alt="Two elements drawn as arrows from the origin to the points (1, 0.5) and (1, 1.2). Their product is a third arrow whose angle is the sum of their two angles; extended, it crosses the line re = 1 at height 4.25, the composed value."></p>
+
+**The core picture.** Every element is a point: x sits at (1, x), on the line re = 1. Composing two elements multiplies their points, and two things happen at once: the turns add (α + β) and the lengths multiply. The answer is the slope of the new ray, which is where it crosses the line re = 1. Away from the wall (the one element whose length is 0, met below), nothing is lost: every turn can be turned back.
+
+The picture is drawn on the dial where the turn is an ordinary rotation, (k, d) = (0, 1) of the family (a + b + k·ab)/(1 − d·ab) (composing there is (a + b)/(1 − ab), how tangents of angles add). On the project's own rule, a ∘ₖ b = a + b + k·ab (d = 0), the same product (1, a)·(1, b) = (1, a ∘ₖ b) stays on the line re = 1, and what multiplies is the stretch 1 + k·a, the side of the grid of picks in [axiom 1](docs/AXIOMS.md).
+
+**The main operations, each beside its picture.** The same point-and-turn picture carries every operation the theory is built from:
+
+![Compose, undo, aggregate and decompose as turns of a point in the plane](topics/0__trunk/0_1_9__aggregate/geometry.png)
+
+- **Compose:** a ∘ b; multiply the points (1, a) and (1, b), so the turns add.
+- **Undo:** −a/(1 + k·a); the point whose turn cancels a's, so the product lands back on the flat axis, value 0.
+- **Aggregate:** fold ∘ over x₁ … xₙ; a walk from (1, 0), one turn per element, with the slope read once at the end.
+- **Decompose:** fill one branch with 0; the same walk with that turn left out, since 0 is the point (1, 0), which does not turn.
+
+The equations and the shapes say the same thing, and the [aggregate page, 0.1.9](topics/0__trunk/0_1_9__aggregate/README.md#each-operation-beside-its-picture) sets them side by side, with the norm and with the operations still waiting for their picture. The figures are drawn by that page's `figures.py`.
+
+---
+
 **What this project is for.** Root Composition studies one binary operation, a ∘ₖ b = a + b + k·ab, as a common language for the places in mathematics and physics where things compose. The operation is classical: it is Jacobson's circle operation and the multiplicative formal group law, and through 1 + k(a ∘ₖ b) = (1 + ka)(1 + kb) it is ordinary multiplication in shifted coordinates. The project asks how far that one rule reaches: which known composition rules it reproduces, which classifications it organises, and where it stops. Its theorems are checked in Lean 4, and where a page leans on a result it does not prove, the page names it.
 
 **What it offers.**

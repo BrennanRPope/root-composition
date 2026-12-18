@@ -79,7 +79,7 @@ aggregate, this page). Nothing here adds a second operation.
 
 ![Compose, undo, aggregate and decompose as turns of a point in the plane](geometry.png)
 
-*Rebuild: `python3 figures.py` (also writes the 256-colour geometry.png).*
+*Rebuild: `python3 figures.py` (also writes the 256-colour geometry.png, and core.png, panel 1 drawn large, which opens the [repo README](../../../README.md)).*
 
 Every operation here has an equation and a shape, and they say the same thing. A pair (re, im) is a point in the
 plane; an element x is the point (1, x) on the line re = 1; the value of any pair is the slope im/re of its ray. The
