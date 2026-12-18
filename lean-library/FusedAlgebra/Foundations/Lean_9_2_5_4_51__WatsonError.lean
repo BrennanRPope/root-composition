@@ -382,8 +382,6 @@ attribute [local instance] maxOfLe
 /-- X and Y within t of each other, both ways. -/
 def Within (X Y : Bracket α) (t : α) : Prop := X ≤ add Y (ofRat t) ∧ Y ≤ add X (ofRat t)
 
-theorem within_symm {X Y : Bracket α} {t : α} (h : Within X Y t) : Within Y X t := ⟨h.2, h.1⟩
-
 theorem within_congr {X X' Y Y' : Bracket α} {t : α} (hX : X ≈ X') (hY : Y ≈ Y') (h : Within X Y t) :
     Within X' Y' t :=
   ⟨le_of_equal_le hX (add_congr hY (equal_refl _)) h.1, le_of_equal_le hY (add_congr hX (equal_refl _)) h.2⟩

@@ -15,6 +15,29 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-18 · moved: axiom 7c to the core results (2.15)
+
+- **What changed:** axiom 7c, "meetings lose nothing", becomes core result 2.15, "Meetings lose nothing". With a meeting
+  as core result 2.13 defines it (axiom 1's combined pick), the record keeps both cells (`record_keeps_both`, new),
+  tells a pair from its flip (`record_tells_flip`, new), and in round 5's rules the operation's own zero gives a
+  placement that loses nothing (`combine_loses_nothing`, new, from `zero_meets_iff`). The number 7c stays empty; axiom 7
+  has no part left.
+- **Why:** Brennan, Dec 18, 2026, 19:14 UTC, typed: "Try 7c", after 7b moved to 2.14. Round 14 had found the record
+  keeps each cell (`partedRecord_keeps_left`, `partedRecord_keeps_right`), which is 7c for the pick.
+- **What it fixed:** one fewer flagged axiom; with 2.13 to 2.15, everything axiom 7 said follows from one definition, a
+  meeting is axiom 1's combined pick. It also answers round 3's Dec 5 correction (`four_flip`): the bare four-product
+  record can't tell a pair from both flipped, but the pick's record can, through its side corners.
+- **What it broke or put at risk:** 2.13 to 2.15 all rest on 2.13's reading of a meeting, so they stand or fall
+  together, and that reading (nature's interactions are meetings in this sense) is now the one assumption where axiom 7
+  was. 2.10's product now rests on 2b and 2.13 to 2.15. Bound kept: the record's count, one number, loses a cell at the
+  absorbing value k·b = −1 (`count_absorbs_at_minus_inverse`, `count_loses_at_absorbing`), so results that read 7c on
+  counts rather than records should be checked, *unconfirmed* whether any does. No claims row: 2.15 cites supporting
+  claim K565; a row waits on Brennan's yes.
+- **Pages and claims affected:** docs/AXIOMS.md (section 1's 7c bullet and the independence bullet, the opening
+  summary, the assumptions line, section 4's flagged-readings line, new section 2.15); round 15 on page 4.4.29.32.1.3;
+  K565, P0790; claims that cite axiom 7c (C120 and its dependents) now mean 2.15.
+- **Commit:** merged to main Dec 18, 2026, 19:20 UTC (Brennan, typed: "Yes" to "Should I merge core result 2.15 to main?").
+
 ### 2026-12-18 · moved: axiom 7b to the core results (2.14)
 
 - **What changed:** axiom 7b, "meetings group", becomes core result 2.14, "Meetings group and turn with their cells".
@@ -34,7 +57,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
   mean 2.14.
 - **Commit:** merged to main Dec 18, 2026, 19:00 UTC (Brennan, typed: "Excellent! Yes please merge 2.14 to main").
 
-### 2026-12-18 · moved: axiom 7a to the core results (2.13), draft on a branch
+### 2026-12-18 · moved: axiom 7a to the core results (2.13)
 
 - **What changed:** axiom 7a, "records are values", becomes core result 2.13, "Records are values: a meeting is the
   operation". A meeting of two cells is now defined as the operation acting on them, axiom 1's combined pick of their

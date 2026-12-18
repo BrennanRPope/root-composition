@@ -307,13 +307,52 @@ those corners turns by the same quarter turn. Right: a placement that conjugates
    (docs/AXIOMS.md; merged Dec 18, Brennan: "Yes please merge 2.14 to main"). Its turning content now sits in what "pick" means:
    an item is picked as it is.
 
+### Round 15: meetings lose nothing (axiom 7c, Dec 18)
+
+Brennan, Dec 18, typed: "Try 7c". Axiom 7c says different values leave different marks in a meeting's record. Round 14
+found the record keeps each cell (item 44); try the rest with a meeting defined as the combined pick (core result 2.13).
+
+![Three panels: the corners of the record for cells 1, 1 and for both flipped, where the pair corner reads 1 both times but the side corners read 1 and −1; the pick's placement, the line ρ(a) = a, against the size map |a|, which sends −1 and 1 to the same mark; the count a ∘₁ b as lines in a for b = 1, 0, −0.5, −1, with slope 1 + b, flat at b = −1](figures/keeps.png)
+
+*Left: the record of cells 1, 1 and of both flipped. The pair corner can't tell them apart; the side corners can.
+Middle: the pick places a value as itself, one to one; the size map folds −1 onto 1. Right: the count, one number, is
+a line in a with slope 1 + k·b, flat where k·b = −1.*
+
+46. **The record keeps both cells** (`record_keeps_both`, section K of the Lean file). If two meetings leave the same
+   record, they met the same two cells: record(x, y) = record(x′, y′) gives x = x′ and y = y′. *Picture:* the side
+   corners are the cells as they are, so read them off. One line of proof, for any cells with parts on any commutative
+   semiring, and global: no case is split off.
+47. **The side corners see the flip** (`record_tells_flip`). Round 3's correction (`four_flip`, `adding_flip`) found that
+   the four products a·b, the pair corner alone, give both cells and both flipped the same record, and that no reading
+   which scales in each cell can do better. The pick's record is not such a reading: its side corners are linear in
+   one cell, not in both, so for cells 1, 1 and −1, −1 the pair corner reads 1 both times and the side corner reads 1
+   and −1. *Picture:* left panel. Through the lift, 1 + k·x and 1 − k·x differ, so the tensor of the lifted cells
+   (`lifted_record_is_tensor`) keeps the pair that the bare tensor loses.
+48. **In round 5's terms, the operation's zero gives it** (`combine_loses_nothing`). Section G says losing nothing is
+   the placement being one to one, and `zero_meets_iff` says grouping and losing nothing together are one line, meeting
+   the zero leaves a value alone. The pick's placement is the value itself (`combine_meets_record_rules`), and
+   a ∘ₖ 0 = a (`circK_zero`), so both follow. *Picture:* middle panel, the line ρ(a) = a, which never sends two values
+   to one mark.
+49. **Miss kept: the size map groups and loses the sign** (`absr_passes_and_groups_but_loses`, round 5). Placing a
+   value as its size passes every other rule and groups, but −1 and 1 leave the same mark. *Picture:* middle panel,
+   dashed. It changes the items it places, so it is not one of axiom 1's picks.
+50. **Bound kept: the count can lose a cell** (`count_absorbs_at_minus_inverse`, `count_loses_at_absorbing`). The
+   record's count, a ∘ₖ b, is one number, and it forgets a where k·b = −1: there a ∘ₖ b = b for every a, the lift
+   1 + k·b being 0. On dial 1, meeting −1 leaves −1 whether the other cell was 0 or 1. *Picture:* right panel, each b
+   gives a line in a with slope 1 + k·b, flat at b = −1. 7c is about the record, which keeps the cells; reading the
+   record as one number is a reading, and it can lose them.
+51. **What is left.** 7c follows from 2.13's meeting with nothing new assumed, so it can be core result 2.15
+   (docs/AXIOMS.md; merged Dec 18, Brennan: "Yes"). With 7a, 7b and 7c all core results, axiom 7 has no part
+   left: what stays a reading is 2.13's, that nature's interactions are meetings in this sense.
+
 ## What it means
 
 Axiom 7's floor ("built by the operation itself") can be swapped for things already near the axioms: axiom 1's one
 operation acting on every record, axiom 2's own zero applied to a meeting's record (one zero for the pair), the
 operation's grouping applied to meetings, and a meeting keeping information (the theme of the whole project). Together
 they give the joint as the operation, and the four-product record as the one every other adding record can be read from (not one that keeps the pair: flipping both cells gives the same record). Axiom 7 stays
-flagged; no axiom has changed.
+flagged; no axiom has changed. Round 15 (Dec 18): the combined pick's record, with its side corners, does keep the pair; it is the bare
+four-product record that can't.
 
 Round 13 (Dec 18) reads 7a itself from axiom 1: if a meeting is axiom 1's combined pick of the cells' collections,
 the record is a value of the same kind with the empty cell as its one zero, and it groups. For complex cells, seen
@@ -351,6 +390,9 @@ to axiom 2 than either reading alone.
   The reading: a meeting of two cells is axiom 1's combined pick of their collections. Cells with parts (complex
   values as two parts) use any commutative semiring for the counts; signed counts are read as undos (2.12), and
   "same set" is read as "same kind" (a cell with more parts). Choice-free.
+- Rounds 14 and 15: the same reading. Round 14's turn is on two-part cells over any commutative ring; round 15's
+  `record_keeps_both` is on any cells with parts over any commutative semiring, the absorbing value on any commutative
+  ring, and the flip and the dial-1 example on whole numbers. Choice-free.
 
 ## Known vs new
 
@@ -382,12 +424,17 @@ to axiom 2 than either reading alone.
   module on a product of sets is the tensor product of the free modules (the symmetric monoidal structure on sets
   goes to the tensor product). Ours (reframing): the lifted combined-pick record as the tensor of lifted cells, giving
   axiom 7's four-product record from axiom 1's pick.
+- Known for rounds 14 and 15: the tensor product is natural in each factor (a linear map on one factor acts as that map
+  tensor the identity); the inclusions of a coproduct into it are one to one; in the monoid (R, ∘ₖ) the value −1/k is
+  absorbing, the lift of 1 + k·x sending it to 0. Ours (reframing): reading 7b's turning and 7c's losing nothing as
+  properties of axiom 1's pick, the side corners as what tells a pair from its flip, and the count's absorbing value as
+  the bound between the record and its one-number reading.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
 Figures: [figure.py](figure.py), [figure_grouping.py](figure_grouping.py), [figure_records.py](figure_records.py),
-[figure_many.py](figure_many.py), [figure_readings.py](figure_readings.py), [figure_combine.py](figure_combine.py), [figure_combine_parts.py](figure_combine_parts.py), [figure_turns.py](figure_turns.py). Lean:
+[figure_many.py](figure_many.py), [figure_readings.py](figure_readings.py), [figure_combine.py](figure_combine.py), [figure_combine_parts.py](figure_combine_parts.py), [figure_turns.py](figure_turns.py), [figure_keeps.py](figure_keeps.py). Lean:
 [Lean_4_4_29_32_1_3__OneJointZero.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__OneJointZero.lean),
 [Lean_4_4_29_32_1_3__ManyCells.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__ManyCells.lean).
 

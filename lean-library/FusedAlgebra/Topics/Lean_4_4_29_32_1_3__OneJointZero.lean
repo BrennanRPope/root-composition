@@ -51,6 +51,13 @@
   J. Round 14 (Dec 18): a record turns the way its cells do (`record_turns_with_cell`) and keeps each cell
      (`partedRecord_keeps_left`, `partedRecord_keeps_right`), for the combined pick; miss kept: a conjugating placement
      turns the wrong way (`conj_placement_turns_backwards`). Choice-free.
+  K. Round 15 (Dec 18): meetings lose nothing, read from the pick. The record of two cells keeps both together
+     (`record_keeps_both`), because its side corners hold the cells as they are; the flip that the pair corner alone
+     can't see (section F's `four_flip`) the side corners do see (`record_tells_flip`). In section G's terms the pick's
+     placement is the value itself, so the operation's own zero gives both grouping and losing nothing
+     (`combine_loses_nothing`, from `zero_meets_iff`). Bound kept: the record's count, one number, can lose a cell, at
+     the value that absorbs everything on its dial, k·b = −1 (`count_absorbs_at_minus_inverse`,
+     `count_loses_at_absorbing`). Choice-free.
 -/
 import FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory
 
@@ -674,4 +681,68 @@ theorem conj_placement_turns_backwards :
   constructor <;> rfl
 
 end TurnsWithCells
+
+/-! ## K. Round 15, meetings lose nothing (Dec 18)
+
+Axiom 7c says different values leave different marks in a meeting's record. With a meeting defined as the combined
+pick (core result 2.13), the record has a corner for each cell's parts alone, and the pick keeps each item as it is, so
+the record holds both cells. Section F's correction (`four_flip`) found that the pair corner alone, the bare tensor
+product, can't tell both cells from both flipped; the side corners can. -/
+section LosesNothing
+open CategoryTheory CircleOp
+variable {κ PA PB : Type} {R : Type} [Lean.Grind.CommSemiring R]
+
+/-- **A record keeps both cells** (round 15): two meetings with the same record had the same two cells. Plain words:
+    the record's side corners are the cells themselves, so nothing about either cell is lost. Formally: the map
+    (x, y) ↦ `partedRecord x y` is one to one. -/
+theorem record_keeps_both (x x' : PA → R) (y y' : PB → R)
+    (h : partedRecord (κ := κ) x y = partedRecord x' y') : x = x' ∧ y = y' :=
+  ⟨funext fun p => congrFun h (.this p), funext fun q => congrFun h (.that q)⟩
+
+/-- **The side corners see the flip** (round 15): for one-part cells x = y = 1 and their flips −1, −1, the pair corner
+    reads 1 both times (section F's `four_flip`), but the side corner reads 1 and −1. Plain words: the bare product of
+    two cells can't tell them from both flipped; the record of the pick can. -/
+theorem record_tells_flip :
+    partedRecord (κ := Unit) (R := Int) (fun _ : Unit => 1) (fun _ : Unit => 1) (.both () () ()) =
+        partedRecord (κ := Unit) (R := Int) (fun _ : Unit => -1) (fun _ : Unit => -1) (.both () () ()) ∧
+      partedRecord (κ := Unit) (R := Int) (fun _ : Unit => 1) (fun _ : Unit => 1) (.this ()) ≠
+        partedRecord (κ := Unit) (R := Int) (fun _ : Unit => -1) (fun _ : Unit => -1) (.this ()) := by
+  constructor
+  · rfl
+  · decide
+
+/-- **The operation's own zero gives losing nothing** (round 15): in section G's rules the combined pick's placement is
+    the value itself (`combine_meets_record_rules`), and meeting the zero leaves a value alone, a ∘ₖ 0 = a
+    (`circK_zero`); by `zero_meets_iff` that one line is grouping together with a placement that loses nothing. Plain
+    words: because nothing met with nothing changes nothing, meetings both group and keep every value. -/
+theorem combine_loses_nothing (k : R) :
+    (∀ a b c, circK k (circK k a b) c = circK k a (circK k b c)) ∧ ∀ a b : R, id a = id b → a = b :=
+  (zero_meets_iff (circK k) 0 (circK_zero k) (circK_assoc k) id (circK k) (circK_zero k 0)
+    (combine_meets_record_rules k).2.1 (combine_meets_record_rules k).2.2).1 (circK_zero k)
+
+end LosesNothing
+
+section CountLoses
+open CircleOp
+variable {R : Type} [Lean.Grind.CommRing R]
+
+/-- **Bound: the value that absorbs everything.** On dial k, a value b with k·b = −1 swallows any value it meets:
+    a ∘ₖ b = b. Plain words: the lift 1 + k·b is 0 there, and anything times 0 is 0. Formally: b is the absorbing
+    element of the monoid (R, ∘ₖ). -/
+theorem count_absorbs_at_minus_inverse (k a b : R) (h : k * b = -1) : circK k a b = b := by
+  have e : k * a * b = a * (k * b) := by constructive_ring
+  show a + b + k * a * b = b
+  rw [e, h]
+  constructive_ring
+
+end CountLoses
+
+/-- **Bound kept: the count can lose a cell.** On dial 1, meeting −1 leaves −1 whether the other cell was 0 or 1:
+    the record's count, one number, lost the cell, while the record itself keeps it (`record_keeps_both`). Axiom 7c is
+    about the record, not about its count. -/
+theorem count_loses_at_absorbing : CircleOp.circK (1 : Int) 0 (-1) = CircleOp.circK (1 : Int) 1 (-1) ∧ (0 : Int) ≠ 1 := by
+  constructor
+  · rfl
+  · decide
+
 end OneJointZero

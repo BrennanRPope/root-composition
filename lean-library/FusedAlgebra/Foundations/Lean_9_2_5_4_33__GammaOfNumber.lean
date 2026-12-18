@@ -699,10 +699,6 @@ theorem innerEnd_anti (j : Nat) : ∀ d, (innerEnd (j + d) : 𝕜) ≤ innerEnd 
   | 0 => OrderedFieldFacts.le_refl
   | d + 1 => OrderedFieldFacts.le_trans (innerEnd_succ_le (j + d)) (innerEnd_anti j d)
 
-theorem outerEnd_mono (j d : Nat) : (outerEnd j : 𝕜) ≤ outerEnd (j + d) := by
-  simp only [outerEnd]; rw [OrderedFieldFacts.natCast_add]
-  have : (0 : 𝕜) ≤ (d : 𝕜) := OrderedFieldFacts.natCast_nonneg; constructive_linarith
-
 /-- **Shell bounds**: pieces of area over [x, y] (0 < x ≤ y) that join, and two chains of ends, inner ends falling
     toward 0 and outer ends rising, with each shell between neighbouring ends holding at most a constant times
     1/(k + 1) − 1/(k + 2). Plain words: if every ring of an area, near 0 and far out, is small enough that the rings
