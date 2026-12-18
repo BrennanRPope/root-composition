@@ -15,6 +15,20 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-18 · reworded: core results 2.9 and 2.10 cite what axiom 7 became
+
+- **What changed:** wording only. 2.9's heading and text, 2.10's heading and its entanglement corollary, and section 4's
+  space-dimensions line said "flagged axiom 7" or "axioms 7a to 7c"; they now cite core results 2.11 and 2.13 to 2.15,
+  noting that these were axioms 6 and 7 until Dec 18, 2026. No result, proof or status changed.
+- **Why:** axiom 7 had no part left after 2.15 (entry below), so "flagged axiom 7" was stale. A README review found it;
+  the cleanup falls under Brennan's standing rule (Dec 17, 2026: "anytime we see an inconsistency or an opportunity
+  for centralization, I want to take it").
+- **What it fixed:** the core results no longer cite an axiom that is gone.
+- **What it broke or put at risk:** none known yet. Section 4's history bullet on the flagged readings and 2.10's dated
+  history keep their old words, as history.
+- **Pages and claims affected:** docs/AXIOMS.md (2.9, 2.10, section 4); no claims rows.
+- **Commit:** this push (README rework branch), Dec 18, 2026.
+
 ### 2026-12-18 · moved: axiom 7c to the core results (2.15)
 
 - **What changed:** axiom 7c, "meetings lose nothing", becomes core result 2.15, "Meetings lose nothing". With a meeting
