@@ -11,6 +11,25 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 18, 2026
 
+### An aggregate built on the operation, the grain of each dial, and s and p as WHERE and HAVING
+
+- *His words (Dec 18, 2026):* "There may be an aggregate operation that relies on the weighted circle operation",
+  "Explore the aggregate", "We do need to understand the grain of each dial", "It's still technically built on one
+  operation"; then on s and p: "s and p being merged into one exponent dial seems like a big deal" and "Something like
+  a similar condition in a where and a having clause in sql".
+- *Context:* naming the dials after keeping them "as part of the same bounded context"; the grain is the
+  data-warehouse word for what one row stands for *(guess: from his years of database work)*.
+- *Tried:* a grain table for every dial, and the operation folded over a list on both dials
+  ([0.1.9](../topics/0__trunk/0_1_9__aggregate/README.md)).
+- *How it came out:* the aggregate already existed on dial k (`chain`, copied under several names). On both dials it
+  works by carrying a pair and dividing once at the end, like SQL's AVG; on d = 0 no division is needed. The
+  aggregate carries no dial of its own: k, d, s and p are settings of the law, t and r are columns, q is a swapped
+  pair, D is a result. His WHERE and HAVING picture held up: s and p are one definition used at two grains (along an
+  axis, across the axes); with the same height at both grains the rollup collapses, with different heights both
+  numbers are needed. One reading, that s counts repetitions, was a miss.
+- *Known:* the quadratic algebra, homogeneous coordinates and the distributive/algebraic split of aggregates are
+  known; the grain table and the two-grain reading of s and p are a reframing.
+
 ### The undo, and decomposing without choices
 
 - *His words (Dec 18, 2026, on a call):* "I had the undo in my theory originally when I was first looking at this a

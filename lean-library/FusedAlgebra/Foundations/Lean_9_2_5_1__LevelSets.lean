@@ -218,7 +218,7 @@ theorem chain_perm (k : R) {l l' : List R} (h : l.Perm l') : chain k l = chain k
   induction h with
   | nil => rfl
   | cons x _ ih => simp only [chain]; rw [ih]
-  | swap x y l => simp only [chain]; unfold circK; grind
+  | swap x y l => simp only [chain]; rw [← circK_assoc, ← circK_assoc, circK_comm k y x]
   | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
 
 -- `chain_append` (The total of two lists run together is the composition of their totals (dial k)): same statement as `Moves.Borrowed.fold_append`, kept there (one proof per fact, Dec 17, 2026).

@@ -1,0 +1,29 @@
+PASS  1. state then one division = pairwise fold, any order or grouping : 7425 cases
+PASS  2. the state splits anywhere (combine step)
+PASS  3. d = 0: re stays 1, im is the k-chain (no division)
+PASS  4. d != 0: re leaves 1 (the state needs two numbers) : state of [1, 2] on (k, d) = (0, 1) is (Fraction(-1, 1), Fraction(3, 1))
+PASS  5. k is per law: its size moves into the elements (x -> k x), only d/k^2 is left
+PASS  6. norm of the state = product of generators
+PASS  7. pairwise fold hits the pole in this order (miss kept)
+PASS  8. the state still finalizes to 1 : state (Fraction(2, 1), Fraction(2, 1))
+PASS  9. t per element: odds aggregate by o_1 to the odds of 'at least one'
+PASS 10. r per piece, D per group: 2 x 1/2 gives D = 1
+PASS 11. pieces 1/2, 1/4: D = 1 is not it (the group's D is log2 of the golden ratio) : sum at D = 1 is 3/4
+PASS 12. p per law: l_2 of 3, 4 is 5 (sum of squares 25, one root)
+PASS 13. p per law: l_2 of 1, 1 has state 2, and no fraction squares to 2
+PASS 14. q per swapped pair: q^inversions summed over arrangements = Gaussian binomial
+PASS 15. same height at both grains: the two-level aggregate is one flat aggregate (the rollup collapses)
+PASS 16. different heights (s = 0 along, p = 2 across): no single height does it, both numbers needed (rank 2) : e.g. sqrt((1 + 2)^2 + 3^2) != sqrt(1^2 + 2^2 + 3^2)
+PASS 17. the value alone: 110 on dial 4 splits into two whole parts in more than one way : [(0, 110), (2, 12), (5, 5)]
+PASS 18. the bag: any sub-bag comes out with one rest, on whole numbers (dial 3), no undo needed : 20736 removals
+PASS 19. the tree (structural log) reaches fewer splits than the bag (miss kept for the tree) : tree: at most 8 of 14
+PASS 20. at the wall the total forgets the rest (it is the wall value whatever the rest is) : total -1/2
+PASS 21. but the bag still gives the rest after removing the wall part
+PASS 22. two dials: the state of the bag is the state of the part times the state of the rest
+PASS 23. complex pairs: the operation commutes True, groups True, so the record is a bag
+PASS 24. quaternions: the operation commutes False, groups True, so the record is a list
+PASS 25. octonions: the operation commutes False, groups False, so the record is a tree
+PASS 26. list: the first part comes off on the left and the last on the right, each with one undo
+PASS 27. list: a middle part does not come off the total by an undo alone (miss: it needs its neighbours)
+PASS 28. tree: on octonions the two groupings of three parts differ, so the tree itself is the record
+28/28 checks pass

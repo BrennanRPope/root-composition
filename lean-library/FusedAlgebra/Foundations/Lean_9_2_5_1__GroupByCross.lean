@@ -57,9 +57,9 @@ def layers (k : R) (l : List R) : Nat → R
 theorem stretch_chain (k : R) (l : List R) :
     1 + k * chain k l = (l.map (fun a => 1 + k * a)).foldr (· * ·) 1 := by
   induction l with
-  | nil => simp only [chain, List.map_nil, List.foldr_nil]; grind
+  | nil => simp only [chain, List.map_nil, List.foldr_nil]; constructive_ring
   | cons a l ih =>
-    simp only [chain, List.map_cons, List.foldr_cons]; rw [← ih]; unfold circK; grind
+    simp only [chain, List.map_cons, List.foldr_cons]; rw [← ih, circK_lift]
 
 /-- No sub-list is longer than the list. -/
 theorem esymm_of_lt : ∀ (l : List R) (j : Nat), l.length < j → esymm l j = 0
