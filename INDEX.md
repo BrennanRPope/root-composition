@@ -26,6 +26,7 @@ Folder: [topics/0__trunk/](topics/0__trunk/).
 | **0.1.6-S** | Osgood inverse | [folder](topics/0__trunk/0_1_6__osgood-inverse/) · [page](topics/0__trunk/0_1_6__osgood-inverse/page/index.html) |
 | **0.1.7-S** | Fields of jets | [folder](topics/0__trunk/0_1_7__jet-fields/) · [page](topics/0__trunk/0_1_7__jet-fields/page/index.html) |
 | **0.1.8-W** | The undo: the way back carried as a field | [folder](topics/0__trunk/0_1_8__undo/) |
+| **0.1.9-W** | The aggregate: the operation run down a list on both dials (carry a pair, divide once), and the grain of each dial | [folder](topics/0__trunk/0_1_9__aggregate/) |
 
 ### 0.2 The rungs (hyperoperation ladder)
 

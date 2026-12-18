@@ -3023,7 +3023,6 @@ Moves.Borrowed.decline_some
 Moves.Borrowed.dotParts
 Moves.Borrowed.dotParts_slide
 Moves.Borrowed.esymm_of_lt
-Moves.Borrowed.fold_append
 Moves.Borrowed.groupBy_three
 Moves.Borrowed.guard_off_wall
 Moves.Borrowed.guard_pos_slope
@@ -3031,7 +3030,6 @@ Moves.Borrowed.layers0_succ
 Moves.Borrowed.layers_cons
 Moves.Borrowed.layers_stable
 Moves.Borrowed.on_dial
-Moves.Borrowed.stretch_chain
 Moves.Borrowed.swap_across_dials
 Moves.Borrowed.swizzle_cmul
 Moves.Borrowed.swizzle_size
@@ -3048,7 +3046,6 @@ Moves.Borrowed.yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomial
 Moves.Borrowed.yield_commutator_equal_translation_by_cross_product
 Moves.Borrowed.yield_composition_monotone_in_both_inputs
 Moves.Borrowed.yield_probabilistic_sum_stays_in_unit_interval
-Moves.Borrowed.zero_compose
 Moves.Borrowed.zip_fold
 Moves.Brouwer.brouwer
 Moves.Brouwer.pos_of_ne
@@ -3094,9 +3091,6 @@ Moves.Jensen.jensen
 Moves.Jensen.jensen_plain
 Moves.Jensen.jensen_square
 Moves.Jensen.yield_bound_by_line
-Moves.LevelSets.chain_perm
-Moves.LevelSets.chain_sliceMembers
-Moves.LevelSets.yield_chain_of_whole_equal_chain_of_level_set_chains
 Moves.Limits.AngleArea.area_under_angle_rate_equal_gregory_sum
 Moves.Limits.AngleArea.area_under_geoAlt
 Moves.Limits.AngleArea.greg_climbs_like_geoAlt
@@ -3873,10 +3867,6 @@ Moves.TryMoves.stretch_aside_neg
 Moves.TryMoves.stretch_aside_pos
 Moves.TryMoves.stretch_aside_side
 Moves.TryMoves.stretch_aside_size
-Moves.Veneer.cut
-Moves.Veneer.cut_while
-Moves.Veneer.unnest_blocks
-Moves.Veneer.unnest_fold
 Moves.Veneer.zip_fold'
 Moves.slope_view_as_affine_map_neg
 Moves.slope_view_as_affine_map_neg_one

@@ -45,7 +45,7 @@ variable {R : Type} [CommSemiring R]
 
 /-! ## fold, fuse, zip -/
 
-theorem zero_compose (k a : R) : circK k 0 a = a := by unfold circK; grind
+theorem zero_compose (k a : R) : circK k 0 a = a := by unfold circK; constructive_ring
 
 /-- **fold**: the big composition of two joined lists is the composition of their big compositions. -/
 theorem fold_append (k : R) : ∀ l l' : List R, chain k (l ++ l') = circK k (chain k l) (chain k l')
