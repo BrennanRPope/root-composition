@@ -237,7 +237,7 @@ theorem pi_le_wallisRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N :
   have e2 : add (scale (k * k) (ofRat (fact N : Rat))) (ofRat (fact (N + 1) : Rat)) ≈
       ofRat (k * k * (fact N : Rat) + (fact (N + 1) : Rat)) := by bracket_ring
   have hc := middleShare_pos (N + 1)
-  have hF := fact_cast_pos (N + 1)
+  have hF := fact_cast_pos (α := Rat) (N + 1)
   have ha : 0 < 2 * k * (middleShare (N + 1) * (fact (N + 1) : Rat)) :=
     Rat.mul_pos (by grind) (Rat.mul_pos hc hF)
   have G := le_ofRat_of_scale_le ha (le_trans e1.2 (le_trans L e2.1))
@@ -286,7 +286,7 @@ theorem wallisRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k = (N : Ra
   have fs : (fact (N + 2) : Rat) = ((N : Rat) + 2) * (fact (N + 1) : Rat) := by
     simp only [fact]; push_cast; grind
   have hc := middleShare_pos (N + 1)
-  have hF := fact_cast_pos (N + 1)
+  have hF := fact_cast_pos (α := Rat) (N + 1)
   have ea : k * k * (middleShare (N + 1) * (fact (N + 1) : Rat)) + middleShare (N + 2) * (fact (N + 2) : Rat) =
       middleShare (N + 1) * (fact (N + 1) : Rat) * (2 * ((N : Rat) + 1) + 1 / 2) := by
     rw [fs, hsq]

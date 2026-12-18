@@ -319,7 +319,7 @@ theorem logTerm_step {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) (k : Nat) : logTerm
   have hk2 : (0 : Rat) < ((k + 1 : Nat) : Rat) + 1 := by have := Rat.natCast_nonneg (a := k + 1); grind
   have hinv : ((k + 1 : Nat) : Rat) + 1 ≥ (k : Rat) + 1 := by push_cast; grind
   have hw : (((k + 1 : Nat) : Rat) + 1)⁻¹ ≤ ((k : Rat) + 1)⁻¹ := by
-    have := CircleOp.E.one_div_le_one_div hk hinv
+    have := OrderedFieldFacts.one_div_le_one_div hk hinv
     simpa [Rat.div_def] using this
   have hp : 0 ≤ x ^ (k + 1) := yield_product_keeps_sign_above_zero_power .weak h0
   have hpx : x ^ (k + 1 + 1) ≤ x ^ (k + 1) := by
@@ -338,7 +338,7 @@ theorem logTerm_small {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) : ∀ ε : Rat, 0 
   have hk : (0 : Rat) < (N : Rat) + 1 := by have := Rat.natCast_nonneg (a := N); grind
   have hpos : 0 < 1 / ε := by rw [Rat.div_def, Rat.one_mul]; exact yield_inverse_keeps_sign_above_zero .strict hε
   have h1e : 1 / ε ≤ (N : Rat) + 1 := by grind
-  have hw : 1 / ((N : Rat) + 1) ≤ 1 / (1 / ε) := CircleOp.E.one_div_le_one_div hpos h1e
+  have hw : 1 / ((N : Rat) + 1) ≤ 1 / (1 / ε) := OrderedFieldFacts.one_div_le_one_div hpos h1e
   have h2 : 1 / (1 / ε) = ε := by
     rw [Rat.div_def, Rat.div_def, Rat.one_mul, Rat.one_mul, Rat.inv_inv]
   have hp := pow_le_one_of_le_one h0 h1 (N + 1)

@@ -112,7 +112,7 @@ theorem nat_pos (j : Nat) : (0 : Rat) < ((j + 1 : Nat) : Rat) := Rat.natCast_pos
 
 /-- **The Stirling gap** d(n) = log n! − (n + ½)·log n + n at n = j + 1. -/
 def gap (j : Nat) : Bracket :=
-  gapAt ((j + 1 : Nat) : Rat) (fact (j + 1) : Rat) (nat_pos j) (fact_cast_pos _)
+  gapAt ((j + 1 : Nat) : Rat) (fact (j + 1) : Rat) (nat_pos j) (fact_cast_pos (α := Rat) _)
 
 /-- Robbins' fall of the gap at n = j + 1: (n + ½)·log(1 + 1/n) − 1. -/
 def fall (j : Nat) : Bracket :=
@@ -120,10 +120,10 @@ def fall (j : Nat) : Bracket :=
     (log ((((j + 1 : Nat) : Rat) + 1) * ((j + 1 : Nat) : Rat)⁻¹) (step_pos (j + 1) (by constructive_linarith)))) (ofRat 1)
 
 theorem gap_fall (j : Nat) : gap j ≈ add (gap (j + 1)) (fall j) := by
-  have e := gapAt_fall ((j + 1 : Nat) : Rat) (fact (j + 1) : Rat) (nat_pos j) (fact_cast_pos _)
+  have e := gapAt_fall ((j + 1 : Nat) : Rat) (fact (j + 1) : Rat) (nat_pos j) (fact_cast_pos (α := Rat) _)
     (step_pos (j + 1) (by constructive_linarith))
   have g : gapAt (((j + 1 : Nat) : Rat) + 1) ((fact (j + 1) : Rat) * (((j + 1 : Nat) : Rat) + 1)) (by grind)
-      (Rat.mul_pos (fact_cast_pos _) (by grind)) = gap (j + 1) := by
+      (Rat.mul_pos (fact_cast_pos (α := Rat) _) (by grind)) = gap (j + 1) := by
     unfold gap
     apply gapAt_congr
     · rw [cast_succ' (j + 1)]

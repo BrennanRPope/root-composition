@@ -59,17 +59,17 @@ def tri : Nat → Nat
 
 /-- **Picking with order.** C(n,k)·k! = n(n-1)…(n-k+1). -/
 theorem layer_mul_fact (n : Nat) : ∀ k, layer n k * fact k = fall n k
-  | 0 => by simp [layer_zero_right, fact, fall]
+  | 0 => by show layer n 0 * 1 = 1; rw [layer_zero_right]
   | k + 1 => by
     have ih := layer_mul_fact n k
     have hs := layer_step n k
     show layer n (k + 1) * ((k + 1) * fact k) = fall n k * (n - k)
     rw [← ih, ← Nat.mul_assoc, Nat.mul_comm (layer n (k+1)) (k+1), hs]
     generalize layer n k = A; generalize fact k = F; generalize n - k = d
-    grind
+    constructive_ring
 
 theorem fall_le_pow (n : Nat) : ∀ k, fall n k ≤ n ^ k
-  | 0 => by simp [fall]
+  | 0 => Nat.le_refl 1
   | k + 1 => by
     show fall n k * (n - k) ≤ n ^ k * n
     exact Nat.mul_le_mul (fall_le_pow n k) (Nat.sub_le n k)
@@ -81,19 +81,24 @@ theorem layer_fact_le (n k : Nat) : layer n k * fact k ≤ n ^ k := by
 /-- **Collisions are few.** n·nᵏ ≤ n·fall n k + C(k,2)·nᵏ: the ordered picks that
     repeat an axis number at most C(k,2)·nᵏ⁻¹. -/
 theorem collisions (n : Nat) : ∀ k, k ≤ n → n * n ^ k ≤ n * fall n k + tri k * n ^ k
-  | 0, _ => by simp [fall, tri]
+  | 0, _ => Nat.le_add_right _ _
   | k + 1, h => by
     have ih := collisions n k (by constructive_linarith)
     have hF := fall_le_pow n k
     show n * (n ^ k * n) ≤ n * (fall n k * (n - k)) + (tri k + k) * (n ^ k * n)
-    have hsplit : n = (n - k) + k := by omega
+    have hsplit : n = (n - k) + k := (Nat.sub_add_cancel (Nat.le_of_succ_le h)).symm
     have h1 : n * (n * n ^ k) ≤ n * (n * fall n k + tri k * n ^ k) := Nat.mul_le_mul_left n ih
     have h2 : n * (k * fall n k) ≤ n * (k * n ^ k) := Nat.mul_le_mul_left n (Nat.mul_le_mul_left k hF)
     generalize n ^ k = A at *
     generalize fall n k = F at *
     generalize n - k = d at *
     subst hsplit
-    grind
+    calc (d + k) * (A * (d + k)) = (d + k) * ((d + k) * A) := by constructive_ring
+      _ ≤ (d + k) * ((d + k) * F + tri k * A) := h1
+      _ = (d + k) * (d * F) + (d + k) * (k * F) + (d + k) * (tri k * A) := by constructive_ring
+      _ ≤ (d + k) * (d * F) + (d + k) * (k * A) + (d + k) * (tri k * A) :=
+          Nat.add_le_add_right (Nat.add_le_add_left h2 _) _
+      _ = (d + k) * (F * d) + (tri k + k) * (A * (d + k)) := by constructive_ring
 
 
 theorem pow2_le_fact : ∀ N, 2 ^ N ≤ fact (N + 1)
@@ -110,38 +115,47 @@ theorem tri_mono {j k : Nat} (h : j ≤ k) : tri j ≤ tri k := by
             subst this; exact Nat.le_refl _
   | succ k ih =>
     rcases Nat.lt_or_ge j (k + 1) with hj | hj
-    · exact Nat.le_trans (ih (by constructive_linarith)) (by simp [tri])
+    · exact Nat.le_trans (ih (by constructive_linarith)) (Nat.le_add_right _ _)
     · have : j = k + 1 := by constructive_linarith
       subst this; exact Nat.le_refl _
 
 /-- **Bernoulli, with room to spare.** (c+1)^(k+2) + (k+1)(c+1)^k ≤ c^(k+2) + (k+2)(c+1)^(k+1). -/
 theorem bernoulli (c : Nat) : ∀ k, (c + 1) ^ (k + 1) ≤ c ^ (k + 1) + (k + 1) * (c + 1) ^ k
-  | 0 => by simp
+  | 0 => by show 1 * (c + 1) ≤ 1 * c + (0 + 1) * 1; constructive_linarith
   | k + 1 => by
     have ih := bernoulli c k
     have h := Nat.mul_le_mul_left c ih
-    show (c + 1) ^ k * (c + 1) * (c + 1) ≤ c ^ (k + 1) * c + (k + 2) * ((c + 1) ^ k * (c + 1))
-    rw [Nat.pow_succ] at ih h
+    have hs : (k + 1) * (c + 1) ^ k * c ≤ (k + 1) * (c + 1) ^ k * (c + 1) := Nat.mul_le_mul_left _ (Nat.le_succ c)
+    show (c + 1) ^ k * (c + 1) * (c + 1) ≤ c ^ (k + 1) * c + (k + 1 + 1) * ((c + 1) ^ k * (c + 1))
+    change (c + 1) ^ k * (c + 1) ≤ c ^ (k + 1) + (k + 1) * (c + 1) ^ k at ih
+    change c * ((c + 1) ^ k * (c + 1)) ≤ c * (c ^ (k + 1) + (k + 1) * (c + 1) ^ k) at h
     generalize (c + 1) ^ k = X at *
     generalize c ^ (k + 1) = Y at *
-    grind
+    calc X * (c + 1) * (c + 1) = c * (X * (c + 1)) + X * (c + 1) := by constructive_ring
+      _ ≤ c * (Y + (k + 1) * X) + X * (c + 1) := Nat.add_le_add_right h _
+      _ = Y * c + (k + 1) * X * c + X * (c + 1) := by constructive_ring
+      _ ≤ Y * c + (k + 1) * X * (c + 1) + X * (c + 1) := Nat.add_le_add_right (Nat.add_le_add_left hs _) _
+      _ = Y * c + (k + 1 + 1) * (X * (c + 1)) := by constructive_ring
 
 theorem bernoulli_strict (c k : Nat) :
     (c + 1) ^ (k + 2) + (k + 1) * (c + 1) ^ k ≤ c ^ (k + 2) + (k + 2) * (c + 1) ^ (k + 1) := by
   have ih := bernoulli c k
   have h := Nat.mul_le_mul_left c ih
   show (c + 1) ^ k * (c + 1) * (c + 1) + (k + 1) * (c + 1) ^ k ≤ c ^ (k + 1) * c + (k + 2) * ((c + 1) ^ k * (c + 1))
-  rw [Nat.pow_succ] at ih h
+  change (c + 1) ^ k * (c + 1) ≤ c ^ (k + 1) + (k + 1) * (c + 1) ^ k at ih
+  change c * ((c + 1) ^ k * (c + 1)) ≤ c * (c ^ (k + 1) + (k + 1) * (c + 1) ^ k) at h
   generalize (c + 1) ^ k = X at *
   generalize c ^ (k + 1) = Y at *
-  grind
+  calc X * (c + 1) * (c + 1) + (k + 1) * X = c * (X * (c + 1)) + X * (c + 1) + (k + 1) * X := by constructive_ring
+    _ ≤ c * (Y + (k + 1) * X) + X * (c + 1) + (k + 1) * X := Nat.add_le_add_right (Nat.add_le_add_right h _) _
+    _ = Y * c + (k + 2) * (X * (c + 1)) := by constructive_ring
 
 /-- **The staircase climbs** (cleared of fractions):
     (n+1)^(2n+1) < nⁿ·(n+2)^(n+1) for n ≥ 1, i.e. (1+1/n)ⁿ < (1+1/(n+1))ⁿ⁺¹. -/
 theorem stair_nat_lt (m : Nat) :
     (m + 2) ^ (2 * (m + 1) + 1) < (m + 1) ^ (m + 1) * (m + 3) ^ (m + 2) := by
   have hb := bernoulli_strict ((m + 1) * (m + 3)) m
-  have hc : (m + 1) * (m + 3) + 1 = (m + 2) ^ 2 := by grind
+  have hc : (m + 1) * (m + 3) + 1 = (m + 2) ^ 2 := by constructive_ring
   rw [hc, ← Nat.pow_mul, ← Nat.pow_mul, ← Nat.pow_mul, Nat.mul_pow] at hb
   have e1 : (m + 2) ^ (2 * (m + 2)) = (m + 2) ^ (2 * m) * (m + 2) ^ 4 := by
     have : 2 * (m + 2) = 2 * m + 4 := by constructive_linarith
@@ -159,337 +173,415 @@ theorem stair_nat_lt (m : Nat) :
   generalize (m + 2) ^ (2 * m) = Q at *
   generalize (m + 1) ^ (m + 1) * (m + 3) ^ (m + 2) = R at *
   have hb' : (m + 1) * (Q * (m + 2) ^ 3 + Q) ≤ (m + 1) * R := by
-    grind
+    have e5 : Q * (m + 2) ^ 4 + (m + 1) * Q = (m + 1) * (Q * (m + 2) ^ 3 + Q) + (m + 2) * (Q * (m + 2) ^ 2) := by
+      constructive_ring
+    rw [e5] at hb
+    exact Nat.le_of_add_le_add_right hb
   have := Nat.le_of_mul_le_mul_left hb' (by constructive_linarith)
   constructive_linarith
 
 
-/-! ## The circle operation on the rationals -/
+/-! ## The circle operation on the fractions
+
+  From here on everything holds in any ordered field (Dec 18, 2026, step 5 of docs/CHOICE-FREE.md): the fractions
+  page 9.2.5.7 builds, and core Lean's `Rat`, which the number pages still use. The proofs use the choice-free
+  provers `constructive_ring` and `constructive_linarith` and the shared facts in `OrderedFieldFacts`. -/
+
+attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast
+
+section Sums
+open Lean.Grind
+variable {α : Type} [CommRing α]
 
 /-! ## Sums -/
 
-def rsum (f : Nat → Rat) : Nat → Rat
+def rsum (f : Nat → α) : Nat → α
   | 0 => 0
   | m + 1 => rsum f m + f m
 
-theorem rsum_add (f g : Nat → Rat) : ∀ m, rsum (fun k => f k + g k) m = rsum f m + rsum g m
-  | 0 => by simp [rsum] <;> grind
-  | m + 1 => by simp only [rsum]; rw [rsum_add f g m]; grind
+theorem rsum_add (f g : Nat → α) : ∀ m, rsum (fun k => f k + g k) m = rsum f m + rsum g m
+  | 0 => by show (0 : α) = 0 + 0; constructive_ring
+  | m + 1 => by
+    show rsum (fun k => f k + g k) m + (f m + g m) = rsum f m + f m + (rsum g m + g m)
+    rw [rsum_add f g m]; constructive_ring
 
-theorem rsum_mul (c : Rat) (f : Nat → Rat) : ∀ m, rsum (fun k => c * f k) m = c * rsum f m
-  | 0 => by simp [rsum]
-  | m + 1 => by simp only [rsum]; rw [rsum_mul c f m]; grind
+theorem rsum_mul (c : α) (f : Nat → α) : ∀ m, rsum (fun k => c * f k) m = c * rsum f m
+  | 0 => by show (0 : α) = c * 0; constructive_ring
+  | m + 1 => by
+    show rsum (fun k => c * f k) m + c * f m = c * (rsum f m + f m)
+    rw [rsum_mul c f m]; constructive_ring
 
-theorem rsum_shift (f : Nat → Rat) : ∀ m, rsum f (m + 1) = f 0 + rsum (fun k => f (k + 1)) m
-  | 0 => by simp [rsum] <;> grind
-  | m + 1 => by rw [rsum, rsum_shift f m]; simp only [rsum]; grind
-
-theorem rsum_le (f g : Nat → Rat) : ∀ m, (∀ k, k < m → f k ≤ g k) → rsum f m ≤ rsum g m
-  | 0, _ => Rat.le_refl
-  | m + 1, h => by
-    simp only [rsum]
-    have := rsum_le f g m (fun k hk => h k (by constructive_linarith))
-    have := h m (by constructive_linarith)
-    grind
-
-theorem rsum_nonneg (f : Nat → Rat) : ∀ m, (∀ k, k < m → 0 ≤ f k) → 0 ≤ rsum f m
-  | 0, _ => Rat.le_refl
-  | m + 1, h => by
-    simp only [rsum]
-    have := rsum_nonneg f m (fun k hk => h k (by constructive_linarith))
-    have := h m (by constructive_linarith)
-    grind
-
-/-- More nonnegative terms, bigger sum. -/
-theorem rsum_mono (f : Nat → Rat) (hf : ∀ k, 0 ≤ f k) {m m' : Nat} (h : m ≤ m') :
-    rsum f m ≤ rsum f m' := by
-  induction m' with
-  | zero => have : m = 0 := by constructive_linarith
-            subst this; exact Rat.le_refl
-  | succ m' ih =>
-    rcases Nat.lt_or_ge m (m' + 1) with hm | hm
-    · have := ih (by constructive_linarith); have := hf m'; simp only [rsum]; grind
-    · have : m = m' + 1 := by constructive_linarith
-      subst this; exact Rat.le_refl
+theorem rsum_shift (f : Nat → α) : ∀ m, rsum f (m + 1) = f 0 + rsum (fun k => f (k + 1)) m
+  | 0 => by show (0 : α) + f 0 = f 0 + 0; constructive_ring
+  | m + 1 => by
+    rw [rsum, rsum_shift f m]
+    show f 0 + rsum (fun k => f (k + 1)) m + f (m + 1) = f 0 + (rsum (fun k => f (k + 1)) m + f (m + 1))
+    constructive_ring
 
 /-! ## The cube's corners, weighted -/
 
 /-- **The cube's corner count.** (1 + x)ⁿ = Σₖ C(n,k)·xᵏ. -/
-theorem binomial (n : Nat) (x : Rat) :
-    (1 + x) ^ n = rsum (fun k => (layer n k : Rat) * x ^ k) (n + 1) := by
+theorem binomial (n : Nat) (x : α) :
+    (1 + x) ^ n = rsum (fun k => (layer n k : α) * x ^ k) (n + 1) := by
   induction n with
-  | zero => simp [rsum, layer] <;> grind
+  | zero =>
+    show (1 + x) ^ 0 = 0 + ((layer 0 0 : Nat) : α) * x ^ 0
+    rw [layer_zero_right, Semiring.natCast_one, OrderedFieldFacts.pow_zero, OrderedFieldFacts.pow_zero]
+    constructive_ring
   | succ n ih =>
-    have hT : rsum (fun k => (layer n (k + 1) : Rat) * x ^ (k + 1)) (n + 1)
-        = rsum (fun k => (layer n k : Rat) * x ^ k) (n + 1) - 1 := by
-      rw [rsum_shift (fun k => (layer n k : Rat) * x ^ k), rsum, layer_eq_zero n (n + 1) (by constructive_linarith)]
-      simp [layer_zero_right] <;> grind
-    have step : rsum (fun k => (layer (n + 1) k : Rat) * x ^ k) (n + 1 + 1)
-        = x * rsum (fun k => (layer n k : Rat) * x ^ k) (n + 1)
-          + rsum (fun k => (layer n k : Rat) * x ^ k) (n + 1) := by
+    have hT : rsum (fun k => (layer n (k + 1) : α) * x ^ (k + 1)) (n + 1)
+        = rsum (fun k => (layer n k : α) * x ^ k) (n + 1) - 1 := by
+      rw [rsum_shift (fun k => (layer n k : α) * x ^ k)]
+      show rsum (fun k => (layer n (k + 1) : α) * x ^ (k + 1)) n + (layer n (n + 1) : α) * x ^ (n + 1)
+        = ((layer n 0 : Nat) : α) * x ^ 0 + rsum (fun k => (layer n (k + 1) : α) * x ^ (k + 1)) n - 1
+      rw [layer_eq_zero n (n + 1) (Nat.lt_succ_self n), layer_zero_right, Semiring.natCast_zero,
+        Semiring.natCast_one, OrderedFieldFacts.pow_zero]
+      constructive_ring
+    have step : rsum (fun k => (layer (n + 1) k : α) * x ^ k) (n + 1 + 1)
+        = x * rsum (fun k => (layer n k : α) * x ^ k) (n + 1)
+          + rsum (fun k => (layer n k : α) * x ^ k) (n + 1) := by
       rw [rsum_shift]
-      have e : (fun k => ((layer (n + 1) (k + 1) : Nat) : Rat) * x ^ (k + 1)) =
-          (fun k => x * ((layer n k : Rat) * x ^ k) + (layer n (k + 1) : Rat) * x ^ (k + 1)) := by
-        funext k; rw [layer_succ_succ, Rat.natCast_add, Rat.pow_succ]; grind
-      rw [e, rsum_add, rsum_mul, hT]; simp [layer_zero_right]; grind
-    rw [Rat.pow_succ, ih, step]; grind
+      have e : (fun k => ((layer (n + 1) (k + 1) : Nat) : α) * x ^ (k + 1)) =
+          (fun k => x * ((layer n k : α) * x ^ k) + (layer n (k + 1) : α) * x ^ (k + 1)) := by
+        funext k; rw [layer_succ_succ, OrderedFieldFacts.natCast_add, OrderedFieldFacts.pow_succ]; constructive_ring
+      rw [e, rsum_add, rsum_mul, hT]
+      show ((layer (n + 1) 0 : Nat) : α) * x ^ 0 + _ = _
+      rw [layer_zero_right, Semiring.natCast_one, OrderedFieldFacts.pow_zero]
+      constructive_ring
+    rw [OrderedFieldFacts.pow_succ, ih, step]; constructive_ring
 
+end Sums
 
-/-! ## Helpers on the rationals -/
+section Order
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
 
-theorem le_div_of_mul_le {a b c : Rat} (hc : 0 < c) (h : a * c ≤ b) : a ≤ b / c :=
-  Rat.not_lt.mp (fun h' => absurd ((Rat.div_lt_iff hc).mp h') (Rat.not_lt.mpr h))
+attribute [local instance] OrderedFieldFacts.decEqOfDecLE
 
-theorem one_div_nonneg {a : Rat} (ha : 0 ≤ a) : 0 ≤ 1 / a := by
-  rcases Rat.le_iff_lt_or_eq.mp ha with h | h
-  · exact le_div_of_mul_le h (by grind)
-  · rw [← h]; decide +kernel
+theorem rsum_le (f g : Nat → α) : ∀ m, (∀ k, k < m → f k ≤ g k) → rsum f m ≤ rsum g m
+  | 0, _ => OrderedFieldFacts.le_refl
+  | m + 1, h => by
+    show rsum f m + f m ≤ rsum g m + g m
+    have := rsum_le f g m (fun k hk => h k (by constructive_linarith))
+    have := h m (by constructive_linarith)
+    constructive_linarith
 
-theorem one_div_le_one_div {a b : Rat} (hb : 0 < b) (h : b ≤ a) : 1 / a ≤ 1 / b := by
-  have ha : 0 < a := by grind
-  apply le_div_of_mul_le hb
-  have h1 : 1 / a * b ≤ 1 / a * a := Rat.mul_le_mul_of_nonneg_left h (one_div_nonneg (Rat.le_of_lt ha))
-  have h2 : 1 / a * a = 1 := Rat.div_mul_cancel (Rat.ne_of_gt ha)
-  grind
+theorem rsum_nonneg (f : Nat → α) : ∀ m, (∀ k, k < m → 0 ≤ f k) → 0 ≤ rsum f m
+  | 0, _ => OrderedFieldFacts.le_refl
+  | m + 1, h => by
+    show 0 ≤ rsum f m + f m
+    have := rsum_nonneg f m (fun k hk => h k (by constructive_linarith))
+    have := h m (by constructive_linarith)
+    constructive_linarith
 
-theorem natcast_ne {a : Nat} (h : a ≠ 0) : (a : Rat) ≠ 0 :=
-  fun h' => h (Rat.natCast_eq_zero_iff.mp h')
+/-- More nonnegative terms, bigger sum. -/
+theorem rsum_mono (f : Nat → α) (hf : ∀ k, 0 ≤ f k) {m m' : Nat} (h : m ≤ m') :
+    rsum f m ≤ rsum f m' := by
+  induction m' with
+  | zero => have : m = 0 := by constructive_linarith
+            subst this; exact OrderedFieldFacts.le_refl
+  | succ m' ih =>
+    rcases Nat.lt_or_ge m (m' + 1) with hm | hm
+    · have := ih (by constructive_linarith); have := hf m'
+      show rsum f m ≤ rsum f m' + f m'
+      constructive_linarith
+    · have : m = m' + 1 := by constructive_linarith
+      subst this; exact OrderedFieldFacts.le_refl
 
-theorem fact_cast_pos (k : Nat) : (0 : Rat) < (fact k : Rat) := Rat.natCast_pos.mpr (fact_pos k)
+/-! ## Helpers on the fractions -/
 
-theorem inv_pow_mul (N : Rat) (hN : N ≠ 0) : ∀ k : Nat, (1 / N) ^ k * N ^ k = 1
-  | 0 => by simp
-  | k + 1 => by rw [Rat.pow_succ, Rat.pow_succ]; have := inv_pow_mul N hN k; grind
+theorem fact_cast_pos (k : Nat) : (0 : α) < (fact k : α) := OrderedFieldFacts.natCast_pos.mpr (fact_pos k)
+
+theorem inv_pow_mul (N : α) (hN : N ≠ 0) : ∀ k : Nat, (1 / N) ^ k * N ^ k = 1
+  | 0 => by rw [OrderedFieldFacts.pow_zero, OrderedFieldFacts.pow_zero]; constructive_ring
+  | k + 1 => by
+    rw [OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_succ]
+    have := inv_pow_mul N hN k
+    rw [show (1 / N) ^ k * (1 / N) * (N ^ k * N) = ((1 / N) ^ k * N ^ k) * (1 / N * N) by constructive_ring, this,
+      OrderedFieldFacts.div_mul_cancel hN]
+    constructive_ring
 
 /-! ## e from the circle operation -/
 
 /-- **The staircase.** 1/n combined with itself by the circle operation n times, plus the unit corner. -/
-def stair (n : Nat) : Rat := (1 + 1 / (n : Rat)) ^ n
+def stair (n : Nat) : α := (1 + 1 / (n : α)) ^ n
 
-theorem stair_eq_mpow (n : Nat) : stair n = mpow (1 / (n : Rat)) n + 1 := by
-  rw [mpow_eq]; unfold stair; grind
+theorem stair_eq_mpow (n : Nat) : stair n = mpow (1 / (n : α)) n + 1 := by
+  rw [mpow_eq]; unfold stair; constructive_ring
 
 /-- The weight of layer k of the n-cube when every switch weighs 1/n. -/
-def wt (n k : Nat) : Rat := (layer n k : Rat) * (1 / (n : Rat)) ^ k
+def wt (n k : Nat) : α := (layer n k : α) * (1 / (n : α)) ^ k
 
-theorem stair_eq_cube (n : Nat) : stair n = rsum (wt n) (n + 1) := binomial n _
+theorem stair_eq_cube (n : Nat) : stair n = rsum (wt (α := α) n) (n + 1) := binomial n _
 
-theorem wt_nonneg (n k : Nat) : 0 ≤ wt n k := by
-  unfold wt
-  have h1 : (0 : Rat) ≤ (layer n k : Rat) := Rat.natCast_nonneg
-  have h2 : (0 : Rat) ≤ (1 / (n : Rat)) ^ k := Rat.pow_nonneg (one_div_nonneg Rat.natCast_nonneg)
-  have := Rat.mul_le_mul_of_nonneg_left h2 h1
-  grind
+theorem wt_nonneg (n k : Nat) : 0 ≤ wt (α := α) n k :=
+  OrderedFieldFacts.mul_nonneg OrderedFieldFacts.natCast_nonneg
+    (OrderedFieldFacts.pow_nonneg (OrderedFieldFacts.one_div_nonneg OrderedFieldFacts.natCast_nonneg))
 
 /-- **Each layer is at most 1/k!.** C(n,k)/nᵏ ≤ 1/k!. -/
-theorem wt_le (n k : Nat) (hn : 1 ≤ n) : wt n k ≤ 1 / (fact k : Rat) := by
-  have hN : (n : Rat) ≠ 0 := natcast_ne (by constructive_linarith)
-  have hu := inv_pow_mul (n : Rat) hN k
-  have hb : (layer n k : Rat) * (fact k : Rat) ≤ (n : Rat) ^ k := by
-    have := Rat.natCast_le_natCast.mpr (layer_fact_le n k)
-    rw [Rat.natCast_mul, Rat.natCast_pow] at this; exact this
-  have hu0 : 0 ≤ (1 / (n : Rat)) ^ k := Rat.pow_nonneg (one_div_nonneg Rat.natCast_nonneg)
-  have h := Rat.mul_le_mul_of_nonneg_right hb hu0
-  apply le_div_of_mul_le (fact_cast_pos k)
+theorem wt_le (n k : Nat) (hn : 1 ≤ n) : wt n k ≤ 1 / (fact k : α) := by
+  have hN : (n : α) ≠ 0 := OrderedFieldFacts.natCast_ne_zero (by constructive_linarith)
+  have hu := inv_pow_mul (n : α) hN k
+  have hb : (layer n k : α) * (fact k : α) ≤ (n : α) ^ k := by
+    have := OrderedFieldFacts.natCast_le_natCast_of_le (α := α) (layer_fact_le n k)
+    rw [OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_pow] at this; exact this
+  have hu0 : 0 ≤ (1 / (n : α)) ^ k :=
+    OrderedFieldFacts.pow_nonneg (OrderedFieldFacts.one_div_nonneg OrderedFieldFacts.natCast_nonneg)
+  have h := OrderedFieldFacts.mul_le_mul_of_nonneg_right hb hu0
+  apply OrderedFieldFacts.le_div_of_mul_le (fact_cast_pos k)
   unfold wt
-  generalize (1 / (n : Rat)) ^ k = u at *
-  generalize (n : Rat) ^ k = P at *
-  generalize (layer n k : Rat) = C at *
-  generalize (fact k : Rat) = K at *
-  grind
+  generalize (1 / (n : α)) ^ k = u at *
+  generalize (n : α) ^ k = P at *
+  generalize (layer n k : α) = C at *
+  generalize (fact k : α) = K at *
+  calc C * u * K = C * K * u := by constructive_ring
+    _ ≤ P * u := h
+    _ = 1 := by rw [OrderedFieldFacts.mul_comm]; exact hu
 
 /-- **Each layer is at least 1/k! minus its collisions.** 1/k! ≤ C(n,k)/nᵏ + C(k,2)/(n·k!). -/
 theorem wt_ge (n k : Nat) (hn : 1 ≤ n) (hk : k ≤ n) :
-    1 / (fact k : Rat) ≤ wt n k + (tri k : Rat) / ((n : Rat) * (fact k : Rat)) := by
-  have hN0 : (0 : Rat) < (n : Rat) := Rat.natCast_pos.mpr (by constructive_linarith)
-  have hN : (n : Rat) ≠ 0 := Rat.ne_of_gt hN0
-  have hK := fact_cast_pos k
-  have hu := inv_pow_mul (n : Rat) hN k
-  have hc : (n : Rat) * (n : Rat) ^ k ≤ (n : Rat) * ((layer n k : Rat) * (fact k : Rat)) + (tri k : Rat) * (n : Rat) ^ k := by
-    have := Rat.natCast_le_natCast.mpr (collisions n k hk)
+    1 / (fact k : α) ≤ wt n k + (tri k : α) / ((n : α) * (fact k : α)) := by
+  have hN0 : (0 : α) < (n : α) := OrderedFieldFacts.natCast_pos.mpr (by constructive_linarith)
+  have hN : (n : α) ≠ 0 := OrderedFieldFacts.ne_of_gt hN0
+  have hK := fact_cast_pos (α := α) k
+  have hu := inv_pow_mul (n : α) hN k
+  have hc : (n : α) * (n : α) ^ k ≤ (n : α) * ((layer n k : α) * (fact k : α)) + (tri k : α) * (n : α) ^ k := by
+    have := OrderedFieldFacts.natCast_le_natCast_of_le (α := α) (collisions n k hk)
     rw [← layer_mul_fact] at this
-    simp only [Rat.natCast_mul, Rat.natCast_add, Rat.natCast_pow] at this; exact this
-  have hu0 : 0 ≤ (1 / (n : Rat)) ^ k := Rat.pow_nonneg (one_div_nonneg Rat.natCast_nonneg)
-  have h := Rat.mul_le_mul_of_nonneg_right hc hu0
-  have hK1 : 1 / (fact k : Rat) * (fact k : Rat) = 1 := Rat.div_mul_cancel (Rat.ne_of_gt hK)
-  have hNK : 0 < (n : Rat) * (fact k : Rat) := Rat.mul_pos hN0 hK
-  have key : (1 / (fact k : Rat) - wt n k) * ((n : Rat) * (fact k : Rat)) ≤ (tri k : Rat) := by
+    rw [OrderedFieldFacts.natCast_add] at this
+    repeat rw [OrderedFieldFacts.natCast_mul] at this
+    repeat rw [OrderedFieldFacts.natCast_pow] at this
+    exact this
+  have hu0 : 0 ≤ (1 / (n : α)) ^ k :=
+    OrderedFieldFacts.pow_nonneg (OrderedFieldFacts.one_div_nonneg OrderedFieldFacts.natCast_nonneg)
+  have h := OrderedFieldFacts.mul_le_mul_of_nonneg_right hc hu0
+  have hK1 : 1 / (fact k : α) * (fact k : α) = 1 := OrderedFieldFacts.div_mul_cancel (OrderedFieldFacts.ne_of_gt hK)
+  have hNK : 0 < (n : α) * (fact k : α) := OrderedFieldFacts.mul_pos hN0 hK
+  have key : (1 / (fact k : α) - wt n k) * ((n : α) * (fact k : α)) ≤ (tri k : α) := by
     unfold wt
-    generalize (1 / (n : Rat)) ^ k = u at *
-    generalize (n : Rat) ^ k = P at *
-    generalize 1 / (fact k : Rat) = r at *
-    generalize (layer n k : Rat) = C at *
-    generalize (fact k : Rat) = K at *
-    generalize (tri k : Rat) = T at *
-    generalize (n : Rat) = N at *
+    generalize (1 / (n : α)) ^ k = u at *
+    generalize (n : α) ^ k = P at *
+    generalize 1 / (fact k : α) = r at *
+    generalize (layer n k : α) = C at *
+    generalize (fact k : α) = K at *
+    generalize (tri k : α) = T at *
+    generalize (n : α) = N at *
     have e1 : N * P * u = N := by
-      have : N * P * u = N * (u * P) := by grind
-      rw [this, hu]; grind
+      rw [show N * P * u = N * (u * P) by constructive_ring, hu]; constructive_ring
     have e2 : (N * (C * K) + T * P) * u = N * C * K * u + T := by
-      have : (N * (C * K) + T * P) * u = N * C * K * u + T * (u * P) := by grind
-      rw [this, hu]; grind
-    have e3 : (r - C * u) * (N * K) = N * (r * K) - N * C * K * u := by grind
-    rw [e3, hK1]; rw [e1, e2] at h; grind
-  have := le_div_of_mul_le hNK key
-  grind
+      rw [show (N * (C * K) + T * P) * u = N * C * K * u + T * (u * P) by constructive_ring, hu]; constructive_ring
+    have e3 : (r - C * u) * (N * K) = N * (r * K) - N * C * K * u := by constructive_ring
+    rw [e3, hK1]; rw [e1, e2] at h; constructive_linarith
+  have := OrderedFieldFacts.le_div_of_mul_le hNK key
+  constructive_linarith
 
 /-- The partial sums of e: s N = 1/0! + 1/1! + … + 1/N!. -/
-def s (N : Nat) : Rat := rsum (fun k => 1 / (fact k : Rat)) (N + 1)
+def s (N : Nat) : α := rsum (fun k => 1 / (fact k : α)) (N + 1)
 
 /-- The upper partner: u N = s N + 1/(N!·N). -/
-def u (N : Nat) : Rat := s N + 1 / ((fact N : Rat) * (N : Rat))
+def u (N : Nat) : α := s N + 1 / ((fact N : α) * (N : α))
 
-/-! Cached values (docs/CACHED-VALUES.md): computed once here, by the kernel, and cited by name after. -/
-/-- Cached: e's lower cut at N = 10 is s 10 = 9864101/3628800 = 2.71828180…. -/
-theorem cached_e_lower_cut_s_at_10 : s 10 = 9864101 / 3628800 := by decide +kernel
-/-- Cached: e's upper cut at N = 10 is u 10 = 4697191/1728000 = 2.71828182…. -/
-theorem cached_e_upper_cut_u_at_10 : u 10 = 4697191 / 1728000 := by decide +kernel
-
-theorem stair_le_s (n : Nat) (hn : 1 ≤ n) : stair n ≤ s n := by
+theorem stair_le_s (n : Nat) (hn : 1 ≤ n) : stair n ≤ (s n : α) := by
   rw [stair_eq_cube]
   exact rsum_le _ _ _ (fun k _ => wt_le n k hn)
 
-theorem s_bound : ∀ N, s N ≤ 3 - 2 / (2 : Rat) ^ N
-  | 0 => by decide +kernel
+theorem s_bound : ∀ N, s N ≤ 3 - 2 / (2 : α) ^ N
+  | 0 => by
+    show (0 : α) + 1 / ((1 : Nat) : α) ≤ 3 - 2 / (2 : α) ^ 0
+    rw [Semiring.natCast_one, OrderedFieldFacts.pow_zero, OrderedFieldFacts.div_def, OrderedFieldFacts.div_def]
+    have h1 : (1 : α)⁻¹ = 1 := by
+      have := OrderedFieldFacts.inv_mul_cancel (1 : α) (OrderedFieldFacts.ne_of_gt OrderedFieldFacts.zero_lt_one)
+      rw [OrderedFieldFacts.mul_one] at this; exact this
+    rw [h1]; constructive_linarith
   | N + 1 => by
-    have ih := s_bound N
-    have hP : (0 : Rat) < (2 : Rat) ^ N := Rat.pow_pos (by decide)
-    have hf : 1 / (fact (N + 1) : Rat) ≤ 1 / (2 : Rat) ^ N := by
-      apply one_div_le_one_div hP
-      have := Rat.natCast_le_natCast.mpr (pow2_le_fact N)
-      rw [Rat.natCast_pow] at this; exact this
-    show rsum (fun k => 1 / (fact k : Rat)) (N + 1) + 1 / (fact (N + 1) : Rat) ≤ 3 - 2 / (2 : Rat) ^ (N + 1)
-    have hs : s N = rsum (fun k => 1 / (fact k : Rat)) (N + 1) := rfl
-    rw [← hs, Rat.pow_succ]
-    generalize (2 : Rat) ^ N = P at *
-    generalize 1 / (fact (N + 1) : Rat) = r at *
-    have e : 2 / (P * 2) = 1 / P := by grind
-    rw [e]; grind
+    have ih : s N ≤ (3 : α) - 2 / (2 : α) ^ N := s_bound N
+    have h2 : (0 : α) < 2 := by constructive_linarith
+    have hP : (0 : α) < (2 : α) ^ N := OrderedFieldFacts.pow_pos h2
+    have hf : 1 / (fact (N + 1) : α) ≤ 1 / (2 : α) ^ N := by
+      apply OrderedFieldFacts.one_div_le_one_div hP
+      have := OrderedFieldFacts.natCast_le_natCast_of_le (α := α) (pow2_le_fact N)
+      rw [OrderedFieldFacts.natCast_pow, ← Semiring.ofNat_eq_natCast] at this; exact this
+    show rsum (fun k => 1 / (fact k : α)) (N + 1) + 1 / (fact (N + 1) : α) ≤ 3 - 2 / (2 : α) ^ (N + 1)
+    have hs : s N = rsum (fun k => 1 / (fact k : α)) (N + 1) := rfl
+    rw [← hs, OrderedFieldFacts.pow_succ]
+    have hP0 : (2 : α) ^ N ≠ 0 := OrderedFieldFacts.ne_of_gt hP
+    generalize (2 : α) ^ N = P at *
+    generalize 1 / (fact (N + 1) : α) = r at *
+    have e : 2 / (P * 2) = 1 * P⁻¹ := by
+      rw [OrderedFieldFacts.div_def, OrderedFieldFacts.inv_mul_rev,
+        show (2 : α) * (2⁻¹ * P⁻¹) = (2 * 2⁻¹) * P⁻¹ by constructive_ring,
+        OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt h2)]
+    rw [e]; rw [OrderedFieldFacts.div_def] at ih hf
+    constructive_linarith
 
 /-- **The partial sums never reach 3.** -/
-theorem s_lt_three (N : Nat) : s N < 3 := by
-  have h := s_bound N
-  have hP : (0 : Rat) < (2 : Rat) ^ N := Rat.pow_pos (by decide)
-  have : (0 : Rat) < 2 / (2 : Rat) ^ N := (Rat.lt_div_iff hP).mpr (by grind)
-  grind
+theorem s_lt_three (N : Nat) : s N < (3 : α) := by
+  have h := s_bound (α := α) N
+  have hP : (0 : α) < (2 : α) ^ N := OrderedFieldFacts.pow_pos (by constructive_linarith)
+  have : (0 : α) < 2 / (2 : α) ^ N := by
+    rw [OrderedFieldFacts.div_def]
+    exact OrderedFieldFacts.mul_pos (by constructive_linarith) (OrderedFieldFacts.inv_pos_of_pos hP)
+  constructive_linarith
 
-theorem s_mono {N M : Nat} (h : N ≤ M) : s N ≤ s M :=
-  rsum_mono _ (fun k => one_div_nonneg (Rat.le_of_lt (fact_cast_pos k))) (by constructive_linarith)
+theorem s_mono {N M : Nat} (h : N ≤ M) : s N ≤ (s M : α) :=
+  rsum_mono _ (fun k => OrderedFieldFacts.one_div_nonneg (OrderedFieldFacts.le_of_lt (fact_cast_pos k)))
+    (by constructive_linarith)
 
-theorem s_le_u (N : Nat) : s N ≤ u N := by
+theorem s_le_u (N : Nat) : s N ≤ (u N : α) := by
   unfold u
-  have : 0 ≤ 1 / ((fact N : Rat) * (N : Rat)) :=
-    one_div_nonneg (by have := Rat.mul_le_mul_of_nonneg_left (Rat.natCast_nonneg (a := N)) (Rat.le_of_lt (fact_cast_pos N)); grind)
-  grind
+  have : (0 : α) ≤ 1 / ((fact N : α) * (N : α)) :=
+    OrderedFieldFacts.one_div_nonneg (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt (fact_cast_pos N))
+      OrderedFieldFacts.natCast_nonneg)
+  constructive_linarith
 
 /-- **The upper partner only comes down.** u (N+1) ≤ u N for N ≥ 1. -/
-theorem u_step (N : Nat) (hN : 1 ≤ N) : u (N + 1) ≤ u N := by
-  have hF := fact_cast_pos N
-  have hN1 : (1 : Rat) ≤ (N : Rat) := by
-    have := Rat.natCast_le_natCast.mpr hN; simpa using this
-  show rsum (fun k => 1 / (fact k : Rat)) (N + 1) + 1 / (fact (N + 1) : Rat)
-      + 1 / ((fact (N + 1) : Rat) * ((N + 1 : Nat) : Rat))
-      ≤ rsum (fun k => 1 / (fact k : Rat)) (N + 1) + 1 / ((fact N : Rat) * (N : Rat))
-  have e : (fact (N + 1) : Rat) = ((N : Rat) + 1) * (fact N : Rat) := by
-    show (((N + 1) * fact N : Nat) : Rat) = _
-    rw [Rat.natCast_mul, Rat.natCast_add]; simp
-  have e2 : ((N + 1 : Nat) : Rat) = (N : Rat) + 1 := by rw [Rat.natCast_add]; simp
+theorem u_step (N : Nat) (hN : 1 ≤ N) : u (N + 1) ≤ (u N : α) := by
+  have hF := fact_cast_pos (α := α) N
+  have hN1 : (1 : α) ≤ (N : α) := by
+    have := OrderedFieldFacts.natCast_le_natCast_of_le (α := α) hN; rwa [Semiring.natCast_one] at this
+  show rsum (fun k => 1 / (fact k : α)) (N + 1) + 1 / (fact (N + 1) : α)
+      + 1 / ((fact (N + 1) : α) * ((N + 1 : Nat) : α))
+      ≤ rsum (fun k => 1 / (fact k : α)) (N + 1) + 1 / ((fact N : α) * (N : α))
+  have e : (fact (N + 1) : α) = ((N : α) + 1) * (fact N : α) := by
+    show (((N + 1) * fact N : Nat) : α) = _
+    rw [OrderedFieldFacts.natCast_mul, Semiring.natCast_succ]
+  have e2 : ((N + 1 : Nat) : α) = (N : α) + 1 := Semiring.natCast_succ N
   rw [e, e2]
-  generalize (fact N : Rat) = F at *
-  generalize (N : Rat) = x at *
+  generalize (fact N : α) = F at *
+  generalize (N : α) = x at *
+  have hx1 : (0 : α) < x + 1 := by constructive_linarith
+  have hx0 : (0 : α) < x := by constructive_linarith
+  have hi : (x + 1) * (x + 1)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hx1)
+  have hf : F * F⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hF)
+  have hi0 : (0 : α) ≤ (x + 1)⁻¹ := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos hx1)
+  have hA : 1 / ((x + 1) * F) = F⁻¹ * (x + 1)⁻¹ := by
+    rw [OrderedFieldFacts.div_def, OrderedFieldFacts.one_mul, OrderedFieldFacts.inv_mul_rev]
+  have hB : 1 / ((x + 1) * F * (x + 1)) = (x + 1)⁻¹ * (F⁻¹ * (x + 1)⁻¹) := by
+    rw [OrderedFieldFacts.div_def, OrderedFieldFacts.one_mul, OrderedFieldFacts.inv_mul_rev,
+      OrderedFieldFacts.inv_mul_rev]
+  generalize (x + 1)⁻¹ = i at *
+  generalize F⁻¹ = f at *
   have hgoal : (1 / ((x + 1) * F) + 1 / ((x + 1) * F * (x + 1))) * (F * x) ≤ 1 := by
-    have : (1 / ((x + 1) * F) + 1 / ((x + 1) * F * (x + 1))) * (F * x) = x * (x + 2) / ((x + 1) * (x + 1)) := by grind
-    rw [this]
-    have hpos : (0 : Rat) < (x + 1) * (x + 1) := Rat.mul_pos (by grind) (by grind)
-    exact Rat.not_lt.mp (fun h => by have := (Rat.lt_div_iff hpos).mp h; grind)
-  have hFx : 0 < F * x := Rat.mul_pos hF (by grind)
-  have := le_div_of_mul_le hFx hgoal
-  grind
+    rw [hA, hB]
+    have hxi : x * i = 1 - i := by
+      have : x * i + i = 1 := by rw [show x * i + i = (x + 1) * i by constructive_ring]; exact hi
+      constructive_linarith
+    have hii := OrderedFieldFacts.mul_nonneg hi0 hi0
+    rw [show (f * i + i * (f * i)) * (F * x) = (F * f) * (x * i + (x * i) * i) by constructive_ring, hf, hxi]
+    constructive_linarith
+  have hFx : 0 < F * x := OrderedFieldFacts.mul_pos hF hx0
+  have := OrderedFieldFacts.le_div_of_mul_le hFx hgoal
+  constructive_linarith
 
-theorem u_anti {N M : Nat} (hN : 1 ≤ N) (h : N ≤ M) : u M ≤ u N := by
+theorem u_anti {N M : Nat} (hN : 1 ≤ N) (h : N ≤ M) : u M ≤ (u N : α) := by
   induction M with
   | zero => constructive_linarith
   | succ M ih =>
     rcases Nat.lt_or_ge N (M + 1) with hm | hm
-    · exact Rat.le_trans (u_step M (by constructive_linarith)) (ih (by constructive_linarith))
+    · exact OrderedFieldFacts.le_trans (u_step M (by constructive_linarith)) (ih (by constructive_linarith))
     · have : N = M + 1 := by constructive_linarith
-      subst this; exact Rat.le_refl
+      subst this; exact OrderedFieldFacts.le_refl
 
 /-- **The ceiling.** Every step of the staircase sits under every u N. -/
-theorem stair_le_u (n N : Nat) (hn : 1 ≤ n) (hN : 1 ≤ N) : stair n ≤ u N := by
+theorem stair_le_u (n N : Nat) (hn : 1 ≤ n) (hN : 1 ≤ N) : stair n ≤ (u N : α) := by
   rcases Nat.le_total n N with h | h
-  · exact Rat.le_trans (stair_le_s n hn) (Rat.le_trans (s_mono h) (s_le_u N))
-  · exact Rat.le_trans (stair_le_s n hn) (Rat.le_trans (s_le_u n) (u_anti hN h))
+  · exact OrderedFieldFacts.le_trans (stair_le_s n hn) (OrderedFieldFacts.le_trans (s_mono h) (s_le_u N))
+  · exact OrderedFieldFacts.le_trans (stair_le_s n hn) (OrderedFieldFacts.le_trans (s_le_u n) (u_anti hN h))
 
 /-- **The floor.** For n ≥ N, the staircase is within 3·C(N,2)/n of s N. -/
 theorem s_le_stair (n N : Nat) (hn : 1 ≤ n) (hNn : N ≤ n) :
-    s N - 3 * (tri N : Rat) / (n : Rat) ≤ stair n := by
-  have hN0 : (0 : Rat) < (n : Rat) := Rat.natCast_pos.mpr (by constructive_linarith)
-  obtain ⟨c, hc⟩ : ∃ c : Rat, c = (tri N : Rat) / (n : Rat) := ⟨_, rfl⟩
+    s N - 3 * (tri N : α) / (n : α) ≤ stair n := by
+  have hN0 : (0 : α) < (n : α) := OrderedFieldFacts.natCast_pos.mpr (by constructive_linarith)
+  have hni : (0 : α) ≤ (n : α)⁻¹ := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos hN0)
+  obtain ⟨c, hc⟩ : ∃ c : α, c = (tri N : α) / (n : α) := ⟨_, rfl⟩
   have hc0 : 0 ≤ c := by
-    rw [hc]; exact le_div_of_mul_le hN0 (by have : (0:Rat) ≤ (tri N : Rat) := Rat.natCast_nonneg; grind)
+    rw [hc, OrderedFieldFacts.div_def]; exact OrderedFieldFacts.mul_nonneg OrderedFieldFacts.natCast_nonneg hni
   -- drop the layers above N
-  have h1 : rsum (wt n) (N + 1) ≤ stair n := by
+  have h1 : rsum (wt n) (N + 1) ≤ (stair n : α) := by
     rw [stair_eq_cube]; exact rsum_mono _ (wt_nonneg n) (by constructive_linarith)
   -- each kept layer is at least 1/k! - c/k!
-  have h2 : rsum (fun k => 1 / (fact k : Rat) + (-c) * (1 / (fact k : Rat))) (N + 1) ≤ rsum (wt n) (N + 1) := by
+  have h2 : rsum (fun k => 1 / (fact k : α) + (-c) * (1 / (fact k : α))) (N + 1) ≤ rsum (wt n) (N + 1) := by
     apply rsum_le
     intro k hk
-    have hg := wt_ge n k hn (by constructive_linarith)
-    have hK := fact_cast_pos k
-    have ht : (tri k : Rat) / ((n : Rat) * (fact k : Rat)) ≤ c * (1 / (fact k : Rat)) := by
-      have htk : (tri k : Rat) ≤ (tri N : Rat) := Rat.natCast_le_natCast.mpr (tri_mono (by constructive_linarith))
-      apply Rat.not_lt.mp
-      intro hlt
-      have hNK : 0 < (n : Rat) * (fact k : Rat) := Rat.mul_pos hN0 hK
-      have := (Rat.lt_div_iff hNK).mp hlt
-      have e : c * (1 / (fact k : Rat)) * ((n : Rat) * (fact k : Rat)) = (tri N : Rat) := by
-        rw [hc]; grind
-      grind
-    grind
+    have hg := wt_ge (α := α) n k hn (by constructive_linarith)
+    have hK := fact_cast_pos (α := α) k
+    have ht : (tri k : α) / ((n : α) * (fact k : α)) ≤ c * (1 / (fact k : α)) := by
+      have htk : (tri k : α) ≤ (tri N : α) :=
+        OrderedFieldFacts.natCast_le_natCast_of_le (tri_mono (by constructive_linarith))
+      have hKi : (0 : α) ≤ (fact k : α)⁻¹ := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos hK)
+      rw [hc, OrderedFieldFacts.div_def, OrderedFieldFacts.div_def, OrderedFieldFacts.div_def,
+        OrderedFieldFacts.inv_mul_rev, OrderedFieldFacts.one_mul,
+        show (tri N : α) * (n : α)⁻¹ * (fact k : α)⁻¹ = (tri N : α) * ((fact k : α)⁻¹ * (n : α)⁻¹) by constructive_ring]
+      exact OrderedFieldFacts.mul_le_mul_of_nonneg_right htk (OrderedFieldFacts.mul_nonneg hKi hni)
+    constructive_linarith
   rw [rsum_add, rsum_mul] at h2
-  have hs : rsum (fun k => 1 / (fact k : Rat)) (N + 1) = s N := rfl
+  have hs : rsum (fun k => 1 / (fact k : α)) (N + 1) = s N := rfl
   rw [hs] at h2
-  have h3 := s_lt_three N
-  have hs0 : 0 ≤ s N := rsum_nonneg _ _ (fun k _ => one_div_nonneg (Rat.le_of_lt (fact_cast_pos k)))
-  have h4 : c * s N ≤ c * 3 := Rat.mul_le_mul_of_nonneg_left (Rat.le_of_lt h3) hc0
-  have e : 3 * (tri N : Rat) / (n : Rat) = c * 3 := by rw [hc]; grind
+  have h3 := s_lt_three (α := α) N
+  have h4 : c * s N ≤ c * 3 := OrderedFieldFacts.mul_le_mul_of_nonneg_left (OrderedFieldFacts.le_of_lt h3) hc0
+  have e : 3 * (tri N : α) / (n : α) = c * 3 := by
+    rw [hc, OrderedFieldFacts.div_def, OrderedFieldFacts.div_def]; constructive_ring
   rw [e]
-  grind
+  constructive_linarith
+
+/-- Cancelling a positive factor keeps a strict bound: a·c < b·c with c ≥ 0 gives a < b. -/
+theorem lt_of_mul_lt_mul_right {a b c : α} (h : a * c < b * c) (hc : 0 ≤ c) : a < b :=
+  OrderedFieldFacts.lt_of_le_imp_false fun hba =>
+    OrderedFieldFacts.lt_irrefl _ (OrderedFieldFacts.lt_of_lt_of_le h (OrderedFieldFacts.mul_le_mul_of_nonneg_right hba hc))
 
 /-- **The staircase climbs.** (1 + 1/n)ⁿ < (1 + 1/(n+1))ⁿ⁺¹ for n ≥ 1. -/
-theorem stair_lt_succ (n : Nat) (hn : 1 ≤ n) : stair n < stair (n + 1) := by
-  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  have hA : stair (m + 1) * ((m + 1 : Nat) : Rat) ^ (m + 1) = ((m + 2 : Nat) : Rat) ^ (m + 1) := by
-    unfold stair; rw [← mul_pow']; congr 1
-    have : ((m + 1 : Nat) : Rat) ≠ 0 := natcast_ne (by constructive_linarith)
-    rw [Rat.natCast_add, Rat.natCast_add] at *; grind
-  have hB : stair (m + 2) * ((m + 2 : Nat) : Rat) ^ (m + 2) = ((m + 3 : Nat) : Rat) ^ (m + 2) := by
-    unfold stair; rw [← mul_pow']; congr 1
-    have : ((m + 2 : Nat) : Rat) ≠ 0 := natcast_ne (by constructive_linarith)
-    rw [Rat.natCast_add, Rat.natCast_add] at *; grind
-  have hnat := Rat.natCast_lt_natCast.mpr (stair_nat_lt m)
-  simp only [Rat.natCast_mul, Rat.natCast_pow] at hnat
-  have e : ((m + 2 : Nat) : Rat) ^ (2 * (m + 1) + 1) = ((m + 2 : Nat) : Rat) ^ (m + 1) * ((m + 2 : Nat) : Rat) ^ (m + 2) := by
+theorem stair_lt_succ (n : Nat) (hn : 1 ≤ n) : stair n < (stair (n + 1) : α) := by
+  cases n with
+  | zero => exact absurd hn (by decide)
+  | succ m =>
+  have cast2 : ∀ j : Nat, ((j + 1 : Nat) : α) * (1 + 1 / ((j + 1 : Nat) : α)) = ((j + 2 : Nat) : α) := by
+    intro j
+    have hj : ((j + 1 : Nat) : α) ≠ 0 := OrderedFieldFacts.natCast_ne_zero (by constructive_linarith)
+    rw [show j + 2 = (j + 1) + 1 from rfl, Semiring.natCast_succ (j + 1),
+      show ((j + 1 : Nat) : α) * (1 + 1 / ((j + 1 : Nat) : α)) = ((j + 1 : Nat) : α) + 1 / ((j + 1 : Nat) : α) * ((j + 1 : Nat) : α) by
+        constructive_ring,
+      OrderedFieldFacts.div_mul_cancel hj]
+  have hA : stair (m + 1) * ((m + 1 : Nat) : α) ^ (m + 1) = ((m + 2 : Nat) : α) ^ (m + 1) := by
+    unfold stair; rw [← mul_pow', OrderedFieldFacts.mul_comm, cast2]
+  have hB : stair (m + 2) * ((m + 2 : Nat) : α) ^ (m + 2) = ((m + 3 : Nat) : α) ^ (m + 2) := by
+    unfold stair; rw [← mul_pow', OrderedFieldFacts.mul_comm, cast2 (m + 1)]
+  have hnat := OrderedFieldFacts.natCast_lt_natCast_of_lt (α := α) (stair_nat_lt m)
+  rw [OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_pow, OrderedFieldFacts.natCast_pow,
+    OrderedFieldFacts.natCast_pow] at hnat
+  have e : ((m + 2 : Nat) : α) ^ (2 * (m + 1) + 1) = ((m + 2 : Nat) : α) ^ (m + 1) * ((m + 2 : Nat) : α) ^ (m + 2) := by
     rw [← pow_add']; congr 1; constructive_linarith
   rw [e, ← hA, ← hB] at hnat
-  have hP : (0 : Rat) < ((m + 1 : Nat) : Rat) ^ (m + 1) := Rat.pow_pos (Rat.natCast_pos.mpr (by constructive_linarith))
-  have hS : (0 : Rat) < ((m + 2 : Nat) : Rat) ^ (m + 2) := Rat.pow_pos (Rat.natCast_pos.mpr (by constructive_linarith))
-  have hPS := Rat.mul_pos hP hS
-  apply Rat.lt_of_mul_lt_mul_right (c := ((m + 1 : Nat) : Rat) ^ (m + 1) * ((m + 2 : Nat) : Rat) ^ (m + 2)) _ (Rat.le_of_lt hPS)
-  generalize ((m + 1 : Nat) : Rat) ^ (m + 1) = P at *
-  generalize ((m + 2 : Nat) : Rat) ^ (m + 2) = S at *
-  generalize ((m + 3 : Nat) : Rat) ^ (m + 2) = T at *
-  grind
+  have hP : (0 : α) < ((m + 1 : Nat) : α) ^ (m + 1) :=
+    OrderedFieldFacts.pow_pos (OrderedFieldFacts.natCast_pos.mpr (by constructive_linarith))
+  have hS : (0 : α) < ((m + 2 : Nat) : α) ^ (m + 2) :=
+    OrderedFieldFacts.pow_pos (OrderedFieldFacts.natCast_pos.mpr (by constructive_linarith))
+  have hPS := OrderedFieldFacts.mul_pos hP hS
+  apply lt_of_mul_lt_mul_right (c := ((m + 1 : Nat) : α) ^ (m + 1) * ((m + 2 : Nat) : α) ^ (m + 2)) _
+    (OrderedFieldFacts.le_of_lt hPS)
+  generalize ((m + 1 : Nat) : α) ^ (m + 1) = P at *
+  generalize ((m + 2 : Nat) : α) ^ (m + 2) = S at *
+  generalize ((m + 3 : Nat) : α) ^ (m + 2) = T at *
+  rw [show stair (m + 1) * (P * S) = stair (m + 1) * P * S by constructive_ring,
+    show stair (m + 1 + 1) * (P * S) = P * (stair (m + 2) * S) by constructive_ring]
+  exact hnat
+
+end Order
+
+/-! Cached values (docs/CACHED-VALUES.md): computed once here, by the kernel, and cited by name after. -/
+/-- Cached: e's lower cut at N = 10 is s 10 = 9864101/3628800 = 2.71828180…. -/
+theorem cached_e_lower_cut_s_at_10 : (s 10 : Rat) = 9864101 / 3628800 := by decide +kernel
+/-- Cached: e's upper cut at N = 10 is u 10 = 4697191/1728000 = 2.71828182…. -/
+theorem cached_e_upper_cut_u_at_10 : (u 10 : Rat) = 4697191 / 1728000 := by decide +kernel
 
 /-! ## Small checks, computed exactly by the kernel -/
 
 /-- Layer k of the 100-cube against 1/k!: k = 3 gives 0.9702/6 versus 1/6. -/
-example : wt 100 3 = 4851 / 30000 := by decide +kernel
+example : (wt 100 3 : Rat) = 4851 / 30000 := by decide +kernel
 /-- e is trapped: s 10 = 2.71828180… and u 10 = 2.71828183…. -/
-example : (27182818 / 10000000 : Rat) < s 10 ∧ u 10 < 27182819 / 10000000 := by
+example : (27182818 / 10000000 : Rat) < s 10 ∧ (u 10 : Rat) < 27182819 / 10000000 := by
   rw [cached_e_lower_cut_s_at_10, cached_e_upper_cut_u_at_10]; decide +kernel
 /-- The staircase at n = 100 is about 2.7048. -/
-example : (2704 / 1000 : Rat) < stair 100 ∧ stair 100 < 2705 / 1000 := by decide +kernel
+example : (2704 / 1000 : Rat) < stair 100 ∧ (stair 100 : Rat) < 2705 / 1000 := by decide +kernel
 
 end CircleOp.E

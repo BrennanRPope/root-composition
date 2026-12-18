@@ -36,7 +36,7 @@ theorem rsum_congr {f g : Nat → Rat} : ∀ m, (∀ k, k < m → f k = g k) →
   | 0, _ => rfl
   | m + 1, h => by simp only [rsum]; rw [rsum_congr m (fun k hk => h k (by constructive_linarith)), h m (by constructive_linarith)]
 
-theorem rsum_zero (m : Nat) : rsum (fun _ => 0) m = 0 := by
+theorem rsum_zero (m : Nat) : rsum (fun _ => (0 : Rat)) m = 0 := by
   induction m with
   | zero => rfl
   | succ m ih => simp only [rsum, ih]; decide +kernel

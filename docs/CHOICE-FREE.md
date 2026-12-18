@@ -148,6 +148,12 @@ their checked versions are in the library.
   the discriminant's sign (page 9.2.5.2) and the alternating-sum bracket (page 9.2.5.3.14). The circle-operation field's F4
   is now a test that says whether an element is on the wall (Brennan's pick, "Switch to zero test"), the way a
   discrete field is stated; the meadows' rule it replaced, back (back a) = a, is proved from it (`back_back`).
+- **Dec 18, 2026: e's staircase in any ordered field.** Page 0.3.1's e (the staircase (1 + 1/n)ⁿ, the partial sums
+  s N and their upper partners u N, and the floor and ceiling that trap e) now holds in any ordered field, proved with
+  `constructive_ring` and `constructive_linarith`; the whole-number facts under it (the cube's layer counts on page
+  0.1.2, Bernoulli's inequality, the collision count) were rewritten without `grind`, `omega` or `simp`. The fraction
+  helpers it kept for itself moved to the shared facts (`OrderedFieldFacts`). The kernel's exact values (s 10, u 10)
+  stay computed at `Rat`. 43 names came off the list.
 - **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
   facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
 

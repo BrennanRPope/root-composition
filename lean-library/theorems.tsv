@@ -2062,6 +2062,7 @@ FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.inv_ne_
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.inv_nonneg_of_nonneg	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.inv_pos	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.inv_pos_of_pos	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.le_div_of_mul_le	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.le_of_eq	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.le_of_lt	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.le_of_lt_imp_false	
@@ -2082,6 +2083,7 @@ FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_com
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_inv_cancel	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_le_mul_of_nonneg_left	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_le_mul_of_nonneg_right	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_le_of_le_div	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_left_comm	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_lt_mul_of_pos_left	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.mul_lt_mul_of_pos_right	
@@ -2097,9 +2099,11 @@ FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.natCast
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.natCast_lt_natCast	propext
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.natCast_lt_natCast_of_lt	propext
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.natCast_mul	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.natCast_ne_zero	propext
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.natCast_nonneg	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.natCast_pos	propext
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.natCast_pow	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.ne_of_gt	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.neg_add	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.neg_mul	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.neg_neg	
@@ -2109,6 +2113,9 @@ FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.ofNat_m
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.ofNat_ne_zero	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.ofNat_nonneg	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.ofNat_pos	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.one_div_le_one_div	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.one_div_nonneg	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.one_div_pos	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.one_mul	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.pow_add	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.pow_nonneg	
@@ -2185,11 +2192,11 @@ FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_neg	p
 FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_pos	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_side	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__TryMoves	Moves.TryMoves.stretch_aside_size	propext, Classical.choice, Quot.sound
-FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.absorb	propext, Classical.choice, Quot.sound
+FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.absorb	propext
 FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.fact_pos	propext
 FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.layer_eq_zero	propext
 FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.layer_self	propext
-FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.layer_step	propext, Classical.choice, Quot.sound
+FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.layer_step	propext
 FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.layer_succ_succ	
 FusedAlgebra.Lean_0_1_2__Cube	CircleOp.Cube.layer_zero_right	
 FusedAlgebra.Lean_0_1__Base	CircleOp.circInv_circ	propext
@@ -2950,45 +2957,42 @@ FusedAlgebra.Topics.Lean_0_2_3__RungShape	RungShape.sheet_rung1	propext, Classic
 FusedAlgebra.Topics.Lean_0_2_3__RungShape	RungShape.sheet_rung1_lens	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_2_3__RungShape	RungShape.twist_dial	propext
 FusedAlgebra.Topics.Lean_0_2_3__RungShape	RungShape.twist_rung1	propext
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.bernoulli	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.bernoulli_strict	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.binomial	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.bernoulli	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.bernoulli_strict	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.binomial	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.cached_e_lower_cut_s_at_10	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.cached_e_upper_cut_u_at_10	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.collisions	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.fact_cast_pos	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.fall_le_pow	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.inv_pow_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.layer_fact_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.layer_mul_fact	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.le_div_of_mul_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.natcast_ne	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.one_div_le_one_div	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.one_div_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.collisions	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.fact_cast_pos	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.fall_le_pow	
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.inv_pow_mul	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.layer_fact_le	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.layer_mul_fact	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.lt_of_mul_lt_mul_right	
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.pow2_le_fact	propext
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_add	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_mono	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_shift	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.s_bound	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.s_le_stair	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.s_le_u	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.s_lt_three	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.s_mono	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.stair_eq_cube	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.stair_eq_mpow	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.stair_le_s	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.stair_le_u	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.stair_lt_succ	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.stair_nat_lt	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_add	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_le	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_mono	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_mul	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_nonneg	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.rsum_shift	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.s_bound	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.s_le_stair	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.s_le_u	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.s_lt_three	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.s_mono	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.stair_eq_cube	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.stair_eq_mpow	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.stair_le_s	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.stair_le_u	propext, Quot.sound
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.stair_lt_succ	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.stair_nat_lt	propext
 FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.tri_mono	propext
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.u_anti	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.u_step	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.wt_ge	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.wt_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.wt_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.u_anti	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.u_step	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.wt_ge	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.wt_le	propext
+FusedAlgebra.Topics.Lean_0_3_1__E	CircleOp.E.wt_nonneg	
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.G.ext'	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.G.ext'_iff	propext
 FusedAlgebra.Topics.Lean_0_3_2__Pi	PiCircle.circ_self_zero	propext, Classical.choice, Quot.sound
@@ -3773,7 +3777,7 @@ FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap	FractionalPowerset.SupportCoun
 FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap	FractionalPowerset.SupportCountGap.held_at_least_power_of_two_when_support_size_occurs	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap	FractionalPowerset.SupportCountGap.held_at_least_term	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap	FractionalPowerset.SupportCountGap.held_polynomial_when_support_bounded	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap	FractionalPowerset.SupportCountGap.layer_at_most_power	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap	FractionalPowerset.SupportCountGap.layer_at_most_power	propext
 FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap	FractionalPowerset.SupportCountGap.layer_diagonal_grows_with_axis	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap	FractionalPowerset.SupportCountGap.layer_grows_with_axis	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_4_5_1__SupportCountGap	FractionalPowerset.SupportCountGap.middle_layer_at_least_power_of_two	propext, Classical.choice, Quot.sound

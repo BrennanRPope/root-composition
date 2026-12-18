@@ -65,9 +65,9 @@ def wallisRatio (n : Nat) : Rat :=
 theorem wallisRatio_pos (m : Nat) : 0 < wallisRatio (m + 1) := by
   unfold wallisRatio
   have h1 := pow_pos_of_pos (show (0 : Rat) < 16 by decide) (m + 1)
-  have h2 := pow_pos_of_pos (fact_cast_pos (m + 1)) 4
+  have h2 := pow_pos_of_pos (fact_cast_pos (α := Rat) (m + 1)) 4
   have h3 : (0 : Rat) < ((m + 1 : Nat) : Rat)⁻¹ := Rat.inv_pos.mpr (nat_pos m)
-  have h4 : (0 : Rat) < (((fact (2 * (m + 1)) : Rat) ^ 2)⁻¹) := Rat.inv_pos.mpr (pow_pos_of_pos (fact_cast_pos _) 2)
+  have h4 : (0 : Rat) < (((fact (2 * (m + 1)) : Rat) ^ 2)⁻¹) := Rat.inv_pos.mpr (pow_pos_of_pos (fact_cast_pos (α := Rat) _) 2)
   exact Rat.mul_pos (Rat.mul_pos h1 h2) (Rat.mul_pos h3 h4)
 
 theorem two_wallisRatio_pos (m : Nat) : 0 < 2 * wallisRatio (m + 1) := Rat.mul_pos (by decide) (wallisRatio_pos m)
@@ -78,8 +78,8 @@ theorem log_two_wallisRatio (m : Nat) :
   -- the atoms: log 2, log n, log n!, log (2n)!
   have hn := nat_pos m
   have h2 : (0 : Rat) < 2 := by decide
-  have hf := fact_cast_pos (m + 1)
-  have hF := fact_cast_pos (2 * (m + 1))
+  have hf := fact_cast_pos (α := Rat) (m + 1)
+  have hF := fact_cast_pos (α := Rat) (2 * (m + 1))
   have h2n : (0 : Rat) < ((2 * m + 1 + 1 : Nat) : Rat) := nat_pos (2 * m + 1)
   -- 2 w(n) = 2^(4n+1) · (n!)^4 · n⁻¹ · ((2n)!²)⁻¹
   have h16 : (16 : Rat) = 2 ^ 4 := by decide
@@ -211,7 +211,7 @@ theorem wallisRatio_mul_middle (n : Nat) (hn : 0 < n) :
     ((n : Rat) * middleShare n * middleShare n) * wallisRatio n = 1 := by
   have F := middleShare_factorials n
   have hn' : (0 : Rat) < (n : Rat) := Rat.natCast_pos.mpr hn
-  have Fp := fact_cast_pos (2 * n)
+  have Fp := fact_cast_pos (α := Rat) (2 * n)
   have u : (n : Rat)⁻¹ * (n : Rat) = 1 := Rat.inv_mul_cancel _ (by grind)
   have w : (((fact (2 * n) : Rat) ^ 2)⁻¹) * ((fact (2 * n) : Rat) ^ 2) = 1 :=
     Rat.inv_mul_cancel _ (by have := GammaTForm.pow_pos_of_pos Fp 2; grind)

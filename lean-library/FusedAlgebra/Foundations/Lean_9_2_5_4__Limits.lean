@@ -198,7 +198,7 @@ theorem e_gap_le (N : Nat) : u (N + 1) - s (N + 1) ≤ 1 / ((N : Rat) + 1) := by
   have hle : (N : Rat) + 1 ≤ (fact (N + 1) : Rat) * ((N + 1 : Nat) : Rat) := by
     have := yield_product_monotone_in_one_input .weak .first hF (yield_weak_bound_from_strict_bound hN)
     push_cast at *; grind
-  have := one_div_le_one_div hN hle
+  have := OrderedFieldFacts.one_div_le_one_div hN hle
   grind
 
 /-- e as a number: lower cuts s (n + 1) = 1/0! + … + 1/(n + 1)!, upper cuts u (n + 1). -/
@@ -213,7 +213,7 @@ def e : Bracket where
     refine ⟨N, Rat.le_trans (e_gap_le N) ?_⟩
     have hpos : 0 < 1 / ε := by rw [Rat.div_def, Rat.one_mul]; exact yield_inverse_keeps_sign_above_zero .strict hε
     have h1 : 1 / ε ≤ (N : Rat) + 1 := by grind
-    have := one_div_le_one_div hpos h1
+    have := OrderedFieldFacts.one_div_le_one_div hpos h1
     have h2 : 1 / (1 / ε) = ε := by
       rw [Rat.div_def, Rat.div_def, Rat.one_mul, Rat.one_mul, Rat.inv_inv]
     grind

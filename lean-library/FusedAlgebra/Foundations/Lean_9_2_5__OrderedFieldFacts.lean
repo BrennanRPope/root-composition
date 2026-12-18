@@ -358,6 +358,33 @@ theorem inv_nonneg_of_nonneg {a : α} (h : 0 ≤ a) : 0 ≤ a⁻¹ :=
   | .inl h => le_of_lt (inv_pos_of_pos h)
   | .inr h => by rw [← h, Field.inv_zero]; exact le_refl
 
+theorem ne_of_gt {a b : α} (h : b < a) : a ≠ b := fun e => lt_irrefl a (e ▸ h)
+
+theorem natCast_ne_zero {a : Nat} (h : a ≠ 0) : (Nat.cast a : α) ≠ 0 :=
+  ne_of_gt (natCast_pos.mpr (Nat.pos_of_ne_zero h))
+
+/-- Dividing keeps a bound: if a·c ≤ b with c > 0, then a ≤ b / c. -/
+theorem le_div_of_mul_le {a b c : α} (hc : 0 < c) (h : a * c ≤ b) : a ≤ b / c := by
+  have := mul_le_mul_of_nonneg_right h (le_of_lt (inv_pos_of_pos hc))
+  rwa [mul_assoc, mul_inv_cancel c (ne_of_gt hc), mul_one, ← div_def] at this
+
+/-- Multiplying back: if a ≤ b / c with c > 0, then a·c ≤ b. -/
+theorem mul_le_of_le_div {a b c : α} (hc : 0 < c) (h : a ≤ b / c) : a * c ≤ b := by
+  have := mul_le_mul_of_nonneg_right h (le_of_lt hc)
+  rwa [div_mul_cancel (ne_of_gt hc)] at this
+
+theorem one_div_nonneg {a : α} (ha : 0 ≤ a) : 0 ≤ 1 / a := by
+  rw [div_def, one_mul]; exact inv_nonneg_of_nonneg ha
+
+theorem one_div_pos {a : α} (ha : 0 < a) : 0 < 1 / a := by
+  rw [div_def, one_mul]; exact inv_pos_of_pos ha
+
+theorem one_div_le_one_div {a b : α} (hb : 0 < b) (h : b ≤ a) : 1 / a ≤ 1 / b := by
+  have ha : 0 < a := lt_of_lt_of_le hb h
+  apply le_div_of_mul_le hb
+  have h1 := mul_le_mul_of_nonneg_left h (one_div_nonneg (le_of_lt ha))
+  rwa [div_mul_cancel (ne_of_gt ha)] at h1
+
 end OrderedFieldFacts
 
 end OrderedFieldFacts
