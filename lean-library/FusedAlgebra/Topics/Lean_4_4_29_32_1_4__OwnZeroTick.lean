@@ -38,8 +38,15 @@
      `steer_two_frames`, `readings_flat`, `readings_turned` (one shared record leaves {c, c} or {c + 1, c − 1}, the same
      mix); `steeredNoSignal_iff_noSignal` (no signal through that record is all of round 5's assumption);
      `cubic_steered_signals`; miss kept: `tally_reads_flat` (a tally can't be steered).
+  J. Round 7. The three reading rules round 6 assumed, derived, every proof free of choice: `far_update_is_contraction`
+     (a far reading that adds over records and leaves unlinked pairs alone is the contraction Φ w);
+     `keeps_mix_forces_frame` (outcomes that keep every near mix form a frame); `sidePicks_member_by_member` (a reading
+     that adds over side picks is the sum over members, axiom 1b); `reading_is_quadratic`,
+     `readingNoSignal_iff_expectedValue` (a reading that can't signal is an expected value, from the parallelogram rule
+     and `secondDiff_quadratic`); `displacement_weighted_noSignal`; miss kept: `quartic_reading_signals`.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 namespace OwnZeroTick
 
 /-! ## A–B. A tick that can't tell where the frame's zero, or its rest, sits -/
@@ -382,41 +389,79 @@ def SteeredNoSignal (F : Int → Int) : Prop :=
   ∀ c : Int, (((frameFlat.map sharedRecord.steer).map (dispReading c)).map F).sum =
     (((frameTurned.map sharedRecord.steer).map (dispReading c)).map F).sum
 
-/-- A pull whose second difference vanishes everywhere is a straight line. -/
+/-- **A constant second difference makes a parabola, on the whole numbers ahead.** -/
+theorem secondDiff_nat (F : Int → Int) (w : Int) (h : ∀ c, F (c + 1) + F (c - 1) = F c + F c + 2 * w) :
+    ∀ n : Nat, F n = F 0 + n * (F 1 - F 0) + n * (n - 1) * w ∧
+      F ((n : Int) + 1) = F 0 + ((n : Int) + 1) * (F 1 - F 0) + ((n : Int) + 1) * ((n : Int) + 1 - 1) * w := by
+  intro n
+  induction n with
+  | zero =>
+    refine ⟨?_, ?_⟩
+    · show F 0 = F 0 + 0 * (F 1 - F 0) + 0 * (0 - 1) * w
+      constructive_ring
+    · show F (0 + 1) = F 0 + (0 + 1) * (F 1 - F 0) + (0 + 1) * (0 + 1 - 1) * w
+      have e : (0 : Int) + 1 = 1 := rfl
+      rw [e]
+      constructive_ring
+  | succ m ih =>
+    obtain ⟨a, b⟩ := ih
+    have hm := h ((m : Int) + 1)
+    rw [Int.add_sub_cancel] at hm
+    have cast : ((m + 1 : Nat) : Int) = (m : Int) + 1 := rfl
+    rw [cast]
+    refine ⟨b, ?_⟩
+    have hx : F ((m : Int) + 1 + 1) = (F ((m : Int) + 1) + F ((m : Int) + 1) + 2 * w) - F (m : Int) :=
+      by constructive_linarith
+    rw [hx, a, b]
+    constructive_ring
+
+/-- **A constant second difference makes a parabola.** Plain words: if every step's change grows by the same amount
+2w, the values lie on one parabola through the first two. Formally: F(c + 1) + F(c − 1) = 2F(c) + 2w for all c gives
+F(d) = F(0) + d·(F(1) − F(0)) + d·(d − 1)·w, for every whole number d at once. -/
+theorem secondDiff_quadratic (F : Int → Int) (w : Int)
+    (h : ∀ c, F (c + 1) + F (c - 1) = F c + F c + 2 * w) (d : Int) :
+    F d = F 0 + d * (F 1 - F 0) + d * (d - 1) * w := by
+  cases d with
+  | ofNat n => exact (secondDiff_nat F w h n).1
+  | negSucc n =>
+    -- read the line backwards: G(x) = F(−x) has the same second difference
+    have hG : ∀ c, F (-(c + 1)) + F (-(c - 1)) = F (-c) + F (-c) + 2 * w := by
+      intro c
+      have hc := h (-(c + 1))
+      have e1 : -(c + 1) + 1 = -c := by constructive_ring
+      have e2 : -(c + 1) - 1 = -(c + 1 + 1) := by constructive_ring
+      have e3 : -(c - 1) = -(c + 1) + 1 + 1 := by constructive_ring
+      have e4 : -c = -(c + 1) + 1 := by constructive_ring
+      have hc1 := h (-(c + 1) + 1)
+      rw [e3]
+      rw [e4]
+      have e5 : -(c + 1) + 1 - 1 = -(c + 1) := by constructive_ring
+      rw [e5] at hc1
+      constructive_linarith
+    have r := (secondDiff_nat (fun x => F (-x)) w hG (n + 1)).1
+    have h0 := h 0
+    have z1 : (0 : Int) + 1 = 1 := rfl
+    have z2 : (0 : Int) - 1 = -1 := rfl
+    rw [z1, z2] at h0
+    have neg0 : -(0 : Int) = 0 := rfl
+    have neg1 : -(1 : Int) = -1 := rfl
+    simp only [neg0] at r
+    have cast : (Int.negSucc n) = -(((n + 1 : Nat) : Int)) := rfl
+    rw [cast, r]
+    have cast2 : (((n + 1 : Nat) : Int)) = (n : Int) + 1 := rfl
+    rw [cast2]
+    have hF1 : F (-1) = F 0 + F 0 - F 1 + 2 * w := by constructive_linarith
+    rw [hF1]
+    constructive_ring
+
+/-- A pull whose second difference vanishes everywhere is a straight line (the zero-growth case of
+`secondDiff_quadratic`). -/
 theorem secondDiff_line (F : Int → Int) (h : ∀ c, F (c + 1) + F (c - 1) = F c + F c) (d : Int) :
     F d = F 0 + d * (F 1 - F 0) := by
-  have up : ∀ n : Nat, F (n : Int) = F 0 + n * (F 1 - F 0) ∧ F ((n : Int) + 1) = F 0 + ((n : Int) + 1) * (F 1 - F 0) := by
-    intro n
-    induction n with
-    | zero => simp; grind
-    | succ m ih =>
-      obtain ⟨a, b⟩ := ih
-      have hm := h ((m : Int) + 1)
-      have e : (m : Int) + 1 - 1 = m := by omega
-      rw [e] at hm
-      push_cast
-      constructor
-      · exact b
-      · grind
-  have down : ∀ n : Nat, F (-(n : Int)) = F 0 + (-(n : Int)) * (F 1 - F 0) ∧
-      F (-(n : Int) + 1) = F 0 + (-(n : Int) + 1) * (F 1 - F 0) := by
-    intro n
-    induction n with
-    | zero => simp; grind
-    | succ m ih =>
-      obtain ⟨a, b⟩ := ih
-      have hm := h (-(m : Int))
-      have e1 : -(m : Int) - 1 = -((m : Int) + 1) := by omega
-      have e2 : -((m : Int) + 1) + 1 = -(m : Int) := by omega
-      rw [e1] at hm
-      push_cast
-      rw [e2]
-      constructor
-      · grind
-      · exact a
-  rcases Int.eq_nat_or_neg d with ⟨n, rfl | rfl⟩
-  · exact (up n).1
-  · exact (down n).1
+  have h' : ∀ c, F (c + 1) + F (c - 1) = F c + F c + 2 * 0 := by
+    intro c; rw [h c]; constructive_ring
+  rw [secondDiff_quadratic F 0 h' d]
+  constructive_ring
 
 /-- **Steering does round 5's whole job.** No signal through this one shared record is exactly no signal for every
 pair of collections with the same mix: both say the pull is a straight line. -/
@@ -441,4 +486,247 @@ theorem steeredNoSignal_iff_noSignal (F : Int → Int) : SteeredNoSignal F ↔ N
 {2, 0} here, and one tick of w·d³ tells them apart (2w against 8w). -/
 theorem cubic_steered_signals (w : Int) (hw : w ≠ 0) : ¬ SteeredNoSignal (fun d => w * d ^ 3) :=
   fun h => cubic_pull_signals w hw ((steeredNoSignal_iff_noSignal _).1 h)
+/-! ## J. Round 7: the three reading rules, from side picks and no signalling -/
+
+/-! ### Rule 3: a collection is pulled member by member (axiom 1b) -/
+
+/-- **Sum of a reading over a collection.** -/
+def sumOver (f : Int × Int → Int) : List (Int × Int) → Int
+  | [] => 0
+  | v :: l => f v + sumOver f l
+
+/-- **Adds over side picks.** Plain words: reading two collections put together (axiom 1b's side picks) gives the two
+readings added. Formally: T (l ++ l') = T l + T l'. -/
+def AddsOverSidePicks (T : List (Int × Int) → Int) : Prop :=
+  ∀ l l', T (l ++ l') = T l + T l'
+
+/-- **Each member is read by itself.** Plain words: a reading that adds over side picks is the sum of what it gives
+each member alone, so a collection is pulled member by member. Formally: T l = Σ_{v ∈ l} T [v]. -/
+theorem sidePicks_member_by_member (T : List (Int × Int) → Int) (h : AddsOverSidePicks T) :
+    ∀ l, T l = sumOver (fun v => T [v]) l := by
+  have h0 : T [] = 0 := by
+    have e := h [] []
+    have n : ([] : List (Int × Int)) ++ [] = [] := rfl
+    rw [n] at e
+    constructive_linarith
+  intro l
+  induction l with
+  | nil => exact h0
+  | cons v l ih =>
+    have e := h [v] l
+    have n : [v] ++ l = v :: l := rfl
+    rw [n] at e
+    rw [e, ih]
+    rfl
+
+/-! ### Rule 1: the update after a far reading is the contraction (axiom 1b and locality) -/
+
+/-- Records of two cells add entry by entry (side picks of records). -/
+def JointRecord2.add (Φ Ψ : JointRecord2) : JointRecord2 :=
+  ⟨Φ.e00 + Ψ.e00, Φ.e01 + Ψ.e01, Φ.e10 + Ψ.e10, Φ.e11 + Ψ.e11⟩
+
+/-- **The record of two unlinked cells**, near value a and far value b: the product a ⊗ b (C120). -/
+def JointRecord2.unlinked (a b : Int × Int) : JointRecord2 :=
+  ⟨a.1 * b.1, a.1 * b.2, a.2 * b.1, a.2 * b.2⟩
+
+/-- **The update after a far reading is forced.** Plain words: suppose a far reading (1) adds over records put
+together, and (2) on two unlinked cells leaves the near value as it was, weighted only by what the far cell held.
+Then it is reading the record along one far vector w: the near cell is left holding Φ w. Formally: if
+R (Φ + Ψ) = R Φ + R Ψ and R (a ⊗ b) = λ(b)·a, then R Φ = Φ w with w = (λ(1, 0), λ(0, 1)). -/
+theorem far_update_is_contraction (R : JointRecord2 → Int × Int) (wt : Int × Int → Int)
+    (hadd : ∀ Φ Ψ, R (Φ.add Ψ) = ((R Φ).1 + (R Ψ).1, (R Φ).2 + (R Ψ).2))
+    (hloc : ∀ a b, R (JointRecord2.unlinked a b) = (wt b * a.1, wt b * a.2)) (Φ : JointRecord2) :
+    R Φ = Φ.steer (wt (1, 0), wt (0, 1)) := by
+  obtain ⟨p, r, q, s⟩ := Φ
+  have split : (⟨p, r, q, s⟩ : JointRecord2) =
+      (JointRecord2.unlinked (p, q) (1, 0)).add (JointRecord2.unlinked (r, s) (0, 1)) := by
+    simp only [JointRecord2.add, JointRecord2.unlinked]
+    congr 1 <;> constructive_ring
+  conv => lhs; rw [split]
+  rw [hadd, hloc, hloc]
+  simp only [JointRecord2.steer]
+  congr 1 <;> constructive_ring
+
+/-- **Which far readings are complete is forced too.** Plain words: if a pair of far outcomes leaves every near mix as
+it was (scaled by c), it is a frame: two orthogonal far vectors of the same length. Formally: if nearMix [Φ u, Φ u'] =
+c·ΦΦᵀ for every Φ, then u₁² + u'₁² = c, u₂² + u'₂² = c and u₁u₂ + u'₁u'₂ = 0 (the converse is
+`far_reading_keeps_mix`). -/
+theorem keeps_mix_forces_frame (u u' : Int × Int) (c : Int)
+    (h : ∀ Φ : JointRecord2, nearMix [Φ.steer u, Φ.steer u'] =
+      (c * (Φ.e00 * Φ.e00 + Φ.e01 * Φ.e01), c * (Φ.e00 * Φ.e10 + Φ.e01 * Φ.e11),
+       c * (Φ.e10 * Φ.e10 + Φ.e11 * Φ.e11))) :
+    u.1 * u.1 + u'.1 * u'.1 = c ∧ u.2 * u.2 + u'.2 * u'.2 = c ∧ u.1 * u.2 + u'.1 * u'.2 = 0 := by
+  have e := h sharedRecord
+  obtain ⟨x, y⟩ := u
+  obtain ⟨x', y'⟩ := u'
+  simp only [nearMix, sharedRecord, JointRecord2.steer, List.map_cons, List.map_nil, List.sum_cons,
+    List.sum_nil] at e
+  have e1 := congrArg Prod.fst e
+  have e2 := congrArg (fun t => t.2.1) e
+  have e3 := congrArg (fun t => t.2.2) e
+  simp only at e1 e2 e3
+  refine ⟨?_, ?_, ?_⟩
+  · have l : (1 * x + 0 * y) * (1 * x + 0 * y) + ((1 * x' + 0 * y') * (1 * x' + 0 * y') + 0) = x * x + x' * x' := by
+      constructive_ring
+    have rr : c * (1 * 1 + 0 * 0) = c := by constructive_ring
+    rw [← l, e1, rr]
+  · have l : (0 * x + 1 * y) * (0 * x + 1 * y) + ((0 * x' + 1 * y') * (0 * x' + 1 * y') + 0) = y * y + y' * y' := by
+      constructive_ring
+    have rr : c * (0 * 0 + 1 * 1) = c := by constructive_ring
+    rw [← l, e3, rr]
+  · have l : (1 * x + 0 * y) * (0 * x + 1 * y) + ((1 * x' + 0 * y') * (0 * x' + 1 * y') + 0) = x * y + x' * y' := by
+      constructive_ring
+    have rr : c * (1 * 0 + 0 * 1) = 0 := by constructive_ring
+    rw [← l, e2, rr]
+
+/-! ### Rule 2: a reading that can't signal is an expected value -/
+
+/-- **A weighted reading that sends no signal.** Plain words: G gives each two-entry record a weighted reading (its
+reading times its weight); two collections this cell can't tell apart (the same mix) must read the same total.
+Formally: nearMix l = nearMix l' → Σ_l G = Σ_l' G. -/
+def ReadingNoSignal (G : Int × Int → Int) : Prop :=
+  ∀ l l' : List (Int × Int), nearMix l = nearMix l' → sumOver G l = sumOver G l'
+
+/-- **An expected value.** Plain words: the weighted reading of a record v under the matrix [[a, b], [b, d]].
+Formally: vᵀ M v = a·v₁² + 2b·v₁v₂ + d·v₂². -/
+def expectedValue (a b d : Int) (v : Int × Int) : Int :=
+  a * (v.1 * v.1) + 2 * b * (v.1 * v.2) + d * (v.2 * v.2)
+
+theorem sumOver_expectedValue (a b d : Int) (l : List (Int × Int)) :
+    sumOver (expectedValue a b d) l = a * (nearMix l).1 + 2 * b * (nearMix l).2.1 + d * (nearMix l).2.2 := by
+  induction l with
+  | nil => simp only [sumOver, nearMix, List.map_nil, List.sum_nil]; constructive_ring
+  | cons v l ih =>
+    simp only [sumOver, nearMix, List.map_cons, List.sum_cons] at ih ⊢
+    rw [ih]
+    simp only [expectedValue]
+    constructive_ring
+
+/-- **Every expected value reads without signalling** (the linear theory's own rule). -/
+theorem expectedValue_noSignal (a b d : Int) : ReadingNoSignal (expectedValue a b d) := by
+  intro l l' h
+  rw [sumOver_expectedValue, sumOver_expectedValue, h]
+
+theorem reading_zero (G : Int × Int → Int) (h : ReadingNoSignal G) : G (0, 0) = 0 := by
+  have e := h [(0, 0)] [] (by simp only [nearMix, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; rfl)
+  simp only [sumOver] at e
+  constructive_linarith
+
+/-- **The parallelogram rule.** Plain words: the pair {u + v, u − v} and the doubled pair {u, u, v, v} hold the same
+mix, so a reading that can't signal reads them alike. Formally: G(u + v) + G(u − v) = 2G(u) + 2G(v). -/
+theorem reading_parallelogram (G : Int × Int → Int) (h : ReadingNoSignal G) (u v : Int × Int) :
+    G (u.1 + v.1, u.2 + v.2) + G (u.1 - v.1, u.2 - v.2) = G u + G u + 2 * G v := by
+  have mix : nearMix [(u.1 + v.1, u.2 + v.2), (u.1 - v.1, u.2 - v.2)] = nearMix [u, u, v, v] := by
+    simp only [nearMix, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+    congr 1
+    · constructive_ring
+    · congr 1 <;> constructive_ring
+  have e := h _ _ mix
+  simp only [sumOver] at e
+  constructive_linarith
+
+/-- The point u + c·v on the line through u along v. -/
+def linePoint (u v : Int × Int) (c : Int) : Int × Int := (u.1 + c * v.1, u.2 + c * v.2)
+
+theorem reading_on_line (G : Int × Int → Int) (h : ReadingNoSignal G) (u v : Int × Int) (d : Int) :
+    G (linePoint u v d) = G u + d * (G (u.1 + v.1, u.2 + v.2) - G u) + d * (d - 1) * G v := by
+  have step : ∀ c, G (linePoint u v (c + 1)) + G (linePoint u v (c - 1)) =
+      G (linePoint u v c) + G (linePoint u v c) + 2 * G v := by
+    intro c
+    have p := reading_parallelogram G h (linePoint u v c) v
+    have e1 : linePoint u v (c + 1) = ((linePoint u v c).1 + v.1, (linePoint u v c).2 + v.2) := by
+      simp only [linePoint]; congr 1 <;> constructive_ring
+    have e2 : linePoint u v (c - 1) = ((linePoint u v c).1 - v.1, (linePoint u v c).2 - v.2) := by
+      simp only [linePoint]; congr 1 <;> constructive_ring
+    rw [e1, e2]
+    exact p
+  have q := secondDiff_quadratic (fun c => G (linePoint u v c)) (G v) step d
+  have z0 : linePoint u v 0 = u := by
+    simp only [linePoint]; congr 1 <;> constructive_ring
+  have z1 : linePoint u v 1 = (u.1 + v.1, u.2 + v.2) := by
+    simp only [linePoint]; congr 1 <;> constructive_ring
+  simp only [z0, z1] at q
+  exact q
+
+/-- **Rule 2: a reading that can't signal is an expected value.** Plain words: if no far reading may change the total
+this cell reads, then its weighted reading is a quadratic form in the record's two entries, the expected value of
+one matrix, fixed by three readings: (1, 0), (0, 1) and (1, 1). Formally: G(x, y) = x²·G(1, 0) +
+x·y·(G(1, 1) − G(1, 0) − G(0, 1)) + y²·G(0, 1). Known as the solution of the quadratic functional equation (Jordan and
+von Neumann 1935); here on whole numbers, from mixes. -/
+theorem reading_is_quadratic (G : Int × Int → Int) (h : ReadingNoSignal G) (x y : Int) :
+    G (x, y) = x * x * G (1, 0) + x * y * (G (1, 1) - G (1, 0) - G (0, 1)) + y * y * G (0, 1) := by
+  have g0 := reading_zero G h
+  -- along the y-direction from (x, 0)
+  have a := reading_on_line G h (x, 0) (0, 1) y
+  have ea : linePoint (x, 0) (0, 1) y = (x, y) := by
+    simp only [linePoint]; congr 1 <;> constructive_ring
+  rw [ea] at a
+  -- G(x, 0) along the x-direction from 0
+  have b := reading_on_line G h (0, 0) (1, 0) x
+  have eb : linePoint (0, 0) (1, 0) x = (x, 0) := by
+    simp only [linePoint]; congr 1 <;> constructive_ring
+  have eb1 : ((0 : Int) + 1, (0 : Int) + 0) = (1, 0) := rfl
+  rw [eb, eb1, g0] at b
+  -- G(x, 1) along the x-direction from (0, 1)
+  have c := reading_on_line G h (0, 1) (1, 0) x
+  have ec : linePoint (0, 1) (1, 0) x = (x, 1) := by
+    simp only [linePoint]; congr 1 <;> constructive_ring
+  have ec1 : ((0 : Int) + 1, (1 : Int) + 0) = (1, 1) := rfl
+  rw [ec, ec1] at c
+  have ea1 : (x + 0, (0 : Int) + 1) = (x, 1) := by congr 1 <;> constructive_ring
+  simp only at a
+  rw [ea1, c, b] at a
+  rw [a]
+  constructive_ring
+
+/-- **No signal and expected value are the same rule.** -/
+theorem readingNoSignal_iff_expectedValue (G : Int × Int → Int) :
+    ReadingNoSignal G ↔ ∀ v : Int × Int, 2 * G v = expectedValue (2 * G (1, 0))
+      (G (1, 1) - G (1, 0) - G (0, 1)) (2 * G (0, 1)) v := by
+  constructor
+  · intro h v
+    obtain ⟨x, y⟩ := v
+    rw [reading_is_quadratic G h x y]
+    simp only [expectedValue]
+    constructive_ring
+  · intro hv l l' hm
+    have two : ∀ m : List (Int × Int), 2 * sumOver G m = sumOver (expectedValue (2 * G (1, 0))
+        (G (1, 1) - G (1, 0) - G (0, 1)) (2 * G (0, 1))) m := by
+      intro m
+      induction m with
+      | nil => simp only [sumOver]; constructive_ring
+      | cons v m ih =>
+        simp only [sumOver]
+        rw [← ih, ← hv v]
+        constructive_ring
+    have e : 2 * sumOver G l = 2 * sumOver G l' := by
+      rw [two, two, expectedValue_noSignal _ _ _ l l' hm]
+    constructive_linarith
+
+/-- **The displacement reading is one.** The round-6 displacement, weighted by |v|², is the expected value of
+D = c·I + σₓ, so it reads without signalling. -/
+theorem displacement_weighted_noSignal (c : Int) :
+    ReadingNoSignal (fun v => c * (v.1 * v.1 + v.2 * v.2) + 2 * v.1 * v.2) := by
+  intro l l' hm
+  have e : ∀ m : List (Int × Int), sumOver (fun v => c * (v.1 * v.1 + v.2 * v.2) + 2 * v.1 * v.2) m =
+      sumOver (expectedValue c 1 c) m := by
+    intro m
+    induction m with
+    | nil => rfl
+    | cons v m ih =>
+      simp only [sumOver]
+      rw [ih]
+      simp only [expectedValue]
+      congr 1
+      constructive_ring
+  rw [e, e, expectedValue_noSignal c 1 c l l' hm]
+
+/-- **A miss kept: a quartic reading signals.** {(1, 1), (1, −1)} and {(1, 0), (1, 0), (0, 1), (0, 1)} hold the same
+mix, yet v₁⁴ reads 2 against 2 and (v₁ + v₂)⁴ reads 16 against 4. -/
+theorem quartic_reading_signals : ¬ ReadingNoSignal (fun v => (v.1 + v.2) * (v.1 + v.2) * ((v.1 + v.2) * (v.1 + v.2))) := by
+  intro h
+  have e := h [(1, 1), (1, -1)] [(1, 0), (1, 0), (0, 1), (0, 1)] (by decide)
+  revert e
+  decide
+
 end OwnZeroTick

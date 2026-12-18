@@ -8,7 +8,8 @@
 
 **Adopted (Dec 5, 03:06, Brennan: "Both"): axiom 6's tick part now rests on "a pull is a meeting with the neighbours".**
 **Narrowed (Dec 18, 2026, Brennan: "Narrow the flag"): the pull's straight-line part is proved (rounds 5 and 6); the
-flag stays on building the pull from meetings and on three standard reading rules.**
+flag stays on building the pull from meetings and on three standard reading rules, which round 7 derives from plainer
+starting points (Dec 18, 2026); taking them off the flag waits on his word.**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -238,6 +239,51 @@ what is still unproven on Dec 18, 2026 (Brennan: "Narrow the flag"): the straigh
 the build of a pull from meetings with the neighbours stays flagged with these three reading rules
 ([AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
+## Round 7: the three reading rules (Dec 18, 2026)
+
+> Brennan, Dec 18, 2026, to "Should I start deriving the three reading rules that axiom 6's proof still assumes?":
+> "Start it"
+
+**Result. All three reading rules now follow from plainer starting points, in core Lean with whole numbers and no
+appeal to choice. The update after a far reading comes from records adding up and a far reading touching only the far
+cell. "Each member is pulled by its own reading" comes from totals adding over side picks (axiom 1b). And "the
+displacement is an expected value" comes from no signalling itself: a reading that can't signal obeys the
+parallelogram law, so it is quadratic, which is what an expected value is.**
+
+![Left: the parallelogram law, which no signal forces on a reading. Middle: {(1, 1), (1, −1)} and {(1, 0), (1, 0),
+(0, 1), (0, 1)} have the same mix. Right: the expected value (x + y)² reads 4 on both; the quartic (x + y)⁴ reads 16
+against 4, so it would signal](figures/reading_rules.png)
+
+27. **Rule 3, member by member.** A total that adds over side picks (axiom 1b: T(l ++ l′) = T(l) + T(l′)) is the sum
+    of each member's own reading (`sidePicks_member_by_member`). Nothing else is needed.
+28. **Rule 1, the update.** Suppose a far reading adds over joint records (records of two cells add entry by entry)
+    and, on an unlinked record (the product of a near part a and a far part b), only scales a by a weight of b.
+    Then it sends every record Φ to Φ steered by (w(1, 0), w(0, 1)): the update Φu, a contraction of the far index
+    (`far_update_is_contraction`). Which far vectors can be read is pinned too: two far outcomes that keep every near
+    mix must form a frame, orthogonal with equal lengths (`keeps_mix_forces_frame`).
+29. **Rule 2, the expected value.** Call a reading of single states no-signalling when its total over a collection
+    depends only on the collection's mix, Σ v vᵀ. The collections {u + v, u − v} and {u, u, v, v} share a mix, so
+    G(u + v) + G(u − v) = 2 G(u) + 2 G(v) (`reading_parallelogram`). Along any line that is a constant second
+    difference, which makes G quadratic there (`secondDiff_quadratic`, `reading_on_line`); stitched across lines,
+    G(x, y) = x²·G(1, 0) + xy·(G(1, 1) − G(1, 0) − G(0, 1)) + y²·G(0, 1) (`reading_is_quadratic`). So a reading sends
+    no signal exactly when it is the expected value of a matrix (`readingNoSignal_iff_expectedValue`), and round
+    6's displacement c·I + σₓ is one (`displacement_weighted_noSignal`).
+
+**Refactor flagged.** Round 6's `secondDiff_line` was rebuilt on the new `secondDiff_quadratic`, with the same
+statement, and no longer reaches choice; it came off the choice to-do list.
+
+**Miss kept.** The quartic reading (x + y)⁴ reads 16 on {(1, 1), (1, −1)} and 4 on {(1, 0), (1, 0), (0, 1), (0, 1)},
+the same mix, so it signals (`quartic_reading_signals`). That is the reading-side twin of round 5's cubic pull: what
+no signalling rules out is everything but the quadratic.
+
+**What it still rests on, and what it could become.** The rules are now consequences, not assumptions, but each
+rests on a plainer one: that a cell's mix, Σ v vᵀ, is everything here that a reading can see; that a far reading
+touches only the far cell (locality on unlinked records); and no signalling as a principle (used directly, not through
+C98, which leans on axiom 6, so nothing goes round in a circle). Those are smaller and single-purpose. The first could
+become a derivation from axiom 2's own zero (the mix as what a frame keeps), the second is the shape of a meeting of
+two, and the third is *nothing outruns the wall*. Taking the three rules off axiom 6's flag is an axiom-page change, so
+it waits for Brennan's word.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -266,7 +312,11 @@ Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS
 - Section H: integers, with whole-number weights (a collection repeats values); steering, a far reading leaving
   this cell in either of two collections with the same mix, is assumed (Hughston, Jozsa and Wootters 1993).
 - Section I: whole-number amplitudes; a far reading along u leaves Φ u, the displacement is the expected value of
-  D = c·I + σₓ, and each member of a collection is pulled by its own reading (standard reading rules, assumed).
+  D = c·I + σₓ, and each member of a collection is pulled by its own reading (standard reading rules, assumed in
+  round 6 and derived in section J).
+- Section J: whole numbers. Rule 3 assumes totals add over side picks (axiom 1b). Rule 1 assumes a far reading adds
+  over joint records and, on unlinked records, scales the near part by a weight of the far part. Rule 2 assumes a
+  reading sends no signal: its total over a collection depends only on the mix Σ v vᵀ.
 - Modelling readings: a pull on a cell is its meeting with its neighbours' displacements, built by the operation
   (round 2); a frame's history entries share the frame's zero (axiom 2 on a record, as in C120); the frame's
   zero of rate is its own too (axiom 2 on the step); a tick reads only the last two entries (C113).
@@ -289,16 +339,23 @@ Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS
   its mirror, and the reading that it does axiom 6's linearity job. Known (round 6): steering and the
   basis-independence of the far reading (Schrödinger 1935; Hughston, Jozsa and Wootters 1993; the maximally entangled
   pair). Ours: the core-Lean whole-number version, and that one shared pair's second difference already gives the
-  whole of round 5.
+  whole of round 5. Known (round 7): a parallelogram-law form is quadratic (Jordan and von Neumann 1935); probability
+  readings on mixes are expected values (Gleason 1957; Busch 2003 for readings on collections); the update as a
+  contraction or partial trace (standard). Ours: the core-Lean, whole-number, choice-free versions, and that the three
+  reading rules axiom 6's proof used follow from additivity, locality and no signalling.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py). Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py). Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
 
 - L. Verlet, "Computer experiments on classical fluids", Phys. Rev. 159 (1967) 98.
 - Y. Kuramoto, "Self-entrainment of a population of coupled non-linear oscillators", Lecture Notes in Physics 39 (1975) 420.
+- P. Jordan and J. von Neumann, "On inner products in linear, metric spaces", Ann. of Math. 36 (1935) 719.
+- A. M. Gleason, "Measures on the closed subspaces of a Hilbert space", J. Math. Mech. 6 (1957) 885.
+- P. Busch, "Quantum states and generalized observables: a simple proof of Gleason's theorem", Phys. Rev. Lett. 91
+  (2003) 120403.
 - 4.4.29.18 (clock sync: only rate sync slows clocks), 4.4.29.32.1.2 (C119), 4.4.29.32.1.3 (C120), 6.2.9.3.1.1 (C113) and 0.4.4.1 (C115) in this repo.

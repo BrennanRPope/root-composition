@@ -5549,7 +5549,6 @@ OwnZeroTick.noSignal_linear
 OwnZeroTick.noSignal_nat
 OwnZeroTick.readings_turned
 OwnZeroTick.ring3_zero
-OwnZeroTick.secondDiff_line
 OwnZeroTick.steeredNoSignal_iff_noSignal
 OwnZeroTick.sum_map_line
 OwnZeroTick.tick0_rest
