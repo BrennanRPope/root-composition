@@ -481,7 +481,15 @@ theorem angleRate_anti {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) : angleRate y �
 
 end Generic
 
-theorem angleRate_nonneg (s : Rat) : 0 ≤ angleRate s := OrderedFieldFacts.le_of_lt (GregoryAngle.inv_one_add_sq s).1
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
+theorem angleRate_nonneg (s : α) : 0 ≤ angleRate s := OrderedFieldFacts.le_of_lt (GregoryAngle.inv_one_add_sq s).1
+
+end Generic
+
 
 /-- The angle area climbs across [u, v] by between (v − u)/(1 + v²) and (v − u)/(1 + u²). -/
 theorem angleArea_rise {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) :
