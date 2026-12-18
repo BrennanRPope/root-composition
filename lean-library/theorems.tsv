@@ -413,8 +413,11 @@ FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.pythagoras	propex
 FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.pythagoras_plain	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.sqrt2	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase	Moves.Showcase.tilted_sides	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.two_share_a_column	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.yield_collision_witness_pair	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.collision_of_holes	propext
+FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.length_dropHole	
+FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.mem_dropHole_of_ne	
+FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.two_share_a_column	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_10__GolfPigeonhole	Moves.ProofGolf.Pigeonhole.yield_collision_witness_pair	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_11__GolfHalting	Moves.ProofGolf.Halting.halting_by_diagonal	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM	Moves.ProofGolf.AMGM.am_gm	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM	Moves.ProofGolf.AMGM.mean_nonneg	propext, Classical.choice, Quot.sound
@@ -472,12 +475,12 @@ FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.str
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.walk_gcd	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.walk_spin	propext, Classical.choice
 FusedAlgebra.Foundations.Lean_9_2_5_3_7__GolfBezout	Moves.ProofGolf.Bezout.bezout	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor	Moves.ProofGolf.Cantor.cantor_by_flip	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor	Moves.ProofGolf.Cantor.cantor_by_flip	propext
 FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor	Moves.ProofGolf.Cantor.view_as_mirror_about_half	propext
-FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor	Moves.ProofGolf.Cantor.view_as_mirror_about_half_moves	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor	Moves.ProofGolf.Cantor.view_as_mirror_about_half_moves	propext
 FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor	Moves.ProofGolf.Cantor.yield_diagonal_missing_row_witness	
 FusedAlgebra.Foundations.Lean_9_2_5_3_9__GolfRussell	Moves.ProofGolf.Russell.russell_bool	Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_3_9__GolfRussell	Moves.ProofGolf.Russell.russell_by_flip	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_9__GolfRussell	Moves.ProofGolf.Russell.russell_by_flip	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.dvd_fac	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.fac_pos	
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.infinitely_many_primes	propext, Classical.choice, Quot.sound

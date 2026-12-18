@@ -4716,8 +4716,6 @@ Moves.ProofGolf.Bezout.bezout
 Moves.ProofGolf.CRT.crt
 Moves.ProofGolf.CRT.crt_unique
 Moves.ProofGolf.CRT.exists_modEq_one_zero_of_coprime
-Moves.ProofGolf.Cantor.cantor_by_flip
-Moves.ProofGolf.Cantor.view_as_mirror_about_half_moves
 Moves.ProofGolf.DyadicDial.WellOrderedSizes.irrefl
 Moves.ProofGolf.DyadicDial.dial_levels_grow
 Moves.ProofGolf.DyadicDial.no_dyadic_dial_nat
@@ -4740,11 +4738,8 @@ Moves.ProofGolf.Necklaces.mem_strings
 Moves.ProofGolf.Necklaces.strings_nodup
 Moves.ProofGolf.Necklaces.walk_gcd
 Moves.ProofGolf.Necklaces.walk_spin
-Moves.ProofGolf.Pigeonhole.two_share_a_column
-Moves.ProofGolf.Pigeonhole.yield_collision_witness_pair
 Moves.ProofGolf.ReverseTriangle.nonneg_of_pos_mul_nonneg
 Moves.ProofGolf.ReverseTriangle.yield_lower_bound_by_reverse_triangle
-Moves.ProofGolf.Russell.russell_by_flip
 Moves.ProofGolf.Wilson.alt_layer_by_turn
 Moves.ProofGolf.Wilson.wilson_in_moves
 Moves.ProofGolf.Young.am_gm_ne

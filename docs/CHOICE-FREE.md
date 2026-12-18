@@ -205,6 +205,10 @@ their checked versions are in the library.
   at 1, eˣ's first lower end being nonnegative and (1 + x)² ≤ eˣ · eˣ now hold in any ordered field. 6 names came off.
   What stays on those pages is stated at fractions by nature (worked values to so many places, and e = exp 1, which
   reads its starting step off core's fraction rounding).
+- **Dec 18, 2026: Cantor and the pigeonhole.** The flip's "1 − a is never a" is now an even-odd check on whole numbers,
+  not omega. The pigeonhole (yield collision witness pair) no longer argues by contradiction: it takes out the first
+  pigeon's hole and goes on with one hole fewer, with its own small "drop a hole" on lists, since core's
+  `List.erase` lemmas and `List.Nodup.length_le_of_subset` reach choice. 5 names came off.
 - **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
   facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
