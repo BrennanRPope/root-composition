@@ -218,8 +218,8 @@ open Bracket
 
 /-- Every fraction has a whole number at or above it (the Archimedean step), for core Lean's `Rat`. -/
 instance : OrderedFieldFacts.Archimedean Rat where
-  exists_nat_ge x := by
-    refine ⟨x.ceil.toNat, ?_⟩
+  wholeAbove x := x.ceil.toNat
+  le_wholeAbove x := by
     have h1 := @Rat.le_ceil x
     have h2 : (x.ceil : Int) ≤ (x.ceil.toNat : Int) := Int.self_le_toNat _
     have h3 : ((x.ceil : Int) : Rat) ≤ ((x.ceil.toNat : Int) : Rat) := Rat.intCast_le_intCast.mpr h2

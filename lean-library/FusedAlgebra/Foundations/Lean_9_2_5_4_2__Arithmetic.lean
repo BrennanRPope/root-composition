@@ -227,43 +227,43 @@ theorem one_add_sq_le_exp_mul_exp (x : Rat) (hx : 0 ≤ x) :
 
 /-- e² to three places, as a product of two numbers: 7.389 ≤ e · e ≤ 7.390 (e² = 7.38905…). -/
 theorem exp_one_sq_three_places :
-    ofRat (7389 / 1000 : Rat) ≤ mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide)) ∧
-      mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide)) ≤ ofRat (7390 / 1000 : Rat) := by
-  have he : exp 1 = expOfNonneg 1 (by decide) := by simp only [exp]; rfl
+    ofRat (7389 / 1000 : Rat) ≤ mulOfNonneg (exp (1 : Rat)) (exp (1 : Rat)) (exp_lo_zero_nonneg (1 : Rat) (by decide)) (exp_lo_zero_nonneg (1 : Rat) (by decide)) ∧
+      mulOfNonneg (exp (1 : Rat)) (exp (1 : Rat)) (exp_lo_zero_nonneg (1 : Rat) (by decide)) (exp_lo_zero_nonneg (1 : Rat) (by decide)) ≤ ofRat (7390 / 1000 : Rat) := by
+  have he : exp (1 : Rat) = expOfNonneg (1 : Rat) (by decide) := by simp only [exp]; rfl
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
-    have hs : (7389 / 1000 : Rat) ≤ expSum 1 (8 + expStart 1) * expSum 1 (8 + expStart 1) := by
+    have hs : (7389 / 1000 : Rat) ≤ expSum (1 : Rat) (8 + expStart (1 : Rat)) * expSum (1 : Rat) (8 + expStart (1 : Rat)) := by
       rw [cached_exp_one_lower_cut_at_step_8]; decide +kernel
-    have := (mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide))).lo_le_hi_any 8 m
-    have hl : (mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide))).lo 8
-        = expSum 1 (8 + expStart 1) * expSum 1 (8 + expStart 1) := by
-      show (exp 1).lo 8 * (exp 1).lo 8 = _; rw [he]; rfl
+    have := (mulOfNonneg (exp (1 : Rat)) (exp (1 : Rat)) (exp_lo_zero_nonneg (1 : Rat) (by decide)) (exp_lo_zero_nonneg (1 : Rat) (by decide))).lo_le_hi_any 8 m
+    have hl : (mulOfNonneg (exp (1 : Rat)) (exp (1 : Rat)) (exp_lo_zero_nonneg (1 : Rat) (by decide)) (exp_lo_zero_nonneg (1 : Rat) (by decide))).lo 8
+        = expSum (1 : Rat) (8 + expStart (1 : Rat)) * expSum (1 : Rat) (8 + expStart (1 : Rat)) := by
+      show (exp (1 : Rat)).lo 8 * (exp (1 : Rat)).lo 8 = _; rw [he]; rfl
     rw [hl] at this
     exact Rat.le_trans hs this
   · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
-    have hu : (expSum 1 (8 + expStart 1) + 2 * expTerm 1 (8 + expStart 1)) *
-        (expSum 1 (8 + expStart 1) + 2 * expTerm 1 (8 + expStart 1)) ≤ (7390 / 1000 : Rat) := by
+    have hu : (expSum (1 : Rat) (8 + expStart (1 : Rat)) + 2 * expTerm (1 : Rat) (8 + expStart (1 : Rat))) *
+        (expSum (1 : Rat) (8 + expStart (1 : Rat)) + 2 * expTerm (1 : Rat) (8 + expStart (1 : Rat))) ≤ (7390 / 1000 : Rat) := by
       rw [cached_exp_one_upper_cut_at_step_8]; decide +kernel
-    have := (mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide))).lo_le_hi_any m 8
-    have hh : (mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide))).hi 8
-        = (expSum 1 (8 + expStart 1) + 2 * expTerm 1 (8 + expStart 1)) *
-          (expSum 1 (8 + expStart 1) + 2 * expTerm 1 (8 + expStart 1)) := by
-      show (exp 1).hi 8 * (exp 1).hi 8 = _; rw [he]; rfl
+    have := (mulOfNonneg (exp (1 : Rat)) (exp (1 : Rat)) (exp_lo_zero_nonneg (1 : Rat) (by decide)) (exp_lo_zero_nonneg (1 : Rat) (by decide))).lo_le_hi_any m 8
+    have hh : (mulOfNonneg (exp (1 : Rat)) (exp (1 : Rat)) (exp_lo_zero_nonneg (1 : Rat) (by decide)) (exp_lo_zero_nonneg (1 : Rat) (by decide))).hi 8
+        = (expSum (1 : Rat) (8 + expStart (1 : Rat)) + 2 * expTerm (1 : Rat) (8 + expStart (1 : Rat))) *
+          (expSum (1 : Rat) (8 + expStart (1 : Rat)) + 2 * expTerm (1 : Rat) (8 + expStart (1 : Rat))) := by
+      show (exp (1 : Rat)).hi 8 * (exp (1 : Rat)).hi 8 = _; rw [he]; rfl
     rw [hh] at this
     exact Rat.le_trans this hu
 
 /-- e · e⁻¹ = 1 to three places, with the general product (signs allowed): 0.999 ≤ exp 1 · exp(−1) ≤ 1.001. -/
-theorem exp_mul_exp_neg_near_one : ofRat (999 / 1000 : Rat) ≤ mul (exp 1) (exp (-1)) ∧ mul (exp 1) (exp (-1)) ≤ ofRat (1001 / 1000 : Rat) := by
+theorem exp_mul_exp_neg_near_one : ofRat (999 / 1000 : Rat) ≤ mul (exp (1 : Rat)) (exp (-1 : Rat)) ∧ mul (exp (1 : Rat)) (exp (-1 : Rat)) ≤ ofRat (1001 / 1000 : Rat) := by
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
-    have hs : (999 / 1000 : Rat) ≤ (mul (exp 1) (exp (-1))).lo 6 := by decide +kernel
-    exact Rat.le_trans hs ((mul (exp 1) (exp (-1))).lo_le_hi_any 6 m)
+    have hs : (999 / 1000 : Rat) ≤ (mul (exp (1 : Rat)) (exp (-1 : Rat))).lo 6 := by decide +kernel
+    exact Rat.le_trans hs ((mul (exp (1 : Rat)) (exp (-1 : Rat))).lo_le_hi_any 6 m)
   · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
-    have hu : (mul (exp 1) (exp (-1))).hi 6 ≤ (1001 / 1000 : Rat) := by decide +kernel
-    exact Rat.le_trans ((mul (exp 1) (exp (-1))).lo_le_hi_any m 6) hu
+    have hu : (mul (exp (1 : Rat)) (exp (-1 : Rat))).hi 6 ≤ (1001 / 1000 : Rat) := by decide +kernel
+    exact Rat.le_trans ((mul (exp (1 : Rat)) (exp (-1 : Rat))).lo_le_hi_any m 6) hu
 
 end Moves.Limits

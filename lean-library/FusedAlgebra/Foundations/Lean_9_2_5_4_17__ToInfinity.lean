@@ -266,7 +266,7 @@ theorem expSum_neg_eventually_bounded (x : Rat) (hx : 0 ≤ x) :
   rw [hz] at hg
   have hs : 2 ≤ N := by have : 2 ≤ expStart (size x + size (-x)) := by simp only [expStart]; constructive_linarith
                         constructive_linarith
-  have h1 : expSum 0 N = 1 := by
+  have h1 : expSum (0 : Rat) N = 1 := by
     have := expSum_zero_succ (N - 1); rw [show N - 1 + 1 = N by constructive_linarith] at this; exact this
   rw [h1] at hg
   have h2 : expSum x 2 = 1 + x := by simp [expSum, expTerm]; grind

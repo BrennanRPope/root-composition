@@ -256,23 +256,23 @@ end Points
 
 end Bracket
 
-/-! ## Uses: two builds of e are one number, and exp 0 = 1 -/
+/-! ## Uses: two builds of e are one number, and exp (0 : Rat) = 1 -/
 
 open CircleOp.E CircleOp.Cube
 
-theorem expTerm_one_mul_fact : ∀ k, expTerm 1 k * (fact k : Rat) = 1
+theorem expTerm_one_mul_fact : ∀ k, expTerm (1 : Rat) k * (fact k : Rat) = 1
   | 0 => by show (1 : Rat) * ((1 : Nat) : Rat) = 1; decide +kernel
   | k + 1 => by
     have ih := expTerm_one_mul_fact k
     have hk : ((k : Rat) + 1) ≠ 0 := by have := Rat.natCast_nonneg (a := k); grind
     have hw : ((k : Rat) + 1) * ((k : Rat) + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ hk
-    show expTerm 1 k * (1 * ((k : Rat) + 1)⁻¹) * (((k + 1) * fact k : Nat) : Rat) = 1
+    show expTerm (1 : Rat) k * (1 * ((k : Rat) + 1)⁻¹) * (((k + 1) * fact k : Nat) : Rat) = 1
     push_cast
-    rw [show expTerm 1 k * (1 * ((k : Rat) + 1)⁻¹) * (((k : Rat) + 1) * (fact k : Rat))
-      = (expTerm 1 k * (fact k : Rat)) * (((k : Rat) + 1) * ((k : Rat) + 1)⁻¹) by grind, ih, hw]
+    rw [show expTerm (1 : Rat) k * (1 * ((k : Rat) + 1)⁻¹) * (((k : Rat) + 1) * (fact k : Rat))
+      = (expTerm (1 : Rat) k * (fact k : Rat)) * (((k : Rat) + 1) * ((k : Rat) + 1)⁻¹) by grind, ih, hw]
     decide +kernel
 
-theorem expTerm_one (k : Nat) : expTerm 1 k = 1 / (fact k : Rat) := by
+theorem expTerm_one (k : Nat) : expTerm (1 : Rat) k = 1 / (fact k : Rat) := by
   have h := expTerm_one_mul_fact k
   have hf : (fact k : Rat) ≠ 0 := by
     have := fact_pos k
@@ -280,50 +280,50 @@ theorem expTerm_one (k : Nat) : expTerm 1 k = 1 / (fact k : Rat) := by
     grind
   have hw : (fact k : Rat) * (fact k : Rat)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ hf
   rw [Rat.div_def, Rat.one_mul]
-  calc expTerm 1 k = expTerm 1 k * ((fact k : Rat) * (fact k : Rat)⁻¹) := by rw [hw]; grind
-    _ = (expTerm 1 k * (fact k : Rat)) * (fact k : Rat)⁻¹ := by grind
+  calc expTerm (1 : Rat) k = expTerm (1 : Rat) k * ((fact k : Rat) * (fact k : Rat)⁻¹) := by rw [hw]; grind
+    _ = (expTerm (1 : Rat) k * (fact k : Rat)) * (fact k : Rat)⁻¹ := by grind
     _ = (fact k : Rat)⁻¹ := by rw [h]; grind
 
 /-- The series sum of exp at 1 is e's partial sum. -/
-theorem expSum_one : ∀ L, expSum 1 L = rsum (fun k => 1 / (fact k : Rat)) L
+theorem expSum_one : ∀ L, expSum (1 : Rat) L = rsum (fun k => 1 / (fact k : Rat)) L
   | 0 => rfl
   | L + 1 => by rw [expSum, rsum, expSum_one L, expTerm_one]
 
-theorem expStart_one : expStart 1 = 4 := by decide +kernel
+theorem expStart_one : expStart (1 : Rat) = 4 := by decide +kernel
 
 /-- **e = exp 1**: e built from 1/k! with upper cuts s + 1/(N!·N) (page 9.2.5.4) and exp built from its series with
     upper cuts sum + 2·next term (page 9.2.5.4.1) are the same number. One move: at every step both brackets hold
     the same partial sum. -/
-theorem e_equal_exp_one : e ≈ exp 1 := by
+theorem e_equal_exp_one : e ≈ exp (1 : Rat) := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
-  have h1 : (exp 1).Holds n ((exp 1).lo n) := holds_lo _ n
+  have h1 : (exp (1 : Rat)).Holds n ((exp (1 : Rat)).lo n) := holds_lo _ n
   have h2 : (e : Bracket Rat).Holds n ((e : Bracket Rat).lo (n + 2)) := holds_lo_later (e : Bracket Rat) (by constructive_linarith)
-  refine ⟨(exp 1).lo n, ?_, h1⟩
-  have eq : (exp 1).lo n = e.lo (n + 2) := by
+  refine ⟨(exp (1 : Rat)).lo n, ?_, h1⟩
+  have eq : (exp (1 : Rat)).lo n = e.lo (n + 2) := by
     simp only [exp, show (0 : Rat) ≤ 1 by decide, ↓reduceDIte]
-    show expSum 1 (n + expStart 1) = s (n + 2 + 1)
+    show expSum (1 : Rat) (n + expStart (1 : Rat)) = s (n + 2 + 1)
     rw [expStart_one, expSum_one]; rfl
   rw [eq]; exact h2
 
 /-- exp 0 = 1 exactly: every bracket is [1, 1]. -/
-theorem exp_zero_equal_one : exp 0 ≈ ofRat (1 : Rat) := by
+theorem exp_zero_equal_one : exp (0 : Rat) ≈ ofRat (1 : Rat) := by
   rw [equal_ofRat_iff]
   intro n
-  have t0 : ∀ k, expTerm 0 (k + 1) = 0 := by
-    intro k; show expTerm 0 k * (0 * ((k : Rat) + 1)⁻¹) = 0; grind
-  have s0 : ∀ L, expSum 0 (L + 1) = 1 := by
+  have t0 : ∀ k, expTerm (0 : Rat) (k + 1) = 0 := by
+    intro k; show expTerm (0 : Rat) k * (0 * ((k : Rat) + 1)⁻¹) = 0; grind
+  have s0 : ∀ L, expSum (0 : Rat) (L + 1) = 1 := by
     intro L; induction L with
     | zero => show (0 : Rat) + 1 = 1; decide +kernel
     | succ L ih => rw [expSum, ih, t0]; decide +kernel
   simp only [exp, show (0 : Rat) ≤ 0 by decide, ↓reduceDIte]
-  have hs : n + expStart 0 = (n + expStart 0 - 1) + 1 := by
-    have : 1 ≤ expStart 0 := by unfold expStart; constructive_linarith
+  have hs : n + expStart (0 : Rat) = (n + expStart (0 : Rat) - 1) + 1 := by
+    have : 1 ≤ expStart (0 : Rat) := by unfold expStart; constructive_linarith
     omega
   constructor
-  · show expSum 0 (n + expStart 0) ≤ 1
+  · show expSum (0 : Rat) (n + expStart (0 : Rat)) ≤ 1
     rw [hs, s0]; decide +kernel
-  · show 1 ≤ expSum 0 (n + expStart 0) + 2 * expTerm 0 (n + expStart 0)
+  · show 1 ≤ expSum (0 : Rat) (n + expStart (0 : Rat)) + 2 * expTerm (0 : Rat) (n + expStart (0 : Rat))
     rw [hs, s0, t0]; decide +kernel
 
 /-! ## A number from cuts that never cross

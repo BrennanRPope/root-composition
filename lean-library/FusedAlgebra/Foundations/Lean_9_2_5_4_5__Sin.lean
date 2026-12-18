@@ -56,16 +56,16 @@ theorem sin_one_four_places : ofRat (8414 / 10000 : Rat) ≤ sin 1 ∧ sin 1 ≤
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
-    have hs : (8414 / 10000 : Rat) ≤ altSum (sinTerm 1) (2 * expStart 1 + 2 * 3) := by decide +kernel
+    have hs : (8414 / 10000 : Rat) ≤ altSum (sinTerm 1) (2 * expStart (1 : Rat) + 2 * 3) := by decide +kernel
     have := (sinOfNonneg 1 h1).lo_le_hi_any 3 m
-    have hl : (sinOfNonneg 1 h1).lo 3 = altSum (sinTerm 1) (2 * expStart 1 + 2 * 3) := ofAlternatingFrom_lo _ _ _ _ 3
+    have hl : (sinOfNonneg 1 h1).lo 3 = altSum (sinTerm 1) (2 * expStart (1 : Rat) + 2 * 3) := ofAlternatingFrom_lo _ _ _ _ 3
     rw [hl] at this
     exact Rat.le_trans hs this
   · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
-    have hu : altSum (sinTerm 1) (2 * expStart 1 + (2 * 3 + 1)) ≤ (8415 / 10000 : Rat) := by decide +kernel
+    have hu : altSum (sinTerm 1) (2 * expStart (1 : Rat) + (2 * 3 + 1)) ≤ (8415 / 10000 : Rat) := by decide +kernel
     have := (sinOfNonneg 1 h1).lo_le_hi_any m 3
-    have hh : (sinOfNonneg 1 h1).hi 3 = altSum (sinTerm 1) (2 * expStart 1 + (2 * 3 + 1)) :=
+    have hh : (sinOfNonneg 1 h1).hi 3 = altSum (sinTerm 1) (2 * expStart (1 : Rat) + (2 * 3 + 1)) :=
       ofAlternatingFrom_hi _ _ _ _ 3
     rw [hh] at this
     exact Rat.le_trans this hu
@@ -175,7 +175,7 @@ theorem pw_add (t : Rat) (i : Nat) : ∀ j, pw t (i + j) = pw t i * pw t j
     rw [show i + (j + 1) = (i + j) + 1 by constructive_linarith]
     simp only [pw]; rw [pw_add t i j]; grind
 
-theorem expTerm_eq_pw (t : Rat) : ∀ n, expTerm t n = pw t n * expTerm 1 n
+theorem expTerm_eq_pw (t : Rat) : ∀ n, expTerm t n = pw t n * expTerm (1 : Rat) n
   | 0 => by simp [expTerm, pw]
   | n + 1 => by
     simp only [expTerm, pw]; rw [expTerm_eq_pw t n]; grind
@@ -185,7 +185,7 @@ theorem expTerm_neg_sg (y : Rat) : ∀ n, expTerm (-y) n = sg n * expTerm y n
   | n + 1 => by
     simp only [expTerm, sg]; rw [expTerm_neg_sg y n]; grind
 
-theorem expTerm_zero_succ (n : Nat) : expTerm 0 (n + 1) = 0 := by
+theorem expTerm_zero_succ (n : Nat) : expTerm (0 : Rat) (n + 1) = 0 := by
   simp only [expTerm]; grind
 
 /-! ## cos and sin as the even and odd parts of exp t's series -/
@@ -199,19 +199,19 @@ def sp (t : Rat) (n : Nat) : Rat := sw n * expTerm t n
 /-- Each pair of terms: cos's i-th times cos's j-th plus sin's i-th times sin's j-th is
     cw (i + j) · t^(i+j) · ((−1)ⁱ/i! · 1/j!). -/
 theorem pair_eq (t : Rat) (i j : Nat) :
-    cp t i * cp t j + sp t i * sp t j = (cw (i + j) * pw t (i + j)) * (expTerm (-1) i * expTerm 1 j) := by
+    cp t i * cp t j + sp t i * sp t j = (cw (i + j) * pw t (i + j)) * (expTerm (-1 : Rat) i * expTerm (1 : Rat) j) := by
   have h := cw_mul_add i j
   unfold cp sp
   rw [expTerm_eq_pw t i, expTerm_eq_pw t j, pw_add, expTerm_neg_sg]
-  have e : cw i * (pw t i * expTerm 1 i) * (cw j * (pw t j * expTerm 1 j)) +
-      sw i * (pw t i * expTerm 1 i) * (sw j * (pw t j * expTerm 1 j)) =
-      (cw i * cw j + sw i * sw j) * (pw t i * pw t j * (expTerm 1 i * expTerm 1 j)) := by grind
+  have e : cw i * (pw t i * expTerm (1 : Rat) i) * (cw j * (pw t j * expTerm (1 : Rat) j)) +
+      sw i * (pw t i * expTerm (1 : Rat) i) * (sw j * (pw t j * expTerm (1 : Rat) j)) =
+      (cw i * cw j + sw i * sw j) * (pw t i * pw t j * (expTerm (1 : Rat) i * expTerm (1 : Rat) j)) := by grind
   rw [e, h]; grind
 
 /-- **The diagonals of cos² + sin² vanish past the first**: Σ over i + j = N of the pairs is 1 at N = 0 and 0 after,
-    because Σ (−1)ⁱ/i! · 1/j! over i + j = N is the N-th term of exp (−1 + 1) = exp 0 (the series product). -/
+    because Σ (−1)ⁱ/i! · 1/j! over i + j = N is the N-th term of exp (−1 + 1) = exp (0 : Rat) (the series product). -/
 theorem diag_cos_sin (t : Rat) (N : Nat) :
-    diag (cp t) (cp t) N + diag (sp t) (sp t) N = cw N * pw t N * expTerm 0 N := by
+    diag (cp t) (cp t) N + diag (sp t) (sp t) N = cw N * pw t N * expTerm (0 : Rat) N := by
   have hd := diag_exp (-1) 1 N
   rw [show (-1 : Rat) + 1 = 0 by decide +kernel] at hd
   rw [← hd]

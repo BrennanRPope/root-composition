@@ -35,7 +35,7 @@ theorem yield_power_sum_monotone_in_argument_for_nonnegative_coefficients (a : N
   rsum_le _ _ N fun k _ => yield_product_monotone_in_one_input .weak .second (pow_between hx hxy k).2 (ha k)
 
 /-- The odd coefficients of exp: (1 − (−1)ʲ)/j!, which is 2/j! for odd j and 0 for even j. -/
-def oddCoeff (j : Nat) : Rat := (1 - (-1) ^ j) * expTerm 1 j
+def oddCoeff (j : Nat) : Rat := (1 - (-1) ^ j) * expTerm (1 : Rat) j
 
 theorem oddCoeff_nonneg (j : Nat) : 0 ≤ oddCoeff j := by
   have h1 : 0 ≤ 1 - ((-1 : Rat)) ^ j := by rcases Moves.Limits.GregoryAngle.neg_one_pow_cases j with h | h <;> rw [h] <;> grind

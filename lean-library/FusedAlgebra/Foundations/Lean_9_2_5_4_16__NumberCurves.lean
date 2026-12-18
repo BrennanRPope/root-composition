@@ -363,7 +363,7 @@ theorem expSum_second_close {s t X d : Rat} (hs : -X ≤ s ∧ s ≤ X) (ht : -X
     constructor <;> grind
 
 /-- The series at 0 adds to 1 from its first term on. -/
-theorem expSum_zero_succ : ∀ N, expSum 0 (N + 1) = 1
+theorem expSum_zero_succ : ∀ N, expSum (0 : Rat) (N + 1) = 1
   | 0 => by simp only [expSum, expTerm]; grind
   | N + 1 => by
     have ih := expSum_zero_succ N

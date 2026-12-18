@@ -100,7 +100,7 @@ theorem close_scale_any {F f : Rat → Rat} {a b : Rat} (c : Rat) (hF : CloseAnt
 def seriesPrim (n Q : Nat) : Nat → Rat → Rat
   | 0, _ => 0
   | L + 1, u => seriesPrim n Q L u +
-      expTerm (-1) L * (u ^ (n + (Q + 1) * L + 1) * (((n + (Q + 1) * L : Nat) : Rat) + 1)⁻¹)
+      expTerm (-1 : Rat) L * (u ^ (n + (Q + 1) * L + 1) * (((n + (Q + 1) * L : Nat) : Rat) + 1)⁻¹)
 
 theorem seriesPrim_close {X : Rat} (hX : 0 ≤ X) (n Q : Nat) :
     ∀ L, CloseAntiderivative (seriesPrim n Q L) (fun u => u ^ n * expSum (-(u ^ (Q + 1))) L) 0 X
@@ -112,11 +112,11 @@ theorem seriesPrim_close {X : Rat} (hX : 0 ≤ X) (n Q : Nat) :
     have one : (((n + (Q + 1) * L : Nat) : Rat) + 1)⁻¹ * (((n + (Q + 1) * L : Nat) : Rat) + 1) = 1 := by
       have h := yield_equal_one_from_product_with_inverse .second (((n + (Q + 1) * L : Nat) : Rat) + 1) (by grind)
       simp only [ProductInput.inverseProductIsOne] at h; grind
-    have term := close_scale_any (expTerm (-1) L)
+    have term := close_scale_any (expTerm (-1 : Rat) L)
       (close_scale (((n + (Q + 1) * L : Nat) : Rat) + 1)⁻¹ hw (close_pow hX (n + (Q + 1) * L)))
     refine close_same_rise (close_congr (close_add (seriesPrim_close hX n Q L) term) (fun u _ _ => ?_))
       (fun t => by simp only [seriesPrim]; grind)
-    show u ^ n * expSum (-(u ^ (Q + 1))) L + expTerm (-1) L * ((((n + (Q + 1) * L : Nat) : Rat) + 1)⁻¹ *
+    show u ^ n * expSum (-(u ^ (Q + 1))) L + expTerm (-1 : Rat) L * ((((n + (Q + 1) * L : Nat) : Rat) + 1)⁻¹ *
         ((((n + (Q + 1) * L : Nat) : Rat) + 1) * u ^ (n + (Q + 1) * L))) =
       u ^ n * (expSum (-(u ^ (Q + 1))) L + expTerm (-(u ^ (Q + 1))) L)
     rw [show -(u ^ (Q + 1)) = -1 * u ^ (Q + 1) by grind, expTerm_mul, pow_mul_exp, pow_split u n ((Q + 1) * L)]

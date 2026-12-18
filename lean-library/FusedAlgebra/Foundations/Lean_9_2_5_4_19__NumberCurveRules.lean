@@ -350,7 +350,7 @@ theorem right_equal_sub_of_add_equal {L R S T : Bracket Rat} (h : add L R ≈ S)
     [0, 1] held another way, with the same heights. -/
 theorem area_under_exp_neg_from_one_to_two :
     ((expNegCurve 2 (by decide +kernel)).restrict 1 2 (by decide +kernel) (Rat.le_refl)).area (by decide +kernel) ≈
-      sub (sub (ofRat (1 : Rat)) (exp (-2))) (sub (ofRat (1 : Rat)) (exp (-1))) := by
+      sub (sub (ofRat (1 : Rat)) (exp (-2 : Rat))) (sub (ofRat (1 : Rat)) (exp (-1 : Rat))) := by
   have h2 : (0 : Rat) ≤ 2 := by decide +kernel
   have h1 : (0 : Rat) ≤ 1 := by decide +kernel
   have h12 : (1 : Rat) ≤ 2 := by decide +kernel
@@ -362,7 +362,7 @@ theorem area_under_exp_neg_from_one_to_two :
       exact equal_trans (expNegCurve_value_equal_exp 2 h2 t _) (equal_symm (expNegCurve_value_equal_exp 1 h1 t ht)))
   have h01 := equal_trans hleft (area_under_exp_neg_from_zero 1 h1)
   have e1 : add (((expNegCurve 2 h2).restrict 0 1 (Rat.le_refl) h12).area h1)
-      (((expNegCurve 2 h2).restrict 1 2 h1 (Rat.le_refl)).area h12) ≈ sub (ofRat (1 : Rat)) (exp (-2)) :=
+      (((expNegCurve 2 h2).restrict 1 2 h1 (Rat.le_refl)).area h12) ≈ sub (ofRat (1 : Rat)) (exp (-2 : Rat)) :=
     equal_trans (equal_symm hs) hall
   exact right_equal_sub_of_add_equal e1 h01
 

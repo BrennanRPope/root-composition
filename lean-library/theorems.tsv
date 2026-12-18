@@ -709,41 +709,41 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules	Moves.Limits.NumberCu
 FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules	Moves.Limits.NumberCurves.NumberCurve.value_lo_ge	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules	Moves.Limits.NumberCurves.NumberCurve.value_restrict	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_19__NumberCurveRules	Moves.Limits.NumberCurves.NumberCurve.value_shift	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.antitone_of_step	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.antitone_of_step	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cached_exp_one_lower_cut_at_step_8	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cached_exp_one_upper_cut_at_step_8	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cosTerm_half	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cosTerm_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cosTerm_step_small	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cosTerm_half	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cosTerm_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cosTerm_step_small	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cos_one_four_places	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cos_squeeze	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cos_squeeze	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.cos_three_four_places	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.expSum_mono	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.expTerm_half	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.expTerm_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.expSum_mono	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.expTerm_half	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.expTerm_nonneg	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.exp_neg_one_four_places	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.exp_one_six_places	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.half_le_one	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.half_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.half_step	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.halving_pow	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.halving_to_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.inv_nonneg_of_pos	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.half_step	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.halving_pow	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.halving_to_zero	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.inv_nonneg_of_pos	
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.le_ceil_toNat	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.logTerm_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.logTerm_small	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.logTerm_step	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.log_one_add_le	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.logTerm_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.logTerm_small	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.logTerm_step	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.log_one_add_le	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.log_three_halves_four_places	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.neg_one_pow_even	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.neg_one_pow_odd	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.ofAlternatingFrom_hi	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.ofAlternatingFrom_lo	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.one_add_le_exp	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.pow_le_one_of_le_one	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.ratio_le_half	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.sub_half_sq_le_log_one_add	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.two_mul_le_expStart	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.neg_one_pow_even	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.neg_one_pow_odd	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.ofAlternatingFrom_hi	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.ofAlternatingFrom_lo	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.one_add_le_exp	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.pow_le_one_of_le_one	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.ratio_le_half	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.sub_half_sq_le_log_one_add	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos	Moves.Limits.two_mul_le_expStart	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_20__ChainRule	Moves.Limits.ChainRule.area_under_substitution_check	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_20__ChainRule	Moves.Limits.ChainRule.expNegPowCurve_value_equal_exp	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_20__ChainRule	Moves.Limits.ChainRule.powRate_boundedBy	propext, Classical.choice, Quot.sound
@@ -1872,7 +1872,6 @@ FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.Bracket.yield_upper_b
 FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.e_gap_le	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.e_le_three	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.e_seven_places	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.instArchimedeanRat	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.stair_le_e	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers	Moves.view_as_power_with_one_factor_split_off	
 FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers	Moves.yield_equal_one_from_product_with_inverse	
@@ -2040,6 +2039,7 @@ FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.tunnelling	prope
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.turnsBuilt	
 FusedAlgebra.Foundations.Lean_9_2_5__MovesBridges	Moves.Bridges.turnsBuilt_clock	propext
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.Archimedean.exists_nat_ge	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.Archimedean.le_wholeAbove	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.add_comm	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.add_le_add_right	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.add_left_comm	
@@ -2061,6 +2061,7 @@ FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.inv_mul
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.inv_mul_rev	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.inv_ne_zero	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.inv_nonneg_of_nonneg	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.inv_one	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.inv_pos	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.inv_pos_of_pos	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.le_div_of_mul_le	

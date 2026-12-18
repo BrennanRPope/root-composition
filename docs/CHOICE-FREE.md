@@ -172,6 +172,14 @@ their checked versions are in the library.
   `constructive_ring` first and falls back to `grind` only where the ring prover can't. 52 names came off the list.
   The number pages above still use them at fractions; three of them needed a fraction written as `(1 : Rat)` where
   a bare numeral no longer fixed the field.
+- **Dec 18, 2026: exp, log(1 + x) and cos in any ordered field.** The series, their halving tails, the brackets
+  they build and the squeezes (1 + x ≤ eˣ, x − x²/2 ≤ log(1 + x) ≤ x, 1 − t²/2 ≤ cos t ≤ 1 − t²/2 + t⁴/24) on page
+  9.2.5.4.1 are stated once over the ordered-field classes, and `exp` and `cos` are defined there too. To start the
+  series without choice, `OrderedFieldFacts.Archimedean` now carries its whole number (`wholeAbove x`, at least x)
+  instead of only saying one exists; at fractions it is the ceiling, as before, and `exists_nat_ge` still reads the
+  old way. `inv_one` joined the field facts. The cached values and the decimal checks stay at fractions, so pages
+  that pass a bare numeral to `exp`, `cos` and their pieces now write it as `(1 : Rat)` (13 pages, a mechanical
+  sweep). 39 names came off the list.
 - **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
   facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
 

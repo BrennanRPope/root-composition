@@ -236,7 +236,7 @@ theorem col_area_equal_rule (R : Rat) (hR : 0 ≤ R) (s : Rat) :
   rw [show -(0 * 0 + (0 * s) * (0 * s)) = (0 : Rat) by grind]
   have hk0 : 0 ≤ (2 * (1 + s * s))⁻¹ := by
     have := inv_pos_rat (show (0 : Rat) < 2 * (1 + s * s) by have := col_c_pos s; grind); grind
-  have z : sub (ofRat (1 : Rat)) (exp 0) ≈ ofRat (0 : Rat) := equal_trans (add_congr (equal_refl _) (neg_congr exp_zero_equal_one))
+  have z : sub (ofRat (1 : Rat)) (exp (0 : Rat)) ≈ ofRat (0 : Rat) := equal_trans (add_congr (equal_refl _) (neg_congr exp_zero_equal_one))
     (yield_equal_by_shared_point_at_every_step _ _ fun n => ⟨1 + -1, add_holds (ofRat_holds 1 n)
       (neg_holds (ofRat_holds 1 n)), by rw [show (1 : Rat) + -1 = 0 by decide +kernel]; exact ofRat_holds 0 n⟩)
   refine equal_trans (scale_congr_of_nonneg hk0 z) ?_

@@ -205,7 +205,7 @@ theorem close_pow {X : Rat} (hX : 0 ≤ X) :
 
 /-! ## The partial sums of e^(−t) on [0, X] -/
 
-theorem expSum_zero_between : ∀ L, 0 ≤ expSum 0 L ∧ expSum 0 L ≤ 1
+theorem expSum_zero_between : ∀ L, 0 ≤ expSum (0 : Rat) L ∧ expSum (0 : Rat) L ≤ 1
   | 0 => by simp only [expSum]; decide +kernel
   | L + 1 => by rw [expSum_zero_succ]; decide +kernel
 
@@ -376,7 +376,7 @@ theorem expSum_neg_times_power_eventually (x : Rat) (hx : 0 ≤ x) (i : Nat) :
   have hg := product_gap_le x (-x) (show expStart (size x + size (-x)) ≤ N by constructive_linarith)
   have ht := hT N (by constructive_linarith)
   rw [show x + -x = 0 by grind] at hg
-  have h1 : expSum 0 N = 1 := by
+  have h1 : expSum (0 : Rat) N = 1 := by
     have := expSum_zero_succ (N - 1); rw [show N - 1 + 1 = N by constructive_linarith] at this; exact this
   rw [h1] at hg
   have hs2 : 2 ≤ N := by constructive_linarith
