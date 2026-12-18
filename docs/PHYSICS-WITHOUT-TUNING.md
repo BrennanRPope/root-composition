@@ -330,7 +330,10 @@ below are this page's and the model pages' working assumptions.
 |---|---|---|---|
 | 2b own zero (clock and rulers) | axiom | yes | "a turn and a size together" reads like two jobs, but it is one zero, one complex value; γ = 1 needs them as one frame |
 | 2c own motion | axiom | yes | the relativity principle |
-| 6 a pull is a meeting | axiom, flagged | yes | a reading; off if axiom 3's pull is shown linear |
+| 6 a pull is a meeting | axiom, unflagged Dec 18 | yes, held up by three | proved from 2b, locality and no signalling (rounds 8 to 10); those three are listed below; could become a core result ([axiom review](axiom-review/README.md)) |
+| a reading here sees only the cell's mix | named | yes | rounds 7 to 9 |
+| a far reading touches only the far cell (locality) | named | yes | could be axiom 2a read on records, or axiom 3's first job |
+| no signalling | named | yes | used as a principle, not through C98; could come from locality on records (untested) |
 | 7b meetings group, 7c meetings lose nothing | axioms, flagged | yes | independent of each other (Lean) |
 | records are self-adjoint arrays | named | **no, two** | split: *a record is a square array*; *a record equals its mirror* (the mirror is the repo's conjugation, step 3) |
 | a meeting is of two | named | yes | pairs only, no entries for sets of three |

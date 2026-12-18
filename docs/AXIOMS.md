@@ -452,7 +452,8 @@ are physics: they hold up only *Number systems in physics* (C144), the reading o
 arrow), not 2.3 itself. The
 same audit for the physics axioms (2b, 2c, 6, 7b, 7c) and their named assumptions is on
 [PHYSICS-WITHOUT-TUNING.md](PHYSICS-WITHOUT-TUNING.md#one-job-each-every-physics-axiom-and-named-assumption);
-axioms 3 and 7a are counted in neither table yet.
+axioms 3 and 7a are counted in the [axiom review of Dec 18, 2026](axiom-review/README.md), which checks every axiom
+against these rules and proposes splits (none made).
 
 ![Math axioms and pieces on the left, one job each, with lines to the five math core results they hold up, each with
 its count; grey physics pieces hold up only the reading of number systems in physics, which leans on 2.3](axioms/one_job_each_math.png)
