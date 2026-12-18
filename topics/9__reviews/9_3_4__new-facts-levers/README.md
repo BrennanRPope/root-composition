@@ -38,7 +38,7 @@ Grepped Nov 26 across `README.md`, `topics/*/README.md`, the survey drafts and `
 
 | # | Lever | Where it's written | Literature check done | Holds up as new? |
 |---|---|---|---|---|
-| L1 | Corner-sum threshold: S_A+S_B+S_C + k(pairs) + k²S_ABC ≥ 0 for every quantum state exactly when k ≥ √6 − 3 | `homothety-dial-survey/` C11, N3 | one search (Nov 26) + four here | **The numbers are not in print as far as we found, but they follow from known cones** (section 2) |
+| L1 | Corner-sum threshold: S_A+S_B+S_C + k(pairs) + k²S_ABC ≥ 0 for every quantum state exactly when k ≥ √6 − 3 | `trace-dial-survey/` C11, N3 | one search (Nov 26) + four here | **The numbers are not in print as far as we found, but they follow from known cones** (section 2) |
 | L2 | Union half √2 − 1: three-party sharing (I₃ < 0) starts there for equal neighbours | `odds-dial-survey/` N2 | searches listed there + one here | Not found; a two-line corollary of Headrick 2010, so likely folklore |
 | L3 | Fuzzy monogamy: Ising free energies / annealed Rényi-2 entropies of tensor networks obey MMI at every softness; Potts breaks it | `holographic-entropy-cube/` third pass | four searches there + two here | **Not found** |
 | L4 | Lee–Yang on the ℓp ball: all zeros real iff n ≤ 1 + p² (or p even) | `lee-yang/`, `shape-dial-survey/` N3 | searches there | Rule not found; partly proved on paper (breaking side; n ≤ p + 1; p = 4 cases; top strip boxed); conditional in Lean |

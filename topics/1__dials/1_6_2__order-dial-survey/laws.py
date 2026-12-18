@@ -22,7 +22,7 @@ S = {
  3: ("no", "", "Rungs live on the half-line and the k dial; no product of two moves to reorder"),
  4: ("disguise", "C12", "Jackson's q-derivative gives [n]_q x^(n-1) (L4), but its q = 1 + h is a step size: the k dial"),
  5: ("disguise", "C12", "The face weight q = beta/alpha is a reading of (k, d): (1+q)^2/q = k^2/d (L1); turning it is "
-                       "turning d (curvature dial in disguise)"),
+                       "turning d (determinant dial in disguise)"),
  6: ("partly", "C9", "Elements that square to numbers allow only q = +1 or -1 (I1, order-dial G1); in between, Clifford breaks"),
  7: ("no", "", "The Tate parameter q of the torus (QDial tate_glue_n) is the curve's period, not a swap factor"),
  8: ("no", "", "Velocity addition is a ball law on the plane dial; no q"),
@@ -45,7 +45,7 @@ S = {
                          "and t = i checked (J2, J3); that t is the order dial goes through U_q(sl2), not proved here"),
  20: ("no", "", "The union rule is the k dial at k = -1"),
  21: ("no", "", "Logistic and softmax are commutative sums"),
- 22: ("no", "", "Tsallis's q is k + 1 (the homothety dial), the first clashing meaning of q, not the order dial"),
+ 22: ("no", "", "Tsallis's q is k + 1 (the trace dial), the first clashing meaning of q, not the order dial"),
  23: ("no", "", "Shannon and code lengths: commutative"),
  24: ("partly", "C9", "Repeats survive only at q = 1; any q != 1 on self-swaps forces x^2 = 0 (I2, Lean anticommute_self_zero):"
                      " Bose to Fermi is a jump; anyons in between not proved"),
@@ -78,7 +78,7 @@ S = {
  49: ("no", "", "Whole rungs: k dial"),
  50: ("disguise", "C12", "Mobius translations' multiplier ratio is q = beta/alpha (anchors, rulecraft-history H15): the "
                         "d dial in disguise"),
- 51: ("no", "", "Number planes write u^2 = k u - q, where q is the curvature dial d (a third clashing meaning)"),
+ 51: ("no", "", "Number planes write u^2 = k u - q, where q is the determinant dial d (a third clashing meaning)"),
  52: ("no", "", "Jet fields: no swap factor"),
  53: ("self", "C8", "The order dial: swap gap = oriented area (Lean order_gap), Weyl phase = area (Lean swap_costs_area, "
                    "weyl), Moyal at hbar (order-dial H1-H5)"),

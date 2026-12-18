@@ -23,7 +23,7 @@ Brennan's words (voice call, Nov 29): "a lens that we can provide that allows an
 it and turn it and treat it as a fluid, and then standard math works on top of the environment and gets translated to
 whatever it looks like ... I'm not trying to do a hypothesis. I'm more just wanting to build a tool."
 
-Plain names: the **scaling dial** k (affine name: homothety dial), the **wall** −1/k, the **lift** 1 + k·a. In the
+Plain names: the **scaling dial** k (affine name: trace dial), the **wall** −1/k, the **lift** 1 + k·a. In the
 sonic reading of the [fluid page](../5_3_1__fluid-substrate/README.md), k = −1/(local sound speed).
 
 ## The shape of the tool: three verbs

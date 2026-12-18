@@ -163,7 +163,7 @@ theorem yield_composition_with_absorbing_element_equal_absorbing_element {k w : 
     rw [compose_apply, Aff.apply, show (view_as_affine_map k w).slope = 0 from h, Semiring.zero_mul,
       AddCommMonoid.zero_add]; rfl
   refine ⟨left, ?_⟩
-  rw [show circK k b w = circK k w b from by unfold circK; grind]; exact left
+  rw [CircleOp.circK_comm k b w]; exact left
 
 -- `yield_slope_of_composition_equal_product_of_slopes_of_numbers` (Numbers setting of *yield slope of composition equal product of slopes*): same statement as `CircleOp.circK_lift`, kept there (one proof per fact, Dec 17, 2026).
 

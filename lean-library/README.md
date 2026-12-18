@@ -190,7 +190,7 @@ Topics (each imports the foundation):
 | `Topics/Lean_6_1_1_1__RiemannElliptic` | riemann/elliptic-object/lean/EllipticObject.lean | 10 theorems and 1 definition, first compile Nov 26 (DRAFT topic): pairing degree-1 factors never reaches the elliptic side, the Cayley map without division, the pair factor on d = 1, Dickson traces and Li's term |
 | `Topics/Lean_6_1_1_2__RiemannRound3` | riemann/round3/lean/RiemannRound3.lean | 10 theorems, first compile Nov 26 (DRAFT topic, no proof changed; namespace set to `CircleOp.RiemannRound3`): the fused pair and its discriminant, a conjugate pair as a real fused point, the heat flow moving one pair's discriminant along a straight line, the ring averages adding v² or (turned by i) subtracting w², one barrier with a random phase, and pointwise steps keeping every zero |
 | `Topics/Lean_6_1_1_3__RiemannRound4` | riemann/round4/lean/RiemannRound4.lean | 12 theorems, first compile Nov 26 (DRAFT topic, no proof changed; namespace set to `CircleOp.RiemannRound4`): a lone pair's local fused discriminant and Laguerre expression, the Laguerre ladder under the flow, the exact rate of the local fused discriminant at an extremum (sin a steady state), the barrier-chain letters (order gap, Euler factor as centre), the link dial's split, and the hypernatural log as a Laguerre dial |
-| `Topics/Lean_6_1_1_4__RiemannRound5` | riemann/round5/lean/RiemannRound5.lean | 10 theorems, first compile Nov 26 (DRAFT topic, no proof changed; namespace set to `CircleOp.RiemannRound5`): the homothety log turning × into the circle operation and undoing each prime factor, the homothety and height bends meeting only at k = 0 and k = −1, two small q-multinomials and the necklace step behind the order-dial identity, a boost keeping x·p and an i-turned speed keeping its size, and Laguerre's expression detecting a non-real pair (h* = 1 − 1/N_eff for two real zeros) |
+| `Topics/Lean_6_1_1_4__RiemannRound5` | riemann/round5/lean/RiemannRound5.lean | 10 theorems, first compile Nov 26 (DRAFT topic, no proof changed; namespace set to `CircleOp.RiemannRound5`): the trace log turning × into the circle operation and undoing each prime factor, the homothety and height bends meeting only at k = 0 and k = −1, two small q-multinomials and the necklace step behind the order-dial identity, a boost keeping x·p and an i-turned speed keeping its size, and Laguerre's expression detecting a non-real pair (h* = 1 − 1/N_eff for two real zeros) |
 | `Topics/Lean_5_1_2__ForceReach` | force-reach/lean/ForceReach.lean (6 of 8; the file is stated against Mathlib) | 6 theorems, first compile Nov 26 (DRAFT topic): Δ as the squared spread, drift removal (m² = Δ/4), double root iff Δ = 0, Raychaudhuri as the operation, the k = 0 curvature reading, Yukawa's effective dimension; `rung_mass` and `yukawa_reduced` need Mathlib and are left out |
 | `Topics/Lean_5_1_2_1__FluxTubeDial` | force-reach/flux-tube-dial/lean/FluxTubeDial.lean (8 of 9; the file is stated against Mathlib) | 8 theorems, first compile Nov 26 (DRAFT topic): the effective dimension from the field's exponent, Maxwell (s = 2) keeps D and a flux tube (s = 1) gives 1, the confinement threshold s = D/(D − 1) and its 3/2 in three dimensions, the Pagels–Tomboulis power δ = 1/4 lands on 3/2 and the map δ ↦ (2 + 4δ)/(1 + 4δ), confinement below the threshold; `gilbert_s1` needs Mathlib and is left out |
 | `Topics/Lean_3_5_3__Tunnelling` | tunnelling/lean/Tunnelling.lean | 10 theorems, first compile Nov 26 (DRAFT topic, no changes): the mean law at curvature K is ∘ with k = −2K, the piling-up lemma, the pair identity, the paths on the sphere, the direct path wins on the hyperbolic side, and the uniqueness of the continuum mean and log laws; the rewind adds the exact ∘ₖ rewind identity and the second rung's k = ±6 for barrier and mixer |
@@ -350,8 +350,8 @@ in the code, `κ` keeps its existing local meanings (the k dial in `Behaviour`, 
 
 | Prose name (old name) | Symbol | In the Lean code |
 |---|---|---|
-| homothety dial (k dial) | k | `k` in `circK k a b` (notation `a ◯[k] b`; prose a ∘ₖ b; `wAdd` before 1.0) |
-| curvature dial (plane dial) | d; the curvature is read as −Δ/4 = d − k²/4, with Δ = k² − 4d | `d` |
+| trace dial (k dial) | k | `k` in `circK k a b` (notation `a ◯[k] b`; prose a ∘ₖ b; `wAdd` before 1.0) |
+| determinant dial (plane dial) | d; the curvature is read as −Δ/4 = d − k²/4, with Δ = k² − 4d | `d` |
 | ℓp dial (roundness dial) | p | not in the library yet |
 | cubic-form dial (shape dial) | C | not in the library yet |
 | odds (per-element dial) | t; the chance t/(1 + t) is a reading | `t`, `s` in `PowersetDials`, `DialSurvey` |
@@ -359,8 +359,8 @@ in the code, `κ` keeps its existing local meanings (the k dial in `Behaviour`, 
 | growth degree (size dial), a setting | β | `SizeDialResidual` works with the weight w = 2^(−β) |
 | holonomy (twist), a reading | ω | `TwistedBoosts`; the order gap a·e − b·c is `order_gap` in `OrderDial` |
 
-Some Lean names say "twist" where the prose now says homothety (`weight_is_twist`, `zoom_is_twist`, `twisted_half`):
-there a weight w acts as the homothety dial k = w. They stay as they are.
+Some Lean names say "twist" where the prose now says trace dial (`weight_is_twist`, `zoom_is_twist`, `twisted_half`):
+there a weight w acts as the trace dial k = w. They stay as they are.
 
 ## What was merged
 

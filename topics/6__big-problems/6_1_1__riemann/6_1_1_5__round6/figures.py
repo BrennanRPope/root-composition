@@ -10,7 +10,7 @@ LZ = json.load(open('lattice_zeros.json')); EP = json.load(open('euler_pairs.jso
 LP = json.load(open('lattice_pairs.json')); RB = json.load(open('robustness.json'))
 
 # ---------------- fig0: the pair map
-D = ['k\nhomothety', 't\nodds', 's\nheight', 'd\ncurvature', 'q\norder', 'r\nratio', 'p\nroundness', 'f\nface power\n(p on faces)']
+D = ['k\ntrace dial', 't\nodds', 's\nheight', 'd\ndeterminant dial', 'q\norder', 'r\nratio', 'p\nroundness', 'f\nface power\n(p on faces)']
 code = {}   # (i, j) with i > j : (label, colour)
 reuse = {('d', 'k'): 'R1', ('t', 'k'): 'R1/R3', ('q', 't'): 'R4', ('s', 'k'): 'R5', ('r', 'q'): 'R5', ('p', 's'): 'R5'}
 verdict = {('s', 't'): ('collapses', R), ('d', 't'): ('lines split\nper prime', R), ('q', 'k'): ('power\n1/(1−q)', B),
@@ -112,7 +112,7 @@ ax.set_title('(b) k + q: the leading power of ζ is 1/(1 − q), whatever k is',
 ax = axs[1, 0]
 hs = [0.8, 0.95, 1.0]
 hc = EP['height_collapse_on_kr']; off_kr = [abs(hc['0.8']['off_line']), abs(hc['0.95']['off_line']), 0]
-ax.plot(hs, off_kr, 'o-', color=B, label='ζ · H (homothety at k ρ^s): first zero')
+ax.plot(hs, off_kr, 'o-', color=B, label='ζ · H (trace dial at k ρ^s): first zero')
 for key, col in [('square_p2.0', O), ('hexagon_p4.0', G_)]:
     v = LP['sf_height_a_points'][key]; ax.plot(hs, [v[h]['max_off_line'] for h in ['0.8', '0.95', '1.0']], 's-', color=col, label=key.replace('_p', ' lattice, p = ').replace('.0', '') + ': first 6 zeros')
 ax.set_xlabel('height s'); ax.set_ylabel('distance of the singular points from Re = 1/2')

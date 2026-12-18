@@ -16,7 +16,7 @@ PASS  L5 the Moran box's layer series converges only for r >= 1/2 (a = 1/r - 1 <
 PASS  L6 joining at a common ratio adds D: two half boxes (2 at 1/4) make 4 at 1/4, D = 1 (half_join_stick); three 1/3-boxes (2 at 1/8) make 8 at 1/8, D = 1 (third_join_stick)
 PASS  L7 D = 1/2 joined with D = 3/2 at a common ratio gives D = 2 (half_and_three_halves): 2 at 1/4 times 8 at 1/4 = 16 at 1/4
 == C3  the weight r^s: k at a fixed s, frozen at the true D, odds when one piece turns
-PASS  W1 w (t o_w u) = (w t) o_1 (w u): a weight is the homothety k = w (circK_scale, ZoomDial.zoom_is_twist)
+PASS  W1 w (t o_w u) = (w t) o_1 (w u): a weight is the trace dial k = w (circK_scale, ZoomDial.zoom_is_twist)
 PASS  W2 uniform turning: at the Moran dimension every piece weighs r^D = 1/N, whatever r (N = 2, 3, 5; 30 settings)
 PASS  W3 at a fixed trial exponent s the weight r^s does move (s = 1/2: 0.316 at r = 0.1, 0.707 at r = 0.5): that is k moving
 PASS  W4 one piece turned alone: the weights r_i^D stay on the simplex (sum 1); their odds are (r1/r2)^D and the chance t/(1+t) is the weight

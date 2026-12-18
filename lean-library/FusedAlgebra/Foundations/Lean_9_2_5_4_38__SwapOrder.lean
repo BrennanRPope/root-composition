@@ -396,7 +396,7 @@ theorem wedge_cols (nx m : Nat) {s0 s1 : Rat} (h0 : 0 ≤ s0) (h01 : s0 ≤ s1) 
 
 theorem col_floor_sum_le (s : Rat) (m n : Nat) : gridSum 0 R ((colSide R hR s).floor m) n ≤ R * 2 * (R - 0) := by
   have hf : exp (-(0 * 0 + (0 * s) * (0 * s))) ≤ ofRat (2 : Rat) := by
-    have := (exp_neg_between_zero_and_two_over 0 OrderedFieldFacts.le_refl).2
+    have := (exp_neg_between_zero_and_two_over (0 : Rat) OrderedFieldFacts.le_refl).2
     rw [show (2 : Rat) * (1 + 0)⁻¹ = 2 by decide +kernel] at this
     rwa [show -(0 * 0 + (0 * s) * (0 * s)) = (-0 : Rat) by constructive_linarith]
   have lo : ofRat (gridSum 0 R ((colSide R hR s).floor m) n) ≤ (colSide R hR s).toBoxHeights.area :=

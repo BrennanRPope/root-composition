@@ -6,11 +6,11 @@ res = []
 def check(name, ok, info=''):
     res.append(bool(ok)); print(('PASS ' if ok else 'FAIL ') + name + (f'   [{info}]' if info else ''))
 
-# ---------- pair 1: height s with homothety k ----------
+# ---------- pair 1: height s with trace dial k ----------
 check('C1 Abel function of E(x) = e^x - 1: coefficients -1/36 and 1/540; E^(1) and E^(1/2) twice agree with E to 1e-12',
       p1['abel_coeffs'] == {'c1': '-1/36', 'c2': '1/540'} and p1['check_E1'] < 1e-11 and p1['check_half_twice'] < 1e-11,
       f"{p1['check_E1']:.1e}")
-check('C2 homothety log: l_k(zeta) equals 1 - prod(1 - k p^-2), over k, at s = 2 for k = 0.5, 1, 2, 3 (1e-14); its series bends like height 1 + k',
+check('C2 trace log: l_k(zeta) equals 1 - prod(1 - k p^-2), over k, at s = 2 for k = 0.5, 1, 2, 3 (1e-14); its series bends like height 1 + k',
       all(abs(v['lhs'] - v['rhs']) < 1e-14 for v in p1['lk_identity_s2'].values())
       and p1['lk_series'] == 'k**2*u**3/6 + k*u**3/2 - k*u**2/2 + u**3/3 - u**2/2 + u')
 sv = p1['singular_value_X_s']; xs = [sv[k] for k in sorted(sv, key=float)]
@@ -38,7 +38,7 @@ check('C8 order dial: q-multinomial equals q^(inversions) summed over orderings 
 idn = p2['order_dial_identity_s2']; tl = json.load(open('pair2_tail.json'))
 ok = all(abs(v['direct'] / v['formula'] - 1) < 2e-4 and v['direct'] < v['formula'] for v in idn.values())
 ok &= all(abs(r[-1]['rel']) < 2e-5 and abs(r[-1]['rel']) < 0.6*abs(r[0]['rel']) for r in tl.values())
-check('C9 order-dial identity (Z_q as a sum of homothety cubes) at s = 2, q = 0.3, 0.6, 0.9: the direct sum climbs to the formula as n grows (gap halves with each doubling, 1e-5 or better at n = 8e5 with the tail added); necklace form agrees at q = 0.6',
+check('C9 order-dial identity (Z_q as a sum of trace cubes) at s = 2, q = 0.3, 0.6, 0.9: the direct sum climbs to the formula as n grows (gap halves with each doubling, 1e-5 or better at n = 8e5 with the tail added); necklace form agrees at q = 0.6',
       ok and abs(p2['Zq_formula_s2_q0.6'] / idn['0.6']['formula'] - 1) < 1e-8,
       ', '.join(f"q={q}: {r[-1]['rel']:.1e}" for q, r in tl.items()))
 cl = p2['critical_line']; G = np.array([float(x) for x in json.load(open('../6_1_1_1__elliptic-object/zeros.json'))['gamma']])

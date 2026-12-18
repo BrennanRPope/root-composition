@@ -42,7 +42,7 @@ open CircleOp.E CircleOp.Cube Moves
 /-- Out to the end 1 + j: 2λ · A(n+1) ≤ λ² · A(n) + A(n+2), where A(m) is the area under u^m e^(−u²). -/
 theorem midpoint_at_end (n : Nat) (l : Rat) (j : Nat) :
     scale (2 * l) (fracArea (n + 1) 1 j) ≤ add (scale (l * l) (fracArea n 1 j)) (fracArea (n + 2) 1 j) := by
-  have hX := natEnd_nonneg j
+  have hX := natEnd_nonneg (α := Rat) j
   let c0 := fracCurve n 1 (1 + (j : Rat)) hX
   let c1 := fracCurve (n + 1) 1 (1 + (j : Rat)) hX
   let c2 := fracCurve (n + 2) 1 (1 + (j : Rat)) hX
@@ -106,7 +106,7 @@ theorem le_to_infinity_of_le_at_ends (A B C : OutwardAreas) {c d : Rat} (hc : 0 
     (add_le_add (le_refl _) (ofRat_le_ofRat hj))))))
 
 /-- The tail of the area under u^m e^(−u²) past 1 + j. -/
-theorem fracOutward_tail (m Q j : Nat) : (fracOutward m Q).tail j = 2 * overOnePlus (gammaConst m) j := rfl
+theorem fracOutward_tail (m Q j : Nat) : (fracOutward (α := Rat) m Q).tail j = 2 * overOnePlus (gammaConst m) j := rfl
 
 /-- **yield middle moment bound by completed square** (candidate move, query level).
 
@@ -164,7 +164,7 @@ theorem frac_half (m : Nat) : frac m 1 = ((m : Rat) + 1) * (1 / 2) := by
 theorem gamma_half_odd : ∀ N : Nat, gammaAtFraction (2 * N + 1) 1 ≈ ofRat (fact N : Rat)
   | 0 => gamma_half_at_one
   | N + 1 => by
-    have h := gamma_at_fraction_plus_one_equal_fraction_times_gamma (2 * N + 1) 1
+    have h := gamma_at_fraction_plus_one_equal_fraction_times_gamma (α := Rat) (2 * N + 1) 1
     rw [show 2 * N + 1 + 1 + 1 = 2 * (N + 1) + 1 by constructive_linarith] at h
     refine equal_trans h (equal_trans (scale_congr_of_nonneg (frac_nonneg _ _) (gamma_half_odd N))
       (equal_trans (scale_ofRat_equal _ _) ?_))
@@ -180,7 +180,7 @@ theorem gamma_half_even : ∀ n : Nat,
     have e : middleShare 0 * (fact 0 : Rat) = 1 := by simp only [middleShare, fact]; decide +kernel
     rw [e]; exact equal_symm (scale_one_equal _)
   | n + 1 => by
-    have h := gamma_at_fraction_plus_one_equal_fraction_times_gamma (2 * n) 1
+    have h := gamma_at_fraction_plus_one_equal_fraction_times_gamma (α := Rat) (2 * n) 1
     rw [show 2 * n + 1 + 1 = 2 * (n + 1) by constructive_linarith] at h
     refine equal_trans h (equal_trans (scale_congr_of_nonneg (frac_nonneg _ _) (gamma_half_even n))
       (equal_trans (scale_scale _ _ _) ?_))

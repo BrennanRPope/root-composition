@@ -71,7 +71,7 @@ V = {  # group index (0-based) -> (verdict, candidate, reason)
  59: ("no", "", NO_PLANE),
  60: ("no", "", "prime products; the repo's complex dimensions (zoom-dial) do not touch Lapidus-Maier (see the fractal-strings section)"),
  61: ("no", "", "kappa = 1 - 2m is a d move; no sizes"),
- 62: ("disguise", "C6", "for the two-loop number rho, changing the flow's clock r is the curvature dial d in disguise: rho = (ln r)/3 = 1/3 - 4d/(3k^2) at d = k^2(1 - ln r)/4 (newton-g P8, Q1); rho = 0 is clock-free (Q4)"),
+ 62: ("disguise", "C6", "for the two-loop number rho, changing the flow's clock r is the determinant dial d in disguise: rho = (ln r)/3 = 1/3 - 4d/(3k^2) at d = k^2(1 - ln r)/4 (newton-g P8, Q1); rho = 0 is clock-free (Q4)"),
  63: ("no", "", NO_FREE),
  64: ("no", "", NO_FREE),
 }

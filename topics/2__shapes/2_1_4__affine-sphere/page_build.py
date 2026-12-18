@@ -35,7 +35,7 @@ table{{border-collapse:collapse;font-size:14.5px;width:100%}} th,td{{border-bott
 .scroll{{overflow-x:auto}} code{{overflow-wrap:anywhere;font-size:.92em}} hr{{border:0;border-top:1px solid var(--line);margin:2em 0}}
 strong{{color:inherit}}
 </style></head><body>
-<header><span class="tag">DRAFT · Nov 26, 2026</span><h1>Do the homothety k and the curvature dial d come from one affine sphere?</h1>
+<header><span class="tag">DRAFT · Nov 26, 2026</span><h1>Do the trace dial k and the determinant dial d come from one affine sphere?</h1>
 <p>Root Composition Theory. A test of whether both plane dials come from one shape. Blue is the round side (ellipsoid), magenta the wall (paraboloid), orange the two-wall side (hyperboloid).</p></header>
 <main><article>{body}</article></main></body></html>'''
 open(out, "w").write(html)

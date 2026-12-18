@@ -1,6 +1,6 @@
 # Real growth curves on the growth dial: where they ride it, where they leave, and whether k turning explains it
 
-**Tree [1.2.6-S](../../../docs/TREE.md)** · **forced fit** · solid · 1 Dials › 1.2 Homothety dial k · also at 6.8
+**Tree [1.2.6-S](../../../docs/TREE.md)** · **forced fit** · solid · 1 Dials › 1.2 Trace dial k · also at 6.8
 
 > **Names:** some words or symbols on this page (wall, growth dial, E) also mean something else elsewhere.
 > [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) lists them.

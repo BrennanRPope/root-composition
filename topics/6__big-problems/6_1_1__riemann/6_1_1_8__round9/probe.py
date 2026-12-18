@@ -220,7 +220,7 @@ for pdrop in [2, 3, 5, 7, 11, 13, 29, 97]:
     print(f"drop p={pdrop}: test {r['test']['rms']:.4f} (full {r_full['test']['rms']:.4f})")
 st_out['drop_place'] = drops
 st_out['archimedean'] = {g: OUT['growth'][g]['test']['rms'] for g in ['xp', 'gammaC', 'nopi']}
-# (b) primon-gas statistics = homothety dial: Bose k=1, Fermi k=-1, Boltzmann k=0
+# (b) primon-gas statistics = trace dial: Bose k=1, Fermi k=-1, Boltzmann k=0
 st_out['statistics'] = {lab: OUT['dials']['k'][v]['test']['rms'] for lab, v in
                         [('Bose (k=1)', '1.0'), ('Boltzmann (k=0)', '0.0'), ('Fermi (k=-1)', '-1.0')]}
 # (c) Connes' absorption sign: phase pi flips the orbit sign
