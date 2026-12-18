@@ -13,7 +13,7 @@ little too muddy." It uses two words instead:
 - **Axioms:** the starting assumptions, taken as true without proof (section 1). The first is the operation
   a ∘ₖ b = a + b + k·ab, which older pages call "the operation" and which since Dec 14, 2026 is a
   chain of three single-purpose parts on finite counts (axioms 1a to 1c); the others are local frames (finitely many points with neighbours, each with its own clock and
-  rulers and its own state of motion, axioms 2a to 2c, split Dec 14 and accepted Dec 15), their tendency to agree (axiom 3), and their meetings (a pull is a meeting, axiom 6 until Dec 18, 2026, now core result 2.11; records are values, axiom 7a until Dec 18, 2026, now core result 2.13; meetings group, axiom 7b until Dec 18, 2026, now core result 2.14; meetings lose nothing, axiom 7c; split Dec 15), flagged where they are readings, not derived. Two more patches were retired: long threads (axiom 4) on Dec 2, since it follows
+  rulers and its own state of motion, axioms 2a to 2c, split Dec 14 and accepted Dec 15), their tendency to agree (axiom 3), and their meetings (a pull is a meeting, axiom 6 until Dec 18, 2026, now core result 2.11; records are values, axiom 7a until Dec 18, 2026, now core result 2.13; meetings group, axiom 7b until Dec 18, 2026, now core result 2.14; meetings lose nothing, axiom 7c until Dec 18, 2026, now core result 2.15; split Dec 15), flagged where they are readings, not derived. Two more patches were retired: long threads (axiom 4) on Dec 2, since it follows
   from axioms 6 and 7 (C95, C98), and the log reading its last x entries (axiom 5) on Dec 4, folded into axiom 6 (C113).
 - **Core results:** the main path from the axioms to what we observe (section 2). A core result proved in Lean
   is a **core theorem**. Each core result is a heading, and the quicker follow-ons that lean on it sit under it as
@@ -246,13 +246,17 @@ the core results it already is.
   record's).
 - **Axiom 7b, meetings group: moved to the core results ([2.14](#214-meetings-group-and-turn-with-their-cells-c147--lean-from-the-meeting-of-213)), Dec 18, 2026** (Brennan: "7b next"). It
   is no longer an axiom of its own: with a meeting as 2.13 defines it, brackets don't matter and a record turns the way
-  its cells do, proved in Lean, because picking an item doesn't change it. The number stays empty; axiom 7 is now 7c
+  its cells do, proved in Lean, because picking an item doesn't change it. The number stays empty; axiom 7 was then 7c
   alone. Pages and claims written before then that cite axiom 7b mean this result. *Before the move, kept as it was:*
   meeting a with b and then with c leaves the same record as meeting a with b-and-c already met; the brackets don't
   matter. *Flagged.*
-- **Axiom 7c, meetings lose nothing:** different values leave different marks in a meeting's record, so each cell's
-  placement keeps its value. *Flagged.*
-- 7b and 7c are independent: a placement can pass every other rule and fail grouping (the fifth power z⁵/|z|⁴), or
+- **Axiom 7c, meetings lose nothing: moved to the core results ([2.15](#215-meetings-lose-nothing-k565--lean-from-the-meeting-of-213)), Dec 18, 2026** (Brennan: "Try 7c").
+  It is no longer an axiom of its own: with a meeting as 2.13 defines it, the record keeps both cells, proved in Lean,
+  because its side corners are the cells as they are. The number stays empty, and axiom 7 has no part left: what stays
+  a reading is 2.13's, that nature's interactions are meetings in this sense. Pages and claims written before then that
+  cite axiom 7c mean this result, and those that cite axiom 7 mean 2.13 to 2.15. *Before the move, kept as it was:*
+  different values leave different marks in a meeting's record, so each cell's placement keeps its value. *Flagged.*
+- 7b and 7c were independent as axioms (both now follow from 2.13's meeting, as 2.14 and 2.15): a placement can pass every other rule and fail grouping (the fifth power z⁵/|z|⁴), or
   group and lose the sign (the size map), so neither follows from the other (`fifth_passes_but_not_grouping`,
   `absr_passes_and_groups_but_loses`). Together, with 2b and 7a, they give one consequence, meeting the empty cell
   changes nothing, J(a, e) = a, the meetings' version of a ∘ 0 = a (`OneJointZero.zero_meets_iff`). That line is a
@@ -369,7 +373,7 @@ values together with the tick; that is now the core results above (C119, C121), 
   ([3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md), C108;
   [4.4.29.32.1](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/README.md)).
 - **Assumptions:** finite collections, combined by picking from one, the other or both, with k kinds of pairing (axioms 1a to 1c; k a whole number, fractional and negative dials built from counts as above). Values on the other levels are built, with fraction parts (real numbers enter only as limits of fractions, Dec 8). Finitely many points (a collection, axiom 1a), each with neighbours (axiom 2a); each has its own clock
-  and its own rulers, one frame (2b), whose own zero covers its state of motion (2c); frames tend to agree with their neighbours (3); meetings lose nothing (7c, flagged; split Dec 15). Turns as multiplications (from 2b), a pull as a meeting with the neighbours (from 2b, 3a and 1b; axiom 6 until Dec 18, 2026), a frame's tick as one of them (from 2b, 2c and that pull; axiom 5 folded in Dec 4) and a meeting's record as a value of the same kind (from axiom 1, with a meeting defined as the operation on the two cells and 2b picking that build; axiom 7a until Dec 18, 2026) meetings grouping and turning with their cells (from that meeting; axiom 7b until Dec 18, 2026) and two cells as a product (from 2b, that record, its grouping and 7c; three or more cells checked by numbers) follow. Complex values and the number of dimensions follow (C82). Nothing else is assumed: no length unit, no time direction, no
+  and its own rulers, one frame (2b), whose own zero covers its state of motion (2c); frames tend to agree with their neighbours (3). Turns as multiplications (from 2b), a pull as a meeting with the neighbours (from 2b, 3a and 1b; axiom 6 until Dec 18, 2026), a frame's tick as one of them (from 2b, 2c and that pull; axiom 5 folded in Dec 4) and a meeting's record as a value of the same kind (from axiom 1, with a meeting defined as the operation on the two cells and 2b picking that build; axiom 7a until Dec 18, 2026) meetings grouping and turning with their cells (from that meeting; axiom 7b until Dec 18, 2026), meetings losing nothing (from that meeting; axiom 7c until Dec 18, 2026) and two cells as a product (from 2b, that record, its grouping and losing nothing; three or more cells checked by numbers) follow. Complex values and the number of dimensions follow (C82). Nothing else is assumed: no length unit, no time direction, no
   shared clock.
 - **Levels it runs on once they are built** ([0.4.4](../topics/0__trunk/0_4_4__operation-at-levels/README.md), C23): fractions (real
   numbers as their limit), complex numbers, **quaternions**, matrices and tensors. On quaternions and matrices order matters, by exactly
@@ -657,9 +661,43 @@ cell turns its part of the record the same way.
 pass other rules and fail grouping (`fifth_passes_but_not_grouping`, `triple_not_idem`). None of them is a pick: each
 changes the items it places. What stays a reading is 2.13's, that nature's interactions are meetings in this sense.
 *Found on the way, not folded in:* the record keeps each cell (`partedRecord_keeps_left`, `partedRecord_keeps_right`),
-which is 7c for the combined pick. *Originally from* the naturality of the tensor product under linear maps; ours: the
+which is 7c for the combined pick (now part of 2.15). *Originally from* the naturality of the tensor product under linear maps; ours: the
 reading of 7b as a property of the pick, in core Lean, free of choice and of real numbers. Page:
 [4.4.29.32.1.3](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md), round 14.
+
+### 2.15 Meetings lose nothing (K565 · Lean; from the meeting of 2.13)
+
+A core result since Dec 18, 2026 (Brennan: "Try 7c"); it was axiom 7c from Dec 15 to Dec 18. Round 14 had found the
+record keeps each cell; this result takes the rest of 7c from the meeting that 2.13 defines.
+
+<p align="center"><img src="../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/figures/keeps.png" width="100%" alt="Three panels: the corners of the record for cells 1, 1 and for both flipped, where the pair corner reads 1 both times but the side corners read 1 and −1; the pick's placement, the line ρ(a) = a, against the size map |a|, which sends −1 and 1 to the same mark; the count a ∘₁ b as lines in a with slope 1 + b, flat at b = −1"></p>
+
+**Setting.** Meetings as in 2.13: the combined pick of two cells' collections, cells with parts allowed, counts over any
+commutative semiring.
+
+**Statement, step by step.** Each step gives its equation and what it does to the picture.
+
+1. **The record keeps both cells.** record(x, y) = record(x′, y′) gives x = x′ and y = y′
+   (`OneJointZero.record_keeps_both`). *Picture:* the side corners are the cells as they are; read them off.
+2. **It tells a pair from its flip.** For cells 1, 1 and −1, −1 the pair corner reads 1 both times, the side corner 1
+   and −1 (`record_tells_flip`). *Picture:* left panel. The bare four-product record can't do this (`four_flip`); the
+   pick's record can, because its side corners are not products.
+3. **The placement loses nothing.** In section G's rules losing nothing is ρ one to one, and with grouping it is one
+   line, J(a, e) = a (`zero_meets_iff`). The pick's placement is the value itself (`combine_meets_record_rules`) and
+   a ∘ₖ 0 = a, so both hold (`combine_loses_nothing`). *Picture:* middle panel, the line ρ(a) = a never sends two values
+   to one mark.
+
+*In plain words:* a meeting keeps both cells in its record, as they are, so different cells always leave different
+records.
+
+**Bounds kept.** The size map |a| groups and passes every other rule but sends −1 and 1 to the same mark
+(`absr_passes_and_groups_but_loses`; middle panel, dashed); it changes the items it places, so it is not a pick. The
+record's count, one number, can lose a cell: where k·b = −1 the lift 1 + k·b is 0 and a ∘ₖ b = b for every a
+(`count_absorbs_at_minus_inverse`, `count_loses_at_absorbing`; right panel, the flat line). 7c is about the record, not
+its count. What stays a reading is 2.13's. *Originally from* the injectivity of the coproduct's inclusions and the
+absorbing element −1/k of (R, ∘ₖ); ours: the reading of 7c as a property of the pick, and the side corners as what tells
+a pair from its flip, in core Lean, free of choice and of real numbers. Page:
+[4.4.29.32.1.3](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md), round 15.
 
 The full list, with every theorem, is [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](../lean-library/THEOREMS.md).
 
@@ -768,7 +806,7 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
 - **Three space dimensions: now from complex values** (Dec 2). The operation adds none (4.2.4, C46); complex values give
   1 + 3 (0.4.4 G3; C47), and complex values follow from the axioms with axiom 6 and flagged axiom 7 (C82).
 - **Axioms 6, 7b and 7c, the flagged readings: a pull is a meeting; meetings group; meetings lose nothing** (since the
-  Dec 15 split, section 1; axiom 6's flag came off Dec 18, 2026, round 10 below). Before Dec 15, axioms 6 and 7 were "turns are multiplications by values" and "cells combine
+  Dec 15 split, section 1; axiom 6's flag came off Dec 18, 2026, round 10 below, and 7b and 7c moved to core results 2.14 and 2.15 the same day). Before Dec 15, axioms 6 and 7 were "turns are multiplications by values" and "cells combine
   as a product" (added flagged, Dec 2, 05:48, replacing "values are complex"); rounds 6 and 7 below derived both from
   the readings that are now axioms 2b, 2c, 6 and 7a to 7c, and the history follows. *Might come from:* axiom 7 from the log having neighbours, not places, so a pair's
   record is the joint record of its two cells (this was axiom 4's thread; since axiom 4 is now derived from axiom 7,
@@ -817,7 +855,7 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   lose nothing, and every record a value in one set give the product and the four-product record (C120, Lean for two
   cells; any number of cells in Lean since Dec 8, `ManyCells.multi_is_mix`), replacing "built by the operation itself".
   "Lose nothing" means each placement keeps its value (corrected Dec 5, 03:06: no adding record keeps the pair itself).
-  What stays open is why meetings group and lose nothing (now axioms 7b and 7c, section 1).
+  What stays open is why meetings group and lose nothing (axioms 7b and 7c from Dec 15, core results 2.14 and 2.15 since Dec 18, 2026, from 2.13's meeting).
 - **The sizes ħ and G.** The log's cell fixes only cell/tick = c (C53).
 - **Newton's static pull** in 4.2.4's frame dragging. *Might come from:* the slack test's width field (4.4.29.16),
   or the sync pull of local clocks (4.4.29.18).

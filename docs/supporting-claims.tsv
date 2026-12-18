@@ -563,3 +563,4 @@ K561	The operation aggregates on both dials as a product in its number system, d
 K562	A composed value comes apart by its record: any part out of a bag, the ends of a list, the branches of a tree	1		
 K563	A meeting's record is a value with one zero when the meeting is axiom 1's combined pick	1		
 K564	A record turns the way its cells do when a meeting is axiom 1's combined pick	1		
+K565	A meeting's record keeps both cells when a meeting is axiom 1's combined pick	1		
