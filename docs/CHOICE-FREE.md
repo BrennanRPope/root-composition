@@ -303,6 +303,22 @@ their checked versions are in the library.
   lemmas became their `OrderedFieldFacts` namesakes (all but six, where `Rat` is fixed by a statement upstream). What
   holds in any ordered field now says so: the angle rate, the turned slope and its bounds, the area near one box, the
   bracket helpers (telescopes, scalings, `Within`), the rising-times-falling surface and its two-way grid telescope,
+  the ends of a root, Watson's powers, Beta's doubling ends and far constant. Order facts of `max` and `min` that the
+  pages needed were parked on page 9.2.5.4.37 (`HalfSquare.le_max_left` and six more) for the shared facts. The rest
+  of these pages still reach choice only through upstream pages on `Rat` (Gregory's sums, box areas, Γ's shells,
+  exp, log and powers of numbers). Count: 109 names off the list.
+- **Dec 18, 2026: Stirling, Wallis and sinh (batch E, pages 9.2.5.4.41 to 9.2.5.4.46; 51 names off).** Every
+  `grind`, `push_cast`, `exact_mod_cast`, `by_cases` and core `Rat` lemma on these pages is gone: the proofs use
+  `constructive_linarith`, `constructive_ring`, `OrderedFieldFacts` and, where a step multiplies an equation by a
+  non-constant (k·k⁻¹ = 1 times something), `eq_of_sub_eq_mul_sub`. What needs nothing past the ordered-field
+  classes now holds in any ordered field: the geometric-majorant move, the telescoping move and its `boundsStep`,
+  Robbins' staircases 1/(12n) and 1/(12n + 1) and their facts, the Wallis ratio, the middle share and
+  cₙ·4ⁿ·(n!)² = (2n)!, the odd share and oₙ·(2n + 1)·cₙ = 1, the sine-power slope bounds, slope bounds of sums and
+  scalings, the odd coefficients of exp and sinh itself. What stays on the list reads log, angleRate, π, Γ or curve
+  areas, still stated on `Rat` upstream (pages 9.2.5.4.6, 11, 17 to 36). Three general facts wait at the top of page
+  9.2.5.4.41 to move to `OrderedFieldFacts`: `one_le_natCast`, `inv_le_inv_of_pos_le` and `natCast_ofNat` (a
+  numeral-only cast rule, so `simp only [natCast_add, natCast_mul, natCast_ofNat]` does `push_cast`'s job in any
+  ordered field).
   Watson's powers, Beta's doubling ends and far constant; and, once batch A's pages were general, the whole q-th root
   of a number (`rootOfNumber`, its power and its uniqueness), the bell's exp facts, the column rule and the uneven-box
   area. Order facts of `max` and `min` that the pages needed were parked on page 9.2.5.4.37 (`HalfSquare.le_max_left`

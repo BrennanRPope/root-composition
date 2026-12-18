@@ -813,7 +813,7 @@ camera or its helix while the proof is written.
 
 | Move | Kind | Status | Real proofs | Call sites | Level | Built on | Example (the expected syntax) |
 |---|---|---|---|---|---|---|---|
-| yield product monotone in one input | query | candidate | 158 | 369 | 0 | the operation alone | `example : (2 : Rat) * 5 ≤ 3 * 5 ∧ (5 : Rat) * 2 < 5 * 3 := ⟨yield_product_monotone_in_one_input .weak .first (by decide) (by decide), yield_product_monotone_in_one_input .strict .second (by decide) (by decide)⟩` |
+| yield product monotone in one input | query | candidate | 155 | 363 | 0 | the operation alone | `example : (2 : Rat) * 5 ≤ 3 * 5 ∧ (5 : Rat) * 2 < 5 * 3 := ⟨yield_product_monotone_in_one_input .weak .first (by decide) (by decide), yield_product_monotone_in_one_input .strict .second (by decide) (by decide)⟩` |
 | yield product keeps sign above zero | query | candidate | 170 | 335 | 0 | the operation alone | `example : (0 : Rat) < 2 * 3 ∧ (0 : Rat) ≤ 2 ^ 5 := ⟨yield_product_keeps_sign_above_zero .strict (by decide) (by decide), yield_product_keeps_sign_above_zero_power .weak (by decide)⟩` |
 | yield weak bound from strict bound | query | candidate | 53 | 114 | 0 | the operation alone | `example : (2 : Rat) ≤ 3 := yield_weak_bound_from_strict_bound (by decide)` |
 | yield inverse keeps sign above zero | query | candidate | 67 | 97 | 0 | the operation alone | `example : (0 : Rat) < 4⁻¹ := yield_inverse_keeps_sign_above_zero .strict (by decide)` |

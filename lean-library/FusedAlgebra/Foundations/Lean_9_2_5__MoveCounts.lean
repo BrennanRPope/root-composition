@@ -13,7 +13,7 @@ namespace Moves.TryMoves
 
 /-- (move, the tactic tried for it, uses), most used first. -/
 def moveTable : List (String × String × Nat) := [
-  ("yield product monotone in one input [query]", "first | (apply Moves.yield_product_monotone_in_one_input <;> first | assumption | grind) | (rw [Moves.yield_product_monotone_in_one_input] <;> grind)", 369),
+  ("yield product monotone in one input [query]", "first | (apply Moves.yield_product_monotone_in_one_input <;> first | assumption | grind) | (rw [Moves.yield_product_monotone_in_one_input] <;> grind)", 363),
   ("yield product keeps sign above zero [query]", "first | (apply Moves.yield_product_keeps_sign_above_zero <;> first | assumption | grind) | (rw [Moves.yield_product_keeps_sign_above_zero] <;> grind) | (apply Moves.yield_product_keeps_sign_above_zero_power <;> first | assumption | grind) | (rw [Moves.yield_product_keeps_sign_above_zero_power] <;> grind)", 335),
   ("yield weak bound from strict bound [query]", "first | (apply Moves.yield_weak_bound_from_strict_bound <;> first | assumption | grind) | (rw [Moves.yield_weak_bound_from_strict_bound] <;> grind)", 114),
   ("yield inverse keeps sign above zero [query]", "first | (apply Moves.yield_inverse_keeps_sign_above_zero <;> first | assumption | grind) | (rw [Moves.yield_inverse_keeps_sign_above_zero] <;> grind)", 97),
