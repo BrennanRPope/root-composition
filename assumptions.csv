@@ -10,6 +10,7 @@ FusedAlgebra.Foundations.Lean_0_1_1__CircleRing,CircFound.CircField.inv_zero',ye
 FusedAlgebra.Foundations.Lean_0_1_1__CircleRing,CircFound.CircField.mul_inv,yes,,,
 FusedAlgebra.Foundations.Lean_0_1_1__CircleRing,CircFound.CircField.way_back,,,,
 FusedAlgebra.Foundations.Lean_0_1_1__CircleRing,CircFound.CircField.way_back_formula,yes,,,
+FusedAlgebra.Foundations.Lean_0_1_1__CircleRing,CircFound.CircField.way_back_unique,,,,
 FusedAlgebra.Foundations.Lean_0_1_1__CircleRing,CircFound.CircField.zero_ne_one',yes,,,
 FusedAlgebra.Foundations.Lean_0_1_1__CircleRing,CircFound.CircField.zero_ne_wall,,,,
 FusedAlgebra.Foundations.Lean_0_1_1__CircleRing,CircFound.CircRing.add_add_mul_eq_circ,yes,,,
