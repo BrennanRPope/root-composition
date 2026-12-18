@@ -13,7 +13,7 @@ little too muddy." It uses two words instead:
 - **Axioms:** the starting assumptions, taken as true without proof (section 1). The first is the operation
   a ∘ₖ b = a + b + k·ab, which older pages call "the operation" and which since Dec 14, 2026 is a
   chain of three single-purpose parts on finite counts (axioms 1a to 1c); the others are local frames (finitely many points with neighbours, each with its own clock and
-  rulers and its own state of motion, axioms 2a to 2c, split Dec 14 and accepted Dec 15), their tendency to agree (axiom 3), and their meetings (a pull is a meeting, axiom 6 until Dec 18, 2026, now core result 2.11; records are values, meetings group and lose nothing, axioms 7a to 7c; split Dec 15), flagged where they are readings, not derived. Two more patches were retired: long threads (axiom 4) on Dec 2, since it follows
+  rulers and its own state of motion, axioms 2a to 2c, split Dec 14 and accepted Dec 15), their tendency to agree (axiom 3), and their meetings (a pull is a meeting, axiom 6 until Dec 18, 2026, now core result 2.11; records are values, axiom 7a until Dec 18, 2026, now core result 2.13; meetings group and lose nothing, axioms 7b and 7c; split Dec 15), flagged where they are readings, not derived. Two more patches were retired: long threads (axiom 4) on Dec 2, since it follows
   from axioms 6 and 7 (C95, C98), and the log reading its last x entries (axiom 5) on Dec 4, folded into axiom 6 (C113).
 - **Core results:** the main path from the axioms to what we observe (section 2). A core result proved in Lean
   is a **core theorem**. Each core result is a heading, and the quicker follow-ons that lean on it sit under it as
@@ -234,8 +234,16 @@ the core results it already is.
   a separate assumption; axiom 6 is still listed as an axiom until Brennan says otherwise. On every dial k it holds by the same argument
   once readings count the dial's own steps (`OwnZeroTick.pull_is_meeting_on`, Dec 18, 2026); counted in values, the
   dial-k meeting carries 1c's pair-pick term and signals for every k ≠ 0 (`dialMeet_noSignal_iff`).
-- **Axiom 7a, records are values:** a meeting's record is a value the operation acts on, in the same set as a cell's
-  values (axiom 1 read on records; with 2b, each record has one zero, and moving a cell's zero moves the record's).
+- **Axiom 7a, records are values: moved to the core results ([2.13](#213-records-are-values-a-meeting-is-the-operation-k563--lean-from-axiom-1-with-2b-picking-the-build)), Dec 18, 2026** (Brennan, on a call:
+  "I'm kind of interested to see how if we can move seven A to core result as opposed to being an axiom"). It is no
+  longer an axiom of its own: once a meeting is defined as the operation acting on the two cells, axiom 1's combined
+  pick of their collections, a record is a value of the same kind with one zero, proved in Lean. The number stays
+  empty, as axioms 5 and 6 did, and 7b and 7c keep theirs; axiom 7 is now the chain 7b and 7c, and pages and claims
+  written before then that cite axiom 7a, or "7a to 7c", mean this result together with 7b and 7c. One word changed:
+  for cells with parts (complex cells) the record is a cell of the same kind, with more parts, not a value in the same
+  set. *Before the move, kept as it was:* a meeting's record is a value the operation acts on, in the same set as a
+  cell's values (axiom 1 read on records; with 2b, each record has one zero, and moving a cell's zero moves the
+  record's).
 - **Axiom 7b, meetings group:** meeting a with b and then with c leaves the same record as meeting a with b-and-c
   already met; the brackets don't matter. *Flagged.*
 - **Axiom 7c, meetings lose nothing:** different values leave different marks in a meeting's record, so each cell's
@@ -261,7 +269,8 @@ What the old wording said that is now proved, kept as core results and no longer
 Nothing is loosened: 6 says what the Dec 5 tick reading said, 7a says what the Dec 5 "every record is a value in one
 set" said (one zero per record was already axiom 2 on records), and 7b and 7c are the Dec 5 pair "meetings group" and
 "meetings lose nothing", now each its own part. Every result the old wording gave still follows, now from named parts (C82's complex
-values, C98's threads). Pages that cite "axiom 7" keep their meaning: axiom 7 is the chain 7a to 7c. **Pages and
+values, C98's threads). Pages that cite "axiom 7" keep their meaning: axiom 7 is the chain 7a to 7c, and since Dec 18,
+2026 its 7a part is core result 2.13. **Pages and
 claims written before Dec 15, 2026 that cite "axiom 6" mean the old rule**, turns at a cell are multiplications by its
 values together with the tick; that is now the core results above (C119, C121), and "axiom 6" since Dec 15 means only
 "a pull is a meeting". So "axiom 6 follows from axiom 2" on an older page means "turns are multiplications follows from
@@ -356,7 +365,7 @@ values together with the tick; that is now the core results above (C119, C121), 
   ([3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md), C108;
   [4.4.29.32.1](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/README.md)).
 - **Assumptions:** finite collections, combined by picking from one, the other or both, with k kinds of pairing (axioms 1a to 1c; k a whole number, fractional and negative dials built from counts as above). Values on the other levels are built, with fraction parts (real numbers enter only as limits of fractions, Dec 8). Finitely many points (a collection, axiom 1a), each with neighbours (axiom 2a); each has its own clock
-  and its own rulers, one frame (2b), whose own zero covers its state of motion (2c); frames tend to agree with their neighbours (3); a meeting's record is a value in the same set (7a); meetings group (7b, flagged) and lose nothing (7c, flagged; split Dec 15). Turns as multiplications (from 2b), a pull as a meeting with the neighbours (from 2b, 3a and 1b; axiom 6 until Dec 18, 2026), a frame's tick as one of them (from 2b, 2c and that pull; axiom 5 folded in Dec 4) and two cells as a product (from 2b and 7a to 7c; three or more cells checked by numbers) follow. Complex values and the number of dimensions follow (C82). Nothing else is assumed: no length unit, no time direction, no
+  and its own rulers, one frame (2b), whose own zero covers its state of motion (2c); frames tend to agree with their neighbours (3); meetings group (7b, flagged) and lose nothing (7c, flagged; split Dec 15). Turns as multiplications (from 2b), a pull as a meeting with the neighbours (from 2b, 3a and 1b; axiom 6 until Dec 18, 2026), a frame's tick as one of them (from 2b, 2c and that pull; axiom 5 folded in Dec 4) and a meeting's record as a value of the same kind (from axiom 1, with a meeting defined as the operation on the two cells and 2b picking that build; axiom 7a until Dec 18, 2026) and two cells as a product (from 2b, that record, 7b and 7c; three or more cells checked by numbers) follow. Complex values and the number of dimensions follow (C82). Nothing else is assumed: no length unit, no time direction, no
   shared clock.
 - **Levels it runs on once they are built** ([0.4.4](../topics/0__trunk/0_4_4__operation-at-levels/README.md), C23): fractions (real
   numbers as their limit), complex numbers, **quaternions**, matrices and tensors. On quaternions and matrices order matters, by exactly
@@ -551,6 +560,68 @@ supplies it. *Originally from* the quasi-inverse of ring theory (the circle oper
 and the inverse of a formal group law; carried-as-data inverses are Mathlib's `Invertible`. Ours: one undo for every
 dial and number system carried as a field, and whole-number removal in the same closed form as the fractional one, in
 core Lean, free of choice and of real numbers. Page: [0.1.8](../topics/0__trunk/0_1_8__undo/README.md).
+
+### 2.13 Records are values: a meeting is the operation (K563 · Lean; from axiom 1, with 2b picking the build)
+
+A core result since Dec 18, 2026 (Brennan, on a call: "I'm kind of interested to see how if we can move seven A to
+core result as opposed to being an axiom"); it was axiom 7a from Dec 15 to Dec 18. Like 2.11 and 2.12, it adds no
+second operation: a meeting is the operation itself, acting on two cells.
+
+<p align="center"><img src="../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/figures/combine.png" width="100%" alt="Three panels: a meeting as a combined pick of 2 and 3 items on dial 2, giving 17; the empty cell leaving B alone with side picks and wiping it out with pairs alone; the seven corners of three cells, the same under either grouping"></p>
+
+**Definition (a meeting).** Cells are finite collections (axiom 1a). On dial k, with κ a collection of k kinds, the
+*meeting* of cells A and B is axiom 1's combined pick of their collections: one item of A alone or one of B alone (1b),
+or one of each in one of k kinds (1c), `CategoryTheory.TheseK κ A B`, the type that counts the operation on page 7.1.5.
+Its *record* is that collection. As an equation, A ∘ₖ B = A ⊔ B ⊔ (κ × A × B). As a picture: two piles of items, and
+between them a grid of pairs with each square in k colours (left panel). This is a definition of the word, not a new
+assumption: it is the same ∘ₖ that 2.11's pull is built from, now read on the cells' collections.
+
+**Statement, step by step.** Each step gives its equation and what it does to the picture.
+
+1. **The record is a value on the same dial.** |A ∘ₖ B| = a + b + k·a·b = a ∘ₖ b
+   (`SetsFromOperation.allTheseK_length`). *Picture:* count the left panel, 2 + 3 + 2·2·3 = 17 = 2 ∘₂ 3; the record
+   is one more pile, so it can meet a third cell.
+2. **One zero, the empty cell.** ∅ ∘ₖ B ≅ B and A ∘ₖ ∅ ≅ A, one to one (`OneJointZero.combine_empty_left`,
+   `combine_empty_right`); on counts any z with z ∘ₖ b = b for every b is 0, since z = z ∘ₖ 0
+   (`combine_zero_unique`). *Picture:* middle panel, the empty pile adds no items and no squares, and B comes back.
+3. **Moving a cell's zero moves the record's, and brackets don't matter.** (A ∘ₖ B) ∘ₖ C ≅ A ∘ₖ (B ∘ₖ C) for every k
+   (`combine_groups`), and on counts J(e, e) = e, J(c ∘ₖ a, b) = c ∘ₖ J(a, b), J(a, d ∘ₖ b) = d ∘ₖ J(a, b)
+   (`combine_meets_record_rules`). *Picture:* right panel, three cells give seven corners of a cube (three alone, three
+   pair edges in k kinds, one triple in k² kinds), the same corners whichever two meet first.
+4. **Cells with parts: the record is the tensor of the lifted cells.** Give each item a part (two parts for a complex
+   value, x = x₁ + x₂ i). The record's parts are each cell's parts alone and x_p·y_q for each pair in k kinds
+   (`partedRecord`), and through the lift 1 + k·x, entry by entry, lift(record) = (1 + k·x) ⊗ (1 + k·y)
+   (`lifted_record_is_tensor`); the empty cell and grouping carry over (`partedRecord_zero_left`,
+   `partedRecord_groups`). *Picture:* the table below, the grey corner nothing picked, the orange and blue edges each
+   cell alone, the four purple squares the pairs, which are axiom 7's four-product record (2.10).
+5. **Same kind, not same set.** The record of two complex cells is a cell with more parts, not a complex number: the
+   product x·y is one fixed mix of the four pair parts and loses pairs (`bilinear_factors`, `shared_loses`, round 3).
+   *Picture:* the four purple squares fold to one number only by adding them with signs, and two different tables fold
+   to the same number.
+
+<p align="center"><img src="../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/figures/combine_parts.png" width="70%" alt="A 3 by 3 table: 1, k·y₁, k·y₂ across and 1, k·x₁, k·x₂ down; the corner is nothing picked, the top row B alone, the left column A alone, and the four inner squares the pairs k²·x_p·y_q"></p>
+
+*In plain words:* if two cells meet by the operation, their record is just another cell: it has the operation's count,
+the empty cell is its one zero, and three meetings group. For complex cells the record is a bigger cell of the same
+kind, whose pair parts are the four products.
+
+**Why this build (2b picks it).** Axiom 1 offers other ways to put two cells together, and each fails one zero
+(axiom 2b read on records): pairs alone (1c without 1b) are wiped out by the empty cell, k·0·b = 0
+(`pairs_only_empty_absorbs`, `pairs_only_no_zero`); keeping the two cells as a pair (a, b) keeps two zeros
+(`pair_two_zeros`); and side picks alone are not a third reading, they are the combined pick with no kinds, dial 0
+(`sides_only_is_dial_zero`). So among these builds the combined pick is the one with one zero.
+
+**What stays a reading, not a theorem.** That nature's interactions are meetings in this sense is the theory's
+one-operation reading, the same one axiom 1 makes for cells; this result proves what follows once it is made, and the
+definition is no stronger than the old 7a, which already said "axiom 1 read on records". Signed and fraction parts:
+the identities hold over any commutative semiring, and reading a negative count as removing a known part leans on the
+undo (2.12). 7b's other job (a record turns the way its cells do) and 7c are not touched.
+
+**Bounds kept.** The record of complex cells is not a complex number (step 5). With pairs alone there is no zero, and
+the kept pair has two. *Originally from* the coproduct-plus-product construction on finite sets (the "these" or
+inclusive-or type), the tensor product of free modules, and the lift 1 + k·x of the circle operation; ours: the
+reading of a meeting as that construction with k kinds, and 7a's rules as consequences, in core Lean, free of choice
+and of real numbers. Page: [4.4.29.32.1.3](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md), round 13.
 
 The full list, with every theorem, is [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](../lean-library/THEOREMS.md).
 

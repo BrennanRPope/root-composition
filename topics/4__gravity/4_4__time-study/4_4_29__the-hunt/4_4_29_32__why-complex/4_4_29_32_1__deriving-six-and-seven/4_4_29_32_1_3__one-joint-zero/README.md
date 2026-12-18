@@ -263,6 +263,15 @@ carrying k kinds and the triple k², whichever two meet first.*
    operation itself", but narrower: it names which build (the combined pick) and shows why the side picks matter.
    Signed parts lean on reading a negative count as an undo (core result 2.12); the identities themselves hold in
    any commutative semiring. 7b's other job (a record turns the way its cells do) and 7c are not touched.
+38. **Side picks alone are not a third reading** (`sides_only_is_dial_zero`). Picking one item of either cell and
+   never a pair is the combined pick with no kinds: TheseK Empty A B ≅ A ⊕ B, dial 0, where every slope is 1 and
+   meeting two shifts adds them. So axiom 1's builds come down to the combined pick (one zero), pairs alone (none) and
+   the kept pair (two), and one zero picks the combined pick.
+39. **The draft move** (Dec 18, Brennan on a call: "I'm kind of interested to see how if we can move seven A to core
+   result as opposed to being an axiom"). Read item 27 as the definition of a meeting, the same ∘ₖ that core result
+   2.11's pull is built from, and 7a becomes core result 2.13 (docs/AXIOMS.md), each step with its picture above. What
+   stays a reading is that nature's interactions are meetings in this sense, the theory's one-operation reading. On a
+   branch; the merge waits on his word.
 
 ## What it means
 

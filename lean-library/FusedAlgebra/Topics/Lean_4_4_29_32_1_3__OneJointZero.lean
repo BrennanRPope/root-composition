@@ -41,7 +41,7 @@
      (`combine_zero_unique`), and moving a cell's zero moves the record's, so section E's rules hold with the placement
      the value itself (`combine_meets_record_rules`); the brackets part of axiom 7b comes free. Miss kept:
      `pairs_only_empty_absorbs`, `pairs_only_no_zero`: a record of pairs alone (1c without 1b) has no zero, since the
-     empty cell wipes it out. Choice-free.
+     empty cell wipes it out. Side picks alone are the combined pick on dial 0 (`sides_only_is_dial_zero`). Choice-free.
   I. Round 13, cells with parts (Dec 18): a cell whose items each carry a part (two parts for a complex value) meets
      another by the same combined pick. The record's parts are the corners: each cell's parts alone and every pair of
      parts in k kinds, the pairs counting x_p·y_q (`partedRecord`). Read through the lift 1 + k·x, the record is exactly
@@ -542,6 +542,23 @@ theorem pairs_only_no_zero (k : Int) : ¬ ∀ b : Int, k * 0 * b = b := fun h =>
   have h1 := h 1
   rw [Int.mul_zero, Int.zero_mul] at h1
   exact absurd h1 (by decide)
+
+/-- **Sides alone are the combined pick with no kinds** (Dec 18, 2026). Axiom 1's other build, side picks alone
+    (1b without 1c), is not a third reading of a meeting: it is the combined pick with no pair kinds, dial 0, so the
+    three builds from axiom 1 come down to two, the combined pick (one zero) and the pairs alone or the kept pair
+    (no zero, or two). Plain words: picking one item of either cell and never a pair is the combined pick when pairs
+    come in no kinds. Formally: `TheseK Empty α β ≅ α ⊕ β`. Geometric reading: on dial 0 the slope 1 + 0·a is 1, so
+    every value is a shift and meeting two shifts adds them. -/
+theorem sides_only_is_dial_zero : Nonempty (Iso (TheseK Empty α β) (Sum α β)) :=
+  ⟨{ to := fun t => match t with
+       | .this a => .inl a
+       | .that b => .inr b
+       | .both e _ _ => nomatch e
+     inv := fun s => match s with
+       | .inl a => .this a
+       | .inr b => .that b
+     left := by intro t; rcases t with a | b | ⟨e, _, _⟩ <;> first | exact nomatch e | rfl
+     right := by intro s; rcases s with a | b <;> rfl }⟩
 
 
 /-! ## I. Round 13, cells with parts: the complex case
