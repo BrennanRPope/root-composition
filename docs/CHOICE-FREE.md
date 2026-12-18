@@ -345,6 +345,14 @@ their checked versions are in the library.
   numbers in unary) or reads a hypothesis whose type is a `Strictness`/`ProductInput` wrapper without unfolding it.
   Call sites on pages 31, 32, 33, 35, 42, 43, 46 and the move examples now say `Rat` where a bare numeral no longer
   fixes the field.
+- **Dec 18, 2026: our own provers across the library.** Every bare `grind` and `omega` outside the batch pages
+  (9.2.5.4.6 to 52) and the provers' own files was tried, step by step, against `constructive_ring` and
+  `constructive_linarith`; where one of them closed the goal, it took the old step's place. 2953 of 4335 steps changed,
+  in 188 files, and 1053 names came off the list (5555 on main before, 4502 after). The rest stay for now: goals the
+  two provers don't reach (case splits, facts about division and remainders, nonlinear steps), and files on core `Rat`,
+  whose own lemmas still reach choice, so those wait on the move to fractions. Three slow files
+  (`ShapeDirections`, `GravityProbeB`, `ChemStoichiometry`) and seven that hit Lean's recursion limit while being
+  tried were left as they were.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
