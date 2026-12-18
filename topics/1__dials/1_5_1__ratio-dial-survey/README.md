@@ -38,9 +38,9 @@ I sorted the 65 law groups of [`dial-catalog/`](../1_1_2__dial-catalog/) by what
 The leads, conclusion first:
 
 1. **The weight rᴰ is not a k slide at the true dimension (C3).** At a fixed trial exponent s, rˢ really is the
-   homothety k (the library's `circK_scale`). But at the Moran dimension every piece weighs exactly 1/N however r is
+   trace dial k (the library's `circK_scale`). But at the Moran dimension every piece weighs exactly 1/N however r is
    turned, so k does not move at all. Turning one piece alone moves the weights around the simplex instead: that is the
-   odds dial, not k. This sharpens a sentence in `affine-names/` §6 ("the weight rᴰ acts as the homothety dial k"),
+   odds dial, not k. This sharpens a sentence in `affine-names/` §6 ("the weight rᴰ acts as the trace dial k"),
    which is true only at a fixed s. Worth fixing in the wording; it is not a new result.
 2. **Kraft's sum slides into Moran's wall (C4, slides).** The library proves every full binary tree has Kraft sum 1
    (`kraft_one`, ratio 1/2) and every uniform-depth word list weighs 1 at Moran's D (`wall_every_depth`). One

@@ -9,7 +9,7 @@ q = 1: every ordering, Z_1 = 1/(1 - P(s)) (P = prime zeta): the self-similar sys
 0 < q < 1: exact identity (Euler's q-exponential twice):
   W_q(n) = (q;q)_Omega * prod_i 1/(q;q)_(e_i),   1/(q^(N+1);q)_inf = sum_m q^((N+1)m)/(q;q)_m, so
   Z_q(s) = (q;q)_inf * sum_m q^m/(q;q)_m * prod_(j>=0) Z_(q^(m+j))(s)^(q^(m+j)),
-  with Z_c = prod_p (1 - c p^-s)^(-1/c) the homothety cube at k = c. Each term is
+  with Z_c = prod_p (1 - c p^-s)^(-1/c) the trace cube at k = c. Each term is
   zeta(s)^(q^m/(1-q)) times a factor analytic and non-zero in Re s > 1/2.
 """
 import json, math, itertools, numpy as np, mpmath as mp

@@ -5,7 +5,7 @@ were added Nov 29 from their own write-ups (height-flow, fractional-steps, e-eve
 and solitons pages, named-functions)."""
 
 DIALS = [  # the seven primaries (dial audit, Nov 26): letter, name, colour
-    ("k", "homothety k", "#1f77b4"),
+    ("k", "trace dial k", "#1f77b4"),
     ("d", "determinant dial d", "#d62728"),
     ("s", "height s", "#9467bd"),
     ("p", "ℓp exponent p", "#2ca02c"),

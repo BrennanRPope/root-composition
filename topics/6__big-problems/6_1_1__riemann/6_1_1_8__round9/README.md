@@ -52,7 +52,7 @@ With the true weights and all prime powers this is the França–LeClair equatio
 
 | Dial | What it does on the string | Truth | Best on fit zeros | Effect on unseen zeros | Verdict |
 |---|---|---|---|---|---|
-| **k** homothety | repeat weight k^(m−1): Bose 1, Boltzmann 0, Fermi −1 | 1 | 1.0 | 0.047 at k = 1; 0.074 at 0; 0.114 at −1 | needed at 1 |
+| **k** trace dial | repeat weight k^(m−1): Bose 1, Boltzmann 0, Fermi −1 | 1 | 1.0 | 0.047 at k = 1; 0.074 at 0; 0.114 at −1 | needed at 1 |
 | **t** odds | weight t^m on each orbit | 1 | 1.05 | 0.042 at 1.1 (slightly better) | the shift is cutoff compensation (§4) |
 | **s** height | the line σ the orbit sum is read on | ½ | 0.40–0.65, depends on cutoff | best 0.030 at 0.4 with this cutoff | drifts to ½ as orbits are added (§4) |
 | **d** curvature | local factor 1 − u + d u² | 0 | ≈ 0 | worse on both sides | needed at 0 |

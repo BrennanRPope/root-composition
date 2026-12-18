@@ -1,5 +1,5 @@
 {
- "dial": "k (homothety), d = 0",
+ "dial": "k (trace dial), d = 0",
  "verdicts": {
   "slides": "carries a proved law into another proved law; the link is checked along the whole dial",
   "plausible": "numbers slide, the law in between is not proved",

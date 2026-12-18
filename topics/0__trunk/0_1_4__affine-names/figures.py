@@ -38,7 +38,7 @@ def conic(ax, k, d, color, lw=2.2, label=None):
 fig, axs = plt.subplots(1, 4, figsize=(17, 4.7))
 
 ax = axs[0]
-ax.set_title("k  ·  homothety")
+ax.set_title("k  ·  trace dial")
 cen = np.array([-1.0, 0.0])
 tri = np.array([[0.0, 0.0], [0.35, 0.45], [0.55, -0.1]])
 ax.add_patch(Polygon(tri, closed=True, fc=BLUE, alpha=0.25, ec=BLUE, lw=1.8))
@@ -114,7 +114,7 @@ ax.annotate("∘₁ (k = 1, d = 0)\nΔ = 1, a hyperbola", (1, 0), (0.6, -1.9), f
 ax.plot([0, 0], [1, -1], "s", color=NAVY, ms=6)
 ax.annotate("circle  d = 1", (0, 1), (-2.9, 1.45), fontsize=9, arrowprops=dict(arrowstyle="-", color=GREY))
 ax.annotate("relativity  d = −1/c²", (0, -1), (-2.9, -2.2), fontsize=9, arrowprops=dict(arrowstyle="-", color=GREY))
-ax.set_xlabel("k  (homothety)"); ax.set_ylabel("d  (Coleman–McGuinness's second number)")
+ax.set_xlabel("k  (trace dial)"); ax.set_ylabel("d  (Coleman–McGuinness's second number)")
 ax.set_xlim(-3, 3); ax.set_ylim(-2.6, 3.6)
 ax.set_title("Equal curvature −Δ/4 = d − k²/4: parabolas")
 
@@ -174,7 +174,7 @@ plt.close(fig)
 
 # ---------- Figure 4: lineage timeline ----------
 rows = [
-    ("k  homothety", BLUE, [(1827, "Chasles:\nhomothetic conics"), (1957, "Artin:\ndilatations"), (1974, "Sugeno λ"),
+    ("k  trace dial", BLUE, [(1827, "Chasles:\nhomothetic conics"), (1957, "Artin:\ndilatations"), (1974, "Sugeno λ"),
                             (1988, "Tsallis\nentropy"), (1991, "Coleman–\nMcGuinness c"), (2004, "q-sum, k = 1 − q:\nBorges; Nivanen et al.")]),
     ("d  determinant dial", MAG, [(1748, "Euler:\naffine curves"), (1841, "Transon:\naffine normal"), (1859, "Cayley"),
                                   (1871, "Klein"), (1923, "Blaschke:\nconics = constant\ncurvature"), (1991, "Coleman–\nMcGuinness d")]),

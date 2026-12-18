@@ -1,4 +1,4 @@
-"""DRAFT checks: do the homothety k and the determinant dial d come from one affine sphere?
+"""DRAFT checks: do the trace dial k and the determinant dial d come from one affine sphere?
 
 Plane law F(a,b) = (a+b+kab)/(1-dab).  Inputs: k, d.  Readings out: Delta = k^2-4d, curvature c = d-k^2/4 = -Delta/4.
 Shape tested: the chord surface  x^2 + kxy + dy^2 + w^2 = y  (the chord conic with one extra round direction),

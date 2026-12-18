@@ -37,7 +37,7 @@ theorem discriminant_scales (k d lam : R) :
 theorem curvature_reading (k d : R) : 4 * d - k * k = -(k * k - 4 * d) := by
   grind
 
-/-! ## 2. The odds absorb the homothety dial -/
+/-! ## 2. The odds absorb the trace dial -/
 
 /-- Three odds fused at dial k, scaled by k, are the k = 1 fusion of the odds k·t. -/
 theorem odds_absorb_k (k t₁ t₂ t₃ : R) :
@@ -69,7 +69,7 @@ theorem qint_pow (q : R) (n : Nat) : 1 + (q - 1) * qint q n = q ^ n := by
     have hp : q ^ (n + 1) = q ^ n * q := Lean.Grind.Semiring.pow_succ q n
     grind
 
-/-- [n]_q is the n-fold ◯[q − 1] power of 1: the q of counting is the homothety dial k = q − 1. -/
+/-- [n]_q is the n-fold ◯[q − 1] power of 1: the q of counting is the trace dial k = q − 1. -/
 theorem qint_is_circ_power (q : R) (n : Nat) : powOne (q - 1) n = qint q n := by
   induction n with
   | zero => rfl
@@ -87,8 +87,11 @@ theorem swap_constant_unit_free (q x y α β : R) (h : y * x = q * (x * y)) :
   grind
 
 /-- k is not: in units λ times bigger the fused law's dial changes from k to k·λ
-(the repo's units_change_weight, restated here next to the q statement it contrasts with). -/
-theorem homothety_moves_with_units (k lam a b : R) :
+(the repo's units_change_weight, restated here next to the q statement it contrasts with).
+k is the trace dial: multiplying by ε (ε² = kε − d) has trace k. On the line it is the rate of one scaling
+about the wall −1/k, also called the homothety rate.
+Was: `homothety_moves_with_units` (renamed Dec 18, 2026, with the homothety dial to the trace dial). -/
+theorem trace_dial_moves_with_units (k lam a b : R) :
     circK k (lam * a) (lam * b) = lam * circK (k * lam) a b := by
   unfold circK; grind
 

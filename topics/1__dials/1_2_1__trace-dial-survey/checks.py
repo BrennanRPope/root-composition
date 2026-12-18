@@ -1,4 +1,4 @@
-"""Checks for the homothety-dial survey (k dial, d = 0). Run: python3 checks.py > checks_output.txt
+"""Checks for the trace-dial survey (k dial, d = 0). Run: python3 checks.py > checks_output.txt
 Every check prints PASS/FAIL with a label; the last line is 'X of Y pass'. numpy, scipy, sympy, mpmath."""
 import itertools, math, time, json
 import numpy as np, sympy as sp, mpmath as mp

@@ -1,4 +1,4 @@
-"""The 65 law groups of topics/1__dials/1_1_2__dial-catalog/catalog.py, and what turning the homothety k (d = 0, every other dial fixed)
+"""The 65 law groups of topics/1__dials/1_1_2__dial-catalog/catalog.py, and what turning the trace dial k (d = 0, every other dial fixed)
 does to each. Run: python3 laws.py -> laws.json, prints the counts.
 Verdicts: slides, plausible, partly, disguise, self, no (see V)."""
 import json, sys, os
@@ -78,5 +78,5 @@ J = [
 assert len(J) == len(GROUPS) == 65
 rows = [dict(law=g[0], modules=g[1], verdict=v, candidate=c, reason=r) for g, (v, c, r) in zip(GROUPS, J)]
 counts = {key: sum(r["verdict"] == key for r in rows) for key in V}
-json.dump({"dial": "k (homothety), d = 0", "verdicts": V, "rows": rows, "counts": counts}, open("laws.json", "w"), indent=1)
+json.dump({"dial": "k (trace dial), d = 0", "verdicts": V, "rows": rows, "counts": counts}, open("laws.json", "w"), indent=1)
 print(len(rows), "groups;", counts)

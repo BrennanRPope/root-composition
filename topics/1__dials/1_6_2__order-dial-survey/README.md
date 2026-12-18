@@ -32,7 +32,7 @@ With every other dial held still and only q turned, the 65 law groups sort like 
 - **6 groups slide** into another proved law, with the link checked exactly along the whole dial.
 - **3 are plausible:** the numbers slide, but the operation in between is not proved in this repo.
 - **2 survive only on part of the dial** (Clifford signatures, repetition): they live at q = ±1 and nowhere between.
-- **5 are another dial in disguise.** Three times the q is the homothety dial (k = q − 1); twice it is the face weight
+- **5 are another dial in disguise.** Three times the q is the trace dial (k = q − 1); twice it is the face weight
   q = β/α, which is a reading of the determinant dial.
 - **1 group is the order dial itself.**
 - **48 don't slide:** they have no product of two moves whose order could cost anything.
@@ -154,7 +154,7 @@ q = e^{2πi/3}. The orange squares are exact zeros, in blocks of 3: the q-Lucas 
 - [n]_q counts the words with one y by their out-of-order pairs (D1). Stops: n at q = 1, 1 at q = 0, parity at
   q = −1, 2ⁿ − 1 at q = 2 (D3; all Lean in `QAcross.QDial`), and 0 at a primitive n-th root (D4).
 - **The same numbers are the k dial.** 1 + (q − 1)[n]_q = qⁿ (Lean `qnum_lift`, D2): [n]_q is the circle power of 1
-  at k = q − 1. So on this one law the order dial and the homothety dial give the same numbers. The q = 0 stop is the
+  at k = q − 1. So on this one law the order dial and the trace dial give the same numbers. The q = 0 stop is the
   union rule (k = −1) and q = −1 is "exclusive or" (k = −2).
 - **Already known:** all of it (q-integers; Gauss). **New here:** that this is where the two dials coincide.
 - **Verdict: tidy, known.** It is the honest reason the q dial and the k dial are easy to confuse.
@@ -284,7 +284,7 @@ ends (t = 1 counts parts, t = −1 is the determinant). The two marked stops bet
 ![C12](figures/fig12-disguises.png)
 
 *Figure 12. Left: the face weight q = β/α is fixed by (k, d). It lies on the unit circle above the parabola (angle side),
-equals 1 on it, and is real below it. Right: in q-counting, toric counts and Jackson's derivative, q is the homothety
+equals 1 on it, and is real below it. Right: in q-counting, toric counts and Jackson's derivative, q is the trace
 dial, k = q − 1.*
 
 - **Plane law and Lie groups (groups 6, 51): the determinant dial.** With 1 + kx + dx² = (1 + αx)(1 + βx),
@@ -292,7 +292,7 @@ dial, k = q − 1.*
   α^(n−1)[n]_{β/α} (L3; cut-independence Q10). With k held fixed, moving q means moving d.
 - **Swap rule (group 11): the determinant dial and the spin.** turn = d × area becomes phase = area/ħ only through
   ħ = 1/(j·d) (quantum-action §2, A3), which moves d.
-- **Calculus and toric charts (groups 5, 19): the homothety dial.** Jackson's derivative gives [n]_q x^(n−1) (L4) with
+- **Calculus and toric charts (groups 5, 19): the trace dial.** Jackson's derivative gives [n]_q x^(n−1) (L4) with
   q = 1 + h, a step size. The toric count runs through a = q − 1 points on the circle (Lean `fan_count`).
 - **Verdict: useful for bookkeeping.** These are the places where a "q" in the repo is not the order dial.
 

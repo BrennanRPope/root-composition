@@ -12,7 +12,7 @@
 
 **The order, and why.**
 
-1. **Height s with homothety k.** Both bend the logarithm itself, the base operation of the theory, so they come first.
+1. **Height s with trace dial k.** Both bend the logarithm itself, the base operation of the theory, so they come first.
 2. **Similarity ratio r with order q.** One level up: how the pieces of a factorisation scale (r) and in what order they compose (q).
 3. **Light and flux tubes.** These are physical readings of the heat flow on the zeros, which rests on the two pairs above.
 4. **Height s with roundness p.** Roundness is the shape of a kernel, the outermost layer.
@@ -21,8 +21,8 @@
 
 **What each pair gave.**
 
-- **s with k: two ways to bend the log, and they part.** The homothety bend keeps ζ's zeros as its singularities. Its RH test is the generalized Mertens bound, Σ μ(n)k^ω(n) = O(x^(1/2+ε)), a known kind (Littlewood at k = 1). The height bend slides the break off ζ = 0 onto other values of ζ (a-points), which sit off the line. So height 1 is the only RH height.
-- **r with q: the order dial is a sum of homothety cubes.** Our exact identity writes it that way, so its RH test is again of the known kind. At q = 1 the dial gives the prime fractal: one copy shrunk by 1/p for every prime p. Its dimension is 1.39943, and its complex dimensions sit in 1 < Re s < 1.39943 (none below height 200), nowhere near the critical line.
+- **s with k: two ways to bend the log, and they part.** The trace bend keeps ζ's zeros as its singularities. Its RH test is the generalized Mertens bound, Σ μ(n)k^ω(n) = O(x^(1/2+ε)), a known kind (Littlewood at k = 1). The height bend slides the break off ζ = 0 onto other values of ζ (a-points), which sit off the line. So height 1 is the only RH height.
+- **r with q: the order dial is a sum of trace cubes.** Our exact identity writes it that way, so its RH test is again of the known kind. At q = 1 the dial gives the prime fractal: one copy shrunk by 1/p for every prime p. Its dimension is 1.39943, and its complex dimensions sit in 1 < Re s < 1.39943 (none below height 200), nowhere near the critical line.
 - **Light: every zero leaves the line at once.** Rotating heat time into light time (a Wick rotation) turns each zero's speed by 90°. Checked from Riemann's Φ. Berry–Keating's xp model counts the zeros as energy × rapidity / 2π, which is already known.
 - **Flux tubes: a reading, not a tool.** The zeros' count grows like a tube (dimension → 1) with one slowly closing log, the same log as the rapidity. That is the Riemann–von Mangoldt formula, restated.
 - **s with p: a detector, not a lead.** The critical height h* = f f″/f′² goes above 1 exactly where a kernel on the roundness dial has non-real zeros (p = 2.5 and 3), and stays below 0.28 for p = 4, 6, 8. For Ξ it stays at 0.705 (round 4). It can only see pairs near the line.
@@ -33,11 +33,11 @@
 
 ## Pass 1: our own tools
 
-### 1. Height s with homothety k: two ways to bend the log
+### 1. Height s with trace dial k: two ways to bend the log
 
 There are two dials that bend the logarithm:
 
-- **The homothety log** ℓ_k(X) = (1 − X^(−k))/k. It turns × into the circle operation at −k, and it undoes each prime factor of the prime cube exactly: ℓ_k(Z_k) = (1 − ∏(1 − k p^(−s)))/k.
+- **The trace log** ℓ_k(X) = (1 − X^(−k))/k. It turns × into the circle operation at −k, and it undoes each prime factor of the prime cube exactly: ℓ_k(Z_k) = (1 − ∏(1 − k p^(−s)))/k.
 - **The hypernatural log at height s**, ln_s(X) = E^(−s)(X − 1) with E(x) = e^x − 1. It turns × into the fused operation at height 1 − s: ln_s(XY) = (ln_s X) +⁽¹⁻ˢ⁾ (ln_s Y).
 
 Height s = 1 + k gives the same bend at second order. At third order they differ by k(k + 1)/12, so the two bends meet only at k = 0 (both are log) and k = −1 (both are X − 1).
@@ -46,12 +46,12 @@ Height s = 1 + k gives the same bend at second order. At third order they differ
 
 **What ζ sees.**
 
-- **The homothety bend keeps the zeros.** ℓ_k(ζ) breaks where ζ = 0 for every k > 0. Its coefficients are the generalized Möbius sums M_k(x) = Σ_(n≤x) μ(n)k^ω(n), and RH ⇔ M_k(x) = O(x^(1/2+ε)) for k = 1, 2, 3. To x = 10⁷ the growth slope is 0.51 at k = 1. It is 0.62 and 0.63 at k = 2 and 3, where the order-k poles add a log factor. At k = 1/2 the sum is no longer a test: it follows its Selberg–Delange main term x(log x)^(−3/2), with a ratio of 1.19 at 10⁷ that is still falling toward 1.
+- **The trace bend keeps the zeros.** ℓ_k(ζ) breaks where ζ = 0 for every k > 0. Its coefficients are the generalized Möbius sums M_k(x) = Σ_(n≤x) μ(n)k^ω(n), and RH ⇔ M_k(x) = O(x^(1/2+ε)) for k = 1, 2, 3. To x = 10⁷ the growth slope is 0.51 at k = 1. It is 0.62 and 0.63 at k = 2 and 3, where the order-k poles add a log factor. At k = 1/2 the sum is no longer a test: it follows its Selberg–Delange main term x(log x)^(−3/2), with a ratio of 1.19 at 10⁷ that is still falling toward 1.
 - **The height bend loses them.** ln_s(ζ) breaks where ζ hits one value X_s. For s < 1 that value is negative (−2.52 at s = 0.05, rising to −0.0062 at s = 0.99). Above 1 it lies in (0, 1); at s = 2 it is 1/e. Those points are a-points of ζ, and they sit off the line. Below ζ(1/2) = −1.4604 they are real points in (1/2, 1): σ = 0.6748 at s = 0.05 and 0.5846 at s = 0.1. Otherwise every one we found in 0 < t < 60 is left of the line, and Bohr's theorem gives infinitely many in Re s > 1 as well.
 
 ![Left: the a-points where ln_s(ζ) breaks for heights 0.5, 0.8, 0.95, all left of the line, with the real ones for heights 0.05, 0.1. Right: M_k(x)/√x for k = 1, 2, 3 to 10⁷; inset: k = 1/2 against its main term](figures/fig2-apoints-mertens.png)
 
-**Verdict: not a lead.** The homothety bend gives RH equivalents of a known kind. The height bend gives an RH equivalent only at s = 1, where it is the ordinary log.
+**Verdict: not a lead.** The trace bend gives RH equivalents of a known kind. The height bend gives an RH equivalent only at s = 1, where it is the ordinary log.
 
 ### 2. Similarity ratio r with order q: the harmonic string and the prime fractal
 
@@ -69,7 +69,7 @@ The order dial weights each ordering of a factorisation by q^(inversions):
 
 Z_q(s) = (q;q)_∞ · Σ_m q^m/(q;q)_m · ∏_(j≥0) Z_(q^(m+j))(s)^(q^(m+j)),
 
-where Z_c = ∏_p (1 − c p^(−s))^(−1/c) is the homothety cube at k = c. Each cube is ζ(s)^c times a factor analytic and non-zero in Re s > 1/2 (the necklace step: Z_c^c = ζ(s)^c ∏_(N≥2) ζ(Ns)^(M(c,N)), with N·M(c,N) = Σ_(d|N) μ(N/d)c^d). So:
+where Z_c = ∏_p (1 − c p^(−s))^(−1/c) is the trace cube at k = c. Each cube is ζ(s)^c times a factor analytic and non-zero in Re s > 1/2 (the necklace step: Z_c^c = ζ(s)^c ∏_(N≥2) ζ(Ns)^(M(c,N)), with N·M(c,N) = Σ_(d|N) μ(N/d)c^d). So:
 
 - **The leading power of ζ is 1/(1 − q).** Round 4's fitted growth exponents fall on this curve at small q and undershoot at q = 0.5, 0.75, where a finite range can't see the full log power.
 - **The wall stays at Re s = 1 until q = 1**, where it jumps to 1.39943.
@@ -78,7 +78,7 @@ where Z_c = ∏_p (1 − c p^(−s))^(−1/c) is the homothety cube at k = c. Ea
 
 ![Left: the path of P(1.2 + it) for 0 < t < 200 inside the disc of values it can take, never reaching 1. Middle: the leading power 1/(1 − q) against round 4's fits. Right: |Z_q| on the critical line for q = 0.5, 0.3, dipping at every zero of ζ](figures/fig4-order-dial.png)
 
-**Verdict: not a lead.** The order dial is the homothety dial summed, so it adds no new RH test. At q = 1 the singularities move to 1 < Re s ≤ 1.39943, far from the line. The prime fractal is a nice object, but the theory of complex dimensions for such sets is already in place (Lapidus–van Frankenhuysen).
+**Verdict: not a lead.** The order dial is the trace dial summed, so it adds no new RH test. At q = 1 the singularities move to 1 < Re s ≤ 1.39943, far from the line. The prime fractal is a nice object, but the theory of complex dimensions for such sets is already in place (Lapidus–van Frankenhuysen).
 
 ### 3. Light and flux tubes
 
@@ -119,13 +119,13 @@ Take the kernels e^(−|u|^p) on the roundness dial and their cosine transforms 
 
 | Our reading | Already known | Where |
 |---|---|---|
-| Homothety bend's RH test, M_k(x) = O(x^(1/2+ε)) | Yes, k = 1 is Mertens; general k by the same contour argument | Littlewood (1912); Titchmarsh, ch. 14 |
+| Trace bend's RH test, M_k(x) = O(x^(1/2+ε)) | Yes, k = 1 is Mertens; general k by the same contour argument | Littlewood (1912); Titchmarsh, ch. 14 |
 | k = 1/2 main term x(log x)^(−3/2) | Yes | Selberg (1954), Delange (1959); Tenenbaum, part II ch. 5 |
 | Height bend breaks at a-points, off the line | Yes, the a-points of ζ | Bohr–Landau; Levinson (1975); Garunkštis–Steuding (2014) |
 | q-multinomial = q^(inversions) over orderings | Yes | MacMahon (1916) |
 | Prime fractal dimension from Σ p^(−D) = 1 | Yes, Moran's equation; P(s) = 1 at 1.39943 | Moran (1946); Fröberg (1968) on P(s) |
 | Complex dimensions of self-similar sets | Yes, the general theory | Lapidus–van Frankenhuysen (2013); Lapidus–Maier (1995) |
-| Order dial as a sum of homothety cubes | Not found in this form | ours |
+| Order dial as a sum of trace cubes | Not found in this form | ours |
 | Zero speed H″/H′ under the heat flow | Yes | Csordas–Smith–Varga (1994); Rodgers–Tao (2018) |
 | Light (t = iτ) moves zeros off the line | The same ODE times i; standard for the Schrödinger flow | ours as a check |
 | xp count = energy × rapidity / 2π | Yes | Berry–Keating (1999); Connes (1999) |
@@ -137,16 +137,16 @@ Take the kernels e^(−|u|^p) on the roundness dial and their cosine transforms 
 
 - **The two bends of the log compared exactly:** tangent to second order, a third-order gap of k(k + 1)/12, meeting only at k = 0 and k = −1.
 - **Where the height log of ζ breaks, as a function of height:** at ζ = 0 only at s = 1, at a-points off the line otherwise.
-- **The order-dial identity:** Z_q as (q;q)_∞ times a sum of homothety cubes, giving the leading power 1/(1 − q) and the wall at 1 for q < 1.
+- **The order-dial identity:** Z_q as (q;q)_∞ times a sum of trace cubes, giving the leading power 1/(1 − q) and the wall at 1 for q < 1.
 - **The prime fractal as the q = 1 end of the order dial**, with its dimension 1.39943 tied to round 4's wall.
 - **Light measured on the zeros:** the same speed, turned 90°, checked from Φ.
 - **The critical height as a detector across the roundness dial**, with each peak next to its non-real pair.
 
 ## Is it a lead?
 
-**No.** The homothety and order dials only re-express RH as growth bounds of a known kind. The height dial and light both move the zeros of ζ out of view. The flux-tube reading restates the zero count, and the roundness detector is Laguerre's inequality, which sees a pair only locally.
+**No.** The trace and order dials only re-express RH as growth bounds of a known kind. The height dial and light both move the zeros of ζ out of view. The flux-tube reading restates the zero count, and the roundness detector is Laguerre's inequality, which sees a pair only locally.
 
-**Suggested line for "Where it unifies":** *The order dial is the homothety dial summed: Z_q = (q;q)_∞ Σ q^m/(q;q)_m ∏ Z_(q^(m+j))^(q^(m+j)).* No Promising-leads entry.
+**Suggested line for "Where it unifies":** *The order dial is the trace dial summed: Z_q = (q;q)_∞ Σ q^m/(q;q)_m ∏ Z_(q^(m+j))^(q^(m+j)).* No Promising-leads entry.
 
 ## Lean
 

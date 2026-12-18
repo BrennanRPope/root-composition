@@ -357,7 +357,7 @@ ax.plot(K, K ** 2 / 4, color=DARK, lw=2.5)
 ax.text(-0.6, 2.2, "|q| = 1\nq = e^{iħ}\n(angle side)", fontsize=12, color=BLUE)
 ax.text(1.6, 0.0, "q real\n(radius side)", fontsize=12, color=ORANGE)
 ax.text(-2.9, 2.5, "parabola k² = 4d:\nq = 1", fontsize=12)
-ax.set_xlabel("k (homothety)"); ax.set_ylabel("d (determinant dial)"); ax.set_ylim(-1, 3)
+ax.set_xlabel("k (trace dial)"); ax.set_ylabel("d (determinant dial)"); ax.set_ylim(-1, 3)
 ax.set_title("q = β/α is a reading of (k, d)")
 ax = axs[1]
 qq = np.linspace(-1.2, 2.2, 100)

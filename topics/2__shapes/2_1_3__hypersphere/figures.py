@@ -72,7 +72,7 @@ save(fig, "fig1-i-and-pi-on-the-sphere.png")
 fig, ax = plt.subplots(figsize=(13, 4.6))
 ax.axis("off")
 rows = [("", "k route (Nov 25 page)", "Sphere route (this page)", "Verdict"),
-        ("i", "chain ∘ₖ steps at homothety k; size is\n1 + Re(k)·ε; keeping size forces Re k = 0",
+        ("i", "chain ∘ₖ steps at trace dial k; size is\n1 + Re(k)·ε; keeping size forces Re k = 0",
          "the sphere is the set of size-1 lifts;\nits tangent at 1 is i, and i² = −1", "same fact, one line shorter"),
         ("π", "the k = i flow first lands on the\nwall's mirror point at x = π",
          "distance from 1 to the opposite\npoint −1, in every dimension", "same fact, shorter"),

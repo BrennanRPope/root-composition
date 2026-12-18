@@ -330,7 +330,7 @@ CircleOp.ChaosComposition.stretchRun_eq
 CircleOp.ChaosComposition.stretchRun_perm
 CircleOp.DialAudit.curvature_reading
 CircleOp.DialAudit.discriminant_scales
-CircleOp.DialAudit.homothety_moves_with_units
+CircleOp.DialAudit.trace_dial_moves_with_units
 CircleOp.DialAudit.odds_absorb_k
 CircleOp.DialAudit.odds_absorb_k_lift
 CircleOp.DialAudit.qint_is_circ_power

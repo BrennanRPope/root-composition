@@ -20,7 +20,7 @@ def save(fig, name):
 fig, ax = plt.subplots(figsize=(14, 7.4))
 ax.set_xlim(0, 14.4); ax.set_ylim(-0.9, 7.9); ax.axis('off')
 boxes = {
-    'k': (1.5, 5.5, GREEN, 'k  homothety', 'fundamental\n(its size is a unit)'),
+    'k': (1.5, 5.5, GREEN, 'k  trace dial', 'fundamental\n(its size is a unit)'),
     'd': (5.5, 5.5, GREEN, 'd  determinant dial', 'fundamental\n(d/k² is unit-free)'),
     't': (9.5, 5.5, GREEN, 't  odds', 'fundamental input\n(one per element)'),
     'r': (13.0, 5.5, AMBER, 'r  similarity ratio', 'partly derived\n= odds + one zoom'),
@@ -43,7 +43,7 @@ def link(k1, k2, label, lx, ly, col=GREY, rad=0.0, style='<->'):
 
 
 link('k', 'd', 'unit change: k→λk, d→λ²d;\none unit-free number d/k²', 3.5, 4.5, BLUE)
-link('k', 's', 'rung s of ∘ₖ has\nhomothety reading s·k', 2.6, 3.45, BLUE)
+link('k', 's', 'rung s of ∘ₖ has\ntrace reading s·k', 2.6, 3.45, BLUE)
 link('s', 'p', 'same operation:\np = 2ˢ on the Pythagorean sum', 3.5, 1.05, BLUE)
 link('q', 'd', 'moves built from the law:\norder turn = d × area', 7.45, 3.9, AMBER, style='->')
 link('r', 't', 'its piece-to-piece\npart is odds', 11.25, 4.4, AMBER, style='->')
@@ -70,7 +70,7 @@ for sp_, lab in [(0, 's = 0  addition'), (1, 's = 1  ∘₁'), (2, 's = 2'), (0.
     ax.plot(sp_, sp_ * (sp_ - 1) / 4, 'o', color=BLUE if sp_ not in (0, 1) else 'k', ms=7)
     ax.annotate(lab, (sp_, sp_ * (sp_ - 1) / 4), xytext=(-8, -18) if sp_ == 0.5 else (6, 8), textcoords='offset points', fontsize=9.5)
 ax.axhline(0, color=GREY, lw=0.8); ax.axvline(0, color=GREY, lw=0.8)
-ax.set_xlabel('c₁ = homothety reading k'); ax.set_ylabel('c₂ = determinant dial d')
+ax.set_xlabel('c₁ = trace reading k'); ax.set_ylabel('c₂ = determinant dial d')
 ax.set_title('(a) shadow on the (k, d) plane', loc='left')
 ax.legend(loc='lower right', fontsize=9)
 ax = axs[1]
@@ -107,7 +107,7 @@ for dd, lab in [(-1, 'Einstein  d = −1/c²'), (0, 'Galileo  d = 0'), (1, 'rota
     ax.plot(0, dd * 0.9, 'o', color=RED, ms=8)
     ax.text(0.08, dd * 0.9 - 0.12, lab, color=RED, fontsize=9.5)
 ax.set_xlim(-2.3, 2.9); ax.set_ylim(-1.3, 3.0)
-ax.set_xlabel('k  (homothety)'); ax.set_ylabel('d  (determinant dial)')
+ax.set_xlabel('k  (trace dial)'); ax.set_ylabel('d  (determinant dial)')
 ax.set_title('Figure 3. Change the unit and a law slides along its curve d/k² = const.\nOn the k = 0 line only the sign of d is left (Lévy-Leblond 1976).',
              loc='left', fontsize=11.5, weight='bold')
 save(fig, 'fig3-units.png')

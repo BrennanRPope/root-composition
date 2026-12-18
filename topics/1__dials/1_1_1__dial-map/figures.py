@@ -267,7 +267,7 @@ def fig4():
         ax.text(x + off[0], y + off[1], lab, fontsize=9.6)
     ax.set_xlim(-3, 3); ax.set_ylim(-3, 3)
     ax.axhline(0, color="#ccc", lw=0.8); ax.axvline(0, color="#ccc", lw=0.8)
-    ax.set_xlabel("homothety k"); ax.set_ylabel("determinant dial d")
+    ax.set_xlabel("trace dial k"); ax.set_ylabel("determinant dial d")
     ax.set_title("The (k, d) plane: every law (a + b + k·ab)/(1 − d·ab) is one point\n"
                  "(the classification is Coleman–McGuinness 1991; the placements are from landscape/)", fontsize=12)
     save(fig, "fig4-kd-plane.png")

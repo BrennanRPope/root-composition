@@ -90,7 +90,7 @@ for (k, d, nm) in [(1, 0, "cube"), (-1, 0, "simplex shares"), (0, 1, "circle"), 
     ax.plot([k], [d], "ko"); ax.annotate(nm, (k, d), xytext=(6, 5), textcoords="offset points")
 ax.text(-2.05, 1.7, "Δ < 0: round side\nflow like eˣ − 1, no closed form", fontsize=9)
 ax.text(0.9, -1.3, "Δ > 0: hyperbola side\nflow like eˣ − 1, no closed form", fontsize=9)
-ax.set_xlabel("homothety dial k"); ax.set_ylabel("determinant dial d")
+ax.set_xlabel("trace dial k"); ax.set_ylabel("determinant dial d")
 ax.set_title("Every conic on the plane dial has a hypernatural logarithm,\nexcept the single point of plain addition")
 ax.legend(fontsize=8.5, loc="upper right"); fig.tight_layout()
 fig.savefig(os.path.join(OUT, "fig3-kd-map.png"), dpi=130); plt.close(fig)

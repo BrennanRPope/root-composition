@@ -40,7 +40,7 @@ for N in [3, 4, 5, 6, 8]:
     B.plot([1], [1/(4*math.cos(math.pi/N)**2)], "s", color=BLUE, ms=7)
 B.annotate("finite clocks on k = 1\n(section N)", (1, .5), (1.4, 2.3), fontsize=11, color=BLUE, arrowprops=dict(arrowstyle="-", color=BLUE))
 B.text(-.9, 2.6, "turning (Δ < 0)", fontsize=12); B.text(-2.9, -1.4, "two walls\n(Δ > 0)", fontsize=12)
-B.set_xlim(-3, 3); B.set_ylim(-4.2, 3.2); B.set_xlabel("homothety k"); B.set_ylabel("determinant dial d")
+B.set_xlim(-3, 3); B.set_ylim(-4.2, 3.2); B.set_xlabel("trace dial k"); B.set_ylabel("determinant dial d")
 B.set_title("B. The survey lines k = 0 and k = 1")
 save(fig, "fig0-hero-determinant-dial")
 
@@ -262,7 +262,7 @@ KK = np.linspace(-1.3, 1.3, 10); ax.plot(KK, -2*KK, color=BLUE, lw=3, label="ave
 for K, lab, col in [(-1, "barrier, SU(1,1)\nB₋₁(u): k = 2", ORANGE), (0, "free flight\nk = 0, add", GREY), (1, "beam splitter, SU(2)\nB₊₁(u): k = −2", ORANGE)]:
     ax.plot([K], [-2*K], "o", color=col, ms=12); ax.annotate(lab, (K, -2*K), (K + .08, -2*K + .35), fontsize=12)
 ax.axhline(0, color=GREY, lw=.8); ax.axvline(0, color=GREY, lw=.8)
-ax.set_xlabel("determinant dial d of the amplitudes"); ax.set_ylabel("homothety k of the averaged probabilities")
+ax.set_xlabel("determinant dial d of the amplitudes"); ax.set_ylabel("trace dial k of the averaged probabilities")
 ax.legend(fontsize=11, loc="upper right"); ax.set_title("C13. One twist B_d(u): barrier, free, beam splitter")
 save(fig, "fig13-tunnelling")
 

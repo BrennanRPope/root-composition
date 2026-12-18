@@ -1,5 +1,5 @@
 """DRAFT. Can the law's dials fix the entropy per area eta, and so G = 1/(4 eta)? If not, does a new dial earn its place?
-Seven dials: k (homothety), t (odds), s (height), d (curvature), q (order), r (similarity ratio), p (roundness).
+Seven dials: k (trace dial), t (odds), s (height), d (determinant dial), q (order), r (similarity ratio), p (roundness).
 Units hbar = c = 1 unless stated. numpy + sympy."""
 import json, numpy as np, sympy as sp
 out = {}
@@ -77,7 +77,7 @@ G_from_d = 3/(4*Lam)                          # eta = Lambda/3 -> G = 1/(4 eta),
 rec("F8 the determinant dial d, read as a curvature with units, is the only dial that could carry a length; its real value (Lambda) gives G ~1e122 too big",
     G_from_d > 1e120, f"G from d = {G_from_d:.1e} (true value 1 in Planck units)")
 
-score = [["k  homothety", "gives the per-field number 1/48pi, and S = A/4G automatically (F2, F4); not the cutoff"],
+score = [["k  trace dial", "gives the per-field number 1/48pi, and S = A/4G automatically (F2, F4); not the cutoff"],
          ["d  curvature", "only dial that can carry units; its real value is off by 1e122 (F8)"],
          ["p  roundness", "fixed at the area law (bridges D7); no length"],
          ["t  odds", "pure number; no length (F1)"],

@@ -30,7 +30,7 @@ for how they combine.
 | Project term | Symbol | Standard name | First source | Ours? |
 |---|---|---|---|---|
 | circle operation (formerly mult-add) | a ∘ₖ b = a + b + k·ab; Lean ◯, ◯[k] | circle operation; quasi-regular product; the multiplicative formal group law | Perlis 1942; Jacobson 1945; mathlib `PreQuasiregular` | known |
-| homothety dial | k = (m − 1)/b, the slope of the dial line m = k·b + 1 | homothety (homothety rate); dilatation | Chasles 1827 (the word); Artin 1957 (dilatations) | known |
+| trace dial (was: homothety dial, renamed Dec 18, 2026) | k = (m − 1)/b, the slope of the dial line m = k·b + 1; the trace of multiplying by ε, with ε² = kε − d | homothety (homothety rate) on the line; dilatation | Chasles 1827 (the word); Artin 1957 (dilatations) | known |
 | wall | −1/k; the line with slope m = 0, and the b-intercept of the dial line m = k·b + 1 | the centre of the homotheties; the absorbing (zero) element of ∘ₖ | standard monoid theory | known; the word "wall" is ours |
 | slope, intercept | y = m·x + b; two lines stack to (m₁m₂, m₁b₂ + b₁) | slope-intercept form; the affine group of the line, the "ax + b group" (we write m because a names an element) | standard | known |
 | translation | T_a(x) = (1 + ka)x + a, the line with m = 1 + ka and b = a, with T_a ∘ T_b = T_(a ∘ₖ b) | left translation; regular representation | standard group theory | known |

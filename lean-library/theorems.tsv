@@ -3629,13 +3629,13 @@ FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.up_one	propext, Classica
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.up_step	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.curvature_reading	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.discriminant_scales	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.homothety_moves_with_units	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.odds_absorb_k	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.odds_absorb_k_lift	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.qint_is_circ_power	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.qint_pow	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.ratio_unit_free	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.swap_constant_unit_free	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.trace_dial_moves_with_units	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_4_1__DialWall	CircleOp.DialWall.M2_zero_iff	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_4_1__DialWall	CircleOp.DialWall.M3_zero_iff	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_4_1__DialWall	CircleOp.DialWall.M5_zero_iff	propext, Classical.choice, Quot.sound

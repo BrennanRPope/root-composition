@@ -23,7 +23,7 @@ two places.**
 
 | Dial | Verdict | Exactly why |
 |---|---|---|
-| **k** homothety | **Fundamental** in a fixed ruler; its size is a choice of unit | First coefficient of the operation's generator. Changing the unit sends k → λk, so only its sign (and k = 0) is unit-free. Known (repo's `units_change_weight`). |
+| **k** trace dial | **Fundamental** in a fixed ruler; its size is a choice of unit | First coefficient of the operation's generator. Changing the unit sends k → λk, so only its sign (and k = 0) is unit-free. Known (repo's `units_change_weight`). |
 | **d** determinant dial (was: curvature dial, then quadratic dial; renamed Dec 18, 2026) | **Fundamental** | Second coefficient of the generator, and the determinant of multiplying by ε (ε² = kε − d, trace k); rank 2 with k. Up to units, k and d share **one** number, d/k² (equivalently Δ/k²). Curvature −Δ/4 stays a reading. |
 | **s** height | **Fundamental** | Rung s of a law reaches laws with a cubic term, which no (k, d) law has. Rank 3 with k and d. Unit-free. |
 | **p** roundness | **Fundamental**, but **the same operation as s** | p = 2ˢ: rung s of the Pythagorean sum is the ℓp sum (already proved in [`named-functions/`](../../0__trunk/0_3_5__named-functions/)). s works along one axis, p across axes; a shape can set both (rank 2). |
@@ -109,7 +109,7 @@ every (k, d) law has c₃ = 0, and the rung curve meets c₃ = 0 only at s = 0 (
 - Checked against a closed form: at k = 1, s = 2 the generator is (1 + x)(1 + ln(1 + x)) (B5).
 - **Rank test.** Take rung s of the full plane law (k, d). The first four generator coefficients have rank **3** in
   (k, d, s) at every random point tried (B6). So s is a third independent number, not a function of k and d.
-- **Units.** c_n = kⁿ f_n(s): k carries the unit and s is unit-free (B2). The rung law's own homothety reading is s·k,
+- **Units.** c_n = kⁿ f_n(s): k carries the unit and s is unit-free (B2). The rung law's own trace reading is s·k,
   which is why s looks like "more k" at first order.
 
 **Verdict.** Fundamental.

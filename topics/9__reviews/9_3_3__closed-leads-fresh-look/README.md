@@ -201,7 +201,7 @@ value as the ∘₁ power; dots are simulated barriers.
 - **Already known vs new here.** The physics is known: Landauer's resistance R/T (1970); Anderson, Thouless, Abrahams and
   Fisher's ∘₂ rule for the phase-averaged resistance and the additive log (1980); transfer matrices as hyperbolic
   motions; the product formula for Legendre functions on the hyperbolic plane. Ours: reading the three standard
-  averages as three settings of the homothety k on the odds dial, and the composition as a hyperbolic triangle whose
+  averages as three settings of the trace dial k on the odds dial, and the composition as a hyperbolic triangle whose
   angle is the loop phase.
 - **Verdict: opens a lead.** It is exact, it is geometric (a triangle in the hyperbolic plane), and k = 2 is forced by
   the physics, not fitted. It also gives the hypersphere page a hyperbolic twin. Next steps: check whether the full

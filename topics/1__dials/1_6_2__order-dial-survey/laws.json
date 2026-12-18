@@ -213,7 +213,7 @@
    "shape": "simplex",
    "verdict": "no",
    "candidate": "",
-   "reason": "Tsallis's q is k + 1 (the homothety dial), the first clashing meaning of q, not the order dial"
+   "reason": "Tsallis's q is k + 1 (the trace dial), the first clashing meaning of q, not the order dial"
   },
   {
    "n": 24,

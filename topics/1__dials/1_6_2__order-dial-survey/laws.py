@@ -45,7 +45,7 @@ S = {
                          "and t = i checked (J2, J3); that t is the order dial goes through U_q(sl2), not proved here"),
  20: ("no", "", "The union rule is the k dial at k = -1"),
  21: ("no", "", "Logistic and softmax are commutative sums"),
- 22: ("no", "", "Tsallis's q is k + 1 (the homothety dial), the first clashing meaning of q, not the order dial"),
+ 22: ("no", "", "Tsallis's q is k + 1 (the trace dial), the first clashing meaning of q, not the order dial"),
  23: ("no", "", "Shannon and code lengths: commutative"),
  24: ("partly", "C9", "Repeats survive only at q = 1; any q != 1 on self-swaps forces x^2 = 0 (I2, Lean anticommute_self_zero):"
                      " Bose to Fermi is a jump; anyons in between not proved"),

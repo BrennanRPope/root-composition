@@ -13,8 +13,8 @@ Z = np.array([float(x) for x in json.load(open('../6_1_1_1__elliptic-object/zero
 fig, ax = plt.subplots(figsize=(12, 6.4)); ax.axis('off'); ax.set_xlim(0, 12); ax.set_ylim(0, 6.4)
 ax.add_patch(FancyBboxPatch((4.45, 2.7), 3.1, 1.0, boxstyle='round,pad=0.1', fc='#eef', ec=B))
 ax.text(6.0, 3.2, 'The untried dial pairs on Riemann,\nmost fundamental first\n(C dropped: derived from k and d)', ha='center', va='center', fontsize=10)
-items = [((0.15, 4.8), '1. Height s with homothety k\ntwo ways to bend the log', 'only the homothety bend keeps\nthe zeros; height moves the\nsingular value off 0', R),
-         ((0.15, 2.65), '2. Ratio r with order q\nharmonic string ↔ prime fractal', 'order dial = a sum of homothety\ncubes; Moran dimension 1.3994', B),
+items = [((0.15, 4.8), '1. Height s with trace dial k\ntwo ways to bend the log', 'only the trace bend keeps\nthe zeros; height moves the\nsingular value off 0', R),
+         ((0.15, 2.65), '2. Ratio r with order q\nharmonic string ↔ prime fractal', 'order dial = a sum of trace\ncubes; Moran dimension 1.3994', B),
          ((0.15, 0.5), '3. Light and flux tubes\nWick rotation, Berry–Keating', 'light turns each zero’s speed\n90°: off the line at once', R),
          ((8.65, 4.8), '4. Height s across roundness p\nLaguerre as a detector', 'fires exactly where kernels\nhave non-real zeros (p = 2.5, 3)', B),
          ((8.65, 2.65), 'RH equivalents found', 'generalised Mertens (k = 1, 2, 3);\norder-dial zeta analytic in\nRe s > 1/2: both known kinds', O),
@@ -36,15 +36,15 @@ ax.plot(k, k*(k + 1)/12, color=B, lw=2)
 ax.axhline(0, color=G_, lw=0.8)
 for kk, lab in [(0, 'k = 0, height 1:\nboth are log'), (-1, 'k = −1, height 0:\nboth are X − 1')]:
     ax.plot([kk], [0], 'o', color=O, ms=8); ax.annotate(lab, (kk, 0), (kk - 0.05, 0.035), fontsize=8.5, ha='center')
-ax.set_xlabel('homothety k   (height s = 1 + k gives the same bend)')
+ax.set_xlabel('trace dial k   (height s = 1 + k gives the same bend)')
 ax.set_ylabel('third-order gap between the two logs')
-ax.set_title('The height bend and the homothety bend agree to second order;\nat third order they meet only at two settings (Lean bends_meet_twice)', fontsize=9.5)
+ax.set_title('The height bend and the trace bend agree to second order;\nat third order they meet only at two settings (Lean bends_meet_twice)', fontsize=9.5)
 ax = axs[1]
 sv = p1['singular_value_X_s']; sa = p1['singular_value_above_1']
 ss = [float(a) for a in sv] + [1.0] + [float(a) for a in sa]
 xv = [sv[a] for a in sv] + [0.0] + [sa[a] for a in sa]
 ax.plot(ss, xv, 'o-', color=B, lw=2, label='height dial: where ln_s(ζ) breaks')
-ax.axhline(0, color=O, lw=2, ls='--', label='homothety dial: breaks at ζ = 0 for every k > 0')
+ax.axhline(0, color=O, lw=2, ls='--', label='trace dial: breaks at ζ = 0 for every k > 0')
 ax.axhline(p1['zeta_half'], color=G_, lw=0.8, ls=':')
 ax.text(0.45, p1['zeta_half'] - 0.18, 'ζ(1/2) = −1.4604: below this the break is a real point in (1/2, 1)', fontsize=7.5, color=G_)
 ax.plot([1], [0], 'o', color=R, ms=9); ax.annotate('s = 1: the zeros of ζ\n(the only RH height)', (1, 0), (1.25, -0.9), fontsize=8.5,
@@ -77,7 +77,7 @@ for kk, c in [('1.0', 'k'), ('2.0', B), ('3.0', '#6baed6')]:
 ax.set_xscale('log'); ax.axhline(0, color=G_, lw=0.6)
 ax.set_xlabel('x'); ax.set_ylabel('M_k(x) / √x,   M_k(x) = Σ μ(n) k^ω(n)')
 ax.legend(fontsize=8, loc='lower left')
-ax.set_title('The homothety bend’s corner sums: RH ⇔ M_k(x) = O(x^(1/2+ε))\nfor k = 1, 2, 3 (k = 1 is Mertens/Littlewood)', fontsize=9.5)
+ax.set_title('The trace bend’s corner sums: RH ⇔ M_k(x) = O(x^(1/2+ε))\nfor k = 1, 2, 3 (k = 1 is Mertens/Littlewood)', fontsize=9.5)
 ax = axs[2]
 x = np.array(mk['0.5']['x']); ax.plot(x, mk['0.5']['main_ratio'], color=O, lw=1); ax.set_xscale('log'); ax.set_ylim(0.8, 2.2)
 ax.axhline(1, color=G_, lw=0.8); ax.set_xlabel('x'); ax.set_ylabel('M_(1/2)(x) / main term')
@@ -139,7 +139,7 @@ br = json.load(open('../6_1_1_3__round4/barrier.json'))['growth']
 qs = [float(a) for a in br]; bf = [br[a]['beta_fit'] + 1 for a in br]
 ax.plot(qs, bf, 'o', color=O, ms=8, label='round 4: fitted growth power + 1')
 ax.set_xlabel('order dial q'); ax.set_ylabel('power of ζ at s = 1')
-ax.legend(fontsize=8); ax.set_title('0 < q < 1: Z_q = (q;q)∞ Σ_m q^m/(q;q)_m · Π_j Z_(q^(m+j))^(q^(m+j)),\na sum of homothety cubes; the wall stays at 1 until q = 1', fontsize=9)
+ax.legend(fontsize=8); ax.set_title('0 < q < 1: Z_q = (q;q)∞ Σ_m q^m/(q;q)_m · Π_j Z_(q^(m+j))^(q^(m+j)),\na sum of trace cubes; the wall stays at 1 until q = 1', fontsize=9)
 ax = axs[2]
 for qk, c in [('0.5', B), ('0.3', '#6baed6')]:
     L = p2['critical_line'][qk]; ax.plot(L['t'], L['absZq'], color=c, lw=1.4, label=f'|Z_q(1/2 + it)|, q = {qk}')

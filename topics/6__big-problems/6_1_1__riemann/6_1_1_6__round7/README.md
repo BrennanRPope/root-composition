@@ -186,7 +186,7 @@ The primes act as periodic orbits of period m log p with amplitude log p · p^(�
 
 ![The explicit formula both ways: primes rebuild the zeros, and zeros show the primes](figures/fig6-trace-formula.png)
 
-Weighting the m-th repetition of each orbit by t^m (our odds dial) turns the spectrum into the union of the scaled sets ρ/N. The multiplicities are the necklace (Witt) numbers M(t, N), by the cyclotomic identity. We checked that identity at s = 3 for t = 0.5, 2, 3 and −1. At t = 2 the multiplicities are 2, 1, 2, 3, 6, 9, 18, 30, which count Lyndon words in two letters. They are whole numbers exactly when t is a whole number. On the homothety dial they are whole only at k = ±1; at k = 2 they start 1, 1/2, …
+Weighting the m-th repetition of each orbit by t^m (our odds dial) turns the spectrum into the union of the scaled sets ρ/N. The multiplicities are the necklace (Witt) numbers M(t, N), by the cyclotomic identity. We checked that identity at s = 3 for t = 0.5, 2, 3 and −1. At t = 2 the multiplicities are 2, 1, 2, 3, 6, 9, 18, 30, which count Lyndon words in two letters. They are whole numbers exactly when t is a whole number. On the trace dial they are whole only at k = ±1; at k = 2 they start 1, 1/2, …
 
 ![Orbit weights on the odds dial: Witt multiplicities for t = 2 and t = 3, whole only at whole t](figures/fig7-orbit-weights.png)
 

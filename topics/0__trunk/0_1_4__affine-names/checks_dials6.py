@@ -29,7 +29,7 @@ check("R1 Moran's equation sum r_i^D = 1 gives D as an output: half box 1/2, Can
       f"{D[0]:.6f}, {D[1]:.6f}, {D[2]:.6f}")
 check("R2 ratios compose by multiplying (a piece of a piece has ratio r1 r2) and the weight r^D multiplies with them",
       abs((0.25*0.5)**D[0] - 0.25**D[0]*0.5**D[0]) < 1e-15)
-check("R3 a weight w acts as the homothety dial: w (a o_w b) = (w a) o_1 (w b), the library's wAdd_scale",
+check("R3 a weight w acts as the trace dial: w (a o_w b) = (w a) o_1 (w b), the library's wAdd_scale",
       sp.expand(w*circ(a, b, w) - circ(w*a, w*b, 1)) == 0)
 check("R4 the size measure's doubling weight 2^(-beta) is ratio 1/2 at dimension D = beta", all(abs(0.5**bb - 2.0**(-bb)) < 1e-15 for bb in (0, 1, 2, 3)))
 

@@ -12,7 +12,7 @@ Asked for by Brennan on a call: "That hypersphere is what I'd like to look at, t
 added: "I think i and π would both be easier to derive that way", and then said yes to adding e.
 
 Builds on `polar-coordinates/` and `polar-recast/` and does not repeat them; compares with `why-i/e-i-pi/` (the k route
-to e, i and π: chaining small steps of the circle operation at homothety k). Checks: `checks.py` → `checks_output.txt`, **57 of 57 pass** (numpy, scipy). Pictures:
+to e, i and π: chaining small steps of the circle operation at trace dial k). Checks: `checks.py` → `checks_output.txt`, **57 of 57 pass** (numpy, scipy). Pictures:
 `figures.py` → `figures/`. Colour key: **orange = known, blue = ours** (a reading or bridge, not a new theorem),
 red = does not work. Lean: `lean/Lean_2_1_3__Hypersphere.lean`, compiled in the shared library as `FusedAlgebra.Topics.Lean_2_1_3__Hypersphere`: all 33 theorems, no sorry. To compile, the Nov 27 version took back the library's earlier proofs for 14 Rat facts (`unfold …; grind` or `grind`, since `decide` can't evaluate Rat in core Lean), opens `CircleOp` and uses the library's own ◯ notation; no statement changed.
 
@@ -207,7 +207,7 @@ On the hyperbolic plane they add to less, by area/R² (P2, measured). So the cur
 **0** for the plane and **−1/R²** for hyperbolic space, which Lambert in 1766 called a sphere of imaginary radius: putting R = i into
 the spherical law of cosines gives the hyperbolic one exactly (P3).
 
-In the theory's names (as on `affine-names/`), the curvature is a reading of two dials, d − k²/4, the homothety k and
+In the theory's names (as on `affine-names/`), the curvature is a reading of two dials, d − k²/4, the trace dial k and
 the determinant dial d. At k = 0 it is d itself, so there **d = 1/R²**. This is simpler than any other starting point:
 the whole curvature is one number, the sphere's radius, including an imaginary radius. It also matches the earlier
 pages: Λ sets the de Sitter radius, d = Λ/3 at k = 0 (G3).

@@ -164,7 +164,7 @@ wall at t = 1. Right: N elements at odds 2/N; the count's distance to Poisson(2)
   (C4b). So as t → 0 all statistics give the same law.
 - **Same limit, two more laws.** N elements at odds λ/N give Poisson(λ), distance falling like 1/N (C4c; the statistics
   page's binomial-to-Poisson checks). The count (1 + 1/n)ⁿ climbs to e (`E.stair`, `stair_le_s`; C4d).
-- **Overlap with k.** Moving between Fermi, Boltzmann and Bose is the homothety k, not t. What belongs to t is only this:
+- **Overlap with k.** Moving between Fermi, Boltzmann and Bose is the trace dial k, not t. What belongs to t is only this:
   small odds make k stop mattering, and t = 1 is where the fermion is half full and the boson meets its wall (C8, N1).
 - **Already known:** Fermi 1926, Dirac 1926, Bose 1924, Einstein 1924–25; Poisson's limit (1837). **New here:** placement.
 - **Verdict: slides, known.** Useful as a sentence in the dial map: t is the classical-limit dial.
@@ -240,7 +240,7 @@ Right: for a determinantal process, the kernel's eigenvalues μ move so that μ/
   (k = −1, 0, ½, 1; check C8a). For a whole determinantal process this is the L-ensemble rule: tilting by t^|S| scales L
   by t, giving kernel tK(I − K + tK)^−1 (C8b, against brute force). The eigenvalues of L are the modes' odds.
 - **What is about t, not k.** At t = 1 a fermion level is half full and a boson level's mean diverges as t → 1 (C8c).
-  Which statistics a mode has is the homothety k, left to the homothety survey.
+  Which statistics a mode has is the trace dial k, left to the trace-dial survey.
 - **Already known:** L-ensembles (Macchi 1975; Borodin and Rains 2005); Shirai and Takahashi (2003). **New here:** the one-line form
   "tilting multiplies μ/(1 + kμ) for every k", not found stated, but each case is a textbook exponential tilt.
 - **Verdict: slides, known.**

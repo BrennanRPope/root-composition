@@ -27,14 +27,14 @@ A colour wheel works because each secondary colour mixes two *neighbouring* prim
 | Rényi index | n | k | n = 1 − k; Dong’s brane tension (n − 1)/(4nG) vanishes at k = 0 (Dong 2016) | a relabelling of k (the same index as Tsallis q) | bridges-study (Nov 28) |
 | torsion | T | k | the operation's order gap a ⊕ b − b ⊕ a at second order: k × the bracket on chains, zero on the 3-sphere sum √x·y·√x and on every commuting law | fixed by the operation's own rules (grouping, −(a⊕b) = (−a)⊕(−b)); in-between values are the order-dial mutation λ = 1 − f/2 and break grouping | torsion-dial T1–T8 (Nov 27) |
 | copies allowed | m | k + t | k = −1/m is m one-copy slots, each at odds t/m | k read through the odds | dial-audit D4; dial-survey finding 4 |
-| rung reading | s·k | k + s | the homothety reading of rung s of ∘ₖ | the first generator coefficient of a rung law | dial-audit B1 |
+| rung reading | s·k | k + s | the trace reading of rung s of ∘ₖ | the first generator coefficient of a rung law | dial-audit B1 |
 | face power | p on faces | p | p applied to a polytope's face normals (the family is a discrete choice) | the ℓp sum taken over face normals | shape-dials (settled Nov 26) |
 | Wythoff depth | depth | t | odds on a family's corner shapes, joined by a Minkowski sum | a weighted Minkowski sum of shapes p and the family already give | shape-dials §6, depth_checks 20/20 |
 | chance | t/(1+t) | t | the probability reading of the odds | a function of t | affine-names §6 |
 | prime dial | t_p = p^−σ | t | odds on the primes, set by one exponent | per-element odds on primes | dial-survey finding 1 |
 | dimension | D | r | solves Moran’s Σ rᵢᴰ = 1 | a reading of r | ratio-dial-survey; dial-audit E1 |
 | piece weights | wᵢ = rᵢᴰ | r + t | relative odds between pieces (which piece the natural measure picks) | r with D divided out; the categorical cousin of t | dial-audit E1–E4 |
-| trial weight | rˢ at fixed s | r + k | acts as the homothety k at a fixed trial exponent (not at D) | k in disguise | ratio-dial-survey C3 |
+| trial weight | rˢ at fixed s | r + k | acts as the trace dial k at a fixed trial exponent (not at D) | k in disguise | ratio-dial-survey C3 |
 | growth degree | β | r | doubling weight 2^−β is ratio ½ read at D = β | a setting read through r | affine-names §6 R4 |
 | holonomy | ω | d + q | d × the area two moves span (Gauss–Bonnet) | a reading of d and two directions | twisted-boosts; dial-audit F3, F4 |
 | counting q | [n]_q | q + k | the n-fold ∘ₖ power of 1 at k = q − 1 (Jackson 1910); Hoffman–Ihara’s q-deformation is the same q = 1 + k | k in disguise | dial-audit F1, F2, Lean qint_is_circ_power; q-deformation-dial |

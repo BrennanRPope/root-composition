@@ -48,7 +48,7 @@ Colour key in the pictures: **orange and blue = the two shapes, purple = what th
 | Cube = Newt(1 + a∘b∘c); multiplying polynomials adds shapes | **Minkowski sum** of segments | `../2_3_1__polar-coordinates/` §5 (D2) | known (Ostrowski, Postnikov) |
 | Corner "compose" on shape weights; facet heights multiply | OR of corner weights (Smets' disjunctive rule) | `../2_3_1__polar-coordinates/`, lead K1 | ours until searched |
 | Holographic entropy cone = cube corner sums at k = −1; I₃ ≤ 0 | inclusion–exclusion of regions | `../../4__gravity/4_5_4__holographic-entropy-cube/` | known ineqs, reading ours |
-| Inclusion–exclusion = the k = −1 corner chain | union of n sets | `../../0__trunk/0_1_2__boolean-lattice/`, `../../1__dials/1_2_1__homothety-dial-survey/` C1 | known |
+| Inclusion–exclusion = the k = −1 corner chain | union of n sets | `../../0__trunk/0_1_2__boolean-lattice/`, `../../1__dials/1_2_1__trace-dial-survey/` C1 | known |
 | \|A ⊔ B ⊔ A×B\| = a ∘₁ b; XOR wall 1/2; Euler characteristic of open interval | disjoint union, XOR | `../../7__pure-math/7_1_6__logic-sets/` items 3, 5 | known (Schanuel 1991) |
 | k = −1/π for a susceptible share π (mixture cure model) | union inside a sub-population | `../../1__dials/1_2_2__where-k-moves/`, `../../3__quantum/3_3_2__probability-entanglement/` §9 | known model, reading ours |
 | 24-cell / tesseract / 16-cell bridges | vertex-set union (24-cell = tesseract ∪ 16-cell corners) | `../2_1_6__exceptional-shapes/` | known (Coxeter) |
@@ -82,7 +82,7 @@ reading outside that range: P is then the share of an ambient whose size has the
 **k > 0 has two honest set readings.**
 
 - *Growth:* (1 + a)(1 + b) − 1 = a ∘₁ b is the grown box minus the reference box (C1). For any convex body K,
-  vol(K + xK) − vol K = vol K·((1 + x)ⁿ − 1), the n-fold ∘₁ (C2). This is why k is called the homothety dial.
+  vol(K + xK) − vol K = vol K·((1 + x)ⁿ − 1), the n-fold ∘₁ (C2). This is why k is called the trace dial.
 - *Signed size:* with Euler characteristic, a point counts +1 and an open interval −1 (Schanuel). The same union of two
   slabs in ℝ × ℝ gives χ(union)/χ(ℝ) = a ∘₊₁ b exactly, in integers (B1), and three slabs in ℝ³ give a ∘₁ b ∘₁ c (B2).
   In general **k = −1/χ(ambient)**: a closed segment (χ = 1) gives k = −1 and an open line (χ = −1) gives k = +1 (B3).
@@ -124,7 +124,7 @@ of directions follows −(1 + cos θ) instead.*
 **Correlated shapes.** For any two shapes define the pair dial k(A, B) = −φ(A ∩ B)/(φ(A)φ(B)). Then
 φ(A ∪ B) = a ∘ₖ b with k = k(A, B), exactly, always (D1). This is inclusion–exclusion with the overlap renamed, so on its own it
 is a relabeling: k is minus the "lift" of data mining, scaled by the ambient. What it buys is that every pair of shapes
-now sits somewhere on the dial, with independence at −1/M, disjointness at 0 and coincidence on the wall (D2). Under the Nov 26 design rule the pair dial is a reading, an output: it is the homothety dial k read off a pair of shapes, never fed back in as a new input.
+now sits somewhere on the dial, with independence at −1/M, disjointness at 0 and coincidence on the wall (D2). Under the Nov 26 design rule the pair dial is a reading, an output: it is the trace dial k read off a pair of shapes, never fed back in as a new input.
 
 **Where the content is: three shapes.**
 
@@ -180,7 +180,7 @@ not open the paper myself); it follows in one line from the known ball volumes. 
 hypersphere (p = 2) and the cube (p = ∞) on the same curve as the simplex, which is the sorting the hypersphere page
 already made.
 
-### 5.2 Cube ∩ ∘ₖ-ball: e on the homothety dial
+### 5.2 Cube ∩ ∘ₖ-ball: e on the trace dial
 
 ![Fig 6](figures/fig6-e-on-the-k-dial.png)
 
@@ -270,7 +270,7 @@ more than a shared word, i.e. that the k > 0 side of the dial supplies the negat
 ## 7. The other set operations, at the most granular level
 
 Brennan's question: try the other set operations at the most granular level, "or maybe that is the dial k". Builds on
-`../../1__dials/1_2_1__homothety-dial-survey/` C9 (Lean `idem_defect`, `bits_closed_iff`: bits stay bits only at k = −1 and k = −2).
+`../../1__dials/1_2_1__trace-dial-survey/` C9 (Lean `idem_defect`, `bits_closed_iff`: bits stay bits only at k = −1 and k = −2).
 
 **The algebra (K1).** With P = −k·a the share of the ambient and independent sets: union = a ∘ₖ b; XOR = a ∘₂ₖ b;
 intersection = −k·ab; A ∖ B = a + k·ab; complement = −1/k − a, a reflection about −1/(2k). All exact.
