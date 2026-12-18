@@ -1,4 +1,4 @@
-"""Pictures for the homothety-dial survey. Run: python3 figures.py -> figures/*.png
+"""Pictures for the trace-dial survey. Run: python3 figures.py -> figures/*.png
 Colour key: blue = our reading, orange = already known, grey = endpoints/background."""
 import json, math, itertools, os
 import numpy as np, matplotlib
@@ -30,7 +30,7 @@ for s in (0.5, 1.0, 2.0):
 ax.annotate("", xy=(1.0, -0.95), xytext=(-1.0, -0.95), arrowprops=dict(arrowstyle="<->", color=GREY))
 ax.text(0, -0.85, "a ↦ −a swaps the two sides", ha="center", fontsize=12, color=GREY)
 ax.set_title("On the bare line, rescaling sends k to k/λ: only three stops survive")
-ax.set_xlabel("homothety k")
+ax.set_xlabel("trace dial k")
 ax = axs[1]
 ax.axhline(0, color="k", lw=1.2); ax.set_xlim(-2.6, 4.6); ax.set_ylim(-0.5, 6.4); ax.set_yticks([])
 rows = [(5.6, "copies per mode −1/m (Katz/Panjer, Shirai–Takahashi)", [-1 / m for m in range(1, 12)], ORANGE),
@@ -48,7 +48,7 @@ for y, lab, pts, col in rows:
 ax.axvline(math.sqrt(6) - 3, color=BLUE, ls=":", lw=1.2)
 for xv, lab in ((-2, "−2"), (-1, "−1"), (0, "0"), (1, "1"), (2, "2")):
     ax.axvline(xv, color=GREY, lw=0.6, alpha=0.5)
-ax.set_xticks([-2, -1, 0, 1, 2, 3, 4]); ax.set_xlabel("homothety k (scale pinned: a top value 1, whole numbers, a graph, a spectrum)")
+ax.set_xticks([-2, -1, 0, 1, 2, 3, 4]); ax.set_xlabel("trace dial k (scale pinned: a top value 1, whole numbers, a graph, a spectrum)")
 ax.set_title("Once something pins the scale, k becomes a real dial with whole-number stops")
 save(fig, "fig0-hero-k-dial.png")
 
@@ -90,14 +90,14 @@ fold = lambda k: circ(k, circ(k, p[0], p[1]), p[2])
 ax = axs[0]; ax.plot(ks, [fold(k) for k in ks], color=BLUE, lw=2.5)
 for kv, lab in ((-1, "k = −1\nP(at least one)\n= 0.79"), (0, "k = 0\nsum 1.2"), (1, "k = 1\n(1.3·1.4·1.5) − 1\n= 1.73")):
     ax.plot(kv, fold(kv), "o", color=ORANGE, ms=10); ax.annotate(lab, (kv, fold(kv)), (kv - 0.35, fold(kv) + 0.35), fontsize=11)
-ax.set_xlabel("homothety k"); ax.set_ylabel("0.3 ∘ₖ 0.4 ∘ₖ 0.5"); ax.set_title("One fold, three readings")
+ax.set_xlabel("trace dial k"); ax.set_ylabel("0.3 ∘ₖ 0.4 ∘ₖ 0.5"); ax.set_title("One fold, three readings")
 ax.set_ylim(0, 2.6)
 ax = axs[1]
 for n, ls in ((2, ":"), (5, "-"), (10, "--")):
     ax.plot(ks, [((1 + k * 0.3) ** n - 1) / k if abs(k) > 1e-9 else n * 0.3 for k in ks], ls, color=BLUE, lw=2, label=f"n = {n}")
 for kv in (-1, 0, 1): ax.axvline(kv, color=GREY, lw=0.8)
 ax.text(-1, 6.3, "1 − 0.7ⁿ", ha="center", color=ORANGE); ax.text(0, 6.3, "0.3 n", ha="center", color=ORANGE); ax.text(1, 6.3, "1.3ⁿ − 1", ha="center", color=ORANGE)
-ax.set_ylim(0, 6); ax.set_xlabel("homothety k"); ax.set_ylabel("0.3 ∘ₖ-power n"); ax.legend(loc="upper left"); ax.set_title("Powers: repeated union → repeated addition → compounding")
+ax.set_ylim(0, 6); ax.set_xlabel("trace dial k"); ax.set_ylabel("0.3 ∘ₖ-power n"); ax.legend(loc="upper left"); ax.set_title("Powers: repeated union → repeated addition → compounding")
 save(fig, "fig1-corner-expansion.png")
 
 # ---------- fig2 C2 Panjer ----------
@@ -120,7 +120,7 @@ ax.plot(np.linspace(-0.98, -0.02, 300), [0] * 300, color=RED, lw=1, ls=":")
 ax.text(-0.95, 0.35, "k < 0: only −1, −1/2, −1/3, …\nbinomial (Katz 1965; Sundt–Jewell 1981)", fontsize=11.5)
 ax.text(0.15, -0.55, "k ≥ 0: every value\nPoisson, then negative binomial r = 1/k", fontsize=11.5)
 ax.text(-0.95, -0.25, "in between: a negative 'count' (k = −2/3: −1/9)", fontsize=10.5, color=RED)
-ax.set_xlim(-1.1, 2.2); ax.set_ylim(-0.9, 0.9); ax.set_yticks([]); ax.set_xlabel("homothety k (probability convention)")
+ax.set_xlim(-1.1, 2.2); ax.set_ylim(-0.9, 0.9); ax.set_yticks([]); ax.set_xlabel("trace dial k (probability convention)")
 ax.set_title("Which k give a real count")
 save(fig, "fig2-panjer-class.png")
 
@@ -132,7 +132,7 @@ Rn = [np.log(np.sum(P ** (1 - k))) / k if abs(k) > 1e-9 else -np.sum(P * np.log(
 fig, axs = plt.subplots(1, 2, figsize=(12, 4.6))
 ax = axs[0]; ax.plot(ks3, T, color=ORANGE, lw=2.5, label="Tsallis T (composes by ∘ₖ)"); ax.plot(ks3, Rn, color=BLUE, lw=2.5, label="Rényi = log(1 + kT)/k (adds)")
 ax.axvline(0, color=GREY); ax.text(0.03, 2.3, "k = 0: Shannon", color=GREY)
-ax.set_xlabel("homothety k = 1 − q (Tsallis index q)"); ax.set_ylabel("entropy (nats)"); ax.legend(); ax.set_title("One distribution along the dial")
+ax.set_xlabel("trace dial k = 1 − q (Tsallis index q)"); ax.set_ylabel("entropy (nats)"); ax.legend(); ax.set_title("One distribution along the dial")
 ax = axs[1]
 P2 = np.array([0.6, 0.3, 0.1]); PJ = np.outer(P, P2).ravel()
 gap = []; pred = []
@@ -141,7 +141,7 @@ for k in ks3:
     q = 1 - k; t1 = (1 - np.sum(P ** q)) / (q - 1); t2 = (1 - np.sum(P2 ** q)) / (q - 1); tj = (1 - np.sum(PJ ** q)) / (q - 1)
     gap.append(tj - t1 - t2); pred.append(k * t1 * t2)
 ax.plot(ks3, gap, color=ORANGE, lw=4, alpha=0.5, label="T(A,B) − T(A) − T(B)"); ax.plot(ks3, pred, "--", color=BLUE, lw=2, label="k·T(A)·T(B)")
-ax.set_xlabel("homothety k"); ax.set_ylabel("excess over adding"); ax.legend(); ax.set_title("Pseudo-additivity is the corner term")
+ax.set_xlabel("trace dial k"); ax.set_ylabel("excess over adding"); ax.legend(); ax.set_title("Pseudo-additivity is the corner term")
 save(fig, "fig3-tsallis-renyi.png")
 
 # ---------- fig4 C4 Sugeno ----------
@@ -163,7 +163,7 @@ ax.axvline(-1, color="k", lw=2)
 ax.text(-3.1, 0.45, "k ≤ −1: an 'or' of chances\nwall −1/k = cure share π ≤ 1\n(cure model; alphabets at −q/(q−1))", fontsize=11.5)
 ax.text(-0.85, 0.45, "k > −1: Sugeno measures\nwall outside [0, 1]\n(probability at k = 0)", fontsize=11.5)
 ax.text(-1, -0.55, "k = −1: both\n(union rule)", ha="center", fontsize=12, weight="bold")
-ax.set_xlabel("homothety k, for values in [0, 1]"); ax.set_title("On [0, 1] the line splits at k = −1")
+ax.set_xlabel("trace dial k, for values in [0, 1]"); ax.set_title("On [0, 1] the line splits at k = −1")
 save(fig, "fig4-sugeno-split.png")
 
 # ---------- fig5 C5 calculus ----------
@@ -203,7 +203,7 @@ fig, axs = plt.subplots(1, 2, figsize=(12.5, 4.6))
 ax = axs[0]; ax.plot(kk6, Z2, color=BLUE, lw=2.5)
 for kv, lab in ((-1, "ζ(2)/ζ(4) = 15/π²"), (1, "ζ(2) = π²/6"), (0, "exp P(2)")):
     zv = np.interp(kv, kk6, Z2); ax.plot(kv, zv, "o", color=ORANGE, ms=9); ax.annotate(lab, (kv, zv), (kv + 0.15, zv - 0.25), fontsize=11)
-ax.set_xlabel("homothety k"); ax.set_ylabel("Z_k(2)"); ax.set_title("Prime gas at s = 2 along the dial")
+ax.set_xlabel("trace dial k"); ax.set_ylabel("Z_k(2)"); ax.set_title("Prime gas at s = 2 along the dial")
 ax = axs[1]; Ns = np.arange(1, 9)
 for j, (kv, col) in enumerate(((-1, ORANGE), (-0.5, GREY), (0.5, "#bbbbbb"), (1, BLUE))):
     ax.bar(Ns + (j - 1.5) * 0.2, [M(kv, N) / kv for N in Ns], 0.2, color=col, label=f"k = {kv}")
@@ -217,7 +217,7 @@ ax = axs[0]; Kk = np.linspace(-2, 2, 200)
 ax.plot(Kk, -2 * Kk, color=BLUE, lw=2.5)
 for K, lab in ((1, "sphere: mixers, bit flips\npiling-up lemma (k = −2)"), (0, "flat: variances add (k = 0)"), (-1, "hyperbolic: barriers\nmean resistance (k = +2)")):
     ax.plot(K, -2 * K, "o", color=ORANGE, ms=10); ax.annotate(lab, (K, -2 * K), (K - 0.9 if K > 0 else K + 0.1, -2 * K + (0.6 if K <= 0 else 0.8)), fontsize=11)
-ax.set_xlabel("curvature K of the background"); ax.set_ylabel("homothety k of the averaged law"); ax.set_title("Averaging over the angle: k = −2K")
+ax.set_xlabel("curvature K of the background"); ax.set_ylabel("trace dial k of the averaged law"); ax.set_title("Averaging over the angle: k = −2K")
 ax = axs[1]
 D = np.linspace(0, 3, 200)
 for K, col in ((1, ORANGE), (0, GREY), (-1, BLUE)):
@@ -258,7 +258,7 @@ ax.set_yticks(range(len(kvals))); ax.set_yticklabels([f"k={kv}  " + s for kv, s 
 ax.set_xticks(range(7)); ax.set_xticklabels(list(nvals)); ax.set_xlabel("n trues folded: [n] at q = 1 + k"); ax.set_title("One fold, a counting class at each stop")
 ax = axs[1]; kk9 = np.linspace(-3, 1, 300); ax.plot(kk9, (kk9 + 1) * (kk9 + 2), color=BLUE, lw=2.5); ax.axhline(0, color="k", lw=0.8)
 ax.plot([-2, -1], [0, 0], "o", color=ORANGE, ms=11); ax.text(-2.05, 0.4, "XOR", ha="center", color=ORANGE); ax.text(-0.95, 0.4, "OR", ha="center", color=ORANGE)
-ax.set_xlabel("homothety k"); ax.set_ylabel("(k+1)(k+2)"); ax.set_title("Bits stay bits only where this is 0")
+ax.set_xlabel("trace dial k"); ax.set_ylabel("(k+1)(k+2)"); ax.set_title("Bits stay bits only where this is 0")
 save(fig, "fig9-counting-stops.png")
 
 # ---------- fig10 C10 alphabet ladder ----------
@@ -272,7 +272,7 @@ ax.text(-2, -0.3, "bits: Haldane map,\nbit flips, piling-up", ha="center", fonts
 ax.text(-4 / 3, -0.3, "DNA (Jukes–Cantor),\nqubit depolarizing", ha="center", fontsize=10.5)
 ax.text(-1.02, 0.25, "q→∞: erasure,\nunion (−1)", ha="center", fontsize=10.5)
 ax.plot(np.linspace(-2.2, -1, 100), [-0.6] * 100, color=BLUE, lw=5, alpha=0.6); ax.text(-2.2, -0.75, "cure model k = −1/π fills the gaps (any share π)", color=BLUE, fontsize=10.5)
-ax.set_xlim(-2.3, -0.85); ax.set_ylim(-0.95, 0.5); ax.set_yticks([]); ax.set_xlabel("homothety k"); ax.set_title("Alphabet stops on [−2, −1]")
+ax.set_xlim(-2.3, -0.85); ax.set_ylim(-0.95, 0.5); ax.set_yticks([]); ax.set_xlabel("trace dial k"); ax.set_title("Alphabet stops on [−2, −1]")
 ax = axs[1]
 for q, col in ((2, ORANGE), (4, BLUE), (20, GREY)):
     kv = -q / (q - 1); e = 0.1; ser = [0]
@@ -291,7 +291,7 @@ ax.axhline(0, color="k", lw=0.8); ax.axvline(-1, color=ORANGE, lw=2); ax.axvline
 ax.text(-1.0, 7.5, "k = −1: ≤ 0\n(MMI, known)", color=ORANGE, ha="center", fontsize=12)
 ax.text(kst + 0.03, 7.5, "k* = √6 − 3 ≈ −0.551:\n≥ 0 from here up", color=BLUE, fontsize=12)
 ax.text(-0.48, -2.5, "−1/2 (old bound)", color=GREY, fontsize=10)
-ax.set_ylim(-3.5, 9.5); ax.set_xlabel("homothety k (corner weight k^(rank−1))"); ax.set_ylabel("corner sum of entropies"); ax.legend(loc="lower right", fontsize=10.5)
+ax.set_ylim(-3.5, 9.5); ax.set_xlabel("trace dial k (corner weight k^(rank−1))"); ax.set_ylabel("corner sum of entropies"); ax.legend(loc="lower right", fontsize=10.5)
 ax.set_title("Holographic entropies: where the corner sum has a fixed sign")
 save(fig, "fig11-holographic-threshold.png")
 
@@ -306,5 +306,5 @@ for m, col in ((2, BLUE), (3, ORANGE), (4, "#6aa84f")):
     ax.text(m - 1, -0.3, f"m = {m}", ha="center", color=col)
 ax.text(-2.25, 1.05, "k ↦ −1/(1+k): copies −1/m → alphabet −m/(m−1) → q-numbers m − 1 → copies", fontsize=12.5)
 ax.text(-2.25, -1.15, "Checked algebra; no shared meaning found (N1). A curiosity, not a lead.", fontsize=12, color=GREY)
-ax.set_xlabel("homothety k"); ax.set_title("Three whole-number ladders are one orbit of an order-3 map")
+ax.set_xlabel("trace dial k"); ax.set_title("Three whole-number ladders are one orbit of an order-3 map")
 save(fig, "fig13-three-ladders-orbit.png")

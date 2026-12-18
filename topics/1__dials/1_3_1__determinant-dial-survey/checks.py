@@ -1,4 +1,4 @@
-"""Checks for the curvature-dial survey. Run: python3 checks.py > checks_output.txt
+"""Checks for the determinant-dial survey. Run: python3 checks.py > checks_output.txt
 Plane law: a o b = (a + b + k ab)/(1 - d ab). Delta = k^2 - 4d and curvature -Delta/4 are readings.
 Each check prints PASS/FAIL with a label; the last line is 'X of Y pass'. sympy exact, numpy/scipy numeric,
 mpmath 30-digit polish (timed)."""

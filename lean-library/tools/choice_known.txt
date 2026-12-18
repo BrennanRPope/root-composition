@@ -330,7 +330,7 @@ CircleOp.ChaosComposition.stretchRun_eq
 CircleOp.ChaosComposition.stretchRun_perm
 CircleOp.DialAudit.curvature_reading
 CircleOp.DialAudit.discriminant_scales
-CircleOp.DialAudit.homothety_moves_with_units
+CircleOp.DialAudit.trace_dial_moves_with_units
 CircleOp.DialAudit.odds_absorb_k
 CircleOp.DialAudit.odds_absorb_k_lift
 CircleOp.DialAudit.qint_is_circ_power
@@ -792,7 +792,7 @@ CircleOp.RiemannRound8.lax_two_nilpotent
 CircleOp.RiemannRound8.mobius_circle
 CircleOp.RiemannRound8.pair_collision
 CircleOp.RiemannRound8.rung
-CircleOp.RiemannRound9.curvature_roots
+CircleOp.RiemannRound9.determinant_dial_roots
 CircleOp.RiemannRound9.empty_interval
 CircleOp.RiemannRound9.fermi_factor
 CircleOp.RiemannRound9.good_parity
@@ -4509,7 +4509,6 @@ Moves.slope_view_as_affine_map_neg
 Moves.slope_view_as_affine_map_neg_one
 Moves.solve
 Moves.unstretch_neg_one
-Moves.yield_composition_with_absorbing_element_equal_absorbing_element
 NeuroScience.T_mul
 NeuroScience.clear_den
 NeuroScience.clear_num

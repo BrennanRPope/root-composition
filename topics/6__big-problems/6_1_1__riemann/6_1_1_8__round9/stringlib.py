@@ -9,7 +9,7 @@ m*log p with weights.  Its levels E_n solve the quantisation condition
 which at the truth (all orbits, weights p^{-m/2}/m) is the Franca-LeClair equation
 theta(t_n) + arg zeta(1/2 + 0 + i t_n) = (n - 3/2) pi.
 
-Dials (only the seven model dials): k homothety, t odds, s height (read as the line
+Dials (only the seven model dials): k trace dial, t odds, s height (read as the line
 sigma on which the orbit sum is taken), d curvature, q order, r ratio, p roundness.
 Settings: everything else the string can adjust (cutoff X, taper, extension angle,
 amplitude, Maslov phase, growth law, free weights/frequencies).

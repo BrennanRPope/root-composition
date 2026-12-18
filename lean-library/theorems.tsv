@@ -127,6 +127,22 @@ FusedAlgebra.Foundations.Lean_0_1_1__Independence	CircFound.Independence.no_M1	p
 FusedAlgebra.Foundations.Lean_0_1_1__Independence	CircFound.Independence.no_M2	propext
 FusedAlgebra.Foundations.Lean_0_1_1__Independence	CircFound.Independence.no_M3	propext
 FusedAlgebra.Foundations.Lean_0_1_1__Independence	CircFound.Independence.no_M4	propext
+FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.InvertibleOnDial.cancel_right	propext
+FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.InvertibleOnDial.comp_inverse	
+FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.InvertibleOnDial.eq_inverse_of_comp_eq_zero	propext
+FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.InvertibleOnDial.inverse_comp	propext
+FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.InvertibleOnDial.slope_mul_slope_inverse	propext
+FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.circInv_eq_inverse_on_dial_one	propext
+FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.comp_differenceOnDial	propext
+FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.comp_right_cancel_nat	propext
+FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.differenceOnDial_ofSlopeNeZero_eq_div	propext
+FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.eq_differenceOnDial_of_comp_eq	propext
+FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.eq_div_of_comp_eq_nat	propext
+FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.eq_zero_of_invertibleOnDial_nat	propext
+FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.exists_comp_eq_iff_nat	propext
+FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.inverse_ofSlopeNeZero_eq_div	propext
+FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.msub_eq_difference_on_dial_one	propext
+FusedAlgebra.Foundations.Lean_0_1_8__Undo	CircleOp.not_invertibleOnDial_at_wall	propext
 FusedAlgebra.Foundations.Lean_0_4_3__RungOneLineage	RungOneLineage.fadd_eq	
 FusedAlgebra.Foundations.Lean_0_4_3__RungOneLineage	RungOneLineage.fl_sadd_unified	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_0_4_3__RungOneLineage	RungOneLineage.fused_ring_from_unified	propext
@@ -2174,7 +2190,7 @@ FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.view_as_affine_map_interce
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.view_as_affine_map_zero	propext
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.yield_affine_map_of_composition_power_equal_iterated_affine_map	propext
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.yield_commutator_equal_translation_by_cross_product_same_dial	propext
-FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.yield_composition_with_absorbing_element_equal_absorbing_element	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.yield_composition_with_absorbing_element_equal_absorbing_element	propext
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.yield_equal_numbers_by_equal_affine_maps	
 FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves	Moves.yield_slope_of_composition_equal_product_of_slopes	
 FusedAlgebra.Foundations.Lean_9_2_5__Reflect	Moves.Reflect.collapseM_sound	propext, Classical.choice
@@ -3613,13 +3629,13 @@ FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.up_one	propext, Classica
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.up_step	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.curvature_reading	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.discriminant_scales	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.homothety_moves_with_units	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.odds_absorb_k	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.odds_absorb_k_lift	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.qint_is_circ_power	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.qint_pow	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.ratio_unit_free	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.swap_constant_unit_free	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_1_1_3__DialAudit	CircleOp.DialAudit.trace_dial_moves_with_units	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_4_1__DialWall	CircleOp.DialWall.M2_zero_iff	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_4_1__DialWall	CircleOp.DialWall.M3_zero_iff	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_1_1_4_1__DialWall	CircleOp.DialWall.M5_zero_iff	propext, Classical.choice, Quot.sound
@@ -5956,7 +5972,7 @@ FusedAlgebra.Topics.Lean_6_1_1_7__RiemannRound8	CircleOp.RiemannRound8.lax_two_n
 FusedAlgebra.Topics.Lean_6_1_1_7__RiemannRound8	CircleOp.RiemannRound8.mobius_circle	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_6_1_1_7__RiemannRound8	CircleOp.RiemannRound8.pair_collision	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_6_1_1_7__RiemannRound8	CircleOp.RiemannRound8.rung	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_6_1_1_8__RiemannRound9	CircleOp.RiemannRound9.curvature_roots	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_6_1_1_8__RiemannRound9	CircleOp.RiemannRound9.determinant_dial_roots	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_6_1_1_8__RiemannRound9	CircleOp.RiemannRound9.empty_interval	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_6_1_1_8__RiemannRound9	CircleOp.RiemannRound9.fermi_factor	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_6_1_1_8__RiemannRound9	CircleOp.RiemannRound9.good_parity	propext, Classical.choice, Quot.sound

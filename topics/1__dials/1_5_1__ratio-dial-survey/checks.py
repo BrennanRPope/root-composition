@@ -92,7 +92,7 @@ check("L7 D = 1/2 joined with D = 3/2 at a common ratio gives D = 2 (half_and_th
 print("== C3  the weight r^s: k at a fixed s, frozen at the true D, odds when one piece turns")
 t, u, w = sp.symbols('t u w')
 circ = lambda x, y, k: x + y + k*x*y
-check("W1 w (t o_w u) = (w t) o_1 (w u): a weight is the homothety k = w (circK_scale, ZoomDial.zoom_is_twist)",
+check("W1 w (t o_w u) = (w t) o_1 (w u): a weight is the trace dial k = w (circK_scale, ZoomDial.zoom_is_twist)",
       sp.expand(w*circ(t, u, w) - circ(w*t, w*u, 1)) == 0)
 check("W2 uniform turning: at the Moran dimension every piece weighs r^D = 1/N, whatever r (N = 2, 3, 5; 30 settings)",
       max(abs(r**moran([r]*N) - 1/N) for N in (2, 3, 5) for r in np.linspace(.03, .95, 30)) < 1e-10)

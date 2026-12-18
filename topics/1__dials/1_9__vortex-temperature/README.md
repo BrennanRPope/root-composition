@@ -33,7 +33,7 @@ check; output in `mappings_output.txt`). `figures.py` and `figures2.py` draw the
 7. **Bell at the heart:** the cosine derived from one shared rotation composed by the operation, 2√2 as its ceiling.
 8. **Where it stands:** the Born square is still an input. That is the open gap.
 
-Plain names: the **scaling dial** k (affine name: homothety dial), the **wall** −1/k, the **lift** 1 + k·a.
+Plain names: the **scaling dial** k (affine name: trace dial), the **wall** −1/k, the **lift** 1 + k·a.
 
 ## Step 1. The ask, and the sweep
 

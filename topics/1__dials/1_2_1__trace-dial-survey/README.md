@@ -1,8 +1,10 @@
-# Homothety-dial survey: which proved laws slide into one another
+# Trace-dial survey: which proved laws slide into one another
 
-**Tree [1.2.1-O](../../../docs/TREE.md)** · open · 1 Dials › 1.2 Homothety dial k
+**Tree [1.2.1-O](../../../docs/TREE.md)** · open · 1 Dials › 1.2 Trace dial k
 
 > **Names:** some words or symbols on this page (⊕, fused, rung, wall, Tsallis q) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
+
+> **Renamed (Dec 18, 2026):** the k dial is now the **trace dial**, from Brennan's pick "Use number-system names": multiplying by ε (ε² = kε − d) has trace k and determinant d. On the line k is still one scaling about the wall −1/k, the homothety rate. Was: homothety dial; folder `1_2_1__homothety-dial-survey`.
 
 Page: [index.html](index.html)
 
@@ -10,8 +12,8 @@ Page: [index.html](index.html)
 "I'd like similar surveys for the other dials as well", after the shape-dial survey, whose ask was "a survey of all of
 our laws that we've proven to see if the shape dial is able to move from one to another", then "check all laws ... to
 see if a new law emerges and what it might be for", with "a polishing step ... as long as it doesn't take too much
-effort from the computer". This page turns the homothety k (the circle operation a ∘ₖ b = a + b + k·ab) with the
-curvature dial d held at 0 and every other dial fixed.
+effort from the computer". This page turns the trace dial k (the circle operation a ∘ₖ b = a + b + k·ab) with the
+determinant dial d held at 0 and every other dial fixed.
 Checks: `checks.py` → `checks_output.txt`, **67 of 67 pass** (numpy, scipy, sympy, mpmath; about 2 seconds), including
 5 polish checks at 30 digits that cost **0.03 seconds in all**. Law list: `laws.py` → `laws.json`. Pictures:
 `figures.py` → `figures/`. No Lean in this pass. Colour key: **blue = our reading, orange = already known, grey =
@@ -375,7 +377,7 @@ rest of the checks are exact (sympy) or at machine precision.
 ## Assumptions
 
 - d = 0 throughout; every other dial fixed. Laws that live at d ≠ 0 (relativity, the plane law, conics) are marked "no"
-  here and belong to the curvature-dial survey.
+  here and belong to the determinant-dial survey.
 - "Only three stops" assumes the values can be rescaled freely. Where a value is pinned (a top 1, whole numbers, a graph,
   a spectrum, a curvature) k is a real parameter; each candidate says which pin it uses.
 - C2 uses the probability convention (Fermi at k = −1). The weight convention of `repetition-dial/` flips the sign.

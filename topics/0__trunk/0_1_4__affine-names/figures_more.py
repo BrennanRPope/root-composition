@@ -54,7 +54,7 @@ ax.legend(loc="lower left", fontsize=9, frameon=False)
 ax.set_title("Centro-affine: |z| = 1 has curvature −Δ/4")
 ax.set_xlabel("shaded: equal centro-affine arc, swept from the centre", fontsize=9, color=GREY)
 
-# (b) the curvature dial picks the rotation: rotation, shear, squeeze on a square
+# (b) the determinant dial picks the rotation: rotation, shear, squeeze on a square
 ax = axs[1]
 sq = np.array([[0.3, 0.3], [1.1, 0.3], [1.1, 1.1], [0.3, 1.1]])
 offs = [(-2.7, 0), (0, 0), (2.7, 0)]

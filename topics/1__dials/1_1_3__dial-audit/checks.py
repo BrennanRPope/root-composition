@@ -118,7 +118,7 @@ cr = [sp.factor(P_rung.coeff(x, n)) for n in range(0, N)]
 print("   rung-s generator coefficients of the k law:")
 for n, c in enumerate(cr):
     print("    c%d = %s" % (n, c))
-check("B1 c1 = s*k: the rung-s law's own homothety reading is s times the base k", sp.simplify(cr[1] - s * k) == 0)
+check("B1 c1 = s*k: the rung-s law's own trace reading is s times the base k", sp.simplify(cr[1] - s * k) == 0)
 homog = all(sp.simplify(cr[n].subs(k, lam * k) - lam**n * cr[n]) == 0 for n in range(1, N))
 check("B2 c_n = k^n f_n(s) for every n: k is the unit, s is unit-free", homog)
 

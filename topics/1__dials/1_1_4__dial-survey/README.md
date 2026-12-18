@@ -6,7 +6,7 @@
 
 Page: [index.html](index.html) (source index.html)
 
-*Names (Nov 26, see `affine-names/` section 6): the per-element dial t is the **odds**; the twist is the **holonomy** ω, a reading of the curvature dial and two directions. The two base numbers this survey found, k and t, are the homothety and the odds.*
+*Names (Nov 26, see `affine-names/` section 6): the per-element dial t is the **odds**; the twist is the **holonomy** ω, a reading of the determinant dial and two directions. The two base numbers this survey found, k and t, are the homothety and the odds.*
 
 - checks.py -> checks_output.txt: 40 of 40 pass (sympy, mpmath). results.json holds Z_k(2), the C_k curve, direct counts.
 - lean/Lean_1_1_4__DialSurvey.lean: 18 theorems, core Lean 4.37, no sorry. Merged and compiled in the shared library as

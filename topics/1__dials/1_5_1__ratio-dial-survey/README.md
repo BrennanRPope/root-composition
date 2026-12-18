@@ -31,16 +31,16 @@ I sorted the 65 law groups of [`dial-catalog/`](../1_1_2__dial-catalog/) by what
   capped-copies ladder behind Stefan–Boltzmann's 7/8 (it counts something only at r = 1/2, 1/3, 1/4, ...).
 - **1 group is plausible:** Rényi entropy carried into the Rényi dimension.
 - **4 groups are another dial in disguise:** the core operation and corner expansion (the k dial), thermodynamics (the
-  temperature), and the two-loop flows (the curvature dial d).
+  temperature), and the two-loop flows (the determinant dial d).
 - **1 group is the dial itself** (the zoom dial, which sits in group 4).
 - **54 groups don't depend on r.** They are plane-dial or shape laws, or they have no piece with a size to turn.
 
 The leads, conclusion first:
 
 1. **The weight rᴰ is not a k slide at the true dimension (C3).** At a fixed trial exponent s, rˢ really is the
-   homothety k (the library's `circK_scale`). But at the Moran dimension every piece weighs exactly 1/N however r is
+   trace dial k (the library's `circK_scale`). But at the Moran dimension every piece weighs exactly 1/N however r is
    turned, so k does not move at all. Turning one piece alone moves the weights around the simplex instead: that is the
-   odds dial, not k. This sharpens a sentence in `affine-names/` §6 ("the weight rᴰ acts as the homothety dial k"),
+   odds dial, not k. This sharpens a sentence in `affine-names/` §6 ("the weight rᴰ acts as the trace dial k"),
    which is true only at a fixed s. Worth fixing in the wording; it is not a new result.
 2. **Kraft's sum slides into Moran's wall (C4, slides).** The library proves every full binary tree has Kraft sum 1
    (`kraft_one`, ratio 1/2) and every uniform-depth word list weighs 1 at Moran's D (`wall_every_depth`). One
@@ -221,7 +221,7 @@ first stop at β = 3 is Stefan–Boltzmann's 7/8. Dotted lines join the stops; b
   the clock of the flow.
 - **The clock is d in disguise for ρ:** ρ = (ln r)/3 equals the plane law's ρ = 1/3 − 4d/(3k²) at d = k²(1 − ln r)/4,
   for every k (T1; `newton-g/` check P8 has the case k = 1). The parabola d = k²/4 gives ρ = 0 for every clock, the only
-  clock-free value (T2; newton-g Q4). Group 63 (two-loop flows) is therefore the curvature dial in disguise.
+  clock-free value (T2; newton-g Q4). Group 63 (two-loop flows) is therefore the determinant dial in disguise.
 - **Already known:** the renormalization-group fact that ρ = b₁/b₀² depends on the unit of RG time. **New here:** already in
   `newton-g/` §7.3. This survey only sorts it.
 - **Verdict: no new lead.** The fractional rungs and height flow use no similarity ratio of their own.

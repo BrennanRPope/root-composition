@@ -1,4 +1,4 @@
-"""The 65 law groups of topics/1__dials/1_1_2__dial-catalog/catalog.py, and what turning the homothety k (d = 0, every other dial fixed)
+"""The 65 law groups of topics/1__dials/1_1_2__dial-catalog/catalog.py, and what turning the trace dial k (d = 0, every other dial fixed)
 does to each. Run: python3 laws.py -> laws.json, prints the counts.
 Verdicts: slides, plausible, partly, disguise, self, no (see V)."""
 import json, sys, os
@@ -19,12 +19,12 @@ J = [
  ("slides", "C1", "wpow_lift at every k; k = -1 is 1 - (1 - a)^n (wpow_neg_one), k = 0 is n a, k = 1 is (1 + a)^n - 1 (B4)"),
  ("no", "", "every k != 0 is the k = 1 ladder rescaled (fexpK_scale); k = 0 cannot be reached (lift_zero_not_injective)"),
  ("slides", "C5", "D_k F = F'/(1 + kF) obeys the product rule and the fundamental theorem at every k: ordinary (0), geometric/product (1), hazard (-1) (F1-F4)"),
- ("no", "", "lives on the curvature dial d; at d = 0 it is group 1 (turning k at fixed d != 0 crosses the parabola: the d survey's business)"),
+ ("no", "", "lives on the determinant dial d; at d = 0 it is group 1 (turning k at fixed d != 0 crosses the parabola: the d survey's business)"),
  ("no", "", "signatures are readings of d per axis; k plays no part"),
  ("no", "", "the nome and the pinching live on d and the period lattice"),
  ("no", "", "velocity addition is (k, d) = (0, -1/c^2); turning k at that d keeps the same kind and only moves the walls (a change of coordinates)"),
  ("no", "", "odds multiply at k = 1 in odds units; any k != 0 is a unit change; log-odds adding is the ruler, not the k = 0 stop"),
- ("no", "", "turn = d x area: curvature dial and order dial"),
+ ("no", "", "turn = d x area: determinant dial and order dial"),
  ("no", "", "no k"),
  ("no", "", "no k"),
  ("no", "", "causal counting lives on the shape and order dials"),
@@ -78,5 +78,5 @@ J = [
 assert len(J) == len(GROUPS) == 65
 rows = [dict(law=g[0], modules=g[1], verdict=v, candidate=c, reason=r) for g, (v, c, r) in zip(GROUPS, J)]
 counts = {key: sum(r["verdict"] == key for r in rows) for key in V}
-json.dump({"dial": "k (homothety), d = 0", "verdicts": V, "rows": rows, "counts": counts}, open("laws.json", "w"), indent=1)
+json.dump({"dial": "k (trace dial), d = 0", "verdicts": V, "rows": rows, "counts": counts}, open("laws.json", "w"), indent=1)
 print(len(rows), "groups;", counts)

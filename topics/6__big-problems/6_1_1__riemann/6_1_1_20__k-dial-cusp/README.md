@@ -2,7 +2,7 @@
 
 **Tree [6.1.1.20-O](../../../../docs/TREE.md)** · open · 6 Big open problems › 6.1 Riemann hypothesis
 
-**Plain result.** Put the homothety dial on the chain's step, so each move adds with our operation
+**Plain result.** Put the trace dial on the chain's step, so each move adds with our operation
 a ∘ₖ b = a + b + kab instead of a + b. Because 1 + k(a ∘ₖ b) = (1 + ka)(1 + kb), the chain's sums
 become exactly the q-integers [m]_q = (q^m − 1)/(q − 1), with q = 1 + k and m running over the
 same fractions as before (checked on the tree, to 1 part in 10¹²). So **the k dial on the chain is

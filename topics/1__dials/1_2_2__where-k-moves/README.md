@@ -1,6 +1,6 @@
 # Where k moves: a forgotten hidden state, frozen or running
 
-**Tree [1.2.2-O](../../../docs/TREE.md)** · open · 1 Dials › 1.2 Homothety dial k
+**Tree [1.2.2-O](../../../docs/TREE.md)** · open · 1 Dials › 1.2 Trace dial k
 
 **Result in one sentence:** a drifting k does not by itself mean leaving our family. Forgetting a hidden state can
 keep the operation exact, bend it onto the plane dial, or push it off, and which one happens follows a sharp rule.

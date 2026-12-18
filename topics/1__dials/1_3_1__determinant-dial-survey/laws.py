@@ -1,4 +1,4 @@
-"""Every law group of topics/1__dials/1_1_2__dial-catalog/catalog.py, and what turning the curvature dial d does to it
+"""Every law group of topics/1__dials/1_1_2__dial-catalog/catalog.py, and what turning the determinant dial d does to it
 (k held fixed; the survey is done at k = 0 first, then k != 0).
 Run: python3 laws.py  -> laws.json, prints the counts.
 The plane law is a o b = (a + b + k ab)/(1 - d ab). Curvature = -Delta/4 with Delta = k^2 - 4d is a reading."""
@@ -10,7 +10,7 @@ V = {"slides": "slides into another law (both ends proved, link checked along th
      "plausible": "numbers slide; the law in between is not proved",
      "partly": "survives on part of the d dial, breaks on the rest",
      "disguise": "the move is really another dial or parameter",
-     "self": "is the curvature dial itself",
+     "self": "is the determinant dial itself",
      "no": "no slide (lives on another dial, or does not depend on d)"}
 
 # index in GROUPS -> (verdict, candidate, one-line reason grounded in the repo)
@@ -87,6 +87,6 @@ for i, (law, mods, shape) in enumerate(GROUPS):
     v, c, why = J[i]
     rows.append(dict(n=i + 1, law=law, modules=mods, verdict=v, candidate=c, reason=why))
 counts = {k: sum(r["verdict"] == k for r in rows) for k in V}
-json.dump({"dial": "d (curvature dial), k fixed", "verdicts": V, "rows": rows, "counts": counts},
+json.dump({"dial": "d (determinant dial), k fixed", "verdicts": V, "rows": rows, "counts": counts},
           open("laws.json", "w"), indent=1)
 print(len(rows), "groups;", counts)

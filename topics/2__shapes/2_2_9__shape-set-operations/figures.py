@@ -175,7 +175,7 @@ for kv, lab in [(-0.5, "k = -1/2: exactly 3"), (0, "k = 0: e"), (1, "k = 1: exac
 A.axhline(2, color="gray", ls=":"); A.text(8, 2.05, "k -> infinity: 2", fontsize=8)
 A.set_ylim(1.8, 4.2); A.set_xlabel("dial k"); A.set_ylabel("average draws until x1 ∘k x2 ∘k ... passes 1")
 A.set_title("E(k) = (1+k)^(1/k) + k/(1+k)\nat k = 1/m: the staircase (1+1/m)^m plus 1/(m+1)")
-fig.suptitle("Fig 6. The same intersection along the homothety dial k: cube ∩ (the ∘ₖ ball of radius 1)", y=1.02)
+fig.suptitle("Fig 6. The same intersection along the trace dial k: cube ∩ (the ∘ₖ ball of radius 1)", y=1.02)
 save(fig, "fig6-e-on-the-k-dial")
 
 # Fig 7: Steiner ------------------------------------------------------------------------

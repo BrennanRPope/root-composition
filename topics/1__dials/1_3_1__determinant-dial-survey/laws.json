@@ -1,11 +1,11 @@
 {
- "dial": "d (curvature dial), k fixed",
+ "dial": "d (determinant dial), k fixed",
  "verdicts": {
   "slides": "slides into another law (both ends proved, link checked along the whole dial)",
   "plausible": "numbers slide; the law in between is not proved",
   "partly": "survives on part of the d dial, breaks on the rest",
   "disguise": "the move is really another dial or parameter",
-  "self": "is the curvature dial itself",
+  "self": "is the determinant dial itself",
   "no": "no slide (lives on another dial, or does not depend on d)"
  },
  "rows": [

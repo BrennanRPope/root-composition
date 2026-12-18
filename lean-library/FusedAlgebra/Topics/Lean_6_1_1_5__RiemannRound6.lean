@@ -15,8 +15,8 @@
   3. Face power on the hexagon: round at p = 2 and p = 4 (moments of the three directions), not at p = 6;
      p = 4 is the square of the hexagonal quadratic form.
   4. Light on face power: Wick rotation sends the hexagonal norm to 2a² + 2ac − c² (discriminant 12).
-  5. Order with homothety: the leading power is a geometric sum (finite version); necklace step at N = 4.
-  6. Roundness with homothety: no Euler product at p = 4, since 2 = 1⁴ + 1⁴ and 17 = 1⁴ + 2⁴
+  5. Order with the trace dial: the leading power is a geometric sum (finite version); necklace step at N = 4.
+  6. Roundness with the trace dial: no Euler product at p = 4, since 2 = 1⁴ + 1⁴ and 17 = 1⁴ + 2⁴
      but 34 is not a sum of two fourth powers.
 -/
 import FusedAlgebra.Lean_0_1__Base
@@ -84,7 +84,7 @@ theorem wick_hex (s a c : R) (h : s * s = 3) :
 theorem wick_disc (b a c : R) (hb : b = 2) (ha : a = 2) (hc : c = -1) : b * b - 4 * a * c = 12 := by
   subst hb; subst ha; subst hc; grind
 
-/-! ## 5. Order with homothety -/
+/-! ## 5. Order with the trace dial -/
 
 /-- The m = 0 term of the order dial is ∏_j Odds at k q^j, i.e. ζ to the power k(1 + q + q² + …); after
     the 1/k power the leading exponent is the geometric sum 1/(1 − q). Finite form: -/
@@ -96,7 +96,7 @@ theorem necklace_four (c : R) : c + (c * c - c) + (c * c * c * c - c * c) = c * 
 
 end Ring
 
-/-! ## 6. Roundness with homothety: no Euler product at p = 4 -/
+/-! ## 6. Roundness with the trace dial: no Euler product at p = 4 -/
 
 theorem two_is_sum : 1 ^ 4 + 1 ^ 4 = (2 : Nat) := by decide
 theorem seventeen_is_sum : 1 ^ 4 + 2 ^ 4 = (17 : Nat) := by decide

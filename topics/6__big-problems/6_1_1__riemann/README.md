@@ -15,7 +15,7 @@ Round 3: [`round3/`](6_1_1_2__round3/README.md) tries the fused rewind, the Kerr
 
 Round 4: what has to stay positive along the rewind (the local fused discriminant at each extremum, its exact rate), and the barrier chain under our dials and the hypernatural log: [`round4/`](6_1_1_3__round4/README.md).
 
-Round 5: the dial pairs not yet tried (height with homothety, ratio with order, height with roundness), plus light and flux tubes: [`round5/`](6_1_1_4__round5/README.md).
+Round 5: the dial pairs not yet tried (height with the trace dial, ratio with order, height with roundness), plus light and flux tubes: [`round5/`](6_1_1_4__round5/README.md).
 
 Gram test and prime drift on the torus and Klein bottle (Nov 27): [`klein-gram/`](6_1_1_9__klein-gram/README.md).
 
