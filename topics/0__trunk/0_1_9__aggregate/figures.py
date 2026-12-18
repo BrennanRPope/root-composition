@@ -132,3 +132,82 @@ for n, (x, y) in nodes.items():
         axs[2].text(x, y, n, ha="center", va="center", fontsize=11)
 axs[2].text(5, 0.9, "only whole branches come off (red);\nthe shape is part of the value", ha="center", fontsize=9.5)
 save_small(fig2, HERE / "record-ladder.png", dpi=100, bbox_inches="tight")
+
+# Figure 3 (geometry.png): the geometric counterpart of each operation, beside its equation.
+# The pair (re, im) is a point in the plane; an element x is the point (1, x); its value is the slope im/re of its ray.
+# Shown on (k, d) = (0, 1), where multiplying pairs turns and stretches (angles add); on other dials the circles
+# below become the curves re² + k·re·im + d·im² = const and the turn becomes a skewed one.
+def mul(p, q, k=0.0, d=1.0):
+    return (p[0] * q[0] - d * p[1] * q[1], p[0] * q[1] + p[1] * q[0] + k * p[1] * q[1])
+
+
+fig3, axs = plt.subplots(1, 4, figsize=(18, 4.9))
+for ax in axs:
+    ax.axhline(0, color="#bbbbbb", lw=1, zorder=0)
+    ax.axvline(0, color="#bbbbbb", lw=1, zorder=0)
+    ax.set_aspect("equal")
+    ax.set_xlabel("re")
+    ax.set_ylabel("im")
+
+
+def ray(ax, p, colour, label, lw=2.0):
+    ax.annotate("", p, (0, 0), arrowprops=dict(arrowstyle="->", color=colour, lw=lw))
+    ax.text(p[0] * 1.05, p[1] * 1.05 + 0.08, label, color=colour, fontsize=9.5)
+
+
+# 1. Compose: multiply the points, read the slope. Angles add, lengths multiply.
+ax = axs[0]
+a, b = 0.5, 1.2
+pa, pb = (1, a), (1, b)
+pab = mul(pa, pb)
+for p, c, l in [(pa, "#1f4e9c", "a = 0.5"), (pb, "#2e8b57", "b = 1.2"), (pab, "#c0392b", "a ∘ b = 4.25")]:
+    ray(ax, p, c, l)
+ax.axvline(1, color="#dddddd", ls="--", lw=1)
+ax.text(1.03, -0.45, "re = 1: where\nevery element sits", fontsize=8.5, color="#777777")
+ax.set_xlim(-0.6, 2.2); ax.set_ylim(-0.7, 2.3)
+ax.set_title("1. Compose: (a+b+kab)/(1−dab)\n= slope of (1, a)·(1, b): turns add", fontsize=10.5, loc="left")
+
+# 2. Undo: the point that brings the ray back to slope 0 (the mirror across the axis when k = 0).
+ax = axs[1]
+a = 0.9
+pa = (1, a)
+pu = (1 + 0.0 * a, -a)          # conjugate (1 + k·a) − a·ε, here k = 0
+prod = mul(pa, pu)
+ray(ax, pa, "#1f4e9c", "a = 0.9")
+ray(ax, pu, "#8e44ad", "undo of a = −0.9")
+ray(ax, prod, "#c0392b", "a ∘ undo = 0", lw=2.6)
+t = [i / 60 * 2 * math.pi for i in range(61)]
+r = math.hypot(*pa)
+ax.plot([r * math.cos(s) for s in t], [r * math.sin(s) for s in t], color="#dddddd", ls="--", lw=1)
+ax.set_xlim(-0.6, 2.2); ax.set_ylim(-1.4, 1.4)
+ax.set_title("2. Undo: −a/(1+ka)\n= the point whose turn cancels a's", fontsize=10.5, loc="left")
+
+# 3. Aggregate: the state walks from (1, 0); each element turns and stretches it; read the slope once at the end.
+ax = axs[2]
+xs = [0.5, 1.2, -0.8, 0.3, 0.6]
+path = [(1.0, 0.0)]
+for x in xs:
+    path.append(mul(path[-1], (1, x)))
+ax.plot([p[0] for p in path], [p[1] for p in path], "-o", color="#e67e22", ms=5)
+for i, p in enumerate(path):
+    ax.text(p[0] + 0.06, p[1] + 0.06, "start" if i == 0 else "x" + "₁₂₃₄₅"[i - 1], fontsize=8.5)
+ax.annotate("", path[-1], (0, 0), arrowprops=dict(arrowstyle="->", color="#c0392b", lw=2.0))
+ax.text(-1.3, 2.75, "answer = slope\nof the last ray,\nread once", color="#c0392b", fontsize=9)
+ax.set_xlim(-1.4, 2.2); ax.set_ylim(-0.3, 3.2)
+ax.set_title("3. Aggregate: fold ∘ over x₁ … x₅\n= a walk of turns, one division at the end", fontsize=10.5, loc="left")
+
+# 4. Decompose: cut one branch out by putting the identity (1, 0), no turn, in its place.
+ax = axs[3]
+cut = [x if i != 2 else 0.0 for i, x in enumerate(xs)]
+rest = [(1.0, 0.0)]
+for x in cut:
+    rest.append(mul(rest[-1], (1, x)))
+ax.plot([p[0] for p in path], [p[1] for p in path], "-o", color="#dddddd", ms=4)
+ax.plot([p[0] for p in rest], [p[1] for p in rest], "-o", color="#2e8b57", ms=5)
+ax.text(-1.3, 2.75, "x₃ cut: no turn there;\ngrey is the full walk", fontsize=9, color="#2e8b57")
+ray(ax, rest[-1], "#2e8b57", "the rest")
+ax.set_xlim(-1.4, 2.2); ax.set_ylim(-0.3, 3.2)
+ax.set_title("4. Decompose: fill the cut branch with 0\n= the same walk with that turn left out", fontsize=10.5,
+             loc="left")
+fig3.tight_layout()
+save_small(fig3, HERE / "geometry.png", dpi=100, bbox_inches="tight")
