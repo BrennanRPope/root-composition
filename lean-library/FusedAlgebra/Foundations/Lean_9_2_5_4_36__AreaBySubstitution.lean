@@ -81,8 +81,13 @@ theorem chain_le {v : Nat → α} {K : Nat} (hv : ∀ j, j < K → v j ≤ v (j 
 
 end AreaGeneric
 
+section AreaGeneric2
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
 /-- **Uneven boxes.** The area over [v₀, v_k] is the uneven box sum up to the error budget. -/
-theorem area_near_uneven_sum {f : Rat → Rat} {v : Nat → Rat} {L : Rat} {K : Nat} (hL : 0 ≤ L)
+theorem area_near_uneven_sum {f : α → α} {v : Nat → α} {L : α} {K : Nat} (hL : 0 ≤ L)
     (hv : ∀ j, j < K → v j ≤ v (j + 1)) :
     ∀ k, k ≤ K → ∀ (hk : v 0 ≤ v k) (hf : SlopeBound f (v 0) (v k) L),
       ofRat (unevenSum f v k - unevenErr L v k) ≤ areaUnder f (v 0) (v k) L hk hL hf ∧
@@ -124,6 +129,8 @@ theorem area_near_uneven_sum {f : Rat → Rat} {v : Nat → Rat} {L : Rat} {K : 
       have e : unevenSum f v k + f (v k) * (v (k + 1) - v k) + (unevenErr L v k + L * (v (k + 1) - v k) * (v (k + 1) - v k) / 2) =
           unevenSum f v k + unevenErr L v k + (f (v k) * (v (k + 1) - v k) + L * (v (k + 1) - v k) * (v (k + 1) - v k) / 2) := by constructive_linarith
       rw [e]; exact this
+
+end AreaGeneric2
 
 /-! ## Area by substitution -/
 

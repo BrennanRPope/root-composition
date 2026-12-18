@@ -319,6 +319,12 @@ their checked versions are in the library.
   9.2.5.4.41 to move to `OrderedFieldFacts`: `one_le_natCast`, `inv_le_inv_of_pos_le` and `natCast_ofNat` (a
   numeral-only cast rule, so `simp only [natCast_add, natCast_mul, natCast_ofNat]` does `push_cast`'s job in any
   ordered field).
+  Watson's powers, Beta's doubling ends and far constant; and, once batch A's pages were general, the whole q-th root
+  of a number (`rootOfNumber`, its power and its uniqueness), the bell's exp facts, the column rule and the uneven-box
+  area. Order facts of `max` and `min` that the pages needed were parked on page 9.2.5.4.37 (`HalfSquare.le_max_left`
+  and eight more) for the shared facts. The rest of these pages still reach choice only through upstream pages on
+  `Rat` (Gregory's sums and π, box areas and rising-falling heights, Γ's shells, log and powers of numbers). Count:
+  149 names off the list (109, then 40 more after batch A).
 - **Dec 18, 2026: batch E, second pass (after batches A and C landed).** With Γ's first steps, the integral rules and
   the angle rate now general, page 9.2.5.4.46 (sinh(z)/z rises) is wholly free of choice, and so are page 9.2.5.4.45's
   quarter circle walked by fractions, the reciprocal rule, the sine-power areas Iₘ, I₁ = 1, the reduction

@@ -174,8 +174,15 @@ def colSide (R : Rat) (hR : 0 ≤ R) (s : Rat) : RisingFalling 0 R where
   rises _ _ _ _ hxy := fun _ => hxy
   falls x _ hx _ hxy := exp_neg_antitone (row_nonneg x s) (col_q_mono hx.1 hxy s)
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
 /-- The column's rule: (1 − e^(−x²(1 + s²)))/(2(1 + s²)). -/
-def colRule (s x : Rat) : Bracket Rat := scale (2 * (1 + s * s))⁻¹ (sub (ofRat (1 : Rat)) (exp (-(x * x + (x * s) * (x * s)))))
+def colRule (s x : α) : Bracket α := scale (2 * (1 + s * s))⁻¹ (sub (ofRat (1 : α)) (exp (-(x * x + (x * s) * (x * s)))))
+
+end Generic
 
 section Generic
 open Lean.Grind
@@ -463,9 +470,16 @@ end Wedge
 
 /-! ## The angle heights 1/(1 + s²) and their area -/
 
-theorem angleRate_anti {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) : angleRate y ≤ angleRate x := by
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
+theorem angleRate_anti {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) : angleRate y ≤ angleRate x := by
   unfold angleRate
   exact ToInfinity.inv_le_inv_of_le (by have := Moves.Missing.sq_nonneg x; constructive_linarith) (by have := sq_le_sq_of hx hxy; constructive_linarith)
+
+end Generic
 
 theorem angleRate_nonneg (s : Rat) : 0 ≤ angleRate s := OrderedFieldFacts.le_of_lt (GregoryAngle.inv_one_add_sq s).1
 
@@ -534,9 +548,16 @@ theorem angle_box_area (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) :
 
 /-! ## Step 4: A(R)² between (1 − e^(−R²))·π/4 and π/4 -/
 
-theorem exp_neg_le_one {x : Rat} (hx : 0 ≤ x) : exp (-x) ≤ ofRat (1 : Rat) := by
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
+theorem exp_neg_le_one {x : α} (hx : 0 ≤ x) : exp (-x) ≤ ofRat (1 : α) := by
   refine le_trans (exp_neg_antitone OrderedFieldFacts.le_refl hx) ?_
-  rw [show (-0 : Rat) = 0 by decide +kernel]; exact exp_zero_equal_one.1
+  rw [show (-0 : α) = 0 by constructive_ring]; exact exp_zero_equal_one.1
+
+end Generic
 
 section Generic
 open Lean.Grind
@@ -548,21 +569,36 @@ theorem one_sub_le_one {E : Bracket α} (h : ofRat (0 : α) ≤ E) : sub (ofRat 
 
 end Generic
 
-theorem col_factor (s : Rat) : (2 * (1 + s * s))⁻¹ = 1 / 2 * angleRate s := by
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
+theorem col_factor (s : α) : (2 * (1 + s * s))⁻¹ = 1 / 2 * angleRate s := by
   unfold angleRate
   have hc := col_c_pos s
-  have h1 := mul_inv_one (show (0 : Rat) < 2 * (1 + s * s) by constructive_linarith)
+  have h1 := mul_inv_one (show (0 : α) < 2 * (1 + s * s) by constructive_linarith)
   have h2 := mul_inv_one hc
   have k1 : (2 * (1 + s * s))⁻¹ * ((1 + s * s) * (1 + s * s)⁻¹) = (2 * (1 + s * s))⁻¹ * 1 := by rw [h2]
   have k2 : 2 * (1 + s * s) * (2 * (1 + s * s))⁻¹ * (1 + s * s)⁻¹ = 1 * (1 + s * s)⁻¹ := by rw [h1]
   constructive_linarith
 
+end Generic
+
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
+/-- The lower constant: (1 − e^(−R²))/2. -/
+def lowConst (R : α) : Bracket α := scale (1 / 2) (sub (ofRat (1 : α)) (exp (-(R * R))))
+
+end Generic
+
 section Bounds
 
 variable (R : Rat) (hR : 0 ≤ R)
 
-/-- The lower constant: (1 − e^(−R²))/2. -/
-def lowConst : Bracket Rat := scale (1 / 2) (sub (ofRat (1 : Rat)) (exp (-(R * R))))
 
 theorem lowConst_nonneg : ofRat (0 : Rat) ≤ lowConst R :=
   zero_le_scale (by decide +kernel) (zero_le_sub_of_le (exp_neg_le_one (Moves.Missing.sq_nonneg R)))
@@ -605,8 +641,15 @@ theorem wedge_col_ge (s : Rat) (hs : 0 ≤ s ∧ s ≤ 1) :
   exact le_trans e.1 (le_trans (scale_le_scale_of_nonneg hk0 (sub_le_sub_left Es))
     (le_trans (col_area_equal_rule R hR s).2 (one_mul_equal _).2))
 
-theorem scale_two_half (X : Bracket Rat) : scale 2 (scale (1 / 2) X) ≈ X :=
-  equal_trans (GammaStep.scale_scale _ _ _) (by rw [show (2 : Rat) * (1 / 2) = 1 by decide +kernel]; exact scale_one_equal X)
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
+theorem scale_two_half (X : Bracket α) : scale 2 (scale (1 / 2) X) ≈ X :=
+  equal_trans (GammaStep.scale_scale _ _ _) (by rw [show (2 : α) * (1 / 2) = 1 by constructive_linarith]; exact scale_one_equal X)
+
+end Generic
 
 /-- **Step 4 of Γ(1/2)² = π**: the square of the bell area to R sits between (1 − e^(−R²))·π/4 and π/4. Rows of
     the wedge 0 ≤ y ≤ x ≤ R give A(R)²/2; columns along each slope s give (1 − e^(−R²(1 + s²)))/(2(1 + s²)), which

@@ -259,10 +259,17 @@ theorem sq_le_sq_of {u v : α} (hu : 0 ≤ u) (h : u ≤ v) : u * u ≤ v * v :=
 
 end Generic
 
-theorem bell_nonneg (t : Rat) : ofRat (0 : Rat) ≤ exp (-(t * t)) := (exp_neg_between_zero_and_two_over _ (Moves.Missing.sq_nonneg t)).1
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 
-theorem bell_falls {u v : Rat} (hu : 0 ≤ u) (h : u ≤ v) : exp (-(v * v)) ≤ exp (-(u * u)) :=
+theorem bell_nonneg (t : α) : ofRat (0 : α) ≤ exp (-(t * t)) := (exp_neg_between_zero_and_two_over _ (Moves.Missing.sq_nonneg t)).1
+
+theorem bell_falls {u v : α} (hu : 0 ≤ u) (h : u ≤ v) : exp (-(v * v)) ≤ exp (-(u * u)) :=
   exp_neg_antitone (Moves.Missing.sq_nonneg u) (sq_le_sq_of hu h)
+
+end Generic
 
 /-- **The bell on [A, X]**, A ≥ 0: height 1 times the falling e^(−t²). -/
 def bellOn (A X : Rat) (hA : 0 ≤ A) (hAX : A ≤ X) : RisingFalling A X where
@@ -416,11 +423,16 @@ def rowSide (x : Rat) (hx : 0 ≤ x) : RisingFalling 0 1 where
   falls s t hs _ hst := exp_neg_antitone (row_nonneg x s)
     (by have := sq_le_sq_of (OrderedFieldFacts.mul_nonneg hx hs.1) (OrderedFieldFacts.mul_le_mul_of_nonneg_left hst hx); constructive_linarith)
 
-theorem exp_split (p q : Rat) : exp (-(p + q)) ≈ mul (exp (-p)) (exp (-q)) := by
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
+theorem exp_split (p q : α) : exp (-(p + q)) ≈ mul (exp (-p)) (exp (-q)) := by
   rw [show -(p + q) = -p + -q by constructive_linarith]; exact BracketConstructiveReals.BracketConstructiveReal.exact (exp_add_equal_mul _ _)
 
 /-- The row's strip identity: (t − s)·x·e^(−(x² + w)) = e^(−x²)·((x t − x s)·e^(−w)). -/
-theorem row_strip (x s t w : Rat) (hst : s ≤ t) :
+theorem row_strip (x s t w : α) (hst : s ≤ t) :
     scale (t - s) (mul (ofRat x) (exp (-(x * x + w)))) ≈
       mul (exp (-(x * x))) (scale (x * t - x * s) (exp (-w))) := by
   refine equal_trans (scale_congr_of_nonneg (by constructive_linarith) (mul_congr (equal_refl _) (exp_split _ _))) ?_
@@ -430,6 +442,8 @@ theorem row_strip (x s t w : Rat) (hst : s ≤ t) :
       rw [show (t - s) * (x * ((exp (-(x * x))).lo n * (exp (-w)).lo n)) =
         (exp (-(x * x))).lo n * ((x * t - x * s) * (exp (-w)).lo n) by constructive_linarith]
       exact mul_holds (holds_lo _ n) (scale_holds _ (holds_lo _ n))⟩
+
+end Generic
 
 /-- **Each row**: the area under x·e^(−x²(1 + s²)) for s from 0 to 1 is e^(−x²)·A(x). The substitution y = x·s,
     done by the rise of A along the ray. -/

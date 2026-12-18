@@ -187,10 +187,26 @@ section Surface
 
 variable (A B : Bracket Rat) (hA : ofRat (0 : Rat) ≤ A) (hB : ofRat (0 : Rat) ≤ B)
 
-/-- The falling part e^(−t)·e^(−tw)/(tw). -/
-def swapFalling (t w : Rat) : Bracket Rat := mul (ofRat (t * w)⁻¹) (mul (exp (-t)) (exp (-(t * w))))
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 
-theorem exp_neg_nonneg {t : Rat} (ht : 0 ≤ t) : ofRat (0 : Rat) ≤ exp (-t) := (exp_neg_between_zero_and_two_over t ht).1
+/-- The falling part e^(−t)·e^(−tw)/(tw). -/
+def swapFalling (t w : α) : Bracket α := mul (ofRat (t * w)⁻¹) (mul (exp (-t)) (exp (-(t * w))))
+
+end Generic
+
+
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
+theorem exp_neg_nonneg {t : α} (ht : 0 ≤ t) : ofRat (0 : α) ≤ exp (-t) := (exp_neg_between_zero_and_two_over t ht).1
+
+end Generic
+
 
 theorem swapFalling_nonneg {t w : Rat} (ht : 0 < t) (hw : 0 < w) : ofRat (0 : Rat) ≤ swapFalling t w :=
   zero_le_mul (zero_le_ofRat (yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.mul_pos ht hw))))
