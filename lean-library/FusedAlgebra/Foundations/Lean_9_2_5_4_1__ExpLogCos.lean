@@ -289,46 +289,46 @@ end Generic
 
 /-! Cached values (docs/CACHED-VALUES.md): computed once here, by the kernel, and cited by name after. -/
 /-- Cached: exp 1's lower cut at step 8 (the series to 12 terms) is 13563139/4989600 = 2.71828182…. -/
-theorem cached_exp_one_lower_cut_at_step_8 : expSum (1 : Rat) (8 + expStart (1 : Rat)) = 13563139 / 4989600 := by decide +kernel
+theorem cached_exp_one_lower_cut_at_step_8 : expSum (1 : Fraction) (8 + expStart (1 : Fraction)) = 13563139 / 4989600 := by decide +kernel
 /-- Cached: exp 1's upper cut at step 8 (lower cut plus twice the next term) is 651030673/239500800 = 2.71828183…. -/
 theorem cached_exp_one_upper_cut_at_step_8 :
-    expSum (1 : Rat) (8 + expStart (1 : Rat)) + 2 * expTerm (1 : Rat) (8 + expStart (1 : Rat)) = 651030673 / 239500800 := by decide +kernel
+    expSum (1 : Fraction) (8 + expStart (1 : Fraction)) + 2 * expTerm (1 : Fraction) (8 + expStart (1 : Fraction)) = 651030673 / 239500800 := by decide +kernel
 
 /-- e to six places from the series: 2.718281 ≤ exp 1 ≤ 2.718282. -/
-theorem exp_one_six_places : ofRat (2718281 / 1000000 : Rat) ≤ exp (1 : Rat) ∧ exp (1 : Rat) ≤ ofRat (2718282 / 1000000 : Rat) := by
-  have he : exp (1 : Rat) = expOfNonneg (1 : Rat) (by decide) := by simp only [exp]; rfl
+theorem exp_one_six_places : ofRat (2718281 / 1000000 : Fraction) ≤ exp (1 : Fraction) ∧ exp (1 : Fraction) ≤ ofRat (2718282 / 1000000 : Fraction) := by
+  have he : exp (1 : Fraction) = expOfNonneg (1 : Fraction) (by decide) := by simp only [exp]; rfl
   rw [he]
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
-    have hs : (2718281 / 1000000 : Rat) ≤ expSum (1 : Rat) (8 + expStart (1 : Rat)) := by
+    have hs : (2718281 / 1000000 : Fraction) ≤ expSum (1 : Fraction) (8 + expStart (1 : Fraction)) := by
       rw [cached_exp_one_lower_cut_at_step_8]; decide +kernel
-    exact Rat.le_trans hs ((expOfNonneg (1 : Rat) (by decide)).lo_le_hi_any 8 m)
+    exact OrderedFieldFacts.le_trans hs ((expOfNonneg (1 : Fraction) (by decide)).lo_le_hi_any 8 m)
   · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
-    have hu : expSum (1 : Rat) (8 + expStart (1 : Rat)) + 2 * expTerm (1 : Rat) (8 + expStart (1 : Rat)) ≤ (2718282 / 1000000 : Rat) := by
+    have hu : expSum (1 : Fraction) (8 + expStart (1 : Fraction)) + 2 * expTerm (1 : Fraction) (8 + expStart (1 : Fraction)) ≤ (2718282 / 1000000 : Fraction) := by
       rw [cached_exp_one_upper_cut_at_step_8]; decide +kernel
-    exact Rat.le_trans ((expOfNonneg (1 : Rat) (by decide)).lo_le_hi_any m 8) hu
+    exact OrderedFieldFacts.le_trans ((expOfNonneg (1 : Fraction) (by decide)).lo_le_hi_any m 8) hu
 
 /-- 1/e to four places from the alternating series: 0.3678 ≤ exp (−1) ≤ 0.3679. -/
-theorem exp_neg_one_four_places : ofRat (3678 / 10000 : Rat) ≤ exp (-1 : Rat) ∧ exp (-1 : Rat) ≤ ofRat (3679 / 10000 : Rat) := by
-  have he : exp (-1 : Rat) = expOfNonpos (1 : Rat) (by decide) := by simp only [exp]; rfl
+theorem exp_neg_one_four_places : ofRat (3678 / 10000 : Fraction) ≤ exp (-1 : Fraction) ∧ exp (-1 : Fraction) ≤ ofRat (3679 / 10000 : Fraction) := by
+  have he : exp (-1 : Fraction) = expOfNonpos (1 : Fraction) (by decide) := by simp only [exp]; rfl
   rw [he]
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
-    have hs : (3678 / 10000 : Rat) ≤ altSum (expTerm (1 : Rat)) (2 * expStart (1 : Rat) + 2 * 2) := by decide +kernel
-    have := (expOfNonpos (1 : Rat) (by decide)).lo_le_hi_any 2 m
+    have hs : (3678 / 10000 : Fraction) ≤ altSum (expTerm (1 : Fraction)) (2 * expStart (1 : Fraction) + 2 * 2) := by decide +kernel
+    have := (expOfNonpos (1 : Fraction) (by decide)).lo_le_hi_any 2 m
     simp only [expOfNonpos] at this ⊢
     rw [ofAlternatingFrom_lo] at this
-    exact Rat.le_trans hs this
+    exact OrderedFieldFacts.le_trans hs this
   · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
-    have hu : altSum (expTerm (1 : Rat)) (2 * expStart (1 : Rat) + (2 * 2 + 1)) ≤ (3679 / 10000 : Rat) := by decide +kernel
-    have := (expOfNonpos (1 : Rat) (by decide)).lo_le_hi_any m 2
+    have hu : altSum (expTerm (1 : Fraction)) (2 * expStart (1 : Fraction) + (2 * 2 + 1)) ≤ (3679 / 10000 : Fraction) := by decide +kernel
+    have := (expOfNonpos (1 : Fraction) (by decide)).lo_le_hi_any m 2
     simp only [expOfNonpos] at this ⊢
     rw [ofAlternatingFrom_hi] at this
-    exact Rat.le_trans this hu
+    exact OrderedFieldFacts.le_trans this hu
 
 /-! ## log(1 + x) -/
 
@@ -430,22 +430,22 @@ theorem sub_half_sq_le_log_one_add (x : α) (h0 : 0 ≤ x) (h1 : x ≤ 1) :
 end Generic
 
 
-theorem half_nonneg : (0 : Rat) ≤ 1 / 2 := by decide +kernel
-theorem half_le_one : (1 / 2 : Rat) ≤ 1 := by decide +kernel
+theorem half_nonneg : (0 : Fraction) ≤ 1 / 2 := by decide +kernel
+theorem half_le_one : (1 / 2 : Fraction) ≤ 1 := by decide +kernel
 
 /-- log 1.5 to four places: 0.4054 ≤ log(1 + 1/2) ≤ 0.4055. -/
 theorem log_three_halves_four_places :
-    ofRat (4054 / 10000 : Rat) ≤ logOnePlus (1 / 2 : Rat) half_nonneg half_le_one ∧
-      logOnePlus (1 / 2 : Rat) half_nonneg half_le_one ≤ ofRat (4055 / 10000 : Rat) := by
+    ofRat (4054 / 10000 : Fraction) ≤ logOnePlus (1 / 2 : Fraction) half_nonneg half_le_one ∧
+      logOnePlus (1 / 2 : Fraction) half_nonneg half_le_one ≤ ofRat (4055 / 10000 : Fraction) := by
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
-    have hs : (4054 / 10000 : Rat) ≤ altSum (logTerm (1 / 2 : Rat)) (2 * 5) := by decide +kernel
-    exact Rat.le_trans hs ((logOnePlus (1 / 2 : Rat) half_nonneg half_le_one).lo_le_hi_any 5 m)
+    have hs : (4054 / 10000 : Fraction) ≤ altSum (logTerm (1 / 2 : Fraction)) (2 * 5) := by decide +kernel
+    exact OrderedFieldFacts.le_trans hs ((logOnePlus (1 / 2 : Fraction) half_nonneg half_le_one).lo_le_hi_any 5 m)
   · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
-    have hu : altSum (logTerm (1 / 2 : Rat)) (2 * 5 + 1) ≤ (4055 / 10000 : Rat) := by decide +kernel
-    exact Rat.le_trans ((logOnePlus (1 / 2 : Rat) half_nonneg half_le_one).lo_le_hi_any m 5) hu
+    have hu : altSum (logTerm (1 / 2 : Fraction)) (2 * 5 + 1) ≤ (4055 / 10000 : Fraction) := by decide +kernel
+    exact OrderedFieldFacts.le_trans ((logOnePlus (1 / 2 : Fraction) half_nonneg half_le_one).lo_le_hi_any m 5) hu
 
 /-! ## cos -/
 
@@ -575,36 +575,36 @@ end Generic
 
 
 /-- cos 1 to four places: 0.5403 ≤ cos 1 ≤ 0.5404. -/
-theorem cos_one_four_places : ofRat (5403 / 10000 : Rat) ≤ cos (1 : Rat) ∧ cos (1 : Rat) ≤ ofRat (5404 / 10000 : Rat) := by
+theorem cos_one_four_places : ofRat (5403 / 10000 : Fraction) ≤ cos (1 : Fraction) ∧ cos (1 : Fraction) ≤ ofRat (5404 / 10000 : Fraction) := by
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
-    have hs : (5403 / 10000 : Rat) ≤ altSum (cosTerm (1 : Rat)) (2 * cosStart (1 : Rat) + 2 * 3) := by decide +kernel
-    have := (cos (1 : Rat)).lo_le_hi_any 3 m
+    have hs : (5403 / 10000 : Fraction) ≤ altSum (cosTerm (1 : Fraction)) (2 * cosStart (1 : Fraction) + 2 * 3) := by decide +kernel
+    have := (cos (1 : Fraction)).lo_le_hi_any 3 m
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_lo] at this
-    exact Rat.le_trans hs this
+    exact OrderedFieldFacts.le_trans hs this
   · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
-    have hu : altSum (cosTerm (1 : Rat)) (2 * cosStart (1 : Rat) + (2 * 3 + 1)) ≤ (5404 / 10000 : Rat) := by decide +kernel
-    have := (cos (1 : Rat)).lo_le_hi_any m 3
+    have hu : altSum (cosTerm (1 : Fraction)) (2 * cosStart (1 : Fraction) + (2 * 3 + 1)) ≤ (5404 / 10000 : Fraction) := by decide +kernel
+    have := (cos (1 : Fraction)).lo_le_hi_any m 3
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_hi] at this
-    exact Rat.le_trans this hu
+    exact OrderedFieldFacts.le_trans this hu
 
 /-- Past t² = 2 too: cos 3 to four places, −0.9900 ≤ cos 3 ≤ −0.9899 (cos 3 = −0.98999…). -/
-theorem cos_three_four_places : ofRat (-9900 / 10000 : Rat) ≤ cos (3 : Rat) ∧ cos (3 : Rat) ≤ ofRat (-9899 / 10000 : Rat) := by
+theorem cos_three_four_places : ofRat (-9900 / 10000 : Fraction) ≤ cos (3 : Fraction) ∧ cos (3 : Fraction) ≤ ofRat (-9899 / 10000 : Fraction) := by
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
-    have hs : (-9900 / 10000 : Rat) ≤ altSum (cosTerm (3 : Rat)) (2 * cosStart (3 : Rat) + 2 * 3) := by decide +kernel
-    have := (cos (3 : Rat)).lo_le_hi_any 3 m
+    have hs : (-9900 / 10000 : Fraction) ≤ altSum (cosTerm (3 : Fraction)) (2 * cosStart (3 : Fraction) + 2 * 3) := by decide +kernel
+    have := (cos (3 : Fraction)).lo_le_hi_any 3 m
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_lo] at this
-    exact Rat.le_trans hs this
+    exact OrderedFieldFacts.le_trans hs this
   · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
-    have hu : altSum (cosTerm (3 : Rat)) (2 * cosStart (3 : Rat) + (2 * 3 + 1)) ≤ (-9899 / 10000 : Rat) := by decide +kernel
-    have := (cos (3 : Rat)).lo_le_hi_any m 3
+    have hu : altSum (cosTerm (3 : Fraction)) (2 * cosStart (3 : Fraction) + (2 * 3 + 1)) ≤ (-9899 / 10000 : Fraction) := by decide +kernel
+    have := (cos (3 : Fraction)).lo_le_hi_any m 3
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_hi] at this
-    exact Rat.le_trans this hu
+    exact OrderedFieldFacts.le_trans this hu
 
 
 end Moves.Limits

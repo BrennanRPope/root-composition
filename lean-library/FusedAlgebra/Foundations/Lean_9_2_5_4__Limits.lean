@@ -30,6 +30,7 @@
 -/
 import FusedAlgebra.Topics.Lean_0_3_1__E
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
 namespace Moves.Limits
 
@@ -278,16 +279,17 @@ theorem stair_le_e [OrderedFieldFacts.Archimedean α] (n : Nat) (hn : 1 ≤ n) :
 
 end GenericE
 
-/-- e to seven places: 2.7182818 ≤ e ≤ 2.7182819, each by one move and one kernel check of a cut. -/
-theorem e_seven_places : ofRat (27182818 / 10000000 : Rat) ≤ e ∧ (e : Bracket Rat) ≤ ofRat (27182819 / 10000000) := by
+/-- e to seven places: 2.7182818 ≤ e ≤ 2.7182819, each by one move and one kernel check of a cut, on the fractions of
+    page 9.2.5.7 (whole-number pairs, free of choice). -/
+theorem e_seven_places : ofRat (27182818 / 10000000 : Fraction) ≤ e ∧ (e : Bracket Fraction) ≤ ofRat (27182819 / 10000000) := by
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
-    have hs : (27182818 / 10000000 : Rat) ≤ s 10 := by rw [CircleOp.E.cached_e_lower_cut_s_at_10]; decide +kernel
-    exact Rat.le_trans hs (e.lo_le_hi_any 9 m)
+    have hs : (27182818 / 10000000 : Fraction) ≤ s 10 := by decide +kernel
+    exact OrderedFieldFacts.le_trans hs (e.lo_le_hi_any 9 m)
   · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
-    have hu : u 10 ≤ (27182819 / 10000000 : Rat) := by rw [CircleOp.E.cached_e_upper_cut_u_at_10]; decide +kernel
-    exact Rat.le_trans (e.lo_le_hi_any m 9) hu
+    have hu : u 10 ≤ (27182819 / 10000000 : Fraction) := by decide +kernel
+    exact OrderedFieldFacts.le_trans (e.lo_le_hi_any m 9) hu
 
 end Moves.Limits

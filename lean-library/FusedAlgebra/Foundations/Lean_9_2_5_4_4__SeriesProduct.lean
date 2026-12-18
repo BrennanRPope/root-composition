@@ -402,51 +402,46 @@ theorem expSum_holds_in_exp (x : α) (m : Nat) : ∃ N0, ∀ N, N0 ≤ N → (ex
 /-! The move *yield equal by close points at every step* lives in the Equality file (Bracket namespace), with
   *yield equal by shared point at every step* as its gap-zero setting (Dec 13, 2026 move review). -/
 
-end Generic
-
 /-! ## The series product -/
 
 /-- **exp (a + b) = exp a · exp b** (the series product): at every step, exp (a + b)'s partial sum and the product of
-    exp a's and exp b's partial sums lie in the cuts, and they differ only by the corner, which shrinks. -/
-theorem exp_add_equal_mul (a b : Rat) : (exp (a + b) : BracketComputableReal Rat) = exp a * exp b := by
+    exp a's and exp b's partial sums lie in the cuts, and they differ only by the corner, which shrinks. In any
+    Archimedean ordered field (our fractions of page 9.2.5.7 included). -/
+theorem exp_add_equal_mul (a b : α) : (exp (a + b) : BracketComputableReal α) = exp a * exp b := by
   apply BracketComputableReal.sound
   apply yield_equal_by_close_points_at_every_step
   intro n ε hε
-  have hc : 0 ≤ size a + size b := Rat.add_nonneg (size_nonneg a) (size_nonneg b)
-  let S := expStart (size a + size b)
+  have hc : 0 ≤ size a + size b := OrderedFieldFacts.add_nonneg (size_nonneg a) (size_nonneg b)
+  obtain ⟨S, hS⟩ : ∃ S, S = expStart (size a + size b) := ⟨_, rfl⟩
   obtain ⟨j, hj⟩ := halving_to_zero (fun j => expTerm (size a + size b) (j + S))
     (fun j => by
-      have := expTerm_half hc (show S ≤ j + S by constructive_linarith)
+      have := expTerm_half hc (show expStart (size a + size b) ≤ j + S by rw [← hS]; exact Nat.le_add_left S j)
       rw [show j + 1 + S = (j + S) + 1 by constructive_linarith]; exact this)
-    (ε / 2) (by grind)
+    (ε / 2) (by constructive_linarith)
   obtain ⟨N1, h1⟩ := expSum_holds_in_exp (a + b) n
   obtain ⟨N2, h2⟩ := expSum_holds_in_exp a n
   obtain ⟨N3, h3⟩ := expSum_holds_in_exp b n
   -- one step M past every threshold, then the terms keep shrinking from j + S on
-  let M := N1 + N2 + N3 + (j + S)
+  obtain ⟨M, hM⟩ : ∃ M, M = N1 + N2 + N3 + (j + S) := ⟨_, rfl⟩
   have hdec : expTerm (size a + size b) M ≤ expTerm (size a + size b) (j + S) := by
     have : ∀ d, expTerm (size a + size b) (j + S + d) ≤ expTerm (size a + size b) (j + S) := by
       intro d; induction d with
-      | zero => exact Rat.le_refl
+      | zero => exact OrderedFieldFacts.le_refl
       | succ d ih =>
-        have := expTerm_half hc (show S ≤ j + S + d by constructive_linarith)
+        have := expTerm_half hc (show expStart (size a + size b) ≤ j + S + d by
+          rw [← hS]; exact Nat.le_trans (Nat.le_add_left S j) (Nat.le_add_right _ d))
         have := expTerm_nonneg hc (j + S + d + 1)
-        rw [show j + S + (d + 1) = (j + S + d) + 1 by constructive_linarith]; grind
-    have := this (N1 + N2 + N3); rw [show j + S + (N1 + N2 + N3) = M by omega] at this; exact this
-  have hg := product_gap_le a b (show S ≤ M by omega)
-  refine ⟨expSum (a + b) M, expSum a M * expSum b M, h1 M (by omega),
-    mul_holds (h2 M (by omega)) (h3 M (by omega)), ?_, ?_⟩ <;> grind
+        rw [show j + S + (d + 1) = (j + S + d) + 1 by constructive_linarith]; constructive_linarith
+    have := this (N1 + N2 + N3); rw [show j + S + (N1 + N2 + N3) = M by rw [hM]; constructive_linarith] at this; exact this
+  have hg := product_gap_le a b (show expStart (size a + size b) ≤ M by rw [← hS, hM]; constructive_linarith)
+  refine ⟨expSum (a + b) M, expSum a M * expSum b M, h1 M (by rw [hM]; constructive_linarith),
+    mul_holds (h2 M (by rw [hM]; constructive_linarith)) (h3 M (by rw [hM]; constructive_linarith)), ?_, ?_⟩ <;>
+    constructive_linarith
 
 /-- **exp x · exp (−x) = 1**: the series product with b = −a, and exp 0 = 1. -/
-theorem exp_mul_exp_neg_equal_one (x : Rat) : (exp x : BracketComputableReal Rat) * exp (-x) = 1 := by
-  rw [← exp_add_equal_mul, show x + -x = 0 by grind]
+theorem exp_mul_exp_neg_equal_one (x : α) : (exp x : BracketComputableReal α) * exp (-x) = 1 := by
+  rw [← exp_add_equal_mul, show x + -x = 0 by constructive_ring]
   exact BracketComputableReal.sound exp_zero_equal_one
-
-section Generic
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.Archimedean α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 /-! ## Products of things inside a window
 

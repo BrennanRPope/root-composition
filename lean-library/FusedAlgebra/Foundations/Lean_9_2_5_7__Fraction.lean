@@ -15,8 +15,10 @@
 
   **What is here.** `Fraction` with addition, multiplication, negation, subtraction, the inverse (0 has inverse 0, as
   in core Lean), division, order (≤ and <, both decidable), the commutative ring laws (as a `Lean.Grind.CommRing`, so
-  `constructive_ring` works on it) and the order laws the number pages lean on most. Brackets of fractions move onto it
-  in later pieces, so the computable reals (page 9.2.5.4.53) stop depending on core `Rat`.
+  `constructive_ring` works on it), the order laws the number pages lean on most, and a whole number at or above each
+  fraction (`ceilNat`, the top divided by the bottom and rounded up), which makes the fractions Archimedean. The worked
+  values of the limit pages (e, exp, log, cos, sin, the areas under x and x²) are stated on these fractions; brackets
+  of fractions move onto it in later pieces, so the computable reals (page 9.2.5.4.53) stop depending on core `Rat`.
 
   Known math: the field of fractions of the integers built as pairs modulo cross-multiplication (the standard
   construction of ℚ; Bishop works with fractions the same way). New here: only that the whole layer is checked free of
@@ -501,6 +503,67 @@ instance : Lean.Grind.OrderedRing Fraction where
   zero_lt_one := by decide
   mul_lt_mul_of_pos_left := mul_lt_mul_of_pos_left
   mul_lt_mul_of_pos_right := mul_lt_mul_of_pos_right
+
+end Fraction
+
+namespace FractionPair
+
+/-! ## A whole number at or above every fraction (the Archimedean property) -/
+
+/-- The ceiling of a pair as a whole number: the least j with num ≤ j · den (0 when num ≤ 0). With den = d + 1 and
+    num = n ≥ 0 it is (n + d)/(d + 1), whole-number division rounding down. -/
+def ceilPair (p : FractionPair) : Nat :=
+  match p.num with
+  | .ofNat n => (n + (p.den.toNat - 1)) / p.den.toNat
+  | .negSucc _ => 0
+
+/-- Whole-number ceiling, read off: (n + d)/(d + 1) ≤ j exactly when n ≤ j · (d + 1). -/
+theorem nat_ceil_le_iff (n d j : Nat) : (n + d) / (d + 1) ≤ j ↔ n ≤ j * (d + 1) := by
+  have key : (n + d) / (d + 1) < j + 1 ↔ n + d < (j + 1) * (d + 1) := Nat.div_lt_iff_lt_mul (Nat.succ_pos d)
+  rw [Nat.succ_mul, ← Nat.add_assoc] at key
+  exact ⟨fun h => Nat.le_of_add_le_add_right (Nat.le_of_lt_succ (key.1 (Nat.lt_succ_of_le h))),
+    fun h => Nat.le_of_lt_succ (key.2 (Nat.lt_succ_of_le (Nat.add_le_add_right h d)))⟩
+
+/-- The ceiling of a pair is at most j exactly when the pair is at most j: num ≤ j · den. -/
+theorem ceilPair_le_iff (p : FractionPair) (j : Nat) : ceilPair p ≤ j ↔ p.num ≤ (j : Int) * p.den := by
+  have hD : ((p.den.toNat : Nat) : Int) = p.den := Int.toNat_of_nonneg (Int.le_of_lt p.den_pos)
+  have hjd : 0 ≤ (j : Int) * p.den := Int.mul_nonneg (Int.ofNat_zero_le j) (Int.le_of_lt p.den_pos)
+  unfold ceilPair
+  generalize hn : p.num = m
+  cases m with
+  | ofNat n =>
+    obtain ⟨d, hd⟩ : ∃ d, p.den.toNat = d + 1 := match h : p.den.toNat with
+      | 0 => absurd (show p.den ≤ 0 by rw [← hD, h]; exact Int.le_refl 0) (Int.not_le.2 p.den_pos)
+      | d + 1 => ⟨d, rfl⟩
+    show (n + (p.den.toNat - 1)) / p.den.toNat ≤ j ↔ ((n : Nat) : Int) ≤ (j : Int) * p.den
+    rw [hd, Nat.add_sub_cancel, nat_ceil_le_iff, ← hD, hd, ← Int.natCast_mul]
+    exact Int.ofNat_le.symm
+  | negSucc n =>
+    exact ⟨fun _ => Int.le_trans (Int.le_of_lt (Int.negSucc_lt_zero n)) hjd, fun _ => Nat.zero_le j⟩
+
+/-- Pairs that name the same fraction have the same ceiling. -/
+theorem ceilPair_same {p q : FractionPair} (h : Same p q) : ceilPair p = ceilPair q := by
+  have iff : ∀ j : Nat, ceilPair p ≤ j ↔ ceilPair q ≤ j := fun j => by
+    rw [ceilPair_le_iff, ceilPair_le_iff, ← le_mul_pos_iff (k := q.den) q.den_pos,
+      ← le_mul_pos_iff (a := q.num) (k := p.den) p.den_pos]
+    unfold Same at h
+    rw [h, show (j : Int) * p.den * q.den = (j : Int) * q.den * p.den by constructive_ring]
+  exact Nat.le_antisymm ((iff _).2 (Nat.le_refl _)) ((iff _).1 (Nat.le_refl _))
+
+end FractionPair
+
+namespace Fraction
+
+/-- The ceiling of a fraction as a whole number (0 for fractions at or below 0). -/
+def ceilNat (x : Fraction) : Nat := Quotient.liftOn x FractionPair.ceilPair fun _ _ h => FractionPair.ceilPair_same h
+
+/-- **Archimedean** for our fractions: the whole number at or above x is its ceiling, read off the pair by
+    whole-number division (no choice, no lowest terms). -/
+instance : OrderedFieldFacts.Archimedean Fraction where
+  wholeAbove := ceilNat
+  le_wholeAbove x := Fraction.ind (motive := fun x => x ≤ ((ceilNat x : Nat) : Fraction)) (fun p => by
+    show p.num * 1 ≤ ((FractionPair.ceilPair p : Nat) : Int) * p.den
+    rw [Int.mul_one]; exact (FractionPair.ceilPair_le_iff p _).1 (Nat.le_refl _)) x
 
 /-! ## The linear-arithmetic prover at work on fractions (section 7 of page 9.2.5's prover) -/
 

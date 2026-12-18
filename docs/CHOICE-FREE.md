@@ -251,8 +251,18 @@ their checked versions are in the library.
   factor (`grind` → `constructive_ring`) and n! are free. Still listed there: `yield_zero_crossing_witness`, stated on
   core `Rat`, which waits for the fractions. The necklaces proof and `little_fermat` prove the same fact (rows P0455 and
   P0646); the necklaces page was asked for by name ("Do the necklaces"), so neither is deleted without Brennan's word.
-- **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
-  facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
+- **The worked values onto our fractions** (Dec 18, 2026; 6325 → 6303). The choice-free fractions (page 9.2.5.7) got
+  a ceiling, `ceilNat` (the top divided by the bottom, rounded up), so they are Archimedean and every generic limit fact
+  applies to them. The worked values of the limit pages are now stated on them and checked by `decide +kernel`: e to
+  seven places, exp(1) and exp(−1), log(3/2), cos 1, cos 3, sin 1, e² and exp(x)·exp(−x) near 1, and the areas 1/2
+  under x and 1/3 under x² (page 9.2.5.4.14, whose division steps now go through `x · x⁻¹ = 1` in place of `grind`).
+  Refactors taken on the way, as the refactor rule asks: exp(a+b) = exp(a)·exp(b), exp(x)·exp(−x) = 1 and
+  cos² + sin² = 1 were stated on core `Rat` and are now proved once for any Archimedean ordered field; the slopes of x
+  and x² on [0, 1] likewise, so the move examples still use them on `Rat` until page 9.2.5.4.15 (batch A) moves.
+  Core `Rat` facts kept for now because batch pages use them: `le_ceil_toNat` (pages 11, 33, 35) and the `Rat` cached
+  values of e.
+- **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3) and `yield_zero_crossing_witness` stated on
+  them; the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
 

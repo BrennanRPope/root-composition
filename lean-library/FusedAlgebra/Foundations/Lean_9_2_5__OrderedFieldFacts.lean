@@ -398,7 +398,7 @@ end OrderedFieldFacts
     (page 9.2.5.4: e's bracket narrows because 1/ε is passed by some N; exp's and cos's series start halving from a
     whole number above the argument, page 9.2.5.4.1). Carrying the whole number as data, rather than only saying one
     exists, is the constructive reading (Bishop): a step that needs the number computes it instead of choosing it.
-    Given per type: `Rat` through `Rat.ceil` (page 9.2.5.4), the fractions of page 9.2.5.7 later.
+    Given per type: `Rat` through `Rat.ceil` (page 9.2.5.4), the fractions of page 9.2.5.7 through their ceiling `ceilNat`.
     Standard terms: the Archimedean property of an ordered field (Mathlib `Archimedean`, stated there as
     0 < y → ∃ n, x ≤ n • y, and its lemma `exists_nat_ge`); with the witness as a function it is close to Mathlib's
     `FloorSemiring` (its `ceil`). Name provisional (Dec 18, 2026). -/

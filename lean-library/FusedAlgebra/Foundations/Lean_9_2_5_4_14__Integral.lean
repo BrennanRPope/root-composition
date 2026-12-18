@@ -276,51 +276,72 @@ theorem yield_area_equal_by_antiderivative_of_fraction_curve {f : α → α} {a 
 
 /-! ## First checks -/
 
-end Generic
+/-- x has slope at most 1 on [0, 1], in any ordered field (our fractions of page 9.2.5.7 below). -/
+theorem slope_x_zero_one : SlopeBound (fun x : α => x) 0 1 1 := by
+  intro x y _ hxy _; constructor <;> constructive_linarith
 
-/-- x has slope at most 1 on [0, 1]. -/
-theorem slope_x_zero_one : SlopeBound (fun x : Rat => x) 0 1 1 := by
-  intro x y _ _ _; constructor <;> grind
+/-- x² has slope at most 2 on [0, 1], in any ordered field. -/
+theorem slope_sq_zero_one : SlopeBound (fun x : α => x * x) 0 1 2 := by
+  intro x y hx hxy hy
+  have hd : (0 : α) ≤ y - x := by constructive_linarith
+  have hs : x + y ≤ 2 := by constructive_linarith
+  have m : (y - x) * (x + y) ≤ (y - x) * 2 := yield_product_monotone_in_one_input .weak .second hs hd
+  have p : 0 ≤ (y - x) * (x + y) :=
+    yield_product_keeps_sign_above_zero .weak hd (show (0 : α) ≤ x + y by constructive_linarith)
+  have e : y * y - x * x = (y - x) * (x + y) := by constructive_ring
+  have e2 : (y - x) * 2 = 2 * (y - x) := by constructive_ring
+  show y * y - x * x ≤ 2 * (y - x) ∧ x * x - y * y ≤ 2 * (y - x)
+  constructor <;> constructive_linarith
+
+end Generic
 
 /-- **The area under x from 0 to 1 is 1/2.** -/
 theorem area_under_x_from_zero_to_one :
-    areaUnder (fun x : Rat => x) 0 1 1 (by decide +kernel) (by decide +kernel) slope_x_zero_one ≈ ofRat (1 / 2 : Rat) := by
-  have h := yield_area_equal_by_antiderivative_of_fraction_curve (by decide +kernel) (by decide +kernel) slope_x_zero_one (fun x => x * x / 2)
+    areaUnder (fun x : Fraction => x) 0 1 1 (by decide +kernel) (by decide +kernel) slope_x_zero_one ≈ ofRat (1 / 2 : Fraction) := by
+  have h := yield_area_equal_by_antiderivative_of_fraction_curve (by decide +kernel) (by decide +kernel) (slope_x_zero_one (α := Fraction)) (fun x => x * x / 2)
     (M := 1 / 2) (by decide +kernel) (by
       intro x y _ hxy _
-      have hs := yield_product_keeps_sign_above_zero .weak (show (0 : Rat) ≤ y - x by grind)
-        (show (0 : Rat) ≤ y - x by grind)
-      constructor <;> grind)
+      have hd : (0 : Fraction) ≤ y - x := by constructive_linarith
+      have d : y * y / 2 - x * x / 2 - x * (y - x) - 1 / 2 * (y - x) * (y - x) = (1 - 2 * 2⁻¹) * (x * x - x * y) := by
+        simp only [OrderedFieldFacts.div_def]; constructive_ring
+      rw [OrderedFieldFacts.mul_inv_cancel (2 : Fraction) (by decide +kernel)] at d
+      have z : (1 - 1 : Fraction) * (x * x - x * y) = 0 := by constructive_ring
+      have hA : (0 : Fraction) ≤ 1 / 2 * (y - x) * (y - x) :=
+        yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak (by decide +kernel) hd) hd
+      show y * y / 2 - x * x / 2 - x * (y - x) ≤ 1 / 2 * (y - x) * (y - x) ∧
+        -(1 / 2 * (y - x) * (y - x)) ≤ y * y / 2 - x * x / 2 - x * (y - x)
+      constructor <;> constructive_linarith)
   exact equal_trans h (by
-    have : (fun x : Rat => x * x / 2) 1 - (fun x : Rat => x * x / 2) 0 = 1 / 2 := by decide +kernel
+    have : (fun x : Fraction => x * x / 2) 1 - (fun x : Fraction => x * x / 2) 0 = 1 / 2 := by decide +kernel
     rw [this]; exact equal_refl _)
-
-/-- x² has slope at most 2 on [0, 1]. -/
-theorem slope_sq_zero_one : SlopeBound (fun x : Rat => x * x) 0 1 2 := by
-  intro x y hx hxy hy
-  have hd : (0 : Rat) ≤ y - x := by grind
-  have hs : x + y ≤ 2 := by grind
-  have m := yield_product_monotone_in_one_input .weak .second hs hd
-  have p := yield_product_keeps_sign_above_zero .weak hd (show (0 : Rat) ≤ x + y by grind)
-  simp only [ProductInput.withFactor] at m
-  constructor <;> grind
 
 /-- **The area under x² from 0 to 1 is 1/3.** -/
 theorem area_under_sq_from_zero_to_one :
-    areaUnder (fun x : Rat => x * x) 0 1 2 (by decide +kernel) (by decide +kernel) slope_sq_zero_one ≈ ofRat (1 / 3 : Rat) := by
-  have h := yield_area_equal_by_antiderivative_of_fraction_curve (by decide +kernel) (by decide +kernel) slope_sq_zero_one (fun x => x * x * x / 3)
+    areaUnder (fun x : Fraction => x * x) 0 1 2 (by decide +kernel) (by decide +kernel) slope_sq_zero_one ≈ ofRat (1 / 3 : Fraction) := by
+  have h := yield_area_equal_by_antiderivative_of_fraction_curve (by decide +kernel) (by decide +kernel) (slope_sq_zero_one (α := Fraction)) (fun x => x * x * x / 3)
     (M := 1) (by decide +kernel) (by
       intro x y hx hxy hy
-      have hd : (0 : Rat) ≤ y - x := by grind
-      have hsq := yield_product_keeps_sign_above_zero .weak hd hd
-      have hr : y + 2 * x ≤ 3 := by grind
-      have m := yield_product_monotone_in_one_input .weak .second hr hsq
-      have p := yield_product_keeps_sign_above_zero .weak hsq (show (0 : Rat) ≤ y + 2 * x by grind)
-      simp only [ProductInput.withFactor] at m
-      have e : y * y * y / 3 - x * x * x / 3 - x * x * (y - x) = (y - x) * (y - x) * (y + 2 * x) / 3 := by grind
-      constructor <;> grind)
+      have hd : (0 : Fraction) ≤ y - x := by constructive_linarith
+      have hsq : 0 ≤ (y - x) * (y - x) := yield_product_keeps_sign_above_zero .weak hd hd
+      have hr : y + 2 * x ≤ 3 := by constructive_linarith
+      have m : (y - x) * (y - x) * (y + 2 * x) ≤ (y - x) * (y - x) * 3 :=
+        yield_product_monotone_in_one_input .weak .second hr hsq
+      have p : 0 ≤ (y - x) * (y - x) * (y + 2 * x) :=
+        yield_product_keeps_sign_above_zero .weak hsq (show (0 : Fraction) ≤ y + 2 * x by constructive_linarith)
+      have d : y * y * y / 3 - x * x * x / 3 - x * x * (y - x) - (y - x) * (y - x) * (y + 2 * x) / 3 =
+          (3 * 3⁻¹ - 1) * (x * x * y - x * x * x) := by
+        simp only [OrderedFieldFacts.div_def]; constructive_ring
+      rw [OrderedFieldFacts.mul_inv_cancel (3 : Fraction) (by decide +kernel)] at d
+      have z : (1 - 1 : Fraction) * (x * x * y - x * x * x) = 0 := by constructive_ring
+      have hR : (y - x) * (y - x) * (y + 2 * x) / 3 * 3 = (y - x) * (y - x) * (y + 2 * x) :=
+        OrderedFieldFacts.div_mul_cancel (by decide +kernel)
+      have e1 : 1 * (y - x) * (y - x) = (y - x) * (y - x) := by constructive_ring
+      have e3 : (y - x) * (y - x) * 3 = 3 * ((y - x) * (y - x)) := by constructive_ring
+      show y * y * y / 3 - x * x * x / 3 - x * x * (y - x) ≤ 1 * (y - x) * (y - x) ∧
+        -(1 * (y - x) * (y - x)) ≤ y * y * y / 3 - x * x * x / 3 - x * x * (y - x)
+      constructor <;> constructive_linarith)
   exact equal_trans h (by
-    have : (fun x : Rat => x * x * x / 3) 1 - (fun x : Rat => x * x * x / 3) 0 = 1 / 3 := by decide +kernel
+    have : (fun x : Fraction => x * x * x / 3) 1 - (fun x : Fraction => x * x * x / 3) 0 = 1 / 3 := by decide +kernel
     rw [this]; exact equal_refl _)
 
 end Moves.Limits.Integral

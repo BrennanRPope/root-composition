@@ -388,7 +388,9 @@ example : (Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).area (by
 
 -- move: yield equal area of sum and sum of areas | query | candidate | Moves.Limits.NumberCurveRules.yield_equal_area_of_sum_and_sum_of_areas, Moves.Limits.IntegralRules.yield_equal_area_of_sum_and_sum_of_areas_of_fraction_curves
 theorem slope_two_x_zero_one : Moves.Limits.Integral.SlopeBound (fun x : Rat => x + x) 0 1 2 := by
-  intro x y _ _ _; constructor <;> grind
+  intro x y _ hxy _
+  show y + y - (x + x) ≤ 2 * (y - x) ∧ x + x - (y + y) ≤ 2 * (y - x)
+  constructor <;> constructive_linarith
 example : Moves.Limits.Integral.areaUnder (fun x : Rat => x + x) 0 1 2 (by decide +kernel) (by decide +kernel) slope_two_x_zero_one ≈
     Moves.Limits.Bracket.add (Moves.Limits.Integral.areaUnder (fun x : Rat => x) 0 1 1 (by decide +kernel) (by decide +kernel)
       Moves.Limits.Integral.slope_x_zero_one)
@@ -404,7 +406,9 @@ example : ((Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).add
 
 -- move: yield equal area of scaled curve and scaled area | query | candidate | Moves.Limits.NumberCurveRules.yield_equal_area_of_scaled_curve_and_scaled_area, Moves.Limits.IntegralRules.yield_equal_area_of_scaled_curve_and_scaled_area_of_fraction_curve, Moves.Limits.GammaWithRate.yield_equal_area_of_scaled_curve_and_scaled_area_of_rising_falling, Moves.Limits.GammaWithRate.yield_equal_area_of_scaled_curve_and_scaled_area_of_outward_areas, def:scaledHeights, def:scaledOutward
 theorem slope_three_x_zero_one : Moves.Limits.Integral.SlopeBound (fun x : Rat => 3 * x) 0 1 3 := by
-  intro x y _ _ _; constructor <;> grind
+  intro x y _ hxy _
+  show 3 * y - 3 * x ≤ 3 * (y - x) ∧ 3 * x - 3 * y ≤ 3 * (y - x)
+  constructor <;> constructive_linarith
 example : Moves.Limits.Integral.areaUnder (fun x : Rat => 3 * x) 0 1 3 (by decide +kernel) (by decide +kernel) slope_three_x_zero_one ≈
     Moves.Limits.Bracket.scale 3 (Moves.Limits.Integral.areaUnder (fun x : Rat => x) 0 1 1 (by decide +kernel) (by decide +kernel)
       Moves.Limits.Integral.slope_x_zero_one) :=

@@ -58,25 +58,25 @@ def sin (t : α) : Bracket α :=
 end Generic
 
 /-- sin 1 to four places: 0.8414 ≤ sin 1 ≤ 0.8415 (sin 1 = 0.84147…). -/
-theorem sin_one_four_places : ofRat (8414 / 10000 : Rat) ≤ sin 1 ∧ sin 1 ≤ ofRat (8415 / 10000 : Rat) := by
-  have h1 : (0 : Rat) ≤ 1 := by decide
+theorem sin_one_four_places : ofRat (8414 / 10000 : Fraction) ≤ sin 1 ∧ sin 1 ≤ ofRat (8415 / 10000 : Fraction) := by
+  have h1 : (0 : Fraction) ≤ 1 := by decide
   simp only [sin, h1, ↓reduceDIte]
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
-    have hs : (8414 / 10000 : Rat) ≤ altSum (sinTerm 1) (2 * expStart (1 : Rat) + 2 * 3) := by decide +kernel
+    have hs : (8414 / 10000 : Fraction) ≤ altSum (sinTerm 1) (2 * expStart (1 : Fraction) + 2 * 3) := by decide +kernel
     have := (sinOfNonneg 1 h1).lo_le_hi_any 3 m
-    have hl : (sinOfNonneg 1 h1).lo 3 = altSum (sinTerm 1) (2 * expStart (1 : Rat) + 2 * 3) := ofAlternatingFrom_lo _ _ _ _ 3
+    have hl : (sinOfNonneg 1 h1).lo 3 = altSum (sinTerm 1) (2 * expStart (1 : Fraction) + 2 * 3) := ofAlternatingFrom_lo _ _ _ _ 3
     rw [hl] at this
-    exact Rat.le_trans hs this
+    exact OrderedFieldFacts.le_trans hs this
   · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
-    have hu : altSum (sinTerm 1) (2 * expStart (1 : Rat) + (2 * 3 + 1)) ≤ (8415 / 10000 : Rat) := by decide +kernel
+    have hu : altSum (sinTerm 1) (2 * expStart (1 : Fraction) + (2 * 3 + 1)) ≤ (8415 / 10000 : Fraction) := by decide +kernel
     have := (sinOfNonneg 1 h1).lo_le_hi_any m 3
-    have hh : (sinOfNonneg 1 h1).hi 3 = altSum (sinTerm 1) (2 * expStart (1 : Rat) + (2 * 3 + 1)) :=
+    have hh : (sinOfNonneg 1 h1).hi 3 = altSum (sinTerm 1) (2 * expStart (1 : Fraction) + (2 * 3 + 1)) :=
       ofAlternatingFrom_hi _ _ _ _ 3
     rw [hh] at this
-    exact Rat.le_trans this hu
+    exact OrderedFieldFacts.le_trans this hu
 
 section Generic
 open Lean.Grind
@@ -378,37 +378,42 @@ theorem sin_holds (t : α) (m : Nat) : ∃ N0, ∀ N, N0 ≤ N → (sin t).Holds
 
 end Trig
 
-end Generic
-
 open Trig in
 /-- **cos² t + sin² t = 1**: at every step, (first M terms of cos)² + (first M of sin)² sits in the cuts and is within
-    2 · (2|t|)ᴹ/M! of 1, by **yield equal by close points at every step**. -/
-theorem cos_sq_add_sin_sq_equal_one (t : Rat) : (cos t : BracketComputableReal Rat) * cos t + (sin t : BracketComputableReal Rat) * sin t = 1 := by
+    2 · (2|t|)ᴹ/M! of 1, by **yield equal by close points at every step**. In any Archimedean ordered field (our
+    fractions of page 9.2.5.7 included). -/
+theorem cos_sq_add_sin_sq_equal_one (t : α) :
+    (cos t : BracketComputableReal α) * cos t + (sin t : BracketComputableReal α) * sin t = 1 := by
   apply BracketComputableReal.sound
   apply yield_equal_by_close_points_at_every_step
   intro n ε hε
-  have hc : 0 ≤ size t + size t := Rat.add_nonneg (size_nonneg t) (size_nonneg t)
-  let S := expStart (size t + size t)
+  have hc : 0 ≤ size t + size t := OrderedFieldFacts.add_nonneg (size_nonneg t) (size_nonneg t)
+  obtain ⟨S, hS⟩ : ∃ S, S = expStart (size t + size t) := ⟨_, rfl⟩
   obtain ⟨j, hj⟩ := halving_to_zero (fun j => expTerm (size t + size t) (j + S))
     (fun j => by
-      have := expTerm_half hc (show S ≤ j + S by constructive_linarith)
+      have := expTerm_half hc (show expStart (size t + size t) ≤ j + S by rw [← hS]; exact Nat.le_add_left S j)
       rw [show j + 1 + S = (j + S) + 1 by constructive_linarith]; exact this)
-    (ε / 2) (by grind)
+    (ε / 2) (by constructive_linarith)
   obtain ⟨N1, h1⟩ := cos_holds t n
   obtain ⟨N2, h2⟩ := sin_holds t n
-  let M := N1 + N2 + (j + S)
+  obtain ⟨M, hM⟩ : ∃ M, M = N1 + N2 + (j + S) := ⟨_, rfl⟩
   have hdec : expTerm (size t + size t) M ≤ expTerm (size t + size t) (j + S) := by
     have : ∀ d, expTerm (size t + size t) (j + S + d) ≤ expTerm (size t + size t) (j + S) := by
       intro d; induction d with
-      | zero => exact Rat.le_refl
+      | zero => exact OrderedFieldFacts.le_refl
       | succ d ih =>
-        have := expTerm_half hc (show S ≤ j + S + d by constructive_linarith)
+        have := expTerm_half hc (show expStart (size t + size t) ≤ j + S + d by
+          rw [← hS]; exact Nat.le_trans (Nat.le_add_left S j) (Nat.le_add_right _ d))
         have := expTerm_nonneg hc (j + S + d + 1)
-        rw [show j + S + (d + 1) = (j + S + d) + 1 by constructive_linarith]; grind
-    have := this (N1 + N2); rw [show j + S + (N1 + N2) = M by omega] at this; exact this
-  have hg := cos_sin_gap_le t (show S ≤ M by omega)
+        rw [show j + S + (d + 1) = (j + S + d) + 1 by constructive_linarith]; constructive_linarith
+    have := this (N1 + N2); rw [show j + S + (N1 + N2) = M by rw [hM]; constructive_linarith] at this; exact this
+  have hg := cos_sin_gap_le t (show expStart (size t + size t) ≤ M by rw [← hS, hM]; constructive_linarith)
+  have hN1 : N1 ≤ M := by rw [hM]; constructive_linarith
+  have hN2 : N2 ≤ M := by rw [hM]; constructive_linarith
   refine ⟨rsum (cp t) M * rsum (cp t) M + rsum (sp t) M * rsum (sp t) M, 1,
-    add_holds (mul_holds (h1 M (by omega)) (h1 M (by omega))) (mul_holds (h2 M (by omega)) (h2 M (by omega))),
-    ofRat_holds 1 n, ?_, ?_⟩ <;> grind
+    add_holds (mul_holds (h1 M hN1) (h1 M hN1)) (mul_holds (h2 M hN2) (h2 M hN2)),
+    ofRat_holds 1 n, ?_, ?_⟩ <;> constructive_linarith
+
+end Generic
 
 end Moves.Limits

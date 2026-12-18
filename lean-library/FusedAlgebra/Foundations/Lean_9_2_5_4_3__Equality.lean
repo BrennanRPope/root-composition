@@ -320,20 +320,20 @@ theorem exp_zero_equal_one : exp (0 : α) ≈ ofRat (1 : α) := by
 
 end Uses
 
-theorem expStart_one : expStart (1 : Rat) = 4 := by decide +kernel
+theorem expStart_one : expStart (1 : Fraction) = 4 := by decide +kernel
 
 /-- **e = exp 1**: e built from 1/k! with upper cuts s + 1/(N!·N) (page 9.2.5.4) and exp built from its series with
     upper cuts sum + 2·next term (page 9.2.5.4.1) are the same number. One move: at every step both brackets hold
     the same partial sum. -/
-theorem e_equal_exp_one : e ≈ exp (1 : Rat) := by
+theorem e_equal_exp_one : e ≈ exp (1 : Fraction) := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
-  have h1 : (exp (1 : Rat)).Holds n ((exp (1 : Rat)).lo n) := holds_lo _ n
-  have h2 : (e : Bracket Rat).Holds n ((e : Bracket Rat).lo (n + 2)) := holds_lo_later (e : Bracket Rat) (by constructive_linarith)
-  refine ⟨(exp (1 : Rat)).lo n, ?_, h1⟩
-  have eq : (exp (1 : Rat)).lo n = e.lo (n + 2) := by
-    simp only [exp, show (0 : Rat) ≤ 1 by decide, ↓reduceDIte]
-    show expSum (1 : Rat) (n + expStart (1 : Rat)) = s (n + 2 + 1)
+  have h1 : (exp (1 : Fraction)).Holds n ((exp (1 : Fraction)).lo n) := holds_lo _ n
+  have h2 : (e : Bracket Fraction).Holds n ((e : Bracket Fraction).lo (n + 2)) := holds_lo_later (e : Bracket Fraction) (by constructive_linarith)
+  refine ⟨(exp (1 : Fraction)).lo n, ?_, h1⟩
+  have eq : (exp (1 : Fraction)).lo n = e.lo (n + 2) := by
+    simp only [exp, show (0 : Fraction) ≤ 1 by decide, ↓reduceDIte]
+    show expSum (1 : Fraction) (n + expStart (1 : Fraction)) = s (n + 2 + 1)
     rw [expStart_one, expSum_one]; rfl
   rw [eq]; exact h2
 
