@@ -44,6 +44,11 @@
      that adds over side picks is the sum over members, axiom 1b); `reading_is_quadratic`,
      `readingNoSignal_iff_expectedValue` (a reading that can't signal is an expected value, from the parallelogram rule
      and `secondDiff_quadratic`); `displacement_weighted_noSignal`; miss kept: `quartic_reading_signals`.
+  K. Round 8. Why a pull is built from meetings with the neighbours, free of choice: `ownZero_reads_differences`
+     (own zero makes a pull read l − x and r − x); `pairNoSignal_affine` (no signal on the pair makes it a straight
+     line in both at once); `Built.mix_eval` (every whole-number mix is a meeting); `pull_is_meeting` (the pull is the
+     frame's rest plus a meeting); `mirror_equal_strength` (favouring neither neighbour, n times the sum); misses
+     kept: `crossPull_signals` (the cross term passes every other rule), `onSite_spring_breaks_ownZero`.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -75,14 +80,14 @@ end General
 def tick0 (w now before : Int) : Int := now + (now - before) + w
 
 theorem dial0_tick (w now before : Int) : tick0 w now before = 2 * now - before + w := by
-  simp only [tick0]; grind
+  simp only [tick0]; constructive_ring
 
 /-- Both readings of A–B hold for `tick0`: moving the zero moves everything; moving the rest moves the step. -/
 theorem tick0_zero (w c now before : Int) : tick0 w (c + now) (c + before) = c + tick0 w now before := by
-  simp only [tick0]; grind
+  simp only [tick0]; constructive_ring
 theorem tick0_rest (w c s now : Int) :
     tick0 w now (now - (c + s)) - now = c + (tick0 w now (now - s) - now) := by
-  simp only [tick0]; grind
+  simp only [tick0]; constructive_ring
 
 /-- Dual values (step, now): (a, b)·(c, d) = (a·c, a·d + b·c), with ε = (0, 1). -/
 def dmul (x y : Int × Int) : Int × Int := (x.1 * y.1, x.1 * y.2 + x.2 * y.1)
@@ -91,7 +96,7 @@ def dmul (x y : Int × Int) : Int × Int := (x.1 * y.1, x.1 * y.2 + x.2 * y.1)
 theorem dual_tick (w s now : Int) :
     (s + w, tick0 w now (now - s)) = dmul (s + w, now) (1, 1) := by
   simp only [tick0, dmul, Prod.mk.injEq]
-  constructor <;> grind
+  constructor <;> constructive_ring
 
 /-! ## D. Misses -/
 /-- A meeting record of two numbers is their product, which can't tell (1, 6) from (2, 3). -/
@@ -112,7 +117,7 @@ def shift3 (c : Int) (x : Int × Int × Int) : Int × Int × Int := (c + x.1, c 
 theorem ring3_zero (w c : Int) (x y : Int × Int × Int) :
     ring3 w (shift3 c x) (shift3 c y) = shift3 c (ring3 w x y) := by
   simp only [ring3, shift3, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_⟩ <;> grind
+  refine ⟨?_, ?_, ?_⟩ <;> constructive_ring
 
 /-- A cubic pull toward one neighbour keeps the own zero too, and isn't linear: own zero doesn't force linearity. -/
 def cubic2 (w : Int) (x y : Int × Int) : Int × Int :=
@@ -120,14 +125,14 @@ def cubic2 (w : Int) (x y : Int × Int) : Int × Int :=
 theorem cubic2_zero (w c : Int) (x y : Int × Int) :
     cubic2 w (c + x.1, c + x.2) (c + y.1, c + y.2) = (c + (cubic2 w x y).1, c + (cubic2 w x y).2) := by
   simp only [cubic2, Prod.mk.injEq]
-  refine ⟨?_, ?_⟩ <;> grind
+  refine ⟨?_, ?_⟩ <;> constructive_ring
 theorem cubic2_not_linear :
     cubic2 1 (2, 0) (0, 0) ≠ ((cubic2 1 (1, 0) (0, 0)).1 * 2, (cubic2 1 (1, 0) (0, 0)).2 * 2) := by decide
 
 /-! ## E. Round 2: a pull that is a meeting is linear -/
 /-- Keeping information doesn't help: a two-entry tick with any pull F is undone by the same tick run backwards. -/
 theorem any_pull_undone (F : Int → Int) (now before : Int) :
-    2 * now - (2 * now - before + F now) + F now = before := by grind
+    2 * now - (2 * now - before + F now) + F now = before := by constructive_ring
 
 /-- Values built from a cell's two neighbour displacements by the operation, its undo and its zero. -/
 inductive Built where
@@ -157,8 +162,8 @@ theorem built_linear (d1 d2 : Int) (t : Built) : t.eval d1 d2 = t.count.1 * d1 +
   | left => simp [Built.eval, Built.count]
   | right => simp [Built.eval, Built.count]
   | zero => simp [Built.eval, Built.count]
-  | meet a b ha hb => simp only [Built.eval, Built.count, ha, hb]; grind
-  | undo a ha => simp only [Built.eval, Built.count, ha]; grind
+  | meet a b ha hb => simp only [Built.eval, Built.count, ha, hb]; constructive_ring
+  | undo a ha => simp only [Built.eval, Built.count, ha]; constructive_ring
 
 /-- The cubic pull is not built: no meeting of the displacements gives d1³. -/
 theorem cubic_not_built : ¬ ∃ t : Built, ∀ d1 d2, t.eval d1 d2 = d1 ^ 3 := by
@@ -167,7 +172,7 @@ theorem cubic_not_built : ¬ ∃ t : Built, ∀ d1 d2, t.eval d1 d2 = d1 ^ 3 := 
   have h2 := ht 2 0
   rw [built_linear] at h1 h2
   simp at h1 h2
-  omega
+  constructive_linarith
 
 /-- With pull strength 1 (one meeting of the two displacements) a wave moves exactly one cell per tick: any shape
     f moving right plus any shape g moving left solves the tick exactly (the magic step). -/
@@ -175,12 +180,12 @@ theorem magic_step (f g : Int → Int) (i t : Int) :
     let x := fun (j s : Int) => f (j - s) + g (j + s)
     2 * x i t - x i (t - 1) + ((x (i + 1) t - x i t) + (x (i - 1) t - x i t)) = x i (t + 1) := by
   simp only
-  have a1 : i + 1 - t = i - (t - 1) := by omega
-  have a2 : i - 1 + t = i + (t - 1) := by omega
-  have a3 : i - 1 - t = i - (t + 1) := by omega
-  have a4 : i + 1 + t = i + (t + 1) := by omega
+  have a1 : i + 1 - t = i - (t - 1) := by constructive_linarith
+  have a2 : i - 1 + t = i + (t - 1) := by constructive_linarith
+  have a3 : i - 1 - t = i - (t + 1) := by constructive_linarith
+  have a4 : i + 1 + t = i + (t + 1) := by constructive_linarith
   rw [a1, a2, a3, a4]
-  omega
+  constructive_linarith
 /-! ## F. Round 3: can "a pull is a meeting" be derived? -/
 /-- If a neighbour's zero could move alone and the cell's tick couldn't see it, the pull couldn't use the neighbour's
     place at all: it would be constant. So neighbours' zeros have to be synced (axiom 3) before a pull exists. -/
@@ -198,19 +203,19 @@ def cring3 (x y : Int × Int × Int) : Int × Int × Int :=
 theorem cring3_zero (c : Int) (x y : Int × Int × Int) :
     cring3 (shift3 c x) (shift3 c y) = shift3 c (cring3 x y) := by
   simp only [cring3, shift3, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_⟩ <;> grind
+  refine ⟨?_, ?_, ?_⟩ <;> constructive_ring
 
 /-- ... favours neither neighbour (mirror the ring and the tick mirrors) ... -/
 def mirror3 (x : Int × Int × Int) : Int × Int × Int := (x.1, x.2.2, x.2.1)
 theorem cring3_mirror (x y : Int × Int × Int) : cring3 (mirror3 x) (mirror3 y) = mirror3 (cring3 x y) := by
   simp only [cring3, mirror3, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_⟩ <;> grind
+  refine ⟨?_, ?_, ?_⟩ <;> constructive_ring
 
 /-- ... and is undone by running it backwards (shown for the first cell; the others are the same), yet isn't a meeting
     (`cubic_not_built`). -/
 theorem cring3_back (x y : Int × Int × Int) :
     2 * x.1 - (cring3 x y).1 + ((x.2.1 - x.1) ^ 3 + (x.2.2 - x.1) ^ 3) = y.1 := by
-  simp only [cring3]; grind
+  simp only [cring3]; constructive_ring
 /-! ## G. Round 4: rates or phases? -/
 /-- A pull added to a phase difference must push the same for differences a whole turn n apart. A pull linear in the
     difference can't, unless it is zero: so a phase sync that adds to the phase is never linear. -/
@@ -228,7 +233,7 @@ theorem phase_pull_not_linear (n c : Int) (hn : n ≠ 0) (f : Int → Int) (hper
 theorem built_phase (n d1 d2 : Int) (t : Built) : (t.eval (d1 + n) d2) % n = (t.eval d1 d2) % n := by
   rw [built_linear, built_linear]
   have : t.count.1 * (d1 + n) + t.count.2 * d2 = (t.count.1 * d1 + t.count.2 * d2) + n * t.count.1 := by
-    rw [Int.mul_add, Int.mul_comm t.count.1 n]; omega
+    rw [Int.mul_add, Int.mul_comm t.count.1 n]; constructive_linarith
   rw [this, Int.add_mul_emod_self_left]
 /-! ## H. Round 5: no signalling makes a pull linear (Dec 17, 2026)
 
@@ -250,41 +255,104 @@ theorem sum_map_line (a b : Int) (l : List Int) :
     (l.map (fun d => a + d * b)).sum = l.length * a + l.sum * b := by
   induction l with
   | nil => simp
-  | cons x t ih => simp only [List.map_cons, List.sum_cons, List.length_cons, ih]; push_cast; grind
+  | cons x t ih => simp only [List.map_cons, List.sum_cons, List.length_cons, ih]; push_cast; constructive_ring
 
 /-- A straight-line pull sends no signal: its total over a collection depends only on the count and the sum. -/
 theorem line_noSignal (a b : Int) : NoSignal (fun d => a + d * b) := by
   intro l l' hl hs
   rw [sum_map_line, sum_map_line, hl, hs]
 
-/-- For whole numbers n ≥ 0: n beside n − 1 zeros has the mix of n ones, so F(n) = F(0) + n·(F(1) − F(0)). -/
-theorem noSignal_nat (F : Int → Int) (h : NoSignal F) (n : Nat) : F n = F 0 + n * (F 1 - F 0) := by
-  cases n with
-  | zero => simp
-  | succ m =>
-    have p := h ((m + 1 : Nat) :: List.replicate m 0) (List.replicate (m + 1) 1) (by simp) (by simp)
-    simp [List.map_replicate] at p
-    push_cast at p ⊢
-    grind
+/-- **A constant second difference makes a parabola, on the whole numbers ahead.** -/
+theorem secondDiff_nat (F : Int → Int) (w : Int) (h : ∀ c, F (c + 1) + F (c - 1) = F c + F c + 2 * w) :
+    ∀ n : Nat, F n = F 0 + n * (F 1 - F 0) + n * (n - 1) * w ∧
+      F ((n : Int) + 1) = F 0 + ((n : Int) + 1) * (F 1 - F 0) + ((n : Int) + 1) * ((n : Int) + 1 - 1) * w := by
+  intro n
+  induction n with
+  | zero =>
+    refine ⟨?_, ?_⟩
+    · show F 0 = F 0 + 0 * (F 1 - F 0) + 0 * (0 - 1) * w
+      constructive_ring
+    · show F (0 + 1) = F 0 + (0 + 1) * (F 1 - F 0) + (0 + 1) * (0 + 1 - 1) * w
+      have e : (0 : Int) + 1 = 1 := rfl
+      rw [e]
+      constructive_ring
+  | succ m ih =>
+    obtain ⟨a, b⟩ := ih
+    have hm := h ((m : Int) + 1)
+    rw [Int.add_sub_cancel] at hm
+    have cast : ((m + 1 : Nat) : Int) = (m : Int) + 1 := rfl
+    rw [cast]
+    refine ⟨b, ?_⟩
+    have hx : F ((m : Int) + 1 + 1) = (F ((m : Int) + 1) + F ((m : Int) + 1) + 2 * w) - F (m : Int) :=
+      by constructive_linarith
+    rw [hx, a, b]
+    constructive_ring
 
-/-- **No signal, exactly when the pull is a straight line.** One comparison covers every n ≥ 0 at once, and its
-mirror (−n beside n has the mix of two zeros) covers the rest. -/
+/-- **A constant second difference makes a parabola.** Plain words: if every step's change grows by the same amount
+2w, the values lie on one parabola through the first two. Formally: F(c + 1) + F(c − 1) = 2F(c) + 2w for all c gives
+F(d) = F(0) + d·(F(1) − F(0)) + d·(d − 1)·w, for every whole number d at once. -/
+theorem secondDiff_quadratic (F : Int → Int) (w : Int)
+    (h : ∀ c, F (c + 1) + F (c - 1) = F c + F c + 2 * w) (d : Int) :
+    F d = F 0 + d * (F 1 - F 0) + d * (d - 1) * w := by
+  cases d with
+  | ofNat n => exact (secondDiff_nat F w h n).1
+  | negSucc n =>
+    -- read the line backwards: G(x) = F(−x) has the same second difference
+    have hG : ∀ c, F (-(c + 1)) + F (-(c - 1)) = F (-c) + F (-c) + 2 * w := by
+      intro c
+      have hc := h (-(c + 1))
+      have e1 : -(c + 1) + 1 = -c := by constructive_ring
+      have e2 : -(c + 1) - 1 = -(c + 1 + 1) := by constructive_ring
+      have e3 : -(c - 1) = -(c + 1) + 1 + 1 := by constructive_ring
+      have e4 : -c = -(c + 1) + 1 := by constructive_ring
+      have hc1 := h (-(c + 1) + 1)
+      rw [e3]
+      rw [e4]
+      have e5 : -(c + 1) + 1 - 1 = -(c + 1) := by constructive_ring
+      rw [e5] at hc1
+      constructive_linarith
+    have r := (secondDiff_nat (fun x => F (-x)) w hG (n + 1)).1
+    have h0 := h 0
+    have z1 : (0 : Int) + 1 = 1 := rfl
+    have z2 : (0 : Int) - 1 = -1 := rfl
+    rw [z1, z2] at h0
+    have neg0 : -(0 : Int) = 0 := rfl
+    have neg1 : -(1 : Int) = -1 := rfl
+    simp only [neg0] at r
+    have cast : (Int.negSucc n) = -(((n + 1 : Nat) : Int)) := rfl
+    rw [cast, r]
+    have cast2 : (((n + 1 : Nat) : Int)) = (n : Int) + 1 := rfl
+    rw [cast2]
+    have hF1 : F (-1) = F 0 + F 0 - F 1 + 2 * w := by constructive_linarith
+    rw [hF1]
+    constructive_ring
+
+/-- A pull whose second difference vanishes everywhere is a straight line (the zero-growth case of
+`secondDiff_quadratic`). -/
+theorem secondDiff_line (F : Int → Int) (h : ∀ c, F (c + 1) + F (c - 1) = F c + F c) (d : Int) :
+    F d = F 0 + d * (F 1 - F 0) := by
+  have h' : ∀ c, F (c + 1) + F (c - 1) = F c + F c + 2 * 0 := by
+    intro c; rw [h c]; constructive_ring
+  rw [secondDiff_quadratic F 0 h' d]
+  constructive_ring
+
+/-- **No signal, exactly when the pull is a straight line.** One comparison, {c + 1, c − 1} beside {c, c}, at every
+c makes the second difference vanish, and that makes F a straight line (`secondDiff_line`). -/
 theorem noSignal_iff (F : Int → Int) : NoSignal F ↔ ∀ d, F d = F 0 + d * (F 1 - F 0) := by
   constructor
-  · intro h d
-    rcases Int.eq_nat_or_neg d with ⟨n, rfl | rfl⟩
-    · exact noSignal_nat F h n
-    · have p := h [-(n : Int), n] [0, 0] (by simp) (by simp; omega)
-      simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] at p
-      have q := noSignal_nat F h n
-      grind
+  · intro h
+    apply secondDiff_line
+    intro c
+    have p := h [c + 1, c - 1] [c, c] rfl (by simp only [List.sum_cons, List.sum_nil]; constructive_ring)
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil] at p
+    constructive_linarith
   · intro hF
     have : F = fun d => F 0 + d * (F 1 - F 0) := funext hF
     rw [this]; exact line_noSignal _ _
 
 /-- **With no pull at rest, linear.** A pull that sends no signal and is zero at zero displacement is F(d) = d·F(1). -/
 theorem noSignal_linear (F : Int → Int) (h : NoSignal F) (h0 : F 0 = 0) (d : Int) : F d = d * F 1 := by
-  rw [(noSignal_iff F).mp h d, h0]; grind
+  rw [(noSignal_iff F).mp h d, h0]; constructive_ring
 
 /-- **The cubic pull signals.** The collections {2, 0} and {1, 1} have the same mix, but one tick of w·d³ gives 8w
 against 2w: a far reading could choose which, and be seen. -/
@@ -297,7 +365,7 @@ theorem cubic_pull_signals (w : Int) (hw : w ≠ 0) : ¬ NoSignal (fun d => w * 
 /-- **A pull built by meetings sends no signal**, in each displacement (`built_linear` makes it a straight line). -/
 theorem built_noSignal (t : Built) (d2 : Int) : NoSignal (fun d1 => t.eval d1 d2) := by
   have : (fun d1 => t.eval d1 d2) = fun d => t.count.2 * d2 + d * t.count.1 := by
-    funext d; rw [built_linear]; grind
+    funext d; rw [built_linear]; constructive_ring
   rw [this]; exact line_noSignal _ _
 
 /-! ## I. Round 6: steering built on two cells (Dec 17, 2026)
@@ -389,80 +457,6 @@ def SteeredNoSignal (F : Int → Int) : Prop :=
   ∀ c : Int, (((frameFlat.map sharedRecord.steer).map (dispReading c)).map F).sum =
     (((frameTurned.map sharedRecord.steer).map (dispReading c)).map F).sum
 
-/-- **A constant second difference makes a parabola, on the whole numbers ahead.** -/
-theorem secondDiff_nat (F : Int → Int) (w : Int) (h : ∀ c, F (c + 1) + F (c - 1) = F c + F c + 2 * w) :
-    ∀ n : Nat, F n = F 0 + n * (F 1 - F 0) + n * (n - 1) * w ∧
-      F ((n : Int) + 1) = F 0 + ((n : Int) + 1) * (F 1 - F 0) + ((n : Int) + 1) * ((n : Int) + 1 - 1) * w := by
-  intro n
-  induction n with
-  | zero =>
-    refine ⟨?_, ?_⟩
-    · show F 0 = F 0 + 0 * (F 1 - F 0) + 0 * (0 - 1) * w
-      constructive_ring
-    · show F (0 + 1) = F 0 + (0 + 1) * (F 1 - F 0) + (0 + 1) * (0 + 1 - 1) * w
-      have e : (0 : Int) + 1 = 1 := rfl
-      rw [e]
-      constructive_ring
-  | succ m ih =>
-    obtain ⟨a, b⟩ := ih
-    have hm := h ((m : Int) + 1)
-    rw [Int.add_sub_cancel] at hm
-    have cast : ((m + 1 : Nat) : Int) = (m : Int) + 1 := rfl
-    rw [cast]
-    refine ⟨b, ?_⟩
-    have hx : F ((m : Int) + 1 + 1) = (F ((m : Int) + 1) + F ((m : Int) + 1) + 2 * w) - F (m : Int) :=
-      by constructive_linarith
-    rw [hx, a, b]
-    constructive_ring
-
-/-- **A constant second difference makes a parabola.** Plain words: if every step's change grows by the same amount
-2w, the values lie on one parabola through the first two. Formally: F(c + 1) + F(c − 1) = 2F(c) + 2w for all c gives
-F(d) = F(0) + d·(F(1) − F(0)) + d·(d − 1)·w, for every whole number d at once. -/
-theorem secondDiff_quadratic (F : Int → Int) (w : Int)
-    (h : ∀ c, F (c + 1) + F (c - 1) = F c + F c + 2 * w) (d : Int) :
-    F d = F 0 + d * (F 1 - F 0) + d * (d - 1) * w := by
-  cases d with
-  | ofNat n => exact (secondDiff_nat F w h n).1
-  | negSucc n =>
-    -- read the line backwards: G(x) = F(−x) has the same second difference
-    have hG : ∀ c, F (-(c + 1)) + F (-(c - 1)) = F (-c) + F (-c) + 2 * w := by
-      intro c
-      have hc := h (-(c + 1))
-      have e1 : -(c + 1) + 1 = -c := by constructive_ring
-      have e2 : -(c + 1) - 1 = -(c + 1 + 1) := by constructive_ring
-      have e3 : -(c - 1) = -(c + 1) + 1 + 1 := by constructive_ring
-      have e4 : -c = -(c + 1) + 1 := by constructive_ring
-      have hc1 := h (-(c + 1) + 1)
-      rw [e3]
-      rw [e4]
-      have e5 : -(c + 1) + 1 - 1 = -(c + 1) := by constructive_ring
-      rw [e5] at hc1
-      constructive_linarith
-    have r := (secondDiff_nat (fun x => F (-x)) w hG (n + 1)).1
-    have h0 := h 0
-    have z1 : (0 : Int) + 1 = 1 := rfl
-    have z2 : (0 : Int) - 1 = -1 := rfl
-    rw [z1, z2] at h0
-    have neg0 : -(0 : Int) = 0 := rfl
-    have neg1 : -(1 : Int) = -1 := rfl
-    simp only [neg0] at r
-    have cast : (Int.negSucc n) = -(((n + 1 : Nat) : Int)) := rfl
-    rw [cast, r]
-    have cast2 : (((n + 1 : Nat) : Int)) = (n : Int) + 1 := rfl
-    rw [cast2]
-    have hF1 : F (-1) = F 0 + F 0 - F 1 + 2 * w := by constructive_linarith
-    rw [hF1]
-    constructive_ring
-
-/-- A pull whose second difference vanishes everywhere is a straight line (the zero-growth case of
-`secondDiff_quadratic`). -/
-theorem secondDiff_line (F : Int → Int) (h : ∀ c, F (c + 1) + F (c - 1) = F c + F c) (d : Int) :
-    F d = F 0 + d * (F 1 - F 0) := by
-  have h' : ∀ c, F (c + 1) + F (c - 1) = F c + F c + 2 * 0 := by
-    intro c; rw [h c]; constructive_ring
-  rw [secondDiff_quadratic F 0 h' d]
-  constructive_ring
-
 /-- **Steering does round 5's whole job.** No signal through this one shared record is exactly no signal for every
 pair of collections with the same mix: both say the pull is a straight line. -/
 theorem steeredNoSignal_iff_noSignal (F : Int → Int) : SteeredNoSignal F ↔ NoSignal F := by
@@ -474,13 +468,13 @@ theorem steeredNoSignal_iff_noSignal (F : Int → Int) : SteeredNoSignal F ↔ N
     have p := h c
     rw [readings_flat, readings_turned] at p
     simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Int.add_zero] at p
-    omega
+    constructive_linarith
   · intro h c
     rw [readings_flat, readings_turned]
     have l := (noSignal_iff F).1 h
     simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Int.add_zero]
     rw [l c, l (c + 1), l (c - 1)]
-    grind
+    constructive_ring
 
 /-- **The cubic pull signals through the shared record**: at rest value 1 the two far frames leave {1, 1} and
 {2, 0} here, and one tick of w·d³ tells them apart (2w against 8w). -/
@@ -728,5 +722,172 @@ theorem quartic_reading_signals : ¬ ReadingNoSignal (fun v => (v.1 + v.2) * (v.
   have e := h [(1, 1), (1, -1)] [(1, 0), (1, 0), (0, 1), (0, 1)] (by decide)
   revert e
   decide
+
+
+/-! ## K. Round 8: why a pull is built from meetings with the neighbours (Dec 18, 2026)
+
+Three principles, each doing one job. Locality (a cell reads only itself and its two neighbours; the wall) fixes what
+the pull may read. Own zero (axiom 2: moving the frame's zero moves every place alike) makes it read only the two
+differences, so an on-site spring is out (`onSite_spring_breaks_ownZero`). No signalling, now for the pair of
+differences a cell reads, makes it a straight line in both at once (`pairNoSignal_affine`), which rules out the cross
+term (l − x)(r − x): that keeps the own zero, favours neither neighbour and is a straight line in each difference on
+its own, and still signals (`crossPull_signals`). A straight line with whole-number slopes is a meeting of the two
+differences (`Built.mix_eval`), so the pull is the frame's rest plus a meeting (`pull_is_meeting`); favouring neither
+neighbour makes it n times the sum (`mirror_equal_strength`). -/
+
+/-- **A pull on a pair that sends no signal.** Plain words: two collections of neighbour-difference pairs with the
+same count and the same sums, each coordinate apart, give the same total pull, so a far reading that picked one
+collection or the other can't be seen here. Formally: equal length, equal Σ first, equal Σ second ⇒ equal Σ Q. -/
+def PairNoSignal (Q : Int × Int → Int) : Prop :=
+  ∀ l l' : List (Int × Int), l.length = l'.length → sumOver Prod.fst l = sumOver Prod.fst l' →
+    sumOver Prod.snd l = sumOver Prod.snd l' → sumOver Q l = sumOver Q l'
+
+/-- **A pull that keeps the frame's own zero.** Plain words: moving the frame's zero moves the cell and both neighbours
+alike, and the pull doesn't change. Formally: P (c + x) (c + l) (c + r) = P x l r for every c. -/
+def KeepsOwnZero (P : Int → Int → Int → Int) : Prop :=
+  ∀ c x l r, P (c + x) (c + l) (c + r) = P x l r
+
+/-- **Own zero makes a pull read differences.** A pull that keeps the frame's own zero is a function of l − x and
+r − x alone (put c = −x). -/
+theorem ownZero_reads_differences (P : Int → Int → Int → Int) (h : KeepsOwnZero P) (x l r : Int) :
+    P x l r = P 0 (l - x) (r - x) := by
+  have e := h (-x) x l r
+  have a : -x + x = 0 := by constructive_ring
+  have b : -x + l = l - x := by constructive_ring
+  have c : -x + r = r - x := by constructive_ring
+  rw [a, b, c] at e
+  exact e.symm
+
+/-- **No signal on a pair makes the pull a straight line in both differences at once.** Along each axis the
+collections {c + 1, c − 1} and {c, c} share a mix (a vanishing second difference, `secondDiff_line`), and {(d₁, d₂),
+(0, 0)} shares a mix with {(d₁, 0), (0, d₂)}, which joins the two lines with no cross term. -/
+theorem pairNoSignal_affine (Q : Int × Int → Int) (h : PairNoSignal Q) (d1 d2 : Int) :
+    Q (d1, d2) = Q (0, 0) + d1 * (Q (1, 0) - Q (0, 0)) + d2 * (Q (0, 1) - Q (0, 0)) := by
+  have s1 : ∀ d, Q (d, 0) = Q (0, 0) + d * (Q (1, 0) - Q (0, 0)) := by
+    apply secondDiff_line (fun d => Q (d, 0))
+    intro c
+    have p := h [(c + 1, 0), (c - 1, 0)] [(c, 0), (c, 0)] rfl
+      (by simp only [sumOver] <;> constructive_ring) (by simp only [sumOver] <;> constructive_ring)
+    simp only [sumOver] at p
+    have e : Q (c + 1, 0) + Q (c - 1, 0) = Q (c + 1, 0) + (Q (c - 1, 0) + 0) := by constructive_ring
+    have e' : Q (c, 0) + Q (c, 0) = Q (c, 0) + (Q (c, 0) + 0) := by constructive_ring
+    rw [e, e', p]
+  have s2 : ∀ d, Q (0, d) = Q (0, 0) + d * (Q (0, 1) - Q (0, 0)) := by
+    apply secondDiff_line (fun d => Q (0, d))
+    intro c
+    have p := h [(0, c + 1), (0, c - 1)] [(0, c), (0, c)] rfl
+      (by simp only [sumOver] <;> constructive_ring) (by simp only [sumOver] <;> constructive_ring)
+    simp only [sumOver] at p
+    have e : Q (0, c + 1) + Q (0, c - 1) = Q (0, c + 1) + (Q (0, c - 1) + 0) := by constructive_ring
+    have e' : Q (0, c) + Q (0, c) = Q (0, c) + (Q (0, c) + 0) := by constructive_ring
+    rw [e, e', p]
+  have x := h [(d1, d2), (0, 0)] [(d1, 0), (0, d2)] rfl
+    (by simp only [sumOver] <;> constructive_ring) (by simp only [sumOver] <;> constructive_ring)
+  simp only [sumOver] at x
+  rw [s1 d1, s2 d2] at x
+  constructive_linarith
+
+/-- n meetings of a built value with itself (zero for n = 0). -/
+def Built.times : Nat → Built → Built
+  | 0, _ => .zero
+  | n + 1, t => .meet t (Built.times n t)
+
+/-- n meetings of a value read as n times the value. -/
+theorem Built.times_eval (d1 d2 : Int) (t : Built) : ∀ n : Nat, (Built.times n t).eval d1 d2 = n * t.eval d1 d2
+  | 0 => by
+    simp only [Built.times, Built.eval]
+    have : ((0 : Nat) : Int) = 0 := rfl
+    rw [this]; constructive_ring
+  | n + 1 => by
+    simp only [Built.times, Built.eval, Built.times_eval d1 d2 t n]
+    have : ((n + 1 : Nat) : Int) = (n : Int) + 1 := rfl
+    rw [this]; constructive_ring
+
+/-- A whole number of meetings of a built value, undone for a negative count. -/
+def Built.scale (a : Int) (t : Built) : Built :=
+  match a with
+  | .ofNat n => Built.times n t
+  | .negSucc n => .undo (Built.times (n + 1) t)
+
+/-- A whole number a of meetings reads as a times the value. -/
+theorem Built.scale_eval (d1 d2 : Int) (a : Int) (t : Built) : (Built.scale a t).eval d1 d2 = a * t.eval d1 d2 := by
+  cases a with
+  | ofNat n => simp only [Built.scale, Built.times_eval]; rfl
+  | negSucc n =>
+    simp only [Built.scale, Built.eval, Built.times_eval]
+    have : Int.negSucc n = -((n + 1 : Nat) : Int) := rfl
+    rw [this]; constructive_ring
+
+/-- The meeting of a copies of the left difference with b copies of the right. -/
+def Built.mix (a b : Int) : Built := .meet (Built.scale a .left) (Built.scale b .right)
+
+/-- **Every whole-number mix is a meeting**, the converse of `built_linear`: a·d₁ + b·d₂ is built by the operation,
+its undo and its zero. -/
+theorem Built.mix_eval (a b d1 d2 : Int) : (Built.mix a b).eval d1 d2 = a * d1 + b * d2 := by
+  simp only [Built.mix, Built.eval, Built.scale_eval]
+
+/-- **A pull is a meeting with the neighbours.** A pull that keeps the frame's own zero and sends no signal on the
+pair of differences is the frame's rest P 0 0 0 (round 1's w) plus a value built from l − x and r − x by meetings. -/
+theorem pull_is_meeting (P : Int → Int → Int → Int) (hz : KeepsOwnZero P)
+    (hn : PairNoSignal (fun v => P 0 v.1 v.2)) :
+    ∃ t : Built, ∀ x l r, P x l r = P 0 0 0 + t.eval (l - x) (r - x) := by
+  refine ⟨Built.mix (P 0 1 0 - P 0 0 0) (P 0 0 1 - P 0 0 0), fun x l r => ?_⟩
+  rw [ownZero_reads_differences P hz x l r, Built.mix_eval]
+  have := pairNoSignal_affine (fun v => P 0 v.1 v.2) hn (l - x) (r - x)
+  simp only at this
+  rw [this] <;> constructive_ring
+
+/-- **Favouring neither neighbour: n times the sum.** With the mirror P x l r = P x r l as well, the pull is the
+rest plus one whole-number strength times (l − x) + (r − x), round 2's built pull. -/
+theorem mirror_equal_strength (P : Int → Int → Int → Int) (hz : KeepsOwnZero P)
+    (hn : PairNoSignal (fun v => P 0 v.1 v.2)) (hm : ∀ x l r, P x l r = P x r l) (x l r : Int) :
+    P x l r = P 0 0 0 + (P 0 1 0 - P 0 0 0) * ((l - x) + (r - x)) := by
+  rw [ownZero_reads_differences P hz x l r]
+  have := pairNoSignal_affine (fun v => P 0 v.1 v.2) hn (l - x) (r - x)
+  simp only at this
+  rw [this, hm 0 0 1]; constructive_ring
+
+/-- The cross term (l − x)(r − x): the rival that only no signal on the pair rules out. -/
+def crossPull (x l r : Int) : Int := (l - x) * (r - x)
+
+/-- The cross term keeps the frame's own zero. -/
+theorem crossPull_keepsOwnZero : KeepsOwnZero crossPull := by
+  intro c x l r; simp only [crossPull]; constructive_ring
+
+/-- The cross term favours neither neighbour. -/
+theorem crossPull_mirror (x l r : Int) : crossPull x l r = crossPull x r l := by
+  simp only [crossPull]; constructive_ring
+
+/-- The cross term is a straight line in each difference on its own, so no signal one difference at a time passes it. -/
+theorem crossPull_line_in_each (x r d : Int) : crossPull x d r = crossPull x 0 r + d * (crossPull x 1 r - crossPull x 0 r) := by
+  simp only [crossPull]; constructive_ring
+
+/-- **Miss kept: the cross term signals.** {(1, 1), (0, 0)} and {(1, 0), (0, 1)} share a mix; the cross term reads 1
+against 0. -/
+theorem crossPull_signals : ¬ PairNoSignal (fun v => crossPull 0 v.1 v.2) := by
+  intro h
+  have p := h [(1, 1), (0, 0)] [(1, 0), (0, 1)] rfl rfl rfl
+  exact absurd p (by decide)
+
+/-- **Miss kept: an on-site spring breaks the own zero**, though it sends no signal (`onSite_spring_noSignal`): own
+zero, not no signal, is what makes the pull read its neighbours. -/
+theorem onSite_spring_breaks_ownZero (w : Int) (hw : w ≠ 0) : ¬ KeepsOwnZero (fun x _ _ => -(w * x)) := by
+  intro h
+  have p := h 1 0 0 0
+  have q : -(w * (1 + 0)) = -(w * 0) := p
+  have : w = 0 := calc
+    w = -(-(w * (1 + 0))) := by constructive_ring
+    _ = -(-(w * 0)) := by rw [q]
+    _ = 0 := by constructive_ring
+  exact hw this
+
+/-- The on-site spring −w·x is a straight line, so no signal can't rule it out. -/
+theorem onSite_spring_noSignal (w : Int) : PairNoSignal (fun v => -(w * v.1)) := by
+  intro l l' _ h1 _
+  have g : ∀ m : List (Int × Int), sumOver (fun v => -(w * v.1)) m = -(w * sumOver Prod.fst m) := by
+    intro m; induction m with
+    | nil => simp only [sumOver]; constructive_ring
+    | cons v t ih => simp only [sumOver, ih]; constructive_ring
+  rw [g, g, h1]
 
 end OwnZeroTick

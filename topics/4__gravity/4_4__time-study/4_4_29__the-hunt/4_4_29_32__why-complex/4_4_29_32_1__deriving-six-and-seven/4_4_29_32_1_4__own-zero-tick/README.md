@@ -9,7 +9,8 @@
 **Adopted (Dec 5, 03:06, Brennan: "Both"): axiom 6's tick part now rests on "a pull is a meeting with the neighbours".**
 **Narrowed (Dec 18, 2026, Brennan: "Narrow the flag"): the pull's straight-line part is proved (rounds 5 and 6); the
 three standard reading rules it used are derived in round 7 and came off the flag the same day (Brennan: "Take them
-off"); the flag stays only on building the pull from meetings.**
+off"); the flag stays only on building the pull from meetings, which round 8 derives from locality, own zero and no
+signalling on the pair (Dec 18, 2026); taking it off waits on his word.**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -285,6 +286,53 @@ two, and the third is *nothing outruns the wall*. The three rules came off axiom
 "Take them off"; [AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)),
 so the flag now covers only why a pull is built from meetings with the neighbours.
 
+## Round 8: why a pull is built from meetings with the neighbours (Dec 18, 2026)
+
+> Brennan, Dec 18, 2026, to "Should I start on why a pull is built from meetings, the last part of axiom 6's flag?":
+> "Start on it"
+
+**Result. The last flagged piece of axiom 6 follows from three principles that each do one job, in core Lean, whole
+numbers, free of choice. Locality says a cell's pull reads only itself and its two neighbours. Own zero (axiom 2) makes
+it read only the two differences. No signalling, now for the pair of differences, makes it a straight line in both at
+once. A straight line with whole-number slopes is a meeting of the differences, so the pull is the frame's rest plus a
+meeting with the neighbours, and favouring neither neighbour makes it n times their sum, round 2's built pull.**
+
+![Left: cells at l, x, r and the same three moved; an on-site spring pulls −2 then −5, the meeting pulls 1 both times.
+Middle: the collections {(1, 1), (0, 0)} and {(1, 0), (0, 1)} share a count and sums; the cross term totals 1 against
+0, the meeting 2 against 2. Right: what is left, pull = rest + a·(l − x) + b·(r − x) with whole a and b](figures/pull_from_meetings.png)
+
+30. **Own zero picks the differences.** A pull P(x, l, r) that doesn't change when the frame's zero moves all three
+    alike reads only l − x and r − x (`ownZero_reads_differences`; put c = −x). An on-site spring −w·x is a straight
+    line, so no signalling can't rule it out (`onSite_spring_noSignal`), but it breaks the own zero
+    (`onSite_spring_breaks_ownZero`). Round 1 found this already (item 5); here it is the one job own zero does.
+31. **No signal on the pair picks a straight line.** Read on the pair of differences, two collections with the same
+    count and the same sums, each coordinate apart, have the same mix. Along each axis {c + 1, c − 1} beside {c, c}
+    makes the second difference vanish (`secondDiff_line`), and {(d₁, d₂), (0, 0)} beside {(d₁, 0), (0, d₂)} joins the
+    two lines with nothing between them, so the pull is a straight line in both differences at once
+    (`pairNoSignal_affine`).
+32. **A whole-number mix is a meeting.** Round 2 showed every meeting of the differences is a whole-number mix
+    (`built_linear`). The converse is new here: a copies of the left difference met with b copies of the right, undone
+    for a negative count, read as a·d₁ + b·d₂ (`Built.mix_eval`). So the pull is the frame's rest, round 1's w, plus a
+    meeting with the neighbours (`pull_is_meeting`), and with the mirror, n times the sum (`mirror_equal_strength`).
+
+**Miss kept.** The cross term (l − x)(r − x) keeps the own zero (`crossPull_keepsOwnZero`), favours neither neighbour
+(`crossPull_mirror`), stays inside the wall, and is a straight line in each difference on its own
+(`crossPull_line_in_each`), so round 5's no signal, one displacement at a time, passes it. Only no signal on the pair
+catches it: {(1, 1), (0, 0)} and {(1, 0), (0, 1)} read 1 against 0 (`crossPull_signals`). Round 3 tried every rule one
+at a time and found none that forced a meeting; the pair is what was missing.
+
+**Refactor flagged.** Round 5's `noSignal_iff` now rests on `secondDiff_line` (one comparison at every c), which moved
+up beside it, and `noSignal_nat` is gone (one proof per fact). With `grind` and `omega` swapped for the choice-free
+provers, 20 older proofs on this page came off the choice to-do list; five that lean on division or a case split stay.
+
+**What it still rests on, and what it could become.** Locality (a pull reads only the cell and its two neighbours, the
+wall), axiom 2's own zero, and no signalling read on the pair a cell sees. No signalling on the pair is the same
+principle as round 5's, applied to what the cell actually reads; it is not yet built from a shared record the way round
+6 built the single case, and building it would be the next step. On dial k the same argument would run on the lift,
+where a meeting is a product of whole powers; that is untested here. Whether axiom 6's flag can come off on this is an
+axiom-page change, so it waits for Brennan's word; C121's row ("the meeting reading doesn't follow from the other
+axioms") would need rewording with it, which also waits for him.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -295,7 +343,8 @@ planes come from. This also answers the Reality Check lead that the axioms don't
 own zero builds the displacement as the one thing a tick may read, and meetings build the pull from displacements.
 
 The one new reading is that **a pull is a meeting of a cell with its neighbours**. Nothing forces that: a cubic pull
-and sine sync keep every rule tried here except it (round 3). It is the natural reading once axiom 7 says cells combine only by meeting, so
+and sine sync keep every rule tried here except it (round 3). Round 8 (Dec 18, 2026) found what does force it: own zero together with no signalling on the pair of differences a
+cell reads, which rules out the cross term that slips past every rule taken one at a time. It is the natural reading once axiom 7 says cells combine only by meeting, so
 Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
 ## Assumptions
@@ -318,6 +367,10 @@ Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS
 - Section J: whole numbers. Rule 3 assumes totals add over side picks (axiom 1b). Rule 1 assumes a far reading adds
   over joint records and, on unlinked records, scales the near part by a weight of the far part. Rule 2 assumes a
   reading sends no signal: its total over a collection depends only on the mix Σ v vᵀ.
+- Section K: whole numbers. A pull reads only the cell and its two neighbours (locality, the wall); it keeps the
+  frame's own zero (axiom 2); it sends no signal on the pair of differences (equal count and equal sums, each
+  coordinate apart, give equal totals). The pair version is assumed, not yet built from a shared record. Dial k is
+  untested.
 - Modelling readings: a pull on a cell is its meeting with its neighbours' displacements, built by the operation
   (round 2); a frame's history entries share the frame's zero (axiom 2 on a record, as in C120); the frame's
   zero of rate is its own too (axiom 2 on the step); a tick reads only the last two entries (C113).
@@ -343,12 +396,15 @@ Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS
   whole of round 5. Known (round 7): a parallelogram-law form is quadratic (Jordan and von Neumann 1935); probability
   readings on mixes are expected values (Gleason 1957; Busch 2003 for readings on collections); the update as a
   contraction or partial trace (standard). Ours: the core-Lean, whole-number, choice-free versions, and that the three
-  reading rules axiom 6's proof used follow from additivity, locality and no signalling.
+  reading rules axiom 6's proof used follow from additivity, locality and no signalling. Known (round 8): a function
+  on the integer lattice that respects sums is affine (Cauchy's equation on ℤ², elementary); translation invariance
+  forcing differences (standard). Ours: the core-Lean, choice-free proof that own zero plus no signal on the pair makes
+  a pull a meeting with the neighbours, with the cross term as the rival only the pair rules out.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py). Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py). Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
