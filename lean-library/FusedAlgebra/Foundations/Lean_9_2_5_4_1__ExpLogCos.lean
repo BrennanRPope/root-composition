@@ -37,7 +37,7 @@ open Bracket Moves.ProofGolf.Alternating
 theorem neg_one_pow_even : ∀ n : Nat, ((-1 : Rat)) ^ (2 * n) = 1
   | 0 => by simp
   | n + 1 => by
-    rw [show 2 * (n + 1) = 2 * n + 1 + 1 by omega, view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off, neg_one_pow_even n]; grind
+    rw [show 2 * (n + 1) = 2 * n + 1 + 1 by constructive_linarith, view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off, neg_one_pow_even n]; grind
 
 theorem neg_one_pow_odd (n : Nat) : ((-1 : Rat)) ^ (2 * n + 1) = -1 := by
   rw [view_as_power_with_one_factor_split_off, neg_one_pow_even n]; grind
@@ -45,12 +45,12 @@ theorem neg_one_pow_odd (n : Nat) : ((-1 : Rat)) ^ (2 * n + 1) = -1 := by
 /-- Terms that never grow are smaller further on. -/
 theorem antitone_of_step (a : Nat → Rat) (hdec : ∀ i, a (i + 1) ≤ a i) {n m : Nat} (h : n ≤ m) : a m ≤ a n := by
   induction m with
-  | zero => have : n = 0 := by omega
+  | zero => have : n = 0 := by constructive_linarith
             subst this; exact Rat.le_refl
   | succ m ih =>
     rcases Nat.lt_or_ge n (m + 1) with h' | h'
-    · exact Rat.le_trans (hdec m) (ih (by omega))
-    · have : n = m + 1 := by omega
+    · exact Rat.le_trans (hdec m) (ih (by constructive_linarith))
+    · have : n = m + 1 := by constructive_linarith
       subst this; exact Rat.le_refl
 
 /-- Every fraction is at most the whole number its ceiling gives. -/
@@ -113,16 +113,16 @@ def ofAlternating (a : Nat → Rat) (hpos : ∀ i, 0 ≤ a i) (hdec : ∀ i, a (
     rw [neg_one_pow_even] at h; grind
   lo_up n := by
     have h := (altSum_bracket (2 * n) 2 a hpos hdec).1
-    rw [neg_one_pow_even, show 2 * n + 2 = 2 * (n + 1) by omega] at h; grind
+    rw [neg_one_pow_even, show 2 * n + 2 = 2 * (n + 1) by constructive_linarith] at h; grind
   hi_down n := by
     have h := (altSum_bracket (2 * n + 1) 2 a hpos hdec).1
-    rw [neg_one_pow_odd, show 2 * n + 1 + 2 = 2 * (n + 1) + 1 by omega] at h; grind
+    rw [neg_one_pow_odd, show 2 * n + 1 + 2 = 2 * (n + 1) + 1 by constructive_linarith] at h; grind
   narrows ε hε := by
     obtain ⟨n, hn⟩ := hzero ε hε
     refine ⟨n, ?_⟩
     have h := (altSum_bracket (2 * n) 1 a hpos hdec).2
     rw [neg_one_pow_even] at h
-    have := antitone_of_step a hdec (show n ≤ 2 * n by omega)
+    have := antitone_of_step a hdec (show n ≤ 2 * n by constructive_linarith)
     grind
 
 /-- An alternating sum whose terms are not negative and halve from step 2K on: the first 2K terms are added exactly
@@ -201,13 +201,13 @@ theorem expTerm_half {x : Rat} (hx : 0 ≤ x) {k : Nat} (hk : expStart x ≤ k) 
 
 theorem expSum_mono {x : Rat} (hx : 0 ≤ x) {n m : Nat} (h : n ≤ m) : expSum x n ≤ expSum x m := by
   induction m with
-  | zero => have : n = 0 := by omega
+  | zero => have : n = 0 := by constructive_linarith
             subst this; exact Rat.le_refl
   | succ m ih =>
     rcases Nat.lt_or_ge n (m + 1) with h' | h'
     · have := expTerm_nonneg hx m
-      simp only [expSum]; have := ih (by omega); grind
-    · have : n = m + 1 := by omega
+      simp only [expSum]; have := ih (by constructive_linarith); grind
+    · have : n = m + 1 := by constructive_linarith
       subst this; exact Rat.le_refl
 
 /-- exp x for x ≥ 0: lower cuts are the partial sums, upper cuts add twice the next term (the rest halves). -/
@@ -218,16 +218,16 @@ def expOfNonneg (x : Rat) (hx : 0 ≤ x) : Bracket where
   lo_up n := by
     have := expTerm_nonneg hx (n + expStart x)
     show expSum x (n + expStart x) ≤ expSum x (n + 1 + expStart x)
-    rw [show n + 1 + expStart x = (n + expStart x) + 1 by omega, expSum]; grind
+    rw [show n + 1 + expStart x = (n + expStart x) + 1 by constructive_linarith, expSum]; grind
   hi_down n := by
-    have := expTerm_half hx (show expStart x ≤ n + expStart x by omega)
+    have := expTerm_half hx (show expStart x ≤ n + expStart x by constructive_linarith)
     show expSum x (n + 1 + expStart x) + 2 * expTerm x (n + 1 + expStart x) ≤ _
-    rw [show n + 1 + expStart x = (n + expStart x) + 1 by omega, expSum]; grind
+    rw [show n + 1 + expStart x = (n + expStart x) + 1 by constructive_linarith, expSum]; grind
   narrows ε hε := by
     obtain ⟨n, hn⟩ := halving_to_zero (fun j => expTerm x (j + expStart x))
       (fun j => by
-        have := expTerm_half hx (show expStart x ≤ j + expStart x by omega)
-        rw [show j + 1 + expStart x = (j + expStart x) + 1 by omega]; exact this)
+        have := expTerm_half hx (show expStart x ≤ j + expStart x by constructive_linarith)
+        rw [show j + 1 + expStart x = (j + expStart x) + 1 by constructive_linarith]; exact this)
       (ε / 2) (by grind)
     refine ⟨n, ?_⟩
     grind
@@ -236,8 +236,8 @@ def expOfNonneg (x : Rat) (hx : 0 ≤ x) : Bracket where
 def expOfNonpos (y : Rat) (hy : 0 ≤ y) : Bracket :=
   ofAlternatingFrom (expTerm y) (expStart y) (fun i => expTerm_nonneg hy _)
     (fun i => by
-      have := expTerm_half hy (show expStart y ≤ 2 * expStart y + i by omega)
-      rw [show 2 * expStart y + (i + 1) = (2 * expStart y + i) + 1 by omega]; exact this)
+      have := expTerm_half hy (show expStart y ≤ 2 * expStart y + i by constructive_linarith)
+      rw [show 2 * expStart y + (i + 1) = (2 * expStart y + i) + 1 by constructive_linarith]; exact this)
 
 /-- **exp x** for every fraction x. -/
 def exp (x : Rat) : Bracket :=
@@ -249,7 +249,7 @@ theorem one_add_le_exp (x : Rat) (hx : 0 ≤ x) : ofRat (1 + x) ≤ exp x := by
   apply yield_lower_bound_of_limit_by_every_upper_bracket_end
   intro n
   have h2 : expSum x 2 = 1 + x := by simp [expSum, expTerm]; grind
-  have hm := expSum_mono hx (show 2 ≤ n + expStart x by simp only [expStart]; omega)
+  have hm := expSum_mono hx (show 2 ≤ n + expStart x by simp only [expStart]; constructive_linarith)
   have := expTerm_nonneg hx (n + expStart x)
   show 1 + x ≤ expSum x (n + expStart x) + 2 * expTerm x (n + expStart x)
   grind
@@ -436,11 +436,11 @@ def cos (t : Rat) : Bracket :=
     (fun i => by
       have h := le_ceil_toNat (t * t)
       have hc : ((cosStart t : Nat) : Rat) ≤ ((2 * cosStart t + i : Nat) : Rat) :=
-        Rat.natCast_le_natCast.mpr (by omega)
+        Rat.natCast_le_natCast.mpr (by constructive_linarith)
       have hK : t * t ≤ (cosStart t : Rat) := h
       have hi := Rat.natCast_nonneg (a := 2 * cosStart t + i)
       have := cosTerm_half t (k := 2 * cosStart t + i) (by grind)
-      rw [show 2 * cosStart t + (i + 1) = (2 * cosStart t + i) + 1 by omega]; exact this)
+      rw [show 2 * cosStart t + (i + 1) = (2 * cosStart t + i) + 1 by constructive_linarith]; exact this)
 
 /-- For t² ≤ 2 the sizes never grow from the very first. -/
 theorem cosTerm_step_small (t : Rat) (ht : t * t ≤ 2) (k : Nat) : cosTerm t (k + 1) ≤ cosTerm t k := by
@@ -482,7 +482,7 @@ theorem cos_squeeze (t : Rat) (ht : t * t ≤ 2) :
     have hl := (cos t).lo_le_hi_any 1 n
     have h := (altSum_bracket 2 (2 * cosStart t) (cosTerm t) hpos hdec).1
     have hev : ((-1 : Rat)) ^ 2 = 1 := by decide +kernel
-    rw [hev, show 2 + 2 * cosStart t = 2 * cosStart t + 2 * 1 by omega] at h
+    rw [hev, show 2 + 2 * cosStart t = 2 * cosStart t + 2 * 1 by constructive_linarith] at h
     show 1 - t * t / 2 ≤ (cos t).hi n
     simp only [cos] at hl ⊢; rw [ofAlternatingFrom_lo] at hl
     grind
@@ -492,7 +492,7 @@ theorem cos_squeeze (t : Rat) (ht : t * t ≤ 2) :
     have h := (altSum_bracket 3 (2 * cosStart t + (2 * 1 + 1) - 3) (cosTerm t) hpos hdec).1
     have hod : ((-1 : Rat)) ^ 3 = -1 := by decide +kernel
     rw [hod] at h
-    rw [show 3 + (2 * cosStart t + (2 * 1 + 1) - 3) = 2 * cosStart t + (2 * 1 + 1) by omega] at h
+    rw [show 3 + (2 * cosStart t + (2 * 1 + 1) - 3) = 2 * cosStart t + (2 * 1 + 1) by constructive_linarith] at h
     simp only [cos] at hl ⊢; rw [ofAlternatingFrom_hi] at hl
     grind
 

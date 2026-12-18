@@ -133,7 +133,7 @@ theorem exp_i_t_lands_in_cos_sin (t : Rat) (m : Nat) :
   obtain ⟨B, hB⟩ := sin_holds t m
   refine ⟨A + B, fun N hN => ?_⟩
   rw [expISum_parts]
-  exact ⟨hA N (by omega), hB N (by omega)⟩
+  exact ⟨hA N (by constructive_linarith), hB N (by constructive_linarith)⟩
 
 /-- **e^(iπ) = −1, checked to four places**: at both ends of π's four-place bracket (3.1415 ≤ π ≤ 3.1416), cos is
     within 0.0001 of −1, and sin is above 0 at the left end and below 0 at the right, so it passes through 0 inside

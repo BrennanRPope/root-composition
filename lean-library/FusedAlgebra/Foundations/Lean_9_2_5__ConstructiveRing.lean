@@ -771,6 +771,290 @@ elab "constructive_ac" : tactic => withMainContext do
     throwError "constructive_ac: could not match the goal with the trees read from it"
   goal.assign pf
 
+/-! ## 6. Linear comparisons: `constructive_linarith`
+
+  For the steps core's `omega` and `grind` take on linear comparisons of integers and whole numbers. The goal is
+  negated and every comparison in context is read as `0 ≤ linear form`; Fourier–Motzkin elimination (searching, not
+  proving) finds whole-number multiples of them whose sum is a negative number, and that sum is then checked by
+  `constructive_ring`. The search needs no proof; the only facts used are core's order lemmas on `Int`, which use
+  `propext` at most. Unlike `omega` it does not reason about remainders, division or truncated subtraction (those
+  stay atoms), and it reads products with a numeral as linear and other products as atoms. -/
+
+/-- The last step of a linear-arithmetic certificate: a sum that is at least zero and equals a negative number. -/
+theorem lin_contra {S k : Int} (h : 0 ≤ S) (e : S = k) (hk : decide (0 ≤ k) = false) : False :=
+  of_decide_eq_false hk (e ▸ h)
+
+/-- A linear form over numbered atoms: coefficient per atom, and a constant. -/
+structure LinForm where
+  coeffs : Array Int
+  const : Int
+deriving Inhabited
+
+namespace LinForm
+def get (f : LinForm) (j : Nat) : Int := f.coeffs.getD j 0
+def scale (c : Int) (f : LinForm) : LinForm := ⟨f.coeffs.map (c * ·), c * f.const⟩
+def add (f g : LinForm) : LinForm :=
+  let n := max f.coeffs.size g.coeffs.size
+  ⟨(List.range n).toArray.map (fun j => f.get j + g.get j), f.const + g.const⟩
+def atom (j : Nat) : LinForm := ⟨(List.range (j + 1)).toArray.map (fun i => if i = j then 1 else 0), 0⟩
+def const' (c : Int) : LinForm := ⟨#[], c⟩
+def isConst (f : LinForm) : Bool := f.coeffs.toList.all (fun c => decide (c = 0))
+end LinForm
+
+/-- Atoms seen so far, and which of them are casts of whole numbers (known to be at least zero). -/
+structure LinState where
+  atoms : Array Expr := #[]
+
+/-- `(n : Int)` for a whole number `n`. -/
+def mkIntCast (n : Expr) : Expr := mkApp3 (mkConst ``Nat.cast [0]) (mkConst ``Int) (mkConst ``instNatCastInt) n
+
+partial def linAtom (e : Expr) : StateT LinState MetaM LinForm := do
+  let s ← get
+  match ← s.atoms.findIdxM? (fun a => withReducible (isDefEq a e)) with
+  | some i => return LinForm.atom i
+  | none => set { s with atoms := s.atoms.push e }; return LinForm.atom s.atoms.size
+
+/-- Read an integer expression as a linear form (products with a numeral are linear; other products are atoms). -/
+partial def linearize (e : Expr) : StateT LinState MetaM LinForm := do
+  let e ← instantiateMVars e
+  if let some n := e.int? then return LinForm.const' n
+  match e.getAppFnArgs with
+  | (``HAdd.hAdd, #[_, _, _, _, a, b]) => return (← linearize a).add (← linearize b)
+  | (``HSub.hSub, #[_, _, _, _, a, b]) => return (← linearize a).add ((← linearize b).scale (-1))
+  | (``Neg.neg, #[_, _, a]) => return (← linearize a).scale (-1)
+  | (``HMul.hMul, #[_, _, _, _, a, b]) =>
+    if let some c := a.int? then return (← linearize b).scale c
+    if let some c := b.int? then return (← linearize a).scale c
+    linAtom e
+  | (``Nat.cast, #[_, _, n]) =>
+    if let some c := n.nat? then return LinForm.const' c
+    match n.getAppFnArgs with
+    | (``HAdd.hAdd, #[_, _, _, _, a, b]) => return (← linearize (mkIntCast a)).add (← linearize (mkIntCast b))
+    | (``HMul.hMul, #[_, _, _, _, a, b]) =>
+      if let some c := a.nat? then return (← linearize (mkIntCast b)).scale c
+      if let some c := b.nat? then return (← linearize (mkIntCast a)).scale c
+      linAtom e
+    | (``Nat.succ, #[a]) => return (← linearize (mkIntCast a)).add (LinForm.const' 1)
+    | _ => linAtom e
+  | _ => linAtom e
+
+/-- One fact `0 ≤ e` with its proof, and the record of which input facts (with what multiples) made it. -/
+structure LinFact where
+  form : LinForm
+  comb : Array Nat
+
+/-- Fourier–Motzkin: eliminate atoms one at a time, keeping the multiples of the input facts. -/
+partial def fourierMotzkin (facts : Array LinFact) (nAtoms : Nat) (fuel : Nat := 4000) : Option (Array Nat) := Id.run do
+  let mut cur := facts
+  for f in cur do
+    if f.form.isConst && f.form.const < 0 then return some f.comb
+  for j in List.range nAtoms do
+    let pos := cur.filter (fun f => f.form.get j > 0)
+    let neg := cur.filter (fun f => f.form.get j < 0)
+    let zero := cur.filter (fun f => decide (f.form.get j = 0))
+    let mut next := zero
+    for p in pos do
+      for q in neg do
+        let a := (q.form.get j).natAbs
+        let b := (p.form.get j).natAbs
+        let g := Nat.gcd a b
+        let a := a / g
+        let b := b / g
+        let form := (p.form.scale a).add (q.form.scale b)
+        let n := max p.comb.size q.comb.size
+        let comb := (List.range n).toArray.map (fun i => a * p.comb.getD i 0 + b * q.comb.getD i 0)
+        if form.isConst && form.const < 0 then return some comb
+        next := next.push ⟨form, comb⟩
+    if next.size > fuel then return none
+    cur := next
+  return none
+
+/-- Turn a hypothesis into facts `0 ≤ e` (with proofs), if it is a comparison of integers. -/
+partial def factsOf (h : Expr) (ty : Expr) : MetaM (Array (Expr × Expr)) := do
+  let ty ← instantiateMVars ty
+  let isInt (t : Expr) : MetaM Bool := isDefEq t (mkConst ``Int)
+  let isNat (t : Expr) : MetaM Bool := isDefEq t (mkConst ``Nat)
+  match ty.getAppFnArgs with
+  | (``GE.ge, #[t, i, a, b]) => factsOf h (mkApp4 (mkConst ``LE.le [0]) t i b a)
+  | (``GT.gt, #[t, i, a, b]) => factsOf h (mkApp4 (mkConst ``LT.lt [0]) t i b a)
+  | (``LE.le, #[t, _, a, b]) =>
+    if ← isInt t then return #[(← mkAppM ``HSub.hSub #[b, a], ← mkAppM ``Int.sub_nonneg_of_le #[h])]
+    else if ← isNat t then
+      factsOf (← mkAppM ``Iff.mpr #[mkApp2 (mkConst ``Int.ofNat_le) a b, h]) (← mkAppM ``LE.le #[mkIntCast a, mkIntCast b])
+    else return #[]
+  | (``LT.lt, #[t, _, a, b]) =>
+    if ← isInt t then
+      let a1 ← mkAppM ``HAdd.hAdd #[a, mkIntLit 1]
+      return #[(← mkAppM ``HSub.hSub #[b, a1], ← mkAppM ``Int.sub_nonneg_of_le #[← mkAppM ``Int.add_one_le_of_lt #[h]])]
+    else if ← isNat t then
+      factsOf (← mkAppM ``Iff.mpr #[mkApp2 (mkConst ``Int.ofNat_lt) a b, h]) (← mkAppM ``LT.lt #[mkIntCast a, mkIntCast b])
+    else return #[]
+  | (``Eq, #[t, a, b]) =>
+    if ← isInt t then
+      return #[(← mkAppM ``HSub.hSub #[b, a], ← mkAppM ``Int.sub_nonneg_of_le #[← mkAppM ``Int.le_of_eq #[h]]),
+               (← mkAppM ``HSub.hSub #[a, b], ← mkAppM ``Int.sub_nonneg_of_le #[← mkAppM ``Int.le_of_eq #[← mkEqSymm h]])]
+    else if ← isNat t then
+      factsOf (← mkAppM ``congrArg #[mkConst ``Int.ofNat, h]) (← mkEq (mkIntCast a) (mkIntCast b))
+    else return #[]
+  | (``Not, #[p]) =>
+    let p := match p.getAppFnArgs with
+      | (``GE.ge, #[t, i, a, b]) => mkApp4 (mkConst ``LE.le [0]) t i b a
+      | (``GT.gt, #[t, i, a, b]) => mkApp4 (mkConst ``LT.lt [0]) t i b a
+      | _ => p
+    match p.getAppFnArgs with
+    | (``LE.le, #[t, _, a, b]) =>
+      if ← isInt t then factsOf (← mkAppM ``Int.lt_of_not_ge #[h]) (← mkAppM ``LT.lt #[b, a])
+      else if ← isNat t then factsOf (← mkAppM ``Nat.lt_of_not_le #[h]) (← mkAppM ``LT.lt #[b, a])
+      else return #[]
+    | (``LT.lt, #[t, _, a, b]) =>
+      if ← isInt t then factsOf (← mkAppM ``Int.le_of_not_gt #[h]) (← mkAppM ``LE.le #[b, a])
+      else if ← isNat t then factsOf (← mkAppM ``Nat.le_of_not_lt #[h]) (← mkAppM ``LE.le #[b, a])
+      else return #[]
+    | _ => return #[]
+  | _ => return #[]
+
+/-- Close the goal `False` from the integer comparisons in context, by a Fourier–Motzkin certificate checked with
+`constructive_ring`. -/
+def linarithCore (g : MVarId) : TacticM Unit := g.withContext do
+  let mut raw : Array (Expr × Expr) := #[]
+  for d in ← getLCtx do
+    if d.isImplementationDetail then continue
+    raw := raw ++ (← factsOf d.toExpr d.type)
+  -- casts of whole numbers are at least zero
+  let (forms, st) ← (raw.mapM (fun p => linearize p.1)).run {}
+  let mut facts : Array (Expr × Expr) := raw
+  let mut lin : Array LinForm := forms
+  let mut st := st
+  for a in st.atoms do
+    if let (``Nat.cast, #[_, _, n]) := a.getAppFnArgs then
+      let (f, st') ← (linearize a).run st
+      st := st'
+      facts := facts.push (a, mkApp (mkConst ``Int.natCast_nonneg) n)
+      lin := lin.push f
+  let inputs : Array LinFact := (List.range lin.size).toArray.map fun i =>
+    ⟨lin[i]!, (List.range lin.size).toArray.map (fun j => if i = j then 1 else 0)⟩
+  let some comb := fourierMotzkin inputs st.atoms.size
+    | throwError "constructive_linarith: no combination of the comparisons in context gives a contradiction"
+  -- build 0 ≤ S and S = k
+  let mut sumE : Option Expr := none
+  let mut sumPf : Option Expr := none
+  let mut k : Int := 0
+  for i in List.range facts.size do
+    let c := comb.getD i 0
+    if decide (c = 0) then continue
+    let (e, pf) := facts[i]!
+    let cE : Expr := toExpr (c : Int)
+    let term ← mkAppM ``HMul.hMul #[cE, e]
+    let tpf ← mkAppM ``Int.mul_nonneg #[← mkAppM ``Int.natCast_nonneg #[toExpr c], pf]
+    let tpf ← mkExpectedTypeHint tpf (← mkAppM ``LE.le #[mkIntLit 0, term])
+    k := k + c * lin[i]!.const
+    match sumE, sumPf with
+    | some s, some sp =>
+      let s' ← mkAppM ``HAdd.hAdd #[s, term]
+      sumE := some s'; sumPf := some (← mkAppM ``Int.add_nonneg #[sp, tpf])
+    | _, _ => sumE := some term; sumPf := some tpf
+  let some S := sumE | throwError "constructive_linarith: empty certificate"
+  let some hS := sumPf | throwError "constructive_linarith: empty certificate"
+  let kE : Expr := toExpr k
+  let eqG ← mkFreshExprMVar (← mkEq S kE)
+  let rest ← Tactic.run eqG.mvarId! (evalTactic (← `(tactic|
+    ((try simp only [Int.natCast_add, Int.natCast_mul, Int.cast_ofNat_Int, Int.natCast_succ]); constructive_ring))))
+  unless rest.isEmpty do throwError "constructive_linarith: the certificate did not check"
+  let hk ← mkEqRefl (mkConst ``Bool.false)
+  g.assign (← mkAppOptM ``lin_contra #[S, kE, hS, eqG, hk])
+
+
+
+/-- The atoms the comparisons in context are read over. -/
+def linAtomsOf (g : MVarId) : MetaM (Array Expr) := g.withContext do
+  let mut raw : Array (Expr × Expr) := #[]
+  for d in ← getLCtx do
+    if d.isImplementationDetail then continue
+    raw := raw ++ (← factsOf d.toExpr d.type)
+  let (_, st) ← (raw.mapM (fun p => linearize p.1)).run {}
+  return st.atoms
+
+/-- For each whole-number atom `x / m` or `x % m` with a numeral `m > 0`, add `m * (x / m) + x % m = x` and
+`x % m < m` (true facts, no case split). -/
+def addDivModFacts (g : MVarId) : MetaM MVarId := do
+  let mut g := g
+  let mut seen : Array (Expr × Nat) := #[]
+  for a in ← linAtomsOf g do
+    let some (x, m) := (match a.getAppFnArgs with
+      | (``Nat.cast, #[_, _, n]) => match n.getAppFnArgs with
+        | (``HDiv.hDiv, #[_, _, _, _, x, m]) => some (x, m)
+        | (``HMod.hMod, #[_, _, _, _, x, m]) => some (x, m)
+        | _ => none
+      | _ => none) | continue
+    let some mv := m.nat? | continue
+    if decide (mv = 0) then continue
+    if ← seen.anyM (fun (y, k) => return decide (k = mv) && (← isDefEq y x)) then continue
+    seen := seen.push (x, mv)
+    g ← g.withContext do
+      let e1 := mkApp2 (mkConst ``Nat.div_add_mod) x m
+      let e2 := mkApp3 (mkConst ``Nat.mod_lt) x m (← mkDecideProof (← mkAppM ``LT.lt #[mkNatLit 0, m]))
+      let g ← g.assert `hDivMod (← inferType e1) e1
+      let (_, g) ← g.intro1P
+      let g ← g.assert `hModLt (← inferType e2) e2
+      let (_, g) ← g.intro1P
+      pure g
+  return g
+
+/-- Split on each truncated difference `a - b` of whole numbers (`b ≤ a` or not), then run the search; at most
+`depth` splits. -/
+partial def linarithSplit (g : MVarId) (done : Array Expr) (depth : Nat) : TacticM Unit := do
+  if depth > 0 then
+    for a in ← linAtomsOf g do
+      let some (x, y) := (match a.getAppFnArgs with
+        | (``Nat.cast, #[_, _, n]) => match n.getAppFnArgs with
+          | (``HSub.hSub, #[_, _, _, _, x, y]) => some (x, y)
+          | _ => none
+        | _ => none) | continue
+      if ← done.anyM (fun d => isDefEq d a) then continue
+      let gs ← g.apply (← mkAppOptM ``Decidable.byCases #[← mkAppM ``LE.le #[y, x], mkConst ``False, none])
+      let [gT, gF] := gs | throwError "constructive_linarith: could not split on {a}"
+      let (h, gT) ← gT.intro1P
+      let gT ← gT.withContext do
+        let e := mkApp3 (mkConst ``Nat.sub_add_cancel) x y (mkFVar h)
+        let gT ← gT.assert `hSub (← inferType e) e
+        pure (← gT.intro1P).2
+      let (h, gF) ← gF.intro1P
+      let gF ← gF.withContext do
+        let e ← mkAppM ``Nat.sub_eq_zero_of_le #[← mkAppM ``Nat.le_of_lt #[← mkAppM ``Nat.lt_of_not_le #[mkFVar h]]]
+        let gF ← gF.assert `hSub (← inferType e) e
+        pure (← gF.intro1P).2
+      linarithSplit gT (done.push a) (depth - 1)
+      linarithSplit gF (done.push a) (depth - 1)
+      return
+  linarithCore g
+
+/-- **constructive_linarith**: prove a linear comparison of integers (or whole numbers) from the comparisons in
+context, without choice. The goal is negated, everything is read as `0 ≤ linear form`, a nonnegative combination
+summing to a negative number is found by Fourier–Motzkin elimination, and the combination is checked by
+`constructive_ring`. -/
+syntax "constructive_linarith" : tactic
+
+elab_rules : tactic
+  | `(tactic| constructive_linarith) => do
+    evalTactic (← `(tactic| intros))
+    evalTactic (← `(tactic| first
+      | refine Int.le_antisymm ?_ ?_
+      | refine Nat.le_antisymm ?_ ?_
+      | skip))
+    for g in ← getGoals do
+      setGoals [g]
+      evalTactic (← `(tactic| first
+        | refine Int.not_lt.mp (fun _ => ?_)
+        | refine Int.not_le.mp (fun _ => ?_)
+        | refine Nat.le_of_not_lt (fun _ => ?_)
+        | refine Nat.gt_of_not_le (fun _ => ?_)
+        | intro _
+        | skip))
+      let g ← getMainGoal
+      let g ← if ← isDefEq (← g.getType) (mkConst ``False) then pure g else g.exfalso
+      let g ← addDivModFacts g
+      linarithSplit g #[] 4
+
 /-! ## The tactic at work -/
 
 section Examples
@@ -790,6 +1074,11 @@ example (a b : Nat) : (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by constructive
 example {R : Type} [CommSemiring R] (k a b : R) : a + b + k * a * b = b + a + k * b * a := by constructive_ring
 
 example (a b c : Nat) : a + (b + c) = c + b + a := by constructive_ac
+example (a b c : Int) (h1 : a ≤ b) (h2 : b < c) : a < c := by constructive_linarith
+example (n m : Nat) (h : 2 * n + 3 ≤ m) : n < m := by constructive_linarith
+example (n : Nat) (h : 2 ≤ n) : n = n - 2 + 2 := by constructive_linarith
+example (n : Nat) : n % 3 < 3 ∧ True := ⟨by constructive_linarith, trivial⟩
+example (n : Nat) (h : n % 2 = 1) : n ≠ 2 * (n / 2) := by constructive_linarith
 
 end Examples
 

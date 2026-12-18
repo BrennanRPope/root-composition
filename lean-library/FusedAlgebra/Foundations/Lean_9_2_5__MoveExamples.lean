@@ -299,12 +299,12 @@ example (p : Nat) (hp : CircleOp.Cube.IsPrime p) (x : Int) : CircleOp.Cube.MEq p
 
 -- move: yield prime divides binomial coefficient | query | candidate | Moves.ProofGolf.Fermat.yield_prime_divides_binomial_coefficient
 example (q j : Nat) (hp : CircleOp.Cube.IsPrime (q + 1)) (hj : j < q) : q + 1 ∣ CircleOp.Cube.layer (q + 1) (j + 1) :=
-  Moves.ProofGolf.Fermat.yield_prime_divides_binomial_coefficient hp (by omega) (by omega) (CircleOp.Cube.absorb q j)
+  Moves.ProofGolf.Fermat.yield_prime_divides_binomial_coefficient hp (by constructive_linarith) (by constructive_linarith) (CircleOp.Cube.absorb q j)
 
 -- move: yield period divides size | query | move | Moves.ProofGolf.Loops.yield_period_divides_size
 example : 2 ∣ ([1, 3, 7, 9] : List Nat).length :=
   Moves.ProofGolf.Loops.yield_period_divides_size (g := fun y => 9 * y % 10) (by decide) 4 _ (by decide) (by decide) (by decide)
-    (by decide) (fun x hx k h0 h2 => by obtain rfl : k = 1 := (by omega); revert x; decide)
+    (by decide) (fun x hx k h0 h2 => by obtain rfl : k = 1 := (by constructive_linarith); revert x; decide)
 
 -- move: yield diagonal missing row witness | query | move | Moves.ProofGolf.Cantor.yield_diagonal_missing_row_witness
 example : ∀ n : Nat, (fun x : Nat => x * n % 2 == 1) ≠ fun x => !(x * x % 2 == 1) := Moves.ProofGolf.Cantor.yield_diagonal_missing_row_witness (fun n x => x * n % 2 == 1) _ (by decide)

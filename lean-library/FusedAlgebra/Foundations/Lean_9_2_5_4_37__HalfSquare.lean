@@ -71,8 +71,8 @@ theorem telescope_le (F : Nat → Bracket) (g : Nat → Rat) :
   | 0, _ => by simp only [rsum]; exact (sub_self (F 0)).2
   | N + 1, h => by
     simp only [rsum]
-    refine le_trans (add_ofRat _ _).2 (le_trans (add_le_add (telescope_le F g N fun k hk => h k (by omega))
-      (h N (by omega))) (add_sub_sub _ _ _).1)
+    refine le_trans (add_ofRat _ _).2 (le_trans (add_le_add (telescope_le F g N fun k hk => h k (by constructive_linarith))
+      (h N (by constructive_linarith))) (add_sub_sub _ _ _).1)
 
 /-- Box sums over every rise add up over the whole rise. -/
 theorem le_telescope (F : Nat → Bracket) (g : Nat → Rat) :
@@ -80,8 +80,8 @@ theorem le_telescope (F : Nat → Bracket) (g : Nat → Rat) :
   | 0, _ => by simp only [rsum]; exact (sub_self (F 0)).1
   | N + 1, h => by
     simp only [rsum]
-    exact le_trans (add_sub_sub _ _ _).2 (le_trans (add_le_add (le_telescope F g N fun k hk => h k (by omega))
-      (h N (by omega))) (add_ofRat _ _).1)
+    exact le_trans (add_sub_sub _ _ _).2 (le_trans (add_le_add (le_telescope F g N fun k hk => h k (by constructive_linarith))
+      (h N (by constructive_linarith))) (add_ofRat _ _).1)
 
 /-! ## The move -/
 
@@ -135,7 +135,7 @@ theorem yield_area_equal_by_antiderivative_of_rising_falling (R : RisingFalling 
   have hw : ∀ k, boxPoint a b n (k + 1) - boxPoint a b n k = boxWidth a b n := fun k => by
     rw [boxPoint_succ]; grind
   have hw0 : 0 ≤ boxWidth a b n := by
-    have := hw 0; have := boxPoint_mono hab n (show 0 ≤ 1 by omega); grind
+    have := hw 0; have := boxPoint_mono hab n (show 0 ≤ 1 by constructive_linarith); grind
   have ends : sub (atPt Φ (boxPoint a b n (boxCount n))) (atPt Φ (boxPoint a b n 0)) =
       sub (Φ b ⟨R.le, Rat.le_refl⟩) (Φ a ⟨Rat.le_refl, R.le⟩) := by
     rw [boxPoint_count, boxPoint_zero, atPt_of ⟨R.le, Rat.le_refl⟩, atPt_of ⟨Rat.le_refl, R.le⟩]
@@ -144,8 +144,8 @@ theorem yield_area_equal_by_antiderivative_of_rising_falling (R : RisingFalling 
     rw [← ends]; unfold gridSum
     apply telescope_le (fun k => atPt Φ (boxPoint a b n k))
     intro k hk
-    have h1 := hin k (by omega)
-    have h2 := hin (k + 1) (by omega)
+    have h1 := hin k (by constructive_linarith)
+    have h2 := hin (k + 1) (by constructive_linarith)
     show ofRat _ ≤ sub (atPt Φ _) (atPt Φ _)
     rw [atPt_of h1, atPt_of h2]
     have l := hlo _ _ h1 h2 (by have := hw k; grind)
@@ -157,8 +157,8 @@ theorem yield_area_equal_by_antiderivative_of_rising_falling (R : RisingFalling 
     rw [← ends]; unfold gridSum
     apply le_telescope (fun k => atPt Φ (boxPoint a b n k))
     intro k hk
-    have h1 := hin k (by omega)
-    have h2 := hin (k + 1) (by omega)
+    have h1 := hin k (by constructive_linarith)
+    have h2 := hin (k + 1) (by constructive_linarith)
     show sub (atPt Φ _) (atPt Φ _) ≤ ofRat _
     rw [atPt_of h1, atPt_of h2]
     have u := hhi _ _ h1 h2 (by have := hw k; grind)

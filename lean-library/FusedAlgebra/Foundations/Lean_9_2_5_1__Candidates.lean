@@ -94,7 +94,7 @@ theorem guard_fold {k : R} {P : R → Prop} (h : Guarded k P) : ∀ l : List R, 
 theorem halve {k h a : R} (hh : circK k h h = a) : ∀ n, wpow k h (2 * n) = wpow k a n
   | 0 => rfl
   | n + 1 => by
-    have : 2 * (n + 1) = 2 * n + 1 + 1 := by omega
+    have : 2 * (n + 1) = 2 * n + 1 + 1 := by constructive_linarith
     rw [this, wpow, wpow, circK_assoc, halve hh n, hh, wpow]
 
 end Semiring

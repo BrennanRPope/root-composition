@@ -165,7 +165,7 @@ theorem gamma_half_odd : ∀ N : Nat, gammaAtFraction (2 * N + 1) 1 ≈ ofRat (f
   | 0 => gamma_half_at_one
   | N + 1 => by
     have h := gamma_at_fraction_plus_one_equal_fraction_times_gamma (2 * N + 1) 1
-    rw [show 2 * N + 1 + 1 + 1 = 2 * (N + 1) + 1 by omega] at h
+    rw [show 2 * N + 1 + 1 + 1 = 2 * (N + 1) + 1 by constructive_linarith] at h
     refine equal_trans h (equal_trans (scale_congr_of_nonneg (frac_nonneg _ _) (gamma_half_odd N))
       (equal_trans (scale_ofRat_equal _ _) ?_))
     have e : frac (2 * N + 1) 1 * (fact N : Rat) = (fact (N + 1) : Rat) := by
@@ -181,7 +181,7 @@ theorem gamma_half_even : ∀ n : Nat,
     rw [e]; exact equal_symm (scale_one_equal _)
   | n + 1 => by
     have h := gamma_at_fraction_plus_one_equal_fraction_times_gamma (2 * n) 1
-    rw [show 2 * n + 1 + 1 = 2 * (n + 1) by omega] at h
+    rw [show 2 * n + 1 + 1 = 2 * (n + 1) by constructive_linarith] at h
     refine equal_trans h (equal_trans (scale_congr_of_nonneg (frac_nonneg _ _) (gamma_half_even n))
       (equal_trans (scale_scale _ _ _) ?_))
     have m := middleShare_succ_mul n
@@ -227,7 +227,7 @@ theorem pi_le_wallisRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N :
     · subst h0; grind
     · grind
   have Y := gamma_half_midpoint (2 * N + 1) hk
-  rw [show 2 * N + 1 + 1 = 2 * (N + 1) by omega, show 2 * N + 1 + 2 = 2 * (N + 1) + 1 by omega] at Y
+  rw [show 2 * N + 1 + 1 = 2 * (N + 1) by constructive_linarith, show 2 * N + 1 + 2 = 2 * (N + 1) + 1 by constructive_linarith] at Y
   have L : scale (2 * k) (scale (middleShare (N + 1) * (fact (N + 1) : Rat)) (gammaAtFraction 0 1)) ≤
       add (scale (k * k) (ofRat (fact N : Rat))) (ofRat (fact (N + 1) : Rat)) :=
     le_trans (scale_congr_of_nonneg h2k (gamma_half_even (N + 1))).2
@@ -255,7 +255,7 @@ theorem pi_le_wallisRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N :
     have i := Rat.mul_inv_cancel _ (show 2 * k * (c * (((N : Rat) + 1) * F)) ≠ 0 by grind)
     generalize (2 * k * (c * (((N : Rat) + 1) * F)))⁻¹ = v at i ⊢
     grind
-  have W := wallisRatio_mul_middle (N + 1) (by omega)
+  have W := wallisRatio_mul_middle (N + 1) (by constructive_linarith)
   have one : ((N + 1 : Nat) : Rat) * middleShare (N + 1) * middleShare (N + 1) * (r * r) = 1 := by
     have cN : ((N + 1 : Nat) : Rat) = k * k := by rw [hsq]; push_cast; rfl
     rw [cN]
@@ -271,7 +271,7 @@ theorem wallisRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k = (N : Ra
   have h2k : 0 ≤ 2 * k := by grind
   have hkk : 0 ≤ k * k := Moves.Missing.sq_nonneg k
   have Y := gamma_half_midpoint (2 * (N + 1)) (show 0 ≤ k by grind)
-  rw [show 2 * (N + 1) + 2 = 2 * (N + 2) by omega] at Y
+  rw [show 2 * (N + 1) + 2 = 2 * (N + 2) by constructive_linarith] at Y
   have L : ofRat (2 * k * (fact (N + 1) : Rat)) ≤
       add (scale (k * k) (scale (middleShare (N + 1) * (fact (N + 1) : Rat)) (gammaAtFraction 0 1)))
         (scale (middleShare (N + 2) * (fact (N + 2) : Rat)) (gammaAtFraction 0 1)) :=
@@ -312,7 +312,7 @@ theorem wallisRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k = (N : Ra
   have ht : 0 ≤ 1 + k⁻¹ := by have := Rat.inv_pos.mpr (show (0 : Rat) < k by grind); grind
   refine le_trans (ofRat_le_ofRat ?_) (ofRat_le_scale ht sq)
   -- w(n) ≤ (1 + 1/κ) · r²: with n = κ², this is (2n + 1/2)² ≤ 4n(n + κ)
-  have W := wallisRatio_mul_middle (N + 1) (by omega)
+  have W := wallisRatio_mul_middle (N + 1) (by constructive_linarith)
   have cN : ((N + 1 : Nat) : Rat) = k * k := by rw [hsq]; push_cast; rfl
   rw [cN] at W
   have hw0 : 0 ≤ wallisRatio (N + 1) := Rat.le_of_lt (wallisRatio_pos N)

@@ -75,9 +75,9 @@ theorem expOfNumber_add_equal_mul (X Y : Bracket) :
   have hc : 0 ≤ size s + size t := Rat.add_nonneg (size_nonneg s) (size_nonneg t)
   obtain ⟨M, hM0, hMs, hMε⟩ := expTerm_eventually_le hc
     (n + expStart (cutBound (add X Y)) + expStart (cutBound X) + expStart (cutBound Y)) hε
-  have hst := expOfNumber_holds (add X Y) (add_holds (holds_lo X n) (holds_lo Y n)) (N := M) (by omega)
-  have a := expOfNumber_holds X (holds_lo X n) (N := M) (by omega)
-  have b := expOfNumber_holds Y (holds_lo Y n) (N := M) (by omega)
+  have hst := expOfNumber_holds (add X Y) (add_holds (holds_lo X n) (holds_lo Y n)) (N := M) (by constructive_linarith)
+  have a := expOfNumber_holds X (holds_lo X n) (N := M) (by constructive_linarith)
+  have b := expOfNumber_holds Y (holds_lo Y n) (N := M) (by constructive_linarith)
   have hg := product_gap_le s t hMs
   refine ⟨_, _, hst, mul_holds a b, ?_, ?_⟩ <;> grind
 

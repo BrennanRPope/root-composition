@@ -57,7 +57,7 @@ theorem altSum_cut : ∀ (k n : Nat) (a : Nat → Rat),
   | 0, n, a => by simp only [altSum, Nat.zero_add, Rat.pow_zero, Rat.one_mul]; grind
   | k + 1, n, a => by
     rw [Nat.add_right_comm, altSum, altSum_cut k n (fun i => a (i + 1)), altSum, view_as_power_with_one_factor_split_off]
-    have : (fun i => a (k + i + 1)) = fun i => a (k + 1 + i) := by funext i; congr 1; omega
+    have : (fun i => a (k + i + 1)) = fun i => a (k + 1 + i) := by funext i; congr 1; constructive_linarith
     rw [this]; grind
 
 theorem neg_one_pow_mul_self : ∀ k : Nat, ((-1 : Rat) ^ k) * (-1) ^ k = 1

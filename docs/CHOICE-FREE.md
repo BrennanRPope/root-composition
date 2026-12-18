@@ -107,7 +107,17 @@ their checked versions are in the library.
   try-moves). Base, the rungs, the rung-one semiring and independence are now wholly free of choice; slope-intercept
   keeps one `grind` step (`slope_compose`, where the denominator may be zero and a generic field can't case-split on
   that without decidable equality). Count: 6920 → 6855.
-- **Next:** the rest of the fraction lemmas the number pages use, then a linear-arithmetic prover for `omega`'s steps, then the
+- **Dec 18, 2026: a choice-free linear-arithmetic prover** (step 4). `constructive_linarith` on page 9.2.5 proves
+  linear comparisons of integers and whole numbers from the comparisons in context: it negates the goal, reads every
+  comparison as `0 ≤ linear form`, finds by Fourier–Motzkin elimination whole-number multiples that add up to a
+  negative number, and checks that sum with `constructive_ring`. It also splits on truncated differences `a - b`
+  (`b ≤ a` or not, decidably) and adds `m·(x/m) + x%m = x` and `x%m < m` for a numeral `m`. Core's `omega` reaches
+  choice through its own normaliser; this one uses `propext` at most. Swapped in for 472 of the 567 `omega` steps
+  on the foundation and number pages (the rest need what it doesn't read yet, such as remainders of sums or
+  nonlinear facts). Count: 6855 → 6811; most of those pages still use `grind` elsewhere, so the count falls as
+  those go too.
+- **Next:** the rest of the fraction lemmas the number pages use, `constructive_linarith` on fractions (for `grind`'s
+  inequality steps), then the
   class-level choices of step 2, which change those pages' own axioms and wait for Brennan's yes.
 
 ## Assumptions

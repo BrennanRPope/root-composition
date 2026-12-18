@@ -85,7 +85,7 @@ theorem am_gm_ne : ∀ (l : List Rat), l ≠ [] → (∀ y ∈ l, 0 ≤ y) → l
     x^m·y^n ≤ (m·x^(m+n) + n·y^(m+n))/(m + n) for x, y ≥ 0. -/
 theorem young (x y : Rat) (hx : 0 ≤ x) (hy : 0 ≤ y) (m n : Nat) (hmn : 0 < m + n) :
     x ^ m * y ^ n ≤ (m * x ^ (m + n) + n * y ^ (m + n)) / (m + n) := by
-  obtain ⟨N, hN⟩ : ∃ N, m + n = N + 1 := ⟨m + n - 1, by omega⟩
+  obtain ⟨N, hN⟩ : ∃ N, m + n = N + 1 := ⟨m + n - 1, by constructive_linarith⟩
   let l := List.replicate m (x ^ (m + n)) ++ List.replicate n (y ^ (m + n))
   have hl : l ≠ [] := by
     intro h; have := congrArg List.length h; simp [l] at this; omega

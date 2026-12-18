@@ -34,7 +34,7 @@ theorem sub_mono {X X' Y Y' : Bracket} (hX : X ≤ X') (hY : Y' ≤ Y) : sub X Y
 theorem sixteen_pow : ∀ n : Nat, (16 : Rat) ^ n = 2 ^ (4 * n)
   | 0 => by simp
   | n + 1 => by
-    rw [Rat.pow_succ, sixteen_pow n, show 4 * (n + 1) = 4 * n + 1 + 1 + 1 + 1 by omega, Rat.pow_succ, Rat.pow_succ,
+    rw [Rat.pow_succ, sixteen_pow n, show 4 * (n + 1) = 4 * n + 1 + 1 + 1 + 1 by constructive_linarith, Rat.pow_succ, Rat.pow_succ,
       Rat.pow_succ, Rat.pow_succ]; grind
 
 /-- Log of a whole power: log(x^m) = m·log x. -/
@@ -194,7 +194,7 @@ theorem middleShare_factorials : ∀ n : Nat,
     have hn := Rat.natCast_nonneg (a := n)
     have ih := middleShare_factorials n
     have u : (2 * (n : Rat) + 2)⁻¹ * (2 * (n : Rat) + 2) = 1 := Rat.inv_mul_cancel _ (by grind)
-    rw [show 2 * (n + 1) = 2 * n + 1 + 1 by omega]
+    rw [show 2 * (n + 1) = 2 * n + 1 + 1 by constructive_linarith]
     simp only [middleShare, fact]
     push_cast
     rw [Rat.pow_succ, ← ih]
@@ -283,7 +283,7 @@ theorem log_le_of_le_two_pi (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k) (hup :
   apply le_of_le_add_small
   intro ε hε
   obtain ⟨k, hk⟩ := inv_succ_small ε hε
-  obtain ⟨m, hm⟩ : ∃ m, N k = m + 1 := ⟨N k - 1, by have := hN k; omega⟩
+  obtain ⟨m, hm⟩ : ∃ m, N k = m + 1 := ⟨N k - 1, by have := hN k; constructive_linarith⟩
   have hw := hup k
   rw [hm] at hw
   have c2 : (0 : Rat) ≤ 2 := by decide
@@ -301,7 +301,7 @@ theorem le_log_of_two_pi_le (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k)
   apply le_of_le_add_small
   intro ε hε
   obtain ⟨k, hk⟩ := inv_succ_small (ε / 2) (by grind)
-  obtain ⟨m, hm⟩ : ∃ m, N k = m + 1 := ⟨N k - 1, by have := hN k; omega⟩
+  obtain ⟨m, hm⟩ : ∃ m, N k = m + 1 := ⟨N k - 1, by have := hN k; constructive_linarith⟩
   have hw := hlo k
   rw [hm] at hw
   have hk0 : (0 : Rat) < (k : Rat) + 1 := by

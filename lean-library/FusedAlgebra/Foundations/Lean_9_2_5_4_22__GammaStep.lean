@@ -128,7 +128,7 @@ theorem stepCurve_close (n Q : Nat) (X : Rat) (hX : 0 ≤ X) (k : Nat) :
       overQ Q * u ^ (n + 1) * (expSum (-(u ^ (Q + 1))) (expStart (X ^ (Q + 1)) + k) * (((Q : Rat) + 1) * u ^ Q)) =
     u ^ (n + Q + 1) * expSum (-(u ^ (Q + 1))) (expStart (X ^ (Q + 1)) + k) +
       -frac n Q * (u ^ n * expSum (-(u ^ (Q + 1))) (expStart (X ^ (Q + 1)) + k + 1))
-  rw [show n + Q + 1 = (n + 1) + Q by omega, pow_split u (n + 1) Q]
+  rw [show n + Q + 1 = (n + 1) + Q by constructive_linarith, pow_split u (n + 1) Q]
   have e := overQ_times_q Q
   simp only [frac]
   generalize expSum (-(u ^ (Q + 1))) (expStart (X ^ (Q + 1)) + k + 1) = B
@@ -149,7 +149,7 @@ theorem area_by_parts_at_fraction (n Q : Nat) (X : Rat) (hX : 0 ≤ X) :
     obtain ⟨N0, hN0⟩ := expSum_holds_in_exp (-(X ^ (Q + 1))) m
     refine ⟨N0, fun k hk => ?_⟩
     have h := scale_holds (overQ Q * X ^ (n + 1))
-      (neg_holds (hN0 (expStart (X ^ (Q + 1)) + k + 1) (by omega)))
+      (neg_holds (hN0 (expStart (X ^ (Q + 1)) + k + 1) (by constructive_linarith)))
     have z : (0 : Rat) ^ (n + 1) = 0 := by rw [Rat.pow_succ, Rat.mul_zero]
     have eq : overQ Q * X ^ (n + 1) * expNegAntiderivative (X ^ (Q + 1)) k (X ^ (Q + 1)) -
         overQ Q * (0 : Rat) ^ (n + 1) * expNegAntiderivative (X ^ (Q + 1)) k ((0 : Rat) ^ (Q + 1)) =

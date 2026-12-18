@@ -167,8 +167,8 @@ theorem boxPoint_scale (a b c : Rat) (n k : Nat) : boxPoint (c * a) (c * b) n k 
 theorem floor_sum_scale (m n : Nat) :
     gridSum (c * α) (c * β) (T.floor m) n = c * gridSum α β ((linearPullback hc hαβ T).floor m) n := by
   unfold gridSum; rw [← rsum_mul]; apply rsum_congr; intro k hk
-  have hx := boxPoint_in hαβ n (show k ≤ boxCount n by omega)
-  have hy := boxPoint_in hαβ n (show k + 1 ≤ boxCount n by omega)
+  have hx := boxPoint_in hαβ n (show k ≤ boxCount n by constructive_linarith)
+  have hy := boxPoint_in hαβ n (show k + 1 ≤ boxCount n by constructive_linarith)
   rw [boxPoint_scale, boxPoint_scale, boxWidth_scale]
   unfold RisingFalling.floor
   rw [loAt_of hx, loAt_of hy, loAt_of (linear_in hc hx), loAt_of (linear_in hc hy)]
@@ -179,8 +179,8 @@ theorem floor_sum_scale (m n : Nat) :
 theorem ceiling_sum_scale (m n : Nat) :
     gridSum (c * α) (c * β) (T.ceiling m) n = c * gridSum α β ((linearPullback hc hαβ T).ceiling m) n := by
   unfold gridSum; rw [← rsum_mul]; apply rsum_congr; intro k hk
-  have hx := boxPoint_in hαβ n (show k ≤ boxCount n by omega)
-  have hy := boxPoint_in hαβ n (show k + 1 ≤ boxCount n by omega)
+  have hx := boxPoint_in hαβ n (show k ≤ boxCount n by constructive_linarith)
+  have hy := boxPoint_in hαβ n (show k + 1 ≤ boxCount n by constructive_linarith)
   rw [boxPoint_scale, boxPoint_scale, boxWidth_scale]
   unfold RisingFalling.ceiling
   rw [hiAt_of hx, hiAt_of hy, hiAt_of (linear_in hc hx), hiAt_of (linear_in hc hy)]

@@ -39,7 +39,7 @@ theorem eventually_all_of (P : Nat → Nat → Prop) (h : ∀ k, ∃ m0, ∀ m, 
     ∀ N, ∃ M, ∀ m, M ≤ m → ∀ k, k ≤ N → P k m
   | 0 => by
     obtain ⟨m0, hm0⟩ := h 0
-    exact ⟨m0, fun m hm k hk => by have : k = 0 := by omega
+    exact ⟨m0, fun m hm k hk => by have : k = 0 := by constructive_linarith
                                    subst this; exact hm0 m hm⟩
   | N + 1 => by
     obtain ⟨M, hM⟩ := eventually_all_of P h N
@@ -47,7 +47,7 @@ theorem eventually_all_of (P : Nat → Nat → Prop) (h : ∀ k, ∃ m0, ∀ m, 
     exact ⟨max M m0, fun m hm k hk => by
       rcases Nat.lt_or_ge k (N + 1) with hk' | hk'
       · exact hM m (by omega) k (by omega)
-      · have : k = N + 1 := by omega
+      · have : k = N + 1 := by constructive_linarith
         subst this; exact hm0 m (by omega)⟩
 
 /-- Adding a grid of cells row by row or column by column gives the same sum. -/
@@ -418,7 +418,7 @@ theorem wedge_gap (ε : Rat) (hε : 0 < ε) : ∃ nx ns m,
     rw [← rsum_sub]; apply rsum_congr; intro k _; grind
   have tel := rsum_telescope (fun k => Cm (sj k)) K
   have bound : rsum (fun k => Cp (sj k) - Cm (sj k)) K ≤ rsum (fun _ => ε / 2) K :=
-    CircleOp.E.rsum_le _ _ _ fun k hk => hM M (Nat.le_refl _) k (by omega) (by omega)
+    CircleOp.E.rsum_le _ _ _ fun k hk => hM M (Nat.le_refl _) k (by constructive_linarith) (by constructive_linarith)
   rw [rsum_const] at bound
   have hw0 : 0 ≤ w := boxWidth_nonneg (by decide) ns
   have hwK : w * (K : Rat) = 1 - 0 := boxWidth_mul_count 0 1 ns

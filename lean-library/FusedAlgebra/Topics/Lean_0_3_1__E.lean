@@ -83,7 +83,7 @@ theorem layer_fact_le (n k : Nat) : layer n k * fact k ≤ n ^ k := by
 theorem collisions (n : Nat) : ∀ k, k ≤ n → n * n ^ k ≤ n * fall n k + tri k * n ^ k
   | 0, _ => by simp [fall, tri]
   | k + 1, h => by
-    have ih := collisions n k (by omega)
+    have ih := collisions n k (by constructive_linarith)
     have hF := fall_le_pow n k
     show n * (n ^ k * n) ≤ n * (fall n k * (n - k)) + (tri k + k) * (n ^ k * n)
     have hsplit : n = (n - k) + k := by omega
@@ -101,17 +101,17 @@ theorem pow2_le_fact : ∀ N, 2 ^ N ≤ fact (N + 1)
   | N + 1 => by
     have ih := pow2_le_fact N
     show 2 ^ N * 2 ≤ (N + 2) * fact (N + 1)
-    have : 2 ^ N * 2 ≤ fact (N + 1) * (N + 2) := Nat.mul_le_mul ih (by omega)
+    have : 2 ^ N * 2 ≤ fact (N + 1) * (N + 2) := Nat.mul_le_mul ih (by constructive_linarith)
     rw [Nat.mul_comm (N + 2)]; exact this
 
 theorem tri_mono {j k : Nat} (h : j ≤ k) : tri j ≤ tri k := by
   induction k with
-  | zero => have : j = 0 := by omega
+  | zero => have : j = 0 := by constructive_linarith
             subst this; exact Nat.le_refl _
   | succ k ih =>
     rcases Nat.lt_or_ge j (k + 1) with hj | hj
-    · exact Nat.le_trans (ih (by omega)) (by simp [tri])
-    · have : j = k + 1 := by omega
+    · exact Nat.le_trans (ih (by constructive_linarith)) (by simp [tri])
+    · have : j = k + 1 := by constructive_linarith
       subst this; exact Nat.le_refl _
 
 /-- **Bernoulli, with room to spare.** (c+1)^(k+2) + (k+1)(c+1)^k ≤ c^(k+2) + (k+2)(c+1)^(k+1). -/
@@ -144,24 +144,24 @@ theorem stair_nat_lt (m : Nat) :
   have hc : (m + 1) * (m + 3) + 1 = (m + 2) ^ 2 := by grind
   rw [hc, ← Nat.pow_mul, ← Nat.pow_mul, ← Nat.pow_mul, Nat.mul_pow] at hb
   have e1 : (m + 2) ^ (2 * (m + 2)) = (m + 2) ^ (2 * m) * (m + 2) ^ 4 := by
-    have : 2 * (m + 2) = 2 * m + 4 := by omega
+    have : 2 * (m + 2) = 2 * m + 4 := by constructive_linarith
     rw [this, Nat.pow_add]
   have e2 : (m + 2) ^ (2 * (m + 1)) = (m + 2) ^ (2 * m) * (m + 2) ^ 2 := by
-    have : 2 * (m + 1) = 2 * m + 2 := by omega
+    have : 2 * (m + 1) = 2 * m + 2 := by constructive_linarith
     rw [this, Nat.pow_add]
   have e3 : (m + 2) ^ (2 * (m + 1) + 1) = (m + 2) ^ (2 * m) * (m + 2) ^ 3 := by
-    have : 2 * (m + 1) + 1 = 2 * m + 3 := by omega
+    have : 2 * (m + 1) + 1 = 2 * m + 3 := by constructive_linarith
     rw [this, Nat.pow_add]
   have e4 : (m + 1) ^ (m + 2) = (m + 1) * (m + 1) ^ (m + 1) := by rw [Nat.pow_succ, Nat.mul_comm]
   rw [e1, e2, e4, Nat.mul_assoc (m + 1)] at hb
   rw [e3]
-  have hQ : 0 < (m + 2) ^ (2 * m) := Nat.pow_pos (by omega)
+  have hQ : 0 < (m + 2) ^ (2 * m) := Nat.pow_pos (by constructive_linarith)
   generalize (m + 2) ^ (2 * m) = Q at *
   generalize (m + 1) ^ (m + 1) * (m + 3) ^ (m + 2) = R at *
   have hb' : (m + 1) * (Q * (m + 2) ^ 3 + Q) ≤ (m + 1) * R := by
     grind
-  have := Nat.le_of_mul_le_mul_left hb' (by omega)
-  omega
+  have := Nat.le_of_mul_le_mul_left hb' (by constructive_linarith)
+  constructive_linarith
 
 
 /-! ## The circle operation on the rationals -/
@@ -188,28 +188,28 @@ theorem rsum_le (f g : Nat → Rat) : ∀ m, (∀ k, k < m → f k ≤ g k) → 
   | 0, _ => Rat.le_refl
   | m + 1, h => by
     simp only [rsum]
-    have := rsum_le f g m (fun k hk => h k (by omega))
-    have := h m (by omega)
+    have := rsum_le f g m (fun k hk => h k (by constructive_linarith))
+    have := h m (by constructive_linarith)
     grind
 
 theorem rsum_nonneg (f : Nat → Rat) : ∀ m, (∀ k, k < m → 0 ≤ f k) → 0 ≤ rsum f m
   | 0, _ => Rat.le_refl
   | m + 1, h => by
     simp only [rsum]
-    have := rsum_nonneg f m (fun k hk => h k (by omega))
-    have := h m (by omega)
+    have := rsum_nonneg f m (fun k hk => h k (by constructive_linarith))
+    have := h m (by constructive_linarith)
     grind
 
 /-- More nonnegative terms, bigger sum. -/
 theorem rsum_mono (f : Nat → Rat) (hf : ∀ k, 0 ≤ f k) {m m' : Nat} (h : m ≤ m') :
     rsum f m ≤ rsum f m' := by
   induction m' with
-  | zero => have : m = 0 := by omega
+  | zero => have : m = 0 := by constructive_linarith
             subst this; exact Rat.le_refl
   | succ m' ih =>
     rcases Nat.lt_or_ge m (m' + 1) with hm | hm
-    · have := ih (by omega); have := hf m'; simp only [rsum]; grind
-    · have : m = m' + 1 := by omega
+    · have := ih (by constructive_linarith); have := hf m'; simp only [rsum]; grind
+    · have : m = m' + 1 := by constructive_linarith
       subst this; exact Rat.le_refl
 
 /-! ## The cube's corners, weighted -/
@@ -222,7 +222,7 @@ theorem binomial (n : Nat) (x : Rat) :
   | succ n ih =>
     have hT : rsum (fun k => (layer n (k + 1) : Rat) * x ^ (k + 1)) (n + 1)
         = rsum (fun k => (layer n k : Rat) * x ^ k) (n + 1) - 1 := by
-      rw [rsum_shift (fun k => (layer n k : Rat) * x ^ k), rsum, layer_eq_zero n (n + 1) (by omega)]
+      rw [rsum_shift (fun k => (layer n k : Rat) * x ^ k), rsum, layer_eq_zero n (n + 1) (by constructive_linarith)]
       simp [layer_zero_right] <;> grind
     have step : rsum (fun k => (layer (n + 1) k : Rat) * x ^ k) (n + 1 + 1)
         = x * rsum (fun k => (layer n k : Rat) * x ^ k) (n + 1)
@@ -283,7 +283,7 @@ theorem wt_nonneg (n k : Nat) : 0 ≤ wt n k := by
 
 /-- **Each layer is at most 1/k!.** C(n,k)/nᵏ ≤ 1/k!. -/
 theorem wt_le (n k : Nat) (hn : 1 ≤ n) : wt n k ≤ 1 / (fact k : Rat) := by
-  have hN : (n : Rat) ≠ 0 := natcast_ne (by omega)
+  have hN : (n : Rat) ≠ 0 := natcast_ne (by constructive_linarith)
   have hu := inv_pow_mul (n : Rat) hN k
   have hb : (layer n k : Rat) * (fact k : Rat) ≤ (n : Rat) ^ k := by
     have := Rat.natCast_le_natCast.mpr (layer_fact_le n k)
@@ -301,7 +301,7 @@ theorem wt_le (n k : Nat) (hn : 1 ≤ n) : wt n k ≤ 1 / (fact k : Rat) := by
 /-- **Each layer is at least 1/k! minus its collisions.** 1/k! ≤ C(n,k)/nᵏ + C(k,2)/(n·k!). -/
 theorem wt_ge (n k : Nat) (hn : 1 ≤ n) (hk : k ≤ n) :
     1 / (fact k : Rat) ≤ wt n k + (tri k : Rat) / ((n : Rat) * (fact k : Rat)) := by
-  have hN0 : (0 : Rat) < (n : Rat) := Rat.natCast_pos.mpr (by omega)
+  have hN0 : (0 : Rat) < (n : Rat) := Rat.natCast_pos.mpr (by constructive_linarith)
   have hN : (n : Rat) ≠ 0 := Rat.ne_of_gt hN0
   have hK := fact_cast_pos k
   have hu := inv_pow_mul (n : Rat) hN k
@@ -374,7 +374,7 @@ theorem s_lt_three (N : Nat) : s N < 3 := by
   grind
 
 theorem s_mono {N M : Nat} (h : N ≤ M) : s N ≤ s M :=
-  rsum_mono _ (fun k => one_div_nonneg (Rat.le_of_lt (fact_cast_pos k))) (by omega)
+  rsum_mono _ (fun k => one_div_nonneg (Rat.le_of_lt (fact_cast_pos k))) (by constructive_linarith)
 
 theorem s_le_u (N : Nat) : s N ≤ u N := by
   unfold u
@@ -408,11 +408,11 @@ theorem u_step (N : Nat) (hN : 1 ≤ N) : u (N + 1) ≤ u N := by
 
 theorem u_anti {N M : Nat} (hN : 1 ≤ N) (h : N ≤ M) : u M ≤ u N := by
   induction M with
-  | zero => omega
+  | zero => constructive_linarith
   | succ M ih =>
     rcases Nat.lt_or_ge N (M + 1) with hm | hm
-    · exact Rat.le_trans (u_step M (by omega)) (ih (by omega))
-    · have : N = M + 1 := by omega
+    · exact Rat.le_trans (u_step M (by constructive_linarith)) (ih (by constructive_linarith))
+    · have : N = M + 1 := by constructive_linarith
       subst this; exact Rat.le_refl
 
 /-- **The ceiling.** Every step of the staircase sits under every u N. -/
@@ -424,21 +424,21 @@ theorem stair_le_u (n N : Nat) (hn : 1 ≤ n) (hN : 1 ≤ N) : stair n ≤ u N :
 /-- **The floor.** For n ≥ N, the staircase is within 3·C(N,2)/n of s N. -/
 theorem s_le_stair (n N : Nat) (hn : 1 ≤ n) (hNn : N ≤ n) :
     s N - 3 * (tri N : Rat) / (n : Rat) ≤ stair n := by
-  have hN0 : (0 : Rat) < (n : Rat) := Rat.natCast_pos.mpr (by omega)
+  have hN0 : (0 : Rat) < (n : Rat) := Rat.natCast_pos.mpr (by constructive_linarith)
   obtain ⟨c, hc⟩ : ∃ c : Rat, c = (tri N : Rat) / (n : Rat) := ⟨_, rfl⟩
   have hc0 : 0 ≤ c := by
     rw [hc]; exact le_div_of_mul_le hN0 (by have : (0:Rat) ≤ (tri N : Rat) := Rat.natCast_nonneg; grind)
   -- drop the layers above N
   have h1 : rsum (wt n) (N + 1) ≤ stair n := by
-    rw [stair_eq_cube]; exact rsum_mono _ (wt_nonneg n) (by omega)
+    rw [stair_eq_cube]; exact rsum_mono _ (wt_nonneg n) (by constructive_linarith)
   -- each kept layer is at least 1/k! - c/k!
   have h2 : rsum (fun k => 1 / (fact k : Rat) + (-c) * (1 / (fact k : Rat))) (N + 1) ≤ rsum (wt n) (N + 1) := by
     apply rsum_le
     intro k hk
-    have hg := wt_ge n k hn (by omega)
+    have hg := wt_ge n k hn (by constructive_linarith)
     have hK := fact_cast_pos k
     have ht : (tri k : Rat) / ((n : Rat) * (fact k : Rat)) ≤ c * (1 / (fact k : Rat)) := by
-      have htk : (tri k : Rat) ≤ (tri N : Rat) := Rat.natCast_le_natCast.mpr (tri_mono (by omega))
+      have htk : (tri k : Rat) ≤ (tri N : Rat) := Rat.natCast_le_natCast.mpr (tri_mono (by constructive_linarith))
       apply Rat.not_lt.mp
       intro hlt
       have hNK : 0 < (n : Rat) * (fact k : Rat) := Rat.mul_pos hN0 hK
@@ -462,19 +462,19 @@ theorem stair_lt_succ (n : Nat) (hn : 1 ≤ n) : stair n < stair (n + 1) := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   have hA : stair (m + 1) * ((m + 1 : Nat) : Rat) ^ (m + 1) = ((m + 2 : Nat) : Rat) ^ (m + 1) := by
     unfold stair; rw [← mul_pow']; congr 1
-    have : ((m + 1 : Nat) : Rat) ≠ 0 := natcast_ne (by omega)
+    have : ((m + 1 : Nat) : Rat) ≠ 0 := natcast_ne (by constructive_linarith)
     rw [Rat.natCast_add, Rat.natCast_add] at *; grind
   have hB : stair (m + 2) * ((m + 2 : Nat) : Rat) ^ (m + 2) = ((m + 3 : Nat) : Rat) ^ (m + 2) := by
     unfold stair; rw [← mul_pow']; congr 1
-    have : ((m + 2 : Nat) : Rat) ≠ 0 := natcast_ne (by omega)
+    have : ((m + 2 : Nat) : Rat) ≠ 0 := natcast_ne (by constructive_linarith)
     rw [Rat.natCast_add, Rat.natCast_add] at *; grind
   have hnat := Rat.natCast_lt_natCast.mpr (stair_nat_lt m)
   simp only [Rat.natCast_mul, Rat.natCast_pow] at hnat
   have e : ((m + 2 : Nat) : Rat) ^ (2 * (m + 1) + 1) = ((m + 2 : Nat) : Rat) ^ (m + 1) * ((m + 2 : Nat) : Rat) ^ (m + 2) := by
-    rw [← pow_add']; congr 1; omega
+    rw [← pow_add']; congr 1; constructive_linarith
   rw [e, ← hA, ← hB] at hnat
-  have hP : (0 : Rat) < ((m + 1 : Nat) : Rat) ^ (m + 1) := Rat.pow_pos (Rat.natCast_pos.mpr (by omega))
-  have hS : (0 : Rat) < ((m + 2 : Nat) : Rat) ^ (m + 2) := Rat.pow_pos (Rat.natCast_pos.mpr (by omega))
+  have hP : (0 : Rat) < ((m + 1 : Nat) : Rat) ^ (m + 1) := Rat.pow_pos (Rat.natCast_pos.mpr (by constructive_linarith))
+  have hS : (0 : Rat) < ((m + 2 : Nat) : Rat) ^ (m + 2) := Rat.pow_pos (Rat.natCast_pos.mpr (by constructive_linarith))
   have hPS := Rat.mul_pos hP hS
   apply Rat.lt_of_mul_lt_mul_right (c := ((m + 1 : Nat) : Rat) ^ (m + 1) * ((m + 2 : Nat) : Rat) ^ (m + 2)) _ (Rat.le_of_lt hPS)
   generalize ((m + 1 : Nat) : Rat) ^ (m + 1) = P at *

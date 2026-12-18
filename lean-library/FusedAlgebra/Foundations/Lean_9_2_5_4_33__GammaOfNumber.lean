@@ -724,7 +724,7 @@ def gammaShells : ShellBounds where
   nearC_nonneg := nearConst_nonneg hσ0
   farC_nonneg := farConst_nonneg K
   near_shell k := by
-    have sh := inner_shell_le S hS hσ0 hσ (k + 1) (by omega) (innerEnd_pos (k + 1)) (innerEnd_succ_le k)
+    have sh := inner_shell_le S hS hσ0 hσ (k + 1) (by constructive_linarith) (innerEnd_pos (k + 1)) (innerEnd_succ_le k)
     have e1 : ((k + 1 : Nat) : Rat)⁻¹ = overNext k := by simp only [overNext]; push_cast; rfl
     have e2 : (((k + 1 : Nat) : Rat) + 1)⁻¹ = overNext (k + 1) := by simp only [overNext]
     rw [e1, e2] at sh

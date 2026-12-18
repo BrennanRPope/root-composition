@@ -285,7 +285,7 @@ theorem e_equal_exp_one : e ≈ exp 1 := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
   have h1 : (exp 1).Holds n ((exp 1).lo n) := holds_lo _ n
-  have h2 : e.Holds n (e.lo (n + 2)) := holds_lo_later e (by omega)
+  have h2 : e.Holds n (e.lo (n + 2)) := holds_lo_later e (by constructive_linarith)
   refine ⟨(exp 1).lo n, ?_, h1⟩
   have eq : (exp 1).lo n = e.lo (n + 2) := by
     simp only [exp, show (0 : Rat) ≤ 1 by decide, ↓reduceDIte]
@@ -305,7 +305,7 @@ theorem exp_zero_equal_one : exp 0 ≈ ofRat 1 := by
     | succ L ih => rw [expSum, ih, t0]; decide +kernel
   simp only [exp, show (0 : Rat) ≤ 0 by decide, ↓reduceDIte]
   have hs : n + expStart 0 = (n + expStart 0 - 1) + 1 := by
-    have : 1 ≤ expStart 0 := by unfold expStart; omega
+    have : 1 ≤ expStart 0 := by unfold expStart; constructive_linarith
     omega
   constructor
   · show expSum 0 (n + expStart 0) ≤ 1
@@ -329,38 +329,38 @@ def runMin (b : Nat → Rat) : Nat → Rat
   | n + 1 => if b (n + 1) ≤ runMin b n then b (n + 1) else runMin b n
 
 theorem le_runMax (a : Nat → Rat) : ∀ n k, k ≤ n → a k ≤ runMax a n
-  | 0, k, h => by have : k = 0 := by omega
+  | 0, k, h => by have : k = 0 := by constructive_linarith
                   subst this; exact Rat.le_refl
   | n + 1, k, h => by
     have ih := le_runMax a n
     simp only [runMax]
     rcases Nat.lt_or_ge k (n + 1) with h' | h'
-    · have := ih k (by omega); split <;> grind
-    · have : k = n + 1 := by omega
+    · have := ih k (by constructive_linarith); split <;> grind
+    · have : k = n + 1 := by constructive_linarith
       subst this; split <;> grind
 
 theorem runMax_le (a : Nat → Rat) {p : Rat} : ∀ n, (∀ k, k ≤ n → a k ≤ p) → runMax a n ≤ p
   | 0, h => h 0 (Nat.le_refl 0)
   | n + 1, h => by
-    have ih := runMax_le a n (fun k hk => h k (by omega))
+    have ih := runMax_le a n (fun k hk => h k (by constructive_linarith))
     have := h (n + 1) (Nat.le_refl _)
     simp only [runMax]; split <;> grind
 
 theorem runMin_le (b : Nat → Rat) : ∀ n k, k ≤ n → runMin b n ≤ b k
-  | 0, k, h => by have : k = 0 := by omega
+  | 0, k, h => by have : k = 0 := by constructive_linarith
                   subst this; exact Rat.le_refl
   | n + 1, k, h => by
     have ih := runMin_le b n
     simp only [runMin]
     rcases Nat.lt_or_ge k (n + 1) with h' | h'
-    · have := ih k (by omega); split <;> grind
-    · have : k = n + 1 := by omega
+    · have := ih k (by constructive_linarith); split <;> grind
+    · have : k = n + 1 := by constructive_linarith
       subst this; split <;> grind
 
 theorem le_runMin (b : Nat → Rat) {p : Rat} : ∀ n, (∀ k, k ≤ n → p ≤ b k) → p ≤ runMin b n
   | 0, h => h 0 (Nat.le_refl 0)
   | n + 1, h => by
-    have ih := le_runMin b n (fun k hk => h k (by omega))
+    have ih := le_runMin b n (fun k hk => h k (by constructive_linarith))
     have := h (n + 1) (Nat.le_refl _)
     simp only [runMin]; split <;> grind
 
@@ -372,8 +372,8 @@ def ofConsistentCuts (a b : Nat → Rat) (hab : ∀ k j, a k ≤ b j) (hw : ∀ 
   lo := runMax a
   hi := runMin b
   lo_le_hi n := runMax_le a n (fun k _ => le_runMin b n (fun j _ => hab k j))
-  lo_up n := runMax_le a n (fun k hk => le_runMax a (n + 1) k (by omega))
-  hi_down n := le_runMin b n (fun k hk => runMin_le b (n + 1) k (by omega))
+  lo_up n := runMax_le a n (fun k hk => le_runMax a (n + 1) k (by constructive_linarith))
+  hi_down n := le_runMin b n (fun k hk => runMin_le b (n + 1) k (by constructive_linarith))
   narrows ε hε := by
     obtain ⟨k, hk⟩ := hw ε hε
     have := le_runMax a k k (Nat.le_refl k)

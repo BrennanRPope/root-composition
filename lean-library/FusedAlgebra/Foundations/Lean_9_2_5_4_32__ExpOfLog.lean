@@ -382,7 +382,7 @@ theorem le_of_le_add_every {a b : Rat} (h : ∀ δ : Rat, 0 < δ → a ≤ b + �
 theorem enough_steps {y δ : Rat} (hy : 1 ≤ y) (hδ : 0 < δ) :
     ∃ N : Nat, 0 < N ∧ 2 * ((y - 1) * (N : Rat)⁻¹) ≤ 1 ∧ 2 * ((y - 1) * (N : Rat)⁻¹) * (y - 1) ≤ δ := by
   let A := 2 * (y - 1) * (y - 1) * δ⁻¹ + 2 * (y - 1)
-  refine ⟨A.ceil.toNat + 1, by omega, ?_⟩
+  refine ⟨A.ceil.toNat + 1, by constructive_linarith, ?_⟩
   have hA := le_ceil_toNat A
   have hNA : A + 1 ≤ ((A.ceil.toNat + 1 : Nat) : Rat) := by push_cast; grind
   generalize ((A.ceil.toNat + 1 : Nat) : Rat) = M at hNA ⊢

@@ -325,12 +325,12 @@ def gammaEnd : Nat → Rat → Bracket
 theorem gammaEnd_holds (X : Rat) : ∀ n m, ∃ N0, ∀ L, N0 ≤ L → (gammaEnd n X).Holds m (gammaAnti n L X)
   | 0, m => by
     obtain ⟨N0, hN0⟩ := expSum_holds_in_exp (-X) m
-    exact ⟨N0, fun L hL => neg_holds (hN0 (L + 1) (by omega))⟩
+    exact ⟨N0, fun L hL => neg_holds (hN0 (L + 1) (by constructive_linarith))⟩
   | n + 1, m => by
     obtain ⟨N0, hN0⟩ := expSum_holds_in_exp (-X) m
     obtain ⟨N1, hN1⟩ := gammaEnd_holds X n m
-    exact ⟨N0 + N1, fun L hL => add_holds (neg_holds (scale_holds _ (hN0 (L + 1) (by omega))))
-      (scale_holds _ (hN1 (L + 1) (by omega)))⟩
+    exact ⟨N0 + N1, fun L hL => add_holds (neg_holds (scale_holds _ (hN0 (L + 1) (by constructive_linarith))))
+      (scale_holds _ (hN1 (L + 1) (by constructive_linarith)))⟩
 
 /-- **∫₀^X tⁿ e^(−t) dt = n! + (the far-end value)**, for every whole n and fraction X ≥ 0, by **yield area equal by
     antiderivative** with the antiderivative by parts. -/
@@ -341,7 +341,7 @@ theorem area_under_power_times_exp_neg (n : Nat) (X : Rat) (hX : 0 ≤ X) :
   intro m
   obtain ⟨N0, hN0⟩ := gammaEnd_holds X n m
   refine ⟨N0, fun k hk => ?_⟩
-  have h := add_holds (hN0 (expStart X + k) (by omega)) (ofRat_holds (fact n : Rat) m)
+  have h := add_holds (hN0 (expStart X + k) (by constructive_linarith)) (ofRat_holds (fact n : Rat) m)
   rw [gammaAnti_at_zero]
   have e : gammaAnti n (expStart X + k) X - -(fact n : Rat) = gammaAnti n (expStart X + k) X + (fact n : Rat) := by
     grind
@@ -363,7 +363,7 @@ theorem expTerm_mul_fact (x : Rat) : ∀ k, expTerm x k * (fact k : Rat) = x ^ k
 
 theorem expTerm_le_expSum {x : Rat} (hx : 0 ≤ x) {k L : Nat} (h : k < L) : expTerm x k ≤ expSum x L := by
   have h0 := expSum_mono hx (Nat.zero_le k)
-  have h1 := expSum_mono hx (show k + 1 ≤ L by omega)
+  have h1 := expSum_mono hx (show k + 1 ≤ L by constructive_linarith)
   simp only [expSum] at h0 h1
   grind
 
@@ -373,13 +373,13 @@ theorem expSum_neg_times_power_eventually (x : Rat) (hx : 0 ≤ x) (i : Nat) :
   have hc : 0 ≤ size x + size (-x) := Rat.add_nonneg (size_nonneg x) (size_nonneg (-x))
   obtain ⟨K, hK, hT⟩ := expTerm_eventually_at_most_half _ hc
   refine ⟨K + i + 2, fun N hN => ?_⟩
-  have hg := product_gap_le x (-x) (show expStart (size x + size (-x)) ≤ N by omega)
-  have ht := hT N (by omega)
+  have hg := product_gap_le x (-x) (show expStart (size x + size (-x)) ≤ N by constructive_linarith)
+  have ht := hT N (by constructive_linarith)
   rw [show x + -x = 0 by grind] at hg
   have h1 : expSum 0 N = 1 := by
-    have := expSum_zero_succ (N - 1); rw [show N - 1 + 1 = N by omega] at this; exact this
+    have := expSum_zero_succ (N - 1); rw [show N - 1 + 1 = N by constructive_linarith] at this; exact this
   rw [h1] at hg
-  have hs2 : 2 ≤ N := by omega
+  have hs2 : 2 ≤ N := by constructive_linarith
   have h2 : expSum x 2 = 1 + x := by simp [expSum, expTerm]; grind
   have hS : 1 + x ≤ expSum x N := h2 ▸ expSum_mono hx hs2
   have hpos : 0 ≤ expSum (-x) N := by
@@ -389,7 +389,7 @@ theorem expSum_neg_times_power_eventually (x : Rat) (hx : 0 ≤ x) (i : Nat) :
       (show 0 < -expSum (-x) N by grind)
     grind
   refine ⟨hpos, ?_⟩
-  have hterm := expTerm_le_expSum hx (show i + 1 < N by omega)
+  have hterm := expTerm_le_expSum hx (show i + 1 < N by constructive_linarith)
   have m := yield_product_monotone_in_one_input .weak .second hterm hpos
   simp only [ProductInput.withFactor] at m
   have hf : (0 : Rat) ≤ (fact (i + 1) : Rat) := Rat.natCast_nonneg
@@ -423,7 +423,7 @@ theorem gammaAnti_far_end_small (x : Rat) (hx : 0 ≤ x) :
   | 0 => by
     obtain ⟨K, hK⟩ := expSum_neg_times_power_eventually x hx 0
     refine ⟨K, fun L hL => ?_⟩
-    have h := hK (L + 1) (by omega)
+    have h := hK (L + 1) (by constructive_linarith)
     have := yield_product_keeps_sign_above_zero .weak h.1 hx
     simp only [gammaAnti, gammaConst, fact, Rat.pow_succ, Rat.pow_zero] at h ⊢
     push_cast at h
@@ -432,8 +432,8 @@ theorem gammaAnti_far_end_small (x : Rat) (hx : 0 ≤ x) :
     obtain ⟨K, hK⟩ := expSum_neg_times_power_eventually x hx (n + 1)
     obtain ⟨K', hK'⟩ := gammaAnti_far_end_small x hx n
     refine ⟨K + K', fun L hL => ?_⟩
-    have h := hK (L + 1) (by omega)
-    have g := hK' (L + 1) (by omega)
+    have h := hK (L + 1) (by constructive_linarith)
+    have g := hK' (L + 1) (by constructive_linarith)
     have hn : (0 : Rat) ≤ (n : Rat) + 1 := by have := Rat.natCast_nonneg (a := n); grind
     have w := mul_within (u := (n : Rat) + 1) (U := (n : Rat) + 1) ⟨by grind, by grind⟩ ⟨g.1, g.2⟩
     have p0 := yield_product_keeps_sign_above_zero .weak h.1 (X_pow_nonneg hx (n + 1 + 1))
@@ -456,8 +456,8 @@ theorem gammaEnd_small (n : Nat) (x : Rat) (hx : 0 < x) :
   · intro m
     obtain ⟨N0, hN0⟩ := gammaEnd_holds x n m
     obtain ⟨K, hK⟩ := gammaAnti_far_end_small x (by grind) n
-    have h := hN0 (N0 + K) (by omega)
-    have b := hK (N0 + K) (by omega)
+    have h := hN0 (N0 + K) (by constructive_linarith)
+    have b := hK (N0 + K) (by constructive_linarith)
     have mm := yield_product_monotone_in_one_input .weak .first b.2 hi
     simp only [ProductInput.withFactor] at mm
     rw [← back] at mm
@@ -467,8 +467,8 @@ theorem gammaEnd_small (n : Nat) (x : Rat) (hx : 0 < x) :
   · intro m
     obtain ⟨N0, hN0⟩ := gammaEnd_holds x n m
     obtain ⟨K, hK⟩ := gammaAnti_far_end_small x (by grind) n
-    have h := hN0 (N0 + K) (by omega)
-    have b := hK (N0 + K) (by omega)
+    have h := hN0 (N0 + K) (by constructive_linarith)
+    have b := hK (N0 + K) (by constructive_linarith)
     have mm := yield_product_monotone_in_one_input .weak .first b.1 hi
     simp only [ProductInput.withFactor] at mm
     rw [← back] at mm

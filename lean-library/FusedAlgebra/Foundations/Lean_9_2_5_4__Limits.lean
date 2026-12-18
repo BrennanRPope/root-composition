@@ -63,22 +63,22 @@ namespace Bracket
 
 theorem lo_mono (x : Bracket) {n m : Nat} (h : n ≤ m) : x.lo n ≤ x.lo m := by
   induction m with
-  | zero => have : n = 0 := by omega
+  | zero => have : n = 0 := by constructive_linarith
             subst this; exact Rat.le_refl
   | succ m ih =>
     rcases Nat.lt_or_ge n (m + 1) with h' | h'
-    · exact Rat.le_trans (ih (by omega)) (x.lo_up m)
-    · have : n = m + 1 := by omega
+    · exact Rat.le_trans (ih (by constructive_linarith)) (x.lo_up m)
+    · have : n = m + 1 := by constructive_linarith
       subst this; exact Rat.le_refl
 
 theorem hi_anti (x : Bracket) {n m : Nat} (h : n ≤ m) : x.hi m ≤ x.hi n := by
   induction m with
-  | zero => have : n = 0 := by omega
+  | zero => have : n = 0 := by constructive_linarith
             subst this; exact Rat.le_refl
   | succ m ih =>
     rcases Nat.lt_or_ge n (m + 1) with h' | h'
-    · exact Rat.le_trans (x.hi_down m) (ih (by omega))
-    · have : n = m + 1 := by omega
+    · exact Rat.le_trans (x.hi_down m) (ih (by constructive_linarith))
+    · have : n = m + 1 := by constructive_linarith
       subst this; exact Rat.le_refl
 
 /-- Every lower cut sits under every upper cut, whatever the two steps. -/
@@ -207,7 +207,7 @@ def e : Bracket where
   hi n := u (n + 1)
   lo_le_hi n := s_le_u (n + 1)
   lo_up n := s_mono (Nat.le_succ (n + 1))
-  hi_down n := u_step (n + 1) (by omega)
+  hi_down n := u_step (n + 1) (by constructive_linarith)
   narrows ε hε := by
     obtain ⟨N, hN⟩ := exists_nat_ge (1 / ε)
     refine ⟨N, Rat.le_trans (e_gap_le N) ?_⟩
@@ -224,7 +224,7 @@ theorem e_le_three : e ≤ ofRat 3 :=
 
 /-- Every staircase (1 + 1/n)ⁿ is at most e, by **yield lower bound of limit by every upper bracket end**. -/
 theorem stair_le_e (n : Nat) (hn : 1 ≤ n) : ofRat (stair n) ≤ e :=
-  yield_lower_bound_of_limit_by_every_upper_bracket_end e (stair n) (fun m => stair_le_u n (m + 1) hn (by omega))
+  yield_lower_bound_of_limit_by_every_upper_bracket_end e (stair n) (fun m => stair_le_u n (m + 1) hn (by constructive_linarith))
 
 /-- e to seven places: 2.7182818 ≤ e ≤ 2.7182819, each by one move and one kernel check of a cut. -/
 theorem e_seven_places : ofRat (27182818 / 10000000) ≤ e ∧ e ≤ ofRat (27182819 / 10000000) := by

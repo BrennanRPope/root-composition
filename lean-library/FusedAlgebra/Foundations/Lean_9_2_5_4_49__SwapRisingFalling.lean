@@ -63,14 +63,14 @@ theorem grid_telescope (A A' B B' : Nat → Nat → Rat) (N M : Nat) {α β δ :
     intro j hj i hi
     have e1 := hAA i j hi hj
     have e2 := hBB i j hi hj
-    have t1 := yield_product_monotone_in_one_input .weak .second (hBb i j (by omega) (by omega))
+    have t1 := yield_product_monotone_in_one_input .weak .second (hBb i j (by constructive_linarith) (by constructive_linarith))
       (show 0 ≤ A' (i + 1) (j + 1) - A i j by grind)
-    have t2 := yield_product_monotone_in_one_input .weak .first (hAa i j (by omega) (by omega))
+    have t2 := yield_product_monotone_in_one_input .weak .first (hAa i j (by constructive_linarith) (by constructive_linarith))
       (show 0 ≤ B' i j - B (i + 1) (j + 1) by grind)
     have t3 := yield_product_monotone_in_one_input .weak .second
-      (show A' (i + 1) (j + 1) - A (i + 1) (j + 1) ≤ δ by have := hAd (i + 1) (j + 1) (by omega) (by omega); grind) hβ
+      (show A' (i + 1) (j + 1) - A (i + 1) (j + 1) ≤ δ by have := hAd (i + 1) (j + 1) (by constructive_linarith) (by constructive_linarith); grind) hβ
     have t4 := yield_product_monotone_in_one_input .weak .second
-      (show B' i j - B i j ≤ δ by have := hBd i j (by omega) (by omega); grind) hα
+      (show B' i j - B i j ≤ δ by have := hBd i j (by constructive_linarith) (by constructive_linarith); grind) hα
     simp only [ProductInput.withFactor] at t1 t2 t3 t4
     have t1' : (A' (i + 1) (j + 1) - A i j) * B' i j ≤ (A' (i + 1) (j + 1) - A i j) * β := t1
     have t2' : A i j * (B' i j - B (i + 1) (j + 1)) ≤ α * (B' i j - B (i + 1) (j + 1)) := t2
@@ -91,13 +91,13 @@ theorem grid_telescope (A A' B B' : Nat → Nat → Rat) (N M : Nat) {α β δ :
     rw [sw, rsum_congr N (fun i _ => rsum_telescope (fun j => h i j) M)]
     grind
   have hX : rsum (fun j => h N (j + 1) - h 0 (j + 1)) M ≤ rsum (fun _ => 2 * (α * β)) M :=
-    CircleOp.E.rsum_le _ _ M fun j hj => potential_gap_le hα hβ (hA0 0 (j + 1) (by omega) (by omega))
-      (hAa N (j + 1) (by omega) (by omega)) (hB0 N (j + 1) (by omega) (by omega))
-      (Rat.le_trans (hBB' 0 (j + 1) (by omega) (by omega)) (hBb 0 (j + 1) (by omega) (by omega)))
+    CircleOp.E.rsum_le _ _ M fun j hj => potential_gap_le hα hβ (hA0 0 (j + 1) (by constructive_linarith) (by constructive_linarith))
+      (hAa N (j + 1) (by constructive_linarith) (by constructive_linarith)) (hB0 N (j + 1) (by constructive_linarith) (by constructive_linarith))
+      (Rat.le_trans (hBB' 0 (j + 1) (by constructive_linarith) (by constructive_linarith)) (hBb 0 (j + 1) (by constructive_linarith) (by constructive_linarith)))
   have hY : rsum (fun i => h i M - h i 0) N ≤ rsum (fun _ => 2 * (α * β)) N :=
-    CircleOp.E.rsum_le _ _ N fun i hi => potential_gap_le hα hβ (hA0 i 0 (by omega) (by omega))
-      (hAa i M (by omega) (by omega)) (hB0 i M (by omega) (by omega))
-      (Rat.le_trans (hBB' i 0 (by omega) (by omega)) (hBb i 0 (by omega) (by omega)))
+    CircleOp.E.rsum_le _ _ N fun i hi => potential_gap_le hα hβ (hA0 i 0 (by constructive_linarith) (by constructive_linarith))
+      (hAa i M (by constructive_linarith) (by constructive_linarith)) (hB0 i M (by constructive_linarith) (by constructive_linarith))
+      (Rat.le_trans (hBB' i 0 (by constructive_linarith) (by constructive_linarith)) (hBb i 0 (by constructive_linarith) (by constructive_linarith)))
   rw [rsum_const] at hX hY
   grind
 
@@ -272,9 +272,9 @@ theorem cell_sums_gap (p n g : Nat) {δ : Rat} (hδ1 : δ ≤ 1)
       simp only [A]; grind)
     (fun i j hi hj => by have := (hw i j hi hj).1; simp only [A, A']; grind)
     (fun i j hi hj => by
-      have := S.rising_lo_le_hi (xin j (by omega)) (yin i (by omega)) (xin (j + 1) (by omega)) (yin (i + 1) (by omega))
+      have := S.rising_lo_le_hi (xin j (by constructive_linarith)) (yin i (by constructive_linarith)) (xin (j + 1) (by constructive_linarith)) (yin (i + 1) (by constructive_linarith))
         (xm j hj) (ym i hi) p p
-      have := S.rising_hi_nonneg (xin (j + 1) (by omega)) (yin (i + 1) (by omega)) p
+      have := S.rising_hi_nonneg (xin (j + 1) (by constructive_linarith)) (yin (i + 1) (by constructive_linarith)) p
       simp only [A, A']; grind)
     (fun i j _ _ => by simp only [B]; grind)
     (fun i j hi hj => by
@@ -289,9 +289,9 @@ theorem cell_sums_gap (p n g : Nat) {δ : Rat} (hδ1 : δ ≤ 1)
       simp only [B, B']; grind)
     (fun i j hi hj => by have := (hw i j hi hj).2; simp only [B, B']; grind)
     (fun i j hi hj => by
-      have := S.falling_lo_le_hi (xin j (by omega)) (yin i (by omega)) (xin (j + 1) (by omega)) (yin (i + 1) (by omega))
+      have := S.falling_lo_le_hi (xin j (by constructive_linarith)) (yin i (by constructive_linarith)) (xin (j + 1) (by constructive_linarith)) (yin (i + 1) (by constructive_linarith))
         (xm j hj) (ym i hi) p p
-      have := S.falling_hi_nonneg (xin j (by omega)) (yin i (by omega)) p
+      have := S.falling_hi_nonneg (xin j (by constructive_linarith)) (yin i (by constructive_linarith)) p
       simp only [B, B']; grind)
 
 /-- **The cell sums close in.** On fine enough grids in both directions, at a fine enough precision, the ceiling sum

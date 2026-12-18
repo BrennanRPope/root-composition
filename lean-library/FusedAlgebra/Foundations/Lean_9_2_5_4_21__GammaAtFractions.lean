@@ -24,8 +24,8 @@ theorem value_equal_of_holds {a b : Rat} (c : NumberCurve a b) (t : Rat) (ht : a
   apply yield_equal_by_close_points_at_every_step
   intro n ε hε
   obtain ⟨N0, hN0⟩ := h n
-  refine ⟨c.approx (n + N0) t, c.approx (n + N0) t, c.value_holds t ht (m := n + N0) (by omega),
-    hN0 _ (by omega), ?_, ?_⟩ <;> grind
+  refine ⟨c.approx (n + N0) t, c.approx (n + N0) t, c.value_holds t ht (m := n + N0) (by constructive_linarith),
+    hN0 _ (by constructive_linarith), ?_, ?_⟩ <;> grind
 
 theorem scale_le_scale_of_nonneg {c : Rat} (hc : 0 ≤ c) {x y : Bracket} (h : x ≤ y) : scale c x ≤ scale c y := by
   intro n

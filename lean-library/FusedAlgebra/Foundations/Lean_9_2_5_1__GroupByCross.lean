@@ -69,12 +69,12 @@ theorem esymm_of_lt : ∀ (l : List R) (j : Nat), l.length < j → esymm l j = 0
   | a :: l, j + 1, h => by
     simp only [List.length_cons] at h
     simp only [esymm]
-    rw [esymm_of_lt l (j + 1) (by omega), esymm_of_lt l j (by omega)]; grind
+    rw [esymm_of_lt l (j + 1) (by constructive_linarith), esymm_of_lt l j (by constructive_linarith)]; grind
 
 /-- Past the list's length, more layers add nothing. -/
 theorem layers_stable (k : R) (l : List R) (n : Nat) (h : l.length ≤ n) :
     layers k l (n + 1) = layers k l n := by
-  simp only [layers]; rw [esymm_of_lt l (n + 1) (by omega)]; grind
+  simp only [layers]; rw [esymm_of_lt l (n + 1) (by constructive_linarith)]; grind
 
 /-- The layers counted from size 0: 1 + k·(the first n layers). -/
 def layers0 (k : R) (l : List R) : Nat → R

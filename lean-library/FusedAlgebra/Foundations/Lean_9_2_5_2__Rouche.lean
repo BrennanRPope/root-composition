@@ -61,7 +61,7 @@ theorem oct_range (z : Rat × Rat) : 0 ≤ oct z ∧ oct z ≤ 7 := by
 theorem oct_rot (z : Rat × Rat) (hz : ¬(z.1 = 0 ∧ z.2 = 0)) : oct (rot z) = (oct z + 1) % 8 := by
   unfold oct rot; dsimp only
   repeat' split
-  all_goals first | rfl | omega | grind
+  all_goals first | rfl | constructive_linarith | grind
 
 /-! ## 2. Within 45° reads as at most one octant apart -/
 
@@ -100,7 +100,7 @@ theorem near_from_zero {P Q : Rat × Rat} (hP : oct P = 0) (hQ : ¬(Q.1 = 0 ∧ 
   obtain ⟨a, b⟩ := P; obtain ⟨x, y⟩ := Q
   have hab : 0 < a ∧ 0 ≤ b ∧ b < a := by
     unfold oct at hP; dsimp only at hP; repeat' split at hP
-    all_goals first | assumption | omega
+    all_goals first | assumption | constructive_linarith
   obtain ⟨ha, hb, hba⟩ := hab
   unfold CloseWithinEighthTurn wedge dot at h; dsimp only at h hQ; obtain ⟨h1, h2⟩ := h
   have hu : 0 < a + b := by grind
@@ -124,7 +124,7 @@ theorem near_from_zero {P Q : Rat × Rat} (hP : oct P = 0) (hQ : ¬(Q.1 = 0 ∧ 
     · grind
   unfold oct; dsimp only
   repeat' split
-  all_goals first | omega | grind
+  all_goals first | constructive_linarith | grind
 
 /-- **yield octants at most one apart by closeness within eighth turn**: two points within 45° of each other read octants at most one step apart.
     Plain words: Two points within 45 degrees of each other fall in the same or neighbouring eighths of the circle.
@@ -215,7 +215,7 @@ def FineCurve (n : Nat) (f : Nat → Rat × Rat) : Prop :=
 
 theorem fine_reading {n : Nat} {f : Nat → Rat × Rat} (h : FineCurve n f) : Fine 8 n (reading f) := by
   intro i hi
-  have hm : (i + 1) % n < n := Nat.mod_lt _ (by omega)
+  have hm : (i + 1) % n < n := Nat.mod_lt _ (by constructive_linarith)
   have hi' : i % n = i := Nat.mod_eq_of_lt hi
   unfold reading; rw [hi']
   exact yield_octants_at_most_one_apart_by_closeness_within_eighth_turn (h i hi).1 (h _ hm).1 (h i hi).2
@@ -242,7 +242,7 @@ theorem rouche_frames {n : Nat} (F : Nat → Nat → Rat × Rat) :
       turnSum 8 n (reading (F N)) = turnSum 8 n (reading (F 0)) := by
   intro N hF hL
   exact equal_winding_numbers_across_frames (fun j => reading (F j)) (by decide) N (fun j hj => fine_reading (hF j hj))
-    (fun j hj i hi => yield_octants_at_most_one_apart_by_closeness_within_eighth_turn (hF j (by omega) i hi).1 (hF (j + 1) (by omega) i hi).1 (hL j hj i hi))
+    (fun j hj i hi => yield_octants_at_most_one_apart_by_closeness_within_eighth_turn (hF j (by constructive_linarith) i hi).1 (hF (j + 1) (by constructive_linarith) i hi).1 (hL j hj i hi))
 /-! ## 4. A worked check: z + (1/2, 1/3) around a square turns once, read off z by the leash -/
 
 /-- Sixteen points round the square of side 4 about the origin. -/

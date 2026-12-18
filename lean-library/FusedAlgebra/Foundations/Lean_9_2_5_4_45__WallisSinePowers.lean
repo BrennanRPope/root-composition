@@ -509,7 +509,7 @@ theorem sinePowerArea_even : ∀ n : Nat, sinePowerArea (2 * n) ≈ scale (middl
   | 0 => equal_trans sinePowerArea_zero (by simp only [middleShare]; bracket_ring)
   | n + 1 => by
     have hn := Rat.natCast_nonneg (a := n)
-    rw [show 2 * (n + 1) = 2 * n + 2 by omega]
+    rw [show 2 * (n + 1) = 2 * n + 2 by constructive_linarith]
     have st := sinePowerArea_step (2 * n)
     rw [two_n_cast] at st
     refine equal_trans st (equal_trans (scale_congr_of_nonneg ?_ (sinePowerArea_even n)) ?_)
@@ -522,7 +522,7 @@ theorem sinePowerArea_odd : ∀ n : Nat, sinePowerArea (2 * n + 1) ≈ ofRat (od
   | 0 => sinePowerArea_one
   | n + 1 => by
     have hn := Rat.natCast_nonneg (a := n)
-    rw [show 2 * (n + 1) + 1 = 2 * n + 1 + 2 by omega]
+    rw [show 2 * (n + 1) + 1 = 2 * n + 1 + 2 by constructive_linarith]
     have st := sinePowerArea_step (2 * n + 1)
     rw [two_n_one_cast] at st
     refine equal_trans st (equal_trans (scale_congr_of_nonneg ?_ (sinePowerArea_odd n)) ?_)

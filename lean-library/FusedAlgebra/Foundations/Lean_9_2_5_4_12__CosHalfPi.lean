@@ -77,8 +77,8 @@ theorem hasAngle_neg {X : Bracket} {c s : Rat} (hX : HasAngle X c s) : HasAngle 
     have hp := holds_lo X n
     have N0 := n + expStart (cutBound (neg X)) + expStart (cutBound X)
     have a := cosOfNumber_holds (neg X) (neg_holds hp) (N := n + expStart (cutBound (neg X)) + expStart (cutBound X))
-      (by omega)
-    have b := cosOfNumber_holds X hp (N := n + expStart (cutBound (neg X)) + expStart (cutBound X)) (by omega)
+      (by constructive_linarith)
+    have b := cosOfNumber_holds X hp (N := n + expStart (cutBound (neg X)) + expStart (cutBound X)) (by constructive_linarith)
     rw [rsum_cp_neg] at a
     exact ⟨_, a, b⟩
   · have h1 : sinOfNumber (neg X) ≈ neg (sinOfNumber X) := by
@@ -86,8 +86,8 @@ theorem hasAngle_neg {X : Bracket} {c s : Rat} (hX : HasAngle X c s) : HasAngle 
       intro n
       have hp := holds_lo X n
       have a := sinOfNumber_holds (neg X) (neg_holds hp)
-        (N := n + expStart (cutBound (neg X)) + expStart (cutBound X)) (by omega)
-      have b := sinOfNumber_holds X hp (N := n + expStart (cutBound (neg X)) + expStart (cutBound X)) (by omega)
+        (N := n + expStart (cutBound (neg X)) + expStart (cutBound X)) (by constructive_linarith)
+      have b := sinOfNumber_holds X hp (N := n + expStart (cutBound (neg X)) + expStart (cutBound X)) (by constructive_linarith)
       rw [rsum_sp_neg (X.lo n)] at b
       exact ⟨_, a, by have := neg_holds b; rw [show (- -rsum (sp (-X.lo n)) (n + expStart (cutBound (neg X)) +
         expStart (cutBound X))) = rsum (sp (-X.lo n)) (n + expStart (cutBound (neg X)) + expStart (cutBound X)) by

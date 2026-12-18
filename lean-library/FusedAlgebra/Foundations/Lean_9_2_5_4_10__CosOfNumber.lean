@@ -53,7 +53,7 @@ theorem expSum_le_expBound {M : Rat} (hM : 0 ≤ M) (N : Nat) : expSum M N ≤ e
   rcases Nat.lt_or_ge N (expStart M) with h | h
   · have := expSum_mono hM (Nat.le_of_lt h); grind
   · have := expSum_tail_le hM (Nat.le_refl (expStart M)) (N - expStart M)
-    rw [show expStart M + (N - expStart M) = N by omega] at this; exact this
+    rw [show expStart M + (N - expStart M) = N by constructive_linarith] at this; exact this
 
 theorem expBound_nonneg {M : Rat} (hM : 0 ≤ M) : 0 ≤ expBound M := by
   have := expSum_le_expBound hM 0; simp only [expSum] at this; exact this
@@ -100,9 +100,9 @@ theorem series_settled {c : Nat → Rat} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c 
     induction j with
     | zero => simp <;> constructor <;> grind
     | succ j ih =>
-      rw [show K + (j + 1) = (K + j) + 1 by omega, seriesAt_succ]
+      rw [show K + (j + 1) = (K + j) + 1 by constructive_linarith, seriesAt_succ]
       have hterm := sign_within (hc (K + j)) (expTerm_within hs (K + j))
-      have hh := expTerm_half hM (show expStart M ≤ K + j by omega)
+      have hh := expTerm_half hM (show expStart M ≤ K + j by constructive_linarith)
       constructor <;> grind
   have := key j
   have := expTerm_nonneg hM (K + j)
@@ -152,17 +152,17 @@ theorem series_between_cuts {n : Nat} {s : Rat} (hs : X.Holds n s) {N : Nat}
   have hs1 := hs.1; have hs2 := hs.2
   have hd : -(X.hi k - X.lo k) ≤ X.lo k - s ∧ X.lo k - s ≤ X.hi k - X.lo k := by constructor <;> grind
   have hclose := series_close_of_points_close hc hu hs' hd N
-  have hset := series_settled hc hu (show expStart (cutBound X) ≤ k + expStart (cutBound X) by omega)
+  have hset := series_settled hc hu (show expStart (cutBound X) ≤ k + expStart (cutBound X) by constructive_linarith)
     (N - (k + expStart (cutBound X)))
-  rw [show k + expStart (cutBound X) + (N - (k + expStart (cutBound X))) = N by omega] at hset
+  rw [show k + expStart (cutBound X) + (N - (k + expStart (cutBound X))) = N by constructive_linarith] at hset
   unfold trigLo trigHi
   constructor <;> grind
 
 include hc in
 theorem trig_cuts_never_cross (k j : Nat) : trigLo c X k ≤ trigHi c X j := by
   have hs := holds_lo X (k + j)
-  have a := series_between_cuts c hc X hs (Nat.le_refl _) k (by omega)
-  have b := series_between_cuts c hc X hs (Nat.le_refl _) j (by omega)
+  have a := series_between_cuts c hc X hs (Nat.le_refl _) k (by constructive_linarith)
+  have b := series_between_cuts c hc X hs (Nat.le_refl _) j (by constructive_linarith)
   exact Rat.le_trans a.1 b.2
 
 /-- Past exp M's start the terms never grow. -/
@@ -171,9 +171,9 @@ theorem expTerm_le_past_start {M : Rat} (hM : 0 ≤ M) {K : Nat} (hK : expStart 
   | 0 => Rat.le_refl
   | d + 1 => by
     have ih := expTerm_le_past_start hM hK d
-    have := expTerm_half hM (show expStart M ≤ K + d by omega)
+    have := expTerm_half hM (show expStart M ≤ K + d by constructive_linarith)
     have := expTerm_nonneg hM (K + d + 1)
-    rw [show K + (d + 1) = (K + d) + 1 by omega]; grind
+    rw [show K + (d + 1) = (K + d) + 1 by constructive_linarith]; grind
 
 /-- For every ε > 0, far enough past exp M's start, twice the term is at most ε. -/
 theorem expTerm_eventually_le {M : Rat} (hM : 0 ≤ M) (N0 : Nat) {ε : Rat} (hε : 0 < ε) :
@@ -181,11 +181,11 @@ theorem expTerm_eventually_le {M : Rat} (hM : 0 ≤ M) (N0 : Nat) {ε : Rat} (h�
   let S := expStart M
   obtain ⟨j, hj⟩ := halving_to_zero (fun j => expTerm M (j + S))
     (fun j => by
-      have := expTerm_half hM (show S ≤ j + S by omega)
-      rw [show j + 1 + S = (j + S) + 1 by omega]; exact this)
+      have := expTerm_half hM (show S ≤ j + S by constructive_linarith)
+      rw [show j + 1 + S = (j + S) + 1 by constructive_linarith]; exact this)
     (ε / 2) (by grind)
-  have := expTerm_le_past_start hM (show S ≤ j + S by omega) N0
-  refine ⟨j + S + N0, by omega, by omega, ?_⟩
+  have := expTerm_le_past_start hM (show S ≤ j + S by constructive_linarith) N0
+  refine ⟨j + S + N0, by constructive_linarith, by constructive_linarith, ?_⟩
   grind
 
 theorem trig_cuts_close (ε : Rat) (hε : 0 < ε) : ∃ k, trigHi c X k - trigLo c X k ≤ ε := by
@@ -296,11 +296,11 @@ theorem cosOfNumber_add_equal (X Y : Bracket) :
   have hc : 0 ≤ size s + size t := Rat.add_nonneg (size_nonneg s) (size_nonneg t)
   obtain ⟨M, hM0, hMs, hMε⟩ := expTerm_eventually_le hc
     (n + expStart (cutBound (add X Y)) + expStart (cutBound X) + expStart (cutBound Y)) hε
-  have hst := cosOfNumber_holds (add X Y) (add_holds (holds_lo X n) (holds_lo Y n)) (N := M) (by omega)
-  have a := cosOfNumber_holds X (holds_lo X n) (N := M) (by omega)
-  have b := cosOfNumber_holds Y (holds_lo Y n) (N := M) (by omega)
-  have c := sinOfNumber_holds X (holds_lo X n) (N := M) (by omega)
-  have d := sinOfNumber_holds Y (holds_lo Y n) (N := M) (by omega)
+  have hst := cosOfNumber_holds (add X Y) (add_holds (holds_lo X n) (holds_lo Y n)) (N := M) (by constructive_linarith)
+  have a := cosOfNumber_holds X (holds_lo X n) (N := M) (by constructive_linarith)
+  have b := cosOfNumber_holds Y (holds_lo Y n) (N := M) (by constructive_linarith)
+  have c := sinOfNumber_holds X (holds_lo X n) (N := M) (by constructive_linarith)
+  have d := sinOfNumber_holds Y (holds_lo Y n) (N := M) (by constructive_linarith)
   have hpt : ∀ i j, cp s i * cp t j + (-1) * (sp s i * sp t j) = cw (i + j) * (expTerm s i * expTerm t j) := by
     intro i j; unfold cp sp; rw [(cw_sw_add i j).1]; grind
   have hg := combo_gap_le s t (-1) (cp s) (cp t) (sp s) (sp t) cw hpt cw_cases hMs
@@ -319,11 +319,11 @@ theorem sinOfNumber_add_equal (X Y : Bracket) :
   have hc : 0 ≤ size s + size t := Rat.add_nonneg (size_nonneg s) (size_nonneg t)
   obtain ⟨M, hM0, hMs, hMε⟩ := expTerm_eventually_le hc
     (n + expStart (cutBound (add X Y)) + expStart (cutBound X) + expStart (cutBound Y)) hε
-  have hst := sinOfNumber_holds (add X Y) (add_holds (holds_lo X n) (holds_lo Y n)) (N := M) (by omega)
-  have a := sinOfNumber_holds X (holds_lo X n) (N := M) (by omega)
-  have b := cosOfNumber_holds Y (holds_lo Y n) (N := M) (by omega)
-  have c := cosOfNumber_holds X (holds_lo X n) (N := M) (by omega)
-  have d := sinOfNumber_holds Y (holds_lo Y n) (N := M) (by omega)
+  have hst := sinOfNumber_holds (add X Y) (add_holds (holds_lo X n) (holds_lo Y n)) (N := M) (by constructive_linarith)
+  have a := sinOfNumber_holds X (holds_lo X n) (N := M) (by constructive_linarith)
+  have b := cosOfNumber_holds Y (holds_lo Y n) (N := M) (by constructive_linarith)
+  have c := cosOfNumber_holds X (holds_lo X n) (N := M) (by constructive_linarith)
+  have d := sinOfNumber_holds Y (holds_lo Y n) (N := M) (by constructive_linarith)
   have hpt : ∀ i j, sp s i * cp t j + 1 * (cp s i * sp t j) = sw (i + j) * (expTerm s i * expTerm t j) := by
     intro i j; unfold cp sp; rw [(cw_sw_add i j).2]; grind
   have hg := combo_gap_le s t 1 (sp s) (cp t) (cp s) (sp t) sw hpt sw_cases hMs

@@ -767,7 +767,7 @@ theorem near_corner_numeric {σ m : Rat} (hσ : 0 < σ) (hm : 1 ≤ m) :
 /-- The corner at the inner end 2^(−(j+1)) is at most 32/σ² · 1/(j+1). -/
 theorem inner_corner_le (S : Bracket) (hS : ofRat 0 ≤ S) {σ : Rat} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ S) (j : Nat) :
     cornerTerm S (innerEnd_pos j) ≤ ofRat (nearConst σ * overNext j) := by
-  have hU := pow_inv_two_pow_le S hS hσ0 hσ (j + 1) (by omega) (innerEnd_pos j)
+  have hU := pow_inv_two_pow_le S hS hσ0 hσ (j + 1) (by constructive_linarith) (innerEnd_pos j)
   have hV : exp (-innerEnd j) ≤ ofRat 2 :=
     le_trans (exp_neg_between_zero_and_two_over _ (Rat.le_of_lt (innerEnd_pos j))).2 (fun _ => by
       show 2 * (1 + innerEnd j)⁻¹ ≤ (2:Rat)

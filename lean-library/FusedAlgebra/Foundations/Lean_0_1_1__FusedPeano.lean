@@ -307,7 +307,7 @@ termination_by n _ b => (n, b)
 theorem hyp_add (x y : Nat) : hyp 1 x y = x + y := by
   induction y with
   | zero => rfl
-  | succ y ih => show hyp 0 x (hyp 1 x y) = _; rw [ih]; simp [hyp]; omega
+  | succ y ih => show hyp 0 x (hyp 1 x y) = _; rw [ih]; simp [hyp]; constructive_linarith
 
 theorem hyp_mul (x y : Nat) : hyp 2 x y = x * y := by
   induction y with
@@ -320,7 +320,7 @@ theorem hyp_pow (x y : Nat) : hyp 3 x y = x ^ y := by
   | succ y ih => show hyp 2 x (hyp 3 x y) = _; rw [ih, hyp_mul, Nat.pow_succ, Nat.mul_comm]
 
 theorem lad_one (a b : Nat) : lad 1 a b = a + b + 1 := by
-  have := lad_lift 1 a b; rw [hyp_add] at this; omega
+  have := lad_lift 1 a b; rw [hyp_add] at this; constructive_linarith
 
 theorem lad_two (a b : Nat) : lad 2 a b = a + b + a * b := by
   have := lad_lift 2 a b; rw [hyp_mul] at this; grind
@@ -482,7 +482,7 @@ theorem add_definable (x y z : Nat) :
     · have e : z * (x + y) = z * z := by
         have : (x * z + 1) * (y * z + 1) = x * y * (z * z) + z * (x + y) + 1 := by constructive_ring
         have : z * z * (x * y + 1) + 1 = x * y * (z * z) + z * z + 1 := by constructive_ring
-        omega
+        constructive_linarith
       exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hz) e
 
 end FusedPeano

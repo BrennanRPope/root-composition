@@ -56,11 +56,11 @@ theorem oct_mul_zero {A B : Rat × Rat} (hA : oct A = 0) (hB : oct B = 0) : oct 
   have a0 : 0 < A.1 ∧ 0 ≤ A.2 ∧ A.2 < A.1 := by
     unfold oct at hA; split at hA
     · assumption
-    · repeat' (first | (split at hA) | omega)
+    · repeat' (first | (split at hA) | constructive_linarith)
   have b0 : 0 < B.1 ∧ 0 ≤ B.2 ∧ B.2 < B.1 := by
     unfold oct at hB; split at hB
     · assumption
-    · repeat' (first | (split at hB) | omega)
+    · repeat' (first | (split at hB) | constructive_linarith)
   have m1 : A.2 * B.2 < A.1 * B.1 := by
     have := yield_product_monotone_in_one_input .weak .first (yield_weak_bound_from_strict_bound b0.2.2) a0.2.1
     have := yield_product_monotone_in_one_input .strict .second a0.2.2 b0.1
@@ -120,7 +120,7 @@ theorem yield_winding_number_of_product_equal_sum_of_winding_numbers {n : Nat} {
     omega
   unfold turnSum
   rw [stepSum_congr n step, stepSum_add, stepSum_add, stepSum_telescope (fun i => E (i % n))]
-  simp only [Nat.mod_self, Nat.zero_mod]; omega
+  simp only [Nat.mod_self, Nat.zero_mod]; constructive_linarith
 
 /-! ## The argument principle for a polynomial given by its roots -/
 
@@ -163,7 +163,7 @@ theorem turns_count_roots {n : Nat} (z : Nat → Rat × Rat) : ∀ l : List (Rat
   | r :: l, h => by
     have ih := turns_count_roots z l (fun q hq => h q (List.mem_cons_of_mem _ hq))
     simp only [List.map, List.sum_cons, List.countP_cons, ih]
-    rcases h r List.mem_cons_self with e | e <;> simp [e] <;> omega
+    rcases h r List.mem_cons_self with e | e <;> simp [e] <;> constructive_linarith
 
 /-- **Rouché, counting zeros** (candidate move `yield zero count by leash`; Brennan, Dec 11: "Yes." to recording
     "compare with a simpler polynomial and borrow its zero count" as a move). Two monic polynomials given by their roots, a simple loop that misses all roots and
@@ -184,7 +184,7 @@ theorem yield_zero_count_by_pointwise_closeness_within_quarter_turn {n : Nat} {z
   have k := rouche hFf hFg hL
   rw [argument_principle z lf zf ff tf, argument_principle z lg zg fg tg,
     turns_count_roots z lf sf, turns_count_roots z lg sg] at k
-  omega
+  constructive_linarith
 
 /-- **No turns at the edge, no zero inside**: on a simple loop, a polynomial that turns zero times has no root the
     loop goes round. -/
@@ -193,7 +193,7 @@ theorem no_root_inside {n : Nat} {z : Nat → Rat × Rat} {l : List (Rat × Rat)
     (ht : TailsFine n z l) (hs : ∀ r ∈ l, winding n z r = 0 ∨ winding n z r = 8)
     (h0 : turnSum 8 n (reading (fun i => P l (z i))) = 0) : ∀ r ∈ l, winding n z r = 0 := by
   rw [argument_principle z l hz hf ht, turns_count_roots z l hs] at h0
-  have c : l.countP (fun r => winding n z r = 8) = 0 := by omega
+  have c : l.countP (fun r => winding n z r = 8) = 0 := by constructive_linarith
   intro r hr
   rcases hs r hr with e | e
   · exact e

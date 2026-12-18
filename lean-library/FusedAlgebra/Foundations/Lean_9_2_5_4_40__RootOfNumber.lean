@@ -81,7 +81,7 @@ theorem rootError_small (Q : Nat) (X0 : Rat) (n : Nat) (ε : Rat) (hε : 0 < ε)
     ∃ j, rootError Q X0 (j + n) ≤ ε :=
   halving_to_zero (fun j => rootError Q X0 (j + n)) (fun j => by
     have := rootError_halves Q X0 (j + n)
-    rw [show j + 1 + n = j + n + 1 by omega]; exact this) ε hε
+    rw [show j + 1 + n = j + n + 1 by constructive_linarith]; exact this) ε hε
 
 /-- The lower halving cut's q-th power is within the error bound of T, for 1 + T ≤ X0. -/
 theorem root_lo_pow_close (Q : Nat) {T X0 : Rat} (hT : 0 ≤ T) (hX : 1 + T ≤ X0) (m : Nat) :
@@ -176,7 +176,7 @@ theorem root_ends_close (ε : Rat) (hε : 0 < ε) : ∃ k, rootHi Q X k - rootLo
   · have g := pow_sub_le_sub_pow (rootLo_nonneg Q X (j + k1)) (show rootLo Q X (j + k1) ≤ rootHi Q X (j + k1) by grind) Q
     have c1 := rootLo_close Q X hX (j + k1)
     have c2 := rootHi_close Q X hX (j + k1)
-    have w := gap_anti X (show k1 ≤ j + k1 by omega)
+    have w := gap_anti X (show k1 ≤ j + k1 by constructive_linarith)
     have l := Rat.le_of_lt hε
     apply le_of_pow_le l Q
     generalize rootError Q (1 + X.hi 0) (j + k1) = r at *
@@ -189,7 +189,7 @@ end Ends
 theorem runMax_keeps (a : Nat → Rat) (P : Rat → Prop) : ∀ n, (∀ k, k ≤ n → P (a k)) → P (runMax a n)
   | 0, h => h 0 (Nat.le_refl 0)
   | n + 1, h => by
-    have ih := runMax_keeps a P n (fun k hk => h k (by omega))
+    have ih := runMax_keeps a P n (fun k hk => h k (by constructive_linarith))
     unfold runMax
     split
     · exact h (n + 1) (Nat.le_refl _)

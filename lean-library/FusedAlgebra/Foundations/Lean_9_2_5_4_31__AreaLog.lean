@@ -77,7 +77,7 @@ theorem close_pow_sym {X : Rat} (hX : 0 ≤ X) :
 theorem sq_pow (z : Rat) : ∀ j : Nat, (z * z) ^ j = z ^ (2 * j)
   | 0 => by simp
   | j + 1 => by
-    rw [view_as_power_with_one_factor_split_off, sq_pow z j, show 2 * (j + 1) = 2 * j + 1 + 1 by omega,
+    rw [view_as_power_with_one_factor_split_off, sq_pow z j, show 2 * (j + 1) = 2 * j + 1 + 1 by constructive_linarith,
       view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off]; grind
 
 /-! ## The rate of log's partial sums -/
@@ -342,7 +342,7 @@ theorem pow_eventually_small {s C ε : Rat} (h0 : 0 ≤ s) (h1 : s < 1) (hε : 0
   have hD : 0 < 1 - s := by grind
   have hden : 0 < (1 - s) * ε := yield_product_keeps_sign_above_zero .strict hD hε
   obtain ⟨N, hN⟩ : ∃ N : Nat, C * ((1 - s) * ε)⁻¹ ≤ (N : Rat) := ⟨_, le_ceil_toNat _⟩
-  refine ⟨n + N, by omega, pow_small_of_count h0 (by grind) hε (n + N) ?_⟩
+  refine ⟨n + N, by constructive_linarith, pow_small_of_count h0 (by grind) hε (n + N) ?_⟩
   have hm : ((1 - s) * ε)⁻¹ * ((1 - s) * ε) = 1 := yield_equal_one_from_product_with_inverse .first _ (by grind)
   have hCN := yield_product_monotone_in_one_input .weak .first hN (yield_weak_bound_from_strict_bound hden)
   have hK : (N : Rat) ≤ ((n + N : Nat) : Rat) := by push_cast; have := Rat.natCast_nonneg (a := n); grind
@@ -399,7 +399,7 @@ theorem yield_area_under_reciprocal_equal_log_rise {a b : Rat} (ha : 0 < a) (hab
     obtain ⟨K, hnK, hK⟩ := pow_eventually_small hs0 hs1 (C := (b - a) * a⁻¹) (show (0 : Rat) < ε / 2 by grind) n
     obtain ⟨M, hM, hF⟩ := close_atSum_zOf (a := a) (b := b) ha0 K
     obtain ⟨m0, hm0⟩ := halving_to_zero (fun j => M * (b - a) * boxWidth a b j) (hhalf M) (ε / 2) (by grind)
-    have hwm := boxWidth_anti hab (show m0 ≤ n + m0 by omega)
+    have hwm := boxWidth_anti hab (show m0 ≤ n + m0 by constructive_linarith)
     have hMba := yield_product_keeps_sign_above_zero .weak hM (show (0 : Rat) ≤ b - a by grind)
     have hmono := yield_product_monotone_in_one_input .weak .second hwm hMba
     simp only [ProductInput.withFactor] at hmono
@@ -409,7 +409,7 @@ theorem yield_area_under_reciprocal_equal_log_rise {a b : Rat} (ha : 0 < a) (hab
       (e := a⁻¹ * sqTop (zOf a) (zOf b) ^ K) hab (fun t ht1 ht2 => (inv_sub_rate_between ha ht1 ht2 K).2) (n + m0)
     have g2 := leftSum_close (f := fun x => x⁻¹) (g := fun x => atRateSum (zOf x) K * zRate x)
       (e := 0) hab (fun t ht1 ht2 => by have := (inv_sub_rate_between ha ht1 ht2 K).1; grind) (n + m0)
-    refine ⟨K, n + m0, hnK, by omega, ?_, ?_⟩ <;> grind
+    refine ⟨K, n + m0, hnK, by constructive_linarith, ?_, ?_⟩ <;> grind
   constructor
   · apply le_of_points_with_slack
     intro n ε hε

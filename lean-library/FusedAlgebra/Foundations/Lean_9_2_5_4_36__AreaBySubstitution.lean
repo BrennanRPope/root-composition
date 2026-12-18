@@ -65,12 +65,12 @@ theorem chain_le {v : Nat → Rat} {K : Nat} (hv : ∀ j, j < K → v j ≤ v (j
   have up : ∀ k, k ≤ K → v 0 ≤ v k := by
     intro k; induction k with
     | zero => intro _; exact Rat.le_refl
-    | succ k ih => intro hk; exact Rat.le_trans (ih (by omega)) (hv k (by omega))
+    | succ k ih => intro hk; exact Rat.le_trans (ih (by constructive_linarith)) (hv k (by constructive_linarith))
   have down : ∀ d k, k + d = K → v k ≤ v K := by
     intro d; induction d with
-    | zero => intro k hk; rw [show k = K by omega]; exact Rat.le_refl
-    | succ d ih => intro k hk; exact Rat.le_trans (hv k (by omega)) (ih (k + 1) (by omega))
-  intro k hk; exact ⟨up k hk, down (K - k) k (by omega)⟩
+    | zero => intro k hk; rw [show k = K by constructive_linarith]; exact Rat.le_refl
+    | succ d ih => intro k hk; exact Rat.le_trans (hv k (by constructive_linarith)) (ih (k + 1) (by constructive_linarith))
+  intro k hk; exact ⟨up k hk, down (K - k) k (by constructive_linarith)⟩
 
 /-- **Uneven boxes.** The area over [v₀, v_k] is the uneven box sum up to the error budget. -/
 theorem area_near_uneven_sum {f : Rat → Rat} {v : Nat → Rat} {L : Rat} {K : Nat} (hL : 0 ≤ L)
@@ -89,10 +89,10 @@ theorem area_near_uneven_sum {f : Rat → Rat} {v : Nat → Rat} {L : Rat} {K : 
     rw [e1, e2] at this; exact this
   | succ k ih =>
     intro hK hk hf
-    have h0k := (chain_le hv k (by omega)).1
-    have hkk := hv k (by omega)
+    have h0k := (chain_le hv k (by constructive_linarith)).1
+    have hkk := hv k (by constructive_linarith)
     have split := yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve h0k hkk hL hf
-    obtain ⟨i1, i2⟩ := ih (by omega) h0k (slopeBound_left hf hkk)
+    obtain ⟨i1, i2⟩ := ih (by constructive_linarith) h0k (slopeBound_left hf hkk)
     obtain ⟨b1, b2⟩ := area_near_one_box (f := f) hkk hL (slopeBound_right hf h0k)
     have eS : unevenSum f v (k + 1) = unevenSum f v k + f (v k) * (v (k + 1) - v k) := by
       simp [unevenSum, rsum]
@@ -243,8 +243,8 @@ theorem yield_equal_area_by_substitution (hab : a ≤ b) (hga : g a ≤ g b) (hL
     intro n ε hε
     obtain ⟨m0, hm0⟩ := halving_to_zero (fun j => (B * M * (b - a) + L * G * (g b - g a) / 2) * boxWidth a b j)
       (fun j => by simp only [boxWidth]; grind) ε hε
-    refine ⟨n + m0, by omega, ?_⟩
-    have := boxWidth_anti hab (show m0 ≤ n + m0 by omega)
+    refine ⟨n + m0, by constructive_linarith, ?_⟩
+    have := boxWidth_anti hab (show m0 ≤ n + m0 by constructive_linarith)
     have := Rat.mul_le_mul_of_nonneg_left this hC
     grind
   constructor

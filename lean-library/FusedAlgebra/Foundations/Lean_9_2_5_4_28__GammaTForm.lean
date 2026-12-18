@@ -195,7 +195,7 @@ theorem mapPieces_end (p h : Nat → Rat) : ∀ c i, pieceEnd (p i) (mapPieces p
   | 0, i => by simp only [mapPieces, pieceEnd, Nat.add_zero]
   | c + 1, i => by
     simp only [mapPieces, pieceEnd]; rw [mapPieces_end p h c (i + 1)]
-    rw [show i + 1 + c = i + (c + 1) by omega]
+    rw [show i + 1 + c = i + (c + 1) by constructive_linarith]
 
 theorem mapPieces_sum (p h : Nat → Rat) : ∀ c i,
     pieceSum (p i) (mapPieces p h i c) = rsum (fun k => h (i + k) * (p (i + k + 1) - p (i + k))) c
@@ -203,7 +203,7 @@ theorem mapPieces_sum (p h : Nat → Rat) : ∀ c i,
   | c + 1, i => by
     simp only [mapPieces, pieceSum]
     rw [mapPieces_sum p h c (i + 1), CircleOp.E.rsum_shift]
-    have e : ∀ k, i + 1 + k = i + (k + 1) := fun k => by omega
+    have e : ∀ k, i + 1 + k = i + (k + 1) := fun k => by constructive_linarith
     simp only [e, Nat.add_zero]
 
 theorem mapPieces_ok {A B : Rat} (p h : Nat → Rat) (N : Nat) (P : Rat → Rat → Rat → Prop)
@@ -213,8 +213,8 @@ theorem mapPieces_ok {A B : Rat} (p h : Nat → Rat) (N : Nat) (P : Rat → Rat 
   | 0, _, _ => by simp only [mapPieces, Pieces]
   | c + 1, i, hc => by
     simp only [mapPieces, Pieces]
-    exact ⟨(hin i (by omega)).1, Rat.le_refl, hmono i (by omega), Rat.le_refl, (hin (i + 1) (by omega)).2,
-      hP i (by omega), mapPieces_ok p h N P hin hmono hP c (i + 1) (by omega)⟩
+    exact ⟨(hin i (by constructive_linarith)).1, Rat.le_refl, hmono i (by constructive_linarith), Rat.le_refl, (hin (i + 1) (by constructive_linarith)).2,
+      hP i (by constructive_linarith), mapPieces_ok p h N P hin hmono hP c (i + 1) (by constructive_linarith)⟩
 
 /-- x ≤ y when, for every ε > 0, some fraction U sits over x and some fraction L under y with U − L ≤ ε. -/
 theorem le_of_close_fraction_bounds {x y : Bracket}
@@ -240,8 +240,8 @@ theorem tCuts_ok (Q : Nat) {α β : Rat} (hα : 0 < α) (hαβ : α ≤ β) (N :
       pieceEnd (α ^ (Q + 1)) (mapPieces (fun k => boxPoint α β N k ^ (Q + 1)) h 0 (boxCount N)) = β ^ (Q + 1) := by
   have ok := mapPieces_ok (A := α ^ (Q + 1)) (B := β ^ (Q + 1)) (fun k => boxPoint α β N k ^ (Q + 1)) h
     (boxCount N) P (fun k hk => pow_in Q hα (boxPoint_in hαβ N hk))
-    (fun k hk => pow_le_pow_of_le (Rat.le_of_lt (lt_le_trans hα (boxPoint_in hαβ N (show k ≤ boxCount N by omega)).1))
-      (boxPoint_mono hαβ N (by omega)) (Q + 1)) hP (boxCount N) 0 (by omega)
+    (fun k hk => pow_le_pow_of_le (Rat.le_of_lt (lt_le_trans hα (boxPoint_in hαβ N (show k ≤ boxCount N by constructive_linarith)).1))
+      (boxPoint_mono hαβ N (by constructive_linarith)) (Q + 1)) hP (boxCount N) 0 (by constructive_linarith)
   have en := mapPieces_end (fun k => boxPoint α β N k ^ (Q + 1)) h (boxCount N) 0
   simp only [boxPoint_zero, Nat.zero_add, boxPoint_count] at ok en
   exact ⟨ok, en⟩
@@ -304,11 +304,11 @@ theorem grid_sums_around_area (P : RisingFalling α β) (N m : Nat) :
     ofRat (gridSum α β (P.floor m) N) ≤ P.toBoxHeights.area ∧
       P.toBoxHeights.area ≤ ofRat (gridSum α β (P.ceiling m) N) := by
   have hL := grid_pieces_from_start P.le N (P.floor m) (IsFloorOn P.height)
-    (fun k hk => P.floor_ok m _ _ (boxPoint_in P.le N (show k ≤ boxCount N by omega)).1
-      (boxPoint_mono P.le N (by omega)) (boxPoint_in P.le N (show k + 1 ≤ boxCount N by omega)).2)
+    (fun k hk => P.floor_ok m _ _ (boxPoint_in P.le N (show k ≤ boxCount N by constructive_linarith)).1
+      (boxPoint_mono P.le N (by constructive_linarith)) (boxPoint_in P.le N (show k + 1 ≤ boxCount N by constructive_linarith)).2)
   have hU := grid_pieces_from_start P.le N (P.ceiling m) (IsCeilingOn P.height)
-    (fun k hk => P.ceiling_ok m _ _ (boxPoint_in P.le N (show k ≤ boxCount N by omega)).1
-      (boxPoint_mono P.le N (by omega)) (boxPoint_in P.le N (show k + 1 ≤ boxCount N by omega)).2)
+    (fun k hk => P.ceiling_ok m _ _ (boxPoint_in P.le N (show k ≤ boxCount N by constructive_linarith)).1
+      (boxPoint_mono P.le N (by constructive_linarith)) (boxPoint_in P.le N (show k + 1 ≤ boxCount N by constructive_linarith)).2)
   rw [gridSum_eq_pieceSum, gridSum_eq_pieceSum]
   exact ⟨P.toBoxHeights.floor_sum_le_area hL (gridPieces_end' α β _ N),
     P.toBoxHeights.area_le_ceiling_sum hU (gridPieces_end' α β _ N)⟩
@@ -319,10 +319,10 @@ theorem scaled_pullback_floor_le_area (N m : Nat) :
   have hc := tCuts_ok Q hα hαβ N
     (fun k => T.floor m (boxPoint α β N k ^ (Q + 1)) (boxPoint α β N (k + 1) ^ (Q + 1)))
     (IsFloorOn T.height) (fun k hk =>
-      T.floor_ok m _ _ (pow_in Q hα (boxPoint_in hαβ N (show k ≤ boxCount N by omega))).1
-        (pow_le_pow_of_le (Rat.le_of_lt (lt_le_trans hα (boxPoint_in hαβ N (show k ≤ boxCount N by omega)).1))
-          (boxPoint_mono hαβ N (by omega)) (Q + 1))
-        (pow_in Q hα (boxPoint_in hαβ N (show k + 1 ≤ boxCount N by omega))).2)
+      T.floor_ok m _ _ (pow_in Q hα (boxPoint_in hαβ N (show k ≤ boxCount N by constructive_linarith))).1
+        (pow_le_pow_of_le (Rat.le_of_lt (lt_le_trans hα (boxPoint_in hαβ N (show k ≤ boxCount N by constructive_linarith)).1))
+          (boxPoint_mono hαβ N (by constructive_linarith)) (Q + 1))
+        (pow_in Q hα (boxPoint_in hαβ N (show k + 1 ≤ boxCount N by constructive_linarith))).2)
   refine Bracket.le_trans ?_ (T.toBoxHeights.floor_sum_le_area hc.1 hc.2)
   intro j
   show ((Q : Rat) + 1) * gridSum α β ((powerPullback Q hα hαβ T).floor m) N ≤ pieceSum _ _
@@ -331,8 +331,8 @@ theorem scaled_pullback_floor_le_area (N m : Nat) :
   rw [← rsum_mul]
   apply CircleOp.E.rsum_le
   intro k hk
-  have hx := boxPoint_in hαβ N (show k ≤ boxCount N by omega)
-  have hy := boxPoint_in hαβ N (show k + 1 ≤ boxCount N by omega)
+  have hx := boxPoint_in hαβ N (show k ≤ boxCount N by constructive_linarith)
+  have hy := boxPoint_in hαβ N (show k + 1 ≤ boxCount N by constructive_linarith)
   have x0 : 0 ≤ boxPoint α β N k := Rat.le_of_lt (lt_le_trans hα hx.1)
   have hw := boxPoint_succ α β N k
   have hpow := (pow_succ_sub_between x0 (show boxPoint α β N k ≤ boxPoint α β N (k + 1) by
@@ -351,10 +351,10 @@ theorem area_le_scaled_pullback_ceiling (N m : Nat) :
   have hc := tCuts_ok Q hα hαβ N
     (fun k => T.ceiling m (boxPoint α β N k ^ (Q + 1)) (boxPoint α β N (k + 1) ^ (Q + 1)))
     (IsCeilingOn T.height) (fun k hk =>
-      T.ceiling_ok m _ _ (pow_in Q hα (boxPoint_in hαβ N (show k ≤ boxCount N by omega))).1
-        (pow_le_pow_of_le (Rat.le_of_lt (lt_le_trans hα (boxPoint_in hαβ N (show k ≤ boxCount N by omega)).1))
-          (boxPoint_mono hαβ N (by omega)) (Q + 1))
-        (pow_in Q hα (boxPoint_in hαβ N (show k + 1 ≤ boxCount N by omega))).2)
+      T.ceiling_ok m _ _ (pow_in Q hα (boxPoint_in hαβ N (show k ≤ boxCount N by constructive_linarith))).1
+        (pow_le_pow_of_le (Rat.le_of_lt (lt_le_trans hα (boxPoint_in hαβ N (show k ≤ boxCount N by constructive_linarith)).1))
+          (boxPoint_mono hαβ N (by constructive_linarith)) (Q + 1))
+        (pow_in Q hα (boxPoint_in hαβ N (show k + 1 ≤ boxCount N by constructive_linarith))).2)
   refine Bracket.le_trans (T.toBoxHeights.area_le_ceiling_sum hc.1 hc.2) ?_
   intro j
   show pieceSum _ _ ≤ ((Q : Rat) + 1) * gridSum α β ((powerPullback Q hα hαβ T).ceiling m) N
@@ -363,8 +363,8 @@ theorem area_le_scaled_pullback_ceiling (N m : Nat) :
   rw [← rsum_mul]
   apply CircleOp.E.rsum_le
   intro k hk
-  have hx := boxPoint_in hαβ N (show k ≤ boxCount N by omega)
-  have hy := boxPoint_in hαβ N (show k + 1 ≤ boxCount N by omega)
+  have hx := boxPoint_in hαβ N (show k ≤ boxCount N by constructive_linarith)
+  have hy := boxPoint_in hαβ N (show k + 1 ≤ boxCount N by constructive_linarith)
   have x0 : 0 ≤ boxPoint α β N k := Rat.le_of_lt (lt_le_trans hα hx.1)
   have y0 : 0 ≤ boxPoint α β N (k + 1) := Rat.le_of_lt (lt_le_trans hα hy.1)
   have hw := boxPoint_succ α β N k

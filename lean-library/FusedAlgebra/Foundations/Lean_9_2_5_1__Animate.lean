@@ -90,16 +90,16 @@ end SlideWall
 def shortStep (p d : Int) : Int := (d + p / 2) % p - p / 2
 
 theorem shortStep_eq (p d : Int) : shortStep p d = d - p * ((d + p / 2) / p) := by
-  unfold shortStep; rw [Int.emod_def]; omega
+  unfold shortStep; rw [Int.emod_def]; constructive_linarith
 
 /-- The short way round only sees d on the circle. -/
 theorem shortStep_add_mul (p d m : Int) : shortStep p (d + p * m) = shortStep p d := by
   unfold shortStep
-  rw [show d + p * m + p / 2 = d + p / 2 + p * m by omega, Int.add_mul_emod_self_left]
+  rw [show d + p * m + p / 2 = d + p / 2 + p * m by constructive_linarith, Int.add_mul_emod_self_left]
 
 /-- A step that is already short is read as itself. -/
 theorem unwrap_step {p d : Int} (h1 : -(p / 2) ≤ d) (h2 : d < p - p / 2) : shortStep p d = d := by
-  unfold shortStep; rw [Int.emod_eq_of_lt (by omega) (by omega)]; omega
+  unfold shortStep; rw [Int.emod_eq_of_lt (by constructive_linarith) (by constructive_linarith)]; constructive_linarith
 
 /-- **unwrap**: reading two climbs a, b only on the circle (a % p, b % p) and taking the short way round gives
     back the true climb b − a, whenever that climb is short.
@@ -107,7 +107,7 @@ theorem unwrap_step {p d : Int} (h1 : -(p / 2) ≤ d) (h2 : d < p - p / 2) : sho
 theorem unwrap {p a b : Int} (h1 : -(p / 2) ≤ b - a) (h2 : b - a < p - p / 2) :
     shortStep p (b % p - a % p) = b - a := by
   have e : b % p - a % p = (b - a) + p * (a / p - b / p) := by
-    rw [Int.emod_def, Int.emod_def, Int.mul_sub]; omega
+    rw [Int.emod_def, Int.emod_def, Int.mul_sub]; constructive_linarith
   rw [e, shortStep_add_mul]; exact unwrap_step h1 h2
 
 /-- A running sum of the first n terms. -/
@@ -118,15 +118,15 @@ def stepSum (f : Nat → Int) : Nat → Int
 theorem stepSum_congr {f g : Nat → Int} : ∀ n, (∀ i < n, f i = g i) → stepSum f n = stepSum g n
   | 0, _ => rfl
   | n + 1, h => by
-    simp only [stepSum]; rw [stepSum_congr n (fun i hi => h i (by omega)), h n (by omega)]
+    simp only [stepSum]; rw [stepSum_congr n (fun i hi => h i (by constructive_linarith)), h n (by constructive_linarith)]
 
 theorem stepSum_add (f g : Nat → Int) : ∀ n, stepSum (fun i => f i + g i) n = stepSum f n + stepSum g n
   | 0 => rfl
-  | n + 1 => by simp only [stepSum]; rw [stepSum_add f g n]; omega
+  | n + 1 => by simp only [stepSum]; rw [stepSum_add f g n]; constructive_linarith
 
 theorem stepSum_telescope (f : Nat → Int) : ∀ n, stepSum (fun i => f (i + 1) - f i) n = f n - f 0
   | 0 => by simp [stepSum]
-  | n + 1 => by simp only [stepSum]; rw [stepSum_telescope f n]; omega
+  | n + 1 => by simp only [stepSum]; rw [stepSum_telescope f n]; constructive_linarith
 
 /-- **unwrap** along a walk: the wrapped readings of a walk of short steps give back how far it climbed. -/
 theorem unwrap_walk {p : Int} (c : Nat → Int) (m : Nat)
@@ -159,11 +159,11 @@ instance (p : Int) (n : Nat) (P Q : Nat → Int) : Decidable (CloseWithinQuarter
 
 theorem mul_small {p M : Int} (hp : 0 < p) (h1 : -p < p * M) (h2 : p * M < p) : M = 0 := by
   rcases Int.lt_trichotomy M 0 with h | h | h
-  · have := Int.mul_le_mul_of_nonneg_left (show M ≤ -1 by omega) (yield_weak_bound_from_strict_bound hp)
-    rw [Int.mul_neg, Int.mul_one] at this; omega
+  · have := Int.mul_le_mul_of_nonneg_left (show M ≤ -1 by constructive_linarith) (yield_weak_bound_from_strict_bound hp)
+    rw [Int.mul_neg, Int.mul_one] at this; constructive_linarith
   · exact h
-  · have := Int.mul_le_mul_of_nonneg_left (show 1 ≤ M by omega) (yield_weak_bound_from_strict_bound hp)
-    rw [Int.mul_one] at this; omega
+  · have := Int.mul_le_mul_of_nonneg_left (show 1 ≤ M by constructive_linarith) (yield_weak_bound_from_strict_bound hp)
+    rw [Int.mul_one] at this; constructive_linarith
 
 /-- One step of the leash: with all four short ways round less than a quarter turn, Q's step is P's step plus the
     change in the leash. -/
@@ -172,11 +172,11 @@ theorem leash_step {p P P' Q Q' : Int} (hp : 0 < p) (hs : Small p (shortStep p (
     shortStep p (Q' - Q) = shortStep p (P' - P) + (shortStep p (Q' - P') - shortStep p (Q - P)) := by
   have e : shortStep p (Q' - Q) - (shortStep p (P' - P) + (shortStep p (Q' - P') - shortStep p (Q - P))) =
       p * ((P' - P + p / 2) / p + (Q' - P' + p / 2) / p - (Q' - Q + p / 2) / p - (Q - P + p / 2) / p) := by
-    rw [shortStep_eq, shortStep_eq, shortStep_eq, shortStep_eq, Int.mul_sub, Int.mul_sub, Int.mul_add]; omega
+    rw [shortStep_eq, shortStep_eq, shortStep_eq, shortStep_eq, Int.mul_sub, Int.mul_sub, Int.mul_add]; constructive_linarith
   unfold Small at hs ht hr hr'
   generalize (P' - P + p / 2) / p + (Q' - P' + p / 2) / p - (Q' - Q + p / 2) / p - (Q - P + p / 2) / p = M at e
   have := mul_small (M := M) hp (by omega) (by omega)
-  rw [this, Int.mul_zero] at e; omega
+  rw [this, Int.mul_zero] at e; constructive_linarith
 
 /-- **yield equal winding numbers by pointwise closeness within quarter turn** (was morph), one frame: blending a fine closed shape P to a fine closed shape Q, every point moving less than a
     quarter turn, keeps the turn sum.
@@ -192,13 +192,13 @@ theorem yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn {
   have step : ∀ i < n, shortStep p (Q ((i + 1) % n) - Q (i % n)) =
       shortStep p (P ((i + 1) % n) - P (i % n)) + (r (i + 1) - r i) := by
     intro i hi
-    have hm : (i + 1) % n < n := Nat.mod_lt _ (by omega)
+    have hm : (i + 1) % n < n := Nat.mod_lt _ (by constructive_linarith)
     have hi' : i % n = i := Nat.mod_eq_of_lt hi
     exact leash_step hp (hP i hi) (hQ i hi) (by simp only [hi']; exact hL i hi) (hL _ hm)
   unfold turnSum
   rw [stepSum_congr n step, stepSum_add, stepSum_telescope r n]
   have : r n = r 0 := by simp [r, Nat.mod_self]
-  omega
+  constructive_linarith
 
 /-- **morph** through keyframes: frames F 0, …, F N, each fine, each frame a short leash from the one before, keep
     the turn sum from the first frame to the last. -/
@@ -206,15 +206,15 @@ theorem equal_winding_numbers_across_frames {p : Int} {n : Nat} (F : Nat → Nat
     ∀ N, (∀ j ≤ N, Fine p n (F j)) → (∀ j < N, CloseWithinQuarterTurn p n (F j) (F (j + 1))) → turnSum p n (F N) = turnSum p n (F 0)
   | 0, _, _ => rfl
   | N + 1, hF, hL => by
-    rw [yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn hp (hF N (by omega)) (hF (N + 1) (by omega)) (hL N (by omega)),
-      equal_winding_numbers_across_frames F hp N (fun j hj => hF j (by omega)) (fun j hj => hL j (by omega))]
+    rw [yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn hp (hF N (by constructive_linarith)) (hF (N + 1) (by constructive_linarith)) (hL N (by constructive_linarith)),
+      equal_winding_numbers_across_frames F hp N (fun j hj => hF j (by constructive_linarith)) (fun j hj => hL j (by constructive_linarith))]
 
 /-- The turn sum is a whole number of turns: p times an integer. -/
 theorem turnSum_whole (p : Int) (n : Nat) (P : Nat → Int) : p ∣ turnSum p n P := by
   let q : Nat → Int := fun i => (P ((i + 1) % n) - P (i % n) + p / 2) / p
   have h1 : ∀ i < n, shortStep p (P ((i + 1) % n) - P (i % n)) =
       (P ((i + 1) % n) - P (i % n)) + (-(p * q i)) := by
-    intro i _; rw [shortStep_eq]; simp only [q]; omega
+    intro i _; rw [shortStep_eq]; simp only [q]; constructive_linarith
   have h2 : stepSum (fun i => P ((i + 1) % n) - P (i % n)) n = 0 := by
     have := stepSum_telescope (fun j => P (j % n)) n
     simp only [Nat.mod_self, Nat.zero_mod, Int.sub_self] at this; exact this
@@ -229,7 +229,7 @@ theorem turnSum_whole (p : Int) (n : Nat) (P : Nat → Int) : p ∣ turnSum p n 
 /-- Turning every point by the same amount c keeps the turn sum exactly, however far it turns. -/
 theorem morph_turn (p : Int) (n : Nat) (P : Nat → Int) (c : Int) :
     turnSum p n (fun i => P i + c) = turnSum p n P := by
-  unfold turnSum; congr 1; funext i; congr 1; dsimp only; omega
+  unfold turnSum; congr 1; funext i; congr 1; dsimp only; constructive_linarith
 
 section Examples
 

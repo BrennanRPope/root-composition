@@ -31,7 +31,7 @@ theorem expNegAntiderivative_piece_ends_hold (A B : Rat) : ∀ n, ∃ N0, ∀ k,
   obtain ⟨NA, hNA⟩ := expSum_holds_in_exp (-A) n
   obtain ⟨NB, hNB⟩ := expSum_holds_in_exp (-B) n
   refine ⟨NA + NB, fun k hk => ?_⟩
-  have h := sub_holds (hNA (expStart B + k + 1) (by omega)) (hNB (expStart B + k + 1) (by omega))
+  have h := sub_holds (hNA (expStart B + k + 1) (by constructive_linarith)) (hNB (expStart B + k + 1) (by constructive_linarith))
   have e : expNegAntiderivative B k B - expNegAntiderivative B k A =
       expSum (-A) (expStart B + k + 1) - expSum (-B) (expStart B + k + 1) := by
     unfold expNegAntiderivative; grind

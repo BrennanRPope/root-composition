@@ -93,16 +93,16 @@ theorem le_of_powNum_le {x y : Bracket} (_hx : ofRat 0 ≤ x) (hy : ofRat 0 ≤ 
     have g := pow_gap_pos hb0 hlt Q
     obtain ⟨m, hm1, hm2⟩ := narrows_both (powNum x (Q + 1)) (powNum y (Q + 1))
       ((x.lo n ^ (Q + 1) - y.hi n ^ (Q + 1)) / 3) (by grind)
-    have w1 := gap_anti (powNum x (Q + 1)) (show m ≤ m + n by omega)
-    have w2 := gap_anti (powNum y (Q + 1)) (show m ≤ m + n by omega)
+    have w1 := gap_anti (powNum x (Q + 1)) (show m ≤ m + n by constructive_linarith)
+    have w2 := gap_anti (powNum y (Q + 1)) (show m ≤ m + n by constructive_linarith)
     have px := powNum_holds (holds_lo x (m + n)) (Q + 1)
     have py := powNum_holds (holds_hi' y (m + n)) (Q + 1)
     have px1 := px.1
     have px2 := px.2
     have py1 := py.1
     have py2 := py.2
-    have ax : x.lo n ≤ x.lo (m + n) := lo_mono x (show n ≤ m + n by omega)
-    have ay : y.hi (m + n) ≤ y.hi n := hi_anti y (show n ≤ m + n by omega)
+    have ax : x.lo n ≤ x.lo (m + n) := lo_mono x (show n ≤ m + n by constructive_linarith)
+    have ay : y.hi (m + n) ≤ y.hi n := hi_anti y (show n ≤ m + n by constructive_linarith)
     have yk0 : (0 : Rat) ≤ y.hi (m + n) := hy (m + n)
     have e1 := pow_le_pow_of_le (Rat.le_trans hb0 (Rat.le_of_lt hlt)) ax (Q + 1)
     have e2 := pow_le_pow_of_le yk0 ay (Q + 1)

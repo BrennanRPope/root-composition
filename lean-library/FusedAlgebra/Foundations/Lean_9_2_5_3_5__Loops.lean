@@ -57,15 +57,15 @@ theorem yield_period_divides_size {α : Type} {g : α → α} {d : Nat} (hd : 0 
     have hmemL : ∀ m, walk g m x ∈ L := fun m => by
       rw [walk_mod (hper x hx)]; exact List.mem_map.2 ⟨_, List.mem_range.2 (Nat.mod_lt _ hd), rfl⟩
     have sep : ∀ i j, i < j → j < d → walk g i x ≠ walk g j x := fun i j hij hj e => by
-      apply hfree x hx (d - j + i) (by omega) (by omega)
-      rw [walk_add, e, ← walk_add, show d - j + j = d by omega, hper x hx]
+      apply hfree x hx (d - j + i) (by constructive_linarith) (by constructive_linarith)
+      rw [walk_add, e, ← walk_add, show d - j + j = d by constructive_linarith, hper x hx]
     have hLnd : L.Nodup := List.pairwise_map.2 <| (List.nodup_range).imp_of_mem fun {i j} hi hj hij e =>
       (Nat.lt_or_gt_of_ne hij).elim (sep i j · (List.mem_range.1 hj) e) (sep j i · (List.mem_range.1 hi) e.symm)
     let S' := (x :: T).filter fun y => !L.contains y
     have back : ∀ y ∈ x :: T, g y ∈ L → y ∈ L := fun y hy hg => by
       obtain ⟨k, -, hk⟩ := List.mem_map.1 hg
       have e : walk g (d - 1 + 1) y = walk g (d - 1) (g y) := by rw [walk_add]; rfl
-      rw [show d - 1 + 1 = d by omega, hper y hy, ← hk, ← walk_add] at e
+      rw [show d - 1 + 1 = d by constructive_linarith, hper y hy, ← hk, ← walk_add] at e
       exact e ▸ hmemL _
     have hperm : (x :: T).Perm (L ++ S') := by
       refine (List.perm_ext_iff_of_nodup hnd (List.nodup_append.2 ⟨hLnd, hnd.filter _, ?_⟩)).2 fun y => ?_
@@ -80,7 +80,7 @@ theorem yield_period_divides_size {α : Type} {g : α → α} {d : Nat} (hd : 0 
     have hxL : x ∈ L := List.mem_map.2 ⟨0, List.mem_range.2 hd, rfl⟩
     have hS' : d ∣ S'.length := yield_period_divides_size hd N S' (by
         have := List.length_filter_le (fun y => !L.contains y) T
-        simp only [List.length_append, hLlen, List.length_cons] at hlen hN; simp [S', hxL] at this ⊢; omega)
+        simp only [List.length_append, hLlen, List.length_cons] at hlen hN; simp [S', hxL] at this ⊢; constructive_linarith)
       (hnd.filter _)
       (fun y hy => by
         have ⟨hy1, hy2⟩ := List.mem_filter.1 hy
@@ -117,10 +117,10 @@ theorem euler_by_loops {a n : Nat} (hn : 0 < n) (ha : Nat.Coprime a n) : a ^ tot
       List.pairwise_map.2 (List.pairwise_lt_range.imp fun {i j} hij e => hno ⟨j, i, hij, e⟩)
     have := hnd.length_le_of_subset (l₂ := List.range n) fun y hy => by
       obtain ⟨k, -, rfl⟩ := List.mem_map.1 hy; exact List.mem_range.2 (Nat.mod_lt _ hn)
-    simp at this; omega
+    simp at this; constructive_linarith
   obtain ⟨j, i, hij, e⟩ := meet
   obtain ⟨d, ⟨hd, hdn⟩, hmin⟩ := yield_minimum_witness (P := fun d => 0 < d ∧ a ^ d % n = 1 % n)
-    ⟨j - i, by omega, cancel (Nat.Coprime.pow_left i ha) (by rw [← Nat.pow_add, Nat.add_sub_cancel' (Nat.le_of_lt hij), Nat.mul_one, e])⟩
+    ⟨j - i, by constructive_linarith, cancel (Nat.Coprime.pow_left i ha) (by rw [← Nat.pow_add, Nat.add_sub_cancel' (Nat.le_of_lt hij), Nat.mul_one, e])⟩
   -- every coprime place loops back after d steps, and none sooner
   have hdvd : d ∣ totient n := yield_period_divides_size hd _ (units n) (Nat.le_refl _) (List.nodup_range.filter _)
     (fun x hx => (shuffle ha).subset (List.mem_map.2 ⟨x, hx, rfl⟩))

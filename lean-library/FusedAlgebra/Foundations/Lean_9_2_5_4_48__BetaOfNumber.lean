@@ -147,7 +147,7 @@ theorem far_shell_le (k : Nat) (hx : 0 < (2:Rat) ^ (k + 1)) (hxy : (2:Rat) ^ (k 
     have p2 : powOfNumber 2 h2 A ≤ ofRat ((2:Rat) ^ K) :=
       pow_le_whole_of_one_le A hK h2 (by decide)
     have pb : powOfNumber u⁻¹ hu' B ≤ ofRat E⁻¹ := by
-      have := pow_inv_two_pow_le B hB hσ0 hσ (k + 1) (by omega) hu'
+      have := pow_inv_two_pow_le B hB hσ0 hσ (k + 1) (by constructive_linarith) hu'
       have e : (((k + 1 : Nat) : Rat)) = (k:Rat) + 1 := by push_cast; rfl
       rw [e] at this; exact this
     -- regroup: 2^a · (u^a · (u⁻¹ · (u⁻¹)^(a+b)))
@@ -210,7 +210,7 @@ theorem near_shell_le (hC : ofRat 0 ≤ add A B) (k : Nat) (hx : 0 < ((2:Rat) ^ 
   have sh : betaPiece A (add A B) (zero_le_of_above ha0 ha) hC hx hxy ≤
       ofRat (32 * (σa * σa)⁻¹ * (((k + 1 : Nat) : Rat)⁻¹ - (((k + 1 : Nat) : Rat) + 1)⁻¹)) :=
     le_trans (rising_falling_area_at_most_corner_box (betaShape A (add A B) (zero_le_of_above ha0 ha) hC hx hxy)
-    (pow_inv_two_pow_le A (zero_le_of_above ha0 ha) ha0 ha (k + 1) (by omega) _) (betaFalling_le _ hC hx)) (fun n => by
+    (pow_inv_two_pow_le A (zero_le_of_above ha0 ha) ha0 ha (k + 1) (by constructive_linarith) _) (betaFalling_le _ hC hx)) (fun n => by
       show _ ≤ _
       have hw := two_pow_pos (k + 1)
       simp only [ofRat]

@@ -56,12 +56,12 @@ theorem boxWidth_nonneg {a b : Rat} (hab : a ≤ b) : ∀ n, 0 ≤ boxWidth a b 
 
 theorem boxWidth_anti {a b : Rat} (hab : a ≤ b) {n m : Nat} (h : n ≤ m) : boxWidth a b m ≤ boxWidth a b n := by
   induction m with
-  | zero => have : n = 0 := by omega
+  | zero => have : n = 0 := by constructive_linarith
             subst this; exact Rat.le_refl
   | succ m ih =>
     rcases Nat.lt_or_ge n (m + 1) with h' | h'
-    · have := ih (by omega); have := boxWidth_nonneg hab m; simp only [boxWidth]; grind
-    · have : n = m + 1 := by omega
+    · have := ih (by constructive_linarith); have := boxWidth_nonneg hab m; simp only [boxWidth]; grind
+    · have : n = m + 1 := by constructive_linarith
       subst this; exact Rat.le_refl
 
 /-- **Left edge of box k at step n.** Plain words: start at a and step k box widths. Formal: a + k (b − a)/2ⁿ. -/
@@ -76,7 +76,7 @@ def leftSum (f : Rat → Rat) (a b : Rat) (n : Nat) : Rat :=
 theorem rsum_pairs (g : Nat → Rat) : ∀ M, rsum g (2 * M) = rsum (fun k => g (2 * k) + g (2 * k + 1)) M
   | 0 => by simp [rsum]
   | M + 1 => by
-    rw [show 2 * (M + 1) = 2 * M + 1 + 1 by omega]
+    rw [show 2 * (M + 1) = 2 * M + 1 + 1 by constructive_linarith]
     simp only [rsum]; rw [rsum_pairs g M]; grind
 
 /-- Adding the same c, m times, gives m · c. -/
@@ -212,11 +212,11 @@ theorem yield_area_equal_by_antiderivative_of_fraction_curve {f : Rat → Rat} {
   have hhalf : ∀ j, M * (b - a) * boxWidth a b (j + 1) * 2 ≤ M * (b - a) * boxWidth a b j := by
     intro j; simp only [boxWidth]; grind
   obtain ⟨m0, hm0⟩ := halving_to_zero (fun j => M * (b - a) * boxWidth a b j) hhalf ε hε
-  refine ⟨leftSum f a b (n + m0), F b - F a, leftSum_holds hab hL hf (by omega), ofRat_holds _ _, ?_⟩
+  refine ⟨leftSum f a b (n + m0), F b - F a, leftSum_holds hab hL hf (by constructive_linarith), ofRat_holds _ _, ?_⟩
   -- the gap between the left sum and F's rise, box by box
   have hw := boxWidth_nonneg hab (n + m0)
   have hc := boxWidth_mul_count a b (n + m0)
-  have hwm := boxWidth_anti hab (show m0 ≤ n + m0 by omega)
+  have hwm := boxWidth_anti hab (show m0 ≤ n + m0 by constructive_linarith)
   have hrise : F b - F a = rsum (fun k => F (boxPoint a b (n + m0) (k + 1)) - F (boxPoint a b (n + m0) k))
       (boxCount (n + m0)) := by
     rw [rsum_telescope (fun k => F (boxPoint a b (n + m0) k))]

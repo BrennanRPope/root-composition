@@ -24,7 +24,7 @@ theorem gt_mul_le_one {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) (k : Nat) :
     gt x k * ((2 * k + 1 : Nat) : Rat) ≤ 1 := by
   unfold gt
   have hd : ((2 * k + 1 : Nat) : Rat) ≠ 0 := by
-    have : (0 : Rat) < ((2 * k + 1 : Nat) : Rat) := by exact_mod_cast (by omega : 0 < 2 * k + 1)
+    have : (0 : Rat) < ((2 * k + 1 : Nat) : Rat) := by exact_mod_cast (by constructive_linarith : 0 < 2 * k + 1)
     grind
   rw [Rat.div_mul_cancel hd]
   exact Moves.Limits.pow_le_one_of_le_one h0 h1 _
@@ -43,7 +43,7 @@ theorem machin_gap (N : Nat) :
 /-- So the gap times 4N + 1 is at most 20. -/
 theorem machin_gap_mul_le (N : Nat) : (machinHi N - machinLo N) * ((4 * N + 1 : Nat) : Rat) ≤ 20 := by
   rw [machin_gap]
-  have hc : ((4 * N + 1 : Nat) : Rat) = ((2 * (2 * N) + 1 : Nat) : Rat) := by congr 1; omega
+  have hc : ((4 * N + 1 : Nat) : Rat) = ((2 * (2 * N) + 1 : Nat) : Rat) := by congr 1; constructive_linarith
   have a := gt_mul_le_one (x := 1 / 5) (by decide +kernel) (by decide +kernel) (2 * N)
   have b := gt_mul_le_one (x := 1 / 239) (by decide +kernel) (by decide +kernel) (2 * N)
   rw [hc]

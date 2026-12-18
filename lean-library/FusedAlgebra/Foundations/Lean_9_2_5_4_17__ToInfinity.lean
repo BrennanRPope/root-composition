@@ -44,7 +44,7 @@ def diagonalPair : Nat → Nat × Nat
 theorem diagonalPair_walk : ∀ c i a b, diagonalPair i = (a + c, b) → diagonalPair (i + c) = (a, b + c)
   | 0, i, a, b, h => by simpa using h
   | c + 1, i, a, b, h => by
-    have := diagonalPair_walk c i (a + 1) b (by rw [h]; congr 1; omega)
+    have := diagonalPair_walk c i (a + 1) b (by rw [h]; congr 1; constructive_linarith)
     show diagonalStep (diagonalPair (i + c)) = _
     rw [this]; simp only [diagonalStep]; congr 1
 
@@ -52,10 +52,10 @@ theorem diagonalPair_reaches_start : ∀ s, ∃ i, diagonalPair i = (s, 0)
   | 0 => ⟨0, rfl⟩
   | s + 1 => by
     obtain ⟨i, hi⟩ := diagonalPair_reaches_start s
-    have := diagonalPair_walk s i 0 0 (by rw [hi]; congr 1; omega)
+    have := diagonalPair_walk s i 0 0 (by rw [hi]; congr 1; constructive_linarith)
     refine ⟨i + s + 1, ?_⟩
     show diagonalStep (diagonalPair (i + s)) = _
-    rw [this]; simp only [diagonalStep]; congr 1; omega
+    rw [this]; simp only [diagonalStep]; congr 1; constructive_linarith
 
 /-- Every pair of whole numbers is on the walk. -/
 theorem diagonalPair_onto (a b : Nat) : ∃ i, diagonalPair i = (a, b) := by
@@ -243,14 +243,14 @@ theorem inv_le_inv_of_le {p q : Rat} (hp : 0 < p) (h : p ≤ q) : q⁻¹ ≤ p�
 theorem expTerm_eventually_at_most_half (c : Rat) (hc : 0 ≤ c) :
     ∃ K, expStart c ≤ K ∧ ∀ N, K ≤ N → 2 * expTerm c N ≤ 1 := by
   have hhalf : ∀ j, expTerm c (j + 1 + expStart c) * 2 ≤ expTerm c (j + expStart c) := fun j => by
-    have := expTerm_half hc (show expStart c ≤ j + expStart c by omega)
-    rw [show j + 1 + expStart c = (j + expStart c) + 1 by omega]; exact this
+    have := expTerm_half hc (show expStart c ≤ j + expStart c by constructive_linarith)
+    rw [show j + 1 + expStart c = (j + expStart c) + 1 by constructive_linarith]; exact this
   obtain ⟨j, hj⟩ := halving_to_zero (fun j => expTerm c (j + expStart c)) hhalf (1 / 2) (by decide +kernel)
-  refine ⟨j + expStart c, by omega, fun N hN => ?_⟩
+  refine ⟨j + expStart c, by constructive_linarith, fun N hN => ?_⟩
   have hdec : ∀ i, expTerm c (i + 1 + expStart c) ≤ expTerm c (i + expStart c) := fun i => by
     have := hhalf i; have := expTerm_nonneg hc (i + 1 + expStart c); grind
-  have := antitone_of_step (fun i => expTerm c (i + expStart c)) hdec (show j ≤ N - expStart c by omega)
-  simp only [show N - expStart c + expStart c = N by omega] at this
+  have := antitone_of_step (fun i => expTerm c (i + expStart c)) hdec (show j ≤ N - expStart c by constructive_linarith)
+  simp only [show N - expStart c + expStart c = N by constructive_linarith] at this
   grind
 
 /-- Far enough along, the partial sums of e^(−x) (x ≥ 0) are at least 0, and times 1 + x at most 2: e^(−x) times
@@ -260,14 +260,14 @@ theorem expSum_neg_eventually_bounded (x : Rat) (hx : 0 ≤ x) :
   have hc : 0 ≤ size x + size (-x) := Rat.add_nonneg (size_nonneg x) (size_nonneg (-x))
   obtain ⟨K, hK, hT⟩ := expTerm_eventually_at_most_half _ hc
   refine ⟨K, fun N hN => ?_⟩
-  have hg := product_gap_le x (-x) (show expStart (size x + size (-x)) ≤ N by omega)
+  have hg := product_gap_le x (-x) (show expStart (size x + size (-x)) ≤ N by constructive_linarith)
   have ht := hT N hN
   have hz : x + -x = 0 := by grind
   rw [hz] at hg
-  have hs : 2 ≤ N := by have : 2 ≤ expStart (size x + size (-x)) := by simp only [expStart]; omega
-                        omega
+  have hs : 2 ≤ N := by have : 2 ≤ expStart (size x + size (-x)) := by simp only [expStart]; constructive_linarith
+                        constructive_linarith
   have h1 : expSum 0 N = 1 := by
-    have := expSum_zero_succ (N - 1); rw [show N - 1 + 1 = N by omega] at this; exact this
+    have := expSum_zero_succ (N - 1); rw [show N - 1 + 1 = N by constructive_linarith] at this; exact this
   rw [h1] at hg
   have h2 : expSum x 2 = 1 + x := by simp [expSum, expTerm]; grind
   have hS : 1 + x ≤ expSum x N := h2 ▸ expSum_mono hx hs

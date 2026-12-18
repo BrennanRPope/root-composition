@@ -117,11 +117,11 @@ def gap (j : Nat) : Bracket :=
 /-- Robbins' fall of the gap at n = j + 1: (n + ½)·log(1 + 1/n) − 1. -/
 def fall (j : Nat) : Bracket :=
   sub (scale (((j + 1 : Nat) : Rat) + 1 / 2)
-    (log ((((j + 1 : Nat) : Rat) + 1) * ((j + 1 : Nat) : Rat)⁻¹) (step_pos (j + 1) (by omega)))) (ofRat 1)
+    (log ((((j + 1 : Nat) : Rat) + 1) * ((j + 1 : Nat) : Rat)⁻¹) (step_pos (j + 1) (by constructive_linarith)))) (ofRat 1)
 
 theorem gap_fall (j : Nat) : gap j ≈ add (gap (j + 1)) (fall j) := by
   have e := gapAt_fall ((j + 1 : Nat) : Rat) (fact (j + 1) : Rat) (nat_pos j) (fact_cast_pos _)
-    (step_pos (j + 1) (by omega))
+    (step_pos (j + 1) (by constructive_linarith))
   have g : gapAt (((j + 1 : Nat) : Rat) + 1) ((fact (j + 1) : Rat) * (((j + 1 : Nat) : Rat) + 1)) (by grind)
       (Rat.mul_pos (fact_cast_pos _) (by grind)) = gap (j + 1) := by
     unfold gap
@@ -143,7 +143,7 @@ theorem floorStair_nonneg (j : Nat) : 0 ≤ floorStair j :=
   Rat.le_of_lt (yield_inverse_keeps_sign_above_zero .strict (by have := nat_pos j; grind))
 
 theorem cast_succ_le (j m : Nat) : ((j + 1 : Nat) : Rat) ≤ ((j + m + 1 : Nat) : Rat) := by
-  exact_mod_cast (by omega : j + 1 ≤ j + m + 1)
+  exact_mod_cast (by constructive_linarith : j + 1 ≤ j + m + 1)
 
 theorem ceilStair_anti (j m : Nat) : ceilStair (j + m) ≤ ceilStair j :=
   inv_le_inv_of_le (by have := nat_pos j; grind) (by have := cast_succ_le j m; grind)
@@ -158,7 +158,7 @@ theorem floor_drop_le (j : Nat) :
   unfold floorStair
   rw [cast_succ' (j + 1)]
   generalize hx : ((j + 1 : Nat) : Rat) = x
-  have hx1 : (1 : Rat) ≤ x := by rw [← hx]; exact_mod_cast (by omega : 1 ≤ j + 1)
+  have hx1 : (1 : Rat) ≤ x := by rw [← hx]; exact_mod_cast (by constructive_linarith : 1 ≤ j + 1)
   have ha : 0 < 12 * x + 1 := by grind
   have hb : 0 < 12 * (x + 1) + 1 := by grind
   have hs : 0 < 2 * x + 1 := by grind
@@ -182,7 +182,7 @@ theorem floor_drop_le (j : Nat) :
 /-- The fall pinned between the two staircases' drops. -/
 theorem fall_between (j : Nat) :
     ofRat (floorStair j - floorStair (j + 1)) ≤ fall j ∧ fall j ≤ ofRat (ceilStair j - ceilStair (j + 1)) := by
-  obtain ⟨B1, B2⟩ := stirling_step (j + 1) (by omega)
+  obtain ⟨B1, B2⟩ := stirling_step (j + 1) (by constructive_linarith)
   have hc : (0 : Rat) ≤ ((j + 1 : Nat) : Rat) + 1 / 2 := by have := nat_pos j; grind
   have hs : (2 * ((j + 1 : Nat) : Rat) + 1) * (2 * ((j + 1 : Nat) : Rat) + 1)⁻¹ = 1 :=
     Rat.mul_inv_cancel _ (by have := nat_pos j; grind)
@@ -237,7 +237,7 @@ theorem ceilStair_small (ε : Rat) (hε : 0 < ε) : ∃ j, ceilStair j ≤ ε :=
   refine ⟨k, ?_⟩
   have hi : 0 < ε⁻¹ := Rat.inv_pos.mpr hε
   have hle : ε⁻¹ ≤ 12 * ((k + 1 : Nat) : Rat) := by
-    have : (k : Rat) ≤ ((k + 1 : Nat) : Rat) := by exact_mod_cast (by omega : k ≤ k + 1)
+    have : (k : Rat) ≤ ((k + 1 : Nat) : Rat) := by exact_mod_cast (by constructive_linarith : k ≤ k + 1)
     have := nat_pos k
     grind
   have := inv_le_inv_of_le hi hle

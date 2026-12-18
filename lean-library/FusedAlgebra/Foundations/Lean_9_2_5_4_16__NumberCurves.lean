@@ -75,7 +75,7 @@ def value (t : Rat) (ht : a ≤ t ∧ t ≤ b) : Bracket :=
 theorem value_holds (t : Rat) (ht : a ≤ t ∧ t ≤ b) {n m : Nat} (h : n ≤ m) :
     (c.value t ht).Holds n (c.approx m t) :=
   ofConsistentCuts_holds _ _ _ _ (fun k hk => by
-    have := c.close k m (by omega) t ht.1 ht.2
+    have := c.close k m (by constructive_linarith) t ht.1 ht.2
     show c.approx k t - c.gap k ≤ c.approx m t ∧ c.approx m t ≤ c.approx k t + c.gap k
     constructor <;> grind)
 
@@ -150,7 +150,7 @@ def area (hab : a ≤ b) : Bracket :=
 /-- A later curve's left sum, at its own step, is inside the area's step-n cut. -/
 theorem area_holds (hab : a ≤ b) {n m : Nat} (h : n ≤ m) :
     (c.area hab).Holds n (leftSum (c.approx m) a b m) :=
-  ofConsistentCuts_holds _ _ _ _ (fun k hk => c.area_cut hab (by omega))
+  ofConsistentCuts_holds _ _ _ _ (fun k hk => c.area_cut hab (by constructive_linarith))
 
 end NumberCurve
 
@@ -192,9 +192,9 @@ theorem yield_area_equal_by_antiderivative {a b : Rat} (c : NumberCurve a b) (ha
   have hanti : errBar a b c.slope (n + k1 + N0) ≤ errBar a b c.slope k1 :=
     antitone_of_step (fun j => errBar a b c.slope j)
       (fun j => by have := errBar_half a b c.slope j; have := errBar_nonneg hab c.slope_nonneg (j + 1); grind)
-      (by omega)
+      (by constructive_linarith)
   refine ⟨leftSum (c.approx (n + k1 + N0)) a b (n + k1 + N0), F (n + k1 + N0) b - F (n + k1 + N0) a,
-    c.area_holds hab (by omega), hN0 _ (by omega), ?_, ?_⟩ <;> grind
+    c.area_holds hab (by constructive_linarith), hN0 _ (by constructive_linarith), ?_, ?_⟩ <;> grind
 
 /-! ## e^(−t) as a number curve -/
 
@@ -202,7 +202,7 @@ theorem yield_area_equal_by_antiderivative {a b : Rat} (c : NumberCurve a b) (ha
 def expSumCeiling (X : Rat) : Rat := expSum X (expStart X) + 2 * expTerm X (expStart X)
 
 theorem expSum_le_ceiling {X : Rat} (hX : 0 ≤ X) (N : Nat) : expSum X N ≤ expSumCeiling X := by
-  have h1 := expSum_mono hX (show N ≤ expStart X + N by omega)
+  have h1 := expSum_mono hX (show N ≤ expStart X + N by constructive_linarith)
   have h2 := expSum_tail_le hX (Nat.le_refl (expStart X)) N
   unfold expSumCeiling; grind
 
@@ -246,7 +246,7 @@ theorem expSum_gap_within {s X : Rat} (hs : -X ≤ s ∧ s ≤ X) (N : Nat) :
   | D + 1 => by
     have ih := expSum_gap_within hs N D
     have hT := expTerm_within hs (N + D)
-    rw [show N + (D + 1) = (N + D) + 1 by omega]
+    rw [show N + (D + 1) = (N + D) + 1 by constructive_linarith]
     simp only [expSum]
     constructor <;> grind
 
@@ -264,12 +264,12 @@ def expNegCurve (X : Rat) (hX : 0 ≤ X) : NumberCurve 0 X where
     constructor <;> grind
   gap k := 2 * expTerm X (expStart X + k)
   gap_half k := by
-    have := expTerm_half hX (show expStart X ≤ expStart X + k by omega)
-    rw [show expStart X + (k + 1) = (expStart X + k) + 1 by omega]; grind
+    have := expTerm_half hX (show expStart X ≤ expStart X + k by constructive_linarith)
+    rw [show expStart X + (k + 1) = (expStart X + k) + 1 by constructive_linarith]; grind
   close k m h t ht0 htX := by
     have g := expSum_gap_within (s := -t) (X := X) ⟨by grind, by grind⟩ (expStart X + k) (m - k)
-    have tl := expSum_tail_le hX (show expStart X ≤ expStart X + k by omega) (m - k)
-    rw [show expStart X + k + (m - k) = expStart X + m by omega] at g tl
+    have tl := expSum_tail_le hX (show expStart X ≤ expStart X + k by constructive_linarith) (m - k)
+    rw [show expStart X + k + (m - k) = expStart X + m by constructive_linarith] at g tl
     have := expTerm_nonneg hX (expStart X + k)
     show expSum (-t) (expStart X + m) - expSum (-t) (expStart X + k) ≤ 2 * expTerm X (expStart X + k) ∧
       expSum (-t) (expStart X + k) - expSum (-t) (expStart X + m) ≤ 2 * expTerm X (expStart X + k)
@@ -282,7 +282,7 @@ theorem expNegCurve_value_equal_exp (X : Rat) (hX : 0 ≤ X) (t : Rat) (ht : 0 �
   intro n ε hε
   obtain ⟨N0, hN0⟩ := expSum_holds_in_exp (-t) n
   refine ⟨expSum (-t) (expStart X + (n + N0)), expSum (-t) (expStart X + (n + N0)),
-    (expNegCurve X hX).value_holds t ht (m := n + N0) (by omega), hN0 _ (by omega), ?_, ?_⟩ <;> grind
+    (expNegCurve X hX).value_holds t ht (m := n + N0) (by constructive_linarith), hN0 _ (by constructive_linarith), ?_, ?_⟩ <;> grind
 
 /-! ## e^(−t) has the antiderivative −e^(−t), sum by sum -/
 
@@ -403,7 +403,7 @@ theorem expNegAntiderivative_ends_hold (X : Rat) : ∀ n, ∃ N0, ∀ k, N0 ≤ 
   intro n
   obtain ⟨N0, hN0⟩ := expSum_holds_in_exp (-X) n
   refine ⟨N0, fun k hk => ?_⟩
-  have h := sub_holds (ofRat_holds 1 n) (hN0 (expStart X + k + 1) (by omega))
+  have h := sub_holds (ofRat_holds 1 n) (hN0 (expStart X + k + 1) (by constructive_linarith))
   have e : expNegAntiderivative X k X - expNegAntiderivative X k 0 = 1 - expSum (-X) (expStart X + k + 1) := by
     unfold expNegAntiderivative
     rw [show (-(0 : Rat)) = 0 by grind, expSum_zero_succ]; grind

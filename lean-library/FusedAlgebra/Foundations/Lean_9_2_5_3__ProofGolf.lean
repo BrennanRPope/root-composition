@@ -64,7 +64,7 @@ end Semiring
     seam itself, once a turn has at least 2 steps.
     Not an RCL move: the move yield off seam was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Nat.ModEq`; the `omega` tactic. -/
 theorem not_dvd_of_dvd_succ {m N : Nat} (hm : 2 ≤ m) (h : m ∣ N + 1) : ¬ m ∣ N := fun hN => by
-  have := Nat.le_of_dvd (by decide) ((Nat.dvd_add_right hN).mp h); omega
+  have := Nat.le_of_dvd (by decide) ((Nat.dvd_add_right hN).mp h); constructive_linarith
 
 /-! ## least: the smallest witness (built Dec 11, after the first round) -/
 
@@ -94,7 +94,7 @@ theorem yield_zero_crossing_witness (f : Nat → Rat) (n : Nat) (h0 : f 0 ≤ 0)
     ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1) := by
   obtain ⟨m, hm, hmin⟩ := yield_minimum_witness (P := fun j => 0 < f j) ⟨n, hn⟩
   have hm0 : m ≠ 0 := by intro h; subst h; grind
-  have hmn : m ≤ n := Classical.byContradiction fun h => hmin n (by omega) hn
+  have hmn : m ≤ n := Classical.byContradiction fun h => hmin n (by constructive_linarith) hn
   refine ⟨m - 1, by omega, ?_, by rw [show m - 1 + 1 = m by omega]; exact hm⟩
   have := hmin (m - 1) (by omega); grind
 
@@ -105,7 +105,7 @@ theorem yield_zero_crossing_witness (f : Nat → Rat) (n : Nat) (h0 : f 0 ≤ 0)
 theorem yield_prime_factor {N : Nat} (hN : 2 ≤ N) : ∃ p, IsPrime p ∧ p ∣ N := by
   obtain ⟨d, ⟨hd, hdN⟩, hmin⟩ := yield_minimum_witness (P := fun d => 2 ≤ d ∧ d ∣ N) ⟨N, hN, Nat.dvd_refl N⟩
   refine ⟨d, ⟨hd, fun e hed => Classical.byContradiction fun hne => ?_⟩, hdN⟩
-  have := Nat.le_of_dvd (by omega) hed; have := Nat.pos_of_dvd_of_pos hed (by omega)
+  have := Nat.le_of_dvd (by constructive_linarith) hed; have := Nat.pos_of_dvd_of_pos hed (by constructive_linarith)
   exact hmin e (by omega) ⟨by omega, Nat.dvd_trans hed hdN⟩
 
 -- `yield_prime_factor_descent` (The first round's version, kept beside it): same statement as `Moves.ProofGolf.yield_prime_factor`, kept there (one proof per fact, Dec 17, 2026).
@@ -121,8 +121,8 @@ def upChain (n : Nat) : Nat := chain 1 (links n)
 /-- Every number from 2 to n + 1 is the stretch of a link, so it divides the chain's stretch (**yield link factor**). -/
 theorem link_divides (n m : Nat) (h2 : 2 ≤ m) (hm : m ≤ n + 1) : m ∣ upChain n + 1 := by
   obtain ⟨c, hc⟩ := link_stretch_dvd_chain_stretch (1 : Nat) (links n) (m - 1)
-    (List.mem_map.mpr ⟨m - 2, List.mem_range.mpr (by omega), by omega⟩)
-  exact ⟨c, by simp only [Nat.one_mul] at hc; rw [Nat.add_comm, upChain, hc]; congr 1; omega⟩
+    (List.mem_map.mpr ⟨m - 2, List.mem_range.mpr (by constructive_linarith), by constructive_linarith⟩)
+  exact ⟨c, by simp only [Nat.one_mul] at hc; rw [Nat.add_comm, upChain, hc]; congr 1; constructive_linarith⟩
 
 /-! ## The golf: infinitely many primes -/
 
@@ -131,9 +131,9 @@ theorem link_divides (n m : Nat) (h2 : 2 ≤ m) (hm : m ≤ n + 1) : m ∣ upCha
     least gives it a prime factor p (its smallest factor from 2 up), and wind puts the element one notch behind every link's seam, so p is no
     link: p > n. -/
 theorem infinitely_many_primes (n : Nat) : ∃ p, n < p ∧ IsPrime p := by
-  have top := Nat.le_of_dvd (Nat.succ_pos _) (link_divides (n + 2) (n + 3) (by omega) (Nat.le_refl _))
-  obtain ⟨p, hp, hpE⟩ := yield_prime_factor (N := upChain (n + 2)) (by omega)
-  exact ⟨p, Nat.gt_of_not_le fun hle => not_dvd_of_dvd_succ hp.1 (link_divides (n + 2) p hp.1 (by omega)) hpE, hp⟩
+  have top := Nat.le_of_dvd (Nat.succ_pos _) (link_divides (n + 2) (n + 3) (by constructive_linarith) (Nat.le_refl _))
+  obtain ⟨p, hp, hpE⟩ := yield_prime_factor (N := upChain (n + 2)) (by constructive_linarith)
+  exact ⟨p, Nat.gt_of_not_le fun hle => not_dvd_of_dvd_succ hp.1 (link_divides (n + 2) p hp.1 (by constructive_linarith)) hpE, hp⟩
 
 /-! ## The same theorem, plain (Euclid, with n! + 1) -/
 
@@ -148,7 +148,7 @@ theorem fac_pos : ∀ n, 0 < fac n
 
 /-- Every number from 1 to n divides n!. -/
 theorem dvd_fac : ∀ {m n : Nat}, 1 ≤ m → m ≤ n → m ∣ fac n
-  | _, 0, h1, h2 => by omega
+  | _, 0, h1, h2 => by constructive_linarith
   | m, n + 1, h1, h2 => by
     show m ∣ (n + 1) * fac n
     by_cases h : m = n + 1

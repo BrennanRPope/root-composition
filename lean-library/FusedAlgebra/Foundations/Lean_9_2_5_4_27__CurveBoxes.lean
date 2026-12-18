@@ -91,7 +91,7 @@ theorem grid_pieces_from_start (hab : a ≤ b) (n : Nat) (h : Rat → Rat → Ra
     (hP : ∀ k, k < boxCount n →
       P (boxPoint a b n k) (boxPoint a b n (k + 1)) (h (boxPoint a b n k) (boxPoint a b n (k + 1)))) :
     Pieces a b P a (gridPieces a b n h 0 (boxCount n)) := by
-  have := gridPieces_ok hab n h P hP (boxCount n) 0 (by omega)
+  have := gridPieces_ok hab n h P hP (boxCount n) 0 (by constructive_linarith)
   rwa [boxPoint_zero] at this
 
 /-- A nudge as small as asked, at any step from n on. -/
@@ -109,8 +109,8 @@ theorem floor_sum_le_curve_area (c : NumberCurve a b) (hab : a ≤ b) {L : List 
     refine ⟨pieceSum a L, leftSum (c.approx m) a b m, ofRat_holds _ n, c.area_holds hab hnm, ?_⟩
     have hU := grid_pieces_from_start hab m (fun x _ => c.approx m x + (c.slope * boxWidth a b m + c.gap m))
       (IsCeilingOn c.value) (fun k hk => by
-        have h1 := boxPoint_in hab m (show k ≤ boxCount m by omega)
-        have h2 := boxPoint_in hab m (show k + 1 ≤ boxCount m by omega)
+        have h1 := boxPoint_in hab m (show k ≤ boxCount m by constructive_linarith)
+        have h2 := boxPoint_in hab m (show k + 1 ≤ boxCount m by constructive_linarith)
         have h3 := boxPoint_succ a b m k
         have h4 := boxWidth_nonneg hab m
         exact curve_ceiling_ok c m _ _ h1.1 (by grind))
@@ -127,8 +127,8 @@ theorem curve_area_le_ceiling_sum (c : NumberCurve a b) (hab : a ≤ b) {U : Lis
     refine ⟨leftSum (c.approx m) a b m, pieceSum a U, c.area_holds hab hnm, ofRat_holds _ n, ?_⟩
     have hL := grid_pieces_from_start hab m (fun x _ => c.approx m x + -(c.slope * boxWidth a b m + c.gap m))
       (IsFloorOn c.value) (fun k hk => by
-        have h1 := boxPoint_in hab m (show k ≤ boxCount m by omega)
-        have h2 := boxPoint_in hab m (show k + 1 ≤ boxCount m by omega)
+        have h1 := boxPoint_in hab m (show k ≤ boxCount m by constructive_linarith)
+        have h2 := boxPoint_in hab m (show k + 1 ≤ boxCount m by constructive_linarith)
         have h3 := boxPoint_succ a b m k
         have h4 := boxWidth_nonneg hab m
         exact curve_floor_ok c m _ _ h1.1 (by grind))
@@ -168,14 +168,14 @@ theorem yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heig
     (hH : ∀ t ht, B.height t ht ≈ c.value t ht) : c.area hab ≈ B.area :=
   Bracket.equal_symm (B.yield_equal_area_of_box_heights_by_squeeze (c.area hab) fun n m => by
     have hL := grid_pieces_from_start hab n (B.floor m) (IsFloorOn c.value) (fun k hk => by
-      have h1 := boxPoint_in hab n (show k ≤ boxCount n by omega)
-      have h2 := boxPoint_in hab n (show k + 1 ≤ boxCount n by omega)
-      have h3 := boxPoint_mono hab n (show k ≤ k + 1 by omega)
+      have h1 := boxPoint_in hab n (show k ≤ boxCount n by constructive_linarith)
+      have h2 := boxPoint_in hab n (show k + 1 ≤ boxCount n by constructive_linarith)
+      have h3 := boxPoint_mono hab n (show k ≤ k + 1 by constructive_linarith)
       exact fun t ht hxt hty => Bracket.le_trans (B.floor_ok m _ _ h1.1 h3 h2.2 t ht hxt hty) (hH t ht).1)
     have hU := grid_pieces_from_start hab n (B.ceiling m) (IsCeilingOn c.value) (fun k hk => by
-      have h1 := boxPoint_in hab n (show k ≤ boxCount n by omega)
-      have h2 := boxPoint_in hab n (show k + 1 ≤ boxCount n by omega)
-      have h3 := boxPoint_mono hab n (show k ≤ k + 1 by omega)
+      have h1 := boxPoint_in hab n (show k ≤ boxCount n by constructive_linarith)
+      have h2 := boxPoint_in hab n (show k + 1 ≤ boxCount n by constructive_linarith)
+      have h3 := boxPoint_mono hab n (show k ≤ k + 1 by constructive_linarith)
       exact fun t ht hxt hty => Bracket.le_trans (hH t ht).2 (B.ceiling_ok m _ _ h1.1 h3 h2.2 t ht hxt hty))
     rw [gridSum_eq_pieceSum, gridSum_eq_pieceSum]
     exact ⟨floor_sum_le_curve_area c hab hL (gridPieces_end' a b _ n),
