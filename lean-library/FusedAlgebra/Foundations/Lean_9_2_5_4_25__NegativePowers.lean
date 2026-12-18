@@ -22,7 +22,7 @@ open Moves.Limits Moves.Limits.Bracket Moves.Limits.FractionPowers Moves.Limits.
 
 /-! ## One over a number -/
 
-theorem le_hi_of_ofRat_le {x : Bracket} {c : Rat} (hx : ofRat c ≤ x) (n : Nat) : c ≤ x.hi n := hx n
+theorem le_hi_of_ofRat_le {x : Bracket Rat} {c : Rat} (hx : ofRat c ≤ x) (n : Nat) : c ≤ x.hi n := hx n
 
 theorem inv_pos_rat {p : Rat} (hp : 0 < p) : 0 < p⁻¹ := yield_inverse_keeps_sign_above_zero .strict hp
 
@@ -57,7 +57,7 @@ theorem inv_sub_inv_le {p q c d : Rat} (hc : 0 < c) (hd : 0 < d) (hp : c ≤ p) 
 
 /-- **One over a number** x ≥ c > 0. The bottom cut is 1 over x's top cut; the top cut is 1 over x's bottom cut,
     with the bottom cut held up to at least c/2 so it never divides by 0. -/
-def invNum (x : Bracket) (c : Rat) (hc : 0 < c) (hx : ofRat c ≤ x) : Bracket where
+def invNum (x : Bracket Rat) (c : Rat) (hc : 0 < c) (hx : ofRat c ≤ x) : Bracket Rat where
   lo n := (x.hi n)⁻¹
   hi n := (max (x.lo n) (c / 2))⁻¹
   lo_le_hi n := by
@@ -88,12 +88,12 @@ def invNum (x : Bracket) (c : Rat) (hc : 0 < c) (hx : ofRat c ≤ x) : Bracket w
     rw [e, mul_inv_one hc2, mul_inv_one hc] at m'
     grind
 
-theorem invNum_holds_lo (x : Bracket) {c : Rat} (hc : 0 < c) (hx : ofRat c ≤ x) (n : Nat) :
+theorem invNum_holds_lo (x : Bracket Rat) {c : Rat} (hc : 0 < c) (hx : ofRat c ≤ x) (n : Nat) :
     (invNum x c hc hx).Holds n (x.hi n)⁻¹ := ⟨Rat.le_refl, (invNum x c hc hx).lo_le_hi n⟩
 
 /-- x · (1/x) = 1. -/
-theorem mul_invNum (x : Bracket) {c : Rat} (hc : 0 < c) (hx : ofRat c ≤ x) :
-    mul x (invNum x c hc hx) ≈ ofRat 1 := by
+theorem mul_invNum (x : Bracket Rat) {c : Rat} (hc : 0 < c) (hx : ofRat c ≤ x) :
+    mul x (invNum x c hc hx) ≈ ofRat (1 : Rat) := by
   apply (equal_ofRat_iff _ _).2
   intro n
   have h := mul_holds (holds_hi' x n) (invNum_holds_lo x hc hx n)
@@ -102,7 +102,7 @@ theorem mul_invNum (x : Bracket) {c : Rat} (hc : 0 < c) (hx : ofRat c ≤ x) :
   exact h
 
 /-- **A number has only one inverse**: if x · y = 1 then y = 1/x. -/
-theorem inv_unique {x y : Bracket} {c : Rat} (hc : 0 < c) (hx : ofRat c ≤ x) (h : mul x y ≈ ofRat 1) :
+theorem inv_unique {x y : Bracket Rat} {c : Rat} (hc : 0 < c) (hx : ofRat c ≤ x) (h : mul x y ≈ ofRat (1 : Rat)) :
     y ≈ invNum x c hc hx :=
   -- y = y·1 = y·(x·(1/x)) = (y·x)·(1/x) = 1·(1/x)
   equal_trans (equal_symm (mul_one y))
@@ -112,12 +112,12 @@ theorem inv_unique {x y : Bracket} {c : Rat} (hc : 0 < c) (hx : ofRat c ≤ x) (
           (equal_trans (mul_comm _ _) (mul_one _)))))
 
 /-- Equal numbers have equal inverses, whatever floors were used. -/
-theorem invNum_congr {x x' : Bracket} {c c' : Rat} (hc : 0 < c) (hc' : 0 < c') (hx : ofRat c ≤ x)
+theorem invNum_congr {x x' : Bracket Rat} {c c' : Rat} (hc : 0 < c) (hc' : 0 < c') (hx : ofRat c ≤ x)
     (hx' : ofRat c' ≤ x') (h : x ≈ x') : invNum x c hc hx ≈ invNum x' c' hc' hx' :=
   inv_unique hc' hx' (equal_trans (mul_congr (equal_symm h) (equal_refl _)) (mul_invNum x hc hx))
 
 /-- Products of numbers ≥ c and ≥ d are ≥ c·d. -/
-theorem ofRat_mul_le {x y : Bracket} {c d : Rat} (hc : 0 ≤ c) (hd : 0 ≤ d) (hx : ofRat c ≤ x) (hy : ofRat d ≤ y) :
+theorem ofRat_mul_le {x y : Bracket Rat} {c d : Rat} (hc : 0 ≤ c) (hd : 0 ≤ d) (hx : ofRat c ≤ x) (hy : ofRat d ≤ y) :
     ofRat (c * d) ≤ mul x y := by
   intro n
   have h := mul_holds (holds_hi' x n) (holds_hi' y n)
@@ -130,7 +130,7 @@ theorem ofRat_mul_le {x y : Bracket} {c d : Rat} (hc : 0 ≤ c) (hd : 0 ≤ d) (
   exact Rat.le_trans m (Rat.le_trans m2 h.2)
 
 /-- 1/(xy) = (1/x)(1/y). -/
-theorem invNum_mul {x y : Bracket} {c d : Rat} (hc : 0 < c) (hd : 0 < d) (hx : ofRat c ≤ x) (hy : ofRat d ≤ y) :
+theorem invNum_mul {x y : Bracket Rat} {c d : Rat} (hc : 0 < c) (hd : 0 < d) (hx : ofRat c ≤ x) (hy : ofRat d ≤ y) :
     invNum (mul x y) (c * d) (Rat.mul_pos hc hd) (ofRat_mul_le (Rat.le_of_lt hc) (Rat.le_of_lt hd) hx hy) ≈
       mul (invNum x c hc hx) (invNum y d hd hy) := by
   apply equal_symm
@@ -149,7 +149,7 @@ theorem invNum_mul {x y : Bracket} {c d : Rat} (hc : 0 < c) (hd : 0 < d) (hx : o
   rwa [show (1 : Rat) * 1 = 1 by decide +kernel] at this
 
 /-- **Bigger number, smaller inverse.** -/
-theorem invNum_anti {x y : Bracket} {c d : Rat} (hc : 0 < c) (hd : 0 < d) (hx : ofRat c ≤ x) (hy : ofRat d ≤ y)
+theorem invNum_anti {x y : Bracket Rat} {c d : Rat} (hc : 0 < c) (hd : 0 < d) (hx : ofRat c ≤ x) (hy : ofRat d ≤ y)
     (h : x ≤ y) : invNum y d hd hy ≤ invNum x c hc hx := by
   intro n
   show (y.hi n)⁻¹ ≤ (max (x.lo n) (c / 2))⁻¹
@@ -159,7 +159,7 @@ theorem invNum_anti {x y : Bracket} {c d : Rat} (hc : 0 < c) (hd : 0 < d) (hx : 
   have h4 := le_hi_of_ofRat_le (le_trans hx h) n
   exact inv_le_inv_of_le (show 0 < max (x.lo n) (c / 2) by grind) (by grind)
 
-theorem invNum_nonneg (x : Bracket) {c : Rat} (hc : 0 < c) (hx : ofRat c ≤ x) : ofRat 0 ≤ invNum x c hc hx := by
+theorem invNum_nonneg (x : Bracket Rat) {c : Rat} (hc : 0 < c) (hx : ofRat c ≤ x) : ofRat (0 : Rat) ≤ invNum x c hc hx := by
   intro n
   show (0 : Rat) ≤ (max (x.lo n) (c / 2))⁻¹
   exact Rat.le_of_lt (inv_pos_rat (show 0 < max (x.lo n) (c / 2) by grind))
@@ -174,9 +174,9 @@ theorem invNum_ofRat {p : Rat} (hp : 0 < p) (hx : ofRat p ≤ ofRat p) :
 /-! ## Powers rise -/
 
 /-- **Bigger number, bigger power** (for numbers ≥ 0). -/
-theorem powNum_le_powNum {x y : Bracket} (hx : ofRat 0 ≤ x) (h : x ≤ y) (k : Nat) : powNum x k ≤ powNum y k := by
+theorem powNum_le_powNum {x y : Bracket Rat} (hx : ofRat (0 : Rat) ≤ x) (h : x ≤ y) (k : Nat) : powNum x k ≤ powNum y k := by
   intro n
-  have hy : ofRat 0 ≤ y := le_trans hx h
+  have hy : ofRat (0 : Rat) ≤ y := le_trans hx h
   have px := powNum_holds (holds_hi' x n) k
   have py := powNum_holds (holds_hi' y n) k
   have h0 : (0 : Rat) ≤ x.hi n := hx n
@@ -199,7 +199,7 @@ theorem fracPow_le_fracPow {T T' : Rat} (hT : 0 ≤ T) (hT' : 0 ≤ T') (h : T �
     fracPow T hT p Q ≤ fracPow T' hT' p Q :=
   powNum_le_powNum (rootNum_nonneg Q hT) (rootNum_le_rootNum Q hT hT' h) p
 
-theorem fracPow_nonneg {T : Rat} (hT : 0 ≤ T) (p Q : Nat) : ofRat 0 ≤ fracPow T hT p Q :=
+theorem fracPow_nonneg {T : Rat} (hT : 0 ≤ T) (p Q : Nat) : ofRat (0 : Rat) ≤ fracPow T hT p Q :=
   powNum_nonneg (rootNum_nonneg Q hT) p
 
 /-- **The q-th root of u^q is u**, for a fraction u ≥ 0; so (u^q)^(p/q) = u^p exactly. -/
@@ -245,7 +245,7 @@ theorem powFloor_pos {T : Rat} (hT : 0 < T) (p : Nat) : 0 < powFloor T p :=
 theorem powFloor_le_fracPow {T : Rat} (hT : 0 < T) (p Q : Nat) :
     ofRat (powFloor T p) ≤ fracPow T (Rat.le_of_lt hT) p Q := by
   have ff := floor_facts hT
-  have m0 : ofRat 0 ≤ ofRat (T * (1 + T)⁻¹) := fun _ => Rat.le_of_lt ff.1
+  have m0 : ofRat (0 : Rat) ≤ ofRat (T * (1 + T)⁻¹) := fun _ => Rat.le_of_lt ff.1
   have r : ofRat (T * (1 + T)⁻¹) ≤ rootNum Q T (Rat.le_of_lt hT) := by
     apply le_of_powNum_le m0 (rootNum_nonneg Q _) Q
     refine le_of_equal_le (equal_symm (powNum_ofRat _ (Q + 1))) (equal_symm (rootNum_pow Q _)) ?_
@@ -256,12 +256,12 @@ theorem powFloor_le_fracPow {T : Rat} (hT : 0 < T) (p Q : Nat) :
 /-! ## t^(−p/q) -/
 
 /-- **t^(−p/q)** for a fraction t > 0: one over t^(p/q). -/
-def fracPowNeg (T : Rat) (hT : 0 < T) (p Q : Nat) : Bracket :=
+def fracPowNeg (T : Rat) (hT : 0 < T) (p Q : Nat) : Bracket Rat :=
   invNum (fracPow T (Rat.le_of_lt hT) p Q) (powFloor T p) (powFloor_pos hT p) (powFloor_le_fracPow hT p Q)
 
 /-- t^(−p/q) · t^(p/q) = 1. -/
 theorem fracPowNeg_mul_fracPow (T : Rat) (hT : 0 < T) (p Q : Nat) :
-    mul (fracPowNeg T hT p Q) (fracPow T (Rat.le_of_lt hT) p Q) ≈ ofRat 1 :=
+    mul (fracPowNeg T hT p Q) (fracPow T (Rat.le_of_lt hT) p Q) ≈ ofRat (1 : Rat) :=
   equal_trans (mul_comm _ _) (mul_invNum _ _ _)
 
 /-- **t^(−p/q) depends only on the fraction**: t^(−kp/kq) = t^(−p/q). -/
@@ -289,7 +289,7 @@ theorem fracPowNeg_anti {T T' : Rat} (hT : 0 < T) (hT' : 0 < T') (h : T ≤ T') 
     fracPowNeg T' hT' p Q ≤ fracPowNeg T hT p Q :=
   invNum_anti _ _ _ _ (fracPow_le_fracPow _ _ h p Q)
 
-theorem fracPowNeg_nonneg (T : Rat) (hT : 0 < T) (p Q : Nat) : ofRat 0 ≤ fracPowNeg T hT p Q :=
+theorem fracPowNeg_nonneg (T : Rat) (hT : 0 < T) (p Q : Nat) : ofRat (0 : Rat) ≤ fracPowNeg T hT p Q :=
   invNum_nonneg _ _ _
 
 /-- (u^q)^(−p/q) = 1/u^p exactly, for a fraction u > 0. -/
@@ -303,7 +303,7 @@ theorem fracPowNeg_of_power {u : Rat} (hu : 0 < u) (p Q : Nat) (hT : 0 < u ^ (Q 
   rwa [mul_inv_one hp] at this
 
 /-- Check: **4^(−1/2) = 1/2.** -/
-theorem fracPowNeg_four_half_equal_half : fracPowNeg 4 (by decide +kernel) 1 1 ≈ ofRat (1 / 2) := by
+theorem fracPowNeg_four_half_equal_half : fracPowNeg 4 (by decide +kernel) 1 1 ≈ ofRat (1 / 2 : Rat) := by
   apply equal_symm
   apply inv_unique (powFloor_pos (by decide +kernel) 1) (powFloor_le_fracPow (by decide +kernel) 1 1)
   refine equal_trans (mul_congr fracPow_four_half_equal_two (equal_refl _)) ?_

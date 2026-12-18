@@ -55,7 +55,7 @@ open PiNumber in
 /-- **π** as a number: Machin's brackets from the circle operation over the Gaussian numbers (page 0.3.2),
     16·(Gregory at 1/5) − 4·(Gregory at 1/239), even sums below and odd sums above. The gap after N rounds is
     at most 20/(4N + 1), so they close. -/
-def pi : Bracket where
+def pi : Bracket Rat where
   lo := machinLo
   hi := machinHi
   lo_le_hi := machin_lo_le_hi
@@ -81,7 +81,7 @@ def pi : Bracket where
     grind
 
 /-- π to four places, 3.1415 ≤ π ≤ 3.1416, by yield floor and yield upper bound of limit by every lower bracket end. -/
-theorem pi_four_places : ofRat (31415 / 10000) ≤ pi ∧ pi ≤ ofRat (31416 / 10000) := by
+theorem pi_four_places : ofRat (31415 / 10000 : Rat) ≤ pi ∧ pi ≤ ofRat (31416 / 10000 : Rat) := by
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
@@ -94,8 +94,8 @@ theorem pi_four_places : ofRat (31415 / 10000) ≤ pi ∧ pi ≤ ofRat (31416 / 
 
 /-- π to fifty places: the bracket of page 0.3.2 after 22 rounds, now places of the number itself. -/
 theorem pi_fifty_places :
-    ofRat (314159265358979323846264338327950288419716939937510 / 10 ^ 50) ≤ pi ∧
-    pi ≤ ofRat (314159265358979323846264338327950288419716939937511 / 10 ^ 50) := by
+    ofRat (314159265358979323846264338327950288419716939937510 / 10 ^ 50 : Rat) ≤ pi ∧
+    pi ≤ ofRat (314159265358979323846264338327950288419716939937511 / 10 ^ 50 : Rat) := by
   obtain ⟨hl, hh⟩ := machin_50_digits
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
@@ -108,7 +108,7 @@ theorem pi_fifty_places :
 /-- A check against cos at two fractions: cos is above 0 at 1.5707 and below 0 at 1.5708, and 2 · 1.5707 ≤ π ≤
     2 · 1.5708. So cos changes sign where π/2 sits, to four places. A check, not the identity cos (π/2) = 0. -/
 theorem cos_changes_sign_beside_half_pi :
-    ofRat (1 / 1000000) ≤ cos (15707 / 10000) ∧ cos (15708 / 10000) ≤ ofRat (-1 / 1000000) ∧
+    ofRat (1 / 1000000 : Rat) ≤ cos (15707 / 10000) ∧ cos (15708 / 10000) ≤ ofRat (-1 / 1000000 : Rat) ∧
     ofRat (2 * (15707 / 10000)) ≤ pi ∧ pi ≤ ofRat (2 * (15708 / 10000)) := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end

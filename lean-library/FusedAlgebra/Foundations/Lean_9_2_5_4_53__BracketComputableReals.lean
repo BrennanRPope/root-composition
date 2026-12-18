@@ -30,7 +30,7 @@ namespace Moves.Limits.BracketComputableReals
 open Moves.Limits Moves.Limits.Bracket
 
 /-- Equality of brackets as a setoid. Not an instance, so `≈` on brackets keeps its meaning. -/
-def bracketSetoid : Setoid Bracket where
+def bracketSetoid : Setoid (Bracket Rat) where
   r := fun x y => x ≈ y
   iseqv := ⟨equal_refl, equal_symm, equal_trans⟩
 
@@ -58,16 +58,16 @@ def BracketComputableReal : Type := Quotient bracketSetoid
 namespace BracketComputableReal
 
 /-- The computable real of a bracket. -/
-def mk (x : Bracket) : BracketComputableReal := Quotient.mk bracketSetoid x
+def mk (x : Bracket Rat) : BracketComputableReal := Quotient.mk bracketSetoid x
 
 /-- Equal brackets give the same computable real. -/
-theorem sound {x y : Bracket} (h : x ≈ y) : mk x = mk y := Quotient.sound h
+theorem sound {x y : Bracket Rat} (h : x ≈ y) : mk x = mk y := Quotient.sound h
 
 /-- Brackets with the same computable real are equal. -/
-theorem exact {x y : Bracket} (h : mk x = mk y) : x ≈ y := Quotient.exact h
+theorem exact {x y : Bracket Rat} (h : mk x = mk y) : x ≈ y := Quotient.exact h
 
 /-- The same computable real exactly when the brackets are equal. -/
-theorem mk_eq_mk_iff (x y : Bracket) : mk x = mk y ↔ x ≈ y := ⟨exact, sound⟩
+theorem mk_eq_mk_iff (x y : Bracket Rat) : mk x = mk y ↔ x ≈ y := ⟨exact, sound⟩
 
 /-- Every computable real comes from a bracket. -/
 theorem ind {P : BracketComputableReal → Prop} (h : ∀ x, P (mk x)) (a : BracketComputableReal) : P a := Quotient.ind h a
@@ -77,7 +77,7 @@ def ofQ (q : Rat) : BracketComputableReal := mk (ofRat q)
 
 /-- A bracket read as the number it describes, so `(x : BracketComputableReal)` is `mk x`: older pages state their
     identities of brackets as plain equations this way. -/
-instance : Coe Bracket BracketComputableReal := ⟨mk⟩
+instance : Coe (Bracket Rat) BracketComputableReal := ⟨mk⟩
 
 instance : Add BracketComputableReal :=
   ⟨Quotient.lift₂ (fun x y => mk (add x y)) fun _ _ _ _ hx hy => sound (add_congr hx hy)⟩
@@ -99,10 +99,10 @@ instance : HPow BracketComputableReal Nat BracketComputableReal := ⟨pow⟩
 instance : SMul Nat BracketComputableReal := ⟨fun n a => (n : BracketComputableReal) * a⟩
 instance : SMul Int BracketComputableReal := ⟨fun i a => (i : BracketComputableReal) * a⟩
 
-theorem mk_add (x y : Bracket) : mk x + mk y = mk (add x y) := rfl
-theorem mk_neg (x : Bracket) : -mk x = mk (neg x) := rfl
-theorem mk_mul (x y : Bracket) : mk x * mk y = mk (mul x y) := rfl
-theorem mk_sub (x y : Bracket) : mk x - mk y = mk (sub x y) := rfl
+theorem mk_add (x y : Bracket Rat) : mk x + mk y = mk (add x y) := rfl
+theorem mk_neg (x : Bracket Rat) : -mk x = mk (neg x) := rfl
+theorem mk_mul (x y : Bracket Rat) : mk x * mk y = mk (mul x y) := rfl
+theorem mk_sub (x y : Bracket Rat) : mk x - mk y = mk (sub x y) := rfl
 
 /-- Glue both sides of an identity of brackets: reduce a computable-real equation to `≈` of brackets. -/
 macro "bracket_computable_real_ring" : tactic => `(tactic| (apply sound; bracket_ring))
@@ -138,7 +138,7 @@ theorem neg_add_cancel (a : BracketComputableReal) : -a + a = 0 := by
   bracket_computable_real_ring
 
 theorem ofNat_succ (n : Nat) : (OfNat.ofNat (n + 1) : BracketComputableReal) = OfNat.ofNat n + 1 := by
-  show mk (ofRat ((n + 1 : Nat) : Rat)) = mk (add (ofRat (n : Rat)) (ofRat 1))
+  show mk (ofRat ((n + 1 : Nat) : Rat)) = mk (add (ofRat (n : Rat)) (ofRat (1 : Rat)))
   apply sound; apply equal_of_points; intro k
   exact ⟨((n + 1 : Nat) : Rat), (n : Rat) + 1, ofRat_holds _ k, add_holds (ofRat_holds _ k) (ofRat_holds 1 k),
     by push_cast; rfl⟩

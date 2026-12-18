@@ -103,8 +103,10 @@ theorem grid_telescope (A A' B B' : Nat → Nat → Rat) (N M : Nat) {α β δ :
 
 /-! ## A rising-times-falling surface on a rectangle -/
 
-/-- Heights on the rectangle [a, b] × [c, d]: a number at each point of it. -/
-abbrev SurfaceHeights (a b c d : Rat) := (x y : Rat) → a ≤ x ∧ x ≤ b → c ≤ y ∧ y ≤ d → Bracket
+/-- Heights on the rectangle [a, b] × [c, d]: a number at each point of it (over any ordered type with a subtraction
+    and a zero). -/
+abbrev SurfaceHeights {α : Type} [Sub α] [Zero α] [LE α] [LT α] (a b c d : α) :=
+  (x y : α) → a ≤ x ∧ x ≤ b → c ≤ y ∧ y ≤ d → Bracket α
 
 variable {a b c d : Rat}
 
@@ -116,8 +118,8 @@ structure RisingFallingSurface (a b c d : Rat) where
   le_y : c ≤ d
   rising : SurfaceHeights a b c d
   falling : SurfaceHeights a b c d
-  rising_nonneg : ∀ x y hx hy, ofRat 0 ≤ rising x y hx hy
-  falling_nonneg : ∀ x y hx hy, ofRat 0 ≤ falling x y hx hy
+  rising_nonneg : ∀ x y hx hy, ofRat (0 : Rat) ≤ rising x y hx hy
+  falling_nonneg : ∀ x y hx hy, ofRat (0 : Rat) ≤ falling x y hx hy
   rises : ∀ x y x' y' hx hy hx' hy', x ≤ x' → y ≤ y' → rising x y hx hy ≤ rising x' y' hx' hy'
   falls : ∀ x y x' y' hx hy hx' hy', x ≤ x' → y ≤ y' → falling x' y' hx' hy' ≤ falling x y hx hy
 

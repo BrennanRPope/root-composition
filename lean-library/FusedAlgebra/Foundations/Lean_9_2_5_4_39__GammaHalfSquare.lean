@@ -31,26 +31,26 @@ open Moves.Limits.CurveBoxes Moves.Limits.Gamma
 /-! ## Squares of nearby numbers -/
 
 /-- (X + t)² = X² + t·(2X + t). -/
-theorem sq_add_ofRat (X : Bracket) (t : Rat) :
+theorem sq_add_ofRat (X : Bracket Rat) (t : Rat) :
     mul (add X (ofRat t)) (add X (ofRat t)) ≈ add (mul X X) (mul (ofRat t) (add (add X X) (ofRat t))) := by
   bracket_ring
 
 /-- t·(2X + t) ≤ t·(2M + t) when 0 ≤ t and X ≤ M. -/
-theorem sq_gap_le {X : Bracket} {t M : Rat} (ht : 0 ≤ t) (hX : X ≤ ofRat M) :
+theorem sq_gap_le {X : Bracket Rat} {t M : Rat} (ht : 0 ≤ t) (hX : X ≤ ofRat M) :
     mul (ofRat t) (add (add X X) (ofRat t)) ≤ ofRat (t * (2 * M + t)) := by
   have h : add (add X X) (ofRat t) ≤ ofRat (2 * M + t) := fun n => by
     have := hX n; simp only [add, ofRat] at this ⊢; grind
   exact le_trans (mul_le_mul_left_of_nonneg (zero_le_ofRat ht) h) (mul_ofRat _ _).1
 
 /-- (X + t)² ≤ X² + t·(2M + t) for 0 ≤ X ≤ M and 0 ≤ t. -/
-theorem sq_le_of_le_add {X Y : Bracket} {t M : Rat} (hX0 : ofRat 0 ≤ X) (ht : 0 ≤ t) (hY : Y ≤ ofRat M)
+theorem sq_le_of_le_add {X Y : Bracket Rat} {t M : Rat} (hX0 : ofRat (0 : Rat) ≤ X) (ht : 0 ≤ t) (hY : Y ≤ ofRat M)
     (h : X ≤ add Y (ofRat t)) : mul X X ≤ add (mul Y Y) (ofRat (t * (2 * M + t))) :=
   le_trans (bracket_mul_le_mul_of_nonneg hX0 hX0 h h)
     (le_trans (sq_add_ofRat Y t).1 (add_le_add (le_refl _) (sq_gap_le ht hY)))
 
 /-! ## The square of a limit -/
 
-theorem bound_nonneg_of_between {A : OutwardAreas} {M : Rat} (h0 : ∀ j, ofRat 0 ≤ A.area j)
+theorem bound_nonneg_of_between {A : OutwardAreas} {M : Rat} (h0 : ∀ j, ofRat (0 : Rat) ≤ A.area j)
     (hM : ∀ j, A.area j ≤ ofRat M) : 0 ≤ M :=
   le_of_ofRat_between (h0 0) (hM 0)
 
@@ -77,7 +77,7 @@ theorem small_square_tail (M ε : Rat) (m0 : 0 ≤ M) (hε : 0 < ε) :
 
 /-- **The squares of outward areas**: when every area out to an end sits between 0 and M, their squares are outward
     areas too, with the tail t grown to t·(2M + t) (the gap between two squares, (X + t)² − X² ≤ t·(2M + t)). -/
-def _root_.Moves.Limits.ToInfinity.OutwardAreas.squares (A : OutwardAreas) (M : Rat) (h0 : ∀ j, ofRat 0 ≤ A.area j)
+def _root_.Moves.Limits.ToInfinity.OutwardAreas.squares (A : OutwardAreas) (M : Rat) (h0 : ∀ j, ofRat (0 : Rat) ≤ A.area j)
     (hM : ∀ j, A.area j ≤ ofRat M) : OutwardAreas where
   area j := mul (A.area j) (A.area j)
   tail j := A.tail j * (2 * M + A.tail j)
@@ -93,8 +93,8 @@ def _root_.Moves.Limits.ToInfinity.OutwardAreas.squares (A : OutwardAreas) (M : 
     ⟨sq_le_of_le_add (h0 j) (A.tail_nonneg j) (hM m) (A.settle j m hjm).1,
       sq_le_of_le_add (h0 m) (A.tail_nonneg j) (hM j) (A.settle j m hjm).2⟩
 
-theorem toInfinity_between {A : OutwardAreas} {M : Rat} (h0 : ∀ j, ofRat 0 ≤ A.area j)
-    (hM : ∀ j, A.area j ≤ ofRat M) : ofRat 0 ≤ A.toInfinity ∧ A.toInfinity ≤ ofRat M := by
+theorem toInfinity_between {A : OutwardAreas} {M : Rat} (h0 : ∀ j, ofRat (0 : Rat) ≤ A.area j)
+    (hM : ∀ j, A.area j ≤ ofRat M) : ofRat (0 : Rat) ≤ A.toInfinity ∧ A.toInfinity ≤ ofRat M := by
   constructor
   · exact le_of_le_add_small fun ε hε => by
       obtain ⟨j, hj⟩ := A.tail_small ε hε
@@ -114,14 +114,14 @@ theorem toInfinity_between {A : OutwardAreas} {M : Rat} (h0 : ∀ j, ofRat 0 ≤
     Layman's: if the areas out to farther and farther ends settle on a number, their squares settle on that number's
     square. Squaring moves a value that is off by t by at most t·(2M + t), which still shrinks to nothing.
 
-    Formal: for A : OutwardAreas and M : ℚ with ofRat 0 ≤ A.area j ≤ ofRat M for every j,
+    Formal: for A : OutwardAreas and M : ℚ with ofRat (0 : Rat) ≤ A.area j ≤ ofRat M for every j,
     lim (A.area j)² ≈ (lim A.area j)², the limit taken out to infinity (`toInfinity`).
 
     Familiar terms: the limit of a square is the square of the limit; a product of limits.
     Standard terms: continuity of multiplication (analysis; Mathlib `Filter.Tendsto.pow`, `Filter.Tendsto.mul`, on the
     real numbers); error propagation through a square (physics, engineering: δ(x²) ≈ 2x·δx); numerical stability of
     squaring a converged value (computer science). -/
-theorem yield_limit_of_squares_equal_square_of_limit (A : OutwardAreas) (M : Rat) (h0 : ∀ j, ofRat 0 ≤ A.area j)
+theorem yield_limit_of_squares_equal_square_of_limit (A : OutwardAreas) (M : Rat) (h0 : ∀ j, ofRat (0 : Rat) ≤ A.area j)
     (hM : ∀ j, A.area j ≤ ofRat M) : (A.squares M h0 hM).toInfinity ≈ mul A.toInfinity A.toInfinity := by
   have T := toInfinity_between h0 hM
   refine yield_area_to_infinity_equal_by_shrinking_bound (A.squares M h0 hM) (mul A.toInfinity A.toInfinity)
@@ -152,8 +152,8 @@ theorem yield_limit_of_squares_equal_square_of_limit (A : OutwardAreas) (M : Rat
     Kept apart from yield area to infinity equal by shrinking bound (9.2.5.4.17), Dec 14, 2026: it did two jobs
     (squares a limit and finds the limit); the first job is now its own move and this name stays as the shortcut.
     Mathlib: `Filter.Tendsto.mul`, `Filter.Tendsto.pow`. -/
-theorem yield_square_of_area_to_infinity_equal_by_shrinking_bound (A : OutwardAreas) (Y : Bracket) (M : Rat)
-    (b : Nat → Rat) (h0 : ∀ j, ofRat 0 ≤ A.area j) (hM : ∀ j, A.area j ≤ ofRat M)
+theorem yield_square_of_area_to_infinity_equal_by_shrinking_bound (A : OutwardAreas) (Y : Bracket Rat) (M : Rat)
+    (b : Nat → Rat) (h0 : ∀ j, ofRat (0 : Rat) ≤ A.area j) (hM : ∀ j, A.area j ≤ ofRat M)
     (hsmall : ∀ ε : Rat, 0 < ε → ∃ j, b j + A.tail j * (2 * M + A.tail j) ≤ ε)
     (hY : ∀ j, Y ≤ add (mul (A.area j) (A.area j)) (ofRat (b j)) ∧ mul (A.area j) (A.area j) ≤ add Y (ofRat (b j))) :
     mul A.toInfinity A.toInfinity ≈ Y :=
@@ -169,13 +169,13 @@ theorem yield_square_of_area_to_infinity_equal_by_shrinking_bound (A : OutwardAr
 /-- The area under u^0·e^(−u²) out to 1 + j is the bell's area A(1 + j). -/
 theorem fracArea_equal_bellArea (j : Nat) : fracArea 0 1 j ≈ bellArea (1 + (j : Rat)) (natEnd_nonneg j) :=
   yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heights _ (natEnd_nonneg j) _ fun t ht => by
-    show mul (ofRat 1) (exp (-(t * t))) ≈ (fracCurve 0 1 _ _).value t ht
+    show mul (ofRat (1 : Rat)) (exp (-(t * t))) ≈ (fracCurve 0 1 _ _).value t ht
     refine equal_trans ?_ (equal_symm (fracCurve_value 0 1 _ _ t ht))
     rw [show t ^ (1 + 1) = t * t by rw [Rat.pow_succ, Rat.pow_succ, Rat.pow_zero, Rat.one_mul],
       show t ^ 0 = 1 from Rat.pow_zero t]
     exact equal_trans (one_mul_equal _) (equal_symm (scale_one_equal _))
 
-theorem bell_outward_nonneg (j : Nat) : ofRat 0 ≤ (fracOutward 0 1).area j :=
+theorem bell_outward_nonneg (j : Nat) : ofRat (0 : Rat) ≤ (fracOutward 0 1).area j :=
   le_trans (bellArea_nonneg _) (fracArea_equal_bellArea j).2
 
 /-- One bound for every area out to an end: the first area's top plus the first tail. -/
@@ -192,9 +192,9 @@ theorem bell_tail_eq (j : Nat) : (fracOutward 0 1).tail j = 4 * (1 + (j : Rat))�
 
 /-! ## The error past each end shrinks like 1/(1 + j) -/
 
-theorem pi_nonneg : ofRat 0 ≤ pi := le_trans (zero_le_ofRat (by decide +kernel)) pi_four_places.1
+theorem pi_nonneg : ofRat (0 : Rat) ≤ pi := le_trans (zero_le_ofRat (by decide +kernel)) pi_four_places.1
 
-theorem pi_le_four : pi ≤ ofRat 4 := le_trans pi_four_places.2 (ofRat_le_ofRat (by decide +kernel))
+theorem pi_le_four : pi ≤ ofRat (4 : Rat) := le_trans pi_four_places.2 (ofRat_le_ofRat (by decide +kernel))
 
 /-- π/4 · e^(−R²) ≤ 2/(1 + R²). -/
 theorem quarter_exp_pi_le (R : Rat) :
@@ -203,8 +203,8 @@ theorem quarter_exp_pi_le (R : Rat) :
   refine scale_le_ofRat (by decide +kernel) (le_trans (bracket_mul_le_mul_of_nonneg e.1 pi_nonneg e.2 pi_le_four) ?_)
   exact (mul_ofRat _ _).1
 
-theorem split_quarter (E P : Bracket) :
-    mul (ofRat (1 / 4)) P ≈ add (mul (ofRat (1 / 4)) (mul (sub (ofRat 1) E) P)) (mul (ofRat (1 / 4)) (mul E P)) := by
+theorem split_quarter (E P : Bracket Rat) :
+    mul (ofRat (1 / 4 : Rat)) P ≈ add (mul (ofRat (1 / 4 : Rat)) (mul (sub (ofRat (1 : Rat)) E) P)) (mul (ofRat (1 / 4 : Rat)) (mul E P)) := by
   bracket_ring
 
 /-- π/4 ≤ A(1 + j)² + 2/(1 + j), and A(1 + j)² ≤ π/4. -/
@@ -222,7 +222,7 @@ theorem bell_square_near_quarter_pi (j : Nat) :
     have := inv_pos_rat (show (0 : Rat) < 1 + (j : Rat) by grind); grind
   constructor
   · -- π/4 = π/4·(1 − e^(−R²)) + π/4·e^(−R²)
-    have sp : scale (1 / 4) pi ≈ add (scale (1 / 4) (mul (sub (ofRat 1) (exp (-((1 + (j : Rat)) * (1 + (j : Rat)))))) pi))
+    have sp : scale (1 / 4) pi ≈ add (scale (1 / 4) (mul (sub (ofRat (1 : Rat)) (exp (-((1 + (j : Rat)) * (1 + (j : Rat)))))) pi))
         (scale (1 / 4) (mul (exp (-((1 + (j : Rat)) * (1 + (j : Rat))))) pi)) :=
       equal_trans (equal_symm (mul_ofRat_equal_scale _ _)) (equal_trans (split_quarter _ _)
         (add_congr (mul_ofRat_equal_scale _ _) (mul_ofRat_equal_scale _ _)))
@@ -258,8 +258,8 @@ theorem bell_area_to_infinity_squared_equal_quarter_pi :
 theorem gamma_half_squared_equal_pi : mul (gammaAtFraction 0 1) (gammaAtFraction 0 1) ≈ pi := by
   unfold gammaAtFraction
   have q := bell_area_to_infinity_squared_equal_quarter_pi
-  have e : ∀ X : Bracket, mul (mul (ofRat 2) X) (mul (ofRat 2) X) ≈ mul (ofRat 4) (mul X X) := fun X => by bracket_ring
-  have f : ∀ P : Bracket, mul (ofRat 4) (mul (ofRat (1 / 4)) P) ≈ P := fun P => by bracket_ring
+  have e : ∀ X : Bracket Rat, mul (mul (ofRat (2 : Rat)) X) (mul (ofRat (2 : Rat)) X) ≈ mul (ofRat (4 : Rat)) (mul X X) := fun X => by bracket_ring
+  have f : ∀ P : Bracket Rat, mul (ofRat (4 : Rat)) (mul (ofRat (1 / 4 : Rat)) P) ≈ P := fun P => by bracket_ring
   rw [show ((1 : Nat) : Rat) + 1 = 2 by decide +kernel]
   refine equal_trans (mul_congr (equal_symm (mul_ofRat_equal_scale _ _)) (equal_symm (mul_ofRat_equal_scale _ _)))
     (equal_trans (e _) (equal_trans (mul_congr (equal_refl _) (equal_trans q (equal_symm (mul_ofRat_equal_scale _ _))))

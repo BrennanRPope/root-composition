@@ -125,7 +125,7 @@ end Combo
 
 /-- Two numbers are equal when, past some point, a partial sum f M lies in one's cut and g M in the other's, and
     g M − f M is within 2 · (|a| + |b|)ᴹ/M! (which shrinks to 0), by **yield equal by close points at every step**. -/
-theorem equal_of_gap_le (X Y : Bracket) (a b : Rat) (f g : Nat → Rat)
+theorem equal_of_gap_le (X Y : Bracket Rat) (a b : Rat) (f g : Nat → Rat)
     (hX : ∀ n, ∃ N0, ∀ M, N0 ≤ M → X.Holds n (f M)) (hY : ∀ n, ∃ N0, ∀ M, N0 ≤ M → Y.Holds n (g M))
     (hgap : ∀ M, expStart (size a + size b) ≤ M →
       -(2 * expTerm (size a + size b) M) ≤ g M - f M ∧ g M - f M ≤ 2 * expTerm (size a + size b) M) :

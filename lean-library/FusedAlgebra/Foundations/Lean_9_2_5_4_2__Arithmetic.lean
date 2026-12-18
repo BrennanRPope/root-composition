@@ -30,11 +30,11 @@ open Bracket
 namespace Bracket
 
 /-- Gaps only shrink as the steps go on. -/
-theorem gap_anti (x : Bracket) {n m : Nat} (h : n ≤ m) : x.hi m - x.lo m ≤ x.hi n - x.lo n := by
+theorem gap_anti (x : Bracket Rat) {n m : Nat} (h : n ≤ m) : x.hi m - x.lo m ≤ x.hi n - x.lo n := by
   have := x.lo_mono h; have := x.hi_anti h; grind
 
 /-- Two numbers can be made narrower than ε at one shared step. -/
-theorem narrows_both (x y : Bracket) (ε : Rat) (hε : 0 < ε) :
+theorem narrows_both (x y : Bracket Rat) (ε : Rat) (hε : 0 < ε) :
     ∃ n, x.hi n - x.lo n ≤ ε ∧ y.hi n - y.lo n ≤ ε := by
   obtain ⟨n1, h1⟩ := x.narrows ε hε
   obtain ⟨n2, h2⟩ := y.narrows ε hε
@@ -42,7 +42,7 @@ theorem narrows_both (x y : Bracket) (ε : Rat) (hε : 0 < ε) :
     Rat.le_trans (y.gap_anti (Nat.le_max_right _ _)) h2⟩
 
 /-- **add**: cut by cut. -/
-def add (x y : Bracket) : Bracket where
+def add (x y : Bracket Rat) : Bracket Rat where
   lo n := x.lo n + y.lo n
   hi n := x.hi n + y.hi n
   lo_le_hi n := by have := x.lo_le_hi n; have := y.lo_le_hi n; grind
@@ -53,7 +53,7 @@ def add (x y : Bracket) : Bracket where
     exact ⟨n, by grind⟩
 
 /-- **neg**: the bracket flips. -/
-def neg (x : Bracket) : Bracket where
+def neg (x : Bracket Rat) : Bracket Rat where
   lo n := - x.hi n
   hi n := - x.lo n
   lo_le_hi n := by have := x.lo_le_hi n; grind
@@ -64,10 +64,10 @@ def neg (x : Bracket) : Bracket where
     exact ⟨n, by grind⟩
 
 /-- x − y = x + (−y). -/
-def sub (x y : Bracket) : Bracket := add x (neg y)
+def sub (x y : Bracket Rat) : Bracket Rat := add x (neg y)
 
 /-- Scale by a fraction c ≥ 0. -/
-def scaleOfNonneg (c : Rat) (hc : 0 ≤ c) (x : Bracket) : Bracket where
+def scaleOfNonneg (c : Rat) (hc : 0 ≤ c) (x : Bracket Rat) : Bracket Rat where
   lo n := c * x.lo n
   hi n := c * x.hi n
   lo_le_hi n := yield_product_monotone_in_one_input .weak .second (x.lo_le_hi n) hc
@@ -87,11 +87,11 @@ def scaleOfNonneg (c : Rat) (hc : 0 ≤ c) (x : Bracket) : Bracket where
     grind
 
 /-- **scale** by any fraction c: flipped when c is negative. -/
-def scale (c : Rat) (x : Bracket) : Bracket :=
+def scale (c : Rat) (x : Bracket Rat) : Bracket Rat :=
   if h : 0 ≤ c then scaleOfNonneg c h x else neg (scaleOfNonneg (-c) (by grind) x)
 
 /-- **multiply, numbers at or above 0**: lower times lower, upper times upper. -/
-def mulOfNonneg (x y : Bracket) (hx : 0 ≤ x.lo 0) (hy : 0 ≤ y.lo 0) : Bracket where
+def mulOfNonneg (x y : Bracket Rat) (hx : 0 ≤ x.lo 0) (hy : 0 ≤ y.lo 0) : Bracket Rat where
   lo n := x.lo n * y.lo n
   hi n := x.hi n * y.hi n
   lo_le_hi n := by
@@ -146,21 +146,21 @@ def mulOfNonneg (x y : Bracket) (hx : 0 ≤ x.lo 0) (hy : 0 ≤ y.lo 0) : Bracke
     grind
 
 /-- Slide a number up by minus its first lower cut, so it sits at or above 0. -/
-theorem slide_nonneg (x : Bracket) : 0 ≤ (add x (ofRat (- x.lo 0))).lo 0 := by
+theorem slide_nonneg (x : Bracket Rat) : 0 ≤ (add x (ofRat (- x.lo 0))).lo 0 := by
   show (0 : Rat) ≤ x.lo 0 + - x.lo 0; grind
 
 /-- **multiply**, any signs: xy = (x + a)(y + b) − a·y − b·x − ab, with a, b the slides that put x and y at or
     above 0. -/
-def mul (x y : Bracket) : Bracket :=
+def mul (x y : Bracket Rat) : Bracket Rat :=
   sub (sub (sub (mulOfNonneg (add x (ofRat (- x.lo 0))) (add y (ofRat (- y.lo 0))) (slide_nonneg x) (slide_nonneg y))
     (scale (- x.lo 0) y)) (scale (- y.lo 0) x)) (ofRat ((- x.lo 0) * (- y.lo 0)))
 
 /-! ## The order carries through -/
 
-theorem add_le_add {x x' y y' : Bracket} (hx : x ≤ x') (hy : y ≤ y') : add x y ≤ add x' y' := by
+theorem add_le_add {x x' y y' : Bracket Rat} (hx : x ≤ x') (hy : y ≤ y') : add x y ≤ add x' y' := by
   intro n; have := hx n; have := hy n; show x.lo n + y.lo n ≤ x'.hi n + y'.hi n; grind
 
-theorem mulOfNonneg_le_mulOfNonneg {x x' y y' : Bracket} (hx0 hy0 hx0' hy0') (hx : x ≤ x') (hy : y ≤ y') :
+theorem mulOfNonneg_le_mulOfNonneg {x x' y y' : Bracket Rat} (hx0 hy0 hx0' hy0') (hx : x ≤ x') (hy : y ≤ y') :
     mulOfNonneg x y hx0 hy0 ≤ mulOfNonneg x' y' hx0' hy0' := by
   intro n
   show x.lo n * y.lo n ≤ x'.hi n * y'.hi n
@@ -211,8 +211,8 @@ theorem one_add_sq_le_exp_mul_exp (x : Rat) (hx : 0 ≤ x) :
 
 /-- e² to three places, as a product of two numbers: 7.389 ≤ e · e ≤ 7.390 (e² = 7.38905…). -/
 theorem exp_one_sq_three_places :
-    ofRat (7389 / 1000) ≤ mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide)) ∧
-      mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide)) ≤ ofRat (7390 / 1000) := by
+    ofRat (7389 / 1000 : Rat) ≤ mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide)) ∧
+      mulOfNonneg (exp 1) (exp 1) (exp_lo_zero_nonneg 1 (by decide)) (exp_lo_zero_nonneg 1 (by decide)) ≤ ofRat (7390 / 1000 : Rat) := by
   have he : exp 1 = expOfNonneg 1 (by decide) := by simp only [exp]; rfl
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
@@ -239,7 +239,7 @@ theorem exp_one_sq_three_places :
     exact Rat.le_trans this hu
 
 /-- e · e⁻¹ = 1 to three places, with the general product (signs allowed): 0.999 ≤ exp 1 · exp(−1) ≤ 1.001. -/
-theorem exp_mul_exp_neg_near_one : ofRat (999 / 1000) ≤ mul (exp 1) (exp (-1)) ∧ mul (exp 1) (exp (-1)) ≤ ofRat (1001 / 1000) := by
+theorem exp_mul_exp_neg_near_one : ofRat (999 / 1000 : Rat) ≤ mul (exp 1) (exp (-1)) ∧ mul (exp 1) (exp (-1)) ≤ ofRat (1001 / 1000 : Rat) := by
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m

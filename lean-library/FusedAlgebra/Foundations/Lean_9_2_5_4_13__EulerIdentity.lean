@@ -33,7 +33,7 @@ open Moves.Limits.Trig Moves.Limits.QuarterTurn Moves.Limits.CosOfNumber Moves.L
 /-- **e^(iX) lands in cos X + i sin X**: for a number X, at any fraction s inside X's step-n bracket, the sum of
     the first N terms of exp's series at i·s, N past n + start, has its first part inside cos X's step-n bracket
     and its second part inside sin X's. -/
-theorem exp_i_series_lands_in_cos_sin_of_number (X : Bracket) {n : Nat} {s : Rat} (hs : X.Holds n s) {N : Nat}
+theorem exp_i_series_lands_in_cos_sin_of_number (X : Bracket Rat) {n : Nat} {s : Rat} (hs : X.Holds n s) {N : Nat}
     (hN : n + expStart (cutBound X) ≤ N) :
     (cosOfNumber X).Holds n (expISum s N).re ∧ (sinOfNumber X).Holds n (expISum s N).im := by
   rw [expISum_parts]

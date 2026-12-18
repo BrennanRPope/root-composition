@@ -194,7 +194,7 @@ def oneCurve (a b : Rat) : NumberCurve a b where
   close _ _ _ _ _ _ := by constructor <;> grind
 
 /-- **Check**: the flat curve 1 on [0, 1] has the same area as the flat boxes 1 of page 9.2.5.4.26, so area 1. -/
-theorem oneCurve_area_equal_one : (oneCurve 0 1).area (by grind) ≈ ofRat 1 :=
+theorem oneCurve_area_equal_one : (oneCurve 0 1).area (by grind) ≈ ofRat (1 : Rat) :=
   Bracket.equal_trans
     (yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heights (oneCurve 0 1) (by grind) flatOne.toBoxHeights fun t ht =>
       Bracket.equal_trans (mul_ofRat_equal 1 1)

@@ -76,3 +76,4 @@ unproven	Leaned on without proof here: another theory's result, data processed t
 RCL	Root Composition Language: proofs written as chains of moves.	moves; fields	the proof language		0.1.0
 moves version	The version of the move set a proof was written under, from docs/moves-versions.tsv; separate from the repo's release version and the schema version.	proofs.moves_version	rules version		0.1.0
 schema version	The version of this data model (docs/data-model/root-composition.schema.json), separate from the repo's release version.	schema_version			0.1.0
+Archimedean	An ordered field in which every element has a whole number at or above it (Lean OrderedFieldFacts.Archimedean, page 9.2.5; name provisional). Brackets such as e narrow in any such field.	lean theorems		Mathlib Archimedean (x ≤ n • y for y > 0, the same in an ordered field); the Archimedean property of an absolute value	0.1.0

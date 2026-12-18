@@ -162,7 +162,7 @@ theorem errBar_nonneg {a b L : Rat} (hab : a ≤ b) (hL : 0 ≤ L) (n : Nat) : 0
 /-- **The area under f from a to b.** Plain words: the number the left sums close in on, as the boxes halve.
     Formal: for f with slope bound L on [a, b], the bracket whose step-n ends are the left sum over 2ⁿ boxes minus
     and plus L (b − a) w/2; it is ∫_a^b f (the Riemann integral). -/
-def areaUnder (f : Rat → Rat) (a b L : Rat) (hab : a ≤ b) (hL : 0 ≤ L) (hf : SlopeBound f a b L) : Bracket where
+def areaUnder (f : Rat → Rat) (a b L : Rat) (hab : a ≤ b) (hL : 0 ≤ L) (hf : SlopeBound f a b L) : Bracket Rat where
   lo n := leftSum f a b n - errBar a b L n
   hi n := leftSum f a b n + errBar a b L n
   lo_le_hi n := by have := errBar_nonneg hab hL n; grind
@@ -253,7 +253,7 @@ theorem slope_x_zero_one : SlopeBound (fun x => x) 0 1 1 := by
 
 /-- **The area under x from 0 to 1 is 1/2.** -/
 theorem area_under_x_from_zero_to_one :
-    areaUnder (fun x => x) 0 1 1 (by decide +kernel) (by decide +kernel) slope_x_zero_one ≈ ofRat (1 / 2) := by
+    areaUnder (fun x => x) 0 1 1 (by decide +kernel) (by decide +kernel) slope_x_zero_one ≈ ofRat (1 / 2 : Rat) := by
   have h := yield_area_equal_by_antiderivative_of_fraction_curve (by decide +kernel) (by decide +kernel) slope_x_zero_one (fun x => x * x / 2)
     (M := 1 / 2) (by decide +kernel) (by
       intro x y _ hxy _
@@ -276,7 +276,7 @@ theorem slope_sq_zero_one : SlopeBound (fun x => x * x) 0 1 2 := by
 
 /-- **The area under x² from 0 to 1 is 1/3.** -/
 theorem area_under_sq_from_zero_to_one :
-    areaUnder (fun x => x * x) 0 1 2 (by decide +kernel) (by decide +kernel) slope_sq_zero_one ≈ ofRat (1 / 3) := by
+    areaUnder (fun x => x * x) 0 1 2 (by decide +kernel) (by decide +kernel) slope_sq_zero_one ≈ ofRat (1 / 3 : Rat) := by
   have h := yield_area_equal_by_antiderivative_of_fraction_curve (by decide +kernel) (by decide +kernel) slope_sq_zero_one (fun x => x * x * x / 3)
     (M := 1) (by decide +kernel) (by
       intro x y hx hxy hy

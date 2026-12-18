@@ -71,7 +71,7 @@ theorem one_add_le_expSum {s : Rat} (hs : 0 ≤ s) {N : Nat} (hN : 2 ≤ N) : 1 
 /-! ## Numbers: e above its tangent line, under the geometric series -/
 
 /-- **e above its tangent line**, for a number at least c ≥ 0: 1 + c ≤ e^X. -/
-theorem ofRat_one_add_le_expOfNumber {X : Bracket} {c : Rat} (hc : 0 ≤ c) (h : ofRat c ≤ X) :
+theorem ofRat_one_add_le_expOfNumber {X : Bracket Rat} {c : Rat} (hc : 0 ≤ c) (h : ofRat c ≤ X) :
     ofRat (1 + c) ≤ expOfNumber X := by
   intro n
   have hcn : c ≤ X.hi n := h n
@@ -82,7 +82,7 @@ theorem ofRat_one_add_le_expOfNumber {X : Bracket} {c : Rat} (hc : 0 ≤ c) (h :
   grind
 
 /-- **e under the geometric series**, for a number X between 0 and u < 1: e^X ≤ c whenever c · (1 − u) ≥ 1. -/
-theorem expOfNumber_le_ofRat {X : Bracket} {u c : Rat} (h0 : ofRat 0 ≤ X) (hu : X ≤ ofRat u) (hu0 : 0 ≤ u)
+theorem expOfNumber_le_ofRat {X : Bracket Rat} {u c : Rat} (h0 : ofRat (0 : Rat) ≤ X) (hu : X ≤ ofRat u) (hu0 : 0 ≤ u)
     (hu1 : u < 1) (hc : 1 ≤ c * (1 - u)) : expOfNumber X ≤ ofRat c := by
   intro n
   show (expOfNumber X).lo n ≤ c
@@ -118,7 +118,7 @@ theorem expOfNumber_le_ofRat {X : Bracket} {u c : Rat} (h0 : ofRat 0 ≤ X) (hu 
 -- `mul_floor`: same statement as `Moves.Limits.NegativePowers.ofRat_mul_le`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- A number between 0 and a has, at every step, a point between 0 and a. -/
-theorem point_between {X : Bracket} {a : Rat} (h0 : ofRat 0 ≤ X) (hX : X ≤ ofRat a) (ha : 0 ≤ a) (n : Nat) :
+theorem point_between {X : Bracket Rat} {a : Rat} (h0 : ofRat (0 : Rat) ≤ X) (hX : X ≤ ofRat a) (ha : 0 ≤ a) (n : Nat) :
     ∃ p, X.Holds n p ∧ 0 ≤ p ∧ p ≤ a := by
   have hX0 : 0 ≤ X.hi n := h0 n
   have hXa : X.lo n ≤ a := hX n
@@ -126,7 +126,7 @@ theorem point_between {X : Bracket} {a : Rat} (h0 : ofRat 0 ≤ X) (hX : X ≤ o
   · exact ⟨X.lo n, holds_lo X n, hl, hXa⟩
   · exact ⟨0, ⟨by grind, hX0⟩, Rat.le_refl, ha⟩
 
-theorem mul_ceiling {X Y : Bracket} {a b : Rat} (hX0 : ofRat 0 ≤ X) (hY0 : ofRat 0 ≤ Y) (hX : X ≤ ofRat a)
+theorem mul_ceiling {X Y : Bracket Rat} {a b : Rat} (hX0 : ofRat (0 : Rat) ≤ X) (hY0 : ofRat (0 : Rat) ≤ Y) (hX : X ≤ ofRat a)
     (hY : Y ≤ ofRat b) (ha : 0 ≤ a) (hb : 0 ≤ b) : mul X Y ≤ ofRat (a * b) := by
   intro n
   show (mul X Y).lo n ≤ a * b
@@ -183,14 +183,14 @@ theorem yield_log_rise_between_inner_and_outer_box_areas {a b : Rat} (ha : 0 < a
 theorem log_congr_eq {y y' : Rat} (h : y = y') (hy : 0 < y) (hy' : 0 < y') : log y hy ≈ log y' hy' := by
   subst h; exact equal_refl _
 
-theorem add_sub_equal (X Y : Bracket) : add X (sub Y X) ≈ Y :=
+theorem add_sub_equal (X Y : Bracket Rat) : add X (sub Y X) ≈ Y :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨Y.lo n, by
       have := add_holds (holds_lo X n) (sub_holds (holds_lo Y n) (holds_lo X n))
       rw [show X.lo n + (Y.lo n - X.lo n) = Y.lo n by grind] at this; exact this, holds_lo Y n⟩
 
 /-- e^(log 1) = 1. -/
-theorem exp_log_one : expOfNumber (log 1 (by decide)) ≈ ofRat 1 :=
+theorem exp_log_one : expOfNumber (log 1 (by decide)) ≈ ofRat (1 : Rat) :=
   equal_trans (expOfNumber_congr (BracketComputableReals.BracketComputableReal.exact log_one_equal_zero)) expOfNumber_zero_equal_one
 
 /-! ## The telescope on [1, y] -/
@@ -226,17 +226,17 @@ theorem cutPoint_last (y : Rat) {N : Nat} (hN : 0 < N) : cutPoint y N N = y := b
   rw [show (N : Rat) * ((y - 1) * (N : Rat)⁻¹) = (y - 1) * ((N : Rat) * (N : Rat)⁻¹) by grind, this]; grind
 
 /-- e^(log P_j). -/
-def expLogAt (hy : 1 ≤ y) (N j : Nat) : Bracket := expOfNumber (log (cutPoint y N j) (cutPoint_pos hy N j))
+def expLogAt (hy : 1 ≤ y) (N j : Nat) : Bracket Rat := expOfNumber (log (cutPoint y N j) (cutPoint_pos hy N j))
 
 /-- e^(log P_(j+1) − log P_j). -/
-def expRiseAt (hy : 1 ≤ y) (N j : Nat) : Bracket :=
+def expRiseAt (hy : 1 ≤ y) (N j : Nat) : Bracket Rat :=
   expOfNumber (sub (log (cutPoint y N (j + 1)) (cutPoint_pos hy N (j + 1))) (log (cutPoint y N j) (cutPoint_pos hy N j)))
 
 theorem expLogAt_succ (hy : 1 ≤ y) (N j : Nat) :
     expLogAt hy N (j + 1) ≈ mul (expLogAt hy N j) (expRiseAt hy N j) :=
   equal_trans (expOfNumber_congr (equal_symm (add_sub_equal _ _))) (expOfNumber_add_equal_mul _ _)
 
-theorem expLogAt_zero (hy : 1 ≤ y) (N : Nat) : expLogAt hy N 0 ≈ ofRat 1 :=
+theorem expLogAt_zero (hy : 1 ≤ y) (N : Nat) : expLogAt hy N 0 ≈ ofRat (1 : Rat) :=
   equal_trans (expOfNumber_congr (log_congr_eq (cutPoint_zero y N) _ (by decide))) exp_log_one
 
 /-- The rise on one step sits between the inner and outer boxes. -/
@@ -326,13 +326,13 @@ theorem expLogAt_ceiling (hy : 1 ≤ y) (N : Nat) (hd1 : (y - 1) * (N : Rat)⁻�
       rw [this, eP, Rat.mul_one, eG]; exact Rat.le_refl
     have hE := expOfNumber_le_ofRat h0 rhi hu0 hu1 hc
     -- both factors are at or above 0
-    have hG0 : ofRat 0 ≤ expLogAt hy N j := by
+    have hG0 : ofRat (0 : Rat) ≤ expLogAt hy N j := by
       have hf := expLogAt_floor hy N j
       have h1i := yield_inverse_keeps_sign_above_zero .weak
         (yield_weak_bound_from_strict_bound (cutPoint_pos hy N 1))
       exact le_trans (ofRat_le_ofRat (yield_product_keeps_sign_above_zero .weak
         (yield_weak_bound_from_strict_bound (cutPoint_pos hy N (j + 1))) h1i)) hf
-    have hE0 : ofRat 0 ≤ expRiseAt hy N j :=
+    have hE0 : ofRat (0 : Rat) ≤ expRiseAt hy N j :=
       le_trans (ofRat_le_ofRat (show (0 : Rat) ≤ 1 + 0 by decide +kernel)) (ofRat_one_add_le_expOfNumber Rat.le_refl h0)
     have h1d : 0 < 1 - (y - 1) * (N : Rat)⁻¹ := by grind
     have h1di := yield_inverse_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound h1d)
@@ -456,10 +456,10 @@ theorem expLog_equal_of_one_le {y : Rat} (hy : 1 ≤ y) : expOfNumber (log y (by
 /-! ## Every t > 0 -/
 
 /-- Multiplying by a fraction undoes multiplying by its inverse: a number V with B · V = 1 is 1/B. -/
-theorem equal_inv_of_mul_equal_one {V : Bracket} {B : Rat} (hB : B ≠ 0) (h : mul (ofRat B) V ≈ ofRat 1) :
+theorem equal_inv_of_mul_equal_one {V : Bracket Rat} {B : Rat} (hB : B ≠ 0) (h : mul (ofRat B) V ≈ ofRat (1 : Rat)) :
     V ≈ ofRat B⁻¹ := by
   have eB : B * B⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ hB
-  have h1 : ofRat 1 ≈ mul (ofRat B) (ofRat B⁻¹) := by
+  have h1 : ofRat (1 : Rat) ≈ mul (ofRat B) (ofRat B⁻¹) := by
     have := mul_ofRat_equal B B⁻¹; rw [eB] at this; exact equal_symm this
   refine equal_trans (equal_symm (mul_one V)) ?_
   refine equal_trans (mul_congr (equal_refl V) h1) ?_
@@ -499,7 +499,7 @@ theorem yield_exp_of_log_of_fraction_equal_same_fraction {t : Rat} (ht : 0 < t) 
   have hEA := expLog_equal_of_one_le hA
   -- e^(log (1/B)) = 1/B
   have hEB := expLog_equal_of_one_le hB
-  have hone : mul (ofRat (1 + t⁻¹)) (expOfNumber (log (1 + t⁻¹)⁻¹ hBi)) ≈ ofRat 1 := by
+  have hone : mul (ofRat (1 + t⁻¹)) (expOfNumber (log (1 + t⁻¹)⁻¹ hBi)) ≈ ofRat (1 : Rat) := by
     refine equal_trans (mul_congr (equal_symm hEB) (equal_refl _)) ?_
     refine equal_trans (equal_symm (expOfNumber_add_equal_mul _ _)) ?_
     refine equal_trans (expOfNumber_congr (equal_symm (yield_log_of_product_equal_sum_of_logs _ _))) ?_
@@ -510,7 +510,7 @@ theorem yield_exp_of_log_of_fraction_equal_same_fraction {t : Rat} (ht : 0 < t) 
   rw [ht'] at this; exact this
 
 /-- t to the power 1 is t: the power of a number (page 9.2.5.4.30) agrees with t itself. Mathlib: `Real.rpow_one`. -/
-theorem powOfNumber_one_equal {t : Rat} (ht : 0 < t) : powOfNumber t ht (ofRat 1) ≈ ofRat t :=
+theorem powOfNumber_one_equal {t : Rat} (ht : 0 < t) : powOfNumber t ht (ofRat (1 : Rat)) ≈ ofRat t :=
   equal_trans (expOfNumber_congr (equal_trans (mul_comm _ _) (mul_one _))) (yield_exp_of_log_of_fraction_equal_same_fraction ht)
 
 end Moves.Limits.ExpOfLog

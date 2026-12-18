@@ -54,7 +54,7 @@ variable (X : Rat) (hX : 0 ≤ X)
 theorem le_end (j : Nat) : X ≤ X + (j : Rat) := by have := Rat.natCast_nonneg (a := j); grind
 
 /-- The area under e^(−t) from the far end X out to X + j. -/
-def tailArea (j : Nat) : Bracket := (expNegPiece X (X + (j : Rat)) hX (le_end X j)).area (le_end X j)
+def tailArea (j : Nat) : Bracket Rat := (expNegPiece X (X + (j : Rat)) hX (le_end X j)).area (le_end X j)
 
 /-- Each area out to X + j is within 2/(1 + j) of e^(−X): the leftover e^(−(X + j)) is at least 0 and at most
     2/(1 + X + j) ≤ 2/(1 + j). -/

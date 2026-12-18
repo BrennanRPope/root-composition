@@ -400,12 +400,12 @@ end Turn
 /-! ## Machin's identity on areas, and the angle area from 0 to 1 is π/4 -/
 
 /-- The angle area from 0 to x. -/
-abbrev angleArea (x : Rat) (hx : 0 ≤ x) : Bracket := areaUnder angleRate 0 x 1 hx (by decide) (angleRate_slope Rat.le_refl)
+abbrev angleArea (x : Rat) (hx : 0 ≤ x) : Bracket Rat := areaUnder angleRate 0 x 1 hx (by decide) (angleRate_slope Rat.le_refl)
 
-theorem equal_sub_of_add_equal {X Y W : Bracket} (h : add X Y ≈ W) : X ≈ sub W Y := by
+theorem equal_sub_of_add_equal {X Y W : Bracket Rat} (h : add X Y ≈ W) : X ≈ sub W Y := by
   have h1 : sub W Y ≈ add (add X Y) (neg Y) := add_congr (equal_symm h) (equal_refl _)
   have h2 := add_assoc X Y (neg Y)
-  have h3 : add X (add Y (neg Y)) ≈ add X (ofRat 0) := add_congr (equal_refl X) (sub_self Y)
+  have h3 : add X (add Y (neg Y)) ≈ add X (ofRat (0 : Rat)) := add_congr (equal_refl X) (sub_self Y)
   exact equal_symm (equal_trans h1 (equal_trans h2 (equal_trans h3 (add_zero X))))
 
 /-- Doubling by a turn: if turning by c carries [0, x] onto [x, y], the area to y is twice the area to x. -/

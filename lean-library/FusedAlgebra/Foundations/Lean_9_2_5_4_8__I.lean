@@ -80,7 +80,7 @@ theorem quarter_turn_steps_the_patterns (n : Nat) : turn ⟨cw n, sw n⟩ = ⟨c
     (a, b)(c, d) = (ac − bd, ad + bc), the one rule that is the fraction product on the line and makes
     multiplying by i the quarter turn. -/
 
-theorem i_equal_turn_of_one : (Cx.I : Pt) = turn (ofRat 1) := by decide
+theorem i_equal_turn_of_one : (Cx.I : Pt) = turn (ofRat (1 : Rat)) := by decide
 
 theorem mul_i_equal_quarter_turn (u : Pt) : Cx.mul Cx.I u = turn u := by
   simp [Cx.mul, Cx.I, turn] <;> grind
@@ -93,7 +93,7 @@ theorem i_squared_equal_neg_one : Cx.mul Cx.I Cx.I = ofRat (-1) := I_mul_I
 
 /-- iⁿ. -/
 def ipow : Nat → Pt
-  | 0 => ofRat 1
+  | 0 => ofRat (1 : Rat)
   | n + 1 => Cx.mul Cx.I (ipow n)
 
 /-- **iⁿ = (cos's n-th sign, sin's n-th sign)**: the patterns 1, 0, −1, 0 and 0, 1, 0, −1 are the two parts of
@@ -112,7 +112,7 @@ def expITerm (t : Rat) (n : Nat) : Pt := Pt.scale (expTerm t n) (Pt.ipow n)
 
 /-- The sum of the first N terms of exp's series at i·t. -/
 def expISum (t : Rat) : Nat → Pt
-  | 0 => Pt.ofRat 0
+  | 0 => Pt.ofRat (0 : Rat)
   | N + 1 => Cx.add (expISum t N) (expITerm t N)
 
 /-- Term by term, exp at i·t is cos t's term plus i times sin t's term. -/
@@ -139,10 +139,10 @@ theorem exp_i_t_lands_in_cos_sin (t : Rat) (m : Nat) :
     within 0.0001 of −1, and sin is above 0 at the left end and below 0 at the right, so it passes through 0 inside
     the bracket. A check at two fractions, not cos π = −1 itself. -/
 theorem exp_i_pi_four_places :
-    ofRat (31415 / 10000) ≤ pi ∧ pi ≤ ofRat (31416 / 10000) ∧
-    ofRat (-10001 / 10000) ≤ cos (31415 / 10000) ∧ cos (31415 / 10000) ≤ ofRat (-9999 / 10000) ∧
-    ofRat (-10001 / 10000) ≤ cos (31416 / 10000) ∧ cos (31416 / 10000) ≤ ofRat (-9999 / 10000) ∧
-    ofRat (9 / 100000) ≤ sin (31415 / 10000) ∧ sin (31416 / 10000) ≤ ofRat (-7 / 1000000) := by
+    ofRat (31415 / 10000 : Rat) ≤ pi ∧ pi ≤ ofRat (31416 / 10000 : Rat) ∧
+    ofRat (-10001 / 10000 : Rat) ≤ cos (31415 / 10000) ∧ cos (31415 / 10000) ≤ ofRat (-9999 / 10000 : Rat) ∧
+    ofRat (-10001 / 10000 : Rat) ≤ cos (31416 / 10000) ∧ cos (31416 / 10000) ≤ ofRat (-9999 / 10000 : Rat) ∧
+    ofRat (9 / 100000 : Rat) ≤ sin (31415 / 10000) ∧ sin (31416 / 10000) ≤ ofRat (-7 / 1000000 : Rat) := by
   have hl : (0 : Rat) ≤ 31415 / 10000 := by decide +kernel
   have hr : (0 : Rat) ≤ 31416 / 10000 := by decide +kernel
   obtain ⟨p1, p2⟩ := pi_four_places

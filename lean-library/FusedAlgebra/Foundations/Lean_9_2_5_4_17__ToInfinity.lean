@@ -71,7 +71,7 @@ structure OutwardAreas where
       Plain words: The area out to end 0, 1, 2, ..., each a number pinned by a bracket.
       Formal: area : ℕ → Bracket; area j is the area out to the j-th end.
       Standard terms: partial integral ∫₀^{x_j} (analysis); truncated integral. -/
-  area : Nat → Bracket
+  area : Nat → Bracket Rat
   /-- **tail**: the error bound past each end.
       Plain words: A fraction that bounds everything past end j, and shrinks below any fraction.
       Formal: tail : ℕ → ℚ with 0 ≤ tail j (`tail_nonneg`) and ∀ ε > 0, ∃ j, tail j ≤ ε (`tail_small`).
@@ -123,13 +123,13 @@ theorem cuts_close (A : OutwardAreas) (ε : Rat) (hε : 0 < ε) : ∃ k, A.cutHi
   grind
 
 /-- **The area out to infinity**, as a number: built from the cuts of every area, widened by its tail. -/
-def toInfinity (A : OutwardAreas) : Bracket :=
+def toInfinity (A : OutwardAreas) : Bracket Rat :=
   ofConsistentCuts A.cutLo A.cutHi A.cuts_never_cross A.cuts_close
 
 end OutwardAreas
 
 /-- x ≤ y once x ≤ y + ε for every ε above 0. -/
-theorem le_of_le_add_small {x y : Bracket} (h : ∀ ε : Rat, 0 < ε → x ≤ add y (ofRat ε)) : x ≤ y := by
+theorem le_of_le_add_small {x y : Bracket Rat} (h : ∀ ε : Rat, 0 < ε → x ≤ add y (ofRat ε)) : x ≤ y := by
   intro n
   apply Classical.byContradiction
   intro hn
@@ -172,7 +172,7 @@ theorem yield_area_to_end_within_tail_bound_of_area_to_infinity (A : OutwardArea
     limit of the integrals out to X; Mathlib states such limits with `Filter.Tendsto` and
     `MeasureTheory.intervalIntegral_tendsto_integral_Ioi`.
     Was: yield area to infinity equal by tail bound (now its tail-bound setting). -/
-theorem yield_area_to_infinity_equal_by_shrinking_bound (A : OutwardAreas) (Y : Bracket) (b : Nat → Rat)
+theorem yield_area_to_infinity_equal_by_shrinking_bound (A : OutwardAreas) (Y : Bracket Rat) (b : Nat → Rat)
     (hsmall : ∀ ε : Rat, 0 < ε → ∃ j, A.tail j + b j ≤ ε)
     (hY : ∀ j, A.area j ≤ add Y (ofRat (b j)) ∧ Y ≤ add (A.area j) (ofRat (b j))) :
     A.toInfinity ≈ Y := by
@@ -198,7 +198,7 @@ theorem yield_area_to_infinity_equal_by_shrinking_bound (A : OutwardAreas) (Y : 
     apart, the whole area out to infinity is exactly Y.
     Formal: for A : OutwardAreas and Y : Bracket, (∀ j, A.area j ≤ Y + A.tail j ∧ Y ≤ A.area j + A.tail j) →
     A.toInfinity ≈ Y. Was: yield area to infinity equal by tail bound (merged, Brennan's move review, Dec 14, 2026). -/
-theorem yield_area_to_infinity_equal_by_shrinking_bound_with_tail_bound (A : OutwardAreas) (Y : Bracket)
+theorem yield_area_to_infinity_equal_by_shrinking_bound_with_tail_bound (A : OutwardAreas) (Y : Bracket Rat)
     (hY : ∀ j, A.area j ≤ add Y (ofRat (A.tail j)) ∧ Y ≤ add (A.area j) (ofRat (A.tail j))) :
     A.toInfinity ≈ Y :=
   yield_area_to_infinity_equal_by_shrinking_bound A Y A.tail (fun ε hε => by
@@ -206,7 +206,7 @@ theorem yield_area_to_infinity_equal_by_shrinking_bound_with_tail_bound (A : Out
     exact ⟨j, by grind⟩) hY
 
 /-- Areas that all sit within b j of one number Y settle among themselves within 2·b j, when b shrinks. -/
-theorem settle_of_shared_bound (A : Nat → Bracket) (Y : Bracket) (b : Nat → Rat)
+theorem settle_of_shared_bound (A : Nat → Bracket Rat) (Y : Bracket Rat) (b : Nat → Rat)
     (hb : ∀ j m, j ≤ m → b m ≤ b j)
     (hY : ∀ j, A j ≤ add Y (ofRat (b j)) ∧ Y ≤ add (A j) (ofRat (b j))) (j m : Nat) (h : j ≤ m) :
     A j ≤ add (A m) (ofRat (2 * b j)) ∧ A m ≤ add (A j) (ofRat (2 * b j)) := by
@@ -284,7 +284,7 @@ theorem expSum_neg_eventually_bounded (x : Rat) (hx : 0 ≤ x) :
 
 /-- 0 ≤ e^(−x) ≤ 2/(1 + x) for every fraction x ≥ 0. -/
 theorem exp_neg_between_zero_and_two_over (x : Rat) (hx : 0 ≤ x) :
-    ofRat 0 ≤ exp (-x) ∧ exp (-x) ≤ ofRat (2 * (1 + x)⁻¹) := by
+    ofRat (0 : Rat) ≤ exp (-x) ∧ exp (-x) ≤ ofRat (2 * (1 + x)⁻¹) := by
   obtain ⟨K, hK⟩ := expSum_neg_eventually_bounded x hx
   have hp : (0 : Rat) < 1 + x := by grind
   have hi := inv_nonneg_of_pos hp
@@ -324,7 +324,7 @@ theorem expNegTailBound_shrinks (j m : Nat) (h : j ≤ m) : expNegTailBound m �
   simp only [expNegTailBound]; grind
 
 theorem expNegTailBound_small (ε : Rat) (hε : 0 < ε) : ∃ j, 2 * expNegTailBound j ≤ ε := by
-  obtain ⟨j, hj⟩ := exists_nat_ge (4 * ε⁻¹)
+  obtain ⟨j, hj⟩ := OrderedFieldFacts.Archimedean.exists_nat_ge (4 * ε⁻¹)
   refine ⟨j, ?_⟩
   have hjn := Rat.natCast_nonneg (a := j)
   have hp : (0 : Rat) < 1 + (j : Rat) := by grind
@@ -345,13 +345,13 @@ theorem expNegTailBound_small (ε : Rat) (hε : 0 < ε) : ∃ j, 2 * expNegTailB
   simp only [expNegTailBound]; grind
 
 /-- The area under e^(−t) from 0 out to the j-th end, j. -/
-def expNegArea (j : Nat) : Bracket :=
+def expNegArea (j : Nat) : Bracket Rat :=
   (expNegCurve (j : Rat) Rat.natCast_nonneg).area Rat.natCast_nonneg
 
 /-- Each area out to the j-th end is within 2/(1 + j) of 1. -/
 theorem expNegArea_near_one (j : Nat) :
-    expNegArea j ≤ add (ofRat 1) (ofRat (expNegTailBound j)) ∧
-      ofRat 1 ≤ add (expNegArea j) (ofRat (expNegTailBound j)) := by
+    expNegArea j ≤ add (ofRat (1 : Rat)) (ofRat (expNegTailBound j)) ∧
+      ofRat (1 : Rat) ≤ add (expNegArea j) (ofRat (expNegTailBound j)) := by
   have hA := area_under_exp_neg_from_zero (j : Rat) Rat.natCast_nonneg
   have hb := exp_neg_between_zero_and_two_over (j : Rat) Rat.natCast_nonneg
   have h0 := expNegTailBound_nonneg j
@@ -373,10 +373,10 @@ def expNegOutward : OutwardAreas where
   tail j := 2 * expNegTailBound j
   tail_nonneg j := by have := expNegTailBound_nonneg j; grind
   tail_small := expNegTailBound_small
-  settle := settle_of_shared_bound expNegArea (ofRat 1) expNegTailBound expNegTailBound_shrinks expNegArea_near_one
+  settle := settle_of_shared_bound expNegArea (ofRat (1 : Rat)) expNegTailBound expNegTailBound_shrinks expNegArea_near_one
 
 /-- **∫₀^∞ e^(−t) dt = 1**, by **yield area to infinity equal by tail bound**. -/
-theorem area_under_exp_neg_to_infinity : expNegOutward.toInfinity ≈ ofRat 1 := by
+theorem area_under_exp_neg_to_infinity : expNegOutward.toInfinity ≈ ofRat (1 : Rat) := by
   apply yield_area_to_infinity_equal_by_shrinking_bound_with_tail_bound
   intro j
   have h := expNegArea_near_one j

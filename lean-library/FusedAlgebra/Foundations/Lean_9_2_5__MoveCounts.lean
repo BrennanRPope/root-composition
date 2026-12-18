@@ -13,10 +13,10 @@ namespace Moves.TryMoves
 
 /-- (move, the tactic tried for it, uses), most used first. -/
 def moveTable : List (String × String × Nat) := [
-  ("yield product monotone in one input [query]", "first | (apply Moves.yield_product_monotone_in_one_input <;> first | assumption | grind) | (rw [Moves.yield_product_monotone_in_one_input] <;> grind)", 363),
+  ("yield product monotone in one input [query]", "first | (apply Moves.yield_product_monotone_in_one_input <;> first | assumption | grind) | (rw [Moves.yield_product_monotone_in_one_input] <;> grind)", 362),
   ("yield product keeps sign above zero [query]", "first | (apply Moves.yield_product_keeps_sign_above_zero <;> first | assumption | grind) | (rw [Moves.yield_product_keeps_sign_above_zero] <;> grind) | (apply Moves.yield_product_keeps_sign_above_zero_power <;> first | assumption | grind) | (rw [Moves.yield_product_keeps_sign_above_zero_power] <;> grind)", 334),
-  ("yield weak bound from strict bound [query]", "first | (apply Moves.yield_weak_bound_from_strict_bound <;> first | assumption | grind) | (rw [Moves.yield_weak_bound_from_strict_bound] <;> grind)", 116),
-  ("yield inverse keeps sign above zero [query]", "first | (apply Moves.yield_inverse_keeps_sign_above_zero <;> first | assumption | grind) | (rw [Moves.yield_inverse_keeps_sign_above_zero] <;> grind)", 100),
+  ("yield weak bound from strict bound [query]", "first | (apply Moves.yield_weak_bound_from_strict_bound <;> first | assumption | grind) | (rw [Moves.yield_weak_bound_from_strict_bound] <;> grind)", 114),
+  ("yield inverse keeps sign above zero [query]", "first | (apply Moves.yield_inverse_keeps_sign_above_zero <;> first | assumption | grind) | (rw [Moves.yield_inverse_keeps_sign_above_zero] <;> grind)", 99),
   ("yield equal one from product with inverse [query]", "first | (apply Moves.yield_equal_one_from_product_with_inverse <;> first | assumption | grind) | (rw [Moves.yield_equal_one_from_product_with_inverse] <;> grind)", 82),
   ("yield equal by close points at every step [query]", "first | (apply Moves.Limits.Bracket.yield_equal_by_close_points_at_every_step <;> first | assumption | grind) | (rw [Moves.Limits.Bracket.yield_equal_by_close_points_at_every_step] <;> grind) | (apply Moves.Limits.Bracket.yield_equal_by_shared_point_at_every_step <;> first | assumption | grind) | (rw [Moves.Limits.Bracket.yield_equal_by_shared_point_at_every_step] <;> grind)", 75),
   ("view as power with one factor split off [camera]", "first | (apply Moves.view_as_power_with_one_factor_split_off <;> first | assumption | grind) | (rw [Moves.view_as_power_with_one_factor_split_off] <;> grind)", 57),

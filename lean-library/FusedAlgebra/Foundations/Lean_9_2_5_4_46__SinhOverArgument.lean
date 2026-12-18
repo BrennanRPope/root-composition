@@ -70,7 +70,7 @@ theorem odd_part_cross_le {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) (N : Nat) :
   grind
 
 /-- **sinh z** as a bracket of fractions: half of exp z minus exp (−z). -/
-def sinh (z : Rat) : Bracket := scale (1 / 2) (sub (exp z) (exp (-z)))
+def sinh (z : Rat) : Bracket Rat := scale (1 / 2) (sub (exp z) (exp (-z)))
 
 /-- At every step, sinh z has a point (1/2)(partial odd sum) for any cut far enough along. -/
 theorem sinh_holds (z : Rat) (n : Nat) : ∃ N0, ∀ N, N0 ≤ N →

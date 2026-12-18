@@ -387,4 +387,14 @@ theorem one_div_le_one_div {a b : α} (hb : 0 < b) (h : b ≤ a) : 1 / a ≤ 1 /
 
 end OrderedFieldFacts
 
+/-- **Archimedean**: every element has a whole number at or above it.
+    Plain words: No element of the field is bigger than every counting number, so steps of size 1 reach past anything.
+    Formal: ∀ x : α, ∃ n : ℕ, x ≤ n. This is the form the brackets need (page 9.2.5.4: e's bracket narrows because
+    1/ε is passed by some N). Given per type: `Rat` through `Rat.ceil` (page 9.2.5.4), the fractions of page 9.2.5.7
+    later.
+    Standard terms: the Archimedean property of an ordered field (Mathlib `Archimedean`, stated there as
+    0 < y → ∃ n, x ≤ n • y, and its lemma `exists_nat_ge`, which is this field). Name provisional (Dec 18, 2026). -/
+class Archimedean (α : Type u) [Semiring α] [LE α] : Prop where
+  exists_nat_ge : ∀ x : α, ∃ n : Nat, x ≤ (Nat.cast n : α)
+
 end OrderedFieldFacts

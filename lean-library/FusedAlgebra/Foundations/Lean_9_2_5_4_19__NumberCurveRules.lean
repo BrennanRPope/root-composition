@@ -31,7 +31,7 @@ open Moves.Limits.NumberCurves CircleOp.E Moves
 
 /-- If at every step, for every slack ε > 0, some point of x's bracket is at most some point of y's bracket plus ε,
     then x ≤ y. -/
-theorem le_of_points_with_slack {x y : Bracket}
+theorem le_of_points_with_slack {x y : Bracket Rat}
     (h : ∀ n (ε : Rat), 0 < ε → ∃ p q, x.Holds n p ∧ y.Holds n q ∧ p ≤ q + ε) : x ≤ y := by
   intro n
   by_cases hc : x.lo n ≤ y.hi n
@@ -336,7 +336,7 @@ theorem area_shift {a b : Rat} (c : NumberCurve a b) (hab : a ≤ b) : c.shift.a
 /-! ## First check: the area under e^(−t) from 1 to 2 -/
 
 /-- If L + R is S and L is T, then R is S − T. -/
-theorem right_equal_sub_of_add_equal {L R S T : Bracket} (h : add L R ≈ S) (hL : L ≈ T) : R ≈ sub S T := by
+theorem right_equal_sub_of_add_equal {L R S T : Bracket Rat} (h : add L R ≈ S) (hL : L ≈ T) : R ≈ sub S T := by
   have r1 : R ≈ sub (add L R) L := by
     apply yield_equal_by_close_points_at_every_step
     intro n ε hε
@@ -350,7 +350,7 @@ theorem right_equal_sub_of_add_equal {L R S T : Bracket} (h : add L R ≈ S) (hL
     [0, 1] held another way, with the same heights. -/
 theorem area_under_exp_neg_from_one_to_two :
     ((expNegCurve 2 (by decide +kernel)).restrict 1 2 (by decide +kernel) (Rat.le_refl)).area (by decide +kernel) ≈
-      sub (sub (ofRat 1) (exp (-2))) (sub (ofRat 1) (exp (-1))) := by
+      sub (sub (ofRat (1 : Rat)) (exp (-2))) (sub (ofRat (1 : Rat)) (exp (-1))) := by
   have h2 : (0 : Rat) ≤ 2 := by decide +kernel
   have h1 : (0 : Rat) ≤ 1 := by decide +kernel
   have h12 : (1 : Rat) ≤ 2 := by decide +kernel
@@ -362,7 +362,7 @@ theorem area_under_exp_neg_from_one_to_two :
       exact equal_trans (expNegCurve_value_equal_exp 2 h2 t _) (equal_symm (expNegCurve_value_equal_exp 1 h1 t ht)))
   have h01 := equal_trans hleft (area_under_exp_neg_from_zero 1 h1)
   have e1 : add (((expNegCurve 2 h2).restrict 0 1 (Rat.le_refl) h12).area h1)
-      (((expNegCurve 2 h2).restrict 1 2 h1 (Rat.le_refl)).area h12) ≈ sub (ofRat 1) (exp (-2)) :=
+      (((expNegCurve 2 h2).restrict 1 2 h1 (Rat.le_refl)).area h12) ≈ sub (ofRat (1 : Rat)) (exp (-2)) :=
     equal_trans (equal_symm hs) hall
   exact right_equal_sub_of_add_equal e1 h01
 

@@ -28,13 +28,13 @@ open Moves.Limits Moves.Limits.Bracket Moves.Limits.CosOfNumber Moves.Limits.Tri
 open PiCircle CircleOp.E Moves.Limits.SeriesProduct
 
 /-- X has the angle (c, s): cos X is c and sin X is s. -/
-def HasAngle (X : Bracket) (c s : Rat) : Prop := cosOfNumber X ≈ ofRat c ∧ sinOfNumber X ≈ ofRat s
+def HasAngle (X : Bracket Rat) (c s : Rat) : Prop := cosOfNumber X ≈ ofRat c ∧ sinOfNumber X ≈ ofRat s
 
-theorem holds_of_equal_ofRat {x : Bracket} {q : Rat} (h : x ≈ ofRat q) (n : Nat) : x.Holds n q :=
+theorem holds_of_equal_ofRat {x : Bracket Rat} {q : Rat} (h : x ≈ ofRat q) (n : Nat) : x.Holds n q :=
   (equal_ofRat_iff x q).1 h n
 
 /-- **Angles add**: if X has angle (c, s) and Y has angle (c', s'), X + Y has angle (cc' − ss', sc' + cs'). -/
-theorem hasAngle_add {X Y : Bracket} {c s c' s' : Rat} (hX : HasAngle X c s) (hY : HasAngle Y c' s') :
+theorem hasAngle_add {X Y : Bracket Rat} {c s c' s' : Rat} (hX : HasAngle X c s) (hY : HasAngle Y c' s') :
     HasAngle (add X Y) (c * c' - s * s') (s * c' + c * s') := by
   obtain ⟨hc, hs⟩ := hX
   obtain ⟨hc', hs'⟩ := hY
@@ -47,10 +47,10 @@ theorem hasAngle_add {X Y : Bracket} {c s c' s' : Rat} (hX : HasAngle X c s) (hY
     exact add_holds (mul_holds (holds_of_equal_ofRat hs n) (holds_of_equal_ofRat hc' n))
       (mul_holds (holds_of_equal_ofRat hc n) (holds_of_equal_ofRat hs' n))
 
-theorem hasAngle_congr {X Y : Bracket} {c s : Rat} (h : X ≈ Y) (hX : HasAngle X c s) : HasAngle Y c s :=
+theorem hasAngle_congr {X Y : Bracket Rat} {c s : Rat} (h : X ≈ Y) (hX : HasAngle X c s) : HasAngle Y c s :=
   ⟨equal_trans (cosOfNumber_congr (equal_symm h)) hX.1, equal_trans (sinOfNumber_congr (equal_symm h)) hX.2⟩
 
-theorem hasAngle_values {X : Bracket} {c s c' s' : Rat} (hX : HasAngle X c s) (hc : c = c') (hs : s = s') :
+theorem hasAngle_values {X : Bracket Rat} {c s c' s' : Rat} (hX : HasAngle X c s) (hc : c = c') (hs : s = s') :
     HasAngle X c' s' := by subst hc; subst hs; exact hX
 
 theorem cw_mul_sg (n : Nat) : cw n * sg n = cw n := by
@@ -68,7 +68,7 @@ theorem rsum_cp_neg (t : Rat) (N : Nat) : rsum (cp (-t)) N = rsum (cp t) N :=
   rsum_congr N (fun n _ => cp_neg t n)
 
 /-- **Turning back**: −X has angle (c, −s). -/
-theorem hasAngle_neg {X : Bracket} {c s : Rat} (hX : HasAngle X c s) : HasAngle (neg X) c (-s) := by
+theorem hasAngle_neg {X : Bracket Rat} {c s : Rat} (hX : HasAngle X c s) : HasAngle (neg X) c (-s) := by
   obtain ⟨hc, hs⟩ := hX
   constructor
   · refine equal_trans ?_ hc
@@ -100,9 +100,9 @@ theorem small_nonneg : (0 : Rat) ≤ 1 / 239 := by grind
 theorem small_le : (1 : Rat) / 239 ≤ 1 / 5 := by grind
 
 /-- Twice Gregory's sum at 1/5, twice arctan (1/5): the angle of (5 + i)². -/
-def angleFifth : Bracket := gregoryDoubleAngle (1 / 5) fifth_nonneg (by grind)
+def angleFifth : Bracket Rat := gregoryDoubleAngle (1 / 5) fifth_nonneg (by grind)
 /-- Twice Gregory's sum at 1/239, twice arctan (1/239): the angle of (239 + i)². -/
-def angleSmall : Bracket := gregoryDoubleAngle (1 / 239) small_nonneg (by grind)
+def angleSmall : Bracket Rat := gregoryDoubleAngle (1 / 239) small_nonneg (by grind)
 
 theorem angleFifth_angle : HasAngle angleFifth (12 / 13) (5 / 13) :=
   hasAngle_values ⟨cos_gregoryDoubleAngle fifth_nonneg fifth_le, sin_gregoryDoubleAngle fifth_nonneg fifth_le⟩
@@ -114,7 +114,7 @@ theorem angleSmall_angle : HasAngle angleSmall (28560 / 28561) (239 / 28561) :=
 
 /-- **Machin's angle**: four times the angle of (5 + i)², less the angle of (239 + i)². Its angle is (0, 1), the
     quarter turn: (5 + i)⁸ (239 − i)² = 28561² · i. -/
-def machinAngle : Bracket := add (add (add angleFifth angleFifth) (add angleFifth angleFifth)) (neg angleSmall)
+def machinAngle : Bracket Rat := add (add (add angleFifth angleFifth) (add angleFifth angleFifth)) (neg angleSmall)
 
 theorem machinAngle_angle : HasAngle machinAngle 0 1 := by
   have d := hasAngle_add angleFifth_angle angleFifth_angle
@@ -123,7 +123,7 @@ theorem machinAngle_angle : HasAngle machinAngle 0 1 := by
   exact hasAngle_values y (by decide +kernel) (by decide +kernel)
 
 /-- **π/2** as a number: half of π. -/
-def halfPi : Bracket := scale (1 / 2) pi
+def halfPi : Bracket Rat := scale (1 / 2) pi
 
 /-- π/2 is Machin's angle: at every step half of π's lower cut, 8·G(1/5) − 2·G(1/239), is a point of both. -/
 theorem halfPi_equal_machinAngle : halfPi ≈ machinAngle := by
@@ -142,11 +142,11 @@ theorem halfPi_equal_machinAngle : halfPi ≈ machinAngle := by
   rw [e]; exact hY
 
 /-- **cos (π/2) = 0**: π, built from Gregory's sums, is where cos turns from positive to negative. -/
-theorem cos_halfPi_equal_zero : cosOfNumber halfPi ≈ ofRat 0 :=
+theorem cos_halfPi_equal_zero : cosOfNumber halfPi ≈ ofRat (0 : Rat) :=
   (hasAngle_congr (equal_symm halfPi_equal_machinAngle) machinAngle_angle).1
 
 /-- **sin (π/2) = 1**. -/
-theorem sin_halfPi_equal_one : sinOfNumber halfPi ≈ ofRat 1 :=
+theorem sin_halfPi_equal_one : sinOfNumber halfPi ≈ ofRat (1 : Rat) :=
   (hasAngle_congr (equal_symm halfPi_equal_machinAngle) machinAngle_angle).2
 
 /-- π is π/2 twice. -/
@@ -160,7 +160,7 @@ theorem pi_equal_halfPi_add_halfPi : pi ≈ add halfPi halfPi := by
   exact this
 
 /-- **cos π = −1 and sin π = 0**: at π cos reaches its lowest value and turns back up. -/
-theorem cos_pi_equal_neg_one : cosOfNumber pi ≈ ofRat (-1) ∧ sinOfNumber pi ≈ ofRat 0 := by
+theorem cos_pi_equal_neg_one : cosOfNumber pi ≈ ofRat (-1) ∧ sinOfNumber pi ≈ ofRat (0 : Rat) := by
   have h := hasAngle_add (hasAngle_congr (equal_symm halfPi_equal_machinAngle) machinAngle_angle)
     (hasAngle_congr (equal_symm halfPi_equal_machinAngle) machinAngle_angle)
   exact hasAngle_congr (equal_symm pi_equal_halfPi_add_halfPi) (hasAngle_values h (by decide +kernel) (by decide +kernel))

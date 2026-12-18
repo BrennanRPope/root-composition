@@ -28,7 +28,7 @@ open Moves.Limits.ExpOfLog Moves.Limits.GammaOfNumber
 
 /-! ## Order and log helpers -/
 
-theorem sub_mono {X X' Y Y' : Bracket} (hX : X ≤ X') (hY : Y' ≤ Y) : sub X Y ≤ sub X' Y' := fun n => by
+theorem sub_mono {X X' Y Y' : Bracket Rat} (hX : X ≤ X') (hY : Y' ≤ Y) : sub X Y ≤ sub X' Y' := fun n => by
   have a := hX n; have b := hY n; simp only [sub, add, neg]; grind
 
 theorem sixteen_pow : ∀ n : Nat, (16 : Rat) ^ n = 2 ^ (4 * n)
@@ -235,7 +235,7 @@ theorem wallisRatio_mul_middle (n : Nat) (hn : 0 < n) :
 /-! ## From the squeeze on π to e^(2C) = 2π -/
 
 theorem inv_succ_small (ε : Rat) (hε : 0 < ε) : ∃ k : Nat, ((k : Rat) + 1)⁻¹ ≤ ε := by
-  obtain ⟨k, hk⟩ := exists_nat_ge ε⁻¹
+  obtain ⟨k, hk⟩ := OrderedFieldFacts.Archimedean.exists_nat_ge ε⁻¹
   refine ⟨k, ?_⟩
   have hi : 0 < ε⁻¹ := Rat.inv_pos.mpr hε
   have := inv_le_inv_of_le hi (show ε⁻¹ ≤ (k : Rat) + 1 by grind)
@@ -275,7 +275,7 @@ theorem scale_ofRat_equal (c q : Rat) : scale c (ofRat q) ≈ ofRat (c * q) := b
   apply equal_of_points; intro n
   exact ⟨c * q, c * q, by rw [show c * q = c * q from rfl]; exact scale_holds c (ofRat_holds q n), ofRat_holds _ n, rfl⟩
 
-theorem scale_swap (c d : Rat) (X : Bracket) : scale c (scale d X) ≈ scale d (scale c X) := by bracket_ring
+theorem scale_swap (c d : Rat) (X : Bracket Rat) : scale c (scale d X) ≈ scale d (scale c X) := by bracket_ring
 
 /-- Any fraction a > 0 at most 2π has log a at most 2C (π is at most every Wallis ratio). -/
 theorem log_le_of_le_two_pi (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k) (hup : ∀ k, pi ≤ ofRat (wallisRatio (N k)))
@@ -348,7 +348,7 @@ theorem exp_of_twice_stirling_constant_equal_two_pi (N : Nat → Nat) (hN : ∀ 
   have lower : ∀ i, ofRat ((scale 2 pi).lo i) ≤ expOfNumber (scale 2 stirlingConstant) := by
     intro i
     by_cases hp : 0 < (scale 2 pi).lo i
-    · have hle : ofRat ((scale 2 pi).lo i) ≤ scale 2 pi := fun n => Bracket.lo_le_hi_any _ i n
+    · have hle : ofRat ((scale 2 pi).lo i) ≤ scale 2 pi := fun n => Bracket.lo_le_hi_any (scale 2 pi) i n
       have L := log_le_of_le_two_pi N hN hup hp hle
       exact le_trans (yield_exp_of_log_of_fraction_equal_same_fraction hp).2 (expOfNumber_mono L)
     · refine le_trans (fun _ => ?_) (expOfNumber_nonneg _)

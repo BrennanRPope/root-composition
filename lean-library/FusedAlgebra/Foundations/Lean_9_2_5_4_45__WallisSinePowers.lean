@@ -322,7 +322,7 @@ theorem slope_sinePowerCurve (m : Nat) : SlopeBound (sinePowerCurve m) 0 1 (curv
     (fun t ht ht1 => by have := (halfAngle_ranges ht ht1).2.2; constructor <;> grind)
 
 /-- **Iₘ, the area under sinᵐ over a quarter turn**, as the area under the sinᵐ curve for s from 0 to 1. -/
-def sinePowerArea (m : Nat) : Bracket :=
+def sinePowerArea (m : Nat) : Bracket Rat :=
   areaUnder (sinePowerCurve m) 0 1 (curveSlope m) (by decide) (curveSlope_nonneg m) (slope_sinePowerCurve m)
 
 /-- Two curves equal at every point of [a, b] have the same area. -/
@@ -360,7 +360,7 @@ theorem sinePowerArea_zero : sinePowerArea 0 ≈ scale (1 / 2) pi := by
   bracket_ring
 
 /-- **I₁ = 1**: the area under the sine over a quarter turn is the cosine's whole drop, from 1 to 0. -/
-theorem sinePowerArea_one : sinePowerArea 1 ≈ ofRat 1 := by
+theorem sinePowerArea_one : sinePowerArea 1 ≈ ofRat (1 : Rat) := by
   have c := close_congr (close_neg close_halfAngleCosine) (g := sinePowerCurve 1) (fun t _ _ => by
     unfold sinePowerCurve; rw [Rat.pow_succ, Rat.pow_zero]; grind)
   obtain ⟨M, hM, hF⟩ := c
@@ -455,7 +455,7 @@ theorem close_sine_pow_cos (m : Nat) :
     Familiar name: the reduction formula for Wallis' integrals, ∫ sinⁿ = (n − 1)/n · ∫ sinⁿ⁻², by parts.
     Mathlib: `integral_sin_pow`. -/
 theorem sine_power_reduction (m : Nat) :
-    add (scale ((m : Rat) + 1) (sinePowerArea m)) (scale (-((m : Rat) + 2)) (sinePowerArea (m + 2))) ≈ ofRat 0 := by
+    add (scale ((m : Rat) + 1) (sinePowerArea m)) (scale (-((m : Rat) + 2)) (sinePowerArea (m + 2))) ≈ ofRat (0 : Rat) := by
   have hm := Rat.natCast_nonneg (a := m)
   have hf := slopeBound_scale ((m : Rat) + 1) (slope_sinePowerCurve m) (C := (m : Rat) + 1) ⟨by grind, by grind⟩
   have hg := slopeBound_scale (-((m : Rat) + 2)) (slope_sinePowerCurve (m + 2)) (C := (m : Rat) + 2) ⟨by grind, by grind⟩

@@ -75,7 +75,7 @@ theorem halving_pow (b : Nat → Rat) (hhalf : ∀ j, b (j + 1) * 2 ≤ b j) : �
 theorem halving_to_zero (b : Nat → Rat) (hhalf : ∀ j, b (j + 1) * 2 ≤ b j) :
     ∀ ε : Rat, 0 < ε → ∃ n, b n ≤ ε := by
   intro ε hε
-  obtain ⟨N, hN⟩ := exists_nat_ge (b 0 / ε)
+  obtain ⟨N, hN⟩ := OrderedFieldFacts.Archimedean.exists_nat_ge (b 0 / ε)
   refine ⟨N, ?_⟩
   have hpow := halving_pow b hhalf N
   have hlt : ((N : Nat) : Rat) ≤ ((2 ^ N : Nat) : Rat) :=
@@ -92,7 +92,7 @@ theorem halving_to_zero (b : Nat → Rat) (hhalf : ∀ j, b (j + 1) * 2 ≤ b j)
   exact Rat.le_of_mul_le_mul_right hfin h2pos
 
 /-- Shift a number by a fraction. -/
-def addRat (c : Rat) (x : Bracket) : Bracket where
+def addRat (c : Rat) (x : Bracket Rat) : Bracket Rat where
   lo n := x.lo n + c
   hi n := x.hi n + c
   lo_le_hi n := by have := x.lo_le_hi n; grind
@@ -105,7 +105,7 @@ def addRat (c : Rat) (x : Bracket) : Bracket where
 /-- The alternating sum a 0 − a 1 + a 2 − … of terms that are not negative, never grow and shrink to 0, as a number:
     the even cuts climb to it, the odd cuts come down to it, and the gap at step n is a (2n). -/
 def ofAlternating (a : Nat → Rat) (hpos : ∀ i, 0 ≤ a i) (hdec : ∀ i, a (i + 1) ≤ a i)
-    (hzero : ∀ ε : Rat, 0 < ε → ∃ n, a n ≤ ε) : Bracket where
+    (hzero : ∀ ε : Rat, 0 < ε → ∃ n, a n ≤ ε) : Bracket Rat where
   lo n := altSum a (2 * n)
   hi n := altSum a (2 * n + 1)
   lo_le_hi n := by
@@ -128,7 +128,7 @@ def ofAlternating (a : Nat → Rat) (hpos : ∀ i, 0 ≤ a i) (hdec : ∀ i, a (
 /-- An alternating sum whose terms are not negative and halve from step 2K on: the first 2K terms are added exactly
     and the brackets start there. -/
 def ofAlternatingFrom (a : Nat → Rat) (K : Nat) (hpos : ∀ i, 0 ≤ a (2 * K + i))
-    (hhalf : ∀ i, a (2 * K + (i + 1)) * 2 ≤ a (2 * K + i)) : Bracket :=
+    (hhalf : ∀ i, a (2 * K + (i + 1)) * 2 ≤ a (2 * K + i)) : Bracket Rat :=
   addRat (altSum a (2 * K))
     (ofAlternating (fun i => a (2 * K + i)) hpos (fun i => by have := hhalf i; have := hpos (i + 1); grind)
       (halving_to_zero (fun i => a (2 * K + i)) hhalf))
@@ -211,7 +211,7 @@ theorem expSum_mono {x : Rat} (hx : 0 ≤ x) {n m : Nat} (h : n ≤ m) : expSum 
       subst this; exact Rat.le_refl
 
 /-- exp x for x ≥ 0: lower cuts are the partial sums, upper cuts add twice the next term (the rest halves). -/
-def expOfNonneg (x : Rat) (hx : 0 ≤ x) : Bracket where
+def expOfNonneg (x : Rat) (hx : 0 ≤ x) : Bracket Rat where
   lo n := expSum x (n + expStart x)
   hi n := expSum x (n + expStart x) + 2 * expTerm x (n + expStart x)
   lo_le_hi n := by have := expTerm_nonneg hx (n + expStart x); grind
@@ -233,14 +233,14 @@ def expOfNonneg (x : Rat) (hx : 0 ≤ x) : Bracket where
     grind
 
 /-- exp of a number at or below 0: an alternating series in y = −x, with the first 2K terms added exactly. -/
-def expOfNonpos (y : Rat) (hy : 0 ≤ y) : Bracket :=
+def expOfNonpos (y : Rat) (hy : 0 ≤ y) : Bracket Rat :=
   ofAlternatingFrom (expTerm y) (expStart y) (fun i => expTerm_nonneg hy _)
     (fun i => by
       have := expTerm_half hy (show expStart y ≤ 2 * expStart y + i by constructive_linarith)
       rw [show 2 * expStart y + (i + 1) = (2 * expStart y + i) + 1 by constructive_linarith]; exact this)
 
 /-- **exp x** for every fraction x. -/
-def exp (x : Rat) : Bracket :=
+def exp (x : Rat) : Bracket Rat :=
   if h : 0 ≤ x then expOfNonneg x h else expOfNonpos (-x) (by grind)
 
 /-- 1 + x ≤ eˣ for x ≥ 0, by **yield lower bound of limit by every upper bracket end**: every upper cut is at least the first two terms. -/
@@ -262,7 +262,7 @@ theorem cached_exp_one_upper_cut_at_step_8 :
     expSum 1 (8 + expStart 1) + 2 * expTerm 1 (8 + expStart 1) = 651030673 / 239500800 := by decide +kernel
 
 /-- e to six places from the series: 2.718281 ≤ exp 1 ≤ 2.718282. -/
-theorem exp_one_six_places : ofRat (2718281 / 1000000) ≤ exp 1 ∧ exp 1 ≤ ofRat (2718282 / 1000000) := by
+theorem exp_one_six_places : ofRat (2718281 / 1000000 : Rat) ≤ exp 1 ∧ exp 1 ≤ ofRat (2718282 / 1000000 : Rat) := by
   have he : exp 1 = expOfNonneg 1 (by decide) := by simp only [exp]; rfl
   rw [he]
   constructor
@@ -278,7 +278,7 @@ theorem exp_one_six_places : ofRat (2718281 / 1000000) ≤ exp 1 ∧ exp 1 ≤ o
     exact Rat.le_trans ((expOfNonneg 1 (by decide)).lo_le_hi_any m 8) hu
 
 /-- 1/e to four places from the alternating series: 0.3678 ≤ exp (−1) ≤ 0.3679. -/
-theorem exp_neg_one_four_places : ofRat (3678 / 10000) ≤ exp (-1) ∧ exp (-1) ≤ ofRat (3679 / 10000) := by
+theorem exp_neg_one_four_places : ofRat (3678 / 10000 : Rat) ≤ exp (-1) ∧ exp (-1) ≤ ofRat (3679 / 10000 : Rat) := by
   have he : exp (-1) = expOfNonpos 1 (by decide) := by simp only [exp]; rfl
   rw [he]
   constructor
@@ -333,7 +333,7 @@ theorem logTerm_step {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) (k : Nat) : logTerm
 
 theorem logTerm_small {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) : ∀ ε : Rat, 0 < ε → ∃ n, logTerm x n ≤ ε := by
   intro ε hε
-  obtain ⟨N, hN⟩ := exists_nat_ge (1 / ε)
+  obtain ⟨N, hN⟩ := OrderedFieldFacts.Archimedean.exists_nat_ge (1 / ε)
   refine ⟨N, ?_⟩
   have hk : (0 : Rat) < (N : Rat) + 1 := by have := Rat.natCast_nonneg (a := N); grind
   have hpos : 0 < 1 / ε := by rw [Rat.div_def, Rat.one_mul]; exact yield_inverse_keeps_sign_above_zero .strict hε
@@ -349,7 +349,7 @@ theorem logTerm_small {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) : ∀ ε : Rat, 0 
   grind
 
 /-- **log(1 + x)** for 0 ≤ x ≤ 1: x − x²/2 + x³/3 − …, closed between its even and odd cuts. -/
-def logOnePlus (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket :=
+def logOnePlus (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket Rat :=
   ofAlternating (logTerm x) (logTerm_nonneg h0) (logTerm_step h0 h1) (logTerm_small h0 h1)
 
 /-- log(1 + x) ≤ x, by **yield upper bound of limit by every lower bracket end**: every lower cut is at most the first term
@@ -386,8 +386,8 @@ theorem half_le_one : (1 / 2 : Rat) ≤ 1 := by decide +kernel
 
 /-- log 1.5 to four places: 0.4054 ≤ log(1 + 1/2) ≤ 0.4055. -/
 theorem log_three_halves_four_places :
-    ofRat (4054 / 10000) ≤ logOnePlus (1 / 2) half_nonneg half_le_one ∧
-      logOnePlus (1 / 2) half_nonneg half_le_one ≤ ofRat (4055 / 10000) := by
+    ofRat (4054 / 10000 : Rat) ≤ logOnePlus (1 / 2) half_nonneg half_le_one ∧
+      logOnePlus (1 / 2) half_nonneg half_le_one ≤ ofRat (4055 / 10000 : Rat) := by
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
@@ -431,7 +431,7 @@ theorem cosTerm_half (t : Rat) {k : Nat} (hk : t * t ≤ 2 * (k : Rat) + 1) :
   exact half_step (cosTerm_nonneg t k) (ratio_le_half hpos h2)
 
 /-- **cos t** for every fraction t: the first 2K sizes added exactly (K ≥ t²), then even and odd cuts. -/
-def cos (t : Rat) : Bracket :=
+def cos (t : Rat) : Bracket Rat :=
   ofAlternatingFrom (cosTerm t) (cosStart t) (fun i => cosTerm_nonneg t _)
     (fun i => by
       have h := le_ceil_toNat (t * t)
@@ -493,11 +493,12 @@ theorem cos_squeeze (t : Rat) (ht : t * t ≤ 2) :
     have hod : ((-1 : Rat)) ^ 3 = -1 := by decide +kernel
     rw [hod] at h
     rw [show 3 + (2 * cosStart t + (2 * 1 + 1) - 3) = 2 * cosStart t + (2 * 1 + 1) by constructive_linarith] at h
+    show (cos t).lo n ≤ 1 - t * t / 2 + t * t * (t * t) / 24
     simp only [cos] at hl ⊢; rw [ofAlternatingFrom_hi] at hl
     grind
 
 /-- cos 1 to four places: 0.5403 ≤ cos 1 ≤ 0.5404. -/
-theorem cos_one_four_places : ofRat (5403 / 10000) ≤ cos 1 ∧ cos 1 ≤ ofRat (5404 / 10000) := by
+theorem cos_one_four_places : ofRat (5403 / 10000 : Rat) ≤ cos 1 ∧ cos 1 ≤ ofRat (5404 / 10000 : Rat) := by
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
@@ -513,7 +514,7 @@ theorem cos_one_four_places : ofRat (5403 / 10000) ≤ cos 1 ∧ cos 1 ≤ ofRat
     exact Rat.le_trans this hu
 
 /-- Past t² = 2 too: cos 3 to four places, −0.9900 ≤ cos 3 ≤ −0.9899 (cos 3 = −0.98999…). -/
-theorem cos_three_four_places : ofRat (-9900 / 10000) ≤ cos 3 ∧ cos 3 ≤ ofRat (-9899 / 10000) := by
+theorem cos_three_four_places : ofRat (-9900 / 10000 : Rat) ≤ cos 3 ∧ cos 3 ≤ ofRat (-9899 / 10000 : Rat) := by
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m

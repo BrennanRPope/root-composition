@@ -47,12 +47,12 @@ theorem midpoint_at_end (n : Nat) (l : Rat) (j : Nat) :
   let c1 := fracCurve (n + 1) 1 (1 + (j : Rat)) hX
   let c2 := fracCurve (n + 2) 1 (1 + (j : Rat)) hX
   let h := ((c0.scale (l * l)).add c2).add (c1.scale (-(2 * l)))
-  have hv : ∀ u (hu : 0 ≤ u ∧ u ≤ 1 + (j : Rat)), ofRat 0 ≤ h.value u hu := by
+  have hv : ∀ u (hu : 0 ≤ u ∧ u ≤ 1 + (j : Rat)), ofRat (0 : Rat) ≤ h.value u hu := by
     intro u hu
     let V := (expNegPowCurve 1 (1 + (j : Rat)) hX).value u hu
     have hf : 0 ≤ u ^ n * ((l - u) * (l - u)) :=
       yield_product_keeps_sign_above_zero .weak (pow_between hu.1 hu.2 n).1 (Moves.Missing.sq_nonneg _)
-    have hV : ofRat 0 ≤ V :=
+    have hV : ofRat (0 : Rat) ≤ V :=
       le_trans (exp_neg_between_zero_and_two_over _ (pow_between hu.1 hu.2 (1 + 1)).1).1
         (expNegPowCurve_value_equal_exp 1 _ hX u hu).2
     have eq : h.value u hu ≈ scale (u ^ n * ((l - u) * (l - u))) V :=
@@ -68,7 +68,7 @@ theorem midpoint_at_end (n : Nat) (l : Rat) (j : Nat) :
           grind
         rw [e]; exact hp
     exact le_trans (zero_le_scale hf hV) eq.2
-  have h0 : ofRat 0 ≤ h.area hX :=
+  have h0 : ofRat (0 : Rat) ≤ h.area hX :=
     le_trans (zeroCurve_area 0 _ hX).2
       (yield_area_monotone_in_curve (zeroCurve 0 _) h hX (fun u hu => le_trans (zeroCurve_value 0 _ u hu).1 (hv u hu)))
   have hA : h.area hX ≈ add (add (scale (l * l) (fracArea n 1 j)) (fracArea (n + 2) 1 j))
@@ -153,7 +153,7 @@ theorem gamma_half_midpoint (n : Nat) {l : Rat} (hl : 0 ≤ l) :
   exact le_trans e1.1 (le_trans h e2.1)
 
 /-- Γ(1) = 1, read at the half steps: Γ(2/2) is Γ(1/1). -/
-theorem gamma_half_at_one : gammaAtFraction 1 1 ≈ ofRat 1 :=
+theorem gamma_half_at_one : gammaAtFraction 1 1 ≈ ofRat (1 : Rat) :=
   equal_trans (gamma_at_fraction_depends_only_on_fraction 0 0 1) (gamma_at_fraction_over_one_equal_factorial 0)
 
 /-- The half-step factor: Γ((m + 3)/2) = ((m + 1)/2) · Γ((m + 1)/2). -/
@@ -196,16 +196,16 @@ theorem gamma_half_even : ∀ n : Nat,
 
 /-! ## The squeeze on π -/
 
-theorem equal_scale_inv_scale {a : Rat} (ha : 0 < a) (X : Bracket) : X ≈ scale a⁻¹ (scale a X) := by
+theorem equal_scale_inv_scale {a : Rat} (ha : 0 < a) (X : Bracket Rat) : X ≈ scale a⁻¹ (scale a X) := by
   refine equal_symm (equal_trans (scale_scale _ _ _) ?_)
   rw [show a⁻¹ * a = 1 from (Rat.mul_comm _ _).trans (Rat.mul_inv_cancel _ (by grind))]
   exact scale_one_equal _
 
-theorem le_ofRat_of_scale_le {a b : Rat} {X : Bracket} (ha : 0 < a) (h : scale a X ≤ ofRat b) :
+theorem le_ofRat_of_scale_le {a b : Rat} {X : Bracket Rat} (ha : 0 < a) (h : scale a X ≤ ofRat b) :
     X ≤ ofRat (a⁻¹ * b) :=
   le_trans (equal_scale_inv_scale ha X).1 (scale_le_ofRat (by have := Rat.inv_pos.mpr ha; grind) h)
 
-theorem ofRat_le_of_le_scale {a b : Rat} {X : Bracket} (ha : 0 < a) (h : ofRat b ≤ scale a X) :
+theorem ofRat_le_of_le_scale {a b : Rat} {X : Bracket Rat} (ha : 0 < a) (h : ofRat b ≤ scale a X) :
     ofRat (a⁻¹ * b) ≤ X :=
   le_trans (ofRat_le_scale (by have := Rat.inv_pos.mpr ha; grind) h) (equal_scale_inv_scale ha X).2
 

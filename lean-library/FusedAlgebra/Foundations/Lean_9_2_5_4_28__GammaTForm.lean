@@ -31,22 +31,22 @@ open Moves.Limits.FractionPowers Moves.Limits.GammaFractions Moves.Limits.ToInfi
 
 /-! ## Small pieces -/
 
-theorem mul_ofRat_equal_scale (c : Rat) (x : Bracket) : mul (ofRat c) x ≈ scale c x :=
+theorem mul_ofRat_equal_scale (c : Rat) (x : Bracket Rat) : mul (ofRat c) x ≈ scale c x :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨c * x.lo n, mul_holds (ofRat_holds c n) ⟨Rat.le_refl, x.lo_le_hi n⟩, scale_holds c ⟨Rat.le_refl, x.lo_le_hi n⟩⟩
 
-theorem ofRat_le_scale {c p : Rat} {x : Bracket} (hc : 0 ≤ c) (h : ofRat p ≤ x) : ofRat (c * p) ≤ scale c x :=
+theorem ofRat_le_scale {c p : Rat} {x : Bracket Rat} (hc : 0 ≤ c) (h : ofRat p ≤ x) : ofRat (c * p) ≤ scale c x :=
   le_trans (fun k => by show c * p ≤ (scale c (ofRat p)).hi k; rw [(scale_ofRat c p k).2]; exact Rat.le_refl)
     (scale_le_scale_of_nonneg hc h)
 
-theorem scale_le_ofRat {c p : Rat} {x : Bracket} (hc : 0 ≤ c) (h : x ≤ ofRat p) : scale c x ≤ ofRat (c * p) :=
+theorem scale_le_ofRat {c p : Rat} {x : Bracket Rat} (hc : 0 ≤ c) (h : x ≤ ofRat p) : scale c x ≤ ofRat (c * p) :=
   le_trans (scale_le_scale_of_nonneg hc h)
     (fun k => by show (scale c (ofRat p)).lo k ≤ c * p; rw [(scale_ofRat c p k).1]; exact Rat.le_refl)
 
-theorem zero_le_mul {x y : Bracket} (hx : ofRat 0 ≤ x) (hy : ofRat 0 ≤ y) : ofRat 0 ≤ mul x y :=
+theorem zero_le_mul {x y : Bracket Rat} (hx : ofRat (0 : Rat) ≤ x) (hy : ofRat (0 : Rat) ≤ y) : ofRat (0 : Rat) ≤ mul x y :=
   le_trans (by have := (mul_ofRat 0 0).2; rwa [show (0 : Rat) * 0 = 0 by grind] at this) (bracket_mul_le_mul_of_nonneg (le_refl _) (le_refl _) hx hy)
 
-theorem zero_le_scale {c : Rat} {x : Bracket} (hc : 0 ≤ c) (hx : ofRat 0 ≤ x) : ofRat 0 ≤ scale c x := by
+theorem zero_le_scale {c : Rat} {x : Bracket Rat} (hc : 0 ≤ c) (hx : ofRat (0 : Rat) ≤ x) : ofRat (0 : Rat) ≤ scale c x := by
   have := ofRat_le_scale hc hx
   rwa [show c * 0 = 0 by grind] at this
 
@@ -80,7 +80,7 @@ theorem pow_pos_of_pos {u : Rat} (hu : 0 < u) (Q : Nat) : 0 < u ^ Q :=
   yield_product_keeps_sign_above_zero_power .strict hu
 
 /-- A bigger factor, a bigger scaled number (for numbers at or above 0). -/
-theorem scale_le_scale_of_factor {c c' : Rat} (hc : 0 ≤ c) (h : c ≤ c') {x : Bracket} (hx : ofRat 0 ≤ x) :
+theorem scale_le_scale_of_factor {c c' : Rat} (hc : 0 ≤ c) (h : c ≤ c') {x : Bracket Rat} (hx : ofRat (0 : Rat) ≤ x) :
     scale c x ≤ scale c' x :=
   le_trans (equal_symm (mul_ofRat_equal_scale c x)).1
     (le_trans (bracket_mul_le_mul_of_nonneg (fun _ => hc) hx (fun _ => h) (le_refl x)) (mul_ofRat_equal_scale c' x).1)
@@ -164,7 +164,7 @@ def tSide : RisingFalling (α ^ (Q + 1)) (β ^ (Q + 1)) where
     (exp_neg_antitone (Rat.le_of_lt (tPos hα Q hx)) hxy)
 
 /-- **Γ's t-form on [α^q, β^q]**: the area under t^(s−1) e^(−t). -/
-def tArea : Bracket := (tSide n Q hα hαβ).toBoxHeights.area
+def tArea : Bracket Rat := (tSide n Q hα hαβ).toBoxHeights.area
 
 theorem pow_in (Q : Nat) {α β u : Rat} (hα : 0 < α) (hu : α ≤ u ∧ u ≤ β) : α ^ (Q + 1) ≤ u ^ (Q + 1) ∧ u ^ (Q + 1) ≤ β ^ (Q + 1) :=
   ⟨pow_le_pow_of_le (Rat.le_of_lt hα) hu.1 (Q + 1),
@@ -217,7 +217,7 @@ theorem mapPieces_ok {A B : Rat} (p h : Nat → Rat) (N : Nat) (P : Rat → Rat 
       hP i (by constructive_linarith), mapPieces_ok p h N P hin hmono hP c (i + 1) (by constructive_linarith)⟩
 
 /-- x ≤ y when, for every ε > 0, some fraction U sits over x and some fraction L under y with U − L ≤ ε. -/
-theorem le_of_close_fraction_bounds {x y : Bracket}
+theorem le_of_close_fraction_bounds {x y : Bracket Rat}
     (h : ∀ ε : Rat, 0 < ε → ∃ L U, x ≤ ofRat U ∧ ofRat L ≤ y ∧ U - L ≤ ε) : x ≤ y := by
   intro k
   by_cases hc : x.lo k ≤ y.hi k

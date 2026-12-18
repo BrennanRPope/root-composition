@@ -206,7 +206,7 @@ theorem angleRate_le_geoAlt_odd {s : Rat} (m : Nat) : angleRate s ≤ geoAlt s (
 /-! ## Gregory's sum as one number -/
 
 /-- **Gregory's sum as a number** (arctan x, for 0 ≤ x ≤ 1): even sums below, odd sums above. -/
-def gregory (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket where
+def gregory (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket Rat where
   lo n := greg x (2 * n)
   hi n := greg x (2 * n + 1)
   lo_le_hi n := greg_odd_above x h0 n

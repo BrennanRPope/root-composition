@@ -114,9 +114,9 @@ theorem series_settled {c : Nat → Rat} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c 
 /-! ## cos and sin of a number -/
 
 /-- A bound on the size of every cut of X: |lower cut at 0| + |upper cut at 0|. -/
-def cutBound (X : Bracket) : Rat := size (X.lo 0) + size (X.hi 0)
+def cutBound (X : Bracket Rat) : Rat := size (X.lo 0) + size (X.hi 0)
 
-theorem cutBound_within (X : Bracket) {n : Nat} {s : Rat} (hs : X.Holds n s) :
+theorem cutBound_within (X : Bracket Rat) {n : Nat} {s : Rat} (hs : X.Holds n s) :
     -cutBound X ≤ s ∧ s ≤ cutBound X := by
   have a := X.lo_mono (Nat.zero_le n)
   have b := X.hi_anti (Nat.zero_le n)
@@ -126,7 +126,7 @@ theorem cutBound_within (X : Bracket) {n : Nat} {s : Rat} (hs : X.Holds n s) :
 
 section TrigOfNumber
 
-variable (c : Nat → Rat) (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c n = -1) (X : Bracket)
+variable (c : Nat → Rat) (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c n = -1) (X : Bracket Rat)
 
 /-- Cut k from below: the series at X's lower cut, to k + start terms, less the rest and less expBound times the
     bracket's width. -/
@@ -213,7 +213,7 @@ theorem trig_cuts_close (ε : Rat) (hε : 0 < ε) : ∃ k, trigHi c X k - trigLo
   grind
 
 /-- cos (c = cw) or sin (c = sw) of a number X, from cuts that never cross. -/
-def trigOfNumber : Bracket :=
+def trigOfNumber : Bracket Rat :=
   ofConsistentCuts (trigLo c X) (trigHi c X) (trig_cuts_never_cross c hc X) (trig_cuts_close c X)
 
 /-- **The partial sums sit inside the bracket**: at any fraction s inside X's step-n bracket, the series to N
@@ -225,16 +225,16 @@ theorem trigOfNumber_holds {n : Nat} {s : Rat} (hs : X.Holds n s) {N : Nat}
 end TrigOfNumber
 
 /-- **cos of a number** X. -/
-def cosOfNumber (X : Bracket) : Bracket := trigOfNumber cw cw_cases X
+def cosOfNumber (X : Bracket Rat) : Bracket Rat := trigOfNumber cw cw_cases X
 
 /-- **sin of a number** X. -/
-def sinOfNumber (X : Bracket) : Bracket := trigOfNumber sw sw_cases X
+def sinOfNumber (X : Bracket Rat) : Bracket Rat := trigOfNumber sw sw_cases X
 
-theorem cosOfNumber_holds (X : Bracket) {n : Nat} {s : Rat} (hs : X.Holds n s) {N : Nat}
+theorem cosOfNumber_holds (X : Bracket Rat) {n : Nat} {s : Rat} (hs : X.Holds n s) {N : Nat}
     (hN : n + expStart (cutBound X) ≤ N) : (cosOfNumber X).Holds n (rsum (cp s) N) :=
   trigOfNumber_holds cw cw_cases X hs hN
 
-theorem sinOfNumber_holds (X : Bracket) {n : Nat} {s : Rat} (hs : X.Holds n s) {N : Nat}
+theorem sinOfNumber_holds (X : Bracket Rat) {n : Nat} {s : Rat} (hs : X.Holds n s) {N : Nat}
     (hN : n + expStart (cutBound X) ≤ N) : (sinOfNumber X).Holds n (rsum (sp s) N) :=
   trigOfNumber_holds sw sw_cases X hs hN
 
@@ -257,7 +257,7 @@ theorem sinOfNumber_ofRat_equal (t : Rat) : sinOfNumber (ofRat t) ≈ sin t := b
   exact ⟨rsum (sp t) N, sinOfNumber_holds _ (ofRat_holds t n) (by omega), h N (by omega)⟩
 
 /-- Equal numbers get equal cos. -/
-theorem cosOfNumber_congr {X Y : Bracket} (h : X ≈ Y) : cosOfNumber X ≈ cosOfNumber Y := by
+theorem cosOfNumber_congr {X Y : Bracket Rat} (h : X ≈ Y) : cosOfNumber X ≈ cosOfNumber Y := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
   obtain ⟨s, hX, hY⟩ := shared_point_of_equal h n
@@ -265,7 +265,7 @@ theorem cosOfNumber_congr {X Y : Bracket} (h : X ≈ Y) : cosOfNumber X ≈ cosO
   exact ⟨rsum (cp s) N, cosOfNumber_holds X hX (by omega), cosOfNumber_holds Y hY (by omega)⟩
 
 /-- Equal numbers get equal sin. -/
-theorem sinOfNumber_congr {X Y : Bracket} (h : X ≈ Y) : sinOfNumber X ≈ sinOfNumber Y := by
+theorem sinOfNumber_congr {X Y : Bracket Rat} (h : X ≈ Y) : sinOfNumber X ≈ sinOfNumber Y := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
   obtain ⟨s, hX, hY⟩ := shared_point_of_equal h n
@@ -273,8 +273,8 @@ theorem sinOfNumber_congr {X Y : Bracket} (h : X ≈ Y) : sinOfNumber X ≈ sinO
   exact ⟨rsum (sp s) N, sinOfNumber_holds X hX (by omega), sinOfNumber_holds Y hY (by omega)⟩
 
 /-- **cos² + sin² = 1** for every number. -/
-theorem cos_sq_add_sin_sq_of_number (X : Bracket) :
-    add (mul (cosOfNumber X) (cosOfNumber X)) (mul (sinOfNumber X) (sinOfNumber X)) ≈ ofRat 1 := by
+theorem cos_sq_add_sin_sq_of_number (X : Bracket Rat) :
+    add (mul (cosOfNumber X) (cosOfNumber X)) (mul (sinOfNumber X) (sinOfNumber X)) ≈ ofRat (1 : Rat) := by
   apply yield_equal_by_close_points_at_every_step
   intro n ε hε
   let s := X.lo n
@@ -286,7 +286,7 @@ theorem cos_sq_add_sin_sq_of_number (X : Bracket) :
   refine ⟨_, 1, add_holds (mul_holds hcos hcos) (mul_holds hsin hsin), ofRat_holds 1 n, ?_, ?_⟩ <;> grind
 
 /-- **cos (X + Y) = cos X · cos Y − sin X · sin Y** for numbers. -/
-theorem cosOfNumber_add_equal (X Y : Bracket) :
+theorem cosOfNumber_add_equal (X Y : Bracket Rat) :
     cosOfNumber (add X Y) ≈
       add (mul (cosOfNumber X) (cosOfNumber Y)) (neg (mul (sinOfNumber X) (sinOfNumber Y))) := by
   apply yield_equal_by_close_points_at_every_step
@@ -309,7 +309,7 @@ theorem cosOfNumber_add_equal (X Y : Bracket) :
   refine ⟨_, _, hst, add_holds (mul_holds a b) (neg_holds (mul_holds c d)), ?_, ?_⟩ <;> grind
 
 /-- **sin (X + Y) = sin X · cos Y + cos X · sin Y** for numbers. -/
-theorem sinOfNumber_add_equal (X Y : Bracket) :
+theorem sinOfNumber_add_equal (X Y : Bracket Rat) :
     sinOfNumber (add X Y) ≈
       add (mul (sinOfNumber X) (cosOfNumber Y)) (mul (cosOfNumber X) (sinOfNumber Y)) := by
   apply yield_equal_by_close_points_at_every_step

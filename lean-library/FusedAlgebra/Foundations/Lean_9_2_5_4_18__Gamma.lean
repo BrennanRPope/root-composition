@@ -318,7 +318,7 @@ theorem gammaAnti_at_zero : ∀ n L, gammaAnti n L 0 = -(fact n : Rat)
 
 /-- The value at the far end X, as a number: the n = 0 piece is −e^(−X), and each step adds −X^(n+1) e^(−X) to
     (n + 1) times the last. -/
-def gammaEnd : Nat → Rat → Bracket
+def gammaEnd : Nat → Rat → Bracket Rat
   | 0, X => neg (exp (-X))
   | n + 1, X => add (neg (scale (X ^ (n + 1)) (exp (-X)))) (scale ((n : Rat) + 1) (gammaEnd n X))
 
@@ -492,7 +492,7 @@ theorem overOnePlus_shrinks {D : Rat} (hD : 0 ≤ D) (j m : Nat) (h : j ≤ m) :
   exact mm
 
 theorem overOnePlus_small (D : Rat) (ε : Rat) (hε : 0 < ε) : ∃ j, 2 * overOnePlus D j ≤ ε := by
-  obtain ⟨j, hj⟩ := exists_nat_ge (2 * D * ε⁻¹)
+  obtain ⟨j, hj⟩ := OrderedFieldFacts.Archimedean.exists_nat_ge (2 * D * ε⁻¹)
   refine ⟨j, ?_⟩
   have hjn := Rat.natCast_nonneg (a := j)
   have hp : (0 : Rat) < 1 + (j : Rat) := by grind
@@ -512,7 +512,7 @@ theorem overOnePlus_small (D : Rat) (ε : Rat) (hε : 0 < ε) : ∃ j, 2 * overO
   simp only [overOnePlus]; grind
 
 /-- The area under tⁿ e^(−t) from 0 out to the j-th end, 1 + j. -/
-def gammaArea (n j : Nat) : Bracket :=
+def gammaArea (n j : Nat) : Bracket Rat :=
   (gammaCurve n (1 + (j : Rat)) (by have := Rat.natCast_nonneg (a := j); grind)).area
     (by have := Rat.natCast_nonneg (a := j); grind)
 
@@ -544,7 +544,7 @@ def gammaOutward (n : Nat) : OutwardAreas where
     (overOnePlus_shrinks (gammaConst_nonneg n)) (gammaArea_near_factorial n)
 
 /-- **Γ(n + 1)** = ∫₀^∞ tⁿ e^(−t) dt, as a number. -/
-def gammaAtSucc (n : Nat) : Bracket := (gammaOutward n).toInfinity
+def gammaAtSucc (n : Nat) : Bracket Rat := (gammaOutward n).toInfinity
 
 /-- **Γ(n + 1) = n!**, by **yield area to infinity equal by tail bound**. -/
 theorem gamma_at_succ_equal_factorial (n : Nat) : gammaAtSucc n ≈ ofRat (fact n : Rat) := by

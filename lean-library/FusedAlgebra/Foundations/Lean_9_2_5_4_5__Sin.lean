@@ -35,7 +35,7 @@ open Bracket BracketComputableReals Moves.ProofGolf.Alternating CircleOp.E Moves
 def sinTerm (t : Rat) (k : Nat) : Rat := expTerm t (2 * k + 1)
 
 /-- sin t for t ≥ 0: an alternating series whose first 2K sizes are added exactly, K = exp t's start. -/
-def sinOfNonneg (t : Rat) (ht : 0 ≤ t) : Bracket :=
+def sinOfNonneg (t : Rat) (ht : 0 ≤ t) : Bracket Rat :=
   ofAlternatingFrom (sinTerm t) (expStart t) (fun i => show 0 ≤ sinTerm t (2 * expStart t + i) from expTerm_nonneg ht _)
     (fun i => by
       show expTerm t (2 * (2 * expStart t + (i + 1)) + 1) * 2 ≤ expTerm t (2 * (2 * expStart t + i) + 1)
@@ -46,11 +46,11 @@ def sinOfNonneg (t : Rat) (ht : 0 ≤ t) : Bracket :=
       grind)
 
 /-- **sin t** for every fraction t: sin (−t) = −sin t, so a negative t takes the bracket of −t, turned over. -/
-def sin (t : Rat) : Bracket :=
+def sin (t : Rat) : Bracket Rat :=
   if h : 0 ≤ t then sinOfNonneg t h else neg (sinOfNonneg (-t) (by grind))
 
 /-- sin 1 to four places: 0.8414 ≤ sin 1 ≤ 0.8415 (sin 1 = 0.84147…). -/
-theorem sin_one_four_places : ofRat (8414 / 10000) ≤ sin 1 ∧ sin 1 ≤ ofRat (8415 / 10000) := by
+theorem sin_one_four_places : ofRat (8414 / 10000 : Rat) ≤ sin 1 ∧ sin 1 ≤ ofRat (8415 / 10000 : Rat) := by
   have h1 : (0 : Rat) ≤ 1 := by decide
   simp only [sin, h1, ↓reduceDIte]
   constructor

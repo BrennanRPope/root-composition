@@ -140,10 +140,10 @@ theorem yield_area_monotone_in_curve_of_box_heights {a b : Rat} (B B' : BoxHeigh
 
 /-! ## Columns: the bell along the line through (x, x·s) -/
 
-theorem le_sub_of_add_le {A B C : Bracket} (h : add A B ≤ C) : B ≤ sub C A := by
+theorem le_sub_of_add_le {A B C : Bracket Rat} (h : add A B ≤ C) : B ≤ sub C A := by
   intro n; have := h n; simp only [sub, add, neg] at this ⊢; grind
 
-theorem sub_le_of_le_add {A B C : Bracket} (h : C ≤ add A B) : sub C A ≤ B := by
+theorem sub_le_of_le_add {A B C : Bracket Rat} (h : C ≤ add A B) : sub C A ≤ B := by
   intro n; have := h n; simp only [sub, add, neg] at this ⊢; grind
 
 theorem col_q (t s : Rat) : t * t + (t * s) * (t * s) = (t * t) * (1 + s * s) := by grind
@@ -168,10 +168,10 @@ def colSide (R : Rat) (hR : 0 ≤ R) (s : Rat) : RisingFalling 0 R where
   falls x _ hx _ hxy := exp_neg_antitone (row_nonneg x s) (col_q_mono hx.1 hxy s)
 
 /-- The column's rule: (1 − e^(−x²(1 + s²)))/(2(1 + s²)). -/
-def colRule (s x : Rat) : Bracket := scale (2 * (1 + s * s))⁻¹ (sub (ofRat 1) (exp (-(x * x + (x * s) * (x * s)))))
+def colRule (s x : Rat) : Bracket Rat := scale (2 * (1 + s * s))⁻¹ (sub (ofRat (1 : Rat)) (exp (-(x * x + (x * s) * (x * s)))))
 
-theorem col_rule_sub (k : Rat) (E F : Bracket) :
-    sub (scale k (sub (ofRat 1) F)) (scale k (sub (ofRat 1) E)) ≈ scale k (sub E F) := by
+theorem col_rule_sub (k : Rat) (E F : Bracket Rat) :
+    sub (scale k (sub (ofRat (1 : Rat)) F)) (scale k (sub (ofRat (1 : Rat)) E)) ≈ scale k (sub E F) := by
   rcases (Rat.le_total : (0 : Rat) ≤ k ∨ k ≤ 0) with hk | hk
   · exact yield_equal_by_shared_point_at_every_step _ _ fun n =>
       ⟨k * (1 - F.lo n) - k * (1 - E.lo n),
@@ -186,12 +186,12 @@ theorem col_rule_sub (k : Rat) (E F : Bracket) :
         rw [show k * (1 - F.lo n) - k * (1 - E.lo n) = k * (E.lo n - F.lo n) by grind]
         exact scale_holds k (sub_holds (holds_lo E n) (holds_lo F n))⟩
 
-theorem scale_mul_ofRat (c x : Rat) (E : Bracket) : scale c (mul (ofRat x) E) ≈ scale (c * x) E :=
+theorem scale_mul_ofRat (c x : Rat) (E : Bracket Rat) : scale c (mul (ofRat x) E) ≈ scale (c * x) E :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨c * (x * E.lo n), scale_holds c (mul_holds (ofRat_holds x n) (holds_lo E n)), by
       rw [show c * (x * E.lo n) = c * x * E.lo n by grind]; exact scale_holds _ (holds_lo E n)⟩
 
-theorem scale_mul_ofRat_right (c x : Rat) (E : Bracket) : scale c (mul E (ofRat x)) ≈ scale (c * x) E :=
+theorem scale_mul_ofRat_right (c x : Rat) (E : Bracket Rat) : scale c (mul E (ofRat x)) ≈ scale (c * x) E :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨c * (E.lo n * x), scale_holds c (mul_holds (holds_lo E n) (ofRat_holds x n)), by
       rw [show c * (E.lo n * x) = c * x * E.lo n by grind]; exact scale_holds _ (holds_lo E n)⟩
@@ -232,11 +232,11 @@ theorem col_area_equal_rule (R : Rat) (hR : 0 ≤ R) (s : Rat) :
   refine equal_trans (yield_area_equal_by_antiderivative_of_rising_falling (colSide R hR s)
     (fun x _ => colRule s x) (fun x y hx _ hxy => (col_strip s hx.1 hxy).1) (fun x y hx _ hxy => (col_strip s hx.1 hxy).2)) ?_
   apply sub_zero_right
-  show scale _ (sub (ofRat 1) (exp (-(0 * 0 + (0 * s) * (0 * s))))) ≈ ofRat 0
+  show scale _ (sub (ofRat (1 : Rat)) (exp (-(0 * 0 + (0 * s) * (0 * s))))) ≈ ofRat (0 : Rat)
   rw [show -(0 * 0 + (0 * s) * (0 * s)) = (0 : Rat) by grind]
   have hk0 : 0 ≤ (2 * (1 + s * s))⁻¹ := by
     have := inv_pos_rat (show (0 : Rat) < 2 * (1 + s * s) by have := col_c_pos s; grind); grind
-  have z : sub (ofRat 1) (exp 0) ≈ ofRat 0 := equal_trans (add_congr (equal_refl _) (neg_congr exp_zero_equal_one))
+  have z : sub (ofRat (1 : Rat)) (exp 0) ≈ ofRat (0 : Rat) := equal_trans (add_congr (equal_refl _) (neg_congr exp_zero_equal_one))
     (yield_equal_by_shared_point_at_every_step _ _ fun n => ⟨1 + -1, add_holds (ofRat_holds 1 n)
       (neg_holds (ofRat_holds 1 n)), by rw [show (1 : Rat) + -1 = 0 by decide +kernel]; exact ofRat_holds 0 n⟩)
   refine equal_trans (scale_congr_of_nonneg hk0 z) ?_
@@ -276,7 +276,7 @@ theorem hiAt_anti (F : Heights a b) {m m' : Nat} (h : m ≤ m') (x : Rat) : hiAt
   · rw [hiAt_of hx, hiAt_of hx]; exact hi_anti _ h
   · unfold hiAt; simp [hx]
 
-theorem hiAt_nonneg (F : Heights a b) (hF : ∀ t ht, ofRat 0 ≤ F t ht) (m : Nat) (x : Rat) : 0 ≤ hiAt F m x := by
+theorem hiAt_nonneg (F : Heights a b) (hF : ∀ t ht, ofRat (0 : Rat) ≤ F t ht) (m : Nat) (x : Rat) : 0 ≤ hiAt F m x := by
   by_cases hx : a ≤ x ∧ x ≤ b
   · rw [hiAt_of hx]; exact hF x hx m
   · unfold hiAt; simp [hx]
@@ -338,7 +338,7 @@ def wedgeCeiling (m : Nat) (x0 x1 s0 _s1 : Rat) : Rat := (colSide R hR s0).ceili
 /-- **The columns as one curve in s**: s ↦ (area of column s), falling as s grows. -/
 def wedgeColumns : RisingFalling 0 1 where
   le := by decide
-  rising _ _ := ofRat 1
+  rising _ _ := ofRat (1 : Rat)
   falling s _ := (colSide R hR s).toBoxHeights.area
   rising_nonneg _ _ := fun _ => by show (0 : Rat) ≤ 1; decide
   falling_nonneg s _ := zero_le_area_of_nonneg _ fun t ht =>
@@ -346,7 +346,7 @@ def wedgeColumns : RisingFalling 0 1 where
   rises _ _ _ _ _ := le_refl _
   falls s _ hs _ hss := yield_area_monotone_in_curve_of_box_heights _ _ fun t ht => col_height_anti ht.1 hs.1 hss
 
-theorem one_mul_equal (X : Bracket) : mul (ofRat 1) X ≈ X := equal_trans (mul_comm _ _) (mul_one X)
+theorem one_mul_equal (X : Bracket Rat) : mul (ofRat (1 : Rat)) X ≈ X := equal_trans (mul_comm _ _) (mul_one X)
 
 /-- The rows' side: A(t)·e^(−t²) on [0, R] sits between the cell sums of its row. -/
 theorem wedge_rows (ns m : Nat) {x0 x1 : Rat} (h0 : 0 ≤ x0) (h01 : x0 ≤ x1) (h1R : x1 ≤ R) :
@@ -377,7 +377,7 @@ theorem wedge_cols (nx m : Nat) {s0 s1 : Rat} (h0 : 0 ≤ s0) (h01 : s0 ≤ s1) 
       (fun x y a1 a2 a3 => (colSide R hR s0).ceiling_ok m x y a1 a2 a3) nx
 
 theorem col_floor_sum_le (s : Rat) (m n : Nat) : gridSum 0 R ((colSide R hR s).floor m) n ≤ R * 2 * (R - 0) := by
-  have hf : exp (-(0 * 0 + (0 * s) * (0 * s))) ≤ ofRat 2 := by
+  have hf : exp (-(0 * 0 + (0 * s) * (0 * s))) ≤ ofRat (2 : Rat) := by
     have := (exp_neg_between_zero_and_two_over 0 Rat.le_refl).2
     rw [show (2 : Rat) * (1 + 0)⁻¹ = 2 by decide +kernel] at this
     rwa [show -(0 * 0 + (0 * s) * (0 * s)) = (-0 : Rat) by grind]
@@ -471,7 +471,7 @@ theorem angleArea_rise {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) :
     show (v - u) * angleRate u = angleRate u * (v - u) by grind]
   exact ⟨le_of_equal_le c1 piece lo, le_of_equal_le piece c2 hi⟩
 
-theorem angleArea_zero : angleArea 0 Rat.le_refl ≈ ofRat 0 := by
+theorem angleArea_zero : angleArea 0 Rat.le_refl ≈ ofRat (0 : Rat) := by
   have lo := yield_area_monotone_in_curve_of_fraction_curves (Rat.le_refl : (0 : Rat) ≤ 0) Rat.le_refl (by decide)
     (Moves.Limits.ChainRule.slope_const 0 0 0) (angleRate_slope (a := 0) (b := 0) Rat.le_refl) (fun x _ _ => angleRate_nonneg x)
   have hi := yield_area_monotone_in_curve_of_fraction_curves (Rat.le_refl : (0 : Rat) ≤ 0) (by decide) Rat.le_refl
@@ -484,7 +484,7 @@ theorem angleArea_zero : angleArea 0 Rat.le_refl ≈ ofRat 0 := by
   exact ⟨le_trans hi c2.1, le_trans c1.2 lo⟩
 
 /-- **A box under the angle heights**: a constant C ≥ 0 times 1/(1 + s²) on [0, 1]. -/
-def angleBox (C : Bracket) (hC : ofRat 0 ≤ C) : RisingFalling 0 1 where
+def angleBox (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) : RisingFalling 0 1 where
   le := by decide
   rising _ _ := C
   falling s _ := ofRat (angleRate s)
@@ -494,7 +494,7 @@ def angleBox (C : Bracket) (hC : ofRat 0 ≤ C) : RisingFalling 0 1 where
   falls _ _ hx _ hxy := fun _ => angleRate_anti hx.1 hxy
 
 /-- Its area is C times the angle area to 1. -/
-theorem angle_box_area (C : Bracket) (hC : ofRat 0 ≤ C) :
+theorem angle_box_area (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) :
     (angleBox C hC).toBoxHeights.area ≈ mul C (angleArea 1 (by decide)) := by
   have mulr : ∀ c r : Rat, scale c (mul C (ofRat r)) ≈ mul C (ofRat (c * r)) := fun c r =>
     yield_equal_by_shared_point_at_every_step _ _ fun n =>
@@ -516,11 +516,11 @@ theorem angle_box_area (C : Bracket) (hC : ofRat 0 ≤ C) :
 
 /-! ## Step 4: A(R)² between (1 − e^(−R²))·π/4 and π/4 -/
 
-theorem exp_neg_le_one {x : Rat} (hx : 0 ≤ x) : exp (-x) ≤ ofRat 1 := by
+theorem exp_neg_le_one {x : Rat} (hx : 0 ≤ x) : exp (-x) ≤ ofRat (1 : Rat) := by
   refine le_trans (exp_neg_antitone Rat.le_refl hx) ?_
   rw [show (-0 : Rat) = 0 by decide +kernel]; exact exp_zero_equal_one.1
 
-theorem one_sub_le_one {E : Bracket} (h : ofRat 0 ≤ E) : sub (ofRat 1) E ≤ ofRat 1 := by
+theorem one_sub_le_one {E : Bracket Rat} (h : ofRat (0 : Rat) ≤ E) : sub (ofRat (1 : Rat)) E ≤ ofRat (1 : Rat) := by
   intro n; have := h n; simp only [sub, add, neg, ofRat] at this ⊢; grind
 
 theorem col_factor (s : Rat) : (2 * (1 + s * s))⁻¹ = 1 / 2 * angleRate s := by
@@ -535,17 +535,17 @@ section Bounds
 variable (R : Rat) (hR : 0 ≤ R)
 
 /-- The lower constant: (1 − e^(−R²))/2. -/
-def lowConst : Bracket := scale (1 / 2) (sub (ofRat 1) (exp (-(R * R))))
+def lowConst : Bracket Rat := scale (1 / 2) (sub (ofRat (1 : Rat)) (exp (-(R * R))))
 
-theorem lowConst_nonneg : ofRat 0 ≤ lowConst R :=
+theorem lowConst_nonneg : ofRat (0 : Rat) ≤ lowConst R :=
   zero_le_scale (by decide +kernel) (zero_le_sub_of_le (exp_neg_le_one (Moves.Missing.sq_nonneg R)))
 
-theorem half_nonneg' : ofRat 0 ≤ ofRat (1 / 2) := fun _ => by show (0 : Rat) ≤ 1 / 2; decide +kernel
+theorem half_nonneg' : ofRat (0 : Rat) ≤ ofRat (1 / 2 : Rat) := fun _ => by show (0 : Rat) ≤ 1 / 2; decide +kernel
 
 /-- Each column is at most half the angle height. -/
 theorem wedge_col_le (s : Rat) (hs : 0 ≤ s ∧ s ≤ 1) :
-    (wedgeColumns R hR).toBoxHeights.height s hs ≤ (angleBox (ofRat (1 / 2)) half_nonneg').toBoxHeights.height s hs := by
-  show mul (ofRat 1) (colSide R hR s).toBoxHeights.area ≤ mul (ofRat (1 / 2)) (ofRat (angleRate s))
+    (wedgeColumns R hR).toBoxHeights.height s hs ≤ (angleBox (ofRat (1 / 2 : Rat)) half_nonneg').toBoxHeights.height s hs := by
+  show mul (ofRat (1 : Rat)) (colSide R hR s).toBoxHeights.area ≤ mul (ofRat (1 / 2 : Rat)) (ofRat (angleRate s))
   have hk0 : 0 ≤ (2 * (1 + s * s))⁻¹ := by
     have := inv_pos_rat (show (0 : Rat) < 2 * (1 + s * s) by have := col_c_pos s; grind); grind
   refine le_trans (one_mul_equal _).1 (le_trans (col_area_equal_rule R hR s).1 ?_)
@@ -556,10 +556,10 @@ theorem wedge_col_le (s : Rat) (hs : 0 ≤ s ∧ s ≤ 1) :
 /-- Each column is at least (1 − e^(−R²))/2 times the angle height. -/
 theorem wedge_col_ge (s : Rat) (hs : 0 ≤ s ∧ s ≤ 1) :
     (angleBox (lowConst R) (lowConst_nonneg R)).toBoxHeights.height s hs ≤ (wedgeColumns R hR).toBoxHeights.height s hs := by
-  show mul (lowConst R) (ofRat (angleRate s)) ≤ mul (ofRat 1) (colSide R hR s).toBoxHeights.area
+  show mul (lowConst R) (ofRat (angleRate s)) ≤ mul (ofRat (1 : Rat)) (colSide R hR s).toBoxHeights.area
   have hk0 : 0 ≤ (2 * (1 + s * s))⁻¹ := by
     have := inv_pos_rat (show (0 : Rat) < 2 * (1 + s * s) by have := col_c_pos s; grind); grind
-  have e : mul (lowConst R) (ofRat (angleRate s)) ≈ scale (2 * (1 + s * s))⁻¹ (sub (ofRat 1) (exp (-(R * R)))) :=
+  have e : mul (lowConst R) (ofRat (angleRate s)) ≈ scale (2 * (1 + s * s))⁻¹ (sub (ofRat (1 : Rat)) (exp (-(R * R)))) :=
     yield_equal_by_shared_point_at_every_step _ _ fun n =>
       ⟨1 / 2 * (1 - (exp (-(R * R))).lo n) * angleRate s,
         mul_holds (scale_holds _ (sub_holds (ofRat_holds 1 n) (holds_lo _ n))) (ofRat_holds _ n), by
@@ -571,14 +571,14 @@ theorem wedge_col_ge (s : Rat) (hs : 0 ≤ s ∧ s ≤ 1) :
   exact le_trans e.1 (le_trans (scale_le_scale_of_nonneg hk0 (sub_le_sub_left Es))
     (le_trans (col_area_equal_rule R hR s).2 (one_mul_equal _).2))
 
-theorem scale_two_half (X : Bracket) : scale 2 (scale (1 / 2) X) ≈ X :=
+theorem scale_two_half (X : Bracket Rat) : scale 2 (scale (1 / 2) X) ≈ X :=
   equal_trans (GammaStep.scale_scale _ _ _) (by rw [show (2 : Rat) * (1 / 2) = 1 by decide +kernel]; exact scale_one_equal X)
 
 /-- **Step 4 of Γ(1/2)² = π**: the square of the bell area to R sits between (1 − e^(−R²))·π/4 and π/4. Rows of
     the wedge 0 ≤ y ≤ x ≤ R give A(R)²/2; columns along each slope s give (1 − e^(−R²(1 + s²)))/(2(1 + s²)), which
     sits between (1 − e^(−R²))/2 and 1/2 times the angle height 1/(1 + s²), whose area to 1 is π/4. -/
 theorem bell_area_square_between :
-    scale (1 / 4) (mul (sub (ofRat 1) (exp (-(R * R)))) pi) ≤ mul (bellArea R hR) (bellArea R hR) ∧
+    scale (1 / 4) (mul (sub (ofRat (1 : Rat)) (exp (-(R * R)))) pi) ≤ mul (bellArea R hR) (bellArea R hR) ∧
       mul (bellArea R hR) (bellArea R hR) ≤ scale (1 / 4) pi := by
   have fub := equal_trans (equal_symm (area_under_bell_area_times_bell_equal_half_square R hR)) (wedge_rows_equal_columns R hR)
   have up := yield_area_monotone_in_curve_of_box_heights _ _ (wedge_col_le R hR)
@@ -588,8 +588,8 @@ theorem bell_area_square_between :
   constructor
   · have l1 := scale_le_scale_of_nonneg h2 (le_trans (angle_box_area _ _).2 (le_trans dn fub.2))
     refine le_trans ?_ (le_trans l1 (scale_two_half _).1)
-    show scale (1 / 4) (mul (sub (ofRat 1) (exp (-(R * R)))) pi) ≤
-      scale 2 (mul (scale (1 / 2) (sub (ofRat 1) (exp (-(R * R))))) (angleArea 1 _))
+    show scale (1 / 4) (mul (sub (ofRat (1 : Rat)) (exp (-(R * R)))) pi) ≤
+      scale 2 (mul (scale (1 / 2) (sub (ofRat (1 : Rat)) (exp (-(R * R))))) (angleArea 1 _))
     refine le_trans (mul_scale_left _ _ _).2 (le_trans (mul_congr (equal_symm q) (equal_refl _)).1 ?_)
     exact le_trans (scale_two_half _).2 (scale_le_scale_of_nonneg h2 (mul_scale_left _ _ _).2)
   · refine le_trans (scale_two_half _).2 (le_trans (scale_le_scale_of_nonneg h2 (le_trans fub.1 (le_trans up

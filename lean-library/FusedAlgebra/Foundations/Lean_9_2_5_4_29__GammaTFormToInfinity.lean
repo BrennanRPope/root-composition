@@ -61,7 +61,7 @@ theorem one_pow_rat : ∀ n : Nat, (1 : Rat) ^ n = 1
   | n + 1 => by rw [Rat.pow_succ, one_pow_rat n]; grind
 
 theorem gamma_height_between_zero_and_one (n Q : Nat) {X u : Rat} (hX : 0 ≤ X) (hu : 0 ≤ u ∧ u ≤ X) (h1 : u ≤ 1) :
-    ofRat 0 ≤ (fracCurve n Q X hX).value u hu ∧ (fracCurve n Q X hX).value u hu ≤ ofRat 1 := by
+    ofRat (0 : Rat) ≤ (fracCurve n Q X hX).value u hu ∧ (fracCurve n Q X hX).value u hu ≤ ofRat (1 : Rat) := by
   have hv := fracCurve_value n Q X hX u hu
   have pn := pow_between hu.1 h1 n
   have pq := (pow_between hu.1 hu.2 (Q + 1)).1
@@ -70,7 +70,7 @@ theorem gamma_height_between_zero_and_one (n Q : Nat) {X u : Rat} (hX : 0 ≤ X)
   · refine le_of_equal_le (equal_refl _) (equal_symm hv) ?_
     exact le_trans (zero_le_scale_zero pn.1) (scale_le_scale_of_nonneg pn.1 (exp_neg_between_zero_and_two_over _ pq).1)
   · refine le_of_equal_le (equal_symm hv) (equal_refl _) ?_
-    have e1 : exp (-(u ^ (Q + 1))) ≤ ofRat 1 := by
+    have e1 : exp (-(u ^ (Q + 1))) ≤ ofRat (1 : Rat) := by
       have := exp_neg_antitone Rat.le_refl pq
       rw [show -(0 : Rat) = 0 by grind] at this
       exact le_trans this exp_zero_equal_one.1
@@ -82,7 +82,7 @@ theorem gamma_height_between_zero_and_one (n Q : Nat) {X u : Rat} (hX : 0 ≤ X)
     t-ruler that is the area of t^(s−1)·e^(−t) on [0, α^q], at most q·α, though t^(s−1) has no top there. -/
 theorem yield_gamma_height_area_near_zero_at_most_width (n Q : Nat) {X α : Rat} (hX : 0 ≤ X) (h0 : 0 ≤ α)
     (h1 : α ≤ 1) (hαX : α ≤ X) :
-    ofRat 0 ≤ ((fracCurve n Q X hX).restrict 0 α Rat.le_refl hαX).area h0 ∧
+    ofRat (0 : Rat) ≤ ((fracCurve n Q X hX).restrict 0 α Rat.le_refl hαX).area h0 ∧
       ((fracCurve n Q X hX).restrict 0 α Rat.le_refl hαX).area h0 ≤ ofRat α := by
   have h := yield_number_curve_area_between_lower_and_upper_box_sums_with_one_box
     ((fracCurve n Q X hX).restrict 0 α Rat.le_refl hαX) h0 (m := 0) (M := 1)
@@ -108,7 +108,7 @@ theorem innerEnd_le (j : Nat) : innerEnd j ≤ 1 + (j : Rat) := by
   have := innerEnd_le_one j; have := Rat.natCast_nonneg (a := j); grind
 
 /-- Γ's t-form area on [(1 + j)^(−q), (1 + j)^q]. -/
-def tOutArea (n Q j : Nat) : Bracket := tArea n Q (innerEnd_pos j) (innerEnd_le j)
+def tOutArea (n Q j : Nat) : Bracket Rat := tArea n Q (innerEnd_pos j) (innerEnd_le j)
 
 /-- The bound that both ends leave out: q·(1 + 2·D)/(1 + j). -/
 def tFormBound (n Q : Nat) : Rat := ((Q : Rat) + 1) * (1 + 2 * gammaConst n)
@@ -117,7 +117,7 @@ theorem tFormBound_nonneg (n Q : Nat) : 0 ≤ tFormBound n Q := by
   have := gammaConst_nonneg n; have : (0 : Rat) ≤ (Q : Rat) := Rat.natCast_nonneg
   unfold tFormBound; exact Rat.mul_nonneg (by grind) (by grind)
 
-theorem scale_le_add_ofRat {c d : Rat} {x y : Bracket} (hc : 0 ≤ c) (h : x ≤ add y (ofRat d)) :
+theorem scale_le_add_ofRat {c d : Rat} {x y : Bracket Rat} (hc : 0 ≤ c) (h : x ≤ add y (ofRat d)) :
     scale c x ≤ add (scale c y) (ofRat (c * d)) := by
   intro k
   have hk := h k

@@ -60,7 +60,7 @@ theorem gap_nonneg (hab : a ≤ b) (k : Nat) : 0 ≤ c.gap k := by
 
 /-- **The value of a number curve at t.** Layman's: the number the curves close in on at t.
     Formal: the number with cuts approx k t ∓ gap k (`ofConsistentCuts`). -/
-def value (t : Rat) (ht : a ≤ t ∧ t ≤ b) : Bracket :=
+def value (t : Rat) (ht : a ≤ t ∧ t ≤ b) : Bracket Rat :=
   ofConsistentCuts (fun k => c.approx k t - c.gap k) (fun k => c.approx k t + c.gap k)
     (fun k j => by
       have h1 := c.close k (max k j) (Nat.le_max_left k j) t ht.1 ht.2
@@ -129,7 +129,7 @@ theorem area_cut (hab : a ≤ b) {k m : Nat} (h : k ≤ m) :
 /-- **The area under a number curve from a to b.** Layman's: the number the areas under the fraction curves close in
     on. Formal: the number with cuts areaLo k and areaHi k (`ofConsistentCuts`); the cuts close because the error bar
     and the gap both halve. -/
-def area (hab : a ≤ b) : Bracket :=
+def area (hab : a ≤ b) : Bracket Rat :=
   ofConsistentCuts c.areaLo c.areaHi
     (fun k j => by
       have h1 := c.area_cut hab (Nat.le_max_left k j)
@@ -177,7 +177,7 @@ theorem yield_area_equal_by_antiderivative {a b : Rat} (c : NumberCurve a b) (ha
     (hF : ∀ k, ∃ M, 0 ≤ M ∧ ∀ x y, a ≤ x → x ≤ y → y ≤ b →
       F k y - F k x - c.approx k x * (y - x) ≤ M * (y - x) * (y - x) ∧
         -(M * (y - x) * (y - x)) ≤ F k y - F k x - c.approx k x * (y - x))
-    (Y : Bracket) (hY : ∀ n, ∃ N0, ∀ k, N0 ≤ k → Y.Holds n (F k b - F k a)) :
+    (Y : Bracket Rat) (hY : ∀ n, ∃ N0, ∀ k, N0 ≤ k → Y.Holds n (F k b - F k a)) :
     c.area hab ≈ Y := by
   apply yield_equal_by_close_points_at_every_step
   intro n ε hε
@@ -399,7 +399,7 @@ theorem expNegAntiderivative_close (X : Rat) (hX : 0 ≤ X) : ∀ k, ∃ M, 0 �
 
 /-- The ends: F k X − F k 0 = 1 − (sum at −X), which lands in 1 − e^(−X)'s step-n cut once k is large. -/
 theorem expNegAntiderivative_ends_hold (X : Rat) : ∀ n, ∃ N0, ∀ k, N0 ≤ k →
-    (sub (ofRat 1) (exp (-X))).Holds n (expNegAntiderivative X k X - expNegAntiderivative X k 0) := by
+    (sub (ofRat (1 : Rat)) (exp (-X))).Holds n (expNegAntiderivative X k X - expNegAntiderivative X k 0) := by
   intro n
   obtain ⟨N0, hN0⟩ := expSum_holds_in_exp (-X) n
   refine ⟨N0, fun k hk => ?_⟩
@@ -412,7 +412,7 @@ theorem expNegAntiderivative_ends_hold (X : Rat) : ∀ n, ∃ N0, ∀ k, N0 ≤ 
 /-- **∫₀^X e^(−t) dt = 1 − e^(−X)** for every fraction X ≥ 0, by **yield area of number curve equal by
     antiderivatives**. -/
 theorem area_under_exp_neg_from_zero (X : Rat) (hX : 0 ≤ X) :
-    (expNegCurve X hX).area hX ≈ sub (ofRat 1) (exp (-X)) :=
+    (expNegCurve X hX).area hX ≈ sub (ofRat (1 : Rat)) (exp (-X)) :=
   yield_area_equal_by_antiderivative (expNegCurve X hX) hX (expNegAntiderivative X)
     (expNegAntiderivative_close X hX) _ (expNegAntiderivative_ends_hold X)
 

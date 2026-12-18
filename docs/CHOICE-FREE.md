@@ -154,6 +154,16 @@ their checked versions are in the library.
   0.1.2, Bernoulli's inequality, the collision count) were rewritten without `grind`, `omega` or `simp`. The fraction
   helpers it kept for itself moved to the shared facts (`OrderedFieldFacts`). The kernel's exact values (s 10, u 10)
   stay computed at `Rat`. 43 names came off the list.
+- **Dec 18, 2026: brackets in any ordered field.** A number's brackets (page 9.2.5.4) now hold over any ordered type
+  with a subtraction and a zero, so the order of numbers, equality, and e as a number (in any Archimedean ordered
+  field: every element has a whole number above it, a provisional class name, Brennan's call) are proved once for
+  every field. The number pages still use brackets of fractions (`Bracket Rat`). 30 names came off the list. One
+  thing the move showed: core Lean's fraction subtraction and zero (`Rat.instSub`, `Rat.instOfNat`) carry proofs
+  that reach choice, so a definition whose type names brackets of fractions now counts as reaching it; before, the
+  fraction arithmetic sat inside the bracket's own field types, which the check does not follow (it reads each
+  declaration's type and value, not the field types of a structure it names). Equality, the heights on an interval
+  or a rectangle, Watson's setting and the whole number above Γ's argument were made generic or reworded so none
+  went on the list; the gap in the check is worth closing when fractions move to our own (page 9.2.5.7).
 - **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
   facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
 

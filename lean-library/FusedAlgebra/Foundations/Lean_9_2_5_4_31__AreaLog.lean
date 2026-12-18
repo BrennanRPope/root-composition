@@ -360,7 +360,7 @@ theorem inv_slope_nonneg {a : Rat} (ha : 0 < a) : 0 ≤ a⁻¹ * a⁻¹ :=
 
 /-- **The area under 1/x from a to b.** Plain words: the area under the curve y = 1/x between a and b, for
     0 < a ≤ b. Formal: `areaUnder (fun x => x⁻¹) a b` with slope bound 1/a² (page 9.2.5.4.14). -/
-def areaUnderReciprocal (a b : Rat) (ha : 0 < a) (hab : a ≤ b) : Bracket :=
+def areaUnderReciprocal (a b : Rat) (ha : 0 < a) (hab : a ≤ b) : Bracket Rat :=
   areaUnder (fun x => x⁻¹) a b (a⁻¹ * a⁻¹) hab (inv_slope_nonneg ha) (slope_inv ha)
 
 theorem sqTop_facts {a b : Rat} (ha : 0 < a) (hb : 0 < b) :
@@ -473,7 +473,7 @@ theorem log_rise_scale {a b c : Rat} (ha : 0 < a) (hab : a ≤ b) (hc : 0 < c) :
 /-! ## From brackets to points -/
 
 /-- Two equal numbers: any point of one is within both step-n widths of any point of the other. -/
-theorem points_close_of_equal {x y : Bracket} (h : x ≈ y) {n : Nat} {p q : Rat} (hp : x.Holds n p)
+theorem points_close_of_equal {x y : Bracket Rat} (h : x ≈ y) {n : Nat} {p q : Rat} (hp : x.Holds n p)
     (hq : y.Holds n q) :
     p - q ≤ (x.hi n - x.lo n) + (y.hi n - y.lo n) ∧ q - p ≤ (x.hi n - x.lo n) + (y.hi n - y.lo n) := by
   have h1 := h.1 n
@@ -482,11 +482,11 @@ theorem points_close_of_equal {x y : Bracket} (h : x ≈ y) {n : Nat} {p q : Rat
   obtain ⟨b1, b2⟩ := hq
   constructor <;> grind
 
-theorem sub_width (x y : Bracket) (n : Nat) :
+theorem sub_width (x y : Bracket Rat) (n : Nat) :
     (sub x y).hi n - (sub x y).lo n = (x.hi n - x.lo n) + (y.hi n - y.lo n) := by
   show x.hi n + -y.lo n - (x.lo n + -y.hi n) = _; grind
 
-theorem width_eventually (x : Bracket) {ε : Rat} (hε : 0 < ε) : ∃ N, ∀ m, N ≤ m → x.hi m - x.lo m ≤ ε := by
+theorem width_eventually (x : Bracket Rat) {ε : Rat} (hε : 0 < ε) : ∃ N, ∀ m, N ≤ m → x.hi m - x.lo m ≤ ε := by
   obtain ⟨N, hN⟩ := x.narrows ε hε
   exact ⟨N, fun m hm => Rat.le_trans (x.gap_anti hm) hN⟩
 
@@ -516,7 +516,7 @@ theorem yield_log_of_product_equal_sum_of_logs {x y : Rat} (hx : 0 < x) (hy : 0 
   have E1 := log_rise_scale hq hqy hx
   have E2 := log_rise_scale hq hq1 hx
   simp only [Rat.mul_one] at E2
-  have F0 : log 1 (by decide) ≈ ofRat 0 := BracketComputableReals.BracketComputableReal.exact log_one_equal_zero
+  have F0 : log 1 (by decide) ≈ ofRat (0 : Rat) := BracketComputableReals.BracketComputableReal.exact log_one_equal_zero
   apply yield_equal_by_close_points_at_every_step
   intro n ε hε
   have hδ : (0 : Rat) < ε / 12 := by grind
@@ -533,7 +533,7 @@ theorem yield_log_of_product_equal_sum_of_logs {x y : Rat} (hx : 0 < x) (hy : 0 
   have c2 := points_close_of_equal E2 (sub_holds (holds_lo _ N) (holds_lo _ N)) (sub_holds (holds_lo _ N) (holds_lo _ N))
   have c3 := points_close_of_equal F0 (holds_lo _ N) (ofRat_holds 0 N)
   rw [sub_width, sub_width] at c1 c2
-  have z0 : (ofRat 0).hi N - (ofRat 0).lo N = 0 := by show (0 : Rat) - 0 = 0; grind
+  have z0 : (ofRat (0 : Rat)).hi N - (ofRat (0 : Rat)).lo N = 0 := by show (0 : Rat) - 0 = 0; grind
   rw [z0] at c3
   refine ⟨_, _, holds_lo_later _ (show n ≤ N by omega),
     add_holds (holds_lo_later _ (show n ≤ N by omega)) (holds_lo_later _ (show n ≤ N by omega)), ?_, ?_⟩ <;> grind

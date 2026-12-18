@@ -26,8 +26,8 @@ namespace Moves.Limits.BoxAreas
 
 open Moves.Limits Moves.Limits.Bracket Moves.Limits.Integral Moves.Limits.SeriesProduct Moves.Limits.ToInfinity
 open Moves.Limits.NumberCurves Moves.Limits.NumberCurveRules Moves.Limits.NegativePowers CircleOp.E Moves
-/-- **Heights on [a, b]**: a number at each point of [a, b]. -/
-abbrev Heights (a b : Rat) := (t : Rat) → a ≤ t ∧ t ≤ b → Bracket
+/-- **Heights on [a, b]**: a number at each point of [a, b] (over any ordered type with a subtraction and a zero). -/
+abbrev Heights {α : Type} [Sub α] [Zero α] [LE α] [LT α] (a b : α) := (t : α) → a ≤ t ∧ t ≤ b → Bracket α
 
 variable {a b : Rat}
 
@@ -41,7 +41,7 @@ def IsCeilingOn (H : Heights a b) (x y h : Rat) : Prop :=
   ∀ t (ht : a ≤ t ∧ t ≤ b), x ≤ t → t ≤ y → H t ht ≤ ofRat h
 
 /-- A fraction under a number and another over it: the first is at most the second. -/
-theorem le_of_ofRat_between {x : Bracket} {p q : Rat} (hp : ofRat p ≤ x) (hq : x ≤ ofRat q) : p ≤ q := by
+theorem le_of_ofRat_between {x : Bracket Rat} {p q : Rat} (hp : ofRat p ≤ x) (hq : x ≤ ofRat q) : p ≤ q := by
   by_cases h : p ≤ q
   · exact h
   · exfalso
@@ -304,7 +304,7 @@ theorem grid_floor_le_grid_ceiling (n m n' m' : Nat) : gridSum a b (B.floor m) n
 
 /-- **The area under box heights.** Layman's: the number that the floor sums and the ceiling sums close in on.
     Formal: `ofConsistentCuts` over every pair (grid, precision), walked along the diagonals. -/
-def area : Bracket :=
+def area : Bracket Rat :=
   ofConsistentCuts B.cutLo B.cutHi (fun k j => B.grid_floor_le_grid_ceiling _ _ _ _)
     (fun ε hε => by
       obtain ⟨N, hN⟩ := B.closes ε hε
@@ -329,7 +329,7 @@ theorem area_le_ceiling_sum {U : List (Rat × Rat × Rat × Rat)} (hU : Pieces a
     Formal: if ofRat (floor sum on grid n at precision m) ≤ Y ≤ ofRat (ceiling sum) for every n and m, then
     B.area ≈ Y. Nothing more is needed: the area's cuts are those sums. Familiar name: the squeeze (sandwich) rule for
     the Darboux integral. Mathlib: `le_antisymm` with `intervalIntegral` bounds. -/
-theorem yield_equal_area_of_box_heights_by_squeeze (Y : Bracket)
+theorem yield_equal_area_of_box_heights_by_squeeze (Y : Bracket Rat)
     (h : ∀ n m, ofRat (gridSum a b (B.floor m) n) ≤ Y ∧ Y ≤ ofRat (gridSum a b (B.ceiling m) n)) : B.area ≈ Y :=
   ⟨fun n => runMax_le B.cutLo n (fun _ _ => (h _ _).1 n), fun n => le_runMin B.cutHi n (fun _ _ => (h _ _).2 n)⟩
 
@@ -351,11 +351,11 @@ end BoxHeights
 
 /-! ## Rising times falling -/
 
-theorem lo_le_hi_of_le {x y : Bracket} (h : x ≤ y) (m n : Nat) : x.lo m ≤ y.hi n :=
+theorem lo_le_hi_of_le {x y : Bracket Rat} (h : x ≤ y) (m n : Nat) : x.lo m ≤ y.hi n :=
   Rat.le_trans (x.lo_mono (Nat.le_max_left m n)) (Rat.le_trans (h (max m n)) (y.hi_anti (Nat.le_max_right m n)))
 
 /-- **Products keep order** for numbers at least 0: x ≤ x' and y ≤ y' give x·y ≤ x'·y'. Mathlib: `mul_le_mul`. -/
-theorem bracket_mul_le_mul_of_nonneg {x x' y y' : Bracket} (hx0 : ofRat 0 ≤ x) (hy0 : ofRat 0 ≤ y) (hx : x ≤ x') (hy : y ≤ y') :
+theorem bracket_mul_le_mul_of_nonneg {x x' y y' : Bracket Rat} (hx0 : ofRat (0 : Rat) ≤ x) (hy0 : ofRat (0 : Rat) ≤ y) (hx : x ≤ x') (hy : y ≤ y') :
     mul x y ≤ mul x' y' := by
   apply le_of_points_with_slack
   intro n ε hε
@@ -457,8 +457,8 @@ structure RisingFalling (a b : Rat) where
   le : a ≤ b
   rising : Heights a b
   falling : Heights a b
-  rising_nonneg : ∀ t ht, ofRat 0 ≤ rising t ht
-  falling_nonneg : ∀ t ht, ofRat 0 ≤ falling t ht
+  rising_nonneg : ∀ t ht, ofRat (0 : Rat) ≤ rising t ht
+  falling_nonneg : ∀ t ht, ofRat (0 : Rat) ≤ falling t ht
   rises : ∀ x y hx hy, x ≤ y → rising x hx ≤ rising y hy
   falls : ∀ x y hx hy, x ≤ y → falling y hy ≤ falling x hx
   /-- **The corner height** (a field; Brennan's move review, Dec 14, 2026: "Make it a field"; it replaces the move
@@ -480,12 +480,12 @@ def floor (m : Nat) (x y : Rat) : Rat := max (loAt R.rising m x) 0 * max (loAt R
 
 def ceiling (m : Nat) (x y : Rat) : Rat := hiAt R.rising m y * hiAt R.falling m x
 
-theorem ofRat_max_lo_le (x : Bracket) (hx : ofRat 0 ≤ x) (m : Nat) : ofRat (max (x.lo m) 0) ≤ x := fun n => by
+theorem ofRat_max_lo_le (x : Bracket Rat) (hx : ofRat (0 : Rat) ≤ x) (m : Nat) : ofRat (max (x.lo m) 0) ≤ x := fun n => by
   have a1 : (0 : Rat) ≤ x.hi n := hx n
   have a2 := x.lo_le_hi_any m n
   show max (x.lo m) 0 ≤ x.hi n; grind
 
-theorem le_ofRat_hi (x : Bracket) (m : Nat) : x ≤ ofRat (x.hi m) := fun n => x.lo_le_hi_any n m
+theorem le_ofRat_hi (x : Bracket Rat) (m : Nat) : x ≤ ofRat (x.hi m) := fun n => x.lo_le_hi_any n m
 
 theorem floor_ok (m : Nat) (x y : Rat) (hx : a ≤ x) (hxy : x ≤ y) (hy : y ≤ b) :
     IsFloorOn R.height x y (R.floor m x y) := by
@@ -662,23 +662,23 @@ theorem gridSum_flat {a b : Rat} (hab : a ≤ b) (h : Rat → Rat → Rat) (c : 
 /-- The height 1 on [0, 1], as rising (flat) times falling (flat). -/
 def flatOne : RisingFalling 0 1 where
   le := by grind
-  rising _ _ := ofRat 1
-  falling _ _ := ofRat 1
+  rising _ _ := ofRat (1 : Rat)
+  falling _ _ := ofRat (1 : Rat)
   rising_nonneg _ _ := fun _ => (by grind : (0 : Rat) ≤ 1)
   falling_nonneg _ _ := fun _ => (by grind : (0 : Rat) ≤ 1)
   rises _ _ _ _ _ := Bracket.le_refl _
   falls _ _ _ _ _ := Bracket.le_refl _
 
 /-- **Check**: the area of the flat height 1 on [0, 1] is 1. -/
-theorem flatOne_area_equal_one : flatOne.toBoxHeights.area ≈ ofRat 1 :=
-  flatOne.toBoxHeights.yield_equal_area_of_box_heights_by_squeeze (ofRat 1) fun n m => by
+theorem flatOne_area_equal_one : flatOne.toBoxHeights.area ≈ ofRat (1 : Rat) :=
+  flatOne.toBoxHeights.yield_equal_area_of_box_heights_by_squeeze (ofRat (1 : Rat)) fun n m => by
     have hf : gridSum 0 1 (flatOne.floor m) n = 1 * (1 - 0) := gridSum_flat (by grind) _ 1 n
       (fun x y hx hy => by
         simp only [RisingFalling.floor, loAt_of hx, loAt_of hy, flatOne, ofRat]; grind)
     have hc : gridSum 0 1 (flatOne.ceiling m) n = 1 * (1 - 0) := gridSum_flat (by grind) _ 1 n
       (fun x y hx hy => by
         simp only [RisingFalling.ceiling, hiAt_of hx, hiAt_of hy, flatOne, ofRat]; grind)
-    show ofRat (gridSum 0 1 (flatOne.floor m) n) ≤ ofRat 1 ∧ ofRat 1 ≤ ofRat (gridSum 0 1 (flatOne.ceiling m) n)
+    show ofRat (gridSum 0 1 (flatOne.floor m) n) ≤ ofRat (1 : Rat) ∧ ofRat (1 : Rat) ≤ ofRat (gridSum 0 1 (flatOne.ceiling m) n)
     rw [hf, hc]
     exact ⟨fun _ => (by grind : (1 : Rat) * (1 - 0) ≤ 1), fun _ => (by grind : (1 : Rat) ≤ 1 * (1 - 0))⟩
 end Moves.Limits.BoxAreas

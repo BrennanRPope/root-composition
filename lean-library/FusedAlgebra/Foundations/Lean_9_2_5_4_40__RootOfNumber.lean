@@ -119,7 +119,7 @@ theorem root_hi_pow_close (Q : Nat) {T X0 : Rat} (hT : 0 ≤ T) (hX : 1 + T ≤ 
 
 section Ends
 
-variable (Q : Nat) (X : Bracket) (hX : ofRat 0 ≤ X)
+variable (Q : Nat) (X : Bracket Rat) (hX : ofRat (0 : Rat) ≤ X)
 
 /-- Step k's lower end: the halving root's lower cut of X's lower bracket end, raised to 0 if below. -/
 def rootLo (k : Nat) : Rat := (rootCuts Q (max 0 (X.lo k)) k).1
@@ -203,16 +203,16 @@ theorem runMax_keeps (a : Nat → Rat) (P : Rat → Prop) : ∀ n, (∀ k, k ≤
     Formal: the number with lower cuts the halving roots of max(0, X.lo k) and upper cuts the halving roots of
     X.hi k (`ofConsistentCuts`). Familiar names: the nth root, √X, X^(1/q); on fractions it is page 24's `rootNum`
     (`rootOfNumber_ofRat`). Mathlib: `Real.sqrt`, `NNReal.rpow` with exponent 1/q. -/
-def rootOfNumber (Q : Nat) (X : Bracket) (hX : ofRat 0 ≤ X) : Bracket :=
+def rootOfNumber (Q : Nat) (X : Bracket Rat) (hX : ofRat (0 : Rat) ≤ X) : Bracket Rat :=
   ofConsistentCuts (rootLo Q X) (rootHi Q X) (rootLo_le_rootHi Q X hX) (root_ends_close Q X hX)
 
 /-- A root is at or above 0. -/
-theorem rootOfNumber_nonneg (Q : Nat) {X : Bracket} (hX : ofRat 0 ≤ X) : ofRat 0 ≤ rootOfNumber Q X hX := fun n =>
+theorem rootOfNumber_nonneg (Q : Nat) {X : Bracket Rat} (hX : ofRat (0 : Rat) ≤ X) : ofRat (0 : Rat) ≤ rootOfNumber Q X hX := fun n =>
   show (0 : Rat) ≤ runMin (rootHi Q X) n from le_runMin _ n (fun k _ => rootHi_nonneg Q X hX k)
 
 /-- **(X^(1/q))^q = X.** At step n, the root's later lower end to the q-th power and X's lower end raised to 0 sit in
     the two brackets and are as close as you like. -/
-theorem rootOfNumber_pow (Q : Nat) {X : Bracket} (hX : ofRat 0 ≤ X) : powNum (rootOfNumber Q X hX) (Q + 1) ≈ X := by
+theorem rootOfNumber_pow (Q : Nat) {X : Bracket Rat} (hX : ofRat (0 : Rat) ≤ X) : powNum (rootOfNumber Q X hX) (Q + 1) ≈ X := by
   apply yield_equal_by_close_points_at_every_step
   intro n ε hε
   obtain ⟨j, hj⟩ := rootError_small Q (1 + X.hi 0) n ε hε
@@ -239,24 +239,24 @@ theorem rootOfNumber_pow (Q : Nat) {X : Bracket} (hX : ofRat 0 ≤ X) : powNum (
   refine ⟨_, _, hp, hq, by grind, by grind⟩
 
 /-- **The root is the only number ≥ 0 with that power**: x ≥ 0 and x^q ≈ X give x ≈ X^(1/q). -/
-theorem equal_rootOfNumber_of_pow {x : Bracket} (hx : ofRat 0 ≤ x) (Q : Nat) {X : Bracket} (hX : ofRat 0 ≤ X)
+theorem equal_rootOfNumber_of_pow {x : Bracket Rat} (hx : ofRat (0 : Rat) ≤ x) (Q : Nat) {X : Bracket Rat} (hX : ofRat (0 : Rat) ≤ X)
     (h : powNum x (Q + 1) ≈ X) : x ≈ rootOfNumber Q X hX :=
   yield_equal_nonnegative_numbers_by_equal_positive_powers hx (rootOfNumber_nonneg Q hX) Q
     (equal_trans h (equal_symm (rootOfNumber_pow Q hX)))
 
 /-- **On a fraction it is page 24's root.** -/
-theorem rootOfNumber_ofRat (Q : Nat) {T : Rat} (hT : 0 ≤ T) (h0 : ofRat 0 ≤ ofRat T) :
+theorem rootOfNumber_ofRat (Q : Nat) {T : Rat} (hT : 0 ≤ T) (h0 : ofRat (0 : Rat) ≤ ofRat T) :
     rootOfNumber Q (ofRat T) h0 ≈ rootNum Q T hT :=
   equal_root_of_pow (rootOfNumber_nonneg Q h0) Q hT (rootOfNumber_pow Q h0)
 
 /-! ## Γ(1/2) = √π -/
 
 /-- x · x is x². -/
-theorem powNum_two (x : Bracket) : powNum x 2 ≈ mul x x :=
+theorem powNum_two (x : Bracket Rat) : powNum x 2 ≈ mul x x :=
   mul_congr (powNum_one x) (equal_refl x)
 
 /-- The area to infinity of areas at or above 0 is at or above 0. -/
-theorem toInfinity_nonneg (A : OutwardAreas) (h : ∀ j, ofRat 0 ≤ A.area j) : ofRat 0 ≤ A.toInfinity := fun n =>
+theorem toInfinity_nonneg (A : OutwardAreas) (h : ∀ j, ofRat (0 : Rat) ≤ A.area j) : ofRat (0 : Rat) ≤ A.toInfinity := fun n =>
   show (0 : Rat) ≤ runMin A.cutHi n from le_runMin _ n (fun k _ => by
     have a := h (diagonalPair k).1 (diagonalPair k).2
     have t := A.tail_nonneg (diagonalPair k).1
@@ -265,7 +265,7 @@ theorem toInfinity_nonneg (A : OutwardAreas) (h : ∀ j, ofRat 0 ≤ A.area j) :
     grind)
 
 /-- Γ(1/2) ≥ 0: twice an area of a curve at or above 0. -/
-theorem gamma_half_nonneg : ofRat 0 ≤ gammaAtFraction 0 1 := fun n => by
+theorem gamma_half_nonneg : ofRat (0 : Rat) ≤ gammaAtFraction 0 1 := fun n => by
   have h := toInfinity_nonneg (fracOutward 0 1) bell_outward_nonneg n
   have h' : (0 : Rat) ≤ (fracOutward 0 1).toInfinity.hi n := h
   have hc : (0 : Rat) ≤ ((1 : Nat) : Rat) + 1 := by decide +kernel

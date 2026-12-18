@@ -749,7 +749,7 @@ theorem walk_end {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) (N0 : Nat) {ε : Ra
 open Moves.Limits.PiNumber in
 /-- **Twice Gregory's sum as a number** (twice arctan x, for 0 ≤ x ≤ 1): even sums below, odd sums above,
     gap after n rounds 2xᴺ/N with N = 4n + 1. -/
-def gregoryDoubleAngle (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket where
+def gregoryDoubleAngle (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket Rat where
   lo n := 2 * greg x (2 * n)
   hi n := 2 * greg x (2 * n + 1)
   lo_le_hi n := by have := greg_odd_above x h0 n; grind
