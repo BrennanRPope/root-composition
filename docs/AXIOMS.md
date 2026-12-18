@@ -250,7 +250,7 @@ the core results it already is.
   alone. Pages and claims written before then that cite axiom 7b mean this result. *Before the move, kept as it was:*
   meeting a with b and then with c leaves the same record as meeting a with b-and-c already met; the brackets don't
   matter. *Flagged.*
-- **Axiom 7c, meetings lose nothing: moved to the core results ([2.15](#215-meetings-lose-nothing-k565--lean-from-the-meeting-of-213)), Dec 18, 2026** (Brennan: "Try 7c").
+- **Axiom 7c, meetings lose nothing: moved to the core results ([2.15](#215-meetings-lose-nothing-c148--lean-from-the-meeting-of-213)), Dec 18, 2026** (Brennan: "Try 7c").
   It is no longer an axiom of its own: with a meeting as 2.13 defines it, the record keeps both cells, proved in Lean,
   because its side corners are the cells as they are. The number stays empty, and axiom 7 has no part left: what stays
   a reading is 2.13's, that nature's interactions are meetings in this sense. Pages and claims written before then that
@@ -665,7 +665,7 @@ which is 7c for the combined pick (now part of 2.15). *Originally from* the natu
 reading of 7b as a property of the pick, in core Lean, free of choice and of real numbers. Page:
 [4.4.29.32.1.3](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md), round 14.
 
-### 2.15 Meetings lose nothing (K565 · Lean; from the meeting of 2.13)
+### 2.15 Meetings lose nothing (C148 · Lean; from the meeting of 2.13)
 
 A core result since Dec 18, 2026 (Brennan: "Try 7c"); it was axiom 7c from Dec 15 to Dec 18. Round 14 had found the
 record keeps each cell; this result takes the rest of 7c from the meeting that 2.13 defines.
