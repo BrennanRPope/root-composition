@@ -108,8 +108,13 @@ def _root_.Moves.Limits.ToInfinity.OutwardAreas.squares (A : OutwardAreas) (M : 
     ⟨sq_le_of_le_add (h0 j) (A.tail_nonneg j) (hM m) (A.settle j m hjm).1,
       sq_le_of_le_add (h0 m) (A.tail_nonneg j) (hM j) (A.settle j m hjm).2⟩
 
-theorem toInfinity_between {A : OutwardAreas} {M : Rat} (h0 : ∀ j, ofRat (0 : Rat) ≤ A.area j)
-    (hM : ∀ j, A.area j ≤ ofRat M) : ofRat (0 : Rat) ≤ A.toInfinity ∧ A.toInfinity ≤ ofRat M := by
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
+theorem toInfinity_between {A : OutwardAreas α} {M : α} (h0 : ∀ j, ofRat (0 : α) ≤ A.area j)
+    (hM : ∀ j, A.area j ≤ ofRat M) : ofRat (0 : α) ≤ A.toInfinity ∧ A.toInfinity ≤ ofRat M := by
   constructor
   · exact le_of_le_add_small fun ε hε => by
       obtain ⟨j, hj⟩ := A.tail_small ε hε
@@ -118,6 +123,8 @@ theorem toInfinity_between {A : OutwardAreas} {M : Rat} (h0 : ∀ j, ofRat (0 : 
       obtain ⟨j, hj⟩ := A.tail_small ε hε
       refine le_trans (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).2 (le_trans (add_le_add (hM j) (ofRat_le_ofRat hj)) ?_)
       intro n; show M + ε ≤ M + ε; exact OrderedFieldFacts.le_refl
+
+end Generic
 
 /-- **yield limit of squares equal square of limit** (candidate move, query level; split out of yield square of area
     to infinity equal by shrinking bound, Dec 14, 2026, so each move does one job: Brennan's single responsibility,

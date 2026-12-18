@@ -25,10 +25,16 @@ namespace Moves.Limits.RootOfNumber
 open Moves.Limits Moves.Limits.Bracket Moves.Limits.Gamma Moves.Limits.FractionPowers Moves.Limits.ToInfinity
 open Moves.Limits.GammaFractions Moves.Limits.GammaHalfSquare Moves.Limits.PiNumber Moves
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] maxOfLe Semiring.natCast
+
 /-! ## Powers of fractions -/
 
 /-- **(x − y)^q ≤ x^q − y^q** for 0 ≤ y ≤ x: the gap between two q-th powers is at least the q-th power of the gap. -/
-theorem pow_sub_le_sub_pow {x y : Rat} (hy : 0 ≤ y) (hxy : y ≤ x) : ∀ Q : Nat, (x - y) ^ (Q + 1) ≤ x ^ (Q + 1) - y ^ (Q + 1)
+theorem pow_sub_le_sub_pow {x y : α} (hy : 0 ≤ y) (hxy : y ≤ x) : ∀ Q : Nat, (x - y) ^ (Q + 1) ≤ x ^ (Q + 1) - y ^ (Q + 1)
   | 0 => by rw [Nat.zero_add, OrderedFieldFacts.pow_one, OrderedFieldFacts.pow_one, OrderedFieldFacts.pow_one]; exact OrderedFieldFacts.le_refl
   | Q + 1 => by
     have ih := pow_sub_le_sub_pow hy hxy Q
@@ -46,52 +52,47 @@ theorem pow_sub_le_sub_pow {x y : Rat} (hy : 0 ≤ y) (hxy : y ≤ x) : ∀ Q : 
     constructive_linarith
 
 /-- 0 ≤ b and a^q ≤ b^q give a ≤ b. -/
-theorem le_of_pow_le {a b : Rat} (hb : 0 ≤ b) (Q : Nat) (h : a ^ (Q + 1) ≤ b ^ (Q + 1)) : a ≤ b := by
+theorem le_of_pow_le {a b : α} (hb : 0 ≤ b) (Q : Nat) (h : a ^ (Q + 1) ≤ b ^ (Q + 1)) : a ≤ b := by
   apply OrderedFieldFacts.le_of_lt_imp_false
   intro hn
   have := pow_gap_pos hb hn Q
   constructive_linarith
 
 /-- The halving cuts for a fraction's root are (1 + T)/2^m apart at step m. -/
-theorem rootCuts_width (Q : Nat) {T : Rat} (hT : 0 ≤ T) : ∀ m,
+theorem rootCuts_width (Q : Nat) {T : α} (hT : 0 ≤ T) : ∀ m,
     (rootCuts Q T m).2 - (rootCuts Q T m).1 = (1 + T) * (1 / 2) ^ m
   | 0 => by show 1 + T - 0 = (1 + T) * (1 / 2) ^ 0; rw [OrderedFieldFacts.pow_zero]; constructive_linarith
   | m + 1 => by
     have ih := rootCuts_width Q hT m
     have s := (rootCuts_step Q hT m).2.2
     rw [OrderedFieldFacts.pow_succ]
-    generalize (1 / 2 : Rat) ^ m = h at *
+    generalize (1 / 2 : α) ^ m = h at *
     constructive_linarith
 
 /-- The error bound at step m, for fractions up to X0 − 1: the slope of t^q on [0, X0] times X0/2^m. -/
-def rootError (Q : Nat) (X0 : Rat) (m : Nat) : Rat := powSlope X0 (Q + 1) * (X0 * (1 / 2) ^ m)
+def rootError (Q : Nat) (X0 : α) (m : Nat) : α := powSlope X0 (Q + 1) * (X0 * (1 / 2) ^ m)
 
-section Generic
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α]
 
 theorem half_pow_nonneg (m : Nat) : (0 : α) ≤ (1 / 2) ^ m :=
   yield_product_keeps_sign_above_zero_power .weak (by constructive_linarith)
 
-end Generic
 
-theorem rootError_halves (Q : Nat) (X0 : Rat) (m : Nat) : rootError Q X0 (m + 1) * 2 ≤ rootError Q X0 m := by
+theorem rootError_halves (Q : Nat) (X0 : α) (m : Nat) : rootError Q X0 (m + 1) * 2 ≤ rootError Q X0 m := by
   simp only [rootError]
   rw [OrderedFieldFacts.pow_succ]
-  generalize (1 / 2 : Rat) ^ m = h
+  generalize (1 / 2 : α) ^ m = h
   generalize powSlope X0 (Q + 1) = L
   constructive_linarith
 
 /-- Past any step n, the error bound gets as small as you like. -/
-theorem rootError_small (Q : Nat) (X0 : Rat) (n : Nat) (ε : Rat) (hε : 0 < ε) :
+theorem rootError_small (Q : Nat) (X0 : α) (n : Nat) (ε : α) (hε : 0 < ε) :
     ∃ j, rootError Q X0 (j + n) ≤ ε :=
   halving_to_zero (fun j => rootError Q X0 (j + n)) (fun j => by
     have := rootError_halves Q X0 (j + n)
     rw [show j + 1 + n = j + n + 1 by constructive_linarith]; exact this) ε hε
 
 /-- The lower halving cut's q-th power is within the error bound of T, for 1 + T ≤ X0. -/
-theorem root_lo_pow_close (Q : Nat) {T X0 : Rat} (hT : 0 ≤ T) (hX : 1 + T ≤ X0) (m : Nat) :
+theorem root_lo_pow_close (Q : Nat) {T X0 : α} (hT : 0 ≤ T) (hX : 1 + T ≤ X0) (m : Nat) :
     T ≤ (rootCuts Q T m).1 ^ (Q + 1) + rootError Q X0 m := by
   have inv := rootCuts_inv Q hT m
   have sl := (slope_pow (X := X0) (Q + 1)) (rootCuts Q T m).1 (rootCuts Q T m).2 inv.1 inv.2.1
@@ -107,7 +108,7 @@ theorem root_lo_pow_close (Q : Nat) {T X0 : Rat} (hT : 0 ≤ T) (hX : 1 + T ≤ 
   constructive_linarith
 
 /-- The upper halving cut's q-th power is within the error bound of T, for 1 + T ≤ X0. -/
-theorem root_hi_pow_close (Q : Nat) {T X0 : Rat} (hT : 0 ≤ T) (hX : 1 + T ≤ X0) (m : Nat) :
+theorem root_hi_pow_close (Q : Nat) {T X0 : α} (hT : 0 ≤ T) (hX : 1 + T ≤ X0) (m : Nat) :
     (rootCuts Q T m).2 ^ (Q + 1) ≤ T + rootError Q X0 m := by
   have inv := rootCuts_inv Q hT m
   have sl := (slope_pow (X := X0) (Q + 1)) (rootCuts Q T m).1 (rootCuts Q T m).2 inv.1 inv.2.1
@@ -124,11 +125,6 @@ theorem root_hi_pow_close (Q : Nat) {T X0 : Rat} (hT : 0 ≤ T) (hX : 1 + T ≤ 
 
 /-! ## The ends of the root of a number -/
 
-section Generic
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α]
-attribute [local instance] maxOfLe
 
 theorem hi_nonneg' (X : Bracket α) (hX : ofRat (0 : α) ≤ X) (k : Nat) : 0 ≤ X.hi k := hX k
 
@@ -137,17 +133,16 @@ theorem loPos_nonneg (X : Bracket α) (k : Nat) : (0 : α) ≤ max 0 (X.lo k) :=
 theorem loPos_le_hi (X : Bracket α) (hX : ofRat (0 : α) ≤ X) (k j : Nat) : max 0 (X.lo k) ≤ X.hi j :=
   HalfSquare.max_le (hi_nonneg' X hX j) (X.lo_le_hi_any k j)
 
-end Generic
 
 section Ends
 
-variable (Q : Nat) (X : Bracket Rat) (hX : ofRat (0 : Rat) ≤ X)
+variable (Q : Nat) (X : Bracket α) (hX : ofRat (0 : α) ≤ X)
 
 /-- Step k's lower end: the halving root's lower cut of X's lower bracket end, raised to 0 if below. -/
-def rootLo (k : Nat) : Rat := (rootCuts Q (max 0 (X.lo k)) k).1
+def rootLo (k : Nat) : α := (rootCuts Q (max 0 (X.lo k)) k).1
 
 /-- Step k's upper end: the halving root's upper cut of X's upper bracket end. -/
-def rootHi (k : Nat) : Rat := (rootCuts Q (X.hi k) k).2
+def rootHi (k : Nat) : α := (rootCuts Q (X.hi k) k).2
 
 include hX
 
@@ -178,8 +173,8 @@ theorem rootHi_close (k : Nat) : rootHi Q X k ^ (Q + 1) ≤ X.hi k + rootError Q
   root_hi_pow_close Q (hi_nonneg' X hX k) (by have := X.hi_anti (Nat.zero_le k); constructive_linarith) k
 
 /-- The two ends close in: their q-th powers do, and (h − l)^q ≤ h^q − l^q. -/
-theorem root_ends_close (ε : Rat) (hε : 0 < ε) : ∃ k, rootHi Q X k - rootLo Q X k ≤ ε := by
-  have he : (0 : Rat) < ε ^ (Q + 1) := yield_product_keeps_sign_above_zero_power .strict hε
+theorem root_ends_close (ε : α) (hε : 0 < ε) : ∃ k, rootHi Q X k - rootLo Q X k ≤ ε := by
+  have he : (0 : α) < ε ^ (Q + 1) := yield_product_keeps_sign_above_zero_power .strict hε
   obtain ⟨k1, hk1⟩ := X.narrows (ε ^ (Q + 1) / 2) (by constructive_linarith)
   obtain ⟨j, hj⟩ := rootError_small Q (1 + X.hi 0) k1 (ε ^ (Q + 1) / 4) (by constructive_linarith)
   refine ⟨j + k1, ?_⟩
@@ -199,7 +194,7 @@ theorem root_ends_close (ε : Rat) (hε : 0 < ε) : ∃ k, rootHi Q X k - rootLo
 end Ends
 
 /-- The largest of a 0, …, a n is one of them, so it keeps any property they all have. -/
-theorem runMax_keeps (a : Nat → Rat) (P : Rat → Prop) : ∀ n, (∀ k, k ≤ n → P (a k)) → P (runMax a n)
+theorem runMax_keeps (a : Nat → α) (P : α → Prop) : ∀ n, (∀ k, k ≤ n → P (a k)) → P (runMax a n)
   | 0, h => h 0 (Nat.le_refl 0)
   | n + 1, h => by
     have ih := runMax_keeps a P n (fun k hk => h k (by constructive_linarith))
@@ -216,16 +211,16 @@ theorem runMax_keeps (a : Nat → Rat) (P : Rat → Prop) : ∀ n, (∀ k, k ≤
     Formal: the number with lower cuts the halving roots of max(0, X.lo k) and upper cuts the halving roots of
     X.hi k (`ofConsistentCuts`). Familiar names: the nth root, √X, X^(1/q); on fractions it is page 24's `rootNum`
     (`rootOfNumber_ofRat`). Mathlib: `Real.sqrt`, `NNReal.rpow` with exponent 1/q. -/
-def rootOfNumber (Q : Nat) (X : Bracket Rat) (hX : ofRat (0 : Rat) ≤ X) : Bracket Rat :=
+def rootOfNumber (Q : Nat) (X : Bracket α) (hX : ofRat (0 : α) ≤ X) : Bracket α :=
   ofConsistentCuts (rootLo Q X) (rootHi Q X) (rootLo_le_rootHi Q X hX) (root_ends_close Q X hX)
 
 /-- A root is at or above 0. -/
-theorem rootOfNumber_nonneg (Q : Nat) {X : Bracket Rat} (hX : ofRat (0 : Rat) ≤ X) : ofRat (0 : Rat) ≤ rootOfNumber Q X hX := fun n =>
-  show (0 : Rat) ≤ runMin (rootHi Q X) n from le_runMin _ n (fun k _ => rootHi_nonneg Q X hX k)
+theorem rootOfNumber_nonneg (Q : Nat) {X : Bracket α} (hX : ofRat (0 : α) ≤ X) : ofRat (0 : α) ≤ rootOfNumber Q X hX := fun n =>
+  show (0 : α) ≤ runMin (rootHi Q X) n from le_runMin _ n (fun k _ => rootHi_nonneg Q X hX k)
 
 /-- **(X^(1/q))^q = X.** At step n, the root's later lower end to the q-th power and X's lower end raised to 0 sit in
     the two brackets and are as close as you like. -/
-theorem rootOfNumber_pow (Q : Nat) {X : Bracket Rat} (hX : ofRat (0 : Rat) ≤ X) : powNum (rootOfNumber Q X hX) (Q + 1) ≈ X := by
+theorem rootOfNumber_pow (Q : Nat) {X : Bracket α} (hX : ofRat (0 : α) ≤ X) : powNum (rootOfNumber Q X hX) (Q + 1) ≈ X := by
   apply yield_equal_by_close_points_at_every_step
   intro n ε hε
   obtain ⟨j, hj⟩ := rootError_small Q (1 + X.hi 0) n ε hε
@@ -253,30 +248,39 @@ theorem rootOfNumber_pow (Q : Nat) {X : Bracket Rat} (hX : ofRat (0 : Rat) ≤ X
   refine ⟨_, _, hp, hq, by constructive_linarith, by constructive_linarith⟩
 
 /-- **The root is the only number ≥ 0 with that power**: x ≥ 0 and x^q ≈ X give x ≈ X^(1/q). -/
-theorem equal_rootOfNumber_of_pow {x : Bracket Rat} (hx : ofRat (0 : Rat) ≤ x) (Q : Nat) {X : Bracket Rat} (hX : ofRat (0 : Rat) ≤ X)
+theorem equal_rootOfNumber_of_pow {x : Bracket α} (hx : ofRat (0 : α) ≤ x) (Q : Nat) {X : Bracket α} (hX : ofRat (0 : α) ≤ X)
     (h : powNum x (Q + 1) ≈ X) : x ≈ rootOfNumber Q X hX :=
   yield_equal_nonnegative_numbers_by_equal_positive_powers hx (rootOfNumber_nonneg Q hX) Q
     (equal_trans h (equal_symm (rootOfNumber_pow Q hX)))
 
 /-- **On a fraction it is page 24's root.** -/
-theorem rootOfNumber_ofRat (Q : Nat) {T : Rat} (hT : 0 ≤ T) (h0 : ofRat (0 : Rat) ≤ ofRat T) :
+theorem rootOfNumber_ofRat (Q : Nat) {T : α} (hT : 0 ≤ T) (h0 : ofRat (0 : α) ≤ ofRat T) :
     rootOfNumber Q (ofRat T) h0 ≈ rootNum Q T hT :=
   equal_root_of_pow (rootOfNumber_nonneg Q h0) Q hT (rootOfNumber_pow Q h0)
 
+end Generic
+
 /-! ## Γ(1/2) = √π -/
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
 /-- x · x is x². -/
-theorem powNum_two (x : Bracket Rat) : powNum x 2 ≈ mul x x :=
+theorem powNum_two (x : Bracket α) : powNum x 2 ≈ mul x x :=
   mul_congr (powNum_one x) (equal_refl x)
 
 /-- The area to infinity of areas at or above 0 is at or above 0. -/
-theorem toInfinity_nonneg (A : OutwardAreas) (h : ∀ j, ofRat (0 : Rat) ≤ A.area j) : ofRat (0 : Rat) ≤ A.toInfinity := fun n =>
-  show (0 : Rat) ≤ runMin A.cutHi n from le_runMin _ n (fun k _ => by
+theorem toInfinity_nonneg (A : OutwardAreas α) (h : ∀ j, ofRat (0 : α) ≤ A.area j) : ofRat (0 : α) ≤ A.toInfinity := fun n =>
+  show (0 : α) ≤ runMin A.cutHi n from le_runMin _ n (fun k _ => by
     have a := h (diagonalPair k).1 (diagonalPair k).2
     have t := A.tail_nonneg (diagonalPair k).1
-    show (0 : Rat) ≤ (A.area (diagonalPair k).1).hi (diagonalPair k).2 + A.tail (diagonalPair k).1
-    have a' : (0 : Rat) ≤ (A.area (diagonalPair k).1).hi (diagonalPair k).2 := a
+    show (0 : α) ≤ (A.area (diagonalPair k).1).hi (diagonalPair k).2 + A.tail (diagonalPair k).1
+    have a' : (0 : α) ≤ (A.area (diagonalPair k).1).hi (diagonalPair k).2 := a
     constructive_linarith)
+
+end Generic
 
 /-- Γ(1/2) ≥ 0: twice an area of a curve at or above 0. -/
 theorem gamma_half_nonneg : ofRat (0 : Rat) ≤ gammaAtFraction 0 1 := fun n => by
