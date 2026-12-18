@@ -51,11 +51,11 @@ def betaFalling (C : Bracket Rat) {w : Rat} (hw : 0 < w) : Bracket Rat :=
   mul (ofRat w⁻¹) (powOfNumber (1 + w)⁻¹ (one_add_inv_pos hw) C)
 
 theorem betaFalling_nonneg (C : Bracket Rat) {w : Rat} (hw : 0 < w) : ofRat (0 : Rat) ≤ betaFalling C hw :=
-  zero_le_mul (fun _ => yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt hw)) (expOfNumber_nonneg _)
+  zero_le_mul (fun _ => yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt hw)) (expOfNumber_nonneg _)
 
 theorem betaFalling_falls (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) {x y : Rat} (hx : 0 < x) (hy : 0 < y) (hxy : x ≤ y) :
     betaFalling C hy ≤ betaFalling C hx :=
-  bracket_mul_le_mul_of_nonneg (fun _ => yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt hy))
+  bracket_mul_le_mul_of_nonneg (fun _ => yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt hy))
     (expOfNumber_nonneg _) (fun _ => inv_le_inv_of_le hx hxy)
     (pow_rises C hC _ _ (inv_le_inv_of_le (by constructive_linarith) (by constructive_linarith)))
 
@@ -75,7 +75,7 @@ theorem betaFalling_le (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) {w : Rat} 
   have i2 : (1:Rat)⁻¹ = 1 := by decide +kernel
   have p := pow_le_one_of_le_one C hC (one_add_inv_pos hw) (by constructive_linarith)
   exact le_of_equal_le (equal_refl _) (mul_ofRat_equal _ _)
-    (bracket_mul_le_mul_of_nonneg (fun _ => yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt hw))
+    (bracket_mul_le_mul_of_nonneg (fun _ => yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt hw))
       (expOfNumber_nonneg _) (le_refl _) (le_trans p (fun _ => show (1:Rat) ≤ 2 by decide)))
 
 /-- **Beta's height w^(a−1)·(1 + w)^(−c) on [x, y], 0 < x**, as rising w^a times falling ((1 + w)⁻¹)^c / w. -/
@@ -151,7 +151,7 @@ theorem far_shell_le (k : Nat) (hx : 0 < (2:Rat) ^ (k + 1)) (hxy : (2:Rat) ^ (k 
       (betaFalling (add A B) hx) ≤ ofRat ((2:Rat) ^ K * u⁻¹ * E⁻¹) := by
     have b1 : powOfNumber ((2:Rat) ^ (k + 1 + 1)) (lt_le_trans hx hxy) A ≈
         mul (powOfNumber 2 h2 A) (powOfNumber u hu A) :=
-      equal_trans (powOfNumber_base_eq (show (2:Rat) ^ (k + 1 + 1) = 2 * u by rw [Rat.pow_succ]; constructive_linarith) _ h2u A)
+      equal_trans (powOfNumber_base_eq (show (2:Rat) ^ (k + 1 + 1) = 2 * u by rw [OrderedFieldFacts.pow_succ]; constructive_linarith) _ h2u A)
         (GammaWithRate.powOfNumber_mul_base A h2 hu h2u)
     have f1 : powOfNumber (1 + u)⁻¹ (one_add_inv_pos hu) (add A B) ≤ powOfNumber u⁻¹ hu' (add A B) :=
       pow_rises _ (add_nonneg hA hB) _ _ (inv_le_inv_of_le hu (by constructive_linarith))
@@ -170,19 +170,19 @@ theorem far_shell_le (k : Nat) (hx : 0 < (2:Rat) ^ (k + 1)) (hxy : (2:Rat) ^ (k 
         mul (mul (powOfNumber 2 h2 A) (powOfNumber u hu A)) (mul (ofRat u⁻¹) (powOfNumber u⁻¹ hu' (add A B))) :=
       le_of_equal_le (equal_refl _) (equal_refl _)
         (bracket_mul_le_mul_of_nonneg (expOfNumber_nonneg _) (betaFalling_nonneg _ hx) (le_of_equal_le (equal_refl _) b1 (le_refl _))
-          (bracket_mul_le_mul_of_nonneg (fun _ => yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt hu))
+          (bracket_mul_le_mul_of_nonneg (fun _ => yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt hu))
             (expOfNumber_nonneg _) (le_refl _) f1))
     have s2 : mul (powOfNumber 2 h2 A) (mul (ofRat u⁻¹) (mul (powOfNumber u hu A) (powOfNumber u⁻¹ hu' (add A B)))) ≤
         mul (ofRat ((2:Rat) ^ K)) (mul (ofRat u⁻¹) (ofRat E⁻¹)) :=
       bracket_mul_le_mul_of_nonneg (expOfNumber_nonneg _)
-        (zero_le_mul (fun _ => yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt hu))
+        (zero_le_mul (fun _ => yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt hu))
           (zero_le_mul (expOfNumber_nonneg _) (expOfNumber_nonneg _))) p2
-        (bracket_mul_le_mul_of_nonneg (fun _ => yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt hu))
+        (bracket_mul_le_mul_of_nonneg (fun _ => yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt hu))
           (zero_le_mul (expOfNumber_nonneg _) (expOfNumber_nonneg _)) (le_refl _)
           (le_of_equal_le (equal_symm (pow_mul_inv_pow A B hu hu')) (equal_refl _) pb))
     have s3 : mul (ofRat ((2:Rat) ^ K)) (mul (ofRat u⁻¹) (ofRat E⁻¹)) ≈ ofRat ((2:Rat) ^ K * u⁻¹ * E⁻¹) :=
       equal_trans (mul_congr (equal_refl _) (mul_ofRat_equal _ _))
-        (equal_trans (mul_ofRat_equal _ _) (by rw [Rat.mul_assoc]; exact equal_refl _))
+        (equal_trans (mul_ofRat_equal _ _) (by rw [OrderedFieldFacts.mul_assoc]; exact equal_refl _))
     exact le_trans s1 (le_of_equal_le (equal_symm r) s3 s2)
   have area := area_le_one_box (betaShape A (add A B) hA (add_nonneg hA hB) hx hxy).toBoxHeights
     (h := (2:Rat) ^ K * u⁻¹ * E⁻¹) (fun t ht => le_trans
@@ -192,10 +192,10 @@ theorem far_shell_le (k : Nat) (hx : 0 < (2:Rat) ^ (k + 1)) (hxy : (2:Rat) ^ (k 
   simp only [ofRat]
   have nf := far_numeric hσ0 k
   have hP := pow_pos_of_pos h2 K
-  have eW : (2:Rat) ^ (k + 1 + 1) - u = u := by show (2:Rat) ^ (k + 1 + 1) - 2 ^ (k + 1) = 2 ^ (k + 1); rw [Rat.pow_succ (2:Rat) (k + 1)]; constructive_linarith
+  have eW : (2:Rat) ^ (k + 1 + 1) - u = u := by show (2:Rat) ^ (k + 1 + 1) - 2 ^ (k + 1) = 2 ^ (k + 1); rw [OrderedFieldFacts.pow_succ (2:Rat) (k + 1)]; constructive_linarith
   rw [eW]
   have eu : u⁻¹ * u = 1 := OrderedFieldFacts.inv_mul_cancel u (OrderedFieldFacts.ne_of_gt hu)
-  have m : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak (Rat.le_of_lt hP)
+  have m : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt hP)
     (show 0 ≤ 16 * (σ * σ)⁻¹ * (overNext k - overNext (k + 1)) - E⁻¹ by constructive_linarith)
   have e5 : (2:Rat) ^ K * u⁻¹ * E⁻¹ * u = (2:Rat) ^ K * E⁻¹ := by
     rw [show (2:Rat) ^ K * u⁻¹ * E⁻¹ * u = (2:Rat) ^ K * E⁻¹ * (u⁻¹ * u) by constructive_linarith, eu]; constructive_linarith
@@ -241,17 +241,17 @@ theorem doublingEnd_pos (j : Nat) : 0 < doublingEnd j := two_pow_pos (j + 1)
 
 theorem doublingEnd_succ (j : Nat) : doublingEnd j ≤ doublingEnd (j + 1) := by
   have := two_pow_pos (j + 1)
-  simp only [doublingEnd]; rw [Rat.pow_succ (2:Rat) (j + 1)]; constructive_linarith
+  simp only [doublingEnd]; rw [OrderedFieldFacts.pow_succ (2:Rat) (j + 1)]; constructive_linarith
 
 theorem innerEnd_le_doublingEnd (j : Nat) : innerEnd j ≤ doublingEnd j :=
-  Rat.le_trans (innerEnd_le_one j) (one_le_two_pow (j + 1))
+  OrderedFieldFacts.le_trans (innerEnd_le_one j) (one_le_two_pow (j + 1))
 
 /-- The far constant: 2^K · 16/σ_b². -/
 def betaFarConst (K : Nat) (σ : Rat) : Rat := (2:Rat) ^ K * 16 * (σ * σ)⁻¹
 
 theorem betaFarConst_nonneg (K : Nat) {σ : Rat} (hσ0 : 0 < σ) : 0 ≤ betaFarConst K σ := by
   have hP := pow_pos_of_pos (show (0:Rat) < 2 by decide) K
-  have := yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt (yield_product_keeps_sign_above_zero .strict hσ0 hσ0))
+  have := yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt (yield_product_keeps_sign_above_zero .strict hσ0 hσ0))
   have : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak (show (0:Rat) ≤ (2:Rat) ^ K * 16 by constructive_linarith) this
   simp only [betaFarConst]; constructive_linarith
 
@@ -263,7 +263,7 @@ def betaShells : ShellBounds where
   piece_nonneg _ _ hx hxy := rising_falling_area_nonneg (betaShape A (add A B) _ _ hx hxy)
   piece_join _ _ _ := yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights _ _ _
     (fun _ _ _ => equal_refl _) (fun _ _ _ => equal_refl _)
-  piece_zero _ hx := zero_width_area_le_zero (betaShape A (add A B) _ _ hx Rat.le_refl)
+  piece_zero _ hx := zero_width_area_le_zero (betaShape A (add A B) _ _ hx OrderedFieldFacts.le_refl)
   inner := innerEnd
   outer := doublingEnd
   inner_pos := innerEnd_pos

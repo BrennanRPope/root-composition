@@ -104,7 +104,7 @@ theorem pow_spread {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) :
     have m2 : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak hxk hh
     have m3 := yield_product_monotone_in_one_input .weak .second hi hy0
     have m4 := yield_product_monotone_in_one_input .weak .first hy (yield_product_keeps_sign_above_zero .weak
-      (Rat.natCast_nonneg (a := k)) hh)
+      (OrderedFieldFacts.natCast_nonneg (a := k)) hh)
     have m5 := yield_product_monotone_in_one_input .weak .first hxk1 hh
     simp only [ProductInput.withFactor, Strictness.bound] at m3 m4 m5
     rw [e, Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_one]; constructor <;> constructive_linarith
@@ -177,12 +177,12 @@ theorem greg_climbs_like_geoAlt {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) (hy :
 /-- **The area under Gregory's polynomial** from 0 to x (x ≤ 1) is Gregory's partial sum. -/
 theorem area_under_geoAlt {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) (n : Nat) :
     areaUnder (fun s => geoAlt s n) 0 x ((n : Rat) * (n : Rat)) h0
-      (yield_product_keeps_sign_above_zero .weak (Rat.natCast_nonneg (a := n)) (Rat.natCast_nonneg (a := n)))
+      (yield_product_keeps_sign_above_zero .weak (OrderedFieldFacts.natCast_nonneg (a := n)) (OrderedFieldFacts.natCast_nonneg (a := n)))
       (geoAlt_slope h1 n) ≈ ofRat (greg x n) := by
   have h := yield_area_equal_by_antiderivative_of_fraction_curve h0
-    (yield_product_keeps_sign_above_zero .weak (Rat.natCast_nonneg (a := n)) (Rat.natCast_nonneg (a := n)))
+    (yield_product_keeps_sign_above_zero .weak (OrderedFieldFacts.natCast_nonneg (a := n)) (OrderedFieldFacts.natCast_nonneg (a := n)))
     (geoAlt_slope h1 n) (fun s => greg s n)
-    (yield_product_keeps_sign_above_zero .weak (Rat.natCast_nonneg (a := n)) (Rat.natCast_nonneg (a := n)))
+    (yield_product_keeps_sign_above_zero .weak (OrderedFieldFacts.natCast_nonneg (a := n)) (OrderedFieldFacts.natCast_nonneg (a := n)))
     (fun a b ha hab hb => greg_climbs_like_geoAlt ha hab (by constructive_linarith) n)
   rw [greg_zero] at h
   rwa [show greg x n - 0 = greg x n by constructive_linarith] at h
@@ -263,18 +263,18 @@ def gregory (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket Rat where
     arctan x. The height is squeezed between Gregory's polynomials with an even and an odd number of terms, whose
     areas are Gregory's even and odd partial sums. Mathlib: `integral_one_div_one_add_sq`. -/
 theorem area_under_angle_rate_equal_gregory_sum {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) :
-    areaUnder angleRate 0 x 1 h0 (by decide) (angleRate_slope (Rat.le_refl)) ≈ gregory x h0 h1 := by
+    areaUnder angleRate 0 x 1 h0 (by decide) (angleRate_slope (OrderedFieldFacts.le_refl)) ≈ gregory x h0 h1 := by
   have hnn : ∀ n : Nat, (0 : Rat) ≤ (n : Rat) * (n : Rat) := fun n =>
-    yield_product_keeps_sign_above_zero .weak (Rat.natCast_nonneg (a := n)) (Rat.natCast_nonneg (a := n))
+    yield_product_keeps_sign_above_zero .weak (OrderedFieldFacts.natCast_nonneg (a := n)) (OrderedFieldFacts.natCast_nonneg (a := n))
   constructor
   · intro n
     have hm := yield_area_monotone_in_curve_of_fraction_curves h0 (by decide) (hnn (2 * n + 1))
-      (angleRate_slope (Rat.le_refl)) (geoAlt_slope h1 (2 * n + 1)) (fun s _ _ => angleRate_le_geoAlt_odd n)
+      (angleRate_slope (OrderedFieldFacts.le_refl)) (geoAlt_slope h1 (2 * n + 1)) (fun s _ _ => angleRate_le_geoAlt_odd n)
     have ha := (area_under_geoAlt h0 h1 (2 * n + 1)).1
     exact (le_trans hm ha) n
   · intro n
     have hm := yield_area_monotone_in_curve_of_fraction_curves h0 (hnn (2 * n)) (by decide)
-      (geoAlt_slope h1 (2 * n)) (angleRate_slope (Rat.le_refl)) (fun s _ _ => geoAlt_even_le n)
+      (geoAlt_slope h1 (2 * n)) (angleRate_slope (OrderedFieldFacts.le_refl)) (fun s _ _ => geoAlt_even_le n)
     have ha := (area_under_geoAlt h0 h1 (2 * n)).2
     exact (le_trans ha hm) n
 

@@ -197,8 +197,8 @@ def lineAtX (x : Rat) (hx : a ≤ x ∧ x ≤ b) : RisingFalling c d where
   falling y hy := S.falling x y hx hy
   rising_nonneg y hy := S.rising_nonneg x y hx hy
   falling_nonneg y hy := S.falling_nonneg x y hx hy
-  rises y y' hy hy' h := S.rises x y x y' hx hy hx hy' Rat.le_refl h
-  falls y y' hy hy' h := S.falls x y x y' hx hy hx hy' Rat.le_refl h
+  rises y y' hy hy' h := S.rises x y x y' hx hy hx hy' OrderedFieldFacts.le_refl h
+  falls y y' hy hy' h := S.falls x y x y' hx hy hx hy' OrderedFieldFacts.le_refl h
 
 /-- The line y = y₀ of the surface, a rising-times-falling curve on [a, b]. -/
 def lineAtY (y : Rat) (hy : c ≤ y ∧ y ≤ d) : RisingFalling a b where
@@ -207,8 +207,8 @@ def lineAtY (y : Rat) (hy : c ≤ y ∧ y ≤ d) : RisingFalling a b where
   falling x hx := S.falling x y hx hy
   rising_nonneg x hx := S.rising_nonneg x y hx hy
   falling_nonneg x hx := S.falling_nonneg x y hx hy
-  rises x x' hx hx' h := S.rises x y x' y hx hy hx' hy h Rat.le_refl
-  falls x x' hx hx' h := S.falls x y x' y hx hy hx' hy h Rat.le_refl
+  rises x x' hx hx' h := S.rises x y x' y hx hy hx' hy h OrderedFieldFacts.le_refl
+  falls x x' hx hx' h := S.falls x y x' y hx hy hx' hy h OrderedFieldFacts.le_refl
 
 theorem cell_floor_le {m : Nat} {x0 x1 y0 y1 x y : Rat} (hx0 : a ≤ x0) (hx1 : x1 ≤ b) (hy0 : c ≤ y0) (hy1 : y1 ≤ d)
     (hx : a ≤ x ∧ x ≤ b) (hy : c ≤ y ∧ y ≤ d) (h0 : x0 ≤ x) (h1 : x ≤ x1) (k0 : y0 ≤ y) (k1 : y ≤ y1) :
@@ -272,10 +272,10 @@ theorem cell_sums_gap (p n g : Nat) {δ : Rat} (hδ1 : δ ≤ 1)
         (boxCount g)) (boxCount n) ≤
       2 * (hiAt2 S.rising 0 b d * (hiAt2 S.falling 0 a c + 1)) * ((boxCount g : Rat) + boxCount n) +
         (boxCount g : Rat) * boxCount n * (δ * (hiAt2 S.rising 0 b d + (hiAt2 S.falling 0 a c + 1))) := by
-  have hb : a ≤ b ∧ b ≤ b := ⟨S.le_x, Rat.le_refl⟩
-  have ha : a ≤ a ∧ a ≤ b := ⟨Rat.le_refl, S.le_x⟩
-  have hd : c ≤ d ∧ d ≤ d := ⟨S.le_y, Rat.le_refl⟩
-  have hc : c ≤ c ∧ c ≤ d := ⟨Rat.le_refl, S.le_y⟩
+  have hb : a ≤ b ∧ b ≤ b := ⟨S.le_x, OrderedFieldFacts.le_refl⟩
+  have ha : a ≤ a ∧ a ≤ b := ⟨OrderedFieldFacts.le_refl, S.le_x⟩
+  have hd : c ≤ d ∧ d ≤ d := ⟨S.le_y, OrderedFieldFacts.le_refl⟩
+  have hc : c ≤ c ∧ c ≤ d := ⟨OrderedFieldFacts.le_refl, S.le_y⟩
   have hα := S.rising_hi_nonneg hb hd 0
   have hβ : 0 ≤ hiAt2 S.falling 0 a c + 1 := by have := S.falling_hi_nonneg ha hc 0; constructive_linarith
   let xp := fun j => boxPoint a b n j
@@ -311,7 +311,7 @@ theorem cell_sums_gap (p n g : Nat) {δ : Rat} (hδ1 : δ ≤ 1)
       have e3 : hiAt2 S.falling p (xp j) (yp i) - loAt2 S.falling p (xp j) (yp i) ≤ δ := e1
       constructive_linarith)
     (fun i j hi hj => by
-      have := S.falling_lo_le_hi (xin j hj) (yin i hi) (xin j hj) (yin i hi) Rat.le_refl Rat.le_refl p p
+      have := S.falling_lo_le_hi (xin j hj) (yin i hi) (xin j hj) (yin i hi) OrderedFieldFacts.le_refl OrderedFieldFacts.le_refl p p
       have h2 := S.falling_hi_nonneg (xin j hj) (yin i hi) p
       simp only [B, B']; exact HalfSquare.max_le this h2)
     (fun i j hi hj => by
@@ -328,10 +328,10 @@ theorem cell_sums_gap (p n g : Nat) {δ : Rat} (hδ1 : δ ≤ 1)
 theorem cells_close (ε : Rat) (hε : 0 < ε) : ∃ G, ∀ n g, G ≤ n → G ≤ g → ∃ p,
     gridSum a b (fun x0 x1 => gridSum c d (S.cellCeiling p x0 x1) g) n -
       gridSum a b (fun x0 x1 => gridSum c d (S.cellFloor p x0 x1) g) n ≤ ε := by
-  have hb : a ≤ b ∧ b ≤ b := ⟨S.le_x, Rat.le_refl⟩
-  have ha : a ≤ a ∧ a ≤ b := ⟨Rat.le_refl, S.le_x⟩
-  have hd : c ≤ d ∧ d ≤ d := ⟨S.le_y, Rat.le_refl⟩
-  have hc : c ≤ c ∧ c ≤ d := ⟨Rat.le_refl, S.le_y⟩
+  have hb : a ≤ b ∧ b ≤ b := ⟨S.le_x, OrderedFieldFacts.le_refl⟩
+  have ha : a ≤ a ∧ a ≤ b := ⟨OrderedFieldFacts.le_refl, S.le_x⟩
+  have hd : c ≤ d ∧ d ≤ d := ⟨S.le_y, OrderedFieldFacts.le_refl⟩
+  have hc : c ≤ c ∧ c ≤ d := ⟨OrderedFieldFacts.le_refl, S.le_y⟩
   let α := (S.rising b d hb hd).hi 0
   have hαe : α = (S.rising b d hb hd).hi 0 := rfl
   let β := (S.falling a c ha hc).hi 0 + 1
@@ -358,14 +358,14 @@ theorem cells_close (ε : Rat) (hε : 0 < ε) : ∃ G, ∀ n g, G ≤ n → G �
   let δ := ε * D⁻¹
   have hδe : δ = ε * D⁻¹ := rfl
   have hDi := inv_pos_rat hD
-  have hδ : 0 < δ := Rat.mul_pos hε hDi
+  have hδ : 0 < δ := OrderedFieldFacts.mul_pos hε hDi
   have hδ1 : δ ≤ 1 := by
-    have := yield_product_monotone_in_one_input .weak .first (show ε ≤ D by constructive_linarith) (Rat.le_of_lt hDi)
+    have := yield_product_monotone_in_one_input .weak .first (show ε ≤ D by constructive_linarith) (OrderedFieldFacts.le_of_lt hDi)
     simp only [ProductInput.withFactor, Strictness.bound] at this
     have : ε * D⁻¹ ≤ D * D⁻¹ := this
     have := mul_inv_one hD; show ε * D⁻¹ ≤ 1; constructive_linarith
   have hδK : δ * K ≤ ε / 2 := by
-    have := yield_product_monotone_in_one_input .weak .second (show (0 : Rat) ≤ 2 + 2 * ε by constructive_linarith) (Rat.le_of_lt hδ)
+    have := yield_product_monotone_in_one_input .weak .second (show (0 : Rat) ≤ 2 + 2 * ε by constructive_linarith) (OrderedFieldFacts.le_of_lt hδ)
     simp only [ProductInput.withFactor, Strictness.bound] at this
     have : δ * 0 ≤ δ * (2 + 2 * ε) := this
     have hDD := mul_inv_one hD
@@ -442,8 +442,8 @@ theorem cells_close (ε : Rat) (hε : 0 < ε) : ∃ G, ∀ n g, G ≤ n → G �
   have key : (2 * (α * β) * ((boxCount g : Rat) + boxCount n) + (boxCount g : Rat) * boxCount n * (δ * (α + β))) *
       (boxWidth c d g * boxWidth a b n) = gx n + gy g + δ * K := by
     simp only [gx, gy, K]
-    have u : (boxCount g : Rat) * boxWidth c d g = d - c := by rw [Rat.mul_comm]; exact cy
-    have v : (boxCount n : Rat) * boxWidth a b n = b - a := by rw [Rat.mul_comm]; exact cx
+    have u : (boxCount g : Rat) * boxWidth c d g = d - c := by rw [OrderedFieldFacts.mul_comm]; exact cy
+    have v : (boxCount n : Rat) * boxWidth a b n = b - a := by rw [OrderedFieldFacts.mul_comm]; exact cx
     have k1 : 2 * (α * β) * boxWidth a b n * ((boxCount g : Rat) * boxWidth c d g) =
         2 * (α * β) * boxWidth a b n * (d - c) := by rw [u]
     have k2 : 2 * (α * β) * boxWidth c d g * ((boxCount n : Rat) * boxWidth a b n) =
@@ -453,7 +453,7 @@ theorem cells_close (ε : Rat) (hε : 0 < ε) : ∃ G, ∀ n g, G ≤ n → G �
     constructive_linarith
   have t2 : (2 * (α * β) * ((boxCount g : Rat) + boxCount n) + (boxCount g : Rat) * boxCount n * (δ * (α + β))) *
       (boxWidth c d g * boxWidth a b n) ≤ ε := by rw [key]; constructive_linarith
-  have t3 := Rat.le_trans t t2
+  have t3 := OrderedFieldFacts.le_trans t t2
   constructive_linarith
 
 /-! ## Rows and columns -/

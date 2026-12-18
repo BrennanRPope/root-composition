@@ -43,18 +43,18 @@ variable (B : ShellBounds)
 
 /-- A piece inside a wider piece holds no more area: [x, X] inside [i, o]. -/
 theorem piece_le_wider {i x X o : Rat} (hi : 0 < i) (h1 : i ≤ x) (h2 : x ≤ X) (h3 : X ≤ o) :
-    B.piece x X (lt_le_trans hi h1) h2 ≤ B.piece i o hi (Rat.le_trans h1 (Rat.le_trans h2 h3)) := by
-  have J1 := B.piece_join hi h1 (Rat.le_trans h2 h3)
+    B.piece x X (lt_le_trans hi h1) h2 ≤ B.piece i o hi (OrderedFieldFacts.le_trans h1 (OrderedFieldFacts.le_trans h2 h3)) := by
+  have J1 := B.piece_join hi h1 (OrderedFieldFacts.le_trans h2 h3)
   have J2 := B.piece_join (lt_le_trans hi h1) h2 h3
-  have p1 : B.piece x X (lt_le_trans hi h1) h2 ≤ B.piece x o (lt_le_trans hi h1) (Rat.le_trans h2 h3) :=
+  have p1 : B.piece x X (lt_le_trans hi h1) h2 ≤ B.piece x o (lt_le_trans hi h1) (OrderedFieldFacts.le_trans h2 h3) :=
     le_of_equal_add (B.piece_nonneg _ _ _ _) J2
-  have p2 : B.piece x o (lt_le_trans hi h1) (Rat.le_trans h2 h3) ≤ B.piece i o hi (Rat.le_trans h1 (Rat.le_trans h2 h3)) :=
+  have p2 : B.piece x o (lt_le_trans hi h1) (OrderedFieldFacts.le_trans h2 h3) ≤ B.piece i o hi (OrderedFieldFacts.le_trans h1 (OrderedFieldFacts.le_trans h2 h3)) :=
     le_of_equal_add (B.piece_nonneg _ _ _ _) (equal_trans J1 (add_comm _ _))
   exact le_trans p1 p2
 
 theorem tail_anti {j m : Nat} (h : j ≤ m) : B.outward.tail m ≤ B.outward.tail j := by
   show (B.nearC + B.farC) * overNext m ≤ (B.nearC + B.farC) * overNext j
-  exact Rat.mul_le_mul_of_nonneg_left (overNext_anti h) (by have := B.nearC_nonneg; have := B.farC_nonneg; constructive_linarith)
+  exact OrderedFieldFacts.mul_le_mul_of_nonneg_left (overNext_anti h) (by have := B.nearC_nonneg; have := B.farC_nonneg; constructive_linarith)
 
 /-- **A piece is at most the whole area**, once the shells reach past both its ends. -/
 theorem piece_le_toInfinity {x X : Rat} (hx : 0 < x) (hxX : x ≤ X) (J : Nat)
@@ -66,7 +66,7 @@ theorem piece_le_toInfinity {x X : Rat} (hx : 0 < x) (hxX : x ≤ X) (J : Nat)
   have w := (yield_area_to_end_within_tail_bound_of_area_to_infinity B.outward (max J J1)).1
   have p := piece_le_wider B (B.inner_pos (max J J1)) hm.1 hxX hm.2
   have t := tail_anti B (Nat.le_max_right J J1)
-  exact le_trans p (le_trans w (add_le_add (le_refl _) (ofRat_le_ofRat (Rat.le_trans t hJ1))))
+  exact le_trans p (le_trans w (add_le_add (le_refl _) (ofRat_le_ofRat (OrderedFieldFacts.le_trans t hJ1))))
 
 theorem toInfinity_nonneg : ofRat (0 : Rat) ≤ B.outward.toInfinity := by
   apply le_of_le_add_small
@@ -135,18 +135,18 @@ theorem mul_toInfinity_le (B1 B2 : ShellBounds) (C : Bracket Rat)
     le_trans (bracket_mul_le_mul_of_nonneg (B1.piece_nonneg _ _ _ _) (zero_le_ofRat t2) s1 (le_refl _)) (mul_ofRat _ _).1
   refine le_trans P (le_trans E.1 (le_trans (add_le_add (h j k) (add_le_add b1 (add_le_add b2 (le_refl _)))) ?_))
   have q1 : B1.outward.tail j * shellTop B2 ≤ (ε * (2 * (shellTop B1 + shellTop B2 + 1))⁻¹) * shellTop B2 :=
-    Rat.mul_le_mul_of_nonneg_right hj2 m2
+    OrderedFieldFacts.mul_le_mul_of_nonneg_right hj2 m2
   have q2 : shellTop B1 * B2.outward.tail k ≤ shellTop B1 * (ε * (2 * (shellTop B1 + shellTop B2 + 1))⁻¹) :=
-    Rat.mul_le_mul_of_nonneg_left hk2 m1
+    OrderedFieldFacts.mul_le_mul_of_nonneg_left hk2 m1
   have q3 : B1.outward.tail j * B2.outward.tail k ≤ B1.outward.tail j * 1 :=
-    Rat.mul_le_mul_of_nonneg_left hk1 t1
+    OrderedFieldFacts.mul_le_mul_of_nonneg_left hk1 t1
   have e : (shellTop B1 + shellTop B2 + 1) * (ε * (2 * (shellTop B1 + shellTop B2 + 1))⁻¹) = ε / 2 := by
     have i : (2 * (shellTop B1 + shellTop B2 + 1)) * (2 * (shellTop B1 + shellTop B2 + 1))⁻¹ = 1 :=
-      Rat.mul_inv_cancel _ (by constructive_linarith)
+      OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
     have k : ε / 2 * ((2 * (shellTop B1 + shellTop B2 + 1)) * (2 * (shellTop B1 + shellTop B2 + 1))⁻¹) = ε / 2 * 1 := by
       rw [i]
     constructive_linarith
-  have hd := Rat.mul_nonneg H0 (Rat.le_of_lt dp)
+  have hd := OrderedFieldFacts.mul_nonneg H0 (OrderedFieldFacts.le_of_lt dp)
   intro n
   have c := C.lo_le_hi n
   simp only [add, ofRat]
@@ -166,13 +166,13 @@ theorem ends_reach {x : Rat} (hx : 0 < x) (X : Rat) : ∃ J, ∀ m, J ≤ m → 
   refine ⟨max J1 J2, fun m hm => ⟨?_, ?_⟩⟩
   · have a := h1 m (Nat.le_trans (Nat.le_max_left J1 J2) hm)
     have b : innerEnd m ≤ overNext m :=
-      inv_le_inv_of_le (by have : (0:Rat) ≤ (m : Rat) := by exact_mod_cast Nat.zero_le m
+      inv_le_inv_of_le (by have : (0:Rat) ≤ (m : Rat) := OrderedFieldFacts.natCast_nonneg
                            constructive_linarith) (succ_le_two_pow m)
     constructive_linarith
   · have a := h2 m (Nat.le_trans (Nat.le_max_right J1 J2) hm)
     have b := inv_le_inv_of_le (overNext_pos m) (show overNext m ≤ (max X 1)⁻¹ by constructive_linarith)
-    rw [Rat.inv_inv] at b
-    have e : (overNext m)⁻¹ = outerEnd m := by simp only [overNext, outerEnd]; rw [Rat.inv_inv]
+    rw [OrderedFieldFacts.inv_inv] at b
+    have e : (overNext m)⁻¹ = outerEnd m := by simp only [overNext, outerEnd]; rw [OrderedFieldFacts.inv_inv]
     have mx := HalfSquare.le_max_left X 1
     constructive_linarith
 
@@ -193,21 +193,21 @@ def swapFalling (t w : Rat) : Bracket Rat := mul (ofRat (t * w)⁻¹) (mul (exp 
 theorem exp_neg_nonneg {t : Rat} (ht : 0 ≤ t) : ofRat (0 : Rat) ≤ exp (-t) := (exp_neg_between_zero_and_two_over t ht).1
 
 theorem swapFalling_nonneg {t w : Rat} (ht : 0 < t) (hw : 0 < w) : ofRat (0 : Rat) ≤ swapFalling t w :=
-  zero_le_mul (zero_le_ofRat (yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt (Rat.mul_pos ht hw))))
-    (zero_le_mul (exp_neg_nonneg (Rat.le_of_lt ht)) (exp_neg_nonneg (Rat.le_of_lt (Rat.mul_pos ht hw))))
+  zero_le_mul (zero_le_ofRat (yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.mul_pos ht hw))))
+    (zero_le_mul (exp_neg_nonneg (OrderedFieldFacts.le_of_lt ht)) (exp_neg_nonneg (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.mul_pos ht hw))))
 
 theorem swapFalling_falls {t w t' w' : Rat} (ht : 0 < t) (hw : 0 < w) (h1 : t ≤ t') (h2 : w ≤ w') :
     swapFalling t' w' ≤ swapFalling t w := by
-  have tw : 0 < t * w := Rat.mul_pos ht hw
-  have le : t * w ≤ t' * w' := Rat.le_trans (Rat.mul_le_mul_of_nonneg_left h2 (Rat.le_of_lt ht))
-    (Rat.mul_le_mul_of_nonneg_right h1 (Rat.le_of_lt (lt_le_trans hw h2)))
+  have tw : 0 < t * w := OrderedFieldFacts.mul_pos ht hw
+  have le : t * w ≤ t' * w' := OrderedFieldFacts.le_trans (OrderedFieldFacts.mul_le_mul_of_nonneg_left h2 (OrderedFieldFacts.le_of_lt ht))
+    (OrderedFieldFacts.mul_le_mul_of_nonneg_right h1 (OrderedFieldFacts.le_of_lt (lt_le_trans hw h2)))
   exact bracket_mul_le_mul_of_nonneg
-    (zero_le_ofRat (yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt (lt_le_trans tw le))))
-    (zero_le_mul (exp_neg_nonneg (Rat.le_of_lt (lt_le_trans ht h1))) (exp_neg_nonneg (Rat.le_of_lt (lt_le_trans tw le))))
+    (zero_le_ofRat (yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt (lt_le_trans tw le))))
+    (zero_le_mul (exp_neg_nonneg (OrderedFieldFacts.le_of_lt (lt_le_trans ht h1))) (exp_neg_nonneg (OrderedFieldFacts.le_of_lt (lt_le_trans tw le))))
     (ofRat_le_ofRat (inv_le_inv_of_le tw le))
-    (bracket_mul_le_mul_of_nonneg (exp_neg_nonneg (Rat.le_of_lt (lt_le_trans ht h1)))
-      (exp_neg_nonneg (Rat.le_of_lt (lt_le_trans tw le)))
-      (exp_neg_antitone (Rat.le_of_lt ht) h1) (exp_neg_antitone (Rat.le_of_lt tw) le))
+    (bracket_mul_le_mul_of_nonneg (exp_neg_nonneg (OrderedFieldFacts.le_of_lt (lt_le_trans ht h1)))
+      (exp_neg_nonneg (OrderedFieldFacts.le_of_lt (lt_le_trans tw le)))
+      (exp_neg_antitone (OrderedFieldFacts.le_of_lt ht) h1) (exp_neg_antitone (OrderedFieldFacts.le_of_lt tw) le))
 
 variable {x X y Y : Rat} (hx : 0 < x) (hy : 0 < y) (hxX : x ≤ X) (hyY : y ≤ Y)
 
@@ -238,7 +238,7 @@ theorem row_height_identity {t w : Rat} (ht : 0 < t) (hw : 0 < w) (htw : 0 < t *
         (mul (powOfNumber (t * w) htw A) (fallingPart (t * w))) := by
   have e1 := powOfNumber_add_equal_mul t ht A B
   have e2 := powOfNumber_mul_base A ht hw htw
-  have i1 : t * t⁻¹ = 1 := Rat.mul_inv_cancel _ (by constructive_linarith)
+  have i1 : t * t⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
   refine equal_trans (mul_congr (mul_congr e1 (equal_refl _)) (equal_refl _)) ?_
   refine equal_trans ?_ (equal_symm (mul_congr (equal_refl _) (mul_congr e2 (equal_refl _))))
   unfold swapFalling fallingPart
@@ -263,7 +263,7 @@ theorem col_height_identity {t w : Rat} (ht : 0 < t) (hw : 0 < w) (hc : 0 < 1 + 
     have e : -((1 + w) * t) = -t + -(t * w) := by constructive_linarith
     rw [e]; exact BracketConstructiveReals.BracketConstructiveReal.exact (exp_add_equal_mul _ _)
   have q : w⁻¹ * (1 + w) * ((1 + w) * t)⁻¹ = (t * w)⁻¹ := by
-    have i1 : (1 + w) * (1 + w)⁻¹ = 1 := Rat.mul_inv_cancel _ (by constructive_linarith)
+    have i1 : (1 + w) * (1 + w)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
     rw [OrderedFieldFacts.inv_mul_rev, OrderedFieldFacts.inv_mul_rev]
     have k : w⁻¹ * t⁻¹ * ((1 + w) * (1 + w)⁻¹) = w⁻¹ * t⁻¹ * 1 := by rw [i1]
     constructive_linarith
@@ -291,13 +291,13 @@ theorem gamma_height_nonneg {t : Rat} (ht : 0 < t) : ofRat (0 : Rat) ≤ mul (po
 theorem row_area_equal (t : Rat) (ht : x ≤ t ∧ t ≤ X) :
     ((betaGammaSurface A B hA hB hx hy hxX hyY).lineAtX t ht).toBoxHeights.area ≈
       mul (mul (powOfNumber t (pos_of_ge hx ht.1) B) (fallingPart t))
-        (gammaPiece A hA (Rat.mul_pos (pos_of_ge hx ht.1) hy)
-          (Rat.mul_le_mul_of_nonneg_left hyY (Rat.le_of_lt (pos_of_ge hx ht.1)))) := by
+        (gammaPiece A hA (OrderedFieldFacts.mul_pos (pos_of_ge hx ht.1) hy)
+          (OrderedFieldFacts.mul_le_mul_of_nonneg_left hyY (OrderedFieldFacts.le_of_lt (pos_of_ge hx ht.1)))) := by
   have t0 := pos_of_ge hx ht.1
-  have ty := Rat.mul_pos t0 hy
-  have tyY := Rat.mul_le_mul_of_nonneg_left hyY (Rat.le_of_lt t0)
+  have ty := OrderedFieldFacts.mul_pos t0 hy
+  have tyY := OrderedFieldFacts.mul_le_mul_of_nonneg_left hyY (OrderedFieldFacts.le_of_lt t0)
   have hK : ofRat (0 : Rat) ≤ mul (mul (powOfNumber t t0 B) (fallingPart t)) (ofRat t) :=
-    zero_le_mul (gamma_height_nonneg B t0) (zero_le_ofRat (Rat.le_of_lt t0))
+    zero_le_mul (gamma_height_nonneg B t0) (zero_le_ofRat (OrderedFieldFacts.le_of_lt t0))
   have H := BoxHeights.area_equal_of_same_heights ((betaGammaSurface A B hA hB hx hy hxX hyY).lineAtX t ht).toBoxHeights
     (scaledHeights _ hK (linearPullback t0 hyY (gammaShape A hA ty tyY)))
     (fun w hw => row_height_identity A B t0 (pos_of_ge hy hw.1) _)
@@ -312,15 +312,15 @@ theorem row_area_equal (t : Rat) (ht : x ≤ t ∧ t ≤ X) :
 theorem col_area_equal (w : Rat) (hw : y ≤ w ∧ w ≤ Y) :
     ((betaGammaSurface A B hA hB hx hy hxX hyY).lineAtY w hw).toBoxHeights.area ≈
       mul (mul (powOfNumber w (pos_of_ge hy hw.1) A) (betaFalling (add A B) (pos_of_ge hy hw.1)))
-        (gammaPiece (add A B) (add_nonneg hA hB) (Rat.mul_pos (show (0:Rat) < 1 + w by have := pos_of_ge hy hw.1; constructive_linarith) hx)
-          (Rat.mul_le_mul_of_nonneg_left hxX (show (0:Rat) ≤ 1 + w by have := pos_of_ge hy hw.1; constructive_linarith))) := by
+        (gammaPiece (add A B) (add_nonneg hA hB) (OrderedFieldFacts.mul_pos (show (0:Rat) < 1 + w by have := pos_of_ge hy hw.1; constructive_linarith) hx)
+          (OrderedFieldFacts.mul_le_mul_of_nonneg_left hxX (show (0:Rat) ≤ 1 + w by have := pos_of_ge hy hw.1; constructive_linarith))) := by
   have w0 := pos_of_ge hy hw.1
   have c0 : (0:Rat) < 1 + w := by constructive_linarith
-  have cx := Rat.mul_pos c0 hx
-  have cxX := Rat.mul_le_mul_of_nonneg_left hxX (Rat.le_of_lt c0)
+  have cx := OrderedFieldFacts.mul_pos c0 hx
+  have cxX := OrderedFieldFacts.mul_le_mul_of_nonneg_left hxX (OrderedFieldFacts.le_of_lt c0)
   have hAB := add_nonneg hA hB
   have hK : ofRat (0 : Rat) ≤ mul (mul (powOfNumber w w0 A) (betaFalling (add A B) w0)) (ofRat (1 + w)) :=
-    zero_le_mul (zero_le_mul (expOfNumber_nonneg _) (betaFalling_nonneg _ w0)) (zero_le_ofRat (Rat.le_of_lt c0))
+    zero_le_mul (zero_le_mul (expOfNumber_nonneg _) (betaFalling_nonneg _ w0)) (zero_le_ofRat (OrderedFieldFacts.le_of_lt c0))
   have H := BoxHeights.area_equal_of_same_heights ((betaGammaSurface A B hA hB hx hy hxX hyY).lineAtY w hw).toBoxHeights
     (scaledHeights _ hK (linearPullback c0 hxX (gammaShape (add A B) hAB cx cxX)))
     (fun t ht => col_height_identity A B (pos_of_ge hx ht.1) w0 c0 _)
@@ -365,12 +365,12 @@ theorem beta_piece_le_beta {hS : ofRat (0 : Rat) ≤ A} {hC : ofRat (0 : Rat) �
     betaPiece A (add A B) hS hC hu huv ≤ betaOfNumber A B ha0 ha hb0 hb := by
   obtain ⟨J, hJ⟩ := ends_reach hu v
   exact piece_le_toInfinity (betaShells A B ha0 ha hb0 hb (le_wholeAbove A)) hu huv J
-    (fun m hm => ⟨(hJ m hm).1, Rat.le_trans (hJ m hm).2 (outerEnd_le_doublingEnd m)⟩)
+    (fun m hm => ⟨(hJ m hm).1, OrderedFieldFacts.le_trans (hJ m hm).2 (outerEnd_le_doublingEnd m)⟩)
 
 include ha0 ha in
 /-- Γ's pieces grow with their interval. -/
 theorem gamma_piece_le_wider {hS : ofRat (0 : Rat) ≤ A} {i u v o : Rat} (hi : 0 < i) (h1 : i ≤ u) (h2 : u ≤ v) (h3 : v ≤ o)
-    (hu : 0 < u) : gammaPiece A hS hu h2 ≤ gammaPiece A hS hi (Rat.le_trans h1 (Rat.le_trans h2 h3)) :=
+    (hu : 0 < u) : gammaPiece A hS hu h2 ≤ gammaPiece A hS hi (OrderedFieldFacts.le_trans h1 (OrderedFieldFacts.le_trans h2 h3)) :=
   piece_le_wider (gammaShells A hS ha0 ha (le_wholeAbove A)) hi h1 h2 h3
 
 variable {x X y Y : Rat} (hx : 0 < x) (hy : 0 < y) (hxX : x ≤ X) (hyY : y ≤ Y)
@@ -402,9 +402,9 @@ theorem rows_ge (hXy : 0 < X * y) (hle : X * y ≤ x * Y) :
     (scaledHeights _ hP (gammaShape B hB hx hxX)) (betaGammaSurface A B hA hB hx hy hxX hyY).rowAreas (fun t ht => by
       have t0 := pos_of_ge hx ht.1
       have E := row_area_equal A B hA hB hx hy hxX hyY t ht
-      have W := gamma_piece_le_wider A ha0 ha (hS := hA) (Rat.mul_pos t0 hy)
-        (Rat.mul_le_mul_of_nonneg_right ht.2 (Rat.le_of_lt hy)) hle
-        (Rat.mul_le_mul_of_nonneg_right ht.1 (Rat.le_of_lt (lt_le_trans hy hyY))) hXy
+      have W := gamma_piece_le_wider A ha0 ha (hS := hA) (OrderedFieldFacts.mul_pos t0 hy)
+        (OrderedFieldFacts.mul_le_mul_of_nonneg_right ht.2 (OrderedFieldFacts.le_of_lt hy)) hle
+        (OrderedFieldFacts.mul_le_mul_of_nonneg_right ht.1 (OrderedFieldFacts.le_of_lt (lt_le_trans hy hyY))) hXy
       exact le_of_equal_le (equal_refl _) (equal_symm E) (le_trans (mul_comm _ _).1
         (mul_le_mul_left_of_nonneg (gamma_height_nonneg B t0) W)))
   exact le_trans (yield_equal_area_of_scaled_curve_and_scaled_area_of_rising_falling _ hP _).2 M
@@ -446,11 +446,11 @@ theorem cols_ge (hxY : 0 < x * (1 + Y)) (hle : x * (1 + Y) ≤ X) :
       have w0 := pos_of_ge hy hw.1
       have c0 : (0:Rat) < 1 + w := by constructive_linarith
       have E := col_area_equal A B hA hB hx hy hxX hyY w hw
-      have W := gamma_piece_le_wider (add A B) (sum_pos ha0 hb0) (sum_above A B ha hb) (hS := hAB) (Rat.mul_pos c0 hx)
+      have W := gamma_piece_le_wider (add A B) (sum_pos ha0 hb0) (sum_above A B ha hb) (hS := hAB) (OrderedFieldFacts.mul_pos c0 hx)
         (show (1 + w) * x ≤ x * (1 + Y) by
-          have := Rat.mul_le_mul_of_nonneg_right (show 1 + w ≤ 1 + Y by constructive_linarith) (Rat.le_of_lt hx); constructive_linarith) hle
+          have := OrderedFieldFacts.mul_le_mul_of_nonneg_right (show 1 + w ≤ 1 + Y by constructive_linarith) (OrderedFieldFacts.le_of_lt hx); constructive_linarith) hle
         (show X ≤ (1 + w) * X by
-          have := Rat.mul_le_mul_of_nonneg_right (show 1 ≤ 1 + w by constructive_linarith) (Rat.le_of_lt (lt_le_trans hx hxX)); constructive_linarith) hxY
+          have := OrderedFieldFacts.mul_le_mul_of_nonneg_right (show 1 ≤ 1 + w by constructive_linarith) (OrderedFieldFacts.le_of_lt (lt_le_trans hx hxX)); constructive_linarith) hxY
       exact le_of_equal_le (equal_refl _) (equal_symm E) (le_trans (mul_comm _ _).1
         (mul_le_mul_left_of_nonneg (zero_le_mul (expOfNumber_nonneg _) (betaFalling_nonneg _ w0)) W)))
   exact le_trans (yield_equal_area_of_scaled_curve_and_scaled_area_of_rising_falling _ hP _).2 M
@@ -476,19 +476,19 @@ theorem beta_step_mul_gamma_step_le (j k : Nat) :
   have Y0 : 0 < Y := hYd ▸ doublingEnd_pos j
   have c0 : (0:Rat) < 1 + Y := by constructive_linarith
   have ic := inv_pos_rat c0
-  have i1 : (1 + Y) * (1 + Y)⁻¹ = 1 := Rat.mul_inv_cancel _ (by constructive_linarith)
-  have hx : 0 < x := hxd ▸ Rat.mul_pos (innerEnd_pos k) ic
+  have i1 : (1 + Y) * (1 + Y)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
+  have hx : 0 < x := hxd ▸ OrderedFieldFacts.mul_pos (innerEnd_pos k) ic
   have ex : x * (1 + Y) = innerEnd k := by
     rw [hxd, show innerEnd k * (1 + Y)⁻¹ * (1 + Y) = innerEnd k * ((1 + Y) * (1 + Y)⁻¹) by constructive_ring, i1,
       OrderedFieldFacts.mul_one]
   have xle : x ≤ innerEnd k := by
-    have := Rat.mul_le_mul_of_nonneg_right (show 1 ≤ 1 + Y by constructive_linarith) (Rat.le_of_lt hx); constructive_linarith
-  have hxX : x ≤ outerEnd k := Rat.le_trans xle (innerEnd_le_outerEnd k)
+    have := OrderedFieldFacts.mul_le_mul_of_nonneg_right (show 1 ≤ 1 + Y by constructive_linarith) (OrderedFieldFacts.le_of_lt hx); constructive_linarith
+  have hxX : x ≤ outerEnd k := OrderedFieldFacts.le_trans xle (innerEnd_le_outerEnd k)
   have hy := innerEnd_pos j
   have hyY : innerEnd j ≤ Y := hYd ▸ innerEnd_le_doublingEnd j
   have hA := zero_le_of_above ha0 ha
   have hB := zero_le_of_above hb0 hb
-  have hxY : 0 < x * (1 + Y) := Rat.mul_pos hx c0
+  have hxY : 0 < x * (1 + Y) := OrderedFieldFacts.mul_pos hx c0
   have hle : x * (1 + Y) ≤ outerEnd k := by rw [ex]; exact innerEnd_le_outerEnd k
   have CG := cols_ge A B ha0 ha hb0 hb hx hy hxX hyY hxY hle
   have S := RisingFallingSurface.row_areas_equiv_column_areas (betaGammaSurface A B hA hB hx hy hxX hyY)
@@ -515,20 +515,20 @@ theorem gamma_step_mul_gamma_step_le (j k : Nat) :
   obtain ⟨Y, hYd⟩ : ∃ Y, Y = outerEnd k * (innerEnd j)⁻¹ := ⟨_, rfl⟩
   have iX := inv_pos_rat X0
   have ix := inv_pos_rat hx
-  have i1 : outerEnd j * (outerEnd j)⁻¹ = 1 := Rat.mul_inv_cancel _ (by constructive_linarith)
-  have i2 : innerEnd j * (innerEnd j)⁻¹ = 1 := Rat.mul_inv_cancel _ (by constructive_linarith)
-  have hy : 0 < y := hyd ▸ Rat.mul_pos (innerEnd_pos k) iX
+  have i1 : outerEnd j * (outerEnd j)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
+  have i2 : innerEnd j * (innerEnd j)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
+  have hy : 0 < y := hyd ▸ OrderedFieldFacts.mul_pos (innerEnd_pos k) iX
   have hyY : y ≤ Y := by
-    have a := Rat.mul_le_mul_of_nonneg_left (inv_le_inv_of_le hx hxX) (Rat.le_of_lt (innerEnd_pos k))
-    have b := Rat.mul_le_mul_of_nonneg_right (innerEnd_le_outerEnd k) (Rat.le_of_lt ix)
-    rw [hyd, hYd]; exact Rat.le_trans a b
+    have a := OrderedFieldFacts.mul_le_mul_of_nonneg_left (inv_le_inv_of_le hx hxX) (OrderedFieldFacts.le_of_lt (innerEnd_pos k))
+    have b := OrderedFieldFacts.mul_le_mul_of_nonneg_right (innerEnd_le_outerEnd k) (OrderedFieldFacts.le_of_lt ix)
+    rw [hyd, hYd]; exact OrderedFieldFacts.le_trans a b
   have e1 : outerEnd j * y = innerEnd k := by
     rw [hyd, show outerEnd j * (innerEnd k * (outerEnd j)⁻¹) = innerEnd k * (outerEnd j * (outerEnd j)⁻¹) by
       constructive_ring, i1, OrderedFieldFacts.mul_one]
   have e2 : innerEnd j * Y = outerEnd k := by
     rw [hYd, show innerEnd j * (outerEnd k * (innerEnd j)⁻¹) = outerEnd k * (innerEnd j * (innerEnd j)⁻¹) by
       constructive_ring, i2, OrderedFieldFacts.mul_one]
-  have hXy : 0 < outerEnd j * y := Rat.mul_pos X0 hy
+  have hXy : 0 < outerEnd j * y := OrderedFieldFacts.mul_pos X0 hy
   have hle : outerEnd j * y ≤ innerEnd j * Y := by rw [e1, e2]; exact innerEnd_le_outerEnd k
   have hA := zero_le_of_above ha0 ha
   have hB := zero_le_of_above hb0 hb

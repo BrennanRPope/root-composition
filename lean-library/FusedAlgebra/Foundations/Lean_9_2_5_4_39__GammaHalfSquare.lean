@@ -99,7 +99,7 @@ def _root_.Moves.Limits.ToInfinity.OutwardAreas.squares (A : OutwardAreas) (M : 
   tail_nonneg j := by
     have t0 := A.tail_nonneg j
     have m0 := bound_nonneg_of_between h0 hM
-    exact Rat.mul_nonneg t0 (by constructive_linarith)
+    exact OrderedFieldFacts.mul_nonneg t0 (by constructive_linarith)
   tail_small ε hε := by
     obtain ⟨δ, hδ, hsq⟩ := small_square_tail M ε (bound_nonneg_of_between h0 hM) hε
     obtain ⟨j, hj⟩ := A.tail_small δ hδ
@@ -117,7 +117,7 @@ theorem toInfinity_between {A : OutwardAreas} {M : Rat} (h0 : ∀ j, ofRat (0 : 
   · exact le_of_le_add_small fun ε hε => by
       obtain ⟨j, hj⟩ := A.tail_small ε hε
       refine le_trans (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).2 (le_trans (add_le_add (hM j) (ofRat_le_ofRat hj)) ?_)
-      intro n; show M + ε ≤ M + ε; exact Rat.le_refl
+      intro n; show M + ε ≤ M + ε; exact OrderedFieldFacts.le_refl
 
 /-- **yield limit of squares equal square of limit** (candidate move, query level; split out of yield square of area
     to infinity equal by shrinking bound, Dec 14, 2026, so each move does one job: Brennan's single responsibility,
@@ -186,8 +186,8 @@ theorem fracArea_equal_bellArea (j : Nat) : fracArea 0 1 j ≈ bellArea (1 + (j 
   yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heights _ (natEnd_nonneg j) _ fun t ht => by
     show mul (ofRat (1 : Rat)) (exp (-(t * t))) ≈ (fracCurve 0 1 _ _).value t ht
     refine equal_trans ?_ (equal_symm (fracCurve_value 0 1 _ _ t ht))
-    rw [show t ^ (1 + 1) = t * t by rw [Rat.pow_succ, Rat.pow_succ, Rat.pow_zero, Rat.one_mul],
-      show t ^ 0 = 1 from Rat.pow_zero t]
+    rw [show t ^ (1 + 1) = t * t by rw [OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_zero, OrderedFieldFacts.one_mul],
+      show t ^ 0 = 1 from OrderedFieldFacts.pow_zero t]
     exact equal_trans (one_mul_equal _) (equal_symm (scale_one_equal _))
 
 theorem bell_outward_nonneg (j : Nat) : ofRat (0 : Rat) ≤ (fracOutward 0 1).area j :=
@@ -239,7 +239,7 @@ theorem bell_square_near_quarter_pi (j : Nat) :
   have eq := mul_congr (fracArea_equal_bellArea j) (fracArea_equal_bellArea j)
   have small : 1 / 4 * (2 * (1 + (1 + (j : Rat)) * (1 + (j : Rat)))⁻¹ * 4) ≤ 2 * (1 + (j : Rat))⁻¹ := by
     have := ToInfinity.inv_le_inv_of_le (show (0 : Rat) < 1 + (j : Rat) by constructive_linarith)
-      (show 1 + (j : Rat) ≤ 1 + (1 + (j : Rat)) * (1 + (j : Rat)) by have := Rat.mul_nonneg hj hj; constructive_linarith)
+      (show 1 + (j : Rat) ≤ 1 + (1 + (j : Rat)) * (1 + (j : Rat)) by have := OrderedFieldFacts.mul_nonneg hj hj; constructive_linarith)
     constructive_linarith
   have two0 : (0 : Rat) ≤ 2 * (1 + (j : Rat))⁻¹ := by
     have := inv_pos_rat (show (0 : Rat) < 1 + (j : Rat) by constructive_linarith); constructive_linarith
@@ -273,7 +273,7 @@ theorem bell_area_to_infinity_squared_equal_quarter_pi :
   generalize (1 + (j : Rat))⁻¹ = x at ip i1 hj ⊢
   generalize bellTop = B at bt hj ⊢
   have key : 4 * x * (2 * B + 4 * x) ≤ 4 * x * (2 * B + 4) :=
-    mul_le_mul_of_nonneg (by constructive_linarith) Rat.le_refl (by constructive_linarith) (by constructive_linarith)
+    mul_le_mul_of_nonneg (by constructive_linarith) OrderedFieldFacts.le_refl (by constructive_linarith) (by constructive_linarith)
   have id : 2 * x + 4 * x * (2 * B + 4) = 2 * ((1 + 2 * (2 * B + 4)) * x) := by constructive_linarith
   constructive_linarith
 

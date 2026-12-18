@@ -41,7 +41,7 @@ open CircleOp.E Moves Moves.Limits.PowerOfNumber Moves.Limits.GammaStepOfNumber 
 structure DominatedPieces (D : ShellBounds) where
   piece : (x y : Rat) → 0 < x → x ≤ y → Bracket Rat
   piece_join : ∀ {x y z : Rat} (hx : 0 < x) (hxy : x ≤ y) (hyz : y ≤ z),
-    piece x z hx (Rat.le_trans hxy hyz) ≈ add (piece x y hx hxy) (piece y z (lt_le_trans hx hxy) hyz)
+    piece x z hx (OrderedFieldFacts.le_trans hxy hyz) ≈ add (piece x y hx hxy) (piece y z (lt_le_trans hx hxy) hyz)
   above_neg : ∀ x y hx hxy, neg (D.piece x y hx hxy) ≤ piece x y hx hxy
   below : ∀ x y hx hxy, piece x y hx hxy ≤ D.piece x y hx hxy
 
@@ -66,7 +66,7 @@ theorem step_split (j d : Nat) :
     G.step (j + d) ≈ add (G.piece (D.inner (j + d)) (D.inner j) (D.inner_pos (j + d)) (D.inner_anti j d))
       (add (G.step j) (G.piece (D.outer j) (D.outer (j + d)) (D.outer_pos j) (D.outer_mono j d))) :=
   equal_trans (G.piece_join (D.inner_pos (j + d)) (D.inner_anti j d)
-      (Rat.le_trans (D.inner_le_outer j) (D.outer_mono j d)))
+      (OrderedFieldFacts.le_trans (D.inner_le_outer j) (D.outer_mono j d)))
     (add_congr (equal_refl _) (G.piece_join (D.inner_pos j) (D.inner_le_outer j) (D.outer_mono j d)))
 
 theorem step_settle (j m : Nat) (h : j ≤ m) :
@@ -82,8 +82,8 @@ theorem step_settle (j m : Nat) (h : j ≤ m) :
   have O2 := le_trans (G.below _ _ (D.outer_pos j) (D.outer_mono j d)) O1
   have c1 := D.nearC_nonneg
   have c2 := D.farC_nonneg
-  have p1 : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak c1 (Rat.le_of_lt (overNext_pos (j + d)))
-  have p2 : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak c2 (Rat.le_of_lt (overNext_pos (j + d)))
+  have p1 : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak c1 (OrderedFieldFacts.le_of_lt (overNext_pos (j + d)))
+  have p2 : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak c2 (OrderedFieldFacts.le_of_lt (overNext_pos (j + d)))
   constructor
   · refine le_trans ?_ (add_le_add sp.2 (le_refl _))
     intro n
@@ -184,17 +184,17 @@ end Generic
 
 variable (B : ShellBounds) {c : Rat} (hc : 0 < c) (M : Bracket Rat) (hM : ofRat (0 : Rat) ≤ M)
   (P : (x y : Rat) → 0 < x → x ≤ y → Bracket Rat)
-  (hP : ∀ x y hx hxy, P x y hx hxy ≈ mul M (B.piece (c * x) (c * y) (Rat.mul_pos hc hx)
-    (Rat.mul_le_mul_of_nonneg_left hxy (Rat.le_of_lt hc))))
+  (hP : ∀ x y hx hxy, P x y hx hxy ≈ mul M (B.piece (c * x) (c * y) (OrderedFieldFacts.mul_pos hc hx)
+    (OrderedFieldFacts.mul_le_mul_of_nonneg_left hxy (OrderedFieldFacts.le_of_lt hc))))
 
 include hc in
-theorem stretch_inner_pos (j : Nat) : 0 < B.inner j * c⁻¹ := Rat.mul_pos (B.inner_pos j) (inv_pos_rat hc)
+theorem stretch_inner_pos (j : Nat) : 0 < B.inner j * c⁻¹ := OrderedFieldFacts.mul_pos (B.inner_pos j) (inv_pos_rat hc)
 
 
 include hc hP in
 /-- A stretched piece between stretched ends is M times the original piece. -/
 theorem stretch_piece {x y : Rat} (hx : 0 < x) (hxy : x ≤ y) :
-    P (x * c⁻¹) (y * c⁻¹) (Rat.mul_pos hx (inv_pos_rat hc)) (stretch_le hc x y hxy) ≈ mul M (B.piece x y hx hxy) :=
+    P (x * c⁻¹) (y * c⁻¹) (OrderedFieldFacts.mul_pos hx (inv_pos_rat hc)) (stretch_le hc x y hxy) ≈ mul M (B.piece x y hx hxy) :=
   equal_trans (hP _ _ _ _) (mul_congr (equal_refl _)
     (piece_ends B (stretch_back hc x) (stretch_back hc y) _ _ hx hxy))
 
@@ -209,7 +209,7 @@ def stretch : ShellBounds where
     (equal_trans (mul_add _ _ _) (add_congr (equal_symm (hP _ _ _ _)) (equal_symm (hP _ _ _ _)))))
   piece_zero x hx := le_of_equal_le (equal_symm (hP _ _ _ _)) (equal_refl _)
     (le_trans (mul_le_mul_left_of_nonneg hM (B.piece_zero _ _))
-      (le_trans (mul_ofRat_le_first_cut hM Rat.le_refl) (fun _ => by simp only [ofRat]; constructive_linarith)))
+      (le_trans (mul_ofRat_le_first_cut hM OrderedFieldFacts.le_refl) (fun _ => by simp only [ofRat]; constructive_linarith)))
   inner j := B.inner j * c⁻¹
   outer j := B.outer j * c⁻¹
   inner_pos := stretch_inner_pos B hc
@@ -218,22 +218,22 @@ def stretch : ShellBounds where
   outer_le_succ j := stretch_le hc _ _ (B.outer_le_succ j)
   nearC := M.hi 0 * B.nearC
   farC := M.hi 0 * B.farC
-  nearC_nonneg := Rat.mul_nonneg (hM 0) B.nearC_nonneg
-  farC_nonneg := Rat.mul_nonneg (hM 0) B.farC_nonneg
+  nearC_nonneg := OrderedFieldFacts.mul_nonneg (hM 0) B.nearC_nonneg
+  farC_nonneg := OrderedFieldFacts.mul_nonneg (hM 0) B.farC_nonneg
   near_shell k := by
     have E := stretch_piece B hc M P hP (B.inner_pos (k + 1)) (B.inner_succ_le k)
     have d0 : 0 ≤ overNext k - overNext (k + 1) := by
       have := overNext_anti (Nat.le_succ k); constructive_linarith
     refine le_of_equal_le (equal_symm E) (equal_refl _)
       (le_trans (mul_le_mul_left_of_nonneg hM (B.near_shell k)) (le_trans
-        (mul_ofRat_le_first_cut hM (Rat.mul_nonneg B.nearC_nonneg d0)) (fun _ => by simp only [ofRat]; constructive_linarith)))
+        (mul_ofRat_le_first_cut hM (OrderedFieldFacts.mul_nonneg B.nearC_nonneg d0)) (fun _ => by simp only [ofRat]; constructive_linarith)))
   far_shell k := by
     have E := stretch_piece B hc M P hP (B.outer_pos k) (B.outer_le_succ k)
     have d0 : 0 ≤ overNext k - overNext (k + 1) := by
       have := overNext_anti (Nat.le_succ k); constructive_linarith
     refine le_of_equal_le (equal_symm E) (equal_refl _)
       (le_trans (mul_le_mul_left_of_nonneg hM (B.far_shell k)) (le_trans
-        (mul_ofRat_le_first_cut hM (Rat.mul_nonneg B.farC_nonneg d0)) (fun _ => by simp only [ofRat]; constructive_linarith)))
+        (mul_ofRat_le_first_cut hM (OrderedFieldFacts.mul_nonneg B.farC_nonneg d0)) (fun _ => by simp only [ofRat]; constructive_linarith)))
 
 include hM hP in
 /-- **The stretched area out to infinity** is M times the original: ∫₀^∞ M·f(ct) dt over shells = M · ∫ f, with
@@ -325,7 +325,7 @@ def scaleHeights (c : Rat) (hc : 0 ≤ c) (B : BoxHeights a b) : BoxHeights a b 
     obtain ⟨m, k⟩ := h n hn
     refine ⟨m, ?_⟩
     rw [gridSum_mul_left, gridSum_mul_left]
-    have := Rat.mul_le_mul_of_nonneg_left k hc
+    have := OrderedFieldFacts.mul_le_mul_of_nonneg_left k hc
     constructive_linarith
 
 /-- **The box-height setting of yield equal area of sum and sum of areas.** -/
@@ -443,7 +443,7 @@ variable (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {σ : Rat} (hσ0 : 0 < �
 
 /-- Pieces of t^(s−1)·e^(−xt) over touching intervals add up. -/
 theorem gammaRatePiece_join {p q r : Rat} (hp : 0 < p) (hpq : p ≤ q) (hqr : q ≤ r) :
-    gammaRatePiece S hS hx hp (Rat.le_trans hpq hqr) ≈
+    gammaRatePiece S hS hx hp (OrderedFieldFacts.le_trans hpq hqr) ≈
       add (gammaRatePiece S hS hx hp hpq) (gammaRatePiece S hS hx (lt_le_trans hp hpq) hqr) :=
   yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights _ _ _ (fun _ _ _ => equal_refl _)
     (fun _ _ _ => equal_refl _)
@@ -498,7 +498,7 @@ def piece (p q : Rat) (hp : 0 < p) (hpq : p ≤ q) : Bracket Rat := (F.box hp hp
 
 /-- Pieces over touching intervals add up. -/
 theorem piece_join {p q r : Rat} (hp : 0 < p) (hpq : p ≤ q) (hqr : q ≤ r) :
-    F.piece p r hp (Rat.le_trans hpq hqr) ≈ add (F.piece p q hp hpq) (F.piece q r (lt_le_trans hp hpq) hqr) :=
+    F.piece p r hp (OrderedFieldFacts.le_trans hpq hqr) ≈ add (F.piece p q hp hpq) (F.piece q r (lt_le_trans hp hpq) hqr) :=
   yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights _ _ _
     (fun t ht ht1 => equal_trans (F.box_height _ _ t ht1 (lt_le_trans hp ht1.1))
       (equal_symm (F.box_height _ _ t ht (lt_le_trans hp ht.1))))
@@ -613,7 +613,7 @@ def errorAt (t : Rat) (ht : 0 < t) : Bracket Rat := mul (ofRat W.K) (W.rateHeigh
 
 /-- Box heights of the main sum, built term by term. -/
 def mainHeights {p q : Rat} (hp : 0 < p) (hpq : p ≤ q) : Nat → BoxHeights p q
-  | 0 => scaleHeights 0 Rat.le_refl (W.rateBox 0 hp hpq)
+  | 0 => scaleHeights 0 OrderedFieldFacts.le_refl (W.rateBox 0 hp hpq)
   | k + 1 => addHeights (mainHeights hp hpq k) (smulHeights (W.a k) (W.rateBox k hp hpq))
 
 theorem mainHeights_height {p q : Rat} (hp : 0 < p) (hpq : p ≤ q) (t : Rat) (ht : p ≤ t ∧ t ≤ q) (ht0 : 0 < t) :
@@ -627,7 +627,7 @@ theorem mainHeights_area {p q : Rat} (hp : 0 < p) (hpq : p ≤ q) :
   | k + 1 => equal_trans (area_addHeights _ _) (add_congr (mainHeights_area hp hpq k) (smulHeights_area _ _))
 
 theorem mainPiece_join {p q r : Rat} (hp : 0 < p) (hpq : p ≤ q) (hqr : q ≤ r) :
-    ∀ k, W.mainPiece hp (Rat.le_trans hpq hqr) k ≈
+    ∀ k, W.mainPiece hp (OrderedFieldFacts.le_trans hpq hqr) k ≈
       add (W.mainPiece hp hpq k) (W.mainPiece (lt_le_trans hp hpq) hqr k)
   | 0 => by show ofRat (0 : Rat) ≈ add (ofRat (0 : Rat)) (ofRat (0 : Rat)); bracket_ring
   | k + 1 => by
@@ -727,10 +727,10 @@ def mainConst : Nat → Rat
   | k + 1 => mainConst k + absValue (W.a k) * ((W.termShells k).nearC + (W.termShells k).farC)
 
 theorem mainConst_nonneg : ∀ k, 0 ≤ W.mainConst k
-  | 0 => Rat.le_refl
+  | 0 => OrderedFieldFacts.le_refl
   | k + 1 => by
     have := mainConst_nonneg k
-    have := Rat.mul_nonneg (absValue_nonneg (W.a k))
+    have := OrderedFieldFacts.mul_nonneg (absValue_nonneg (W.a k))
       (show 0 ≤ (W.termShells k).nearC + (W.termShells k).farC by
         have := (W.termShells k).nearC_nonneg; have := (W.termShells k).farC_nonneg; constructive_linarith)
     simp only [mainConst]; constructive_linarith
@@ -789,12 +789,12 @@ def curveOutward : OutwardAreas where
   area := curveStep (W := W) (F := F)
   tail j := 2 * (W.tailConst * overNext j)
   tail_nonneg j := by
-    have := Rat.mul_nonneg W.tailConst_nonneg (Rat.le_of_lt (overNext_pos j)); constructive_linarith
+    have := OrderedFieldFacts.mul_nonneg W.tailConst_nonneg (OrderedFieldFacts.le_of_lt (overNext_pos j)); constructive_linarith
   tail_small ε hε := by
     obtain ⟨J, hJ⟩ := overNext_small (2 * W.tailConst) (by have := W.tailConst_nonneg; constructive_linarith) ε hε
     exact ⟨J, by have := hJ J (Nat.le_refl _); constructive_linarith⟩
   settle := settle_of_shared_bound _ (settleValue hF) (fun j => W.tailConst * overNext j)
-    (fun j m h => Rat.mul_le_mul_of_nonneg_left (overNext_anti h) W.tailConst_nonneg) (curve_within hF)
+    (fun j m h => OrderedFieldFacts.mul_le_mul_of_nonneg_left (overNext_anti h) W.tailConst_nonneg) (curve_within hF)
 
 /-- **The area under the curve out to infinity** is the main sum plus the remainder. -/
 theorem curve_toInfinity : (curveOutward hF).toInfinity ≈ settleValue hF :=

@@ -29,17 +29,17 @@ open Moves.Limits.GammaFractions Moves.Limits.GammaHalfSquare Moves.Limits.PiNum
 
 /-- **(x − y)^q ≤ x^q − y^q** for 0 ≤ y ≤ x: the gap between two q-th powers is at least the q-th power of the gap. -/
 theorem pow_sub_le_sub_pow {x y : Rat} (hy : 0 ≤ y) (hxy : y ≤ x) : ∀ Q : Nat, (x - y) ^ (Q + 1) ≤ x ^ (Q + 1) - y ^ (Q + 1)
-  | 0 => by rw [Nat.zero_add, Rat.pow_one, Rat.pow_one, Rat.pow_one]; exact Rat.le_refl
+  | 0 => by rw [Nat.zero_add, OrderedFieldFacts.pow_one, OrderedFieldFacts.pow_one, OrderedFieldFacts.pow_one]; exact OrderedFieldFacts.le_refl
   | Q + 1 => by
     have ih := pow_sub_le_sub_pow hy hxy Q
     have hd : 0 ≤ x - y := by constructive_linarith
     have hx : 0 ≤ x := by constructive_linarith
     have hA := (pow_between hd (show x - y ≤ x by constructive_linarith) (Q + 1)).1
     have hC := X_pow_nonneg hy (Q + 1)
-    have k1 := Rat.mul_le_mul_of_nonneg_left (show x - y ≤ x by constructive_linarith) hA
-    have k2 := Rat.mul_le_mul_of_nonneg_right ih hx
-    have k3 := Rat.mul_le_mul_of_nonneg_left hxy hC
-    rw [Rat.pow_succ (x - y), Rat.pow_succ x, Rat.pow_succ y]
+    have k1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left (show x - y ≤ x by constructive_linarith) hA
+    have k2 := OrderedFieldFacts.mul_le_mul_of_nonneg_right ih hx
+    have k3 := OrderedFieldFacts.mul_le_mul_of_nonneg_left hxy hC
+    rw [OrderedFieldFacts.pow_succ (x - y), OrderedFieldFacts.pow_succ x, OrderedFieldFacts.pow_succ y]
     generalize (x - y) ^ (Q + 1) = A at *
     generalize x ^ (Q + 1) = B at *
     generalize y ^ (Q + 1) = C at *
@@ -55,11 +55,11 @@ theorem le_of_pow_le {a b : Rat} (hb : 0 ≤ b) (Q : Nat) (h : a ^ (Q + 1) ≤ b
 /-- The halving cuts for a fraction's root are (1 + T)/2^m apart at step m. -/
 theorem rootCuts_width (Q : Nat) {T : Rat} (hT : 0 ≤ T) : ∀ m,
     (rootCuts Q T m).2 - (rootCuts Q T m).1 = (1 + T) * (1 / 2) ^ m
-  | 0 => by show 1 + T - 0 = (1 + T) * (1 / 2) ^ 0; rw [Rat.pow_zero]; constructive_linarith
+  | 0 => by show 1 + T - 0 = (1 + T) * (1 / 2) ^ 0; rw [OrderedFieldFacts.pow_zero]; constructive_linarith
   | m + 1 => by
     have ih := rootCuts_width Q hT m
     have s := (rootCuts_step Q hT m).2.2
-    rw [Rat.pow_succ]
+    rw [OrderedFieldFacts.pow_succ]
     generalize (1 / 2 : Rat) ^ m = h at *
     constructive_linarith
 
@@ -78,7 +78,7 @@ end Generic
 
 theorem rootError_halves (Q : Nat) (X0 : Rat) (m : Nat) : rootError Q X0 (m + 1) * 2 ≤ rootError Q X0 m := by
   simp only [rootError]
-  rw [Rat.pow_succ]
+  rw [OrderedFieldFacts.pow_succ]
   generalize (1 / 2 : Rat) ^ m = h
   generalize powSlope X0 (Q + 1) = L
   constructive_linarith
@@ -95,13 +95,13 @@ theorem root_lo_pow_close (Q : Nat) {T X0 : Rat} (hT : 0 ≤ T) (hX : 1 + T ≤ 
     T ≤ (rootCuts Q T m).1 ^ (Q + 1) + rootError Q X0 m := by
   have inv := rootCuts_inv Q hT m
   have sl := (slope_pow (X := X0) (Q + 1)) (rootCuts Q T m).1 (rootCuts Q T m).2 inv.1 inv.2.1
-    (Rat.le_trans inv.2.2.1 hX)
+    (OrderedFieldFacts.le_trans inv.2.2.1 hX)
   have s1 := sl.1
   simp only at s1
   rw [rootCuts_width Q hT m] at s1
   have hL := powSlope_nonneg (show 0 ≤ X0 by constructive_linarith) (Q + 1)
-  have w := Rat.mul_le_mul_of_nonneg_right hX (half_pow_nonneg m)
-  have w2 := Rat.mul_le_mul_of_nonneg_left w hL
+  have w := OrderedFieldFacts.mul_le_mul_of_nonneg_right hX (half_pow_nonneg m)
+  have w2 := OrderedFieldFacts.mul_le_mul_of_nonneg_left w hL
   have t := inv.2.2.2.2
   simp only [rootError]
   constructive_linarith
@@ -111,13 +111,13 @@ theorem root_hi_pow_close (Q : Nat) {T X0 : Rat} (hT : 0 ≤ T) (hX : 1 + T ≤ 
     (rootCuts Q T m).2 ^ (Q + 1) ≤ T + rootError Q X0 m := by
   have inv := rootCuts_inv Q hT m
   have sl := (slope_pow (X := X0) (Q + 1)) (rootCuts Q T m).1 (rootCuts Q T m).2 inv.1 inv.2.1
-    (Rat.le_trans inv.2.2.1 hX)
+    (OrderedFieldFacts.le_trans inv.2.2.1 hX)
   have s1 := sl.1
   simp only at s1
   rw [rootCuts_width Q hT m] at s1
   have hL := powSlope_nonneg (show 0 ≤ X0 by constructive_linarith) (Q + 1)
-  have w := Rat.mul_le_mul_of_nonneg_right hX (half_pow_nonneg m)
-  have w2 := Rat.mul_le_mul_of_nonneg_left w hL
+  have w := OrderedFieldFacts.mul_le_mul_of_nonneg_right hX (half_pow_nonneg m)
+  have w2 := OrderedFieldFacts.mul_le_mul_of_nonneg_left w hL
   have t := inv.2.2.2.1
   simp only [rootError]
   constructive_linarith
@@ -155,7 +155,7 @@ omit hX in
 theorem rootLo_nonneg (k : Nat) : 0 ≤ rootLo Q X k := (rootCuts_inv Q (loPos_nonneg X k) k).1
 
 theorem rootHi_nonneg (k : Nat) : 0 ≤ rootHi Q X k :=
-  Rat.le_trans (rootCuts_inv Q (hi_nonneg' X hX k) k).1 (rootCuts_inv Q (hi_nonneg' X hX k) k).2.1
+  OrderedFieldFacts.le_trans (rootCuts_inv Q (hi_nonneg' X hX k) k).1 (rootCuts_inv Q (hi_nonneg' X hX k) k).2.1
 
 omit hX in
 theorem rootLo_pow_le (k : Nat) : rootLo Q X k ^ (Q + 1) ≤ max 0 (X.lo k) :=
@@ -189,7 +189,7 @@ theorem root_ends_close (ε : Rat) (hε : 0 < ε) : ∃ k, rootHi Q X k - rootLo
     have c1 := rootLo_close Q X hX (j + k1)
     have c2 := rootHi_close Q X hX (j + k1)
     have w := gap_anti X (show k1 ≤ j + k1 by constructive_linarith)
-    have l := Rat.le_of_lt hε
+    have l := OrderedFieldFacts.le_of_lt hε
     have m0 := HalfSquare.le_max_right 0 (X.lo (j + k1))
     apply le_of_pow_le l Q
     generalize rootError Q (1 + X.hi 0) (j + k1) = r at *
@@ -287,7 +287,7 @@ theorem gamma_half_nonneg : ofRat (0 : Rat) ≤ gammaAtFraction 0 1 := fun n => 
   unfold scale
   simp only [dite_eq_left hc]
   show (0 : Rat) ≤ (((1 : Nat) : Rat) + 1) * (fracOutward 0 1).toInfinity.hi n
-  exact Rat.mul_nonneg hc h'
+  exact OrderedFieldFacts.mul_nonneg hc h'
 
 /-- **Γ(1/2) = √π.** Γ(1/2) ≥ 0 and its square is π (page 39), and √π is the only number ≥ 0 whose square is π. -/
 theorem gamma_half_equal_sqrt_pi : gammaAtFraction 0 1 ≈ rootOfNumber 1 pi pi_nonneg :=

@@ -222,13 +222,13 @@ theorem col_strip (s : Rat) {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) :
   have Ey := (exp_neg_between_zero_and_two_over _ (row_nonneg y s)).1
   have Ex := (exp_neg_between_zero_and_two_over _ (row_nonneg x s)).1
   have hK0 : 0 ≤ (2 * (1 + s * s))⁻¹ * (y * y + (y * s) * (y * s) - (x * x + (x * s) * (x * s))) :=
-    Rat.mul_nonneg hk0 (by constructive_linarith)
+    OrderedFieldFacts.mul_nonneg hk0 (by constructive_linarith)
   have lowK : (y - x) * x ≤ (2 * (1 + s * s))⁻¹ * (y * y + (y * s) * (y * s) - (x * x + (x * s) * (x * s))) := by
     constructive_linarith
   have highK : (2 * (1 + s * s))⁻¹ * (y * y + (y * s) * (y * s) - (x * x + (x * s) * (x * s))) ≤ (y - x) * y := by
     constructive_linarith
   constructor
-  · exact le_trans (scale_mul_ofRat _ _ _).1 (le_trans (scale_le_scale_of_factor (Rat.mul_nonneg (by constructive_linarith) hx) lowK Ey)
+  · exact le_trans (scale_mul_ofRat _ _ _).1 (le_trans (scale_le_scale_of_factor (OrderedFieldFacts.mul_nonneg (by constructive_linarith) hx) lowK Ey)
       (le_trans (scale_mul_ofRat_right _ _ _).2 (le_trans (scale_le_scale_of_nonneg hk0
         (le_sub_of_add_le (exp_drop_ge hqx hq))) e.2)))
   · exact le_trans e.1 (le_trans (scale_le_scale_of_nonneg hk0 (sub_le_of_le_add (exp_drop_le hqx hq)))
@@ -250,7 +250,7 @@ theorem col_area_equal_rule (R : Rat) (hR : 0 ≤ R) (s : Rat) :
       (neg_holds (ofRat_holds 1 n)), by rw [show (1 : Rat) + -1 = 0 by decide +kernel]; exact ofRat_holds 0 n⟩)
   refine equal_trans (scale_congr_of_nonneg hk0 z) ?_
   exact yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨_ * 0, scale_holds _ (ofRat_holds 0 n), by rw [Rat.mul_zero]; exact ofRat_holds 0 n⟩
+    ⟨_ * 0, scale_holds _ (ofRat_holds 0 n), by rw [OrderedFieldFacts.mul_zero]; exact ofRat_holds 0 n⟩
 
 /-! ## Floors and ceilings sharpening with precision -/
 
@@ -258,7 +258,7 @@ theorem gridSum_le_of {a b : Rat} (hab : a ≤ b) (h h' : Rat → Rat → Rat) (
     (hh : ∀ k, k < boxCount n → h (boxPoint a b n k) (boxPoint a b n (k + 1)) ≤ h' (boxPoint a b n k) (boxPoint a b n (k + 1))) :
     gridSum a b h n ≤ gridSum a b h' n := by
   unfold gridSum
-  exact CircleOp.E.rsum_le _ _ _ fun k hk => Rat.mul_le_mul_of_nonneg_right (hh k hk) (boxWidth_nonneg hab n)
+  exact CircleOp.E.rsum_le _ _ _ fun k hk => OrderedFieldFacts.mul_le_mul_of_nonneg_right (hh k hk) (boxWidth_nonneg hab n)
 
 theorem gridSum_nonneg_of {a b : Rat} (hab : a ≤ b) (h : Rat → Rat → Rat) (n : Nat) (hh : ∀ x y, 0 ≤ h x y) :
     0 ≤ gridSum a b h n := by
@@ -326,7 +326,7 @@ theorem col_height_anti {t s s' : Rat} (ht : 0 ≤ t) (hs : 0 ≤ s) (hss : s �
   rw [col_q, col_q]
   have h1 := sq_le_sq_of hs hss
   have h2 := Moves.Missing.sq_nonneg t
-  exact Rat.mul_le_mul_of_nonneg_left (by constructive_linarith) h2
+  exact OrderedFieldFacts.mul_le_mul_of_nonneg_left (by constructive_linarith) h2
 
 theorem cell_floor (m : Nat) {x0 x1 s s1 t : Rat} (h0 : 0 ≤ x0) (h01 : x0 ≤ x1) (h1R : x1 ≤ R) (hs : 0 ≤ s)
     (hss : s ≤ s1) (ht0 : x0 ≤ t) (ht1 : t ≤ x1) :
@@ -396,7 +396,7 @@ theorem wedge_cols (nx m : Nat) {s0 s1 : Rat} (h0 : 0 ≤ s0) (h01 : s0 ≤ s1) 
 
 theorem col_floor_sum_le (s : Rat) (m n : Nat) : gridSum 0 R ((colSide R hR s).floor m) n ≤ R * 2 * (R - 0) := by
   have hf : exp (-(0 * 0 + (0 * s) * (0 * s))) ≤ ofRat (2 : Rat) := by
-    have := (exp_neg_between_zero_and_two_over 0 Rat.le_refl).2
+    have := (exp_neg_between_zero_and_two_over 0 OrderedFieldFacts.le_refl).2
     rw [show (2 : Rat) * (1 + 0)⁻¹ = 2 by decide +kernel] at this
     rwa [show -(0 * 0 + (0 * s) * (0 * s)) = (-0 : Rat) by constructive_linarith]
   have lo : ofRat (gridSum 0 R ((colSide R hR s).floor m) n) ≤ (colSide R hR s).toBoxHeights.area :=
@@ -421,7 +421,7 @@ theorem wedge_gap (ε : Rat) (hε : 0 < ε) : ∃ nx ns m,
     (fun j => by
       by_cases hj : j ≤ boxCount ns
       · obtain ⟨m0, hm0⟩ := hN N (Nat.le_refl _) j hj
-        exact ⟨m0, fun m hm _ => Rat.le_trans (RisingFallingPrecision.grid_gap_anti _ hm N) hm0⟩
+        exact ⟨m0, fun m hm _ => OrderedFieldFacts.le_trans (RisingFallingPrecision.grid_gap_anti _ hm N) hm0⟩
       · exact ⟨0, fun _ _ hj' => absurd hj' hj⟩) (boxCount ns)
   refine ⟨N, ns, M, ?_⟩
   rw [gridSum_swap 0 R 0 1 (wedgeCeiling R hR M) N ns, gridSum_swap 0 R 0 1 (wedgeFloor R hR M) N ns]
@@ -443,8 +443,8 @@ theorem wedge_gap (ε : Rat) (hε : 0 < ε) : ∃ nx ns m,
   have top : 0 ≤ Cm (sj K) := gridSum_nonneg_of hR _ N (RisingFallingPrecision.floor_nonneg _ M)
   have bot : Cm (sj 0) ≤ R * 2 * (R - 0) := col_floor_sum_le R hR _ M N
   have hns' : w * (R * 2 * (R - 0)) ≤ ε / 2 := hns
-  have m1 := Rat.mul_le_mul_of_nonneg_right bound hw0
-  have m2 := Rat.mul_le_mul_of_nonneg_right (show Cm (sj 0) - Cm (sj K) ≤ R * 2 * (R - 0) by constructive_linarith) hw0
+  have m1 := OrderedFieldFacts.mul_le_mul_of_nonneg_right bound hw0
+  have m2 := OrderedFieldFacts.mul_le_mul_of_nonneg_right (show Cm (sj 0) - Cm (sj K) ≤ R * 2 * (R - 0) by constructive_linarith) hw0
   have e1 : (K : Rat) * (ε / 2) * w = ε / 2 * (w * (K : Rat)) := by constructive_linarith
   rw [hwK] at e1
   show rsum (fun k => Cp (sj k) - Cm (sj (k + 1))) K * w ≤ ε
@@ -467,21 +467,21 @@ theorem angleRate_anti {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) : angleRate y 
   unfold angleRate
   exact ToInfinity.inv_le_inv_of_le (by have := Moves.Missing.sq_nonneg x; constructive_linarith) (by have := sq_le_sq_of hx hxy; constructive_linarith)
 
-theorem angleRate_nonneg (s : Rat) : 0 ≤ angleRate s := Rat.le_of_lt (GregoryAngle.inv_one_add_sq s).1
+theorem angleRate_nonneg (s : Rat) : 0 ≤ angleRate s := OrderedFieldFacts.le_of_lt (GregoryAngle.inv_one_add_sq s).1
 
 /-- The angle area climbs across [u, v] by between (v − u)/(1 + v²) and (v − u)/(1 + u²). -/
 theorem angleArea_rise {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) :
-    ofRat ((v - u) * angleRate v) ≤ sub (angleArea v (Rat.le_trans hu huv)) (angleArea u hu) ∧
-      sub (angleArea v (Rat.le_trans hu huv)) (angleArea u hu) ≤ ofRat ((v - u) * angleRate u) := by
-  have hv := Rat.le_trans hu huv
-  have hs : SlopeBound angleRate u v 1 := slopeBound_right (angleRate_slope (a := 0) (b := v) Rat.le_refl) hu
+    ofRat ((v - u) * angleRate v) ≤ sub (angleArea v (OrderedFieldFacts.le_trans hu huv)) (angleArea u hu) ∧
+      sub (angleArea v (OrderedFieldFacts.le_trans hu huv)) (angleArea u hu) ≤ ofRat ((v - u) * angleRate u) := by
+  have hv := OrderedFieldFacts.le_trans hu huv
+  have hs : SlopeBound angleRate u v 1 := slopeBound_right (angleRate_slope (a := 0) (b := v) OrderedFieldFacts.le_refl) hu
   have split := yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve hu huv (by decide)
-    (angleRate_slope (a := 0) (b := v) Rat.le_refl)
+    (angleRate_slope (a := 0) (b := v) OrderedFieldFacts.le_refl)
   have piece : areaUnder angleRate u v 1 huv (by decide) hs ≈ sub (angleArea v hv) (angleArea u hu) :=
     right_equal_sub_of_add_equal (equal_symm split) (equal_refl _)
-  have lo := yield_area_monotone_in_curve_of_fraction_curves huv Rat.le_refl (by decide)
+  have lo := yield_area_monotone_in_curve_of_fraction_curves huv OrderedFieldFacts.le_refl (by decide)
     (Moves.Limits.ChainRule.slope_const (angleRate v) u v) hs (fun x hx hxv => angleRate_anti (by constructive_linarith) hxv)
-  have hi := yield_area_monotone_in_curve_of_fraction_curves huv (by decide) Rat.le_refl hs
+  have hi := yield_area_monotone_in_curve_of_fraction_curves huv (by decide) OrderedFieldFacts.le_refl hs
     (Moves.Limits.ChainRule.slope_const (angleRate u) u v) (fun x hx _ => angleRate_anti hu hx)
   have c1 := ExpOfLog.area_const_equal huv (angleRate v)
   have c2 := ExpOfLog.area_const_equal huv (angleRate u)
@@ -489,14 +489,14 @@ theorem angleArea_rise {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) :
     show (v - u) * angleRate u = angleRate u * (v - u) by constructive_linarith]
   exact ⟨le_of_equal_le c1 piece lo, le_of_equal_le piece c2 hi⟩
 
-theorem angleArea_zero : angleArea 0 Rat.le_refl ≈ ofRat (0 : Rat) := by
-  have lo := yield_area_monotone_in_curve_of_fraction_curves (Rat.le_refl : (0 : Rat) ≤ 0) Rat.le_refl (by decide)
-    (Moves.Limits.ChainRule.slope_const 0 0 0) (angleRate_slope (a := 0) (b := 0) Rat.le_refl) (fun x _ _ => angleRate_nonneg x)
-  have hi := yield_area_monotone_in_curve_of_fraction_curves (Rat.le_refl : (0 : Rat) ≤ 0) (by decide) Rat.le_refl
-    (angleRate_slope (a := 0) (b := 0) Rat.le_refl) (Moves.Limits.ChainRule.slope_const 1 0 0)
+theorem angleArea_zero : angleArea 0 OrderedFieldFacts.le_refl ≈ ofRat (0 : Rat) := by
+  have lo := yield_area_monotone_in_curve_of_fraction_curves (OrderedFieldFacts.le_refl : (0 : Rat) ≤ 0) OrderedFieldFacts.le_refl (by decide)
+    (Moves.Limits.ChainRule.slope_const 0 0 0) (angleRate_slope (a := 0) (b := 0) OrderedFieldFacts.le_refl) (fun x _ _ => angleRate_nonneg x)
+  have hi := yield_area_monotone_in_curve_of_fraction_curves (OrderedFieldFacts.le_refl : (0 : Rat) ≤ 0) (by decide) OrderedFieldFacts.le_refl
+    (angleRate_slope (a := 0) (b := 0) OrderedFieldFacts.le_refl) (Moves.Limits.ChainRule.slope_const 1 0 0)
     (fun x _ _ => by unfold angleRate; exact (GregoryAngle.inv_one_add_sq x).2.1)
-  have c1 := ExpOfLog.area_const_equal (Rat.le_refl : (0 : Rat) ≤ 0) 0
-  have c2 := ExpOfLog.area_const_equal (Rat.le_refl : (0 : Rat) ≤ 0) 1
+  have c1 := ExpOfLog.area_const_equal (OrderedFieldFacts.le_refl : (0 : Rat) ≤ 0) 0
+  have c2 := ExpOfLog.area_const_equal (OrderedFieldFacts.le_refl : (0 : Rat) ≤ 0) 1
   rw [show (0 : Rat) * (0 - 0) = 0 by decide +kernel] at c1
   rw [show (1 : Rat) * (0 - 0) = 0 by decide +kernel] at c2
   exact ⟨le_trans hi c2.1, le_trans c1.2 lo⟩
@@ -530,12 +530,12 @@ theorem angle_box_area (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) :
     apply sub_zero_right
     refine equal_trans (mul_congr (equal_refl C) angleArea_zero) ?_
     exact yield_equal_by_shared_point_at_every_step _ _ fun n =>
-      ⟨C.lo n * 0, mul_holds (holds_lo C n) (ofRat_holds 0 n), by rw [Rat.mul_zero]; exact ofRat_holds 0 n⟩
+      ⟨C.lo n * 0, mul_holds (holds_lo C n) (ofRat_holds 0 n), by rw [OrderedFieldFacts.mul_zero]; exact ofRat_holds 0 n⟩
 
 /-! ## Step 4: A(R)² between (1 − e^(−R²))·π/4 and π/4 -/
 
 theorem exp_neg_le_one {x : Rat} (hx : 0 ≤ x) : exp (-x) ≤ ofRat (1 : Rat) := by
-  refine le_trans (exp_neg_antitone Rat.le_refl hx) ?_
+  refine le_trans (exp_neg_antitone OrderedFieldFacts.le_refl hx) ?_
   rw [show (-0 : Rat) = 0 by decide +kernel]; exact exp_zero_equal_one.1
 
 section Generic

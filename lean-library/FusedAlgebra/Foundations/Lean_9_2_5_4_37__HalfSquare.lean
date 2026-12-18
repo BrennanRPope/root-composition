@@ -28,7 +28,7 @@ open Moves.Limits.GammaFractions Moves.Limits.GammaOfNumber Moves.Limits.GammaSt
 -- To move to OrderedFieldFacts
 -- The order facts of core's `max` and `min` on a decidable linear order (`maxOfLe` and `minOfLe`, which `Rat`'s `max`
 -- and `min` are), proved without choice by splitting on the decidable comparison. Mathlib: `le_max_left`,
--- `le_max_right`, `max_le`, `min_le_left`, `min_le_right`, `lt_min`.
+-- `le_max_right`, `max_le`, `max_eq_left`, `max_eq_right`, `min_le_left`, `min_le_right`, `lt_min`.
 
 section MaxFacts
 variable {α : Type} [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [DecidableLE α]
@@ -54,6 +54,18 @@ theorem max_le {a b c : α} (ha : a ≤ c) (hb : b ≤ c) : max a b ≤ c := by
   split
   · exact hb
   · exact ha
+
+theorem max_eq_left {a b : α} (h : b ≤ a) : max a b = a := by
+  show (if a ≤ b then b else a) = a
+  split
+  · rename_i h'; exact Std.IsPartialOrder.le_antisymm b a h h'
+  · rfl
+
+theorem max_eq_right {a b : α} (h : a ≤ b) : max a b = b := by
+  show (if a ≤ b then b else a) = b
+  split
+  · rfl
+  · rename_i h'; exact absurd h h'
 
 attribute [local instance] minOfLe
 
@@ -196,7 +208,7 @@ theorem yield_area_equal_by_antiderivative_of_rising_falling (R : RisingFalling 
       scale (y - x) (mul (R.rising x hx) (R.falling y hy)) ≤ sub (Φ y hy) (Φ x hx))
     (hhi : ∀ x y (hx : a ≤ x ∧ x ≤ b) (hy : a ≤ y ∧ y ≤ b), x ≤ y →
       sub (Φ y hy) (Φ x hx) ≤ scale (y - x) (mul (R.rising y hy) (R.falling x hx))) :
-    R.toBoxHeights.area ≈ sub (Φ b ⟨R.le, Rat.le_refl⟩) (Φ a ⟨Rat.le_refl, R.le⟩) := by
+    R.toBoxHeights.area ≈ sub (Φ b ⟨R.le, OrderedFieldFacts.le_refl⟩) (Φ a ⟨OrderedFieldFacts.le_refl, R.le⟩) := by
   have hab := R.le
   apply R.toBoxHeights.yield_equal_area_of_box_heights_by_squeeze
   intro n m
@@ -206,8 +218,8 @@ theorem yield_area_equal_by_antiderivative_of_rising_falling (R : RisingFalling 
   have hw0 : 0 ≤ boxWidth a b n := by
     have := hw 0; have := boxPoint_mono hab n (show 0 ≤ 1 by constructive_linarith); constructive_linarith
   have ends : sub (atPt Φ (boxPoint a b n (boxCount n))) (atPt Φ (boxPoint a b n 0)) =
-      sub (Φ b ⟨R.le, Rat.le_refl⟩) (Φ a ⟨Rat.le_refl, R.le⟩) := by
-    rw [boxPoint_count, boxPoint_zero, atPt_of ⟨R.le, Rat.le_refl⟩, atPt_of ⟨Rat.le_refl, R.le⟩]
+      sub (Φ b ⟨R.le, OrderedFieldFacts.le_refl⟩) (Φ a ⟨OrderedFieldFacts.le_refl, R.le⟩) := by
+    rw [boxPoint_count, boxPoint_zero, atPt_of ⟨R.le, OrderedFieldFacts.le_refl⟩, atPt_of ⟨OrderedFieldFacts.le_refl, R.le⟩]
   constructor
   · show ofRat (gridSum a b (R.floor m) n) ≤ _
     rw [← ends]; unfold gridSum
@@ -220,7 +232,7 @@ theorem yield_area_equal_by_antiderivative_of_rising_falling (R : RisingFalling 
     have l := hlo _ _ h1 h2 (by have := hw k; constructive_linarith)
     rw [hw k] at l
     refine le_trans ?_ l
-    rw [Rat.mul_comm]
+    rw [OrderedFieldFacts.mul_comm]
     exact ofRat_le_scale hw0 (floor_le_mul R m h1 h2)
   · show _ ≤ ofRat (gridSum a b (R.ceiling m) n)
     rw [← ends]; unfold gridSum
@@ -233,7 +245,7 @@ theorem yield_area_equal_by_antiderivative_of_rising_falling (R : RisingFalling 
     have u := hhi _ _ h1 h2 (by have := hw k; constructive_linarith)
     rw [hw k] at u
     refine le_trans u ?_
-    rw [Rat.mul_comm]
+    rw [OrderedFieldFacts.mul_comm]
     exact scale_le_ofRat hw0 (mul_le_ceiling R m h1 h2)
 
 /-! ## The bell e^(−t²) and its area A(x) from 0 to x -/
@@ -260,10 +272,10 @@ def bellOn (A X : Rat) (hA : 0 ≤ A) (hAX : A ≤ X) : RisingFalling A X where
   rising_nonneg _ _ := fun _ => by show (0 : Rat) ≤ 1; decide
   falling_nonneg t _ := bell_nonneg t
   rises _ _ _ _ _ := le_refl _
-  falls _ _ hx _ hxy := bell_falls (Rat.le_trans hA hx.1) hxy
+  falls _ _ hx _ hxy := bell_falls (OrderedFieldFacts.le_trans hA hx.1) hxy
 
 /-- **A(X)**: the area under the bell from 0 to X. -/
-def bellArea (X : Rat) (hX : 0 ≤ X) : Bracket Rat := (bellOn 0 X Rat.le_refl hX).toBoxHeights.area
+def bellArea (X : Rat) (hX : 0 ≤ X) : Bracket Rat := (bellOn 0 X OrderedFieldFacts.le_refl hX).toBoxHeights.area
 
 theorem bellArea_congr {u v : Rat} (h : u = v) (hu : 0 ≤ u) (hv : 0 ≤ v) : bellArea u hu ≈ bellArea v hv := by
   subst h; exact equal_refl _
@@ -290,28 +302,28 @@ theorem scale_zero_equal (X : Bracket α) : scale 0 X ≈ ofRat (0 : α) :=
 
 end Generic
 
-theorem bellArea_zero : bellArea 0 Rat.le_refl ≈ ofRat (0 : Rat) := by
-  obtain ⟨l, r⟩ := bellOn_area_between (u := 0) (v := 0) Rat.le_refl Rat.le_refl
+theorem bellArea_zero : bellArea 0 OrderedFieldFacts.le_refl ≈ ofRat (0 : Rat) := by
+  obtain ⟨l, r⟩ := bellOn_area_between (u := 0) (v := 0) OrderedFieldFacts.le_refl OrderedFieldFacts.le_refl
   rw [show (0 : Rat) - 0 = 0 by constructive_linarith] at l r
   exact ⟨le_trans r (scale_zero_equal _).1, le_trans (scale_zero_equal _).2 l⟩
 
 /-- **The rise of A**: A(v) − A(u) is between (v − u)·e^(−v²) and (v − u)·e^(−u²). -/
 theorem bellArea_rise {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) :
-    scale (v - u) (exp (-(v * v))) ≤ sub (bellArea v (Rat.le_trans hu huv)) (bellArea u hu) ∧
-    sub (bellArea v (Rat.le_trans hu huv)) (bellArea u hu) ≤ scale (v - u) (exp (-(u * u))) := by
+    scale (v - u) (exp (-(v * v))) ≤ sub (bellArea v (OrderedFieldFacts.le_trans hu huv)) (bellArea u hu) ∧
+    sub (bellArea v (OrderedFieldFacts.le_trans hu huv)) (bellArea u hu) ≤ scale (v - u) (exp (-(u * u))) := by
   have sp := yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights
-    (bellOn 0 v Rat.le_refl (Rat.le_trans hu huv)).toBoxHeights (bellOn 0 u Rat.le_refl hu).toBoxHeights
+    (bellOn 0 v OrderedFieldFacts.le_refl (OrderedFieldFacts.le_trans hu huv)).toBoxHeights (bellOn 0 u OrderedFieldFacts.le_refl hu).toBoxHeights
     (bellOn u v hu huv).toBoxHeights (fun _ _ _ => equal_refl _) (fun _ _ _ => equal_refl _)
   have e := right_equal_sub_of_add_equal (equal_symm sp) (equal_refl _)
   obtain ⟨l, r⟩ := bellOn_area_between hu huv
   exact ⟨le_trans l e.1, le_trans e.2 r⟩
 
 theorem bellArea_nonneg {x : Rat} (hx : 0 ≤ x) : ofRat (0 : Rat) ≤ bellArea x hx := by
-  have r := (bellArea_rise (u := 0) Rat.le_refl hx).1
+  have r := (bellArea_rise (u := 0) OrderedFieldFacts.le_refl hx).1
   have z := zero_le_scale (show 0 ≤ x - 0 by constructive_linarith) (bell_nonneg x)
   exact le_trans (le_trans z r) (sub_zero_right _ bellArea_zero).1
 
-theorem bellArea_mono {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) : bellArea u hu ≤ bellArea v (Rat.le_trans hu huv) :=
+theorem bellArea_mono {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) : bellArea u hu ≤ bellArea v (OrderedFieldFacts.le_trans hu huv) :=
   le_of_zero_le_sub (le_trans (zero_le_scale (by constructive_linarith) (bell_nonneg v)) (bellArea_rise hu huv).1)
 
 /-! ## Half the square -/
@@ -402,7 +414,7 @@ def rowSide (x : Rat) (hx : 0 ≤ x) : RisingFalling 0 1 where
   falling_nonneg s _ := (exp_neg_between_zero_and_two_over _ (row_nonneg x s)).1
   rises _ _ _ _ _ := le_refl _
   falls s t hs _ hst := exp_neg_antitone (row_nonneg x s)
-    (by have := sq_le_sq_of (Rat.mul_nonneg hx hs.1) (Rat.mul_le_mul_of_nonneg_left hst hx); constructive_linarith)
+    (by have := sq_le_sq_of (OrderedFieldFacts.mul_nonneg hx hs.1) (OrderedFieldFacts.mul_le_mul_of_nonneg_left hst hx); constructive_linarith)
 
 theorem exp_split (p q : Rat) : exp (-(p + q)) ≈ mul (exp (-p)) (exp (-q)) := by
   rw [show -(p + q) = -p + -q by constructive_linarith]; exact BracketConstructiveReals.BracketConstructiveReal.exact (exp_add_equal_mul _ _)
@@ -425,21 +437,21 @@ theorem row_area_equal_bell_times_bell_area (x : Rat) (hx : 0 ≤ x) :
     (rowSide x hx).toBoxHeights.area ≈ mul (exp (-(x * x))) (bellArea x hx) := by
   have E0 := bell_nonneg x
   refine equal_trans (yield_area_equal_by_antiderivative_of_rising_falling (rowSide x hx)
-    (fun s hs => mul (exp (-(x * x))) (bellArea (x * s) (Rat.mul_nonneg hx hs.1))) ?_ ?_) ?_
+    (fun s hs => mul (exp (-(x * x))) (bellArea (x * s) (OrderedFieldFacts.mul_nonneg hx hs.1))) ?_ ?_) ?_
   · intro s t hs ht hst
     show scale (t - s) (mul (ofRat x) (exp (-(x * x + (x * t) * (x * t))))) ≤
       sub (mul (exp (-(x * x))) (bellArea (x * t) _)) (mul (exp (-(x * x))) (bellArea (x * s) _))
-    have rise := bellArea_rise (Rat.mul_nonneg hx hs.1) (Rat.mul_le_mul_of_nonneg_left hst hx)
+    have rise := bellArea_rise (OrderedFieldFacts.mul_nonneg hx hs.1) (OrderedFieldFacts.mul_le_mul_of_nonneg_left hst hx)
     refine le_trans (row_strip x s t ((x * t) * (x * t)) hst).1 (le_trans (mul_le_mul_left_of_nonneg E0 rise.1) (mul_sub_right _ _ _).1)
   · intro s t hs ht hst
     show sub (mul (exp (-(x * x))) (bellArea (x * t) _)) (mul (exp (-(x * x))) (bellArea (x * s) _)) ≤
       scale (t - s) (mul (ofRat x) (exp (-(x * x + (x * s) * (x * s)))))
-    have rise := bellArea_rise (Rat.mul_nonneg hx hs.1) (Rat.mul_le_mul_of_nonneg_left hst hx)
+    have rise := bellArea_rise (OrderedFieldFacts.mul_nonneg hx hs.1) (OrderedFieldFacts.mul_le_mul_of_nonneg_left hst hx)
     exact le_trans (mul_sub_right _ _ _).2
       (le_trans (mul_le_mul_left_of_nonneg E0 rise.2) (row_strip x s t ((x * s) * (x * s)) hst).2)
   · show sub (mul (exp (-(x * x))) (bellArea (x * 1) _)) (mul (exp (-(x * x))) (bellArea (x * 0) _)) ≈ _
     refine equal_trans (sub_zero_right _ (equal_trans (mul_congr (equal_refl _)
-      (equal_trans (bellArea_congr (by constructive_linarith) _ Rat.le_refl) bellArea_zero)) ?_)) ?_
+      (equal_trans (bellArea_congr (by constructive_linarith) _ OrderedFieldFacts.le_refl) bellArea_zero)) ?_)) ?_
     · exact yield_equal_by_shared_point_at_every_step _ _ fun n =>
         ⟨(exp (-(x * x))).lo n * 0, mul_holds (holds_lo _ n) (ofRat_holds 0 n), by
           rw [show (exp (-(x * x))).lo n * 0 = 0 by constructive_linarith]; exact ofRat_holds 0 n⟩
