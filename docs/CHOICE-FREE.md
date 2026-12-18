@@ -284,6 +284,19 @@ their checked versions are in the library.
   `OrderedFieldFacts.WholeNumbersUnbounded` (every element has a whole number at or above it, the field saying which);
   its doc comment names the Archimedean property as the familiar term. Brennan, on a call: "I want to avoid ego";
   "it's just too much ego in math right now". Its `Rat` instance swapped names on the to-do list.
+- **Dec 18, 2026: log, i, angle addition, cos and sin of a number (batch D, pages 9.2.5.4.6 to 13 and 52;
+  6274 → 6142).** log y for every y > 0 (page 6, with its worked values log 2 and log 10 now on the fractions of
+  page 9.2.5.7), i as the quarter turn and e^(it) = cos t + i sin t (page 8), angle addition (page 9), cos and sin of a
+  number with cos² + sin² = 1 and both addition formulas for numbers (page 10), the step algebra of Gregory's angle
+  (page 11) and the angle algebra of page 12 now hold in any ordered field with whole numbers unbounded; pages 6, 9 and
+  10 are wholly free of choice. 132 names came off. What stays on the list rests on page 0.3.2, whose Gregory sums
+  (`gt`, `greg`, `machinLo`, `machinHi`) are stated on core `Rat`: π (page 7) and everything built on it (π/2, cos π,
+  Euler's identity, Machin's angle, twice arctan as a number), plus page 52, whose curves (pages 16, 17, 19) are still
+  on `Rat`. Those `Rat` proofs swapped `grind` for the constructive provers where they reach; 32 `grind` steps (all on page 11, most in `walk_end`)
+  stay, mostly where `constructive_linarith` hits Lean's recursion limit on numerals past a few dozen (it reads
+  numbers in unary) or reads a hypothesis whose type is a `Strictness`/`ProductInput` wrapper without unfolding it.
+  Call sites on pages 31, 32, 33, 35, 42, 43, 46 and the move examples now say `Rat` where a bare numeral no longer
+  fixes the field.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
