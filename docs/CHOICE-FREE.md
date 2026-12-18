@@ -164,6 +164,7 @@ their checked versions are in the library.
   declaration's type and value, not the field types of a structure it names). Equality, the heights on an interval
   or a rectangle, Watson's setting and the whole number above Γ's argument were made generic or reworded so none
   went on the list; the gap in the check is worth closing when fractions move to our own (page 9.2.5.7).
+- **Dec 18, 2026: the number pages split into batches** (Brennan: "Split them"). The shared brief and the batch table are in [CHOICE-FREE-BATCHES.md](CHOICE-FREE-BATCHES.md).
 - **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
   facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
