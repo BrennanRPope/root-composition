@@ -1,6 +1,6 @@
 # The growth dial: exponential growth as one turn of the operation's dial
 
-**Tree [1.2.5-S](../../../docs/TREE.md)** · solid · 1 Dials › 1.2 Homothety dial k
+**Tree [1.2.5-S](../../../docs/TREE.md)** · solid · 1 Dials › 1.2 Trace dial k
 
 > **Names:** some words or symbols on this page (wall, rung, growth dial, Tsallis q) also mean something else
 > elsewhere. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) lists them.

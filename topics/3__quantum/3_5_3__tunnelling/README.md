@@ -49,7 +49,7 @@ the sphere, plain addition on the flat plane, ∘₂ in the hyperbolic plane.
 - **Already known vs new here.** The averages are classical (each field has its own: Anderson, Thouless, Abrahams and
   Fisher 1980 for barriers; Matsui 1993 for the piling-up lemma; Flory for the freely rotating chain). The barrier
   as an SU(1,1) element and a Lorentz-type boost is known (Monzón, Sánchez-Soto and coauthors, multilayer optics).
-  **New here:** one formula, k = −2K, that puts all four on the homothety dial, and the identification of the barrier
+  **New here:** one formula, k = −2K, that puts all four on the trace dial, and the identification of the barrier
   with twisted-boosts' B_q at q = −1.
 
 ## 2. One interference, three arithmetics
@@ -201,7 +201,7 @@ against rungs used: exact data keeps improving; noisy data turns around where th
 
 ![Fig 6](figures/fig6-dial-line.png)
 
-**Fig 6.** The homothety line. Means sit at k = −2K, typical values at k = −K, flat geometry and the pair's mean
+**Fig 6.** The trace-dial line. Means sit at k = −2K, typical values at k = −K, flat geometry and the pair's mean
 transmission at k = 0.
 
 ## Leads, judged on their own merits

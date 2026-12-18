@@ -20,7 +20,7 @@ Rigor says how sure we are; importance says how much a row matters (Brennan, Dec
 |---|---|---|---|---|---|
 | C26 | open | result | Open: shifting a non-spinning black hole's source along its axis by i·a (the Newman–Janis shift) gives Kerr in the … | Base 3 if it holds: it would explain why the Newman–Janis shift works, a puzzle in gravity, from i being a dial setting. | Open: the page says the operation does not explain it yet. |
 
-By importance: 8 at 0 (foundation), 30 at 1 (restates), 104 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 103 scores hinge on open work; each says how in its entry below.
+By importance: 9 at 0 (foundation), 30 at 1 (restates), 104 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 103 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -42,12 +42,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 67 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **theorem** | 68 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
 | **checked result** | 72 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 3 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 18 known, 108 known results read through the operation, 6 not found in print, 12 unsure. 76 are bounds. Write-ups: 137 ready, 7 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 18 known, 109 known results read through the operation, 6 not found in print, 12 unsure. 76 are bounds. Write-ups: 137 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -83,6 +83,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C140 | theorem | 1 | ready | reframing | Written by its slope's prime exponents, the operation is plain adding of exponent arrows (undoing reverses one, the … | C01, C123, C138 |
 | C141 | theorem | 2 | ready | reframing, bound | In prime exponents the operation's whole cost sits in the shift a ↦ 1 + k·a: a whole number and the next share no … | C140 |
 | C142 | theorem | 1 | ready | reframing | As continued fractions, numbers are exact and compare term by term (the first differing term decides, flipped at odd … | C01, C123, C138, C140 |
+| C145 | theorem | 0 | draft | reframing | The undo (core result 2.12): on every dial k and over any commutative semiring, an element that carries an undo a⁻ (a … | C01 |
 | C23 | checked result | 2 | ready | unsure, bound | The operation runs unchanged on matrices, number systems and tensors, and allows every signature without choosing one; … | C05, C06, C07 |
 | C99 | checked result | 2 | ready | reframing, bound | Knocking out one axiom at a time, the frozen particles of C75 need axioms 2, 3, 6 and 7 on a grain (square, cubic or … | C75, C78, C82 |
 | C125 | checked result | 2 | ready | reframing, bound | The operation made symmetric is the Jordan product through the lift at every doubling level, and a Jordan product … | C124 |
@@ -434,6 +435,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
         C141 [theorem, reframing, bound] In prime exponents the operation's whole cost sits in the shift a ↦ 1 + k·a: a whole …
     C142 [theorem, reframing] As continued fractions, numbers are exact and compare term by term (the first differing …   (also uses C123, C138, C140)
         C143 [checked result, reframing, bound] Continued fractions cannot compose term by term: the operation must run as a stream, the …
+    C145 [theorem, reframing, write-up draft] The undo (core result 2.12): on every dial k and over any commutative semiring, an …
 ```
 
 **Not hanging off the operation.** These are in the repo, but they don't use the operation, so the operation doesn't explain them. They are the first place to ask whether a row belongs here:
@@ -1169,6 +1171,16 @@ Power sets compose by the operation at dial 1: the subsets of A ⊔ B are pairs 
 - **Importance 2 (unifies):** Base 2 (unifies): the power set, set theory's other building move after the product, composes by the operation's own cross term, at the same dial as the product. *Hinges on:* Would rise if Cantor's theorem (no set maps onto its power set) came out of the operation; not attempted.
 - **Uses:** C117, C02
 - **Sources and notes:** Known: the power set of a disjoint union is the product of the power sets (2^(a+b) = 2^a·2^b). Ours: the nonempty counts read as the operation at dial 1, first seen on 7.5.1 (Combinatorics.nonempty_subsets, Nov 25) and tied to set products on 7.1.5.1; the Mathlib build proves the cardinal form for any sizes (SetsFromOperation.card_pow_sum). Core result since Dec 4, 21:19 (Brennan, asked whether to add it: "Yes let's!").
+
+### C145 · theorem · reframing
+
+The undo (core result 2.12): on every dial k and over any commutative semiring, an element that carries an undo a⁻ (a ∘ₖ a⁻ = 0) has exactly one, on both sides; removing a known part is deterministic, x ∘ₖ b = a exactly when x = a ∘ₖ b⁻; the wall 1 + k·a = 0 has none; on whole numbers only 0 has an undo yet x = (a − b)/(1 + k·b) is the unique answer when it exists.
+
+- **Page:** [0.1.8-W](../topics/0__trunk/0_1_8__undo/README.md) The undo: the way back carried as a field, on every dial (write-up draft)
+- **Lean:** `CircleOp.InvertibleOnDial.inverse_comp`, `CircleOp.InvertibleOnDial.eq_inverse_of_comp_eq_zero`, `CircleOp.InvertibleOnDial.cancel_right`, `CircleOp.InvertibleOnDial.comp_inverse`, `CircleOp.InvertibleOnDial.slope_mul_slope_inverse`, `CircleOp.comp_differenceOnDial`, `CircleOp.eq_differenceOnDial_of_comp_eq`, `CircleOp.not_invertibleOnDial_at_wall`, `CircleOp.eq_zero_of_invertibleOnDial_nat`, `CircleOp.exists_comp_eq_iff_nat`, `CircleOp.comp_right_cancel_nat`, `CircleOp.eq_div_of_comp_eq_nat`, `CircleOp.inverse_ofSlopeNeZero_eq_div`, `CircleOp.differenceOnDial_ofSlopeNeZero_eq_div`, `CircleOp.circInv_eq_inverse_on_dial_one`, `CircleOp.msub_eq_difference_on_dial_one`
+- **Importance 0 (foundation):** Base 0 (foundation: the operation's own undo, made from ∘ₖ and its zero alone; it says where decomposing is deterministic and where a choice remains, but explains nothing beyond the operation itself).
+- **Uses:** C01
+- **Sources and notes:** Quasi-inverse of ring theory (the circle operation, Perlis 1942, Jacobson 1945; Mathlib's IsQuasiregular); the inverse of a formal group law; invertible elements carried as data (Mathlib's Invertible). Ours: one undo for every dial and number system carried as a field, whole-number removal in the same closed form, in core Lean, choice-free.
 
 ## Checked results
 

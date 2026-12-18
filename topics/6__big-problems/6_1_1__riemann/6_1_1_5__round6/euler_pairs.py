@@ -1,8 +1,8 @@
-"""Round 6, Euler-side pairs (u = p^-s per prime). Dials: k homothety (1 - k u)^(-1/k); t odds (1 - t u)^-1 = Z_t^t;
+"""Round 6, Euler-side pairs (u = p^-s per prime). Dials: k trace dial (1 - k u)^(-1/k); t odds (1 - t u)^-1 = Z_t^t;
 s height (ln_s = E^-s(X - 1)); d curvature (local factor 1 + k u + d u^2); q order (orderings weighted q^inversions);
 r similarity ratio (u -> rho^s u, i.e. primes rescaled to p/rho).
 Sections: t+d and d+r (root lines per prime), s+d (height detector), k+q (identity and leading power), k+r and t+r
-(complex homothety), s+t/s+q/s+r (height collapse), d+q (prime-fractal dimension of quadratic fields),
+(complex trace dial), s+t/s+q/s+r (height collapse), d+q (prime-fractal dimension of quadratic fields),
 k/t/q with the power dials (multiplicativity), light pass on face power (Wick rotation)."""
 import json, math, numpy as np, mpmath as mp, sympy as sp
 res = {}
@@ -83,7 +83,7 @@ def log_odds(c, s, Nmax=90, skip_first=False):
         tot += necklace(c, N)*mp.log(mp.zeta(N*s))
     return tot
 
-# ---------------- k+q: order dial on homothety letters ----------------
+# ---------------- k+q: order dial on trace-dial letters ----------------
 # Z_{k,q} = [ sum_n k^Omega W_q(n) n^-s ]^(1/k) ;  inner = (q;q)_inf sum_m q^m/(q;q)_m prod_j Odds_{k q^(m+j)}
 def qpoch(q, n):
     out = 1.0
@@ -152,7 +152,7 @@ for k, q in [(0.6, 0.3), (1.3, 0.6)]:
 res['kq_leading_power'] = lead
 res['kq_wall'] = {str(k): math.log(k, 2) for k in [1.3, 1.5, 2.0]}
 
-# ---------------- k+r and t+r: homothety at the complex value k rho^s ----------------
+# ---------------- k+r and t+r: trace dial at the complex value k rho^s ----------------
 rho1 = mp.zetazero(1)
 def log_Zkr(k, rho, s):
     c = k*mp.power(rho, s)

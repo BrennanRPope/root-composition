@@ -6,7 +6,7 @@ from svgkit import *
 R2 = json.load(open("results2.json"))
 rho = lambda q: 1/3 - 4*q/3          # q = d/k^2
 
-# ---------- n7: rho across the plane law's curvature dial ----------
+# ---------- n7: rho across the plane law's determinant dial ----------
 f = Fig(1000, 500); f.title("The plane law's rung step: its second-loop number rho = 1/3 - 4d/(3k^2) runs over every value")
 a = Axes(f, 90, 60, 560, 340, (-0.6, 0.6), (-0.5, 1.2))
 f.rect(a.X(-0.6), a.y, a.X(0.25) - a.X(-0.6), a.h, color="none", fill="#fdebd6", opacity=0.6)
@@ -19,7 +19,7 @@ for qq, rr, c, lab, dx, dy in [(0.25, 0, PURPLE, "parabola: Moebius, rho = 0", -
                                 (-0.5, 1.0, PURPLE, "rho = 1 (binary splitting's value)", 0.02, 0.06)]:
     a.dot(qq, rr, r=6, color=c); a.text(qq + dx, rr + dy, lab, size=12, color=c, weight="bold")
 a.frame(xticks=[-0.6, -0.4, -0.2, 0, 0.25, 0.4, 0.6], yticks=[-0.5, -1/3, 0, 1/3, 0.6, 1, 1.2], fmt="{:.2f}",
-        xlabel="curvature dial d / k^2  (only the ratio matters)", ylabel="rho")
+        xlabel="determinant dial d / k^2  (only the ratio matters)", ylabel="rho")
 a.text(-0.58, -0.42, "hyperbola side (two walls): rho > 0", size=12, color=AMBER)
 a.text(0.27, 1.1, "ellipse side", size=12, color=BLUE); a.text(0.27, 1.03, "(spheres): rho < 0", size=12, color=BLUE)
 f.lines(690, 80, "What the picture says\n\n- rho is a reading of the base dials:\n  rho = 1/3 - 4d/(3k^2)  (= discriminant/(3k^2))\n- its sign is the conic's type\n- sliding the shape dial k with d = 0\n  keeps rho = 1/3 (a rescaling)\n- 3/5 is reachable, but only by\n  choosing d = -k^2/5. No named point\n  of the plane sits there.\n- every sphere-like (ellipse) point\n  has the wrong sign for gravity\n\nChecks P1-P8.", size=13)

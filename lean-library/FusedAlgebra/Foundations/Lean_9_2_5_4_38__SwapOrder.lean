@@ -46,9 +46,9 @@ theorem eventually_all_of (P : Nat → Nat → Prop) (h : ∀ k, ∃ m0, ∀ m, 
     obtain ⟨m0, hm0⟩ := h (N + 1)
     exact ⟨max M m0, fun m hm k hk => by
       rcases Nat.lt_or_ge k (N + 1) with hk' | hk'
-      · exact hM m (by omega) k (by omega)
+      · exact hM m (Nat.le_trans (Nat.le_max_left M m0) hm) k (by constructive_linarith)
       · have : k = N + 1 := by constructive_linarith
-        subst this; exact hm0 m (by omega)⟩
+        subst this; exact hm0 m (Nat.le_trans (Nat.le_max_right M m0) hm)⟩
 
 /-- Adding a grid of cells row by row or column by column gives the same sum. -/
 theorem gridSum_swap (a b c d : Rat) (g : Rat → Rat → Rat → Rat → Rat) (nx ns : Nat) :
@@ -59,7 +59,7 @@ theorem gridSum_swap (a b c d : Rat) (g : Rat → Rat → Rat → Rat → Rat) (
   rw [rsum_swap]
   apply rsum_congr; intro j _
   apply rsum_congr; intro i _
-  grind
+  constructive_linarith
 
 /-! ## Grid sums against areas -/
 
@@ -140,22 +140,29 @@ theorem yield_area_monotone_in_curve_of_box_heights {a b : Rat} (B B' : BoxHeigh
 
 /-! ## Columns: the bell along the line through (x, x·s) -/
 
-theorem le_sub_of_add_le {A B C : Bracket Rat} (h : add A B ≤ C) : B ≤ sub C A := by
-  intro n; have := h n; simp only [sub, add, neg] at this ⊢; grind
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
 
-theorem sub_le_of_le_add {A B C : Bracket Rat} (h : C ≤ add A B) : sub C A ≤ B := by
-  intro n; have := h n; simp only [sub, add, neg] at this ⊢; grind
+theorem le_sub_of_add_le {A B C : Bracket α} (h : add A B ≤ C) : B ≤ sub C A := by
+  intro n; have := h n; simp only [sub, add, neg] at this ⊢; constructive_linarith
 
-theorem col_q (t s : Rat) : t * t + (t * s) * (t * s) = (t * t) * (1 + s * s) := by grind
+theorem sub_le_of_le_add {A B C : Bracket α} (h : C ≤ add A B) : sub C A ≤ B := by
+  intro n; have := h n; simp only [sub, add, neg] at this ⊢; constructive_linarith
 
-theorem col_c_pos (s : Rat) : 0 < 1 + s * s := by have := Moves.Missing.sq_nonneg s; grind
+theorem col_q (t s : α) : t * t + (t * s) * (t * s) = (t * t) * (1 + s * s) := by constructive_linarith
 
-theorem col_q_mono {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) (s : Rat) :
+theorem col_c_pos (s : α) : 0 < 1 + s * s := by have := Moves.Missing.sq_nonneg s; constructive_linarith
+
+theorem col_q_mono {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) (s : α) :
     x * x + (x * s) * (x * s) ≤ y * y + (y * s) * (y * s) := by
   rw [col_q, col_q]
   have h1 := sq_le_sq_of hx hxy
   have h2 := col_c_pos s
-  exact Rat.mul_le_mul_of_nonneg_right h1 (by grind)
+  exact OrderedFieldFacts.mul_le_mul_of_nonneg_right h1 (by constructive_linarith)
+
+end Generic
 
 /-- **The column at slope s**: x ↦ x·e^(−(x² + (x s)²)) on [0, R]. Its heights at x are the row's heights at s. -/
 def colSide (R : Rat) (hR : 0 ≤ R) (s : Rat) : RisingFalling 0 R where
@@ -167,59 +174,68 @@ def colSide (R : Rat) (hR : 0 ≤ R) (s : Rat) : RisingFalling 0 R where
   rises _ _ _ _ hxy := fun _ => hxy
   falls x _ hx _ hxy := exp_neg_antitone (row_nonneg x s) (col_q_mono hx.1 hxy s)
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
 /-- The column's rule: (1 − e^(−x²(1 + s²)))/(2(1 + s²)). -/
-def colRule (s x : Rat) : Bracket Rat := scale (2 * (1 + s * s))⁻¹ (sub (ofRat (1 : Rat)) (exp (-(x * x + (x * s) * (x * s)))))
+def colRule (s x : α) : Bracket α := scale (2 * (1 + s * s))⁻¹ (sub (ofRat (1 : α)) (exp (-(x * x + (x * s) * (x * s)))))
 
-theorem col_rule_sub (k : Rat) (E F : Bracket Rat) :
-    sub (scale k (sub (ofRat (1 : Rat)) F)) (scale k (sub (ofRat (1 : Rat)) E)) ≈ scale k (sub E F) := by
-  rcases (Rat.le_total : (0 : Rat) ≤ k ∨ k ≤ 0) with hk | hk
-  · exact yield_equal_by_shared_point_at_every_step _ _ fun n =>
-      ⟨k * (1 - F.lo n) - k * (1 - E.lo n),
-        sub_holds (scale_holds k (sub_holds (ofRat_holds 1 n) (holds_lo F n)))
-          (scale_holds k (sub_holds (ofRat_holds 1 n) (holds_lo E n))), by
-        rw [show k * (1 - F.lo n) - k * (1 - E.lo n) = k * (E.lo n - F.lo n) by grind]
-        exact scale_holds k (sub_holds (holds_lo E n) (holds_lo F n))⟩
-  · exact yield_equal_by_shared_point_at_every_step _ _ fun n =>
-      ⟨k * (1 - F.lo n) - k * (1 - E.lo n),
-        sub_holds (scale_holds k (sub_holds (ofRat_holds 1 n) (holds_lo F n)))
-          (scale_holds k (sub_holds (ofRat_holds 1 n) (holds_lo E n))), by
-        rw [show k * (1 - F.lo n) - k * (1 - E.lo n) = k * (E.lo n - F.lo n) by grind]
-        exact scale_holds k (sub_holds (holds_lo E n) (holds_lo F n))⟩
+end Generic
 
-theorem scale_mul_ofRat (c x : Rat) (E : Bracket Rat) : scale c (mul (ofRat x) E) ≈ scale (c * x) E :=
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
+theorem col_rule_sub (k : α) (E F : Bracket α) :
+    sub (scale k (sub (ofRat (1 : α)) F)) (scale k (sub (ofRat (1 : α)) E)) ≈ scale k (sub E F) :=
+  yield_equal_by_shared_point_at_every_step _ _ fun n =>
+    ⟨k * (1 - F.lo n) - k * (1 - E.lo n),
+      sub_holds (scale_holds k (sub_holds (ofRat_holds 1 n) (holds_lo F n)))
+        (scale_holds k (sub_holds (ofRat_holds 1 n) (holds_lo E n))), by
+      rw [show k * (1 - F.lo n) - k * (1 - E.lo n) = k * (E.lo n - F.lo n) by constructive_ring]
+      exact scale_holds k (sub_holds (holds_lo E n) (holds_lo F n))⟩
+
+theorem scale_mul_ofRat (c x : α) (E : Bracket α) : scale c (mul (ofRat x) E) ≈ scale (c * x) E :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨c * (x * E.lo n), scale_holds c (mul_holds (ofRat_holds x n) (holds_lo E n)), by
-      rw [show c * (x * E.lo n) = c * x * E.lo n by grind]; exact scale_holds _ (holds_lo E n)⟩
+      rw [show c * (x * E.lo n) = c * x * E.lo n by constructive_linarith]; exact scale_holds _ (holds_lo E n)⟩
 
-theorem scale_mul_ofRat_right (c x : Rat) (E : Bracket Rat) : scale c (mul E (ofRat x)) ≈ scale (c * x) E :=
+theorem scale_mul_ofRat_right (c x : α) (E : Bracket α) : scale c (mul E (ofRat x)) ≈ scale (c * x) E :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨c * (E.lo n * x), scale_holds c (mul_holds (holds_lo E n) (ofRat_holds x n)), by
-      rw [show c * (E.lo n * x) = c * x * E.lo n by grind]; exact scale_holds _ (holds_lo E n)⟩
+      rw [show c * (E.lo n * x) = c * x * E.lo n by constructive_linarith]; exact scale_holds _ (holds_lo E n)⟩
+
+end Generic
 
 /-- The column's strip: across [x, y] the rule climbs by between (y − x)·x·e^(−q(y)) and (y − x)·y·e^(−q(x)). -/
 theorem col_strip (s : Rat) {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) :
     scale (y - x) (mul (ofRat x) (exp (-(y * y + (y * s) * (y * s))))) ≤ sub (colRule s y) (colRule s x) ∧
       sub (colRule s y) (colRule s x) ≤ scale (y - x) (mul (ofRat y) (exp (-(x * x + (x * s) * (x * s))))) := by
   have hc := col_c_pos s
-  have h2c : 0 < 2 * (1 + s * s) := by grind
+  have h2c : 0 < 2 * (1 + s * s) := by constructive_linarith
   have hk := mul_inv_one h2c
-  have hk0 : 0 ≤ (2 * (1 + s * s))⁻¹ := by have := inv_pos_rat h2c; grind
+  have hk0 : 0 ≤ (2 * (1 + s * s))⁻¹ := by have := inv_pos_rat h2c; constructive_linarith
   have hq := col_q_mono hx hxy s
   have hqx := row_nonneg x s
   have hsq := Moves.Missing.sq_nonneg (y - x)
   have kd : 2 * ((2 * (1 + s * s))⁻¹ * (y * y + (y * s) * (y * s) - (x * x + (x * s) * (x * s)))) = y * y - x * x := by
-    rw [col_q, col_q]; grind
+    rw [col_q, col_q]
+    have h : (y * y - x * x) * (2 * (1 + s * s) * (2 * (1 + s * s))⁻¹) = (y * y - x * x) * 1 := by rw [hk]
+    constructive_linarith
   have e := col_rule_sub (2 * (1 + s * s))⁻¹ (exp (-(x * x + (x * s) * (x * s)))) (exp (-(y * y + (y * s) * (y * s))))
   have Ey := (exp_neg_between_zero_and_two_over _ (row_nonneg y s)).1
   have Ex := (exp_neg_between_zero_and_two_over _ (row_nonneg x s)).1
   have hK0 : 0 ≤ (2 * (1 + s * s))⁻¹ * (y * y + (y * s) * (y * s) - (x * x + (x * s) * (x * s))) :=
-    Rat.mul_nonneg hk0 (by grind)
+    OrderedFieldFacts.mul_nonneg hk0 (by constructive_linarith)
   have lowK : (y - x) * x ≤ (2 * (1 + s * s))⁻¹ * (y * y + (y * s) * (y * s) - (x * x + (x * s) * (x * s))) := by
-    grind
+    constructive_linarith
   have highK : (2 * (1 + s * s))⁻¹ * (y * y + (y * s) * (y * s) - (x * x + (x * s) * (x * s))) ≤ (y - x) * y := by
-    grind
+    constructive_linarith
   constructor
-  · exact le_trans (scale_mul_ofRat _ _ _).1 (le_trans (scale_le_scale_of_factor (Rat.mul_nonneg (by grind) hx) lowK Ey)
+  · exact le_trans (scale_mul_ofRat _ _ _).1 (le_trans (scale_le_scale_of_factor (OrderedFieldFacts.mul_nonneg (by constructive_linarith) hx) lowK Ey)
       (le_trans (scale_mul_ofRat_right _ _ _).2 (le_trans (scale_le_scale_of_nonneg hk0
         (le_sub_of_add_le (exp_drop_ge hqx hq))) e.2)))
   · exact le_trans e.1 (le_trans (scale_le_scale_of_nonneg hk0 (sub_le_of_le_add (exp_drop_le hqx hq)))
@@ -233,15 +249,15 @@ theorem col_area_equal_rule (R : Rat) (hR : 0 ≤ R) (s : Rat) :
     (fun x _ => colRule s x) (fun x y hx _ hxy => (col_strip s hx.1 hxy).1) (fun x y hx _ hxy => (col_strip s hx.1 hxy).2)) ?_
   apply sub_zero_right
   show scale _ (sub (ofRat (1 : Rat)) (exp (-(0 * 0 + (0 * s) * (0 * s))))) ≈ ofRat (0 : Rat)
-  rw [show -(0 * 0 + (0 * s) * (0 * s)) = (0 : Rat) by grind]
+  rw [show -(0 * 0 + (0 * s) * (0 * s)) = (0 : Rat) by constructive_linarith]
   have hk0 : 0 ≤ (2 * (1 + s * s))⁻¹ := by
-    have := inv_pos_rat (show (0 : Rat) < 2 * (1 + s * s) by have := col_c_pos s; grind); grind
+    have := inv_pos_rat (show (0 : Rat) < 2 * (1 + s * s) by have := col_c_pos s; constructive_linarith); constructive_linarith
   have z : sub (ofRat (1 : Rat)) (exp (0 : Rat)) ≈ ofRat (0 : Rat) := equal_trans (add_congr (equal_refl _) (neg_congr exp_zero_equal_one))
     (yield_equal_by_shared_point_at_every_step _ _ fun n => ⟨1 + -1, add_holds (ofRat_holds 1 n)
       (neg_holds (ofRat_holds 1 n)), by rw [show (1 : Rat) + -1 = 0 by decide +kernel]; exact ofRat_holds 0 n⟩)
   refine equal_trans (scale_congr_of_nonneg hk0 z) ?_
   exact yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨_ * 0, scale_holds _ (ofRat_holds 0 n), by rw [Rat.mul_zero]; exact ofRat_holds 0 n⟩
+    ⟨_ * 0, scale_holds _ (ofRat_holds 0 n), by rw [OrderedFieldFacts.mul_zero]; exact ofRat_holds 0 n⟩
 
 /-! ## Floors and ceilings sharpening with precision -/
 
@@ -249,44 +265,46 @@ theorem gridSum_le_of {a b : Rat} (hab : a ≤ b) (h h' : Rat → Rat → Rat) (
     (hh : ∀ k, k < boxCount n → h (boxPoint a b n k) (boxPoint a b n (k + 1)) ≤ h' (boxPoint a b n k) (boxPoint a b n (k + 1))) :
     gridSum a b h n ≤ gridSum a b h' n := by
   unfold gridSum
-  exact CircleOp.E.rsum_le _ _ _ fun k hk => Rat.mul_le_mul_of_nonneg_right (hh k hk) (boxWidth_nonneg hab n)
+  exact CircleOp.E.rsum_le _ _ _ fun k hk => OrderedFieldFacts.mul_le_mul_of_nonneg_right (hh k hk) (boxWidth_nonneg hab n)
 
 theorem gridSum_nonneg_of {a b : Rat} (hab : a ≤ b) (h : Rat → Rat → Rat) (n : Nat) (hh : ∀ x y, 0 ≤ h x y) :
     0 ≤ gridSum a b h n := by
   have := gridSum_le_of hab (fun _ _ => 0) h n (fun k _ => hh _ _)
   have z : gridSum a b (fun _ _ => 0) n = 0 := by
-    unfold gridSum; rw [show (fun k => (0 : Rat) * boxWidth a b n) = fun _ => (0 : Rat) by funext k; grind, rsum_const]
-    grind
-  grind
+    unfold gridSum; rw [show (fun k => (0 : Rat) * boxWidth a b n) = fun _ => (0 : Rat) by funext k; constructive_linarith, rsum_const]
+    constructive_linarith
+  constructive_linarith
 
 namespace RisingFallingPrecision
 
 variable {a b : Rat} (Q : RisingFalling a b)
 
 theorem floor_nonneg (m : Nat) (x y : Rat) : 0 ≤ Q.floor m x y := by
-  unfold RisingFalling.floor; exact Rat.mul_nonneg (by grind) (by grind)
+  unfold RisingFalling.floor; exact OrderedFieldFacts.mul_nonneg (le_max_right _ _) (le_max_right _ _)
 
 theorem loAt_mono (F : Heights a b) {m m' : Nat} (h : m ≤ m') (x : Rat) : loAt F m x ≤ loAt F m' x := by
   by_cases hx : a ≤ x ∧ x ≤ b
   · rw [loAt_of hx, loAt_of hx]; exact lo_mono _ h
-  · unfold loAt; simp [hx]
+  · unfold loAt; rw [dif_neg hx, dif_neg hx]; exact OrderedFieldFacts.le_refl
 
 theorem hiAt_anti (F : Heights a b) {m m' : Nat} (h : m ≤ m') (x : Rat) : hiAt F m' x ≤ hiAt F m x := by
   by_cases hx : a ≤ x ∧ x ≤ b
   · rw [hiAt_of hx, hiAt_of hx]; exact hi_anti _ h
-  · unfold hiAt; simp [hx]
+  · unfold hiAt; rw [dif_neg hx, dif_neg hx]; exact OrderedFieldFacts.le_refl
 
 theorem hiAt_nonneg (F : Heights a b) (hF : ∀ t ht, ofRat (0 : Rat) ≤ F t ht) (m : Nat) (x : Rat) : 0 ≤ hiAt F m x := by
   by_cases hx : a ≤ x ∧ x ≤ b
   · rw [hiAt_of hx]; exact hF x hx m
-  · unfold hiAt; simp [hx]
+  · unfold hiAt; rw [dif_neg hx]; exact OrderedFieldFacts.le_refl
 
 /-- Floors rise with the precision. -/
 theorem floor_mono {m m' : Nat} (h : m ≤ m') (x y : Rat) : Q.floor m x y ≤ Q.floor m' x y := by
   unfold RisingFalling.floor
   have h1 := loAt_mono Q.rising h x
   have h2 := loAt_mono Q.falling h y
-  exact mul_le_mul_of_nonneg (by grind) (by grind) (by grind) (by grind)
+  have mono : ∀ {u v : Rat}, u ≤ v → max u 0 ≤ max v 0 := fun h =>
+    max_le (OrderedFieldFacts.le_trans h (le_max_left _ _)) (le_max_right _ _)
+  exact mul_le_mul_of_nonneg (le_max_right _ _) (mono h1) (le_max_right _ _) (mono h2)
 
 /-- Ceilings fall with the precision. -/
 theorem ceiling_anti {m m' : Nat} (h : m ≤ m') (x y : Rat) : Q.ceiling m' x y ≤ Q.ceiling m x y := by
@@ -299,7 +317,7 @@ theorem grid_gap_anti {m m' : Nat} (h : m ≤ m') (n : Nat) :
     gridSum a b (Q.ceiling m') n - gridSum a b (Q.floor m') n ≤ gridSum a b (Q.ceiling m) n - gridSum a b (Q.floor m) n := by
   have := gridSum_le_of Q.le _ _ n (fun k _ => ceiling_anti Q h _ _)
   have := gridSum_le_of Q.le _ _ n (fun k _ => floor_mono Q h _ _)
-  grind
+  constructive_linarith
 
 end RisingFallingPrecision
 
@@ -315,19 +333,19 @@ theorem col_height_anti {t s s' : Rat} (ht : 0 ≤ t) (hs : 0 ≤ s) (hss : s �
   rw [col_q, col_q]
   have h1 := sq_le_sq_of hs hss
   have h2 := Moves.Missing.sq_nonneg t
-  exact Rat.mul_le_mul_of_nonneg_left (by grind) h2
+  exact OrderedFieldFacts.mul_le_mul_of_nonneg_left (by constructive_linarith) h2
 
 theorem cell_floor (m : Nat) {x0 x1 s s1 t : Rat} (h0 : 0 ≤ x0) (h01 : x0 ≤ x1) (h1R : x1 ≤ R) (hs : 0 ≤ s)
     (hss : s ≤ s1) (ht0 : x0 ≤ t) (ht1 : t ≤ x1) :
     ofRat ((colSide R hR s1).floor m x0 x1) ≤ mul (ofRat t) (exp (-(t * t + (t * s) * (t * s)))) :=
-  le_trans ((colSide R hR s1).floor_ok m x0 x1 h0 h01 h1R t ⟨by grind, by grind⟩ ht0 ht1)
-    (col_height_anti (by grind) hs hss)
+  le_trans ((colSide R hR s1).floor_ok m x0 x1 h0 h01 h1R t ⟨by constructive_linarith, by constructive_linarith⟩ ht0 ht1)
+    (col_height_anti (by constructive_linarith) hs hss)
 
 theorem cell_ceiling (m : Nat) {x0 x1 s0 s t : Rat} (h0 : 0 ≤ x0) (h01 : x0 ≤ x1) (h1R : x1 ≤ R) (hs0 : 0 ≤ s0)
     (hss : s0 ≤ s) (ht0 : x0 ≤ t) (ht1 : t ≤ x1) :
     mul (ofRat t) (exp (-(t * t + (t * s) * (t * s)))) ≤ ofRat ((colSide R hR s0).ceiling m x0 x1) :=
-  le_trans (col_height_anti (by grind) hs0 hss)
-    ((colSide R hR s0).ceiling_ok m x0 x1 h0 h01 h1R t ⟨by grind, by grind⟩ ht0 ht1)
+  le_trans (col_height_anti (by constructive_linarith) hs0 hss)
+    ((colSide R hR s0).ceiling_ok m x0 x1 h0 h01 h1R t ⟨by constructive_linarith, by constructive_linarith⟩ ht0 ht1)
 
 /-- A cell's floor: the column floor at the cell's top slope. -/
 def wedgeFloor (m : Nat) (x0 x1 _s0 s1 : Rat) : Rat := (colSide R hR s1).floor m x0 x1
@@ -346,7 +364,14 @@ def wedgeColumns : RisingFalling (0 : Rat) 1 where
   rises _ _ _ _ _ := le_refl _
   falls s _ hs _ hss := yield_area_monotone_in_curve_of_box_heights _ _ fun t ht => col_height_anti ht.1 hs.1 hss
 
-theorem one_mul_equal (X : Bracket Rat) : mul (ofRat (1 : Rat)) X ≈ X := equal_trans (mul_comm _ _) (mul_one X)
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
+theorem one_mul_equal (X : Bracket α) : mul (ofRat (1 : α)) X ≈ X := equal_trans (mul_comm _ _) (mul_one X)
+
+end Generic
 
 /-- The rows' side: A(t)·e^(−t²) on [0, R] sits between the cell sums of its row. -/
 theorem wedge_rows (ns m : Nat) {x0 x1 : Rat} (h0 : 0 ≤ x0) (h01 : x0 ≤ x1) (h1R : x1 ≤ R) :
@@ -370,17 +395,17 @@ theorem wedge_cols (nx m : Nat) {s0 s1 : Rat} (h0 : 0 ≤ s0) (h01 : s0 ≤ s1) 
   · intro s hs _ hs1
     refine le_trans (grid_floor_le_area_of (colSide R hR s1).toBoxHeights _
       (fun x y a1 a2 a3 => (colSide R hR s1).floor_ok m x y a1 a2 a3) nx) ?_
-    exact le_trans ((wedgeColumns R hR).falls s s1 hs ⟨by grind, h1⟩ hs1) (one_mul_equal _).2
+    exact le_trans ((wedgeColumns R hR).falls s s1 hs ⟨by constructive_linarith, h1⟩ hs1) (one_mul_equal _).2
   · intro s hs hs0 _
-    refine le_trans (one_mul_equal _).1 (le_trans ((wedgeColumns R hR).falls s0 s ⟨h0, by grind⟩ hs hs0) ?_)
+    refine le_trans (one_mul_equal _).1 (le_trans ((wedgeColumns R hR).falls s0 s ⟨h0, by constructive_linarith⟩ hs hs0) ?_)
     exact area_le_grid_ceiling_of (colSide R hR s0).toBoxHeights _
       (fun x y a1 a2 a3 => (colSide R hR s0).ceiling_ok m x y a1 a2 a3) nx
 
 theorem col_floor_sum_le (s : Rat) (m n : Nat) : gridSum 0 R ((colSide R hR s).floor m) n ≤ R * 2 * (R - 0) := by
   have hf : exp (-(0 * 0 + (0 * s) * (0 * s))) ≤ ofRat (2 : Rat) := by
-    have := (exp_neg_between_zero_and_two_over 0 Rat.le_refl).2
+    have := (exp_neg_between_zero_and_two_over (0 : Rat) OrderedFieldFacts.le_refl).2
     rw [show (2 : Rat) * (1 + 0)⁻¹ = 2 by decide +kernel] at this
-    rwa [show -(0 * 0 + (0 * s) * (0 * s)) = (-0 : Rat) by grind]
+    rwa [show -(0 * 0 + (0 * s) * (0 * s)) = (-0 : Rat) by constructive_linarith]
   have lo : ofRat (gridSum 0 R ((colSide R hR s).floor m) n) ≤ (colSide R hR s).toBoxHeights.area :=
     grid_floor_le_area_of (colSide R hR s).toBoxHeights ((colSide R hR s).floor m)
       (fun x y h1 h2 h3 => (colSide R hR s).floor_ok m x y h1 h2 h3) n
@@ -392,9 +417,9 @@ theorem col_floor_sum_le (s : Rat) (m n : Nat) : gridSum 0 R ((colSide R hR s).f
 theorem wedge_gap (ε : Rat) (hε : 0 < ε) : ∃ nx ns m,
     gridSum 0 R (fun x0 x1 => gridSum 0 1 (wedgeCeiling R hR m x0 x1) ns) nx -
       gridSum 0 R (fun x0 x1 => gridSum 0 1 (wedgeFloor R hR m x0 x1) ns) nx ≤ ε := by
-  have he : 0 < ε / 2 := by grind
+  have he : 0 < ε / 2 := by constructive_linarith
   obtain ⟨ns, hns⟩ := halving_to_zero (fun j => boxWidth (0 : Rat) 1 j * (R * 2 * (R - 0)))
-    (fun j => by simp only [boxWidth]; grind) (ε / 2) he
+    (fun j => by simp only [boxWidth]; constructive_linarith) (ε / 2) he
   let sj := fun j => boxPoint (0 : Rat) 1 ns j
   let gap := fun j n m => gridSum 0 R ((colSide R hR (sj j)).ceiling m) n - gridSum 0 R ((colSide R hR (sj j)).floor m) n
   obtain ⟨N, hN⟩ := eventually_all_of (fun j n => ∃ m, gap j n m ≤ ε / 2)
@@ -403,7 +428,7 @@ theorem wedge_gap (ε : Rat) (hε : 0 < ε) : ∃ nx ns m,
     (fun j => by
       by_cases hj : j ≤ boxCount ns
       · obtain ⟨m0, hm0⟩ := hN N (Nat.le_refl _) j hj
-        exact ⟨m0, fun m hm _ => Rat.le_trans (RisingFallingPrecision.grid_gap_anti _ hm N) hm0⟩
+        exact ⟨m0, fun m hm _ => OrderedFieldFacts.le_trans (RisingFallingPrecision.grid_gap_anti _ hm N) hm0⟩
       · exact ⟨0, fun _ _ hj' => absurd hj' hj⟩) (boxCount ns)
   refine ⟨N, ns, M, ?_⟩
   rw [gridSum_swap 0 R 0 1 (wedgeCeiling R hR M) N ns, gridSum_swap 0 R 0 1 (wedgeFloor R hR M) N ns]
@@ -415,7 +440,7 @@ theorem wedge_gap (ε : Rat) (hε : 0 < ε) : ∃ nx ns m,
   let w := boxWidth (0 : Rat) 1 ns
   have split : rsum (fun k => Cp (sj k) - Cm (sj (k + 1))) K =
       rsum (fun k => Cp (sj k) - Cm (sj k)) K - rsum (fun k => Cm (sj (k + 1)) - Cm (sj k)) K := by
-    rw [← rsum_sub]; apply rsum_congr; intro k _; grind
+    rw [← rsum_sub]; apply rsum_congr; intro k _; constructive_linarith
   have tel := rsum_telescope (fun k => Cm (sj k)) K
   have bound : rsum (fun k => Cp (sj k) - Cm (sj k)) K ≤ rsum (fun _ => ε / 2) K :=
     CircleOp.E.rsum_le _ _ _ fun k hk => hM M (Nat.le_refl _) k (by constructive_linarith) (by constructive_linarith)
@@ -425,13 +450,13 @@ theorem wedge_gap (ε : Rat) (hε : 0 < ε) : ∃ nx ns m,
   have top : 0 ≤ Cm (sj K) := gridSum_nonneg_of hR _ N (RisingFallingPrecision.floor_nonneg _ M)
   have bot : Cm (sj 0) ≤ R * 2 * (R - 0) := col_floor_sum_le R hR _ M N
   have hns' : w * (R * 2 * (R - 0)) ≤ ε / 2 := hns
-  have m1 := Rat.mul_le_mul_of_nonneg_right bound hw0
-  have m2 := Rat.mul_le_mul_of_nonneg_right (show Cm (sj 0) - Cm (sj K) ≤ R * 2 * (R - 0) by grind) hw0
-  have e1 : (K : Rat) * (ε / 2) * w = ε / 2 * (w * (K : Rat)) := by grind
+  have m1 := OrderedFieldFacts.mul_le_mul_of_nonneg_right bound hw0
+  have m2 := OrderedFieldFacts.mul_le_mul_of_nonneg_right (show Cm (sj 0) - Cm (sj K) ≤ R * 2 * (R - 0) by constructive_linarith) hw0
+  have e1 : (K : Rat) * (ε / 2) * w = ε / 2 * (w * (K : Rat)) := by constructive_linarith
   rw [hwK] at e1
   show rsum (fun k => Cp (sj k) - Cm (sj (k + 1))) K * w ≤ ε
   rw [split, tel]
-  grind
+  constructive_linarith
 
 /-- **Rows equal columns over the wedge**: the area under A(x)·e^(−x²) on [0, R] equals the area, over slopes s in
     [0, 1], of the column areas. -/
@@ -445,40 +470,55 @@ end Wedge
 
 /-! ## The angle heights 1/(1 + s²) and their area -/
 
-theorem angleRate_anti {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) : angleRate y ≤ angleRate x := by
-  unfold angleRate
-  exact ToInfinity.inv_le_inv_of_le (by have := Moves.Missing.sq_nonneg x; grind) (by have := sq_le_sq_of hx hxy; grind)
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 
-theorem angleRate_nonneg (s : Rat) : 0 ≤ angleRate s := Rat.le_of_lt (GregoryAngle.inv_one_add_sq s).1
+theorem angleRate_anti {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) : angleRate y ≤ angleRate x := by
+  unfold angleRate
+  exact ToInfinity.inv_le_inv_of_le (by have := Moves.Missing.sq_nonneg x; constructive_linarith) (by have := sq_le_sq_of hx hxy; constructive_linarith)
+
+end Generic
+
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
+theorem angleRate_nonneg (s : α) : 0 ≤ angleRate s := OrderedFieldFacts.le_of_lt (GregoryAngle.inv_one_add_sq s).1
+
+end Generic
+
 
 /-- The angle area climbs across [u, v] by between (v − u)/(1 + v²) and (v − u)/(1 + u²). -/
 theorem angleArea_rise {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) :
-    ofRat ((v - u) * angleRate v) ≤ sub (angleArea v (Rat.le_trans hu huv)) (angleArea u hu) ∧
-      sub (angleArea v (Rat.le_trans hu huv)) (angleArea u hu) ≤ ofRat ((v - u) * angleRate u) := by
-  have hv := Rat.le_trans hu huv
-  have hs : SlopeBound angleRate u v 1 := slopeBound_right (angleRate_slope (a := 0) (b := v) Rat.le_refl) hu
+    ofRat ((v - u) * angleRate v) ≤ sub (angleArea v (OrderedFieldFacts.le_trans hu huv)) (angleArea u hu) ∧
+      sub (angleArea v (OrderedFieldFacts.le_trans hu huv)) (angleArea u hu) ≤ ofRat ((v - u) * angleRate u) := by
+  have hv := OrderedFieldFacts.le_trans hu huv
+  have hs : SlopeBound angleRate u v 1 := slopeBound_right (angleRate_slope (a := 0) (b := v) OrderedFieldFacts.le_refl) hu
   have split := yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve hu huv (by decide)
-    (angleRate_slope (a := 0) (b := v) Rat.le_refl)
+    (angleRate_slope (a := 0) (b := v) OrderedFieldFacts.le_refl)
   have piece : areaUnder angleRate u v 1 huv (by decide) hs ≈ sub (angleArea v hv) (angleArea u hu) :=
     right_equal_sub_of_add_equal (equal_symm split) (equal_refl _)
-  have lo := yield_area_monotone_in_curve_of_fraction_curves huv Rat.le_refl (by decide)
-    (Moves.Limits.ChainRule.slope_const (angleRate v) u v) hs (fun x hx hxv => angleRate_anti (by grind) hxv)
-  have hi := yield_area_monotone_in_curve_of_fraction_curves huv (by decide) Rat.le_refl hs
+  have lo := yield_area_monotone_in_curve_of_fraction_curves huv OrderedFieldFacts.le_refl (by decide)
+    (Moves.Limits.ChainRule.slope_const (angleRate v) u v) hs (fun x hx hxv => angleRate_anti (by constructive_linarith) hxv)
+  have hi := yield_area_monotone_in_curve_of_fraction_curves huv (by decide) OrderedFieldFacts.le_refl hs
     (Moves.Limits.ChainRule.slope_const (angleRate u) u v) (fun x hx _ => angleRate_anti hu hx)
   have c1 := ExpOfLog.area_const_equal huv (angleRate v)
   have c2 := ExpOfLog.area_const_equal huv (angleRate u)
-  rw [show (v - u) * angleRate v = angleRate v * (v - u) by grind,
-    show (v - u) * angleRate u = angleRate u * (v - u) by grind]
+  rw [show (v - u) * angleRate v = angleRate v * (v - u) by constructive_linarith,
+    show (v - u) * angleRate u = angleRate u * (v - u) by constructive_linarith]
   exact ⟨le_of_equal_le c1 piece lo, le_of_equal_le piece c2 hi⟩
 
-theorem angleArea_zero : angleArea 0 Rat.le_refl ≈ ofRat (0 : Rat) := by
-  have lo := yield_area_monotone_in_curve_of_fraction_curves (Rat.le_refl : (0 : Rat) ≤ 0) Rat.le_refl (by decide)
-    (Moves.Limits.ChainRule.slope_const 0 0 0) (angleRate_slope (a := 0) (b := 0) Rat.le_refl) (fun x _ _ => angleRate_nonneg x)
-  have hi := yield_area_monotone_in_curve_of_fraction_curves (Rat.le_refl : (0 : Rat) ≤ 0) (by decide) Rat.le_refl
-    (angleRate_slope (a := 0) (b := 0) Rat.le_refl) (Moves.Limits.ChainRule.slope_const 1 0 0)
+theorem angleArea_zero : angleArea 0 OrderedFieldFacts.le_refl ≈ ofRat (0 : Rat) := by
+  have lo := yield_area_monotone_in_curve_of_fraction_curves (OrderedFieldFacts.le_refl : (0 : Rat) ≤ 0) OrderedFieldFacts.le_refl (by decide)
+    (Moves.Limits.ChainRule.slope_const 0 0 0) (angleRate_slope (a := 0) (b := 0) OrderedFieldFacts.le_refl) (fun x _ _ => angleRate_nonneg x)
+  have hi := yield_area_monotone_in_curve_of_fraction_curves (OrderedFieldFacts.le_refl : (0 : Rat) ≤ 0) (by decide) OrderedFieldFacts.le_refl
+    (angleRate_slope (a := 0) (b := 0) OrderedFieldFacts.le_refl) (Moves.Limits.ChainRule.slope_const 1 0 0)
     (fun x _ _ => by unfold angleRate; exact (GregoryAngle.inv_one_add_sq x).2.1)
-  have c1 := ExpOfLog.area_const_equal (Rat.le_refl : (0 : Rat) ≤ 0) 0
-  have c2 := ExpOfLog.area_const_equal (Rat.le_refl : (0 : Rat) ≤ 0) 1
+  have c1 := ExpOfLog.area_const_equal (OrderedFieldFacts.le_refl : (0 : Rat) ≤ 0) 0
+  have c2 := ExpOfLog.area_const_equal (OrderedFieldFacts.le_refl : (0 : Rat) ≤ 0) 1
   rw [show (0 : Rat) * (0 - 0) = 0 by decide +kernel] at c1
   rw [show (1 : Rat) * (0 - 0) = 0 by decide +kernel] at c2
   exact ⟨le_trans hi c2.1, le_trans c1.2 lo⟩
@@ -499,7 +539,7 @@ theorem angle_box_area (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) :
   have mulr : ∀ c r : Rat, scale c (mul C (ofRat r)) ≈ mul C (ofRat (c * r)) := fun c r =>
     yield_equal_by_shared_point_at_every_step _ _ fun n =>
       ⟨c * (C.lo n * r), scale_holds c (mul_holds (holds_lo C n) (ofRat_holds r n)), by
-        rw [show c * (C.lo n * r) = C.lo n * (c * r) by grind]; exact mul_holds (holds_lo C n) (ofRat_holds _ n)⟩
+        rw [show c * (C.lo n * r) = C.lo n * (c * r) by constructive_linarith]; exact mul_holds (holds_lo C n) (ofRat_holds _ n)⟩
   refine equal_trans (yield_area_equal_by_antiderivative_of_rising_falling (angleBox C hC)
     (fun s hs => mul C (angleArea s hs.1)) ?_ ?_) ?_
   · intro x y hx hy hxy
@@ -512,45 +552,83 @@ theorem angle_box_area (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) :
     apply sub_zero_right
     refine equal_trans (mul_congr (equal_refl C) angleArea_zero) ?_
     exact yield_equal_by_shared_point_at_every_step _ _ fun n =>
-      ⟨C.lo n * 0, mul_holds (holds_lo C n) (ofRat_holds 0 n), by rw [Rat.mul_zero]; exact ofRat_holds 0 n⟩
+      ⟨C.lo n * 0, mul_holds (holds_lo C n) (ofRat_holds 0 n), by rw [OrderedFieldFacts.mul_zero]; exact ofRat_holds 0 n⟩
 
 /-! ## Step 4: A(R)² between (1 − e^(−R²))·π/4 and π/4 -/
 
-theorem exp_neg_le_one {x : Rat} (hx : 0 ≤ x) : exp (-x) ≤ ofRat (1 : Rat) := by
-  refine le_trans (exp_neg_antitone Rat.le_refl hx) ?_
-  rw [show (-0 : Rat) = 0 by decide +kernel]; exact exp_zero_equal_one.1
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 
-theorem one_sub_le_one {E : Bracket Rat} (h : ofRat (0 : Rat) ≤ E) : sub (ofRat (1 : Rat)) E ≤ ofRat (1 : Rat) := by
-  intro n; have := h n; simp only [sub, add, neg, ofRat] at this ⊢; grind
+theorem exp_neg_le_one {x : α} (hx : 0 ≤ x) : exp (-x) ≤ ofRat (1 : α) := by
+  refine le_trans (exp_neg_antitone OrderedFieldFacts.le_refl hx) ?_
+  rw [show (-0 : α) = 0 by constructive_ring]; exact exp_zero_equal_one.1
 
-theorem col_factor (s : Rat) : (2 * (1 + s * s))⁻¹ = 1 / 2 * angleRate s := by
+end Generic
+
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
+theorem one_sub_le_one {E : Bracket α} (h : ofRat (0 : α) ≤ E) : sub (ofRat (1 : α)) E ≤ ofRat (1 : α) := by
+  intro n; have := h n; simp only [sub, add, neg, ofRat] at this ⊢; constructive_linarith
+
+end Generic
+
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
+theorem col_factor (s : α) : (2 * (1 + s * s))⁻¹ = 1 / 2 * angleRate s := by
   unfold angleRate
   have hc := col_c_pos s
-  have h1 := mul_inv_one (show (0 : Rat) < 2 * (1 + s * s) by grind)
+  have h1 := mul_inv_one (show (0 : α) < 2 * (1 + s * s) by constructive_linarith)
   have h2 := mul_inv_one hc
-  grind
+  have k1 : (2 * (1 + s * s))⁻¹ * ((1 + s * s) * (1 + s * s)⁻¹) = (2 * (1 + s * s))⁻¹ * 1 := by rw [h2]
+  have k2 : 2 * (1 + s * s) * (2 * (1 + s * s))⁻¹ * (1 + s * s)⁻¹ = 1 * (1 + s * s)⁻¹ := by rw [h1]
+  constructive_linarith
+
+end Generic
+
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
+/-- The lower constant: (1 − e^(−R²))/2. -/
+def lowConst (R : α) : Bracket α := scale (1 / 2) (sub (ofRat (1 : α)) (exp (-(R * R))))
+
+end Generic
 
 section Bounds
 
 variable (R : Rat) (hR : 0 ≤ R)
 
-/-- The lower constant: (1 − e^(−R²))/2. -/
-def lowConst : Bracket Rat := scale (1 / 2) (sub (ofRat (1 : Rat)) (exp (-(R * R))))
 
 theorem lowConst_nonneg : ofRat (0 : Rat) ≤ lowConst R :=
   zero_le_scale (by decide +kernel) (zero_le_sub_of_le (exp_neg_le_one (Moves.Missing.sq_nonneg R)))
 
-theorem half_nonneg' : ofRat (0 : Rat) ≤ ofRat (1 / 2 : Rat) := fun _ => by show (0 : Rat) ≤ 1 / 2; decide +kernel
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
+theorem half_nonneg' : ofRat (0 : α) ≤ ofRat (1 / 2 : α) := fun _ => by show (0 : α) ≤ 1 / 2; constructive_linarith
+
+end Generic
 
 /-- Each column is at most half the angle height. -/
 theorem wedge_col_le (s : Rat) (hs : 0 ≤ s ∧ s ≤ 1) :
     (wedgeColumns R hR).toBoxHeights.height s hs ≤ (angleBox (ofRat (1 / 2 : Rat)) half_nonneg').toBoxHeights.height s hs := by
   show mul (ofRat (1 : Rat)) (colSide R hR s).toBoxHeights.area ≤ mul (ofRat (1 / 2 : Rat)) (ofRat (angleRate s))
   have hk0 : 0 ≤ (2 * (1 + s * s))⁻¹ := by
-    have := inv_pos_rat (show (0 : Rat) < 2 * (1 + s * s) by have := col_c_pos s; grind); grind
+    have := inv_pos_rat (show (0 : Rat) < 2 * (1 + s * s) by have := col_c_pos s; constructive_linarith); constructive_linarith
   refine le_trans (one_mul_equal _).1 (le_trans (col_area_equal_rule R hR s).1 ?_)
   refine le_trans (scale_le_ofRat hk0 (one_sub_le_one (exp_neg_between_zero_and_two_over _ (row_nonneg R s)).1)) ?_
-  rw [show (2 * (1 + s * s))⁻¹ * 1 = 1 / 2 * angleRate s by rw [col_factor]; grind]
+  rw [show (2 * (1 + s * s))⁻¹ * 1 = 1 / 2 * angleRate s by rw [col_factor]; constructive_linarith]
   exact (mul_ofRat _ _).2
 
 /-- Each column is at least (1 − e^(−R²))/2 times the angle height. -/
@@ -558,21 +636,28 @@ theorem wedge_col_ge (s : Rat) (hs : 0 ≤ s ∧ s ≤ 1) :
     (angleBox (lowConst R) (lowConst_nonneg R)).toBoxHeights.height s hs ≤ (wedgeColumns R hR).toBoxHeights.height s hs := by
   show mul (lowConst R) (ofRat (angleRate s)) ≤ mul (ofRat (1 : Rat)) (colSide R hR s).toBoxHeights.area
   have hk0 : 0 ≤ (2 * (1 + s * s))⁻¹ := by
-    have := inv_pos_rat (show (0 : Rat) < 2 * (1 + s * s) by have := col_c_pos s; grind); grind
+    have := inv_pos_rat (show (0 : Rat) < 2 * (1 + s * s) by have := col_c_pos s; constructive_linarith); constructive_linarith
   have e : mul (lowConst R) (ofRat (angleRate s)) ≈ scale (2 * (1 + s * s))⁻¹ (sub (ofRat (1 : Rat)) (exp (-(R * R)))) :=
     yield_equal_by_shared_point_at_every_step _ _ fun n =>
       ⟨1 / 2 * (1 - (exp (-(R * R))).lo n) * angleRate s,
         mul_holds (scale_holds _ (sub_holds (ofRat_holds 1 n) (holds_lo _ n))) (ofRat_holds _ n), by
         rw [show 1 / 2 * (1 - (exp (-(R * R))).lo n) * angleRate s =
-          (2 * (1 + s * s))⁻¹ * (1 - (exp (-(R * R))).lo n) by rw [col_factor]; grind]
+          (2 * (1 + s * s))⁻¹ * (1 - (exp (-(R * R))).lo n) by rw [col_factor]; constructive_linarith]
         exact scale_holds _ (sub_holds (ofRat_holds 1 n) (holds_lo _ n))⟩
   have Es : exp (-(R * R + (R * s) * (R * s))) ≤ exp (-(R * R)) :=
-    exp_neg_antitone (Moves.Missing.sq_nonneg R) (by have := Moves.Missing.sq_nonneg (R * s); grind)
+    exp_neg_antitone (Moves.Missing.sq_nonneg R) (by have := Moves.Missing.sq_nonneg (R * s); constructive_linarith)
   exact le_trans e.1 (le_trans (scale_le_scale_of_nonneg hk0 (sub_le_sub_left Es))
     (le_trans (col_area_equal_rule R hR s).2 (one_mul_equal _).2))
 
-theorem scale_two_half (X : Bracket Rat) : scale 2 (scale (1 / 2) X) ≈ X :=
-  equal_trans (GammaStep.scale_scale _ _ _) (by rw [show (2 : Rat) * (1 / 2) = 1 by decide +kernel]; exact scale_one_equal X)
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
+theorem scale_two_half (X : Bracket α) : scale 2 (scale (1 / 2) X) ≈ X :=
+  equal_trans (GammaStep.scale_scale _ _ _) (by rw [show (2 : α) * (1 / 2) = 1 by constructive_linarith]; exact scale_one_equal X)
+
+end Generic
 
 /-- **Step 4 of Γ(1/2)² = π**: the square of the bell area to R sits between (1 − e^(−R²))·π/4 and π/4. Rows of
     the wedge 0 ≤ y ≤ x ≤ R give A(R)²/2; columns along each slope s give (1 − e^(−R²(1 + s²)))/(2(1 + s²)), which

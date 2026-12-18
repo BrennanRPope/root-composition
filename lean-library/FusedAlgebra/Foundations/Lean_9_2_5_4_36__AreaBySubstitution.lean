@@ -29,51 +29,65 @@ open Moves.Limits.BoxAreas Moves.Limits.GammaFractions
 
 /-! ## Areas near a box sum over uneven boxes -/
 
+section AreaGeneric
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast
+
 /-- The area does not depend on how its ends are written. -/
-theorem area_ends_congr {f : Rat → Rat} {a a' b b' L : Rat} (ha : a = a') (hb : b = b') (hab : a ≤ b) (hab' : a' ≤ b')
+theorem area_ends_congr {f : α → α} {a a' b b' L : α} (ha : a = a') (hb : b = b') (hab : a ≤ b) (hab' : a' ≤ b')
     (hL : 0 ≤ L) (hf : SlopeBound f a b L) (hf' : SlopeBound f a' b' L) :
     areaUnder f a b L hab hL hf = areaUnder f a' b' L hab' hL hf' := by
   subst ha hb; rfl
 
 /-- One box: the area over [x, y] is f(x)·(y − x) up to L(y − x)²/2, at every step. -/
-theorem area_near_one_box {f : Rat → Rat} {x y L : Rat} (hxy : x ≤ y) (hL : 0 ≤ L) (hf : SlopeBound f x y L) :
+theorem area_near_one_box {f : α → α} {x y L : α} (hxy : x ≤ y) (hL : 0 ≤ L) (hf : SlopeBound f x y L) :
     ofRat (f x * (y - x) - L * (y - x) * (y - x) / 2) ≤ areaUnder f x y L hxy hL hf ∧
       areaUnder f x y L hxy hL hf ≤ ofRat (f x * (y - x) + L * (y - x) * (y - x) / 2) := by
   have e0 : leftSum f x y 0 = f x * (y - x) := by
-    simp [leftSum, boxCount, boxPoint, boxWidth, rsum]; grind
-  have eb : errBar x y L 0 = L * (y - x) * (y - x) / 2 := by simp [errBar, boxWidth]
+    simp only [leftSum, boxCount, boxPoint, boxWidth, rsum]
+    rw [Lean.Grind.Semiring.natCast_zero, OrderedFieldFacts.zero_mul, OrderedFieldFacts.add_zero]; constructive_ring
+  have eb : errBar x y L 0 = L * (y - x) * (y - x) / 2 := rfl
   constructor
   · intro n
     have h1 := (areaUnder f x y L hxy hL hf).lo_mono (Nat.zero_le n)
     have h2 := (areaUnder f x y L hxy hL hf).lo_le_hi n
     simp only [areaUnder, ofRat] at h1 h2 ⊢
-    rw [e0, eb] at h1; grind
+    rw [e0, eb] at h1; constructive_linarith
   · intro n
     have h1 := (areaUnder f x y L hxy hL hf).hi_anti (Nat.zero_le n)
     have h2 := (areaUnder f x y L hxy hL hf).lo_le_hi n
     simp only [areaUnder, ofRat] at h1 h2 ⊢
-    rw [e0, eb] at h1; grind
+    rw [e0, eb] at h1; constructive_linarith
 
 /-- The sum of heights times lengths over uneven boxes v₀ ≤ v₁ ≤ …. -/
-def unevenSum (f : Rat → Rat) (v : Nat → Rat) (k : Nat) : Rat := rsum (fun j => f (v j) * (v (j + 1) - v j)) k
+def unevenSum (f : α → α) (v : Nat → α) (k : Nat) : α := rsum (fun j => f (v j) * (v (j + 1) - v j)) k
 
 /-- Its error budget: L/2 times the sum of squared box lengths. -/
-def unevenErr (L : Rat) (v : Nat → Rat) (k : Nat) : Rat := rsum (fun j => L * (v (j + 1) - v j) * (v (j + 1) - v j) / 2) k
+def unevenErr (L : α) (v : Nat → α) (k : Nat) : α := rsum (fun j => L * (v (j + 1) - v j) * (v (j + 1) - v j) / 2) k
 
-theorem chain_le {v : Nat → Rat} {K : Nat} (hv : ∀ j, j < K → v j ≤ v (j + 1)) :
+theorem chain_le {v : Nat → α} {K : Nat} (hv : ∀ j, j < K → v j ≤ v (j + 1)) :
     ∀ k, k ≤ K → v 0 ≤ v k ∧ v k ≤ v K := by
   have up : ∀ k, k ≤ K → v 0 ≤ v k := by
     intro k; induction k with
-    | zero => intro _; exact Rat.le_refl
-    | succ k ih => intro hk; exact Rat.le_trans (ih (by constructive_linarith)) (hv k (by constructive_linarith))
+    | zero => intro _; exact OrderedFieldFacts.le_refl
+    | succ k ih => intro hk; exact OrderedFieldFacts.le_trans (ih (by constructive_linarith)) (hv k (by constructive_linarith))
   have down : ∀ d k, k + d = K → v k ≤ v K := by
     intro d; induction d with
-    | zero => intro k hk; rw [show k = K by constructive_linarith]; exact Rat.le_refl
-    | succ d ih => intro k hk; exact Rat.le_trans (hv k (by constructive_linarith)) (ih (k + 1) (by constructive_linarith))
+    | zero => intro k hk; rw [show k = K by constructive_linarith]; exact OrderedFieldFacts.le_refl
+    | succ d ih => intro k hk; exact OrderedFieldFacts.le_trans (hv k (by constructive_linarith)) (ih (k + 1) (by constructive_linarith))
   intro k hk; exact ⟨up k hk, down (K - k) k (by constructive_linarith)⟩
 
+end AreaGeneric
+
+section AreaGeneric2
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
 /-- **Uneven boxes.** The area over [v₀, v_k] is the uneven box sum up to the error budget. -/
-theorem area_near_uneven_sum {f : Rat → Rat} {v : Nat → Rat} {L : Rat} {K : Nat} (hL : 0 ≤ L)
+theorem area_near_uneven_sum {f : α → α} {v : Nat → α} {L : α} {K : Nat} (hL : 0 ≤ L)
     (hv : ∀ j, j < K → v j ≤ v (j + 1)) :
     ∀ k, k ≤ K → ∀ (hk : v 0 ≤ v k) (hf : SlopeBound f (v 0) (v k) L),
       ofRat (unevenSum f v k - unevenErr L v k) ≤ areaUnder f (v 0) (v k) L hk hL hf ∧
@@ -84,8 +98,8 @@ theorem area_near_uneven_sum {f : Rat → Rat} {v : Nat → Rat} {L : Rat} {K : 
     intro _ hk hf
     have := area_near_one_box (f := f) (x := v 0) (y := v 0) hk hL hf
     simp only [unevenSum, unevenErr, rsum]
-    have e1 : f (v 0) * (v 0 - v 0) - L * (v 0 - v 0) * (v 0 - v 0) / 2 = 0 - 0 := by grind
-    have e2 : f (v 0) * (v 0 - v 0) + L * (v 0 - v 0) * (v 0 - v 0) / 2 = 0 + 0 := by grind
+    have e1 : f (v 0) * (v 0 - v 0) - L * (v 0 - v 0) * (v 0 - v 0) / 2 = 0 - 0 := by constructive_linarith
+    have e2 : f (v 0) * (v 0 - v 0) + L * (v 0 - v 0) * (v 0 - v 0) / 2 = 0 + 0 := by constructive_linarith
     rw [e1, e2] at this; exact this
   | succ k ih =>
     intro hK hk hf
@@ -94,10 +108,8 @@ theorem area_near_uneven_sum {f : Rat → Rat} {v : Nat → Rat} {L : Rat} {K : 
     have split := yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve h0k hkk hL hf
     obtain ⟨i1, i2⟩ := ih (by constructive_linarith) h0k (slopeBound_left hf hkk)
     obtain ⟨b1, b2⟩ := area_near_one_box (f := f) hkk hL (slopeBound_right hf h0k)
-    have eS : unevenSum f v (k + 1) = unevenSum f v k + f (v k) * (v (k + 1) - v k) := by
-      simp [unevenSum, rsum]
-    have eE : unevenErr L v (k + 1) = unevenErr L v k + L * (v (k + 1) - v k) * (v (k + 1) - v k) / 2 := by
-      simp [unevenErr, rsum]
+    have eS : unevenSum f v (k + 1) = unevenSum f v k + f (v k) * (v (k + 1) - v k) := rfl
+    have eE : unevenErr L v (k + 1) = unevenErr L v k + L * (v (k + 1) - v k) * (v (k + 1) - v k) / 2 := rfl
     constructor
     · have s1 := add_le_add i1 b1
       have s0 := (add_ofRat (unevenSum f v k - unevenErr L v k)
@@ -106,7 +118,7 @@ theorem area_near_uneven_sum {f : Rat → Rat} {v : Nat → Rat} {L : Rat} {K : 
       have := le_of_equal_le (equal_refl _) (equal_symm split) this
       rw [eS, eE]
       have e : unevenSum f v k + f (v k) * (v (k + 1) - v k) - (unevenErr L v k + L * (v (k + 1) - v k) * (v (k + 1) - v k) / 2) =
-          unevenSum f v k - unevenErr L v k + (f (v k) * (v (k + 1) - v k) - L * (v (k + 1) - v k) * (v (k + 1) - v k) / 2) := by grind
+          unevenSum f v k - unevenErr L v k + (f (v k) * (v (k + 1) - v k) - L * (v (k + 1) - v k) * (v (k + 1) - v k) / 2) := by constructive_linarith
       rw [e]; exact this
     · have s1 := add_le_add i2 b2
       have s0 := (add_ofRat (unevenSum f v k + unevenErr L v k)
@@ -115,8 +127,10 @@ theorem area_near_uneven_sum {f : Rat → Rat} {v : Nat → Rat} {L : Rat} {K : 
       have := le_of_equal_le (equal_symm split) (equal_refl _) this
       rw [eS, eE]
       have e : unevenSum f v k + f (v k) * (v (k + 1) - v k) + (unevenErr L v k + L * (v (k + 1) - v k) * (v (k + 1) - v k) / 2) =
-          unevenSum f v k + unevenErr L v k + (f (v k) * (v (k + 1) - v k) + L * (v (k + 1) - v k) * (v (k + 1) - v k) / 2) := by grind
+          unevenSum f v k + unevenErr L v k + (f (v k) * (v (k + 1) - v k) + L * (v (k + 1) - v k) * (v (k + 1) - v k) / 2) := by constructive_linarith
       rw [e]; exact this
+
+end AreaGeneric2
 
 /-! ## Area by substitution -/
 
@@ -147,12 +161,14 @@ theorem substitution_near (hab : a ≤ b) (hga : g a ≤ g b) (hL : 0 ≤ L)
   have hstep : ∀ j, j < K → 0 ≤ v (j + 1) - v j ∧ v (j + 1) - v j ≤ G * w := by
     intro j hj
     obtain ⟨h1, h2⟩ := hin j hj
-    have := hrise (boxPoint a b m j) (boxPoint a b m j + w) h1 (by grind) h2
+    have := hrise (boxPoint a b m j) (boxPoint a b m j + w) h1 (by constructive_linarith) h2
     simp only [v, boxPoint_succ]
-    simp only [show ∀ u z : Rat, u + z - u = z from fun u z => by grind] at this
+    simp only [show ∀ u z : Rat, u + z - u = z from fun u z => by constructive_linarith] at this
     exact this
-  have hv : ∀ j, j < K → v j ≤ v (j + 1) := fun j hj => by have := (hstep j hj).1; grind
-  have e0 : v 0 = g a := by simp [v, boxPoint]; exact congrArg g (by grind)
+  have hv : ∀ j, j < K → v j ≤ v (j + 1) := fun j hj => by have := (hstep j hj).1; constructive_linarith
+  have e0 : v 0 = g a := by
+    show g (a + ((0 : Nat) : Rat) * boxWidth a b m) = g a
+    rw [Lean.Grind.Semiring.natCast_zero, OrderedFieldFacts.zero_mul, OrderedFieldFacts.add_zero]
   have eK : v K = g b := by simp only [v, K, boxPoint_count]
   have h0K : v 0 ≤ v K := by rw [e0, eK]; exact hga
   have hfv : SlopeBound f (v 0) (v K) L := by rw [e0, eK]; exact hf
@@ -166,43 +182,43 @@ theorem substitution_near (hab : a ≤ b) (hga : g a ≤ g b) (hL : 0 ≤ L)
       -(B * (M * w * w)) ≤ f (v j) * (v (j + 1) - v j) - w * h (boxPoint a b m j) := by
     intro j hj
     obtain ⟨h1, h2⟩ := hin j hj
-    have ht := htaylor (boxPoint a b m j) (boxPoint a b m j + w) h1 (by grind) h2
-    simp only [show ∀ u z : Rat, u + z - u = z from fun u z => by grind] at ht
-    have hb := hbound (boxPoint a b m j) h1 (by grind)
-    have hhj := hh (boxPoint a b m j) h1 (by grind)
+    have ht := htaylor (boxPoint a b m j) (boxPoint a b m j + w) h1 (by constructive_linarith) h2
+    simp only [show ∀ u z : Rat, u + z - u = z from fun u z => by constructive_linarith] at ht
+    have hb := hbound (boxPoint a b m j) h1 (by constructive_linarith)
+    have hhj := hh (boxPoint a b m j) h1 (by constructive_linarith)
     have e : f (v j) * (v (j + 1) - v j) - w * h (boxPoint a b m j) =
         f (g (boxPoint a b m j)) * (g (boxPoint a b m j + w) - g (boxPoint a b m j) - g' (boxPoint a b m j) * w) := by
-      simp only [v, boxPoint_succ]; rw [hhj]; grind
+      simp only [v, boxPoint_succ]; rw [hhj]; constructive_linarith
     rw [e]
-    exact (fun hm => ⟨hm.2, hm.1⟩) (mul_within hb ⟨by grind, by grind⟩)
+    exact (fun hm => ⟨hm.2, hm.1⟩) (mul_within hb ⟨by constructive_linarith, by constructive_linarith⟩)
   have du := rsum_le _ (fun _ => B * (M * w * w)) K (fun j hj => (hterm j hj).1)
   have dl := rsum_le (fun _ => -(B * (M * w * w))) _ K (fun j hj => (hterm j hj).2)
   rw [rsum_const] at du dl
-  have eKB : (K : Rat) * (B * (M * w * w)) = B * M * (b - a) * w := by rw [← hKw]; grind
+  have eKB : (K : Rat) * (B * (M * w * w)) = B * M * (b - a) * w := by rw [← hKw]; constructive_linarith
   -- the error budget
   have herr : unevenErr L v K ≤ L * G * w / 2 * (v K - v 0) := by
     have hle := rsum_le (fun j => L * (v (j + 1) - v j) * (v (j + 1) - v j) / 2)
       (fun j => L * G * w / 2 * (v (j + 1) - v j)) K (by
         intro j hj
         obtain ⟨d0, d1⟩ := hstep j hj
-        have := Rat.mul_le_mul_of_nonneg_left (Rat.mul_le_mul_of_nonneg_right d1 d0) hL
-        grind)
+        have := OrderedFieldFacts.mul_le_mul_of_nonneg_left (OrderedFieldFacts.mul_le_mul_of_nonneg_right d1 d0) hL
+        constructive_linarith)
     rw [rsum_mul, rsum_telescope] at hle
     exact hle
   have hE0 : 0 ≤ unevenErr L v K := by
     have := rsum_le (fun _ => (0 : Rat)) (fun j => L * (v (j + 1) - v j) * (v (j + 1) - v j) / 2) K (by
       intro j hj
       obtain ⟨d0, _⟩ := hstep j hj
-      have := Rat.mul_nonneg (Rat.mul_nonneg hL d0) d0
-      grind)
-    rw [rsum_const] at this; unfold unevenErr; grind
+      have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg hL d0) d0
+      constructive_linarith)
+    rw [rsum_const] at this; unfold unevenErr; constructive_linarith
   rw [e0, eK] at herr
   have hS := hdiff
   constructor
   · refine le_trans (ofRat_le_ofRat ?_) s1
-    grind
+    constructive_linarith
   · refine le_trans s2 (ofRat_le_ofRat ?_)
-    grind
+    constructive_linarith
 
 /-- **Yield equal area by substitution.**
 
@@ -235,144 +251,199 @@ theorem yield_equal_area_by_substitution (hab : a ≤ b) (hga : g a ≤ g b) (hL
     (hf : SlopeBound f (g a) (g b) L) (hhs : SlopeBound h a b Lh) :
     areaUnder f (g a) (g b) L hga hL hf ≈ areaUnder h a b Lh hab hLh hhs := by
   have hC : 0 ≤ B * M * (b - a) + L * G * (g b - g a) / 2 := by
-    have := Rat.mul_nonneg (Rat.mul_nonneg hB hM) (show 0 ≤ b - a by grind)
-    have := Rat.mul_nonneg (Rat.mul_nonneg hL hG) (show 0 ≤ g b - g a by grind)
-    grind
+    have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg hB hM) (show 0 ≤ b - a by constructive_linarith)
+    have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg hL hG) (show 0 ≤ g b - g a by constructive_linarith)
+    constructive_linarith
   have pick : ∀ (n : Nat) (ε : Rat), 0 < ε → ∃ m, n ≤ m ∧
       (B * M * (b - a) + L * G * (g b - g a) / 2) * boxWidth a b m ≤ ε := by
     intro n ε hε
     obtain ⟨m0, hm0⟩ := halving_to_zero (fun j => (B * M * (b - a) + L * G * (g b - g a) / 2) * boxWidth a b j)
-      (fun j => by simp only [boxWidth]; grind) ε hε
+      (fun j => by simp only [boxWidth]; constructive_linarith) ε hε
     refine ⟨n + m0, by constructive_linarith, ?_⟩
     have := boxWidth_anti hab (show m0 ≤ n + m0 by constructive_linarith)
-    have := Rat.mul_le_mul_of_nonneg_left this hC
-    grind
+    have := OrderedFieldFacts.mul_le_mul_of_nonneg_left this hC
+    constructive_linarith
   constructor
   · intro n
     apply Moves.Limits.ExpOfLog.le_of_le_add_every; intro ε hε
     obtain ⟨m, hnm, hm⟩ := pick n ε hε
     have s := (substitution_near hab hga hL hrise htaylor hbound hh hf m).2 n
     have t := (leftSum_holds hab hLh hhs hnm).2
-    simp only [ofRat] at s; grind
+    simp only [ofRat] at s; constructive_linarith
   · intro n
     apply Moves.Limits.ExpOfLog.le_of_le_add_every; intro ε hε
     obtain ⟨m, hnm, hm⟩ := pick n ε hε
     have s := (substitution_near hab hga hL hrise htaylor hbound hh hf m).1 n
     have t := (leftSum_holds hab hLh hhs hnm).1
-    simp only [ofRat] at s; grind
+    simp only [ofRat] at s; constructive_linarith
 
 end Substitution
 
 /-! ## Turning keeps the angle area -/
 
+section TurnGeneric
+open Lean.Grind
+
 /-- **The turned slope**: u ↦ (u + c)/(1 − c·u), the slope of the ray to (1, u) turned by the angle of (1, c)
     (what multiplying 1 + iu by 1 + ic does to the slope). Standard terms: tangent addition formula
     tan(α + β) = (tan α + tan β)/(1 − tan α tan β); a Möbius (linear fractional) map; in graphics, composing two
-    rotations given by their slopes. -/
-def turnedSlope (c u : Rat) : Rat := (u + c) * (1 - c * u)⁻¹
+    rotations given by their slopes. In any field (Dec 18, 2026, docs/CHOICE-FREE.md). -/
+def turnedSlope {α : Type} [Field α] (c u : α) : α := (u + c) * (1 - c * u)⁻¹
 
 /-- Its rate: (1 + c²)/(1 − c·u)². -/
-def turnedSlopeRate (c u : Rat) : Rat := (1 + c * c) * ((1 - c * u) * (1 - c * u))⁻¹
+def turnedSlopeRate {α : Type} [Field α] (c u : α) : α := (1 + c * c) * ((1 - c * u) * (1 - c * u))⁻¹
 
-theorem inv_mul_self_pos {p : Rat} (hp : 0 < p) : p * p⁻¹ = 1 ∧ 0 < p⁻¹ :=
-  ⟨yield_equal_one_from_product_with_inverse .second _ (by grind), yield_inverse_keeps_sign_above_zero .strict hp⟩
+/-- How far the turn can stretch a piece: (1 + c²)/(1 − c·b)². -/
+def turnStretch {α : Type} [Field α] (c b : α) : α := (1 + c * c) * ((1 - c * b)⁻¹ * (1 - c * b)⁻¹)
+
+/-- How far the turn can bend: c(1 + c²)/(1 − c·b)³. -/
+def turnBend {α : Type} [Field α] (c b : α) : α := c * (1 + c * c) * ((1 - c * b)⁻¹ * (1 - c * b)⁻¹ * (1 - c * b)⁻¹)
+
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+attribute [local instance] OrderedFieldFacts.decEqOfDecLE
+
+theorem inv_mul_self_pos {p : α} (hp : 0 < p) : p * p⁻¹ = 1 ∧ 0 < p⁻¹ :=
+  ⟨yield_equal_one_from_product_with_inverse .second _ (OrderedFieldFacts.ne_of_gt hp),
+    yield_inverse_keeps_sign_above_zero .strict hp⟩
 
 -- `inv_le_of_le`: same statement as `Moves.Limits.ToInfinity.inv_le_inv_of_le`, kept there (one proof per fact, Dec 17, 2026).
 
+theorem turn_rise {c x y : α} (hx : 0 < 1 - c * x) (hy : 0 < 1 - c * y) :
+    turnedSlope c y - turnedSlope c x = (1 + c * c) * (y - x) * ((1 - c * x)⁻¹ * (1 - c * y)⁻¹) := by
+  obtain ⟨ix, _⟩ := inv_mul_self_pos hx
+  obtain ⟨iy, _⟩ := inv_mul_self_pos hy
+  unfold turnedSlope
+  -- (y + c)·q − (x + c)·p = (1 + c²)(y − x)·p·q once (1 − c x)·p = 1 and (1 − c y)·q = 1
+  have kx : (y + c) * (1 - c * y)⁻¹ * ((1 - c * x) * (1 - c * x)⁻¹) = (y + c) * (1 - c * y)⁻¹ * 1 := by rw [ix]
+  have ky : (x + c) * (1 - c * x)⁻¹ * ((1 - c * y) * (1 - c * y)⁻¹) = (x + c) * (1 - c * x)⁻¹ * 1 := by rw [iy]
+  constructive_linarith
+
+theorem turn_taylor {c x y : α} (hx : 0 < 1 - c * x) (hy : 0 < 1 - c * y) :
+    turnedSlope c y - turnedSlope c x - turnedSlopeRate c x * (y - x) =
+      c * (1 + c * c) * (y - x) * (y - x) * ((1 - c * x)⁻¹ * (1 - c * x)⁻¹ * (1 - c * y)⁻¹) := by
+  obtain ⟨ix, _⟩ := inv_mul_self_pos hx
+  obtain ⟨iy, _⟩ := inv_mul_self_pos hy
+  rw [turn_rise hx hy]
+  unfold turnedSlopeRate
+  -- ((1 − c x)²)⁻¹ = ((1 − c x)⁻¹)², from the two inverse laws
+  have hq : ((1 - c * x) * (1 - c * x))⁻¹ = (1 - c * x)⁻¹ * (1 - c * x)⁻¹ := by
+    rw [OrderedFieldFacts.inv_mul_rev]
+  rw [hq]
+  -- K·p·q − K·p² − c(y − x)·K·p²·q = K·p·(q(1 − (1 − c x)p) − p(1 − (1 − c y)q)), K = (1 + c²)(y − x)
+  have kx : (1 + c * c) * (y - x) * (1 - c * x)⁻¹ * (1 - c * y)⁻¹ * ((1 - c * x) * (1 - c * x)⁻¹) =
+      (1 + c * c) * (y - x) * (1 - c * x)⁻¹ * (1 - c * y)⁻¹ * 1 := by rw [ix]
+  have ky : (1 + c * c) * (y - x) * (1 - c * x)⁻¹ * (1 - c * x)⁻¹ * ((1 - c * y) * (1 - c * y)⁻¹) =
+      (1 + c * c) * (y - x) * (1 - c * x)⁻¹ * (1 - c * x)⁻¹ * 1 := by rw [iy]
+  constructive_linarith
+
+theorem mul_le_mul_of_nonneg {p q P Q : α} (hp : 0 ≤ p) (hpP : p ≤ P) (hq : 0 ≤ q) (hqQ : q ≤ Q) : p * q ≤ P * Q := by
+  have := OrderedFieldFacts.mul_le_mul_of_nonneg_left hqQ hp
+  have := OrderedFieldFacts.mul_le_mul_of_nonneg_right hpP (OrderedFieldFacts.le_trans hq hqQ)
+  constructive_linarith
+
+section Turn
+
+variable {c a b : α}
+
+theorem turn_room (hc : 0 ≤ c) (hcb : c * b < 1) {x : α} (hx : x ≤ b) :
+    1 - c * b ≤ 1 - c * x ∧ 0 < 1 - c * x := by
+  have := OrderedFieldFacts.mul_le_mul_of_nonneg_left hx hc
+  constructor <;> constructive_linarith
+
+theorem inv_room (hc : 0 ≤ c) (hcb : c * b < 1) {x : α} (hx : x ≤ b) :
+    0 ≤ (1 - c * x)⁻¹ ∧ (1 - c * x)⁻¹ ≤ (1 - c * b)⁻¹ := by
+  obtain ⟨h1, h2⟩ := turn_room hc hcb hx
+  have hb : 0 < 1 - c * b := by constructive_linarith
+  refine ⟨OrderedFieldFacts.le_of_lt (inv_mul_self_pos h2).2, ?_⟩
+  have := OrderedFieldFacts.one_div_le_one_div hb h1
+  rwa [OrderedFieldFacts.div_def, OrderedFieldFacts.div_def, OrderedFieldFacts.one_mul,
+    OrderedFieldFacts.one_mul] at this
+
+theorem turn_rise_bound (hc : 0 ≤ c) (hcb : c * b < 1) {x y : α} (hxy : x ≤ y) (hy : y ≤ b) :
+    0 ≤ turnedSlope c y - turnedSlope c x ∧ turnedSlope c y - turnedSlope c x ≤ turnStretch c b * (y - x) := by
+  obtain ⟨_, px⟩ := turn_room hc hcb (OrderedFieldFacts.le_trans hxy hy)
+  obtain ⟨_, py⟩ := turn_room hc hcb hy
+  obtain ⟨ix0, ix1⟩ := inv_room hc hcb (OrderedFieldFacts.le_trans hxy hy)
+  obtain ⟨iy0, iy1⟩ := inv_room hc hcb hy
+  rw [turn_rise px py]
+  have hR : 0 ≤ (1 + c * c) * (y - x) := OrderedFieldFacts.mul_nonneg
+    (by have := OrderedFieldFacts.mul_nonneg hc hc; constructive_linarith) (by constructive_linarith)
+  have hk := mul_le_mul_of_nonneg ix0 ix1 iy0 iy1
+  have hk0 := OrderedFieldFacts.mul_nonneg ix0 iy0
+  constructor
+  · exact OrderedFieldFacts.mul_nonneg hR hk0
+  · have := OrderedFieldFacts.mul_le_mul_of_nonneg_left hk hR
+    unfold turnStretch; constructive_linarith
+
+theorem turn_taylor_bound (hc : 0 ≤ c) (hcb : c * b < 1) {x y : α} (hxy : x ≤ y) (hy : y ≤ b) :
+    turnedSlope c y - turnedSlope c x - turnedSlopeRate c x * (y - x) ≤ turnBend c b * (y - x) * (y - x) ∧
+      -(turnBend c b * (y - x) * (y - x)) ≤ turnedSlope c y - turnedSlope c x - turnedSlopeRate c x * (y - x) := by
+  obtain ⟨_, px⟩ := turn_room hc hcb (OrderedFieldFacts.le_trans hxy hy)
+  obtain ⟨_, py⟩ := turn_room hc hcb hy
+  obtain ⟨ix0, ix1⟩ := inv_room hc hcb (OrderedFieldFacts.le_trans hxy hy)
+  obtain ⟨iy0, iy1⟩ := inv_room hc hcb hy
+  rw [turn_taylor px py]
+  have hR : 0 ≤ c * (1 + c * c) * (y - x) * (y - x) :=
+    OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg hc
+      (by have := OrderedFieldFacts.mul_nonneg hc hc; constructive_linarith)) (by constructive_linarith))
+      (by constructive_linarith)
+  have hk2 := mul_le_mul_of_nonneg ix0 ix1 ix0 ix1
+  have hk := mul_le_mul_of_nonneg (OrderedFieldFacts.mul_nonneg ix0 ix0) hk2 iy0 iy1
+  have hk0 := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg ix0 ix0) iy0
+  have := OrderedFieldFacts.mul_le_mul_of_nonneg_left hk hR
+  have := OrderedFieldFacts.mul_nonneg hR hk0
+  unfold turnBend; constructor <;> constructive_linarith
+
+theorem turn_nonneg (hc : 0 ≤ c) (ha : 0 ≤ a) (hab : a ≤ b) (hcb : c * b < 1) : 0 ≤ turnedSlope c a := by
+  obtain ⟨_, pa⟩ := turn_room hc hcb hab
+  exact OrderedFieldFacts.mul_nonneg (by constructive_linarith) (OrderedFieldFacts.le_of_lt (inv_mul_self_pos pa).2)
+
+theorem turn_le (hc : 0 ≤ c) (hab : a ≤ b) (hcb : c * b < 1) : turnedSlope c a ≤ turnedSlope c b := by
+  have := (turn_rise_bound hc hcb hab OrderedFieldFacts.le_refl).1; constructive_linarith
+
+end Turn
+
+end TurnGeneric
+
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
 /-- The angle rate taken through the turn, times the turn's rate, is the angle rate again. -/
-theorem angleRate_turn_mul_turnedSlopeRate {c u : Rat} (hp : 0 < 1 - c * u) :
+theorem angleRate_turn_mul_turnedSlopeRate {c u : α} (hp : 0 < 1 - c * u) :
     angleRate (turnedSlope c u) * turnedSlopeRate c u = angleRate u := by
   obtain ⟨iP, pP⟩ := inv_mul_self_pos hp
   obtain ⟨_, _, iQ⟩ := inv_one_add_sq u
   obtain ⟨_, _, iX⟩ := inv_one_add_sq (turnedSlope c u)
   obtain ⟨_, _, iR⟩ := inv_one_add_sq c
   have e : (1 + turnedSlope c u * turnedSlope c u) * ((1 - c * u) * (1 - c * u)) = (1 + c * c) * (1 + u * u) := by
-    unfold turnedSlope; grind
+    unfold turnedSlope
+    -- (u + c)²·p²·P² = (u + c)² once P·p = 1 (P = 1 − c u, p = P⁻¹)
+    have h1 : (u + c) * (u + c) * (1 - c * u)⁻¹ * (1 - c * u) * ((1 - c * u) * (1 - c * u)⁻¹) =
+        (u + c) * (u + c) * (1 - c * u)⁻¹ * (1 - c * u) * 1 := by rw [iP]
+    have h2 : (u + c) * (u + c) * ((1 - c * u) * (1 - c * u)⁻¹) = (u + c) * (u + c) * 1 := by rw [iP]
+    constructive_linarith
   unfold angleRate turnedSlopeRate
-  obtain ⟨iPP, _⟩ := inv_mul_self_pos (Rat.mul_pos hp hp)
-  grind
+  obtain ⟨iPP, _⟩ := inv_mul_self_pos (OrderedFieldFacts.mul_pos hp hp)
+  -- X·(1 + c²)·q = X·(1 + c²)·q·(1 + u²)·U = X·q·U·(1 + T²)·P² = U, with X, U, q the three inverses
+  have hB : (1 + turnedSlope c u * turnedSlope c u)⁻¹ * (1 + c * c) * ((1 - c * u) * (1 - c * u))⁻¹ *
+      ((1 + u * u) * (1 + u * u)⁻¹) = (1 + turnedSlope c u * turnedSlope c u)⁻¹ * (1 + c * c) *
+      ((1 - c * u) * (1 - c * u))⁻¹ * 1 := by rw [iQ]
+  have hC : (1 + turnedSlope c u * turnedSlope c u)⁻¹ * ((1 - c * u) * (1 - c * u))⁻¹ * (1 + u * u)⁻¹ *
+      ((1 + turnedSlope c u * turnedSlope c u) * ((1 - c * u) * (1 - c * u))) =
+      (1 + turnedSlope c u * turnedSlope c u)⁻¹ * ((1 - c * u) * (1 - c * u))⁻¹ * (1 + u * u)⁻¹ *
+      ((1 + c * c) * (1 + u * u)) := by rw [e]
+  have hAD : (1 + u * u)⁻¹ * ((1 + turnedSlope c u * turnedSlope c u) * (1 + turnedSlope c u * turnedSlope c u)⁻¹) *
+      ((1 - c * u) * (1 - c * u) * ((1 - c * u) * (1 - c * u))⁻¹) = (1 + u * u)⁻¹ * 1 * 1 := by rw [iX, iPP]
+  constructive_linarith
 
-theorem turn_rise {c x y : Rat} (hx : 0 < 1 - c * x) (hy : 0 < 1 - c * y) :
-    turnedSlope c y - turnedSlope c x = (1 + c * c) * (y - x) * ((1 - c * x)⁻¹ * (1 - c * y)⁻¹) := by
-  obtain ⟨ix, _⟩ := inv_mul_self_pos hx
-  obtain ⟨iy, _⟩ := inv_mul_self_pos hy
-  unfold turnedSlope; grind
-
-theorem turn_taylor {c x y : Rat} (hx : 0 < 1 - c * x) (hy : 0 < 1 - c * y) :
-    turnedSlope c y - turnedSlope c x - turnedSlopeRate c x * (y - x) =
-      c * (1 + c * c) * (y - x) * (y - x) * ((1 - c * x)⁻¹ * (1 - c * x)⁻¹ * (1 - c * y)⁻¹) := by
-  obtain ⟨ix, _⟩ := inv_mul_self_pos hx
-  obtain ⟨iy, _⟩ := inv_mul_self_pos hy
-  obtain ⟨iPP, _⟩ := inv_mul_self_pos (Rat.mul_pos hx hx)
-  unfold turnedSlope turnedSlopeRate; grind
-
-theorem mul_le_mul_of_nonneg {p q P Q : Rat} (hp : 0 ≤ p) (hpP : p ≤ P) (hq : 0 ≤ q) (hqQ : q ≤ Q) : p * q ≤ P * Q := by
-  have := Rat.mul_le_mul_of_nonneg_left hqQ hp
-  have := Rat.mul_le_mul_of_nonneg_right hpP (Rat.le_trans hq hqQ)
-  grind
+end Generic
 
 section Turn
 
 variable {c a b : Rat}
-
-theorem turn_room (hc : 0 ≤ c) (hcb : c * b < 1) {x : Rat} (hx : x ≤ b) :
-    1 - c * b ≤ 1 - c * x ∧ 0 < 1 - c * x := by
-  have := Rat.mul_le_mul_of_nonneg_left hx hc
-  constructor <;> grind
-
-/-- How far the turn can stretch a piece: (1 + c²)/(1 − c·b)². -/
-def turnStretch (c b : Rat) : Rat := (1 + c * c) * ((1 - c * b)⁻¹ * (1 - c * b)⁻¹)
-
-/-- How far the turn can bend: c(1 + c²)/(1 − c·b)³. -/
-def turnBend (c b : Rat) : Rat := c * (1 + c * c) * ((1 - c * b)⁻¹ * (1 - c * b)⁻¹ * (1 - c * b)⁻¹)
-
-theorem inv_room (hc : 0 ≤ c) (hcb : c * b < 1) {x : Rat} (hx : x ≤ b) :
-    0 ≤ (1 - c * x)⁻¹ ∧ (1 - c * x)⁻¹ ≤ (1 - c * b)⁻¹ := by
-  obtain ⟨h1, h2⟩ := turn_room hc hcb hx
-  exact ⟨Rat.le_of_lt (inv_mul_self_pos h2).2, Moves.Limits.ToInfinity.inv_le_inv_of_le (by grind) h1⟩
-
-theorem turn_rise_bound (hc : 0 ≤ c) (hcb : c * b < 1) {x y : Rat} (hxy : x ≤ y) (hy : y ≤ b) :
-    0 ≤ turnedSlope c y - turnedSlope c x ∧ turnedSlope c y - turnedSlope c x ≤ turnStretch c b * (y - x) := by
-  obtain ⟨_, px⟩ := turn_room hc hcb (Rat.le_trans hxy hy)
-  obtain ⟨_, py⟩ := turn_room hc hcb hy
-  obtain ⟨ix0, ix1⟩ := inv_room hc hcb (Rat.le_trans hxy hy)
-  obtain ⟨iy0, iy1⟩ := inv_room hc hcb hy
-  rw [turn_rise px py]
-  have hR : 0 ≤ (1 + c * c) * (y - x) := Rat.mul_nonneg (by have := Rat.mul_nonneg hc hc; grind) (by grind)
-  have hk := mul_le_mul_of_nonneg ix0 ix1 iy0 iy1
-  have hk0 := Rat.mul_nonneg ix0 iy0
-  constructor
-  · exact Rat.mul_nonneg hR hk0
-  · have := Rat.mul_le_mul_of_nonneg_left hk hR
-    unfold turnStretch; grind
-
-theorem turn_taylor_bound (hc : 0 ≤ c) (hcb : c * b < 1) {x y : Rat} (hxy : x ≤ y) (hy : y ≤ b) :
-    turnedSlope c y - turnedSlope c x - turnedSlopeRate c x * (y - x) ≤ turnBend c b * (y - x) * (y - x) ∧
-      -(turnBend c b * (y - x) * (y - x)) ≤ turnedSlope c y - turnedSlope c x - turnedSlopeRate c x * (y - x) := by
-  obtain ⟨_, px⟩ := turn_room hc hcb (Rat.le_trans hxy hy)
-  obtain ⟨_, py⟩ := turn_room hc hcb hy
-  obtain ⟨ix0, ix1⟩ := inv_room hc hcb (Rat.le_trans hxy hy)
-  obtain ⟨iy0, iy1⟩ := inv_room hc hcb hy
-  rw [turn_taylor px py]
-  have hR : 0 ≤ c * (1 + c * c) * (y - x) * (y - x) :=
-    Rat.mul_nonneg (Rat.mul_nonneg (Rat.mul_nonneg hc (by have := Rat.mul_nonneg hc hc; grind)) (by grind)) (by grind)
-  have hk2 := mul_le_mul_of_nonneg ix0 ix1 ix0 ix1
-  have hk := mul_le_mul_of_nonneg (Rat.mul_nonneg ix0 ix0) hk2 iy0 iy1
-  have hk0 := Rat.mul_nonneg (Rat.mul_nonneg ix0 ix0) iy0
-  have hB0 : 0 ≤ c * (1 + c * c) * ((1 - c * b)⁻¹ * (1 - c * b)⁻¹ * (1 - c * b)⁻¹) * (y - x) * (y - x) := by
-    have := Rat.mul_le_mul_of_nonneg_left hk hR
-    have := Rat.mul_nonneg hR hk0
-    grind
-  have := Rat.mul_le_mul_of_nonneg_left hk hR
-  have := Rat.mul_nonneg hR hk0
-  unfold turnBend; constructor <;> grind
-
-theorem turn_nonneg (hc : 0 ≤ c) (ha : 0 ≤ a) (hab : a ≤ b) (hcb : c * b < 1) : 0 ≤ turnedSlope c a := by
-  obtain ⟨_, pa⟩ := turn_room hc hcb hab
-  exact Rat.mul_nonneg (by grind) (Rat.le_of_lt (inv_mul_self_pos pa).2)
-
-theorem turn_le (hc : 0 ≤ c) (hab : a ≤ b) (hcb : c * b < 1) : turnedSlope c a ≤ turnedSlope c b := by
-  have := (turn_rise_bound hc hcb hab Rat.le_refl).1; grind
 
 /-- **Turning keeps the angle area.** The area under 1/(1 + s²) over [turnedSlope c a, turnedSlope c b] equals the area over
     [a, b]: the turn adds the same angle to both ends, so the angle between them stays. A setting of
@@ -382,17 +453,17 @@ theorem angle_area_keeps_by_turning (hc : 0 ≤ c) (ha : 0 ≤ a) (hab : a ≤ b
         (angleRate_slope (turn_nonneg hc ha hab hcb)) ≈
       areaUnder angleRate a b 1 hab (by decide) (angleRate_slope ha) := by
   have hS : 0 ≤ turnStretch c b := by
-    obtain ⟨i0, _⟩ := inv_room hc hcb (Rat.le_refl (a := b))
-    exact Rat.mul_nonneg (by have := Rat.mul_nonneg hc hc; grind) (Rat.mul_nonneg i0 i0)
+    obtain ⟨i0, _⟩ := inv_room hc hcb (OrderedFieldFacts.le_refl (a := b))
+    exact OrderedFieldFacts.mul_nonneg (by have := OrderedFieldFacts.mul_nonneg hc hc; constructive_linarith) (OrderedFieldFacts.mul_nonneg i0 i0)
   have hM : 0 ≤ turnBend c b := by
-    obtain ⟨i0, _⟩ := inv_room hc hcb (Rat.le_refl (a := b))
-    exact Rat.mul_nonneg (Rat.mul_nonneg hc (by have := Rat.mul_nonneg hc hc; grind))
-      (Rat.mul_nonneg (Rat.mul_nonneg i0 i0) i0)
+    obtain ⟨i0, _⟩ := inv_room hc hcb (OrderedFieldFacts.le_refl (a := b))
+    exact OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg hc (by have := OrderedFieldFacts.mul_nonneg hc hc; constructive_linarith))
+      (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg i0 i0) i0)
   refine yield_equal_area_by_substitution (g' := turnedSlopeRate c) (B := 1) hab (turn_le hc hab hcb) (by decide)
     (by decide) (by decide) hS hM
     (fun x y _ hxy hy => turn_rise_bound hc hcb hxy hy)
     (fun x y _ hxy hy => turn_taylor_bound hc hcb hxy hy)
-    (fun u _ _ => by obtain ⟨p, q, _⟩ := inv_one_add_sq (turnedSlope c u); unfold angleRate; constructor <;> grind)
+    (fun u _ _ => by obtain ⟨p, q, _⟩ := inv_one_add_sq (turnedSlope c u); unfold angleRate; constructor <;> constructive_linarith)
     (fun u _ hu => (angleRate_turn_mul_turnedSlopeRate (turn_room hc hcb hu).2).symm) _ _
 
 end Turn
@@ -400,30 +471,37 @@ end Turn
 /-! ## Machin's identity on areas, and the angle area from 0 to 1 is π/4 -/
 
 /-- The angle area from 0 to x. -/
-abbrev angleArea (x : Rat) (hx : 0 ≤ x) : Bracket Rat := areaUnder angleRate 0 x 1 hx (by decide) (angleRate_slope Rat.le_refl)
+abbrev angleArea (x : Rat) (hx : 0 ≤ x) : Bracket Rat := areaUnder angleRate 0 x 1 hx (by decide) (angleRate_slope OrderedFieldFacts.le_refl)
 
-theorem equal_sub_of_add_equal {X Y W : Bracket Rat} (h : add X Y ≈ W) : X ≈ sub W Y := by
+section BracketGeneric
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
+theorem equal_sub_of_add_equal {X Y W : Bracket α} (h : add X Y ≈ W) : X ≈ sub W Y := by
   have h1 : sub W Y ≈ add (add X Y) (neg Y) := add_congr (equal_symm h) (equal_refl _)
   have h2 := add_assoc X Y (neg Y)
-  have h3 : add X (add Y (neg Y)) ≈ add X (ofRat (0 : Rat)) := add_congr (equal_refl X) (sub_self Y)
+  have h3 : add X (add Y (neg Y)) ≈ add X (ofRat (0 : α)) := add_congr (equal_refl X) (sub_self Y)
   exact equal_symm (equal_trans h1 (equal_trans h2 (equal_trans h3 (add_zero X))))
+
+end BracketGeneric
 
 /-- Doubling by a turn: if turning by c carries [0, x] onto [x, y], the area to y is twice the area to x. -/
 theorem angle_area_doubles {c x y : Rat} (hc : 0 ≤ c) (hx : 0 ≤ x) (hxc : c * x < 1) (h0 : turnedSlope c 0 = x)
     (h1 : turnedSlope c x = y) (hxy : x ≤ y) :
-    angleArea y (Rat.le_trans hx hxy) ≈ add (angleArea x hx) (angleArea x hx) := by
-  have t := angle_area_keeps_by_turning hc Rat.le_refl hx hxc
+    angleArea y (OrderedFieldFacts.le_trans hx hxy) ≈ add (angleArea x hx) (angleArea x hx) := by
+  have t := angle_area_keeps_by_turning hc OrderedFieldFacts.le_refl hx hxc
   rw [area_ends_congr h0 h1 _ hxy (by decide +kernel) _ (angleRate_slope hx)] at t
   exact equal_trans (yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve hx hxy (by decide +kernel)
-    (angleRate_slope Rat.le_refl)) (add_congr (equal_refl _) t)
+    (angleRate_slope OrderedFieldFacts.le_refl)) (add_congr (equal_refl _) t)
 
-theorem fifth_turn : turnedSlope (1 / 5) 0 = 1 / 5 ∧ turnedSlope (1 / 5) (1 / 5) = 5 / 12 := by
+theorem fifth_turn : turnedSlope (1 / 5 : Rat) 0 = 1 / 5 ∧ turnedSlope (1 / 5 : Rat) (1 / 5) = 5 / 12 := by
   unfold turnedSlope; constructor <;> decide +kernel
 
-theorem twelfth_turn : turnedSlope (5 / 12) 0 = 5 / 12 ∧ turnedSlope (5 / 12) (5 / 12) = 120 / 119 := by
+theorem twelfth_turn : turnedSlope (5 / 12 : Rat) 0 = 5 / 12 ∧ turnedSlope (5 / 12 : Rat) (5 / 12) = 120 / 119 := by
   unfold turnedSlope; constructor <;> decide +kernel
 
-theorem eighth_turn : turnedSlope 1 0 = 1 ∧ turnedSlope 1 (1 / 239) = 120 / 119 := by
+theorem eighth_turn : turnedSlope (1 : Rat) 0 = 1 ∧ turnedSlope (1 : Rat) (1 / 239) = 120 / 119 := by
   unfold turnedSlope; constructor <;> decide +kernel
 
 /-- **Machin's identity on areas**: A(1) + A(1/239) = 4·A(1/5), by three turns. -/
@@ -436,12 +514,12 @@ theorem angle_area_machin :
   have d2 := angle_area_doubles (c := 5 / 12) (x := 5 / 12) (y := 120 / 119) (by decide +kernel) (by decide +kernel)
     (by decide +kernel) twelfth_turn.1 twelfth_turn.2 (by decide +kernel)
   -- the turn by 1 carries [0, 1/239] onto [1, 120/119]
-  have t := angle_area_keeps_by_turning (c := 1) (a := 0) (b := 1 / 239) (by decide +kernel) Rat.le_refl (by decide +kernel)
+  have t := angle_area_keeps_by_turning (c := 1) (a := 0) (b := 1 / 239) (by decide +kernel) OrderedFieldFacts.le_refl (by decide +kernel)
     (by decide +kernel)
   rw [area_ends_congr eighth_turn.1 eighth_turn.2 _ (by decide +kernel) (by decide +kernel) _
     (angleRate_slope (show (0 : Rat) ≤ 1 by decide))] at t
-  have s := yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve (a := 0) (b := 1) (c := 120 / 119)
-    (by decide +kernel) (by decide +kernel) (by decide +kernel) (angleRate_slope Rat.le_refl)
+  have s := yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve (a := (0 : Rat)) (b := 1) (c := 120 / 119)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (angleRate_slope OrderedFieldFacts.le_refl)
   have e1 : angleArea (120 / 119) (by decide +kernel) ≈ add (angleArea 1 (by decide +kernel)) (angleArea (1 / 239) (by decide +kernel)) :=
     equal_trans s (add_congr (equal_refl _) t)
   exact equal_trans (equal_symm e1) (equal_trans d2 (add_congr d1 d1))
@@ -459,17 +537,17 @@ theorem angle_area_to_one_equal_quarter_pi : angleArea 1 (by decide +kernel) ≈
   refine ⟨4 * greg (1 / 5) (2 * n) - greg (1 / 239) (2 * n + 1), ?_, ?_⟩
   · have l5 := holds_lo (gregory (1 / 5) (by decide +kernel) (by decide +kernel)) n
     have h239 : (gregory (1 / 239) (by decide +kernel) (by decide +kernel)).Holds n (greg (1 / 239) (2 * n + 1)) :=
-      ⟨(gregory (1 / 239) (by decide +kernel) (by decide +kernel)).lo_le_hi n, Rat.le_refl⟩
+      ⟨(gregory (1 / 239) (by decide +kernel) (by decide +kernel)).lo_le_hi n, OrderedFieldFacts.le_refl⟩
     have := sub_holds (add_holds (add_holds l5 l5) (add_holds l5 l5)) h239
     simp only [gregory] at this
     rw [show 4 * greg (1 / 5) (2 * n) - greg (1 / 239) (2 * n + 1) =
       greg (1 / 5) (2 * n) + greg (1 / 5) (2 * n) + (greg (1 / 5) (2 * n) + greg (1 / 5) (2 * n)) -
-        greg (1 / 239) (2 * n + 1) by grind]
+        greg (1 / 239) (2 * n + 1) by constructive_linarith]
     exact this
   · have := scale_holds (1 / 4) (holds_lo pi n)
     simp only [pi, machinLo] at this
     rw [show 4 * greg (1 / 5) (2 * n) - greg (1 / 239) (2 * n + 1) =
-      1 / 4 * (16 * greg (1 / 5) (2 * n) - 4 * greg (1 / 239) (2 * n + 1)) by grind]
+      1 / 4 * (16 * greg (1 / 5) (2 * n) - 4 * greg (1 / 239) (2 * n + 1)) by constructive_linarith]
     exact this
 
 end Moves.Limits.AreaBySubstitution

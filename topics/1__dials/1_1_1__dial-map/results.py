@@ -5,8 +5,8 @@ were added Nov 29 from their own write-ups (height-flow, fractional-steps, e-eve
 and solitons pages, named-functions)."""
 
 DIALS = [  # the seven primaries (dial audit, Nov 26): letter, name, colour
-    ("k", "homothety k", "#1f77b4"),
-    ("d", "curvature dial d", "#d62728"),
+    ("k", "trace dial k", "#1f77b4"),
+    ("d", "determinant dial d", "#d62728"),
     ("s", "height s", "#9467bd"),
     ("p", "ℓp exponent p", "#2ca02c"),
     ("t", "odds t", "#ff7f0e"),
@@ -58,7 +58,7 @@ RESULTS = [
     ("River rebuilt: Schwarzschild exact, Kerr by one turn", "d", "plane", "lean", "reading", "gravity-from-theory"),
     ("Swapping two maps moves the result by an oriented area", "q", "plane", "lean", "known", "order-dial"),
     # --- dial picture only ---
-    ("Elliptic modulus on the curvature dial (pendulum)", "d", "pic", "lean", "reading", "elliptic-modulus"),
+    ("Elliptic modulus on the determinant dial (pendulum)", "d", "pic", "lean", "reading", "elliptic-modulus"),
     ("Force reach: carrier mass² = Δ/4; flux tube = dimension", "d", "pic", "checked", "reading", "force-reach"),
     ("Hidden circle: α = 4G|Δ|, a short-range force at 1/3 gravity", "d", "pic", "partial", "known", "force-reach/new-force"),
     ("Rulecraft: Δ counts anchors; loop product b·c; clash count", "dq", "pic", "checked", "reading", "rulecraft-history"),

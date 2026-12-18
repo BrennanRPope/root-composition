@@ -38,7 +38,7 @@ save(fig, 'fig0-round9-string')
 
 # fig1: the seven dials
 fig, axs = plt.subplots(2, 3, figsize=(13, 7))
-names = dict(k='k homothety (repeat weight)', t='t odds', s='s height (line σ)', d='d curvature', q='q order', r='r ratio (orbit length)')
+names = dict(k='k trace dial (repeat weight)', t='t odds', s='s height (line σ)', d='d determinant dial', q='q order', r='r ratio (orbit length)')
 truth = dict(k=1.0, t=1.0, s=0.5, d=0.0, q=0.0, r=1.0)
 for ax, dn in zip(axs.flat, ['k', 't', 's', 'd', 'q', 'r']):
     dd = P['dials'][dn]

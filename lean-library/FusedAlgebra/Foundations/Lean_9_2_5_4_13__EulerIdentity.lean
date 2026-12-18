@@ -30,14 +30,23 @@ namespace Moves.Limits.EulerIdentity
 open Moves.Limits Moves.Limits.Bracket Moves.ProofGolf.Alternating CircleOp.E Moves.Limits.SeriesProduct
 open Moves.Limits.Trig Moves.Limits.QuarterTurn Moves.Limits.CosOfNumber Moves.Limits.CosHalfPi
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+set_option linter.unusedSectionVars false
+
 /-- **e^(iX) lands in cos X + i sin X**: for a number X, at any fraction s inside X's step-n bracket, the sum of
     the first N terms of exp's series at i·s, N past n + start, has its first part inside cos X's step-n bracket
     and its second part inside sin X's. -/
-theorem exp_i_series_lands_in_cos_sin_of_number (X : Bracket Rat) {n : Nat} {s : Rat} (hs : X.Holds n s) {N : Nat}
+theorem exp_i_series_lands_in_cos_sin_of_number (X : Bracket α) {n : Nat} {s : α} (hs : X.Holds n s) {N : Nat}
     (hN : n + expStart (cutBound X) ≤ N) :
     (cosOfNumber X).Holds n (expISum s N).re ∧ (sinOfNumber X).Holds n (expISum s N).im := by
   rw [expISum_parts]
   exact ⟨cosOfNumber_holds X hs hN, sinOfNumber_holds X hs hN⟩
+
+end Generic
 
 /-- **Euler's identity, e^(iπ) + 1 = 0**: for every tolerance ε > 0 there are a step n of π's bracket and a length
     N0 such that, for every fraction s inside π's step-n bracket and every N ≥ N0, the sum of the first N terms of
@@ -52,6 +61,6 @@ theorem exp_i_pi_add_one_equal_zero (ε : Rat) (hε : 0 < ε) :
   obtain ⟨⟨r1, r2⟩, ⟨i1, i2⟩⟩ := exp_i_series_lands_in_cos_sin_of_number pi hsn hN
   obtain ⟨c1, c2⟩ := (equal_ofRat_iff _ _).mp hc n
   obtain ⟨s1, s2⟩ := (equal_ofRat_iff _ _).mp hs n
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> grind
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> constructive_linarith
 
 end Moves.Limits.EulerIdentity

@@ -140,7 +140,7 @@ def tOutArea (n Q j : Nat) : Bracket Rat := tArea n Q (innerEnd_pos (α := Rat) 
 def tFormBound (n Q : Nat) : Rat := ((Q : Rat) + 1) * (1 + 2 * gammaConst n)
 
 theorem tFormBound_nonneg (n Q : Nat) : 0 ≤ tFormBound n Q := by
-  have := gammaConst_nonneg n; have : (0 : Rat) ≤ (Q : Rat) := OrderedFieldFacts.natCast_nonneg
+  have := gammaConst_nonneg (α := Rat) n; have : (0 : Rat) ≤ (Q : Rat) := OrderedFieldFacts.natCast_nonneg
   unfold tFormBound; exact OrderedFieldFacts.mul_nonneg (by constructive_linarith) (by constructive_linarith)
 
 section Generic
@@ -169,22 +169,22 @@ theorem tOutArea_near_gamma (n Q j : Nat) :
     unfold overOnePlus tFormBound innerEnd; constructive_ring
   rw [e]
   unfold tOutArea gammaAtFraction
-  have hτ := overOnePlus_nonneg (gammaConst_nonneg n) j
-  have hX := natEnd_nonneg j
+  have hτ := overOnePlus_nonneg (gammaConst_nonneg (α := Rat) n) j
+  have hX := natEnd_nonneg (α := Rat) j
   -- the split at the inner end
   have sp := yield_equal_area_and_sum_of_areas_split_at_point
     (fracCurve n Q (1 + (j : Rat)) hX) ha0 (innerEnd_le j)
   have near := yield_gamma_height_area_near_zero_at_most_width n Q hX ha0 (innerEnd_le_one j) (innerEnd_le j)
   have sub := yield_equal_area_by_substitution_of_gamma_height n Q (innerEnd_pos j) (innerEnd_le j)
-  have tl := Moves.Limits.ToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity (fracOutward n Q) j
+  have tl := Moves.Limits.ToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity (fracOutward (α := Rat) n Q) j
   generalize ((fracCurve n Q (1 + (j : Rat)) hX).restrict 0 (innerEnd j) OrderedFieldFacts.le_refl (innerEnd_le j)).area ha0 = A0
     at sp near
   generalize hA1 : (uCurve n Q (innerEnd_pos j) (innerEnd_le j)).area (innerEnd_le j) = A1 at sub
   have sp' : fracArea n Q j ≈ add A0 A1 := by rw [← hA1]; exact sp
-  generalize (fracOutward n Q).toInfinity = T at tl
+  generalize (fracOutward (α := Rat) n Q).toInfinity = T at tl
   simp only [fracOutward] at tl
-  generalize fracArea n Q j = F at sp' tl
-  generalize overOnePlus (gammaConst n) j = τ at tl
+  generalize fracArea (α := Rat) n Q j = F at sp' tl
+  generalize overOnePlus (gammaConst (α := Rat) n) j = τ at tl
   -- A1 ≤ F ≤ A1 + α
   have a1 : A1 ≤ F := le_of_equal_le (equal_refl _) (equal_trans (add_comm _ _) (equal_symm sp')) (le_add_of_zero_le near.1)
   have a2 : F ≤ add A1 (ofRat (innerEnd j)) :=
