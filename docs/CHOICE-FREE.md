@@ -284,6 +284,18 @@ their checked versions are in the library.
   `OrderedFieldFacts.WholeNumbersUnbounded` (every element has a whole number at or above it, the field saying which);
   its doc comment names the Archimedean property as the familiar term. Brennan, on a call: "I want to avoid ego";
   "it's just too much ego in math right now". Its `Rat` instance swapped names on the to-do list.
+- **Dec 18, 2026: Stirling, Wallis and sinh (batch E, pages 9.2.5.4.41 to 9.2.5.4.46; 51 names off).** Every
+  `grind`, `push_cast`, `exact_mod_cast`, `by_cases` and core `Rat` lemma on these pages is gone: the proofs use
+  `constructive_linarith`, `constructive_ring`, `OrderedFieldFacts` and, where a step multiplies an equation by a
+  non-constant (k·k⁻¹ = 1 times something), `eq_of_sub_eq_mul_sub`. What needs nothing past the ordered-field
+  classes now holds in any ordered field: the geometric-majorant move, the telescoping move and its `boundsStep`,
+  Robbins' staircases 1/(12n) and 1/(12n + 1) and their facts, the Wallis ratio, the middle share and
+  cₙ·4ⁿ·(n!)² = (2n)!, the odd share and oₙ·(2n + 1)·cₙ = 1, the sine-power slope bounds, slope bounds of sums and
+  scalings, the odd coefficients of exp and sinh itself. What stays on the list reads log, angleRate, π, Γ or curve
+  areas, still stated on `Rat` upstream (pages 9.2.5.4.6, 11, 17 to 36). Three general facts wait at the top of page
+  9.2.5.4.41 to move to `OrderedFieldFacts`: `one_le_natCast`, `inv_le_inv_of_pos_le` and `natCast_ofNat` (a
+  numeral-only cast rule, so `simp only [natCast_add, natCast_mul, natCast_ofNat]` does `push_cast`'s job in any
+  ordered field).
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
