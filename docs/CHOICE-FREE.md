@@ -284,6 +284,17 @@ their checked versions are in the library.
   `OrderedFieldFacts.WholeNumbersUnbounded` (every element has a whole number at or above it, the field saying which);
   its doc comment names the Archimedean property as the familiar term. Brennan, on a call: "I want to avoid ego";
   "it's just too much ego in math right now". Its `Rat` instance swapped names on the to-do list.
+- **Dec 18, 2026: integrals, number curves and Γ's first steps in any ordered field** (batch A, pages 9.2.5.4.15 to
+  9.2.5.4.25). The rules of the integral, curves whose heights are numbers, areas out to infinity, Γ at whole numbers
+  and at fractions, the chain rule, Γ(s + 1) = s·Γ(s), Γ(kp/kq) = Γ(p/q), and powers t^(±p/q) now hold in any ordered
+  field with whole numbers above every element, with `constructive_linarith`, `constructive_ring` and the shared
+  facts in place of `grind`, `omega`, `push_cast` and core `Rat` lemmas. The split of an area at b no longer reads
+  the numerator and denominator of b (the shared grid of two fractions, `exists_common_grid`, now unused and kept at
+  `Rat`): a grid of [a, c] has an edge within one box of b, and moving an end of an interval moves its left sums by at
+  most a fixed multiple of the move (`leftSum_move_ends`). `OutwardAreas` takes its field as a parameter that defaults
+  to `Rat`, so pages that write it bare still mean the fractions of core Lean. Names whose statements mention only
+  whole numbers (`gammaConst_nonneg`, `natEnd_nonneg`, `fracOutward`, …) now ask for the field where it can't be read
+  off, so pages 9.2.5.4.29, 44, 52 and the move examples say `(α := Rat)` or `(1 : Rat)` there. 313 names came off.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
