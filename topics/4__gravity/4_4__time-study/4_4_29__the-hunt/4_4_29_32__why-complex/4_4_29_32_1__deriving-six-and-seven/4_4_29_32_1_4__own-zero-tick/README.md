@@ -10,7 +10,8 @@
 **Narrowed (Dec 18, 2026, Brennan: "Narrow the flag"): the pull's straight-line part is proved (rounds 5 and 6); the
 three standard reading rules it used are derived in round 7 and came off the flag the same day (Brennan: "Take them
 off"); the flag stays only on building the pull from meetings, which round 8 derives from locality, own zero and no
-signalling on the pair (Dec 18, 2026); taking it off waits on his word.**
+signalling on the pair (Dec 18, 2026); round 9 builds that last from a shared record (Dec 18, 2026); taking it off
+waits on his word.**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -326,12 +327,60 @@ up beside it, and `noSignal_nat` is gone (one proof per fact). With `grind` and 
 provers, 20 older proofs on this page came off the choice to-do list; five that lean on division or a case split stay.
 
 **What it still rests on, and what it could become.** Locality (a pull reads only the cell and its two neighbours, the
-wall), axiom 2's own zero, and no signalling read on the pair a cell sees. No signalling on the pair is the same
-principle as round 5's, applied to what the cell actually reads; it is not yet built from a shared record the way round
-6 built the single case, and building it would be the next step. On dial k the same argument would run on the lift,
-where a meeting is a product of whole powers; that is untested here. Whether axiom 6's flag can come off on this is an
-axiom-page change, so it waits for Brennan's word; C121's row ("the meeting reading doesn't follow from the other
-axioms") would need rewording with it, which also waits for him.
+wall), axiom 2's own zero, and no signalling read on the pair a cell sees. Round 9 builds the last from a shared
+record. On dial k the same argument would run on the lift, where a meeting is a product of whole powers; that is
+untested here.
+
+## Round 9: no signal on the pair, built from a shared record (Dec 18, 2026)
+
+> Brennan, Dec 18, 2026, to "Should I build no signal on the pair first, or ask about axiom 6's flag now?": "Build
+> that step first"
+
+**Result. Round 8's one assumed principle is now built, the way round 6 built the single displacement. One shared
+record of the two neighbours and a far cell, with two far frames, gives a midpoint at every rest and in every
+whole-number direction, and that is a straight line in both differences: all of round 8's assumption, in core Lean,
+whole numbers, free of choice.**
+
+![Left: the two displacements (d₁, d₂) at rest 0 with unit steps; the flat far frame leaves the four corners, the
+joined frame the rest twice and the two cross corners, same count and sums. Middle: the cross term totals 0 over the
+flat frame and over frames that steer one neighbour alone, and −2 over the joined frame; the meeting totals 0 every
+time. Right: every midpoint, so a straight line in both differences, so a meeting](figures/pair_steering.png)
+
+33. **The record.** The near pair is the two neighbours, each read one step up or down, so it has four joint values
+    ++, +−, −+, −−; the far cell has four values, on the plain shared record, so a far reading along u leaves the near
+    pair holding u (round 6, read on four values). The left neighbour's displacement reads c₁ ± a, the right's
+    c₂ ± b, each the expected value of a whole-number weight (`pairReading`; round 7's rule 2).
+34. **Two far frames, one mix.** The flat far frame leaves the four corners (c₁ ± a, c₂ ± b)
+    (`pairReadings_flat`). A far frame that joins ++ with −− leaves the rest (c₁, c₂) twice and the two cross corners
+    (`pairReadings_joined`). Both frames are orthogonal (`pairFrames_orthogonal`), so the near mix is the same and the
+    far choice changes nothing here.
+35. **The comparison is a midpoint.** A pull that sends no signal through the record has the same total over both.
+    The two cross corners cancel, leaving Q(c + v) + Q(c − v) = 2Q(c) with v = (a, b) (`steeredPair_midpoint`).
+    Along each axis that is a vanishing second difference, and the one diagonal at the origin removes the cross term
+    (`midpoint_affine`). So no signal through this one record is exactly round 8's no signal on the pair
+    (`steeredPairNoSignal_iff_pairNoSignal`), and the pull is the rest plus a meeting
+    (`pull_is_meeting_steered`).
+
+**Miss kept.** The first try steered one neighbour at a time, as round 6 did for one: a far frame that joins ++ with
++− steers the right neighbour alone, and one that joins ++ with −+ steers the left. Against the flat frame both give
+the cross term (l − x)(r − x) the same total (`crossPull_passes_separate_steering`), so steering each neighbour on its
+own only gives a straight line in each difference, which the cross term is. It takes a far reading that ties the two
+neighbours together to catch it: at rest 0 with unit steps the joined frame reads −2 against 0
+(`crossPull_steered_signals`). A brute-force search for such a frame first came up empty because it only tried frames
+that join everything evenly (Bell and Hadamard frames), and those leave every local reading at its average, so their
+totals match the flat frame's for any pull that is a straight line in each difference; the joined frame mixes only
+two of the four joint values.
+
+**Refactor flagged.** Round 8's `pairNoSignal_affine` and round 9's `steeredPair_affine` now share one proof,
+`midpoint_affine`: round 8 gets its midpoints from the comparison {c + v, c − v} beside {c, c}, round 9 from the
+record. Round 8's three separate comparisons are gone (one proof per fact).
+
+**What it still rests on, and what it could become.** Locality (the wall), axiom 2's own zero, and no signalling
+through one shared record: the same principle rounds 5 to 7 already rest on, now with no special version for the pair.
+The record's four joint values are two neighbours each one step up or down; larger steps are the whole-number a and b.
+On dial k the argument is untested. Whether axiom 6's flag can come off on this is an axiom-page change, so it waits
+for Brennan's word; C121's row ("the meeting reading doesn't follow from the other axioms") would need rewording with
+it, which also waits for him.
 
 ## What it means
 
@@ -344,7 +393,7 @@ own zero builds the displacement as the one thing a tick may read, and meetings 
 
 The one new reading is that **a pull is a meeting of a cell with its neighbours**. Nothing forces that: a cubic pull
 and sine sync keep every rule tried here except it (round 3). Round 8 (Dec 18, 2026) found what does force it: own zero together with no signalling on the pair of differences a
-cell reads, which rules out the cross term that slips past every rule taken one at a time. It is the natural reading once axiom 7 says cells combine only by meeting, so
+cell reads, which rules out the cross term that slips past every rule taken one at a time; round 9 builds that no signalling from one shared record of the two neighbours and a far cell. It is the natural reading once axiom 7 says cells combine only by meeting, so
 Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
 ## Assumptions
@@ -369,8 +418,11 @@ Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS
   reading sends no signal: its total over a collection depends only on the mix Σ v vᵀ.
 - Section K: whole numbers. A pull reads only the cell and its two neighbours (locality, the wall); it keeps the
   frame's own zero (axiom 2); it sends no signal on the pair of differences (equal count and equal sums, each
-  coordinate apart, give equal totals). The pair version is assumed, not yet built from a shared record. Dial k is
-  untested.
+  coordinate apart, give equal totals), built in section L. Dial k is untested.
+- Section L: whole numbers. The near pair is two neighbours, each one step up or down (four joint values), with a far
+  cell on the plain shared record; a far reading along u leaves u here; each displacement is the expected value of a
+  whole-number weight (round 7's rule 2); a pull sends no signal through this record (two far frames, same total).
+  Dial k is untested.
 - Modelling readings: a pull on a cell is its meeting with its neighbours' displacements, built by the operation
   (round 2); a frame's history entries share the frame's zero (axiom 2 on a record, as in C120); the frame's
   zero of rate is its own too (axiom 2 on the step); a tick reads only the last two entries (C113).
@@ -399,12 +451,15 @@ Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS
   reading rules axiom 6's proof used follow from additivity, locality and no signalling. Known (round 8): a function
   on the integer lattice that respects sums is affine (Cauchy's equation on ℤ², elementary); translation invariance
   forcing differences (standard). Ours: the core-Lean, choice-free proof that own zero plus no signal on the pair makes
-  a pull a meeting with the neighbours, with the cross term as the rival only the pair rules out.
+  a pull a meeting with the neighbours, with the cross term as the rival only the pair rules out. Known (round 9):
+  steering a correlated pair, Jensen's equation (midpoints) on ℤ² forcing an affine map (elementary). Ours: the
+  core-Lean, choice-free proof that one shared record of two neighbours and a far cell gives all of no signal on the
+  pair, and the miss that steering each neighbour alone lets the cross term through.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py). Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py). Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources

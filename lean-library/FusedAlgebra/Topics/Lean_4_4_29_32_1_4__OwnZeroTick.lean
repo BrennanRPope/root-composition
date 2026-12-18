@@ -49,6 +49,12 @@
      line in both at once); `Built.mix_eval` (every whole-number mix is a meeting); `pull_is_meeting` (the pull is the
      frame's rest plus a meeting); `mirror_equal_strength` (favouring neither neighbour, n times the sum); misses
      kept: `crossPull_signals` (the cross term passes every other rule), `onSite_spring_breaks_ownZero`.
+  L. Round 9. No signal on the pair built from one shared record of the two neighbours and a far cell, free of
+     choice: `pairReadings_flat`, `pairReadings_joined` (the flat far frame and a frame that ties the two neighbours
+     together leave the same near mix); `steeredPair_midpoint`; `steeredPairNoSignal_iff_pairNoSignal` (no signal
+     through that record is all of round 8's assumption); `pull_is_meeting_steered`; miss kept:
+     `crossPull_passes_separate_steering` (steering each neighbour on its own lets the cross term through) beside
+     `crossPull_steered_signals`.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -758,34 +764,41 @@ theorem ownZero_reads_differences (P : Int → Int → Int → Int) (h : KeepsOw
   rw [a, b, c] at e
   exact e.symm
 
-/-- **No signal on a pair makes the pull a straight line in both differences at once.** Along each axis the
-collections {c + 1, c − 1} and {c, c} share a mix (a vanishing second difference, `secondDiff_line`), and {(d₁, d₂),
-(0, 0)} shares a mix with {(d₁, 0), (0, d₂)}, which joins the two lines with no cross term. -/
-theorem pairNoSignal_affine (Q : Int × Int → Int) (h : PairNoSignal Q) (d1 d2 : Int) :
+/-- **Midpoints make a straight line in both differences.** Plain words: if, about every point and in every
+whole-number direction, the pull's two ends add to twice its middle, the pull is a straight line in both differences
+at once. Formally: Q(c + v) + Q(c − v) = 2Q(c) for all c, v ∈ ℤ² gives Q affine. Rows and columns are lines
+(`secondDiff_line`), and the one diagonal midpoint at the origin kills the cross term. Shared by the plain and the
+steered routes (`pairNoSignal_affine`, `steeredPair_affine`). -/
+theorem midpoint_affine (Q : Int × Int → Int)
+    (hm : ∀ c1 c2 a b : Int, Q (c1 + a, c2 + b) + Q (c1 - a, c2 - b) = Q (c1, c2) + Q (c1, c2)) (d1 d2 : Int) :
     Q (d1, d2) = Q (0, 0) + d1 * (Q (1, 0) - Q (0, 0)) + d2 * (Q (0, 1) - Q (0, 0)) := by
-  have s1 : ∀ d, Q (d, 0) = Q (0, 0) + d * (Q (1, 0) - Q (0, 0)) := by
-    apply secondDiff_line (fun d => Q (d, 0))
-    intro c
-    have p := h [(c + 1, 0), (c - 1, 0)] [(c, 0), (c, 0)] rfl
+  have row : ∀ y d, Q (d, y) = Q (0, y) + d * (Q (1, y) - Q (0, y)) := fun y =>
+    secondDiff_line (fun d => Q (d, y)) fun c => by
+      have m := hm c y 1 0
+      rw [Int.add_zero, Int.sub_zero] at m
+      exact m
+  have col : ∀ x d, Q (x, d) = Q (x, 0) + d * (Q (x, 1) - Q (x, 0)) := fun x =>
+    secondDiff_line (fun d => Q (x, d)) fun c => by
+      have m := hm x c 0 1
+      rw [Int.add_zero, Int.sub_zero] at m
+      exact m
+  have diag := hm 0 0 1 1
+  have e1 : ((0 : Int) + 1, (0 : Int) + 1) = (1, 1) := rfl
+  have e2 : ((0 : Int) - 1, (0 : Int) - 1) = (-1, -1) := rfl
+  rw [e1, e2, row (-1) (-1), col 0 (-1), col 1 (-1)] at diag
+  have cross : Q (1, 1) = Q (1, 0) + Q (0, 1) - Q (0, 0) := by constructive_linarith
+  rw [row d2 d1, col 0 d2, col 1 d2, cross]
+  constructive_ring
+
+/-- **No signal on a pair makes the pull a straight line in both differences at once.** The collections
+{c + v, c − v} and {c, c} share a count and both sums, so every midpoint holds (`midpoint_affine`). -/
+theorem pairNoSignal_affine (Q : Int × Int → Int) (h : PairNoSignal Q) (d1 d2 : Int) :
+    Q (d1, d2) = Q (0, 0) + d1 * (Q (1, 0) - Q (0, 0)) + d2 * (Q (0, 1) - Q (0, 0)) :=
+  midpoint_affine Q (fun c1 c2 a b => by
+    have p := h [(c1 + a, c2 + b), (c1 - a, c2 - b)] [(c1, c2), (c1, c2)] rfl
       (by simp only [sumOver] <;> constructive_ring) (by simp only [sumOver] <;> constructive_ring)
     simp only [sumOver] at p
-    have e : Q (c + 1, 0) + Q (c - 1, 0) = Q (c + 1, 0) + (Q (c - 1, 0) + 0) := by constructive_ring
-    have e' : Q (c, 0) + Q (c, 0) = Q (c, 0) + (Q (c, 0) + 0) := by constructive_ring
-    rw [e, e', p]
-  have s2 : ∀ d, Q (0, d) = Q (0, 0) + d * (Q (0, 1) - Q (0, 0)) := by
-    apply secondDiff_line (fun d => Q (0, d))
-    intro c
-    have p := h [(0, c + 1), (0, c - 1)] [(0, c), (0, c)] rfl
-      (by simp only [sumOver] <;> constructive_ring) (by simp only [sumOver] <;> constructive_ring)
-    simp only [sumOver] at p
-    have e : Q (0, c + 1) + Q (0, c - 1) = Q (0, c + 1) + (Q (0, c - 1) + 0) := by constructive_ring
-    have e' : Q (0, c) + Q (0, c) = Q (0, c) + (Q (0, c) + 0) := by constructive_ring
-    rw [e, e', p]
-  have x := h [(d1, d2), (0, 0)] [(d1, 0), (0, d2)] rfl
-    (by simp only [sumOver] <;> constructive_ring) (by simp only [sumOver] <;> constructive_ring)
-  simp only [sumOver] at x
-  rw [s1 d1, s2 d2] at x
-  constructive_linarith
+    constructive_linarith) d1 d2
 
 /-- n meetings of a built value with itself (zero for n = 0). -/
 def Built.times : Nat → Built → Built
@@ -889,5 +902,168 @@ theorem onSite_spring_noSignal (w : Int) : PairNoSignal (fun v => -(w * v.1)) :=
     | nil => simp only [sumOver]; constructive_ring
     | cons v t ih => simp only [sumOver, ih]; constructive_ring
   rw [g, g, h1]
+
+/-! ## L. Round 9: no signal on the pair, built from one shared record (Dec 18, 2026)
+
+Round 8 assumed no signal on the pair of differences a cell reads. Here it is built, as round 6 built it for one
+displacement, on a shared record: the near pair (the two neighbours, each read one step up or down, four joint
+values ++, +−, −+, −−) and a far cell with four values, on the plain shared record, so a far reading along u leaves
+the near pair holding u. Each neighbour's displacement is read as an expected value: c₁ + a·(the left one's step) and
+c₂ + b·(the right one's step), with whole-number c₁, c₂, a, b. The flat far frame leaves the four corners
+{(c₁ ± a, c₂ ± b)}; a far frame that joins ++ with −− leaves {(c₁, c₂), (c₁, c₂), (c₁ + a, c₂ − b), (c₁ − a, c₂ + b)}
+(`pairReadings_flat`, `pairReadings_joined`). Both frames are orthogonal (`pairFrames_orthogonal`), so the near mix
+is the same and nothing here changes. A pull that can't signal through this record gives, after cancelling,
+Q(c + v) + Q(c − v) = 2Q(c) in every whole-number direction v (`steeredPair_midpoint`), which is a straight line in
+both differences (`midpoint_affine`): all of round 8's assumption (`steeredPairNoSignal_iff_pairNoSignal`).
+Miss kept: far frames that steer one neighbour at a time (join ++ with +−, or ++ with −+) let the cross term
+(l − x)(r − x) through (`crossPull_passes_separate_steering`); only the frame that ties the two neighbours together
+catches it (`crossPull_steered_signals`). -/
+
+/-- **A four-entry record of the near pair.** Plain words: one whole-number entry for each joint value of the two
+neighbours, each one step up (p) or down (m). Formally: a vector in ℤ⁴ on the basis ++, +−, −+, −−. -/
+structure PairRecord where
+  pp : Int
+  pm : Int
+  mp : Int
+  mm : Int
+deriving DecidableEq
+
+/-- **A diagonal reading of the near pair.** Plain words: the average of the weights w over the four joint values,
+each counted by how much of the record sits there. Formally: the expected value of the diagonal observable w in the
+state v, Σ wᵢ vᵢ² / Σ vᵢ². -/
+def pairReading (w v : PairRecord) : Int :=
+  (w.pp * (v.pp * v.pp) + w.pm * (v.pm * v.pm) + w.mp * (v.mp * v.mp) + w.mm * (v.mm * v.mm)) /
+    (v.pp * v.pp + v.pm * v.pm + v.mp * v.mp + v.mm * v.mm)
+
+/-- The left neighbour's displacement, c₁ at rest and a per step: c₁ + a on ++ and +−, c₁ − a on −+ and −−. -/
+def leftDisp (c1 a : Int) : PairRecord := ⟨c1 + a, c1 + a, c1 - a, c1 - a⟩
+/-- The right neighbour's displacement, c₂ at rest and b per step: c₂ + b on ++ and −+, c₂ − b on +− and −−. -/
+def rightDisp (c2 b : Int) : PairRecord := ⟨c2 + b, c2 - b, c2 + b, c2 - b⟩
+
+/-- The pair of displacements read in each state a far frame leaves here. -/
+def pairReadings (c1 c2 a b : Int) (frame : List PairRecord) : List (Int × Int) :=
+  frame.map fun v => (pairReading (leftDisp c1 a) v, pairReading (rightDisp c2 b) v)
+
+/-- The flat far frame, one far value for each joint value here. -/
+def pairFrameFlat : List PairRecord := [⟨1, 0, 0, 0⟩, ⟨0, 1, 0, 0⟩, ⟨0, 0, 1, 0⟩, ⟨0, 0, 0, 1⟩]
+/-- A far frame that ties the two neighbours together: ++ joined with −−, both ways. -/
+def pairFrameJoined : List PairRecord := [⟨1, 0, 0, 1⟩, ⟨1, 0, 0, -1⟩, ⟨0, 1, 0, 0⟩, ⟨0, 0, 1, 0⟩]
+/-- A far frame that steers the right neighbour alone: ++ with +−, and −+ with −−. -/
+def pairFrameSteerRight : List PairRecord := [⟨1, 1, 0, 0⟩, ⟨1, -1, 0, 0⟩, ⟨0, 0, 1, 1⟩, ⟨0, 0, 1, -1⟩]
+/-- A far frame that steers the left neighbour alone: ++ with −+, and +− with −−. -/
+def pairFrameSteerLeft : List PairRecord := [⟨1, 0, 1, 0⟩, ⟨1, 0, -1, 0⟩, ⟨0, 1, 0, 1⟩, ⟨0, 1, 0, -1⟩]
+
+/-- The dot product of two four-entry records. -/
+def pairDot (u v : PairRecord) : Int := u.pp * v.pp + u.pm * v.pm + u.mp * v.mp + u.mm * v.mm
+
+/-- **All four far frames are frames**: distinct members are orthogonal, so each leaves the same near mix
+(`far_reading_keeps_mix`, read on four values). -/
+theorem pairFrames_orthogonal :
+    ∀ F ∈ [pairFrameFlat, pairFrameJoined, pairFrameSteerRight, pairFrameSteerLeft],
+      ∀ u ∈ F, ∀ v ∈ F, u ≠ v → pairDot u v = 0 := by decide
+
+/-- Halving a doubled whole number. -/
+theorem half_of (x m : Int) (h : x = m + m) : x / 2 = m := by
+  have e : x = 2 * m := by rw [h]; constructive_ring
+  rw [e]; exact Int.mul_ediv_cancel_left m (by decide)
+
+/-- **The flat frame leaves the four corners** (c₁ ± a, c₂ ± b). -/
+theorem pairReadings_flat (c1 c2 a b : Int) : pairReadings c1 c2 a b pairFrameFlat =
+    [(c1 + a, c2 + b), (c1 + a, c2 - b), (c1 - a, c2 + b), (c1 - a, c2 - b)] := by
+  simp [pairReadings, pairFrameFlat, pairReading, leftDisp, rightDisp]
+
+/-- **The joined frame leaves the rest twice and the two cross corners.** -/
+theorem pairReadings_joined (c1 c2 a b : Int) : pairReadings c1 c2 a b pairFrameJoined =
+    [(c1, c2), (c1, c2), (c1 + a, c2 - b), (c1 - a, c2 + b)] := by
+  simp [pairReadings, pairFrameJoined, pairReading, leftDisp, rightDisp]
+  repeat' apply And.intro
+  all_goals exact half_of _ _ (by constructive_ring)
+
+/-- Steering the right neighbour alone: the right displacement reads its rest c₂ in every state. -/
+theorem pairReadings_steerRight (c1 c2 a b : Int) : pairReadings c1 c2 a b pairFrameSteerRight =
+    [(c1 + a, c2), (c1 + a, c2), (c1 - a, c2), (c1 - a, c2)] := by
+  simp [pairReadings, pairFrameSteerRight, pairReading, leftDisp, rightDisp]
+  repeat' apply And.intro
+  all_goals exact half_of _ _ (by constructive_ring)
+
+/-- Steering the left neighbour alone: the left displacement reads its rest c₁ in every state. -/
+theorem pairReadings_steerLeft (c1 c2 a b : Int) : pairReadings c1 c2 a b pairFrameSteerLeft =
+    [(c1, c2 + b), (c1, c2 + b), (c1, c2 - b), (c1, c2 - b)] := by
+  simp [pairReadings, pairFrameSteerLeft, pairReading, leftDisp, rightDisp]
+  repeat' apply And.intro
+  all_goals exact half_of _ _ (by constructive_ring)
+
+/-- **No signal on the pair through the shared record.** Plain words: whichever of the two far frames is read, one
+tick of the pull Q gives the same total here. Formally: for every rest (c₁, c₂) and steps a, b, Σ Q over the flat
+readings equals Σ Q over the joined ones. -/
+def SteeredPairNoSignal (Q : Int × Int → Int) : Prop :=
+  ∀ c1 c2 a b : Int,
+    sumOver Q (pairReadings c1 c2 a b pairFrameFlat) = sumOver Q (pairReadings c1 c2 a b pairFrameJoined)
+
+/-- **The comparison is a midpoint.** The two frames share the corners (c₁ + a, c₂ − b) and (c₁ − a, c₂ + b);
+cancelling them leaves Q(c + v) + Q(c − v) = 2Q(c). -/
+theorem steeredPair_midpoint (Q : Int × Int → Int) (h : SteeredPairNoSignal Q) (c1 c2 a b : Int) :
+    Q (c1 + a, c2 + b) + Q (c1 - a, c2 - b) = Q (c1, c2) + Q (c1, c2) := by
+  have p := h c1 c2 a b
+  rw [pairReadings_flat, pairReadings_joined] at p
+  simp only [sumOver] at p
+  constructive_linarith
+
+/-- **Steering makes the pull a straight line in both differences** (`midpoint_affine`). -/
+theorem steeredPair_affine (Q : Int × Int → Int) (h : SteeredPairNoSignal Q) (d1 d2 : Int) :
+    Q (d1, d2) = Q (0, 0) + d1 * (Q (1, 0) - Q (0, 0)) + d2 * (Q (0, 1) - Q (0, 0)) :=
+  midpoint_affine Q (steeredPair_midpoint Q h) d1 d2
+
+/-- **A straight line in both differences sends no signal on the pair**: its total over a collection is fixed by
+the count and the two sums. -/
+theorem affine_pairNoSignal (q0 q1 q2 : Int) : PairNoSignal (fun v => q0 + q1 * v.1 + q2 * v.2) := by
+  have g : ∀ m : List (Int × Int), sumOver (fun v => q0 + q1 * v.1 + q2 * v.2) m =
+      q0 * (m.length : Int) + q1 * sumOver Prod.fst m + q2 * sumOver Prod.snd m := by
+    intro m; induction m with
+    | nil => simp only [sumOver, List.length_nil]; have : ((0 : Nat) : Int) = 0 := rfl; rw [this]; constructive_ring
+    | cons v t ih =>
+      simp only [sumOver, ih, List.length_cons]
+      have : ((t.length + 1 : Nat) : Int) = (t.length : Int) + 1 := rfl
+      rw [this]; constructive_ring
+  intro l l' hl h1 h2
+  rw [g, g, hl, h1, h2]
+
+/-- **Steering does round 8's whole job.** No signal on the pair through this one shared record is exactly no
+signal for every pair of collections with the same count and sums. -/
+theorem steeredPairNoSignal_iff_pairNoSignal (Q : Int × Int → Int) : SteeredPairNoSignal Q ↔ PairNoSignal Q := by
+  constructor
+  · intro h
+    have e : Q = fun v => Q (0, 0) + (Q (1, 0) - Q (0, 0)) * v.1 + (Q (0, 1) - Q (0, 0)) * v.2 := by
+      funext v; rw [steeredPair_affine Q h v.1 v.2]; constructive_ring
+    rw [e]; exact affine_pairNoSignal _ _ _
+  · intro h c1 c2 a b
+    rw [pairReadings_flat, pairReadings_joined]
+    exact h _ _ rfl (by simp only [sumOver] <;> constructive_ring) (by simp only [sumOver] <;> constructive_ring)
+
+/-- **A pull is a meeting with the neighbours, from a shared record.** Own zero and no signal through one shared
+record of the two neighbours and a far cell make the pull the frame's rest plus a meeting of l − x and r − x. -/
+theorem pull_is_meeting_steered (P : Int → Int → Int → Int) (hz : KeepsOwnZero P)
+    (hs : SteeredPairNoSignal (fun v => P 0 v.1 v.2)) :
+    ∃ t : Built, ∀ x l r, P x l r = P 0 0 0 + t.eval (l - x) (r - x) :=
+  pull_is_meeting P hz ((steeredPairNoSignal_iff_pairNoSignal _).1 hs)
+
+/-- **Miss kept: steering one neighbour at a time lets the cross term through.** Against the flat frame, a far
+frame that steers only the right neighbour, or only the left, gives the cross term the same total. -/
+theorem crossPull_passes_separate_steering (c1 c2 a b : Int) :
+    sumOver (fun v => crossPull 0 v.1 v.2) (pairReadings c1 c2 a b pairFrameFlat) =
+      sumOver (fun v => crossPull 0 v.1 v.2) (pairReadings c1 c2 a b pairFrameSteerRight) ∧
+    sumOver (fun v => crossPull 0 v.1 v.2) (pairReadings c1 c2 a b pairFrameFlat) =
+      sumOver (fun v => crossPull 0 v.1 v.2) (pairReadings c1 c2 a b pairFrameSteerLeft) := by
+  rw [pairReadings_flat, pairReadings_steerRight, pairReadings_steerLeft]
+  simp only [sumOver, crossPull]
+  exact ⟨by constructive_ring, by constructive_ring⟩
+
+/-- **The joined frame catches the cross term**: at rest (0, 0) with unit steps the flat frame reads 0 and the
+joined frame −2. -/
+theorem crossPull_steered_signals : ¬ SteeredPairNoSignal (fun v => crossPull 0 v.1 v.2) := by
+  intro h
+  have p := h 0 0 1 1
+  rw [pairReadings_flat, pairReadings_joined] at p
+  exact absurd p (by decide)
 
 end OwnZeroTick
