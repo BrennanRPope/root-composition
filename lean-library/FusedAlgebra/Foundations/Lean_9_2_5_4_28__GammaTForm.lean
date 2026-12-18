@@ -22,10 +22,8 @@ This page keeps α > 0: near t = 0 the factor t^(−Q/q) blows up; page 9.2.5.4.
 
 Known math: substitution in an integral. Ours: on brackets of fractions in core Lean, no `sorry`.
 
-Choice (Dec 18, 2026, docs/CHOICE-FREE.md): the small pieces, the pieces along a map, the power step
-(`pow_succ_sub_between`), the floor and ceiling pieces and the grid sums around an area are stated over any ordered
-field K and proved without `Classical.choice`; the u-side, the t-side and the substitution itself stay at `Rat` while
-the fraction powers and e (pages 9.2.5.4.18 to 9.2.5.4.25) do, with their steps written without `grind`.
+Choice (Dec 18, 2026, docs/CHOICE-FREE.md): the whole page is stated over any ordered field K (the fractions of page
+9.2.5.7, or core Lean's `Rat`) and proved without `Classical.choice`.
 -/
 
 namespace Moves.Limits.GammaTForm
@@ -36,48 +34,39 @@ open Moves.Limits.FractionPowers Moves.Limits.GammaFractions Moves.Limits.ToInfi
 
 set_option linter.unusedSectionVars false
 
-/-! ## Small pieces -/
-
 section Generic
 open Lean.Grind
 variable {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K]
   [DecidableLE K] [OrderedFieldFacts.WholeNumbersUnbounded K]
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe
+
+/-! ## Small pieces -/
+
 
 theorem mul_ofRat_equal_scale (c : K) (x : Bracket K) : mul (ofRat c) x ≈ scale c x :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨c * x.lo n, mul_holds (ofRat_holds c n) ⟨OrderedFieldFacts.le_refl, x.lo_le_hi n⟩,
       scale_holds c ⟨OrderedFieldFacts.le_refl, x.lo_le_hi n⟩⟩
 
-end Generic
 
-theorem ofRat_le_scale {c p : Rat} {x : Bracket Rat} (hc : 0 ≤ c) (h : ofRat p ≤ x) : ofRat (c * p) ≤ scale c x :=
+theorem ofRat_le_scale {c p : K} {x : Bracket K} (hc : 0 ≤ c) (h : ofRat p ≤ x) : ofRat (c * p) ≤ scale c x :=
   le_trans (fun k => by show c * p ≤ (scale c (ofRat p)).hi k; rw [(scale_ofRat c p k).2]; exact OrderedFieldFacts.le_refl)
     (scale_le_scale_of_nonneg hc h)
 
-theorem scale_le_ofRat {c p : Rat} {x : Bracket Rat} (hc : 0 ≤ c) (h : x ≤ ofRat p) : scale c x ≤ ofRat (c * p) :=
+theorem scale_le_ofRat {c p : K} {x : Bracket K} (hc : 0 ≤ c) (h : x ≤ ofRat p) : scale c x ≤ ofRat (c * p) :=
   le_trans (scale_le_scale_of_nonneg hc h)
     (fun k => by show (scale c (ofRat p)).lo k ≤ c * p; rw [(scale_ofRat c p k).1]; exact OrderedFieldFacts.le_refl)
 
-section Generic
-variable {K : Type} [Lean.Grind.Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K]
-  [Lean.Grind.OrderedRing K] [DecidableLE K] [OrderedFieldFacts.WholeNumbersUnbounded K]
 
 theorem zero_le_mul {x y : Bracket K} (hx : ofRat (0 : K) ≤ x) (hy : ofRat (0 : K) ≤ y) : ofRat (0 : K) ≤ mul x y :=
   le_trans (by have := (mul_ofRat (0 : K) 0).2; rwa [OrderedFieldFacts.mul_zero] at this)
     (bracket_mul_le_mul_of_nonneg (le_refl _) (le_refl _) hx hy)
 
-end Generic
 
-theorem zero_le_scale {c : Rat} {x : Bracket Rat} (hc : 0 ≤ c) (hx : ofRat (0 : Rat) ≤ x) : ofRat (0 : Rat) ≤ scale c x := by
+theorem zero_le_scale {c : K} {x : Bracket K} (hc : 0 ≤ c) (hx : ofRat (0 : K) ≤ x) : ofRat (0 : K) ≤ scale c x := by
   have := ofRat_le_scale hc hx
   rwa [OrderedFieldFacts.mul_zero] at this
 
-section Generic
-open Lean.Grind
-variable {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K]
-  [DecidableLE K] [OrderedFieldFacts.WholeNumbersUnbounded K]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe
 
 /-- **Powers across a step**: for 0 ≤ v ≤ u, q·v^Q·(u − v) ≤ u^q − v^q ≤ q·u^Q·(u − v), with q = Q + 1. -/
 theorem pow_succ_sub_between {u v : K} (hv : 0 ≤ v) (h : v ≤ u) : ∀ Q : Nat,
@@ -105,15 +94,9 @@ theorem pow_succ_sub_between {u v : K} (hv : 0 ≤ v) (h : v ≤ u) : ∀ Q : Na
     rw [OrderedFieldFacts.natCast_add, Semiring.natCast_one]
     constructor <;> constructive_linarith
 
-end Generic
 
 -- `pow_add_split` (u^(n+Q) = u^n · u^Q): same statement as `Moves.Limits.GammaStep.pow_split`, kept there (one proof per fact, Dec 17, 2026).
 
-section Generic
-open Lean.Grind
-variable {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K]
-  [DecidableLE K] [OrderedFieldFacts.WholeNumbersUnbounded K]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe
 
 theorem lt_le_trans {a b c : K} (h1 : a < b) (h2 : b ≤ c) : a < c := OrderedFieldFacts.lt_of_lt_of_le h1 h2
 
@@ -127,13 +110,12 @@ theorem scale_le_scale_of_factor {c c' : K} (hc : 0 ≤ c) (h : c ≤ c') {x : B
     (le_trans (bracket_mul_le_mul_of_nonneg (fun _ => hc) hx (show ofRat c ≤ ofRat c' from fun _ => h) (le_refl x))
       (mul_ofRat_equal_scale c' x).1)
 
-end Generic
 
 /-! ## The u-side: u^n e^(−u^q) as u^(n+Q) times u^(−Q) e^(−u^q) on [α, β] -/
 
 section USide
 
-variable (n Q : Nat) {α β : Rat} (hα : 0 < α) (hαβ : α ≤ β)
+variable (n Q : Nat) {α β : K} (hα : 0 < α) (hαβ : α ≤ β)
 
 /-- The u-side as rising u^(n+Q) times falling u^(−Q)·e^(−u^q), on [α, β] with α > 0. -/
 def uSide : RisingFalling α β where
@@ -160,7 +142,7 @@ def uSide : RisingFalling α β where
       (scale_le_scale_of_factor (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos py)) (inv_le_inv_of_le px pxy) ex)
 
 /-- The u-side's heights are u^n e^(−u^q). -/
-theorem uSide_height (u : Rat) (hu : α ≤ u ∧ u ≤ β) :
+theorem uSide_height (u : K) (hu : α ≤ u ∧ u ≤ β) :
     (uSide n Q hα hαβ).height u hu ≈ scale (u ^ n) (exp (-(u ^ (Q + 1)))) := by
   have u0 : 0 < u := lt_le_trans hα hu.1
   have e1 := mul_ofRat_equal_scale (u ^ (n + Q)) (scale ((u ^ Q)⁻¹) (exp (-(u ^ (Q + 1)))))
@@ -188,12 +170,12 @@ end USide
 
 /-! ## The t-side: t^(n/q) times t^(−Q/q) e^(−t) on [α^q, β^q] -/
 
-theorem tPos {α β : Rat} (hα : 0 < α) (Q : Nat) {t : Rat} (ht : α ^ (Q + 1) ≤ t ∧ t ≤ β ^ (Q + 1)) : 0 < t :=
+theorem tPos {α β : K} (hα : 0 < α) (Q : Nat) {t : K} (ht : α ^ (Q + 1) ≤ t ∧ t ≤ β ^ (Q + 1)) : 0 < t :=
   lt_le_trans (pow_pos_of_pos hα (Q + 1)) ht.1
 
 section TSide
 
-variable (n Q : Nat) {α β : Rat} (hα : 0 < α) (hαβ : α ≤ β)
+variable (n Q : Nat) {α β : K} (hα : 0 < α) (hαβ : α ≤ β)
 
 /-- **Γ's t-height** t^(s−1) e^(−t), s = (n + 1)/q, as rising t^(n/q) times falling t^(−Q/q)·e^(−t). -/
 def tSide : RisingFalling (α ^ (Q + 1)) (β ^ (Q + 1)) where
@@ -209,19 +191,19 @@ def tSide : RisingFalling (α ^ (Q + 1)) (β ^ (Q + 1)) where
     (exp_neg_antitone (OrderedFieldFacts.le_of_lt (tPos hα Q hx)) hxy)
 
 /-- **Γ's t-form on [α^q, β^q]**: the area under t^(s−1) e^(−t). -/
-def tArea : Bracket Rat := (tSide n Q hα hαβ).toBoxHeights.area
+def tArea : Bracket K := (tSide n Q hα hαβ).toBoxHeights.area
 
-theorem pow_in (Q : Nat) {α β u : Rat} (hα : 0 < α) (hu : α ≤ u ∧ u ≤ β) : α ^ (Q + 1) ≤ u ^ (Q + 1) ∧ u ^ (Q + 1) ≤ β ^ (Q + 1) :=
+theorem pow_in (Q : Nat) {α β u : K} (hα : 0 < α) (hu : α ≤ u ∧ u ≤ β) : α ^ (Q + 1) ≤ u ^ (Q + 1) ∧ u ^ (Q + 1) ≤ β ^ (Q + 1) :=
   ⟨pow_le_pow_of_le (OrderedFieldFacts.le_of_lt hα) hu.1 (Q + 1),
     pow_le_pow_of_le (OrderedFieldFacts.le_of_lt (lt_le_trans hα hu.1)) hu.2 (Q + 1)⟩
 
 /-- At t = u^q the rising part is exactly u^n. -/
-theorem tSide_rising_at_power {u : Rat} (hu : α ≤ u ∧ u ≤ β) :
+theorem tSide_rising_at_power {u : K} (hu : α ≤ u ∧ u ≤ β) :
     (tSide n Q hα hαβ).rising (u ^ (Q + 1)) (pow_in Q hα hu) ≈ ofRat (u ^ n) :=
   fracPow_of_power (OrderedFieldFacts.le_of_lt (lt_le_trans hα hu.1)) n Q _
 
 /-- At t = u^q the falling part is the u-side's u^(−Q) e^(−u^q). -/
-theorem tSide_falling_at_power {u : Rat} (hu : α ≤ u ∧ u ≤ β) :
+theorem tSide_falling_at_power {u : K} (hu : α ≤ u ∧ u ≤ β) :
     (tSide n Q hα hαβ).falling (u ^ (Q + 1)) (pow_in Q hα hu) ≈ (uSide n Q hα hαβ).falling u hu :=
   equal_trans (mul_congr (fracPowNeg_of_power (lt_le_trans hα hu.1) Q Q _) (equal_refl _))
     (mul_ofRat_equal_scale _ _)
@@ -231,11 +213,6 @@ end TSide
 
 /-! ## Pieces along a map: the t-cuts u_k^q of a u-grid -/
 
-section Generic
-open Lean.Grind
-variable {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K]
-  [DecidableLE K] [OrderedFieldFacts.WholeNumbersUnbounded K]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe
 
 /-- Pieces whose cuts are p 0, p 1, p 2, …, with height h k on the k-th. -/
 def mapPieces (p h : Nat → K) : Nat → Nat → List (K × K × K × K)
@@ -278,15 +255,14 @@ theorem le_of_close_fraction_bounds {x y : Bracket K}
   have a2 : L ≤ y.hi k := h2 k
   constructive_linarith
 
-end Generic
 
 /-! ## The two box sums, term by term -/
 
 -- `nonneg_pow`: same statement as `Moves.Limits.Gamma.X_pow_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The t-cuts u_k^q of a u-grid run from α^q to β^q, in order. -/
-theorem tCuts_ok (Q : Nat) {α β : Rat} (hα : 0 < α) (hαβ : α ≤ β) (N : Nat) (h : Nat → Rat)
-    (P : Rat → Rat → Rat → Prop)
+theorem tCuts_ok (Q : Nat) {α β : K} (hα : 0 < α) (hαβ : α ≤ β) (N : Nat) (h : Nat → K)
+    (P : K → K → K → Prop)
     (hP : ∀ k, k < boxCount N → P (boxPoint α β N k ^ (Q + 1)) (boxPoint α β N (k + 1) ^ (Q + 1)) (h k)) :
     Pieces (α ^ (Q + 1)) (β ^ (Q + 1)) P (α ^ (Q + 1))
         (mapPieces (fun k => boxPoint α β N k ^ (Q + 1)) h 0 (boxCount N)) ∧
@@ -299,11 +275,6 @@ theorem tCuts_ok (Q : Nat) {α β : Rat} (hα : 0 < α) (hαβ : α ≤ β) (N :
   simp only [boxPoint_zero, Nat.zero_add, boxPoint_count] at ok en
   exact ⟨ok, en⟩
 
-section Generic
-open Lean.Grind
-variable {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K]
-  [DecidableLE K] [OrderedFieldFacts.WholeNumbersUnbounded K]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe
 
 theorem tCuts_sum (Q : Nat) {α β : K} (N : Nat) (h : Nat → K) :
     pieceSum (α ^ (Q + 1)) (mapPieces (fun k => boxPoint α β N k ^ (Q + 1)) h 0 (boxCount N)) =
@@ -312,7 +283,6 @@ theorem tCuts_sum (Q : Nat) {α β : K} (N : Nat) (h : Nat → K) :
   simp only [boxPoint_zero, Nat.zero_add] at this
   exact this
 
-end Generic
 
 /-! ## Power substitution for any curve -/
 
@@ -320,11 +290,6 @@ end Generic
 
 -- `scale_hi_of_nonneg` (A scaled number's upper end, for a factor at or above 0): same statement as `Moves.Limits.GammaStep.scale_hi`, kept there (one proof per fact, Dec 17, 2026).
 
-section Generic
-open Lean.Grind
-variable {K : Type} [Field K] [LE K] [LT K] [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [OrderedRing K]
-  [DecidableLE K] [OrderedFieldFacts.WholeNumbersUnbounded K]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe
 
 /-- One floor piece: q·p·(floor)·w is under (floor)·Δt, since Δt ≥ q·p·w. -/
 theorem floor_piece {p r f w D : K} (Q : Nat) (p0 : 0 ≤ p) (hD : ((Q : K) + 1) * p * w ≤ D) :
@@ -383,11 +348,10 @@ theorem scaled_grid_sums_close {α β : K} (Q : Nat) (P : RisingFalling α β) (
   rw [e] at h1
   constructive_linarith
 
-end Generic
 
 section PowerSubstitution
 
-variable {α β : Rat} (Q : Nat) (hα : 0 < α) (hαβ : α ≤ β) (T : RisingFalling (α ^ (Q + 1)) (β ^ (Q + 1)))
+variable {α β : K} (Q : Nat) (hα : 0 < α) (hαβ : α ≤ β) (T : RisingFalling (α ^ (Q + 1)) (β ^ (Q + 1)))
 
 /-- **The curve pulled back along t = u^q**, q = Q + 1, on [α, β]: rising part u^Q·R(u^q), falling part F(u^q),
     for any rising-times-falling t-height R(t)·F(t) on [α^q, β^q]. Its height is the t-height at u^q times u^Q,
@@ -407,7 +371,7 @@ def powerPullback : RisingFalling α β where
 
 /-- q times a floor grid sum of the pulled-back curve is under the t-area. -/
 theorem scaled_pullback_floor_le_area (N m : Nat) :
-    ofRat (((Q : Rat) + 1) * gridSum α β ((powerPullback Q hα hαβ T).floor m) N) ≤ T.toBoxHeights.area := by
+    ofRat (((Q : K) + 1) * gridSum α β ((powerPullback Q hα hαβ T).floor m) N) ≤ T.toBoxHeights.area := by
   have hc := tCuts_ok Q hα hαβ N
     (fun k => T.floor m (boxPoint α β N k ^ (Q + 1)) (boxPoint α β N (k + 1) ^ (Q + 1)))
     (IsFloorOn T.height) (fun k hk =>
@@ -417,7 +381,7 @@ theorem scaled_pullback_floor_le_area (N m : Nat) :
         (pow_in Q hα (boxPoint_in hαβ N (show k + 1 ≤ boxCount N by constructive_linarith))).2)
   refine Bracket.le_trans ?_ (T.toBoxHeights.floor_sum_le_area hc.1 hc.2)
   intro j
-  show ((Q : Rat) + 1) * gridSum α β ((powerPullback Q hα hαβ T).floor m) N ≤ pieceSum _ _
+  show ((Q : K) + 1) * gridSum α β ((powerPullback Q hα hαβ T).floor m) N ≤ pieceSum _ _
   rw [tCuts_sum]
   unfold gridSum
   rw [← rsum_mul]
@@ -433,13 +397,13 @@ theorem scaled_pullback_floor_le_area (N m : Nat) :
   rw [e] at hpow
   unfold RisingFalling.floor
   rw [loAt_of hx, loAt_of hy, loAt_of (pow_in Q hα hx), loAt_of (pow_in Q hα hy)]
-  show ((Q : Rat) + 1) * (max ((scale _ _).lo m) 0 * _ * _) ≤ _
+  show ((Q : K) + 1) * (max ((scale _ _).lo m) 0 * _ * _) ≤ _
   rw [Moves.Limits.GammaStep.scale_lo (Moves.Limits.Gamma.X_pow_nonneg x0 Q)]
   exact floor_piece Q (Moves.Limits.Gamma.X_pow_nonneg x0 Q) hpow
 
 /-- The t-area is under q times any ceiling grid sum of the pulled-back curve. -/
 theorem area_le_scaled_pullback_ceiling (N m : Nat) :
-    T.toBoxHeights.area ≤ ofRat (((Q : Rat) + 1) * gridSum α β ((powerPullback Q hα hαβ T).ceiling m) N) := by
+    T.toBoxHeights.area ≤ ofRat (((Q : K) + 1) * gridSum α β ((powerPullback Q hα hαβ T).ceiling m) N) := by
   have hc := tCuts_ok Q hα hαβ N
     (fun k => T.ceiling m (boxPoint α β N k ^ (Q + 1)) (boxPoint α β N (k + 1) ^ (Q + 1)))
     (IsCeilingOn T.height) (fun k hk =>
@@ -449,7 +413,7 @@ theorem area_le_scaled_pullback_ceiling (N m : Nat) :
         (pow_in Q hα (boxPoint_in hαβ N (show k + 1 ≤ boxCount N by constructive_linarith))).2)
   refine Bracket.le_trans (T.toBoxHeights.area_le_ceiling_sum hc.1 hc.2) ?_
   intro j
-  show pieceSum _ _ ≤ ((Q : Rat) + 1) * gridSum α β ((powerPullback Q hα hαβ T).ceiling m) N
+  show pieceSum _ _ ≤ ((Q : K) + 1) * gridSum α β ((powerPullback Q hα hαβ T).ceiling m) N
   rw [tCuts_sum]
   unfold gridSum
   rw [← rsum_mul]
@@ -464,11 +428,11 @@ theorem area_le_scaled_pullback_ceiling (N m : Nat) :
     have := boxWidth_nonneg hαβ N; constructive_linarith) Q).2
   have e : boxPoint α β N (k + 1) - boxPoint α β N k = boxWidth α β N := by constructive_linarith
   rw [e] at hpow
-  have r0 : (0 : Rat) ≤ (T.rising _ (pow_in Q hα hy)).hi m := T.rising_nonneg _ _ m
-  have f0 : (0 : Rat) ≤ (T.falling _ (pow_in Q hα hx)).hi m := T.falling_nonneg _ _ m
+  have r0 : (0 : K) ≤ (T.rising _ (pow_in Q hα hy)).hi m := T.rising_nonneg _ _ m
+  have f0 : (0 : K) ≤ (T.falling _ (pow_in Q hα hx)).hi m := T.falling_nonneg _ _ m
   unfold RisingFalling.ceiling
   rw [hiAt_of hx, hiAt_of hy, hiAt_of (pow_in Q hα hx), hiAt_of (pow_in Q hα hy)]
-  show _ ≤ ((Q : Rat) + 1) * ((scale _ _).hi m * _ * _)
+  show _ ≤ ((Q : K) + 1) * ((scale _ _).hi m * _ * _)
   rw [Moves.Limits.GammaStep.scale_hi (Moves.Limits.Gamma.X_pow_nonneg y0 Q)]
   exact ceiling_piece Q r0 f0 hpow
 
@@ -487,9 +451,9 @@ theorem area_le_scaled_pullback_ceiling (N m : Nat) :
     ∫ f(t) dt = ∫ f(φ(u)) φ′(u) du, here with φ(u) = u^q. Mathlib: `intervalIntegral.integral_comp_mul_deriv`.
     Named setting: Γ's height t^(s−1)·e^(−t), `yield_equal_area_by_substitution_of_gamma_height`. -/
 theorem yield_equal_area_by_substitution_of_rising_falling_power_map :
-    T.toBoxHeights.area ≈ scale ((Q : Rat) + 1) (powerPullback Q hα hαβ T).toBoxHeights.area := by
-  have hq : (0 : Rat) ≤ (Q : Rat) + 1 := by
-    have : (0 : Rat) ≤ (Q : Rat) := OrderedFieldFacts.natCast_nonneg
+    T.toBoxHeights.area ≈ scale ((Q : K) + 1) (powerPullback Q hα hαβ T).toBoxHeights.area := by
+  have hq : (0 : K) ≤ (Q : K) + 1 := by
+    have : (0 : K) ≤ (Q : K) := OrderedFieldFacts.natCast_nonneg
     constructive_linarith
   constructor
   · apply le_of_close_fraction_bounds
@@ -509,10 +473,10 @@ end PowerSubstitution
 
 section Compare
 
-variable (n Q : Nat) {α β : Rat} (hα : 0 < α) (hαβ : α ≤ β)
+variable (n Q : Nat) {α β : K} (hα : 0 < α) (hαβ : α ≤ β)
 
 /-- Γ's t-height pulled back along t = u^q has the u-side's heights u^n·e^(−u^q), point by point. -/
-theorem pullback_tSide_height (u : Rat) (hu : α ≤ u ∧ u ≤ β) :
+theorem pullback_tSide_height (u : K) (hu : α ≤ u ∧ u ≤ β) :
     (powerPullback Q hα hαβ (tSide n Q hα hαβ)).height u hu ≈ (uSide n Q hα hαβ).height u hu := by
   have u0 : 0 ≤ u := OrderedFieldFacts.le_of_lt (lt_le_trans hα hu.1)
   have e : u ^ Q * u ^ n = u ^ (n + Q) := by rw [Moves.Limits.GammaStep.pow_split]; exact OrderedFieldFacts.mul_comm _ _
@@ -526,9 +490,9 @@ theorem pullback_tSide_height (u : Rat) (hu : α ≤ u ∧ u ≤ β) :
     s = (n + 1)/q, between α^q and β^q is q times the area of u^n·e^(−u^q) between α and β (fraction powers of
     pages 9.2.5.4.24 and 9.2.5.4.25; the number curve of page 9.2.5.4.21 restricted to [α, β]). -/
 theorem yield_equal_area_by_substitution_of_gamma_height :
-    tArea n Q hα hαβ ≈ scale ((Q : Rat) + 1) ((uCurve n Q hα hαβ).area hαβ) := by
-  have hq : (0 : Rat) ≤ (Q : Rat) + 1 := by
-    have : (0 : Rat) ≤ (Q : Rat) := OrderedFieldFacts.natCast_nonneg
+    tArea n Q hα hαβ ≈ scale ((Q : K) + 1) ((uCurve n Q hα hαβ).area hαβ) := by
+  have hq : (0 : K) ≤ (Q : K) + 1 := by
+    have : (0 : K) ≤ (Q : K) := OrderedFieldFacts.natCast_nonneg
     constructive_linarith
   refine equal_trans (yield_equal_area_by_substitution_of_rising_falling_power_map Q hα hαβ (tSide n Q hα hαβ)) ?_
   refine scale_congr_of_nonneg hq (equal_trans ?_ (equal_symm (uCurve_area_equal_uSide n Q hα hαβ)))
@@ -536,5 +500,7 @@ theorem yield_equal_area_by_substitution_of_gamma_height :
 
 end Compare
 
+
+end Generic
 
 end Moves.Limits.GammaTForm

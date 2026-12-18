@@ -345,16 +345,18 @@ their checked versions are in the library.
   numbers in unary) or reads a hypothesis whose type is a `Strictness`/`ProductInput` wrapper without unfolding it.
   Call sites on pages 31, 32, 33, 35, 42, 43, 46 and the move examples now say `Rat` where a bare numeral no longer
   fixes the field.
-- **Dec 18, 2026: boxes, logs and Γ of a number (batch B, pages 9.2.5.4.26 to 9.2.5.4.34).** No `grind`, `omega`,
-  `push_cast` or core `Rat` lemma is left on these pages: `constructive_linarith`, `constructive_ring` and
-  OrderedFieldFacts do the steps. Every piece whose upstream pages are already general is stated over the ordered-field
-  bundle: page 26 (box areas, rising times falling, the flat check) is wholly free of choice, its product order
-  (`bracket_mul_le_mul_of_nonneg`) now compares points directly instead of using page 19's slack move; and the fraction
-  pieces of pages 27 to 34 (grid sums, `pieceSum` splits, `cutPoint`, the by-parts grid and identities, the inverse
-  bounds behind Γ's numeric checks) moved too. What still reaches choice there stands on Rat pages upstream (the
-  number curves, Γ's fraction curve, exp, log and the fraction powers, pages 6 and 15 to 25). New general facts (max
-  and min under `maxOfLe`/`minOfLe`, four inverse bounds) wait in "To move to OrderedFieldFacts" sections on pages 26,
-  31, 33 and 34. Count: 232 names off the to-do list.
+- **Dec 18, 2026: boxes, logs and Γ of a number (batch B, pages 9.2.5.4.26 to 9.2.5.4.34), all nine pages wholly free
+  of choice (449 names on them at the start, 0 now).** No `grind`, `omega`, `push_cast`, `decide` on fractions or core
+  `Rat` lemma is left: `constructive_linarith`, `constructive_ring` and OrderedFieldFacts do the steps. First pass: box
+  areas and rising times falling (page 26) went general, with the product order (`bracket_mul_le_mul_of_nonneg`) now
+  comparing points directly instead of using page 19's slack move, and the fraction pieces of pages 27 to 34 with it
+  (232 names off). Second pass, once batches A and D had made the integral, number curves, Γ's fraction curve and log
+  general: every page is one general section, so the area under 1/x, log of a product, e^(log y) = y, Γ of a number,
+  Γ(s + 1) = s·Γ(s) by parts and e and t^s of a number now hold in any ordered field with whole numbers unbounded
+  (217 more off). `ShellBounds` takes its field as a parameter that defaults to `Rat`, as `OutwardAreas` does; page 34's
+  split on `Z.hi m < 1` became one on `1 ≤ Z.hi m`, which a general field can decide. Call sites that had only numerals
+  to go on (pages 33, 37, 38, 48, 50, 51 and the move examples) say `Rat`. Parked for OrderedFieldFacts: `max_eq_left`
+  (page 26, beside page 25's max facts) and the min facts and inverse bounds on pages 33 and 34. Count: 449 names off.
 - **Dec 18, 2026: our own provers across the library.** Every bare `grind` and `omega` outside the batch pages
   (9.2.5.4.6 to 52) and the provers' own files was tried, step by step, against `constructive_ring` and
   `constructive_linarith`; where one of them closed the goal, it took the old step's place. 2953 of 4335 steps changed,

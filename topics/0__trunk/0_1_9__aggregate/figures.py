@@ -1,7 +1,11 @@
-"""Figure for page 0.1.9 (the aggregate): the grain of each dial, the aggregate as a carried pair, and the pole it
-steps over.
+"""Figures for page 0.1.9 (the aggregate), each a 256-colour palette PNG beside this script:
 
-Run: python3 figures.py  (writes aggregate.png, a 256-colour palette PNG, beside this script)
+- aggregate.png: the grain of each dial, the aggregate as a carried pair, and the pole it steps over;
+- record-ladder.png: bag, list, tree, what each record lets you take out;
+- geometry.png: compose, undo, aggregate and decompose, each as turns of a point beside its equation;
+- core.png: panel 1 of geometry.png drawn large, the picture the repo's README opens with.
+
+Run: python3 figures.py
 """
 import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
 from figure_save import save_small
@@ -211,3 +215,46 @@ ax.set_title("4. Decompose: fill the cut branch with 0\n= the same walk with tha
              loc="left")
 fig3.tight_layout()
 save_small(fig3, HERE / "geometry.png", dpi=100, bbox_inches="tight")
+
+# Figure 4 (core.png): the one core picture the repo's README opens with. Panel 1 of geometry.png, drawn large:
+# every element is a point (1, x); composing multiplies the points, so the turns add and the lengths multiply; the
+# answer is where the new ray crosses the line re = 1, which is its slope. Same dial as figure 3, (k, d) = (0, 1).
+fig4, ax = plt.subplots(figsize=(9.6, 7.2))
+ax.axhline(0, color="#bbbbbb", lw=1, zorder=0)
+ax.axvline(0, color="#bbbbbb", lw=1, zorder=0)
+ax.axvline(1, color="#cccccc", ls="--", lw=1.2, zorder=0)
+ax.set_aspect("equal")
+a, b = 0.5, 1.2
+pa, pb = (1, a), (1, b)
+pab = mul(pa, pb)
+value = pab[1] / pab[0]
+ang = [math.atan2(p[1], p[0]) for p in (pa, pb, pab)]
+# The red ray runs on, faintly, to the line re = 1, where its height is the answer.
+ax.plot([pab[0], 1], [pab[1], value], color="#c0392b", ls=":", lw=1.6)
+ax.scatter([1], [value], color="#c0392b", s=40, zorder=4)
+ax.text(1.08, value, f"a ∘ b = {value:g}: the new ray\ncrosses re = 1 at its slope", color="#c0392b", fontsize=11,
+        va="center")
+for p, c, l in [(pa, "#1f4e9c", "a = 0.5"), (pb, "#2e8b57", "b = 1.2")]:
+    ax.annotate("", p, (0, 0), arrowprops=dict(arrowstyle="->", color=c, lw=2.4))
+    ax.scatter([p[0]], [p[1]], color=c, s=30, zorder=4)
+    ax.text(p[0] + 0.07, p[1] - 0.05, l, color=c, fontsize=11.5, va="center")
+ax.annotate("", pab, (0, 0), arrowprops=dict(arrowstyle="->", color="#c0392b", lw=2.8))
+ax.text(pab[0] - 1.05, pab[1] + 0.12, "(1, a)·(1, b)", color="#c0392b", fontsize=11.5)
+
+
+def arc(r, t0, t1, colour, label, at, xy):
+    ts = [t0 + (t1 - t0) * i / 40 for i in range(41)]
+    ax.plot([r * math.cos(s) for s in ts], [r * math.sin(s) for s in ts], color=colour, lw=2.0)
+    ax.text(*xy, label, color=colour, fontsize=12, ha="center", va="center")
+
+
+arc(0.40, 0, ang[0], "#1f4e9c", "α", None, (0.52, 0.06))
+arc(0.66, 0, ang[1], "#2e8b57", "β", None, (0.70, 0.30))
+arc(1.00, 0, ang[2], "#c0392b", "α + β", None, (0.02, 1.12))
+ax.text(1.08, 2.6, "re = 1: where every\nelement sits", fontsize=10, color="#777777")
+ax.text(-1.25, -0.55, "turns add:  α + β\nlengths multiply:  |a|·|b|", fontsize=11.5, color="#333333")
+ax.set_xlim(-1.3, 3.4); ax.set_ylim(-0.7, 4.6)
+ax.set_xlabel("re"); ax.set_ylabel("im")
+ax.set_title("Compose = multiply the points: the turns add, the answer is the slope", fontsize=12.5, loc="left")
+fig4.tight_layout()
+save_small(fig4, HERE / "core.png", dpi=100, bbox_inches="tight")

@@ -572,7 +572,7 @@ example : Moves.Limits.log (2 * 3) (by decide +kernel) ≈
 
 -- move: yield log rise between inner and outer box areas | query | candidate | Moves.Limits.ExpOfLog.yield_log_rise_between_inner_and_outer_box_areas
 -- Boxes under 1/x on [1, 2]: 1/2 ≤ log 2 − log 1 ≤ 1.
-example := Moves.Limits.ExpOfLog.yield_log_rise_between_inner_and_outer_box_areas (a := 1) (b := 2) (by decide +kernel) (by decide +kernel)
+example := Moves.Limits.ExpOfLog.yield_log_rise_between_inner_and_outer_box_areas (a := (1 : Rat)) (b := 2) (by decide +kernel) (by decide +kernel)
 
 -- move: yield exp of log of fraction equal same fraction | query | candidate | Moves.Limits.ExpOfLog.yield_exp_of_log_of_fraction_equal_same_fraction
 -- e undoes log at 3.

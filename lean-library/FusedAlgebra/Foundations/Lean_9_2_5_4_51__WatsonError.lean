@@ -222,15 +222,15 @@ def stretch : ShellBounds where
   farC_nonneg := OrderedFieldFacts.mul_nonneg (hM 0) B.farC_nonneg
   near_shell k := by
     have E := stretch_piece B hc M P hP (B.inner_pos (k + 1)) (B.inner_succ_le k)
-    have d0 : 0 ≤ overNext k - overNext (k + 1) := by
-      have := overNext_anti (Nat.le_succ k); constructive_linarith
+    have d0 : (0 : Rat) ≤ overNext k - overNext (k + 1) := by
+      have := overNext_anti (𝕜 := Rat) (Nat.le_succ k); constructive_linarith
     refine le_of_equal_le (equal_symm E) (equal_refl _)
       (le_trans (mul_le_mul_left_of_nonneg hM (B.near_shell k)) (le_trans
         (mul_ofRat_le_first_cut hM (OrderedFieldFacts.mul_nonneg B.nearC_nonneg d0)) (fun _ => by simp only [ofRat]; constructive_linarith)))
   far_shell k := by
     have E := stretch_piece B hc M P hP (B.outer_pos k) (B.outer_le_succ k)
-    have d0 : 0 ≤ overNext k - overNext (k + 1) := by
-      have := overNext_anti (Nat.le_succ k); constructive_linarith
+    have d0 : (0 : Rat) ≤ overNext k - overNext (k + 1) := by
+      have := overNext_anti (𝕜 := Rat) (Nat.le_succ k); constructive_linarith
     refine le_of_equal_le (equal_symm E) (equal_refl _)
       (le_trans (mul_le_mul_left_of_nonneg hM (B.far_shell k)) (le_trans
         (mul_ofRat_le_first_cut hM (OrderedFieldFacts.mul_nonneg B.farC_nonneg d0)) (fun _ => by simp only [ofRat]; constructive_linarith)))
