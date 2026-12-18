@@ -27,6 +27,7 @@
   (a known theorem, Zanardi, Zalka and Faoro 2000, checked numerically), and the 2√2 value.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ThreadsFromProducts
 
@@ -48,7 +49,7 @@ theorem local_det (a₀₀ a₀₁ a₁₀ a₁₁ b₀₀ b₀₁ b₁₀ b₁�
       ((a₁₀ * t₀₀ + a₁₁ * t₁₀) * b₀₀ + (a₁₀ * t₀₁ + a₁₁ * t₁₁) * b₀₁)
       ((a₁₀ * t₀₀ + a₁₁ * t₁₀) * b₁₀ + (a₁₀ * t₀₁ + a₁₁ * t₁₁) * b₁₁)
     = det2 a₀₀ a₀₁ a₁₀ a₁₁ * det2 b₀₀ b₀₁ b₁₀ b₁₁ * det2 t₀₀ t₀₁ t₁₀ t₁₁ := by
-  unfold det2; grind
+  unfold det2; constructive_ring
 
 /-- 1a. Local turns never open a thread: an untied table stays untied. -/
 theorem local_never_opens (a₀₀ a₀₁ a₁₀ a₁₁ b₀₀ b₀₁ b₁₀ b₁₁ t₀₀ t₀₁ t₁₀ t₁₁ : R)
@@ -58,7 +59,7 @@ theorem local_never_opens (a₀₀ a₀₁ a₁₀ a₁₁ b₀₀ b₀₁ b₁�
       ((a₀₀ * t₀₀ + a₀₁ * t₁₀) * b₁₀ + (a₀₀ * t₀₁ + a₀₁ * t₁₁) * b₁₁)
       ((a₁₀ * t₀₀ + a₁₁ * t₁₀) * b₀₀ + (a₁₀ * t₀₁ + a₁₁ * t₁₁) * b₀₁)
       ((a₁₀ * t₀₀ + a₁₁ * t₁₀) * b₁₀ + (a₁₀ * t₀₁ + a₁₁ * t₁₁) * b₁₁) = 0 := by
-  rw [local_det, h]; grind
+  rw [local_det, h]; constructive_ring
 
 /-- 1b. Local turns that can be undone (det A and det B have inverses α, β) never close a thread. -/
 theorem local_never_closes (a₀₀ a₀₁ a₁₀ a₁₁ b₀₀ b₀₁ b₁₀ b₁₁ t₀₀ t₀₁ t₁₀ t₁₁ α β : R)
@@ -74,23 +75,23 @@ theorem local_never_closes (a₀₀ a₀₁ a₁₀ a₁₁ b₀₀ b₀₁ b₁
   apply h
   have e : det2 t₀₀ t₀₁ t₁₀ t₁₁
       = (det2 a₀₀ a₀₁ a₁₀ a₁₁ * α) * (det2 b₀₀ b₀₁ b₁₀ b₁₁ * β) * det2 t₀₀ t₀₁ t₁₀ t₁₁ := by
-    rw [hα, hβ]; grind
+    rw [hα, hβ]; constructive_ring
   rw [e]
   have e2 : (det2 a₀₀ a₀₁ a₁₀ a₁₁ * α) * (det2 b₀₀ b₀₁ b₁₀ b₁₁ * β) * det2 t₀₀ t₀₁ t₁₀ t₁₁
-      = (det2 a₀₀ a₀₁ a₁₀ a₁₁ * det2 b₀₀ b₀₁ b₁₀ b₁₁ * det2 t₀₀ t₀₁ t₁₀ t₁₁) * (α * β) := by grind
-  rw [e2, h0]; grind
+      = (det2 a₀₀ a₀₁ a₁₀ a₁₁ * det2 b₀₀ b₀₁ b₁₀ b₁₁ * det2 t₀₀ t₀₁ t₁₀ t₁₁) * (α * β) := by constructive_ring
+  rw [e2, h0]; constructive_ring
 
 /-- 2. The trade p · (stay) + q · (swap) on two separate frames u and v. The table's entries are
     (p + q)u₀v₀, p·u₀v₁ + q·u₁v₀, p·u₁v₀ + q·u₀v₁, (p + q)u₁v₁, and its determinant is −p·q·(u₀v₁ − u₁v₀)². -/
 theorem trade_det (p q u₀ u₁ v₀ v₁ : R) :
     det2 ((p + q) * u₀ * v₀) (p * u₀ * v₁ + q * u₁ * v₀) (p * u₁ * v₀ + q * u₀ * v₁) ((p + q) * u₁ * v₁)
     = -(p * q * (u₀ * v₁ - u₁ * v₀) * (u₀ * v₁ - u₁ * v₀)) := by
-  unfold det2; grind
+  unfold det2; constructive_ring
 
 /-- 2a. Up meets down (u = (1, 0), v = (0, 1)): the trade leaves determinant −p·q. -/
 theorem trade_up_down (p q : R) :
     det2 ((p + q) * 1 * 0) (p * 1 * 1 + q * 0 * 0) (p * 0 * 0 + q * 1 * 1) ((p + q) * 0 * 1) = -(p * q) := by
-  unfold det2; grind
+  unfold det2; constructive_ring
 
 /-- 3. A reading at A that keeps its entry has output on the outcome's line a = (1, 0), so it acts as |a⟩⟨m|; its
     chance on the record T (real case) is Σⱼ (m₀ T₀ⱼ + m₁ T₁ⱼ)². If this equals the half-turn chance Σⱼ T₀ⱼ² for
@@ -114,7 +115,7 @@ theorem bloch_before (t₀₀ t₀₁ t₁₀ t₁₁ : R) :
     r₀₀ * r₀₀ + 2 * (r₀₁ * r₀₁) + r₁₁ * r₁₁
       = (r₀₀ + r₁₁) * (r₀₀ + r₁₁) - 2 * (det2 t₀₀ t₀₁ t₁₀ t₁₁ * det2 t₀₀ t₀₁ t₁₀ t₁₁) := by
   intro r₀₀ r₀₁ r₁₁
-  simp only [r₀₀, r₀₁, r₁₁]; unfold det2; grind
+  simp only [r₀₀, r₀₁, r₁₁]; unfold det2; constructive_ring
 
 /-- 4a. With the record's total chance 1 (tr ρ = 1), B's settledness squared 2 tr(ρ²) − 1 is 1 − 4 (det T)². -/
 theorem settledness_is_thread (t₀₀ t₀₁ t₁₀ t₁₁ : R)
@@ -125,7 +126,7 @@ theorem settledness_is_thread (t₀₀ t₀₁ t₁₀ t₁₁ : R)
       = 1 - 4 * (det2 t₀₀ t₀₁ t₁₀ t₁₁ * det2 t₀₀ t₀₁ t₁₀ t₁₁) := by
   have h := bloch_before t₀₀ t₀₁ t₁₀ t₁₁
   simp only at h
-  rw [h, hn]; grind
+  rw [h, hn]; constructive_ring
 
 /-- 5. A reads along (c, s) with c² + s² = 1: outcome "along" leaves B the row c·T₀ + s·T₁, outcome "across" the row
     −s·T₀ + c·T₁. Summed over both outcomes, B's table is the same as before A chose: Tᵀ T, entry by entry. -/

@@ -18,6 +18,7 @@
        (`drag_axis`, `drag_equator`). That is the Lense–Thirring pattern, and the spring net's checks match it.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Springs
 open CircleOp Lean.Grind
@@ -32,22 +33,22 @@ theorem helix_stiffness (G J k Rr L p d n D : R) (hD : D = 2 * Rr) (hL : L = 2 *
     (hJ : 32 * J = p * d ^ 4) (hk : k * Rr ^ 2 * L = G * J) :
     p * (8 * D ^ 3 * n * k) = p * (G * d ^ 4) := by
   subst hD hL
-  calc p * (8 * (2 * Rr) ^ 3 * n * k) = 32 * (k * Rr ^ 2 * (2 * p * Rr * n)) := by grind
+  calc p * (8 * (2 * Rr) ^ 3 * n * k) = 32 * (k * Rr ^ 2 * (2 * p * Rr * n)) := by constructive_ring
     _ = 32 * (G * J) := by rw [hk]
-    _ = G * (32 * J) := by grind
+    _ = G * (32 * J) := by constructive_ring
     _ = G * (p * d ^ 4) := by rw [hJ]
-    _ = p * (G * d ^ 4) := by grind
+    _ = p * (G * d ^ 4) := by constructive_ring
 
 theorem cubic_net_isotropic (k1 k2 : R) : (k1 + 2 * k2) - k2 = 2 * k2 ↔ k1 = k2 := by
   constructor
   · intro h; grind
-  · intro h; subst h; grind
+  · intro h; subst h; constructive_ring
 
 /-- 3(J·r̂)r̂ − J for J along z, as the z component, with z the third component of the unit direction r̂. -/
 def dragZ (j z : R) : R := 3 * (j * z) * z - j
 
-theorem drag_axis (j : R) : dragZ j 1 = 2 * j := by unfold dragZ; grind
-theorem drag_equator (j : R) : dragZ j 0 = -j := by unfold dragZ; grind
+theorem drag_axis (j : R) : dragZ j 1 = 2 * j := by unfold dragZ; constructive_ring
+theorem drag_equator (j : R) : dragZ j 0 = -j := by unfold dragZ; constructive_ring
 
 end Ring
 end Springs

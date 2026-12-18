@@ -21,6 +21,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_7_5_4__InformationTheory
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ConsensusFused
 
@@ -47,7 +48,7 @@ theorem mpow_lift1 (a : Rat) (n : Nat) : 1 + wpow 1 a n = pw (1 + a) n := by
 theorem step_formula (q : Rat) (h : q ≠ 1) : (q / (1 - q) - 1) * (1 - q) = 2 * q - 1 := by
   have h1 : (1 - q) ≠ 0 := by grind
   have : q / (1 - q) * (1 - q) = q := Rat.div_mul_cancel h1
-  grind
+  constructive_linarith
 
 /-- At the 51% line the step is exactly the circle-operation identity. -/
 theorem half_is_identity : (1/2 : Rat) / (1 - 1/2) - 1 = 0 := by decide +kernel
@@ -69,12 +70,12 @@ theorem quarter_six : 1 + wpow 1 (-2/3) 6 = 1 / 729 := by decide +kernel
   Liveness: a quorum must form without the f faulty ones, Q = n − f.
 -/
 
-theorem bft_safe (n f : Nat) (h : 3 * f < n) : 2 * (n - f) > n + f := by omega
-theorem bft_unsafe (n f : Nat) (h : n ≤ 3 * f) : 2 * (n - f) ≤ n + f := by omega
+theorem bft_safe (n f : Nat) (h : 3 * f < n) : 2 * (n - f) > n + f := by constructive_linarith
+theorem bft_unsafe (n f : Nat) (h : n ≤ 3 * f) : 2 * (n - f) ≤ n + f := by constructive_linarith
 /-- Three quorums sharing an honest validator need f < n/4. -/
-theorem three_quorums (n f : Nat) (h : 4 * f < n) : 3 * (n - f) > 2 * n + f := by omega
+theorem three_quorums (n f : Nat) (h : 4 * f < n) : 3 * (n - f) > 2 * n + f := by constructive_linarith
 /-- The longest-chain rule needs only a majority: one "quorum" against the rest. -/
-theorem one_quorum (n f : Nat) (h : 2 * f < n) : n - f > f := by omega
+theorem one_quorum (n f : Nat) (h : 2 * f < n) : n - f > f := by constructive_linarith
 
 /-! ## 3. Committees and delegation: the layers of the cube
 
@@ -86,17 +87,17 @@ theorem one_quorum (n f : Nat) (h : 2 * f < n) : n - f > f := by omega
 def maj3 (p : Rat) : Rat := p^3 + 3 * p^2 * (1 - p)
 
 theorem layers_sum (p : Rat) :
-    (1 - p)^3 + 3 * p * (1 - p)^2 + 3 * p^2 * (1 - p) + p^3 = 1 := by grind
-theorem maj3_closed (p : Rat) : maj3 p = 3 * p^2 - 2 * p^3 := by unfold maj3; grind
+    (1 - p)^3 + 3 * p * (1 - p)^2 + 3 * p^2 * (1 - p) + p^3 = 1 := by constructive_ring
+theorem maj3_closed (p : Rat) : maj3 p = 3 * p^2 - 2 * p^3 := by unfold maj3; constructive_ring
 theorem maj3_half : maj3 (1/2) = 1/2 := by decide +kernel
-theorem maj3_mirror (p : Rat) : maj3 (1 - p) = 1 - maj3 p := by unfold maj3; grind
+theorem maj3_mirror (p : Rat) : maj3 (1 - p) = 1 - maj3 p := by unfold maj3; constructive_ring
 /-- The pull toward 0 below 1/2 and toward 1 above it. -/
-theorem maj3_drift (p : Rat) : maj3 p - p = -(p * (1 - p) * (1 - 2 * p)) := by unfold maj3; grind
+theorem maj3_drift (p : Rat) : maj3 p - p = -(p * (1 - p) * (1 - 2 * p)) := by unfold maj3; constructive_ring
 theorem maj3_shrinks (p : Rat) (h0 : 0 < p) (h1 : p < 1/2) : maj3 p < p := by
-  have hp : 0 < p * (1 - p) := Rat.mul_pos h0 (by grind)
-  have hq : 0 < p * (1 - p) * (1 - 2 * p) := Rat.mul_pos hp (by grind)
+  have hp : 0 < p * (1 - p) := Rat.mul_pos h0 (by constructive_linarith)
+  have hq : 0 < p * (1 - p) * (1 - 2 * p) := Rat.mul_pos hp (by constructive_linarith)
   have := maj3_drift p
-  grind
+  constructive_linarith
 
 /-! ## 4. Candidate B fails: the Sybil corner
 
@@ -106,10 +107,10 @@ theorem maj3_shrinks (p : Rat) (h0 : 0 < p) (h1 : p < 1/2) : maj3 p < p := by
   corner square s1·s2, never negative.
 -/
 
-theorem sybil_corner (s1 s2 : Rat) : (1 + s1) * (1 + s2) - (1 + (s1 + s2)) = s1 * s2 := by grind
+theorem sybil_corner (s1 s2 : Rat) : (1 + s1) * (1 + s2) - (1 + (s1 + s2)) = s1 * s2 := by constructive_ring
 theorem sybil_gain (s1 s2 : Rat) (h1 : 0 ≤ s1) (h2 : 0 ≤ s2) :
     1 + (s1 + s2) ≤ (1 + s1) * (1 + s2) := by
-  have := Rat.mul_nonneg h1 h2; grind
+  have := Rat.mul_nonneg h1 h2; constructive_linarith
 
 /-- An additive weight is split-proof: n equal accounts weigh what one does. -/
 theorem additive_split (f : Rat → Rat) (hf : ∀ a b, f (a + b) = f a + f b) (s : Rat) :
@@ -119,8 +120,8 @@ theorem additive_split (f : Rat → Rat) (hf : ∀ a b, f (a + b) = f a + f b) (
   induction n with
   | zero => simp [h0]
   | succ n ih =>
-    have : ((n + 1 : Nat) : Rat) * s = (n : Rat) * s + s := by push_cast; grind
-    rw [this, hf, ih]; push_cast; grind
+    have : ((n + 1 : Nat) : Rat) * s = (n : Rat) * s + s := by push_cast; constructive_ring
+    rw [this, hf, ih]; push_cast; constructive_ring
 
 /-! ## 5. Candidate A fails: fusing stake with age
 

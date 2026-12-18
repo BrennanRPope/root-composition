@@ -28,6 +28,7 @@
       premise (proper time and rapidity differences are boost invariant), not redone here.
 -/
 import FusedAlgebra.Topics.Lean_0_2_1__HyperLadder
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace DerivativeRungs
 
@@ -75,14 +76,14 @@ variable {R : Type} [CommRing R]
     γ_v (1 + u v) = (B²D² + 1)/(B (D² + 1)), so w = dt/dt' = B (D² + 1)/(B²D² + 1). -/
 theorem time_stretch (D B : R) :
     (D ^ 2 + 1) * (B ^ 2 + 1) + (D ^ 2 - 1) * (B ^ 2 - 1) = 2 * (B ^ 2 * D ^ 2 + 1) := by
-  grind
+  constructive_ring
 
 /-- Two boosts stretch the lab clock by the product of their stretches:
     w(D, B₁) · w(B₁D, B₂) = w(D, B₁B₂), denominators cleared. -/
 theorem stretch_cocycle (D B₁ B₂ : R) :
     (B₁ * (D ^ 2 + 1)) * (B₂ * ((B₁ * D) ^ 2 + 1)) * ((B₁ * B₂) ^ 2 * D ^ 2 + 1)
       = (B₁ * B₂ * (D ^ 2 + 1)) * ((B₁ ^ 2 * D ^ 2 + 1) * (B₂ ^ 2 * (B₁ * D) ^ 2 + 1)) := by
-  grind
+  constructive_ring
 
 end Stretch
 

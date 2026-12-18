@@ -24,6 +24,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp
 namespace ReflectionPositivity
@@ -58,7 +59,7 @@ theorem sitePair_square (T F : Bool → Bool → Rat) (hT : ∀ a b, T a b = T b
   have h1 := hT false true
   simp only [sitePair, sumB]
   rw [h1]
-  grind
+  constructive_ring
 
 /-- Site reflection positivity: a symmetric slice never gives a negative pairing. -/
 theorem site_rp (T F : Bool → Bool → Rat) (hT : ∀ a b, T a b = T b a) : 0 ≤ sitePair T F := by
@@ -66,7 +67,7 @@ theorem site_rp (T F : Bool → Bool → Rat) (hT : ∀ a b, T a b = T b a) : 0 
   simp only [sumB]
   have := Moves.Missing.sq_nonneg (F false false * T false false + F false true * T true false)
   have := Moves.Missing.sq_nonneg (F true false * T false true + F true true * T true true)
-  grind
+  constructive_linarith
 
 /-! ## 3. Link reflection: a positive slice -/
 
@@ -80,37 +81,37 @@ theorem link_rp (t11 t12 t22 f1 f2 : Rat) (h11 : 0 ≤ t11) (h22 : 0 ≤ t22)
   by_cases h0 : t11 = 0
   · subst h0
     have hs := Moves.Missing.sq_nonneg t12
-    have ht : t12 * t12 = 0 := by grind
+    have ht : t12 * t12 = 0 := by constructive_linarith
     have : t12 = 0 := by
       rcases Rat.mul_eq_zero.mp ht with h | h <;> exact h
     subst this
     have := Rat.mul_nonneg (Rat.mul_nonneg h22 (Moves.Missing.sq_nonneg f2)) (show (0:Rat) ≤ 1 by decide)
-    grind
+    constructive_linarith
   · have hpos : 0 < t11 := by grind
     have key : t11 * (f1 * t11 * f1 + f1 * t12 * f2 + f2 * t12 * f1 + f2 * t22 * f2)
         = (t11 * f1 + t12 * f2) * (t11 * f1 + t12 * f2) + (t11 * t22 - t12 * t12) * (f2 * f2) := by
-      grind
+      constructive_ring
     have hA := Moves.Missing.sq_nonneg (t11 * f1 + t12 * f2)
-    have hB := Rat.mul_nonneg (show 0 ≤ t11 * t22 - t12 * t12 by grind) (Moves.Missing.sq_nonneg f2)
+    have hB := Rat.mul_nonneg (show 0 ≤ t11 * t22 - t12 * t12 by constructive_linarith) (Moves.Missing.sq_nonneg f2)
     have hprod : 0 ≤ t11 * (f1 * t11 * f1 + f1 * t12 * f2 + f2 * t12 * f1 + f2 * t22 * f2) := by
-      rw [key]; grind
+      rw [key]; constructive_linarith
     by_cases hneg : 0 ≤ f1 * t11 * f1 + f1 * t12 * f2 + f2 * t12 * f1 + f2 * t22 * f2
     · exact hneg
-    · have hlt : f1 * t11 * f1 + f1 * t12 * f2 + f2 * t12 * f1 + f2 * t22 * f2 < 0 := by grind
+    · have hlt : f1 * t11 * f1 + f1 * t12 * f2 + f2 * t12 * f1 + f2 * t22 * f2 < 0 := by constructive_linarith
       have := OrderedRing.mul_neg_of_pos_of_neg hpos hlt
-      grind
+      constructive_linarith
 
 /-- A negative diagonal entry breaks link positivity: F = indicator of that state. -/
 theorem link_fails_negative_diag (t11 t12 t22 : Rat) (h : t11 < 0) :
     linkPair t11 t12 t22 1 0 < 0 := by
-  unfold linkPair; grind
+  unfold linkPair; constructive_linarith
 
 /-! ## 4. The explicit slice's window -/
 
 /-- On an energy level E the explicit slice is 1 + k·ε·E; it is nonnegative exactly when
     k·ε·E ≥ −1 (the identity's side of the wall). -/
 theorem slice_nonneg_iff (k e E : Rat) : 0 ≤ 1 + k * e * E ↔ -1 ≤ k * e * E := by
-  constructor <;> intro h <;> grind
+  constructor <;> intro h <;> constructive_linarith
 
 /-! ## 5. Rewind slices and the spectrum condition -/
 
@@ -118,20 +119,20 @@ theorem slice_nonneg_iff (k e E : Rat) : 0 ≤ 1 + k * e * E ↔ -1 ≤ k * e * 
 theorem rewind_denominator_ge_one (k e E : Rat) (he : 0 ≤ e) (hkE : k * E ≤ 0) :
     1 ≤ 1 - k * e * E := by
   have := OrderedRing.mul_nonpos_of_nonneg_of_nonpos he hkE
-  grind
+  constructive_linarith
 
 /-- The rewind slice (1 − k·ε·E)⁻¹ is then positive for every step size. -/
 theorem rewind_pos (k e E : Rat) (he : 0 ≤ e) (hkE : k * E ≤ 0) :
     0 < (1 - k * e * E)⁻¹ := by
   have h := rewind_denominator_ge_one k e E he hkE
-  have hp : 0 < 1 - k * e * E := by grind
+  have hp : 0 < 1 - k * e * E := by constructive_linarith
   exact Rat.inv_pos.mpr hp
 
 /-- Conversely, if k·E > 0 the step ε = 2/(k·E) puts the denominator at −1:
     the rewind slice turns negative and link positivity fails. -/
 theorem rewind_fails_if_kE_pos (k E : Rat) (hkE : 0 < k * E) :
     1 - k * (2 / (k * E)) * E = -1 := by
-  have : k * E ≠ 0 := by grind
+  have : k * E ≠ 0 := by constructive_linarith
   grind
 
 /-- So: positive rewind slices at every step size ⟺ k·E ≤ 0. -/
@@ -141,16 +142,16 @@ theorem rewind_all_steps_iff (k E : Rat) :
   · intro h
     by_cases hc : k * E ≤ 0
     · exact hc
-    · have hpos : 0 < k * E := by grind
+    · have hpos : 0 < k * E := by constructive_linarith
       have hinv : 0 < (k * E)⁻¹ := Rat.inv_pos.mpr hpos
-      have hdiv : 2 / (k * E) = 2 * (k * E)⁻¹ := by grind
+      have hdiv : 2 / (k * E) = 2 * (k * E)⁻¹ := by constructive_linarith
       have h2 := h (2 / (k * E)) (by
-        rw [hdiv]; have := Rat.mul_pos (show (0:Rat) < 2 by decide) hinv; grind)
+        rw [hdiv]; have := Rat.mul_pos (show (0:Rat) < 2 by decide) hinv; constructive_linarith)
       rw [rewind_fails_if_kE_pos k E hpos] at h2
-      grind
+      constructive_linarith
   · intro hkE e he
     have := rewind_denominator_ge_one k e E he hkE
-    grind
+    constructive_linarith
 
 /-! ## 6. Off the real axis -/
 
@@ -163,11 +164,11 @@ def cmul (a b : Rat × Rat) : Rat × Rat := (a.1 * b.1 - a.2 * b.2, a.1 * b.2 + 
 theorem hermitian_iff_real_dial (ki c : Rat) (hc : c ≠ 0) : ki * c = -(ki * c) ↔ ki = 0 := by
   constructor
   · intro h
-    have : ki * c = 0 := by grind
+    have : ki * c = 0 := by constructive_linarith
     rcases Rat.mul_eq_zero.mp this with h1 | h1
     · exact h1
     · exact absurd h1 hc
-  · intro h; subst h; grind
+  · intro h; subst h; constructive_ring
 
 /-- The simplest pairing (F = indicator of x1 = 0, x2 = 1, three times) is T₁₂·T₂₁ = (k·c)².
     Its imaginary part is 2·kr·ki·c². -/
@@ -226,7 +227,7 @@ def mul4 (a b : Rat × Rat × Rat × Rat) : Rat × Rat × Rat × Rat :=
 theorem wick_shift (z : Rat × Rat) (h c : Rat) :
     realForm z (h + c) = add4 (realForm z h) (smul4 c (realForm z 1)) := by
   simp only [realForm, add4, smul4, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
 
 /-- (A1) at z = −i: the generator is antisymmetric. -/
 theorem wick_antisymm (h : Rat) :
@@ -238,14 +239,14 @@ theorem wick_antisymm (h : Rat) :
 theorem wick_square (h : Rat) :
     mul4 (realForm (0, -1) h) (realForm (0, -1) h) = (-(h * h), 0, 0, -(h * h)) := by
   simp only [mul4, realForm, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
 
 /-- The rotation an energy shift adds is the same J = realForm (0, −1) 1 for every h. -/
 theorem shift_rotation_shared (h₁ h₂ c : Rat) :
     add4 (realForm (0, -1) (h₁ + c)) (smul4 (-1) (realForm (0, -1) h₁)) =
     add4 (realForm (0, -1) (h₂ + c)) (smul4 (-1) (realForm (0, -1) h₂)) := by
   simp only [add4, smul4, realForm, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
 
 /-! ## 8. The identity's side of the wall -/
 
@@ -254,7 +255,7 @@ theorem shift_rotation_shared (h₁ h₂ c : Rat) :
 /-- The ∘ₖ inverse −a/(1 + k·a) stays on the positive side: its multiplier is 1/(1 + k·a). -/
 theorem positive_side_inverse (k a : Rat) (ha : 0 < 1 + k * a) :
     1 + k * (-a / (1 + k * a)) = (1 + k * a)⁻¹ ∧ 0 < 1 + k * (-a / (1 + k * a)) := by
-  have hne : 1 + k * a ≠ 0 := by grind
+  have hne : 1 + k * a ≠ 0 := by constructive_linarith
   have e : 1 + k * (-a / (1 + k * a)) = (1 + k * a)⁻¹ := by grind
   exact ⟨e, by rw [e]; exact Rat.inv_pos.mpr ha⟩
 

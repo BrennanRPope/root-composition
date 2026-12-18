@@ -6,24 +6,25 @@ First compiled in the shared library on Nov 26, as FusedAlgebra.Topics.Lean_6_1_
 (namespace CircleOp.RiemannRound8, the library's convention; no proof changed).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp.RiemannRound8
 
 /-- One rung of the twisted ladder: a glide's even and odd ladders multiply to the cover's rung. -/
-theorem rung (x : Int) : (1 - x) * (1 + x) = 1 - x * x := by grind
+theorem rung (x : Int) : (1 - x) * (1 + x) = 1 - x * x := by constructive_ring
 
 /-- The orientation double cover of k crosscaps is orientable of genus k − 1 (χ doubles). -/
-theorem cover_chi (k : Int) : 2 * (2 - k) = 2 - 2 * (k - 1) := by grind
+theorem cover_chi (k : Int) : 2 * (2 - k) = 2 - 2 * (k - 1) := by constructive_ring
 
 /-- Gauss–Bonnet at curvature −1: area/π = −2χ = 4g − 4 for genus g. -/
-theorem area_genus (g : Int) : -2 * (2 - 2 * g) = 4 * g - 4 := by grind
+theorem area_genus (g : Int) : -2 * (2 - 2 * g) = 4 * g - 4 := by constructive_ring
 
 /-- Klein bottle: even sector (2a − b) plus odd sector (2a + b) gives the torus 4a. -/
-theorem klein_sectors (a b : Int) : (2 * a - b) + (2 * a + b) = 4 * a := by grind
+theorem klein_sectors (a b : Int) : (2 * a - b) + (2 * a + b) = 4 * a := by constructive_ring
 
 /-- Two-particle heat flow: velocities ±2/d give relative speed 4/d, and −2·4·d = −8·d
     (the cleared form of z̈ = −8/d³). -/
-theorem cm_two (d : Int) : -2 * (2 - (-2)) * d = -8 * d := by grind
+theorem cm_two (d : Int) : -2 * (2 - (-2)) * d = -8 * d := by constructive_ring
 
 /-- The 2×2 Calogero–Moser Lax matrix (x, x; −x, −x) squares to zero: nilpotent. -/
 theorem lax_two_nilpotent (x : Int) :
@@ -32,21 +33,21 @@ theorem lax_two_nilpotent (x : Int) :
 
 /-- Rewinding z² − a: the zeros meet when a + 2t = 0; with half-gap² a = d²/4 that is t = −d²/8. -/
 theorem pair_collision (a d t : Int) (h1 : 4 * a = d * d) (h2 : 8 * t = -(d * d)) :
-    a + 2 * t = 0 := by grind
+    a + 2 * t = 0 := by constructive_linarith
 
 /-- Fusion is multiplication after the shift a ↦ 1 + k a. -/
 theorem fused_shift (k a b : Int) :
-    (1 + k * a) * (1 + k * b) = 1 + k * (a + b + k * a * b) := by grind
+    (1 + k * a) * (1 + k * b) = 1 + k * (a + b + k * a * b) := by constructive_ring
 
 /-- The fused centre absorbs: if k c = −1 then a ∘ₖ c = c. -/
 theorem fused_absorb (k a c : Int) (h : k * c = -1) : a + c + k * a * c = c := by
   have : k * a * c = -a := by
-    calc k * a * c = a * (k * c) := by grind
-      _ = -a := by rw [h]; grind
-  grind
+    calc k * a * c = a * (k * c) := by constructive_ring
+      _ = -a := by rw [h]; constructive_ring
+  constructive_linarith
 
 /-- Fermi end of the fused residue: (1 + 1/p)(1 − 1/p) = 1 − 1/p², cleared. -/
-theorem fermi_residue (p : Int) : (p + 1) * (p - 1) = p * p - 1 := by grind
+theorem fermi_residue (p : Int) : (p + 1) * (p - 1) = p * p - 1 := by constructive_ring
 
 /-- Möbius re-centring w = 1/(s − 1): |w + 1| = 1 ⇔ |s| = |s − 1| ⇔ 2 Re s = 1. -/
 theorem mobius_circle (x y : Int) :

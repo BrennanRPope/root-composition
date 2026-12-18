@@ -28,6 +28,10 @@ of a is the line that runs it backwards: its mirror across y = x. Run a, then it
 element 0 (panel 1). The one line with no mirror is the flat one, slope 1 + k·a = 0: the wall. A flat line forgets
 x, so nothing can bring x back (panel 2).
 
+On both dials the undo has the same shape in the plane of pairs: a is the point (1, a), its undo is the point whose
+turn cancels a's, and their product lies on the flat axis, slope 0. The picture is panel 2 of
+[page 0.1.9's geometry figure](../0_1_9__aggregate/README.md#each-operation-beside-its-picture).
+
 ## The journey
 
 1. **Gathered what was there.** The repo had the undo in at least eight places, each built a little differently:

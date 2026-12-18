@@ -22,6 +22,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial
 import FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace KnotTheory
 open CircleOp
@@ -50,7 +51,7 @@ def infT : R × R := (0, 1)
 def swapT (T : R × R) : R × R := (T.2, T.1)
 
 theorem tsum_comm (d : R) (S T : R × R) : tsum d S T = tsum d T S := by
-  unfold tsum; congr 1 <;> grind
+  unfold tsum; congr 1 <;> constructive_ring
 
 theorem tsum_assoc (d : R) (S T U : R × R) : tsum d (tsum d S T) U = tsum d S (tsum d T U) := by
   unfold tsum; congr 1 <;> grind
@@ -73,15 +74,15 @@ theorem tsum_lift (d : R) (S T : R × R) :
     (A relabelling: it is the lift of P(K # L) = P(K)·P(L).) -/
 theorem closeD_circ (d : R) (S T : R × R) :
     closeD d (tsum d S T) - 1 = (closeD d S - 1) ◯ (closeD d T - 1) := by
-  rw [closeD_tsum]; unfold circ; grind
+  rw [closeD_tsum]; unfold circ; constructive_ring
 
 /-- The same for any multiplicative knot polynomial (Jones, Alexander, HOMFLY). -/
 theorem poly_circ (P Q : R) : P * Q - 1 = (P - 1) ◯ (Q - 1) := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- The wall: a tangle whose closure has bracket 0 absorbs everything added to it. -/
 theorem closeD_wall (d : R) (S T : R × R) (h : closeD d S = 0) : closeD d (tsum d S T) = 0 := by
-  rw [closeD_tsum, h]; grind
+  rw [closeD_tsum, h]; constructive_ring
 
 /-- The second wall, x = ∞: adding [∞] leaves only [∞], carrying the closure ⟨D(S)⟩. -/
 theorem tsum_infT (d : R) (S : R × R) : tsum d S infT = (0, closeD d S) := by
@@ -124,7 +125,7 @@ theorem y_scale (A Ai x y : R) (h : A * Ai = 1) :
 theorem twist_formula (A Ai : R) (h : A * Ai = 1) (n : Nat) :
     twist A Ai n = (A ^ n, A ^ n * (Ai * Ai) * QDial.qnum (tq Ai) n) := by
   induction n with
-  | zero => show ((1 : R), (0 : R)) = _; rw [Semiring.pow_zero, QDial.qnum_zero]; congr 1; grind
+  | zero => show ((1 : R), (0 : R)) = _; rw [Semiring.pow_zero, QDial.qnum_zero]; congr 1; constructive_ring
   | succ n ih =>
     rw [twist, ih, QDial.qnum_succ, Semiring.pow_succ]
     unfold tsum loopv tq; congr 1 <;> grind
@@ -137,7 +138,7 @@ theorem kink (A Ai : R) (h : A * Ai = 1) : closeD (loopv A Ai) (A, Ai) = -(Ai * 
 theorem twist_closeD (A Ai : R) (h : A * Ai = 1) (n : Nat) :
     closeD (loopv A Ai) (twist A Ai n) = (-(Ai * Ai * Ai)) ^ n := by
   induction n with
-  | zero => rw [Semiring.pow_zero]; show (1 : R) + _ * 0 = 1; grind
+  | zero => rw [Semiring.pow_zero]; show (1 : R) + _ * 0 = 1; constructive_ring
   | succ n ih => rw [twist, closeD_tsum, ih, kink A Ai h, Semiring.pow_succ]
 
 /-- The twist matrix [[A, 0], [A⁻¹, −A⁻³]] has two eigenvalues, A and −A⁻³ (the two walls);
@@ -146,19 +147,19 @@ theorem walls_merge (A Ai : R) (h : A * Ai = 1) : A = -(Ai * Ai * Ai) ↔ A * A 
   constructor
   · intro e; have : A * A * A * A = A * A * A * (-(Ai * Ai * Ai)) := by rw [← e]
     grind
-  · intro e; have : -(Ai * Ai * Ai) = -(Ai * Ai * Ai) * (-(A * A * A * A)) := by rw [e]; grind
+  · intro e; have : -(Ai * Ai * Ai) = -(Ai * Ai * Ai) * (-(A * A * A * A)) := by rw [e]; constructive_ring
     grind
 
 /-- Where the walls merge the loop value is 0 ... -/
 theorem loop_zero (A Ai : R) (h : A * Ai = 1) (e : A * A * A * A = -1) : loopv A Ai = 0 := by
   unfold loopv
-  have : Ai * Ai = Ai * Ai * (-(A * A * A * A)) := by rw [e]; grind
+  have : Ai * Ai = Ai * Ai * (-(A * A * A * A)) := by rw [e]; constructive_ring
   grind
 
 /-- ... and the tangle q is 1 (the counting point of the dial). -/
 theorem q_one (A Ai : R) (h : A * Ai = 1) (e : A * A * A * A = -1) : tq Ai = 1 := by
   unfold tq
-  have : Ai * Ai * Ai * Ai = Ai * Ai * Ai * Ai * (-(A * A * A * A)) := by rw [e]; grind
+  have : Ai * Ai * Ai * Ai = Ai * Ai * Ai * Ai * (-(A * A * A * A)) := by rw [e]; constructive_ring
   grind
 
 /-- Mirror image A ↦ A⁻¹ sends q to 1/q: q(A)·q(A⁻¹) = 1. -/
@@ -176,14 +177,14 @@ theorem potts_Q (A Ai : R) (h : A * Ai = 1) :
 theorem qnum_mul (t : R) (p n : Nat) :
     QDial.qnum t (p * n) = QDial.qnum t p * QDial.qnum (t ^ p) n := by
   induction n with
-  | zero => rw [Nat.mul_zero, QDial.qnum_zero, QDial.qnum_zero]; grind
+  | zero => rw [Nat.mul_zero, QDial.qnum_zero, QDial.qnum_zero]; constructive_ring
   | succ n ih =>
     rw [Nat.mul_succ, QDial.qnum_add_std, ih, QDial.qnum_add_std (t ^ p) n 1]
     have e : (t ^ p) ^ n = t ^ (p * n) := by
       rw [← pw_eq_pow, ← pw_eq_pow, ← pw_eq_pow, pw_mul]
     rw [e]
     show _ = QDial.qnum t p * (QDial.qnum (t ^ p) n + t ^ (p * n) * (1 + t ^ p * 0))
-    grind
+    constructive_ring
 
 /-- T(2, n): (1 + t)·[n]_(−t) = 1 − (−t)ⁿ, so for odd n, Δ(T(2,n)) = [n]_(−t). -/
 theorem alexander_T2 (t : R) (n : Nat) : (1 + t) * QDial.qnum (-t) n = 1 - (-t) ^ n := by
@@ -241,12 +242,12 @@ theorem twists_on_circle (q : K) (hq : 1 - q ≠ 0) (n : Nat) :
 
 /-- At a root of unity qᵐ = 1 the polygon closes: m twists return y to 0. -/
 theorem twists_close (q : K) (hq : 1 - q ≠ 0) (m : Nat) (hm : q ^ m = 1) : QDial.qnum q m = 0 := by
-  rw [twists_on_circle q hq m, hm]; grind
+  rw [twists_on_circle q hq m, hm]; constructive_ring
 
 /-- Conway's fraction F = A²·g/f at A⁴ = −1: a crossing adds 1. -/
 theorem conway_twist (A Ai : K) (h : A * Ai = 1) (e : A * A * A * A = -1) (S : K × K) (hS : S.1 ≠ 0) :
     A * A * (tsum (loopv A Ai) S (A, Ai)).2 / (tsum (loopv A Ai) S (A, Ai)).1 = A * A * S.2 / S.1 + 1 := by
-  rw [twist_step_y A Ai h S hS, q_one A Ai h e]; grind
+  rw [twist_step_y A Ai h S hS, q_one A Ai h e]; constructive_ring
 
 /-- Conway's fraction is additive under tangle sum (the dial at weight d = 0). -/
 theorem conway_add (A Ai : K) (h : A * Ai = 1) (e : A * A * A * A = -1) (S T : K × K)

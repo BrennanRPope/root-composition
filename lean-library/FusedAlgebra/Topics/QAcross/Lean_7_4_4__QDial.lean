@@ -22,6 +22,7 @@
   failure union, q = −1 (k = −2) is parity.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace QDial
 open CircleOp
@@ -47,12 +48,12 @@ theorem qnum_eq_wpow (q : R) (n : Nat) : qnum q n = wpow (q - 1) 1 n := by
   | succ n ih =>
     rw [qnum_succ, ih]
     show 1 + q * wpow (q - 1) 1 n = circK (q - 1) (wpow (q - 1) 1 n) 1
-    unfold circK; grind
+    unfold circK; constructive_ring
 
 /-- The lift: 1 + (q − 1)·[n]_q = qⁿ. (So q-counting is circle-operation counting through x ↦ 1 + x.) -/
 theorem qnum_lift (q : R) (n : Nat) : 1 + (q - 1) * qnum q n = q ^ n := by
   rw [qnum_eq_wpow, wpow_lift]
-  congr 1; grind
+  congr 1; constructive_ring
 
 /-- q-integers add by the circle operation, weight q − 1: [m+n] = [m] ◯[k] [n]. -/
 theorem qnum_add (q : R) (m n : Nat) :
@@ -60,35 +61,35 @@ theorem qnum_add (q : R) (m n : Nat) :
   induction n with
   | zero =>
     show qnum q m = circK (q - 1) (qnum q m) 0
-    unfold circK; grind
+    unfold circK; constructive_ring
   | succ n ih =>
     rw [← Nat.add_assoc, qnum_succ, ih, qnum_succ]
-    unfold circK; grind
+    unfold circK; constructive_ring
 
 /-- The standard form of the same rule: [m+n] = [m] + qᵐ·[n]. -/
 theorem qnum_add_std (q : R) (m n : Nat) :
     qnum q (m + n) = qnum q m + q ^ m * qnum q n := by
   rw [qnum_add, ← qnum_lift q m]
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- (q − 1)·[n]_q is the circle power (q − 1)^(◯n). -/
 theorem qnum_mpow (q : R) (n : Nat) : (q - 1) * qnum q n = mpow (q - 1) n := by
   have h1 := qnum_lift q n
   have h2 := mpow_lift (q - 1) n
-  have h3 : (1 : R) + (q - 1) = q := by grind
+  have h3 : (1 : R) + (q - 1) = q := by constructive_ring
   rw [h3] at h2
   grind
 
 /-- One Tate step: multiplying the lift 1 + a by q is a circle-operation step by q − 1. -/
 theorem tate_glue_step (q a : R) : (1 + a) * q = 1 + circ a (q - 1) := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- n Tate steps: (1 + a)·qⁿ = 1 + (a ◯ (q − 1)·[n]_q). Going n times round the torus's
     q-direction is one circle-operation step whose length is (q − 1) times the q-integer [n]_q. -/
 theorem tate_glue_n (q a : R) (n : Nat) :
     (1 + a) * q ^ n = 1 + circ a ((q - 1) * qnum q n) := by
   rw [← qnum_lift q n]
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 end Ring
 
@@ -98,7 +99,7 @@ end Ring
 theorem qnum_at_one (n : Nat) : qnum (1 : Int) n = n := by
   induction n with
   | zero => rfl
-  | succ n ih => rw [qnum_succ, ih]; omega
+  | succ n ih => rw [qnum_succ, ih]; constructive_linarith
 
 /-- q = 2, k = 1: [n]₂ = 2ⁿ − 1, the circle power of 1 (and the number of nonzero vectors
     in an n-dimensional space over the two-element field). -/
@@ -110,7 +111,7 @@ theorem qnum_at_two (n : Nat) : qnum (2 : Int) n = mpow 1 n := by
 
 /-- q = 0, k = −1: every nonempty count collapses to 1 (the failure union 1 ◯[−1] 1 = 1). -/
 theorem qnum_at_zero (n : Nat) : qnum (0 : Int) (n + 1) = 1 := by
-  rw [qnum_succ]; grind
+  rw [qnum_succ]; constructive_ring
 
 /-- q = −1, k = −2: parity. -/
 theorem qnum_at_neg_one (n : Nat) :
@@ -119,7 +120,7 @@ theorem qnum_at_neg_one (n : Nat) :
   | zero => exact ⟨rfl, by decide⟩
   | succ n ih =>
     obtain ⟨h0, h1⟩ := ih
-    have e : 2 * (n + 1) = (2 * n + 1) + 1 := by omega
+    have e : 2 * (n + 1) = (2 * n + 1) + 1 := by constructive_linarith
     constructor
     · rw [e, qnum_succ, h1]; decide
     · rw [e, qnum_succ, qnum_succ, h1]; decide

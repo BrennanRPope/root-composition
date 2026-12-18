@@ -48,6 +48,7 @@
      that is a two-part turn (axiom 6's kind) reads two entries, and the speed-up rule is no turn of any plane.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_6__Motion
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 open Lean.Grind
 namespace TwoEntries
@@ -97,7 +98,7 @@ def momentum {R : Type} [CommRing R] (μ : R) (F : R → R) (a b : R) : R := a +
 theorem verlet_undoes {R : Type} [CommRing R] (F : R → R) (a b : R) : momentum 1 F a (momentum 1 F a b) = b := by
   -- read on dial 0, where the momentum rule is the tick and −y undoes y; then the tick has no time direction (9.2.5.6)
   have e : ∀ y, momentum 1 F a y = Moves.Motion.tick 0 a (-y) (F a) := by
-    intro y; rw [Moves.Motion.tick_dial_zero]; unfold momentum; grind
+    intro y; rw [Moves.Motion.tick_dial_zero]; unfold momentum; constructive_ring
   rw [e, e]
   exact Moves.Motion.tick_reverses (Moves.Motion.undo_dial_zero b) (Moves.Motion.undo_dial_zero _)
 
@@ -133,7 +134,7 @@ theorem three_entry_conditions {R : Type} [CommRing R] (a b c : R)
 /-- Such rules exist with any pull b (c = 1, a = −b), so no time direction alone doesn't stop at two entries. -/
 theorem three_entry_exists {R : Type} [CommRing R] (b : R) :
     ∀ x y z : R, z = step3 (-b) b 1 y x (step3 (-b) b 1 x y z) := by
-  intro x y z; unfold step3; grind
+  intro x y z; unfold step3; constructive_ring
 
 /-- But each carries the motion s n = cⁿ, whatever its pull: it stays put (c = 1) or flips each tick (c = −1). -/
 theorem three_entry_ghost {R : Type} [CommRing R] (a b c : R) (hc : c * c = 1) (hab : a + c * b = 0) :
@@ -155,7 +156,7 @@ open TwoEntries TwoEntries.Three
 
 /-- One entry can't keep every steady clock: from the reading alone it can't tell the rate. -/
 theorem one_entry_not_steady (g : Int → Int) : ¬ ∀ r m : Int, g r = r + m := by
-  intro h; have h0 := h 0 0; have h1 := h 0 1; omega
+  intro h; have h0 := h 0 0; have h1 := h 0 1; constructive_linarith
 
 /-- A two-entry linear rule (newest x, older y) that keeps every steady clock is x + (x − y): the Verlet step. -/
 theorem steady_two_entry (a b : Int) (h : ∀ r m : Int, a * (r + m) + b * r = r + 2 * m) : a = 2 ∧ b = -1 := by
@@ -171,7 +172,7 @@ theorem verlet_free_steady (a b : Int) : momentum 1 (fun _ => 0) a b - a = a - b
   have h := Moves.Motion.pull_is_second_step (p := 0)
     (Moves.Motion.tick_is_pulled (y := a) (f := 0) (Moves.Motion.undo_dial_zero b)) (Moves.Motion.undo_dial_zero a)
   simp only [Moves.Motion.tick_dial_zero, CircleOp.circK_weight_zero] at h
-  simp only [momentum]; omega
+  simp only [momentum]; constructive_linarith
 
 /-- With no loss, whatever departs from a steady clock is the pull: the second difference is F. -/
 theorem second_difference_is_pull (F : Int → Int) (a b : Int) : momentum 1 F a b - 2 * a + b = F a := by
@@ -179,7 +180,7 @@ theorem second_difference_is_pull (F : Int → Int) (a b : Int) : momentum 1 F a
   have h := Moves.Motion.pull_is_second_step
     (Moves.Motion.tick_is_pulled (y := a) (f := F a) (Moves.Motion.undo_dial_zero b)) (Moves.Motion.undo_dial_zero a)
   simp only [Moves.Motion.tick_dial_zero, CircleOp.circK_weight_zero] at h
-  simp only [momentum]; omega
+  simp only [momentum]; constructive_linarith
 
 /-- A three-entry linear rule that keeps every steady clock also runs the geometric run 1, c, c², c³, … -/
 theorem three_steady_geometric (a b c : Int)
@@ -188,12 +189,12 @@ theorem three_steady_geometric (a b c : Int)
   have h1 := h 0 1; have h2 := h 1 0; simp only [step3] at h1 h2 ⊢
   have ea : a = c + 2 := by grind
   have eb : b = -1 - 2 * c := by grind
-  subst ea; subst eb; grind
+  subst ea; subst eb; constructive_ring
 
 /-- That geometric run is a steady clock only if c = 1. -/
 theorem geometric_steady (c : Int) (h : c - 1 = c * c - c) : c = 1 := by
   have e : (c - 1) * (c - 1) = 0 := by grind
-  rcases Int.mul_eq_zero.mp e with h | h <;> omega
+  rcases Int.mul_eq_zero.mp e with h | h <;> constructive_linarith
 
 /-- When c = 1 the rule also runs the squares 0, 1, 4, 9, …, which is no steady clock (its change grows by 2). -/
 theorem three_steady_squares (a b : Int)
@@ -202,7 +203,7 @@ theorem three_steady_squares (a b : Int)
   have h1 := h 0 1; have h2 := h 1 0; simp only [step3] at h1 h2 ⊢
   have ea : a = 3 := by grind
   have eb : b = -3 := by grind
-  subst ea; subst eb; grind
+  subst ea; subst eb; constructive_ring
 
 end TwoEntries.Steady
 
@@ -364,10 +365,10 @@ def dial0 : Ops Int where
   e := 0
   op a b := a + b
   undo a := -a
-  assoc a b c := by omega
-  comm a b := by omega
-  e_op a := by omega
-  op_undo a := by omega
+  assoc a b c := by constructive_linarith
+  comm a b := by constructive_linarith
+  e_op a := by constructive_linarith
+  op_undo a := by constructive_linarith
 
 /-- On the plain dial the free run 0, 1, 4 goes on to 9: the squares, a motion no pull set. -/
 theorem squares_on_dial0 : speedup dial0 4 1 0 = 9 := by decide
@@ -388,12 +389,12 @@ def moving {R : Type} [CommRing R] (w : R) (v : R × R) : R × R :=
 steady clock), negative for 0 < w < 4 (complex, ringing), positive for w < 0 or w > 4 (split, running away). -/
 theorem moving_squares {R : Type} [CommRing R] (w : R) (v : R × R) :
     moving w (moving w v) = ((w * w - 4 * w) * v.1, (w * w - 4 * w) * v.2) := by
-  simp only [moving, tick]; ext <;> simp <;> grind
+  simp only [moving, tick]; ext <;> simp <;> constructive_ring
 
 /-- The step keeps area (determinant 1): no loss, so no time direction (C35). -/
 theorem tick_keeps_area {R : Type} [CommRing R] (w a b c d : R) :
     (tick w (a, b)).1 * (tick w (c, d)).2 - (tick w (a, b)).2 * (tick w (c, d)).1 = a * d - b * c := by
-  simp only [tick]; grind
+  simp only [tick]; constructive_ring
 
 end TwoEntries.PullSystem
 
@@ -446,6 +447,6 @@ theorem speedup_not_move {R : Type} [CommRing R] (p q : R) (hne : (1 : R) ≠ 0)
   hne (three_entry_not_move 3 (-3) 1 p q h)
 
 /-- With a pull w the steady tick is (2 − w, −1), and the rule's sign p² + 4q is w(w − 4): the plane round 4 found. -/
-theorem pull_sign {R : Type} [CommRing R] (w : R) : (2 - w) * (2 - w) + 4 * (-1) = w * w - 4 * w := by grind
+theorem pull_sign {R : Type} [CommRing R] (w : R) : (2 - w) * (2 - w) + 4 * (-1) = w * w - 4 * w := by constructive_ring
 
 end TwoEntries.TwoPart

@@ -17,6 +17,7 @@
   changed.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Evolution
 open CircleOp
@@ -43,11 +44,11 @@ theorem generations_add (s : R) (t₁ t₂ : Nat) :
 /-! ## 2. Epistasis -/
 
 /-- The multiplicative null is dial 1. -/
-theorem mult_null (a b : R) : circK 1 a b = a ◯ b := by unfold circK circ; grind
+theorem mult_null (a b : R) : circK 1 a b = a ◯ b := by unfold circK circ; constructive_ring
 
 /-- Epistasis against the multiplicative null is (k − 1)·ab. -/
 theorem epistasis (k a b : R) : circK k a b - (a ◯ b) = (k - 1) * a * b := by
-  unfold circK circ; grind
+  unfold circK circ; constructive_ring
 
 /-! ## 3. Global epistasis and path consistency -/
 
@@ -57,7 +58,7 @@ def addMut (a c x : R) : R := x + a + c * x
 /-- Two orders of adding mutations i and j differ by exactly c_j a_i − c_i a_j. -/
 theorem order_gap (aᵢ cᵢ aⱼ cⱼ x : R) :
     addMut aⱼ cⱼ (addMut aᵢ cᵢ x) - addMut aᵢ cᵢ (addMut aⱼ cⱼ x) = cⱼ * aᵢ - cᵢ * aⱼ := by
-  unfold addMut; grind
+  unfold addMut; constructive_ring
 
 /-- **Path consistency.** The two orders agree iff c_j a_i = c_i a_j. -/
 theorem path_consistent_iff (aᵢ cᵢ aⱼ cⱼ x : R) :
@@ -68,37 +69,37 @@ theorem path_consistent_iff (aᵢ cᵢ aⱼ cⱼ x : R) :
 
 /-- With slopes proportional to effects, c = k·a, adding a mutation is the dial. -/
 theorem add_is_dial (k a x : R) : addMut a (k * a) x = circK k x a := by
-  unfold addMut circK; grind
+  unfold addMut circK; constructive_ring
 
 /-- Proportional slopes are always path-consistent. -/
 theorem proportional_consistent (k aᵢ aⱼ x : R) :
     addMut aⱼ (k * aⱼ) (addMut aᵢ (k * aᵢ) x) = addMut aᵢ (k * aᵢ) (addMut aⱼ (k * aⱼ) x) := by
-  unfold addMut; grind
+  unfold addMut; constructive_ring
 
 /-- A common slope c for two mutations is consistent only if c·(aᵢ − aⱼ) = 0. -/
 theorem common_slope_gap (aᵢ aⱼ c x : R) :
     addMut aⱼ c (addMut aᵢ c x) - addMut aᵢ c (addMut aⱼ c x) = c * (aᵢ - aⱼ) := by
-  unfold addMut; grind
+  unfold addMut; constructive_ring
 
 /-- The dial is associative, so three mutations reach one fitness in any grouping. -/
 theorem three_mutations (k x a b : R) :
-    circK k (circK k x a) b = circK k x (circK k a b) := by unfold circK; grind
+    circK k (circK k x a) b = circK k x (circK k a b) := by unfold circK; constructive_ring
 
 /-- In the shifted coordinate 1 + k·x (fitness measured from the wall) mutations multiply. -/
 theorem from_the_wall (k a x : R) : 1 + k * circK k x a = (1 + k * x) * (1 + k * a) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- At the wall every mutation is neutral: Δ(x) = a(1 + kx) vanishes when 1 + kx = 0. -/
 theorem wall_neutral (k a x : R) (h : 1 + k * x = 0) : circK k x a = x := by
-  have e : circK k x a = x + a * (1 + k * x) := by unfold circK; grind
-  rw [e, h]; grind
+  have e : circK k x a = x + a * (1 + k * x) := by unfold circK; constructive_ring
+  rw [e, h]; constructive_ring
 
 /-! ## 4. Load and dominance -/
 
 -- LIBRARY: load (Load across n loci of equal load u: 1 − (1 − u)ⁿ = wpow(−1, u, n)) was an exact twin of Metabolism.limitation_pow and is removed.
 
 /-- Additive dominance (h = ½ written as two equal copies a) is dial 0. -/
-theorem additive_dominance (a : R) : circK 0 a a = a + a := by unfold circK; grind
+theorem additive_dominance (a : R) : circK 0 a a = a + a := by unfold circK; constructive_ring
 
 end Ring
 
@@ -110,7 +111,7 @@ variable {K : Type} [Lean.Grind.Field K]
 theorem consistent_forces_dial (aᵢ cᵢ aⱼ cⱼ : K) (hi : aᵢ ≠ 0) (h : cⱼ * aᵢ = cᵢ * aⱼ) :
     cⱼ = (cᵢ / aᵢ) * aⱼ := by
   have inv := Lean.Grind.Field.inv_mul_cancel hi
-  have e : cⱼ = cⱼ * (aᵢ⁻¹ * aᵢ) := by rw [inv]; grind
+  have e : cⱼ = cⱼ * (aᵢ⁻¹ * aᵢ) := by rw [inv]; constructive_ring
   rw [e, Lean.Grind.Field.div_eq_mul_inv]
   grind
 

@@ -29,6 +29,7 @@
   expanded rule4, so the file sets maxRecDepth 100000. No statement changed. No exact twins.
 -/
 import FusedAlgebra.Topics.Lean_2_2_7__SeveralWaves
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace RuleBreakers
 open SeveralWaves
@@ -40,30 +41,30 @@ set_option maxRecDepth 100000
 
 /-- a path of three pairs obeys the rule for all weights -/
 theorem path_obeys (x y z : Rat) : rule4 x 1 1 y 1 z = 0 := by
-  unfold rule4; grind
+  unfold rule4; constructive_ring
 
 /-- a star obeys the rule for all weights -/
 theorem star_obeys (x y z : Rat) : rule4 x y z 1 1 1 = 0 := by
-  unfold rule4; grind
+  unfold rule4; constructive_ring
 
 /-- a triangle with a lone fourth wave obeys the rule -/
 theorem triangle_obeys (x y z : Rat) : rule4 x y 1 z 1 1 = 0 := by
-  unfold rule4; grind
+  unfold rule4; constructive_ring
 
 /-- a triangle with a pendant wave obeys the rule for all weights -/
 theorem paw_obeys (x y z w : Rat) : rule4 x y 1 z 1 w = 0 := by
-  unfold rule4; grind
+  unfold rule4; constructive_ring
 
 /-- the 4-cycle 0–1–2–3–0 with diagonals 1: the rule is the product of (w − 1)² over its pairs -/
 theorem cycle_rule (x y z w : Rat) :
     rule4 x 1 w y 1 z = (x - 1) * (x - 1) * ((y - 1) * (y - 1)) * ((z - 1) * (z - 1))
       * ((w - 1) * (w - 1)) := by
-  unfold rule4; grind
+  unfold rule4; constructive_ring
 
 /-- the 4-cycle with one diagonal, one weight k -/
 theorem diamond_rule (k : Rat) :
     rule4 k k k k k 1 = k * ((k - 1) * (k - 1) * (k - 1) * (k - 1)) * ((k - 1) * (k - 1) * (k - 1) * (k - 1)) := by
-  unfold rule4; grind
+  unfold rule4; constructive_ring
 
 /-- the cycle breaks the rule when its weights avoid 1: an example with weight 2 -/
 theorem cycle_two_breaks : rule4 2 1 2 2 1 2 = 1 := by
@@ -75,7 +76,7 @@ theorem cycle_two_breaks : rule4 2 1 2 2 1 2 = 1 := by
 theorem uniform_rule (k : Rat) :
     rule4 k k k k k k = -(k * k * k) * ((k - 1) * (k - 1) * (k - 1) * (k - 1))
       * ((k - 1) * (k - 1) * (k - 1) * (k - 1)) * (k + 2) := by
-  unfold rule4; grind
+  unfold rule4; constructive_ring
 
 /-- so k = 3 (or any k other than 0, 1, −2) is not carried by four point-waves -/
 theorem uniform_three_breaks : rule4 3 3 3 3 3 3 = -34560 := by
@@ -89,13 +90,13 @@ theorem uniform_minus_two_obeys : rule4 (-2) (-2) (-2) (-2) (-2) (-2) = 0 := by
     t is a root of t² − (k + 1)t + 1 (numerator of the cross ratio minus k) -/
 theorem third_wave (k t : Rat) :
     (1 - t) * (k - k * t) - k * ((k - t) * (1 - k * t)) = -(k * (k - 1)) * (t * t - (k + 1) * t + 1) := by
-  grind
+  constructive_ring
 
 /-- four waves need the pair of roots to be the cube roots of unity (t² + t + 1 = 0);
     against the quadratic that leaves (k + 2)·t = 0, so k = −2 -/
 theorem fourth_wave_forces (k t : Rat) :
     (t * t - (k + 1) * t + 1) - (t * t + t + 1) = -((k + 2) * t) := by
-  grind
+  constructive_ring
 
 /-! ## C. The k = −2 configuration in ℚ(ω), ω² = −1 − ω -/
 

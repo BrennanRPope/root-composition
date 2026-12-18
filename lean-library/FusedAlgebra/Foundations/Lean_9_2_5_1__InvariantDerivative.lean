@@ -37,6 +37,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.InvariantDerivative
 
@@ -77,7 +78,7 @@ end DualNumber
 
 /-- The tiny step squared is zero: ε·ε = 0. -/
 theorem tiny_step_squared_equal_zero : DualNumber.mul (⟨0, 1⟩ : DualNumber R) ⟨0, 1⟩ = ⟨0, 0⟩ := by
-  apply DualNumber.ext' <;> simp only [DualNumber.mul] <;> grind
+  apply DualNumber.ext' <;> simp only [DualNumber.mul] <;> constructive_ring
 
 /-- A polynomial's value by Horner: the list [c₀, c₁, c₂, …] is c₀ + a·(c₁ + a·(c₂ + …)). -/
 def evaluate_polynomial : List R → R → R
@@ -103,17 +104,17 @@ theorem evaluate_polynomial_at_dual_number_equal_value_and_tangent (p : List R) 
   induction p with
   | nil =>
     apply DualNumber.ext' <;>
-      simp only [evaluate_polynomial_at_dual_number, evaluate_polynomial, polynomial_derivative] <;> grind
+      simp only [evaluate_polynomial_at_dual_number, evaluate_polynomial, polynomial_derivative] <;> constructive_ring
   | cons c p ih =>
     apply DualNumber.ext' <;>
       simp only [evaluate_polynomial_at_dual_number, evaluate_polynomial, polynomial_derivative, ih,
-        DualNumber.add, DualNumber.mul, DualNumber.const] <;> grind
+        DualNumber.add, DualNumber.mul, DualNumber.const] <;> constructive_ring
 
 /-- **A number composed with the tiny step** moves at its slope: a ∘ₖ ε = a + (1 + k·a)·ε. -/
 theorem compose_tiny_step (k a : R) :
     DualNumber.compose k ⟨a, 0⟩ ⟨0, 1⟩ = ⟨a, 1 + k * a⟩ := by
   apply DualNumber.ext' <;>
-    simp only [DualNumber.compose, DualNumber.add, DualNumber.mul, DualNumber.const] <;> grind
+    simp only [DualNumber.compose, DualNumber.add, DualNumber.mul, DualNumber.const] <;> constructive_ring
 
 /-- **tiny step commutes with composition**: a tiny step taken before composing with b, or after, gives the same
     point moving at the same speed: (a ∘ₖ ε) ∘ₖ b = (a ∘ₖ b) ∘ₖ ε. It is the rule that slopes multiply,
@@ -123,7 +124,7 @@ theorem tiny_step_commutes_with_composition (k a b : R) :
       = DualNumber.compose k ⟨circK k a b, 0⟩ ⟨0, 1⟩ := by
   rw [compose_tiny_step, compose_tiny_step]
   apply DualNumber.ext' <;>
-    simp only [DualNumber.compose, DualNumber.add, DualNumber.mul, DualNumber.const, circK] <;> grind
+    simp only [DualNumber.compose, DualNumber.add, DualNumber.mul, DualNumber.const, circK] <;> constructive_ring
 
 /-- **invariant derivative** (candidate field, 0 uses outside page 7.4.2.1 when added, Dec 15, 2026).
     Plain words: how fast a polynomial changes when its input is composed with a tiny step, the derivative the
@@ -155,11 +156,11 @@ theorem invariant_derivative_commutes_with_composition (k b : R) (p : List R) (a
       = invariant_derivative k p (circK k a b) := by
   have hc : DualNumber.compose k ⟨a, 1⟩ ⟨b, 0⟩ = ⟨circK k a b, 1 + k * b⟩ := by
     apply DualNumber.ext' <;>
-      simp only [DualNumber.compose, DualNumber.add, DualNumber.mul, DualNumber.const, circK] <;> grind
+      simp only [DualNumber.compose, DualNumber.add, DualNumber.mul, DualNumber.const, circK] <;> constructive_ring
   rw [hc]
   simp only [evaluate_polynomial_at_dual_number_equal_value_and_tangent, invariant_derivative_equal_slope_times_derivative,
     slope_view_as_affine_map, CircleOp.circK_lift]
-  grind
+  constructive_ring
 
 /-- A checked value: on dial 1, f(a) = a² (the list [0, 0, 1]) has invariant derivative (1 + 2)·4 = 12 at a = 2. -/
 theorem invariant_derivative_of_square_at_two : invariant_derivative (1 : Int) [0, 0, 1] 2 = 12 := by

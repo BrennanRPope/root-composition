@@ -11,6 +11,7 @@ of characteristic 0, or (for the one inequality) any ordered field. `gilbert_s1`
 and needs Mathlib, so it is left out and checked by that folder's check_statements.py.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp.FluxTubeDial
 
@@ -23,13 +24,13 @@ variable {R : Type} [CommRing R]
 
 /-- Effective dimension of the flux: D_eff = 2 − (exponent of L) = 1 + (D−1)(s−1). -/
 theorem deff_from_exponent (D s : R) :
-    2 - (D - (D - 1) * s) = 1 + (D - 1) * (s - 1) := by grind
+    2 - (D - (D - 1) * s) = 1 + (D - 1) * (s - 1) := by constructive_ring
 
 /-- At s = 2 (Maxwell) the flux spreads into all D directions. -/
-theorem deff_maxwell (D : R) : 1 + (D - 1) * ((2 : R) - 1) = D := by grind
+theorem deff_maxwell (D : R) : 1 + (D - 1) * ((2 : R) - 1) = D := by constructive_ring
 
 /-- At s = 1 the flux has one direction: a tube, in every dimension. -/
-theorem deff_tube (D : R) : 1 + (D - 1) * ((1 : R) - 1) = 1 := by grind
+theorem deff_tube (D : R) : 1 + (D - 1) * ((1 : R) - 1) = 1 := by constructive_ring
 
 end Ring
 
@@ -60,11 +61,11 @@ variable {K : Type} [LE K] [LT K] [Field K] [Std.IsLinearOrder K] [Std.LawfulOrd
 /-- Below the threshold the exponent is positive: energy grows with distance (confines). -/
 theorem confines_below_threshold (D s : K) (hD : 1 < D) (hs : s < D / (D - 1)) :
     0 < D - (D - 1) * s := by
-  have h : 0 < D - 1 := by grind
-  have hne : D - 1 ≠ 0 := by intro h0; grind
+  have h : 0 < D - 1 := by constructive_linarith
+  have hne : D - 1 ≠ 0 := by intro h0; constructive_linarith
   have e : (D - 1) * (D / (D - 1)) = D := by grind
   have h' : (D - 1) * s < (D - 1) * (D / (D - 1)) := OrderedRing.mul_lt_mul_of_pos_left hs h
-  grind
+  constructive_linarith
 
 end Ordered
 

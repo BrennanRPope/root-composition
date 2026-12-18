@@ -5,6 +5,7 @@ import FusedAlgebra.Topics.Lean_0_4_4_5_1__PullByPosition
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung
 import FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 /-
   0.9.1 Prime exponents: the fraction core with one axis per prime
@@ -99,12 +100,12 @@ theorem zp_add (p : Rat) (hp : p ≠ 0) (e f : Int) : zp p (e + f) = zp p e * zp
   have : p ^ ((-e).toNat + (-f).toNat) = p ^ (-e).toNat * p ^ (-f).toNat := by grind
   grind
 
-theorem zp_zero (p : Rat) : zp p 0 = 1 := by simp [zp]; grind
+theorem zp_zero (p : Rat) : zp p 0 = 1 := by simp [zp]; constructive_linarith
 
 theorem zp_ne (p : Rat) (hp : p ≠ 0) (e : Int) : zp p e ≠ 0 := by
   unfold zp; have h1 := pow_ne p hp e.toNat; have h2 := pow_ne p hp (-e).toNat; grind
 
-theorem zp_nat (p : Rat) (n : Nat) : zp p (n : Int) = p ^ n := by simp [zp]; grind
+theorem zp_nat (p : Rat) (n : Nat) : zp p (n : Int) = p ^ n := by simp [zp]; constructive_linarith
 
 theorem zp_smul (p : Rat) (hp : p ≠ 0) (e : Int) : ∀ n : Nat, zp p ((n : Int) * e) = (zp p e) ^ n
   | 0 => by simp [zp_zero]
@@ -131,7 +132,7 @@ theorem ev_add : ∀ (ps : List Rat), (∀ p ∈ ps, p ≠ 0) → ∀ v w, ev ps
     rw [zp_add p hp]
     have := ev_add ps ht (fun i => v (i + 1)) (fun i => w (i + 1))
     change ev ps (fun i => v (i + 1) + w (i + 1)) = _ at this
-    rw [this]; grind
+    rw [this]; constructive_ring
 
 theorem ev_zero : ∀ (ps : List Rat), ev ps (fun _ => 0) = 1
   | [] => rfl
@@ -152,7 +153,7 @@ theorem ev_ne : ∀ (ps : List Rat), (∀ p ∈ ps, p ≠ 0) → ∀ v, ev ps v 
 /-- The reversed arrow names the reciprocal. -/
 theorem ev_neg (ps : List Rat) (h : ∀ p ∈ ps, p ≠ 0) (v : Nat → Int) : ev ps (vneg v) * ev ps v = 1 := by
   rw [← ev_add ps h]
-  have : vadd (vneg v) v = fun _ => 0 := by funext i; simp [vadd, vneg]; omega
+  have : vadd (vneg v) v = fun _ => 0 := by funext i; simp [vadd, vneg]; constructive_linarith
   rw [this, ev_zero]
 
 /-- n times an arrow names the n-th power. -/
@@ -172,16 +173,16 @@ theorem ev_smul : ∀ (ps : List Rat), (∀ p ∈ ps, p ≠ 0) → ∀ (n : Nat)
 /-- If the slopes 1 + k·a and 1 + k·b have arrows v and w, then a ∘ₖ b has the arrow v + w. -/
 theorem op_adds (ps : List Rat) (h : ∀ p ∈ ps, p ≠ 0) (k a b : Rat) (v w : Nat → Int)
     (ha : 1 + k * a = ev ps v) (hb : 1 + k * b = ev ps w) : 1 + k * opk k a b = ev ps (vadd v w) := by
-  rw [ev_add ps h, ← ha, ← hb]; unfold opk; grind
+  rw [ev_add ps h, ← ha, ← hb]; unfold opk; constructive_ring
 
 /-- The element whose slope has the reversed arrow undoes a. -/
 theorem op_undo (ps : List Rat) (h : ∀ p ∈ ps, p ≠ 0) (k a : Rat) (hk : k ≠ 0) (v : Nat → Int)
     (ha : 1 + k * a = ev ps v) : opk k a ((ev ps (vneg v) - 1) / k) = 0 := by
   have hb : 1 + k * ((ev ps (vneg v) - 1) / k) = ev ps (vneg v) := by grind
   have e := op_adds ps h k a _ v (vneg v) ha hb
-  have : vadd v (vneg v) = fun _ => 0 := by funext i; simp [vadd, vneg]; omega
+  have : vadd v (vneg v) = fun _ => 0 := by funext i; simp [vadd, vneg]; constructive_linarith
   rw [this, ev_zero] at e
-  have : k * opk k a ((ev ps (vneg v) - 1) / k) = 0 := by grind
+  have : k * opk k a ((ev ps (vneg v) - 1) / k) = 0 := by constructive_linarith
   rcases Rat.mul_eq_zero.1 this with h1 | h1
   · exact absurd h1 hk
   · exact h1
@@ -192,11 +193,11 @@ def opn (k a : Rat) : Nat → Rat
   | n + 1 => opk k (opn k a n) a
 
 theorem opn_slope (k a : Rat) : ∀ n : Nat, 1 + k * opn k a n = (1 + k * a) ^ n
-  | 0 => by simp [opn]; grind
+  | 0 => by simp [opn]; constructive_ring
   | n + 1 => by
     have ih := opn_slope k a n
     simp only [opn, opk, Rat.pow_succ]
-    rw [← ih]; grind
+    rw [← ih]; constructive_ring
 
 /-- Composing a with itself n times multiplies its arrow by n. -/
 theorem opn_arrow (ps : List Rat) (h : ∀ p ∈ ps, p ≠ 0) (k a : Rat) (v : Nat → Int)
@@ -226,7 +227,7 @@ theorem shift_keeps_denominator (p q d : Nat) (h1 : d ∣ p) (h2 : d ∣ p + q) 
 /-- If two arrows differ by an even arrow 2u, their fractions differ by the square of u's fraction. -/
 theorem even_square (ps : List Rat) (h : ∀ p ∈ ps, p ≠ 0) (v v' u : Nat → Int)
     (he : ∀ i, v i = v' i + 2 * u i) : ev ps v = ev ps v' * (ev ps u * ev ps u) := by
-  have : v = vadd v' (vadd u u) := by funext i; simp [vadd, he i]; omega
+  have : v = vadd v' (vadd u u) := by funext i; simp [vadd, he i]; constructive_linarith
   rw [this, ev_add ps h, ev_add ps h]
 
 /-- Pulls whose arrows differ by an even arrow pass a turn between them (with 0.4.4.5.1's `transport_pulls`). -/
@@ -266,11 +267,11 @@ theorem boost_is_boostOf (x : Rat × Rat) (hx : x.1 * x.1 - x.2 * x.2 = 1) :
     x.1 + x.2 ≠ 0 ∧ boostOf (x.1 + x.2) = x := by
   obtain ⟨g, h⟩ := x
   simp only at hx
-  have hr : g + h ≠ 0 := by intro h0; have : (g + h) * (g - h) = 1 := by grind
+  have hr : g + h ≠ 0 := by intro h0; have : (g + h) * (g - h) = 1 := by constructive_linarith
                             rw [h0] at this; simp at this
   have hinv : 1 / (g + h) = g - h := by grind
   refine ⟨hr, ?_⟩
-  simp only [boostOf, hinv, Prod.mk.injEq]; constructor <;> grind
+  simp only [boostOf, hinv, Prod.mk.injEq]; constructor <;> constructive_linarith
 
 /-- So the rapidity of a fraction boost is an arrow: composing boosts adds Doppler arrows. -/
 theorem boosts_add (ps : List Rat) (h : ∀ p ∈ ps, p ≠ 0) (v w : Nat → Int) :
@@ -285,14 +286,14 @@ def turnOf (a b : Rat) : Rat × Rat := ((a * a - b * b) / (a * a + b * b), (2 * 
 theorem turnOf_turn (a b : Rat) (h : a * a + b * b ≠ 0) :
     (turnOf a b).1 * (turnOf a b).1 + (turnOf a b).2 * (turnOf a b).2 = 1 := by
   simp only [turnOf]
-  have : (a * a - b * b) * (a * a - b * b) + (2 * a * b) * (2 * a * b) = (a * a + b * b) * (a * a + b * b) := by grind
+  have : (a * a - b * b) * (a * a - b * b) + (2 * a * b) * (2 * a * b) = (a * a + b * b) * (a * a + b * b) := by constructive_ring
   grind
 
 /-- Turns compose by multiplying the Gaussian fractions z. -/
 theorem turnOf_mul (a b c d : Rat) (h1 : a * a + b * b ≠ 0) (h2 : c * c + d * d ≠ 0) :
     tmul (turnOf a b) (turnOf c d) = turnOf (a * c - b * d) (a * d + b * c) := by
   have hn : (a * c - b * d) * (a * c - b * d) + (a * d + b * c) * (a * d + b * c) =
-      (a * a + b * b) * (c * c + d * d) := by grind
+      (a * a + b * b) * (c * c + d * d) := by constructive_ring
   have h3 : (a * a + b * b) * (c * c + d * d) ≠ 0 := by
     intro h0; rcases Rat.mul_eq_zero.1 h0 with h0 | h0
     · exact h1 h0
@@ -306,10 +307,10 @@ theorem turn_is_turnOf (c s : Rat) (h : c * c + s * s = 1) : ∃ a b : Rat, a * 
   · have hs : s = 0 := by
       have : s * s = 0 := by grind
       exact (Rat.mul_eq_zero.1 this).elim id id
-    refine ⟨0, 1, by grind, ?_⟩
+    refine ⟨0, 1, by constructive_linarith, ?_⟩
     simp only [turnOf, hc, hs, Prod.mk.injEq]; constructor <;> grind
-  · have h1 : 1 + c ≠ 0 := by intro h0; exact hc (by grind)
-    have hn : (1 + c) * (1 + c) + s * s = 2 * (1 + c) := by grind
+  · have h1 : 1 + c ≠ 0 := by intro h0; exact hc (by constructive_linarith)
+    have hn : (1 + c) * (1 + c) + s * s = 2 * (1 + c) := by constructive_linarith
     refine ⟨1 + c, s, by rw [hn]; grind, ?_⟩
     simp only [turnOf, Prod.mk.injEq]
     rw [hn]; constructor <;> grind
@@ -321,14 +322,14 @@ theorem turnOf_real (a : Rat) (h : a ≠ 0) : turnOf a 0 = (1, 0) := by
 /-- Scaling z by a real number leaves the turn alone. -/
 theorem turnOf_scale (t a b : Rat) (ht : t ≠ 0) (h : a * a + b * b ≠ 0) : turnOf (t * a) (t * b) = turnOf a b := by
   have htt : t * t ≠ 0 := by intro h0; exact ht ((Rat.mul_eq_zero.1 h0).elim id id)
-  have e1 : t * a * (t * a) + t * b * (t * b) = (t * t) * (a * a + b * b) := by grind
+  have e1 : t * a * (t * a) + t * b * (t * b) = (t * t) * (a * a + b * b) := by constructive_ring
   simp only [turnOf, Prod.mk.injEq]
   rw [e1]; constructor <;> grind
 
 /-- z̄ gives the reverse turn. -/
 theorem turnOf_conj (a b : Rat) (h : a * a + b * b ≠ 0) : tmul (turnOf a b) (turnOf a (-b)) = (1, 0) := by
   rw [turnOf_mul a b a (-b) h (by grind)]
-  have : a * (-b) + b * a = 0 := by grind
+  have : a * (-b) + b * a = 0 := by constructive_ring
   rw [this]; exact turnOf_real _ (by grind)
 
 /-- 1 + i gives the quarter turn: the prime 2 makes the four quarter turns. -/

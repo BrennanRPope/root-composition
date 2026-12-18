@@ -43,6 +43,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung
 import FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity
 import FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder
 import FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace FractionCore
 
@@ -57,12 +58,12 @@ theorem turn_closed (x y : Rat × Rat) (hx : x.1 * x.1 + x.2 * x.2 = 1) (hy : y.
     (tmul x y).1 * (tmul x y).1 + (tmul x y).2 * (tmul x y).2 = 1 := by
   simp only [tmul]
   have : (x.1 * y.1 - x.2 * y.2) * (x.1 * y.1 - x.2 * y.2) + (x.1 * y.2 + x.2 * y.1) * (x.1 * y.2 + x.2 * y.1)
-      = (x.1 * x.1 + x.2 * x.2) * (y.1 * y.1 + y.2 * y.2) := by grind
+      = (x.1 * x.1 + x.2 * x.2) * (y.1 * y.1 + y.2 * y.2) := by constructive_ring
   rw [this, hx, hy, Rat.mul_one]
 /-- Every fraction t gives a turn with fraction parts (the half-angle substitution). -/
 theorem turn_param (t : Rat) :
     ((1 - t * t) / (1 + t * t)) * ((1 - t * t) / (1 + t * t)) + (2 * t / (1 + t * t)) * (2 * t / (1 + t * t)) = 1 := by
-  have h : 1 + t * t ≠ 0 := by have := Moves.Missing.sq_nonneg t; grind
+  have h : 1 + t * t ≠ 0 := by have := Moves.Missing.sq_nonneg t; constructive_linarith
   grind
 
 /-! ## B. Boosts with fraction parts -/
@@ -74,14 +75,14 @@ theorem boost_closed (x y : Rat × Rat) (hx : x.1 * x.1 - x.2 * x.2 = 1) (hy : y
     (bmul x y).1 * (bmul x y).1 - (bmul x y).2 * (bmul x y).2 = 1 := by
   simp only [bmul]
   have : (x.1 * y.1 + x.2 * y.2) * (x.1 * y.1 + x.2 * y.2) - (x.1 * y.2 + x.2 * y.1) * (x.1 * y.2 + x.2 * y.1)
-      = (x.1 * x.1 - x.2 * x.2) * (y.1 * y.1 - y.2 * y.2) := by grind
+      = (x.1 * x.1 - x.2 * x.2) * (y.1 * y.1 - y.2 * y.2) := by constructive_ring
   rw [this, hx, hy, Rat.mul_one]
 
 /-- A boost keeps t² − x² for every event (t, x) with fraction coordinates. -/
 theorem boost_keeps_interval (g h t x : Rat) (hb : g * g - h * h = 1) :
     (g * t + h * x) * (g * t + h * x) - (h * t + g * x) * (h * t + g * x) = t * t - x * x := by
   have : (g * t + h * x) * (g * t + h * x) - (h * t + g * x) * (h * t + g * x) = (g * g - h * h) * (t * t - x * x) := by
-    grind
+    constructive_ring
   rw [this, hb, Rat.one_mul]
 
 /-- Every fraction half-speed t (t² ≠ 1) gives a boost with fraction parts. -/
@@ -93,7 +94,7 @@ theorem boost_param (t : Rat) (h : t * t ≠ 1) :
 theorem boost_speed (t : Rat) (h : t * t ≠ 1) :
     (2 * t / (1 - t * t)) / ((1 + t * t) / (1 - t * t)) = 2 * t / (1 + t * t) := by
   have h1 : 1 - t * t ≠ 0 := by grind
-  have h2 : 1 + t * t ≠ 0 := by have := Moves.Missing.sq_nonneg t; grind
+  have h2 : 1 + t * t ≠ 0 := by have := Moves.Missing.sq_nonneg t; constructive_linarith
   grind
 
 /-- Half-speeds compose by velocity addition, u = (s + t)/(1 + s·t), the operation at its wall. -/
@@ -124,50 +125,50 @@ theorem div_le_of (a c D : Rat) (hD : 0 < D) (h : a ≤ c * D) : a / D ≤ c := 
   rcases @Rat.le_total (a / D) c with h1 | h1
   · exact h1
   · rcases Rat.le_iff_lt_or_eq.mp h1 with h2 | h2
-    · exact absurd ((Rat.lt_div_iff hD).mp h2) (by grind)
-    · grind
+    · exact absurd ((Rat.lt_div_iff hD).mp h2) (by constructive_linarith)
+    · constructive_linarith
 /-- c·D ≤ a gives c ≤ a/D for positive D. -/
 theorem le_div_of (a c D : Rat) (hD : 0 < D) (h : c * D ≤ a) : c ≤ a / D := by
   rcases @Rat.le_total c (a / D) with h1 | h1
   · exact h1
   · rcases Rat.le_iff_lt_or_eq.mp h1 with h2 | h2
-    · exact absurd ((Rat.div_lt_iff hD).mp h2) (by grind)
-    · grind
+    · exact absurd ((Rat.div_lt_iff hD).mp h2) (by constructive_linarith)
+    · constructive_linarith
 /-- Speed grows with half-speed on [0, 1]. -/
 theorem sp_mono (x y : Rat) (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) : sp x ≤ sp y := by
   have hD : 0 < (1 + x * x) * (1 + y * y) := Rat.mul_pos (Moves.Limits.SwapOrder.col_c_pos x) (Moves.Limits.SwapOrder.col_c_pos y)
   have hxy1 : x * y ≤ 1 := by
     have h1 := Rat.mul_le_mul_of_nonneg_left hy hx
     rw [Rat.mul_one] at h1
-    grind
-  have h2 : (0 : Rat) ≤ 2 * (y - x) := by grind
-  have h3 : (0 : Rat) ≤ 1 - x * y := by grind
+    constructive_linarith
+  have h2 : (0 : Rat) ≤ 2 * (y - x) := by constructive_linarith
+  have h3 : (0 : Rat) ≤ 1 - x * y := by constructive_linarith
   have hN : 0 ≤ 2 * (y - x) * (1 - x * y) := Rat.mul_nonneg h2 h3
   have h4 : 0 ≤ 2 * (y - x) * (1 - x * y) / ((1 + x * x) * (1 + y * y)) :=
     le_div_of _ 0 _ hD (by rw [Rat.zero_mul]; exact hN)
-  rw [← sp_diff] at h4; grind
+  rw [← sp_diff] at h4; constructive_linarith
 /-- Speed grows at most twice as fast as half-speed on [0, 1]. -/
 theorem sp_lip (x y : Rat) (hx : 0 ≤ x) (hxy : x ≤ y) (_hy : y ≤ 1) : sp y - sp x ≤ 2 * (y - x) := by
   have hD : 0 < (1 + x * x) * (1 + y * y) := Rat.mul_pos (Moves.Limits.SwapOrder.col_c_pos x) (Moves.Limits.SwapOrder.col_c_pos y)
-  have hxy0 : 0 ≤ x * y := Rat.mul_nonneg hx (by grind)
+  have hxy0 : 0 ≤ x * y := Rat.mul_nonneg hx (by constructive_linarith)
   have hD1 : 1 ≤ (1 + x * x) * (1 + y * y) := by
-    have := Moves.Missing.sq_nonneg x; have := Moves.Missing.sq_nonneg y; have := Rat.mul_nonneg (Moves.Missing.sq_nonneg x) (Moves.Missing.sq_nonneg y); grind
-  have h2 : 0 ≤ 2 * (y - x) := by grind
+    have := Moves.Missing.sq_nonneg x; have := Moves.Missing.sq_nonneg y; have := Rat.mul_nonneg (Moves.Missing.sq_nonneg x) (Moves.Missing.sq_nonneg y); constructive_linarith
+  have h2 : 0 ≤ 2 * (y - x) := by constructive_linarith
   have key : 2 * (y - x) * (1 - x * y) ≤ 2 * (y - x) * ((1 + x * x) * (1 + y * y)) := by
-    apply Rat.mul_le_mul_of_nonneg_left _ h2; grind
+    apply Rat.mul_le_mul_of_nonneg_left _ h2; constructive_linarith
   rw [sp_diff]; exact div_le_of _ _ _ hD key
 /-- A discrete intermediate-value step: a list that starts at or below v and ends above it crosses v somewhere. -/
 theorem ivt (g : Nat → Rat) (v : Rat) : ∀ m : Nat, g 0 ≤ v → v < g m → ∃ k, k < m ∧ g k ≤ v ∧ v < g (k + 1) := by
   intro m
   induction m with
-  | zero => intro h0 h1; exact absurd h1 (by grind)
+  | zero => intro h0 h1; exact absurd h1 (by constructive_linarith)
   | succ m ih =>
     intro h0 h1
     rcases @Rat.le_total (g m) v with h | h
-    · exact ⟨m, by omega, h, h1⟩
+    · exact ⟨m, by constructive_linarith, h, h1⟩
     · rcases Rat.le_iff_lt_or_eq.mp h with h2 | h2
-      · obtain ⟨k, hk, hk1, hk2⟩ := ih h0 h2; exact ⟨k, by omega, hk1, hk2⟩
-      · exact ⟨m, by omega, by grind, h1⟩
+      · obtain ⟨k, hk, hk1, hk2⟩ := ih h0 h2; exact ⟨k, by constructive_linarith, hk1, hk2⟩
+      · exact ⟨m, by constructive_linarith, by constructive_linarith, h1⟩
 /-- **The limit.** For every speed v in [0, 1) and every N there is an exact fraction boost (half-speed t,
     0 ≤ t < 1) whose speed is within 2/N below v. Negative speeds follow by the mirror sp(−t) = −sp t. The same
     statement reads for turns: sp t is the sine of the turn with half-angle tangent t. -/
@@ -177,27 +178,27 @@ theorem boosts_dense (v : Rat) (hv0 : 0 ≤ v) (hv1 : v < 1) (N : Nat) (hN : 0 <
   let g : Nat → Rat := fun k => sp ((k : Rat) / N)
   have g0 : g 0 = 0 := by simp only [g, sp]; grind
   have gN : g N = 1 := by simp only [g, sp]; grind
-  obtain ⟨k, hk, hk1, hk2⟩ := ivt g v N (by grind) (by grind)
+  obtain ⟨k, hk, hk1, hk2⟩ := ivt g v N (by constructive_linarith) (by constructive_linarith)
   have hkq : (k : Rat) + 1 ≤ N := by exact_mod_cast hk
   have hk0 : (0 : Rat) ≤ k := by exact_mod_cast Nat.zero_le k
   have t0 : 0 ≤ (k : Rat) / N := le_div_of _ _ _ hNq (by rw [Rat.zero_mul]; exact hk0)
   have t1 : ((k : Rat) + 1) / N ≤ 1 := div_le_of _ _ _ hNq (by rw [Rat.one_mul]; exact hkq)
   have tt : (k : Rat) / N ≤ ((k : Rat) + 1) / N := by
-    have e : ((k : Rat) + 1) / N = (k : Rat) / N + 1 / N := by grind
+    have e : ((k : Rat) + 1) / N = (k : Rat) / N + 1 / N := by constructive_linarith
     have : (0 : Rat) ≤ 1 / N := le_div_of _ _ _ hNq (by rw [Rat.zero_mul]; decide)
-    grind
+    constructive_linarith
   have tlt : (k : Rat) / N < 1 := by
-    have e : ((k : Rat) + 1) / N = (k : Rat) / N + 1 / N := by grind
+    have e : ((k : Rat) + 1) / N = (k : Rat) / N + 1 / N := by constructive_linarith
     have : (0 : Rat) < 1 / N := (Rat.lt_div_iff hNq).mpr (by rw [Rat.zero_mul]; decide)
-    grind
+    constructive_linarith
   refine ⟨(k : Rat) / N, t0, tlt, hk1, ?_⟩
   have hl := sp_lip ((k : Rat) / N) (((k : Rat) + 1) / N) t0 tt t1
-  have e : ((k : Rat) + 1) / N - (k : Rat) / N = 1 / N := by grind
+  have e : ((k : Rat) + 1) / N - (k : Rat) / N = 1 / N := by constructive_linarith
   have hk2' : v < sp (((k : Rat) + 1) / N) := by
     have : g (k + 1) = sp (((k : Rat) + 1) / N) := by simp only [g]; push_cast; rfl
     rw [← this]; exact hk2
-  have e2 : 2 * (1 / (N : Rat)) = 2 / N := by grind
-  grind
+  have e2 : 2 * (1 / (N : Rat)) = 2 / N := by constructive_linarith
+  constructive_linarith
 
 /-! ## D. Only limits: smooth values no fraction reaches -/
 
@@ -208,7 +209,7 @@ theorem dvd3_of_sq (x : Int) (h : 3 ∣ x * x) : 3 ∣ x := by
   generalize x / 3 = a at hx
   generalize x % 3 = r at hx hr
   subst hx
-  have e : (3 * a + r) * (3 * a + r) = 3 * (3 * a * a + 2 * a * r) + r * r := by grind
+  have e : (3 * a + r) * (3 * a + r) = 3 * (3 * a * a + 2 * a * r) + r * r := by constructive_ring
   rw [e] at h
   generalize 3 * a * a + 2 * a * r = m at h
   rcases hr with rfl | rfl | rfl <;> omega
@@ -219,7 +220,7 @@ theorem dvd2_of_sq (x : Int) (h : 2 ∣ x * x) : 2 ∣ x := by
   generalize x / 2 = a at hx
   generalize x % 2 = r at hx hr
   subst hx
-  have e : (2 * a + r) * (2 * a + r) = 2 * (2 * a * a + 2 * a * r) + r * r := by grind
+  have e : (2 * a + r) * (2 * a + r) = 2 * (2 * a * a + 2 * a * r) + r * r := by constructive_ring
   rw [e] at h
   generalize 2 * a * a + 2 * a * r = m at h
   rcases hr with rfl | rfl <;> omega
@@ -275,17 +276,17 @@ theorem no_rat_root2 (x : Rat) : x * x ≠ 2 := by
 /-- No exact fraction boost moves at half light speed: speed h/g = 1/2 means g = 2h, and then 3h² = 1. -/
 theorem half_speed_not_exact : ¬ ∃ g h : Rat, g * g - h * h = 1 ∧ g = 2 * h := by
   rintro ⟨g, h, hb, rfl⟩
-  exact no_rat_root3 (3 * h) (by grind)
+  exact no_rat_root3 (3 * h) (by constructive_linarith)
 
 /-- No turn with fraction parts is an eighth of a full turn (cosine equal to sine). -/
 theorem eighth_turn_not_exact : ¬ ∃ c : Rat, c * c + c * c = 1 := by
   rintro ⟨c, hc⟩
-  exact no_rat_root2 (2 * c) (by grind)
+  exact no_rat_root2 (2 * c) (by constructive_linarith)
 
 /-- Tsirelson's value 2√2 is no fraction: no fraction squares to 8. -/
 theorem tsirelson_not_exact : ¬ ∃ s : Rat, s * s = 8 := by
   rintro ⟨s, hs⟩
-  exact no_rat_root2 (s / 2) (by grind)
+  exact no_rat_root2 (s / 2) (by constructive_linarith)
 
 /-! ## E. The exponential as a limit: e trapped between fractions the operation builds -/
 
@@ -299,17 +300,17 @@ theorem bernoulli (x : Rat) (hx : -1 ≤ x) : ∀ n : Nat, 1 + (n : Rat) * x ≤
             rw [this, Rat.add_zero]; exact Rat.le_refl
   | n + 1 => by
     have ih := bernoulli x hx n
-    have h1 : 0 ≤ 1 + x := by grind
+    have h1 : 0 ≤ 1 + x := by constructive_linarith
     have h2 := Rat.mul_le_mul_of_nonneg_right ih h1
     have h3 : 0 ≤ (n : Rat) * (x * x) := Rat.mul_nonneg (by exact_mod_cast Nat.zero_le n) (by
       rcases @Rat.le_total 0 x with h | h
       · exact Rat.mul_nonneg h h
-      · have : x * x = (-x) * (-x) := by grind
-        rw [this]; exact Rat.mul_nonneg (by grind) (by grind))
+      · have : x * x = (-x) * (-x) := by constructive_ring
+        rw [this]; exact Rat.mul_nonneg (by constructive_linarith) (by constructive_linarith))
     rw [Rat.pow_succ]
     push_cast
-    have : (1 + (n : Rat) * x) * (1 + x) = 1 + ((n : Rat) + 1) * x + (n : Rat) * (x * x) := by grind
-    grind
+    have : (1 + (n : Rat) * x) * (1 + x) = 1 + ((n : Rat) + 1) * x + (n : Rat) * (x * x) := by constructive_ring
+    constructive_linarith
 
 /-- n steps of the operation at dial 1/n from 0, each step 1: weight (1 + 1/n)^n. -/
 def low (n : Nat) : Rat := (1 + 1 / (n : Rat)) ^ n
@@ -324,7 +325,7 @@ theorem npos (n : Nat) (hn : 1 ≤ n) : (0 : Rat) < n := by exact_mod_cast hn
 theorem step_ge (n : Nat) (hn : 1 ≤ n) : 1 ≤ 1 + 1 / (n : Rat) ∧ 0 < 1 + 1 / (n : Rat) := by
   have h := CircleOp.OsgoodInverse.one_div_pos _ (npos n hn)
   generalize 1 / (n : Rat) = y at h ⊢
-  constructor <;> grind
+  constructor <;> constructive_linarith
 
 theorem low_le_up (n : Nat) (hn : 1 ≤ n) : low n ≤ up n := by
   have hs := step_ge n hn
@@ -335,7 +336,7 @@ theorem low_le_up (n : Nat) (hn : 1 ≤ n) : low n ≤ up n := by
 
 theorem e_gap (n : Nat) (hn : 1 ≤ n) : up n - low n = low n / n := by
   have := npos n hn
-  unfold low up; rw [Rat.pow_succ]; grind
+  unfold low up; rw [Rat.pow_succ]; constructive_linarith
 
 
 theorem cancel_pos (a b c : Rat) (hc : 0 < c) (h : a * c ≤ b * c) : a ≤ b := Rat.le_of_mul_le_mul_right h hc
@@ -347,7 +348,7 @@ theorem recip (a : Rat) (h : 0 < a) : (1 / a) * a = 1 := by
 theorem low_step (n : Nat) (hn : 1 ≤ n) : low n ≤ low (n + 1) := by
   have hN := npos n hn
   generalize hNdef : (n : Rat) = N at hN
-  have hN1 : (0 : Rat) < N + 1 := by grind
+  have hN1 : (0 : Rat) < N + 1 := by constructive_linarith
   have hcast : ((n + 1 : Nat) : Rat) = N + 1 := by push_cast; rw [hNdef]
   unfold low; rw [hcast, hNdef, Rat.pow_succ]
   have hq := recip N hN; have hr := recip (N + 1) hN1
@@ -360,27 +361,27 @@ theorem low_step (n : Nat) (hn : 1 ≤ n) : low n ≤ low (n + 1) := by
   have hP : (1 + q) ^ n * (N * r) ^ n = 1 := by rw [← Moves.ProofGolf.Young.mul_pow, hvw, Moves.Limits.GammaTFormToInfinity.one_pow_rat]
   have hrr : r * r ≤ 1 := by
     have h1 : r ≤ 1 := by
-      have := Rat.mul_le_mul_of_nonneg_left (show (1:Rat) ≤ N + 1 by grind) (Rat.le_of_lt hr0); grind
-    have := Rat.mul_le_mul_of_nonneg_left h1 (Rat.le_of_lt hr0); grind
-  have hx : -1 ≤ -(r * r) := by grind
+      have := Rat.mul_le_mul_of_nonneg_left (show (1:Rat) ≤ N + 1 by constructive_linarith) (Rat.le_of_lt hr0); constructive_linarith
+    have := Rat.mul_le_mul_of_nonneg_left h1 (Rat.le_of_lt hr0); constructive_linarith
+  have hx : -1 ≤ -(r * r) := by constructive_linarith
   have huw : (1 + r) * (N * r) = 1 + -(r * r) := by grind
   have hb := bernoulli _ hx n
   rw [← huw, Moves.ProofGolf.Young.mul_pow, hNdef] at hb
-  have hb2 := Rat.mul_le_mul_of_nonneg_right hb (show 0 ≤ 1 + r by grind)
+  have hb2 := Rat.mul_le_mul_of_nonneg_right hb (show 0 ≤ 1 + r by constructive_linarith)
   have hpoly : 1 ≤ (1 + N * -(r * r)) * (1 + r) := by
     have he : (1 + N * -(r * r)) * (1 + r) = 1 + r * r * r := by grind
-    rw [he]; have := Rat.mul_pos (Rat.mul_pos hr0 hr0) hr0; grind
+    rw [he]; have := Rat.mul_pos (Rat.mul_pos hr0 hr0) hr0; constructive_linarith
   apply cancel_pos _ _ ((N * r) ^ n) (Rat.pow_pos hw)
   rw [hP]
-  have : (1 + r) ^ n * (1 + r) * (N * r) ^ n = (1 + r) ^ n * (N * r) ^ n * (1 + r) := by grind
+  have : (1 + r) ^ n * (1 + r) * (N * r) ^ n = (1 + r) ^ n * (N * r) ^ n * (1 + r) := by constructive_ring
   rw [this]
   exact Rat.le_trans hpoly hb2
 
 theorem up_step (n : Nat) (hn : 1 ≤ n) : up (n + 1) ≤ up n := by
   have hN := npos n hn
   generalize hNdef : (n : Rat) = N at hN
-  have hN1 : (0 : Rat) < N + 1 := by grind
-  have hN2 : (0 : Rat) < N + 2 := by grind
+  have hN1 : (0 : Rat) < N + 1 := by constructive_linarith
+  have hN2 : (0 : Rat) < N + 2 := by constructive_linarith
   have hcast : ((n + 1 : Nat) : Rat) = N + 1 := by push_cast; rw [hNdef]
   unfold up; rw [hcast, hNdef]
   have hq := recip N hN; have hr := recip (N + 1) hN1; have hs := recip (N + 2) hN2
@@ -391,14 +392,14 @@ theorem up_step (n : Nat) (hn : 1 ≤ n) : up (n + 1) ≤ up n := by
   have hw : 0 < (N + 1) * t := Rat.mul_pos hN1 hs0
   have hQ : (1 + r) ^ (n + 1 + 1) * ((N + 1) * t) ^ (n + 1 + 1) = 1 := by
     rw [← Moves.ProofGolf.Young.mul_pow, show (1 + r) * ((N + 1) * t) = 1 by grind, Moves.Limits.GammaTFormToInfinity.one_pow_rat]
-  have hx : -1 ≤ q * t := by have := Rat.mul_pos hq0 hs0; grind
+  have hx : -1 ≤ q * t := by have := Rat.mul_pos hq0 hs0; constructive_linarith
   have hb := bernoulli _ hx (n + 1)
   rw [hcast] at hb
   have hvw : (1 + q) * ((N + 1) * t) = 1 + q * t := by grind
   have hb2 := Rat.mul_le_mul_of_nonneg_right hb (Rat.le_of_lt hw)
   have hpoly : 1 ≤ (1 + (N + 1) * (q * t)) * ((N + 1) * t) := by
     have he : (1 + (N + 1) * (q * t)) * ((N + 1) * t) = 1 + q * t * t := by grind
-    rw [he]; have := Rat.mul_pos (Rat.mul_pos hq0 hs0) hs0; grind
+    rw [he]; have := Rat.mul_pos (Rat.mul_pos hq0 hs0) hs0; constructive_linarith
   apply cancel_pos _ _ (((N + 1) * t) ^ (n + 1 + 1)) (Rat.pow_pos hw)
   rw [hQ]
   have key : ∀ w : Rat, (1 + q) * w = 1 + q * t → (1 + q) ^ (n + 1) * w ^ (n + 1 + 1) = (1 + q * t) ^ (n + 1) * w := by
@@ -409,28 +410,28 @@ theorem up_step (n : Nat) (hn : 1 ≤ n) : up (n + 1) ≤ up n := by
 
 theorem low_mono (n : Nat) (hn : 1 ≤ n) : ∀ k : Nat, low n ≤ low (n + k)
   | 0 => Rat.le_refl
-  | k + 1 => Rat.le_trans (low_mono n hn k) (low_step (n + k) (by omega))
+  | k + 1 => Rat.le_trans (low_mono n hn k) (low_step (n + k) (by constructive_linarith))
 
 theorem up_mono (n : Nat) (hn : 1 ≤ n) : ∀ k : Nat, up (n + k) ≤ up n
   | 0 => Rat.le_refl
-  | k + 1 => Rat.le_trans (up_step (n + k) (by omega)) (up_mono n hn k)
+  | k + 1 => Rat.le_trans (up_step (n + k) (by constructive_linarith)) (up_mono n hn k)
 
 theorem up_one : up 1 = 4 := by
   unfold up; rw [Rat.pow_succ, Rat.pow_succ, Rat.pow_zero]
   have : ((1 : Nat) : Rat) = 1 := by simp
-  rw [this]; grind
+  rw [this]; constructive_linarith
 
 /-- **e as a limit of fractions.** The weights low n = (1 + 1/n)^n of n steps of the operation at dial 1/n rise,
     their partners up n = (1 + 1/n)^(n+1) fall, each low sits below each up, and the gap at n is at most 4/n. So
     the intervals [low n, up n] shrink onto one point, e, which no fraction need equal. -/
 theorem e_trapped (n k : Nat) (hn : 1 ≤ n) :
     low n ≤ low (n + k) ∧ low (n + k) ≤ up (n + k) ∧ up (n + k) ≤ up n ∧ up n - low n ≤ 4 / n := by
-  refine ⟨low_mono n hn k, low_le_up (n + k) (by omega), up_mono n hn k, ?_⟩
+  refine ⟨low_mono n hn k, low_le_up (n + k) (by constructive_linarith), up_mono n hn k, ?_⟩
   have hN := npos n hn
   rw [e_gap n hn]
   have hu : up n ≤ 4 := by
     have := up_mono 1 (by decide) (n - 1)
-    rw [show 1 + (n - 1) = n by omega, up_one] at this; exact this
+    rw [show 1 + (n - 1) = n by constructive_linarith, up_one] at this; exact this
   apply div_le_of _ _ _ hN
   have : 4 / (n : Rat) * n = 4 := by have : (n : Rat) ≠ 0 := by intro h0; rw [h0] at hN; exact absurd hN (by decide)
                                      grind
@@ -448,7 +449,7 @@ def steps (k : Rat) : Nat → Rat
 theorem steps_weight (k : Rat) : ∀ j : Nat, 1 + k * steps k j = (1 + k) ^ j
   | 0 => by simp [steps, Rat.pow_zero]; exact Rat.add_zero 1
   | j + 1 => by
-    rw [Rat.pow_succ, ← steps_weight k j]; simp only [steps, opk]; grind
+    rw [Rat.pow_succ, ← steps_weight k j]; simp only [steps, opk]; constructive_ring
 
 /-- low n is the weight of n unit steps of the operation at dial 1/n. -/
 theorem low_is_steps (n : Nat) : low n = 1 + (1 / (n : Rat)) * steps (1 / n) n := by
@@ -473,20 +474,20 @@ theorem fourier_exact (φ : Rat → Rat) (hφ : ∀ x y, φ (x * y) = φ x * φ 
 theorem quarter_turn_period :
     tmul (0, 1) (0, 1) = (-1, 0) ∧ tmul (tmul (0, 1) (0, 1)) (tmul (0, 1) (0, 1)) = (1, 0) := by
   simp [tmul]
-  constructor <;> constructor <;> grind
+  constructor <;> constructor <;> constructive_ring
 
 /-- A third of a turn (cosine −1/2) is never a fraction turn: it would need √3. -/
 theorem third_turn_not_exact : ¬ ∃ c s : Rat, c * c + s * s = 1 ∧ 2 * c = -1 := by
   intro ⟨c, s, h1, h2⟩
   apply no_rat_root3 (2 * s)
-  have hc : c = -1 / 2 := by grind
-  subst hc; grind
+  have hc : c = -1 / 2 := by constructive_linarith
+  subst hc; constructive_linarith
 
 /-- A sixth of a turn (cosine 1/2) is never a fraction turn either. -/
 theorem sixth_turn_not_exact : ¬ ∃ c s : Rat, c * c + s * s = 1 ∧ 2 * c = 1 := by
   intro ⟨c, s, h1, h2⟩
   apply no_rat_root3 (2 * s)
-  have hc : c = 1 / 2 := by grind
-  subst hc; grind
+  have hc : c = 1 / 2 := by constructive_linarith
+  subst hc; constructive_linarith
 
 end FractionCore

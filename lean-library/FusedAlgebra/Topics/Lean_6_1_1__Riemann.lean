@@ -19,6 +19,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_0_1_7__JetFields
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp.Riemann
 open CircleOp
@@ -39,7 +40,7 @@ def cubeFold (k : R) : List R → R
 theorem cubeFold_lift (k : R) (l : List R) :
     1 + k * cubeFold k l = prodL (l.map (fun x => 1 + k * x)) := by
   induction l with
-  | nil => simp only [cubeFold, List.map, prodL]; grind
+  | nil => simp only [cubeFold, List.map, prodL]; constructive_ring
   | cons a l ih => simp only [cubeFold, List.map, prodL]; rw [← ih, circK_lift]
 
 /-- At k = 1 the fold is the plain circle operation. -/
@@ -52,8 +53,8 @@ theorem cubeFold_one (l : List R) : cubeFold 1 l = foldCirc l := by
 theorem prodL_map_mul {α : Type} (f g : α → R) (l : List α) :
     prodL (l.map f) * prodL (l.map g) = prodL (l.map (fun x => f x * g x)) := by
   induction l with
-  | nil => simp only [List.map, prodL]; grind
-  | cons a l ih => simp only [List.map, prodL]; rw [← ih]; grind
+  | nil => simp only [List.map, prodL]; constructive_ring
+  | cons a l ih => simp only [List.map, prodL]; rw [← ih]; constructive_ring
 
 end Semiring
 
@@ -72,19 +73,19 @@ theorem boson_times_fermion (l : List R) :
   congr 1
   funext x
   simp only [Function.comp]
-  grind
+  constructive_ring
 
 /-- Kernel side of the Lee–Yang step identity, with y = xᵖ and c = (a+1)p:
     c·y·(1 − y)^a + c·(1 − y)^(a+1) = c·(1 − y)^a.
     (−x·d/dx of (1 − xᵖ)^(a+1) is the first term; this is the whole identity.) -/
 theorem step_identity_kernel (c y : R) (a : Nat) :
     c * y * (1 - y) ^ a + c * (1 - y) ^ (a + 1) = c * (1 - y) ^ a := by
-  rw [Lean.Grind.Semiring.pow_succ]; grind
+  rw [Lean.Grind.Semiring.pow_succ]; constructive_ring
 
 /-- One heat step: multiplying a kernel by 1 + b²u² acts on its transform as
     1 − b²D² = (1 − bD)(1 + bD), a product of two Laguerre steps. Algebraic core. -/
 theorem heat_step_factor (b X : R) : (1 - b * X) * (1 + b * X) = 1 - b * b * (X * X) := by
-  grind
+  constructive_ring
 
 end Ring
 
@@ -120,10 +121,10 @@ theorem elliptic_no_int_root (k d : Int) (_hd : 0 < d) (hk : k * k < 4 * d) (u :
   intro h
   have key : 4 * d * (1 + k * u + d * u * u)
       = (2 * d * u + k) * (2 * d * u + k) + (4 * d - k * k) := by
-    grind
+    constructive_ring
   rw [h, Int.mul_zero] at key
   have hs := CircleOp.JetFields.sq_nonneg_int (2 * d * u + k)
-  omega
+  constructive_linarith
 
 /-- The genus-1 curve y² = x³ + x + 1 at p = 5: a = p + 1 − #E = −3 (#E = 9),
     dial point (k, d) = (3, 5), Δ = 9 − 20 < 0: elliptic.  (Worked example, by decide.) -/

@@ -31,6 +31,7 @@
   the BTZ gyroscope rate. Those are in ../checks.py.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Precession
 
@@ -64,19 +65,19 @@ def circ (k : Rat) (a b : Q) : Q := Q.add (Q.add a b) (Q.smul k (Q.mul a b))
 def lift (k : Rat) (a : Q) : Q := Q.add Q.one (Q.smul k a)
 
 theorem Q.mul_assoc (a b c : Q) : Q.mul (Q.mul a b) c = Q.mul a (Q.mul b c) := by
-  ext <;> simp [Q.mul] <;> grind
+  ext <;> simp [Q.mul] <;> constructive_ring
 
 /-- The lift survives non-commutativity. -/
 theorem lift_circ (k : Rat) (a b : Q) :
     lift k (circ k a b) = Q.mul (lift k a) (lift k b) := by
-  ext <;> simp [lift, circ, Q.add, Q.smul, Q.mul, Q.one] <;> grind
+  ext <;> simp [lift, circ, Q.add, Q.smul, Q.mul, Q.one] <;> constructive_ring
 
 theorem circ_assoc (k : Rat) (a b c : Q) :
     circ k (circ k a b) c = circ k a (circ k b c) := by
-  ext <;> simp [circ, Q.add, Q.smul, Q.mul] <;> grind
+  ext <;> simp [circ, Q.add, Q.smul, Q.mul] <;> constructive_ring
 
 theorem circ_zero (k : Rat) (a : Q) : circ k a ⟨0, 0, 0, 0⟩ = a := by
-  ext <;> simp [circ, Q.add, Q.smul, Q.mul] <;> grind
+  ext <;> simp [circ, Q.add, Q.smul, Q.mul] <;> constructive_ring
 
 /-! ## 1. Swap = turn -/
 
@@ -89,7 +90,7 @@ theorem swap_is_turn (k : Rat) (a b : Q) :
 /-- The swap's size is k times the commutator. -/
 theorem swap_diff (k : Rat) (a b : Q) :
     Q.sub (circ k a b) (circ k b a) = Q.smul k (Q.sub (Q.mul a b) (Q.mul b a)) := by
-  ext <;> simp [circ, Q.add, Q.sub, Q.smul, Q.mul] <;> grind
+  ext <;> simp [circ, Q.add, Q.sub, Q.smul, Q.mul] <;> constructive_ring
 
 /-! ## 2. The 90 degrees: the commutator of two directions is twice their cross product -/
 
@@ -102,34 +103,34 @@ def pure (a b c : Rat) : Q := ⟨0, a, b, c⟩
 theorem pure_commutator (a b c d e f : Rat) :
     Q.sub (Q.mul (pure a b c) (pure d e f)) (Q.mul (pure d e f) (pure a b c))
       = Q.smul 2 (cross3 (pure a b c) (pure d e f)) := by
-  ext <;> simp [Q.sub, Q.mul, Q.smul, cross3, pure] <;> grind
+  ext <;> simp [Q.sub, Q.mul, Q.smul, cross3, pure] <;> constructive_ring
 
 theorem swap_pure (k a b c d e f : Rat) :
     Q.sub (circ k (pure a b c) (pure d e f)) (circ k (pure d e f) (pure a b c))
       = Q.smul (2 * k) (cross3 (pure a b c) (pure d e f)) := by
-  ext <;> simp [circ, Q.add, Q.sub, Q.smul, Q.mul, cross3, pure] <;> grind
+  ext <;> simp [circ, Q.add, Q.sub, Q.smul, Q.mul, cross3, pure] <;> constructive_ring
 
 theorem cross_perp_left (u v : Q) : dot3 u (cross3 u v) = 0 := by
-  simp [dot3, cross3]; grind
+  simp [dot3, cross3]; constructive_ring
 
 theorem cross_perp_right (u v : Q) : dot3 v (cross3 u v) = 0 := by
-  simp [dot3, cross3]; grind
+  simp [dot3, cross3]; constructive_ring
 
 /-! ## 3. Swapping keeps the size -/
 
 /-- Euler's four-square identity: the quaternion norm multiplies. -/
 theorem nsq_mul (a b : Q) : Q.nsq (Q.mul a b) = Q.nsq a * Q.nsq b := by
-  simp [Q.nsq, Q.mul]; grind
+  simp [Q.nsq, Q.mul]; constructive_ring
 
 theorem swap_keeps_size (k : Rat) (a b : Q) :
     Q.nsq (lift k (circ k a b)) = Q.nsq (lift k (circ k b a)) := by
-  rw [lift_circ, lift_circ, nsq_mul, nsq_mul]; grind
+  rw [lift_circ, lift_circ, nsq_mul, nsq_mul]; constructive_ring
 
 /-! ## 4. One line, no turn -/
 
 theorem collinear_commute (k r s : Rat) (c : Q) :
     circ k (Q.smul r c) (Q.smul s c) = circ k (Q.smul s c) (Q.smul r c) := by
-  ext <;> simp [circ, Q.add, Q.smul, Q.mul] <;> grind
+  ext <;> simp [circ, Q.add, Q.smul, Q.mul] <;> constructive_ring
 
 /-! ## 5. Rodrigues: the corner splits into the plane dial (dot) and the tilt (cross) -/
 
@@ -137,12 +138,12 @@ theorem rodrigues (a b c d e f : Rat) :
     Q.mul (Q.add Q.one (pure a b c)) (Q.add Q.one (pure d e f))
       = Q.add ⟨1 - dot3 (pure a b c) (pure d e f), 0, 0, 0⟩
           (Q.add (Q.add (pure a b c) (pure d e f)) (cross3 (pure a b c) (pure d e f))) := by
-  ext <;> simp [Q.mul, Q.add, Q.one, pure, dot3, cross3] <;> grind
+  ext <;> simp [Q.mul, Q.add, Q.one, pure, dot3, cross3] <;> constructive_ring
 
 /-- Same axis: the cross part vanishes and the tan law (a + b)/(1 − ab) is left. -/
 theorem rodrigues_same_axis (a b : Rat) :
     Q.mul (Q.add Q.one (pure a 0 0)) (Q.add Q.one (pure b 0 0)) = ⟨1 - a * b, a + b, 0, 0⟩ := by
-  ext <;> simp [Q.mul, Q.add, Q.one, pure] <;> grind
+  ext <;> simp [Q.mul, Q.add, Q.one, pure] <;> constructive_ring
 
 /-! ## 6. The gyroscope -/
 
@@ -150,17 +151,17 @@ theorem rodrigues_same_axis (a b : Rat) :
 def torque (m g l : Rat) (a : Q) : Q := cross3 (Q.smul l a) (pure 0 0 (-(m * g)))
 
 theorem torque_perp_axle (m g l : Rat) (a : Q) : dot3 a (torque m g l a) = 0 := by
-  simp [torque, dot3, cross3, Q.smul, pure]; grind
+  simp [torque, dot3, cross3, Q.smul, pure]; constructive_ring
 
 theorem torque_horizontal (m g l : Rat) (a : Q) : (torque m g l a).z = 0 := by
-  simp [torque, cross3, Q.smul, pure]; grind
+  simp [torque, cross3, Q.smul, pure]; constructive_ring
 
 /-- Steady precession of a horizontal axle along x: the turn of the angular momentum
     by the precession, Ωₚ ẑ × L with L = I₃ω₃ x̂ + I₁Ωₚ ẑ, equals the torque exactly
     when Ωₚ·I₃ω₃ = m·g·l. -/
 theorem gyroscope_steady (m g l I1 I3 w3 Wp : Rat) (h : Wp * (I3 * w3) = m * g * l) :
     cross3 (pure 0 0 Wp) (pure (I3 * w3) 0 (I1 * Wp)) = torque m g l (pure 1 0 0) := by
-  ext <;> simp [cross3, torque, pure, Q.smul] <;> grind
+  ext <;> simp [cross3, torque, pure, Q.smul] <;> constructive_linarith
 
 /-! ## 7. Larmor: precession keeps length and tilt -/
 
@@ -186,11 +187,11 @@ theorem drag_coordinate (ρ : Rat) (hρ : ρ + 1 ≠ 0) :
 theorem drag_stack (ρ σ : Rat) (hρ : 0 < ρ) (hσ : 0 < σ) :
     (drag ρ + drag σ) / (1 + drag ρ * drag σ) = drag (ρ * σ) := by
   unfold drag
-  have h1 : ρ + 1 ≠ 0 := by intro h; grind
-  have h2 : σ + 1 ≠ 0 := by intro h; grind
+  have h1 : ρ + 1 ≠ 0 := by intro h; constructive_linarith
+  have h2 : σ + 1 ≠ 0 := by intro h; constructive_linarith
   have h3 : ρ * σ + 1 ≠ 0 := by
     have : 0 < ρ * σ := Rat.mul_pos hρ hσ
-    intro h; grind
+    intro h; constructive_linarith
   have hn : (ρ - 1) / (ρ + 1) + (σ - 1) / (σ + 1) = 2 * (ρ * σ - 1) / ((ρ + 1) * (σ + 1)) := by
     grind
   have hd : 1 + (ρ - 1) / (ρ + 1) * ((σ - 1) / (σ + 1)) = 2 * (ρ * σ + 1) / ((ρ + 1) * (σ + 1)) := by

@@ -23,6 +23,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_1_2__Cube
 import FusedAlgebra.Topics.QAcross.Lean_7_4_4__Knots
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace QCounting
 open CircleOp
@@ -44,23 +45,23 @@ def peval (x : Int) : Poly → Int
 theorem peval_padd (x : Int) : ∀ p q : Poly, peval x (padd p q) = peval x p + peval x q
   | [], q => by
     show peval x q = 0 + peval x q
-    omega
+    constructive_linarith
   | a :: p, [] => by
     show peval x (a :: p) = peval x (a :: p) + 0
-    omega
+    constructive_linarith
   | a :: p, b :: q => by
     show (a + b) + x * peval x (padd p q) = (a + x * peval x p) + (b + x * peval x q)
     rw [peval_padd x p q]
-    grind
+    constructive_ring
 
 theorem peval_pzeros (x : Int) : ∀ (k : Nat) (p : Poly), peval x (pzeros k p) = pw x k * peval x p
   | 0, p => by
     show peval x p = 1 * peval x p
-    omega
+    constructive_linarith
   | k + 1, p => by
     show 0 + x * peval x (pzeros k p) = pw x k * x * peval x p
     rw [peval_pzeros x k p]
-    grind
+    constructive_ring
 
 /-- At q = 1 the Gaussian binomial is the binomial coefficient: the layer of the circle-operation cube.
     (Every n and k, not a finite check.) -/
@@ -74,7 +75,7 @@ theorem gauss_at_one : ∀ n k : Nat, peval 1 (gauss n k) = (CircleOp.Cube.layer
     simp only [gauss]
     rw [peval_padd, peval_pzeros, gauss_at_one n k, gauss_at_one n (k + 1),
       CircleOp.Cube.layer_succ_succ, pw_one]
-    omega
+    constructive_linarith
 
 /-- The four points of the dial on [4, 2]_q = 1 + q + 2q² + q³ + q⁴:
     q = 1 counts 6 = C(4,2); q = 2 counts the 35 planes in a 4-dimensional space over
@@ -125,17 +126,17 @@ variable {R : Type} [Lean.Grind.CommRing R]
     this ring identity, so the relation holds on every irreducible representation. -/
 theorem uq_sl2_commutator (q qi x xi y yi : R) :
     (q * x - qi * xi) * (y - yi) - (x - xi) * (q * y - qi * yi) = (q - qi) * (xi * y - x * yi) := by
-  grind
+  constructive_ring
 
 /-- K E K⁻¹ = q² E: E moves v_k to v_{k−1}, whose weight q^(n−2k+2) is q² times v_k's. -/
-theorem uq_sl2_weight (q x : R) : q * q * x = q * (q * x) := by grind
+theorem uq_sl2_weight (q x : R) : q * q * x = q * (q * x) := by constructive_ring
 
 /-- The classical limit q → 1: [E, F] = H, i.e. (a + 1)·b − a·(b + 1) = b − a. -/
-theorem sl2_classical (a b : Int) : (a + 1) * b - a * (b + 1) = b - a := by grind
+theorem sl2_classical (a b : Int) : (a + 1) * b - a * (b + 1) = b - a := by constructive_ring
 
 /-- The quantum dimension of the 2-dimensional representation is [2] = q + q⁻¹; with q = A²
     it is minus the knot loop value d = −A² − A⁻². -/
-theorem quantum_dim_is_loop (A Ai : R) : A * A + Ai * Ai = -(-(A * A) - Ai * Ai) := by grind
+theorem quantum_dim_is_loop (A Ai : R) : A * A + Ai * Ai = -(-(A * A) - Ai * Ai) := by constructive_ring
 
 /-! ## 4. The Ising ring -/
 
@@ -152,14 +153,14 @@ theorem ising_eigen (u : R) (n : Nat) :
     (ising u n).1 + (ising u n).2 = pw (1 + u) n ∧ (ising u n).1 - (ising u n).2 = pw (1 - u) n := by
   induction n with
   | zero =>
-    exact ⟨by show (1 : R) + 0 = 1; grind, by show (1 : R) - 0 = 1; grind⟩
+    exact ⟨by show (1 : R) + 0 = 1; constructive_ring, by show (1 : R) - 0 = 1; constructive_ring⟩
   | succ n ih =>
     obtain ⟨h1, h2⟩ := ih
     constructor
     · show (ising u n).1 + u * (ising u n).2 + (u * (ising u n).1 + (ising u n).2) = pw (1 + u) n * (1 + u)
-      rw [← h1]; grind
+      rw [← h1]; constructive_ring
     · show (ising u n).1 + u * (ising u n).2 - (u * (ising u n).1 + (ising u n).2) = pw (1 - u) n * (1 - u)
-      rw [← h2]; grind
+      rw [← h2]; constructive_ring
 
 /-- The partition function of n spins on a ring (up to the factor e^(nβJ)) is the trace:
     Z = (1 + u)ⁿ + (1 − u)ⁿ. -/
@@ -174,7 +175,7 @@ theorem ising_circ (u : R) (n : Nat) : 2 * (ising u n).1 = 2 + mpow u n + mpow (
   rw [pw_eq_pow, pw_eq_pow] at h
   have a := mpow_lift u n
   have b := mpow_lift (-u) n
-  have e : (1 : R) + -u = 1 - u := by grind
+  have e : (1 : R) + -u = 1 - u := by constructive_ring
   rw [e] at b
   grind
 

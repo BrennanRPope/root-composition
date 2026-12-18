@@ -15,6 +15,7 @@
   monod_mult); each is marked where it stood. No proof step or statement changed.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Metabolism
 open CircleOp
@@ -28,7 +29,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 
 -- LIBRARY: star_def was an exact twin of ShapeDependencies.circ_needs_add_and_mul and is removed.
 
-theorem circK_comm' (k a b : R) : circK k a b = circK k b a := by unfold circK; grind
+theorem circK_comm' (k a b : R) : circK k a b = circK k b a := by unfold circK; constructive_ring
 
 /-! ## 1. Two-substrate rate laws, written in reduced concentrations u = K/S -/
 
@@ -36,28 +37,28 @@ theorem circK_comm' (k a b : R) : circK k a b = circK k b a := by unfold circK; 
 def bisub (k uA uB : R) : R := 1 + uA + uB + k * uA * uB
 
 theorem bisub_is_circK (k uA uB : R) : bisub k uA uB = 1 + circK k uA uB := by
-  unfold bisub circK; grind
+  unfold bisub circK; constructive_ring
 
 /-- Ping-pong (substituted enzyme): no product term, dial 0. Double-reciprocal lines are
     parallel. -/
-theorem pingpong (uA uB : R) : bisub 0 uA uB = 1 + uA + uB := by unfold bisub; grind
+theorem pingpong (uA uB : R) : bisub 0 uA uB = 1 + uA + uB := by unfold bisub; constructive_ring
 
 /-- Random order with independent sites: dial 1, the rate law factors. -/
 theorem random_independent (uA uB : R) : bisub 1 uA uB = (1 + uA) * (1 + uB) := by
-  unfold bisub; grind
+  unfold bisub; constructive_ring
 
 theorem random_independent' (uA uB : R) : bisub 1 uA uB = 1 + (uA ◯ uB) := by
-  unfold bisub circ; grind
+  unfold bisub circ; constructive_ring
 
 /-- Read as a line in u_A (a double-reciprocal plot at fixed B): intercept 1 + u_B,
     slope 1 + k·u_B. -/
 theorem bisub_line (k uA uB : R) : bisub k uA uB = (1 + uB) + uA * (1 + k * uB) := by
-  unfold bisub; grind
+  unfold bisub; constructive_ring
 
 /-- Changing B moves V/v by (u_B − u_B')·(1 + k·u_A); the factor is the dial lift. -/
 theorem bisub_shift (k uA uB uB' : R) :
     bisub k uA uB - bisub k uA uB' = (uB - uB') * (1 + k * uA) := by
-  unfold bisub; grind
+  unfold bisub; constructive_ring
 
 /-! ## 3. Two-nutrient growth -/
 
@@ -65,20 +66,20 @@ theorem bisub_shift (k uA uB uB' : R) :
 
 /-- Additive resistance: 1/μ = 1/θ₁ + 1/θ₂ − 1 = 1 + u₁ + u₂, dial 0. -/
 theorem monod_additive (u₁ u₂ : R) : (1 + u₁) + (1 + u₂) - 1 = 1 + circK 0 u₁ u₂ := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- The shortfall from full growth, 1 − θ₁θ₂, is the "or" of the two shortfalls. -/
 theorem limitation_or (θ₁ θ₂ : R) : 1 - θ₁ * θ₂ = circK (-1) (1 - θ₁) (1 - θ₂) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 theorem limitation_or_three (θ₁ θ₂ θ₃ : R) :
     1 - θ₁ * θ₂ * θ₃ = circK (-1) (circK (-1) (1 - θ₁) (1 - θ₂)) (1 - θ₃) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- n identical limiting steps: the joint shortfall is a weighted power at dial −1. -/
 theorem limitation_pow (x : R) (n : Nat) : 1 - (1 - x) ^ n = wpow (-1) x n := by
   have h := wpow_lift (-1 : R) x n
-  have e : (1 : R) + -1 * x = 1 - x := by grind
+  have e : (1 : R) + -1 * x = 1 - x := by constructive_ring
   rw [e] at h; grind
 
 end Ring
@@ -94,7 +95,7 @@ theorem ordered_is_dial (Ka Kia Kb A B : K) (hKa : Ka ≠ 0) (hA : A ≠ 0) (hB 
   unfold circK
   have e : Kia * Kb / (A * B) = Kia / Ka * (Ka / A) * (Kb / B) := by
     grind
-  rw [e]; grind
+  rw [e]; constructive_ring
 
 /-- **The lines meet at the wall.** At u_A = −1/k the rate no longer depends on B:
     every double-reciprocal line passes through the point (−1/k, 1 − 1/k). -/
@@ -112,7 +113,7 @@ theorem meeting_point_unique (k uA uB uB' : K) (hne : uB ≠ uB')
   have : (uB - uB') * (1 + k * uA) = 0 := by grind
   have hinv : (uB - uB')⁻¹ * (uB - uB') = 1 := Lean.Grind.Field.inv_mul_cancel hd
   calc 1 + k * uA = (uB - uB')⁻¹ * ((uB - uB') * (1 + k * uA)) := by grind
-    _ = 0 := by rw [this]; grind
+    _ = 0 := by rw [this]; constructive_ring
 
 /-! ## 4. Saturation -/
 

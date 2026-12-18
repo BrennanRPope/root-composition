@@ -21,6 +21,7 @@
   LIBRARY comment).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ChemGas
 open CircleOp
@@ -29,11 +30,11 @@ open scoped CircleOp
 
 /-- The two corrections multiply: (1 + α)(1 − β) = 1 + α ◯ (−β). -/
 theorem two_corrections (α β : Rat) : (1 + α) * (1 - β) = 1 + (α ◯ (-β)) := by
-  rw [circ_lift]; grind
+  rw [circ_lift]; constructive_ring
 
 /-- The corner of the two corrections is −αβ. -/
 theorem corner (α β : Rat) : α ◯ (-β) = α - β - α * β := by
-  rw [circ_def]; grind
+  rw [circ_def]; constructive_ring
 
 /-- van der Waals in its own form gives 1/Z = (1 + a/PV²)(1 − b/V). -/
 theorem vdw_inverse_Z (P V a b RT : Rat) (hV : V ≠ 0) (hP : P ≠ 0)
@@ -53,15 +54,15 @@ theorem mayer_three (f1 f2 f3 : Rat) : (1 + f1) * (1 + f2) * (1 + f3) = 1 + (f1 
 /-- Expanded, the three-pair fold is the seven nonempty products: singles, pairs and the triangle. -/
 theorem mayer_clusters (f1 f2 f3 : Rat) :
     f1 ◯ f2 ◯ f3 = (f1 + f2 + f3) + (f1 * f2 + f1 * f3 + f2 * f3) + f1 * f2 * f3 := by
-  simp only [circ_def]; grind
+  simp only [circ_def]; constructive_ring
 
 -- LIBRARY: mayer_list (Any list of pair functions: 1 + fold = product of (1 + f)) was an exact twin of ThermoFused.fermion_lift and is removed.
 
 /-- Cubic denominators: vdW v², Redlich–Kwong v(v + 1), Peng–Robinson (v + 1)² − 2 (with b = 1). -/
 def cubicD (u w v : Rat) : Rat := v * v + u * v + w
-theorem vdw_denominator (v : Rat) : cubicD 0 0 v = v * v := by unfold cubicD; grind
-theorem rk_denominator (v : Rat) : cubicD 1 0 v = v * (v + 1) := by unfold cubicD; grind
-theorem pr_denominator (v : Rat) : cubicD 2 (-1) v = (v + 1) * (v + 1) - 2 := by unfold cubicD; grind
+theorem vdw_denominator (v : Rat) : cubicD 0 0 v = v * v := by unfold cubicD; constructive_ring
+theorem rk_denominator (v : Rat) : cubicD 1 0 v = v * (v + 1) := by unfold cubicD; constructive_ring
+theorem pr_denominator (v : Rat) : cubicD 2 (-1) v = (v + 1) * (v + 1) - 2 := by unfold cubicD; constructive_ring
 
 /-- Their discriminants u² − 4w are 0, 1 and 8. -/
 theorem cubic_discriminants : (0 : Int) ^ 2 - 4 * 0 = 0 ∧ (1 : Int) ^ 2 - 4 * 0 = 1 ∧ (2 : Int) ^ 2 - 4 * (-1) = 8 := by
@@ -73,6 +74,6 @@ theorem dalton (x1 x2 x3 P : Rat) (h : x1 + x2 + x3 = 1) : x1 * P + x2 * P + x3 
 
 /-- Fugacity coefficients multiply into an equilibrium: here φ₁²/(φ₂ φ₃³) written without division. -/
 theorem fugacity_product (p1 p2 q1 q2 : Rat) : (p1 * q1) * (p2 * q2) = (p1 * p2) * (q1 * q2) := by
-  grind
+  constructive_ring
 
 end ChemGas

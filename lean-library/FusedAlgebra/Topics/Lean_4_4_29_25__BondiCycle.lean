@@ -1,4 +1,5 @@
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 /-
   4.4.29.25 The price of the cell budget, by a second road: Bondi's photon cycle
   ===============================================================================
@@ -46,14 +47,14 @@ theorem cycle_closes_iff (r g : R) : (∀ E, cycle r g E = E) ↔ r * (1 + g) = 
     grind
   · intro h E
     unfold cycle
-    have e : r * E * (1 + g) = E * (r * (1 + g)) := by grind
-    rw [e, h]; grind
+    have e : r * E * (1 + g) = E * (r * (1 + g)) := by constructive_ring
+    rw [e, h]; constructive_ring
 
 /-- **Only one factor closes the loop.** Two light factors that both close the cycle for the same drop are equal. -/
 theorem closing_factor_unique (r r' g : R) (h : r * (1 + g) = 1) (h' : r' * (1 + g) = 1) : r = r' := by
-  have e : r = r * (r' * (1 + g)) := by rw [h']; grind
-  have e' : r * (r' * (1 + g)) = r' * (r * (1 + g)) := by grind
-  rw [e, e', h]; grind
+  have e : r = r * (r' * (1 + g)) := by rw [h']; constructive_ring
+  have e' : r * (r' * (1 + g)) = r' * (r * (1 + g)) := by constructive_ring
+  rw [e, e', h]; constructive_ring
 
 /-- The energy after n laps of the cycle, starting from E. -/
 def laps (r g E : R) : Nat → R
@@ -64,11 +65,11 @@ def laps (r g E : R) : Nat → R
 makes a store that grows or drains with every lap. -/
 theorem laps_eq (r g E : R) (n : Nat) : laps r g E n = (r * (1 + g)) ^ n * E := by
   induction n with
-  | zero => simp only [laps]; rw [Lean.Grind.Semiring.pow_zero]; grind
+  | zero => simp only [laps]; rw [Lean.Grind.Semiring.pow_zero]; constructive_ring
   | succ n ih =>
     simp only [laps]; rw [ih]
     unfold cycle
-    rw [Lean.Grind.Semiring.pow_succ]; grind
+    rw [Lean.Grind.Semiring.pow_succ]; constructive_ring
 
 /-- **Stacked drops compose by the operation.** If light closes the cycle over a lower drop g₁ with factor r₁ and over
 an upper drop g₂ with factor r₂, then light sent straight up through both, with factor r₁·r₂, closes the cycle over
@@ -78,7 +79,7 @@ theorem stacked_cycle_closes (r₁ r₂ g₁ g₂ : R) (h₁ : r₁ * (1 + g₁)
   -- the operation's lift (core result 2.1, `CircleOp.circ_lift`): 1 + (g₁ ∘ g₂) = (1 + g₁)(1 + g₂)
   have hl : 1 + (g₁ + g₂ + g₁ * g₂) = (1 + g₁) * (1 + g₂) := CircleOp.circ_lift g₁ g₂
   rw [hl]
-  have e : r₁ * r₂ * ((1 + g₁) * (1 + g₂)) = (r₁ * (1 + g₁)) * (r₂ * (1 + g₂)) := by grind
-  rw [e, h₁, h₂]; grind
+  have e : r₁ * r₂ * ((1 + g₁) * (1 + g₂)) = (r₁ * (1 + g₁)) * (r₂ * (1 + g₂)) := by constructive_ring
+  rw [e, h₁, h₂]; constructive_ring
 
 end BondiCycle

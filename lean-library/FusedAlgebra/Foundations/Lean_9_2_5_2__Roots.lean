@@ -33,6 +33,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Curves
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Showcase
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.Roots
 
@@ -47,13 +48,13 @@ def smul (a : Rat) (z : Rat × Rat) : Rat × Rat := (a * z.1, a * z.2)
 def dot (u z : Rat × Rat) : Rat := u.1 * z.1 + u.2 * z.2
 
 theorem size2_nonneg (z : Rat × Rat) : 0 ≤ size2 z := by
-  unfold size2; have := sq_nonneg z.1; have := sq_nonneg z.2; grind
+  unfold size2; have := sq_nonneg z.1; have := sq_nonneg z.2; constructive_linarith
 
 theorem size2_eq_zero {z : Rat × Rat} (h : size2 z = 0) : z = (0, 0) := by
   unfold size2 at h
   have h1 := sq_nonneg z.1; have h2 := sq_nonneg z.2
-  have a : z.1 * z.1 = 0 := by grind
-  have b : z.2 * z.2 = 0 := by grind
+  have a : z.1 * z.1 = 0 := by constructive_linarith
+  have b : z.2 * z.2 = 0 := by constructive_linarith
   have a' : z.1 = 0 := by rcases Rat.mul_eq_zero.mp a with h | h <;> exact h
   have b' : z.2 = 0 := by rcases Rat.mul_eq_zero.mp b with h | h <;> exact h
   cases z; simp only at a' b'; rw [a', b']
@@ -80,10 +81,10 @@ def E : List (Rat × Rat) → Rat × Rat → Rat × Rat → Rat × Rat
 theorem deriv_check (l : List (Rat × Rat)) (w h : Rat × Rat) :
     P l (cadd w h) = cadd (cadd (P l w) (cmul h (D l w))) (cmul (cmul h h) (E l w h)) := by
   induction l with
-  | nil => simp only [P, D, E, cadd, cmul]; apply Prod.ext <;> simp only <;> grind
+  | nil => simp only [P, D, E, cadd, cmul]; apply Prod.ext <;> simp only <;> constructive_ring
   | cons r l ih =>
     simp only [P, D, E]; rw [ih]
-    unfold cadd cmul csub; apply Prod.ext <;> simp only <;> grind
+    unfold cadd cmul csub; apply Prod.ext <;> simp only <;> constructive_ring
 
 /-- The weights: N sums sizes, V weights the roots by the same sizes. -/
 def N : List (Rat × Rat) → Rat × Rat → Rat
@@ -99,7 +100,7 @@ def V : List (Rat × Rat) → Rat × Rat → Rat × Rat
 theorem log_deriv (l : List (Rat × Rat)) (w : Rat × Rat) :
     cmul (D l w) (conj (P l w)) = conj (csub (smul (N l w) w) (V l w)) := by
   induction l with
-  | nil => simp only [D, P, N, V, cmul, conj, csub, smul]; apply Prod.ext <;> simp only <;> grind
+  | nil => simp only [D, P, N, V, cmul, conj, csub, smul]; apply Prod.ext <;> simp only <;> constructive_ring
   | cons r l ih =>
     simp only [D, P, N, V]
     unfold cmul conj csub smul cadd size2 at *
@@ -124,11 +125,11 @@ theorem N_nonneg (w : Rat × Rat) : ∀ l, 0 ≤ N l w
 /-- **hull** over all the roots: if every root is in the half-plane u·z ≤ M, so is the weighted sum V. -/
 theorem hull_V (u : Rat × Rat) (M : Rat) (w : Rat × Rat) :
     ∀ l, (∀ r ∈ l, dot u r ≤ M) → dot u (V l w) ≤ M * N l w
-  | [], _ => by simp only [V, N, dot]; grind
+  | [], _ => by simp only [V, N, dot]; constructive_linarith
   | r :: l, hl => by
     have h := yield_bound_by_hull_step (size2_nonneg (P l w)) (size2_nonneg (csub w r))
       (hl r (List.mem_cons_self ..)) (hull_V u M w l (fun q hq => hl q (List.mem_cons_of_mem r hq)))
-    simp only [V, N]; unfold dot cadd smul at *; simp only; grind
+    simp only [V, N]; unfold dot cadd smul at *; simp only; constructive_linarith
 
 /-- A polynomial is zero only at one of its roots.
     Not an RCL move: the move yield root of zero was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `List.prod_eq_zero_iff`. -/
@@ -140,7 +141,7 @@ theorem root_of_P_eq_zero : ∀ (l : List (Rat × Rat)) (w : Rat × Rat), P l w 
     rcases Rat.mul_eq_zero.mp hs with h0 | h0
     · refine ⟨r, List.mem_cons_self .., ?_⟩
       have := size2_eq_zero h0; unfold csub at this; simp only [Prod.mk.injEq] at this
-      apply Prod.ext <;> grind
+      apply Prod.ext <;> constructive_linarith
     · obtain ⟨q, hq, e⟩ := root_of_P_eq_zero l w (size2_eq_zero h0)
       exact ⟨q, List.mem_cons_of_mem r hq, e⟩
 
@@ -158,7 +159,7 @@ theorem gauss_lucas {l : List (Rat × Rat)} {w u : Rat × Rat} {M : Rat} (hl : l
   · -- N > 0: divide by N
     by_cases hc : dot u w ≤ M
     · exact hc
-    · have := yield_product_monotone_in_one_input .strict .second (show M < dot u w by grind) hN; grind
+    · have := yield_product_monotone_in_one_input .strict .second (show M < dot u w by constructive_linarith) hN; grind
   · -- N = 0: w is itself a root, so it is in the half-plane
     match l, hl with
     | r :: l', _ =>
@@ -173,13 +174,13 @@ theorem gauss_lucas {l : List (Rat × Rat)} {w u : Rat × Rat} {M : Rat} (hl : l
 /-- Two order facts about squares. -/
 theorem sq_lt {x y : Rat} (hx : 0 ≤ x) (h : x < y) : x * x < y * y := by
   have h1 := yield_product_monotone_in_one_input .weak .second (yield_weak_bound_from_strict_bound h) hx
-  have h2 := yield_product_monotone_in_one_input .strict .first h (by grind : (0 : Rat) < y)
+  have h2 := yield_product_monotone_in_one_input .strict .first h (by constructive_linarith : (0 : Rat) < y)
   grind
 
 theorem le_of_sq_le {x y : Rat} (hy : 0 ≤ y) (h : x * x ≤ y * y) : x ≤ y := by
   by_cases hc : x ≤ y
   · exact hc
-  · have := sq_lt hy (show y < x by grind); grind
+  · have := sq_lt hy (show y < x by constructive_linarith); constructive_linarith
 
 /-- Sizes add at most (the triangle inequality, with squared sizes and no square root): by Cauchy–Schwarz
     (**split**, **sq_le_of_add_sq_eq**), the reading of a along b is at most |a|·|b|.
@@ -196,8 +197,8 @@ theorem yield_squared_norm_of_sum_at_most_square_of_summed_norm_bounds {a b : Ra
   have hab := mul_le_mul' (size2_nonneg a) (size2_nonneg b) ha hb
   unfold size2 at hab ha hb
   have hd : a.1 * b.1 + a.2 * b.2 ≤ A * B :=
-    le_of_sq_le (yield_product_keeps_sign_above_zero .weak hA hB) (by grind)
-  unfold size2 cadd; simp only; grind
+    le_of_sq_le (yield_product_keeps_sign_above_zero .weak hA hB) (by constructive_linarith)
+  unfold size2 cadd; simp only; constructive_linarith
 
 /-- Powers of a fraction and of a pair. -/
 def rp (R : Rat) : Nat → Rat
@@ -209,18 +210,18 @@ def cpow (z : Rat × Rat) : Nat → Rat × Rat
   | n + 1 => cmul z (cpow z n)
 
 theorem size2_cpow (z : Rat × Rat) : ∀ n, size2 (cpow z n) = rp (size2 z) n
-  | 0 => by simp only [cpow, rp, size2]; grind
+  | 0 => by simp only [cpow, rp, size2]; constructive_ring
   | n + 1 => by simp only [cpow, rp]; rw [size2_cmul, size2_cpow z n]
 
 theorem rp_sq (R : Rat) : ∀ n, rp (R * R) n = rp R n * rp R n
-  | 0 => by simp only [rp]; grind
-  | n + 1 => by simp only [rp]; rw [rp_sq R n]; grind
+  | 0 => by simp only [rp]; constructive_ring
+  | n + 1 => by simp only [rp]; rw [rp_sq R n]; constructive_ring
 
 theorem rp_ge_one {R : Rat} (h : 1 ≤ R) : ∀ n, 1 ≤ rp R n
   | 0 => by simp only [rp]; exact Rat.le_refl
   | n + 1 => by
     simp only [rp]; have h1 := rp_ge_one h n
-    have := yield_product_monotone_in_one_input .weak .second h1 (by grind : (0 : Rat) ≤ R); grind
+    have := yield_product_monotone_in_one_input .weak .second h1 (by constructive_linarith : (0 : Rat) ≤ R); grind
 
 /-- The lower terms of a monic polynomial, by Horner: c₀ + z(c₁ + z(c₂ + …)). -/
 def hz : List (Rat × Rat) → Rat × Rat → Rat × Rat
@@ -242,7 +243,7 @@ theorem gb_nonneg {S R : Rat} (hS : 0 ≤ S) (hR : 0 ≤ R) : ∀ n, 0 ≤ gb S 
 theorem gap_bound {S R : Rat} (hS : 0 ≤ S) (hR : 0 ≤ R) (z : Rat × Rat) (hz2 : size2 z = R * R) :
     ∀ cs : List (Rat × Rat), (∀ c ∈ cs, size2 c ≤ S * S) →
       size2 (hz cs z) ≤ gb S R cs.length * gb S R cs.length
-  | [], _ => by simp only [hz, size2, List.length_nil, gb]; grind
+  | [], _ => by simp only [hz, size2, List.length_nil, gb]; constructive_linarith
   | c :: cs, hc => by
     have ih := gap_bound hS hR z hz2 cs (fun q hq => hc q (List.mem_cons_of_mem c hq))
     have hB := gb_nonneg hS hR cs.length
@@ -258,8 +259,8 @@ theorem gb_le {S R : Rat} (hS : 0 ≤ S) (hR : 1 ≤ R) :
   | n + 1 => by
     have ih := gb_le hS hR n
     have h1 := rp_ge_one hR n
-    have h2 := yield_product_monotone_in_one_input .weak .second ih (by grind : (0 : Rat) ≤ R)
-    have h3 := yield_product_monotone_in_one_input .weak .second h1 (yield_product_keeps_sign_above_zero .weak (by grind : (0 : Rat) ≤ R) hS)
+    have h2 := yield_product_monotone_in_one_input .weak .second ih (by constructive_linarith : (0 : Rat) ≤ R)
+    have h3 := yield_product_monotone_in_one_input .weak .second h1 (yield_product_keeps_sign_above_zero .weak (by constructive_linarith : (0 : Rat) ≤ R) hS)
     simp only [gb, rp]; grind
 
 /-- **The top term wins**: for a monic polynomial of degree n with lower coefficients of size at most S, on a
@@ -269,7 +270,7 @@ theorem top_term_wins {S R : Rat} {cs : List (Rat × Rat)} {z : Rat × Rat} (hS 
     (hc : ∀ c ∈ cs, size2 c ≤ S * S) (hz2 : size2 z = R * R)
     (hbig : 2 * (((cs.length : Rat) * S) * ((cs.length : Rat) * S)) < R * R) :
     2 * size2 (hz cs z) < size2 (cpow z cs.length) := by
-  have hR0 : (0 : Rat) ≤ R := by grind
+  have hR0 : (0 : Rat) ≤ R := by constructive_linarith
   have hg := gap_bound hS hR0 z hz2 cs hc
   have hl := gb_le hS hR cs.length
   have hB := gb_nonneg hS hR0 cs.length
@@ -278,12 +279,12 @@ theorem top_term_wins {S R : Rat} {cs : List (Rat × Rat)} {z : Rat × Rat} (hS 
   -- R²·|gap|² ≤ (R·B)² ≤ (nS)²·Rⁿ², and 2(nS)²·Rⁿ² < R²·Rⁿ²
   have e1 := yield_product_monotone_in_one_input .weak .second hg (yield_product_keeps_sign_above_zero .weak hR0 hR0)
   have e2 := mul_le_mul' (yield_product_keeps_sign_above_zero .weak hR0 hB) (yield_product_keeps_sign_above_zero .weak hR0 hB) hl hl
-  have hRn2 : (0 : Rat) < rp R cs.length * rp R cs.length := yield_product_keeps_sign_above_zero .strict (by grind) (by grind)
+  have hRn2 : (0 : Rat) < rp R cs.length * rp R cs.length := yield_product_keeps_sign_above_zero .strict (by constructive_linarith) (by constructive_linarith)
   have e3 := yield_product_monotone_in_one_input .strict .first hbig hRn2
-  have hR2 : (0 : Rat) < R * R := yield_product_keeps_sign_above_zero .strict (by grind) (by grind)
+  have hR2 : (0 : Rat) < R * R := yield_product_keeps_sign_above_zero .strict (by constructive_linarith) (by constructive_linarith)
   by_cases hc' : 2 * size2 (hz cs z) < rp R cs.length * rp R cs.length
   · exact hc'
-  · have e4 := yield_product_monotone_in_one_input .weak .second (show rp R cs.length * rp R cs.length ≤ 2 * size2 (hz cs z) by grind)
+  · have e4 := yield_product_monotone_in_one_input .weak .second (show rp R cs.length * rp R cs.length ≤ 2 * size2 (hz cs z) by constructive_linarith)
       (yield_weak_bound_from_strict_bound hR2)
     grind
 
@@ -296,10 +297,10 @@ theorem within_eighth_turn_of_squared_gap {P Q : Rat × Rat} (hP : 0 < size2 P) 
     0 < dot P Q ∧ size2 P * size2 Q < 2 * (dot P Q * dot P Q) := by
   have cs : dot P (csub Q P) * dot P (csub Q P) ≤ size2 P * size2 (csub Q P) := by
     have := Moves.Showcase.cauchy_schwarz P.1 P.2 (Q.1 - P.1) (Q.2 - P.2)
-    unfold dot csub size2; simp only; grind
-  have ea : dot P Q = size2 P + dot P (csub Q P) := by unfold dot csub size2; simp only; grind
+    unfold dot csub size2; simp only; constructive_linarith
+  have ea : dot P Q = size2 P + dot P (csub Q P) := by unfold dot csub size2; simp only; constructive_ring
   have eq : size2 Q = size2 P + 2 * dot P (csub Q P) + size2 (csub Q P) := by
-    unfold dot csub size2; simp only; grind
+    unfold dot csub size2; simp only; constructive_ring
   rw [ea, eq]
   generalize size2 P = a at *
   generalize dot P (csub Q P) = b at *
@@ -310,7 +311,7 @@ theorem within_eighth_turn_of_squared_gap {P Q : Rat × Rat} (hP : 0 < size2 P) 
   have hb : 0 < a + b := by
     by_cases hc : 0 < a + b
     · exact hc
-    · have hneg : a ≤ -b := by grind
+    · have hneg : a ≤ -b := by constructive_linarith
       have := mul_le_mul' (yield_weak_bound_from_strict_bound hP) (yield_weak_bound_from_strict_bound hP) hneg hneg
       grind
   exact ⟨hb, by grind⟩
@@ -325,8 +326,8 @@ theorem fta_leash {S R : Rat} {cs : List (Rat × Rat)} {z : Rat × Rat} (hS : 0 
       size2 (cpow z cs.length) * size2 (mono cs z) < 2 * (dot (cpow z cs.length) (mono cs z) * dot (cpow z cs.length) (mono cs z)) := by
   have ht := top_term_wins hS hR hc hz2 hbig
   have e : csub (mono cs z) (cpow z cs.length) = hz cs z := by
-    unfold mono cadd csub; apply Prod.ext <;> simp only <;> grind
-  have hP : 0 < size2 (cpow z cs.length) := by have := size2_nonneg (hz cs z); grind
+    unfold mono cadd csub; apply Prod.ext <;> simp only <;> constructive_ring
+  have hP : 0 < size2 (cpow z cs.length) := by have := size2_nonneg (hz cs z); constructive_linarith
   exact within_eighth_turn_of_squared_gap hP (by rw [e]; exact ht)
 
 end Moves.Roots

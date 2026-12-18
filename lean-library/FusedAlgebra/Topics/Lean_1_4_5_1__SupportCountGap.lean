@@ -31,6 +31,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_1_2__Cube
 import FusedAlgebra.Topics.Lean_0_3_1__E
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace FractionalPowerset.SupportCountGap
 
@@ -64,11 +65,11 @@ def SupportProfile.held (P : SupportProfile) (k : Nat) : Nat := P.heldBelow k (k
 /-- Adding an axis to the cube never shrinks a layer: layer n k ≤ layer (n+1) k. -/
 theorem layer_grows_with_axis (n : Nat) : ∀ k, layer n k ≤ layer (n + 1) k
   | 0 => Nat.le_of_eq (by simp [layer_zero_right])
-  | k + 1 => by rw [layer_succ_succ]; omega
+  | k + 1 => by rw [layer_succ_succ]; constructive_linarith
 
 /-- Adding an axis and switching it on never shrinks a layer: layer n k ≤ layer (n+1) (k+1). -/
 theorem layer_diagonal_grows_with_axis (n k : Nat) : layer n k ≤ layer (n + 1) (k + 1) := by
-  rw [layer_succ_succ]; omega
+  rw [layer_succ_succ]; constructive_linarith
 
 /-- **The middle layer at least doubles with two more axes**: 2^m ≤ layer (2m) m, the m-sets inside 2m atoms.
     Two more axes: layer (2m+2) (m+1) = layer (2m+1) m + layer (2m+1) (m+1), and each part holds a copy of
@@ -79,11 +80,11 @@ theorem middle_layer_at_least_power_of_two : ∀ m, 2 ^ m ≤ layer (2 * m) m
     have ih := middle_layer_at_least_power_of_two m
     have h1 := layer_grows_with_axis (2 * m) m
     have h2 := layer_diagonal_grows_with_axis (2 * m) m
-    have e : 2 * (m + 1) = 2 * m + 1 + 1 := by omega
+    have e : 2 * (m + 1) = 2 * m + 1 + 1 := by constructive_linarith
     rw [e, layer_succ_succ, Nat.pow_succ]
     generalize 2 ^ m = P at *
     generalize layer (2 * m) m = L at *
-    omega
+    constructive_linarith
 
 /-! ## A layer is at most a power -/
 
@@ -96,10 +97,10 @@ theorem one_le_pow_of_one_le {a : Nat} (h : 1 ≤ a) : ∀ n, 1 ≤ a ^ n
   | n + 1 => by
     rw [Nat.pow_succ]
     have := one_le_pow_of_one_le h n
-    exact Nat.le_trans (by omega : 1 ≤ 1 * 1) (Nat.mul_le_mul this h)
+    exact Nat.le_trans (by constructive_linarith : 1 ≤ 1 * 1) (Nat.mul_le_mul this h)
 
 theorem pow_exponent_le {a m d : Nat} (h : 1 ≤ a) (hmd : m ≤ d) : a ^ m ≤ a ^ d := by
-  obtain ⟨j, rfl⟩ : ∃ j, d = m + j := ⟨d - m, by omega⟩
+  obtain ⟨j, rfl⟩ : ∃ j, d = m + j := ⟨d - m, by constructive_linarith⟩
   rw [Nat.pow_add]
   calc a ^ m = a ^ m * 1 := (Nat.mul_one _).symm
     _ ≤ a ^ m * a ^ j := Nat.mul_le_mul (Nat.le_refl _) (one_le_pow_of_one_le h j)
@@ -127,7 +128,7 @@ theorem heldBelow_mono (P : SupportProfile) (k : Nat) : ∀ n j, n ≤ j → P.h
 
 theorem held_at_least_term (P : SupportProfile) {k m : Nat} (hm : m ≤ k) :
     layer k m * P.exactCount m ≤ P.held k := by
-  have h := heldBelow_mono P k (m + 1) (k + 1) (by omega)
+  have h := heldBelow_mono P k (m + 1) (k + 1) (by constructive_linarith)
   show layer k m * P.exactCount m ≤ P.heldBelow k (k + 1)
   have e : P.heldBelow k (m + 1) = P.heldBelow k m + layer k m * P.exactCount m := rfl
   rw [e] at h
@@ -137,7 +138,7 @@ theorem held_at_least_term (P : SupportProfile) {k m : Nat} (hm : m ≤ k) :
     m-set inside them, the middle layer of the 2m-cube. -/
 theorem held_at_least_power_of_two_when_support_size_occurs (P : SupportProfile) {m : Nat}
     (hm : 1 ≤ P.exactCount m) : 2 ^ m ≤ P.held (2 * m) := by
-  have h := held_at_least_term P (k := 2 * m) (m := m) (by omega)
+  have h := held_at_least_term P (k := 2 * m) (m := m) (by constructive_linarith)
   have hl := middle_layer_at_least_power_of_two m
   calc 2 ^ m ≤ layer (2 * m) m := hl
     _ = layer (2 * m) m * 1 := (Nat.mul_one _).symm
@@ -147,17 +148,17 @@ theorem held_at_least_power_of_two_when_support_size_occurs (P : SupportProfile)
 theorem heldBelow_polynomial (P : SupportProfile) {d B : Nat} (hd : ∀ m, d < m → P.exactCount m = 0)
     (hB : ∀ m, m ≤ d → P.exactCount m ≤ B) (k : Nat) :
     ∀ n, P.heldBelow k n ≤ n * (B * (k + 1) ^ d)
-  | 0 => by show 0 ≤ 0 * (B * (k + 1) ^ d); omega
+  | 0 => by show 0 ≤ 0 * (B * (k + 1) ^ d); constructive_linarith
   | n + 1 => by
     have ih := heldBelow_polynomial P hd hB k n
     have term : layer k n * P.exactCount n ≤ B * (k + 1) ^ d := by
       by_cases hn : n ≤ d
       · have h1 : layer k n ≤ (k + 1) ^ d :=
           Nat.le_trans (layer_at_most_power k n)
-            (Nat.le_trans (pow_base_le (by omega : k ≤ k + 1) n) (pow_exponent_le (by omega) hn))
+            (Nat.le_trans (pow_base_le (by constructive_linarith : k ≤ k + 1) n) (pow_exponent_le (by constructive_linarith) hn))
         calc layer k n * P.exactCount n ≤ (k + 1) ^ d * B := Nat.mul_le_mul h1 (hB n hn)
           _ = B * (k + 1) ^ d := Nat.mul_comm _ _
-      · rw [hd n (by omega), Nat.mul_zero]; exact Nat.zero_le _
+      · rw [hd n (by constructive_linarith), Nat.mul_zero]; exact Nat.zero_le _
     show P.heldBelow k n + layer k n * P.exactCount n ≤ (n + 1) * (B * (k + 1) ^ d)
     rw [Nat.add_mul, Nat.one_mul]
     exact Nat.add_le_add ih term
@@ -172,14 +173,14 @@ theorem held_polynomial_when_support_bounded (P : SupportProfile) {d B : Nat}
     induction n with
     | zero => rfl
     | succ n ih =>
-      rw [show d + 1 + (n + 1) = (d + 1 + n) + 1 from by omega]
+      rw [show d + 1 + (n + 1) = (d + 1 + n) + 1 from by constructive_linarith]
       show P.heldBelow k (d + 1 + n) + layer k (d + 1 + n) * P.exactCount (d + 1 + n) = P.heldBelow k (d + 1)
-      rw [hd (d + 1 + n) (by omega), Nat.mul_zero, Nat.add_zero, ih]
+      rw [hd (d + 1 + n) (by constructive_linarith), Nat.mul_zero, Nat.add_zero, ih]
   have hpoly := heldBelow_polynomial P hd hB k (d + 1)
   show P.heldBelow k (k + 1) ≤ (d + 1) * (B * (k + 1) ^ d)
   by_cases hk : k + 1 ≤ d + 1
   · exact Nat.le_trans (heldBelow_mono P k (k + 1) (d + 1) hk) hpoly
-  · obtain ⟨n, hn⟩ : ∃ n, k + 1 = d + 1 + n := ⟨k + 1 - (d + 1), by omega⟩
+  · obtain ⟨n, hn⟩ : ∃ n, k + 1 = d + 1 + n := ⟨k + 1 - (d + 1), by constructive_linarith⟩
     calc P.heldBelow k (k + 1) = P.heldBelow k (d + 1 + n) := by rw [hn]
       _ = P.heldBelow k (d + 1) := hsplit n
       _ ≤ (d + 1) * (B * (k + 1) ^ d) := hpoly
@@ -193,8 +194,8 @@ theorem bounded_up_to (f : Nat → Nat) : ∀ d, ∃ B, ∀ m, m ≤ d → f m �
     obtain ⟨B, hB⟩ := bounded_up_to f d
     refine ⟨B + f (d + 1), fun m hm => ?_⟩
     by_cases h : m ≤ d
-    · have := hB m h; omega
-    · obtain rfl : m = d + 1 := by omega
+    · have := hB m h; constructive_linarith
+    · obtain rfl : m = d + 1 := by constructive_linarith
       exact Nat.le_add_left _ _
 
 /-- **The count gap.** For every set built over atoms, read by its supports, one of two things holds:
@@ -216,7 +217,7 @@ theorem support_count_gap (P : SupportProfile) :
       intro m hm
       apply Classical.byContradiction
       intro hne
-      exact hd ⟨m, by omega, by omega⟩
+      exact hd ⟨m, by constructive_linarith, by omega⟩
     obtain ⟨B, hB⟩ := bounded_up_to P.exactCount d
     exact ⟨d, B, held_polynomial_when_support_bounded P hzero hB⟩
 
@@ -232,11 +233,11 @@ def powersetOfAtoms : SupportProfile where
 /-- The atoms sit on the low side: no element needs more than one atom. -/
 theorem atoms_polynomial (k : Nat) : atoms.held k ≤ (1 + 1) * (1 * (k + 1) ^ 1) :=
   held_polynomial_when_support_bounded atoms (d := 1) (B := 1)
-    (fun m hm => by show (if m = 1 then 1 else 0) = 0; rw [ite_eq_right (by omega)])
-    (fun m _ => by show (if m = 1 then 1 else 0) ≤ 1; split <;> omega) k
+    (fun m hm => by show (if m = 1 then 1 else 0) = 0; rw [ite_eq_right (by constructive_linarith)])
+    (fun m _ => by show (if m = 1 then 1 else 0) ≤ 1; split <;> constructive_linarith) k
 
 /-- The power set sits on the high side: every support size occurs. -/
 theorem powersetOfAtoms_high (m : Nat) : 2 ^ m ≤ powersetOfAtoms.held (2 * m) :=
-  held_at_least_power_of_two_when_support_size_occurs powersetOfAtoms (by show 1 ≤ 2; omega)
+  held_at_least_power_of_two_when_support_size_occurs powersetOfAtoms (by show 1 ≤ 2; constructive_linarith)
 
 end FractionalPowerset.SupportCountGap

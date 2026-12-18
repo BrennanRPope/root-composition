@@ -18,6 +18,7 @@
      dial value z + z'. This is the term 2 − zⁿ − z'ⁿ in Li's λₙ.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp.RiemannElliptic
 
@@ -30,22 +31,22 @@ variable {R : Type} [Lean.Grind.CommRing R]
 
 /-- Two degree-1 factors multiply to the dial point k = −(a + b), d = a·b. -/
 theorem pair_product (a b u : R) :
-    (1 - a * u) * (1 - b * u) = 1 + (-(a + b)) * u + (a * b) * (u * u) := by grind
+    (1 - a * u) * (1 - b * u) = 1 + (-(a + b)) * u + (a * b) * (u * u) := by constructive_ring
 
 /-- The pairing lemma: the discriminant of the product is a square. -/
-theorem pair_disc (a b : R) : (-(a + b)) * (-(a + b)) - 4 * (a * b) = (a - b) * (a - b) := by grind
+theorem pair_disc (a b : R) : (-(a + b)) * (-(a + b)) - 4 * (a * b) = (a - b) * (a - b) := by constructive_ring
 
 /-- Zeta's prime factor with its mirror: (1 − u)(1 − p·u), discriminant (p − 1)². -/
 theorem mirror_pair (p u : R) :
     (1 - u) * (1 - p * u) = 1 + (-(p + 1)) * u + p * (u * u) ∧
     (-(p + 1)) * (-(p + 1)) - 4 * p = (p - 1) * (p - 1) := by
-  constructor <;> grind
+  constructor <;> constructive_ring
 
 /-! ## 2. The Cayley map, without division -/
 
 /-- |ρ − 1|² − |ρ|² = 1 − 2x for ρ = x + i·y: the unit circle |z| = 1 is the line x = 1/2. -/
 theorem cayley_circle (x y : R) :
-    ((x - 1) * (x - 1) + y * y) - (x * x + y * y) = 1 - 2 * x := by grind
+    ((x - 1) * (x - 1) + y * y) - (x * x + y * y) = 1 - 2 * x := by constructive_ring
 
 /-! ## 3. The pair factor on the line d = 1 -/
 

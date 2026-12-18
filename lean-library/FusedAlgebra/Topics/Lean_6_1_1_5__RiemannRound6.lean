@@ -20,6 +20,7 @@
      but 34 is not a sum of two fourth powers.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp.RiemannRound6
 
@@ -39,7 +40,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 /-- L = d(x² − w²), L′ = 2dx, L″ = 2d. Cleared: 2x² · L L″ = L′² · (x² − w²), i.e. h* = (x² − w²)/(2x²)
     = 1/2 − w²/(2x²): at most 1/2 when the roots are real (w² ≥ 0), above 1/2 when they are complex. -/
 theorem hstar (d x w2 : R) :
-    2 * (x * x) * ((d * (x * x - w2)) * (2 * d)) = ((2 * d * x) * (2 * d * x)) * (x * x - w2) := by grind
+    2 * (x * x) * ((d * (x * x - w2)) * (2 * d)) = ((2 * d * x) * (2 * d * x)) * (x * x - w2) := by constructive_ring
 
 /-! ## 3. Face power on the hexagon -/
 
@@ -47,7 +48,7 @@ theorem hstar (d x w2 : R) :
     powers sum to twice the square of the hexagonal form: face power 4 is the round gauge squared. -/
 theorem hex_p4 (a c : R) :
     (a + c) * (a + c) * (a + c) * (a + c) + a * a * a * a + c * c * c * c
-      = 2 * ((a * a + a * c + c * c) * (a * a + a * c + c * c)) := by grind
+      = 2 * ((a * a + a * c + c * c) * (a * a + a * c + c * c)) := by constructive_ring
 
 /-- Second moments of the three directions (1, 0), (1/2, ±√3/2) are round, ×4 to clear halves. -/
 theorem hex_design2 (s x y : R) (h : s * s = 3) :
@@ -65,7 +66,7 @@ theorem hex_design4 (s x y : R) (h : s * s = 3) :
 theorem hex_six_along_x (s : R) :
     64 * 1 + (1 + s * 0) * (1 + s * 0) * (1 + s * 0) * (1 + s * 0) * (1 + s * 0) * (1 + s * 0)
       + (1 - s * 0) * (1 - s * 0) * (1 - s * 0) * (1 - s * 0) * (1 - s * 0) * (1 - s * 0) = 66 := by
-  grind
+  constructive_ring
 
 /-- ... and along (0, 1) it is 54, so face power 6 is not round. -/
 theorem hex_six_along_y (s : R) (h : s * s = 3) :
@@ -82,17 +83,17 @@ theorem wick_hex (s a c : R) (h : s * s = 3) :
   grind
 
 theorem wick_disc (b a c : R) (hb : b = 2) (ha : a = 2) (hc : c = -1) : b * b - 4 * a * c = 12 := by
-  subst hb; subst ha; subst hc; grind
+  subst hb; subst ha; subst hc; constructive_ring
 
 /-! ## 5. Order with the trace dial -/
 
 /-- The m = 0 term of the order dial is ∏_j Odds at k q^j, i.e. ζ to the power k(1 + q + q² + …); after
     the 1/k power the leading exponent is the geometric sum 1/(1 − q). Finite form: -/
-theorem geometric4 (q : R) : (1 - q) * (1 + q + q * q + q * q * q) = 1 - q * q * q * q := by grind
+theorem geometric4 (q : R) : (1 - q) * (1 + q + q * q + q * q * q) = 1 - q * q * q * q := by constructive_ring
 
 /-- Necklace step at N = 4: c⁴ = M(c,1) + 2M(c,2) + 4M(c,4), with M(c,1) = c, 2M(c,2) = c² − c,
     4M(c,4) = c⁴ − c². -/
-theorem necklace_four (c : R) : c + (c * c - c) + (c * c * c * c - c * c) = c * c * c * c := by grind
+theorem necklace_four (c : R) : c + (c * c - c) + (c * c * c * c - c * c) = c * c * c * c := by constructive_ring
 
 end Ring
 

@@ -26,6 +26,7 @@
   (checked numerically, T3), the dimension counts, and the infinite case (where the forcing fails: Tsirelson's problem).
 -/
 import FusedAlgebra.Topics.Lean_0_4_4__LawNonComm
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ProductForced
 
@@ -97,40 +98,40 @@ variable {J : Type} [CommRing J]
 /-- 5. Two commuting quarter turns: u = iA · iB squares to 1. -/
 theorem split_square_one (iA iB : J) (hA : iA * iA = -1) (hB : iB * iB = -1) :
     (iA * iB) * (iA * iB) = 1 := by
-  have e : (iA * iB) * (iA * iB) = (iA * iA) * (iB * iB) := by grind
-  rw [e, hA, hB]; grind
+  have e : (iA * iB) * (iA * iB) = (iA * iA) * (iB * iB) := by constructive_ring
+  rw [e, hA, hB]; constructive_ring
 
 /-- 5a. p = 1 − u is twice an idempotent: p² = p + p. -/
 theorem split_idem_same (iA iB : J) (hA : iA * iA = -1) (hB : iB * iB = -1) :
     (1 - iA * iB) * (1 - iA * iB) = (1 - iA * iB) + (1 - iA * iB) := by
-  have e : (1 - iA * iB) * (1 - iA * iB) = 1 - iA * iB - iA * iB + (iA * iB) * (iA * iB) := by grind
-  rw [e, split_square_one iA iB hA hB]; grind
+  have e : (1 - iA * iB) * (1 - iA * iB) = 1 - iA * iB - iA * iB + (iA * iB) * (iA * iB) := by constructive_ring
+  rw [e, split_square_one iA iB hA hB]; constructive_ring
 
 /-- 5b. q = 1 + u is twice an idempotent: q² = q + q. -/
 theorem split_idem_opp (iA iB : J) (hA : iA * iA = -1) (hB : iB * iB = -1) :
     (1 + iA * iB) * (1 + iA * iB) = (1 + iA * iB) + (1 + iA * iB) := by
-  have e : (1 + iA * iB) * (1 + iA * iB) = 1 + iA * iB + iA * iB + (iA * iB) * (iA * iB) := by grind
-  rw [e, split_square_one iA iB hA hB]; grind
+  have e : (1 + iA * iB) * (1 + iA * iB) = 1 + iA * iB + iA * iB + (iA * iB) * (iA * iB) := by constructive_ring
+  rw [e, split_square_one iA iB hA hB]; constructive_ring
 
 /-- 5c. The two halves don't overlap: p · q = 0. -/
 theorem split_orth (iA iB : J) (hA : iA * iA = -1) (hB : iB * iB = -1) :
     (1 - iA * iB) * (1 + iA * iB) = 0 := by
-  have e : (1 - iA * iB) * (1 + iA * iB) = 1 - (iA * iB) * (iA * iB) := by grind
-  rw [e, split_square_one iA iB hA hB]; grind
+  have e : (1 - iA * iB) * (1 + iA * iB) = 1 - (iA * iB) * (iA * iB) := by constructive_ring
+  rw [e, split_square_one iA iB hA hB]; constructive_ring
 
 /-- 5d. On the half p the two quarter turns are the same: iA · p = iB · p. -/
 theorem split_same (iA iB : J) (hA : iA * iA = -1) (hB : iB * iB = -1) :
     iA * (1 - iA * iB) = iB * (1 - iA * iB) := by
-  have l : iA * (1 - iA * iB) = iA - (iA * iA) * iB := by grind
-  have r : iB * (1 - iA * iB) = iB - iA * (iB * iB) := by grind
-  rw [l, r, hA, hB]; grind
+  have l : iA * (1 - iA * iB) = iA - (iA * iA) * iB := by constructive_ring
+  have r : iB * (1 - iA * iB) = iB - iA * (iB * iB) := by constructive_ring
+  rw [l, r, hA, hB]; constructive_ring
 
 /-- 5e. On the half q they are opposite: iA · q = −(iB · q). -/
 theorem split_opposite (iA iB : J) (hA : iA * iA = -1) (hB : iB * iB = -1) :
     iA * (1 + iA * iB) = -(iB * (1 + iA * iB)) := by
-  have l : iA * (1 + iA * iB) = iA + (iA * iA) * iB := by grind
-  have r : iB * (1 + iA * iB) = iB + iA * (iB * iB) := by grind
-  rw [l, r, hA, hB]; grind
+  have l : iA * (1 + iA * iB) = iA + (iA * iA) * iB := by constructive_ring
+  have r : iB * (1 + iA * iB) = iB + iA * (iB * iB) := by constructive_ring
+  rw [l, r, hA, hB]; constructive_ring
 
 end Complex
 

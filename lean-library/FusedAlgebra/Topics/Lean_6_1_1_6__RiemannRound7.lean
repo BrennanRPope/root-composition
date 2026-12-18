@@ -19,6 +19,7 @@
   4. Hilbert–Pólya: E = i(2s − 1) has imaginary part 2σ − 1.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp.RiemannRound7
 
@@ -33,25 +34,25 @@ variable {R : Type} [Lean.Grind.CommRing R]
 
 /-- Gaussian binomial [2 choose 1]_q = 1 + q vanishes at q = −1: two distinct primes in a word
     cancel at the q = −1 end of the order dial. -/
-theorem gauss21_at_minus_one (q : R) (h : q = -1) : 1 + q = 0 := by subst h; grind
+theorem gauss21_at_minus_one (q : R) (h : q = -1) : 1 + q = 0 := by subst h; constructive_ring
 
 /-- [4 choose 1]_q = 1 + q + q² + q³ vanishes at q = −1 (n even, k odd). -/
-theorem gauss41_at_minus_one (q : R) (h : q = -1) : 1 + q + q * q + q * q * q = 0 := by subst h; grind
+theorem gauss41_at_minus_one (q : R) (h : q = -1) : 1 + q + q * q + q * q * q = 0 := by subst h; constructive_ring
 
 /-- [4 choose 2]_q = 1 + q + 2q² + q³ + q⁴ equals 2 = (2 choose 1) at q = −1: the rule
     [n; m]_{−1} = multinomial(⌊n/2⌋; ⌊m_i/2⌋) when at most one m_i is odd. -/
 theorem gauss42_at_minus_one (q : R) (h : q = -1) :
-    1 + q + 2 * (q * q) + q * q * q + q * q * q * q = 2 := by subst h; grind
+    1 + q + 2 * (q * q) + q * q * q + q * q * q * q = 2 := by subst h; constructive_ring
 
 /-- [3 choose 1]_q = 1 + q + q² equals 1 = (1 choose 0) at q = −1 (one odd part). -/
-theorem gauss31_at_minus_one (q : R) (h : q = -1) : 1 + q + q * q = 1 := by subst h; grind
+theorem gauss31_at_minus_one (q : R) (h : q = -1) : 1 + q + q * q = 1 := by subst h; constructive_ring
 
 /-- Fugacity ladder: the exponent of log ζ in G_k is q^k + q^(k+1) + … = q^k/(1 − q).
     Finite form with p = q^k: -/
-theorem ladder_geometric (p q : R) : (1 - q) * (p + p * q + p * q * q) = p - p * q * q * q := by grind
+theorem ladder_geometric (p q : R) : (1 - q) * (p + p * q + p * q * q) = p - p * q * q * q := by constructive_ring
 
 /-- Neighbouring rungs differ by exactly one power of ζ: e₀ − e₁ = (1 − q)/(1 − q). Cleared: -/
-theorem rung_gap (q : R) : 1 - q = (1 - q) * 1 := by grind
+theorem rung_gap (q : R) : 1 - q = (1 - q) * 1 := by constructive_ring
 
 /-! ## 2. Trace formula: orbit weights t^m -/
 
@@ -59,33 +60,33 @@ theorem rung_gap (q : R) : 1 - q = (1 - q) * 1 := by grind
     3M(t,3) = t³ − t, 6M(t,6) = t⁶ − t³ − t² + t. -/
 theorem cyclotomic_six (t : R) :
     t + (t * t - t) + (t * t * t - t) + (t * t * t * t * t * t - t * t * t - t * t + t)
-      = t * t * t * t * t * t := by grind
+      = t * t * t * t * t * t := by constructive_ring
 
 /-! ## 3. Solved shapes through the determinant dial (was: curvature dial, then quadratic dial) -/
 
 /-- 4d(1 + k u + d u²) = (2 d u + k)² + (4d − k²): with Δ = k² − 4d < 0 the factor is a sum of a
     square and a positive constant, and its two roots are conjugate with product 1/d, i.e. on |u| = d^(−1/2). -/
 theorem curvature_square (k d u : R) :
-    4 * d * (1 + k * u + d * (u * u)) = (2 * d * u + k) * (2 * d * u + k) + (4 * d - k * k) := by grind
+    4 * d * (1 + k * u + d * (u * u)) = (2 * d * u + k) * (2 * d * u + k) + (4 * d - k * k) := by constructive_ring
 
 /-- Ihara: (1 − a u)(1 − b u) = 1 − λ u + q u² with λ = a + b, q = a b. -/
-theorem ihara_factor (a b u : R) : (1 - a * u) * (1 - b * u) = 1 - (a + b) * u + (a * b) * (u * u) := by grind
+theorem ihara_factor (a b u : R) : (1 - a * u) * (1 - b * u) = 1 - (a + b) * u + (a * b) * (u * u) := by constructive_ring
 
 /-- The roots' spread is the discriminant: (a − b)² = λ² − 4q. Real spread (|λ| > 2√q) is exactly
     a non-Ramanujan eigenvalue. -/
-theorem ihara_spread (a b : R) : (a - b) * (a - b) = (a + b) * (a + b) - 4 * (a * b) := by grind
+theorem ihara_spread (a b : R) : (a - b) * (a - b) = (a + b) * (a + b) - 4 * (a * b) := by constructive_ring
 
 /-- Lee–Yang for one ferromagnetic bond: Z(z) = 1 + 2 a z + z² = (z + a)² + (1 − a²); with 0 < a < 1
     the roots are conjugate with product 1, so they lie on |z| = 1. -/
-theorem lee_yang_bond (a z : R) : 1 + 2 * a * z + z * z = (z + a) * (z + a) + (1 - a * a) := by grind
+theorem lee_yang_bond (a z : R) : 1 + 2 * a * z + z * z = (z + a) * (z + a) + (1 - a * a) := by constructive_ring
 
 /-! ## 4. Hilbert–Pólya -/
 
 /-- With s = σ + iγ, E = i(2s − 1) = −2γ + i(2σ − 1): multiplying by i = (0, 1) on pairs gives
     real part 0·(2σ − 1) − 1·(2γ) and imaginary part 0·(2γ) + 1·(2σ − 1). -/
-theorem bbm_re (σ γ : R) : 0 * (2 * σ - 1) - 1 * (2 * γ) = -(2 * γ) := by grind
+theorem bbm_re (σ γ : R) : 0 * (2 * σ - 1) - 1 * (2 * γ) = -(2 * γ) := by constructive_ring
 
-theorem bbm_im (σ γ : R) : 0 * (2 * γ) + 1 * (2 * σ - 1) = 2 * σ - 1 := by grind
+theorem bbm_im (σ γ : R) : 0 * (2 * γ) + 1 * (2 * σ - 1) = 2 * σ - 1 := by constructive_ring
 
 /-- On the critical line (σ + σ = 1) the imaginary part vanishes: E is real. -/
 theorem bbm_real_on_line (σ : R) (h : σ + σ = 1) : 2 * σ - 1 = 0 := by grind

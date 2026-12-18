@@ -22,6 +22,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace LeeYang
 open CircleOp
@@ -64,15 +65,15 @@ open Mat2
 /-- One edge of the dial gas: the two-site lattice gas with pair weight k is the lift of
     the two fugacities combined by the circle operation (called weighted mult-add before 1.0) with dial k. -/
 theorem edge_gas (k x y : R) : 1 + circK k x y = 1 + x + y + k * x * y := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- At k = 1 (q = 2) the two sites are independent: the gas factors. -/
 theorem edge_gas_free (x y : R) : 1 + circK 1 x y = (1 + x) * (1 + y) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- At k = 0 (q = 1) the two sites exclude each other: hard core. -/
 theorem edge_gas_hardcore (x y : R) : 1 + circK 0 x y = 1 + x + y := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- The ring transfer matrix: from an empty site the next site weighs 1 (empty) or z
     (occupied); from an occupied site, 1 or k·z. -/
@@ -88,16 +89,16 @@ theorem ringT_det (k z : R) : det (ringT k z) = z * (k - 1) := by
 /-- Cayley–Hamilton for 2×2 matrices: x² = tr(x)·x − det(x)·I. -/
 theorem cayley_hamilton (x : Mat2 R) :
     mul x x = ⟨tr x * x.a - det x, tr x * x.b, tr x * x.c, tr x * x.d - det x⟩ := by
-  apply Mat2.ext' <;> simp only [mul, tr, det] <;> grind
+  apply Mat2.ext' <;> simp only [mul, tr, det] <;> constructive_ring
 
 /-- With trace 0, every odd power is a multiple of x: x^(2m+1) = (−det x)^m · x. -/
 theorem odd_pow_of_tr_zero (x : Mat2 R) (h : tr x = 0) (m : Nat) :
     pow x (2 * m + 1) = smul ((-det x) ^ m) x := by
   induction m with
   | zero =>
-    apply Mat2.ext' <;> simp only [pow, mul, one, smul] <;> grind
+    apply Mat2.ext' <;> simp only [pow, mul, one, smul] <;> constructive_ring
   | succ m ih =>
-    have e : 2 * (m + 1) + 1 = (2 * m + 1) + 1 + 1 := by omega
+    have e : 2 * (m + 1) + 1 = (2 * m + 1) + 1 + 1 := by constructive_linarith
     rw [e]
     simp only [pow]
     simp only [pow] at ih
@@ -121,9 +122,9 @@ theorem odd_ring_vanishes_on_wall (k z : R) (hw : 1 + k * z = 0) (m : Nat) :
 theorem even_pow_of_tr_zero (x : Mat2 R) (h : tr x = 0) (m : Nat) :
     pow x (2 * m) = smul ((-det x) ^ m) one := by
   induction m with
-  | zero => apply Mat2.ext' <;> simp only [pow, one, smul] <;> grind
+  | zero => apply Mat2.ext' <;> simp only [pow, one, smul] <;> constructive_ring
   | succ m ih =>
-    have e : 2 * (m + 1) = 2 * m + 1 + 1 := by omega
+    have e : 2 * (m + 1) = 2 * m + 1 + 1 := by constructive_linarith
     rw [e]
     simp only [pow]
     rw [ih]
@@ -135,67 +136,67 @@ theorem even_ring_on_wall (k z : R) (hw : 1 + k * z = 0) (m : Nat) :
     tr (pow (ringT k z) (2 * m)) = 2 * (z * (1 - k)) ^ m := by
   rw [even_pow_of_tr_zero _ (by rw [ringT_tr]; exact hw) m, ringT_det]
   simp only [tr, smul, one]
-  have : -(z * (k - 1)) = z * (1 - k) := by grind
-  rw [this]; grind
+  have : -(z * (k - 1)) = z * (1 - k) := by constructive_ring
+  rw [this]; constructive_ring
 
 /-- The transfer matrix counts correctly: the 3-ring (triangle) is
     1 + 3z + 3k·z² + k³·z³ (each pair of occupied sites shares an edge). -/
 theorem triangle_count (k z : R) :
     tr (pow (ringT k z) 3) = 1 + 3 * z + 3 * k * z ^ 2 + k ^ 3 * z ^ 3 := by
-  simp only [pow, mul, one, ringT, tr]; grind
+  simp only [pow, mul, one, ringT, tr]; constructive_ring
 
 /-- The 4-ring: 1 + 4z + (2 + 4k)z² + 4k²z³ + k⁴z⁴. -/
 theorem square_count (k z : R) :
     tr (pow (ringT k z) 4) = 1 + 4 * z + (2 + 4 * k) * z ^ 2 + 4 * k ^ 2 * z ^ 3 + k ^ 4 * z ^ 4 := by
-  simp only [pow, mul, one, ringT, tr]; grind
+  simp only [pow, mul, one, ringT, tr]; constructive_ring
 
 /-- The 5-ring: 1 + 5z + (5 + 5k)z² + (5k + 5k²)z³ + 5k³z⁴ + k⁵z⁵. -/
 theorem pentagon_count (k z : R) :
     tr (pow (ringT k z) 5) =
       1 + 5 * z + (5 + 5 * k) * z ^ 2 + (5 * k + 5 * k ^ 2) * z ^ 3 + 5 * k ^ 3 * z ^ 4
         + k ^ 5 * z ^ 5 := by
-  simp only [pow, mul, one, ringT, tr]; grind
+  simp only [pow, mul, one, ringT, tr]; constructive_ring
 
 /-- The triangle splits off the wall: (1 + kz) times a quadratic. -/
 theorem triangle_factor (k z : R) :
     1 + 3 * z + 3 * k * z ^ 2 + k ^ 3 * z ^ 3 = (1 + k * z) * (1 + (3 - k) * z + k ^ 2 * z ^ 2) := by
-  grind
+  constructive_ring
 
 /-- The quadratic's discriminant: (3 − k)² − 4k² = 3(1 − k)(3 + k). It is ≤ 0 for k ≥ 1
     (the two other zeros are a conjugate pair with product 1/k², on the circle |z| = 1/k:
     Lee–Yang), and > 0 for −3 < k < 1 (real zeros). -/
 theorem triangle_disc (k : R) : (3 - k) ^ 2 - 4 * k ^ 2 = 3 * (1 - k) * (3 + k) := by
-  grind
+  constructive_ring
 
 theorem triangle_disc_nonpos (k : Int) (hk : 1 ≤ k) : (3 - k) ^ 2 - 4 * k ^ 2 ≤ 0 := by
   rw [triangle_disc]
-  have h1 : 1 - k ≤ 0 := by omega
-  have h2 : 0 ≤ 3 + k := by omega
-  have : 3 * (1 - k) * (3 + k) = -(3 * (k - 1) * (3 + k)) := by grind
+  have h1 : 1 - k ≤ 0 := by constructive_linarith
+  have h2 : 0 ≤ 3 + k := by constructive_linarith
+  have : 3 * (1 - k) * (3 + k) = -(3 * (k - 1) * (3 + k)) := by constructive_ring
   rw [this]
   have : 0 ≤ 3 * (k - 1) * (3 + k) :=
-    Int.mul_nonneg (Int.mul_nonneg (by omega) (by omega)) h2
-  omega
+    Int.mul_nonneg (Int.mul_nonneg (by constructive_linarith) (by constructive_linarith)) h2
+  constructive_linarith
 
 /-- The ring's eigenvalue discriminant: (1 + kz)² − 4z(k − 1) = k²z² + (4 − 2k)z + 1.
     Its zeros are the ends of the zero arc (Yang–Lee edges). At k = 1 it is (1 + z)². -/
 theorem ring_disc (k z : R) :
     (1 + k * z) ^ 2 - 4 * (z * (k - 1)) = k ^ 2 * z ^ 2 + (4 - 2 * k) * z + 1 := by
-  grind
+  constructive_ring
 
 theorem ring_disc_free (z : R) : (1 + 1 * z) ^ 2 - 4 * (z * (1 - 1)) = (1 + z) ^ 2 := by
-  grind
+  constructive_ring
 
 /-- The ring's zero family. A ring of n sites vanishes exactly when the two eigenvalues have
     ratio e^{iφ} with φ = π(2j+1)/n, which is (1 + kz)² = c·z(k − 1) with c = 4cos²(φ/2) in
     [0, 4]. Each c gives a quadratic in z: -/
 theorem ring_zero_family (k z c : R) :
     (1 + k * z) ^ 2 - c * (z * (k - 1)) = k ^ 2 * z ^ 2 + (2 * k - c * (k - 1)) * z + 1 := by
-  grind
+  constructive_ring
 
 /-- c = 0 is the wall, doubled: (1 + kz)². -/
 theorem ring_family_wall (k z : R) : (1 + k * z) ^ 2 - 0 * (z * (k - 1)) = (1 + k * z) ^ 2 := by
-  grind
+  constructive_ring
 
 -- `ring_family_edge` (c = 4 is the edge of the zero arc (the eigenvalue discriminant)): same statement as `LeeYang.ring_disc`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -204,7 +205,7 @@ theorem ring_family_wall (k z : R) : (1 + k * z) ^ 2 - 0 * (z * (k - 1)) = (1 + 
 theorem ring_family_zeta (k z c : R) :
     k * (k ^ 2 * z ^ 2 + (2 * k - c * (k - 1)) * z + 1)
       = k * ((k * z) ^ 2 + 1) + (2 * k - c * (k - 1)) * (k * z) := by
-  grind
+  constructive_ring
 
 /-- The two edge points z₁, z₂ of the zero arc satisfy k²·z₁z₂ = 1 (Vieta), so in ζ = k·z they
     are a reciprocal pair, symmetric under ζ ↦ 1/ζ (the up–down flip of the spins). -/
@@ -238,12 +239,12 @@ theorem ising_ring_transfer (v : R) (n : Nat) :
         rw [this, ← h1]; grind
       · rw [h4]; have : v ^ (n + 1) = v * v ^ n := by grind
         rw [this, ← h2]; grind
-      · rw [h3, h4]; grind
-      · rw [h3, h4]; grind
+      · rw [h3, h4]; constructive_ring
+      · rw [h3, h4]; constructive_ring
   obtain ⟨h1, h2, h3, _⟩ := key n
   simp only [tr, pottsRing]
   rw [h3]
-  have : (2 : R) - 1 = 1 := by grind
+  have : (2 : R) - 1 = 1 := by constructive_ring
   rw [this]; grind
 
 /-- **The Potts ring is the weighted lift of tⁿ.** With t = v/(Q + v) and k = Q − 1:
@@ -256,9 +257,9 @@ theorem pottsRing_lift {K : Type} [Lean.Grind.Field K] (Q v t : K) (n : Nat)
   rw [this]
   have hp : ∀ m : Nat, (t * (Q + v)) ^ m = t ^ m * (Q + v) ^ m := by
     intro m; induction m with
-    | zero => grind
+    | zero => constructive_ring
     | succ m ih => grind
-  rw [hp]; grind
+  rw [hp]; constructive_ring
 
 /-- Two separate rings together: their weights multiply, which in the lift is the circle
     operation of the two tⁿ, at the dial k = Q − 1. -/
@@ -266,14 +267,14 @@ theorem two_rings (Q t A B : R) (n m : Nat) :
     (A * (1 + (Q - 1) * t ^ n)) * (B * (1 + (Q - 1) * t ^ m))
       = (A * B) * (1 + (Q - 1) * circK (Q - 1) (t ^ n) (t ^ m)) := by
   have h := circK_lift (Q - 1) (t ^ n) (t ^ m)
-  rw [h]; grind
+  rw [h]; constructive_ring
 
 /-- Proper colourings: v = −1. The chromatic polynomial of the n-cycle. -/
 theorem cycle_chromatic (Q : R) (n : Nat) :
     pottsRing Q (-1) n = (Q - 1) ^ n + (-1) ^ n * (Q - 1) := by
   unfold pottsRing
-  have h : Q + -1 = Q - 1 := by grind
-  rw [h]; grind
+  have h : Q + -1 = Q - 1 := by constructive_ring
+  rw [h]; constructive_ring
 
 /-- Colourings sit on the wall: v = −1 gives t·(Q + v) = v with t = −1/(Q − 1), i.e.
     1 + k·t = 0 for k = Q − 1. (Stated without division: (Q − 1)·t = −1 and t(Q − 1) = −1.) -/
@@ -283,76 +284,76 @@ theorem colourings_on_wall (Q t : R) (h : (Q - 1) * t = -1) : t * (Q + (-1)) = -
 /-- q = 0 (the "or" point, k = −1) is a zero of every ring. -/
 theorem ring_zero_at_q0 (n : Nat) : pottsRing (0 : R) (-1) n = 0 := by
   unfold pottsRing
-  have h1 : (0 : R) + -1 = -1 := by grind
-  have h2 : (0 : R) - 1 = -1 := by grind
-  rw [h1, h2]; grind
+  have h1 : (0 : R) + -1 = -1 := by constructive_ring
+  have h2 : (0 : R) - 1 = -1 := by constructive_ring
+  rw [h1, h2]; constructive_ring
 
 /-- q = 1 (plain addition, k = 0) is a zero of every ring with at least one site. -/
 theorem ring_zero_at_q1 (n : Nat) : pottsRing (1 : R) (-1) (n + 1) = 0 := by
   unfold pottsRing
-  have h1 : (1 : R) + -1 = 0 := by grind
-  have h2 : (1 : R) - 1 = 0 := by grind
+  have h1 : (1 : R) + -1 = 0 := by constructive_ring
+  have h2 : (1 : R) - 1 = 0 := by constructive_ring
   rw [h1, h2]
   have : (0 : R) ^ (n + 1) = 0 := by grind
-  rw [this]; grind
+  rw [this]; constructive_ring
 
 -- `one_pow'`: same statement as `DiracSteps.one_pow'`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- q = 2 (the circle operation, k = 1) is a zero exactly for odd rings. -/
 theorem ring_zero_at_q2_odd (m : Nat) : pottsRing (2 : R) (-1) (2 * m + 1) = 0 := by
   unfold pottsRing
-  have h1 : ((2 : R) + -1) = 1 := by grind
-  have h2 : ((2 : R) - 1) = 1 := by grind
+  have h1 : ((2 : R) + -1) = 1 := by constructive_ring
+  have h2 : ((2 : R) - 1) = 1 := by constructive_ring
   rw [h1, h2]
   have : ((-1 : R)) ^ (2 * m + 1) = -1 := by
     induction m with
     | zero => grind
     | succ m ih =>
-      have e : 2 * (m + 1) + 1 = (2 * m + 1) + 2 := by omega
+      have e : 2 * (m + 1) + 1 = (2 * m + 1) + 2 := by constructive_linarith
       rw [e]
       have : ((-1 : R)) ^ (2 * m + 1 + 2) = (-1) ^ (2 * m + 1) * ((-1) * (-1)) := by grind
-      rw [this, ih]; grind
+      rw [this, ih]; constructive_ring
   have h1' : (1 : R) ^ (2 * m + 1) = 1 := DiracSteps.one_pow' _
-  rw [this, h1']; grind
+  rw [this, h1']; constructive_ring
 
 theorem ring_at_q2_even (m : Nat) : pottsRing (2 : R) (-1) (2 * m) = 2 := by
   unfold pottsRing
-  have h1 : ((2 : R) + -1) = 1 := by grind
-  have h2 : ((2 : R) - 1) = 1 := by grind
+  have h1 : ((2 : R) + -1) = 1 := by constructive_ring
+  have h2 : ((2 : R) - 1) = 1 := by constructive_ring
   rw [h1, h2]
   have : ((-1 : R)) ^ (2 * m) = 1 := by
     induction m with
     | zero => grind
     | succ m ih =>
-      have e : 2 * (m + 1) = 2 * m + 2 := by omega
+      have e : 2 * (m + 1) = 2 * m + 2 := by constructive_linarith
       rw [e]
       have : ((-1 : R)) ^ (2 * m + 2) = (-1) ^ (2 * m) * ((-1) * (-1)) := by grind
-      rw [this, ih]; grind
+      rw [this, ih]; constructive_ring
   have h1' : (1 : R) ^ (2 * m) = 1 := DiracSteps.one_pow' _
-  rw [this, h1']; grind
+  rw [this, h1']; constructive_ring
 
 /-- q = −1 (parity, k = −2): the ring gives (−1)ⁿ(2ⁿ − 2), the signed number of acyclic
     orientations of the cycle. -/
 theorem ring_at_parity (n : Nat) : pottsRing (-1 : R) (-1) n = (-1) ^ n * (2 ^ n - 2) := by
   unfold pottsRing
-  have h1 : ((-1 : R) + -1) = (-1) * 2 := by grind
+  have h1 : ((-1 : R) + -1) = (-1) * 2 := by constructive_ring
   rw [h1]
   have hp : ∀ m : Nat, ((-1 : R) * 2) ^ m = (-1) ^ m * 2 ^ m := by
     intro m; induction m with
-    | zero => grind
+    | zero => constructive_ring
     | succ m ih => grind
-  rw [hp]; grind
+  rw [hp]; constructive_ring
 
 end Ring
 
 /-- The parity point is never a zero of a ring with two or more sites (over Int). -/
 theorem two_pow_ge_four (n : Nat) (hn : 2 ≤ n) : (4 : Int) ≤ 2 ^ n := by
   induction n with
-  | zero => omega
+  | zero => constructive_linarith
   | succ m ih =>
     rcases Nat.lt_or_ge m 2 with hm | hm
-    · rcases (show m = 1 by omega) with h; subst h; decide
-    · have := ih hm; rw [Int.pow_succ]; omega
+    · rcases (show m = 1 by constructive_linarith) with h; subst h; decide
+    · have := ih hm; rw [Int.pow_succ]; constructive_linarith
 
 theorem neg_one_pow_cases (n : Nat) : ((-1 : Int)) ^ n = 1 ∨ ((-1 : Int)) ^ n = -1 := by
   induction n with
@@ -365,6 +366,6 @@ theorem parity_never_zero (n : Nat) (hn : 2 ≤ n) : pottsRing (-1 : Int) (-1) n
   rw [ring_at_parity]
   have h2 := two_pow_ge_four n hn
   intro h
-  rcases neg_one_pow_cases n with hs | hs <;> rw [hs] at h <;> omega
+  rcases neg_one_pow_cases n with hs | hs <;> rw [hs] at h <;> constructive_linarith
 
 end LeeYang

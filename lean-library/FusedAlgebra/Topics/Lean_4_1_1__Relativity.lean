@@ -35,6 +35,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Relativity
 open CircleOp ThermoFused
@@ -75,7 +76,7 @@ theorem velC_units (c u v : Rat) (hc : c ≠ 0) :
     velC c u v / c = vel (u / c) (v / c) := by
   unfold velC vel
   have e : u / c * (v / c) = u * v / (c * c) := by grind
-  rw [e]; grind
+  rw [e]; constructive_linarith
 
 /-! ## 2. Light is the wall -/
 
@@ -95,10 +96,10 @@ theorem gap_to_light (u v : Rat) (h : 1 + u * v ≠ 0) :
 theorem under_light (u v : Rat) (hu0 : 0 ≤ u) (hu : u < 1) (hv0 : 0 ≤ v) (hv : v < 1) :
     vel u v < 1 := by
   have hd : 0 < 1 + u * v := by
-    have := Rat.mul_nonneg hu0 hv0; grind
-  have hn : 0 < (1 - u) * (1 - v) := Rat.mul_pos (by grind) (by grind)
+    have := Rat.mul_nonneg hu0 hv0; constructive_linarith
+  have hn : 0 < (1 - u) * (1 - v) := Rat.mul_pos (by constructive_linarith) (by constructive_linarith)
   unfold vel
-  exact (Rat.div_lt_iff hd).mpr (by grind)
+  exact (Rat.div_lt_iff hd).mpr (by constructive_linarith)
 
 /-! ## 3. n equal kicks: the circle power -/
 
@@ -120,12 +121,12 @@ end
 /-- The lift of n kicks splits: D + N = (1 + u)ⁿ and D − N = (1 − u)ⁿ. -/
 theorem kicks_plus (n : Nat) (u : Rat) : kD n u + kN n u = (1 + u) ^ n := by
   induction n with
-  | zero => simp only [kD, kN, Rat.pow_zero]; grind
+  | zero => simp only [kD, kN, Rat.pow_zero]; constructive_ring
   | succ n ih => simp only [kD, kN, Rat.pow_succ]; grind
 
 theorem kicks_minus (n : Nat) (u : Rat) : kD n u - kN n u = (1 - u) ^ n := by
   induction n with
-  | zero => simp only [kD, kN, Rat.pow_zero]; grind
+  | zero => simp only [kD, kN, Rat.pow_zero]; constructive_ring
   | succ n ih => simp only [kD, kN, Rat.pow_succ]; grind
 
 /-- One more kick in the numerator/denominator form is velocity addition. -/
@@ -140,7 +141,7 @@ theorem kick_step (n : Nat) (u : Rat) (hD : kD n u ≠ 0) (h2 : kD n u + u * kN 
 /-- **n kicks lift to the circle power**: (D + N)/(D − N) = ((1 + u)/(1 − u))ⁿ. -/
 theorem kicks_lift (n : Nat) (u : Rat) :
     (kD n u + kN n u) * (1 - u) ^ n = (kD n u - kN n u) * (1 + u) ^ n := by
-  rw [kicks_plus, kicks_minus]; grind
+  rw [kicks_plus, kicks_minus]; constructive_ring
 
 /-! ## 4. The geometry: boosts, squeezes and the hyperbola -/
 
@@ -158,14 +159,14 @@ def B2.mul (x y : B2) : B2 :=
 /-- Boosts multiply as speeds velocity-add: B(u)B(v) = (1 + uv)·B(u ⊕ v). -/
 theorem boost_mul (u v : Rat) :
     B2.mul (boost u) (boost v) = ⟨1 + u * v, u + v, u + v, 1 + u * v⟩ := by
-  simp only [B2.mul, boost, B2.mk.injEq]; refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+  simp only [B2.mul, boost, B2.mk.injEq]; refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
 
 theorem boost_mul_vel (u v : Rat) (h : 1 + u * v ≠ 0) :
     (1 + u * v) * vel u v = u + v := by unfold vel; grind
 
 /-- On the light-cone axes P = T + X, M = T − X a boost is a squeeze. -/
-theorem squeeze_plus (u T X : Rat) : (T + u * X) + (X + u * T) = (1 + u) * (T + X) := by grind
-theorem squeeze_minus (u T X : Rat) : (T + u * X) - (X + u * T) = (1 - u) * (T - X) := by grind
+theorem squeeze_plus (u T X : Rat) : (T + u * X) + (X + u * T) = (1 + u) * (T + X) := by constructive_ring
+theorem squeeze_minus (u T X : Rat) : (T + u * X) - (X + u * T) = (1 - u) * (T - X) := by constructive_ring
 
 /-- The squeeze ratio is the lift 1 + d. -/
 theorem squeeze_ratio (u : Rat) (h : 1 - u ≠ 0) : (1 + u) / (1 - u) = 1 + dop u :=
@@ -174,16 +175,16 @@ theorem squeeze_ratio (u : Rat) (h : 1 - u ≠ 0) : (1 + u) / (1 - u) = 1 + dop 
 /-- The hyperbola: T'² − X'² = (1 − u²)(T² − X²), and T² − X² = P·M. -/
 theorem hyperbola (u T X : Rat) :
     (T + u * X) * (T + u * X) - (X + u * T) * (X + u * T)
-      = (1 - u * u) * (T * T - X * X) := by grind
+      = (1 - u * u) * (T * T - X * X) := by constructive_ring
 
-theorem hyperbola_cone (T X : Rat) : T * T - X * X = (T + X) * (T - X) := by grind
+theorem hyperbola_cone (T X : Rat) : T * T - X * X = (T + X) * (T - X) := by constructive_ring
 
 /-- The light cone is fixed: a ray with T = X (or T = −X) stays one. -/
 theorem cone_fixed (u T X : Rat) (h : T - X = 0) : (T + u * X) - (X + u * T) = 0 := by
-  rw [squeeze_minus, h]; grind
+  rw [squeeze_minus, h]; constructive_ring
 
 theorem cone_fixed' (u T X : Rat) (h : T + X = 0) : (T + u * X) + (X + u * T) = 0 := by
-  rw [squeeze_plus, h]; grind
+  rw [squeeze_plus, h]; constructive_ring
 
 /-! ## 5. The landscape: no corner, a bent third layer, walls at ±c -/
 
@@ -211,24 +212,24 @@ theorem rung_natural_q (t : Rat) (ht : t ≠ 0) :
     (2 / t) * (2 / t) * ((t * t) * (t * t - 1) / 4) = t * t - 1 := by grind
 
 /-- That curve is the border parabola moved down by 1: q = k²/4 − 1. -/
-theorem rung_parabola (t : Rat) : (2 * t) * (2 * t) / 4 - 1 = t * t - 1 := by grind
+theorem rung_parabola (t : Rat) : (2 * t) * (2 * t) / 4 - 1 = t * t - 1 := by constructive_linarith
 
 /-- Its walls factor: 1 + 2t·a + (t² − 1)a² = (1 + (1 + t)a)(1 − (1 − t)a). -/
 theorem rung_walls (t a : Rat) :
-    1 + 2 * t * a + (t * t - 1) * a * a = (1 + (1 + t) * a) * (1 - (1 - t) * a) := by grind
+    1 + 2 * t * a + (t * t - 1) * a * a = (1 + (1 + t) * a) * (1 - (1 - t) * a) := by constructive_ring
 
 /-- t = 0: walls ±1, velocity addition. -/
 theorem rung_zero_is_velocity (a : Rat) :
-    1 + 2 * 0 * a + (0 * 0 - 1) * a * a = (1 + a) * (1 - a) := by grind
+    1 + 2 * 0 * a + (0 * 0 - 1) * a * a = (1 + a) * (1 - a) := by constructive_ring
 
 /-- t = 1: one wall at −1/2, the other at infinity: the circle operation at weight 2. -/
 theorem rung_one_is_multadd (a : Rat) :
-    1 + 2 * 1 * a + (1 * 1 - 1) * a * a = 1 + 2 * a := by grind
+    1 + 2 * 1 * a + (1 * 1 - 1) * a * a = 1 + 2 * a := by constructive_ring
 
 /-- In raw units rung s = t² has walls −2/(t(1 + t)) and 2/(t(1 − t)): a speed
     limit near 2/√s as s → 0, light speed growing to infinity at plain addition. -/
 theorem rung_raw_walls (t a : Rat) :
     4 * (1 + (t * t) * a + (t * t) * (t * t - 1) / 4 * a * a)
-      = (2 + t * (1 + t) * a) * (2 - t * (1 - t) * a) := by grind
+      = (2 + t * (1 + t) * a) * (2 - t * (1 - t) * a) := by constructive_linarith
 
 end Relativity

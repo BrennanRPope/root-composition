@@ -12,6 +12,7 @@ characteristic 0 (or any commutative ring where no division is needed). The othe
 the library and checked by topics/5__fields/5_1_2__force-reach/lean/check_statements.py instead.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp.ForceReach
 
@@ -24,11 +25,11 @@ variable {R : Type} [CommRing R]
 
 /-- Δ is the squared spread of the two exponents of the operation's linear form. -/
 theorem disc_is_spread_sq (r₁ r₂ : R) :
-    (r₁ - r₂) ^ 2 = (r₁ + r₂) ^ 2 - 4 * (r₁ * r₂) := by grind
+    (r₁ - r₂) ^ 2 = (r₁ + r₂) ^ 2 - 4 * (r₁ * r₂) := by constructive_ring
 
 /-- Raychaudhuri as the operation: if x' = 1 + K x², then θ = −K x has θ' = −K − θ². -/
 theorem raychaudhuri_is_law (K x : R) :
-    -K * (1 + K * x ^ 2) = -K - (-K * x) ^ 2 := by grind
+    -K * (1 + K * x ^ 2) = -K - (-K * x) ^ 2 := by constructive_ring
 
 end Ring
 

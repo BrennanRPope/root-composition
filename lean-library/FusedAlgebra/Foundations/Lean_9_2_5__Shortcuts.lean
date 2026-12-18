@@ -44,6 +44,7 @@ import FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.Shortcuts
 
@@ -118,7 +119,7 @@ structure Size (R : Type) [CommRing R] where
 theorem mul_le_mul' {a a' b b' : Rat} (ha : 0 ≤ a) (hb : 0 ≤ b) (h1 : a ≤ a') (h2 : b ≤ b') :
     a * b ≤ a' * b' := by
   have := yield_product_monotone_in_one_input .weak .second h2 ha
-  have hb' : 0 ≤ b' := by grind
+  have hb' : 0 ≤ b' := by constructive_linarith
   have := yield_product_monotone_in_one_input .weak .first h1 hb'
   grind
 
@@ -157,14 +158,14 @@ theorem chain_bound' (N : Size R) (F : R) (l : List R)
 /-- A size never drops by more than a link's size: n(1 + x) ≥ 1 − n(x). -/
 theorem size_one_add (N : Size R) (x : R) : 1 - N.n x ≤ N.n (1 + x) := by
   have h := N.add_le (1 + x) (-x)
-  have e : 1 + x + -x = 1 := by grind
-  rw [e, N.one, N.neg] at h; grind
+  have e : 1 + x + -x = 1 := by constructive_ring
+  rw [e, N.one, N.neg] at h; constructive_linarith
 
 /-- **Chain bound, from below**: if every link has size at most 1, then
     n(1 + chain) ≥ 1 − (the links' sizes joined at k = −1), and that lower bound is never negative. -/
 theorem chain_bound_below (N : Size R) : ∀ l : List R, (∀ x ∈ l, N.n x ≤ 1) →
     0 ≤ 1 - chain (-1 : Rat) (l.map N.n) ∧ 1 - chain (-1 : Rat) (l.map N.n) ≤ N.n (1 + chain 1 l)
-  | [], _ => by simp only [chain, List.map_nil]; rw [show (1 : R) + 0 = 1 by grind, N.one]; grind
+  | [], _ => by simp only [chain, List.map_nil]; rw [show (1 : R) + 0 = 1 by constructive_ring, N.one]; grind
   | a :: l, hl => by
     have ha : N.n a ≤ 1 := hl a (List.mem_cons_self ..)
     have ⟨h0, ih⟩ := chain_bound_below N l (fun x hx => hl x (List.mem_cons_of_mem a hx))
@@ -174,8 +175,8 @@ theorem chain_bound_below (N : Size R) : ∀ l : List R, (∀ x ∈ l, N.n x ≤
     simp only [Semiring.one_mul] at sL
     have e : N.n (1 + circK 1 a (chain 1 l)) = N.n (1 + a) * N.n (1 + chain 1 l) := by rw [sL, N.mul]
     have hlow := size_one_add N a
-    have hp := mul_le_mul' (show 0 ≤ 1 - N.n a by grind) h0 hlow ih
-    have hnn := yield_product_keeps_sign_above_zero .weak (show 0 ≤ 1 - N.n a by grind) h0
+    have hp := mul_le_mul' (show 0 ≤ 1 - N.n a by constructive_linarith) h0 hlow ih
+    have hnn := yield_product_keeps_sign_above_zero .weak (show 0 ≤ 1 - N.n a by constructive_linarith) h0
     constructor <;> grind
 
 end ChainBound
@@ -206,7 +207,7 @@ theorem chain_bound_by_links (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ 
     have e4 := N.mul 1 p.1
     rw [N.one] at e4
     have hm := mul_le_mul' hn (N.nonneg _) hp ih
-    have hnn := yield_product_keeps_sign_above_zero .weak (show 0 ≤ p.2 by grind) h0
+    have hnn := yield_product_keeps_sign_above_zero .weak (show 0 ≤ p.2 by constructive_linarith) h0
     constructor <;> grind
 
 -- `join_above`: same statement as `Moves.Shortcuts.chain_bound_by_links`, kept there (one proof per fact, Dec 17, 2026).
@@ -216,7 +217,7 @@ theorem chain_bound_by_links (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ 
 theorem chain_bound_by_links_below (N : Size R) : ∀ l : List (R × Rat), (∀ p ∈ l, N.n p.1 ≤ p.2 ∧ p.2 ≤ 1) →
     0 ≤ 1 - chain (-1 : Rat) (l.map Prod.snd) ∧
       1 - chain (-1 : Rat) (l.map Prod.snd) ≤ N.n (1 + chain 1 (l.map Prod.fst))
-  | [], _ => by simp only [chain, List.map_nil]; rw [show (1 : R) + 0 = 1 by grind, N.one]; grind
+  | [], _ => by simp only [chain, List.map_nil]; rw [show (1 : R) + 0 = 1 by constructive_ring, N.one]; grind
   | p :: l, hl => by
     have ⟨hp, hp1⟩ := hl p (List.mem_cons_self ..)
     have ⟨h0, ih⟩ := chain_bound_by_links_below N l (fun q hq => hl q (List.mem_cons_of_mem p hq))
@@ -227,8 +228,8 @@ theorem chain_bound_by_links_below (N : Size R) : ∀ l : List (R × Rat), (∀ 
     have e : N.n (1 + circK 1 p.1 (chain 1 (l.map Prod.fst)))
         = N.n (1 + p.1) * N.n (1 + chain 1 (l.map Prod.fst)) := by rw [sL, N.mul]
     have hlow := size_one_add N p.1
-    have hm := mul_le_mul' (show 0 ≤ 1 - p.2 by grind) h0 (show 1 - p.2 ≤ N.n (1 + p.1) by grind) ih
-    have hnn := yield_product_keeps_sign_above_zero .weak (show 0 ≤ 1 - p.2 by grind) h0
+    have hm := mul_le_mul' (show 0 ≤ 1 - p.2 by constructive_linarith) h0 (show 1 - p.2 ≤ N.n (1 + p.1) by constructive_linarith) ih
+    have hnn := yield_product_keeps_sign_above_zero .weak (show 0 ≤ 1 - p.2 by constructive_linarith) h0
     constructor <;> grind
 
 -- `join_below`: same statement as `Moves.Shortcuts.chain_bound_by_links_below`, kept there (one proof per fact, Dec 17, 2026).
@@ -251,21 +252,21 @@ def cos2 (c s : Rat) : Rat := c * c - s * s
 /-- A point r·(c, s), squared as a complex number, has real part r²·cos(2 × turn).
     Not an RCL move: the move bend was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Complex.cos_two_mul`. -/
 theorem bend_double (r c s : Rat) : (r * c) * (r * c) - (r * s) * (r * s) = r * r * cos2 c s := by
-  unfold cos2; grind
+  unfold cos2; constructive_ring
 
 /-- The ray's turn e cancels against the factor's turn f: the real part of e²·conj(f)² is the cosine of twice the
     relative turn, whose arrow is (c·c' + s·s', s·c' − c·s'). -/
 theorem bend_relative (c s c' s' : Rat) :
     (c * c - s * s) * (c' * c' - s' * s') + (2 * c * s) * (2 * c' * s')
       = cos2 (c * c' + s * s') (s * c' - c * s') := by
-  unfold cos2; grind
+  unfold cos2; constructive_ring
 
 /-- **bend**: if the turn's cosine is at least c₀ ≥ 0 (the turn is at most the angle with cosine c₀), the
     curvature stretch × cos(2 × turn) is at least stretch × (2·c₀² − 1). -/
 theorem bend_from_turn (stretch c s c₀ : Rat) (hst : 0 ≤ stretch) (hu : c * c + s * s = 1)
     (h0 : 0 ≤ c₀) (hc : c₀ ≤ c) : stretch * (2 * c₀ * c₀ - 1) ≤ stretch * cos2 c s := by
   have hsq := mul_le_mul' h0 h0 hc hc
-  have : 2 * c₀ * c₀ - 1 ≤ cos2 c s := by unfold cos2; grind
+  have : 2 * c₀ * c₀ - 1 ≤ cos2 c s := by unfold cos2; constructive_linarith
   exact yield_product_monotone_in_one_input .weak .second this hst
 
 end Bend
@@ -334,17 +335,17 @@ theorem is_unimodal (hump : Hump) (t d : Nat → Rat) (T : Rat) (ht : ∀ i, t i
   | peak =>
     simp only [Hump.early] at hd
     intro i j hij hi
-    have hT : ¬ t i < T := fun h => by have := (hd i).2 h; grind
+    have hT : ¬ t i < T := fun h => by have := (hd i).2 h; constructive_linarith
     have := mono2 i j hij
-    have : ¬ 0 < d j := fun h => by have := (hd j).1 h; grind
-    grind
+    have : ¬ 0 < d j := fun h => by have := (hd j).1 h; constructive_linarith
+    constructive_linarith
   | valley =>
     simp only [Hump.early] at hd
     intro i j hij hi
-    have hT : ¬ t i < T := fun h => by have := (hd i).2 h; grind
+    have hT : ¬ t i < T := fun h => by have := (hd i).2 h; constructive_linarith
     have := mono2 i j hij
-    have : ¬ d j < 0 := fun h => by have := (hd j).1 h; grind
-    grind
+    have : ¬ d j < 0 := fun h => by have := (hd j).1 h; constructive_linarith
+    constructive_linarith
 
 /-- After the first slope that isn't positive, the values never rise again. -/
 theorem falls_after (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i)
@@ -353,7 +354,7 @@ theorem falls_after (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i)
   | zero => exact Rat.le_refl
   | succ n ih =>
     have := once i (i + n) (Nat.le_add_right i n) hi
-    rw [← Nat.add_assoc, hS]; grind
+    rw [← Nat.add_assoc, hS]; constructive_linarith
 
 /-- Before a positive slope, the values only rise. -/
 theorem rises_before (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i)
@@ -361,8 +362,8 @@ theorem rises_before (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i)
   have pos : ∀ m, m ≤ j → 0 < d m := fun m hm => by
     have := Classical.em (d m ≤ 0)
     rcases this with h | h
-    · have := once m j hm h; grind
-    · grind
+    · have := once m j hm h; constructive_linarith
+    · constructive_linarith
   intro i hi
   have key : ∀ n, i + n ≤ j + 1 → S i ≤ S (i + n) := by
     intro n; induction n with
@@ -370,7 +371,7 @@ theorem rises_before (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i)
     | succ n ih =>
       intro h
       have := pos (i + n) (by constructive_linarith)
-      rw [← Nat.add_assoc, hS]; have := ih (by constructive_linarith); grind
+      rw [← Nat.add_assoc, hS]; have := ih (by constructive_linarith); constructive_linarith
   have := key (j + 1 - i) (by constructive_linarith)
   rwa [Nat.add_sub_cancel' (by constructive_linarith)] at this
 
@@ -386,20 +387,20 @@ theorem end_peaked_of_valley (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + 
       | zero => exact Rat.le_refl
       | succ n ih =>
         have := hv i (i + n) (Nat.le_add_right i n) h
-        rw [← Nat.add_assoc, hS]; grind
+        rw [← Nat.add_assoc, hS]; constructive_linarith
     have := key (b - i); rwa [Nat.add_sub_cancel' hib] at this
   · left
     have neg : ∀ m, m ≤ i → d m < 0 := fun m hm => by
       by_cases hm' : 0 ≤ d m
       · exact absurd (hv m i hm hm') h
-      · grind
+      · constructive_linarith
     have key : ∀ n, a + n ≤ i → S (a + n) ≤ S a := by
       intro n; induction n with
       | zero => intro _; exact Rat.le_refl
       | succ n ih =>
         intro hn
         have := neg (a + n) (by constructive_linarith)
-        rw [← Nat.add_assoc, hS]; have := ih (by constructive_linarith); grind
+        rw [← Nat.add_assoc, hS]; have := ih (by constructive_linarith); constructive_linarith
     have := key (i - a) (by constructive_linarith); rwa [Nat.add_sub_cancel' hai] at this
 
 /-- The first index from a, up to a + n, where P holds (core Lean has no `Nat.find`). -/
@@ -445,7 +446,7 @@ theorem yield_bound_by_unimodal_maximum (hump : Hump) (S d : Nat → Rat) (hS : 
     have hpos : ∀ k, a ≤ k → k < m → 0 < d k := fun k h1 h2 => by
       have := hmin k h1 h2; grind
     have htop : Hump.top .peak d a b m :=
-      ⟨hm1, hmb, hpos, fun hlt => by rcases hm with h | h <;> grind⟩
+      ⟨hm1, hmb, hpos, fun hlt => by rcases hm with h | h <;> constructive_linarith⟩
     have hSm := hM m htop
     have hu' : IsUnimodal d := hu
     refine Rat.le_trans ?_ hSm
@@ -484,18 +485,18 @@ def size2 (z : Rat × Rat) : Rat := z.1 * z.1 + z.2 * z.2
 /-- **split, stretch part**: squared sizes multiply (Brahmagupta–Fibonacci).
     Not an RCL move: the move split was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `Complex.normSq_mul`. -/
 theorem size2_cmul (z w : Rat × Rat) : size2 (cmul z w) = size2 z * size2 w := by
-  unfold size2 cmul; simp only; grind
+  unfold size2 cmul; simp only; constructive_ring
 
 /-- **split, turn part**: unit arrows compose to a unit arrow. -/
 theorem turn_cmul (z w : Rat × Rat) (hz : size2 z = 1) (hw : size2 w = 1) : size2 (cmul z w) = 1 := by
-  rw [size2_cmul, hz, hw]; grind
+  rw [size2_cmul, hz, hw]; constructive_ring
 
 /-- The conjugate: the same stretch, the turn backwards. -/
 def conj (z : Rat × Rat) : Rat × Rat := (z.1, -z.2)
 
 /-- The relative turn of z against w is z·conj(w), as `bend_relative` uses. -/
 theorem relative_turn (c s c' s' : Rat) : cmul (c, s) (conj (c', s')) = (c * c' + s * s', s * c' - c * s') := by
-  unfold cmul conj; simp only [Prod.mk.injEq]; constructor <;> grind
+  unfold cmul conj; simp only [Prod.mk.injEq]; constructor <;> constructive_ring
 
 end Split
 

@@ -19,6 +19,7 @@
   9. No functor half power set: the size skeleton of H ∘ H ≅ P fails at sizes 0, 1, 2.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace OrderDial
 open CircleOp
@@ -31,21 +32,21 @@ open scoped CircleOp
 
 /-- The grouping-free, order-free, but repetition-counting corner: a ◯ₖ a = a only at 0 and the wall. -/
 theorem circK_idem_iff (k a : Int) : circK k a a = a ↔ a = 0 ∨ 1 + k * a = 0 := by
-  have e : circK k a a - a = a * (1 + k * a) := by simp only [circK]; grind
+  have e : circK k a a - a = a * (1 + k * a) := by simp only [circK]; constructive_ring
   constructor
   · intro h
-    have : a * (1 + k * a) = 0 := by rw [← e, h]; grind
+    have : a * (1 + k * a) = 0 := by rw [← e, h]; constructive_ring
     exact Int.mul_eq_zero.mp this
   · intro h
     have : a * (1 + k * a) = 0 := by
       rcases h with h | h <;> simp [h]
-    grind
+    constructive_linarith
 
 /-- So the circle operation counts repeats: 1 ◯ 1 = 3. -/
 theorem one_circ_one : (1 : Int) ◯ 1 = 3 := by decide
 
 /-- The wall −1 absorbs everything (the circle operation's zero, not its unit). -/
-theorem wall_absorbs (b : Int) : (-1 : Int) ◯ b = -1 := by simp only [circ]; grind
+theorem wall_absorbs (b : Int) : (-1 : Int) ◯ b = -1 := by simp only [circ]; constructive_ring
 
 /-! ## 2. Composition first: stretch-and-shift maps -/
 
@@ -57,41 +58,41 @@ def comp (p q : Int × Int) : Int × Int := (p.1 ◯ q.1, p.2 + (1 + p.1) * q.2)
 
 /-- `comp` really is composition (functoriality of the one-object category). -/
 theorem app_comp (p q : Int × Int) (x : Int) : app (comp p q) x = app p (app q x) := by
-  simp only [app, comp, circ]; grind
+  simp only [app, comp, circ]; constructive_ring
 
 theorem comp_id (p : Int × Int) : comp p (0, 0) = p ∧ comp (0, 0) p = p := by
   simp only [comp, circ]; constructor <;> (apply Prod.ext <;> simp)
 
 theorem comp_assoc (p q r : Int × Int) : comp (comp p q) r = comp p (comp q r) := by
-  simp only [comp, circ]; apply Prod.ext <;> simp <;> grind
+  simp only [comp, circ]; apply Prod.ext <;> simp <;> constructive_ring
 
 /-- The stretch parts never care about order. -/
 theorem stretch_order_free (p q : Int × Int) : (comp p q).1 = (comp q p).1 := circ_comm _ _
 
 /-- The order gap is a pure shift, equal to the wedge a·d − b·c. -/
 theorem order_gap (p q : Int × Int) : (comp p q).2 - (comp q p).2 = p.1 * q.2 - q.1 * p.2 := by
-  simp only [comp]; grind
+  simp only [comp]; constructive_ring
 
 /-- Two stretch-and-shifts commute exactly when their wedge vanishes. -/
 theorem commute_iff (p q : Int × Int) : comp p q = comp q p ↔ p.1 * q.2 = q.1 * p.2 := by
   constructor
-  · intro h; have := order_gap p q; rw [h] at this; grind
+  · intro h; have := order_gap p q; rw [h] at this; constructive_linarith
   · intro h; apply Prod.ext
     · exact stretch_order_free p q
-    · have := order_gap p q; grind
+    · have := order_gap p q; constructive_linarith
 
 /-- The k-family (stretch k·a, shift a; all about the wall −1/k) is a commuting slice, and it is ◯ₖ. -/
 theorem k_slice (k a b : Int) : comp (k * a, a) (k * b, b) = (k * circK k a b, circK k a b) := by
-  simp only [comp, circ, circK]; apply Prod.ext <;> simp <;> grind
+  simp only [comp, circ, circK]; apply Prod.ext <;> simp <;> constructive_ring
 
 theorem k_slice_commutes (k a b : Int) : comp (k * a, a) (k * b, b) = comp (k * b, b) (k * a, a) := by
-  rw [commute_iff]; simp; grind
+  rw [commute_iff]; simp; constructive_ring
 
 /-- Two stretches by 2 about different centres (0 and 1) do not commute. -/
 theorem different_centres : comp (1, 0) (1, -1) ≠ comp (1, -1) (1, 0) := by decide
 
 /-- Compounding: deposit-then-grow minus grow-then-deposit is the corner r·d. -/
-theorem compounding_corner (B r d : Int) : (B + d) * (1 + r) - (B * (1 + r) + d) = r * d := by grind
+theorem compounding_corner (B r d : Int) : (B + d) * (1 + r) - (B * (1 + r) + d) = r * d := by constructive_ring
 
 /-- A period's centre: if r·x* = −d then x* is fixed (the interest-only balance). -/
 theorem centre_fixed (r d x : Int) (h : r * x = -d) : app (r, d) x = x := by
@@ -126,13 +127,13 @@ open M2 in
 /-- Its order error is (α − β) times the commutator: the order part is a Lie bracket. -/
 theorem mut_comm (al be : Int) (x y : M2) :
     sub (mutAdd al be x y) (mutAdd al be y x) = smul (al - be) (sub (mul x y) (mul y x)) := by
-  apply ext' <;> simp only [mutAdd, add, sub, smul, mul] <;> grind
+  apply ext' <;> simp only [mutAdd, add, sub, smul, mul] <;> constructive_ring
 
 open M2 in
 /-- Every weighting stays flexible: (a ◯ b) ◯ a = a ◯ (b ◯ a). -/
 theorem mut_flexible (al be : Int) (x y : M2) :
     mutAdd al be (mutAdd al be x y) x = mutAdd al be x (mutAdd al be y x) := by
-  apply ext' <;> simp only [mutAdd, add, smul, mul] <;> grind
+  apply ext' <;> simp only [mutAdd, add, smul, mul] <;> constructive_ring
 
 def E11 : M2 := ⟨1, 0, 0, 0⟩
 def E12 : M2 := ⟨0, 1, 0, 0⟩
@@ -142,7 +143,7 @@ open M2 in
 /-- On E11, E12, E21 the grouping error is αβ times the fixed matrix [[1,0],[0,−1]]. -/
 theorem mut_assoc_error (al be : Int) :
     sub (mutAdd al be (mutAdd al be E12 E21) E11) (mutAdd al be E12 (mutAdd al be E21 E11)) = smul (al * be) ⟨1, 0, 0, -1⟩ := by
-  apply ext' <;> simp only [mutAdd, add, sub, smul, mul, E11, E12, E21] <;> grind
+  apply ext' <;> simp only [mutAdd, add, sub, smul, mul, E11, E12, E21] <;> constructive_ring
 
 open M2 in
 /-- So order-in-the-formula is associative on these three only at the ends αβ = 0. -/
@@ -153,15 +154,15 @@ theorem mut_assoc_only_at_ends (al be : Int) :
     have e := mut_assoc_error al be
     rw [h] at e
     have := congrArg M2.a e
-    simp only [sub, smul] at this; grind
+    simp only [sub, smul] at this; constructive_linarith
   · intro h
     have e := mut_assoc_error al be
     rw [h] at e
     apply ext'
-    · have := congrArg M2.a e; simp only [sub, smul] at this; grind
-    · have := congrArg M2.b e; simp only [sub, smul] at this; grind
-    · have := congrArg M2.c e; simp only [sub, smul] at this; grind
-    · have := congrArg M2.d e; simp only [sub, smul] at this; grind
+    · have := congrArg M2.a e; simp only [sub, smul] at this; constructive_linarith
+    · have := congrArg M2.b e; simp only [sub, smul] at this; constructive_linarith
+    · have := congrArg M2.c e; simp only [sub, smul] at this; constructive_linarith
+    · have := congrArg M2.d e; simp only [sub, smul] at this; constructive_linarith
 
 /-! ## 4. Anticommuting forces "at most once" -/
 
@@ -171,7 +172,7 @@ theorem anticommute_self_zero (x : M2) (h : mul x x = neg (mul x x)) : mul x x =
   have h1 := congrArg M2.a h; have h2 := congrArg M2.b h
   have h3 := congrArg M2.c h; have h4 := congrArg M2.d h
   simp only [neg] at h1 h2 h3 h4
-  apply ext' <;> simp only <;> omega
+  apply ext' <;> simp only <;> constructive_linarith
 
 def PX : M2 := ⟨0, 1, 1, 0⟩
 def PZ : M2 := ⟨1, 0, 0, -1⟩
@@ -190,21 +191,21 @@ def mulPow (l : Int) (f : Nat → Int) : Nat → Int := fun n => l ^ n * f n
 theorem pow_add' (l : Int) (n a : Nat) : l ^ (n + a) = l ^ n * l ^ a := by
   induction a with
   | zero => simp
-  | succ a ih => rw [← Nat.add_assoc, Int.pow_succ, ih, Int.pow_succ]; grind
+  | succ a ih => rw [← Nat.add_assoc, Int.pow_succ, ih, Int.pow_succ]; constructive_ring
 
 /-- Shifting after multiplying = λ^a times multiplying after shifting: the q-commutation yx = q·xy with q = λ^a. -/
 theorem weyl (a : Nat) (l : Int) (f : Nat → Int) (n : Nat) :
     shift a (mulPow l f) n = l ^ a * mulPow l (shift a f) n := by
-  simp only [shift, mulPow, pow_add']; grind
+  simp only [shift, mulPow, pow_add']; constructive_ring
 
 /-! ## 6. Kleisli composition and the k-sum -/
 
 /-- The k-sum distributes only where k·c·(c − 1)·a·b = 0. -/
 theorem ksum_distrib_gap (k a b c : Int) : circK k (c * a) (c * b) - c * circK k a b = k * a * b * c * (c - 1) := by
-  simp only [circK]; grind
+  simp only [circK]; constructive_ring
 
 /-- At k = 0 the k-sum is plain addition (bags: count paths). -/
-theorem ksum_zero (a b : Int) : circK 0 a b = a + b := by simp only [circK]; grind
+theorem ksum_zero (a b : Int) : circK 0 a b = a + b := by simp only [circK]; constructive_ring
 
 /-- At k = −1 on 0/1 values the k-sum is OR (relations: is there a path). -/
 theorem ksum_or (a b : Int) (ha : a = 0 ∨ a = 1) (hb : b = 0 ∨ b = 1) : circK (-1) a b = max a b := by
@@ -256,17 +257,17 @@ theorem xxyy_inversions : xxyy.map inv = [0, 1, 2, 2, 3, 4] := by decide
     (The case H(1) infinite is ruled out before this skeleton: H(1) injects into H(H 1), which has 2 elements.) -/
 theorem no_functor_half (h : Nat → Nat) (mono : ∀ n m, 1 ≤ n → n ≤ m → h n ≤ h m)
     (hh : ∀ n, n ≤ 2 → h (h n) = 2 ^ n) : False := by
-  have h0 := hh 0 (by omega); have h1 := hh 1 (by omega); have h2 := hh 2 (by omega)
+  have h0 := hh 0 (by constructive_linarith); have h1 := hh 1 (by constructive_linarith); have h2 := hh 2 (by constructive_linarith)
   simp at h0 h1 h2
   by_cases a0 : h 1 = 0
   · rw [a0] at h1
     have : h 2 = 1 := by rw [h1] at h0; exact h0
-    rw [this, a0] at h2; omega
+    rw [this, a0] at h2; constructive_linarith
   · have m := mono 1 (h 1) (Nat.le_refl 1) (by omega)
     rw [h1] at m
     have : h 1 = 1 ∨ h 1 = 2 := by omega
     rcases this with e | e
-    · rw [e, e] at h1; omega
-    · rw [e] at h1; rw [h1, h1] at h2; omega
+    · rw [e, e] at h1; constructive_linarith
+    · rw [e] at h1; rw [h1, h1] at h2; constructive_linarith
 
 end OrderDial

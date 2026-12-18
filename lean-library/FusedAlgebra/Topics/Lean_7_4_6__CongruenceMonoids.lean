@@ -35,6 +35,7 @@
 -/
 import FusedAlgebra.Topics.Lean_7_4_5__WholeNumberDial
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Animate
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CongruenceMonoids
 
@@ -68,7 +69,7 @@ theorem moved_origin_is_identity {a b c e : Int} (hb : b ≠ 0) (hc : a * a = a 
     (x : Int) : c + a * x + a * e + b * x * e = x := by
   have h := origin_moved_composition_eq_dial_after_shift hb hc he x e
   rw [Int.sub_self, CircleOp.circK_zero] at h
-  omega
+  constructive_linarith
 
 /-- **The origin sits on a whole number exactly at residue 1**: for a residue 1 ≤ a ≤ b, an integer e with
     b·e = 1 − a exists exactly when a = 1. So the regular congruence monoid 1 + bℕ (dial b of page 7.4.5) is the
@@ -79,10 +80,10 @@ theorem moved_origin_is_whole_iff_residue_one {a b : Int} (ha : 1 ≤ a) (hab : 
   constructor
   · rintro ⟨e, he⟩
     rcases Int.lt_or_le e 0 with h | h
-    · have : b * e ≤ b * (-1) := Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
-      omega
-    · have : 0 ≤ b * e := Int.mul_nonneg (by omega) h
-      omega
+    · have : b * e ≤ b * (-1) := Int.mul_le_mul_of_nonneg_left (by constructive_linarith) (by constructive_linarith)
+      constructive_linarith
+    · have : 0 ≤ b * e := Int.mul_nonneg (by constructive_linarith) h
+      constructive_linarith
   · rintro rfl; exact ⟨0, by simp⟩
 
 /-! ## 2. Multiples raise the dial, and only one way -/
@@ -177,7 +178,7 @@ theorem no_relabelling_between_low_and_high_dials {k k' : Nat} (hk : k ≤ 2) (h
   intro f
   have := every_irreducible_is_prime_transfers f ((every_irreducible_is_prime_on_dial_iff_le_two k).2 hk)
   have := (every_irreducible_is_prime_on_dial_iff_le_two k').1 this
-  omega
+  constructive_linarith
 
 /-- The same, read from the high dial: no dial from 3 up is a relabelling of a dial from 0 to 2. -/
 theorem no_relabelling_from_high_to_low_dial {k k' : Nat} (hk : k ≤ 2) (hk' : 3 ≤ k') :
@@ -185,6 +186,6 @@ theorem no_relabelling_from_high_to_low_dial {k k' : Nat} (hk : k ≤ 2) (hk' : 
   intro f
   have := every_irreducible_is_prime_transfers_back f ((every_irreducible_is_prime_on_dial_iff_le_two k).2 hk)
   have := (every_irreducible_is_prime_on_dial_iff_le_two k').1 this
-  omega
+  constructive_linarith
 
 end CongruenceMonoids

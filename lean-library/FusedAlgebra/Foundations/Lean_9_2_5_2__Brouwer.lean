@@ -18,6 +18,7 @@
 -/
 
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.Brouwer
 
@@ -26,7 +27,7 @@ open Lean.Grind Moves.Shortcuts Moves.Roots Moves.Animate Moves.Rouche
 theorem pos_of_ne {w : Rat × Rat} (h : ¬(w.1 = 0 ∧ w.2 = 0)) : 0 < size2 w := by
   rcases Classical.em (0 < size2 w) with h1 | h1
   · exact h1
-  · have e := size2_eq_zero (show size2 w = 0 by have := size2_nonneg w; grind)
+  · have e := size2_eq_zero (show size2 w = 0 by have := size2_nonneg w; constructive_linarith)
     exact absurd (by rw [e]; exact ⟨rfl, rfl⟩) h
 
 /-- On the rim, a map into the disc that moves the point pushes it inward: f(z) − z is within 90° of −z. By the
@@ -35,8 +36,8 @@ theorem rim_inward {z w : Rat × Rat} (hd : size2 w ≤ size2 z) (hm : ¬((csub 
     0 < dot (smul (-1) z) (csub w z) := by
   have hp := pos_of_ne hm
   have e : 2 * dot (smul (-1) z) (csub w z) = size2 z - size2 w + size2 (csub w z) := by
-    unfold dot smul csub size2; dsimp only; grind
-  grind
+    unfold dot smul csub size2; dsimp only; constructive_ring
+  constructive_linarith
 
 /-- **Brouwer's fixed point theorem in the plane, in moves (discrete form)**. Sample the rim of the disc at n points
     z i that go round the centre (−z turns a nonzero number of times), let f map those points into the disc, and

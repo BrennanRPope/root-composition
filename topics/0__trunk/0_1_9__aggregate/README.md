@@ -75,6 +75,39 @@ aggregate, this page). Nothing here adds a second operation.
 5. **The undo slides the window.** Taking the first element back out of a dial-k total is one composition with its
    undo (`differenceOnDial_chain_cons`): SQL's moving-aggregate step for window functions.
 
+## Each operation beside its picture
+
+![Compose, undo, aggregate and decompose as turns of a point in the plane](geometry.png)
+
+*Rebuild: `python3 figures.py` (also writes the 256-colour geometry.png).*
+
+Every operation here has an equation and a shape, and they say the same thing. A pair (re, im) is a point in the
+plane; an element x is the point (1, x) on the line re = 1; the value of any pair is the slope im/re of its ray. The
+figure is drawn on (k, d) = (0, 1), where multiplying points turns them (angles add) and stretches them (lengths
+multiply). On other dials the circles become the curves re² + k·re·im + d·im² = constant, and the turn is a skewed one
+along them.
+
+| Operation | Equation | What it does to the shape |
+|---|---|---|
+| Compose (panel 1) | a ∘ b = (a + b + k·ab)/(1 − d·ab); on d = 0, a + b + k·ab | multiply the points (1, a) and (1, b): the turns add; the answer is the slope of the new ray |
+| Undo (panel 2) | undo of a = −a/(1 + k·a) | the point whose turn cancels a's, so the product lands on the flat axis, slope 0; on k = 0 it is a's mirror across that axis. On dial k alone the same undo is the mirror line of [page 0.1.8](../0_1_8__undo/README.md) |
+| Aggregate (panel 3) | fold ∘ over x₁ … xₙ, carried as ∏(1 + xᵢ·ε) | a walk from (1, 0), one turn per element; the slope is read once, at the end, so a ray that passes straight up on the way does no harm |
+| Decompose (panel 4) | fill the cut branch with 0 | the same walk with that one turn left out (0 is the point (1, 0), which does not turn) |
+| Norm (panel 2's circle) | N(xy) = N(x)·N(y), with N = re² + k·re·im + d·im² | lengths multiply: the curve a point sits on times the curve of the next gives the curve of the product |
+
+On dial k alone the two pictures already on main still stand: the grid of picks in
+[axiom 1](../../../docs/AXIOMS.md) (1 + k·(a ∘ b) is the area of the (1 + k·a) by (1 + k·b) box) and composing lines
+y = (1 + k·a)x + a on [page 0.7](../0_7__slope-intercept/README.md).
+
+**Still without a picture beside the equation** (best first, the likeliest to draw well at the top):
+
+1. The window slide (`differenceOnDial_chain_cons`): the walk with its first turn undone. Easy from panel 3.
+2. The list level on a number system where order matters (quaternions): turns in three dimensions that don't commute.
+3. The height lift for s and p (x ↦ x^(2ˢ) of +): one curve used along an axis and across the axes.
+4. The tree level where grouping fails (octonions): no plane picture yet; the shape is the tree itself.
+5. Every proof step: the moves' and fields' doc comments have a plain-words and a formal part, but not yet a part
+   saying what the step does to the shape.
+
 ## Taking a composed value apart: the record keeps as much structure as the dials make matter
 
 ![Bag, list, tree: what each record lets you take out](record-ladder.png)

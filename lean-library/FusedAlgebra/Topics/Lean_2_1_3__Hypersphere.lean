@@ -41,6 +41,7 @@
        (There k is the light-like Kerr–Schild direction, not the trace dial.)
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Hypersphere
 open CircleOp
@@ -82,14 +83,14 @@ theorem tangent_sq (x y z : Int) :
 /-- **The norm multiplies** (Euler's four-square identity): what makes the polar split
     u = r·ω work on S³. -/
 theorem norm_mul (p q : Q) : norm (mul p q) = norm p * norm q := by
-  simp only [norm, mul]; grind
+  simp only [norm, mul]; constructive_ring
 
 /-! ## 2. Fock's map: a momentum p with |p|² = s lands on the unit 3-sphere -/
 
 /-- The point (2 p0 p, s − p0²)/(s + p0²) has length 1: |2 p0 p|² + (s − p0²)² = (s + p0²)². -/
 theorem fock_on_sphere (s p0 : Rat) :
     4 * p0 * p0 * s + (s - p0 * p0) * (s - p0 * p0) = (s + p0 * p0) * (s + p0 * p0) := by
-  grind
+  constructive_ring
 
 /-! ## 3. Kepler orbits are great circles, tilted by the eccentricity -/
 
@@ -97,7 +98,7 @@ theorem fock_on_sphere (s p0 : Rat) :
     (h p0)² + e² = 1, so (h p0, e) is the cosine and sine of the great circle's tilt. -/
 theorem kepler_tilt (E h2 e2 : Rat) (h : e2 = 1 + 2 * E * h2) :
     h2 * (-2 * E) + e2 = 1 := by
-  grind
+  constructive_linarith
 
 /-! ## 4. Level n holds n² orbital states -/
 
@@ -109,20 +110,20 @@ def deg : Nat → Nat
 theorem deg_eq (n : Nat) : deg n = n * n := by
   induction n with
   | zero => rfl
-  | succ n ih => simp only [deg, ih]; grind
+  | succ n ih => simp only [deg, ih]; constructive_ring
 
 /-! ## 5. Electric orbits: the disc radius is the circular orbit's speed -/
 
 /-- Circular orbit under k/r² (k = m = c = 1): γ v² r = 1 and L = γ v r give L·v = 1,
     so the disc's speed-radius k/L is exactly the speed v of the circular orbit with that L. -/
 theorem circular_L_v (g v r : Rat) (h : g * v * v * r = 1) : (g * v * r) * v = 1 := by
-  grind
+  constructive_linarith
 
 /-- Hence Sommerfeld's factor 1/(1 − (k/L)²) equals the circular orbit's γ² = 1/(1 − v²):
     the orbit's advance per lap equals that orbit's Thomas turn per lap. -/
 theorem sommerfeld_eq_thomas (L v : Rat) (h : L * v = 1) :
     1 - (1 / L) * (1 / L) = 1 - v * v := by
-  have hL : L ≠ 0 := by intro h0; rw [h0] at h; grind
+  have hL : L ≠ 0 := by intro h0; rw [h0] at h; constructive_linarith
   have e : 1 / L = v := by grind
   rw [e]
 
@@ -134,9 +135,9 @@ theorem sommerfeld_eq_thomas (L v : Rat) (h : L * v = 1) :
 theorem dirac_defect (κ α δ f : Rat) (hf0 : f ≠ 0)
     (hδ : δ * f = κ * (f - 1)) (hf : f * f * (κ * κ - α * α) = κ * κ) :
     (κ - δ) * (κ - δ) = κ * κ - α * α := by
-  have h1 : (κ - δ) * f = κ := by grind
+  have h1 : (κ - δ) * f = κ := by constructive_linarith
   have h2 : f * f * ((κ - δ) * (κ - δ)) = f * f * (κ * κ - α * α) := by
-    have : f * f * ((κ - δ) * (κ - δ)) = ((κ - δ) * f) * ((κ - δ) * f) := by grind
+    have : f * f * ((κ - δ) * (κ - δ)) = ((κ - δ) * f) * ((κ - δ) * f) := by constructive_ring
     rw [this, h1, hf]
   have hff : f * f ≠ 0 := by
     intro h0
@@ -152,22 +153,22 @@ def perihelionCoef (γ β : Rat) : Rat := 2 * (2 + 2 * γ - β)
 /-- PPN geodetic turn per circular orbit, 2π(γ + ½)M/r, in units of area/c² = πM/r. -/
 def geodeticCoef (γ : Rat) : Rat := 1 + 2 * γ
 
-theorem gr_perihelion : perihelionCoef 1 1 = 6 := by unfold perihelionCoef; grind
-theorem gr_geodetic : geodeticCoef 1 = 3 := by unfold geodeticCoef; grind
-theorem nordstrom_perihelion : perihelionCoef (-1) (1 / 2) = -1 := by unfold perihelionCoef; grind
-theorem nordstrom_geodetic : geodeticCoef (-1) = -1 := by unfold geodeticCoef; grind
+theorem gr_perihelion : perihelionCoef 1 1 = 6 := by unfold perihelionCoef; constructive_ring
+theorem gr_geodetic : geodeticCoef 1 = 3 := by unfold geodeticCoef; constructive_ring
+theorem nordstrom_perihelion : perihelionCoef (-1) (1 / 2) = -1 := by unfold perihelionCoef; constructive_linarith
+theorem nordstrom_geodetic : geodeticCoef (-1) = -1 := by unfold geodeticCoef; constructive_ring
 
 /-- **GR's orbit turns twice as much as its gyroscope** (first order). -/
-theorem gr_orbit_twice_gyro : perihelionCoef 1 1 = 2 * geodeticCoef 1 := by unfold perihelionCoef geodeticCoef; grind
+theorem gr_orbit_twice_gyro : perihelionCoef 1 1 = 2 * geodeticCoef 1 := by unfold perihelionCoef geodeticCoef; constructive_ring
 
 /-- In Nordström's scalar gravity the orbit turns exactly as much as its gyroscope
     (first order), as the electric orbit does exactly (§5). -/
-theorem nordstrom_orbit_eq_gyro : perihelionCoef (-1) (1 / 2) = geodeticCoef (-1) := by unfold perihelionCoef geodeticCoef; grind
+theorem nordstrom_orbit_eq_gyro : perihelionCoef (-1) (1 / 2) = geodeticCoef (-1) := by unfold perihelionCoef geodeticCoef; constructive_linarith
 
 /-- In general: perihelion − geodetic = 3 + 2γ − 2β. It vanishes for Nordström and is 3 for GR. -/
 theorem orbit_minus_gyro (γ β : Rat) :
     perihelionCoef γ β - geodeticCoef γ = 3 + 2 * γ - 2 * β := by
-  unfold perihelionCoef geodeticCoef; grind
+  unfold perihelionCoef geodeticCoef; constructive_ring
 
 /-! ## 8. Gravity's 6, split exactly -/
 
@@ -214,23 +215,23 @@ A probe in Schwarzschild, in Kerr-Schild form, has mass shell η(p,p) − (2M/r)
 The single copy (Coulomb) has η(p,p) − (2Q/r)(k·p) = −1: one power of k·p, not two. -/
 
 /-- The square has three pieces: Newton's pull E², the cross term 2E·p, and space p². -/
-theorem kp_square (e p : Rat) : (e + p) * (e + p) = e * e + 2 * (e * p) + p * p := by grind
+theorem kp_square (e p : Rat) : (e + p) * (e + p) = e * e + 2 * (e * p) + p * p := by constructive_ring
 
 /-- First-order turn per lap, in units of π M²/L², when the three pieces carry weights a, b, c
     (checked by simulated orbits, dcopy K7–K8). -/
 def ksCoef (a b c : Rat) : Rat := 4 * (b * b) + 2 * (a * c)
 
-theorem ks_all : ksCoef 1 1 1 = 6 := by unfold ksCoef; grind
-theorem ks_newton_only : ksCoef 1 0 0 = 0 := by unfold ksCoef; grind
-theorem ks_newton_space : ksCoef 1 0 1 = 2 := by unfold ksCoef; grind
-theorem ks_newton_cross : ksCoef 1 1 0 = 4 := by unfold ksCoef; grind
+theorem ks_all : ksCoef 1 1 1 = 6 := by unfold ksCoef; constructive_ring
+theorem ks_newton_only : ksCoef 1 0 0 = 0 := by unfold ksCoef; constructive_ring
+theorem ks_newton_space : ksCoef 1 0 1 = 2 := by unfold ksCoef; constructive_ring
+theorem ks_newton_cross : ksCoef 1 1 0 = 4 := by unfold ksCoef; constructive_ring
 
 /-- The single copy's cross term has strength 1 (Sommerfeld's 1); gravity's has strength 2, from the 2 in 2E·p,
     so it gives 2² = 4. With space's 2 that is the 6. -/
-theorem six_is_space_plus_square : (2 : Rat) + 2 * 2 * 1 = 6 := by grind
+theorem six_is_space_plus_square : (2 : Rat) + 2 * 2 * 1 = 6 := by constructive_ring
 
 /-- The clock-warp reading's special relativity (1) and energy pull (3) are the double copy's one square. -/
-theorem one_plus_three_is_square : (1 : Rat) + 3 = 2 * 2 := by grind
+theorem one_plus_three_is_square : (1 : Rat) + 3 = 2 * 2 := by constructive_ring
 
 /-- Completing the square in p_r (a canonical shift) turns the Kerr-Schild shell into a static one with
     1/A = 1 + φ + φ²/(1 − φ), which is 1/(1 − φ): Schwarzschild's clock factor, φ = 2M/r. -/

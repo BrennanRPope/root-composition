@@ -24,6 +24,7 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_9_2_5__TryMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.CameraQuery
 
@@ -64,7 +65,7 @@ theorem right_composition_keeps_eq {k c c' : R} (h : circK k c c' = 0) : KeepsEq
   constructor
   · intro e
     have back : ∀ v, circK k (circK k v c) c' = v := fun v => by
-      rw [CircleOp.circK_assoc, h]; unfold circK; grind
+      rw [CircleOp.circK_assoc, h]; unfold circK; constructive_ring
     have e' : circK k a c = circK k b c := e
     rw [← back a, ← back b, e']
   · intro e; rw [e]
@@ -81,8 +82,8 @@ theorem aside_keeps_zero_fst {r : Rat} (hr : r ≠ 0) : Keeps (scale r) (fun u =
   · intro h
     have : r⁻¹ * (r * u.1) = u.1 := by
       rw [← Semiring.mul_assoc, CommSemiring.mul_comm r⁻¹ r, yield_equal_one_from_product_with_inverse .second _ hr, Semiring.one_mul]
-    rw [← this, h]; grind
-  · intro h; rw [h]; grind
+    rw [← this, h]; constructive_ring
+  · intro h; rw [h]; constructive_ring
 
 theorem aside_keeps_zero_snd {r : Rat} (hr : r ≠ 0) : Keeps (scale r) (fun u => u.2 = 0) (fun v => v.2 = 0) := by
   intro u
@@ -98,14 +99,14 @@ theorem aside_keeps_sign_snd {r : Rat} (hr : 0 < r) : Keeps (scale r) (fun u => 
 
 /-- The turning stays: r·u lies on the ray of u (the cross term vanishes, and with r > 0 the signs agree). -/
 theorem aside_keeps_ray (r : Rat) (u : Rat × Rat) : (scale r u).1 * u.2 - (scale r u).2 * u.1 = 0 := by
-  simp only [scale_fst, scale_snd]; grind
+  simp only [scale_fst, scale_snd]; constructive_ring
 
 -- `aside_keeps_product` (Turning composes the same way after the move): same statement as `Moves.TryMoves.stretch_aside_cmul`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- **What it drops: the size.** A stretch of 2 multiplies the squared size by 4, so the move cannot be used to
     test a size. Kept as a bound on the move. -/
 theorem aside_drops_size : size2 (scale 2 (1, 0)) ≠ size2 ((1 : Rat), (0 : Rat)) := by
-  unfold size2 scale; simp only; grind
+  unfold size2 scale; simp only; constructive_linarith
 
 /-! ## 4. A query move can lose what a camera move keeps -/
 

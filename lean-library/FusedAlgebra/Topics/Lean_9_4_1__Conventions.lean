@@ -19,6 +19,7 @@
   quantities. It is Tsallis' additive duality q ↔ 2 − q.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Conventions
 
@@ -70,12 +71,12 @@ variable {R : Type} [Lean.Grind.CommRing R]
     a + b − ab are using k = −1; texts that write a + b + ab are using k = +1. The two are
     mirror images under a ↦ −a: a ∘₋ₖ b = −((−a) ∘ₖ (−b)). -/
 theorem circle_mirror (k a b : R) : circK (-k) a b = -(circK k (-a) (-b)) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- k = 1 is the plus convention (mathlib's `PreQuasiregular`), k = −1 the minus convention. -/
 theorem circle_conventions (a b : R) :
     circK 1 a b = a + b + a * b ∧ circK (-1) a b = a + b - a * b := by
-  unfold circK; constructor <;> grind
+  unfold circK; constructor <;> constructive_ring
 
 -- `circle_zero` (k = 0 is plain addition): same statement as `ShapeDependencies.addition_is_dial_zero`, kept there (one proof per fact, Dec 17, 2026).
 

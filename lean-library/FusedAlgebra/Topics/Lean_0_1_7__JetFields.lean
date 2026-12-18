@@ -53,6 +53,7 @@
   FusedAlgebra.Topics.Lean_0_1_7__JetFields to FusedAlgebra.lean's imports.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp.JetFields
 
@@ -77,20 +78,20 @@ def wmul (k : R) (x y : WDual R) : WDual R :=
 
 theorem wmul_comm (k : R) (x y : WDual R) : wmul k x y = wmul k y x := by
   obtain ⟨a, b⟩ := x; obtain ⟨c, d⟩ := y
-  simp only [wmul, WDual.mk.injEq]; constructor <;> grind
+  simp only [wmul, WDual.mk.injEq]; constructor <;> constructive_ring
 
 theorem wmul_assoc (k : R) (x y z : WDual R) :
     wmul k (wmul k x y) z = wmul k x (wmul k y z) := by
   obtain ⟨a, b⟩ := x; obtain ⟨c, d⟩ := y; obtain ⟨e, f⟩ := z
-  simp only [wmul, WDual.mk.injEq]; constructor <;> grind
+  simp only [wmul, WDual.mk.injEq]; constructor <;> constructive_ring
 
 /-- ε² = kε: the corner weight is the square of the infinitesimal. -/
 theorem eps_sq (k : R) : wmul k ⟨0, 1⟩ ⟨0, 1⟩ = ⟨0, k⟩ := by
-  simp only [wmul, WDual.mk.injEq]; constructor <;> grind
+  simp only [wmul, WDual.mk.injEq]; constructor <;> constructive_ring
 
 /-- **Units multiply by the circle operation**: (1 + aε)(1 + bε) = 1 + (a ◯[k] b)ε. -/
 theorem units_circK (k a b : R) : wmul k ⟨1, a⟩ ⟨1, b⟩ = ⟨1, circK k a b⟩ := by
-  simp only [wmul, circK, WDual.mk.injEq]; constructor <;> grind
+  simp only [wmul, circK, WDual.mk.injEq]; constructor <;> constructive_ring
 
 /-- With weight 1 the units multiply by the plain circle operation. -/
 theorem units_circ (a b : R) : wmul 1 ⟨1, a⟩ ⟨1, b⟩ = ⟨1, circ a b⟩ := by
@@ -120,11 +121,11 @@ theorem twoPt_weight_zero (x : WDual R) : twoPt 0 x = (x.re, x.re) := by
     R[ε]/(ε² − hε)). The forward difference of a product is that ε-part. -/
 theorem diff_leibniz (h f₀ f' g₀ g' : R) :
     (f₀ + h * f') * (g₀ + h * g') = f₀ * g₀ + h * (wmul h ⟨f₀, f'⟩ ⟨g₀, g'⟩).du := by
-  simp only [wmul]; grind
+  simp only [wmul]; constructive_ring
 
 /-- The dual numbers have no wall: 1 + aε always has the inverse 1 − aε. -/
 theorem dual_inverse (a : R) : wmul 0 ⟨1, a⟩ ⟨1, -a⟩ = ⟨1, 0⟩ := by
-  simp only [wmul, WDual.mk.injEq]; constructor <;> grind
+  simp only [wmul, WDual.mk.injEq]; constructor <;> constructive_ring
 
 end WDualRing
 
@@ -154,7 +155,7 @@ theorem wall_no_inverse (k a : K) (hw : 1 + k * a = 0) (y : WDual K) :
   have h2 := congrArg (fun z => z.re + k * z.du) h
   simp only [wmul] at h2
   have e : 1 * y.re + k * (1 * y.du + a * y.re + k * a * y.du)
-      = (1 + k * a) * (y.re + k * y.du) := by grind
+      = (1 + k * a) * (y.re + k * y.du) := by constructive_ring
   rw [e, hw] at h2
   grind
 
@@ -190,14 +191,14 @@ def jma (x y : Jet2 R) : Jet2 R :=
     (fg)'' = f''g + 2f'g' + fg'' (with f'' = 2·c2). -/
 theorem leibniz2 (x y : Jet2 R) :
     2 * (jmul x y).c2 = x.c0 * (2 * y.c2) + 2 * (x.c1 * y.c1) + (2 * x.c2) * y.c0 := by
-  simp only [jmul]; grind
+  simp only [jmul]; constructive_ring
 
 /-- The circle operation of jets is multiplication through 1 + x, as everywhere else. -/
 theorem jma_lift (x y : Jet2 R) :
     jmul ⟨1 + x.c0, x.c1, x.c2⟩ ⟨1 + y.c0, y.c1, y.c2⟩
       = ⟨1 + (jma x y).c0, (jma x y).c1, (jma x y).c2⟩ := by
   obtain ⟨a, b, c⟩ := x; obtain ⟨d, e, f⟩ := y
-  simp only [jmul, jma, Jet2.mk.injEq]; refine ⟨?_, ?_, ?_⟩ <;> grind
+  simp only [jmul, jma, Jet2.mk.injEq]; refine ⟨?_, ?_, ?_⟩ <;> constructive_ring
 
 /-- **Jet order = cube depth.** Three relative 2-jets (no constant term)
     the circle operation to their sum plus the three pair corners; the triple corner, which
@@ -205,7 +206,7 @@ theorem jma_lift (x y : Jet2 R) :
 theorem cube_depth_two (a₁ b₁ a₂ b₂ a₃ b₃ : R) :
     jma ⟨0, a₁, b₁⟩ (jma ⟨0, a₂, b₂⟩ ⟨0, a₃, b₃⟩)
       = ⟨0, a₁ + a₂ + a₃, (b₁ + b₂ + b₃) + (a₁ * a₂ + a₁ * a₃ + a₂ * a₃)⟩ := by
-  simp only [jma, Jet2.mk.injEq]; refine ⟨?_, ?_, ?_⟩ <;> grind
+  simp only [jma, Jet2.mk.injEq]; refine ⟨?_, ?_, ?_⟩ <;> constructive_ring
 
 /-- At order 1 only layer 1 survives: relative jets just add. -/
 theorem cube_depth_one (a₁ a₂ a₃ : R) :
@@ -215,7 +216,7 @@ theorem cube_depth_one (a₁ a₂ a₃ : R) :
 /-- **No wall in jet space.** A relative jet ν has the finite way back
     −ν + ν² (the geometric series stops because ε³ = 0). -/
 theorem nilpotent_inverse (a b : R) : jma ⟨0, a, b⟩ ⟨0, -a, -b + a * a⟩ = ⟨0, 0, 0⟩ := by
-  simp only [jma, Jet2.mk.injEq]; refine ⟨?_, ?_, ?_⟩ <;> grind
+  simp only [jma, Jet2.mk.injEq]; refine ⟨?_, ?_, ?_⟩ <;> constructive_ring
 
 end Jet2Ring
 
@@ -259,7 +260,7 @@ def M3.det (X : M3 R) : R :=
 theorem det_one_add_smul (h : R) (X : M3 R) :
     (X.step h).det = 1 + h * X.tr + h^2 * X.e2 + h^3 * X.det := by
   obtain ⟨a, b, c, d, e, f, g, k, i⟩ := X
-  simp only [M3.step, M3.det, det9, M3.tr, M3.e2]; grind
+  simp only [M3.step, M3.det, det9, M3.tr, M3.e2]; constructive_ring
 
 /-- A diagonal gradient (principal axes): stretch rates a, b, c. -/
 def diag3 (a b c : R) : M3 R := ⟨a, 0, 0, 0, b, 0, 0, 0, c⟩
@@ -268,7 +269,7 @@ def diag3 (a b c : R) : M3 R := ⟨a, 0, 0, 0, b, 0, 0, 0, c⟩
     det(I + h·diag(a,b,c)) = 1 + (ha ◯ hb ◯ hc). -/
 theorem det_diag_cube (h a b c : R) :
     ((diag3 a b c).step h).det = 1 + circ (circ (h * a) (h * b)) (h * c) := by
-  simp only [diag3, M3.step, M3.det, det9, circ]; grind
+  simp only [diag3, M3.step, M3.det, det9, circ]; constructive_ring
 
 /-- The layers of a diagonal gradient are the cube's layers of (a, b, c). -/
 theorem diag_layers (a b c : R) :
@@ -286,21 +287,21 @@ theorem cayley_hamilton (X : M3 R) :
      X3.m33 - X.tr*X2.m33 + X.e2*X.m33 - X.det = 0) := by
   obtain ⟨a, b, c, d, e, f, g, k, i⟩ := X
   simp only [M3.mul, M3.tr, M3.e2, M3.det, det9]
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> grind
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> constructive_ring
 
 /-- For an incompressible gradient, tr(X²) = −2Q. -/
 theorem tr_sq_traceless (X : M3 R) (h0 : X.tr = 0) : (X.mul X).tr = -2 * X.e2 := by
   obtain ⟨a, b, c, d, e, f, g, k, i⟩ := X
   simp only [M3.mul, M3.tr, M3.e2] at h0 ⊢
   have : i = -a - e := by grind
-  subst this; grind
+  subst this; constructive_ring
 
 /-- For an incompressible gradient, tr(X³) = 3R. -/
 theorem tr_cube_traceless (X : M3 R) (h0 : X.tr = 0) : (X.mul (X.mul X)).tr = 3 * X.det := by
   obtain ⟨a, b, c, d, e, f, g, k, i⟩ := X
   simp only [M3.mul, M3.tr, M3.det, det9] at h0 ⊢
   have : i = -a - e := by grind
-  subst this; grind
+  subst this; constructive_ring
 
 /-- The vorticity vector ω = curl u read off the gradient. -/
 def M3.vort (X : M3 R) : R × R × R := (X.m32 - X.m23, X.m13 - X.m31, X.m21 - X.m12)
@@ -331,7 +332,7 @@ theorem e2_vorticity_strain (X : M3 R) (h0 : X.tr = 0) :
   simp only [M3.tr] at h0
   have : i = -a - e := by grind
   subst this
-  simp only [M3.e2, vsq, M3.vort, M3.symm2, M3.fsq]; grind
+  simp only [M3.e2, vsq, M3.vort, M3.symm2, M3.fsq]; constructive_ring
 
 /-- **Layer 3, the far corner, is strain self-amplification plus vortex
     stretching.** For P = 0: 8R = det T + ω·Tω, that is,
@@ -342,19 +343,19 @@ theorem det_vorticity_strain (X : M3 R) (h0 : X.tr = 0) :
   simp only [M3.tr] at h0
   have : i = -a - e := by grind
   subst this
-  simp only [M3.det, det9, quad, M3.vort, M3.symm2]; grind
+  simp only [M3.det, det9, quad, M3.vort, M3.symm2]; constructive_ring
 
 /-- For a symmetric traceless S (a pure strain), tr(S³) = 3·det S. -/
 theorem sym_tr_cube (a b c e f : R) :
     let S : M3 R := ⟨a, b, c, b, e, f, c, f, -a - e⟩
     (S.mul (S.mul S)).tr = 3 * S.det := by
-  simp only [M3.mul, M3.tr, M3.det, det9]; grind
+  simp only [M3.mul, M3.tr, M3.det, det9]; constructive_ring
 
 /-- For a pure traceless strain, −2Q is the sum of the squares of its entries. -/
 theorem sym_e2_sumsq (a b c e f : R) :
     let S : M3 R := ⟨a, b, c, b, e, f, c, f, -a - e⟩
     (-2) * S.e2 = S.fsq := by
-  simp only [M3.e2, M3.fsq]; grind
+  simp only [M3.e2, M3.fsq]; constructive_ring
 
 /-- A square is never negative (core Lean has no ready-made lemma for it). -/
 theorem sq_nonneg_int (a : Int) : 0 ≤ a * a := by
@@ -376,7 +377,7 @@ theorem sym_e2_nonpos (a b c e f : Int) :
   generalize a * a = p1 at h h1; generalize b * b = p2 at h h2
   generalize c * c = p3 at h h3; generalize e * e = p4 at h h4
   generalize f * f = p5 at h h5; generalize (-a - e) * (-a - e) = p6 at h h6
-  omega
+  constructive_linarith
 
 end M3Ring
 
@@ -405,13 +406,13 @@ def M3.addS (X Y : M3 R) (t : R) : M3 R :=
 theorem e2_expand (X Y : M3 R) (t : R) :
     (X.addS Y t).e2 = X.e2 + t * dE2 X Y + t^2 * Y.e2 := by
   obtain ⟨a, b, c, d, e, f, g, k, i⟩ := X; obtain ⟨a', b', c', d', e', f', g', k', i'⟩ := Y
-  simp only [M3.addS, M3.e2, dE2]; grind
+  simp only [M3.addS, M3.e2, dE2]; constructive_ring
 
 /-- dDet really is the first-order part of det (the second-order part is dDet Y X). -/
 theorem det_expand (X Y : M3 R) (t : R) :
     (X.addS Y t).det = X.det + t * dDet X Y + t^2 * dDet Y X + t^3 * Y.det := by
   obtain ⟨a, b, c, d, e, f, g, k, i⟩ := X; obtain ⟨a', b', c', d', e', f', g', k', i'⟩ := Y
-  simp only [M3.addS, M3.det, dDet, det9]; grind
+  simp only [M3.addS, M3.det, dDet, det9]; constructive_ring
 
 /-- Three times the restricted Euler velocity: 3·dA/dt = −3A² + tr(A²)·I
     (self-advection plus the isotropic part of the pressure Hessian). -/
@@ -422,7 +423,7 @@ def reStep (X : M3 R) : M3 R :=
 
 /-- The flow keeps the gradient incompressible. -/
 theorem re_traceless (X : M3 R) : (reStep X).tr = 0 := by
-  simp only [reStep, M3.tr]; grind
+  simp only [reStep, M3.tr]; constructive_ring
 
 /-- **Layer 2 is driven by layer 3**: 3·dQ/dt = 9R (so dQ/dt = 3R). -/
 theorem re_dQ (X : M3 R) (h0 : X.tr = 0) : dE2 X (reStep X) = 9 * X.det := by
@@ -430,7 +431,7 @@ theorem re_dQ (X : M3 R) (h0 : X.tr = 0) : dE2 X (reStep X) = 9 * X.det := by
   simp only [M3.tr] at h0
   have : i = -a - e := by grind
   subst this
-  simp only [dE2, reStep, M3.mul, M3.tr, M3.det, det9]; grind
+  simp only [dE2, reStep, M3.mul, M3.tr, M3.det, det9]; constructive_ring
 
 /-- **Layer 3 is driven by layer 2 squared**: 3·dR/dt = −2Q² (so dR/dt = −⅔Q²). -/
 theorem re_dR (X : M3 R) (h0 : X.tr = 0) : dDet X (reStep X) = -2 * X.e2^2 := by
@@ -438,7 +439,7 @@ theorem re_dR (X : M3 R) (h0 : X.tr = 0) : dDet X (reStep X) = -2 * X.e2^2 := by
   simp only [M3.tr] at h0
   have : i = -a - e := by grind
   subst this
-  simp only [dDet, reStep, M3.mul, M3.tr, M3.e2, det9]; grind
+  simp only [dDet, reStep, M3.mul, M3.tr, M3.e2, det9]; constructive_ring
 
 /-- **The discriminant is conserved**: along restricted Euler,
     d/dt (27R² + 4Q³) = 54R·R' + 12Q²·Q' = 0. 27R² + 4Q³ is minus the
@@ -446,7 +447,7 @@ theorem re_dR (X : M3 R) (h0 : X.tr = 0) : dDet X (reStep X) = -2 * X.e2^2 := by
     Vieillefosse tail. -/
 theorem re_conserved (X : M3 R) (h0 : X.tr = 0) :
     54 * X.det * dDet X (reStep X) + 12 * X.e2^2 * dE2 X (reStep X) = 0 := by
-  rw [re_dQ X h0, re_dR X h0]; grind
+  rw [re_dQ X h0, re_dR X h0]; constructive_ring
 
 end RestrictedEuler
 
@@ -468,12 +469,12 @@ def M2.det (X : M2 R) : R := X.m11*X.m22 - X.m12*X.m21
 /-- The 2D step: det(I + hX) = 1 + h·P + h²·Q, the square (1, 2, 1). -/
 theorem det2_step (h : R) (X : M2 R) :
     (1 + h*X.m11)*(1 + h*X.m22) - (h*X.m12)*(h*X.m21) = 1 + h * X.tr + h^2 * X.det := by
-  simp only [M2.tr, M2.det]; grind
+  simp only [M2.tr, M2.det]; constructive_ring
 
 /-- In 2D an incompressible gradient has no third invariant: tr(X³) = 0. -/
 theorem tr_cube_2d (a b c : R) :
     ((⟨a, b, c, -a⟩ : M2 R).mul ((⟨a, b, c, -a⟩ : M2 R).mul ⟨a, b, c, -a⟩)).tr = 0 := by
-  simp only [M2.mul, M2.tr]; grind
+  simp only [M2.mul, M2.tr]; constructive_ring
 
 /-- **2D restricted Euler is frozen**: −2A² + tr(A²)·I = 0 for every traceless
     2×2 gradient, so the self-advection is cancelled exactly by the pressure. -/
@@ -481,7 +482,7 @@ theorem re2_frozen (a b c : R) :
     let X : M2 R := ⟨a, b, c, -a⟩
     let X2 := X.mul X
     (-2)*X2.m11 + X2.tr = 0 ∧ (-2)*X2.m12 = 0 ∧ (-2)*X2.m21 = 0 ∧ (-2)*X2.m22 + X2.tr = 0 := by
-  simp only [M2.mul, M2.tr]; refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+  simp only [M2.mul, M2.tr]; refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
 
 end TwoD
 
@@ -502,13 +503,13 @@ def minor (u v : Nat → Nat → R) (i j : Nat) : R :=
 /-- The shift is the corner: S₁Δ₂v = Δ₂v + Δ₁Δ₂v (shift = 1 + Δ). -/
 theorem shift_is_corner (v : Nat → Nat → R) (i j : Nat) :
     d2 v (i + 1) j = d2 v i j + d1 (d2 v) i j := by
-  simp only [d1, d2]; grind
+  simp only [d1, d2]; constructive_ring
 
 /-- **The corner-kept minor is an exact discrete divergence:**
     minor = Δ₁(u·Δ₂v) − Δ₂(u·Δ₁v). -/
 theorem minor_is_divergence (u v : Nat → Nat → R) (i j : Nat) :
     minor u v i j = d1 (fun i j => u i j * d2 v i j) i j - d2 (fun i j => u i j * d1 v i j) i j := by
-  simp only [minor, d1, d2]; grind
+  simp only [minor, d1, d2]; constructive_ring
 
 /-- Finite sum f 0 + ⋯ + f (n−1). -/
 def sumTo (f : Nat → R) : Nat → R
@@ -518,14 +519,14 @@ def sumTo (f : Nat → R) : Nat → R
 theorem sumTo_sub (f g : Nat → R) (n : Nat) :
     sumTo (fun k => f k - g k) n = sumTo f n - sumTo g n := by
   induction n with
-  | zero => simp only [sumTo]; grind
-  | succ n ih => simp only [sumTo]; rw [ih]; grind
+  | zero => simp only [sumTo]; constructive_ring
+  | succ n ih => simp only [sumTo]; rw [ih]; constructive_ring
 
 theorem sumTo_telescope (G : Nat → R) (n : Nat) :
     sumTo (fun k => G (k + 1) - G k) n = G n - G 0 := by
   induction n with
-  | zero => simp only [sumTo]; grind
-  | succ n ih => simp only [sumTo]; rw [ih]; grind
+  | zero => simp only [sumTo]; constructive_ring
+  | succ n ih => simp only [sumTo]; rw [ih]; constructive_ring
 
 theorem sumTo_congr (f g : Nat → R) (n : Nat) (h : ∀ k, f k = g k) : sumTo f n = sumTo g n := by
   have : f = g := funext h
@@ -555,17 +556,17 @@ theorem box_minor_zero (u v : Nat → Nat → R) (n : Nat)
     intro i
     have h1 := pu2 i 0; have h2 := pv2 (i + 1) 0; have h3 := pv2 i 0
     simp only [Nat.zero_add] at h1 h2 h3
-    simp only [g', d1]; rw [h1, h2, h3]; grind
+    simp only [g', d1]; rw [h1, h2, h3]; constructive_ring
   have e4 : sumTo (fun i => sumTo (fun j => minor u v i j) n) n
       = sumTo (fun i => sumTo (fun j => g (i + 1) j) n - sumTo (fun j => g i j) n) n := by
-    apply sumTo_congr; intro i; rw [inner i, wrapj i]; grind
+    apply sumTo_congr; intro i; rw [inner i, wrapj i]; constructive_ring
   rw [e4, sumTo_telescope (fun i => sumTo (fun j => g i j) n)]
   have wrapi : sumTo (fun j => g n j) n = sumTo (fun j => g 0 j) n := by
     apply sumTo_congr; intro j
     have h1 := pu1 0 j; have h2 := pv1 0 (j + 1); have h3 := pv1 0 j
     simp only [Nat.zero_add] at h1 h2 h3
     simp only [g, d2]; rw [h1, h2, h3]
-  rw [wrapi]; grind
+  rw [wrapi]; constructive_ring
 
 end Grid
 

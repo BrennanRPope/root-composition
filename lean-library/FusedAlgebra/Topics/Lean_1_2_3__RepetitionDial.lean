@@ -34,6 +34,7 @@
   SizeDialResidual.distinct_times_doubled.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace RepetitionDial
 
@@ -71,7 +72,7 @@ def gbinom (a : Rat) : Nat → Rat
 
 theorem natCast_succ_pos (n : Nat) : (0 : Rat) < (n : Rat) + 1 := by
   have : (0 : Rat) ≤ (n : Rat) := by exact_mod_cast Nat.zero_le n
-  grind
+  constructive_linarith
 
 /-- **The binomial series is the cell polynomial.** For k ≠ 0,
     C(1/k, n)·kⁿ = ∏_{j<n}(1 − jk)/n!. -/
@@ -80,7 +81,7 @@ theorem gbinom_cells (k : Rat) (hk : k ≠ 0) (n : Nat) :
   induction n with
   | zero => simp [gbinom, cellCoeff]
   | succ n ih =>
-    have hn : (n : Rat) + 1 ≠ 0 := by have := natCast_succ_pos n; grind
+    have hn : (n : Rat) + 1 ≠ 0 := by have := natCast_succ_pos n; constructive_linarith
     simp only [gbinom, cellCoeff]
     rw [← ih, Rat.pow_succ]
     grind
@@ -88,7 +89,7 @@ theorem gbinom_cells (k : Rat) (hk : k ≠ 0) (n : Nat) :
 /-- At k = 0 each step divides by n + 1: the coefficients are 1/n! (e^x). -/
 theorem cellCoeff_zero_succ (n : Nat) :
     cellCoeff 0 (n + 1) = cellCoeff 0 n / ((n : Rat) + 1) := by
-  simp only [cellCoeff]; grind
+  simp only [cellCoeff]; constructive_linarith
 
 /-- k = 1: one exclusive cell, so no element twice (coefficient of x² is 0). -/
 theorem cellCoeff_one_two : cellCoeff 1 2 = 0 := by decide +kernel
@@ -98,7 +99,7 @@ theorem cellCoeff_neg_one (n : Nat) : cellCoeff (-1) n = 1 := by
   induction n with
   | zero => rfl
   | succ n ih =>
-    have hn : (n : Rat) + 1 ≠ 0 := by have := natCast_succ_pos n; grind
+    have hn : (n : Rat) + 1 ≠ 0 := by have := natCast_succ_pos n; constructive_linarith
     simp only [cellCoeff, ih]
     grind
 
@@ -108,18 +109,18 @@ theorem cellCoeff_neg_one (n : Nat) : cellCoeff (-1) n = 1 := by
 theorem cap_at_m (m : Nat) (hm : 0 < m) (n : Nat) (hn : m < n) :
     cellCoeff (1 / (m : Rat)) n = 0 := by
   induction n with
-  | zero => omega
+  | zero => constructive_linarith
   | succ n ih =>
     simp only [cellCoeff]
     by_cases h : m = n
     · subst h
       have hm' : (m : Rat) ≠ 0 := by
         have : (0 : Rat) < (m : Rat) := by exact_mod_cast hm
-        grind
+        constructive_linarith
       have : (1 : Rat) - (m : Rat) * (1 / (m : Rat)) = 0 := by grind
-      rw [this]; grind
+      rw [this]; constructive_linarith
     · have : m < n := by omega
-      rw [ih this]; grind
+      rw [ih this]; constructive_linarith
 
 /-- Ways to put n copies in m exclusive cells (each cell at most one). -/
 def excl : Nat → Nat → Nat
@@ -140,17 +141,17 @@ theorem excl_zero_right (m : Nat) : excl m 0 = 1 := by cases m <;> rfl
 theorem excl_over (m n : Nat) (h : m < n) : excl m n = 0 := by
   induction m generalizing n with
   | zero => cases n with
-    | zero => omega
+    | zero => constructive_linarith
     | succ n => rfl
   | succ m ih => cases n with
-    | zero => omega
-    | succ n => simp only [excl]; rw [ih (n + 1) (by omega), ih n (by omega)]
+    | zero => constructive_linarith
+    | succ n => simp only [excl]; rw [ih (n + 1) (by constructive_linarith), ih n (by constructive_linarith)]
 
 /-- **Bosonic cells never cap:** any number of copies has a way in. -/
 theorem bose_pos (m n : Nat) : 0 < bose (m + 1) n := by
   induction n with
   | zero => cases m <;> simp [bose]
-  | succ n ih => simp only [bose]; omega
+  | succ n ih => simp only [bose]; constructive_linarith
 
 /-- One bosonic cell: exactly one way for every n (that is 1/(1 − x)). -/
 theorem bose_zero_succ (n : Nat) : bose 0 (n + 1) = 0 := by simp [bose]
@@ -161,7 +162,7 @@ theorem bose_one (n : Nat) : bose 1 n = 1 := by
   | succ n ih => simp [bose, ih]
 
 /-- One exclusive cell: one way for 0 or 1 copy, none for 2 or more. -/
-theorem excl_one_two (n : Nat) : excl 1 (n + 2) = 0 := excl_over 1 (n + 2) (by omega)
+theorem excl_one_two (n : Nat) : excl 1 (n + 2) = 0 := excl_over 1 (n + 2) (by constructive_linarith)
 
 /-- Absorption: (n + 1)·C(m, n + 1) = (m − n)·C(m, n). -/
 theorem excl_absorb (m n : Nat) :
@@ -177,7 +178,7 @@ theorem excl_absorb (m n : Nat) :
       have h1 := ih 0
       simp only [excl, excl_zero_right] at h1 ⊢
       push_cast at h1 ⊢
-      grind
+      constructive_linarith
     | succ n =>
       have h1 := ih (n + 1)
       have h2 := ih n
@@ -191,11 +192,11 @@ theorem cells_exclusive (m : Nat) (hm : 0 < m) (n : Nat) :
     cellCoeff (1 / (m : Rat)) n * (m : Rat) ^ n = (excl m n : Rat) := by
   have hm' : (m : Rat) ≠ 0 := by
     have : (0 : Rat) < (m : Rat) := by exact_mod_cast hm
-    grind
+    constructive_linarith
   induction n with
   | zero => simp [cellCoeff, excl_zero_right]
   | succ n ih =>
-    have hn : (n : Rat) + 1 ≠ 0 := by have := natCast_succ_pos n; grind
+    have hn : (n : Rat) + 1 ≠ 0 := by have := natCast_succ_pos n; constructive_linarith
     have hab := excl_absorb m n
     have habQ : ((n : Rat) + 1) * (excl m (n + 1) : Rat) = ((m : Rat) - n) * (excl m n : Rat) := by
       have := congrArg (fun z : Int => (z : Rat)) hab
@@ -215,8 +216,8 @@ theorem unlimited_when_nonpos (k : Rat) (hk : k ≤ 0) : ∀ n, 0 < cellCoeff k 
   | succ n ih =>
     simp only [cellCoeff]
     have h0 : (0 : Rat) ≤ (n : Rat) := by exact_mod_cast Nat.zero_le n
-    have hnk : 0 ≤ (n : Rat) * (-k) := Rat.mul_nonneg h0 (by grind)
-    have hf : 0 < 1 - (n : Rat) * k := by grind
+    have hnk : 0 ≤ (n : Rat) * (-k) := Rat.mul_nonneg h0 (by constructive_linarith)
+    have hf : 0 < 1 - (n : Rat) * k := by constructive_linarith
     have hinv : 0 < ((n : Rat) + 1)⁻¹ := Rat.inv_pos.mpr (natCast_succ_pos n)
     have := Rat.mul_pos (Rat.mul_pos ih hf) hinv
     rw [Rat.div_def]; exact this
@@ -248,7 +249,7 @@ end Occupation
 /-- With w(1 + w) = 1/x² (u = 1/x) and n = 1/(w + 1/2), a constant gap
     1/n − 1/x = k means w + 1/2 − k = u, so −2kw + (1/2 − k)² = 0. -/
 theorem semion_one_density (k w : Rat) (h : (w + 1/2 - k) ^ 2 = w * (1 + w)) :
-    -2 * k * w + (1/2 - k) ^ 2 = 0 := by grind
+    -2 * k * w + (1/2 - k) ^ 2 = 0 := by constructive_linarith
 
 /-- **No constant k for semions:** two different densities cannot share one gap k. -/
 theorem semion_no_constant_k (k w₁ w₂ : Rat) (hne : w₁ ≠ w₂)
@@ -256,13 +257,13 @@ theorem semion_no_constant_k (k w₁ w₂ : Rat) (hne : w₁ ≠ w₂)
     False := by
   have e₁ := semion_one_density k w₁ h₁
   have e₂ := semion_one_density k w₂ h₂
-  have hk : k * (w₁ - w₂) = 0 := by grind
+  have hk : k * (w₁ - w₂) = 0 := by constructive_linarith
   have hd : w₁ - w₂ ≠ 0 := by grind
   have k0 : k = 0 := by
     rcases Rat.mul_eq_zero.mp hk with h | h
     · exact h
     · exact absurd h hd
   subst k0
-  grind
+  constructive_linarith
 
 end RepetitionDial

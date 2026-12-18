@@ -20,6 +20,7 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Curves
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 namespace Moves.Jensen
 open Lean.Grind Moves.Curves
 
@@ -35,13 +36,13 @@ theorem yield_bound_by_line (φ : Rat → Rat) (s b : Rat) (l : List (Rat × Rat
 theorem jensen (φ : Rat → Rat) (l : List (Rat × Rat)) (hw : ∀ q ∈ l, 0 ≤ q.1) (m s : Rat)
     (hm : wsum l = m * wtot l) (hs : ∀ x, φ m + s * (x - m) ≤ φ x) :
     φ m * wtot l ≤ wsum (mapv φ l) := by
-  have k := yield_bound_by_line φ s (φ m - s * m) l hw (fun q _ => by have := hs q.2; grind)
-  rw [hm] at k; grind
+  have k := yield_bound_by_line φ s (φ m - s * m) l hw (fun q _ => by have := hs q.2; constructive_linarith)
+  rw [hm] at k; constructive_linarith
 
 /-- The plain proof, for the side-by-side: one induction that carries the line and the weights together. -/
 theorem jensen_plain (φ : Rat → Rat) (m s : Rat) (hs : ∀ x, φ m + s * (x - m) ≤ φ x) :
     ∀ l : List (Rat × Rat), (∀ q ∈ l, 0 ≤ q.1) → s * wsum l + (φ m - s * m) * wtot l ≤ wsum (mapv φ l)
-  | [] => fun _ => by simp only [mapv, List.map, wsum, wtot]; grind
+  | [] => fun _ => by simp only [mapv, List.map, wsum, wtot]; constructive_linarith
   | q :: l => fun hw => by
     have ih := jensen_plain φ m s hs l (fun r hr => hw r (List.mem_cons_of_mem _ hr))
     have h1 := yield_product_monotone_in_one_input .weak .second (hs q.2) (hw q List.mem_cons_self)
@@ -51,7 +52,7 @@ theorem jensen_plain (φ : Rat → Rat) (m s : Rat) (hs : ∀ x, φ m + s * (x -
     at least the square of the average (the spread can't be negative). -/
 theorem jensen_square (l : List (Rat × Rat)) (hw : ∀ q ∈ l, 0 ≤ q.1) (m : Rat) (hm : wsum l = m * wtot l) :
     m * m * wtot l ≤ wsum (mapv (fun x => x * x) l) :=
-  jensen (fun x => x * x) l hw m (2 * m) hm (fun x => by have := Moves.Missing.sq_nonneg (x - m); grind)
+  jensen (fun x => x * x) l hw m (2 * m) hm (fun x => by have := Moves.Missing.sq_nonneg (x - m); constructive_linarith)
 
 example : (5 : Rat) * 5 * wtot [(1, 3), (1, 7)] ≤ wsum (mapv (fun x => x * x) [(1, 3), (1, 7)]) :=
   jensen_square [(1, 3), (1, 7)] (by decide) 5 (by decide +kernel)

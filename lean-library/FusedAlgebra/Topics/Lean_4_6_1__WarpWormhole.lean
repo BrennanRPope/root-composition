@@ -15,6 +15,7 @@
      the union rule ∘₋₁.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace WarpWormhole
 open CircleOp
@@ -25,8 +26,8 @@ open CircleOp
 sum of their squares, so the Eulerian energy density e2/8π can never be positive. -/
 theorem zero_expansion_cross_term (a b c : Rat) (h : a + b + c = 0) :
     2 * (a * b + b * c + c * a) = -(a * a + b * b + c * c) := by
-  have hc : c = -a - b := by grind
-  subst hc; grind
+  have hc : c = -a - b := by constructive_linarith
+  subst hc; constructive_ring
 
 /-! ## 2. Sideways shear of a one-direction river -/
 
@@ -34,13 +35,13 @@ theorem zero_expansion_cross_term (a b c : Rat) (h : a + b + c = 0) :
 Its cross term (sum of the three principal 2×2 minors) is −(s₁² + s₂²). -/
 theorem shear_cross_term (p s1 s2 : Rat) :
     (p * 0 - s1 * s1) + (p * 0 - s2 * s2) + (0 * 0 - 0 * 0) = -(s1 * s1 + s2 * s2) := by
-  grind
+  constructive_ring
 
 /-! ## 3. Light in the river -/
 
 /-- Null directions of −dt² + (dx − v dt)²: (w − v)² − 1 factors as (w − (v+1))(w − (v−1)). -/
 theorem river_light (v w : Rat) : (w - v) * (w - v) - 1 = (w - (v + 1)) * (w - (v - 1)) := by
-  grind
+  constructive_ring
 
 /-! ## 4. Two-sided cross-ratio in the thermofield double -/
 
@@ -51,7 +52,7 @@ z₁₂ z₃₄ (times u²), the second is 1 − η's numerator. So the odds η/
 = sinh²(πℓ/β) / cosh²(2πt/β). -/
 theorem tfd_cross_ratio_split (p q u : Rat) :
     (p + q * u * u) * (q + p * u * u) = (p - q) * (p - q) * (u * u) + p * q * ((1 + u * u) * (1 + u * u)) := by
-  grind
+  constructive_ring
 
 /-! ## 5. Gluing next-door regions: the cross-ratio cocycle -/
 
@@ -61,10 +62,10 @@ N₁ N₂ D₁₃ = N₁₃ D₁ D₂, i.e. (1 − x₁)(1 − x₂) = 1 − x�
 theorem cross_ratio_cocycle (a1 a2 b1 b2 b3 : Rat) :
     ((a1 - b2) * (a2 - b1)) * ((a1 - b3) * (a2 - b2)) * ((a1 - b1) * (a2 - b3)) =
     ((a1 - b3) * (a2 - b1)) * ((a1 - b1) * (a2 - b2)) * ((a1 - b2) * (a2 - b3)) := by
-  grind
+  constructive_ring
 
 /-- And (1 − x)(1 − y) = 1 − z says z = x ∘₋₁ y: the union rule. -/
 theorem glue_is_union (x y z : Rat) (h : (1 - x) * (1 - y) = 1 - z) : z = circK (-1) x y := by
-  rw [circK_def]; grind
+  rw [circK_def]; constructive_linarith
 
 end WarpWormhole

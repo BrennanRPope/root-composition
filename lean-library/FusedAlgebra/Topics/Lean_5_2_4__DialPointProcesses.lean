@@ -30,6 +30,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace DialPointProcesses
 
@@ -49,20 +50,20 @@ def fold (k : Rat) : List Rat → Rat
 /-- Two independent groups of modes: the fold of the whole is the dial sum of the parts. -/
 theorem fold_append (k : Rat) (A B : List Rat) : fold k (A ++ B) = circK k (fold k A) (fold k B) := by
   induction A with
-  | nil => simp only [List.nil_append, fold]; unfold circK; grind
+  | nil => simp only [List.nil_append, fold]; unfold circK; constructive_ring
   | cons x A ih => simp only [List.cons_append, fold]; rw [ih, circK_assoc]
 
 /-- The hole lift: 1 + k·fold = ∏(1 + k·μᵢ), the determinant det(I + kK). -/
 theorem fold_lift (k : Rat) (l : List Rat) :
     1 + k * fold k l = prodL (l.map (fun x => 1 + k * x)) := by
   induction l with
-  | nil => simp only [fold, List.map, prodL]; grind
+  | nil => simp only [fold, List.map, prodL]; constructive_ring
   | cons x l ih => simp only [fold, List.map, prodL]; rw [circK_lift, ih]
 
 /-- k·fold is the plain circle operation of the scaled eigenvalues k·μᵢ. -/
 theorem fold_scale (k : Rat) (l : List Rat) : k * fold k l = foldCirc (l.map (fun x => k * x)) := by
   induction l with
-  | nil => simp only [fold, List.map, foldCirc]; grind
+  | nil => simp only [fold, List.map, foldCirc]; constructive_ring
   | cons x l ih => simp only [fold, List.map, foldCirc]; rw [circK_scale, ih]
 
 /-- Poisson (k = 0): the fold is the expected count Σμ. -/
@@ -74,8 +75,8 @@ theorem fold_poisson (l : List Rat) : fold 0 l = sumL l := by
 /-- Fermions (k = −1): the fold is P(at least one point) = 1 − ∏(1 − μᵢ). -/
 theorem fold_fermion (l : List Rat) : fold (-1) l = 1 - prodL (l.map (fun x => 1 - x)) := by
   induction l with
-  | nil => simp only [fold, List.map, prodL]; grind
-  | cons x l ih => simp only [fold, List.map, prodL]; rw [ih]; unfold circK; grind
+  | nil => simp only [fold, List.map, prodL]; constructive_ring
+  | cons x l ih => simp only [fold, List.map, prodL]; rw [ih]; unfold circK; constructive_ring
 
 /-- Bosons (k = +1): the fold is the plain circle operation of the eigenvalues. -/
 theorem fold_boson (l : List Rat) : fold 1 l = foldCirc l := by
@@ -85,11 +86,11 @@ theorem fold_boson (l : List Rat) : fold 1 l = foldCirc l := by
 
 /-- Order of the modes never matters. -/
 theorem fold_swap (k x y : Rat) (l : List Rat) : fold k (x :: y :: l) = fold k (y :: x :: l) := by
-  simp only [fold]; unfold circK; grind
+  simp only [fold]; unfold circK; constructive_ring
 
 /-- Two modes, written out: the corner carries the dial weight. -/
 theorem fold_two (k a b : Rat) : fold k [a, b] = a + b + k * a * b := by
-  simp only [fold]; unfold circK; grind
+  simp only [fold]; unfold circK; constructive_ring
 
 theorem prodL_zero_of_mem (l : List Rat) (y : Rat) (h : y ∈ l) (h0 : y = 0) : prodL l = 0 := by
   induction l with
@@ -97,8 +98,8 @@ theorem prodL_zero_of_mem (l : List Rat) (y : Rat) (h : y ∈ l) (h0 : y = 0) : 
   | cons a l ih =>
     simp only [prodL]
     cases h with
-    | head => rw [h0]; grind
-    | tail _ h' => rw [ih h']; grind
+    | head => rw [h0]; constructive_ring
+    | tail _ h' => rw [ih h']; constructive_ring
 
 /-- An eigenvalue on the wall −1/k (k·μ = −1) kills the lift: 1 + k·fold = 0,
     so the hole probability (1 + k·fold)^(−1/k) is 0 for k < 0. -/
@@ -107,7 +108,7 @@ theorem wall_mode_fills (k x : Rat) (l : List Rat) (hx : x ∈ l) (hw : k * x = 
   rw [fold_lift]
   apply prodL_zero_of_mem _ (1 + k * x)
   · exact List.mem_map_of_mem hx
-  · grind
+  · constructive_linarith
 
 /-- The wall absorbs the fold: once one mode is at −1/k, so is the whole. -/
 theorem wall_absorbs (k x : Rat) (hk : k ≠ 0) : circK k (-1 / k) x = -1 / k := by
@@ -116,8 +117,8 @@ theorem wall_absorbs (k x : Rat) (hk : k ≠ 0) : circK k (-1 / k) x = -1 / k :=
 /-- k = −1/m with eigenvalue m (the wall): each of the m slots is filled for sure. -/
 theorem slots_full (m : Rat) (hm : m ≠ 0) : 1 + (-1 / m) * m = 0 := by
   have : (-1 / m) * m = -1 := by
-    rw [Rat.div_def, Rat.mul_assoc, Rat.inv_mul_cancel m hm]; grind
-  grind
+    rw [Rat.div_def, Rat.mul_assoc, Rat.inv_mul_cancel m hm]; constructive_ring
+  constructive_linarith
 
 /-! # 2. Number variance: value times lift -/
 
@@ -125,24 +126,24 @@ theorem slots_full (m : Rat) (hm : m ≠ 0) : 1 + (-1 / m) * m = 0 := by
     negative binomial of shape 1/k at k > 0 (Morris 1982's quadratic variance). -/
 def modeVar (k x : Rat) : Rat := x * (1 + k * x)
 
-theorem modeVar_expand (k x : Rat) : modeVar k x = x + k * (x * x) := by unfold modeVar; grind
+theorem modeVar_expand (k x : Rat) : modeVar k x = x + k * (x * x) := by unfold modeVar; constructive_ring
 
-theorem modeVar_empty (k : Rat) : modeVar k 0 = 0 := by unfold modeVar; grind
+theorem modeVar_empty (k : Rat) : modeVar k 0 = 0 := by unfold modeVar; constructive_ring
 
 /-- On the wall the count is fixed: no variance. -/
 theorem modeVar_wall (k : Rat) (hk : k ≠ 0) : modeVar k (-1 / k) = 0 := by
   unfold modeVar
   have : k * (-1 / k) = -1 := by
-    rw [Rat.div_def, ← Rat.mul_assoc, Rat.mul_comm k (-1), Rat.mul_assoc, Rat.mul_inv_cancel k hk]; grind
-  rw [this]; grind
+    rw [Rat.div_def, ← Rat.mul_assoc, Rat.mul_comm k (-1), Rat.mul_assoc, Rat.mul_inv_cancel k hk]; constructive_ring
+  rw [this]; constructive_ring
 
 /-- Poisson: variance equals mean. -/
-theorem modeVar_poisson (x : Rat) : modeVar 0 x = x := by unfold modeVar; grind
+theorem modeVar_poisson (x : Rat) : modeVar 0 x = x := by unfold modeVar; constructive_ring
 
 /-- Fano factor of a mode, Var/mean = 1 + kμ (the lift). -/
 theorem mode_fano (k x : Rat) (hx : x ≠ 0) : modeVar k x / x = 1 + k * x := by
   unfold modeVar
-  rw [Rat.div_def, Rat.mul_comm x, Rat.mul_assoc, Rat.mul_inv_cancel x hx]; grind
+  rw [Rat.div_def, Rat.mul_comm x, Rat.mul_assoc, Rat.mul_inv_cancel x hx]; constructive_ring
 
 -- `sq_nonneg'`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -151,14 +152,14 @@ theorem fermion_subpoisson (k x : Rat) (hk : k ≤ 0) : modeVar k x ≤ x := by
   rw [modeVar_expand]
   have h := Moves.Missing.sq_nonneg x
   have : k * (x * x) ≤ 0 := by
-    have h2 : 0 ≤ (-k) * (x * x) := Rat.mul_nonneg (by grind) h
-    grind
-  grind
+    have h2 : 0 ≤ (-k) * (x * x) := Rat.mul_nonneg (by constructive_linarith) h
+    constructive_linarith
+  constructive_linarith
 
 theorem boson_superpoisson (k x : Rat) (hk : 0 ≤ k) : x ≤ modeVar k x := by
   rw [modeVar_expand]
   have : 0 ≤ k * (x * x) := Rat.mul_nonneg hk (Moves.Missing.sq_nonneg x)
-  grind
+  constructive_linarith
 
 /-- Total variance over the modes of a region. -/
 def varL (k : Rat) (l : List Rat) : Rat := sumL (l.map (modeVar k))
@@ -169,14 +170,14 @@ def sqL (l : List Rat) : Rat := sumL (l.map (fun x => x * x))
 /-- Var N = Σμ + k·Σμ² = tr K + k·tr K². -/
 theorem var_formula (k : Rat) (l : List Rat) : varL k l = sumL l + k * sqL l := by
   induction l with
-  | nil => simp only [varL, sqL, List.map, sumL]; grind
+  | nil => simp only [varL, sqL, List.map, sumL]; constructive_ring
   | cons x l ih =>
     simp only [varL, sqL, List.map, sumL] at ih ⊢
-    rw [ih, modeVar_expand]; grind
+    rw [ih, modeVar_expand]; constructive_ring
 
 /-- The Fano line: variance is affine in k, through the Poisson value at k = 0. -/
 theorem fano_line (k : Rat) (l : List Rat) : varL k l = varL 0 l + k * sqL l := by
-  rw [var_formula, var_formula]; grind
+  rw [var_formula, var_formula]; constructive_ring
 
 /-- Disjoint groups of modes: variances add. -/
 theorem var_append (k : Rat) (A B : List Rat) : varL k (A ++ B) = varL k A + varL k B := by
@@ -190,15 +191,15 @@ def fact2 (k : Rat) : List Rat → Rat
 
 theorem fact2_formula (k : Rat) (l : List Rat) : fact2 k l = sumL l * sumL l + k * sqL l := by
   induction l with
-  | nil => simp only [fact2, sumL, sqL, List.map]; grind
+  | nil => simp only [fact2, sumL, sqL, List.map]; constructive_ring
   | cons x l ih =>
     simp only [fact2, sqL, List.map, sumL] at ih ⊢
-    rw [ih]; grind
+    rw [ih]; constructive_ring
 
 /-- Var = E N(N−1) + E N − (E N)², checked against the two formulas. -/
 theorem var_from_fact2 (k : Rat) (l : List Rat) :
     varL k l = fact2 k l + sumL l - sumL l * sumL l := by
-  rw [var_formula, fact2_formula]; grind
+  rw [var_formula, fact2_formula]; constructive_ring
 
 /-! # 3. Superposition: m copies of (k, K) are (k/m, m·K) -/
 
@@ -207,32 +208,32 @@ theorem dial_rescale (k a b c : Rat) (hc : c ≠ 0) : c * circK k a b = circK (k
   unfold circK
   have : k / c * (c * a) * (c * b) = c * (k * a * b) := by
     rw [Rat.div_def]
-    have e : k * c⁻¹ * (c * a) * (c * b) = (c * c⁻¹) * (c * (k * a * b)) := by grind
-    rw [e, Rat.mul_inv_cancel c hc]; grind
-  rw [this]; grind
+    have e : k * c⁻¹ * (c * a) * (c * b) = (c * c⁻¹) * (c * (k * a * b)) := by constructive_ring
+    rw [e, Rat.mul_inv_cancel c hc]; constructive_ring
+  rw [this]; constructive_ring
 
 /-- The lifted kernel k·K is what the count sees: unchanged by (k, K) ↦ (k/c, cK). -/
 theorem lifted_kernel_same (k x c : Rat) (hc : c ≠ 0) : (k / c) * (c * x) = k * x := by
   rw [Rat.div_def]
-  have e : k * c⁻¹ * (c * x) = (c * c⁻¹) * (k * x) := by grind
-  rw [e, Rat.mul_inv_cancel c hc]; grind
+  have e : k * c⁻¹ * (c * x) = (c * c⁻¹) * (k * x) := by constructive_ring
+  rw [e, Rat.mul_inv_cancel c hc]; constructive_ring
 
 theorem modeVar_rescale (k x c : Rat) (hc : c ≠ 0) : modeVar (k / c) (c * x) = c * modeVar k x := by
-  unfold modeVar; rw [lifted_kernel_same k x c hc]; grind
+  unfold modeVar; rw [lifted_kernel_same k x c hc]; constructive_ring
 
 /-- Variance of m superposed copies: Var(k/m, mK) = m·Var(k, K). -/
 theorem var_superpose (k c : Rat) (hc : c ≠ 0) (l : List Rat) :
     varL (k / c) (l.map (fun x => c * x)) = c * varL k l := by
   induction l with
-  | nil => simp only [varL, List.map, sumL]; grind
+  | nil => simp only [varL, List.map, sumL]; constructive_ring
   | cons x l ih =>
     simp only [varL, List.map, sumL] at ih ⊢
-    rw [ih, modeVar_rescale k x c hc]; grind
+    rw [ih, modeVar_rescale k x c hc]; constructive_ring
 
 /-- Two fermion copies, each with eigenvalue μ/2, leave a mode empty with chance (1 − μ/2)²:
     the k = −1/2 hole with eigenvalue μ. -/
 theorem two_fermion_copies (x : Rat) : (1 - x / 2) * (1 - x / 2) = (1 + (-1 / 2) * x) * (1 + (-1 / 2) * x) := by
-  grind
+  constructive_linarith
 
 /-! # 4. Tilting a mode: the landscape lens law -/
 
@@ -248,7 +249,7 @@ theorem tilt_in_ruler (k x t : Rat) (hx : x ≠ 0) (hv : 1 + k * x ≠ 0)
     (hd : 1 + k * x * (1 - t) ≠ 0) :
     (x * t / (1 + k * x * (1 - t)) - x) / (x * (1 + k * x)) = ruler (k * x) (t - 1) := by
   unfold ruler
-  have e1 : 1 - k * x * (t - 1) = 1 + k * x * (1 - t) := by grind
+  have e1 : 1 - k * x * (t - 1) = 1 + k * x * (1 - t) := by constructive_ring
   rw [e1]
   grind
 
@@ -261,21 +262,21 @@ theorem tilt_lens (s u v : Rat) (hu : 1 - s * u ≠ 0) (hv : 1 - s * v ≠ 0)
   grind
 
 /-- Every dial count lands on one parabola: p² − 4q = 1, two real walls. -/
-theorem count_parabola (s : Rat) : (1 + 2 * s) * (1 + 2 * s) - 4 * (s * (1 + s)) = 1 := by grind
+theorem count_parabola (s : Rat) : (1 + 2 * s) * (1 + 2 * s) - 4 * (s * (1 + s)) = 1 := by constructive_ring
 
 /-- Its two walls are the empty mode and the full mode: 1 + p·x + q·x² = (1 + s·x)(1 + (1+s)·x). -/
 theorem count_walls (s x : Rat) :
-    1 + (1 + 2 * s) * x + s * (1 + s) * (x * x) = (1 + s * x) * (1 + (1 + s) * x) := by grind
+    1 + (1 + 2 * s) * x + s * (1 + s) * (x * x) = (1 + s * x) * (1 + (1 + s) * x) := by constructive_ring
 
 /-- The mean's rate, re-centred: V(μ + h) = V(μ) + (1 + 2kμ)h + k·h². -/
 theorem rate_shift (k x h : Rat) : modeVar k (x + h) = modeVar k x + (1 + 2 * k * x) * h + k * (h * h) := by
-  unfold modeVar; grind
+  unfold modeVar; constructive_ring
 
 /-- Shape p = 2·Fano − 1 (Fano = 1 + s), so the units-free shape p²/(p² − 4q) = (2F − 1)². -/
-theorem shape_is_fano (s : Rat) : 1 + 2 * s = 2 * (1 + s) - 1 := by grind
+theorem shape_is_fano (s : Rat) : 1 + 2 * s = 2 * (1 + s) - 1 := by constructive_ring
 
 /-- Particle-hole: s and −1 − s give the same shape. -/
-theorem particle_hole (s : Rat) : (1 + 2 * (-1 - s)) * (1 + 2 * (-1 - s)) = (1 + 2 * s) * (1 + 2 * s) := by grind
+theorem particle_hole (s : Rat) : (1 + 2 * (-1 - s)) * (1 + 2 * (-1 - s)) = (1 + 2 * s) * (1 + 2 * s) := by constructive_ring
 
 /-- s = 0 (rare points, Poisson): the circle operation. -/
 theorem empty_mode_multadd (a b : Rat) : lens (1 + 2 * 0) (0 * (1 + 0)) a b = a ◯ b := by
@@ -289,8 +290,8 @@ theorem full_mode_union (a b : Rat) : lens (1 + 2 * (-1)) ((-1) * (1 + (-1))) a 
 theorem half_mode_velocity (a b : Rat) :
     lens (1 + 2 * (-1 / 2)) ((-1 / 2) * (1 + (-1 / 2))) a b = (a + b) / (1 + a * b / 4) := by
   unfold lens
-  have e1 : a + b + (1 + 2 * (-1 / 2)) * a * b = a + b := by grind
-  have e2 : 1 - (-1 / 2) * (1 + (-1 / 2)) * a * b = 1 + a * b / 4 := by grind
+  have e1 : a + b + (1 + 2 * (-1 / 2)) * a * b = a + b := by constructive_linarith
+  have e2 : 1 - (-1 / 2) * (1 + (-1 / 2)) * a * b = 1 + a * b / 4 := by constructive_linarith
   rw [e1, e2]
 
 end DialPointProcesses

@@ -40,6 +40,7 @@
   LIBRARY NOTE: the circle operation and its inverse now come from FusedAlgebra.Lean_0_1__Base.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp.Toric.P2
 
@@ -208,6 +209,6 @@ theorem chart_wind (c : Cone) (n : Nat) (v : K × K) :
 
 /-! Counting with a = q - 1: one torus (a²), three circles (a each), three
 fixed points; in ordinary coordinates q² + q + 1. -/
-theorem fan_count (a : Nat) : a ^ 2 + 3 * a + 3 = (a + 1) ^ 2 + (a + 1) + 1 := by grind
+theorem fan_count (a : Nat) : a ^ 2 + 3 * a + 3 = (a + 1) ^ 2 + (a + 1) + 1 := by constructive_ring
 
 end CircleOp.Toric.P2

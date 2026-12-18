@@ -1,4 +1,5 @@
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 /-!
 # Round 10 (DRAFT): small exact facts behind the prime lifecycle and the hyper integrals
@@ -35,16 +36,16 @@ theorem wheel210 :
 
 /-- Two-factor rung-2 fold: the layers 1, e1, e2. -/
 theorem jet2 (k a b : Int) :
-    (1 + k * a) * (1 + k * b) = 1 + k * (a + b) + k * k * (a * b) := by grind
+    (1 + k * a) * (1 + k * b) = 1 + k * (a + b) + k * k * (a * b) := by constructive_ring
 
 /-- Three-factor rung-2 fold: det(I + hS) = 1 + hP + h²Q + h³R for diagonal S. -/
 theorem jet3 (k a b c : Int) :
     (1 + k * a) * (1 + k * b) * (1 + k * c)
-      = 1 + k * (a + b + c) + k * k * (a * b + b * c + c * a) + k * k * k * (a * b * c) := by grind
+      = 1 + k * (a + b + c) + k * k * (a * b + b * c + c * a) + k * k * k * (a * b * c) := by constructive_ring
 
 /-- At k = -1 the layers alternate in sign (the Möbius signs of 1/ζ). -/
 theorem fold_at_minus_one (a b c : Int) :
-    (1 - a) * (1 - b) * (1 - c) = 1 - (a + b + c) + (a * b + b * c + c * a) - a * b * c := by grind
+    (1 - a) * (1 - b) * (1 - c) = 1 - (a + b + c) + (a * b + b * c + c * a) - a * b * c := by constructive_ring
 
 -- `newton2` (Newton's inequality for two variables): same statement as `CircleOp.TwistCost.four_mul_le`, kept there (one proof per fact, Dec 17, 2026).
 

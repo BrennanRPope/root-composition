@@ -30,6 +30,7 @@
      ζ(s)/ζ(2s), k = 1 is ζ(s) (exponents checked in `fermi_exponents`).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp
 namespace DialSurvey
@@ -41,7 +42,7 @@ open Lean.Grind
 /-- In units λ times bigger, weight k becomes weight k·λ. -/
 theorem units_change_weight {R : Type} [CommSemiring R] (k l a b : R) :
     circK k (l * a) (l * b) = l * circK (k * l) a b := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- With units 1/k the weight becomes 1: every nonzero k is the circle operation in its own units. -/
 theorem weight_to_one (k a b : Rat) (hk : k ≠ 0) :
@@ -54,7 +55,7 @@ theorem weight_to_one (k a b : Rat) (hk : k ≠ 0) :
 theorem odds_union (t s : Rat) (ht : 1 + t ≠ 0) (hs : 1 + s ≠ 0) :
     1 - circ t s / (1 + circ t s) = (1 - t / (1 + t)) * (1 - s / (1 + s)) := by
   have hl : 1 + circ t s = (1 + t) * (1 + s) := circ_lift t s
-  have hm : circ t s = (1 + t) * (1 + s) - 1 := by rw [← hl]; grind
+  have hm : circ t s = (1 + t) * (1 + s) - 1 := by rw [← hl]; constructive_ring
   rw [hm]; grind
 
 /-- The complement of a subset with odds t has odds 1/t. -/
@@ -77,13 +78,13 @@ theorem kRise_succ (k : Rat) (e : Nat) : kRise k (e + 1) = kRise k e * (1 + (e :
 theorem kRise_fermi (e : Nat) : kRise (-1) (e + 2) = 0 := by
   induction e with
   | zero => simp only [kRise]; grind
-  | succ n ih => rw [kRise_succ, ih]; grind
+  | succ n ih => rw [kRise_succ, ih]; constructive_ring
 
 /-- k = 0: kRise is 1, so the coefficient is 1/e! (the exponential, Poisson). -/
 theorem kRise_poisson (e : Nat) : kRise 0 e = 1 := by
   induction e with
   | zero => rfl
-  | succ n ih => rw [kRise_succ, ih]; grind
+  | succ n ih => rw [kRise_succ, ih]; constructive_ring
 
 /-- e!, defined here (core Lean has no factorial). -/
 def fct : Nat → Nat
@@ -109,7 +110,7 @@ def fall (m : Rat) : Nat → Rat
 theorem kRise_parafermi (m : Rat) (hm : m ≠ 0) (e : Nat) :
     m ^ e * kRise (-1 / m) e = fall m e := by
   induction e with
-  | zero => simp only [kRise, fall, Rat.pow_zero]; grind
+  | zero => simp only [kRise, fall, Rat.pow_zero]; constructive_ring
   | succ n ih =>
     rw [kRise_succ, Rat.pow_succ]
     simp only [fall]
@@ -124,10 +125,10 @@ theorem fall_vanish (m e : Nat) : fall (m : Rat) (m + 1 + e) = 0 := by
   induction e with
   | zero =>
     show fall (m : Rat) m * ((m : Rat) - (m : Rat)) = 0
-    grind
+    constructive_ring
   | succ n ih =>
     show fall (m : Rat) (m + 1 + n) * ((m : Rat) - ((m + 1 + n : Nat) : Rat)) = 0
-    rw [ih]; grind
+    rw [ih]; constructive_ring
 
 /-- At e = m it does not vanish: m copies are allowed. -/
 theorem fall_full (m : Nat) : fall (m : Rat) m = (fct m : Rat) := by
@@ -135,21 +136,21 @@ theorem fall_full (m : Nat) : fall (m : Rat) m = (fct m : Rat) := by
   have key : ∀ j r : Nat, fall ((r + j : Nat) : Rat) j * (fct r : Rat) = (fct (r + j) : Rat) := by
     intro j
     induction j with
-    | zero => intro r; simp only [fall, Nat.add_zero]; grind
+    | zero => intro r; simp only [fall, Nat.add_zero]; constructive_ring
     | succ n ih =>
       intro r
       have h := ih (r + 1)
-      have e : r + 1 + n = r + (n + 1) := by omega
+      have e : r + 1 + n = r + (n + 1) := by constructive_linarith
       rw [e, fct_succ r] at h
       simp only [fall]
       rw [Rat.natCast_mul] at h
       have c1 : ((r + 1 : Nat) : Rat) = (r : Rat) + 1 := by rw [Rat.natCast_add]; simp
       have c2 : ((r + (n + 1) : Nat) : Rat) = (r : Rat) + (n : Rat) + 1 := by
-        rw [Rat.natCast_add, Rat.natCast_add]; simp; grind
+        rw [Rat.natCast_add, Rat.natCast_add]; simp; constructive_ring
       rw [c1] at h; rw [c2] at h ⊢
       generalize fall ((r : Rat) + (n : Rat) + 1) n = F at h ⊢
       generalize ((fct r : Nat) : Rat) = G at h ⊢
-      rw [← h]; grind
+      rw [← h]; constructive_ring
   have := key m 0
   simp only [fct, Nat.zero_add] at this
   grind
@@ -164,12 +165,12 @@ def M3 (k : Rat) : Rat := (k * k * k - k) / 3
 /-- z² coefficient: (1 − z)^(−M1) gives M1(M1+1)/2, (1 − z²)^(−M2) gives M2;
     together k². Every two-letter word splits uniquely into Lyndon words. -/
 theorem cyclotomic_z2 (k : Rat) : M1 k * (M1 k + 1) / 2 + M2 k = k * k := by
-  unfold M1 M2; grind
+  unfold M1 M2; constructive_linarith
 
 /-- z³ coefficient: k(k+1)(k+2)/6 + k·M2 + M3 = k³. -/
 theorem cyclotomic_z3 (k : Rat) :
     M1 k * (M1 k + 1) * (M1 k + 2) / 6 + M1 k * M2 k + M3 k = k * k * k := by
-  unfold M1 M2 M3; grind
+  unfold M1 M2 M3; constructive_linarith
 
 /-- k = −1: exponents M/k on ζ(Ns) are 1, −1, 0: Z = ζ(s)/ζ(2s).
     k = +1: exponents 1, 0, 0: Z = ζ(s). -/
@@ -187,15 +188,15 @@ theorem necklace_whole (k : Int) : 2 ∣ k * k - k ∧ 3 ∣ k * k * k - k := by
     have hr : k % 2 = 0 ∨ k % 2 = 1 := by omega
     generalize k / 2 = q at hk
     rcases hr with h | h <;> rw [h] at hk <;> subst hk
-    · exact ⟨2 * q * q - q, by grind⟩
-    · exact ⟨2 * q * q + q, by grind⟩
+    · exact ⟨2 * q * q - q, by constructive_ring⟩
+    · exact ⟨2 * q * q + q, by constructive_ring⟩
   · have hk : k = 3 * (k / 3) + k % 3 := by omega
     have hr : k % 3 = 0 ∨ k % 3 = 1 ∨ k % 3 = 2 := by omega
     generalize k / 3 = q at hk
     rcases hr with h | h | h <;> rw [h] at hk <;> subst hk
-    · exact ⟨9 * q * q * q - q, by grind⟩
-    · exact ⟨9 * q * q * q + 9 * q * q + 2 * q, by grind⟩
-    · exact ⟨9 * q * q * q + 18 * q * q + 11 * q + 2, by grind⟩
+    · exact ⟨9 * q * q * q - q, by constructive_ring⟩
+    · exact ⟨9 * q * q * q + 9 * q * q + 2 * q, by constructive_ring⟩
+    · exact ⟨9 * q * q * q + 18 * q * q + 11 * q + 2, by constructive_ring⟩
 
 end DialSurvey
 end CircleOp

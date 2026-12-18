@@ -16,6 +16,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_7_2_6__Dynamics
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Development
 open CircleOp Lean.Grind
@@ -53,7 +54,7 @@ theorem bertalanffy (x : R) : (1 + x) ^ 3 = 1 + mpow x 3 := (mpow_lift x 3).symm
 /-- Allometry: if x grows by the factor 1 + g, then y ∝ xᵃ grows by 1 + mpow(g, a). -/
 theorem allometry (b g : R) (a : Nat) (x : R) :
     b * ((1 + g) * x) ^ a = (1 + mpow g a) * (b * x ^ a) := by
-  rw [mpow_lift, mul_pow']; grind
+  rw [mpow_lift, mul_pow']; constructive_ring
 
 end Ring
 

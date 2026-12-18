@@ -15,6 +15,7 @@
   where it stood. No proof step or statement changed.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Population
 open CircleOp
@@ -38,13 +39,13 @@ variable {R : Type} [Lean.Grind.CommRing R]
 
 /-- Hassell with b = 1 is Beverton–Holt's 1 + aN. -/
 theorem hassell_one (x : R) : 1 + mpow x 1 = 1 + x := by
-  rw [mpow_eq]; grind
+  rw [mpow_eq]; constructive_ring
 
 -- LIBRARY: survival (Survival through two age classes: deaths combine by the "or" law) was an exact twin of CellBiology.bliss_or and is removed.
 
 /-- Three age classes, grouped either way. -/
 theorem survival_assoc (q₁ q₂ q₃ : R) :
-    circK (-1) (circK (-1) q₁ q₂) q₃ = circK (-1) q₁ (circK (-1) q₂ q₃) := by unfold circK; grind
+    circK (-1) (circK (-1) q₁ q₂) q₃ = circK (-1) q₁ (circK (-1) q₂ q₃) := by unfold circK; constructive_ring
 
 -- LIBRARY: levins (Levins: colonisation from n occupied neighbours) was an exact twin of Metabolism.limitation_pow and is removed.
 

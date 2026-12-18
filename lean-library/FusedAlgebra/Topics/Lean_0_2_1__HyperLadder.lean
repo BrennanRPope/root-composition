@@ -40,6 +40,7 @@
 -/
 import FusedAlgebra.Lean_0_2_1__Rungs
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace HyperLadder
 
@@ -498,14 +499,14 @@ variable (F : Flow S X)
 def B (s : S) (a b : X) : X := F.E s (F.E (-s) a + F.E (-s) b)
 
 theorem E_cancel (s : S) (x : X) : F.E s (F.E (-s) x) = x := by
-  rw [F.E_add, show s + -s = (0 : S) by grind, F.E_zero]
+  rw [F.E_add, show s + -s = (0 : S) by constructive_ring, F.E_zero]
 
 theorem E_cancel' (s : S) (x : X) : F.E (-s) (F.E s x) = x := by
-  rw [F.E_add, show -s + s = (0 : S) by grind, F.E_zero]
+  rw [F.E_add, show -s + s = (0 : S) by constructive_ring, F.E_zero]
 
 /-- Height 0 is addition. -/
 theorem B_zero_height (a b : X) : F.B 0 a b = a + b := by
-  unfold B; rw [show (-0 : S) = 0 by grind, F.E_zero, F.E_zero, F.E_zero]
+  unfold B; rw [show (-0 : S) = 0 by constructive_ring, F.E_zero, F.E_zero, F.E_zero]
 
 /-- Every height is commutative. -/
 theorem B_comm (hc : ∀ x y : X, x + y = y + x) (s : S) (a b : X) : F.B s a b = F.B s b a := by
@@ -523,7 +524,7 @@ theorem B_id (hz : ∀ x : X, x + 0 = x) (s : S) (a : X) : F.B s a 0 = a := by
 /-- Heights climb by transport: B_(s+t) = (E_s)₊(B_t). -/
 theorem B_climb (s t : S) (a b : X) : F.B (s + t) a b = F.E s (F.B t (F.E (-s) a) (F.E (-s) b)) := by
   unfold B
-  rw [F.E_add, F.E_add, F.E_add, show -t + -s = -(s + t) by grind]
+  rw [F.E_add, F.E_add, F.E_add, show -t + -s = -(s + t) by constructive_ring]
 
 /-! ### The hypernatural pair, in shifted coordinates
 
@@ -541,7 +542,7 @@ theorem exph_lnh (s : S) (x : X) : F.exph s (F.lnh s x) = x := F.E_cancel s x
 theorem lnh_zero (s : S) : F.lnh s 0 = 0 := F.E_fix (-s)
 /-- Heights compose: ln_(s+t)(X) = ln_s(1 + ln_t(X)). -/
 theorem lnh_compose (s t : S) (x : X) : F.lnh (s + t) x = F.lnh s (F.lnh t x) := by
-  unfold lnh; rw [F.E_add, show -s + -t = -(s + t) by grind]
+  unfold lnh; rw [F.E_add, show -s + -t = -(s + t) by constructive_ring]
 
 /-- If E_1 carries + to a circle operation ◯ (as eᵘ⁺ᵛ − 1 = (eᵘ − 1) ◯ (eᵛ − 1)),
     then height 1 is ◯. -/
@@ -556,8 +557,8 @@ theorem lnh_circ (circ' : X → X → X) (hexp : ∀ p q, circ' (F.E 1 p) (F.E 1
     (s : S) (x y : X) : F.lnh s (circ' x y) = F.B (1 - s) (F.lnh s x) (F.lnh s y) := by
   rw [← F.B_one circ' hexp x y]
   unfold lnh B
-  rw [F.E_add, F.E_add, F.E_add, show -(1 - s) + -s = (-1 : S) by grind,
-    show -s + 1 = (1 - s : S) by grind]
+  rw [F.E_add, F.E_add, F.E_add, show -(1 - s) + -s = (-1 : S) by constructive_ring,
+    show -s + 1 = (1 - s : S) by constructive_ring]
 
 /-- Height s + 1 distributes over its partner (E_s)₊(r), where r is the operation ◯ distributes
     over (rung 1, a + b + 1, for the circle operation). Neighbouring heights do not distribute

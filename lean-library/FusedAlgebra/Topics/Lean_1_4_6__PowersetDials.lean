@@ -43,6 +43,7 @@
      The growth exponents (Selberg–Delange, Meinardus) are cited, not proved.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace PowersetDials
 
@@ -67,7 +68,7 @@ def vecs : Nat → List (List Bool)
 theorem length_vecs (n : Nat) : (vecs n).length = 2 ^ n := by
   induction n with
   | zero => rfl
-  | succ n ih => simp only [vecs, List.length_append, List.length_map, ih, Nat.pow_succ]; omega
+  | succ n ih => simp only [vecs, List.length_append, List.length_map, ih, Nat.pow_succ]; constructive_linarith
 
 /-- One element's weight: its dial if it is in, 1 if it is out. -/
 def cell (t : R) : Bool → R
@@ -86,8 +87,8 @@ theorem sumL_map_append {α : Type} (f : α → R) (l m : List α) :
 theorem sumL_map_mul {α : Type} (k : R) (f : α → R) (l : List α) :
     sumL (l.map (fun a => k * f a)) = k * sumL (l.map f) := by
   induction l with
-  | nil => simp only [List.map, sumL]; grind
-  | cons a l ih => simp only [List.map, sumL] at ih ⊢; rw [ih]; grind
+  | nil => simp only [List.map, sumL]; constructive_ring
+  | cons a l ih => simp only [List.map, sumL] at ih ⊢; rw [ih]; constructive_ring
 
 theorem sumL_vecs_succ (n : Nat) (F : List Bool → R) :
     sumL ((vecs (n + 1)).map F)
@@ -98,19 +99,19 @@ theorem sumL_map_zero {α : Type} (l : List α) :
     sumL (l.map (fun _ => (0 : R))) = 0 := by
   induction l with
   | nil => rfl
-  | cons a l ih => simp only [List.map, sumL] at ih ⊢; rw [ih]; grind
+  | cons a l ih => simp only [List.map, sumL] at ih ⊢; rw [ih]; constructive_ring
 
 theorem sumL_map_add {α : Type} (f g : α → R) (l : List α) :
     sumL (l.map (fun a => f a + g a)) = sumL (l.map f) + sumL (l.map g) := by
   induction l with
-  | nil => simp only [List.map, sumL]; grind
-  | cons a l ih => simp only [List.map, sumL] at ih ⊢; rw [ih]; grind
+  | nil => simp only [List.map, sumL]; constructive_ring
+  | cons a l ih => simp only [List.map, sumL] at ih ⊢; rw [ih]; constructive_ring
 
 /-- **The count.** The dialled subsets of an n-element set add up to ∏(1 + tᵢ). -/
 theorem total_W (ts : List R) :
     sumL ((vecs ts.length).map (W ts)) = prodL (ts.map (fun t => 1 + t)) := by
   induction ts with
-  | nil => show sumL [W [] []] = prodL [] ; simp only [W, sumL, prodL]; grind
+  | nil => show sumL [W [] []] = prodL [] ; simp only [W, sumL, prodL]; constructive_ring
   | cons t ts ih =>
     simp only [List.length_cons, vecs, sumL_map_append, List.map_map]
     have e1 : (W (t :: ts) ∘ fun a => false :: a) = fun a => 1 * W ts a := by
@@ -118,7 +119,7 @@ theorem total_W (ts : List R) :
     have e2 : (W (t :: ts) ∘ fun a => true :: a) = fun a => t * W ts a := by
       funext a; simp only [Function.comp, W, cell]
     rw [e1, e2, sumL_map_mul, sumL_map_mul, ih]
-    simp only [List.map, prodL]; grind
+    simp only [List.map, prodL]; constructive_ring
 
 /-- The count is the circle-operation chain plus one: ∏(1 + tᵢ) = 1 + (t₁ ◯ … ◯ tₙ). -/
 theorem total_W_chain (ts : List R) :
@@ -132,7 +133,7 @@ theorem total_uniform (t : R) (n : Nat) :
   | zero => simp only [List.replicate, List.map, prodL]; rw [Semiring.pow_zero]
   | succ n ih =>
     simp only [List.replicate, List.map, prodL] at ih ⊢
-    rw [ih, Semiring.pow_succ]; grind
+    rw [ih, Semiring.pow_succ]; constructive_ring
 
 end Semiring
 
@@ -166,7 +167,7 @@ theorem total_split (bs : List Bool) :
   | nil => rfl
   | cons b bs ih =>
     cases b <;> simp only [List.map, prodL, List.filter, List.length_cons] at ih ⊢ <;>
-      rw [ih] <;> simp [Nat.pow_succ] <;> omega
+      rw [ih] <;> simp [Nat.pow_succ] <;> constructive_linarith
 
 /-! ## 2. Merging -/
 
@@ -195,14 +196,14 @@ theorem cell_merge (t s : R) (z : Bool) :
      (if (true || true) = z then cell t true * cell s true else 0))
       = cell (t ◯ s) z := by
   cases z <;> simp only [Bool.or_false, Bool.or_true, cell, circ] <;>
-    simp <;> grind
+    simp <;> constructive_ring
 
 theorem summand_split (t s : R) (ts ss : List R) (x y z : Bool) (a b c : List Bool) :
     (if orV (x :: a) (y :: b) = z :: c then W (t :: ts) (x :: a) * W (s :: ss) (y :: b) else 0)
       = (if (x || y) = z then cell t x * cell s y else 0) *
         (if orV a b = c then W ts a * W ss b else 0) := by
   simp only [orV, W, List.cons.injEq]
-  by_cases h1 : (x || y) = z <;> by_cases h2 : orV a b = c <;> simp [h1, h2] <;> grind
+  by_cases h1 : (x || y) = z <;> by_cases h2 : orV a b = c <;> simp [h1, h2] <;> constructive_ring
 
 theorem inner_sum (t s : R) (ts ss : List R) (x z : Bool) (c : List Bool) (n : Nat) (a : List Bool) :
     sumL ((vecs (n + 1)).map fun b =>
@@ -228,7 +229,7 @@ theorem conv_W (n : Nat) (ts ss : List R) (c : List Bool)
   induction n generalizing ts ss c with
   | zero =>
     match ts, ss, c, h1, h2, h3 with
-    | [], [], [], _, _, _ => simp [conv, vecs, orV, W, sumL]; grind
+    | [], [], [], _, _, _ => simp [conv, vecs, orV, W, sumL]; constructive_ring
   | succ n ih =>
     match ts, ss, c, h1, h2, h3 with
     | t :: ts, s :: ss, z :: c, h1, h2, h3 =>
@@ -245,7 +246,7 @@ theorem conv_W (n : Nat) (ts ss : List R) (c : List Bool)
       rw [sumL_vecs_succ, e false, e true]
       rw [sumL_map_add, sumL_map_add, sumL_map_mul, sumL_map_mul, sumL_map_mul, sumL_map_mul, key]
       simp only [List.zipWith, W]
-      rw [← cell_merge t s z]; grind
+      rw [← cell_merge t s z]; constructive_ring
 
 /-- Dial 0 is the unit of merging: the family {∅}. -/
 theorem zipWith_zero (ss : List R) :
@@ -266,7 +267,7 @@ theorem zipWith_replicate (t : R) (n : Nat) :
     is u ↦ u/2.) -/
 theorem half_of_merge (r r' : R) :
     (r ◯ r') ◯ (r ◯ r') = (r ◯ r) ◯ (r' ◯ r') := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- m copies merged: the m-fold circle power of the dial. An m-th root of the
     full power set is a dial with t^(◯m) = 1, that is (1 + t)^m = 2. -/
@@ -291,7 +292,7 @@ theorem W_replicate_one (n : Nat) (c : List Bool) : W (List.replicate n (1 : R))
   | zero => cases c <;> rfl
   | succ n ih => cases c with
     | nil => rfl
-    | cons b c => simp only [List.replicate, W]; rw [ih]; cases b <;> simp only [cell] <;> grind
+    | cons b c => simp only [List.replicate, W]; rw [ih]; cases b <;> simp only [cell] <;> constructive_ring
 
 /-- **The half power set, squared, is the power set.** With every dial √2 − 1,
     the family merged with itself weighs every subset exactly 1: it is P(S). -/
@@ -350,7 +351,7 @@ theorem W_compl (ts : List K) (c : List Bool) (h : ∀ t ∈ ts, t ≠ 0)
     (hc : c.length = ts.length) :
     W ts (c.map (fun b => !b)) = prodL ts * W (ts.map (fun t => t⁻¹)) c := by
   induction ts generalizing c with
-  | nil => cases c <;> simp [W, prodL] <;> grind
+  | nil => cases c <;> simp [W, prodL] <;> constructive_ring
   | cons t ts ih =>
     cases c with
     | nil => simp at hc
@@ -359,7 +360,7 @@ theorem W_compl (ts : List K) (c : List Bool) (h : ∀ t ∈ ts, t ≠ 0)
       have ht : t ≠ 0 := h t (by simp)
       have hts : ∀ x ∈ ts, x ≠ 0 := fun x hx => h x (by simp [hx])
       simp only [List.length_cons, Nat.add_right_cancel_iff] at hc
-      rw [ih c hts hc, cell_compl t ht b]; grind
+      rw [ih c hts hc, cell_compl t ht b]; constructive_ring
 
 /-- Complement swaps the two mergers: reciprocal dials combine by the circle operation under
     intersection exactly as dials combine by the circle operation under union.
@@ -375,7 +376,7 @@ theorem halves_reciprocal (r : K) (hr : r * r = 2) : (r - 1) * (r + 1) = 1 := by
   grind
 
 /-- In probabilities the two halves are 1 − r/2 and r/2: mirror images about 1/2. -/
-theorem halves_mirror (r : K) : (1 - r / 2) + r / 2 = 1 := by grind
+theorem halves_mirror (r : K) : (1 - r / 2) + r / 2 = 1 := by constructive_ring
 
 /-- The intersection half: two independent copies, intersected, give 1/2. -/
 theorem half_prob_inter (r : K) (hr : r * r = 2) (h2 : (1 + 1 : K) ≠ 0) :
@@ -389,17 +390,17 @@ theorem no_half_both_ways (p : Rat) :
     ¬ (circK (-1) p p = 1 / 2 ∧ p * p = 1 / 2) := by
   intro ⟨h1, h2⟩
   unfold circK at h1
-  have hp : p = 1 / 2 := by grind
-  rw [hp] at h2; grind
+  have hp : p = 1 / 2 := by constructive_linarith
+  rw [hp] at h2; constructive_linarith
 
 /-- **The only dial complement leaves alone is 1** (the full power set). -/
 theorem compl_fixed_dial (t : Rat) (hpos : 0 < t) (h : t⁻¹ = t) : t = 1 := by
-  have ht : t ≠ 0 := by grind
+  have ht : t ≠ 0 := by constructive_linarith
   have e : t * t = 1 := by
     have : t * t⁻¹ = 1 := Rat.mul_inv_cancel t ht
     rw [h] at this; exact this
-  have h1 : (t - 1) * (t + 1) = 0 := by grind
-  rcases Rat.mul_eq_zero.mp h1 with h1 | h1 <;> grind
+  have h1 : (t - 1) * (t + 1) = 0 := by constructive_linarith
+  rcases Rat.mul_eq_zero.mp h1 with h1 | h1 <;> constructive_linarith
 
 /-! ## 5. No half step by iteration -/
 
@@ -411,13 +412,13 @@ theorem no_iterate_half (f : Nat → Nat) (h0 : f 0 = 1) : ¬ (∀ n, f (f n) = 
   intro h
   have a := h 0; have b := h 1
   rw [h0] at a; simp at a
-  rw [a] at b; simp at b; omega
+  rw [a] at b; simp at b; constructive_linarith
 
 /-- The same over the rationals (real-valued masses): f 0 = 1 forces f 1 = 1. -/
 theorem no_iterate_half_rat (f : Rat → Rat) (h0 : f 0 = 1) :
     ¬ (f (f 0) = 1 ∧ f (f 1) = 2) := by
   intro ⟨a, b⟩
-  rw [h0] at a; rw [a] at b; grind
+  rw [h0] at a; rw [a] at b; constructive_linarith
 
 /-! ## 6. Known sets: primes, naturals, integers, rationals -/
 
@@ -427,7 +428,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 /-- **Primes → squarefree numbers.** One prime's dial x = p^(−s) contributes the
     factor 1 + x; times 1 − x it is 1 − x², the same factor at 2s. Over all primes
     this is ∏(1 + p^(−s)) = ζ(s)/ζ(2s). -/
-theorem euler_squarefree (x : R) : (1 + x) * (1 - x) = 1 - x * x := by grind
+theorem euler_squarefree (x : R) : (1 + x) * (1 - x) = 1 - x * x := by constructive_ring
 
 /-- **Naturals as merged squarefree layers (Fermi–Dirac).** The exponent of a
     prime written in binary: (1 + x)(1 + x²)(1 + x⁴)⋯(1 + x^(2^(k−1))) times (1 − x)
@@ -436,13 +437,13 @@ theorem euler_squarefree (x : R) : (1 + x) * (1 - x) = 1 - x * x := by grind
 theorem fermi_dirac (x : R) (k : Nat) :
     (1 - x) * prodL ((List.range k).map (fun j => 1 + x ^ (2 ^ j))) = 1 - x ^ (2 ^ k) := by
   induction k with
-  | zero => simp only [List.range_zero, List.map, prodL, Nat.pow_zero]; rw [Semiring.pow_succ, Semiring.pow_zero]; grind
+  | zero => simp only [List.range_zero, List.map, prodL, Nat.pow_zero]; rw [Semiring.pow_succ, Semiring.pow_zero]; constructive_ring
   | succ k ih =>
     rw [List.range_succ, List.map_append]
     have hp : ∀ (l m : List R), prodL (l ++ m) = prodL l * prodL m := by
       intro l m; induction l with
-      | nil => simp only [List.nil_append, prodL]; grind
-      | cons a l ih2 => simp only [List.cons_append, prodL]; rw [ih2]; grind
+      | nil => simp only [List.nil_append, prodL]; constructive_ring
+      | cons a l ih2 => simp only [List.cons_append, prodL]; rw [ih2]; constructive_ring
     rw [hp]; simp only [List.map, prodL]
     have e : x ^ (2 ^ (k + 1)) = x ^ (2 ^ k) * x ^ (2 ^ k) := by
       rw [Nat.pow_succ, Nat.mul_two, pow_add']
@@ -456,7 +457,7 @@ theorem rational_factor (x : R) (m : Nat) :
     (1 - x) * (1 + 2 * sumL ((List.range m).map (fun k => x ^ (k + 1))))
       = 1 + x - 2 * x ^ (m + 1) := by
   induction m with
-  | zero => simp only [List.range_zero, List.map, sumL]; rw [Semiring.pow_succ, Semiring.pow_zero]; grind
+  | zero => simp only [List.range_zero, List.map, sumL]; rw [Semiring.pow_succ, Semiring.pow_zero]; constructive_ring
   | succ m ih =>
     rw [List.range_succ, List.map_append, sumL_append]
     simp only [List.map, sumL]
@@ -469,8 +470,8 @@ theorem rational_factor (x : R) (m : Nat) :
 theorem integers_square (ts : List R) :
     prodL (ts.map (fun t => (1 + t) * (1 + t))) = prodL (ts.map (fun t => 1 + t)) * prodL (ts.map (fun t => 1 + t)) := by
   induction ts with
-  | nil => simp only [List.map, prodL]; grind
-  | cons t ts ih => simp only [List.map, prodL]; rw [ih]; grind
+  | nil => simp only [List.map, prodL]; constructive_ring
+  | cons t ts ih => simp only [List.map, prodL]; rw [ih]; constructive_ring
 
 end KnownSets
 
@@ -494,7 +495,7 @@ theorem participation_fixed (c : K) (h2 : (2 : K) ≠ 0) : c = 1 - c ↔ c = 1 /
     1 − α; the two halves α = 1/2 and 1 − α merge to the whole. -/
 theorem halves_merge_to_whole (α : K) (h : α = 1 / 2) (h2 : (2 : K) ≠ 0) : α + (1 - α) = 1 ∧ α = 1 - α := by
   constructor
-  · grind
+  · constructive_ring
   · rw [h]; grind
 
 end Tiny

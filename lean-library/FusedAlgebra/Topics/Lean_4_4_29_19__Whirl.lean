@@ -18,6 +18,7 @@
        every re-zeroing (`loop_conj`, `sign_flip_stays`, `held_half_turn`).
 -/
 import FusedAlgebra.Topics.Lean_0_4_4__LawNonComm
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Whirl
 open Lean.Grind
@@ -38,21 +39,21 @@ theorem whirl_spin (μ T A ω q c s h : R) (hc : c * c + s * s = 1) (hh : h * h 
   unfold turning energy2
   have e1 : (A * ω * s) * (A * ω * s) + (h * A * ω * c) * (h * A * ω * c) = A * A * (ω * ω) := by
     calc (A * ω * s) * (A * ω * s) + (h * A * ω * c) * (h * A * ω * c)
-        = A * A * (ω * ω) * (s * s + (h * h) * (c * c)) := by grind
+        = A * A * (ω * ω) * (s * s + (h * h) * (c * c)) := by constructive_ring
       _ = A * A * (ω * ω) := by rw [hh, Semiring.one_mul, Semiring.add_comm (s * s), hc, Semiring.mul_one]
   have e2 : (A * q * s) * (A * q * s) + (h * A * q * c) * (h * A * q * c) = A * A * (q * q) := by
     calc (A * q * s) * (A * q * s) + (h * A * q * c) * (h * A * q * c)
-        = A * A * (q * q) * (s * s + (h * h) * (c * c)) := by grind
+        = A * A * (q * q) * (s * s + (h * h) * (c * c)) := by constructive_ring
       _ = A * A * (q * q) := by rw [hh, Semiring.one_mul, Semiring.add_comm (s * s), hc, Semiring.mul_one]
-  have e3 : (A * c) * (-(h * A * ω * c)) - (h * A * s) * (A * ω * s) = -(h * A * A * ω * (c * c + s * s)) := by grind
+  have e3 : (A * c) * (-(h * A * ω * c)) - (h * A * s) * (A * ω * s) = -(h * A * A * ω * (c * c + s * s)) := by constructive_ring
   rw [e1, e2, e3, hc]
-  have e4 : T * (A * A * (q * q)) = A * A * (T * (q * q)) := by grind
-  rw [e4, hw]; grind
+  have e4 : T * (A * A * (q * q)) = A * A * (T * (q * q)) := by constructive_ring
+  rw [e4, hw]; constructive_ring
 
-theorem flat_no_spin (μ A ω c s : R) : turning μ A ω c s 0 = 0 := by unfold turning; grind
+theorem flat_no_spin (μ A ω c s : R) : turning μ A ω c s 0 = 0 := by unfold turning; constructive_ring
 
 theorem hands_opposite (μ A ω c s h : R) : turning μ A ω c s (-h) = -turning μ A ω c s h := by
-  unfold turning; grind
+  unfold turning; constructive_ring
 
 end Ring
 
@@ -66,7 +67,7 @@ theorem two_pi_lift : Quat.mul qi qi = minusOne := by decide
 
 /-- ... and −1 moves no vector: (−1)·v·(−1) = v, though −1 is not the identity. -/
 theorem minus_one_moves_nothing (v : Quat) : Quat.mul (Quat.mul minusOne v) minusOne = v := by
-  cases v; simp only [Quat.mul, minusOne]; congr 1 <;> grind
+  cases v; simp only [Quat.mul, minusOne]; congr 1 <;> constructive_ring
 
 theorem minus_one_not_identity : minusOne ≠ plusOne := by decide
 

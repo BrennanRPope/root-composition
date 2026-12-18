@@ -27,6 +27,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
 import FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.Borrowed
 
@@ -38,10 +39,10 @@ def dotParts : {n : Nat} → (Fin n → Rat) → (Fin n → Rat) → Rat
 /-- Sliding p along u by t changes u·p by t·(u·u). -/
 theorem dotParts_slide : ∀ {n : Nat} (u p : Fin n → Rat) (t : Rat),
     dotParts u (fun i => p i - t * u i) = dotParts u p - t * dotParts u u
-  | 0, _, _, _ => by simp only [dotParts]; grind
+  | 0, _, _, _ => by simp only [dotParts]; constructive_ring
   | _ + 1, u, p, t => by
     simp only [dotParts]
-    rw [dotParts_slide (fun i => u i.succ) (fun i => p i.succ) t]; grind
+    rw [dotParts_slide (fun i => u i.succ) (fun i => p i.succ) t]; constructive_ring
 
 /-- **view as reflected** (candidate): mirror the point p across the flat mirror nrm·x = c, for points with any
     number of parts (a line for pairs, a plane for triples). It is its own undo and keeps the mirror in place.
@@ -62,7 +63,7 @@ def view_as_reflected {n : Nat} (nrm : Fin n → Rat) (c : Rat) (p : Fin n → R
 /-- Points on the mirror stay where they are. -/
 theorem view_as_reflected_keeps_mirror {n : Nat} (nrm : Fin n → Rat) (c : Rat) (p : Fin n → Rat)
     (hp : dotParts nrm p = c) : view_as_reflected nrm c p = p := by
-  funext i; unfold view_as_reflected; rw [hp]; grind
+  funext i; unfold view_as_reflected; rw [hp]; constructive_linarith
 
 /-- Mirroring twice gives back the point: the move is its own undo. -/
 theorem view_as_reflected_twice {n : Nat} (nrm : Fin n → Rat) (c : Rat) (hn : dotParts nrm nrm ≠ 0)
@@ -72,8 +73,8 @@ theorem view_as_reflected_twice {n : Nat} (nrm : Fin n → Rat) (c : Rat) (hn : 
   generalize ht : 2 * (dotParts nrm p - c) / dotParts nrm nrm = t
   have ht' : t * dotParts nrm nrm = 2 * (dotParts nrm p - c) := by rw [← ht]; exact Rat.div_mul_cancel hn
   rw [dotParts_slide nrm p t]
-  have hs : 2 * (dotParts nrm p - t * dotParts nrm nrm - c) = -t * dotParts nrm nrm := by grind
-  rw [hs, Rat.mul_div_cancel hn]; grind
+  have hs : 2 * (dotParts nrm p - t * dotParts nrm nrm - c) = -t * dotParts nrm nrm := by constructive_linarith
+  rw [hs, Rat.mul_div_cancel hn]; constructive_ring
 
 /-- A point with two parts. -/
 def pairParts (a b : Rat) : Fin 2 → Rat := fun i => if i.val = 0 then a else b

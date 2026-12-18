@@ -19,6 +19,7 @@
   5. One barrier with a random phase: |1 − r·e^{iφ}|² = 1 + r² − 2r·cos φ.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp.RiemannRound3
 
@@ -30,46 +31,46 @@ variable {R : Type} [Lean.Grind.CommRing R]
 /-! ## 1. The fused pair -/
 
 /-- Vieta: a pair of roots is the fused point (s, p) = (a + b, a·b). -/
-theorem fused_pair (a b z : R) : (z - a) * (z - b) = z * z - (a + b) * z + a * b := by grind
+theorem fused_pair (a b z : R) : (z - a) * (z - b) = z * z - (a + b) * z + a * b := by constructive_ring
 
 -- `fused_disc` (The discriminant of the fused point is the squared gap): same statement as `DialSweep.dial_discriminant`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- A conjugate pair x ± i·y, multiplied out without i: the fused point (2x, x² + y²). -/
-theorem conj_pair (x y z : R) : (z - x) * (z - x) + y * y = z * z - (2 * x) * z + (x * x + y * y) := by grind
+theorem conj_pair (x y z : R) : (z - x) * (z - x) + y * y = z * z - (2 * x) * z + (x * x + y * y) := by constructive_ring
 
 /-- Its discriminant is −4y², negative off the line. -/
-theorem conj_disc (x y : R) : (2 * x) * (2 * x) - 4 * (x * x + y * y) = -(4 * (y * y)) := by grind
+theorem conj_disc (x y : R) : (2 * x) * (2 * x) - 4 * (x * x + y * y) = -(4 * (y * y)) := by constructive_ring
 
 /-! ## 2. The heat flow on one pair -/
 
 /-- The flowed pair's discriminant is a straight line in t. -/
-theorem heat_pair_disc (s p t : R) : s * s - 4 * (p - 2 * t) = (s * s - 4 * p) + 8 * t := by grind
+theorem heat_pair_disc (s p t : R) : s * s - 4 * (p - 2 * t) = (s * s - 4 * p) + 8 * t := by constructive_ring
 
 /-- Starting from a real pair with gap g, the discriminant is g² + 8t. -/
 theorem heat_pair_gap (a b t : R) :
-    (a + b) * (a + b) - 4 * (a * b - 2 * t) = (a - b) * (a - b) + 8 * t := by grind
+    (a + b) * (a + b) - 4 * (a * b - 2 * t) = (a - b) * (a - b) + 8 * t := by constructive_ring
 
 /-! ## 3. Ring averages of a quadratic -/
 
 /-- Real shifts ±v: the average adds v² to the constant term (a rewind step). -/
 theorem real_ring (s p z v : R) :
     ((z + v) * (z + v) - s * (z + v) + p) + ((z - v) * (z - v) - s * (z - v) + p)
-      = 2 * ((z * z - s * z + p) + v * v) := by grind
+      = 2 * ((z * z - s * z + p) + v * v) := by constructive_ring
 
 /-- Shifts turned by i (v·v = −w·w): the average subtracts w² (a forward step). -/
 theorem turned_ring (s p z v w : R) (h : v * v = -(w * w)) :
     ((z + v) * (z + v) - s * (z + v) + p) + ((z - v) * (z - v) - s * (z - v) + p)
       = 2 * ((z * z - s * z + p) - w * w) := by
   have e := real_ring s p z v
-  rw [e, h]; grind
+  rw [e, h]; constructive_ring
 
 /-! ## 5. One barrier with a random phase -/
 
 /-- |1 − r·e^{iφ}|² with c = cos φ, q = sin φ, c² + q² = 1. -/
 theorem barrier_sq (r c q : R) (h : c * c + q * q = 1) :
     (1 - r * c) * (1 - r * c) + (r * q) * (r * q) = 1 + r * r - 2 * (r * c) := by
-  have : (1 - r * c) * (1 - r * c) + (r * q) * (r * q) = 1 - 2 * (r * c) + r * r * (c * c + q * q) := by grind
-  rw [this, h]; grind
+  have : (1 - r * c) * (1 - r * c) + (r * q) * (r * q) = 1 - 2 * (r * c) + r * r * (c * c + q * q) := by constructive_ring
+  rw [this, h]; constructive_ring
 
 end Ring
 

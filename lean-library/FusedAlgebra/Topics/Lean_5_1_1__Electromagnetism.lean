@@ -28,6 +28,7 @@ import FusedAlgebra.Topics.Lean_4_1_1__Relativity
 import FusedAlgebra.Topics.Lean_4_1_2__TwistedBoosts
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Topics.Lean_4_4_20_1__LeaningHelix
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Electromagnetism
 open CircleOp ThermoFused Relativity
@@ -45,7 +46,7 @@ theorem wave_cross_zero_iff (v c q : Rat) (hv : v ≠ 0) :
       rcases Rat.mul_eq_zero.mp h with h1 | h1
       · exact absurd h1 hv
       · exact h1
-    grind
+    constructive_linarith
   · intro h; grind
 
 /-- Galilean boosts (q = 0) leave a cross term −2g²v: the wave equation is not Galilean. -/
@@ -55,8 +56,8 @@ theorem galilean_cross (v c : Rat) (hv : v ≠ 0) : v * (1 + c * c * 0) ≠ 0 :=
 /-- At c²q = −1 the T-T coefficient is −1/c² times the X-X coefficient: same wave speed. -/
 theorem wave_speed_kept (v c q : Rat) (hc : c ≠ 0) (h : c * c * q = -1) :
     (1 - c * c * q * q * v * v) * (c * c) = -(v * v - c * c) := by
-  have hq : q * (c * c) = -1 := by grind
-  have : c * c * q * q * v * v * (c * c) = (q * (c * c)) * (q * (c * c)) * v * v := by grind
+  have hq : q * (c * c) = -1 := by constructive_linarith
+  have : c * c * q * q * v * v * (c * c) = (q * (c * c)) * (q * (c * c)) * v * v := by constructive_ring
   grind
 
 /-! ## 2. The fields ride the boosts -/
@@ -95,7 +96,7 @@ theorem gam_add_gv (D : Rat) (hD : D ≠ 0) : gam D + gv D = D := by
 theorem gam_sq (D : Rat) (hD : D ≠ 0) : gam D * gam D - gv D * gv D = 1 := by
   have h1 := gam_sub_gv D hD
   have h2 := gam_add_gv D hD
-  have : gam D * gam D - gv D * gv D = (gam D - gv D) * (gam D + gv D) := by grind
+  have : gam D * gam D - gv D * gv D = (gam D - gv D) * (gam D + gv D) := by constructive_ring
   rw [this, h1, h2]; grind
 
 /-- **Light-cone part 1**: E_y + B_z is scaled by 1/D. -/
@@ -104,7 +105,7 @@ theorem lc_plus (D : Rat) (f : EB) (hD : D ≠ 0) :
   have h := gam_sub_gv D hD
   have e : (boost D f).ey + (boost D f).bz = (gam D - gv D) * (f.ey + f.bz) := by
     unfold boost; grind
-  rw [e, h]; grind
+  rw [e, h]; constructive_linarith
 
 /-- **Light-cone part 2**: E_y − B_z is scaled by D. -/
 theorem lc_minus (D : Rat) (f : EB) (hD : D ≠ 0) :
@@ -132,7 +133,7 @@ theorem lc_ratio (D : Rat) (f : EB) (hD : D ≠ 0) :
       = (D * D) * ((f.ey - f.bz) * ((boost D f).ey + (boost D f).bz)) := by
   rw [lc_minus D f hD, lc_plus D f hD]
   have : D * D * ((f.ey - f.bz) * ((f.ey + f.bz) / D)) = D * (f.ey - f.bz) * (f.ey + f.bz) * (D / D) := by
-    grind
+    constructive_linarith
   rw [this]; grind
 
 /-- D² is the lift of the speed: D² = (1 + v)/(1 − v), and dop v = D² − 1. -/
@@ -144,7 +145,7 @@ theorem dop_vD (D : Rat) (h : D * D + 1 ≠ 0) : dop (vD D) = D * D - 1 := by
 /-- **D² − 1 composes by the circle operation**: (D₁D₂)² − 1 = (D₁² − 1) ◯ (D₂² − 1). -/
 theorem doppler_circ (D1 D2 : Rat) :
     (D1 * D2) * (D1 * D2) - 1 = (D1 * D1 - 1) ◯ (D2 * D2 - 1) := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- So the field's light-cone ratio, under two boosts, rides the circle operation of the two d's. -/
 theorem dop_compose (D1 D2 : Rat) (h1 : D1 * D1 + 1 ≠ 0) (h2 : D2 * D2 + 1 ≠ 0)
@@ -165,8 +166,8 @@ theorem vD_mul (D1 D2 : Rat) (h1 : D1 * D1 + 1 ≠ 0) (h2 : D2 * D2 + 1 ≠ 0)
     grind
   rw [den, num]
   have hp : (D1 * D1 + 1) * (D2 * D2 + 1) ≠ 0 := by grind
-  have k1 : (D1 * D1 + 1) * (D2 * D2 + 1) + (D1 * D1 - 1) * (D2 * D2 - 1) = 2 * ((D1 * D2) * (D1 * D2) + 1) := by grind
-  have k2 : (D1 * D1 - 1) * (D2 * D2 + 1) + (D2 * D2 - 1) * (D1 * D1 + 1) = 2 * ((D1 * D2) * (D1 * D2) - 1) := by grind
+  have k1 : (D1 * D1 + 1) * (D2 * D2 + 1) + (D1 * D1 - 1) * (D2 * D2 - 1) = 2 * ((D1 * D2) * (D1 * D2) + 1) := by constructive_ring
+  have k2 : (D1 * D1 - 1) * (D2 * D2 + 1) + (D2 * D2 - 1) * (D1 * D1 + 1) = 2 * ((D1 * D2) * (D1 * D2) - 1) := by constructive_ring
   rw [k1, k2]
   have h3 : (D1 * D2) * (D1 * D2) + 1 ≠ 0 := by grind
   generalize (D1 * D2) * (D1 * D2) = P at *
@@ -186,7 +187,7 @@ theorem inv1_boost (D : Rat) (f : EB) (hD : D ≠ 0) : inv1 (boost D f) = inv1 f
       + (gam D * f.ez + gv D * f.by_) * (gam D * f.ez + gv D * f.by_)
       - (gam D * f.by_ + gv D * f.ez) * (gam D * f.by_ + gv D * f.ez)
       - (gam D * f.bz - gv D * f.ey) * (gam D * f.bz - gv D * f.ey)
-      = (gam D * gam D - gv D * gv D) * (f.ey * f.ey + f.ez * f.ez - f.by_ * f.by_ - f.bz * f.bz) := by grind
+      = (gam D * gam D - gv D * gv D) * (f.ey * f.ey + f.ez * f.ez - f.by_ * f.by_ - f.bz * f.bz) := by constructive_ring
   grind
 
 /-- **E·B is the same in every frame.** -/
@@ -195,7 +196,7 @@ theorem inv2_boost (D : Rat) (f : EB) (hD : D ≠ 0) : inv2 (boost D f) = inv2 f
   unfold inv2 boost; simp only
   have e : (gam D * f.ey - gv D * f.bz) * (gam D * f.by_ + gv D * f.ez)
       + (gam D * f.ez + gv D * f.by_) * (gam D * f.bz - gv D * f.ey)
-      = (gam D * gam D - gv D * gv D) * (f.ey * f.by_ + f.ez * f.bz) := by grind
+      = (gam D * gam D - gv D * gv D) * (f.ey * f.by_ + f.ez * f.bz) := by constructive_ring
   grind
 
 /-- Light stays light: a null field (E² = B², E ⊥ B) is null in every frame. -/
@@ -213,7 +214,7 @@ theorem wave_null (a : Rat) : inv1 (wave a) = 0 ∧ inv2 (wave a) = 0 := by
 theorem wave_boost (D a : Rat) (hD : D ≠ 0) : boost D (wave a) = wave (a / D) := by
   have h := gam_sub_gv D hD
   have key : gam D * a - gv D * a = a / D := by
-    rw [show gam D * a - gv D * a = (gam D - gv D) * a by grind, h]; grind
+    rw [show gam D * a - gv D * a = (gam D - gv D) * a by constructive_ring, h]; constructive_linarith
   apply EB.ext' <;> unfold boost wave <;> simp only <;> grind
 
 /-- Its energy density (E² + B²)/2 = a² is divided by D², the inverse circle-operation lift. -/
@@ -223,7 +224,7 @@ theorem wave_energy (D a : Rat) (hD : D ≠ 0) :
 
 /-- **Magnetism from electricity**: a pure E_y, boosted, gets B_z = −γv E_y. -/
 theorem purcell (D e : Rat) : (boost D ⟨0, e, 0, 0, 0, 0⟩).bz = -(gv D * e) := by
-  unfold boost; simp only; grind
+  unfold boost; simp only; constructive_ring
 
 /-! ## 3. The gauge phase as a dial -/
 
@@ -234,29 +235,29 @@ def maC (a b : C) : C := C.add (C.add a b) (C.mul a b)
 open TwistedBoosts in
 /-- **a ◯ ā = |1 + a|² − 1** (real): so a is a unit phase exactly when a ◯ ā = 0. -/
 theorem maC_conj (a : C) : maC a (C.conj a) = ⟨C.nsq (C.add C.one a) - 1, 0⟩ := by
-  unfold maC C.add C.mul C.conj C.nsq C.one; simp only; congr 1 <;> grind
+  unfold maC C.add C.mul C.conj C.nsq C.one; simp only; congr 1 <;> constructive_ring
 
 open TwistedBoosts in
 /-- The lift of a ◯ b is the product of lifts (complex multiplication). -/
 theorem maC_lift (a b : C) : C.add C.one (maC a b) = C.mul (C.add C.one a) (C.add C.one b) := by
-  unfold maC C.add C.mul C.one; simp only; congr 1 <;> grind
+  unfold maC C.add C.mul C.one; simp only; congr 1 <;> constructive_ring
 
 open TwistedBoosts in
 /-- |xy|² = |x|²|y|² for complex pairs. -/
 theorem nsq_mul (u w : C) : C.nsq (C.mul u w) = C.nsq u * C.nsq w := by
-  unfold C.nsq C.mul; simp only; grind
+  unfold C.nsq C.mul; simp only; constructive_ring
 
 open TwistedBoosts in
 /-- **Unit phases are closed under the circle operation**: if a ◯ ā = 0 and b ◯ b̄ = 0, the same holds for a ◯ b. -/
 theorem phase_closed (a b : C)
     (ha : C.nsq (C.add C.one a) = 1) (hb : C.nsq (C.add C.one b) = 1) :
     C.nsq (C.add C.one (maC a b)) = 1 := by
-  rw [maC_lift, nsq_mul, ha, hb]; grind
+  rw [maC_lift, nsq_mul, ha, hb]; constructive_ring
 
 open TwistedBoosts in
 /-- The wall a = −1 is never a phase: |1 + (−1)|² = 0. -/
 theorem wall_not_phase : C.nsq (C.add C.one ⟨-1, 0⟩) = 0 := by
-  unfold C.nsq C.add C.one; simp only; grind
+  unfold C.nsq C.add C.one; simp only; constructive_ring
 
 /-- Split-complex numbers x + jy with j² = +1 (the boost plane). -/
 structure S where
@@ -273,26 +274,26 @@ def maS (a b : S) : S := S.add (S.add a b) (S.mul a b)
 
 /-- **The boost version of the same rule**: a ◯ ā = (|1 + a|²_Lorentz − 1). -/
 theorem maS_conj (a : S) : maS a (S.conj a) = ⟨S.nsq (S.add S.one a) - 1, 0⟩ := by
-  unfold maS S.add S.mul S.conj S.nsq S.one; simp only; congr 1 <;> grind
+  unfold maS S.add S.mul S.conj S.nsq S.one; simp only; congr 1 <;> constructive_ring
 
 theorem maS_lift (a b : S) : S.add S.one (maS a b) = S.mul (S.add S.one a) (S.add S.one b) := by
-  unfold maS S.add S.mul S.one; simp only; congr 1 <;> grind
+  unfold maS S.add S.mul S.one; simp only; congr 1 <;> constructive_ring
 
 theorem S_nsq_mul (u w : S) : S.nsq (S.mul u w) = S.nsq u * S.nsq w := by
-  unfold S.nsq S.mul; simp only; grind
+  unfold S.nsq S.mul; simp only; constructive_ring
 
 /-- Boosts (a ◯ ā = 0 in the split plane) are closed under the circle operation too. -/
 theorem boost_closed (a b : S)
     (ha : S.nsq (S.add S.one a) = 1) (hb : S.nsq (S.add S.one b) = 1) :
     S.nsq (S.add S.one (maS a b)) = 1 := by
-  rw [maS_lift, S_nsq_mul, ha, hb]; grind
+  rw [maS_lift, S_nsq_mul, ha, hb]; constructive_ring
 
 /-- Half-angle charts: (1 + i t₁)(1 + i t₂) = (1 − t₁t₂) + i(t₁ + t₂) and
     (1 + j s₁)(1 + j s₂) = (1 + s₁s₂) + j(s₁ + s₂): the landscape law at q = +1 and q = −1. -/
 theorem half_charts (t1 t2 : Rat) :
     TwistedBoosts.C.mul ⟨1, t1⟩ ⟨1, t2⟩ = ⟨1 - t1 * t2, t1 + t2⟩ ∧
     S.mul ⟨1, t1⟩ ⟨1, t2⟩ = ⟨1 + t1 * t2, t1 + t2⟩ := by
-  unfold TwistedBoosts.C.mul S.mul; constructor <;> (simp only; congr 1 <;> grind)
+  unfold TwistedBoosts.C.mul S.mul; constructor <;> (simp only; congr 1 <;> constructive_ring)
 
 /-! ## 4. Lattice gauge: plaquettes compose by the circle operation -/
 
@@ -311,7 +312,7 @@ theorem stokes (b1 s t1 l b2 r t2 : Rat) (hs : s ≠ 0) (ht1 : t1 ≠ 0) (hl : l
 
 /-- In circle-operation form: the big loop's value is the ◯ of the two plaquette values. -/
 theorem stokes_circ (p1 p2 big : Rat) (h : (1 + p1) * (1 + p2) = 1 + big) : big = p1 ◯ p2 := by
-  unfold circ; grind
+  unfold circ; constructive_linarith
 
 /-! ## 5. Charge conservation is forced -/
 
@@ -340,19 +341,19 @@ theorem charge_conserved (k : Fin 4 → Rat) (F : Fin 4 → Fin 4 → Rat)
 theorem bi_cap (b D : Rat) (hb : b ≠ 0) : b * b * (D * D) < b * b * (b * b + D * D) := by
   have h1 := LeaningHelix.Spin.sq_pos' b hb
   have h2 : 0 < (b * b) * (b * b) := Rat.mul_pos h1 h1
-  grind
+  constructive_linarith
 
 /-- The denominator b² + D² is positive. -/
 theorem bi_den_pos (b D : Rat) (hb : b ≠ 0) : 0 < b * b + D * D := by
   have h1 := LeaningHelix.Spin.sq_pos' b hb
   have h2 := Moves.Missing.sq_nonneg D
-  grind
+  constructive_linarith
 
 /-- And the exact inverse: with e = E²/b² = D²/(b² + D²), D²/b² = e/(1 − e). -/
 theorem bi_inverse (b D : Rat) (hb : b ≠ 0) :
     (D * D / (b * b + D * D)) / (1 - D * D / (b * b + D * D)) = D * D / (b * b) := by
-  have hb2 : b * b ≠ 0 := by have := LeaningHelix.Spin.sq_pos' b hb; grind
-  have hden : b * b + D * D ≠ 0 := by have := bi_den_pos b D hb; grind
+  have hb2 : b * b ≠ 0 := by have := LeaningHelix.Spin.sq_pos' b hb; constructive_linarith
+  have hden : b * b + D * D ≠ 0 := by have := bi_den_pos b D hb; constructive_linarith
   have e1 : 1 - D * D / (b * b + D * D) = b * b / (b * b + D * D) := by grind
   rw [e1]
   generalize b * b + D * D = S at *

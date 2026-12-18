@@ -21,24 +21,25 @@
 
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Rouche
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 namespace Moves.RoucheZeros
 open Lean.Grind Moves.Shortcuts Moves.Roots Moves.Animate Moves.Rouche
 
 def NZ (z : Rat × Rat) : Prop := ¬(z.1 = 0 ∧ z.2 = 0)
 
 theorem cmul_rot (a b : Rat × Rat) : cmul (rot a) b = rot (cmul a b) := by
-  unfold cmul rot; ext <;> dsimp only <;> grind
+  unfold cmul rot; ext <;> dsimp only <;> constructive_ring
 
 theorem cmul_rotN (b : Rat × Rat) : ∀ m (a : Rat × Rat), cmul (rotN m a) b = rotN m (cmul a b)
   | 0, _ => rfl
   | m + 1, a => by simp only [rotN]; rw [cmul_rot, cmul_rotN b m a]
 
 theorem cmul_comm' (a b : Rat × Rat) : cmul a b = cmul b a := by
-  unfold cmul; ext <;> dsimp only <;> grind
+  unfold cmul; ext <;> dsimp only <;> constructive_ring
 
 theorem nz_cmul {a b : Rat × Rat} (ha : NZ a) (hb : NZ b) : NZ (cmul a b) := by
   intro h
-  have h0 : size2 (cmul a b) = 0 := by unfold size2; rw [h.1, h.2]; grind
+  have h0 : size2 (cmul a b) = 0 := by unfold size2; rw [h.1, h.2]; constructive_ring
   rw [size2_cmul] at h0
   rcases Classical.em (size2 a = 0) with e | e
   · exact ha (by have := size2_eq_zero e; rw [this]; exact ⟨rfl, rfl⟩)
@@ -71,8 +72,8 @@ theorem oct_mul_zero {A B : Rat × Rat} (hA : oct A = 0) (hB : oct B = 0) : oct 
     grind
   unfold oct cmul; dsimp only
   rcases Classical.em (A.1 * B.2 + A.2 * B.1 < A.1 * B.1 - A.2 * B.2) with h | h
-  · left; rw [ite_eq_left_of_eq_true _ _ (eq_true ⟨by grind, m2, h⟩)]
-  · right; rw [ite_eq_right_of_eq_false _ _ (eq_false (by grind)), ite_eq_left_of_eq_true _ _ (eq_true ⟨by grind, by grind⟩)]
+  · left; rw [ite_eq_left_of_eq_true _ _ (eq_true ⟨by constructive_linarith, m2, h⟩)]
+  · right; rw [ite_eq_right_of_eq_false _ _ (eq_false (by grind)), ite_eq_left_of_eq_true _ _ (eq_true ⟨by constructive_linarith, by constructive_linarith⟩)]
 
 /-- **Directions add when you multiply**, read in eighths: the product's eighth is the sum of the two eighths,
     or one more. -/
