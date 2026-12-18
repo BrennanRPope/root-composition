@@ -572,20 +572,20 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_13__EulerIdentity	Moves.Limits.EulerIdenti
 FusedAlgebra.Foundations.Lean_9_2_5_4_13__EulerIdentity	Moves.Limits.EulerIdentity.exp_i_series_lands_in_cos_sin_of_number	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.area_under_sq_from_zero_to_one	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.area_under_x_from_zero_to_one	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.boxWidth_anti	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.boxWidth_mul_count	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.boxWidth_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.box_inside	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.errBar_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.leftSum_holds	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.leftSum_succ	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.leftSum_succ_close	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.rsum_const	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.rsum_pairs	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.rsum_telescope	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.boxWidth_anti	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.boxWidth_mul_count	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.boxWidth_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.box_inside	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.errBar_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.leftSum_holds	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.leftSum_succ	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.leftSum_succ_close	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.rsum_const	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.rsum_pairs	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.rsum_telescope	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.slope_sq_zero_one	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.slope_x_zero_one	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.yield_area_equal_by_antiderivative_of_fraction_curve	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.yield_area_equal_by_antiderivative_of_fraction_curve	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.area_holds_leftSum	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.area_independent_of_slope_bound	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_15__IntegralRules	Moves.Limits.IntegralRules.boxCount_pos	propext

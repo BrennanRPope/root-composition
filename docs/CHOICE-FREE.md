@@ -191,6 +191,11 @@ their checked versions are in the library.
   and cos² + sin² = 1 for the computable reals stay at fractions. The step that puts an alternating sum inside its
   bracket was proved twice (for exp below zero and for sin); it now lives once on page 9.2.5.4.4 as
   `altSum_holds`, with the even-or-odd split it needs (`nat_even_or_odd`). 42 names came off the list.
+- **Dec 18, 2026: the integral in any ordered field.** Page 9.2.5.4.14's boxes, left sums, slope bounds and the area
+  under a curve now work in any ordered field with the Archimedean steps, so none of them reaches choice. Only its four
+  worked checks at fractions (the slopes and areas of x and x² on 0 to 1) stay on the list, since core's fraction
+  arithmetic reaches choice. Pages that called the box lemmas with bare numbers (9.2.5.4.38 and the move examples) now
+  say "fraction" out loud. 18 names came off.
 - **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
   facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
