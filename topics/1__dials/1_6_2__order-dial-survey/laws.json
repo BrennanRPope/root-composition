@@ -60,7 +60,7 @@
    "shape": "conics",
    "verdict": "disguise",
    "candidate": "C12",
-   "reason": "The face weight q = beta/alpha is a reading of (k, d): (1+q)^2/q = k^2/d (L1); turning it is turning d (curvature dial in disguise)"
+   "reason": "The face weight q = beta/alpha is a reading of (k, d): (1+q)^2/q = k^2/d (L1); turning it is turning d (quadratic dial in disguise)"
   },
   {
    "n": 7,
@@ -474,7 +474,7 @@
    "shape": "conics / sphere",
    "verdict": "no",
    "candidate": "",
-   "reason": "Number planes write u^2 = k u - q, where q is the curvature dial d (a third clashing meaning)"
+   "reason": "Number planes write u^2 = k u - q, where q is the quadratic dial d (a third clashing meaning)"
   },
   {
    "n": 53,

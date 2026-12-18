@@ -45,12 +45,12 @@ for how they combine.
 
 ## 2. The projective line: the second dial and the slides
 
-The curvature dial d takes the operation one step past affine geometry, to maps of the projective line that fix 0. These are
+The quadratic dial d takes the operation one step past affine geometry, to maps of the projective line that fix 0. These are
 standard too, but they are projective, not affine, so they are listed here and not in section 1.
 
 | Project term | Symbol | Standard name | First source | Ours? |
 |---|---|---|---|---|
-| curvature dial (the plane law's second dial) | d, in (a + b + k·ab)/(1 − d·ab) | the second coefficient of a rational formal group law | Coleman and McGuinness 1991 | known |
+| quadratic dial (the plane law's second dial) | d, in (a + b + k·ab)/(1 − d·ab) | the second coefficient of a rational formal group law | Coleman and McGuinness 1991 | known |
 | slide | σ_c(x) = x/(1 + cx), moving (k, d) to (k + 2c, d + kc + c²) | strict isomorphism of formal group laws; a Möbius map fixing 0 | Coleman and McGuinness 1991 | word ours |
 | flip (weights ↔ probabilities) | φₖ(x) = x/(1 + kx), carrying ∘ₖ to ∘₋ₖ | the slide σ_k; odds ↔ probability at k = ±1; Tsallis additive duality | Tsallis literature (Naudts and others) | symbol ours |
 | classes ("countries" on older pages) | sign of Δ = k² − 4d | isomorphism classes of the two-dial laws: plain +, velocity addition, tangent addition | Coleman and McGuinness 1991 | known |

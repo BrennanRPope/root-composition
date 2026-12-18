@@ -40,7 +40,7 @@ check("B1 plain half keeps Li_(beta+1)(-1/2)/Li_(beta+1)(-1): 58.50, 54.52, 52.4
 check("B2 the repetition share 2^(-beta) is 1 - eta(beta+1)/zeta(beta+1): 7/8 Stefan-Boltzmann at beta = 3",
       all(abs((1 - mp.altzeta(bb + 1)/mp.zeta(bb + 1)) - 2.0**(-bb)) < 1e-12 for bb in (1, 2, 3)) and abs(mp.altzeta(4)/mp.zeta(4) - 7/8) < 1e-12)
 
-# holonomy (twist): a reading of the curvature dial and the directions; it measures the oriented area a ^ e - b ^ c
+# holonomy (twist): a reading of the quadratic dial and the directions; it measures the oriented area a ^ e - b ^ c
 comp = lambda f, g: (circ(f[0], g[0], 1), f[1] + (1 + f[0])*g[1])     # (a, c): x -> (1 + a) x + c ; f after g
 fg, gf = comp((a, c), (b, e)), comp((b, e), (a, c))
 check("W1 two stretch-and-shift maps (a, c), (b, e): stretches commute; the shifts differ by a e - b c, the oriented area (a wedge)",

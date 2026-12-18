@@ -1,7 +1,7 @@
 """DRAFT round 16 checks: does the law's dial q set the fused shift's k?
 
 Round 15 read the glued slabs' growth through the fused shift a -> 1 + k a and found that at the bounce the space
-curvature is q = k^2, so Lambda = 3 k^2. Here the question is whether the law's curvature dial q fixes k (and so
+curvature is q = k^2, so Lambda = 3 k^2. Here the question is whether the law's quadratic dial q fixes k (and so
 Lambda, de Sitter's length, the bounce size), whether it fixes the time step, and whether it fixes the sign of time.
 Part Q only; round 14's slab machinery and round 15's shift reading are reused unchanged.
 Run: python3 checks.py  (numpy, scipy, sympy).  Writes results.json and checks_output.txt.

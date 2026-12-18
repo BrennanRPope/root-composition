@@ -50,7 +50,7 @@ M = sp.Matrix([[1, k / 2], [k / 2, d]])
 area = sp.pi / sp.sqrt(M.det())
 check("CA2 ellipse N=1 has (pi/area)^2 = kappa", sp.simplify((sp.pi / area)**2 - kap) == 0)
 
-# CA3: the curvature dial's one-parameter group exp(t E0) has det 1 and is a rotation / shear / squeeze
+# CA3: the quadratic dial's one-parameter group exp(t E0) has det 1 and is a rotation / shear / squeeze
 for kv, dv, kind in [(1, 1, "rotation"), (2, 1, "shear"), (1, -1, "squeeze")]:
     E0n = np.array(E0.subs({k: kv, d: dv}), dtype=float)
     from scipy.linalg import expm

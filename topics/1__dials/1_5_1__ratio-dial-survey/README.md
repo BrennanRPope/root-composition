@@ -31,7 +31,7 @@ I sorted the 65 law groups of [`dial-catalog/`](../1_1_2__dial-catalog/) by what
   capped-copies ladder behind Stefan–Boltzmann's 7/8 (it counts something only at r = 1/2, 1/3, 1/4, ...).
 - **1 group is plausible:** Rényi entropy carried into the Rényi dimension.
 - **4 groups are another dial in disguise:** the core operation and corner expansion (the k dial), thermodynamics (the
-  temperature), and the two-loop flows (the curvature dial d).
+  temperature), and the two-loop flows (the quadratic dial d).
 - **1 group is the dial itself** (the zoom dial, which sits in group 4).
 - **54 groups don't depend on r.** They are plane-dial or shape laws, or they have no piece with a size to turn.
 
@@ -221,7 +221,7 @@ first stop at β = 3 is Stefan–Boltzmann's 7/8. Dotted lines join the stops; b
   the clock of the flow.
 - **The clock is d in disguise for ρ:** ρ = (ln r)/3 equals the plane law's ρ = 1/3 − 4d/(3k²) at d = k²(1 − ln r)/4,
   for every k (T1; `newton-g/` check P8 has the case k = 1). The parabola d = k²/4 gives ρ = 0 for every clock, the only
-  clock-free value (T2; newton-g Q4). Group 63 (two-loop flows) is therefore the curvature dial in disguise.
+  clock-free value (T2; newton-g Q4). Group 63 (two-loop flows) is therefore the quadratic dial in disguise.
 - **Already known:** the renormalization-group fact that ρ = b₁/b₀² depends on the unit of RG time. **New here:** already in
   `newton-g/` §7.3. This survey only sorts it.
 - **Verdict: no new lead.** The fractional rungs and height flow use no similarity ratio of their own.

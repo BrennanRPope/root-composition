@@ -89,7 +89,7 @@ read as a branching process: the chance a family line survives n generations fal
 
 ![Fig 4](figures/fig4-silent-layers-beraha.png)
 
-**Fig 4.** The Lucas layer weights U_m at curvature dial (the plane dial) d = 1. Each is silent (zero) at k = 2cos(πj/m); then
+**Fig 4.** The Lucas layer weights U_m at quadratic dial (the plane dial) d = 1. Each is silent (zero) at k = 2cos(πj/m); then
 Q = k² = 4cos²(πj/m), the Beraha numbers.
 
 - **Old closures it covers.** The Beraha cluster test (`lee-yang/`, p = 0.099, closed) and the knot-theory bend
@@ -100,8 +100,8 @@ Q = k² = 4cos²(πj/m), the Beraha numbers.
   U_{m+1} = k·U_m − d·U_{m−1} is the Temperley–Lieb / Jones–Wenzl recurrence with loop value δ = k (in general
   δ = k/√d). So the three regions of the dial plane line up with Jones' index: inside the parabola k² < 4d is the
   discrete series below 4 (silent layers at roots of unity), on the parabola is index 4, outside is the continuous
-  range. That gives the Lucas weights an existing name and ties the knot page's loop value d to our curvature dial.
-- **Already known vs new here.** Chebyshev polynomials, Temperley–Lieb and Jones' index are known. That our curvature dial
+  range. That gives the Lucas weights an existing name and ties the knot page's loop value d to our quadratic dial.
+- **Already known vs new here.** Chebyshev polynomials, Temperley–Lieb and Jones' index are known. That our quadratic dial
   (k, d) is the Temperley–Lieb loop value δ = k/√d is our reading; it needs a literature check before we call it
   new.
 

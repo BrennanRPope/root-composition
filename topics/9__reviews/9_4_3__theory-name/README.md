@@ -17,7 +17,7 @@ Checks: `checks.py` → `checks_output.txt` (4 of 4, sympy exact). Pictures: `fi
 ## What the full model is now
 
 - **Core law:** a ∘ₖ b = a + b + k·ab, and on the whole plane (a + b + k·ab)/(1 − d·ab). It is commutative.
-- **Settings (inputs):** homothety k, curvature dial d, ℓp exponent p, cubic form C, odds t, similarity ratio r, growth degree β.
+- **Settings (inputs):** homothety k, quadratic dial d, ℓp exponent p, cubic form C, odds t, similarity ratio r, growth degree β.
 - **Readings (outputs only):** Δ = k² − 4d, curvature −Δ/4, the conic's type, similarity dimension D, holonomy ω.
 - **Shapes:** p slides cross-polytope (p = 1) → ball (p = 2) → cube (p = ∞); C slides round → triangle (simplex). The cube is one setting.
 - **Geometry:** every (k, d) is one conic x² + kxy + dy² = y with the operation as its chord rule; one affine sphere per setting (DRAFT).

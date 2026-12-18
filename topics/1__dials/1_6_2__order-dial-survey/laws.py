@@ -22,7 +22,7 @@ S = {
  3: ("no", "", "Rungs live on the half-line and the k dial; no product of two moves to reorder"),
  4: ("disguise", "C12", "Jackson's q-derivative gives [n]_q x^(n-1) (L4), but its q = 1 + h is a step size: the k dial"),
  5: ("disguise", "C12", "The face weight q = beta/alpha is a reading of (k, d): (1+q)^2/q = k^2/d (L1); turning it is "
-                       "turning d (curvature dial in disguise)"),
+                       "turning d (quadratic dial in disguise)"),
  6: ("partly", "C9", "Elements that square to numbers allow only q = +1 or -1 (I1, order-dial G1); in between, Clifford breaks"),
  7: ("no", "", "The Tate parameter q of the torus (QDial tate_glue_n) is the curve's period, not a swap factor"),
  8: ("no", "", "Velocity addition is a ball law on the plane dial; no q"),
@@ -78,7 +78,7 @@ S = {
  49: ("no", "", "Whole rungs: k dial"),
  50: ("disguise", "C12", "Mobius translations' multiplier ratio is q = beta/alpha (anchors, rulecraft-history H15): the "
                         "d dial in disguise"),
- 51: ("no", "", "Number planes write u^2 = k u - q, where q is the curvature dial d (a third clashing meaning)"),
+ 51: ("no", "", "Number planes write u^2 = k u - q, where q is the quadratic dial d (a third clashing meaning)"),
  52: ("no", "", "Jet fields: no swap factor"),
  53: ("self", "C8", "The order dial: swap gap = oriented area (Lean order_gap), Weyl phase = area (Lean swap_costs_area, "
                    "weyl), Moyal at hbar (order-dial H1-H5)"),

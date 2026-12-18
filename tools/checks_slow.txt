@@ -9,7 +9,7 @@ topics/7__pure-math/7_5_1__combinatorics/checks.py  330s
 topics/2__shapes/2_4_1__conics/checks.py  217s
 topics/8__applied/8_4_5__consensus/checks.py  343s
 topics/1__dials/1_4_3__corner-weights/checks.py  114s
-topics/1__dials/1_3_1__curvature-dial-survey/checks.py  213s
+topics/1__dials/1_3_1__quadratic-dial-survey/checks.py  213s
 topics/1__dials/1_1_3__dial-audit/checks.py  243s
 topics/1__dials/1_1_4__dial-survey/checks.py  62s
 topics/1__dials/1_1_4__dial-survey/1_1_4_1__wall/wall_checks.py  166s

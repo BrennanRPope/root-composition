@@ -5,5 +5,5 @@ PASS F4 so entropy = area/4G holds automatically, for any number of fields and a
 PASS F5 a step-length dial ell would fix eta and G, but only by being set to match G: one number in, one out (ell = l_Planck * sqrt(N/12pi)) ell/l_P: N=1: 0.16, N=10: 0.52, N=100: 1.63, N=1000: 5.15, N=10000: 16.29
 PASS F6 tie 1: the step makes light of higher energy slightly slower, but for GRB 090510 the delay is ~1e-18 s against a ~1 s bound: allowed, untestable predicted delay 4.9e-19 s
 PASS F7 tie 2: the same step predicts empty-space energy 9/N in Planck units, ~1e121 times too big, unless Lambda is Jacobson's free constant (then no tie) too big by N=1: 8e+123, N=100: 8e+121, N=10000: 8e+119
-PASS F8 the curvature dial d, read as a curvature with units, is the only dial that could carry a length; its real value (Lambda) gives G ~1e122 too big G from d = 2.6e+121 (true value 1 in Planck units)
+PASS F8 the quadratic dial d, read as a curvature with units, is the only dial that could carry a length; its real value (Lambda) gives G ~1e122 too big G from d = 2.6e+121 (true value 1 in Planck units)
 8 of 8 pass

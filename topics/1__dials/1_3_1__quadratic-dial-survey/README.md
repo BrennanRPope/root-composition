@@ -1,7 +1,9 @@
-# Curvature-dial survey: which proved laws slide into one another
+# Quadratic-dial survey: which proved laws slide into one another
 
-**Tree [1.3.1-O](../../../docs/TREE.md)** · open · 1 Dials › 1.3 Curvature dial d (plane law)
+**Tree [1.3.1-O](../../../docs/TREE.md)** · open · 1 Dials › 1.3 Quadratic dial d (plane law)
 
+
+> **Was: curvature dial.** Brennan renamed d the quadratic dial on Dec 18, 2026 ("Quadratic dial works for me"): d is the x² coefficient of the generator 1 + kx + dx², and the curvature −Δ/4 is a reading made from k and d, not d itself. The folder was `1_3_1__curvature-dial-survey`.
 > **Names:** some words or symbols on this page (⊕, fused, rung, wall, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 Page: [index.html](index.html)
@@ -10,7 +12,7 @@ Page: [index.html](index.html)
 Asked for by Brennan: "I'd like similar surveys for the other dials as well", the same survey as the shape-dial one ("a
 survey of all of our laws that we've proven to see if the shape dial is able to move from one to another … really all of
 them", then "check all laws … to see if a new law emerges and what it might be for", with a cheap polishing step).
-This page does it for **d, the curvature dial**: the plane law a ∘ b = (a + b + k·ab)/(1 − d·ab), with k held fixed.
+This page does it for **d, the quadratic dial**: the plane law a ∘ b = (a + b + k·ab)/(1 − d·ab), with k held fixed.
 Curvature = −Δ/4 with Δ = k² − 4d is a reading, never an input.
 Checks: `checks.py` → `checks_output.txt`, **65 of 65 pass** (sympy exact, numpy/scipy numeric; 4 polish checks with
 mpmath at 30 digits cost **0.05 s**; the whole script takes about 1 min 45 s, nearly all sympy).
@@ -56,7 +58,7 @@ The leads, in order, each judged on its own:
    that meets the d road only at its ends (C15). Waves, light cones and probability need two walls; π and Euler's identity
    need none (C6, C7, C10).
 
-![The curvature dial](figures/fig0-hero-curvature-dial.png)
+![The quadratic dial](figures/fig0-hero-quadratic-dial.png)
 
 *Figure 0. A: at k = 0, turning d moves the walls ±1/√(−d) in from infinity (orange, Einstein side) or replaces them by a
 turn whose quarter is π/(2√d) (blue, tangent side). Galileo sits between. B: the (k, d) plane. The survey runs on the
@@ -150,7 +152,7 @@ spreads them; each U_N first vanishes at a finite-clock setting (red dots, secti
   Foucault, Coriolis, Larmor and Berry; d = 0, Galilean boosts and river cells, nothing precesses; d = −1, Thomas–Wigner,
   geodetic, Lense–Thirring (checked against Gravity Probe B and the double pulsar in `twisted-boosts/`).
 - **Already known:** Thomas (1926), Wigner (1939), Ungar's gyrogroups, Gauss–Bonnet. **New here (repo):** the twist as the phase of the
-  split corner, read off the curvature dial.
+  split corner, read off the quadratic dial.
 - **Verdict: solid, known.** A clean picture of the d dial switching precession on.
 
 ## C4. Number planes, Clifford's ω², and Kepler's velocity space — slides
@@ -165,7 +167,7 @@ the dotted circle |v| = v∞.*
   (s₁ + s₂)/(1 − d s₁s₂). The norm x² + dy² splits into two light-cone factors (d < 0), is one square (d = 0) or never
   vanishes (d > 0). Clifford's biquaternion unit ω² = +1, 0, −1 (1873) is d = −1, 0, +1, one generator at a time.
 - **Kepler (D3–D5).** Hodographs are circles with |centre|² − R² = 2E (E = −0.2, 0, 0.3, error under 1e-6). Fock's velocity
-  metric 2|dv|/(|v|² − 2E) has curvature exactly −2E (sympy). So the energy is the curvature dial: bound orbits on the
+  metric 2|dv|/(|v|² − 2E) has curvature exactly −2E (sympy). So the energy is the quadratic dial: bound orbits on the
   turning side, the parabola at the flat stop, escape on the two-wall side. On the escape side the wall is the circle
   |v| = v∞ = √(2E): every speed stays above it (D4), as every velocity stays below c in relativity.
   The repo's κ = −1/(2E) (`gravity-from-theory/` N9) is the κ-stereographic chart's parameter; it has the same sign, and

@@ -32,7 +32,7 @@ strong{color:inherit}
 Asked for by Brennan (his "Yes." to mapping Q#'s operation forms onto our shapes). Ideas from the voice call, tested
 here as hypotheses: single-qubit operations live on the 3-sphere S³, Adjoint is the "mirror point", and Controlled
 acts on one Hopf fiber.</p>
-<p>Builds on <code>hypersphere/</code> (i, π and the sphere of i's on S³, curvature dial = 1/R², the swap rule as curvature) and
+<p>Builds on <code>hypersphere/</code> (i, π and the sphere of i's on S³, quadratic dial = 1/R², the swap rule as curvature) and
 <code>polar-recast/</code> (corner weights, the right shape per family). Checks: <code>checks.py</code> → <code>checks_output.txt</code>,
 <strong>39 of 39 pass</strong> (numpy only), plus <code>trotter/checks_trotter.py</code> (<strong>19 of 19</strong>) and <code>zx/checks_zx.py</code> (<strong>15 of 15</strong>), each ending with a polishing step (section 10). Pictures: <code>figures.py</code> → <code>figures/</code>. Colour key: <strong>orange = known</strong>, <strong>blue = ours</strong> (a
 reading, not a new theorem), <strong>red = does not hold</strong>. "Proved" below means a short algebraic proof written here and
@@ -85,7 +85,7 @@ on S³; a full 2π turn lands on −1, distance π (B4). This is the hypersphere
 <p><strong>In our coordinates.</strong> The lift u = 1 + kx turns ∘ₖ into multiplication. A gate is a lift with |u| = 1, so in x the
 gates fill the sphere |x + 1/k| = 1/|k|. Composing two gates is a ∘ₖ b, and the result stays on the sphere because
 sizes multiply (B2, for k = ±1, 0.5, 2, 0.1). So <strong>the body is ∘ₖ, restricted to one sphere.</strong></p>
-<p><strong>The dial is curvature.</strong> That sphere has radius 1/|k|, so by the hypersphere page's rule its curvature dial (the plane dial) is
+<p><strong>The dial is curvature.</strong> That sphere has radius 1/|k|, so by the hypersphere page's rule its quadratic dial (the plane dial) is
 <strong>d = k²</strong>. As k → 0 it flattens onto Re x = 0, and x = (e^{kh} − 1)/k tends to the generator h itself. There ∘ₖ
 becomes plain adding: the error falls exactly in half each time k halves (B3). So one dial runs from <strong>Hamiltonians
 that add</strong> (k = 0, flat) to <strong>gates that multiply</strong> (k ≠ 0, round).</p>

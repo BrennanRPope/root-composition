@@ -792,7 +792,7 @@ CircleOp.RiemannRound8.lax_two_nilpotent
 CircleOp.RiemannRound8.mobius_circle
 CircleOp.RiemannRound8.pair_collision
 CircleOp.RiemannRound8.rung
-CircleOp.RiemannRound9.curvature_roots
+CircleOp.RiemannRound9.quadratic_dial_roots
 CircleOp.RiemannRound9.empty_interval
 CircleOp.RiemannRound9.fermi_factor
 CircleOp.RiemannRound9.good_parity

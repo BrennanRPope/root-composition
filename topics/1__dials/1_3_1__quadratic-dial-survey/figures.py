@@ -1,4 +1,4 @@
-"""Pictures for the curvature-dial survey. Run: python3 figures.py -> figures/*.png
+"""Pictures for the quadratic-dial survey. Run: python3 figures.py -> figures/*.png
 Colour key: blue = our reading, orange = already known, grey = endpoints / background."""
 import json, math, cmath, os
 import numpy as np
@@ -26,7 +26,7 @@ A.text(0.25, 4.4, "no wall: a turn,\nquarter turn π/(2√d)", color=BLUE, fonts
 A.axvline(0, color=GREY, lw=1.5, ls="--")
 for xx, lab in [(-1, "Einstein\nd = −1/c²"), (0, "Galileo\nd = 0"), (1, "tangent\nd = +1")]:
     A.plot([xx], [0], "o", color="k", ms=11); A.annotate(lab, (xx, 0), (xx - .35, -1.9), fontsize=13)
-A.set_xlim(-2.05, 2.05); A.set_ylim(-3, 6); A.set_xlabel("curvature dial d   (k = 0)"); A.set_ylabel("where the law runs out")
+A.set_xlim(-2.05, 2.05); A.set_ylim(-3, 6); A.set_xlabel("quadratic dial d   (k = 0)"); A.set_ylabel("where the law runs out")
 A.set_title("A. Turning d at k = 0: three stops")
 kk = np.linspace(-3, 3, 300)
 B.plot(kk, kk**2/4, color=GREY, lw=2.5); B.text(-2.95, 1.55, "parabola Δ = 0", color=GREY, fontsize=12)
@@ -40,9 +40,9 @@ for N in [3, 4, 5, 6, 8]:
     B.plot([1], [1/(4*math.cos(math.pi/N)**2)], "s", color=BLUE, ms=7)
 B.annotate("finite clocks on k = 1\n(section N)", (1, .5), (1.4, 2.3), fontsize=11, color=BLUE, arrowprops=dict(arrowstyle="-", color=BLUE))
 B.text(-.9, 2.6, "turning (Δ < 0)", fontsize=12); B.text(-2.9, -1.4, "two walls\n(Δ > 0)", fontsize=12)
-B.set_xlim(-3, 3); B.set_ylim(-4.2, 3.2); B.set_xlabel("homothety k"); B.set_ylabel("curvature dial d")
+B.set_xlim(-3, 3); B.set_ylim(-4.2, 3.2); B.set_xlabel("homothety k"); B.set_ylabel("quadratic dial d")
 B.set_title("B. The survey lines k = 0 and k = 1")
-save(fig, "fig0-hero-curvature-dial")
+save(fig, "fig0-hero-quadratic-dial")
 
 # ---------- sorting board ----------
 L = json.load(open("laws.json"))
@@ -99,7 +99,7 @@ for n, col in zip(range(2, 8), plt.cm.Blues(np.linspace(.45, 1, 6))):
 for N in [3, 4, 5, 6]:
     z = 1/(4*math.cos(math.pi/N)**2); ax.plot([z], [0], "o", color=RED, ms=9); ax.annotate(f"U_{N} = 0\nd = {z:.3f}", (z, 0), (z - .02 + (.12 if N == 4 else 0) - (.25 if N == 6 else 0), {3: -1.1, 4: -1.7, 5: -1.1, 6: -1.7}[N]), fontsize=11, color=RED)
 ax.axvline(.25, color=GREY, ls="--"); ax.text(.0, 2.6, "d = 0: every weight is k^(n−1) = 1\n(the cube's corners)", fontsize=12, color=GREY)
-ax.axhline(0, color=GREY, lw=.8); ax.set_ylim(-2.2, 3.2); ax.set_xlabel("curvature dial d   (k = 1)"); ax.set_ylabel("corner weight U_n(k, d)")
+ax.axhline(0, color=GREY, lw=.8); ax.set_ylim(-2.2, 3.2); ax.set_xlabel("quadratic dial d   (k = 1)"); ax.set_ylabel("corner weight U_n(k, d)")
 ax.legend(fontsize=10, loc="upper right"); ax.set_title("C2. Corner weights become Lucas numbers")
 save(fig, "fig2-lucas-corner-weights")
 
@@ -113,7 +113,7 @@ ax.axhline(0, color=GREY, lw=.8); ax.axvline(0, color=GREY, lw=.8)
 ax.text(-1.15, 25, "d < 0: Thomas–Wigner,\ngeodetic, Lense–Thirring", color=ORANGE, fontsize=13)
 ax.text(.35, -45, "d > 0: Foucault, Berry,\nLarmor, quaternions", color=ORANGE, fontsize=13)
 ax.annotate("d = 0: Galilean boosts,\nno twist at all", (0, 0), (-.9, -50), fontsize=13, color=GREY, arrowprops=dict(arrowstyle="->", color=GREY))
-ax.set_xlabel("curvature dial d"); ax.set_ylabel("twist ω (degrees)")
+ax.set_xlabel("quadratic dial d"); ax.set_ylabel("twist ω (degrees)")
 ax.set_title("C3. tan(ω/2) = d(u × v)/(1 − d u·v): the twist turns on with d")
 save(fig, "fig3-holonomy-turns-on")
 
@@ -166,7 +166,7 @@ ax.plot(dd[dd < -0.01], far[dd < -0.01], color=BLUE, lw=3, label="second anchor 
 ax.plot(dd[dd > 0.01], far[dd > 0.01], color=BLUE, lw=3)
 ax.axvline(.25, color=GREY, ls="--"); ax.text(.27, -6, "one anchor\n(d = 1/4)\nthen none", color=GREY, fontsize=12)
 ax.plot([0], [1], "o", color="k", ms=9); ax.annotate("union rule x + y − xy", (0, 1), (-1.6, 4), fontsize=12, arrowprops=dict(arrowstyle="->"))
-ax.set_ylim(-8, 8); ax.set_xlim(-2, .7); ax.set_xlabel("curvature dial d   (k = −1)"); ax.set_ylabel("anchor (fixed point of every move)")
+ax.set_ylim(-8, 8); ax.set_xlim(-2, .7); ax.set_xlabel("quadratic dial d   (k = −1)"); ax.set_ylabel("anchor (fixed point of every move)")
 ax.legend(fontsize=11, loc="lower left"); ax.set_title("C6. Probability needs two anchors: it survives only while Δ > 0")
 save(fig, "fig6-anchors")
 
@@ -193,7 +193,7 @@ ax.axvline(.25, color=GREY, ls="--"); ax.axhline(0, color=GREY, lw=.8)
 for dd, s, lab in [(0, 1, "s = 1: the circle operation"), (1/8, 2, "s = 2"), (.5, -1, "s = −1: a rewind\n(same residue as log(1 + x))")]:
     ax.plot([dd], [s], "o", color="k", ms=8); ax.annotate(lab, (dd, s), (dd + .25, s + .6), fontsize=12)
 ax.text(-2.9, 2.5, "rung height s = k²/Δ\nresidue Δ/(3k²) = 1/(3s)", color=BLUE, fontsize=13)
-ax.set_ylim(-4, 5); ax.set_xlabel("curvature dial d   (k = 1)"); ax.set_ylabel("height s")
+ax.set_ylim(-4, 5); ax.set_xlabel("quadratic dial d   (k = 1)"); ax.set_ylabel("height s")
 ax.set_title("C8. At fixed k, d reads as a height (formal match only)")
 save(fig, "fig8-height-reading")
 
@@ -226,7 +226,7 @@ fig, ax = plt.subplots(figsize=(11, 5.4))
 dp = np.linspace(.05, 3, 300); ax.plot(dp, np.pi/np.sqrt(dp), color=BLUE, lw=3, label="ruler length π/√d (one full turn of the slope)")
 ax.axvspan(-1.5, 0, color=ORANGE, alpha=.12); ax.text(-1.4, 10, "d ≤ 0: the ruler never closes;\nexp(θu) never returns to −1", color=ORANGE, fontsize=13)
 ax.plot([1], [np.pi], "o", color="k", ms=9); ax.annotate("d = 1: π, and e^{iπ} = −1", (1, np.pi), (1.3, 6), fontsize=13, arrowprops=dict(arrowstyle="->"))
-ax.set_xlim(-1.5, 3); ax.set_ylim(0, 14); ax.set_xlabel("curvature dial d   (k = 0)"); ax.set_ylabel("length of the ruler ∫ dx/(1 + d x²)")
+ax.set_xlim(-1.5, 3); ax.set_ylim(0, 14); ax.set_xlabel("quadratic dial d   (k = 0)"); ax.set_ylabel("length of the ruler ∫ dx/(1 + d x²)")
 ax.legend(fontsize=11); ax.set_title("C10. π and Euler's identity live only on the turning side")
 save(fig, "fig10-pi-and-i")
 
@@ -239,7 +239,7 @@ ax.plot(dd, r1.imag, color=ORANGE, lw=2.4, label="imaginary part (complex step)"
 ax.axvline(.25, color=GREY, ls="--")
 ax.text(-.95, 1.3, "Δ > 0: two real samples\n= finite difference", fontsize=12); ax.text(.27, 1.3, "Δ = 0: one point + slope\n= jet / dual numbers", fontsize=12, color=GREY)
 ax.text(.55, -.9, "Δ < 0: complex pair\n= complex step", fontsize=12, color=ORANGE)
-ax.set_xlabel("curvature dial d   (k = 1; d = 0 is the jet-fields page's 'two points k apart')"); ax.set_ylabel("where f is sampled (× b)")
+ax.set_xlabel("quadratic dial d   (k = 1; d = 0 is the jet-fields page's 'two points k apart')"); ax.set_ylabel("where f is sampled (× b)")
 ax.legend(fontsize=10.5, loc="lower left"); ax.set_title("C11. f(a + bu) in R[u]/(u² − ku + d)")
 save(fig, "fig11-jets-finite-difference-complex-step")
 
@@ -262,7 +262,7 @@ KK = np.linspace(-1.3, 1.3, 10); ax.plot(KK, -2*KK, color=BLUE, lw=3, label="ave
 for K, lab, col in [(-1, "barrier, SU(1,1)\nB₋₁(u): k = 2", ORANGE), (0, "free flight\nk = 0, add", GREY), (1, "beam splitter, SU(2)\nB₊₁(u): k = −2", ORANGE)]:
     ax.plot([K], [-2*K], "o", color=col, ms=12); ax.annotate(lab, (K, -2*K), (K + .08, -2*K + .35), fontsize=12)
 ax.axhline(0, color=GREY, lw=.8); ax.axvline(0, color=GREY, lw=.8)
-ax.set_xlabel("curvature dial d of the amplitudes"); ax.set_ylabel("homothety k of the averaged probabilities")
+ax.set_xlabel("quadratic dial d of the amplitudes"); ax.set_ylabel("homothety k of the averaged probabilities")
 ax.legend(fontsize=11, loc="upper right"); ax.set_title("C13. One twist B_d(u): barrier, free, beam splitter")
 save(fig, "fig13-tunnelling")
 

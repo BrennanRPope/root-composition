@@ -108,7 +108,7 @@ can be written `1.9 : 5.3` where a short form helps.
 | **1** | **Dials** | [topics/1__dials/](../topics/1__dials/) |
 | **1.1** | Dial map, catalog, audit | 6 pages |
 | **1.2** | Homothety dial k | 4 pages |
-| **1.3** | Curvature dial d (plane law) | 5 pages |
+| **1.3** | Quadratic dial d (plane law) | 5 pages |
 | **1.4** | Odds t and corner weights | 6 pages |
 | **1.5** | Size r, zoom and fractal dials | 6 pages |
 | **1.6** | Order dial q and composition order | 5 pages |

@@ -58,7 +58,7 @@ ax.text(-3.7, -2.4, "Δ > 0 (line class)\ncarrier mass m = √Δ/2\nYukawa: scre
         bbox=dict(fc="white", ec=C["yuk"]))
 ax.text(-1.2, 3.6, "Δ < 0 (circle class)\nclosed direction: rungs\nmasses n√(−Δ), rung 0 massless", color=C["m0"],
         fontsize=10, bbox=dict(fc="white", ec=C["m0"]))
-ax.set_xlabel("k (homothety dial)"); ax.set_ylabel("d (curvature dial)")
+ax.set_xlabel("k (homothety dial)"); ax.set_ylabel("d (quadratic dial)")
 ax.set_title("f2. Reach is a reading of k and d: m² = Δ/4 = minus the curvature reading")
 save(fig, "f2_dial_plane")
 

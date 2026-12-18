@@ -82,7 +82,7 @@ too, but on momentum space, and it is the only neighbour that makes testable pre
 
 | # | Claim | Verdict | Conf. | Source |
 |---|---|---|---|---|
-| A1 | One law with a curvature dial makes S³, flat space, boosts and de Sitter, then gauge fields as loops | **Partly known.** The core is in print | high | Nesterov & Sabinin, Comment. Math. Univ. Carolinae 41 (2000), hep-th/0003238; Phys. Rev. D 62, 081501(R) (2000), hep-th/0010159; hep-th/0406229 (FRW, 2004) |
+| A1 | One law with a quadratic dial makes S³, flat space, boosts and de Sitter, then gauge fields as loops | **Partly known.** The core is in print | high | Nesterov & Sabinin, Comment. Math. Univ. Carolinae 41 (2000), hep-th/0003238; Phys. Rev. D 62, 081501(R) (2000), hep-th/0010159; hep-th/0406229 (FRW, 2004) |
 | A7 | The 3D law u⊕v = [(1 − 2q u·v − q\|v\|²)u + (1 + q\|u\|²)v]/(1 − 2q u·v + q²\|u\|²\|v\|²) | **In print** | high | Bachmann, Bécigneul, Ganea, ICML 2020, arXiv:1911.05076, Eq. 2 (κ = q); Skopek et al., ICLR 2020, arXiv:1911.08411. Check K1 |
 | A2a | At q < 0 the symmetric product √x·y·√x on positive matrices is Einstein addition | **In print** | high | S. Kim, J. Lie Theory 30 (2020) 445, Thms 3.3–3.4 |
 | A2b | At q > 0 the operation is √x·y·√x on unit quaternions | **Partly known.** Expected from symmetric-space (Bruck) loops; not found stated for S³ | med | Kinyon math/9910111; Lawson & Lim 2004 |

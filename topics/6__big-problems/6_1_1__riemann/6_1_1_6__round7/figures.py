@@ -12,12 +12,12 @@ RM = json.load(open('rmt.json')); TR = json.load(open('trace.json')); SS = json.
 
 # ---------- fig0: atlas of solved shapes
 rows = [
- ('Curves over a finite field\n(Weil 1948, Deligne 1974)', 'one prime scale q;\ncurvature dial, Δ ≤ 0', 'Frobenius acting on a\nfinite cohomology +\nHodge-index positivity', 'infinitely many unrelated\nscales log p; no surface\nSpec Z × Spec Z with positivity'),
- ('Ramanujan graphs\n(Ihara, Sunada)', 'curvature dial per eigenvalue:\n1 − λu + qu², Δ ≤ 0', 'finite symmetric matrix;\nRH = spectral gap |λ| ≤ 2√q', 'no finite matrix; and not\nevery graph is Ramanujan'),
+ ('Curves over a finite field\n(Weil 1948, Deligne 1974)', 'one prime scale q;\nquadratic dial, Δ ≤ 0', 'Frobenius acting on a\nfinite cohomology +\nHodge-index positivity', 'infinitely many unrelated\nscales log p; no surface\nSpec Z × Spec Z with positivity'),
+ ('Ramanujan graphs\n(Ihara, Sunada)', 'quadratic dial per eigenvalue:\n1 − λu + qu², Δ ≤ 0', 'finite symmetric matrix;\nRH = spectral gap |λ| ≤ 2√q', 'no finite matrix; and not\nevery graph is Ramanujan'),
  ('Hyperbolic surfaces\n(Selberg zeta)', 'periodic geodesics =\nprimes; lengths ≈ log p', 'self-adjoint Laplacian\n(Hilbert–Pólya realised)\n+ trace formula', 'no surface whose geodesics\nare the primes; RH there needs\nno eigenvalue below 1/4'),
  ('Lee–Yang circle theorem\n(Ising ferromagnet)', 'odds / fugacity dial t', 'finite multi-affine polynomial;\nferromagnetic couplings\n(Asano contraction)', 'ζ is not a finite polynomial;\nfugacity zeros are just z = p^s'),
  ('Heat flow (de Bruijn,\nNewman, Rodgers–Tao)', 'our rewind\n(backward heat flow)', 'forward heat makes all\nzeros real after time Λ;\n0 ≤ Λ ≤ 0.22 (Polymath 15)', 'RH = Λ = 0 exactly:\nno room to spare'),
- ('Local RH: Ramanujan–\nPetersson (Deligne)', 'curvature dial per prime,\nΔ_p ≤ 0 (s+d = Hasse)', 'Weil conjectures for\nKuga–Sato varieties', 'ζ’s own factor 1 − u has\nd = 0: the local test is empty'),
+ ('Local RH: Ramanujan–\nPetersson (Deligne)', 'quadratic dial per prime,\nΔ_p ≤ 0 (s+d = Hasse)', 'Weil conjectures for\nKuga–Sato varieties', 'ζ’s own factor 1 − u has\nd = 0: the local test is empty'),
 ]
 fig, ax = plt.subplots(figsize=(13.5, 9.2)); ax.axis('off'); ax.set_xlim(0, 4); ax.set_ylim(-0.2, len(rows)+0.9)
 heads = ['Where RH is a theorem', 'Which dial it is', 'What made it provable', 'What ζ lacks']

@@ -1,6 +1,6 @@
 # The elliptic modulus: a pendulum dial between our round side and our relativity side
 
-**Tree [1.3.2-O](../../../docs/TREE.md)** · open · 1 Dials › 1.3 Curvature dial d (plane law)
+**Tree [1.3.2-O](../../../docs/TREE.md)** · open · 1 Dials › 1.3 Quadratic dial d (plane law)
 
 > **Names:** some words or symbols on this page (⊕, fused, rung, wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
@@ -18,7 +18,7 @@ a half height at 50 digits). **Lean:** `lean/Lean_1_3_2__EllipticModulus.lean`, 
 Colour key: **blue = round side, orange = relativity side, green = ours, grey = known background.**
 
 Naming: "Jacobi's modulus" or "parameter" **m** is the existing name. The literature's Edwards parameter is the same number
-here (a = 1); it is written out because its usual letter, d, is our curvature dial. Nothing here is added to the dial list.
+here (a = 1); it is written out because its usual letter, d, is our quadratic dial. Nothing here is added to the dial list.
 
 ---
 

@@ -1,7 +1,7 @@
 """The sort: every closed lead, by layer (fundamental first) and by whose tools were used on it.
 prov: K = only other people's methods (known math restated, or a standard outside test)
       O = only our oldest tool (a ∘ₖ placement or fit)
-      U = our newer tools were already applied (order dial, curvature dial and design rule, ⊕ₖ semiring,
+      U = our newer tools were already applied (order dial, quadratic dial and design rule, ⊕ₖ semiring,
           corner/Lucas weights, height-flow fingerprint, rungs and hypernatural log, bath rule, walls)
 fresh: the newer tool of ours that bears on the failing piece ('' = none does)
 here: F1..F5 reworked in this folder; 'answered' = a later page already settled it; 'flag' = untried, worth
@@ -12,9 +12,9 @@ L = []
 def add(layer, lead, folder, prov, fresh="", here=""):
     L.append(dict(layer=layer, lead=lead, folder=folder, prov=prov, fresh=fresh, here=here))
 # ---- 1 the operation itself
-add(0, "k alone; weight k: only the sign survives rescaling", "dial-survey, shape-directions", "O", "curvature dial d; height-flow residue", "F1")
+add(0, "k alone; weight k: only the sign survives rescaling", "dial-survey, shape-directions", "O", "quadratic dial d; height-flow residue", "F1")
 add(0, "Twist and choice are not dials", "dial-survey", "O", "holonomy ω is a reading", "answered")
-add(0, "The twist forces i", "why-i", "O", "curvature dial d; hypersphere", "answered")
+add(0, "The twist forces i", "why-i", "O", "quadratic dial d; hypersphere", "answered")
 add(0, "d as a second Cayley–Klein dial collapses", "why-i/cayley-klein", "O", "design rule: d is a base dial", "answered")
 add(0, "Order dial inside the formula", "order-dial", "U")
 add(0, "Affine group as quantum mechanics", "order-dial", "U")

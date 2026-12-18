@@ -20,7 +20,7 @@ simply (its corner volumes 1/n! add to e), it only **borrows π** from the spher
 with the sphere: one distance rule (Hilbert's) makes the ball into relativity's velocity space, which is curved and
 **precesses**, and makes the simplex into a **flat** space where updates commute and nothing precesses. In one
 dimension the two agree exactly: a coin's log odds is a rapidity. **Update (section 7):** the shape itself is a second
-dial, separate from the curvature dial (the plane dial). Sliding from round to triangle fades the leftover turn from −1 to 0, it becomes a
+dial, separate from the quadratic dial (the plane dial). Sliding from round to triangle fades the leftover turn from −1 to 0, it becomes a
 pattern across the shape in between, and cooling is one route along this dial.
 
 ![Sorting board](figures/fig9-sorting-board.png)
@@ -190,22 +190,22 @@ area; Foertsch–Karlsson for the simplex).
 Harder or no help on the simplex: relativity and precession (need the ball), i and π (need the sphere),
 independent events (need the cube), number theory (torus of angles), Navier–Stokes, Newton's G and Fermat (unchanged).
 
-## 7. The cubic-form dial (the shape dial): a second dial, separate from the curvature dial
+## 7. The cubic-form dial (the shape dial): a second dial, separate from the quadratic dial
 
-Asked for by Brennan after the first pass: hold the curvature dial fixed, slide the shape from round to triangle, and see
+Asked for by Brennan after the first pass: hold the quadratic dial fixed, slide the shape from round to triangle, and see
 whether the operation still changes; and test whether the leftover turn fades smoothly as temperature drops. Checks:
 `shape_dial.py` (method) and `shape_dial_checks.py` → `shape_dial_checks_output.txt`, **26 of 26 pass**. Pictures:
 `figures_shape_dial.py` → `figures/fig10` … `fig13`.
 
-**Result.** Yes, it is a separate dial. With the curvature dial held fixed, sliding the shape from round to triangle
+**Result.** Yes, it is a separate dial. With the quadratic dial held fixed, sliding the shape from round to triangle
 moves the leftover turn per unit area from the full Thomas amount (−1) to nothing (0), smoothly and in one direction,
 along every route tried. In between, the turn is no longer one number: it varies from place to place inside the shape,
-and no setting of the curvature dial can do that, because the curvature dial only scales the turn evenly. Cooling does the same
+and no setting of the quadratic dial can do that, because the quadratic dial only scales the turn evenly. Cooling does the same
 thing: the turn fades smoothly to zero, about 1.45/β when cold, with no jump.
 
 ![Turn maps along the cubic-form dial](figures/fig10-shape-dial-turn-maps.png)
 
-*Figure 10. Curvature dial fixed, shape sliding from round to triangle. Colour is the turn per unit area at each point
+*Figure 10. Quadratic dial fixed, shape sliding from round to triangle. Colour is the turn per unit area at each point
 (orange = the full Thomas turn, blue = none). The round end turns the same everywhere; in between, the rounded corners
 still turn while the flat sides stop; the triangle turns nowhere.*
 
@@ -235,10 +235,10 @@ round shape. I report the curvature scaled so the round shape gives −1 (writte
 *Figure 11. Left: the centre turn along two different routes from round to triangle. Right: cooling the free-energy
 shape; dashed and dotted lines are the cold and hot rates.*
 
-**Why it is not the curvature dial.** The curvature dial d is the overall scale: on the round shape it sets c (d = −1/c²),
+**Why it is not the quadratic dial.** The quadratic dial d is the overall scale: on the round shape it sets c (d = −1/c²),
 and the turn per unit velocity-area is |d| × K̂, the same at every point. Turning d down to zero gives Galileo: flat,
 but with round unit balls. The triangle is flat with **hexagonal** unit balls (de la Harpe; Foertsch–Karlsson). So the
-two dials reach "no turn" at two different places, and on the triangle the curvature dial changes nothing about the turn
+two dials reach "no turn" at two different places, and on the triangle the quadratic dial changes nothing about the turn
 at all. One more difference: an addition law (a group of moves that carries every point to every other) exists only at
 the two ends. Round has the three-dimensional Lorentz group, whose boosts don't commute, and the commutator is the
 Thomas turn; the triangle has a two-dimensional group of scalings, which commute. Every shape in between has only
@@ -249,7 +249,7 @@ every point). So between the ends the "law" survives only as the turn field, not
 
 *Figure 12. The two dials side by side. Colour is the centre turn rate |d| × |K̂| (schematic in the shape direction,
 using the blend route). Up and down scales the turn evenly; left to right changes its pattern and ends at a place, flat
-with hexagonal balls, that the curvature dial never reaches.*
+with hexagonal balls, that the quadratic dial never reaches.*
 
 ![Polygons](figures/fig13-polygons-only-triangle-flat.png)
 
@@ -288,7 +288,7 @@ source giving the curvature of the free-energy family; treat that as unchecked a
    in a way our swap rule can use: the leftover turn is the area that roundness creates, and the flat simplex has none.
    The natural test is a dial between them: the free-energy bodies of Figure 8 run from round to simplex, so measure
    how the leftover turn of their Hilbert geometries shrinks as temperature drops. If it falls smoothly to zero, the
-   temperature dial becomes a curvature dial, which would join the precession stream, the Maslov dial and the corner
+   temperature dial becomes a quadratic dial, which would join the precession stream, the Maslov dial and the corner
    weights. If it doesn't, the idea ends there. Cheap to try. **Tested in section 7: it fades smoothly (about
    1.45/β when cold), so the lead stands.** Next step on it: derive the 1.45 and see whether the turn field matches a
    swap-rule quantity.

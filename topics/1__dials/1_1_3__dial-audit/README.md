@@ -24,7 +24,7 @@ two places.**
 | Dial | Verdict | Exactly why |
 |---|---|---|
 | **k** homothety | **Fundamental** in a fixed ruler; its size is a choice of unit | First coefficient of the operation's generator. Changing the unit sends k → λk, so only its sign (and k = 0) is unit-free. Known (repo's `units_change_weight`). |
-| **d** curvature dial | **Fundamental** | Second coefficient of the generator; rank 2 with k. Up to units, k and d share **one** number, d/k² (equivalently Δ/k²). Curvature −Δ/4 stays a reading. |
+| **d** quadratic dial (was: curvature dial; renamed Dec 18, 2026) | **Fundamental** | Second coefficient of the generator; rank 2 with k. Up to units, k and d share **one** number, d/k² (equivalently Δ/k²). Curvature −Δ/4 stays a reading. |
 | **s** height | **Fundamental** | Rung s of a law reaches laws with a cubic term, which no (k, d) law has. Rank 3 with k and d. Unit-free. |
 | **p** roundness | **Fundamental**, but **the same operation as s** | p = 2ˢ: rung s of the Pythagorean sum is the ℓp sum (already proved in [`named-functions/`](../../0__trunk/0_3_5__named-functions/)). s works along one axis, p across axes; a shape can set both (rank 2). |
 | **t** odds | **Fundamental, as an input** (one number per element), not a dial of the operation | Odds join by the k = 1 law and nothing else gives per-element strengths. With odds on every element, k's size is just a common odds scale. |

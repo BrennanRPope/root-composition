@@ -64,7 +64,7 @@ No single-number law can hold two Cayley–Klein dials, because all nine plane g
 
 ![scorecard](figures/f5-scorecard.png)
 
-- **Brennan's instinct holds, with one correction.** k really is a curvature dial, and a space of dials really does give the curved geometries. But the dials don't come from making k itself multi-dimensional. They come from the *kinds of motion* being composed, and in N dimensions only N are free.
+- **Brennan's instinct holds, with one correction.** k really is a quadratic dial, and a space of dials really does give the curved geometries. But the dials don't come from making k itself multi-dimensional. They come from the *kinds of motion* being composed, and in N dimensions only N are free.
 - **The scalar (k, d) plane is a picture of one Cayley–Klein dial,** drawn in two coordinates.
 - **Tie to why i.** The step from k = −1 to k = −i, which separates Kac's random walk from Feynman's checkerboard, is the hyperbolic-to-elliptic flip of one label. In Cayley–Klein language, i is what turns a boost into a rotation.
 - **No new lead on its own.** This places the framework's dial inside a well-mapped published family. The next useful step would be to compose two kinds of motion as matrices, for example boosts and time shifts, and check that the chain reproduces the de Sitter / anti-de Sitter corners. That is known physics, so it would be a demonstration, not a discovery.

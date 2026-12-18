@@ -38,7 +38,7 @@ A colour wheel works because each secondary colour mixes two *neighbouring* prim
 | growth degree | β | r | doubling weight 2^−β is ratio ½ read at D = β | a setting read through r | affine-names §6 R4 |
 | holonomy | ω | d + q | d × the area two moves span (Gauss–Bonnet) | a reading of d and two directions | twisted-boosts; dial-audit F3, F4 |
 | counting q | [n]_q | q + k | the n-fold ∘ₖ power of 1 at k = q − 1 (Jackson 1910); Hoffman–Ihara’s q-deformation is the same q = 1 + k | k in disguise | dial-audit F1, F2, Lean qint_is_circ_power; q-deformation-dial |
-| face weight | β/α | q + d | the order survey’s face weight q = β/α | a reading of the curvature dial | order-dial-survey |
+| face weight | β/α | q + d | the order survey’s face weight q = β/α | a reading of the quadratic dial | order-dial-survey |
 
 The ℓp sum is left out on purpose: it is a *relation* between two primaries (rung s of the Pythagorean sum is ℓp with p = 2^s), not a new dial built from them.
 
