@@ -453,6 +453,9 @@ FusedAlgebra.Foundations.Lean_9_2_5_3_16__GolfDyadicDial	Moves.ProofGolf.DyadicD
 FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat	Moves.ProofGolf.Fermat.little_fermat	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat	Moves.ProofGolf.Fermat.yield_equal_composition_power_and_power_mod_prime	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat	Moves.ProofGolf.Fermat.yield_prime_divides_binomial_coefficient	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_2__GolfWilson	CircleOp.Cube.alt_layer	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_2__GolfWilson	CircleOp.Cube.wilson	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_2__GolfWilson	CircleOp.Cube.wilson_iff	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_2__GolfWilson	Moves.ProofGolf.Wilson.alt_layer_by_turn	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_2__GolfWilson	Moves.ProofGolf.Wilson.wilson_in_moves	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_3__GolfCRT	Moves.ProofGolf.CRT.crt	propext, Quot.sound
@@ -7331,7 +7334,6 @@ FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson	CircleOp.Cube.S_succ	prope
 FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson	CircleOp.Cube.S_zero	
 FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson	CircleOp.Cube.Val.mul	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson	CircleOp.Cube.Val.unique	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson	CircleOp.Cube.alt_layer	propext, Quot.sound
 FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson	CircleOp.Cube.bsum_meq	propext
 FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson	CircleOp.Cube.bsum_one	
 FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson	CircleOp.Cube.carries_dsum	propext, Classical.choice, Quot.sound
@@ -7350,8 +7352,6 @@ FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson	CircleOp.Cube.layer_val_ds
 FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson	CircleOp.Cube.val_of_mod_eq	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson	CircleOp.Cube.val_of_mod_ne	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson	CircleOp.Cube.val_spec	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson	CircleOp.Cube.wilson	propext, Quot.sound
-FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson	CircleOp.Cube.wilson_iff	propext, Quot.sound
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.chart_cover	propext
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.chart_injective	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane	CircleOp.Toric.P2.chart_trans	propext, Classical.choice, Quot.sound

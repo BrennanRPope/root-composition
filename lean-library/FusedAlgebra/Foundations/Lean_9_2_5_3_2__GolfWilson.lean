@@ -60,3 +60,50 @@ example : fact 6 = 720 := rfl
 example : (720 + 1) % 7 = 0 := rfl
 
 end Moves.ProofGolf.Wilson
+
+/-! ## The cube page's Wilson, from the proof in moves
+
+Before Dec 18, 2026 the cube page (7.3.1) proved Wilson's theorem a second way, with its own alternating layers. Under
+Brennan's one-proof-per-fact rule (Dec 14, 2026: "I don't want to have two different ways to prove the same thing") the
+cube page's `alt_layer`, `wilson` and `wilson_iff` keep their names and statements and follow from the proof above; the
+old proofs are in the git history. -/
+
+namespace CircleOp.Cube
+
+open Moves.ProofGolf.Wilson
+
+/-- Along the (p−1)-cube, the layer counts alternate ±1 mod p (`alt_layer_by_turn`). -/
+theorem alt_layer {p : Nat} (hp : IsPrime p) : ∀ k, k ≤ p - 1 →
+    MEq p ((-1 : Int) ^ k * (layer (p - 1) k : Int)) 1 := by
+  obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, (Nat.sub_add_cancel (Nat.le_trans (Nat.le_succ 1) hp.1)).symm⟩
+  rw [Nat.add_sub_cancel]
+  exact alt_layer_by_turn hp
+
+/-- **Wilson's theorem (Lagrange 1771).** (p − 1)! ≡ −1 (mod p) for every prime p (`wilson_in_moves`). -/
+theorem wilson {p : Nat} (hp : IsPrime p) : MEq p (fact (p - 1)) (-1) := by
+  obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, (Nat.sub_add_cancel (Nat.le_trans (Nat.le_succ 1) hp.1)).symm⟩
+  rw [Nat.add_sub_cancel]
+  exact wilson_in_moves hp
+
+/-- **Wilson's test.** For n ≥ 2, (n − 1)! ≡ −1 (mod n) exactly when n is prime. -/
+theorem wilson_iff (n : Nat) (hn : 2 ≤ n) : MEq n (fact (n - 1)) (-1) ↔ IsPrime n := by
+  constructor
+  · intro h
+    refine ⟨hn, fun d hd => ?_⟩
+    rcases Nat.eq_zero_or_pos d with h0 | h0
+    · subst h0; rw [Nat.zero_dvd] at hd; subst hd; exact absurd hn (by decide)
+    have hdn := Nat.le_of_dvd (Nat.lt_of_lt_of_le (by decide) hn) hd
+    rcases Nat.lt_or_ge d n with hlt | hge
+    · have h1 : d ∣ fact (n - 1) := dvd_fact (n - 1) d h0 (Nat.le_sub_one_of_lt hlt)
+      have h2 : n ∣ fact (n - 1) + 1 := by
+        unfold MEq at h
+        have : ((fact (n - 1) : Int) - -1) = ((fact (n - 1) + 1 : Nat) : Int) := by
+          rw [Int.natCast_add, Int.natCast_one]; constructive_ring
+        rw [this] at h
+        exact Int.ofNat_dvd.mp h
+      have h3 := (Nat.dvd_add_right h1).mp (Nat.dvd_trans hd h2)
+      left; exact Nat.dvd_one.mp h3
+    · right; exact Nat.le_antisymm hdn hge
+  · intro hp; exact wilson hp
+
+end CircleOp.Cube

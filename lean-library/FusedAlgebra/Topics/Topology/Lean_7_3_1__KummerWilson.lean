@@ -23,8 +23,10 @@
                   (Kummer 1852).
   * S_pow:        inclusion–exclusion over the cube's corners:
                   Σₖ (−1)ᵏ C(n,k)(c−k)ᵐ is n! for m = n and 0 for m < n.
-  * wilson:       (p−1)! ≡ −1 (mod p) for every prime p (Lagrange 1771).
-  * wilson_iff:   for n ≥ 2, (n−1)! ≡ −1 (mod n) exactly when n is prime.
+  * wilson, wilson_iff: (p−1)! ≡ −1 (mod p) for every prime p (Lagrange
+                  1771), and its converse; since Dec 18, 2026 they follow from
+                  the proof-golf Wilson (9.2.5.3.2, wilson_in_moves) and sit
+                  there under the same names (one proof per fact).
 
   Both theorems are classical. What is new here is only the formal check
   in core Lean and the reading on the cube and the circle-operation circle.
@@ -396,26 +398,9 @@ theorem bsum_one : ∀ m, bsum (fun _ => (1 : Int)) m = m
     show bsum (fun _ => (1 : Int)) m + 1 = ((m + 1 : Nat) : Int)
     rw [bsum_one m, Int.natCast_add, Int.natCast_one]
 
-/-- Along the (p−1)-cube, the layer counts alternate ±1 mod p. -/
-theorem alt_layer {p : Nat} (hp : IsPrime p) : ∀ k, k ≤ p - 1 →
-    MEq p ((-1 : Int) ^ k * (layer (p - 1) k : Int)) 1 := by
-  obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, (Nat.sub_add_cancel (Nat.le_trans (Nat.le_succ 1) hp.1)).symm⟩
-  rw [Nat.add_sub_cancel]
-  intro k
-  induction k with
-  | zero => intro _; exact ⟨0, by rw [Int.pow_zero, layer_zero_right, Int.natCast_one, Int.mul_zero]; decide⟩
-  | succ k ih =>
-    intro hk
-    obtain ⟨d, hd⟩ := ih (Nat.le_trans (Nat.le_succ k) hk)
-    have hm := prime_dvd_middle hp (k := k + 1) (Nat.succ_pos k) (Nat.lt_succ_of_le hk)
-    rw [layer_succ_succ] at hm
-    obtain ⟨c, hc⟩ := hm
-    refine ⟨(-1 : Int) ^ (k + 1) * c + d, ?_⟩
-    have e : (layer q (k + 1) : Int) = ((q + 1 : Nat) : Int) * c - layer q k := by
-      have := congrArg (fun t : Nat => (t : Int)) hc
-      rw [Int.natCast_add, Int.natCast_mul] at this
-      rw [← this]; constructive_ring
-    rw [e, Int.pow_succ, Int.mul_add, ← hd]; constructive_ring
+-- `alt_layer` (the layers of the (p−1)-cube alternate ±1 mod p) and `wilson`, `wilson_iff` now sit on the proof-golf
+-- Wilson page (9.2.5.3.2, `Lean_9_2_5_3_2__GolfWilson.lean`) under the same names, following from `alt_layer_by_turn`
+-- and `wilson_in_moves` (one proof per fact, Dec 18, 2026).
 
 /-- Fermat for a unit: if p does not divide a, then a^(p−1) ≡ 1. -/
 theorem fermat_unit {p : Nat} (hp : IsPrime p) (a : Nat) (ha : ¬ p ∣ a) :
@@ -428,44 +413,6 @@ theorem fermat_unit {p : Nat} (hp : IsPrime p) (a : Nat) (ha : ¬ p ∣ a) :
   rw [e, Int.ofNat_dvd_left, Int.natAbs_mul, Int.natAbs_natCast] at h
   exact Int.ofNat_dvd_left.mpr (euclid hp ha h)
 
-/-- **Wilson's theorem (Lagrange 1771).** (p − 1)! ≡ −1 (mod p) for every
-    prime p. Lean's route: inclusion–exclusion on the (p−1)-cube counts
-    the (p−1)! orderings; mod p every layer but the last adds exactly 1,
-    so the count is p − 1 ≡ −1. -/
-theorem wilson {p : Nat} (hp : IsPrime p) : MEq p (fact (p - 1)) (-1) := by
-  obtain ⟨q, hq⟩ : ∃ q, p = q + 1 := ⟨p - 1, (Nat.sub_add_cancel (Nat.le_trans (Nat.le_succ 1) hp.1)).symm⟩
-  subst hq
-  have hq1 : 1 ≤ q := Nat.le_of_succ_le_succ hp.1
-  have hS := S_pow q q (Nat.le_refl q) (q : Int)
-  rw [if_pos rfl] at hS
-  rw [Nat.add_sub_cancel, ← hS]
-  unfold S
-  rw [bsum]
-  have hlast : (-1 : Int) ^ q * (layer q q : Int) * ((q : Int) - (q : Nat)) ^ q = 0 := by
-    rw [Int.sub_self]
-    obtain ⟨r, rfl⟩ : ∃ r, q = r + 1 := ⟨q - 1, (Nat.sub_add_cancel hq1).symm⟩
-    rw [Int.pow_succ (0 : Int), Int.mul_zero, Int.mul_zero]
-  rw [hlast, Int.add_zero]
-  have hterms : ∀ k, k < q → MEq (q + 1) ((-1 : Int) ^ k * (layer q k : Int) * ((q : Int) - k) ^ q)
-      ((fun _ => (1 : Int)) k) := by
-    intro k hk
-    have h1 := alt_layer hp k (by rw [Nat.add_sub_cancel]; exact Nat.le_of_lt hk)
-    rw [Nat.add_sub_cancel] at h1
-    have e : ((q : Int) - (k : Int)) = ((q - k : Nat) : Int) := by
-      rw [Int.ofNat_sub (Nat.le_of_lt hk)]
-    have h2 := fermat_unit hp (q - k) (fun hd =>
-      Nat.lt_irrefl q (Nat.lt_of_lt_of_le (Nat.lt_succ_self q)
-        (Nat.le_trans (Nat.le_of_dvd (Nat.sub_pos_of_lt hk) hd) (Nat.sub_le q k))))
-    rw [Nat.add_sub_cancel] at h2
-    rw [e]
-    have := MEq.mul h1 h2
-    rw [Int.one_mul] at this
-    exact this
-  have hb := bsum_meq _ _ q hterms
-  rw [bsum_one] at hb
-  refine MEq.trans hb ⟨1, ?_⟩
-  rw [Int.natCast_add, Int.natCast_one]; constructive_ring
-
 /-- n! divides into every number from 1 to n. -/
 theorem dvd_fact : ∀ n d, 1 ≤ d → d ≤ n → d ∣ fact n
   | 0, d, h1, h2 => absurd (Nat.le_trans h1 h2) (by decide)
@@ -474,27 +421,6 @@ theorem dvd_fact : ∀ n d, 1 ≤ d → d ≤ n → d ∣ fact n
     · exact Nat.dvd_trans (dvd_fact n d h1 (Nat.le_of_lt_succ h)) ⟨n + 1, Nat.mul_comm _ _⟩
     · have : d = n + 1 := Nat.le_antisymm h2 h
       subst this; exact ⟨fact n, rfl⟩
-
-/-- **Wilson's test.** For n ≥ 2, (n − 1)! ≡ −1 (mod n) exactly when n is prime. -/
-theorem wilson_iff (n : Nat) (hn : 2 ≤ n) : MEq n (fact (n - 1)) (-1) ↔ IsPrime n := by
-  constructor
-  · intro h
-    refine ⟨hn, fun d hd => ?_⟩
-    rcases Nat.eq_zero_or_pos d with h0 | h0
-    · subst h0; rw [Nat.zero_dvd] at hd; subst hd; exact absurd hn (by decide)
-    have hdn := Nat.le_of_dvd (Nat.lt_of_lt_of_le (by decide) hn) hd
-    rcases Nat.lt_or_ge d n with hlt | hge
-    · have h1 : d ∣ fact (n - 1) := dvd_fact (n - 1) d h0 (Nat.le_sub_one_of_lt hlt)
-      have h2 : n ∣ fact (n - 1) + 1 := by
-        unfold MEq at h
-        have : ((fact (n - 1) : Int) - -1) = ((fact (n - 1) + 1 : Nat) : Int) := by
-          rw [Int.natCast_add, Int.natCast_one]; constructive_ring
-        rw [this] at h
-        exact Int.ofNat_dvd.mp h
-      have h3 := (Nat.dvd_add_right h1).mp (Nat.dvd_trans hd h2)
-      left; exact Nat.dvd_one.mp h3
-    · right; exact Nat.le_antisymm hdn hge
-  · intro hp; exact wilson hp
 
 example : fact 6 = 720 ∧ 720 % 7 = 6 := by decide
 example : carries 3 5 4 0 = 2 ∧ layer 9 4 = 126 ∧ val 3 126 = 2 := by decide +kernel

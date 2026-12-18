@@ -59,7 +59,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_3_15__GolfReverseTriangle` | 2 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_3_16__GolfDyadicDial` | 7 | 3 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat` | 3 | 0 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_3_2__GolfWilson` | 2 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_3_2__GolfWilson` | 5 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_3_3__GolfCRT` | 3 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_3_4__GolfEuler` | 6 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_3_5__Loops` | 6 | 0 |
@@ -376,6 +376,6 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial` | 15 | 2 |
 | `FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs` | 23 | 3 |
 | `FusedAlgebra.Topics.Topology.Lean_7_3_1__HopfInvariantOne` | 17 | 0 |
-| `FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson` | 30 | 2 |
+| `FusedAlgebra.Topics.Topology.Lean_7_3_1__KummerWilson` | 27 | 2 |
 | `FusedAlgebra.Topics.Toric.Lean_2_1_1__ProjectivePlane` | 16 | 0 |
 | `FusedAlgebra.Topics.Toric.Lean_2_1_1__ToricCharts` | 16 | 0 |
