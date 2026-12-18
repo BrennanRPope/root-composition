@@ -25,7 +25,7 @@ theorem chain4_corners (k a b c d : R) :
     circK k (circK k (circK k a b) c) d =
       (a + b + c + d) + k * (a*b + a*c + a*d + b*c + b*d + c*d)
         + k * k * (a*b*c + a*b*d + a*c*d + b*c*d) + k * k * k * (a*b*c*d) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- k = −1 is inclusion–exclusion: the chance that at least one of three
     independent events happens. -/

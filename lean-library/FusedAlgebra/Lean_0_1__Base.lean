@@ -17,8 +17,9 @@
 
   The laws are stated once for any commutative semiring (so they hold on
   Nat, Int and Rat at the same time); the ones that need minus are stated
-  for rings, and the inverse for fields. `grind` does the ring arithmetic.
+  for rings, and the inverse for fields. `constructive_ring` (page 9.2.5) does the ring arithmetic without choice; `grind` still does the steps that need hypotheses or division.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp
 
@@ -40,25 +41,25 @@ theorem circ_def (a b : R) : circ a b = a + b + a * b := rfl
 
 /-- The lift: the circle operation is multiplication seen through x ↦ 1 + x. -/
 theorem circ_lift (a b : R) : 1 + circ a b = (1 + a) * (1 + b) := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- The lift with the 1 on the right (handy on Nat, where we add 1 to both sides). -/
 theorem circ_lift' (a b : R) : circ a b + 1 = (a + 1) * (b + 1) := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 theorem circ_comm (a b : R) : circ a b = circ b a := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 theorem circ_assoc (a b c : R) :
     circ (circ a b) c = circ a (circ b c) := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- 0 is the identity of the circle operation (because 1 is the identity of ×). -/
 theorem circ_zero (a : R) : circ a 0 = a := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 theorem zero_circ (a : R) : circ 0 a = a := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 -- `circ_excess` (The circle operation is never less than its two pieces added): same statement as `CircleOp.circ_def`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -73,28 +74,28 @@ theorem circK_def (k a b : R) : circK k a b = a + b + k * a * b := rfl
 
 /-- The weighted lift: 1 + k·(a ◯[k] b) = (1 + k·a)(1 + k·b). -/
 theorem circK_lift (k a b : R) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- The circle operation with dial k is the plain circle operation seen through x ↦ k·x. -/
 theorem circK_scale (k a b : R) : k * circK k a b = circ (k * a) (k * b) := by
-  unfold circK circ; grind
+  unfold circK circ; constructive_ring
 
 theorem circK_comm (k a b : R) : circK k a b = circK k b a := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 theorem circK_assoc (k a b c : R) : circK k (circK k a b) c = circK k a (circK k b c) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 theorem circK_zero (k a : R) : circK k a 0 = a := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- k = 0: no corner, plain addition. -/
 theorem circK_weight_zero (a b : R) : circK 0 a b = a + b := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- k = 1: the plain circle operation. -/
 theorem circK_one (a b : R) : circK 1 a b = circ a b := by
-  unfold circK circ; grind
+  unfold circK circ; constructive_ring
 
 /-! ### Plain powers by repeated multiplication
 
@@ -112,8 +113,8 @@ theorem pw_eq_pow (x : R) (n : Nat) : pw x n = x ^ n := by
 
 theorem pw_add (x : R) (m n : Nat) : pw x (m + n) = pw x m * pw x n := by
   induction n with
-  | zero => simp only [Nat.add_zero, pw]; grind
-  | succ n ih => rw [Nat.add_succ, pw, pw, ih]; grind
+  | zero => simp only [Nat.add_zero, pw]; constructive_ring
+  | succ n ih => rw [Nat.add_succ, pw, pw, ih]; constructive_ring
 
 theorem pw_mul (x : R) (m n : Nat) : pw x (m * n) = pw (pw x m) n := by
   induction n with
@@ -123,29 +124,29 @@ theorem pw_mul (x : R) (m n : Nat) : pw x (m * n) = pw (pw x m) n := by
 theorem pw_one (n : Nat) : pw (1 : R) n = 1 := by
   induction n with
   | zero => rfl
-  | succ n ih => rw [pw, ih]; grind
+  | succ n ih => rw [pw, ih]; constructive_ring
 
 theorem pw_mul_base (x y : R) (n : Nat) : pw (x * y) n = pw x n * pw y n := by
   induction n with
-  | zero => simp only [pw]; grind
-  | succ n ih => rw [pw, pw, pw, ih]; grind
+  | zero => simp only [pw]; constructive_ring
+  | succ n ih => rw [pw, pw, pw, ih]; constructive_ring
 
 /-! ### Three power laws core Lean does not state for every number type -/
 
 theorem pow_add' (a : R) (m n : Nat) : a ^ (m + n) = a ^ m * a ^ n := by
   induction n with
-  | zero => rw [Nat.add_zero, Semiring.pow_zero]; grind
-  | succ n ih => rw [← Nat.add_assoc, Semiring.pow_succ, Semiring.pow_succ, ih]; grind
+  | zero => rw [Nat.add_zero, Semiring.pow_zero]; constructive_ring
+  | succ n ih => rw [← Nat.add_assoc, Semiring.pow_succ, Semiring.pow_succ, ih]; constructive_ring
 
 theorem mul_pow' (a b : R) (n : Nat) : (a * b) ^ n = a ^ n * b ^ n := by
   induction n with
-  | zero => rw [Semiring.pow_zero, Semiring.pow_zero, Semiring.pow_zero]; grind
-  | succ n ih => rw [Semiring.pow_succ, Semiring.pow_succ, Semiring.pow_succ, ih]; grind
+  | zero => rw [Semiring.pow_zero, Semiring.pow_zero, Semiring.pow_zero]; constructive_ring
+  | succ n ih => rw [Semiring.pow_succ, Semiring.pow_succ, Semiring.pow_succ, ih]; constructive_ring
 
 theorem one_pow' (n : Nat) : (1 : R) ^ n = 1 := by
   induction n with
   | zero => rw [Semiring.pow_zero]
-  | succ n ih => rw [Semiring.pow_succ, ih]; grind
+  | succ n ih => rw [Semiring.pow_succ, ih]; constructive_ring
 
 /-! ### Powers: a ◯ a ◯ … ◯ a climbs the cube -/
 
@@ -157,7 +158,7 @@ def mpow (a : R) : Nat → R
 /-- 1 + a^(◯n) = (1 + a)^n. -/
 theorem mpow_lift (a : R) (n : Nat) : 1 + mpow a n = (1 + a) ^ n := by
   induction n with
-  | zero => rw [Semiring.pow_zero]; simp only [mpow]; grind
+  | zero => rw [Semiring.pow_zero]; simp only [mpow]; constructive_ring
   | succ n ih => rw [Semiring.pow_succ, ← ih, mpow, circ_lift]
 
 /-- Powers add: a^(◯(m+n)) = a^(◯m) ◯ a^(◯n). -/
@@ -174,7 +175,7 @@ def wpow (k a : R) : Nat → R
 /-- 1 + k·a^(◯[k]n) = (1 + k·a)^n. -/
 theorem wpow_lift (k a : R) (n : Nat) : 1 + k * wpow k a n = (1 + k * a) ^ n := by
   induction n with
-  | zero => rw [Semiring.pow_zero]; simp only [wpow]; grind
+  | zero => rw [Semiring.pow_zero]; simp only [wpow]; constructive_ring
   | succ n ih => rw [Semiring.pow_succ, ← ih, wpow, circK_lift]
 
 theorem wpow_one (a : R) (n : Nat) : wpow 1 a n = mpow a n := by
@@ -211,7 +212,7 @@ theorem foldCirc_append (S T : List R) :
 /-- The list lift: 1 + (x₁ ◯ … ◯ xₙ) = (1 + x₁)⋯(1 + xₙ). -/
 theorem foldCirc_lift (l : List R) : 1 + foldCirc l = prodL (l.map (fun x => 1 + x)) := by
   induction l with
-  | nil => simp only [foldCirc, List.map, prodL]; grind
+  | nil => simp only [foldCirc, List.map, prodL]; constructive_ring
   | cons a l ih => simp only [foldCirc, List.map, prodL]; rw [circ_lift, ih]
 
 /-- Order never matters: any reshuffle gives the same total. -/
@@ -221,7 +222,7 @@ theorem foldCirc_perm {l l' : List R} (h : List.Perm l l') : foldCirc l = foldCi
   | cons x _ ih => simp only [foldCirc]; rw [ih]
   | swap x y l =>
     simp only [foldCirc]
-    unfold circ; grind
+    unfold circ; constructive_ring
   | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
 
 /-- All sub-lists: the corners of the cube. -/
@@ -231,14 +232,14 @@ def groups {α : Type} : List α → List (List α)
 
 theorem sumL_append (l m : List R) : sumL (l ++ m) = sumL l + sumL m := by
   induction l with
-  | nil => simp only [List.nil_append, sumL]; grind
-  | cons a l ih => simp only [List.cons_append, sumL]; rw [ih]; grind
+  | nil => simp only [List.nil_append, sumL]; constructive_ring
+  | cons a l ih => simp only [List.cons_append, sumL]; rw [ih]; constructive_ring
 
 theorem sumL_map_cons (a : R) (gs : List (List R)) :
     sumL ((gs.map (fun g => a :: g)).map prodL) = a * sumL (gs.map prodL) := by
   induction gs with
-  | nil => simp only [List.map, sumL]; grind
-  | cons g gs ih => simp only [List.map, sumL, prodL] at ih ⊢; rw [ih]; grind
+  | nil => simp only [List.map, sumL]; constructive_ring
+  | cons g gs ih => simp only [List.map, sumL, prodL] at ih ⊢; rw [ih]; constructive_ring
 
 /-- The corner expansion: 1 + (x₁ ◯ … ◯ xₙ) is the sum over every corner of
     the cube (every sub-list) of the product of its entries. -/
@@ -249,7 +250,7 @@ theorem one_add_foldCirc_eq_corners (l : List R) :
   | cons a l ih =>
     simp only [foldCirc, groups, List.map_append]
     rw [sumL_append, sumL_map_cons, ← ih]
-    unfold circ; grind
+    unfold circ; constructive_ring
 
 end Semiring
 
@@ -260,30 +261,28 @@ variable {R : Type} [CommRing R]
 
 /-- The wall: −1 absorbs everything combined with it by the circle operation. -/
 theorem neg_one_absorbs (b : R) : circ (-1) b = -1 := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- The power in closed form: a^(◯n) = (1 + a)^n − 1. -/
 theorem mpow_eq (a : R) (n : Nat) : mpow a n = (1 + a) ^ n - 1 := by
-  have h := mpow_lift a n
-  grind
+  rw [← mpow_lift a n]; constructive_ring
 
 /-- k = −1 is "at least one of two independent events". -/
 theorem circK_either (a b : R) : circK (-1) a b = 1 - (1 - a) * (1 - b) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- k = −1 is circle-operation mirrored: a ◯[−1] b = −((−a) ◯ (−b)). -/
 theorem circK_neg_one_mirror (a b : R) : circK (-1) a b = -(circ (-a) (-b)) := by
-  unfold circK circ; grind
+  unfold circK circ; constructive_ring
 
 /-- Flipping both signs flips the weight. -/
 theorem circK_flip (k a b : R) : circK k (-a) (-b) = -(circK (-k) a b) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- The weighted power at k = −1: n independent chances, 1 − (1 − a)^n. -/
 theorem wpow_neg_one (a : R) (n : Nat) : wpow (-1) a n = 1 - (1 - a) ^ n := by
-  have h := wpow_lift (-1) a n
-  have e : (1 + -1 * a) = 1 - a := by grind
-  rw [e] at h; grind
+  have e : (1 - a) = 1 + -1 * a := by constructive_ring
+  rw [e, ← wpow_lift (-1) a n]; constructive_ring
 
 end Ring
 

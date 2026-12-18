@@ -33,6 +33,7 @@
 
   LIBRARY NOTE: copied from axioms/lean/Axioms/FusedPeano.lean (Nov 25) as Foundations/Lean_0_1_1__FusedPeano.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircFound
 
@@ -460,11 +461,11 @@ theorem mul_definable (m n k : Nat) :
       | succ n' =>
         right; right
         refine ⟨m', n', m' + n' + m' * n', rfl, rfl, ?_, rfl⟩
-        rw [← h]; grind
+        rw [← h]; constructive_ring
   · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨m', n', k', rfl, rfl, rfl, h⟩)
     · simp
     · simp
-    · rw [← h]; grind
+    · rw [← h]; constructive_ring
 
 /-- + from ×: Julia Robinson's trick (1949). For z ≠ 0,
     x + y = z exactly when (xz + 1)(yz + 1) = z²(xy + 1) + 1. -/
@@ -475,12 +476,12 @@ theorem add_definable (x y z : Nat) :
   · intro h
     by_cases hz : z = 0
     · left; omega
-    · right; refine ⟨hz, ?_⟩; subst h; grind
+    · right; refine ⟨hz, ?_⟩; subst h; constructive_ring
   · rintro (⟨rfl, rfl, rfl⟩ | ⟨hz, h⟩)
     · rfl
     · have e : z * (x + y) = z * z := by
-        have : (x * z + 1) * (y * z + 1) = x * y * (z * z) + z * (x + y) + 1 := by grind
-        have : z * z * (x * y + 1) + 1 = x * y * (z * z) + z * z + 1 := by grind
+        have : (x * z + 1) * (y * z + 1) = x * y * (z * z) + z * (x + y) + 1 := by constructive_ring
+        have : z * z * (x * y + 1) + 1 = x * y * (z * z) + z * z + 1 := by constructive_ring
         omega
       exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hz) e
 

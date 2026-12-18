@@ -99,7 +99,7 @@ def wOnes (t : Nat) : Nat → Nat
   | n + 1 => circK t (wOnes t n) 1
 
 theorem wkey (t w : Nat) : t * (w + 1 + t * w * 1) + 1 = (t * w + 1) * (1 + t) := by
-  grind
+  constructive_ring
 
 theorem wOnes_spec (t n : Nat) : t * wOnes t n + 1 = (1 + t) ^ n := by
   induction n with

@@ -247,10 +247,10 @@ theorem lad_left_absorb_iff (n : Nat) : (∀ b, lad n 0 b = 0) ↔ 3 ≤ n := by
 
 /-- Rung 2 distributes over rung 1 on the left … -/
 theorem circ_sadd_left (a b c : Nat) : circ a (sadd b c) = sadd (circ a b) (circ a c) := by
-  unfold circ sadd; grind
+  unfold circ sadd; constructive_ring
 /-- … and on the right. -/
 theorem circ_sadd_right (a b c : Nat) : circ (sadd a b) c = sadd (circ a c) (circ b c) := by
-  unfold circ sadd; grind
+  unfold circ sadd; constructive_ring
 
 -- `fexp_circ_right'` (Rung 3 distributes over rung 2 on the right ((xy)^z = x^z y^z, fused)): same statement as `CircleOp.fexp_circ_right`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -625,7 +625,7 @@ theorem fexpK_scale (k a : K) (m : Nat) (hk : k ≠ 0) :
 /-- At k = 0 the lift 1 + kx sends everything to 1, so nothing can be transported along it. -/
 theorem lift_zero_not_injective : ¬ ∀ x y : K, (1 + 0 * x = 1 + 0 * y → x = y) := by
   intro h
-  have := h 0 1 (by grind)
+  have := h 0 1 (by constructive_ring)
   exact (show (0 : K) ≠ 1 by grind) this
 
 end Dial

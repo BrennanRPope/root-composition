@@ -16,6 +16,7 @@
 
   LIBRARY NOTE: copied from axioms/lean/Axioms/Independence.lean (Nov 25) as Foundations/Lean_0_1_1__Independence.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircFound.Independence
 
@@ -64,10 +65,10 @@ theorem no_M3 : ∀ w : Int,
   intro w
   refine ⟨(int_group _ _).1, (int_group _ _).2.1, (int_group _ _).2.2.1,
     (int_group _ _).2.2.2, ?_, ?_, ?_, ?_⟩
-  · intro a b; simp only [intOps]; grind
-  · intro a b c; simp only [intOps]; grind
+  · intro a b; simp only [intOps]; constructive_ring
+  · intro a b c; simp only [intOps]; constructive_ring
   · intro h; have := h 1; simp only [intOps] at this; omega
-  · intro a b c; simp only [intOps]; grind
+  · intro a b c; simp only [intOps]; constructive_ring
 
 /-! ## No M1: 2×2 integer matrices -/
 
@@ -99,9 +100,9 @@ theorem no_M1 :
   · intro h
     have := h ⟨0, 1, 0, 0⟩ ⟨0, 0, 1, 0⟩
     revert this; decide
-  · intro x y z; apply Mat.ext' <;> simp only [matOps, Mat.add, Mat.mul] <;> grind
-  · intro x; apply Mat.ext' <;> simp only [matOps, Mat.add, Mat.mul] <;> grind
-  · intro x y z; apply Mat.ext' <;> simp only [matOps, Mat.add, Mat.mul, Mat.neg] <;> grind
+  · intro x y z; apply Mat.ext' <;> simp only [matOps, Mat.add, Mat.mul] <;> constructive_ring
+  · intro x; apply Mat.ext' <;> simp only [matOps, Mat.add, Mat.mul] <;> constructive_ring
+  · intro x y z; apply Mat.ext' <;> simp only [matOps, Mat.add, Mat.mul, Mat.neg] <;> constructive_ring
 
 /-! ## No M2: a commutative product that is not associative -/
 
@@ -129,11 +130,11 @@ theorem no_M2 :
   · intro x y; apply Tri.ext' <;> simp only [triOps, Tri.add] <;> omega
   · intro x; apply Tri.ext' <;> simp only [triOps, Tri.add] <;> omega
   · intro x; apply Tri.ext' <;> simp only [triOps, Tri.add, Tri.neg] <;> omega
-  · intro x y; apply Tri.ext' <;> simp only [triOps, Tri.add, Tri.mul] <;> grind
+  · intro x y; apply Tri.ext' <;> simp only [triOps, Tri.add, Tri.mul] <;> constructive_ring
   · intro h
     have := h ⟨0, 1, 0⟩ ⟨0, 1, 0⟩ ⟨0, 0, 1⟩
     revert this; decide
-  · intro x; apply Tri.ext' <;> simp only [triOps, Tri.add, Tri.mul] <;> grind
-  · intro x y z; apply Tri.ext' <;> simp only [triOps, Tri.add, Tri.mul, Tri.neg] <;> grind
+  · intro x; apply Tri.ext' <;> simp only [triOps, Tri.add, Tri.mul] <;> constructive_ring
+  · intro x y z; apply Tri.ext' <;> simp only [triOps, Tri.add, Tri.mul, Tri.neg] <;> constructive_ring
 
 end CircFound.Independence

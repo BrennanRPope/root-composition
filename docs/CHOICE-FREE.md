@@ -83,6 +83,20 @@ their checked versions are in the library.
    it is renamed to constructive reals.
 6. **Everything else,** branch by branch, fundamental first, each page's count falling to zero.
 
+## Progress
+
+- **Dec 18, 2026: a choice-free ring prover** (step 4 brought forward, because step 2's pages stood on `grind`'s ring
+  arithmetic). `constructive_ring` on page 9.2.5
+  ([Lean_9_2_5__ConstructiveRing.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__ConstructiveRing.lean))
+  proves an equation in any commutative ring or semiring by turning both sides into a bag of signed monomials and
+  comparing the bags; its soundness is proved once, using only `propext`. Why `grind` reaches choice: its ring
+  normaliser orders monomials with well-founded recursion, and core Lean's `WellFounded.fix` uses choice; every
+  `grind` proof also wraps itself in a proof by contradiction. Swapped into the foundations (Base, rungs, the circle
+  ring, fused Peano, the rung-one semiring, slope-intercept, independence) and seven pages that build on them; the
+  steps that need hypotheses or division keep `grind` for now. Count: 7125 → 6920 declarations reaching choice.
+- **Next:** the choice-free fractions (step 3), then a linear-arithmetic prover for `omega`'s steps, then the
+  class-level choices of step 2, which change those pages' own axioms and wait for Brennan's yes.
+
 ## Assumptions
 
 The check sees what Lean records as used (`getUsedConstants` of each declaration's type and value). A name that

@@ -70,7 +70,7 @@ theorem fexp_example : fexp (fexp 1 2) 1 = 63 ∧ fexp 1 (fexp 2 1) = 511 := by 
 
 /-! ### Each rung is the rung below, iterated -/
 theorem circ_iter (a b : Nat) : circ a (b + 1) = sadd a (circ a b) := by
-  apply lift_inj; rw [circ_lift', sadd_lift, circ_lift']; grind
+  apply lift_inj; rw [circ_lift', sadd_lift, circ_lift']; constructive_ring
 theorem fexp_iter (a b : Nat) : fexp a (b + 1) = circ a (fexp a b) := by
   apply lift_inj; rw [fexp_lift, circ_lift', fexp_lift, Nat.pow_succ, Nat.mul_comm]
 /-- Rung 4 is rung 3 iterated on the exponent side. -/

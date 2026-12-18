@@ -1,0 +1,622 @@
+/-
+  FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing: a ring prover that never uses choice (tree 9.2.5)
+  ======================================================================================================
+
+  Companion: topics/9__reviews/9_2_5__proof-moves/README.md, section "Moves as programs", and docs/CHOICE-FREE.md.
+  Core Lean 4 only.
+
+  Brennan, Dec 17, 2026: "I want everything in root composition to be constructive, and not reliant on choice.
+  That needs to be the new bar." Most of the library's ring arithmetic is done by `grind`, and every `grind` proof
+  reaches `Classical.choice` twice over: it argues by contradiction, and its ring normaliser sorts monomials with a
+  well-founded recursion (`Lean.Grind.CommRing.Mon.revlexWF`), and core Lean's `WellFounded.fix` reaches choice.
+  This file is a ring prover that does neither. It reads both sides of an equation into trees (`RExpr`), turns each
+  tree into a list of signed monomials by plain structural recursion, and checks by evaluation that the difference
+  cancels to nothing. Every step is proved sound from the fields of `Lean.Grind.CommRing` alone, so a proof by
+  `constructive_ring` uses only `propext`.
+
+  The picture: write both sides out as sums of products of letters, each product with a plus or minus sign. Put
+  every product of the left side in a bag, and every product of the right side in with its sign turned over. A
+  product meeting its own opposite in the bag cancels with it. The equation holds when the bag ends up empty.
+
+  Credit: reflection is the standard technique behind Lean's `ring`, `grind` and `omega`, and behind this page's
+  `circ_ac`; nothing here is new as mathematics. The difference from `grind`'s normaliser is only that nothing is
+  sorted and no proof argues by contradiction. Numerals are kept as that many copies of 1, so the prover is meant for
+  identities with small constants (the library's ring laws); a large constant makes a long list.
+
+  Sections:
+    1. Trees and what they mean.
+    2. Signed monomials and lists of them, each operation proved sound.
+    3. The normaliser and the check, proved sound.
+    4. The tactic `constructive_ring`.
+-/
+
+import Lean
+
+namespace Moves.ConstructiveRing
+
+open Lean.Grind
+
+set_option linter.unusedSectionVars false
+
+/-! ## 0. Ring facts from the fields of `Lean.Grind.CommRing`, each proved without choice
+
+Core Lean proves several of these too (`Lean.Grind.Ring.neg_mul` and others), but its proofs reach choice. -/
+
+section SemiringFacts
+universe u
+variable {α : Type u} [CommSemiring α]
+
+theorem zero_add' (a : α) : 0 + a = a := by rw [Semiring.add_comm, Semiring.add_zero]
+
+theorem add_left_comm' (a b c : α) : a + (b + c) = b + (a + c) := by
+  rw [← Semiring.add_assoc, Semiring.add_comm a b, Semiring.add_assoc]
+
+theorem mul_left_comm' (a b c : α) : a * (b * c) = b * (a * c) := by
+  rw [← Semiring.mul_assoc, CommSemiring.mul_comm a b, Semiring.mul_assoc]
+
+theorem pow_add' (a : α) (m n : Nat) : a ^ (m + n) = a ^ m * a ^ n := by
+  induction n with
+  | zero => rw [Nat.add_zero, Semiring.pow_zero, Semiring.mul_one]
+  | succ n ih => rw [← Nat.add_assoc, Semiring.pow_succ, Semiring.pow_succ, ih, Semiring.mul_assoc]
+
+end SemiringFacts
+
+section Facts
+universe u
+variable {α : Type u} [CommRing α]
+
+theorem add_neg_cancel' (a : α) : a + -a = 0 := by rw [Semiring.add_comm, Ring.neg_add_cancel]
+
+/-- If a + b = 0 then a = −b. -/
+theorem eq_neg_of_add_eq_zero' {a b : α} (h : a + b = 0) : a = -b := by
+  rw [← Semiring.add_zero a, ← add_neg_cancel' b, ← Semiring.add_assoc, h, zero_add']
+
+theorem neg_mul' (a b : α) : -a * b = -(a * b) := by
+  apply eq_neg_of_add_eq_zero'
+  rw [← Semiring.right_distrib, Ring.neg_add_cancel, Semiring.zero_mul]
+
+theorem mul_neg' (a b : α) : a * -b = -(a * b) := by
+  rw [CommSemiring.mul_comm, neg_mul', CommSemiring.mul_comm]
+
+theorem neg_neg' (a : α) : -(-a) = a := by
+  apply Eq.symm; apply eq_neg_of_add_eq_zero'; exact add_neg_cancel' a
+
+theorem neg_add' (a b : α) : -(a + b) = -a + -b := by
+  apply Eq.symm; apply eq_neg_of_add_eq_zero'
+  rw [Semiring.add_assoc, add_left_comm' (-b), Ring.neg_add_cancel, Semiring.add_zero, Ring.neg_add_cancel]
+
+/-- a − b = 0 gives a = b. -/
+theorem eq_of_sub_eq_zero' {a b : α} (h : a + -b = 0) : a = b := by
+  rw [eq_neg_of_add_eq_zero' h, neg_neg']
+
+end Facts
+
+/-! ## 1. Trees and what they mean -/
+
+/-- An expression in a commutative ring: numbered atoms, numerals, +, ×, −, minus and powers by a numeral. -/
+inductive RExpr where
+  | atom : Nat → RExpr
+  | num : Nat → RExpr
+  | add : RExpr → RExpr → RExpr
+  | mul : RExpr → RExpr → RExpr
+  | neg : RExpr → RExpr
+  | sub : RExpr → RExpr → RExpr
+  | pow : RExpr → Nat → RExpr
+  deriving Repr, Inhabited
+
+section Denote
+universe u
+variable {α : Type u} [CommRing α]
+
+/-- What a tree means, with atom i read as `ρ i`. -/
+def RExpr.denote (ρ : Nat → α) : RExpr → α
+  | .atom i => ρ i
+  | .num n => OfNat.ofNat n
+  | .add a b => a.denote ρ + b.denote ρ
+  | .mul a b => a.denote ρ * b.denote ρ
+  | .neg a => -a.denote ρ
+  | .sub a b => a.denote ρ - b.denote ρ
+  | .pow a n => a.denote ρ ^ n
+
+end Denote
+
+/-! ## 2. Signed monomials and lists of them -/
+
+/-- A monomial: the exponent of atom 0, of atom 1, and so on (no trailing zeros arise). -/
+abbrev Mon := List Nat
+
+/-- A signed monomial: `true` for plus, `false` for minus. -/
+abbrev Term := Bool × Mon
+
+/-- A sum of signed monomials. -/
+abbrev Poly := List Term
+
+/-- Multiply two monomials: add the exponents place by place. -/
+def Mon.mul : Mon → Mon → Mon
+  | [], n => n
+  | a :: m, [] => a :: m
+  | a :: m, b :: n => (a + b) :: Mon.mul m n
+
+/-- The monomial of atom i alone: i zeros, then a 1. -/
+def Mon.atom : Nat → Mon
+  | 0 => [1]
+  | i + 1 => 0 :: Mon.atom i
+
+/-- The sign of a product: plus when the signs agree. -/
+def sameSign : Bool → Bool → Bool
+  | true, true => true
+  | false, false => true
+  | true, false => false
+  | false, true => false
+
+/-- Multiply two signed monomials. -/
+def Term.mul : Term → Term → Term
+  | (s, m), (r, n) => (sameSign s r, Mon.mul m n)
+
+/-- Turn a sign over. -/
+def Term.flip : Term → Term
+  | (true, m) => (false, m)
+  | (false, m) => (true, m)
+
+/-- Put a signed monomial into the bag: it cancels with its opposite if that is there, else it joins the bag. -/
+def Poly.insert (t : Term) : Poly → Poly
+  | [] => [t]
+  | h :: p => if h.2 = t.2 ∧ h.1 = !t.1 then p else h :: Poly.insert t p
+
+/-- Add two bags: put every term of the first into the second. -/
+def Poly.add : Poly → Poly → Poly
+  | [], q => q
+  | t :: p, q => Poly.insert t (Poly.add p q)
+
+/-- Turn every sign over. -/
+def Poly.neg (p : Poly) : Poly := p.map Term.flip
+
+/-- Multiply two bags term by term. -/
+def Poly.mul : Poly → Poly → Poly
+  | [], _ => []
+  | t :: p, q => Poly.add (q.map (Term.mul t)) (Poly.mul p q)
+
+/-- The bag for the numeral n: n copies of +1. -/
+def Poly.ofNat : Nat → Poly
+  | 0 => []
+  | n + 1 => Poly.insert (true, []) (Poly.ofNat n)
+
+/-- The bag for p to the n. -/
+def Poly.pow (p : Poly) : Nat → Poly
+  | 0 => [(true, [])]
+  | n + 1 => Poly.mul (Poly.pow p n) p
+
+section MonSound
+universe u
+variable {α : Type u} [CommSemiring α]
+
+/-- What a monomial means, its first exponent belonging to atom i. -/
+def Mon.denote (ρ : Nat → α) : Nat → Mon → α
+  | _, [] => 1
+  | i, a :: m => ρ i ^ a * Mon.denote ρ (i + 1) m
+
+theorem Mon.denote_mul (ρ : Nat → α) (i : Nat) (m n : Mon) :
+    Mon.denote ρ i (Mon.mul m n) = Mon.denote ρ i m * Mon.denote ρ i n := by
+  induction m generalizing i n with
+  | nil => simp only [Mon.mul, Mon.denote, Semiring.one_mul]
+  | cons a m ih =>
+    cases n with
+    | nil => simp only [Mon.mul, Mon.denote, Semiring.mul_one]
+    | cons b n =>
+      simp only [Mon.mul, Mon.denote, ih, pow_add']
+      rw [Semiring.mul_assoc, Semiring.mul_assoc, mul_left_comm' (ρ i ^ b) (Mon.denote ρ (i + 1) m)]
+
+theorem Mon.denote_atom (ρ : Nat → α) (i j : Nat) : Mon.denote ρ j (Mon.atom i) = ρ (j + i) := by
+  induction i generalizing j with
+  | zero =>
+    simp only [Mon.atom, Mon.denote, Nat.add_zero, Semiring.mul_one]
+    rw [← Nat.zero_add 1, Semiring.pow_succ, Semiring.pow_zero, Semiring.one_mul]
+  | succ i ih =>
+    simp only [Mon.atom, Mon.denote, Semiring.pow_zero, Semiring.one_mul, ih]
+    rw [Nat.add_assoc, Nat.add_comm 1 i]
+
+end MonSound
+
+section Sound
+universe u
+variable {α : Type u} [CommRing α]
+
+def Term.denote (ρ : Nat → α) : Term → α
+  | (true, m) => Mon.denote ρ 0 m
+  | (false, m) => -Mon.denote ρ 0 m
+
+def Poly.denote (ρ : Nat → α) : Poly → α
+  | [] => 0
+  | t :: p => Term.denote ρ t + Poly.denote ρ p
+
+theorem Term.denote_flip (ρ : Nat → α) (t : Term) : Term.denote ρ t.flip = -Term.denote ρ t := by
+  obtain ⟨s, m⟩ := t
+  cases s <;> simp only [Term.flip, Term.denote, neg_neg']
+
+theorem Term.denote_mul (ρ : Nat → α) (t u : Term) :
+    Term.denote ρ (Term.mul t u) = Term.denote ρ t * Term.denote ρ u := by
+  obtain ⟨s, m⟩ := t
+  obtain ⟨r, n⟩ := u
+  cases s <;> cases r <;>
+    simp only [Term.mul, sameSign, Term.denote, Mon.denote_mul, neg_mul', mul_neg', neg_neg']
+
+theorem Poly.denote_insert (ρ : Nat → α) (t : Term) (p : Poly) :
+    Poly.denote ρ (Poly.insert t p) = Term.denote ρ t + Poly.denote ρ p := by
+  induction p with
+  | nil => simp only [Poly.insert, Poly.denote]
+  | cons h p ih =>
+    unfold Poly.insert
+    split
+    · rename_i hc
+      obtain ⟨hm, hs⟩ := hc
+      have : Term.denote ρ h = -Term.denote ρ t := by
+        obtain ⟨s, m⟩ := h; obtain ⟨r, n⟩ := t
+        simp only at hm hs; subst hm; subst hs
+        cases r <;> simp only [Term.denote, Bool.not_false, Bool.not_true, neg_neg']
+      simp only [Poly.denote]
+      rw [this, ← Semiring.add_assoc, add_neg_cancel', zero_add']
+    · simp only [Poly.denote, ih]
+      exact add_left_comm' _ _ _
+
+theorem Poly.denote_add (ρ : Nat → α) (p q : Poly) :
+    Poly.denote ρ (Poly.add p q) = Poly.denote ρ p + Poly.denote ρ q := by
+  induction p with
+  | nil => simp only [Poly.add, Poly.denote, zero_add']
+  | cons t p ih => simp only [Poly.add, Poly.denote_insert, ih, Poly.denote, Semiring.add_assoc]
+
+theorem Poly.denote_neg (ρ : Nat → α) (p : Poly) : Poly.denote ρ (Poly.neg p) = -Poly.denote ρ p := by
+  induction p with
+  | nil =>
+    simp only [Poly.neg, List.map, Poly.denote]
+    exact (eq_neg_of_add_eq_zero' (Semiring.add_zero 0))
+  | cons t p ih =>
+    simp only [Poly.neg, List.map, Poly.denote] at ih ⊢
+    rw [Term.denote_flip, ih, neg_add']
+
+theorem Poly.denote_map_mul (ρ : Nat → α) (t : Term) (q : Poly) :
+    Poly.denote ρ (q.map (Term.mul t)) = Term.denote ρ t * Poly.denote ρ q := by
+  induction q with
+  | nil => simp only [List.map, Poly.denote, Semiring.mul_zero]
+  | cons u q ih => simp only [List.map, Poly.denote, Term.denote_mul, ih, Semiring.left_distrib]
+
+theorem Poly.denote_mul (ρ : Nat → α) (p q : Poly) :
+    Poly.denote ρ (Poly.mul p q) = Poly.denote ρ p * Poly.denote ρ q := by
+  induction p with
+  | nil => simp only [Poly.mul, Poly.denote, Semiring.zero_mul]
+  | cons t p ih =>
+    simp only [Poly.mul, Poly.denote_add, Poly.denote_map_mul, ih, Poly.denote, Semiring.right_distrib]
+
+theorem Poly.denote_one (ρ : Nat → α) : Poly.denote ρ [(true, [])] = 1 := by
+  simp only [Poly.denote, Term.denote, Mon.denote, Semiring.add_zero]
+
+theorem Poly.denote_ofNat (ρ : Nat → α) (n : Nat) : Poly.denote ρ (Poly.ofNat n) = OfNat.ofNat n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [Poly.ofNat, Poly.denote_insert, ih]
+    rw [Semiring.ofNat_succ, Semiring.add_comm]
+    simp only [Term.denote, Mon.denote]
+
+theorem Poly.denote_pow (ρ : Nat → α) (p : Poly) (n : Nat) :
+    Poly.denote ρ (Poly.pow p n) = Poly.denote ρ p ^ n := by
+  induction n with
+  | zero => rw [Semiring.pow_zero]; exact Poly.denote_one ρ
+  | succ n ih => simp only [Poly.pow, Poly.denote_mul, ih, Semiring.pow_succ]
+
+end Sound
+
+/-! ## 3. The normaliser and the check -/
+
+/-- The normaliser: a tree to a bag of signed monomials. -/
+def RExpr.toPoly : RExpr → Poly
+  | .atom i => [(true, Mon.atom i)]
+  | .num n => Poly.ofNat n
+  | .add a b => Poly.add a.toPoly b.toPoly
+  | .mul a b => Poly.mul a.toPoly b.toPoly
+  | .neg a => Poly.neg a.toPoly
+  | .sub a b => Poly.add a.toPoly (Poly.neg b.toPoly)
+  | .pow a n => Poly.pow a.toPoly n
+
+/-- The check: the left bag with the right bag's signs turned over cancels to nothing. -/
+def RExpr.check (a b : RExpr) : Bool := (Poly.add a.toPoly (Poly.neg b.toPoly)).isEmpty
+
+section Check
+universe u
+variable {α : Type u} [CommRing α]
+
+theorem RExpr.denote_toPoly (ρ : Nat → α) (e : RExpr) : Poly.denote ρ e.toPoly = e.denote ρ := by
+  induction e with
+  | atom i =>
+    simp only [RExpr.toPoly, RExpr.denote, Poly.denote, Term.denote, Mon.denote_atom,
+      Nat.zero_add, Semiring.add_zero]
+  | num n => exact Poly.denote_ofNat ρ n
+  | add a b iha ihb => simp only [RExpr.toPoly, RExpr.denote, Poly.denote_add, iha, ihb]
+  | mul a b iha ihb => simp only [RExpr.toPoly, RExpr.denote, Poly.denote_mul, iha, ihb]
+  | neg a iha => simp only [RExpr.toPoly, RExpr.denote, Poly.denote_neg, iha]
+  | sub a b iha ihb =>
+    simp only [RExpr.toPoly, RExpr.denote, Poly.denote_add, Poly.denote_neg, iha, ihb, Ring.sub_eq_add_neg]
+  | pow a n iha => simp only [RExpr.toPoly, RExpr.denote, Poly.denote_pow, iha]
+
+/-- **Soundness**: when the check passes, the two trees mean the same thing in every commutative ring. -/
+theorem RExpr.eq_of_check (ρ : Nat → α) (a b : RExpr) (h : RExpr.check a b = true) :
+    a.denote ρ = b.denote ρ := by
+  have hnil : Poly.add a.toPoly (Poly.neg b.toPoly) = [] := by
+    unfold RExpr.check at h
+    revert h
+    cases Poly.add a.toPoly (Poly.neg b.toPoly) with
+    | nil => intro _; rfl
+    | cons _ _ => intro h; exact Bool.noConfusion h
+  have e := congrArg (Poly.denote ρ) hnil
+  rw [Poly.denote_add, Poly.denote_neg, RExpr.denote_toPoly, RExpr.denote_toPoly] at e
+  exact eq_of_sub_eq_zero' e
+
+end Check
+
+
+/-! ## 3b. The same for commutative semirings (no minus): compare the two bags directly -/
+
+/-- An expression in a commutative semiring: atoms, numerals, +, × and powers by a numeral. -/
+inductive SExpr where
+  | atom : Nat → SExpr
+  | num : Nat → SExpr
+  | add : SExpr → SExpr → SExpr
+  | mul : SExpr → SExpr → SExpr
+  | pow : SExpr → Nat → SExpr
+  deriving Repr, Inhabited
+
+/-- A sum of monomials, all with plus signs. -/
+abbrev SPoly := List Mon
+
+def SPoly.mul : SPoly → SPoly → SPoly
+  | [], _ => []
+  | m :: p, q => q.map (Mon.mul m) ++ SPoly.mul p q
+
+def SPoly.ofNat : Nat → SPoly
+  | 0 => []
+  | n + 1 => [] :: SPoly.ofNat n
+
+def SPoly.pow (p : SPoly) : Nat → SPoly
+  | 0 => [[]]
+  | n + 1 => SPoly.mul (SPoly.pow p n) p
+
+def SExpr.toPoly : SExpr → SPoly
+  | .atom i => [Mon.atom i]
+  | .num n => SPoly.ofNat n
+  | .add a b => a.toPoly ++ b.toPoly
+  | .mul a b => SPoly.mul a.toPoly b.toPoly
+  | .pow a n => SPoly.pow a.toPoly n
+
+/-- Take one copy of a monomial out of a bag, if it is there. -/
+def SPoly.remove (m : Mon) : SPoly → Option SPoly
+  | [] => none
+  | h :: p => if h = m then some p else
+      match SPoly.remove m p with
+      | none => none
+      | some p' => some (h :: p')
+
+/-- Do two bags hold the same monomials, each as often? -/
+def SPoly.sameBag : SPoly → SPoly → Bool
+  | [], q => q.isEmpty
+  | m :: p, q => match SPoly.remove m q with
+    | none => false
+    | some q' => SPoly.sameBag p q'
+
+def SExpr.check (a b : SExpr) : Bool := SPoly.sameBag a.toPoly b.toPoly
+
+section SemiringSound
+universe u
+variable {α : Type u} [CommSemiring α]
+
+def SExpr.denote (ρ : Nat → α) : SExpr → α
+  | .atom i => ρ i
+  | .num n => OfNat.ofNat n
+  | .add a b => a.denote ρ + b.denote ρ
+  | .mul a b => a.denote ρ * b.denote ρ
+  | .pow a n => a.denote ρ ^ n
+
+def SPoly.denote (ρ : Nat → α) : SPoly → α
+  | [] => 0
+  | m :: p => Mon.denote ρ 0 m + SPoly.denote ρ p
+
+theorem SPoly.denote_append (ρ : Nat → α) (p q : SPoly) :
+    SPoly.denote ρ (p ++ q) = SPoly.denote ρ p + SPoly.denote ρ q := by
+  induction p with
+  | nil => simp only [List.nil_append, SPoly.denote, zero_add']
+  | cons m p ih => simp only [List.cons_append, SPoly.denote, ih, Semiring.add_assoc]
+
+theorem SPoly.denote_map_mul (ρ : Nat → α) (m : Mon) (q : SPoly) :
+    SPoly.denote ρ (q.map (Mon.mul m)) = Mon.denote ρ 0 m * SPoly.denote ρ q := by
+  induction q with
+  | nil => simp only [List.map, SPoly.denote, Semiring.mul_zero]
+  | cons n q ih => simp only [List.map, SPoly.denote, Mon.denote_mul, ih, Semiring.left_distrib]
+
+theorem SPoly.denote_mul (ρ : Nat → α) (p q : SPoly) :
+    SPoly.denote ρ (SPoly.mul p q) = SPoly.denote ρ p * SPoly.denote ρ q := by
+  induction p with
+  | nil => simp only [SPoly.mul, SPoly.denote, Semiring.zero_mul]
+  | cons m p ih =>
+    simp only [SPoly.mul, SPoly.denote_append, SPoly.denote_map_mul, ih, SPoly.denote, Semiring.right_distrib]
+
+theorem SPoly.denote_ofNat (ρ : Nat → α) (n : Nat) : SPoly.denote ρ (SPoly.ofNat n) = OfNat.ofNat n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [SPoly.ofNat, SPoly.denote, ih, Mon.denote]
+    rw [Semiring.ofNat_succ n, Semiring.add_comm]
+
+theorem SPoly.denote_pow (ρ : Nat → α) (p : SPoly) (n : Nat) :
+    SPoly.denote ρ (SPoly.pow p n) = SPoly.denote ρ p ^ n := by
+  induction n with
+  | zero => simp only [SPoly.pow, SPoly.denote, Mon.denote, Semiring.add_zero, Semiring.pow_zero]
+  | succ n ih => simp only [SPoly.pow, SPoly.denote_mul, ih, Semiring.pow_succ]
+
+theorem SExpr.denote_toPoly (ρ : Nat → α) (e : SExpr) : SPoly.denote ρ e.toPoly = e.denote ρ := by
+  induction e with
+  | atom i => simp only [SExpr.toPoly, SExpr.denote, SPoly.denote, Mon.denote_atom, Nat.zero_add, Semiring.add_zero]
+  | num n => exact SPoly.denote_ofNat ρ n
+  | add a b iha ihb => simp only [SExpr.toPoly, SExpr.denote, SPoly.denote_append, iha, ihb]
+  | mul a b iha ihb => simp only [SExpr.toPoly, SExpr.denote, SPoly.denote_mul, iha, ihb]
+  | pow a n iha => simp only [SExpr.toPoly, SExpr.denote, SPoly.denote_pow, iha]
+
+theorem SPoly.denote_remove (ρ : Nat → α) (m : Mon) (q : SPoly) :
+    ∀ q', SPoly.remove m q = some q' → SPoly.denote ρ q = Mon.denote ρ 0 m + SPoly.denote ρ q' := by
+  induction q with
+  | nil => intro q' h; cases h
+  | cons h p ih =>
+    intro q' hr
+    unfold SPoly.remove at hr
+    split at hr
+    · rename_i he
+      cases hr; subst he; rfl
+    · split at hr
+      · cases hr
+      · rename_i p' hp
+        cases hr
+        simp only [SPoly.denote, ih p' hp]
+        exact add_left_comm' _ _ _
+
+theorem SPoly.denote_of_sameBag (ρ : Nat → α) (p : SPoly) :
+    ∀ q, SPoly.sameBag p q = true → SPoly.denote ρ p = SPoly.denote ρ q := by
+  induction p with
+  | nil =>
+    intro q h
+    cases q with
+    | nil => rfl
+    | cons _ _ => exact Bool.noConfusion h
+  | cons m p ih =>
+    intro q h
+    unfold SPoly.sameBag at h
+    split at h
+    · exact Bool.noConfusion h
+    · rename_i q' hq
+      rw [SPoly.denote, SPoly.denote_remove ρ m q q' hq, ih q' h]
+
+/-- **Soundness** for semirings: when the bags match, the two trees mean the same thing. -/
+theorem SExpr.eq_of_check (ρ : Nat → α) (a b : SExpr) (h : SExpr.check a b = true) :
+    a.denote ρ = b.denote ρ := by
+  rw [← SExpr.denote_toPoly, ← SExpr.denote_toPoly]
+  exact SPoly.denote_of_sameBag ρ _ _ h
+
+end SemiringSound
+
+/-! ## 4. The tactic -/
+
+universe u in
+/-- Atom i of a list, or `d` past its end. (Core's `List.getD` reaches choice through `Nat.land`.) -/
+def atomAt {α : Type u} (d : α) : List α → Nat → α
+  | [], _ => d
+  | a :: _, 0 => a
+  | _ :: l, n + 1 => atomAt d l n
+
+open Lean Meta Elab Tactic
+
+/-- Read an expression of type `α` into a tree (as data and as a term), collecting atoms. -/
+partial def reify (α : Expr) (e : Expr) : StateT (Array Expr) MetaM (RExpr × Expr) := do
+  let bin (c : Name) (k : RExpr → RExpr → RExpr) (a b : Expr) : StateT (Array Expr) MetaM (RExpr × Expr) := do
+    let (ra, ea) ← reify α a
+    let (rb, eb) ← reify α b
+    return (k ra rb, mkApp2 (mkConst c) ea eb)
+  if e.isAppOfArity ``HAdd.hAdd 6 && e.getArg! 0 == α && e.getArg! 1 == α then
+    return ← bin ``RExpr.add .add (e.getArg! 4) (e.getArg! 5)
+  if e.isAppOfArity ``HMul.hMul 6 && e.getArg! 0 == α && e.getArg! 1 == α then
+    return ← bin ``RExpr.mul .mul (e.getArg! 4) (e.getArg! 5)
+  if e.isAppOfArity ``HSub.hSub 6 && e.getArg! 0 == α && e.getArg! 1 == α then
+    return ← bin ``RExpr.sub .sub (e.getArg! 4) (e.getArg! 5)
+  if e.isAppOfArity ``Neg.neg 3 && e.getArg! 0 == α then
+    let (ra, ea) ← reify α (e.getArg! 2)
+    return (.neg ra, mkApp (mkConst ``RExpr.neg) ea)
+  if e.isAppOfArity ``HPow.hPow 6 && e.getArg! 0 == α then
+    if let some n := (← instantiateMVars (e.getArg! 5)).nat? then
+      let (ra, ea) ← reify α (e.getArg! 4)
+      return (.pow ra n, mkApp2 (mkConst ``RExpr.pow) ea (mkNatLit n))
+  if e.isAppOfArity ``OfNat.ofNat 3 && e.getArg! 0 == α then
+    if let some n := (e.getArg! 1).rawNatLit? then
+      return (.num n, mkApp (mkConst ``RExpr.num) (mkNatLit n))
+  let atoms ← get
+  match ← atoms.findIdxM? (fun a => isDefEq a e) with
+  | some i => return (.atom i, mkApp (mkConst ``RExpr.atom) (mkNatLit i))
+  | none =>
+    set (atoms.push e)
+    return (.atom atoms.size, mkApp (mkConst ``RExpr.atom) (mkNatLit atoms.size))
+
+/-- Read an expression of type `α` into a semiring tree; minus and subtraction are atoms here. -/
+partial def reifyS (α : Expr) (e : Expr) : StateT (Array Expr) MetaM (SExpr × Expr) := do
+  let bin (c : Name) (k : SExpr → SExpr → SExpr) (a b : Expr) : StateT (Array Expr) MetaM (SExpr × Expr) := do
+    let (ra, ea) ← reifyS α a
+    let (rb, eb) ← reifyS α b
+    return (k ra rb, mkApp2 (mkConst c) ea eb)
+  if e.isAppOfArity ``HAdd.hAdd 6 && e.getArg! 0 == α && e.getArg! 1 == α then
+    return ← bin ``SExpr.add .add (e.getArg! 4) (e.getArg! 5)
+  if e.isAppOfArity ``HMul.hMul 6 && e.getArg! 0 == α && e.getArg! 1 == α then
+    return ← bin ``SExpr.mul .mul (e.getArg! 4) (e.getArg! 5)
+  if e.isAppOfArity ``HPow.hPow 6 && e.getArg! 0 == α then
+    if let some n := (← instantiateMVars (e.getArg! 5)).nat? then
+      let (ra, ea) ← reifyS α (e.getArg! 4)
+      return (.pow ra n, mkApp2 (mkConst ``SExpr.pow) ea (mkNatLit n))
+  if e.isAppOfArity ``OfNat.ofNat 3 && e.getArg! 0 == α then
+    if let some n := (e.getArg! 1).rawNatLit? then
+      return (.num n, mkApp (mkConst ``SExpr.num) (mkNatLit n))
+  let atoms ← get
+  match ← atoms.findIdxM? (fun a => isDefEq a e) with
+  | some i => return (.atom i, mkApp (mkConst ``SExpr.atom) (mkNatLit i))
+  | none =>
+    set (atoms.push e)
+    return (.atom atoms.size, mkApp (mkConst ``SExpr.atom) (mkNatLit atoms.size))
+
+/-- **constructive_ring**: close a goal `lhs = rhs` that holds in every commutative ring (or, when the numbers have
+    no minus, in every commutative semiring), with a proof that uses no choice. Atoms are whatever is not +, ×, −,
+    minus, a numeral or a power by a numeral. Hypotheses are not used: rewrite with them first. -/
+elab "constructive_ring" : tactic => withMainContext do
+  let goal ← getMainGoal
+  let ty := (← instantiateMVars (← goal.getType)).cleanupAnnotations
+  let some (α, lhs, rhs) := ty.eq? | throwError "constructive_ring: the goal is not an equation: {ty}"
+  let u ← getDecLevel α
+  let ringInst? ← synthInstance? (mkApp (mkConst ``Lean.Grind.CommRing [u]) α)
+  let mkρ (atoms : Array Expr) : MetaM Expr := do
+    let atomList ← mkListLit α atoms.toList
+    withLocalDeclD `i (mkConst ``Nat) fun i => do
+      mkLambdaFVars #[i] (mkAppN (mkConst ``atomAt [u]) #[α, lhs, atomList, i])
+  let hchk ← mkEqRefl (mkConst ``Bool.true)
+  let (pf, stmt) ← match ringInst? with
+    | some inst =>
+      let (((ra, ea), (rb, eb)), atoms) ← (do return (← reify α lhs, ← reify α rhs)).run #[]
+      unless RExpr.check ra rb do
+        throwError "constructive_ring: the two sides differ as polynomials in the atoms {atoms}"
+      let ρ ← mkρ atoms
+      pure (mkAppN (mkConst ``RExpr.eq_of_check [u]) #[α, inst, ρ, ea, eb, hchk],
+        mkAppN (mkConst ``Eq [u.succ]) #[α, mkAppN (mkConst ``RExpr.denote [u]) #[α, inst, ρ, ea],
+          mkAppN (mkConst ``RExpr.denote [u]) #[α, inst, ρ, eb]])
+    | none =>
+      let inst ← synthInstance (mkApp (mkConst ``Lean.Grind.CommSemiring [u]) α)
+      let (((ra, ea), (rb, eb)), atoms) ← (do return (← reifyS α lhs, ← reifyS α rhs)).run #[]
+      unless SExpr.check ra rb do
+        throwError "constructive_ring: the two sides differ as polynomials in the atoms {atoms}"
+      let ρ ← mkρ atoms
+      pure (mkAppN (mkConst ``SExpr.eq_of_check [u]) #[α, inst, ρ, ea, eb, hchk],
+        mkAppN (mkConst ``Eq [u.succ]) #[α, mkAppN (mkConst ``SExpr.denote [u]) #[α, inst, ρ, ea],
+          mkAppN (mkConst ``SExpr.denote [u]) #[α, inst, ρ, eb]])
+  unless ← isDefEq stmt ty do
+    throwError "constructive_ring: could not match the goal with the trees read from it"
+  goal.assign pf
+
+/-! ## The tactic at work -/
+
+section Examples
+
+example (a b c : Int) : (a + b) * c = c * b + a * c := by constructive_ring
+
+example (k a b : Int) : 1 + k * (a + b + k * a * b) = (1 + k * a) * (1 + k * b) := by constructive_ring
+
+example (a b : Int) : (a - b) * (a + b) = a ^ 2 - b ^ 2 := by constructive_ring
+
+example (a : Int) : (a + 1) ^ 3 = a ^ 3 + 3 * a ^ 2 + 3 * a + 1 := by constructive_ring
+
+example {R : Type} [CommRing R] (x y : R) : -(x - y) = y - x := by constructive_ring
+
+example (a b : Nat) : (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by constructive_ring
+
+example {R : Type} [CommSemiring R] (k a b : R) : a + b + k * a * b = b + a + k * b * a := by constructive_ring
+
+end Examples
+
+end Moves.ConstructiveRing

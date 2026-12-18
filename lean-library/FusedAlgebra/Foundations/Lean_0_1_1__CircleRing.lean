@@ -32,6 +32,7 @@
 
   LIBRARY NOTE: copied from axioms/lean/Axioms/MultAddRing.lean (Nov 25) as Foundations/Lean_0_1_1__CircleRing.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircFound
 
@@ -260,16 +261,16 @@ open Lean.Grind in
   add_comm := Semiring.add_comm
   add_zero := Semiring.add_zero
   neg_add := Ring.neg_add_cancel
-  circ_comm _ _ := by grind
-  circ_assoc _ _ _ := by grind
-  circ_wall _ := by grind
-  circ_add _ _ _ := by grind
+  circ_comm _ _ := by constructive_ring
+  circ_assoc _ _ _ := by constructive_ring
+  circ_wall _ := by constructive_ring
+  circ_add _ _ _ := by constructive_ring
 
 open Lean.Grind in
 /-- Ring → circle-operation ring → product: the product comes back unchanged. -/
 theorem roundtrip_mul (R : Type) [CommRing R] (a b : R) :
     @CircRing.mul R (ofCommRing R) a b = a * b := by
-  show a + b + a * b + -a + -b = a * b; grind
+  show a + b + a * b + -a + -b = a * b; constructive_ring
 
 /-- circle-operation ring → ring → the circle operation: ◯ comes back unchanged. -/
 theorem roundtrip_circ (R : Type) [CircRing R] (a b : R) :
@@ -306,7 +307,7 @@ theorem zero_ne_one' : (0 : R) ≠ 1 := by
   intro e
   apply zero_ne_wall (R := R)
   have w := wall_eq (R := R)
-  rw [zero_eq, w, ← e]; grind
+  rw [zero_eq, w, ← e]; constructive_ring
 
 open Classical in
 /-- The reciprocal, built from the way back: if (a − 1) ◯ b = 0 then a·(1 + b) = 1. -/
@@ -330,16 +331,16 @@ theorem inv_ne_zero {a : R} (h : a ≠ 0) : inv a ≠ 0 := by
   have h1 := mul_inv h
   rw [e] at h1
   apply zero_ne_one' (R := R)
-  rw [← h1]; grind
+  rw [← h1]; constructive_ring
 
 theorem inv_inv' (a : R) : inv (inv a) = a := by
   by_cases h : a = 0
   · rw [h, inv_zero', inv_zero']
   · have h1 := mul_inv h
     have h2 := mul_inv (inv_ne_zero h)
-    calc inv (inv a) = (a * inv a) * inv (inv a) := by rw [h1]; grind
-      _ = a * (inv a * inv (inv a)) := by grind
-      _ = a := by rw [h2]; grind
+    calc inv (inv a) = (a * inv a) * inv (inv a) := by rw [h1]; constructive_ring
+      _ = a * (inv a * inv (inv a)) := by constructive_ring
+      _ = a := by rw [h2]; constructive_ring
 
 theorem inv_one' : inv (1 : R) = 1 := by
   have := mul_inv (R := R) (a := 1) (fun e => zero_ne_one' e.symm)

@@ -67,13 +67,13 @@ theorem Aff.apply_comp (f g : Aff R) (x : R) :
 
 theorem Aff.comp_assoc (f g h : Aff R) :
     Aff.comp (Aff.comp f g) h = Aff.comp f (Aff.comp g h) := by
-  unfold Aff.comp; apply Aff.ext' <;> simp only <;> grind
+  unfold Aff.comp; apply Aff.ext' <;> simp only <;> constructive_ring
 
 theorem Aff.id_comp (f : Aff R) : Aff.comp Aff.id f = f := by
-  unfold Aff.comp Aff.id; apply Aff.ext' <;> simp only <;> grind
+  unfold Aff.comp Aff.id; apply Aff.ext' <;> simp only <;> constructive_ring
 
 theorem Aff.comp_id (f : Aff R) : Aff.comp f Aff.id = f := by
-  unfold Aff.comp Aff.id; apply Aff.ext' <;> simp only <;> grind
+  unfold Aff.comp Aff.id; apply Aff.ext' <;> simp only <;> constructive_ring
 
 /-- The operation's element a as a map: slope m = 1 + k·a (the lift), intercept b = a. -/
 def lawMap (k a : R) : Aff R := ⟨1 + k * a, a⟩
@@ -86,12 +86,12 @@ theorem lawMap_slope (k a : R) : (lawMap k a).slope = 1 + k * a := rfl
 
 /-- Every law map lies on the dial line m = k·b + 1 in the (b, m) plane. -/
 theorem lawMap_on_dial_line (k a : R) : (lawMap k a).slope = k * (lawMap k a).b + 1 := by
-  unfold lawMap; simp only; grind
+  unfold lawMap; simp only; constructive_ring
 
 /-- The operation is composition: T_a ∘ T_b = T_(a + b + k·a·b). -/
 theorem lawMap_comp (k a b : R) :
     Aff.comp (lawMap k a) (lawMap k b) = lawMap k (a + b + k * a * b) := by
-  unfold Aff.comp lawMap; apply Aff.ext' <;> simp only <;> grind
+  unfold Aff.comp lawMap; apply Aff.ext' <;> simp only <;> constructive_ring
 
 /-- The same statement with the library's circle operation `CircleOp.circK`. -/
 theorem lawMap_comp_circK (k a b : R) :
@@ -101,25 +101,25 @@ theorem lawMap_comp_circK (k a b : R) :
 /-- Slopes multiply (this is the weighted lift). -/
 theorem slope_mul (k a b : R) :
     (lawMap k (a + b + k * a * b)).slope = (lawMap k a).slope * (lawMap k b).slope := by
-  unfold lawMap; simp only; grind
+  unfold lawMap; simp only; constructive_ring
 
 /-- Intercepts combine by the operation itself. -/
 theorem intercept_law (k a b : R) :
     (Aff.comp (lawMap k a) (lawMap k b)).b = a + b + k * a * b := by
-  unfold Aff.comp lawMap; simp only; grind
+  unfold Aff.comp lawMap; simp only; constructive_ring
 
 /-- Dial 0 is the translations y = x + b, and the operation is plain addition. -/
 theorem dial_zero (a : R) : lawMap 0 a = ⟨1, a⟩ := by
-  unfold lawMap; apply Aff.ext' <;> simp only <;> grind
+  unfold lawMap; apply Aff.ext' <;> simp only <;> constructive_ring
 
 /-- 0 is the identity map, on every dial. -/
 theorem lawMap_zero (k : R) : lawMap k 0 = Aff.id := by
-  unfold lawMap Aff.id; apply Aff.ext' <;> simp only <;> grind
+  unfold lawMap Aff.id; apply Aff.ext' <;> simp only <;> constructive_ring
 
 /-- Same dial, either order: law maps commute. -/
 theorem lawMap_comm (k a b : R) :
     Aff.comp (lawMap k a) (lawMap k b) = Aff.comp (lawMap k b) (lawMap k a) := by
-  unfold Aff.comp lawMap; apply Aff.ext' <;> simp only <;> grind
+  unfold Aff.comp lawMap; apply Aff.ext' <;> simp only <;> constructive_ring
 
 end Semiring
 
@@ -131,17 +131,17 @@ variable {R : Type} [CommRing R]
 /-- The order gap: intercept of f∘g minus intercept of g∘f is (m₁ − 1)·b₂ − (m₂ − 1)·b₁. Slopes always agree. -/
 theorem order_gap (f g : Aff R) :
     (Aff.comp f g).b - (Aff.comp g f).b = (f.slope - 1) * g.b - (g.slope - 1) * f.b := by
-  unfold Aff.comp; simp only; grind
+  unfold Aff.comp; simp only; constructive_ring
 
 theorem order_slope (f g : Aff R) : (Aff.comp f g).slope = (Aff.comp g f).slope := by
-  unfold Aff.comp; simp only; grind
+  unfold Aff.comp; simp only; constructive_ring
 
 /-- For maps on two dial lines k₁ and k₂ the order gap is b₁·b₂·(k₁ − k₂):
     order matters exactly when two maps have different dials. -/
 theorem order_gap_dials (k₁ k₂ a b : R) :
     (Aff.comp (lawMap k₁ a) (lawMap k₂ b)).b - (Aff.comp (lawMap k₂ b) (lawMap k₁ a)).b
       = a * b * (k₁ - k₂) := by
-  unfold Aff.comp lawMap; simp only; grind
+  unfold Aff.comp lawMap; simp only; constructive_ring
 
 end Ring
 
@@ -164,7 +164,7 @@ theorem size_mul (s U₁ V₁ U₂ V₂ : R) :
     (mulS s (U₁, V₁) (U₂, V₂)).1 * (mulS s (U₁, V₁) (U₂, V₂)).1
       - s * ((mulS s (U₁, V₁) (U₂, V₂)).2 * (mulS s (U₁, V₁) (U₂, V₂)).2)
       = (U₁ * U₁ - s * (V₁ * V₁)) * (U₂ * U₂ - s * (V₂ * V₂)) := by
-  unfold mulS; simp only; grind
+  unfold mulS; simp only; constructive_ring
 
 end Angles
 
@@ -189,8 +189,8 @@ theorem slope_zero_iff (k a : K) (hk : k ≠ 0) : (lawMap k a).slope = 0 ↔ a =
     with m = 1 + k·a, b = a and c = −d·a, applied to b. -/
 theorem plane_law_as_map (k d a b : K) :
     ((1 + k * a) * b + a) / ((-d * a) * b + 1) = (a + b + k * a * b) / (1 - d * a * b) := by
-  have h1 : (1 + k * a) * b + a = a + b + k * a * b := by grind
-  have h2 : (-d * a) * b + 1 = 1 - d * a * b := by grind
+  have h1 : (1 + k * a) * b + a = a + b + k * a * b := by constructive_ring
+  have h2 : (-d * a) * b + 1 = 1 - d * a * b := by constructive_ring
   rw [h1, h2]
 
 /-- The slope v = V/U of a lift composes by (v₁ + v₂)/(1 + s·v₁·v₂): turning (tangent addition) for s < 0,
