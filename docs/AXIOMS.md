@@ -226,7 +226,9 @@ the core results it already is.
   members (axiom 1b) (`localTick_iff_noSignal`, `pull_is_meeting_local`, Dec 18, 2026), and the form of a reading
   does too (`localReading_iff_readingNoSignal`), with an empty slot reading nothing, which steering can't see and
   which axiom 3a covers as read on records (Dec 18, 2026, Brennan: "Read it into 3a"). So no signalling is no longer
-  a separate assumption; axiom 6 is still listed as an axiom until Brennan says otherwise; dial k is untested.
+  a separate assumption; axiom 6 is still listed as an axiom until Brennan says otherwise. On every dial k it holds by the same argument
+  once readings count the dial's own steps (`OwnZeroTick.pull_is_meeting_on`, Dec 18, 2026); counted in values, the
+  dial-k meeting carries 1c's pair-pick term and signals for every k ≠ 0 (`dialMeet_noSignal_iff`).
 - **Axiom 7a, records are values:** a meeting's record is a value the operation acts on, in the same set as a cell's
   values (axiom 1 read on records; with 2b, each record has one zero, and moving a cell's zero moves the record's).
 - **Axiom 7b, meetings group:** meeting a with b and then with c leaves the same record as meeting a with b-and-c

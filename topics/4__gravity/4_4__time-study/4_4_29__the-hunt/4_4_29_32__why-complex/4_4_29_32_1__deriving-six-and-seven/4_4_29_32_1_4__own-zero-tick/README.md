@@ -13,7 +13,8 @@ off"); the flag stays only on building the pull from meetings, which round 8 der
 signalling on the pair (Dec 18, 2026); round 9 builds that last from a shared record (Dec 18, 2026); the flag came off
 the same day (Brennan: "Yes, it should come off"); round 10 derives that no signalling from locality (axiom 3a) and
 counting by members, and round 11 does the same for the form of a reading, all but an empty slot reading nothing
-(Dec 18, 2026); that piece is now read into axiom 3a (Brennan: "Read it into 3a").**
+(Dec 18, 2026); that piece is now read into axiom 3a (Brennan: "Read it into 3a"); round 12 checks it on every dial: it holds
+when readings count the dial's steps.**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -380,7 +381,7 @@ record. Round 8's three separate comparisons are gone (one proof per fact).
 **What it still rests on, and what it could become.** Locality (axiom 3a since Dec 18, 2026), axiom 2's own zero, and no signalling
 through one shared record: the same principle rounds 5 to 7 already rest on, now with no special version for the pair.
 The record's four joint values are two neighbours each one step up or down; larger steps are the whole-number a and b.
-On dial k the argument is untested. **Axiom 6's flag came off** on this (Dec 18, 2026, Brennan: "Yes, it should come
+On dial k it holds with readings counted in steps (round 12). **Axiom 6's flag came off** on this (Dec 18, 2026, Brennan: "Yes, it should come
 off"), and C121 now says the meeting reading follows once no far reading may signal
 ([AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
@@ -422,7 +423,7 @@ assumption into locality, where it already lived; nothing new is assumed. Two th
 (a reading's total over a collection depends only on its mix) still assumes no signalling over every collection with
 that mix, not just the two far frames here. Deriving it the same way needs steering with larger far frames, so that
 every such collection is left by some far reading (Hughston, Jozsa and Wootters in general): round 11 takes that up. And moving
-axiom 6 from the axioms to a core result also waits on his yes. On dial k the argument is untested.
+axiom 6 from the axioms to a core result also waits on his yes. On dial k it holds with readings counted in steps (round 12).
 
 ## Round 11: the form of a reading from locality (Dec 18, 2026)
 
@@ -468,7 +469,55 @@ into locality (Dec 18, 2026: "Read it into 3a"), so axiom 3a is now read on reco
 the record, counting by members (1b), and one small piece: an empty slot reads nothing. That piece is plain to state
 and does one job, and since Brennan's "Read it into 3a" it is part of locality read on records. So no signalling is
 no longer a separate assumption: axiom 6 rests on 2b, 3a and 1b, and could move to the core results, which waits on
-Brennan's yes. On dial k the argument is untested.
+Brennan's yes. On dial k it holds with readings counted in steps (round 12).
+
+## Round 12: axiom 6 on every dial (Dec 18, 2026)
+
+> Brennan, Dec 18, 2026, on a call: "you just mentioned it hasn't been tested with the dial K, and I'm curious ... why
+> you mentioned that", then "Yeah, let's check it."
+
+**Result. The derivation holds on every dial, by one argument, as long as readings count the dial's own steps. On
+dial k the whole numbers are the multiples of a step g under the dial's operation, and those add their counts
+(`dialMultiple_meet`), so every proof above moves over unchanged: own zero through the dial's operation, differences
+through its undo, no signalling with totals in steps, and the pull is the rest met with a dial-k meeting of the two
+differences (`pull_is_meeting_on`). Miss kept: if totals add the dial's values instead of its steps, the dial-k
+meeting carries axiom 1c's pair-pick term k·d₁·d₂, which is exactly the cross term rounds 8 and 9 ruled out, and it
+signals on every dial except 0 (`dialMeet_noSignal_iff`).**
+
+![Left: on dial 2 the multiples of the step 1 are 0, 1, 4, 13, 40, unevenly spaced, while their counts 0 to 4 are
+even. Right: the signal a dial-k meeting shows between two collections with the same mix is k when totals add values
+(zero only on dial 0) and 0 on every dial when totals add steps](figures/every_dial.png)
+
+43. **Why the dial was untested.** Every proof above runs on whole numbers with meeting as plain adding, which is dial
+    0. On dial k a meeting is a + b + k·a·b, so the first question is what plays the part of the whole numbers there.
+44. **The dial's whole numbers.** Meet a step g with itself n times: a₀ = 0, aₙ₊₁ = aₙ ∘ₖ g. For every k, g, n and m,
+    aₙ ∘ₖ aₘ = aₙ₊ₘ (`dialMultiple_meet`): meeting adds counts. On dial 0 this is n·g (`dialMultiple_zero`); on dial k
+    it is the dial's log, 1 + k·aₙ = (1 + k·g)ⁿ, negative counts included through the undo (checked with exact
+    fractions for k and g from −3 to 3).
+45. **One argument for every dial.** Call any values whose meeting adds their counts "values counted in steps"
+    (`StepCoords`). The whole derivation moves over to them (`pull_is_meeting_on`): own zero through their operation,
+    differences through their undo, no signalling with totals in steps, and the pull is the rest met with a value
+    built by meetings of the two differences, on the dial's own operation. Plain whole numbers are one case
+    (`intSteps`); the dial-k multiples of a step are another.
+46. **Why steps and not values.** On dial k the values along a step are not evenly spaced: 0, a₁, a₂ are evenly
+    spaced only when k·g² = 0 (`dialMultiple_evenly_spaced_iff`; on dial 2 with step 1 they are 0, 1, 4, 13). Round
+    6's reading, one step up or down with c the middle, is the evenly spaced count, which on dial k is steps.
+
+**Miss kept.** Read the totals in values instead, on dial k ≠ 0. The dial-k meeting of the two differences,
+d₁ + d₂ + k·d₁·d₂, then reads 2 + k for {(1, 1), (0, 0)} against 2 for {(1, 0), (0, 1)}, which have the same count and
+sums, so it signals, for every k ≠ 0 and only then (`dialMeet_noSignal_iff`). Its pair-pick term (axiom 1c) is round
+8's cross term. So the one place the dial matters is a nameable change in shape: whether the dial has pair picks
+(k ≠ 0), and there the readings must count steps.
+
+**Where it changes shape.** A step with 1 + k·g = −1 (on dial 2, g = −1) is its own undo, so its multiples are only
+{0, g}, not a copy of the whole numbers; the pole 1 + k·g = 0 is not a value. Away from these the argument is the
+same for every k.
+
+**What it still rests on, and what it could become.** The proof holds on every dial with one reading made plain: the
+displacement and the totals count the dial's steps. Lean shows that is the only evenly spaced count; that round 6's
+reading must use the evenly spaced count is the reading, not yet a theorem. This also says something about the
+physics: on a dial with pair picks, a pull that sends no signal is linear in steps, the dial's log, not in values. Moving
+axiom 6 to the core results still waits on Brennan's yes.
 
 ## What it means
 
@@ -506,17 +555,20 @@ Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS
   reading sends no signal: its total over a collection depends only on the mix Σ v vᵀ.
 - Section K: whole numbers. A pull reads only the cell and its two neighbours (locality, axiom 3a); it keeps the
   frame's own zero (axiom 2); it sends no signal on the pair of differences (equal count and equal sums, each
-  coordinate apart, give equal totals), built in section L. Dial k is untested.
+  coordinate apart, give equal totals), built in section L. Dial k: section O.
 - Section L: whole numbers. The near pair is two neighbours, each one step up or down (four joint values), with a far
   cell on the plain shared record; a far reading along u leaves u here; each displacement is the expected value of a
   whole-number weight (round 7's rule 2); a pull sends no signal through this record (two far frames, same total).
-  Dial k is untested.
+  Dial k: section O.
 - Section M: whole numbers. Locality (axiom 3a) is read on the record: the tick is a function of this cell's record
   alone, and a far reading leaves that record unchanged; totals add member by member (axiom 1b). Round 7's rule 2
-  still assumes no signalling directly. Dial k is untested.
+  still assumes no signalling directly. Dial k: section O.
 - Section N: whole numbers. A far cell with four values; a reading worked out from this cell's record alone (axiom 3a)
   and counted by members (axiom 1b); an empty slot reads nothing (G(0) = 0), not derived from steering, with a
-  candidate (the far cell's unlinked values are not an input). Dial k is untested.
+  candidate (the far cell's unlinked values are not an input). Dial k: section O.
+- Section O: values counted in steps (a bijection to the whole numbers carrying the operation to adding); on dial k
+  the multiples of one step g with 1 + k·g not 0, 1 or −1; negative multiples checked with exact fractions only;
+  readings and totals count steps (round 6's evenly spaced reading, argued, not a theorem).
 - Modelling readings: a pull on a cell is its meeting with its neighbours' displacements, built by the operation
   (round 2); a frame's history entries share the frame's zero (axiom 2 on a record, as in C120); the frame's
   zero of rate is its own too (axiom 2 on the step); a tick reads only the last two entries (C113).
@@ -554,12 +606,16 @@ a consequence of locality, the far frame not being an input to local physics (st
 exactly steered no signal, so the pull's meeting rests on own zero, locality and additivity. Known (round 11): the
 parallelogram law makes a form quadratic (Jordan and von Neumann 1935); every decomposition of a mixed state can be
 steered (Hughston, Jozsa and Wootters 1993). Ours: the core-Lean, choice-free route from one four-value shared record
-to rule 2, and the miss that steering can't see a reading's constant part.
+to rule 2, and the miss that steering can't see a reading's constant part. Known (round 12): the dial's change of
+variable 1 + k·a turns a + b + k·a·b into multiplication (the repo's own C-level fact, standard for this operation);
+transport of structure along an isomorphism (standard). Ours: the core-Lean, choice-free proof that the derivation
+holds on every dial with totals in steps, and the miss that the dial-k meeting is the cross term when totals add
+values.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py). Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py). Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources

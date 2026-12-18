@@ -264,7 +264,7 @@ free of choice: a pull that reads only the cell and its neighbours, keeps the fr
 signal on the pair of differences is the frame's rest plus a whole-number meeting of the two differences
 (`OwnZeroTick.pull_is_meeting`); favouring neither neighbour makes it n times their sum. Each principle does one job:
 own zero rules out an on-site spring, no signal on the pair rules out the cross term (l − x)(r − x), which passes every
-rule taken one at a time. Dial k is untested.
+rule taken one at a time. Round 12 below checks every dial.
 
 **No signal on the pair from a shared record (Dec 18, 2026, his "Build that step first").** Round 9 builds round 8's
 one assumed principle the way round 6 built the single case: one shared record of the two neighbours and a far cell,
@@ -288,6 +288,14 @@ reading keeps the parallelogram rule, which with an empty slot reading nothing i
 rule 2, so "an empty slot reads nothing" was left; Brennan read it into locality (Dec 18: "Read it into 3a"; the far
 cell's unlinked values are not an input, `unlinked_far_values_read_nothing`), so no signalling is no longer a separate
 assumption.
+
+**Every dial (Dec 18, 2026, round 12; Brennan: "Yeah, let's check it").** On dial k the whole numbers are the
+multiples of a step under a + b + k·a·b, and they add their counts for every k (`OwnZeroTick.dialMultiple_meet`), so
+the whole derivation moves over unchanged to values counted in steps, by one argument (`pull_is_meeting_on`). Miss
+kept: if totals add the dial's values instead, the dial-k meeting's pair-pick term k·d₁·d₂ is the cross term and
+signals for every k ≠ 0 (`dialMeet_noSignal_iff`). Round 6's reading, a step up and a step down the same size, is the
+count in steps, since dial-k values along a step are evenly spaced only when k·g² = 0
+(`dialMultiple_evenly_spaced_iff`).
 
 ## Standing on the math side: number systems
 
@@ -345,7 +353,7 @@ below are this page's and the model pages' working assumptions.
 |---|---|---|---|
 | 2b own zero (clock and rulers) | axiom | yes | "a turn and a size together" reads like two jobs, but it is one zero, one complex value; γ = 1 needs them as one frame |
 | 2c own motion | axiom | yes | the relativity principle |
-| 6 a pull is a meeting | axiom, unflagged Dec 18 | yes, held up by three | proved from 2b, locality (3a, read on records) and counting by members (1b), no signalling now derived (rounds 8 to 11); could become a core result ([axiom review](axiom-review/README.md)) |
+| 6 a pull is a meeting | axiom, unflagged Dec 18 | yes, held up by three | proved from 2b, locality (3a, read on records) and counting by members (1b), no signalling now derived (rounds 8 to 11), on every dial with readings counted in steps (round 12); could become a core result ([axiom review](axiom-review/README.md)) |
 | a reading here sees only the cell's mix | named | yes | rounds 7 to 9 |
 | locality: a pull reads only the cell and its neighbours, a far reading touches only the far cell | axiom 3a since Dec 18 | yes | split out of axiom 3 |
 | no signalling | named | yes | for the pull, derived Dec 18 from locality read on the record (3a) and counting by members (1b) (`OwnZeroTick.localTick_iff_noSignal`, round 10); the form of a reading too (`localReading_iff_readingNoSignal`, round 11), from a four-value far cell; the empty slot, which steering can't see, is read into axiom 3a (Dec 18, Brennan: "Read it into 3a"); no longer a separate assumption |

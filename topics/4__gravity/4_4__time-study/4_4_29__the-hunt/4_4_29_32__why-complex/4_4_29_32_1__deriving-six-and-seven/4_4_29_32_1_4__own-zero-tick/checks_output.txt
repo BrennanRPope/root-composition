@@ -25,4 +25,8 @@ PASS a pull added to a phase must repeat every full turn: sine does
 PASS a linear pull doesn't, so phase sync is never linear (phase_pull_not_linear)
 PASS near agreement sine is linear to first order: |sin d - d| <= |d|^3/6 for |d| < 0.3
 PASS on a clock of 12 grains a phase meeting a*d mod 12 repeats every full turn (built_phase)
+PASS on every dial k in -3..3, multiples of a step add their counts, negative ones included (dialMultiple_meet, exact fractions)
+PASS and 1 + k*a_n = (1 + k*g)^n for every whole n, so the dial's steps are its log
+PASS the reflection 1 + k*g = -1 (k = 2, g = -1) is its own undo, so its multiples are only {0, g}
+PASS on dial 2 with step 1 the values 0, 1, 4, 13 are not evenly spaced (dialMultiple_evenly_spaced_iff)
 ALL PASS
