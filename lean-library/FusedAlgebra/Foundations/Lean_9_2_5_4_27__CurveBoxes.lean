@@ -44,6 +44,14 @@ theorem gridSum_shift {a b : α} (f : α → α) (K : α) (n : Nat) :
   rw [h4] at e
   constructive_linarith
 
+/-- The even grid's pieces, from a, all pass a test that each box passes. -/
+theorem grid_pieces_from_start {a b : α} (hab : a ≤ b) (n : Nat) (h : α → α → α) (P : α → α → α → Prop)
+    (hP : ∀ k, k < boxCount n →
+      P (boxPoint a b n k) (boxPoint a b n (k + 1)) (h (boxPoint a b n k) (boxPoint a b n (k + 1)))) :
+    Pieces a b P a (gridPieces a b n h 0 (boxCount n)) := by
+  have := gridPieces_ok hab n h P hP (boxCount n) 0 (by constructive_linarith)
+  rwa [boxPoint_zero] at this
+
 end Generic
 
 variable {a b : Rat}
@@ -94,14 +102,6 @@ theorem curve_floor_ok (c : NumberCurve a b) (m : Nat) (x y : Rat) (hx : a ≤ x
   show c.approx m x + -(c.slope * boxWidth a b m + c.gap m) ≤ (c.value t ht).hi k
   constructive_linarith
 
-
-/-- The even grid's pieces, from a, all pass a test that each box passes. -/
-theorem grid_pieces_from_start (hab : a ≤ b) (n : Nat) (h : Rat → Rat → Rat) (P : Rat → Rat → Rat → Prop)
-    (hP : ∀ k, k < boxCount n →
-      P (boxPoint a b n k) (boxPoint a b n (k + 1)) (h (boxPoint a b n k) (boxPoint a b n (k + 1)))) :
-    Pieces a b P a (gridPieces a b n h 0 (boxCount n)) := by
-  have := gridPieces_ok hab n h P hP (boxCount n) 0 (by constructive_linarith)
-  rwa [boxPoint_zero] at this
 
 /-- A nudge as small as asked, at any step from n on. -/
 theorem nudge_small (c : NumberCurve a b) (hab : a ≤ b) (n : Nat) {ε : Rat} (hε : 0 < ε) :
