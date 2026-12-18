@@ -44,7 +44,7 @@ theorem scale_le_ofRat {c p : Rat} {x : Bracket Rat} (hc : 0 ≤ c) (h : x ≤ o
     (fun k => by show (scale c (ofRat p)).lo k ≤ c * p; rw [(scale_ofRat c p k).1]; exact Rat.le_refl)
 
 theorem zero_le_mul {x y : Bracket Rat} (hx : ofRat (0 : Rat) ≤ x) (hy : ofRat (0 : Rat) ≤ y) : ofRat (0 : Rat) ≤ mul x y :=
-  le_trans (by have := (mul_ofRat 0 0).2; rwa [show (0 : Rat) * 0 = 0 by grind] at this) (bracket_mul_le_mul_of_nonneg (le_refl _) (le_refl _) hx hy)
+  le_trans (by have := (mul_ofRat (0 : Rat) 0).2; rwa [show (0 : Rat) * 0 = 0 by grind] at this) (bracket_mul_le_mul_of_nonneg (le_refl _) (le_refl _) hx hy)
 
 theorem zero_le_scale {c : Rat} {x : Bracket Rat} (hc : 0 ≤ c) (hx : ofRat (0 : Rat) ≤ x) : ofRat (0 : Rat) ≤ scale c x := by
   have := ofRat_le_scale hc hx

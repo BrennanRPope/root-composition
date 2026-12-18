@@ -29,167 +29,183 @@ open Bracket
 
 namespace Bracket
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
 /-- Gaps only shrink as the steps go on. -/
-theorem gap_anti (x : Bracket Rat) {n m : Nat} (h : n ≤ m) : x.hi m - x.lo m ≤ x.hi n - x.lo n := by
-  have := x.lo_mono h; have := x.hi_anti h; grind
+theorem gap_anti (x : Bracket α) {n m : Nat} (h : n ≤ m) : x.hi m - x.lo m ≤ x.hi n - x.lo n := by
+  have := x.lo_mono h; have := x.hi_anti h; constructive_linarith
 
 /-- Two numbers can be made narrower than ε at one shared step. -/
-theorem narrows_both (x y : Bracket Rat) (ε : Rat) (hε : 0 < ε) :
+theorem narrows_both (x y : Bracket α) (ε : α) (hε : 0 < ε) :
     ∃ n, x.hi n - x.lo n ≤ ε ∧ y.hi n - y.lo n ≤ ε := by
   obtain ⟨n1, h1⟩ := x.narrows ε hε
   obtain ⟨n2, h2⟩ := y.narrows ε hε
-  exact ⟨max n1 n2, Rat.le_trans (x.gap_anti (Nat.le_max_left _ _)) h1,
-    Rat.le_trans (y.gap_anti (Nat.le_max_right _ _)) h2⟩
+  exact ⟨max n1 n2, OrderedFieldFacts.le_trans (x.gap_anti (Nat.le_max_left _ _)) h1,
+    OrderedFieldFacts.le_trans (y.gap_anti (Nat.le_max_right _ _)) h2⟩
 
 /-- **add**: cut by cut. -/
-def add (x y : Bracket Rat) : Bracket Rat where
+def add (x y : Bracket α) : Bracket α where
   lo n := x.lo n + y.lo n
   hi n := x.hi n + y.hi n
-  lo_le_hi n := by have := x.lo_le_hi n; have := y.lo_le_hi n; grind
-  lo_up n := by have := x.lo_up n; have := y.lo_up n; grind
-  hi_down n := by have := x.hi_down n; have := y.hi_down n; grind
+  lo_le_hi n := by have := x.lo_le_hi n; have := y.lo_le_hi n; constructive_linarith
+  lo_up n := by have := x.lo_up n; have := y.lo_up n; constructive_linarith
+  hi_down n := by have := x.hi_down n; have := y.hi_down n; constructive_linarith
   narrows ε hε := by
-    obtain ⟨n, h1, h2⟩ := narrows_both x y (ε / 2) (by grind)
-    exact ⟨n, by grind⟩
+    obtain ⟨n, h1, h2⟩ := narrows_both x y (ε / 2) (by constructive_linarith)
+    exact ⟨n, by constructive_linarith⟩
 
 /-- **neg**: the bracket flips. -/
-def neg (x : Bracket Rat) : Bracket Rat where
+def neg (x : Bracket α) : Bracket α where
   lo n := - x.hi n
   hi n := - x.lo n
-  lo_le_hi n := by have := x.lo_le_hi n; grind
-  lo_up n := by have := x.hi_down n; grind
-  hi_down n := by have := x.lo_up n; grind
+  lo_le_hi n := by have := x.lo_le_hi n; constructive_linarith
+  lo_up n := by have := x.hi_down n; constructive_linarith
+  hi_down n := by have := x.lo_up n; constructive_linarith
   narrows ε hε := by
     obtain ⟨n, h⟩ := x.narrows ε hε
-    exact ⟨n, by grind⟩
+    exact ⟨n, by constructive_linarith⟩
 
 /-- x − y = x + (−y). -/
-def sub (x y : Bracket Rat) : Bracket Rat := add x (neg y)
+def sub (x y : Bracket α) : Bracket α := add x (neg y)
 
 /-- Scale by a fraction c ≥ 0. -/
-def scaleOfNonneg (c : Rat) (hc : 0 ≤ c) (x : Bracket Rat) : Bracket Rat where
+def scaleOfNonneg (c : α) (hc : 0 ≤ c) (x : Bracket α) : Bracket α where
   lo n := c * x.lo n
   hi n := c * x.hi n
   lo_le_hi n := yield_product_monotone_in_one_input .weak .second (x.lo_le_hi n) hc
   lo_up n := yield_product_monotone_in_one_input .weak .second (x.lo_up n) hc
   hi_down n := yield_product_monotone_in_one_input .weak .second (x.hi_down n) hc
   narrows ε hε := by
-    obtain ⟨n, h⟩ := x.narrows (ε * (c + 1)⁻¹) (yield_product_keeps_sign_above_zero .strict hε (yield_inverse_keeps_sign_above_zero .strict (by grind)))
+    obtain ⟨n, h⟩ := x.narrows (ε * (c + 1)⁻¹) (yield_product_keeps_sign_above_zero .strict hε (yield_inverse_keeps_sign_above_zero .strict (by constructive_linarith)))
     refine ⟨n, ?_⟩
-    have hw : (c + 1) * (c + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
+    have hw : (c + 1) * (c + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by constructive_linarith)
     have hg := x.lo_le_hi n
     have a1 := yield_product_monotone_in_one_input .weak .second h hc
     have a2 : c * (ε * (c + 1)⁻¹) ≤ (c + 1) * (ε * (c + 1)⁻¹) :=
-      yield_product_monotone_in_one_input .weak .first (by grind) (yield_weak_bound_from_strict_bound (yield_product_keeps_sign_above_zero .strict hε (yield_inverse_keeps_sign_above_zero .strict (by grind))))
+      yield_product_monotone_in_one_input .weak .first (by constructive_linarith) (yield_weak_bound_from_strict_bound (yield_product_keeps_sign_above_zero .strict hε (yield_inverse_keeps_sign_above_zero .strict (by constructive_linarith))))
     have a3 : (c + 1) * (ε * (c + 1)⁻¹) = ε := by
-      rw [show (c + 1) * (ε * (c + 1)⁻¹) = ε * ((c + 1) * (c + 1)⁻¹) by grind, hw]; grind
-    have : c * x.hi n - c * x.lo n = c * (x.hi n - x.lo n) := by grind
-    grind
+      rw [show (c + 1) * (ε * (c + 1)⁻¹) = ε * ((c + 1) * (c + 1)⁻¹) by constructive_ring, hw]; constructive_ring
+    have : c * x.hi n - c * x.lo n = c * (x.hi n - x.lo n) := by constructive_ring
+    show c * x.hi n - c * x.lo n ≤ ε
+    rw [this]
+    exact OrderedFieldFacts.le_trans a1 (OrderedFieldFacts.le_trans a2 (OrderedFieldFacts.le_of_eq a3))
 
 /-- **scale** by any fraction c: flipped when c is negative. -/
-def scale (c : Rat) (x : Bracket Rat) : Bracket Rat :=
-  if h : 0 ≤ c then scaleOfNonneg c h x else neg (scaleOfNonneg (-c) (by grind) x)
+def scale (c : α) (x : Bracket α) : Bracket α :=
+  if h : 0 ≤ c then scaleOfNonneg c h x else neg (scaleOfNonneg (-c) (by constructive_linarith) x)
+
+/-- Two parts each at most their share of d sum to at most the whole: A ≤ P·d, B ≤ Q·d, (P + Q)·d ≤ E give A + B ≤ E. -/
+private theorem sum_le_of_le_mul {A B P Q d E : α} (h1 : A ≤ P * d) (h2 : B ≤ Q * d) (h3 : (P + Q) * d ≤ E) :
+    A + B ≤ E := by constructive_linarith
 
 /-- **multiply, numbers at or above 0**: lower times lower, upper times upper. -/
-def mulOfNonneg (x y : Bracket Rat) (hx : 0 ≤ x.lo 0) (hy : 0 ≤ y.lo 0) : Bracket Rat where
+def mulOfNonneg (x y : Bracket α) (hx : 0 ≤ x.lo 0) (hy : 0 ≤ y.lo 0) : Bracket α where
   lo n := x.lo n * y.lo n
   hi n := x.hi n * y.hi n
   lo_le_hi n := by
-    have a := Rat.le_trans hx (x.lo_mono (Nat.zero_le n))
-    have b := Rat.le_trans hy (y.lo_mono (Nat.zero_le n))
+    have a := OrderedFieldFacts.le_trans hx (x.lo_mono (Nat.zero_le n))
+    have b := OrderedFieldFacts.le_trans hy (y.lo_mono (Nat.zero_le n))
     have c1 := yield_product_monotone_in_one_input .weak .first (x.lo_le_hi n) b
-    have c2 := yield_product_monotone_in_one_input .weak .second (y.lo_le_hi n) (Rat.le_trans a (x.lo_le_hi n))
-    exact Rat.le_trans c1 c2
+    have c2 := yield_product_monotone_in_one_input .weak .second (y.lo_le_hi n) (OrderedFieldFacts.le_trans a (x.lo_le_hi n))
+    exact OrderedFieldFacts.le_trans c1 c2
   lo_up n := by
-    have a := Rat.le_trans hx (x.lo_mono (Nat.zero_le n))
-    have b := Rat.le_trans hy (y.lo_mono (Nat.zero_le n))
+    have a := OrderedFieldFacts.le_trans hx (x.lo_mono (Nat.zero_le n))
+    have b := OrderedFieldFacts.le_trans hy (y.lo_mono (Nat.zero_le n))
     have c1 := yield_product_monotone_in_one_input .weak .first (x.lo_up n) b
-    have c2 := yield_product_monotone_in_one_input .weak .second (y.lo_up n) (Rat.le_trans a (x.lo_up n))
-    exact Rat.le_trans c1 c2
+    have c2 := yield_product_monotone_in_one_input .weak .second (y.lo_up n) (OrderedFieldFacts.le_trans a (x.lo_up n))
+    exact OrderedFieldFacts.le_trans c1 c2
   hi_down n := by
-    have a := Rat.le_trans hx (x.lo_mono (Nat.zero_le (n + 1)))
-    have b := Rat.le_trans hy (y.lo_mono (Nat.zero_le (n + 1)))
-    have ha := Rat.le_trans a (x.lo_le_hi (n + 1))
-    have hb := Rat.le_trans b (y.lo_le_hi (n + 1))
+    have a := OrderedFieldFacts.le_trans hx (x.lo_mono (Nat.zero_le (n + 1)))
+    have b := OrderedFieldFacts.le_trans hy (y.lo_mono (Nat.zero_le (n + 1)))
+    have ha := OrderedFieldFacts.le_trans a (x.lo_le_hi (n + 1))
+    have hb := OrderedFieldFacts.le_trans b (y.lo_le_hi (n + 1))
     have c1 := yield_product_monotone_in_one_input .weak .first (x.hi_down n) hb
-    have c2 := yield_product_monotone_in_one_input .weak .second (y.hi_down n) (Rat.le_trans ha (x.hi_down n))
-    exact Rat.le_trans c1 c2
+    have c2 := yield_product_monotone_in_one_input .weak .second (y.hi_down n) (OrderedFieldFacts.le_trans ha (x.hi_down n))
+    exact OrderedFieldFacts.le_trans c1 c2
   narrows ε hε := by
     -- gap = hi_x·(hi_y − lo_y) + lo_y·(hi_x − lo_x) ≤ (X + Y)·δ with X = hi_x 0, Y = hi_y 0
-    have hX := Rat.le_trans hx (x.lo_le_hi 0)
-    have hY := Rat.le_trans hy (y.lo_le_hi 0)
-    have hS : (0 : Rat) < x.hi 0 + y.hi 0 + 1 := by grind
+    have hX := OrderedFieldFacts.le_trans hx (x.lo_le_hi 0)
+    have hY := OrderedFieldFacts.le_trans hy (y.lo_le_hi 0)
+    have hS : (0 : α) < x.hi 0 + y.hi 0 + 1 := by constructive_linarith
     have hδ : 0 < ε * (x.hi 0 + y.hi 0 + 1)⁻¹ := yield_product_keeps_sign_above_zero .strict hε (yield_inverse_keeps_sign_above_zero .strict hS)
     obtain ⟨n, h1, h2⟩ := narrows_both x y _ hδ
     refine ⟨n, ?_⟩
-    have a := Rat.le_trans hx (x.lo_mono (Nat.zero_le n))
-    have b := Rat.le_trans hy (y.lo_mono (Nat.zero_le n))
+    have a := OrderedFieldFacts.le_trans hx (x.lo_mono (Nat.zero_le n))
+    have b := OrderedFieldFacts.le_trans hy (y.lo_mono (Nat.zero_le n))
     have hxn : x.hi n ≤ x.hi 0 := x.hi_anti (Nat.zero_le n)
-    have hyn : y.lo n ≤ y.hi 0 := Rat.le_trans (y.lo_le_hi n) (y.hi_anti (Nat.zero_le n))
-    have hxh : 0 ≤ x.hi n := Rat.le_trans a (x.lo_le_hi n)
-    have gx : 0 ≤ x.hi n - x.lo n := by have := x.lo_le_hi n; grind
-    have gy : 0 ≤ y.hi n - y.lo n := by have := y.lo_le_hi n; grind
+    have hyn : y.lo n ≤ y.hi 0 := OrderedFieldFacts.le_trans (y.lo_le_hi n) (y.hi_anti (Nat.zero_le n))
+    have hxh : 0 ≤ x.hi n := OrderedFieldFacts.le_trans a (x.lo_le_hi n)
+    have gx : 0 ≤ x.hi n - x.lo n := by have := x.lo_le_hi n; constructive_linarith
+    have gy : 0 ≤ y.hi n - y.lo n := by have := y.lo_le_hi n; constructive_linarith
     have t1 := yield_product_monotone_in_one_input .weak .second h2 hxh
     have t2 := yield_product_monotone_in_one_input .weak .first hxn (yield_weak_bound_from_strict_bound hδ)
     have t3 := yield_product_monotone_in_one_input .weak .second h1 b
     have t4 := yield_product_monotone_in_one_input .weak .first hyn (yield_weak_bound_from_strict_bound hδ)
-    have hw : (x.hi 0 + y.hi 0 + 1) * (x.hi 0 + y.hi 0 + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
+    have hw : (x.hi 0 + y.hi 0 + 1) * (x.hi 0 + y.hi 0 + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by constructive_linarith)
     have t5 : (x.hi 0 + y.hi 0) * (ε * (x.hi 0 + y.hi 0 + 1)⁻¹) ≤ ε := by
       have : (x.hi 0 + y.hi 0) * (ε * (x.hi 0 + y.hi 0 + 1)⁻¹)
           ≤ (x.hi 0 + y.hi 0 + 1) * (ε * (x.hi 0 + y.hi 0 + 1)⁻¹) :=
-        yield_product_monotone_in_one_input .weak .first (by grind) (yield_weak_bound_from_strict_bound hδ)
+        yield_product_monotone_in_one_input .weak .first (by constructive_linarith) (yield_weak_bound_from_strict_bound hδ)
       rw [show (x.hi 0 + y.hi 0 + 1) * (ε * (x.hi 0 + y.hi 0 + 1)⁻¹)
-          = ε * ((x.hi 0 + y.hi 0 + 1) * (x.hi 0 + y.hi 0 + 1)⁻¹) by grind, hw] at this
-      grind
+          = ε * ((x.hi 0 + y.hi 0 + 1) * (x.hi 0 + y.hi 0 + 1)⁻¹) by constructive_ring, hw] at this
+      constructive_linarith
     have split : x.hi n * y.hi n - x.lo n * y.lo n
-        = x.hi n * (y.hi n - y.lo n) + y.lo n * (x.hi n - x.lo n) := by grind
-    grind
+        = x.hi n * (y.hi n - y.lo n) + y.lo n * (x.hi n - x.lo n) := by constructive_ring
+    show x.hi n * y.hi n - x.lo n * y.lo n ≤ ε
+    rw [split]
+    exact sum_le_of_le_mul (OrderedFieldFacts.le_trans t1 t2) (OrderedFieldFacts.le_trans t3 t4) t5
 
 /-- Slide a number up by minus its first lower cut, so it sits at or above 0. -/
-theorem slide_nonneg (x : Bracket Rat) : 0 ≤ (add x (ofRat (- x.lo 0))).lo 0 := by
-  show (0 : Rat) ≤ x.lo 0 + - x.lo 0; grind
+theorem slide_nonneg (x : Bracket α) : 0 ≤ (add x (ofRat (- x.lo 0))).lo 0 := by
+  show (0 : α) ≤ x.lo 0 + - x.lo 0; constructive_linarith
 
 /-- **multiply**, any signs: xy = (x + a)(y + b) − a·y − b·x − ab, with a, b the slides that put x and y at or
     above 0. -/
-def mul (x y : Bracket Rat) : Bracket Rat :=
+def mul (x y : Bracket α) : Bracket α :=
   sub (sub (sub (mulOfNonneg (add x (ofRat (- x.lo 0))) (add y (ofRat (- y.lo 0))) (slide_nonneg x) (slide_nonneg y))
     (scale (- x.lo 0) y)) (scale (- y.lo 0) x)) (ofRat ((- x.lo 0) * (- y.lo 0)))
 
 /-! ## The order carries through -/
 
-theorem add_le_add {x x' y y' : Bracket Rat} (hx : x ≤ x') (hy : y ≤ y') : add x y ≤ add x' y' := by
-  intro n; have := hx n; have := hy n; show x.lo n + y.lo n ≤ x'.hi n + y'.hi n; grind
+theorem add_le_add {x x' y y' : Bracket α} (hx : x ≤ x') (hy : y ≤ y') : add x y ≤ add x' y' := by
+  intro n; have := hx n; have := hy n; show x.lo n + y.lo n ≤ x'.hi n + y'.hi n; constructive_linarith
 
-theorem mulOfNonneg_le_mulOfNonneg {x x' y y' : Bracket Rat} (hx0 hy0 hx0' hy0') (hx : x ≤ x') (hy : y ≤ y') :
+theorem mulOfNonneg_le_mulOfNonneg {x x' y y' : Bracket α} (hx0 hy0 hx0' hy0') (hx : x ≤ x') (hy : y ≤ y') :
     mulOfNonneg x y hx0 hy0 ≤ mulOfNonneg x' y' hx0' hy0' := by
   intro n
   show x.lo n * y.lo n ≤ x'.hi n * y'.hi n
-  have a := Rat.le_trans hx0 (x.lo_mono (Nat.zero_le n))
-  have b := Rat.le_trans hy0 (y.lo_mono (Nat.zero_le n))
+  have a := OrderedFieldFacts.le_trans hx0 (x.lo_mono (Nat.zero_le n))
+  have b := OrderedFieldFacts.le_trans hy0 (y.lo_mono (Nat.zero_le n))
   have c1 := yield_product_monotone_in_one_input .weak .first (hx n) b
-  have c2 := yield_product_monotone_in_one_input .weak .second (hy n) (Rat.le_trans a (hx n))
-  exact Rat.le_trans c1 c2
+  have c2 := yield_product_monotone_in_one_input .weak .second (hy n) (OrderedFieldFacts.le_trans a (hx n))
+  exact OrderedFieldFacts.le_trans c1 c2
 
 /-- Adding fractions as numbers is adding the fractions. -/
-theorem add_ofRat (p q : Rat) : add (ofRat p) (ofRat q) ≤ ofRat (p + q) ∧ ofRat (p + q) ≤ add (ofRat p) (ofRat q) :=
-  ⟨fun _ => Rat.le_refl, fun _ => Rat.le_refl⟩
+theorem add_ofRat (p q : α) : add (ofRat p) (ofRat q) ≤ ofRat (p + q) ∧ ofRat (p + q) ≤ add (ofRat p) (ofRat q) :=
+  ⟨fun _ => OrderedFieldFacts.le_refl, fun _ => OrderedFieldFacts.le_refl⟩
 
 /-- Scaling a fraction as a number is multiplying the fraction. -/
-theorem scale_ofRat (c q : Rat) (n : Nat) : (scale c (ofRat q)).lo n = c * q ∧ (scale c (ofRat q)).hi n = c * q := by
+theorem scale_ofRat (c q : α) (n : Nat) : (scale c (ofRat q)).lo n = c * q ∧ (scale c (ofRat q)).hi n = c * q := by
   unfold scale
   split
   · exact ⟨rfl, rfl⟩
-  · show -(-c * q) = c * q ∧ -(-c * q) = c * q; constructor <;> grind
+  · show -(-c * q) = c * q ∧ -(-c * q) = c * q; constructor <;> constructive_ring
 
 /-- Multiplying fractions as numbers (any signs) is multiplying the fractions. -/
-theorem mul_ofRat (p q : Rat) : mul (ofRat p) (ofRat q) ≤ ofRat (p * q) ∧ ofRat (p * q) ≤ mul (ofRat p) (ofRat q) := by
+theorem mul_ofRat (p q : α) : mul (ofRat p) (ofRat q) ≤ ofRat (p * q) ∧ ofRat (p * q) ≤ mul (ofRat p) (ofRat q) := by
   have h1 := scale_ofRat (-p) q
   have h2 := scale_ofRat (-q) p
   constructor <;> intro n
   · show (p + -p) * (q + -q) + -(scale (-p) (ofRat q)).hi n + -(scale (-q) (ofRat p)).hi n + -(-p * -q) ≤ p * q
-    rw [(h1 n).2, (h2 n).2]; grind
+    rw [(h1 n).2, (h2 n).2]; constructive_linarith
   · show p * q ≤ (p + -p) * (q + -q) + -(scale (-p) (ofRat q)).lo n + -(scale (-q) (ofRat p)).lo n + -(-p * -q)
-    rw [(h1 n).1, (h2 n).1]; grind
+    rw [(h1 n).1, (h2 n).1]; constructive_linarith
+
+end Generic
 
 end Bracket
 

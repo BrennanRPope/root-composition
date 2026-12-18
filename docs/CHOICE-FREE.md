@@ -165,6 +165,13 @@ their checked versions are in the library.
   or a rectangle, Watson's setting and the whole number above Γ's argument were made generic or reworded so none
   went on the list; the gap in the check is worth closing when fractions move to our own (page 9.2.5.7).
 - **Dec 18, 2026: the number pages split into batches** (Brennan: "Split them"). The shared brief and the batch table are in [CHOICE-FREE-BATCHES.md](CHOICE-FREE-BATCHES.md).
+- **Dec 18, 2026: arithmetic and equality of numbers in any ordered field.** Adding, flipping, scaling and
+  multiplying numbers (page 9.2.5.4.2), the points a number's bracket holds, equality, the usual laws and the number
+  from cuts that never cross (page 9.2.5.4.3) are now stated once over the ordered-field classes and proved with
+  `constructive_linarith` and `constructive_ring` in place of `grind`. `bracket_ring` matches the fractions with
+  `constructive_ring` first and falls back to `grind` only where the ring prover can't. 52 names came off the list.
+  The number pages above still use them at fractions; three of them needed a fraction written as `(1 : Rat)` where
+  a bare numeral no longer fixed the field.
 - **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
   facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
 

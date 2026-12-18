@@ -145,7 +145,7 @@ theorem invNum_mul {x y : Bracket Rat} {c d : Rat} (hc : 0 < c) (hd : 0 < d) (hx
               x.lo n * (invNum x c hc hx).lo n * (y.lo n * (invNum y d hd hy).lo n) by grind]
            exact mul_holds (mul_holds (holds_lo x n) (holds_lo _ n)) (mul_holds (holds_lo y n) (holds_lo _ n))âŸ©
   refine equal_trans r (equal_trans (mul_congr (mul_invNum x hc hx) (mul_invNum y hd hy)) ?_)
-  have := mul_ofRat_equal 1 1
+  have := mul_ofRat_equal (1 : Rat) 1
   rwa [show (1 : Rat) * 1 = 1 by decide +kernel] at this
 
 /-- **Bigger number, smaller inverse.** -/
@@ -307,7 +307,7 @@ theorem fracPowNeg_four_half_equal_half : fracPowNeg 4 (by decide +kernel) 1 1 â
   apply equal_symm
   apply inv_unique (powFloor_pos (by decide +kernel) 1) (powFloor_le_fracPow (by decide +kernel) 1 1)
   refine equal_trans (mul_congr fracPow_four_half_equal_two (equal_refl _)) ?_
-  have := mul_ofRat_equal 2 (1 / 2)
+  have := mul_ofRat_equal (2 : Rat) (1 / 2)
   rwa [show (2 : Rat) * (1 / 2) = 1 by decide +kernel] at this
 
 end Moves.Limits.NegativePowers
