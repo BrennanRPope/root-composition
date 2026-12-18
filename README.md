@@ -29,10 +29,10 @@ The equations and the shapes say the same thing, and the [aggregate page, 0.1.9]
 
 **What this project is for.** Root Composition studies one binary operation, a ∘ₖ b = a + b + k·ab, as a common language for the places in mathematics and physics where things compose. The operation is classical: it is Jacobson's circle operation and the multiplicative formal group law, and through 1 + k(a ∘ₖ b) = (1 + ka)(1 + kb) it is ordinary multiplication in shifted coordinates. The project asks how far that one rule reaches: which known composition rules it reproduces, which classifications it organises, and where it stops. Its theorems are checked in Lean 4, and where a page leans on a result it does not prove, the page names it.
 
-**What it offers.**
-- **A lens:** results organised around the operation, with each step read as a turn plus a stretch (a point moving along a helix).
-- **A proof language:** a curated vocabulary of named Lean lemmas ("proof moves") that starts from the operation's own steps, so that a proof reads as a chain of named moves.
-- **A test bed:** known theorems rewritten in that language beside their usual proofs, line for line, and one open problem where it is being tried.
+**What it offers.** A way of seeing mathematics through one operation, plus a language for writing proofs the way a programmer thinks.
+- **A lens:** results organised around the operation, with each step read as a turn plus a stretch (a point moving along a helix). The operation itself is known mathematics; what is added is the organisation around it.
+- **A proof language:** a curated vocabulary of named Lean lemmas ("proof moves") that starts from the operation's own steps, so that a proof reads as a chain of named moves, like database queries (SQL, LINQ) and graphics operations. Names follow one scheme: `is_` for yes-or-no tests, `yield_` for steps that hand back a proved fact, plain verbs for steps that change a shape. Each move carries a level, a running use count and a place on a try list ([proof moves, 9.2.5](topics/9__reviews/9_2_5__proof-moves/)).
+- **A test bed:** known theorems rewritten in that language beside their usual proofs, line for line, to see whether the lens and the language do work rather than restate it. The [showcase page, 9.2.5.2](topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/) sets them side by side; some come out shorter and some longer, and a longer one is read as a sign that a move may be missing. The [proof index](docs/PROOF-INDEX.md) lists every known theorem the repo proves, where it is proved, whether it is in moves yet and which are proved more than once. The Lee–Yang question on the ℓp ball ([shape-dial survey](topics/2__shapes/2_2_5__shape-dial-survey/README.md)) is where the moves are being tried on an open problem.
 
 **What is established.** A library of several thousand machine-checked statements in core Lean 4 with no Mathlib, most of them short identities. Among them:
 - the operation's algebra, and its picture as lines y = (1 + ka)x + a sharing the fixed point −1/k;
@@ -49,17 +49,8 @@ These are known results, reframed or reformalised, and each is labelled as such.
 
 > *"This work is all about changing perspective in a way that is repeatable and consistent and deterministic."* (Brennan Pope, Nov 30, 2026)
 
-## What this is
-
-A way of seeing mathematics through one operation, plus a language for writing proofs the way a programmer thinks.
-
-- **The lens:** the operation a ∘ₖ b = a + b + k·ab. The operation itself is known mathematics; what this project adds is organizing results around it, and around a picture of every step as a turn plus a stretch, like a point moving along a helix.
-- **The language:** a curated vocabulary of named Lean lemmas ("proof moves"), whose first moves are the operation's own steps and which read like database queries (SQL, LINQ) and graphics operations. Names follow one scheme: `is_` for yes-or-no tests, `yield_` for steps that hand back a proved fact, plain verbs for steps that change a shape. Each move carries a level, a running use count and a place on a try list ([proof moves, 9.2.5](topics/9__reviews/9_2_5__proof-moves/)).
-- **The test bed:** real problems, to see whether the lens and the language do work rather than restate it. The [showcase page, 9.2.5.2](topics/9__reviews/9_2_5__proof-moves/9_2_5_2__showcase/) sets proofs in moves beside the usual proofs, line for line; some come out shorter and some longer, and a longer one is read as a sign that a move may be missing. The [proof index](docs/PROOF-INDEX.md) lists every known theorem the repo proves, where it is proved, whether it is in moves yet and which are proved more than once. The Lee–Yang question on the ℓp ball ([shape-dial survey](topics/2__shapes/2_2_5__shape-dial-survey/README.md)) is where the moves are being tried on an open problem.
-
 ## Contents
 
-- [What this is](#what-this-is)
 - [Scope](#scope)
 - [The guiding principle: an idea, not a catalog](#the-guiding-principle-an-idea-not-a-catalog)
 - [It starts with y = mx + b](#it-starts-with-y--mx--b)
