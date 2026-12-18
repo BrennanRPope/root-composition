@@ -555,7 +555,7 @@ example (n Q j : Nat) :
 -- move: yield area under reciprocal equal log rise | query | candidate | Moves.Limits.AreaLog.yield_area_under_reciprocal_equal_log_rise
 -- (used on page 9.2.5.4.31: the area under 1/x from 1 to 2 is log 2 − log 1)
 example : Moves.Limits.AreaLog.areaUnderReciprocal 1 2 (by decide +kernel) (by decide +kernel) ≈
-    Moves.Limits.Bracket.sub (Moves.Limits.log 2 (by decide +kernel)) (Moves.Limits.log 1 (by decide +kernel)) :=
+    Moves.Limits.Bracket.sub (Moves.Limits.log (2 : Rat) (by decide +kernel)) (Moves.Limits.log (1 : Rat) (by decide +kernel)) :=
   Moves.Limits.AreaLog.yield_area_under_reciprocal_equal_log_rise (by decide +kernel) (by decide +kernel)
 
 -- move: yield equal area under reciprocal by scaling both ends | query | candidate | Moves.Limits.AreaLog.yield_equal_area_under_reciprocal_by_scaling_both_ends
@@ -567,7 +567,7 @@ example : Moves.Limits.AreaLog.areaUnderReciprocal (3 * 1) (3 * 2) (by decide +k
 -- move: yield log of product equal sum of logs | query | candidate | Moves.Limits.AreaLog.yield_log_of_product_equal_sum_of_logs
 -- (used on page 9.2.5.4.31: log 6 = log 2 + log 3)
 example : Moves.Limits.log (2 * 3) (by decide +kernel) ≈
-    Moves.Limits.Bracket.add (Moves.Limits.log 2 (by decide +kernel)) (Moves.Limits.log 3 (by decide +kernel)) :=
+    Moves.Limits.Bracket.add (Moves.Limits.log (2 : Rat) (by decide +kernel)) (Moves.Limits.log (3 : Rat) (by decide +kernel)) :=
   Moves.Limits.AreaLog.yield_log_of_product_equal_sum_of_logs (by decide +kernel) (by decide +kernel)
 
 -- move: yield log rise between inner and outer box areas | query | candidate | Moves.Limits.ExpOfLog.yield_log_rise_between_inner_and_outer_box_areas
@@ -576,7 +576,7 @@ example := Moves.Limits.ExpOfLog.yield_log_rise_between_inner_and_outer_box_area
 
 -- move: yield exp of log of fraction equal same fraction | query | candidate | Moves.Limits.ExpOfLog.yield_exp_of_log_of_fraction_equal_same_fraction
 -- e undoes log at 3.
-example : Moves.Limits.PowerOfNumber.expOfNumber (Moves.Limits.log 3 (by decide +kernel)) ≈ Moves.Limits.Bracket.ofRat (3 : Rat) :=
+example : Moves.Limits.PowerOfNumber.expOfNumber (Moves.Limits.log (3 : Rat) (by decide +kernel)) ≈ Moves.Limits.Bracket.ofRat (3 : Rat) :=
   Moves.Limits.ExpOfLog.yield_exp_of_log_of_fraction_equal_same_fraction (by decide +kernel)
 
 -- move: yield successive cross product sum at most twice end product | query | candidate | Moves.Limits.GammaStepOfNumber.yield_successive_cross_product_sum_at_most_twice_end_product
@@ -628,7 +628,7 @@ example := Moves.Limits.GammaHalfSteps.yield_middle_moment_bound_by_completed_sq
 -- move: yield close antiderivative of reciprocal | query | candidate | Moves.Limits.WallisSinePowers.yield_close_antiderivative_of_reciprocal
 -- Example (setting: G(s) = 1 + s², whose rate is 2s): the reciprocal 1/(1 + s²) has rate −2s/(1 + s²)², the rule behind the
 -- half-angle walk of the quarter circle; here its use on the angle rate 2/(1 + s²).
-example := Moves.Limits.WallisSinePowers.close_halfAngleRate
+example := Moves.Limits.WallisSinePowers.close_halfAngleRate (α := Rat)
 
 -- move: yield power sum monotone in argument for nonnegative coefficients | query | candidate | Moves.Limits.SinhOverArgument.yield_power_sum_monotone_in_argument_for_nonnegative_coefficients
 -- Example (setting: coefficients (1 − (−1)^(k+1))/(k+1)!, the series of sinh z / z): the power sum rises with z,

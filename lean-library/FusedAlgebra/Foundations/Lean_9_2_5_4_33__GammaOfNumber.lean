@@ -140,15 +140,15 @@ theorem two_pow_pos : ∀ k : Nat, (0 : Rat) < 2 ^ k
 /-- **log 2^k ≥ k/2**: each doubling adds log 2 ≥ 1/2. -/
 theorem half_k_le_log_two_pow : ∀ k : Nat, ofRat ((k : Rat) * (1 / 2)) ≤ log (2 ^ k) (two_pow_pos k)
   | 0 => by
-    have := BracketConstructiveReals.BracketConstructiveReal.exact log_one_equal_zero
+    have := BracketConstructiveReals.BracketConstructiveReal.exact (log_one_equal_zero (α := Rat))
     have e := log_congr_eq (show (2 : Rat) ^ 0 = 1 by decide +kernel) (two_pow_pos 0) (by decide +kernel)
     intro n; have := (equal_trans e this).2 n; simp only [ofRat] at this ⊢; push_cast; grind
   | k + 1 => by
     have ih := half_k_le_log_two_pow k
-    have h2 : ofRat (1 / 2 : Rat) ≤ log 2 (by decide +kernel) := by
-      have := one_sub_inv_le_log 2 (by decide +kernel)
+    have h2 : ofRat (1 / 2 : Rat) ≤ log (2 : Rat) (by decide +kernel) := by
+      have := one_sub_inv_le_log (2 : Rat) (by decide +kernel)
       rwa [show (1 : Rat) - 2⁻¹ = 1 / 2 by decide +kernel] at this
-    have e : log (2 ^ (k + 1)) (two_pow_pos (k + 1)) ≈ add (log (2 ^ k) (two_pow_pos k)) (log 2 (by decide +kernel)) :=
+    have e : log (2 ^ (k + 1)) (two_pow_pos (k + 1)) ≈ add (log (2 ^ k) (two_pow_pos k)) (log (2 : Rat) (by decide +kernel)) :=
       equal_trans (log_congr_eq (Rat.pow_succ 2 k) _ (yield_product_keeps_sign_above_zero .strict (two_pow_pos k)
         (by decide +kernel))) (yield_log_of_product_equal_sum_of_logs _ _)
     have hs := add_le_add ih h2

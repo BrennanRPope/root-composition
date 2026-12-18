@@ -62,10 +62,10 @@ theorem midpoint_at_end (n : Nat) (l : Rat) (j : Nat) :
           ((expNegPowCurve 1 (1 + (j : Rat)) hX).value_holds u hu (Nat.le_refl k))
         have e : h.approx k u = u ^ n * ((l - u) * (l - u)) * (expNegPowCurve 1 (1 + (j : Rat)) hX).approx k u := by
           show l * l * (u ^ n * _) + u ^ (n + 1 + 1) * _ + -(2 * l) * (u ^ (n + 1) * _) = _
-          rw [Rat.pow_succ, Rat.pow_succ]
+          rw [OrderedFieldFacts.pow_succ, OrderedFieldFacts.pow_succ]
           generalize u ^ n = P
           generalize (expNegPowCurve 1 (1 + (j : Rat)) hX).approx k u = E
-          grind
+          constructive_linarith
         rw [e]; exact hp
     exact le_trans (zero_le_scale hf hV) eq.2
   have h0 : ofRat (0 : Rat) ≤ h.area hX :=
@@ -83,9 +83,15 @@ theorem midpoint_at_end (n : Nat) (l : Rat) (j : Nat) :
     bracket_ring
   exact le_of_zero_le_sub (le_trans h0 (le_trans hA.1 hS.1))
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
+  [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
 /-- An inequality c · B(j) ≤ d · A(j) + C(j) at every end carries over to the areas out to infinity, once the tails,
     weighted the same way, get as small as you like. -/
-theorem le_to_infinity_of_le_at_ends (A B C : OutwardAreas) {c d : Rat} (hc : 0 ≤ c) (hd : 0 ≤ d)
+theorem le_to_infinity_of_le_at_ends (A B C : OutwardAreas α) {c d : α} (hc : 0 ≤ c) (hd : 0 ≤ d)
     (h : ∀ j, scale c (B.area j) ≤ add (scale d (A.area j)) (C.area j))
     (hsmall : ∀ ε, 0 < ε → ∃ j, c * B.tail j + d * A.tail j + C.tail j ≤ ε) :
     scale c B.toInfinity ≤ add (scale d A.toInfinity) C.toInfinity := by
@@ -105,8 +111,11 @@ theorem le_to_infinity_of_le_at_ends (A B C : OutwardAreas) {c d : Rat} (hc : 0 
   exact le_trans s1 (le_trans e1.1 (le_trans s2 (le_trans s3 (le_trans e2.1
     (add_le_add (le_refl _) (ofRat_le_ofRat hj))))))
 
+
 /-- The tail of the area under u^m e^(−u²) past 1 + j. -/
-theorem fracOutward_tail (m Q j : Nat) : (fracOutward (α := Rat) m Q).tail j = 2 * overOnePlus (gammaConst m) j := rfl
+theorem fracOutward_tail (m Q j : Nat) : (fracOutward (α := α) m Q).tail j = 2 * overOnePlus (gammaConst m) j := rfl
+
+end Generic
 
 /-- **yield middle moment bound by completed square** (candidate move, query level).
 
@@ -123,7 +132,7 @@ theorem fracOutward_tail (m Q j : Nat) : (fracOutward (α := Rat) m Q).tail j = 
 theorem yield_middle_moment_bound_by_completed_square (n : Nat) {l : Rat} (hl : 0 ≤ l) :
     scale (2 * l) (fracOutward (n + 1) 1).toInfinity ≤
       add (scale (l * l) (fracOutward n 1).toInfinity) (fracOutward (n + 2) 1).toInfinity := by
-  have h2l : 0 ≤ 2 * l := by grind
+  have h2l : 0 ≤ 2 * l := by constructive_linarith
   have hll : 0 ≤ l * l := Moves.Missing.sq_nonneg l
   refine le_to_infinity_of_le_at_ends _ _ _ h2l hll (fun j => midpoint_at_end n l j) ?_
   intro ε hε
@@ -133,8 +142,8 @@ theorem yield_middle_moment_bound_by_completed_square (n : Nat) {l : Rat} (hl : 
   unfold overOnePlus at hj ⊢
   generalize (1 + (j : Rat))⁻¹ = w at hj ⊢
   have : 2 * l * (2 * (gammaConst (n + 1) * w)) + l * l * (2 * (gammaConst n * w)) + 2 * (gammaConst (n + 2) * w) =
-      2 * ((2 * l * gammaConst (n + 1) + l * l * gammaConst n + gammaConst (n + 2)) * w) := by grind
-  grind
+      2 * ((2 * l * gammaConst (n + 1) + l * l * gammaConst n + gammaConst (n + 2)) * w) := by constructive_linarith
+  constructive_linarith
 
 /-! ## The same bound on Γ at the half steps -/
 
@@ -142,7 +151,7 @@ theorem yield_middle_moment_bound_by_completed_square (n : Nat) {l : Rat} (hl : 
 theorem gamma_half_midpoint (n : Nat) {l : Rat} (hl : 0 ≤ l) :
     scale (2 * l) (gammaAtFraction (n + 1) 1) ≤
       add (scale (l * l) (gammaAtFraction n 1)) (gammaAtFraction (n + 2) 1) := by
-  have h := scale_le_scale_of_nonneg (show (0 : Rat) ≤ ((1 : Nat) : Rat) + 1 by decide +kernel) (yield_middle_moment_bound_by_completed_square n hl)
+  have h := scale_le_scale_of_nonneg (show (0 : Rat) ≤ ((1 : Nat) : Rat) + 1 by rw [Lean.Grind.Semiring.natCast_one]; constructive_linarith) (yield_middle_moment_bound_by_completed_square n hl)
   unfold gammaAtFraction
   have e1 : scale (2 * l) (scale (((1 : Nat) : Rat) + 1) (fracOutward (n + 1) 1).toInfinity) ≈
       scale (((1 : Nat) : Rat) + 1) (scale (2 * l) (fracOutward (n + 1) 1).toInfinity) := by bracket_ring
@@ -152,80 +161,107 @@ theorem gamma_half_midpoint (n : Nat) {l : Rat} (hl : 0 ≤ l) :
         (scale (((1 : Nat) : Rat) + 1) (fracOutward (n + 2) 1).toInfinity) := by bracket_ring
   exact le_trans e1.1 (le_trans h e2.1)
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
+  [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
 /-- Γ(1) = 1, read at the half steps: Γ(2/2) is Γ(1/1). -/
-theorem gamma_half_at_one : gammaAtFraction 1 1 ≈ ofRat (1 : Rat) :=
-  equal_trans (gamma_at_fraction_depends_only_on_fraction 0 0 1) (gamma_at_fraction_over_one_equal_factorial 0)
+theorem gamma_half_at_one : gammaAtFraction 1 1 ≈ ofRat (1 : α) := by
+  have h := equal_trans (gamma_at_fraction_depends_only_on_fraction (α := α) 0 0 1)
+    (gamma_at_fraction_over_one_equal_factorial 0)
+  rwa [show ((fact 0 : Nat) : α) = 1 from Semiring.natCast_one] at h
 
 /-- The half-step factor: Γ((m + 3)/2) = ((m + 1)/2) · Γ((m + 1)/2). -/
-theorem frac_half (m : Nat) : frac m 1 = ((m : Rat) + 1) * (1 / 2) := by
-  simp only [frac, overQ]; rw [show (((1 : Nat) : Rat) + 1)⁻¹ = 1 / 2 by decide +kernel]
+theorem frac_half (m : Nat) : frac m 1 = ((m : α) + 1) * (1 / 2) := by
+  simp only [frac, overQ]
+  rw [Lean.Grind.Semiring.natCast_one, show (1 : α) + 1 = 2 by constructive_ring]; constructive_linarith
 
 /-- **Γ at the odd half steps**: Γ(N + 1) = N!, walked up two half steps at a time from Γ(1) = 1. -/
-theorem gamma_half_odd : ∀ N : Nat, gammaAtFraction (2 * N + 1) 1 ≈ ofRat (fact N : Rat)
-  | 0 => gamma_half_at_one
+theorem gamma_half_odd : ∀ N : Nat, gammaAtFraction (2 * N + 1) 1 ≈ ofRat (fact N : α)
+  | 0 => by rw [show ((fact 0 : Nat) : α) = 1 from Semiring.natCast_one]; exact gamma_half_at_one
   | N + 1 => by
-    have h := gamma_at_fraction_plus_one_equal_fraction_times_gamma (α := Rat) (2 * N + 1) 1
+    have h := gamma_at_fraction_plus_one_equal_fraction_times_gamma (α := α) (2 * N + 1) 1
     rw [show 2 * N + 1 + 1 + 1 = 2 * (N + 1) + 1 by constructive_linarith] at h
     refine equal_trans h (equal_trans (scale_congr_of_nonneg (frac_nonneg _ _) (gamma_half_odd N))
       (equal_trans (scale_ofRat_equal _ _) ?_))
-    have e : frac (2 * N + 1) 1 * (fact N : Rat) = (fact (N + 1) : Rat) := by
-      rw [frac_half]; simp only [fact]; push_cast
-      generalize (fact N : Rat) = F; grind
+    have e : frac (2 * N + 1) 1 * (fact N : α) = (fact (N + 1) : α) := by
+      rw [frac_half]; simp only [fact, OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_add, natCast_ofNat]
+      generalize (fact N : α) = F; constructive_linarith
     rw [e]; exact equal_refl _
 
 /-- **Γ at the even half steps**: Γ(n + 1/2) = (the middle binomial share) · n! · Γ(1/2), walked up from Γ(1/2). -/
 theorem gamma_half_even : ∀ n : Nat,
-    gammaAtFraction (2 * n) 1 ≈ scale (middleShare n * (fact n : Rat)) (gammaAtFraction 0 1)
+    gammaAtFraction (2 * n) 1 ≈ scale (middleShare n * (fact n : α)) (gammaAtFraction 0 1)
   | 0 => by
-    have e : middleShare 0 * (fact 0 : Rat) = 1 := by simp only [middleShare, fact]; decide +kernel
+    have e : middleShare 0 * (fact 0 : α) = 1 := by
+      show (1 : α) * ((1 : Nat) : α) = 1; rw [Lean.Grind.Semiring.natCast_one]; constructive_ring
     rw [e]; exact equal_symm (scale_one_equal _)
   | n + 1 => by
-    have h := gamma_at_fraction_plus_one_equal_fraction_times_gamma (α := Rat) (2 * n) 1
+    have h := gamma_at_fraction_plus_one_equal_fraction_times_gamma (α := α) (2 * n) 1
     rw [show 2 * n + 1 + 1 = 2 * (n + 1) by constructive_linarith] at h
     refine equal_trans h (equal_trans (scale_congr_of_nonneg (frac_nonneg _ _) (gamma_half_even n))
       (equal_trans (scale_scale _ _ _) ?_))
-    have m := middleShare_succ_mul n
-    have e : frac (2 * n) 1 * (middleShare n * (fact n : Rat)) = middleShare (n + 1) * (fact (n + 1) : Rat) := by
-      rw [frac_half]; simp only [fact]; push_cast
-      generalize (fact n : Rat) = F
-      generalize middleShare (n + 1) = c' at m ⊢
-      generalize middleShare n = c at m ⊢
-      have m' := congrArg (· * (F * (1 / 2))) m
-      grind
+    have m := middleShare_succ_mul (α := α) n
+    have e : frac (2 * n) 1 * (middleShare n * (fact n : α)) = middleShare (n + 1) * (fact (n + 1) : α) := by
+      rw [frac_half]; simp only [fact, OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_add, natCast_ofNat]
+      generalize (fact n : α) = F
+      generalize (middleShare (n + 1) : α) = c' at m ⊢
+      generalize (middleShare n : α) = c at m ⊢
+      have m' : (2 * (n : α) + 2) * c' * (F * (1 / 2)) = (2 * (n : α) + 1) * c * (F * (1 / 2)) := by rw [m]
+      constructive_linarith
     rw [e]; exact equal_refl _
+
+end Generic
 
 /-! ## The squeeze on π -/
 
-theorem equal_scale_inv_scale {a : Rat} (ha : 0 < a) (X : Bracket Rat) : X ≈ scale a⁻¹ (scale a X) := by
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
+  [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
+theorem equal_scale_inv_scale {a : α} (ha : 0 < a) (X : Bracket α) : X ≈ scale a⁻¹ (scale a X) := by
   refine equal_symm (equal_trans (scale_scale _ _ _) ?_)
-  rw [show a⁻¹ * a = 1 from (Rat.mul_comm _ _).trans (Rat.mul_inv_cancel _ (by grind))]
+  rw [show a⁻¹ * a = 1 from (OrderedFieldFacts.mul_comm _ _).trans (OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith)))]
   exact scale_one_equal _
+
+end Generic
 
 theorem le_ofRat_of_scale_le {a b : Rat} {X : Bracket Rat} (ha : 0 < a) (h : scale a X ≤ ofRat b) :
     X ≤ ofRat (a⁻¹ * b) :=
-  le_trans (equal_scale_inv_scale ha X).1 (scale_le_ofRat (by have := Rat.inv_pos.mpr ha; grind) h)
+  le_trans (equal_scale_inv_scale ha X).1 (scale_le_ofRat (by have := OrderedFieldFacts.inv_pos.mpr ha; constructive_linarith) h)
 
 theorem ofRat_le_of_le_scale {a b : Rat} {X : Bracket Rat} (ha : 0 < a) (h : ofRat b ≤ scale a X) :
     ofRat (a⁻¹ * b) ≤ X :=
-  le_trans (ofRat_le_scale (by have := Rat.inv_pos.mpr ha; grind) h) (equal_scale_inv_scale ha X).2
+  le_trans (ofRat_le_scale (by have := OrderedFieldFacts.inv_pos.mpr ha; constructive_linarith) h) (equal_scale_inv_scale ha X).2
+
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
+  [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 /-- w ≤ y once x · w = 1 and x · y ≥ 1, for w ≥ 0. -/
-theorem le_of_mul_eq_one_le {x w y : Rat} (hw : 0 ≤ w) (hx : x * w = 1) (h : 1 ≤ x * y) : w ≤ y := by
-  have m := yield_product_monotone_in_one_input .weak .second h hw
-  simp only [ProductInput.withFactor] at m
-  have : w * (x * y) = (x * w) * y := by grind
-  rw [this, hx] at m; grind
+theorem le_of_mul_eq_one_le {x w y : α} (hw : 0 ≤ w) (hx : x * w = 1) (h : 1 ≤ x * y) : w ≤ y := by
+  have m := OrderedFieldFacts.mul_le_mul_of_nonneg_left h hw
+  have : w * (x * y) = (x * w) * y := by constructive_ring
+  rw [this, hx] at m; constructive_linarith
+
+
+end Generic
 
 /-- **π ≤ w(n)** when n = κ²: the bound at the middle of Γ(n), Γ(n + 1/2), Γ(n + 1) with λ = κ. -/
 theorem pi_le_wallisRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N : Rat) + 1) :
     pi ≤ ofRat (wallisRatio (N + 1)) := by
-  have h2k : 0 ≤ 2 * k := by grind
+  have h2k : 0 ≤ 2 * k := by constructive_linarith
   have hkk : 0 ≤ k * k := Moves.Missing.sq_nonneg k
-  have hkpos : 0 < k := by
-    have : (0 : Rat) ≤ (N : Rat) := Rat.natCast_nonneg
-    by_cases h0 : k = 0
-    · subst h0; grind
-    · grind
+  have hkpos : 0 < k := OrderedFieldFacts.lt_of_le_imp_false fun hk0 => by
+    have : (0 : Rat) ≤ (N : Rat) := OrderedFieldFacts.natCast_nonneg
+    have := OrderedFieldFacts.mul_le_mul_of_nonneg_left hk0 hk
+    constructive_linarith
   have Y := gamma_half_midpoint (2 * N + 1) hk
   rw [show 2 * N + 1 + 1 = 2 * (N + 1) by constructive_linarith, show 2 * N + 1 + 2 = 2 * (N + 1) + 1 by constructive_linarith] at Y
   have L : scale (2 * k) (scale (middleShare (N + 1) * (fact (N + 1) : Rat)) (gammaAtFraction 0 1)) ≤
@@ -236,10 +272,10 @@ theorem pi_le_wallisRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N :
       scale (2 * k * (middleShare (N + 1) * (fact (N + 1) : Rat))) (gammaAtFraction 0 1) := scale_scale _ _ _
   have e2 : add (scale (k * k) (ofRat (fact N : Rat))) (ofRat (fact (N + 1) : Rat)) ≈
       ofRat (k * k * (fact N : Rat) + (fact (N + 1) : Rat)) := by bracket_ring
-  have hc := middleShare_pos (N + 1)
+  have hc := middleShare_pos (α := Rat) (N + 1)
   have hF := fact_cast_pos (α := Rat) (N + 1)
   have ha : 0 < 2 * k * (middleShare (N + 1) * (fact (N + 1) : Rat)) :=
-    Rat.mul_pos (by grind) (Rat.mul_pos hc hF)
+    OrderedFieldFacts.mul_pos (by constructive_linarith) (OrderedFieldFacts.mul_pos hc hF)
   have G := le_ofRat_of_scale_le ha (le_trans e1.2 (le_trans L e2.1))
   generalize hr : (2 * k * (middleShare (N + 1) * (fact (N + 1) : Rat)))⁻¹ *
     (k * k * (fact N : Rat) + (fact (N + 1) : Rat)) = r at G
@@ -248,29 +284,30 @@ theorem pi_le_wallisRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N :
   -- r · (k · middle share) = 1, so r² = 1/(n · middle share²) = w(n)
   have rk : (k * middleShare (N + 1)) * r = 1 := by
     rw [← hr]
-    have fs : (fact (N + 1) : Rat) = ((N : Rat) + 1) * (fact N : Rat) := by simp only [fact]; push_cast; rfl
+    have fs : (fact (N + 1) : Rat) = ((N : Rat) + 1) * (fact N : Rat) := by
+      simp only [fact, OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_add, natCast_ofNat]
     rw [fs] at ha ⊢; rw [hsq]
     generalize (fact N : Rat) = F at ha ⊢
-    generalize middleShare (N + 1) = c at ha ⊢
-    have i := Rat.mul_inv_cancel _ (show 2 * k * (c * (((N : Rat) + 1) * F)) ≠ 0 by grind)
+    generalize (middleShare (N + 1) : Rat) = c at ha ⊢
+    have i := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt ha)
     generalize (2 * k * (c * (((N : Rat) + 1) * F)))⁻¹ = v at i ⊢
-    grind
-  have W := wallisRatio_mul_middle (N + 1) (by constructive_linarith)
+    constructive_linarith
+  have W := wallisRatio_mul_middle (α := Rat) (N + 1) (Nat.succ_pos N)
   have one : ((N + 1 : Nat) : Rat) * middleShare (N + 1) * middleShare (N + 1) * (r * r) = 1 := by
-    have cN : ((N + 1 : Nat) : Rat) = k * k := by rw [hsq]; push_cast; rfl
+    have cN : ((N + 1 : Nat) : Rat) = k * k := by rw [hsq]; exact Lean.Grind.Semiring.natCast_succ N
     rw [cN]
-    generalize middleShare (N + 1) = c at rk ⊢
-    have : k * k * c * c * (r * r) = (k * c * r) * (k * c * r) := by grind
-    rw [this, rk]; grind
-  rw [eq_of_mul_eq_one one W]; exact Rat.le_refl
+    generalize (middleShare (N + 1) : Rat) = c at rk ⊢
+    have : k * k * c * c * (r * r) = (k * c * r) * (k * c * r) := by constructive_ring
+    rw [this, rk]; constructive_ring
+  rw [eq_of_mul_eq_one one W]; exact OrderedFieldFacts.le_refl
 
 /-- **w(n) ≤ (1 + 1/κ) · π** when n = κ² and κ ≥ 1: the bound at the middle of Γ(n + 1/2), Γ(n + 1), Γ(n + 3/2)
     with λ = κ. -/
 theorem wallisRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k = (N : Rat) + 1) :
     ofRat (wallisRatio (N + 1)) ≤ scale (1 + k⁻¹) pi := by
-  have h2k : 0 ≤ 2 * k := by grind
+  have h2k : 0 ≤ 2 * k := by constructive_linarith
   have hkk : 0 ≤ k * k := Moves.Missing.sq_nonneg k
-  have Y := gamma_half_midpoint (2 * (N + 1)) (show 0 ≤ k by grind)
+  have Y := gamma_half_midpoint (2 * (N + 1)) (show 0 ≤ k by constructive_linarith)
   rw [show 2 * (N + 1) + 2 = 2 * (N + 2) by constructive_linarith] at Y
   have L : ofRat (2 * k * (fact (N + 1) : Rat)) ≤
       add (scale (k * k) (scale (middleShare (N + 1) * (fact (N + 1) : Rat)) (gammaAtFraction 0 1)))
@@ -282,95 +319,98 @@ theorem wallisRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k = (N : Ra
       scale (k * k * (middleShare (N + 1) * (fact (N + 1) : Rat)) + middleShare (N + 2) * (fact (N + 2) : Rat))
         (gammaAtFraction 0 1) := by bracket_ring
   -- the coefficient: (the middle share) · (N + 1)! · (2n + 1/2), n = N + 1
-  have m := middleShare_succ_mul (N + 1)
+  have m := middleShare_succ_mul (α := Rat) (N + 1)
   have fs : (fact (N + 2) : Rat) = ((N : Rat) + 2) * (fact (N + 1) : Rat) := by
-    simp only [fact]; push_cast; grind
-  have hc := middleShare_pos (N + 1)
+    simp only [fact, OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_add, natCast_ofNat]; constructive_ring
+  have hc := middleShare_pos (α := Rat) (N + 1)
   have hF := fact_cast_pos (α := Rat) (N + 1)
   have ea : k * k * (middleShare (N + 1) * (fact (N + 1) : Rat)) + middleShare (N + 2) * (fact (N + 2) : Rat) =
       middleShare (N + 1) * (fact (N + 1) : Rat) * (2 * ((N : Rat) + 1) + 1 / 2) := by
     rw [fs, hsq]
-    have c2 : ((N + 1 : Nat) : Rat) = (N : Rat) + 1 := by push_cast; rfl
+    have c2 : ((N + 1 : Nat) : Rat) = (N : Rat) + 1 := Lean.Grind.Semiring.natCast_succ N
     rw [c2] at m
     generalize (fact (N + 1) : Rat) = F
-    generalize middleShare (N + 2) = c' at m ⊢
-    generalize middleShare (N + 1) = c at m ⊢
-    have m' := congrArg (· * (F * (1 / 2))) m
-    grind
+    generalize (middleShare (N + 2) : Rat) = c' at m ⊢
+    generalize (middleShare (N + 1) : Rat) = c at m ⊢
+    have m' : (2 * ((N : Rat) + 1) + 2) * c' * (F * (1 / 2)) = (2 * ((N : Rat) + 1) + 1) * c * (F * (1 / 2)) := by
+      rw [m]
+    constructive_linarith
   rw [ea] at e
   generalize hP : middleShare (N + 1) * (fact (N + 1) : Rat) = P at e hc hF L
-  have hP0 : 0 < P := by rw [← hP]; exact Rat.mul_pos hc hF
-  have hd : (0 : Rat) < 2 * ((N : Rat) + 1) + 1 / 2 := by have : (0 : Rat) ≤ (N : Rat) := Rat.natCast_nonneg; grind
-  have ha : 0 < P * (2 * ((N : Rat) + 1) + 1 / 2) := Rat.mul_pos hP0 hd
+  have hP0 : 0 < P := by rw [← hP]; exact OrderedFieldFacts.mul_pos hc hF
+  have hd : (0 : Rat) < 2 * ((N : Rat) + 1) + 1 / 2 := by have : (0 : Rat) ≤ (N : Rat) := OrderedFieldFacts.natCast_nonneg; constructive_linarith
+  have ha : 0 < P * (2 * ((N : Rat) + 1) + 1 / 2) := OrderedFieldFacts.mul_pos hP0 hd
   have G := ofRat_le_of_le_scale ha (le_trans L e.1)
   generalize hr : (P * (2 * ((N : Rat) + 1) + 1 / 2))⁻¹ * (2 * k * (fact (N + 1) : Rat)) = r at G
   have hr0 : 0 ≤ r := by
     rw [← hr]
-    exact yield_product_keeps_sign_above_zero .weak (by have := Rat.inv_pos.mpr ha; grind)
-      (yield_product_keeps_sign_above_zero .weak h2k (by grind))
+    exact yield_product_keeps_sign_above_zero .weak (by have := OrderedFieldFacts.inv_pos.mpr ha; constructive_linarith)
+      (yield_product_keeps_sign_above_zero .weak h2k (by constructive_linarith))
   have sq := le_trans (ofRat_mul_le hr0 hr0 G G) (gamma_half_squared_equal_pi).1
-  have ht : 0 ≤ 1 + k⁻¹ := by have := Rat.inv_pos.mpr (show (0 : Rat) < k by grind); grind
+  have ht : 0 ≤ 1 + k⁻¹ := by have := OrderedFieldFacts.inv_pos.mpr (show (0 : Rat) < k by constructive_linarith); constructive_linarith
   refine le_trans (ofRat_le_ofRat ?_) (ofRat_le_scale ht sq)
   -- w(n) ≤ (1 + 1/κ) · r²: with n = κ², this is (2n + 1/2)² ≤ 4n(n + κ)
-  have W := wallisRatio_mul_middle (N + 1) (by constructive_linarith)
-  have cN : ((N + 1 : Nat) : Rat) = k * k := by rw [hsq]; push_cast; rfl
+  have W := wallisRatio_mul_middle (α := Rat) (N + 1) (Nat.succ_pos N)
+  have cN : ((N + 1 : Nat) : Rat) = k * k := by rw [hsq]; exact Lean.Grind.Semiring.natCast_succ N
   rw [cN] at W
-  have hw0 : 0 ≤ wallisRatio (N + 1) := Rat.le_of_lt (wallisRatio_pos N)
+  have hw0 : (0 : Rat) ≤ wallisRatio (N + 1) := OrderedFieldFacts.le_of_lt (wallisRatio_pos N)
   refine le_of_mul_eq_one_le hw0 W ?_
   -- r · (P · (2n + 1/2)) = 2κ · (N + 1)!, and P = (the middle share) · (N + 1)!
   have ri : r * (P * (2 * ((N : Rat) + 1) + 1 / 2)) = 2 * k * (fact (N + 1) : Rat) := by
     rw [← hr]
-    have i := Rat.mul_inv_cancel _ (show P * (2 * ((N : Rat) + 1) + 1 / 2) ≠ 0 by grind)
+    have i := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt ha)
     generalize (P * (2 * ((N : Rat) + 1) + 1 / 2))⁻¹ = v at i ⊢
-    grind
-  have kk : k * k⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
+    exact Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (2 * k * (fact (N + 1) : Rat)) i (by constructive_ring)
+  have kk : k * k⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
   rw [← hP] at ri
   rw [← hsq] at ri
   generalize (fact (N + 1) : Rat) = F at ri hF
-  generalize middleShare (N + 1) = c at ri hc W ⊢
+  generalize (middleShare (N + 1) : Rat) = c at ri hc W ⊢
   generalize k⁻¹ = ki at kk ⊢
   -- r · c · (2κ² + 1/2) = 2κ, so (k c r)² · (1 + 1/κ) = 4κ²(κ² + κ)/(2κ² + 1/2)² ≥ 1
   have rc : r * c * (2 * (k * k) + 1 / 2) = 2 * k := by
-    have : r * (c * F * (2 * (k * k) + 1 / 2)) = (r * c * (2 * (k * k) + 1 / 2)) * F := by grind
+    have : r * (c * F * (2 * (k * k) + 1 / 2)) = (r * c * (2 * (k * k) + 1 / 2)) * F := by constructive_ring
     rw [this] at ri
-    have hFi := Rat.mul_inv_cancel _ (show F ≠ 0 by grind)
-    have := congrArg (· * F⁻¹) ri
+    have hFi := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hF)
+    have : r * c * (2 * (k * k) + 1 / 2) * F * F⁻¹ = 2 * k * F * F⁻¹ := by rw [ri]
     generalize F⁻¹ = Fi at this hFi
-    grind
+    calc r * c * (2 * (k * k) + 1 / 2) = r * c * (2 * (k * k) + 1 / 2) * F * Fi :=
+          Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (-(r * c * (2 * (k * k) + 1 / 2))) hFi (by constructive_ring)
+      _ = 2 * k * F * Fi := this
+      _ = 2 * k := Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (2 * k) hFi (by constructive_ring)
   generalize hq : r * c = q at rc ⊢
   have goal : k * k * c * c * ((1 + ki) * (r * r)) = (q * q) * (k * k + k) := by
     rw [← hq]
-    have : k * k * ki = k := by rw [Rat.mul_assoc, kk, Rat.mul_one]
-    grind
+    have : k * k * ki = k := by rw [OrderedFieldFacts.mul_assoc, kk, OrderedFieldFacts.mul_one]
+    exact Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (c * c * (r * r)) this (by constructive_ring)
   rw [goal]
   -- q · (2κ² + 1/2) = 2κ, so q² (κ² + κ) ≥ 1 ⇔ (2κ² + 1/2)² ≤ 4κ²(κ² + κ)
   have k2 : 1 ≤ k * k := by
-    have := yield_product_monotone_in_one_input .weak .second hk (show (0 : Rat) ≤ k by grind)
-    simp only [ProductInput.withFactor] at this; grind
+    have := OrderedFieldFacts.mul_le_mul_of_nonneg_left hk (show (0 : Rat) ≤ k by constructive_linarith)
+    constructive_linarith
   have k3 : k * k ≤ k * k * k := by
-    have := yield_product_monotone_in_one_input .weak .second hk (show (0 : Rat) ≤ k * k by grind)
-    simp only [ProductInput.withFactor] at this; grind
+    have := OrderedFieldFacts.mul_le_mul_of_nonneg_left hk (show (0 : Rat) ≤ k * k by constructive_linarith)
+    constructive_linarith
   have poly : (2 * (k * k) + 1 / 2) * (2 * (k * k) + 1 / 2) ≤ 4 * (k * k) * (k * k + k) := by
-    have : 4 * (k * k) * (k * k + k) = 4 * (k * k) * (k * k) + 4 * (k * k * k) := by grind
-    rw [this]; grind
+    have : 4 * (k * k) * (k * k + k) = 4 * (k * k) * (k * k) + 4 * (k * k * k) := by constructive_ring
+    rw [this]; constructive_linarith
   have hD : 0 ≤ (2 * (k * k) + 1 / 2) * (2 * (k * k) + 1 / 2) := Moves.Missing.sq_nonneg _
   have hqq : 0 ≤ q * q := Moves.Missing.sq_nonneg q
-  have m1 := yield_product_monotone_in_one_input .weak .second poly hqq
-  simp only [ProductInput.withFactor] at m1
+  have m1 := OrderedFieldFacts.mul_le_mul_of_nonneg_left poly hqq
   have sqe : q * q * ((2 * (k * k) + 1 / 2) * (2 * (k * k) + 1 / 2)) = 4 * (k * k) := by
     have : q * q * ((2 * (k * k) + 1 / 2) * (2 * (k * k) + 1 / 2)) =
-        (q * (2 * (k * k) + 1 / 2)) * (q * (2 * (k * k) + 1 / 2)) := by grind
+        (q * (2 * (k * k) + 1 / 2)) * (q * (2 * (k * k) + 1 / 2)) := by constructive_ring
     rw [this, show q * (2 * (k * k) + 1 / 2) = 2 * k by rw [← rc]]
-    grind
+    constructive_ring
   rw [sqe] at m1
   -- 4κ² ≤ q² · 4κ²(κ² + κ), so 1 ≤ q²(κ² + κ)
-  have h4 : 0 < 4 * (k * k) := by grind
-  have := Rat.mul_inv_cancel _ (show 4 * (k * k) ≠ 0 by grind)
-  have m2 := yield_product_monotone_in_one_input .weak .second m1 (Rat.le_of_lt (Rat.inv_pos.mpr h4))
-  simp only [ProductInput.withFactor] at m2
+  have h4 : 0 < 4 * (k * k) := by constructive_linarith
+  have := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt h4)
+  have m2 := OrderedFieldFacts.mul_le_mul_of_nonneg_left m1 (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos.mpr h4))
   generalize (4 * (k * k))⁻¹ = v at this m2
-  have : v * (q * q * (4 * (k * k) * (k * k + k))) = (4 * (k * k) * v) * (q * q * (k * k + k)) := by grind
-  grind
+  have t2 : v * (q * q * (4 * (k * k) * (k * k + k))) = q * q * (k * k + k) :=
+    Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (q * q * (k * k + k)) this (by constructive_ring)
+  constructive_linarith
 
 /-! ## e^(2C) = 2π through Γ at the half steps -/
 
@@ -379,10 +419,10 @@ theorem wallisRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k = (N : Ra
 theorem exp_of_twice_stirling_constant_equal_two_pi_through_half_gamma :
     expOfNumber (scale 2 stirlingConstant) ≈ scale 2 pi := by
   have cast : ∀ k : Nat, ((k : Rat) + 1) * ((k : Rat) + 1) = ((k * k + 2 * k : Nat) : Rat) + 1 := fun k => by
-    push_cast; grind
-  have hk1 : ∀ k : Nat, (1 : Rat) ≤ (k : Rat) + 1 := fun k => by have : (0 : Rat) ≤ (k : Rat) := Rat.natCast_nonneg; grind
-  refine exp_of_twice_stirling_constant_equal_two_pi (fun k => k * k + 2 * k + 1) (fun k => by grind)
-    (fun k => pi_le_wallisRatio (k * k + 2 * k) (by have := hk1 k; grind) (cast k))
+    simp only [OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_add, natCast_ofNat]; constructive_ring
+  have hk1 : ∀ k : Nat, (1 : Rat) ≤ (k : Rat) + 1 := fun k => by have : (0 : Rat) ≤ (k : Rat) := OrderedFieldFacts.natCast_nonneg; constructive_linarith
+  refine exp_of_twice_stirling_constant_equal_two_pi (fun k => k * k + 2 * k + 1) (fun k => by constructive_linarith)
+    (fun k => pi_le_wallisRatio (k * k + 2 * k) (by have := hk1 k; constructive_linarith) (cast k))
     (fun k => wallisRatio_le (k * k + 2 * k) (hk1 k) (cast k))
 
 end Moves.Limits.GammaHalfSteps

@@ -23,7 +23,14 @@ open Moves.Limits Moves.Limits.Bracket Moves.Limits.LogAll CircleOp.E CircleOp.C
 open Moves.Limits.StirlingStep Moves.Limits.AreaLog Moves.Limits.GammaStepOfNumber Moves.Limits.ToInfinity
 open Moves.Limits.GammaFractions Moves.Limits.GammaTForm
 
-theorem cast_succ' (k : Nat) : ((k + 1 : Nat) : Rat) = (k : Rat) + 1 := by push_cast; rfl
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
+theorem cast_succ' (k : Nat) : ((k + 1 : Nat) : α) = (k : α) + 1 := Semiring.natCast_succ k
+
+end Generic
 
 /-! ## Bracket helpers -/
 
@@ -32,8 +39,13 @@ theorem log_congr {y y' : Rat} {hy : 0 < y} {hy' : 0 < y'} (e : y = y') : log y 
 
 /-! ## The telescoping move -/
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
 /-- `side.boundsStep X Y q`: with `.above`, X is at most Y + q; with `.below`, Y + q is at most X. -/
-def _root_.Moves.LineSide.boundsStep : LineSide → Bracket Rat → Bracket Rat → Rat → Prop
+def _root_.Moves.LineSide.boundsStep : LineSide → Bracket α → Bracket α → α → Prop
   | .above, X, Y, q => X ≤ add Y (ofRat q)
   | .below, X, Y, q => add Y (ofRat q) ≤ X
 
@@ -49,15 +61,15 @@ def _root_.Moves.LineSide.boundsStep : LineSide → Bracket Rat → Bracket Rat 
 
     Standard terms: telescoping sum (a sum of differences collapses to its ends); Mathlib `Finset.sum_range_sub`
     with `Finset.sum_le_sum`; in computer science, a difference of prefix sums. -/
-theorem yield_bound_across_many_steps_by_telescoping_step_bounds (side : LineSide) (D : Nat → Bracket Rat)
-    (u : Nat → Rat) (h : ∀ j, side.boundsStep (D j) (D (j + 1)) (u j - u (j + 1))) :
+theorem yield_bound_across_many_steps_by_telescoping_step_bounds (side : LineSide) (D : Nat → Bracket α)
+    (u : Nat → α) (h : ∀ j, side.boundsStep (D j) (D (j + 1)) (u j - u (j + 1))) :
     ∀ j m, side.boundsStep (D j) (D (j + m)) (u j - u (j + m)) := by
   intro j m
   induction m with
   | zero =>
     cases side
-    · intro n; have := (D j).lo_le_hi n; simp only [add, ofRat]; grind
-    · intro n; have := (D j).lo_le_hi n; simp only [add, ofRat]; grind
+    · intro n; have := (D j).lo_le_hi n; simp only [add, ofRat, Nat.add_zero]; constructive_linarith
+    · intro n; have := (D j).lo_le_hi n; simp only [add, ofRat, Nat.add_zero]; constructive_linarith
   | succ m ih =>
     have hs := h (j + m)
     cases side
@@ -65,12 +77,14 @@ theorem yield_bound_across_many_steps_by_telescoping_step_bounds (side : LineSid
           add (add (D (j + m + 1)) (ofRat (u (j + m) - u (j + m + 1)))) (ofRat (u j - u (j + m))) :=
         add_le_add hs (le_refl _)
       have h4 := le_trans ih h3
-      intro n; have := h4 n; simp only [add, ofRat] at this ⊢; grind
+      intro n; have := h4 n; simp only [add, ofRat, ← Nat.add_assoc] at this ⊢; constructive_linarith
     · have h3 : add (add (D (j + m + 1)) (ofRat (u (j + m) - u (j + m + 1)))) (ofRat (u j - u (j + m))) ≤
           add (D (j + m)) (ofRat (u j - u (j + m))) :=
         add_le_add hs (le_refl _)
       have h4 := le_trans h3 ih
-      intro n; have := h4 n; simp only [add, ofRat] at this ⊢; grind
+      intro n; have := h4 n; simp only [add, ofRat, ← Nat.add_assoc] at this ⊢; constructive_linarith
+
+end Generic
 
 /-! ## The gap and its fall -/
 
@@ -85,18 +99,19 @@ theorem gapAt_congr {N N' F F' : Rat} {hN : 0 < N} {hF : 0 < F} {hN' : 0 < N'} {
 /-- **The fall of the gap**: one step on, log turns times into plus, so
     gap(N) = gap(N + 1) + ((N + ½)·log((N + 1)/N) − 1), for every N > 0 and F > 0. -/
 theorem gapAt_fall (N F : Rat) (hN : 0 < N) (hF : 0 < F) (hL : 0 < (N + 1) * N⁻¹) :
-    gapAt N F hN hF ≈ add (gapAt (N + 1) (F * (N + 1)) (by grind) (Rat.mul_pos hF (by grind)))
+    gapAt N F hN hF ≈ add (gapAt (N + 1) (F * (N + 1)) (by constructive_linarith) (OrderedFieldFacts.mul_pos hF (by constructive_linarith)))
       (sub (scale (N + 1 / 2) (log ((N + 1) * N⁻¹) hL)) (ofRat (1 : Rat))) := by
-  have hN1 : (0 : Rat) < N + 1 := by grind
+  have hN1 : (0 : Rat) < N + 1 := by constructive_linarith
   have e1 := yield_log_of_product_equal_sum_of_logs hF hN1
   have e2 : log (N + 1) hN1 ≈ add (log N hN) (log ((N + 1) * N⁻¹) hL) := by
-    have hm : N * N⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
+    have hm : N * N⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hN)
     have e := yield_log_of_product_equal_sum_of_logs hN hL
-    rw [log_congr (y' := N + 1) (hy' := hN1) (by grind)] at e
+    rw [log_congr (y' := N + 1) (hy' := hN1)
+      (Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (N + 1) hm (by constructive_ring))] at e
     exact e
-  have c0 : (0 : Rat) ≤ N + 1 + 1 / 2 := by grind
+  have c0 : (0 : Rat) ≤ N + 1 + 1 / 2 := by constructive_linarith
   -- replace the two logs of the later step by their sums
-  have r : gapAt (N + 1) (F * (N + 1)) (by grind) (Rat.mul_pos hF (by grind)) ≈
+  have r : gapAt (N + 1) (F * (N + 1)) (by constructive_linarith) (OrderedFieldFacts.mul_pos hF (by constructive_linarith)) ≈
       add (sub (add (log F hF) (add (log N hN) (log ((N + 1) * N⁻¹) hL)))
         (scale (N + 1 + 1 / 2) (add (log N hN) (log ((N + 1) * N⁻¹) hL)))) (ofRat (N + 1)) := by
     unfold gapAt
@@ -108,111 +123,127 @@ theorem gapAt_fall (N F : Rat) (hN : 0 < N) (hF : 0 < F) (hL : 0 < (N + 1) * N�
 
 /-! ## Gaps at whole numbers -/
 
-theorem nat_pos (j : Nat) : (0 : Rat) < ((j + 1 : Nat) : Rat) := Rat.natCast_pos.mpr (Nat.succ_pos j)
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
+theorem nat_pos (j : Nat) : (0 : α) < ((j + 1 : Nat) : α) := OrderedFieldFacts.natCast_pos.mpr (Nat.succ_pos j)
+
+end Generic
 
 /-- **The Stirling gap** d(n) = log n! − (n + ½)·log n + n at n = j + 1. -/
 def gap (j : Nat) : Bracket Rat :=
-  gapAt ((j + 1 : Nat) : Rat) (fact (j + 1) : Rat) (nat_pos j) (fact_cast_pos (α := Rat) _)
+  gapAt ((j + 1 : Nat) : Rat) (fact (j + 1) : Rat) (nat_pos (α := Rat) j) (fact_cast_pos (α := Rat) _)
 
 /-- Robbins' fall of the gap at n = j + 1: (n + ½)·log(1 + 1/n) − 1. -/
 def fall (j : Nat) : Bracket Rat :=
   sub (scale (((j + 1 : Nat) : Rat) + 1 / 2)
-    (log ((((j + 1 : Nat) : Rat) + 1) * ((j + 1 : Nat) : Rat)⁻¹) (step_pos (j + 1) (by constructive_linarith)))) (ofRat (1 : Rat))
+    (log ((((j + 1 : Nat) : Rat) + 1) * ((j + 1 : Nat) : Rat)⁻¹) (step_pos (α := Rat) (j + 1) (by constructive_linarith)))) (ofRat (1 : Rat))
 
 theorem gap_fall (j : Nat) : gap j ≈ add (gap (j + 1)) (fall j) := by
-  have e := gapAt_fall ((j + 1 : Nat) : Rat) (fact (j + 1) : Rat) (nat_pos j) (fact_cast_pos (α := Rat) _)
-    (step_pos (j + 1) (by constructive_linarith))
-  have g : gapAt (((j + 1 : Nat) : Rat) + 1) ((fact (j + 1) : Rat) * (((j + 1 : Nat) : Rat) + 1)) (by grind)
-      (Rat.mul_pos (fact_cast_pos (α := Rat) _) (by grind)) = gap (j + 1) := by
+  have e := gapAt_fall ((j + 1 : Nat) : Rat) (fact (j + 1) : Rat) (nat_pos (α := Rat) j) (fact_cast_pos (α := Rat) _)
+    (step_pos (α := Rat) (j + 1) (by constructive_linarith))
+  have g : gapAt (((j + 1 : Nat) : Rat) + 1) ((fact (j + 1) : Rat) * (((j + 1 : Nat) : Rat) + 1))
+      (by have := nat_pos (α := Rat) j; constructive_linarith)
+      (OrderedFieldFacts.mul_pos (fact_cast_pos (α := Rat) _) (by have := nat_pos (α := Rat) j; constructive_linarith)) = gap (j + 1) := by
     unfold gap
     apply gapAt_congr
     · rw [cast_succ' (j + 1)]
     · show _ = (((j + 1 + 1) * fact (j + 1) : Nat) : Rat)
-      rw [Rat.natCast_mul, cast_succ' (j + 1)]; grind
+      rw [OrderedFieldFacts.natCast_mul, cast_succ' (j + 1)]; constructive_linarith
   rw [g] at e
   exact e
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
 /-- The ceiling staircase u j = 1/(12n) and the floor staircase v j = 1/(12n + 1), n = j + 1. -/
-def ceilStair (j : Nat) : Rat := (12 * ((j + 1 : Nat) : Rat))⁻¹
-def floorStair (j : Nat) : Rat := (12 * ((j + 1 : Nat) : Rat) + 1)⁻¹
+def ceilStair (j : Nat) : α := (12 * ((j + 1 : Nat) : α))⁻¹
+def floorStair (j : Nat) : α := (12 * ((j + 1 : Nat) : α) + 1)⁻¹
 
-theorem ceilStair_nonneg (j : Nat) : 0 ≤ ceilStair j :=
-  Rat.le_of_lt (yield_inverse_keeps_sign_above_zero .strict (by have := nat_pos j; grind))
+theorem ceilStair_nonneg (j : Nat) : (0 : α) ≤ ceilStair j :=
+  OrderedFieldFacts.le_of_lt (yield_inverse_keeps_sign_above_zero .strict (by have := nat_pos (α := α) j; constructive_linarith))
 
-theorem floorStair_nonneg (j : Nat) : 0 ≤ floorStair j :=
-  Rat.le_of_lt (yield_inverse_keeps_sign_above_zero .strict (by have := nat_pos j; grind))
+theorem floorStair_nonneg (j : Nat) : (0 : α) ≤ floorStair j :=
+  OrderedFieldFacts.le_of_lt (yield_inverse_keeps_sign_above_zero .strict (by have := nat_pos (α := α) j; constructive_linarith))
 
-theorem cast_succ_le (j m : Nat) : ((j + 1 : Nat) : Rat) ≤ ((j + m + 1 : Nat) : Rat) := by
-  exact_mod_cast (by constructive_linarith : j + 1 ≤ j + m + 1)
+theorem cast_succ_le (j m : Nat) : ((j + 1 : Nat) : α) ≤ ((j + m + 1 : Nat) : α) :=
+  OrderedFieldFacts.natCast_le_natCast_of_le (by constructive_linarith)
 
-theorem ceilStair_anti (j m : Nat) : ceilStair (j + m) ≤ ceilStair j :=
-  inv_le_inv_of_le (by have := nat_pos j; grind) (by have := cast_succ_le j m; grind)
 
-theorem floorStair_anti (j m : Nat) : floorStair (j + m) ≤ floorStair j :=
-  inv_le_inv_of_le (by have := nat_pos j; grind) (by have := cast_succ_le j m; grind)
+theorem ceilStair_anti (j m : Nat) : (ceilStair (j + m) : α) ≤ ceilStair j :=
+  inv_le_inv_of_pos_le (by have := nat_pos (α := α) j; constructive_linarith) (by have := cast_succ_le (α := α) j m; constructive_linarith)
+
+theorem floorStair_anti (j m : Nat) : (floorStair (j + m) : α) ≤ floorStair j :=
+  inv_le_inv_of_pos_le (by have := nat_pos (α := α) j; constructive_linarith) (by have := cast_succ_le (α := α) j m; constructive_linarith)
 
 /-- 1/(12n + 1) − 1/(12n + 13) ≤ 1/(3(2n + 1)²) for n ≥ 1 (36(2n + 1)² ≤ (12n + 1)(12n + 13) is 23 ≤ 24n). -/
 theorem floor_drop_le (j : Nat) :
-    floorStair j - floorStair (j + 1) ≤
-      (2 * ((j + 1 : Nat) : Rat) + 1)⁻¹ * (2 * ((j + 1 : Nat) : Rat) + 1)⁻¹ * 3⁻¹ := by
+    (floorStair j : α) - floorStair (j + 1) ≤
+      (2 * ((j + 1 : Nat) : α) + 1)⁻¹ * (2 * ((j + 1 : Nat) : α) + 1)⁻¹ * 3⁻¹ := by
   unfold floorStair
   rw [cast_succ' (j + 1)]
-  generalize hx : ((j + 1 : Nat) : Rat) = x
-  have hx1 : (1 : Rat) ≤ x := by rw [← hx]; exact_mod_cast (by constructive_linarith : 1 ≤ j + 1)
-  have ha : 0 < 12 * x + 1 := by grind
-  have hb : 0 < 12 * (x + 1) + 1 := by grind
-  have hs : 0 < 2 * x + 1 := by grind
+  generalize hx : ((j + 1 : Nat) : α) = x
+  have hx1 : (1 : α) ≤ x := by rw [← hx]; exact one_le_natCast (by constructive_linarith)
+  have ha : 0 < 12 * x + 1 := by constructive_linarith
+  have hb : 0 < 12 * (x + 1) + 1 := by constructive_linarith
+  have hs : 0 < 2 * x + 1 := by constructive_linarith
   have key : 36 * ((2 * x + 1) * (2 * x + 1)) ≤ (12 * x + 1) * (12 * (x + 1) + 1) := by
-    have : 23 ≤ 24 * x := by grind
-    have e : (12 * x + 1) * (12 * (x + 1) + 1) = 36 * ((2 * x + 1) * (2 * x + 1)) + (24 * x - 23) := by grind
-    rw [e]; grind
-  have hp : 0 < 36 * ((2 * x + 1) * (2 * x + 1)) := Rat.mul_pos (by decide) (Rat.mul_pos hs hs)
-  have I := inv_le_inv_of_le hp key
-  rw [Rat.inv_mul_rev, Rat.inv_mul_rev, Rat.inv_mul_rev] at I
-  have ma : (12 * x + 1) * (12 * x + 1)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
-  have mb : (12 * (x + 1) + 1) * (12 * (x + 1) + 1)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
-  have m36 : (36 : Rat)⁻¹ = 1 / 36 := by grind
-  have m3 : (3 : Rat)⁻¹ = 1 / 3 := by grind
+    have : 23 ≤ 24 * x := by constructive_linarith
+    have e : (12 * x + 1) * (12 * (x + 1) + 1) = 36 * ((2 * x + 1) * (2 * x + 1)) + (24 * x - 23) := by constructive_ring
+    rw [e]; generalize 36 * ((2 * x + 1) * (2 * x + 1)) = P; constructive_linarith
+  have hp : 0 < 36 * ((2 * x + 1) * (2 * x + 1)) := OrderedFieldFacts.mul_pos (by constructive_linarith) (OrderedFieldFacts.mul_pos hs hs)
+  have I := inv_le_inv_of_pos_le hp key
+  rw [OrderedFieldFacts.inv_mul_rev, OrderedFieldFacts.inv_mul_rev, OrderedFieldFacts.inv_mul_rev] at I
+  have ma : (12 * x + 1) * (12 * x + 1)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
+  have mb : (12 * (x + 1) + 1) * (12 * (x + 1) + 1)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
   generalize (12 * x + 1)⁻¹ = A at *
   generalize (12 * (x + 1) + 1)⁻¹ = B at *
   generalize (2 * x + 1)⁻¹ = S at *
-  have eAB : A - B = 12 * (B * A) := by grind
-  grind
+  have e1 : A = (12 * (x + 1) + 1) * B * A := Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (-A) mb (by constructive_ring)
+  have e2 : B = (12 * x + 1) * A * B := Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (-B) ma (by constructive_ring)
+  have eAB : A - B = 12 * (B * A) := by constructive_linarith
+  constructive_linarith
+
+end Generic
 
 /-- The fall pinned between the two staircases' drops. -/
 theorem fall_between (j : Nat) :
     ofRat (floorStair j - floorStair (j + 1)) ≤ fall j ∧ fall j ≤ ofRat (ceilStair j - ceilStair (j + 1)) := by
   obtain ⟨B1, B2⟩ := stirling_step (j + 1) (by constructive_linarith)
-  have hc : (0 : Rat) ≤ ((j + 1 : Nat) : Rat) + 1 / 2 := by have := nat_pos j; grind
+  have hc : (0 : Rat) ≤ ((j + 1 : Nat) : Rat) + 1 / 2 := by have := nat_pos (α := Rat) j; constructive_linarith
   have hs : (2 * ((j + 1 : Nat) : Rat) + 1) * (2 * ((j + 1 : Nat) : Rat) + 1)⁻¹ = 1 :=
-    Rat.mul_inv_cancel _ (by have := nat_pos j; grind)
-  have hhalf : (((j + 1 : Nat) : Rat) + 1 / 2) * (2 * (2 * ((j + 1 : Nat) : Rat) + 1)⁻¹) = 1 := by grind
-  have hfd := floor_drop_le j
+    OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by have := nat_pos (α := Rat) j; constructive_linarith))
+  have hhalf : (((j + 1 : Nat) : Rat) + 1 / 2) * (2 * (2 * ((j + 1 : Nat) : Rat) + 1)⁻¹) = 1 := by constructive_linarith
+  have hfd := floor_drop_le (α := Rat) j
   constructor
   · intro n
     have b := B1 n
     simp only [fall, sub, add, neg, ofRat, Moves.Limits.GammaStep.scale_lo hc, Moves.Limits.GammaStep.scale_hi hc] at b ⊢
-    have m := Rat.mul_le_mul_of_nonneg_left b hc
+    have m := OrderedFieldFacts.mul_le_mul_of_nonneg_left b hc
     generalize (2 * ((j + 1 : Nat) : Rat) + 1)⁻¹ = S at *
     generalize ((j + 1 : Nat) : Rat) + 1 / 2 = c at *
-    generalize (log _ _).hi n = H at *
-    have e : c * (2 * S * (1 + S * S * 3⁻¹)) = (c * (2 * S)) * (1 + S * S * 3⁻¹) := by grind
+    generalize (log (α := Rat) _ _).hi n = H at *
+    have e : c * (2 * S * (1 + S * S * 3⁻¹)) = (c * (2 * S)) * (1 + S * S * 3⁻¹) := by constructive_linarith
     rw [e, hhalf] at m
-    grind
+    constructive_linarith
   · intro n
     have b := B2 n
     simp only [fall, sub, add, neg, ofRat] at b ⊢
     rw [Moves.Limits.GammaStep.scale_lo hc]
-    have m := Rat.mul_le_mul_of_nonneg_left b hc
+    have m := OrderedFieldFacts.mul_le_mul_of_nonneg_left b hc
     unfold ceilStair
     rw [cast_succ' (j + 1)]
     generalize (2 * ((j + 1 : Nat) : Rat) + 1)⁻¹ = S at *
     generalize ((j + 1 : Nat) : Rat) + 1 / 2 = c at *
-    generalize (log _ _).lo n = H at *
+    generalize (log (α := Rat) _ _).lo n = H at *
     generalize (12 * ((j + 1 : Nat) : Rat))⁻¹ - (12 * (((j + 1 : Nat) : Rat) + 1))⁻¹ = W at *
-    have e : c * (2 * S * (1 + W)) = (c * (2 * S)) * (1 + W) := by grind
+    have e : c * (2 * S * (1 + W)) = (c * (2 * S)) * (1 + W) := by constructive_linarith
     rw [e, hhalf] at m
-    grind
+    constructive_linarith
 
 /-- One step: the gap falls by at most the ceiling staircase's drop. -/
 theorem gap_step_above (j : Nat) : LineSide.above.boundsStep (gap j) (gap (j + 1)) (ceilStair j - ceilStair (j + 1)) :=
@@ -232,17 +263,25 @@ theorem gap_run_below (j m : Nat) : add (gap (j + m)) (ofRat (floorStair j - flo
 
 /-! ## The number the gaps settle on -/
 
-theorem ceilStair_small (ε : Rat) (hε : 0 < ε) : ∃ j, ceilStair j ≤ ε := by
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
+  [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
+theorem ceilStair_small (ε : α) (hε : 0 < ε) : ∃ j, ceilStair j ≤ ε := by
   obtain ⟨k, hk⟩ := OrderedFieldFacts.WholeNumbersUnbounded.exists_nat_ge ε⁻¹
   refine ⟨k, ?_⟩
-  have hi : 0 < ε⁻¹ := Rat.inv_pos.mpr hε
-  have hle : ε⁻¹ ≤ 12 * ((k + 1 : Nat) : Rat) := by
-    have : (k : Rat) ≤ ((k + 1 : Nat) : Rat) := by exact_mod_cast (by constructive_linarith : k ≤ k + 1)
-    have := nat_pos k
-    grind
-  have := inv_le_inv_of_le hi hle
-  rw [Rat.inv_inv] at this
+  have hi : 0 < ε⁻¹ := OrderedFieldFacts.inv_pos.mpr hε
+  have hle : ε⁻¹ ≤ 12 * ((k + 1 : Nat) : α) := by
+    have : (k : α) ≤ ((k + 1 : Nat) : α) := OrderedFieldFacts.natCast_le_natCast_of_le (by constructive_linarith)
+    have := nat_pos (α := α) k
+    constructive_linarith
+  have := inv_le_inv_of_pos_le hi hle
+  rw [OrderedFieldFacts.inv_inv] at this
   exact this
+
+end Generic
 
 /-- The gaps as a settling run of numbers: past gap j, every later gap stays within 1/(12n) of it. -/
 def gaps : OutwardAreas where
@@ -254,13 +293,13 @@ def gaps : OutwardAreas where
     obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
     constructor
     · have a := gap_run_above j k
-      have := ceilStair_nonneg (j + k)
-      intro n; have b := a n; simp only [add, ofRat] at b ⊢; grind
+      have := ceilStair_nonneg (α := Rat) (j + k)
+      intro n; have b := a n; simp only [add, ofRat] at b ⊢; constructive_linarith
     · have a := gap_run_below j k
-      have w : 0 ≤ floorStair j - floorStair (j + k) := by have := floorStair_anti j k; grind
-      have := ceilStair_nonneg j
+      have w : (0 : Rat) ≤ floorStair j - floorStair (j + k) := by have := floorStair_anti (α := Rat) j k; constructive_linarith
+      have := ceilStair_nonneg (α := Rat) j
       have c := le_trans (le_add_of_zero_le (ofRat_le_ofRat w)) a
-      intro n; have b := c n; simp only [add, ofRat] at b ⊢; grind
+      intro n; have b := c n; simp only [add, ofRat] at b ⊢; constructive_linarith
 
 /-- **Stirling's constant** C, the number log n! − (n + ½)·log n + n settles on. -/
 def stirlingConstant : Bracket Rat := gaps.toInfinity
@@ -277,12 +316,12 @@ theorem stirling_with_remainder (j : Nat) :
   constructor
   · apply le_of_le_add_small
     intro ε hε
-    obtain ⟨k, hk⟩ := ceilStair_small (ε / 2) (by grind)
-    have hk' := ceilStair_anti k j
-    have hv := floorStair_nonneg (j + k)
-    have hvu : floorStair (j + k) ≤ ceilStair (j + k) :=
-      inv_le_inv_of_le (by have := nat_pos (j + k); grind) (by grind)
-    have hjk : ceilStair (j + k) ≤ ε / 2 := by rw [Nat.add_comm]; grind
+    obtain ⟨k, hk⟩ := ceilStair_small (ε / 2) (by constructive_linarith)
+    have hk' := ceilStair_anti (α := Rat) k j
+    have hv := floorStair_nonneg (α := Rat) (j + k)
+    have hvu : (floorStair (j + k) : Rat) ≤ ceilStair (j + k) :=
+      inv_le_inv_of_pos_le (by have := nat_pos (α := Rat) (j + k); constructive_linarith) (by constructive_linarith)
+    have hjk : (ceilStair (j + k) : Rat) ≤ ε / 2 := by rw [Nat.add_comm]; constructive_linarith
     have a := (yield_area_to_end_within_tail_bound_of_area_to_infinity gaps (j + k)).2
     have b := gap_run_below j k
     have s1 : add stirlingConstant (ofRat (floorStair j)) ≤
@@ -295,9 +334,9 @@ theorem stirling_with_remainder (j : Nat) :
     have s3 : add (add (gap (j + k)) (ofRat (ceilStair (j + k)))) (ofRat (floorStair j)) ≤
         add (add (gap (j + k)) (ofRat (floorStair j - floorStair (j + k))))
           (ofRat (ceilStair (j + k) + floorStair (j + k))) := by
-      intro n; have := (gap (j + k)).lo_le_hi n; simp only [add, ofRat]; grind
+      intro n; have := (gap (j + k)).lo_le_hi n; simp only [add, ofRat]; constructive_linarith
     have s4 : add (gap j) (ofRat (ceilStair (j + k) + floorStair (j + k))) ≤ add (gap j) (ofRat ε) := by
-      intro n; have := (gap j).lo_le_hi n; simp only [add, ofRat]; grind
+      intro n; have := (gap j).lo_le_hi n; simp only [add, ofRat]; constructive_linarith
     exact le_trans s1 (le_trans s3 (le_trans s2 s4))
   · exact (yield_area_to_end_within_tail_bound_of_area_to_infinity gaps j).1
 

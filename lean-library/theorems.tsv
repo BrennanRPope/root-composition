@@ -548,64 +548,65 @@ FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.not_dvd_of_dvd_
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.yield_minimum_witness	
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.yield_prime_factor	propext
 FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf	Moves.ProofGolf.yield_zero_crossing_witness	
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.cosOfNumber_add_equal	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.cosOfNumber_congr	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.cosOfNumber_holds	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.cosOfNumber_ofRat_equal	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.cos_sq_add_sin_sq_of_number	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.cutBound_within	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.expBound_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.expSum_le_expBound	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.expTerm_eventually_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.expTerm_le_past_start	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.seriesAt_succ	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.series_between_cuts	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.series_close_of_points_close	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.series_settled	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.sinOfNumber_add_equal	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.sinOfNumber_congr	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.sinOfNumber_holds	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.sinOfNumber_ofRat_equal	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.trigOfNumber_holds	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.trig_cuts_close	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.trig_cuts_never_cross	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.F_step	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.cosOfNumber_add_equal	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.cosOfNumber_congr	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.cosOfNumber_holds	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.cosOfNumber_ofRat_equal	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.cos_sq_add_sin_sq_of_number	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.cutBound_within	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.expBound_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.expSum_le_expBound	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.expTerm_eventually_le	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.expTerm_le_past_start	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.seriesAt_succ	
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.series_between_cuts	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.series_close_of_points_close	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.series_settled	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.sinOfNumber_add_equal	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.sinOfNumber_congr	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.sinOfNumber_holds	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.sinOfNumber_ofRat_equal	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.trigOfNumber_holds	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.trig_cuts_close	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber	Moves.Limits.CosOfNumber.trig_cuts_never_cross	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.F_step	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.cos_gregoryDoubleAngle	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.cos_two_terms	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.evenSum_gap	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.evenSum_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.evenSum_mul	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.cos_two_terms	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.evenSum_gap	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.evenSum_le	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.evenSum_mul	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.expBound_one_le	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.expStart_le_six	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.expTerm_two_shift	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.geoAlt_mul	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.expSum_one_le_three	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.expTerm_two_shift	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.geoAlt_mul	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.greg_small	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.greg_step_close	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.greg_zero	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.gt_step_between	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.inv_one_add_sq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.inv_succ_le_inv	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.neg_one_pow_cases	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.pow_le_pow_of_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.pow_mul_succ_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.pow_step_between	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.pow_two_le_one	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.pow_two_succ	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.series_at_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.series_at_zero_eq	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.inv_one_add_sq	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.inv_succ_le_inv	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.neg_one_pow_cases	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.pow_le_pow_of_le	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.pow_mul_succ_le	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.pow_step_between	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.pow_two_le_one	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.pow_two_succ	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.series_at_zero	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.series_at_zero_eq	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.series_bounded	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.series_past_two	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.series_past_two	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.sin_gregoryDoubleAngle	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.sin_two_terms	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.step_algebra	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.telescope	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.sin_two_terms	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.step_algebra	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.telescope	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.trig_step	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.turn_close	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.turn_unit	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.w_bounds	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.w_turn	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.w_unit	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.w_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.turn_close	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.turn_unit	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.w_bounds	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.w_turn	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.w_unit	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.w_zero	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.walk	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.walk_end	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle	Moves.Limits.GregoryAngle.walk_start	propext, Classical.choice, Quot.sound
@@ -613,24 +614,24 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.angle
 FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.angleSmall_angle	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.cos_halfPi_equal_zero	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.cos_pi_equal_neg_one	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.cp_neg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.cw_mul_sg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.cp_neg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.cw_mul_sg	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.fifth_le	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.fifth_nonneg	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.halfPi_equal_machinAngle	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.hasAngle_add	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.hasAngle_congr	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.hasAngle_neg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.hasAngle_values	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.holds_of_equal_ofRat	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.hasAngle_add	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.hasAngle_congr	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.hasAngle_neg	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.hasAngle_values	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.holds_of_equal_ofRat	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.machinAngle_angle	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.pi_equal_halfPi_add_halfPi	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.rsum_cp_neg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.rsum_cp_neg	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.sin_halfPi_equal_one	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.small_le	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi	Moves.Limits.CosHalfPi.small_nonneg	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_13__EulerIdentity	Moves.Limits.EulerIdentity.exp_i_pi_add_one_equal_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_13__EulerIdentity	Moves.Limits.EulerIdentity.exp_i_series_lands_in_cos_sin_of_number	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_13__EulerIdentity	Moves.Limits.EulerIdentity.exp_i_series_lands_in_cos_sin_of_number	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.area_under_sq_from_zero_to_one	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.area_under_x_from_zero_to_one	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral	Moves.Limits.Integral.boxWidth_anti	propext
@@ -1320,7 +1321,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution	Moves.Limits.AreaBy
 FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution	Moves.Limits.AreaBySubstitution.angle_area_to_one_equal_quarter_pi	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution	Moves.Limits.AreaBySubstitution.area_ends_congr	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution	Moves.Limits.AreaBySubstitution.area_near_one_box	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution	Moves.Limits.AreaBySubstitution.area_near_uneven_sum	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution	Moves.Limits.AreaBySubstitution.area_near_uneven_sum	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution	Moves.Limits.AreaBySubstitution.chain_le	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution	Moves.Limits.AreaBySubstitution.eighth_turn	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_36__AreaBySubstitution	Moves.Limits.AreaBySubstitution.equal_sub_of_add_equal	propext
@@ -1347,9 +1348,9 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.bel
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.bellArea_rise	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.bellArea_zero	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.bellOn_area_between	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.bell_falls	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.bell_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.exp_split	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.bell_falls	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.bell_nonneg	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.exp_split	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.floor_le_mul	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.half_add_self	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.le_max_left	
@@ -1366,7 +1367,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.mul
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.mul_sub_right	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.row_area_equal_bell_times_bell_area	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.row_nonneg	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.row_strip	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.row_strip	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.scale_mul_right	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.scale_sub	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_37__HalfSquare	Moves.Limits.HalfSquare.scale_zero_equal	propext
@@ -1383,7 +1384,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.Risin
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.RisingFallingPrecision.loAt_mono	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.angleArea_rise	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.angleArea_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.angleRate_anti	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.angleRate_anti	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.angleRate_nonneg	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.angle_box_area	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.area_le_grid_ceiling_of	propext, Classical.choice, Quot.sound
@@ -1392,7 +1393,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.cell_
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.cell_floor	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.col_area_equal_rule	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.col_c_pos	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.col_factor	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.col_factor	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.col_floor_sum_le	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.col_height_anti	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.col_q	propext
@@ -1400,7 +1401,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.col_q
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.col_rule_sub	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.col_strip	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.eventually_all_of	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.exp_neg_le_one	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.exp_neg_le_one	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.gridSum_le_of	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.gridSum_nonneg_of	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.gridSum_swap	propext, Classical.choice, Quot.sound
@@ -1412,7 +1413,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.one_m
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.one_sub_le_one	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.scale_mul_ofRat	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.scale_mul_ofRat_right	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.scale_two_half	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.scale_two_half	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.sub_le_of_le_add	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.wedge_col_ge	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder	Moves.Limits.SwapOrder.wedge_col_le	propext, Classical.choice, Quot.sound
@@ -1439,7 +1440,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_39__GammaHalfSquare	Moves.Limits.GammaHalf
 FusedAlgebra.Foundations.Lean_9_2_5_4_39__GammaHalfSquare	Moves.Limits.GammaHalfSquare.sq_add_ofRat	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_39__GammaHalfSquare	Moves.Limits.GammaHalfSquare.sq_gap_le	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_39__GammaHalfSquare	Moves.Limits.GammaHalfSquare.sq_le_of_le_add	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_39__GammaHalfSquare	Moves.Limits.GammaHalfSquare.toInfinity_between	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_39__GammaHalfSquare	Moves.Limits.GammaHalfSquare.toInfinity_between	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_39__GammaHalfSquare	Moves.Limits.GammaHalfSquare.yield_limit_of_squares_equal_square_of_limit	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_39__GammaHalfSquare	Moves.Limits.GammaHalfSquare.yield_square_of_area_to_infinity_equal_by_shrinking_bound	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_3__Equality	Moves.Limits.Bracket.add_assoc	propext
@@ -1486,55 +1487,58 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_3__Equality	Moves.Limits.le_runMin	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_3__Equality	Moves.Limits.ofConsistentCuts_holds	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_3__Equality	Moves.Limits.runMax_le	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_3__Equality	Moves.Limits.runMin_le	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.equal_rootOfNumber_of_pow	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.equal_rootOfNumber_of_pow	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.gamma_half_equal_sqrt_pi	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.gamma_half_nonneg	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.half_pow_nonneg	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.hi_nonneg'	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.le_of_pow_le	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.le_of_pow_le	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.loPos_le_hi	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.loPos_nonneg	
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.powNum_two	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.pow_sub_le_sub_pow	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootCuts_width	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootError_halves	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootError_small	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootHi_close	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootHi_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootHi_pow_above	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootLo_close	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootLo_le_rootHi	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootLo_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootLo_pow_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootOfNumber_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootOfNumber_ofRat	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootOfNumber_pow	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.root_ends_close	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.root_hi_pow_close	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.root_lo_pow_close	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.powNum_two	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.pow_sub_le_sub_pow	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootCuts_width	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootError_halves	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootError_small	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootHi_close	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootHi_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootHi_pow_above	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootLo_close	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootLo_le_rootHi	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootLo_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootLo_pow_le	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootOfNumber_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootOfNumber_ofRat	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.rootOfNumber_pow	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.root_ends_close	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.root_hi_pow_close	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.root_lo_pow_close	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.runMax_keeps	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.toInfinity_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_40__RootOfNumber	Moves.Limits.RootOfNumber.toInfinity_nonneg	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.atSum_eq_rsum	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.atSum_le_cap	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.atSum_mono	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.atSum_two	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.atTerm_nonneg	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.atTerm_succ_le	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.inv_le_inv_of_pos_le	
 FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.log_between_two_terms_and_geometric_cap	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.step_pos	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.natCast_ofNat	
+FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.one_le_natCast	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.step_pos	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.stirling_step	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.tail_ge_two_terms	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.yield_partial_sum_at_most_geometric_series_by_termwise_bound	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.yield_partial_sum_at_most_geometric_series_by_termwise_bound	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_41__StirlingStep	Moves.Limits.StirlingStep.zOf_step	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.cast_succ'	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.cast_succ_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.ceilStair_anti	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.ceilStair_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.ceilStair_small	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.cast_succ'	
+FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.cast_succ_le	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.ceilStair_anti	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.ceilStair_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.ceilStair_small	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.fall_between	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.floorStair_anti	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.floorStair_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.floor_drop_le	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.floorStair_anti	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.floorStair_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.floor_drop_le	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.gapAt_congr	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.gapAt_fall	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.gap_fall	propext, Classical.choice, Quot.sound
@@ -1543,95 +1547,95 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.Stirlin
 FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.gap_step_above	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.gap_step_below	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.log_congr	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.nat_pos	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.nat_pos	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.stirling_with_remainder	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.yield_bound_across_many_steps_by_telescoping_step_bounds	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.ceilStair_eq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.eq_of_mul_eq_one	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_42__StirlingRemainder	Moves.Limits.StirlingRemainder.yield_bound_across_many_steps_by_telescoping_step_bounds	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.ceilStair_eq	
+FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.eq_of_mul_eq_one	
 FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.exp_of_twice_stirling_constant_equal_two_pi	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.inv_succ_small	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.inv_succ_small	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.le_log_of_two_pi_le	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.le_log_two_wallisRatio	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.le_of_ofRat_le_ofRat	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.le_of_ofRat_le_ofRat	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.log_le_of_le_two_pi	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.log_pow	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.log_two_wallisRatio	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.log_two_wallisRatio_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.middleShare_factorials	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.middleShare_pos	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.middleShare_succ_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.nat_le_cast	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.scale_ofRat_equal	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.scale_swap	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.sixteen_pow	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.sixteen_pow_eq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.stairs_small	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.sub_mono	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.middleShare_factorials	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.middleShare_pos	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.middleShare_succ_mul	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.nat_le_cast	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.scale_ofRat_equal	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.scale_swap	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.sixteen_pow	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.sixteen_pow_eq	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.stairs_small	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.sub_mono	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.two_pi_hi_pos	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.two_wallisRatio_pos	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.wallisRatio_mul_middle	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.wallisRatio_pos	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.equal_scale_inv_scale	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.two_wallisRatio_pos	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.wallisRatio_mul_middle	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_43__StirlingConstant	Moves.Limits.StirlingConstant.wallisRatio_pos	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.equal_scale_inv_scale	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.exp_of_twice_stirling_constant_equal_two_pi_through_half_gamma	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.fracOutward_tail	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.frac_half	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.gamma_half_at_one	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.gamma_half_even	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.fracOutward_tail	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.frac_half	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.gamma_half_at_one	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.gamma_half_even	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.gamma_half_midpoint	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.gamma_half_odd	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.gamma_half_odd	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.le_ofRat_of_scale_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.le_of_mul_eq_one_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.le_to_infinity_of_le_at_ends	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.le_of_mul_eq_one_le	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.le_to_infinity_of_le_at_ends	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.midpoint_at_end	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.ofRat_le_of_le_scale	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.pi_le_wallisRatio	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.wallisRatio_le	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_44__GammaHalfSteps	Moves.Limits.GammaHalfSteps.yield_middle_moment_bound_by_completed_square	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.angleRate_between	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.angleRate_sub	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.area_congr_of_pointwise	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.close_halfAngleCosine	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.close_halfAngleRate	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.close_halfAngleSine	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.close_one_add_sq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.close_sine_pow	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.close_sine_pow_cos	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.curveSlope_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.halfAngleCosine_slope	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.halfAngleRate_slope	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.halfAngleSine_rises	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.halfAngleSine_slope	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.halfAngle_circle	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.halfAngle_ranges	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.oddShare_mul_middle	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.rates_product_between	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.sineHalf_sub	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.sinePowSlope_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.sinePowerArea_anti	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.angleRate_between	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.angleRate_sub	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.area_congr_of_pointwise	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.close_halfAngleCosine	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.close_halfAngleRate	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.close_halfAngleSine	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.close_one_add_sq	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.close_sine_pow	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.close_sine_pow_cos	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.curveSlope_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.halfAngleCosine_slope	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.halfAngleRate_slope	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.halfAngleSine_rises	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.halfAngleSine_slope	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.halfAngle_circle	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.halfAngle_ranges	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.oddShare_mul_middle	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.rates_product_between	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.sineHalf_sub	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.sinePowSlope_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.sinePowerArea_anti	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.sinePowerArea_even	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.sinePowerArea_odd	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.sinePowerArea_one	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.sinePowerArea_step	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.sinePowerArea_odd	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.sinePowerArea_one	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.sinePowerArea_step	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.sinePowerArea_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.sine_pow_between	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.sine_power_reduction	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.slopeBound_add	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.slopeBound_scale	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.slope_sinePowerCurve	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.slope_sine_pow	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.two_n_cast	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.two_n_one_cast	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.unit_mul_within	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.unit_pow_between	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.yield_close_antiderivative_of_reciprocal	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.expSum_sub_neg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.expTerm_sub_neg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.oddCoeff_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.odd_part_cross_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.sinh_cross_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.sinh_holds	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.sinh_over_argument_monotone	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.yield_power_sum_monotone_in_argument_for_nonnegative_coefficients	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.sine_pow_between	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.sine_power_reduction	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.slopeBound_add	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.slopeBound_scale	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.slope_sinePowerCurve	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.slope_sine_pow	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.two_n_cast	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.two_n_one_cast	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.unit_mul_within	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.unit_pow_between	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_45__WallisSinePowers	Moves.Limits.WallisSinePowers.yield_close_antiderivative_of_reciprocal	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.expSum_sub_neg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.expTerm_sub_neg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.oddCoeff_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.odd_part_cross_le	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.sinh_cross_le	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.sinh_holds	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.sinh_over_argument_monotone	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_46__SinhOverArgument	Moves.Limits.SinhOverArgument.yield_power_sum_monotone_in_argument_for_nonnegative_coefficients	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.boxPoint_scale	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.ceiling_sum_scale	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_47__GammaWithRate	Moves.Limits.GammaWithRate.floor_sum_scale	propext, Classical.choice, Quot.sound
@@ -1738,7 +1742,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_50__BetaTimesGamma	Moves.Limits.BetaTimesG
 FusedAlgebra.Foundations.Lean_9_2_5_4_50__BetaTimesGamma	Moves.Limits.BetaTimesGamma.cols_ge	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_50__BetaTimesGamma	Moves.Limits.BetaTimesGamma.cols_le	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_50__BetaTimesGamma	Moves.Limits.BetaTimesGamma.ends_reach	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_50__BetaTimesGamma	Moves.Limits.BetaTimesGamma.exp_neg_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_50__BetaTimesGamma	Moves.Limits.BetaTimesGamma.exp_neg_nonneg	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_50__BetaTimesGamma	Moves.Limits.BetaTimesGamma.gamma_height_nonneg	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_50__BetaTimesGamma	Moves.Limits.BetaTimesGamma.gamma_mul_gamma_equal_gamma_of_sum_mul_beta	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_50__BetaTimesGamma	Moves.Limits.BetaTimesGamma.gamma_piece_le_gamma	propext, Classical.choice, Quot.sound
@@ -1822,11 +1826,11 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_51__WatsonError	Moves.Limits.WatsonError.w
 FusedAlgebra.Foundations.Lean_9_2_5_4_51__WatsonError	Moves.Limits.WatsonError.within_scale	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_51__WatsonError	Moves.Limits.WatsonError.within_symm	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_51__WatsonError	Moves.Limits.WatsonError.yield_area_to_infinity_within_dominating_area_to_infinity	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail	Moves.Limits.ExpTail.area_under_exp_neg_from_point_to_infinity	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail	Moves.Limits.ExpTail.area_under_exp_neg_on_piece	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail	Moves.Limits.ExpTail.expNegAntiderivative_piece_ends_hold	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail	Moves.Limits.ExpTail.le_end	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail	Moves.Limits.ExpTail.tailArea_near	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail	Moves.Limits.ExpTail.area_under_exp_neg_from_point_to_infinity	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail	Moves.Limits.ExpTail.area_under_exp_neg_on_piece	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail	Moves.Limits.ExpTail.expNegAntiderivative_piece_ends_hold	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail	Moves.Limits.ExpTail.le_end	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail	Moves.Limits.ExpTail.tailArea_near	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals	Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.add_assoc	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals	Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.add_comm	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals	Moves.Limits.BracketConstructiveReals.BracketConstructiveReal.add_zero	propext, Quot.sound
@@ -1881,32 +1885,33 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin	Moves.Limits.Trig.sw_odd	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin	Moves.Limits.Trig.sw_succ	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin	Moves.Limits.cos_sq_add_sin_sq_equal_one	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin	Moves.Limits.sin_one_four_places	propext, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.atSum_le_first	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.atSum_neg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.atSum_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.atTerm_bound	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.atTerm_neg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.log_hi	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.log_inv_hi	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.log_inv_lo	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.log_lo	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.odd_inv_le_one	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.one_sub_sq_zOf	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.pow_mul_le_one	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.size_cases	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.size_neg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.size_sq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.tail_neg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.tail_nonneg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.tail_step	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.two_z_bounds	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.zOf_inv	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.log_inv_equal_neg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.log_le_sub_one	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.log_one_equal_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.log_ten_four_places	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.log_two_four_places	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.one_sub_inv_le_log	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.atSum_le_first	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.atSum_neg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.atSum_zero	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.atTerm_bound	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.atTerm_neg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.log_hi	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.log_inv_hi	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.log_inv_lo	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.log_lo	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.odd_inv_le_one	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.one_sub_sq_zOf	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.pow_mul_le_one	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.size_cases	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.size_neg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.size_sq	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.tail_neg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.tail_nonneg	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.tail_step	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.two_z_bounds	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.LogAll.zOf_inv	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.log_inv_equal_neg	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.log_le_sub_one	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.log_one_equal_zero	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.log_ten_four_places	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.log_two_four_places	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	Moves.Limits.one_sub_inv_le_log	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log	OrderedFieldFacts.add_one_pos_and_mul_inv	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi	Moves.Limits.PiNumber.greg_even_succ	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi	Moves.Limits.PiNumber.gt_mul_le_one	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi	Moves.Limits.PiNumber.machin_gap	propext, Classical.choice, Quot.sound
@@ -1914,30 +1919,30 @@ FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi	Moves.Limits.PiNumber.machin_gap_mul
 FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi	Moves.Limits.cos_changes_sign_beside_half_pi	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi	Moves.Limits.pi_fifty_places	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi	Moves.Limits.pi_four_places	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.i_equal_turn_of_one	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.i_pow_equal_signs	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.i_squared_equal_neg_one	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.mul_i_equal_quarter_turn	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.mul_on_the_line	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.quarter_turn_four	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.quarter_turn_keeps_length	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.quarter_turn_steps_the_patterns	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.quarter_turn_twice	propext
-FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.expISum_parts	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.expITerm_parts	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.i_equal_turn_of_one	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.i_pow_equal_signs	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.i_squared_equal_neg_one	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.mul_i_equal_quarter_turn	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.mul_on_the_line	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.quarter_turn_four	
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.quarter_turn_keeps_length	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.quarter_turn_steps_the_patterns	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.Pt.quarter_turn_twice	
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.expISum_parts	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.expITerm_parts	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.exp_i_pi_four_places	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.exp_i_t_lands_in_cos_sin	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.no_fraction_halves_the_half_turn	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.combo_corner	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.combo_diag	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.combo_gap_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.combo_partial	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.cos_add_equal	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.cw_sw_add	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.equal_of_gap_le	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.sign_term_bound	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.sin_add_equal	propext, Classical.choice, Quot.sound
-FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.sw_cases	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.exp_i_t_lands_in_cos_sin	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_8__I	Moves.Limits.QuarterTurn.no_fraction_halves_the_half_turn	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.combo_corner	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.combo_diag	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.combo_gap_le	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.combo_partial	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.cos_add_equal	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.cw_sw_add	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.equal_of_gap_le	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.sign_term_bound	propext
+FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.sin_add_equal	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_4_9__AngleAddition	Moves.Limits.AngleAddition.sw_cases	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.Bracket.hi_anti	propext
 FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.Bracket.hi_down	
 FusedAlgebra.Foundations.Lean_9_2_5_4__Limits	Moves.Limits.Bracket.le_refl	

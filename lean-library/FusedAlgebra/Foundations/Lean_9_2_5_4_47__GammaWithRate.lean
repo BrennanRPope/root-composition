@@ -285,8 +285,16 @@ section Rate
 
 variable (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {c : Rat} (hc : 0 < c)
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
 /-- The falling part with a rate: e^(−ct)/t. -/
-def rateFalling (c t : Rat) : Bracket Rat := mul (ofRat t⁻¹) (exp (-(c * t)))
+def rateFalling (c t : α) : Bracket α := mul (ofRat t⁻¹) (exp (-(c * t)))
+
+end Generic
+
 
 include hc in
 theorem rateFalling_nonneg {t : Rat} (ht : 0 < t) : ofRat (0 : Rat) ≤ rateFalling c t :=

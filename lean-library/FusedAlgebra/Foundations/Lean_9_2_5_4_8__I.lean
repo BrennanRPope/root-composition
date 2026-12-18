@@ -30,49 +30,59 @@ namespace Moves.Limits.QuarterTurn
 open Moves.Limits Moves.Limits.Bracket Moves.ProofGolf.Alternating CircleOp.E Moves.Limits.SeriesProduct
 open Moves.Limits.Trig ComplexAnalysis
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+set_option linter.unusedSectionVars false
+
 /-! ## 1. The line has no half of the half turn -/
 
 /-- On the line, no fraction done twice by the operation (dial 1) gives −2, the half turn (its lift is −1):
     1 + (q + q + q·q) = (1 + q)² ≥ 0 > −1. -/
-theorem no_fraction_halves_the_half_turn (q : Rat) : q + q + q * q ≠ -2 := by
+theorem no_fraction_halves_the_half_turn (q : α) : q + q + q * q ≠ -2 := by
   intro h
   have := Moves.Missing.sq_nonneg (1 + q)
-  grind
+  have := OrderedFieldFacts.zero_lt_one (α := α)
+  constructive_linarith
 
 /-! ## 2. Points of the plane and the quarter turn -/
 
 /-- A pair of fractions (x, y): a point of the plane, read x + y·i once i is found. It is the shared
-    complex record of page 7.2.2 with fraction parts, so sums and products are `Cx.add` and `Cx.mul`. -/
-abbrev Pt : Type := Cx Rat
+    complex record of page 7.2.2 with fraction parts (in any ordered field), so sums and products are `Cx.add` and
+    `Cx.mul`. -/
+abbrev Pt (α : Type) : Type := Cx α
 
 namespace Pt
 
-def neg (u : Pt) : Pt := ⟨-u.re, -u.im⟩
+def neg (u : Pt α) : Pt α := ⟨-u.re, -u.im⟩
 /-- A fraction on the line: (c, 0). -/
-def ofRat (c : Rat) : Pt := ⟨c, 0⟩
+def ofRat (c : α) : Pt α := ⟨c, 0⟩
 /-- Stretch by a fraction. -/
-def scale (c : Rat) (u : Pt) : Pt := ⟨c * u.re, c * u.im⟩
+def scale (c : α) (u : Pt α) : Pt α := ⟨c * u.re, c * u.im⟩
 
 /-- **The quarter turn** (x, y) ↦ (−y, x). -/
-def turn (u : Pt) : Pt := ⟨-u.im, u.re⟩
+def turn (u : Pt α) : Pt α := ⟨-u.im, u.re⟩
 
 /-- The quarter turn done twice is −1: the half turn of the line, now with a half. -/
-theorem quarter_turn_twice (u : Pt) : turn (turn u) = neg u := by
-  simp [turn, neg]
+theorem quarter_turn_twice (u : Pt α) : turn (turn u) = neg u := rfl
 
 /-- Four quarter turns come back. -/
-theorem quarter_turn_four (u : Pt) : turn (turn (turn (turn u))) = u := by
-  cases u; simp [turn]
+theorem quarter_turn_four (u : Pt α) : turn (turn (turn (turn u))) = u :=
+  Cx.ext' (OrderedFieldFacts.neg_neg u.re) (OrderedFieldFacts.neg_neg u.im)
 
 /-- The quarter turn keeps length: (−y)² + x² = x² + y². -/
-theorem quarter_turn_keeps_length (u : Pt) :
+theorem quarter_turn_keeps_length (u : Pt α) :
     (turn u).re * (turn u).re + (turn u).im * (turn u).im = u.re * u.re + u.im * u.im := by
-  simp [turn]; grind
+  show -u.im * -u.im + u.re * u.re = _; constructive_ring
 
 /-- **The two sign patterns are one**: the pair (cos's n-th sign, sin's n-th sign) steps to the next by the quarter
     turn (from cw (n + 1) = −sw n and sw (n + 1) = cw n on page 9.2.5.4.5). -/
-theorem quarter_turn_steps_the_patterns (n : Nat) : turn ⟨cw n, sw n⟩ = ⟨cw (n + 1), sw (n + 1)⟩ := by
-  simp [turn, cw_succ, sw_succ]
+theorem quarter_turn_steps_the_patterns (n : Nat) :
+    turn (⟨cw n, sw n⟩ : Pt α) = ⟨cw (n + 1), sw (n + 1)⟩ := by
+  show (⟨-sw n, cw n⟩ : Pt α) = _
+  rw [cw_succ, sw_succ]
 
 /-! ## 3. i, and multiplying pairs -/
 
@@ -80,26 +90,27 @@ theorem quarter_turn_steps_the_patterns (n : Nat) : turn ⟨cw n, sw n⟩ = ⟨c
     (a, b)(c, d) = (ac − bd, ad + bc), the one rule that is the fraction product on the line and makes
     multiplying by i the quarter turn. -/
 
-theorem i_equal_turn_of_one : (Cx.I : Pt) = turn (ofRat (1 : Rat)) := by decide
+theorem i_equal_turn_of_one : (Cx.I : Pt α) = turn (ofRat (1 : α)) :=
+  Cx.ext' (show (0 : α) = -0 by constructive_ring) rfl
 
-theorem mul_i_equal_quarter_turn (u : Pt) : Cx.mul Cx.I u = turn u := by
-  simp [Cx.mul, Cx.I, turn] <;> grind
+theorem mul_i_equal_quarter_turn (u : Pt α) : Cx.mul Cx.I u = turn u := by
+  apply Cx.ext' <;> simp only [Cx.mul, Cx.I, turn] <;> constructive_ring
 
-theorem mul_on_the_line (a c : Rat) : Cx.mul (ofRat a) (ofRat c) = ofRat (a * c) := by
-  simp [Cx.mul, ofRat] <;> grind
+theorem mul_on_the_line (a c : α) : Cx.mul (ofRat a) (ofRat c) = ofRat (a * c) := by
+  apply Cx.ext' <;> simp only [Cx.mul, ofRat] <;> constructive_ring
 
 /-- **i · i = −1.** -/
-theorem i_squared_equal_neg_one : Cx.mul Cx.I Cx.I = ofRat (-1) := I_mul_I
+theorem i_squared_equal_neg_one : Cx.mul Cx.I Cx.I = ofRat (-1 : α) := I_mul_I
 
 /-- iⁿ. -/
-def ipow : Nat → Pt
-  | 0 => ofRat (1 : Rat)
+def ipow : Nat → Pt α
+  | 0 => ofRat (1 : α)
   | n + 1 => Cx.mul Cx.I (ipow n)
 
 /-- **iⁿ = (cos's n-th sign, sin's n-th sign)**: the patterns 1, 0, −1, 0 and 0, 1, 0, −1 are the two parts of
     the powers of i. -/
-theorem i_pow_equal_signs : ∀ n, ipow n = ⟨cw n, sw n⟩
-  | 0 => by decide +kernel
+theorem i_pow_equal_signs : ∀ n, (ipow n : Pt α) = ⟨cw n, sw n⟩
+  | 0 => rfl
   | n + 1 => by
     simp only [ipow]; rw [i_pow_equal_signs n, mul_i_equal_quarter_turn, quarter_turn_steps_the_patterns]
 
@@ -108,32 +119,35 @@ end Pt
 /-! ## 4. e^(it) = cos t + i sin t, in brackets -/
 
 /-- The n-th term of exp's series at i·t: (it)ⁿ/n! = iⁿ · tⁿ/n!. -/
-def expITerm (t : Rat) (n : Nat) : Pt := Pt.scale (expTerm t n) (Pt.ipow n)
+def expITerm (t : α) (n : Nat) : Pt α := Pt.scale (expTerm t n) (Pt.ipow n)
 
 /-- The sum of the first N terms of exp's series at i·t. -/
-def expISum (t : Rat) : Nat → Pt
-  | 0 => Pt.ofRat (0 : Rat)
+def expISum (t : α) : Nat → Pt α
+  | 0 => Pt.ofRat (0 : α)
   | N + 1 => Cx.add (expISum t N) (expITerm t N)
 
 /-- Term by term, exp at i·t is cos t's term plus i times sin t's term. -/
-theorem expITerm_parts (t : Rat) (n : Nat) : expITerm t n = ⟨cp t n, sp t n⟩ := by
-  simp only [expITerm, Pt.scale, cp, sp]; rw [Pt.i_pow_equal_signs]; simp <;> grind
+theorem expITerm_parts (t : α) (n : Nat) : expITerm t n = ⟨cp t n, sp t n⟩ := by
+  simp only [expITerm, cp, sp]; rw [Pt.i_pow_equal_signs]
+  apply Cx.ext' <;> simp only [Pt.scale] <;> constructive_ring
 
 /-- The sums split the same way. -/
-theorem expISum_parts (t : Rat) : ∀ N, expISum t N = ⟨rsum (cp t) N, rsum (sp t) N⟩
-  | 0 => by simp [expISum, Pt.ofRat, rsum]
+theorem expISum_parts (t : α) : ∀ N, expISum t N = ⟨rsum (cp t) N, rsum (sp t) N⟩
+  | 0 => rfl
   | N + 1 => by
-    simp only [expISum, rsum]; rw [expISum_parts t N, expITerm_parts]; simp [Cx.add]
+    simp only [expISum, rsum]; rw [expISum_parts t N, expITerm_parts]; rfl
 
 /-- **e^(it) = cos t + i sin t**: for every step m, from some point on every sum of exp's series at i·t has its
     first part inside cos t's step-m cuts and its second part inside sin t's. -/
-theorem exp_i_t_lands_in_cos_sin (t : Rat) (m : Nat) :
+theorem exp_i_t_lands_in_cos_sin (t : α) (m : Nat) :
     ∃ N0, ∀ N, N0 ≤ N → (cos t).Holds m (expISum t N).re ∧ (sin t).Holds m (expISum t N).im := by
   obtain ⟨A, hA⟩ := cos_holds t m
   obtain ⟨B, hB⟩ := sin_holds t m
   refine ⟨A + B, fun N hN => ?_⟩
   rw [expISum_parts]
   exact ⟨hA N (by constructive_linarith), hB N (by constructive_linarith)⟩
+
+end Generic
 
 /-- **e^(iπ) = −1, checked to four places**: at both ends of π's four-place bracket (3.1415 ≤ π ≤ 3.1416), cos is
     within 0.0001 of −1, and sin is above 0 at the left end and below 0 at the right, so it passes through 0 inside
@@ -153,28 +167,28 @@ theorem exp_i_pi_four_places :
       decide +kernel
     have := (cos (31415 / 10000 : Rat)).lo_le_hi_any 1 m
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_lo] at this
-    exact Rat.le_trans hs this
+    exact OrderedFieldFacts.le_trans hs this
   · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
     have hu : altSum (cosTerm (31415 / 10000 : Rat)) (2 * cosStart (31415 / 10000 : Rat) + (2 * 1 + 1)) ≤ (-9999 / 10000 : Rat) := by
       decide +kernel
     have := (cos (31415 / 10000 : Rat)).lo_le_hi_any m 1
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_hi] at this
-    exact Rat.le_trans this hu
+    exact OrderedFieldFacts.le_trans this hu
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
     have hs : (-10001 / 10000 : Rat) ≤ altSum (cosTerm (31416 / 10000 : Rat)) (2 * cosStart (31416 / 10000 : Rat) + 2 * 1) := by
       decide +kernel
     have := (cos (31416 / 10000 : Rat)).lo_le_hi_any 1 m
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_lo] at this
-    exact Rat.le_trans hs this
+    exact OrderedFieldFacts.le_trans hs this
   · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
     have hu : altSum (cosTerm (31416 / 10000 : Rat)) (2 * cosStart (31416 / 10000 : Rat) + (2 * 1 + 1)) ≤ (-9999 / 10000 : Rat) := by
       decide +kernel
     have := (cos (31416 / 10000 : Rat)).lo_le_hi_any m 1
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_hi] at this
-    exact Rat.le_trans this hu
+    exact OrderedFieldFacts.le_trans this hu
   · simp only [sin, hl, ↓reduceDIte]
     apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
@@ -184,7 +198,7 @@ theorem exp_i_pi_four_places :
     have he : (sinOfNonneg (31415 / 10000) hl).lo 1 =
         altSum (sinTerm (31415 / 10000)) (2 * expStart (31415 / 10000 : Rat) + 2 * 1) := ofAlternatingFrom_lo _ _ _ _ 1
     rw [he] at this
-    exact Rat.le_trans hs this
+    exact OrderedFieldFacts.le_trans hs this
   · simp only [sin, hr, ↓reduceDIte]
     apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
@@ -194,6 +208,6 @@ theorem exp_i_pi_four_places :
     have he : (sinOfNonneg (31416 / 10000) hr).hi 1 =
         altSum (sinTerm (31416 / 10000)) (2 * expStart (31416 / 10000 : Rat) + (2 * 1 + 1)) := ofAlternatingFrom_hi _ _ _ _ 1
     rw [he] at this
-    exact Rat.le_trans this hu
+    exact OrderedFieldFacts.le_trans this hu
 
 end Moves.Limits.QuarterTurn

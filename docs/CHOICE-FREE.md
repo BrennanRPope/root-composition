@@ -307,6 +307,43 @@ their checked versions are in the library.
   pages needed were parked on page 9.2.5.4.37 (`HalfSquare.le_max_left` and six more) for the shared facts. The rest
   of these pages still reach choice only through upstream pages on `Rat` (Gregory's sums, box areas, Γ's shells,
   exp, log and powers of numbers). Count: 109 names off the list.
+- **Dec 18, 2026: Stirling, Wallis and sinh (batch E, pages 9.2.5.4.41 to 9.2.5.4.46; 51 names off).** Every
+  `grind`, `push_cast`, `exact_mod_cast`, `by_cases` and core `Rat` lemma on these pages is gone: the proofs use
+  `constructive_linarith`, `constructive_ring`, `OrderedFieldFacts` and, where a step multiplies an equation by a
+  non-constant (k·k⁻¹ = 1 times something), `eq_of_sub_eq_mul_sub`. What needs nothing past the ordered-field
+  classes now holds in any ordered field: the geometric-majorant move, the telescoping move and its `boundsStep`,
+  Robbins' staircases 1/(12n) and 1/(12n + 1) and their facts, the Wallis ratio, the middle share and
+  cₙ·4ⁿ·(n!)² = (2n)!, the odd share and oₙ·(2n + 1)·cₙ = 1, the sine-power slope bounds, slope bounds of sums and
+  scalings, the odd coefficients of exp and sinh itself. What stays on the list reads log, angleRate, π, Γ or curve
+  areas, still stated on `Rat` upstream (pages 9.2.5.4.6, 11, 17 to 36). Three general facts wait at the top of page
+  9.2.5.4.41 to move to `OrderedFieldFacts`: `one_le_natCast`, `inv_le_inv_of_pos_le` and `natCast_ofNat` (a
+  numeral-only cast rule, so `simp only [natCast_add, natCast_mul, natCast_ofNat]` does `push_cast`'s job in any
+  ordered field).
+  Watson's powers, Beta's doubling ends and far constant; and, once batch A's pages were general, the whole q-th root
+  of a number (`rootOfNumber`, its power and its uniqueness), the bell's exp facts, the column rule and the uneven-box
+  area. Order facts of `max` and `min` that the pages needed were parked on page 9.2.5.4.37 (`HalfSquare.le_max_left`
+  and eight more) for the shared facts. The rest of these pages still reach choice only through upstream pages on
+  `Rat` (Gregory's sums and π, box areas and rising-falling heights, Γ's shells, log and powers of numbers). Count:
+  149 names off the list (109, then 40 more after batch A).
+- **Dec 18, 2026: batch E, second pass (after batches A and C landed; 45 more names off).** With Γ's first steps, the integral rules and
+  the angle rate now general, page 9.2.5.4.46 (sinh(z)/z rises) is wholly free of choice, and so are page 9.2.5.4.45's
+  quarter circle walked by fractions, the reciprocal rule, the sine-power areas Iₘ, I₁ = 1, the reduction
+  (m + 2)·I_{m+2} = (m + 1)·Iₘ and I_{2n+1} = oₙ, and page 9.2.5.4.44's Γ at the half steps and the move from ends
+  to infinity. The angle rate's own law (1 + s²)·1/(1 + s²) = 1 is taken from the inverse's law, not from
+  `GregoryAngle.inv_one_add_sq` (still on `Rat`). What stays on these pages reads π (page 9.2.5.4.7), log
+  (9.2.5.4.6) or the scaling facts of page 9.2.5.4.28.
+- **Dec 18, 2026: log, i, angle addition, cos and sin of a number (batch D, pages 9.2.5.4.6 to 13 and 52;
+  5715 → 5575 on main).** log y for every y > 0 (page 6, with its worked values log 2 and log 10 now on the fractions of
+  page 9.2.5.7), i as the quarter turn and e^(it) = cos t + i sin t (page 8), angle addition (page 9), cos and sin of a
+  number with cos² + sin² = 1 and both addition formulas for numbers (page 10), the step algebra of Gregory's angle
+  (page 11) and the angle algebra of page 12 now hold in any ordered field with whole numbers unbounded; pages 6, 9, 10 and 52
+  (the far end's sum, once batch A's curves were general) are wholly free of choice. 140 names came off. What stays on the list rests on page 0.3.2, whose Gregory sums
+  (`gt`, `greg`, `machinLo`, `machinHi`) are stated on core `Rat`: π (page 7) and everything built on it (π/2, cos π,
+  Euler's identity, Machin's angle, twice arctan as a number). Those `Rat` proofs swapped `grind` for the constructive provers where they reach; 32 `grind` steps (all on page 11, most in `walk_end`)
+  stay, mostly where `constructive_linarith` hits Lean's recursion limit on numerals past a few dozen (it reads
+  numbers in unary) or reads a hypothesis whose type is a `Strictness`/`ProductInput` wrapper without unfolding it.
+  Call sites on pages 31, 32, 33, 35, 42, 43, 46 and the move examples now say `Rat` where a bare numeral no longer
+  fixes the field.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
