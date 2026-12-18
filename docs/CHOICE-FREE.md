@@ -321,10 +321,11 @@ their checked versions are in the library.
   ordered field).
   Watson's powers, Beta's doubling ends and far constant; and, once batch A's pages were general, the whole q-th root
   of a number (`rootOfNumber`, its power and its uniqueness), the bell's exp facts, the column rule and the uneven-box
-  area. Order facts of `max` and `min` that the pages needed were parked on page 9.2.5.4.37 (`HalfSquare.le_max_left`
+  area; and, once batch D's Gregory page was general, the angle rate's slope bound, Gregory's polynomials around it
+  and the turn identity. Order facts of `max` and `min` that the pages needed were parked on page 9.2.5.4.37 (`HalfSquare.le_max_left`
   and eight more) for the shared facts. The rest of these pages still reach choice only through upstream pages on
   `Rat` (Gregory's sums and π, box areas and rising-falling heights, Γ's shells, log and powers of numbers). Count:
-  149 names off the list (109, then 40 more after batch A).
+  159 names off the list (109, then 40 more after batch A and 10 after batch D).
 - **Dec 18, 2026: batch E, second pass (after batches A and C landed; 45 more names off).** With Γ's first steps, the integral rules and
   the angle rate now general, page 9.2.5.4.46 (sinh(z)/z rises) is wholly free of choice, and so are page 9.2.5.4.45's
   quarter circle walked by fractions, the reciprocal rule, the sine-power areas Iₘ, I₁ = 1, the reduction
