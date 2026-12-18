@@ -165,10 +165,11 @@ end OrderedField
 theorem yield_property_holds_nowhere_by_descent_along_well_founded_order {α : Type} {lt : α → α → Prop} (wf : WellFounded lt)
     {P : α → Prop} (h : ∀ x, P x → ∃ y, lt y x ∧ P y) : ∀ x, ¬ P x := by
   intro x
-  refine wf.induction (C := fun x => ¬ P x) x ?_
-  intro x ih hx
-  obtain ⟨y, hy, hP⟩ := h x hx
-  exact ih y hy hP
+  induction wf.apply x with
+  | intro x _ ih =>
+    intro hx
+    obtain ⟨y, hy, hP⟩ := h x hx
+    exact ih y hy hP
 
 /-- Whole-numbers setting of *yield property holds nowhere by descent along well-founded order* (was **descent**):
     if wherever P holds it also holds at something smaller, P holds nowhere on ℕ.

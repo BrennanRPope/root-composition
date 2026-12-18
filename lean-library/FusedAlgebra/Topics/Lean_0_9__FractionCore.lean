@@ -44,6 +44,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity
 import FusedAlgebra.Foundations.Lean_9_2_5_4_38__SwapOrder
 import FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 
 namespace FractionCore
 
@@ -228,8 +229,8 @@ theorem dvd2_of_sq (x : Int) (h : 2 ∣ x * x) : 2 ∣ x := by
 /-- Descent: 3·p² = q² has no whole-number solution with q ≠ 0. -/
 theorem no_int_root3 : ∀ n : Nat, ∀ p q : Int, q.natAbs = n → q ≠ 0 → 3 * p * p ≠ q * q := by
   intro n
-  induction n using Nat.strongRecOn with
-  | ind n ih =>
+  induction n using WholeNumberFacts.strong_induction with
+  | h n ih =>
     intro p q hn hq h
     have h3q : 3 ∣ q := dvd3_of_sq q ⟨p * p, by grind⟩
     obtain ⟨r, rfl⟩ := h3q
@@ -242,8 +243,8 @@ theorem no_int_root3 : ∀ n : Nat, ∀ p q : Int, q.natAbs = n → q ≠ 0 → 
 /-- Descent: 2·p² = q² has no whole-number solution with q ≠ 0. -/
 theorem no_int_root2 : ∀ n : Nat, ∀ p q : Int, q.natAbs = n → q ≠ 0 → 2 * p * p ≠ q * q := by
   intro n
-  induction n using Nat.strongRecOn with
-  | ind n ih =>
+  induction n using WholeNumberFacts.strong_induction with
+  | h n ih =>
     intro p q hn hq h
     have h2q : 2 ∣ q := dvd2_of_sq q ⟨p * p, by grind⟩
     obtain ⟨r, rfl⟩ := h2q

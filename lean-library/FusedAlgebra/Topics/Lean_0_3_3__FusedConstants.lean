@@ -44,19 +44,15 @@ def H : Nat → Nat → Nat → Nat
   | 0, a, b => a + b
   | 1, a, b => a * b
   | 2, a, b => a ^ b
-  | _ + 3, _, 0 => 1
-  | k + 3, a, b + 1 => H (k + 2) a (H (k + 3) a b)
-termination_by r _ b => (r, b)
+  | k + 3, a, b => Nat.rec (motive := fun _ => Nat) 1 (fun _ acc => H (k + 2) a acc) b
 
-theorem H_succ (k a b : Nat) : H (k + 3) a (b + 1) = H (k + 2) a (H (k + 3) a b) := by
-  rw [H]
+theorem H_succ (k a b : Nat) : H (k + 3) a (b + 1) = H (k + 2) a (H (k + 3) a b) := rfl
 
-theorem H_zero (k a : Nat) : H (k + 3) a 0 = 1 := by
-  rw [H]
+theorem H_zero (k a : Nat) : H (k + 3) a 0 = 1 := rfl
 
-theorem H_add (a b : Nat) : H 0 a b = a + b := by rw [H]
-theorem H_mul (a b : Nat) : H 1 a b = a * b := by rw [H]
-theorem H_pow (a b : Nat) : H 2 a b = a ^ b := by rw [H]
+theorem H_add (a b : Nat) : H 0 a b = a + b := rfl
+theorem H_mul (a b : Nat) : H 1 a b = a * b := rfl
+theorem H_pow (a b : Nat) : H 2 a b = a ^ b := rfl
 
 /-! ### Fused rung 2 is the circle operation -/
 

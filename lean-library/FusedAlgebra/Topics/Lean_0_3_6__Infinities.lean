@@ -125,9 +125,9 @@ theorem cantor {α : Type} (f : α → (α → Bool)) : ∃ g : α → Bool, ∀
 def single (n : Nat) : Nat → Bool := fun k => k == n
 
 theorem single_inj {m n : Nat} (h : single m = single n) : m = n := by
-  have h2 := congrFun h m
-  simp only [single, beq_self_eq_true] at h2
-  exact beq_iff_eq.mp h2.symm
+  have h2 : (m == n) = (m == m) := (congrFun h m).symm
+  have h3 : Nat.beq m n = true := h2.trans (Nat.beq_refl m)
+  exact Nat.eq_of_beq_eq_true h3
 
 /-! ## Half rungs are squeezed between their square and the whole rung -/
 
