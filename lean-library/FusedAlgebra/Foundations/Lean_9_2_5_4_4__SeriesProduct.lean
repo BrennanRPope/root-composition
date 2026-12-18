@@ -33,7 +33,7 @@ open Moves.Limits Moves.Limits.Bracket Moves.Limits.BracketConstructiveReals Cir
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.Archimedean α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 /-! ## Finite sums: swap, match, single point -/
@@ -406,7 +406,7 @@ theorem expSum_holds_in_exp (x : α) (m : Nat) : ∃ N0, ∀ N, N0 ≤ N → (ex
 
 /-- **exp (a + b) = exp a · exp b** (the series product): at every step, exp (a + b)'s partial sum and the product of
     exp a's and exp b's partial sums lie in the cuts, and they differ only by the corner, which shrinks. In any
-    Archimedean ordered field (our fractions of page 9.2.5.7 included). -/
+    ordered field with whole numbers unbounded (our fractions of page 9.2.5.7 included). -/
 theorem exp_add_equal_mul (a b : α) : (exp (a + b) : BracketConstructiveReal α) = exp a * exp b := by
   apply BracketConstructiveReal.sound
   apply yield_equal_by_close_points_at_every_step

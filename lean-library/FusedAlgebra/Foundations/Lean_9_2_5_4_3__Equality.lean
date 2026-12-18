@@ -263,7 +263,7 @@ open CircleOp.E CircleOp.Cube
 section Uses
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.Archimedean α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 theorem expTerm_one_mul_fact : ∀ k, expTerm (1 : α) k * (fact k : α) = 1

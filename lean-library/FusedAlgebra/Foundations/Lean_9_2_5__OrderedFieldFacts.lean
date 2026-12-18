@@ -396,7 +396,7 @@ theorem one_div_le_one_div {a b : α} (hb : 0 < b) (h : b ≤ a) : 1 / a ≤ 1 /
 
 end OrderedFieldFacts
 
-/-- **Archimedean**: every element has a whole number at or above it, and the field says which one.
+/-- **Whole numbers unbounded**: every element has a whole number at or above it, and the field says which one.
     Plain words: No element of the field is bigger than every counting number, so steps of size 1 reach past anything;
     here the field also hands back such a whole number (`wholeAbove`), so a bracket can start from it.
     Formal: a function wholeAbove : α → ℕ with x ≤ wholeAbove x for every x. This is the form the brackets need
@@ -406,16 +406,18 @@ end OrderedFieldFacts
     Given per type: `Rat` through `Rat.ceil` (page 9.2.5.4), the fractions of page 9.2.5.7 through their ceiling `ceilNat`.
     Standard terms: the Archimedean property of an ordered field (Mathlib `Archimedean`, stated there as
     0 < y → ∃ n, x ≤ n • y, and its lemma `exists_nat_ge`); with the witness as a function it is close to Mathlib's
-    `FloorSemiring` (its `ceil`). Name provisional (Dec 18, 2026). -/
-class Archimedean (α : Type u) [Semiring α] [LE α] where
+    `FloorSemiring` (its `ceil`); in order theory, the whole numbers are cofinal (unbounded above) in α.
+    Named for what it says, not for a person (Brennan, Dec 18, 2026: "I want to avoid ego"; "it's just too much ego
+    in math right now"). Was: `Archimedean` (Dec 18, 2026). -/
+class WholeNumbersUnbounded (α : Type u) [Semiring α] [LE α] where
   /-- A whole number at or above x. -/
   wholeAbove : α → Nat
   /-- x is at most its whole number. -/
   le_wholeAbove : ∀ x : α, x ≤ (Nat.cast (wholeAbove x) : α)
 
-/-- Every element has a whole number at or above it (the Archimedean property as an existence). -/
-theorem Archimedean.exists_nat_ge {α : Type u} [Semiring α] [LE α] [Archimedean α] (x : α) :
+/-- Every element has a whole number at or above it (whole numbers unbounded, the Archimedean property, as an existence). -/
+theorem WholeNumbersUnbounded.exists_nat_ge {α : Type u} [Semiring α] [LE α] [WholeNumbersUnbounded α] (x : α) :
     ∃ n : Nat, x ≤ (Nat.cast n : α) :=
-  ⟨Archimedean.wholeAbove x, Archimedean.le_wholeAbove x⟩
+  ⟨WholeNumbersUnbounded.wholeAbove x, WholeNumbersUnbounded.le_wholeAbove x⟩
 
 end OrderedFieldFacts

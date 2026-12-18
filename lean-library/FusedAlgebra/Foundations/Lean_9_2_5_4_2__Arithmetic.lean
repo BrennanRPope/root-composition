@@ -214,7 +214,7 @@ end Bracket
 section Uses
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.Archimedean α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 theorem exp_lo_zero_nonneg (x : α) (hx : 0 ≤ x) : 0 ≤ (exp x).lo 0 := by

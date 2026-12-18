@@ -4589,7 +4589,7 @@ Moves.Limits.WatsonError.within_scale
 Moves.Limits.WatsonError.within_symm
 Moves.Limits.WatsonError.yield_area_to_infinity_within_dominating_area_to_infinity
 Moves.Limits.cos_changes_sign_beside_half_pi
-Moves.Limits.instArchimedeanRat
+Moves.Limits.instWholeNumbersUnboundedRat
 Moves.Limits.le_ceil_toNat
 Moves.Limits.log
 Moves.Limits.log_inv_equal_neg

@@ -31,7 +31,7 @@ open Moves.Limits Moves.Limits.Bracket Moves.ProofGolf.Alternating CircleOp.E Mo
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.Archimedean α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 /-- **Slope bound.** Plain words: between any two points of [a, b], f changes by at most L times the distance.
