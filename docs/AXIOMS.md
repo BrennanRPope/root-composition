@@ -219,8 +219,9 @@ the core results it already is.
   passes every rule taken one at a time, signals. **What it rests on:** locality (axiom 3a), axiom 2's own zero, and
   no signalling, which is used as a principle here, not through C98, which leans on axiom 6, so the step is not
   circular. For the pull that no signalling itself follows from locality read on the cell's record and counting by
-  members (axiom 1b) (`localTick_iff_noSignal`, `pull_is_meeting_local`, Dec 18, 2026); only the form of a reading
-  still assumes it directly. It is still listed as an axiom; dial k is untested.
+  members (axiom 1b) (`localTick_iff_noSignal`, `pull_is_meeting_local`, Dec 18, 2026), and the form of a reading
+  does too (`localReading_iff_readingNoSignal`), all but one small piece: an empty slot reads nothing, which steering
+  can't see. It is still listed as an axiom; dial k is untested.
 - **Axiom 7a, records are values:** a meeting's record is a value the operation acts on, in the same set as a cell's
   values (axiom 1 read on records; with 2b, each record has one zero, and moving a cell's zero moves the record's).
 - **Axiom 7b, meetings group:** meeting a with b and then with c leaves the same record as meeting a with b-and-c

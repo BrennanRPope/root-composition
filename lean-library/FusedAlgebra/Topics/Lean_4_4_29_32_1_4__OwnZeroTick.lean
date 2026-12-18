@@ -61,6 +61,14 @@
      `localPairTick_iff_steeredPairNoSignal`, `pull_is_meeting_local` (the pair: the pull is a meeting from own zero
      and locality alone). Miss kept: `steer_two_frames` already shows the members differ from frame to frame, so the
      members are not this cell's record; a tick that reads them reads the far frame and breaks 3a.
+  N. Round 11. The form of a reading from locality: one shared record of this cell and a far cell with four values,
+     read in two far frames with the same mix (`pairFrames4_same_mix`, `steer4_uv00`), gives the parallelogram rule
+     for a reading worked out from the record alone (`steeredReading_parallelogram`), and with an empty slot reading
+     nothing that is all of rule 2 (`localReading_iff_readingNoSignal`). Miss kept: a constant reading passes every
+     steering and still fails rule 2 (`constant_reading_passes_steering`, `constant_reading_signals`); a candidate for
+     the empty slot is that the far cell's unlinked values are not an input either
+     (`unlinked_far_values_read_nothing`, `readingNoSignal_of_local_padded`). `reading_on_line` and
+     `reading_is_quadratic` now take the parallelogram rule (`ParallelogramReading`) instead of rule 2 (refactor).
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -621,10 +629,15 @@ theorem reading_zero (G : Int × Int → Int) (h : ReadingNoSignal G) : G (0, 0)
   simp only [sumOver] at e
   constructive_linarith
 
+/-- **A reading that keeps the parallelogram rule.** Plain words: the reading of u + v and u − v together is the
+reading of u twice and v twice. Formally: G(u + v) + G(u − v) = 2G(u) + 2G(v) for all u, v. -/
+def ParallelogramReading (G : Int × Int → Int) : Prop :=
+  ∀ u v : Int × Int, G (u.1 + v.1, u.2 + v.2) + G (u.1 - v.1, u.2 - v.2) = G u + G u + 2 * G v
+
 /-- **The parallelogram rule.** Plain words: the pair {u + v, u − v} and the doubled pair {u, u, v, v} hold the same
 mix, so a reading that can't signal reads them alike. Formally: G(u + v) + G(u − v) = 2G(u) + 2G(v). -/
-theorem reading_parallelogram (G : Int × Int → Int) (h : ReadingNoSignal G) (u v : Int × Int) :
-    G (u.1 + v.1, u.2 + v.2) + G (u.1 - v.1, u.2 - v.2) = G u + G u + 2 * G v := by
+theorem reading_parallelogram (G : Int × Int → Int) (h : ReadingNoSignal G) : ParallelogramReading G := by
+  intro u v
   have mix : nearMix [(u.1 + v.1, u.2 + v.2), (u.1 - v.1, u.2 - v.2)] = nearMix [u, u, v, v] := by
     simp only [nearMix, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
     congr 1
@@ -637,12 +650,12 @@ theorem reading_parallelogram (G : Int × Int → Int) (h : ReadingNoSignal G) (
 /-- The point u + c·v on the line through u along v. -/
 def linePoint (u v : Int × Int) (c : Int) : Int × Int := (u.1 + c * v.1, u.2 + c * v.2)
 
-theorem reading_on_line (G : Int × Int → Int) (h : ReadingNoSignal G) (u v : Int × Int) (d : Int) :
+theorem reading_on_line (G : Int × Int → Int) (h : ParallelogramReading G) (u v : Int × Int) (d : Int) :
     G (linePoint u v d) = G u + d * (G (u.1 + v.1, u.2 + v.2) - G u) + d * (d - 1) * G v := by
   have step : ∀ c, G (linePoint u v (c + 1)) + G (linePoint u v (c - 1)) =
       G (linePoint u v c) + G (linePoint u v c) + 2 * G v := by
     intro c
-    have p := reading_parallelogram G h (linePoint u v c) v
+    have p := h (linePoint u v c) v
     have e1 : linePoint u v (c + 1) = ((linePoint u v c).1 + v.1, (linePoint u v c).2 + v.2) := by
       simp only [linePoint]; congr 1 <;> constructive_ring
     have e2 : linePoint u v (c - 1) = ((linePoint u v c).1 - v.1, (linePoint u v c).2 - v.2) := by
@@ -662,9 +675,9 @@ this cell reads, then its weighted reading is a quadratic form in the record's t
 one matrix, fixed by three readings: (1, 0), (0, 1) and (1, 1). Formally: G(x, y) = x²·G(1, 0) +
 x·y·(G(1, 1) − G(1, 0) − G(0, 1)) + y²·G(0, 1). Known as the solution of the quadratic functional equation (Jordan and
 von Neumann 1935); here on whole numbers, from mixes. -/
-theorem reading_is_quadratic (G : Int × Int → Int) (h : ReadingNoSignal G) (x y : Int) :
+theorem reading_is_quadratic (G : Int × Int → Int) (g0 : G (0, 0) = 0) (h : ParallelogramReading G)
+    (x y : Int) :
     G (x, y) = x * x * G (1, 0) + x * y * (G (1, 1) - G (1, 0) - G (0, 1)) + y * y * G (0, 1) := by
-  have g0 := reading_zero G h
   -- along the y-direction from (x, 0)
   have a := reading_on_line G h (x, 0) (0, 1) y
   have ea : linePoint (x, 0) (0, 1) y = (x, y) := by
@@ -695,7 +708,7 @@ theorem readingNoSignal_iff_expectedValue (G : Int × Int → Int) :
   constructor
   · intro h v
     obtain ⟨x, y⟩ := v
-    rw [reading_is_quadratic G h x y]
+    rw [reading_is_quadratic G (reading_zero G h) (reading_parallelogram G h) x y]
     simp only [expectedValue]
     constructive_ring
   · intro hv l l' hm
@@ -1124,5 +1137,150 @@ theorem pull_is_meeting_local (P : Int → Int → Int → Int) (hz : KeepsOwnZe
     (hl : LocalPairTick (fun v => P 0 v.1 v.2)) :
     ∃ t : Built, ∀ x l r, P x l r = P 0 0 0 + t.eval (l - x) (r - x) :=
   pull_is_meeting_steered P hz ((localPairTick_iff_steeredPairNoSignal _).1 hl)
+
+/-! ## N. Round 11: the form of a reading from locality (Dec 18, 2026)
+
+Rule 2 (section J) assumed a reading sends no signal over every pair of collections with one mix. Here it is built the
+way rounds 6, 9 and 10 built the pull's: one shared record, now of the near cell and a far cell with four values, read
+in two far frames. Frame A joins far values 1 with 3 and 2 with 4; frame B joins 1 with 2 and 3 with 4. Both are
+orthogonal with every vector of squared length 2, so for every record they leave the same near mix
+(`pairFrames4_same_mix`). With the record's columns u, v, 0, 0, frame A leaves {u, u, v, v} and frame B leaves
+{u + v, u − v, 0, 0} (`steer4_uv00`), so a reading worked out from the record alone (locality, axiom 3a), counted member
+by member (axiom 1b), gives the parallelogram rule up to the reading of the empty record. That is all of rule 2 once an
+empty slot reads nothing (`localReading_iff_readingNoSignal`). Miss kept: equal-size frames can't see a constant
+reading, which passes every steering and still fails rule 2 (`constant_reading_passes_steering`,
+`constant_reading_signals`), so "an empty slot reads nothing" has to come from somewhere else. -/
+
+/-- **A four-value joint record.** Plain words: the shared record of a near cell (two values) and a far cell (four
+values), given by its four columns. Formally: a 2×4 integer matrix with columns p₁, …, p₄. -/
+structure JointRecord24 where
+  p1 : Int × Int
+  p2 : Int × Int
+  p3 : Int × Int
+  p4 : Int × Int
+
+/-- **Steer: read the far cell along w.** Plain words: reading the far cell along a four-entry far vector w leaves the
+near cell holding the column mix Φ w. Formally: Σᵢ wᵢ·pᵢ. -/
+def JointRecord24.steer (Φ : JointRecord24) (w : Int × Int × Int × Int) : Int × Int :=
+  (w.1 * Φ.p1.1 + w.2.1 * Φ.p2.1 + w.2.2.1 * Φ.p3.1 + w.2.2.2 * Φ.p4.1,
+   w.1 * Φ.p1.2 + w.2.1 * Φ.p2.2 + w.2.2.1 * Φ.p3.2 + w.2.2.2 * Φ.p4.2)
+
+/-- Frame A joins far values 1 with 3 and 2 with 4; frame B joins 1 with 2 and 3 with 4. Both are orthogonal, every
+vector of squared length 2. -/
+def frameA4 : List (Int × Int × Int × Int) := [(1, 0, 1, 0), (1, 0, -1, 0), (0, 1, 0, 1), (0, 1, 0, -1)]
+def frameB4 : List (Int × Int × Int × Int) := [(1, 1, 0, 0), (1, -1, 0, 0), (0, 0, 1, 1), (0, 0, 1, -1)]
+
+/-- **Two far frames, one mix here.** For every four-value record, frames A and B leave this cell the same mix, the
+linear theory's own no signalling (twice Σ pᵢpᵢᵀ). -/
+theorem pairFrames4_same_mix (Φ : JointRecord24) :
+    nearMix (frameA4.map Φ.steer) = nearMix (frameB4.map Φ.steer) := by
+  obtain ⟨⟨a1, b1⟩, ⟨a2, b2⟩, ⟨a3, b3⟩, ⟨a4, b4⟩⟩ := Φ
+  simp only [nearMix, frameA4, frameB4, JointRecord24.steer, List.map_cons, List.map_nil, List.sum_cons,
+    List.sum_nil]
+  congr 1
+  · constructive_ring
+  · congr 1 <;> constructive_ring
+
+/-- The record with columns u, v, 0, 0. -/
+def record_uv00 (u v : Int × Int) : JointRecord24 := ⟨u, v, (0, 0), (0, 0)⟩
+
+/-- **What each frame leaves.** On the record u, v, 0, 0, frame A leaves {u, u, v, v} and frame B leaves
+{u + v, u − v, 0, 0}. -/
+theorem steer4_uv00 (u v : Int × Int) :
+    frameA4.map (record_uv00 u v).steer = [u, u, v, v] ∧
+    frameB4.map (record_uv00 u v).steer = [(u.1 + v.1, u.2 + v.2), (u.1 - v.1, u.2 - v.2), (0, 0), (0, 0)] := by
+  obtain ⟨a, b⟩ := u
+  obtain ⟨c, d⟩ := v
+  simp only [frameA4, frameB4, record_uv00, JointRecord24.steer, List.map_cons, List.map_nil]
+  refine ⟨?_, ?_⟩
+  · congr 1
+    · congr 1 <;> constructive_ring
+    congr 1
+    · congr 1 <;> constructive_ring
+    congr 1
+    · congr 1 <;> constructive_ring
+    congr 1
+    congr 1 <;> constructive_ring
+  · congr 1
+    · congr 1 <;> constructive_ring
+    congr 1
+    · congr 1 <;> constructive_ring
+    congr 1
+    · congr 1 <;> constructive_ring
+    congr 1
+    congr 1 <;> constructive_ring
+
+/-- **A reading that sends no signal through the four-value record.** Plain words: whichever of the two far frames
+is read, the total reading here is the same, for every record. Formally: Σ_A G = Σ_B G for every Φ. -/
+def SteeredReadingNoSignal (G : Int × Int → Int) : Prop :=
+  ∀ Φ : JointRecord24, sumOver G (frameA4.map Φ.steer) = sumOver G (frameB4.map Φ.steer)
+
+/-- **A local reading.** Plain words: the total read here is worked out from this cell's record alone; the far frame
+is not an input, since a far reading writes nothing here (locality, axiom 3a), and the total adds member by member
+over whichever frame was read (axiom 1b). Formally: one T with Σ_A G = T Φ and Σ_B G = T Φ for every Φ. -/
+def LocalReading (G : Int × Int → Int) : Prop :=
+  ∃ T : JointRecord24 → Int, ∀ Φ : JointRecord24,
+    sumOver G (frameA4.map Φ.steer) = T Φ ∧ sumOver G (frameB4.map Φ.steer) = T Φ
+
+theorem localReading_iff_steered (G : Int × Int → Int) : LocalReading G ↔ SteeredReadingNoSignal G := by
+  constructor
+  · intro ⟨T, hT⟩ Φ
+    rw [(hT Φ).1, (hT Φ).2]
+  · intro h
+    exact ⟨fun Φ => sumOver G (frameA4.map Φ.steer), fun Φ => ⟨rfl, (h Φ).symm⟩⟩
+
+/-- **Steering gives the parallelogram rule** once an empty slot reads nothing. -/
+theorem steeredReading_parallelogram (G : Int × Int → Int) (h : SteeredReadingNoSignal G) (g0 : G (0, 0) = 0) :
+    ParallelogramReading G := by
+  intro u v
+  have e := h (record_uv00 u v)
+  rw [(steer4_uv00 u v).1, (steer4_uv00 u v).2] at e
+  simp only [sumOver] at e
+  rw [g0] at e
+  constructive_linarith
+
+/-- **Rule 2 from locality.** Plain words: a reading worked out from this cell's record alone, with an empty slot
+reading nothing, is an expected value, and so sends no signal over any two collections with one mix; and the
+converse. Formally: LocalReading G ∧ G 0 = 0 ↔ ReadingNoSignal G. -/
+theorem localReading_iff_readingNoSignal (G : Int × Int → Int) :
+    (LocalReading G ∧ G (0, 0) = 0) ↔ ReadingNoSignal G := by
+  constructor
+  · intro ⟨hl, g0⟩
+    have hp := steeredReading_parallelogram G ((localReading_iff_steered G).1 hl) g0
+    apply (readingNoSignal_iff_expectedValue G).2
+    intro v
+    obtain ⟨x, y⟩ := v
+    rw [reading_is_quadratic G g0 hp x y]
+    simp only [expectedValue]
+    constructive_ring
+  · intro h
+    refine ⟨(localReading_iff_steered G).2 (fun Φ => h _ _ (pairFrames4_same_mix Φ)), reading_zero G h⟩
+
+/-- **A miss kept: a constant reading passes every steering.** Both frames leave four members, so a reading that
+gives every record 1 totals 4 either way. -/
+theorem constant_reading_passes_steering : SteeredReadingNoSignal (fun _ => 1) := by
+  intro Φ
+  simp only [frameA4, frameB4, List.map_cons, List.map_nil, sumOver]
+
+/-- **…and still signals:** the empty collection and one empty record hold the same mix, yet read 0 against 1. -/
+theorem constant_reading_signals : ¬ ReadingNoSignal (fun _ => 1) := by
+  intro h
+  have e := h [(0, 0)] [] (by decide)
+  revert e
+  decide
+
+/-- **A candidate for the empty slot.** Plain words: if the far cell's values that share nothing with this cell are
+not an input either (a far cell of two linked values reads here the same as one padded with two unlinked values), an
+empty slot reads nothing. Formally: Σ G over [u, v] = Σ G over [u, v, 0, 0] for all u, v gives G 0 = 0. -/
+theorem unlinked_far_values_read_nothing (G : Int × Int → Int)
+    (h : ∀ u v : Int × Int, sumOver G [u, v] = sumOver G [u, v, (0, 0), (0, 0)]) : G (0, 0) = 0 := by
+  have e := h (0, 0) (0, 0)
+  simp only [sumOver] at e
+  constructive_linarith
+
+/-- **Rule 2 from locality, with that reading of the empty slot.** -/
+theorem readingNoSignal_of_local_padded (G : Int × Int → Int) (hl : LocalReading G)
+    (h : ∀ u v : Int × Int, sumOver G [u, v] = sumOver G [u, v, (0, 0), (0, 0)]) : ReadingNoSignal G :=
+  (localReading_iff_readingNoSignal G).1 ⟨hl, unlinked_far_values_read_nothing G h⟩
 
 end OwnZeroTick
