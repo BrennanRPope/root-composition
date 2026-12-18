@@ -5294,6 +5294,7 @@ FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.pairReadings_ste
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.phase_pull_not_linear,yes,,,
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.pull_is_meeting,yes,,,
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.pull_is_meeting_local,yes,,yes,
+FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.pull_is_meeting_local_on,yes,,yes,
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.pull_is_meeting_on,yes,,,
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.pull_is_meeting_steered,yes,,yes,
 FusedAlgebra.Topics.Lean_4_4_29_32_1_4__OwnZeroTick,OwnZeroTick.quartic_reading_signals,,,,

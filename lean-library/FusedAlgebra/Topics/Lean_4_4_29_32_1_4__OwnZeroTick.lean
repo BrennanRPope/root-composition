@@ -71,7 +71,7 @@
      `reading_is_quadratic` now take the parallelogram rule (`ParallelogramReading`) instead of rule 2 (refactor).
   O. Round 12. Axiom 6 on every dial: the multiples of a step g under a + b + k·a·b add their counts for every k
      (`dialMultiple_meet`; dial 0 is n·g, `dialMultiple_zero`), so the derivation moves over unchanged to any values
-     counted in steps (`StepCoords`, `pull_is_meeting_on`). Values along a step are evenly spaced only when k·g² = 0
+     counted in steps (`StepCoords`, `pull_is_meeting_on`; from locality itself, `pull_is_meeting_local_on`). Values along a step are evenly spaced only when k·g² = 0
      (`dialMultiple_evenly_spaced_iff`), so round 6's reading counts steps. Miss kept: with totals in values the dial-k
      meeting signals exactly when k ≠ 0 (`dialMeet_noSignal_iff`); its pair-pick term is the cross term.
 -/
@@ -1390,6 +1390,20 @@ theorem pull_is_meeting_on {X : Type} (D : StepCoords X) (P : X → X → X → 
   have a : -D.toSteps x + D.toSteps l = D.toSteps l - D.toSteps x := by constructive_ring
   have b : -D.toSteps x + D.toSteps r = D.toSteps r - D.toSteps x := by constructive_ring
   rw [a, b]
+
+/-- **A pull is a meeting with the neighbours, on every dial (core result 2.11).** Plain words: on any values
+counted in steps, a dial's whole numbers along a step among them, a pull that keeps the frame's own zero (axiom 2b)
+and whose tick, in steps, is local (axiom 3a) and counted member by member (axiom 1b) is the rest met with a meeting of
+the two differences. Formally: for D : StepCoords X and P : X → X → X → X with
+P (c ∘ x) (c ∘ l) (c ∘ r) = P x l r and LocalPairTick (s ∘ P e ∘ s⁻¹), there is t : Built with
+P x l r = P e e e ∘ t(⊖x ∘ l, ⊖x ∘ r) for all x, l, r. -/
+theorem pull_is_meeting_local_on {X : Type} (D : StepCoords X) (P : X → X → X → X)
+    (hz : ∀ c x l r, P (D.op c x) (D.op c l) (D.op c r) = P x l r)
+    (hl : LocalPairTick (fun v => D.toSteps (P D.zero (D.ofSteps v.1) (D.ofSteps v.2)))) :
+    ∃ t : Built, ∀ x l r, P x l r =
+      D.op (P D.zero D.zero D.zero) (t.evalOn D (D.op (D.undo x) l) (D.op (D.undo x) r)) :=
+  pull_is_meeting_on D P hz
+    ((steeredPairNoSignal_iff_pairNoSignal _).1 ((localPairTick_iff_steeredPairNoSignal _).1 hl))
 
 /-- **Steps are the evenly spaced count.** On dial k the values 0, a₁, a₂ along a step are evenly spaced only when
 k·g² = 0: a step up and a step down are the same size in steps, not in values (for k ≠ 0, aₙ₊₁ − aₙ = g·(1 + k·g)ⁿ).

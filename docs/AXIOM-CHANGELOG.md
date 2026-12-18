@@ -22,7 +22,9 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
   Its number stays empty, as axiom 5's did; no other axiom is renumbered. C121's wording now names those three axioms
   in place of axiom 6.
 - **Why:** Brennan, Dec 18, 2026, 17:06 UTC, on a call: "I think so at this point", to "Should axiom 6 move from the
-  axioms to the core results?". Drafted on a branch for his yes to the wording.
+  axioms to the core results?"; then, 17:11 UTC, on the draft's wording: "make sure it's formalized". Drafted on a
+  branch as a formal statement (setting, hypotheses by axiom, an equation for every dial) with a plain gloss, for his
+  yes; the one theorem stating it, `OwnZeroTick.pull_is_meeting_local_on`, was added in core Lean, free of choice.
 - **What it fixed:** axiom 6 was the last physics axiom shown to follow from the others (rounds 8 to 12 of page
   4.4.29.32.1.4, all in core Lean and free of choice), so keeping it as an axiom assumed something already proved.
   Round 12 checked it on every dial k by one argument.

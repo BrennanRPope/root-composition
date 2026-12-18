@@ -464,24 +464,44 @@ A core result since Dec 3, 20:40 (Brennan: "That feels like something we need to
 
 ### 2.11 A pull is a meeting with the neighbours (C121 · Lean; from axioms 1b, 2b and 3a)
 
-A core result since Dec 18, 2026 (DRAFT on a branch; Brennan, on a call: "I think so at this point"); it was axiom 6
-from Dec 15 to Dec 18. **A pull on a cell that reads only the cell and its two neighbours (locality, 3a), keeps the
-frame's own zero (2b) and is counted member by member (1b) is the frame's rest plus a meeting of the two differences
-with the neighbours; favouring neither neighbour makes it a whole number times their sum.** It holds on every dial k by
-one argument once readings count the dial's own steps (`OwnZeroTick.pull_is_meeting_local`, `pull_is_meeting_on`).
-How it is proved: own zero leaves only the two differences (`ownZero_reads_differences`); locality read on the cell's
-record, counted by members, sends no signal through one shared record of the neighbours and a far cell
-(`localTick_iff_noSignal`), and that makes the pull a straight line in both differences at once, which is a meeting
-(`steeredPairNoSignal_iff_pairNoSignal`, `pull_is_meeting_steered`); the reading rules it uses follow the same way
-(`localReading_iff_readingNoSignal`), with an empty slot reading nothing read into 3a. Misses kept, each a bound: the
-cross term (l − x)(r − x) passes every rule taken one at a time and signals (`crossPull_steered_signals`); a cubic
-pull and sine sync pass every rule but no signalling (`cubic_pull_signals`); and on dial k ≠ 0 the meeting signals if
-totals add the dial's values instead of its steps, since its pair-pick term (axiom 1c) is the cross term
-(`dialMeet_noSignal_iff`). That readings count steps is read from round 6's evenly spaced reading, the only evenly
-spaced count on a dial (`dialMultiple_evenly_spaced_iff`), not yet a theorem. *Originally from* nonlinear updates
-signalling (Gisin 1990, Polchinski 1991) and steering (Schrödinger 1935; Hughston, Jozsa and Wootters 1993); ours the
-derivation from own zero and locality, in core Lean, free of choice. Corollaries that rest on it: a frame's tick as a
-turn (C121, above), complex values (2.9) and entanglement's threads (C98, under 2.10). Page:
+A core result since Dec 18, 2026 (DRAFT on a branch; Brennan, on a call: "I think so at this point", then "make sure
+it's formalized"); it was axiom 6 from Dec 15 to Dec 18.
+
+**Setting.** *Values counted in steps:* a set X with an operation ∘ and a bijection s : X → ℤ such that
+s(a ∘ b) = s(a) + s(b) for all a, b ∈ X (`StepCoords`). Its zero is e = s⁻¹(0) and the undo of a is
+⊖a = s⁻¹(−s(a)). On every dial k, the multiples of a step g, a₀ = 0 and aₙ₊₁ = aₙ ∘ₖ g, are such a set, since
+aₙ ∘ₖ aₘ = aₙ₊ₘ for all k, g, n, m (`dialMultiple_meet`); on dial 0 they are ng (`dialMultiple_zero`). A *pull* is a
+map P : X × X × X → X, the next value of a cell x with neighbours l and r. A *built value* t(d₁, d₂) is any
+expression in d₁, d₂ made with ∘, ⊖ and e alone (`Built`).
+
+**Statement.** For every set X of values counted in steps and every pull P on it, if
+
+- (axiom 2b, own zero) P(c ∘ x, c ∘ l, c ∘ r) = P(x, l, r) for all c, x, l, r ∈ X, and
+- (axioms 3a and 1b, a local tick counted by members) Q(d₁, d₂) = s(P(e, s⁻¹(d₁), s⁻¹(d₂))), summed member by member
+  over the readings that a far frame leaves on one shared record of the two neighbours and a far cell, has the same
+  total in the flat and the joined far frame, for all rests c₁, c₂ ∈ ℤ and steps a, b ∈ ℤ (`LocalPairTick Q`),
+
+then there is a built value t such that, for all x, l, r ∈ X,
+
+  **P(x, l, r) = P(e, e, e) ∘ t(⊖x ∘ l, ⊖x ∘ r).**
+
+Lean: `OwnZeroTick.pull_is_meeting_local_on`, for every X at once, so for every dial k; on dial 0, where ∘ is +,
+`pull_is_meeting_local`. *Corollary:* if also P(x, l, r) = P(x, r, l), then on dial 0
+P(x, l, r) = P(0, 0, 0) + n·((l − x) + (r − x)) with n = P(0, 1, 0) − P(0, 0, 0) (`mirror_equal_strength`).
+
+*In plain words:* a pull that reads only the cell and its neighbours, keeps the cell's own zero and adds up member by
+member is the cell's rest met with a meeting of its two differences, on every dial, counted in the dial's steps.
+
+**Bounds kept.** On dial k, with totals in the dial's values instead of its steps (X = ℤ with ∘ = ∘ₖ and s the
+identity, which is values counted in steps only for k = 0), the meeting d₁ ∘ₖ d₂ = d₁ + d₂ + k·d₁·d₂ sends a signal
+exactly when k ≠ 0 (`dialMeet_noSignal_iff`): its pair-pick term (axiom 1c) is the cross term (l − x)(r − x), which
+passes every rule taken one at a time and signals (`crossPull_steered_signals`). A cubic pull and sine sync pass
+every rule but no signalling (`cubic_pull_signals`). That readings count steps is read from round 6's evenly spaced
+reading, and on dial k the values along a step are evenly spaced only when k·g² = 0
+(`dialMultiple_evenly_spaced_iff`); that this reading must be used is not yet a theorem. *Originally from* nonlinear
+updates signalling (Gisin 1990, Polchinski 1991) and steering (Schrödinger 1935; Hughston, Jozsa and Wootters 1993);
+ours the derivation from own zero and locality, in core Lean, free of choice. Corollaries that rest on it: a frame's
+tick as a turn (C121, section 1), complex values (2.9) and entanglement's threads (C98, under 2.10). Page:
 [4.4.29.32.1.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md).
 
 The full list, with every theorem, is [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](../lean-library/THEOREMS.md).

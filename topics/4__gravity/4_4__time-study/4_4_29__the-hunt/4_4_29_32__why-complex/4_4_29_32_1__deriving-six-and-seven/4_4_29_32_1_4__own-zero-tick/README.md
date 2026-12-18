@@ -497,7 +497,9 @@ even. Right: the signal a dial-k meeting shows between two collections with the 
 45. **One argument for every dial.** Call any values whose meeting adds their counts "values counted in steps"
     (`StepCoords`). The whole derivation moves over to them (`pull_is_meeting_on`): own zero through their operation,
     differences through their undo, no signalling with totals in steps, and the pull is the rest met with a value
-    built by meetings of the two differences, on the dial's own operation. Plain whole numbers are one case
+    built by meetings of the two differences, on the dial's own operation. With the hypothesis stated as locality itself (axiom 3a, counted
+    by members) instead of no signalling, it is one theorem, `pull_is_meeting_local_on`, the formal statement of core
+    result 2.11 in the draft move of axiom 6. Plain whole numbers are one case
     (`intSteps`); the dial-k multiples of a step are another.
 46. **Why steps and not values.** On dial k the values along a step are not evenly spaced: 0, a₁, a₂ are evenly
     spaced only when k·g² = 0 (`dialMultiple_evenly_spaced_iff`; on dial 2 with step 1 they are 0, 1, 4, 13). Round
