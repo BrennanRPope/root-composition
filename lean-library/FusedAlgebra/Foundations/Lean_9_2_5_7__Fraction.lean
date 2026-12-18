@@ -18,7 +18,7 @@
   `constructive_ring` works on it), the order laws the number pages lean on most, and a whole number at or above each
   fraction (`ceilNat`, the top divided by the bottom and rounded up), which makes the fractions Archimedean. The worked
   values of the limit pages (e, exp, log, cos, sin, the areas under x and x²) are stated on these fractions; brackets
-  of fractions move onto it in later pieces, so the computable reals (page 9.2.5.4.53) stop depending on core `Rat`.
+  of fractions move onto it in later pieces, so the constructive reals (page 9.2.5.4.53) stop depending on core `Rat`.
 
   Known math: the field of fractions of the integers built as pairs modulo cross-multiplication (the standard
   construction of ℚ; Bishop works with fractions the same way). New here: only that the whole layer is checked free of

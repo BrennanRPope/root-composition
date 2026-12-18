@@ -5,8 +5,8 @@ that holds every new declaration to it on every build, and the plan for taking c
 the check is on (a ratchet: the count can only go down); the older declarations are a to-do list. Parent: the
 library's checks in [lean-library/Check.lean](../lean-library/Check.lean), beside [REAL-FREE.md](REAL-FREE.md); the
 to-do list is [lean-library/tools/choice_known.txt](../lean-library/tools/choice_known.txt). First case: the numbers
-of page [9.2.5.4.53](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_53__computable-reals/README.md),
-computable reals now, constructive reals once they are free of choice.
+of page [9.2.5.4.53](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_53__constructive-reals/README.md),
+constructive reals (called computable reals until Dec 18, 2026, when Brennan said "Rename" once they could be built on fractions free of choice).
 
 ## His words (Brennan, Dec 17, 2026)
 
@@ -20,7 +20,7 @@ A proof by choice says "one of these exists, take it" or "it can't fail, so it h
 or how. A constructive proof always shows its work: every step can be run. Lean's `Classical.choice` is the one axiom
 that lets a proof skip the showing; excluded middle (`Classical.em`), proof by contradiction on an open question
 (`by_contra`) and Lean's automatic provers `grind` and `omega` all lean on it. `propext` (equal statements are equal)
-and `Quot.sound` (gluing classes, as the computable reals do) are allowed: both are standard in constructive Lean
+and `Quot.sound` (gluing classes, as the constructive reals do) are allowed: both are standard in constructive Lean
 work and neither picks anything.
 
 ## What is checked
@@ -74,13 +74,13 @@ their checked versions are in the library.
    noncomputable definitions.
 3. **Choice-free fractions:** a fraction layer of whole-number pairs compared by cross-multiplying (no lowest terms
    needed for correctness; reducing can be a speed step proved separately), proved from core's `Int` lemmas.
-   Brackets move onto it, so the computable reals stop depending on core `Rat`.
+   Brackets move onto it, so the constructive reals stop depending on core `Rat`.
 4. **Choice-free provers:** our own ring normaliser and linear-inequality prover whose soundness is proved once
    without choice (proof by reflection), to stand in for `grind` and `omega`; until they exist, proofs are written
    out by hand from `Int` lemmas. This is the largest piece, and it is shared by everything after it.
-5. **The numbers:** brackets, equality and arithmetic (pages 9.2.5.4.1 to 9.2.5.4.3), the computable reals
-   (9.2.5.4.53), then exp, sin and log and the pages that build on them; when 9.2.5.4.53's cone is free of choice,
-   it is renamed to constructive reals.
+5. **The numbers:** brackets, equality and arithmetic (pages 9.2.5.4.1 to 9.2.5.4.3), the constructive reals
+   (9.2.5.4.53), then exp, sin and log and the pages that build on them. 9.2.5.4.53's own cone came free of choice
+   on Dec 18, 2026, and the numbers were renamed from computable to constructive reals that day.
 6. **Everything else,** branch by branch, fundamental first, each page's count falling to zero.
 
 ## Progress
@@ -273,6 +273,13 @@ their checked versions are in the library.
   With this, the complex numbers whose parts are computable reals built on our fractions (page 9.2.5.4.53) are free of
   choice: their ring laws and i·i = −1 check with `propext` and `Quot.sound` only. The page's `Rat` section is left for
   branch 7's turn.
+- **Dec 18, 2026: computable reals renamed constructive reals; old topology copies deleted.** Brennan's word: "Rename
+  and do both". `BracketComputableReal` is now `BracketConstructiveReal` (namespace `BracketConstructiveReals`, tactic
+  `bracket_constructive_real_ring`, page folder `9_2_5_4_53__constructive-reals`); every use in the library moved with it,
+  and the doc comment keeps the old names. The three stale copies under `topics/7__pure-math/7_3_1__topology/lean/`
+  are deleted; the library's copies in `lean-library/FusedAlgebra/Topics/Topology/` are the ones built and checked, and
+  the topology page links to them. Little Fermat (`little_fermat`, page 9.2.5.3.1) now follows from the necklace
+  count (`fermat_by_necklaces`, page 9.2.5.3.6), one proof per fact; its climb proof is in git history.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

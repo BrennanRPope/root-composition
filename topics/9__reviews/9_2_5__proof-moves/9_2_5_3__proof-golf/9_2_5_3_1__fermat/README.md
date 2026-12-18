@@ -20,6 +20,12 @@ same day, shortens the cube fact underneath too: turning the p axes puts the mid
 (1 + x)ᵖ ≡ 1 + xᵖ drops from 23 lines to 10. All told, 19 lines against 34. It reads as one picture: on the helix with p steps a turn,
 the p-th power is a climb with no turning, so aᵖ sits straight above a.
 
+**Dec 18, 2026: one proof per fact.** The library had two proofs of the same theorem, this climb and the necklace
+count of hole [9.2.5.3.6](../9_2_5_3_6__necklaces/README.md). Brennan chose the necklaces ("do both"): `little_fermat`
+now follows from `fermat_by_necklaces` in four lines, reading its whole-number divisibility as a congruence. The climb
+below stays as the story of the move yield equal composition power and power mod prime, which stays in the library;
+the climb's Lean proof is in git history.
+
 ![Fermat's little theorem on the helix](figures/fermat_helix.png)
 
 *Left, the climb: compose x with itself five times on dial 1. Its stretch is (1 + x)⁵, which the 5-cube cuts into

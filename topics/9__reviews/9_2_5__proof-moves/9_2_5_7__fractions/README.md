@@ -49,7 +49,7 @@ identities after cross-multiplying are done by the choice-free ring prover `cons
 
 ## Next
 
-The brackets and the computable reals moved onto these fractions, page by page, with `constructive_linarith` and
+The brackets and the constructive reals moved onto these fractions, page by page, with `constructive_linarith` and
 `constructive_ring` taking the steps `grind` does now; the few facts about core `Rat` itself (`Rat.num`, `mkRat`) get
 fraction versions as the pages need them (`Rat.ceil`'s is `ceilNat`).
 

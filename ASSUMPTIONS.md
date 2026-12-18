@@ -115,7 +115,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_50__BetaTimesGamma` | 31 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_51__WatsonError` | 60 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail` | 5 | 0 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketComputableReals` | 20 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketConstructiveReals` | 20 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_5__Sin` | 34 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_6__Log` | 26 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi` | 7 | 0 |

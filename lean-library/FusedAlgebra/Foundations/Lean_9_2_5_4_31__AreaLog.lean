@@ -516,7 +516,7 @@ theorem yield_log_of_product_equal_sum_of_logs {x y : Rat} (hx : 0 < x) (hy : 0 
   have E1 := log_rise_scale hq hqy hx
   have E2 := log_rise_scale hq hq1 hx
   simp only [Rat.mul_one] at E2
-  have F0 : log 1 (by decide) ≈ ofRat (0 : Rat) := BracketComputableReals.BracketComputableReal.exact log_one_equal_zero
+  have F0 : log 1 (by decide) ≈ ofRat (0 : Rat) := BracketConstructiveReals.BracketConstructiveReal.exact log_one_equal_zero
   apply yield_equal_by_close_points_at_every_step
   intro n ε hε
   have hδ : (0 : Rat) < ε / 12 := by grind

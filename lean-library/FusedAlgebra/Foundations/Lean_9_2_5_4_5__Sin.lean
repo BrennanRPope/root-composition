@@ -27,7 +27,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Limits
 
-open Bracket BracketComputableReals Moves.ProofGolf.Alternating CircleOp.E Moves.Limits.SeriesProduct
+open Bracket BracketConstructiveReals Moves.ProofGolf.Alternating CircleOp.E Moves.Limits.SeriesProduct
 
 section Generic
 open Lean.Grind
@@ -383,8 +383,8 @@ open Trig in
     2 · (2|t|)ᴹ/M! of 1, by **yield equal by close points at every step**. In any Archimedean ordered field (our
     fractions of page 9.2.5.7 included). -/
 theorem cos_sq_add_sin_sq_equal_one (t : α) :
-    (cos t : BracketComputableReal α) * cos t + (sin t : BracketComputableReal α) * sin t = 1 := by
-  apply BracketComputableReal.sound
+    (cos t : BracketConstructiveReal α) * cos t + (sin t : BracketConstructiveReal α) * sin t = 1 := by
+  apply BracketConstructiveReal.sound
   apply yield_equal_by_close_points_at_every_step
   intro n ε hε
   have hc : 0 ≤ size t + size t := OrderedFieldFacts.add_nonneg (size_nonneg t) (size_nonneg t)

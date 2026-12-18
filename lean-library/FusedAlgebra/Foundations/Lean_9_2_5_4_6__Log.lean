@@ -4,7 +4,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
 
 namespace Moves.Limits
 
-open Bracket BracketComputableReals Moves.Limits.SeriesProduct
+open Bracket BracketConstructiveReals Moves.Limits.SeriesProduct
 
 namespace LogAll
 
@@ -260,8 +260,8 @@ theorem one_sub_inv_le_log (y : Rat) (hy : 0 < y) : ofRat (1 - y⁻¹) ≤ log y
 
 open LogAll in
 /-- **log 1 = 0**: z = 0, so every cut is 0. -/
-theorem log_one_equal_zero : (log 1 (by decide) : BracketComputableReal Rat) = 0 := by
-  apply BracketComputableReal.sound
+theorem log_one_equal_zero : (log 1 (by decide) : BracketConstructiveReal Rat) = 0 := by
+  apply BracketConstructiveReal.sound
   rw [equal_ofRat_iff]
   intro n
   have hz : zOf 1 = 0 := by decide +kernel
@@ -275,8 +275,8 @@ theorem log_one_equal_zero : (log 1 (by decide) : BracketComputableReal Rat) = 0
 open LogAll in
 /-- **log (1/y) = −log y**: the two brackets have the same cuts. -/
 theorem log_inv_equal_neg (y : Rat) (hy : 0 < y) :
-    (log y⁻¹ (yield_inverse_keeps_sign_above_zero .strict hy) : BracketComputableReal Rat) = -(log y hy : BracketComputableReal Rat) := by
-  apply BracketComputableReal.sound
+    (log y⁻¹ (yield_inverse_keeps_sign_above_zero .strict hy) : BracketConstructiveReal Rat) = -(log y hy : BracketConstructiveReal Rat) := by
+  apply BracketConstructiveReal.sound
   apply yield_equal_by_shared_point_at_every_step
   intro n
   refine ⟨(log y⁻¹ (yield_inverse_keeps_sign_above_zero .strict hy)).lo n, holds_lo _ n, ?_⟩

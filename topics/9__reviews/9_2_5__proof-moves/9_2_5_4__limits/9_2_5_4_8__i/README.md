@@ -37,7 +37,7 @@ the series, and ties it to e^(iπ).
 
 A point of the plane `Pt` is the library's one complex record `Cx` of page [7.2.2](../../../../7__pure-math/7_2_2__complex-analysis/README.md)
 with fraction parts (since Dec 17, 2026; before that the page had its own pair type), so its sums and products are
-`Cx.add` and `Cx.mul`. Complex numbers whose parts are numbers are page [9.2.5.4.53](../9_2_5_4_53__computable-reals/README.md).
+`Cx.add` and `Cx.mul`. Complex numbers whose parts are numbers are page [9.2.5.4.53](../9_2_5_4_53__constructive-reals/README.md).
 
 | Piece | Lean | What it is |
 |---|---|---|

@@ -54,7 +54,7 @@ Build and checks (from the repo root):
 
 Branch and merge:
 - Work on your own branch, claude/choice-numbers-<your letter>. Merge to main only when the full build, Check and precheck pass and the choice list only shrank.
-- Before pushing, git fetch and merge main. Generated files (theorems.tsv, assumptions.csv, docs lists, choice_known.txt) will conflict with the other batches: take either side, rebuild, rerun choice_known.py and the generators, and precheck again. Other batches are working on other pages at the same time, so expect main to move.
+- Before pushing, git fetch and merge main. Generated files (theorems.tsv, assumptions.csv, docs lists, choice_known.txt) will conflict with the other batches: take either side, rebuild, rerun choice_known.py and the generators, and precheck again. Other batches are working on other pages at the same time, so expect main to move. Since Dec 18, 2026 the numbers of page 9.2.5.4.53 are `BracketConstructiveReal` (namespace `BracketConstructiveReals`, tactic `bracket_constructive_real_ring`), renamed from `BracketComputableReal`: when main's rename meets your edits, keep your change and the new name.
 - After pushing, check CI on main (Actions: CI, Reality Check, Release) and fix at once if it goes red.
 
 Report back (short, plain words, first line the result): how many names came off the list, which pages are fully choice-free, what still reaches choice and why (usually an upstream page still on Rat), facts you parked under "To move to OrderedFieldFacts", refactors you took, anything that needs Brennan's yes (deletes, names), and the commit on main.

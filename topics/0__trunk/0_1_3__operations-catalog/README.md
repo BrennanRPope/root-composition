@@ -84,7 +84,7 @@ The wall −1/k is the one point with no quasi-inverse, and it is the **absorbin
 
 ![Figure 4](figures/fig04-circle-power.png)
 
-a^(∘ₖ n) = ((1 + ka)ⁿ − 1)/k is n copies of a combined; the formula works for real n (check 5: a half power combined with itself gives a). Known: circle power; compound interest. Lean: `Base.mpow`, used most in `numerical-analysis/` (`Numerical.bernoulli`), `topology/lean/HopfInvariantOne.lean`, `biology/05-development/`.
+a^(∘ₖ n) = ((1 + ka)ⁿ − 1)/k is n copies of a combined; the formula works for real n (check 5: a half power combined with itself gives a). Known: circle power; compound interest. Lean: `Base.mpow`, used most in `numerical-analysis/` (`Numerical.bernoulli`), `Topics/Topology/Lean_7_3_1__HopfInvariantOne.lean`, `biology/05-development/`.
 
 ![Figure 5](figures/fig05-cube-combine.png)
 
