@@ -81,126 +81,120 @@ open Moves.Limits.GammaOfNumber
 
 set_option linter.unusedSectionVars false
 
-/-! ## Bracket tools: orders by what is left over -/
-
 section Generic
 open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe
+variable {𝕜 : Type} [Field 𝕜] [LE 𝕜] [LT 𝕜] [Std.IsLinearOrder 𝕜] [Std.LawfulOrderLT 𝕜] [OrderedRing 𝕜]
+  [DecidableLE 𝕜] [OrderedFieldFacts.WholeNumbersUnbounded 𝕜]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
 
-theorem add_nonneg {x y : Bracket α} (hx : ofRat (0 : α) ≤ x) (hy : ofRat (0 : α) ≤ y) : ofRat (0 : α) ≤ add x y :=
-  fun n => by show (0 : α) ≤ x.hi n + y.hi n; exact OrderedFieldFacts.add_nonneg (hx n) (hy n)
+/-! ## Bracket tools: orders by what is left over -/
+
+
+theorem add_nonneg {x y : Bracket 𝕜} (hx : ofRat (0 : 𝕜) ≤ x) (hy : ofRat (0 : 𝕜) ≤ y) : ofRat (0 : 𝕜) ≤ add x y :=
+  fun n => by show (0 : 𝕜) ≤ x.hi n + y.hi n; exact OrderedFieldFacts.add_nonneg (hx n) (hy n)
 
 /-- X ≤ Y when X holds a fraction q m at every step m with q m ≤ Y. -/
-theorem le_of_holds_below {X Y : Bracket α} (q : Nat → α) (hq : ∀ m, X.Holds m (q m)) (hY : ∀ m, ofRat (q m) ≤ Y) :
+theorem le_of_holds_below {X Y : Bracket 𝕜} (q : Nat → 𝕜) (hq : ∀ m, X.Holds m (q m)) (hY : ∀ m, ofRat (q m) ≤ Y) :
     X ≤ Y := fun n => OrderedFieldFacts.le_trans (hq n).1 (hY n n)
 
 /-- X ≤ Y when Y holds a fraction q m at every step m with X ≤ q m. -/
-theorem le_of_holds_above {X Y : Bracket α} (q : Nat → α) (hq : ∀ m, Y.Holds m (q m)) (hX : ∀ m, X ≤ ofRat (q m)) :
+theorem le_of_holds_above {X Y : Bracket 𝕜} (q : Nat → 𝕜) (hq : ∀ m, Y.Holds m (q m)) (hX : ∀ m, X ≤ ofRat (q m)) :
     X ≤ Y := fun n => OrderedFieldFacts.le_trans (hX n n) (hq n).2
 
-theorem zero_le_ofRat {q : α} (h : 0 ≤ q) : ofRat (0 : α) ≤ ofRat q := fun _ => h
+theorem zero_le_ofRat {q : 𝕜} (h : 0 ≤ q) : ofRat (0 : 𝕜) ≤ ofRat q := fun _ => h
 
-theorem holds_max_lo (X : Bracket α) (hX : ofRat (0 : α) ≤ X) (m : Nat) : X.Holds m (max (X.lo m) 0) :=
+theorem holds_max_lo (X : Bracket 𝕜) (hX : ofRat (0 : 𝕜) ≤ X) (m : Nat) : X.Holds m (max (X.lo m) 0) :=
   ⟨OrderedFieldFacts.le_max_left _ _, OrderedFieldFacts.max_le (X.lo_le_hi m) (hX m)⟩
 
-theorem sub_le_sub_left {A B C : Bracket α} (h : B ≤ C) : sub A C ≤ sub A B := by
+theorem sub_le_sub_left {A B C : Bracket 𝕜} (h : B ≤ C) : sub A C ≤ sub A B := by
   intro n; have := h n; have := A.lo_le_hi n
   show A.lo n + -C.hi n ≤ A.hi n + -B.lo n; constructive_linarith
 
-theorem neg_anti {x y : Bracket α} (h : x ≤ y) : neg y ≤ neg x := fun n => by
+theorem neg_anti {x y : Bracket 𝕜} (h : x ≤ y) : neg y ≤ neg x := fun n => by
   have := h n; show -y.hi n ≤ -x.lo n; constructive_linarith
 
-end Generic
 
 /-- B is at least A when B is A plus something at least 0. -/
-theorem le_of_equal_add {A B N : Bracket Rat} (hN : ofRat (0 : Rat) ≤ N) (h : B ≈ add A N) : A ≤ B :=
+theorem le_of_equal_add {A B N : Bracket 𝕜} (hN : ofRat (0 : 𝕜) ≤ N) (h : B ≈ add A N) : A ≤ B :=
   le_of_equal_le (equal_refl _) (equal_symm h) (le_add_of_zero_le hN)
 
 /-! ## e above its tangent line, for numbers -/
 
 /-- **e above its tangent line** for a number Z ≥ 0: 1 + Z ≤ e^Z. -/
-theorem one_add_le_expOfNumber {Z : Bracket Rat} (hZ : ofRat (0 : Rat) ≤ Z) : add (ofRat (1 : Rat)) Z ≤ expOfNumber Z :=
+theorem one_add_le_expOfNumber {Z : Bracket 𝕜} (hZ : ofRat (0 : 𝕜) ≤ Z) : add (ofRat (1 : 𝕜)) Z ≤ expOfNumber Z :=
   le_of_holds_below (fun m => 1 + max (Z.lo m) 0)
     (fun m => add_holds (ofRat_holds 1 m) (holds_max_lo Z hZ m))
     (fun m => ofRat_one_add_le_expOfNumber (OrderedFieldFacts.le_max_right _ _) (RisingFalling.ofRat_max_lo_le Z hZ m))
 
-theorem expOfNumber_neg_mul (Z : Bracket Rat) : mul (expOfNumber (neg Z)) (expOfNumber Z) ≈ ofRat (1 : Rat) :=
+theorem expOfNumber_neg_mul (Z : Bracket 𝕜) : mul (expOfNumber (neg Z)) (expOfNumber Z) ≈ ofRat (1 : 𝕜) :=
   equal_trans (equal_symm (expOfNumber_add_equal_mul _ _))
     (equal_trans (expOfNumber_congr (by bracket_ring)) expOfNumber_zero_equal_one)
 
 /-- **e above its tangent line on the left** for a number Z ≥ 0: 1 − Z ≤ e^(−Z). -/
-theorem one_sub_le_expOfNumber_neg {Z : Bracket Rat} (hZ : ofRat (0 : Rat) ≤ Z) : sub (ofRat (1 : Rat)) Z ≤ expOfNumber (neg Z) := by
+theorem one_sub_le_expOfNumber_neg {Z : Bracket 𝕜} (hZ : ofRat (0 : 𝕜) ≤ Z) : sub (ofRat (1 : 𝕜)) Z ≤ expOfNumber (neg Z) := by
   refine le_of_holds_below (fun m => 1 - Z.hi m) (fun m => sub_holds (ofRat_holds 1 m) (holds_hi' Z m)) ?_
   intro m
   have hz0 : 0 ≤ Z.hi m := hZ m
-  have hE0 : ofRat (0 : Rat) ≤ expOfNumber (neg Z) := expOfNumber_nonneg _
-  by_cases hz : Z.hi m < 1
-  · have hpos : 0 < 1 - Z.hi m := by constructive_linarith
+  have hE0 : ofRat (0 : 𝕜) ≤ expOfNumber (neg Z) := expOfNumber_nonneg _
+  by_cases h1 : 1 ≤ Z.hi m
+  · exact le_trans (show ofRat (1 - Z.hi m) ≤ ofRat (0:𝕜) from fun _ => show 1 - Z.hi m ≤ (0:𝕜) by constructive_linarith) hE0
+  · have hz : Z.hi m < 1 := OrderedFieldFacts.lt_of_not_le h1
+    have hpos : 0 < 1 - Z.hi m := by constructive_linarith
     have e : (1 - Z.hi m)⁻¹ * (1 - Z.hi m) = 1 :=
       yield_equal_one_from_product_with_inverse .first _ (OrderedFieldFacts.ne_of_gt hpos)
     have hc := expOfNumber_le_ofRat (u := Z.hi m) (c := (1 - Z.hi m)⁻¹) hZ (RisingFalling.le_ofRat_hi Z m) hz0 hz
       (OrderedFieldFacts.le_of_eq e.symm)
     -- 1 = e^(−Z)·e^Z ≤ e^(−Z)·c, so 1 − z = (1 − z)·1 ≤ e^(−Z)·c·(1 − z) = e^(−Z)
-    have h1 : ofRat (1 : Rat) ≤ mul (expOfNumber (neg Z)) (ofRat (1 - Z.hi m)⁻¹) :=
+    have h1 : ofRat (1 : 𝕜) ≤ mul (expOfNumber (neg Z)) (ofRat (1 - Z.hi m)⁻¹) :=
       le_of_equal_le (expOfNumber_neg_mul Z) (equal_refl _)
         (bracket_mul_le_mul_of_nonneg hE0 (expOfNumber_nonneg Z) (le_refl _) hc)
-    have h2 := bracket_mul_le_mul_of_nonneg (zero_le_ofRat (by decide : (0:Rat) ≤ 1))
+    have h2 := bracket_mul_le_mul_of_nonneg (zero_le_ofRat (OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one : (0:𝕜) ≤ 1))
       (zero_le_ofRat (OrderedFieldFacts.le_of_lt hpos)) h1 (le_refl (ofRat (1 - Z.hi m)))
     refine le_of_equal_le ?_ ?_ h2
     · exact equal_trans (mul_ofRat_equal _ _) (by rw [OrderedFieldFacts.one_mul]; exact equal_refl _)
     · exact equal_of_points fun n => ⟨_, _, mul_holds (mul_holds (holds_lo _ n) (ofRat_holds _ n)) (ofRat_holds _ n),
         holds_lo _ n, by rw [OrderedFieldFacts.mul_assoc, e, OrderedFieldFacts.mul_one]⟩
-  · have h1 : 1 ≤ Z.hi m := OrderedFieldFacts.le_of_not_lt hz
-    exact le_trans (fun _ => show 1 - Z.hi m ≤ (0:Rat) by constructive_linarith) hE0
 
 
 /-! ## Identities, stated once on plain numbers -/
 
-section Generic
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe
 
-theorem id_split_mul (S a b : Bracket α) : mul S b ≈ add (mul S a) (mul S (sub b a)) := by bracket_ring
+theorem id_split_mul (S a b : Bracket 𝕜) : mul S b ≈ add (mul S a) (mul S (sub b a)) := by bracket_ring
 
-theorem id_split_mul_neg (S a b : Bracket α) : mul S a ≈ add (mul S b) (neg (mul S (sub b a))) := by bracket_ring
+theorem id_split_mul_neg (S a b : Bracket 𝕜) : mul S a ≈ add (mul S b) (neg (mul S (sub b a))) := by bracket_ring
 
-theorem id_one_add (U S M : Bracket α) : mul U (add (ofRat (1 : α)) (mul S M)) ≈ add U (mul (mul S U) M) := by bracket_ring
+theorem id_one_add (U S M : Bracket 𝕜) : mul U (add (ofRat (1 : 𝕜)) (mul S M)) ≈ add U (mul (mul S U) M) := by bracket_ring
 
-theorem id_one_sub (U S M : Bracket α) : add (mul U (sub (ofRat (1 : α)) (mul S M))) (mul (mul S U) M) ≈ U := by bracket_ring
+theorem id_one_sub (U S M : Bracket 𝕜) : add (mul U (sub (ofRat (1 : 𝕜)) (mul S M))) (mul (mul S U) M) ≈ U := by bracket_ring
 
-theorem id_one_add_w (V : Bracket α) (w : α) : mul V (ofRat (1 + w)) ≈ add V (mul V (ofRat w)) := by bracket_ring
+theorem id_one_add_w (V : Bracket 𝕜) (w : 𝕜) : mul V (ofRat (1 + w)) ≈ add V (mul V (ofRat w)) := by bracket_ring
 
-theorem id_one_sub_w (V : Bracket α) (w : α) : add (mul V (sub (ofRat (1 : α)) (ofRat w))) (mul V (ofRat w)) ≈ V := by
+theorem id_one_sub_w (V : Bracket 𝕜) (w : 𝕜) : add (mul V (sub (ofRat (1 : 𝕜)) (ofRat w))) (mul V (ofRat w)) ≈ V := by
   bracket_ring
 
-theorem le_add_of_equal_add {P Q R X : Bracket α} (e : R ≈ add P Q) (h : P ≤ X) : R ≤ add X Q :=
+theorem le_add_of_equal_add {P Q R X : Bracket 𝕜} (e : R ≈ add P Q) (h : P ≤ X) : R ≤ add X Q :=
   le_of_equal_le (equal_symm e) (equal_refl _) (add_le_add h (le_refl Q))
 
-end Generic
 
 /-! ## One piece [x, y]: how far t^s rises and e^(−t) falls -/
 
 /-- t^s rises across [x, y] by at least s·x^s·(y − x)/y. -/
-theorem pow_rise_ge (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {x y : Rat} (hx : 0 < x) (hy : 0 < y) (hxy : x ≤ y) :
+theorem pow_rise_ge (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {x y : 𝕜} (hx : 0 < x) (hy : 0 < y) (hxy : x ≤ y) :
     add (powOfNumber x hx S) (mul (mul S (powOfNumber x hx S)) (mul (ofRat (y - x)) (ofRat y⁻¹))) ≤
       powOfNumber y hy S := by
   have hl : ofRat ((y - x) * y⁻¹) ≤ sub (log y hy) (log x hx) := (yield_log_rise_between_inner_and_outer_box_areas hx hxy).1
   have hw : 0 ≤ (y - x) * y⁻¹ :=
     yield_product_keeps_sign_above_zero .weak (by constructive_linarith) (yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt hy))
-  have hZ : ofRat (0 : Rat) ≤ mul S (sub (log y hy) (log x hx)) := zero_le_mul hS (le_trans (zero_le_ofRat hw) hl)
+  have hZ : ofRat (0 : 𝕜) ≤ mul S (sub (log y hy) (log x hx)) := zero_le_mul hS (le_trans (zero_le_ofRat hw) hl)
   have e : powOfNumber y hy S ≈ mul (powOfNumber x hx S) (expOfNumber (mul S (sub (log y hy) (log x hx)))) :=
     equal_trans (expOfNumber_congr (id_split_mul S (log x hx) (log y hy))) (expOfNumber_add_equal_mul _ _)
-  have h1 : add (ofRat (1 : Rat)) (mul S (mul (ofRat (y - x)) (ofRat y⁻¹))) ≤ expOfNumber (mul S (sub (log y hy) (log x hx))) :=
+  have h1 : add (ofRat (1 : 𝕜)) (mul S (mul (ofRat (y - x)) (ofRat y⁻¹))) ≤ expOfNumber (mul S (sub (log y hy) (log x hx))) :=
     le_trans (add_le_add (le_refl _) (mul_le_mul_left_of_nonneg hS
       (le_of_equal_le (equal_symm (mul_ofRat_equal _ _)) (equal_refl _) hl))) (one_add_le_expOfNumber hZ)
   exact le_of_equal_le (id_one_add _ _ _) (equal_symm e) (mul_le_mul_left_of_nonneg (expOfNumber_nonneg _) h1)
 
 /-- t^s rises across [x, y] by at most s·y^s·(y − x)/x. -/
-theorem pow_rise_le (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {x y : Rat} (hx : 0 < x) (hy : 0 < y) (hxy : x ≤ y) :
+theorem pow_rise_le (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {x y : 𝕜} (hx : 0 < x) (hy : 0 < y) (hxy : x ≤ y) :
     powOfNumber y hy S ≤
       add (powOfNumber x hx S) (mul (mul S (powOfNumber y hy S)) (mul (ofRat (y - x)) (ofRat x⁻¹))) := by
   have hb := yield_log_rise_between_inner_and_outer_box_areas hx hxy
@@ -208,10 +202,10 @@ theorem pow_rise_le (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {x y : Rat} (
   have hu : sub (log y hy) (log x hx) ≤ ofRat ((y - x) * x⁻¹) := hb.2
   have hw : 0 ≤ (y - x) * y⁻¹ :=
     yield_product_keeps_sign_above_zero .weak (by constructive_linarith) (yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt hy))
-  have hZ : ofRat (0 : Rat) ≤ mul S (sub (log y hy) (log x hx)) := zero_le_mul hS (le_trans (zero_le_ofRat hw) hl)
+  have hZ : ofRat (0 : 𝕜) ≤ mul S (sub (log y hy) (log x hx)) := zero_le_mul hS (le_trans (zero_le_ofRat hw) hl)
   have e : powOfNumber x hx S ≈ mul (powOfNumber y hy S) (expOfNumber (neg (mul S (sub (log y hy) (log x hx))))) :=
     equal_trans (expOfNumber_congr (id_split_mul_neg S (log x hx) (log y hy))) (expOfNumber_add_equal_mul _ _)
-  have h1 : sub (ofRat (1 : Rat)) (mul S (mul (ofRat (y - x)) (ofRat x⁻¹))) ≤
+  have h1 : sub (ofRat (1 : 𝕜)) (mul S (mul (ofRat (y - x)) (ofRat x⁻¹))) ≤
       expOfNumber (neg (mul S (sub (log y hy) (log x hx)))) :=
     le_trans (sub_le_sub_left (mul_le_mul_left_of_nonneg hS
       (le_of_equal_le (equal_refl _) (equal_symm (mul_ofRat_equal _ _)) hu))) (one_sub_le_expOfNumber_neg hZ)
@@ -219,17 +213,17 @@ theorem pow_rise_le (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {x y : Rat} (
     (le_of_equal_le (equal_refl _) (equal_symm e) (mul_le_mul_left_of_nonneg (expOfNumber_nonneg _) h1))
 
 /-- e^(−t) falls across [x, y] by at least e^(−y)·(y − x). -/
-theorem exp_drop_ge {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) : add (exp (-y)) (mul (exp (-y)) (ofRat (y - x))) ≤ exp (-x) := by
+theorem exp_drop_ge {x y : 𝕜} (hx : 0 ≤ x) (hxy : x ≤ y) : add (exp (-y)) (mul (exp (-y)) (ofRat (y - x))) ≤ exp (-x) := by
   have e : exp (-x) ≈ mul (exp (-y)) (exp (y - x)) := by
     have := BracketConstructiveReals.BracketConstructiveReal.exact (exp_add_equal_mul (-y) (y - x)); rwa [show -y + (y - x) = -x by constructive_ring] at this
   exact le_of_equal_le (id_one_add_w _ _) (equal_symm e)
     (mul_le_mul_left_of_nonneg (exp_neg_between_zero_and_two_over y (by constructive_linarith)).1 (one_add_le_exp (y - x) (by constructive_linarith)))
 
 /-- e^(−t) falls across [x, y] by at most e^(−x)·(y − x). -/
-theorem exp_drop_le {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) : exp (-x) ≤ add (exp (-y)) (mul (exp (-x)) (ofRat (y - x))) := by
+theorem exp_drop_le {x y : 𝕜} (hx : 0 ≤ x) (hxy : x ≤ y) : exp (-x) ≤ add (exp (-y)) (mul (exp (-x)) (ofRat (y - x))) := by
   have e : exp (-y) ≈ mul (exp (-x)) (exp (-(y - x))) := by
     have := BracketConstructiveReals.BracketConstructiveReal.exact (exp_add_equal_mul (-x) (-(y - x))); rwa [show -x + -(y - x) = -y by constructive_ring] at this
-  have h1 : sub (ofRat (1 : Rat)) (ofRat (y - x)) ≤ exp (-(y - x)) :=
+  have h1 : sub (ofRat (1 : 𝕜)) (ofRat (y - x)) ≤ exp (-(y - x)) :=
     le_of_equal_le (equal_refl _)
       (equal_trans (expOfNumber_congr ((equal_ofRat_iff _ _).2 fun n => neg_holds (ofRat_holds _ n)))
         (expOfNumber_ofRat_equal _))
@@ -244,7 +238,7 @@ theorem exp_drop_le {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) : exp (-x) ≤ ad
 the low box uses the rising part's start and the falling part's end, the high box the
 rising part's end and the falling part's start. A two-sided form of
 `rising_falling_area_at_most_corner_box` (which reads the corner-height field). -/
-theorem rising_falling_area_between_corner_boxes {a b : Rat} (R : RisingFalling a b) :
+theorem rising_falling_area_between_corner_boxes {a b : 𝕜} (R : RisingFalling a b) :
     mul (mul (R.rising a ⟨OrderedFieldFacts.le_refl, R.le⟩) (R.falling b ⟨R.le, OrderedFieldFacts.le_refl⟩)) (ofRat (b - a)) ≤ R.toBoxHeights.area ∧
       R.toBoxHeights.area ≤ mul (mul (R.rising b ⟨R.le, OrderedFieldFacts.le_refl⟩) (R.falling a ⟨OrderedFieldFacts.le_refl, R.le⟩)) (ofRat (b - a)) := by
   constructor
@@ -263,7 +257,7 @@ theorem rising_falling_area_between_corner_boxes {a b : Rat} (R : RisingFalling 
 /-! ## The two slicings of one region -/
 
 /-- t^s·e^(−t) on [a, b], 0 < a: rising t^s times falling e^(−t). -/
-def stepShape (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {a b : Rat} (ha : 0 < a) (hab : a ≤ b) : RisingFalling a b where
+def stepShape (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {a b : 𝕜} (ha : 0 < a) (hab : a ≤ b) : RisingFalling a b where
   le := hab
   rising t ht := powOfNumber t (pos_of_ge ha ht.1) S
   falling t _ := exp (-t)
@@ -273,42 +267,36 @@ def stepShape (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {a b : Rat} (ha : 0
   falls _ _ hx _ hxy := exp_neg_antitone (OrderedFieldFacts.le_of_lt (pos_of_ge ha hx.1)) hxy
 
 /-- The area under t^s·e^(−t) on [a, b]. -/
-def stepPiece (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {a b : Rat} (ha : 0 < a) (hab : a ≤ b) : Bracket Rat :=
+def stepPiece (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {a b : 𝕜} (ha : 0 < a) (hab : a ≤ b) : Bracket 𝕜 :=
   (stepShape S hS ha hab).toBoxHeights.area
 
 /-- The corner t^s·e^(−t) of the region at one end. -/
-def cornerTerm (S : Bracket Rat) {t : Rat} (ht : 0 < t) : Bracket Rat := mul (powOfNumber t ht S) (exp (-t))
+def cornerTerm (S : Bracket 𝕜) {t : 𝕜} (ht : 0 < t) : Bracket 𝕜 := mul (powOfNumber t ht S) (exp (-t))
 
 /-! ## The strips stack into one box -/
 
-section Generic
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe
 
 /-- A running sum of numbers. -/
-def bsum (g : Nat → Bracket α) : Nat → Bracket α
-  | 0 => ofRat (0 : α)
+def bsum (g : Nat → Bracket 𝕜) : Nat → Bracket 𝕜
+  | 0 => ofRat (0 : 𝕜)
   | k + 1 => add (bsum g k) (g k)
 
-theorem id_stack_step (R0 R R' F0 F F' : Bracket α) :
-    sub (sub (mul (ofRat (2 : α)) (mul R' F0)) (mul R0 F0)) (mul R' F') ≈
-      add (add (sub (sub (mul (ofRat (2 : α)) (mul R F0)) (mul R0 F0)) (mul R F)) (sub (mul R' F) (mul R F')))
+theorem id_stack_step (R0 R R' F0 F F' : Bracket 𝕜) :
+    sub (sub (mul (ofRat (2 : 𝕜)) (mul R' F0)) (mul R0 F0)) (mul R' F') ≈
+      add (add (sub (sub (mul (ofRat (2 : 𝕜)) (mul R F0)) (mul R0 F0)) (mul R F)) (sub (mul R' F) (mul R F')))
         (mul (sub R' R) (add (sub F0 F) (sub F0 F'))) := by bracket_ring
 
-theorem id_stack_zero (R F : Bracket α) : sub (sub (mul (ofRat (2 : α)) (mul R F)) (mul R F)) (mul R F) ≈ ofRat (0 : α) := by
+theorem id_stack_zero (R F : Bracket 𝕜) : sub (sub (mul (ofRat (2 : 𝕜)) (mul R F)) (mul R F)) (mul R F) ≈ ofRat (0 : 𝕜) := by
   bracket_ring
 
-theorem id_stack_end (R0 R F0 F : Bracket α) :
-    mul (ofRat (2 : α)) (mul R F0) ≈ add (sub (sub (mul (ofRat (2 : α)) (mul R F0)) (mul R0 F0)) (mul R F)) (add (mul R0 F0) (mul R F)) := by
+theorem id_stack_end (R0 R F0 F : Bracket 𝕜) :
+    mul (ofRat (2 : 𝕜)) (mul R F0) ≈ add (sub (sub (mul (ofRat (2 : 𝕜)) (mul R F0)) (mul R0 F0)) (mul R F)) (add (mul R0 F0) (mul R F)) := by
   bracket_ring
 
-theorem anti_from_steps (f : Nat → Bracket α) (hf : ∀ k, f (k + 1) ≤ f k) : ∀ k, f k ≤ f 0
+theorem anti_from_steps (f : Nat → Bracket 𝕜) (hf : ∀ k, f (k + 1) ≤ f k) : ∀ k, f k ≤ f 0
   | 0 => le_refl _
   | k + 1 => le_trans (hf k) (anti_from_steps f hf k)
 
-end Generic
 
 /-- **yield successive cross product sum at most twice end product** (candidate move, query level).
 
@@ -321,11 +309,11 @@ Formal: for r, f : ℕ → ℝ≥0 with r monotone and f antitone,
 parts (Abel summation); Mathlib's nearest is `Finset.sum_range_by_parts`.
     Was: yield rising falling gaps stack into one box (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
-theorem yield_successive_cross_product_sum_at_most_twice_end_product (r f : Nat → Bracket Rat) (hr0 : ∀ k, ofRat (0 : Rat) ≤ r k)
-    (hf0 : ∀ k, ofRat (0 : Rat) ≤ f k) (hr : ∀ k, r k ≤ r (k + 1)) (hf : ∀ k, f (k + 1) ≤ f k) (k : Nat) :
-    bsum (fun i => sub (mul (r (i + 1)) (f i)) (mul (r i) (f (i + 1)))) k ≤ mul (ofRat (2 : Rat)) (mul (r k) (f 0)) := by
+theorem yield_successive_cross_product_sum_at_most_twice_end_product (r f : Nat → Bracket 𝕜) (hr0 : ∀ k, ofRat (0 : 𝕜) ≤ r k)
+    (hf0 : ∀ k, ofRat (0 : 𝕜) ≤ f k) (hr : ∀ k, r k ≤ r (k + 1)) (hf : ∀ k, f (k + 1) ≤ f k) (k : Nat) :
+    bsum (fun i => sub (mul (r (i + 1)) (f i)) (mul (r i) (f (i + 1)))) k ≤ mul (ofRat (2 : 𝕜)) (mul (r k) (f 0)) := by
   have hfa := anti_from_steps f hf
-  let T : Nat → Bracket Rat := fun k => sub (sub (mul (ofRat (2 : Rat)) (mul (r k) (f 0))) (mul (r 0) (f 0))) (mul (r k) (f k))
+  let T : Nat → Bracket 𝕜 := fun k => sub (sub (mul (ofRat (2 : 𝕜)) (mul (r k) (f 0))) (mul (r 0) (f 0))) (mul (r k) (f k))
   have run : ∀ k, bsum (fun i => sub (mul (r (i + 1)) (f i)) (mul (r i) (f (i + 1)))) k ≤ T k := by
     intro k
     induction k with
@@ -339,32 +327,27 @@ theorem yield_successive_cross_product_sum_at_most_twice_end_product (r f : Nat 
 
 /-! ## The gap on [a, b] goes to 0 -/
 
-section Generic
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe
 
 /-- The even grid a, a + w, a + 2w, … -/
-def gridAt (a w : α) (k : Nat) : α := a + (k : α) * w
+def gridAt (a w : 𝕜) (k : Nat) : 𝕜 := a + (k : 𝕜) * w
 
-theorem le_gridAt {a w : α} (hw : 0 ≤ w) (k : Nat) : a ≤ gridAt a w k := by
-  have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.natCast_nonneg (α := α) (a := k)) hw
+theorem le_gridAt {a w : 𝕜} (hw : 0 ≤ w) (k : Nat) : a ≤ gridAt a w k := by
+  have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.natCast_nonneg (α := 𝕜) (a := k)) hw
   simp only [gridAt]; constructive_linarith
 
-theorem gridAt_le_succ {a w : α} (hw : 0 ≤ w) (k : Nat) : gridAt a w k ≤ gridAt a w (k + 1) := by
+theorem gridAt_le_succ {a w : 𝕜} (hw : 0 ≤ w) (k : Nat) : gridAt a w k ≤ gridAt a w (k + 1) := by
   simp only [gridAt]; rw [OrderedFieldFacts.natCast_add, Semiring.natCast_one]; constructive_linarith
 
-theorem gridAt_pos {a w : α} (ha : 0 < a) (hw : 0 ≤ w) (k : Nat) : 0 < gridAt a w k :=
+theorem gridAt_pos {a w : 𝕜} (ha : 0 < a) (hw : 0 ≤ w) (k : Nat) : 0 < gridAt a w k :=
   OrderedFieldFacts.lt_of_lt_of_le ha (le_gridAt hw k)
 
-theorem id_gap_join {P P1 P2 Q Q1 Q2 : Bracket α} (S Ea Eb Ec : Bracket α) (hP : P ≈ add P1 P2) (hQ : Q ≈ add Q1 Q2) :
+theorem id_gap_join {P P1 P2 Q Q1 Q2 : Bracket 𝕜} (S Ea Eb Ec : Bracket 𝕜) (hP : P ≈ add P1 P2) (hQ : Q ≈ add Q1 Q2) :
     sub (sub P (mul S Q)) (sub Ea Ec) ≈
       add (sub (sub P1 (mul S Q1)) (sub Ea Eb)) (sub (sub P2 (mul S Q2)) (sub Eb Ec)) := by
   refine equal_trans (add_congr (add_congr hP (neg_congr (mul_congr (equal_refl S) hQ))) (equal_refl _)) ?_
   bracket_ring
 
-theorem chain_step {G G' g B b : Bracket α} (e : G' ≈ add G g) (h : neg B ≤ G ∧ G ≤ B) (hg : neg b ≤ g ∧ g ≤ b) :
+theorem chain_step {G G' g B b : Bracket 𝕜} (e : G' ≈ add G g) (h : neg B ≤ G ∧ G ≤ B) (hg : neg b ≤ g ∧ g ≤ b) :
     neg (add B b) ≤ G' ∧ G' ≤ add B b := by
   constructor
   · refine le_of_equal_le (equal_refl _) (equal_symm e) (le_trans ?_ (add_le_add h.1 hg.1))
@@ -372,12 +355,11 @@ theorem chain_step {G G' g B b : Bracket α} (e : G' ≈ add G g) (h : neg B ≤
     show -(B.hi n + b.hi n) ≤ -B.lo n + -b.lo n; constructive_linarith
   · exact le_of_equal_le (equal_symm e) (equal_refl _) (add_le_add h.2 hg.2)
 
-end Generic
 
 /-- A number caught within ±(c/(N+1))·K for every N is 0. -/
-theorem equal_zero_of_within_shrinking (X K : Bracket Rat) (hK : ofRat (0 : Rat) ≤ K) {c : Rat} (hc : 0 ≤ c)
-    (h : ∀ N, neg (mul (ofRat (c * overNext N)) K) ≤ X ∧ X ≤ mul (ofRat (c * overNext N)) K) : X ≈ ofRat (0 : Rat) := by
-  have hκ : (0:Rat) ≤ K.hi 0 := hK 0
+theorem equal_zero_of_within_shrinking (X K : Bracket 𝕜) (hK : ofRat (0 : 𝕜) ≤ K) {c : 𝕜} (hc : 0 ≤ c)
+    (h : ∀ N, neg (mul (ofRat (c * overNext N)) K) ≤ X ∧ X ≤ mul (ofRat (c * overNext N)) K) : X ≈ ofRat (0 : 𝕜) := by
+  have hκ : (0:𝕜) ≤ K.hi 0 := hK 0
   have box : ∀ N, mul (ofRat (c * overNext N)) K ≤ ofRat (c * overNext N * K.hi 0) := fun N =>
     le_of_equal_le (equal_refl _) (mul_ofRat_equal _ _)
       (bracket_mul_le_mul_of_nonneg (zero_le_ofRat (yield_product_keeps_sign_above_zero .weak hc
@@ -394,8 +376,8 @@ theorem equal_zero_of_within_shrinking (X K : Bracket Rat) (hK : ofRat (0 : Rat)
     simp only [ofRat] at a
     constructive_linarith
   · intro n
-    show (0:Rat) ≤ X.hi n
-    have : ∀ δ : Rat, 0 < δ → (0:Rat) ≤ X.hi n + δ := by
+    show (0:𝕜) ≤ X.hi n
+    have : ∀ δ : 𝕜, 0 < δ → (0:𝕜) ≤ X.hi n + δ := by
       intro δ hδ
       obtain ⟨J, hJ⟩ := overNext_small (c * K.hi 0) hC δ hδ
       have a := le_trans (neg_anti (box J)) (h J).1 n
@@ -407,27 +389,16 @@ theorem equal_zero_of_within_shrinking (X K : Bracket Rat) (hK : ofRat (0 : Rat)
     have := this δ hδ
     constructive_linarith
 
-section Generic
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe
 
-theorem id_by_parts {P Q Ea Eb : Bracket α} (S : Bracket α) (h : sub (sub P (mul S Q)) (sub Ea Eb) ≈ ofRat (0 : α)) :
+theorem id_by_parts {P Q Ea Eb : Bracket 𝕜} (S : Bracket 𝕜) (h : sub (sub P (mul S Q)) (sub Ea Eb) ≈ ofRat (0 : 𝕜)) :
     P ≈ add (mul S Q) (sub Ea Eb) := by
   have e : P ≈ add (sub (sub P (mul S Q)) (sub Ea Eb)) (add (mul S Q) (sub Ea Eb)) := by bracket_ring
   refine equal_trans e (equal_trans (add_congr h (equal_refl _)) ?_)
   bracket_ring
 
-end Generic
 
 /-! ## Area by parts for any rising curve times any falling curve -/
 
-section Generic
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe
 
 /-- **Two curves with their rates, for area by parts on [a, b]** (a structure; every fact the move reads is a field).
 
@@ -438,22 +409,22 @@ the field `rise_between` says how far U climbs, caught between the two corner bo
 
 Formal: U ↑, V ↓ on [a, b], U' = scale·R₁·F₁ and −V' = R₂·F₂ with R₁, R₂ monotone, F₁, F₂ antitone, all ≥ 0,
 stated without derivatives as two-sided difference bounds on every subinterval. -/
-structure ByPartsCurves (a b : α) where
+structure ByPartsCurves (a b : 𝕜) where
   le : a ≤ b
-  scale : Bracket α
-  scale_nonneg : ofRat (0 : α) ≤ scale
+  scale : Bracket 𝕜
+  scale_nonneg : ofRat (0 : 𝕜) ≤ scale
   rising : Heights a b
   falling : Heights a b
   rate_rising : Heights a b
   rate_falling : Heights a b
   drop_rising : Heights a b
   drop_falling : Heights a b
-  rising_nonneg : ∀ t ht, ofRat (0 : α) ≤ rising t ht
-  falling_nonneg : ∀ t ht, ofRat (0 : α) ≤ falling t ht
-  rate_rising_nonneg : ∀ t ht, ofRat (0 : α) ≤ rate_rising t ht
-  rate_falling_nonneg : ∀ t ht, ofRat (0 : α) ≤ rate_falling t ht
-  drop_rising_nonneg : ∀ t ht, ofRat (0 : α) ≤ drop_rising t ht
-  drop_falling_nonneg : ∀ t ht, ofRat (0 : α) ≤ drop_falling t ht
+  rising_nonneg : ∀ t ht, ofRat (0 : 𝕜) ≤ rising t ht
+  falling_nonneg : ∀ t ht, ofRat (0 : 𝕜) ≤ falling t ht
+  rate_rising_nonneg : ∀ t ht, ofRat (0 : 𝕜) ≤ rate_rising t ht
+  rate_falling_nonneg : ∀ t ht, ofRat (0 : 𝕜) ≤ rate_falling t ht
+  drop_rising_nonneg : ∀ t ht, ofRat (0 : 𝕜) ≤ drop_rising t ht
+  drop_falling_nonneg : ∀ t ht, ofRat (0 : 𝕜) ≤ drop_falling t ht
   rate_rising_rises : ∀ x y hx hy, x ≤ y → rate_rising x hx ≤ rate_rising y hy
   rate_falling_falls : ∀ x y hx hy, x ≤ y → rate_falling y hy ≤ rate_falling x hx
   drop_rising_rises : ∀ x y hx hy, x ≤ y → drop_rising x hx ≤ drop_rising y hy
@@ -465,53 +436,46 @@ structure ByPartsCurves (a b : α) where
     add (falling y hy) (mul (mul (drop_rising x hx) (drop_falling y hy)) (ofRat (y - x))) ≤ falling x hx ∧
     falling x hx ≤ add (falling y hy) (mul (mul (drop_rising y hy) (drop_falling x hx)) (ofRat (y - x)))
 
-end Generic
 
 namespace ByPartsCurves
 
-section Generic
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe
 
 section
-variable {a b : α} (C : ByPartsCurves a b)
+variable {a b : 𝕜} (C : ByPartsCurves a b)
 
-theorem inside {x y t : α} (hx : a ≤ x) (hy : y ≤ b) (ht : x ≤ t ∧ t ≤ y) : a ≤ t ∧ t ≤ b :=
+theorem inside {x y t : 𝕜} (hx : a ≤ x) (hy : y ≤ b) (ht : x ≤ t ∧ t ≤ y) : a ≤ t ∧ t ≤ b :=
   ⟨OrderedFieldFacts.le_trans hx ht.1, OrderedFieldFacts.le_trans ht.2 hy⟩
 
 /-- The corner U·V at one point. -/
-def cornerAt (t : α) (ht : a ≤ t ∧ t ≤ b) : Bracket α := mul (C.rising t ht) (C.falling t ht)
+def cornerAt (t : 𝕜) (ht : a ≤ t ∧ t ≤ b) : Bracket 𝕜 := mul (C.rising t ht) (C.falling t ht)
 
 /-- The two corner gaps on [x, y], at two points: across's and down's. -/
-def crossPair (x y : α) (hx : a ≤ x ∧ x ≤ b) (hy : a ≤ y ∧ y ≤ b) : Bracket α :=
+def crossPair (x y : 𝕜) (hx : a ≤ x ∧ x ≤ b) (hy : a ≤ y ∧ y ≤ b) : Bracket 𝕜 :=
   add (sub (mul (mul (C.rising y hy) (C.drop_rising y hy)) (C.drop_falling x hx))
       (mul (mul (C.rising x hx) (C.drop_rising x hx)) (C.drop_falling y hy)))
     (mul C.scale (sub (mul (C.rate_rising y hy) (mul (C.rate_falling x hx) (C.falling x hx)))
       (mul (C.rate_rising x hx) (mul (C.rate_falling y hy) (C.falling y hy)))))
 
 end
-end Generic
 
-section RatPart
-variable {a b : Rat} (C : ByPartsCurves a b)
+section Part
+variable {a b : 𝕜} (C : ByPartsCurves a b)
 
-theorem rate_box_nonneg {x y : Rat} (hxy : x ≤ y) (P : Bracket Rat) (hP : ofRat (0 : Rat) ≤ P) : ofRat (0 : Rat) ≤ mul P (ofRat (y - x)) :=
+theorem rate_box_nonneg {x y : 𝕜} (hxy : x ≤ y) (P : Bracket 𝕜) (hP : ofRat (0 : 𝕜) ≤ P) : ofRat (0 : 𝕜) ≤ mul P (ofRat (y - x)) :=
   zero_le_mul hP (zero_le_ofRat (by constructive_linarith))
 
 /-- U rises: read off `rise_between`. -/
-theorem rising_rises (x y : Rat) (hx hy) (h : x ≤ y) : C.rising x hx ≤ C.rising y hy :=
+theorem rising_rises (x y : 𝕜) (hx hy) (h : x ≤ y) : C.rising x hx ≤ C.rising y hy :=
   le_trans (le_add_of_zero_le (rate_box_nonneg h _ (zero_le_mul C.scale_nonneg
     (zero_le_mul (C.rate_rising_nonneg _ _) (C.rate_falling_nonneg _ _))))) (C.rise_between x y hx hy h).1
 
 /-- V falls: read off `drop_between`. -/
-theorem falling_falls (x y : Rat) (hx hy) (h : x ≤ y) : C.falling y hy ≤ C.falling x hx :=
+theorem falling_falls (x y : 𝕜) (hx hy) (h : x ≤ y) : C.falling y hy ≤ C.falling x hx :=
   le_trans (le_add_of_zero_le (rate_box_nonneg h _
     (zero_le_mul (C.drop_rising_nonneg _ _) (C.drop_falling_nonneg _ _)))) (C.drop_between x y hx hy h).1
 
 /-- Cut across on [x, y]: height U·(−V') = (U·R₂)·F₂, rising times falling. -/
-def acrossOn {x y : Rat} (hx : a ≤ x) (hxy : x ≤ y) (hy : y ≤ b) : RisingFalling x y where
+def acrossOn {x y : 𝕜} (hx : a ≤ x) (hxy : x ≤ y) (hy : y ≤ b) : RisingFalling x y where
   le := hxy
   rising t ht := mul (C.rising t (inside hx hy ht)) (C.drop_rising t (inside hx hy ht))
   falling t ht := C.drop_falling t (inside hx hy ht)
@@ -522,7 +486,7 @@ def acrossOn {x y : Rat} (hx : a ≤ x) (hxy : x ≤ y) (hy : y ≤ b) : RisingF
   falls _ _ _ _ h := C.drop_falling_falls _ _ _ _ h
 
 /-- Cut down on [x, y]: height U'·V / scale = R₁·(F₁·V), rising times falling. -/
-def downOn {x y : Rat} (hx : a ≤ x) (hxy : x ≤ y) (hy : y ≤ b) : RisingFalling x y where
+def downOn {x y : 𝕜} (hx : a ≤ x) (hxy : x ≤ y) (hy : y ≤ b) : RisingFalling x y where
   le := hxy
   rising t ht := C.rate_rising t (inside hx hy ht)
   falling t ht := mul (C.rate_falling t (inside hx hy ht)) (C.falling t (inside hx hy ht))
@@ -533,11 +497,11 @@ def downOn {x y : Rat} (hx : a ≤ x) (hxy : x ≤ y) (hy : y ≤ b) : RisingFal
     (C.rate_falling_falls _ _ _ _ h) (C.falling_falls _ _ _ _ h)
 
 /-- The by-parts gap on [x, y]: across − scale·down − (corner at x − corner at y). -/
-def gapOn {x y : Rat} (hx : a ≤ x) (hxy : x ≤ y) (hy : y ≤ b) : Bracket Rat :=
+def gapOn {x y : 𝕜} (hx : a ≤ x) (hxy : x ≤ y) (hy : y ≤ b) : Bracket 𝕜 :=
   sub (sub (C.acrossOn hx hxy hy).toBoxHeights.area (mul C.scale (C.downOn hx hxy hy).toBoxHeights.area))
     (sub (C.cornerAt x ⟨hx, OrderedFieldFacts.le_trans hxy hy⟩) (C.cornerAt y ⟨OrderedFieldFacts.le_trans hx hxy, hy⟩))
 
-theorem crossPair_nonneg (x y : Rat) (hx hy) (h : x ≤ y) : ofRat (0 : Rat) ≤ C.crossPair x y hx hy := by
+theorem crossPair_nonneg (x y : 𝕜) (hx hy) (h : x ≤ y) : ofRat (0 : 𝕜) ≤ C.crossPair x y hx hy := by
   unfold crossPair
   exact add_nonneg
     (zero_le_sub_of_le (bracket_mul_le_mul_of_nonneg (zero_le_mul (C.rising_nonneg _ _) (C.drop_rising_nonneg _ _))
@@ -549,14 +513,14 @@ theorem crossPair_nonneg (x y : Rat) (hx hy) (h : x ≤ y) : ofRat (0 : Rat) ≤
       (bracket_mul_le_mul_of_nonneg (C.rate_falling_nonneg _ _) (C.falling_nonneg _ _) (C.rate_falling_falls _ _ _ _ h)
         (C.falling_falls _ _ _ _ h)))))
 
-end RatPart
+end Part
 
 end ByPartsCurves
 
 /-- On one piece the by-parts gap is at most the width times the two corner gaps (plain algebra). -/
-theorem by_parts_gap_le {A1 A0 S Ux Uy Vx Vy R1x R1y F1x F1y R2x R2y F2x F2y W : Bracket Rat}
-    (hS : ofRat (0 : Rat) ≤ S) (hUx : ofRat (0 : Rat) ≤ Ux) (hVy : ofRat (0 : Rat) ≤ Vy) (hR1y : ofRat (0 : Rat) ≤ R1y) (hF1x : ofRat (0 : Rat) ≤ F1x)
-    (hW : ofRat (0 : Rat) ≤ W)
+theorem by_parts_gap_le {A1 A0 S Ux Uy Vx Vy R1x R1y F1x F1y R2x R2y F2x F2y W : Bracket 𝕜}
+    (hS : ofRat (0 : 𝕜) ≤ S) (hUx : ofRat (0 : 𝕜) ≤ Ux) (hVy : ofRat (0 : 𝕜) ≤ Vy) (hR1y : ofRat (0 : 𝕜) ≤ R1y) (hF1x : ofRat (0 : 𝕜) ≤ F1x)
+    (hW : ofRat (0 : 𝕜) ≤ W)
     (hA1 : A1 ≤ mul (mul (mul Uy R2y) F2x) W) (hA0 : mul (mul R1x (mul F1y Vy)) W ≤ A0)
     (hV : add Vy (mul (mul R2x F2y) W) ≤ Vx) (hU : Uy ≤ add Ux (mul (mul S (mul R1y F1x)) W)) (hVV : Vy ≤ Vx) :
     sub (sub A1 (mul S A0)) (sub (mul Ux Vx) (mul Uy Vy)) ≤
@@ -572,9 +536,9 @@ theorem by_parts_gap_le {A1 A0 S Ux Uy Vx Vy R1x R1y F1x F1y R2x R2y F2x F2y W :
   · bracket_ring
 
 /-- On one piece the by-parts gap is at least minus the width times the two corner gaps (plain algebra). -/
-theorem neg_by_parts_gap_le {A1 A0 S Ux Uy Vx Vy R1x R1y F1x F1y R2x R2y F2x F2y W : Bracket Rat}
-    (hS : ofRat (0 : Rat) ≤ S) (hUx : ofRat (0 : Rat) ≤ Ux) (hVy : ofRat (0 : Rat) ≤ Vy) (hR2y : ofRat (0 : Rat) ≤ R2y) (hF2x : ofRat (0 : Rat) ≤ F2x)
-    (hW : ofRat (0 : Rat) ≤ W)
+theorem neg_by_parts_gap_le {A1 A0 S Ux Uy Vx Vy R1x R1y F1x F1y R2x R2y F2x F2y W : Bracket 𝕜}
+    (hS : ofRat (0 : 𝕜) ≤ S) (hUx : ofRat (0 : 𝕜) ≤ Ux) (hVy : ofRat (0 : 𝕜) ≤ Vy) (hR2y : ofRat (0 : 𝕜) ≤ R2y) (hF2x : ofRat (0 : 𝕜) ≤ F2x)
+    (hW : ofRat (0 : 𝕜) ≤ W)
     (hA1 : mul (mul (mul Ux R2x) F2y) W ≤ A1) (hA0 : A0 ≤ mul (mul R1y (mul F1x Vx)) W)
     (hV : Vx ≤ add Vy (mul (mul R2y F2x) W)) (hU : add Ux (mul (mul S (mul R1x F1y)) W) ≤ Uy) (hUU : Ux ≤ Uy) :
     neg (mul W (add (sub (mul (mul Uy R2y) F2x) (mul (mul Ux R2x) F2y))
@@ -591,16 +555,16 @@ theorem neg_by_parts_gap_le {A1 A0 S Ux Uy Vx Vy R1x R1y F1x F1y R2x R2y F2x F2y
 
 namespace ByPartsCurves
 
-section RatPart
-variable {a b : Rat} (C : ByPartsCurves a b)
+section Part
+variable {a b : 𝕜} (C : ByPartsCurves a b)
 
 /-- On one piece [x, y] the gap is within ± (y − x) times the corner gaps. -/
-theorem piece_gap {x y : Rat} (hx : a ≤ x) (hxy : x ≤ y) (hy : y ≤ b) :
+theorem piece_gap {x y : 𝕜} (hx : a ≤ x) (hxy : x ≤ y) (hy : y ≤ b) :
     neg (mul (ofRat (y - x)) (C.crossPair x y ⟨hx, OrderedFieldFacts.le_trans hxy hy⟩ ⟨OrderedFieldFacts.le_trans hx hxy, hy⟩)) ≤ C.gapOn hx hxy hy ∧
       C.gapOn hx hxy hy ≤ mul (ofRat (y - x)) (C.crossPair x y ⟨hx, OrderedFieldFacts.le_trans hxy hy⟩ ⟨OrderedFieldFacts.le_trans hx hxy, hy⟩) := by
   have Ca := rising_falling_area_between_corner_boxes (C.acrossOn hx hxy hy)
   have Cd := rising_falling_area_between_corner_boxes (C.downOn hx hxy hy)
-  have hW : ofRat (0 : Rat) ≤ ofRat (y - x) := zero_le_ofRat (by constructive_linarith)
+  have hW : ofRat (0 : 𝕜) ≤ ofRat (y - x) := zero_le_ofRat (by constructive_linarith)
   have Ux := inside hx hy ⟨OrderedFieldFacts.le_refl, hxy⟩
   have Uy := inside hx hy ⟨hxy, OrderedFieldFacts.le_refl⟩
   constructor
@@ -612,47 +576,42 @@ theorem piece_gap {x y : Rat} (hx : a ≤ x) (hxy : x ≤ y) (hy : y ≤ b) :
       (C.falling_falls x y _ _ hxy)
 
 /-- Gaps over touching pieces add up. -/
-theorem gapOn_join {x y z : Rat} (hx : a ≤ x) (hxy : x ≤ y) (hyz : y ≤ z) (hz : z ≤ b) :
+theorem gapOn_join {x y z : 𝕜} (hx : a ≤ x) (hxy : x ≤ y) (hyz : y ≤ z) (hz : z ≤ b) :
     C.gapOn hx (OrderedFieldFacts.le_trans hxy hyz) hz ≈
       add (C.gapOn hx hxy (OrderedFieldFacts.le_trans hyz hz)) (C.gapOn (OrderedFieldFacts.le_trans hx hxy) hyz hz) :=
   id_gap_join C.scale _ _ _
     (yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights _ _ _ (fun _ _ _ => equal_refl _) (fun _ _ _ => equal_refl _))
     (yield_equal_area_and_sum_of_areas_split_at_point_of_box_heights _ _ _ (fun _ _ _ => equal_refl _) (fun _ _ _ => equal_refl _))
 
-theorem gapOn_end_congr {x y y' : Rat} (hx : a ≤ x) (h : y = y') (hxy : x ≤ y) (hy : y ≤ b) (hxy' : x ≤ y')
+theorem gapOn_end_congr {x y y' : 𝕜} (hx : a ≤ x) (h : y = y') (hxy : x ≤ y) (hy : y ≤ b) (hxy' : x ≤ y')
     (hy' : y' ≤ b) : C.gapOn hx hxy hy ≈ C.gapOn hx hxy' hy' := by
   subst h; exact equal_refl _
 
-end RatPart
+end Part
 
-section Generic
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
 
 section
-variable {a b : α} (C : ByPartsCurves a b)
+variable {a b : 𝕜} (C : ByPartsCurves a b)
 
 /-- The even grid, held inside [a, b]. -/
-def gridIn (_ : ByPartsCurves a b) (w : α) (k : Nat) : α := min (gridAt a w k) b
+def gridIn (_ : ByPartsCurves a b) (w : 𝕜) (k : Nat) : 𝕜 := min (gridAt a w k) b
 
-theorem gridIn_inside {w : α} (hw : 0 ≤ w) (k : Nat) : a ≤ C.gridIn w k ∧ C.gridIn w k ≤ b := by
+theorem gridIn_inside {w : 𝕜} (hw : 0 ≤ w) (k : Nat) : a ≤ C.gridIn w k ∧ C.gridIn w k ≤ b := by
   unfold gridIn
   exact ⟨OrderedFieldFacts.le_min (le_gridAt hw k) C.le, OrderedFieldFacts.min_le_right _ _⟩
 
-theorem gridIn_le_succ {w : α} (hw : 0 ≤ w) (k : Nat) : C.gridIn w k ≤ C.gridIn w (k + 1) := by
+theorem gridIn_le_succ {w : 𝕜} (hw : 0 ≤ w) (k : Nat) : C.gridIn w k ≤ C.gridIn w (k + 1) := by
   unfold gridIn
   exact OrderedFieldFacts.le_min
     (OrderedFieldFacts.le_trans (OrderedFieldFacts.min_le_left _ _) (gridAt_le_succ hw k)) (OrderedFieldFacts.min_le_right _ _)
 
-theorem gridAt_zero (a w : α) : gridAt a w 0 = a := by
+theorem gridAt_zero (a w : 𝕜) : gridAt a w 0 = a := by
   unfold gridAt; rw [Semiring.natCast_zero, OrderedFieldFacts.zero_mul, OrderedFieldFacts.add_zero]
 
-theorem gridIn_zero (w : α) : C.gridIn w 0 = a := by
+theorem gridIn_zero (w : 𝕜) : C.gridIn w 0 = a := by
   unfold gridIn; rw [gridAt_zero]; exact OrderedFieldFacts.min_eq_left C.le
 
-theorem gridIn_step_le {w : α} (hw : 0 ≤ w) (k : Nat) : C.gridIn w (k + 1) - C.gridIn w k ≤ w := by
+theorem gridIn_step_le {w : 𝕜} (hw : 0 ≤ w) (k : Nat) : C.gridIn w (k + 1) - C.gridIn w k ≤ w := by
   unfold gridIn
   have h2 := OrderedFieldFacts.min_le_left (gridAt a w (k + 1)) b
   have h3 := OrderedFieldFacts.min_le_right (gridAt a w (k + 1)) b
@@ -663,62 +622,49 @@ theorem gridIn_step_le {w : α} (hw : 0 ≤ w) (k : Nat) : C.gridIn w (k + 1) - 
   · rw [OrderedFieldFacts.min_eq_right ((OrderedFieldFacts.le_total (a := gridAt a w k) (b := b)).resolve_left h)]
     constructive_linarith
 
-theorem gridIn_from_start {w : α} (hw : 0 ≤ w) (k : Nat) : C.gridIn w 0 ≤ C.gridIn w k := by
+theorem gridIn_from_start {w : 𝕜} (hw : 0 ≤ w) (k : Nat) : C.gridIn w 0 ≤ C.gridIn w k := by
   rw [gridIn_zero]; exact (C.gridIn_inside hw k).1
 
 end
-end Generic
 
-section RatPart
-variable {a b : Rat} (C : ByPartsCurves a b)
+section Part
+variable {a b : 𝕜} (C : ByPartsCurves a b)
 
-theorem gapOn_congr {x x' y y' : Rat} (h1 : x = x') (h2 : y = y') (hx : a ≤ x) (hxy : x ≤ y) (hy : y ≤ b)
+theorem gapOn_congr {x x' y y' : 𝕜} (h1 : x = x') (h2 : y = y') (hx : a ≤ x) (hxy : x ≤ y) (hy : y ≤ b)
     (hx' : a ≤ x') (hxy' : x' ≤ y') (hy' : y' ≤ b) : C.gapOn hx hxy hy ≈ C.gapOn hx' hxy' hy' := by
   subst h1; subst h2; exact equal_refl _
 
-end RatPart
+end Part
 
-section Generic
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe
 
-theorem bsum_add_scaled (c1 c2 : Nat → Bracket α) (S : Bracket α) : ∀ k,
+theorem bsum_add_scaled (c1 c2 : Nat → Bracket 𝕜) (S : Bracket 𝕜) : ∀ k,
     bsum (fun i => add (c1 i) (mul S (c2 i))) k ≈ add (bsum c1 k) (mul S (bsum c2 k))
-  | 0 => by show ofRat (0 : α) ≈ add (ofRat (0 : α)) (mul S (ofRat (0 : α))); bracket_ring
+  | 0 => by show ofRat (0 : 𝕜) ≈ add (ofRat (0 : 𝕜)) (mul S (ofRat (0 : 𝕜))); bracket_ring
   | k + 1 => by
     show add (bsum (fun i => add (c1 i) (mul S (c2 i))) k) (add (c1 k) (mul S (c2 k))) ≈
       add (add (bsum c1 k) (c1 k)) (mul S (add (bsum c2 k) (c2 k)))
     refine equal_trans (add_congr (bsum_add_scaled c1 c2 S k) (equal_refl _)) ?_
     bracket_ring
 
-end Generic
 
-section RatPart
-variable {a b : Rat} (C : ByPartsCurves a b)
+section Part
+variable {a b : 𝕜} (C : ByPartsCurves a b)
 
 -- `ofRat_le_ofRat`: same statement as `Moves.Limits.GammaFractions.ofRat_le_ofRat`, kept there (one proof per fact, Dec 17, 2026).
 
-end RatPart
+end Part
 
-section Generic
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe minOfLe
 
 /-- The corner gaps on the k-th grid piece. -/
-def gridCross {a b : α} (C : ByPartsCurves a b) {w : α} (hw : 0 ≤ w) (k : Nat) : Bracket α :=
+def gridCross {a b : 𝕜} (C : ByPartsCurves a b) {w : 𝕜} (hw : 0 ≤ w) (k : Nat) : Bracket 𝕜 :=
   C.crossPair (C.gridIn w k) (C.gridIn w (k + 1)) (C.gridIn_inside hw k) (C.gridIn_inside hw (k + 1))
 
-end Generic
 
-section RatPart
-variable {a b : Rat} (C : ByPartsCurves a b)
+section Part
+variable {a b : 𝕜} (C : ByPartsCurves a b)
 
 section Grid
-variable {w : Rat} (hw : 0 ≤ w)
+variable {w : 𝕜} (hw : 0 ≤ w)
 
 /-- The by-parts gap from the first grid point to the k-th stays within ± w times the stacked corner gaps. -/
 theorem gap_within_stack : ∀ k,
@@ -732,11 +678,11 @@ theorem gap_within_stack : ∀ k,
     have P := C.piece_gap (C.gridIn_inside hw 0).1 (C.gridIn_from_start hw 0) (C.gridIn_inside hw 0).2
     have z : mul (ofRat (C.gridIn w 0 - C.gridIn w 0))
         (C.crossPair _ _ ⟨(C.gridIn_inside hw 0).1, OrderedFieldFacts.le_trans (C.gridIn_from_start hw 0) (C.gridIn_inside hw 0).2⟩
-          ⟨OrderedFieldFacts.le_trans (C.gridIn_inside hw 0).1 (C.gridIn_from_start hw 0), (C.gridIn_inside hw 0).2⟩) ≈ ofRat (0 : Rat) :=
+          ⟨OrderedFieldFacts.le_trans (C.gridIn_inside hw 0).1 (C.gridIn_from_start hw 0), (C.gridIn_inside hw 0).2⟩) ≈ ofRat (0 : 𝕜) :=
       equal_trans (mul_congr ((equal_ofRat_iff _ _).2 fun n => by
-        show (C.gridIn w 0 - C.gridIn w 0) ≤ 0 ∧ (0:Rat) ≤ C.gridIn w 0 - C.gridIn w 0
+        show (C.gridIn w 0 - C.gridIn w 0) ≤ 0 ∧ (0:𝕜) ≤ C.gridIn w 0 - C.gridIn w 0
         constructor <;> constructive_linarith) (equal_refl _)) (zero_mul_equal _)
-    have z2 : mul (ofRat w) (ofRat (0 : Rat)) ≈ ofRat (0 : Rat) := by bracket_ring
+    have z2 : mul (ofRat w) (ofRat (0 : 𝕜)) ≈ ofRat (0 : 𝕜) := by bracket_ring
     constructor
     · exact le_trans (le_of_equal_le (neg_congr (equal_symm z2)) (neg_congr (equal_symm z)) (le_refl _)) P.1
     · exact le_trans P.2 (le_of_equal_le (equal_symm z) (equal_symm z2) (le_refl _))
@@ -744,7 +690,7 @@ theorem gap_within_stack : ∀ k,
     have J := C.gapOn_join (C.gridIn_inside hw 0).1 (C.gridIn_from_start hw k) (C.gridIn_le_succ hw k)
       (C.gridIn_inside hw (k + 1)).2
     have P := C.piece_gap (C.gridIn_inside hw k).1 (C.gridIn_le_succ hw k) (C.gridIn_inside hw (k + 1)).2
-    have c0 : ofRat (0 : Rat) ≤ C.gridCross hw k := C.crossPair_nonneg _ _ _ _ (C.gridIn_le_succ hw k)
+    have c0 : ofRat (0 : 𝕜) ≤ C.gridCross hw k := C.crossPair_nonneg _ _ _ _ (C.gridIn_le_succ hw k)
     have wide : mul (ofRat (C.gridIn w (k + 1) - C.gridIn w k)) (C.gridCross hw k) ≤ mul (ofRat w) (C.gridCross hw k) :=
       bracket_mul_le_mul_of_nonneg (zero_le_ofRat (by have := C.gridIn_le_succ hw k; constructive_linarith)) c0
         (Moves.Limits.GammaFractions.ofRat_le_ofRat (C.gridIn_step_le hw k)) (le_refl _)
@@ -759,13 +705,13 @@ theorem gap_within_stack : ∀ k,
 end Grid
 
 /-- The by-parts gap on the whole of [a, b] is 0. -/
-theorem gapOn_whole_equal_zero : C.gapOn OrderedFieldFacts.le_refl C.le OrderedFieldFacts.le_refl ≈ ofRat (0 : Rat) := by
+theorem gapOn_whole_equal_zero : C.gapOn OrderedFieldFacts.le_refl C.le OrderedFieldFacts.le_refl ≈ ofRat (0 : 𝕜) := by
   have ha : a ≤ a ∧ a ≤ b := ⟨OrderedFieldFacts.le_refl, C.le⟩
   have hb : a ≤ b ∧ b ≤ b := ⟨C.le, OrderedFieldFacts.le_refl⟩
-  let K : Bracket Rat := add (mul (ofRat (2 : Rat)) (mul (mul (C.rising b hb) (C.drop_rising b hb)) (C.drop_falling a ha)))
-    (mul C.scale (mul (ofRat (2 : Rat)) (mul (C.rate_rising b hb) (mul (C.rate_falling a ha) (C.falling a ha)))))
-  have two : ofRat (0 : Rat) ≤ ofRat (2:Rat) := zero_le_ofRat (by decide)
-  have hK : ofRat (0 : Rat) ≤ K := add_nonneg (zero_le_mul two (zero_le_mul (zero_le_mul (C.rising_nonneg _ _)
+  let K : Bracket 𝕜 := add (mul (ofRat (2 : 𝕜)) (mul (mul (C.rising b hb) (C.drop_rising b hb)) (C.drop_falling a ha)))
+    (mul C.scale (mul (ofRat (2 : 𝕜)) (mul (C.rate_rising b hb) (mul (C.rate_falling a ha) (C.falling a ha)))))
+  have two : ofRat (0 : 𝕜) ≤ ofRat (2:𝕜) := zero_le_ofRat (by constructive_linarith)
+  have hK : ofRat (0 : 𝕜) ≤ K := add_nonneg (zero_le_mul two (zero_le_mul (zero_le_mul (C.rising_nonneg _ _)
       (C.drop_rising_nonneg _ _)) (C.drop_falling_nonneg _ _)))
     (zero_le_mul C.scale_nonneg (zero_le_mul two (zero_le_mul (C.rate_rising_nonneg _ _)
       (zero_le_mul (C.rate_falling_nonneg _ _) (C.falling_nonneg _ _)))))
@@ -774,14 +720,14 @@ theorem gapOn_whole_equal_zero : C.gapOn OrderedFieldFacts.le_refl C.le OrderedF
   have hw : 0 ≤ (b - a) * overNext N :=
     yield_product_keeps_sign_above_zero .weak (by have := C.le; constructive_linarith) (OrderedFieldFacts.le_of_lt (overNext_pos N))
   have hend : C.gridIn ((b - a) * overNext N) (N + 1) = b := by
-    have := overNext_pos N
-    have e : ((N:Rat) + 1) * overNext N = 1 := by
-      simp only [overNext]; have : (0:Rat) ≤ N := OrderedFieldFacts.natCast_nonneg
+    have := overNext_pos (𝕜 := 𝕜) N
+    have e : ((N:𝕜) + 1) * overNext N = 1 := by
+      simp only [overNext]; have : (0:𝕜) ≤ N := OrderedFieldFacts.natCast_nonneg
       exact OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
-    have e2 : ((N:Rat) + 1) * ((b - a) * overNext N) = (b - a) * (((N:Rat) + 1) * overNext N) := by constructive_ring
+    have e2 : ((N:𝕜) + 1) * ((b - a) * overNext N) = (b - a) * (((N:𝕜) + 1) * overNext N) := by constructive_ring
     rw [e, OrderedFieldFacts.mul_one] at e2
     unfold gridIn gridAt; rw [OrderedFieldFacts.natCast_add, Lean.Grind.Semiring.natCast_one]
-    rw [show a + ((N:Rat) + 1) * ((b - a) * overNext N) = b by constructive_linarith]
+    rw [show a + ((N:𝕜) + 1) * ((b - a) * overNext N) = b by constructive_linarith]
     exact OrderedFieldFacts.min_eq_left OrderedFieldFacts.le_refl
   have G := C.gap_within_stack hw (N + 1)
   have Eq := C.gapOn_congr (C.gridIn_zero _) hend (C.gridIn_inside hw 0).1 (C.gridIn_from_start hw (N + 1))
@@ -802,16 +748,16 @@ theorem gapOn_whole_equal_zero : C.gapOn OrderedFieldFacts.le_refl C.le OrderedF
       (C.rate_falling_falls _ _ _ _ (C.gridIn_le_succ hw k)) (C.falling_falls _ _ _ _ (C.gridIn_le_succ hw k))) (N + 1)
   have hNb : g (N + 1) ≤ b := (gi (N + 1)).2
   have h0a : a ≤ g 0 := (gi 0).1
-  have m1 : mul (ofRat (2 : Rat)) (mul (mul (C.rising (g (N + 1)) (gi (N + 1))) (C.drop_rising (g (N + 1)) (gi (N + 1))))
+  have m1 : mul (ofRat (2 : 𝕜)) (mul (mul (C.rising (g (N + 1)) (gi (N + 1))) (C.drop_rising (g (N + 1)) (gi (N + 1))))
       (C.drop_falling (g 0) (gi 0))) ≤
-      mul (ofRat (2 : Rat)) (mul (mul (C.rising b hb) (C.drop_rising b hb)) (C.drop_falling a ha)) :=
+      mul (ofRat (2 : 𝕜)) (mul (mul (C.rising b hb) (C.drop_rising b hb)) (C.drop_falling a ha)) :=
     mul_le_mul_left_of_nonneg two (bracket_mul_le_mul_of_nonneg (zero_le_mul (C.rising_nonneg _ _)
       (C.drop_rising_nonneg _ _)) (C.drop_falling_nonneg _ _) (bracket_mul_le_mul_of_nonneg (C.rising_nonneg _ _)
       (C.drop_rising_nonneg _ _) (C.rising_rises _ _ _ _ hNb) (C.drop_rising_rises _ _ _ _ hNb))
       (C.drop_falling_falls _ _ _ _ h0a))
-  have m2 : mul (ofRat (2 : Rat)) (mul (C.rate_rising (g (N + 1)) (gi (N + 1)))
+  have m2 : mul (ofRat (2 : 𝕜)) (mul (C.rate_rising (g (N + 1)) (gi (N + 1)))
       (mul (C.rate_falling (g 0) (gi 0)) (C.falling (g 0) (gi 0)))) ≤
-      mul (ofRat (2 : Rat)) (mul (C.rate_rising b hb) (mul (C.rate_falling a ha) (C.falling a ha))) :=
+      mul (ofRat (2 : 𝕜)) (mul (C.rate_rising b hb) (mul (C.rate_falling a ha) (C.falling a ha))) :=
     mul_le_mul_left_of_nonneg two (bracket_mul_le_mul_of_nonneg (C.rate_rising_nonneg _ _)
       (zero_le_mul (C.rate_falling_nonneg _ _) (C.falling_nonneg _ _)) (C.rate_rising_rises _ _ _ _ hNb)
       (bracket_mul_le_mul_of_nonneg (C.rate_falling_nonneg _ _) (C.falling_nonneg _ _)
@@ -851,14 +797,14 @@ theorem yield_area_by_parts :
         (sub (C.cornerAt a ⟨OrderedFieldFacts.le_refl, C.le⟩) (C.cornerAt b ⟨C.le, OrderedFieldFacts.le_refl⟩)) :=
   id_by_parts C.scale C.gapOn_whole_equal_zero
 
-end RatPart
+end Part
 
 end ByPartsCurves
 
 /-! ## The Γ step's setting: t^s times e^(−t) -/
 
 /-- t^s and e^(−t) on [a, b], 0 < a, with their rates: t^s rises at s·t^s·(1/t), e^(−t) falls at 1·e^(−t). -/
-def powerTimesExp (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {a b : Rat} (ha : 0 < a) (hab : a ≤ b) : ByPartsCurves a b where
+def powerTimesExp (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {a b : 𝕜} (ha : 0 < a) (hab : a ≤ b) : ByPartsCurves a b where
   le := hab
   scale := S
   scale_nonneg := hS
@@ -866,13 +812,13 @@ def powerTimesExp (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {a b : Rat} (ha
   falling t _ := exp (-t)
   rate_rising t ht := powOfNumber t (pos_of_ge ha ht.1) S
   rate_falling t _ := ofRat t⁻¹
-  drop_rising _ _ := ofRat (1 : Rat)
+  drop_rising _ _ := ofRat (1 : 𝕜)
   drop_falling t _ := exp (-t)
   rising_nonneg _ _ := expOfNumber_nonneg _
   falling_nonneg _ ht := (exp_neg_between_zero_and_two_over _ (OrderedFieldFacts.le_of_lt (pos_of_ge ha ht.1))).1
   rate_rising_nonneg _ _ := expOfNumber_nonneg _
   rate_falling_nonneg _ ht := fun _ => yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt (pos_of_ge ha ht.1))
-  drop_rising_nonneg _ _ := zero_le_ofRat (by decide)
+  drop_rising_nonneg _ _ := zero_le_ofRat (by constructive_linarith)
   drop_falling_nonneg _ ht := (exp_neg_between_zero_and_two_over _ (OrderedFieldFacts.le_of_lt (pos_of_ge ha ht.1))).1
   rate_rising_rises _ _ _ _ hxy := pow_rises S hS _ _ hxy
   rate_falling_falls _ _ hx _ hxy := fun _ => inv_le_inv_of_le (pos_of_ge ha hx.1) hxy
@@ -889,65 +835,56 @@ def powerTimesExp (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {a b : Rat} (ha
 under t^(s−1)·e^(−t), plus a^s·e^(−a), minus b^s·e^(−b) (Γ(s + 1) = s·Γ(s) on a piece).
     Was: yield power times exp area by parts (now this setting of yield area by parts, Brennan's move review,
     Dec 14, 2026: "Generalize it"). -/
-theorem yield_area_by_parts_of_power_times_exp (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {a b : Rat} (ha : 0 < a) (hab : a ≤ b) :
+theorem yield_area_by_parts_of_power_times_exp (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {a b : 𝕜} (ha : 0 < a) (hab : a ≤ b) :
     stepPiece S hS ha hab ≈
       add (mul S (gammaPiece S hS ha hab)) (sub (cornerTerm S ha) (cornerTerm S (lt_le_trans ha hab))) := by
   have M := (powerTimesExp S hS ha hab).yield_area_by_parts
   refine equal_trans (BoxHeights.area_equal_of_same_heights _ _ fun t ht => ?_) M
-  show mul (powOfNumber t _ S) (exp (-t)) ≈ mul (mul (powOfNumber t _ S) (ofRat (1 : Rat))) (exp (-t))
+  show mul (powOfNumber t _ S) (exp (-t)) ≈ mul (mul (powOfNumber t _ S) (ofRat (1 : 𝕜))) (exp (-t))
   bracket_ring
 
 
 /-! ## Sliced across: t^s·e^(−t) is Γ(s + 1)'s height -/
 
-theorem zero_le_add_one {S : Bracket Rat} (hS : ofRat (0 : Rat) ≤ S) : ofRat (0 : Rat) ≤ add S (ofRat (1 : Rat)) :=
-  le_trans hS (le_add_of_zero_le (zero_le_ofRat (by decide)))
+theorem zero_le_add_one {S : Bracket 𝕜} (hS : ofRat (0 : 𝕜) ≤ S) : ofRat (0 : 𝕜) ≤ add S (ofRat (1 : 𝕜)) :=
+  le_trans hS (le_add_of_zero_le (zero_le_ofRat (by constructive_linarith)))
 
-section Generic
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 
-theorem id_cancel (U V : Bracket α) {t : α} (e : t * t⁻¹ = 1) :
+theorem id_cancel (U V : Bracket 𝕜) {t : 𝕜} (e : t * t⁻¹ = 1) :
     mul (mul U (ofRat t)) (mul (ofRat t⁻¹) V) ≈ mul U V :=
   equal_of_points fun n => ⟨_, _, mul_holds (mul_holds (holds_lo U n) (ofRat_holds t n))
     (mul_holds (ofRat_holds t⁻¹ n) (holds_lo V n)), mul_holds (holds_lo U n) (holds_lo V n), by
       rw [show U.lo n * t * (t⁻¹ * V.lo n) = U.lo n * V.lo n * (t * t⁻¹) by constructive_ring, e,
         OrderedFieldFacts.mul_one]⟩
 
-end Generic
 
 /-- The area under t^s·e^(−t) is the area under Γ(s + 1)'s height t^(s+1)·e^(−t)/t. -/
-theorem stepPiece_equal_gammaPiece_succ (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {a b : Rat} (ha : 0 < a) (hab : a ≤ b) :
-    stepPiece S hS ha hab ≈ gammaPiece (add S (ofRat (1 : Rat))) (zero_le_add_one hS) ha hab :=
+theorem stepPiece_equal_gammaPiece_succ (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {a b : 𝕜} (ha : 0 < a) (hab : a ≤ b) :
+    stepPiece S hS ha hab ≈ gammaPiece (add S (ofRat (1 : 𝕜))) (zero_le_add_one hS) ha hab :=
   BoxHeights.area_equal_of_same_heights _ _ fun t ht => by
     have ht0 : 0 < t := pos_of_ge ha ht.1
-    have P : powOfNumber t ht0 (add S (ofRat (1 : Rat))) ≈ mul (powOfNumber t ht0 S) (ofRat t) :=
-      equal_trans (powOfNumber_add_equal_mul t ht0 S (ofRat (1 : Rat))) (mul_congr (equal_refl _) (powOfNumber_one_equal ht0))
+    have P : powOfNumber t ht0 (add S (ofRat (1 : 𝕜))) ≈ mul (powOfNumber t ht0 S) (ofRat t) :=
+      equal_trans (powOfNumber_add_equal_mul t ht0 S (ofRat (1 : 𝕜))) (mul_congr (equal_refl _) (powOfNumber_one_equal ht0))
     exact equal_symm (equal_trans (mul_congr P (equal_refl (fallingPart t)))
       (id_cancel _ _ (OrderedFieldFacts.mul_inv_cancel t (OrderedFieldFacts.ne_of_gt ht0))))
 
 /-- **Γ(s + 1) = s·Γ(s) on [a, b]**, with the two corner terms. -/
-theorem gammaPiece_succ_equal (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {a b : Rat} (ha : 0 < a) (hab : a ≤ b) :
-    gammaPiece (add S (ofRat (1 : Rat))) (zero_le_add_one hS) ha hab ≈
+theorem gammaPiece_succ_equal (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {a b : 𝕜} (ha : 0 < a) (hab : a ≤ b) :
+    gammaPiece (add S (ofRat (1 : 𝕜))) (zero_le_add_one hS) ha hab ≈
       add (mul S (gammaPiece S hS ha hab)) (sub (cornerTerm S ha) (cornerTerm S (lt_le_trans ha hab))) :=
   equal_trans (equal_symm (stepPiece_equal_gammaPiece_succ S hS ha hab)) (yield_area_by_parts_of_power_times_exp S hS ha hab)
 
 /-! ## Out to both ends: the corners vanish -/
 
-theorem cornerTerm_nonneg (S : Bracket Rat) {t : Rat} (ht : 0 < t) : ofRat (0 : Rat) ≤ cornerTerm S ht :=
+theorem cornerTerm_nonneg (S : Bracket 𝕜) {t : 𝕜} (ht : 0 < t) : ofRat (0 : 𝕜) ≤ cornerTerm S ht :=
   zero_le_mul (expOfNumber_nonneg _) (exp_neg_between_zero_and_two_over t (OrderedFieldFacts.le_of_lt ht)).1
 
-section Generic
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 
 /-- Proof: with X = (σσ)⁻¹ and Y = m⁻¹, the box's inverse is 8·X·Y·Y (it times the box is 1), so the left side is
     16·X·Y·Y, at most 32·X·Y because Y ≤ 1. -/
-theorem near_corner_numeric {σ m : α} (hσ : 0 < σ) (hm : 1 ≤ m) :
+theorem near_corner_numeric {σ m : 𝕜} (hσ : 0 < σ) (hm : 1 ≤ m) :
     (m * (1/2) * σ * (m * (1/2) * σ) * (1/2))⁻¹ * 2 ≤ 32 * (σ * σ)⁻¹ * m⁻¹ := by
-  have h01 := OrderedFieldFacts.zero_lt_one (α := α)
+  have h01 := OrderedFieldFacts.zero_lt_one (α := 𝕜)
   have hss : 0 < σ * σ := OrderedFieldFacts.mul_pos hσ hσ
   have hm0 : 0 < m := by constructive_linarith
   have hX := OrderedFieldFacts.inv_pos_of_pos hss
@@ -973,17 +910,16 @@ theorem near_corner_numeric {σ m : α} (hσ : 0 < σ) (hm : 1 ≤ m) :
   have k := OrderedFieldFacts.mul_le_mul_of_nonneg_left hY1 hXY
   rw [eZ]; constructive_linarith
 
-end Generic
 
 /-- The corner at the inner end 2^(−(j+1)) is at most 32/σ² · 1/(j+1). -/
-theorem inner_corner_le (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {σ : Rat} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ S) (j : Nat) :
+theorem inner_corner_le (S : Bracket 𝕜) (hS : ofRat (0 : 𝕜) ≤ S) {σ : 𝕜} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ S) (j : Nat) :
     cornerTerm S (innerEnd_pos j) ≤ ofRat (nearConst σ * overNext j) := by
   have hU := pow_inv_two_pow_le S hS hσ0 hσ (j + 1) (by constructive_linarith) (innerEnd_pos j)
-  have hV : exp (-innerEnd j) ≤ ofRat (2 : Rat) :=
+  have hV : exp (-innerEnd j) ≤ ofRat (2 : 𝕜) :=
     le_trans (exp_neg_between_zero_and_two_over _ (OrderedFieldFacts.le_of_lt (innerEnd_pos j))).2 (fun _ => by
-      show 2 * (1 + innerEnd j)⁻¹ ≤ (2:Rat)
-      have h0 := innerEnd_pos j
-      have hp : (0:Rat) < 1 + innerEnd j := by constructive_linarith
+      show 2 * (1 + innerEnd j)⁻¹ ≤ (2:𝕜)
+      have h0 := innerEnd_pos (𝕜 := 𝕜) j
+      have hp : (0:𝕜) < 1 + innerEnd j := by constructive_linarith
       have hy := OrderedFieldFacts.inv_pos_of_pos hp
       have e := OrderedFieldFacts.inv_mul_cancel (1 + innerEnd j) (OrderedFieldFacts.ne_of_gt hp)
       have := OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt hy) (OrderedFieldFacts.le_of_lt h0)
@@ -994,67 +930,61 @@ theorem inner_corner_le (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {σ : Rat
   show _ ≤ _
   simp only [ofRat, nearConst, overNext]
   rw [expTerm_two]
-  have hm : (1:Rat) ≤ ((j + 1 : Nat) : Rat) := by
-    have := OrderedFieldFacts.natCast_le_natCast_of_le (α := Rat) (show 1 ≤ j + 1 from Nat.succ_le_succ (Nat.zero_le j))
+  have hm : (1:𝕜) ≤ ((j + 1 : Nat) : 𝕜) := by
+    have := OrderedFieldFacts.natCast_le_natCast_of_le (α := 𝕜) (show 1 ≤ j + 1 from Nat.succ_le_succ (Nat.zero_le j))
     rw [Lean.Grind.Semiring.natCast_one] at this; exact this
   have := near_corner_numeric hσ0 hm
   rw [OrderedFieldFacts.natCast_add, Lean.Grind.Semiring.natCast_one] at this ⊢
   exact this
 
 /-- The corner at the outer end j + 1 is at most (K+1)!/(j+1) when s ≤ K. -/
-theorem outer_corner_le (S : Bracket Rat) {K : Nat} (hK : S ≤ ofRat (K : Rat)) (j : Nat) :
-    cornerTerm S (lt_le_trans (by decide +kernel) (one_le_outerEnd j)) ≤ ofRat ((fact (K + 1) : Rat) * overNext j) := by
-  have hb : (0:Rat) < outerEnd j := OrderedFieldFacts.lt_of_lt_of_le OrderedFieldFacts.zero_lt_one (one_le_outerEnd j)
+theorem outer_corner_le (S : Bracket 𝕜) {K : Nat} (hK : S ≤ ofRat (K : 𝕜)) (j : Nat) :
+    cornerTerm S (lt_le_trans (by constructive_linarith) (one_le_outerEnd j)) ≤ ofRat ((fact (K + 1) : 𝕜) * overNext j) := by
+  have hb : (0:𝕜) < outerEnd j := OrderedFieldFacts.lt_of_lt_of_le OrderedFieldFacts.zero_lt_one (one_le_outerEnd j)
   have hU := pow_le_whole_of_one_le S hK hb (one_le_outerEnd j)
-  have hV : exp (-outerEnd j) ≤ ofRat ((expTerm (outerEnd j) (K + 1))⁻¹) :=
+  have hV : exp (-outerEnd j) ≤ ofRat ((expTerm (outerEnd (𝕜 := 𝕜) j) (K + 1))⁻¹) :=
     le_of_equal_le (expOfNumber_ofRat_equal _) (equal_refl _) (expOfNumber_le_inv_expTerm hb (le_refl _) (K + 1))
   refine le_trans (le_of_equal_le (equal_refl _) (mul_ofRat_equal _ _)
     (bracket_mul_le_mul_of_nonneg (expOfNumber_nonneg _)
       (exp_neg_between_zero_and_two_over _ (OrderedFieldFacts.le_of_lt hb)).1 hU hV)) (fun _ => ?_)
   show _ ≤ _
   simp only [ofRat]
-  have hF : (0:Rat) < (fact (K + 1) : Rat) := OrderedFieldFacts.natCast_pos.mpr (fact_pos (K + 1))
-  have hE : expTerm (outerEnd j) (K + 1) = outerEnd j ^ K * outerEnd j * (fact (K + 1) : Rat)⁻¹ := by
-    have := expTerm_mul_fact (outerEnd j) (K + 1)
+  have hF : (0:𝕜) < (fact (K + 1) : 𝕜) := OrderedFieldFacts.natCast_pos.mpr (fact_pos (K + 1))
+  have hE : expTerm (outerEnd j) (K + 1) = outerEnd j ^ K * outerEnd j * (fact (K + 1) : 𝕜)⁻¹ := by
+    have := expTerm_mul_fact (outerEnd (𝕜 := 𝕜) j) (K + 1)
     rw [OrderedFieldFacts.pow_succ] at this
     have hFi := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hF)
     rw [← this, OrderedFieldFacts.mul_assoc, hFi, OrderedFieldFacts.mul_one]
   have hP := pow_pos_of_pos hb K
-  have e : overNext j = (outerEnd j)⁻¹ := rfl
+  have e : (overNext j : 𝕜) = (outerEnd j)⁻¹ := rfl
   rw [hE, e]
-  have : outerEnd j ^ K * (outerEnd j ^ K * outerEnd j * (fact (K + 1) : Rat)⁻¹)⁻¹ =
-      (fact (K + 1) : Rat) * (outerEnd j)⁻¹ := by
+  have : outerEnd j ^ K * (outerEnd j ^ K * outerEnd j * (fact (K + 1) : 𝕜)⁻¹)⁻¹ =
+      (fact (K + 1) : 𝕜) * (outerEnd j)⁻¹ := by
     have hPi := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hP)
     rw [OrderedFieldFacts.inv_mul_rev, OrderedFieldFacts.inv_mul_rev, OrderedFieldFacts.inv_inv]
-    rw [show ∀ u v w z : Rat, u * (v * (w * z)) = (u * z) * (v * w) from fun _ _ _ _ => by constructive_ring, hPi,
+    rw [show ∀ u v w z : 𝕜, u * (v * (w * z)) = (u * z) * (v * w) from fun _ _ _ _ => by constructive_ring, hPi,
       OrderedFieldFacts.one_mul]
   rw [this]; exact OrderedFieldFacts.le_refl
 
 
 -- `id_mul_add`: same statement as `Moves.Limits.Bracket.mul_add`, kept there (one proof per fact, Dec 17, 2026).
 
-section Generic
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE maxOfLe
 
-theorem id_solve {A P Ea Eb : Bracket α} (h : A ≈ add P (sub Ea Eb)) : P ≈ add A (sub Eb Ea) := by
+theorem id_solve {A P Ea Eb : Bracket 𝕜} (h : A ≈ add P (sub Ea Eb)) : P ≈ add A (sub Eb Ea) := by
   refine equal_trans ?_ (add_congr (equal_symm h) (equal_refl _))
   bracket_ring
 
-theorem sub_le_sub_bounds {A B : Bracket α} {a b : α} (hA : A ≤ ofRat a) (hB : ofRat b ≤ B) :
+theorem sub_le_sub_bounds {A B : Bracket 𝕜} {a b : 𝕜} (hA : A ≤ ofRat a) (hB : ofRat b ≤ B) :
     sub A B ≤ sub (ofRat a) (ofRat b) := add_le_add hA (neg_anti hB)
 
-theorem tail_collect (M : Bracket α) {h a q : α} (hq : h + a ≤ q) :
-    add (add M (ofRat h)) (sub (ofRat a) (ofRat (0 : α))) ≤ add M (ofRat q) := fun n => by
+theorem tail_collect (M : Bracket 𝕜) {h a q : 𝕜} (hq : h + a ≤ q) :
+    add (add M (ofRat h)) (sub (ofRat a) (ofRat (0 : 𝕜))) ≤ add M (ofRat q) := fun n => by
   have := M.lo_le_hi n; show M.lo n + h + (a + -0) ≤ M.hi n + q; constructive_linarith
 
-theorem tail_collect' (M : Bracket α) {h a q : α} (hq : a + h ≤ q) :
-    add (add M (sub (ofRat a) (ofRat (0 : α)))) (ofRat h) ≤ add M (ofRat q) := fun n => by
+theorem tail_collect' (M : Bracket 𝕜) {h a q : 𝕜} (hq : a + h ≤ q) :
+    add (add M (sub (ofRat a) (ofRat (0 : 𝕜)))) (ofRat h) ≤ add M (ofRat q) := fun n => by
   have := M.lo_le_hi n; show M.lo n + (a + -0) + h ≤ M.hi n + q; constructive_linarith
 
-end Generic
 
 /-- **Γ(s + 1) = s·Γ(s)** for every number s > 0.
 
@@ -1063,22 +993,22 @@ and the corners vanish at both ends.
 
 Formal: for s ≥ σ > 0, Γ(s + 1) = s·Γ(s), with both sides the areas out to infinity of
 page 9.2.5.4.33. Mathlib `Real.Gamma_add_one`. -/
-theorem gamma_of_number_add_one_equal_mul (S : Bracket Rat) {σ : Rat} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ S) :
-    gammaOfNumber (add S (ofRat (1 : Rat))) hσ0 (le_trans hσ (le_add_of_zero_le (zero_le_ofRat (by decide)))) ≈
+theorem gamma_of_number_add_one_equal_mul (S : Bracket 𝕜) {σ : 𝕜} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ S) :
+    gammaOfNumber (add S (ofRat (1 : 𝕜))) hσ0 (le_trans hσ (le_add_of_zero_le (zero_le_ofRat (by constructive_linarith)))) ≈
       mul S (gammaOfNumber S hσ0 hσ) := by
   have hS := zero_le_of_above hσ0 hσ
   have hT : 0 ≤ nearConst σ + farConst (wholeAbove (S.hi 0)) := by
-    have := nearConst_nonneg hσ0; have := farConst_nonneg (wholeAbove (S.hi 0)); constructive_linarith
-  have hsh : (0:Rat) ≤ S.hi 0 := hS 0
-  have hF : (0:Rat) ≤ (fact (wholeAbove (S.hi 0) + 1) : Rat) := OrderedFieldFacts.natCast_nonneg
-  have hC : 0 ≤ S.hi 0 * (nearConst σ + farConst (wholeAbove (S.hi 0))) + nearConst σ + (fact (wholeAbove (S.hi 0) + 1) : Rat) := by
+    have := nearConst_nonneg hσ0; have := farConst_nonneg (𝕜 := 𝕜) (wholeAbove (S.hi 0)); constructive_linarith
+  have hsh : (0:𝕜) ≤ S.hi 0 := hS 0
+  have hF : (0:𝕜) ≤ (fact (wholeAbove (S.hi 0) + 1) : 𝕜) := OrderedFieldFacts.natCast_nonneg
+  have hC : 0 ≤ S.hi 0 * (nearConst σ + farConst (wholeAbove (S.hi 0))) + nearConst σ + (fact (wholeAbove (S.hi 0) + 1) : 𝕜) := by
     have := OrderedFieldFacts.mul_nonneg hsh hT; have := nearConst_nonneg hσ0; constructive_linarith
   unfold gammaOfNumber
   refine toInfinity_equal_of_close _ _
-    (fun j => (S.hi 0 * (nearConst σ + farConst (wholeAbove (S.hi 0))) + nearConst σ + (fact (wholeAbove (S.hi 0) + 1) : Rat)) *
+    (fun j => (S.hi 0 * (nearConst σ + farConst (wholeAbove (S.hi 0))) + nearConst σ + (fact (wholeAbove (S.hi 0) + 1) : 𝕜)) *
       overNext j) (overNext_small _ hC) (fun j => ?_)
-  show gammaStep (add S (ofRat (1 : Rat))) (zero_le_add_one hS) j ≤ _ ∧ _ ≤ add (gammaStep (add S (ofRat (1 : Rat))) (zero_le_add_one hS) j) _
-  have hj := overNext_pos j
+  show gammaStep (add S (ofRat (1 : 𝕜))) (zero_le_add_one hS) j ≤ _ ∧ _ ≤ add (gammaStep (add S (ofRat (1 : 𝕜))) (zero_le_add_one hS) j) _
+  have hj := overNext_pos (𝕜 := 𝕜) j
   have BP := gammaPiece_succ_equal S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)
   have W := Moves.Limits.ToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity
     (gammaOutward S hS hσ0 hσ (le_wholeAbove S)) j
@@ -1096,15 +1026,15 @@ theorem gamma_of_number_add_one_equal_mul (S : Bracket Rat) {σ : Rat} (hσ0 : 0
       add (gammaOfNumber S hσ0 hσ) (ofRat ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j)) := W.1
   have W2 : gammaOfNumber S hσ0 hσ ≤
       add (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)) (ofRat ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j)) := W.2
-  have BP' : (gammaStep (add S (ofRat (1 : Rat))) (zero_le_add_one hS) j) ≈ add (mul S (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j))) (sub (cornerTerm S (innerEnd_pos j)) (cornerTerm S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j)))) := BP
+  have BP' : (gammaStep (add S (ofRat (1 : 𝕜))) (zero_le_add_one hS) j) ≈ add (mul S (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j))) (sub (cornerTerm S (innerEnd_pos j)) (cornerTerm S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j)))) := BP
   have s2 : mul S (add (gammaOfNumber S hσ0 hσ) (ofRat ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j))) ≤ add (mul S (gammaOfNumber S hσ0 hσ)) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j))) :=
     le_of_equal_le (equal_symm (Moves.Limits.Bracket.mul_add S (gammaOfNumber S hσ0 hσ) (ofRat ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j)))) (equal_refl _) (add_le_add (le_refl _) mS)
-  have up : (gammaStep (add S (ofRat (1 : Rat))) (zero_le_add_one hS) j) ≤ add (add (mul S (gammaOfNumber S hσ0 hσ)) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j)))) (sub (cornerTerm S (innerEnd_pos j)) (cornerTerm S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j)))) :=
+  have up : (gammaStep (add S (ofRat (1 : 𝕜))) (zero_le_add_one hS) j) ≤ add (add (mul S (gammaOfNumber S hσ0 hσ)) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j)))) (sub (cornerTerm S (innerEnd_pos j)) (cornerTerm S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j)))) :=
     le_of_equal_le (equal_symm BP') (equal_refl _)
       (add_le_add (le_trans (mul_le_mul_left_of_nonneg hS W1) s2) (le_refl _))
   have s4 : mul S (add (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)) (ofRat ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j))) ≤ add (mul S (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j))) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j))) :=
     le_of_equal_le (equal_symm (Moves.Limits.Bracket.mul_add S (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)) (ofRat ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j)))) (equal_refl _) (add_le_add (le_refl _) mS)
-  have dn : mul S (gammaOfNumber S hσ0 hσ) ≤ add (add (gammaStep (add S (ofRat (1 : Rat))) (zero_le_add_one hS) j) (sub (cornerTerm S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j))) (cornerTerm S (innerEnd_pos j)))) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j))) :=
+  have dn : mul S (gammaOfNumber S hσ0 hσ) ≤ add (add (gammaStep (add S (ofRat (1 : 𝕜))) (zero_le_add_one hS) j) (sub (cornerTerm S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j))) (cornerTerm S (innerEnd_pos j)))) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j))) :=
     le_trans (le_trans (mul_le_mul_left_of_nonneg hS W2) s4)
       (add_le_add (le_of_equal_le (equal_refl _) (id_solve BP') (le_refl _)) (le_refl _))
   have hF0 := OrderedFieldFacts.mul_nonneg hF (OrderedFieldFacts.le_of_lt hj)
@@ -1115,5 +1045,7 @@ theorem gamma_of_number_add_one_equal_mul (S : Bracket Rat) {σ : Rat} (hσ0 : 0
   · refine le_trans dn (le_trans (add_le_add (add_le_add (le_refl _) (sub_le_sub_bounds hEb hEa0)) (le_refl _))
       (tail_collect' _ ?_))
     constructive_linarith
+
+end Generic
 
 end Moves.Limits.GammaStepOfNumber

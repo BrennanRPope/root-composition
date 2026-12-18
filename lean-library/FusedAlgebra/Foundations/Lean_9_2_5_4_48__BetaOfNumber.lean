@@ -223,7 +223,7 @@ theorem near_shell_le (hC : ofRat (0 : Rat) ≤ add A B) (k : Nat) (hx : 0 < ((2
     le_trans (rising_falling_area_at_most_corner_box (betaShape A (add A B) (zero_le_of_above ha0 ha) hC hx hxy)
     (pow_inv_two_pow_le A (zero_le_of_above ha0 ha) ha0 ha (k + 1) (by constructive_linarith) _) (betaFalling_le _ hC hx)) (fun n => by
       show _ ≤ _
-      have hw := two_pow_pos (k + 1)
+      have hw := two_pow_pos (𝕜 := Rat) (k + 1)
       simp only [ofRat]
       rw [expTerm_two, Rat.pow_succ (2:Rat) (k + 1)]
       exact inner_numeric ha0 (show (1:Rat) ≤ ((k + 1 : Nat) : Rat) by
@@ -259,7 +259,7 @@ end Generic
 
 theorem doublingEnd_pos (j : Nat) : 0 < (doublingEnd j : Rat) := two_pow_pos (j + 1)
 
-theorem innerEnd_le_doublingEnd (j : Nat) : innerEnd j ≤ doublingEnd j :=
+theorem innerEnd_le_doublingEnd (j : Nat) : innerEnd (𝕜 := Rat) j ≤ doublingEnd j :=
   OrderedFieldFacts.le_trans (innerEnd_le_one j) (one_le_two_pow (j + 1))
 
 include ha0 ha hb0 hb hK in
