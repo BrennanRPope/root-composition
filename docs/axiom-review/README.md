@@ -19,7 +19,8 @@ Most axioms pass. The work left is in four places, ordered by how much each woul
 1. **Axiom 6 could become a core result.** It is now proved from three smaller pieces (axiom 2b's own zero,
    locality, no signalling), which by the code-smell rule means it is no longer one assumption but a result. What it
    would take: name locality and no signalling as single-purpose pieces, at least one of them derived (below), and
-   move axiom 6 to section 2 as a core result.
+   move axiom 6 to section 2 as a core result. *Since then (Dec 18):* locality became axiom 3a, no signalling was derived from it
+   and counting by members (rounds 10 to 12, every dial), and axiom 6 moved to core result 2.11 (Brennan: "Merge it").
 2. **Axiom 3 does three jobs.** It says an update reads only a point and its neighbours, that the update moves toward
    them, and (as C82 reads it) that neighbours settle to exact agreement. The first is the same locality axiom 6's
    proof uses, so splitting it out would serve both. *Taken up Dec 18, 2026* (Brennan: "Yes"): locality is now

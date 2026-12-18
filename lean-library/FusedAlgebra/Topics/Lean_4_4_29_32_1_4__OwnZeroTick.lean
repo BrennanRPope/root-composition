@@ -69,6 +69,11 @@
      the empty slot is that the far cell's unlinked values are not an input either
      (`unlinked_far_values_read_nothing`, `readingNoSignal_of_local_padded`). `reading_on_line` and
      `reading_is_quadratic` now take the parallelogram rule (`ParallelogramReading`) instead of rule 2 (refactor).
+  O. Round 12. Axiom 6 on every dial: the multiples of a step g under a + b + k·a·b add their counts for every k
+     (`dialMultiple_meet`; dial 0 is n·g, `dialMultiple_zero`), so the derivation moves over unchanged to any values
+     counted in steps (`StepCoords`, `pull_is_meeting_on`; from locality itself, `pull_is_meeting_local_on`). Values along a step are evenly spaced only when k·g² = 0
+     (`dialMultiple_evenly_spaced_iff`), so round 6's reading counts steps. Miss kept: with totals in values the dial-k
+     meeting signals exactly when k ≠ 0 (`dialMeet_noSignal_iff`); its pair-pick term is the cross term.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -1282,5 +1287,163 @@ theorem unlinked_far_values_read_nothing (G : Int × Int → Int)
 theorem readingNoSignal_of_local_padded (G : Int × Int → Int) (hl : LocalReading G)
     (h : ∀ u v : Int × Int, sumOver G [u, v] = sumOver G [u, v, (0, 0), (0, 0)]) : ReadingNoSignal G :=
   (localReading_iff_readingNoSignal G).1 ⟨hl, unlinked_far_values_read_nothing G h⟩
+
+/-! ## O. Round 12: axiom 6 on every dial (Dec 18, 2026)
+
+Everything above is on dial 0, where meeting is plain adding. On dial k a meeting is a ∘ₖ b = a + b + k·a·b, so one
+argument for every k has to say what the dial's whole numbers are. They are the multiples of one step g under the
+dial's own operation, aₙ = g ∘ₖ g ∘ₖ … (n times), and those add their counts: aₙ ∘ₖ aₘ = aₙ₊ₘ for every k
+(`dialMultiple_meet`); on dial 0, aₙ = n·g. So the dial's values are counted in steps, and the whole derivation moves
+over unchanged to any values counted in steps (`StepCoords`, `pull_is_meeting_on`): own zero through the dial's
+operation, differences through its undo, no signalling with totals counted in steps, and the pull is the rest met with
+a meeting of the two differences, all on the dial's own operation. Miss kept: if the totals add the dial's values
+instead of its steps, the dial-k meeting of the two differences carries axiom 1c's pair-pick term k·d₁·d₂, which is
+exactly the cross term, and it signals for every k ≠ 0 and only then (`dialMeet_noSignal_iff`). -/
+
+/-- **The dial's whole numbers along a step.** Plain words: the step g met with itself n times on dial k. Formally:
+a₀ = 0 and aₙ₊₁ = aₙ ∘ₖ g = aₙ + g + k·aₙ·g; on dial 0 it is n·g, and 1 + k·aₙ = (1 + k·g)ⁿ. -/
+def dialMultiple (k g : Int) : Nat → Int
+  | 0 => 0
+  | n + 1 => dialMultiple k g n + g + k * dialMultiple k g n * g
+
+/-- **Multiples add their counts, on every dial.** aₙ ∘ₖ aₘ = aₙ₊ₘ for all k, g, n, m: the dial's operation on its
+own whole numbers is adding steps. -/
+theorem dialMultiple_meet (k g : Int) (n m : Nat) :
+    dialMultiple k g n + dialMultiple k g m + k * dialMultiple k g n * dialMultiple k g m =
+      dialMultiple k g (n + m) := by
+  induction m with
+  | zero => simp only [dialMultiple, Nat.add_zero]; constructive_ring
+  | succ m ih =>
+    rw [← Nat.add_assoc]
+    simp only [dialMultiple]
+    rw [← ih]
+    constructive_ring
+
+/-- On dial 0 the multiples are plain: aₙ = n·g. -/
+theorem dialMultiple_zero (g : Int) (n : Nat) : dialMultiple 0 g n = (n : Int) * g := by
+  induction n with
+  | zero => simp only [dialMultiple]; rw [Int.natCast_zero, Int.zero_mul]
+  | succ n ih =>
+    simp only [dialMultiple, ih]
+    rw [Int.natCast_succ]
+    constructive_ring
+
+/-- **Values counted in steps.** Plain words: a set of values with an operation, where every value is a whole number
+of steps and meeting two values adds their steps; the dial's whole numbers along a step are one (`dialMultiple_meet`),
+plain whole numbers on dial 0 another. Formally: an operation op with a bijection to ℤ carrying op to +. -/
+structure StepCoords (X : Type) where
+  op : X → X → X
+  toSteps : X → Int
+  ofSteps : Int → X
+  to_of : ∀ n, toSteps (ofSteps n) = n
+  of_to : ∀ a, ofSteps (toSteps a) = a
+  to_op : ∀ a b, toSteps (op a b) = toSteps a + toSteps b
+
+/-- The zero and the undo of values counted in steps. -/
+def StepCoords.zero {X : Type} (D : StepCoords X) : X := D.ofSteps 0
+def StepCoords.undo {X : Type} (D : StepCoords X) (a : X) : X := D.ofSteps (-(D.toSteps a))
+
+theorem StepCoords.ext {X : Type} (D : StepCoords X) {a b : X} (h : D.toSteps a = D.toSteps b) : a = b := by
+  rw [← D.of_to a, ← D.of_to b, h]
+
+theorem StepCoords.ofSteps_add {X : Type} (D : StepCoords X) (m n : Int) :
+    D.ofSteps (m + n) = D.op (D.ofSteps m) (D.ofSteps n) := by
+  apply D.ext
+  rw [D.to_op, D.to_of, D.to_of, D.to_of]
+
+/-- A built value evaluated with the values' own operation, undo and zero. -/
+def Built.evalOn {X : Type} (D : StepCoords X) (d1 d2 : X) : Built → X
+  | .left => d1
+  | .right => d2
+  | .zero => D.zero
+  | .meet a b => D.op (a.evalOn D d1 d2) (b.evalOn D d1 d2)
+  | .undo a => D.undo (a.evalOn D d1 d2)
+
+theorem Built.evalOn_steps {X : Type} (D : StepCoords X) (d1 d2 : X) (t : Built) :
+    D.toSteps (t.evalOn D d1 d2) = t.eval (D.toSteps d1) (D.toSteps d2) := by
+  induction t with
+  | left => rfl
+  | right => rfl
+  | zero => simp only [Built.evalOn, Built.eval, StepCoords.zero, D.to_of]
+  | meet a b ha hb => simp only [Built.evalOn, Built.eval, D.to_op, ha, hb]
+  | undo a ha => simp only [Built.evalOn, Built.eval, StepCoords.undo, D.to_of, ha]
+
+/-- **Axiom 6 on any values counted in steps.** A pull that keeps the frame's own zero through the values' operation
+and sends no signal, with totals counted in steps, is the rest met with a value built by meetings from the two
+differences (each the undo of the cell met with a neighbour). One argument for every dial. -/
+theorem pull_is_meeting_on {X : Type} (D : StepCoords X) (P : X → X → X → X)
+    (hz : ∀ c x l r, P (D.op c x) (D.op c l) (D.op c r) = P x l r)
+    (hn : PairNoSignal (fun v => D.toSteps (P D.zero (D.ofSteps v.1) (D.ofSteps v.2)))) :
+    ∃ t : Built, ∀ x l r, P x l r =
+      D.op (P D.zero D.zero D.zero) (t.evalOn D (D.op (D.undo x) l) (D.op (D.undo x) r)) := by
+  let P' : Int → Int → Int → Int := fun x l r => D.toSteps (P (D.ofSteps x) (D.ofSteps l) (D.ofSteps r))
+  have hz' : KeepsOwnZero P' := by
+    intro c x l r
+    show D.toSteps (P (D.ofSteps (c + x)) (D.ofSteps (c + l)) (D.ofSteps (c + r))) = _
+    rw [D.ofSteps_add, D.ofSteps_add, D.ofSteps_add, hz]
+  obtain ⟨t, ht⟩ := pull_is_meeting P' hz' hn
+  refine ⟨t, fun x l r => D.ext ?_⟩
+  have e := ht (D.toSteps x) (D.toSteps l) (D.toSteps r)
+  simp only [P', D.of_to] at e
+  rw [e, D.to_op, Built.evalOn_steps, D.to_op, D.to_op]
+  simp only [StepCoords.undo, StepCoords.zero, D.to_of]
+  have a : -D.toSteps x + D.toSteps l = D.toSteps l - D.toSteps x := by constructive_ring
+  have b : -D.toSteps x + D.toSteps r = D.toSteps r - D.toSteps x := by constructive_ring
+  rw [a, b]
+
+/-- **A pull is a meeting with the neighbours, on every dial (core result 2.11).** Plain words: on any values
+counted in steps, a dial's whole numbers along a step among them, a pull that keeps the frame's own zero (axiom 2b)
+and whose tick, in steps, is local (axiom 3a) and counted member by member (axiom 1b) is the rest met with a meeting of
+the two differences. Formally: for D : StepCoords X and P : X → X → X → X with
+P (c ∘ x) (c ∘ l) (c ∘ r) = P x l r and LocalPairTick (s ∘ P e ∘ s⁻¹), there is t : Built with
+P x l r = P e e e ∘ t(⊖x ∘ l, ⊖x ∘ r) for all x, l, r. -/
+theorem pull_is_meeting_local_on {X : Type} (D : StepCoords X) (P : X → X → X → X)
+    (hz : ∀ c x l r, P (D.op c x) (D.op c l) (D.op c r) = P x l r)
+    (hl : LocalPairTick (fun v => D.toSteps (P D.zero (D.ofSteps v.1) (D.ofSteps v.2)))) :
+    ∃ t : Built, ∀ x l r, P x l r =
+      D.op (P D.zero D.zero D.zero) (t.evalOn D (D.op (D.undo x) l) (D.op (D.undo x) r)) :=
+  pull_is_meeting_on D P hz
+    ((steeredPairNoSignal_iff_pairNoSignal _).1 ((localPairTick_iff_steeredPairNoSignal _).1 hl))
+
+/-- **Steps are the evenly spaced count.** On dial k the values 0, a₁, a₂ along a step are evenly spaced only when
+k·g² = 0: a step up and a step down are the same size in steps, not in values (for k ≠ 0, aₙ₊₁ − aₙ = g·(1 + k·g)ⁿ).
+So the reading c ± 1 of round 6, one step either way with c the middle, counts in steps. -/
+theorem dialMultiple_evenly_spaced_iff (k g : Int) :
+    dialMultiple k g 2 + dialMultiple k g 0 = 2 * dialMultiple k g 1 ↔ k * g * g = 0 := by
+  have e : dialMultiple k g 2 + dialMultiple k g 0 = 2 * dialMultiple k g 1 + k * g * g := by
+    simp only [dialMultiple]; constructive_ring
+  rw [e]
+  constructor
+  · intro h; exact Int.add_left_cancel (h.trans (Int.add_zero _).symm)
+  · intro h; rw [h, Int.add_zero]
+
+/-- Plain whole numbers are values counted in steps (dial 0, step 1). -/
+def intSteps : StepCoords Int where
+  op := fun a b => a + b
+  toSteps := id
+  ofSteps := id
+  to_of := fun _ => rfl
+  of_to := fun _ => rfl
+  to_op := fun _ _ => rfl
+
+theorem sumOver_pair_parts (k : Int) (l : List (Int × Int)) :
+    sumOver (fun v => v.1 + v.2 + k * v.1 * v.2) l =
+      sumOver Prod.fst l + sumOver Prod.snd l + k * sumOver (fun v => v.1 * v.2) l := by
+  induction l with
+  | nil => simp only [sumOver]; constructive_ring
+  | cons v l ih => simp only [sumOver]; rw [ih]; constructive_ring
+
+/-- **A miss kept: counting the dial's values instead of its steps.** The dial-k meeting of the two differences,
+d₁ + d₂ + k·d₁·d₂, sends no signal with totals that add values exactly when k = 0: its pair-pick term (axiom 1c) is
+the cross term. Witness: {(1, 1), (0, 0)} against {(1, 0), (0, 1)}, same count and sums, totals 2 + k against 2. -/
+theorem dialMeet_noSignal_iff (k : Int) : PairNoSignal (fun v => v.1 + v.2 + k * v.1 * v.2) ↔ k = 0 := by
+  constructor
+  · intro h
+    have e := h [(1, 1), (0, 0)] [(1, 0), (0, 1)] rfl rfl rfl
+    simp only [sumOver] at e
+    constructive_linarith
+  · intro hk l l' _ h1 h2
+    rw [sumOver_pair_parts, sumOver_pair_parts, h1, h2, hk]
+    constructive_ring
 
 end OwnZeroTick

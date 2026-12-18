@@ -238,4 +238,33 @@ n = 12
 check("on a clock of 12 grains a phase meeting a*d mod 12 repeats every full turn (built_phase)",
       all((a * (d + n)) % n == (a * d) % n for a in range(-3, 4) for d in range(-30, 30)))
 
+# Round 12: axiom 6 on every dial. Whole numbers on dial k are the multiples of a step g, negative ones by the undo;
+# exact fractions, every k and g in a small range with 1 + k*g not 0, 1 or -1 (the pole, no step, the reflection).
+from fractions import Fraction
+def meet(k, a, b):
+    return a + b + k * a * b
+def undo(k, a):
+    return Fraction(-a) / (1 + k * a)
+def multiple(k, g, n):
+    a = Fraction(0)
+    step = Fraction(g) if n >= 0 else undo(k, g)
+    for _ in range(abs(n)):
+        a = meet(k, a, step)
+    return a
+ok_add = ok_log = True
+for k in range(-3, 4):
+    for g in range(-3, 4):
+        if 1 + k * g in (0, 1, -1):
+            continue
+        for n in range(-4, 5):
+            ok_log &= 1 + k * multiple(k, g, n) == Fraction(1 + k * g) ** n
+            for m in range(-4, 5):
+                ok_add &= meet(k, multiple(k, g, n), multiple(k, g, m)) == multiple(k, g, n + m)
+check("on every dial k in -3..3, multiples of a step add their counts, negative ones included (dialMultiple_meet, exact fractions)", ok_add)
+check("and 1 + k*a_n = (1 + k*g)^n for every whole n, so the dial's steps are its log", ok_log)
+check("the reflection 1 + k*g = -1 (k = 2, g = -1) is its own undo, so its multiples are only {0, g}",
+      meet(2, -1, -1) == 0)
+check("on dial 2 with step 1 the values 0, 1, 4, 13 are not evenly spaced (dialMultiple_evenly_spaced_iff)",
+      [multiple(2, 1, n) for n in range(4)] == [0, 1, 4, 13])
+
 print("ALL PASS" if ok else "SOME FAIL")

@@ -33,7 +33,7 @@ is a candidate for the same move: one plain principle in, the form out.
 | Space stretches as clocks slow, γ = 1; light bending, Mercury (C69, C80) | The cheapest sync cost that doesn't charge for sliding points, which is general relativity's own assumption | Weak-field gravity derived from frames, with *sliding points is only relabelling* as the principle | Both halves proved at first order (4.4.29.30): loop turns are fair on any finite grid, and fairness plus energy and momentum kept leave one field equation, which gives γ = 1 for any still mass (Lean, Dec 17); kept itself now follows from reciprocity (step 7). Still assumed: the five-term list, reciprocity and the still mass's source | medium |
 | Redshift: energy priced by clock rate (C70) | An unproven coupling of energy to clocks | Redshift from *energy is counted in turns* plus *nothing is lost round a loop* (the repo's append-only log and `loop_invariant`) | Bondi's photon cycle is proved in Lean on two cells (4.4.29.25, Dec 17): nothing lost round a loop forces the light factor 1/(1 + g), and stacked drops compose by the operation. Still assumed: energy falls like mass (energy has weight) | medium |
 | Every mass pulls the same way (4.4.29.18) | A chosen sign: every mass slows its clock alike | Attraction from *the cheapest state can't decay* (`KeptTurns.cheapest_cannot_decay`), which would make kept turn counts one sign | Proved in Lean (4.4.29.18, Dec 17): a pair of negative rest energy leaves no cheapest state, so a cheapest state for every kept count forces mass ≥ 0. Still assumed: one energy floor for every size of world (what "a cheapest state exists" becomes for finite worlds, Lean), the antiparticle's equal mass, energy has weight | medium |
-| A pull is a meeting (axiom 6, C121) | Was a flagged reading (unflagged Dec 18); a cubic pull and sine sync pass every other rule | Linear pulls from *nothing outruns the wall*: with threads, a nonlinear update would let a far reading send a signal (Gisin 1990; Polchinski 1991) | Proved, steering included (`OwnZeroTick.steeredNoSignal_iff_noSignal`, eighth step); flag narrowed Dec 18 (Brennan: "Narrow the flag"); left flagged: only the pull built from meetings; its three reading rules were derived and taken off Dec 18 ("Take them off"; `readingNoSignal_iff_expectedValue`); the build from meetings derived Dec 18 from locality, own zero and no signal on the pair (`OwnZeroTick.pull_is_meeting`), that last built from one shared record (`OwnZeroTick.pull_is_meeting_steered`); flag off Dec 18 (Brennan: "Yes, it should come off") | medium |
+| A pull is a meeting (axiom 6, C121) | Was a flagged reading (unflagged Dec 18); a cubic pull and sine sync pass every other rule | Linear pulls from *nothing outruns the wall*: with threads, a nonlinear update would let a far reading send a signal (Gisin 1990; Polchinski 1991) | Proved, steering included (`OwnZeroTick.steeredNoSignal_iff_noSignal`, eighth step); flag narrowed Dec 18 (Brennan: "Narrow the flag"); left flagged: only the pull built from meetings; its three reading rules were derived and taken off Dec 18 ("Take them off"; `readingNoSignal_iff_expectedValue`); the build from meetings derived Dec 18 from locality, own zero and no signal on the pair (`OwnZeroTick.pull_is_meeting`), that last built from one shared record (`OwnZeroTick.pull_is_meeting_steered`); flag off Dec 18 (Brennan: "Yes, it should come off"); derived from 1b, 2b and 3a on every dial (rounds 10 to 12) and moved to the core results as 2.11 (Dec 18, "Merge it") | medium |
 | One time, three space (C47) | Three requirements held, not derived | A result, once complex values and the wall are | Rows 4 and 1 | follows |
 | Particle rope: stiffnesses 8 and 1/4, the loose coil, colour (4.4.29.4 to 4.4.29.14) | Tuned to the particle list | A model whose particle list is an output | A principle fixing the stiffness ratio. One lead: k = i commutes with one coil and anticommutes with the other, so the ratio might be algebra, not a knob. Landau's lowest-order rule gives the width cost's shape (w² − 1)², but not its knob | low |
 
@@ -264,7 +264,7 @@ free of choice: a pull that reads only the cell and its neighbours, keeps the fr
 signal on the pair of differences is the frame's rest plus a whole-number meeting of the two differences
 (`OwnZeroTick.pull_is_meeting`); favouring neither neighbour makes it n times their sum. Each principle does one job:
 own zero rules out an on-site spring, no signal on the pair rules out the cross term (l − x)(r − x), which passes every
-rule taken one at a time. Dial k is untested.
+rule taken one at a time. Round 12 below checks every dial.
 
 **No signal on the pair from a shared record (Dec 18, 2026, his "Build that step first").** Round 9 builds round 8's
 one assumed principle the way round 6 built the single case: one shared record of the two neighbours and a far cell,
@@ -279,7 +279,7 @@ reading leaves unchanged (locality, axiom 3a), and counted member by member over
 total in every far frame, which is the no signalling rounds 6 and 9 used (`OwnZeroTick.localTick_iff_noSignal`,
 `pull_is_meeting_local`). So the pull rests on own zero, locality and additivity. Miss kept: locality read on the
 members instead of the record gets nothing, since the members differ by frame. Still open: round 7's rule 2 assumes
-no signalling for every collection with one mix, and moving axiom 6 to a core result waits on Brennan's yes.
+no signalling for every collection with one mix, and axiom 6 moved to core result 2.11 on Brennan's word (Dec 18: "Merge it").
 
 **The form of a reading from locality (Dec 18, 2026, round 11).** One shared record of the cell and a far cell with
 four values, read in two far frames with the same mix, leaves {u, u, v, v} or {u + v, u − v, 0, 0}, so a local
@@ -288,6 +288,14 @@ reading keeps the parallelogram rule, which with an empty slot reading nothing i
 rule 2, so "an empty slot reads nothing" was left; Brennan read it into locality (Dec 18: "Read it into 3a"; the far
 cell's unlinked values are not an input, `unlinked_far_values_read_nothing`), so no signalling is no longer a separate
 assumption.
+
+**Every dial (Dec 18, 2026, round 12; Brennan: "Yeah, let's check it").** On dial k the whole numbers are the
+multiples of a step under a + b + k·a·b, and they add their counts for every k (`OwnZeroTick.dialMultiple_meet`), so
+the whole derivation moves over unchanged to values counted in steps, by one argument (`pull_is_meeting_on`). Miss
+kept: if totals add the dial's values instead, the dial-k meeting's pair-pick term k·d₁·d₂ is the cross term and
+signals for every k ≠ 0 (`dialMeet_noSignal_iff`). Round 6's reading, a step up and a step down the same size, is the
+count in steps, since dial-k values along a step are evenly spaced only when k·g² = 0
+(`dialMultiple_evenly_spaced_iff`).
 
 ## Standing on the math side: number systems
 
@@ -345,7 +353,7 @@ below are this page's and the model pages' working assumptions.
 |---|---|---|---|
 | 2b own zero (clock and rulers) | axiom | yes | "a turn and a size together" reads like two jobs, but it is one zero, one complex value; γ = 1 needs them as one frame |
 | 2c own motion | axiom | yes | the relativity principle |
-| 6 a pull is a meeting | axiom, unflagged Dec 18 | yes, held up by three | proved from 2b, locality (3a, read on records) and counting by members (1b), no signalling now derived (rounds 8 to 11); could become a core result ([axiom review](axiom-review/README.md)) |
+| 6 a pull is a meeting | core result 2.11 since Dec 18 (axiom until then) | yes, held up by three | proved from 2b, locality (3a, read on records) and counting by members (1b), no signalling now derived (rounds 8 to 11), on every dial with readings counted in steps (round 12); moved to the core results as 2.11 (Dec 18, Brennan: "Merge it") ([axiom review](axiom-review/README.md)) |
 | a reading here sees only the cell's mix | named | yes | rounds 7 to 9 |
 | locality: a pull reads only the cell and its neighbours, a far reading touches only the far cell | axiom 3a since Dec 18 | yes | split out of axiom 3 |
 | no signalling | named | yes | for the pull, derived Dec 18 from locality read on the record (3a) and counting by members (1b) (`OwnZeroTick.localTick_iff_noSignal`, round 10); the form of a reading too (`localReading_iff_readingNoSignal`, round 11), from a four-value far cell; the empty slot, which steering can't see, is read into axiom 3a (Dec 18, Brennan: "Read it into 3a"); no longer a separate assumption |
