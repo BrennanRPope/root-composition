@@ -15,6 +15,25 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-18 · widened reading: axiom 3a covers the empty slot
+
+- **What changed:** axiom 3a (locality) is now read on records: what a point reads is its own record, so neither the
+  frame a far cell was read in nor the far cell's values that share nothing with this point are inputs, and an empty
+  slot reads nothing. The axiom's wording is unchanged; a note under it says so. Axiom 6's "What it rests on" now says
+  no signalling is not a separate assumption.
+- **Why:** Brennan, Dec 18, 2026, 15:28 UTC, in the task thread: "Read it into 3a", to "Should locality (axiom 3a)
+  also cover "an empty slot reads nothing"?" (the other choices were naming it on its own, or not yet).
+- **What it fixed:** rounds 10 and 11 of the own-zero-tick page derive no signalling for the pull and for the form of
+  a reading from locality read on records and counting by members (axiom 1b), all but the empty slot, which steering
+  can't see (a constant reading passes every steering and fails rule 2). With this reading nothing in axiom 6's proof
+  assumes no signalling separately, so axiom 6 rests on 2b, 3a and 1b.
+- **What it broke or put at risk:** none known yet. Locality now says a little more out loud (the far cell's size is
+  not an input here); *unconfirmed* whether any page counts far values that share nothing with a point. Dial k is
+  untested.
+- **Pages and claims affected:** docs/AXIOMS.md (axiom 3a note, axiom 6's "What it rests on"), page 4.4.29.32.1.4
+  (round 11), docs/PHYSICS-WITHOUT-TUNING.md, docs/LEADS.md, docs/axiom-review/README.md. No claim row changed.
+- **Commit:** this push (the commit that adds this entry).
+
 ### 2026-12-18 · split: axiom 3 into 3a, locality, and 3b, agreement
 
 - **What changed:** axiom 3 is now two parts. **3a, locality:** an update at a point reads only that point and its

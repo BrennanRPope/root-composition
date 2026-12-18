@@ -107,7 +107,11 @@ and composable." Each part below does one job, and results cite only the parts t
   "each update moves a point's zero toward its neighbours'" said this without naming it, and axiom 6's proof used it
   twice: a pull reads only the cell and its two neighbours, and a far reading leaves an unlinked near cell as it was
   (`OwnZeroTick.far_update_is_contraction`'s locality input). It is not the wall: the wall is how fast an update's
-  effects can travel, while locality says what one update may touch.
+  effects can travel, while locality says what one update may touch. **Read on records** (Dec 18, 2026, Brennan:
+  "Read it into 3a"): what this point reads is its own record, so neither the frame a far cell was read in nor the
+  far cell's values that share nothing with this point are inputs; an empty slot reads nothing. Read this way it
+  gives no signalling for the pull and for the form of a reading (`OwnZeroTick.pull_is_meeting_local`,
+  `localReading_iff_readingNoSignal`, `unlinked_far_values_read_nothing`). The wording is unchanged.
 - **Axiom 3b, agreement:** neighbouring zeros tend to agree: each update moves a point's zero toward its neighbours'.
   They tend to be the same, not shared. *Since Dec 18, 2026* this part says only the direction (toward, not away);
   which points an update reads is 3a. The form of the pull is now partly settled: it is a straight line in the
@@ -220,8 +224,9 @@ the core results it already is.
   no signalling, which is used as a principle here, not through C98, which leans on axiom 6, so the step is not
   circular. For the pull that no signalling itself follows from locality read on the cell's record and counting by
   members (axiom 1b) (`localTick_iff_noSignal`, `pull_is_meeting_local`, Dec 18, 2026), and the form of a reading
-  does too (`localReading_iff_readingNoSignal`), all but one small piece: an empty slot reads nothing, which steering
-  can't see. It is still listed as an axiom; dial k is untested.
+  does too (`localReading_iff_readingNoSignal`), with an empty slot reading nothing, which steering can't see and
+  which axiom 3a covers as read on records (Dec 18, 2026, Brennan: "Read it into 3a"). So no signalling is no longer
+  a separate assumption; axiom 6 is still listed as an axiom until Brennan says otherwise; dial k is untested.
 - **Axiom 7a, records are values:** a meeting's record is a value the operation acts on, in the same set as a cell's
   values (axiom 1 read on records; with 2b, each record has one zero, and moving a cell's zero moves the record's).
 - **Axiom 7b, meetings group:** meeting a with b and then with c leaves the same record as meeting a with b-and-c

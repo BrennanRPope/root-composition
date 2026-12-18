@@ -13,7 +13,7 @@ off"); the flag stays only on building the pull from meetings, which round 8 der
 signalling on the pair (Dec 18, 2026); round 9 builds that last from a shared record (Dec 18, 2026); the flag came off
 the same day (Brennan: "Yes, it should come off"); round 10 derives that no signalling from locality (axiom 3a) and
 counting by members, and round 11 does the same for the form of a reading, all but an empty slot reading nothing
-(Dec 18, 2026).**
+(Dec 18, 2026); that piece is now read into axiom 3a (Brennan: "Read it into 3a").**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -457,17 +457,18 @@ constant part. The reading that gives every record 1 totals 4 in both frames (`c
 yet reads 1 for one empty record against 0 for none, which have the same mix (`constant_reading_signals`). So G(0) = 0
 does not come from steering. A candidate: the far cell's values that share nothing with this cell are not an input
 either, so a far cell of two linked values reads here the same as one padded with two unlinked values; that gives
-G(0) = 0 at once (`unlinked_far_values_read_nothing`, `readingNoSignal_of_local_padded`). Whether that is part of what
-locality (axiom 3a) already says, or a small piece of its own, is Brennan's call.
+G(0) = 0 at once (`unlinked_far_values_read_nothing`, `readingNoSignal_of_local_padded`). Brennan chose to read it
+into locality (Dec 18, 2026: "Read it into 3a"), so axiom 3a is now read on records
+([AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
 **Refactor flagged.** `reading_on_line` and `reading_is_quadratic` now take the parallelogram rule
 (`ParallelogramReading`) and G(0) = 0 instead of all of rule 2, so round 7 and round 11 share one proof.
 
 **What it still rests on, and what it could become.** Axiom 6's pull now rests on own zero (2b), locality (3a) read on
 the record, counting by members (1b), and one small piece: an empty slot reads nothing. That piece is plain to state
-and does one job. Either it is read into locality (the far cell's unlinked values are not an input here), or it is
-named on its own; either way no signalling would no longer be a separate assumption, and axiom 6 could move to the
-core results, which waits on Brennan's yes. On dial k the argument is untested.
+and does one job, and since Brennan's "Read it into 3a" it is part of locality read on records. So no signalling is
+no longer a separate assumption: axiom 6 rests on 2b, 3a and 1b, and could move to the core results, which waits on
+Brennan's yes. On dial k the argument is untested.
 
 ## What it means
 
