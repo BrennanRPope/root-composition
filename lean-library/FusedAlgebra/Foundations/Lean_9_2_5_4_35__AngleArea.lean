@@ -188,7 +188,7 @@ theorem geoAlt_even_le {s : Rat} (m : Nat) : geoAlt s (2 * m) ≤ angleRate s :=
   rw [neg_one_pow_even] at e
   obtain ⟨hp, _, _⟩ := inv_one_add_sq s
   have hpow : 0 ≤ s ^ (2 * (2 * m)) := by
-    rw [show 2 * (2 * m) = 2 * m + 2 * m by omega, Lean.Grind.Semiring.pow_add]
+    rw [show 2 * (2 * m) = 2 * m + 2 * m by constructive_linarith, Lean.Grind.Semiring.pow_add]
     exact Moves.Missing.sq_nonneg (s ^ (2 * m))
   have := yield_product_keeps_sign_above_zero .weak hpow (yield_weak_bound_from_strict_bound hp)
   unfold angleRate at e this ⊢; grind
@@ -198,7 +198,7 @@ theorem angleRate_le_geoAlt_odd {s : Rat} (m : Nat) : angleRate s ≤ geoAlt s (
   rw [neg_one_pow_odd] at e
   obtain ⟨hp, _, _⟩ := inv_one_add_sq s
   have hpow : 0 ≤ s ^ (2 * (2 * m + 1)) := by
-    rw [show 2 * (2 * m + 1) = (2 * m + 1) + (2 * m + 1) by omega, Lean.Grind.Semiring.pow_add]
+    rw [show 2 * (2 * m + 1) = (2 * m + 1) + (2 * m + 1) by constructive_linarith, Lean.Grind.Semiring.pow_add]
     exact Moves.Missing.sq_nonneg (s ^ (2 * m + 1))
   have := yield_product_keeps_sign_above_zero .weak hpow (yield_weak_bound_from_strict_bound hp)
   unfold angleRate at e this ⊢; grind
@@ -206,16 +206,16 @@ theorem angleRate_le_geoAlt_odd {s : Rat} (m : Nat) : angleRate s ≤ geoAlt s (
 /-! ## Gregory's sum as one number -/
 
 /-- **Gregory's sum as a number** (arctan x, for 0 ≤ x ≤ 1): even sums below, odd sums above. -/
-def gregory (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket where
+def gregory (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket Rat where
   lo n := greg x (2 * n)
   hi n := greg x (2 * n + 1)
   lo_le_hi n := greg_odd_above x h0 n
   lo_up n := by
     have := greg_even_up x h0 h1 n
-    rw [show 2 * (n + 1) = 2 * n + 2 by omega]; exact this
+    rw [show 2 * (n + 1) = 2 * n + 2 by constructive_linarith]; exact this
   hi_down n := by
     have := greg_odd_down x h0 h1 n
-    rw [show 2 * (n + 1) + 1 = 2 * n + 3 by omega]; exact this
+    rw [show 2 * (n + 1) + 1 = 2 * n + 3 by constructive_linarith]; exact this
   narrows ε hε := by
     let N := (ε⁻¹).ceil.toNat
     have hN : ε⁻¹ ≤ (N : Rat) := le_ceil_toNat _

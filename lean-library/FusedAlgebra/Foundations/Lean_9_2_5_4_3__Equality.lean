@@ -14,7 +14,7 @@
 
   Known math: the equality of Cauchy sequences (Cauchy, Méray, Cantor); nested intervals; interval arithmetic's
   containment property (Moore, 1966). Mathlib: `Real` is a field (`Real.instField`), built as a quotient of Cauchy
-  sequences. Ours: the same on brackets of fractions in core Lean, with no quotient. Core Lean only, no `sorry`.
+  sequences. Ours: the same on brackets of fractions in core Lean; the quotient itself (equal brackets glued into one number) is page 9.2.5.4.53. Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_2__Arithmetic
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
@@ -25,18 +25,27 @@ open Bracket
 
 namespace Bracket
 
-/-- **Equal numbers**: each is at most the other. -/
-def Equal (x y : Bracket) : Prop := x ≤ y ∧ y ≤ x
+section Generic
+variable {α : Type} [Sub α] [Zero α] [LE α] [LT α]
 
-instance : HasEquiv Bracket := ⟨Equal⟩
+/-- **Equal numbers**: each is at most the other (brackets over any ordered type with a subtraction and a zero). -/
+def Equal (x y : Bracket α) : Prop := x ≤ y ∧ y ≤ x
 
-/-- A fraction p sits inside x's bracket at step n. -/
-def Holds (x : Bracket) (n : Nat) (p : Rat) : Prop := x.lo n ≤ p ∧ p ≤ x.hi n
+instance : HasEquiv (Bracket α) := ⟨Equal⟩
 
-theorem holds_lo (x : Bracket) (n : Nat) : x.Holds n (x.lo n) := ⟨Rat.le_refl, x.lo_le_hi n⟩
+/-- A point p sits inside x's bracket at step n. -/
+def Holds (x : Bracket α) (n : Nat) (p : α) : Prop := x.lo n ≤ p ∧ p ≤ x.hi n
+
+theorem equal_refl (x : Bracket α) : x ≈ x := ⟨le_refl x, le_refl x⟩
+
+theorem equal_symm {x y : Bracket α} (h : x ≈ y) : y ≈ x := ⟨h.2, h.1⟩
+
+end Generic
+
+theorem holds_lo (x : Bracket Rat) (n : Nat) : x.Holds n (x.lo n) := ⟨Rat.le_refl, x.lo_le_hi n⟩
 
 /-- A later lower cut is still inside an earlier bracket. -/
-theorem holds_lo_later (x : Bracket) {n m : Nat} (h : n ≤ m) : x.Holds n (x.lo m) :=
+theorem holds_lo_later (x : Bracket Rat) {n m : Nat} (h : n ≤ m) : x.Holds n (x.lo m) :=
   ⟨x.lo_mono h, x.lo_le_hi_any m n⟩
 
 /-- **yield equal by close points at every step** (move, query level; merged Dec 13, 2026 with *yield equal by
@@ -52,7 +61,7 @@ theorem holds_lo_later (x : Bracket) {n m : Nat} (h : n ≤ m) : x.Holds n (x.lo
     their quotient). Settings: gap zero, p = q, is `yield_equal_by_shared_point_at_every_step`.
 
     Example: `exp_add_equal_mul` (exp (a + b) = exp a · exp b) closes the gap between the partial sums. -/
-theorem yield_equal_by_close_points_at_every_step (x y : Bracket)
+theorem yield_equal_by_close_points_at_every_step (x y : Bracket Rat)
     (h : ∀ n (ε : Rat), 0 < ε → ∃ p q, x.Holds n p ∧ y.Holds n q ∧ p ≤ q + ε ∧ q ≤ p + ε) : x ≈ y := by
   constructor
   · intro n
@@ -74,55 +83,51 @@ theorem yield_equal_by_close_points_at_every_step (x y : Bracket)
     Formal: (∀ n, ∃ p, x.Holds n p ∧ y.Holds n p) → x ≈ y; the close-points move with q = p.
 
     Example: `equal_iff_shared_point` uses it for one direction. -/
-theorem yield_equal_by_shared_point_at_every_step (x y : Bracket)
+theorem yield_equal_by_shared_point_at_every_step (x y : Bracket Rat)
     (h : ∀ n, ∃ p, x.Holds n p ∧ y.Holds n p) : x ≈ y :=
   yield_equal_by_close_points_at_every_step x y fun n ε hε => by
     obtain ⟨p, hx, hy⟩ := h n
     exact ⟨p, p, hx, hy, by grind, by grind⟩
 
 /-- Equal numbers share a point at every step: the larger of the two lower cuts. -/
-theorem shared_point_of_equal {x y : Bracket} (h : x ≈ y) (n : Nat) : ∃ p, x.Holds n p ∧ y.Holds n p := by
+theorem shared_point_of_equal {x y : Bracket Rat} (h : x ≈ y) (n : Nat) : ∃ p, x.Holds n p ∧ y.Holds n p := by
   have h1 := h.1 n; have h2 := h.2 n
   have a := x.lo_le_hi n; have b := y.lo_le_hi n
   refine ⟨if x.lo n ≤ y.lo n then y.lo n else x.lo n, ?_, ?_⟩ <;> split <;> constructor <;> grind
 
-theorem equal_iff_shared_point (x y : Bracket) : x ≈ y ↔ ∀ n, ∃ p, x.Holds n p ∧ y.Holds n p :=
+theorem equal_iff_shared_point (x y : Bracket Rat) : x ≈ y ↔ ∀ n, ∃ p, x.Holds n p ∧ y.Holds n p :=
   ⟨fun h => shared_point_of_equal h, yield_equal_by_shared_point_at_every_step x y⟩
 
 /-- A number equals the fraction q exactly when q is inside every bracket. -/
-theorem equal_ofRat_iff (x : Bracket) (q : Rat) : x ≈ ofRat q ↔ ∀ n, x.Holds n q :=
+theorem equal_ofRat_iff (x : Bracket Rat) (q : Rat) : x ≈ ofRat q ↔ ∀ n, x.Holds n q :=
   ⟨fun h n => ⟨h.1 n, h.2 n⟩, fun h => ⟨fun n => (h n).1, fun n => (h n).2⟩⟩
 
-theorem equal_refl (x : Bracket) : x ≈ x := ⟨le_refl x, le_refl x⟩
-
-theorem equal_symm {x y : Bracket} (h : x ≈ y) : y ≈ x := ⟨h.2, h.1⟩
-
-theorem equal_trans {x y z : Bracket} (h1 : x ≈ y) (h2 : y ≈ z) : x ≈ z :=
+theorem equal_trans {x y z : Bracket Rat} (h1 : x ≈ y) (h2 : y ≈ z) : x ≈ z :=
   ⟨le_trans h1.1 h2.1, le_trans h2.2 h1.2⟩
 
 /-! ## Every operation keeps the points -/
 
 theorem ofRat_holds (q : Rat) (n : Nat) : (ofRat q).Holds n q := ⟨Rat.le_refl, Rat.le_refl⟩
 
-theorem add_holds {x y : Bracket} {n : Nat} {p q : Rat} (hp : x.Holds n p) (hq : y.Holds n q) :
+theorem add_holds {x y : Bracket Rat} {n : Nat} {p q : Rat} (hp : x.Holds n p) (hq : y.Holds n q) :
     (add x y).Holds n (p + q) := by
   obtain ⟨a, b⟩ := hp; obtain ⟨c, d⟩ := hq
   constructor
   · show x.lo n + y.lo n ≤ p + q; grind
   · show p + q ≤ x.hi n + y.hi n; grind
 
-theorem neg_holds {x : Bracket} {n : Nat} {p : Rat} (hp : x.Holds n p) : (neg x).Holds n (-p) := by
+theorem neg_holds {x : Bracket Rat} {n : Nat} {p : Rat} (hp : x.Holds n p) : (neg x).Holds n (-p) := by
   obtain ⟨a, b⟩ := hp
   constructor
   · show - x.hi n ≤ -p; grind
   · show -p ≤ - x.lo n; grind
 
-theorem sub_holds {x y : Bracket} {n : Nat} {p q : Rat} (hp : x.Holds n p) (hq : y.Holds n q) :
+theorem sub_holds {x y : Bracket Rat} {n : Nat} {p q : Rat} (hp : x.Holds n p) (hq : y.Holds n q) :
     (sub x y).Holds n (p - q) := by
   have := add_holds hp (neg_holds hq)
   rw [show p - q = p + -q by grind]; exact this
 
-theorem scale_holds (c : Rat) {x : Bracket} {n : Nat} {p : Rat} (hp : x.Holds n p) :
+theorem scale_holds (c : Rat) {x : Bracket Rat} {n : Nat} {p : Rat} (hp : x.Holds n p) :
     (scale c x).Holds n (c * p) := by
   obtain ⟨a, b⟩ := hp
   unfold scale
@@ -137,7 +142,7 @@ theorem scale_holds (c : Rat) {x : Bracket} {n : Nat} {p : Rat} (hp : x.Holds n 
     · show - (-c * x.hi n) ≤ c * p; grind
     · show c * p ≤ - (-c * x.lo n); grind
 
-theorem mulOfNonneg_holds {x y : Bracket} (hx hy) {n : Nat} {p q : Rat} (hp : x.Holds n p) (hq : y.Holds n q) :
+theorem mulOfNonneg_holds {x y : Bracket Rat} (hx hy) {n : Nat} {p q : Rat} (hp : x.Holds n p) (hq : y.Holds n q) :
     (mulOfNonneg x y hx hy).Holds n (p * q) := by
   obtain ⟨a, b⟩ := hp; obtain ⟨c, d⟩ := hq
   have x0 := Rat.le_trans hx (x.lo_mono (Nat.zero_le n))
@@ -150,7 +155,7 @@ theorem mulOfNonneg_holds {x y : Bracket} (hx hy) {n : Nat} {p q : Rat} (hp : x.
     exact Rat.le_trans (yield_product_monotone_in_one_input .weak .first b (Rat.le_trans y0 c))
       (yield_product_monotone_in_one_input .weak .second d (Rat.le_trans (Rat.le_trans x0 a) b))
 
-theorem mul_holds {x y : Bracket} {n : Nat} {p q : Rat} (hp : x.Holds n p) (hq : y.Holds n q) :
+theorem mul_holds {x y : Bracket Rat} {n : Nat} {p q : Rat} (hp : x.Holds n p) (hq : y.Holds n q) :
     (mul x y).Holds n (p * q) := by
   have h1 := mulOfNonneg_holds (slide_nonneg x) (slide_nonneg y)
     (add_holds hp (ofRat_holds (- x.lo 0) n)) (add_holds hq (ofRat_holds (- y.lo 0) n))
@@ -159,88 +164,87 @@ theorem mul_holds {x y : Bracket} {n : Nat} {p q : Rat} (hp : x.Holds n p) (hq :
   have e : (p + -x.lo 0) * (q + -y.lo 0) - -x.lo 0 * q - -y.lo 0 * p - -x.lo 0 * -y.lo 0 = p * q := by grind
   rw [e] at h2; exact h2
 
+/-! ## Identities of numbers from identities of fractions -/
+
+/-- Two numbers that hold the same fraction at every step are equal (the shared-point move,
+    with the two fractions named separately so a fraction identity can join them). -/
+theorem equal_of_points {x y : Bracket Rat} (h : ∀ n, ∃ p q, x.Holds n p ∧ y.Holds n q ∧ p = q) : x ≈ y :=
+  yield_equal_by_shared_point_at_every_step x y fun n => by
+    obtain ⟨p, q, hp, hq, e⟩ := h n; exact ⟨p, hp, e ▸ hq⟩
+
+/-- Walk a number's build (sums, differences, products, scalings, fractions) down to points at step n. -/
+macro "holds_chain" : tactic => `(tactic| repeat (first
+  | with_reducible apply sub_holds | with_reducible apply add_holds | with_reducible apply mul_holds
+  | with_reducible apply neg_holds | with_reducible apply scale_holds | with_reducible apply ofRat_holds
+  | apply holds_lo))
+
+/-- An identity of numbers that is an identity of fractions at every step: both sides are walked
+    down to fractions at step n (`holds_chain`) and the fractions are matched by `grind`. -/
+macro "bracket_ring" : tactic =>
+  `(tactic| (apply equal_of_points; intro n; apply Exists.intro; apply Exists.intro; refine ⟨?ha, ?hb, ?hc⟩; (case ha => holds_chain); (case hb => holds_chain); (case hc => grind)))
+
 /-! ## Equal inputs give equal outputs -/
 
-theorem add_congr {x x' y y' : Bracket} (hx : x ≈ x') (hy : y ≈ y') : add x y ≈ add x' y' := by
+theorem add_congr {x x' y y' : Bracket Rat} (hx : x ≈ x') (hy : y ≈ y') : add x y ≈ add x' y' := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
   obtain ⟨p, hp, hp'⟩ := shared_point_of_equal hx n
   obtain ⟨q, hq, hq'⟩ := shared_point_of_equal hy n
   exact ⟨p + q, add_holds hp hq, add_holds hp' hq'⟩
 
-theorem neg_congr {x x' : Bracket} (hx : x ≈ x') : neg x ≈ neg x' := by
+theorem neg_congr {x x' : Bracket Rat} (hx : x ≈ x') : neg x ≈ neg x' := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
   obtain ⟨p, hp, hp'⟩ := shared_point_of_equal hx n
   exact ⟨-p, neg_holds hp, neg_holds hp'⟩
 
-theorem mul_congr {x x' y y' : Bracket} (hx : x ≈ x') (hy : y ≈ y') : mul x y ≈ mul x' y' := by
+theorem mul_congr {x x' y y' : Bracket Rat} (hx : x ≈ x') (hy : y ≈ y') : mul x y ≈ mul x' y' := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
   obtain ⟨p, hp, hp'⟩ := shared_point_of_equal hx n
   obtain ⟨q, hq, hq'⟩ := shared_point_of_equal hy n
   exact ⟨p * q, mul_holds hp hq, mul_holds hp' hq'⟩
 
+theorem sub_congr {x x' y y' : Bracket Rat} (hx : x ≈ x') (hy : y ≈ y') : sub x y ≈ sub x' y' :=
+  add_congr hx (neg_congr hy)
+
 /-! ## The usual laws, each from the same identity on fractions -/
 
-theorem add_comm (x y : Bracket) : add x y ≈ add y x :=
-  yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨x.lo n + y.lo n, add_holds (holds_lo x n) (holds_lo y n),
-      by rw [show x.lo n + y.lo n = y.lo n + x.lo n by grind]; exact add_holds (holds_lo y n) (holds_lo x n)⟩
+theorem add_comm (x y : Bracket Rat) : add x y ≈ add y x := by
+  bracket_ring
 
-theorem add_assoc (x y z : Bracket) : add (add x y) z ≈ add x (add y z) :=
-  yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨x.lo n + y.lo n + z.lo n, add_holds (add_holds (holds_lo x n) (holds_lo y n)) (holds_lo z n),
-      by rw [show x.lo n + y.lo n + z.lo n = x.lo n + (y.lo n + z.lo n) by grind]
-         exact add_holds (holds_lo x n) (add_holds (holds_lo y n) (holds_lo z n))⟩
+theorem add_assoc (x y z : Bracket Rat) : add (add x y) z ≈ add x (add y z) := by
+  bracket_ring
 
-theorem add_zero (x : Bracket) : add x (ofRat 0) ≈ x :=
-  yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨x.lo n, by rw [show x.lo n = x.lo n + 0 by grind]; exact add_holds (holds_lo x n) (ofRat_holds 0 n),
-      holds_lo x n⟩
+theorem add_zero (x : Bracket Rat) : add x (ofRat (0 : Rat)) ≈ x := by
+  bracket_ring
 
-theorem sub_self (x : Bracket) : sub x x ≈ ofRat 0 :=
-  yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨0, by rw [show (0 : Rat) = x.lo n - x.lo n by grind]; exact sub_holds (holds_lo x n) (holds_lo x n),
-      ofRat_holds 0 n⟩
+theorem sub_self (x : Bracket Rat) : sub x x ≈ ofRat (0 : Rat) := by
+  bracket_ring
 
-theorem mul_comm (x y : Bracket) : mul x y ≈ mul y x :=
-  yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨x.lo n * y.lo n, mul_holds (holds_lo x n) (holds_lo y n),
-      by rw [show x.lo n * y.lo n = y.lo n * x.lo n by grind]; exact mul_holds (holds_lo y n) (holds_lo x n)⟩
+theorem mul_comm (x y : Bracket Rat) : mul x y ≈ mul y x := by
+  bracket_ring
 
-theorem mul_assoc (x y z : Bracket) : mul (mul x y) z ≈ mul x (mul y z) :=
-  yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨x.lo n * y.lo n * z.lo n, mul_holds (mul_holds (holds_lo x n) (holds_lo y n)) (holds_lo z n),
-      by rw [show x.lo n * y.lo n * z.lo n = x.lo n * (y.lo n * z.lo n) by grind]
-         exact mul_holds (holds_lo x n) (mul_holds (holds_lo y n) (holds_lo z n))⟩
+theorem mul_assoc (x y z : Bracket Rat) : mul (mul x y) z ≈ mul x (mul y z) := by
+  bracket_ring
 
-theorem mul_one (x : Bracket) : mul x (ofRat 1) ≈ x :=
-  yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨x.lo n, by rw [show x.lo n = x.lo n * 1 by grind]; exact mul_holds (holds_lo x n) (ofRat_holds 1 n),
-      holds_lo x n⟩
+theorem mul_one (x : Bracket Rat) : mul x (ofRat (1 : Rat)) ≈ x := by
+  bracket_ring
 
-theorem mul_add (x y z : Bracket) : mul x (add y z) ≈ add (mul x y) (mul x z) :=
-  yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨x.lo n * (y.lo n + z.lo n), mul_holds (holds_lo x n) (add_holds (holds_lo y n) (holds_lo z n)),
-      by rw [show x.lo n * (y.lo n + z.lo n) = x.lo n * y.lo n + x.lo n * z.lo n by grind]
-         exact add_holds (mul_holds (holds_lo x n) (holds_lo y n)) (mul_holds (holds_lo x n) (holds_lo z n))⟩
+theorem mul_add (x y z : Bracket Rat) : mul x (add y z) ≈ add (mul x y) (mul x z) := by
+  bracket_ring
 
 /-- Fractions as numbers multiply as fractions, exactly. -/
 theorem mul_ofRat_equal (p q : Rat) : mul (ofRat p) (ofRat q) ≈ ofRat (p * q) :=
   (equal_ofRat_iff _ _).2 fun n => mul_holds (ofRat_holds p n) (ofRat_holds q n)
 
 /-- Order respects equality. -/
-theorem le_of_equal_le {x x' y y' : Bracket} (hx : x ≈ x') (hy : y ≈ y') (h : x ≤ y) : x' ≤ y' :=
+theorem le_of_equal_le {x x' y y' : Bracket Rat} (hx : x ≈ x') (hy : y ≈ y') (h : x ≤ y) : x' ≤ y' :=
   le_trans hx.2 (le_trans h hy.1)
 
 /-- (x − y)(x + y) = x·x − y·y, from the same identity on fractions. -/
-theorem mul_sub_add (x y : Bracket) : mul (sub x y) (add x y) ≈ sub (mul x x) (mul y y) :=
-  yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨(x.lo n - y.lo n) * (x.lo n + y.lo n),
-      mul_holds (sub_holds (holds_lo x n) (holds_lo y n)) (add_holds (holds_lo x n) (holds_lo y n)),
-      by rw [show (x.lo n - y.lo n) * (x.lo n + y.lo n) = x.lo n * x.lo n - y.lo n * y.lo n by grind]
-         exact sub_holds (mul_holds (holds_lo x n) (holds_lo x n)) (mul_holds (holds_lo y n) (holds_lo y n))⟩
+theorem mul_sub_add (x y : Bracket Rat) : mul (sub x y) (add x y) ≈ sub (mul x x) (mul y y) := by
+  bracket_ring
 
 end Bracket
 
@@ -286,7 +290,7 @@ theorem e_equal_exp_one : e ≈ exp 1 := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
   have h1 : (exp 1).Holds n ((exp 1).lo n) := holds_lo _ n
-  have h2 : e.Holds n (e.lo (n + 2)) := holds_lo_later e (by omega)
+  have h2 : e.Holds n (e.lo (n + 2)) := holds_lo_later e (by constructive_linarith)
   refine ⟨(exp 1).lo n, ?_, h1⟩
   have eq : (exp 1).lo n = e.lo (n + 2) := by
     simp only [exp, show (0 : Rat) ≤ 1 by decide, ↓reduceDIte]
@@ -295,7 +299,7 @@ theorem e_equal_exp_one : e ≈ exp 1 := by
   rw [eq]; exact h2
 
 /-- exp 0 = 1 exactly: every bracket is [1, 1]. -/
-theorem exp_zero_equal_one : exp 0 ≈ ofRat 1 := by
+theorem exp_zero_equal_one : exp 0 ≈ ofRat (1 : Rat) := by
   rw [equal_ofRat_iff]
   intro n
   have t0 : ∀ k, expTerm 0 (k + 1) = 0 := by
@@ -306,7 +310,7 @@ theorem exp_zero_equal_one : exp 0 ≈ ofRat 1 := by
     | succ L ih => rw [expSum, ih, t0]; decide +kernel
   simp only [exp, show (0 : Rat) ≤ 0 by decide, ↓reduceDIte]
   have hs : n + expStart 0 = (n + expStart 0 - 1) + 1 := by
-    have : 1 ≤ expStart 0 := by unfold expStart; omega
+    have : 1 ≤ expStart 0 := by unfold expStart; constructive_linarith
     omega
   constructor
   · show expSum 0 (n + expStart 0) ≤ 1
@@ -330,38 +334,38 @@ def runMin (b : Nat → Rat) : Nat → Rat
   | n + 1 => if b (n + 1) ≤ runMin b n then b (n + 1) else runMin b n
 
 theorem le_runMax (a : Nat → Rat) : ∀ n k, k ≤ n → a k ≤ runMax a n
-  | 0, k, h => by have : k = 0 := by omega
+  | 0, k, h => by have : k = 0 := by constructive_linarith
                   subst this; exact Rat.le_refl
   | n + 1, k, h => by
     have ih := le_runMax a n
     simp only [runMax]
     rcases Nat.lt_or_ge k (n + 1) with h' | h'
-    · have := ih k (by omega); split <;> grind
-    · have : k = n + 1 := by omega
+    · have := ih k (by constructive_linarith); split <;> grind
+    · have : k = n + 1 := by constructive_linarith
       subst this; split <;> grind
 
 theorem runMax_le (a : Nat → Rat) {p : Rat} : ∀ n, (∀ k, k ≤ n → a k ≤ p) → runMax a n ≤ p
   | 0, h => h 0 (Nat.le_refl 0)
   | n + 1, h => by
-    have ih := runMax_le a n (fun k hk => h k (by omega))
+    have ih := runMax_le a n (fun k hk => h k (by constructive_linarith))
     have := h (n + 1) (Nat.le_refl _)
     simp only [runMax]; split <;> grind
 
 theorem runMin_le (b : Nat → Rat) : ∀ n k, k ≤ n → runMin b n ≤ b k
-  | 0, k, h => by have : k = 0 := by omega
+  | 0, k, h => by have : k = 0 := by constructive_linarith
                   subst this; exact Rat.le_refl
   | n + 1, k, h => by
     have ih := runMin_le b n
     simp only [runMin]
     rcases Nat.lt_or_ge k (n + 1) with h' | h'
-    · have := ih k (by omega); split <;> grind
-    · have : k = n + 1 := by omega
+    · have := ih k (by constructive_linarith); split <;> grind
+    · have : k = n + 1 := by constructive_linarith
       subst this; split <;> grind
 
 theorem le_runMin (b : Nat → Rat) {p : Rat} : ∀ n, (∀ k, k ≤ n → p ≤ b k) → p ≤ runMin b n
   | 0, h => h 0 (Nat.le_refl 0)
   | n + 1, h => by
-    have ih := le_runMin b n (fun k hk => h k (by omega))
+    have ih := le_runMin b n (fun k hk => h k (by constructive_linarith))
     have := h (n + 1) (Nat.le_refl _)
     simp only [runMin]; split <;> grind
 
@@ -369,12 +373,12 @@ theorem le_runMin (b : Nat → Rat) {p : Rat} : ∀ n, (∀ k, k ≤ n → p ≤
     largest a so far, the upper cut the smallest b so far. Familiar name: the completeness of nested intervals,
     here only for cuts already known to close (no choice, no limit taken). -/
 def ofConsistentCuts (a b : Nat → Rat) (hab : ∀ k j, a k ≤ b j) (hw : ∀ ε : Rat, 0 < ε → ∃ k, b k - a k ≤ ε) :
-    Bracket where
+    Bracket Rat where
   lo := runMax a
   hi := runMin b
   lo_le_hi n := runMax_le a n (fun k _ => le_runMin b n (fun j _ => hab k j))
-  lo_up n := runMax_le a n (fun k hk => le_runMax a (n + 1) k (by omega))
-  hi_down n := le_runMin b n (fun k hk => runMin_le b (n + 1) k (by omega))
+  lo_up n := runMax_le a n (fun k hk => le_runMax a (n + 1) k (by constructive_linarith))
+  hi_down n := le_runMin b n (fun k hk => runMin_le b (n + 1) k (by constructive_linarith))
   narrows ε hε := by
     obtain ⟨k, hk⟩ := hw ε hε
     have := le_runMax a k k (Nat.le_refl k)

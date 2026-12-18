@@ -56,14 +56,14 @@ Mathlib: `add_pow_char`, `ZMod.pow_card`. -/
 theorem yield_equal_composition_power_and_power_mod_prime {p : Nat} (hp : IsPrime p) (x : Int) : MEq p (wpow 1 x p) (x ^ p) := by
   have h : 1 + 1 * wpow 1 x p = (1 + 1 * x) ^ p := by rw [← slope_view_as_affine_map, yield_affine_map_of_composition_power_equal_iterated_affine_map, stretch_climb]
   obtain ⟨c, hc⟩ := CircleOp.Cube.frobenius hp x
-  exact ⟨c, by simp only [Int.one_mul] at h; omega⟩
+  exact ⟨c, by simp only [Int.one_mul] at h; constructive_linarith⟩
 
 /-! ## The golf: Fermat's little theorem -/
 
 /-- **Fermat's little theorem**, in moves: aᵖ ≡ a mod p. Walk up the ones on dial 0; at each step, (1 + a)ᵖ is one
     more than the climb of a (climb), the climb is aᵖ mod p (yield equal composition power and power mod prime), and aᵖ is a by the walk so far. -/
 theorem little_fermat {p : Nat} (hp : IsPrime p) : ∀ a : Nat, MEq p ((a : Int) ^ p) a
-  | 0 => ⟨0, by rw [Int.natCast_zero, Int.zero_pow (by have := hp.1; omega)]; rfl⟩
+  | 0 => ⟨0, by rw [Int.natCast_zero, Int.zero_pow (by have := hp.1; constructive_linarith)]; rfl⟩
   | a + 1 => by
     have h : 1 + 1 * wpow 1 (a : Int) p = (1 + 1 * (a : Int)) ^ p := by rw [← slope_view_as_affine_map, yield_affine_map_of_composition_power_equal_iterated_affine_map, stretch_climb]
     simp only [Int.one_mul] at h

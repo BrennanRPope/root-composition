@@ -7,7 +7,7 @@
   ../checks.py (37 of 37 pass).
 
   To fold into the library: copy to lean-library/FusedAlgebra/Topics/Lean_7_1_2__LinearAlgebra.lean,
-  add `FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra` to build.sh and FusedAlgebra.lean, run ./build.sh.
+  add `FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra` to FusedAlgebra.lean's imports, run bash build.sh.
 
   What is here (2×2 and 3×3 matrices written out as records, so `grind` does the algebra):
     1. The matrix circle operation A ◯ B = A + B + AB: the lift I + (A ◯ B) = (I + A)(I + B), the weighted

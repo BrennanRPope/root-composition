@@ -27,7 +27,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Limits
 
-open Bracket Moves.ProofGolf.Alternating CircleOp.E Moves.Limits.SeriesProduct
+open Bracket BracketComputableReals Moves.ProofGolf.Alternating CircleOp.E Moves.Limits.SeriesProduct
 
 /-! ## sin -/
 
@@ -35,22 +35,22 @@ open Bracket Moves.ProofGolf.Alternating CircleOp.E Moves.Limits.SeriesProduct
 def sinTerm (t : Rat) (k : Nat) : Rat := expTerm t (2 * k + 1)
 
 /-- sin t for t ≥ 0: an alternating series whose first 2K sizes are added exactly, K = exp t's start. -/
-def sinOfNonneg (t : Rat) (ht : 0 ≤ t) : Bracket :=
+def sinOfNonneg (t : Rat) (ht : 0 ≤ t) : Bracket Rat :=
   ofAlternatingFrom (sinTerm t) (expStart t) (fun i => show 0 ≤ sinTerm t (2 * expStart t + i) from expTerm_nonneg ht _)
     (fun i => by
       show expTerm t (2 * (2 * expStart t + (i + 1)) + 1) * 2 ≤ expTerm t (2 * (2 * expStart t + i) + 1)
-      have h1 := expTerm_half ht (show expStart t ≤ 2 * (2 * expStart t + i) + 1 by omega)
-      have h2 := expTerm_half ht (show expStart t ≤ 2 * (2 * expStart t + i) + 1 + 1 by omega)
+      have h1 := expTerm_half ht (show expStart t ≤ 2 * (2 * expStart t + i) + 1 by constructive_linarith)
+      have h2 := expTerm_half ht (show expStart t ≤ 2 * (2 * expStart t + i) + 1 + 1 by constructive_linarith)
       have h0 := expTerm_nonneg ht (2 * (2 * expStart t + i) + 1 + 1)
-      rw [show 2 * (2 * expStart t + (i + 1)) + 1 = 2 * (2 * expStart t + i) + 1 + 1 + 1 by omega]
+      rw [show 2 * (2 * expStart t + (i + 1)) + 1 = 2 * (2 * expStart t + i) + 1 + 1 + 1 by constructive_linarith]
       grind)
 
 /-- **sin t** for every fraction t: sin (−t) = −sin t, so a negative t takes the bracket of −t, turned over. -/
-def sin (t : Rat) : Bracket :=
+def sin (t : Rat) : Bracket Rat :=
   if h : 0 ≤ t then sinOfNonneg t h else neg (sinOfNonneg (-t) (by grind))
 
 /-- sin 1 to four places: 0.8414 ≤ sin 1 ≤ 0.8415 (sin 1 = 0.84147…). -/
-theorem sin_one_four_places : ofRat (8414 / 10000) ≤ sin 1 ∧ sin 1 ≤ ofRat (8415 / 10000) := by
+theorem sin_one_four_places : ofRat (8414 / 10000 : Rat) ≤ sin 1 ∧ sin 1 ≤ ofRat (8415 / 10000 : Rat) := by
   have h1 : (0 : Rat) ≤ 1 := by decide
   simp only [sin, h1, ↓reduceDIte]
   constructor
@@ -111,10 +111,10 @@ theorem sg_two (n : Nat) : sg (n + 2) = sg n := by simp [sg]
 theorem cw_mul_add : ∀ i j, cw i * cw j + sw i * sw j = cw (i + j) * sg i
   | 0, j => by simp [cw, sw, sg] <;> grind
   | 1, j => by
-    rw [show 1 + j = j + 1 by omega, cw_succ j]; simp [cw, sw, sg] <;> grind
+    rw [show 1 + j = j + 1 by constructive_linarith, cw_succ j]; simp [cw, sw, sg] <;> grind
   | i + 2, j => by
     have ih := cw_mul_add i j
-    rw [show i + 2 + j = (i + j) + 2 by omega, sg_two]
+    rw [show i + 2 + j = (i + j) + 2 by constructive_linarith, sg_two]
     show -cw i * cw j + -sw i * sw j = -cw (i + j) * sg i
     grind
 
@@ -138,7 +138,7 @@ theorem pow_eq_sg : ∀ n, ((-1 : Rat)) ^ n = sg n
 theorem cw_even : ∀ k, cw (2 * k) = sg k
   | 0 => by simp [cw, sg]
   | k + 1 => by
-    rw [show 2 * (k + 1) = 2 * k + 2 by omega]
+    rw [show 2 * (k + 1) = 2 * k + 2 by constructive_linarith]
     show -cw (2 * k) = -sg k
     rw [cw_even k]
 
@@ -146,14 +146,14 @@ theorem cw_odd (k : Nat) : cw (2 * k + 1) = 0 := by
   rw [cw_succ]
   induction k with
   | zero => simp [sw]
-  | succ k ih => rw [show 2 * (k + 1) = 2 * k + 2 by omega]; show -(-sw (2 * k)) = 0; grind
+  | succ k ih => rw [show 2 * (k + 1) = 2 * k + 2 by constructive_linarith]; show -(-sw (2 * k)) = 0; grind
 
 theorem sw_odd (k : Nat) : sw (2 * k + 1) = sg k := by rw [sw_succ, cw_even]
 
 theorem sw_even (k : Nat) : sw (2 * k) = 0 := by
   cases k with
   | zero => simp [sw]
-  | succ k => rw [show 2 * (k + 1) = 2 * k + 1 + 1 by omega, sw_succ, cw_odd]
+  | succ k => rw [show 2 * (k + 1) = 2 * k + 1 + 1 by constructive_linarith, sw_succ, cw_odd]
 
 theorem sw_mul_sg : ∀ n, sw n * sg n = -sw n
   | 0 => by simp [sw, sg]
@@ -172,7 +172,7 @@ def pw (t : Rat) : Nat → Rat
 theorem pw_add (t : Rat) (i : Nat) : ∀ j, pw t (i + j) = pw t i * pw t j
   | 0 => by simp [pw]
   | j + 1 => by
-    rw [show i + (j + 1) = (i + j) + 1 by omega]
+    rw [show i + (j + 1) = (i + j) + 1 by constructive_linarith]
     simp only [pw]; rw [pw_add t i j]; grind
 
 theorem expTerm_eq_pw (t : Rat) : ∀ n, expTerm t n = pw t n * expTerm 1 n
@@ -226,7 +226,7 @@ theorem diag_cos_sin (t : Rat) (N : Nat) :
 
 theorem rsum_diag_cos_sin (t : Rat) (M : Nat) (hM : 1 ≤ M) :
     rsum (fun N => diag (cp t) (cp t) N + diag (sp t) (sp t) N) M = 1 := by
-  obtain ⟨L, rfl⟩ : ∃ L, M = L + 1 := ⟨M - 1, by omega⟩
+  obtain ⟨L, rfl⟩ : ∃ L, M = L + 1 := ⟨M - 1, by constructive_linarith⟩
   rw [rsum_shift, rsum_congr (g := fun _ => 0) L (fun N _ => by rw [diag_cos_sin, expTerm_zero_succ]; grind),
     rsum_zero, diag_cos_sin]
   simp [cw, pw, expTerm] <;> grind
@@ -275,11 +275,11 @@ theorem corners_bound (t : Rat) (M : Nat) :
 theorem cos_sin_gap_le (t : Rat) {M : Nat} (hM : expStart (size t + size t) ≤ M) :
     -(2 * expTerm (size t + size t) M) ≤ rsum (cp t) M * rsum (cp t) M + rsum (sp t) M * rsum (sp t) M - 1 ∧
       rsum (cp t) M * rsum (cp t) M + rsum (sp t) M * rsum (sp t) M - 1 ≤ 2 * expTerm (size t + size t) M := by
-  have h2 : 1 ≤ M := by have : 2 ≤ expStart (size t + size t) := by simp only [expStart]; omega
-                        omega
+  have h2 : 1 ≤ M := by have : 2 ≤ expStart (size t + size t) := by simp only [expStart]; constructive_linarith
+                        constructive_linarith
   have hc := corner_le_tail (size_nonneg t) (size_nonneg t) M
   have ht := expSum_tail_le (Rat.add_nonneg (size_nonneg t) (size_nonneg t)) hM M
-  rw [show M + M = 2 * M by omega] at ht
+  rw [show M + M = 2 * M by constructive_linarith] at ht
   have hb := corners_bound t M
   have he := partial_cos_sq_add_sin_sq t M h2
   constructor <;> grind
@@ -304,7 +304,7 @@ theorem altSum_succ (a : Nat → Rat) (N : Nat) : altSum a (N + 1) = altSum a N 
 theorem cosTerm_eq (t : Rat) : ∀ k, cosTerm t k = expTerm t (2 * k)
   | 0 => by simp [cosTerm, expTerm]
   | k + 1 => by
-    rw [show 2 * (k + 1) = 2 * k + 1 + 1 by omega]
+    rw [show 2 * (k + 1) = 2 * k + 1 + 1 by constructive_linarith]
     simp only [cosTerm, expTerm]; rw [cosTerm_eq t k]
     have hk := Rat.natCast_nonneg (a := k)
     push_cast
@@ -316,27 +316,27 @@ theorem cosTerm_eq (t : Rat) : ∀ k, cosTerm t k = expTerm t (2 * k)
 theorem rsum_cp_even (t : Rat) : ∀ m, rsum (cp t) (2 * m) = altSum (cosTerm t) m
   | 0 => rfl
   | m + 1 => by
-    rw [show 2 * (m + 1) = 2 * m + 1 + 1 by omega]
+    rw [show 2 * (m + 1) = 2 * m + 1 + 1 by constructive_linarith]
     simp only [rsum]; rw [rsum_cp_even t m, altSum_succ, cosTerm_eq]
     simp only [cp]; rw [cw_odd, cw_even]; grind
 
 theorem rsum_cp (t : Rat) (N : Nat) : rsum (cp t) N = altSum (cosTerm t) ((N + 1) / 2) := by
   obtain ⟨q, h | h⟩ : ∃ q, N = 2 * q ∨ N = 2 * q + 1 := ⟨N / 2, by omega⟩
-  · rw [h, rsum_cp_even, show (2 * q + 1) / 2 = q by omega]
-  · rw [h, show (2 * q + 1 + 1) / 2 = q + 1 by omega, ← rsum_cp_even, show 2 * (q + 1) = 2 * q + 1 + 1 by omega]
+  · rw [h, rsum_cp_even, show (2 * q + 1) / 2 = q by constructive_linarith]
+  · rw [h, show (2 * q + 1 + 1) / 2 = q + 1 by constructive_linarith, ← rsum_cp_even, show 2 * (q + 1) = 2 * q + 1 + 1 by constructive_linarith]
     simp only [rsum]; simp only [cp]; rw [cw_odd]; grind
 
 theorem rsum_sp_even (t : Rat) : ∀ m, rsum (sp t) (2 * m) = altSum (sinTerm t) m
   | 0 => rfl
   | m + 1 => by
-    rw [show 2 * (m + 1) = 2 * m + 1 + 1 by omega]
+    rw [show 2 * (m + 1) = 2 * m + 1 + 1 by constructive_linarith]
     simp only [rsum]; rw [rsum_sp_even t m, altSum_succ]
     simp only [sp, sinTerm]; rw [sw_even, sw_odd]; grind
 
 theorem rsum_sp (t : Rat) (N : Nat) : rsum (sp t) N = altSum (sinTerm t) (N / 2) := by
   obtain ⟨q, h | h⟩ : ∃ q, N = 2 * q ∨ N = 2 * q + 1 := ⟨N / 2, by omega⟩
-  · rw [h, rsum_sp_even, show 2 * q / 2 = q by omega]
-  · rw [h, show (2 * q + 1) / 2 = q by omega, ← rsum_sp_even]
+  · rw [h, rsum_sp_even, show 2 * q / 2 = q by constructive_linarith]
+  · rw [h, show (2 * q + 1) / 2 = q by constructive_linarith, ← rsum_sp_even]
     simp only [rsum]; simp only [sp]; rw [sw_even]; grind
 
 theorem sp_neg (t : Rat) (n : Nat) : sp (-t) n = -sp t n := by
@@ -351,33 +351,34 @@ theorem rsum_sp_neg (t : Rat) (N : Nat) : rsum (sp t) N = -rsum (sp (-t)) N := b
 
 theorem cos_holds (t : Rat) (m : Nat) : ∃ N0, ∀ N, N0 ≤ N → (cos t).Holds m (rsum (cp t) N) :=
   ⟨2 * (2 * cosStart t + 2 * m), fun N hN => by
-    rw [rsum_cp]; exact altSum_holds _ _ _ _ m _ (by omega)⟩
+    rw [rsum_cp]; exact altSum_holds _ _ _ _ m _ (by constructive_linarith)⟩
 
 theorem sin_holds (t : Rat) (m : Nat) : ∃ N0, ∀ N, N0 ≤ N → (sin t).Holds m (rsum (sp t) N) := by
   by_cases ht : 0 ≤ t
   · refine ⟨2 * (2 * expStart t + 2 * m), fun N hN => ?_⟩
     simp only [sin, ht, ↓reduceDIte]
-    rw [rsum_sp]; exact altSum_holds _ _ _ _ m _ (by omega)
+    rw [rsum_sp]; exact altSum_holds _ _ _ _ m _ (by constructive_linarith)
   · refine ⟨2 * (2 * expStart (-t) + 2 * m), fun N hN => ?_⟩
     simp only [sin, ht, ↓reduceDIte]
     rw [rsum_sp_neg]
     apply neg_holds
-    rw [rsum_sp]; exact altSum_holds _ _ _ _ m _ (by omega)
+    rw [rsum_sp]; exact altSum_holds _ _ _ _ m _ (by constructive_linarith)
 
 end Trig
 
 open Trig in
 /-- **cos² t + sin² t = 1**: at every step, (first M terms of cos)² + (first M of sin)² sits in the cuts and is within
     2 · (2|t|)ᴹ/M! of 1, by **yield equal by close points at every step**. -/
-theorem cos_sq_add_sin_sq_equal_one (t : Rat) : add (mul (cos t) (cos t)) (mul (sin t) (sin t)) ≈ ofRat 1 := by
+theorem cos_sq_add_sin_sq_equal_one (t : Rat) : (cos t : BracketComputableReal) * cos t + (sin t : BracketComputableReal) * sin t = 1 := by
+  apply BracketComputableReal.sound
   apply yield_equal_by_close_points_at_every_step
   intro n ε hε
   have hc : 0 ≤ size t + size t := Rat.add_nonneg (size_nonneg t) (size_nonneg t)
   let S := expStart (size t + size t)
   obtain ⟨j, hj⟩ := halving_to_zero (fun j => expTerm (size t + size t) (j + S))
     (fun j => by
-      have := expTerm_half hc (show S ≤ j + S by omega)
-      rw [show j + 1 + S = (j + S) + 1 by omega]; exact this)
+      have := expTerm_half hc (show S ≤ j + S by constructive_linarith)
+      rw [show j + 1 + S = (j + S) + 1 by constructive_linarith]; exact this)
     (ε / 2) (by grind)
   obtain ⟨N1, h1⟩ := cos_holds t n
   obtain ⟨N2, h2⟩ := sin_holds t n
@@ -387,9 +388,9 @@ theorem cos_sq_add_sin_sq_equal_one (t : Rat) : add (mul (cos t) (cos t)) (mul (
       intro d; induction d with
       | zero => exact Rat.le_refl
       | succ d ih =>
-        have := expTerm_half hc (show S ≤ j + S + d by omega)
+        have := expTerm_half hc (show S ≤ j + S + d by constructive_linarith)
         have := expTerm_nonneg hc (j + S + d + 1)
-        rw [show j + S + (d + 1) = (j + S + d) + 1 by omega]; grind
+        rw [show j + S + (d + 1) = (j + S + d) + 1 by constructive_linarith]; grind
     have := this (N1 + N2); rw [show j + S + (N1 + N2) = M by omega] at this; exact this
   have hg := cos_sin_gap_le t (show S ≤ M by omega)
   refine ⟨rsum (cp t) M * rsum (cp t) M + rsum (sp t) M * rsum (sp t) M, 1,

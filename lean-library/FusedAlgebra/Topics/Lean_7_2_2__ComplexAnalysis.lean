@@ -64,6 +64,11 @@ end Cx
 
 open Cx
 
+/-- i · i = −1: the shared complex record over any commutative ring (the quarter turn twice is the
+    half turn, the wall). -/
+theorem I_mul_I : mul (I : Cx R) I = wall := by
+  apply Cx.ext' <;> simp only [mul, I, wall] <;> grind
+
 /-! ## 1. A spin and a stretch about the wall -/
 
 /-- The lift on the complex plane. -/

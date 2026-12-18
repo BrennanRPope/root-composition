@@ -4,7 +4,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
 
 namespace Moves.Limits
 
-open Bracket Moves.Limits.SeriesProduct
+open Bracket BracketComputableReals Moves.Limits.SeriesProduct
 
 namespace LogAll
 
@@ -134,7 +134,7 @@ end LogAll
 open LogAll in
 /-- **log y** for every fraction y > 0, by one series: log y = 2(z + z³/3 + z⁵/5 + …) with z = (y − 1)/(y + 1).
     The cuts are the partial sums ∓ the geometric bound on the rest. -/
-def log (y : Rat) (hy : 0 < y) : Bracket where
+def log (y : Rat) (hy : 0 < y) : Bracket Rat where
   lo n := atSum (zOf y) n - tail (zOf y) n
   hi n := atSum (zOf y) n + tail (zOf y) n
   lo_le_hi n := by have := tail_nonneg (one_sub_sq_zOf hy) n; grind
@@ -260,7 +260,8 @@ theorem one_sub_inv_le_log (y : Rat) (hy : 0 < y) : ofRat (1 - y⁻¹) ≤ log y
 
 open LogAll in
 /-- **log 1 = 0**: z = 0, so every cut is 0. -/
-theorem log_one_equal_zero : log 1 (by decide) ≈ ofRat 0 := by
+theorem log_one_equal_zero : (log 1 (by decide) : BracketComputableReal) = 0 := by
+  apply BracketComputableReal.sound
   rw [equal_ofRat_iff]
   intro n
   have hz : zOf 1 = 0 := by decide +kernel
@@ -273,7 +274,9 @@ theorem log_one_equal_zero : log 1 (by decide) ≈ ofRat 0 := by
 
 open LogAll in
 /-- **log (1/y) = −log y**: the two brackets have the same cuts. -/
-theorem log_inv_equal_neg (y : Rat) (hy : 0 < y) : log y⁻¹ (yield_inverse_keeps_sign_above_zero .strict hy) ≈ neg (log y hy) := by
+theorem log_inv_equal_neg (y : Rat) (hy : 0 < y) :
+    (log y⁻¹ (yield_inverse_keeps_sign_above_zero .strict hy) : BracketComputableReal) = -(log y hy : BracketComputableReal) := by
+  apply BracketComputableReal.sound
   apply yield_equal_by_shared_point_at_every_step
   intro n
   refine ⟨(log y⁻¹ (yield_inverse_keeps_sign_above_zero .strict hy)).lo n, holds_lo _ n, ?_⟩
@@ -281,7 +284,7 @@ theorem log_inv_equal_neg (y : Rat) (hy : 0 < y) : log y⁻¹ (yield_inverse_kee
   exact ⟨Rat.le_refl, by have := (log y hy).lo_le_hi n; show -(log y hy).hi n ≤ -(log y hy).lo n; grind⟩
 
 /-- log 2 to four places: 0.6931 ≤ log 2 ≤ 0.6932 (log 2 = 0.693147…). -/
-theorem log_two_four_places : ofRat (6931 / 10000) ≤ log 2 (by decide) ∧ log 2 (by decide) ≤ ofRat (6932 / 10000) := by
+theorem log_two_four_places : ofRat (6931 / 10000 : Rat) ≤ log 2 (by decide) ∧ log 2 (by decide) ≤ ofRat (6932 / 10000 : Rat) := by
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
@@ -298,7 +301,7 @@ theorem log_two_four_places : ofRat (6931 / 10000) ≤ log 2 (by decide) ∧ log
 
 /-- Past 2 by far: log 10 to four places, 2.3025 ≤ log 10 ≤ 2.3026 (log 10 = 2.302585…). -/
 theorem log_ten_four_places :
-    ofRat (23025 / 10000) ≤ log 10 (by decide) ∧ log 10 (by decide) ≤ ofRat (23026 / 10000) := by
+    ofRat (23025 / 10000 : Rat) ≤ log 10 (by decide) ∧ log 10 (by decide) ≤ ofRat (23026 / 10000 : Rat) := by
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m

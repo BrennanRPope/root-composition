@@ -23,19 +23,20 @@
   brackets of fractions in core Lean, with an explicit bound on the corner. Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_3__Equality
+import FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketComputableReals
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.Limits.SeriesProduct
 
-open Moves.Limits Moves.Limits.Bracket CircleOp.E
+open Moves.Limits Moves.Limits.Bracket Moves.Limits.BracketComputableReals CircleOp.E
 
 /-! ## Finite sums: swap, match, single point -/
 
 theorem rsum_congr {f g : Nat → Rat} : ∀ m, (∀ k, k < m → f k = g k) → rsum f m = rsum g m
   | 0, _ => rfl
-  | m + 1, h => by simp only [rsum]; rw [rsum_congr m (fun k hk => h k (by omega)), h m (by omega)]
+  | m + 1, h => by simp only [rsum]; rw [rsum_congr m (fun k hk => h k (by constructive_linarith)), h m (by constructive_linarith)]
 
-theorem rsum_zero (m : Nat) : rsum (fun _ => 0) m = 0 := by
+theorem rsum_zero (m : Nat) : rsum (fun _ => (0 : Rat)) m = 0 := by
   induction m with
   | zero => rfl
   | succ m ih => simp only [rsum, ih]; decide +kernel
@@ -63,16 +64,16 @@ theorem rsum_single (k : Nat) (c : Rat) : ∀ M, rsum (fun s => if k = s then c 
     by_cases h : k = M
     · subst h; simp <;> grind
     · by_cases h' : k < M
-      · simp [h, h', show k < M + 1 by omega] <;> grind
+      · simp [h, h', show k < M + 1 by constructive_linarith] <;> grind
       · simp [h, h', show ¬ k < M + 1 by omega] <;> grind
 
 /-- Terms past L are zero, so summing further changes nothing. -/
 theorem rsum_stable (f : Nat → Rat) (L : Nat) (hz : ∀ k, L ≤ k → f k = 0) : ∀ M, L ≤ M → rsum f M = rsum f L
-  | 0, h => by have : L = 0 := by omega
+  | 0, h => by have : L = 0 := by constructive_linarith
                subst this; rfl
   | M + 1, h => by
     rcases Nat.lt_or_ge M L with h' | h'
-    · have : L = M + 1 := by omega
+    · have : L = M + 1 := by constructive_linarith
       subst this; rfl
     · simp only [rsum]; rw [rsum_stable f L hz M h', hz M h']; grind
 
@@ -92,12 +93,12 @@ theorem diagIn_eq_diag (u v : Nat → Rat) (s : Nat) {Ri Rj : Nat} (hi : s + 1 �
     diagIn u v s Ri Rj = diag u v s := by
   have inner : ∀ i R, s + 1 ≤ R → rsum (fun j => if i + j = s then u i * v j else 0) R =
       rsum (fun j => if i + j = s then u i * v j else 0) (s + 1) := fun i R hR =>
-    rsum_stable _ (s + 1) (fun k hk => by simp [show i + k ≠ s by omega]) R hR
+    rsum_stable _ (s + 1) (fun k hk => by simp [show i + k ≠ s by constructive_linarith]) R hR
   unfold diag diagIn
   rw [rsum_congr Ri (fun i _ => inner i Rj hj)]
   apply rsum_stable _ (s + 1) _ Ri hi
   intro i hi'
-  rw [rsum_congr (s + 1) (g := fun _ => 0) (fun j _ => by simp [show i + j ≠ s by omega]), rsum_zero]
+  rw [rsum_congr (s + 1) (g := fun _ => 0) (fun j _ => by simp [show i + j ≠ s by constructive_linarith]), rsum_zero]
 
 /-- (k + 1) · xᵏ⁺¹/(k + 1)! = x · xᵏ/k!. -/
 theorem succ_mul_expTerm (x : Rat) (k : Nat) : ((k : Rat) + 1) * expTerm x (k + 1) = x * expTerm x k := by
@@ -132,18 +133,18 @@ theorem diag_step (a b : Rat) (s : Nat) :
     rw [rsum_shift]
     have z : rsum (fun j => if 0 + j = s + 1 then (((0 : Nat) : Rat) * expTerm a 0) * expTerm b j else 0) (s + 2) = 0 := by
       rw [rsum_congr (s + 2) (g := fun _ => 0) (fun j _ => by split <;> simp)]; exact rsum_zero _
-    rw [z, ← diagIn_eq_diag (expTerm a) (expTerm b) s (Ri := s + 1) (Rj := s + 2) (by omega) (by omega)]
+    rw [z, ← diagIn_eq_diag (expTerm a) (expTerm b) s (Ri := s + 1) (Rj := s + 2) (by constructive_linarith) (by constructive_linarith)]
     unfold diagIn; rw [← rsum_mul]
     apply Eq.trans (Rat.zero_add _)
     apply rsum_congr; intro i _; rw [← rsum_mul]; apply rsum_congr; intro j _
     by_cases h : i + j = s
-    · simp only [show i + 1 + j = s + 1 by omega, h, ↓reduceIte]
+    · simp only [show i + 1 + j = s + 1 by constructive_linarith, h, ↓reduceIte]
       have := succ_mul_expTerm a i; push_cast; grind
     · simp only [show i + 1 + j ≠ s + 1 by omega, h, ↓reduceIte]; grind
   -- the j-part: shift j inside
   have partB : rsum (fun i => rsum (fun j => if i + j = s + 1 then expTerm a i * ((j : Rat) * expTerm b j) else 0) (s + 2)) (s + 2)
       = b * diag (expTerm a) (expTerm b) s := by
-    rw [← diagIn_eq_diag (expTerm a) (expTerm b) s (Ri := s + 2) (Rj := s + 1) (by omega) (by omega)]
+    rw [← diagIn_eq_diag (expTerm a) (expTerm b) s (Ri := s + 2) (Rj := s + 1) (by constructive_linarith) (by constructive_linarith)]
     unfold diagIn; rw [← rsum_mul]
     apply rsum_congr; intro i _
     rw [rsum_shift, ← rsum_mul]
@@ -151,7 +152,7 @@ theorem diag_step (a b : Rat) (s : Nat) :
     rw [z]; apply Eq.trans (Rat.zero_add _)
     apply rsum_congr; intro j _
     by_cases h : i + j = s
-    · simp only [show i + (j + 1) = s + 1 by omega, h, ↓reduceIte]
+    · simp only [show i + (j + 1) = s + 1 by constructive_linarith, h, ↓reduceIte]
       have := succ_mul_expTerm b j; push_cast; grind
     · simp only [show i + (j + 1) ≠ s + 1 by omega, h, ↓reduceIte]; grind
   rw [split, partA, partB]; grind
@@ -185,7 +186,7 @@ def corner (u v : Nat → Rat) (M : Nat) : Rat :=
 /-- The first M diagonals add up to the triangle. -/
 theorem rsum_diag_eq_tri (u v : Nat → Rat) (M : Nat) : rsum (diag u v) M = tri u v M := by
   have h1 : rsum (diag u v) M = rsum (fun s => diagIn u v s M M) M :=
-    rsum_congr M (fun s hs => (diagIn_eq_diag u v s (by omega) (by omega)).symm)
+    rsum_congr M (fun s hs => (diagIn_eq_diag u v s (by constructive_linarith) (by constructive_linarith)).symm)
   rw [h1]; unfold diagIn tri
   rw [rsum_swap]
   apply rsum_congr; intro i _
@@ -281,11 +282,11 @@ theorem corner_le_tail {A B : Rat} (hA : 0 ≤ A) (hB : 0 ≤ B) (M : Nat) :
       · exact Rat.le_refl
     calc rsum (fun i => rsum (fun j => expTerm A i * expTerm B j) M) M
         = rsum (fun i => rsum (fun j => if i + j < 2 * M then expTerm A i * expTerm B j else 0) M) M := by
-          apply rsum_congr; intro i hi; apply rsum_congr; intro j hj; simp [show i + j < 2 * M by omega]
+          apply rsum_congr; intro i hi; apply rsum_congr; intro j hj; simp [show i + j < 2 * M by constructive_linarith]
       _ ≤ rsum (fun i => rsum (fun j => if i + j < 2 * M then expTerm A i * expTerm B j else 0) (2 * M)) M := by
-          apply rsum_le; intro i _; exact rsum_mono _ (nn i) (by omega)
+          apply rsum_le; intro i _; exact rsum_mono _ (nn i) (by constructive_linarith)
       _ ≤ rsum (fun i => rsum (fun j => if i + j < 2 * M then expTerm A i * expTerm B j else 0) (2 * M)) (2 * M) :=
-          rsum_mono _ (fun i => rsum_nonneg _ _ (fun j _ => nn i j)) (by omega)
+          rsum_mono _ (fun i => rsum_nonneg _ _ (fun j _ => nn i j)) (by constructive_linarith)
   grind
 
 /-- For nonnegative c, the series from M on adds at most twice its first term, once M is past the start. -/
@@ -293,8 +294,8 @@ theorem expSum_tail_le {c : Rat} (hc : 0 ≤ c) {M : Nat} (hM : expStart c ≤ M
     expSum c (M + N) ≤ expSum c M + 2 * expTerm c M := by
   have key := (expOfNonneg c hc).lo_le_hi_any (M + N - expStart c) (M - expStart c)
   simp only [expOfNonneg] at key
-  rw [show M + N - expStart c + expStart c = M + N by omega,
-    show M - expStart c + expStart c = M by omega] at key
+  rw [show M + N - expStart c + expStart c = M + N by constructive_linarith,
+    show M - expStart c + expStart c = M by constructive_linarith] at key
   exact key
 
 /-- **The corner shrinks**: the gap between the product of partial sums and exp (a + b)'s partial sum is at most
@@ -304,7 +305,7 @@ theorem product_gap_le (a b : Rat) {M : Nat} (hM : expStart (size a + size b) �
       expSum a M * expSum b M - expSum (a + b) M ≤ 2 * expTerm (size a + size b) M := by
   have hc := corner_le_tail (size_nonneg a) (size_nonneg b) M
   have ht := expSum_tail_le (Rat.add_nonneg (size_nonneg a) (size_nonneg b)) hM M
-  rw [show M + M = 2 * M by omega] at ht
+  rw [show M + M = 2 * M by constructive_linarith] at ht
   have hb := corner_bound a b M
   have he := expSum_mul_expSum a b M
   constructor <;> grind
@@ -333,10 +334,10 @@ theorem expSum_holds_in_exp (x : Rat) (m : Nat) : ∃ N0, ∀ N, N0 ≤ N → (e
   by_cases hx : 0 ≤ x
   · refine ⟨m + expStart x, fun N hN => ?_⟩
     simp only [exp, hx, ↓reduceDIte]
-    have h1 := (expOfNonneg x hx).lo_mono (show m ≤ N - expStart x by omega)
+    have h1 := (expOfNonneg x hx).lo_mono (show m ≤ N - expStart x by constructive_linarith)
     have h2 := (expOfNonneg x hx).lo_le_hi_any (N - expStart x) m
     simp only [expOfNonneg] at h1 h2
-    rw [show N - expStart x + expStart x = N by omega] at h1 h2
+    rw [show N - expStart x + expStart x = N by constructive_linarith] at h1 h2
     exact ⟨h1, h2⟩
   · have hy : 0 ≤ -x := by grind
     refine ⟨2 * expStart (-x) + 2 * m, fun N hN => ?_⟩
@@ -366,15 +367,16 @@ theorem expSum_holds_in_exp (x : Rat) (m : Nat) : ∃ N0, ∀ N, N0 ≤ N → (e
 
 /-- **exp (a + b) = exp a · exp b** (the series product): at every step, exp (a + b)'s partial sum and the product of
     exp a's and exp b's partial sums lie in the cuts, and they differ only by the corner, which shrinks. -/
-theorem exp_add_equal_mul (a b : Rat) : exp (a + b) ≈ mul (exp a) (exp b) := by
+theorem exp_add_equal_mul (a b : Rat) : (exp (a + b) : BracketComputableReal) = exp a * exp b := by
+  apply BracketComputableReal.sound
   apply yield_equal_by_close_points_at_every_step
   intro n ε hε
   have hc : 0 ≤ size a + size b := Rat.add_nonneg (size_nonneg a) (size_nonneg b)
   let S := expStart (size a + size b)
   obtain ⟨j, hj⟩ := halving_to_zero (fun j => expTerm (size a + size b) (j + S))
     (fun j => by
-      have := expTerm_half hc (show S ≤ j + S by omega)
-      rw [show j + 1 + S = (j + S) + 1 by omega]; exact this)
+      have := expTerm_half hc (show S ≤ j + S by constructive_linarith)
+      rw [show j + 1 + S = (j + S) + 1 by constructive_linarith]; exact this)
     (ε / 2) (by grind)
   obtain ⟨N1, h1⟩ := expSum_holds_in_exp (a + b) n
   obtain ⟨N2, h2⟩ := expSum_holds_in_exp a n
@@ -386,19 +388,18 @@ theorem exp_add_equal_mul (a b : Rat) : exp (a + b) ≈ mul (exp a) (exp b) := b
       intro d; induction d with
       | zero => exact Rat.le_refl
       | succ d ih =>
-        have := expTerm_half hc (show S ≤ j + S + d by omega)
+        have := expTerm_half hc (show S ≤ j + S + d by constructive_linarith)
         have := expTerm_nonneg hc (j + S + d + 1)
-        rw [show j + S + (d + 1) = (j + S + d) + 1 by omega]; grind
+        rw [show j + S + (d + 1) = (j + S + d) + 1 by constructive_linarith]; grind
     have := this (N1 + N2 + N3); rw [show j + S + (N1 + N2 + N3) = M by omega] at this; exact this
   have hg := product_gap_le a b (show S ≤ M by omega)
   refine ⟨expSum (a + b) M, expSum a M * expSum b M, h1 M (by omega),
     mul_holds (h2 M (by omega)) (h3 M (by omega)), ?_, ?_⟩ <;> grind
 
 /-- **exp x · exp (−x) = 1**: the series product with b = −a, and exp 0 = 1. -/
-theorem exp_mul_exp_neg_equal_one (x : Rat) : mul (exp x) (exp (-x)) ≈ ofRat 1 := by
-  have h := exp_add_equal_mul x (-x)
-  rw [show x + -x = 0 by grind] at h
-  exact equal_trans (equal_symm h) exp_zero_equal_one
+theorem exp_mul_exp_neg_equal_one (x : Rat) : (exp x : BracketComputableReal) * exp (-x) = 1 := by
+  rw [← exp_add_equal_mul, show x + -x = 0 by grind]
+  exact BracketComputableReal.sound exp_zero_equal_one
 
 /-! ## Products of things inside a window
 

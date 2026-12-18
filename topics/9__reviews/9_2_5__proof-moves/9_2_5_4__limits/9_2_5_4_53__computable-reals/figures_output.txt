@@ -1,0 +1,3 @@
+steps: 8
+brackets share a point at every step: True
+e inside every bracket: True

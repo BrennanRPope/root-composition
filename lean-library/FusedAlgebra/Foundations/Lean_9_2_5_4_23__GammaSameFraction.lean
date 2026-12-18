@@ -53,11 +53,11 @@ theorem yield_area_equal_scaled_area_by_scaled_antiderivative_rises {a b a' b' :
   have aF : errBar a b c.slope (n + k1) ≤ errBar a b c.slope k1 :=
     antitone_of_step (fun j => errBar a b c.slope j)
       (fun j => by have := errBar_half a b c.slope j; have := errBar_nonneg hab c.slope_nonneg (j + 1); grind)
-      (by omega)
+      (by constructive_linarith)
   have aG : errBar a' b' d.slope (n + k1) ≤ errBar a' b' d.slope k1 :=
     antitone_of_step (fun j => errBar a' b' d.slope j)
       (fun j => by have := errBar_half a' b' d.slope j; have := errBar_nonneg hab' d.slope_nonneg (j + 1); grind)
-      (by omega)
+      (by constructive_linarith)
   have m1 := yield_product_monotone_in_one_input .weak .second (show F (n + k1) b - F (n + k1) a -
     leftSum (c.approx (n + k1)) a b (n + k1) ≤ errBar a b c.slope k1 by grind) hr
   have m2 := yield_product_monotone_in_one_input .weak .second (show leftSum (c.approx (n + k1)) a b (n + k1) -
@@ -65,7 +65,7 @@ theorem yield_area_equal_scaled_area_by_scaled_antiderivative_rises {a b a' b' :
   simp only [ProductInput.withFactor] at m1 m2
   have e := hFG (n + k1)
   refine ⟨leftSum (d.approx (n + k1)) a' b' (n + k1), r * leftSum (c.approx (n + k1)) a b (n + k1),
-    d.area_holds hab' (by omega), scale_holds r (c.area_holds hab (by omega)), ?_, ?_⟩ <;> grind
+    d.area_holds hab' (by constructive_linarith), scale_holds r (c.area_holds hab (by constructive_linarith)), ?_, ?_⟩ <;> grind
 
 /-! ## The series term by term -/
 
@@ -183,8 +183,8 @@ theorem area_equal_of_ends_equal (n Q : Nat) {X X' : Rat} (h : X = X') (hX : 0 �
 def scaledEnd (K j : Nat) : Nat := (j + 1) ^ (K + 1) - 1
 
 theorem scaledEnd_cast (K j : Nat) : 1 + ((scaledEnd K j : Nat) : Rat) = (1 + (j : Rat)) ^ (K + 1) := by
-  have hp : 0 < (j + 1) ^ (K + 1) := Nat.pow_pos (by omega)
-  have e : scaledEnd K j + 1 = (j + 1) ^ (K + 1) := by unfold scaledEnd; omega
+  have hp : 0 < (j + 1) ^ (K + 1) := Nat.pow_pos (by constructive_linarith)
+  have e : scaledEnd K j + 1 = (j + 1) ^ (K + 1) := by unfold scaledEnd; constructive_linarith
   have h := congrArg (fun m : Nat => (m : Rat)) e
   simp only [Rat.natCast_add, Rat.natCast_pow] at h
   have one : ((1 : Nat) : Rat) = 1 := rfl
@@ -192,8 +192,8 @@ theorem scaledEnd_cast (K j : Nat) : 1 + ((scaledEnd K j : Nat) : Rat) = (1 + (j
   grind
 
 theorem le_scaledEnd (K j : Nat) : j ≤ scaledEnd K j := by
-  have := Nat.le_self_pow (n := K + 1) (by omega) (j + 1)
-  unfold scaledEnd; omega
+  have := Nat.le_self_pow (n := K + 1) (by constructive_linarith) (j + 1)
+  unfold scaledEnd; constructive_linarith
 
 theorem fracArea_at_scaled_fraction (n Q K j : Nat) :
     fracArea ((K + 1) * n + K) ((K + 1) * Q + K) j ≈ scale ((K : Rat) + 1)⁻¹ (fracArea n Q (scaledEnd K j)) := by

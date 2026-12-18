@@ -34,7 +34,7 @@ COLUMNS = [
     ("SQL and relational algebra", [
         ("view", "lift, turn, apply (translations)", HAVE),
         ("join", "compose", HAVE),
-        ("optimiser rewrites", "regroup, swap, collapse, circ_ac", HAVE),
+        ("optimiser rewrites", "regroup, swap, collapse, constructive_ac", HAVE),
         ("recursive query", "climb, flatten", HAVE),
         ("GROUP BY", "layers of the expansion (dial_three)", TRY),
         ("window SUM", "same as scan", TRY),

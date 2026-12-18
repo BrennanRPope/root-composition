@@ -68,7 +68,7 @@ theorem piece_le_toInfinity {x X : Rat} (hx : 0 < x) (hxX : x ≤ X) (J : Nat)
   have t := tail_anti B (Nat.le_max_right J J1)
   exact le_trans p (le_trans w (add_le_add (le_refl _) (ofRat_le_ofRat (Rat.le_trans t hJ1))))
 
-theorem toInfinity_nonneg : ofRat 0 ≤ B.outward.toInfinity := by
+theorem toInfinity_nonneg : ofRat (0 : Rat) ≤ B.outward.toInfinity := by
   apply le_of_le_add_small
   intro ε hε
   obtain ⟨j, hj⟩ := B.outward.tail_small ε hε
@@ -90,13 +90,13 @@ theorem step_le_top (j : Nat) : B.step j ≤ ofRat (shellTop B) := by
 theorem top_nonneg : 0 ≤ shellTop B := le_of_ofRat_between (B.piece_nonneg _ _ _ _) (step_le_top B 0)
 
 /-- (s₁ + d₁)(s₂ + d₂) = s₁s₂ + (d₁s₂ + (s₁d₂ + d₁d₂)). -/
-theorem mul_add_ofRat_add_ofRat (s1 s2 : Bracket) (d1 d2 : Rat) :
+theorem mul_add_ofRat_add_ofRat (s1 s2 : Bracket Rat) (d1 d2 : Rat) :
     mul (add s1 (ofRat d1)) (add s2 (ofRat d2)) ≈
       add (mul s1 s2) (add (mul (ofRat d1) s2) (add (mul s1 (ofRat d2)) (ofRat (d1 * d2)))) := by
   bracket_ring
 
 /-- **A product of two areas to infinity is at most C** when every product of their steps is. -/
-theorem mul_toInfinity_le (B1 B2 : ShellBounds) (C : Bracket)
+theorem mul_toInfinity_le (B1 B2 : ShellBounds) (C : Bracket Rat)
     (h : ∀ j k, mul (B1.step j) (B2.step k) ≤ C) : mul B1.outward.toInfinity B2.outward.toInfinity ≤ C := by
   apply le_of_le_add_small
   intro ε hε
@@ -173,14 +173,14 @@ end Reach
 
 section Surface
 
-variable (A B : Bracket) (hA : ofRat 0 ≤ A) (hB : ofRat 0 ≤ B)
+variable (A B : Bracket Rat) (hA : ofRat (0 : Rat) ≤ A) (hB : ofRat (0 : Rat) ≤ B)
 
 /-- The falling part e^(−t)·e^(−tw)/(tw). -/
-def swapFalling (t w : Rat) : Bracket := mul (ofRat (t * w)⁻¹) (mul (exp (-t)) (exp (-(t * w))))
+def swapFalling (t w : Rat) : Bracket Rat := mul (ofRat (t * w)⁻¹) (mul (exp (-t)) (exp (-(t * w))))
 
-theorem exp_neg_nonneg {t : Rat} (ht : 0 ≤ t) : ofRat 0 ≤ exp (-t) := (exp_neg_between_zero_and_two_over t ht).1
+theorem exp_neg_nonneg {t : Rat} (ht : 0 ≤ t) : ofRat (0 : Rat) ≤ exp (-t) := (exp_neg_between_zero_and_two_over t ht).1
 
-theorem swapFalling_nonneg {t w : Rat} (ht : 0 < t) (hw : 0 < w) : ofRat 0 ≤ swapFalling t w :=
+theorem swapFalling_nonneg {t w : Rat} (ht : 0 < t) (hw : 0 < w) : ofRat (0 : Rat) ≤ swapFalling t w :=
   zero_le_mul (zero_le_ofRat (yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt (Rat.mul_pos ht hw))))
     (zero_le_mul (exp_neg_nonneg (Rat.le_of_lt ht)) (exp_neg_nonneg (Rat.le_of_lt (Rat.mul_pos ht hw))))
 
@@ -217,7 +217,7 @@ end Surface
 
 section Lines
 
-variable (A B : Bracket) (hA : ofRat 0 ≤ A) (hB : ofRat 0 ≤ B)
+variable (A B : Bracket Rat) (hA : ofRat (0 : Rat) ≤ A) (hB : ofRat (0 : Rat) ≤ B)
 
 /-- t^(a+b)·w^a·e^(−t)e^(−tw)/(tw) = (t^b·e^(−t)/t)·t·((tw)^a·e^(−tw)/(tw)). -/
 theorem row_height_identity {t w : Rat} (ht : 0 < t) (hw : 0 < w) (htw : 0 < t * w) :
@@ -233,11 +233,11 @@ theorem row_height_identity {t w : Rat} (ht : 0 < t) (hw : 0 < w) (htw : 0 < t *
   bracket_ring
 
 /-- (c⁻¹)^s · c^s = 1. -/
-theorem inv_pow_mul_pow (S : Bracket) {c : Rat} (hc : 0 < c) (hc' : 0 < c⁻¹) :
-    mul (powOfNumber c⁻¹ hc' S) (powOfNumber c hc S) ≈ ofRat 1 := by
+theorem inv_pow_mul_pow (S : Bracket Rat) {c : Rat} (hc : 0 < c) (hc' : 0 < c⁻¹) :
+    mul (powOfNumber c⁻¹ hc' S) (powOfNumber c hc S) ≈ ofRat (1 : Rat) := by
   have e : powOfNumber c⁻¹ hc' S ≈ powOfNumber c hc (neg S) := by
     unfold powOfNumber
-    refine expOfNumber_congr (equal_trans (mul_congr (equal_refl S) (log_inv_equal_neg c hc)) ?_)
+    refine expOfNumber_congr (equal_trans (mul_congr (equal_refl S) (BracketComputableReals.BracketComputableReal.exact (log_inv_equal_neg c hc))) ?_)
     bracket_ring
   exact equal_trans (mul_congr e (equal_refl _)) (pow_neg_mul_pow S hc)
 
@@ -249,7 +249,7 @@ theorem col_height_identity {t w : Rat} (ht : 0 < t) (hw : 0 < w) (hc : 0 < 1 + 
   have e1 := powOfNumber_mul_base (add A B) hc ht hct
   have ee : exp (-((1 + w) * t)) ≈ mul (exp (-t)) (exp (-(t * w))) := by
     have e : -((1 + w) * t) = -t + -(t * w) := by grind
-    rw [e]; exact exp_add_equal_mul _ _
+    rw [e]; exact BracketComputableReals.BracketComputableReal.exact (exp_add_equal_mul _ _)
   have q : w⁻¹ * (1 + w) * ((1 + w) * t)⁻¹ = (t * w)⁻¹ := by
     have i1 : (1 + w) * (1 + w)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
     have i2 : t * t⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
@@ -274,7 +274,7 @@ theorem col_height_identity {t w : Rat} (ht : 0 < t) (hw : 0 < w) (hc : 0 < 1 + 
 
 variable {x X y Y : Rat} (hx : 0 < x) (hy : 0 < y) (hxX : x ≤ X) (hyY : y ≤ Y)
 
-theorem gamma_height_nonneg {t : Rat} (ht : 0 < t) : ofRat 0 ≤ mul (powOfNumber t ht B) (fallingPart t) :=
+theorem gamma_height_nonneg {t : Rat} (ht : 0 < t) : ofRat (0 : Rat) ≤ mul (powOfNumber t ht B) (fallingPart t) :=
   zero_le_mul (expOfNumber_nonneg _) (fallingPart_nonneg ht)
 
 /-- **A row's area**: the line at t holds Γ(b)'s height at t times Γ(a)'s piece from ty to tY. -/
@@ -286,7 +286,7 @@ theorem row_area_equal (t : Rat) (ht : x ≤ t ∧ t ≤ X) :
   have t0 := pos_of_ge hx ht.1
   have ty := Rat.mul_pos t0 hy
   have tyY := Rat.mul_le_mul_of_nonneg_left hyY (Rat.le_of_lt t0)
-  have hK : ofRat 0 ≤ mul (mul (powOfNumber t t0 B) (fallingPart t)) (ofRat t) :=
+  have hK : ofRat (0 : Rat) ≤ mul (mul (powOfNumber t t0 B) (fallingPart t)) (ofRat t) :=
     zero_le_mul (gamma_height_nonneg B t0) (zero_le_ofRat (Rat.le_of_lt t0))
   have H := BoxHeights.area_equal_of_same_heights ((betaGammaSurface A B hA hB hx hy hxX hyY).lineAtX t ht).toBoxHeights
     (scaledHeights _ hK (linearPullback t0 hyY (gammaShape A hA ty tyY)))
@@ -309,7 +309,7 @@ theorem col_area_equal (w : Rat) (hw : y ≤ w ∧ w ≤ Y) :
   have cx := Rat.mul_pos c0 hx
   have cxX := Rat.mul_le_mul_of_nonneg_left hxX (Rat.le_of_lt c0)
   have hAB := add_nonneg hA hB
-  have hK : ofRat 0 ≤ mul (mul (powOfNumber w w0 A) (betaFalling (add A B) w0)) (ofRat (1 + w)) :=
+  have hK : ofRat (0 : Rat) ≤ mul (mul (powOfNumber w w0 A) (betaFalling (add A B) w0)) (ofRat (1 + w)) :=
     zero_le_mul (zero_le_mul (expOfNumber_nonneg _) (betaFalling_nonneg _ w0)) (zero_le_ofRat (Rat.le_of_lt c0))
   have H := BoxHeights.area_equal_of_same_heights ((betaGammaSurface A B hA hB hx hy hxX hyY).lineAtY w hw).toBoxHeights
     (scaledHeights _ hK (linearPullback c0 hxX (gammaShape (add A B) hAB cx cxX)))
@@ -327,7 +327,7 @@ end Lines
 
 section Bounds
 
-variable (A B : Bracket) {σa σb : Rat} (ha0 : 0 < σa) (ha : ofRat σa ≤ A) (hb0 : 0 < σb) (hb : ofRat σb ≤ B)
+variable (A B : Bracket Rat) {σa σb : Rat} (ha0 : 0 < σa) (ha : ofRat σa ≤ A) (hb0 : 0 < σb) (hb : ofRat σb ≤ B)
 
 include ha hb in
 theorem sum_above : ofRat (σa + σb) ≤ add A B := fun n => by
@@ -338,14 +338,14 @@ theorem sum_pos : 0 < σa + σb := by grind
 
 include ha0 ha in
 /-- Γ's piece on [u, v] is at most Γ. -/
-theorem gamma_piece_le_gamma {hS : ofRat 0 ≤ A} {u v : Rat} (hu : 0 < u) (huv : u ≤ v) :
+theorem gamma_piece_le_gamma {hS : ofRat (0 : Rat) ≤ A} {u v : Rat} (hu : 0 < u) (huv : u ≤ v) :
     gammaPiece A hS hu huv ≤ gammaOfNumber A ha0 ha := by
   obtain ⟨J, hJ⟩ := ends_reach hu v
   exact piece_le_toInfinity (gammaShells A (zero_le_of_above ha0 ha) ha0 ha (le_wholeAbove A)) hu huv J hJ
 
 include ha0 ha hb0 hb in
 /-- Beta's piece on [u, v] is at most Beta. -/
-theorem beta_piece_le_beta {hS : ofRat 0 ≤ A} {hC : ofRat 0 ≤ add A B} {u v : Rat} (hu : 0 < u) (huv : u ≤ v) :
+theorem beta_piece_le_beta {hS : ofRat (0 : Rat) ≤ A} {hC : ofRat (0 : Rat) ≤ add A B} {u v : Rat} (hu : 0 < u) (huv : u ≤ v) :
     betaPiece A (add A B) hS hC hu huv ≤ betaOfNumber A B ha0 ha hb0 hb := by
   obtain ⟨J, hJ⟩ := ends_reach hu v
   exact piece_le_toInfinity (betaShells A B ha0 ha hb0 hb (le_wholeAbove A)) hu huv J
@@ -353,7 +353,7 @@ theorem beta_piece_le_beta {hS : ofRat 0 ≤ A} {hC : ofRat 0 ≤ add A B} {u v 
 
 include ha0 ha in
 /-- Γ's pieces grow with their interval. -/
-theorem gamma_piece_le_wider {hS : ofRat 0 ≤ A} {i u v o : Rat} (hi : 0 < i) (h1 : i ≤ u) (h2 : u ≤ v) (h3 : v ≤ o)
+theorem gamma_piece_le_wider {hS : ofRat (0 : Rat) ≤ A} {i u v o : Rat} (hi : 0 < i) (h1 : i ≤ u) (h2 : u ≤ v) (h3 : v ≤ o)
     (hu : 0 < u) : gammaPiece A hS hu h2 ≤ gammaPiece A hS hi (Rat.le_trans h1 (Rat.le_trans h2 h3)) :=
   piece_le_wider (gammaShells A hS ha0 ha (le_wholeAbove A)) hi h1 h2 h3
 
@@ -366,7 +366,7 @@ theorem rows_le :
       mul (gammaOfNumber A ha0 ha) (gammaPiece B (zero_le_of_above hb0 hb) hx hxX) := by
   have hA := zero_le_of_above ha0 ha
   have hB := zero_le_of_above hb0 hb
-  have hG : ofRat 0 ≤ gammaOfNumber A ha0 ha := toInfinity_nonneg _
+  have hG : ofRat (0 : Rat) ≤ gammaOfNumber A ha0 ha := toInfinity_nonneg _
   have M := yield_area_monotone_in_curve_of_box_heights
     (betaGammaSurface A B hA hB hx hy hxX hyY).rowAreas (scaledHeights _ hG (gammaShape B hB hx hxX)) (fun t ht => by
       have E := row_area_equal A B hA hB hx hy hxX hyY t ht
@@ -381,7 +381,7 @@ theorem rows_ge (hXy : 0 < X * y) (hle : X * y ≤ x * Y) :
       (betaGammaSurface A B (zero_le_of_above ha0 ha) (zero_le_of_above hb0 hb) hx hy hxX hyY).rowAreas.area := by
   have hA := zero_le_of_above ha0 ha
   have hB := zero_le_of_above hb0 hb
-  have hP : ofRat 0 ≤ gammaPiece A hA hXy hle := rising_falling_area_nonneg _
+  have hP : ofRat (0 : Rat) ≤ gammaPiece A hA hXy hle := rising_falling_area_nonneg _
   have M := yield_area_monotone_in_curve_of_box_heights
     (scaledHeights _ hP (gammaShape B hB hx hxX)) (betaGammaSurface A B hA hB hx hy hxX hyY).rowAreas (fun t ht => by
       have t0 := pos_of_ge hx ht.1
@@ -402,7 +402,7 @@ theorem cols_le :
           hy hyY) := by
   have hA := zero_le_of_above ha0 ha
   have hB := zero_le_of_above hb0 hb
-  have hG : ofRat 0 ≤ gammaOfNumber (add A B) (sum_pos ha0 hb0) (sum_above A B ha hb) := toInfinity_nonneg _
+  have hG : ofRat (0 : Rat) ≤ gammaOfNumber (add A B) (sum_pos ha0 hb0) (sum_above A B ha hb) := toInfinity_nonneg _
   have M := yield_area_monotone_in_curve_of_box_heights
     (betaGammaSurface A B hA hB hx hy hxX hyY).colAreas
     (scaledHeights _ hG (betaShape A (add A B) hA (add_nonneg hA hB) hy hyY)) (fun w hw => by
@@ -423,7 +423,7 @@ theorem cols_ge (hxY : 0 < x * (1 + Y)) (hle : x * (1 + Y) ≤ X) :
   have hA := zero_le_of_above ha0 ha
   have hB := zero_le_of_above hb0 hb
   have hAB := add_nonneg hA hB
-  have hP : ofRat 0 ≤ gammaPiece (add A B) hAB hxY hle := rising_falling_area_nonneg _
+  have hP : ofRat (0 : Rat) ≤ gammaPiece (add A B) hAB hxY hle := rising_falling_area_nonneg _
   have M := yield_area_monotone_in_curve_of_box_heights
     (scaledHeights _ hP (betaShape A (add A B) hA hAB hy hyY)) (betaGammaSurface A B hA hB hx hy hxX hyY).colAreas
     (fun w hw => by
@@ -445,7 +445,7 @@ end Bounds
 
 section Assemble
 
-variable (A B : Bracket) {σa σb : Rat} (ha0 : 0 < σa) (ha : ofRat σa ≤ A) (hb0 : 0 < σb) (hb : ofRat σb ≤ B)
+variable (A B : Bracket Rat) {σa σb : Rat} (ha0 : 0 < σa) (ha : ofRat σa ≤ A) (hb0 : 0 < σb) (hb : ofRat σb ≤ B)
 
 include hb0 hb in
 /-- Every Beta step times every Γ(a+b) step is at most Γ(a)·Γ(b): the columns of a rectangle that reaches the
@@ -475,7 +475,7 @@ theorem beta_step_mul_gamma_step_le (j k : Nat) :
   have CG := cols_ge A B ha0 ha hb0 hb hx hy hxX hyY hxY hle
   have S := RisingFallingSurface.row_areas_equiv_column_areas (betaGammaSurface A B hA hB hx hy hxX hyY)
   have RL := rows_le A B ha0 ha hb0 hb hx hy hxX hyY
-  have hG : ofRat 0 ≤ gammaOfNumber A ha0 ha := toInfinity_nonneg _
+  have hG : ofRat (0 : Rat) ≤ gammaOfNumber A ha0 ha := toInfinity_nonneg _
   have G := mul_le_mul_left_of_nonneg hG (gamma_piece_le_gamma B hb0 hb (hS := hB) hx hxX)
   have E := gammaPiece_ends (S := add A B) (hS := add_nonneg hA hB) ex rfl hxY hle (innerEnd_pos k)
     (innerEnd_le_outerEnd k)
@@ -513,7 +513,7 @@ theorem gamma_step_mul_gamma_step_le (j k : Nat) :
   have RG := rows_ge A B ha0 ha hb0 hb hx hy hxX hyY hXy hle
   have S := RisingFallingSurface.row_areas_equiv_column_areas (betaGammaSurface A B hA hB hx hy hxX hyY)
   have CL := cols_le A B ha0 ha hb0 hb hx hy hxX hyY
-  have hG : ofRat 0 ≤ gammaOfNumber (add A B) (sum_pos ha0 hb0) (sum_above A B ha hb) := toInfinity_nonneg _
+  have hG : ofRat (0 : Rat) ≤ gammaOfNumber (add A B) (sum_pos ha0 hb0) (sum_above A B ha hb) := toInfinity_nonneg _
   have Bt := mul_le_mul_left_of_nonneg hG (beta_piece_le_beta A B ha0 ha hb0 hb
     (hS := hA) (hC := add_nonneg hA hB) hy hyY)
   have E := gammaPiece_ends (S := A) (hS := hA) e1 e2 hXy hle (innerEnd_pos k) (innerEnd_le_outerEnd k)

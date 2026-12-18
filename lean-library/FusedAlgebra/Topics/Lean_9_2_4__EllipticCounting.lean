@@ -5,7 +5,7 @@
   ../elliptic_counting.py (14 of 14 checks pass).
 
   To compile: copy to lean-library/FusedAlgebra/Topics/Lean_9_2_4__EllipticCounting.lean, add it after
-  FusedAlgebra.Topics.Lean_9_2_4__Patterns in build.sh and FusedAlgebra.lean, run ./build.sh.
+  FusedAlgebra.Topics.Lean_9_2_4__Patterns in FusedAlgebra.lean's imports, run bash build.sh.
 
   The story in one line: a landscape law counts with a Lucas sequence U(n); an elliptic law
   counts with an elliptic divisibility sequence W(n) (Ward 1948). The Lucas sequence IS an

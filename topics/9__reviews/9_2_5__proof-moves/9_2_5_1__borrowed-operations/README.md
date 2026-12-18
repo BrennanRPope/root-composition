@@ -69,7 +69,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 |---|---|---|---|
 | view | rewrite every row, nothing lost | **lift**, **turn** (dropped Dec 14, 2026: composition itself), **apply** | have |
 | join | two rows in, one row out | **compose** | have |
-| optimiser rewrites | equal queries: reassociate and reorder joins | **regroup**, **swap**, **collapse**, `circ_ac` | have |
+| optimiser rewrites | equal queries: reassociate and reorder joins | **regroup**, **swap**, **collapse**, `constructive_ac` | have |
 | recursive query | join a row with itself n times | **climb**, **flatten** | have |
 | GROUP BY | split rows into groups by a key, then add up each group | the expansion by layers: a ∘ b ∘ c = a + b + c + k·(ab + bc + ca) + k²·abc, grouped by how many elements each product uses | yes: the open three-way expansion `dial_three` |
 | window SUM | a running total in order | same as scan | yes |
@@ -185,7 +185,7 @@ Reverse, a record's `with`).
 | FirstOrDefault, DefaultIfEmpty, `??` | give a stand-in value when there is none | replaced by **decline**, which returns "no value" instead of a made-up one (the no-junk-values idea) |
 | record value equality | two records are equal when every field is | `Aff.ext'`: two lines are equal when slope and intercept are (page 0.7); also **yield_equal_numbers_by_equal_affine_maps** |
 | deconstruction, `var (m, b) = f` | take a record apart into its fields | **stretch** and **read** |
-| expression trees, deferred execution | a query kept as data and run later | the reflection behind `circ_ac`; **defer** and **unroll** |
+| expression trees, deferred execution | a query kept as data and run later | the reflection behind `constructive_ac`; **defer** and **unroll** |
 | immutability, init-only | a value never changes after it is made | every Lean value is immutable |
 
 ### Candidates, likeliest first
@@ -196,7 +196,7 @@ Reverse, a record's `with`).
 | 2 | Any (with the wall): **built as `probe`** (below) | the chain lands on the wall −1/k exactly when some element does, because its slope is the product of the slopes and a product is 0 only when a factor is | yes: one global statement in place of checking each element; needs no zero divisors (whole numbers, fractions) |
 | 3 | Take and Skip; TakeWhile and SkipWhile: **built as `cut`** (below) | cut a chain at any point: chain = chain of the first part ∘ chain of the rest; TakeWhile cuts where a test first fails, such as the rising part of a one-peak list | yes: proofs that go "up to the peak, then after" (is unimodal, yield bound by peak) cut the chain once, globally |
 | 4 | Partition (Java's partitioningBy, Kotlin's partition; in LINQ a GroupBy on true and false) | on one dial, a chain is the chain of the items that pass composed with the chain of those that fail | yes: separate positive and negative terms, or events and non-events, in one step |
-| 5 | OrderBy and Reverse | on one dial, any reordering of a chain gives the same value (`circ_ac` does this for a fixed number of items; this would do it for n). Across dials order matters, and undoing a chain is the reversed chain of undos (**shrink**) | maybe: needs Lean's list permutations, which core Lean has |
+| 5 | OrderBy and Reverse | on one dial, any reordering of a chain gives the same value (`constructive_ac` does this for a fixed number of items; this would do it for n). Across dials order matters, and undoing a chain is the reversed chain of undos (**shrink**) | maybe: needs Lean's list permutations, which core Lean has |
 | 6 | a record's `with` expression | change one part of a line and keep the rest: a new intercept is the old line followed by a shift, the same shift **swap across** carries | maybe: names the step that moves a line along without turning it |
 | 7 | zipWithNext and windowed (Kotlin) | pair each item with the next: the steps between neighbours, whose signs is unimodal reads | maybe: tidies the one-peak test |
 | 8 | Distinct | drop repeats. The only values with a ∘ a = a are 0 and the wall, so repeats change a chain except at those two; on dial −1, events of chance 0 or 1 | maybe: small, mostly for the cube |

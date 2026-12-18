@@ -106,9 +106,9 @@ macro "view_as_directions_by_removing_positive_scale_factors" : tactic =>
 /-! ## 2. try_moves: the moves in order, most likely first -/
 
 /-- **by_numbers**: the reverse of `yield_equal_chains_by_equal_affine_maps`. An equation between chains of lines on one dial goes back to an
-    equation between numbers (fold each chain of lines into the line of one composition), and `circ_ac` settles it.
+    equation between numbers (fold each chain of lines into the line of one composition), and `constructive_ac` settles it.
     Not an RCL move: dropped Dec 12, 2026 as a wrapper (Lean's `decide` and Mathlib's `ring` do the same job). -/
-macro "by_numbers" : tactic => `(tactic| (simp only [← view_as_affine_map_compose]; congr 1; circ_ac))
+macro "by_numbers" : tactic => `(tactic| (simp only [← view_as_affine_map_compose]; congr 1; constructive_ac))
 
 /-- The time budget for one try, in thousands of heartbeats (the unit of `maxHeartbeats`, whose default is 200000).
     A try that uses it up stops, `try_moves` warns, and the next move runs (Brennan, Dec 10, 2026: a budget per move
@@ -181,9 +181,9 @@ example (r x y : Rat) (hr : 0 < r) (h : 0 < x) : 0 < (scale r (x, y)).1 := by tr
 example (r : Rat) (u v : Rat × Rat) (hr : 0 < r) (h : 0 < (cmul u v).1) :
     0 < (cmul (scale r u) (scale r v)).1 := by try_moves
 -- Since Dec 12, 2026 (move set 2.0) by_numbers is out of the register, so try_moves no longer closes this one; written
--- out, it is lift's fact backwards and Lean's `ac_rfl` (with the `Std.Associative` and `Std.Commutative` instances).
+-- out, it is lift's fact backwards and `constructive_ac` (page 9.2.5; the choice-free stand-in for core's `ac_rfl`).
 example (k a b c : R) : view_as_affine_map k (circK k a (circK k b c)) = view_as_affine_map k c ⊚ view_as_affine_map k b ⊚ view_as_affine_map k a := by
-  simp only [← view_as_affine_map_compose]; congr 1; ac_rfl
+  simp only [← view_as_affine_map_compose]; congr 1; constructive_ac
 
 end Examples
 

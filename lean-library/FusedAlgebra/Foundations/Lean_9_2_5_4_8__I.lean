@@ -23,11 +23,12 @@
   The integer version (q = −1 + i lifts to i) is `q_lifts_to_i` on page 3.1.5 (EIPi). Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_4_7__Pi
+import FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis
 
 namespace Moves.Limits.QuarterTurn
 
 open Moves.Limits Moves.Limits.Bracket Moves.ProofGolf.Alternating CircleOp.E Moves.Limits.SeriesProduct
-open Moves.Limits.Trig
+open Moves.Limits.Trig ComplexAnalysis
 
 /-! ## 1. The line has no half of the half turn -/
 
@@ -40,15 +41,12 @@ theorem no_fraction_halves_the_half_turn (q : Rat) : q + q + q * q ≠ -2 := by
 
 /-! ## 2. Points of the plane and the quarter turn -/
 
-/-- A pair of fractions (x, y): a point of the plane, read x + y·i once i is found. -/
-structure Pt where
-  re : Rat
-  im : Rat
-deriving DecidableEq
+/-- A pair of fractions (x, y): a point of the plane, read x + y·i once i is found. It is the shared
+    complex record of page 7.2.2 with fraction parts, so sums and products are `Cx.add` and `Cx.mul`. -/
+abbrev Pt : Type := Cx Rat
 
 namespace Pt
 
-def add (u v : Pt) : Pt := ⟨u.re + v.re, u.im + v.im⟩
 def neg (u : Pt) : Pt := ⟨-u.re, -u.im⟩
 /-- A fraction on the line: (c, 0). -/
 def ofRat (c : Rat) : Pt := ⟨c, 0⟩
@@ -78,28 +76,25 @@ theorem quarter_turn_steps_the_patterns (n : Nat) : turn ⟨cw n, sw n⟩ = ⟨c
 
 /-! ## 3. i, and multiplying pairs -/
 
-/-- **i** = (0, 1): the quarter turn's image of 1. -/
-def i : Pt := ⟨0, 1⟩
+/-! **i** = (0, 1) is `Cx.I` of page 7.2.2, the quarter turn's image of 1. Multiplying pairs is `Cx.mul`:
+    (a, b)(c, d) = (ac − bd, ad + bc), the one rule that is the fraction product on the line and makes
+    multiplying by i the quarter turn. -/
 
-/-- Multiplying pairs: (a, b)(c, d) = (ac − bd, ad + bc), the one rule that is the fraction product on the line and
-    makes multiplying by i the quarter turn. -/
-def mul (u v : Pt) : Pt := ⟨u.re * v.re - u.im * v.im, u.re * v.im + u.im * v.re⟩
+theorem i_equal_turn_of_one : (Cx.I : Pt) = turn (ofRat (1 : Rat)) := by decide
 
-theorem i_equal_turn_of_one : i = turn (ofRat 1) := by decide
+theorem mul_i_equal_quarter_turn (u : Pt) : Cx.mul Cx.I u = turn u := by
+  simp [Cx.mul, Cx.I, turn] <;> grind
 
-theorem mul_i_equal_quarter_turn (u : Pt) : mul i u = turn u := by
-  simp [mul, i, turn] <;> grind
-
-theorem mul_on_the_line (a c : Rat) : mul (ofRat a) (ofRat c) = ofRat (a * c) := by
-  simp [mul, ofRat] <;> grind
+theorem mul_on_the_line (a c : Rat) : Cx.mul (ofRat a) (ofRat c) = ofRat (a * c) := by
+  simp [Cx.mul, ofRat] <;> grind
 
 /-- **i · i = −1.** -/
-theorem i_squared_equal_neg_one : mul i i = ofRat (-1) := by decide +kernel
+theorem i_squared_equal_neg_one : Cx.mul Cx.I Cx.I = ofRat (-1) := I_mul_I
 
 /-- iⁿ. -/
 def ipow : Nat → Pt
-  | 0 => ofRat 1
-  | n + 1 => mul i (ipow n)
+  | 0 => ofRat (1 : Rat)
+  | n + 1 => Cx.mul Cx.I (ipow n)
 
 /-- **iⁿ = (cos's n-th sign, sin's n-th sign)**: the patterns 1, 0, −1, 0 and 0, 1, 0, −1 are the two parts of
     the powers of i. -/
@@ -117,8 +112,8 @@ def expITerm (t : Rat) (n : Nat) : Pt := Pt.scale (expTerm t n) (Pt.ipow n)
 
 /-- The sum of the first N terms of exp's series at i·t. -/
 def expISum (t : Rat) : Nat → Pt
-  | 0 => Pt.ofRat 0
-  | N + 1 => Pt.add (expISum t N) (expITerm t N)
+  | 0 => Pt.ofRat (0 : Rat)
+  | N + 1 => Cx.add (expISum t N) (expITerm t N)
 
 /-- Term by term, exp at i·t is cos t's term plus i times sin t's term. -/
 theorem expITerm_parts (t : Rat) (n : Nat) : expITerm t n = ⟨cp t n, sp t n⟩ := by
@@ -128,7 +123,7 @@ theorem expITerm_parts (t : Rat) (n : Nat) : expITerm t n = ⟨cp t n, sp t n⟩
 theorem expISum_parts (t : Rat) : ∀ N, expISum t N = ⟨rsum (cp t) N, rsum (sp t) N⟩
   | 0 => by simp [expISum, Pt.ofRat, rsum]
   | N + 1 => by
-    simp only [expISum, rsum]; rw [expISum_parts t N, expITerm_parts]; simp [Pt.add]
+    simp only [expISum, rsum]; rw [expISum_parts t N, expITerm_parts]; simp [Cx.add]
 
 /-- **e^(it) = cos t + i sin t**: for every step m, from some point on every sum of exp's series at i·t has its
     first part inside cos t's step-m cuts and its second part inside sin t's. -/
@@ -138,16 +133,16 @@ theorem exp_i_t_lands_in_cos_sin (t : Rat) (m : Nat) :
   obtain ⟨B, hB⟩ := sin_holds t m
   refine ⟨A + B, fun N hN => ?_⟩
   rw [expISum_parts]
-  exact ⟨hA N (by omega), hB N (by omega)⟩
+  exact ⟨hA N (by constructive_linarith), hB N (by constructive_linarith)⟩
 
 /-- **e^(iπ) = −1, checked to four places**: at both ends of π's four-place bracket (3.1415 ≤ π ≤ 3.1416), cos is
     within 0.0001 of −1, and sin is above 0 at the left end and below 0 at the right, so it passes through 0 inside
     the bracket. A check at two fractions, not cos π = −1 itself. -/
 theorem exp_i_pi_four_places :
-    ofRat (31415 / 10000) ≤ pi ∧ pi ≤ ofRat (31416 / 10000) ∧
-    ofRat (-10001 / 10000) ≤ cos (31415 / 10000) ∧ cos (31415 / 10000) ≤ ofRat (-9999 / 10000) ∧
-    ofRat (-10001 / 10000) ≤ cos (31416 / 10000) ∧ cos (31416 / 10000) ≤ ofRat (-9999 / 10000) ∧
-    ofRat (9 / 100000) ≤ sin (31415 / 10000) ∧ sin (31416 / 10000) ≤ ofRat (-7 / 1000000) := by
+    ofRat (31415 / 10000 : Rat) ≤ pi ∧ pi ≤ ofRat (31416 / 10000 : Rat) ∧
+    ofRat (-10001 / 10000 : Rat) ≤ cos (31415 / 10000) ∧ cos (31415 / 10000) ≤ ofRat (-9999 / 10000 : Rat) ∧
+    ofRat (-10001 / 10000 : Rat) ≤ cos (31416 / 10000) ∧ cos (31416 / 10000) ≤ ofRat (-9999 / 10000 : Rat) ∧
+    ofRat (9 / 100000 : Rat) ≤ sin (31415 / 10000) ∧ sin (31416 / 10000) ≤ ofRat (-7 / 1000000 : Rat) := by
   have hl : (0 : Rat) ≤ 31415 / 10000 := by decide +kernel
   have hr : (0 : Rat) ≤ 31416 / 10000 := by decide +kernel
   obtain ⟨p1, p2⟩ := pi_four_places

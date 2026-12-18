@@ -28,17 +28,17 @@ def tet (x : Nat) : Nat → Nat
 def ftet (a b : Nat) : Nat := tet (a + 1) (b + 1) - 1
 
 /-! ### Lifting: every rung is the plain operation seen through x ↦ 1 + x -/
-theorem sadd_lift (a b : Nat) : sadd a b + 1 = (a + 1) + (b + 1) := by unfold sadd; omega
+theorem sadd_lift (a b : Nat) : sadd a b + 1 = (a + 1) + (b + 1) := by unfold sadd; constructive_ring
 theorem pow_pos' (a n : Nat) : 1 ≤ (a + 1) ^ n := Nat.pow_pos (Nat.succ_pos a)
 theorem fexp_lift (a b : Nat) : fexp a b + 1 = (a + 1) ^ (b + 1) := by
-  unfold fexp; have := pow_pos' a (b + 1); omega
+  unfold fexp; exact Nat.sub_add_cancel (pow_pos' a (b + 1))
 theorem tet_pos (a n : Nat) : 1 ≤ tet (a + 1) n := by
   cases n with
-  | zero => simp [tet]
+  | zero => exact Nat.le_refl 1
   | succ n => simp only [tet]; exact pow_pos' a _
 theorem ftet_lift (a b : Nat) : ftet a b + 1 = tet (a + 1) (b + 1) := by
-  unfold ftet; have := tet_pos a (b + 1); omega
-theorem lift_inj {x y : Nat} (h : x + 1 = y + 1) : x = y := by omega
+  unfold ftet; exact Nat.sub_add_cancel (tet_pos a (b + 1))
+theorem lift_inj {x y : Nat} (h : x + 1 = y + 1) : x = y := Nat.succ.inj h
 
 /-! ### Rung 2 (the circle operation) lives in FusedAlgebra.Lean_0_1__Base: commutative, associative, identity 0 -/
 
@@ -70,7 +70,7 @@ theorem fexp_example : fexp (fexp 1 2) 1 = 63 ∧ fexp 1 (fexp 2 1) = 511 := by 
 
 /-! ### Each rung is the rung below, iterated -/
 theorem circ_iter (a b : Nat) : circ a (b + 1) = sadd a (circ a b) := by
-  apply lift_inj; rw [circ_lift', sadd_lift, circ_lift']; grind
+  apply lift_inj; rw [circ_lift', sadd_lift, circ_lift']; constructive_ring
 theorem fexp_iter (a b : Nat) : fexp a (b + 1) = circ a (fexp a b) := by
   apply lift_inj; rw [fexp_lift, circ_lift', fexp_lift, Nat.pow_succ, Nat.mul_comm]
 /-- Rung 4 is rung 3 iterated on the exponent side. -/
@@ -93,10 +93,10 @@ def pent (x : Nat) : Nat → Nat
 def fpent (a b : Nat) : Nat := pent (a + 1) (b + 1) - 1
 theorem pent_pos (a n : Nat) : 1 ≤ pent (a + 1) n := by
   cases n with
-  | zero => simp [pent]
+  | zero => exact Nat.le_refl 1
   | succ n => simp only [pent]; exact tet_pos a _
 theorem fpent_lift (a b : Nat) : fpent a b + 1 = pent (a + 1) (b + 1) := by
-  unfold fpent; have := pent_pos a (b + 1); omega
+  unfold fpent; exact Nat.sub_add_cancel (pent_pos a (b + 1))
 theorem tet_one (x : Nat) : tet x 1 = x := by simp [tet]
 theorem ftet_zero_right (a : Nat) : ftet a 0 = a := by unfold ftet; simp [tet]
 theorem ftet_zero_left (b : Nat) : ftet 0 b = 0 := by unfold ftet; simp [tet]

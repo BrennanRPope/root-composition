@@ -21,25 +21,25 @@ open Moves.Limits.ToInfinity Moves.Limits.GammaFractions CircleOp.E CircleOp.Cub
 /-! ## Bracket helpers -/
 
 /-- x ≤ y once, at every step, some point of x sits at or under some point of y. -/
-theorem le_of_points {x y : Bracket} (h : ∀ n, ∃ p q, x.Holds n p ∧ y.Holds n q ∧ p ≤ q) : x ≤ y := by
+theorem le_of_points {x y : Bracket Rat} (h : ∀ n, ∃ p q, x.Holds n p ∧ y.Holds n q ∧ p ≤ q) : x ≤ y := by
   intro n
   obtain ⟨p, q, hp, hq, hpq⟩ := h n
   have := hp.1; have := hq.2; grind
 
-theorem scale_lo {c : Rat} (hc : 0 ≤ c) (x : Bracket) (n : Nat) : (scale c x).lo n = c * x.lo n := by
+theorem scale_lo {c : Rat} (hc : 0 ≤ c) (x : Bracket Rat) (n : Nat) : (scale c x).lo n = c * x.lo n := by
   unfold scale; simp only [dite_eq_left hc]; rfl
 
-theorem scale_hi {c : Rat} (hc : 0 ≤ c) (x : Bracket) (n : Nat) : (scale c x).hi n = c * x.hi n := by
+theorem scale_hi {c : Rat} (hc : 0 ≤ c) (x : Bracket Rat) (n : Nat) : (scale c x).hi n = c * x.hi n := by
   unfold scale; simp only [dite_eq_left hc]; rfl
 
 /-- Scaling by −r is the negative of scaling by r. -/
-theorem scale_neg_equal_neg_scale (r : Rat) (x : Bracket) : scale (-r) x ≈ neg (scale r x) :=
+theorem scale_neg_equal_neg_scale (r : Rat) (x : Bracket Rat) : scale (-r) x ≈ neg (scale r x) :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨-r * x.lo n, scale_holds (-r) (holds_lo x n), by
       rw [show -r * x.lo n = -(r * x.lo n) by grind]; exact neg_holds (scale_holds r (holds_lo x n))⟩
 
 /-- Scaling twice is scaling by the product. -/
-theorem scale_scale (a b : Rat) (x : Bracket) : scale a (scale b x) ≈ scale (a * b) x :=
+theorem scale_scale (a b : Rat) (x : Bracket Rat) : scale a (scale b x) ≈ scale (a * b) x :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨a * (b * x.lo n), scale_holds a (scale_holds b (holds_lo x n)), by
       rw [show a * (b * x.lo n) = a * b * x.lo n by grind]; exact scale_holds (a * b) (holds_lo x n)⟩
@@ -128,7 +128,7 @@ theorem stepCurve_close (n Q : Nat) (X : Rat) (hX : 0 ≤ X) (k : Nat) :
       overQ Q * u ^ (n + 1) * (expSum (-(u ^ (Q + 1))) (expStart (X ^ (Q + 1)) + k) * (((Q : Rat) + 1) * u ^ Q)) =
     u ^ (n + Q + 1) * expSum (-(u ^ (Q + 1))) (expStart (X ^ (Q + 1)) + k) +
       -frac n Q * (u ^ n * expSum (-(u ^ (Q + 1))) (expStart (X ^ (Q + 1)) + k + 1))
-  rw [show n + Q + 1 = (n + 1) + Q by omega, pow_split u (n + 1) Q]
+  rw [show n + Q + 1 = (n + 1) + Q by constructive_linarith, pow_split u (n + 1) Q]
   have e := overQ_times_q Q
   simp only [frac]
   generalize expSum (-(u ^ (Q + 1))) (expStart (X ^ (Q + 1)) + k + 1) = B
@@ -149,7 +149,7 @@ theorem area_by_parts_at_fraction (n Q : Nat) (X : Rat) (hX : 0 ≤ X) :
     obtain ⟨N0, hN0⟩ := expSum_holds_in_exp (-(X ^ (Q + 1))) m
     refine ⟨N0, fun k hk => ?_⟩
     have h := scale_holds (overQ Q * X ^ (n + 1))
-      (neg_holds (hN0 (expStart (X ^ (Q + 1)) + k + 1) (by omega)))
+      (neg_holds (hN0 (expStart (X ^ (Q + 1)) + k + 1) (by constructive_linarith)))
     have z : (0 : Rat) ^ (n + 1) = 0 := by rw [Rat.pow_succ, Rat.mul_zero]
     have eq : overQ Q * X ^ (n + 1) * expNegAntiderivative (X ^ (Q + 1)) k (X ^ (Q + 1)) -
         overQ Q * (0 : Rat) ^ (n + 1) * expNegAntiderivative (X ^ (Q + 1)) k ((0 : Rat) ^ (Q + 1)) =
@@ -171,9 +171,9 @@ theorem area_by_parts_at_fraction (n Q : Nat) (X : Rat) (hX : 0 ≤ X) :
 /-! ## The end term shrinks -/
 
 /-- The end term (1/q) X^p e^(−X^q) of the by-parts step, signed. -/
-def endTerm (n Q : Nat) (X : Rat) : Bracket := scale (overQ Q * X ^ (n + 1)) (neg (exp (-(X ^ (Q + 1)))))
+def endTerm (n Q : Nat) (X : Rat) : Bracket Rat := scale (overQ Q * X ^ (n + 1)) (neg (exp (-(X ^ (Q + 1)))))
 
-theorem endTerm_le_zero (n Q : Nat) {X : Rat} (hX : 0 ≤ X) : endTerm n Q X ≤ ofRat 0 := by
+theorem endTerm_le_zero (n Q : Nat) {X : Rat} (hX : 0 ≤ X) : endTerm n Q X ≤ ofRat (0 : Rat) := by
   have he := yield_product_keeps_sign_above_zero .weak (overQ_nonneg Q) (X_pow_nonneg hX (n + 1))
   intro m
   have z := (exp_neg_between_zero_and_two_over _ (X_pow_nonneg hX (Q + 1))).1 m

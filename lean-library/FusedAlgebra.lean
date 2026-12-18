@@ -2,6 +2,9 @@
   Fused Hyperoperation Algebra: the shared Lean library.
   Importing this file loads every module.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_2_1__Rungs
 import FusedAlgebra.Lean_0_1_2__Cube
@@ -100,6 +103,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_49__SwapRisingFalling
 import FusedAlgebra.Foundations.Lean_9_2_5_4_50__BetaTimesGamma
 import FusedAlgebra.Foundations.Lean_9_2_5_4_51__WatsonError
 import FusedAlgebra.Foundations.Lean_9_2_5_4_52__ExpTail
+import FusedAlgebra.Foundations.Lean_9_2_5_4_53__BracketComputableReals
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Euler
 import FusedAlgebra.Foundations.Lean_9_2_5__Reflect
 import FusedAlgebra.Foundations.Lean_0_1_1__FusedPeano

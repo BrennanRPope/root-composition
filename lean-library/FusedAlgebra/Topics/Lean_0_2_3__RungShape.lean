@@ -31,24 +31,24 @@ variable {R : Type} [CommRing R]
   (Rung 0 has twist 0: a flat plane. Rung 1 has twist 1: the saddle.) -/
 theorem twist_rung1 (a b h k : R) :
     circ (a + h) (b + k) - circ (a + h) b - circ a (b + k) + circ a b = h * k := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- The corner dial a + b + t·ab has twist t (the corner weight). -/
 theorem twist_dial (t a b h k : R) :
     circK t (a + h) (b + k) - circK t (a + h) b - circK t a (b + k) + circK t a b = t * (h * k) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- Rung 1's graph is ruled: along any fixed a it is a straight line in b. -/
 theorem ruled_rung1 (a b : R) : circ a b = a + (1 + a) * b := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- ... and along any fixed b it is a straight line in a (doubly ruled saddle). -/
 theorem ruled_rung1' (a b : R) : circ a b = b + (1 + b) * a := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- Flat along the axes: rung 1 adds nothing on the a-axis (the identity line). -/
 theorem axis_rung1 (a : R) : circ a 0 - a = 0 := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-! ### The near-identity flow: one step of rung height is a Möbius step
 
@@ -61,7 +61,7 @@ theorem flow_heights_add (s t x y z : R)
   grind
 
 /-- Whole rung height 0 is the identity of the near-identity flow. -/
-theorem flow_zero (x : R) : x * (2 - 0 * x) = 2 * x := by grind
+theorem flow_zero (x : R) : x * (2 - 0 * x) = 2 * x := by constructive_ring
 
 end Ring
 
@@ -71,7 +71,7 @@ variable {K : Type} [Field K]
 /-! ### The sheet's slices at whole rungs: the level curves solved exactly -/
 
 /-- Rung 0 slice: a + b = c is the straight line b = c − a. -/
-theorem sheet_rung0 (a c : K) : a + (c - a) = c := by grind
+theorem sheet_rung0 (a c : K) : a + (c - a) = c := by constructive_ring
 
 /-- Rung 1 slice: a ◯ b = c is the hyperbola b = (c − a)/(1 + a). -/
 theorem sheet_rung1 (a c : K) (h : 1 + a ≠ 0) : circ a ((c - a) / (1 + a)) = c := by
@@ -84,7 +84,7 @@ theorem sheet_dial (t a c : K) (h : 1 + t * a ≠ 0) : circK t a ((c - a) / (1 +
 
 /-- Every slice passes through (c, 0) and (0, c): the sheet's two fixed edges. -/
 theorem sheet_edges (c : K) : circ c 0 = c ∧ circ 0 c = c := by
-  unfold circ; constructor <;> grind
+  unfold circ; constructor <;> constructive_ring
 
 /-- The near-identity flow in closed form: φ_t(x) = 2x/(2 − t x) satisfies its defining relation. -/
 theorem flow_closed (t x : K) (h : 2 - t * x ≠ 0) : (2 * x / (2 - t * x)) * (2 - t * x) = 2 * x := by

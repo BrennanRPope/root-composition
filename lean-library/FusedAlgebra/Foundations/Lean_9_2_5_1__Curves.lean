@@ -196,17 +196,17 @@ def crossAt (below : Nat → Bool) : Nat → Nat → Nat → Nat
 theorem crossAt_spec (below : Nat → Bool) : ∀ fuel lo hi, lo < hi → hi ≤ lo + fuel + 1 → below lo = true →
     below hi = false → below (crossAt below fuel lo hi) = true ∧ below (crossAt below fuel lo hi + 1) = false
   | 0, lo, hi, h1, h2, hl, hh => by
-    simp only [crossAt]; exact ⟨hl, by rw [show lo + 1 = hi by omega]; exact hh⟩
+    simp only [crossAt]; exact ⟨hl, by rw [show lo + 1 = hi by constructive_linarith]; exact hh⟩
   | fuel + 1, lo, hi, h1, h2, hl, hh => by
     simp only [crossAt]
     by_cases hc : hi ≤ lo + 1
-    · simp only [hc, ite_true]; exact ⟨hl, by rw [show lo + 1 = hi by omega]; exact hh⟩
+    · simp only [hc, ite_true]; exact ⟨hl, by rw [show lo + 1 = hi by constructive_linarith]; exact hh⟩
     · simp only [hc, ite_false]
       cases hm : below ((lo + hi) / 2)
       · simp only [Bool.false_eq_true, ite_false]
-        exact crossAt_spec below fuel lo _ (by omega) (by omega) hl hm
+        exact crossAt_spec below fuel lo _ (by constructive_linarith) (by constructive_linarith) hl hm
       · simp only [ite_true]
-        exact crossAt_spec below fuel _ hi (by omega) (by omega) hm hh
+        exact crossAt_spec below fuel _ hi (by constructive_linarith) (by constructive_linarith) hm hh
 
 /-- How to find the crossing that **yield zero crossing witness** (page 9.2.5.3) says is there: for a sampled curve with
     f lo ≤ 0 < f hi, halving lands on a crossing. Was `yield_crossing_find` (bisect); renamed with its move, Dec 13, 2026. -/

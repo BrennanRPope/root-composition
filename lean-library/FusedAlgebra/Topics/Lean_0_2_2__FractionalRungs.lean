@@ -31,10 +31,10 @@ theorem dial_or (a b : Int) : circK (-1) a b = 1 - (1 - a) * (1 - b) := by
 /-- three at once: layers of the cube weighted 1, k, k² (one per dimension) -/
 theorem dial_three (k a b c : Int) :
     circK k (circK k a b) c = a + b + c + k * (a * b + b * c + c * a) + k * k * (a * b * c) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 /-- KdV: Hirota's weight 1 - A = 4 k1 k2 / (k1+k2)², stated without division -/
 theorem kdv_weight (k1 k2 : Int) :
-    (k1 + k2) * (k1 + k2) - (k1 - k2) * (k1 - k2) = 4 * k1 * k2 := by grind
+    (k1 + k2) * (k1 + k2) - (k1 - k2) * (k1 - k2) = 4 * k1 * k2 := by constructive_ring
 
 /-! ### Fusing (conjugating by x ↦ 1 + x) leaves the rungs below addition unchanged -/
 def fuse (op : Nat → Nat → Nat) (a b : Nat) : Nat := op (a + 1) (b + 1) - 1
@@ -46,7 +46,7 @@ theorem fuse_min (a b : Nat) : fuse min a b = min a b := by unfold fuse; omega
 theorem fuse_add (a b : Nat) : fuse (· + ·) a b = a + b + 1 := by unfold fuse; dsimp only; omega
 theorem fuse_mul (a b : Nat) : fuse (· * ·) a b = a + b + a * b := by
   unfold fuse; dsimp only
-  have : (a + 1) * (b + 1) = a + b + a * b + 1 := by grind
+  have : (a + 1) * (b + 1) = a + b + a * b + 1 := by constructive_ring
   omega
 
 end FractionalRungs

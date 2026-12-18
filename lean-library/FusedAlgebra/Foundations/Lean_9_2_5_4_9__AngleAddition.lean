@@ -33,7 +33,7 @@ theorem cw_sw_add : ∀ i j, cw (i + j) = cw i * cw j - sw i * sw j ∧ sw (i + 
   | 0, j => by simp [cw, sw] <;> grind
   | i + 1, j => by
     obtain ⟨h1, h2⟩ := cw_sw_add i j
-    rw [show i + 1 + j = (i + j) + 1 by omega, cw_succ, sw_succ, cw_succ, sw_succ, h1, h2]
+    rw [show i + 1 + j = (i + j) + 1 by constructive_linarith, cw_succ, sw_succ, cw_succ, sw_succ, h1, h2]
     constructor <;> grind
 
 theorem sw_cases (n : Nat) : sw n = 1 ∨ sw n = 0 ∨ sw n = -1 := by
@@ -116,7 +116,7 @@ theorem combo_gap_le (hp : ∀ n, p n = 1 ∨ p n = 0 ∨ p n = -1) {M : Nat} (h
         2 * expTerm (size a + size b) M := by
   have hc := corner_le_tail (size_nonneg a) (size_nonneg b) M
   have ht := expSum_tail_le (Rat.add_nonneg (size_nonneg a) (size_nonneg b)) hM M
-  rw [show M + M = 2 * M by omega] at ht
+  rw [show M + M = 2 * M by constructive_linarith] at ht
   have hb := combo_corner a b ε u₁ v₁ u₂ v₂ p hpt hp M
   have he := combo_partial a b ε u₁ v₁ u₂ v₂ p hpt M
   constructor <;> grind
@@ -125,7 +125,7 @@ end Combo
 
 /-- Two numbers are equal when, past some point, a partial sum f M lies in one's cut and g M in the other's, and
     g M − f M is within 2 · (|a| + |b|)ᴹ/M! (which shrinks to 0), by **yield equal by close points at every step**. -/
-theorem equal_of_gap_le (X Y : Bracket) (a b : Rat) (f g : Nat → Rat)
+theorem equal_of_gap_le (X Y : Bracket Rat) (a b : Rat) (f g : Nat → Rat)
     (hX : ∀ n, ∃ N0, ∀ M, N0 ≤ M → X.Holds n (f M)) (hY : ∀ n, ∃ N0, ∀ M, N0 ≤ M → Y.Holds n (g M))
     (hgap : ∀ M, expStart (size a + size b) ≤ M →
       -(2 * expTerm (size a + size b) M) ≤ g M - f M ∧ g M - f M ≤ 2 * expTerm (size a + size b) M) :
@@ -136,8 +136,8 @@ theorem equal_of_gap_le (X Y : Bracket) (a b : Rat) (f g : Nat → Rat)
   let S := expStart (size a + size b)
   obtain ⟨j, hj⟩ := halving_to_zero (fun j => expTerm (size a + size b) (j + S))
     (fun j => by
-      have := expTerm_half hc (show S ≤ j + S by omega)
-      rw [show j + 1 + S = (j + S) + 1 by omega]; exact this)
+      have := expTerm_half hc (show S ≤ j + S by constructive_linarith)
+      rw [show j + 1 + S = (j + S) + 1 by constructive_linarith]; exact this)
     (ε / 2) (by grind)
   obtain ⟨N1, h1⟩ := hX n
   obtain ⟨N2, h2⟩ := hY n
@@ -147,9 +147,9 @@ theorem equal_of_gap_le (X Y : Bracket) (a b : Rat) (f g : Nat → Rat)
       intro d; induction d with
       | zero => exact Rat.le_refl
       | succ d ih =>
-        have := expTerm_half hc (show S ≤ j + S + d by omega)
+        have := expTerm_half hc (show S ≤ j + S + d by constructive_linarith)
         have := expTerm_nonneg hc (j + S + d + 1)
-        rw [show j + S + (d + 1) = (j + S + d) + 1 by omega]; grind
+        rw [show j + S + (d + 1) = (j + S + d) + 1 by constructive_linarith]; grind
     have := this (N1 + N2); rw [show j + S + (N1 + N2) = M by omega] at this; exact this
   have hg := hgap M (show S ≤ M by omega)
   refine ⟨f M, g M, h1 M (by omega), h2 M (by omega), ?_, ?_⟩ <;> grind
@@ -167,8 +167,8 @@ theorem cos_add_equal (a b : Rat) :
   · intro n
     obtain ⟨A, hA⟩ := cos_holds a n; obtain ⟨B, hB⟩ := cos_holds b n
     obtain ⟨C, hC⟩ := sin_holds a n; obtain ⟨D, hD⟩ := sin_holds b n
-    exact ⟨A + B + C + D, fun M hM => add_holds (mul_holds (hA M (by omega)) (hB M (by omega)))
-      (neg_holds (mul_holds (hC M (by omega)) (hD M (by omega))))⟩
+    exact ⟨A + B + C + D, fun M hM => add_holds (mul_holds (hA M (by constructive_linarith)) (hB M (by constructive_linarith)))
+      (neg_holds (mul_holds (hC M (by constructive_linarith)) (hD M (by constructive_linarith))))⟩
   · intro M hM
     have := combo_gap_le a b (-1) (cp a) (cp b) (sp a) (sp b) cw hpt cw_cases hM
     have e : rsum (fun N => cw N * expTerm (a + b) N) M = rsum (cp (a + b)) M := rfl
@@ -186,8 +186,8 @@ theorem sin_add_equal (a b : Rat) :
   · intro n
     obtain ⟨A, hA⟩ := sin_holds a n; obtain ⟨B, hB⟩ := cos_holds b n
     obtain ⟨C, hC⟩ := cos_holds a n; obtain ⟨D, hD⟩ := sin_holds b n
-    exact ⟨A + B + C + D, fun M hM => add_holds (mul_holds (hA M (by omega)) (hB M (by omega)))
-      (mul_holds (hC M (by omega)) (hD M (by omega)))⟩
+    exact ⟨A + B + C + D, fun M hM => add_holds (mul_holds (hA M (by constructive_linarith)) (hB M (by constructive_linarith)))
+      (mul_holds (hC M (by constructive_linarith)) (hD M (by constructive_linarith)))⟩
   · intro M hM
     have := combo_gap_le a b 1 (sp a) (cp b) (cp a) (sp b) sw hpt sw_cases hM
     have e : rsum (fun N => sw N * expTerm (a + b) N) M = rsum (sp (a + b)) M := rfl

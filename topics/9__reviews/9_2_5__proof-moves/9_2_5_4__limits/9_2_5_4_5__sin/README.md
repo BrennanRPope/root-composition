@@ -35,7 +35,7 @@ corner, which shrinks just as before (right). No complex numbers are needed: the
 | diagonals | `Trig.diag_cos_sin` | the diagonals of cos² + sin² are cw N · tᴺ · (the N-th term of exp 0) |
 | partial sums | `Trig.partial_cos_sq_add_sin_sq`, `Trig.cos_sin_gap_le` | (first M of cos)² + (first M of sin)² = 1 + corners, within 2 · (2\|t\|)ᴹ/M! of 1 |
 | inside the brackets | `Trig.cos_holds`, `Trig.sin_holds` | far enough along, the partial sums sit inside the cuts of cos t and sin t |
-| the result | `cos_sq_add_sin_sq_equal_one` | cos t · cos t + sin t · sin t ≈ 1, by yield equal by close points at every step |
+| the result | `cos_sq_add_sin_sq_equal_one` | cos t · cos t + sin t · sin t = 1 as computable reals, by yield equal by close points at every step |
 
 ## What comes next
 
@@ -44,8 +44,9 @@ corner, which shrinks just as before (right). No complex numbers are needed: the
 
 ## Assumptions
 
-- t is a fraction; cos is the bracket of page 9.2.5.4.1. Equality is the relation ≈ of page 9.2.5.4.3.
-- No real-number type, no complex numbers, no quotient.
+- t is a fraction; cos is the bracket of page 9.2.5.4.1. The proof shows the brackets equal (≈ of page 9.2.5.4.3); the
+  statement is a plain `=` between the computable reals of page [9.2.5.4.53](../9_2_5_4_53__computable-reals/README.md) (Dec 17, 2026).
+- No real-number type, no complex numbers.
 
 ## Known vs new
 

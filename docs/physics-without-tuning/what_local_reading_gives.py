@@ -6,20 +6,15 @@ out n >= 3. Grouping (axiom 7b) is not reached: conjugation keeps every value, e
 fails grouping (OneJointZero.conj_keeps, conj_mult, conj_not_idem). Saved as a 256-colour palette PNG (the repo's
 figure rule). Run: python3 what_local_reading_gives.py
 """
-import io
 import math
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
-from PIL import Image
 
 
-def save_small(fig, path, **kw):
-    """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", **kw)
-    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 
 
 def box(ax, x, y, w, h, text, fc, ec="black", ls="-", fs=10.5):

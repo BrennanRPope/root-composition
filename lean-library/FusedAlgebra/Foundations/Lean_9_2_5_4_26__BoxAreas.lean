@@ -26,8 +26,8 @@ namespace Moves.Limits.BoxAreas
 
 open Moves.Limits Moves.Limits.Bracket Moves.Limits.Integral Moves.Limits.SeriesProduct Moves.Limits.ToInfinity
 open Moves.Limits.NumberCurves Moves.Limits.NumberCurveRules Moves.Limits.NegativePowers CircleOp.E Moves
-/-- **Heights on [a, b]**: a number at each point of [a, b]. -/
-abbrev Heights (a b : Rat) := (t : Rat) → a ≤ t ∧ t ≤ b → Bracket
+/-- **Heights on [a, b]**: a number at each point of [a, b] (over any ordered type with a subtraction and a zero). -/
+abbrev Heights {α : Type} [Sub α] [Zero α] [LE α] [LT α] (a b : α) := (t : α) → a ≤ t ∧ t ≤ b → Bracket α
 
 variable {a b : Rat}
 
@@ -41,7 +41,7 @@ def IsCeilingOn (H : Heights a b) (x y h : Rat) : Prop :=
   ∀ t (ht : a ≤ t ∧ t ≤ b), x ≤ t → t ≤ y → H t ht ≤ ofRat h
 
 /-- A fraction under a number and another over it: the first is at most the second. -/
-theorem le_of_ofRat_between {x : Bracket} {p q : Rat} (hp : ofRat p ≤ x) (hq : x ≤ ofRat q) : p ≤ q := by
+theorem le_of_ofRat_between {x : Bracket Rat} {p q : Rat} (hp : ofRat p ≤ x) (hq : x ≤ ofRat q) : p ≤ q := by
   by_cases h : p ≤ q
   · exact h
   · exfalso
@@ -138,7 +138,7 @@ theorem floor_sum_le_ceiling_sum (H : Heights a b) : ∀ (N : Nat) (L U : List (
           have m' : h * (p - s) ≤ h' * (p - s) := m
           have hU2 : Pieces a b (IsCeilingOn H) p ((r, x', y', h') :: U') := by
             simp only [Pieces]; exact ⟨ha', by grind, hpr, hry, hyb', hc, hU'⟩
-          have := ih L' ((r, x', y', h') :: U') p (by simp only [List.length_cons]; omega) hL' hU2
+          have := ih L' ((r, x', y', h') :: U') p (by simp only [List.length_cons]; constructive_linarith) hL' hU2
             (by simp only [pieceEnd]; exact he)
           simp only [pieceSum] at this ⊢
           grind
@@ -148,7 +148,7 @@ theorem floor_sum_le_ceiling_sum (H : Heights a b) : ∀ (N : Nat) (L U : List (
           have m' : h * (r - s) ≤ h' * (r - s) := m
           have hL2 : Pieces a b (IsFloorOn H) r ((p, x, y, h) :: L') := by
             simp only [Pieces]; exact ⟨ha, by grind, hrp, hpy, hyb, hf, hL'⟩
-          have := ih ((p, x, y, h) :: L') U' r (by simp only [List.length_cons]; omega) hL2 hU'
+          have := ih ((p, x, y, h) :: L') U' r (by simp only [List.length_cons]; constructive_linarith) hL2 hU'
             (by simp only [pieceEnd]; exact he)
           simp only [pieceSum] at this ⊢
           grind
@@ -213,7 +213,7 @@ theorem gridPieces_end (a b : Rat) (n : Nat) (h : Rat → Rat → Rat) :
   | 0, i => by simp only [gridPieces, pieceEnd, Nat.add_zero]
   | c + 1, i => by
     simp only [gridPieces, pieceEnd]; rw [gridPieces_end a b n h c (i + 1)]
-    rw [show i + 1 + c = i + (c + 1) by omega]
+    rw [show i + 1 + c = i + (c + 1) by constructive_linarith]
 
 theorem gridPieces_sum (a b : Rat) (n : Nat) (h : Rat → Rat → Rat) :
     ∀ c i, pieceSum (boxPoint a b n i) (gridPieces a b n h i c) =
@@ -222,7 +222,7 @@ theorem gridPieces_sum (a b : Rat) (n : Nat) (h : Rat → Rat → Rat) :
   | c + 1, i => by
     simp only [gridPieces, pieceSum]
     rw [gridPieces_sum a b n h c (i + 1), CircleOp.E.rsum_shift, boxPoint_succ a b n i]
-    have e : ∀ k, i + 1 + k = i + (k + 1) := fun k => by omega
+    have e : ∀ k, i + 1 + k = i + (k + 1) := fun k => by constructive_linarith
     simp only [e, Nat.add_zero]
     grind
 
@@ -232,10 +232,10 @@ theorem gridPieces_ok {a b : Rat} (hab : a ≤ b) (n : Nat) (h : Rat → Rat →
   | 0, i, _ => by simp only [gridPieces, Pieces]
   | c + 1, i, hc => by
     simp only [gridPieces, Pieces]
-    have h1 := boxPoint_in hab n (show i ≤ boxCount n by omega)
-    have h2 := boxPoint_in hab n (show i + 1 ≤ boxCount n by omega)
-    have h3 := boxPoint_mono hab n (show i ≤ i + 1 by omega)
-    exact ⟨h1.1, Rat.le_refl, h3, Rat.le_refl, h2.2, hP i (by omega), gridPieces_ok hab n h P hP c (i + 1) (by omega)⟩
+    have h1 := boxPoint_in hab n (show i ≤ boxCount n by constructive_linarith)
+    have h2 := boxPoint_in hab n (show i + 1 ≤ boxCount n by constructive_linarith)
+    have h3 := boxPoint_mono hab n (show i ≤ i + 1 by constructive_linarith)
+    exact ⟨h1.1, Rat.le_refl, h3, Rat.le_refl, h2.2, hP i (by constructive_linarith), gridPieces_ok hab n h P hP c (i + 1) (by constructive_linarith)⟩
 
 theorem gridSum_eq_pieceSum (a b : Rat) (h : Rat → Rat → Rat) (n : Nat) :
     gridSum a b h n = pieceSum a (gridPieces a b n h 0 (boxCount n)) := by
@@ -252,9 +252,9 @@ theorem gridPieces_ok' {a b : Rat} (hab : a ≤ b) (n : Nat) (h : Rat → Rat �
     (hP : ∀ x y, a ≤ x → x ≤ y → y ≤ b → P x y (h x y)) :
     Pieces a b P a (gridPieces a b n h 0 (boxCount n)) := by
   have := gridPieces_ok hab n h P (fun k hk => by
-    have h1 := boxPoint_in hab n (show k ≤ boxCount n by omega)
-    have h2 := boxPoint_in hab n (show k + 1 ≤ boxCount n by omega)
-    exact hP _ _ h1.1 (boxPoint_mono hab n (by omega)) h2.2) (boxCount n) 0 (by omega)
+    have h1 := boxPoint_in hab n (show k ≤ boxCount n by constructive_linarith)
+    have h2 := boxPoint_in hab n (show k + 1 ≤ boxCount n by constructive_linarith)
+    exact hP _ _ h1.1 (boxPoint_mono hab n (by constructive_linarith)) h2.2) (boxCount n) 0 (by constructive_linarith)
   rw [boxPoint_zero] at this; exact this
 
 /-! ## Heights with floors and ceilings, and their area -/
@@ -304,7 +304,7 @@ theorem grid_floor_le_grid_ceiling (n m n' m' : Nat) : gridSum a b (B.floor m) n
 
 /-- **The area under box heights.** Layman's: the number that the floor sums and the ceiling sums close in on.
     Formal: `ofConsistentCuts` over every pair (grid, precision), walked along the diagonals. -/
-def area : Bracket :=
+def area : Bracket Rat :=
   ofConsistentCuts B.cutLo B.cutHi (fun k j => B.grid_floor_le_grid_ceiling _ _ _ _)
     (fun ε hε => by
       obtain ⟨N, hN⟩ := B.closes ε hε
@@ -329,7 +329,7 @@ theorem area_le_ceiling_sum {U : List (Rat × Rat × Rat × Rat)} (hU : Pieces a
     Formal: if ofRat (floor sum on grid n at precision m) ≤ Y ≤ ofRat (ceiling sum) for every n and m, then
     B.area ≈ Y. Nothing more is needed: the area's cuts are those sums. Familiar name: the squeeze (sandwich) rule for
     the Darboux integral. Mathlib: `le_antisymm` with `intervalIntegral` bounds. -/
-theorem yield_equal_area_of_box_heights_by_squeeze (Y : Bracket)
+theorem yield_equal_area_of_box_heights_by_squeeze (Y : Bracket Rat)
     (h : ∀ n m, ofRat (gridSum a b (B.floor m) n) ≤ Y ∧ Y ≤ ofRat (gridSum a b (B.ceiling m) n)) : B.area ≈ Y :=
   ⟨fun n => runMax_le B.cutLo n (fun _ _ => (h _ _).1 n), fun n => le_runMin B.cutHi n (fun _ _ => (h _ _).2 n)⟩
 
@@ -351,11 +351,11 @@ end BoxHeights
 
 /-! ## Rising times falling -/
 
-theorem lo_le_hi_of_le {x y : Bracket} (h : x ≤ y) (m n : Nat) : x.lo m ≤ y.hi n :=
+theorem lo_le_hi_of_le {x y : Bracket Rat} (h : x ≤ y) (m n : Nat) : x.lo m ≤ y.hi n :=
   Rat.le_trans (x.lo_mono (Nat.le_max_left m n)) (Rat.le_trans (h (max m n)) (y.hi_anti (Nat.le_max_right m n)))
 
 /-- **Products keep order** for numbers at least 0: x ≤ x' and y ≤ y' give x·y ≤ x'·y'. Mathlib: `mul_le_mul`. -/
-theorem bracket_mul_le_mul_of_nonneg {x x' y y' : Bracket} (hx0 : ofRat 0 ≤ x) (hy0 : ofRat 0 ≤ y) (hx : x ≤ x') (hy : y ≤ y') :
+theorem bracket_mul_le_mul_of_nonneg {x x' y y' : Bracket Rat} (hx0 : ofRat (0 : Rat) ≤ x) (hy0 : ofRat (0 : Rat) ≤ y) (hx : x ≤ x') (hy : y ≤ y') :
     mul x y ≤ mul x' y' := by
   apply le_of_points_with_slack
   intro n ε hε
@@ -401,7 +401,7 @@ theorem eventually_all (g : Nat → Nat → Rat) (δ : Rat) (h : ∀ k, ∃ m0, 
     ∀ N, ∃ M, ∀ m, M ≤ m → ∀ k, k ≤ N → g k m ≤ δ
   | 0 => by
     obtain ⟨m0, hm0⟩ := h 0
-    exact ⟨m0, fun m hm k hk => by have : k = 0 := by omega
+    exact ⟨m0, fun m hm k hk => by have : k = 0 := by constructive_linarith
                                    subst this; exact hm0 m hm⟩
   | N + 1 => by
     obtain ⟨M, hM⟩ := eventually_all g δ h N
@@ -409,7 +409,7 @@ theorem eventually_all (g : Nat → Nat → Rat) (δ : Rat) (h : ∀ k, ∃ m0, 
     exact ⟨max M m0, fun m hm k hk => by
       rcases Nat.lt_or_ge k (N + 1) with hk' | hk'
       · exact hM m (by omega) k (by omega)
-      · have : k = N + 1 := by omega
+      · have : k = N + 1 := by constructive_linarith
         subst this; exact hm0 m (by omega)⟩
 
 /-- **The rising-falling telescope.** For A rising across each step (A k ≤ A' (k+1)) and B falling across each step
@@ -427,10 +427,10 @@ theorem rising_falling_telescope (A A' B B' : Nat → Rat) (N : Nat) {α β δ :
     intro k hk
     have e1 := hAA k hk
     have e2 := hBB k hk
-    have t1 := yield_product_monotone_in_one_input .weak .second (hBle k (by omega)) (show 0 ≤ A' (k + 1) - A k by grind)
-    have t2 := yield_product_monotone_in_one_input .weak .first (hAle k (by omega)) (show 0 ≤ B' k - B (k + 1) by grind)
-    have t3 := yield_product_monotone_in_one_input .weak .second (hAd (k + 1) (by omega)) hβ
-    have t4 := yield_product_monotone_in_one_input .weak .second (hBd k (by omega)) hα
+    have t1 := yield_product_monotone_in_one_input .weak .second (hBle k (by constructive_linarith)) (show 0 ≤ A' (k + 1) - A k by grind)
+    have t2 := yield_product_monotone_in_one_input .weak .first (hAle k (by constructive_linarith)) (show 0 ≤ B' k - B (k + 1) by grind)
+    have t3 := yield_product_monotone_in_one_input .weak .second (hAd (k + 1) (by constructive_linarith)) hβ
+    have t4 := yield_product_monotone_in_one_input .weak .second (hBd k (by constructive_linarith)) hα
     simp only [ProductInput.withFactor] at t1 t2 t3 t4
     have t1' : (A' (k + 1) - A k) * B' k ≤ (A' (k + 1) - A k) * β := t1
     have t2' : A k * (B' k - B (k + 1)) ≤ α * (B' k - B (k + 1)) := t2
@@ -440,9 +440,9 @@ theorem rising_falling_telescope (A A' B B' : Nat → Rat) (N : Nat) {α β δ :
   have hs := CircleOp.E.rsum_le _ _ N step
   rw [rsum_telescope g N] at hs
   have t5 := yield_product_monotone_in_one_input .weak .second (hAle N (Nat.le_refl N)) hβ
-  have t6 := yield_product_monotone_in_one_input .weak .second (Rat.le_trans (hBB' 0 (by omega)) (hBle 0 (by omega))) hα
+  have t6 := yield_product_monotone_in_one_input .weak .second (Rat.le_trans (hBB' 0 (by constructive_linarith)) (hBle 0 (by constructive_linarith))) hα
   have t7 := yield_product_monotone_in_one_input .weak .second (hB0 N (Nat.le_refl N)) hα
-  have t8 := yield_product_monotone_in_one_input .weak .second (hA0 0 (by omega)) hβ
+  have t8 := yield_product_monotone_in_one_input .weak .second (hA0 0 (by constructive_linarith)) hβ
   simp only [ProductInput.withFactor] at t5 t6 t7 t8
   have t5' : β * A N ≤ β * α := t5
   have t6' : α * B 0 ≤ α * β := t6
@@ -457,8 +457,8 @@ structure RisingFalling (a b : Rat) where
   le : a ≤ b
   rising : Heights a b
   falling : Heights a b
-  rising_nonneg : ∀ t ht, ofRat 0 ≤ rising t ht
-  falling_nonneg : ∀ t ht, ofRat 0 ≤ falling t ht
+  rising_nonneg : ∀ t ht, ofRat (0 : Rat) ≤ rising t ht
+  falling_nonneg : ∀ t ht, ofRat (0 : Rat) ≤ falling t ht
   rises : ∀ x y hx hy, x ≤ y → rising x hx ≤ rising y hy
   falls : ∀ x y hx hy, x ≤ y → falling y hy ≤ falling x hx
   /-- **The corner height** (a field; Brennan's move review, Dec 14, 2026: "Make it a field"; it replaces the move
@@ -480,12 +480,12 @@ def floor (m : Nat) (x y : Rat) : Rat := max (loAt R.rising m x) 0 * max (loAt R
 
 def ceiling (m : Nat) (x y : Rat) : Rat := hiAt R.rising m y * hiAt R.falling m x
 
-theorem ofRat_max_lo_le (x : Bracket) (hx : ofRat 0 ≤ x) (m : Nat) : ofRat (max (x.lo m) 0) ≤ x := fun n => by
+theorem ofRat_max_lo_le (x : Bracket Rat) (hx : ofRat (0 : Rat) ≤ x) (m : Nat) : ofRat (max (x.lo m) 0) ≤ x := fun n => by
   have a1 : (0 : Rat) ≤ x.hi n := hx n
   have a2 := x.lo_le_hi_any m n
   show max (x.lo m) 0 ≤ x.hi n; grind
 
-theorem le_ofRat_hi (x : Bracket) (m : Nat) : x ≤ ofRat (x.hi m) := fun n => x.lo_le_hi_any n m
+theorem le_ofRat_hi (x : Bracket Rat) (m : Nat) : x ≤ ofRat (x.hi m) := fun n => x.lo_le_hi_any n m
 
 theorem floor_ok (m : Nat) (x y : Rat) (hx : a ≤ x) (hxy : x ≤ y) (hy : y ≤ b) :
     IsFloorOn R.height x y (R.floor m x y) := by
@@ -589,8 +589,8 @@ theorem closes (ε : Rat) (hε : 0 < ε) :
       have := lo_le_hi_of_le (R.rises (t k) b (tin k hk) hb (tin k hk).2) m 0
       grind)
     (fun k hk => by
-      simp only [A, A']; rw [loAt_of (tin k (by omega)), hiAt_of (tin (k + 1) hk)]
-      have := R.rises (t k) (t (k + 1)) (tin k (by omega)) (tin (k + 1) hk) (boxPoint_mono R.le n (by omega)) m
+      simp only [A, A']; rw [loAt_of (tin k (by constructive_linarith)), hiAt_of (tin (k + 1) hk)]
+      have := R.rises (t k) (t (k + 1)) (tin k (by constructive_linarith)) (tin (k + 1) hk) (boxPoint_mono R.le n (by constructive_linarith)) m
       have : (0 : Rat) ≤ (R.rising (t (k + 1)) (tin (k + 1) hk)).hi m := R.rising_nonneg _ _ m
       grind)
     (fun k hk => by
@@ -610,9 +610,9 @@ theorem closes (ε : Rat) (hε : 0 < ε) :
       show _ ≤ (R.falling a ha).hi 0 + 1
       grind)
     (fun k hk => by
-      simp only [B, B']; rw [loAt_of (tin (k + 1) hk), hiAt_of (tin k (by omega))]
-      have := R.falls (t k) (t (k + 1)) (tin k (by omega)) (tin (k + 1) hk) (boxPoint_mono R.le n (by omega)) m
-      have : (0 : Rat) ≤ (R.falling (t k) (tin k (by omega))).hi m := R.falling_nonneg _ _ m
+      simp only [B, B']; rw [loAt_of (tin (k + 1) hk), hiAt_of (tin k (by constructive_linarith))]
+      have := R.falls (t k) (t (k + 1)) (tin k (by constructive_linarith)) (tin (k + 1) hk) (boxPoint_mono R.le n (by constructive_linarith)) m
+      have : (0 : Rat) ≤ (R.falling (t k) (tin k (by constructive_linarith))).hi m := R.falling_nonneg _ _ m
       grind)
     (fun k hk => by
       have := gG k hk
@@ -655,30 +655,30 @@ theorem gridSum_flat {a b : Rat} (hab : a ≤ b) (h : Rat → Rat → Rat) (c : 
     (hc : ∀ x y, a ≤ x ∧ x ≤ b → a ≤ y ∧ y ≤ b → h x y = c) : gridSum a b h n = c * (b - a) := by
   unfold gridSum
   rw [rsum_congr (g := fun _ => c * boxWidth a b n) _ (fun k hk =>
-    by rw [hc _ _ (boxPoint_in hab n (by omega)) (boxPoint_in hab n (by omega))]), rsum_const,
+    by rw [hc _ _ (boxPoint_in hab n (by constructive_linarith)) (boxPoint_in hab n (by constructive_linarith))]), rsum_const,
     ← boxWidth_mul_count a b n]
   grind
 
 /-- The height 1 on [0, 1], as rising (flat) times falling (flat). -/
 def flatOne : RisingFalling 0 1 where
   le := by grind
-  rising _ _ := ofRat 1
-  falling _ _ := ofRat 1
+  rising _ _ := ofRat (1 : Rat)
+  falling _ _ := ofRat (1 : Rat)
   rising_nonneg _ _ := fun _ => (by grind : (0 : Rat) ≤ 1)
   falling_nonneg _ _ := fun _ => (by grind : (0 : Rat) ≤ 1)
   rises _ _ _ _ _ := Bracket.le_refl _
   falls _ _ _ _ _ := Bracket.le_refl _
 
 /-- **Check**: the area of the flat height 1 on [0, 1] is 1. -/
-theorem flatOne_area_equal_one : flatOne.toBoxHeights.area ≈ ofRat 1 :=
-  flatOne.toBoxHeights.yield_equal_area_of_box_heights_by_squeeze (ofRat 1) fun n m => by
+theorem flatOne_area_equal_one : flatOne.toBoxHeights.area ≈ ofRat (1 : Rat) :=
+  flatOne.toBoxHeights.yield_equal_area_of_box_heights_by_squeeze (ofRat (1 : Rat)) fun n m => by
     have hf : gridSum 0 1 (flatOne.floor m) n = 1 * (1 - 0) := gridSum_flat (by grind) _ 1 n
       (fun x y hx hy => by
         simp only [RisingFalling.floor, loAt_of hx, loAt_of hy, flatOne, ofRat]; grind)
     have hc : gridSum 0 1 (flatOne.ceiling m) n = 1 * (1 - 0) := gridSum_flat (by grind) _ 1 n
       (fun x y hx hy => by
         simp only [RisingFalling.ceiling, hiAt_of hx, hiAt_of hy, flatOne, ofRat]; grind)
-    show ofRat (gridSum 0 1 (flatOne.floor m) n) ≤ ofRat 1 ∧ ofRat 1 ≤ ofRat (gridSum 0 1 (flatOne.ceiling m) n)
+    show ofRat (gridSum 0 1 (flatOne.floor m) n) ≤ ofRat (1 : Rat) ∧ ofRat (1 : Rat) ≤ ofRat (gridSum 0 1 (flatOne.ceiling m) n)
     rw [hf, hc]
     exact ⟨fun _ => (by grind : (1 : Rat) * (1 - 0) ≤ 1), fun _ => (by grind : (1 : Rat) ≤ 1 * (1 - 0))⟩
 end Moves.Limits.BoxAreas

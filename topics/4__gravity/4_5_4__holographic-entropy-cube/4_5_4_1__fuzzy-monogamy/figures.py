@@ -1,13 +1,14 @@
 """Figures for the fuzzy-monogamy note. Every figure is saved as a 256-colour PNG (repo rule)."""
-import io, itertools, json, math, random
+import itertools, json, math, random
 import numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from PIL import Image
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small as save_256
 
 def save_small(fig, path, **kw):
-    buf = io.BytesIO(); fig.savefig(buf, format="png", dpi=130, **kw)
-    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True); plt.close(fig)
+    """This page's figures: dpi 130, closed once saved."""
+    save_256(fig, path, **{"dpi": 130, **kw}); plt.close(fig)
 
 BLUE, ORANGE, GREY, RED, GREEN = "#2a6fb0", "#e08a1e", "#9a9a9a", "#c0392b", "#2e8b57"
 

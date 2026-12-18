@@ -26,8 +26,8 @@ theorem bezout {a b : Int} (h : a ≠ 0 ∨ b ≠ 0) : ∃ x y : Int, a * x + b 
     ⟨a.natAbs + b.natAbs, by omega, a.sign, b.sign, by rw [Int.mul_sign_self, Int.mul_sign_self]; push_cast; rfl⟩
   -- everything a and b make is a multiple of d: the remainder is made too, and smaller than d
   have hdiv : ∀ u v : Int, (d : Int) ∣ a * u + b * v := fun u v => by
-    have h0 := Int.emod_nonneg (a * u + b * v) (b := d) (by omega)
-    have h1 := Int.emod_lt_of_pos (a * u + b * v) (b := d) (by omega)
+    have h0 := Int.emod_nonneg (a * u + b * v) (b := d) (by constructive_linarith)
+    have h1 := Int.emod_lt_of_pos (a * u + b * v) (b := d) (by constructive_linarith)
     have hr : Makes a b ((a * u + b * v) % d) := ⟨u - (a * u + b * v) / d * x, v - (a * u + b * v) / d * y, by
       rw [Int.emod_def, hxy]; grind⟩
     refine Int.dvd_of_emod_eq_zero (Classical.byContradiction fun hne => hmin ((a * u + b * v) % d).toNat

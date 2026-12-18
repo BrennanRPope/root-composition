@@ -31,13 +31,13 @@ theorem layer_succ_succ (n k : Nat) : layer (n + 1) (k + 1) = layer n k + layer 
 theorem layer_eq_zero : ∀ n k, n < k → layer n k = 0
   | 0, 0, h => absurd h (by decide)
   | 0, _ + 1, _ => rfl
-  | _ + 1, 0, h => absurd h (by omega)
+  | _ + 1, 0, h => absurd h (by constructive_linarith)
   | n + 1, k + 1, h => by
-    rw [layer_succ_succ, layer_eq_zero n k (by omega), layer_eq_zero n (k + 1) (by omega)]
+    rw [layer_succ_succ, layer_eq_zero n k (by constructive_linarith), layer_eq_zero n (k + 1) (by constructive_linarith)]
 
 theorem layer_self : ∀ n, layer n n = 1
   | 0 => rfl
-  | n + 1 => by rw [layer_succ_succ, layer_self n, layer_eq_zero n (n + 1) (by omega)]
+  | n + 1 => by rw [layer_succ_succ, layer_self n, layer_eq_zero n (n + 1) (by constructive_linarith)]
 
 /-- Absorption: (k+1)·C(n+1,k+1) = (n+1)·C(n,k). -/
 theorem absorb : ∀ n k, (k + 1) * layer (n + 1) (k + 1) = (n + 1) * layer n k := by
@@ -47,15 +47,17 @@ theorem absorb : ∀ n k, (k + 1) * layer (n + 1) (k + 1) = (n + 1) * layer n k 
     intro k
     cases k with
     | zero => rfl
-    | succ k => simp [layer]
+    | succ k => rfl
   | succ n ih =>
     intro k
     cases k with
     | zero =>
       have h := ih 0
       rw [layer_succ_succ]
-      simp only [layer_zero_right] at h ⊢
-      omega
+      rw [layer_zero_right] at *
+      have h' : layer (n + 1) (0 + 1) = n + 1 := by
+        rw [Nat.zero_add, Nat.one_mul, Nat.mul_one] at h; exact h
+      rw [h']; constructive_ring
     | succ j =>
       have h1 := ih j
       have h2 := ih (j + 1)
@@ -66,7 +68,9 @@ theorem absorb : ∀ n k, (k + 1) * layer (n + 1) (k + 1) = (n + 1) * layer n k 
       generalize layer n j = A at *
       generalize layer n (j + 1) = B at *
       subst hp
-      grind
+      calc (j + 1 + 1) * (A + B + Y) = (j + 1) * (A + B) + (A + B) + (j + 1 + 1) * Y := by constructive_ring
+        _ = (n + 1) * A + (A + B) + (n + 1) * B := by rw [h1, h2]
+        _ = (n + 1 + 1) * (A + B) := by constructive_ring
 
 /-! ## Primes -/
 
@@ -77,20 +81,20 @@ def fact : Nat → Nat
 
 theorem fact_pos : ∀ k, 0 < fact k
   | 0 => by decide
-  | k + 1 => Nat.mul_pos (by omega) (fact_pos k)
+  | k + 1 => Nat.mul_pos (by constructive_linarith) (fact_pos k)
 
 
 /-- (k+1)·C(n,k+1) = (n-k)·C(n,k). -/
 theorem layer_step (n k : Nat) : (k + 1) * layer n (k + 1) = (n - k) * layer n k := by
   cases n with
   | zero =>
-    rw [layer_eq_zero 0 (k + 1) (by omega)]; simp
+    rw [layer_eq_zero 0 (k + 1) (by constructive_linarith), Nat.zero_sub, Nat.mul_zero, Nat.zero_mul]
   | succ m =>
     cases Nat.lt_or_ge m k with
     | inl h =>
-      rw [layer_eq_zero (m + 1) (k + 1) (by omega)]
-      have h0 : m + 1 - k = 0 := by omega
-      rw [h0]; simp
+      rw [layer_eq_zero (m + 1) (k + 1) (by constructive_linarith)]
+      have h0 : m + 1 - k = 0 := by constructive_linarith
+      rw [h0, Nat.mul_zero, Nat.zero_mul]
     | inr h =>
       have ha := absorb m k
       have hp := layer_succ_succ m k
@@ -100,23 +104,29 @@ theorem layer_step (n k : Nat) : (k + 1) * layer n (k + 1) = (n - k) * layer n k
         rw [hp] at ha
         generalize layer (m + 1) 1 = X at *
         generalize layer m 1 = B at *
-        grind
+        rw [hp]; exact ha
       | succ j =>
         -- (j+2) C(m+1, j+2) = (m - j) C(m+1, j+1)
         have ha2 := absorb m (j + 1)
         have hp2 := layer_succ_succ m (j + 1)
         rw [hp2] at ha2
         have hpj := layer_succ_succ m j
-        have hsub : m + 1 - (j + 1) = m - j := by omega
+        have hsub : m + 1 - (j + 1) = m - j := Nat.add_sub_add_right m 1 j
         rw [hsub, hpj]
         have hab := absorb m j
         rw [hpj] at hab
         generalize layer m (j + 1 + 1) = C at *
         generalize layer m (j + 1) = B at *
         generalize layer m j = A at *
-        have hmj : m = (m - j) + j := by omega
+        have hmj : m = (m - j) + j := (Nat.sub_add_cancel (Nat.le_of_succ_le h)).symm
         generalize m - j = d at *
         subst hmj
-        grind
+        rw [hp2, ha2]
+        have e : (j + 1) * A + (j + 1) * B = (j + 1) * A + d * A := by
+          rw [← Nat.mul_add, hab]; constructive_ring
+        have hB : (j + 1) * B = d * A := Nat.add_left_cancel e
+        calc (d + j + 1) * B = d * B + (j + 1) * B := by constructive_ring
+          _ = d * B + d * A := by rw [hB]
+          _ = d * (A + B) := by constructive_ring
 
 end CircleOp.Cube

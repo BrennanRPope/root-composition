@@ -3,18 +3,13 @@ Left: the pieces (axioms in blue, witnesses and theorem inputs in green, cited f
 physics pieces in grey). Right: the math core results (headings 2.1 to 2.5 of AXIOMS.md).
 Lines: the proof or reading uses the piece. Since Dec 17, 2026 (Brennan: "Split it") the physics pieces hold up the
 separate reading "Number systems in physics" (C144), which leans on 2.3, not 2.3 itself."""
-import io
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from PIL import Image
 
 
-def save_small(fig, path, **kw):
-    """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", **kw)
-    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 
 
 AX, WI, CI, PH = "#4a7bd0", "#3a9a5b", "#e08a2c", "#8a8a8a"

@@ -1,17 +1,15 @@
 """Figure 62: the steepest path at p = a = 2, s = 2.41 (the worst s), traced, with the hand boxes that pin it.
 Saved as a 256-colour PNG (the repo's figure rule)."""
-import io, sys, warnings; warnings.simplefilter('ignore')
+import sys, warnings; warnings.simplefilter('ignore')
 import numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
-from PIL import Image
 sys.path.insert(0,'.')
 import gamma_bent_ray as br
 from gamma_steep_path import setup, trace
 from gamma_hand_total import trace_to_depth
 from gamma_stretch import Jreal
-def save_small(fig, path, **kw):
-    buf = io.BytesIO(); fig.savefig(buf, format="png", **kw)
-    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 p,s=2,2.41
 q,lmh,Eg,us,K,d,h,hp=setup(p,s,0); a=q+1; L=abs((a+1j*s)/(1+1j*s)); D=min(p*np.pi/2,np.pi); sk=np.sqrt(K)
 xs,ys=us.real,-us.imag; As=np.log(-np.expm1(-us))

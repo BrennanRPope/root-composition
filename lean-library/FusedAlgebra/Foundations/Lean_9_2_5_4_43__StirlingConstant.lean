@@ -28,20 +28,20 @@ open Moves.Limits.ExpOfLog Moves.Limits.GammaOfNumber
 
 /-! ## Order and log helpers -/
 
-theorem sub_mono {X X' Y Y' : Bracket} (hX : X ≤ X') (hY : Y' ≤ Y) : sub X Y ≤ sub X' Y' := fun n => by
+theorem sub_mono {X X' Y Y' : Bracket Rat} (hX : X ≤ X') (hY : Y' ≤ Y) : sub X Y ≤ sub X' Y' := fun n => by
   have a := hX n; have b := hY n; simp only [sub, add, neg]; grind
 
 theorem sixteen_pow : ∀ n : Nat, (16 : Rat) ^ n = 2 ^ (4 * n)
   | 0 => by simp
   | n + 1 => by
-    rw [Rat.pow_succ, sixteen_pow n, show 4 * (n + 1) = 4 * n + 1 + 1 + 1 + 1 by omega, Rat.pow_succ, Rat.pow_succ,
+    rw [Rat.pow_succ, sixteen_pow n, show 4 * (n + 1) = 4 * n + 1 + 1 + 1 + 1 by constructive_linarith, Rat.pow_succ, Rat.pow_succ,
       Rat.pow_succ, Rat.pow_succ]; grind
 
 /-- Log of a whole power: log(x^m) = m·log x. -/
 theorem log_pow (x : Rat) (hx : 0 < x) : ∀ m : Nat, log (x ^ m) (pow_pos_of_pos hx m) ≈ scale (m : Rat) (log x hx)
   | 0 => by
     rw [log_congr (y' := 1) (hy' := by decide) (by simp)]
-    refine equal_trans log_one_equal_zero ?_
+    refine equal_trans (BracketComputableReals.BracketComputableReal.exact log_one_equal_zero) ?_
     apply equal_of_points; intro n
     exact ⟨0, 0, ofRat_holds 0 n, by
       have := holds_lo (log x hx) n
@@ -54,7 +54,7 @@ theorem log_pow (x : Rat) (hx : 0 < x) : ∀ m : Nat, log (x ^ m) (pow_pos_of_po
     have hm : (0 : Rat) ≤ (m : Rat) := by exact_mod_cast Nat.zero_le m
     have e : ((m + 1 : Nat) : Rat) = (m : Rat) + 1 := by push_cast; rfl
     rw [e]
-    bracket_ring_scaled
+    bracket_ring
 
 /-! ## The Wallis ratio and the gaps -/
 
@@ -65,9 +65,9 @@ def wallisRatio (n : Nat) : Rat :=
 theorem wallisRatio_pos (m : Nat) : 0 < wallisRatio (m + 1) := by
   unfold wallisRatio
   have h1 := pow_pos_of_pos (show (0 : Rat) < 16 by decide) (m + 1)
-  have h2 := pow_pos_of_pos (fact_cast_pos (m + 1)) 4
+  have h2 := pow_pos_of_pos (fact_cast_pos (α := Rat) (m + 1)) 4
   have h3 : (0 : Rat) < ((m + 1 : Nat) : Rat)⁻¹ := Rat.inv_pos.mpr (nat_pos m)
-  have h4 : (0 : Rat) < (((fact (2 * (m + 1)) : Rat) ^ 2)⁻¹) := Rat.inv_pos.mpr (pow_pos_of_pos (fact_cast_pos _) 2)
+  have h4 : (0 : Rat) < (((fact (2 * (m + 1)) : Rat) ^ 2)⁻¹) := Rat.inv_pos.mpr (pow_pos_of_pos (fact_cast_pos (α := Rat) _) 2)
   exact Rat.mul_pos (Rat.mul_pos h1 h2) (Rat.mul_pos h3 h4)
 
 theorem two_wallisRatio_pos (m : Nat) : 0 < 2 * wallisRatio (m + 1) := Rat.mul_pos (by decide) (wallisRatio_pos m)
@@ -78,8 +78,8 @@ theorem log_two_wallisRatio (m : Nat) :
   -- the atoms: log 2, log n, log n!, log (2n)!
   have hn := nat_pos m
   have h2 : (0 : Rat) < 2 := by decide
-  have hf := fact_cast_pos (m + 1)
-  have hF := fact_cast_pos (2 * (m + 1))
+  have hf := fact_cast_pos (α := Rat) (m + 1)
+  have hF := fact_cast_pos (α := Rat) (2 * (m + 1))
   have h2n : (0 : Rat) < ((2 * m + 1 + 1 : Nat) : Rat) := nat_pos (2 * m + 1)
   -- 2 w(n) = 2^(4n+1) · (n!)^4 · n⁻¹ · ((2n)!²)⁻¹
   have h16 : (16 : Rat) = 2 ^ 4 := by decide
@@ -97,7 +97,7 @@ theorem log_two_wallisRatio (m : Nat) :
   have L := equal_trans (yield_log_of_product_equal_sum_of_logs p1 (Rat.mul_pos p2 (Rat.mul_pos p3 p4')))
     (add_congr (log_pow 2 h2 _) (equal_trans (yield_log_of_product_equal_sum_of_logs p2 (Rat.mul_pos p3 p4'))
       (add_congr (log_pow _ hf 4) (equal_trans (yield_log_of_product_equal_sum_of_logs p3 p4')
-        (add_congr (log_inv_equal_neg _ hn) (equal_trans (log_inv_equal_neg _ p4) (neg_congr (log_pow _ hF 2))))))))
+        (add_congr (BracketComputableReals.BracketComputableReal.exact (log_inv_equal_neg _ hn)) (equal_trans (BracketComputableReals.BracketComputableReal.exact (log_inv_equal_neg _ p4)) (neg_congr (log_pow _ hF 2))))))))
   refine equal_trans L ?_
   -- the gaps, with log 2n = log 2 + log n
   have e2n : ((2 * m + 1 + 1 : Nat) : Rat) = 2 * ((m + 1 : Nat) : Rat) := by push_cast; grind
@@ -121,7 +121,7 @@ theorem log_two_wallisRatio (m : Nat) :
   have e4 : ((4 : Nat) : Rat) = 4 := by decide
   have e2 : ((2 : Nat) : Rat) = 2 := by decide
   rw [e4, e2]
-  bracket_ring_scaled
+  bracket_ring
 
 /-! ## Twice the Wallis ratio is within 1/(3n) of 2C -/
 
@@ -135,7 +135,7 @@ theorem log_two_wallisRatio_le (m : Nat) :
   have b := scale_le_scale_of_nonneg (show (0 : Rat) ≤ 2 by decide) (stirling_with_remainder (2 * m + 1)).1
   refine le_trans (sub_mono a b) (equal_of_points ?_).1
   intro n
-  exact ⟨_, _, by holds_chain_scaled, by holds_chain_scaled, by grind⟩
+  exact ⟨_, _, by holds_chain, by holds_chain, by grind⟩
 
 theorem le_log_two_wallisRatio (m : Nat) :
     add (scale 2 stirlingConstant) (ofRat (4 * floorStair m - 2 * ceilStair (2 * m + 1))) ≤
@@ -145,7 +145,7 @@ theorem le_log_two_wallisRatio (m : Nat) :
   have b := scale_le_scale_of_nonneg (show (0 : Rat) ≤ 2 by decide) (stirling_with_remainder (2 * m + 1)).2
   refine le_trans (equal_of_points ?_).1 (sub_mono a b)
   intro n
-  exact ⟨_, _, by holds_chain_scaled, by holds_chain_scaled, by grind⟩
+  exact ⟨_, _, by holds_chain, by holds_chain, by grind⟩
 
 /-! ## The Wallis ratio from the middle binomial share -/
 
@@ -194,7 +194,7 @@ theorem middleShare_factorials : ∀ n : Nat,
     have hn := Rat.natCast_nonneg (a := n)
     have ih := middleShare_factorials n
     have u : (2 * (n : Rat) + 2)⁻¹ * (2 * (n : Rat) + 2) = 1 := Rat.inv_mul_cancel _ (by grind)
-    rw [show 2 * (n + 1) = 2 * n + 1 + 1 by omega]
+    rw [show 2 * (n + 1) = 2 * n + 1 + 1 by constructive_linarith]
     simp only [middleShare, fact]
     push_cast
     rw [Rat.pow_succ, ← ih]
@@ -211,7 +211,7 @@ theorem wallisRatio_mul_middle (n : Nat) (hn : 0 < n) :
     ((n : Rat) * middleShare n * middleShare n) * wallisRatio n = 1 := by
   have F := middleShare_factorials n
   have hn' : (0 : Rat) < (n : Rat) := Rat.natCast_pos.mpr hn
-  have Fp := fact_cast_pos (2 * n)
+  have Fp := fact_cast_pos (α := Rat) (2 * n)
   have u : (n : Rat)⁻¹ * (n : Rat) = 1 := Rat.inv_mul_cancel _ (by grind)
   have w : (((fact (2 * n) : Rat) ^ 2)⁻¹) * ((fact (2 * n) : Rat) ^ 2) = 1 :=
     Rat.inv_mul_cancel _ (by have := GammaTForm.pow_pos_of_pos Fp 2; grind)
@@ -235,7 +235,7 @@ theorem wallisRatio_mul_middle (n : Nat) (hn : 0 < n) :
 /-! ## From the squeeze on π to e^(2C) = 2π -/
 
 theorem inv_succ_small (ε : Rat) (hε : 0 < ε) : ∃ k : Nat, ((k : Rat) + 1)⁻¹ ≤ ε := by
-  obtain ⟨k, hk⟩ := exists_nat_ge ε⁻¹
+  obtain ⟨k, hk⟩ := OrderedFieldFacts.Archimedean.exists_nat_ge ε⁻¹
   refine ⟨k, ?_⟩
   have hi : 0 < ε⁻¹ := Rat.inv_pos.mpr hε
   have := inv_le_inv_of_le hi (show ε⁻¹ ≤ (k : Rat) + 1 by grind)
@@ -275,7 +275,7 @@ theorem scale_ofRat_equal (c q : Rat) : scale c (ofRat q) ≈ ofRat (c * q) := b
   apply equal_of_points; intro n
   exact ⟨c * q, c * q, by rw [show c * q = c * q from rfl]; exact scale_holds c (ofRat_holds q n), ofRat_holds _ n, rfl⟩
 
-theorem scale_swap (c d : Rat) (X : Bracket) : scale c (scale d X) ≈ scale d (scale c X) := by bracket_ring_scaled
+theorem scale_swap (c d : Rat) (X : Bracket Rat) : scale c (scale d X) ≈ scale d (scale c X) := by bracket_ring
 
 /-- Any fraction a > 0 at most 2π has log a at most 2C (π is at most every Wallis ratio). -/
 theorem log_le_of_le_two_pi (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k) (hup : ∀ k, pi ≤ ofRat (wallisRatio (N k)))
@@ -283,7 +283,7 @@ theorem log_le_of_le_two_pi (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k) (hup :
   apply le_of_le_add_small
   intro ε hε
   obtain ⟨k, hk⟩ := inv_succ_small ε hε
-  obtain ⟨m, hm⟩ : ∃ m, N k = m + 1 := ⟨N k - 1, by have := hN k; omega⟩
+  obtain ⟨m, hm⟩ : ∃ m, N k = m + 1 := ⟨N k - 1, by have := hN k; constructive_linarith⟩
   have hw := hup k
   rw [hm] at hw
   have c2 : (0 : Rat) ≤ 2 := by decide
@@ -301,7 +301,7 @@ theorem le_log_of_two_pi_le (N : Nat → Nat) (hN : ∀ k, k + 1 ≤ N k)
   apply le_of_le_add_small
   intro ε hε
   obtain ⟨k, hk⟩ := inv_succ_small (ε / 2) (by grind)
-  obtain ⟨m, hm⟩ : ∃ m, N k = m + 1 := ⟨N k - 1, by have := hN k; omega⟩
+  obtain ⟨m, hm⟩ : ∃ m, N k = m + 1 := ⟨N k - 1, by have := hN k; constructive_linarith⟩
   have hw := hlo k
   rw [hm] at hw
   have hk0 : (0 : Rat) < (k : Rat) + 1 := by
@@ -348,7 +348,7 @@ theorem exp_of_twice_stirling_constant_equal_two_pi (N : Nat → Nat) (hN : ∀ 
   have lower : ∀ i, ofRat ((scale 2 pi).lo i) ≤ expOfNumber (scale 2 stirlingConstant) := by
     intro i
     by_cases hp : 0 < (scale 2 pi).lo i
-    · have hle : ofRat ((scale 2 pi).lo i) ≤ scale 2 pi := fun n => Bracket.lo_le_hi_any _ i n
+    · have hle : ofRat ((scale 2 pi).lo i) ≤ scale 2 pi := fun n => Bracket.lo_le_hi_any (scale 2 pi) i n
       have L := log_le_of_le_two_pi N hN hup hp hle
       exact le_trans (yield_exp_of_log_of_fraction_equal_same_fraction hp).2 (expOfNumber_mono L)
     · refine le_trans (fun _ => ?_) (expOfNumber_nonneg _)

@@ -53,7 +53,7 @@ theorem expSum_le_expBound {M : Rat} (hM : 0 ≤ M) (N : Nat) : expSum M N ≤ e
   rcases Nat.lt_or_ge N (expStart M) with h | h
   · have := expSum_mono hM (Nat.le_of_lt h); grind
   · have := expSum_tail_le hM (Nat.le_refl (expStart M)) (N - expStart M)
-    rw [show expStart M + (N - expStart M) = N by omega] at this; exact this
+    rw [show expStart M + (N - expStart M) = N by constructive_linarith] at this; exact this
 
 theorem expBound_nonneg {M : Rat} (hM : 0 ≤ M) : 0 ≤ expBound M := by
   have := expSum_le_expBound hM 0; simp only [expSum] at this; exact this
@@ -100,9 +100,9 @@ theorem series_settled {c : Nat → Rat} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c 
     induction j with
     | zero => simp <;> constructor <;> grind
     | succ j ih =>
-      rw [show K + (j + 1) = (K + j) + 1 by omega, seriesAt_succ]
+      rw [show K + (j + 1) = (K + j) + 1 by constructive_linarith, seriesAt_succ]
       have hterm := sign_within (hc (K + j)) (expTerm_within hs (K + j))
-      have hh := expTerm_half hM (show expStart M ≤ K + j by omega)
+      have hh := expTerm_half hM (show expStart M ≤ K + j by constructive_linarith)
       constructor <;> grind
   have := key j
   have := expTerm_nonneg hM (K + j)
@@ -114,9 +114,9 @@ theorem series_settled {c : Nat → Rat} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c 
 /-! ## cos and sin of a number -/
 
 /-- A bound on the size of every cut of X: |lower cut at 0| + |upper cut at 0|. -/
-def cutBound (X : Bracket) : Rat := size (X.lo 0) + size (X.hi 0)
+def cutBound (X : Bracket Rat) : Rat := size (X.lo 0) + size (X.hi 0)
 
-theorem cutBound_within (X : Bracket) {n : Nat} {s : Rat} (hs : X.Holds n s) :
+theorem cutBound_within (X : Bracket Rat) {n : Nat} {s : Rat} (hs : X.Holds n s) :
     -cutBound X ≤ s ∧ s ≤ cutBound X := by
   have a := X.lo_mono (Nat.zero_le n)
   have b := X.hi_anti (Nat.zero_le n)
@@ -126,7 +126,7 @@ theorem cutBound_within (X : Bracket) {n : Nat} {s : Rat} (hs : X.Holds n s) :
 
 section TrigOfNumber
 
-variable (c : Nat → Rat) (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c n = -1) (X : Bracket)
+variable (c : Nat → Rat) (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c n = -1) (X : Bracket Rat)
 
 /-- Cut k from below: the series at X's lower cut, to k + start terms, less the rest and less expBound times the
     bracket's width. -/
@@ -152,17 +152,17 @@ theorem series_between_cuts {n : Nat} {s : Rat} (hs : X.Holds n s) {N : Nat}
   have hs1 := hs.1; have hs2 := hs.2
   have hd : -(X.hi k - X.lo k) ≤ X.lo k - s ∧ X.lo k - s ≤ X.hi k - X.lo k := by constructor <;> grind
   have hclose := series_close_of_points_close hc hu hs' hd N
-  have hset := series_settled hc hu (show expStart (cutBound X) ≤ k + expStart (cutBound X) by omega)
+  have hset := series_settled hc hu (show expStart (cutBound X) ≤ k + expStart (cutBound X) by constructive_linarith)
     (N - (k + expStart (cutBound X)))
-  rw [show k + expStart (cutBound X) + (N - (k + expStart (cutBound X))) = N by omega] at hset
+  rw [show k + expStart (cutBound X) + (N - (k + expStart (cutBound X))) = N by constructive_linarith] at hset
   unfold trigLo trigHi
   constructor <;> grind
 
 include hc in
 theorem trig_cuts_never_cross (k j : Nat) : trigLo c X k ≤ trigHi c X j := by
   have hs := holds_lo X (k + j)
-  have a := series_between_cuts c hc X hs (Nat.le_refl _) k (by omega)
-  have b := series_between_cuts c hc X hs (Nat.le_refl _) j (by omega)
+  have a := series_between_cuts c hc X hs (Nat.le_refl _) k (by constructive_linarith)
+  have b := series_between_cuts c hc X hs (Nat.le_refl _) j (by constructive_linarith)
   exact Rat.le_trans a.1 b.2
 
 /-- Past exp M's start the terms never grow. -/
@@ -171,9 +171,9 @@ theorem expTerm_le_past_start {M : Rat} (hM : 0 ≤ M) {K : Nat} (hK : expStart 
   | 0 => Rat.le_refl
   | d + 1 => by
     have ih := expTerm_le_past_start hM hK d
-    have := expTerm_half hM (show expStart M ≤ K + d by omega)
+    have := expTerm_half hM (show expStart M ≤ K + d by constructive_linarith)
     have := expTerm_nonneg hM (K + d + 1)
-    rw [show K + (d + 1) = (K + d) + 1 by omega]; grind
+    rw [show K + (d + 1) = (K + d) + 1 by constructive_linarith]; grind
 
 /-- For every ε > 0, far enough past exp M's start, twice the term is at most ε. -/
 theorem expTerm_eventually_le {M : Rat} (hM : 0 ≤ M) (N0 : Nat) {ε : Rat} (hε : 0 < ε) :
@@ -181,11 +181,11 @@ theorem expTerm_eventually_le {M : Rat} (hM : 0 ≤ M) (N0 : Nat) {ε : Rat} (h�
   let S := expStart M
   obtain ⟨j, hj⟩ := halving_to_zero (fun j => expTerm M (j + S))
     (fun j => by
-      have := expTerm_half hM (show S ≤ j + S by omega)
-      rw [show j + 1 + S = (j + S) + 1 by omega]; exact this)
+      have := expTerm_half hM (show S ≤ j + S by constructive_linarith)
+      rw [show j + 1 + S = (j + S) + 1 by constructive_linarith]; exact this)
     (ε / 2) (by grind)
-  have := expTerm_le_past_start hM (show S ≤ j + S by omega) N0
-  refine ⟨j + S + N0, by omega, by omega, ?_⟩
+  have := expTerm_le_past_start hM (show S ≤ j + S by constructive_linarith) N0
+  refine ⟨j + S + N0, by constructive_linarith, by constructive_linarith, ?_⟩
   grind
 
 theorem trig_cuts_close (ε : Rat) (hε : 0 < ε) : ∃ k, trigHi c X k - trigLo c X k ≤ ε := by
@@ -213,7 +213,7 @@ theorem trig_cuts_close (ε : Rat) (hε : 0 < ε) : ∃ k, trigHi c X k - trigLo
   grind
 
 /-- cos (c = cw) or sin (c = sw) of a number X, from cuts that never cross. -/
-def trigOfNumber : Bracket :=
+def trigOfNumber : Bracket Rat :=
   ofConsistentCuts (trigLo c X) (trigHi c X) (trig_cuts_never_cross c hc X) (trig_cuts_close c X)
 
 /-- **The partial sums sit inside the bracket**: at any fraction s inside X's step-n bracket, the series to N
@@ -225,16 +225,16 @@ theorem trigOfNumber_holds {n : Nat} {s : Rat} (hs : X.Holds n s) {N : Nat}
 end TrigOfNumber
 
 /-- **cos of a number** X. -/
-def cosOfNumber (X : Bracket) : Bracket := trigOfNumber cw cw_cases X
+def cosOfNumber (X : Bracket Rat) : Bracket Rat := trigOfNumber cw cw_cases X
 
 /-- **sin of a number** X. -/
-def sinOfNumber (X : Bracket) : Bracket := trigOfNumber sw sw_cases X
+def sinOfNumber (X : Bracket Rat) : Bracket Rat := trigOfNumber sw sw_cases X
 
-theorem cosOfNumber_holds (X : Bracket) {n : Nat} {s : Rat} (hs : X.Holds n s) {N : Nat}
+theorem cosOfNumber_holds (X : Bracket Rat) {n : Nat} {s : Rat} (hs : X.Holds n s) {N : Nat}
     (hN : n + expStart (cutBound X) ≤ N) : (cosOfNumber X).Holds n (rsum (cp s) N) :=
   trigOfNumber_holds cw cw_cases X hs hN
 
-theorem sinOfNumber_holds (X : Bracket) {n : Nat} {s : Rat} (hs : X.Holds n s) {N : Nat}
+theorem sinOfNumber_holds (X : Bracket Rat) {n : Nat} {s : Rat} (hs : X.Holds n s) {N : Nat}
     (hN : n + expStart (cutBound X) ≤ N) : (sinOfNumber X).Holds n (rsum (sp s) N) :=
   trigOfNumber_holds sw sw_cases X hs hN
 
@@ -257,7 +257,7 @@ theorem sinOfNumber_ofRat_equal (t : Rat) : sinOfNumber (ofRat t) ≈ sin t := b
   exact ⟨rsum (sp t) N, sinOfNumber_holds _ (ofRat_holds t n) (by omega), h N (by omega)⟩
 
 /-- Equal numbers get equal cos. -/
-theorem cosOfNumber_congr {X Y : Bracket} (h : X ≈ Y) : cosOfNumber X ≈ cosOfNumber Y := by
+theorem cosOfNumber_congr {X Y : Bracket Rat} (h : X ≈ Y) : cosOfNumber X ≈ cosOfNumber Y := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
   obtain ⟨s, hX, hY⟩ := shared_point_of_equal h n
@@ -265,7 +265,7 @@ theorem cosOfNumber_congr {X Y : Bracket} (h : X ≈ Y) : cosOfNumber X ≈ cosO
   exact ⟨rsum (cp s) N, cosOfNumber_holds X hX (by omega), cosOfNumber_holds Y hY (by omega)⟩
 
 /-- Equal numbers get equal sin. -/
-theorem sinOfNumber_congr {X Y : Bracket} (h : X ≈ Y) : sinOfNumber X ≈ sinOfNumber Y := by
+theorem sinOfNumber_congr {X Y : Bracket Rat} (h : X ≈ Y) : sinOfNumber X ≈ sinOfNumber Y := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
   obtain ⟨s, hX, hY⟩ := shared_point_of_equal h n
@@ -273,8 +273,8 @@ theorem sinOfNumber_congr {X Y : Bracket} (h : X ≈ Y) : sinOfNumber X ≈ sinO
   exact ⟨rsum (sp s) N, sinOfNumber_holds X hX (by omega), sinOfNumber_holds Y hY (by omega)⟩
 
 /-- **cos² + sin² = 1** for every number. -/
-theorem cos_sq_add_sin_sq_of_number (X : Bracket) :
-    add (mul (cosOfNumber X) (cosOfNumber X)) (mul (sinOfNumber X) (sinOfNumber X)) ≈ ofRat 1 := by
+theorem cos_sq_add_sin_sq_of_number (X : Bracket Rat) :
+    add (mul (cosOfNumber X) (cosOfNumber X)) (mul (sinOfNumber X) (sinOfNumber X)) ≈ ofRat (1 : Rat) := by
   apply yield_equal_by_close_points_at_every_step
   intro n ε hε
   let s := X.lo n
@@ -286,7 +286,7 @@ theorem cos_sq_add_sin_sq_of_number (X : Bracket) :
   refine ⟨_, 1, add_holds (mul_holds hcos hcos) (mul_holds hsin hsin), ofRat_holds 1 n, ?_, ?_⟩ <;> grind
 
 /-- **cos (X + Y) = cos X · cos Y − sin X · sin Y** for numbers. -/
-theorem cosOfNumber_add_equal (X Y : Bracket) :
+theorem cosOfNumber_add_equal (X Y : Bracket Rat) :
     cosOfNumber (add X Y) ≈
       add (mul (cosOfNumber X) (cosOfNumber Y)) (neg (mul (sinOfNumber X) (sinOfNumber Y))) := by
   apply yield_equal_by_close_points_at_every_step
@@ -296,11 +296,11 @@ theorem cosOfNumber_add_equal (X Y : Bracket) :
   have hc : 0 ≤ size s + size t := Rat.add_nonneg (size_nonneg s) (size_nonneg t)
   obtain ⟨M, hM0, hMs, hMε⟩ := expTerm_eventually_le hc
     (n + expStart (cutBound (add X Y)) + expStart (cutBound X) + expStart (cutBound Y)) hε
-  have hst := cosOfNumber_holds (add X Y) (add_holds (holds_lo X n) (holds_lo Y n)) (N := M) (by omega)
-  have a := cosOfNumber_holds X (holds_lo X n) (N := M) (by omega)
-  have b := cosOfNumber_holds Y (holds_lo Y n) (N := M) (by omega)
-  have c := sinOfNumber_holds X (holds_lo X n) (N := M) (by omega)
-  have d := sinOfNumber_holds Y (holds_lo Y n) (N := M) (by omega)
+  have hst := cosOfNumber_holds (add X Y) (add_holds (holds_lo X n) (holds_lo Y n)) (N := M) (by constructive_linarith)
+  have a := cosOfNumber_holds X (holds_lo X n) (N := M) (by constructive_linarith)
+  have b := cosOfNumber_holds Y (holds_lo Y n) (N := M) (by constructive_linarith)
+  have c := sinOfNumber_holds X (holds_lo X n) (N := M) (by constructive_linarith)
+  have d := sinOfNumber_holds Y (holds_lo Y n) (N := M) (by constructive_linarith)
   have hpt : ∀ i j, cp s i * cp t j + (-1) * (sp s i * sp t j) = cw (i + j) * (expTerm s i * expTerm t j) := by
     intro i j; unfold cp sp; rw [(cw_sw_add i j).1]; grind
   have hg := combo_gap_le s t (-1) (cp s) (cp t) (sp s) (sp t) cw hpt cw_cases hMs
@@ -309,7 +309,7 @@ theorem cosOfNumber_add_equal (X Y : Bracket) :
   refine ⟨_, _, hst, add_holds (mul_holds a b) (neg_holds (mul_holds c d)), ?_, ?_⟩ <;> grind
 
 /-- **sin (X + Y) = sin X · cos Y + cos X · sin Y** for numbers. -/
-theorem sinOfNumber_add_equal (X Y : Bracket) :
+theorem sinOfNumber_add_equal (X Y : Bracket Rat) :
     sinOfNumber (add X Y) ≈
       add (mul (sinOfNumber X) (cosOfNumber Y)) (mul (cosOfNumber X) (sinOfNumber Y)) := by
   apply yield_equal_by_close_points_at_every_step
@@ -319,11 +319,11 @@ theorem sinOfNumber_add_equal (X Y : Bracket) :
   have hc : 0 ≤ size s + size t := Rat.add_nonneg (size_nonneg s) (size_nonneg t)
   obtain ⟨M, hM0, hMs, hMε⟩ := expTerm_eventually_le hc
     (n + expStart (cutBound (add X Y)) + expStart (cutBound X) + expStart (cutBound Y)) hε
-  have hst := sinOfNumber_holds (add X Y) (add_holds (holds_lo X n) (holds_lo Y n)) (N := M) (by omega)
-  have a := sinOfNumber_holds X (holds_lo X n) (N := M) (by omega)
-  have b := cosOfNumber_holds Y (holds_lo Y n) (N := M) (by omega)
-  have c := cosOfNumber_holds X (holds_lo X n) (N := M) (by omega)
-  have d := sinOfNumber_holds Y (holds_lo Y n) (N := M) (by omega)
+  have hst := sinOfNumber_holds (add X Y) (add_holds (holds_lo X n) (holds_lo Y n)) (N := M) (by constructive_linarith)
+  have a := sinOfNumber_holds X (holds_lo X n) (N := M) (by constructive_linarith)
+  have b := cosOfNumber_holds Y (holds_lo Y n) (N := M) (by constructive_linarith)
+  have c := cosOfNumber_holds X (holds_lo X n) (N := M) (by constructive_linarith)
+  have d := sinOfNumber_holds Y (holds_lo Y n) (N := M) (by constructive_linarith)
   have hpt : ∀ i j, sp s i * cp t j + 1 * (cp s i * sp t j) = sw (i + j) * (expTerm s i * expTerm t j) := by
     intro i j; unfold cp sp; rw [(cw_sw_add i j).2]; grind
   have hg := combo_gap_le s t 1 (sp s) (cp t) (cp s) (sp t) sw hpt sw_cases hMs

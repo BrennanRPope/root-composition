@@ -7,6 +7,11 @@
 > I think we can just keep working on it until we run into an answer."
 
 **Adopted (Dec 5, 03:06, Brennan: "Both"): axiom 6's tick part now rests on "a pull is a meeting with the neighbours".**
+**Narrowed (Dec 18, 2026, Brennan: "Narrow the flag"): the pull's straight-line part is proved (rounds 5 and 6); the
+three standard reading rules it used are derived in round 7 and came off the flag the same day (Brennan: "Take them
+off"); the flag stays only on building the pull from meetings, which round 8 derives from locality, own zero and no
+signalling on the pair (Dec 18, 2026); round 9 builds that last from a shared record (Dec 18, 2026); taking it off
+waits on his word.**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -196,6 +201,187 @@ and a record with more than one way to split, which complex values have (steps 1
 one steering pair on the product in Lean would make axiom 6's linearity a consequence of no signalling, and would let
 its flag be proposed for retirement, on Brennan's word.
 
+## Round 6: steering built on two cells (Dec 17, 2026)
+
+> Brennan, Dec 17, 2026, on a call, to "Should the proof that could clear axiom 6's flag get started?": "Yes."
+
+**Result. Round 5's one assumption is now built. One shared record of two cells, read far away in two frames, leaves
+this cell in two collections with the same mix, and the displacements they carry are {c, c} and {c + 1, c − 1}. A
+pull that can't signal through that one record is a straight line, exactly as round 5 found for every pair of
+collections at once. Core Lean, whole numbers.**
+
+![One shared record [[1, 0], [0, 1]]: read flat far away, this cell holds (1, 0) or (0, 1); read turned, it holds (1, 1)
+or (1, −1); both mixes are the same circle; the displacements are {1, 1} and {2, 0} at rest value 1](figures/steering_two_cells.png)
+
+23. **The shared record.** Two cells share a record Φ with a whole-number entry for each pair (near value, far value),
+    the product of two two-entry records (C120). Reading the far cell along a far vector u leaves this cell holding
+    Φ u ([`OwnZeroTick.JointRecord2.steer`](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean)).
+24. **Nothing here changes.** Whatever far frame is read (two orthogonal vectors of equal length c), this cell's mix is
+    c·ΦΦᵀ (`far_reading_keeps_mix`), for every record at once. That is the linear theory's own no-signalling.
+25. **Two collections, one mix.** On Φ = [[1, 0], [0, 1]] the flat frame leaves {(1, 0), (0, 1)} and the turned frame
+    leaves {(1, 1), (1, −1)}, the same mix per unit of length (`steer_two_frames`). Read the displacement as the
+    expected value of D = c·I + σₓ: the flat pair reads {c, c}, the turned pair {c + 1, c − 1} (`readings_flat`,
+    `readings_turned`). At c = 1 these are round 5's {1, 1} and {2, 0}.
+26. **That one record does round 5's whole job.** No signal through it means F(c + 1) + F(c − 1) = F(c) + F(c) at every
+    c, a vanishing second difference, and that already makes F a straight line (`secondDiff_line`), the same as
+    no signal for every pair of collections (`steeredNoSignal_iff_noSignal`). The cubic pull signals through it
+    (`cubic_steered_signals`).
+
+**Misses kept.** A tally, a record whose vectors have one nonzero entry, always reads its rest value
+(`tally_reads_flat`): steering needs the superposed vector (1, 1), so it lives in records with signed (or complex)
+amplitudes, not plain counts. And the first try at the general step, n collections of n values, would need an
+orthogonal whole-number frame containing (1, 1, …, 1) for every n, which needs roots of unity; the second difference
+at one shared pair made it unnecessary.
+
+**What it still rests on, and what it could become.** Three reading rules, each standard and each a candidate to
+derive: a far reading along u leaves Φ u (the update after a reading), the displacement is a linear reading of the
+cell's mix (an expected value), and each member of a collection is pulled by its own reading. With them, the straight-line
+part of axiom 6's "a pull is a meeting" follows from *nothing outruns the wall*. Axiom 6's flag was narrowed to
+what is still unproven on Dec 18, 2026 (Brennan: "Narrow the flag"): the straight-line pull is listed as proved, and
+the build of a pull from meetings with the neighbours stays flagged with these three reading rules
+([AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
+
+## Round 7: the three reading rules (Dec 18, 2026)
+
+> Brennan, Dec 18, 2026, to "Should I start deriving the three reading rules that axiom 6's proof still assumes?":
+> "Start it"
+
+**Result. All three reading rules now follow from plainer starting points, in core Lean with whole numbers and no
+appeal to choice. The update after a far reading comes from records adding up and a far reading touching only the far
+cell. "Each member is pulled by its own reading" comes from totals adding over side picks (axiom 1b). And "the
+displacement is an expected value" comes from no signalling itself: a reading that can't signal obeys the
+parallelogram law, so it is quadratic, which is what an expected value is.**
+
+![Left: the parallelogram law, which no signal forces on a reading. Middle: {(1, 1), (1, −1)} and {(1, 0), (1, 0),
+(0, 1), (0, 1)} have the same mix. Right: the expected value (x + y)² reads 4 on both; the quartic (x + y)⁴ reads 16
+against 4, so it would signal](figures/reading_rules.png)
+
+27. **Rule 3, member by member.** A total that adds over side picks (axiom 1b: T(l ++ l′) = T(l) + T(l′)) is the sum
+    of each member's own reading (`sidePicks_member_by_member`). Nothing else is needed.
+28. **Rule 1, the update.** Suppose a far reading adds over joint records (records of two cells add entry by entry)
+    and, on an unlinked record (the product of a near part a and a far part b), only scales a by a weight of b.
+    Then it sends every record Φ to Φ steered by (w(1, 0), w(0, 1)): the update Φu, a contraction of the far index
+    (`far_update_is_contraction`). Which far vectors can be read is pinned too: two far outcomes that keep every near
+    mix must form a frame, orthogonal with equal lengths (`keeps_mix_forces_frame`).
+29. **Rule 2, the expected value.** Call a reading of single states no-signalling when its total over a collection
+    depends only on the collection's mix, Σ v vᵀ. The collections {u + v, u − v} and {u, u, v, v} share a mix, so
+    G(u + v) + G(u − v) = 2 G(u) + 2 G(v) (`reading_parallelogram`). Along any line that is a constant second
+    difference, which makes G quadratic there (`secondDiff_quadratic`, `reading_on_line`); stitched across lines,
+    G(x, y) = x²·G(1, 0) + xy·(G(1, 1) − G(1, 0) − G(0, 1)) + y²·G(0, 1) (`reading_is_quadratic`). So a reading sends
+    no signal exactly when it is the expected value of a matrix (`readingNoSignal_iff_expectedValue`), and round
+    6's displacement c·I + σₓ is one (`displacement_weighted_noSignal`).
+
+**Refactor flagged.** Round 6's `secondDiff_line` was rebuilt on the new `secondDiff_quadratic`, with the same
+statement, and no longer reaches choice; it came off the choice to-do list.
+
+**Miss kept.** The quartic reading (x + y)⁴ reads 16 on {(1, 1), (1, −1)} and 4 on {(1, 0), (1, 0), (0, 1), (0, 1)},
+the same mix, so it signals (`quartic_reading_signals`). That is the reading-side twin of round 5's cubic pull: what
+no signalling rules out is everything but the quadratic.
+
+**What it still rests on, and what it could become.** The rules are now consequences, not assumptions, but each
+rests on a plainer one: that a cell's mix, Σ v vᵀ, is everything here that a reading can see; that a far reading
+touches only the far cell (locality on unlinked records); and no signalling as a principle (used directly, not through
+C98, which leans on axiom 6, so nothing goes round in a circle). Those are smaller and single-purpose. The first could
+become a derivation from axiom 2's own zero (the mix as what a frame keeps), the second is the shape of a meeting of
+two, and the third is *nothing outruns the wall*. The three rules came off axiom 6's flag on Dec 18, 2026 (Brennan:
+"Take them off"; [AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)),
+so the flag now covers only why a pull is built from meetings with the neighbours.
+
+## Round 8: why a pull is built from meetings with the neighbours (Dec 18, 2026)
+
+> Brennan, Dec 18, 2026, to "Should I start on why a pull is built from meetings, the last part of axiom 6's flag?":
+> "Start on it"
+
+**Result. The last flagged piece of axiom 6 follows from three principles that each do one job, in core Lean, whole
+numbers, free of choice. Locality says a cell's pull reads only itself and its two neighbours. Own zero (axiom 2) makes
+it read only the two differences. No signalling, now for the pair of differences, makes it a straight line in both at
+once. A straight line with whole-number slopes is a meeting of the differences, so the pull is the frame's rest plus a
+meeting with the neighbours, and favouring neither neighbour makes it n times their sum, round 2's built pull.**
+
+![Left: cells at l, x, r and the same three moved; an on-site spring pulls −2 then −5, the meeting pulls 1 both times.
+Middle: the collections {(1, 1), (0, 0)} and {(1, 0), (0, 1)} share a count and sums; the cross term totals 1 against
+0, the meeting 2 against 2. Right: what is left, pull = rest + a·(l − x) + b·(r − x) with whole a and b](figures/pull_from_meetings.png)
+
+30. **Own zero picks the differences.** A pull P(x, l, r) that doesn't change when the frame's zero moves all three
+    alike reads only l − x and r − x (`ownZero_reads_differences`; put c = −x). An on-site spring −w·x is a straight
+    line, so no signalling can't rule it out (`onSite_spring_noSignal`), but it breaks the own zero
+    (`onSite_spring_breaks_ownZero`). Round 1 found this already (item 5); here it is the one job own zero does.
+31. **No signal on the pair picks a straight line.** Read on the pair of differences, two collections with the same
+    count and the same sums, each coordinate apart, have the same mix. Along each axis {c + 1, c − 1} beside {c, c}
+    makes the second difference vanish (`secondDiff_line`), and {(d₁, d₂), (0, 0)} beside {(d₁, 0), (0, d₂)} joins the
+    two lines with nothing between them, so the pull is a straight line in both differences at once
+    (`pairNoSignal_affine`).
+32. **A whole-number mix is a meeting.** Round 2 showed every meeting of the differences is a whole-number mix
+    (`built_linear`). The converse is new here: a copies of the left difference met with b copies of the right, undone
+    for a negative count, read as a·d₁ + b·d₂ (`Built.mix_eval`). So the pull is the frame's rest, round 1's w, plus a
+    meeting with the neighbours (`pull_is_meeting`), and with the mirror, n times the sum (`mirror_equal_strength`).
+
+**Miss kept.** The cross term (l − x)(r − x) keeps the own zero (`crossPull_keepsOwnZero`), favours neither neighbour
+(`crossPull_mirror`), stays inside the wall, and is a straight line in each difference on its own
+(`crossPull_line_in_each`), so round 5's no signal, one displacement at a time, passes it. Only no signal on the pair
+catches it: {(1, 1), (0, 0)} and {(1, 0), (0, 1)} read 1 against 0 (`crossPull_signals`). Round 3 tried every rule one
+at a time and found none that forced a meeting; the pair is what was missing.
+
+**Refactor flagged.** Round 5's `noSignal_iff` now rests on `secondDiff_line` (one comparison at every c), which moved
+up beside it, and `noSignal_nat` is gone (one proof per fact). With `grind` and `omega` swapped for the choice-free
+provers, 20 older proofs on this page came off the choice to-do list; five that lean on division or a case split stay.
+
+**What it still rests on, and what it could become.** Locality (a pull reads only the cell and its two neighbours, the
+wall), axiom 2's own zero, and no signalling read on the pair a cell sees. Round 9 builds the last from a shared
+record. On dial k the same argument would run on the lift, where a meeting is a product of whole powers; that is
+untested here.
+
+## Round 9: no signal on the pair, built from a shared record (Dec 18, 2026)
+
+> Brennan, Dec 18, 2026, to "Should I build no signal on the pair first, or ask about axiom 6's flag now?": "Build
+> that step first"
+
+**Result. Round 8's one assumed principle is now built, the way round 6 built the single displacement. One shared
+record of the two neighbours and a far cell, with two far frames, gives a midpoint at every rest and in every
+whole-number direction, and that is a straight line in both differences: all of round 8's assumption, in core Lean,
+whole numbers, free of choice.**
+
+![Left: the two displacements (d₁, d₂) at rest 0 with unit steps; the flat far frame leaves the four corners, the
+joined frame the rest twice and the two cross corners, same count and sums. Middle: the cross term totals 0 over the
+flat frame and over frames that steer one neighbour alone, and −2 over the joined frame; the meeting totals 0 every
+time. Right: every midpoint, so a straight line in both differences, so a meeting](figures/pair_steering.png)
+
+33. **The record.** The near pair is the two neighbours, each read one step up or down, so it has four joint values
+    ++, +−, −+, −−; the far cell has four values, on the plain shared record, so a far reading along u leaves the near
+    pair holding u (round 6, read on four values). The left neighbour's displacement reads c₁ ± a, the right's
+    c₂ ± b, each the expected value of a whole-number weight (`pairReading`; round 7's rule 2).
+34. **Two far frames, one mix.** The flat far frame leaves the four corners (c₁ ± a, c₂ ± b)
+    (`pairReadings_flat`). A far frame that joins ++ with −− leaves the rest (c₁, c₂) twice and the two cross corners
+    (`pairReadings_joined`). Both frames are orthogonal (`pairFrames_orthogonal`), so the near mix is the same and the
+    far choice changes nothing here.
+35. **The comparison is a midpoint.** A pull that sends no signal through the record has the same total over both.
+    The two cross corners cancel, leaving Q(c + v) + Q(c − v) = 2Q(c) with v = (a, b) (`steeredPair_midpoint`).
+    Along each axis that is a vanishing second difference, and the one diagonal at the origin removes the cross term
+    (`midpoint_affine`). So no signal through this one record is exactly round 8's no signal on the pair
+    (`steeredPairNoSignal_iff_pairNoSignal`), and the pull is the rest plus a meeting
+    (`pull_is_meeting_steered`).
+
+**Miss kept.** The first try steered one neighbour at a time, as round 6 did for one: a far frame that joins ++ with
++− steers the right neighbour alone, and one that joins ++ with −+ steers the left. Against the flat frame both give
+the cross term (l − x)(r − x) the same total (`crossPull_passes_separate_steering`), so steering each neighbour on its
+own only gives a straight line in each difference, which the cross term is. It takes a far reading that ties the two
+neighbours together to catch it: at rest 0 with unit steps the joined frame reads −2 against 0
+(`crossPull_steered_signals`). A brute-force search for such a frame first came up empty because it only tried frames
+that join everything evenly (Bell and Hadamard frames), and those leave every local reading at its average, so their
+totals match the flat frame's for any pull that is a straight line in each difference; the joined frame mixes only
+two of the four joint values.
+
+**Refactor flagged.** Round 8's `pairNoSignal_affine` and round 9's `steeredPair_affine` now share one proof,
+`midpoint_affine`: round 8 gets its midpoints from the comparison {c + v, c − v} beside {c, c}, round 9 from the
+record. Round 8's three separate comparisons are gone (one proof per fact).
+
+**What it still rests on, and what it could become.** Locality (the wall), axiom 2's own zero, and no signalling
+through one shared record: the same principle rounds 5 to 7 already rest on, now with no special version for the pair.
+The record's four joint values are two neighbours each one step up or down; larger steps are the whole-number a and b.
+On dial k the argument is untested. Whether axiom 6's flag can come off on this is an axiom-page change, so it waits
+for Brennan's word; C121's row ("the meeting reading doesn't follow from the other axioms") would need rewording with
+it, which also waits for him.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -206,7 +392,8 @@ planes come from. This also answers the Reality Check lead that the axioms don't
 own zero builds the displacement as the one thing a tick may read, and meetings build the pull from displacements.
 
 The one new reading is that **a pull is a meeting of a cell with its neighbours**. Nothing forces that: a cubic pull
-and sine sync keep every rule tried here except it (round 3). It is the natural reading once axiom 7 says cells combine only by meeting, so
+and sine sync keep every rule tried here except it (round 3). Round 8 (Dec 18, 2026) found what does force it: own zero together with no signalling on the pair of differences a
+cell reads, which rules out the cross term that slips past every rule taken one at a time; round 9 builds that no signalling from one shared record of the two neighbours and a far cell. It is the natural reading once axiom 7 says cells combine only by meeting, so
 Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
 ## Assumptions
@@ -223,6 +410,19 @@ Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS
   numerically only, and slow clocks near a mass are 4.4.29.18's numerical result.
 - Section H: integers, with whole-number weights (a collection repeats values); steering, a far reading leaving
   this cell in either of two collections with the same mix, is assumed (Hughston, Jozsa and Wootters 1993).
+- Section I: whole-number amplitudes; a far reading along u leaves Φ u, the displacement is the expected value of
+  D = c·I + σₓ, and each member of a collection is pulled by its own reading (standard reading rules, assumed in
+  round 6 and derived in section J).
+- Section J: whole numbers. Rule 3 assumes totals add over side picks (axiom 1b). Rule 1 assumes a far reading adds
+  over joint records and, on unlinked records, scales the near part by a weight of the far part. Rule 2 assumes a
+  reading sends no signal: its total over a collection depends only on the mix Σ v vᵀ.
+- Section K: whole numbers. A pull reads only the cell and its two neighbours (locality, the wall); it keeps the
+  frame's own zero (axiom 2); it sends no signal on the pair of differences (equal count and equal sums, each
+  coordinate apart, give equal totals), built in section L. Dial k is untested.
+- Section L: whole numbers. The near pair is two neighbours, each one step up or down (four joint values), with a far
+  cell on the plain shared record; a far reading along u leaves u here; each displacement is the expected value of a
+  whole-number weight (round 7's rule 2); a pull sends no signal through this record (two far frames, same total).
+  Dial k is untested.
 - Modelling readings: a pull on a cell is its meeting with its neighbours' displacements, built by the operation
   (round 2); a frame's history entries share the frame's zero (axiom 2 on a record, as in C120); the frame's
   zero of rate is its own too (axiom 2 on the step); a tick reads only the last two entries (C113).
@@ -242,16 +442,32 @@ Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS
 - Known (round 5): a nonlinear update would let entangled cells signal (Gisin 1990; Polchinski 1991); every
   decomposition of a mixed state can be steered (Schrödinger 1935; Hughston, Jozsa and Wootters 1993); functions that
   respect averages are affine (elementary). Ours: the core-Lean whole-number proof, with one comparison for every n and
-  its mirror, and the reading that it does axiom 6's linearity job.
+  its mirror, and the reading that it does axiom 6's linearity job. Known (round 6): steering and the
+  basis-independence of the far reading (Schrödinger 1935; Hughston, Jozsa and Wootters 1993; the maximally entangled
+  pair). Ours: the core-Lean whole-number version, and that one shared pair's second difference already gives the
+  whole of round 5. Known (round 7): a parallelogram-law form is quadratic (Jordan and von Neumann 1935); probability
+  readings on mixes are expected values (Gleason 1957; Busch 2003 for readings on collections); the update as a
+  contraction or partial trace (standard). Ours: the core-Lean, whole-number, choice-free versions, and that the three
+  reading rules axiom 6's proof used follow from additivity, locality and no signalling. Known (round 8): a function
+  on the integer lattice that respects sums is affine (Cauchy's equation on ℤ², elementary); translation invariance
+  forcing differences (standard). Ours: the core-Lean, choice-free proof that own zero plus no signal on the pair makes
+  a pull a meeting with the neighbours, with the cross term as the rival only the pair rules out. Known (round 9):
+  steering a correlated pair, Jensen's equation (midpoints) on ℤ² forcing an affine map (elementary). Ours: the
+  core-Lean, choice-free proof that one shared record of two neighbours and a far cell gives all of no signal on the
+  pair, and the miss that steering each neighbour alone lets the cross term through.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py). Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py). Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
 
 - L. Verlet, "Computer experiments on classical fluids", Phys. Rev. 159 (1967) 98.
 - Y. Kuramoto, "Self-entrainment of a population of coupled non-linear oscillators", Lecture Notes in Physics 39 (1975) 420.
+- P. Jordan and J. von Neumann, "On inner products in linear, metric spaces", Ann. of Math. 36 (1935) 719.
+- A. M. Gleason, "Measures on the closed subspaces of a Hilbert space", J. Math. Mech. 6 (1957) 885.
+- P. Busch, "Quantum states and generalized observables: a simple proof of Gleason's theorem", Phys. Rev. Lett. 91
+  (2003) 120403.
 - 4.4.29.18 (clock sync: only rate sync slows clocks), 4.4.29.32.1.2 (C119), 4.4.29.32.1.3 (C120), 6.2.9.3.1.1 (C113) and 0.4.4.1 (C115) in this repo.

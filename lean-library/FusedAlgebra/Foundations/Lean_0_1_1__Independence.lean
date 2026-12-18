@@ -16,6 +16,7 @@
 
   LIBRARY NOTE: copied from axioms/lean/Axioms/Independence.lean (Nov 25) as Foundations/Lean_0_1_1__Independence.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircFound.Independence
 
@@ -42,7 +43,7 @@ def M4 (o : Ops R) : Prop :=
 def intOps (m : Int → Int → Int) (w : Int) : Ops Int := ⟨0, (· + ·), (- ·), m, w⟩
 theorem int_group (m : Int → Int → Int) (w : Int) :
     A1 (intOps m w) ∧ A2 (intOps m w) ∧ A3 (intOps m w) ∧ A4 (intOps m w) := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [A1, A2, A3, A4, intOps] <;> intros <;> omega
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [A1, A2, A3, A4, intOps] <;> intros <;> constructive_ring
 
 /-! ## No M4: a ◯ b = a·b -/
 
@@ -54,7 +55,7 @@ theorem no_M4 :
   · intro a b; simp only [intOps]; exact Int.mul_comm a b
   · intro a b c; simp only [intOps]; exact Int.mul_assoc a b c
   · intro a; simp only [intOps]; exact Int.mul_zero a
-  · intro h; have := h 1 0 0; simp only [intOps] at this; omega
+  · intro h; have := h 1 0 0; simp only [intOps] at this; exact absurd this (by decide)
 
 /-! ## No M3: the weighted family at k = 2 -/
 
@@ -64,10 +65,14 @@ theorem no_M3 : ∀ w : Int,
   intro w
   refine ⟨(int_group _ _).1, (int_group _ _).2.1, (int_group _ _).2.2.1,
     (int_group _ _).2.2.2, ?_, ?_, ?_, ?_⟩
-  · intro a b; simp only [intOps]; grind
-  · intro a b c; simp only [intOps]; grind
-  · intro h; have := h 1; simp only [intOps] at this; omega
-  · intro a b c; simp only [intOps]; grind
+  · intro a b; simp only [intOps]; constructive_ring
+  · intro a b c; simp only [intOps]; constructive_ring
+  · intro h; have := h 1; simp only [intOps] at this
+    have h2 : 1 + 2 * w = 0 := Moves.ConstructiveRing.eq_of_sub_eq_mul_sub 1 this (by constructive_ring)
+    have h3 := congrArg (· % 2) h2
+    simp only [Int.add_mul_emod_self_left] at h3
+    exact absurd h3 (by decide)
+  · intro a b c; simp only [intOps]; constructive_ring
 
 /-! ## No M1: 2×2 integer matrices -/
 
@@ -92,16 +97,16 @@ theorem Mat.ext' {x y : Mat} (h1 : x.a = y.a) (h2 : x.b = y.b) (h3 : x.c = y.c) 
 theorem no_M1 :
     A1 matOps ∧ A2 matOps ∧ A3 matOps ∧ A4 matOps ∧ ¬ M1 matOps ∧ M2 matOps ∧ M3 matOps ∧ M4 matOps := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro x y z; apply Mat.ext' <;> simp only [matOps, Mat.add] <;> omega
-  · intro x y; apply Mat.ext' <;> simp only [matOps, Mat.add] <;> omega
-  · intro x; apply Mat.ext' <;> simp only [matOps, Mat.add] <;> omega
-  · intro x; apply Mat.ext' <;> simp only [matOps, Mat.add, Mat.neg] <;> omega
+  · intro x y z; apply Mat.ext' <;> simp only [matOps, Mat.add] <;> constructive_ring
+  · intro x y; apply Mat.ext' <;> simp only [matOps, Mat.add] <;> constructive_ring
+  · intro x; apply Mat.ext' <;> simp only [matOps, Mat.add] <;> constructive_ring
+  · intro x; apply Mat.ext' <;> simp only [matOps, Mat.add, Mat.neg] <;> constructive_ring
   · intro h
     have := h ⟨0, 1, 0, 0⟩ ⟨0, 0, 1, 0⟩
     revert this; decide
-  · intro x y z; apply Mat.ext' <;> simp only [matOps, Mat.add, Mat.mul] <;> grind
-  · intro x; apply Mat.ext' <;> simp only [matOps, Mat.add, Mat.mul] <;> grind
-  · intro x y z; apply Mat.ext' <;> simp only [matOps, Mat.add, Mat.mul, Mat.neg] <;> grind
+  · intro x y z; apply Mat.ext' <;> simp only [matOps, Mat.add, Mat.mul] <;> constructive_ring
+  · intro x; apply Mat.ext' <;> simp only [matOps, Mat.add, Mat.mul] <;> constructive_ring
+  · intro x y z; apply Mat.ext' <;> simp only [matOps, Mat.add, Mat.mul, Mat.neg] <;> constructive_ring
 
 /-! ## No M2: a commutative product that is not associative -/
 
@@ -125,15 +130,15 @@ theorem Tri.ext' {u v : Tri} (h1 : u.p = v.p) (h2 : u.q = v.q) (h3 : u.r = v.r) 
 theorem no_M2 :
     A1 triOps ∧ A2 triOps ∧ A3 triOps ∧ A4 triOps ∧ M1 triOps ∧ ¬ M2 triOps ∧ M3 triOps ∧ M4 triOps := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro x y z; apply Tri.ext' <;> simp only [triOps, Tri.add] <;> omega
-  · intro x y; apply Tri.ext' <;> simp only [triOps, Tri.add] <;> omega
-  · intro x; apply Tri.ext' <;> simp only [triOps, Tri.add] <;> omega
-  · intro x; apply Tri.ext' <;> simp only [triOps, Tri.add, Tri.neg] <;> omega
-  · intro x y; apply Tri.ext' <;> simp only [triOps, Tri.add, Tri.mul] <;> grind
+  · intro x y z; apply Tri.ext' <;> simp only [triOps, Tri.add] <;> constructive_ring
+  · intro x y; apply Tri.ext' <;> simp only [triOps, Tri.add] <;> constructive_ring
+  · intro x; apply Tri.ext' <;> simp only [triOps, Tri.add] <;> constructive_ring
+  · intro x; apply Tri.ext' <;> simp only [triOps, Tri.add, Tri.neg] <;> constructive_ring
+  · intro x y; apply Tri.ext' <;> simp only [triOps, Tri.add, Tri.mul] <;> constructive_ring
   · intro h
     have := h ⟨0, 1, 0⟩ ⟨0, 1, 0⟩ ⟨0, 0, 1⟩
     revert this; decide
-  · intro x; apply Tri.ext' <;> simp only [triOps, Tri.add, Tri.mul] <;> grind
-  · intro x y z; apply Tri.ext' <;> simp only [triOps, Tri.add, Tri.mul, Tri.neg] <;> grind
+  · intro x; apply Tri.ext' <;> simp only [triOps, Tri.add, Tri.mul] <;> constructive_ring
+  · intro x y z; apply Tri.ext' <;> simp only [triOps, Tri.add, Tri.mul, Tri.neg] <;> constructive_ring
 
 end CircFound.Independence

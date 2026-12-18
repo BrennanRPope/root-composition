@@ -3,8 +3,7 @@
   =============================================================================
   Core Lean 4 only (no mathlib), no `sorry`. NOT YET COMPILED: Lean is not installed in the
   workspace where this was written. Finite lists were checked by ../qcounting_mirror.py.
-  To compile: copy to lean-library/FusedAlgebra/Topics/QAcross/, add it to build.sh and
-  FusedAlgebra.lean, run ./build.sh.
+  To compile: copy to lean-library/FusedAlgebra/Topics/QAcross/, add it to FusedAlgebra.lean's imports, run bash build.sh.
 
   1. Gaussian binomials [n, k]_q (standard): q-Pascal, and the GENERAL theorem that at q = 1
      they are the layers of the circle-operation cube (called mult-add cube before 1.0) (gauss_at_one, every n and k). At q = 2 they count

@@ -70,14 +70,14 @@ theorem odd_part_cross_le {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) (N : Nat) :
   grind
 
 /-- **sinh z** as a bracket of fractions: half of exp z minus exp (−z). -/
-def sinh (z : Rat) : Bracket := scale (1 / 2) (sub (exp z) (exp (-z)))
+def sinh (z : Rat) : Bracket Rat := scale (1 / 2) (sub (exp z) (exp (-z)))
 
 /-- At every step, sinh z has a point (1/2)(partial odd sum) for any cut far enough along. -/
 theorem sinh_holds (z : Rat) (n : Nat) : ∃ N0, ∀ N, N0 ≤ N →
     (sinh z).Holds n ((1 / 2) * (expSum z (N + 1) - expSum (-z) (N + 1))) := by
   obtain ⟨A, hA⟩ := expSum_holds_in_exp z n
   obtain ⟨B, hB⟩ := expSum_holds_in_exp (-z) n
-  exact ⟨A + B, fun N hN => scale_holds _ (sub_holds (hA _ (by omega)) (hB _ (by omega)))⟩
+  exact ⟨A + B, fun N hN => scale_holds _ (sub_holds (hA _ (by constructive_linarith)) (hB _ (by constructive_linarith)))⟩
 
 /-- **sinh(z)/z rises, division-free**: for 0 ≤ x ≤ y, y · sinh x ≤ x · sinh y. -/
 theorem sinh_cross_le {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) : scale y (sinh x) ≤ scale x (sinh y) := by
@@ -85,7 +85,7 @@ theorem sinh_cross_le {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) : scale y (sinh
   intro n
   obtain ⟨A, hA⟩ := sinh_holds x n
   obtain ⟨B, hB⟩ := sinh_holds y n
-  refine ⟨_, _, scale_holds y (hA (A + B) (by omega)), scale_holds x (hB (A + B) (by omega)), ?_⟩
+  refine ⟨_, _, scale_holds y (hA (A + B) (by constructive_linarith)), scale_holds x (hB (A + B) (by constructive_linarith)), ?_⟩
   have := odd_part_cross_le hx hxy (A + B)
   generalize expSum x (A + B + 1) - expSum (-x) (A + B + 1) = P at this ⊢
   generalize expSum y (A + B + 1) - expSum (-y) (A + B + 1) = Q at this ⊢
@@ -98,7 +98,7 @@ theorem sinh_over_argument_monotone {x y : Rat} (hx : 0 < x) (hxy : x ≤ y) :
   intro n
   obtain ⟨A, hA⟩ := sinh_holds x n
   obtain ⟨B, hB⟩ := sinh_holds y n
-  refine ⟨_, _, scale_holds x⁻¹ (hA (A + B) (by omega)), scale_holds y⁻¹ (hB (A + B) (by omega)), ?_⟩
+  refine ⟨_, _, scale_holds x⁻¹ (hA (A + B) (by constructive_linarith)), scale_holds y⁻¹ (hB (A + B) (by constructive_linarith)), ?_⟩
   have hc := odd_part_cross_le (Rat.le_of_lt hx) hxy (A + B)
   generalize expSum x (A + B + 1) - expSum (-x) (A + B + 1) = P at hc ⊢
   generalize expSum y (A + B + 1) - expSum (-y) (A + B + 1) = Q at hc ⊢

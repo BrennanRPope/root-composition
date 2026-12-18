@@ -2,8 +2,7 @@
   Fused Hyperoperation Algebra: solitons on the rungs, and the gluing number q.
   Core Lean 4 only (no mathlib), no `sorry`. Style follows the shared library (core `Int`, `grind`).
   NOT YET COMPILED: Lean is not installed in the workspace where this was written.
-  To compile: copy to lean-library/FusedAlgebra/Topics/Lean_5_4_1__SolitonsRungs.lean, add it to build.sh and
-  FusedAlgebra.lean, run ./build.sh. Every identity here was also checked numerically or with sympy
+  To compile: copy to lean-library/FusedAlgebra/Topics/Lean_5_4_1__SolitonsRungs.lean, add it to FusedAlgebra.lean's imports, run bash build.sh. Every identity here was also checked numerically or with sympy
   (../checks.py, 25 of 25 checks pass).
 
   Conventions. KdV soliton tau functions (Hirota 1971) as polynomials in the exponentials

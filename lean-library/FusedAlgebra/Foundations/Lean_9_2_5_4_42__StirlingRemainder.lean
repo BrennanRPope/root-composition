@@ -27,26 +27,13 @@ theorem cast_succ' (k : Nat) : ((k + 1 : Nat) : Rat) = (k : Rat) + 1 := by push_
 
 /-! ## Bracket helpers -/
 
-/-- Walk a number's build, scalings included, down to points at step n. -/
-macro "holds_chain_scaled" : tactic => `(tactic| repeat (first
-  | with_reducible apply sub_holds | with_reducible apply add_holds | with_reducible apply mul_holds
-  | with_reducible apply neg_holds | with_reducible apply scale_holds | with_reducible apply ofRat_holds
-  | apply holds_lo))
-
-/-- An identity of numbers, scalings included, that is an identity of fractions at every step. -/
-macro "bracket_ring_scaled" : tactic =>
-  `(tactic| (apply equal_of_points; intro n; apply Exists.intro; apply Exists.intro; refine ⟨?ha, ?hb, ?hc⟩; (case ha => holds_chain_scaled); (case hb => holds_chain_scaled); (case hc => grind)))
-
-theorem sub_congr {x x' y y' : Bracket} (hx : x ≈ x') (hy : y ≈ y') : sub x y ≈ sub x' y' :=
-  add_congr hx (neg_congr hy)
-
 theorem log_congr {y y' : Rat} {hy : 0 < y} {hy' : 0 < y'} (e : y = y') : log y hy = log y' hy' := by
   subst e; rfl
 
 /-! ## The telescoping move -/
 
 /-- `side.boundsStep X Y q`: with `.above`, X is at most Y + q; with `.below`, Y + q is at most X. -/
-def _root_.Moves.LineSide.boundsStep : LineSide → Bracket → Bracket → Rat → Prop
+def _root_.Moves.LineSide.boundsStep : LineSide → Bracket Rat → Bracket Rat → Rat → Prop
   | .above, X, Y, q => X ≤ add Y (ofRat q)
   | .below, X, Y, q => add Y (ofRat q) ≤ X
 
@@ -62,7 +49,7 @@ def _root_.Moves.LineSide.boundsStep : LineSide → Bracket → Bracket → Rat 
 
     Standard terms: telescoping sum (a sum of differences collapses to its ends); Mathlib `Finset.sum_range_sub`
     with `Finset.sum_le_sum`; in computer science, a difference of prefix sums. -/
-theorem yield_bound_across_many_steps_by_telescoping_step_bounds (side : LineSide) (D : Nat → Bracket)
+theorem yield_bound_across_many_steps_by_telescoping_step_bounds (side : LineSide) (D : Nat → Bracket Rat)
     (u : Nat → Rat) (h : ∀ j, side.boundsStep (D j) (D (j + 1)) (u j - u (j + 1))) :
     ∀ j m, side.boundsStep (D j) (D (j + m)) (u j - u (j + m)) := by
   intro j m
@@ -88,7 +75,7 @@ theorem yield_bound_across_many_steps_by_telescoping_step_bounds (side : LineSid
 /-! ## The gap and its fall -/
 
 /-- The gap at a fraction N > 0 with factorial value F > 0: log F − (N + ½)·log N + N. -/
-def gapAt (N F : Rat) (hN : 0 < N) (hF : 0 < F) : Bracket :=
+def gapAt (N F : Rat) (hN : 0 < N) (hF : 0 < F) : Bracket Rat :=
   add (sub (log F hF) (scale (N + 1 / 2) (log N hN))) (ofRat N)
 
 theorem gapAt_congr {N N' F F' : Rat} {hN : 0 < N} {hF : 0 < F} {hN' : 0 < N'} {hF' : 0 < F'}
@@ -99,7 +86,7 @@ theorem gapAt_congr {N N' F F' : Rat} {hN : 0 < N} {hF : 0 < F} {hN' : 0 < N'} {
     gap(N) = gap(N + 1) + ((N + ½)·log((N + 1)/N) − 1), for every N > 0 and F > 0. -/
 theorem gapAt_fall (N F : Rat) (hN : 0 < N) (hF : 0 < F) (hL : 0 < (N + 1) * N⁻¹) :
     gapAt N F hN hF ≈ add (gapAt (N + 1) (F * (N + 1)) (by grind) (Rat.mul_pos hF (by grind)))
-      (sub (scale (N + 1 / 2) (log ((N + 1) * N⁻¹) hL)) (ofRat 1)) := by
+      (sub (scale (N + 1 / 2) (log ((N + 1) * N⁻¹) hL)) (ofRat (1 : Rat))) := by
   have hN1 : (0 : Rat) < N + 1 := by grind
   have e1 := yield_log_of_product_equal_sum_of_logs hF hN1
   have e2 : log (N + 1) hN1 ≈ add (log N hN) (log ((N + 1) * N⁻¹) hL) := by
@@ -117,26 +104,26 @@ theorem gapAt_fall (N F : Rat) (hN : 0 < N) (hF : 0 < F) (hL : 0 < (N + 1) * N�
       (scale_congr_of_nonneg c0 e2)) (equal_refl _)
   refine equal_trans ?_ (add_congr (equal_symm r) (equal_refl _))
   unfold gapAt
-  bracket_ring_scaled
+  bracket_ring
 
 /-! ## Gaps at whole numbers -/
 
 theorem nat_pos (j : Nat) : (0 : Rat) < ((j + 1 : Nat) : Rat) := Rat.natCast_pos.mpr (Nat.succ_pos j)
 
 /-- **The Stirling gap** d(n) = log n! − (n + ½)·log n + n at n = j + 1. -/
-def gap (j : Nat) : Bracket :=
-  gapAt ((j + 1 : Nat) : Rat) (fact (j + 1) : Rat) (nat_pos j) (fact_cast_pos _)
+def gap (j : Nat) : Bracket Rat :=
+  gapAt ((j + 1 : Nat) : Rat) (fact (j + 1) : Rat) (nat_pos j) (fact_cast_pos (α := Rat) _)
 
 /-- Robbins' fall of the gap at n = j + 1: (n + ½)·log(1 + 1/n) − 1. -/
-def fall (j : Nat) : Bracket :=
+def fall (j : Nat) : Bracket Rat :=
   sub (scale (((j + 1 : Nat) : Rat) + 1 / 2)
-    (log ((((j + 1 : Nat) : Rat) + 1) * ((j + 1 : Nat) : Rat)⁻¹) (step_pos (j + 1) (by omega)))) (ofRat 1)
+    (log ((((j + 1 : Nat) : Rat) + 1) * ((j + 1 : Nat) : Rat)⁻¹) (step_pos (j + 1) (by constructive_linarith)))) (ofRat (1 : Rat))
 
 theorem gap_fall (j : Nat) : gap j ≈ add (gap (j + 1)) (fall j) := by
-  have e := gapAt_fall ((j + 1 : Nat) : Rat) (fact (j + 1) : Rat) (nat_pos j) (fact_cast_pos _)
-    (step_pos (j + 1) (by omega))
+  have e := gapAt_fall ((j + 1 : Nat) : Rat) (fact (j + 1) : Rat) (nat_pos j) (fact_cast_pos (α := Rat) _)
+    (step_pos (j + 1) (by constructive_linarith))
   have g : gapAt (((j + 1 : Nat) : Rat) + 1) ((fact (j + 1) : Rat) * (((j + 1 : Nat) : Rat) + 1)) (by grind)
-      (Rat.mul_pos (fact_cast_pos _) (by grind)) = gap (j + 1) := by
+      (Rat.mul_pos (fact_cast_pos (α := Rat) _) (by grind)) = gap (j + 1) := by
     unfold gap
     apply gapAt_congr
     · rw [cast_succ' (j + 1)]
@@ -156,7 +143,7 @@ theorem floorStair_nonneg (j : Nat) : 0 ≤ floorStair j :=
   Rat.le_of_lt (yield_inverse_keeps_sign_above_zero .strict (by have := nat_pos j; grind))
 
 theorem cast_succ_le (j m : Nat) : ((j + 1 : Nat) : Rat) ≤ ((j + m + 1 : Nat) : Rat) := by
-  exact_mod_cast (by omega : j + 1 ≤ j + m + 1)
+  exact_mod_cast (by constructive_linarith : j + 1 ≤ j + m + 1)
 
 theorem ceilStair_anti (j m : Nat) : ceilStair (j + m) ≤ ceilStair j :=
   inv_le_inv_of_le (by have := nat_pos j; grind) (by have := cast_succ_le j m; grind)
@@ -171,7 +158,7 @@ theorem floor_drop_le (j : Nat) :
   unfold floorStair
   rw [cast_succ' (j + 1)]
   generalize hx : ((j + 1 : Nat) : Rat) = x
-  have hx1 : (1 : Rat) ≤ x := by rw [← hx]; exact_mod_cast (by omega : 1 ≤ j + 1)
+  have hx1 : (1 : Rat) ≤ x := by rw [← hx]; exact_mod_cast (by constructive_linarith : 1 ≤ j + 1)
   have ha : 0 < 12 * x + 1 := by grind
   have hb : 0 < 12 * (x + 1) + 1 := by grind
   have hs : 0 < 2 * x + 1 := by grind
@@ -195,7 +182,7 @@ theorem floor_drop_le (j : Nat) :
 /-- The fall pinned between the two staircases' drops. -/
 theorem fall_between (j : Nat) :
     ofRat (floorStair j - floorStair (j + 1)) ≤ fall j ∧ fall j ≤ ofRat (ceilStair j - ceilStair (j + 1)) := by
-  obtain ⟨B1, B2⟩ := stirling_step (j + 1) (by omega)
+  obtain ⟨B1, B2⟩ := stirling_step (j + 1) (by constructive_linarith)
   have hc : (0 : Rat) ≤ ((j + 1 : Nat) : Rat) + 1 / 2 := by have := nat_pos j; grind
   have hs : (2 * ((j + 1 : Nat) : Rat) + 1) * (2 * ((j + 1 : Nat) : Rat) + 1)⁻¹ = 1 :=
     Rat.mul_inv_cancel _ (by have := nat_pos j; grind)
@@ -246,11 +233,11 @@ theorem gap_run_below (j m : Nat) : add (gap (j + m)) (ofRat (floorStair j - flo
 /-! ## The number the gaps settle on -/
 
 theorem ceilStair_small (ε : Rat) (hε : 0 < ε) : ∃ j, ceilStair j ≤ ε := by
-  obtain ⟨k, hk⟩ := exists_nat_ge ε⁻¹
+  obtain ⟨k, hk⟩ := OrderedFieldFacts.Archimedean.exists_nat_ge ε⁻¹
   refine ⟨k, ?_⟩
   have hi : 0 < ε⁻¹ := Rat.inv_pos.mpr hε
   have hle : ε⁻¹ ≤ 12 * ((k + 1 : Nat) : Rat) := by
-    have : (k : Rat) ≤ ((k + 1 : Nat) : Rat) := by exact_mod_cast (by omega : k ≤ k + 1)
+    have : (k : Rat) ≤ ((k + 1 : Nat) : Rat) := by exact_mod_cast (by constructive_linarith : k ≤ k + 1)
     have := nat_pos k
     grind
   have := inv_le_inv_of_le hi hle
@@ -276,7 +263,7 @@ def gaps : OutwardAreas where
       intro n; have b := c n; simp only [add, ofRat] at b ⊢; grind
 
 /-- **Stirling's constant** C, the number log n! − (n + ½)·log n + n settles on. -/
-def stirlingConstant : Bracket := gaps.toInfinity
+def stirlingConstant : Bracket Rat := gaps.toInfinity
 
 /-- **Stirling's formula with Robbins' remainder**: for every whole number n ≥ 1 (n = j + 1),
     C + 1/(12n + 1) ≤ log n! − (n + ½)·log n + n ≤ C + 1/(12n).

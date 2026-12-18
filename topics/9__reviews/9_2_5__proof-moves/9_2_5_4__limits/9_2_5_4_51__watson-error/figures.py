@@ -8,21 +8,16 @@ Right: for x from 1 to 40 and N = 1, 2, 3, the gap |∫₀^∞ e^(−xt) h(t) dt
 the theorem's bound Γ(λ+N)·x^(−(λ+N)); every gap sits under its bound.
 Run from this folder: python3 figures.py
 """
-import io
 import math
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from PIL import Image
 from scipy import integrate
 
 
-def save_small(fig, path, **kw):
-    """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", **kw)
-    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 
 
 lam = 0.5

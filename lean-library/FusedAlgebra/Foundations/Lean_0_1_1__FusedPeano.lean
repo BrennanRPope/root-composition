@@ -13,6 +13,13 @@
     R2  a ◯ 0 = a                  a box one cell wide is just the row
         a ◯ S b = sadd (a ◯ b) a   a box grows one row at a time
     I   induction: whatever holds at 0 and passes from n to S n holds everywhere
+    C   a counting map c : N → Nat with c 0 = 0 and c (S n) = c n + 1
+
+  C carries the counting as data (Dec 18, 2026, Brennan's yes: "Yes to both"). Induction I only proves facts; it
+  can't build a value, so before C the page picked ordinary + and × and the way back to Nat out of existence proofs
+  with the axiom of choice (`Classical.choose`). With C they are built: x + y and x · y are the counts added and
+  multiplied, counted back up, and every theorem below kept its statement. In type theory C is the recursor into
+  Nat that a natural numbers type comes with; I still has to be stated, since C alone doesn't make c one-to-one.
 
   Rung 1 is needed in the axioms for the same reason ordinary Peano needs +
   before it can define ×: the recursion for rung 2 is written with rung 1.
@@ -33,6 +40,7 @@
 
   LIBRARY NOTE: copied from axioms/lean/Axioms/FusedPeano.lean (Nov 25) as Foundations/Lean_0_1_1__FusedPeano.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircFound
 
@@ -48,6 +56,9 @@ class FusedPeano (N : Type) where
   circ_zero : ∀ a, circ a zero = a
   circ_succ : ∀ a b, circ a (succ b) = sadd (circ a b) a
   ind : ∀ (P : N → Prop), P zero → (∀ n, P n → P (succ n)) → ∀ n, P n
+  fromN : N → Nat
+  fromN_zero : fromN zero = 0
+  fromN_succ : ∀ n, fromN (succ n) = fromN n + 1
 
 namespace FusedPeano
 
@@ -126,69 +137,6 @@ theorem circ_assoc (a b c : N) : circ (circ a b) c = circ a (circ b c) := by
   · rw [circ_zero, circ_zero]
   · intro c ih; rw [circ_succ, ih, circ_succ, circ_sadd]
 
-/-! ## Ordinary addition and multiplication, defined -/
-
-theorem sadd_is_succ (x y : N) : ∃ z, succ z = sadd x y := by
-  refine ind (fun y => ∃ z, succ z = sadd x y) ?_ ?_ y
-  · exact ⟨x, (sadd_zero x).symm⟩
-  · intro y ⟨z, hz⟩; exact ⟨sadd x y, (sadd_succ x y).symm⟩
-
-/-- Addition: x + y is the number one step below sadd x y. -/
-noncomputable def add (x y : N) : N := Classical.choose (sadd_is_succ x y)
-
-theorem succ_add_eq (x y : N) : succ (add x y) = sadd x y :=
-  Classical.choose_spec (sadd_is_succ x y)
-
-theorem add_zero' (x : N) : add x zero = x :=
-  succ_inj _ _ (by rw [succ_add_eq, sadd_zero])
-
-theorem add_succ' (x y : N) : add x (succ y) = succ (add x y) :=
-  succ_inj _ _ (by rw [succ_add_eq, sadd_succ, succ_add_eq])
-
-theorem zero_add' (x : N) : add zero x = x :=
-  succ_inj _ _ (by rw [succ_add_eq, zero_sadd])
-
-theorem add_comm' (x y : N) : add x y = add y x :=
-  succ_inj _ _ (by rw [succ_add_eq, succ_add_eq, sadd_comm])
-
-theorem succ_add' (x y : N) : add (succ x) y = succ (add x y) := by
-  rw [add_comm', add_succ', add_comm']
-
-theorem add_assoc' (x y z : N) : add (add x y) z = add x (add y z) := by
-  apply succ_inj; apply succ_inj
-  rw [succ_add_eq, ← succ_sadd, succ_add_eq, sadd_assoc, ← succ_add_eq y z, sadd_succ, succ_add_eq]
-
-theorem add_right_cancel' {a b c : N} (h : add a c = add b c) : a = b := by
-  apply sadd_right_cancel (c := c)
-  rw [← succ_add_eq, ← succ_add_eq, h]
-
-theorem circ_is (x y : N) : ∃ z, circ x y = add (add x y) z := by
-  refine ind (fun y => ∃ z, circ x y = add (add x y) z) ?_ ?_ y
-  · exact ⟨zero, by rw [circ_zero, add_zero', add_zero']⟩
-  · intro y ⟨z, hz⟩
-    refine ⟨add z x, ?_⟩
-    rw [circ_succ, ← succ_add_eq, hz, add_succ', succ_add', add_assoc' (add x y) z x]
-
-/-- Multiplication: x · y is what is left of x ◯ y after taking off x and y. -/
-noncomputable def mul (x y : N) : N := Classical.choose (circ_is x y)
-
-theorem circ_eq' (x y : N) : circ x y = add (add x y) (mul x y) :=
-  Classical.choose_spec (circ_is x y)
-
-theorem mul_zero' (x : N) : mul x zero = zero := by
-  have h := circ_eq' x zero
-  rw [circ_zero, add_zero'] at h
-  apply add_right_cancel' (c := x)
-  rw [zero_add', add_comm']; exact h.symm
-
-theorem mul_succ' (x y : N) : mul x (succ y) = add (mul x y) x := by
-  have h1 := circ_eq' x (succ y)
-  rw [circ_succ, ← succ_add_eq, circ_eq', add_succ', succ_add'] at h1
-  have h2 := succ_inj _ _ h1
-  -- h2 : x + y + xy + x = x + y + x(y+1)
-  apply add_right_cancel' (c := add x y)
-  rw [add_comm' (mul x (succ y)), ← h2, add_assoc', add_comm' (add x y), add_assoc']
-
 /-! ## Categoricity: every model is a copy of Nat -/
 
 /-- Counting up in the model: k ↦ S(S(…S 0)). -/
@@ -223,8 +171,85 @@ theorem toN_circ (a b : Nat) : toN (N := N) (a + b + a * b) = circ (toN a) (toN 
   induction b with
   | zero => show toN (a + 0 + a * 0) = circ (toN a) zero; rw [circ_zero]; simp
   | succ b ih =>
-    rw [show a + (b + 1) + a * (b + 1) = (a + b + a * b) + a + 1 by grind, toN_sadd, ih]
+    rw [show a + (b + 1) + a * (b + 1) = (a + b + a * b) + a + 1 by constructive_ring, toN_sadd, ih]
     show _ = circ (toN a) (succ (toN b)); rw [circ_succ]
+
+/-- The way back from the model to Nat is the counting map of axiom C; counting up and counting back agree. -/
+theorem fromN_toN (k : Nat) : fromN (toN (N := N) k) = k := by
+  induction k with
+  | zero => exact fromN_zero
+  | succ k ih => show fromN (succ (toN k)) = k + 1; rw [fromN_succ, ih]
+
+theorem toN_fromN (n : N) : toN (fromN n) = n := by
+  refine ind (fun n => toN (fromN n) = n) ?_ ?_ n
+  · rw [fromN_zero]; rfl
+  · intro n ih; rw [fromN_succ]; show succ (toN (fromN n)) = succ n; rw [ih]
+
+/-! ## Ordinary addition and multiplication, defined -/
+
+theorem sadd_is_succ (x y : N) : ∃ z, succ z = sadd x y := by
+  refine ind (fun y => ∃ z, succ z = sadd x y) ?_ ?_ y
+  · exact ⟨x, (sadd_zero x).symm⟩
+  · intro y ⟨z, hz⟩; exact ⟨sadd x y, (sadd_succ x y).symm⟩
+
+/-- Addition: x + y is the number one step below sadd x y, built by counting (axiom C): the counts added. -/
+def add (x y : N) : N := toN (fromN x + fromN y)
+
+theorem succ_add_eq (x y : N) : succ (add x y) = sadd x y := by
+  show toN (fromN x + fromN y + 1) = sadd x y
+  rw [toN_sadd, toN_fromN, toN_fromN]
+
+theorem add_zero' (x : N) : add x zero = x :=
+  succ_inj _ _ (by rw [succ_add_eq, sadd_zero])
+
+theorem add_succ' (x y : N) : add x (succ y) = succ (add x y) :=
+  succ_inj _ _ (by rw [succ_add_eq, sadd_succ, succ_add_eq])
+
+theorem zero_add' (x : N) : add zero x = x :=
+  succ_inj _ _ (by rw [succ_add_eq, zero_sadd])
+
+theorem add_comm' (x y : N) : add x y = add y x :=
+  succ_inj _ _ (by rw [succ_add_eq, succ_add_eq, sadd_comm])
+
+theorem succ_add' (x y : N) : add (succ x) y = succ (add x y) := by
+  rw [add_comm', add_succ', add_comm']
+
+theorem add_assoc' (x y z : N) : add (add x y) z = add x (add y z) := by
+  apply succ_inj; apply succ_inj
+  rw [succ_add_eq, ← succ_sadd, succ_add_eq, sadd_assoc, ← succ_add_eq y z, sadd_succ, succ_add_eq]
+
+theorem add_right_cancel' {a b c : N} (h : add a c = add b c) : a = b := by
+  apply sadd_right_cancel (c := c)
+  rw [← succ_add_eq, ← succ_add_eq, h]
+
+theorem circ_is (x y : N) : ∃ z, circ x y = add (add x y) z := by
+  refine ind (fun y => ∃ z, circ x y = add (add x y) z) ?_ ?_ y
+  · exact ⟨zero, by rw [circ_zero, add_zero', add_zero']⟩
+  · intro y ⟨z, hz⟩
+    refine ⟨add z x, ?_⟩
+    rw [circ_succ, ← succ_add_eq, hz, add_succ', succ_add', add_assoc' (add x y) z x]
+
+/-- Multiplication: x · y is what is left of x ◯ y after taking off x and y, built by counting (axiom C): the
+    counts multiplied. -/
+def mul (x y : N) : N := toN (fromN x * fromN y)
+
+theorem circ_eq' (x y : N) : circ x y = add (add x y) (mul x y) := by
+  unfold add mul
+  rw [fromN_toN, fromN_toN, toN_circ, toN_fromN, toN_fromN]
+
+theorem mul_zero' (x : N) : mul x zero = zero := by
+  have h := circ_eq' x zero
+  rw [circ_zero, add_zero'] at h
+  apply add_right_cancel' (c := x)
+  rw [zero_add', add_comm']; exact h.symm
+
+theorem mul_succ' (x y : N) : mul x (succ y) = add (mul x y) x := by
+  have h1 := circ_eq' x (succ y)
+  rw [circ_succ, ← succ_add_eq, circ_eq', add_succ', succ_add'] at h1
+  have h2 := succ_inj _ _ h1
+  -- h2 : x + y + xy + x = x + y + x(y+1)
+  apply add_right_cancel' (c := add x y)
+  rw [add_comm' (mul x (succ y)), ← h2, add_assoc', add_comm' (add x y), add_assoc']
 
 theorem toN_add (a b : Nat) : toN (N := N) (a + b) = add (toN a) (toN b) := by
   apply succ_inj; rw [succ_add_eq, ← toN_sadd]; rfl
@@ -233,16 +258,11 @@ theorem toN_mul (a b : Nat) : toN (N := N) (a * b) = mul (toN a) (toN b) := by
   apply add_right_cancel' (c := add (toN a) (toN b))
   rw [add_comm' (mul _ _), ← circ_eq', ← toN_circ, ← toN_add, ← toN_add, Nat.add_comm (a * b)]
 
-/-- The way back from the model to Nat. -/
-noncomputable def fromN (n : N) : Nat := Classical.choose (toN_surjective n)
-
-theorem toN_fromN (n : N) : toN (fromN n) = n := Classical.choose_spec (toN_surjective n)
-theorem fromN_toN (k : Nat) : fromN (toN (N := N) k) = k := toN_injective (toN_fromN _)
 
 /-! ## Recursion on any model, from categoricity -/
 
 /-- Define a function on the model by "value at 0" and "how to take a step". -/
-noncomputable def recN {α : Type} (z : α) (s : N → α → α) (n : N) : α :=
+def recN {α : Type} (z : α) (s : N → α → α) (n : N) : α :=
   Nat.rec (motive := fun _ => α) z (fun k acc => s (toN k) acc) (fromN n)
 
 theorem recN_zero {α : Type} (z : α) (s : N → α → α) : recN z s (zero : N) = z := by
@@ -306,7 +326,7 @@ termination_by n _ b => (n, b)
 theorem hyp_add (x y : Nat) : hyp 1 x y = x + y := by
   induction y with
   | zero => rfl
-  | succ y ih => show hyp 0 x (hyp 1 x y) = _; rw [ih]; simp [hyp]; omega
+  | succ y ih => show hyp 0 x (hyp 1 x y) = _; rw [ih]; simp [hyp]; constructive_linarith
 
 theorem hyp_mul (x y : Nat) : hyp 2 x y = x * y := by
   induction y with
@@ -319,7 +339,7 @@ theorem hyp_pow (x y : Nat) : hyp 3 x y = x ^ y := by
   | succ y ih => show hyp 2 x (hyp 3 x y) = _; rw [ih, hyp_mul, Nat.pow_succ, Nat.mul_comm]
 
 theorem lad_one (a b : Nat) : lad 1 a b = a + b + 1 := by
-  have := lad_lift 1 a b; rw [hyp_add] at this; omega
+  have := lad_lift 1 a b; rw [hyp_add] at this; constructive_linarith
 
 theorem lad_two (a b : Nat) : lad 2 a b = a + b + a * b := by
   have := lad_lift 2 a b; rw [hyp_mul] at this; grind
@@ -328,7 +348,7 @@ theorem lad_three (a b : Nat) : lad 3 a b + 1 = (a + 1) ^ (b + 1) := by
   rw [lad_lift, hyp_pow]
 
 /-- The fused ladder on any model, defined by the same schema with `recN`. -/
-noncomputable def ladN : Nat → N → N → N
+def ladN : Nat → N → N → N
   | 0, _, b => succ b
   | 1, a, b => recN (succ a) (fun _ acc => succ acc) b
   | n + 2, a, b => recN a (fun _ acc => ladN (n + 1) a acc) b
@@ -376,16 +396,16 @@ theorem toN_lad (n a b : Nat) : toN (N := N) (lad n a b) = ladN n (toN a) (toN b
 theorem add_toN_fromN (x y : N) : add x y = toN (fromN x + fromN y) := by
   rw [toN_add, toN_fromN, toN_fromN]
 
-noncomputable def npow' (a : N) : Nat → N
+def npow' (a : N) : Nat → N
   | 0 => toN 1
   | n + 1 => mul (npow' a n) a
 
-noncomputable instance : Add N := ⟨add⟩
-noncomputable instance : Mul N := ⟨mul⟩
+instance : Add N := ⟨add⟩
+instance : Mul N := ⟨mul⟩
 instance : NatCast N := ⟨toN⟩
 instance (n : Nat) : OfNat N n := ⟨toN n⟩
-noncomputable instance : SMul Nat N := ⟨fun n a => mul (toN n) a⟩
-noncomputable instance : HPow N Nat N := ⟨npow'⟩
+instance : SMul Nat N := ⟨fun n a => mul (toN n) a⟩
+instance : HPow N Nat N := ⟨npow'⟩
 
 /-- Pull an equation on the model back to Nat. -/
 theorem transfer2 {P : N → N → Prop} (h : ∀ a b : Nat, P (toN a) (toN b)) (x y : N) : P x y := by
@@ -412,7 +432,7 @@ theorem mul_one' (x : N) : mul x (toN 1) = x := by
 
 /-- Any model of the fused Peano axioms is a commutative semiring, with
     + and × derived from sadd and ◯. -/
-noncomputable instance instCommSemiring : Lean.Grind.CommSemiring N where
+instance instCommSemiring : Lean.Grind.CommSemiring N where
   add_zero := add_zero'
   add_comm := add_comm'
   add_assoc := add_assoc'
@@ -460,11 +480,11 @@ theorem mul_definable (m n k : Nat) :
       | succ n' =>
         right; right
         refine ⟨m', n', m' + n' + m' * n', rfl, rfl, ?_, rfl⟩
-        rw [← h]; grind
+        rw [← h]; constructive_ring
   · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨m', n', k', rfl, rfl, rfl, h⟩)
     · simp
     · simp
-    · rw [← h]; grind
+    · rw [← h]; constructive_ring
 
 /-- + from ×: Julia Robinson's trick (1949). For z ≠ 0,
     x + y = z exactly when (xz + 1)(yz + 1) = z²(xy + 1) + 1. -/
@@ -475,13 +495,13 @@ theorem add_definable (x y z : Nat) :
   · intro h
     by_cases hz : z = 0
     · left; omega
-    · right; refine ⟨hz, ?_⟩; subst h; grind
+    · right; refine ⟨hz, ?_⟩; subst h; constructive_ring
   · rintro (⟨rfl, rfl, rfl⟩ | ⟨hz, h⟩)
     · rfl
     · have e : z * (x + y) = z * z := by
-        have : (x * z + 1) * (y * z + 1) = x * y * (z * z) + z * (x + y) + 1 := by grind
-        have : z * z * (x * y + 1) + 1 = x * y * (z * z) + z * z + 1 := by grind
-        omega
+        have : (x * z + 1) * (y * z + 1) = x * y * (z * z) + z * (x + y) + 1 := by constructive_ring
+        have : z * z * (x * y + 1) + 1 = x * y * (z * z) + z * z + 1 := by constructive_ring
+        constructive_linarith
       exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hz) e
 
 end FusedPeano

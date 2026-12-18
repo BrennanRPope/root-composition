@@ -369,10 +369,10 @@ theorem rises_before (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + d i)
     | zero => intro _; exact Rat.le_refl
     | succ n ih =>
       intro h
-      have := pos (i + n) (by omega)
-      rw [← Nat.add_assoc, hS]; have := ih (by omega); grind
-  have := key (j + 1 - i) (by omega)
-  rwa [Nat.add_sub_cancel' (by omega)] at this
+      have := pos (i + n) (by constructive_linarith)
+      rw [← Nat.add_assoc, hS]; have := ih (by constructive_linarith); grind
+  have := key (j + 1 - i) (by constructive_linarith)
+  rwa [Nat.add_sub_cancel' (by constructive_linarith)] at this
 
 /-- Under the valley test, every value on a ≤ i ≤ b is at most one of the two end values.
     (Formerly the move *is end peaked*; its conclusion now lives in `yield_bound_by_unimodal_maximum`.) -/
@@ -398,9 +398,9 @@ theorem end_peaked_of_valley (S d : Nat → Rat) (hS : ∀ i, S (i + 1) = S i + 
       | zero => intro _; exact Rat.le_refl
       | succ n ih =>
         intro hn
-        have := neg (a + n) (by omega)
-        rw [← Nat.add_assoc, hS]; have := ih (by omega); grind
-    have := key (i - a) (by omega); rwa [Nat.add_sub_cancel' hai] at this
+        have := neg (a + n) (by constructive_linarith)
+        rw [← Nat.add_assoc, hS]; have := ih (by constructive_linarith); grind
+    have := key (i - a) (by constructive_linarith); rwa [Nat.add_sub_cancel' hai] at this
 
 /-- The first index from a, up to a + n, where P holds (core Lean has no `Nat.find`). -/
 theorem first_index_from (P : Nat → Prop) (a : Nat) :
@@ -408,13 +408,13 @@ theorem first_index_from (P : Nat → Prop) (a : Nat) :
   intro n; induction n with
   | zero =>
     intro ⟨k, h1, h2, hk⟩
-    exact ⟨k, h1, h2, hk, fun k' h1' h2' => absurd h2' (by omega)⟩
+    exact ⟨k, h1, h2, hk, fun k' h1' h2' => absurd h2' (by constructive_linarith)⟩
   | succ n ih =>
     intro ⟨k, h1, h2, hk⟩
     rcases Classical.em (∃ k, a ≤ k ∧ k ≤ a + n ∧ P k) with hsm | hsm
     · obtain ⟨m, hm1, hm2, hm, hmin⟩ := ih hsm
-      exact ⟨m, hm1, by omega, hm, hmin⟩
-    · refine ⟨k, h1, h2, hk, fun k' h1' h2' hk' => hsm ⟨k', h1', by omega, hk'⟩⟩
+      exact ⟨m, hm1, by constructive_linarith, hm, hmin⟩
+    · refine ⟨k, h1, h2, hk, fun k' h1' h2' hk' => hsm ⟨k', h1', by constructive_linarith, hk'⟩⟩
 
 /-- **yield bound by unimodal maximum** (move; merged Dec 13, 2026 from *yield bound by peak* and *yield bound by
     end*, Brennan: "Merge them").
@@ -440,8 +440,8 @@ theorem yield_bound_by_unimodal_maximum (hump : Hump) (S d : Nat → Rat) (hS : 
     · exact Rat.le_trans h (hM b (Or.inr rfl))
   | peak =>
     obtain ⟨m, hm1, hm2, hm, hmin⟩ := first_index_from (fun k => k = b ∨ d k ≤ 0) a (b - a)
-      ⟨b, by omega, by omega, Or.inl rfl⟩
-    have hmb : m ≤ b := by omega
+      ⟨b, by constructive_linarith, by constructive_linarith, Or.inl rfl⟩
+    have hmb : m ≤ b := by constructive_linarith
     have hpos : ∀ k, a ≤ k → k < m → 0 < d k := fun k h1 h2 => by
       have := hmin k h1 h2; grind
     have htop : Hump.top .peak d a b m :=
@@ -454,9 +454,9 @@ theorem yield_bound_by_unimodal_maximum (hump : Hump) (S d : Nat → Rat) (hS : 
       · subst heq; exact Rat.le_refl
       · have h1 := rises_before S d hS hu' (m - 1) (hpos (m - 1) (by omega) (by omega)) i (by omega)
         rwa [show m - 1 + 1 = m by omega] at h1
-    · have hdm : d m ≤ 0 := htop.2.2.2 (by omega)
+    · have hdm : d m ≤ 0 := htop.2.2.2 (by constructive_linarith)
       have h1 := falls_after S d hS hu' m hdm (i - m)
-      rwa [Nat.add_sub_cancel' (by omega)] at h1
+      rwa [Nat.add_sub_cancel' (by constructive_linarith)] at h1
 
 /-- As the Lee–Yang page uses them: a one-way turn, then the peak setting. -/
 example (t d S : Nat → Rat) (T : Rat) (ht : ∀ i, t i ≤ t (i + 1)) (hd : ∀ i, 0 < d i ↔ t i < T)

@@ -26,23 +26,23 @@ open Moves.Limits Moves.Limits.Bracket Moves.Limits.Gamma Moves.Limits.Integral 
 /-! ## A number to a whole power -/
 
 /-- **x^k** for a number x and a whole k, by repeated products. -/
-def powNum (x : Bracket) : Nat → Bracket
-  | 0 => ofRat 1
+def powNum (x : Bracket Rat) : Nat → Bracket Rat
+  | 0 => ofRat (1 : Rat)
   | k + 1 => mul (powNum x k) x
 
-theorem powNum_holds {x : Bracket} {n : Nat} {p : Rat} (hp : x.Holds n p) : ∀ k, (powNum x k).Holds n (p ^ k)
+theorem powNum_holds {x : Bracket Rat} {n : Nat} {p : Rat} (hp : x.Holds n p) : ∀ k, (powNum x k).Holds n (p ^ k)
   | 0 => by rw [Rat.pow_zero]; exact ofRat_holds 1 n
   | k + 1 => by rw [Rat.pow_succ]; exact mul_holds (powNum_holds hp k) hp
 
-theorem powNum_congr {x y : Bracket} (h : x ≈ y) : ∀ k, powNum x k ≈ powNum y k
+theorem powNum_congr {x y : Bracket Rat} (h : x ≈ y) : ∀ k, powNum x k ≈ powNum y k
   | 0 => equal_refl _
   | k + 1 => mul_congr (powNum_congr h k) h
 
-theorem powNum_add (x : Bracket) (a : Nat) : ∀ b, mul (powNum x a) (powNum x b) ≈ powNum x (a + b)
+theorem powNum_add (x : Bracket Rat) (a : Nat) : ∀ b, mul (powNum x a) (powNum x b) ≈ powNum x (a + b)
   | 0 => mul_one _
   | b + 1 => equal_trans (equal_symm (mul_assoc _ _ _)) (mul_congr (powNum_add x a b) (equal_refl x))
 
-theorem powNum_mul (x : Bracket) (a : Nat) : ∀ b, powNum (powNum x a) b ≈ powNum x (a * b)
+theorem powNum_mul (x : Bracket Rat) (a : Nat) : ∀ b, powNum (powNum x a) b ≈ powNum x (a * b)
   | 0 => by rw [Nat.mul_zero]; exact equal_refl _
   | b + 1 => by
     rw [Nat.mul_succ]
@@ -51,15 +51,15 @@ theorem powNum_mul (x : Bracket) (a : Nat) : ∀ b, powNum (powNum x a) b ≈ po
 theorem powNum_ofRat (t : Rat) (k : Nat) : powNum (ofRat t) k ≈ ofRat (t ^ k) :=
   (equal_ofRat_iff _ _).mpr fun n => powNum_holds (ofRat_holds t n) k
 
-theorem powNum_one (x : Bracket) : powNum x 1 ≈ x :=
+theorem powNum_one (x : Bracket Rat) : powNum x 1 ≈ x :=
   equal_trans (mul_comm _ _) (mul_one x)
 
-theorem holds_hi' (x : Bracket) (n : Nat) : x.Holds n (x.hi n) := ⟨x.lo_le_hi n, Rat.le_refl⟩
+theorem holds_hi' (x : Bracket Rat) (n : Nat) : x.Holds n (x.hi n) := ⟨x.lo_le_hi n, Rat.le_refl⟩
 
 -- `one_le_pow'`: same statement as `Moves.Limits.GammaFractions.one_le_pow`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- A power of a number ≥ 0 is ≥ 0. -/
-theorem powNum_nonneg {x : Bracket} (hx : ofRat 0 ≤ x) (k : Nat) : ofRat 0 ≤ powNum x k := by
+theorem powNum_nonneg {x : Bracket Rat} (hx : ofRat (0 : Rat) ≤ x) (k : Nat) : ofRat (0 : Rat) ≤ powNum x k := by
   intro n
   have h := powNum_holds (holds_hi' x n) k
   have h0 : (0 : Rat) ≤ x.hi n := hx n
@@ -83,7 +83,7 @@ theorem pow_gap_pos {a b : Rat} (hb : 0 ≤ b) (h : b < a) (Q : Nat) : b ^ (Q + 
   rw [Rat.pow_succ, Rat.pow_succ]
   grind
 
-theorem le_of_powNum_le {x y : Bracket} (_hx : ofRat 0 ≤ x) (hy : ofRat 0 ≤ y) (Q : Nat)
+theorem le_of_powNum_le {x y : Bracket Rat} (_hx : ofRat (0 : Rat) ≤ x) (hy : ofRat (0 : Rat) ≤ y) (Q : Nat)
     (h : powNum x (Q + 1) ≤ powNum y (Q + 1)) : x ≤ y := by
   intro n
   by_cases hc : x.lo n ≤ y.hi n
@@ -93,16 +93,16 @@ theorem le_of_powNum_le {x y : Bracket} (_hx : ofRat 0 ≤ x) (hy : ofRat 0 ≤ 
     have g := pow_gap_pos hb0 hlt Q
     obtain ⟨m, hm1, hm2⟩ := narrows_both (powNum x (Q + 1)) (powNum y (Q + 1))
       ((x.lo n ^ (Q + 1) - y.hi n ^ (Q + 1)) / 3) (by grind)
-    have w1 := gap_anti (powNum x (Q + 1)) (show m ≤ m + n by omega)
-    have w2 := gap_anti (powNum y (Q + 1)) (show m ≤ m + n by omega)
+    have w1 := gap_anti (powNum x (Q + 1)) (show m ≤ m + n by constructive_linarith)
+    have w2 := gap_anti (powNum y (Q + 1)) (show m ≤ m + n by constructive_linarith)
     have px := powNum_holds (holds_lo x (m + n)) (Q + 1)
     have py := powNum_holds (holds_hi' y (m + n)) (Q + 1)
     have px1 := px.1
     have px2 := px.2
     have py1 := py.1
     have py2 := py.2
-    have ax : x.lo n ≤ x.lo (m + n) := lo_mono x (show n ≤ m + n by omega)
-    have ay : y.hi (m + n) ≤ y.hi n := hi_anti y (show n ≤ m + n by omega)
+    have ax : x.lo n ≤ x.lo (m + n) := lo_mono x (show n ≤ m + n by constructive_linarith)
+    have ay : y.hi (m + n) ≤ y.hi n := hi_anti y (show n ≤ m + n by constructive_linarith)
     have yk0 : (0 : Rat) ≤ y.hi (m + n) := hy (m + n)
     have e1 := pow_le_pow_of_le (Rat.le_trans hb0 (Rat.le_of_lt hlt)) ax (Q + 1)
     have e2 := pow_le_pow_of_le yk0 ay (Q + 1)
@@ -120,7 +120,7 @@ theorem le_of_powNum_le {x y : Bracket} (_hx : ofRat 0 ≤ x) (hy : ofRat 0 ≤ 
     uniqueness of nonnegative q-th roots. Mathlib: `pow_left_injective`, `NNReal.pow_left_injective`.
     Was: yield equal nonnegative numbers by equal powers (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
-theorem yield_equal_nonnegative_numbers_by_equal_positive_powers {x y : Bracket} (hx : ofRat 0 ≤ x) (hy : ofRat 0 ≤ y)
+theorem yield_equal_nonnegative_numbers_by_equal_positive_powers {x y : Bracket Rat} (hx : ofRat (0 : Rat) ≤ x) (hy : ofRat (0 : Rat) ≤ y)
     (Q : Nat) (h : powNum x (Q + 1) ≈ powNum y (Q + 1)) : x ≈ y :=
   ⟨le_of_powNum_le hx hy Q h.1, le_of_powNum_le hy hx Q h.2⟩
 
@@ -173,7 +173,7 @@ theorem rootCuts_step (Q : Nat) {T : Rat} (hT : 0 ≤ T) (n : Nat) :
     exact ⟨by grind, by grind, by grind⟩
 
 /-- **The q-th root of T ≥ 0** (q = Q + 1) as a number: the halving cuts. -/
-def rootNum (Q : Nat) (T : Rat) (hT : 0 ≤ T) : Bracket where
+def rootNum (Q : Nat) (T : Rat) (hT : 0 ≤ T) : Bracket Rat where
   lo n := (rootCuts Q T n).1
   hi n := (rootCuts Q T n).2
   lo_le_hi n := (rootCuts_inv Q hT n).2.1
@@ -182,7 +182,7 @@ def rootNum (Q : Nat) (T : Rat) (hT : 0 ≤ T) : Bracket where
   narrows := halving_to_zero (fun n => (rootCuts Q T n).2 - (rootCuts Q T n).1)
     (fun n => by have := (rootCuts_step Q hT n).2.2; grind)
 
-theorem rootNum_nonneg (Q : Nat) {T : Rat} (hT : 0 ≤ T) : ofRat 0 ≤ rootNum Q T hT := fun n =>
+theorem rootNum_nonneg (Q : Nat) {T : Rat} (hT : 0 ≤ T) : ofRat (0 : Rat) ≤ rootNum Q T hT := fun n =>
   Rat.le_trans (rootCuts_inv Q hT n).1 (rootCuts_inv Q hT n).2.1
 
 /-- **(T^(1/q))^q = T.** -/
@@ -221,10 +221,10 @@ theorem rootNum_pow (Q : Nat) {T : Rat} (hT : 0 ≤ T) : powNum (rootNum Q T hT)
 /-! ## T^(p/q) -/
 
 /-- **T^(p/q)** for a fraction T ≥ 0, p whole and q = Q + 1: the q-th root of T, to the p-th power. -/
-def fracPow (T : Rat) (hT : 0 ≤ T) (p Q : Nat) : Bracket := powNum (rootNum Q T hT) p
+def fracPow (T : Rat) (hT : 0 ≤ T) (p Q : Nat) : Bracket Rat := powNum (rootNum Q T hT) p
 
 /-- Every number ≥ 0 whose q-th power is T is the root. -/
-theorem equal_root_of_pow {x : Bracket} (hx : ofRat 0 ≤ x) (Q : Nat) {T : Rat} (hT : 0 ≤ T)
+theorem equal_root_of_pow {x : Bracket Rat} (hx : ofRat (0 : Rat) ≤ x) (Q : Nat) {T : Rat} (hT : 0 ≤ T)
     (h : powNum x (Q + 1) ≈ ofRat T) : x ≈ rootNum Q T hT :=
   yield_equal_nonnegative_numbers_by_equal_positive_powers hx (rootNum_nonneg Q hT) Q
     (equal_trans h (equal_symm (rootNum_pow Q hT)))
@@ -241,7 +241,7 @@ theorem fracPow_over_one (T : Rat) (hT : 0 ≤ T) (p : Nat) : fracPow T hT p 0 �
 theorem fracPow_depends_only_on_fraction (T : Rat) (hT : 0 ≤ T) (p Q K : Nat) :
     fracPow T hT ((K + 1) * p) ((K + 1) * Q + K) ≈ fracPow T hT p Q := by
   let ρ := rootNum ((K + 1) * Q + K) T hT
-  have hσ : ofRat 0 ≤ powNum ρ (K + 1) := powNum_nonneg (rootNum_nonneg _ hT) (K + 1)
+  have hσ : ofRat (0 : Rat) ≤ powNum ρ (K + 1) := powNum_nonneg (rootNum_nonneg _ hT) (K + 1)
   have e : (K + 1) * (Q + 1) = (K + 1) * Q + K + 1 := by grind
   have pw : powNum (powNum ρ (K + 1)) (Q + 1) ≈ ofRat T := by
     refine equal_trans (powNum_mul ρ (K + 1) (Q + 1)) ?_
@@ -270,14 +270,14 @@ theorem fracPow_root_to_the_q (T : Rat) (hT : 0 ≤ T) (Q : Nat) :
   equal_trans (powNum_congr (powNum_one _) (Q + 1)) (rootNum_pow Q hT)
 
 /-- Check: **√4 = 2.** -/
-theorem fracPow_four_half_equal_two : fracPow 4 (by decide +kernel) 1 1 ≈ ofRat 2 := by
-  have h : powNum (ofRat 2) 2 ≈ ofRat 4 := by
+theorem fracPow_four_half_equal_two : fracPow 4 (by decide +kernel) 1 1 ≈ ofRat (2 : Rat) := by
+  have h : powNum (ofRat (2 : Rat)) 2 ≈ ofRat (4 : Rat) := by
     have := powNum_ofRat 2 2
     rwa [show (2 : Rat) ^ 2 = 4 by decide +kernel] at this
   exact equal_trans (powNum_one _) (equal_symm (equal_root_of_pow (fun _ => show (0 : Rat) ≤ 2 by decide +kernel) 1 _ h))
 
 /-- Check: **4^(3/2) = 8.** -/
-theorem fracPow_four_three_halves_equal_eight : fracPow 4 (by decide +kernel) 3 1 ≈ ofRat 8 := by
+theorem fracPow_four_three_halves_equal_eight : fracPow 4 (by decide +kernel) 3 1 ≈ ofRat (8 : Rat) := by
   have r := equal_trans (equal_symm (powNum_one _)) fracPow_four_half_equal_two
   have := powNum_ofRat 2 3
   rw [show (2 : Rat) ^ 3 = 8 by decide +kernel] at this

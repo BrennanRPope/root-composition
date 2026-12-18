@@ -27,3 +27,5 @@ The check sees what Lean records as used (`getUsedConstants` of each declaration
 ## Known vs new
 
 Known: walking a declaration's dependencies to its axioms is what `#print axioms` does. New here: the same walk aimed at a type (real numbers) instead of at axioms, with a known list that can only shrink.
+
+See also [CHOICE-FREE.md](CHOICE-FREE.md): the same kind of walk, run over the whole library, keeps new declarations free of `Classical.choice`.

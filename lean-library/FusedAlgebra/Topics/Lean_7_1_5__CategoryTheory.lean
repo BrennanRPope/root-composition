@@ -356,24 +356,24 @@ theorem ev_padd (t : Int) (xs ys : List Int) : ev t (padd xs ys) = ev t xs + ev 
   | cons x xs ih =>
     cases ys with
     | nil => simp [padd, ev]
-    | cons y ys => simp only [padd, ev, ih]; grind
+    | cons y ys => simp only [padd, ev, ih]; constructive_ring
 
 theorem ev_smul (t c : Int) (ys : List Int) : ev t (ys.map (c * ·)) = c * ev t ys := by
   induction ys with
   | nil => simp [ev]
-  | cons y ys ih => simp only [List.map, ev, ih]; grind
+  | cons y ys ih => simp only [List.map, ev, ih]; constructive_ring
 
 /-- Counting cells is multiplicative: P(X × Y) = P(X)·P(Y) at every t. -/
 theorem ev_pmul (t : Int) (xs ys : List Int) : ev t (pmul xs ys) = ev t xs * ev t ys := by
   induction xs with
   | nil => simp [pmul, ev]
-  | cons x xs ih => simp only [pmul, ev_padd, ev_smul, ev, ih]; grind
+  | cons x xs ih => simp only [pmul, ev_padd, ev_smul, ev, ih]; constructive_ring
 
 /-- **The reduced count combines by the circle operation**: P(X×Y) − 1 = (P(X) − 1) ◯ (P(Y) − 1), at every t.
     At t = 1: non-base cells of a pointed product = wedge + smash. At t = −1: χ̃(X×Y) = χ̃X ◯ χ̃Y. -/
 theorem reduced_product (t : Int) (xs ys : List Int) :
     ev t (pmul xs ys) - 1 = (ev t xs - 1) ◯ (ev t ys - 1) := by
-  rw [ev_pmul]; unfold circ; grind
+  rw [ev_pmul]; unfold circ; constructive_ring
 
 /-- The sphere Sⁿ: a base point and one n-cell (S⁰ is two points). -/
 def sphere : Nat → List Int
@@ -407,6 +407,6 @@ theorem s2_s2 : ev (-1) (pmul (sphere 2) (sphere 2)) - 1 = 3 := by decide
     Σ(X×Y) ≃ ΣX ∨ ΣY ∨ Σ(X∧Y) has the count t·(a ◯ b) = ta + tb + t·ab. -/
 theorem suspension_split (t : Int) (xs ys : List Int) :
     t * (ev t (pmul xs ys) - 1) = t * (ev t xs - 1) + t * (ev t ys - 1) + t * ((ev t xs - 1) * (ev t ys - 1)) := by
-  rw [reduced_product]; unfold circ; grind
+  rw [reduced_product]; unfold circ; constructive_ring
 
 end CategoryTheory

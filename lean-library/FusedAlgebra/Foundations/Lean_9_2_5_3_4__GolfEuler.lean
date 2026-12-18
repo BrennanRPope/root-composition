@@ -38,7 +38,7 @@ theorem perm_of_nodup_subset_of_length_le {l m : List Nat} (hl : l.Nodup) (hm : 
   have := List.Nodup.length_le_of_subset hl fun z hz => (List.mem_erase_of_ne (fun e : z = y => hn (e ▸ hz))).2 (hsub hz)
   rw [List.length_erase_of_mem hy] at this
   have := List.length_pos_of_mem hy
-  omega
+  constructive_linarith
 
 /-- Multiplying by a reshuffles the coprime places. -/
 theorem shuffle {a n : Nat} (ha : Nat.Coprime a n) : ((units n).map fun x => a * x % n).Perm (units n) := by
@@ -53,8 +53,8 @@ theorem shuffle {a n : Nat} (ha : Nat.Coprime a n) : ((units n).map fun x => a *
   · have key : ∀ x y, x < n → a * x % n = a * y % n → x ≤ y := fun x y hx e => by
       have h := Nat.dvd_of_mod_eq_zero (Nat.sub_mod_eq_zero_of_mod_eq e)
       rw [← Nat.mul_sub] at h
-      have := Nat.eq_zero_of_dvd_of_lt ((Nat.Coprime.symm ha).dvd_of_dvd_mul_left h) (by omega)
-      omega
+      have := Nat.eq_zero_of_dvd_of_lt ((Nat.Coprime.symm ha).dvd_of_dvd_mul_left h) (by constructive_linarith)
+      constructive_linarith
     exact Nat.le_antisymm (key _ _ (mem_units.1 hx).1 e) (key _ _ (mem_units.1 hy).1 e.symm)
 
 /-- Multiplying every place by a, then multiplying them all together, puts one a in for each place. -/

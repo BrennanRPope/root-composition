@@ -31,7 +31,7 @@ open Moves.Limits.NumberCurves CircleOp.E Moves
 
 /-- If at every step, for every slack ε > 0, some point of x's bracket is at most some point of y's bracket plus ε,
     then x ≤ y. -/
-theorem le_of_points_with_slack {x y : Bracket}
+theorem le_of_points_with_slack {x y : Bracket Rat}
     (h : ∀ n (ε : Rat), 0 < ε → ∃ p q, x.Holds n p ∧ y.Holds n q ∧ p ≤ q + ε) : x ≤ y := by
   intro n
   by_cases hc : x.lo n ≤ y.hi n
@@ -140,11 +140,11 @@ theorem yield_area_monotone_in_curve {a b : Rat} (c d : NumberCurve a b) (hab : 
   intro n ε hε
   obtain ⟨k, hk⟩ := halving_to_zero (fun j => (c.gap j + d.gap j) * (b - a)) (c.gaps_length_half d hab) ε hε
   have hanti := halving_antitone (c.gaps_length_half d hab) (c.gaps_length_nonneg d hab)
-    (show k ≤ n + k by omega)
+    (show k ≤ n + k by constructive_linarith)
   have hl := leftSum_close (f := d.approx (n + k)) (g := c.approx (n + k)) (e := c.gap (n + k) + d.gap (n + k)) hab
     (fun t h1 h2 => by have := c.approx_le_of_values_le d hv (n + k) t h1 h2; grind) (n + k)
   refine ⟨leftSum (c.approx (n + k)) a b (n + k), leftSum (d.approx (n + k)) a b (n + k),
-    c.area_holds hab (by omega), d.area_holds hab (by omega), ?_⟩
+    c.area_holds hab (by constructive_linarith), d.area_holds hab (by constructive_linarith), ?_⟩
   grind
 
 /-- **Same heights, same area**: two number curves on [a, b] whose heights are equal numbers at every t have equal
@@ -211,13 +211,13 @@ theorem yield_equal_area_and_sum_of_areas_split_at_point {a b e : Rat} (c : Numb
     have := errBar_nonneg hab c.slope_nonneg j
     have := errBar_nonneg hbe c.slope_nonneg j
     grind
-  have hanti := halving_antitone (three_errBars_half a b e c.slope) hnn (show k ≤ n + k by omega)
+  have hanti := halving_antitone (three_errBars_half a b e c.slope) hnn (show k ≤ n + k by constructive_linarith)
   have hs := leftSum_split_close hab hbe c.slope_nonneg (c.approx_slope (n + k)) (n + k)
   refine ⟨leftSum (c.approx (n + k)) a e (n + k),
     leftSum (c.approx (n + k)) a b (n + k) + leftSum (c.approx (n + k)) b e (n + k),
-    c.area_holds hae (by omega),
-    add_holds ((c.restrict a b (Rat.le_refl) hbe).area_holds hab (by omega))
-      ((c.restrict b e hab (Rat.le_refl)).area_holds hbe (by omega)), ?_, ?_⟩ <;> grind
+    c.area_holds hae (by constructive_linarith),
+    add_holds ((c.restrict a b (Rat.le_refl) hbe).area_holds hab (by constructive_linarith))
+      ((c.restrict b e hab (Rat.le_refl)).area_holds hbe (by constructive_linarith)), ?_, ?_⟩ <;> grind
 
 /-! ## Add and scale -/
 
@@ -276,12 +276,12 @@ def shift (c : NumberCurve a b) : NumberCurve a b where
   approx_slope k := c.approx_slope (k + 1)
   gap k := c.gap (k + 1)
   gap_half k := c.gap_half (k + 1)
-  close k m h t h1 h2 := c.close (k + 1) (m + 1) (by omega) t h1 h2
+  close k m h t h1 h2 := c.close (k + 1) (m + 1) (by constructive_linarith) t h1 h2
 
 /-- One step along the run, the heights are the same numbers. -/
 theorem value_shift (c : NumberCurve a b) (t : Rat) (ht : a ≤ t ∧ t ≤ b) : c.shift.value t ht ≈ c.value t ht :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
-    ⟨c.approx (n + 1) t, c.shift.value_holds t ht (Nat.le_refl n), c.value_holds t ht (by omega)⟩
+    ⟨c.approx (n + 1) t, c.shift.value_holds t ht (Nat.le_refl n), c.value_holds t ht (by constructive_linarith)⟩
 
 end Moves.Limits.NumberCurves.NumberCurve
 
@@ -336,7 +336,7 @@ theorem area_shift {a b : Rat} (c : NumberCurve a b) (hab : a ≤ b) : c.shift.a
 /-! ## First check: the area under e^(−t) from 1 to 2 -/
 
 /-- If L + R is S and L is T, then R is S − T. -/
-theorem right_equal_sub_of_add_equal {L R S T : Bracket} (h : add L R ≈ S) (hL : L ≈ T) : R ≈ sub S T := by
+theorem right_equal_sub_of_add_equal {L R S T : Bracket Rat} (h : add L R ≈ S) (hL : L ≈ T) : R ≈ sub S T := by
   have r1 : R ≈ sub (add L R) L := by
     apply yield_equal_by_close_points_at_every_step
     intro n ε hε
@@ -350,7 +350,7 @@ theorem right_equal_sub_of_add_equal {L R S T : Bracket} (h : add L R ≈ S) (hL
     [0, 1] held another way, with the same heights. -/
 theorem area_under_exp_neg_from_one_to_two :
     ((expNegCurve 2 (by decide +kernel)).restrict 1 2 (by decide +kernel) (Rat.le_refl)).area (by decide +kernel) ≈
-      sub (sub (ofRat 1) (exp (-2))) (sub (ofRat 1) (exp (-1))) := by
+      sub (sub (ofRat (1 : Rat)) (exp (-2))) (sub (ofRat (1 : Rat)) (exp (-1))) := by
   have h2 : (0 : Rat) ≤ 2 := by decide +kernel
   have h1 : (0 : Rat) ≤ 1 := by decide +kernel
   have h12 : (1 : Rat) ≤ 2 := by decide +kernel
@@ -362,7 +362,7 @@ theorem area_under_exp_neg_from_one_to_two :
       exact equal_trans (expNegCurve_value_equal_exp 2 h2 t _) (equal_symm (expNegCurve_value_equal_exp 1 h1 t ht)))
   have h01 := equal_trans hleft (area_under_exp_neg_from_zero 1 h1)
   have e1 : add (((expNegCurve 2 h2).restrict 0 1 (Rat.le_refl) h12).area h1)
-      (((expNegCurve 2 h2).restrict 1 2 h1 (Rat.le_refl)).area h12) ≈ sub (ofRat 1) (exp (-2)) :=
+      (((expNegCurve 2 h2).restrict 1 2 h1 (Rat.le_refl)).area h12) ≈ sub (ofRat (1 : Rat)) (exp (-2)) :=
     equal_trans (equal_symm hs) hall
   exact right_equal_sub_of_add_equal e1 h01
 

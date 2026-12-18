@@ -42,9 +42,9 @@ theorem seriesAt_ew (s : Rat) (N : Nat) : seriesAt ew s N = expSum s N := by
     Plain words: e raised to any number, not only a fraction, worked out as tightly as you like.
     Formal: `trigOfNumber` with every coefficient 1; at step n, exp's partial sums at any fraction inside X's step-n
     bracket, taken far enough, sit inside the result's step-n bracket. Mathlib: `Real.exp`. -/
-def expOfNumber (X : Bracket) : Bracket := trigOfNumber ew ew_cases X
+def expOfNumber (X : Bracket Rat) : Bracket Rat := trigOfNumber ew ew_cases X
 
-theorem expOfNumber_holds (X : Bracket) {n : Nat} {s : Rat} (hs : X.Holds n s) {N : Nat}
+theorem expOfNumber_holds (X : Bracket Rat) {n : Nat} {s : Rat} (hs : X.Holds n s) {N : Nat}
     (hN : n + expStart (cutBound X) ≤ N) : (expOfNumber X).Holds n (expSum s N) := by
   rw [← seriesAt_ew]; exact trigOfNumber_holds ew ew_cases X hs hN
 
@@ -57,7 +57,7 @@ theorem expOfNumber_ofRat_equal (t : Rat) : expOfNumber (ofRat t) ≈ exp t := b
   exact ⟨expSum t N, expOfNumber_holds _ (ofRat_holds t n) (by omega), h N (by omega)⟩
 
 /-- Equal numbers get equal e^X. -/
-theorem expOfNumber_congr {X Y : Bracket} (h : X ≈ Y) : expOfNumber X ≈ expOfNumber Y := by
+theorem expOfNumber_congr {X Y : Bracket Rat} (h : X ≈ Y) : expOfNumber X ≈ expOfNumber Y := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
   obtain ⟨s, hX, hY⟩ := shared_point_of_equal h n
@@ -66,7 +66,7 @@ theorem expOfNumber_congr {X Y : Bracket} (h : X ≈ Y) : expOfNumber X ≈ expO
 
 /-- **e^(X + Y) = e^X · e^Y** for numbers: the series product (page 9.2.5.4.4) at fractions inside the brackets.
     Mathlib: `Real.exp_add`. -/
-theorem expOfNumber_add_equal_mul (X Y : Bracket) :
+theorem expOfNumber_add_equal_mul (X Y : Bracket Rat) :
     expOfNumber (add X Y) ≈ mul (expOfNumber X) (expOfNumber Y) := by
   apply yield_equal_by_close_points_at_every_step
   intro n ε hε
@@ -75,14 +75,14 @@ theorem expOfNumber_add_equal_mul (X Y : Bracket) :
   have hc : 0 ≤ size s + size t := Rat.add_nonneg (size_nonneg s) (size_nonneg t)
   obtain ⟨M, hM0, hMs, hMε⟩ := expTerm_eventually_le hc
     (n + expStart (cutBound (add X Y)) + expStart (cutBound X) + expStart (cutBound Y)) hε
-  have hst := expOfNumber_holds (add X Y) (add_holds (holds_lo X n) (holds_lo Y n)) (N := M) (by omega)
-  have a := expOfNumber_holds X (holds_lo X n) (N := M) (by omega)
-  have b := expOfNumber_holds Y (holds_lo Y n) (N := M) (by omega)
+  have hst := expOfNumber_holds (add X Y) (add_holds (holds_lo X n) (holds_lo Y n)) (N := M) (by constructive_linarith)
+  have a := expOfNumber_holds X (holds_lo X n) (N := M) (by constructive_linarith)
+  have b := expOfNumber_holds Y (holds_lo Y n) (N := M) (by constructive_linarith)
   have hg := product_gap_le s t hMs
   refine ⟨_, _, hst, mul_holds a b, ?_, ?_⟩ <;> grind
 
 /-- e^0 = 1, as a number. -/
-theorem expOfNumber_zero_equal_one : expOfNumber (ofRat 0) ≈ ofRat 1 :=
+theorem expOfNumber_zero_equal_one : expOfNumber (ofRat (0 : Rat)) ≈ ofRat (1 : Rat) :=
   equal_trans (expOfNumber_ofRat_equal 0) exp_zero_equal_one
 
 /-! ## t to a number -/
@@ -90,26 +90,26 @@ theorem expOfNumber_zero_equal_one : expOfNumber (ofRat 0) ≈ ofRat 1 :=
 /-- **t to the power of a number** S, for a fraction t > 0: e^(S · log t).
     Plain words: t raised to any number s, not only a fraction, as e to the power s times log t.
     Formal: `powOfNumber t ht S = expOfNumber (mul S (log t ht))`. Mathlib: `Real.rpow` (`Real.rpow_def_of_pos`). -/
-def powOfNumber (t : Rat) (ht : 0 < t) (S : Bracket) : Bracket := expOfNumber (mul S (log t ht))
+def powOfNumber (t : Rat) (ht : 0 < t) (S : Bracket Rat) : Bracket Rat := expOfNumber (mul S (log t ht))
 
 /-- 0 times any number is 0. -/
-theorem zero_mul_equal (X : Bracket) : mul (ofRat 0) X ≈ ofRat 0 := by
+theorem zero_mul_equal (X : Bracket Rat) : mul (ofRat (0 : Rat)) X ≈ ofRat (0 : Rat) := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
   exact ⟨0 * X.lo n, mul_holds (ofRat_holds 0 n) (holds_lo X n), by
     rw [Rat.zero_mul]; exact ofRat_holds 0 n⟩
 
 /-- Equal exponents give equal powers. -/
-theorem powOfNumber_congr (t : Rat) (ht : 0 < t) {S R : Bracket} (h : S ≈ R) :
+theorem powOfNumber_congr (t : Rat) (ht : 0 < t) {S R : Bracket Rat} (h : S ≈ R) :
     powOfNumber t ht S ≈ powOfNumber t ht R :=
   expOfNumber_congr (mul_congr h (equal_refl _))
 
 /-- **t^0 = 1.** Mathlib: `Real.rpow_zero`. -/
-theorem powOfNumber_zero_equal_one (t : Rat) (ht : 0 < t) : powOfNumber t ht (ofRat 0) ≈ ofRat 1 :=
+theorem powOfNumber_zero_equal_one (t : Rat) (ht : 0 < t) : powOfNumber t ht (ofRat (0 : Rat)) ≈ ofRat (1 : Rat) :=
   equal_trans (expOfNumber_congr (zero_mul_equal _)) expOfNumber_zero_equal_one
 
 /-- **t^(S + R) = t^S · t^R** for any two numbers S and R. Mathlib: `Real.rpow_add`. -/
-theorem powOfNumber_add_equal_mul (t : Rat) (ht : 0 < t) (S R : Bracket) :
+theorem powOfNumber_add_equal_mul (t : Rat) (ht : 0 < t) (S R : Bracket Rat) :
     powOfNumber t ht (add S R) ≈ mul (powOfNumber t ht S) (powOfNumber t ht R) := by
   have hd : mul (add S R) (log t ht) ≈ add (mul S (log t ht)) (mul R (log t ht)) :=
     equal_trans (mul_comm _ _) (equal_trans (mul_add _ _ _) (add_congr (mul_comm _ _) (mul_comm _ _)))

@@ -26,11 +26,10 @@ GOALS = [
     ("drop zero",      f"{R} (k a : R)", "circK k a 0 = a"),
     ("slopes two",     f"{R} (k a b : R)", "1 + k * circK k a b = (1 + k * a) * (1 + k * b)"),
     ("slopes three",   f"{R} (k a b c : R)", "1 + k * circK k a (circK k b c) = (1 + k * a) * (1 + k * b) * (1 + k * c)"),
-    ("lift two",       f"{R} (k a b : R)", "lift k (circK k a b) = lift k a ⊚ lift k b"),
-    ("lift three",     f"{R} (k a b c : R)", "lift k (circK k a (circK k b c)) = lift k c ⊚ lift k b ⊚ lift k a"),
-    ("stretch lines",  f"{R} (k a b : R)", "stretch (lift k a ⊚ lift k b) = (1 + k * a) * (1 + k * b)"),
-    ("lines only",     f"{R} (k a b c : R)", "lift k a ⊚ lift k b ⊚ lift k c = lift k c ⊚ lift k b ⊚ lift k a"),
-    ("turn twice",     f"{R} (k c d v : R)", "turn k d (turn k c v) = turn k (circK k c d) v"),
+    ("lift two",       f"{R} (k a b : R)", "view_as_affine_map k (circK k a b) = view_as_affine_map k a ⊚ view_as_affine_map k b"),
+    ("lift three",     f"{R} (k a b c : R)", "view_as_affine_map k (circK k a (circK k b c)) = view_as_affine_map k c ⊚ view_as_affine_map k b ⊚ view_as_affine_map k a"),
+    ("stretch lines",  f"{R} (k a b : R)", "(view_as_affine_map k a ⊚ view_as_affine_map k b).slope = (1 + k * a) * (1 + k * b)"),
+    ("lines only",     f"{R} (k a b c : R)", "view_as_affine_map k a ⊚ view_as_affine_map k b ⊚ view_as_affine_map k c = view_as_affine_map k c ⊚ view_as_affine_map k b ⊚ view_as_affine_map k a"),
     ("climb split",    f"{R} (k a : R) (m n : Nat)", "wpow k a (m + n) = circK k (wpow k a m) (wpow k a n)"),
     ("unfold",         f"{R} (k a b : R)", "circK k a b = a + b + k * a * b"),
     ("dial zero",      f"{R} (a b : R)", "circK 0 a b = a + b"),
@@ -49,14 +48,14 @@ GOALS = [
 # Each move is tried as "the move, then grind on whatever is left" (`<;> grind` does nothing when the move
 # already closed the goal); grind alone is measured last, as the baseline with no move.
 MOVES = [
-    ("circ_ac", "circ_ac"),
+    ("constructive_ac", "constructive_ac"),
     ("yield_equal_chains_by_equal_affine_maps", "(yield_equal_chains_by_equal_affine_maps <;> grind)"),
     ("view_as_composed_affine_maps slopes", "(view_as_composed_affine_maps slopes <;> grind)"),
-    ("fold lines, then circ_ac", "(simp only [← view_as_affine_map_compose]; congr 1; circ_ac)"),
-    ("carry", "(carry <;> grind)"),
-    ("view_as_composition_normal_form, then circ_ac", "(view_as_composition_normal_form; circ_ac)"),
+    ("fold lines, then constructive_ac", "(simp only [← view_as_affine_map_compose]; congr 1; constructive_ac)"),
+    ("view_as_composed_affine_maps", "(view_as_composed_affine_maps <;> grind)"),
+    ("view_as_composition_normal_form, then constructive_ac", "(view_as_composition_normal_form; constructive_ac)"),
     ("view_as_directions_by_removing_positive_scale_factors", "(view_as_directions_by_removing_positive_scale_factors <;> grind)"),
-    ("unfold the operation", "(simp only [circK, turn, chain] <;> grind)"),
+    ("unfold the operation", "(simp only [circK, chain] <;> grind)"),
     ("grind (no move)", "grind"),
 ]
 

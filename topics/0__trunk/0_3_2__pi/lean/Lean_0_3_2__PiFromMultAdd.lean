@@ -6,7 +6,7 @@
   COMPILED with Lean 4.37.0-rc1 against the shared library's FusedAlgebra.Lean_0_1__Base
   (Nov 25, 2026). Companion page and checks: ../pi_checks.py, ../constants_hunt.py.
   To fold into the library: copy to lean-library/FusedAlgebra/Topics/Lean_0_3_2__Pi.lean,
-  add `FusedAlgebra.Topics.Lean_0_3_2__Pi` to build.sh and FusedAlgebra.lean, run ./build.sh.
+  add `FusedAlgebra.Topics.Lean_0_3_2__Pi` to FusedAlgebra.lean's imports, run bash build.sh.
 
   The picture. The circle operation a ◯ b = a + b + ab = (1+a)(1+b) − 1, over the Gaussian
   numbers. The turning law (landscape point p = 0, q = 1) is slope addition

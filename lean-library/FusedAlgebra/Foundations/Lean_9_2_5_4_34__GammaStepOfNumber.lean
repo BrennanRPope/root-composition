@@ -31,67 +31,53 @@ open Moves.Limits.LogAll Moves.Limits.FractionPowers Moves.Limits.ExpOfLog Moves
 open CircleOp.Cube Moves.Limits.Gamma Moves.Limits.ToInfinity Moves.Limits.GammaTForm Moves.Limits.NumberCurves Moves
 open Moves.Limits.GammaOfNumber
 
-/-! ## Bracket tools: identities by points, orders by what is left over -/
+/-! ## Bracket tools: orders by what is left over -/
 
-/-- Two numbers that hold the same fraction at every step are equal. -/
-theorem equal_of_points {x y : Bracket} (h : ∀ n, ∃ p q, x.Holds n p ∧ y.Holds n q ∧ p = q) : x ≈ y :=
-  yield_equal_by_shared_point_at_every_step x y fun n => by
-    obtain ⟨p, q, hp, hq, e⟩ := h n; exact ⟨p, hp, e ▸ hq⟩
-
-/-- Walk a number's build (sums, differences, products, fractions) down to points at step n. -/
-macro "holds_chain" : tactic => `(tactic| repeat (first
-  | with_reducible apply sub_holds | with_reducible apply add_holds | with_reducible apply mul_holds
-  | with_reducible apply neg_holds | with_reducible apply ofRat_holds | apply holds_lo))
-
-/-- An identity of numbers that is an identity of fractions at every step. -/
-macro "bracket_ring" : tactic =>
-  `(tactic| (apply equal_of_points; intro n; apply Exists.intro; apply Exists.intro; refine ⟨?ha, ?hb, ?hc⟩; (case ha => holds_chain); (case hb => holds_chain); (case hc => grind)))
-
-theorem add_nonneg {x y : Bracket} (hx : ofRat 0 ≤ x) (hy : ofRat 0 ≤ y) : ofRat 0 ≤ add x y := fun n => by
+theorem add_nonneg {x y : Bracket Rat} (hx : ofRat (0 : Rat) ≤ x) (hy : ofRat (0 : Rat) ≤ y) : ofRat (0 : Rat) ≤ add x y := fun n => by
   have a := hx n; have b := hy n; simp only [add, ofRat] at a b ⊢; grind
 
 /-- B is at least A when B is A plus something at least 0. -/
-theorem le_of_equal_add {A B N : Bracket} (hN : ofRat 0 ≤ N) (h : B ≈ add A N) : A ≤ B :=
+theorem le_of_equal_add {A B N : Bracket Rat} (hN : ofRat (0 : Rat) ≤ N) (h : B ≈ add A N) : A ≤ B :=
   le_of_equal_le (equal_refl _) (equal_symm h) (le_add_of_zero_le hN)
 
 /-- X ≤ Y when X holds a fraction q m at every step m with q m ≤ Y. -/
-theorem le_of_holds_below {X Y : Bracket} (q : Nat → Rat) (hq : ∀ m, X.Holds m (q m)) (hY : ∀ m, ofRat (q m) ≤ Y) :
+theorem le_of_holds_below {X Y : Bracket Rat} (q : Nat → Rat) (hq : ∀ m, X.Holds m (q m)) (hY : ∀ m, ofRat (q m) ≤ Y) :
     X ≤ Y := fun n => by
   have a := (hq n).1; have b : q n ≤ Y.hi n := hY n n; grind
 
 /-- X ≤ Y when Y holds a fraction q m at every step m with X ≤ q m. -/
-theorem le_of_holds_above {X Y : Bracket} (q : Nat → Rat) (hq : ∀ m, Y.Holds m (q m)) (hX : ∀ m, X ≤ ofRat (q m)) :
+theorem le_of_holds_above {X Y : Bracket Rat} (q : Nat → Rat) (hq : ∀ m, Y.Holds m (q m)) (hX : ∀ m, X ≤ ofRat (q m)) :
     X ≤ Y := fun n => by
   have a := (hq n).2; have b : X.lo n ≤ q n := hX n n; grind
 
-theorem zero_le_ofRat {q : Rat} (h : 0 ≤ q) : ofRat 0 ≤ ofRat q := fun _ => h
+theorem zero_le_ofRat {q : Rat} (h : 0 ≤ q) : ofRat (0 : Rat) ≤ ofRat q := fun _ => h
 
 /-! ## e above its tangent line, for numbers -/
 
 /-- **e above its tangent line** for a number Z ≥ 0: 1 + Z ≤ e^Z. -/
-theorem one_add_le_expOfNumber {Z : Bracket} (hZ : ofRat 0 ≤ Z) : add (ofRat 1) Z ≤ expOfNumber Z :=
+theorem one_add_le_expOfNumber {Z : Bracket Rat} (hZ : ofRat (0 : Rat) ≤ Z) : add (ofRat (1 : Rat)) Z ≤ expOfNumber Z :=
   le_of_holds_below (fun m => 1 + max (Z.lo m) 0)
     (fun m => add_holds (ofRat_holds 1 m) (show Z.Holds m (max (Z.lo m) 0) by
       have := hZ m; have := Z.lo_le_hi m; simp only [ofRat] at *; unfold Holds; constructor <;> grind))
     (fun m => ofRat_one_add_le_expOfNumber (by grind) (RisingFalling.ofRat_max_lo_le Z hZ m))
 
-theorem expOfNumber_neg_mul (Z : Bracket) : mul (expOfNumber (neg Z)) (expOfNumber Z) ≈ ofRat 1 :=
+theorem expOfNumber_neg_mul (Z : Bracket Rat) : mul (expOfNumber (neg Z)) (expOfNumber Z) ≈ ofRat (1 : Rat) :=
   equal_trans (equal_symm (expOfNumber_add_equal_mul _ _))
     (equal_trans (expOfNumber_congr (by bracket_ring)) expOfNumber_zero_equal_one)
 
 /-- **e above its tangent line on the left** for a number Z ≥ 0: 1 − Z ≤ e^(−Z). -/
-theorem one_sub_le_expOfNumber_neg {Z : Bracket} (hZ : ofRat 0 ≤ Z) : sub (ofRat 1) Z ≤ expOfNumber (neg Z) := by
+theorem one_sub_le_expOfNumber_neg {Z : Bracket Rat} (hZ : ofRat (0 : Rat) ≤ Z) : sub (ofRat (1 : Rat)) Z ≤ expOfNumber (neg Z) := by
   refine le_of_holds_below (fun m => 1 - Z.hi m) (fun m => sub_holds (ofRat_holds 1 m) (holds_hi' Z m)) ?_
   intro m
   have hz0 : 0 ≤ Z.hi m := hZ m
-  have hE0 : ofRat 0 ≤ expOfNumber (neg Z) := expOfNumber_nonneg _
+  have hE0 : ofRat (0 : Rat) ≤ expOfNumber (neg Z) := expOfNumber_nonneg _
   by_cases hz : Z.hi m < 1
   · have hpos : 0 < 1 - Z.hi m := by grind
     have e : (1 - Z.hi m)⁻¹ * (1 - Z.hi m) = 1 := yield_equal_one_from_product_with_inverse .first _ (by grind)
     have hc := expOfNumber_le_ofRat (u := Z.hi m) (c := (1 - Z.hi m)⁻¹) hZ (RisingFalling.le_ofRat_hi Z m) hz0 hz
       (by grind)
     -- 1 = e^(−Z)·e^Z ≤ e^(−Z)·c, so 1 − z = (1 − z)·1 ≤ e^(−Z)·c·(1 − z) = e^(−Z)
-    have h1 : ofRat 1 ≤ mul (expOfNumber (neg Z)) (ofRat (1 - Z.hi m)⁻¹) :=
+    have h1 : ofRat (1 : Rat) ≤ mul (expOfNumber (neg Z)) (ofRat (1 - Z.hi m)⁻¹) :=
       le_of_equal_le (expOfNumber_neg_mul Z) (equal_refl _)
         (bracket_mul_le_mul_of_nonneg hE0 (expOfNumber_nonneg Z) (le_refl _) hc)
     have h2 := bracket_mul_le_mul_of_nonneg (zero_le_ofRat (by decide : (0:Rat) ≤ 1))
@@ -103,50 +89,50 @@ theorem one_sub_le_expOfNumber_neg {Z : Bracket} (hZ : ofRat 0 ≤ Z) : sub (ofR
   · exact le_trans (fun _ => show 1 - Z.hi m ≤ (0:Rat) by grind) hE0
 
 
-theorem holds_max_lo (X : Bracket) (hX : ofRat 0 ≤ X) (m : Nat) : X.Holds m (max (X.lo m) 0) := by
+theorem holds_max_lo (X : Bracket Rat) (hX : ofRat (0 : Rat) ≤ X) (m : Nat) : X.Holds m (max (X.lo m) 0) := by
   have h1 : (0:Rat) ≤ X.hi m := hX m; have h2 := X.lo_le_hi m
   show X.lo m ≤ max (X.lo m) 0 ∧ max (X.lo m) 0 ≤ X.hi m; constructor <;> grind
 
-theorem sub_le_sub_left {A B C : Bracket} (h : B ≤ C) : sub A C ≤ sub A B := by
+theorem sub_le_sub_left {A B C : Bracket Rat} (h : B ≤ C) : sub A C ≤ sub A B := by
   intro n; have := h n; have := A.lo_le_hi n; simp only [sub, add, neg] at this ⊢; grind
 
 /-! ## Identities, stated once on plain numbers -/
 
-theorem id_split_mul (S a b : Bracket) : mul S b ≈ add (mul S a) (mul S (sub b a)) := by bracket_ring
+theorem id_split_mul (S a b : Bracket Rat) : mul S b ≈ add (mul S a) (mul S (sub b a)) := by bracket_ring
 
-theorem id_split_mul_neg (S a b : Bracket) : mul S a ≈ add (mul S b) (neg (mul S (sub b a))) := by bracket_ring
+theorem id_split_mul_neg (S a b : Bracket Rat) : mul S a ≈ add (mul S b) (neg (mul S (sub b a))) := by bracket_ring
 
-theorem id_one_add (U S M : Bracket) : mul U (add (ofRat 1) (mul S M)) ≈ add U (mul (mul S U) M) := by bracket_ring
+theorem id_one_add (U S M : Bracket Rat) : mul U (add (ofRat (1 : Rat)) (mul S M)) ≈ add U (mul (mul S U) M) := by bracket_ring
 
-theorem id_one_sub (U S M : Bracket) : add (mul U (sub (ofRat 1) (mul S M))) (mul (mul S U) M) ≈ U := by bracket_ring
+theorem id_one_sub (U S M : Bracket Rat) : add (mul U (sub (ofRat (1 : Rat)) (mul S M))) (mul (mul S U) M) ≈ U := by bracket_ring
 
-theorem id_one_add_w (V : Bracket) (w : Rat) : mul V (ofRat (1 + w)) ≈ add V (mul V (ofRat w)) := by bracket_ring
+theorem id_one_add_w (V : Bracket Rat) (w : Rat) : mul V (ofRat (1 + w)) ≈ add V (mul V (ofRat w)) := by bracket_ring
 
-theorem id_one_sub_w (V : Bracket) (w : Rat) : add (mul V (sub (ofRat 1) (ofRat w))) (mul V (ofRat w)) ≈ V := by
+theorem id_one_sub_w (V : Bracket Rat) (w : Rat) : add (mul V (sub (ofRat (1 : Rat)) (ofRat w))) (mul V (ofRat w)) ≈ V := by
   bracket_ring
 
-theorem le_add_of_equal_add {P Q R X : Bracket} (e : R ≈ add P Q) (h : P ≤ X) : R ≤ add X Q :=
+theorem le_add_of_equal_add {P Q R X : Bracket Rat} (e : R ≈ add P Q) (h : P ≤ X) : R ≤ add X Q :=
   le_of_equal_le (equal_symm e) (equal_refl _) (add_le_add h (le_refl Q))
 
 /-! ## One piece [x, y]: how far t^s rises and e^(−t) falls -/
 
 /-- t^s rises across [x, y] by at least s·x^s·(y − x)/y. -/
-theorem pow_rise_ge (S : Bracket) (hS : ofRat 0 ≤ S) {x y : Rat} (hx : 0 < x) (hy : 0 < y) (hxy : x ≤ y) :
+theorem pow_rise_ge (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {x y : Rat} (hx : 0 < x) (hy : 0 < y) (hxy : x ≤ y) :
     add (powOfNumber x hx S) (mul (mul S (powOfNumber x hx S)) (mul (ofRat (y - x)) (ofRat y⁻¹))) ≤
       powOfNumber y hy S := by
   have hl : ofRat ((y - x) * y⁻¹) ≤ sub (log y hy) (log x hx) := (yield_log_rise_between_inner_and_outer_box_areas hx hxy).1
   have hw : 0 ≤ (y - x) * y⁻¹ :=
     yield_product_keeps_sign_above_zero .weak (by grind) (yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt hy))
-  have hZ : ofRat 0 ≤ mul S (sub (log y hy) (log x hx)) := zero_le_mul hS (le_trans (zero_le_ofRat hw) hl)
+  have hZ : ofRat (0 : Rat) ≤ mul S (sub (log y hy) (log x hx)) := zero_le_mul hS (le_trans (zero_le_ofRat hw) hl)
   have e : powOfNumber y hy S ≈ mul (powOfNumber x hx S) (expOfNumber (mul S (sub (log y hy) (log x hx)))) :=
     equal_trans (expOfNumber_congr (id_split_mul S (log x hx) (log y hy))) (expOfNumber_add_equal_mul _ _)
-  have h1 : add (ofRat 1) (mul S (mul (ofRat (y - x)) (ofRat y⁻¹))) ≤ expOfNumber (mul S (sub (log y hy) (log x hx))) :=
+  have h1 : add (ofRat (1 : Rat)) (mul S (mul (ofRat (y - x)) (ofRat y⁻¹))) ≤ expOfNumber (mul S (sub (log y hy) (log x hx))) :=
     le_trans (add_le_add (le_refl _) (mul_le_mul_left_of_nonneg hS
       (le_of_equal_le (equal_symm (mul_ofRat_equal _ _)) (equal_refl _) hl))) (one_add_le_expOfNumber hZ)
   exact le_of_equal_le (id_one_add _ _ _) (equal_symm e) (mul_le_mul_left_of_nonneg (expOfNumber_nonneg _) h1)
 
 /-- t^s rises across [x, y] by at most s·y^s·(y − x)/x. -/
-theorem pow_rise_le (S : Bracket) (hS : ofRat 0 ≤ S) {x y : Rat} (hx : 0 < x) (hy : 0 < y) (hxy : x ≤ y) :
+theorem pow_rise_le (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {x y : Rat} (hx : 0 < x) (hy : 0 < y) (hxy : x ≤ y) :
     powOfNumber y hy S ≤
       add (powOfNumber x hx S) (mul (mul S (powOfNumber y hy S)) (mul (ofRat (y - x)) (ofRat x⁻¹))) := by
   have hb := yield_log_rise_between_inner_and_outer_box_areas hx hxy
@@ -154,10 +140,10 @@ theorem pow_rise_le (S : Bracket) (hS : ofRat 0 ≤ S) {x y : Rat} (hx : 0 < x) 
   have hu : sub (log y hy) (log x hx) ≤ ofRat ((y - x) * x⁻¹) := hb.2
   have hw : 0 ≤ (y - x) * y⁻¹ :=
     yield_product_keeps_sign_above_zero .weak (by grind) (yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt hy))
-  have hZ : ofRat 0 ≤ mul S (sub (log y hy) (log x hx)) := zero_le_mul hS (le_trans (zero_le_ofRat hw) hl)
+  have hZ : ofRat (0 : Rat) ≤ mul S (sub (log y hy) (log x hx)) := zero_le_mul hS (le_trans (zero_le_ofRat hw) hl)
   have e : powOfNumber x hx S ≈ mul (powOfNumber y hy S) (expOfNumber (neg (mul S (sub (log y hy) (log x hx))))) :=
     equal_trans (expOfNumber_congr (id_split_mul_neg S (log x hx) (log y hy))) (expOfNumber_add_equal_mul _ _)
-  have h1 : sub (ofRat 1) (mul S (mul (ofRat (y - x)) (ofRat x⁻¹))) ≤
+  have h1 : sub (ofRat (1 : Rat)) (mul S (mul (ofRat (y - x)) (ofRat x⁻¹))) ≤
       expOfNumber (neg (mul S (sub (log y hy) (log x hx)))) :=
     le_trans (sub_le_sub_left (mul_le_mul_left_of_nonneg hS
       (le_of_equal_le (equal_refl _) (equal_symm (mul_ofRat_equal _ _)) hu))) (one_sub_le_expOfNumber_neg hZ)
@@ -167,15 +153,15 @@ theorem pow_rise_le (S : Bracket) (hS : ofRat 0 ≤ S) {x y : Rat} (hx : 0 < x) 
 /-- e^(−t) falls across [x, y] by at least e^(−y)·(y − x). -/
 theorem exp_drop_ge {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) : add (exp (-y)) (mul (exp (-y)) (ofRat (y - x))) ≤ exp (-x) := by
   have e : exp (-x) ≈ mul (exp (-y)) (exp (y - x)) := by
-    have := exp_add_equal_mul (-y) (y - x); rwa [show -y + (y - x) = -x by grind] at this
+    have := BracketComputableReals.BracketComputableReal.exact (exp_add_equal_mul (-y) (y - x)); rwa [show -y + (y - x) = -x by grind] at this
   exact le_of_equal_le (id_one_add_w _ _) (equal_symm e)
     (mul_le_mul_left_of_nonneg (exp_neg_between_zero_and_two_over y (by grind)).1 (one_add_le_exp (y - x) (by grind)))
 
 /-- e^(−t) falls across [x, y] by at most e^(−x)·(y − x). -/
 theorem exp_drop_le {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) : exp (-x) ≤ add (exp (-y)) (mul (exp (-x)) (ofRat (y - x))) := by
   have e : exp (-y) ≈ mul (exp (-x)) (exp (-(y - x))) := by
-    have := exp_add_equal_mul (-x) (-(y - x)); rwa [show -x + -(y - x) = -y by grind] at this
-  have h1 : sub (ofRat 1) (ofRat (y - x)) ≤ exp (-(y - x)) :=
+    have := BracketComputableReals.BracketComputableReal.exact (exp_add_equal_mul (-x) (-(y - x))); rwa [show -x + -(y - x) = -y by grind] at this
+  have h1 : sub (ofRat (1 : Rat)) (ofRat (y - x)) ≤ exp (-(y - x)) :=
     le_of_equal_le (equal_refl _)
       (equal_trans (expOfNumber_congr ((equal_ofRat_iff _ _).2 fun n => neg_holds (ofRat_holds _ n)))
         (expOfNumber_ofRat_equal _))
@@ -206,13 +192,13 @@ theorem rising_falling_area_between_corner_boxes {a b : Rat} (R : RisingFalling 
       (fun m => mul_holds (mul_holds (holds_hi' _ m) (holds_hi' _ m)) (ofRat_holds _ m))
       (fun m => rising_falling_area_at_most_corner_box R (RisingFalling.le_ofRat_hi _ m) (RisingFalling.le_ofRat_hi _ m))
 
-theorem neg_anti {x y : Bracket} (h : x ≤ y) : neg y ≤ neg x := fun n => by
+theorem neg_anti {x y : Bracket Rat} (h : x ≤ y) : neg y ≤ neg x := fun n => by
   have := h n; simp only [neg]; grind
 
 /-! ## The two slicings of one region -/
 
 /-- t^s·e^(−t) on [a, b], 0 < a: rising t^s times falling e^(−t). -/
-def stepShape (S : Bracket) (hS : ofRat 0 ≤ S) {a b : Rat} (ha : 0 < a) (hab : a ≤ b) : RisingFalling a b where
+def stepShape (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {a b : Rat} (ha : 0 < a) (hab : a ≤ b) : RisingFalling a b where
   le := hab
   rising t ht := powOfNumber t (pos_of_ge ha ht.1) S
   falling t _ := exp (-t)
@@ -222,32 +208,32 @@ def stepShape (S : Bracket) (hS : ofRat 0 ≤ S) {a b : Rat} (ha : 0 < a) (hab :
   falls _ _ hx _ hxy := exp_neg_antitone (Rat.le_of_lt (pos_of_ge ha hx.1)) hxy
 
 /-- The area under t^s·e^(−t) on [a, b]. -/
-def stepPiece (S : Bracket) (hS : ofRat 0 ≤ S) {a b : Rat} (ha : 0 < a) (hab : a ≤ b) : Bracket :=
+def stepPiece (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {a b : Rat} (ha : 0 < a) (hab : a ≤ b) : Bracket Rat :=
   (stepShape S hS ha hab).toBoxHeights.area
 
 /-- The corner t^s·e^(−t) of the region at one end. -/
-def cornerTerm (S : Bracket) {t : Rat} (ht : 0 < t) : Bracket := mul (powOfNumber t ht S) (exp (-t))
+def cornerTerm (S : Bracket Rat) {t : Rat} (ht : 0 < t) : Bracket Rat := mul (powOfNumber t ht S) (exp (-t))
 
 /-! ## The strips stack into one box -/
 
 /-- A running sum of numbers. -/
-def bsum (g : Nat → Bracket) : Nat → Bracket
-  | 0 => ofRat 0
+def bsum (g : Nat → Bracket Rat) : Nat → Bracket Rat
+  | 0 => ofRat (0 : Rat)
   | k + 1 => add (bsum g k) (g k)
 
-theorem id_stack_step (R0 R R' F0 F F' : Bracket) :
-    sub (sub (mul (ofRat 2) (mul R' F0)) (mul R0 F0)) (mul R' F') ≈
-      add (add (sub (sub (mul (ofRat 2) (mul R F0)) (mul R0 F0)) (mul R F)) (sub (mul R' F) (mul R F')))
+theorem id_stack_step (R0 R R' F0 F F' : Bracket Rat) :
+    sub (sub (mul (ofRat (2 : Rat)) (mul R' F0)) (mul R0 F0)) (mul R' F') ≈
+      add (add (sub (sub (mul (ofRat (2 : Rat)) (mul R F0)) (mul R0 F0)) (mul R F)) (sub (mul R' F) (mul R F')))
         (mul (sub R' R) (add (sub F0 F) (sub F0 F'))) := by bracket_ring
 
-theorem id_stack_zero (R F : Bracket) : sub (sub (mul (ofRat 2) (mul R F)) (mul R F)) (mul R F) ≈ ofRat 0 := by
+theorem id_stack_zero (R F : Bracket Rat) : sub (sub (mul (ofRat (2 : Rat)) (mul R F)) (mul R F)) (mul R F) ≈ ofRat (0 : Rat) := by
   bracket_ring
 
-theorem id_stack_end (R0 R F0 F : Bracket) :
-    mul (ofRat 2) (mul R F0) ≈ add (sub (sub (mul (ofRat 2) (mul R F0)) (mul R0 F0)) (mul R F)) (add (mul R0 F0) (mul R F)) := by
+theorem id_stack_end (R0 R F0 F : Bracket Rat) :
+    mul (ofRat (2 : Rat)) (mul R F0) ≈ add (sub (sub (mul (ofRat (2 : Rat)) (mul R F0)) (mul R0 F0)) (mul R F)) (add (mul R0 F0) (mul R F)) := by
   bracket_ring
 
-theorem anti_from_steps (f : Nat → Bracket) (hf : ∀ k, f (k + 1) ≤ f k) : ∀ k, f k ≤ f 0
+theorem anti_from_steps (f : Nat → Bracket Rat) (hf : ∀ k, f (k + 1) ≤ f k) : ∀ k, f k ≤ f 0
   | 0 => le_refl _
   | k + 1 => le_trans (hf k) (anti_from_steps f hf k)
 
@@ -262,11 +248,11 @@ Formal: for r, f : ℕ → ℝ≥0 with r monotone and f antitone,
 parts (Abel summation); Mathlib's nearest is `Finset.sum_range_by_parts`.
     Was: yield rising falling gaps stack into one box (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
   -/
-theorem yield_successive_cross_product_sum_at_most_twice_end_product (r f : Nat → Bracket) (hr0 : ∀ k, ofRat 0 ≤ r k)
-    (hf0 : ∀ k, ofRat 0 ≤ f k) (hr : ∀ k, r k ≤ r (k + 1)) (hf : ∀ k, f (k + 1) ≤ f k) (k : Nat) :
-    bsum (fun i => sub (mul (r (i + 1)) (f i)) (mul (r i) (f (i + 1)))) k ≤ mul (ofRat 2) (mul (r k) (f 0)) := by
+theorem yield_successive_cross_product_sum_at_most_twice_end_product (r f : Nat → Bracket Rat) (hr0 : ∀ k, ofRat (0 : Rat) ≤ r k)
+    (hf0 : ∀ k, ofRat (0 : Rat) ≤ f k) (hr : ∀ k, r k ≤ r (k + 1)) (hf : ∀ k, f (k + 1) ≤ f k) (k : Nat) :
+    bsum (fun i => sub (mul (r (i + 1)) (f i)) (mul (r i) (f (i + 1)))) k ≤ mul (ofRat (2 : Rat)) (mul (r k) (f 0)) := by
   have hfa := anti_from_steps f hf
-  let T : Nat → Bracket := fun k => sub (sub (mul (ofRat 2) (mul (r k) (f 0))) (mul (r 0) (f 0))) (mul (r k) (f k))
+  let T : Nat → Bracket Rat := fun k => sub (sub (mul (ofRat (2 : Rat)) (mul (r k) (f 0))) (mul (r 0) (f 0))) (mul (r k) (f k))
   have run : ∀ k, bsum (fun i => sub (mul (r (i + 1)) (f i)) (mul (r i) (f (i + 1)))) k ≤ T k := by
     intro k
     induction k with
@@ -293,13 +279,13 @@ theorem gridAt_le_succ {a w : Rat} (hw : 0 ≤ w) (k : Nat) : gridAt a w k ≤ g
 
 theorem gridAt_pos {a w : Rat} (ha : 0 < a) (hw : 0 ≤ w) (k : Nat) : 0 < gridAt a w k := lt_le_trans ha (le_gridAt hw k)
 
-theorem id_gap_join {P P1 P2 Q Q1 Q2 : Bracket} (S Ea Eb Ec : Bracket) (hP : P ≈ add P1 P2) (hQ : Q ≈ add Q1 Q2) :
+theorem id_gap_join {P P1 P2 Q Q1 Q2 : Bracket Rat} (S Ea Eb Ec : Bracket Rat) (hP : P ≈ add P1 P2) (hQ : Q ≈ add Q1 Q2) :
     sub (sub P (mul S Q)) (sub Ea Ec) ≈
       add (sub (sub P1 (mul S Q1)) (sub Ea Eb)) (sub (sub P2 (mul S Q2)) (sub Eb Ec)) := by
   refine equal_trans (add_congr (add_congr hP (neg_congr (mul_congr (equal_refl S) hQ))) (equal_refl _)) ?_
   bracket_ring
 
-theorem chain_step {G G' g B b : Bracket} (e : G' ≈ add G g) (h : neg B ≤ G ∧ G ≤ B) (hg : neg b ≤ g ∧ g ≤ b) :
+theorem chain_step {G G' g B b : Bracket Rat} (e : G' ≈ add G g) (h : neg B ≤ G ∧ G ≤ B) (hg : neg b ≤ g ∧ g ≤ b) :
     neg (add B b) ≤ G' ∧ G' ≤ add B b := by
   constructor
   · refine le_of_equal_le (equal_refl _) (equal_symm e) (le_trans ?_ (add_le_add h.1 hg.1))
@@ -307,8 +293,8 @@ theorem chain_step {G G' g B b : Bracket} (e : G' ≈ add G g) (h : neg B ≤ G 
   · exact le_of_equal_le (equal_symm e) (equal_refl _) (add_le_add h.2 hg.2)
 
 /-- A number caught within ±(c/(N+1))·K for every N is 0. -/
-theorem equal_zero_of_within_shrinking (X K : Bracket) (hK : ofRat 0 ≤ K) {c : Rat} (hc : 0 ≤ c)
-    (h : ∀ N, neg (mul (ofRat (c * overNext N)) K) ≤ X ∧ X ≤ mul (ofRat (c * overNext N)) K) : X ≈ ofRat 0 := by
+theorem equal_zero_of_within_shrinking (X K : Bracket Rat) (hK : ofRat (0 : Rat) ≤ K) {c : Rat} (hc : 0 ≤ c)
+    (h : ∀ N, neg (mul (ofRat (c * overNext N)) K) ≤ X ∧ X ≤ mul (ofRat (c * overNext N)) K) : X ≈ ofRat (0 : Rat) := by
   have hκ : (0:Rat) ≤ K.hi 0 := hK 0
   have box : ∀ N, mul (ofRat (c * overNext N)) K ≤ ofRat (c * overNext N * K.hi 0) := fun N =>
     le_of_equal_le (equal_refl _) (mul_ofRat_equal _ _)
@@ -339,7 +325,7 @@ theorem equal_zero_of_within_shrinking (X K : Bracket) (hK : ofRat 0 ≤ K) {c :
     have := this δ hδ
     grind
 
-theorem id_by_parts {P Q Ea Eb : Bracket} (S : Bracket) (h : sub (sub P (mul S Q)) (sub Ea Eb) ≈ ofRat 0) :
+theorem id_by_parts {P Q Ea Eb : Bracket Rat} (S : Bracket Rat) (h : sub (sub P (mul S Q)) (sub Ea Eb) ≈ ofRat (0 : Rat)) :
     P ≈ add (mul S Q) (sub Ea Eb) := by
   have e : P ≈ add (sub (sub P (mul S Q)) (sub Ea Eb)) (add (mul S Q) (sub Ea Eb)) := by bracket_ring
   refine equal_trans e (equal_trans (add_congr h (equal_refl _)) ?_)
@@ -358,20 +344,20 @@ Formal: U ↑, V ↓ on [a, b], U' = scale·R₁·F₁ and −V' = R₂·F₂ wi
 stated without derivatives as two-sided difference bounds on every subinterval. -/
 structure ByPartsCurves (a b : Rat) where
   le : a ≤ b
-  scale : Bracket
-  scale_nonneg : ofRat 0 ≤ scale
+  scale : Bracket Rat
+  scale_nonneg : ofRat (0 : Rat) ≤ scale
   rising : Heights a b
   falling : Heights a b
   rate_rising : Heights a b
   rate_falling : Heights a b
   drop_rising : Heights a b
   drop_falling : Heights a b
-  rising_nonneg : ∀ t ht, ofRat 0 ≤ rising t ht
-  falling_nonneg : ∀ t ht, ofRat 0 ≤ falling t ht
-  rate_rising_nonneg : ∀ t ht, ofRat 0 ≤ rate_rising t ht
-  rate_falling_nonneg : ∀ t ht, ofRat 0 ≤ rate_falling t ht
-  drop_rising_nonneg : ∀ t ht, ofRat 0 ≤ drop_rising t ht
-  drop_falling_nonneg : ∀ t ht, ofRat 0 ≤ drop_falling t ht
+  rising_nonneg : ∀ t ht, ofRat (0 : Rat) ≤ rising t ht
+  falling_nonneg : ∀ t ht, ofRat (0 : Rat) ≤ falling t ht
+  rate_rising_nonneg : ∀ t ht, ofRat (0 : Rat) ≤ rate_rising t ht
+  rate_falling_nonneg : ∀ t ht, ofRat (0 : Rat) ≤ rate_falling t ht
+  drop_rising_nonneg : ∀ t ht, ofRat (0 : Rat) ≤ drop_rising t ht
+  drop_falling_nonneg : ∀ t ht, ofRat (0 : Rat) ≤ drop_falling t ht
   rate_rising_rises : ∀ x y hx hy, x ≤ y → rate_rising x hx ≤ rate_rising y hy
   rate_falling_falls : ∀ x y hx hy, x ≤ y → rate_falling y hy ≤ rate_falling x hx
   drop_rising_rises : ∀ x y hx hy, x ≤ y → drop_rising x hx ≤ drop_rising y hy
@@ -390,7 +376,7 @@ variable {a b : Rat} (C : ByPartsCurves a b)
 theorem inside {x y t : Rat} (hx : a ≤ x) (hy : y ≤ b) (ht : x ≤ t ∧ t ≤ y) : a ≤ t ∧ t ≤ b :=
   ⟨Rat.le_trans hx ht.1, Rat.le_trans ht.2 hy⟩
 
-theorem rate_box_nonneg {x y : Rat} (hxy : x ≤ y) (P : Bracket) (hP : ofRat 0 ≤ P) : ofRat 0 ≤ mul P (ofRat (y - x)) :=
+theorem rate_box_nonneg {x y : Rat} (hxy : x ≤ y) (P : Bracket Rat) (hP : ofRat (0 : Rat) ≤ P) : ofRat (0 : Rat) ≤ mul P (ofRat (y - x)) :=
   zero_le_mul hP (zero_le_ofRat (by grind))
 
 /-- U rises: read off `rise_between`. -/
@@ -426,21 +412,21 @@ def downOn {x y : Rat} (hx : a ≤ x) (hxy : x ≤ y) (hy : y ≤ b) : RisingFal
     (C.rate_falling_falls _ _ _ _ h) (C.falling_falls _ _ _ _ h)
 
 /-- The corner U·V at one point. -/
-def cornerAt (t : Rat) (ht : a ≤ t ∧ t ≤ b) : Bracket := mul (C.rising t ht) (C.falling t ht)
+def cornerAt (t : Rat) (ht : a ≤ t ∧ t ≤ b) : Bracket Rat := mul (C.rising t ht) (C.falling t ht)
 
 /-- The by-parts gap on [x, y]: across − scale·down − (corner at x − corner at y). -/
-def gapOn {x y : Rat} (hx : a ≤ x) (hxy : x ≤ y) (hy : y ≤ b) : Bracket :=
+def gapOn {x y : Rat} (hx : a ≤ x) (hxy : x ≤ y) (hy : y ≤ b) : Bracket Rat :=
   sub (sub (C.acrossOn hx hxy hy).toBoxHeights.area (mul C.scale (C.downOn hx hxy hy).toBoxHeights.area))
     (sub (C.cornerAt x ⟨hx, Rat.le_trans hxy hy⟩) (C.cornerAt y ⟨Rat.le_trans hx hxy, hy⟩))
 
 /-- The two corner gaps on [x, y], at two points: across's and down's. -/
-def crossPair (x y : Rat) (hx : a ≤ x ∧ x ≤ b) (hy : a ≤ y ∧ y ≤ b) : Bracket :=
+def crossPair (x y : Rat) (hx : a ≤ x ∧ x ≤ b) (hy : a ≤ y ∧ y ≤ b) : Bracket Rat :=
   add (sub (mul (mul (C.rising y hy) (C.drop_rising y hy)) (C.drop_falling x hx))
       (mul (mul (C.rising x hx) (C.drop_rising x hx)) (C.drop_falling y hy)))
     (mul C.scale (sub (mul (C.rate_rising y hy) (mul (C.rate_falling x hx) (C.falling x hx)))
       (mul (C.rate_rising x hx) (mul (C.rate_falling y hy) (C.falling y hy)))))
 
-theorem crossPair_nonneg (x y : Rat) (hx hy) (h : x ≤ y) : ofRat 0 ≤ C.crossPair x y hx hy := by
+theorem crossPair_nonneg (x y : Rat) (hx hy) (h : x ≤ y) : ofRat (0 : Rat) ≤ C.crossPair x y hx hy := by
   unfold crossPair
   exact add_nonneg
     (zero_le_sub_of_le (bracket_mul_le_mul_of_nonneg (zero_le_mul (C.rising_nonneg _ _) (C.drop_rising_nonneg _ _))
@@ -455,9 +441,9 @@ theorem crossPair_nonneg (x y : Rat) (hx hy) (h : x ≤ y) : ofRat 0 ≤ C.cross
 end ByPartsCurves
 
 /-- On one piece the by-parts gap is at most the width times the two corner gaps (plain algebra). -/
-theorem by_parts_gap_le {A1 A0 S Ux Uy Vx Vy R1x R1y F1x F1y R2x R2y F2x F2y W : Bracket}
-    (hS : ofRat 0 ≤ S) (hUx : ofRat 0 ≤ Ux) (hVy : ofRat 0 ≤ Vy) (hR1y : ofRat 0 ≤ R1y) (hF1x : ofRat 0 ≤ F1x)
-    (hW : ofRat 0 ≤ W)
+theorem by_parts_gap_le {A1 A0 S Ux Uy Vx Vy R1x R1y F1x F1y R2x R2y F2x F2y W : Bracket Rat}
+    (hS : ofRat (0 : Rat) ≤ S) (hUx : ofRat (0 : Rat) ≤ Ux) (hVy : ofRat (0 : Rat) ≤ Vy) (hR1y : ofRat (0 : Rat) ≤ R1y) (hF1x : ofRat (0 : Rat) ≤ F1x)
+    (hW : ofRat (0 : Rat) ≤ W)
     (hA1 : A1 ≤ mul (mul (mul Uy R2y) F2x) W) (hA0 : mul (mul R1x (mul F1y Vy)) W ≤ A0)
     (hV : add Vy (mul (mul R2x F2y) W) ≤ Vx) (hU : Uy ≤ add Ux (mul (mul S (mul R1y F1x)) W)) (hVV : Vy ≤ Vx) :
     sub (sub A1 (mul S A0)) (sub (mul Ux Vx) (mul Uy Vy)) ≤
@@ -473,9 +459,9 @@ theorem by_parts_gap_le {A1 A0 S Ux Uy Vx Vy R1x R1y F1x F1y R2x R2y F2x F2y W :
   · bracket_ring
 
 /-- On one piece the by-parts gap is at least minus the width times the two corner gaps (plain algebra). -/
-theorem neg_by_parts_gap_le {A1 A0 S Ux Uy Vx Vy R1x R1y F1x F1y R2x R2y F2x F2y W : Bracket}
-    (hS : ofRat 0 ≤ S) (hUx : ofRat 0 ≤ Ux) (hVy : ofRat 0 ≤ Vy) (hR2y : ofRat 0 ≤ R2y) (hF2x : ofRat 0 ≤ F2x)
-    (hW : ofRat 0 ≤ W)
+theorem neg_by_parts_gap_le {A1 A0 S Ux Uy Vx Vy R1x R1y F1x F1y R2x R2y F2x F2y W : Bracket Rat}
+    (hS : ofRat (0 : Rat) ≤ S) (hUx : ofRat (0 : Rat) ≤ Ux) (hVy : ofRat (0 : Rat) ≤ Vy) (hR2y : ofRat (0 : Rat) ≤ R2y) (hF2x : ofRat (0 : Rat) ≤ F2x)
+    (hW : ofRat (0 : Rat) ≤ W)
     (hA1 : mul (mul (mul Ux R2x) F2y) W ≤ A1) (hA0 : A0 ≤ mul (mul R1y (mul F1x Vx)) W)
     (hV : Vx ≤ add Vy (mul (mul R2y F2x) W)) (hU : add Ux (mul (mul S (mul R1x F1y)) W) ≤ Uy) (hUU : Ux ≤ Uy) :
     neg (mul W (add (sub (mul (mul Uy R2y) F2x) (mul (mul Ux R2x) F2y))
@@ -500,7 +486,7 @@ theorem piece_gap {x y : Rat} (hx : a ≤ x) (hxy : x ≤ y) (hy : y ≤ b) :
       C.gapOn hx hxy hy ≤ mul (ofRat (y - x)) (C.crossPair x y ⟨hx, Rat.le_trans hxy hy⟩ ⟨Rat.le_trans hx hxy, hy⟩) := by
   have Ca := rising_falling_area_between_corner_boxes (C.acrossOn hx hxy hy)
   have Cd := rising_falling_area_between_corner_boxes (C.downOn hx hxy hy)
-  have hW : ofRat 0 ≤ ofRat (y - x) := zero_le_ofRat (by grind)
+  have hW : ofRat (0 : Rat) ≤ ofRat (y - x) := zero_le_ofRat (by grind)
   have Ux := inside hx hy ⟨Rat.le_refl, hxy⟩
   have Uy := inside hx hy ⟨hxy, Rat.le_refl⟩
   constructor
@@ -546,9 +532,9 @@ theorem gapOn_congr {x x' y y' : Rat} (h1 : x = x') (h2 : y = y') (hx : a ≤ x)
     (hx' : a ≤ x') (hxy' : x' ≤ y') (hy' : y' ≤ b) : C.gapOn hx hxy hy ≈ C.gapOn hx' hxy' hy' := by
   subst h1; subst h2; exact equal_refl _
 
-theorem bsum_add_scaled (c1 c2 : Nat → Bracket) (S : Bracket) : ∀ k,
+theorem bsum_add_scaled (c1 c2 : Nat → Bracket Rat) (S : Bracket Rat) : ∀ k,
     bsum (fun i => add (c1 i) (mul S (c2 i))) k ≈ add (bsum c1 k) (mul S (bsum c2 k))
-  | 0 => by show ofRat 0 ≈ add (ofRat 0) (mul S (ofRat 0)); bracket_ring
+  | 0 => by show ofRat (0 : Rat) ≈ add (ofRat (0 : Rat)) (mul S (ofRat (0 : Rat))); bracket_ring
   | k + 1 => by
     show add (bsum (fun i => add (c1 i) (mul S (c2 i))) k) (add (c1 k) (mul S (c2 k))) ≈
       add (add (bsum c1 k) (c1 k)) (mul S (add (bsum c2 k) (c2 k)))
@@ -561,7 +547,7 @@ section Grid
 variable {w : Rat} (hw : 0 ≤ w)
 
 /-- The corner gaps on the k-th grid piece. -/
-def gridCross (k : Nat) : Bracket :=
+def gridCross (k : Nat) : Bracket Rat :=
   C.crossPair (C.gridIn w k) (C.gridIn w (k + 1)) (C.gridIn_inside hw k) (C.gridIn_inside hw (k + 1))
 
 /-- The by-parts gap from the first grid point to the k-th stays within ± w times the stacked corner gaps. -/
@@ -576,11 +562,11 @@ theorem gap_within_stack : ∀ k,
     have P := C.piece_gap (C.gridIn_inside hw 0).1 (C.gridIn_from_start hw 0) (C.gridIn_inside hw 0).2
     have z : mul (ofRat (C.gridIn w 0 - C.gridIn w 0))
         (C.crossPair _ _ ⟨(C.gridIn_inside hw 0).1, Rat.le_trans (C.gridIn_from_start hw 0) (C.gridIn_inside hw 0).2⟩
-          ⟨Rat.le_trans (C.gridIn_inside hw 0).1 (C.gridIn_from_start hw 0), (C.gridIn_inside hw 0).2⟩) ≈ ofRat 0 :=
+          ⟨Rat.le_trans (C.gridIn_inside hw 0).1 (C.gridIn_from_start hw 0), (C.gridIn_inside hw 0).2⟩) ≈ ofRat (0 : Rat) :=
       equal_trans (mul_congr ((equal_ofRat_iff _ _).2 fun n => by
         show (C.gridIn w 0 - C.gridIn w 0) ≤ 0 ∧ (0:Rat) ≤ C.gridIn w 0 - C.gridIn w 0
         grind) (equal_refl _)) (zero_mul_equal _)
-    have z2 : mul (ofRat w) (ofRat 0) ≈ ofRat 0 := by bracket_ring
+    have z2 : mul (ofRat w) (ofRat (0 : Rat)) ≈ ofRat (0 : Rat) := by bracket_ring
     constructor
     · exact le_trans (le_of_equal_le (neg_congr (equal_symm z2)) (neg_congr (equal_symm z)) (le_refl _)) P.1
     · exact le_trans P.2 (le_of_equal_le (equal_symm z) (equal_symm z2) (le_refl _))
@@ -588,7 +574,7 @@ theorem gap_within_stack : ∀ k,
     have J := C.gapOn_join (C.gridIn_inside hw 0).1 (C.gridIn_from_start hw k) (C.gridIn_le_succ hw k)
       (C.gridIn_inside hw (k + 1)).2
     have P := C.piece_gap (C.gridIn_inside hw k).1 (C.gridIn_le_succ hw k) (C.gridIn_inside hw (k + 1)).2
-    have c0 : ofRat 0 ≤ C.gridCross hw k := C.crossPair_nonneg _ _ _ _ (C.gridIn_le_succ hw k)
+    have c0 : ofRat (0 : Rat) ≤ C.gridCross hw k := C.crossPair_nonneg _ _ _ _ (C.gridIn_le_succ hw k)
     have wide : mul (ofRat (C.gridIn w (k + 1) - C.gridIn w k)) (C.gridCross hw k) ≤ mul (ofRat w) (C.gridCross hw k) :=
       bracket_mul_le_mul_of_nonneg (zero_le_ofRat (by have := C.gridIn_le_succ hw k; grind)) c0
         (Moves.Limits.GammaFractions.ofRat_le_ofRat (C.gridIn_step_le hw k)) (le_refl _)
@@ -603,13 +589,13 @@ theorem gap_within_stack : ∀ k,
 end Grid
 
 /-- The by-parts gap on the whole of [a, b] is 0. -/
-theorem gapOn_whole_equal_zero : C.gapOn Rat.le_refl C.le Rat.le_refl ≈ ofRat 0 := by
+theorem gapOn_whole_equal_zero : C.gapOn Rat.le_refl C.le Rat.le_refl ≈ ofRat (0 : Rat) := by
   have ha : a ≤ a ∧ a ≤ b := ⟨Rat.le_refl, C.le⟩
   have hb : a ≤ b ∧ b ≤ b := ⟨C.le, Rat.le_refl⟩
-  let K : Bracket := add (mul (ofRat 2) (mul (mul (C.rising b hb) (C.drop_rising b hb)) (C.drop_falling a ha)))
-    (mul C.scale (mul (ofRat 2) (mul (C.rate_rising b hb) (mul (C.rate_falling a ha) (C.falling a ha)))))
-  have two : ofRat 0 ≤ ofRat (2:Rat) := zero_le_ofRat (by decide)
-  have hK : ofRat 0 ≤ K := add_nonneg (zero_le_mul two (zero_le_mul (zero_le_mul (C.rising_nonneg _ _)
+  let K : Bracket Rat := add (mul (ofRat (2 : Rat)) (mul (mul (C.rising b hb) (C.drop_rising b hb)) (C.drop_falling a ha)))
+    (mul C.scale (mul (ofRat (2 : Rat)) (mul (C.rate_rising b hb) (mul (C.rate_falling a ha) (C.falling a ha)))))
+  have two : ofRat (0 : Rat) ≤ ofRat (2:Rat) := zero_le_ofRat (by decide)
+  have hK : ofRat (0 : Rat) ≤ K := add_nonneg (zero_le_mul two (zero_le_mul (zero_le_mul (C.rising_nonneg _ _)
       (C.drop_rising_nonneg _ _)) (C.drop_falling_nonneg _ _)))
     (zero_le_mul C.scale_nonneg (zero_le_mul two (zero_le_mul (C.rate_rising_nonneg _ _)
       (zero_le_mul (C.rate_falling_nonneg _ _) (C.falling_nonneg _ _)))))
@@ -642,16 +628,16 @@ theorem gapOn_whole_equal_zero : C.gapOn Rat.le_refl C.le Rat.le_refl ≈ ofRat 
       (C.rate_falling_falls _ _ _ _ (C.gridIn_le_succ hw k)) (C.falling_falls _ _ _ _ (C.gridIn_le_succ hw k))) (N + 1)
   have hNb : g (N + 1) ≤ b := (gi (N + 1)).2
   have h0a : a ≤ g 0 := (gi 0).1
-  have m1 : mul (ofRat 2) (mul (mul (C.rising (g (N + 1)) (gi (N + 1))) (C.drop_rising (g (N + 1)) (gi (N + 1))))
+  have m1 : mul (ofRat (2 : Rat)) (mul (mul (C.rising (g (N + 1)) (gi (N + 1))) (C.drop_rising (g (N + 1)) (gi (N + 1))))
       (C.drop_falling (g 0) (gi 0))) ≤
-      mul (ofRat 2) (mul (mul (C.rising b hb) (C.drop_rising b hb)) (C.drop_falling a ha)) :=
+      mul (ofRat (2 : Rat)) (mul (mul (C.rising b hb) (C.drop_rising b hb)) (C.drop_falling a ha)) :=
     mul_le_mul_left_of_nonneg two (bracket_mul_le_mul_of_nonneg (zero_le_mul (C.rising_nonneg _ _)
       (C.drop_rising_nonneg _ _)) (C.drop_falling_nonneg _ _) (bracket_mul_le_mul_of_nonneg (C.rising_nonneg _ _)
       (C.drop_rising_nonneg _ _) (C.rising_rises _ _ _ _ hNb) (C.drop_rising_rises _ _ _ _ hNb))
       (C.drop_falling_falls _ _ _ _ h0a))
-  have m2 : mul (ofRat 2) (mul (C.rate_rising (g (N + 1)) (gi (N + 1)))
+  have m2 : mul (ofRat (2 : Rat)) (mul (C.rate_rising (g (N + 1)) (gi (N + 1)))
       (mul (C.rate_falling (g 0) (gi 0)) (C.falling (g 0) (gi 0)))) ≤
-      mul (ofRat 2) (mul (C.rate_rising b hb) (mul (C.rate_falling a ha) (C.falling a ha))) :=
+      mul (ofRat (2 : Rat)) (mul (C.rate_rising b hb) (mul (C.rate_falling a ha) (C.falling a ha))) :=
     mul_le_mul_left_of_nonneg two (bracket_mul_le_mul_of_nonneg (C.rate_rising_nonneg _ _)
       (zero_le_mul (C.rate_falling_nonneg _ _) (C.falling_nonneg _ _)) (C.rate_rising_rises _ _ _ _ hNb)
       (bracket_mul_le_mul_of_nonneg (C.rate_falling_nonneg _ _) (C.falling_nonneg _ _)
@@ -696,7 +682,7 @@ end ByPartsCurves
 /-! ## The Γ step's setting: t^s times e^(−t) -/
 
 /-- t^s and e^(−t) on [a, b], 0 < a, with their rates: t^s rises at s·t^s·(1/t), e^(−t) falls at 1·e^(−t). -/
-def powerTimesExp (S : Bracket) (hS : ofRat 0 ≤ S) {a b : Rat} (ha : 0 < a) (hab : a ≤ b) : ByPartsCurves a b where
+def powerTimesExp (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {a b : Rat} (ha : 0 < a) (hab : a ≤ b) : ByPartsCurves a b where
   le := hab
   scale := S
   scale_nonneg := hS
@@ -704,7 +690,7 @@ def powerTimesExp (S : Bracket) (hS : ofRat 0 ≤ S) {a b : Rat} (ha : 0 < a) (h
   falling t _ := exp (-t)
   rate_rising t ht := powOfNumber t (pos_of_ge ha ht.1) S
   rate_falling t _ := ofRat t⁻¹
-  drop_rising _ _ := ofRat 1
+  drop_rising _ _ := ofRat (1 : Rat)
   drop_falling t _ := exp (-t)
   rising_nonneg _ _ := expOfNumber_nonneg _
   falling_nonneg _ ht := (exp_neg_between_zero_and_two_over _ (Rat.le_of_lt (pos_of_ge ha ht.1))).1
@@ -727,42 +713,42 @@ def powerTimesExp (S : Bracket) (hS : ofRat 0 ≤ S) {a b : Rat} (ha : 0 < a) (h
 under t^(s−1)·e^(−t), plus a^s·e^(−a), minus b^s·e^(−b) (Γ(s + 1) = s·Γ(s) on a piece).
     Was: yield power times exp area by parts (now this setting of yield area by parts, Brennan's move review,
     Dec 14, 2026: "Generalize it"). -/
-theorem yield_area_by_parts_of_power_times_exp (S : Bracket) (hS : ofRat 0 ≤ S) {a b : Rat} (ha : 0 < a) (hab : a ≤ b) :
+theorem yield_area_by_parts_of_power_times_exp (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {a b : Rat} (ha : 0 < a) (hab : a ≤ b) :
     stepPiece S hS ha hab ≈
       add (mul S (gammaPiece S hS ha hab)) (sub (cornerTerm S ha) (cornerTerm S (lt_le_trans ha hab))) := by
   have M := (powerTimesExp S hS ha hab).yield_area_by_parts
   refine equal_trans (BoxHeights.area_equal_of_same_heights _ _ fun t ht => ?_) M
-  show mul (powOfNumber t _ S) (exp (-t)) ≈ mul (mul (powOfNumber t _ S) (ofRat 1)) (exp (-t))
+  show mul (powOfNumber t _ S) (exp (-t)) ≈ mul (mul (powOfNumber t _ S) (ofRat (1 : Rat))) (exp (-t))
   bracket_ring
 
 
 /-! ## Sliced across: t^s·e^(−t) is Γ(s + 1)'s height -/
 
-theorem zero_le_add_one {S : Bracket} (hS : ofRat 0 ≤ S) : ofRat 0 ≤ add S (ofRat 1) :=
+theorem zero_le_add_one {S : Bracket Rat} (hS : ofRat (0 : Rat) ≤ S) : ofRat (0 : Rat) ≤ add S (ofRat (1 : Rat)) :=
   le_trans hS (le_add_of_zero_le (zero_le_ofRat (by decide)))
 
-theorem id_cancel (U V : Bracket) {t : Rat} (e : t * t⁻¹ = 1) :
+theorem id_cancel (U V : Bracket Rat) {t : Rat} (e : t * t⁻¹ = 1) :
     mul (mul U (ofRat t)) (mul (ofRat t⁻¹) V) ≈ mul U V := by bracket_ring
 
 /-- The area under t^s·e^(−t) is the area under Γ(s + 1)'s height t^(s+1)·e^(−t)/t. -/
-theorem stepPiece_equal_gammaPiece_succ (S : Bracket) (hS : ofRat 0 ≤ S) {a b : Rat} (ha : 0 < a) (hab : a ≤ b) :
-    stepPiece S hS ha hab ≈ gammaPiece (add S (ofRat 1)) (zero_le_add_one hS) ha hab :=
+theorem stepPiece_equal_gammaPiece_succ (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {a b : Rat} (ha : 0 < a) (hab : a ≤ b) :
+    stepPiece S hS ha hab ≈ gammaPiece (add S (ofRat (1 : Rat))) (zero_le_add_one hS) ha hab :=
   BoxHeights.area_equal_of_same_heights _ _ fun t ht => by
     have ht0 : 0 < t := pos_of_ge ha ht.1
-    have P : powOfNumber t ht0 (add S (ofRat 1)) ≈ mul (powOfNumber t ht0 S) (ofRat t) :=
-      equal_trans (powOfNumber_add_equal_mul t ht0 S (ofRat 1)) (mul_congr (equal_refl _) (powOfNumber_one_equal ht0))
+    have P : powOfNumber t ht0 (add S (ofRat (1 : Rat))) ≈ mul (powOfNumber t ht0 S) (ofRat t) :=
+      equal_trans (powOfNumber_add_equal_mul t ht0 S (ofRat (1 : Rat))) (mul_congr (equal_refl _) (powOfNumber_one_equal ht0))
     exact equal_symm (equal_trans (mul_congr P (equal_refl (fallingPart t)))
       (id_cancel _ _ (Rat.mul_inv_cancel t (by grind))))
 
 /-- **Γ(s + 1) = s·Γ(s) on [a, b]**, with the two corner terms. -/
-theorem gammaPiece_succ_equal (S : Bracket) (hS : ofRat 0 ≤ S) {a b : Rat} (ha : 0 < a) (hab : a ≤ b) :
-    gammaPiece (add S (ofRat 1)) (zero_le_add_one hS) ha hab ≈
+theorem gammaPiece_succ_equal (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {a b : Rat} (ha : 0 < a) (hab : a ≤ b) :
+    gammaPiece (add S (ofRat (1 : Rat))) (zero_le_add_one hS) ha hab ≈
       add (mul S (gammaPiece S hS ha hab)) (sub (cornerTerm S ha) (cornerTerm S (lt_le_trans ha hab))) :=
   equal_trans (equal_symm (stepPiece_equal_gammaPiece_succ S hS ha hab)) (yield_area_by_parts_of_power_times_exp S hS ha hab)
 
 /-! ## Out to both ends: the corners vanish -/
 
-theorem cornerTerm_nonneg (S : Bracket) {t : Rat} (ht : 0 < t) : ofRat 0 ≤ cornerTerm S ht :=
+theorem cornerTerm_nonneg (S : Bracket Rat) {t : Rat} (ht : 0 < t) : ofRat (0 : Rat) ≤ cornerTerm S ht :=
   zero_le_mul (expOfNumber_nonneg _) (exp_neg_between_zero_and_two_over t (Rat.le_of_lt ht)).1
 
 theorem near_corner_numeric {σ m : Rat} (hσ : 0 < σ) (hm : 1 ≤ m) :
@@ -779,10 +765,10 @@ theorem near_corner_numeric {σ m : Rat} (hσ : 0 < σ) (hm : 1 ≤ m) :
   rw [e1, e2]; grind
 
 /-- The corner at the inner end 2^(−(j+1)) is at most 32/σ² · 1/(j+1). -/
-theorem inner_corner_le (S : Bracket) (hS : ofRat 0 ≤ S) {σ : Rat} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ S) (j : Nat) :
+theorem inner_corner_le (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {σ : Rat} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ S) (j : Nat) :
     cornerTerm S (innerEnd_pos j) ≤ ofRat (nearConst σ * overNext j) := by
-  have hU := pow_inv_two_pow_le S hS hσ0 hσ (j + 1) (by omega) (innerEnd_pos j)
-  have hV : exp (-innerEnd j) ≤ ofRat 2 :=
+  have hU := pow_inv_two_pow_le S hS hσ0 hσ (j + 1) (by constructive_linarith) (innerEnd_pos j)
+  have hV : exp (-innerEnd j) ≤ ofRat (2 : Rat) :=
     le_trans (exp_neg_between_zero_and_two_over _ (Rat.le_of_lt (innerEnd_pos j))).2 (fun _ => by
       show 2 * (1 + innerEnd j)⁻¹ ≤ (2:Rat)
       have := innerEnd_pos j
@@ -801,7 +787,7 @@ theorem inner_corner_le (S : Bracket) (hS : ofRat 0 ≤ S) {σ : Rat} (hσ0 : 0 
   exact this
 
 /-- The corner at the outer end j + 1 is at most (K+1)!/(j+1) when s ≤ K. -/
-theorem outer_corner_le (S : Bracket) {K : Nat} (hK : S ≤ ofRat (K : Rat)) (j : Nat) :
+theorem outer_corner_le (S : Bracket Rat) {K : Nat} (hK : S ≤ ofRat (K : Rat)) (j : Nat) :
     cornerTerm S (lt_le_trans (by decide +kernel) (one_le_outerEnd j)) ≤ ofRat ((fact (K + 1) : Rat) * overNext j) := by
   have hb : (0:Rat) < outerEnd j := lt_le_trans (by decide +kernel) (one_le_outerEnd j)
   have hU := pow_le_whole_of_one_le S hK hb (one_le_outerEnd j)
@@ -827,19 +813,19 @@ theorem outer_corner_le (S : Bracket) {K : Nat} (hK : S ≤ ofRat (K : Rat)) (j 
 
 -- `id_mul_add`: same statement as `Moves.Limits.Bracket.mul_add`, kept there (one proof per fact, Dec 17, 2026).
 
-theorem id_solve {A P Ea Eb : Bracket} (h : A ≈ add P (sub Ea Eb)) : P ≈ add A (sub Eb Ea) := by
+theorem id_solve {A P Ea Eb : Bracket Rat} (h : A ≈ add P (sub Ea Eb)) : P ≈ add A (sub Eb Ea) := by
   refine equal_trans ?_ (add_congr (equal_symm h) (equal_refl _))
   bracket_ring
 
-theorem sub_le_sub_bounds {A B : Bracket} {a b : Rat} (hA : A ≤ ofRat a) (hB : ofRat b ≤ B) :
+theorem sub_le_sub_bounds {A B : Bracket Rat} {a b : Rat} (hA : A ≤ ofRat a) (hB : ofRat b ≤ B) :
     sub A B ≤ sub (ofRat a) (ofRat b) := add_le_add hA (neg_anti hB)
 
-theorem tail_collect (M : Bracket) {h a q : Rat} (hq : h + a ≤ q) :
-    add (add M (ofRat h)) (sub (ofRat a) (ofRat 0)) ≤ add M (ofRat q) := fun n => by
+theorem tail_collect (M : Bracket Rat) {h a q : Rat} (hq : h + a ≤ q) :
+    add (add M (ofRat h)) (sub (ofRat a) (ofRat (0 : Rat))) ≤ add M (ofRat q) := fun n => by
   have := M.lo_le_hi n; simp only [add, sub, neg, ofRat]; grind
 
-theorem tail_collect' (M : Bracket) {h a q : Rat} (hq : a + h ≤ q) :
-    add (add M (sub (ofRat a) (ofRat 0))) (ofRat h) ≤ add M (ofRat q) := fun n => by
+theorem tail_collect' (M : Bracket Rat) {h a q : Rat} (hq : a + h ≤ q) :
+    add (add M (sub (ofRat a) (ofRat (0 : Rat)))) (ofRat h) ≤ add M (ofRat q) := fun n => by
   have := M.lo_le_hi n; simp only [add, sub, neg, ofRat]; grind
 
 /-- **Γ(s + 1) = s·Γ(s)** for every number s > 0.
@@ -849,29 +835,29 @@ and the corners vanish at both ends.
 
 Formal: for s ≥ σ > 0, Γ(s + 1) = s·Γ(s), with both sides the areas out to infinity of
 page 9.2.5.4.33. Mathlib `Real.Gamma_add_one`. -/
-theorem gamma_of_number_add_one_equal_mul (S : Bracket) {σ : Rat} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ S) :
-    gammaOfNumber (add S (ofRat 1)) hσ0 (le_trans hσ (le_add_of_zero_le (zero_le_ofRat (by decide)))) ≈
+theorem gamma_of_number_add_one_equal_mul (S : Bracket Rat) {σ : Rat} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ S) :
+    gammaOfNumber (add S (ofRat (1 : Rat))) hσ0 (le_trans hσ (le_add_of_zero_le (zero_le_ofRat (by decide)))) ≈
       mul S (gammaOfNumber S hσ0 hσ) := by
   have hS := zero_le_of_above hσ0 hσ
-  have hT : 0 ≤ nearConst σ + farConst (wholeAbove S) := by
-    have := nearConst_nonneg hσ0; have := farConst_nonneg (wholeAbove S); grind
+  have hT : 0 ≤ nearConst σ + farConst (wholeAbove (S.hi 0)) := by
+    have := nearConst_nonneg hσ0; have := farConst_nonneg (wholeAbove (S.hi 0)); grind
   have hsh : (0:Rat) ≤ S.hi 0 := hS 0
-  have hF : (0:Rat) ≤ (fact (wholeAbove S + 1) : Rat) := by exact_mod_cast Nat.zero_le _
-  have hC : 0 ≤ S.hi 0 * (nearConst σ + farConst (wholeAbove S)) + nearConst σ + (fact (wholeAbove S + 1) : Rat) := by
+  have hF : (0:Rat) ≤ (fact (wholeAbove (S.hi 0) + 1) : Rat) := by exact_mod_cast Nat.zero_le _
+  have hC : 0 ≤ S.hi 0 * (nearConst σ + farConst (wholeAbove (S.hi 0))) + nearConst σ + (fact (wholeAbove (S.hi 0) + 1) : Rat) := by
     have := yield_product_keeps_sign_above_zero .weak hsh hT; have := nearConst_nonneg hσ0; grind
   unfold gammaOfNumber
   refine toInfinity_equal_of_close _ _
-    (fun j => (S.hi 0 * (nearConst σ + farConst (wholeAbove S)) + nearConst σ + (fact (wholeAbove S + 1) : Rat)) *
+    (fun j => (S.hi 0 * (nearConst σ + farConst (wholeAbove (S.hi 0))) + nearConst σ + (fact (wholeAbove (S.hi 0) + 1) : Rat)) *
       overNext j) (overNext_small _ hC) (fun j => ?_)
-  show gammaStep (add S (ofRat 1)) (zero_le_add_one hS) j ≤ _ ∧ _ ≤ add (gammaStep (add S (ofRat 1)) (zero_le_add_one hS) j) _
+  show gammaStep (add S (ofRat (1 : Rat))) (zero_le_add_one hS) j ≤ _ ∧ _ ≤ add (gammaStep (add S (ofRat (1 : Rat))) (zero_le_add_one hS) j) _
   have hj := overNext_pos j
   have BP := gammaPiece_succ_equal S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)
   have W := Moves.Limits.ToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity
     (gammaOutward S hS hσ0 hσ (le_wholeAbove S)) j
-  have hτ : 0 ≤ (nearConst σ + farConst (wholeAbove S)) * overNext j :=
+  have hτ : 0 ≤ (nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j :=
     yield_product_keeps_sign_above_zero .weak hT (Rat.le_of_lt hj)
-  have mS : mul S (ofRat ((nearConst σ + farConst (wholeAbove S)) * overNext j)) ≤
-      ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove S)) * overNext j)) :=
+  have mS : mul S (ofRat ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j)) ≤
+      ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j)) :=
     le_of_equal_le (equal_refl _) (mul_ofRat_equal _ _)
       (bracket_mul_le_mul_of_nonneg hS (zero_le_ofRat hτ) (RisingFalling.le_ofRat_hi S 0) (le_refl _))
   have hEa := inner_corner_le S hS hσ0 hσ j
@@ -879,18 +865,18 @@ theorem gamma_of_number_add_one_equal_mul (S : Bracket) {σ : Rat} (hσ0 : 0 < �
   have hEa0 := cornerTerm_nonneg S (innerEnd_pos j)
   have hEb0 := cornerTerm_nonneg S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j))
   have W1 : gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j) ≤
-      add (gammaOfNumber S hσ0 hσ) (ofRat ((nearConst σ + farConst (wholeAbove S)) * overNext j)) := W.1
+      add (gammaOfNumber S hσ0 hσ) (ofRat ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j)) := W.1
   have W2 : gammaOfNumber S hσ0 hσ ≤
-      add (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)) (ofRat ((nearConst σ + farConst (wholeAbove S)) * overNext j)) := W.2
-  have BP' : (gammaStep (add S (ofRat 1)) (zero_le_add_one hS) j) ≈ add (mul S (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j))) (sub (cornerTerm S (innerEnd_pos j)) (cornerTerm S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j)))) := BP
-  have s2 : mul S (add (gammaOfNumber S hσ0 hσ) (ofRat ((nearConst σ + farConst (wholeAbove S)) * overNext j))) ≤ add (mul S (gammaOfNumber S hσ0 hσ)) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove S)) * overNext j))) :=
-    le_of_equal_le (equal_symm (Moves.Limits.Bracket.mul_add S (gammaOfNumber S hσ0 hσ) (ofRat ((nearConst σ + farConst (wholeAbove S)) * overNext j)))) (equal_refl _) (add_le_add (le_refl _) mS)
-  have up : (gammaStep (add S (ofRat 1)) (zero_le_add_one hS) j) ≤ add (add (mul S (gammaOfNumber S hσ0 hσ)) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove S)) * overNext j)))) (sub (cornerTerm S (innerEnd_pos j)) (cornerTerm S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j)))) :=
+      add (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)) (ofRat ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j)) := W.2
+  have BP' : (gammaStep (add S (ofRat (1 : Rat))) (zero_le_add_one hS) j) ≈ add (mul S (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j))) (sub (cornerTerm S (innerEnd_pos j)) (cornerTerm S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j)))) := BP
+  have s2 : mul S (add (gammaOfNumber S hσ0 hσ) (ofRat ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j))) ≤ add (mul S (gammaOfNumber S hσ0 hσ)) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j))) :=
+    le_of_equal_le (equal_symm (Moves.Limits.Bracket.mul_add S (gammaOfNumber S hσ0 hσ) (ofRat ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j)))) (equal_refl _) (add_le_add (le_refl _) mS)
+  have up : (gammaStep (add S (ofRat (1 : Rat))) (zero_le_add_one hS) j) ≤ add (add (mul S (gammaOfNumber S hσ0 hσ)) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j)))) (sub (cornerTerm S (innerEnd_pos j)) (cornerTerm S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j)))) :=
     le_of_equal_le (equal_symm BP') (equal_refl _)
       (add_le_add (le_trans (mul_le_mul_left_of_nonneg hS W1) s2) (le_refl _))
-  have s4 : mul S (add (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)) (ofRat ((nearConst σ + farConst (wholeAbove S)) * overNext j))) ≤ add (mul S (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j))) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove S)) * overNext j))) :=
-    le_of_equal_le (equal_symm (Moves.Limits.Bracket.mul_add S (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)) (ofRat ((nearConst σ + farConst (wholeAbove S)) * overNext j)))) (equal_refl _) (add_le_add (le_refl _) mS)
-  have dn : mul S (gammaOfNumber S hσ0 hσ) ≤ add (add (gammaStep (add S (ofRat 1)) (zero_le_add_one hS) j) (sub (cornerTerm S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j))) (cornerTerm S (innerEnd_pos j)))) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove S)) * overNext j))) :=
+  have s4 : mul S (add (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)) (ofRat ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j))) ≤ add (mul S (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j))) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j))) :=
+    le_of_equal_le (equal_symm (Moves.Limits.Bracket.mul_add S (gammaPiece S hS (innerEnd_pos j) (innerEnd_le_outerEnd j)) (ofRat ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j)))) (equal_refl _) (add_le_add (le_refl _) mS)
+  have dn : mul S (gammaOfNumber S hσ0 hσ) ≤ add (add (gammaStep (add S (ofRat (1 : Rat))) (zero_le_add_one hS) j) (sub (cornerTerm S (lt_le_trans (innerEnd_pos j) (innerEnd_le_outerEnd j))) (cornerTerm S (innerEnd_pos j)))) (ofRat (S.hi 0 * ((nearConst σ + farConst (wholeAbove (S.hi 0))) * overNext j))) :=
     le_trans (le_trans (mul_le_mul_left_of_nonneg hS W2) s4)
       (add_le_add (le_of_equal_le (equal_refl _) (id_solve BP') (le_refl _)) (le_refl _))
   have hF0 := yield_product_keeps_sign_above_zero .weak hF (Rat.le_of_lt hj)

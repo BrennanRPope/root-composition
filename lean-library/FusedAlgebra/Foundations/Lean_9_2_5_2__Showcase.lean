@@ -83,7 +83,7 @@ theorem fta_chain {p : Int} {m : Nat} (F : Nat → Nat → Int) (hp : 0 < p) (N 
     (fine : ∀ j ≤ N, Fine p m (F j)) (leash : ∀ j < N, CloseWithinQuarterTurn p m (F j) (F (j + 1))) : n = 0 := by
   have h := equal_winding_numbers_across_frames F hp N fine leash
   rw [tiny, huge] at h
-  exact (Int.mul_eq_zero.mp h.symm).resolve_right (by omega)
+  exact (Int.mul_eq_zero.mp h.symm).resolve_right (by constructive_linarith)
 
 /-- So for degree n ≠ 0 the frames cannot all be fine and leashed: somewhere a loop comes within a quarter-turn's
     reach of zero, which is where the root is. -/
@@ -123,8 +123,8 @@ theorem geo_is_climb (m : Int) : ∀ n, geo m n = wpow (m - 1) 1 n
 /-- Move chain: read the climb by its stretch. -/
 theorem geometric (m : Int) (n : Nat) : (m - 1) * geo m n = m ^ n - 1 := by
   have h := wpow_lift (m - 1) 1 n
-  rw [show 1 + (m - 1) * 1 = m by omega] at h
-  rw [geo_is_climb]; omega
+  rw [show 1 + (m - 1) * 1 = m by constructive_linarith] at h
+  rw [geo_is_climb]; constructive_linarith
 
 -- `geometric_plain` (Plain proof): same statement as `Moves.Showcase.geometric`, kept there (one proof per fact, Dec 17, 2026).
 

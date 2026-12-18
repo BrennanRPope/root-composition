@@ -241,6 +241,10 @@ theorem shrink_undo {k a a' : R} (h : circK k a a' = 0) : (view_as_affine_map k 
 
 instance (k : R) : Std.Associative (circK k) := ⟨CircleOp.circK_assoc k⟩
 instance (k : R) : Std.Commutative (circK k) := ⟨CircleOp.circK_comm k⟩
+/-- 0 is the unit of every dial, so `constructive_ac` drops it (the job `circ_ac` did until Dec 18, 2026). -/
+instance (k : R) : Std.LawfulIdentity (circK k) 0 where
+  left_id a := (CircleOp.circK_comm k 0 a).trans (CircleOp.circK_zero k a)
+  right_id a := CircleOp.circK_zero k a
 
 end Semiring
 

@@ -184,14 +184,14 @@ theorem substCheck_close (Q : Nat) (X : Rat) (hX : 0 ≤ X) (k : Nat) :
 /-- **∫₀^X q u^(q−1) e^(−u^q) du = 1 − e^(−X^q)**, q = Q + 1: the first check of the chain rule, against step 3's
     ∫₀^(X^q) e^(−t) dt = 1 − e^(−X^q). -/
 theorem area_under_substitution_check (Q : Nat) (X : Rat) (hX : 0 ≤ X) :
-    (substCheckCurve Q X hX).area hX ≈ sub (ofRat 1) (exp (-(X ^ (Q + 1)))) := by
+    (substCheckCurve Q X hX).area hX ≈ sub (ofRat (1 : Rat)) (exp (-(X ^ (Q + 1)))) := by
   refine yield_area_equal_by_antiderivative (substCheckCurve Q X hX) hX
     (fun k u => expNegAntiderivative (X ^ (Q + 1)) k (u ^ (Q + 1))) (fun k => substCheck_close Q X hX k) _ ?_
   intro n
   obtain ⟨N0, hN0⟩ := expNegAntiderivative_ends_hold (X ^ (Q + 1)) n
   refine ⟨N0, fun k hk => ?_⟩
   have z : (0 : Rat) ^ (Q + 1) = 0 := by rw [Rat.pow_succ, Rat.mul_zero]
-  show (sub (ofRat 1) (exp (-(X ^ (Q + 1))))).Holds n
+  show (sub (ofRat (1 : Rat)) (exp (-(X ^ (Q + 1))))).Holds n
     (expNegAntiderivative (X ^ (Q + 1)) k (X ^ (Q + 1)) - expNegAntiderivative (X ^ (Q + 1)) k ((0 : Rat) ^ (Q + 1)))
   rw [z]; exact hN0 k hk
 

@@ -51,7 +51,7 @@ theorem share_against {H ε : Rat} (hH : 0 ≤ H) (hε : 0 < ε) :
   grind
 
 /-- K times x, x below Y plus t: K·x is below K·Y plus (K's first upper cut)·t. -/
-theorem mul_le_add_of_le_add {K X Y : Bracket} {t : Rat} (hK : ofRat 0 ≤ K) (ht : 0 ≤ t) (h : X ≤ add Y (ofRat t)) :
+theorem mul_le_add_of_le_add {K X Y : Bracket Rat} {t : Rat} (hK : ofRat (0 : Rat) ≤ K) (ht : 0 ≤ t) (h : X ≤ add Y (ofRat t)) :
     mul K X ≤ add (mul K Y) (ofRat (K.hi 0 * t)) :=
   le_trans (mul_le_mul_left_of_nonneg hK h) (le_trans (mul_add K Y (ofRat t)).1
     (add_le_add (le_refl _) (le_trans (bracket_mul_le_mul_of_nonneg hK (fun _ => ht)
@@ -61,9 +61,9 @@ theorem mul_le_add_of_le_add {K X Y : Bracket} {t : Rat} (hK : ofRat 0 ≤ K) (h
 
 section ScaledCurve
 
-variable {a b : Rat} (K : Bracket) (hK : ofRat 0 ≤ K) (R : RisingFalling a b)
+variable {a b : Rat} (K : Bracket Rat) (hK : ofRat (0 : Rat) ≤ K) (R : RisingFalling a b)
 
-theorem height_nonneg (t : Rat) (ht : a ≤ t ∧ t ≤ b) : ofRat 0 ≤ R.height t ht :=
+theorem height_nonneg (t : Rat) (ht : a ≤ t ∧ t ≤ b) : ofRat (0 : Rat) ≤ R.height t ht :=
   zero_le_mul (R.rising_nonneg t ht) (R.falling_nonneg t ht)
 
 /-- **K times a rising-times-falling height**, with floors max(K's lower cut, 0) times R's floors and ceilings K's
@@ -167,8 +167,8 @@ theorem boxPoint_scale (a b c : Rat) (n k : Nat) : boxPoint (c * a) (c * b) n k 
 theorem floor_sum_scale (m n : Nat) :
     gridSum (c * α) (c * β) (T.floor m) n = c * gridSum α β ((linearPullback hc hαβ T).floor m) n := by
   unfold gridSum; rw [← rsum_mul]; apply rsum_congr; intro k hk
-  have hx := boxPoint_in hαβ n (show k ≤ boxCount n by omega)
-  have hy := boxPoint_in hαβ n (show k + 1 ≤ boxCount n by omega)
+  have hx := boxPoint_in hαβ n (show k ≤ boxCount n by constructive_linarith)
+  have hy := boxPoint_in hαβ n (show k + 1 ≤ boxCount n by constructive_linarith)
   rw [boxPoint_scale, boxPoint_scale, boxWidth_scale]
   unfold RisingFalling.floor
   rw [loAt_of hx, loAt_of hy, loAt_of (linear_in hc hx), loAt_of (linear_in hc hy)]
@@ -179,8 +179,8 @@ theorem floor_sum_scale (m n : Nat) :
 theorem ceiling_sum_scale (m n : Nat) :
     gridSum (c * α) (c * β) (T.ceiling m) n = c * gridSum α β ((linearPullback hc hαβ T).ceiling m) n := by
   unfold gridSum; rw [← rsum_mul]; apply rsum_congr; intro k hk
-  have hx := boxPoint_in hαβ n (show k ≤ boxCount n by omega)
-  have hy := boxPoint_in hαβ n (show k + 1 ≤ boxCount n by omega)
+  have hx := boxPoint_in hαβ n (show k ≤ boxCount n by constructive_linarith)
+  have hy := boxPoint_in hαβ n (show k + 1 ≤ boxCount n by constructive_linarith)
   rw [boxPoint_scale, boxPoint_scale, boxWidth_scale]
   unfold RisingFalling.ceiling
   rw [hiAt_of hx, hiAt_of hy, hiAt_of (linear_in hc hx), hiAt_of (linear_in hc hy)]
@@ -215,7 +215,7 @@ end LinearMap
 
 section Outward
 
-variable (K : Bracket) (hK : ofRat 0 ≤ K) (A : OutwardAreas) (B : Nat → Bracket) (hB : ∀ j, B j ≈ mul K (A.area j))
+variable (K : Bracket Rat) (hK : ofRat (0 : Rat) ≤ K) (A : OutwardAreas) (B : Nat → Bracket Rat) (hB : ∀ j, B j ≈ mul K (A.area j))
 
 include hK hB in
 theorem scaled_settle (j m : Nat) (h : j ≤ m) :
@@ -264,13 +264,13 @@ end Outward
 
 section Rate
 
-variable (S : Bracket) (hS : ofRat 0 ≤ S) {c : Rat} (hc : 0 < c)
+variable (S : Bracket Rat) (hS : ofRat (0 : Rat) ≤ S) {c : Rat} (hc : 0 < c)
 
 /-- The falling part with a rate: e^(−ct)/t. -/
-def rateFalling (c t : Rat) : Bracket := mul (ofRat t⁻¹) (exp (-(c * t)))
+def rateFalling (c t : Rat) : Bracket Rat := mul (ofRat t⁻¹) (exp (-(c * t)))
 
 include hc in
-theorem rateFalling_nonneg {t : Rat} (ht : 0 < t) : ofRat 0 ≤ rateFalling c t :=
+theorem rateFalling_nonneg {t : Rat} (ht : 0 < t) : ofRat (0 : Rat) ≤ rateFalling c t :=
   zero_le_mul (fun _ => yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt ht))
     (exp_neg_between_zero_and_two_over (c * t) (Rat.mul_nonneg (Rat.le_of_lt hc) (Rat.le_of_lt ht))).1
 
@@ -292,7 +292,7 @@ def gammaRateShape {a b : Rat} (ha : 0 < a) (hab : a ≤ b) : RisingFalling a b 
   falls _ _ hx _ hxy := rateFalling_falls hc (pos_of_ge ha hx.1) hxy
 
 /-- The area under t^(s−1)·e^(−ct) on [a, b], 0 < a. -/
-def gammaRatePiece {a b : Rat} (ha : 0 < a) (hab : a ≤ b) : Bracket :=
+def gammaRatePiece {a b : Rat} (ha : 0 < a) (hab : a ≤ b) : Bracket Rat :=
   (gammaRateShape S hS hc ha hab).toBoxHeights.area
 
 /-- (cu)^s = c^s · u^s. Mathlib: `Real.mul_rpow`. -/
@@ -302,9 +302,9 @@ theorem powOfNumber_mul_base {u : Rat} (hu : 0 < u) (h : 0 < c * u) :
     (mul_add _ _ _))) (expOfNumber_add_equal_mul _ _)
 
 /-- The constant that comes out: c^s / c. -/
-def rateConst : Bracket := mul (powOfNumber c hc S) (ofRat c⁻¹)
+def rateConst : Bracket Rat := mul (powOfNumber c hc S) (ofRat c⁻¹)
 
-theorem rateConst_nonneg : ofRat 0 ≤ rateConst S hc :=
+theorem rateConst_nonneg : ofRat (0 : Rat) ≤ rateConst S hc :=
   zero_le_mul (expOfNumber_nonneg _) (fun _ => yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt hc))
 
 /-- Γ's height read at cu is c^s/c times the height with rate c at u. -/
@@ -359,14 +359,14 @@ end Rate
 
 section Number
 
-variable (S : Bracket) {σ : Rat} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ S) {c : Rat} (hc : 0 < c)
+variable (S : Bracket Rat) {σ : Rat} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ S) {c : Rat} (hc : 0 < c)
 
-theorem gammaPiece_ends {S : Bracket} {hS : ofRat 0 ≤ S} {a a' b b' : Rat} (ea : a = a') (eb : b = b')
+theorem gammaPiece_ends {S : Bracket Rat} {hS : ofRat (0 : Rat) ≤ S} {a a' b b' : Rat} (ea : a = a') (eb : b = b')
     (h1 : 0 < a) (h2 : a ≤ b) (h1' : 0 < a') (h2' : a' ≤ b') : gammaPiece S hS h1 h2 ≈ gammaPiece S hS h1' h2' := by
   subst ea; subst eb; exact equal_refl _
 
 /-- c^(−s) · c^s = 1. -/
-theorem pow_neg_mul_pow : mul (powOfNumber c hc (neg S)) (powOfNumber c hc S) ≈ ofRat 1 :=
+theorem pow_neg_mul_pow : mul (powOfNumber c hc (neg S)) (powOfNumber c hc S) ≈ ofRat (1 : Rat) :=
   equal_trans (equal_symm (powOfNumber_add_equal_mul c hc _ _))
     (equal_trans (powOfNumber_congr c hc (equal_trans (add_comm _ _) (sub_self S))) (powOfNumber_zero_equal_one c hc))
 
@@ -378,7 +378,7 @@ theorem inner_le_outer_rate (j : Nat) : innerEnd j * c⁻¹ ≤ outerEnd j * c�
   Rat.mul_le_mul_of_nonneg_right (innerEnd_le_outerEnd j) (Rat.le_of_lt (inv_pos_rat hc))
 
 /-- The area under t^(s−1)·e^(−ct) out to step j: from 2^(−(j+1))/c to (j + 1)/c. -/
-def gammaRateStep (j : Nat) : Bracket :=
+def gammaRateStep (j : Nat) : Bracket Rat :=
   gammaRatePiece S (zero_le_of_above hσ0 hσ) hc (inner_rate_pos hc j) (inner_le_outer_rate hc j)
 
 include hσ in
@@ -398,7 +398,7 @@ theorem gammaRateStep_equal (j : Nat) :
   exact equal_trans (mul_congr (pow_neg_mul_pow S hc) (equal_refl _)) (one_mul_equal _)
 
 /-- **Γ with a rate c, for every number s > 0**: the area under t^(s−1)·e^(−ct) from 0 out to infinity. -/
-def gammaRateOfNumber : Bracket :=
+def gammaRateOfNumber : Bracket Rat :=
   (scaledOutward (powOfNumber c hc (neg S)) (expOfNumber_nonneg _)
     (gammaOutward S (zero_le_of_above hσ0 hσ) hσ0 hσ (le_wholeAbove S)) (gammaRateStep S hσ0 hσ hc)
     (gammaRateStep_equal S hσ0 hσ hc)).toInfinity

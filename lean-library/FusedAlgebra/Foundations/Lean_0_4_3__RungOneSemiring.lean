@@ -3,7 +3,8 @@
   ===================================================================================
 
   Core Lean 4 only (no mathlib, no `sorry`). This file imports nothing from the
-  library: every law below is proved here from the definitions, so the unified
+  library but the choice-free ring prover (page 9.2.5, a tool with no results of
+  its own): every law below is proved here from the definitions, so the unified
   result stands on its own. (Nov 25, 2026; asked for by Brennan after the semiring
   audit, math-theory/semiring-audit/.)
 
@@ -42,6 +43,7 @@
   distributive law proved four times. FusedAlgebra.Foundations.Lean_0_4_3__RungOneLineage
   ties each of those to this file.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace RungOne
 
@@ -81,26 +83,26 @@ def sadd (a b : R) : R := a + b + 1
 /-- The circle operation ∘₁ (mult-add): a + b + a·b. The "and" of the rung-1 semiring. -/
 def circ (a b : R) : R := a + b + a * b
 
-theorem sadd_comm (a b : R) : sadd a b = sadd b a := by unfold sadd; grind
-theorem sadd_assoc (a b c : R) : sadd (sadd a b) c = sadd a (sadd b c) := by unfold sadd; grind
-theorem circ_comm (a b : R) : circ a b = circ b a := by unfold circ; grind
-theorem circ_assoc (a b c : R) : circ (circ a b) c = circ a (circ b c) := by unfold circ; grind
-theorem circ_zero (a : R) : circ a 0 = a := by unfold circ; grind
+theorem sadd_comm (a b : R) : sadd a b = sadd b a := by unfold sadd; constructive_ring
+theorem sadd_assoc (a b c : R) : sadd (sadd a b) c = sadd a (sadd b c) := by unfold sadd; constructive_ring
+theorem circ_comm (a b : R) : circ a b = circ b a := by unfold circ; constructive_ring
+theorem circ_assoc (a b c : R) : circ (circ a b) c = circ a (circ b c) := by unfold circ; constructive_ring
+theorem circ_zero (a : R) : circ a 0 = a := by unfold circ; constructive_ring
 
 /-- **The unified distributive law.** a ∘₁ (b ⊕ c) = (a ∘₁ b) ⊕ (a ∘₁ c),
     with ⊕ the shifted add. Proved directly from the definitions. -/
 theorem circ_sadd_distrib (a b c : R) : circ a (sadd b c) = sadd (circ a b) (circ a c) := by
-  unfold circ sadd; grind
+  unfold circ sadd; constructive_ring
 
 /-- The same law from the right. -/
 theorem sadd_circ_distrib (a b c : R) : circ (sadd a b) c = sadd (circ a c) (circ b c) := by
-  unfold circ sadd; grind
+  unfold circ sadd; constructive_ring
 
 /-- The shift x ↦ 1 + x carries `sadd` to +. -/
-theorem shift_sadd (a b : R) : 1 + sadd a b = (1 + a) + (1 + b) := by unfold sadd; grind
+theorem shift_sadd (a b : R) : 1 + sadd a b = (1 + a) + (1 + b) := by unfold sadd; constructive_ring
 
 /-- The shift x ↦ 1 + x carries `circ` to ×. -/
-theorem shift_circ (a b : R) : 1 + circ a b = (1 + a) * (1 + b) := by unfold circ; grind
+theorem shift_circ (a b : R) : 1 + circ a b = (1 + a) * (1 + b) := by unfold circ; constructive_ring
 
 /-- Every commutative semiring gives the rung-1 laws (no zero needed). On Nat this is
     the positive integers' (+, ×) moved down by one. -/
@@ -117,13 +119,13 @@ section Ring
 variable {R : Type} [CommRing R]
 
 /-- −1 is the identity of the shifted add. -/
-theorem sadd_neg_one (a : R) : sadd a (-1) = a := by unfold sadd; grind
+theorem sadd_neg_one (a : R) : sadd a (-1) = a := by unfold sadd; constructive_ring
 
 /-- −1 (the wall) absorbs under ∘₁. -/
-theorem circ_neg_one (a : R) : circ a (-1) = -1 := by unfold circ; grind
+theorem circ_neg_one (a : R) : circ a (-1) = -1 := by unfold circ; constructive_ring
 
 /-- The shifted-add inverse of a is −a − 2. -/
-theorem sadd_inv (a : R) : sadd a (-a - 2) = -1 := by unfold sadd; grind
+theorem sadd_inv (a : R) : sadd a (-a - 2) = -1 := by unfold sadd; constructive_ring
 
 /-- **The rung-1 pair is a commutative ring**, zero −1, one 0. -/
 theorem isCommRing : CommRingLaws (sadd (R := R)) circ (-1) 0 :=
@@ -135,10 +137,10 @@ theorem isCommRing : CommRingLaws (sadd (R := R)) circ (-1) 0 :=
 theorem shift_hom (a b : R) :
     1 + sadd a b = (1 + a) + (1 + b) ∧ 1 + circ a b = (1 + a) * (1 + b) ∧
     (1 : R) + -1 = 0 ∧ (1 : R) + 0 = 1 :=
-  ⟨shift_sadd a b, shift_circ a b, by grind, by grind⟩
+  ⟨shift_sadd a b, shift_circ a b, by constructive_ring, by constructive_ring⟩
 
 /-- … and it is a bijection, with inverse x ↦ x − 1. -/
-theorem shift_bij (x y : R) : (1 + x) - 1 = x ∧ 1 + (y - 1) = y := ⟨by grind, by grind⟩
+theorem shift_bij (x y : R) : (1 + x) - 1 = x ∧ 1 + (y - 1) = y := ⟨by constructive_ring, by constructive_ring⟩
 
 end Ring
 
@@ -153,8 +155,10 @@ def pseudoAdd (k a b : K) : K := a + b + 1 / k
 /-- The "and" for dial k: a + b + k·a·b (∘ₖ). -/
 def circK (k a b : K) : K := a + b + k * a * b
 
-theorem pseudoAdd_one (a b : K) : pseudoAdd 1 a b = sadd a b := by unfold pseudoAdd sadd; grind
-theorem circK_one (a b : K) : circK 1 a b = circ a b := by unfold circK circ; grind
+theorem pseudoAdd_one (a b : K) : pseudoAdd 1 a b = sadd a b := by
+  unfold pseudoAdd sadd
+  rw [Field.div_eq_mul_inv, Field.mul_inv_cancel (fun h => Field.zero_ne_one h.symm)]
+theorem circK_one (a b : K) : circK 1 a b = circ a b := by unfold circK circ; constructive_ring
 
 /-- The generator g(x) = 1 + kx carries the pair to (+, ×). -/
 theorem gen_hom (k a b : K) (hk : k ≠ 0) :
@@ -163,7 +167,8 @@ theorem gen_hom (k a b : K) (hk : k ≠ 0) :
   unfold pseudoAdd circK
   have h : k * (1 / k) = 1 := by
     rw [Field.div_eq_mul_inv, ← Semiring.mul_assoc, Semiring.mul_one, Field.mul_inv_cancel hk]
-  constructor <;> grind
+  generalize 1 / k = j at h ⊢
+  exact ⟨Moves.ConstructiveRing.eq_of_sub_eq_mul_sub 1 h (by constructive_ring), by constructive_ring⟩
 
 /-- The dial-k distributive law, for every k ≠ 0. -/
 theorem circK_pseudoAdd_distrib (k a b c : K) (hk : k ≠ 0) :
@@ -171,25 +176,30 @@ theorem circK_pseudoAdd_distrib (k a b c : K) (hk : k ≠ 0) :
   unfold circK pseudoAdd
   have h : k * (1 / k) = 1 := by
     rw [Field.div_eq_mul_inv, ← Semiring.mul_assoc, Semiring.mul_one, Field.mul_inv_cancel hk]
-  grind
+  generalize 1 / k = j at h ⊢
+  exact Moves.ConstructiveRing.eq_of_sub_eq_mul_sub a h (by constructive_ring)
 
 /-- **For every k ≠ 0, (pseudoAdd k, circK k) is a commutative ring**, zero −1/k, one 0. -/
 theorem isCommRingK (k : K) (hk : k ≠ 0) : CommRingLaws (pseudoAdd k) (circK k) (-1 / k) 0 := by
   have h : k * (1 / k) = 1 := by
     rw [Field.div_eq_mul_inv, ← Semiring.mul_assoc, Semiring.mul_one, Field.mul_inv_cancel hk]
   have hn : -1 / k = -(1 / k) := by
-    rw [Field.div_eq_mul_inv, Field.div_eq_mul_inv]; grind
+    rw [Field.div_eq_mul_inv, Field.div_eq_mul_inv]; constructive_ring
   exact
-  { add_comm := fun a b => by unfold pseudoAdd; grind
-    add_assoc := fun a b c => by unfold pseudoAdd; grind
-    mul_comm := fun a b => by unfold circK; grind
-    mul_assoc := fun a b c => by unfold circK; grind
-    mul_one := fun a => by unfold circK; grind
+  { add_comm := fun a b => by unfold pseudoAdd; constructive_ring
+    add_assoc := fun a b c => by unfold pseudoAdd; constructive_ring
+    mul_comm := fun a b => by unfold circK; constructive_ring
+    mul_assoc := fun a b c => by unfold circK; constructive_ring
+    mul_one := fun a => by unfold circK; constructive_ring
     left_distrib := fun a b c => circK_pseudoAdd_distrib k a b c hk
-    right_distrib := fun a b c => by unfold circK pseudoAdd; grind
-    add_zero := fun a => by unfold pseudoAdd; rw [hn]; grind
-    mul_zero := fun a => by unfold circK; rw [hn]; grind
-    add_inv := fun a => ⟨-a - 1 / k - 1 / k, by unfold pseudoAdd; rw [hn]; grind⟩ }
+    right_distrib := fun a b c => by
+      unfold circK pseudoAdd; generalize 1 / k = j at h ⊢
+      exact Moves.ConstructiveRing.eq_of_sub_eq_mul_sub c h (by constructive_ring)
+    add_zero := fun a => by unfold pseudoAdd; rw [hn]; constructive_ring
+    mul_zero := fun a => by
+      unfold circK; rw [hn]; generalize 1 / k = j at h ⊢
+      exact Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (-a) h (by constructive_ring)
+    add_inv := fun a => ⟨-a - 1 / k - 1 / k, by unfold pseudoAdd; rw [hn]; constructive_ring⟩ }
 
 end Field
 

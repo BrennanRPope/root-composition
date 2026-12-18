@@ -54,8 +54,8 @@ theorem spin_perm : ∀ l : List Nat, (spin l).Perm l
 theorem walk_spin (l : List Nat) : ∀ k, k ≤ l.length → walk spin k l = l.drop k ++ l.take k
   | 0, _ => by simp [walk]
   | k + 1, hk => by
-    rw [walk, walk_spin l k (by omega), List.drop_eq_getElem_cons (i := k) (l := l) (by omega), List.take_add_one]
-    simp only [List.cons_append, spin, List.getElem?_eq_getElem (show k < l.length by omega), Option.toList_some,
+    rw [walk, walk_spin l k (by constructive_linarith), List.drop_eq_getElem_cons (i := k) (l := l) (by constructive_linarith), List.take_add_one]
+    simp only [List.cons_append, spin, List.getElem?_eq_getElem (show k < l.length by constructive_linarith), Option.toList_some,
       List.append_assoc]
 
 /-- A string that comes back after i spins and after j spins comes back after gcd(i, j) spins. -/
@@ -84,28 +84,28 @@ theorem fermat_by_necklaces {p : Nat} (hp : IsPrime p) (a : Nat) : p ∣ a ^ p -
   have hF : ((strings a p).filter fun l => spin l == l).length = a := by
     have hperm : ((strings a p).filter fun l => spin l == l).Perm ((List.range a).map (List.replicate p)) := by
       refine (List.perm_ext_iff_of_nodup ((strings_nodup a p).filter _) (List.pairwise_map.2
-        (List.nodup_range.imp fun h e => h ((List.replicate_inj.1 e).2.resolve_left (by omega))))).2 fun l => ?_
+        (List.nodup_range.imp fun h e => h ((List.replicate_inj.1 e).2.resolve_left (by constructive_linarith))))).2 fun l => ?_
       simp only [List.mem_filter, List.mem_map, List.mem_range, mem_strings, beq_iff_eq]
       constructor
       · rintro ⟨⟨hl, ha⟩, hs⟩
-        obtain ⟨c, t, rfl⟩ : ∃ c t, l = c :: t := by cases l <;> simp_all; omega
+        obtain ⟨c, t, rfl⟩ : ∃ c t, l = c :: t := by cases l <;> simp_all; constructive_linarith
         exact ⟨c, ha c (by simp), (List.eq_replicate_iff.2 ⟨hl, by
           simpa using spin_fixed (by simpa [spin] using hs)⟩).symm⟩
       · rintro ⟨c, hc, rfl⟩
         refine ⟨⟨by simp, by simp [hc]⟩, ?_⟩
-        obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by omega⟩
+        obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by constructive_linarith⟩
         simp [spin, List.replicate_succ, ← List.replicate_succ']
     simp [hperm.length_eq]
   -- every other string is in a loop of exactly p (yield period divides size)
   have hN : p ∣ ((strings a p).filter fun l => !(spin l == l)).length := by
-    refine yield_period_divides_size (g := spin) (by omega) _ _ (Nat.le_refl _) ((strings_nodup a p).filter _) ?_ ?_ ?_
+    refine yield_period_divides_size (g := spin) (by constructive_linarith) _ _ (Nat.le_refl _) ((strings_nodup a p).filter _) ?_ ?_ ?_
     · intro l hl
       simp only [List.mem_filter, Bool.not_eq_true', beq_eq_false_iff_ne, ne_eq] at hl ⊢
       refine ⟨mem_strings.2 ⟨(spin_perm l).length_eq.trans (mem_strings.1 hl.1).1,
         fun x hx => (mem_strings.1 hl.1).2 x ((spin_perm l).mem_iff.1 hx)⟩, fun e => hl.2 ?_⟩
       have h1 : ∀ m, walk spin m (spin l) = spin l := fun m => by rw [walk_mod (d := 1) (show walk spin 1 (spin l) = spin l from e), Nat.mod_one]; rfl
       have := back l hl.1
-      rw [show p = (p - 1) + 1 by omega, walk_add] at this
+      rw [show p = (p - 1) + 1 by constructive_linarith, walk_add] at this
       exact (show walk spin (p - 1) (walk spin 1 l) = spin l from h1 (p - 1)).symm.trans this
     · exact fun l hl => back l (List.mem_filter.1 hl).1
     · intro l hl k hk hkp e

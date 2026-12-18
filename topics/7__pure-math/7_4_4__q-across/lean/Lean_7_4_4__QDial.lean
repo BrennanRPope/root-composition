@@ -4,7 +4,7 @@
   Core Lean 4 only (no mathlib), no `sorry`. NOT YET COMPILED: Lean is not installed in the
   workspace where this was written. Written in the shared library's style (CommRing + `grind`,
   `decide` for closed Int facts). To compile: copy to lean-library/FusedAlgebra/Topics/QAcross/,
-  add it to build.sh and FusedAlgebra.lean, run ./build.sh.
+  add it to FusedAlgebra.lean's imports, run bash build.sh.
 
   The standard facts used: q-integers [n]_q = 1 + q + … + q^(n-1) and the rule
   [m+n]_q = [m]_q + q^m·[n]_q (standard since Gauss and Heine). What this file shows is that

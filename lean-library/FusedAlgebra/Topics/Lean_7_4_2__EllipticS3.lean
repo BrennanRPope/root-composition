@@ -3,8 +3,7 @@
   Core Lean 4 only (no mathlib), no `sorry`. NOT YET COMPILED: Lean is not installed in the
   workspace where this was written. Style follows the shared library (`grind`, `decide`).
   Every identity was also checked with sympy (../s3_checks.py).
-  To compile: copy to lean-library/FusedAlgebra/Topics/Lean_7_4_2__EllipticS3.lean, add it to build.sh and
-  FusedAlgebra.lean, run ./build.sh.
+  To compile: copy to lean-library/FusedAlgebra/Topics/Lean_7_4_2__EllipticS3.lean, add it to FusedAlgebra.lean's imports, run bash build.sh.
 
   LIBRARY NOTE: copied from elliptic/lean/EllipticS3.lean (Nov 25) as Topics/Lean_7_4_2__EllipticS3 and
   compiled here with core Lean 4.37.0-rc1. circ_is_1x1 is now a one-line reading of the

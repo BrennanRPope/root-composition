@@ -73,7 +73,7 @@ theorem pow_step_between {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) : ∀ n : Na
 theorem gt_step_between {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (j : Nat) :
     a ^ (2 * j) * (b - a) ≤ gt b j - gt a j ∧ gt b j - gt a j ≤ b ^ (2 * j) * (b - a) := by
   obtain ⟨lo, hi⟩ := pow_step_between ha hab (2 * j)
-  have hd : (0 : Rat) < ((2 * j + 1 : Nat) : Rat) := by exact_mod_cast (by omega : 0 < 2 * j + 1)
+  have hd : (0 : Rat) < ((2 * j + 1 : Nat) : Rat) := by exact_mod_cast (by constructive_linarith : 0 < 2 * j + 1)
   have hc : ((2 * j : Nat) : Rat) + 1 = ((2 * j + 1 : Nat) : Rat) := by push_cast; rfl
   rw [hc] at lo hi
   unfold gt
@@ -112,7 +112,7 @@ def evenSum (y : Rat) : Nat → Rat
   | n + 1 => evenSum y n + y ^ (2 * n)
 
 theorem pow_two_succ (a : Rat) (n : Nat) : a ^ (2 * (n + 1)) = a ^ (2 * n) * (a * a) := by
-  rw [show 2 * (n + 1) = 2 * n + 1 + 1 by omega, view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off]; grind
+  rw [show 2 * (n + 1) = 2 * n + 1 + 1 by constructive_linarith, view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off]; grind
 
 theorem geoAlt_mul (a : Rat) : ∀ n, (1 + a * a) * geoAlt a n = 1 - (-1) ^ n * a ^ (2 * n)
   | 0 => by simp [geoAlt] <;> grind
@@ -288,7 +288,7 @@ theorem series_past_two {c : Nat → Rat} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c
     induction j with
     | zero => simp [expSum] <;> grind
     | succ j ih =>
-      rw [show j + 1 + 2 = (j + 2) + 1 by omega, seriesAt_succ]
+      rw [show j + 1 + 2 = (j + 2) + 1 by constructive_linarith, seriesAt_succ]
       have hwin := expTerm_within (show -size w ≤ w ∧ w ≤ size w by unfold size; split <;> grind) (j + 2)
       have hsh := expTerm_two_shift hs0 hs1 j
       rw [hss] at hsh
@@ -542,7 +542,7 @@ theorem trig_step {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1 / 5) 
   simp only [ec, es, ec'] at hc
   simp only [ec, es, es'] at hs
   -- small angle
-  have hN2 : N = (N - 2) + 2 := by omega
+  have hN2 : N = (N - 2) + 2 := by constructive_linarith
   have sc := series_past_two cw_cases hw1 (N - 2)
   have ss := series_past_two sw_cases hw1 (N - 2)
   rw [← hN2, cos_two_terms] at sc
@@ -564,8 +564,8 @@ theorem telescope {f : Nat → Rat} {e : Rat} : ∀ L : Nat,
   | 0 => by intro _; simp; constructor <;> grind
   | L + 1 => by
     intro h
-    have ih := telescope L (fun j hj => h j (by omega))
-    have hl := h L (by omega)
+    have ih := telescope L (fun j hj => h j (by constructive_linarith))
+    have hl := h L (by constructive_linarith)
     have hc : ((L + 1 : Nat) : Rat) = (L : Rat) + 1 := by push_cast; rfl
     rw [hc]
     constructor <;> grind
@@ -602,7 +602,7 @@ theorem walk {h : Rat} (h0 : 0 ≤ h) (L : Nat) (hL : (L : Rat) * h ≤ 1 / 5) (
     (-((L : Rat) * e) ≤ Fi x (seriesAt cw (2 * greg x n) N) (seriesAt sw (2 * greg x n) N) ∧
       Fi x (seriesAt cw (2 * greg x n) N) (seriesAt sw (2 * greg x n) N) ≤ (L : Rat) * e) := by
   intro e x
-  have hN2 : N = (N - 2) + 2 := by omega
+  have hN2 : N = (N - 2) + 2 := by constructive_linarith
   obtain ⟨s1, s2⟩ := walk_start n (N - 2)
   rw [← hN2] at s1 s2
   have hstep : ∀ j, j < L →
@@ -698,7 +698,7 @@ theorem walk_end {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) (N0 : Nat) {ε : Ra
   have hLei : (12 * (L : Rat)) * (12 * (L : Rat))⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ (by grind)
   have hε' : 0 < ε * (12 * (L : Rat))⁻¹ := yield_product_keeps_sign_above_zero .strict hε (yield_inverse_keeps_sign_above_zero .strict hLe)
   obtain ⟨N, hN0, _, hNe⟩ := expTerm_eventually_le (M := 2) (by grind) (N0 + 6) hε'
-  have hw := walk hh0 L (by grind) (2 * m) N (by omega)
+  have hw := walk hh0 L (by grind) (2 * m) N (by constructive_linarith)
   dsimp only at hw
   rw [hLh] at hw
   obtain ⟨⟨f1, f2⟩, ⟨g1, g2⟩⟩ := hw
@@ -749,16 +749,16 @@ theorem walk_end {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) (N0 : Nat) {ε : Ra
 open Moves.Limits.PiNumber in
 /-- **Twice Gregory's sum as a number** (twice arctan x, for 0 ≤ x ≤ 1): even sums below, odd sums above,
     gap after n rounds 2xᴺ/N with N = 4n + 1. -/
-def gregoryDoubleAngle (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket where
+def gregoryDoubleAngle (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket Rat where
   lo n := 2 * greg x (2 * n)
   hi n := 2 * greg x (2 * n + 1)
   lo_le_hi n := by have := greg_odd_above x h0 n; grind
   lo_up n := by
     have := greg_even_up x h0 h1 n
-    rw [show 2 * (n + 1) = 2 * n + 2 by omega]; grind
+    rw [show 2 * (n + 1) = 2 * n + 2 by constructive_linarith]; grind
   hi_down n := by
     have := greg_odd_down x h0 h1 n
-    rw [show 2 * (n + 1) + 1 = 2 * n + 3 by omega]; grind
+    rw [show 2 * (n + 1) + 1 = 2 * n + 3 by constructive_linarith]; grind
   narrows ε hε := by
     let N := (2 * ε⁻¹).ceil.toNat
     have hN : 2 * ε⁻¹ ≤ (N : Rat) := le_ceil_toNat _
@@ -789,7 +789,7 @@ theorem cos_gregoryDoubleAngle {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) :
   obtain ⟨m, N, hm, hN, ⟨c1, c2⟩, _⟩ :=
     walk_end h0 h1 (k + expStart (cutBound (gregoryDoubleAngle x h0 (by grind)))) hε
   have hp := cosOfNumber_holds (gregoryDoubleAngle x h0 (by grind))
-    (holds_lo_later (gregoryDoubleAngle x h0 (by grind)) (show k ≤ m by omega)) (N := N) (by omega)
+    (holds_lo_later (gregoryDoubleAngle x h0 (by grind)) (show k ≤ m by constructive_linarith)) (N := N) (by constructive_linarith)
   have hlo : (gregoryDoubleAngle x h0 (by grind)).lo m = 2 * greg x (2 * m) := rfl
   rw [hlo] at hp
   have e : rsum (cp (2 * greg x (2 * m))) N = seriesAt cw (2 * greg x (2 * m)) N := rfl
@@ -805,7 +805,7 @@ theorem sin_gregoryDoubleAngle {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) :
   obtain ⟨m, N, hm, hN, _, ⟨s1, s2⟩⟩ :=
     walk_end h0 h1 (k + expStart (cutBound (gregoryDoubleAngle x h0 (by grind)))) hε
   have hp := sinOfNumber_holds (gregoryDoubleAngle x h0 (by grind))
-    (holds_lo_later (gregoryDoubleAngle x h0 (by grind)) (show k ≤ m by omega)) (N := N) (by omega)
+    (holds_lo_later (gregoryDoubleAngle x h0 (by grind)) (show k ≤ m by constructive_linarith)) (N := N) (by constructive_linarith)
   have hlo : (gregoryDoubleAngle x h0 (by grind)).lo m = 2 * greg x (2 * m) := rfl
   rw [hlo] at hp
   have e : rsum (sp (2 * greg x (2 * m))) N = seriesAt sw (2 * greg x (2 * m)) N := rfl

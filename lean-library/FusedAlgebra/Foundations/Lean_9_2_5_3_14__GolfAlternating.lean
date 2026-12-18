@@ -27,55 +27,76 @@ import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 
 namespace Moves.ProofGolf.Alternating
 
-/-- The alternating sum a 0 − a 1 + a 2 − … of the first n sizes. -/
-def altSum (a : Nat → Rat) : Nat → Rat
+open Lean.Grind
+
+/-- The alternating sum a 0 − a 1 + a 2 − … of the first n sizes (in any commutative ring). -/
+def altSum {α : Type _} [CommRing α] (a : Nat → α) : Nat → α
   | 0 => 0
   | n + 1 => a 0 - altSum (fun i => a (i + 1)) n
 
+section OrderedField
+variable {α : Type _} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
 /-- **yield alternating sum between zero and first term** (candidate): for sizes that are not negative and never
-    grow, every alternating sum a 0 − a 1 + a 2 − … lies between 0 and a 0. Interface: takes a : Nat → Rat with
-    0 ≤ a i and a (i + 1) ≤ a i for all i, and a length n; returns 0 ≤ altSum a n ≤ a 0. Familiar name: Leibniz's
-    alternating series estimate.
+    grow, every alternating sum a 0 − a 1 + a 2 − … lies between 0 and a 0. Interface: takes a : Nat → α (any
+    ordered field, fractions included) with 0 ≤ a i and a (i + 1) ≤ a i for all i, and a length n; returns
+    0 ≤ altSum a n ≤ a 0. Familiar name: Leibniz's alternating series estimate.
     Plain words: Adding and taking away shrinking amounts in turn always leaves you between zero and the first amount.
-    Formal: for a : Nat → Rat with 0 ≤ a i and a (i+1) ≤ a i: 0 ≤ a 0 − a 1 + a 2 − … (n terms) ≤ a 0.
+    Formal: for a : Nat → α with 0 ≤ a i and a (i+1) ≤ a i: 0 ≤ a 0 − a 1 + a 2 − … (n terms) ≤ a 0.
 Mathlib: `Antitone.alternating_series_le_tendsto` (infinite form only). -/
 theorem yield_alternating_sum_between_zero_and_first_term :
-    ∀ (n : Nat) (a : Nat → Rat), (∀ i, 0 ≤ a i) → (∀ i, a (i + 1) ≤ a i) →
+    ∀ (n : Nat) (a : Nat → α), (∀ i, 0 ≤ a i) → (∀ i, a (i + 1) ≤ a i) →
       0 ≤ altSum a n ∧ altSum a n ≤ a 0
-  | 0, a, hpos, _ => by simp only [altSum]; exact ⟨Rat.le_refl, hpos 0⟩
+  | 0, a, hpos, _ => ⟨OrderedFieldFacts.le_refl, hpos 0⟩
   | n + 1, a, hpos, hdec => by
     have ih := yield_alternating_sum_between_zero_and_first_term n (fun i => a (i + 1))
       (fun i => hpos (i + 1)) (fun i => hdec (i + 1))
     have h01 := hdec 0
-    simp only [altSum]
-    simp only [Nat.zero_add] at ih
-    constructor <;> grind
+    show 0 ≤ a 0 - altSum (fun i => a (i + 1)) n ∧ a 0 - altSum (fun i => a (i + 1)) n ≤ a 0
+    obtain ⟨i1, i2⟩ := ih
+    exact ⟨by constructive_linarith, by constructive_linarith⟩
+
+end OrderedField
+
+section Ring
+variable {α : Type _} [CommRing α]
 
 /-- Cutting after k terms: the long sum is the cut sum plus ± the alternating sum of what was dropped. -/
-theorem altSum_cut : ∀ (k n : Nat) (a : Nat → Rat),
+theorem altSum_cut : ∀ (k n : Nat) (a : Nat → α),
     altSum a (k + n) = altSum a k + (-1) ^ k * altSum (fun i => a (k + i)) n
-  | 0, n, a => by simp only [altSum, Nat.zero_add, Rat.pow_zero, Rat.one_mul]; grind
+  | 0, n, a => by
+    rw [Nat.zero_add, OrderedFieldFacts.pow_zero]
+    show altSum a n = 0 + 1 * altSum (fun i => a (0 + i)) n
+    simp only [Nat.zero_add]; constructive_ring
   | k + 1, n, a => by
     rw [Nat.add_right_comm, altSum, altSum_cut k n (fun i => a (i + 1)), altSum, view_as_power_with_one_factor_split_off]
-    have : (fun i => a (k + i + 1)) = fun i => a (k + 1 + i) := by funext i; congr 1; omega
-    rw [this]; grind
+    have : (fun i => a (k + i + 1)) = fun i => a (k + 1 + i) := by
+      funext i; rw [Nat.add_right_comm]
+    rw [this]; constructive_ring
 
-theorem neg_one_pow_mul_self : ∀ k : Nat, ((-1 : Rat) ^ k) * (-1) ^ k = 1
-  | 0 => by simp
-  | k + 1 => by rw [view_as_power_with_one_factor_split_off]; have := neg_one_pow_mul_self k; grind
+theorem neg_one_pow_mul_self : ∀ k : Nat, ((-1 : α) ^ k) * (-1) ^ k = 1
+  | 0 => by rw [OrderedFieldFacts.pow_zero]; constructive_ring
+  | k + 1 => by
+    rw [view_as_power_with_one_factor_split_off]
+    have : ((-1 : α) ^ k) * (-1) ^ k = 1 := neg_one_pow_mul_self k
+    rw [show (-1 : α) ^ k * -1 * ((-1) ^ k * -1) = (-1) ^ k * (-1) ^ k by constructive_ring, this]
+
+end Ring
 
 /-- The bracket: cut after k terms, and the miss lies between 0 and the first dropped size a k, with the sign of
     that term ((−1)^k). -/
-theorem altSum_bracket (k n : Nat) (a : Nat → Rat) (hpos : ∀ i, 0 ≤ a i) (hdec : ∀ i, a (i + 1) ≤ a i) :
+theorem altSum_bracket {α : Type _} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
+    [OrderedRing α] [DecidableLE α] (k n : Nat) (a : Nat → α) (hpos : ∀ i, 0 ≤ a i) (hdec : ∀ i, a (i + 1) ≤ a i) :
     0 ≤ (-1) ^ k * (altSum a (k + n) - altSum a k) ∧ (-1) ^ k * (altSum a (k + n) - altSum a k) ≤ a k := by
   have h := yield_alternating_sum_between_zero_and_first_term n (fun i => a (k + i))
     (fun i => hpos (k + i)) (fun i => by rw [← Nat.add_assoc]; exact hdec (k + i))
-  have hsq := neg_one_pow_mul_self k
+  have hsq := neg_one_pow_mul_self (α := α) k
   have e : (-1) ^ k * (altSum a (k + n) - altSum a k) = altSum (fun i => a (k + i)) n := by
     rw [altSum_cut]
-    generalize ((-1 : Rat) ^ k) = c at hsq ⊢
+    generalize ((-1 : α) ^ k) = c at hsq ⊢
     generalize altSum (fun i => a (k + i)) n = T
-    rw [show altSum a k + c * T - altSum a k = c * T by grind, ← Rat.mul_assoc, hsq]; grind
+    rw [show c * (altSum a k + c * T - altSum a k) = (c * c) * T by constructive_ring, hsq]; constructive_ring
   rw [e]
   simp only [Nat.add_zero] at h
   exact h

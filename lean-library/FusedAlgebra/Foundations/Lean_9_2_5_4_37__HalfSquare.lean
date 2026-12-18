@@ -27,37 +27,37 @@ open Moves.Limits.GammaFractions Moves.Limits.GammaOfNumber Moves.Limits.GammaSt
 
 /-! ## Bracket helpers -/
 
-theorem add_sub_sub (A B C : Bracket) : add (sub B A) (sub C B) ≈ sub C A :=
+theorem add_sub_sub (A B C : Bracket Rat) : add (sub B A) (sub C B) ≈ sub C A :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨(B.lo n - A.lo n) + (C.lo n - B.lo n),
       add_holds (sub_holds (holds_lo B n) (holds_lo A n)) (sub_holds (holds_lo C n) (holds_lo B n)), by
       rw [show (B.lo n - A.lo n) + (C.lo n - B.lo n) = C.lo n - A.lo n by grind]
       exact sub_holds (holds_lo C n) (holds_lo A n)⟩
 
-theorem scale_mul_right (c : Rat) (X Y : Bracket) : scale c (mul X Y) ≈ mul X (scale c Y) :=
+theorem scale_mul_right (c : Rat) (X Y : Bracket Rat) : scale c (mul X Y) ≈ mul X (scale c Y) :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨c * (X.lo n * Y.lo n), scale_holds c (mul_holds (holds_lo X n) (holds_lo Y n)), by
       rw [show c * (X.lo n * Y.lo n) = X.lo n * (c * Y.lo n) by grind]
       exact mul_holds (holds_lo X n) (scale_holds c (holds_lo Y n))⟩
 
-theorem scale_sub (c : Rat) (X Y : Bracket) : scale c (sub X Y) ≈ sub (scale c X) (scale c Y) :=
+theorem scale_sub (c : Rat) (X Y : Bracket Rat) : scale c (sub X Y) ≈ sub (scale c X) (scale c Y) :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨c * (X.lo n - Y.lo n), scale_holds c (sub_holds (holds_lo X n) (holds_lo Y n)), by
       rw [show c * (X.lo n - Y.lo n) = c * X.lo n - c * Y.lo n by grind]
       exact sub_holds (scale_holds c (holds_lo X n)) (scale_holds c (holds_lo Y n))⟩
 
-theorem mul_sub_right (X Y Z : Bracket) : mul X (sub Y Z) ≈ sub (mul X Y) (mul X Z) :=
+theorem mul_sub_right (X Y Z : Bracket Rat) : mul X (sub Y Z) ≈ sub (mul X Y) (mul X Z) :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨X.lo n * (Y.lo n - Z.lo n), mul_holds (holds_lo X n) (sub_holds (holds_lo Y n) (holds_lo Z n)), by
       rw [show X.lo n * (Y.lo n - Z.lo n) = X.lo n * Y.lo n - X.lo n * Z.lo n by grind]
       exact sub_holds (mul_holds (holds_lo X n) (holds_lo Y n)) (mul_holds (holds_lo X n) (holds_lo Z n))⟩
 
-theorem half_add_self (X : Bracket) : scale (1 / 2) (add X X) ≈ X :=
+theorem half_add_self (X : Bracket Rat) : scale (1 / 2) (add X X) ≈ X :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨1 / 2 * (X.lo n + X.lo n), scale_holds _ (add_holds (holds_lo X n) (holds_lo X n)), by
       rw [show 1 / 2 * (X.lo n + X.lo n) = X.lo n by grind]; exact holds_lo X n⟩
 
-theorem sub_zero_right (X : Bracket) {Z : Bracket} (hZ : Z ≈ ofRat 0) : sub X Z ≈ X := by
+theorem sub_zero_right (X : Bracket Rat) {Z : Bracket Rat} (hZ : Z ≈ ofRat (0 : Rat)) : sub X Z ≈ X := by
   refine equal_trans (add_congr (equal_refl X) (neg_congr hZ)) ?_
   exact yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨X.lo n + -0, add_holds (holds_lo X n) (neg_holds (ofRat_holds 0 n)), by
@@ -66,29 +66,29 @@ theorem sub_zero_right (X : Bracket) {Z : Bracket} (hZ : Z ≈ ofRat 0) : sub X 
 /-! ## Telescoping sums of rises -/
 
 /-- Box sums under every rise add up under the whole rise. -/
-theorem telescope_le (F : Nat → Bracket) (g : Nat → Rat) :
+theorem telescope_le (F : Nat → Bracket Rat) (g : Nat → Rat) :
     ∀ N, (∀ k, k < N → ofRat (g k) ≤ sub (F (k + 1)) (F k)) → ofRat (rsum g N) ≤ sub (F N) (F 0)
   | 0, _ => by simp only [rsum]; exact (sub_self (F 0)).2
   | N + 1, h => by
     simp only [rsum]
-    refine le_trans (add_ofRat _ _).2 (le_trans (add_le_add (telescope_le F g N fun k hk => h k (by omega))
-      (h N (by omega))) (add_sub_sub _ _ _).1)
+    refine le_trans (add_ofRat _ _).2 (le_trans (add_le_add (telescope_le F g N fun k hk => h k (by constructive_linarith))
+      (h N (by constructive_linarith))) (add_sub_sub _ _ _).1)
 
 /-- Box sums over every rise add up over the whole rise. -/
-theorem le_telescope (F : Nat → Bracket) (g : Nat → Rat) :
+theorem le_telescope (F : Nat → Bracket Rat) (g : Nat → Rat) :
     ∀ N, (∀ k, k < N → sub (F (k + 1)) (F k) ≤ ofRat (g k)) → sub (F N) (F 0) ≤ ofRat (rsum g N)
   | 0, _ => by simp only [rsum]; exact (sub_self (F 0)).1
   | N + 1, h => by
     simp only [rsum]
-    exact le_trans (add_sub_sub _ _ _).2 (le_trans (add_le_add (le_telescope F g N fun k hk => h k (by omega))
-      (h N (by omega))) (add_ofRat _ _).1)
+    exact le_trans (add_sub_sub _ _ _).2 (le_trans (add_le_add (le_telescope F g N fun k hk => h k (by constructive_linarith))
+      (h N (by constructive_linarith))) (add_ofRat _ _).1)
 
 /-! ## The move -/
 
 variable {a b : Rat}
 
 /-- Heights read at any fraction (0 off [a, b]). -/
-def atPt (Φ : Heights a b) (x : Rat) : Bracket := if h : a ≤ x ∧ x ≤ b then Φ x h else ofRat 0
+def atPt (Φ : Heights a b) (x : Rat) : Bracket Rat := if h : a ≤ x ∧ x ≤ b then Φ x h else ofRat (0 : Rat)
 
 theorem atPt_of {Φ : Heights a b} {x : Rat} (h : a ≤ x ∧ x ≤ b) : atPt Φ x = Φ x h := by
   unfold atPt; rw [dite_eq_left h]
@@ -135,7 +135,7 @@ theorem yield_area_equal_by_antiderivative_of_rising_falling (R : RisingFalling 
   have hw : ∀ k, boxPoint a b n (k + 1) - boxPoint a b n k = boxWidth a b n := fun k => by
     rw [boxPoint_succ]; grind
   have hw0 : 0 ≤ boxWidth a b n := by
-    have := hw 0; have := boxPoint_mono hab n (show 0 ≤ 1 by omega); grind
+    have := hw 0; have := boxPoint_mono hab n (show 0 ≤ 1 by constructive_linarith); grind
   have ends : sub (atPt Φ (boxPoint a b n (boxCount n))) (atPt Φ (boxPoint a b n 0)) =
       sub (Φ b ⟨R.le, Rat.le_refl⟩) (Φ a ⟨Rat.le_refl, R.le⟩) := by
     rw [boxPoint_count, boxPoint_zero, atPt_of ⟨R.le, Rat.le_refl⟩, atPt_of ⟨Rat.le_refl, R.le⟩]
@@ -144,8 +144,8 @@ theorem yield_area_equal_by_antiderivative_of_rising_falling (R : RisingFalling 
     rw [← ends]; unfold gridSum
     apply telescope_le (fun k => atPt Φ (boxPoint a b n k))
     intro k hk
-    have h1 := hin k (by omega)
-    have h2 := hin (k + 1) (by omega)
+    have h1 := hin k (by constructive_linarith)
+    have h2 := hin (k + 1) (by constructive_linarith)
     show ofRat _ ≤ sub (atPt Φ _) (atPt Φ _)
     rw [atPt_of h1, atPt_of h2]
     have l := hlo _ _ h1 h2 (by have := hw k; grind)
@@ -157,8 +157,8 @@ theorem yield_area_equal_by_antiderivative_of_rising_falling (R : RisingFalling 
     rw [← ends]; unfold gridSum
     apply le_telescope (fun k => atPt Φ (boxPoint a b n k))
     intro k hk
-    have h1 := hin k (by omega)
-    have h2 := hin (k + 1) (by omega)
+    have h1 := hin k (by constructive_linarith)
+    have h2 := hin (k + 1) (by constructive_linarith)
     show sub (atPt Φ _) (atPt Φ _) ≤ ofRat _
     rw [atPt_of h1, atPt_of h2]
     have u := hhi _ _ h1 h2 (by have := hw k; grind)
@@ -171,7 +171,7 @@ theorem yield_area_equal_by_antiderivative_of_rising_falling (R : RisingFalling 
 
 theorem sq_le_sq_of {u v : Rat} (hu : 0 ≤ u) (h : u ≤ v) : u * u ≤ v * v := mul_le_mul_of_nonneg hu h hu h
 
-theorem bell_nonneg (t : Rat) : ofRat 0 ≤ exp (-(t * t)) := (exp_neg_between_zero_and_two_over _ (Moves.Missing.sq_nonneg t)).1
+theorem bell_nonneg (t : Rat) : ofRat (0 : Rat) ≤ exp (-(t * t)) := (exp_neg_between_zero_and_two_over _ (Moves.Missing.sq_nonneg t)).1
 
 theorem bell_falls {u v : Rat} (hu : 0 ≤ u) (h : u ≤ v) : exp (-(v * v)) ≤ exp (-(u * u)) :=
   exp_neg_antitone (Moves.Missing.sq_nonneg u) (sq_le_sq_of hu h)
@@ -179,7 +179,7 @@ theorem bell_falls {u v : Rat} (hu : 0 ≤ u) (h : u ≤ v) : exp (-(v * v)) ≤
 /-- **The bell on [A, X]**, A ≥ 0: height 1 times the falling e^(−t²). -/
 def bellOn (A X : Rat) (hA : 0 ≤ A) (hAX : A ≤ X) : RisingFalling A X where
   le := hAX
-  rising _ _ := ofRat 1
+  rising _ _ := ofRat (1 : Rat)
   falling t _ := exp (-(t * t))
   rising_nonneg _ _ := fun _ => by show (0 : Rat) ≤ 1; decide
   falling_nonneg t _ := bell_nonneg t
@@ -187,7 +187,7 @@ def bellOn (A X : Rat) (hA : 0 ≤ A) (hAX : A ≤ X) : RisingFalling A X where
   falls _ _ hx _ hxy := bell_falls (Rat.le_trans hA hx.1) hxy
 
 /-- **A(X)**: the area under the bell from 0 to X. -/
-def bellArea (X : Rat) (hX : 0 ≤ X) : Bracket := (bellOn 0 X Rat.le_refl hX).toBoxHeights.area
+def bellArea (X : Rat) (hX : 0 ≤ X) : Bracket Rat := (bellOn 0 X Rat.le_refl hX).toBoxHeights.area
 
 theorem bellArea_congr {u v : Rat} (h : u = v) (hu : 0 ≤ u) (hv : 0 ≤ v) : bellArea u hu ≈ bellArea v hv := by
   subst h; exact equal_refl _
@@ -197,17 +197,17 @@ theorem bellOn_area_between {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) :
     scale (v - u) (exp (-(v * v))) ≤ (bellOn u v hu huv).toBoxHeights.area ∧
     (bellOn u v hu huv).toBoxHeights.area ≤ scale (v - u) (exp (-(u * u))) := by
   obtain ⟨l, r⟩ := rising_falling_area_between_corner_boxes (bellOn u v hu huv)
-  have e : ∀ X : Bracket, mul (mul (ofRat 1) X) (ofRat (v - u)) ≈ scale (v - u) X := fun X =>
+  have e : ∀ X : Bracket Rat, mul (mul (ofRat (1 : Rat)) X) (ofRat (v - u)) ≈ scale (v - u) X := fun X =>
     yield_equal_by_shared_point_at_every_step _ _ fun n =>
       ⟨1 * X.lo n * (v - u), mul_holds (mul_holds (ofRat_holds 1 n) (holds_lo X n)) (ofRat_holds _ n), by
         rw [show 1 * X.lo n * (v - u) = (v - u) * X.lo n by grind]; exact scale_holds _ (holds_lo X n)⟩
   exact ⟨le_trans (e _).2 l, le_trans r (e _).1⟩
 
-theorem scale_zero_equal (X : Bracket) : scale 0 X ≈ ofRat 0 :=
+theorem scale_zero_equal (X : Bracket Rat) : scale 0 X ≈ ofRat (0 : Rat) :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨0 * X.lo n, scale_holds 0 (holds_lo X n), by rw [show (0 : Rat) * X.lo n = 0 by grind]; exact ofRat_holds 0 n⟩
 
-theorem bellArea_zero : bellArea 0 Rat.le_refl ≈ ofRat 0 := by
+theorem bellArea_zero : bellArea 0 Rat.le_refl ≈ ofRat (0 : Rat) := by
   obtain ⟨l, r⟩ := bellOn_area_between (u := 0) (v := 0) Rat.le_refl Rat.le_refl
   rw [show (0 : Rat) - 0 = 0 by grind] at l r
   exact ⟨le_trans r (scale_zero_equal _).1, le_trans (scale_zero_equal _).2 l⟩
@@ -223,7 +223,7 @@ theorem bellArea_rise {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) :
   obtain ⟨l, r⟩ := bellOn_area_between hu huv
   exact ⟨le_trans l e.1, le_trans e.2 r⟩
 
-theorem bellArea_nonneg {x : Rat} (hx : 0 ≤ x) : ofRat 0 ≤ bellArea x hx := by
+theorem bellArea_nonneg {x : Rat} (hx : 0 ≤ x) : ofRat (0 : Rat) ≤ bellArea x hx := by
   have r := (bellArea_rise (u := 0) Rat.le_refl hx).1
   have z := zero_le_scale (show 0 ≤ x - 0 by grind) (bell_nonneg x)
   exact le_trans (le_trans z r) (sub_zero_right _ bellArea_zero).1
@@ -233,7 +233,7 @@ theorem bellArea_mono {u v : Rat} (hu : 0 ≤ u) (huv : u ≤ v) : bellArea u hu
 
 /-! ## Half the square -/
 
-theorem mul_scale_left (c : Rat) (X Y : Bracket) : mul (scale c X) Y ≈ scale c (mul Y X) :=
+theorem mul_scale_left (c : Rat) (X Y : Bracket Rat) : mul (scale c X) Y ≈ scale c (mul Y X) :=
   yield_equal_by_shared_point_at_every_step _ _ fun n =>
     ⟨c * X.lo n * Y.lo n, mul_holds (scale_holds c (holds_lo X n)) (holds_lo Y n), by
       rw [show c * X.lo n * Y.lo n = c * (Y.lo n * X.lo n) by grind]
@@ -275,11 +275,11 @@ theorem area_under_bell_area_times_bell_equal_half_square (R : Rat) (hR : 0 ≤ 
     have mono := bellArea_mono hx.1 hxy
     have Ax0 := bellArea_nonneg hx.1
     have Ay0 := bellArea_nonneg hy.1
-    have D0 : ofRat 0 ≤ sub (bellArea y hy.1) (bellArea x hx.1) :=
+    have D0 : ofRat (0 : Rat) ≤ sub (bellArea y hy.1) (bellArea x hx.1) :=
       le_trans (zero_le_scale (by grind) (bell_nonneg y)) rise.1
     have half : scale (1 / 2) (add (bellArea y hy.1) (bellArea x hx.1)) ≤ bellArea y hy.1 :=
       le_trans (scale_le_scale_of_nonneg hh (add_le_add (le_refl _) mono)) (half_add_self _).1
-    have S0 : ofRat 0 ≤ scale (1 / 2) (add (bellArea y hy.1) (bellArea x hx.1)) :=
+    have S0 : ofRat (0 : Rat) ≤ scale (1 / 2) (add (bellArea y hy.1) (bellArea x hx.1)) :=
       zero_le_scale hh (add_nonneg Ay0 Ax0)
     refine le_trans (scale_sub _ _ _).2 (le_trans (scale_le_scale_of_nonneg hh (mul_sub_add _ _).2) ?_)
     refine le_trans (scale_mul_right _ _ _).1 (le_trans (bracket_mul_le_mul_of_nonneg D0 S0 rise.2 half) ?_)
@@ -308,7 +308,7 @@ def rowSide (x : Rat) (hx : 0 ≤ x) : RisingFalling 0 1 where
     (by have := sq_le_sq_of (Rat.mul_nonneg hx hs.1) (Rat.mul_le_mul_of_nonneg_left hst hx); grind)
 
 theorem exp_split (p q : Rat) : exp (-(p + q)) ≈ mul (exp (-p)) (exp (-q)) := by
-  rw [show -(p + q) = -p + -q by grind]; exact exp_add_equal_mul _ _
+  rw [show -(p + q) = -p + -q by grind]; exact BracketComputableReals.BracketComputableReal.exact (exp_add_equal_mul _ _)
 
 /-- The row's strip identity: (t − s)·x·e^(−(x² + w)) = e^(−x²)·((x t − x s)·e^(−w)). -/
 theorem row_strip (x s t w : Rat) (hst : s ≤ t) :

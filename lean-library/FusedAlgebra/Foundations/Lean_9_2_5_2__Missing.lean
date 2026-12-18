@@ -27,18 +27,29 @@ namespace Moves.Missing
 
 open CircleOp Lean.Grind Moves.Shortcuts
 
-/-! ### drop: a part is at most the whole -/
+/-! ### drop: a part is at most the whole
 
-/-- A square is never below zero (rationals). -/
-theorem sq_nonneg (s : Rat) : 0 ≤ s * s := by
-  rcases (Rat.le_total : (0 : Rat) ≤ s ∨ s ≤ 0) with h | h
+  These hold in any ordered field (fractions included), proved without choice (Dec 18, 2026, step 5 of
+  docs/CHOICE-FREE.md); a page on `Rat` uses them as they were. -/
+
+section OrderedField
+variable {α : Type _} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
+/-- A square is never below zero (in any ordered field). -/
+theorem sq_nonneg (s : α) : 0 ≤ s * s := by
+  rcases (OrderedFieldFacts.le_total : (0 : α) ≤ s ∨ s ≤ 0) with h | h
   · exact yield_product_keeps_sign_above_zero .weak h h
-  · have := yield_product_keeps_sign_above_zero .weak (by grind : (0 : Rat) ≤ -s) (by grind : (0 : Rat) ≤ -s); grind
+  · have hn : (0 : α) ≤ -s := by constructive_linarith
+    have := yield_product_keeps_sign_above_zero .weak hn hn
+    rwa [show (-s) * (-s) = s * s by constructive_ring] at this
 
 /-- **sq_le_of_add_sq_eq** (was drop): if x² + y² = S then x² ≤ S (drop the second part).
     Not an RCL move: the move yield part bound was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `le_add_of_nonneg_right`. -/
-theorem sq_le_of_add_sq_eq {x y S : Rat} (h : x * x + y * y = S) : x * x ≤ S := by
-  have := sq_nonneg y; grind
+theorem sq_le_of_add_sq_eq {x y S : α} (h : x * x + y * y = S) : x * x ≤ S := by
+  have := sq_nonneg y; constructive_linarith
+
+end OrderedField
 
 -- `drop`: same statement as `Moves.Missing.sq_le_of_add_sq_eq`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -51,7 +62,9 @@ theorem fst_sq_le_size2 (z : Rat × Rat) : z.1 * z.1 ≤ size2 z := sq_le_of_add
 
 /-- The discriminant of X² − sX + p is the square of the gap from a root to the middle: s² − 4p = (2x − s)². -/
 theorem discriminate_eq {R : Type _} [CommRing R] {s p x : R} (h : x * x - s * x + p = 0) :
-    s * s - 4 * p = (2 * x - s) * (2 * x - s) := by grind
+    s * s - 4 * p = (2 * x - s) * (2 * x - s) := by
+  have e : (2 * x - s) * (2 * x - s) = 4 * (x * x - s * x + p) + (s * s - 4 * p) := by constructive_ring
+  rw [e, h]; constructive_ring
 
 /-- **QuadraticReading**, a setting: what we know of the quadratic a·t² + s·t + p, that it has a root or that it is
     never negative (with a > 0). -/
@@ -60,68 +73,81 @@ inductive QuadraticReading
   | neverNegative
 
 /-- What each setting assumes of a·t² + s·t + p. -/
-@[reducible] def QuadraticReading.premise : QuadraticReading → Rat → Rat → Rat → Prop
-  | .hasRoot, a, s, p => ∃ x : Rat, a * x * x + s * x + p = 0
-  | .neverNegative, a, s, p => 0 < a ∧ ∀ t : Rat, 0 ≤ a * t * t + s * t + p
+@[reducible] def QuadraticReading.premise {α : Type _} [CommRing α] [LE α] [LT α] :
+    QuadraticReading → α → α → α → Prop
+  | .hasRoot, a, s, p => ∃ x : α, a * x * x + s * x + p = 0
+  | .neverNegative, a, s, p => 0 < a ∧ ∀ t : α, 0 ≤ a * t * t + s * t + p
 
 /-- What each setting hands back: the discriminant s² − 4ap is at least zero (a root), or at most zero (never negative). -/
-@[reducible] def QuadraticReading.discriminantSign : QuadraticReading → Rat → Rat → Rat → Prop
+@[reducible] def QuadraticReading.discriminantSign {α : Type _} [CommRing α] [LE α] :
+    QuadraticReading → α → α → α → Prop
   | .hasRoot, a, s, p => 4 * a * p ≤ s * s
   | .neverNegative, a, s, p => s * s ≤ 4 * a * p
+
+section OrderedField
+variable {α : Type _} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
 
 /-- **yield discriminant sign of quadratic** (merges yield bound by discriminant, _above and _stretch, Brennan's move
     review, Dec 14, 2026: "Merge all three").
     Plain words: A quadratic that touches zero has a discriminant at least zero; one that never dips below zero has a
     discriminant at most zero.
-    Formal: for a setting r, r.premise a s p → r.discriminantSign a s p. Settings: has a root,
-    a·x² + s·x + p = 0 gives 4ap ≤ s², since s² − 4ap = (2ax + s)² (was yield bound by discriminant, root form);
-    never negative, a > 0 and a·t² + s·t + p ≥ 0 for all t gives s² ≤ 4ap, read at the lowest point t = −s/(2a)
-    (was yield bound by discriminant above). The composition setting is
+    Formal: in any ordered field, for a setting r, r.premise a s p → r.discriminantSign a s p. Settings: has a root,
+    a·x² + s·x + p = 0 gives 4ap ≤ s², since (2ax + s)² = 4a(ax² + sx + p) + s² − 4ap (was yield bound by
+    discriminant, root form); never negative, a > 0 and a·t² + s·t + p ≥ 0 for all t gives s² ≤ 4ap, read at the
+    lowest point t = −s/(2a) (was yield bound by discriminant above). The composition setting is
     `yield_discriminant_sign_of_quadratic_on_slopes_of_composition`. Familiar names: the discriminant b² − 4ac; the AM–GM inequality for two
     numbers; Cauchy–Schwarz by the quadratic trick.
     Mathlib: `discrim_le_zero`, `discrim_eq_sq_of_quadratic_eq_zero`.
     Was: yield bound by discriminant, yield bound by discriminant above, yield bound by discriminant stretch
     (discriminate, discriminate_above, discriminate_stretch). -/
-theorem yield_discriminant_sign_of_quadratic (r : QuadraticReading) {a s p : Rat} (h : r.premise a s p) :
+theorem yield_discriminant_sign_of_quadratic (r : QuadraticReading) {a s p : α} (h : r.premise a s p) :
     r.discriminantSign a s p := by
   cases r with
   | hasRoot =>
     obtain ⟨x, hx⟩ := h
     show 4 * a * p ≤ s * s
-    have e : s * s - 4 * a * p = (2 * a * x + s) * (2 * a * x + s) := by grind
-    have := sq_nonneg (2 * a * x + s); grind
+    have e : (2 * a * x + s) * (2 * a * x + s) = 4 * a * (a * x * x + s * x + p) + (s * s - 4 * a * p) := by
+      constructive_ring
+    have := sq_nonneg (2 * a * x + s)
+    rw [e, hx] at this; constructive_linarith
   | neverNegative =>
     obtain ⟨ha, h⟩ := h
     show s * s ≤ 4 * a * p
-    have h0 := h (-s / (2 * a))
-    have ha' : a ≠ 0 := by grind
-    have e : a * (-s / (2 * a)) * (-s / (2 * a)) + s * (-s / (2 * a)) + p = p - s * s / (4 * a) := by
-      rw [Rat.div_def, Rat.div_def]
-      have : (2 * a)⁻¹ * (2 * a) = 1 := yield_equal_one_from_product_with_inverse .first _ (by grind)
-      have : (4 * a)⁻¹ * (4 * a) = 1 := yield_equal_one_from_product_with_inverse .first _ (by grind)
-      have : (4 * a)⁻¹ = (2 * a)⁻¹ * (2 * a)⁻¹ * a := by
-        rw [show (4 : Rat) * a = (2 * a) * (2 * a) * a⁻¹ by
-              have : a * a⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ ha'; grind]
-        grind
-      grind
+    have h4 : (0 : α) < 4 * a := by constructive_linarith
+    have ha' : 4 * a ≠ 0 := fun e => by rw [e] at h4; exact OrderedFieldFacts.lt_irrefl _ h4
+    have hi : (4 * a) * (4 * a)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ ha'
+    -- read at the lowest point t = −s·2·(4a)⁻¹ = −s/(2a), where the quadratic is p − s²/(4a)
+    have h0 := h (-s * 2 * (4 * a)⁻¹)
+    have e : a * (-s * 2 * (4 * a)⁻¹) * (-s * 2 * (4 * a)⁻¹) + s * (-s * 2 * (4 * a)⁻¹) + p
+        = p - s * s * (4 * a)⁻¹ := by
+      have : a * (-s * 2 * (4 * a)⁻¹) * (-s * 2 * (4 * a)⁻¹) = s * s * (4 * a)⁻¹ * ((4 * a) * (4 * a)⁻¹) := by
+        constructive_ring
+      rw [this, hi]; constructive_ring
     rw [e] at h0
-    have h4 : s * s / (4 * a) ≤ p := by grind
-    have : s * s = (s * s / (4 * a)) * (4 * a) := by
-      rw [Rat.div_def]; have : (4 * a)⁻¹ * (4 * a) = 1 := yield_equal_one_from_product_with_inverse .first _ (by grind); grind
-    rw [this]; have := yield_product_monotone_in_one_input .weak .first h4 (by grind : (0 : Rat) ≤ 4 * a); grind
+    have h5 : s * s * (4 * a)⁻¹ ≤ p := by constructive_linarith
+    have := yield_product_monotone_in_one_input .weak .first h5 (OrderedFieldFacts.le_of_lt h4)
+    change s * s * (4 * a)⁻¹ * (4 * a) ≤ p * (4 * a) at this
+    rw [show s * s * (4 * a)⁻¹ * (4 * a) = s * s * ((4 * a) * (4 * a)⁻¹) by constructive_ring, hi] at this
+    rw [show p * (4 * a) = 4 * a * p by constructive_ring] at this
+    rwa [show s * s * (1 : α) = s * s by constructive_ring] at this
 
 /-- The has-a-root setting in the monic form X² − sX + p (the form AM–GM reads it in): a root gives 4p ≤ s². -/
-theorem yield_discriminant_sign_of_quadratic_of_monic_root {s p x : Rat} (h : x * x - s * x + p = 0) : 4 * p ≤ s * s := by
-  have := yield_discriminant_sign_of_quadratic .hasRoot (a := 1) (s := -s) (p := p) ⟨x, by grind⟩
-  simp only [QuadraticReading.discriminantSign] at this; grind
+theorem yield_discriminant_sign_of_quadratic_of_monic_root {s p x : α} (h : x * x - s * x + p = 0) : 4 * p ≤ s * s := by
+  have := yield_discriminant_sign_of_quadratic .hasRoot (a := 1) (s := -s) (p := p)
+    ⟨x, by rw [show 1 * x * x + -s * x + p = x * x - s * x + p by constructive_ring]; exact h⟩
+  change 4 * 1 * p ≤ -s * -s at this
+  rwa [show (4 : α) * 1 * p = 4 * p by constructive_ring, show -s * -s = s * s by constructive_ring] at this
 
 /-- **The composition setting** of `yield_discriminant_sign_of_quadratic`: the stretches 1 + ka and 1 + kb are the two roots of
     X² − (sum of stretches)X + (stretch of a ∘ₖ b), so the stretch of a composite is at most a quarter of the
     square of the stretches' sum (AM–GM for the two stretches). Was yield bound by discriminant stretch. -/
-theorem yield_discriminant_sign_of_quadratic_on_slopes_of_composition (k a b : Rat) :
+theorem yield_discriminant_sign_of_quadratic_on_slopes_of_composition (k a b : α) :
     4 * (1 + k * circK k a b) ≤ ((1 + k * a) + (1 + k * b)) * ((1 + k * a) + (1 + k * b)) := by
   apply yield_discriminant_sign_of_quadratic_of_monic_root (x := 1 + k * a)
-  rw [circK_lift]; grind
+  rw [circK_lift]; constructive_ring
+
+end OrderedField
 
 /-! ### descent: a property that always has a smaller witness has none -/
 

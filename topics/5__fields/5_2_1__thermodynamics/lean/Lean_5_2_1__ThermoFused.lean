@@ -10,7 +10,7 @@
   NOT YET COMPILED where it was written: Lean is not installed in that
   workspace.  Every ring identity here was also checked with sympy.
   To compile: copy to lean-library/FusedAlgebra/Topics/Lean_5_2_1__Thermodynamics.lean,
-  add it to build.sh and FusedAlgebra.lean, run ./build.sh.
+  add it to FusedAlgebra.lean's imports, run bash build.sh.
 
   The circle operation (called mult-add before 1.0) a ◯ b = a + b + ab, its lift 1 + (a ◯ b) = (1 + a)(1 + b), the
   weighted family circK k a b = a + b + k·ab with 1 + k(a ◯[k] b) = (1+ka)(1+kb),

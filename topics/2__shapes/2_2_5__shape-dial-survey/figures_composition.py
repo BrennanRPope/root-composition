@@ -1,6 +1,5 @@
 """Figures 53-55 for N3, composition count.  Reads composition_check.json (run composition_check.py first)."""
-import io, json, math
-from PIL import Image
+import json, math
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -13,11 +12,8 @@ BLUE, RED, GREY, ORANGE, GREEN = "#2b6cb0", "#c53030", "#888888", "#dd6b20", "#2
 plt.rcParams.update({"font.size": 10})
 
 
-def save_small(fig, path, **kw):
-    """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
-    buf = io.BytesIO()
-    fig.savefig(buf, format="png", **kw)
-    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
+import sys, pathlib; sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 
 
 def traj_panel(ax, key, p, title):

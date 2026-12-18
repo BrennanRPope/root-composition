@@ -31,7 +31,7 @@ theorem expNegAntiderivative_piece_ends_hold (A B : Rat) : ∀ n, ∃ N0, ∀ k,
   obtain ⟨NA, hNA⟩ := expSum_holds_in_exp (-A) n
   obtain ⟨NB, hNB⟩ := expSum_holds_in_exp (-B) n
   refine ⟨NA + NB, fun k hk => ?_⟩
-  have h := sub_holds (hNA (expStart B + k + 1) (by omega)) (hNB (expStart B + k + 1) (by omega))
+  have h := sub_holds (hNA (expStart B + k + 1) (by constructive_linarith)) (hNB (expStart B + k + 1) (by constructive_linarith))
   have e : expNegAntiderivative B k B - expNegAntiderivative B k A =
       expSum (-A) (expStart B + k + 1) - expSum (-B) (expStart B + k + 1) := by
     unfold expNegAntiderivative; grind
@@ -54,7 +54,7 @@ variable (X : Rat) (hX : 0 ≤ X)
 theorem le_end (j : Nat) : X ≤ X + (j : Rat) := by have := Rat.natCast_nonneg (a := j); grind
 
 /-- The area under e^(−t) from the far end X out to X + j. -/
-def tailArea (j : Nat) : Bracket := (expNegPiece X (X + (j : Rat)) hX (le_end X j)).area (le_end X j)
+def tailArea (j : Nat) : Bracket Rat := (expNegPiece X (X + (j : Rat)) hX (le_end X j)).area (le_end X j)
 
 /-- Each area out to X + j is within 2/(1 + j) of e^(−X): the leftover e^(−(X + j)) is at least 0 and at most
     2/(1 + X + j) ≤ 2/(1 + j). -/

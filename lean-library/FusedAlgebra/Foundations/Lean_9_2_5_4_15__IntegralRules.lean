@@ -126,7 +126,7 @@ theorem leftSum_eq_boxSum (f : Rat → Rat) (a b : Rat) (n : Nat) :
 /-- Summing m + J terms is the first m plus the next J. -/
 theorem rsum_append (g : Nat → Rat) (m : Nat) : ∀ J, rsum g (m + J) = rsum g m + rsum (fun j => g (m + j)) J
   | 0 => by simp only [rsum, Nat.add_zero]; grind
-  | J + 1 => by rw [show m + (J + 1) = m + J + 1 by omega]; simp only [rsum]; rw [rsum_append g m J]; grind
+  | J + 1 => by rw [show m + (J + 1) = m + J + 1 by constructive_linarith]; simp only [rsum]; rw [rsum_append g m J]; grind
 
 /-- Summing K·J terms is summing K blocks of J. -/
 theorem rsum_blocks (g : Nat → Rat) (J : Nat) : ∀ K, rsum g (K * J) = rsum (fun k => rsum (fun j => g (k * J + j)) J) K
@@ -182,10 +182,10 @@ theorem boxSum_refine_close {f : Rat → Rat} {a w L : Rat} (hw : 0 ≤ w) (hL :
     intro k hk j hj
     have hk0 : (0 : Rat) ≤ (k : Rat) := by have := Rat.natCast_le_natCast.mpr (Nat.zero_le k); simpa using this
     have hk1 : (k : Rat) + 1 ≤ (K : Rat) := by
-      have := Rat.natCast_le_natCast.mpr (show k + 1 ≤ K by omega); push_cast at this; exact this
+      have := Rat.natCast_le_natCast.mpr (show k + 1 ≤ K by constructive_linarith); push_cast at this; exact this
     have hj0 : (0 : Rat) ≤ (j : Rat) := by have := Rat.natCast_le_natCast.mpr (Nat.zero_le j); simpa using this
     have hj1 : (j : Rat) ≤ (J : Rat) := by
-      have := Rat.natCast_le_natCast.mpr (show j ≤ J by omega); exact this
+      have := Rat.natCast_le_natCast.mpr (show j ≤ J by constructive_linarith); exact this
     have p1 := yield_product_keeps_sign_above_zero .weak hk0 hw
     have p2 := yield_product_keeps_sign_above_zero .weak hj0 hv
     have m1 := yield_product_monotone_in_one_input .weak .first hk1 hw
@@ -216,7 +216,7 @@ theorem boxSum_refine_close {f : Rat → Rat} {a w L : Rat} (hw : 0 ≤ w) (hL :
 /-- There is always at least one box. -/
 theorem boxCount_pos : ∀ n, 0 < boxCount n
   | 0 => by decide
-  | n + 1 => by have := boxCount_pos n; simp only [boxCount]; omega
+  | n + 1 => by have := boxCount_pos n; simp only [boxCount]; constructive_linarith
 
 /-- An interval of length 0 has boxes of width 0. -/
 theorem boxWidth_self (a : Rat) : ∀ n, boxWidth a a n = 0
@@ -339,8 +339,8 @@ theorem yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve {f : 
   have nab := leftSum_near_boxSum hab hL (slopeBound_left hf hbc) hw _ hab_w (n + m0)
   have nbc := leftSum_near_boxSum hbc hL (slopeBound_right hf hab) hw _ hbc_w (n + m0)
   refine ⟨leftSum f a c (n + m0), leftSum f a b (n + m0) + leftSum f b c (n + m0),
-    leftSum_holds hac hL hf (by omega),
-    add_holds (leftSum_holds hab hL _ (by omega)) (leftSum_holds hbc hL _ (by omega)), ?_⟩
+    leftSum_holds hac hL hf (by constructive_linarith),
+    add_holds (leftSum_holds hab hL _ (by constructive_linarith)) (leftSum_holds hbc hL _ (by constructive_linarith)), ?_⟩
   -- every error is at most L·(c − a)·(width at step n + m0 + w)
   have wab := boxWidth_le_of_shorter (a := a) hbc (n + m0)
   have wbc : boxWidth b c (n + m0) ≤ boxWidth a c (n + m0) := by
@@ -359,7 +359,7 @@ theorem yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve {f : 
   have mbc := yield_product_monotone_in_one_input .weak .second
     (show boxWidth b c (n + m0) + boxWidth 0 (1 / (D : Rat)) j0 ≤ boxWidth a c (n + m0) + boxWidth 0 (1 / (D : Rat)) j0 by grind) hLbc
   simp only [ProductInput.withFactor] at mab mbc
-  have anti := boxWidth_anti hac (show m0 ≤ n + m0 by omega)
+  have anti := boxWidth_anti hac (show m0 ≤ n + m0 by constructive_linarith)
   have ma := yield_product_monotone_in_one_input .weak .second anti hE
   simp only [ProductInput.withFactor] at ma hm0 hj0
   have sum3 : L * (b - a) * (boxWidth a c (n + m0) + boxWidth 0 (1 / (D : Rat)) j0) +

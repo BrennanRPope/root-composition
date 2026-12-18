@@ -27,11 +27,12 @@
   * in that ring the library's circle operation a + b + ab IS the primitive ◯ (`add_add_mul_eq_circ`),
   * every commutative ring is a circle-operation ring (`ofCommRing`), and going there and
     back changes nothing (`roundtrip_circ`, `roundtrip_mul`),
-  * a circle-operation field (one more axiom: everything off the wall has a way back) is a
+  * a circle-operation field (everything off the wall has a way back, and we can tell what is on the wall) is a
     field (`instField`).
 
   LIBRARY NOTE: copied from axioms/lean/Axioms/MultAddRing.lean (Nov 25) as Foundations/Lean_0_1_1__CircleRing.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircFound
 
@@ -127,10 +128,10 @@ local infixl:70 " ⬝ " => CircRing.mul
 theorem circ_eq (a b : R) : a ◯ b = a +' b +' (a ⬝ b) := by
   unfold mul
   calc a ◯ b = a ◯ b +' (a +' −a) +' (b +' −b) := by rw [add_neg, add_neg, add_zero, add_zero]
-    _ = a +' b +' (a ◯ b +' −a +' −b) := by ac_rfl
+    _ = a +' b +' (a ◯ b +' −a +' −b) := by constructive_ac
 
 theorem mul_comm (a b : R) : a ⬝ b = b ⬝ a := by
-  unfold mul; rw [circ_comm]; ac_rfl
+  unfold mul; rw [circ_comm]; constructive_ac
 
 theorem mul_zero (a : R) : a ⬝ zero = zero := by
   unfold mul; rw [circ_zero, add_neg, zero_add, neg_zero]
@@ -142,7 +143,7 @@ theorem mul_add (a b c : R) : a ⬝ (b +' c) = a ⬝ b +' a ⬝ c := by
   unfold mul
   rw [circ_add, neg_add_distrib]
   -- both sides are (a◯b) + (a◯c) − a − a − b − c, rearranged
-  ac_rfl
+  constructive_ac
 
 theorem add_mul (a b c : R) : (a +' b) ⬝ c = a ⬝ c +' b ⬝ c := by
   rw [mul_comm, mul_add, mul_comm c, mul_comm c]
@@ -159,17 +160,17 @@ theorem mul_assoc (a b c : R) : (a ⬝ b) ⬝ c = a ⬝ (b ⬝ c) := by
           = (a +' b +' a ⬝ b +' c +' a ⬝ c +' b ⬝ c) +' a ⬝ (b ⬝ c) := by
     have e1 : a +' b +' a ⬝ b +' c +' (a ⬝ c +' b ⬝ c +' (a ⬝ b) ⬝ c)
         = (a +' b +' a ⬝ b +' c +' a ⬝ c +' b ⬝ c) +' (a ⬝ b) ⬝ c := by
-      ac_rfl
+      constructive_ac
     have e2 : a +' (b +' c +' b ⬝ c) +' (a ⬝ b +' a ⬝ c +' a ⬝ (b ⬝ c))
         = (a +' b +' a ⬝ b +' c +' a ⬝ c +' b ⬝ c) +' a ⬝ (b ⬝ c) := by
-      ac_rfl
+      constructive_ac
     rw [← e1, ← e2]; exact h
   exact add_left_cancel h'
 
 /-- The wall times anything: a · w = −a. -/
 theorem mul_wall (a : R) : a ⬝ wall = −a := by
   unfold mul; rw [circ_wall]
-  calc wall +' −a +' −wall = −a +' (wall +' −wall) := by ac_rfl
+  calc wall +' −a +' −wall = −a +' (wall +' −wall) := by constructive_ac
     _ = −a := by rw [add_neg, add_zero]
 
 theorem mul_one (a : R) : a ⬝ one = a := by
@@ -260,16 +261,16 @@ open Lean.Grind in
   add_comm := Semiring.add_comm
   add_zero := Semiring.add_zero
   neg_add := Ring.neg_add_cancel
-  circ_comm _ _ := by grind
-  circ_assoc _ _ _ := by grind
-  circ_wall _ := by grind
-  circ_add _ _ _ := by grind
+  circ_comm _ _ := by constructive_ring
+  circ_assoc _ _ _ := by constructive_ring
+  circ_wall _ := by constructive_ring
+  circ_add _ _ _ := by constructive_ring
 
 open Lean.Grind in
 /-- Ring → circle-operation ring → product: the product comes back unchanged. -/
 theorem roundtrip_mul (R : Type) [CommRing R] (a b : R) :
     @CircRing.mul R (ofCommRing R) a b = a * b := by
-  show a + b + a * b + -a + -b = a * b; grind
+  show a + b + a * b + -a + -b = a * b; constructive_ring
 
 /-- circle-operation ring → ring → the circle operation: ◯ comes back unchanged. -/
 theorem roundtrip_circ (R : Type) [CircRing R] (a b : R) :
@@ -283,13 +284,34 @@ theorem roundtrip_wall (R : Type) [CircRing R] :
 
   circle-operation field = circle-operation ring with
     F1  0 ≠ w                          (not everything is flat)
-    F2  for every a ≠ w there is b with a ◯ b = 0
-                                       (every box off the wall can be undone)
+    F2  a map back with a ◯ back a = 0 for every a ≠ w
+                                       (every box off the wall can be undone,
+                                        and the field says how)
+    F3  back w = w                     (the wall has no way back; back leaves it where it is)
+    F4  every a is on the wall or off it, and we can tell which
+                                       (a test: `is_wall a` decides a = w)
+
+  F2 carries the way back as data, a map, rather than only saying one exists (Dec 18, 2026, Brennan's yes:
+  "Yes to both"). Saying it exists and then picking one needed the axiom of choice (`Classical.choose`); carrying
+  the map is how constructive algebra states a field (a "discrete field" with its inverse given), and it is what
+  makes the reciprocal below choice-free. F3 is the convention that makes 1/0 = 0, the one core Lean's
+  `Lean.Grind.Field` asks for (`inv_zero`); the existence form of F2 is kept as the theorem `way_back`.
+  F4 is the test that says which side of the wall an element is on (Dec 18, 2026, Brennan's pick: "Switch to zero
+  test"). Constructive logic doesn't give "on the wall or off it" for free, so a field states it, carried as data
+  like F2's map; with it the field is a discrete field in the sense of Mines, Richman and Ruitenburg. It replaced
+  an earlier F4, back (back a) = a, the involution law of Bergstra and Tucker's meadows, which is now the theorem
+  `back_back`, proved one side of the wall at a time (on it by F3, off it because way backs are unique). The test
+  assumes a little more than that rule did, but every number system the library uses has it already (fractions,
+  whole numbers, integers, finite fields), and later facts such as 1/(ab) = (1/a)(1/b) need it anyway. No instance
+  may fill it with classical decidability: the choice check would catch it.
 -/
 
 class CircField (R : Type) extends CircRing R where
   zero_ne_wall : zero ≠ wall
-  way_back : ∀ a, a ≠ wall → ∃ b, circ a b = zero
+  back : R → R
+  circ_back : ∀ a, a ≠ wall → circ a (back a) = zero
+  back_wall : back wall = wall
+  is_wall : ∀ a, Decidable (a = wall)
 
 namespace CircField
 
@@ -306,50 +328,66 @@ theorem zero_ne_one' : (0 : R) ≠ 1 := by
   intro e
   apply zero_ne_wall (R := R)
   have w := wall_eq (R := R)
-  rw [zero_eq, w, ← e]; grind
+  rw [zero_eq, w, ← e]; constructive_ring
 
-open Classical in
+/-- F2 in its existence form: everything off the wall has a way back. -/
+theorem way_back (a : R) (h : a ≠ wall) : ∃ b, circ a b = zero := ⟨back a, circ_back a h⟩
+
+instance (a : R) : Decidable (a = wall) := is_wall a
+
+/-- Way backs are unique: if a ◯ b = 0 and a ◯ c = 0 then b = c. -/
+theorem way_back_unique {a b c : R} (hb : circ a b = zero) (hc : circ a c = zero) : b = c := by
+  calc b = circ zero b := (zero_circ b).symm
+    _ = circ (circ a c) b := by rw [hc]
+    _ = circ (circ a b) c := by rw [circ_assoc, circ_comm c b, ← circ_assoc]
+    _ = c := by rw [hb, zero_circ]
+
+/-- Undoing the undo gives a back: back (back a) = a, one side of the wall at a time. -/
+theorem back_back (a : R) : back (back a) = a :=
+  match is_wall a with
+  | .isTrue h => by rw [h, back_wall, back_wall]
+  | .isFalse h =>
+    have hb : back a ≠ wall := fun e => zero_ne_wall (R := R) (by
+      rw [← circ_back a h, e, circ_wall])
+    way_back_unique (a := back a)
+      (circ_back (back a) hb) (by rw [circ_comm]; exact circ_back a h)
+
 /-- The reciprocal, built from the way back: if (a − 1) ◯ b = 0 then a·(1 + b) = 1. -/
-noncomputable def inv (a : R) : R :=
-  if h : a = 0 then 0 else 1 + Classical.choose (way_back (a + wall) (add_wall_ne h))
+def inv (a : R) : R := 1 + back (a + wall)
 
 theorem mul_inv {a : R} (h : a ≠ 0) : a * inv a = 1 := by
-  have hb := Classical.choose_spec (way_back (a + wall) (add_wall_ne h))
-  have hinv : inv a = 1 + Classical.choose (way_back (a + wall) (add_wall_ne h)) := by
-    unfold inv; simp only [h, dite_false]
-  rw [hinv]
-  generalize Classical.choose (way_back (a + wall) (add_wall_ne h)) = b at hb
-  have e := add_add_mul_eq_circ (a + wall) b
-  rw [hb, wall_eq, zero_eq] at e
-  grind
+  have e := add_add_mul_eq_circ (a + wall) (back (a + wall))
+  rw [circ_back (a + wall) (add_wall_ne h), wall_eq, zero_eq] at e
+  calc a * inv a = (a + -1 + back (a + -1) + (a + -1) * back (a + -1)) + 1 := by
+        unfold inv; rw [wall_eq]; constructive_ring
+    _ = 1 := by rw [e]; constructive_ring
 
-theorem inv_zero' : inv (0 : R) = 0 := by unfold inv; simp
+theorem inv_zero' : inv (0 : R) = 0 := by
+  unfold inv
+  rw [show (0 + wall : R) = wall from zero_add wall, back_wall, wall_eq]; constructive_ring
 
 theorem inv_ne_zero {a : R} (h : a ≠ 0) : inv a ≠ 0 := by
   intro e
   have h1 := mul_inv h
   rw [e] at h1
   apply zero_ne_one' (R := R)
-  rw [← h1]; grind
+  rw [← h1]; constructive_ring
 
 theorem inv_inv' (a : R) : inv (inv a) = a := by
-  by_cases h : a = 0
-  · rw [h, inv_zero', inv_zero']
-  · have h1 := mul_inv h
-    have h2 := mul_inv (inv_ne_zero h)
-    calc inv (inv a) = (a * inv a) * inv (inv a) := by rw [h1]; grind
-      _ = a * (inv a * inv (inv a)) := by grind
-      _ = a := by rw [h2]; grind
+  have e : (inv a + wall : R) = back (a + wall) := by unfold inv; rw [wall_eq]; constructive_ring
+  unfold inv at ⊢; rw [show (1 + back (a + wall) + wall : R) = back (a + wall) from e, back_back, wall_eq]
+  constructive_ring
 
 theorem inv_one' : inv (1 : R) = 1 := by
-  have := mul_inv (R := R) (a := 1) (fun e => zero_ne_one' e.symm)
-  grind
+  have h := mul_inv (R := R) (a := 1) (fun e => zero_ne_one' e.symm)
+  calc inv (1 : R) = 1 * inv 1 := by constructive_ring
+    _ = 1 := h
 
-noncomputable def zpow (a : R) : Int → R
+def zpow (a : R) : Int → R
   | .ofNat n => a ^ n
   | .negSucc n => inv (a ^ (n + 1))
 
-noncomputable instance instField : Lean.Grind.Field R :=
+instance instField : Lean.Grind.Field R :=
   letI : Inv R := ⟨inv⟩
   letI : Div R := ⟨fun a b => a * inv b⟩
   letI : HPow R Int R := ⟨zpow⟩
@@ -372,8 +410,9 @@ noncomputable instance instField : Lean.Grind.Field R :=
 theorem way_back_formula (u : R) (h : 1 + u ≠ 0) :
     CircRing.circ u (-u * inv (1 + u)) = (0 : R) := by
   rw [← add_add_mul_eq_circ]
-  have := mul_inv h
-  grind
+  have e := mul_inv h
+  calc u + -u * inv (1 + u) + u * (-u * inv (1 + u)) = u - u * ((1 + u) * inv (1 + u)) := by constructive_ring
+    _ = 0 := by rw [e]; constructive_ring
 
 end CircField
 

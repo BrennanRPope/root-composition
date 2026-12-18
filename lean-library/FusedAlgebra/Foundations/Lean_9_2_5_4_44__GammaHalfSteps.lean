@@ -47,12 +47,12 @@ theorem midpoint_at_end (n : Nat) (l : Rat) (j : Nat) :
   let c1 := fracCurve (n + 1) 1 (1 + (j : Rat)) hX
   let c2 := fracCurve (n + 2) 1 (1 + (j : Rat)) hX
   let h := ((c0.scale (l * l)).add c2).add (c1.scale (-(2 * l)))
-  have hv : ∀ u (hu : 0 ≤ u ∧ u ≤ 1 + (j : Rat)), ofRat 0 ≤ h.value u hu := by
+  have hv : ∀ u (hu : 0 ≤ u ∧ u ≤ 1 + (j : Rat)), ofRat (0 : Rat) ≤ h.value u hu := by
     intro u hu
     let V := (expNegPowCurve 1 (1 + (j : Rat)) hX).value u hu
     have hf : 0 ≤ u ^ n * ((l - u) * (l - u)) :=
       yield_product_keeps_sign_above_zero .weak (pow_between hu.1 hu.2 n).1 (Moves.Missing.sq_nonneg _)
-    have hV : ofRat 0 ≤ V :=
+    have hV : ofRat (0 : Rat) ≤ V :=
       le_trans (exp_neg_between_zero_and_two_over _ (pow_between hu.1 hu.2 (1 + 1)).1).1
         (expNegPowCurve_value_equal_exp 1 _ hX u hu).2
     have eq : h.value u hu ≈ scale (u ^ n * ((l - u) * (l - u))) V :=
@@ -68,7 +68,7 @@ theorem midpoint_at_end (n : Nat) (l : Rat) (j : Nat) :
           grind
         rw [e]; exact hp
     exact le_trans (zero_le_scale hf hV) eq.2
-  have h0 : ofRat 0 ≤ h.area hX :=
+  have h0 : ofRat (0 : Rat) ≤ h.area hX :=
     le_trans (zeroCurve_area 0 _ hX).2
       (yield_area_monotone_in_curve (zeroCurve 0 _) h hX (fun u hu => le_trans (zeroCurve_value 0 _ u hu).1 (hv u hu)))
   have hA : h.area hX ≈ add (add (scale (l * l) (fracArea n 1 j)) (fracArea (n + 2) 1 j))
@@ -80,7 +80,7 @@ theorem midpoint_at_end (n : Nat) (l : Rat) (j : Nat) :
   have hS : add (add (scale (l * l) (fracArea n 1 j)) (fracArea (n + 2) 1 j))
       (scale (-(2 * l)) (fracArea (n + 1) 1 j)) ≈
       sub (add (scale (l * l) (fracArea n 1 j)) (fracArea (n + 2) 1 j)) (scale (2 * l) (fracArea (n + 1) 1 j)) := by
-    bracket_ring_scaled
+    bracket_ring
   exact le_of_zero_le_sub (le_trans h0 (le_trans hA.1 hS.1))
 
 /-- An inequality c · B(j) ≤ d · A(j) + C(j) at every end carries over to the areas out to infinity, once the tails,
@@ -94,14 +94,14 @@ theorem le_to_infinity_of_le_at_ends (A B C : OutwardAreas) {c d : Rat} (hc : 0 
   obtain ⟨j, hj⟩ := hsmall ε hε
   have s1 := scale_le_scale_of_nonneg hc (yield_area_to_end_within_tail_bound_of_area_to_infinity B j).2
   have e1 : scale c (add (B.area j) (ofRat (B.tail j))) ≈ add (scale c (B.area j)) (ofRat (c * B.tail j)) := by
-    bracket_ring_scaled
+    bracket_ring
   have s2 := add_le_add (h j) (le_refl (ofRat (c * B.tail j)))
   have s3 := add_le_add (add_le_add (scale_le_scale_of_nonneg hd (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).1)
     (yield_area_to_end_within_tail_bound_of_area_to_infinity C j).1) (le_refl (ofRat (c * B.tail j)))
   have e2 : add (add (scale d (add A.toInfinity (ofRat (A.tail j)))) (add C.toInfinity (ofRat (C.tail j))))
       (ofRat (c * B.tail j)) ≈
       add (add (scale d A.toInfinity) C.toInfinity) (ofRat (c * B.tail j + d * A.tail j + C.tail j)) := by
-    bracket_ring_scaled
+    bracket_ring
   exact le_trans s1 (le_trans e1.1 (le_trans s2 (le_trans s3 (le_trans e2.1
     (add_le_add (le_refl _) (ofRat_le_ofRat hj))))))
 
@@ -145,15 +145,15 @@ theorem gamma_half_midpoint (n : Nat) {l : Rat} (hl : 0 ≤ l) :
   have h := scale_le_scale_of_nonneg (show (0 : Rat) ≤ ((1 : Nat) : Rat) + 1 by decide +kernel) (yield_middle_moment_bound_by_completed_square n hl)
   unfold gammaAtFraction
   have e1 : scale (2 * l) (scale (((1 : Nat) : Rat) + 1) (fracOutward (n + 1) 1).toInfinity) ≈
-      scale (((1 : Nat) : Rat) + 1) (scale (2 * l) (fracOutward (n + 1) 1).toInfinity) := by bracket_ring_scaled
+      scale (((1 : Nat) : Rat) + 1) (scale (2 * l) (fracOutward (n + 1) 1).toInfinity) := by bracket_ring
   have e2 : scale (((1 : Nat) : Rat) + 1)
       (add (scale (l * l) (fracOutward n 1).toInfinity) (fracOutward (n + 2) 1).toInfinity) ≈
       add (scale (l * l) (scale (((1 : Nat) : Rat) + 1) (fracOutward n 1).toInfinity))
-        (scale (((1 : Nat) : Rat) + 1) (fracOutward (n + 2) 1).toInfinity) := by bracket_ring_scaled
+        (scale (((1 : Nat) : Rat) + 1) (fracOutward (n + 2) 1).toInfinity) := by bracket_ring
   exact le_trans e1.1 (le_trans h e2.1)
 
 /-- Γ(1) = 1, read at the half steps: Γ(2/2) is Γ(1/1). -/
-theorem gamma_half_at_one : gammaAtFraction 1 1 ≈ ofRat 1 :=
+theorem gamma_half_at_one : gammaAtFraction 1 1 ≈ ofRat (1 : Rat) :=
   equal_trans (gamma_at_fraction_depends_only_on_fraction 0 0 1) (gamma_at_fraction_over_one_equal_factorial 0)
 
 /-- The half-step factor: Γ((m + 3)/2) = ((m + 1)/2) · Γ((m + 1)/2). -/
@@ -165,7 +165,7 @@ theorem gamma_half_odd : ∀ N : Nat, gammaAtFraction (2 * N + 1) 1 ≈ ofRat (f
   | 0 => gamma_half_at_one
   | N + 1 => by
     have h := gamma_at_fraction_plus_one_equal_fraction_times_gamma (2 * N + 1) 1
-    rw [show 2 * N + 1 + 1 + 1 = 2 * (N + 1) + 1 by omega] at h
+    rw [show 2 * N + 1 + 1 + 1 = 2 * (N + 1) + 1 by constructive_linarith] at h
     refine equal_trans h (equal_trans (scale_congr_of_nonneg (frac_nonneg _ _) (gamma_half_odd N))
       (equal_trans (scale_ofRat_equal _ _) ?_))
     have e : frac (2 * N + 1) 1 * (fact N : Rat) = (fact (N + 1) : Rat) := by
@@ -181,7 +181,7 @@ theorem gamma_half_even : ∀ n : Nat,
     rw [e]; exact equal_symm (scale_one_equal _)
   | n + 1 => by
     have h := gamma_at_fraction_plus_one_equal_fraction_times_gamma (2 * n) 1
-    rw [show 2 * n + 1 + 1 = 2 * (n + 1) by omega] at h
+    rw [show 2 * n + 1 + 1 = 2 * (n + 1) by constructive_linarith] at h
     refine equal_trans h (equal_trans (scale_congr_of_nonneg (frac_nonneg _ _) (gamma_half_even n))
       (equal_trans (scale_scale _ _ _) ?_))
     have m := middleShare_succ_mul n
@@ -196,16 +196,16 @@ theorem gamma_half_even : ∀ n : Nat,
 
 /-! ## The squeeze on π -/
 
-theorem equal_scale_inv_scale {a : Rat} (ha : 0 < a) (X : Bracket) : X ≈ scale a⁻¹ (scale a X) := by
+theorem equal_scale_inv_scale {a : Rat} (ha : 0 < a) (X : Bracket Rat) : X ≈ scale a⁻¹ (scale a X) := by
   refine equal_symm (equal_trans (scale_scale _ _ _) ?_)
   rw [show a⁻¹ * a = 1 from (Rat.mul_comm _ _).trans (Rat.mul_inv_cancel _ (by grind))]
   exact scale_one_equal _
 
-theorem le_ofRat_of_scale_le {a b : Rat} {X : Bracket} (ha : 0 < a) (h : scale a X ≤ ofRat b) :
+theorem le_ofRat_of_scale_le {a b : Rat} {X : Bracket Rat} (ha : 0 < a) (h : scale a X ≤ ofRat b) :
     X ≤ ofRat (a⁻¹ * b) :=
   le_trans (equal_scale_inv_scale ha X).1 (scale_le_ofRat (by have := Rat.inv_pos.mpr ha; grind) h)
 
-theorem ofRat_le_of_le_scale {a b : Rat} {X : Bracket} (ha : 0 < a) (h : ofRat b ≤ scale a X) :
+theorem ofRat_le_of_le_scale {a b : Rat} {X : Bracket Rat} (ha : 0 < a) (h : ofRat b ≤ scale a X) :
     ofRat (a⁻¹ * b) ≤ X :=
   le_trans (ofRat_le_scale (by have := Rat.inv_pos.mpr ha; grind) h) (equal_scale_inv_scale ha X).2
 
@@ -227,7 +227,7 @@ theorem pi_le_wallisRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N :
     · subst h0; grind
     · grind
   have Y := gamma_half_midpoint (2 * N + 1) hk
-  rw [show 2 * N + 1 + 1 = 2 * (N + 1) by omega, show 2 * N + 1 + 2 = 2 * (N + 1) + 1 by omega] at Y
+  rw [show 2 * N + 1 + 1 = 2 * (N + 1) by constructive_linarith, show 2 * N + 1 + 2 = 2 * (N + 1) + 1 by constructive_linarith] at Y
   have L : scale (2 * k) (scale (middleShare (N + 1) * (fact (N + 1) : Rat)) (gammaAtFraction 0 1)) ≤
       add (scale (k * k) (ofRat (fact N : Rat))) (ofRat (fact (N + 1) : Rat)) :=
     le_trans (scale_congr_of_nonneg h2k (gamma_half_even (N + 1))).2
@@ -235,9 +235,9 @@ theorem pi_le_wallisRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N :
   have e1 : scale (2 * k) (scale (middleShare (N + 1) * (fact (N + 1) : Rat)) (gammaAtFraction 0 1)) ≈
       scale (2 * k * (middleShare (N + 1) * (fact (N + 1) : Rat))) (gammaAtFraction 0 1) := scale_scale _ _ _
   have e2 : add (scale (k * k) (ofRat (fact N : Rat))) (ofRat (fact (N + 1) : Rat)) ≈
-      ofRat (k * k * (fact N : Rat) + (fact (N + 1) : Rat)) := by bracket_ring_scaled
+      ofRat (k * k * (fact N : Rat) + (fact (N + 1) : Rat)) := by bracket_ring
   have hc := middleShare_pos (N + 1)
-  have hF := fact_cast_pos (N + 1)
+  have hF := fact_cast_pos (α := Rat) (N + 1)
   have ha : 0 < 2 * k * (middleShare (N + 1) * (fact (N + 1) : Rat)) :=
     Rat.mul_pos (by grind) (Rat.mul_pos hc hF)
   have G := le_ofRat_of_scale_le ha (le_trans e1.2 (le_trans L e2.1))
@@ -255,7 +255,7 @@ theorem pi_le_wallisRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N :
     have i := Rat.mul_inv_cancel _ (show 2 * k * (c * (((N : Rat) + 1) * F)) ≠ 0 by grind)
     generalize (2 * k * (c * (((N : Rat) + 1) * F)))⁻¹ = v at i ⊢
     grind
-  have W := wallisRatio_mul_middle (N + 1) (by omega)
+  have W := wallisRatio_mul_middle (N + 1) (by constructive_linarith)
   have one : ((N + 1 : Nat) : Rat) * middleShare (N + 1) * middleShare (N + 1) * (r * r) = 1 := by
     have cN : ((N + 1 : Nat) : Rat) = k * k := by rw [hsq]; push_cast; rfl
     rw [cN]
@@ -271,7 +271,7 @@ theorem wallisRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k = (N : Ra
   have h2k : 0 ≤ 2 * k := by grind
   have hkk : 0 ≤ k * k := Moves.Missing.sq_nonneg k
   have Y := gamma_half_midpoint (2 * (N + 1)) (show 0 ≤ k by grind)
-  rw [show 2 * (N + 1) + 2 = 2 * (N + 2) by omega] at Y
+  rw [show 2 * (N + 1) + 2 = 2 * (N + 2) by constructive_linarith] at Y
   have L : ofRat (2 * k * (fact (N + 1) : Rat)) ≤
       add (scale (k * k) (scale (middleShare (N + 1) * (fact (N + 1) : Rat)) (gammaAtFraction 0 1)))
         (scale (middleShare (N + 2) * (fact (N + 2) : Rat)) (gammaAtFraction 0 1)) :=
@@ -280,13 +280,13 @@ theorem wallisRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k = (N : Ra
   have e : add (scale (k * k) (scale (middleShare (N + 1) * (fact (N + 1) : Rat)) (gammaAtFraction 0 1)))
         (scale (middleShare (N + 2) * (fact (N + 2) : Rat)) (gammaAtFraction 0 1)) ≈
       scale (k * k * (middleShare (N + 1) * (fact (N + 1) : Rat)) + middleShare (N + 2) * (fact (N + 2) : Rat))
-        (gammaAtFraction 0 1) := by bracket_ring_scaled
+        (gammaAtFraction 0 1) := by bracket_ring
   -- the coefficient: (the middle share) · (N + 1)! · (2n + 1/2), n = N + 1
   have m := middleShare_succ_mul (N + 1)
   have fs : (fact (N + 2) : Rat) = ((N : Rat) + 2) * (fact (N + 1) : Rat) := by
     simp only [fact]; push_cast; grind
   have hc := middleShare_pos (N + 1)
-  have hF := fact_cast_pos (N + 1)
+  have hF := fact_cast_pos (α := Rat) (N + 1)
   have ea : k * k * (middleShare (N + 1) * (fact (N + 1) : Rat)) + middleShare (N + 2) * (fact (N + 2) : Rat) =
       middleShare (N + 1) * (fact (N + 1) : Rat) * (2 * ((N : Rat) + 1) + 1 / 2) := by
     rw [fs, hsq]
@@ -312,7 +312,7 @@ theorem wallisRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k = (N : Ra
   have ht : 0 ≤ 1 + k⁻¹ := by have := Rat.inv_pos.mpr (show (0 : Rat) < k by grind); grind
   refine le_trans (ofRat_le_ofRat ?_) (ofRat_le_scale ht sq)
   -- w(n) ≤ (1 + 1/κ) · r²: with n = κ², this is (2n + 1/2)² ≤ 4n(n + κ)
-  have W := wallisRatio_mul_middle (N + 1) (by omega)
+  have W := wallisRatio_mul_middle (N + 1) (by constructive_linarith)
   have cN : ((N + 1 : Nat) : Rat) = k * k := by rw [hsq]; push_cast; rfl
   rw [cN] at W
   have hw0 : 0 ≤ wallisRatio (N + 1) := Rat.le_of_lt (wallisRatio_pos N)

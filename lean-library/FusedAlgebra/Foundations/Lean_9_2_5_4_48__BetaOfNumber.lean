@@ -40,29 +40,29 @@ theorem one_add_inv_pos {w : Rat} (hw : 0 < w) : 0 < (1 + w)⁻¹ :=
   yield_inverse_keeps_sign_above_zero .strict (by grind)
 
 /-- The falling part of Beta's height: ((1 + w)⁻¹)^c / w, which is (1 + w)^(−c)/w. -/
-def betaFalling (C : Bracket) {w : Rat} (hw : 0 < w) : Bracket :=
+def betaFalling (C : Bracket Rat) {w : Rat} (hw : 0 < w) : Bracket Rat :=
   mul (ofRat w⁻¹) (powOfNumber (1 + w)⁻¹ (one_add_inv_pos hw) C)
 
-theorem betaFalling_nonneg (C : Bracket) {w : Rat} (hw : 0 < w) : ofRat 0 ≤ betaFalling C hw :=
+theorem betaFalling_nonneg (C : Bracket Rat) {w : Rat} (hw : 0 < w) : ofRat (0 : Rat) ≤ betaFalling C hw :=
   zero_le_mul (fun _ => yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt hw)) (expOfNumber_nonneg _)
 
-theorem betaFalling_falls (C : Bracket) (hC : ofRat 0 ≤ C) {x y : Rat} (hx : 0 < x) (hy : 0 < y) (hxy : x ≤ y) :
+theorem betaFalling_falls (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) {x y : Rat} (hx : 0 < x) (hy : 0 < y) (hxy : x ≤ y) :
     betaFalling C hy ≤ betaFalling C hx :=
   bracket_mul_le_mul_of_nonneg (fun _ => yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt hy))
     (expOfNumber_nonneg _) (fun _ => inv_le_inv_of_le hx hxy)
     (pow_rises C hC _ _ (inv_le_inv_of_le (by grind) (by grind)))
 
 /-- A power at or above 0 of a base at most 1 is at most 1. -/
-theorem pow_le_one_of_le_one (C : Bracket) (hC : ofRat 0 ≤ C) {t : Rat} (ht : 0 < t) (h1 : t ≤ 1) :
-    powOfNumber t ht C ≤ ofRat 1 := by
+theorem pow_le_one_of_le_one (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) {t : Rat} (ht : 0 < t) (h1 : t ≤ 1) :
+    powOfNumber t ht C ≤ ofRat (1 : Rat) := by
   have m := pow_rises C hC ht (by decide : (0:Rat) < 1) h1
-  have e : powOfNumber 1 (by decide) C ≈ ofRat 1 :=
-    equal_trans (expOfNumber_congr (equal_trans (mul_congr (equal_refl C) log_one_equal_zero)
+  have e : powOfNumber 1 (by decide) C ≈ ofRat (1 : Rat) :=
+    equal_trans (expOfNumber_congr (equal_trans (mul_congr (equal_refl C) (BracketComputableReals.BracketComputableReal.exact log_one_equal_zero))
       (equal_trans (mul_comm _ _) (zero_mul_equal C)))) expOfNumber_zero_equal_one
   exact le_of_equal_le (equal_refl _) e m
 
 /-- The falling part is at most 2/w (in fact 1/w). -/
-theorem betaFalling_le (C : Bracket) (hC : ofRat 0 ≤ C) {w : Rat} (hw : 0 < w) :
+theorem betaFalling_le (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) {w : Rat} (hw : 0 < w) :
     betaFalling C hw ≤ ofRat (w⁻¹ * 2) := by
   have i1 : (1 + w)⁻¹ ≤ (1:Rat)⁻¹ := inv_le_inv_of_le (by decide +kernel) (by grind)
   have i2 : (1:Rat)⁻¹ = 1 := by decide +kernel
@@ -72,7 +72,7 @@ theorem betaFalling_le (C : Bracket) (hC : ofRat 0 ≤ C) {w : Rat} (hw : 0 < w)
       (expOfNumber_nonneg _) (le_refl _) (le_trans p (fun _ => show (1:Rat) ≤ 2 by decide)))
 
 /-- **Beta's height w^(a−1)·(1 + w)^(−c) on [x, y], 0 < x**, as rising w^a times falling ((1 + w)⁻¹)^c / w. -/
-def betaShape (A C : Bracket) (hA : ofRat 0 ≤ A) (hC : ofRat 0 ≤ C) {x y : Rat} (hx : 0 < x) (hxy : x ≤ y) :
+def betaShape (A C : Bracket Rat) (hA : ofRat (0 : Rat) ≤ A) (hC : ofRat (0 : Rat) ≤ C) {x y : Rat} (hx : 0 < x) (hxy : x ≤ y) :
     RisingFalling x y where
   le := hxy
   rising t ht := powOfNumber t (pos_of_ge hx ht.1) A
@@ -83,7 +83,7 @@ def betaShape (A C : Bracket) (hA : ofRat 0 ≤ A) (hC : ofRat 0 ≤ C) {x y : R
   falls _ _ _ _ hxy := betaFalling_falls C hC _ _ hxy
 
 /-- The area under Beta's height on [x, y], 0 < x. -/
-def betaPiece (A C : Bracket) (hA : ofRat 0 ≤ A) (hC : ofRat 0 ≤ C) {x y : Rat} (hx : 0 < x) (hxy : x ≤ y) : Bracket :=
+def betaPiece (A C : Bracket Rat) (hA : ofRat (0 : Rat) ≤ A) (hC : ofRat (0 : Rat) ≤ C) {x y : Rat} (hx : 0 < x) (hxy : x ≤ y) : Bracket Rat :=
   (betaShape A C hA hC hx hxy).toBoxHeights.area
 
 end Shape
@@ -92,21 +92,21 @@ end Shape
 
 section Far
 
-theorem powOfNumber_base_eq {x y : Rat} (h : x = y) (hx : 0 < x) (hy : 0 < y) (S : Bracket) :
+theorem powOfNumber_base_eq {x y : Rat} (h : x = y) (hx : 0 < x) (hy : 0 < y) (S : Bracket Rat) :
     powOfNumber x hx S ≈ powOfNumber y hy S := by subst h; exact equal_refl _
 
 /-- **The far corner**: u^a·(u⁻¹)^(a+b) = (u⁻¹)^b, read through log u = −log u⁻¹. -/
-theorem pow_mul_inv_pow (A B : Bracket) {u : Rat} (hu : 0 < u) (hu' : 0 < u⁻¹) :
+theorem pow_mul_inv_pow (A B : Bracket Rat) {u : Rat} (hu : 0 < u) (hu' : 0 < u⁻¹) :
     mul (powOfNumber u hu A) (powOfNumber u⁻¹ hu' (add A B)) ≈ powOfNumber u⁻¹ hu' B := by
   have eL : log u hu ≈ neg (log u⁻¹ hu') := by
-    have h := log_inv_equal_neg u⁻¹ hu'
+    have h := BracketComputableReals.BracketComputableReal.exact (log_inv_equal_neg u⁻¹ hu')
     have e : (u⁻¹)⁻¹ = u := by grind
     exact equal_trans (log_congr_eq e.symm hu _) h
   refine equal_trans (equal_symm (expOfNumber_add_equal_mul _ _)) (expOfNumber_congr ?_)
   refine equal_trans (add_congr (mul_congr (equal_refl A) eL) (equal_refl _)) ?_
   bracket_ring
 
-variable (A B : Bracket) (hA : ofRat 0 ≤ A) (hB : ofRat 0 ≤ B) {σ : Rat} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ B)
+variable (A B : Bracket Rat) (hA : ofRat (0 : Rat) ≤ A) (hB : ofRat (0 : Rat) ≤ B) {σ : Rat} (hσ0 : 0 < σ) (hσ : ofRat σ ≤ B)
   {K : Nat} (hK : A ≤ ofRat (K : Rat))
 
 include hσ0 in
@@ -147,7 +147,7 @@ theorem far_shell_le (k : Nat) (hx : 0 < (2:Rat) ^ (k + 1)) (hxy : (2:Rat) ^ (k 
     have p2 : powOfNumber 2 h2 A ≤ ofRat ((2:Rat) ^ K) :=
       pow_le_whole_of_one_le A hK h2 (by decide)
     have pb : powOfNumber u⁻¹ hu' B ≤ ofRat E⁻¹ := by
-      have := pow_inv_two_pow_le B hB hσ0 hσ (k + 1) (by omega) hu'
+      have := pow_inv_two_pow_le B hB hσ0 hσ (k + 1) (by constructive_linarith) hu'
       have e : (((k + 1 : Nat) : Rat)) = (k:Rat) + 1 := by push_cast; rfl
       rw [e] at this; exact this
     -- regroup: 2^a · (u^a · (u⁻¹ · (u⁻¹)^(a+b)))
@@ -197,20 +197,20 @@ end Far
 
 section Number
 
-variable (A B : Bracket) {σa σb : Rat} (ha0 : 0 < σa) (ha : ofRat σa ≤ A) (hb0 : 0 < σb) (hb : ofRat σb ≤ B)
+variable (A B : Bracket Rat) {σa σb : Rat} (ha0 : 0 < σa) (ha : ofRat σa ≤ A) (hb0 : 0 < σb) (hb : ofRat σb ≤ B)
   {K : Nat} (hK : A ≤ ofRat (K : Rat))
 
 include ha0 ha in
 /-- **One near shell** [2^(−(k+2)), 2^(−(k+1))] holds at most 32/σ_a² · (1/(k+1) − 1/(k+2)), as Γ's does: the
     falling part is at most 2/w there too. -/
-theorem near_shell_le (hC : ofRat 0 ≤ add A B) (k : Nat) (hx : 0 < ((2:Rat) ^ (k + 1 + 1))⁻¹)
+theorem near_shell_le (hC : ofRat (0 : Rat) ≤ add A B) (k : Nat) (hx : 0 < ((2:Rat) ^ (k + 1 + 1))⁻¹)
     (hxy : ((2:Rat) ^ (k + 1 + 1))⁻¹ ≤ ((2:Rat) ^ (k + 1))⁻¹) :
     betaPiece A (add A B) (zero_le_of_above ha0 ha) hC hx hxy ≤
       ofRat (nearConst σa * (overNext k - overNext (k + 1))) := by
   have sh : betaPiece A (add A B) (zero_le_of_above ha0 ha) hC hx hxy ≤
       ofRat (32 * (σa * σa)⁻¹ * (((k + 1 : Nat) : Rat)⁻¹ - (((k + 1 : Nat) : Rat) + 1)⁻¹)) :=
     le_trans (rising_falling_area_at_most_corner_box (betaShape A (add A B) (zero_le_of_above ha0 ha) hC hx hxy)
-    (pow_inv_two_pow_le A (zero_le_of_above ha0 ha) ha0 ha (k + 1) (by omega) _) (betaFalling_le _ hC hx)) (fun n => by
+    (pow_inv_two_pow_le A (zero_le_of_above ha0 ha) ha0 ha (k + 1) (by constructive_linarith) _) (betaFalling_le _ hC hx)) (fun n => by
       show _ ≤ _
       have hw := two_pow_pos (k + 1)
       simp only [ofRat]
@@ -267,7 +267,7 @@ def betaShells : ShellBounds where
 
 /-- **B(a, b) for numbers a, b > 0**: the area under w^(a−1)·(1 + w)^(−(a+b)) from 0 out to infinity, for a at
     least a fraction σ_a > 0 and b at least a fraction σ_b > 0. -/
-def betaOfNumber : Bracket := (betaShells A B ha0 ha hb0 hb (le_wholeAbove A)).outward.toInfinity
+def betaOfNumber : Bracket Rat := (betaShells A B ha0 ha hb0 hb (le_wholeAbove A)).outward.toInfinity
 
 end Number
 

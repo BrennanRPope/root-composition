@@ -37,7 +37,7 @@ theorem yield_diagonal_missing_row_witness {α β : Type} (f : α → α → β)
 
 /-- **view as mirror about half** (candidate; was flip): the operation on dial −2 with 1 is the mirror about 1/2, a ◯[−2] 1 = 1 − a. -/
 theorem view_as_mirror_about_half (a : Int) : circK (-2) a 1 = 1 - a := by
-  unfold circK; omega
+  unfold circK; constructive_linarith
 
 /-- **view as mirror about half**, second half: the mirror moves every whole number; its only fixed point would be 1/2. -/
 theorem view_as_mirror_about_half_moves (a : Int) : circK (-2) a 1 ≠ a := by

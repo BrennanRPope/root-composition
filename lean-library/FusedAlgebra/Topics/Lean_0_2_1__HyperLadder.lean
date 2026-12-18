@@ -138,7 +138,7 @@ theorem hyp_one_left : ∀ n b, hyp (n + 3) 1 b = 1
 
 /-- From rung 3 up, 0 is a left absorber of the fused ladder. -/
 theorem lad_zero_left (n b : Nat) : lad (n + 3) 0 b = 0 := by
-  have h := lad_lift (n + 3) 0 b; rw [hyp_one_left] at h; omega
+  have h := lad_lift (n + 3) 0 b; rw [hyp_one_left] at h; constructive_linarith
 
 /-- Goodstein's 2 # 2 = 4 on every rung from addition up. -/
 theorem hyp_two_two : ∀ n, hyp (n + 1) 2 2 = 4
@@ -149,7 +149,7 @@ theorem hyp_two_two : ∀ n, hyp (n + 1) 2 2 = 4
 
 /-- The fixed corner: 1 ⋆ 1 = 3 on every fused rung from 1 up. -/
 theorem lad_one_one (n : Nat) : lad (n + 1) 1 1 = 3 := by
-  have h := lad_lift (n + 1) 1 1; rw [hyp_two_two] at h; omega
+  have h := lad_lift (n + 1) 1 1; rw [hyp_two_two] at h; constructive_linarith
 
 /-- One step up at 1 is the rung below on the diagonal: a ⋆ₙ₊₁ 1 = a ⋆ₙ a. -/
 theorem lad_diag (n a : Nat) : lad (n + 2) a 1 = lad (n + 1) a a := rfl
@@ -165,8 +165,8 @@ def IsAssoc (op : Nat → Nat → Nat) : Prop := ∀ a b c, op (op a b) c = op a
 /-- Has a two-sided identity. -/
 def HasIdentity (op : Nat → Nat → Nat) : Prop := ∃ e, ∀ a, op e a = a ∧ op a e = a
 
-theorem sadd_comm' (a b : Nat) : sadd a b = sadd b a := by unfold sadd; omega
-theorem sadd_assoc' (a b c : Nat) : sadd (sadd a b) c = sadd a (sadd b c) := by unfold sadd; omega
+theorem sadd_comm' (a b : Nat) : sadd a b = sadd b a := by unfold sadd; constructive_linarith
+theorem sadd_assoc' (a b c : Nat) : sadd (sadd a b) c = sadd a (sadd b c) := by unfold sadd; constructive_linarith
 
 /-- Only rungs 1 and 2 are commutative. -/
 theorem lad_comm_iff (n : Nat) : IsComm (lad n) ↔ n = 1 ∨ n = 2 := by
@@ -208,7 +208,7 @@ theorem lad_identity_iff (n : Nat) : HasIdentity (lad n) ↔ n = 2 := by
   · rintro ⟨e, he⟩
     match n with
     | 0 => have := (he 0).2; simp [lad_zero] at this
-    | 1 => have := (he 0).1; rw [lad_one] at this; omega
+    | 1 => have := (he 0).1; rw [lad_one] at this; constructive_linarith
     | 2 => rfl
     | n + 3 =>
       have h0 : e = 0 := (lad_zero_right (n + 1) e).symm.trans (he 0).1
@@ -225,9 +225,9 @@ theorem lad_right_id_iff (n : Nat) : (∀ a, lad n a 0 = a) ↔ 2 ≤ n := by
     match n with
     | 0 => have := h 0; simp [lad_zero] at this
     | 1 => have := h 0; simp [lad_one_zero] at this
-    | n + 2 => omega
+    | n + 2 => constructive_linarith
   · intro hn a
-    obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
+    obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by constructive_linarith⟩
     rfl
 
 /-- 0 is a left absorber exactly from rung 3 up. -/
@@ -237,20 +237,20 @@ theorem lad_left_absorb_iff (n : Nat) : (∀ b, lad n 0 b = 0) ↔ 3 ≤ n := by
     match n with
     | 0 => have := h 0; simp [lad_zero] at this
     | 1 => have := h 0; simp [lad_one_zero] at this
-    | 2 => have := h 1; rw [lad_eq_circ] at this; unfold circ at this; omega
-    | n + 3 => omega
+    | 2 => have := h 1; rw [lad_eq_circ] at this; unfold circ at this; constructive_linarith
+    | n + 3 => constructive_linarith
   · intro hn b
-    obtain ⟨m, rfl⟩ : ∃ m, n = m + 3 := ⟨n - 3, by omega⟩
+    obtain ⟨m, rfl⟩ : ∃ m, n = m + 3 := ⟨n - 3, by constructive_linarith⟩
     exact lad_zero_left m b
 
 /-! ### A6. Distributivity between neighbours -/
 
 /-- Rung 2 distributes over rung 1 on the left … -/
 theorem circ_sadd_left (a b c : Nat) : circ a (sadd b c) = sadd (circ a b) (circ a c) := by
-  unfold circ sadd; grind
+  unfold circ sadd; constructive_ring
 /-- … and on the right. -/
 theorem circ_sadd_right (a b c : Nat) : circ (sadd a b) c = sadd (circ a c) (circ b c) := by
-  unfold circ sadd; grind
+  unfold circ sadd; constructive_ring
 
 -- `fexp_circ_right'` (Rung 3 distributes over rung 2 on the right ((xy)^z = x^z y^z, fused)): same statement as `CircleOp.fexp_circ_right`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -275,8 +275,8 @@ theorem lad_left_dist_iff (n : Nat) :
   constructor
   · intro h
     match n with
-    | 0 => omega
-    | 1 => omega
+    | 0 => constructive_linarith
+    | 1 => constructive_linarith
     | m + 2 =>
       have := h 1 0 0
       rw [lad_zero_right m 0, lad_zero_right (m + 1) 1, lad_one_one (m + 1)] at this
@@ -296,7 +296,7 @@ theorem lad_right_dist_le_two (n : Nat) (hn : n ≤ 2) :
   | 0, _ =>
     intro a b c
     show lad 1 (lad 0 a b) c = lad 0 (lad 1 a c) (lad 1 b c)
-    simp only [lad_eq_sadd, lad_zero]; unfold sadd; omega
+    simp only [lad_eq_sadd, lad_zero]; unfold sadd; constructive_linarith
   | 1, _ =>
     intro a b c
     show lad 2 (lad 1 a b) c = lad 1 (lad 2 a c) (lad 2 b c)
@@ -326,11 +326,11 @@ the left side leaves 2 and the right side leaves 4: they differ. -/
 theorem two_pow_mod42 : ∀ k, 2 ^ (4 + 6 * k) % 42 = 16
   | 0 => by decide
   | k + 1 => by
-    rw [show 4 + 6 * (k + 1) = (4 + 6 * k) + 6 by omega, Nat.pow_add, Nat.mul_mod,
+    rw [show 4 + 6 * (k + 1) = (4 + 6 * k) + 6 by constructive_linarith, Nat.pow_add, Nat.mul_mod,
       two_pow_mod42 k]
 
 theorem two_pow_mod42' (z : Nat) (h : z % 6 = 4) : 2 ^ z % 42 = 16 := by
-  obtain ⟨k, rfl⟩ : ∃ k, z = 4 + 6 * k := ⟨z / 6, by omega⟩
+  obtain ⟨k, rfl⟩ : ∃ k, z = 4 + 6 * k := ⟨z / 6, by constructive_linarith⟩
   exact two_pow_mod42 k
 
 /-- 2 ↑↑ (z + 3) leaves 16 on division by 42. -/
@@ -350,7 +350,7 @@ theorem hyp_two_mod42 : ∀ m z, hyp (m + 4) 2 (z + 3) % 42 = 16
   | m + 1, z + 1 => by
     have ihz : hyp (m + 5) 2 (z + 3) % 42 = 16 := hyp_two_mod42 (m + 1) z
     show hyp (m + 4) 2 (hyp (m + 5) 2 (z + 3)) % 42 = 16
-    obtain ⟨w, hw⟩ : ∃ w, hyp (m + 5) 2 (z + 3) = w + 3 := ⟨hyp (m + 5) 2 (z + 3) - 3, by omega⟩
+    obtain ⟨w, hw⟩ : ∃ w, hyp (m + 5) 2 (z + 3) = w + 3 := ⟨hyp (m + 5) 2 (z + 3) - 3, by constructive_linarith⟩
     rw [hw]; exact hyp_two_mod42 m w
 
 /-- A base that leaves 1 mod 3 keeps leaving 1 mod 3 on every rung from 3 up. -/
@@ -364,7 +364,7 @@ theorem hyp_mod3 : ∀ m x y, x % 3 = 1 → hyp (m + 3) x y % 3 = 1
 theorem pow_mod7_cycle (x : Nat) (h3 : x ^ 3 % 7 = 1) : ∀ q, x ^ (3 * q + 1) % 7 = x % 7
   | 0 => by rw [Nat.mul_zero, Nat.zero_add, Nat.pow_one]
   | q + 1 => by
-    rw [show 3 * (q + 1) + 1 = (3 * q + 1) + 3 by omega, Nat.pow_add, Nat.mul_mod,
+    rw [show 3 * (q + 1) + 1 = (3 * q + 1) + 3 by constructive_linarith, Nat.pow_add, Nat.mul_mod,
       pow_mod7_cycle x h3 q, h3, Nat.mul_one, Nat.mod_mod]
 
 /-- A base x with x ≡ 1 (mod 3) and x³ ≡ 1 (mod 7) passes its remainder mod 7 up every rung from 4. -/
@@ -373,7 +373,7 @@ theorem hyp_mod7 : ∀ m x y, x % 3 = 1 → x ^ 3 % 7 = 1 → hyp (m + 4) x (y +
     show hyp 3 x (hyp 4 x y) % 7 = x % 7
     rw [hyp_pow]
     have ht : hyp 4 x y % 3 = 1 := hyp_mod3 1 x y hx
-    obtain ⟨q, hq⟩ : ∃ q, hyp 4 x y = 3 * q + 1 := ⟨hyp 4 x y / 3, by omega⟩
+    obtain ⟨q, hq⟩ : ∃ q, hyp 4 x y = 3 * q + 1 := ⟨hyp 4 x y / 3, by constructive_linarith⟩
     rw [hq]; exact pow_mod7_cycle x h3 q
   | m + 1, x, 0, _, _ => by
     show hyp (m + 4) x (hyp (m + 5) x 0) % 7 = x % 7
@@ -406,9 +406,9 @@ theorem hyp_right_dist_fails (m : Nat) :
     rw [hyp_one (m + 3) x]
   rw [hd, hd, hd, hyp_two_two (m + 3)] at h
   have hP : hyp (m + 4) 2 3 % 42 = 16 := hyp_two_mod42 m 0
-  obtain ⟨p, hp⟩ : ∃ p, hyp (m + 4) 2 3 = p + 1 := ⟨hyp (m + 4) 2 3 - 1, by omega⟩
+  obtain ⟨p, hp⟩ : ∃ p, hyp (m + 4) 2 3 = p + 1 := ⟨hyp (m + 4) 2 3 - 1, by constructive_linarith⟩
   have hQ : 1 ≤ hyp (m + 4) 3 3 := hyp_pos (m + 1) 3 3 (by decide)
-  obtain ⟨q, hq⟩ : ∃ q, hyp (m + 4) 3 3 = q + 1 := ⟨hyp (m + 4) 3 3 - 1, by omega⟩
+  obtain ⟨q, hq⟩ : ∃ q, hyp (m + 4) 3 3 = q + 1 := ⟨hyp (m + 4) 3 3 - 1, by constructive_linarith⟩
   have hP3 : hyp (m + 4) 2 3 % 3 = 1 := by omega
   have hP7 : hyp (m + 4) 2 3 ^ 3 % 7 = 1 := by
     rw [Nat.pow_mod, show hyp (m + 4) 2 3 % 7 = 2 by omega]
@@ -436,9 +436,9 @@ theorem lad_right_dist_iff (n : Nat) :
   constructor
   · intro h
     match n with
-    | 0 => omega
-    | 1 => omega
-    | 2 => omega
+    | 0 => constructive_linarith
+    | 1 => constructive_linarith
+    | 2 => constructive_linarith
     | 3 => exact absurd h lad_right_dist_three_fails
     | m + 4 => exact absurd (h 1 2 1) (lad_right_dist_fails_high m)
   · exact lad_right_dist_le_two n
@@ -573,7 +573,7 @@ end Flow
 
 /-- Neighbouring heights do not distribute: ◯ (height 1) over + (height 0) fails. -/
 theorem circ_not_dist_add : ¬ ∀ a b c : Nat, circ a (b + c) = circ a b + circ a c := by
-  intro h; have := h 1 1 1; unfold circ at this; omega
+  intro h; have := h 1 1 1; unfold circ at this; constructive_linarith
 
 /-- Rung 1 (a + b + 1) is no height of any flow: every height has identity 0, and rung 1 does not. -/
 theorem sadd_not_height {S X : Type} [CommRing S] [CommRing X] (F : Flow S X)
@@ -625,7 +625,7 @@ theorem fexpK_scale (k a : K) (m : Nat) (hk : k ≠ 0) :
 /-- At k = 0 the lift 1 + kx sends everything to 1, so nothing can be transported along it. -/
 theorem lift_zero_not_injective : ¬ ∀ x y : K, (1 + 0 * x = 1 + 0 * y → x = y) := by
   intro h
-  have := h 0 1 (by grind)
+  have := h 0 1 (by constructive_ring)
   exact (show (0 : K) ≠ 1 by grind) this
 
 end Dial

@@ -33,7 +33,7 @@ is a candidate for the same move: one plain principle in, the form out.
 | Space stretches as clocks slow, γ = 1; light bending, Mercury (C69, C80) | The cheapest sync cost that doesn't charge for sliding points, which is general relativity's own assumption | Weak-field gravity derived from frames, with *sliding points is only relabelling* as the principle | Both halves proved at first order (4.4.29.30): loop turns are fair on any finite grid, and fairness plus energy and momentum kept leave one field equation, which gives γ = 1 for any still mass (Lean, Dec 17); kept itself now follows from reciprocity (step 7). Still assumed: the five-term list, reciprocity and the still mass's source | medium |
 | Redshift: energy priced by clock rate (C70) | An unproven coupling of energy to clocks | Redshift from *energy is counted in turns* plus *nothing is lost round a loop* (the repo's append-only log and `loop_invariant`) | Bondi's photon cycle is proved in Lean on two cells (4.4.29.25, Dec 17): nothing lost round a loop forces the light factor 1/(1 + g), and stacked drops compose by the operation. Still assumed: energy falls like mass (energy has weight) | medium |
 | Every mass pulls the same way (4.4.29.18) | A chosen sign: every mass slows its clock alike | Attraction from *the cheapest state can't decay* (`KeptTurns.cheapest_cannot_decay`), which would make kept turn counts one sign | Proved in Lean (4.4.29.18, Dec 17): a pair of negative rest energy leaves no cheapest state, so a cheapest state for every kept count forces mass ≥ 0. Still assumed: one energy floor for every size of world (what "a cheapest state exists" becomes for finite worlds, Lean), the antiparticle's equal mass, energy has weight | medium |
-| A pull is a meeting (axiom 6, C121) | Flagged reading; a cubic pull and sine sync pass every other rule | Linear pulls from *nothing outruns the wall*: with threads, a nonlinear update would let a far reading send a signal (Gisin 1990; Polchinski 1991) | Whole-number core proved (`OwnZeroTick.noSignal_iff`, eighth step); left: build steering on the product of two cells, so threads rest on local reading (row 5) and not on axiom 6 | medium |
+| A pull is a meeting (axiom 6, C121) | Flagged reading; a cubic pull and sine sync pass every other rule | Linear pulls from *nothing outruns the wall*: with threads, a nonlinear update would let a far reading send a signal (Gisin 1990; Polchinski 1991) | Proved, steering included (`OwnZeroTick.steeredNoSignal_iff_noSignal`, eighth step); flag narrowed Dec 18 (Brennan: "Narrow the flag"); left flagged: only the pull built from meetings; its three reading rules were derived and taken off Dec 18 ("Take them off"; `readingNoSignal_iff_expectedValue`); the build from meetings derived Dec 18 from locality, own zero and no signal on the pair (`OwnZeroTick.pull_is_meeting`), that last built from one shared record (`OwnZeroTick.pull_is_meeting_steered`), off the flag on his word | medium |
 | One time, three space (C47) | Three requirements held, not derived | A result, once complex values and the wall are | Rows 4 and 1 | follows |
 | Particle rope: stiffnesses 8 and 1/4, the loose coil, colour (4.4.29.4 to 4.4.29.14) | Tuned to the particle list | A model whose particle list is an output | A principle fixing the stiffness ratio. One lead: k = i commutes with one coil and anticommutes with the other, so the ratio might be algebra, not a knob. Landau's lowest-order rule gives the width cost's shape (w² − 1)², but not its knob | low |
 
@@ -240,6 +240,37 @@ collections with the same mix (steering; Hughston, Jozsa and Wootters 1993), and
 it fails, since a classical mix splits only one way. Building one steering pair on the product of two cells (C120) with
 complex values would make axiom 6's linearity a consequence of *nothing outruns the wall*, so its flag could be
 proposed for retirement, on Brennan's word.
+
+**Steering built (Dec 17, 2026, his "Yes." on a call).** One shared record of two cells, [[1, 0], [0, 1]], read far
+away in a flat or a turned frame, leaves this cell in {(1, 0), (0, 1)} or {(1, 1), (1, −1)}, the same mix, with
+displacements {c, c} and {c + 1, c − 1} (`OwnZeroTick.readings_turned`). No signal through that one record already
+makes the pull a straight line (`steeredNoSignal_iff_noSignal`), and any far frame leaves the near mix unchanged
+(`far_reading_keeps_mix`). What is still assumed is three standard reading rules (the update after a far reading, the
+displacement as an expected value, each member pulled by its own reading). Axiom 6's flag was narrowed to what is still
+unproven on Dec 18, 2026 (Brennan: "Narrow the flag"): the straight-line pull is listed as proved, and how a pull is
+built from meetings stays flagged with the three reading rules ([AXIOMS.md](AXIOMS.md), [change log](AXIOM-CHANGELOG.md)).
+
+**The reading rules derived (Dec 18, 2026, his "Start it").** All three now follow from plainer starting points, in
+core Lean and free of choice. Each member pulled by its own reading follows from totals adding over side picks
+(`OwnZeroTick.sidePicks_member_by_member`); the update after a far reading follows from records adding up and a far
+reading touching only the far cell (`far_update_is_contraction`); and the displacement as an expected value follows
+from no signalling itself, through the parallelogram law (`readingNoSignal_iff_expectedValue`; a quartic reading
+signals). What these rest on is smaller: the mix as all a reading here can see, locality on unlinked records, and no
+signalling as a principle. The rules came off axiom 6's flag the same day (Brennan: "Take them off"), so only the
+pull's build from meetings stays flagged ([own-zero tick, round 7](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md)).
+
+**The pull built from meetings (Dec 18, 2026, his "Start on it").** The last flagged piece follows too, in core Lean and
+free of choice: a pull that reads only the cell and its neighbours, keeps the frame's own zero (axiom 2) and sends no
+signal on the pair of differences is the frame's rest plus a whole-number meeting of the two differences
+(`OwnZeroTick.pull_is_meeting`); favouring neither neighbour makes it n times their sum. Each principle does one job:
+own zero rules out an on-site spring, no signal on the pair rules out the cross term (l − x)(r − x), which passes every
+rule taken one at a time. Dial k is untested. Taking axiom 6's flag off waits on his word.
+
+**No signal on the pair from a shared record (Dec 18, 2026, his "Build that step first").** Round 9 builds round 8's
+one assumed principle the way round 6 built the single case: one shared record of the two neighbours and a far cell,
+read in the flat far frame or in one that joins the ++ and −− values, gives every midpoint, which is all of no signal
+on the pair (`OwnZeroTick.steeredPairNoSignal_iff_pairNoSignal`, `pull_is_meeting_steered`). Miss kept: frames that
+steer one neighbour at a time let the cross term through; only a frame that ties the two together catches it.
 
 ## Standing on the math side: number systems
 
