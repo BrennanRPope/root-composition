@@ -23,8 +23,8 @@ moves its left sums by at most d times a fixed size (the curve's height stays wi
 slope is bounded). Letting j grow, the split holds exactly. One argument for every b, no case split.
 
 Until Dec 18, 2026 the split used that a, b and c are fractions, so both lengths are whole numbers of 1/D for one D,
-and one grid has an edge exactly at b (`exists_common_grid`, still here at core's `Rat`). The grid edge near b
-replaced it, so the whole page holds in any ordered field with whole numbers above every element (our fractions of
+and one grid has an edge exactly at b (`exists_common_grid`, on core's `Rat`). The grid edge near b replaced it (the
+unused grid fact was deleted on Brennan's yes, Dec 18, 2026), so the whole page holds in any ordered field with whole numbers above every element (our fractions of
 page 9.2.5.7, or core's `Rat`) and is proved without `Classical.choice` (docs/CHOICE-FREE.md).
 
 ## What is proved
@@ -40,7 +40,6 @@ page 9.2.5.7, or core's `Rat`) and is proved without `Classical.choice` (docs/CH
 | Any even grid is near the left sums | `leftSum_near_boxSum` | K boxes of width w filling [a, b] are within L(b − a)(width at step n + w) of the left sum |
 | Moving the ends moves the sums a little | `leftSum_move_ends` | ends moved by at most d move the left sums by at most d·(2B + 3L(length)) |
 | A grid edge near any point | `exists_grid_edge_near` | some edge of the 2ʲ boxes on [a, c] is at most b and within one box of it |
-| One grid fits two fractions (no longer used) | `exists_common_grid` | for fractions r, s ≥ 0 there is D with r·D and s·D whole numbers |
 
 ## What is still open (the next three steps)
 

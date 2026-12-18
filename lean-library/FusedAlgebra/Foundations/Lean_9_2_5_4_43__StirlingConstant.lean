@@ -148,16 +148,6 @@ theorem log_two_wallisRatio (m : Nat) :
 
 /-! ## Twice the Wallis ratio is within 1/(3n) of 2C -/
 
-section Generic
-open Lean.Grind
-variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
-attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
-
-theorem ceilStair_eq (m : Nat) : (ceilStair m : α) = (12 * ((m + 1 : Nat) : α))⁻¹ := rfl
-
-end Generic
-
-
 theorem log_two_wallisRatio_le (m : Nat) :
     log (2 * wallisRatio (m + 1)) (two_wallisRatio_pos m) ≤
       add (scale 2 stirlingConstant) (ofRat (4 * ceilStair m - 2 * floorStair (2 * m + 1))) := by

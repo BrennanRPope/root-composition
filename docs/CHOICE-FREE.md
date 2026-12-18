@@ -378,7 +378,11 @@ their checked versions are in the library.
   `StirlingRemainder.cast_succ'` for core's `Semiring.natCast_succ`, `StirlingConstant.eq_of_mul_eq_one` for
   `OrderedFieldFacts.eq_of_mul_eq_one`). Each page that lost a proof lists the step in its README with its equation,
   what it does to the picture and the kept name (pages 10, 11, 22, 25, 37, 41, 42, 43). Identical-statement groups:
-  3 before, 0 after. The choice list did not move (4053 names): the deleted copies were already free of choice.
+  3 before, 0 after. Then, on his "the deletes seem reasonable especially if they are unused", unused page-local
+  helpers on the same pages went: `IntegralRules.exists_common_grid` (page 15, on `Rat`, unused since batch A),
+  `LogAll.size_sq` and `size_cases` (page 6), `GammaOfNumber.outerEnd_mono` (33), `GammaStepOfNumber.gridAt_pos` and
+  `gapOn_end_congr` (34), `StirlingConstant.ceilStair_eq` (43) and `WatsonError.within_symm` (51). Named results stay
+  even where nothing cites them. Choice list: 4053 → 4052 (`exists_common_grid`).
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

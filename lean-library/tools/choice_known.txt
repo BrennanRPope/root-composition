@@ -2524,7 +2524,6 @@ Moves.Limits.HalfSquare.mul_le_ceiling
 Moves.Limits.HalfSquare.rowSide
 Moves.Limits.HalfSquare.row_area_equal_bell_times_bell_area
 Moves.Limits.HalfSquare.yield_area_equal_by_antiderivative_of_rising_falling
-Moves.Limits.IntegralRules.exists_common_grid
 Moves.Limits.PiNumber.greg_even_succ
 Moves.Limits.PiNumber.gt_mul_le_one
 Moves.Limits.PiNumber.machin_gap
