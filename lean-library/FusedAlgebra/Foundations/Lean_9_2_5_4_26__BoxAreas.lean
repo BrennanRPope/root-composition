@@ -29,8 +29,9 @@ the flat check too.
 -- To move to OrderedFieldFacts
 /-! ## The larger of two (to move to OrderedFieldFacts)
 
-  `max` in an ordered type with a decidable order, as core Lean's `maxOfLe` gives it (if a ≤ b then b else a). Core's
-  `Rat` takes its `max` from `maxOfLe` too, so these facts hold for it as they are. -/
+  `max` in an ordered type with a decidable order, as core Lean's `maxOfLe` gives it (if a ≤ b then b else a); the
+  partner of `le_max_left`, `le_max_right` and `max_le` parked on page 9.2.5.4.25. Core's `Rat` takes its `max` from
+  `maxOfLe` too, so this holds for it as it is. -/
 
 namespace OrderedFieldFacts
 
@@ -39,24 +40,6 @@ set_option linter.unusedSectionVars false
 section MaxFacts
 variable {α : Type} [LE α] [Std.IsLinearOrder α] [DecidableLE α]
 attribute [local instance] maxOfLe
-
-theorem le_max_left (a b : α) : a ≤ max a b := by
-  show a ≤ (if a ≤ b then b else a)
-  split
-  · assumption
-  · exact Std.IsPreorder.le_refl a
-
-theorem le_max_right (a b : α) : b ≤ max a b := by
-  show b ≤ (if a ≤ b then b else a)
-  split
-  · exact Std.IsPreorder.le_refl b
-  · exact (Std.IsLinearPreorder.le_total a b).resolve_left (by assumption)
-
-theorem max_le {a b c : α} (ha : a ≤ c) (hb : b ≤ c) : max a b ≤ c := by
-  show (if a ≤ b then b else a) ≤ c
-  split
-  · exact hb
-  · exact ha
 
 theorem max_eq_left {a b : α} (h : b ≤ a) : max a b = a := by
   show (if a ≤ b then b else a) = a

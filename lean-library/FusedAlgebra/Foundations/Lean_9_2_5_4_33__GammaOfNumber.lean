@@ -736,7 +736,7 @@ theorem one_le_two_pow : ∀ k : Nat, (1:α) ≤ 2 ^ k
 end Generic
 
 theorem innerEnd_le_one (j : Nat) : innerEnd j ≤ 1 := by
-  have i := inv_le_inv_of_le (by decide +kernel) (one_le_two_pow (j + 1))
+  have i := inv_le_inv_of_le (by decide +kernel) (one_le_two_pow (α := Rat) (j + 1))
   have e : (1:Rat)⁻¹ = 1 := by decide +kernel
   simp only [innerEnd]; constructive_linarith
 
