@@ -100,7 +100,7 @@ theorem pow_spread {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) :
 /-- A signed term ±d with |d| ≤ D stays within ±D. -/
 theorem signed_within {d D : Rat} (n : Nat) (h1 : -D ≤ d) (h2 : d ≤ D) :
     -D ≤ ((-1 : Rat)) ^ n * d ∧ ((-1 : Rat)) ^ n * d ≤ D := by
-  rcases Moves.Limits.GregoryAngle.neg_one_pow_cases n with h | h <;> rw [h] <;> constructor <;> grind
+  rcases Moves.Limits.GregoryAngle.neg_one_pow_cases (α := Rat) n with h | h <;> rw [h] <;> constructor <;> grind
 
 /-- **Slope bound of Gregory's polynomial** on [0, x], x ≤ 1: the first n terms change by at most n² times the
     distance. -/

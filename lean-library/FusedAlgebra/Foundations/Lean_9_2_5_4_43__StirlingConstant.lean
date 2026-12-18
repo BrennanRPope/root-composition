@@ -41,7 +41,7 @@ theorem sixteen_pow : ∀ n : Nat, (16 : Rat) ^ n = 2 ^ (4 * n)
 theorem log_pow (x : Rat) (hx : 0 < x) : ∀ m : Nat, log (x ^ m) (pow_pos_of_pos hx m) ≈ scale (m : Rat) (log x hx)
   | 0 => by
     rw [log_congr (y' := 1) (hy' := by decide) (by simp)]
-    refine equal_trans (BracketConstructiveReals.BracketConstructiveReal.exact log_one_equal_zero) ?_
+    refine equal_trans (BracketConstructiveReals.BracketConstructiveReal.exact (log_one_equal_zero (α := Rat))) ?_
     apply equal_of_points; intro n
     exact ⟨0, 0, ofRat_holds 0 n, by
       have := holds_lo (log x hx) n

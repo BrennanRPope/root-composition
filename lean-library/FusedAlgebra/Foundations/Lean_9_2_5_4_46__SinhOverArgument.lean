@@ -38,7 +38,7 @@ theorem yield_power_sum_monotone_in_argument_for_nonnegative_coefficients (a : N
 def oddCoeff (j : Nat) : Rat := (1 - (-1) ^ j) * expTerm (1 : Rat) j
 
 theorem oddCoeff_nonneg (j : Nat) : 0 ≤ oddCoeff j := by
-  have h1 : 0 ≤ 1 - ((-1 : Rat)) ^ j := by rcases Moves.Limits.GregoryAngle.neg_one_pow_cases j with h | h <;> rw [h] <;> grind
+  have h1 : 0 ≤ 1 - ((-1 : Rat)) ^ j := by rcases Moves.Limits.GregoryAngle.neg_one_pow_cases (α := Rat) j with h | h <;> rw [h] <;> grind
   exact yield_product_keeps_sign_above_zero .weak h1 (expTerm_nonneg (by decide) j)
 
 /-- One term of exp's series at z minus the same term at −z is the odd coefficient times zᵏ. -/
