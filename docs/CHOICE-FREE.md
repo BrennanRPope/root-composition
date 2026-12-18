@@ -379,6 +379,15 @@ their checked versions are in the library.
   `OrderedFieldFacts.eq_of_mul_eq_one`). Each page that lost a proof lists the step in its README with its equation,
   what it does to the picture and the kept name (pages 10, 11, 22, 25, 37, 41, 42, 43). Identical-statement groups:
   3 before, 0 after. The choice list did not move (4053 names): the deleted copies were already free of choice.
+- **Dec 18, 2026: recursion without choice, and the trunk's small leftovers.** Core Lean's `WellFounded.induction`,
+  `WellFounded.fix` and `Nat.strongRecOn` reach choice, and so does a definition by `termination_by` over a pair. The
+  descent move (`yield_property_holds_nowhere_by_descent_along_well_founded_order`, page 9.2.5) now recurses on
+  accessibility directly; seven pages' strong inductions use `WholeNumberFacts.strong_induction`; the counting page's
+  ladder `lad_lift` (0.1.1) and the fused constants' ladder `H` (0.3.3) recurse structurally; page 1.4.5's "no falling
+  sequence" is now the descent move's setting (one proof per fact). `slope_compose` (0.7) splits on its denominator with
+  decidable equality instead of `grind`, with two small field facts beside it (an inverse from a·b = 1, the inverse of a
+  product of nonzero numbers; core's versions reach choice). Leftovers on 0.3.3, 0.3.6 and 0.4.2 lost `simp` and
+  `omega`. 48 names came off (4053 on main, after batch B's pass, to 4005).
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
