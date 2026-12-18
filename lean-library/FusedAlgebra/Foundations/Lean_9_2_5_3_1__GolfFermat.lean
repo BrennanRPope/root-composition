@@ -41,7 +41,7 @@ Mathlib: `Nat.Prime.dvd_choose_self`.
     Was: yield prime divides combination count (naming pass, Dec 14, 2026: "All of them"). -/
 theorem yield_prime_divides_binomial_coefficient {p k N M : Nat} (hp : IsPrime p) (hk0 : 0 < k) (hkp : k < p) (h : k * N = p * M) :
     p ∣ N :=
-  (coprime_of_lt hp hk0 hkp).dvd_of_dvd_mul_left ⟨M, h⟩
+  WholeNumberFacts.Coprime.dvd_of_dvd_mul_left (coprime_of_lt hp hk0 hkp) ⟨M, h⟩
 
 -- `frobenius_by_turn` (The cube fact under Fermat, (1 + x)ᵖ ≡ 1 + xᵖ, rewritten with the turn): same statement as `CircleOp.Cube.frobenius`, kept there (one proof per fact, Dec 17, 2026).
 

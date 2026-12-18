@@ -4,6 +4,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_2_1__Rungs

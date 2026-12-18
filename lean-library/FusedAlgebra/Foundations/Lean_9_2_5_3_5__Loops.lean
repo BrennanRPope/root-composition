@@ -59,7 +59,7 @@ theorem yield_period_divides_size {α : Type} {g : α → α} {d : Nat} (hd : 0 
     have sep : ∀ i j, i < j → j < d → walk g i x ≠ walk g j x := fun i j hij hj e => by
       apply hfree x hx (d - j + i) (by constructive_linarith) (by constructive_linarith)
       rw [walk_add, e, ← walk_add, show d - j + j = d by constructive_linarith, hper x hx]
-    have hLnd : L.Nodup := List.pairwise_map.2 <| (List.nodup_range).imp_of_mem fun {i j} hi hj hij e =>
+    have hLnd : L.Nodup := List.pairwise_map.2 <| (WholeNumberFacts.nodup_range d).imp_of_mem fun {i j} hi hj hij e =>
       (Nat.lt_or_gt_of_ne hij).elim (sep i j · (List.mem_range.1 hj) e) (sep j i · (List.mem_range.1 hi) e.symm)
     let S' := (x :: T).filter fun y => !L.contains y
     have back : ∀ y ∈ x :: T, g y ∈ L → y ∈ L := fun y hy hg => by
@@ -95,34 +95,35 @@ theorem yield_period_divides_size {α : Type} {g : α → α} {d : Nat} (hd : 0 
 
 /-- Cancel a factor that shares nothing with n. -/
 theorem cancel {c n u v : Nat} (hc : Nat.Coprime c n) (e : c * u % n = c * v % n) : u % n = v % n := by
-  have h := congrArg (fun t : Nat => (t : Int)) e
-  push_cast at h
+  have h : (c : Int) * u % n = (c : Int) * v % n := by
+    rw [← Int.natCast_mul, ← Int.natCast_mul, ← Int.natCast_emod, ← Int.natCast_emod, e]
   have h3 := Int.dvd_of_emod_eq_zero (Int.emod_eq_emod_iff_emod_sub_eq_zero.1 h)
-  rw [show (c : Int) * u - c * v = c * (u - v) by grind, Int.ofNat_dvd_left, Int.natAbs_mul, Int.natAbs_natCast] at h3
-  have h4 := Int.ofNat_dvd_left.2 ((Nat.Coprime.symm hc).dvd_of_dvd_mul_left h3)
+  rw [show (c : Int) * u - c * v = c * (u - v) by constructive_ring, Int.ofNat_dvd_left, Int.natAbs_mul,
+    Int.natAbs_natCast] at h3
+  have h4 := Int.ofNat_dvd_left.2 (WholeNumberFacts.Coprime.dvd_of_dvd_mul_left (WholeNumberFacts.Coprime.symm hc) h3)
   have h5 := Int.emod_eq_emod_iff_emod_sub_eq_zero.2 (Int.emod_eq_zero_of_dvd h4)
-  exact_mod_cast h5
+  rw [← Int.natCast_emod, ← Int.natCast_emod] at h5
+  exact Int.natCast_inj.1 h5
 
 /-- Walking k steps of "times a" from a place x on the n-turn lands on a^k·x. -/
 theorem walk_times {a n x : Nat} (hx : x < n) : ∀ k, walk (fun y => a * y % n) k x = a ^ k * x % n
   | 0 => by simp [walk, Nat.mod_eq_of_lt hx]
-  | k + 1 => by rw [walk, walk_times hx k, Nat.mul_mod_mod, view_as_power_with_one_factor_split_off]; congr 1; grind
+  | k + 1 => by rw [walk, walk_times hx k, Nat.mul_mod_mod, view_as_power_with_one_factor_split_off]; congr 1; constructive_ring
 
 /-- **Euler's theorem by loops**: times a cuts the coprime places into loops, all of the same length d, the first d
     with a^d ≡ 1. So d divides φ(n), and a^φ(n) = (a^d)^(φ(n)/d) ≡ 1. -/
 theorem euler_by_loops {a n : Nat} (hn : 0 < n) (ha : Nat.Coprime a n) : a ^ totient n % n = 1 % n := by
   -- some power comes back to 1: n+1 powers on n places, so two meet (pigeonhole), and the earlier one cancels
-  have meet : ∃ j, ∃ i < j, a ^ i % n = a ^ j % n := Classical.byContradiction fun hno => by
-    have hnd : ((List.range (n + 1)).map fun k => a ^ k % n).Nodup :=
-      List.pairwise_map.2 (List.pairwise_lt_range.imp fun {i j} hij e => hno ⟨j, i, hij, e⟩)
-    have := hnd.length_le_of_subset (l₂ := List.range n) fun y hy => by
-      obtain ⟨k, -, rfl⟩ := List.mem_map.1 hy; exact List.mem_range.2 (Nat.mod_lt _ hn)
-    simp at this; constructive_linarith
+  have meet : ∃ j, ∃ i < j, a ^ i % n = a ^ j % n := by
+    obtain ⟨p, -, q, -, hpq, e⟩ := Moves.ProofGolf.Pigeonhole.collision_of_holes (fun k => a ^ k % n)
+      (P := List.range (n + 1)) (H := List.range n) (WholeNumberFacts.nodup_range _) (fun k _ => List.mem_range.2 (Nat.mod_lt _ hn))
+      (by rw [List.length_range, List.length_range]; exact Nat.lt_succ_self n)
+    exact (Nat.lt_or_gt_of_ne hpq).elim (fun h => ⟨q, p, h, e⟩) (fun h => ⟨p, q, h, e.symm⟩)
   obtain ⟨j, i, hij, e⟩ := meet
   obtain ⟨d, ⟨hd, hdn⟩, hmin⟩ := yield_minimum_witness (P := fun d => 0 < d ∧ a ^ d % n = 1 % n)
-    ⟨j - i, by constructive_linarith, cancel (Nat.Coprime.pow_left i ha) (by rw [← Nat.pow_add, Nat.add_sub_cancel' (Nat.le_of_lt hij), Nat.mul_one, e])⟩
+    ⟨j - i, by constructive_linarith, cancel (WholeNumberFacts.Coprime.pow_left i ha) (by rw [← Nat.pow_add, Nat.add_sub_cancel' (Nat.le_of_lt hij), Nat.mul_one, e])⟩
   -- every coprime place loops back after d steps, and none sooner
-  have hdvd : d ∣ totient n := yield_period_divides_size hd _ (units n) (Nat.le_refl _) (List.nodup_range.filter _)
+  have hdvd : d ∣ totient n := yield_period_divides_size hd _ (units n) (Nat.le_refl _) ((WholeNumberFacts.nodup_range n).filter _)
     (fun x hx => (shuffle ha).subset (List.mem_map.2 ⟨x, hx, rfl⟩))
     (fun x hx => by rw [walk_times (mem_units.1 hx).1, Nat.mul_mod, hdn, ← Nat.mul_mod, Nat.one_mul,
       Nat.mod_eq_of_lt (mem_units.1 hx).1])

@@ -8,7 +8,7 @@ to-do list in parallel, one batch of pages each (Brennan, Dec 18, 2026: "Split t
 
 | Batch | Pages (9.2.5.4.n) | Theme |
 |---|---|---|
-| main thread | 1 to 5, 14, 53, Limits, and the shared files (OrderedFieldFacts, Check, choice_known.txt) | the bottom of the chain |
+| main thread | 1 to 5, 14, 53, Limits, and the shared files (OrderedFieldFacts, WholeNumberFacts, Check, choice_known.txt) | the bottom of the chain |
 | A | 15 to 25 | integrals, curves and Γ's first steps |
 | B | 26 to 34 | boxes, logs and Γ of a number |
 | C | 35 to 40, 47 to 51 | Γ(1/2)², Beta and Watson |
@@ -26,7 +26,7 @@ Why these pages still reach choice, and what moves them:
    open Lean.Grind
    variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
    For casts: attribute [local instance] Lean.Grind.Semiring.natCast Lean.Grind.Ring.intCast OrderedFieldFacts.decEqOfDecLE
-2. Tactics that reach choice: grind, omega, simp with arithmetic lemmas, by_contra, Classical.em, WellFounded.fix, ac_rfl, and core Rat lemmas (Rat.le_trans etc.). Choice-free replacements: constructive_ring (ring identities, works on Nat too), constructive_linarith (linear facts only; for products write a calc with constructive_ring identities), decide, by_cases on a Decidable fact, structural recursion, rfl/show, the facts in Foundations/Lean_9_2_5__OrderedFieldFacts.lean (le_trans, mul_pos, div_mul_cancel, one_div_le_one_div, ...), and Nat lemmas such as Nat.le_of_add_le_add_right, Nat.add_left_cancel, Nat.sub_add_cancel, Nat.lt_or_ge, Nat.le_total.
+2. Tactics that reach choice: grind, omega, simp with arithmetic lemmas, by_contra, Classical.em, WellFounded.fix, ac_rfl, and core Rat lemmas (Rat.le_trans etc.). Choice-free replacements: constructive_ring (ring identities, works on Nat too), constructive_linarith (linear facts only; for products write a calc with constructive_ring identities), decide, by_cases on a Decidable fact, structural recursion, rfl/show, the facts in Foundations/Lean_9_2_5__OrderedFieldFacts.lean (le_trans, mul_pos, div_mul_cancel, one_div_le_one_div, ...), whole-number gcd and coprime facts in Foundations/Lean_9_2_5__WholeNumberFacts.lean (core's `Nat.gcd_*` and `Nat.Coprime.*` lemmas reach choice), and Nat lemmas such as Nat.le_of_add_le_add_right, Nat.add_left_cancel, Nat.sub_add_cancel, Nat.lt_or_ge, Nat.le_total.
 3. Brackets: Bracket α only needs [Sub α] [Zero α] [LE α] [LT α]; ofRat, le_trans and e need the full bundle. At Rat, a goal produced by a full-bundle lemma can carry a second form of the same instance, and grind then fails to match it: restate the goal with show first.
 
 Your job, in order, inside your pages only:

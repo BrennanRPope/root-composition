@@ -37,6 +37,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_1_2__Cube
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 
 namespace CircleOp.Cube
 
@@ -46,40 +47,40 @@ namespace CircleOp.Cube
 def IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d, d ∣ p → d = 1 ∨ d = p
 
 theorem coprime_of_lt {p k : Nat} (hp : IsPrime p) (hk0 : 0 < k) (hkp : k < p) : Nat.Coprime p k := by
-  rcases hp.2 _ (Nat.gcd_dvd_left p k) with h | h
+  rcases hp.2 _ (WholeNumberFacts.gcd_dvd_left p k) with h | h
   · exact h
-  · have : Nat.gcd p k ≤ k := Nat.le_of_dvd hk0 (Nat.gcd_dvd_right p k)
-    omega
+  · have : Nat.gcd p k ≤ k := Nat.le_of_dvd hk0 (WholeNumberFacts.gcd_dvd_right p k)
+    rw [h] at this; exact absurd this (Nat.not_le_of_lt hkp)
 
 /-- **The middle of the prime cube.** For a prime p, every middle layer
     of the p-cube has a multiple of p corners. -/
 theorem prime_dvd_middle {p k : Nat} (hp : IsPrime p) (hk0 : 0 < k) (hkp : k < p) :
     p ∣ layer p k := by
-  obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by have := hp.1; omega⟩
-  obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+  obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, (Nat.sub_add_cancel (Nat.le_trans (Nat.le_succ 1) hp.1)).symm⟩
+  obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, (Nat.sub_add_cancel hk0).symm⟩
   have h := absorb q j
   have hd : q + 1 ∣ (j + 1) * layer (q + 1) (j + 1) := ⟨layer q j, by rw [h]⟩
-  exact (coprime_of_lt hp hk0 hkp).dvd_of_dvd_mul_left hd
+  exact WholeNumberFacts.Coprime.dvd_of_dvd_mul_left (coprime_of_lt hp hk0 hkp) hd
 
 /-! ## Congruence mod p, on the integers -/
 
 def MEq (p : Nat) (x y : Int) : Prop := (p : Int) ∣ x - y
 
-theorem MEq.refl (p : Nat) (x : Int) : MEq p x x := ⟨0, by simp⟩
+theorem MEq.refl (p : Nat) (x : Int) : MEq p x x := ⟨0, by constructive_ring⟩
 theorem MEq.symm {p x y} (h : MEq p x y) : MEq p y x := by
-  obtain ⟨c, hc⟩ := h; exact ⟨-c, by grind⟩
+  obtain ⟨c, hc⟩ := h
+  exact ⟨-c, by rw [show y - x = -(x - y) by constructive_ring, hc]; constructive_ring⟩
 theorem MEq.trans {p x y z} (h1 : MEq p x y) (h2 : MEq p y z) : MEq p x z := by
-  obtain ⟨c, hc⟩ := h1; obtain ⟨d, hd⟩ := h2; exact ⟨c + d, by grind⟩
+  obtain ⟨c, hc⟩ := h1; obtain ⟨d, hd⟩ := h2
+  exact ⟨c + d, by rw [show x - z = (x - y) + (y - z) by constructive_ring, hc, hd]; constructive_ring⟩
 theorem MEq.add {p x y u v} (h1 : MEq p x y) (h2 : MEq p u v) : MEq p (x + u) (y + v) := by
-  obtain ⟨c, hc⟩ := h1; obtain ⟨d, hd⟩ := h2; exact ⟨c + d, by grind⟩
+  obtain ⟨c, hc⟩ := h1; obtain ⟨d, hd⟩ := h2
+  exact ⟨c + d, by rw [show x + u - (y + v) = (x - y) + (u - v) by constructive_ring, hc, hd]; constructive_ring⟩
 theorem MEq.mul {p x y u v} (h1 : MEq p x y) (h2 : MEq p u v) : MEq p (x * u) (y * v) := by
   obtain ⟨c, hc⟩ := h1; obtain ⟨d, hd⟩ := h2
-  exact ⟨c * u + y * d, by
-    have : x = y + p * c := by omega
-    have : u = v + p * d := by omega
-    subst_vars; grind⟩
+  exact ⟨c * u + y * d, by rw [show x * u - y * v = (x - y) * u + y * (u - v) by constructive_ring, hc, hd]; constructive_ring⟩
 theorem MEq.zero_of_dvd {p : Nat} {x : Int} (h : (p : Int) ∣ x) : MEq p x 0 := by
-  obtain ⟨c, hc⟩ := h; exact ⟨c, by simp [hc]⟩
+  obtain ⟨c, hc⟩ := h; exact ⟨c, by rw [show x - 0 = x by constructive_ring]; exact hc⟩
 
 /-- Reading n in base p: n = p·q + r with r < p pins down q and r. -/
 theorem divmod_of_eq {p q r : Nat} (hr : r < p) : (p * q + r) / p = q ∧ (p * q + r) % p = r := by

@@ -328,10 +328,6 @@ CircleOp.ChaosComposition.runT_count
 CircleOp.ChaosComposition.runT_perm
 CircleOp.ChaosComposition.stretchRun_eq
 CircleOp.ChaosComposition.stretchRun_perm
-CircleOp.Cube.MEq.add
-CircleOp.Cube.MEq.mul
-CircleOp.Cube.MEq.symm
-CircleOp.Cube.MEq.trans
 CircleOp.Cube.S_add
 CircleOp.Cube.S_bsum
 CircleOp.Cube.S_mul
@@ -355,7 +351,6 @@ CircleOp.Cube.carries
 CircleOp.Cube.carries_dsum
 CircleOp.Cube.carries_eq
 CircleOp.Cube.carries_zero
-CircleOp.Cube.coprime_of_lt
 CircleOp.Cube.divmod_of_eq
 CircleOp.Cube.dsum
 CircleOp.Cube.dsum_eq
@@ -371,7 +366,6 @@ CircleOp.Cube.layer_pos
 CircleOp.Cube.layer_val_dsum
 CircleOp.Cube.lucas
 CircleOp.Cube.lucas_step
-CircleOp.Cube.prime_dvd_middle
 CircleOp.Cube.val
 CircleOp.Cube.val_of_mod_eq
 CircleOp.Cube.val_of_mod_ne
@@ -4713,9 +4707,6 @@ Moves.ProofGolf.AMGM.mean_nonneg
 Moves.ProofGolf.AMGM.sum_nonneg
 Moves.ProofGolf.AMGM.yield_power_curve_above_tangent_line
 Moves.ProofGolf.Bezout.bezout
-Moves.ProofGolf.CRT.crt
-Moves.ProofGolf.CRT.crt_unique
-Moves.ProofGolf.CRT.exists_modEq_one_zero_of_coprime
 Moves.ProofGolf.DyadicDial.WellOrderedSizes.irrefl
 Moves.ProofGolf.DyadicDial.dial_levels_grow
 Moves.ProofGolf.DyadicDial.no_dyadic_dial_nat
@@ -4728,10 +4719,7 @@ Moves.ProofGolf.Euler.prod_shift
 Moves.ProofGolf.Euler.shuffle
 Moves.ProofGolf.Fermat.little_fermat
 Moves.ProofGolf.Fermat.yield_equal_composition_power_and_power_mod_prime
-Moves.ProofGolf.Fermat.yield_prime_divides_binomial_coefficient
-Moves.ProofGolf.Loops.cancel
 Moves.ProofGolf.Loops.euler_by_loops
-Moves.ProofGolf.Loops.walk_times
 Moves.ProofGolf.Loops.yield_period_divides_size
 Moves.ProofGolf.Necklaces.fermat_by_necklaces
 Moves.ProofGolf.Necklaces.mem_strings

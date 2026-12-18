@@ -209,6 +209,14 @@ their checked versions are in the library.
   not omega. The pigeonhole (yield collision witness pair) no longer argues by contradiction: it takes out the first
   pigeon's hole and goes on with one hole fewer, with its own small "drop a hole" on lists, since core's
   `List.erase` lemmas and `List.Nodup.length_le_of_subset` reach choice. 5 names came off.
+- **Dec 18, 2026: whole-number divisor facts.** Core Lean's gcd and coprime facts (even "the gcd divides both")
+  reach choice through its well-founded gcd induction. A new shared kit, `WholeNumberFacts`
+  (Foundations/Lean_9_2_5__WholeNumberFacts.lean), proves them again by one walk down Euclid's steps with a bound:
+  the gcd divides both, common divisors divide the gcd, Bézout, the coprime facts (cancel, multiply, symmetry, powers,
+  products) and "0, 1, …, n − 1 has no repeats". Each keeps core's name and arguments, so a page swaps `Nat.x` for
+  `WholeNumberFacts.x`. On it: the Chinese remainder theorem (page 9.2.5.3.3, whole page), the cube page's congruence
+  facts and primes (7.3.1), the loops page's cancel step and its meeting step (which now reuses the pigeonhole), and
+  Fermat's binomial step. 12 names came off.
 - **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
   facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
