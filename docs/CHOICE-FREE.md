@@ -400,7 +400,7 @@ their checked versions are in the library.
   recurse by nested induction, because a two-argument recursion compiles to well-founded recursion, which reaches choice;
   `constructive_linarith` with `%` facts reaches choice too, so those steps use `Nat.mod_mod_of_dvd` and `Nat.div_add_mod`.
   Page 0.1.2's two order-matters identities are written out by hand (no noncommutative prover yet; `Lean.Grind.Ring.mul_neg`
-  reaches choice). 93 names came off (4005 to 3912).
+  reaches choice). 93 names came off (4005 to 3911 with the deletions merged from main).
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
