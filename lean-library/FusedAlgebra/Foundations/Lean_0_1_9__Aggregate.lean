@@ -306,7 +306,175 @@ theorem aggregateState_of_perm_append (k d : R) {bag sub rest : List R} (h : bag
 
 end BagTwoDials
 
-/-! ## 5. Small checks -/
+/-! ## 5. One compose and one decompose, defined on the most general record; the simpler levels fall out
+
+Brennan, Dec 18, 2026: "I think we could have a version of the operations at each level, for both composition and
+decomposition", then "the grid would fall out of it, simplified for the level you are working at". So compose and
+decompose are defined once, on the tree of how a value was built (the record that keeps everything), and the list and
+bag levels are theorems: what the same definitions become once the operation groups, and once it also ignores order. -/
+
+/-- **The tree a value was built by**: its parts at the leaves, one ∘ at each fork.
+    Plain words: the full record of a composition, brackets and order kept; the "structural log".
+    Formal: the free magma on the parts (binary trees with leaves in α).
+    Standard terms: free magma (algebra; Mathlib `FreeMagma`); expression tree, abstract syntax tree (computer science);
+    a query plan's join tree (databases). -/
+inductive CompositionTree (α : Type) where
+  | leaf : α → CompositionTree α
+  | node : CompositionTree α → CompositionTree α → CompositionTree α
+
+/-- **A tree with one branch cut out**: where a part sat, with the rest of the tree around it.
+    Plain words: the record of everything but one branch, with a marked gap.
+    Formal: a one-hole context of a binary tree.
+    Standard terms: one-hole context, zipper (computer science); a context in term rewriting. -/
+inductive CompositionHole (α : Type) where
+  | here : CompositionHole α
+  | left : CompositionHole α → CompositionTree α → CompositionHole α
+  | right : CompositionTree α → CompositionHole α → CompositionHole α
+
+namespace CompositionTree
+variable {α R : Type}
+
+/-- **Compose**: evaluate the record with the operation. One definition for every level.
+    Plain words: run the operation at every fork, from the leaves up.
+    Formal: the fold of the free magma into (R, op).
+    Standard terms: fold, catamorphism (computer science); the evaluation map out of a free magma (algebra). -/
+def eval (op : R → R → R) : CompositionTree R → R
+  | leaf a => a
+  | node l r => op (eval op l) (eval op r)
+
+/-- **The parts in order**: the leaves read left to right, brackets dropped. -/
+def leaves : CompositionTree α → List α
+  | leaf a => [a]
+  | node l r => leaves l ++ leaves r
+
+end CompositionTree
+
+namespace CompositionHole
+variable {α : Type}
+
+/-- **Put a branch in the gap.**
+    Formal: plugging a tree into a one-hole context. -/
+def fill : CompositionHole α → CompositionTree α → CompositionTree α
+  | here, s => s
+  | left h r, s => .node (fill h s) r
+  | right l h, s => .node l (fill h s)
+
+/-- **Decompose**: cut a branch out of a record; what is left is the record with the identity in the gap.
+    Plain words: take a part out by putting "nothing" where it was. One definition for every level.
+    Formal: rest h e = h[e], the context filled with the identity e. -/
+def rest (h : CompositionHole α) (e : α) : CompositionTree α := fill h (.leaf e)
+
+/-- The parts before the gap, in order. -/
+def leavesBefore : CompositionHole α → List α
+  | here => []
+  | left h _ => leavesBefore h
+  | right l h => l.leaves ++ leavesBefore h
+
+/-- The parts after the gap, in order. -/
+def leavesAfter : CompositionHole α → List α
+  | here => []
+  | left h r => leavesAfter h ++ r.leaves
+  | right _ h => leavesAfter h
+
+/-- Filling the gap puts the branch's parts between the parts before and after it. -/
+theorem leaves_fill : ∀ (h : CompositionHole α) (s : CompositionTree α),
+    (fill h s).leaves = leavesBefore h ++ s.leaves ++ leavesAfter h
+  | here, s => by simp only [fill, leavesBefore, leavesAfter, List.nil_append, List.append_nil]
+  | left h r, s => by
+    simp only [fill, CompositionTree.leaves, leavesBefore, leavesAfter]
+    rw [leaves_fill h s]; simp only [List.append_assoc]
+  | right l h, s => by
+    simp only [fill, CompositionTree.leaves, leavesBefore, leavesAfter]
+    rw [leaves_fill h s]; simp only [List.append_assoc]
+
+end CompositionHole
+
+section Levels
+variable {R : Type} (op : R → R → R) (e : R)
+
+/-- Folding two lists run together, for an operation that groups and has e as its identity on the left. -/
+theorem foldr_append_of_assoc (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) (hleft : ∀ a, op e a = a) :
+    ∀ l l' : List R, (l ++ l').foldr op e = op (l.foldr op e) (l'.foldr op e)
+  | [], l' => by simp only [List.nil_append, List.foldr_nil]; rw [hleft]
+  | a :: l, l' => by
+    simp only [List.cons_append, List.foldr_cons]; rw [foldr_append_of_assoc hassoc hleft l l', hassoc]
+
+/-- Folding an operation that groups and ignores order gives the same value for any reordering of the list. -/
+theorem foldr_eq_of_perm (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) (hcomm : ∀ a b, op a b = op b a)
+    {l l' : List R} (h : l.Perm l') : l.foldr op e = l'.foldr op e := by
+  induction h with
+  | nil => rfl
+  | cons x _ ih => simp only [List.foldr_cons]; rw [ih]
+  | swap x y l => simp only [List.foldr_cons]; rw [← hassoc, ← hassoc, hcomm y x]
+  | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+
+/-- **List level falls out**: once the operation groups (with an identity), composing the tree is folding its parts in
+    order; the brackets no longer matter.
+    Plain words: if brackets don't change the answer, the record can forget them and keep the row of parts.
+    Formal: for op associative with two-sided identity e, eval op t = foldr op e (leaves t).
+    Standard terms: the free magma maps onto the free monoid (algebra); flattening an expression tree. -/
+theorem eval_eq_foldr_leaves (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) (hleft : ∀ a, op e a = a)
+    (hright : ∀ a, op a e = a) : ∀ t : CompositionTree R, t.eval op = t.leaves.foldr op e
+  | .leaf a => by simp only [CompositionTree.eval, CompositionTree.leaves, List.foldr_cons, List.foldr_nil]; rw [hright]
+  | .node l r => by
+    simp only [CompositionTree.eval, CompositionTree.leaves]
+    rw [foldr_append_of_assoc op e hassoc hleft, eval_eq_foldr_leaves hassoc hleft hright l,
+      eval_eq_foldr_leaves hassoc hleft hright r]
+
+/-- **Bag level falls out**: once the operation also ignores order, two records with the same parts in any order
+    compose to the same value; only the bag of parts is left.
+    Formal: for op associative and commutative with identity e, leaves t ~ leaves t' gives eval op t = eval op t'.
+    Standard terms: the free monoid maps onto the free commutative monoid (algebra). -/
+theorem eval_eq_of_perm_leaves (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) (hcomm : ∀ a b, op a b = op b a)
+    (hleft : ∀ a, op e a = a) (hright : ∀ a, op a e = a) {t t' : CompositionTree R} (h : t.leaves.Perm t'.leaves) :
+    t.eval op = t'.eval op := by
+  rw [eval_eq_foldr_leaves op e hassoc hleft hright, eval_eq_foldr_leaves op e hassoc hleft hright]
+  exact foldr_eq_of_perm op e hassoc hcomm h
+
+/-- **Decompose at the list level**: once the operation groups, a record with a branch in its gap is the parts before,
+    then the branch, then the parts after. So a branch at either end comes off the total with one undo on that side,
+    and one in the middle is fixed by its neighbours. -/
+theorem eval_fill_of_assoc (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) (hleft : ∀ a, op e a = a)
+    (hright : ∀ a, op a e = a) (h : CompositionHole R) (s : CompositionTree R) :
+    (h.fill s).eval op = op (h.leavesBefore.foldr op e) (op (s.eval op) (h.leavesAfter.foldr op e)) := by
+  rw [eval_eq_foldr_leaves op e hassoc hleft hright, CompositionHole.leaves_fill,
+    foldr_append_of_assoc op e hassoc hleft, foldr_append_of_assoc op e hassoc hleft,
+    eval_eq_foldr_leaves op e hassoc hleft hright s, hassoc]
+
+/-- **Decompose at the bag level**: once the operation groups and ignores order, the value of a record is the value of
+    its rest (the gap filled with the identity) composed with the branch taken out, for any branch anywhere.
+    Plain words: take any part out; what is left is the record with nothing in its place.
+    Formal: eval (h[s]) = eval (h[e]) ∘ eval s. -/
+theorem eval_fill_of_comm (hassoc : ∀ a b c, op (op a b) c = op a (op b c)) (hcomm : ∀ a b, op a b = op b a)
+    (hleft : ∀ a, op e a = a) (hright : ∀ a, op a e = a) (h : CompositionHole R) (s : CompositionTree R) :
+    (h.fill s).eval op = op ((h.rest e).eval op) (s.eval op) := by
+  simp only [CompositionHole.rest]
+  rw [eval_fill_of_assoc op e hassoc hleft hright h s, eval_fill_of_assoc op e hassoc hleft hright h (.leaf e)]
+  simp only [CompositionTree.eval]
+  rw [hleft, hassoc, hcomm (s.eval op) (List.foldr op e h.leavesAfter)]
+
+end Levels
+
+section LevelsOnDials
+variable {R : Type} [CommSemiring R]
+
+/-- `chain` is the fold of the operation with 0 at the start. -/
+theorem foldr_circK_eq_chain (k : R) : ∀ l : List R, l.foldr (circK k) 0 = chain k l
+  | [] => rfl
+  | a :: l => by simp only [List.foldr_cons, chain]; rw [foldr_circK_eq_chain k l]
+
+/-- On the operation itself the bag level holds on every dial: composing any record is `chain` of its parts. -/
+theorem eval_circK_eq_chain (k : R) (t : CompositionTree R) : t.eval (circK k) = chain k t.leaves := by
+  rw [eval_eq_foldr_leaves (circK k) 0 (circK_assoc k) (zero_compose k) (circK_zero k) t, foldr_circK_eq_chain]
+
+/-- And any branch comes out on every dial: the record's value is its rest composed with the branch. -/
+theorem eval_circK_fill (k : R) (h : CompositionHole R) (s : CompositionTree R) :
+    (h.fill s).eval (circK k) = circK k ((h.rest 0).eval (circK k)) (s.eval (circK k)) :=
+  eval_fill_of_comm (circK k) 0 (circK_assoc k) (circK_comm k) (zero_compose k) (circK_zero k) h s
+
+end LevelsOnDials
+
+/-! ## 6. Small checks -/
 
 /-- A blind split is not unique: on dial 4, 2 ∘ 12 and 5 ∘ 5 are both 110. -/
 example : chain (4 : Nat) [2, 12] = chain 4 [5, 5] := rfl

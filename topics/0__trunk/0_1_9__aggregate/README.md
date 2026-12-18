@@ -105,36 +105,34 @@ log, not a perfect log, where the structure stays with you, but then it's very l
   (`aggregateState_perm`, `aggregateState_of_perm_append`), a list once the order matters (SQL's ordered-set
   aggregates, WITHIN GROUP (ORDER BY ...)), a tree once grouping matters. In algebra these are the free commutative
   monoid, the free monoid and the free magma on the parts, and the aggregate is the fold out of each.
-- **Not proved in Lean yet:** the list and tree rows are checked on exact fractions only. The Lean file proves the
-  bag row. The list row would need the library's operation over a ring that does not commute.
+- **Proved for any operation, checked on numbers:** the next section proves each row for any operation with the
+  matching laws; that quaternions and octonions fall on the list and tree rows is checked on exact fractions only.
 
-## The operations at each level, for composing and decomposing (proposal)
+## One compose and one decompose; the levels fall out
 
 Brennan, Dec 18, 2026: "I think we could have a version of the operations at each level, for both composition and
-decomposition". Laid out as a table, every entry is built from ∘:
+decomposition", then "Yes exactly, but the grid would fall out of it, simplified for the level you are working at".
 
-| Level (what the dials make matter) | Compose | Decompose (with the record) | Decompose (totals only) |
-|---|---|---|---|
-| pair | a ∘ b | (the pair is the record) | the difference a ⊖ b, needs b off the wall (0.1.8) |
-| bag (commutes, groups) | fold ∘ over the bag | any sub-bag out; the rest is the fold of the rest | ⊖ by the part's total, needs it off the wall |
-| list (groups, doesn't commute) | fold ∘ in order | a prefix or a suffix out | the ends only, left or right ⊖ |
-| tree (doesn't group) | evaluate the tree | a whole branch out | none in general |
+So nothing is defined per level. Both operations are defined once, on the record that keeps everything, the tree:
 
-Read down a column and each action is the same action on a different object, so by the move rules it should be one
-compose and one decompose with the level as a parameter, not a function per level:
+- **Compose** (`CompositionTree.eval`): run ∘ at every fork, leaves up.
+- **Decompose** (`CompositionHole.rest`): cut a branch out and put the identity (0) in its place.
 
-- **Compose** is one action: evaluate the record with ∘. A pair is a two-leaf record, so ∘ itself is its smallest
-  case.
-- **Decompose** is one action: take a sub-record out and evaluate what is left. The level only says what counts as
-  a sub-record (any sub-bag, a prefix or suffix, a branch).
-- **The level is one parameter**: which of the two laws (grouping, order-freedom) the record is taken up to. The
-  tree is the record with neither, the list adds grouping, the bag adds order-freedom.
-- **The undo is a different action** and stays separate: it works on totals, not records, and needs the part off
-  the wall. It is the shortcut, not the decompose.
+The grid is then a set of theorems, one for each law the dials make true:
 
-The Lean file proves the bag row. Building the one compose and one decompose over a single record type with the level
-as a parameter (a tree taken up to the laws the dials make true) is the next step; it would replace the bag theorems'
-list-up-to-reordering with that record.
+| Level | When | Compose becomes | Decompose becomes | Lean |
+|---|---|---|---|---|
+| tree | always | evaluate the tree | the branch and the tree with 0 in its place; nothing simpler | the definitions |
+| list | ∘ groups | fold the parts in order; brackets drop out | before ∘ branch ∘ after: an end comes off with one undo on its side, a middle part is fixed by its neighbours | `eval_eq_foldr_leaves`, `eval_fill_of_assoc` |
+| bag | ∘ also ignores order | the same for any reordering of the parts | value = rest ∘ branch, for any branch anywhere | `eval_eq_of_perm_leaves`, `eval_fill_of_comm` |
+
+On the operation a ∘ₖ b itself, on every dial, the bag level holds: composing any record is `chain` of its parts
+(`eval_circK_eq_chain`), and any branch comes out with the rest composed back on (`eval_circK_fill`). These are proved
+for any operation with an identity, so the same lines serve the two-dial pairs and, once the operation is written over
+numbers that don't commute, the list level. The undo stays a separate thing: it works on totals, not records.
+
+The pair is the smallest record (two leaves), so the pair grain is not a separate row: ∘ is compose on it, and the
+difference a ⊖ b (0.1.8) is the totals-only shortcut for decompose.
 
 ## How we got here (the journey, misses kept)
 
@@ -174,6 +172,9 @@ On any commutative ring (fields only for the final division), choice-free:
 - `QuadraticPair.normOnDials_mulOnDials`, `normOnDials_ofValue`, `normOnDials_aggregateState`: norms multiply, an
   element's norm is the generator, the state's norm is the product of generators.
 - `differenceOnDial_chain_cons`: the undo slides the window.
+- `CompositionTree.eval`, `CompositionHole.rest`, `eval_eq_foldr_leaves`, `eval_eq_of_perm_leaves`,
+  `eval_fill_of_assoc`, `eval_fill_of_comm`, `eval_circK_eq_chain`, `eval_circK_fill`: one compose and one decompose
+  on the tree, and the list and bag levels as what they become when the operation groups and ignores order.
 - `chain_of_perm_append`, `chain_rest_eq_of_perm_append`, `chain_rest_eq_differenceOnDial`,
   `aggregateState_of_perm_append`: the bag of parts is the record; any part comes out, the rest is fixed, and the undo
   reads it off the total when the part removed has one.
@@ -185,6 +186,8 @@ On any commutative ring (fields only for the final division), choice-free:
   aggregate and the undo need no new axiom: both are built from ∘.
 - **README.md and the About box**: "built on one operation, a ∘ₖ b = a + b + k·ab" stays true either way. If d joins
   axiom 1, the formula shown would become the two-dial one; the wording "one operation" stays.
+- **Duplicates**: `foldr_eq_of_perm` here is the general fact behind `chain_perm`, `aggregateState_perm` and
+  `foldCirc_perm`; moving the levels section below Base would let all three become its cases.
 - **Duplicates**: the copies of the fold named above become `chain`, or the k = 1 case of it, once he says yes.
   The older pairwise number-plane product (Topics/Lean_0_4_2__NumberPlane.lean, `mre`, `mu`, `norm_mul`; whole
   numbers only and not choice-free) is the two-element case of `mulOnDials`.
