@@ -284,6 +284,16 @@ their checked versions are in the library.
   `OrderedFieldFacts.WholeNumbersUnbounded` (every element has a whole number at or above it, the field saying which);
   its doc comment names the Archimedean property as the familiar term. Brennan, on a call: "I want to avoid ego";
   "it's just too much ego in math right now". Its `Rat` instance swapped names on the to-do list.
+- **Dec 18, 2026: boxes, logs and Γ of a number (batch B, pages 9.2.5.4.26 to 9.2.5.4.34).** No `grind`, `omega`,
+  `push_cast` or core `Rat` lemma is left on these pages: `constructive_linarith`, `constructive_ring` and
+  OrderedFieldFacts do the steps. Every piece whose upstream pages are already general is stated over the ordered-field
+  bundle: page 26 (box areas, rising times falling, the flat check) is wholly free of choice, its product order
+  (`bracket_mul_le_mul_of_nonneg`) now compares points directly instead of using page 19's slack move; and the fraction
+  pieces of pages 27 to 34 (grid sums, `pieceSum` splits, `cutPoint`, the by-parts grid and identities, the inverse
+  bounds behind Γ's numeric checks) moved too. What still reaches choice there stands on Rat pages upstream (the
+  number curves, Γ's fraction curve, exp, log and the fraction powers, pages 6 and 15 to 25). New general facts (max
+  and min under `maxOfLe`/`minOfLe`, four inverse bounds) wait in "To move to OrderedFieldFacts" sections on pages 26,
+  31, 33 and 34. Count: 232 names off the to-do list.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
