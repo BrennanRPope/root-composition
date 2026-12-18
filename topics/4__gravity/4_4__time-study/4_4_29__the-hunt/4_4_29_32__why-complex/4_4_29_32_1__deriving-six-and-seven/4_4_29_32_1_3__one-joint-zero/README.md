@@ -233,14 +233,36 @@ carrying k kinds and the triple k², whichever two meet first.*
 32. **Miss kept, from round 1: the side-by-side pair** (`pair_two_zeros`, section C). Keeping the two cells as a pair
    (a, b), rather than one combined collection, keeps two zeros. So 7a needs the meeting to be one combined pick, not a
    pair of cells.
-33. **What is left assumed.** Everything 7a says follows once a meeting is axiom 1's combined pick. That reading is
-   still a statement about meetings, so this is a reduction, not a full derivation: 7a's three parts (same set, one
-   zero, the zero moves) become one line that uses only axiom 1's own pick. It is close to the old floor of
-   3.3.3.3.1, "built by the operation itself", but narrower: it names which build (the combined pick) and shows why
-   the side picks matter. Two things it doesn't reach yet. Cells in the physics hold complex values, not counts of
-   collections, and a record of two two-part cells has four parts, so "the same set" there means values at every
-   size, read through the number system (0.4.4.1), not one fixed set. And 7b's other job (a record turns the way its
-   cells do) and 7c are not touched.
+33. **The complex case** (Brennan, Dec 18, on a call: "Let's do the complex case first"). A complex value is a cell
+   of two parts, x = x₁ + x₂ i. Give every item of a cell a part, and meet two such cells by the same combined pick.
+   The record's parts are the corners: A's parts alone, B's parts alone, and each pair of parts in one of k kinds,
+   the pairs counting x_p·y_q (`partedRecord`, section I of the Lean file).
+
+![A 3 by 3 table: 1, k·y₁, k·y₂ across and 1, k·x₁, k·x₂ down; the corner is nothing picked, the top row B alone, the left column A alone, and the four inner squares the pairs k²·x_p·y_q](figures/combine_parts.png)
+
+   *The record of two complex cells seen through the lift 1 + k·x. The grey square is "nothing picked", orange and
+   blue are each cell alone, and purple is the pairs: the four products of axiom 7's record.*
+
+34. **The record is the tensor product of the lifted cells** (`lifted_record_is_tensor`). Through the lift
+   1 + k·x (a cell's slope), the record is exactly (1 + k·x) ⊗ (1 + k·y), entry by entry, along the split of the
+   dial on sets (page 7.1.5, `optionTheseK`). Its pair corner is the four products x₁y₁, x₁y₂, x₂y₁, x₂y₂, the record
+   that rounds 3 and 4 reached from the four rules (C120). Here it comes from axiom 1's pick instead. Round 5 already
+   read a cell's values through its slope, so this is the same reading.
+35. **One zero and grouping carry over** (`partedRecord_zero_left`, `partedRecord_groups`). The empty cell gives back
+   the other cell's parts and nothing else, and three cells' records agree part by part under either grouping. Both
+   hold over any commutative semiring, so signed and fraction parts too.
+36. **Miss kept: not the same two parts.** The record of two complex cells is not a complex number. The product x·y is
+   one fixed mix of the four products, and it loses pairs (`bilinear_factors`, `shared_loses`, round 3). So for
+   complex cells, 7a's "same set" holds only as "same kind": the record is a cell with more parts, and the operation
+   acts on it as on any cell. The pairs-alone miss (item 31) carries over: without the side parts, the empty cell
+   wipes the record out.
+37. **What is left assumed.** Everything 7a says follows once a meeting is axiom 1's combined pick, for cells of
+   counts and for cells with parts (complex cells included), provided "same set" is read as "same kind". That
+   reading is still a statement about meetings, so this is a reduction, not a full derivation: 7a's three parts
+   become one line that uses only axiom 1's own pick. It is close to the old floor of 3.3.3.3.1, "built by the
+   operation itself", but narrower: it names which build (the combined pick) and shows why the side picks matter.
+   Signed parts lean on reading a negative count as an undo (core result 2.12); the identities themselves hold in
+   any commutative semiring. 7b's other job (a record turns the way its cells do) and 7c are not touched.
 
 ## What it means
 
@@ -251,7 +273,9 @@ they give the joint as the operation, and the four-product record as the one eve
 flagged; no axiom has changed.
 
 Round 13 (Dec 18) reads 7a itself from axiom 1: if a meeting is axiom 1's combined pick of the cells' collections,
-the record is a value of the same kind with the empty cell as its one zero, and it groups. A record of pairs alone
+the record is a value of the same kind with the empty cell as its one zero, and it groups. For complex cells, seen
+through the lift, the record is the tensor product of the cells, so the four-product record comes from axiom 1's
+pick; it is a cell with more parts, not a complex number, so "same set" means same kind. A record of pairs alone
 fails (its zero is gone), so the side picks carry 7a's zero. The reading that a meeting is that pick is what remains.
 
 Round 5 bounds that swap. The two readings are independent of the rest and of each other, so neither can be dropped
@@ -281,8 +305,9 @@ to axiom 2 than either reading alone.
   Gaussian fractions and argued from the roots of unity in Q(i), not in Lean; "passes sync" means only that it fixes i.
 
 - Round 13: finite collections (lists or finite types) and counts in any commutative semiring for the count theorems.
-  The reading: a meeting of two cells is axiom 1's combined pick of their collections. Complex-valued cells and
-  records with more parts are not covered by this round. Choice-free.
+  The reading: a meeting of two cells is axiom 1's combined pick of their collections. Cells with parts (complex
+  values as two parts) use any commutative semiring for the counts; signed counts are read as undos (2.12), and
+  "same set" is read as "same kind" (a cell with more parts). Choice-free.
 
 ## Known vs new
 
@@ -310,13 +335,16 @@ to axiom 2 than either reading alone.
 - Known for round 13: A + B + K×A×B is a symmetric monoidal product on finite sets with the empty set as unit (for
   k = 1 it is the coproduct-plus-product, `These` in Haskell); the product A×B alone has the one-point set as unit
   and the empty set as zero (absorbing). Ours (reframing): reading axiom 7a as this monoidal structure applied to
-  meetings, with the tagged associator for every k, and the pairs-only record as the named miss.
+  meetings, with the tagged associator for every k, and the pairs-only record as the named miss. Known: the free
+  module on a product of sets is the tensor product of the free modules (the symmetric monoidal structure on sets
+  goes to the tensor product). Ours (reframing): the lifted combined-pick record as the tensor of lifted cells, giving
+  axiom 7's four-product record from axiom 1's pick.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
 Figures: [figure.py](figure.py), [figure_grouping.py](figure_grouping.py), [figure_records.py](figure_records.py),
-[figure_many.py](figure_many.py), [figure_readings.py](figure_readings.py), [figure_combine.py](figure_combine.py). Lean:
+[figure_many.py](figure_many.py), [figure_readings.py](figure_readings.py), [figure_combine.py](figure_combine.py), [figure_combine_parts.py](figure_combine_parts.py). Lean:
 [Lean_4_4_29_32_1_3__OneJointZero.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__OneJointZero.lean),
 [Lean_4_4_29_32_1_3__ManyCells.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__ManyCells.lean).
 

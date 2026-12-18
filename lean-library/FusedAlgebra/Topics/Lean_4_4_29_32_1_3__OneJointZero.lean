@@ -42,6 +42,12 @@
      the value itself (`combine_meets_record_rules`); the brackets part of axiom 7b comes free. Miss kept:
      `pairs_only_empty_absorbs`, `pairs_only_no_zero`: a record of pairs alone (1c without 1b) has no zero, since the
      empty cell wipes it out. Choice-free.
+  I. Round 13, cells with parts (Dec 18): a cell whose items each carry a part (two parts for a complex value) meets
+     another by the same combined pick. The record's parts are the corners: each cell's parts alone and every pair of
+     parts in k kinds, the pairs counting x_p·y_q (`partedRecord`). Read through the lift 1 + k·x, the record is exactly
+     the tensor product of the two lifted cells (`lifted_record_is_tensor`); the empty cell leaves the other's parts
+     alone (`partedRecord_zero_left`); records of three cells group (`partedRecord_groups`). Any commutative semiring,
+     so signed and fraction entries too. Choice-free.
 -/
 import FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory
 
@@ -536,6 +542,52 @@ theorem pairs_only_no_zero (k : Int) : ¬ ∀ b : Int, k * 0 * b = b := fun h =>
   have h1 := h 1
   rw [Int.mul_zero, Int.zero_mul] at h1
   exact absurd h1 (by decide)
+
+
+/-! ## I. Round 13, cells with parts: the complex case
+
+A complex value is a cell of two parts. Give every item of a cell a part, and let the counts be x : PA → R. The
+combined pick's record has an item for each corner, so its parts are corners too: A's parts alone, B's parts alone,
+and each pair of parts in one of k kinds. -/
+
+variable {PA PB PC : Type} {R : Type} [Lean.Grind.CommSemiring R]
+
+/-- The record of two cells with parts, read off the combined pick: a part of either cell alone keeps its count, and
+a pair of parts (in any kind) counts x_p·y_q. -/
+def partedRecord (x : PA → R) (y : PB → R) : TheseK κ PA PB → R
+  | .this p => x p
+  | .that q => y q
+  | .both _ p q => x p * y q
+
+/-- A cell seen through the lift 1 + k·x: one extra entry 1 for "nothing picked", and the cell's counts in each of
+k kinds. -/
+def liftParts (x : PA → R) : Option (κ × PA) → R
+  | none => 1
+  | some (_, p) => x p
+
+/-- **The lifted record is the tensor product of the lifted cells**, entry by entry, along the split of the
+categorified dial (`CategoryTheory.toPairK`, one to one): 1 + k·(the record) = (1 + k·x) ⊗ (1 + k·y). The four
+products x_p·y_q are the record's pair corner. -/
+theorem lifted_record_is_tensor (x : PA → R) (y : PB → R) (u : Option (κ × TheseK κ PA PB)) :
+    liftParts (partedRecord x y) u = liftParts x (toPairK u).1 * liftParts y (toPairK u).2 := by
+  rcases u with _ | ⟨i, p | q | ⟨j, p, q⟩⟩ <;> simp only [liftParts, partedRecord, toPairK] <;> constructive_ring
+
+/-- **The empty cell leaves the other cell's parts alone**: meeting the zero cell, the record is B's parts and
+nothing else. -/
+theorem partedRecord_zero_left (y : PB → R) :
+    (∀ q, partedRecord (κ := κ) (fun _ : PA => (0 : R)) y (.that q) = y q) ∧
+      (∀ p, partedRecord (κ := κ) (fun _ : PA => (0 : R)) y (.this p) = 0) ∧
+      ∀ i p q, partedRecord (κ := κ) (fun _ : PA => (0 : R)) y (.both i p q) = 0 := by
+  refine ⟨fun _ => rfl, fun _ => rfl, fun _ _ q => ?_⟩
+  show 0 * y q = 0
+  constructive_ring
+
+/-- **Records of cells with parts group**: the record of (A with B) then C is the record of A with (B with C), part
+by part, along the regrouping of picks. -/
+theorem partedRecord_groups (x : PA → R) (y : PB → R) (z : PC → R) (t : TheseK κ (TheseK κ PA PB) PC) :
+    partedRecord (partedRecord x y) z t = partedRecord x (partedRecord y z) (combineGroupTo t) := by
+  rcases t with (p | q | ⟨i, p, q⟩) | r | ⟨j, (p | q | ⟨i, p, q⟩), r⟩ <;>
+    simp only [partedRecord, combineGroupTo] <;> constructive_ring
 
 end RecordsFromCombine
 end OneJointZero
