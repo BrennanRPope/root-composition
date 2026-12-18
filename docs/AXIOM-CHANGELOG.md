@@ -36,12 +36,12 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
   is not a complex number (round 3's `bilinear_factors`, `shared_loses`); results that read 7a as "in the same set"
   for complex values should be checked, *unconfirmed* whether any does beyond 2.10, which uses the four-product record
   and is unaffected. That nature's interactions are meetings in this sense stays a reading (the theory's one-operation
-  reading), not a theorem. Signed parts lean on the undo (2.12). No claims row yet: 2.13 cites supporting claim K563;
-  a row in docs/claims.csv waits on Brennan's yes.
+  reading), not a theorem. Signed parts lean on the undo (2.12). Claims row C146 added in a follow-up push the same day
+  (Brennan, on a call, "Yes." to adding it).
 - **Pages and claims affected:** docs/AXIOMS.md (section 1's 7a bullet, the opening summary, the assumptions line,
   new section 2.13); round 13 on page 4.4.29.32.1.3; docs/axiom-review/README.md (7a row); K563, P0787, P0788; claims
   that cite "axioms 7a to 7c" (C120 and its dependents) now mean 2.13 with 7b and 7c.
-- **Commit:** on branch claude/project-thread-grdfdh, not merged; the merge waits on Brennan's word.
+- **Commit:** merged to main as 91717f68 (Brennan, on a call: "I want to merge 7A into main"); claims row C146 after.
 
 ### 2026-12-18 · added: the undo as core result 2.12
 

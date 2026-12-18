@@ -234,7 +234,7 @@ the core results it already is.
   a separate assumption; axiom 6 is still listed as an axiom until Brennan says otherwise. On every dial k it holds by the same argument
   once readings count the dial's own steps (`OwnZeroTick.pull_is_meeting_on`, Dec 18, 2026); counted in values, the
   dial-k meeting carries 1c's pair-pick term and signals for every k ≠ 0 (`dialMeet_noSignal_iff`).
-- **Axiom 7a, records are values: moved to the core results ([2.13](#213-records-are-values-a-meeting-is-the-operation-k563--lean-from-axiom-1-with-2b-picking-the-build)), Dec 18, 2026** (Brennan, on a call:
+- **Axiom 7a, records are values: moved to the core results ([2.13](#213-records-are-values-a-meeting-is-the-operation-c146--lean-from-axiom-1-with-2b-picking-the-build)), Dec 18, 2026** (Brennan, on a call:
   "I'm kind of interested to see how if we can move seven A to core result as opposed to being an axiom"). It is no
   longer an axiom of its own: once a meeting is defined as the operation acting on the two cells, axiom 1's combined
   pick of their collections, a record is a value of the same kind with one zero, proved in Lean. The number stays
@@ -561,7 +561,7 @@ and the inverse of a formal group law; carried-as-data inverses are Mathlib's `I
 dial and number system carried as a field, and whole-number removal in the same closed form as the fractional one, in
 core Lean, free of choice and of real numbers. Page: [0.1.8](../topics/0__trunk/0_1_8__undo/README.md).
 
-### 2.13 Records are values: a meeting is the operation (K563 · Lean; from axiom 1, with 2b picking the build)
+### 2.13 Records are values: a meeting is the operation (C146 · Lean; from axiom 1, with 2b picking the build)
 
 A core result since Dec 18, 2026 (Brennan, on a call: "I'm kind of interested to see how if we can move seven A to
 core result as opposed to being an axiom"); it was axiom 7a from Dec 15 to Dec 18. Like 2.11 and 2.12, it adds no
