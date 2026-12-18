@@ -242,6 +242,15 @@ their checked versions are in the library.
   (the stale copies are left in place until Brennan says to delete them). Still on the list here: the proof-golf
   `yield_zero_crossing_witness`, which is stated on core's `Rat` (even writing `0 < a` on `Rat` reaches choice), so it
   waits for the move onto the choice-free fractions; and the necklace proof of Fermat.
+- **The necklaces and infinitely many primes** (Dec 18, 2026; 6334 → 6325). Fermat by necklaces (page 9.2.5.3.6) no
+  longer leans on core lemmas that reach choice: the strings are listed and told apart by explicit steps, k spins use a
+  small "take one more bead" fact of its own, the gcd step is Euclid's recursion with a bound that shrinks, the spin test
+  is `decide (spin l = l)` (the list `==` test reaches choice through its lawful-equality instance), and the one-colour
+  strings (a of them) are counted colour by colour with two counting facts of the page's own (a test true on no member counts 0; on
+  exactly one member of a list without repeats, 1). On the proof golf page, infinitely many primes, the chain's link
+  factor (`grind` → `constructive_ring`) and n! are free. Still listed there: `yield_zero_crossing_witness`, stated on
+  core `Rat`, which waits for the fractions. The necklaces proof and `little_fermat` prove the same fact (rows P0455 and
+  P0646); the necklaces page was asked for by name ("Do the necklaces"), so neither is deleted without Brennan's word.
 - **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
   facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
 

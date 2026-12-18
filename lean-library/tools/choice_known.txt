@@ -4665,11 +4665,6 @@ Moves.ProofGolf.DyadicDial.WellOrderedSizes.irrefl
 Moves.ProofGolf.DyadicDial.dial_levels_grow
 Moves.ProofGolf.DyadicDial.no_dyadic_dial_nat
 Moves.ProofGolf.DyadicDial.no_dyadic_dial_on_well_ordered_sizes
-Moves.ProofGolf.Necklaces.fermat_by_necklaces
-Moves.ProofGolf.Necklaces.mem_strings
-Moves.ProofGolf.Necklaces.strings_nodup
-Moves.ProofGolf.Necklaces.walk_gcd
-Moves.ProofGolf.Necklaces.walk_spin
 Moves.ProofGolf.ReverseTriangle.nonneg_of_pos_mul_nonneg
 Moves.ProofGolf.ReverseTriangle.yield_lower_bound_by_reverse_triangle
 Moves.ProofGolf.Young.am_gm_ne
@@ -4682,10 +4677,6 @@ Moves.ProofGolf.Young.prod_replicate
 Moves.ProofGolf.Young.sum_app
 Moves.ProofGolf.Young.sum_replicate
 Moves.ProofGolf.Young.young
-Moves.ProofGolf.dvd_fac
-Moves.ProofGolf.infinitely_many_primes
-Moves.ProofGolf.link_divides
-Moves.ProofGolf.link_stretch_dvd_chain_stretch
 Moves.ProofGolf.yield_zero_crossing_witness
 Moves.Reflect.collapseM
 Moves.Reflect.collapseM_sound

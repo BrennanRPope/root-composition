@@ -55,7 +55,7 @@ theorem link_stretch_dvd_chain_stretch (k : R) : ∀ (l : List R) (a : R), a ∈
     | inl hab => subst hab; exact ⟨_, rfl⟩
     | inr hal =>
       obtain ⟨c, hc⟩ := link_stretch_dvd_chain_stretch k l a hal
-      exact ⟨(1 + k * b) * c, by rw [hc]; grind⟩
+      exact ⟨(1 + k * b) * c, by rw [hc]; constructive_ring⟩
 
 end Semiring
 
@@ -167,7 +167,7 @@ theorem dvd_fac : ∀ {m n : Nat}, 1 ≤ m → m ≤ n → m ∣ fac n
     show m ∣ (n + 1) * fac n
     by_cases h : m = n + 1
     · rw [h]; exact Nat.dvd_mul_right _ _
-    · exact Nat.dvd_trans (dvd_fac h1 (by omega)) (Nat.dvd_mul_left _ _)
+    · exact Nat.dvd_trans (dvd_fac h1 (Nat.le_of_lt_succ (Nat.lt_of_le_of_ne h2 h))) (Nat.dvd_mul_left _ _)
 
 -- `prime_factor_plain` (Every number from 2 up has a prime factor): same statement as `Moves.ProofGolf.yield_prime_factor`, kept there (one proof per fact, Dec 17, 2026).
 
