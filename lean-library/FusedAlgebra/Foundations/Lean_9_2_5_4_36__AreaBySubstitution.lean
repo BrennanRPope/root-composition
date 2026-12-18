@@ -103,10 +103,8 @@ theorem area_near_uneven_sum {f : Rat → Rat} {v : Nat → Rat} {L : Rat} {K : 
     have split := yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve h0k hkk hL hf
     obtain ⟨i1, i2⟩ := ih (by constructive_linarith) h0k (slopeBound_left hf hkk)
     obtain ⟨b1, b2⟩ := area_near_one_box (f := f) hkk hL (slopeBound_right hf h0k)
-    have eS : unevenSum f v (k + 1) = unevenSum f v k + f (v k) * (v (k + 1) - v k) := by
-      simp [unevenSum, rsum]
-    have eE : unevenErr L v (k + 1) = unevenErr L v k + L * (v (k + 1) - v k) * (v (k + 1) - v k) / 2 := by
-      simp [unevenErr, rsum]
+    have eS : unevenSum f v (k + 1) = unevenSum f v k + f (v k) * (v (k + 1) - v k) := rfl
+    have eE : unevenErr L v (k + 1) = unevenErr L v k + L * (v (k + 1) - v k) * (v (k + 1) - v k) / 2 := rfl
     constructor
     · have s1 := add_le_add i1 b1
       have s0 := (add_ofRat (unevenSum f v k - unevenErr L v k)
@@ -161,7 +159,9 @@ theorem substitution_near (hab : a ≤ b) (hga : g a ≤ g b) (hL : 0 ≤ L)
     simp only [show ∀ u z : Rat, u + z - u = z from fun u z => by constructive_linarith] at this
     exact this
   have hv : ∀ j, j < K → v j ≤ v (j + 1) := fun j hj => by have := (hstep j hj).1; constructive_linarith
-  have e0 : v 0 = g a := by simp [v, boxPoint]; exact congrArg g (by constructive_linarith)
+  have e0 : v 0 = g a := by
+    show g (a + ((0 : Nat) : Rat) * boxWidth a b m) = g a
+    rw [Lean.Grind.Semiring.natCast_zero, OrderedFieldFacts.zero_mul, OrderedFieldFacts.add_zero]
   have eK : v K = g b := by simp only [v, K, boxPoint_count]
   have h0K : v 0 ≤ v K := by rw [e0, eK]; exact hga
   have hfv : SlopeBound f (v 0) (v K) L := by rw [e0, eK]; exact hf
