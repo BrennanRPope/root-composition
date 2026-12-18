@@ -274,6 +274,13 @@ steer one neighbour at a time let the cross term through; only a frame that ties
 flag came off the same day (Brennan: "Yes, it should come off"); it is still listed as an axiom because no signalling
 is not yet among the axioms.
 
+**No signalling from locality (Dec 18, 2026, round 10).** A tick worked out from the cell's own record, which a far
+reading leaves unchanged (locality, axiom 3a), and counted member by member over the far frame (axiom 1b), gives one
+total in every far frame, which is the no signalling rounds 6 and 9 used (`OwnZeroTick.localTick_iff_noSignal`,
+`pull_is_meeting_local`). So the pull rests on own zero, locality and additivity. Miss kept: locality read on the
+members instead of the record gets nothing, since the members differ by frame. Still open: round 7's rule 2 assumes
+no signalling for every collection with one mix, and moving axiom 6 to a core result waits on Brennan's yes.
+
 ## Standing on the math side: number systems
 
 > Brennan, Dec 17, 2026: "Is there a name for number systems analysis in physics? Can we make sure we are depending on
@@ -333,7 +340,7 @@ below are this page's and the model pages' working assumptions.
 | 6 a pull is a meeting | axiom, unflagged Dec 18 | yes, held up by three | proved from 2b, locality (3a) and no signalling (rounds 8 to 10); those three are listed below; could become a core result ([axiom review](axiom-review/README.md)) |
 | a reading here sees only the cell's mix | named | yes | rounds 7 to 9 |
 | locality: a pull reads only the cell and its neighbours, a far reading touches only the far cell | axiom 3a since Dec 18 | yes | split out of axiom 3 |
-| no signalling | named | yes | used as a principle, not through C98; could come from locality on records (untested) |
+| no signalling | named | yes | for the pull, derived Dec 18 from locality read on the record (3a) and counting by members (1b) (`OwnZeroTick.localTick_iff_noSignal`, round 10); still assumed directly in round 7's rule 2, the form of a reading over every collection with one mix, which could come the same way from steering with larger far frames |
 | 7b meetings group, 7c meetings lose nothing | axioms, flagged | yes | independent of each other (Lean) |
 | records are self-adjoint arrays | named | **no, two** | split: *a record is a square array*; *a record equals its mirror* (the mirror is the repo's conjugation, step 3) |
 | a meeting is of two | named | yes | pairs only, no entries for sets of three |

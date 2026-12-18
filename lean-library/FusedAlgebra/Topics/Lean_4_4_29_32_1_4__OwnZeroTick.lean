@@ -55,6 +55,12 @@
      through that record is all of round 8's assumption); `pull_is_meeting_steered`; miss kept:
      `crossPull_passes_separate_steering` (steering each neighbour on its own lets the cross term through) beside
      `crossPull_steered_signals`.
+  M. Round 10. No signal from locality, free of choice: a tick that is worked out from this cell's own record (axiom
+     3a: the far reading writes nothing here, so the far frame is not one of its inputs) and is a sum over members in
+     whatever frame the far cell was read (axiom 1b) sends no signal. `localTick_iff_noSignal` (one cell) and
+     `localPairTick_iff_steeredPairNoSignal`, `pull_is_meeting_local` (the pair: the pull is a meeting from own zero
+     and locality alone). Miss kept: `steer_two_frames` already shows the members differ from frame to frame, so the
+     members are not this cell's record; a tick that reads them reads the far frame and breaks 3a.
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -447,7 +453,10 @@ theorem readings_flat (c : Int) : (frameFlat.map sharedRecord.steer).map (dispRe
 theorem readings_turned (c : Int) :
     (frameTurned.map sharedRecord.steer).map (dispReading c) = [c + 1, c - 1] := by
   simp [frameTurned, sharedRecord, JointRecord2.steer, dispReading]
-  omega
+  have e1 : c * 2 + 2 = (c + 1) * 2 := by constructive_ring
+  have e2 : c * 2 + -2 = (c - 1) * 2 := by constructive_ring
+  rw [e1, e2, Int.mul_ediv_cancel _ (by decide), Int.mul_ediv_cancel _ (by decide)]
+  exact ⟨rfl, rfl⟩
 
 /-- **A tally can't be steered.** A record with one nonzero entry always reads its rest value c, so a far reading
 over tallies leaves only {c, c, …}: steering needs a superposed vector such as (1, 1). -/
@@ -1065,5 +1074,55 @@ theorem crossPull_steered_signals : ¬ SteeredPairNoSignal (fun v => crossPull 0
   have p := h 0 0 1 1
   rw [pairReadings_flat, pairReadings_joined] at p
   exact absurd p (by decide)
+
+/-! ### Round 10: no signal from locality (axiom 3a) and member-by-member ticks (axiom 1b) -/
+
+/-- **A local tick on one cell.** Plain words: the tick here is worked out from this cell's own record, `near Φ`, and
+the rest c only. The far reading writes nothing here (axiom 3a), so which far frame was read is not one of its
+inputs. The same tick, counted member by member (axiom 1b, `sidePicks_member_by_member`), is the sum of F over the
+readings the far frame left, in whichever frame that was. Formally: some T on records gives, for every c, both the
+flat-frame sum and the turned-frame sum. `near` can be any map of the joint record: what this cell keeps is left
+open. -/
+def LocalTick {α : Type} (near : JointRecord2 → α) (F : Int → Int) : Prop :=
+  ∃ T : α → Int → Int, ∀ c : Int,
+    (((frameFlat.map sharedRecord.steer).map (dispReading c)).map F).sum = T (near sharedRecord) c ∧
+    (((frameTurned.map sharedRecord.steer).map (dispReading c)).map F).sum = T (near sharedRecord) c
+
+/-- **Locality makes a tick send no signal.** A local tick gives the same total whichever far frame was read. -/
+theorem localTick_steeredNoSignal {α : Type} (near : JointRecord2 → α) (F : Int → Int) (h : LocalTick near F) :
+    SteeredNoSignal F := by
+  obtain ⟨T, hT⟩ := h
+  intro c
+  rw [(hT c).1, (hT c).2]
+
+/-- **No signal is locality, on one cell.** A pull's tick is local (axiom 3a, counted member by member by axiom 1b)
+exactly when it sends no signal, so exactly when it is a straight line (`noSignal_iff`). -/
+theorem localTick_iff_noSignal {α : Type} (near : JointRecord2 → α) (F : Int → Int) :
+    LocalTick near F ↔ NoSignal F :=
+  ⟨fun h => (steeredNoSignal_iff_noSignal F).1 (localTick_steeredNoSignal near F h),
+   fun h => ⟨fun _ c => (((frameFlat.map sharedRecord.steer).map (dispReading c)).map F).sum,
+     fun c => ⟨rfl, ((steeredNoSignal_iff_noSignal F).2 h c).symm⟩⟩⟩
+
+/-- **A local tick on the pair.** Plain words: the tick of the two neighbours is worked out from the shared record
+(fixed by the rests c₁, c₂ and the steps a, b) and not from which far frame was read (axiom 3a), and counted member
+by member over the readings that frame left (axiom 1b). -/
+def LocalPairTick (Q : Int × Int → Int) : Prop :=
+  ∃ T : Int → Int → Int → Int → Int, ∀ c1 c2 a b : Int,
+    sumOver Q (pairReadings c1 c2 a b pairFrameFlat) = T c1 c2 a b ∧
+    sumOver Q (pairReadings c1 c2 a b pairFrameJoined) = T c1 c2 a b
+
+/-- **No signal on the pair is locality.** -/
+theorem localPairTick_iff_steeredPairNoSignal (Q : Int × Int → Int) : LocalPairTick Q ↔ SteeredPairNoSignal Q :=
+  ⟨fun ⟨T, hT⟩ c1 c2 a b => by rw [(hT c1 c2 a b).1, (hT c1 c2 a b).2],
+   fun h => ⟨fun c1 c2 a b => sumOver Q (pairReadings c1 c2 a b pairFrameFlat),
+     fun c1 c2 a b => ⟨rfl, (h c1 c2 a b).symm⟩⟩⟩
+
+/-- **A pull is a meeting with the neighbours, from own zero and locality.** Own zero (axiom 2b) and a local tick
+(axiom 3a, counted member by member by axiom 1b) make the pull the frame's rest plus a meeting of l − x and r − x.
+No signalling is no longer an input. -/
+theorem pull_is_meeting_local (P : Int → Int → Int → Int) (hz : KeepsOwnZero P)
+    (hl : LocalPairTick (fun v => P 0 v.1 v.2)) :
+    ∃ t : Built, ∀ x l r, P x l r = P 0 0 0 + t.eval (l - x) (r - x) :=
+  pull_is_meeting_steered P hz ((localPairTick_iff_steeredPairNoSignal _).1 hl)
 
 end OwnZeroTick
