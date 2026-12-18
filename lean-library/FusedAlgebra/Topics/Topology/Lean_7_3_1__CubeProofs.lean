@@ -38,13 +38,15 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_1_2__Cube
 import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
+import FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf
 
 namespace CircleOp.Cube
 
 /-! ## Primes -/
 
-/-- A prime: at least 2, and its only divisors are 1 and itself. -/
-def IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d, d ∣ p → d = 1 ∨ d = p
+/-- A prime: at least 2, and its only divisors are 1 and itself. The one definition is the proof golf page's
+    (`Moves.ProofGolf.IsPrime`); this is its name on the cube page (Dec 18, 2026, one definition per idea). -/
+abbrev IsPrime (p : Nat) : Prop := Moves.ProofGolf.IsPrime p
 
 theorem coprime_of_lt {p k : Nat} (hp : IsPrime p) (hk0 : 0 < k) (hkp : k < p) : Nat.Coprime p k := by
   rcases hp.2 _ (WholeNumberFacts.gcd_dvd_left p k) with h | h
@@ -84,9 +86,9 @@ theorem MEq.zero_of_dvd {p : Nat} {x : Int} (h : (p : Int) ∣ x) : MEq p x 0 :=
 
 /-- Reading n in base p: n = p·q + r with r < p pins down q and r. -/
 theorem divmod_of_eq {p q r : Nat} (hr : r < p) : (p * q + r) / p = q ∧ (p * q + r) % p = r := by
-  have hp : 0 < p := by omega
+  have hp : 0 < p := Nat.lt_of_le_of_lt (Nat.zero_le r) hr
   constructor
-  · rw [Nat.add_comm, Nat.add_mul_div_left r q hp, Nat.div_eq_of_lt hr]; simp
+  · rw [Nat.add_comm, Nat.add_mul_div_left r q hp, Nat.div_eq_of_lt hr, Nat.zero_add]
   · rw [Nat.add_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hr]
 
 /-! ## Lucas's theorem -/
@@ -107,26 +109,26 @@ theorem layer_zero_left (k : Nat) : layer 0 k = if k = 0 then 1 else 0 := by
 /-- **Lucas, one step.** C(n,k) ≡ C(n div p, k div p) · C(n mod p, k mod p). -/
 theorem lucas_step {p : Nat} (hp : IsPrime p) :
     ∀ n k, MEq p (layer n k) (blockCount p n k) := by
-  have hp0 : 0 < p := by have := hp.1; omega
+  have hp0 : 0 < p := Nat.lt_of_lt_of_le (by decide) hp.1
   intro n
   induction n with
   | zero =>
     intro k
+    unfold blockCount
+    rw [Nat.zero_div, Nat.zero_mod]
     cases k with
-    | zero =>
-      unfold blockCount
-      rw [Nat.zero_div, Nat.zero_mod]; exact MEq.refl _ _
+    | zero => rw [Nat.zero_div, Nat.zero_mod]; exact MEq.refl _ _
     | succ k =>
-      unfold blockCount
-      rw [Nat.zero_div, Nat.zero_mod]
-      have hk := Nat.div_add_mod (k + 1) p
-      by_cases h : (k + 1) % p = 0
-      · have hq : (k + 1) / p ≠ 0 := by
-          intro hq; rw [hq, h] at hk; simp at hk
-        simp only [layer_zero_left ((k + 1) / p), hq, ↓reduceIte]
-        simp [layer]; exact MEq.refl _ _
-      · simp only [layer_zero_left ((k + 1) % p), h, ↓reduceIte]
-        simp [layer]; exact MEq.refl _ _
+      show MEq p 0 _
+      cases hr : (k + 1) % p with
+      | succ r => rw [show layer 0 (r + 1) = 0 from rfl, Nat.mul_zero]; exact MEq.refl _ _
+      | zero =>
+        cases hq : (k + 1) / p with
+        | zero =>
+          have hk := Nat.div_add_mod (k + 1) p
+          rw [hq, hr, Nat.mul_zero] at hk
+          exact absurd hk (Nat.succ_ne_zero k).symm
+        | succ q => rw [show layer 0 (q + 1) = 0 from rfl, Nat.zero_mul]; exact MEq.refl _ _
   | succ n ih =>
     intro k
     obtain ⟨a, b, hb, hn⟩ : ∃ a b, b < p ∧ n = p * a + b :=
@@ -140,43 +142,43 @@ theorem lucas_step {p : Nat} (hp : IsPrime p) :
       obtain ⟨c, d, hd, hk⟩ : ∃ c d, d < p ∧ k = p * c + d :=
         ⟨k / p, k % p, Nat.mod_lt k hp0, (Nat.div_add_mod k p).symm⟩
       have IH := MEq.add (ih k) (ih (k + 1))
-      rw [layer_succ_succ]
-      push_cast
+      rw [layer_succ_succ, Int.natCast_add]
       refine MEq.trans IH ?_
       -- now compare block counts
       rw [hn, hk]
       by_cases hb1 : b + 1 < p <;> by_cases hd1 : d + 1 < p
       · -- no carry anywhere
-        rw [show p * a + b + 1 = p * a + (b + 1) by omega, show p * c + d + 1 = p * c + (d + 1) by omega,
-          blockCount_eq hb hd, blockCount_eq hb hd1, blockCount_eq hb1 hd1, layer_succ_succ]
-        push_cast; rw [Int.mul_add]; exact MEq.refl _ _
+        rw [Nat.add_assoc (p * a) b 1, Nat.add_assoc (p * c) d 1,
+          blockCount_eq hb hd, blockCount_eq hb hd1, blockCount_eq hb1 hd1, layer_succ_succ,
+          Nat.mul_add, Int.natCast_add]
+        exact MEq.refl _ _
       · -- k carries, n doesn't
-        have hdp : d + 1 = p := by omega
-        rw [show p * a + b + 1 = p * a + (b + 1) by omega, show p * c + d + 1 = p * (c + 1) + 0 by grind,
-          blockCount_eq hb hd, blockCount_eq hb hp0, blockCount_eq hb1 hp0,
-          layer_eq_zero b d (by omega), layer_zero_right, layer_zero_right]
-        simp; exact MEq.refl _ _
+        have hdp : d + 1 = p := Nat.le_antisymm hd (Nat.le_of_not_lt hd1)
+        have e2 : p * c + d + 1 = p * (c + 1) + 0 := by rw [Nat.mul_succ, Nat.add_assoc, hdp]; rfl
+        have hbd : b < d := Nat.lt_of_succ_lt_succ (by show b + 1 < d + 1; rw [hdp]; exact hb1)
+        rw [Nat.add_assoc (p * a) b 1, e2, blockCount_eq hb hd, blockCount_eq hb hp0, blockCount_eq hb1 hp0,
+          layer_eq_zero b d hbd, layer_zero_right b, layer_zero_right (b + 1), Nat.mul_zero, Int.natCast_zero,
+          Int.zero_add]
+        exact MEq.refl _ _
       · -- n carries, k doesn't: the prime middle appears
-        have hbp : b + 1 = p := by omega
-        rw [show p * a + b + 1 = p * (a + 1) + 0 by grind, show p * c + d + 1 = p * c + (d + 1) by omega,
-          blockCount_eq hb hd, blockCount_eq hb hd1, blockCount_eq hp0 hd1,
-          layer_zero_left]
-        simp only [show d + 1 ≠ 0 by omega, ↓reduceIte]
-        have hmid : p ∣ layer b d + layer b (d + 1) := by
-          rw [← layer_succ_succ, hbp]; exact prime_dvd_middle hp (by omega) hd1
-        obtain ⟨t, ht⟩ := hmid
-        refine ⟨layer a c * t, ?_⟩
-        have : ((layer b d : Nat) : Int) + (layer b (d + 1) : Nat) = (p : Int) * t := by
-          rw [← Int.natCast_add, ht]; simp
-        simp only [Int.natCast_mul, Nat.mul_zero, Int.natCast_zero, Int.sub_zero]
-        rw [← Int.mul_add, this]; grind
+        have hbp : b + 1 = p := Nat.le_antisymm hb (Nat.le_of_not_lt hb1)
+        have e1 : p * a + b + 1 = p * (a + 1) + 0 := by rw [Nat.mul_succ, Nat.add_assoc, hbp]; rfl
+        rw [e1, Nat.add_assoc (p * c) d 1, blockCount_eq hb hd, blockCount_eq hb hd1, blockCount_eq hp0 hd1,
+          show layer 0 (d + 1) = 0 from rfl, Nat.mul_zero, Int.natCast_zero,
+          ← Int.natCast_add, ← Nat.mul_add, ← layer_succ_succ, hbp]
+        obtain ⟨t, ht⟩ := prime_dvd_middle hp (Nat.zero_lt_succ d) hd1
+        rw [ht, Nat.mul_left_comm]
+        exact MEq.zero_of_dvd ⟨((layer a c * t : Nat) : Int), Int.natCast_mul p _⟩
       · -- both carry
-        have hbp : b + 1 = p := by omega
-        have hdp : d + 1 = p := by omega
-        rw [show p * a + b + 1 = p * (a + 1) + 0 by grind, show p * c + d + 1 = p * (c + 1) + 0 by grind,
-          blockCount_eq hb hd, blockCount_eq hb hp0, blockCount_eq hp0 hp0,
-          show d = b by omega, layer_self, layer_zero_right, layer_zero_right, layer_succ_succ]
-        simp; exact MEq.refl _ _
+        have hbp : b + 1 = p := Nat.le_antisymm hb (Nat.le_of_not_lt hb1)
+        have hdp : d + 1 = p := Nat.le_antisymm hd (Nat.le_of_not_lt hd1)
+        have e1 : p * a + b + 1 = p * (a + 1) + 0 := by rw [Nat.mul_succ, Nat.add_assoc, hbp]; rfl
+        have e2 : p * c + d + 1 = p * (c + 1) + 0 := by rw [Nat.mul_succ, Nat.add_assoc, hdp]; rfl
+        have hdb : d = b := Nat.succ.inj (hdp.trans hbp.symm)
+        rw [e1, e2, blockCount_eq hb hd, blockCount_eq hb hp0, blockCount_eq hp0 hp0, hdb, layer_self,
+          layer_zero_right b, show layer 0 0 = 1 from rfl, layer_succ_succ, Nat.mul_one, Nat.mul_one, Nat.mul_one,
+          Int.natCast_add]
+        exact MEq.refl _ _
 
 /-- Digit by digit in base p: the product of the layers of each digit pair. -/
 def digitProd (p : Nat) : Nat → Nat → Nat → Nat
@@ -191,42 +193,24 @@ theorem lucas {p : Nat} (hp : IsPrime p) :
   induction f with
   | zero =>
     intro n k hn hk
-    have h1 : n = 0 := by simp at hn; omega
-    have h2 : k = 0 := by simp at hk; omega
-    subst h1; subst h2; exact MEq.refl _ _
+    rw [Nat.pow_zero] at hn hk
+    rw [Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hn), Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hk)]
+    exact MEq.refl _ _
   | succ f ih =>
     intro n k hn hk
     rw [Nat.pow_succ, Nat.mul_comm] at hn hk
-    have h2 := ih (n / p) (k / p) (Nat.div_lt_of_lt_mul hn) (Nat.div_lt_of_lt_mul hk)
+    have h2 := ih (n / p) (k / p) (WholeNumberFacts.div_lt_of_lt_mul hn) (WholeNumberFacts.div_lt_of_lt_mul hk)
     refine MEq.trans (lucas_step hp n k) ?_
-    unfold blockCount
-    simp only [digitProd, Int.natCast_mul]
-    rw [Int.mul_comm (layer (n / p) (k / p) : Int)]
+    show MEq p ((layer (n / p) (k / p) * layer (n % p) (k % p) : Nat) : Int)
+      ((layer (n % p) (k % p) * digitProd p f (n / p) (k / p) : Nat) : Int)
+    rw [Int.natCast_mul, Int.natCast_mul, Int.mul_comm ((layer (n / p) (k / p) : Nat) : Int)]
     exact MEq.mul (MEq.refl _ _) h2
 
 /-! ## Primes are exactly where the middle vanishes (the AKS identity) -/
 
-theorem exists_prime_factor : ∀ n, 2 ≤ n → ∃ p, IsPrime p ∧ p ∣ n := by
-  intro n
-  induction n using Nat.strongRecOn with
-  | _ n ih =>
-    intro hn
-    rcases Classical.em (IsPrime n) with hpn | hpn
-    · exact ⟨n, hpn, Nat.dvd_refl n⟩
-    · have hex : ∃ d, d ∣ n ∧ d ≠ 1 ∧ d ≠ n := by
-        apply Classical.byContradiction
-        intro h
-        apply hpn
-        refine ⟨hn, fun d hd => ?_⟩
-        apply Classical.byContradiction
-        intro h'
-        exact h ⟨d, hd, by omega, by omega⟩
-      obtain ⟨d, hd, hd1, hdn⟩ := hex
-      have hd0 : d ≠ 0 := by
-        intro h0; subst h0; have := Nat.eq_zero_of_zero_dvd hd; omega
-      have hdlt : d < n := by have := Nat.le_of_dvd (by omega) hd; omega
-      obtain ⟨p, hp, hpd⟩ := ih d hdlt (by omega)
-      exact ⟨p, hp, Nat.dvd_trans hpd hd⟩
+/-- Every n ≥ 2 has a prime factor: the proof in moves, `Moves.ProofGolf.yield_prime_factor` (take the smallest factor
+    from 2 up), under the cube page's name (Dec 18, 2026, one proof per fact). -/
+theorem exists_prime_factor : ∀ n, 2 ≤ n → ∃ p, IsPrime p ∧ p ∣ n := fun _ hn => Moves.ProofGolf.yield_prime_factor hn
 
 /-- **The AKS identity on the cube.** For n ≥ 2: every middle layer of the
     n-cube has a multiple of n corners exactly when n is prime.
@@ -236,32 +220,34 @@ theorem aks_middle (n : Nat) (hn : 2 ≤ n) :
     (∀ k, 0 < k → k < n → n ∣ layer n k) ↔ IsPrime n := by
   constructor
   · intro hall
-    apply Classical.byContradiction
-    intro hnp
     obtain ⟨p, hp, hpn⟩ := exists_prime_factor n hn
-    have hpne : p ≠ n := fun h => hnp (h ▸ hp)
+    refine if hpe : p = n then hpe ▸ hp else False.elim ?_
     have hp2 := hp.1
+    have hp0 : 0 < p := Nat.lt_of_lt_of_le (by decide) hp2
     obtain ⟨m, hm⟩ := hpn
-    obtain ⟨m', rfl⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by
+    -- n = p·m with m ≥ 2: m = 0 would make n = 0, and m = 1 would make p = n
+    obtain ⟨m', hm'⟩ : ∃ m', n = p * m' + p := by
       cases m with
-      | zero => simp at hm; omega
-      | succ m => omega⟩
-    have hm' : n = p * m' + p := by rw [hm, Nat.mul_succ]
+      | zero => rw [Nat.mul_zero] at hm; rw [hm] at hn; exact absurd hn (by decide)
+      | succ m => exact ⟨m, by rw [hm, Nat.mul_succ]⟩
     have hm1 : 1 ≤ m' := by
       cases m' with
-      | zero => simp at hm'; omega
-      | succ _ => omega
+      | zero => rw [Nat.mul_zero, Nat.zero_add] at hm'; exact absurd hm'.symm hpe
+      | succ _ => exact Nat.succ_le_succ (Nat.zero_le _)
     have hpm : p ≤ p * m' := Nat.le_mul_of_pos_right p hm1
-    obtain ⟨t, ht⟩ := hall p (by omega) (by omega)
-    obtain ⟨q, hq⟩ : ∃ q, n = q + 1 := ⟨n - 1, by omega⟩
-    obtain ⟨j, hj⟩ : ∃ j, p = j + 1 := ⟨p - 1, by omega⟩
+    have hpn' : p < n := by rw [hm']; exact Nat.lt_add_of_pos_left (Nat.lt_of_lt_of_le hp0 hpm)
+    obtain ⟨t, ht⟩ := hall p hp0 hpn'
+    obtain ⟨q, hq⟩ : ∃ q, n = q + 1 := ⟨n - 1, (Nat.sub_add_cancel (Nat.le_trans (by decide) hn)).symm⟩
+    obtain ⟨j, hj⟩ : ∃ j, p = j + 1 := ⟨p - 1, (Nat.sub_add_cancel hp0).symm⟩
     have hab := absorb q j
     rw [← hq, ← hj, ht] at hab
     have hcancel : layer q j = p * t := by
-      apply Nat.eq_of_mul_eq_mul_left (show 0 < n by omega)
-      rw [← hab]; grind
-    have hjp : j < p := by omega
-    have hqform : q = p * m' + j := by omega
+      apply Nat.eq_of_mul_eq_mul_left (show 0 < n by rw [hq]; exact Nat.zero_lt_succ q)
+      rw [← hab, Nat.mul_left_comm]
+    have hjp : j < p := by rw [hj]; exact Nat.lt_succ_self j
+    have hqform : q = p * m' + j := Nat.succ.inj (by
+      show q + 1 = p * m' + j + 1
+      rw [← hq, hm', Nat.add_assoc, ← hj])
     have hl := lucas_step hp q j
     have hb : blockCount p q j = 1 := by
       unfold blockCount
@@ -269,9 +255,11 @@ theorem aks_middle (n : Nat) (hn : 2 ≤ n) :
         Nat.div_eq_of_lt hjp, Nat.mod_eq_of_lt hjp, layer_zero_right, layer_self]
     rw [hb, hcancel] at hl
     obtain ⟨c, hc⟩ := hl
-    have h1 : (p : Int) ∣ 1 := ⟨t - c, by push_cast at hc; grind⟩
-    have := Int.le_of_dvd (by decide) h1
-    omega
+    rw [Int.natCast_mul, Int.natCast_one] at hc
+    have h1 : (p : Int) ∣ 1 := ⟨(t : Int) - c, by
+      rw [show (p : Int) * ((t : Int) - c) = (p : Int) * t - p * c by constructive_ring, ← hc]; constructive_ring⟩
+    have hle : (p : Int) ≤ ((1 : Nat) : Int) := Int.le_of_dvd (by decide) h1
+    exact Nat.not_le_of_lt hp2 (Int.ofNat_le.mp hle)
   · intro hp k hk0 hkn
     exact prime_dvd_middle hp hk0 hkn
 

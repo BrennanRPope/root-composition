@@ -64,14 +64,14 @@ theorem rsum_sub (f g : Nat → α) : ∀ m, rsum (fun k => f k - g k) m = rsum 
 
 /-- A sum with one live term: Σ_{s<M} [k = s]·c is c when k < M, else 0. -/
 theorem rsum_single (k : Nat) (c : α) : ∀ M, rsum (fun s => if k = s then c else 0) M = if k < M then c else 0
-  | 0 => by simp only [rsum]; rw [if_neg (Nat.not_lt_zero k)]
+  | 0 => by simp only [rsum]; rw [ite_eq_right (Nat.not_lt_zero k)]
   | M + 1 => by
     simp only [rsum]; rw [rsum_single k c M]
     by_cases h : k = M
-    · subst h; rw [if_neg (Nat.lt_irrefl k), if_pos rfl, if_pos (Nat.lt_succ_self k)]; constructive_ring
+    · subst h; rw [ite_eq_right (Nat.lt_irrefl k), ite_eq_left rfl, ite_eq_left (Nat.lt_succ_self k)]; constructive_ring
     · by_cases h' : k < M
-      · rw [if_pos h', if_neg h, if_pos (Nat.lt_succ_of_lt h')]; constructive_ring
-      · rw [if_neg h', if_neg h, if_neg (fun e => (Nat.lt_or_eq_of_le (Nat.le_of_lt_succ e)).elim h' h)]
+      · rw [ite_eq_left h', ite_eq_right h, ite_eq_left (Nat.lt_succ_of_lt h')]; constructive_ring
+      · rw [ite_eq_right h', ite_eq_right h, ite_eq_right (fun e => (Nat.lt_or_eq_of_le (Nat.le_of_lt_succ e)).elim h' h)]
         constructive_ring
 
 /-- Terms past L are zero, so summing further changes nothing. -/

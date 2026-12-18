@@ -113,9 +113,14 @@ theorem yield_zero_crossing_witness (f : Nat → Rat) (n : Nat) (h0 : f 0 ≤ 0)
     Anything that divides it divides N too, so nothing between 1 and it divides it: it is prime. -/
 theorem yield_prime_factor {N : Nat} (hN : 2 ≤ N) : ∃ p, IsPrime p ∧ p ∣ N := by
   obtain ⟨d, ⟨hd, hdN⟩, hmin⟩ := yield_minimum_witness (P := fun d => 2 ≤ d ∧ d ∣ N) ⟨N, hN, Nat.dvd_refl N⟩
-  refine ⟨d, ⟨hd, fun e hed => Classical.byContradiction fun hne => ?_⟩, hdN⟩
-  have := Nat.le_of_dvd (by constructive_linarith) hed; have := Nat.pos_of_dvd_of_pos hed (by constructive_linarith)
-  exact hmin e (by omega) ⟨by omega, Nat.dvd_trans hed hdN⟩
+  refine ⟨d, ⟨hd, fun e hed => ?_⟩, hdN⟩
+  have hd0 : 0 < d := Nat.lt_of_lt_of_le (by decide) hd
+  -- e is 1, or e ≥ 2: then e < d is ruled out by minimality, so e = d
+  exact match Nat.lt_or_ge e 2 with
+  | .inl h1 => Or.inl (Nat.le_antisymm (Nat.le_of_lt_succ h1) (Nat.pos_of_dvd_of_pos hed hd0))
+  | .inr h2 => match Nat.lt_or_ge e d with
+    | .inl hlt => absurd ⟨h2, Nat.dvd_trans hed hdN⟩ (hmin e hlt)
+    | .inr hge => Or.inr (Nat.le_antisymm (Nat.le_of_dvd hd0 hed) hge)
 
 -- `yield_prime_factor_descent` (The first round's version, kept beside it): same statement as `Moves.ProofGolf.yield_prime_factor`, kept there (one proof per fact, Dec 17, 2026).
 

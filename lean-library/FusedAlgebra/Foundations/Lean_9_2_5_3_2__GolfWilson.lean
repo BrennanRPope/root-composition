@@ -43,7 +43,7 @@ theorem alt_layer_by_turn {q : Nat} (hp : IsPrime (q + 1)) :
 theorem wilson_in_moves {q : Nat} (hp : IsPrime (q + 1)) : MEq (q + 1) (fact q) (-1) := by
   have hq : q ≠ 0 := by have := hp.1; constructive_linarith
   have hS := S_pow q q (Nat.le_refl q) (q : Int)
-  rw [if_pos rfl] at hS
+  rw [ite_eq_left rfl] at hS
   rw [← hS, S, bsum, Int.sub_self, Int.zero_pow hq, Int.mul_zero, Int.add_zero]
   refine MEq.trans (bsum_meq _ (fun _ => 1) q fun k hk => ?_) ⟨1, by rw [bsum_one, Int.natCast_add, Int.natCast_one]; constructive_ring⟩
   have h := MEq.mul (alt_layer_by_turn hp k (by constructive_linarith))

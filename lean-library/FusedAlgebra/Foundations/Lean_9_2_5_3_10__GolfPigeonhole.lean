@@ -28,11 +28,11 @@ def dropHole {β : Type} [DecidableEq β] (a : β) : List β → List β
 theorem mem_dropHole_of_ne {β : Type} [DecidableEq β] {a x : β} : ∀ {l : List β}, x ∈ l → x ≠ a → x ∈ dropHole a l
   | b :: l, hx, hxa => by
     by_cases hb : b = a
-    · rw [dropHole, if_pos hb]
+    · rw [dropHole, ite_eq_left hb]
       cases hx with
       | head => exact absurd hb hxa
       | tail _ h => exact h
-    · rw [dropHole, if_neg hb]
+    · rw [dropHole, ite_eq_right hb]
       cases hx with
       | head => exact List.mem_cons_self
       | tail _ h => exact List.mem_cons_of_mem _ (mem_dropHole_of_ne h hxa)
@@ -41,8 +41,8 @@ theorem mem_dropHole_of_ne {β : Type} [DecidableEq β] {a x : β} : ∀ {l : Li
 theorem length_dropHole {β : Type} [DecidableEq β] {a : β} : ∀ {l : List β}, a ∈ l → (dropHole a l).length + 1 = l.length
   | b :: l, ha => by
     by_cases hb : b = a
-    · rw [dropHole, if_pos hb]; rfl
-    · rw [dropHole, if_neg hb]
+    · rw [dropHole, ite_eq_left hb]; rfl
+    · rw [dropHole, ite_eq_right hb]
       cases ha with
       | head => exact absurd rfl hb
       | tail _ h => exact congrArg (· + 1) (length_dropHole h)
@@ -51,8 +51,8 @@ theorem length_dropHole {β : Type} [DecidableEq β] {a : β} : ∀ {l : List β
 theorem perm_cons_dropHole {β : Type} [DecidableEq β] {a : β} : ∀ {l : List β}, a ∈ l → l.Perm (a :: dropHole a l)
   | b :: l, ha => by
     by_cases hb : b = a
-    · rw [dropHole, if_pos hb]; subst hb; exact List.Perm.refl _
-    · rw [dropHole, if_neg hb]
+    · rw [dropHole, ite_eq_left hb]; subst hb; exact List.Perm.refl _
+    · rw [dropHole, ite_eq_right hb]
       cases ha with
       | head => exact absurd rfl hb
       | tail _ h => exact (List.Perm.cons b (perm_cons_dropHole h)).trans (List.Perm.swap a b _)

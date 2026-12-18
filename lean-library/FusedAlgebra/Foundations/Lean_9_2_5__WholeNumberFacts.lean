@@ -153,4 +153,33 @@ theorem nodup_range : ∀ n, (List.range n).Nodup
     exact List.nodup_append.2 ⟨nodup_range n, List.nodup_cons.2 ⟨List.not_mem_nil, List.nodup_nil⟩,
       fun a ha b hb => by rw [List.mem_singleton.1 hb]; exact Nat.ne_of_lt (List.mem_range.1 ha)⟩
 
+
+/-! ## 5. Dividing a bound -/
+
+/-- If m < n·k then m div n < k (core's `Nat.div_lt_of_lt_mul` reaches choice). -/
+theorem div_lt_of_lt_mul {m n k : Nat} (h : m < n * k) : m / n < k :=
+  match Nat.lt_or_ge (m / n) k with
+  | .inl hl => hl
+  | .inr hg =>
+    absurd (Nat.lt_of_lt_of_le h (Nat.le_trans (Nat.mul_le_mul_left n hg) (Nat.mul_div_le m n))) (Nat.lt_irrefl m)
+
+
+/-- n div k is at most n (core's `Nat.div_le_self` reaches choice). -/
+theorem div_le_self (n k : Nat) : n / k ≤ n :=
+  match Nat.eq_zero_or_pos k with
+  | .inl hk => by rw [hk, Nat.div_zero]; exact Nat.zero_le n
+  | .inr hk => Nat.le_trans (Nat.le_mul_of_pos_left _ hk) (Nat.mul_div_le n k)
+
+/-- For n > 0 and k > 1, n div k is below n (core's `Nat.div_lt_self` reaches choice). -/
+theorem div_lt_self {n k : Nat} (hn : 0 < n) (hk : 1 < k) : n / k < n :=
+  div_lt_of_lt_mul (Nat.lt_of_lt_of_le (Nat.lt_add_of_pos_right hn)
+    (by rw [← Nat.two_mul]; exact Nat.mul_le_mul_right n hk))
+
+/-- Strong induction: a fact that holds at n whenever it holds below n holds everywhere (core's `Nat.strongRecOn`
+    reaches choice). -/
+theorem strong_induction {P : Nat → Prop} (h : ∀ n, (∀ m, m < n → P m) → P n) (n : Nat) : P n :=
+  have key : ∀ N m, m < N → P m := fun N => Nat.rec (fun m hm => absurd hm (Nat.not_lt_zero m))
+    (fun _ ih m hm => h m fun k hk => ih k (Nat.lt_of_lt_of_le hk (Nat.le_of_lt_succ hm))) N
+  key (n + 1) n (Nat.lt_succ_self n)
+
 end WholeNumberFacts

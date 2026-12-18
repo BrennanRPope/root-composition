@@ -228,6 +228,20 @@ their checked versions are in the library.
 - **The cube's binomial sums (Dec 18, 2026).** On the cube page (7.3.1), the box sums `bsum_add`, `bsum_mul`, `bsum_shift`, `bsum_congr` and `bsum_dvd`, the corner count `binomial` ((1 + x)ⁿ = Σ C(n,k) xᵏ) and `frobenius` ((1 + x)ᵖ ≡ 1 + xᵖ mod p) are rewritten with `show` and `constructive_ring` in place of simp, grind, omega and push_cast. Same statements; they rest on propext and Quot.sound at most.
 - **Wilson and little Fermat (Dec 18, 2026).** The cube page's signed sums (`S_add` to `S_succ`, `S_pow`), `bsum_meq`, `bsum_one`, `alt_layer`, `euclid` (now on WholeNumberFacts' gcd and coprime facts), `fermat_unit`, `wilson`, `dvd_fact` and `wilson_iff`, plus the proof-golf `little_fermat`, `alt_layer_by_turn` and `wilson_in_moves`, are rewritten without simp, grind, omega or push_cast; `wilson_iff` uses `Int.ofNat_dvd` in place of `Int.natCast_dvd_natCast`. A new `bsum_zero` (a sum of zeros is zero) on the cube page replaces two inline copies. Same statements throughout.
 - **One Wilson (Dec 18, 2026).** The cube page's `alt_layer`, `wilson` and `wilson_iff` keep their names and statements but now follow from the proof-golf `alt_layer_by_turn` and `wilson_in_moves`, and sit at the end of the proof-golf Wilson page (one proof per fact; the import order needs them there).
+- **Lucas, the AKS identity and Kummer (Dec 18, 2026; 6358 → 6334).** The cube page's Lucas section (`divmod_of_eq`,
+  `blockCount_eq`, `lucas_step`, `lucas`), the AKS identity (`aks_middle`) and the Kummer section (`val`, `dsum`,
+  `carries`, the digit-sum facts, `val_spec`, `Val.unique`, `Val.mul`, `layer_pos`, `layer_val_dsum`, `kummer`) are
+  free of choice. The carry cases are joined with core lemmas and `constructive_linarith`; the definitions' termination
+  proofs use three new whole-number facts in `WholeNumberFacts` (`div_lt_of_lt_mul`, `div_le_self`, `div_lt_self`:
+  core's reach choice) and `strong_induction` replaces core's `Nat.strongRecOn` (it reaches choice). One proof per
+  fact: the cube's `exists_prime_factor` now follows from the proof-golf `yield_prime_factor` (made choice-free by
+  deciding "1 or at least 2" in place of a contradiction), and the cube's `IsPrime` is a name for the proof-golf one,
+  so the two pages share one definition. Cleanups found on the way: the deprecated `if_pos`/`if_neg`/`dif_pos`/`dif_neg`
+  became `ite_eq_left`/`ite_eq_right`/`dite_eq_left`/`dite_eq_right` (four files), and ten proof-index rows that
+  pointed at stale Dec 11 copies under `topics/7__pure-math/7_3_1__topology/lean/` now point at the library files
+  (the stale copies are left in place until Brennan says to delete them). Still on the list here: the proof-golf
+  `yield_zero_crossing_witness`, which is stated on core's `Rat` (even writing `0 < a` on `Rat` reaches choice), so it
+  waits for the move onto the choice-free fractions; and the necklace proof of Fermat.
 - **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
   facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
