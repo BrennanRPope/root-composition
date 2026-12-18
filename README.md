@@ -228,7 +228,7 @@ On every push, [CI](https://github.com/BrennanRPope/root-composition/actions/wor
 python3 -m pip install numpy scipy sympy mpmath                        # or: -r tools/requirements-checks.txt for every check
 python3 tools/run_checks.py --framework                                # expect: every framework check passes.
 python3 tools/run_checks.py topics/0__trunk/0_1_2__boolean-lattice/checks.py # rerun one check
-bash lean-library/build.sh                                             # needs Lean (docs/SETUP.md); rebuilds and checks every proof
+bash lean-library/build.sh                                             # needs Lean (docs/SETUP.md); rebuilds what changed, checks every proof
 ```
 
 ## Finding your way around

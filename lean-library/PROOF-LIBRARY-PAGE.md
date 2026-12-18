@@ -109,4 +109,4 @@ All in the lean-library folder under math-theory:
 - **README.md:** status, how to build, the layout, and how to add a new proof.
 - **THEOREMS.md:** every one of the 2,735 theorems with its one-line meaning.
 - **theorems.tsv:** the same list as data.
-- **build.sh:** rebuilds everything and runs the check.
+- **build.sh:** rebuilds what changed and runs the checks.

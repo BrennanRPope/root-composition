@@ -2,8 +2,7 @@
   Fused Hyperoperation Algebra: the elliptic lead.
   Core Lean 4 only (no mathlib), no `sorry`. NOT YET COMPILED: Lean is not installed in the
   workspace where this was written. Style follows the shared library (core `Int`, `grind`).
-  To compile: copy to lean-library/FusedAlgebra/Topics/Lean_7_4_2__Elliptic.lean, add it to build.sh and
-  FusedAlgebra.lean, run ./build.sh. Every identity was also checked with sympy (../checks.py,
+  To compile: copy to lean-library/FusedAlgebra/Topics/Lean_7_4_2__Elliptic.lean, add it to FusedAlgebra.lean's imports, run bash build.sh. Every identity was also checked with sympy (../checks.py,
   ../rung_test.py).
 
   Curves are y² + a1·xy + a3·y = x³ + a2·x² + a4·x + a6, parameter z = −x/y.

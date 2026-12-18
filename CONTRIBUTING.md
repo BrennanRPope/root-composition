@@ -384,7 +384,8 @@ the figures.
 - The library in [`lean-library/`](lean-library/README.md) uses core Lean 4 only (no Mathlib), at the version pinned
   in `lean-library/lean-toolchain`.
 - Put a new file under `lean-library/FusedAlgebra/Topics/`, start it with `import FusedAlgebra.Lean_0_1__Base` and
-  `open CircleOp`, and add it to `lean-library/build.sh` and `lean-library/FusedAlgebra.lean`.
+  `open CircleOp`, and add an `import` line for it to `lean-library/FusedAlgebra.lean`, the one list of the library's
+  files (the build works out the order from the imports, and fails if a file there is not imported).
 - After `bash lean-library/build.sh` passes, regenerate the theorem list and the ledger and commit what they write:
 
   ```

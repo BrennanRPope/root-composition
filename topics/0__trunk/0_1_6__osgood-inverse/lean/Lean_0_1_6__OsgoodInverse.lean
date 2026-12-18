@@ -11,9 +11,8 @@
 
   STATUS: NOT COMPILED. No Lean toolchain was available in the session that
   wrote this file. To check it, copy it to
-  lean-library/FusedAlgebra/Topics/Lean_0_1_6__OsgoodInverse.lean, add it to build.sh
-  (after FusedAlgebra.Topics.Lean_6_2_3__NSContinuum and FusedAlgebra.Topics.Lean_0_3_2__Pi) and to
-  FusedAlgebra.lean, and run ./build.sh.
+  lean-library/FusedAlgebra/Topics/Lean_0_1_6__OsgoodInverse.lean, add it to
+  FusedAlgebra.lean's imports, and run bash build.sh.
 
   The Osgood integral is a clock: in the coordinate G(y) = ∫ dy/f(y) the
   solution of y' = f(y) moves at unit speed, so the integral is the time to

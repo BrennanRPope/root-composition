@@ -3,7 +3,7 @@
   Core Lean 4.37 only (no mathlib), no `sorry`. Imports the shared library's Base.
 
   To fold into the library: copy to lean-library/FusedAlgebra/Topics/Lean_7_1_1__AbstractAlgebra.lean,
-  add `FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra` to build.sh and FusedAlgebra.lean, run ./build.sh.
+  add `FusedAlgebra.Topics.Lean_7_1_1__AbstractAlgebra` to FusedAlgebra.lean's imports, run bash build.sh.
 
   What is here (the structures the circle operation builds):
     1. Laws as explicit records: commutative monoid, group, isomorphism.

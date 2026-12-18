@@ -10,7 +10,7 @@
   NOT YET COMPILED where it was written: Lean is not installed in that
   workspace.  Every ring identity here was also checked with sympy.
   To compile: copy to lean-library/FusedAlgebra/Topics/Lean_5_2_1__Thermodynamics.lean,
-  add it to build.sh and FusedAlgebra.lean, run ./build.sh.
+  add it to FusedAlgebra.lean's imports, run bash build.sh.
 
   LIBRARY NOTE: copied from thermodynamics/lean/ThermoFused.lean (Nov 25) as
   Topics/Lean_5_2_1__Thermodynamics and compiled here with core Lean 4.37.0-rc1.

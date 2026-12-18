@@ -7,7 +7,7 @@
   Core Lean 4 only (no mathlib), no `sorry`. NOT YET COMPILED: Lean is not installed in the
   workspace where this was written. Every list below was produced by ../series_check.py (plain
   Python integers). To compile: copy to lean-library/FusedAlgebra/Topics/QAcross/, add it to
-  build.sh and FusedAlgebra.lean, run ./build.sh.
+  FusedAlgebra.lean's imports, run bash build.sh.
 
   Power series in q are truncated: a list of N coefficients means "mod q^N". So every theorem
   here is a FINITE CHECK up to the stated power. The full theorems are standard and proved
