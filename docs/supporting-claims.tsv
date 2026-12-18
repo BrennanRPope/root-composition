@@ -561,3 +561,4 @@ K559	A pull is a meeting on every dial when readings count the dial's steps	1
 K560	Removing a known part from a whole number is deterministic on every dial	1		
 K561	The operation aggregates on both dials as a product in its number system, divided once at the end	1		
 K562	A composed value comes apart by its record: any part out of a bag, the ends of a list, the branches of a tree	1		
+K563	A meeting's record is a value with one zero when the meeting is axiom 1's combined pick	1		
