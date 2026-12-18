@@ -21,6 +21,7 @@
 -/
 import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 import FusedAlgebra.Topics.Lean_7_1_4__Clifford
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 namespace CircleOp.TwistCost
 open Lean.Grind
 
@@ -53,8 +54,8 @@ end General
 /-- 4ab ≤ (a + b)², with the gap exactly (a − b)². -/
 theorem four_mul_le (a b : Int) : 4 * (a * b) ≤ (a + b) * (a + b) := by
   have h := CircleOp.JetFields.sq_nonneg_int (a - b)
-  have e : (a + b) * (a + b) = (a - b) * (a - b) + 4 * (a * b) := by grind
-  omega
+  have e : (a + b) * (a + b) = (a - b) * (a - b) + 4 * (a * b) := by constructive_ring
+  constructive_linarith
 
 /-- Derrick's balance without roots: l·E = l²·e2 + e4 satisfies 4·(l²·e2)·e4 ≤ (l²·e2 + e4)². -/
 theorem derrick_balance (e2 e4 l : Int) :
@@ -67,20 +68,20 @@ theorem derrick_balance (e2 e4 l : Int) :
 theorem derrick_equal_iff (e2 e4 l : Int) :
     4 * ((l * l * e2) * e4) = (l * l * e2 + e4) * (l * l * e2 + e4) ↔ l * l * e2 = e4 := by
   have e : (l * l * e2 + e4) * (l * l * e2 + e4)
-      = (l * l * e2 - e4) * (l * l * e2 - e4) + 4 * ((l * l * e2) * e4) := by grind
+      = (l * l * e2 - e4) * (l * l * e2 - e4) + 4 * ((l * l * e2) * e4) := by constructive_ring
   constructor
   · intro h
-    have z : (l * l * e2 - e4) * (l * l * e2 - e4) = 0 := by omega
+    have z : (l * l * e2 - e4) * (l * l * e2 - e4) = 0 := by constructive_linarith
     have := CliffordW.sq_eq_zero' _ z
-    omega
+    constructive_linarith
   · intro h
-    rw [h]; grind
+    rw [h]; constructive_ring
 
 /-- With no twist part the energy is l·e2, so for a positive stretch cost every smaller size costs less. -/
 theorem no_twist_shrinks (e2 l l' : Int) (he : 0 < e2) (hl : l' < l) : l' * e2 < l * e2 := by
-  have p : 0 < (l - l') * e2 := Int.mul_pos (by omega) he
-  have e : (l - l') * e2 = l * e2 - l' * e2 := by grind
-  omega
+  have p : 0 < (l - l') * e2 := Int.mul_pos (by constructive_linarith) he
+  have e : (l - l') * e2 = l * e2 - l' * e2 := by constructive_ring
+  constructive_linarith
 
 /-! ## On a finite grid (Dec 15, 2026): the grid spacing is Derrick's dilation
 

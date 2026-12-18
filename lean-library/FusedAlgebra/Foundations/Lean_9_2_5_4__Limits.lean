@@ -31,6 +31,7 @@
 import FusedAlgebra.Topics.Lean_0_3_1__E
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.Limits
 
@@ -226,7 +227,7 @@ instance : OrderedFieldFacts.WholeNumbersUnbounded Rat where
     have h3 : ((x.ceil : Int) : Rat) ≤ ((x.ceil.toNat : Int) : Rat) := Rat.intCast_le_intCast.mpr h2
     have h4 : (((x.ceil.toNat : Nat) : Int) : Rat) = ((x.ceil.toNat : Nat) : Rat) := Rat.intCast_natCast _
     show x ≤ ((x.ceil.toNat : Nat) : Rat)
-    grind
+    constructive_linarith
 
 section GenericE
 open Lean.Grind

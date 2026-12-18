@@ -27,6 +27,7 @@
   nodal cubic, where the same identity is u(1 + u) = u(1 − u) + 2u² over (1 − u)³.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace TateDifferential
 
@@ -49,7 +50,7 @@ theorem two_mul_binomialTwo : ∀ d : Nat, 2 * binomialTwo d = (d : Int) * d - d
 theorem two_mul_binomialTwo_succ (d : Nat) : 2 * binomialTwo (d + 1) = (d : Int) * d + d := by
   have h := two_mul_binomialTwo d
   simp only [binomialTwo]
-  grind
+  constructive_linarith
 
 /-! ### 2. One divisor's share of a qⁿ coefficient
 
@@ -112,15 +113,15 @@ slope u). Both are written over (1 − u)³: X₀ = u(1 − u)/(1 − u)³. -/
 /-- The quotient rule for X₀ = u/(1 − u)²: numerator 1·(1 − u)² − u·(−2(1 − u)) = (1 − u)(1 + u),
     so dX₀/du = (1 + u)/(1 − u)³. -/
 theorem nodal_x_quotient_rule (u : Int) :
-    1 * ((1 - u) * (1 - u)) - u * (-2 * (1 - u)) = (1 - u) * (1 + u) := by grind
+    1 * ((1 - u) * (1 - u)) - u * (-2 * (1 - u)) = (1 - u) * (1 + u) := by constructive_ring
 
 /-- **u·dX₀/du = X₀ + 2Y₀**: over (1 − u)³ the numerators are u(1 + u) = u(1 − u) + 2u². -/
-theorem nodal_euler_operator (u : Int) : u * (1 + u) = u * (1 - u) + 2 * (u * u) := by grind
+theorem nodal_euler_operator (u : Int) : u * (1 + u) = u * (1 - u) + 2 * (u * u) := by constructive_ring
 
 /-- The same identity in the operation's coordinate a = u − 1, where u·d/du is (1 + a)·d/da:
     dX₀/da = −(a + 2)/a³ and X₀ + 2Y₀ = ((1 + a)·(−a) + 2(1 + a)²)/(−a)³, so the numerators over
     a³ are (1 + a)·(−(a + 2)) and −(1 + a)·(−a) − 2(1 + a)². -/
 theorem nodal_euler_operator_in_operation_coordinate (a : Int) :
-    (1 + a) * (-(a + 2)) = -((1 + a) * (-a)) - 2 * ((1 + a) * (1 + a)) := by grind
+    (1 + a) * (-(a + 2)) = -((1 + a) * (-a)) - 2 * ((1 + a) * (1 + a)) := by constructive_ring
 
 end TateDifferential

@@ -4,6 +4,7 @@
   divisions are split into products of inverses before `grind`.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace HoloGluingField
 
@@ -42,7 +43,7 @@ theorem gluing (a₁ a₂ b₁ m b₂ : K)
     have i3 : (m - a₁) * (m - a₁)⁻¹ = 1 := Field.mul_inv_cancel h3
     simp only [Field.div_eq_mul_inv, Field.inv_mul]
     grind
-  rw [e1, e2, e3, e4]; unfold circK; grind
+  rw [e1, e2, e3, e4]; unfold circK; constructive_ring
 
 /-- The flip φ₋₁(x) = x/(1 − x) carries ∘₋₁ to ∘₁. -/
 theorem flip_glue (x y : K) (hx : 1 - x ≠ 0) (hy : 1 - y ≠ 0) :

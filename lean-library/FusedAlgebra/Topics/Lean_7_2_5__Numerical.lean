@@ -22,6 +22,7 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5_4_18__Gamma
 import FusedAlgebra.Topics.Lean_7_2_2__ComplexAnalysis
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Numerical
 
@@ -35,21 +36,21 @@ set_option linter.unusedSectionVars false
 section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
-theorem fma_shape_corner (a b : R) : a ◯ b = a * b + (a + b) := by unfold circ; grind
-theorem fma_shape_right (a b : R) : a ◯ b = a * (1 + b) + b := by unfold circ; grind
-theorem fma_shape_left (a b : R) : a ◯ b = b * (1 + a) + a := by unfold circ; grind
+theorem fma_shape_corner (a b : R) : a ◯ b = a * b + (a + b) := by unfold circ; constructive_ring
+theorem fma_shape_right (a b : R) : a ◯ b = a * (1 + b) + b := by unfold circ; constructive_ring
+theorem fma_shape_left (a b : R) : a ◯ b = b * (1 + a) + a := by unfold circ; constructive_ring
 
 /-! ## 2. Relative errors are circle-operation numbers -/
 
 /-- Multiply two perturbed values: the relative errors combine by the circle operation. -/
 theorem relerr_mul (x y d₁ d₂ : R) :
     (x * (1 + d₁)) * (y * (1 + d₂)) = x * y * (1 + (d₁ ◯ d₂)) := by
-  have h := circ_lift d₁ d₂; rw [h]; grind
+  have h := circ_lift d₁ d₂; rw [h]; constructive_ring
 
 /-- Three perturbed factors: the errors fold. -/
 theorem relerr_mul3 (x y z d₁ d₂ d₃ : R) :
     (x * (1 + d₁)) * (y * (1 + d₂)) * (z * (1 + d₃)) = x * y * z * (1 + (d₁ ◯ d₂ ◯ d₃)) := by
-  have h := circ_lift (d₁ ◯ d₂) d₃; have h' := circ_lift d₁ d₂; rw [h, h']; grind
+  have h := circ_lift (d₁ ◯ d₂) d₃; have h' := circ_lift d₁ d₂; rw [h, h']; constructive_ring
 
 /-- Higham's θₙ: the product of the factors (1 + δᵢ), minus 1, is the circle-operation fold. -/
 theorem theta_is_fold (ds : List R) : prodL (ds.map (fun d => 1 + d)) - 1 = foldCirc ds := by
@@ -62,21 +63,21 @@ def chain : List R → R → R
 
 theorem chain_eq (ds : List R) (p : R) : chain ds p = p * (1 + foldCirc ds) := by
   induction ds generalizing p with
-  | nil => show p = p * (1 + 0); grind
+  | nil => show p = p * (1 + 0); constructive_ring
   | cons d ds ih =>
     show chain ds (p * (1 + d)) = p * (1 + (d ◯ foldCirc ds))
-    rw [ih, circ_lift]; grind
+    rw [ih, circ_lift]; constructive_ring
 
 /-- Perturbing a value moves a ◯ b by exactly h·(1 + b): the sensitivity is the other lift. -/
 theorem circ_sensitivity (a b h : R) : ((a + h) ◯ b) - (a ◯ b) = h * (1 + b) := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- Newton's step for the inverse, without division. -/
 def newton (u v : R) : R := v ◯ (-(u ◯ v))
 
 /-- The residual squares (with a sign): the corner e·e is all that is left. -/
 theorem newton_residual (u v : R) : u ◯ newton u v = -((u ◯ v) * (u ◯ v)) := by
-  unfold newton circ; grind
+  unfold newton circ; constructive_ring
 
 /-- n Newton steps. -/
 def newtonIter (u : R) : Nat → R → R
@@ -86,18 +87,18 @@ def newtonIter (u : R) : Nat → R → R
 /-- After n steps the residual is −(−e₀)^(2ⁿ): quadratic convergence, digits double. -/
 theorem newton_iter_residual (u : R) : ∀ (n : Nat) (v : R),
     u ◯ newtonIter u n v = -(pw (-(u ◯ v)) (2 ^ n))
-  | 0, v => by simp only [newtonIter, Nat.pow_zero, pw]; grind
+  | 0, v => by simp only [newtonIter, Nat.pow_zero, pw]; constructive_ring
   | n + 1, v => by
     simp only [newtonIter]
     rw [newton_iter_residual u n (newton u v), newton_residual, Nat.pow_succ, pw_mul]
     generalize u ◯ v = e
-    have h1 : -(-(e * e)) = (-e) * (-e) := by grind
+    have h1 : -(-(e * e)) = (-e) * (-e) := by constructive_ring
     rw [h1, pw_mul_base]
-    simp only [pw]; grind
+    simp only [pw]; constructive_ring
 
 /-- At the exact inverse the residual is 0 and Newton stands still. -/
 theorem newton_fixed (u v : R) (h : u ◯ v = 0) : newton u v = v := by
-  unfold newton; rw [h]; unfold circ; grind
+  unfold newton; rw [h]; unfold circ; constructive_ring
 
 /-- Goldschmidt's factors: (−e) ◯ e ◯ e² ◯ e⁴ ◯ … -/
 def gold (e : R) : Nat → R
@@ -105,15 +106,15 @@ def gold (e : R) : Nat → R
   | n + 1 => gold e n ◯ pw e (2 ^ n)
 
 theorem gold_eq (e : R) : ∀ n, gold e n = -(pw e (2 ^ n))
-  | 0 => by simp only [gold, Nat.pow_zero, pw]; grind
+  | 0 => by simp only [gold, Nat.pow_zero, pw]; constructive_ring
   | n + 1 => by
     simp only [gold]; rw [gold_eq e n, Nat.pow_succ, pw_mul]
     generalize pw e (2 ^ n) = y
-    unfold circ; simp only [pw]; grind
+    unfold circ; simp only [pw]; constructive_ring
 
 /-- In the lift: (1 − e)(1 + e)(1 + e²)…(1 + e^(2^(n−1))) = 1 − e^(2ⁿ). -/
 theorem gold_lift (e : R) (n : Nat) : 1 + gold e n = 1 - pw e (2 ^ n) := by
-  rw [gold_eq]; grind
+  rw [gold_eq]; constructive_ring
 
 /-! ## 3. Horner: a chain of circle operations is a chain of fma steps -/
 
@@ -126,7 +127,7 @@ theorem hornerCirc_eq (acc : R) (bs : List R) : hornerCirc acc bs = acc ◯ fold
   induction bs generalizing acc with
   | nil => simp only [hornerCirc, foldCirc]; rw [circ_zero]
   | cons b bs ih =>
-    simp only [hornerCirc, foldCirc]; rw [ih]; unfold circ; grind
+    simp only [hornerCirc, foldCirc]; rw [ih]; unfold circ; constructive_ring
 
 /-- Starting from 0, the n Horner steps give the whole cube: every corner product once. -/
 theorem horner_cube (bs : List R) : 1 + hornerCirc 0 bs = sumL ((groups bs).map prodL) := by
@@ -142,7 +143,7 @@ theorem mpow_horner (b : R) : ∀ n, mpow b n = horner (1 + b) (List.replicate n
   | 0 => rfl
   | n + 1 => by
     simp only [mpow, List.replicate, horner]
-    rw [← mpow_horner b n, fma_shape_left]; grind
+    rw [← mpow_horner b n, fma_shape_left]; constructive_ring
 
 /-- Powers by squaring: a^(◯2n) = a^(◯n) ◯ a^(◯n). -/
 theorem mpow_double (a : R) (n : Nat) : mpow a (2 * n) = mpow a n ◯ mpow a n := by
@@ -183,50 +184,50 @@ theorem nonneg_of_mul_pos {x y : Rat} (hy : 0 < y) (h : 0 ≤ x * y) : 0 ≤ x :
   rcases (Rat.le_total : (0:Rat) ≤ x ∨ x ≤ 0) with hx | hx
   · exact hx
   · rcases Rat.le_iff_lt_or_eq.mp hx with hlt | heq
-    · have : 0 < (-x) * y := Rat.mul_pos (by grind) hy
-      grind
-    · grind
+    · have : 0 < (-x) * y := Rat.mul_pos (by constructive_linarith) hy
+      constructive_linarith
+    · constructive_linarith
 
 /-- Sterbenz's window, part 1: for 0 ≤ a ≤ 1 (lift in [1, 2]) the inverse b lies in [−2a, −a/2],
     so a + b is computed exactly in floating point. -/
 theorem sterbenz_window_pos {a b : Rat} (h0 : 0 ≤ a) (h1 : a ≤ 1) (hb : b * (1 + a) = -a) :
     -2 * a ≤ b ∧ 2 * b ≤ -a := by
-  have hp : (0:Rat) < 1 + a := by grind
+  have hp : (0:Rat) < 1 + a := by constructive_linarith
   constructor
   · have : 0 ≤ (b + 2 * a) * (1 + a) := by
-      have e : (b + 2 * a) * (1 + a) = a + 2 * (a * a) := by grind
-      rw [e]; have := Rat.mul_nonneg h0 h0; grind
-    have := nonneg_of_mul_pos hp this; grind
+      have e : (b + 2 * a) * (1 + a) = a + 2 * (a * a) := by constructive_linarith
+      rw [e]; have := Rat.mul_nonneg h0 h0; constructive_linarith
+    have := nonneg_of_mul_pos hp this; constructive_linarith
   · have : 0 ≤ (-a - 2 * b) * (1 + a) := by
-      have e : (-a - 2 * b) * (1 + a) = a * (1 - a) := by grind
-      rw [e]; exact Rat.mul_nonneg h0 (by grind)
-    have := nonneg_of_mul_pos hp this; grind
+      have e : (-a - 2 * b) * (1 + a) = a * (1 - a) := by constructive_linarith
+      rw [e]; exact Rat.mul_nonneg h0 (by constructive_linarith)
+    have := nonneg_of_mul_pos hp this; constructive_linarith
 
 /-- Sterbenz's window, part 2: for −1/2 ≤ a ≤ 0 (lift in [1/2, 1]) the inverse b lies in
     [−a/2, −2a]. -/
 theorem sterbenz_window_neg {a b : Rat} (h0 : a ≤ 0) (h1 : -1 ≤ 2 * a) (hb : b * (1 + a) = -a) :
     -a ≤ 2 * b ∧ b ≤ -2 * a := by
-  have hp : (0:Rat) < 1 + a := by grind
+  have hp : (0:Rat) < 1 + a := by constructive_linarith
   constructor
   · have : 0 ≤ (2 * b + a) * (1 + a) := by
-      have e : (2 * b + a) * (1 + a) = (-a) * (1 - a) := by grind
-      rw [e]; exact Rat.mul_nonneg (by grind) (by grind)
-    have := nonneg_of_mul_pos hp this; grind
+      have e : (2 * b + a) * (1 + a) = (-a) * (1 - a) := by constructive_linarith
+      rw [e]; exact Rat.mul_nonneg (by constructive_linarith) (by constructive_linarith)
+    have := nonneg_of_mul_pos hp this; constructive_linarith
   · have : 0 ≤ (-2 * a - b) * (1 + a) := by
-      have e : (-2 * a - b) * (1 + a) = (-a) * (1 + 2 * a) := by grind
-      rw [e]; exact Rat.mul_nonneg (by grind) (by grind)
-    have := nonneg_of_mul_pos hp this; grind
+      have e : (-2 * a - b) * (1 + a) = (-a) * (1 + 2 * a) := by constructive_linarith
+      rw [e]; exact Rat.mul_nonneg (by constructive_linarith) (by constructive_linarith)
+    have := nonneg_of_mul_pos hp this; constructive_linarith
 
 /-! ## 5. Error bounds: θₙ stays inside ±((1+u)ⁿ − 1), and (1+u)ⁿ − 1 ≤ nu/(1 − nu) -/
 
 -- `circ_bound` (|a| ≤ u and |t| ≤ M give |a ◯ t| ≤ u ◯ M (the corner of the bounds bounds the corner)): same statement as `ComplexAnalysis.corner_bound`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem mpow_nonneg {u : Rat} (hu : 0 ≤ u) : ∀ n, 0 ≤ mpow u n
-  | 0 => by simp only [mpow]; grind
+  | 0 => by simp only [mpow]; constructive_linarith
   | n + 1 => by
     simp only [mpow]; unfold circ
     have h := mpow_nonneg hu n
-    have := Rat.mul_nonneg h hu; grind
+    have := Rat.mul_nonneg h hu; constructive_linarith
 
 /-- Higham's Lemma 3.1 in circle-operation form: n step errors of size at most u fold to at most
     (1 + u)ⁿ − 1 = u^(◯n). -/
@@ -249,20 +250,20 @@ theorem gamma_lift {u : Rat} (hu : 0 ≤ u) : ∀ n : Nat, (1 + u) ^ n * (1 - n 
   | 0 => by rw [Rat.pow_zero]; grind
   | n + 1 => by
     have ih := gamma_lift hu n
-    have hp := Moves.Limits.Gamma.X_pow_nonneg (by grind : (0:Rat) ≤ 1 + u) n
+    have hp := Moves.Limits.Gamma.X_pow_nonneg (by constructive_linarith : (0:Rat) ≤ 1 + u) n
     rw [Rat.pow_succ]
     have hsq := Rat.mul_nonneg hu hu
     have step : (1 + u) * (1 - ((n + 1 : Nat) : Rat) * u) ≤ 1 - n * u := by
       have hn : (0:Rat) ≤ (n : Rat) := by exact_mod_cast Nat.zero_le n
-      have := Rat.mul_nonneg (Rat.add_nonneg hn (by grind : (0:Rat) ≤ 1)) hsq
-      push_cast; grind
+      have := Rat.mul_nonneg (Rat.add_nonneg hn (by constructive_linarith : (0:Rat) ≤ 1)) hsq
+      push_cast; constructive_linarith
     have := Rat.mul_le_mul_of_nonneg_left step hp
-    grind
+    constructive_linarith
 
 /-- γₙ: u^(◯n)·(1 − nu) ≤ nu, i.e. (1 + u)ⁿ − 1 ≤ nu/(1 − nu) whenever nu < 1. -/
 theorem gamma_bound {u : Rat} (hu : 0 ≤ u) (n : Nat) : mpow u n * (1 - n * u) ≤ n * u := by
   have h := gamma_lift hu n
-  rw [mpow_eq]; grind
+  rw [mpow_eq]; constructive_linarith
 
 /-- Bernoulli: compounding never loses to simple interest, a^(◯n) ≥ n·a for a ≥ −1. -/
 theorem bernoulli {a : Rat} (ha : -1 ≤ a) : ∀ n : Nat, (n : Rat) * a ≤ mpow a n
@@ -274,8 +275,8 @@ theorem bernoulli {a : Rat} (ha : -1 ≤ a) : ∀ n : Nat, (n : Rat) * a ≤ mpo
     -- mpow a n * a ≥ n a · a: (mpow a n − n a)·a ≥ … split on the sign of a
     have hn : (0:Rat) ≤ (n : Rat) := by exact_mod_cast Nat.zero_le n
     have hm : 0 ≤ (mpow a n - n * a) * (1 + a) :=
-      Rat.mul_nonneg (by grind) (by grind)
+      Rat.mul_nonneg (by constructive_linarith) (by constructive_linarith)
     have hsq : 0 ≤ (n : Rat) * (a * a) := Rat.mul_nonneg hn (Moves.Missing.sq_nonneg a)
-    push_cast; grind
+    push_cast; constructive_linarith
 
 end Numerical

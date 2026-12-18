@@ -1,5 +1,6 @@
 import FusedAlgebra.Topics.Lean_0_9__FractionCore
 import FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 /-
   0.9.2 Continued fractions: exact numbers you can compare and stream
@@ -57,18 +58,18 @@ def cfv : Int → List Int → Rat
   | a, t :: r => a + 1 / cfv t r
 
 theorem shift_bumps (a : Int) (r : List Int) : cfv (a + 1) r = 1 + cfv a r := by
-  cases r <;> simp [cfv] <;> grind
+  cases r <;> simp [cfv] <;> constructive_ring
 
 theorem dial_reads_one (k a b : Rat) : k * opk k a b = opk 1 (k * a) (k * b) := by
-  unfold opk; grind
+  unfold opk; constructive_ring
 
 -- `inv_pos`: same statement as `CircleOp.OsgoodInverse.one_div_pos`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem inv_lt_one (x : Rat) (hx : 1 < x) : 1 / x < 1 := by
-  rw [Rat.div_lt_iff (by grind)]; grind
+  rw [Rat.div_lt_iff (by constructive_linarith)]; constructive_linarith
 
 theorem inv_flip (x y : Rat) (hx : 0 < x) (hy : 0 < y) : 1 / x < 1 / y ↔ y < x := by
-  rw [Rat.div_lt_iff hx, show 1 / y * x = x / y by grind, Rat.lt_div_iff hy]; grind
+  rw [Rat.div_lt_iff hx, show 1 / y * x = x / y by constructive_linarith, Rat.lt_div_iff hy]; grind
 
 /-- A good tail: every term at least 1, the last at least 2 (the canonical form). -/
 def good : List Int → Prop
@@ -85,22 +86,22 @@ theorem tail_gt_one : ∀ (t : Int) (r : List Int), good (t :: r) → 1 < cfv t 
     simp only [good] at h
     have h1 := tail_gt_one s r h.2
     have : ((1 : Int) : Rat) ≤ (t : Rat) := Rat.intCast_le_intCast.mpr h.1
-    have := CircleOp.OsgoodInverse.one_div_pos _ (by grind : (0 : Rat) < cfv s r)
+    have := CircleOp.OsgoodInverse.one_div_pos _ (by constructive_linarith : (0 : Rat) < cfv s r)
     simp only [cfv]; grind
 
 theorem below_next (a : Int) (r : List Int) (h : good r) : cfv a r < a + 1 := by
   cases r with
-  | nil => simp [cfv]; grind
+  | nil => simp [cfv]; constructive_linarith
   | cons t r =>
     have := inv_lt_one _ (tail_gt_one t r h)
-    simp only [cfv]; grind
+    simp only [cfv]; constructive_linarith
 
 theorem at_least (a : Int) (r : List Int) (h : good r) : (a : Rat) ≤ cfv a r := by
   cases r with
   | nil => simp [cfv]
   | cons t r =>
-    have := CircleOp.OsgoodInverse.one_div_pos _ (by have := tail_gt_one t r h; grind : (0 : Rat) < cfv t r)
-    simp only [cfv]; grind
+    have := CircleOp.OsgoodInverse.one_div_pos _ (by have := tail_gt_one t r h; constructive_linarith : (0 : Rat) < cfv t r)
+    simp only [cfv]; constructive_linarith
 
 /-- The first term decides when the first terms differ. -/
 theorem first_term_decides (a a' : Int) (r r' : List Int) (hr : good r) (hr' : good r') (h : a < a') :
@@ -117,7 +118,7 @@ def tless : List Int → List Int → Prop
   | _ :: _, [] => True
   | t :: r, t' :: r' => t < t' ∨ (t = t' ∧ tless r' r)
 termination_by s s' => s.length + s'.length
-decreasing_by all_goals simp_wf; omega
+decreasing_by all_goals simp_wf; constructive_linarith
 
 theorem good_tail (t : Int) (r : List Int) (h : good (t :: r)) : good r := by
   cases r with
@@ -125,7 +126,7 @@ theorem good_tail (t : Int) (r : List Int) (h : good (t :: r)) : good r := by
   | cons s r => exact h.2
 
 theorem gap_pos (t : Int) (r : List Int) (h : good (t :: r)) : 0 < 1 / cfv t r :=
-  CircleOp.OsgoodInverse.one_div_pos _ (by have := tail_gt_one t r h; grind)
+  CircleOp.OsgoodInverse.one_div_pos _ (by have := tail_gt_one t r h; constructive_linarith)
 
 /-- The term rule. The first terms decide when they differ; when they agree, the number with the larger tail is the
     smaller, and an empty tail counts as infinite. Repeated down the expansion, this is the rule "the first differing
@@ -144,7 +145,7 @@ theorem compare_rule : ∀ (n : Nat) (a a' : Int) (r r' : List Int), r.length + 
           have := gap_pos t' q' hr'
           simp only [cfv, tless]; constructor
           · intro _; exact Or.inr ⟨by simp, by simp⟩
-          · intro _; grind
+          · intro _; constructive_linarith
       | cons t q =>
         cases r' with
         | nil =>
@@ -157,19 +158,19 @@ theorem compare_rule : ∀ (n : Nat) (a a' : Int) (r r' : List Int), r.length + 
           | 0, hn => simp at hn
           | m + 1, hn =>
             have g := good_tail t q hr; have g' := good_tail t' q' hr'
-            have ih := compare_rule m t' t q' q (by simp at hn; omega) g' g
+            have ih := compare_rule m t' t q' q (by simp at hn; constructive_linarith) g' g
             have p1 := tail_gt_one t q hr; have p2 := tail_gt_one t' q' hr'
-            have fl := inv_flip (cfv t q) (cfv t' q') (by grind) (by grind)
+            have fl := inv_flip (cfv t q) (cfv t' q') (by constructive_linarith) (by constructive_linarith)
             simp only [cfv, tless]
             constructor
-            · intro h; exact Or.inr ⟨by simp, ih.mp (fl.mp (by grind))⟩
+            · intro h; exact Or.inr ⟨by simp, ih.mp (fl.mp (by constructive_linarith))⟩
             · rintro (h | ⟨_, h⟩)
-              · grind
-              · have := fl.mpr (ih.mpr h); grind
+              · constructive_linarith
+              · have := fl.mpr (ih.mpr h); constructive_linarith
     · have := first_term_decides a' a r' r hr' hr h
       constructor
       · intro h2; grind
-      · rintro (h2 | ⟨h2, _⟩) <;> grind
+      · rintro (h2 | ⟨h2, _⟩) <;> constructive_linarith
 
 /-! ## C. Euclid: a fraction's expansion ends -/
 
@@ -187,10 +188,10 @@ termination_by q
 
 theorem euclid_value : ∀ (q : Nat) (p : Int), 0 < q → cfv (euclid p q).1 (euclid p q).2 = (p : Rat) / q
   | q, p, hq => by
-    have hq0 : q ≠ 0 := by omega
+    have hq0 : q ≠ 0 := by constructive_linarith
     have hdm := Int.mul_ediv_add_emod p (q : Int)
-    have hnn := Int.emod_nonneg p (show (q : Int) ≠ 0 by omega)
-    have hlt := Int.emod_lt_of_pos p (show (0 : Int) < q by omega)
+    have hnn := Int.emod_nonneg p (show (q : Int) ≠ 0 by constructive_linarith)
+    have hlt := Int.emod_lt_of_pos p (show (0 : Int) < q by constructive_linarith)
     have hqr : (q : Rat) ≠ 0 := by
       intro h0; exact hq0 (by exact_mod_cast h0)
     have cast : (p : Rat) = (q : Rat) * ((p / q : Int) : Rat) + ((p % q : Int) : Rat) := by
@@ -222,35 +223,35 @@ theorem two_le (p q : Int) (hq : 0 < q) (hqp : q < p) (h : p % q = 0) : 2 ≤ p 
     rcases Int.lt_or_le 1 (p / q) with h1 | h1
     · exact h1
     · exfalso
-      have : q * (p / q) ≤ q * 1 := Int.mul_le_mul_of_nonneg_left h1 (by omega)
-      omega
-  omega
+      have : q * (p / q) ≤ q * 1 := Int.mul_le_mul_of_nonneg_left h1 (by constructive_linarith)
+      constructive_linarith
+  constructive_linarith
 theorem one_le (p q : Int) (hq : 0 < q) (hqp : q < p) : 1 ≤ p / q := by
   have := Int.mul_ediv_add_emod p q
   have := Int.emod_lt_of_pos p hq
   rcases Int.lt_or_le 0 (p / q) with h1 | h1
-  · omega
+  · constructive_linarith
   · exfalso
-    have : q * (p / q) ≤ q * 0 := Int.mul_le_mul_of_nonneg_left h1 (by omega)
-    omega
+    have : q * (p / q) ≤ q * 0 := Int.mul_le_mul_of_nonneg_left h1 (by constructive_linarith)
+    constructive_linarith
 theorem euclid_good : ∀ (q : Nat) (p : Int), 0 < q → (q : Int) < p → good ((euclid p q).1 :: (euclid p q).2)
   | q, p, hq, hqp => by
-    have hq0 : q ≠ 0 := by omega
-    have hnn := Int.emod_nonneg p (show (q : Int) ≠ 0 by omega)
-    have hlt := Int.emod_lt_of_pos p (show (0 : Int) < q by omega)
+    have hq0 : q ≠ 0 := by constructive_linarith
+    have hnn := Int.emod_nonneg p (show (q : Int) ≠ 0 by constructive_linarith)
+    have hlt := Int.emod_lt_of_pos p (show (0 : Int) < q by constructive_linarith)
     rw [euclid]; simp only [hq0, dite_false]
     by_cases hr : (p % (q : Int)).toNat = 0
     · simp only [hr, dite_true, good]
-      exact two_le p q (by omega) hqp (by omega)
+      exact two_le p q (by constructive_linarith) hqp (by omega)
     · simp only [hr, dite_false]
       have ih := euclid_good (p % (q : Int)).toNat q (by omega) (by omega)
-      have : 1 ≤ p / q := one_le p q (by omega) hqp
+      have : 1 ≤ p / q := one_le p q (by constructive_linarith) hqp
       simp only [good]; exact ⟨this, ih⟩
 
 theorem euclid_tail_good (q : Nat) (p : Int) (hq : 0 < q) : good (euclid p q).2 := by
-  have hq0 : q ≠ 0 := by omega
-  have hnn := Int.emod_nonneg p (show (q : Int) ≠ 0 by omega)
-  have hlt := Int.emod_lt_of_pos p (show (0 : Int) < q by omega)
+  have hq0 : q ≠ 0 := by constructive_linarith
+  have hnn := Int.emod_nonneg p (show (q : Int) ≠ 0 by constructive_linarith)
+  have hlt := Int.emod_lt_of_pos p (show (0 : Int) < q by constructive_linarith)
   rw [euclid]; simp only [hq0, dite_false]
   by_cases hr : (p % (q : Int)).toNat = 0
   · simp only [hr, dite_true]; trivial
@@ -315,14 +316,14 @@ theorem write_z (T : Ten) (u p q r s : Rat) :
 /-- When x's terms run out, x is infinite: only the corners with x = ∞ stay. -/
 theorem x_ends (T : Ten) (p r s : Rat) :
     num T p 0 r s = num ⟨0, 0, T.a, T.b, 0, 0, T.e, T.f⟩ 0 p r s ∧ den T p 0 r s = den ⟨0, 0, T.a, T.b, 0, 0, T.e, T.f⟩ 0 p r s := by
-  unfold num den; constructor <;> grind
+  unfold num den; constructor <;> constructive_ring
 
 /-! ## E. Square roots: which composites repeat -/
 
 /-- Composing in ℚ(√w, √v): α and β stand for the two roots. -/
 theorem compose_coeffs (k p q r s α β : Rat) :
     opk k (p + q * α) (r + s * β) = (p + r + k * p * r) + q * (1 + k * r) * α + s * (1 + k * p) * β + k * q * s * (α * β) := by
-  unfold opk; grind
+  unfold opk; constructive_ring
 
 /-- Same class: composing two numbers of ℚ(√w) stays in ℚ(√w), so a repeating expansion composes to a repeating one
     or a fraction. -/
@@ -333,7 +334,7 @@ theorem same_class (k p q r s α w : Rat) (hα : α * α = w) :
 /-- A fraction composed with a number of ℚ(√w) stays in it. -/
 theorem fraction_keeps_class (k c r s α : Rat) :
     opk k c (r + s * α) = (c + r + k * c * r) + s * (1 + k * c) * α := by
-  unfold opk; grind
+  unfold opk; constructive_ring
 
 /-- Different classes, pure-root slopes: if both elements sit at the wall's height (k·p = k·r = −1), their slopes are
     k·q·α and k·s·β, the √w and √v parts vanish, and the composite lies in ℚ(√(wv)): the classes multiply. -/
@@ -346,6 +347,6 @@ theorem pure_roots (k p q r s α β : Rat) (hp : k * p = -1) (hr : k * r = -1) :
     review): α ranges over fractions and no fraction squares to 2, so the hypothesis can't be met and the theorem is
     empty as stated; it records the algebra only. The stall itself is checked in checks.py. -/
 theorem stall_example (α : Rat) (hα : α * α = 2) : opk 1 (-1 + α) (-1 + α) = 1 := by
-  unfold opk; grind
+  unfold opk; constructive_linarith
 
 end ContinuedFractions

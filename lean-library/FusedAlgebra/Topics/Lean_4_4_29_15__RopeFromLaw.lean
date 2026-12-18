@@ -23,6 +23,7 @@
        therefore not given by the operation; they stay unproven.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace RopeFromLaw
 
@@ -38,8 +39,8 @@ variable {R : Type} [CommRing R]
 /-- 1. Re-zeroing each point's turn: the link comparison picks up only the factor at the start. -/
 theorem link_covariant (gx gy gyinv L X Y : R) (h : gyinv * gy = 1) :
     (gx * L * gyinv) * (gy * Y) - gx * X = gx * (L * Y - X) := by
-  have e : (gx * L * gyinv) * (gy * Y) = gx * L * (gyinv * gy) * Y := by grind
-  rw [e, h]; grind
+  have e : (gx * L * gyinv) * (gy * Y) = gx * L * (gyinv * gy) * Y := by constructive_ring
+  rw [e, h]; constructive_ring
 
 end Gauge
 
@@ -60,8 +61,8 @@ def qnorm (q : C × C) : C := q.1 * conj q.1 + q.2 * conj q.2
 /-- 2. A turn u from the left turns both coils by u: one shared turn, equal charge. -/
 theorem left_turn_shared (u w₁ w₂ : C) : qmul conj (u, 0) (w₁, w₂) = (u * w₁, u * w₂) := by
   show (u * w₁ - 0 * conj w₂, u * w₂ + 0 * conj w₁) = (u * w₁, u * w₂)
-  have h1 : u * w₁ - 0 * conj w₂ = u * w₁ := by grind
-  have h2 : u * w₂ + 0 * conj w₁ = u * w₂ := by grind
+  have h1 : u * w₁ - 0 * conj w₂ = u * w₁ := by constructive_ring
+  have h2 : u * w₂ + 0 * conj w₁ = u * w₂ := by constructive_ring
   rw [h1, h2]
 
 /-- 2. From the right, the second coil turns the other way: charges (1, −1). -/
@@ -69,8 +70,8 @@ theorem right_turn_opposite (z₁ z₂ u : C) (h0 : conj 0 = 0) :
     qmul conj (z₁, z₂) (u, 0) = (z₁ * u, z₂ * conj u) := by
   show (z₁ * u - z₂ * conj 0, z₁ * 0 + z₂ * conj u) = (z₁ * u, z₂ * conj u)
   rw [h0]
-  have h1 : z₁ * u - z₂ * 0 = z₁ * u := by grind
-  have h2 : z₁ * 0 + z₂ * conj u = z₂ * conj u := by grind
+  have h1 : z₁ * u - z₂ * 0 = z₁ * u := by constructive_ring
+  have h2 : z₁ * 0 + z₂ * conj u = z₂ * conj u := by constructive_ring
   rw [h1, h2]
 
 /-- 2. A shared turn of unit width (u · ū = 1) keeps the quaternion's width. -/
@@ -79,23 +80,23 @@ theorem shared_turn_keeps_width (u w₁ w₂ : C) (hm : ∀ a b, conj (a * b) = 
   show u * w₁ * conj (u * w₁) + u * w₂ * conj (u * w₂) = w₁ * conj w₁ + w₂ * conj w₂
   rw [hm, hm]
   have e : u * w₁ * (conj u * conj w₁) + u * w₂ * (conj u * conj w₂)
-      = (u * conj u) * (w₁ * conj w₁ + w₂ * conj w₂) := by grind
-  rw [e, hu]; grind
+      = (u * conj u) * (w₁ * conj w₁ + w₂ * conj w₂) := by constructive_ring
+  rw [e, hu]; constructive_ring
 
 /-- 2. Multiplying by j from the right swaps the two coils (with a sign). -/
 theorem right_j_swaps (z₁ z₂ : C) (h0 : conj 0 = 0) (h1 : conj 1 = 1) :
     qmul conj (z₁, z₂) (0, 1) = (-z₂, z₁) := by
   show (z₁ * 0 - z₂ * conj 1, z₁ * 1 + z₂ * conj 0) = (-z₂, z₁)
   rw [h0, h1]
-  have a : z₁ * 0 - z₂ * 1 = -z₂ := by grind
-  have b : z₁ * 1 + z₂ * 0 = z₁ := by grind
+  have a : z₁ * 0 - z₂ * 1 = -z₂ := by constructive_ring
+  have b : z₁ * 1 + z₂ * 0 = z₁ := by constructive_ring
   rw [a, b]
 
 /-- 2. The swap keeps the width: a width cost from the quaternion can't tell the two coils apart. -/
 theorem swap_keeps_width (z₁ z₂ : C) (hneg : ∀ a, conj (-a) = -conj a) :
     qnorm conj (-z₂, z₁) = qnorm conj (z₁, z₂) := by
   show -z₂ * conj (-z₂) + z₁ * conj z₁ = z₁ * conj z₁ + z₂ * conj z₂
-  rw [hneg]; grind
+  rw [hneg]; constructive_ring
 
 end Quaternion
 

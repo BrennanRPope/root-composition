@@ -29,6 +29,7 @@
       checks in checks.py and stay checked results.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace WriterSignatures
 
@@ -96,20 +97,20 @@ variable {R : Type} [CommRing R]
 
 /-- 3a. At the wall (1 + k·w = 0) every input composes to w: the records merge. -/
 theorem wall_erases (k a w : R) (hw : 1 + k * w = 0) : circK k a w = w := by
-  have e : circK k a w = a * (1 + k * w) + w := by unfold circK; grind
-  rw [e, hw]; grind
+  have e : circK k a w = a * (1 + k * w) + w := by unfold circK; constructive_ring
+  rw [e, hw]; constructive_ring
 
 /-- 3b. Off the wall (1 + k·w has an inverse u) composing with w is one-to-one: every record reads back. -/
 theorem off_wall_reads_back (k a a' w u : R) (hu : (1 + k * w) * u = 1)
     (h : circK k a w = circK k a' w) : a = a' := by
-  have e : ∀ x, circK k x w = x * (1 + k * w) + w := by intro x; unfold circK; grind
+  have e : ∀ x, circK k x w = x * (1 + k * w) + w := by intro x; unfold circK; constructive_ring
   rw [e, e] at h
   have h2 : a * (1 + k * w) = a' * (1 + k * w) := by grind
-  calc a = a * ((1 + k * w) * u) := by rw [hu]; grind
-    _ = (a * (1 + k * w)) * u := by grind
+  calc a = a * ((1 + k * w) * u) := by rw [hu]; constructive_ring
+    _ = (a * (1 + k * w)) * u := by constructive_ring
     _ = (a' * (1 + k * w)) * u := by rw [h2]
-    _ = a' * ((1 + k * w) * u) := by grind
-    _ = a' := by rw [hu]; grind
+    _ = a' * ((1 + k * w) * u) := by constructive_ring
+    _ = a' := by rw [hu]; constructive_ring
 
 end Wall
 

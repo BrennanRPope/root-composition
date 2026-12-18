@@ -24,6 +24,7 @@
   direction, the black-hole bound and the Planck size (all checked numerically in checks.py).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CellUnit
 
@@ -36,8 +37,8 @@ variable {R : Type} [CommRing R]
 /-- A boost keeps a patch's spacetime size: if the boost scales the two light-line extents u and
 v by m and w with m·w = 1, the size u·v is unchanged. -/
 theorem patch_kept (m w u v : R) (h : m * w = 1) : (m * u) * (w * v) = u * v := by
-  have : (m * u) * (w * v) = (m * w) * (u * v) := by grind
-  rw [this, h]; grind
+  have : (m * u) * (w * v) = (m * w) * (u * v) := by constructive_ring
+  rw [this, h]; constructive_ring
 
 /-- The integer 2-D log from one disturbed cell: φ(0) = 0, φ(1) = a single 1 at the origin,
 φ(t+2) = (sum of the four neighbours of φ(t+1)) − 4·φ(t). This is 2^t times the log at its

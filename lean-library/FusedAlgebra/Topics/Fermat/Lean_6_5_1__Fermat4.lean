@@ -29,6 +29,7 @@
   LIBRARY NOTE: copied from fermat/lean/Fermat4.lean (Nov 25) as Topics/Fermat/Lean_6_5_1__Fermat4.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 open CircleOp
 
@@ -43,10 +44,10 @@ theorem sq_inj {a b : Nat} (h : a^2 = b^2) : a = b :=
 theorem sq_mod_four (n : Nat) : (n % 2 = 0 ∧ n^2 % 4 = 0) ∨ (n % 2 = 1 ∧ n^2 % 4 = 1) := by
   obtain ⟨k, hk | hk⟩ : ∃ k, n = 2*k ∨ n = 2*k+1 := ⟨n/2, by omega⟩
   · left; subst hk
-    have : (2*k)^2 = 4*(k*k) := by grind
+    have : (2*k)^2 = 4*(k*k) := by constructive_ring
     rw [this]; omega
   · right; subst hk
-    have : (2*k+1)^2 = 4*(k*k+k)+1 := by grind
+    have : (2*k+1)^2 = 4*(k*k+k)+1 := by constructive_ring
     rw [this]; omega
 
 /-- A number divides its own square. -/
@@ -71,13 +72,13 @@ theorem sq_of_coprime_mul {a b c : Nat} (hab : Nat.Coprime a b) (h : a * b = c^2
     apply Nat.eq_of_mul_eq_mul_left ha'pos
     grind
   have ht : t = 1 := by
-    have d1 : t ∣ a' * (a' * t) := ⟨a' * a', by grind⟩
-    have d2 : t ∣ b := ⟨c'^2, by rw [hb]; grind⟩
+    have d1 : t ∣ a' * (a' * t) := ⟨a' * a', by constructive_ring⟩
+    have d2 : t ∣ b := ⟨c'^2, by rw [hb]; constructive_ring⟩
     have := Nat.dvd_gcd d1 d2
     rw [hab.gcd_eq_one] at this
     exact Nat.eq_one_of_dvd_one this
   subst ht
-  exact ⟨a', by grind⟩
+  exact ⟨a', by constructive_ring⟩
 
 /-- Primitive Pythagorean triples: a² + b² = c² with a odd and gcd(a,b) = 1 gives coprime m, n with
     a = m² − n² (written a + n² = m²), b = 2mn, c = m² + n². -/
@@ -86,13 +87,13 @@ theorem pyth_param {a b c : Nat} (h : a^2 + b^2 = c^2) (ha : a % 2 = 1) (hab : N
   have hb : b % 2 = 0 ∧ c % 2 = 1 := by
     rcases sq_mod_four a with ⟨_, h1⟩ | ⟨_, h1⟩ <;> rcases sq_mod_four b with ⟨_, h2⟩ | ⟨_, h2⟩ <;>
       rcases sq_mod_four c with ⟨_, h3⟩ | ⟨_, h3⟩ <;> omega
-  have hac : a ≤ c := (Nat.pow_le_pow_iff_left (n := 2) (by decide)).1 (by omega)
+  have hac : a ≤ c := (Nat.pow_le_pow_iff_left (n := 2) (by decide)).1 (by constructive_linarith)
   obtain ⟨u, hu⟩ : ∃ u, c = a + 2*u := ⟨(c-a)/2, by omega⟩
   obtain ⟨w, hw⟩ : ∃ w, b = 2*w := ⟨b/2, by omega⟩
   subst hu hw
   have huv : u * (a + u) = w^2 := by
     have : 4 * (u * (a+u)) = 4 * w^2 := by grind
-    omega
+    constructive_linarith
   have hco : Nat.Coprime u (a+u) := by
     show Nat.gcd u (a+u) = 1
     have d1 : Nat.gcd u (a+u) ∣ a := by
@@ -107,9 +108,9 @@ theorem pyth_param {a b c : Nat} (h : a^2 + b^2 = c^2) (ha : a % 2 = 1) (hab : N
     exact Nat.eq_one_of_dvd_one this
   obtain ⟨n, hn⟩ := sq_of_coprime_mul hco huv
   obtain ⟨m, hm⟩ := sq_of_coprime_mul hco.symm (by rw [Nat.mul_comm]; exact huv)
-  refine ⟨m, n, by omega, by omega, ?_, ?_⟩
-  · have : w = m * n := sq_inj (by rw [← huv, hm, hn]; grind)
-    rw [this]; grind
+  refine ⟨m, n, by constructive_linarith, by constructive_linarith, ?_, ?_⟩
+  · have : w = m * n := sq_inj (by rw [← huv, hm, hn]; constructive_ring)
+    rw [this]; constructive_ring
   · rw [hm, hn] at hco
     exact (hco.symm.coprime_dvd_left (dvd_sq_self m)).coprime_dvd_right (dvd_sq_self n)
 
@@ -131,13 +132,13 @@ theorem descent_step {x y z : Nat} (hx : x % 2 = 1) (hy : y ≠ 0) (hxy : Nat.Co
     exact Nat.eq_one_of_dvd_one this
   obtain ⟨r, s, h4, h5, h6, hrs⟩ := pyth_param (a := x) (b := n) (c := m) h1 hx hxn
   subst h6
-  have hy2 : y^2 = 4 * (m * (r * s)) := by rw [h3]; grind
+  have hy2 : y^2 = 4 * (m * (r * s)) := by rw [h3]; constructive_ring
   have hyev : y % 2 = 0 := by rcases sq_mod_four y with ⟨_, _⟩ | ⟨_, _⟩ <;> omega
-  obtain ⟨v, rfl⟩ : ∃ v, y = 2 * v := ⟨y/2, by omega⟩
+  obtain ⟨v, rfl⟩ : ∃ v, y = 2 * v := ⟨y/2, by constructive_linarith⟩
   have hv : m * (r * s) = v^2 := by
     have : 4 * (m * (r * s)) = 4 * v^2 := by grind
     omega
-  have hmrs : Nat.Coprime m (r * s) := hmn.coprime_dvd_right (show r * s ∣ 2 * r * s from ⟨2, by grind⟩)
+  have hmrs : Nat.Coprime m (r * s) := hmn.coprime_dvd_right (show r * s ∣ 2 * r * s from ⟨2, by constructive_ring⟩)
   obtain ⟨c, hc⟩ := sq_of_coprime_mul hmrs hv
   obtain ⟨e, he⟩ := sq_of_coprime_mul hmrs.symm (by rw [Nat.mul_comm]; exact hv)
   obtain ⟨a, ha⟩ := sq_of_coprime_mul hrs he
@@ -159,7 +160,7 @@ theorem descent_step {x y z : Nat} (hx : x % 2 = 1) (hy : y ≠ 0) (hxy : Nat.Co
     have c1 : c ≤ m := by rw [hc, Nat.pow_two]; exact Nat.le_mul_self c
     have c2 : m ≤ m^2 := by rw [Nat.pow_two]; exact Nat.le_mul_self m
     omega
-  · rw [← hc, h5, ha, hb]; grind
+  · rw [← hc, h5, ha, hb]; constructive_ring
 
 end Fermat4
 
@@ -180,7 +181,7 @@ theorem no_x4_y4_z2 (x y z : Nat) (hx : x ≠ 0) (hy : y ≠ 0) : x^4 + y^4 ≠ 
     rcases hodd with hx1 | hy1
     · obtain ⟨a, b, c, ha, hb, hc, habc⟩ := descent_step hx1 hy hco h
       exact ih c hc a b ha hb habc
-    · obtain ⟨a, b, c, ha, hb, hc, habc⟩ := descent_step hy1 hx hco.symm (by rw [← h]; grind)
+    · obtain ⟨a, b, c, ha, hb, hc, habc⟩ := descent_step hy1 hx hco.symm (by rw [← h]; constructive_ring)
       exact ih c hc a b ha hb habc
   · obtain ⟨x', y', hco', hx', hy'⟩ := Nat.exists_coprime x y
     have hd1 : Nat.gcd x y ≠ 1 := hco
@@ -189,7 +190,7 @@ theorem no_x4_y4_z2 (x y z : Nat) (hx : x ≠ 0) (hy : y ≠ 0) : x^4 + y^4 ≠ 
     generalize Nat.gcd x y = d at hx' hy' hd1 hd0
     subst hx' hy'
     have hdz : d^2 ∣ z :=
-      (Nat.pow_dvd_pow_iff (n := 2) (by decide)).1 ⟨x'^4 + y'^4, by rw [← h]; grind⟩
+      (Nat.pow_dvd_pow_iff (n := 2) (by decide)).1 ⟨x'^4 + y'^4, by rw [← h]; constructive_ring⟩
     obtain ⟨z', rfl⟩ := hdz
     have hd4 : 0 < d^4 := Nat.pow_pos (Nat.pos_of_ne_zero hd0)
     have hx'0 : x' ≠ 0 := by intro h0; subst h0; simp at hx
@@ -207,7 +208,7 @@ theorem no_x4_y4_z2 (x y z : Nat) (hx : x ≠ 0) (hy : y ≠ 0) : x^4 + y^4 ≠ 
       have : 4 ≤ d^2 := by
         rw [Nat.pow_two]; exact Nat.mul_le_mul (n₁ := 2) (m₁ := 2) (by omega) (by omega)
       have := Nat.mul_le_mul_right z' this
-      omega
+      constructive_linarith
     exact ih z' hlt x' y' hx'0 hy'0 heq
 
 /-- Fermat's Last Theorem for exponent 4. -/
@@ -251,9 +252,9 @@ theorem fourth_power_ne_mpow_four (q s : Rat) (hq : q ≠ 0) : q^4 ≠ mpow s 4 
   -- and to the naturals, through absolute values
   have h4 (t : Int) : (t.natAbs : Int)^4 = t^4 := by
     have := Int.natAbs_pow_two t
-    calc (t.natAbs : Int)^4 = ((t.natAbs : Int)^2)^2 := by grind
+    calc (t.natAbs : Int)^4 = ((t.natAbs : Int)^2)^2 := by constructive_ring
       _ = (t^2)^2 := by rw [this]
-      _ = t^4 := by grind
+      _ = t^4 := by constructive_ring
   have hN : (B * D)^4 + (A.natAbs * D)^4 = (C.natAbs * B)^4 := by
     apply Int.ofNat_inj.1
     simp only [Int.natCast_add, Int.natCast_mul, Int.natCast_pow]

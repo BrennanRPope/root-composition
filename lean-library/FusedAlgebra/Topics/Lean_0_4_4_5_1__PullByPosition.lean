@@ -1,5 +1,6 @@
 import FusedAlgebra.Topics.Lean_0_4_4_5__GainLose
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 /-
   0.4.4.5.1 Pull by position: a number system whose new unit's square varies from grain to grain
@@ -61,10 +62,10 @@ def one2 : (Rat × Rat) × (Rat × Rat) := ((1, 0), (1, 0))
 theorem sqz {a : Rat} (h : a * a = 0) : a = 0 := (Rat.mul_eq_zero.1 h).elim id id
 
 theorem idem_rat (c : Rat) (h : c * c = c) : c = 0 ∨ c = 1 := by
-  have : c * (c - 1) = 0 := by grind
+  have : c * (c - 1) = 0 := by constructive_linarith
   rcases Rat.mul_eq_zero.1 this with h | h
   · left; exact h
-  · right; grind
+  · right; constructive_linarith
 
 /-- The readings of two grains that keep products and 1 are exactly the readings of one grain at one of its own
     channels: the channels of the whole are the union of the local ones. -/
@@ -84,26 +85,26 @@ theorem grain_readings (p1 q1 p2 q2 : Rat) (c : Rat × Rat × Rat × Rat) :
     have u2 := h ((0, 0), (0, 1)) ((0, 0), (0, 1))
     have u21 := h ((0, 0), (0, 1)) ((1, 0), (0, 0))
     simp only at e1 e3 e13 u1 u13 u2 u21 h1
-    have hc1 : c1 * c1 = c1 := by grind
+    have hc1 : c1 * c1 = c1 := by constructive_linarith
     rcases idem_rat c1 hc1 with h0 | h0
     · subst h0
-      have hc3 : c3 = 1 := by grind
+      have hc3 : c3 = 1 := by constructive_linarith
       subst hc3
-      have hc2 : c2 = 0 := by grind
-      right; exact ⟨rfl, hc2, rfl, by grind⟩
+      have hc2 : c2 = 0 := by constructive_linarith
+      right; exact ⟨rfl, hc2, rfl, by constructive_linarith⟩
     · subst h0
-      have hc3 : c3 = 0 := by grind
+      have hc3 : c3 = 0 := by constructive_linarith
       subst hc3
-      have hc4 : c4 = 0 := by grind
-      left; exact ⟨rfl, by grind, rfl, hc4⟩
+      have hc4 : c4 = 0 := by constructive_linarith
+      left; exact ⟨rfl, by constructive_linarith, rfl, hc4⟩
   · intro h
     rcases h with ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
     · subst h1; subst h3; subst h4
-      refine ⟨fun x y => ?_, by grind⟩
+      refine ⟨fun x y => ?_, by constructive_ring⟩
       obtain ⟨⟨a1, b1⟩, ⟨a2, b2⟩⟩ := x; obtain ⟨⟨d1, e1⟩, ⟨d2, e2⟩⟩ := y
       simp only; grind
     · subst h1; subst h2; subst h3
-      refine ⟨fun x y => ?_, by grind⟩
+      refine ⟨fun x y => ?_, by constructive_ring⟩
       obtain ⟨⟨a1, b1⟩, ⟨a2, b2⟩⟩ := x; obtain ⟨⟨d1, e1⟩, ⟨d2, e2⟩⟩ := y
       simp only; grind
 
@@ -116,8 +117,8 @@ theorem complex_dual_reading (c : Rat × Rat × Rat × Rat) :
   constructor
   · intro h
     rcases h with ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
-    · have := Moves.Missing.sq_nonneg c2; exfalso; grind
-    · have : c4 * c4 = 0 := by grind
+    · have := Moves.Missing.sq_nonneg c2; exfalso; constructive_linarith
+    · have : c4 * c4 = 0 := by constructive_linarith
       exact ⟨h1, h2, h3, sqz this⟩
   · intro ⟨h1, h2, h3, h4⟩; right; subst h1; subst h2; subst h3; subst h4; grind
 
@@ -129,11 +130,11 @@ theorem ghost_where_unpulled (x : (Rat × Rat) × (Rat × Rat)) :
   simp only [gmul, umul, Prod.mk.injEq]
   constructor
   · intro ⟨⟨h1, h2⟩, h3, h4⟩
-    have ha2 : a2 = 0 := sqz (by grind)
-    have hab : a1 * b1 = 0 := by grind
+    have ha2 : a2 = 0 := sqz (by constructive_linarith)
+    have hab : a1 * b1 = 0 := by constructive_linarith
     rcases Rat.mul_eq_zero.1 hab with h | h
-    · subst h; exact ⟨⟨rfl, sqz (by grind)⟩, ha2⟩
-    · subst h; exact ⟨⟨sqz (by grind), rfl⟩, ha2⟩
+    · subst h; exact ⟨⟨rfl, sqz (by constructive_linarith)⟩, ha2⟩
+    · subst h; exact ⟨⟨sqz (by constructive_linarith), rfl⟩, ha2⟩
   · intro ⟨⟨h1, h2⟩, h3⟩; subst h1; subst h2; subst h3; grind
 
 /-! ## B. The boundary: what can pass from one grain to its neighbour -/
@@ -153,7 +154,7 @@ theorem transport_mul (p q p' q' : Rat) (r : Rat × Rat) (h : umul p' q' r r = (
 theorem no_complex_to_dual : ¬ ∃ r : Rat × Rat, umul 0 0 r r = (-1, 0) := by
   intro ⟨⟨r1, r2⟩, h⟩
   simp only [umul, Prod.mk.injEq] at h
-  have := Moves.Missing.sq_nonneg r1; grind
+  have := Moves.Missing.sq_nonneg r1; constructive_linarith
 
 /-- Dual to complex: the ghost must go to a value of the complex grain squaring to 0, and only 0 does. -/
 theorem dual_to_complex_drops (r : Rat × Rat) (h : umul 0 (-1) r r = (0, 0)) : r = (0, 0) := by
@@ -162,10 +163,10 @@ theorem dual_to_complex_drops (r : Rat × Rat) (h : umul 0 (-1) r r = (0, 0)) : 
   obtain ⟨h1, h2⟩ := h
   have e1 := Moves.Missing.sq_nonneg r1
   have e2 := Moves.Missing.sq_nonneg r2
-  have hab : r1 * r2 = 0 := by grind
+  have hab : r1 * r2 = 0 := by constructive_linarith
   rcases Rat.mul_eq_zero.1 hab with h | h
-  · subst h; exact ⟨rfl, sqz (by grind)⟩
-  · subst h; exact ⟨sqz (by grind), rfl⟩
+  · subst h; exact ⟨rfl, sqz (by constructive_linarith)⟩
+  · subst h; exact ⟨sqz (by constructive_linarith), rfl⟩
 
 /-- Between pulled grains (u² = −w on one side, −w′ on the other, w > 0): a turn passes exactly when w/w′ is the
     square of a fraction. -/
@@ -175,10 +176,10 @@ theorem transport_pulls (w w' : Rat) (hw : 0 < w) :
   · intro ⟨⟨x, y⟩, h⟩
     simp only [umul, Prod.mk.injEq] at h
     obtain ⟨h1, h2⟩ := h
-    have hxy : x * y = 0 := by grind
+    have hxy : x * y = 0 := by constructive_linarith
     rcases Rat.mul_eq_zero.1 hxy with hx | hy
-    · subst hx; exact ⟨y, by grind⟩
-    · subst hy; have := Moves.Missing.sq_nonneg x; exfalso; grind
+    · subst hx; exact ⟨y, by constructive_linarith⟩
+    · subst hy; have := Moves.Missing.sq_nonneg x; exfalso; constructive_linarith
   · intro ⟨y, hy⟩
     exact ⟨(0, y), by simp only [umul, Prod.mk.injEq]; constructor <;> grind⟩
 
@@ -186,7 +187,7 @@ theorem transport_pulls (w w' : Rat) (hw : 0 < w) :
 theorem no_transport_1_2 : ¬ ∃ r : Rat × Rat, umul 0 (-2) r r = (-1, 0) := by
   intro h
   obtain ⟨y, hy⟩ := (transport_pulls 1 2 (by decide)).1 h
-  exact FractionCore.no_rat_root2 (2 * y) (by grind)
+  exact FractionCore.no_rat_root2 (2 * y) (by constructive_linarith)
 
 /-! ## C. Coupled grains: the tick's pull is a meeting with the neighbours -/
 
@@ -206,19 +207,19 @@ def shift4 (c : Rat) (x : Rat × Rat × Rat × Rat) : Rat × Rat × Rat × Rat :
 theorem meet4_zero (n x : Rat × Rat × Rat × Rat) (c : Rat) : meet4 n (shift4 c x) = meet4 n x := by
   obtain ⟨n0, n1, n2, n3⟩ := n; obtain ⟨x0, x1, x2, x3⟩ := x
   simp only [meet4, shift4, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
 
 /-- So the common motion is a ghost every meeting pull leaves alone. -/
 theorem common_ghost (n : Rat × Rat × Rat × Rat) (c : Rat) : meet4 n (c, c, c, c) = (0, 0, 0, 0) := by
   obtain ⟨n0, n1, n2, n3⟩ := n
   simp only [meet4, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
 
 /-- An on-site pull −w·x keeps the own zero only if w = 0. -/
 theorem onsite_zero_iff (w : Rat) : (∀ c x : Rat, -w * (c + x) = -w * x) ↔ w = 0 := by
   constructor
-  · intro h; have := h 1 0; grind
-  · intro h c x; subst h; grind
+  · intro h; have := h 1 0; constructive_linarith
+  · intro h c x; subst h; constructive_ring
 
 /-- A connected ring (every meeting strength positive): the common motion is the only ghost. -/
 theorem connected_only_common (n x : Rat × Rat × Rat × Rat)
@@ -230,22 +231,22 @@ theorem connected_only_common (n x : Rat × Rat × Rat × Rat)
   -- the energy: Σ xᵢ·pullᵢ = −Σ nᵢ (x_{i+1} − xᵢ)²
   have energy : n0 * ((x1 - x0) * (x1 - x0)) + n1 * ((x2 - x1) * (x2 - x1)) + n2 * ((x3 - x2) * (x3 - x2))
       + n3 * ((x0 - x3) * (x0 - x3)) = 0 := by grind
-  have s0 : 0 ≤ n0 * ((x1 - x0) * (x1 - x0)) := Rat.mul_nonneg (by grind) (Moves.Missing.sq_nonneg _)
-  have s1 : 0 ≤ n1 * ((x2 - x1) * (x2 - x1)) := Rat.mul_nonneg (by grind) (Moves.Missing.sq_nonneg _)
-  have s2 : 0 ≤ n2 * ((x3 - x2) * (x3 - x2)) := Rat.mul_nonneg (by grind) (Moves.Missing.sq_nonneg _)
-  have s3 : 0 ≤ n3 * ((x0 - x3) * (x0 - x3)) := Rat.mul_nonneg (by grind) (Moves.Missing.sq_nonneg _)
-  have z0 : n0 * ((x1 - x0) * (x1 - x0)) = 0 := by grind
-  have z1 : n1 * ((x2 - x1) * (x2 - x1)) = 0 := by grind
-  have z2 : n2 * ((x3 - x2) * (x3 - x2)) = 0 := by grind
-  have d0 : x1 - x0 = 0 := sqz ((Rat.mul_eq_zero.1 z0).resolve_left (by grind))
-  have d1 : x2 - x1 = 0 := sqz ((Rat.mul_eq_zero.1 z1).resolve_left (by grind))
-  have d2 : x3 - x2 = 0 := sqz ((Rat.mul_eq_zero.1 z2).resolve_left (by grind))
+  have s0 : 0 ≤ n0 * ((x1 - x0) * (x1 - x0)) := Rat.mul_nonneg (by constructive_linarith) (Moves.Missing.sq_nonneg _)
+  have s1 : 0 ≤ n1 * ((x2 - x1) * (x2 - x1)) := Rat.mul_nonneg (by constructive_linarith) (Moves.Missing.sq_nonneg _)
+  have s2 : 0 ≤ n2 * ((x3 - x2) * (x3 - x2)) := Rat.mul_nonneg (by constructive_linarith) (Moves.Missing.sq_nonneg _)
+  have s3 : 0 ≤ n3 * ((x0 - x3) * (x0 - x3)) := Rat.mul_nonneg (by constructive_linarith) (Moves.Missing.sq_nonneg _)
+  have z0 : n0 * ((x1 - x0) * (x1 - x0)) = 0 := by constructive_linarith
+  have z1 : n1 * ((x2 - x1) * (x2 - x1)) = 0 := by constructive_linarith
+  have z2 : n2 * ((x3 - x2) * (x3 - x2)) = 0 := by constructive_linarith
+  have d0 : x1 - x0 = 0 := sqz ((Rat.mul_eq_zero.1 z0).resolve_left (by constructive_linarith))
+  have d1 : x2 - x1 = 0 := sqz ((Rat.mul_eq_zero.1 z1).resolve_left (by constructive_linarith))
+  have d2 : x3 - x2 = 0 := sqz ((Rat.mul_eq_zero.1 z2).resolve_left (by constructive_linarith))
   exact ⟨x0, by simp only [Prod.mk.injEq]; grind⟩
 
 /-- Two cuts (edges 1 and 3 have no meeting): the ring falls into clusters {0, 1} and {2, 3}, and each keeps its own
     ghost, its own common motion. -/
 theorem two_clusters (a b : Rat) (n0 n2 : Rat) : meet4 (n0, 0, n2, 0) (a, a, b, b) = (0, 0, 0, 0) := by
   simp only [meet4, Prod.mk.injEq]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
 
 end PullByPosition

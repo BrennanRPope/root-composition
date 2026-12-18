@@ -28,6 +28,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ThermoFused
 
@@ -45,20 +46,20 @@ def outer : List Rat → List Rat → List Rat
 theorem sumL_map_mul (x : Rat) (ys : List Rat) :
     sumL (ys.map (fun y => x * y)) = x * sumL ys := by
   induction ys with
-  | nil => simp only [List.map_nil, sumL]; grind
-  | cons y ys ih => simp only [List.map_cons, sumL]; rw [ih]; grind
+  | nil => simp only [List.map_nil, sumL]; constructive_ring
+  | cons y ys ih => simp only [List.map_cons, sumL]; rw [ih]; constructive_ring
 
 /-- A grid's total is its edges multiplied. -/
 theorem outer_sum (xs ys : List Rat) : sumL (outer xs ys) = sumL xs * sumL ys := by
   induction xs with
-  | nil => simp only [outer, sumL]; grind
-  | cons x xs ih => simp only [outer, sumL]; rw [sumL_append, sumL_map_mul, ih]; grind
+  | nil => simp only [outer, sumL]; constructive_ring
+  | cons x xs ih => simp only [outer, sumL]; rw [sumL_append, sumL_map_mul, ih]; constructive_ring
 
 /-! ## 1. Partition functions: the corner is "both excited" -/
 
 /-- Independent systems: Z_AB = Z_A · Z_B, so Z − 1 composes by the circle operation. -/
 theorem partition_square (ZA ZB : Rat) : ZA * ZB - 1 = circ (ZA - 1) (ZB - 1) := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 -- `partition_multiplies`: same statement as `ThermoFused.outer_sum`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -87,13 +88,13 @@ theorem third_law_identity : circ (0 : Rat) 0 = 0 := circ_zero 0
 /-- Pauling's ice: W = (3/2)^N, so W − 1 is the circle power (1/2)^(◯N). -/
 theorem pauling_ice (n : Nat) : 1 + mpow (1/2 : Rat) n = (3/2) ^ n := by
   rw [mpow_lift]
-  have e : (1 + 1/2 : Rat) = 3/2 := by grind
+  have e : (1 + 1/2 : Rat) = 3/2 := by constructive_linarith
   rw [e]
 
 /-- Landauer: n bits have 2^n states, 2^n − 1 = 1^(◯n). -/
 theorem landauer_states (n : Nat) : 1 + mpow (1 : Rat) n = 2 ^ n := by
   rw [mpow_lift]
-  have e : (1 + 1 : Rat) = 2 := by grind
+  have e : (1 + 1 : Rat) = 2 := by constructive_ring
   rw [e]
 
 /-- One cooling step that keeps T above 0 (ratio 1 + a > 0), followed by
@@ -107,7 +108,7 @@ theorem cooling_step_pos (a b : Rat) (ha : 0 < 1 + a) (hb : 0 < 1 + b) :
     wall if some step is already on it. -/
 theorem unattainable (l : List Rat) (h : ∀ x ∈ l, 0 < 1 + x) : 0 < 1 + foldCirc l := by
   induction l with
-  | nil => simp only [foldCirc]; grind
+  | nil => simp only [foldCirc]; constructive_linarith
   | cons a l ih =>
     simp only [foldCirc]
     rw [circ_lift]
@@ -117,18 +118,18 @@ theorem never_the_wall (l : List Rat) (h : ∀ x ∈ l, 0 < 1 + x) : foldCirc l 
   intro heq
   have := unattainable l h
   rw [heq] at this
-  grind
+  constructive_linarith
 
 /-- Equipartition: n quadratic degrees of freedom are n half-steps of T.
     If s·s = T/T₀ then 1 + (s − 1)^(◯2m) = (T/T₀)^m. -/
 theorem equipartition (s r : Rat) (hs : s * s = r) (m : Nat) :
     1 + mpow (s - 1) (2 * m) = r ^ m := by
   rw [mpow_lift]
-  have e : (1 + (s - 1)) = s := by grind
+  have e : (1 + (s - 1)) = s := by constructive_ring
   rw [e, ← pw_eq_pow, ← pw_eq_pow, pw_mul]
   have e2 : pw s 2 = r := by
     show pw s 0 * s * s = r
-    simp only [pw]; grind
+    simp only [pw]; constructive_linarith
   rw [e2]
 
 /-! ## 3. Fermions are the cube; bosons are the way back -/
@@ -156,11 +157,11 @@ theorem boson_fermion_dual (z : Rat) (h : 1 + -z ≠ 0) :
     and t = 1 − 2n = (E − 1)/(E + 1).  Adding energies multiplies odds, and
     then t composes by velocity addition: numerator… -/
 theorem fermi_velocity_num (E1 E2 : Rat) :
-    (E1 - 1) * (E2 + 1) + (E1 + 1) * (E2 - 1) = 2 * (E1 * E2 - 1) := by grind
+    (E1 - 1) * (E2 + 1) + (E1 + 1) * (E2 - 1) = 2 * (E1 * E2 - 1) := by constructive_ring
 
 /-- …and denominator: (t₁ + t₂)/(1 + t₁t₂) = (E₁E₂ − 1)/(E₁E₂ + 1). -/
 theorem fermi_velocity_den (E1 E2 : Rat) :
-    (E1 + 1) * (E2 + 1) + (E1 - 1) * (E2 - 1) = 2 * (E1 * E2 + 1) := by grind
+    (E1 + 1) * (E2 + 1) + (E1 - 1) * (E2 - 1) = 2 * (E1 * E2 + 1) := by constructive_ring
 
 /-- Velocity addition (the Fermi function, Ising bonds in parallel, boosts). -/
 def vel (u v : Rat) : Rat := (u + v) / (1 + u * v)
@@ -182,7 +183,7 @@ theorem vel_identity (v : Rat) : vel 0 v = v := by
     total work / heat in = η₁ ◯[−1] η₂ (the failure-union rule). -/
 theorem engine_cascade (Qh e1 e2 : Rat) :
     e1 * Qh + e2 * (Qh - e1 * Qh) = circK (-1) e1 e2 * Qh := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- Carnot: η(Th,Tc) = η(Th,Tm) ◯[−1] η(Tm,Tc); the lift 1 − η is Tc/Th. -/
 theorem carnot_series (h m c : Rat) (hm : m ≠ 0) :
@@ -191,13 +192,13 @@ theorem carnot_series (h m c : Rat) (hm : m ≠ 0) :
 
 /-- The k = −1 wall is the perfect engine: one perfect stage makes all perfect. -/
 theorem perfect_stage (e : Rat) : circK (-1) 1 e = 1 := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- Two fridges in cascade (the second pumps the first's rejected heat):
     work per unit of cold heat u = W/Qc composes by the plain circle operation. -/
 theorem fridge_cascade (Qc u1 u2 : Rat) :
     u1 * Qc + u2 * (Qc + u1 * Qc) = circ u1 u2 * Qc := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- Running an engine backwards is the circle inverse:
     u = η/(1 − η) = circInv(−η). -/
@@ -216,7 +217,7 @@ theorem carnot_fridge (h c : Rat) (hc : c ≠ 0) : 1 + (h - c) / c = h / c := by
     η_CA = 1 − s and η_C = 1 − s·s.  Two CA steps make one Carnot step:
     η_C = η_CA ◯[−1] η_CA.  CA is the half-step of the k = −1 climb. -/
 theorem curzon_ahlborn_half (s : Rat) : circK (-1) (1 - s) (1 - s) = 1 - s * s := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 -- `ratio_series`: same statement as `InfoFused.gini_simpson`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -224,9 +225,9 @@ theorem curzon_ahlborn_half (s : Rat) : circK (-1) (1 - s) (1 - s) = 1 - s * s :
     rᵢ = T_out/T_in ≥ 0) make a cascade below the overall bound 1 − r₁r₂. -/
 theorem second_law_composes (e1 e2 r1 r2 : Rat) (h1 : 0 ≤ r1) (h2 : 0 ≤ r2)
     (b1 : r1 ≤ 1 - e1) (b2 : r2 ≤ 1 - e2) : circK (-1) e1 e2 ≤ 1 - r1 * r2 := by
-  have hA := Rat.mul_nonneg (show (0 : Rat) ≤ 1 - e1 - r1 by grind) (show (0 : Rat) ≤ 1 - e2 by grind)
-  have hB := Rat.mul_nonneg h1 (show (0 : Rat) ≤ 1 - e2 - r2 by grind)
-  unfold circK; grind
+  have hA := Rat.mul_nonneg (show (0 : Rat) ≤ 1 - e1 - r1 by constructive_linarith) (show (0 : Rat) ≤ 1 - e2 by constructive_linarith)
+  have hB := Rat.mul_nonneg h1 (show (0 : Rat) ≤ 1 - e2 - r2 by constructive_linarith)
+  unfold circK; constructive_linarith
 
 /-! ## 5. Tsallis: the q-sum is the circle operation with k = 1 − q -/
 
@@ -272,11 +273,11 @@ theorem qlog_qsum (f : Rat → Rat) (hf : ∀ u v, f (u * v) = f u * f v) (k u v
 /-- Summing out the middle spin of two bonds (X = e^{2K}): the "agree" weight
     minus the "disagree" weight is (X₁ − 1)(X₂ − 1)… -/
 theorem decimation_num (X1 X2 : Rat) : (X1 * X2 + 1) - (X1 + X2) = (X1 - 1) * (X2 - 1) := by
-  grind
+  constructive_ring
 
 /-- …and their sum is (X₁ + 1)(X₂ + 1), so tanh K' = tanh K₁ · tanh K₂. -/
 theorem decimation_den (X1 X2 : Rat) : (X1 * X2 + 1) + (X1 + X2) = (X1 + 1) * (X2 + 1) := by
-  grind
+  constructive_ring
 
 -- `ising_series`: same statement as `InfoFused.bsc_polarization`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -285,21 +286,21 @@ def lens (t : Rat) : Rat := (1 - t) / (1 + t)
 
 /-- The lens turns velocity addition (bonds in parallel) into multiplication
     (bonds in series): polynomial form. -/
-theorem lens_num (u v : Rat) : (1 + u * v) - (u + v) = (1 - u) * (1 - v) := by grind
-theorem lens_den (u v : Rat) : (1 + u * v) + (u + v) = (1 + u) * (1 + v) := by grind
+theorem lens_num (u v : Rat) : (1 + u * v) - (u + v) = (1 - u) * (1 - v) := by constructive_ring
+theorem lens_den (u v : Rat) : (1 + u * v) + (u + v) = (1 + u) * (1 + v) := by constructive_ring
 
 theorem lens_vel (u v : Rat) (hu : 1 + u ≠ 0) (hv : 1 + v ≠ 0) (huv : 1 + u * v ≠ 0) :
     lens (vel u v) = lens u * lens v := by
   unfold lens vel
   have e1 : 1 - (u + v) / (1 + u * v) = (1 - u) * (1 - v) / (1 + u * v) := by grind
-  have e2 : 1 + (u + v) / (1 + u * v) = (1 + u) * (1 + v) / (1 + u * v) := by grind
+  have e2 : 1 + (u + v) / (1 + u * v) = (1 + u) * (1 + v) / (1 + u * v) := by constructive_linarith
   rw [e1, e2]; grind
 
 /-- Kramers–Wannier duality t ↦ e^{−2K} = M(tanh K) is an involution. -/
 theorem lens_involution (t : Rat) (h : 1 + t ≠ 0) : lens (lens t) = t := by
   unfold lens
   have e1 : 1 - (1 - t) / (1 + t) = 2 * t / (1 + t) := by grind
-  have e2 : 1 + (1 - t) / (1 + t) = 2 / (1 + t) := by grind
+  have e2 : 1 + (1 - t) / (1 + t) = 2 / (1 + t) := by constructive_linarith
   rw [e1, e2]; grind
 
 /-- The self-dual point (2D Ising critical point, tanh K_c = √2 − 1) is the
@@ -330,8 +331,8 @@ theorem stokes_wall (b : Rat) (h : 1 - b ≠ 0) : stokes 1 b = 1 := by
   unfold stokes; grind
 
 /-- The lens N(R) = R/(1 − R) = 1/ε − 1: polynomial pieces… -/
-theorem stokes_num (a b : Rat) : a * (1 - b) + b * (1 - a) = a + b - 2 * a * b := by grind
-theorem stokes_den (a b : Rat) : (1 - a * b) - (a + b - 2 * a * b) = (1 - a) * (1 - b) := by grind
+theorem stokes_num (a b : Rat) : a * (1 - b) + b * (1 - a) = a + b - 2 * a * b := by constructive_ring
+theorem stokes_den (a b : Rat) : (1 - a * b) - (a + b - 2 * a * b) = (1 - a) * (1 - b) := by constructive_ring
 
 /-- …so N turns the operation into plain addition (addition in disguise). -/
 theorem stokes_additive (a b : Rat) (ha : 1 - a ≠ 0) (hb : 1 - b ≠ 0) (hab : 1 - a * b ≠ 0) :
@@ -341,9 +342,9 @@ theorem stokes_additive (a b : Rat) (ha : 1 - a ≠ 0) (hb : 1 - b ≠ 0) (hab :
   rw [e]; grind
 
 /-- The rate 1 + k·x + q·x² at (k, q) = (−2, 1) is (1 − x)²: one double wall. -/
-theorem stokes_double_wall (x : Rat) : 1 + (-2) * x + 1 * x * x = (1 - x) * (1 - x) := by grind
+theorem stokes_double_wall (x : Rat) : 1 + (-2) * x + 1 * x * x = (1 - x) * (1 - x) := by constructive_ring
 
-theorem stokes_on_border : (-2 : Rat) * (-2) - 4 * 1 = 0 := by grind
+theorem stokes_on_border : (-2 : Rat) * (-2) - 4 * 1 = 0 := by constructive_ring
 
 /-- n identical plates: Rₙ = nR/(1 + (n − 1)R) has N(Rₙ) = n·N(R), so n
     radiation shields cut the heat by 1/(n + 1), not exponentially. -/
@@ -357,17 +358,17 @@ theorem shields (n r : Rat) (h1 : 1 - r ≠ 0) (h2 : 1 + (n - 1) * r ≠ 0) :
 /-- At infinite temperature (a = 1) a bond's Lee–Yang square is the plain
     circle-operation square. -/
 theorem bond_infinite_T (x y : Rat) : 1 + 1 * x + 1 * y + x * y = 1 + circ x y := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- At zero temperature (a = 0) only the diagonal corners survive. -/
-theorem bond_zero_T (x y : Rat) : 1 + 0 * x + 0 * y + x * y = 1 + x * y := by grind
+theorem bond_zero_T (x y : Rat) : 1 + 0 * x + 0 * y + x * y = 1 + x * y := by constructive_ring
 
 /-- Two spins, ferromagnetic (0 ≤ a < 1): Z = 1 + 2az + z² has no real zero. -/
 theorem two_spin_no_real_zero (a z : Rat) (h0 : 0 ≤ a) (h1 : a < 1) :
     0 < 1 + 2 * a * z + z * z := by
   have hs := Moves.Missing.sq_nonneg (z + a)
-  have hp := Rat.mul_pos (show (0 : Rat) < 1 - a by grind) (show (0 : Rat) < 1 + a by grind)
-  grind
+  have hp := Rat.mul_pos (show (0 : Rat) < 1 - a by constructive_linarith) (show (0 : Rat) < 1 + a by constructive_linarith)
+  constructive_linarith
 
 /-- Three spins in a chain with bond weights a, b (a = e^{−2βJ}), summed state
     by state (z counts up-spins).  The middle coefficients are a ◯ b. -/
@@ -379,11 +380,11 @@ def chain3 (a b z : Rat) : Rat :=
 
 theorem chain3_circ (a b z : Rat) :
     chain3 a b z = 1 + circ a b * z + circ a b * (z * z) + z * z * z := by
-  unfold chain3 circ; grind
+  unfold chain3 circ; constructive_ring
 
 /-- It factors as (1 + z)(1 + (m − 1)z + z²) with m = a ◯ b. -/
 theorem chain3_factor (m z : Rat) :
-    1 + m * z + m * (z * z) + z * z * z = (1 + z) * (1 + (m - 1) * z + z * z) := by grind
+    1 + m * z + m * (z * z) + z * z * z = (1 + z) * (1 + (m - 1) * z + z * z) := by constructive_ring
 
 /-- Ferromagnetic bonds (0 ≤ a, b ≤ 1) give 0 ≤ a ◯ b ≤ 3, so the quadratic's
     discriminant (m − 1)² − 4 = (m − 3)(m + 1) ≤ 0: its zeros lie on the unit
@@ -391,16 +392,16 @@ theorem chain3_factor (m z : Rat) :
 theorem chain3_ferro_bound (a b : Rat) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) :
     0 ≤ circ a b ∧ circ a b ≤ 3 := by
   have h1 := Rat.mul_nonneg ha0 hb0
-  have h2 := Rat.mul_nonneg (show (0 : Rat) ≤ 1 - a by grind) (show (0 : Rat) ≤ 1 + b by grind)
+  have h2 := Rat.mul_nonneg (show (0 : Rat) ≤ 1 - a by constructive_linarith) (show (0 : Rat) ≤ 1 + b by constructive_linarith)
   unfold circ
-  constructor <;> grind
+  constructor <;> constructive_linarith
 
 theorem chain3_disc (a b : Rat) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) :
     (circ a b - 1) * (circ a b - 1) - 4 ≤ 0 := by
   obtain ⟨l, u⟩ := chain3_ferro_bound a b ha0 ha1 hb0 hb1
-  have h := Rat.mul_nonneg (show (0 : Rat) ≤ 3 - circ a b by grind)
-    (show (0 : Rat) ≤ circ a b + 1 by grind)
-  grind
+  have h := Rat.mul_nonneg (show (0 : Rat) ≤ 3 - circ a b by constructive_linarith)
+    (show (0 : Rat) ≤ circ a b + 1 by constructive_linarith)
+  constructive_linarith
 
 /-! ## 9. Wick rotation is a change of units by i -/
 
@@ -409,7 +410,7 @@ theorem chain3_disc (a b : Rat) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) 
     The identity holds for every i, so it takes no hypothesis on i (the Dec 8, 2026 review found the old
     i·i = −1 hypothesis vacuous over ℚ; dropped Dec 17, 2026, as the Mathlib copy does). -/
 theorem wick_num (i k a b : Rat) :
-    i * a + i * b + k * (i * a) * (i * b) = i * (a + b + (i * k) * a * b) := by grind
+    i * a + i * b + k * (i * a) * (i * b) = i * (a + b + (i * k) * a * b) := by constructive_ring
 
 /-- …and denominator.  On the k = 0 axis thermal tanh addition (two walls)
     becomes quantum tan addition (a turn).
@@ -424,7 +425,7 @@ theorem wick_den (i q a b : Rat) (hi : i * i = -1) :
     (weights times probabilities form a grid), so ⟨e^{−βW}⟩ − 1 combines by the circle operation. -/
 theorem jarzynski_composes (xs ys : List Rat) :
     sumL (outer xs ys) - 1 = circ (sumL xs - 1) (sumL ys - 1) := by
-  rw [outer_sum]; unfold circ; grind
+  rw [outer_sum]; unfold circ; constructive_ring
 
 -- `hess` (Hess's law): same statement as `ThermoFused.partition_square`, kept there (one proof per fact, Dec 17, 2026).
 

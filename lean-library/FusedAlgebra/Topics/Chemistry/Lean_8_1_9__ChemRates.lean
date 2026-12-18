@@ -17,6 +17,7 @@
   LIBRARY comments).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ChemRates
 open CircleOp
@@ -27,7 +28,7 @@ open scoped CircleOp
 
 /-- Parallel channels at a fixed time: survivals multiply too. -/
 theorem parallel_channels (sa sb : Rat) : circK (-1) (1 - sa) (1 - sb) = 1 - sa * sb := by
-  rw [circK_either]; grind
+  rw [circK_either]; constructive_ring
 
 /-- The landscape law (a + b + k·ab)/(1 − q·ab), written cleared: numerator and denominator. -/
 def landNum (k a b : Rat) : Rat := a + b + k * a * b
@@ -38,7 +39,7 @@ def landDen (q a b : Rat) : Rat := 1 - q * a * b
 theorem second_order_lens (a b : Rat) :
     (a * (1 - b) + b * (1 - a)) * (landDen 1 a b - landNum (-2) a b)
       = landNum (-2) a b * ((1 - a) * (1 - b)) := by
-  unfold landNum landDen; grind
+  unfold landNum landDen; constructive_ring
 
 /-- (−2, 1) is on the border: k² = 4q. -/
 theorem second_order_border : (-2 : Int) ^ 2 = 4 * 1 := by decide
@@ -48,11 +49,11 @@ theorem first_order_point (a b : Rat) : landNum (-1) a b = circK (-1) a b := by
   unfold landNum; rw [circK_def]
 
 /-- The osculating point (−n, n(n−1)/2) has discriminant n(2 − n) (times 1, over Rat). -/
-theorem osculating_disc (n : Rat) : (-n) * (-n) - 4 * (n * (n - 1) / 2) = n * (2 - n) := by grind
+theorem osculating_disc (n : Rat) : (-n) * (-n) - 4 * (n * (n - 1) / 2) = n * (2 - n) := by constructive_linarith
 
 /-- Order 0, 1, 2 give q = 0, 0, 1 on that curve. -/
 theorem osculating_small : (0 : Rat) * (0 - 1) / 2 = 0 ∧ (1 : Rat) * (1 - 1) / 2 = 0 ∧ (2 : Rat) * (2 - 1) / 2 = 1 := by
-  refine ⟨?_, ?_, ?_⟩ <;> grind
+  refine ⟨?_, ?_, ?_⟩ <;> constructive_linarith
 
 -- LIBRARY: qlog_two (q-logarithm with q = 2 (order-2 survival): ln₂ x = 1 − 1/x. Cleared form of ln₂(xy) = ln₂ x ◯[−1] ln₂ y: (1 − 1/(xy)) = circK (−1) (1 − 1/x) (1 − 1/y)) was an exact twin of InformationFull.qlog_neg_one and is removed.
 

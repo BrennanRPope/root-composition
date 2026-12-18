@@ -14,6 +14,7 @@
   No proof step or statement changed.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Physiology
 open CircleOp
@@ -42,15 +43,15 @@ def antag (ω b₁ b₂ : R) : R := 1 + b₁ + b₂ + ω * b₁ * b₂
 
 /-- The dose ratio is that partition function; DR − 1 is the circle operation (called weighted mult-add before 1.0) with dial k. -/
 theorem dose_ratio (ω b₁ b₂ : R) : antag ω b₁ b₂ - 1 = circK ω b₁ b₂ := by
-  unfold antag circK; grind
+  unfold antag circK; constructive_ring
 
 /-- Same site: dose ratios add (Paton–Rang additivity). -/
 theorem same_site (b₁ b₂ : R) :
-    antag 0 b₁ b₂ - 1 = (antag 0 b₁ 0 - 1) + (antag 0 0 b₂ - 1) := by unfold antag; grind
+    antag 0 b₁ b₂ - 1 = (antag 0 b₁ 0 - 1) + (antag 0 0 b₂ - 1) := by unfold antag; constructive_ring
 
 /-- Independent sites: dose ratios multiply. -/
 theorem separate_sites (b₁ b₂ : R) : antag 1 b₁ b₂ = antag 1 b₁ 0 * antag 1 0 b₂ := by
-  unfold antag; grind
+  unfold antag; constructive_ring
 
 /-! ## 3. Organs -/
 
@@ -60,7 +61,7 @@ theorem separate_sites (b₁ b₂ : R) : antag 1 b₁ b₂ = antag 1 b₁ 0 * an
 
 /-- Splitting clearance across two organs in series beats pooling it in one:
     (1 + u₁)(1 + u₂) exceeds 1 + u₁ + u₂ by exactly u₁u₂, the corner cell. -/
-theorem series_gain (u₁ u₂ : R) : (1 + u₁) * (1 + u₂) - (1 + (u₁ + u₂)) = u₁ * u₂ := by grind
+theorem series_gain (u₁ u₂ : R) : (1 + u₁) * (1 + u₂) - (1 + (u₁ + u₂)) = u₁ * u₂ := by constructive_ring
 
 end Ring
 

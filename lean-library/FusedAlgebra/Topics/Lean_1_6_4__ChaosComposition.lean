@@ -20,6 +20,7 @@
 -/
 import FusedAlgebra.Topics.Lean_7_2_6__Dynamics
 import FusedAlgebra.Topics.Lean_1_6_1__OrderDial
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp.ChaosComposition
 open CircleOp
@@ -76,7 +77,7 @@ theorem dial_iter_units (k x : R) (n : Nat) :
 
 /-- The quadratic family z² + c in lift coordinates: square by the circle operation, then shift by c. -/
 theorem quadratic_lift (y c : R) : 1 + (msq y + c) = (1 + y) * (1 + y) + c := by
-  unfold msq circ; grind
+  unfold msq circ; constructive_ring
 
 /-- Lyapunov through the lift, n steps at once: the slope of the n-th iterate of x ◯ x is
     2ⁿ (1 + x)^(2ⁿ − 1), written without subtraction as slope·(1 + x) = 2ⁿ (1 + x)^(2ⁿ). -/
@@ -97,7 +98,7 @@ def logistic4 (x : K) : K := 4 * x * (1 - x)
 /-- Squaring never reaches the wall from off it. -/
 theorem msq_ne_wall (w : K) (h : 1 + w ≠ 0) : 1 + msq w ≠ 0 := by
   rw [Dynamics.msq_lift]; intro e
-  have : (1 + w) * (1 + w) * ((1 + w)⁻¹ * (1 + w)⁻¹) = 0 := by rw [e]; grind
+  have : (1 + w) * (1 + w) * ((1 + w)⁻¹ * (1 + w)⁻¹) = 0 := by rw [e]; constructive_ring
   grind
 
 theorem iter_msq_ne_wall (w : K) (h : 1 + w ≠ 0) (n : Nat) : 1 + iter msq n w ≠ 0 := by
@@ -154,7 +155,7 @@ theorem affine_orders (p q : Int × Int) :
 theorem order_is_a_shift (p q : Int × Int) :
     OrderDial.comp p q = OrderDial.comp (0, p.1 * q.2 - q.1 * p.2) (OrderDial.comp q p) := by
   simp only [OrderDial.comp, circ]
-  apply Prod.ext <;> simp only <;> grind
+  apply Prod.ext <;> simp only <;> constructive_ring
 
 /-! ## 5. Order is what makes chaos -/
 
@@ -173,7 +174,7 @@ theorem runB_affine : ∀ (w : List Bool) (x : Nat), runB w x = 2 ^ w.length * x
   | b :: w, x => by
     simp only [runB, List.length_cons]
     rw [runB_affine w x, Nat.pow_succ]
-    grind
+    constructive_ring
 
 /-- The list corner: different words of the same length give different composites (the branch
     monoid is free), so there are 2ⁿ composites of length n: growth rate log 2. -/
@@ -186,7 +187,7 @@ theorem runB_free : ∀ (w v : List Bool), w.length = v.length → runB w 0 = ru
     have hl : w.length = v.length := by simpa using h
     have hb : b = c := by cases b <;> cases c <;> simp [bit] at e ⊢ <;> omega
     subst hb
-    have : runB w 0 = runB v 0 := by cases b <;> simp [bit] at e <;> omega
+    have : runB w 0 = runB v 0 := by cases b <;> simp [bit] at e <;> constructive_linarith
     rw [runB_free w v hl this]
 
 /-- Two branches that share a centre: shifts x ↦ x + b (the k = 0 slice, centre at infinity). -/
@@ -199,7 +200,7 @@ def runT : List Bool → Nat → Nat
 theorem runT_count : ∀ (w : List Bool) (x : Nat), runT w x = x + w.count true
   | [], x => by simp [runT]
   | b :: w, x => by
-    cases b <;> simp [runT, bit, runT_count w x] <;> omega
+    cases b <;> simp [runT, bit, runT_count w x] <;> constructive_linarith
 
 theorem runT_perm {w v : List Bool} (h : List.Perm w v) (x : Nat) : runT w x = runT v x := by
   rw [runT_count, runT_count, h.count_eq]
@@ -215,9 +216,9 @@ def stretchRun (m : R) : List R → R → R
 /-- The composite stretches about m by 1 + (the circle-operation fold of the letters). -/
 theorem stretchRun_eq (m : R) : ∀ (l : List R) (x : R),
     stretchRun m l x = m + (1 + foldCirc l) * (x - m)
-  | [], x => by simp only [stretchRun, foldCirc]; grind
+  | [], x => by simp only [stretchRun, foldCirc]; constructive_ring
   | a :: l, x => by
-    simp only [stretchRun, foldCirc]; rw [stretchRun_eq m l x]; unfold circ; grind
+    simp only [stretchRun, foldCirc]; rw [stretchRun_eq m l x]; unfold circ; constructive_ring
 
 /-- Shared centre ⇒ bag corner: the composite depends only on the bag of letters. -/
 theorem stretchRun_perm (m : R) {l l' : List R} (h : List.Perm l l') (x : R) :

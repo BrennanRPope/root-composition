@@ -30,6 +30,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_1_2__Cube
 import FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp.NSContinuum
 
@@ -45,7 +46,7 @@ theorem mpow_one_nat (n : Nat) : mpow (1 : Nat) n + 1 = 2 ^ n := by
   | succ n ih =>
     show mpow (1 : Nat) n + 1 + mpow (1 : Nat) n * 1 + 1 = 2 ^ (n + 1)
     rw [Nat.pow_succ, ← ih, Nat.mul_one]
-    omega
+    constructive_linarith
 
 /-- Doubling the side of an n-dimensional box of side 2ʲ multiplies its cells by 2ⁿ. -/
 theorem box_doubles (n j : Nat) : 2 ^ (n * (j + 1)) = 2 ^ (n * j) * 2 ^ n := by
@@ -57,7 +58,7 @@ theorem box_doubles (n j : Nat) : 2 ^ (n * (j + 1)) = 2 ^ (n * j) * 2 ^ n := by
 theorem annulus_cells (n j : Nat) :
     2 ^ (n * (j + 1)) - 2 ^ (n * j) = 2 ^ (n * j) * mpow (1 : Nat) n := by
   have h := mpow_one_nat n
-  have e : mpow (1 : Nat) n = 2 ^ n - 1 := by omega
+  have e : mpow (1 : Nat) n = 2 ^ n - 1 := by constructive_linarith
   rw [box_doubles, e, Nat.mul_sub_one]
 
 /-- **The annulus is graded by the cube's layers.** 2ⁿ − 1 = Σ_{k=1..n} C(n,k):
@@ -71,7 +72,7 @@ theorem annulus_graded (n : Nat) :
   have two : (1 + 1 : Int) = 2 := rfl
   rw [two] at hb
   rw [hb, hc]
-  omega
+  constructive_linarith
 
 /-! ## 2. The fan of scaling rays
 
@@ -95,11 +96,11 @@ theorem onRay_trans {n A n' A' n'' A'' : Int} (hne : n' + 2 ≠ 0)
     (h1 : onRay n A n' A') (h2 : onRay n' A' n'' A'') : onRay n A n'' A'' := by
   unfold onRay at *
   have h : (A * (n'' + 2)) * (n' + 2) = (A'' * (n + 2)) * (n' + 2) := by
-    calc (A * (n'' + 2)) * (n' + 2) = (A * (n' + 2)) * (n'' + 2) := by grind
+    calc (A * (n'' + 2)) * (n' + 2) = (A * (n' + 2)) * (n'' + 2) := by constructive_ring
       _ = (A' * (n + 2)) * (n'' + 2) := by rw [h1]
-      _ = (A' * (n'' + 2)) * (n + 2) := by grind
+      _ = (A' * (n'' + 2)) * (n + 2) := by constructive_ring
       _ = (A'' * (n' + 2)) * (n + 2) := by rw [h2]
-      _ = (A'' * (n + 2)) * (n' + 2) := by grind
+      _ = (A'' * (n + 2)) * (n' + 2) := by constructive_ring
   exact Int.eq_of_mul_eq_mul_right hne h
 
 /-- Lions' 3D threshold α = 5/4 is on the same ray as 2D Navier–Stokes (α = 1):
@@ -154,7 +155,7 @@ def gain (c a : Nat → Int) : Nat → Int
 /-- The gain is aⱼ times the model's nonlinear term. -/
 theorem gain_is_model (c a : Nat → Int) (j : Nat) :
     gain c a (j + 1) = a (j + 1) * (c j * a j ^ 2 - c (j + 1) * a (j + 1) * a (j + 2)) := by
-  simp only [gain, flux]; grind
+  simp only [gain, flux]; constructive_ring
 
 /-- **Energy only moves.** Summed over shells 0..N, the nonlinear gains telescope
     to minus the flux out of the top shell. -/
@@ -164,7 +165,7 @@ theorem energy_telescopes (c a : Nat → Int) : ∀ N, ssum (gain c a) (N + 1) =
     show ssum (gain c a) (N + 1) + gain c a (N + 1) = -(flux c a (N + 1))
     rw [energy_telescopes c a N]
     simp only [gain]
-    omega
+    constructive_linarith
 
 /-! ## 5. The empty stretching corner of planar flow
 

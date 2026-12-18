@@ -28,6 +28,7 @@
 import FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat3
 import FusedAlgebra.Topics.Fermat.Lean_6_5_1__Fermat4
 import FusedAlgebra.Topics.Fermat.Lean_6_5_1__FreyPieces
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 open CircleOp
 open CircleOp.Cube (IsPrime)
@@ -46,7 +47,7 @@ theorem prime_dvd_of_dvd_pow {q : Nat} (hq : IsPrime q) {x : Int} :
       exfalso
       rw [Int.pow_zero, Int.ofNat_dvd_left] at h
       have := Nat.le_of_dvd (by decide) h
-      have := hq.1; simp at *; omega
+      have := hq.1; simp at *; constructive_linarith
   | n + 1, h => by
       rw [Int.pow_succ] at h
       rcases euclid_int hq h with h1 | h1
@@ -67,7 +68,7 @@ theorem gcd_one_of_no_prime {a c : Int} (ha : a ≠ 0)
 
 /-- x divides x^p for p ≥ 1. -/
 theorem dvd_self_pow (x : Int) {p : Nat} (hp : 1 ≤ p) : x ∣ x ^ p := by
-  obtain ⟨m, rfl⟩ : ∃ m, p = m + 1 := ⟨p - 1, by omega⟩
+  obtain ⟨m, rfl⟩ : ∃ m, p = m + 1 := ⟨p - 1, by constructive_linarith⟩
   rw [Int.pow_succ]; exact Int.dvd_mul_left _ _
 
 /-- In a solution a^p + b^p = c^p with gcd(a, b) = 1, also gcd(a, c) = 1. -/
@@ -76,7 +77,7 @@ theorem cop_left {p : Nat} {a b c : Int} (ha : a ≠ 0) (hcop : Int.gcd a b = 1)
   apply gcd_one_of_no_prime ha
   intro q hq hqa hqc
   have hb : (q : Int) ∣ b ^ p := by
-    have : b ^ p = c ^ p - a ^ p := by omega
+    have : b ^ p = c ^ p - a ^ p := by constructive_linarith
     rw [this]
     exact Int.dvd_sub (Int.dvd_trans hqc (dvd_self_pow c hp))
       (Int.dvd_trans hqa (dvd_self_pow a hp))
@@ -84,7 +85,7 @@ theorem cop_left {p : Nat} {a b c : Int} (ha : a ≠ 0) (hcop : Int.gcd a b = 1)
   have : q ∣ Int.gcd a b := Nat.dvd_gcd (Int.ofNat_dvd_left.mp hqa) (Int.ofNat_dvd_left.mp hqb)
   rw [hcop] at this
   have := Nat.le_of_dvd (by decide) this
-  have := hq.1; omega
+  have := hq.1; constructive_linarith
 
 /-- Int.gcd only sees absolute values. -/
 theorem gcd_natAbs_congr {a b a' b' : Int} (ha : a'.natAbs = a.natAbs) (hb : b'.natAbs = b.natAbs) :
@@ -100,10 +101,10 @@ theorem normalize_core' {p : Nat} (hp : p % 2 = 1) {o1 e o2 : Int}
       ∧ a'.natAbs = o1.natAbs ∧ b'.natAbs = e.natAbs := by
   rcases (show o1 % 4 = 3 ∨ o1 % 4 = 1 by omega) with h4 | h4
   · refine ⟨o1, e, -o2, ?_, h4, he, ?_, rfl, rfl⟩
-    · rw [neg_pow_of_odd hp]; omega
+    · rw [neg_pow_of_odd hp]; constructive_linarith
     · simp [Int.natAbs_mul, Int.natAbs_neg]
   · refine ⟨-o1, -e, o2, ?_, by omega, by omega, ?_, Int.natAbs_neg o1, Int.natAbs_neg e⟩
-    · rw [neg_pow_of_odd hp, neg_pow_of_odd hp]; omega
+    · rw [neg_pow_of_odd hp, neg_pow_of_odd hp]; constructive_linarith
     · simp [Int.natAbs_mul, Int.natAbs_neg]
 
 /-- Frey normalization keeping gcd(a', b') = 1: the input the Frey curve needs. -/
@@ -111,12 +112,12 @@ theorem frey_normalize_cop {p : Nat} (hp : p % 2 = 1) (h5 : 5 ≤ p) {a b c : In
     (hcop : Int.gcd a b = 1) (habc : a * b * c ≠ 0) (h : a ^ p + b ^ p = c ^ p) :
     ∃ a' b' c' : Int, a' ^ p + b' ^ p = c' ^ p ∧ a' % 4 = 3 ∧ b' % 2 = 0
       ∧ Int.gcd a' b' = 1 ∧ a' * b' * c' ≠ 0 ∧ (32 : Int) ∣ b' ^ p := by
-  have hp1 : 1 ≤ p := by omega
+  have hp1 : 1 ≤ p := by constructive_linarith
   have ha0 : a ≠ 0 := fun e => habc (by rw [e]; simp)
   have hb0 : b ≠ 0 := fun e => habc (by rw [e]; simp)
   have hac : Int.gcd a c = 1 := cop_left ha0 hcop h hp1
   have hbc : Int.gcd b c = 1 :=
-    cop_left hb0 (by rw [Int.gcd_comm]; exact hcop) (by omega) hp1
+    cop_left hb0 (by rw [Int.gcd_comm]; exact hcop) (by constructive_linarith) hp1
   have ha := int_pow_emod_two a hp1
   have hb := int_pow_emod_two b hp1
   have hc := int_pow_emod_two c hp1
@@ -139,19 +140,19 @@ theorem frey_normalize_cop {p : Nat} (hp : p % 2 = 1) (h5 : 5 ≤ p) {a b c : In
   rcases (show (a % 2 = 0 ∧ b % 2 = 1 ∧ c % 2 = 1) ∨ (a % 2 = 1 ∧ b % 2 = 0)
       ∨ (a % 2 = 1 ∧ b % 2 = 1 ∧ c % 2 = 0) by omega) with ⟨h1, h2, h3⟩ | ⟨h1, h2⟩ | ⟨h1, h2, h3⟩
   · obtain ⟨a', b', c', e1, e2, e3, e4, e5, e6⟩ :=
-      normalize_core' hp h2 h1 (o2 := -c) (by rw [hnc]; omega)
+      normalize_core' hp h2 h1 (o2 := -c) (by rw [hnc]; constructive_linarith)
     refine ⟨a', b', c', e1, e2, e3, ?_, ?_⟩
-    · rw [e4]; simp [Int.natAbs_mul, Int.natAbs_neg]; grind
+    · rw [e4]; simp [Int.natAbs_mul, Int.natAbs_neg]; constructive_ring
     · rw [gcd_natAbs_congr e5 e6, Int.gcd_comm]; exact hcop
   · obtain ⟨a', b', c', e1, e2, e3, e4, e5, e6⟩ :=
-      normalize_core' hp h1 h2 (o2 := -c) (by rw [hnc]; omega)
+      normalize_core' hp h1 h2 (o2 := -c) (by rw [hnc]; constructive_linarith)
     refine ⟨a', b', c', e1, e2, e3, ?_, ?_⟩
     · rw [e4]; simp [Int.natAbs_mul, Int.natAbs_neg]
     · rw [gcd_natAbs_congr e5 e6]; exact hcop
   · obtain ⟨a', b', c', e1, e2, e3, e4, e5, e6⟩ :=
-      normalize_core' hp h1 (show (-c) % 2 = 0 by omega) (o2 := b) (by rw [hnc]; omega)
+      normalize_core' hp h1 (show (-c) % 2 = 0 by omega) (o2 := b) (by rw [hnc]; constructive_linarith)
     refine ⟨a', b', c', e1, e2, e3, ?_, ?_⟩
-    · rw [e4]; simp [Int.natAbs_mul, Int.natAbs_neg]; grind
+    · rw [e4]; simp [Int.natAbs_mul, Int.natAbs_neg]; constructive_ring
     · rw [gcd_natAbs_congr e5 (e6.trans (Int.natAbs_neg c))]; exact hac
 
 /-- The one deep statement: no normalized coprime Fermat solution for a prime p ≥ 5
@@ -165,9 +166,9 @@ def NoFreyCurve : Prop :=
 theorem flt_of_no_frey_curve (H : NoFreyCurve) : ∀ n, 3 ≤ n → FLT n := by
   apply flt_of_prime_case
   intro p hp h5
-  apply flt_of_coprime (by omega)
+  apply flt_of_coprime (by constructive_linarith)
   intro x y z hx hy hcop hxyz
-  have hodd : p % 2 = 1 := prime_ne_two_odd hp (by omega)
+  have hodd : p % 2 = 1 := prime_ne_two_odd hp (by constructive_linarith)
   have hI : (x : Int) ^ p + (y : Int) ^ p = (z : Int) ^ p := by exact_mod_cast hxyz
   have hg : Int.gcd (x : Int) (y : Int) = 1 := by
     rw [Int.gcd_natCast_natCast]; exact hcop
@@ -175,8 +176,8 @@ theorem flt_of_no_frey_curve (H : NoFreyCurve) : ∀ n, 3 ≤ n → FLT n := by
     intro e
     have hz0 : z = 0 := by exact_mod_cast e
     subst hz0
-    rw [Nat.zero_pow (by omega)] at hxyz
-    have : x ^ p = 0 := by omega
+    rw [Nat.zero_pow (by constructive_linarith)] at hxyz
+    have : x ^ p = 0 := by constructive_linarith
     exact hx (Nat.pow_eq_zero.mp this).1
   have habc : (x : Int) * (y : Int) * (z : Int) ≠ 0 := by
     have hx' : (x : Int) ≠ 0 := by exact_mod_cast hx

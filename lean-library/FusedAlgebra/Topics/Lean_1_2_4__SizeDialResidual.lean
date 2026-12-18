@@ -34,6 +34,7 @@
   not proved here.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace SizeDialResidual
 
@@ -55,19 +56,19 @@ variable {R : Type} [Lean.Grind.CommRing R]
     weighted union dial: the gap is t·s·w·(w − 1). -/
 theorem weighted_merge_gap (t s w : R) :
     circ (t * w) (s * w) = circ t s * w + t * s * w * (w - 1) := by
-  simp only [circ]; grind
+  simp only [circ]; constructive_ring
 
 /-- **Only a sharp count commutes.** If w·w = w (w is 0 or 1 in a domain), weighing
     and merging commute. -/
 theorem sharp_weight_commutes (t s w : R) (h : w * w = w) :
     circ (t * w) (s * w) = circ t s * w := by
   rw [weighted_merge_gap]
-  have : t * s * w * (w - 1) = t * s * (w * w - w) := by grind
-  rw [this, h]; grind
+  have : t * s * w * (w - 1) = t * s * (w * w - w) := by constructive_ring
+  rw [this, h]; constructive_ring
 
 /-- Weight 1 is the plain count. -/
 theorem weight_one (t s : R) : circ (t * 1) (s * 1) = circ t s * 1 :=
-  sharp_weight_commutes t s 1 (by grind)
+  sharp_weight_commutes t s 1 (by constructive_ring)
 
 /-- **The half under a twist.** If (1 + k·h)² = 1 + k then k·(h ◯ₖ h) = k. -/
 theorem twisted_half (k h : R) (hh : (1 + k * h) * (1 + k * h) = 1 + k) :
@@ -76,7 +77,7 @@ theorem twisted_half (k h : R) (hh : (1 + k * h) * (1 + k * h) = 1 + k) :
   grind
 
 /-- Dial 1/2 under weight w is the dial w/2: the uniform dial and the weight multiply. -/
-theorem stacked_dials (t w : R) : 1 + t * w = 1 + w * t := by grind
+theorem stacked_dials (t w : R) : 1 + t * w = 1 + w * t := by constructive_ring
 
 end Weight
 
@@ -91,8 +92,8 @@ theorem distinct_times_doubled (l : List R) :
     prodL (l.map (fun x => 1 + x)) * prodL (l.map (fun x => 1 - x))
       = prodL (l.map (fun x => 1 - x * x)) := by
   induction l with
-  | nil => simp only [List.map, prodL]; grind
-  | cons a l ih => simp only [List.map, prodL]; rw [← ih]; grind
+  | nil => simp only [List.map, prodL]; constructive_ring
+  | cons a l ih => simp only [List.map, prodL]; rw [← ih]; constructive_ring
 
 /-- Sum f(1) + … + f(n). -/
 def S (f : Nat → R) : Nat → R
@@ -118,32 +119,32 @@ theorem S2_eq_S (f : Nat → R) (N : Nat) : S2 f N = S f (2 * N) := by
   induction N with
   | zero => rfl
   | succ n ih =>
-    have h : 2 * (n + 1) = (2 * n + 1) + 1 := by omega
+    have h : 2 * (n + 1) = (2 * n + 1) + 1 := by constructive_linarith
     rw [h]; simp only [S2, S]; rw [ih]
 
 /-- **The finite η–ζ law.** Alternating sum = plain sum − 2 × even terms. -/
 theorem alt_eq_sum_sub_evens (f : Nat → R) (N : Nat) :
     A f N = S2 f N - 2 * E f N := by
   induction N with
-  | zero => simp only [A, S2, E]; grind
-  | succ n ih => simp only [A, S2, E]; rw [ih]; grind
+  | zero => simp only [A, S2, E]; constructive_ring
+  | succ n ih => simp only [A, S2, E]; rw [ih]; constructive_ring
 
 /-- If doubling scales a weight by c, the even terms are c times the first half. -/
 theorem evens_scale (f : Nat → R) (c : R) (hc : ∀ n, f (2 * n) = c * f n) (N : Nat) :
     E f N = c * S f N := by
   induction N with
-  | zero => simp only [E, S]; grind
+  | zero => simp only [E, S]; constructive_ring
   | succ n ih =>
     simp only [E, S]; rw [ih]
     have : f (2 * n + 2) = c * f (n + 1) := by
-      have := hc (n + 1); rwa [show 2 * (n + 1) = 2 * n + 2 by omega] at this
-    rw [this]; grind
+      have := hc (n + 1); rwa [show 2 * (n + 1) = 2 * n + 2 by constructive_linarith] at this
+    rw [this]; constructive_ring
 
 /-- **Doubling law (η = (1 − 2c)·ζ in finite form).** With c = 2^(−s): the
     "at most once" share is the whole minus twice c times the first half. -/
 theorem alt_doubling (f : Nat → R) (c : R) (hc : ∀ n, f (2 * n) = c * f n) (N : Nat) :
     A f N = S f (2 * N) - 2 * c * S f N := by
-  rw [alt_eq_sum_sub_evens, S2_eq_S, evens_scale f c hc]; grind
+  rw [alt_eq_sum_sub_evens, S2_eq_S, evens_scale f c hc]; constructive_ring
 
 /-- Geometric sum 1 + x + … + x^m. -/
 def geo (x : R) : Nat → R
@@ -154,7 +155,7 @@ def geo (x : R) : Nat → R
     "at most once", m → ∞ is full repetition. -/
 theorem at_most_m (x : R) (m : Nat) : (1 - x) * geo x m = 1 - x ^ (m + 1) := by
   induction m with
-  | zero => simp only [geo]; rw [Semiring.pow_succ, Semiring.pow_zero]; grind
+  | zero => simp only [geo]; rw [Semiring.pow_succ, Semiring.pow_zero]; constructive_ring
   | succ m ih =>
     simp only [geo]
     have e : x ^ (m + 1 + 1) = x ^ (m + 1) * x := Semiring.pow_succ x (m + 1)
@@ -162,7 +163,7 @@ theorem at_most_m (x : R) (m : Nat) : (1 - x) * geo x m = 1 - x ^ (m + 1) := by
 
 /-- m = 1 is the circle-operation factor. -/
 theorem at_most_one (x : R) : geo x 1 = 1 + x := by
-  simp only [geo]; rw [Semiring.pow_succ, Semiring.pow_zero]; grind
+  simp only [geo]; rw [Semiring.pow_succ, Semiring.pow_zero]; constructive_ring
 
 end Residual
 
@@ -185,27 +186,27 @@ end
 theorem prod_plus_even_odd (l : List R) :
     prodL (l.map (fun x => 1 + x)) = ev l + od l := by
   induction l with
-  | nil => simp only [List.map, prodL, ev, od]; grind
-  | cons a l ih => simp only [List.map, prodL, ev, od]; rw [ih]; grind
+  | nil => simp only [List.map, prodL, ev, od]; constructive_ring
+  | cons a l ih => simp only [List.map, prodL, ev, od]; rw [ih]; constructive_ring
 
 theorem prod_minus_even_odd (l : List R) :
     prodL (l.map (fun x => 1 - x)) = ev l - od l := by
   induction l with
-  | nil => simp only [List.map, prodL, ev, od]; grind
-  | cons a l ih => simp only [List.map, prodL, ev, od]; rw [ih]; grind
+  | nil => simp only [List.map, prodL, ev, od]; constructive_ring
+  | cons a l ih => simp only [List.map, prodL, ev, od]; rw [ih]; constructive_ring
 
 /-- **Class group of order 2.** The principal part (even number of non-principal
     primes) is half of ∏(1 + x) + ∏(1 − x): the sign dial is the missing piece. -/
 theorem even_half (l : List R) :
     prodL (l.map (fun x => 1 + x)) + prodL (l.map (fun x => 1 - x)) = 2 * ev l := by
-  rw [prod_plus_even_odd, prod_minus_even_odd]; grind
+  rw [prod_plus_even_odd, prod_minus_even_odd]; constructive_ring
 
 theorem two_sign_dials (x y : R) : (1 + x) * (1 + y) + (1 - x) * (1 - y) = 2 * (1 + x * y) := by
-  grind
+  constructive_ring
 
 /-- Two non-principal primes make a principal product (the xy term), one alone does not. -/
 theorem two_sign_dials_example (x y : R) : ev [x, y] = 1 + x * y := by
-  simp only [ev, od]; grind
+  simp only [ev, od]; constructive_ring
 
 end Signs
 

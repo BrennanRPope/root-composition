@@ -15,6 +15,7 @@
   statement changed.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Genetics
 open CircleOp
@@ -31,35 +32,35 @@ variable {R : Type} [Lean.Grind.CommRing R]
 /-! ## 1. Haldane -/
 
 /-- No interference: r₁₂ = r₁ + r₂ − 2r₁r₂, the dial at k = −2. -/
-theorem haldane (r₁ r₂ : R) : r₁ + r₂ - 2 * r₁ * r₂ = circK (-2) r₁ r₂ := by unfold circK; grind
+theorem haldane (r₁ r₂ : R) : r₁ + r₂ - 2 * r₁ * r₂ = circK (-2) r₁ r₂ := by unfold circK; constructive_ring
 
 /-- The lift of dial −2 is 1 − 2r, so 1 − 2r multiplies along the chromosome. -/
 theorem haldane_lift (r₁ r₂ : R) : 1 - 2 * circK (-2) r₁ r₂ = (1 - 2 * r₁) * (1 - 2 * r₂) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- In the coordinate u = −2r Haldane is the plain circle operation (called mult-add before 1.0). -/
 theorem haldane_star (r₁ r₂ : R) : -2 * circK (-2) r₁ r₂ = (-2 * r₁) ◯ (-2 * r₂) := by
-  unfold circK circ; grind
+  unfold circK circ; constructive_ring
 
 /-- Three intervals: the lift is a product of three factors. -/
 theorem haldane_three (r₁ r₂ r₃ : R) :
     1 - 2 * circK (-2) (circK (-2) r₁ r₂) r₃ = (1 - 2 * r₁) * (1 - 2 * r₂) * (1 - 2 * r₃) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-! ## 2. Interference -/
 
 /-- With double-recombinant frequency d₁₂ = c·r₁·r₂, the outer recombination fraction is the
     dial at k = −2c. -/
 theorem interference (c r₁ r₂ : R) : r₁ + r₂ - 2 * (c * r₁ * r₂) = circK (-2 * c) r₁ r₂ := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- Complete interference (c = 0) is plain addition of map lengths. -/
-theorem complete_interference (r₁ r₂ : R) : circK (-2 * 0) r₁ r₂ = r₁ + r₂ := by unfold circK; grind
+theorem complete_interference (r₁ r₂ : R) : circK (-2 * 0) r₁ r₂ = r₁ + r₂ := by unfold circK; constructive_ring
 
 /-! ## 4. Gene–environment risk -/
 
 /-- The interaction contrast (RERI) is the dial times the two excess risks. -/
-theorem reri (k e₁ e₂ : R) : circK k e₁ e₂ - e₁ - e₂ = k * (e₁ * e₂) := by unfold circK; grind
+theorem reri (k e₁ e₂ : R) : circK k e₁ e₂ - e₁ - e₂ = k * (e₁ * e₂) := by unfold circK; constructive_ring
 
 -- LIBRARY: risk_multiplicative (k = 1: relative risks multiply) was an exact twin of LeeYang.edge_gas_free and is removed.
 

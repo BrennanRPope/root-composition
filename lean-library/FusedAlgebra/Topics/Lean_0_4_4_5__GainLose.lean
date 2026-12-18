@@ -1,5 +1,6 @@
 import FusedAlgebra.Topics.Lean_0_9__FractionCore
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 /-
   0.4.4.5 Gain and lose: one knob that builds and breaks number shapes
@@ -146,11 +147,11 @@ variable {R : Type} [CommRing R]
 theorem reading_is_down (φ : R × R → R) (hφ : ∀ x y : R, φ (x, y) = x * φ (1, 0) + y * φ (0, 1))
     (h1 : φ (1, 0) = 1) (a : R × R) : φ a = down (φ (0, 1)) a := by
   have := hφ a.1 a.2
-  simp only [down]; rw [this, h1]; grind
+  simp only [down]; rw [this, h1]; constructive_ring
 
 /-- A reading adds. -/
 theorem down_add (r : R) (a b : R × R) : down r (uadd a b) = down r a + down r b := by
-  simp only [down, uadd]; grind
+  simp only [down, uadd]; constructive_ring
 
 /-- The reading u ↦ r multiplies exactly when r is a root of u's own equation. -/
 theorem down_mul_iff (p q r : R) :
@@ -220,15 +221,15 @@ theorem norm_mul (s : R) (x y : (R × R) × (R × R)) :
   obtain ⟨⟨a1, a2⟩, ⟨b1, b2⟩⟩ := x
   obtain ⟨⟨c1, c2⟩, ⟨d1, d2⟩⟩ := y
   simp only [dnorm, dmul, cmul, cconj]
-  grind
+  constructive_ring
 
 /-- At s = 0 the unit shell contains the whole line (1, t·ℓ): it is no longer a sphere. -/
 theorem shell_line (t : R) : dnorm 0 ((1, 0), (t, 0)) = 1 := by
-  simp only [dnorm]; grind
+  simp only [dnorm]; constructive_ring
 
 /-- The ghost half moves nothing a size can see: at s = 0 the size forgets b. -/
 theorem shell_forgets (a b : R × R) : dnorm 0 (a, b) = dnorm 0 (a, (0, 0)) := by
-  simp only [dnorm]; grind
+  simp only [dnorm]; constructive_ring
 
 /-- For s < 0 the unit shell is bounded: every part of a unit-size value has square at most 1 (scaled by −s on the
     new half). A sphere. -/
@@ -238,10 +239,10 @@ theorem shell_bounded (s : Rat) (hs : s < 0) (x : (Rat × Rat) × (Rat × Rat)) 
   simp only [dnorm] at h ⊢
   have e1 := Moves.Missing.sq_nonneg a1
   have e2 := Moves.Missing.sq_nonneg a2
-  have ns : (0 : Rat) ≤ -s := by grind
+  have ns : (0 : Rat) ≤ -s := by constructive_linarith
   have e3 : (0 : Rat) ≤ (-s) * (b1 * b1) := Rat.mul_nonneg ns (Moves.Missing.sq_nonneg b1)
   have e4 : (0 : Rat) ≤ (-s) * (b2 * b2) := Rat.mul_nonneg ns (Moves.Missing.sq_nonneg b2)
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_linarith
 
 /-! ## E. Averages over mirror choices (complex) -/
 
@@ -273,7 +274,7 @@ theorem scale_unit (e p q : R) (a b : R × R) :
     umul p q (a.1, e * a.2) (b.1, e * b.2)
       = ((umul (e * p) (e * e * q) a b).1, e * (umul (e * p) (e * e * q) a b).2) := by
   obtain ⟨a1, a2⟩ := a; obtain ⟨b1, b2⟩ := b
-  simp only [umul, Prod.mk.injEq]; constructor <;> grind
+  simp only [umul, Prod.mk.injEq]; constructor <;> constructive_ring
 
 /-- The same at a doubling step: multiplying the new half by e carries the system with dial e²·s into the one with
     dial s. Lowering the strength along the new half alone is s going to 0, where the half becomes a ghost
@@ -283,7 +284,7 @@ theorem scale_half (e s : R) (x y : (R × R) × (R × R)) :
       = ((dmul (e * e * s) x y).1, (e * (dmul (e * e * s) x y).2.1, e * (dmul (e * e * s) x y).2.2)) := by
   obtain ⟨⟨a1, a2⟩, ⟨b1, b2⟩⟩ := x
   obtain ⟨⟨c1, c2⟩, ⟨d1, d2⟩⟩ := y
-  simp only [dmul, cmul, cconj, Prod.mk.injEq]; refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> grind
+  simp only [dmul, cmul, cconj, Prod.mk.injEq]; refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> constructive_ring
 
 end Ring
 
@@ -291,7 +292,7 @@ end Ring
 
 /-- Complex (u² = −1): no reading down to fractions. -/
 theorem complex_no_channel (r : Rat) : ¬ (r * r = 0 * r + -1) := by
-  have := Moves.Missing.sq_nonneg r; grind
+  have := Moves.Missing.sq_nonneg r; constructive_linarith
 
 /-- The root-2 field (u² = 2): no reading down to fractions. -/
 theorem root2_no_channel (r : Rat) : ¬ (r * r = 0 * r + 2) := by
@@ -301,19 +302,19 @@ theorem root2_no_channel (r : Rat) : ¬ (r * r = 0 * r + 2) := by
 theorem dual_one_channel (r : Rat) : r * r = 0 * r + 0 ↔ r = 0 := by
   constructor
   · intro h
-    have : r * r = 0 := by grind
+    have : r * r = 0 := by constructive_linarith
     rcases Rat.mul_eq_zero.1 this with h | h <;> exact h
-  · intro h; subst h; grind
+  · intro h; subst h; constructive_ring
 
 /-- Split (u² = 1): exactly two readings, u ↦ 1 and u ↦ −1. -/
 theorem split_two_channels (r : Rat) : r * r = 0 * r + 1 ↔ r = 1 ∨ r = -1 := by
   constructor
   · intro h
-    have : (r - 1) * (r + 1) = 0 := by grind
+    have : (r - 1) * (r + 1) = 0 := by constructive_linarith
     rcases Rat.mul_eq_zero.1 this with h | h
-    · left; grind
-    · right; grind
-  · intro h; rcases h with h | h <;> subst h <;> grind
+    · left; constructive_linarith
+    · right; constructive_linarith
+  · intro h; rcases h with h | h <;> subst h <;> constructive_ring
 
 /-! ## C. Two cells (axiom 7's joint) -/
 
@@ -340,13 +341,13 @@ theorem pair_readings (r : Rat × Rat) (h : cmul r r = (-1, 0)) : r = (0, 1) ∨
   simp only [cmul] at h
   have h1 := congrArg Prod.fst h; have h2 := congrArg Prod.snd h
   simp only at h1 h2
-  have huv : u * v = 0 := by grind
+  have huv : u * v = 0 := by constructive_linarith
   rcases Rat.mul_eq_zero.1 huv with hu | hv
   · subst hu
-    have : (v - 1) * (v + 1) = 0 := by grind
+    have : (v - 1) * (v + 1) = 0 := by constructive_linarith
     rcases Rat.mul_eq_zero.1 this with h | h
-    · left; congr 1; grind
-    · right; congr 1; grind
+    · left; congr 1; constructive_linarith
+    · right; congr 1; constructive_linarith
   · subst hv; have := Moves.Missing.sq_nonneg u; grind
 
 /-! ## D. Picking a direction, and the quaternion pair -/
@@ -360,7 +361,7 @@ theorem commutes_with_i_iff (x : Rat × Rat × Rat × Rat) :
   · intro h
     have h3 := congrArg (fun t => t.2.2.1) h; have h4 := congrArg (fun t => t.2.2.2) h
     simp only at h3 h4
-    exact ⟨by grind, by grind⟩
+    exact ⟨by constructive_linarith, by constructive_linarith⟩
   · intro ⟨h3, h4⟩; subst h3; subst h4; simp only [Prod.mk.injEq]; grind
 
 /-- Two quaternion cells: a reading that keeps cell A must send B's i to a value r that commutes with A's i and j
@@ -374,11 +375,11 @@ theorem quaternion_pair_no_reading :
   have j2 := congrArg (fun t => t.2.1) hj
   have s1 := congrArg (fun t => t.1) hsq
   simp only at i3 i4 j2 s1
-  have hc : c = 0 := by grind
-  have hd : d = 0 := by grind
+  have hc : c = 0 := by constructive_linarith
+  have hd : d = 0 := by constructive_linarith
   have hb : b = 0 := by grind
   subst hb; subst hc; subst hd
-  have := Moves.Missing.sq_nonneg a; grind
+  have := Moves.Missing.sq_nonneg a; constructive_linarith
 
 /-- Quaternions averaged over turns by 1, i, j, k (g·q·ḡ) give 4 × their plain part. -/
 theorem quat_average (q : Rat × Rat × Rat × Rat) :
@@ -399,7 +400,7 @@ theorem quat_correlated (q p : Rat × Rat × Rat × Rat) :
 
 /-- (λ − 1)² = (t − 2)·λ: the step direction is a ghost exactly at t = 2, no pull. -/
 theorem tick_ghost {R : Type} [CommRing R] (t : R) : umul t (-1) (-1, 1) (-1, 1) = (0, t - 2) := by
-  simp only [umul, Prod.mk.injEq]; constructor <;> grind
+  simp only [umul, Prod.mk.injEq]; constructor <;> constructive_ring
 
 /-- With no pull (t = 2) the tick's ghost squares to zero. -/
 theorem tick_ghost_no_pull {R : Type} [CommRing R] : umul (2 : R) (-1) (-1, 1) (-1, 1) = (0, 0) := by
@@ -417,8 +418,8 @@ theorem tick_channel_int (t : Int) : (∃ r : Int, r * r = t * r + -1) ↔ t = 2
     · left; subst h1; grind
     · right; subst h1; grind
   · intro h; rcases h with h | h
-    · exact ⟨1, by subst h; grind⟩
-    · exact ⟨-1, by subst h; grind⟩
+    · exact ⟨1, by subst h; constructive_ring⟩
+    · exact ⟨-1, by subst h; constructive_ring⟩
 
 /-- Over fractions too: a whole-number tick has a fraction reading iff t = 2 or t = −2. -/
 theorem tick_channel_rat (t : Int) : (∃ r : Rat, r * r = (t : Rat) * r + -1) ↔ t = 2 ∨ t = -2 := by
@@ -434,14 +435,14 @@ theorem tick_channel_rat (t : Int) : (∃ r : Rat, r * r = (t : Rat) * r + -1) �
       rw [hr] at h
       have : ((r.num : Rat) / r.den) * ((r.num : Rat) / r.den) * ((r.den : Rat) * r.den)
           = (t : Rat) * ((r.num : Rat) / r.den) * ((r.den : Rat) * r.den) - (r.den : Rat) * r.den := by
-        rw [h]; grind
+        rw [h]; constructive_ring
       have e1 : ((r.num : Rat) / r.den) * ((r.num : Rat) / r.den) * ((r.den : Rat) * r.den)
           = (r.num : Rat) * r.num := by
         rw [Rat.div_def]; grind
       have e2 : (t : Rat) * ((r.num : Rat) / r.den) * ((r.den : Rat) * r.den)
           = (t : Rat) * r.num * r.den := by
         rw [Rat.div_def]; grind
-      grind
+      constructive_linarith
     have keyZ : r.num * r.num - t * r.num * (r.den : Int) + (r.den : Int) * r.den = 0 := by
       have : ((r.num * r.num - t * r.num * (r.den : Int) + (r.den : Int) * r.den : Int) : Rat) = 0 := by
         push_cast; exact key
@@ -460,7 +461,7 @@ theorem tick_channel_rat (t : Int) : (∃ r : Rat, r * r = (t : Rat) * r + -1) �
       rwa [g] at this
     have den1 : r.den = 1 := Nat.eq_one_of_dvd_one d2
     have hz : r.num * r.num = t * r.num + -1 := by
-      rw [den1] at keyZ; simp at keyZ; grind
+      rw [den1] at keyZ; simp at keyZ; constructive_linarith
     exact (tick_channel_int t).1 ⟨r.num, hz⟩
   · intro h; rcases h with h | h
     · exact ⟨1, by subst h; grind⟩

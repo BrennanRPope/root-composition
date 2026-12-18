@@ -9,6 +9,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_2_1__Rungs
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace DarkSector
 
@@ -20,21 +21,21 @@ Light stretched by 1+z₁ and then by 1+z₂ is stretched by (1+z₁)(1+z₂).  
 Geometrically: the (1+z₁)×(1+z₂) rectangle = unit square + two strips z₁, z₂ + corner z₁z₂.
 Blueshifts (negative z) are covered by `redshifts_fuse` on the general-relativity page (4.2.1),
 proved over every rational. -/
-theorem redshift_compose (z₁ z₂ : Nat) : (1 + z₁) * (1 + z₂) = 1 + circ z₁ z₂ := by unfold circ; grind
+theorem redshift_compose (z₁ z₂ : Nat) : (1 + z₁) * (1 + z₂) = 1 + circ z₁ z₂ := by unfold circ; constructive_ring
 /-- n equal stretches: (1+z)^n = 1 + (z ◯ z ◯ … ◯ z). -/
 theorem redshift_power (z n : Nat) : (1 + z) ^ n = 1 + mpow z n := by
   induction n with
   | zero => simp [mpow]
-  | succ n ih => rw [Nat.pow_succ, ih, mpow]; unfold circ; grind
+  | succ n ih => rw [Nat.pow_succ, ih, mpow]; unfold circ; constructive_ring
 /-! ## 2. Matter dilutes as the circle-operation cube of redshift
 (1+z)³ = 1 + 3z + 3z² + z³ : unit cube, three slabs, three bars, one small cube (Pascal layers 1,3,3,1). -/
-theorem cube_layers (z : Nat) : (1 + z) ^ 3 = 1 + 3 * z + 3 * z ^ 2 + z ^ 3 := by grind
+theorem cube_layers (z : Nat) : (1 + z) ^ 3 = 1 + 3 * z + 3 * z ^ 2 + z ^ 3 := by constructive_ring
 theorem cube_is_mpow3 (z : Nat) : mpow z 3 = 3 * z + 3 * z ^ 2 + z ^ 3 := by
-  have h := redshift_power z 3; rw [cube_layers] at h; omega
+  have h := redshift_power z 3; rw [cube_layers] at h; constructive_linarith
 /-- Flat ΛCDM, exactly:  Ωm(1+z)³ + (1-Ωm) = 1 + Ωm·(z ◯ z ◯ z).
 The cosmological constant is the unit cube; matter is the weighted shell of the (1+z) cube around it. -/
 theorem lcdm_is_weighted_cube (Om z : Rat) :
-    Om * (1 + z) ^ 3 + (1 - Om) = 1 + Om * (3 * z + 3 * z ^ 2 + z ^ 3) := by grind
+    Om * (1 + z) ^ 3 + (1 - Om) = 1 + Om * (3 * z + 3 * z ^ 2 + z ^ 3) := by constructive_ring
 
 /-! ## 3. Constant expansion rate = growth fractions that compose by the circle operation (rung 2)
 If the fractional growth A(t) over a time t satisfies A(t+s) = A(t) ◯ A(s), the scale factor 1+A grows
@@ -42,7 +43,7 @@ exponentially: 1 + A(t) = (1 + A(1))^t.  That is de Sitter expansion, the cosmol
 theorem circ_growth_is_exponential (A : Nat → Nat) (hA : ∀ t s, A (t + s) = circ (A t) (A s)) :
     ∀ t, A t + 1 = (A 1 + 1) ^ t := by
   have h0 : A 0 = 0 := by
-    have := hA 0 0; simp [circ] at this; grind
+    have := hA 0 0; simp [circ] at this; constructive_linarith
   intro t
   induction t with
   | zero => simp [h0]
@@ -68,12 +69,12 @@ theorem pow_growth_trivial (a : Nat → Nat) (h0 : a 0 = 1) (ha : ∀ t s, a (t 
 /-! ## 5. Why the circle operation of gravity points the wrong way
 Combining non-negative pulls by the circle operation never gives less than their sum, and the extra is exactly the
 product: a corner rectangle a·b.  For many pieces the extra only grows. -/
-theorem circ_ge_add (a b : Nat) : a + b ≤ circ a b := by unfold circ; omega
+theorem circ_ge_add (a b : Nat) : a + b ≤ circ a b := by unfold circ; constructive_linarith
 theorem foldCirc_ge_sum : ∀ l : List Nat, l.sum ≤ foldCirc l
   | [] => by simp [foldCirc]
   | x :: xs => by
       have ih := foldCirc_ge_sum xs
-      simp only [List.sum_cons, foldCirc]; unfold circ; omega
+      simp only [List.sum_cons, foldCirc]; unfold circ; constructive_linarith
 /-- The corner is at most a quarter of the square on the sum:  4ab ≤ (a+b)².
 In units of the scale s, the extra pull relative to the plain sum is at most (a+b)/4 of it, so it fades as
 the fields weaken.  Dark matter shows up in exactly the opposite place: where fields are weakest. -/
@@ -82,8 +83,8 @@ theorem corner_le_quarter (a b : Int) : 4 * (a * b) ≤ (a + b) ^ 2 := by
     rcases Int.le_total 0 (a - b) with h | h
     · exact Int.mul_nonneg h h
     · exact Int.mul_nonneg_of_nonpos_of_nonpos h h
-  have e : (a + b) ^ 2 = (a - b) * (a - b) + 4 * (a * b) := by grind
-  omega
+  have e : (a + b) ^ 2 = (a - b) * (a - b) + 4 * (a * b) := by constructive_ring
+  constructive_linarith
 
 /-! ## 6. MOND's simple interpolation is the circle inverse (up to sign)
 The circle inverse of x is y = -x/(1+x):  x ◯ y = 0.  MOND's "simple" μ(x) = x/(1+x) is exactly -y.

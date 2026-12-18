@@ -22,6 +22,7 @@
   (namespace CircleOp.NegativeOdds, the library's convention; no proof changed).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp.NegativeOdds
 
@@ -49,7 +50,7 @@ theorem odds_union (p q : K) (hp : 1 - p ≠ 0) (hq : 1 - q ≠ 0) :
   unfold odds circ; grind
 
 /-- The wall swallows every stack. -/
-theorem wall_absorbs (s : K) : circ (-1) s = -1 := by unfold circ; grind
+theorem wall_absorbs (s : K) : circ (-1) s = -1 := by unfold circ; constructive_ring
 
 /-- The complement mirror fixes the wall. -/
 theorem mirror_fixes_wall : (1 : K) / (-1) = -1 := by grind
@@ -77,10 +78,10 @@ theorem rewind_rewind (t : K) (h : 1 + t ≠ 0) : rewind (rewind t) = t := by
   unfold rewind; grind
 
 /-- Example: a −1/3 "chance" cancels a 1/4 chance (p + q − pq = 0). -/
-theorem anti_chance_example : (1/4 : Rat) + (-1/3) - (1/4) * (-1/3) = 0 := by grind
+theorem anti_chance_example : (1/4 : Rat) + (-1/3) - (1/4) * (-1/3) = 0 := by constructive_linarith
 
 /-- 200% twice is never: t = −2 is its own undo. -/
-theorem two_hundred_twice : circ (-2 : K) (-2) = 0 := by unfold circ; grind
+theorem two_hundred_twice : circ (-2 : K) (-2) = 0 := by unfold circ; constructive_ring
 
 theorem prob_minus_two (h : (1 : K) + (-2) ≠ 0) : prob (-2 : K) = 2 := by
   unfold prob; grind
@@ -88,8 +89,8 @@ theorem prob_minus_two (h : (1 : K) + (-2) ≠ 0) : prob (-2 : K) = 2 := by
 /-- Two items past the wall give a positive lift (the sign bit cancels in pairs). -/
 theorem past_wall_pair (a b : Rat) (ha : a < -1) (hb : b < -1) : 0 < 1 + circ a b := by
   rw [circ_lift]
-  have h : 0 < (-(1 + a)) * (-(1 + b)) := Rat.mul_pos (by grind) (by grind)
-  grind
+  have h : 0 < (-(1 + a)) * (-(1 + b)) := Rat.mul_pos (by constructive_linarith) (by constructive_linarith)
+  constructive_linarith
 
 /-! ## 3. Six maps, three special points -/
 
@@ -107,10 +108,10 @@ theorem turn_order_three (t : K) (h0 : t ≠ 0) (h1 : 1 + t ≠ 0) : turn (turn 
 theorem prob_third (t : K) (h0 : t ≠ 0) (h1 : 1 + t ≠ 0) : prob (-1 - t) = 1 / prob t := by
   unfold prob; grind
 
-theorem third_involution (t : K) : -1 - (-1 - t) = t := by grind
+theorem third_involution (t : K) : -1 - (-1 - t) = t := by constructive_ring
 
 /-- The third involution swaps never and the wall. -/
-theorem third_swaps : (-1 - (0 : K) = -1) ∧ (-1 - (-1 : K) = 0) := by constructor <;> grind
+theorem third_swaps : (-1 - (0 : K) = -1) ∧ (-1 - (-1 : K) = 0) := by constructor <;> constructive_ring
 
 /-- Rewind fixes never and the 200% point. -/
 theorem rewind_fixed : rewind (0 : K) = 0 ∧ ((1 : K) + (-2) ≠ 0 → rewind (-2 : K) = -2) := by
@@ -134,7 +135,7 @@ structure Kept (K : Type) where
 def Kept.mul (a b : Kept K) : Kept K := ⟨a.c * b.c, a.n + b.n⟩
 
 theorem kept_comm (a b : Kept K) : Kept.mul a b = Kept.mul b a := by
-  unfold Kept.mul; congr 1 <;> grind
+  unfold Kept.mul; congr 1 <;> constructive_ring
 
 theorem kept_assoc (a b c : Kept K) : Kept.mul (Kept.mul a b) c = Kept.mul a (Kept.mul b c) := by
   unfold Kept.mul; congr 1 <;> grind

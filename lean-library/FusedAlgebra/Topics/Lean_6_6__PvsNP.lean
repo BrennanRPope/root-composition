@@ -43,6 +43,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.QAcross.Lean_7_4_4__QDial
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace PvsNP
 open CircleOp
@@ -98,7 +99,7 @@ def sAdd (a b : R) : R := a + b + 1
 
 /-- The shift carries sAdd to +. -/
 theorem sAdd_lift (a b : R) : 1 + sAdd a b = (1 + a) + (1 + b) := by
-  unfold sAdd; grind
+  unfold sAdd; constructive_ring
 
 -- `circ_sAdd_distrib` (On the shifted ruler, ◯ distributes over sAdd (the semiring law, moved by x ↦ 1 + x)): same statement as `RungOneLineage.multAdd_sAdd_distrib_from_unified`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -137,17 +138,17 @@ open Circ
 theorem eval_from_shift (env : Nat → R) (C : Circ R) :
     eval env C = 1 + evalS (fun i => env i - 1) (mapC (fun c => c - 1) C) := by
   induction C with
-  | var _ => simp only [eval, evalS, mapC]; grind
-  | const _ => simp only [eval, evalS, mapC]; grind
+  | var _ => simp only [eval, evalS, mapC]; constructive_ring
+  | const _ => simp only [eval, evalS, mapC]; constructive_ring
   | add a b iha ihb =>
-    simp only [eval, evalS, mapC]; rw [iha, ihb]; unfold sAdd; grind
+    simp only [eval, evalS, mapC]; rw [iha, ihb]; unfold sAdd; constructive_ring
   | mul a b iha ihb =>
-    simp only [eval, evalS, mapC]; rw [iha, ihb]; unfold circ; grind
+    simp only [eval, evalS, mapC]; rw [iha, ihb]; unfold circ; constructive_ring
 
 /-- The identities of the shifted semiring: −1 for sAdd and 0 for ◯; −1 absorbs under ◯. -/
 theorem shifted_identities (a : R) :
     sAdd a (-1) = a ∧ circ a 0 = a ∧ circ a (-1) = -1 := by
-  unfold sAdd circ; refine ⟨?_, ?_, ?_⟩ <;> grind
+  unfold sAdd circ; refine ⟨?_, ?_, ?_⟩ <;> constructive_ring
 
 end Ring
 
@@ -179,7 +180,7 @@ theorem witness_fold (k : R) (bs : List Bool) :
     · simp only [List.map, foldW, countT, ind, ih]
       unfold circK; simp only [ite_false, Bool.false_eq_true]; grind
     · simp only [List.map, foldW, countT, ind, ih, ite_true]
-      rw [Nat.add_comm, QDial.qnum_succ]; unfold circK; grind
+      rw [Nat.add_comm, QDial.qnum_succ]; unfold circK; constructive_ring
 
 /-- The ModₚP family: if qᵖ = 1, the count only matters mod p (through the lift). -/
 theorem modp_period (q : R) (p m : Nat) (hq : q ^ p = 1) :
@@ -207,7 +208,7 @@ theorem np_point (bs : List Bool) :
   | nil => rfl
   | cons b l ih =>
     cases b <;> simp only [List.map, foldW, anyT, ih, Bool.false_or, Bool.true_or] <;>
-      (unfold circK ind; split <;> simp_all <;> omega)
+      (unfold circK ind; split <;> simp_all <;> constructive_linarith)
 
 theorem sharpP_point (bs : List Bool) :
     foldW (0 : Int) (bs.map ind) = (countT bs : Int) := by
@@ -230,19 +231,19 @@ theorem np_point_forgets : QDial.qnum (0 : Int) 1 = QDial.qnum (0 : Int) 5 := by
 theorem qnum_two_nonneg (n : Nat) : 0 ≤ QDial.qnum (2 : Int) n := by
   induction n with
   | zero => decide
-  | succ n ih => rw [QDial.qnum_succ]; omega
+  | succ n ih => rw [QDial.qnum_succ]; constructive_linarith
 
 /-- q = 2 keeps the whole count: different counts give different answers. -/
 theorem qnum_two_strictMono {m n : Nat} (h : m < n) :
     QDial.qnum (2 : Int) m < QDial.qnum (2 : Int) n := by
   induction n with
-  | zero => omega
+  | zero => constructive_linarith
   | succ n ih =>
     rw [QDial.qnum_succ]
     have := qnum_two_nonneg n
     rcases Nat.lt_succ_iff_lt_or_eq.mp h with h' | h'
-    · have := ih h'; omega
-    · subst h'; omega
+    · have := ih h'; constructive_linarith
+    · subst h'; constructive_linarith
 
 /-! ## 3. The two-element field: the circle operation is OR, the shift is NOT -/
 
@@ -266,7 +267,7 @@ theorem foldCirc_ones (n : Nat) : 1 + foldCirc (List.replicate n (1 : Nat)) = 2 
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [List.replicate_succ, foldCirc, Nat.pow_succ, ← ih]; unfold circ; omega
+    rw [List.replicate_succ, foldCirc, Nat.pow_succ, ← ih]; unfold circ; constructive_linarith
 
 /-! ## 5. Min-plus: the algebra of dynamic programming -/
 

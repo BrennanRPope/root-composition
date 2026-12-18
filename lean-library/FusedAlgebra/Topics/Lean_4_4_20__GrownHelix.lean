@@ -42,6 +42,7 @@
       of the page's try 4 is not in the axioms.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace GrownHelix
 
@@ -95,10 +96,10 @@ theorem waves_solve (k : R) (f g : Int → R) (i t : Int) :
              (circK k (f ((i - 1) - t)) (g ((i - 1) + t)))
              (circK k (f ((i + 1) - t)) (g ((i + 1) + t))) := by
   unfold writes
-  have e1 : (i - 1) - t = i - (t + 1) := by omega
-  have e2 : (i - 1) + t = i + (t - 1) := by omega
-  have e3 : (i + 1) - t = i - (t - 1) := by omega
-  have e4 : (i + 1) + t = i + (t + 1) := by omega
+  have e1 : (i - 1) - t = i - (t + 1) := by constructive_linarith
+  have e2 : (i - 1) + t = i + (t - 1) := by constructive_linarith
+  have e3 : (i + 1) - t = i - (t - 1) := by constructive_linarith
+  have e4 : (i + 1) + t = i + (t + 1) := by constructive_linarith
   rw [e1, e2, e3, e4]
   -- both sides are the law of the same four entries, in different orders
   generalize f (i - (t + 1)) = A; generalize g (i + (t + 1)) = B
@@ -157,7 +158,7 @@ theorem copies_val {n : Nat} (x : Fin n) (m : Nat) : (copies x m).val = ((m + 1)
     rw [Nat.add_mod_mod]
     congr 1
     rw [Nat.add_mul (m + 1) 1, Nat.add_mul m 1]
-    omega
+    constructive_linarith
 
 theorem copies_mem {n : Nat} (S : Fin n → Prop) (hS : ∀ a b, S a → S b → S (a + b)) (x : Fin n)
     (hx : S x) (m : Nat) : S (copies x m) := by
@@ -175,7 +176,7 @@ theorem turn_rule_contains_undo {n : Nat} (S : Fin n → Prop) (hS : ∀ a b, S 
   · cases h : n - 1 with
     | zero =>
       -- n = 1: there is only one turn, x itself
-      have : n = 1 := by omega
+      have : n = 1 := by constructive_linarith
       subst this
       have : copies x (1 - 1 - 1) = x := by simp [copies]
       rw [this]; exact hx
@@ -187,7 +188,7 @@ theorem turn_rule_contains_undo {n : Nat} (S : Fin n → Prop) (hS : ∀ a b, S 
       rw [e, Nat.add_mod_mod]
       have : x.val + (n - 1) * x.val = n * x.val := by
         cases n with
-        | zero => omega
+        | zero => constructive_linarith
         | succ n' => simp [Nat.succ_mul, Nat.add_comm]
       rw [this, Nat.mul_mod_right]
 
@@ -215,7 +216,7 @@ theorem light_cone {α : Type} (F : α → α → α → α) (r0 r1 s0 s1 : Int 
     | m + 2, ih =>
       intro i hi
       simp only [run]
-      rw [ih (m + 1) (by omega) (i - 1) (by omega), ih (m + 1) (by omega) (i + 1) (by omega),
-        ih m (by omega) i (by omega)]
+      rw [ih (m + 1) (by constructive_linarith) (i - 1) (by omega), ih (m + 1) (by constructive_linarith) (i + 1) (by omega),
+        ih m (by constructive_linarith) i (by omega)]
 
 end GrownHelix

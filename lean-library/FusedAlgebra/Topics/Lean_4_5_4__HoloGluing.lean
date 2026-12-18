@@ -28,6 +28,7 @@
     shadow of B on A's geodesic has length t with e^{−t} = 1 − x.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace HoloGluing
 
@@ -46,13 +47,13 @@ def denom (a₁ a₂ x y : R) : R := (x - a₁) * (y - a₂)
 /-- Ptolemy's relation for four points on a line. -/
 theorem ptolemy (a₁ a₂ b₁ b₂ : R) :
     (a₂ - a₁) * (b₂ - b₁) + (b₁ - a₂) * (b₂ - a₁) = (b₁ - a₁) * (b₂ - a₂) := by
-  grind
+  constructive_ring
 
 /-- 1 − x(A,B) = (b₁ − a₂)(b₂ − a₁) / denom: the numerator is the shadow ratio
     f(b₂)/f(b₁) of the Möbius map f(p) = (p − a₁)/(p − a₂) with denominators cleared. -/
 theorem oneSub_numer (a₁ a₂ x y : R) :
     denom a₁ a₂ x y - numer a₁ a₂ x y = (x - a₂) * (y - a₁) := by
-  unfold denom numer; grind
+  unfold denom numer; constructive_ring
 
 /-- The gluing law with denominators cleared: (1 − x₁₂) = (1 − x₁)(1 − x₂)
     when B = (b₁, b₂) is cut at m into B₁ = (b₁, m) and B₂ = (m, b₂). -/
@@ -60,11 +61,11 @@ theorem gluing_cleared (a₁ a₂ b₁ m b₂ : R) :
     (denom a₁ a₂ b₁ b₂ - numer a₁ a₂ b₁ b₂) * denom a₁ a₂ b₁ m * denom a₁ a₂ m b₂
       = (denom a₁ a₂ b₁ m - numer a₁ a₂ b₁ m) * (denom a₁ a₂ m b₂ - numer a₁ a₂ m b₂)
           * denom a₁ a₂ b₁ b₂ := by
-  unfold denom numer; grind
+  unfold denom numer; constructive_ring
 
 /-- ∘₋₁ is "complements multiply" (like the union of independent events). -/
 theorem complement_mul (x y : R) : 1 - circK (-1) x y = (1 - x) * (1 - y) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- So a ∘₋₁ law follows from multiplying complements. -/
 theorem of_complement_mul (x y z : R) (h : 1 - z = (1 - x) * (1 - y)) : z = circK (-1) x y := by
@@ -75,20 +76,20 @@ theorem of_complement_mul (x y z : R) (h : 1 - z = (1 - x) * (1 - y)) : z = circ
 theorem odds_glue (X Y u v : R) (hX : X * u = 1 - u) (hY : Y * v = 1 - v) :
     circK 1 X Y * (u * v) = 1 - u * v := by
   have e : circK 1 X Y * (u * v) = (X * u) * v + (Y * v) * u + (X * u) * (Y * v) := by
-    unfold circK; grind
-  rw [e, hX, hY]; grind
+    unfold circK; constructive_ring
+  rw [e, hX, hY]; constructive_ring
 
 /-- Height flow: with U = e^t (t the shadow length), odds = U − 1 and adding
     shadows multiplies U, so the odds compose by ∘₁. -/
 theorem height_flow (U₁ U₂ : R) : U₁ * U₂ - 1 = circK 1 (U₁ - 1) (U₂ - 1) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- Conformal factors cancel: with d(u,v) = (w v − w u)·ρ u·ρ v (circle: w = tan(θ/2);
     BTZ: w = e^{2πu/β}), the cross-ratio built from d equals the one built from w. -/
 theorem conformal (w₁ w₂ w₃ w₄ r₁ r₂ r₃ r₄ : R) :
     ((w₂ - w₁) * r₁ * r₂) * ((w₄ - w₃) * r₃ * r₄) * ((w₃ - w₁) * (w₄ - w₂))
       = ((w₂ - w₁) * (w₄ - w₃)) * (((w₃ - w₁) * r₁ * r₃) * ((w₄ - w₂) * r₂ * r₄)) := by
-  grind
+  constructive_ring
 
 end Ring
 
@@ -102,15 +103,15 @@ end Ring
 def phase (X : Rat) : Rat := if X ≤ 1 then 1 else X
 
 theorem one_le_phase (X : Rat) : 1 ≤ phase X := by
-  unfold phase; split <;> grind
+  unfold phase; split <;> constructive_linarith
 
 theorem le_circK_one (X Y : Rat) (hX : 0 ≤ X) (hY : 0 ≤ Y) : X * Y ≤ circK 1 X Y := by
-  unfold circK; grind
+  unfold circK; constructive_linarith
 
 theorem monogamy_glued (X Y : Rat) (hX : 0 ≤ X) (hY : 0 ≤ Y) :
     phase X * phase Y ≤ phase (circK 1 X Y) := by
   have hXY := Rat.mul_nonneg hX hY
   unfold phase circK
-  split <;> split <;> split <;> grind
+  split <;> split <;> split <;> constructive_linarith
 
 end HoloGluing

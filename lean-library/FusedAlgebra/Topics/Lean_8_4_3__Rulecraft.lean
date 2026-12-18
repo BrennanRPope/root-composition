@@ -63,6 +63,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_2_1__Rungs
 import FusedAlgebra.Topics.Lean_0_1_7__JetFields
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp.Rulecraft
 
@@ -77,26 +78,26 @@ variable {R : Type} [CommRing R]
 
 /-- The thermostat: undoing +d by -d leaves the corner square -d². -/
 theorem thermostat_residue (d : R) : circ d (-d) = -(d * d) := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- A panel of two: area = own corners + cross corners. -/
 theorem panel_grid (e₁ e₂ i₁ i₂ : R) :
     (e₁ + e₂) * (i₁ + i₂) = (e₁ * i₁ + e₂ * i₂) + (e₁ * i₂ + e₂ * i₁) := by
-  grind
+  constructive_ring
 
 /-- Balance: moving d away from the even split loses exactly d². -/
 theorem balance (s d : R) : (s + d) * (s - d) = s * s - d * d := by
-  grind
+  constructive_ring
 
 /-- Fused voice price: total voice V costs V² - 1, so the next unit of
     voice costs 2V + 1. -/
 theorem fused_price_step (V : R) :
     ((V + 1) * (V + 1) - 1) - (V * V - 1) = 2 * V + 1 := by
-  grind
+  constructive_ring
 
 /-- Plain and fused prices for k extra votes differ by the 2k strips. -/
 theorem fused_price_expand (k : R) : (1 + k) * (1 + k) - 1 = k * k + 2 * k := by
-  grind
+  constructive_ring
 
 /-! ### The boundary theorem (foldCirc, foldCirc_append, foldCirc_perm and the corner
   expansion one_add_foldCirc_eq_corners are proved once in FusedAlgebra.Lean_0_1__Base) -/
@@ -125,9 +126,9 @@ end Field
 
 theorem balance_le (s d : Int) : (s + d) * (s - d) ≤ s * s := by
   have h1 : (s + d) * (s - d) = s * s - d * d := by
-    rw [Int.add_mul, Int.mul_sub, Int.mul_sub, Int.mul_comm d s]; omega
+    rw [Int.add_mul, Int.mul_sub, Int.mul_sub, Int.mul_comm d s]; constructive_linarith
   have h2 := CircleOp.JetFields.sq_nonneg_int d
-  omega
+  constructive_linarith
 
 /-! ## 4. The fused exponent rung does not commute -/
 

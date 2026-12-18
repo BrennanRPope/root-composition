@@ -22,6 +22,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace YangMillsGap
 open CircleOp
@@ -34,7 +35,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 /-- 1. Completing the square for the dial generator. -/
 theorem generator_square (k d x : R) :
     4 * d * (1 + k * x + d * x * x) = (2 * d * x + k) * (2 * d * x + k) - (k * k - 4 * d) := by
-  grind
+  constructive_ring
 
 /-- 5a. At half a rung the rungs n and −1−n tie (twist t = 1/2, written with 2t = 1). -/
 theorem half_rung_tie (n t : R) (ht : 2 * t = 1) :
@@ -43,12 +44,12 @@ theorem half_rung_tie (n t : R) (ht : 2 * t = 1) :
 
 /-- 5b. The twisted gap between rung −1 and rung 0: (1 − t)² − t² = 1 − 2t. -/
 theorem twisted_gap (t : R) : (1 - t) * (1 - t) - t * t = 1 - 2 * t := by
-  grind
+  constructive_ring
 
 /-- 4. Abelian plaquette: shared dial k, any order of the four links gives the same holonomy. -/
 theorem abelian_plaquette_order_free (k a b c e : R) :
     circK k (circK k (circK k a b) c) e = circK k (circK k (circK k e c) b) a := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 end CommRingPart
 
@@ -65,17 +66,17 @@ theorem circle_class_no_wall (k d x : Rat) (hd : 0 < d) (hD : k * k - 4 * d < 0)
     0 < 1 + k * x + d * x * x := by
   have sq := Moves.Missing.sq_nonneg (2 * d * x + k)
   have key : 4 * d * (1 + k * x + d * x * x) = (2 * d * x + k) * (2 * d * x + k) - (k * k - 4 * d) := by
-    grind
-  have pos : 0 < 4 * d * (1 + k * x + d * x * x) := by grind
+    constructive_ring
+  have pos : 0 < 4 * d * (1 + k * x + d * x * x) := by constructive_linarith
   rcases (@Rat.le_total (1 + k * x + d * x * x) 0) with hle | hge
   · -- v ≤ 0 would make 4d·v ≤ 0
-    have h4 : 0 ≤ 4 * d := by grind
-    have hn : 0 ≤ -(1 + k * x + d * x * x) := by grind
+    have h4 : 0 ≤ 4 * d := by constructive_linarith
+    have hn : 0 ≤ -(1 + k * x + d * x * x) := by constructive_linarith
     have := Rat.mul_nonneg h4 hn
-    grind
+    constructive_linarith
   · rcases (Rat.le_iff_lt_or_eq.mp hge) with hlt | heq
     · exact hlt
-    · rw [← heq] at pos; grind
+    · rw [← heq] at pos; constructive_linarith
 
 /-- 3. The parity dial k = −2 on {0, 1} is XOR (the Z₂ gauge group). -/
 theorem parity_dial_xor :
@@ -85,7 +86,7 @@ theorem parity_dial_xor :
 
 /-- 6. Rung costs. SU(2): C₂(j) = j(j+1); C₂(1)/C₂(1/2) = 8/3. U(1): rung n costs n². -/
 theorem casimir_ratio : ((1 : Rat) * (1 + 1)) = (8 / 3) * ((1 / 2) * (1 / 2 + 1)) := by
-  grind
+  constructive_linarith
 
 theorem u1_rung_ratio : ((2 : Int) * 2) = 4 * (1 * 1) := by decide
 

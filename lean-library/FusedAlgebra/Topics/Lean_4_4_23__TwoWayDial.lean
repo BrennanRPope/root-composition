@@ -39,6 +39,7 @@
     - The light cone (T8): C28's `light_cone` covers rules of this local shape.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace TwoWayDial
 
@@ -57,7 +58,7 @@ def undoK (x xi : R) : R := -(x * xi)
 theorem duality (a k j : R) :
     (1 + k * a = 1 + a * k) ∧ (1 + a * circK a k j = (1 + a * k) * (1 + a * j)) := by
   constructor
-  · grind
+  · constructive_ring
   · exact circK_lift a k j
 
 /-- The undo really undoes: o ∘_c undo(o) = 0. -/
@@ -102,6 +103,6 @@ end Ring
 theorem climb_feels_dial :
     1 + (1 : Int) * circK 1 (circK 1 1 0) 1 = 4 ∧
     1 + (2 : Int) * circK 2 (circK 2 1 0) 1 = 9 := by
-  unfold circK; constructor <;> grind
+  unfold circK; constructor <;> constructive_ring
 
 end TwoWayDial

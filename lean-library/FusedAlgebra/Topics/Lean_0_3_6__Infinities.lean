@@ -29,6 +29,7 @@
   LIBRARY NOTE: copied from the finished infinities file (Nov 25); the circle operation and the weighted family come from FusedAlgebra.Lean_0_1__Base.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Infinities
 
@@ -55,7 +56,7 @@ theorem circOnes_succ (n : Nat) : circOnes n + 1 = 2 ^ n := by
   | succ n ih =>
     show circOnes n + 1 + circOnes n * 1 + 1 = 2 ^ (n + 1)
     rw [Nat.pow_succ, ← ih, Nat.mul_one]
-    omega
+    constructive_linarith
 
 /-! ## The circle-operation cube's layers (Pascal), weighted by t -/
 
@@ -73,7 +74,7 @@ theorem evalL_addL (t : Nat) : ∀ p q : List Nat, evalL t (addL p q) = evalL t 
   | a :: as, [] => by simp [addL, evalL]
   | a :: as, b :: bs => by
       simp only [addL, evalL, evalL_addL t as bs, Nat.mul_add]
-      omega
+      constructive_linarith
 
 /-- layer k of the n-cube: corners with k switches on. One more axis: each corner
     either leaves the new switch off (same layer) or turns it on (next layer). -/

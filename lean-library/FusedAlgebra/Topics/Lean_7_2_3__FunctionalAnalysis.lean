@@ -20,6 +20,7 @@
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_2_3__FunctionalAnalysis.lean; merged unchanged; no exact twins.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace FunctionalAnalysis
 open CircleOp
@@ -218,12 +219,12 @@ end M2
 
 /-- Trace does not see the order of a circle operation. -/
 theorem tr_circ_swap (x y : M2 R) : M2.tr (M2.circ x y) = M2.tr (M2.circ y x) := by
-  simp only [M2.tr, M2.circ, M2.add, M2.mul]; grind
+  simp only [M2.tr, M2.circ, M2.add, M2.mul]; constructive_ring
 
 /-- Neither does the shifted determinant. -/
 theorem det_circ_swap (x y : M2 R) :
     M2.det (M2.add M2.one (M2.circ x y)) = M2.det (M2.add M2.one (M2.circ y x)) := by
-  simp only [M2.det, M2.add, M2.circ, M2.mul, M2.one]; grind
+  simp only [M2.det, M2.add, M2.circ, M2.mul, M2.one]; constructive_ring
 
 /-- N = [[0,1],[0,0]] and t·N' = [[0,0],[−t,0]], both nilpotent: their circle operation has
     det(1 + ·) = 1 and trace −t, so its eigenvalues λ satisfy (1 + λ)(1 + λ̄) = 1:
@@ -231,7 +232,7 @@ theorem det_circ_swap (x y : M2 R) :
 theorem nilpotent_pair (t : R) :
     M2.det (M2.add M2.one (M2.circ ⟨0, 1, 0, 0⟩ ⟨0, 0, -t, 0⟩)) = 1 ∧
     M2.tr (M2.circ ⟨0, 1, 0, 0⟩ ⟨0, 0, -t, 0⟩) = -t := by
-  simp only [M2.det, M2.tr, M2.add, M2.circ, M2.mul, M2.one]; constructor <;> grind
+  simp only [M2.det, M2.tr, M2.add, M2.circ, M2.mul, M2.one]; constructor <;> constructive_ring
 
 /-- At t = 1 the order matters… -/
 theorem nilpotent_pair_noncomm :
@@ -261,19 +262,19 @@ def foldW (k : R) : List R → R
 theorem foldW_lift (k : R) (l : List R) :
     1 + k * foldW k l = prodL (l.map (fun x => 1 + k * x)) := by
   induction l with
-  | nil => simp only [foldW, List.map, prodL]; grind
+  | nil => simp only [foldW, List.map, prodL]; constructive_ring
   | cons x l ih => simp only [foldW, List.map, prodL]; rw [circK_lift, ih]
 
 /-- Chance of at least one point = λ₁ ◯₋₁ λ₂ ◯₋₁ … = 1 − ∏(1 − λᵢ) = 1 − det(I − K). -/
 theorem gap_fold (l : List R) : foldW (-1) l = 1 - prodL (l.map (fun x => 1 - x)) := by
   have h := foldW_lift (-1) l
-  have e : (fun x : R => 1 + -1 * x) = (fun x => 1 - x) := by funext x; grind
+  have e : (fun x : R => 1 + -1 * x) = (fun x => 1 - x) := by funext x; constructive_ring
   rw [e] at h; grind
 
 /-- At k = 1 the same fold is the shifted Fredholm determinant det(I + K) − 1. -/
 theorem fredholm_fold (l : List R) : foldW 1 l = prodL (l.map (fun x => 1 + x)) - 1 := by
   have h := foldW_lift 1 l
-  have e : (fun x : R => 1 + 1 * x) = (fun x => 1 + x) := by funext x; grind
+  have e : (fun x : R => 1 + 1 * x) = (fun x => 1 + x) := by funext x; constructive_ring
   rw [e] at h; grind
 
 end Gap

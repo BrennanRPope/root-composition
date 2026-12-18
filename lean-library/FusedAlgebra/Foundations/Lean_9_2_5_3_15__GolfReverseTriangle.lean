@@ -20,6 +20,7 @@
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Roots
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.ProofGolf.ReverseTriangle
 
@@ -29,9 +30,9 @@ open Moves.Shortcuts Moves.Missing Moves.Roots
 theorem nonneg_of_pos_mul_nonneg {c x : Rat} (hc : 0 < c) (h : 0 ≤ c * x) : 0 ≤ x := by
   rcases (Rat.le_total : (0 : Rat) ≤ x ∨ x ≤ 0) with hx | hx
   · exact hx
-  · have := yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hc) (by grind : (0 : Rat) ≤ -x)
+  · have := yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hc) (by constructive_linarith : (0 : Rat) ≤ -x)
     have hcx : c * x = 0 := by grind
-    rcases Rat.mul_eq_zero.mp hcx with h0 | h0 <;> grind
+    rcases Rat.mul_eq_zero.mp hcx with h0 | h0 <;> constructive_linarith
 
 /-- **yield lower bound by reverse triangle** (candidate): sizes take away at least: if the big part a has squared size at
     least A·A, the small part b has squared size at most B·B, and 0 < B ≤ A, then a + b has squared size at least
@@ -47,13 +48,13 @@ theorem yield_lower_bound_by_reverse_triangle {a b : Rat × Rat} {A B : Rat} (hB
     (ha : A * A ≤ size2 a) (hb : size2 b ≤ B * B) : (A - B) * (A - B) ≤ size2 (cadd a b) := by
   -- the tilted sum B·a + A·b has a size that is not negative
   have tilt := size2_nonneg (B * a.1 + A * b.1, B * a.2 + A * b.2)
-  have hAB : 0 ≤ A - B := by grind
-  have hA : 0 < A := by grind
-  have h2 := yield_product_keeps_sign_above_zero .weak hAB (yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hB) (show 0 ≤ size2 a - A * A by grind))
-  have h3 := yield_product_keeps_sign_above_zero .weak hAB (yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hA) (show 0 ≤ B * B - size2 b by grind))
+  have hAB : 0 ≤ A - B := by constructive_linarith
+  have hA : 0 < A := by constructive_linarith
+  have h2 := yield_product_keeps_sign_above_zero .weak hAB (yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hB) (show 0 ≤ size2 a - A * A by constructive_linarith))
+  have h3 := yield_product_keeps_sign_above_zero .weak hAB (yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hA) (show 0 ≤ B * B - size2 b by constructive_linarith))
   have key : 0 ≤ (A * B) * (size2 (cadd a b) - (A - B) * (A - B)) := by
     unfold size2 cadd at *; simp only at *; grind
   have := nonneg_of_pos_mul_nonneg (yield_product_keeps_sign_above_zero .strict hA hB) key
-  grind
+  constructive_linarith
 
 end Moves.ProofGolf.ReverseTriangle

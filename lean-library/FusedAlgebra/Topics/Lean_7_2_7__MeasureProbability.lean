@@ -23,6 +23,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_7_2_8__Statistics
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace MeasureProbability
 
@@ -43,19 +44,19 @@ def lam (k : Rat) : List Rat → Rat
 /-- Disjoint union: μ(A ∪ B) = μ(A) ◯ₖ μ(B). -/
 theorem lam_append (k : Rat) (A B : List Rat) : lam k (A ++ B) = circK k (lam k A) (lam k B) := by
   induction A with
-  | nil => simp only [List.nil_append, lam]; unfold circK; grind
+  | nil => simp only [List.nil_append, lam]; unfold circK; constructive_ring
   | cons g A ih => simp only [List.cons_append, lam]; rw [ih, circK_assoc]
 
 /-- The lift: 1 + λ·μ(A) = ∏ (1 + λ·gᵢ). -/
 theorem lam_lift (k : Rat) (l : List Rat) : 1 + k * lam k l = prodL (l.map (fun g => 1 + k * g)) := by
   induction l with
-  | nil => simp only [lam, List.map, prodL]; grind
+  | nil => simp only [lam, List.map, prodL]; constructive_ring
   | cons g l ih => simp only [lam, List.map, prodL]; rw [circK_lift, ih]
 
 /-- λ·μ is the plain circle operation of the scaled densities λ·gᵢ. -/
 theorem lam_scale (k : Rat) (l : List Rat) : k * lam k l = foldCirc (l.map (fun g => k * g)) := by
   induction l with
-  | nil => simp only [lam, List.map, foldCirc]; grind
+  | nil => simp only [lam, List.map, foldCirc]; constructive_ring
   | cons g l ih => simp only [lam, List.map, foldCirc]; rw [circK_scale, ih]
 
 /-- Möbius masses are cube corners: 1 + λμ(A) = Σ over sub-lists S of ∏_{i∈S} λgᵢ. -/
@@ -66,7 +67,7 @@ theorem lam_corners (k : Rat) (l : List Rat) :
 /-- The three-atom expansion: layer 1, layer 2 weighted λ, layer 3 weighted λ². -/
 theorem lam_three (k a b c : Rat) :
     lam k [a, b, c] = (a + b + c) + k * (a * b + a * c + b * c) + k * k * (a * b * c) := by
-  simp only [lam]; unfold circK; grind
+  simp only [lam]; unfold circK; constructive_ring
 
 /-- λ = 0 is an ordinary additive measure. -/
 theorem lam_additive (l : List Rat) : lam 0 l = sumL l := by
@@ -77,8 +78,8 @@ theorem lam_additive (l : List Rat) : lam 0 l = sumL l := by
 /-- λ = −1: μ(A) = 1 − ∏(1 − gᵢ), the chance at least one atom fires. -/
 theorem lam_neg_one (l : List Rat) : lam (-1) l = 1 - prodL (l.map (fun g => 1 - g)) := by
   induction l with
-  | nil => simp only [lam, List.map, prodL]; grind
-  | cons g l ih => simp only [lam, List.map, prodL]; rw [ih]; unfold circK; grind
+  | nil => simp only [lam, List.map, prodL]; constructive_ring
+  | cons g l ih => simp only [lam, List.map, prodL]; rw [ih]; unfold circK; constructive_ring
 
 /-- Order of the atoms never matters. -/
 theorem lam_comm_two (k : Rat) (A B : List Rat) : lam k (A ++ B) = lam k (B ++ A) := by
@@ -96,10 +97,10 @@ theorem norm_two (g1 g2 : Rat) (h1 : g1 ≠ 0) (h2 : g2 ≠ 0) :
 /-- Any nonzero root of the two-atom normalization is that one. -/
 theorem norm_two_root (k g1 g2 : Rat) (hk : k ≠ 0)
     (h : (1 + k * g1) * (1 + k * g2) = 1 + k) : k * (g1 * g2) = 1 - g1 - g2 := by
-  have e : k * (k * (g1 * g2) - (1 - g1 - g2)) = 0 := by grind
+  have e : k * (k * (g1 * g2) - (1 - g1 - g2)) = 0 := by constructive_linarith
   rcases Rat.mul_eq_zero.mp e with h0 | h0
   · exact absurd h0 hk
-  · grind
+  · constructive_linarith
 
 /-- Two atoms with positive densities: λ > 0 exactly when g₁ + g₂ < 1. -/
 theorem norm_two_sign (k g1 g2 : Rat) (hk : k ≠ 0) (h1 : 0 < g1) (h2 : 0 < g2)
@@ -107,20 +108,20 @@ theorem norm_two_sign (k g1 g2 : Rat) (hk : k ≠ 0) (h1 : 0 < g1) (h2 : 0 < g2)
   have r := norm_two_root k g1 g2 hk h
   have p : 0 < g1 * g2 := Rat.mul_pos h1 h2
   constructor
-  · intro hk0; have := Rat.mul_pos hk0 p; grind
+  · intro hk0; have := Rat.mul_pos hk0 p; constructive_linarith
   · intro hs
     by_cases hlt : 0 < k
     · exact hlt
     · have : k * (g1 * g2) ≤ 0 := by
-        have := Rat.mul_nonneg (show 0 ≤ -k by grind) (Rat.le_of_lt p); grind
-      grind
+        have := Rat.mul_nonneg (show 0 ≤ -k by constructive_linarith) (Rat.le_of_lt p); constructive_linarith
+      constructive_linarith
 
 /-- Inclusion–exclusion is multiplication: with atoms x (only A), y (only B),
     z (both), (1 + λμ(A∪B))(1 + λμ(A∩B)) = (1 + λμ(A))(1 + λμ(B)). -/
 theorem lam_incl_excl (k : Rat) (X Y Z : List Rat) :
     (1 + k * lam k (X ++ Y ++ Z)) * (1 + k * lam k Z)
       = (1 + k * lam k (X ++ Z)) * (1 + k * lam k (Y ++ Z)) := by
-  simp only [lam_append, circK_lift]; grind
+  simp only [lam_append, circK_lift]; constructive_ring
 
 /-- Duality: if the whole space a, b, c is normalized, the dual measure
     μ*(S) = 1 − μ(complement) obeys the dial with weight circInv λ. -/
@@ -128,7 +129,7 @@ theorem dual_weight (k a b c : Rat) (hk : 1 + k ≠ 0) (hk0 : k ≠ 0)
     (hn : (1 + k * a) * (1 + k * b) * (1 + k * c) = 1 + k) :
     1 - c = circK (circInv k) (1 - circK k b c) (1 - circK k a c) := by
   -- the normalization says N = 0 for the polynomial N below (k ≠ 0)
-  have hN : k * (a*b*c*k*k + a*b*k + a*c*k + a + b*c*k + b + c - 1) = 0 := by grind
+  have hN : k * (a*b*c*k*k + a*b*k + a*c*k + a + b*c*k + b + c - 1) = 0 := by constructive_linarith
   have N0 : a*b*c*k*k + a*b*k + a*c*k + a + b*c*k + b + c - 1 = 0 := by
     rcases Rat.mul_eq_zero.mp hN with h | h
     · exact absurd h hk0
@@ -137,19 +138,19 @@ theorem dual_weight (k a b c : Rat) (hk : 1 + k ≠ 0) (hk0 : k ≠ 0)
   have e : (1 + k) * circK (circInv k) (1 - circK k b c) (1 - circK k a c)
       = (1 + k) * ((1 - circK k b c) + (1 - circK k a c))
         + ((1 + k) * circInv k) * ((1 - circK k b c) * (1 - circK k a c)) := by
-    unfold circK; grind
+    unfold circK; constructive_ring
   have E0 : (1 + k) * (1 - c) - (1 + k) * ((1 - circK k b c) + (1 - circK k a c))
       + k * ((1 - circK k b c) * (1 - circK k a c))
       = (c * k + 1) * (a*b*c*k*k + a*b*k + a*c*k + a + b*c*k + b + c - 1) := by
-    unfold circK; grind
+    unfold circK; constructive_ring
   rw [N0] at E0
   have := Rat.mul_eq_zero.mp (show (1 + k) * ((1 - c) - circK (circInv k) (1 - circK k b c) (1 - circK k a c)) = 0 by
     have d : (1 + k) * ((1 - c) - circK (circInv k) (1 - circK k b c) (1 - circK k a c))
-        = (1 + k) * (1 - c) - (1 + k) * circK (circInv k) (1 - circK k b c) (1 - circK k a c) := by grind
-    rw [d, e, hkk]; generalize circK k b c = u at E0 ⊢; generalize circK k a c = v at E0 ⊢; grind)
+        = (1 + k) * (1 - c) - (1 + k) * circK (circInv k) (1 - circK k b c) (1 - circK k a c) := by constructive_ring
+    rw [d, e, hkk]; generalize circK k b c = u at E0 ⊢; generalize circK k a c = v at E0 ⊢; constructive_linarith)
   rcases this with h0 | h0
   · exact absurd h0 hk
-  · grind
+  · constructive_linarith
 
 /-- The dual of the dual weight is the weight again. -/
 theorem dual_involution (k : Rat) (hk : 1 + k ≠ 0) : circInv (circInv k) = k := by
@@ -170,9 +171,9 @@ def qnum (q : Rat) : Nat → Rat
 theorem lam_equal_atoms (k g : Rat) (m : Nat) :
     lam k (List.replicate m g) = g * qnum (1 + k * g) m := by
   have key : ∀ m, (1 + k * g) * pw (1 + k * g) m = pw (1 + k * g) m * (1 + k * g) := by
-    intro m; grind
+    intro m; constructive_ring
   induction m with
-  | zero => simp only [List.replicate, lam, qnum]; grind
+  | zero => simp only [List.replicate, lam, qnum]; constructive_ring
   | succ m ih =>
     simp only [List.replicate, lam]; rw [ih]
     unfold circK
@@ -180,8 +181,8 @@ theorem lam_equal_atoms (k g : Rat) (m : Nat) :
     rw [this]
     have hq : ∀ n, g * k * qnum (1 + k * g) n + 1 = pw (1 + k * g) n := by
       intro n; induction n with
-      | zero => simp only [qnum, pw]; grind
-      | succ n ihn => simp only [qnum, pw]; grind
+      | zero => simp only [qnum, pw]; constructive_ring
+      | succ n ihn => simp only [qnum, pw]; constructive_linarith
     have := hq m; grind
 
 /-! # 3. The wall must stay outside [0, 1] -/
@@ -195,7 +196,7 @@ theorem wall_blocks (k a b : Rat) (ha : 0 < 1 + k * a) (hb : 0 < 1 + k * b) :
 theorem wall_list (k : Rat) (l : List Rat) (h : ∀ g ∈ l, 0 < 1 + k * g) :
     0 < 1 + k * lam k l := by
   induction l with
-  | nil => simp only [lam]; grind
+  | nil => simp only [lam]; constructive_linarith
   | cons g l ih =>
     simp only [lam]
     exact wall_blocks k g (lam k l) (h g (by simp)) (ih (fun x hx => h x (by simp [hx])))
@@ -206,11 +207,11 @@ theorem no_norm_past_wall (k : Rat) (hk : k ≤ -1) (l : List Rat)
     (h : ∀ g ∈ l, 0 < 1 + k * g) : lam k l ≠ 1 := by
   intro e
   have := wall_list k l h
-  rw [e] at this; grind
+  rw [e] at this; constructive_linarith
 
 /-- At k = −1 the only way to reach 1 is a sure atom: the product of misses vanishes. -/
 theorem sure_atom (l : List Rat) (h : lam (-1) l = 1) : prodL (l.map (fun g => 1 - g)) = 0 := by
-  rw [lam_neg_one] at h; grind
+  rw [lam_neg_one] at h; constructive_linarith
 
 theorem prodL_eq_zero (l : List Rat) (h : prodL l = 0) : (0 : Rat) ∈ l := by
   induction l with
@@ -225,7 +226,7 @@ theorem prodL_eq_zero (l : List Rat) (h : prodL l = 0) : (0 : Rat) ∈ l := by
 theorem sure_atom_exists (l : List Rat) (h : lam (-1) l = 1) : ∃ g ∈ l, g = 1 := by
   have h0 := prodL_eq_zero _ (sure_atom l h)
   rcases List.mem_map.mp h0 with ⟨g, hg, e⟩
-  exact ⟨g, hg, by grind⟩
+  exact ⟨g, hg, by constructive_linarith⟩
 
 /-! # 4. Odds -/
 
@@ -243,7 +244,7 @@ theorem odds_or (p q : Rat) (hp : p ≠ 1) (hq : q ≠ 1) :
   unfold odds circ circK
   have h1 : (1 : Rat) - p ≠ 0 := by grind
   have h2 : (1 : Rat) - q ≠ 0 := by grind
-  have e : 1 - (p + q + -1 * p * q) = (1 - p) * (1 - q) := by grind
+  have e : 1 - (p + q + -1 * p * q) = (1 - p) * (1 - q) := by constructive_ring
   rw [e]
   have h3 : (1 - p) * (1 - q) ≠ 0 := by grind
   grind
@@ -260,7 +261,7 @@ theorem odds_or_three (p q r : Rat) (hp : p ≠ 1) (hq : q ≠ 1) (hr : r ≠ 1)
     odds (circK (-1) (circK (-1) p q) r) = odds p ◯ odds q ◯ odds r := by
   have hpq : circK (-1) p q ≠ 1 := by
     unfold circK; intro e
-    have : (1 - p) * (1 - q) = 0 := by grind
+    have : (1 - p) * (1 - q) = 0 := by constructive_linarith
     rcases Rat.mul_eq_zero.mp this with h | h <;> grind
   rw [odds_or _ _ hpq hr, odds_or _ _ hp hq]
 
@@ -278,33 +279,33 @@ def mass {α : Type} : List (α × Rat) → Rat
 theorem Ex_append {α : Type} (l m : List (α × Rat)) (f : α → Rat) :
     Ex (l ++ m) f = Ex l f + Ex m f := by
   induction l with
-  | nil => simp only [List.nil_append, Ex]; grind
-  | cons p l ih => obtain ⟨a, w⟩ := p; simp only [List.cons_append, Ex]; rw [ih]; grind
+  | nil => simp only [List.nil_append, Ex]; constructive_ring
+  | cons p l ih => obtain ⟨a, w⟩ := p; simp only [List.cons_append, Ex]; rw [ih]; constructive_ring
 
 theorem Ex_row {α β : Type} (a : α) (w : Rat) (vs : List (β × Rat)) (F : α × β → Rat) :
     Ex (vs.map (fun bv => ((a, bv.1), w * bv.2))) F = w * Ex vs (fun b => F (a, b)) := by
   induction vs with
-  | nil => simp only [List.map, Ex]; grind
-  | cons p vs ih => obtain ⟨b, v⟩ := p; simp only [List.map, Ex] at ih ⊢; rw [ih]; grind
+  | nil => simp only [List.map, Ex]; constructive_ring
+  | cons p vs ih => obtain ⟨b, v⟩ := p; simp only [List.map, Ex] at ih ⊢; rw [ih]; constructive_ring
 
 /-- Independent product: E[f(X)·g(Y)] = E f(X) · E g(Y). -/
 theorem Ex_prod {α β : Type} (ws : List (α × Rat)) (vs : List (β × Rat)) (f : α → Rat) (g : β → Rat) :
     Ex (prodD ws vs) (fun ab => f ab.1 * g ab.2) = Ex ws f * Ex vs g := by
   induction ws with
-  | nil => simp only [prodD, Ex]; grind
+  | nil => simp only [prodD, Ex]; constructive_ring
   | cons p ws ih =>
     obtain ⟨a, w⟩ := p
     simp only [prodD, Ex]; rw [Ex_append, Ex_row, ih]
     have : ∀ (vs : List (β × Rat)), Ex vs (fun b => f a * g b) = f a * Ex vs g := by
       intro vs; induction vs with
-      | nil => simp only [Ex]; grind
-      | cons p vs ih2 => obtain ⟨b, v⟩ := p; simp only [Ex]; rw [ih2]; grind
-    rw [this]; grind
+      | nil => simp only [Ex]; constructive_ring
+      | cons p vs ih2 => obtain ⟨b, v⟩ := p; simp only [Ex]; rw [ih2]; constructive_ring
+    rw [this]; constructive_ring
 
 theorem Ex_one {α : Type} (ws : List (α × Rat)) : Ex ws (fun _ => 1) = mass ws := by
   induction ws with
   | nil => rfl
-  | cons p ws ih => obtain ⟨a, w⟩ := p; simp only [Ex, mass]; rw [ih]; grind
+  | cons p ws ih => obtain ⟨a, w⟩ := p; simp only [Ex, mass]; rw [ih]; constructive_ring
 
 /-- The engine: for independent X and Y (total mass 1 each),
     E[X ◯ₖ Y] = E X ◯ₖ E Y. -/
@@ -320,8 +321,8 @@ theorem indep_dial {α β : Type} (k : Rat) (ws : List (α × Rat)) (vs : List (
         + k * Ex (prodD ws vs) (fun ab => X ab.1 * Y ab.2) := by
     unfold circK
     rw [← Ex_smul, ← Ex_add, ← Ex_add]
-    apply StatFused.Ex_congr; intro ab; grind
-  rw [split, e1, e2, e3]; unfold circK; grind
+    apply StatFused.Ex_congr; intro ab; constructive_ring
+  rw [split, e1, e2, e3]; unfold circK; constructive_ring
 
 /-- For any joint law (dependent or not), the gap is k times the covariance:
     the corner's excess. -/
@@ -332,8 +333,8 @@ theorem dial_gap_cov {α : Type} (k : Rat) (ws : List (α × Rat)) (X Y : α →
       = Ex ws X + Ex ws Y + k * Ex ws (fun a => X a * Y a) := by
     unfold circK
     rw [← Ex_smul, ← Ex_add, ← Ex_add]
-    apply StatFused.Ex_congr; intro a; grind
-  rw [this]; unfold circK; grind
+    apply StatFused.Ex_congr; intro a; constructive_ring
+  rw [this]; unfold circK; constructive_ring
 
 /-- Multiplicative martingale step: independent mean-zero returns keep mean zero. -/
 theorem martingale_step {α β : Type} (ws : List (α × Rat)) (vs : List (β × Rat))
@@ -342,7 +343,7 @@ theorem martingale_step {α β : Type} (ws : List (α × Rat)) (vs : List (β ×
     Ex (prodD ws vs) (fun ab => X ab.1 ◯ Y ab.2) = 0 := by
   have := indep_dial 1 ws vs hw hv X Y
   simp only [circK_one] at this
-  rw [this, h0, h1]; unfold circ; grind
+  rw [this, h0, h1]; unfold circ; constructive_ring
 
 /-! # 6. Yor's formula, discrete -/
 
@@ -364,11 +365,11 @@ theorem yor (xs ys : List Rat) (h : xs.length = ys.length) :
     | cons y ys =>
       simp only [List.length_cons] at h
       simp only [sexp, foldCirc, List.zipWith] at ih ⊢
-      rw [← ih ys (by omega)]
-      unfold circ; grind
+      rw [← ih ys (by constructive_linarith)]
+      unfold circ; constructive_ring
 
 /-- One step: the increment of X + Y + [X, Y] is exactly Δx ◯ Δy. -/
-theorem yor_step (dx dy : Rat) : (1 + dx) * (1 + dy) = 1 + (dx + dy + dx * dy) := by grind
+theorem yor_step (dx dy : Rat) : (1 + dx) * (1 + dy) = 1 + (dx + dy + dx * dy) := by constructive_ring
 
 /-- The self-bracket: one step of ℰ(x) against its own circle inverse is flat. -/
 theorem sexp_inverse (dx : Rat) (h : 1 + dx ≠ 0) : dx ◯ circInv dx = 0 :=

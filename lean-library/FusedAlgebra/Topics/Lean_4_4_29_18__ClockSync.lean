@@ -28,6 +28,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_4_4_29_15__RopeFromLaw
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ClockSync
 
@@ -59,14 +60,14 @@ theorem loop_invariant (c : LocalClocks R P) (L : P → P → R) (x y z : P) :
   have hx := c.inv_mul x; have hy := c.inv_mul y; have hz := c.inv_mul z
   have e : c.clock x * L x y * c.inv y * (c.clock y * L y z * c.inv z) * (c.clock z * L z x * c.inv x)
       = L x y * L y z * L z x * (c.inv x * c.clock x) * (c.inv y * c.clock y) * (c.inv z * c.clock z) := by
-    grind
-  rw [e, hx, hy, hz]; grind
+    constructive_ring
+  rw [e, hx, hy, hz]; constructive_ring
 
 /-- 2. A single link can always be synced to 1: set the clock at y to clock x times the link. -/
 theorem link_syncs_away (gx gxinv l linv : R) (hx : gxinv * gx = 1) (hl : linv * l = 1) :
     gx * l * (linv * gxinv) = 1 := by
-  have e : gx * l * (linv * gxinv) = (linv * l) * (gxinv * gx) := by grind
-  rw [e, hl, hx]; grind
+  have e : gx * l * (linv * gxinv) = (linv * l) * (gxinv * gx) := by constructive_ring
+  rw [e, hl, hx]; constructive_ring
 
 end Clocks
 
@@ -76,24 +77,24 @@ variable {R : Type} [CommRing R]
 /-- 3. Springs in series: (K + s)·(K(x − a)² + s·a²) = K·s·x² + ((K + s)·a − K·x)². -/
 theorem series_springs (K s x a : R) :
     (K + s) * (K * (x - a) ^ 2 + s * a ^ 2) = K * s * x ^ 2 + ((K + s) * a - K * x) ^ 2 := by
-  grind
+  constructive_ring
 
 /-- 4. The tidal parts of a 1/r field sum to zero (r² = x² + y² + z²). -/
 theorem tidal_trace (x y z r2 : R) (h : r2 = x ^ 2 + y ^ 2 + z ^ 2) :
     (3 * x ^ 2 - r2) + (3 * y ^ 2 - r2) + (3 * z ^ 2 - r2) = 0 := by
-  subst h; grind
+  subst h; constructive_ring
 
 /-- 4. On the line through the source: stretch two along it ... -/
-theorem tidal_axis_along (x : R) : 3 * x ^ 2 - (x ^ 2 + 0 ^ 2 + 0 ^ 2) = 2 * x ^ 2 := by grind
+theorem tidal_axis_along (x : R) : 3 * x ^ 2 - (x ^ 2 + 0 ^ 2 + 0 ^ 2) = 2 * x ^ 2 := by constructive_ring
 
 /-- 4. ... and squeeze one across it. -/
-theorem tidal_axis_across (x : R) : 3 * 0 ^ 2 - (x ^ 2 + 0 ^ 2 + 0 ^ 2) = -(x ^ 2) := by grind
+theorem tidal_axis_across (x : R) : 3 * 0 ^ 2 - (x ^ 2 + 0 ^ 2 + 0 ^ 2) = -(x ^ 2) := by constructive_ring
 
 /-- 5. Schwarzschild's g00 in isotropic coordinates, ((1 − U/2)/(1 + U/2))², agrees with
     1 − 2U + 2U² − (3/2)U³ up to U⁴ (scaled by 8 to stay in a ring). -/
 theorem schwarzschild_g00 (U : R) :
     (2 + U) ^ 2 * (2 - 4 * U + 4 * U ^ 2 - 3 * U ^ 3) - 2 * (2 - U) ^ 2 = -(U ^ 4 * (8 + 3 * U)) := by
-  grind
+  constructive_ring
 
 end Springs
 

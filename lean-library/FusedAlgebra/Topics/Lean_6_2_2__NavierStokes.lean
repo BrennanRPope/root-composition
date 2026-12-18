@@ -6,6 +6,7 @@
   FusedAlgebra.Lean_0_2_1__Rungs. Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Lean_0_2_1__Rungs
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace FusedRungs
 
@@ -15,7 +16,7 @@ open CircleOp
   A term e^(a x + b t) solves the heat equation φ_t = ν φ_xx iff b = ν a².
   The corner term of e1·e2 has slope a1+a2 and rate b1+b2; its heat defect is -2 ν a1 a2. -/
 theorem burgers_corner_defect (ν a1 a2 : Int) :
-    (ν * a1 ^ 2 + ν * a2 ^ 2) - ν * (a1 + a2) ^ 2 = -2 * ν * a1 * a2 := by grind
+    (ν * a1 ^ 2 + ν * a2 ^ 2) - ν * (a1 + a2) ^ 2 = -2 * ν * a1 * a2 := by constructive_ring
 theorem burgers_corner_ok_iff (ν a1 a2 : Int) (hν : ν ≠ 0) :
     (ν * a1 ^ 2 + ν * a2 ^ 2) - ν * (a1 + a2) ^ 2 = 0 ↔ a1 = 0 ∨ a2 = 0 := by
   rw [burgers_corner_defect]
@@ -34,12 +35,12 @@ def c0 (s0 s1 s2 l : Int) : Int := (s1 * l - s2 * l ^ 2) * (s0 + s1 * l + s2 * l
 def c1 (s0 s1 s2 l : Int) : Int := (s2 * l ^ 2 - s0) * (s0 + s1 * l + s2 * l ^ 2)
 def c2 (s0 s1 s2 l : Int) : Int := c0 s0 s1 s2 l + c1 s0 s1 s2 l
 theorem shell_energy (s0 s1 s2 l : Int) : c0 s0 s1 s2 l + c1 s0 s1 s2 l - c2 s0 s1 s2 l = 0 := by
-  unfold c2; omega
+  unfold c2; constructive_linarith
 /-- Helicity is conserved for every sign corner and every shell ratio l, as a polynomial identity
     (it does not even need s² = 1). -/
 theorem shell_helicity (s0 s1 s2 l : Int) :
     s0 * c0 s0 s1 s2 l + s1 * l * c1 s0 s1 s2 l - s2 * l ^ 2 * c2 s0 s1 s2 l = 0 := by
-  unfold c2 c0 c1; grind
+  unfold c2 c0 c1; constructive_ring
 
 /-! ### The triad-sign cube has layers 1, 3, 3, 1 (by number of minus signs) -/
 def signs : List (Bool × Bool × Bool) :=

@@ -21,6 +21,7 @@
   7. Brans–Dicke: γ − 1 = −1/(2 + ω).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace GRBridges
 open CircleOp
@@ -33,15 +34,15 @@ open scoped CircleOp
 
 /-- The forward light-cone part (scalar + σ) of a product is 1 + (β₁ ◯ β₂). -/
 theorem forward_part_circ (b1 b2 : Rat) : (1 + b1 * b2) + (b1 + b2) = 1 + (b1 ◯ b2) := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- The backward light-cone part is 1 + ((−β₁) ◯ (−β₂)). -/
 theorem backward_part_circ (b1 b2 : Rat) :
     (1 + b1 * b2) - (b1 + b2) = 1 + ((-b1) ◯ (-b2)) := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- The norm (1 + βσ)(1 − βσ) = 1 − β²: zero exactly at β = ±1, the wall (light speed). -/
-theorem boost_norm (b : Rat) : (1 + b) * (1 - b) = 1 - b * b := by grind
+theorem boost_norm (b : Rat) : (1 + b) * (1 - b) = 1 - b * b := by constructive_ring
 
 /-! ## 2. The multivector circle operation on 2×2 integer matrices -/
 
@@ -70,11 +71,11 @@ def front (k a b : M2) : M2 := add (add a b) (mul k (mul a b))
 /-- **The lift holds for every matrix weight k:** 1 + k(a ◯ b) = (1 + k a)(1 + k b). -/
 theorem sand_lift (k a b : M2) :
     add one (mul k (sand k a b)) = mul (add one (mul k a)) (add one (mul k b)) := by
-  apply M2.ext' <;> simp [sand, add, mul, one] <;> grind
+  apply M2.ext' <;> simp [sand, add, mul, one] <;> constructive_ring
 
 /-- **The sandwich law is associative for every k.** -/
 theorem sand_assoc (k a b c : M2) : sand k (sand k a b) c = sand k a (sand k b c) := by
-  apply M2.ext' <;> simp [sand, add, mul] <;> grind
+  apply M2.ext' <;> simp [sand, add, mul] <;> constructive_ring
 
 /-- The front-loaded law fails associativity for a non-central weight (explicit witness). -/
 theorem front_not_assoc :
@@ -83,7 +84,7 @@ theorem front_not_assoc :
 
 /-- A central (scalar) weight makes the front-loaded law agree with the sandwich law. -/
 theorem front_eq_sand_scalar (s : Int) (a b : M2) : front ⟨s, 0, 0, s⟩ a b = sand ⟨s, 0, 0, s⟩ a b := by
-  apply M2.ext' <;> simp [front, sand, add, mul] <;> grind
+  apply M2.ext' <;> simp [front, sand, add, mul] <;> constructive_ring
 
 /-! ## 3. Schur's factor -/
 
@@ -92,48 +93,48 @@ theorem schur_factor : (2 - 1) * (2 - 2) / 2 = 0 ∧ (3 - 1) * (3 - 2) / 2 = 1 �
   decide
 
 /-- Isotropic curvature: G = ((n−1) − n(n−1)/2)·q·g = −(n−1)(n−2)/2·q·g. -/
-theorem isotropic_einstein (n : Rat) : (n - 1) - n * (n - 1) / 2 = -((n - 1) * (n - 2) / 2) := by grind
+theorem isotropic_einstein (n : Rat) : (n - 1) - n * (n - 1) / 2 = -((n - 1) * (n - 2) / 2) := by constructive_linarith
 
 /-! ## 4. Jacobson's area bookkeeping -/
 
 /-- Bundle area from two transverse stretches. -/
-theorem bundle_area (a b : Rat) : (1 + a) * (1 + b) = 1 + (a ◯ b) := by unfold circ; grind
+theorem bundle_area (a b : Rat) : (1 + a) * (1 + b) = 1 + (a ◯ b) := by unfold circ; constructive_ring
 
 /-- Straight rays (a = αλ, b = βλ): the second difference of the area is the cross term 2αβ. -/
 theorem flat_focusing (α β l : Rat) :
     (1 + α*(l+2)) * (1 + β*(l+2)) - 2 * ((1 + α*(l+1)) * (1 + β*(l+1))) + (1 + α*l) * (1 + β*l) = 2*α*β := by
-  grind
+  constructive_ring
 
 /-- Focusing split: θ²/2 + σ² = θ₁² + θ₂², with θ = θ₁ + θ₂ and σ² = (θ₁ − θ₂)²/2. -/
-theorem focusing_split (t1 t2 : Rat) : (t1 + t2)^2 / 2 + (t1 - t2)^2 / 2 = t1^2 + t2^2 := by grind
+theorem focusing_split (t1 t2 : Rat) : (t1 + t2)^2 / 2 + (t1 - t2)^2 / 2 = t1^2 + t2^2 := by constructive_linarith
 
 /-- The cross term: θ² − (θ₁² + θ₂²) = 2θ₁θ₂ (the ab part of the circle operation, in rates). -/
-theorem focusing_cross (t1 t2 : Rat) : (t1 + t2)^2 - (t1^2 + t2^2) = 2 * t1 * t2 := by grind
+theorem focusing_cross (t1 t2 : Rat) : (t1 + t2)^2 - (t1^2 + t2^2) = 2 * t1 * t2 := by constructive_ring
 
 /-! ## 5. The river's energy constraint -/
 
 /-- The three-way circle operation = sum + pairwise layer (e2) + triple layer. -/
 theorem three_way_layers (a b c : Rat) :
     a ◯ (b ◯ c) = (a + b + c) + (a*b + b*c + c*a) + a*b*c := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- e2 from traces: (tr K)² − tr K² = 2 e2. -/
-theorem e2_from_traces (a b c : Rat) : (a + b + c)^2 - (a^2 + b^2 + c^2) = 2 * (a*b + b*c + c*a) := by grind
+theorem e2_from_traces (a b c : Rat) : (a + b + c)^2 - (a^2 + b^2 + c^2) = 2 * (a*b + b*c + c*a) := by constructive_ring
 
 /-- Spherical river (rates v′, v/r, v/r, with q = v/r): r²·e2 = v² + 2 r v v′ = (r v²)′. -/
 theorem spherical_shell (r q v v' : Rat) (h : r * q = v) :
     r * r * (2 * v' * q + q * q) = v * v + 2 * r * v * v' := by
-  subst h; grind
+  subst h; constructive_ring
 
 /-- Schwarzschild river: radial rate p = −q/2 makes e2 vanish, (tr K)² = K·K. -/
 theorem schwarzschild_constraint (p q : Rat) (h : 2 * p + q = 0) : (p + 2*q)^2 = p^2 + 2*q^2 := by
-  have hp : p = -q/2 := by grind
-  subst hp; grind
+  have hp : p = -q/2 := by constructive_linarith
+  subst hp; constructive_linarith
 
 /-- Aether river: (1 + c₂)(tr K)² − (1 − c₁₃) K·K = (c₂ + c₁₃)(tr K)² when (tr K)² = K·K. -/
 theorem aether_constraint (T2 KK c2 c13 : Rat) (h : T2 = KK) :
     (1 + c2) * T2 - (1 - c13) * KK = (c2 + c13) * T2 := by
-  subst h; grind
+  subst h; constructive_ring
 
 /-! ## 6. Light-like test directions -/
 
@@ -145,6 +146,6 @@ theorem null_null_2d (X00 X01 X11 : Int) (h1 : X00 + 2*X01 + X11 = 0) (h2 : X00 
 /-! ## 7. Brans–Dicke -/
 
 /-- γ = (1 + ω)/(2 + ω) means γ − 1 = −1/(2 + ω). -/
-theorem brans_dicke (ω γ : Rat) (h : (2 + ω) * γ = 1 + ω) : (2 + ω) * (γ - 1) = -1 := by grind
+theorem brans_dicke (ω γ : Rat) (h : (2 + ω) * γ = 1 + ω) : (2 + ω) * (γ - 1) = -1 := by constructive_linarith
 
 end GRBridges

@@ -13,6 +13,7 @@
      moves k: the contrast the audit draws between q and k.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp
 namespace DialAudit
@@ -26,28 +27,28 @@ variable {R : Type} [CommRing R]
 
 /-- Under the unit change k ↦ λk, d ↦ λ²d the ratio d/k² is unchanged (cross-multiplied form). -/
 theorem ratio_unit_free (k d lam : R) : (lam * lam * d) * (k * k) = d * ((lam * k) * (lam * k)) := by
-  grind
+  constructive_ring
 
 /-- The discriminant Δ = k² − 4d scales like unit², so Δ/k² is unit-free and Δ itself is not. -/
 theorem discriminant_scales (k d lam : R) :
     (lam * k) * (lam * k) - 4 * (lam * lam * d) = lam * lam * (k * k - 4 * d) := by
-  grind
+  constructive_ring
 
 /-- The curvature reading −Δ/4 = d − k²/4, written without division: 4·(d − k²/4) = 4d − k². -/
 theorem curvature_reading (k d : R) : 4 * d - k * k = -(k * k - 4 * d) := by
-  grind
+  constructive_ring
 
 /-! ## 2. The odds absorb the trace dial -/
 
 /-- Three odds fused at dial k, scaled by k, are the k = 1 fusion of the odds k·t. -/
 theorem odds_absorb_k (k t₁ t₂ t₃ : R) :
     k * circK k (circK k t₁ t₂) t₃ = circ (circ (k * t₁) (k * t₂)) (k * t₃) := by
-  unfold circK circ; grind
+  unfold circK circ; constructive_ring
 
 /-- The same for the lift: 1 + k·(fusion) is the product of the three factors 1 + k·t. -/
 theorem odds_absorb_k_lift (k t₁ t₂ t₃ : R) :
     1 + k * circK k (circK k t₁ t₂) t₃ = (1 + k * t₁) * (1 + k * t₂) * (1 + k * t₃) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-! ## 3. The order dial's counting shadow -/
 
@@ -63,7 +64,7 @@ def powOne (k : R) : Nat → R
 
 theorem qint_pow (q : R) (n : Nat) : 1 + (q - 1) * qint q n = q ^ n := by
   induction n with
-  | zero => simp only [qint]; grind
+  | zero => simp only [qint]; constructive_ring
   | succ n ih =>
     simp only [qint]
     have hp : q ^ (n + 1) = q ^ n * q := Lean.Grind.Semiring.pow_succ q n
@@ -93,7 +94,7 @@ about the wall −1/k, also called the homothety rate.
 Was: `homothety_moves_with_units` (renamed Dec 18, 2026, with the homothety dial to the trace dial). -/
 theorem trace_dial_moves_with_units (k lam a b : R) :
     circK k (lam * a) (lam * b) = lam * circK (k * lam) a b := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 end Ring
 

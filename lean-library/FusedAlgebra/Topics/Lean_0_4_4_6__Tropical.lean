@@ -35,6 +35,7 @@
   corner instead of an absorbing value. See the page's Known vs new.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace TropicalNumbers
 
@@ -304,11 +305,11 @@ variable {R : Type} [CommRing R]
 /-- A valuation gives −1 the value 0 (tropical one). -/
 theorem yield_valuation_of_neg_one_equal_tropical_one (val : AddValuation R) : val.v (-1) = 1 := by
   apply tropical_eq_one_of_mul_self_eq_one
-  rw [← val.map_mul, (by grind : ((-1 : R) * -1) = 1), val.map_one]
+  rw [← val.map_mul, (by constructive_ring : ((-1 : R) * -1) = 1), val.map_one]
 
 /-- A valuation gives −z the value of z. -/
 theorem yield_valuation_of_neg_equal_valuation (val : AddValuation R) (z : R) : val.v (-z) = val.v z := by
-  rw [(by grind : -z = (-1) * z), val.map_mul, yield_valuation_of_neg_one_equal_tropical_one, tropical_one_mul]
+  rw [(by constructive_ring : -z = (-1) * z), val.map_mul, yield_valuation_of_neg_one_equal_tropical_one, tropical_one_mul]
 
 /-- **The wall's valuation is minus the dial's.** If w is the wall on dial k (its line is flat, 1 + k·w = 0), then
     v k ⊙ v w is tropical one: the corner of the tropical line sits at the wall's valuation (−v k, −v k).
@@ -332,8 +333,8 @@ theorem yield_valuation_of_sum_equal_tropical_sum_when_valuations_differ (val : 
   have h1 := val.map_add x y
   have h2 := val.map_add (x + y) (-y)
   have h3 := val.map_add (x + y) (-x)
-  rw [(by grind : x + y + -y = x), yield_valuation_of_neg_equal_valuation] at h2
-  rw [(by grind : x + y + -x = y), yield_valuation_of_neg_equal_valuation] at h3
+  rw [(by constructive_ring : x + y + -y = x), yield_valuation_of_neg_equal_valuation] at h2
+  rw [(by constructive_ring : x + y + -x = y), yield_valuation_of_neg_equal_valuation] at h3
   exact tropical_eq_sum_of_bounds h h1 h2 h3
 
 end Ring

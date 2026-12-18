@@ -57,6 +57,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace WhyComplex
 
@@ -64,7 +65,7 @@ namespace WhyComplex
 
 /-- **Reals: no quarter turn.** No fraction squares to −1, so a cell of plain numbers has no J. -/
 theorem real_no_turn (c : Rat) : c * c ≠ -1 := by
-  have := Moves.Missing.sq_nonneg c; grind
+  have := Moves.Missing.sq_nonneg c; constructive_linarith
 
 /-! ## Quaternions with fraction parts -/
 
@@ -124,7 +125,7 @@ the real line (here, the fractions). -/
 theorem quat_central (q : Q) (hi : q * qi = qi * q) (hj : q * qj = qj * q) : q = num q.w := by
   have h1 := congrArg Q.y hi; have h2 := congrArg Q.z hi; have h3 := congrArg Q.z hj
   simp [qi, qj] at h1 h2 h3
-  ext <;> simp [num] <;> grind
+  ext <;> simp [num] <;> constructive_linarith
 
 /-! ## Two quaternion cells
 
@@ -186,7 +187,7 @@ theorem pair_central (X : QQ) (h1 : X * iA = iA * X) (h2 : X * jA = jA * X)
   have d4 := congrArg Q.z a3
   have e2 := congrArg Q.y a4; have e3 := congrArg Q.z a4; have e4 := congrArg Q.z a5
   simp [Q.qi, Q.qj] at b1 b2 b3 b4 c1 c2 c3 c4 d1 d2 d3 d4 e2 e3 e4
-  ext <;> simp [QQ.num, Q.num, Q.zero] <;> grind
+  ext <;> simp [QQ.num, Q.num, Q.zero] <;> constructive_linarith
 
 /-- **Quaternion cells can't share a quarter turn.** No joint value of two quaternion cells that is
 untouched by the turns i and j at either cell squares to −1. -/
@@ -197,7 +198,7 @@ theorem quat_pair_no_shared (J : QQ) (h1 : J * iA = iA * J) (h2 : J * jA = jA * 
   rw [hc] at hJ
   have := congrArg (fun X : QQ => X.w.w) hJ
   simp [QQ.num, Q.num, Q.zero] at this
-  exact real_no_turn J.w.w (by grind)
+  exact real_no_turn J.w.w (by constructive_linarith)
 
 /-! ## Two complex cells -/
 
@@ -245,10 +246,10 @@ theorem complex_pair_shared :
     (∀ X : CC, X * CC.iA = CC.iA * X) ∧ CC.iA * CC.iA = CC.negOne ∧
     (∀ X : CC, X * CC.iB = CC.iB * X) ∧ CC.iB * CC.iB = CC.negOne := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · intro X; ext <;> simp [CC.iA] <;> grind
-  · ext <;> simp [CC.iA, CC.negOne] <;> grind
-  · intro X; ext <;> simp [CC.iB] <;> grind
-  · ext <;> simp [CC.iB, CC.negOne] <;> grind
+  · intro X; ext <;> simp [CC.iA] <;> constructive_ring
+  · ext <;> simp [CC.iA, CC.negOne] <;> constructive_ring
+  · intro X; ext <;> simp [CC.iB] <;> constructive_ring
+  · ext <;> simp [CC.iB, CC.negOne] <;> constructive_ring
 
 /-! ## W2: two real cells hide a record -/
 
@@ -282,23 +283,23 @@ theorem rebit_hidden :
     | 1, 1, _, _ => simp [kron, Y]
     | 0, 1, 0, 0 => simp [kron, Y]
     | 0, 1, 1, 1 => simp [kron, Y]
-    | 0, 1, 0, 1 => simp [kron, Y] <;> grind
+    | 0, 1, 0, 1 => simp [kron, Y] <;> constructive_ring
     | 0, 1, 1, 0 => simp [kron, Y]
     | 1, 0, 0, 0 => simp [kron, Y]
     | 1, 0, 1, 1 => simp [kron, Y]
     | 1, 0, 0, 1 => simp [kron, Y]
-    | 1, 0, 1, 0 => simp [kron, Y] <;> grind
-  · simp [kron, Y]; grind
+    | 1, 0, 1, 0 => simp [kron, Y] <;> constructive_ring
+  · simp [kron, Y]; constructive_linarith
   · intro A B hA hB
     simp [weight, s2, kron, Y]
-    rw [hA, hB]; grind
+    rw [hA, hB]; constructive_ring
 
 /-- **Over the complex numbers nothing hides.** The same direction is a product of local reads:
 with σ_y = −i·Y (Hermitian), Y⊗Y = (i·σ_y)⊗(i·σ_y) = −σ_y⊗σ_y, since i·i = −1. Stated on the
 scalars: for any entries a, b of σ_y at A and B, (i·a)(i·b) = −(a·b). -/
 theorem hidden_is_local_over_complex (a b : C) :
     (⟨0, 1⟩ * a) * (⟨0, 1⟩ * b) = (⟨-1, 0⟩ : C) * (a * b) := by
-  ext <;> simp <;> grind
+  ext <;> simp <;> constructive_ring
 
 /-! ## The rungs, together -/
 

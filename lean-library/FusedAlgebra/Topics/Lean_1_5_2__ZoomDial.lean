@@ -25,6 +25,7 @@
   computed in checks.py, not proved here.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ZoomDial
 
@@ -45,18 +46,18 @@ theorem sumL_flatMap_cons (l : List R) (G : List (List R)) :
     sumL ((l.flatMap (fun r => G.map (fun w => r :: w))).map prodL)
       = sumL l * sumL (G.map prodL) := by
   induction l with
-  | nil => simp only [List.flatMap_nil, List.map_nil, sumL]; grind
+  | nil => simp only [List.flatMap_nil, List.map_nil, sumL]; constructive_ring
   | cons a l ih =>
     rw [List.flatMap_cons, List.map_append, sumL_append, sumL_map_cons, ih]
-    simp only [sumL]; grind
+    simp only [sumL]; constructive_ring
 
 /-- **Words weigh x(s)ⁿ.** The words of depth n, each weighing the product of
     its pieces, add up to (Σ pieces)ⁿ. -/
 theorem words_weigh (l : List R) (n : Nat) :
     sumL ((words l n).map prodL) = sumL l ^ n := by
   induction n with
-  | zero => simp only [words, List.map, sumL, prodL]; grind
-  | succ n ih => simp only [words]; rw [sumL_flatMap_cons, ih, pow_add' (sumL l) n 1]; grind
+  | zero => simp only [words, List.map, sumL, prodL]; constructive_ring
+  | succ n ih => simp only [words]; rw [sumL_flatMap_cons, ih, pow_add' (sumL l) n 1]; constructive_ring
 
 /-- Partial sums of the word series: Σ_{j<n} xʲ. -/
 def wordPartial (x : R) : Nat → R
@@ -66,7 +67,7 @@ def wordPartial (x : R) : Nat → R
 /-- **All depths together are the k = −1 element:** (1 − x)·Σ_{j<n} xʲ = 1 − xⁿ. -/
 theorem word_series (x : R) (n : Nat) : (1 - x) * wordPartial x n = 1 - x ^ n := by
   induction n with
-  | zero => simp only [wordPartial]; grind
+  | zero => simp only [wordPartial]; constructive_ring
   | succ n ih => simp only [wordPartial]; rw [pow_add' x n 1]; grind
 
 /-- **At the wall every depth weighs 1:** if the pieces' weights add to 1, so do
@@ -81,7 +82,7 @@ end Words
 theorem wall_partial (n : Nat) : wordPartial (1 : Int) n = (n : Int) := by
   induction n with
   | zero => rfl
-  | succ n ih => simp only [wordPartial]; rw [ih, one_pow']; grind
+  | succ n ih => simp only [wordPartial]; rw [ih, one_pow']; constructive_linarith
 
 /-! ## Dimension one half: the walls of the five half boxes -/
 
@@ -118,7 +119,7 @@ theorem zoom_compose (r₁ r₂ : R) (n : Nat) : (r₁ * r₂) ^ n = r₁ ^ n * 
 theorem halving_weight (β : Nat) : ((1 : Rat) / 2) ^ β * 2 ^ β = 1 := by
   induction β with
   | zero => decide +kernel
-  | succ b ih => rw [Rat.pow_succ, Rat.pow_succ]; grind
+  | succ b ih => rw [Rat.pow_succ, Rat.pow_succ]; constructive_linarith
 
 end Twist
 

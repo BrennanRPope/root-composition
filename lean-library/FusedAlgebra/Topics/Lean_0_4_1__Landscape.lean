@@ -16,6 +16,7 @@
   and every statement is a denominator-free (cross-multiplied) polynomial identity.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace LandscapeMap
 open CircleOp
@@ -28,11 +29,11 @@ def den (q a b : Int) : Int := 1 - q * a * b
 
 /-- commutativity, numerator and denominator separately -/
 theorem num_comm (p a b : Int) : num p a b = num p b a := circK_comm p a b
-theorem den_comm (q a b : Int) : den q a b = den q b a := by unfold den; grind
+theorem den_comm (q a b : Int) : den q a b = den q b a := by unfold den; constructive_ring
 
 /-- identity: F(a, 0) = a / 1 -/
 theorem num_zero (p a : Int) : num p a 0 = a := circK_zero p a
-theorem den_zero (q a : Int) : den q a 0 = 1 := by unfold den; grind
+theorem den_zero (q a : Int) : den q a 0 = 1 := by unfold den; constructive_ring
 
 /-- Associativity, projective form. Composing (a ⊕ b) ⊕ c with fractions N/D gives
     numerator N + c·D + p·N·c and denominator D − q·N·c; the other bracketing is symmetric.
@@ -40,68 +41,68 @@ theorem den_zero (q a : Int) : den q a 0 = 1 := by unfold den; grind
 theorem assoc_num (p q a b c : Int) :
     num p a b + c * den q a b + p * num p a b * c
       = a * den q b c + num p b c + p * a * num p b c := by
-  unfold num den circK; grind
+  unfold num den circK; constructive_ring
 
 theorem assoc_den (p q a b c : Int) :
     den q a b - q * num p a b * c = den q b c - q * a * num p b c := by
-  unfold num den circK; grind
+  unfold num den circK; constructive_ring
 
 /-- inverse: F(a, −a/(1 + p a)) = 0, cross-multiplied: the numerator vanishes -/
-theorem inverse_num (p a : Int) : a * (1 + p * a) + (-a) + p * a * (-a) = 0 := by grind
+theorem inverse_num (p a : Int) : a * (1 + p * a) + (-a) + p * a * (-a) = 0 := by constructive_ring
 
 /-! ### 2. The growth law behind each point: y' = 1 + p·y + q·y²
     By the quotient rule, ∂F/∂b at b = 0 is (N_b·D − N·D_b)/D² with N_b = 1 + p a, D = 1,
     N = a, D_b = −q a. -/
-theorem riccati_rate (p q a : Int) : (1 + p * a) * 1 - a * (-(q * a)) = 1 + p * a + q * a * a := by grind
+theorem riccati_rate (p q a : Int) : (1 + p * a) * 1 - a * (-(q * a)) = 1 + p * a + q * a * a := by constructive_ring
 
 /-! ### 3. The lens: walls
     Write p = −(u + v), q = u·v, so 1 + p a + q a² = (1 − u a)(1 − v a): the walls sit at a = 1/u, 1/v.
     The lens M(x) = (1 − u x)/(1 − v x) turns the operation into multiplication: M(a ⊕ b) = M(a)·M(b). -/
-theorem rate_factors (u v a : Int) : 1 + (-(u + v)) * a + (u * v) * a * a = (1 - u * a) * (1 - v * a) := by grind
+theorem rate_factors (u v a : Int) : 1 + (-(u + v)) * a + (u * v) * a * a = (1 - u * a) * (1 - v * a) := by constructive_ring
 
 /-- the lift, cross-multiplied: (D − u N)(1 − v a)(1 − v b) = (D − v N)(1 − u a)(1 − u b) -/
 theorem lens_lift (u v a b : Int) :
     (den (u * v) a b - u * num (-(u + v)) a b) * ((1 - v * a) * (1 - v * b))
       = (den (u * v) a b - v * num (-(u + v)) a b) * ((1 - u * a) * (1 - u * b)) := by
-  unfold num den circK; grind
+  unfold num den circK; constructive_ring
 
 /-- the lift actually factors: D − u N = (1 − u a)(1 − u b), and the same with v -/
 theorem lens_factor_u (u v a b : Int) :
     den (u * v) a b - u * num (-(u + v)) a b = (1 - u * a) * (1 - u * b) := by
-  unfold num den circK; grind
+  unfold num den circK; constructive_ring
 
 theorem lens_factor_v (u v a b : Int) :
     den (u * v) a b - v * num (-(u + v)) a b = (1 - v * a) * (1 - v * b) := by
-  unfold num den circK; grind
+  unfold num den circK; constructive_ring
 
 /-- the circle operation is the point u = −1, v = 0: walls at −1 and at infinity -/
 theorem multadd_point (a b : Int) : num (-((-1) + 0)) a b = circ a b ∧ den ((-1) * 0) a b = 1 := by
-  unfold num den circK circ; constructor <;> grind
+  unfold num den circK circ; constructor <;> constructive_ring
 
 /-- velocity addition is u = 1, v = −1: walls at +1 and −1 (the speed of light) -/
 theorem velocity_point (a b : Int) : num (-(1 + (-1))) a b = a + b ∧ den (1 * (-1)) a b = 1 + a * b := by
-  unfold num den circK; constructor <;> grind
+  unfold num den circK; constructor <;> constructive_ring
 
 /-- the parabola: the discriminant of the walls is (u − v)² -/
-theorem discriminant (u v : Int) : (-(u + v)) * (-(u + v)) - 4 * (u * v) = (u - v) * (u - v) := by grind
+theorem discriminant (u v : Int) : (-(u + v)) * (-(u + v)) - 4 * (u * v) = (u - v) * (u - v) := by constructive_ring
 
 /-- the parabola itself (a double wall, u = v): the lens N(x) = x/(1 − u x) turns the operation into addition.
     Cross-multiplied: N·(1 − u a)(1 − u b) = (a(1 − u b) + b(1 − u a))·(D − u N), with D − u N = (1 − u a)(1 − u b). -/
 theorem parabola_additive (u a b : Int) :
     num (-(u + u)) a b = a * (1 - u * b) + b * (1 - u * a) := by
-  unfold num circK; grind
+  unfold num circK; constructive_ring
 
 theorem parabola_den (u a b : Int) :
     den (u * u) a b - u * num (-(u + u)) a b = (1 - u * a) * (1 - u * b) := by
-  unfold num den circK; grind
+  unfold num den circK; constructive_ring
 
 /-! ### 4. Units -/
 
 /-- rescaling by λ moves a point along a parabola through the origin: (p, q) ↦ (λ p, λ² q) -/
 theorem units_num (p lam a b : Int) : num p (lam * a) (lam * b) = lam * num (lam * p) a b := by
-  unfold num circK; grind
+  unfold num circK; constructive_ring
 theorem units_den (q lam a b : Int) : den q (lam * a) (lam * b) = den (lam * lam * q) a b := by
-  unfold den; grind
+  unfold den; constructive_ring
 
 /-- the dial: k·(a ◯[k] b) = (k a) ◯ (k b); every k ≠ 0 on the straight line is the circle operation in other units -/
 theorem dial_is_multadd (k a b : Int) : k * circK k a b = circ (k * a) (k * b) := circK_scale k a b
@@ -110,14 +111,14 @@ theorem dial_is_multadd (k a b : Int) : k * circK k a b = circ (k * a) (k * b) :
 
 /-! ### 5. Hirzebruch's χ_y line: (u + v + (1 − y)uv)/(1 + y uv) sits at (1 − y, −y), on c₂ = c₁ − 1;
     its discriminant (1 − y)² + 4y = (1 + y)² vanishes only at y = −1, the Euler characteristic. -/
-theorem chi_y_line (y : Int) : -y = (1 - y) - 1 := by grind
-theorem chi_y_touch (y : Int) : (1 - y) * (1 - y) - 4 * (-y) = (1 + y) * (1 + y) := by grind
+theorem chi_y_line (y : Int) : -y = (1 - y) - 1 := by constructive_ring
+theorem chi_y_touch (y : Int) : (1 - y) * (1 - y) - 4 * (-y) = (1 + y) * (1 + y) := by constructive_ring
 
 /-! ### 6. The rung curve: rung s sits at (s, s(s − 1)/4). Scaled by 4 to stay in `Int`:
     its discriminant (scaled by 16) is 16 s, so its rung-equivalent height p²/(p² − 4q) is s itself. -/
-theorem rung_discriminant (s : Int) : (4 * s) * (4 * s) - 4 * (4 * (s * (s - 1))) = 16 * s := by grind
+theorem rung_discriminant (s : Int) : (4 * s) * (4 * s) - 4 * (4 * (s * (s - 1))) = 16 * s := by constructive_ring
 /-- so the unit-free shape p²/(p² − 4q) of rung s is s: (4s)² = s·(16 s) -/
-theorem rung_equivalent (s : Int) : (4 * s) * (4 * s) = s * (16 * s) := by grind
+theorem rung_equivalent (s : Int) : (4 * s) * (4 * s) = s * (16 * s) := by constructive_ring
 
 /-! ### 7. The floor of the straight line: symmetric noise cannot pass the parity wall.
     An L-letter symmetric channel with error chance p = n/m (0 ≤ n ≤ m) has weight −L/(L − 1) and
@@ -125,11 +126,11 @@ theorem rung_equivalent (s : Int) : (4 * s) * (4 * s) = s * (16 * s) := by grind
 theorem channel_floor (L n m : Int) (hL : 2 ≤ L) (hn0 : 0 ≤ n) (hnm : n ≤ m) :
     L * n ≤ 2 * (L - 1) * m := by
   have hm0 : 0 ≤ m := Int.le_trans hn0 hnm
-  have h1 : L * n ≤ L * m := Int.mul_le_mul_of_nonneg_left hnm (by omega)
-  have h2 : L * m ≤ (2 * (L - 1)) * m := Int.mul_le_mul_of_nonneg_right (by omega) hm0
+  have h1 : L * n ≤ L * m := Int.mul_le_mul_of_nonneg_left hnm (by constructive_linarith)
+  have h2 : L * m ≤ (2 * (L - 1)) * m := Int.mul_le_mul_of_nonneg_right (by constructive_linarith) hm0
   exact Int.le_trans h1 h2
 
 /-- at L = 2 (parity) the floor is reached exactly at full error: eigenvalue −1 -/
-theorem parity_reaches_floor (m : Int) : 2 * m = 2 * (2 - 1) * m := by grind
+theorem parity_reaches_floor (m : Int) : 2 * m = 2 * (2 - 1) * m := by constructive_ring
 
 end LandscapeMap

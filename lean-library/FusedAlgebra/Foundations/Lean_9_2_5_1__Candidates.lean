@@ -33,6 +33,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.Borrowed
 
@@ -70,8 +71,8 @@ theorem zip_fold (k : R) : ∀ l l' : List R, l.length = l'.length →
   | [], [], _ => by simp only [List.zipWith, chain]; rw [circK_zero]
   | a :: l, b :: l', h => by
     simp only [List.zipWith_cons_cons, chain]
-    rw [zip_fold k l l' (by simp only [List.length_cons] at h; grind)]
-    unfold circK; grind
+    rw [zip_fold k l l' (by simp only [List.length_cons] at h; constructive_linarith)]
+    unfold circK; constructive_ring
   | [], _ :: _, h => by simp at h
   | _ :: _, [], h => by simp at h
 
@@ -148,7 +149,7 @@ end Field
 
 /-- Off the wall (slope ≠ 0) is guarded: composition never lands on the wall. -/
 theorem guard_off_wall (k : Rat) : Guarded k (fun a => 1 + k * a ≠ 0) := by
-  refine ⟨by grind, fun a b ha hb => ?_⟩
+  refine ⟨by constructive_linarith, fun a b ha hb => ?_⟩
   show 1 + k * circK k a b ≠ 0
   rw [CircleOp.circK_lift]
   intro h0
@@ -156,7 +157,7 @@ theorem guard_off_wall (k : Rat) : Guarded k (fun a => 1 + k * a ≠ 0) := by
 
 /-- A positive slope is guarded. -/
 theorem guard_pos_slope (k : Rat) : Guarded k (fun a => 0 < 1 + k * a) := by
-  refine ⟨by grind, fun a b ha hb => ?_⟩
+  refine ⟨by constructive_linarith, fun a b ha hb => ?_⟩
   show 0 < 1 + k * circK k a b
   rw [CircleOp.circK_lift]; exact yield_product_keeps_sign_above_zero .strict ha hb
 
@@ -168,10 +169,10 @@ Mathlib: `unitInterval`.
     Was: yield chance range (naming pass, Dec 14, 2026: "All of them"). -/
 theorem yield_probabilistic_sum_stays_in_unit_interval : Guarded (-1 : Rat) (fun a => 0 ≤ a ∧ a ≤ 1) := by
   refine ⟨by grind, fun a b ⟨a0, a1⟩ ⟨b0, b1⟩ => ?_⟩
-  have h1 : 0 ≤ (1 - a) * b := yield_product_keeps_sign_above_zero .weak (by grind) b0
-  have h2 : 0 ≤ (1 - a) * (1 - b) := yield_product_keeps_sign_above_zero .weak (by grind) (by grind)
+  have h1 : 0 ≤ (1 - a) * b := yield_product_keeps_sign_above_zero .weak (by constructive_linarith) b0
+  have h2 : 0 ≤ (1 - a) * (1 - b) := yield_product_keeps_sign_above_zero .weak (by constructive_linarith) (by constructive_linarith)
   show 0 ≤ circK (-1) a b ∧ circK (-1) a b ≤ 1
-  unfold circK; constructor <;> grind
+  unfold circK; constructor <;> constructive_linarith
 
 -- `guard_chance`: same statement as `Moves.Borrowed.yield_probabilistic_sum_stays_in_unit_interval`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -183,9 +184,9 @@ theorem yield_probabilistic_sum_stays_in_unit_interval : Guarded (-1 : Rat) (fun
 theorem yield_composition_monotone_in_both_inputs {k a₁ a₂ b₁ b₂ : Rat} (hk : 0 ≤ k) (ha : 0 ≤ a₁) (hb : 0 ≤ b₁) (h₁ : a₁ ≤ a₂) (h₂ : b₁ ≤ b₂) :
     circK k a₁ b₁ ≤ circK k a₂ b₂ := by
   have s1 : a₁ * b₁ ≤ a₁ * b₂ := yield_product_monotone_in_one_input .weak .second h₂ ha
-  have s2 : a₁ * b₂ ≤ a₂ * b₂ := yield_product_monotone_in_one_input .weak .first h₁ (by grind)
-  have s3 : k * (a₁ * b₁) ≤ k * (a₂ * b₂) := yield_product_monotone_in_one_input .weak .second (by grind) hk
-  unfold circK; grind
+  have s2 : a₁ * b₂ ≤ a₂ * b₂ := yield_product_monotone_in_one_input .weak .first h₁ (by constructive_linarith)
+  have s3 : k * (a₁ * b₁) ≤ k * (a₂ * b₂) := yield_product_monotone_in_one_input .weak .second (by constructive_linarith) hk
+  unfold circK; constructive_linarith
 
 -- `bracket`: same statement as `Moves.Borrowed.yield_composition_monotone_in_both_inputs`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -253,12 +254,12 @@ theorem swizzle_twice (z : Rat × Rat) : swizzle (swizzle z) = z := rfl
 
 /-- ... keeps the size ... -/
 theorem swizzle_size (z : Rat × Rat) : Moves.Shortcuts.size2 (swizzle z) = Moves.Shortcuts.size2 z := by
-  unfold Moves.Shortcuts.size2 swizzle; simp only; grind
+  unfold Moves.Shortcuts.size2 swizzle; simp only; constructive_ring
 
 /-- ... and goes through a product by mirroring the other factor: (zw).yx = z.yx · w̄. -/
 theorem swizzle_cmul (z w : Rat × Rat) :
     swizzle (Moves.Shortcuts.cmul z w) = Moves.Shortcuts.cmul (swizzle z) (Moves.Shortcuts.conj w) := by
-  unfold swizzle Moves.Shortcuts.cmul Moves.Shortcuts.conj; simp only [Prod.mk.injEq]; constructor <;> grind
+  unfold swizzle Moves.Shortcuts.cmul Moves.Shortcuts.conj; simp only [Prod.mk.injEq]; constructor <;> constructive_ring
 
 end Swizzle
 

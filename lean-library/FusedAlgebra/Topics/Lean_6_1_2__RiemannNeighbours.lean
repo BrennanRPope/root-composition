@@ -21,6 +21,7 @@
      dial point (2a, 1), whose discriminant 4a² − 4 is ≤ 0 exactly when |a| ≤ 1.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp.RiemannNeighbours
 open CircleOp
@@ -37,37 +38,37 @@ def normForm (k d m n : R) : R := m * m + k * m * n + d * n * n
 /-- Completing the square: 4·N = (2m + kn)² + (4d − k²)·n². -/
 theorem four_normForm (k d m n : R) :
     4 * normForm k d m n = (2 * m + k * n) * (2 * m + k * n) + (4 * d - k * k) * (n * n) := by
-  unfold normForm; grind
+  unfold normForm; constructive_ring
 
 /-- Weil's degree form for a curve over F_p: deg(1 − F) = p + 1 − a_p, the point count. -/
 theorem normForm_frobenius_one (a p : R) : normForm (-a) p 1 1 = p + 1 - a := by
-  unfold normForm; grind
+  unfold normForm; constructive_ring
 
 /-- deg(m − n·F) with F² = a·F − p is the norm at (k, d) = (−a, p). -/
 theorem normForm_frobenius (a p m n : R) :
     normForm (-a) p m n = m * m - a * m * n + p * n * n := by
-  unfold normForm; grind
+  unfold normForm; constructive_ring
 
 /-! ## 2. Selberg's factor s² − s + λ -/
 
 /-- Selberg's local factor as a dial point: k = −1, d = λ. -/
 theorem selberg_factor_dial (s l : R) : s * s - s + l = 1 * (s * s) + (-1) * s + l := by
-  grind
+  constructive_ring
 
 /-- 4(s² − s + λ) = (2s − 1)² + (4λ − 1): the line Re s = 1/2 is the elliptic side λ ≥ 1/4. -/
 theorem selberg_complete_square (s l : R) :
     4 * (s * s - s + l) = (2 * s - 1) * (2 * s - 1) + (4 * l - 1) := by
-  grind
+  constructive_ring
 
 /-! ## 3. Ihara and Bartholdi -/
 
 /-- The discriminant of 1 − λu + qu² is our Δ = k² − 4d at (k, d) = (−λ, q). -/
 theorem ihara_discriminant (lam q : R) : (-lam) * (-lam) - 4 * q = lam * lam - 4 * q := by
-  grind
+  constructive_ring
 
 /-- Bartholdi's bump weight t is the d dial in disguise: d_eff = (1 − t)(q + t). -/
 theorem bartholdi_d_eff (q t : R) : (1 - t) * ((q + 1) - (1 - t)) = (1 - t) * (q + t) := by
-  grind
+  constructive_ring
 
 /-! ## 4. Lee–Yang with two spins is the fused law -/
 
@@ -75,11 +76,11 @@ theorem bartholdi_d_eff (q t : R) : (1 - t) * ((q + 1) - (1 - t)) = (1 - t) * (q
 theorem leeYang_two (a k z₁ z₂ : R) (h : a * k = 1) :
     1 + a * (z₁ + z₂) + z₁ * z₂ = 1 + a * circK k z₁ z₂ := by
   unfold circK
-  have e : a * (z₁ + z₂ + k * z₁ * z₂) = a * z₁ + a * z₂ + (a * k) * z₁ * z₂ := by grind
-  rw [e, h]; grind
+  have e : a * (z₁ + z₂ + k * z₁ * z₂) = a * z₁ + a * z₂ + (a * k) * z₁ * z₂ := by constructive_ring
+  rw [e, h]; constructive_ring
 
 /-- The uniform field z² + 2az + 1 is the dial point (2a, 1); its Δ is 4a² − 4. -/
 theorem leeYang_uniform_discriminant (a : R) : (2 * a) * (2 * a) - 4 * 1 = 4 * (a * a - 1) := by
-  grind
+  constructive_ring
 
 end CircleOp.RiemannNeighbours

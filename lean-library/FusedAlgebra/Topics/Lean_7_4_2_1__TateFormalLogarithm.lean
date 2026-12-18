@@ -32,6 +32,7 @@
   characteristic 0 (Silverman, AEC IV.5). New here is only the reading through the operation's slope.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace TateFormalLogarithm
 
@@ -41,10 +42,10 @@ def index_as_fraction : Nat → Rat
   | n + 1 => index_as_fraction n + 1
 
 theorem index_as_fraction_nonneg : ∀ n : Nat, 0 ≤ index_as_fraction n
-  | 0 => by simp only [index_as_fraction] <;> grind
+  | 0 => by simp only [index_as_fraction] <;> constructive_linarith
   | n + 1 => by
       have h := index_as_fraction_nonneg n
-      simp only [index_as_fraction] <;> grind
+      simp only [index_as_fraction] <;> constructive_linarith
 
 /-- **The invariant derivative of a formal power series**, coefficient n: the series Σ cₙ·aⁿ on dial k has
     (1 + k·a)·(d/da) Σ cₙ·aⁿ = Σ ((n + 1)·cₙ₊₁ + k·n·cₙ)·aⁿ. -/
@@ -65,8 +66,8 @@ theorem series_equal_of_equal_invariant_derivative (k : Rat) (c c' : Nat → Rat
     have hd : (index_as_fraction m + 1) * (c (m + 1) - c' (m + 1)) = 0 := by grind
     have hpos := index_as_fraction_nonneg m
     rcases Rat.mul_eq_zero.mp hd with h1 | h1
-    · grind
-    · grind
+    · constructive_linarith
+    · constructive_linarith
 
 /-- The reciprocal of the slope, 1/(1 + k·a) = Σ (−k)ⁿ·aⁿ, coefficient by coefficient. -/
 def reciprocal_slope_coefficient (k : Rat) : Nat → Rat
@@ -79,7 +80,7 @@ theorem slope_times_reciprocal_slope_at_zero (k : Rat) : reciprocal_slope_coeffi
 /-- … and every higher coefficient 0: (−k)ⁿ⁺¹ + k·(−k)ⁿ = 0. -/
 theorem slope_times_reciprocal_slope_succ (k : Rat) (n : Nat) :
     reciprocal_slope_coefficient k (n + 1) + k * reciprocal_slope_coefficient k n = 0 := by
-  simp only [reciprocal_slope_coefficient] <;> grind
+  simp only [reciprocal_slope_coefficient] <;> constructive_ring
 
 /-- **The helix lift** log(1 + k·a)/k as a formal power series: constant term 0, and the coefficient of aⁿ⁺¹ is the
     reciprocal slope's aⁿ-coefficient divided by n + 1, that is (−k)ⁿ/(n + 1). -/
@@ -91,7 +92,7 @@ def helix_lift_coefficient (k : Rat) : Nat → Rat
 theorem helix_lift_derivative_step (k : Rat) (n : Nat) :
     (index_as_fraction n + 1) * helix_lift_coefficient k (n + 1) = reciprocal_slope_coefficient k n := by
   have hpos := index_as_fraction_nonneg n
-  have hne : index_as_fraction n + 1 ≠ 0 := by grind
+  have hne : index_as_fraction n + 1 ≠ 0 := by constructive_linarith
   simp only [helix_lift_coefficient]
   rw [Rat.mul_comm]
   exact Rat.div_mul_cancel hne
@@ -102,7 +103,7 @@ theorem invariant_derivative_of_helix_lift_at_zero (k : Rat) :
   have h1 := helix_lift_derivative_step k 0
   unfold invariant_derivative_coefficient
   rw [h1]
-  simp only [index_as_fraction, reciprocal_slope_coefficient, helix_lift_coefficient] <;> grind
+  simp only [index_as_fraction, reciprocal_slope_coefficient, helix_lift_coefficient] <;> constructive_ring
 
 /-- … and every higher coefficient 0. -/
 theorem invariant_derivative_of_helix_lift_succ (k : Rat) (m : Nat) :

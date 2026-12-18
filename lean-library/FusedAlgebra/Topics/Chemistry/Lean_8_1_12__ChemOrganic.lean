@@ -17,6 +17,7 @@
   statement changed.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ChemOrganic
 open CircleOp
@@ -26,15 +27,15 @@ open scoped CircleOp
 /-- Benzene (Hückel 6-ring): x⁶ − 6x⁴ + 9x² − 4 = (x − 2)(x + 2)(x − 1)²(x + 1)². -/
 theorem benzene_charpoly (x : Rat) :
     x^6 - 6 * x^4 + 9 * x^2 - 4 = (x - 2) * (x + 2) * ((x - 1) * (x - 1)) * ((x + 1) * (x + 1)) := by
-  grind
+  constructive_ring
 
 /-- Cyclobutadiene (Hückel 4-ring): x⁴ − 4x² = x²(x − 2)(x + 2), a doubly degenerate zero level. -/
 theorem cyclobutadiene_charpoly (x : Rat) : x^4 - 4 * x^2 = (x * x) * ((x - 2) * (x + 2)) := by
-  grind
+  constructive_ring
 
 /-- Möbius 4-ring: x⁴ − 4x² + 4 = (x² − 2)², levels ±√2, each twice. -/
 theorem mobius4_charpoly (x : Rat) : x^4 - 4 * x^2 + 4 = (x * x - 2) * (x * x - 2) := by
-  grind
+  constructive_ring
 
 /-- Benzene's π energy (in β): 2·2 + 4·1 = 8, two more than three ethylenes (6). -/
 theorem benzene_resonance : 2 * 2 + 4 * 1 - 3 * 2 = (2 : Nat) := by decide
@@ -46,24 +47,24 @@ theorem benzene_resonance : 2 * 2 + 4 * 1 - 3 * 2 = (2 : Nat) := by decide
 theorem ee_compose (r1 r2 e1 e2 : Rat)
     (h1 : e1 * (r1 + 1) = r1 - 1) (h2 : e2 * (r2 + 1) = r2 - 1) :
     (e1 + e2) * (r1 * r2 + 1) = (1 + e1 * e2) * (r1 * r2 - 1) := by
-  have a1 : e1 * r1 = r1 - 1 - e1 := by grind
-  have a2 : e2 * r2 = r2 - 1 - e2 := by grind
+  have a1 : e1 * r1 = r1 - 1 - e1 := by constructive_linarith
+  have a2 : e2 * r2 = r2 - 1 - e2 := by constructive_linarith
   grind
 
 /-- The ee law is the landscape law at (k, q) = (0, −1): numerator e₁ + e₂, denominator 1 + e₁e₂. -/
 theorem ee_is_landscape (e1 e2 : Rat) :
     circK 0 e1 e2 = e1 + e2 ∧ 1 - (-1) * e1 * e2 = 1 + e1 * e2 := by
-  unfold circK; constructor <;> grind
+  unfold circK; constructor <;> constructive_ring
 
 /-- Its discriminant k² − 4q is 4: the two-walls country. -/
-theorem ee_two_walls : (0 : Rat) * 0 - 4 * (-1) = 4 := by grind
+theorem ee_two_walls : (0 : Rat) * 0 - 4 * (-1) = 4 := by constructive_ring
 
 /-- ee = 1 is a wall: a perfectly selective step absorbs any other (cleared: 1 + b = 1·(1 + 1·b)). -/
-theorem ee_wall (b : Rat) : 1 + b = 1 * (1 + 1 * b) := by grind
+theorem ee_wall (b : Rat) : 1 + b = 1 * (1 + 1 * b) := by constructive_ring
 
 /-- Horeau duplication is e ⊕ e: numerator 2e, denominator 1 + e². -/
 theorem horeau (e : Rat) : circK 0 e e = 2 * e ∧ 1 - (-1) * e * e = 1 + e * e := by
-  unfold circK; constructor <;> grind
+  unfold circK; constructor <;> constructive_ring
 
 -- LIBRARY: route_losses (Linear routes: losses fold at k = −1) was an exact twin of ChemStoichiometry.loss_two and is removed.
 

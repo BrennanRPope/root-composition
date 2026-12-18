@@ -15,6 +15,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_2_1__Rungs
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace FractionalRungs
 
@@ -39,14 +40,14 @@ theorem kdv_weight (k1 k2 : Int) :
 /-! ### Fusing (conjugating by x ↦ 1 + x) leaves the rungs below addition unchanged -/
 def fuse (op : Nat → Nat → Nat) (a b : Nat) : Nat := op (a + 1) (b + 1) - 1
 
-theorem fuse_succ (a b : Nat) : fuse (fun _ y => y + 1) a b = b + 1 := by unfold fuse; dsimp only; omega
+theorem fuse_succ (a b : Nat) : fuse (fun _ y => y + 1) a b = b + 1 := by unfold fuse; dsimp only; constructive_linarith
 theorem fuse_max (a b : Nat) : fuse max a b = max a b := by unfold fuse; omega
 theorem fuse_min (a b : Nat) : fuse min a b = min a b := by unfold fuse; omega
 /-- addition is the first rung the shift touches -/
-theorem fuse_add (a b : Nat) : fuse (· + ·) a b = a + b + 1 := by unfold fuse; dsimp only; omega
+theorem fuse_add (a b : Nat) : fuse (· + ·) a b = a + b + 1 := by unfold fuse; dsimp only; constructive_linarith
 theorem fuse_mul (a b : Nat) : fuse (· * ·) a b = a + b + a * b := by
   unfold fuse; dsimp only
   have : (a + 1) * (b + 1) = a + b + a * b + 1 := by constructive_ring
-  omega
+  constructive_linarith
 
 end FractionalRungs

@@ -25,6 +25,7 @@ import FusedAlgebra.Topics.Lean_0_9__FractionCore
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 import FusedAlgebra.Foundations.Lean_9_2_5_3_13__GolfYoung
 import FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.Euler
 
@@ -40,14 +41,14 @@ along the climb, then read as the climb of t² on dial 1 (`stretch_climb`). -/
 theorem euler_size (t : Rat) (n : Nat) : size2 (climbC t n) = (Aff.iter (view_as_affine_map 1 (t * t)) n).slope := by
   rw [stretch_climb]
   induction n with
-  | zero => simp only [climbC, size2, Rat.pow_zero]; grind
-  | succ n ih => rw [climbC, size2_cmul, ih, view_as_power_with_one_factor_split_off]; simp only [size2]; grind
+  | zero => simp only [climbC, size2, Rat.pow_zero]; constructive_ring
+  | succ n ih => rw [climbC, size2_cmul, ih, view_as_power_with_one_factor_split_off]; simp only [size2]; constructive_ring
 
 /-- **The turns add.** On the helix the height after n steps is the climb of the one-step turn a on
 dial 0, which is n·a. -/
 theorem euler_turns_add (a : Rat) : ∀ n : Nat, wpow 0 a n = (n : Rat) * a
   | 0 => by simp [wpow]
-  | n + 1 => by rw [wpow, euler_turns_add a n]; unfold circK; push_cast; grind
+  | n + 1 => by rw [wpow, euler_turns_add a n]; unfold circK; push_cast; constructive_ring
 
 -- `pow_le_one_of` (A fraction in [0, 1] stays at most 1 when raised to a power): same statement as `Moves.Limits.pow_le_one_of_le_one`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -56,14 +57,14 @@ theorem euler_turns_add (a : Rat) : ∀ n : Nat, wpow 0 a n = (n : Rat) * a
 pins the squared size between 1 and 1/(1 − θ²/n). -/
 theorem euler_stretch_dies (y : Rat) (n : Nat) (h0 : 0 ≤ y) (hy : y ≤ 1) :
     1 ≤ (1 + y) ^ n ∧ (1 + y) ^ n * (1 - (n : Rat) * y) ≤ 1 := by
-  have up := FractionCore.bernoulli y (by grind) n
-  have down := FractionCore.bernoulli (-y) (by grind) n
+  have up := FractionCore.bernoulli y (by constructive_linarith) n
+  have down := FractionCore.bernoulli (-y) (by constructive_linarith) n
   have hn : 0 ≤ (n : Rat) * y := yield_product_keeps_sign_above_zero .weak (show (0 : Rat) ≤ (n : Rat) by exact_mod_cast Nat.zero_le n) h0
   have hsq : (1 + y) ^ n * (1 + -y) ^ n ≤ 1 := by
     rw [← Moves.ProofGolf.Young.mul_pow]
-    have hlo := yield_product_keeps_sign_above_zero .weak (show (0 : Rat) ≤ 1 + y by grind) (show (0 : Rat) ≤ 1 + -y by grind)
+    have hlo := yield_product_keeps_sign_above_zero .weak (show (0 : Rat) ≤ 1 + y by constructive_linarith) (show (0 : Rat) ≤ 1 + -y by constructive_linarith)
     exact Moves.Limits.pow_le_one_of_le_one hlo (by have := yield_product_keeps_sign_above_zero .weak h0 h0; grind) n
-  have hp : 0 ≤ (1 + y) ^ n := yield_product_keeps_sign_above_zero_power .weak (by grind)
+  have hp : 0 ≤ (1 + y) ^ n := yield_product_keeps_sign_above_zero_power .weak (by constructive_linarith)
   have := yield_product_monotone_in_one_input .weak .second down hp
   constructor <;> grind
 
@@ -88,6 +89,6 @@ theorem euler_walk (θ t a : Rat) (n : Nat) (ht : (n : Rat) * t = θ) (hy : t * 
     (1 ≤ size2 (climbC t n) ∧ size2 (climbC t n) * (1 - (n : Rat) * (t * t)) ≤ 1) ∧
     (θ - θ * (t * t) / 3 ≤ wpow 0 a n ∧ wpow 0 a n ≤ θ) := by
   rw [euler_size, stretch_climb, Rat.one_mul]
-  exact ⟨euler_stretch_dies (t * t) n (by have := Lean.Grind.OrderedRing.sq_nonneg (a := t); grind) hy, euler_turn θ t a n ht ha⟩
+  exact ⟨euler_stretch_dies (t * t) n (by have := Lean.Grind.OrderedRing.sq_nonneg (a := t); constructive_linarith) hy, euler_turn θ t a n ht ha⟩
 
 end Moves.Euler

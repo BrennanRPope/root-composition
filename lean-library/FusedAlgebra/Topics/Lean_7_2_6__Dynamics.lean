@@ -14,6 +14,7 @@
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_2_6__Dynamics.lean; one exact twin of KnotTheory removed (see the LIBRARY comment).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Dynamics
 open CircleOp
@@ -44,11 +45,11 @@ theorem pow_mul_R (a : R) (m n : Nat) : a ^ (m * n) = (a ^ m) ^ n := by
 /-- n steps: 1 + fⁿ(x) = (1 + x)^(2ⁿ). -/
 theorem iter_msq_lift (x : R) (n : Nat) : 1 + iter msq n x = (1 + x) ^ (2 ^ n) := by
   induction n with
-  | zero => show 1 + x = (1 + x) ^ (2 ^ 0); rw [Nat.pow_zero, ← pw_eq_pow]; show 1 + x = 1 * (1 + x); grind
+  | zero => show 1 + x = (1 + x) ^ (2 ^ 0); rw [Nat.pow_zero, ← pw_eq_pow]; show 1 + x = 1 * (1 + x); constructive_ring
   | succ n ih =>
     show 1 + msq (iter msq n x) = _
     rw [msq_lift, ih, Nat.pow_succ, pow_mul_R, Semiring.pow_succ, Semiring.pow_succ, Semiring.pow_zero]
-    grind
+    constructive_ring
 
 /-- Circle powers compose like ordinary powers: (x^(◯m))^(◯n) = x^(◯mn). -/
 theorem mpow_mpow (x : R) (m n : Nat) : mpow (mpow x m) n = mpow x (m * n) := by
@@ -68,16 +69,16 @@ theorem dial_power_units (k x : R) (n : Nat) : k * wpow k x n = mpow (k * x) n :
   grind
 
 /-- k = −2 (parity): the dial square is the logistic map at r = 2. -/
-theorem parity_logistic (x : R) : circK (-2) x x = 2 * x * (1 - x) := by unfold circK; grind
+theorem parity_logistic (x : R) : circK (-2) x x = 2 * x * (1 - x) := by unfold circK; constructive_ring
 
 /-- k = −1 (failure union): the dial square is 1 − (1 − x)². -/
-theorem failure_square (x : R) : circK (-1) x x = 1 - (1 - x) * (1 - x) := by unfold circK; grind
+theorem failure_square (x : R) : circK (-1) x x = 1 - (1 - x) * (1 - x) := by unfold circK; constructive_ring
 
 /-- The wall is superattracting: (−1 + h) ◯ (−1 + h) = −1 + h² (multiplier 0). -/
-theorem wall_superattracting (h : R) : msq (-1 + h) = -1 + h * h := by unfold msq circ; grind
+theorem wall_superattracting (h : R) : msq (-1 + h) = -1 + h * h := by unfold msq circ; constructive_ring
 
 /-- The identity repels: h ◯ h = 2h + h² (multiplier 2). -/
-theorem identity_repelling (h : R) : msq h = 2 * h + h * h := by unfold msq circ; grind
+theorem identity_repelling (h : R) : msq h = 2 * h + h * h := by unfold msq circ; constructive_ring
 
 /-- The wall stays put under every iterate. -/
 theorem iter_wall (n : Nat) : iter msq n (-1 : R) = -1 := by
@@ -117,7 +118,7 @@ theorem iter_jet_fst (p : R × R) (n : Nat) : (iter msqJet n p).1 = iter msq n p
 theorem iter_jet_ruler (p : R × R) (n : Nat) :
     (iter msqJet n p).2 * (1 + p.1) = 2 ^ n * p.2 * (1 + (iter msqJet n p).1) := by
   induction n with
-  | zero => show p.2 * (1 + p.1) = 2 ^ 0 * p.2 * (1 + p.1); rw [Semiring.pow_zero]; grind
+  | zero => show p.2 * (1 + p.1) = 2 ^ 0 * p.2 * (1 + p.1); rw [Semiring.pow_zero]; constructive_ring
   | succ n ih =>
     show (2 * (1 + (iter msqJet n p).1) * (iter msqJet n p).2) * (1 + p.1) =
       2 ^ (n + 1) * p.2 * (1 + msq (iter msqJet n p).1)
@@ -128,7 +129,7 @@ theorem iter_jet_ruler (p : R × R) (n : Nat) :
 /-- Flows: running y′ = 1 + y for time s then t is combining the two lifts' parts by the circle operation:
     (a ◯ (e₁ − 1)) ◯ (e₂ − 1) = a ◯ (e₁e₂ − 1), with eᵢ = e^(tᵢ). -/
 theorem flow_time_law (a e1 e2 : R) : (a ◯ (e1 - 1)) ◯ (e2 - 1) = a ◯ (e1 * e2 - 1) := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-! ### Chebyshev polynomials: zⁿ through Joukowski -/
 
@@ -156,12 +157,12 @@ theorem cheb_joukowski (u z zi : R) (hz : z * zi = 1) (hu : 2 * u = z + zi) (n :
 
 /-- The logistic map at r = 4, read in u = 1 − 2x, is T₂. -/
 theorem logistic_T2 (x : R) : 1 - 2 * (4 * x * (1 - x)) = cheb (1 - 2 * x) 2 := by
-  show _ = 2 * (1 - 2 * x) * (1 - 2 * x) - 1; grind
+  show _ = 2 * (1 - 2 * x) * (1 - 2 * x) - 1; constructive_ring
 
 /-- Chebyshev maps commute like powers: T₂ ∘ T₃ = T₃ ∘ T₂ = T₆. -/
 theorem cheb_comp (u : R) :
     cheb (cheb u 3) 2 = cheb u 6 ∧ cheb (cheb u 2) 3 = cheb u 6 := by
-  simp only [cheb]; constructor <;> grind
+  simp only [cheb]; constructor <;> constructive_ring
 
 end Ring
 
@@ -198,7 +199,7 @@ theorem msq_inv (w : K) (h : 1 + w ≠ 0) : msq (circInv w) = circInv (msq w) :=
 theorem logistic_fold (w : K) (h : 1 + w ≠ 0) : 4 * fold w * (1 - fold w) = fold (msq w) := by
   have h2 : 1 + msq w ≠ 0 := by
     rw [msq_lift]; intro e
-    have : (1 + w) * (1 + w) * ((1 + w)⁻¹ * (1 + w)⁻¹) = 0 := by rw [e]; grind
+    have : (1 + w) * (1 + w) * ((1 + w)⁻¹ * (1 + w)⁻¹) = 0 := by rw [e]; constructive_ring
     grind
   rw [fold_eq w h, fold_eq (msq w) h2]
   unfold msq circ; grind

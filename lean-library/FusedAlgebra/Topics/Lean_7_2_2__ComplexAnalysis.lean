@@ -299,24 +299,24 @@ theorem fold_wall_iff_int (l : List Int) : foldCirc l = -1 ↔ (-1 : Int) ∈ l 
     have h0 : prodL (l.map (fun x => 1 + x)) = 0 := by rw [← hl]; decide
     have hm := prodL_eq_zero_int _ h0
     rcases List.mem_map.mp hm with ⟨x, hx, hx0⟩
-    have : x = -1 := by omega
+    have : x = -1 := by constructive_linarith
     rw [← this]; exact hx
   · exact fold_wall_of_mem l
 
 /-- The size bound for one corner: if |a| ≤ A and |b| ≤ B then |a ◯ b| ≤ A ◯ B. -/
 theorem corner_bound (a b A B : Rat) (ha1 : -A ≤ a) (ha2 : a ≤ A) (hb1 : -B ≤ b) (hb2 : b ≤ B) :
     -(A ◯ B) ≤ a ◯ b ∧ a ◯ b ≤ A ◯ B := by
-  have p1 : 0 ≤ (A - a) * (B + b) := Rat.mul_nonneg (by grind) (by grind)
-  have p2 : 0 ≤ (A + a) * (B - b) := Rat.mul_nonneg (by grind) (by grind)
-  have p3 : 0 ≤ (A - a) * (B - b) := Rat.mul_nonneg (by grind) (by grind)
-  have p4 : 0 ≤ (A + a) * (B + b) := Rat.mul_nonneg (by grind) (by grind)
+  have p1 : 0 ≤ (A - a) * (B + b) := Rat.mul_nonneg (by constructive_linarith) (by constructive_linarith)
+  have p2 : 0 ≤ (A + a) * (B - b) := Rat.mul_nonneg (by constructive_linarith) (by constructive_linarith)
+  have p3 : 0 ≤ (A - a) * (B - b) := Rat.mul_nonneg (by constructive_linarith) (by constructive_linarith)
+  have p4 : 0 ≤ (A + a) * (B + b) := Rat.mul_nonneg (by constructive_linarith) (by constructive_linarith)
   unfold circ
-  constructor <;> grind
+  constructor <;> constructive_linarith
 
 /-- Sizes are never negative under the circle operation of sizes. -/
 theorem size_nonneg (A B : Rat) (hA : 0 ≤ A) (hB : 0 ≤ B) : 0 ≤ A ◯ B := by
   have := Rat.mul_nonneg hA hB
-  unfold circ; grind
+  unfold circ; constructive_linarith
 
 /-- Weierstrass's bound: the fold of the pieces is bounded by the fold of their sizes,
     |(a₁ ◯ … ◯ aₙ)| ≤ |a₁| ◯ … ◯ |aₙ| = ∏(1 + |aᵢ|) − 1. -/
@@ -335,6 +335,6 @@ theorem fold_bound : ∀ (l : List (Rat × Rat)), (∀ x ∈ l, -x.2 ≤ x.1 ∧
 /-- Gluing (1 + a) ~ q(1 + a) respects the circle operation, so the punctured plane folds into a torus. -/
 theorem tate_glue {R : Type} [Lean.Grind.CommRing R] (q a a' b : R) (h : 1 + a' = q * (1 + a)) :
     1 + (a' ◯ b) = q * (1 + (a ◯ b)) := by
-  rw [circ_lift, circ_lift, h]; grind
+  rw [circ_lift, circ_lift, h]; constructive_ring
 
 end ComplexAnalysis

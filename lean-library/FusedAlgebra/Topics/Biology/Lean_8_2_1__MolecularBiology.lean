@@ -16,6 +16,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_5_2_3__LeeYang
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace MolecularBiology
 open CircleOp LeeYang LeeYang.Mat2
@@ -39,7 +40,7 @@ def zb (σ s : R) : Mat2 R := ⟨s, 1, σ * s, 1⟩
 def swap (x : Mat2 R) : Mat2 R := ⟨x.d, x.c, x.b, x.a⟩
 
 theorem swap_mul (x y : Mat2 R) : swap (mul x y) = mul (swap x) (swap y) := by
-  apply Mat2.ext' <;> simp only [swap, mul] <;> grind
+  apply Mat2.ext' <;> simp only [swap, mul] <;> constructive_ring
 
 theorem swap_one : swap (one : Mat2 R) = one := by
   apply Mat2.ext' <;> simp only [swap, one]
@@ -50,7 +51,7 @@ theorem swap_pow (x : Mat2 R) (n : Nat) : swap (pow x n) = pow (swap x) n := by
   | succ n ih => simp only [pow]; rw [swap_mul, ih]
 
 theorem tr_swap (x : Mat2 R) : tr (swap x) = tr x := by
-  simp only [tr, swap]; grind
+  simp only [tr, swap]; constructive_ring
 
 /-- Relabelling the states does not change any ring's partition function. -/
 theorem zb_ring_relabel (σ s : R) (n : Nat) : tr (pow (swap (zb σ s)) n) = tr (pow (zb σ s) n) := by
@@ -60,8 +61,8 @@ theorem zb_ring_relabel (σ s : R) (n : Nat) : tr (pow (swap (zb σ s)) n) = tr 
     ring matrix with dial k and fugacity σ·s. -/
 theorem zb_is_dial_gas (k σ s : R) (h : k * σ = 1) : swap (zb σ s) = ringT k (σ * s) := by
   apply Mat2.ext' <;> simp only [swap, zb, ringT]
-  have : k * (σ * s) = (k * σ) * s := by grind
-  rw [this, h]; grind
+  have : k * (σ * s) = (k * σ) * s := by constructive_ring
+  rw [this, h]; constructive_ring
 
 /-- So the helix–coil ring has the same partition function as the dial-gas ring. -/
 theorem zb_ring_eq_dial_ring (k σ s : R) (h : k * σ = 1) (n : Nat) :
@@ -70,15 +71,15 @@ theorem zb_ring_eq_dial_ring (k σ s : R) (h : k * σ = 1) (n : Nat) :
 
 theorem zb_tr (σ s : R) : tr (zb σ s) = s + 1 := by simp only [zb, tr]
 
-theorem zb_det (σ s : R) : det (zb σ s) = s * (1 - σ) := by simp only [zb, det]; grind
+theorem zb_det (σ s : R) : det (zb σ s) = s * (1 - σ) := by simp only [zb, det]; constructive_ring
 
 /-- **Wall theorem for helix–coil.** At s = −1 every odd ring vanishes, for every σ. -/
 theorem zb_odd_ring_wall (σ : R) (m : Nat) : tr (pow (zb σ (-1)) (2 * m + 1)) = 0 :=
-  tr_odd_pow_zero _ (by rw [zb_tr]; grind) m
+  tr_odd_pow_zero _ (by rw [zb_tr]; constructive_ring) m
 
 /-- σ = 1 (no nucleation penalty): the matrix has determinant 0, so the chain is a free
     gas whose ring partition function is (1 + s)ⁿ. -/
-theorem zb_free (s : R) : det (zb 1 s) = 0 := by rw [zb_det]; grind
+theorem zb_free (s : R) : det (zb 1 s) = 0 := by rw [zb_det]; constructive_ring
 
 /-! ## 2. Two binding sites: cooperativity is the dial -/
 
@@ -86,27 +87,27 @@ theorem zb_free (s : R) : det (zb 1 s) = 0 := by rw [zb_det]; grind
 def bind2 (ω a b : R) : R := 1 + a + b + ω * a * b
 
 theorem bind2_is_circK (ω a b : R) : bind2 ω a b = 1 + circK ω a b := by
-  unfold bind2 circK; grind
+  unfold bind2 circK; constructive_ring
 
 /-- Independent sites (ω = 1): the polynomial factors, the plain circle operation. -/
 theorem bind2_independent (a b : R) : bind2 1 a b = (1 + a) * (1 + b) := by
-  unfold bind2; grind
+  unfold bind2; constructive_ring
 
 theorem bind2_independent' (a b : R) : bind2 1 a b = 1 + (a ◯ b) := by
-  unfold bind2 circ; grind
+  unfold bind2 circ; constructive_ring
 
 /-- Exclusive sites (ω = 0): only one can be filled, plain addition. -/
 theorem bind2_exclusive (a b : R) : bind2 0 a b = 1 + a + b := by
-  unfold bind2; grind
+  unfold bind2; constructive_ring
 
 /-- The deviation from independence is exactly (ω − 1) times the corner cell. -/
 theorem bind2_excess (ω a b : R) : bind2 ω a b - (1 + a) * (1 + b) = (ω - 1) * (a * b) := by
-  unfold bind2; grind
+  unfold bind2; constructive_ring
 
 /-- Half saturation for identical sites: the bound fraction (x + ωx²)/(1 + 2x + ωx²) is 1/2
     exactly when ω·x² = 1. Stated without division. -/
 theorem bind2_half (ω x : R) : 2 * (x + ω * x * x) - bind2 ω x x = ω * x * x - 1 := by
-  unfold bind2; grind
+  unfold bind2; constructive_ring
 
 /-! ## 3. MWC allostery: two circle powers -/
 
@@ -124,8 +125,8 @@ theorem mwc_poly (L c a : R) (n : Nat) :
 /-- With c = 1 both states bind alike and MWC collapses to independent sites. -/
 theorem mwc_c_one (L a : R) (n : Nat) :
     (1 + a) ^ n + L * (1 + 1 * a) ^ n = (1 + L) * (1 + a) ^ n := by
-  have : (1 : R) * a = a := by grind
-  rw [this]; grind
+  have : (1 : R) * a = a := by constructive_ring
+  rw [this]; constructive_ring
 
 /-! ## 4. Copying fidelity -/
 
@@ -133,19 +134,19 @@ theorem mwc_c_one (L a : R) (n : Nat) :
 
 theorem catch_three (c₁ c₂ c₃ : R) :
     1 - circK (-1) (circK (-1) c₁ c₂) c₃ = (1 - c₁) * (1 - c₂) * (1 - c₃) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- Copying a genome of L bases with error μ per base keeps the master with chance
     (1 − μ)^L = 1 + mpow(−μ, L): the copy loss is a circle power. -/
 theorem copy_loss (μ : R) (L : Nat) : (1 - μ) ^ L = 1 + mpow (-μ) L := by
   rw [mpow_lift]
-  have : (1 : R) - μ = 1 + -μ := by grind
+  have : (1 : R) - μ = 1 + -μ := by constructive_ring
   rw [this]
 
 /-- Eigen: the master's growth factor σ·(1 + l) minus 1 is the circle operation of the advantage
     s = σ − 1 and the copy loss l. -/
 theorem eigen_excess (s l : R) : (1 + s) * (1 + l) - 1 = s ◯ l := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 end Ring
 

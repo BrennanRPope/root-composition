@@ -18,6 +18,7 @@
   release, weber); each is marked where it stood. No proof step or statement changed.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace NeuroScience
 open CircleOp
@@ -36,7 +37,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 -- LIBRARY: weber (Weber steps: n just-noticeable steps of relative size w multiply the stimulus by (1 + w)ⁿ) was an exact twin of MolecularBiology.mwc_R and is removed.
 
 /-- In the soma-line case B = 1 the two constants sum to −1. -/
-theorem soma_line (A : R) : -(A + 1) + A * 1 = -1 := by grind
+theorem soma_line (A : R) : -(A + 1) + A * 1 = -1 := by constructive_ring
 
 /-- **The two-port theorem, cleared form.** Currents I₁ (synapse i alone), J₂ (synapse j alone)
     and I, J (both on) solve the network equations of a passive linear network with transfer
@@ -54,11 +55,11 @@ theorem twoport (Zsi Zsj Zii Zjj Zij gi gj Ei Ej I1 J2 I J : R)
 /-- Bookkeeping for the divided two-port theorem: clearing the lens numerator. -/
 theorem clear_num (P Q x y EE r₁ r₂ : R) (t₁ : x * P * Q * EE = r₁) (t₂ : y * P * Q * EE = r₂) :
     (P + Q + -(x + y) * P * Q) * EE = EE * (P + Q) - (r₁ + r₂) := by
-  rw [← t₁, ← t₂]; grind
+  rw [← t₁, ← t₂]; constructive_ring
 
 /-- Bookkeeping for the divided two-port theorem: clearing the lens denominator. -/
 theorem clear_den (P Q z EE r : R) (t : z * P * Q * EE = r) : (1 - z * P * Q) * EE = EE - r := by
-  rw [← t]; grind
+  rw [← t]; constructive_ring
 
 end Ring
 
@@ -153,22 +154,22 @@ theorem twoport_lens (Zsi Zsj Zii Zjj Zij gi gj Ei Ej I1 J2 I J : K)
   have t1 : Zij / (Ej * Zsi) * (Zsi * I1) * (Zsj * J2) * (Ei * Ej) = Zij * Ei * Zsj * I1 * J2 := by
     have : Zij / (Ej * Zsi) * (Zsi * I1) * (Zsj * J2) * (Ei * Ej)
         = Zij * Ei * Zsj * I1 * J2 * ((Ej⁻¹ * Ej) * (Zsi⁻¹ * Zsi)) := by
-      rw [Lean.Grind.Field.div_eq_mul_inv, Lean.Grind.Field.inv_mul]; grind
-    rw [this, iEj, isi]; grind
+      rw [Lean.Grind.Field.div_eq_mul_inv, Lean.Grind.Field.inv_mul]; constructive_ring
+    rw [this, iEj, isi]; constructive_ring
   have t2 : Zij / (Ei * Zsj) * (Zsi * I1) * (Zsj * J2) * (Ei * Ej) = Zij * Ej * Zsi * I1 * J2 := by
     have : Zij / (Ei * Zsj) * (Zsi * I1) * (Zsj * J2) * (Ei * Ej)
         = Zij * Ej * Zsi * I1 * J2 * ((Ei⁻¹ * Ei) * (Zsj⁻¹ * Zsj)) := by
-      rw [Lean.Grind.Field.div_eq_mul_inv, Lean.Grind.Field.inv_mul]; grind
-    rw [this, iEi, isj]; grind
+      rw [Lean.Grind.Field.div_eq_mul_inv, Lean.Grind.Field.inv_mul]; constructive_ring
+    rw [this, iEi, isj]; constructive_ring
   have t3 : Zij ^ 2 / (Ei * Ej * Zsi * Zsj) * (Zsi * I1) * (Zsj * J2) * (Ei * Ej) = Zij ^ 2 * I1 * J2 := by
     have : Zij ^ 2 / (Ei * Ej * Zsi * Zsj) * (Zsi * I1) * (Zsj * J2) * (Ei * Ej)
         = Zij ^ 2 * I1 * J2 * ((Ei⁻¹ * Ei) * (Ej⁻¹ * Ej) * (Zsi⁻¹ * Zsi) * (Zsj⁻¹ * Zsj)) := by
       rw [Lean.Grind.Field.div_eq_mul_inv, Lean.Grind.Field.inv_mul, Lean.Grind.Field.inv_mul,
-        Lean.Grind.Field.inv_mul]; grind
-    rw [this, iEi, iEj, isi, isj]; grind
+        Lean.Grind.Field.inv_mul]; constructive_ring
+    rw [this, iEi, iEj, isi, isj]; constructive_ring
   have eN : (Zsi * I1 + Zsj * J2 + -(Zij / (Ej * Zsi) + Zij / (Ei * Zsj)) * (Zsi * I1) * (Zsj * J2))
       * (Ei * Ej) = Ei * Ej * (Zsi * I1 + Zsj * J2) - Zij * (Ei * Zsj + Ej * Zsi) * I1 * J2 := by
-    rw [clear_num _ _ _ _ _ _ _ t1 t2]; grind
+    rw [clear_num _ _ _ _ _ _ _ t1 t2]; constructive_ring
   have eD : (1 - Zij ^ 2 / (Ei * Ej * Zsi * Zsj) * (Zsi * I1) * (Zsj * J2)) * (Ei * Ej)
       = Ei * Ej - Zij ^ 2 * I1 * J2 := by
     rw [clear_den _ _ _ _ _ t3]
