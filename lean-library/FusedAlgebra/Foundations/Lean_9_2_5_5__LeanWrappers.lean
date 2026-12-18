@@ -27,7 +27,13 @@
 
   Each move is a thin veneer, and says so: its doc comment names the Lean lemmas it covers, with the setting for
   each, and the Mathlib name. Known math throughout; nothing here is new.
+
+  Dec 18, 2026: the moves that were stated for core fractions now hold in any ordered field given by core Lean's
+  classes, proved without choice through `OrderedFieldFacts` (page 9.2.5), so the same move works on core `Rat` and
+  on the choice-free fractions of page 9.2.5.7 (the same action on a different object).
 -/
+
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 
 namespace Moves
 
@@ -41,12 +47,12 @@ inductive Strictness
   deriving DecidableEq, Repr
 
 /-- x is above zero in the sense s: 0 ≤ x when weak, 0 < x when strict. -/
-@[reducible] def Strictness.aboveZero : Strictness → Rat → Prop
+@[reducible] def Strictness.aboveZero {α : Type _} [LE α] [LT α] [OfNat α 0] : Strictness → α → Prop
   | .weak, x => 0 ≤ x
   | .strict, x => 0 < x
 
 /-- x is below y in the sense s: x ≤ y when weak, x < y when strict. -/
-@[reducible] def Strictness.bound : Strictness → Rat → Rat → Prop
+@[reducible] def Strictness.bound {α : Type _} [LE α] [LT α] : Strictness → α → α → Prop
   | .weak, x, y => x ≤ y
   | .strict, x, y => x < y
 
@@ -57,7 +63,7 @@ inductive LineSide | above | below
   deriving DecidableEq, Repr
 
 /-- `side.holds line y`: the height y is on that side of the line's height `line`. -/
-@[reducible] def LineSide.holds : LineSide → Rat → Rat → Prop
+@[reducible] def LineSide.holds {α : Type _} [LE α] : LineSide → α → α → Prop
   | .above, line, y => line ≤ y
   | .below, line, y => y ≤ line
 
@@ -68,7 +74,7 @@ inductive ProductInput
   deriving DecidableEq, Repr
 
 /-- The product with x in input i and the factor c in the other: x · c when i is first, c · x when i is second. -/
-@[reducible] def ProductInput.withFactor : ProductInput → Rat → Rat → Rat
+@[reducible] def ProductInput.withFactor {α : Type _} [Mul α] : ProductInput → α → α → α
   | .first, c, x => x * c
   | .second, c, x => c * x
 
@@ -85,27 +91,30 @@ inductive ProductInput
     In plain words: two numbers that aren't negative multiply to one that isn't negative, and two positive numbers
     multiply to a positive one.
 
-    Formally: for a strictness s and fractions a, b with s.aboveZero a and s.aboveZero b, returns s.aboveZero (a · b).
+    Formally: in any ordered field (core fractions, or the choice-free fractions of 9.2.5.7), for a strictness s
+    and elements a, b with s.aboveZero a and s.aboveZero b, returns s.aboveZero (a · b).
 
     Covers: `Rat.mul_nonneg` (s = weak) and `Rat.mul_pos` (s = strict); Mathlib's `mul_nonneg` and `mul_pos`. Its
     power form is `yield_product_keeps_sign_above_zero_power`. -/
-theorem yield_product_keeps_sign_above_zero :
-    ∀ (s : Strictness) {a b : Rat}, s.aboveZero a → s.aboveZero b → s.aboveZero (a * b)
-  | .weak, _, _, ha, hb => Rat.mul_nonneg ha hb
-  | .strict, _, _, ha, hb => Rat.mul_pos ha hb
+theorem yield_product_keeps_sign_above_zero {α : Type _} [Lean.Grind.Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
+    [Lean.Grind.OrderedRing α] [DecidableLE α] :
+    ∀ (s : Strictness) {a b : α}, s.aboveZero a → s.aboveZero b → s.aboveZero (a * b)
+  | .weak, _, _, ha, hb => OrderedFieldFacts.mul_nonneg ha hb
+  | .strict, _, _, ha, hb => OrderedFieldFacts.mul_pos ha hb
 
 /-- **yield product keeps sign above zero**, power form: a power is a repeated product, so it keeps the sign too.
 
     In plain words: a number that isn't negative, raised to any whole power, isn't negative; a positive number raised
     to any whole power is positive.
 
-    Formally: for a strictness s, a fraction a with s.aboveZero a and a count n, returns s.aboveZero (a ^ n).
+    Formally: in any ordered field, for a strictness s, an element a with s.aboveZero a and a count n, returns s.aboveZero (a ^ n).
 
     Covers: `Rat.pow_nonneg` (s = weak) and `Rat.pow_pos` (s = strict); Mathlib's `pow_nonneg` and `pow_pos`. -/
-theorem yield_product_keeps_sign_above_zero_power :
-    ∀ (s : Strictness) {a : Rat} {n : Nat}, s.aboveZero a → s.aboveZero (a ^ n)
-  | .weak, _, _, ha => Rat.pow_nonneg ha
-  | .strict, _, _, ha => Rat.pow_pos ha
+theorem yield_product_keeps_sign_above_zero_power {α : Type _} [Lean.Grind.Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
+    [Lean.Grind.OrderedRing α] [DecidableLE α] :
+    ∀ (s : Strictness) {a : α} {n : Nat}, s.aboveZero a → s.aboveZero (a ^ n)
+  | .weak, _, _, ha => OrderedFieldFacts.pow_nonneg ha
+  | .strict, _, _, ha => OrderedFieldFacts.pow_pos ha
 
 /-- **yield product monotone in one input**.
 
@@ -113,7 +122,7 @@ theorem yield_product_keeps_sign_above_zero_power :
     if a is less than b and the number is positive, a stays less than b. Either input of the product may be the one
     that moves.
 
-    Formally: for a strictness s, an input i and fractions a, b, c with s.bound a b and s.aboveZero c, returns
+    Formally: in any ordered field, for a strictness s, an input i and elements a, b, c with s.bound a b and s.aboveZero c, returns
     s.bound (i.withFactor c a) (i.withFactor c b): a · c, b · c when i is first, c · a, c · b when i is second.
 
     Covers: `Rat.mul_le_mul_of_nonneg_left` (weak, second), `Rat.mul_le_mul_of_nonneg_right` (weak, first),
@@ -121,13 +130,14 @@ theorem yield_product_keeps_sign_above_zero_power :
     names the factor that stays fixed; this move names the input that moves. Mathlib: `mul_le_mul_of_nonneg_left`,
     `mul_le_mul_of_nonneg_right`, `mul_lt_mul_of_pos_left`, `mul_lt_mul_of_pos_right`, and the `gcongr` tactic. Its
     two-input sibling for the operation is yield composition monotone in both inputs. -/
-theorem yield_product_monotone_in_one_input :
-    ∀ (s : Strictness) (i : ProductInput) {a b c : Rat},
+theorem yield_product_monotone_in_one_input {α : Type _} [Lean.Grind.Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
+    [Lean.Grind.OrderedRing α] [DecidableLE α] :
+    ∀ (s : Strictness) (i : ProductInput) {a b c : α},
       s.bound a b → s.aboveZero c → s.bound (i.withFactor c a) (i.withFactor c b)
-  | .weak, .first, _, _, _, h, hc => Rat.mul_le_mul_of_nonneg_right h hc
-  | .weak, .second, _, _, _, h, hc => Rat.mul_le_mul_of_nonneg_left h hc
-  | .strict, .first, _, _, _, h, hc => Rat.mul_lt_mul_of_pos_right h hc
-  | .strict, .second, _, _, _, h, hc => Rat.mul_lt_mul_of_pos_left h hc
+  | .weak, .first, _, _, _, h, hc => OrderedFieldFacts.mul_le_mul_of_nonneg_right h hc
+  | .weak, .second, _, _, _, h, hc => OrderedFieldFacts.mul_le_mul_of_nonneg_left h hc
+  | .strict, .first, _, _, _, h, hc => OrderedFieldFacts.mul_lt_mul_of_pos_right h hc
+  | .strict, .second, _, _, _, h, hc => OrderedFieldFacts.mul_lt_mul_of_pos_left h hc
 
 /-- **yield weak bound from strict bound**.
 
@@ -175,13 +185,14 @@ theorem yield_equal_one_from_product_with_inverse {α : Type _} [Lean.Grind.Fiel
     In plain words: one over a positive number is positive, and one over a number that isn't negative isn't
     negative (one over 0 is 0 here, as in Lean).
 
-    Formally: for a strictness s and a fraction a with s.aboveZero a, returns s.aboveZero a⁻¹.
+    Formally: in any ordered field, for a strictness s and an element a with s.aboveZero a, returns s.aboveZero a⁻¹.
 
     Covers: `Rat.inv_pos` read from right to left (s = strict) and `Lean.Grind.Field.IsOrdered.inv_nonneg_iff`
     read from right to left (s = weak); Mathlib's `inv_pos_of_pos` and `inv_nonneg_of_nonneg`. -/
-theorem yield_inverse_keeps_sign_above_zero :
-    ∀ (s : Strictness) {a : Rat}, s.aboveZero a → s.aboveZero a⁻¹
-  | .weak, _, h => Lean.Grind.Field.IsOrdered.inv_nonneg_iff.2 h
-  | .strict, _, h => Rat.inv_pos.2 h
+theorem yield_inverse_keeps_sign_above_zero {α : Type _} [Lean.Grind.Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
+    [Lean.Grind.OrderedRing α] [DecidableLE α] :
+    ∀ (s : Strictness) {a : α}, s.aboveZero a → s.aboveZero a⁻¹
+  | .weak, _, h => OrderedFieldFacts.inv_nonneg_of_nonneg h
+  | .strict, _, h => OrderedFieldFacts.inv_pos.2 h
 
 end Moves

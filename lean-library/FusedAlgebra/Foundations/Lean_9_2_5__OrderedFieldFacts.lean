@@ -277,6 +277,14 @@ theorem le_of_mul_le_mul_right {a b c : α} (h : a * c ≤ b * c) (hc : 0 < c) :
     rw [mul_comm c, mul_comm c] at this
     exact lt_irrefl _ (lt_of_le_of_lt h this)
 
+theorem mul_lt_mul_of_pos_right {a b c : α} (h : a < b) (hc : 0 < c) : a * c < b * c := by
+  rw [mul_comm a, mul_comm b]; exact mul_lt_mul_of_pos_left h hc
+
+theorem pow_pos {a : α} {n : Nat} (ha : 0 < a) : 0 < a ^ n := by
+  induction n with
+  | zero => rw [pow_zero]; exact zero_lt_one
+  | succ n ih => rw [pow_succ]; exact mul_pos ih ha
+
 theorem pow_nonneg {a : α} {n : Nat} (ha : 0 ≤ a) : 0 ≤ a ^ n := by
   induction n with
   | zero => rw [pow_zero]; exact le_of_lt zero_lt_one
@@ -322,7 +330,18 @@ theorem inv_mul_rev (a b : α) : (a * b)⁻¹ = b⁻¹ * a⁻¹ :=
   else eq_of_mul_eq_one (a := a * b) (inv_mul_cancel _ (mul_ne_zero ha hb)) (by
     rw [mul_assoc, ← mul_assoc a⁻¹, inv_mul_cancel a ha, one_mul, inv_mul_cancel b hb])
 
-variable [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
+end FieldFacts
+
+section OrderedFieldFacts
+variable {α : Type u} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
+/-- Equality can be decided once `≤` can: a = b exactly when a ≤ b and b ≤ a. -/
+@[instance_reducible] def decEqOfDecLE : DecidableEq α := fun a b =>
+  if h : a ≤ b ∧ b ≤ a then isTrue (Std.IsPartialOrder.le_antisymm a b h.1 h.2)
+  else isFalse fun e => h ⟨e ▸ le_refl, e ▸ le_refl⟩
+
+attribute [local instance] decEqOfDecLE
 
 theorem inv_pos_of_pos {a : α} (h : 0 < a) : 0 < a⁻¹ :=
   lt_of_le_imp_false fun hn => by
@@ -334,6 +353,11 @@ theorem inv_pos_of_pos {a : α} (h : 0 < a) : 0 < a⁻¹ :=
 theorem inv_pos {a : α} : 0 < a⁻¹ ↔ 0 < a :=
   ⟨fun h => inv_inv a ▸ inv_pos_of_pos h, inv_pos_of_pos⟩
 
-end FieldFacts
+theorem inv_nonneg_of_nonneg {a : α} (h : 0 ≤ a) : 0 ≤ a⁻¹ :=
+  match lt_or_eq_of_le h with
+  | .inl h => le_of_lt (inv_pos_of_pos h)
+  | .inr h => by rw [← h, Field.inv_zero]; exact le_refl
+
+end OrderedFieldFacts
 
 end OrderedFieldFacts

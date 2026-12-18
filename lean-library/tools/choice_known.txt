@@ -5020,7 +5020,6 @@ Moves.Missing.yield_property_holds_nowhere_by_descent_along_well_founded_order_o
 Moves.Missing.yield_property_holds_nowhere_by_descent_along_well_founded_order_of_whole_numbers
 Moves.Motion.tick_dial_zero
 Moves.Motion.undo_dial_zero
-Moves.ProductInput.withFactor
 Moves.ProofGolf.AMGM.am_gm
 Moves.ProofGolf.AMGM.mean
 Moves.ProofGolf.AMGM.mean_nonneg
@@ -5257,7 +5256,6 @@ Moves.Showcase.pythagoras
 Moves.Showcase.pythagoras_plain
 Moves.Showcase.sqrt2
 Moves.Showcase.tilted_sides
-Moves.Strictness.aboveZero
 Moves.TryMoves.cpow
 Moves.TryMoves.scale
 Moves.TryMoves.scale_fst
@@ -5278,10 +5276,6 @@ Moves.slope_view_as_affine_map_neg_one
 Moves.solve
 Moves.unstretch_neg_one
 Moves.yield_composition_with_absorbing_element_equal_absorbing_element
-Moves.yield_inverse_keeps_sign_above_zero
-Moves.yield_product_keeps_sign_above_zero
-Moves.yield_product_keeps_sign_above_zero_power
-Moves.yield_product_monotone_in_one_input
 NeuroScience.T_mul
 NeuroScience.clear_den
 NeuroScience.clear_num
