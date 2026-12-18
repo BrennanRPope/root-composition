@@ -6,8 +6,8 @@
 
 **What this is.** The undo of the operation a ∘ₖ b = a + b + k·ab, made one thing for every dial and every number
 system, in [lean-library/FusedAlgebra/Foundations/Lean_0_1_8__Undo.lean](../../../lean-library/FusedAlgebra/Foundations/Lean_0_1_8__Undo.lean).
-Status: working; built choice-free and real-free on main's library. Whether it becomes a core result is Brennan's
-call. Parent: [0.1 Statement and axioms](../0_1_1__axioms/README.md); axioms are listed only in
+Status: working; built choice-free and real-free on main's library. Core result
+[2.12](../../../docs/AXIOMS.md) since Dec 18, 2026 (Brennan: "Make it a core result"); claim C145. Parent: [0.1 Statement and axioms](../0_1_1__axioms/README.md); axioms are listed only in
 [docs/AXIOMS.md](../../../docs/AXIOMS.md).
 
 ![The undo as the mirror line, the wall with none, and whole-number splits](undo.png)
