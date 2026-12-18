@@ -45,9 +45,16 @@ structure DominatedPieces (D : ShellBounds) where
   above_neg : ∀ x y hx hxy, neg (D.piece x y hx hxy) ≤ piece x y hx hxy
   below : ∀ x y hx hxy, piece x y hx hxy ≤ D.piece x y hx hxy
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
 /-- −x ≤ −y when y ≤ x. -/
-theorem neg_le_neg {x y : Bracket Rat} (h : y ≤ x) : neg x ≤ neg y := fun n => by
-  have := h n; simp only [neg]; grind
+theorem neg_le_neg {x y : Bracket α} (h : y ≤ x) : neg x ≤ neg y := fun n => by
+  have := h n; simp only [neg]; constructive_linarith
+
+end Generic
 
 namespace DominatedPieces
 
@@ -75,19 +82,19 @@ theorem step_settle (j m : Nat) (h : j ≤ m) :
   have O2 := le_trans (G.below _ _ (D.outer_pos j) (D.outer_mono j d)) O1
   have c1 := D.nearC_nonneg
   have c2 := D.farC_nonneg
-  have p1 := yield_product_keeps_sign_above_zero .weak c1 (Rat.le_of_lt (overNext_pos (j + d)))
-  have p2 := yield_product_keeps_sign_above_zero .weak c2 (Rat.le_of_lt (overNext_pos (j + d)))
+  have p1 : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak c1 (Rat.le_of_lt (overNext_pos (j + d)))
+  have p2 : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak c2 (Rat.le_of_lt (overNext_pos (j + d)))
   constructor
   · refine le_trans ?_ (add_le_add sp.2 (le_refl _))
     intro n
     have a := I0 n; have b := O0 n; have c := (G.step j).lo_le_hi n
     simp only [add, ofRat, neg] at a b c ⊢
-    grind
+    constructive_linarith
   · refine le_trans sp.1 ?_
     intro n
     have a := I2 n; have b := O2 n; have c := (G.step j).lo_le_hi n
     simp only [add, ofRat] at a b c ⊢
-    grind
+    constructive_linarith
 
 /-- **The dominated area out to both ends**: steps j with the dominating curve's own tail. -/
 def outward : OutwardAreas where
@@ -118,7 +125,7 @@ theorem yield_area_to_infinity_within_dominating_area_to_infinity {D : ShellBoun
   constructor
   · apply le_of_le_add_small
     intro ε hε
-    obtain ⟨j, hj⟩ := D.outward.tail_small (ε / 2) (by grind)
+    obtain ⟨j, hj⟩ := D.outward.tail_small (ε / 2) (by constructive_linarith)
     have g1 := (yield_area_to_end_within_tail_bound_of_area_to_infinity G.outward j).2
     have d1 := (yield_area_to_end_within_tail_bound_of_area_to_infinity D.outward j).1
     have ch := le_trans g1 (add_le_add (le_trans (G.step_le_dominating j) d1) (le_refl (ofRat (G.outward.tail j))))
@@ -130,10 +137,10 @@ theorem yield_area_to_infinity_within_dominating_area_to_infinity {D : ShellBoun
     change (D.nearC + D.farC) * overNext j ≤ ε / 2 at hj
     change 0 ≤ (D.nearC + D.farC) * overNext j at t0
     change _ + (D.nearC + D.farC) * overNext j + (D.nearC + D.farC) * overNext j ≤ _
-    grind
+    constructive_linarith
   · apply le_of_le_add_small
     intro ε hε
-    obtain ⟨j, hj⟩ := D.outward.tail_small (ε / 2) (by grind)
+    obtain ⟨j, hj⟩ := D.outward.tail_small (ε / 2) (by constructive_linarith)
     have g1 := (yield_area_to_end_within_tail_bound_of_area_to_infinity G.outward j).1
     have d1 := (yield_area_to_end_within_tail_bound_of_area_to_infinity D.outward j).1
     have ch := le_trans (neg_le_neg d1) (le_trans (G.neg_dominating_le_step j) g1)
@@ -144,7 +151,7 @@ theorem yield_area_to_infinity_within_dominating_area_to_infinity {D : ShellBoun
     change (D.nearC + D.farC) * overNext j ≤ ε / 2 at hj
     change 0 ≤ (D.nearC + D.farC) * overNext j at t0
     change -(_ + (D.nearC + D.farC) * overNext j) ≤ _ + (D.nearC + D.farC) * overNext j at c
-    grind
+    constructive_linarith
 
 /-! ## Shells stretched by a ruler and scaled by a constant -/
 
@@ -152,7 +159,7 @@ theorem yield_area_to_infinity_within_dominating_area_to_infinity {D : ShellBoun
 theorem mul_ofRat_le_first_cut {M : Bracket Rat} (hM : ofRat (0 : Rat) ≤ M) {q : Rat} (hq : 0 ≤ q) :
     mul M (ofRat q) ≤ ofRat (M.hi 0 * q) :=
   le_of_equal_le (equal_refl _) (mul_ofRat_equal _ _)
-    (bracket_mul_le_mul_of_nonneg hM (fun _ => by simp only [ofRat]; grind) (fun n => lo_le_hi_any M n 0) (le_refl _))
+    (bracket_mul_le_mul_of_nonneg hM (fun _ => by simp only [ofRat]; constructive_linarith) (fun n => lo_le_hi_any M n 0) (le_refl _))
 
 namespace Stretch
 
@@ -160,6 +167,20 @@ namespace Stretch
 theorem piece_ends (B : ShellBounds) {x x' y y' : Rat} (ex : x = x') (ey : y = y') (hx : 0 < x) (hxy : x ≤ y)
     (hx' : 0 < x') (hxy' : x' ≤ y') : B.piece x y hx hxy ≈ B.piece x' y' hx' hxy' := by
   subst ex; subst ey; exact equal_refl _
+
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
+theorem stretch_le {c : α} (hc : 0 < c) (x y : α) (h : x ≤ y) : x * c⁻¹ ≤ y * c⁻¹ :=
+  OrderedFieldFacts.mul_le_mul_of_nonneg_right h (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos hc))
+
+theorem stretch_back {c : α} (hc : 0 < c) (x : α) : c * (x * c⁻¹) = x := by
+  have : c * c⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hc)
+  rw [show c * (x * c⁻¹) = x * (c * c⁻¹) by constructive_ring, this, OrderedFieldFacts.mul_one]
+
+end Generic
 
 variable (B : ShellBounds) {c : Rat} (hc : 0 < c) (M : Bracket Rat) (hM : ofRat (0 : Rat) ≤ M)
   (P : (x y : Rat) → 0 < x → x ≤ y → Bracket Rat)
@@ -169,14 +190,6 @@ variable (B : ShellBounds) {c : Rat} (hc : 0 < c) (M : Bracket Rat) (hM : ofRat 
 include hc in
 theorem stretch_inner_pos (j : Nat) : 0 < B.inner j * c⁻¹ := Rat.mul_pos (B.inner_pos j) (inv_pos_rat hc)
 
-include hc in
-theorem stretch_le (x y : Rat) (h : x ≤ y) : x * c⁻¹ ≤ y * c⁻¹ :=
-  Rat.mul_le_mul_of_nonneg_right h (Rat.le_of_lt (inv_pos_rat hc))
-
-include hc in
-theorem stretch_back (x : Rat) : c * (x * c⁻¹) = x := by
-  have : c * c⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
-  grind
 
 include hc hP in
 /-- A stretched piece between stretched ends is M times the original piece. -/
@@ -196,7 +209,7 @@ def stretch : ShellBounds where
     (equal_trans (mul_add _ _ _) (add_congr (equal_symm (hP _ _ _ _)) (equal_symm (hP _ _ _ _)))))
   piece_zero x hx := le_of_equal_le (equal_symm (hP _ _ _ _)) (equal_refl _)
     (le_trans (mul_le_mul_left_of_nonneg hM (B.piece_zero _ _))
-      (le_trans (mul_ofRat_le_first_cut hM Rat.le_refl) (fun _ => by simp only [ofRat]; grind)))
+      (le_trans (mul_ofRat_le_first_cut hM Rat.le_refl) (fun _ => by simp only [ofRat]; constructive_linarith)))
   inner j := B.inner j * c⁻¹
   outer j := B.outer j * c⁻¹
   inner_pos := stretch_inner_pos B hc
@@ -210,17 +223,17 @@ def stretch : ShellBounds where
   near_shell k := by
     have E := stretch_piece B hc M P hP (B.inner_pos (k + 1)) (B.inner_succ_le k)
     have d0 : 0 ≤ overNext k - overNext (k + 1) := by
-      have := overNext_anti (Nat.le_succ k); grind
+      have := overNext_anti (Nat.le_succ k); constructive_linarith
     refine le_of_equal_le (equal_symm E) (equal_refl _)
       (le_trans (mul_le_mul_left_of_nonneg hM (B.near_shell k)) (le_trans
-        (mul_ofRat_le_first_cut hM (Rat.mul_nonneg B.nearC_nonneg d0)) (fun _ => by simp only [ofRat]; grind)))
+        (mul_ofRat_le_first_cut hM (Rat.mul_nonneg B.nearC_nonneg d0)) (fun _ => by simp only [ofRat]; constructive_linarith)))
   far_shell k := by
     have E := stretch_piece B hc M P hP (B.outer_pos k) (B.outer_le_succ k)
     have d0 : 0 ≤ overNext k - overNext (k + 1) := by
-      have := overNext_anti (Nat.le_succ k); grind
+      have := overNext_anti (Nat.le_succ k); constructive_linarith
     refine le_of_equal_le (equal_symm E) (equal_refl _)
       (le_trans (mul_le_mul_left_of_nonneg hM (B.far_shell k)) (le_trans
-        (mul_ofRat_le_first_cut hM (Rat.mul_nonneg B.farC_nonneg d0)) (fun _ => by simp only [ofRat]; grind)))
+        (mul_ofRat_le_first_cut hM (Rat.mul_nonneg B.farC_nonneg d0)) (fun _ => by simp only [ofRat]; constructive_linarith)))
 
 include hM hP in
 /-- **The stretched area out to infinity** is M times the original: ∫₀^∞ M·f(ct) dt over shells = M · ∫ f, with
@@ -235,7 +248,7 @@ theorem stretch_toInfinity :
     stretch_piece B hc M P hP (B.inner_pos j) (B.inner_le_outer j)
   have tl : (stretch B hc M hM P hP).outward.tail j = M.hi 0 * B.outward.tail j := by
     show (M.hi 0 * B.nearC + M.hi 0 * B.farC) * overNext j = M.hi 0 * ((B.nearC + B.farC) * overNext j)
-    grind
+    constructive_linarith
   rw [tl]
   exact ⟨le_of_equal_le (equal_symm E) (equal_refl _) (mul_le_add_of_le_add hM t0 w.1),
     le_trans (mul_le_add_of_le_add hM t0 w.2) (add_le_add E.2 (le_refl _))⟩
@@ -250,7 +263,7 @@ variable {a b : Rat}
 
 theorem gridSum_add (f g : Rat → Rat → Rat) (n : Nat) :
     gridSum a b (fun x y => f x y + g x y) n = gridSum a b f n + gridSum a b g n := by
-  unfold gridSum; rw [← rsum_add]; apply rsum_congr; intro k _; grind
+  unfold gridSum; rw [← rsum_add]; apply rsum_congr; intro k _; dsimp only; constructive_ring
 
 /-- **The sum of two box heights**: floors and ceilings add, each precision of the sum walking both precisions. -/
 def addHeights (B1 B2 : BoxHeights a b) : BoxHeights a b where
@@ -263,15 +276,15 @@ def addHeights (B1 B2 : BoxHeights a b) : BoxHeights a b where
   ceiling_ok m x y h1 h2 h3 t ht ht1 ht2 :=
     le_trans (add_le_add (B1.ceiling_ok _ x y h1 h2 h3 t ht ht1 ht2) (B2.ceiling_ok _ x y h1 h2 h3 t ht ht1 ht2)) (add_ofRat _ _).1
   closes ε hε := by
-    obtain ⟨N1, h1⟩ := B1.closes (ε / 2) (by grind)
-    obtain ⟨N2, h2⟩ := B2.closes (ε / 2) (by grind)
+    obtain ⟨N1, h1⟩ := B1.closes (ε / 2) (by constructive_linarith)
+    obtain ⟨N2, h2⟩ := B2.closes (ε / 2) (by constructive_linarith)
     refine ⟨max N1 N2, fun n hn => ?_⟩
     obtain ⟨m1, k1⟩ := h1 n (Nat.le_trans (Nat.le_max_left _ _) hn)
     obtain ⟨m2, k2⟩ := h2 n (Nat.le_trans (Nat.le_max_right _ _) hn)
     obtain ⟨m, hm⟩ := diagonalPair_onto m1 m2
     refine ⟨m, ?_⟩
     rw [gridSum_add, gridSum_add, hm]
-    grind
+    constructive_linarith
 
 /-- **The negative of box heights**: floors become minus the ceilings and ceilings minus the floors. -/
 def negHeights (B : BoxHeights a b) : BoxHeights a b where
@@ -281,17 +294,17 @@ def negHeights (B : BoxHeights a b) : BoxHeights a b where
   ceiling m x y := -1 * B.floor m x y
   floor_ok m x y h1 h2 h3 t ht ht1 ht2 := by
     have := neg_le_neg (B.ceiling_ok m x y h1 h2 h3 t ht ht1 ht2)
-    intro n; have := this n; simp only [neg, ofRat] at this ⊢; grind
+    intro n; have := this n; simp only [neg, ofRat] at this ⊢; constructive_linarith
   ceiling_ok m x y h1 h2 h3 t ht ht1 ht2 := by
     have := neg_le_neg (B.floor_ok m x y h1 h2 h3 t ht ht1 ht2)
-    intro n; have := this n; simp only [neg, ofRat] at this ⊢; grind
+    intro n; have := this n; simp only [neg, ofRat] at this ⊢; constructive_linarith
   closes ε hε := by
     obtain ⟨N, h⟩ := B.closes ε hε
     refine ⟨N, fun n hn => ?_⟩
     obtain ⟨m, k⟩ := h n hn
     refine ⟨m, ?_⟩
     rw [gridSum_mul_left, gridSum_mul_left]
-    grind
+    constructive_linarith
 
 /-- **c ≥ 0 times box heights**: floors and ceilings scale by c. -/
 def scaleHeights (c : Rat) (hc : 0 ≤ c) (B : BoxHeights a b) : BoxHeights a b where
@@ -301,10 +314,10 @@ def scaleHeights (c : Rat) (hc : 0 ≤ c) (B : BoxHeights a b) : BoxHeights a b 
   ceiling m x y := c * B.ceiling m x y
   floor_ok m x y h1 h2 h3 t ht ht1 ht2 :=
     le_of_equal_le (mul_ofRat_equal _ _) (equal_refl _)
-      (mul_le_mul_left_of_nonneg (fun _ => by simp only [ofRat]; grind) (B.floor_ok m x y h1 h2 h3 t ht ht1 ht2))
+      (mul_le_mul_left_of_nonneg (fun _ => by simp only [ofRat]; constructive_linarith) (B.floor_ok m x y h1 h2 h3 t ht ht1 ht2))
   ceiling_ok m x y h1 h2 h3 t ht ht1 ht2 :=
     le_of_equal_le (equal_refl _) (mul_ofRat_equal _ _)
-      (mul_le_mul_left_of_nonneg (fun _ => by simp only [ofRat]; grind) (B.ceiling_ok m x y h1 h2 h3 t ht ht1 ht2))
+      (mul_le_mul_left_of_nonneg (fun _ => by simp only [ofRat]; constructive_linarith) (B.ceiling_ok m x y h1 h2 h3 t ht ht1 ht2))
   closes ε hε := by
     obtain ⟨p, hp⟩ := share_against hc hε
     obtain ⟨N, h⟩ := B.closes _ p
@@ -313,7 +326,7 @@ def scaleHeights (c : Rat) (hc : 0 ≤ c) (B : BoxHeights a b) : BoxHeights a b 
     refine ⟨m, ?_⟩
     rw [gridSum_mul_left, gridSum_mul_left]
     have := Rat.mul_le_mul_of_nonneg_left k hc
-    grind
+    constructive_linarith
 
 /-- **The box-height setting of yield equal area of sum and sum of areas.** -/
 theorem area_addHeights (B1 B2 : BoxHeights a b) : (addHeights B1 B2).area ≈ add B1.area B2.area := by
@@ -337,8 +350,8 @@ theorem area_negHeights (B : BoxHeights a b) : (negHeights B).area ≈ neg B.are
   rw [gridSum_mul_left, gridSum_mul_left]
   have g1 := neg_le_neg c1; have g2 := neg_le_neg f1
   constructor
-  · intro k; have := g1 k; simp only [neg, ofRat] at this ⊢; grind
-  · intro k; have := g2 k; simp only [neg, ofRat] at this ⊢; grind
+  · intro k; have := g1 k; simp only [neg, ofRat] at this ⊢; constructive_linarith
+  · intro k; have := g2 k; simp only [neg, ofRat] at this ⊢; constructive_linarith
 
 /-- **The box-height setting of yield equal area of scaled curve and scaled area**, for a fraction c ≥ 0. -/
 theorem area_scaleHeights (c : Rat) (hc : 0 ≤ c) (B : BoxHeights a b) :
@@ -347,7 +360,7 @@ theorem area_scaleHeights (c : Rat) (hc : 0 ≤ c) (B : BoxHeights a b) :
   intro n m
   have f1 := grid_floor_le_area_of B _ (fun x y h1 h2 h3 => B.floor_ok m x y h1 h2 h3) n
   have c1 := area_le_grid_ceiling_of B _ (fun x y h1 h2 h3 => B.ceiling_ok m x y h1 h2 h3) n
-  have h0 : ofRat (0 : Rat) ≤ ofRat c := fun _ => by simp only [ofRat]; grind
+  have h0 : ofRat (0 : Rat) ≤ ofRat c := fun _ => by simp only [ofRat]; constructive_linarith
   show ofRat (gridSum a b (fun x y => c * _) n) ≤ _ ∧ _ ≤ ofRat (gridSum a b (fun x y => c * _) n)
   rw [gridSum_mul_left, gridSum_mul_left]
   exact ⟨le_of_equal_le (mul_ofRat_equal _ _) (equal_refl _) (mul_le_mul_left_of_nonneg h0 f1),
@@ -359,52 +372,66 @@ end Linear
 
 section Within
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
+attribute [local instance] maxOfLe
+
 /-- X and Y within t of each other, both ways. -/
-def Within (X Y : Bracket Rat) (t : Rat) : Prop := X ≤ add Y (ofRat t) ∧ Y ≤ add X (ofRat t)
+def Within (X Y : Bracket α) (t : α) : Prop := X ≤ add Y (ofRat t) ∧ Y ≤ add X (ofRat t)
 
-theorem within_symm {X Y : Bracket Rat} {t : Rat} (h : Within X Y t) : Within Y X t := ⟨h.2, h.1⟩
+theorem within_symm {X Y : Bracket α} {t : α} (h : Within X Y t) : Within Y X t := ⟨h.2, h.1⟩
 
-theorem within_congr {X X' Y Y' : Bracket Rat} {t : Rat} (hX : X ≈ X') (hY : Y ≈ Y') (h : Within X Y t) :
+theorem within_congr {X X' Y Y' : Bracket α} {t : α} (hX : X ≈ X') (hY : Y ≈ Y') (h : Within X Y t) :
     Within X' Y' t :=
   ⟨le_of_equal_le hX (add_congr hY (equal_refl _)) h.1, le_of_equal_le hY (add_congr hX (equal_refl _)) h.2⟩
 
-theorem within_mono {X Y : Bracket Rat} {t t' : Rat} (h : Within X Y t) (ht : t ≤ t') : Within X Y t' :=
-  ⟨le_trans h.1 (add_le_add (le_refl _) (fun _ => by simp only [ofRat]; grind)),
-   le_trans h.2 (add_le_add (le_refl _) (fun _ => by simp only [ofRat]; grind))⟩
+theorem within_mono {X Y : Bracket α} {t t' : α} (h : Within X Y t) (ht : t ≤ t') : Within X Y t' :=
+  ⟨le_trans h.1 (add_le_add (le_refl _) (fun _ => by simp only [ofRat]; constructive_linarith)),
+   le_trans h.2 (add_le_add (le_refl _) (fun _ => by simp only [ofRat]; constructive_linarith))⟩
 
-theorem within_add {X1 Y1 X2 Y2 : Bracket Rat} {t1 t2 : Rat} (h1 : Within X1 Y1 t1) (h2 : Within X2 Y2 t2) :
+theorem within_add {X1 Y1 X2 Y2 : Bracket α} {t1 t2 : α} (h1 : Within X1 Y1 t1) (h2 : Within X2 Y2 t2) :
     Within (add X1 X2) (add Y1 Y2) (t1 + t2) := by
   constructor
-  · intro n; have a := h1.1 n; have b := h2.1 n; simp only [add, ofRat] at a b ⊢; grind
-  · intro n; have a := h1.2 n; have b := h2.2 n; simp only [add, ofRat] at a b ⊢; grind
+  · intro n; have a := h1.1 n; have b := h2.1 n; simp only [add, ofRat] at a b ⊢; constructive_linarith
+  · intro n; have a := h1.2 n; have b := h2.2 n; simp only [add, ofRat] at a b ⊢; constructive_linarith
 
-theorem within_neg {X Y : Bracket Rat} {t : Rat} (h : Within X Y t) : Within (neg X) (neg Y) t := by
+theorem within_neg {X Y : Bracket α} {t : α} (h : Within X Y t) : Within (neg X) (neg Y) t := by
   constructor
-  · intro n; have a := h.2 n; simp only [add, neg, ofRat] at a ⊢; grind
-  · intro n; have a := h.1 n; simp only [add, neg, ofRat] at a ⊢; grind
-
-theorem within_scale {X Y : Bracket Rat} {t c : Rat} (hc : 0 ≤ c) (ht : 0 ≤ t) (h : Within X Y t) :
-    Within (mul (ofRat c) X) (mul (ofRat c) Y) (c * t) :=
-  ⟨mul_le_add_of_le_add (fun _ => by simp only [ofRat]; grind) ht h.1,
-   mul_le_add_of_le_add (fun _ => by simp only [ofRat]; grind) ht h.2⟩
+  · intro n; have a := h.2 n; simp only [add, neg, ofRat] at a ⊢; constructive_linarith
+  · intro n; have a := h.1 n; simp only [add, neg, ofRat] at a ⊢; constructive_linarith
 
 /-- a·X is −((−a)·X). -/
-theorem mul_ofRat_equal_neg_mul_neg (a : Rat) (X : Bracket Rat) : mul (ofRat a) X ≈ neg (mul (ofRat (-a)) X) := by
+theorem mul_ofRat_equal_neg_mul_neg (a : α) (X : Bracket α) : mul (ofRat a) X ≈ neg (mul (ofRat (-a)) X) := by
   bracket_ring
 
 /-- The absolute value of a fraction: a or −a, whichever is at least 0. -/
-def absValue (a : Rat) : Rat := max a (-a)
+def absValue (a : α) : α := max a (-a)
 
-theorem absValue_nonneg (a : Rat) : 0 ≤ absValue a := by unfold absValue; grind
+theorem absValue_nonneg (a : α) : 0 ≤ absValue a := by
+  unfold absValue
+  by_cases h : 0 ≤ a
+  · exact OrderedFieldFacts.le_trans h (HalfSquare.le_max_left a (-a))
+  · have : 0 ≤ -a := by have := OrderedFieldFacts.lt_of_not_le h; constructive_linarith
+    exact OrderedFieldFacts.le_trans this (HalfSquare.le_max_right a (-a))
+
+end Generic
+
+theorem within_scale {X Y : Bracket Rat} {t c : Rat} (hc : 0 ≤ c) (ht : 0 ≤ t) (h : Within X Y t) :
+    Within (mul (ofRat c) X) (mul (ofRat c) Y) (c * t) :=
+  ⟨mul_le_add_of_le_add (fun _ => by simp only [ofRat]; constructive_linarith) ht h.1,
+   mul_le_add_of_le_add (fun _ => by simp only [ofRat]; constructive_linarith) ht h.2⟩
 
 /-- **A signed multiple keeps within**: a·X and a·Y within absValue(a)·t. -/
 theorem within_mul {X Y : Bracket Rat} {t : Rat} (a : Rat) (ht : 0 ≤ t) (h : Within X Y t) :
     Within (mul (ofRat a) X) (mul (ofRat a) Y) (absValue a * t) := by
   by_cases ha : 0 ≤ a
-  · rw [show absValue a = a by unfold absValue; grind]; exact within_scale ha ht h
-  · rw [show absValue a = -a by unfold absValue; grind]
+  · rw [show absValue a = a from HalfSquare.max_eq_left (by constructive_linarith)]; exact within_scale ha ht h
+  · rw [show absValue a = -a from HalfSquare.max_eq_right (by have := OrderedFieldFacts.lt_of_not_le ha; constructive_linarith)]
     exact within_congr (equal_symm (mul_ofRat_equal_neg_mul_neg a X)) (equal_symm (mul_ofRat_equal_neg_mul_neg a Y))
-      (within_neg (within_scale (by grind) ht h))
+      (within_neg (within_scale (by constructive_linarith) ht h))
 
 end Within
 
@@ -423,7 +450,7 @@ theorem gammaRatePiece_join {p q r : Rat} (hp : 0 < p) (hpq : p ≤ q) (hqr : q 
 
 /-- k·x^(−s) is at least 0 for k ≥ 0. -/
 theorem rate_scale_nonneg {k : Rat} (hk : 0 ≤ k) : ofRat (0 : Rat) ≤ mul (ofRat k) (powOfNumber x hx (neg S)) :=
-  zero_le_mul (fun _ => by simp only [ofRat]; grind) (expOfNumber_nonneg _)
+  zero_le_mul (fun _ => by simp only [ofRat]; constructive_linarith) (expOfNumber_nonneg _)
 
 include hx in
 /-- k times a piece of t^(s−1)e^(−xt) is k·x^(−s) times the Γ piece over the stretched ends. -/
@@ -488,7 +515,7 @@ variable {p q : Rat}
 
 /-- **a times box heights, a of any sign**: scale by a when a ≥ 0, else the negative of scaling by −a. -/
 def smulHeights (a : Rat) (B : BoxHeights p q) : BoxHeights p q :=
-  if h : 0 ≤ a then scaleHeights a h B else negHeights (scaleHeights (-a) (by grind) B)
+  if h : 0 ≤ a then scaleHeights a h B else negHeights (scaleHeights (-a) (by constructive_linarith) B)
 
 theorem smulHeights_height (a : Rat) (B : BoxHeights p q) (t : Rat) (ht : p ≤ t ∧ t ≤ q) :
     (smulHeights a B).height t ht ≈ mul (ofRat a) (B.height t ht) := by
@@ -506,9 +533,16 @@ theorem smulHeights_area (a : Rat) (B : BoxHeights p q) : (smulHeights a B).area
 
 end Signed
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
 /-- (A + B) + (C + D) = (A + C) + (B + D). -/
-theorem add_add_swap_middle (A B C D : Bracket Rat) : add (add A B) (add C D) ≈ add (add A C) (add B D) := by
+theorem add_add_swap_middle (A B C D : Bracket α) : add (add A B) (add C D) ≈ add (add A C) (add B D) := by
   bracket_ring
+
+end Generic
 
 /-- Sums of equal terms are equal. -/
 theorem bsum_congr {g g' : Nat → Bracket Rat} (h : ∀ n, g n ≈ g' n) : ∀ k, bsum g k ≈ bsum g' k
@@ -534,15 +568,25 @@ structure WatsonSetting (α : Type) [Lean.Grind.Field α] [LE α] [LT α] [Std.I
 
 namespace WatsonSetting
 
-variable (W : WatsonSetting Rat)
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+attribute [local instance] Semiring.natCast
+
+variable (W : WatsonSetting α)
 
 /-- The n-th power λ + n. -/
-def expo (n : Nat) : Bracket Rat := add W.L (ofRat (n : Rat))
+def expo (n : Nat) : Bracket α := add W.L (ofRat (n : α))
 
 theorem expo_ge (n : Nat) : ofRat W.σ ≤ W.expo n := fun m => by
   have h := W.σ_le m
-  have : (0 : Rat) ≤ (n : Rat) := Rat.natCast_nonneg
-  simp only [expo, add, ofRat] at h ⊢; grind
+  have : (0 : α) ≤ (n : α) := OrderedFieldFacts.natCast_nonneg
+  simp only [expo, add, ofRat] at h ⊢; constructive_linarith
+
+end Generic
+
+variable (W : WatsonSetting Rat)
 
 theorem expo_nonneg (n : Nat) : ofRat (0 : Rat) ≤ W.expo n := zero_le_of_above W.σ_pos (W.expo_ge n)
 
@@ -595,7 +639,7 @@ theorem mainPiece_join {p q r : Rat} (hp : 0 < p) (hpq : p ≤ q) (hqr : q ≤ r
 
 /-- Shells of t^(λ+n−1)·e^(−xt) (scaled by 1). -/
 def termShells (n : Nat) : ShellBounds :=
-  rateShells (W.expo n) (W.expo_nonneg n) W.σ_pos (W.expo_ge n) W.x_pos 1 (by grind)
+  rateShells (W.expo n) (W.expo_nonneg n) W.σ_pos (W.expo_ge n) W.x_pos 1 (by constructive_linarith)
 
 /-- Shells of the error curve K·t^(λ+N−1)·e^(−xt). -/
 def errorShells : ShellBounds :=
@@ -603,14 +647,21 @@ def errorShells : ShellBounds :=
 
 end WatsonSetting
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
 /-- (A + B) − (C + D) = (A − C) + (B − D). -/
-theorem sub_add_add (A B C D : Bracket Rat) : sub (add A B) (add C D) ≈ add (sub A C) (sub B D) := by
+theorem sub_add_add (A B C D : Bracket α) : sub (add A B) (add C D) ≈ add (sub A C) (sub B D) := by
   bracket_ring
 
 /-- A ≤ (A + B) + C when −C ≤ B. -/
-theorem le_add_add_of_neg_le {A B C : Bracket Rat} (h : neg C ≤ B) : A ≤ add (add A B) C := fun n => by
+theorem le_add_add_of_neg_le {A B C : Bracket α} (h : neg C ≤ B) : A ≤ add (add A B) C := fun n => by
   have a := h n; have b := lo_le_hi_any A n n
-  simp only [add, neg] at a ⊢; grind
+  simp only [add, neg] at a ⊢; constructive_linarith
+
+end Generic
 
 /-! ## Watson's lemma -/
 
@@ -658,11 +709,11 @@ def remainder : DominatedPieces W.errorShells where
   above_neg p q hp hpq := fun n => by
     have a := main_le_piece_add_error hF hp hpq n
     show -(mul (ofRat W.K) (W.ratePiece W.N hp hpq)).hi n ≤ _
-    simp only [sub, add, neg] at a ⊢; grind
+    simp only [sub, add, neg] at a ⊢; constructive_linarith
   below p q hp hpq := fun n => by
     have a := piece_le_main_add_error hF hp hpq n
     show _ ≤ (mul (ofRat W.K) (W.ratePiece W.N hp hpq)).hi n
-    simp only [sub, add, neg] at a ⊢; grind
+    simp only [sub, add, neg] at a ⊢; constructive_linarith
 
 end WatsonSetting
 
@@ -681,8 +732,8 @@ theorem mainConst_nonneg : ∀ k, 0 ≤ W.mainConst k
     have := mainConst_nonneg k
     have := Rat.mul_nonneg (absValue_nonneg (W.a k))
       (show 0 ≤ (W.termShells k).nearC + (W.termShells k).farC by
-        have := (W.termShells k).nearC_nonneg; have := (W.termShells k).farC_nonneg; grind)
-    simp only [mainConst]; grind
+        have := (W.termShells k).nearC_nonneg; have := (W.termShells k).farC_nonneg; constructive_linarith)
+    simp only [mainConst]; constructive_linarith
 
 /-- The main sum of areas out to infinity, Σ_{n<k} aₙ · ∫₀^∞ t^(λ+n−1)e^(−xt) dt, over the shells. -/
 def mainToInfinity (k : Nat) : Bracket Rat :=
@@ -694,7 +745,7 @@ theorem main_within (j : Nat) : ∀ k,
       (W.mainConst k * overNext j)
   | 0 => by
     show Within (ofRat (0 : Rat)) (ofRat (0 : Rat)) (0 * overNext j)
-    exact ⟨fun _ => by simp only [add, ofRat]; grind, fun _ => by simp only [add, ofRat]; grind⟩
+    exact ⟨fun _ => by simp only [add, ofRat]; constructive_linarith, fun _ => by simp only [add, ofRat]; constructive_linarith⟩
   | k + 1 => by
     have I := main_within j k
     have w := yield_area_to_end_within_tail_bound_of_area_to_infinity (W.termShells k).outward j
@@ -703,14 +754,14 @@ theorem main_within (j : Nat) : ∀ k,
       within_congr (one_mul_equal _) (equal_refl _) w
     have t0 : 0 ≤ ((W.termShells k).nearC + (W.termShells k).farC) * overNext j := (W.termShells k).outward.tail_nonneg j
     refine within_mono (within_add I (within_mul (W.a k) t0 w1)) ?_
-    simp only [mainConst]; grind
+    simp only [mainConst]; constructive_linarith
 
 /-- The constant of the whole tail: the main sum's and the error shells'. -/
 def tailConst : Rat := W.mainConst W.N + (W.errorShells.nearC + W.errorShells.farC)
 
 theorem tailConst_nonneg : 0 ≤ W.tailConst := by
   have := W.mainConst_nonneg W.N; have := W.errorShells.nearC_nonneg; have := W.errorShells.farC_nonneg
-  simp only [tailConst]; grind
+  simp only [tailConst]; constructive_linarith
 
 variable {W} {F : HalfLineCurve} (hF : W.Hugs F)
 
@@ -731,17 +782,17 @@ theorem curve_within (j : Nat) :
     add_sub_equal _ _
   refine within_mono (within_congr e (equal_refl _) (within_add m g)) ?_
   show W.mainConst W.N * overNext j + (W.errorShells.nearC + W.errorShells.farC) * overNext j ≤ _
-  simp only [tailConst]; grind
+  simp only [tailConst]; constructive_linarith
 
 /-- **The curve's areas out to both ends**, settling with tail 2·tailConst/(j+1). -/
 def curveOutward : OutwardAreas where
   area := curveStep (W := W) (F := F)
   tail j := 2 * (W.tailConst * overNext j)
   tail_nonneg j := by
-    have := Rat.mul_nonneg W.tailConst_nonneg (Rat.le_of_lt (overNext_pos j)); grind
+    have := Rat.mul_nonneg W.tailConst_nonneg (Rat.le_of_lt (overNext_pos j)); constructive_linarith
   tail_small ε hε := by
-    obtain ⟨J, hJ⟩ := overNext_small (2 * W.tailConst) (by have := W.tailConst_nonneg; grind) ε hε
-    exact ⟨J, by have := hJ J (Nat.le_refl _); grind⟩
+    obtain ⟨J, hJ⟩ := overNext_small (2 * W.tailConst) (by have := W.tailConst_nonneg; constructive_linarith) ε hε
+    exact ⟨J, by have := hJ J (Nat.le_refl _); constructive_linarith⟩
   settle := settle_of_shared_bound _ (settleValue hF) (fun j => W.tailConst * overNext j)
     (fun j m h => Rat.mul_le_mul_of_nonneg_left (overNext_anti h) W.tailConst_nonneg) (curve_within hF)
 
@@ -749,14 +800,21 @@ def curveOutward : OutwardAreas where
 theorem curve_toInfinity : (curveOutward hF).toInfinity ≈ settleValue hF :=
   yield_area_to_infinity_equal_by_shrinking_bound _ _ (fun j => W.tailConst * overNext j)
     (fun ε hε => by
-      obtain ⟨J, hJ⟩ := overNext_small (3 * W.tailConst) (by have := W.tailConst_nonneg; grind) ε hε
-      exact ⟨J, by have := hJ J (Nat.le_refl _); show 2 * (W.tailConst * overNext J) + W.tailConst * overNext J ≤ ε; grind⟩)
+      obtain ⟨J, hJ⟩ := overNext_small (3 * W.tailConst) (by have := W.tailConst_nonneg; constructive_linarith) ε hε
+      exact ⟨J, by have := hJ J (Nat.le_refl _); show 2 * (W.tailConst * overNext J) + W.tailConst * overNext J ≤ ε; constructive_linarith⟩)
     (curve_within hF)
 
 end WatsonSetting
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
 /-- X and Y within the number E ≥ 0 of each other, both ways. -/
-def WithinNumber (X Y E : Bracket Rat) : Prop := X ≤ add Y E ∧ Y ≤ add X E
+def WithinNumber (X Y E : Bracket α) : Prop := X ≤ add Y E ∧ Y ≤ add X E
+
+end Generic
 
 namespace WatsonSetting
 
