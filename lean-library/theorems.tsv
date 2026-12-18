@@ -1890,6 +1890,55 @@ FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.undo_dial_zero	propex
 FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.undo_run_undoes	propext, Classical.choice
 FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.view_as_affine_map_position	propext
 FusedAlgebra.Foundations.Lean_9_2_5_6__Motion	Moves.Motion.wpow_compose	propext, Classical.choice
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.add_assoc	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.add_comm	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.add_le_add_left	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.add_zero	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.ind	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.intCast_natCast	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.intCast_neg	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.le_antisymm	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.le_of_lt	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.le_refl	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.le_total	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.le_trans	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.left_distrib	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.lt_iff_le_not_le	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.mk_add	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.mk_eq_mk	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.mk_le	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.mk_lt	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.mk_mul	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.mk_neg	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.mul_assoc	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.mul_comm	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.mul_nonneg	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.mul_one	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.mul_zero	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.natCast_eq	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.natCast_succ	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.neg_add_cancel	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.neg_smul_int	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.not_le	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.ofInt_eq	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.ofNat_eq	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.one_mul	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.right_distrib	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.Fraction.zero_mul	propext, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.FractionPair.add_same	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.FractionPair.den_pos	
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.FractionPair.inv_same	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.FractionPair.le_mul_pos_iff	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.FractionPair.le_same	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.FractionPair.lt_same	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.FractionPair.mul_same	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.FractionPair.neg_of_same	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.FractionPair.neg_same	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.FractionPair.one_pos	
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.FractionPair.pos_of_same	propext
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.FractionPair.same_refl	
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.FractionPair.same_symm	
+FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction	Moves.FractionPair.same_trans	propext
 FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.aside_drops_size	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.aside_keeps_ray	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5__CameraQuery	Moves.CameraQuery.aside_keeps_sign_fst	propext, Classical.choice, Quot.sound

@@ -94,7 +94,11 @@ their checked versions are in the library.
   `grind` proof also wraps itself in a proof by contradiction. Swapped into the foundations (Base, rungs, the circle
   ring, fused Peano, the rung-one semiring, slope-intercept, independence) and seven pages that build on them; the
   steps that need hypotheses or division keep `grind` for now. Count: 7125 → 6920 declarations reaching choice.
-- **Next:** the choice-free fractions (step 3), then a linear-arithmetic prover for `omega`'s steps, then the
+- **Dec 18, 2026: fractions without choice** (step 3, first part). Page 9.2.5.7
+  ([Lean_9_2_5_7__Fraction.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_7__Fraction.lean)): pairs of
+  whole numbers glued by cross-multiplying, a commutative ring with decidable order, all 137 declarations free of
+  choice. The brackets have not moved onto it yet.
+- **Next:** the rest of the fraction lemmas the number pages use, then a linear-arithmetic prover for `omega`'s steps, then the
   class-level choices of step 2, which change those pages' own axioms and wait for Brennan's yes.
 
 ## Assumptions
