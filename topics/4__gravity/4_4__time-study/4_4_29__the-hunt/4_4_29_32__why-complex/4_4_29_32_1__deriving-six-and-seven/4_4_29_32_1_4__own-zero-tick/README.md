@@ -10,8 +10,8 @@
 **Narrowed (Dec 18, 2026, Brennan: "Narrow the flag"): the pull's straight-line part is proved (rounds 5 and 6); the
 three standard reading rules it used are derived in round 7 and came off the flag the same day (Brennan: "Take them
 off"); the flag stays only on building the pull from meetings, which round 8 derives from locality, own zero and no
-signalling on the pair (Dec 18, 2026); round 9 builds that last from a shared record (Dec 18, 2026); taking it off
-waits on his word.**
+signalling on the pair (Dec 18, 2026); round 9 builds that last from a shared record (Dec 18, 2026); the flag came off
+the same day (Brennan: "Yes, it should come off").**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -378,9 +378,9 @@ record. Round 8's three separate comparisons are gone (one proof per fact).
 **What it still rests on, and what it could become.** Locality (the wall), axiom 2's own zero, and no signalling
 through one shared record: the same principle rounds 5 to 7 already rest on, now with no special version for the pair.
 The record's four joint values are two neighbours each one step up or down; larger steps are the whole-number a and b.
-On dial k the argument is untested. Whether axiom 6's flag can come off on this is an axiom-page change, so it waits
-for Brennan's word; C121's row ("the meeting reading doesn't follow from the other axioms") would need rewording with
-it, which also waits for him.
+On dial k the argument is untested. **Axiom 6's flag came off** on this (Dec 18, 2026, Brennan: "Yes, it should come
+off"), and C121 now says the meeting reading follows once no far reading may signal
+([AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
 ## What it means
 

@@ -15,6 +15,31 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-18 · unflagged: axiom 6 (a pull is a meeting)
+
+- **What changed:** axiom 6 is no longer flagged. Its last flagged piece, that the pull is built from meetings with the
+  neighbours, is now proved in core Lean, whole numbers, free of choice: own zero and no signalling on the pair make
+  the pull the frame's rest plus a meeting (`OwnZeroTick.pull_is_meeting`), and no signalling on the pair follows from
+  no signalling through one shared record of the two neighbours and a far cell
+  (`OwnZeroTick.steeredPairNoSignal_iff_pairNoSignal`, `pull_is_meeting_steered`). It stays listed as an axiom, since no
+  signalling is not among the axioms. Claim C121 is reworded to say the meeting reading follows once no far reading may
+  signal, and names the new Lean theorems.
+- **Why:** Brennan, Dec 18, 2026, 14:48 UTC, spoken: "Yes, it should come off.", to "the last piece of axiom 6 is now
+  proved, so the flag can come off. Should I take it off?" The proofs were his asks earlier that day ("Start on it",
+  "Build that step first").
+- **What it fixed:** axiom 6 no longer leans on a reading chosen so the known lattice wave comes out; the cubic pull and
+  sine sync that passed every other rule are ruled out by a stated principle (`crossPull_steered_signals`).
+- **What it broke or put at risk:** it rests on three starting points that are not axioms here: locality (a far reading
+  touches only the far cell), axiom 2's own zero, and no signalling as a principle (not through C98). On dial k the
+  argument is untested. Older rows and pages (C104, C144, some topic pages) still say "flagged axiom 6" and were kept
+  as written; dated history keeps its wording.
+- **Pages and claims affected:** docs/AXIOMS.md (axiom 6's entry, axiom 3's text, the assumptions line, the flagged
+  history), docs/claims.csv (C121), docs/PHYSICS-WITHOUT-TUNING.md, docs/LEADS.md, page 4.4.29.32.1.4 (header and round
+  9), pages 0.4.4.5 and 0.4.4.5.1. Supporting claim K556 (proof index P0772) was added with the proof earlier that day.
+- **Commit:** this push (the commit that adds this entry).
+
+---
+
 ### 2026-12-18 · narrowed: axiom 6's flag (the three reading rules are proved)
 
 - **What changed:** axiom 6 stays an axiom and stays flagged. The three reading rules its straight-line proof used come
