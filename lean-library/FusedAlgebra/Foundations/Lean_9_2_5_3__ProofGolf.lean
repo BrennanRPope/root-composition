@@ -55,7 +55,7 @@ theorem link_stretch_dvd_chain_stretch (k : R) : ∀ (l : List R) (a : R), a ∈
     | inl hab => subst hab; exact ⟨_, rfl⟩
     | inr hal =>
       obtain ⟨c, hc⟩ := link_stretch_dvd_chain_stretch k l a hal
-      exact ⟨(1 + k * b) * c, by rw [hc]; grind⟩
+      exact ⟨(1 + k * b) * c, by rw [hc]; constructive_ring⟩
 
 end Semiring
 
@@ -69,18 +69,27 @@ theorem not_dvd_of_dvd_succ {m N : Nat} (hm : 2 ≤ m) (h : m ∣ N + 1) : ¬ m 
 /-! ## least: the smallest witness (built Dec 11, after the first round) -/
 
 /-- **yield minimum witness** (candidate): if some natural number passes a test, a smallest one does; nothing below it passes.
-    The well-ordering of the naturals, read forwards: descent says a test that always has a smaller witness has none,
-    so a test with a witness has one with no smaller witness. SQL reading: `SELECT MIN(n) WHERE P(n)`.
-    Brennan, Dec 11, 2026: "Build the least move".
+    The well-ordering of the naturals, read forwards: try 0, 1, 2, … in turn; the first number that passes is the
+    smallest. SQL reading: `SELECT MIN(n) WHERE P(n)`.
+    Brennan, Dec 11, 2026: "Build the least move". Dec 18, 2026: the test must be one that can be decided, so the
+    search runs without choice (Brennan, Dec 17: "I want everything in root composition to be constructive"); before,
+    it was proved by descent and contradiction for any test.
     Witness: hands back an object, for an example or a counterexample; see "What a witness is for" on page 9.2.5.
-    Plain words: If some whole number passes a test, there is a smallest one that does, and you get it back.
-    Formal: (∃ n, P n) → ∃ m, P m ∧ ∀ k < m, ¬ P k.
+    Plain words: If some whole number passes a test you can check, there is a smallest one that does, and you get it back.
+    Formal: for a decidable P, (∃ n, P n) → ∃ m, P m ∧ ∀ k < m, ¬ P k.
 Mathlib: `Nat.find`, `Nat.find_min`. -/
-theorem yield_minimum_witness {P : Nat → Prop} (h : ∃ n, P n) : ∃ m, P m ∧ ∀ k, k < m → ¬ P k := by
-  apply Classical.byContradiction; intro hno
+theorem yield_minimum_witness {P : Nat → Prop} [DecidablePred P] (h : ∃ n, P n) :
+    ∃ m, P m ∧ ∀ k, k < m → ¬ P k := by
+  have search : ∀ n, (∃ m, P m ∧ ∀ k, k < m → ¬ P k) ∨ (∀ k, k < n → ¬ P k) := fun n => by
+    induction n with
+    | zero => exact Or.inr fun k hk => absurd hk (Nat.not_lt_zero k)
+    | succ n ih =>
+      rcases ih with hfound | hnone
+      · exact Or.inl hfound
+      · exact if hn : P n then Or.inl ⟨n, hn, hnone⟩ else
+          Or.inr fun k hk => (Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hk)).elim (hnone k) fun e hk' => hn (e ▸ hk')
   obtain ⟨n, hn⟩ := h
-  exact Moves.Missing.yield_property_holds_nowhere_by_descent_along_well_founded_order_of_whole_numbers (P := P) (fun n hP => Classical.byContradiction fun hs =>
-    hno ⟨n, hP, fun k hk hPk => hs ⟨k, hk, hPk⟩⟩) n hn
+  exact (search (n + 1)).elim id fun hnone => absurd hn (hnone n (Nat.lt_succ_self n))
 
 /-- **yield zero crossing witness** (was yield crossing, was bisect; renamed and rebuilt on yield minimum witness,
     Dec 13, 2026, Brennan: "Keep it, renamed").
@@ -89,14 +98,18 @@ theorem yield_minimum_witness {P : Nat → Prop} (h : ∃ n, P n) : ∃ m, P m �
     Formal: for f : ℕ → ℚ with f 0 ≤ 0 < f n there is an i < n with f i ≤ 0 < f (i + 1) (the intermediate value theorem
     for samples). Proof: the first sample above zero is not the first one, and the sample before it is at or below zero.
     Witness: hands back the step i. Example: x³ − 2 sampled at x = i/8 steps over zero between i = 10 and 11, so the cube
-    root of 2 is between 1.25 and 1.375. Mathlib: `intermediate_value_Icc` (on reals). -/
-theorem yield_zero_crossing_witness (f : Nat → Rat) (n : Nat) (h0 : f 0 ≤ 0) (hn : 0 < f n) :
+    root of 2 is between 1.25 and 1.375. Mathlib: `intermediate_value_Icc` (on reals). Stated for any linear order with a zero and decidable ≤ and <, so it
+    holds on our fractions (page 9.2.5.7) and on core `Rat` alike. -/
+theorem yield_zero_crossing_witness {α : Type _} [LE α] [LT α] [Zero α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
+    [DecidableLT α] [DecidableLE α] (f : Nat → α) (n : Nat) (h0 : f 0 ≤ 0) (hn : 0 < f n) :
     ∃ i, i < n ∧ f i ≤ 0 ∧ 0 < f (i + 1) := by
   obtain ⟨m, hm, hmin⟩ := yield_minimum_witness (P := fun j => 0 < f j) ⟨n, hn⟩
-  have hm0 : m ≠ 0 := by intro h; subst h; grind
-  have hmn : m ≤ n := Classical.byContradiction fun h => hmin n (by constructive_linarith) hn
-  refine ⟨m - 1, by omega, ?_, by rw [show m - 1 + 1 = m by omega]; exact hm⟩
-  have := hmin (m - 1) (by omega); grind
+  have hmn : m ≤ n := match Nat.lt_or_ge n m with
+    | .inl h => absurd hn (hmin n h)
+    | .inr h => h
+  cases m with
+  | zero => exact absurd hm (OrderedFieldFacts.not_lt.mpr h0)
+  | succ k => exact ⟨k, Nat.lt_of_lt_of_le (Nat.lt_succ_self k) hmn, OrderedFieldFacts.not_lt.mp (hmin k (Nat.lt_succ_self k)), hm⟩
 
 /-! ## A prime factor, by taking the least -/
 
@@ -104,9 +117,14 @@ theorem yield_zero_crossing_witness (f : Nat → Rat) (n : Nat) (h0 : f 0 ≤ 0)
     Anything that divides it divides N too, so nothing between 1 and it divides it: it is prime. -/
 theorem yield_prime_factor {N : Nat} (hN : 2 ≤ N) : ∃ p, IsPrime p ∧ p ∣ N := by
   obtain ⟨d, ⟨hd, hdN⟩, hmin⟩ := yield_minimum_witness (P := fun d => 2 ≤ d ∧ d ∣ N) ⟨N, hN, Nat.dvd_refl N⟩
-  refine ⟨d, ⟨hd, fun e hed => Classical.byContradiction fun hne => ?_⟩, hdN⟩
-  have := Nat.le_of_dvd (by constructive_linarith) hed; have := Nat.pos_of_dvd_of_pos hed (by constructive_linarith)
-  exact hmin e (by omega) ⟨by omega, Nat.dvd_trans hed hdN⟩
+  refine ⟨d, ⟨hd, fun e hed => ?_⟩, hdN⟩
+  have hd0 : 0 < d := Nat.lt_of_lt_of_le (by decide) hd
+  -- e is 1, or e ≥ 2: then e < d is ruled out by minimality, so e = d
+  exact match Nat.lt_or_ge e 2 with
+  | .inl h1 => Or.inl (Nat.le_antisymm (Nat.le_of_lt_succ h1) (Nat.pos_of_dvd_of_pos hed hd0))
+  | .inr h2 => match Nat.lt_or_ge e d with
+    | .inl hlt => absurd ⟨h2, Nat.dvd_trans hed hdN⟩ (hmin e hlt)
+    | .inr hge => Or.inr (Nat.le_antisymm (Nat.le_of_dvd hd0 hed) hge)
 
 -- `yield_prime_factor_descent` (The first round's version, kept beside it): same statement as `Moves.ProofGolf.yield_prime_factor`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -153,7 +171,7 @@ theorem dvd_fac : ∀ {m n : Nat}, 1 ≤ m → m ≤ n → m ∣ fac n
     show m ∣ (n + 1) * fac n
     by_cases h : m = n + 1
     · rw [h]; exact Nat.dvd_mul_right _ _
-    · exact Nat.dvd_trans (dvd_fac h1 (by omega)) (Nat.dvd_mul_left _ _)
+    · exact Nat.dvd_trans (dvd_fac h1 (Nat.le_of_lt_succ (Nat.lt_of_le_of_ne h2 h))) (Nat.dvd_mul_left _ _)
 
 -- `prime_factor_plain` (Every number from 2 up has a prime factor): same statement as `Moves.ProofGolf.yield_prime_factor`, kept there (one proof per fact, Dec 17, 2026).
 

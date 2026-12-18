@@ -233,7 +233,7 @@ theorem gap_run_below (j m : Nat) : add (gap (j + m)) (ofRat (floorStair j - flo
 /-! ## The number the gaps settle on -/
 
 theorem ceilStair_small (ε : Rat) (hε : 0 < ε) : ∃ j, ceilStair j ≤ ε := by
-  obtain ⟨k, hk⟩ := OrderedFieldFacts.Archimedean.exists_nat_ge ε⁻¹
+  obtain ⟨k, hk⟩ := OrderedFieldFacts.WholeNumbersUnbounded.exists_nat_ge ε⁻¹
   refine ⟨k, ?_⟩
   have hi : 0 < ε⁻¹ := Rat.inv_pos.mpr hε
   have hle : ε⁻¹ ≤ 12 * ((k + 1 : Nat) : Rat) := by

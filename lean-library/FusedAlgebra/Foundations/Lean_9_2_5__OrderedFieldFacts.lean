@@ -114,10 +114,10 @@ theorem intCast_natCast (n : Nat) : (Int.cast (n : Int) : α) = Nat.cast n := Ri
 
 end RingFacts
 
-/-! ## 2. Order facts in an ordered ring -/
+/-! ## 2. Order facts in a linear order (no arithmetic needed), then in an ordered ring -/
 
-section OrderFacts
-variable {α : Type u} [CommRing α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+section LinearOrderFacts
+variable {α : Type u} [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
 
 theorem le_refl {a : α} : a ≤ a := Std.IsPreorder.le_refl a
 
@@ -162,6 +162,11 @@ theorem lt_of_le_imp_false {a b : α} (h : b ≤ a → False) : a < b :=
 theorem lt_or_eq_of_le {a b : α} [Decidable (b ≤ a)] (h : a ≤ b) : a < b ∨ a = b :=
   if hb : b ≤ a then .inr (Std.IsPartialOrder.le_antisymm a b h hb)
   else .inl ((Std.LawfulOrderLT.lt_iff a b).mpr ⟨h, hb⟩)
+
+end LinearOrderFacts
+
+section OrderFacts
+variable {α : Type u} [CommRing α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
 
 theorem add_le_add_right {a b : α} (h : a ≤ b) (c : α) : a + c ≤ b + c := (OrderedAdd.add_le_left_iff c).mp h
 
@@ -318,6 +323,10 @@ theorem mul_ne_zero {a b : α} (ha : a ≠ 0) (hb : b ≠ 0) : a * b ≠ 0 := fu
 theorem eq_of_mul_eq_one {x y a : α} (hx : x * a = 1) (hy : y * a = 1) : x = y := by
   rw [← mul_one x, ← hy, mul_left_comm, hx, mul_one]
 
+/-- The inverse of one is one. -/
+theorem inv_one : (1 : α)⁻¹ = 1 := by
+  rw [← mul_one ((1 : α)⁻¹)]; exact inv_mul_cancel 1 (fun e => Field.zero_ne_one e.symm)
+
 variable [DecidableEq α]
 
 theorem inv_inv (a : α) : a⁻¹⁻¹ = a :=
@@ -387,14 +396,28 @@ theorem one_div_le_one_div {a b : α} (hb : 0 < b) (h : b ≤ a) : 1 / a ≤ 1 /
 
 end OrderedFieldFacts
 
-/-- **Archimedean**: every element has a whole number at or above it.
-    Plain words: No element of the field is bigger than every counting number, so steps of size 1 reach past anything.
-    Formal: ∀ x : α, ∃ n : ℕ, x ≤ n. This is the form the brackets need (page 9.2.5.4: e's bracket narrows because
-    1/ε is passed by some N). Given per type: `Rat` through `Rat.ceil` (page 9.2.5.4), the fractions of page 9.2.5.7
-    later.
+/-- **Whole numbers unbounded**: every element has a whole number at or above it, and the field says which one.
+    Plain words: No element of the field is bigger than every counting number, so steps of size 1 reach past anything;
+    here the field also hands back such a whole number (`wholeAbove`), so a bracket can start from it.
+    Formal: a function wholeAbove : α → ℕ with x ≤ wholeAbove x for every x. This is the form the brackets need
+    (page 9.2.5.4: e's bracket narrows because 1/ε is passed by some N; exp's and cos's series start halving from a
+    whole number above the argument, page 9.2.5.4.1). Carrying the whole number as data, rather than only saying one
+    exists, is the constructive reading (Bishop): a step that needs the number computes it instead of choosing it.
+    Given per type: `Rat` through `Rat.ceil` (page 9.2.5.4), the fractions of page 9.2.5.7 through their ceiling `ceilNat`.
     Standard terms: the Archimedean property of an ordered field (Mathlib `Archimedean`, stated there as
-    0 < y → ∃ n, x ≤ n • y, and its lemma `exists_nat_ge`, which is this field). Name provisional (Dec 18, 2026). -/
-class Archimedean (α : Type u) [Semiring α] [LE α] : Prop where
-  exists_nat_ge : ∀ x : α, ∃ n : Nat, x ≤ (Nat.cast n : α)
+    0 < y → ∃ n, x ≤ n • y, and its lemma `exists_nat_ge`); with the witness as a function it is close to Mathlib's
+    `FloorSemiring` (its `ceil`); in order theory, the whole numbers are cofinal (unbounded above) in α.
+    Named for what it says, not for a person (Brennan, Dec 18, 2026: "I want to avoid ego"; "it's just too much ego
+    in math right now"). Was: `Archimedean` (Dec 18, 2026). -/
+class WholeNumbersUnbounded (α : Type u) [Semiring α] [LE α] where
+  /-- A whole number at or above x. -/
+  wholeAbove : α → Nat
+  /-- x is at most its whole number. -/
+  le_wholeAbove : ∀ x : α, x ≤ (Nat.cast (wholeAbove x) : α)
+
+/-- Every element has a whole number at or above it (whole numbers unbounded, the Archimedean property, as an existence). -/
+theorem WholeNumbersUnbounded.exists_nat_ge {α : Type u} [Semiring α] [LE α] [WholeNumbersUnbounded α] (x : α) :
+    ∃ n : Nat, x ≤ (Nat.cast n : α) :=
+  ⟨WholeNumbersUnbounded.wholeAbove x, WholeNumbersUnbounded.le_wholeAbove x⟩
 
 end OrderedFieldFacts

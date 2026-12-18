@@ -156,7 +156,7 @@ the facts about e are stated about the number itself.
   area to infinity**; rung 7).
 - **The far end's sum, done Dec 17, 2026** on [9.2.5.4.52](9_2_5_4_52__exp-tail/README.md): the area under e^(−t)
   from X out to infinity is e^(−X), for every fraction X ≥ 0 (settings only; the far ends' sums of rung 7).
-- **Computable reals, equal brackets glued into one number, done Dec 17, 2026** on [9.2.5.4.53](9_2_5_4_53__computable-reals/README.md):
+- **Constructive reals, equal brackets glued into one number, done Dec 17, 2026** on [9.2.5.4.53](9_2_5_4_53__constructive-reals/README.md):
   the quotient of brackets by equality is a commutative ring with plain `=`, so the library's complex record works
   over numbers (groundwork for rungs 8 to 10). The one `bracket_ring` tactic now lives on page 9.2.5.4.3.
 - **Integrals** as brackets of lower and upper sums, then Gamma. This is the larger piece.

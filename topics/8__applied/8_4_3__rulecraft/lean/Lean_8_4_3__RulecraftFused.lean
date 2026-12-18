@@ -55,7 +55,7 @@
     with total voice (`fused_price_step`).
 
   Compounding by layers ((1 + x)ⁿ = Σ C(n,k) xᵏ, the debt-trap example) is
-  proved in ../../../7__pure-math/7_3_1__topology/lean/Lean_7_3_1__CubeProofs.lean (`binomial`) and is not
+  proved in lean-library/FusedAlgebra/Topics/Topology/Lean_7_3_1__CubeProofs.lean (`binomial`) and is not
   repeated here.
 
   All of this is classical algebra (Harsanyi 1959 for the corner

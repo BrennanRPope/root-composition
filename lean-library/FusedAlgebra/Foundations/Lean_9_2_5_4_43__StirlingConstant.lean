@@ -41,7 +41,7 @@ theorem sixteen_pow : ∀ n : Nat, (16 : Rat) ^ n = 2 ^ (4 * n)
 theorem log_pow (x : Rat) (hx : 0 < x) : ∀ m : Nat, log (x ^ m) (pow_pos_of_pos hx m) ≈ scale (m : Rat) (log x hx)
   | 0 => by
     rw [log_congr (y' := 1) (hy' := by decide) (by simp)]
-    refine equal_trans (BracketComputableReals.BracketComputableReal.exact log_one_equal_zero) ?_
+    refine equal_trans (BracketConstructiveReals.BracketConstructiveReal.exact log_one_equal_zero) ?_
     apply equal_of_points; intro n
     exact ⟨0, 0, ofRat_holds 0 n, by
       have := holds_lo (log x hx) n
@@ -97,7 +97,7 @@ theorem log_two_wallisRatio (m : Nat) :
   have L := equal_trans (yield_log_of_product_equal_sum_of_logs p1 (Rat.mul_pos p2 (Rat.mul_pos p3 p4')))
     (add_congr (log_pow 2 h2 _) (equal_trans (yield_log_of_product_equal_sum_of_logs p2 (Rat.mul_pos p3 p4'))
       (add_congr (log_pow _ hf 4) (equal_trans (yield_log_of_product_equal_sum_of_logs p3 p4')
-        (add_congr (BracketComputableReals.BracketComputableReal.exact (log_inv_equal_neg _ hn)) (equal_trans (BracketComputableReals.BracketComputableReal.exact (log_inv_equal_neg _ p4)) (neg_congr (log_pow _ hF 2))))))))
+        (add_congr (BracketConstructiveReals.BracketConstructiveReal.exact (log_inv_equal_neg _ hn)) (equal_trans (BracketConstructiveReals.BracketConstructiveReal.exact (log_inv_equal_neg _ p4)) (neg_congr (log_pow _ hF 2))))))))
   refine equal_trans L ?_
   -- the gaps, with log 2n = log 2 + log n
   have e2n : ((2 * m + 1 + 1 : Nat) : Rat) = 2 * ((m + 1 : Nat) : Rat) := by push_cast; grind
@@ -235,7 +235,7 @@ theorem wallisRatio_mul_middle (n : Nat) (hn : 0 < n) :
 /-! ## From the squeeze on π to e^(2C) = 2π -/
 
 theorem inv_succ_small (ε : Rat) (hε : 0 < ε) : ∃ k : Nat, ((k : Rat) + 1)⁻¹ ≤ ε := by
-  obtain ⟨k, hk⟩ := OrderedFieldFacts.Archimedean.exists_nat_ge ε⁻¹
+  obtain ⟨k, hk⟩ := OrderedFieldFacts.WholeNumbersUnbounded.exists_nat_ge ε⁻¹
   refine ⟨k, ?_⟩
   have hi : 0 < ε⁻¹ := Rat.inv_pos.mpr hε
   have := inv_le_inv_of_le hi (show ε⁻¹ ≤ (k : Rat) + 1 by grind)

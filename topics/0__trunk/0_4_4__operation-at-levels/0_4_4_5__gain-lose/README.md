@@ -101,7 +101,7 @@ summing independent grains sees the base level, and the turning levels as a fadi
   without keeping products (the plain part, the Hopf map) are not decay channels here.
 - The tick's band, the t = r + 1/r channels, the half-life (3/5)ⁿ and directions other than i are checked with exact
   fractions, not proved in Lean.
-- The tick model t = 2 − w is C121's (axiom 6, flagged); the pull is not derived here.
+- The tick model t = 2 − w is C121's (axiom 6, unflagged Dec 18, 2026; derived on 4.4.29.32.1.4, not here).
 - Borrowed and unproven here: İnönü–Wigner contraction (we prove only the scaling identity), Albert's doubling with a
   parameter, ℂ ⊗ ℂ ≅ ℂ × ℂ and ℍ ⊗ ℍ ≅ M₄(ℝ) in general, the Reynolds operator in general.
 - No forced fit: no value was tuned to a target. The grain 3/5 + 4/5·i was picked only to be an exact unit fraction.

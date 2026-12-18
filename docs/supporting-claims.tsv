@@ -329,7 +329,7 @@ K327	Chinese remainder theorem	1
 K328	Euler's theorem	1		
 K329	Euler's theorem (by loops)	1		
 K330	Fermat's little theorem (by necklaces)	1		
-K331	Bézout's identity (by the least)	1		
+K331	Bézout's identity	1		
 K332	Cantor's theorem (by the flip)	1		
 K333	Russell's paradox (by the flip)	1		
 K334	Pigeonhole principle	1		
@@ -555,3 +555,5 @@ K553	A far reading that adds over records and only touches the far cell leaves t
 K554	A reading that sends no signal is an expected value	1		
 K555	A pull that keeps its own zero and sends no signal is a meeting with the neighbours	1		
 K556	No signal through one shared record of two neighbours is no signal on the pair	1		
+K557	A tick of the local record, summed by members, sends no signal	1		
+K558	A reading worked out from the local record is an expected value once an empty slot reads nothing	1		

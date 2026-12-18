@@ -108,21 +108,21 @@ theorem pi_fifty_places :
 /-- A check against cos at two fractions: cos is above 0 at 1.5707 and below 0 at 1.5708, and 2 · 1.5707 ≤ π ≤
     2 · 1.5708. So cos changes sign where π/2 sits, to four places. A check, not the identity cos (π/2) = 0. -/
 theorem cos_changes_sign_beside_half_pi :
-    ofRat (1 / 1000000 : Rat) ≤ cos (15707 / 10000) ∧ cos (15708 / 10000) ≤ ofRat (-1 / 1000000 : Rat) ∧
+    ofRat (1 / 1000000 : Rat) ≤ cos (15707 / 10000 : Rat) ∧ cos (15708 / 10000 : Rat) ≤ ofRat (-1 / 1000000 : Rat) ∧
     ofRat (2 * (15707 / 10000)) ≤ pi ∧ pi ≤ ofRat (2 * (15708 / 10000)) := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
-    have hs : (1 / 1000000 : Rat) ≤ altSum (cosTerm (15707 / 10000)) (2 * cosStart (15707 / 10000) + 2 * 5) := by
+    have hs : (1 / 1000000 : Rat) ≤ altSum (cosTerm (15707 / 10000 : Rat)) (2 * cosStart (15707 / 10000 : Rat) + 2 * 5) := by
       decide +kernel
-    have := (cos (15707 / 10000)).lo_le_hi_any 5 m
+    have := (cos (15707 / 10000 : Rat)).lo_le_hi_any 5 m
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_lo] at this
     exact Rat.le_trans hs this
   · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
-    have hu : altSum (cosTerm (15708 / 10000)) (2 * cosStart (15708 / 10000) + (2 * 5 + 1)) ≤ (-1 / 1000000 : Rat) := by
+    have hu : altSum (cosTerm (15708 / 10000 : Rat)) (2 * cosStart (15708 / 10000 : Rat) + (2 * 5 + 1)) ≤ (-1 / 1000000 : Rat) := by
       decide +kernel
-    have := (cos (15708 / 10000)).lo_le_hi_any m 5
+    have := (cos (15708 / 10000 : Rat)).lo_le_hi_any m 5
     simp only [cos] at this ⊢; rw [ofAlternatingFrom_hi] at this
     exact Rat.le_trans this hu
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end

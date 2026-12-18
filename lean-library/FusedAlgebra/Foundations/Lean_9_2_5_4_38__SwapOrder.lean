@@ -236,7 +236,7 @@ theorem col_area_equal_rule (R : Rat) (hR : 0 ≤ R) (s : Rat) :
   rw [show -(0 * 0 + (0 * s) * (0 * s)) = (0 : Rat) by grind]
   have hk0 : 0 ≤ (2 * (1 + s * s))⁻¹ := by
     have := inv_pos_rat (show (0 : Rat) < 2 * (1 + s * s) by have := col_c_pos s; grind); grind
-  have z : sub (ofRat (1 : Rat)) (exp 0) ≈ ofRat (0 : Rat) := equal_trans (add_congr (equal_refl _) (neg_congr exp_zero_equal_one))
+  have z : sub (ofRat (1 : Rat)) (exp (0 : Rat)) ≈ ofRat (0 : Rat) := equal_trans (add_congr (equal_refl _) (neg_congr exp_zero_equal_one))
     (yield_equal_by_shared_point_at_every_step _ _ fun n => ⟨1 + -1, add_holds (ofRat_holds 1 n)
       (neg_holds (ofRat_holds 1 n)), by rw [show (1 : Rat) + -1 = 0 by decide +kernel]; exact ofRat_holds 0 n⟩)
   refine equal_trans (scale_congr_of_nonneg hk0 z) ?_
@@ -393,9 +393,9 @@ theorem wedge_gap (ε : Rat) (hε : 0 < ε) : ∃ nx ns m,
     gridSum 0 R (fun x0 x1 => gridSum 0 1 (wedgeCeiling R hR m x0 x1) ns) nx -
       gridSum 0 R (fun x0 x1 => gridSum 0 1 (wedgeFloor R hR m x0 x1) ns) nx ≤ ε := by
   have he : 0 < ε / 2 := by grind
-  obtain ⟨ns, hns⟩ := halving_to_zero (fun j => boxWidth 0 1 j * (R * 2 * (R - 0)))
+  obtain ⟨ns, hns⟩ := halving_to_zero (fun j => boxWidth (0 : Rat) 1 j * (R * 2 * (R - 0)))
     (fun j => by simp only [boxWidth]; grind) (ε / 2) he
-  let sj := fun j => boxPoint 0 1 ns j
+  let sj := fun j => boxPoint (0 : Rat) 1 ns j
   let gap := fun j n m => gridSum 0 R ((colSide R hR (sj j)).ceiling m) n - gridSum 0 R ((colSide R hR (sj j)).floor m) n
   obtain ⟨N, hN⟩ := eventually_all_of (fun j n => ∃ m, gap j n m ≤ ε / 2)
     (fun j => (colSide R hR (sj j)).closes (ε / 2) he) (boxCount ns)
@@ -412,7 +412,7 @@ theorem wedge_gap (ε : Rat) (hε : 0 < ε) : ∃ nx ns m,
   show gridSum 0 1 (fun s0 _ => Cp s0) ns - gridSum 0 1 (fun _ s1 => Cm s1) ns ≤ ε
   rw [RisingFalling.gridSum_gap]
   let K := boxCount ns
-  let w := boxWidth 0 1 ns
+  let w := boxWidth (0 : Rat) 1 ns
   have split : rsum (fun k => Cp (sj k) - Cm (sj (k + 1))) K =
       rsum (fun k => Cp (sj k) - Cm (sj k)) K - rsum (fun k => Cm (sj (k + 1)) - Cm (sj k)) K := by
     rw [← rsum_sub]; apply rsum_congr; intro k _; grind
@@ -420,8 +420,8 @@ theorem wedge_gap (ε : Rat) (hε : 0 < ε) : ∃ nx ns m,
   have bound : rsum (fun k => Cp (sj k) - Cm (sj k)) K ≤ rsum (fun _ => ε / 2) K :=
     CircleOp.E.rsum_le _ _ _ fun k hk => hM M (Nat.le_refl _) k (by constructive_linarith) (by constructive_linarith)
   rw [rsum_const] at bound
-  have hw0 : 0 ≤ w := boxWidth_nonneg (by decide) ns
-  have hwK : w * (K : Rat) = 1 - 0 := boxWidth_mul_count 0 1 ns
+  have hw0 : 0 ≤ w := boxWidth_nonneg (a := (0 : Rat)) (b := 1) (by decide) ns
+  have hwK : w * (K : Rat) = 1 - 0 := boxWidth_mul_count (0 : Rat) 1 ns
   have top : 0 ≤ Cm (sj K) := gridSum_nonneg_of hR _ N (RisingFallingPrecision.floor_nonneg _ M)
   have bot : Cm (sj 0) ≤ R * 2 * (R - 0) := col_floor_sum_le R hR _ M N
   have hns' : w * (R * 2 * (R - 0)) ≤ ε / 2 := hns

@@ -30,6 +30,7 @@
 -/
 import FusedAlgebra.Topics.Lean_0_3_1__E
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5_7__Fraction
 
 namespace Moves.Limits
 
@@ -216,10 +217,10 @@ open Bracket
 
 /-! ## First use: e -/
 
-/-- Every fraction has a whole number at or above it (the Archimedean step), for core Lean's `Rat`. -/
-instance : OrderedFieldFacts.Archimedean Rat where
-  exists_nat_ge x := by
-    refine ⟨x.ceil.toNat, ?_⟩
+/-- Every fraction has a whole number at or above it (whole numbers unbounded), for core Lean's `Rat`. -/
+instance : OrderedFieldFacts.WholeNumbersUnbounded Rat where
+  wholeAbove x := x.ceil.toNat
+  le_wholeAbove x := by
     have h1 := @Rat.le_ceil x
     have h2 : (x.ceil : Int) ≤ (x.ceil.toNat : Int) := Int.self_le_toNat _
     have h3 : ((x.ceil : Int) : Rat) ≤ ((x.ceil.toNat : Int) : Rat) := Rat.intCast_le_intCast.mpr h2
@@ -248,16 +249,16 @@ theorem e_gap_le (N : Nat) : u (N + 1) - s (N + 1) ≤ (1 : α) / ((N : α) + 1)
   have := OrderedFieldFacts.one_div_le_one_div hN hle
   constructive_linarith
 
-/-- e as a number: lower cuts s (n + 1) = 1/0! + … + 1/(n + 1)!, upper cuts u (n + 1), in any Archimedean ordered
-    field. -/
-def e [OrderedFieldFacts.Archimedean α] : Bracket α where
+/-- e as a number: lower cuts s (n + 1) = 1/0! + … + 1/(n + 1)!, upper cuts u (n + 1), in any ordered field with whole numbers
+    unbounded. -/
+def e [OrderedFieldFacts.WholeNumbersUnbounded α] : Bracket α where
   lo n := s (n + 1)
   hi n := u (n + 1)
   lo_le_hi n := s_le_u (n + 1)
   lo_up n := s_mono (Nat.le_succ (n + 1))
   hi_down n := u_step (n + 1) (by constructive_linarith)
   narrows ε hε := by
-    obtain ⟨N, hN⟩ := OrderedFieldFacts.Archimedean.exists_nat_ge (1 / ε)
+    obtain ⟨N, hN⟩ := OrderedFieldFacts.WholeNumbersUnbounded.exists_nat_ge (1 / ε)
     refine ⟨N, OrderedFieldFacts.le_trans (e_gap_le N) ?_⟩
     have hpos : 0 < 1 / ε := OrderedFieldFacts.one_div_pos hε
     have h1 : 1 / ε ≤ (N : α) + 1 := by have := OrderedFieldFacts.zero_lt_one (α := α); constructive_linarith
@@ -268,26 +269,27 @@ def e [OrderedFieldFacts.Archimedean α] : Bracket α where
     rw [h2] at this; exact this
 
 /-- e ≤ 3, by **yield upper bound of limit by every lower bracket end**: every lower cut is under 3. -/
-theorem e_le_three [OrderedFieldFacts.Archimedean α] : (e : Bracket α) ≤ ofRat 3 :=
+theorem e_le_three [OrderedFieldFacts.WholeNumbersUnbounded α] : (e : Bracket α) ≤ ofRat 3 :=
   yield_upper_bound_of_limit_by_every_lower_bracket_end e 3
     (fun n => OrderedFieldFacts.le_of_lt (s_lt_three (n + 1)))
 
 /-- Every staircase (1 + 1/n)ⁿ is at most e, by **yield lower bound of limit by every upper bracket end**. -/
-theorem stair_le_e [OrderedFieldFacts.Archimedean α] (n : Nat) (hn : 1 ≤ n) : ofRat (stair n) ≤ (e : Bracket α) :=
+theorem stair_le_e [OrderedFieldFacts.WholeNumbersUnbounded α] (n : Nat) (hn : 1 ≤ n) : ofRat (stair n) ≤ (e : Bracket α) :=
   yield_lower_bound_of_limit_by_every_upper_bracket_end e (stair n) (fun m => stair_le_u n (m + 1) hn (by constructive_linarith))
 
 end GenericE
 
-/-- e to seven places: 2.7182818 ≤ e ≤ 2.7182819, each by one move and one kernel check of a cut. -/
-theorem e_seven_places : ofRat (27182818 / 10000000 : Rat) ≤ e ∧ (e : Bracket Rat) ≤ ofRat (27182819 / 10000000) := by
+/-- e to seven places: 2.7182818 ≤ e ≤ 2.7182819, each by one move and one kernel check of a cut, on the fractions of
+    page 9.2.5.7 (whole-number pairs, free of choice). -/
+theorem e_seven_places : ofRat (27182818 / 10000000 : Fraction) ≤ e ∧ (e : Bracket Fraction) ≤ ofRat (27182819 / 10000000) := by
   constructor
   · apply yield_lower_bound_of_limit_by_every_upper_bracket_end
     intro m
-    have hs : (27182818 / 10000000 : Rat) ≤ s 10 := by rw [CircleOp.E.cached_e_lower_cut_s_at_10]; decide +kernel
-    exact Rat.le_trans hs (e.lo_le_hi_any 9 m)
+    have hs : (27182818 / 10000000 : Fraction) ≤ s 10 := by decide +kernel
+    exact OrderedFieldFacts.le_trans hs (e.lo_le_hi_any 9 m)
   · apply yield_upper_bound_of_limit_by_every_lower_bracket_end
     intro m
-    have hu : u 10 ≤ (27182819 / 10000000 : Rat) := by rw [CircleOp.E.cached_e_upper_cut_u_at_10]; decide +kernel
-    exact Rat.le_trans (e.lo_le_hi_any m 9) hu
+    have hu : u 10 ≤ (27182819 / 10000000 : Fraction) := by decide +kernel
+    exact OrderedFieldFacts.le_trans (e.lo_le_hi_any m 9) hu
 
 end Moves.Limits

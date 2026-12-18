@@ -29,14 +29,14 @@ open Moves.Limits.Trig
 /-! ## The sign patterns add like powers of i -/
 
 /-- cw (i + j) = cw i · cw j − sw i · sw j and sw (i + j) = sw i · cw j + cw i · sw j. -/
-theorem cw_sw_add : ∀ i j, cw (i + j) = cw i * cw j - sw i * sw j ∧ sw (i + j) = sw i * cw j + cw i * sw j
+theorem cw_sw_add : ∀ i j, (cw (i + j) : Rat) = cw i * cw j - sw i * sw j ∧ (sw (i + j) : Rat) = sw i * cw j + cw i * sw j
   | 0, j => by simp [cw, sw] <;> grind
   | i + 1, j => by
     obtain ⟨h1, h2⟩ := cw_sw_add i j
     rw [show i + 1 + j = (i + j) + 1 by constructive_linarith, cw_succ, sw_succ, cw_succ, sw_succ, h1, h2]
     constructor <;> grind
 
-theorem sw_cases (n : Nat) : sw n = 1 ∨ sw n = 0 ∨ sw n = -1 := by
+theorem sw_cases (n : Nat) : (sw n : Rat) = 1 ∨ (sw n : Rat) = 0 ∨ (sw n : Rat) = -1 := by
   cases n with
   | zero => simp [sw]
   | succ n => rw [sw_succ]; exact cw_cases n

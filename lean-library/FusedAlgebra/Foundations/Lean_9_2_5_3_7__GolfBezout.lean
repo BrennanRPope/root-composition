@@ -9,9 +9,14 @@
   and every common divisor of a and b divides d. So d is the gcd. The classic well-ordering proof (Bachet 1624 for
   coprime pairs; Bézout 1779 for polynomials).
 
+  Dec 18, 2026: the Lean proof below now comes from Euclid's walk (WholeNumberFacts), so the repo has one Bézout and it
+  needs no choice; the least-number proof is kept in the git history and on the README.
+
   Core Lean only, no `sorry`.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.ProofGolf.Bezout
 
@@ -20,23 +25,16 @@ open Moves.ProofGolf
 /-- What a and b make: the numbers a·x + b·y. -/
 def Makes (a b n : Int) : Prop := ∃ x y : Int, n = a * x + b * y
 
-/-- **Bézout by the least**: the least positive number that a and b make is their gcd. -/
-theorem bezout {a b : Int} (h : a ≠ 0 ∨ b ≠ 0) : ∃ x y : Int, a * x + b * y = Int.gcd a b := by
-  obtain ⟨d, ⟨hd, x, y, hxy⟩, hmin⟩ := yield_minimum_witness (P := fun n : Nat => 0 < n ∧ Makes a b n)
-    ⟨a.natAbs + b.natAbs, by omega, a.sign, b.sign, by rw [Int.mul_sign_self, Int.mul_sign_self]; push_cast; rfl⟩
-  -- everything a and b make is a multiple of d: the remainder is made too, and smaller than d
-  have hdiv : ∀ u v : Int, (d : Int) ∣ a * u + b * v := fun u v => by
-    have h0 := Int.emod_nonneg (a * u + b * v) (b := d) (by constructive_linarith)
-    have h1 := Int.emod_lt_of_pos (a * u + b * v) (b := d) (by constructive_linarith)
-    have hr : Makes a b ((a * u + b * v) % d) := ⟨u - (a * u + b * v) / d * x, v - (a * u + b * v) / d * y, by
-      rw [Int.emod_def, hxy]; grind⟩
-    refine Int.dvd_of_emod_eq_zero (Classical.byContradiction fun hne => hmin ((a * u + b * v) % d).toNat
-      (by omega) ⟨by omega, by rw [Int.toNat_of_nonneg h0]; exact hr⟩)
-  refine ⟨x, y, ?_⟩
-  rw [← hxy, Int.natCast_inj]
-  refine Nat.dvd_antisymm (Int.dvd_gcd (by simpa using hdiv 1 0) (by simpa using hdiv 0 1)) ?_
-  exact Int.natCast_dvd_natCast.1 (hxy ▸ Int.dvd_add (Int.dvd_mul_of_dvd_left (Int.gcd_dvd_left a b))
-    (Int.dvd_mul_of_dvd_left (Int.gcd_dvd_right a b)))
+/-- **Bézout's identity**: some a·x + b·y is gcd(a, b). Since Dec 18, 2026 this comes from Euclid's walk in
+    WholeNumberFacts (`WholeNumberFacts.bezout`), one proof per fact (Brennan, Dec 14, 2026: "I don't want to have two
+    different ways to prove the same thing") and no choice. The least-number proof this page was built for (Dec 11, 2026)
+    decided "a and b make n" classically; it is in the git history (commit 1eab66ab) and told on the page's README. -/
+theorem bezout {a b : Int} (_h : a ≠ 0 ∨ b ≠ 0) : ∃ x y : Int, a * x + b * y = Int.gcd a b := by
+  obtain ⟨x, y, e⟩ := WholeNumberFacts.bezout a.natAbs b.natAbs
+  refine ⟨a.sign * x, b.sign * y, ?_⟩
+  show a * (a.sign * x) + b * (b.sign * y) = ((Nat.gcd a.natAbs b.natAbs : Nat) : Int)
+  rw [e, ← Int.mul_sign_self a, ← Int.mul_sign_self b]
+  constructive_ring
 
 /-! ## Examples: a = 12, b = 42 -/
 

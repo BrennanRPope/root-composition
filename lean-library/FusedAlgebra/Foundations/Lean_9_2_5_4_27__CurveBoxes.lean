@@ -197,7 +197,7 @@ def oneCurve (a b : Rat) : NumberCurve a b where
 theorem oneCurve_area_equal_one : (oneCurve 0 1).area (by grind) ≈ ofRat (1 : Rat) :=
   Bracket.equal_trans
     (yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heights (oneCurve 0 1) (by grind) flatOne.toBoxHeights fun t ht =>
-      Bracket.equal_trans (mul_ofRat_equal 1 1)
+      Bracket.equal_trans (mul_ofRat_equal (1 : Rat) 1)
         (Bracket.equal_symm (Moves.Limits.GammaFractions.value_equal_of_holds _ t ht _
           (fun n => ⟨0, fun _ _ => by show (ofRat (1 * 1)).Holds n 1; simp only [ofRat, Holds]; grind⟩))))
     flatOne_area_equal_one

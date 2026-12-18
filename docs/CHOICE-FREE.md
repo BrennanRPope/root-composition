@@ -5,8 +5,8 @@ that holds every new declaration to it on every build, and the plan for taking c
 the check is on (a ratchet: the count can only go down); the older declarations are a to-do list. Parent: the
 library's checks in [lean-library/Check.lean](../lean-library/Check.lean), beside [REAL-FREE.md](REAL-FREE.md); the
 to-do list is [lean-library/tools/choice_known.txt](../lean-library/tools/choice_known.txt). First case: the numbers
-of page [9.2.5.4.53](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_53__computable-reals/README.md),
-computable reals now, constructive reals once they are free of choice.
+of page [9.2.5.4.53](../topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_53__constructive-reals/README.md),
+constructive reals (called computable reals until Dec 18, 2026, when Brennan said "Rename" once they could be built on fractions free of choice).
 
 ## His words (Brennan, Dec 17, 2026)
 
@@ -20,7 +20,7 @@ A proof by choice says "one of these exists, take it" or "it can't fail, so it h
 or how. A constructive proof always shows its work: every step can be run. Lean's `Classical.choice` is the one axiom
 that lets a proof skip the showing; excluded middle (`Classical.em`), proof by contradiction on an open question
 (`by_contra`) and Lean's automatic provers `grind` and `omega` all lean on it. `propext` (equal statements are equal)
-and `Quot.sound` (gluing classes, as the computable reals do) are allowed: both are standard in constructive Lean
+and `Quot.sound` (gluing classes, as the constructive reals do) are allowed: both are standard in constructive Lean
 work and neither picks anything.
 
 ## What is checked
@@ -74,13 +74,13 @@ their checked versions are in the library.
    noncomputable definitions.
 3. **Choice-free fractions:** a fraction layer of whole-number pairs compared by cross-multiplying (no lowest terms
    needed for correctness; reducing can be a speed step proved separately), proved from core's `Int` lemmas.
-   Brackets move onto it, so the computable reals stop depending on core `Rat`.
+   Brackets move onto it, so the constructive reals stop depending on core `Rat`.
 4. **Choice-free provers:** our own ring normaliser and linear-inequality prover whose soundness is proved once
    without choice (proof by reflection), to stand in for `grind` and `omega`; until they exist, proofs are written
    out by hand from `Int` lemmas. This is the largest piece, and it is shared by everything after it.
-5. **The numbers:** brackets, equality and arithmetic (pages 9.2.5.4.1 to 9.2.5.4.3), the computable reals
-   (9.2.5.4.53), then exp, sin and log and the pages that build on them; when 9.2.5.4.53's cone is free of choice,
-   it is renamed to constructive reals.
+5. **The numbers:** brackets, equality and arithmetic (pages 9.2.5.4.1 to 9.2.5.4.3), the constructive reals
+   (9.2.5.4.53), then exp, sin and log and the pages that build on them. 9.2.5.4.53's own cone came free of choice
+   on Dec 18, 2026, and the numbers were renamed from computable to constructive reals that day.
 6. **Everything else,** branch by branch, fundamental first, each page's count falling to zero.
 
 ## Progress
@@ -165,8 +165,126 @@ their checked versions are in the library.
   or a rectangle, Watson's setting and the whole number above Γ's argument were made generic or reworded so none
   went on the list; the gap in the check is worth closing when fractions move to our own (page 9.2.5.7).
 - **Dec 18, 2026: the number pages split into batches** (Brennan: "Split them"). The shared brief and the batch table are in [CHOICE-FREE-BATCHES.md](CHOICE-FREE-BATCHES.md).
-- **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
-  facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
+- **Dec 18, 2026: arithmetic and equality of numbers in any ordered field.** Adding, flipping, scaling and
+  multiplying numbers (page 9.2.5.4.2), the points a number's bracket holds, equality, the usual laws and the number
+  from cuts that never cross (page 9.2.5.4.3) are now stated once over the ordered-field classes and proved with
+  `constructive_linarith` and `constructive_ring` in place of `grind`. `bracket_ring` matches the fractions with
+  `constructive_ring` first and falls back to `grind` only where the ring prover can't. 52 names came off the list.
+  The number pages above still use them at fractions; three of them needed a fraction written as `(1 : Rat)` where
+  a bare numeral no longer fixed the field.
+- **Dec 18, 2026: exp, log(1 + x) and cos in any ordered field.** The series, their halving tails, the brackets
+  they build and the squeezes (1 + x ≤ eˣ, x − x²/2 ≤ log(1 + x) ≤ x, 1 − t²/2 ≤ cos t ≤ 1 − t²/2 + t⁴/24) on page
+  9.2.5.4.1 are stated once over the ordered-field classes, and `exp` and `cos` are defined there too. To start the
+  series without choice, `OrderedFieldFacts.Archimedean` now carries its whole number (`wholeAbove x`, at least x)
+  instead of only saying one exists; at fractions it is the ceiling, as before, and `exists_nat_ge` still reads the
+  old way. `inv_one` joined the field facts. The cached values and the decimal checks stay at fractions, so pages
+  that pass a bare numeral to `exp`, `cos` and their pieces now write it as `(1 : Rat)` (13 pages, a mechanical
+  sweep). 39 names came off the list.
+- **Dec 18, 2026: the series product in any ordered field.** Page 9.2.5.4.4's finite sums, diagonals, square,
+  triangle and corner, and the bounds that make the corner shrink, are stated once over the ordered-field classes;
+  only exp(a + b) = exp a · exp b and exp x · exp(−x) = 1, which are about the computable reals over fractions,
+  stay at fractions. The whole-number steps that used `omega` (an even-or-odd split, m ≤ n from 2m ≤ 2n + 1, one
+  live term in a sum) now use core's choice-free `Nat` lemmas. `constructive_linarith` now reads both halves of an
+  `∧` hypothesis (such as −U ≤ u ∧ u ≤ U), which these pages and the batches use often.
+- **Dec 18, 2026: sin in any ordered field.** Page 9.2.5.4.5's sin, the sign patterns standing in for powers of
+  i, and the partial-sum form of cos² + sin² = 1 are stated over the ordered-field classes; sin 1 to four places
+  and cos² + sin² = 1 for the computable reals stay at fractions. The step that puts an alternating sum inside its
+  bracket was proved twice (for exp below zero and for sin); it now lives once on page 9.2.5.4.4 as
+  `altSum_holds`, with the even-or-odd split it needs (`nat_even_or_odd`). 42 names came off the list.
+- **Dec 18, 2026: the integral in any ordered field.** Page 9.2.5.4.14's boxes, left sums, slope bounds and the area
+  under a curve now work in any ordered field with the Archimedean steps, so none of them reaches choice. Only its four
+  worked checks at fractions (the slopes and areas of x and x² on 0 to 1) stay on the list, since core's fraction
+  arithmetic reaches choice. Pages that called the box lemmas with bare numbers (9.2.5.4.38 and the move examples) now
+  say "fraction" out loud. 18 names came off.
+- **Dec 18, 2026: computable reals over any ordered field.** Page 9.2.5.4.53's type takes its fractions as a
+  parameter, `BracketComputableReal α`, so the quotient, its sums and products and its commutative-ring instance reach
+  only `propext` and `Quot.sound`. `BracketComputableReal Rat` is the usual one; only core's fraction arithmetic under
+  it still reaches choice. All 38 of the page's names came off. The plan's rename to constructive reals waits on
+  Brennan's word.
+- **Dec 18, 2026: the last generic uses on pages 9.2.5.4.2 and 9.2.5.4.3.** exp 0 = 1, the terms and sums of exp
+  at 1, eˣ's first lower end being nonnegative and (1 + x)² ≤ eˣ · eˣ now hold in any ordered field. 6 names came off.
+  What stays on those pages is stated at fractions by nature (worked values to so many places, and e = exp 1, which
+  reads its starting step off core's fraction rounding).
+- **Dec 18, 2026: Cantor and the pigeonhole.** The flip's "1 − a is never a" is now an even-odd check on whole numbers,
+  not omega. The pigeonhole (yield collision witness pair) no longer argues by contradiction: it takes out the first
+  pigeon's hole and goes on with one hole fewer, with its own small "drop a hole" on lists, since core's
+  `List.erase` lemmas and `List.Nodup.length_le_of_subset` reach choice. 5 names came off.
+- **Dec 18, 2026: whole-number divisor facts.** Core Lean's gcd and coprime facts (even "the gcd divides both")
+  reach choice through its well-founded gcd induction. A new shared kit, `WholeNumberFacts`
+  (Foundations/Lean_9_2_5__WholeNumberFacts.lean), proves them again by one walk down Euclid's steps with a bound:
+  the gcd divides both, common divisors divide the gcd, Bézout, the coprime facts (cancel, multiply, symmetry, powers,
+  products) and "0, 1, …, n − 1 has no repeats". Each keeps core's name and arguments, so a page swaps `Nat.x` for
+  `WholeNumberFacts.x`. On it: the Chinese remainder theorem (page 9.2.5.3.3, whole page), the cube page's congruence
+  facts and primes (7.3.1), the loops page's cancel step and its meeting step (which now reuses the pigeonhole), and
+  Fermat's binomial step. 12 names came off.
+- **Dec 18, 2026: Euler and the loops.** Euler's theorem (page 9.2.5.3.4) and Euler by loops (9.2.5.3.5) are free of
+  choice. "A list with no repeats inside one at most as long is a reshuffle of it" is now built by taking out one place
+  at a time, on the pigeonhole page, which now works for any type whose members can be told apart. The loops theorem
+  asks for that too (a `DecidableEq` input), and **yield minimum witness** now asks for a test that can be decided: it
+  tries 0, 1, 2, … in turn instead of arguing by contradiction. The one use with a test that can't be checked, Bézout
+  by the least (9.2.5.3.7), decides it classically and stays on the list; WholeNumberFacts' Bézout is the constructive
+  one. 9 names came off.
+- **Bézout (Dec 18, 2026).** The proof-golf `bezout` (9.2.5.3.7) keeps its name and statement and now takes x and y from `WholeNumberFacts.bezout`, Euclid's walk, putting the signs back with a·sign(a) = |a|: one Bézout in the repo, resting on propext and Quot.sound only. The least-number proof it replaced is in the git history; yield minimum witness keeps three real uses (Euler by loops, the zero crossing, the prime factor).
+- **The cube's binomial sums (Dec 18, 2026).** On the cube page (7.3.1), the box sums `bsum_add`, `bsum_mul`, `bsum_shift`, `bsum_congr` and `bsum_dvd`, the corner count `binomial` ((1 + x)ⁿ = Σ C(n,k) xᵏ) and `frobenius` ((1 + x)ᵖ ≡ 1 + xᵖ mod p) are rewritten with `show` and `constructive_ring` in place of simp, grind, omega and push_cast. Same statements; they rest on propext and Quot.sound at most.
+- **Wilson and little Fermat (Dec 18, 2026).** The cube page's signed sums (`S_add` to `S_succ`, `S_pow`), `bsum_meq`, `bsum_one`, `alt_layer`, `euclid` (now on WholeNumberFacts' gcd and coprime facts), `fermat_unit`, `wilson`, `dvd_fact` and `wilson_iff`, plus the proof-golf `little_fermat`, `alt_layer_by_turn` and `wilson_in_moves`, are rewritten without simp, grind, omega or push_cast; `wilson_iff` uses `Int.ofNat_dvd` in place of `Int.natCast_dvd_natCast`. A new `bsum_zero` (a sum of zeros is zero) on the cube page replaces two inline copies. Same statements throughout.
+- **One Wilson (Dec 18, 2026).** The cube page's `alt_layer`, `wilson` and `wilson_iff` keep their names and statements but now follow from the proof-golf `alt_layer_by_turn` and `wilson_in_moves`, and sit at the end of the proof-golf Wilson page (one proof per fact; the import order needs them there).
+- **Lucas, the AKS identity and Kummer (Dec 18, 2026; 6358 → 6334).** The cube page's Lucas section (`divmod_of_eq`,
+  `blockCount_eq`, `lucas_step`, `lucas`), the AKS identity (`aks_middle`) and the Kummer section (`val`, `dsum`,
+  `carries`, the digit-sum facts, `val_spec`, `Val.unique`, `Val.mul`, `layer_pos`, `layer_val_dsum`, `kummer`) are
+  free of choice. The carry cases are joined with core lemmas and `constructive_linarith`; the definitions' termination
+  proofs use three new whole-number facts in `WholeNumberFacts` (`div_lt_of_lt_mul`, `div_le_self`, `div_lt_self`:
+  core's reach choice) and `strong_induction` replaces core's `Nat.strongRecOn` (it reaches choice). One proof per
+  fact: the cube's `exists_prime_factor` now follows from the proof-golf `yield_prime_factor` (made choice-free by
+  deciding "1 or at least 2" in place of a contradiction), and the cube's `IsPrime` is a name for the proof-golf one,
+  so the two pages share one definition. Cleanups found on the way: the deprecated `if_pos`/`if_neg`/`dif_pos`/`dif_neg`
+  became `ite_eq_left`/`ite_eq_right`/`dite_eq_left`/`dite_eq_right` (four files), and ten proof-index rows that
+  pointed at stale Dec 11 copies under `topics/7__pure-math/7_3_1__topology/lean/` now point at the library files
+  (the stale copies are left in place until Brennan says to delete them). Still on the list here: the proof-golf
+  `yield_zero_crossing_witness`, which is stated on core's `Rat` (even writing `0 < a` on `Rat` reaches choice), so it
+  waits for the move onto the choice-free fractions; and the necklace proof of Fermat.
+- **The necklaces and infinitely many primes** (Dec 18, 2026; 6334 → 6325). Fermat by necklaces (page 9.2.5.3.6) no
+  longer leans on core lemmas that reach choice: the strings are listed and told apart by explicit steps, k spins use a
+  small "take one more bead" fact of its own, the gcd step is Euclid's recursion with a bound that shrinks, the spin test
+  is `decide (spin l = l)` (the list `==` test reaches choice through its lawful-equality instance), and the one-colour
+  strings (a of them) are counted colour by colour with two counting facts of the page's own (a test true on no member counts 0; on
+  exactly one member of a list without repeats, 1). On the proof golf page, infinitely many primes, the chain's link
+  factor (`grind` → `constructive_ring`) and n! are free. Still listed there: `yield_zero_crossing_witness`, stated on
+  core `Rat`, which waits for the fractions. The necklaces proof and `little_fermat` prove the same fact (rows P0455 and
+  P0646); the necklaces page was asked for by name ("Do the necklaces"), so neither is deleted without Brennan's word.
+- **The worked values onto our fractions** (Dec 18, 2026; 6325 → 6303). The choice-free fractions (page 9.2.5.7) got
+  a ceiling, `ceilNat` (the top divided by the bottom, rounded up), so they are Archimedean and every generic limit fact
+  applies to them. The worked values of the limit pages are now stated on them and checked by `decide +kernel`: e to
+  seven places, exp(1) and exp(−1), log(3/2), cos 1, cos 3, sin 1, e² and exp(x)·exp(−x) near 1, and the areas 1/2
+  under x and 1/3 under x² (page 9.2.5.4.14, whose division steps now go through `x · x⁻¹ = 1` in place of `grind`).
+  Refactors taken on the way, as the refactor rule asks: exp(a+b) = exp(a)·exp(b), exp(x)·exp(−x) = 1 and
+  cos² + sin² = 1 were stated on core `Rat` and are now proved once for any Archimedean ordered field; the slopes of x
+  and x² on [0, 1] likewise, so the move examples still use them on `Rat` until page 9.2.5.4.15 (batch A) moves.
+  Core `Rat` facts kept for now because batch pages use them: `le_ceil_toNat` (pages 11, 33, 35) and the `Rat` cached
+  values of e.
+- **The zero crossing, for any order** (Dec 18, 2026; 6303 → 6302). `yield_zero_crossing_witness` was stated on core
+  `Rat`; it now holds for any linear order with a zero and decidable ≤ and <, so it applies to our fractions and to
+  `Rat` alike, and is free of choice. On the way, the pure order facts of `OrderedFieldFacts` (≤ reflexive and
+  transitive, < from not ≥, and the rest that need no arithmetic) got their own section asking only for a linear order,
+  so any ordered type can use them (core's `Std.not_lt` reaches choice; ours does not).
+- **Complex numbers over any ring** (Dec 18, 2026; 6302 → 6276). Page 7.2.2's ring section (i·i = −1, the lift of the
+  circle operation to the complex plane, the Eisenstein and Möbius records, the walls and Cayley's map) now uses
+  `constructive_ring` in place of `grind`; the two facts with a hypothesis (an affine map fixing the wall, Cayley's
+  map with i² = −1) go through a difference that the ring prover shows is the hypothesis times something, so it is 0.
+  With this, the complex numbers whose parts are computable reals built on our fractions (page 9.2.5.4.53) are free of
+  choice: their ring laws and i·i = −1 check with `propext` and `Quot.sound` only. The page's `Rat` section is left for
+  branch 7's turn.
+- **Dec 18, 2026: computable reals renamed constructive reals; old topology copies deleted.** Brennan's word: "Rename
+  and do both". `BracketComputableReal` is now `BracketConstructiveReal` (namespace `BracketConstructiveReals`, tactic
+  `bracket_constructive_real_ring`, page folder `9_2_5_4_53__constructive-reals`); every use in the library moved with it,
+  and the doc comment keeps the old names. The three stale copies under `topics/7__pure-math/7_3_1__topology/lean/`
+  are deleted; the library's copies in `lean-library/FusedAlgebra/Topics/Topology/` are the ones built and checked, and
+  the topology page links to them. Little Fermat (`little_fermat`, page 9.2.5.3.1) now follows from the necklace
+  count (`fermat_by_necklaces`, page 9.2.5.3.6), one proof per fact; its climb proof is in git history.
+- **Dec 18, 2026: the Archimedean class renamed for what it says.** `OrderedFieldFacts.Archimedean` is now
+  `OrderedFieldFacts.WholeNumbersUnbounded` (every element has a whole number at or above it, the field saying which);
+  its doc comment names the Archimedean property as the familiar term. Brennan, on a call: "I want to avoid ego";
+  "it's just too much ego in math right now". Its `Rat` instance swapped names on the to-do list.
+- **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
 

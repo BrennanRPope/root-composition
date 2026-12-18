@@ -75,7 +75,7 @@ free drift a closed system keeps, the zero mode a massless coupling can't pin.
 - Values are fractions. The algebra is the product of the grains' own algebras ℚ[u]/(u² − pᵢu − qᵢ), multiplied grain
   by grain.
 - A reading is a linear map that keeps products and 1. A transport across a boundary is a map a + b·u ↦ a + b·r.
-- The tick's pull is a meeting pull with chosen strengths per edge (axiom 6, flagged; C121). Lean covers four grains;
+- The tick's pull is a meeting pull with chosen strengths per edge (axiom 6, unflagged Dec 18, 2026; C121). Lean covers four grains;
   rings of 4 to 14 grains are checked with exact ranks, the 24-grain spectra with floats.
 - Borrowed and unproven here: maps out of a product of rings pick one factor (we prove the two-grain case);
   ℚ(√−w) ≅ ℚ(√−w′) iff w/w′ is a rational square in general (we prove the needed direction for our maps); zero modes of a

@@ -6,11 +6,13 @@
   tackle? ... Proof golf"; then, on the pick: "let's just do Fermat's uh, little theorem and see how it goes."
 
   Page 7.3.1 proved Fermat's little theorem through the p-cube: (1 + x)ᵖ ≡ 1 + xᵖ mod p (`CircleOp.Cube.frobenius`),
-  then a walk up from 0. This file rewrote it in moves, and since Dec 17, 2026 (one proof per fact) the moves proof
-  here, `little_fermat`, is the library's only proof of it; the p-cube fact `CircleOp.Cube.frobenius` stays on page
-  7.3.1 and this proof uses it.
+  then a walk up from 0. This file rewrote it in moves, and since Dec 17, 2026 (one proof per fact) `little_fermat`
+  here is the library's only statement of it. Since Dec 18, 2026 (Brennan: "do both") it follows from the necklace
+  proof of page 9.2.5.3.6 (`fermat_by_necklaces`), so the necklaces are the one proof; the climb proof below in
+  words is kept as the story of the move `yield_equal_composition_power_and_power_mod_prime`, which stays, and its
+  Lean is in git history.
 
-  **The idea in moves.** Climb x p times on dial 1 (compose x with itself p times). The climb's stretch is (1 + x)ᵖ
+  **The climb, in words.** Climb x p times on dial 1 (compose x with itself p times). The climb's stretch is (1 + x)ᵖ
   (`stretch_climb`), and on the p-cube every middle layer is a multiple of p, so mod p only the two end corners are
   left: the climb lands where the plain power xᵖ does. Then walk up the ones on dial 0 (a + 1 is a turned by 1):
   each step is one more climb, and the p-th power passes straight through it. On the helix with p steps a turn,
@@ -22,6 +24,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Topics.Topology.Lean_7_3_1__CubeProofs
+import FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces
 
 namespace Moves.ProofGolf.Fermat
 
@@ -41,7 +44,7 @@ Mathlib: `Nat.Prime.dvd_choose_self`.
     Was: yield prime divides combination count (naming pass, Dec 14, 2026: "All of them"). -/
 theorem yield_prime_divides_binomial_coefficient {p k N M : Nat} (hp : IsPrime p) (hk0 : 0 < k) (hkp : k < p) (h : k * N = p * M) :
     p ∣ N :=
-  (coprime_of_lt hp hk0 hkp).dvd_of_dvd_mul_left ⟨M, h⟩
+  WholeNumberFacts.Coprime.dvd_of_dvd_mul_left (coprime_of_lt hp hk0 hkp) ⟨M, h⟩
 
 -- `frobenius_by_turn` (The cube fact under Fermat, (1 + x)ᵖ ≡ 1 + xᵖ, rewritten with the turn): same statement as `CircleOp.Cube.frobenius`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -60,15 +63,17 @@ theorem yield_equal_composition_power_and_power_mod_prime {p : Nat} (hp : IsPrim
 
 /-! ## The golf: Fermat's little theorem -/
 
-/-- **Fermat's little theorem**, in moves: aᵖ ≡ a mod p. Walk up the ones on dial 0; at each step, (1 + a)ᵖ is one
-    more than the climb of a (climb), the climb is aᵖ mod p (yield equal composition power and power mod prime), and aᵖ is a by the walk so far. -/
-theorem little_fermat {p : Nat} (hp : IsPrime p) : ∀ a : Nat, MEq p ((a : Int) ^ p) a
-  | 0 => ⟨0, by rw [Int.natCast_zero, Int.zero_pow (by have := hp.1; constructive_linarith)]; rfl⟩
-  | a + 1 => by
-    have h : 1 + 1 * wpow 1 (a : Int) p = (1 + 1 * (a : Int)) ^ p := by rw [← slope_view_as_affine_map, yield_affine_map_of_composition_power_equal_iterated_affine_map, stretch_climb]
-    simp only [Int.one_mul] at h
-    rw [show ((a + 1 : Nat) : Int) = 1 + a by push_cast; grind, ← h]
-    exact MEq.add (MEq.refl _ 1) (MEq.trans (yield_equal_composition_power_and_power_mod_prime hp a) (little_fermat hp a))
+/-- **Fermat's little theorem**: aᵖ ≡ a mod p. One proof per fact (Dec 18, 2026, Brennan's "do both"): it follows
+    from the necklace proof, `Moves.ProofGolf.Necklaces.fermat_by_necklaces` (page 9.2.5.3.6): spin the strings of p
+    beads in a colours; the a one-colour strings stay put and the rest fall into loops of p, so p divides aᵖ − a. Here
+    that whole-number statement is read as a congruence of integers. The climb proof that stood here (walk up the ones
+    on dial 0, each step by `yield_equal_composition_power_and_power_mod_prime`) is in the git history; the move itself
+    stays above. -/
+theorem little_fermat {p : Nat} (hp : IsPrime p) (a : Nat) : MEq p ((a : Int) ^ p) a := by
+  obtain ⟨c, hc⟩ := Moves.ProofGolf.Necklaces.fermat_by_necklaces hp a
+  have hle : a ≤ a ^ p := Nat.le_self_pow (Nat.ne_of_gt (Nat.lt_of_lt_of_le (by decide) hp.1)) a
+  refine ⟨c, ?_⟩
+  rw [← Int.natCast_pow, ← Int.ofNat_sub hle, hc, Int.natCast_mul]
 
 /-! ## Examples: p = 5 -/
 

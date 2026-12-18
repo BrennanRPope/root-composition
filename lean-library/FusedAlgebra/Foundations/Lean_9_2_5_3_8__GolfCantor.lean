@@ -41,7 +41,15 @@ theorem view_as_mirror_about_half (a : Int) : circK (-2) a 1 = 1 - a := by
 
 /-- **view as mirror about half**, second half: the mirror moves every whole number; its only fixed point would be 1/2. -/
 theorem view_as_mirror_about_half_moves (a : Int) : circK (-2) a 1 ≠ a := by
-  rw [view_as_mirror_about_half]; omega
+  rw [view_as_mirror_about_half]
+  intro h
+  have h2 : (1 : Int) = a + a := by
+    have := congrArg (· + a) h
+    rw [Int.sub_add_cancel] at this
+    exact this
+  have h3 := congrArg (· % 2) h2
+  rw [← Int.two_mul, Int.mul_emod_right] at h3
+  exact absurd h3 (by decide)
 
 /-- **Cantor by the flip**: no table of whole-number sequences, one row per index, holds every sequence. -/
 theorem cantor_by_flip {α : Type} (f : α → α → Int) : ∃ g : α → Int, ∀ a, f a ≠ g :=

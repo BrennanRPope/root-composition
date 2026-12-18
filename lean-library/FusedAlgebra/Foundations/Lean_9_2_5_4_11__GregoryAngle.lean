@@ -248,7 +248,7 @@ theorem inv_succ_le_inv {j : Nat} : ((j : Rat) + 2 + 1)⁻¹ ≤ ((j : Rat) + 1)
   grind
 
 /-- Past the second term: sᵏ⁺²/(k+2)! ≤ s² · 1/k! for 0 ≤ s ≤ 1. -/
-theorem expTerm_two_shift {s : Rat} (h0 : 0 ≤ s) (h1 : s ≤ 1) : ∀ j, expTerm s (j + 2) ≤ s * s * expTerm 1 j
+theorem expTerm_two_shift {s : Rat} (h0 : 0 ≤ s) (h1 : s ≤ 1) : ∀ j, expTerm s (j + 2) ≤ s * s * expTerm (1 : Rat) j
   | 0 => by
     have a : (((0 : Nat) : Rat) + 1)⁻¹ = 1 := by decide +kernel
     have b : (((1 : Nat) : Rat) + 1)⁻¹ = 1 / 2 := by decide +kernel
@@ -270,7 +270,7 @@ theorem expTerm_two_shift {s : Rat} (h0 : 0 ≤ s) (h1 : s ≤ 1) : ∀ j, expTe
     have hS := expTerm_nonneg h0 (j + 2)
     have m1 := yield_product_monotone_in_one_input .weak .first ih r0
     have m2 := yield_product_monotone_in_one_input .weak .second r1 (yield_product_keeps_sign_above_zero .weak (Moves.Missing.sq_nonneg s) hE)
-    show expTerm s (j + 2) * (s * (((j + 2 : Nat) : Rat) + 1)⁻¹) ≤ s * s * (expTerm 1 j * (1 * ((j : Rat) + 1)⁻¹))
+    show expTerm s (j + 2) * (s * (((j + 2 : Nat) : Rat) + 1)⁻¹) ≤ s * s * (expTerm (1 : Rat) j * (1 * ((j : Rat) + 1)⁻¹))
     grind
 
 theorem expBound_one_le : expBound 1 ≤ 3 := by decide +kernel
@@ -282,8 +282,8 @@ theorem series_past_two {c : Nat → Rat} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c
   have hs0 := size_nonneg w
   have hs1 : size w ≤ 1 := by unfold size; split <;> grind
   have hss : size w * size w = w * w := by unfold size; split <;> grind
-  have key : ∀ j, -(w * w * expSum 1 j) ≤ seriesAt c w (j + 2) - seriesAt c w 2 ∧
-      seriesAt c w (j + 2) - seriesAt c w 2 ≤ w * w * expSum 1 j := by
+  have key : ∀ j, -(w * w * expSum (1 : Rat) j) ≤ seriesAt c w (j + 2) - seriesAt c w 2 ∧
+      seriesAt c w (j + 2) - seriesAt c w 2 ≤ w * w * expSum (1 : Rat) j := by
     intro j
     induction j with
     | zero => simp [expSum] <;> grind
@@ -460,7 +460,7 @@ theorem series_bounded {c : Nat → Rat} (hc : ∀ n, c n = 1 ∨ c n = 0 ∨ c 
 
 theorem expStart_le_six {x : Rat} (h : x ≤ 2) : expStart x ≤ 6 := by
   have : (2 * x).ceil ≤ (4 : Int) := Rat.ceil_le_iff.mpr (by push_cast; grind)
-  simp only [expStart]; omega
+  show (2 * x).ceil.toNat + 2 ≤ 6; omega
 
 /-- **The step algebra**: if the new angle is the old one turned by (cd, sd) within η, and (cd, sd) is the turn of w
     within κ, the measured angle moves by at most 2η + 16κ. -/
@@ -491,18 +491,18 @@ theorem step_algebra {a b p q cb sb cd sd η κ : Rat} (hp : -4 ≤ p ∧ p ≤ 
 /-- **One short step**: between Gregory's sums at a and b (0 ≤ a ≤ b ≤ 1/5, h = b − a), the angle 2·(Gregory's sum)
     measured against w moves by at most 2η + 16κ, with η = 2·2ᴺ/N! the series' leftover and κ = 64h² + 2h·a^(2n). -/
 theorem trig_step {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1 / 5) (n N : Nat) (hN : 6 ≤ N) :
-    (-(2 * (2 * expTerm 2 N) + 16 * (64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n)))) ≤
+    (-(2 * (2 * expTerm (2 : Rat) N) + 16 * (64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n)))) ≤
         Fr b (seriesAt cw (2 * greg b n) N) (seriesAt sw (2 * greg b n) N) -
           Fr a (seriesAt cw (2 * greg a n) N) (seriesAt sw (2 * greg a n) N) ∧
       Fr b (seriesAt cw (2 * greg b n) N) (seriesAt sw (2 * greg b n) N) -
           Fr a (seriesAt cw (2 * greg a n) N) (seriesAt sw (2 * greg a n) N) ≤
-        2 * (2 * expTerm 2 N) + 16 * (64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n)))) ∧
-    (-(2 * (2 * expTerm 2 N) + 16 * (64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n)))) ≤
+        2 * (2 * expTerm (2 : Rat) N) + 16 * (64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n)))) ∧
+    (-(2 * (2 * expTerm (2 : Rat) N) + 16 * (64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n)))) ≤
         Fi b (seriesAt cw (2 * greg b n) N) (seriesAt sw (2 * greg b n) N) -
           Fi a (seriesAt cw (2 * greg a n) N) (seriesAt sw (2 * greg a n) N) ∧
       Fi b (seriesAt cw (2 * greg b n) N) (seriesAt sw (2 * greg b n) N) -
           Fi a (seriesAt cw (2 * greg a n) N) (seriesAt sw (2 * greg a n) N) ≤
-        2 * (2 * expTerm 2 N) + 16 * (64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n)))) := by
+        2 * (2 * expTerm (2 : Rat) N) + 16 * (64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n)))) := by
   have hh : 0 ≤ b - a := by grind
   have hR := greg_step_close ha hab hb n
   obtain ⟨hA0, hA1, hAi⟩ := inv_one_add_sq a
@@ -527,7 +527,7 @@ theorem trig_step {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1 / 5) 
     unfold size; split <;> split <;> grind
   have hM : expStart (size (2 * greg a n) + size (2 * (greg b n - greg a n))) ≤ N :=
     Nat.le_trans (expStart_le_six hsz) hN
-  have hη : 2 * expTerm (size (2 * greg a n) + size (2 * (greg b n - greg a n))) N ≤ 2 * expTerm 2 N := by
+  have hη : 2 * expTerm (size (2 * greg a n) + size (2 * (greg b n - greg a n))) N ≤ 2 * expTerm (2 : Rat) N := by
     have := expTerm_le_of_le (Rat.add_nonneg (size_nonneg _) (size_nonneg _)) hsz N; grind
   have hc := combo_gap_le (2 * greg a n) (2 * (greg b n - greg a n)) (-1)
     (cp (2 * greg a n)) (cp (2 * (greg b n - greg a n))) (sp (2 * greg a n)) (sp (2 * (greg b n - greg a n))) cw
@@ -553,7 +553,7 @@ theorem trig_step {a b : Rat} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1 / 5) 
   have alg := step_algebra (a := a) (b := b) (cb := seriesAt cw (2 * greg a n + 2 * (greg b n - greg a n)) N)
     (sb := seriesAt sw (2 * greg a n + 2 * (greg b n - greg a n)) N)
     (cd := seriesAt cw (2 * (greg b n - greg a n)) N) (sd := seriesAt sw (2 * (greg b n - greg a n)) N)
-    (η := 2 * expTerm 2 N) (κ := 64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n))) hp hq
+    (η := 2 * expTerm (2 : Rat) N) (κ := 64 * ((b - a) * (b - a)) + 2 * ((b - a) * a ^ (2 * n))) hp hq
     (by constructor <;> grind) (by constructor <;> grind) (by constructor <;> grind) (by constructor <;> grind)
   exact alg
 
@@ -595,7 +595,7 @@ theorem walk_start (n j : Nat) :
 /-- **The walk**: L steps of size h from 0 to L·h ≤ 1/5. The angle 2·(Gregory's sum) measured against w(L·h)
     ends within L·e of (1, 0), e = 4·2ᴺ/N! + 16·(64h² + 2h·(Lh)^(2n)). -/
 theorem walk {h : Rat} (h0 : 0 ≤ h) (L : Nat) (hL : (L : Rat) * h ≤ 1 / 5) (n N : Nat) (hN : 6 ≤ N) :
-    let e := 4 * expTerm 2 N + 16 * (64 * (h * h) + 2 * (h * ((L : Rat) * h) ^ (2 * n)))
+    let e := 4 * expTerm (2 : Rat) N + 16 * (64 * (h * h) + 2 * (h * ((L : Rat) * h) ^ (2 * n)))
     let x := (L : Rat) * h
     (-((L : Rat) * e) ≤ Fr x (seriesAt cw (2 * greg x n) N) (seriesAt sw (2 * greg x n) N) - 1 ∧
       Fr x (seriesAt cw (2 * greg x n) N) (seriesAt sw (2 * greg x n) N) - 1 ≤ (L : Rat) * e) ∧
@@ -633,8 +633,8 @@ theorem walk {h : Rat} (h0 : 0 ≤ h) (L : Nat) (hL : (L : Rat) * h ≤ 1 / 5) (
     rw [hd] at hst
     have hp := pow_le_pow_of_le ha (show (j : Rat) * h ≤ (L : Rat) * h by grind) (2 * n)
     have hpm := yield_product_monotone_in_one_input .weak .second hp h0
-    have : 2 * (2 * expTerm 2 N) + 16 * (64 * (h * h) + 2 * (h * ((j : Rat) * h) ^ (2 * n))) ≤ e := by
-      show _ ≤ 4 * expTerm 2 N + 16 * (64 * (h * h) + 2 * (h * ((L : Rat) * h) ^ (2 * n))); grind
+    have : 2 * (2 * expTerm (2 : Rat) N) + 16 * (64 * (h * h) + 2 * (h * ((j : Rat) * h) ^ (2 * n))) ≤ e := by
+      show _ ≤ 4 * expTerm (2 : Rat) N + 16 * (64 * (h * h) + 2 * (h * ((L : Rat) * h) ^ (2 * n))); grind
     constructor <;> constructor <;> grind
   have tr1 := telescope (f := fun j => Fr ((j : Nat) * h) (seriesAt cw (2 * greg ((j : Nat) * h) n) N)
     (seriesAt sw (2 * greg ((j : Nat) * h) n) N)) (e := e) L (fun j hj => (hstep j hj).1)
@@ -706,13 +706,13 @@ theorem walk_end {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) (N0 : Nat) {ε : Ra
   -- read the cosine and sine back from the walk
   obtain ⟨⟨wr1, wr2⟩, ⟨wi1, wi2⟩⟩ := w_bounds x
   have hu := w_unit x
-  have hT0 : 0 ≤ expTerm 2 N := expTerm_nonneg (by grind) N
+  have hT0 : 0 ≤ expTerm (2 : Rat) N := expTerm_nonneg (by grind) N
   have hpow0 : 0 ≤ x ^ (2 * (2 * m)) := yield_product_keeps_sign_above_zero_power .weak h0
-  have hT : 0 ≤ (L : Rat) * (4 * expTerm 2 N + 16 * (64 * (h * h) + 2 * (h * x ^ (2 * (2 * m))))) := by
+  have hT : 0 ≤ (L : Rat) * (4 * expTerm (2 : Rat) N + 16 * (64 * (h * h) + 2 * (h * x ^ (2 * (2 * m))))) := by
     have := yield_product_keeps_sign_above_zero .weak hh0 hpow0
     have := yield_product_keeps_sign_above_zero .weak hh0 hh0
     exact yield_product_keeps_sign_above_zero .weak (yield_weak_bound_from_strict_bound hL0) (by grind)
-  obtain ⟨T, hTd⟩ : ∃ T, T = (L : Rat) * (4 * expTerm 2 N + 16 * (64 * (h * h) + 2 * (h * x ^ (2 * (2 * m))))) :=
+  obtain ⟨T, hTd⟩ : ∃ T, T = (L : Rat) * (4 * expTerm (2 : Rat) N + 16 * (64 * (h * h) + 2 * (h * x ^ (2 * (2 * m))))) :=
     ⟨_, rfl⟩
   rw [← hTd] at f1 f2 g1 g2 hT
   obtain ⟨c, hcd⟩ : ∃ c, c = seriesAt cw (2 * greg x (2 * m)) N := ⟨_, rfl⟩
@@ -726,7 +726,7 @@ theorem walk_end {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) (N0 : Nat) {ε : Ra
   have a3 := mul_within (u := Fi x c s) (v := wr x) ⟨g1, g2⟩ ⟨wr1, wr2⟩
   have a4 := mul_within (u := Fr x c s - 1) (v := wi x) ⟨f1, f2⟩ ⟨wi1, wi2⟩
   -- 2T ≤ ε
-  have b1 : (L : Rat) * (2 * expTerm 2 N) ≤ (L : Rat) * (ε * (12 * (L : Rat))⁻¹) :=
+  have b1 : (L : Rat) * (2 * expTerm (2 : Rat) N) ≤ (L : Rat) * (ε * (12 * (L : Rat))⁻¹) :=
     yield_product_monotone_in_one_input .weak .second hNe (yield_weak_bound_from_strict_bound hL0)
   have b1' : (L : Rat) * (ε * (12 * (L : Rat))⁻¹) * 12 = ε := by
     rw [show (L : Rat) * (ε * (12 * (L : Rat))⁻¹) * 12 = ε * ((12 * (L : Rat)) * (12 * (L : Rat))⁻¹) by grind,
