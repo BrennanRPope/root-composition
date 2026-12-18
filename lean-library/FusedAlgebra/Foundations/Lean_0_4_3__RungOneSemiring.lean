@@ -137,10 +137,10 @@ theorem isCommRing : CommRingLaws (sadd (R := R)) circ (-1) 0 :=
 theorem shift_hom (a b : R) :
     1 + sadd a b = (1 + a) + (1 + b) ∧ 1 + circ a b = (1 + a) * (1 + b) ∧
     (1 : R) + -1 = 0 ∧ (1 : R) + 0 = 1 :=
-  ⟨shift_sadd a b, shift_circ a b, by grind, by grind⟩
+  ⟨shift_sadd a b, shift_circ a b, by constructive_ring, by constructive_ring⟩
 
 /-- … and it is a bijection, with inverse x ↦ x − 1. -/
-theorem shift_bij (x y : R) : (1 + x) - 1 = x ∧ 1 + (y - 1) = y := ⟨by grind, by grind⟩
+theorem shift_bij (x y : R) : (1 + x) - 1 = x ∧ 1 + (y - 1) = y := ⟨by constructive_ring, by constructive_ring⟩
 
 end Ring
 
@@ -155,7 +155,9 @@ def pseudoAdd (k a b : K) : K := a + b + 1 / k
 /-- The "and" for dial k: a + b + k·a·b (∘ₖ). -/
 def circK (k a b : K) : K := a + b + k * a * b
 
-theorem pseudoAdd_one (a b : K) : pseudoAdd 1 a b = sadd a b := by unfold pseudoAdd sadd; grind
+theorem pseudoAdd_one (a b : K) : pseudoAdd 1 a b = sadd a b := by
+  unfold pseudoAdd sadd
+  rw [Field.div_eq_mul_inv, Field.mul_inv_cancel (fun h => Field.zero_ne_one h.symm)]
 theorem circK_one (a b : K) : circK 1 a b = circ a b := by unfold circK circ; constructive_ring
 
 /-- The generator g(x) = 1 + kx carries the pair to (+, ×). -/
@@ -165,7 +167,8 @@ theorem gen_hom (k a b : K) (hk : k ≠ 0) :
   unfold pseudoAdd circK
   have h : k * (1 / k) = 1 := by
     rw [Field.div_eq_mul_inv, ← Semiring.mul_assoc, Semiring.mul_one, Field.mul_inv_cancel hk]
-  constructor <;> grind
+  generalize 1 / k = j at h ⊢
+  exact ⟨Moves.ConstructiveRing.eq_of_sub_eq_mul_sub 1 h (by constructive_ring), by constructive_ring⟩
 
 /-- The dial-k distributive law, for every k ≠ 0. -/
 theorem circK_pseudoAdd_distrib (k a b c : K) (hk : k ≠ 0) :
@@ -173,7 +176,8 @@ theorem circK_pseudoAdd_distrib (k a b c : K) (hk : k ≠ 0) :
   unfold circK pseudoAdd
   have h : k * (1 / k) = 1 := by
     rw [Field.div_eq_mul_inv, ← Semiring.mul_assoc, Semiring.mul_one, Field.mul_inv_cancel hk]
-  grind
+  generalize 1 / k = j at h ⊢
+  exact Moves.ConstructiveRing.eq_of_sub_eq_mul_sub a h (by constructive_ring)
 
 /-- **For every k ≠ 0, (pseudoAdd k, circK k) is a commutative ring**, zero −1/k, one 0. -/
 theorem isCommRingK (k : K) (hk : k ≠ 0) : CommRingLaws (pseudoAdd k) (circK k) (-1 / k) 0 := by
@@ -188,10 +192,14 @@ theorem isCommRingK (k : K) (hk : k ≠ 0) : CommRingLaws (pseudoAdd k) (circK k
     mul_assoc := fun a b c => by unfold circK; constructive_ring
     mul_one := fun a => by unfold circK; constructive_ring
     left_distrib := fun a b c => circK_pseudoAdd_distrib k a b c hk
-    right_distrib := fun a b c => by unfold circK pseudoAdd; grind
+    right_distrib := fun a b c => by
+      unfold circK pseudoAdd; generalize 1 / k = j at h ⊢
+      exact Moves.ConstructiveRing.eq_of_sub_eq_mul_sub c h (by constructive_ring)
     add_zero := fun a => by unfold pseudoAdd; rw [hn]; constructive_ring
-    mul_zero := fun a => by unfold circK; rw [hn]; grind
-    add_inv := fun a => ⟨-a - 1 / k - 1 / k, by unfold pseudoAdd; rw [hn]; grind⟩ }
+    mul_zero := fun a => by
+      unfold circK; rw [hn]; generalize 1 / k = j at h ⊢
+      exact Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (-a) h (by constructive_ring)
+    add_inv := fun a => ⟨-a - 1 / k - 1 / k, by unfold pseudoAdd; rw [hn]; constructive_ring⟩ }
 
 end Field
 

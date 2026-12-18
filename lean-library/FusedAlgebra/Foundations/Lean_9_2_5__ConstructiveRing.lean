@@ -89,6 +89,13 @@ theorem neg_add' (a b : α) : -(a + b) = -a + -b := by
 theorem eq_of_sub_eq_zero' {a b : α} (h : a + -b = 0) : a = b := by
   rw [eq_neg_of_add_eq_zero' h, neg_neg']
 
+/-- An equation that holds up to a multiple of another one: if p = q and l − r = c·(p − q), then l = r. The cofactor
+c is given by hand and the identity l − r = c·(p − q) is checked by `constructive_ring`. This is how a field step uses
+the inverse's own law k·k⁻¹ = 1 without splitting into cases (no choice). -/
+theorem eq_of_sub_eq_mul_sub {l r p q : α} (c : α) (h : p = q) (hc : l + -r = c * (p + -q)) : l = r := by
+  apply eq_of_sub_eq_zero'
+  rw [hc, h, add_neg_cancel', Semiring.mul_zero]
+
 end Facts
 
 /-! ## 1. Trees and what they mean -/
@@ -599,6 +606,171 @@ elab "constructive_ring" : tactic => withMainContext do
     throwError "constructive_ring: could not match the goal with the trees read from it"
   goal.assign pf
 
+/-! ## 5. Grouping and order only: `constructive_ac`
+
+  The same idea for one associative, commutative operation (what core Lean's `ac_rfl` does): read both sides into
+  trees of the operation, list their leaves, and check that the two lists hold the same atoms the same number of
+  times. Core's `ac_rfl` reaches choice through the bit operations its sorting uses; this check only removes one
+  atom at a time. A leaf list is folded with "nothing" as a unit, so removing the last atom needs no case split. -/
+
+/-- A tree of one operation over numbered atoms. -/
+inductive ACExpr where
+  | atom (i : Nat)
+  | op (a b : ACExpr)
+
+section AC
+universe v
+variable {α : Type v} (f : α → α → α)
+
+/-- What a tree means for the operation `f`. -/
+def ACExpr.denote (ρ : Nat → α) : ACExpr → α
+  | .atom i => ρ i
+  | .op a b => f (a.denote ρ) (b.denote ρ)
+
+/-- The leaves of a tree, left to right. -/
+def ACExpr.leaves : ACExpr → List Nat
+  | .atom i => [i]
+  | .op a b => a.leaves ++ b.leaves
+
+/-- The operation on "maybe a value", with nothing as its unit. -/
+def acJoin : Option α → Option α → Option α
+  | some a, some b => some (f a b)
+  | none, y => y
+  | some a, none => some a
+
+/-- A list of atoms folded with the operation (nothing for the empty list). -/
+def acList (ρ : Nat → α) : List Nat → Option α
+  | [] => none
+  | i :: l => acJoin f (some (ρ i)) (acList ρ l)
+
+/-- Take one copy of `x` out of a list, if there is one. -/
+def acRemove (x : Nat) : List Nat → Option (List Nat)
+  | [] => none
+  | y :: l => match Nat.decEq x y with
+    | isTrue _ => some l
+    | isFalse _ => (acRemove x l).map (y :: ·)
+
+/-- Do the two lists hold the same atoms, each the same number of times? -/
+def acSameBag : List Nat → List Nat → Bool
+  | [], [] => true
+  | [], _ :: _ => false
+  | x :: l, m => match acRemove x m with
+    | some m' => acSameBag l m'
+    | none => false
+
+variable {f}
+
+theorem acJoin_assoc (hA : ∀ a b c, f (f a b) c = f a (f b c)) :
+    ∀ x y z : Option α, acJoin f (acJoin f x y) z = acJoin f x (acJoin f y z)
+  | none, y, z => by cases y <;> cases z <;> rfl
+  | some a, none, z => by cases z <;> rfl
+  | some a, some b, none => rfl
+  | some a, some b, some c => congrArg some (hA a b c)
+
+theorem acJoin_comm (hC : ∀ a b, f a b = f b a) : ∀ x y : Option α, acJoin f x y = acJoin f y x
+  | none, y => by cases y <;> rfl
+  | some a, none => rfl
+  | some a, some b => congrArg some (hC a b)
+
+theorem acList_append (hA : ∀ a b c, f (f a b) c = f a (f b c)) (ρ : Nat → α) :
+    ∀ l m : List Nat, acList f ρ (l ++ m) = acJoin f (acList f ρ l) (acList f ρ m)
+  | [], m => by
+    show acList f ρ m = acJoin f none (acList f ρ m)
+    cases acList f ρ m <;> rfl
+  | i :: l, m => by
+    show acJoin f (some (ρ i)) (acList f ρ (l ++ m)) = acJoin f (acJoin f (some (ρ i)) (acList f ρ l)) (acList f ρ m)
+    rw [acList_append hA ρ l m, acJoin_assoc hA]
+
+theorem ACExpr.acList_leaves (hA : ∀ a b c, f (f a b) c = f a (f b c)) (ρ : Nat → α) :
+    ∀ e : ACExpr, acList f ρ e.leaves = some (e.denote f ρ)
+  | .atom _ => rfl
+  | .op a b => by
+    show acList f ρ (a.leaves ++ b.leaves) = _
+    rw [acList_append hA, ACExpr.acList_leaves hA ρ a, ACExpr.acList_leaves hA ρ b]; rfl
+
+theorem acRemove_sound (hA : ∀ a b c, f (f a b) c = f a (f b c)) (hC : ∀ a b, f a b = f b a) (ρ : Nat → α)
+    (x : Nat) : ∀ l l' : List Nat, acRemove x l = some l' →
+      acList f ρ l = acJoin f (some (ρ x)) (acList f ρ l')
+  | [], _, h => by cases h
+  | y :: l, l', h => by
+    unfold acRemove at h
+    cases hd : Nat.decEq x y with
+    | isTrue hxy =>
+      simp only [hd] at h; cases h; subst hxy; rfl
+    | isFalse _ =>
+      simp only [hd] at h
+      cases hr : acRemove x l with
+      | none => rw [hr] at h; cases h
+      | some l'' =>
+        rw [hr] at h; cases h
+        show acJoin f (some (ρ y)) (acList f ρ l) = acJoin f (some (ρ x)) (acJoin f (some (ρ y)) (acList f ρ l''))
+        rw [acRemove_sound hA hC ρ x l l'' hr, ← acJoin_assoc hA, ← acJoin_assoc hA,
+          acJoin_comm hC (some (ρ y))]
+
+theorem acSameBag_sound (hA : ∀ a b c, f (f a b) c = f a (f b c)) (hC : ∀ a b, f a b = f b a) (ρ : Nat → α) :
+    ∀ l m : List Nat, acSameBag l m = true → acList f ρ l = acList f ρ m
+  | [], [], _ => rfl
+  | [], _ :: _, h => by cases h
+  | x :: l, m, h => by
+    unfold acSameBag at h
+    split at h
+    · rename_i m' hr
+      rw [acRemove_sound hA hC ρ x m m' hr]
+      show acJoin f (some (ρ x)) (acList f ρ l) = _
+      rw [acSameBag_sound hA hC ρ l m' h]
+    · cases h
+
+/-- **Soundness**: when the leaves match as bags, the two trees mean the same thing. -/
+theorem ACExpr.eq_of_sameBag (hA : ∀ a b c, f (f a b) c = f a (f b c)) (hC : ∀ a b, f a b = f b a)
+    (ρ : Nat → α) (a b : ACExpr) (h : acSameBag a.leaves b.leaves = true) : a.denote f ρ = b.denote f ρ :=
+  Option.some.inj (by
+    rw [← ACExpr.acList_leaves hA ρ a, ← ACExpr.acList_leaves hA ρ b]
+    exact acSameBag_sound hA hC ρ _ _ h)
+
+end AC
+
+/-- Read an expression into a tree of the operation `op`, collecting atoms. -/
+partial def reifyAC (op : Expr) (e : Expr) : StateT (Array Expr) MetaM (ACExpr × Expr) := do
+  if e.isApp && e.appFn!.isApp && e.appFn!.appFn! == op then
+    let (ra, ea) ← reifyAC op e.appFn!.appArg!
+    let (rb, eb) ← reifyAC op e.appArg!
+    return (.op ra rb, mkApp2 (mkConst ``ACExpr.op) ea eb)
+  let atoms ← get
+  match ← atoms.findIdxM? (fun a => isDefEq a e) with
+  | some i => return (.atom i, mkApp (mkConst ``ACExpr.atom) (mkNatLit i))
+  | none =>
+    set (atoms.push e)
+    return (.atom atoms.size, mkApp (mkConst ``ACExpr.atom) (mkNatLit atoms.size))
+
+/-- **constructive_ac**: close `lhs = rhs` when the two sides are equal up to grouping and order of one operation
+that has `Std.Associative` and `Std.Commutative` instances (the same interface as core's `ac_rfl`), without choice. -/
+elab "constructive_ac" : tactic => withMainContext do
+  let goal ← getMainGoal
+  let ty := (← instantiateMVars (← goal.getType)).cleanupAnnotations
+  let some (α, lhs, rhs) := ty.eq? | throwError "constructive_ac: the goal is not an equation: {ty}"
+  let u ← getDecLevel α
+  let candidates := [lhs, rhs].filterMap fun e => if e.isApp && e.appFn!.isApp then some e.appFn!.appFn! else none
+  let mut found : Option (Expr × Expr × Expr) := none
+  for op in candidates do
+    if found.isNone then
+      if let some iA ← synthInstance? (mkAppN (mkConst ``Std.Associative [u.succ]) #[α, op]) then
+        if let some iC ← synthInstance? (mkAppN (mkConst ``Std.Commutative [u.succ]) #[α, op]) then
+          found := some (op, iA, iC)
+  let some (op, iA, iC) := found
+    | throwError "constructive_ac: no operation with Std.Associative and Std.Commutative instances heads either side"
+  let (((ra, ea), (rb, eb)), atoms) ← (do return (← reifyAC op lhs, ← reifyAC op rhs)).run #[]
+  unless acSameBag ra.leaves rb.leaves do
+    throwError "constructive_ac: the two sides differ after regrouping and reordering"
+  let atomList ← mkListLit α atoms.toList
+  let ρ ← withLocalDeclD `i (mkConst ``Nat) fun i => do
+    mkLambdaFVars #[i] (mkAppN (mkConst ``atomAt [u]) #[α, lhs, atomList, i])
+  let hA := mkAppN (mkConst ``Std.Associative.assoc [u.succ]) #[α, op, iA]
+  let hC := mkAppN (mkConst ``Std.Commutative.comm [u.succ]) #[α, op, iC]
+  let pf := mkAppN (mkConst ``ACExpr.eq_of_sameBag [u]) #[α, op, hA, hC, ρ, ea, eb, ← mkEqRefl (mkConst ``Bool.true)]
+  unless ← isDefEq (← inferType pf) ty do
+    throwError "constructive_ac: could not match the goal with the trees read from it"
+  goal.assign pf
+
 /-! ## The tactic at work -/
 
 section Examples
@@ -616,6 +788,8 @@ example {R : Type} [CommRing R] (x y : R) : -(x - y) = y - x := by constructive_
 example (a b : Nat) : (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by constructive_ring
 
 example {R : Type} [CommSemiring R] (k a b : R) : a + b + k * a * b = b + a + k * b * a := by constructive_ring
+
+example (a b c : Nat) : a + (b + c) = c + b + a := by constructive_ac
 
 end Examples
 

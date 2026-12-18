@@ -98,6 +98,15 @@ their checked versions are in the library.
   ([Lean_9_2_5_7__Fraction.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_7__Fraction.lean)): pairs of
   whole numbers glued by cross-multiplying, a commutative ring with decidable order, all 137 declarations free of
   choice. The brackets have not moved onto it yet.
+- **Dec 18, 2026: the foundations by hand, and a grouping checker** (steps 2 and 4). The field steps in Base, the
+  rung-one semiring and slope-intercept now use the inverse's own law (`k·k⁻¹ = 1`) through one shared fact,
+  `eq_of_sub_eq_mul_sub`, instead of `grind`; the rungs and independence lost their last `grind` and `omega` steps.
+  Core's `ac_rfl` reaches choice too (through the bit arithmetic its sorting uses), so page 9.2.5 gained
+  `constructive_ac`: both sides read into trees of one operation, the leaves compared as bags by taking out one atom
+  at a time, with soundness proved once using only `propext`. It replaced every `ac_rfl` (the circle ring, motion,
+  try-moves). Base, the rungs, the rung-one semiring and independence are now wholly free of choice; slope-intercept
+  keeps one `grind` step (`slope_compose`, where the denominator may be zero and a generic field can't case-split on
+  that without decidable equality). Count: 6920 → 6855.
 - **Next:** the rest of the fraction lemmas the number pages use, then a linear-arithmetic prover for `omega`'s steps, then the
   class-level choices of step 2, which change those pages' own axioms and wait for Brennan's yes.
 

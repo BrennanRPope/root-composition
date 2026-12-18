@@ -17,7 +17,7 @@
 
   The laws are stated once for any commutative semiring (so they hold on
   Nat, Int and Rat at the same time); the ones that need minus are stated
-  for rings, and the inverse for fields. `constructive_ring` (page 9.2.5) does the ring arithmetic without choice; `grind` still does the steps that need hypotheses or division.
+  for rings, and the inverse for fields. `constructive_ring` (page 9.2.5) does the ring arithmetic without choice, and the field steps are written out from the inverse's own law.
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
@@ -296,29 +296,40 @@ def circInv (u : K) : K := -u / (1 + u)
 
 /-- Everywhere but the wall there is an exact way back. -/
 theorem circ_circInv (u : K) (h : 1 + u ≠ 0) : circ u (circInv u) = 0 := by
-  unfold circ circInv; grind
+  unfold circ circInv; simp only [Field.div_eq_mul_inv]
+  have e : u + -u * (1 + u)⁻¹ + u * (-u * (1 + u)⁻¹) = u - u * ((1 + u) * (1 + u)⁻¹) := by constructive_ring
+  rw [e, Field.mul_inv_cancel h]; constructive_ring
 
 theorem circInv_circ (u : K) (h : 1 + u ≠ 0) : circ (circInv u) u = 0 := by
   rw [circ_comm]; exact circ_circInv u h
 
 /-- Under the lift the inverse is the ordinary reciprocal. -/
 theorem inv_one_add (u : K) (h : 1 + u ≠ 0) : (1 + u)⁻¹ = 1 + circInv u := by
-  unfold circInv; grind
+  unfold circInv; simp only [Field.div_eq_mul_inv]
+  have e : 1 + -u * (1 + u)⁻¹ = 1 + (1 + u)⁻¹ - (1 + u) * (1 + u)⁻¹ := by constructive_ring
+  rw [e, Field.mul_inv_cancel h]; constructive_ring
 
 /-- At the wall there is none: nothing combines by the circle operation with −1 to give 0. -/
 theorem no_circInv_at_wall (v : K) : circ (-1) v ≠ 0 := by
-  unfold circ; grind
+  unfold circ; intro h
+  have h' : (-1 : K) = 0 := by rw [← h]; constructive_ring
+  exact Field.zero_ne_one (by rw [show (1 : K) = -(-1) by constructive_ring, h']; constructive_ring)
 
 /-- Circle-operation subtraction: a ⊟ b = (a − b)/(1 + b). -/
 def msub (a b : K) : K := (a - b) / (1 + b)
 
 /-- Subtraction undoes the circle operation (Fisher's rule for real rates). -/
 theorem msub_circ (a b : K) (h : 1 + b ≠ 0) : circ (msub a b) b = a := by
-  unfold circ msub; grind
+  unfold circ msub; simp only [Field.div_eq_mul_inv]
+  have e : (a - b) * (1 + b)⁻¹ + b + (a - b) * (1 + b)⁻¹ * b = (a - b) * ((1 + b) * (1 + b)⁻¹) + b := by
+    constructive_ring
+  rw [e, Field.mul_inv_cancel h]; constructive_ring
 
 /-- The weighted wall: −1/k absorbs everything under ◯[k]. -/
 theorem circK_wall (k a : K) (hk : k ≠ 0) : circK k a (-1 / k) = -1 / k := by
-  unfold circK; grind
+  unfold circK; simp only [Field.div_eq_mul_inv]
+  have e : a + -1 * k⁻¹ + k * a * (-1 * k⁻¹) = a - a * (k * k⁻¹) + -1 * k⁻¹ := by constructive_ring
+  rw [e, Field.mul_inv_cancel hk]; constructive_ring
 
 end Field
 

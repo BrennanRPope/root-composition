@@ -128,10 +128,10 @@ local infixl:70 " ⬝ " => CircRing.mul
 theorem circ_eq (a b : R) : a ◯ b = a +' b +' (a ⬝ b) := by
   unfold mul
   calc a ◯ b = a ◯ b +' (a +' −a) +' (b +' −b) := by rw [add_neg, add_neg, add_zero, add_zero]
-    _ = a +' b +' (a ◯ b +' −a +' −b) := by ac_rfl
+    _ = a +' b +' (a ◯ b +' −a +' −b) := by constructive_ac
 
 theorem mul_comm (a b : R) : a ⬝ b = b ⬝ a := by
-  unfold mul; rw [circ_comm]; ac_rfl
+  unfold mul; rw [circ_comm]; constructive_ac
 
 theorem mul_zero (a : R) : a ⬝ zero = zero := by
   unfold mul; rw [circ_zero, add_neg, zero_add, neg_zero]
@@ -143,7 +143,7 @@ theorem mul_add (a b c : R) : a ⬝ (b +' c) = a ⬝ b +' a ⬝ c := by
   unfold mul
   rw [circ_add, neg_add_distrib]
   -- both sides are (a◯b) + (a◯c) − a − a − b − c, rearranged
-  ac_rfl
+  constructive_ac
 
 theorem add_mul (a b c : R) : (a +' b) ⬝ c = a ⬝ c +' b ⬝ c := by
   rw [mul_comm, mul_add, mul_comm c, mul_comm c]
@@ -160,17 +160,17 @@ theorem mul_assoc (a b c : R) : (a ⬝ b) ⬝ c = a ⬝ (b ⬝ c) := by
           = (a +' b +' a ⬝ b +' c +' a ⬝ c +' b ⬝ c) +' a ⬝ (b ⬝ c) := by
     have e1 : a +' b +' a ⬝ b +' c +' (a ⬝ c +' b ⬝ c +' (a ⬝ b) ⬝ c)
         = (a +' b +' a ⬝ b +' c +' a ⬝ c +' b ⬝ c) +' (a ⬝ b) ⬝ c := by
-      ac_rfl
+      constructive_ac
     have e2 : a +' (b +' c +' b ⬝ c) +' (a ⬝ b +' a ⬝ c +' a ⬝ (b ⬝ c))
         = (a +' b +' a ⬝ b +' c +' a ⬝ c +' b ⬝ c) +' a ⬝ (b ⬝ c) := by
-      ac_rfl
+      constructive_ac
     rw [← e1, ← e2]; exact h
   exact add_left_cancel h'
 
 /-- The wall times anything: a · w = −a. -/
 theorem mul_wall (a : R) : a ⬝ wall = −a := by
   unfold mul; rw [circ_wall]
-  calc wall +' −a +' −wall = −a +' (wall +' −wall) := by ac_rfl
+  calc wall +' −a +' −wall = −a +' (wall +' −wall) := by constructive_ac
     _ = −a := by rw [add_neg, add_zero]
 
 theorem mul_one (a : R) : a ⬝ one = a := by

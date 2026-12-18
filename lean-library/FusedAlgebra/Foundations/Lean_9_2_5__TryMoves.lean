@@ -181,9 +181,9 @@ example (r x y : Rat) (hr : 0 < r) (h : 0 < x) : 0 < (scale r (x, y)).1 := by tr
 example (r : Rat) (u v : Rat × Rat) (hr : 0 < r) (h : 0 < (cmul u v).1) :
     0 < (cmul (scale r u) (scale r v)).1 := by try_moves
 -- Since Dec 12, 2026 (move set 2.0) by_numbers is out of the register, so try_moves no longer closes this one; written
--- out, it is lift's fact backwards and Lean's `ac_rfl` (with the `Std.Associative` and `Std.Commutative` instances).
+-- out, it is lift's fact backwards and `constructive_ac` (page 9.2.5; the choice-free stand-in for core's `ac_rfl`).
 example (k a b c : R) : view_as_affine_map k (circK k a (circK k b c)) = view_as_affine_map k c ⊚ view_as_affine_map k b ⊚ view_as_affine_map k a := by
-  simp only [← view_as_affine_map_compose]; congr 1; ac_rfl
+  simp only [← view_as_affine_map_compose]; congr 1; constructive_ac
 
 end Examples
 

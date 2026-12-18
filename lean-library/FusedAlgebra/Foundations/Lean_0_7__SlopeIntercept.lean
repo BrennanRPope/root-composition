@@ -12,7 +12,8 @@
   in the (b, m) plane. That line meets m = 0 at b = −1/k: the wall. Every map on it fixes −1/k.
   Two maps commute exactly when they lie on the same line: the order gap is b₁·b₂·(k₁ − k₂).
 
-  Core Lean 4 only (no mathlib, no `sorry`). `grind` does the ring arithmetic.
+  Core Lean 4 only (no mathlib, no `sorry`). `constructive_ring` (page 9.2.5) does the ring arithmetic without choice;
+  `slope_compose` still uses `grind`, because its denominator may be zero and the case split needs choice.
 -/
 
 import FusedAlgebra.Lean_0_1__Base
@@ -63,7 +64,7 @@ theorem Aff.ext' {f g : Aff R} (hm : f.slope = g.slope) (hb : f.b = g.b) : f = g
 /-- Composing the pairs is composing the maps. -/
 theorem Aff.apply_comp (f g : Aff R) (x : R) :
     (Aff.comp f g).apply x = f.apply (g.apply x) := by
-  unfold Aff.comp Aff.apply; grind
+  unfold Aff.comp Aff.apply; dsimp only; constructive_ring
 
 theorem Aff.comp_assoc (f g h : Aff R) :
     Aff.comp (Aff.comp f g) h = Aff.comp f (Aff.comp g h) := by
@@ -175,15 +176,31 @@ variable {K : Type} [Field K]
 
 /-- Every law map fixes −1/k. -/
 theorem lawMap_fixes_wall (k a : K) (hk : k ≠ 0) : (lawMap k a).apply (-1 / k) = -1 / k := by
-  unfold lawMap Aff.apply; simp only; grind
+  unfold lawMap Aff.apply; simp only [Field.div_eq_mul_inv]
+  have h := Field.mul_inv_cancel hk
+  generalize k⁻¹ = j at h ⊢
+  exact Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (-a) h (by constructive_ring)
 
 /-- The wall is where the slope is zero: the map that collapses the line to one point. -/
 theorem slope_zero_at_wall (k : K) (hk : k ≠ 0) : (lawMap k (-1 / k)).slope = 0 := by
-  unfold lawMap; simp only; grind
+  unfold lawMap; simp only [Field.div_eq_mul_inv]
+  have h := Field.mul_inv_cancel hk
+  generalize k⁻¹ = j at h ⊢
+  exact Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (-1) h (by constructive_ring)
 
 /-- And only there. -/
 theorem slope_zero_iff (k a : K) (hk : k ≠ 0) : (lawMap k a).slope = 0 ↔ a = -1 / k := by
-  unfold lawMap; simp only; constructor <;> intro h <;> grind
+  unfold lawMap; simp only [Field.div_eq_mul_inv]
+  have h := Field.mul_inv_cancel hk
+  generalize k⁻¹ = j at h ⊢
+  constructor
+  · intro h2
+    calc a = a * (k * j) := by rw [h]; constructive_ring
+      _ = j * (1 + k * a) - j := by constructive_ring
+      _ = -1 * j := by rw [h2]; constructive_ring
+  · intro h2
+    rw [h2]
+    exact Moves.ConstructiveRing.eq_of_sub_eq_mul_sub (-1) h (by constructive_ring)
 
 /-- The second dial adds a bottom row: the plane law is the map x ↦ (m·x + b)/(c·x + 1)
     with m = 1 + k·a, b = a and c = −d·a, applied to b. -/

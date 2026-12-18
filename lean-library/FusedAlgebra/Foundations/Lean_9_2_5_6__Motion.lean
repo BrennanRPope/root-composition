@@ -93,7 +93,7 @@ theorem steady_run_is_pulled_by_zero (k : R) (r : SteadyRun R) :
     IsPulledBy k (r.position k) (fun _ => 0) := by
   intro n
   rw [CircleOp.circK_zero, position_succ, position_succ]
-  ac_rfl
+  constructive_ac
 
 /-- Cancelling a reading that can be undone (squash, then collapse).
     Mathlib: `IsUnit.mul_right_cancel`. -/
@@ -129,7 +129,7 @@ theorem run_with_no_pull_is_steady {k s : R} {x : Nat → R} (hx : IsPulledBy k 
 theorem wpow_compose (k a b : R) (n : Nat) : wpow k (circK k a b) n = circK k (wpow k a n) (wpow k b n) := by
   induction n with
   | zero => simp only [wpow]; rw [CircleOp.circK_zero]
-  | succ n ih => simp only [wpow]; rw [ih]; ac_rfl
+  | succ n ih => simp only [wpow]; rw [ih]; constructive_ac
 
 /-- Two steady runs composed, field by field: starts composed, steps composed. -/
 def SteadyRun.compose (k : R) (r q : SteadyRun R) : SteadyRun R := ⟨circK k r.start q.start, circK k r.step q.step⟩
@@ -141,7 +141,7 @@ theorem position_compose (k : R) (r q : SteadyRun R) (n : Nat) :
     (r.compose k q).position k n = circK k (r.position k n) (q.position k n) := by
   unfold SteadyRun.position SteadyRun.compose
   simp only
-  rw [wpow_compose]; ac_rfl
+  rw [wpow_compose]; constructive_ac
 
 /-- The undo of a steady run is a steady run: undo the start and undo the step, and the two runs compose to 0 at every
     tick. So seeing a run from a steadily moving frame (composing with the frame's undo) is composing with a steady
@@ -168,11 +168,11 @@ theorem pulled_in_steady_frame {k : R} {x p : Nat → R} (hx : IsPulledBy k x p)
   simp only at hf ⊢
   rw [CircleOp.circK_zero] at hf
   calc circK k (circK k (x (n + 2)) (f.position k (n + 2))) (circK k (x n) (f.position k n))
-      = circK k (circK k (x (n + 2)) (x n)) (circK k (f.position k (n + 2)) (f.position k n)) := by ac_rfl
+      = circK k (circK k (x (n + 2)) (x n)) (circK k (f.position k (n + 2)) (f.position k n)) := by constructive_ac
     _ = circK k (circK k (circK k (x (n + 1)) (x (n + 1))) (p (n + 1)))
           (circK k (f.position k (n + 1)) (f.position k (n + 1))) := by rw [hx n, hf]
     _ = circK k (circK k (circK k (x (n + 1)) (f.position k (n + 1)))
-          (circK k (x (n + 1)) (f.position k (n + 1)))) (p (n + 1)) := by ac_rfl
+          (circK k (x (n + 1)) (f.position k (n + 1)))) (p (n + 1)) := by constructive_ac
 
 /-! ## 4. Law 2 with unit mass: the pull is the second step -/
 
@@ -186,7 +186,7 @@ theorem tick_is_pulled {k y y' u' f : R} (hu : circK k y' u' = 0) :
     circK k (tick k y u' f) y' = circK k (circK k y y) f := by
   unfold tick
   calc circK k (circK k (circK k (circK k y y) u') f) y'
-      = circK k (circK k (circK k y y) f) (circK k y' u') := by ac_rfl
+      = circK k (circK k (circK k y y) f) (circK k y' u') := by constructive_ac
     _ = circK k (circK k y y) f := by rw [hu, CircleOp.circK_zero]
 
 /-- **Law 2 with unit mass: the pull is the second step.** If three readings x₀, x₁, x₂ feel the pull p
@@ -199,7 +199,7 @@ theorem pull_is_second_step {k x₀ x₁ x₂ p u : R} (hx : circK k x₂ x₀ =
   calc p
       = circK k (circK k (circK k x₁ u) (circK k x₁ u)) p := by
         rw [hu, CircleOp.circK_zero, CircleOp.circK_comm, CircleOp.circK_zero]
-    _ = circK k (circK k (circK k (circK k x₁ x₁) p) u) u := by ac_rfl
+    _ = circK k (circK k (circK k (circK k x₁ x₁) p) u) u := by constructive_ac
 
 /-- **The tick has no time direction**: run it forward from (y', y) to m, then from (y, m) with the same pull, and it
     returns y'. Both y' and the second tick, composed with m, are y ∘ y ∘ f (`tick_is_pulled` twice); cancel m. -/
