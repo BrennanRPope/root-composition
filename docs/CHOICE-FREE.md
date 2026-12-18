@@ -325,7 +325,7 @@ their checked versions are in the library.
   and eight more) for the shared facts. The rest of these pages still reach choice only through upstream pages on
   `Rat` (Gregory's sums and π, box areas and rising-falling heights, Γ's shells, log and powers of numbers). Count:
   149 names off the list (109, then 40 more after batch A).
-- **Dec 18, 2026: batch E, second pass (after batches A and C landed).** With Γ's first steps, the integral rules and
+- **Dec 18, 2026: batch E, second pass (after batches A and C landed; 45 more names off).** With Γ's first steps, the integral rules and
   the angle rate now general, page 9.2.5.4.46 (sinh(z)/z rises) is wholly free of choice, and so are page 9.2.5.4.45's
   quarter circle walked by fractions, the reciprocal rule, the sine-power areas Iₘ, I₁ = 1, the reduction
   (m + 2)·I_{m+2} = (m + 1)·Iₘ and I_{2n+1} = oₙ, and page 9.2.5.4.44's Γ at the half steps and the move from ends
