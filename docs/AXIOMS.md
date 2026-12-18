@@ -79,7 +79,8 @@ reading, not a further assumption.
 *Before (Nov 2026 to Dec 14, 2026):* **a ∘ₖ b = a + b + k·a·b** was itself the axiom, on values of any level, with
 "k is a number"; since Dec 8 its values had fraction parts. It assumed adding and multiplying on every level at once.
 
-**Axioms 2 and 3, local frames that tend to agree: four single-purpose parts** (split Dec 14, 2026; accepted Dec 15, 2026: he
+**Axioms 2 and 3, local frames that tend to agree: five single-purpose parts** (split Dec 14, 2026, and axiom 3 split
+in two Dec 18, 2026; accepted Dec 15, 2026: he
 reviewed it on a branch and said "Merge it"). His rule, Dec 14 call: "for all axioms, I want them to be single responsibility
 and composable." Each part below does one job, and results cite only the parts they use.
 
@@ -99,15 +100,25 @@ and composable." Each part below does one job, and results cite only the parts t
   `NoSharedZero.rezero_is_mult`).
 - **Axiom 2c, own motion:** a point's zero also covers its state of motion, so no point can tell it is moving (the
   relativity principle). The speed ruler comes from this part (C122, `SpeedRuler.frame_change_is_turn`).
-- **Axiom 3, agreement:** neighbouring zeros tend to agree: each update moves a point's zero toward its neighbours'.
-  They tend to be the same, not shared. The form of the pull is now partly settled: it is a straight line in the
+- **Axiom 3a, locality:** an update at a point reads only that point and its neighbours, and changes no other
+  point. *New Dec 18, 2026* (split out of axiom 3; Brennan, on the call: "Yes", to "I suggest starting with
+  locality as its own piece, since axioms 3 and 6 both lean on it. Should I start there?", then "I just really feel
+  like the concepts should be split up in those axioms, and so we can make them as simple as possible"). Axiom 3's
+  "each update moves a point's zero toward its neighbours'" said this without naming it, and axiom 6's proof used it
+  twice: a pull reads only the cell and its two neighbours, and a far reading leaves an unlinked near cell as it was
+  (`OwnZeroTick.far_update_is_contraction`'s locality input). It is not the wall: the wall is how fast an update's
+  effects can travel, while locality says what one update may touch.
+- **Axiom 3b, agreement:** neighbouring zeros tend to agree: each update moves a point's zero toward its neighbours'.
+  They tend to be the same, not shared. *Since Dec 18, 2026* this part says only the direction (toward, not away);
+  which points an update reads is 3a. The form of the pull is now partly settled: it is a straight line in the
   displacement if no far reading may signal, and built from meetings with the neighbours (axiom 6, unflagged Dec 18,
   2026); whether it settles to exact agreement stays open (section 5). A turn held
   round a loop of neighbours can't be synced away (`ClockSync.loop_invariant`).
 
 Nothing is loosened: 2b and 2c say what the Dec 1 to Dec 6 wording said, 2a says out loud what it took for granted,
-and 3 is unchanged. Working assumptions outside the axioms stay outside (the cheapest sync cost behind the space
-stretch, below). Pages that cite "axiom 2" or "axioms 1 to 3" keep their meaning: axiom 2 is the chain 2a to 2c.
+and 3 is unchanged except that its locality is now its own part, 3a (Dec 18, 2026). Working assumptions outside the axioms stay outside (the cheapest sync cost behind the space
+stretch, below). Pages that cite "axiom 2" or "axioms 1 to 3" keep their meaning: axiom 2 is the chain 2a to 2c, and axiom 3 is the
+chain 3a to 3b.
 
 *Before (Dec 1 to Dec 14, 2026), kept as it was:*
 
@@ -205,7 +216,7 @@ the core results it already is.
   two differences (`ownZero_reads_differences`), and no signalling through one shared record of the two neighbours and
   a far cell makes it a straight line in both at once (`steeredPairNoSignal_iff_pairNoSignal`), which is the frame's
   rest plus a whole-number meeting of the differences (`pull_is_meeting_steered`); the cross term (l − x)(r − x), which
-  passes every rule taken one at a time, signals. **What it rests on:** locality (the wall), axiom 2's own zero, and
+  passes every rule taken one at a time, signals. **What it rests on:** locality (axiom 3a), axiom 2's own zero, and
   no signalling, which is used as a principle here, not through C98, which leans on axiom 6, so the step is not
   circular. It is still listed as an axiom because no signalling is not yet among the axioms; dial k is untested.
 - **Axiom 7a, records are values:** a meeting's record is a value the operation acts on, in the same set as a cell's
@@ -465,6 +476,7 @@ its count; grey physics pieces hold up only the reading of number systems in phy
 | 1a collections | axiom | yes | Every later "finitely many" is this axiom at work. |
 | 1b side picks | axiom | yes | One from the first or one from the second, giving a + b. Reworded Dec 17 (Brennan: "Make both"): it used to name the one-from-each pick too, so 1c had to qualify it ("k = 0 is no pairing at all"). Now each part gives one term, as the Lean count already did (`TheseK`: two side constructors and one tagged pair). |
 | 1c pair picks | axiom | yes | One from each, in one of k kinds, giving k·a·b; k = 0 needs no clause. |
+| 3a locality | axiom | yes | Split out of axiom 3 Dec 18, 2026; axiom 6's proof uses it. |
 | 2a points and neighbours | axiom | yes | Reworded Dec 17: "finitely many" repeated 1a and was taken out; the points are finite because they are a collection (1a). |
 | the join's four maps (2.3) | witnesses | not an assumption | Four 4×4 maps on fractions written out to show the systems sit inside one home. An existence proof writes its witnesses by hand; they are built from fractions, so from axiom 1. |
 | a map that keeps products (2.5) | theorem input | not an assumption | The Fourier theorems hold "for any φ with φ(x·y) = φ(x)·φ(y)", so nothing about the world is assumed. |

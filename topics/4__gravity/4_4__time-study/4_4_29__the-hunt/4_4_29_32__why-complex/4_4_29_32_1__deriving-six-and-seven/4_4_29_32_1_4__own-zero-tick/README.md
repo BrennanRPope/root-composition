@@ -280,7 +280,7 @@ no signalling rules out is everything but the quadratic.
 
 **What it still rests on, and what it could become.** The rules are now consequences, not assumptions, but each
 rests on a plainer one: that a cell's mix, Σ v vᵀ, is everything here that a reading can see; that a far reading
-touches only the far cell (locality on unlinked records); and no signalling as a principle (used directly, not through
+touches only the far cell (locality on unlinked records, axiom 3a since Dec 18, 2026); and no signalling as a principle (used directly, not through
 C98, which leans on axiom 6, so nothing goes round in a circle). Those are smaller and single-purpose. The first could
 become a derivation from axiom 2's own zero (the mix as what a frame keeps), the second is the shape of a meeting of
 two, and the third is *nothing outruns the wall*. The three rules came off axiom 6's flag on Dec 18, 2026 (Brennan:
@@ -375,7 +375,7 @@ two of the four joint values.
 `midpoint_affine`: round 8 gets its midpoints from the comparison {c + v, c − v} beside {c, c}, round 9 from the
 record. Round 8's three separate comparisons are gone (one proof per fact).
 
-**What it still rests on, and what it could become.** Locality (the wall), axiom 2's own zero, and no signalling
+**What it still rests on, and what it could become.** Locality (axiom 3a since Dec 18, 2026), axiom 2's own zero, and no signalling
 through one shared record: the same principle rounds 5 to 7 already rest on, now with no special version for the pair.
 The record's four joint values are two neighbours each one step up or down; larger steps are the whole-number a and b.
 On dial k the argument is untested. **Axiom 6's flag came off** on this (Dec 18, 2026, Brennan: "Yes, it should come
@@ -416,7 +416,7 @@ Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS
 - Section J: whole numbers. Rule 3 assumes totals add over side picks (axiom 1b). Rule 1 assumes a far reading adds
   over joint records and, on unlinked records, scales the near part by a weight of the far part. Rule 2 assumes a
   reading sends no signal: its total over a collection depends only on the mix Σ v vᵀ.
-- Section K: whole numbers. A pull reads only the cell and its two neighbours (locality, the wall); it keeps the
+- Section K: whole numbers. A pull reads only the cell and its two neighbours (locality, axiom 3a); it keeps the
   frame's own zero (axiom 2); it sends no signal on the pair of differences (equal count and equal sums, each
   coordinate apart, give equal totals), built in section L. Dial k is untested.
 - Section L: whole numbers. The near pair is two neighbours, each one step up or down (four joint values), with a far

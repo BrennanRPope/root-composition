@@ -519,7 +519,7 @@ theorem sidePicks_member_by_member (T : List (Int × Int) → Int) (h : AddsOver
     rw [e, ih]
     rfl
 
-/-! ### Rule 1: the update after a far reading is the contraction (axiom 1b and locality) -/
+/-! ### Rule 1: the update after a far reading is the contraction (axiom 1b and locality, axiom 3a) -/
 
 /-- Records of two cells add entry by entry (side picks of records). -/
 def JointRecord2.add (Φ Ψ : JointRecord2) : JointRecord2 :=
@@ -732,7 +732,7 @@ theorem quartic_reading_signals : ¬ ReadingNoSignal (fun v => (v.1 + v.2) * (v.
 
 /-! ## K. Round 8: why a pull is built from meetings with the neighbours (Dec 18, 2026)
 
-Three principles, each doing one job. Locality (a cell reads only itself and its two neighbours; the wall) fixes what
+Three principles, each doing one job. Locality (axiom 3a: a cell reads only itself and its two neighbours) fixes what
 the pull may read. Own zero (axiom 2: moving the frame's zero moves every place alike) makes it read only the two
 differences, so an on-site spring is out (`onSite_spring_breaks_ownZero`). No signalling, now for the pair of
 differences a cell reads, makes it a straight line in both at once (`pairNoSignal_affine`), which rules out the cross

@@ -22,7 +22,8 @@ Most axioms pass. The work left is in four places, ordered by how much each woul
    move axiom 6 to section 2 as a core result.
 2. **Axiom 3 does three jobs.** It says an update reads only a point and its neighbours, that the update moves toward
    them, and (as C82 reads it) that neighbours settle to exact agreement. The first is the same locality axiom 6's
-   proof uses, so splitting it out would serve both.
+   proof uses, so splitting it out would serve both. *Taken up Dec 18, 2026* (Brennan: "Yes"): locality is now
+   axiom 3a and agreement 3b, on a branch, merging on his word.
 3. **Axiom 7b does two jobs.** Its brackets-don't-matter part is already given by the count (axiom 1's operation
    groups, `CircleOp.circK_assoc`); its real content is that a record turns the same way its cells do, the one thing
    conjugation breaks (PHYSICS-WITHOUT-TUNING.md, second step). Stating only that would say what is actually assumed.
