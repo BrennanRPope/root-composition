@@ -48,7 +48,7 @@ small{color:var(--sub)}
 <div class="figs">
 <div class="fig-n"><b>54.52%</b><span>plain ½ on the naturals by size, exactly</span></div>
 <div class="fig-n"><b>1 − 2<sup>−β</sup></b><span>share of the log-total that subsets explain</span></div>
-<div class="fig-n"><b>k = 2<sup>−β</sup></b><span>the homothety a size measure acts like, for small dials</span></div>
+<div class="fig-n"><b>k = 2<sup>−β</sup></b><span>the trace dial a size measure acts like, for small dials</span></div>
 <div class="fig-n"><b>33 of 33</b><span>checks pass; 18 new Lean theorems</span></div>
 </div>
 <div class="plate"><svg viewBox="0 0 900 508" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="f2t" xmlns:c2pa="http://c2pa.org/manifest"><title id="f2t">For each set, the share that the circle operation with dials explains (blue) and what is left over: repetition (orange), the class group (purple), or no foothold at all (grey).</title>
@@ -142,11 +142,11 @@ small{color:var(--sub)}
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>Is size weighting a new dial? It is the homothety dial, one per element</h2>
+<h2>Is size weighting a new dial? It is the trace dial, one per element</h2>
 <div class="two">
 <div>
-<p>Weighing an element by w and then applying the circle operation is the circle operation with homothety k = w (Base's <code>circK_scale</code>, restated as <code>weight_is_twist</code>). So counting by size gives every element its own homothety kₙ = qⁿ. It is not a new kind of parameter; it is the homothety, spread across the elements.</p>
-<p>For small dials the spread acts like one homothety exactly: k = 2<sup>−β</sup>. The circle operation (k = 1) is the sharp count, β = 0; plain addition (k = 0) is β = ∞. Over the whole range of dials a single homothety comes within 0.06 percentage points of the β = 1 curve (k = 0.441), but never exactly. That makes k = 2<sup>−β</sup> a reading of the growth degree β, a setting of the size measure.</p>
+<p>Weighing an element by w and then applying the circle operation is the circle operation with trace dial k = w (Base's <code>circK_scale</code>, restated as <code>weight_is_twist</code>). So counting by size gives every element its own trace dial kₙ = qⁿ. It is not a new kind of parameter; it is the homothety, spread across the elements.</p>
+<p>For small dials the spread acts like one trace-dial value exactly: k = 2<sup>−β</sup>. The circle operation (k = 1) is the sharp count, β = 0; plain addition (k = 0) is β = ∞. Over the whole range of dials a single homothety comes within 0.06 percentage points of the β = 1 curve (k = 0.441), but never exactly. That makes k = 2<sup>−β</sup> a reading of the growth degree β, a setting of the size measure.</p>
 </div>
 <div>
 <p><b>Merging.</b> Union of two weighted dials is not the weighted union dial. The gap is exactly t·s·w·(w − 1) (<code>weighted_merge_gap</code>), so the two commute only when every weight is 0 or 1: the sharp count.</p>
@@ -154,7 +154,7 @@ small{color:var(--sub)}
 <p><b>Halves.</b> The corner halves (odd numbers only) and the merging half stay exactly half at every β. Only the uniform ½ moves.</p>
 </div></div>
 <div class="scroll"><table class="stack">
-<thead><tr><th>Weighting of the naturals</th><th>β</th><th>Plain ½ keeps</th><th>Uniform dial that halves</th><th>Acts like homothety</th></tr></thead>
+<thead><tr><th>Weighting of the naturals</th><th>β</th><th>Plain ½ keeps</th><th>Uniform dial that halves</th><th>Acts like trace dial</th></tr></thead>
 <tbody>
 <tr><td>Sharp count, n ≤ X</td><td class="n">0</td><td class="n">58.50%</td><td class="n">√2 − 1 = 0.4142</td><td class="n">k = 1</td></tr>
 <tr><td>Abel weight qⁿ</td><td class="n">1</td><td class="n">54.52%</td><td class="n">0.4545</td><td class="n">k = ½ locally</td></tr>
@@ -211,7 +211,7 @@ small{color:var(--sub)}
 
 <section class="band zone"><div class="wrap">
 <h2>Verdicts, each on its own merits</h2>
-<div class="verdict"><b>Size weighting as a dial.</b> Real and exactly computable, but not new: it is the homothety dial, one per element, summed up by the growth degree β (these are the Fermi–Dirac functions of physics). Worth keeping as a reading: for small dials q = 1 + 2<sup>−β</sup>, which ties the homothety to a dimension, a geometric quantity. It does not predict anything outside the known polylogarithm formulas.</div>
+<div class="verdict"><b>Size weighting as a dial.</b> Real and exactly computable, but not new: it is the trace dial, one per element, summed up by the growth degree β (these are the Fermi–Dirac functions of physics). Worth keeping as a reading: for small dials q = 1 + 2<sup>−β</sup>, which ties the homothety to a dimension, a geometric quantity. It does not predict anything outside the known polylogarithm formulas.</div>
 <div class="verdict"><b>Is the circle operation missing something?</b> No hidden piece showed up. The leftover is consistent across every set with unique factorization, and it is fully named: repetition, which is the set at double size, a share 2<sup>−β</sup> of the log-total and none of any growth exponent for the number-theory sets. Where factorization fails, the class group adds a second, also named, leftover. Both close with things the circle operation can already express (a dial ladder, and signed dials).</div>
 <div class="verdict"><b>A lead worth following.</b> The circle operation is one end of a range: at most one copy. Full repetition is the other end. Physics has a continuous dial between them (Haldane's exclusion statistics), so "how much repetition" could become a dial of its own, with the circle operation at one end. That would give the doubling ladder a continuous version. It is known physics, so its value here is a cleaner frame, not a discovery, unless it turns up a set whose leftover sits at a fractional point.</div>
 </div></section>
@@ -220,7 +220,7 @@ small{color:var(--sub)}
 <h2>Files</h2>
 <ul>
 <li><code>checks.py</code> and <code>checks_output.txt</code>: every number on this page (mpmath; sieves to 10⁶; Euler's identity to n = 400; ideal counts in Z[i] and Z[√−5] to norm 200,000).</li>
-<li><code>lean/Lean_1_2_4__SizeDialResidual.lean</code>: 18 theorems in core Lean 4.37, no sorry: weight = homothety, the merge gap, sharp weights commute, the twisted half, subsets × doubled = multisets, the finite η–ζ doubling law, at most m copies, sign dials and the class-group half. Library builds with 2,819 theorems in 112 modules.</li>
+<li><code>lean/Lean_1_2_4__SizeDialResidual.lean</code>: 18 theorems in core Lean 4.37, no sorry: weight = trace dial, the merge gap, sharp weights commute, the twisted half, subsets × doubled = multisets, the finite η–ζ doubling law, at most m copies, sign dials and the class-group half. Library builds with 2,819 theorems in 112 modules.</li>
 <li><code>figures.py</code> and the three SVG figures; <code>README.md</code>.</li>
 </ul>
 <p><small>The polylogarithm limits and the growth laws (Meinardus, Selberg–Delange, Hecke for ideal counts) are cited and checked numerically, not proved in Lean.</small></p>

@@ -558,3 +558,4 @@ K556	No signal through one shared record of two neighbours is no signal on the p
 K557	A tick of the local record, summed by members, sends no signal	1		
 K558	A reading worked out from the local record is an expected value once an empty slot reads nothing	1		
 K559	A pull is a meeting on every dial when readings count the dial's steps	1		
+K560	Removing a known part from a whole number is deterministic on every dial	1		

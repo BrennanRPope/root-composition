@@ -48,7 +48,7 @@ Each corner of the cube switches on a different set of constants (c, G, ħ). The
 | N3 | Weinberg-Witten (no composite graviton) | **No conflict** | no conflict yet; binds any claim that a graviton emerges from chains in flat spacetime | applies only if a G dial tries to build spin-2 as a composite | Weinberg-Witten 1980 |
 | O1 | Lorentz-violation limits on Planck kinematics | **Under pressure from data** | kappa-Poincare match (k = -1/kappa): if kappa = Planck energy and photons get a linear delay, excluded | basis-dependent: some DSR readings predict no delay (relative locality) | Fermi GRB 090510: E_QG > 1.2 E_Pl (Nature 462, 331); LHAASO GRB 221009A: ~6-15 E_Pl |
 | O2 | Gravity-wave speed = c, graviton massless | **Met** | river pinned to a gauge choice (Einstein-aether c13 < 1e-15) | gr-bridges L2, using GW170817 | GW170817: -3e-15 < dc/c < 7e-16 (ApJL 848, L13); m_g < ~1e-23 eV (GWTC-3) |
-| O3 | Small positive Lambda (de Sitter endpoint) | **Met only with an outside input** | Lambda is the Cayley-Klein curvature dial in matrix chains; de Sitter is the rigid endpoint | numeric stability checks; the value Lambda * l_P^2 ~ 3e-122 is not addressed | Levy-Nahas 1967; Bacry-Levy-Leblond 1968; Planck 2018 |
+| O3 | Small positive Lambda (de Sitter endpoint) | **Met only with an outside input** | Lambda is the Cayley-Klein curvature in matrix chains; de Sitter is the rigid endpoint | numeric stability checks; the value Lambda * l_P^2 ~ 3e-122 is not addressed | Levy-Nahas 1967; Bacry-Levy-Leblond 1968; Planck 2018 |
 
 ## 2. The yardstick for a G dial
 

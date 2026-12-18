@@ -128,7 +128,7 @@ xi0 = np.array([m["xi0"] for m in M])
 c = d - k * k / 4
 fig, axs = plt.subplots(1, 2, figsize=(13, 5.2))
 sc = axs[0].scatter(d, H, c=k, cmap="coolwarm", s=55, edgecolor="k", vmin=-2, vmax=2)
-axs[0].set_xlabel("curvature dial d (a setting)"); axs[0].set_ylabel("measured affine mean curvature H")
+axs[0].set_xlabel("determinant dial d (a setting)"); axs[0].set_ylabel("measured affine mean curvature H")
 axs[0].set_title("H against d alone: scattered (k matters too)")
 axs[1].scatter(c, H, c=k, cmap="coolwarm", s=55, edgecolor="k", vmin=-2, vmax=2)
 cc = np.linspace(c.min() - .1, c.max() + .1, 10)
@@ -140,7 +140,7 @@ for ax in axs:
 axs[1].text(.03, .93, "ellipsoids (H > 0)", transform=axs[1].transAxes, color=EC, weight="bold")
 axs[1].text(.22, .03, "two-sheeted hyperboloids (H < 0)", transform=axs[1].transAxes, color=HC, weight="bold")
 axs[1].legend(loc="lower right", bbox_to_anchor=(1, .12))
-cb = fig.colorbar(sc, ax=axs, shrink=.85); cb.set_label("homothety k")
+cb = fig.colorbar(sc, ax=axs, shrink=.85); cb.set_label("trace dial k")
 fig.suptitle(f"Figure 3. Measured on {len(M)} random settings: the shape's mean curvature reads d − k²/4 and nothing else",
              fontsize=13, y=1.0)
 fig.savefig("figures/fig3-mean-curvature-reads-curvature.png"); plt.close(fig)
@@ -150,13 +150,13 @@ fig.subplots_adjust(wspace=.42)
 lean = -xi0[:, 0] / xi0[:, 1]
 sc = axs[0].scatter(k, lean, c=d, cmap="viridis", s=55, edgecolor="k")
 kk = np.linspace(-2.1, 2.1, 10); axs[0].plot(kk, kk / 2, color="k", lw=1.1, label="lean = k/2")
-axs[0].set_xlabel("homothety k (a setting)"); axs[0].set_ylabel("lean of ξ(O): −ξx/ξy")
+axs[0].set_xlabel("trace dial k (a setting)"); axs[0].set_ylabel("lean of ξ(O): −ξx/ξy")
 axs[0].set_title("lean of the normal at O reads k"); axs[0].legend(loc="upper left")
-fig.colorbar(sc, ax=axs[0], shrink=.8).set_label("curvature dial d")
+fig.colorbar(sc, ax=axs[0], shrink=.8).set_label("determinant dial d")
 axs[1].scatter(d, np.linalg.norm(xi0, axis=1) / np.sqrt(1 + lean ** 2), c=k, cmap="coolwarm", s=55, edgecolor="k", vmin=-2, vmax=2)
 axs[1].axhline(R2, color="k", lw=1.1); axs[1].set_ylim(1.2, 1.6)
 axs[1].text(-.9, R2 + .02, "ξy(O) = √2 for every setting", fontsize=10)
-axs[1].set_xlabel("curvature dial d"); axs[1].set_ylabel("height ξy(O)")
+axs[1].set_xlabel("determinant dial d"); axs[1].set_ylabel("height ξy(O)")
 axs[1].set_title("the normal at O carries no d")
 # shear panel
 ax = axs[2]
@@ -174,7 +174,7 @@ ax.text(-2.1, .9, "k = 1.2, d = 0.6\n(solid)", color=EC, fontsize=9.5, bbox=dict
 ax.text(.75, 1.0, "k = 0, same\nd − k²/4 = 0.24\n(dashed)", color=EC, fontsize=9.5, bbox=dict(facecolor="white", edgecolor="none", alpha=.9))
 ax.set_aspect("equal"); ax.set_xlim(-2.2, 2.2); ax.set_ylim(-.6, 3.6)
 ax.set_title("a shear stands the normal up, removing k")
-fig.suptitle("Figure 4. The homothety k is read off where the normal at the identity leans; "
+fig.suptitle("Figure 4. The trace dial k is read off where the normal at the identity leans; "
              "a shear removes it, so k is placement, not shape", fontsize=13, y=1.02)
 fig.savefig("figures/fig4-normal-lean-reads-k.png"); plt.close(fig)
 
@@ -186,7 +186,7 @@ ax.fill_between(kk, -2.4, kk ** 2 / 4, color=HC, alpha=.13)
 ax.plot(kk, kk ** 2 / 4, color=PC, lw=3)
 ax.axhline(0, color="k", lw=.5); ax.axvline(0, color="k", lw=.5)
 ax.set_xlim(-3, 3); ax.set_ylim(-2.4, 3.6)
-ax.set_xlabel("homothety k"); ax.set_ylabel("curvature dial d")
+ax.set_xlabel("trace dial k"); ax.set_ylabel("determinant dial d")
 ax.text(-2.9, 3.3, "round side: a complete elliptic affine sphere is an ELLIPSOID\n→ cubic form C = 0, no room for a third dial",
         color=EC, fontsize=11, weight="bold", va="top")
 ax.annotate("wall d = k²/4: a complete improper affine sphere is a PARABOLOID\n→ C = 0 (Jörgens, Calabi, Pogorelov)", (2.3, 1.3225),

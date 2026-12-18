@@ -76,7 +76,7 @@ What's ours is only where things sit on the repo's own map. The one physics limi
 - **The same algebra carries two different physical dials.**
   - On spacetime, ∘ₖ is velocity addition: the signature label κ₂ = −1/c² (repo coordinate a = 2u/(1 − u), k = 1 at c = 1).
   - On momentum space, ∘ₖ is κ-Poincaré's law with k = −1/κ.
-- **DSR keeps the first dial and adds the second,** which amounts to a curvature dial for momentum space (de Sitter, radius κ). So DSR is a third Cayley–Klein-style dial, sitting on momentum space instead of spacetime. That reading is the published one (Kowalski-Glikman), not ours.
+- **DSR keeps the first dial and adds the second,** which amounts to a curvature for momentum space (de Sitter, radius κ). So DSR is a third Cayley–Klein-style dial, sitting on momentum space instead of spacetime. That reading is the published one (Kowalski-Glikman), not ours.
 
 ## 6. What's ours, and is it a lead?
 

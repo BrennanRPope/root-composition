@@ -1,7 +1,7 @@
 """fluid_lens: look at a setting through the law a o_k b = a + b + k*ab as a fluid, do ordinary math there,
 and translate the answer back.  First version (Nov 29, 2026), numpy only.
 
-Plain names: the scaling dial k (affine name: homothety dial), the wall -1/k, the lift 1 + k*a.
+Plain names: the scaling dial k (affine name: trace dial), the wall -1/k, the lift 1 + k*a.
 
 Layer 1, things that compose by the law (redshifts, Doppler or growth factors):
     into(a, k)            -> phi = ln(1 + k a)/k   (the law's own coordinate; composition becomes a plain sum)

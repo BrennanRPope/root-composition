@@ -15,7 +15,7 @@ PASS A8 Einstein's velocity addition is k = 0, d = -1/c^2; in units with c = 1, 
     c3 = -k**3*s*(s - 1)/12
     c4 = k**4*s*(s - 1)*(s + 4)/144
     c5 = -k**5*s*(s - 1)*(5*s**2 + 15*s + 22)/2880
-PASS B1 c1 = s*k: the rung-s law's own homothety reading is s times the base k
+PASS B1 c1 = s*k: the rung-s law's own trace reading is s times the base k
 PASS B2 c_n = k^n f_n(s) for every n: k is the unit, s is unit-free
 PASS B3 every f_n (n >= 2) carries the factor s(s - 1): the rung laws meet the k line only at s = 0 (addition) and s = 1 (the law itself)  [f2 = s*(s - 1)/4]
 PASS B4 f3 and f4 share only the roots s = 0 and s = 1, so for every other s the rung law has a cubic or quartic term: it is not a (k, d) law  [f3 roots [0, 1], f4 roots [-4, 0, 1]]

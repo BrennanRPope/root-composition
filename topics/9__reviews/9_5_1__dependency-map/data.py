@@ -92,7 +92,7 @@ PREREQS = [
   "gr-bridges L2, using GW170817",
   "GW170817: -3e-15 < dc/c < 7e-16 (ApJL 848, L13); m_g < ~1e-23 eV (GWTC-3)"),
  ("O3","Observations","Small positive Lambda (de Sitter endpoint)","c","input",
-  "Lambda is the Cayley-Klein curvature dial in matrix chains; de Sitter is the rigid endpoint",
+  "Lambda is the Cayley-Klein curvature in matrix chains; de Sitter is the rigid endpoint",
   "numeric stability checks; the value Lambda * l_P^2 ~ 3e-122 is not addressed",
   "Levy-Nahas 1967; Bacry-Levy-Leblond 1968; Planck 2018"),
 ]

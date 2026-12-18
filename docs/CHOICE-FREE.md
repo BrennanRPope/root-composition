@@ -284,6 +284,29 @@ their checked versions are in the library.
   `OrderedFieldFacts.WholeNumbersUnbounded` (every element has a whole number at or above it, the field saying which);
   its doc comment names the Archimedean property as the familiar term. Brennan, on a call: "I want to avoid ego";
   "it's just too much ego in math right now". Its `Rat` instance swapped names on the to-do list.
+- **Dec 18, 2026: integrals, number curves and Γ's first steps in any ordered field** (batch A, pages 9.2.5.4.15 to
+  9.2.5.4.25). The rules of the integral, curves whose heights are numbers, areas out to infinity, Γ at whole numbers
+  and at fractions, the chain rule, Γ(s + 1) = s·Γ(s), Γ(kp/kq) = Γ(p/q), and powers t^(±p/q) now hold in any ordered
+  field with whole numbers above every element, with `constructive_linarith`, `constructive_ring` and the shared
+  facts in place of `grind`, `omega`, `push_cast` and core `Rat` lemmas. The split of an area at b no longer reads
+  the numerator and denominator of b (the shared grid of two fractions, `exists_common_grid`, now unused and kept at
+  `Rat`): a grid of [a, c] has an edge within one box of b, and moving an end of an interval moves its left sums by at
+  most a fixed multiple of the move (`leftSum_move_ends`). `OutwardAreas` takes its field as a parameter that defaults
+  to `Rat`, so pages that write it bare still mean the fractions of core Lean. Names whose statements mention only
+  whole numbers (`gammaConst_nonneg`, `natEnd_nonneg`, `fracOutward`, …) now ask for the field where it can't be read
+  off, so pages 9.2.5.4.29, 44, 52 and the move examples say `(α := Rat)` or `(1 : Rat)` there. 313 names came off.
+- **Dec 18, 2026: batch C, Γ(1/2)², Beta and Watson (pages 9.2.5.4.35 to 40 and 47 to 51;
+  [CHOICE-FREE-BATCHES.md](CHOICE-FREE-BATCHES.md)).** Every `grind`, `omega`, proof by contradiction, `push_cast`,
+  `exact_mod_cast` and arithmetic `simp` on these eleven pages is gone: `constructive_linarith` and
+  `constructive_ring` do the arithmetic, field identities are closed by multiplying the inverse's own law
+  (`p·p⁻¹ = 1`) by the cofactor the identity needs, casts go through core's `Semiring.natCast_*`, and core `Rat`
+  lemmas became their `OrderedFieldFacts` namesakes (all but six, where `Rat` is fixed by a statement upstream). What
+  holds in any ordered field now says so: the angle rate, the turned slope and its bounds, the area near one box, the
+  bracket helpers (telescopes, scalings, `Within`), the rising-times-falling surface and its two-way grid telescope,
+  the ends of a root, Watson's powers, Beta's doubling ends and far constant. Order facts of `max` and `min` that the
+  pages needed were parked on page 9.2.5.4.37 (`HalfSquare.le_max_left` and six more) for the shared facts. The rest
+  of these pages still reach choice only through upstream pages on `Rat` (Gregory's sums, box areas, Γ's shells,
+  exp, log and powers of numbers). Count: 109 names off the list.
 - **Dec 18, 2026: Stirling, Wallis and sinh (batch E, pages 9.2.5.4.41 to 9.2.5.4.46; 51 names off).** Every
   `grind`, `push_cast`, `exact_mod_cast`, `by_cases` and core `Rat` lemma on these pages is gone: the proofs use
   `constructive_linarith`, `constructive_ring`, `OrderedFieldFacts` and, where a step multiplies an equation by a

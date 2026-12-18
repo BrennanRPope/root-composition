@@ -71,7 +71,7 @@ theorem tailArea_near (j : Nat) :
     intro n
     have h1 := hb.1 n
     have h2 := (exp (-X)).lo_le_hi n
-    have h3 := expNegTailBound_nonneg j
+    have h3 := expNegTailBound_nonneg (α := Rat) j
     simp only [sub, add, neg, ofRat] at h1 ⊢
     grind
   · refine le_trans ?_ (add_le_add hA.2 (le_refl _))
@@ -85,7 +85,7 @@ theorem tailArea_near (j : Nat) :
 def tailOutward : OutwardAreas where
   area := tailArea X hX
   tail j := 2 * expNegTailBound j
-  tail_nonneg j := by have := expNegTailBound_nonneg j; grind
+  tail_nonneg j := by have := expNegTailBound_nonneg (α := Rat) j; grind
   tail_small := expNegTailBound_small
   settle := settle_of_shared_bound (tailArea X hX) (exp (-X)) expNegTailBound expNegTailBound_shrinks
     (tailArea_near X hX)
@@ -96,7 +96,7 @@ theorem area_under_exp_neg_from_point_to_infinity : (tailOutward X hX).toInfinit
   apply yield_area_to_infinity_equal_by_shrinking_bound_with_tail_bound
   intro j
   have h := tailArea_near X hX j
-  have h0 := expNegTailBound_nonneg j
+  have h0 := expNegTailBound_nonneg (α := Rat) j
   constructor
   · refine le_trans h.1 (add_le_add (le_refl _) ?_)
     intro n; show expNegTailBound j ≤ 2 * expNegTailBound j; grind

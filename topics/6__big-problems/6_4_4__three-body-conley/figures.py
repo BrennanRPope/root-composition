@@ -165,7 +165,7 @@ ax[1].plot(mu, np.tanh(mu / 2), color=RD, lw=2, label='hyperbolic: x = tanh(μ/2
 ax[1].set_xlabel('angle θ  or  log-multiplier μ of one pair'); ax[1].set_ylabel('dial coordinate x'); ax[1].set_ylim(-3, 3)
 ax[1].legend(fontsize=8, loc='upper left'); ax[1].set_title('Iterating a pair = composing in a dial law')
 ax[2].axis('off')
-txt = ('Each Floquet pair carries its own curvature dial:\n\n'
+txt = ('Each Floquet pair carries its own determinant dial:\n\n'
        '   elliptic pair   →  d = +1  →  2 − trace > 0  →  factor +1\n'
        '   hyperbolic pair →  d = −1  →  2 − trace < 0  →  factor −1\n\n'
        'The fixed-point index is the PRODUCT of the factors.\n\n'

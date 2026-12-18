@@ -9,7 +9,7 @@
 
   Divisions are cleared, so every statement is a ring identity. Nothing here touches the zeros of zeta.
 
-  1. Height s with homothety k: the homothety log l_k(X) = (1 − X^(−k))/k turns × into the circle
+  1. Height s with trace dial k: the trace log l_k(X) = (1 − X^(−k))/k turns × into the circle
      operation at −k and undoes each prime factor of the prime cube exactly; the hypernatural log
      at height s = 1 + k has the same bend, and the third-order gap is k(k + 1)/12, so the two bends
      meet only at k = 0 and k = −1.
@@ -28,7 +28,7 @@ set_option linter.unusedSectionVars false
 section Ring
 variable {R : Type} [Lean.Grind.CommRing R]
 
-/-! ## 1. Height s with homothety k -/
+/-! ## 1. Height s with trace dial k -/
 
 /-- With a = X^(−k), b = Y^(−k), k·l_k(XY) = 1 − ab and k·l_k(X) = 1 − a. The product law
     k·l(XY) = k·l(X) + k·l(Y) − (k·l(X))(k·l(Y)) is the circle operation at −k, cleared of k. -/
@@ -36,10 +36,10 @@ theorem lk_product (a b : R) :
     1 - a * b = (1 - a) + (1 - b) - (1 - a) * (1 - b) := by grind
 
 /-- One prime factor of the prime cube: X = (1 − k u)^(−1/k), so X^(−k) = 1 − k u and
-    k·l_k(X) = 1 − (1 − k u) = k u. The homothety log returns u = p^(−s) exactly. -/
+    k·l_k(X) = 1 − (1 − k u) = k u. The trace log returns u = p^(−s) exactly. -/
 theorem lk_factor (k u : R) : 1 - (1 - k * u) = k * u := by grind
 
-/-- Third-order coefficients: the hypernatural log at height s has s²/4 + s/12, the homothety log
+/-- Third-order coefficients: the hypernatural log at height s has s²/4 + s/12, the trace log
     has (k² + 3k + 2)/6. At s = 1 + k (same bend) their gap, times 12, is k(k + 1). -/
 theorem bends_meet_twice (k : R) :
     3 * ((1 + k) * (1 + k)) + (1 + k) - 2 * (k * k + 3 * k + 2) = k * (k + 1) := by grind
@@ -56,7 +56,7 @@ theorem qmulti_21 (q : R) :
     (1 - q) * (1 - q * q) * (1 - q * q * q)
       = ((1 - q) * (1 - q * q)) * (1 - q) * (1 + q + q * q) := by grind
 
-/-- Necklace step at N = 2: log of a homothety cube at dial c has p^(−2s)-coefficient c²/2, and
+/-- Necklace step at N = 2: log of a trace cube at dial c has p^(−2s)-coefficient c²/2, and
     zeta(s)^c · zeta(2s)^M(c,2) supplies c/2 + M with 2M = c² − c. -/
 theorem necklace_two (c : R) : c + (c * c - c) = c * c := by grind
 

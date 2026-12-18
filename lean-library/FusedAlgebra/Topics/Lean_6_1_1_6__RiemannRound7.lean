@@ -61,7 +61,7 @@ theorem cyclotomic_six (t : R) :
     t + (t * t - t) + (t * t * t - t) + (t * t * t * t * t * t - t * t * t - t * t + t)
       = t * t * t * t * t * t := by grind
 
-/-! ## 3. Solved shapes through the curvature dial -/
+/-! ## 3. Solved shapes through the determinant dial (was: curvature dial, then quadratic dial) -/
 
 /-- 4d(1 + k u + d u²) = (2 d u + k)² + (4d − k²): with Δ = k² − 4d < 0 the factor is a sum of a
     square and a positive constant, and its two roots are conjugate with product 1/d, i.e. on |u| = d^(−1/2). -/

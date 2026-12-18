@@ -259,7 +259,7 @@ check("F3 p = 2 closed form e^(pi/4)(1 + erf(sqrt(pi)/2))", abs(e2 - sum(orthant
       f"{e2:.10f}")
 
 # ---------------------------------------------------------------------------
-# G. e along the homothety dial k: the cube cut by the o_k-ball  {x1 o_k ... o_k xn <= 1}
+# G. e along the trace dial k: the cube cut by the o_k-ball  {x1 o_k ... o_k xn <= 1}
 # ---------------------------------------------------------------------------
 def E_k(kv):
     return (1 + kv) ** (1 / kv) + kv / (1 + kv)

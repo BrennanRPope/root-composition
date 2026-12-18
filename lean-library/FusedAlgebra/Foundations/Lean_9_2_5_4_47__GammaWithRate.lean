@@ -38,17 +38,26 @@ open CircleOp.E Moves
 
 theorem gridSum_mul_left {a b : Rat} (c : Rat) (h : Rat → Rat → Rat) (n : Nat) :
     gridSum a b (fun x y => c * h x y) n = c * gridSum a b h n := by
-  unfold gridSum; rw [← rsum_mul]; apply rsum_congr; intro k _; grind
+  unfold gridSum; rw [← rsum_mul]; apply rsum_congr; intro k _; dsimp only; constructive_ring
+
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
 
 /-- An ε shared out against a bound H ≥ 0: ε/(2(H + 1)) is above 0 and H times it is at most ε/2. -/
-theorem share_against {H ε : Rat} (hH : 0 ≤ H) (hε : 0 < ε) :
+theorem share_against {H ε : α} (hH : 0 ≤ H) (hε : 0 < ε) :
     0 < ε * (2 * (H + 1))⁻¹ ∧ H * (ε * (2 * (H + 1))⁻¹) ≤ ε / 2 := by
-  have hd : 0 < 2 * (H + 1) := by grind
-  have i : (2 * (H + 1)) * (2 * (H + 1))⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
-  have p : 0 < ε * (2 * (H + 1))⁻¹ := Rat.mul_pos hε (inv_pos_rat hd)
+  have hd : 0 < 2 * (H + 1) := by constructive_linarith
+  have i : (2 * (H + 1)) * (2 * (H + 1))⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hd)
+  have p : 0 < ε * (2 * (H + 1))⁻¹ := OrderedFieldFacts.mul_pos hε (OrderedFieldFacts.inv_pos_of_pos hd)
   refine ⟨p, ?_⟩
-  have e : (H + 1) * (ε * (2 * (H + 1))⁻¹) = ε / 2 := by grind
-  grind
+  have e : (H + 1) * (ε * (2 * (H + 1))⁻¹) = ε / 2 := by
+    have k : ε / 2 * ((2 * (H + 1)) * (2 * (H + 1))⁻¹) = ε / 2 * 1 := by rw [i]
+    constructive_linarith
+  constructive_linarith
+
+end Generic
 
 /-- K times x, x below Y plus t: K·x is below K·Y plus (K's first upper cut)·t. -/
 theorem mul_le_add_of_le_add {K X Y : Bracket Rat} {t : Rat} (hK : ofRat (0 : Rat) ≤ K) (ht : 0 ≤ t) (h : X ≤ add Y (ofRat t)) :
@@ -74,7 +83,7 @@ def scaledHeights : BoxHeights a b where
   floor m x y := max (K.lo m) 0 * R.floor m x y
   ceiling m x y := K.hi m * R.ceiling m x y
   floor_ok m x y hx hxy hy t ht h1 h2 :=
-    le_trans (mul_ofRat _ _).2 (bracket_mul_le_mul_of_nonneg (fun _ => by show (0 : Rat) ≤ max _ 0; grind)
+    le_trans (mul_ofRat _ _).2 (bracket_mul_le_mul_of_nonneg (fun _ => HalfSquare.le_max_right _ _)
       (fun _ => RisingFallingPrecision.floor_nonneg R m x y) (RisingFalling.ofRat_max_lo_le K hK m)
       (R.floor_ok m x y hx hxy hy t ht h1 h2))
   ceiling_ok m x y hx hxy hy t ht h1 h2 :=
@@ -83,7 +92,7 @@ def scaledHeights : BoxHeights a b where
   closes ε hε := by
     have H0 : 0 ≤ K.hi 0 := hK 0
     have C0 : 0 ≤ gridSum a b (R.ceiling 0) 0 :=
-      Rat.le_trans (gridSum_nonneg_of R.le _ 0 (RisingFallingPrecision.floor_nonneg R 0))
+      OrderedFieldFacts.le_trans (gridSum_nonneg_of R.le _ 0 (RisingFallingPrecision.floor_nonneg R 0))
         (R.toBoxHeights.grid_floor_le_grid_ceiling 0 0 0 0)
     obtain ⟨δp, δH⟩ := share_against H0 hε
     obtain ⟨ηp, ηC⟩ := share_against C0 hε
@@ -103,14 +112,17 @@ def scaledHeights : BoxHeights a b where
     have hh : K.hi (max m1 NK) ≤ K.hi 0 := hi_anti K (Nat.zero_le _)
     have hh0 : 0 ≤ K.hi (max m1 NK) := hK _
     have hl := K.lo_le_hi (max m1 NK)
+    have ml := HalfSquare.le_max_right (K.lo (max m1 NK)) 0
+    have ml' := HalfSquare.le_max_left (K.lo (max m1 NK)) 0
+    have mh := HalfSquare.max_le hl hh0
     have p1 := mul_le_mul_of_nonneg hh0 hh (show 0 ≤ gridSum a b (R.ceiling (max m1 NK)) n -
-      gridSum a b (R.floor (max m1 NK)) n by grind) (show _ ≤ ε * (2 * (K.hi 0 + 1))⁻¹ by grind)
-    have p2 := mul_le_mul_of_nonneg (show 0 ≤ K.hi (max m1 NK) - max (K.lo (max m1 NK)) 0 by grind)
-      (show K.hi (max m1 NK) - max (K.lo (max m1 NK)) 0 ≤ ε * (2 * (gridSum a b (R.ceiling 0) 0 + 1))⁻¹ by grind)
+      gridSum a b (R.floor (max m1 NK)) n by constructive_linarith) (show _ ≤ ε * (2 * (K.hi 0 + 1))⁻¹ by constructive_linarith)
+    have p2 := mul_le_mul_of_nonneg (show 0 ≤ K.hi (max m1 NK) - max (K.lo (max m1 NK)) 0 by constructive_linarith)
+      (show K.hi (max m1 NK) - max (K.lo (max m1 NK)) 0 ≤ ε * (2 * (gridSum a b (R.ceiling 0) 0 + 1))⁻¹ by constructive_linarith)
       F0 FC'
     have p3 : (K.hi (max m1 NK) - max (K.lo (max m1 NK)) 0) * gridSum a b (R.floor (max m1 NK)) n ≤
         ε * (2 * (gridSum a b (R.ceiling 0) 0 + 1))⁻¹ * gridSum a b (R.ceiling 0) 0 := p2
-    grind
+    constructive_linarith
 
 /-- **The rising-falling setting of yield equal area of scaled curve and scaled area** (the move is on page
     9.2.5.4.19; this setting takes a number K, not only a fraction).
@@ -131,7 +143,7 @@ theorem yield_equal_area_of_scaled_curve_and_scaled_area_of_rising_falling :
   constructor
   · show ofRat (gridSum a b (fun x y => max (K.lo m) 0 * R.floor m x y) n) ≤ _
     rw [gridSum_mul_left]
-    exact le_trans (mul_ofRat _ _).2 (bracket_mul_le_mul_of_nonneg (fun _ => by show (0 : Rat) ≤ max _ 0; grind)
+    exact le_trans (mul_ofRat _ _).2 (bracket_mul_le_mul_of_nonneg (fun _ => HalfSquare.le_max_right _ _)
       (fun _ => F0) (RisingFalling.ofRat_max_lo_le K hK m) G.1)
   · show _ ≤ ofRat (gridSum a b (fun x y => K.hi m * R.ceiling m x y) n)
     rw [gridSum_mul_left]
@@ -142,13 +154,20 @@ end ScaledCurve
 
 /-! ## Stretching the ruler by c -/
 
+section LinearIn
+open Lean.Grind
+variable {𝔽 : Type} [Field 𝔽] [LE 𝔽] [LT 𝔽] [Std.IsLinearOrder 𝔽] [Std.LawfulOrderLT 𝔽] [OrderedRing 𝔽]
+  [DecidableLE 𝔽]
+
+theorem linear_in {α β c : 𝔽} (hc : 0 < c) {u : 𝔽} (hu : α ≤ u ∧ u ≤ β) : c * α ≤ c * u ∧ c * u ≤ c * β :=
+  ⟨OrderedFieldFacts.mul_le_mul_of_nonneg_left hu.1 (OrderedFieldFacts.le_of_lt hc),
+    OrderedFieldFacts.mul_le_mul_of_nonneg_left hu.2 (OrderedFieldFacts.le_of_lt hc)⟩
+
+end LinearIn
+
 section LinearMap
 
 variable {α β c : Rat} (hc : 0 < c) (hαβ : α ≤ β) (T : RisingFalling (c * α) (c * β))
-
-include hc in
-theorem linear_in {u : Rat} (hu : α ≤ u ∧ u ≤ β) : c * α ≤ c * u ∧ c * u ≤ c * β :=
-  ⟨Rat.mul_le_mul_of_nonneg_left hu.1 (Rat.le_of_lt hc), Rat.mul_le_mul_of_nonneg_left hu.2 (Rat.le_of_lt hc)⟩
 
 /-- **The height pulled back along t = c·u**: rising part R(cu), falling part F(cu), on [α, β]. -/
 def linearPullback : RisingFalling α β where
@@ -157,11 +176,11 @@ def linearPullback : RisingFalling α β where
   falling u hu := T.falling (c * u) (linear_in hc hu)
   rising_nonneg _ _ := T.rising_nonneg _ _
   falling_nonneg _ _ := T.falling_nonneg _ _
-  rises _ _ _ _ hxy := T.rises _ _ _ _ (Rat.mul_le_mul_of_nonneg_left hxy (Rat.le_of_lt hc))
-  falls _ _ _ _ hxy := T.falls _ _ _ _ (Rat.mul_le_mul_of_nonneg_left hxy (Rat.le_of_lt hc))
+  rises _ _ _ _ hxy := T.rises _ _ _ _ (OrderedFieldFacts.mul_le_mul_of_nonneg_left hxy (OrderedFieldFacts.le_of_lt hc))
+  falls _ _ _ _ hxy := T.falls _ _ _ _ (OrderedFieldFacts.mul_le_mul_of_nonneg_left hxy (OrderedFieldFacts.le_of_lt hc))
 
 theorem boxPoint_scale (a b c : Rat) (n k : Nat) : boxPoint (c * a) (c * b) n k = c * boxPoint a b n k := by
-  simp only [boxPoint]; rw [boxWidth_scale]; grind
+  simp only [boxPoint]; rw [boxWidth_scale]; constructive_linarith
 
 /-- On the stretched grid every floor box is c times as wide and just as high. -/
 theorem floor_sum_scale (m n : Nat) :
@@ -173,7 +192,7 @@ theorem floor_sum_scale (m n : Nat) :
   unfold RisingFalling.floor
   rw [loAt_of hx, loAt_of hy, loAt_of (linear_in hc hx), loAt_of (linear_in hc hy)]
   simp only [linearPullback]
-  grind
+  constructive_linarith
 
 /-- On the stretched grid every ceiling box is c times as wide and just as high. -/
 theorem ceiling_sum_scale (m n : Nat) :
@@ -185,7 +204,7 @@ theorem ceiling_sum_scale (m n : Nat) :
   unfold RisingFalling.ceiling
   rw [hiAt_of hx, hiAt_of hy, hiAt_of (linear_in hc hx), hiAt_of (linear_in hc hy)]
   simp only [linearPullback]
-  grind
+  constructive_linarith
 
 /-- **The linear setting of yield equal area by substitution** (the move is on page 9.2.5.4.36).
 
@@ -205,9 +224,9 @@ theorem yield_equal_area_by_substitution_of_rising_falling_linear_map :
   have G := grid_sums_around_area (linearPullback hc hαβ T) n m
   constructor
   · show ofRat (gridSum (c * α) (c * β) (T.floor m) n) ≤ _
-    rw [floor_sum_scale hc hαβ T]; exact ofRat_le_scale (Rat.le_of_lt hc) G.1
+    rw [floor_sum_scale hc hαβ T]; exact ofRat_le_scale (OrderedFieldFacts.le_of_lt hc) G.1
   · show _ ≤ ofRat (gridSum (c * α) (c * β) (T.ceiling m) n)
-    rw [ceiling_sum_scale hc hαβ T]; exact scale_le_ofRat (Rat.le_of_lt hc) G.2
+    rw [ceiling_sum_scale hc hαβ T]; exact scale_le_ofRat (OrderedFieldFacts.le_of_lt hc) G.2
 
 end LinearMap
 
@@ -231,14 +250,14 @@ theorem scaled_settle (j m : Nat) (h : j ≤ m) :
 def scaledOutward : OutwardAreas where
   area := B
   tail j := K.hi 0 * A.tail j
-  tail_nonneg j := Rat.mul_nonneg (hK 0) (A.tail_nonneg j)
+  tail_nonneg j := OrderedFieldFacts.mul_nonneg (hK 0) (A.tail_nonneg j)
   tail_small ε hε := by
     obtain ⟨p, hp⟩ := share_against (hK 0) hε
     obtain ⟨j, hj⟩ := A.tail_small _ p
     refine ⟨j, ?_⟩
-    have := Rat.mul_le_mul_of_nonneg_left hj (hK 0)
+    have := OrderedFieldFacts.mul_le_mul_of_nonneg_left hj (hK 0)
     have := A.tail_nonneg j
-    grind
+    constructive_linarith
   settle := scaled_settle K hK A B hB
 
 /-- **The outward-area setting of yield equal area of scaled curve and scaled area** (the move is on page
@@ -271,15 +290,15 @@ def rateFalling (c t : Rat) : Bracket Rat := mul (ofRat t⁻¹) (exp (-(c * t)))
 
 include hc in
 theorem rateFalling_nonneg {t : Rat} (ht : 0 < t) : ofRat (0 : Rat) ≤ rateFalling c t :=
-  zero_le_mul (fun _ => yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt ht))
-    (exp_neg_between_zero_and_two_over (c * t) (Rat.mul_nonneg (Rat.le_of_lt hc) (Rat.le_of_lt ht))).1
+  zero_le_mul (fun _ => yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt ht))
+    (exp_neg_between_zero_and_two_over (c * t) (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt hc) (OrderedFieldFacts.le_of_lt ht))).1
 
 include hc in
 theorem rateFalling_falls {x y : Rat} (hx : 0 < x) (hxy : x ≤ y) : rateFalling c y ≤ rateFalling c x :=
-  bracket_mul_le_mul_of_nonneg (fun _ => yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt (lt_le_trans hx hxy)))
-    (exp_neg_between_zero_and_two_over (c * y) (Rat.mul_nonneg (Rat.le_of_lt hc) (Rat.le_of_lt (lt_le_trans hx hxy)))).1
+  bracket_mul_le_mul_of_nonneg (fun _ => yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt (lt_le_trans hx hxy)))
+    (exp_neg_between_zero_and_two_over (c * y) (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt hc) (OrderedFieldFacts.le_of_lt (lt_le_trans hx hxy)))).1
     (fun _ => inv_le_inv_of_le hx hxy)
-    (exp_neg_antitone (Rat.mul_nonneg (Rat.le_of_lt hc) (Rat.le_of_lt hx)) (Rat.mul_le_mul_of_nonneg_left hxy (Rat.le_of_lt hc)))
+    (exp_neg_antitone (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_of_lt hc) (OrderedFieldFacts.le_of_lt hx)) (OrderedFieldFacts.mul_le_mul_of_nonneg_left hxy (OrderedFieldFacts.le_of_lt hc)))
 
 /-- **Γ's height with a rate c**, t^(s−1)·e^(−ct) on [a, b], 0 < a: rising t^s times falling e^(−ct)/t. -/
 def gammaRateShape {a b : Rat} (ha : 0 < a) (hab : a ≤ b) : RisingFalling a b where
@@ -305,17 +324,14 @@ theorem powOfNumber_mul_base {u : Rat} (hu : 0 < u) (h : 0 < c * u) :
 def rateConst : Bracket Rat := mul (powOfNumber c hc S) (ofRat c⁻¹)
 
 theorem rateConst_nonneg : ofRat (0 : Rat) ≤ rateConst S hc :=
-  zero_le_mul (expOfNumber_nonneg _) (fun _ => yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt hc))
+  zero_le_mul (expOfNumber_nonneg _) (fun _ => yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt hc))
 
 /-- Γ's height read at cu is c^s/c times the height with rate c at u. -/
 theorem gamma_height_at_scaled {u : Rat} (hu : 0 < u) (h : 0 < c * u) :
     mul (powOfNumber (c * u) h S) (fallingPart (c * u)) ≈
       mul (rateConst S hc) (mul (powOfNumber u hu S) (rateFalling c u)) := by
   have ei : (c * u)⁻¹ = c⁻¹ * u⁻¹ := by
-    have i1 : c * c⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
-    have i2 : u * u⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
-    have i3 : (c * u) * (c * u)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
-    grind
+    rw [OrderedFieldFacts.inv_mul_rev]; constructive_ring
   have fp : fallingPart (c * u) ≈ mul (ofRat c⁻¹) (rateFalling c u) := by
     unfold fallingPart rateFalling
     rw [ei]
@@ -340,7 +356,7 @@ theorem gamma_piece_equal_scaled_rate_piece {a b : Rat} (ha : 0 < a) (hab : a �
       gamma_height_at_scaled S hc (pos_of_ge ha hu.1) (pos_of_ge h1 (linear_in hc hu).1))
   have Sc := yield_equal_area_of_scaled_curve_and_scaled_area_of_rising_falling (rateConst S hc) (rateConst_nonneg S hc)
     (gammaRateShape S hS hc ha hab)
-  have i1 : c * c⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
+  have i1 : c * c⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
   refine equal_trans L (equal_trans (equal_symm (mul_ofRat_equal_scale c _))
     (equal_trans (mul_congr (equal_refl _) (equal_trans Hs Sc)) ?_))
   -- c · ((Pc · c⁻¹) · R) ≈ Pc · R
@@ -371,11 +387,11 @@ theorem pow_neg_mul_pow : mul (powOfNumber c hc (neg S)) (powOfNumber c hc S) �
     (equal_trans (powOfNumber_congr c hc (equal_trans (add_comm _ _) (sub_self S))) (powOfNumber_zero_equal_one c hc))
 
 include hc in
-theorem inner_rate_pos (j : Nat) : 0 < innerEnd j * c⁻¹ := Rat.mul_pos (innerEnd_pos j) (inv_pos_rat hc)
+theorem inner_rate_pos (j : Nat) : 0 < innerEnd j * c⁻¹ := OrderedFieldFacts.mul_pos (innerEnd_pos j) (inv_pos_rat hc)
 
 include hc in
 theorem inner_le_outer_rate (j : Nat) : innerEnd j * c⁻¹ ≤ outerEnd j * c⁻¹ :=
-  Rat.mul_le_mul_of_nonneg_right (innerEnd_le_outerEnd j) (Rat.le_of_lt (inv_pos_rat hc))
+  OrderedFieldFacts.mul_le_mul_of_nonneg_right (innerEnd_le_outerEnd j) (OrderedFieldFacts.le_of_lt (inv_pos_rat hc))
 
 /-- The area under t^(s−1)·e^(−ct) out to step j: from 2^(−(j+1))/c to (j + 1)/c. -/
 def gammaRateStep (j : Nat) : Bracket Rat :=
@@ -386,12 +402,14 @@ include hσ in
 theorem gammaRateStep_equal (j : Nat) :
     gammaRateStep S hσ0 hσ hc j ≈ mul (powOfNumber c hc (neg S)) (gammaStep S (zero_le_of_above hσ0 hσ) j) := by
   have hS := zero_le_of_above hσ0 hσ
-  have i1 : c * c⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
+  have i1 : c * c⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
   have P := gamma_piece_equal_scaled_rate_piece S hS hc (inner_rate_pos hc j) (inner_le_outer_rate hc j)
-    (Rat.mul_pos hc (inner_rate_pos hc j)) (Rat.mul_le_mul_of_nonneg_left (inner_le_outer_rate hc j) (Rat.le_of_lt hc))
-  have E := gammaPiece_ends (S := S) (hS := hS) (show c * (innerEnd j * c⁻¹) = innerEnd j by grind)
-    (show c * (outerEnd j * c⁻¹) = outerEnd j by grind) (Rat.mul_pos hc (inner_rate_pos hc j))
-    (Rat.mul_le_mul_of_nonneg_left (inner_le_outer_rate hc j) (Rat.le_of_lt hc)) (innerEnd_pos j) (innerEnd_le_outerEnd j)
+    (OrderedFieldFacts.mul_pos hc (inner_rate_pos hc j)) (OrderedFieldFacts.mul_le_mul_of_nonneg_left (inner_le_outer_rate hc j) (OrderedFieldFacts.le_of_lt hc))
+  have E := gammaPiece_ends (S := S) (hS := hS) (show c * (innerEnd j * c⁻¹) = innerEnd j by
+      rw [show c * (innerEnd j * c⁻¹) = innerEnd j * (c * c⁻¹) by constructive_ring, i1, OrderedFieldFacts.mul_one])
+    (show c * (outerEnd j * c⁻¹) = outerEnd j by
+      rw [show c * (outerEnd j * c⁻¹) = outerEnd j * (c * c⁻¹) by constructive_ring, i1, OrderedFieldFacts.mul_one]) (OrderedFieldFacts.mul_pos hc (inner_rate_pos hc j))
+    (OrderedFieldFacts.mul_le_mul_of_nonneg_left (inner_le_outer_rate hc j) (OrderedFieldFacts.le_of_lt hc)) (innerEnd_pos j) (innerEnd_le_outerEnd j)
   have G : gammaStep S hS j ≈ mul (powOfNumber c hc S) (gammaRateStep S hσ0 hσ hc j) := equal_trans (equal_symm E) P
   refine equal_symm (equal_trans (mul_congr (equal_refl _) G) ?_)
   refine equal_trans (equal_symm (mul_assoc _ _ _)) ?_
