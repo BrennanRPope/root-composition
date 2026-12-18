@@ -27,6 +27,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace DialSweep
 open CircleOp LinearAlgebraCirc
@@ -40,11 +41,11 @@ variable {R : Type} [Lean.Grind.CommRing R]
 
 theorem scale2 (k : R) (x y : M2 R) :
     M2.smul k (M2.circK k x y) = M2.circ (M2.smul k x) (M2.smul k y) := by
-  apply M2.ext' <;> simp only [M2.smul, M2.circK, M2.circ, M2.add, M2.mul] <;> grind
+  apply M2.ext' <;> simp only [M2.smul, M2.circK, M2.circ, M2.add, M2.mul] <;> constructive_ring
 
 theorem scale3 (k : R) (x y : M3 R) :
     M3.smul k (M3.circK k x y) = M3.circ (M3.smul k x) (M3.smul k y) := by
-  apply M3.ext' <;> simp only [M3.smul, M3.circK, M3.circ, M3.add, M3.mul] <;> grind
+  apply M3.ext' <;> simp only [M3.smul, M3.circK, M3.circ, M3.add, M3.mul] <;> constructive_ring
 
 /-! ## 2. The dial is the characteristic polynomial -/
 
@@ -57,17 +58,17 @@ def charpoly3 (x : M3 R) (t : R) : R :=
 /-- k = −1 is the characteristic polynomial at 1 (Fredholm's λ is −k). -/
 theorem det_one_sub_2 (x : M2 R) :
     M2.det (M2.add M2.one (M2.smul (-1) x)) = charpoly2 x 1 := by
-  rw [M2.det_one_add_smul]; unfold charpoly2; grind
+  rw [M2.det_one_add_smul]; unfold charpoly2; constructive_ring
 
 theorem det_one_sub_3 (x : M3 R) :
     M3.det (M3.add M3.one (M3.smul (-1) x)) = charpoly3 x 1 := by
-  rw [M3.det_one_add_smul]; unfold charpoly3; grind
+  rw [M3.det_one_add_smul]; unfold charpoly3; constructive_ring
 
 /-- The top of the dial: det(I + kA) − k³·det A has only lower powers of k. -/
 theorem det_top (k : R) (x : M3 R) :
     M3.det (M3.add M3.one (M3.smul k x)) - k * k * k * M3.det x
       = 1 + k * M3.tr x + k * k * M3.e2 x := by
-  rw [M3.det_one_add_smul]; grind
+  rw [M3.det_one_add_smul]; constructive_ring
 
 /-! ## 3. Rotations at k = −1 -/
 
@@ -84,60 +85,60 @@ def dialU (k q : R) : M2 R := ⟨0, -q, 1, k⟩
 
 theorem dialU_sq (k q : R) :
     M2.mul (dialU k q) (dialU k q) = M2.sub (M2.smul k (dialU k q)) (M2.smul q M2.one) := by
-  apply M2.ext' <;> simp only [M2.mul, M2.sub, M2.smul, M2.one, dialU] <;> grind
+  apply M2.ext' <;> simp only [M2.mul, M2.sub, M2.smul, M2.one, dialU] <;> constructive_ring
 
 /-- (I + aU)(I + bU) = (1 − q·ab)·I + (a + b + k·ab)·U: the landscape law, lifted. -/
 theorem dial_product (k q a b : R) :
     M2.mul (M2.add M2.one (M2.smul a (dialU k q))) (M2.add M2.one (M2.smul b (dialU k q)))
       = M2.add (M2.smul (1 - q * a * b) M2.one) (M2.smul (a + b + k * a * b) (dialU k q)) := by
-  apply M2.ext' <;> simp only [M2.mul, M2.add, M2.smul, M2.one, dialU] <;> grind
+  apply M2.ext' <;> simp only [M2.mul, M2.add, M2.smul, M2.one, dialU] <;> constructive_ring
 
 /-- det(I + aU) = 1 + k·a + q·a², the landscape's wall polynomial. -/
 theorem dial_det (k q a : R) :
     M2.det (M2.add M2.one (M2.smul a (dialU k q))) = 1 + k * a + q * a * a := by
-  simp only [M2.det, M2.add, M2.smul, M2.one, dialU]; grind
+  simp only [M2.det, M2.add, M2.smul, M2.one, dialU]; constructive_ring
 
 /-- With eigenvalues λ₁, λ₂ (k = λ₁ + λ₂, q = λ₁λ₂) the walls are a = −1/λᵢ. -/
 theorem dial_det_eigen (l1 l2 a : R) :
     M2.det (M2.add M2.one (M2.smul a (dialU (l1 + l2) (l1 * l2)))) = (1 + a * l1) * (1 + a * l2) := by
-  rw [dial_det]; grind
+  rw [dial_det]; constructive_ring
 
 /-- The three countries are the sign of the discriminant, the squared eigenvalue gap. -/
 theorem dial_discriminant (l1 l2 : R) :
     (l1 + l2) * (l1 + l2) - 4 * (l1 * l2) = (l1 - l2) * (l1 - l2) := by
-  grind
+  constructive_ring
 
 /-- The "or" line: a wall at certainty a = 1 exactly when 1 + k + q = 0. -/
 theorem or_line (k q : R) : M2.det (M2.add M2.one (M2.smul 1 (dialU k q))) = 1 + k + q := by
-  rw [dial_det]; grind
+  rw [dial_det]; constructive_ring
 
 /-- The pure unit U = [[0, κ], [1, 0]], U² = κ·I. -/
 def unitU (κ : R) : M2 R := ⟨0, κ, 1, 0⟩
 
 theorem unitU_sq (κ : R) : M2.mul (unitU κ) (unitU κ) = M2.smul κ M2.one := by
-  apply M2.ext' <;> simp only [M2.mul, M2.smul, M2.one, unitU] <;> grind
+  apply M2.ext' <;> simp only [M2.mul, M2.smul, M2.one, unitU] <;> constructive_ring
 
 /-- (I + aU)(I + bU) = (1 + κ·ab)·I + (a + b)·U: projected, (a + b)/(1 + κ·ab). -/
 theorem unit_product (κ a b : R) :
     M2.mul (M2.add M2.one (M2.smul a (unitU κ))) (M2.add M2.one (M2.smul b (unitU κ)))
       = M2.add (M2.smul (1 + κ * a * b) M2.one) (M2.smul (a + b) (unitU κ)) := by
-  apply M2.ext' <;> simp only [M2.mul, M2.add, M2.smul, M2.one, unitU] <;> grind
+  apply M2.ext' <;> simp only [M2.mul, M2.add, M2.smul, M2.one, unitU] <;> constructive_ring
 
 /-- κ = 1 (boosts): det(I + aU) = (1 − a)(1 + a), walls at the speed of light ±1. -/
 theorem boost_walls (a : R) :
     M2.det (M2.add M2.one (M2.smul a (unitU 1))) = (1 - a) * (1 + a) := by
-  simp only [M2.det, M2.add, M2.smul, M2.one, unitU]; grind
+  simp only [M2.det, M2.add, M2.smul, M2.one, unitU]; constructive_ring
 
 /-- κ = −1 (rotations): det(I + aU) = 1 + a², no real wall. -/
 theorem rotation_no_wall (a : R) :
     M2.det (M2.add M2.one (M2.smul a (unitU (-1)))) = 1 + a * a := by
-  simp only [M2.det, M2.add, M2.smul, M2.one, unitU]; grind
+  simp only [M2.det, M2.add, M2.smul, M2.one, unitU]; constructive_ring
 
 /-- κ = 0 (shears): det(I + aU) = 1, and the operation is plain addition. -/
 theorem shear_is_add (a b : R) :
     M2.mul (M2.add M2.one (M2.smul a (unitU 0))) (M2.add M2.one (M2.smul b (unitU 0)))
       = M2.add M2.one (M2.smul (a + b) (unitU 0)) := by
-  apply M2.ext' <;> simp only [M2.mul, M2.add, M2.smul, M2.one, unitU] <;> grind
+  apply M2.ext' <;> simp only [M2.mul, M2.add, M2.smul, M2.one, unitU] <;> constructive_ring
 
 /-! ## 5. A matrix weight inside the axioms -/
 
@@ -147,16 +148,16 @@ def kcirc (kk x y : M2 R) : M2 R := M2.add (M2.add x y) (M2.mul (M2.mul x kk) y)
 theorem kcirc_lift (kk x y : M2 R) :
     M2.add M2.one (M2.mul (kcirc kk x y) kk)
       = M2.mul (M2.add M2.one (M2.mul x kk)) (M2.add M2.one (M2.mul y kk)) := by
-  apply M2.ext' <;> simp only [kcirc, M2.add, M2.mul, M2.one] <;> grind
+  apply M2.ext' <;> simp only [kcirc, M2.add, M2.mul, M2.one] <;> constructive_ring
 
 theorem sylvester2 (x kk : M2 R) :
     M2.det (M2.add M2.one (M2.mul x kk)) = M2.det (M2.add M2.one (M2.mul kk x)) := by
-  simp only [M2.det, M2.add, M2.mul, M2.one]; grind
+  simp only [M2.det, M2.add, M2.mul, M2.one]; constructive_ring
 
 set_option maxHeartbeats 2000000 in
 theorem sylvester3 (x kk : M3 R) :
     M3.det (M3.add M3.one (M3.mul x kk)) = M3.det (M3.add M3.one (M3.mul kk x)) := by
-  simp only [M3.det, M3.add, M3.mul, M3.one]; grind
+  simp only [M3.det, M3.add, M3.mul, M3.one]; constructive_ring
 
 /-- The rank-one matrix u·vᵀ. -/
 def outer3 (u1 u2 u3 v1 v2 v3 : R) : M3 R :=
@@ -165,7 +166,7 @@ def outer3 (u1 u2 u3 v1 v2 v3 : R) : M3 R :=
 /-- A rank-one weight leaves no corner terms: det(I + u·vᵀ) = 1 + vᵀu. -/
 theorem rank_one3 (u1 u2 u3 v1 v2 v3 : R) :
     M3.det (M3.add M3.one (outer3 u1 u2 u3 v1 v2 v3)) = 1 + (v1 * u1 + v2 * u2 + v3 * u3) := by
-  simp only [M3.det, M3.add, M3.one, outer3]; grind
+  simp only [M3.det, M3.add, M3.one, outer3]; constructive_ring
 
 /-- The matrix determinant lemma: det(I + A·u·vᵀ) = 1 + vᵀ·A·u. -/
 theorem rank_one_dial3 (x : M3 R) (u1 u2 u3 v1 v2 v3 : R) :
@@ -173,7 +174,7 @@ theorem rank_one_dial3 (x : M3 R) (u1 u2 u3 v1 v2 v3 : R) :
       = 1 + (v1 * (x.a11 * u1 + x.a12 * u2 + x.a13 * u3)
            + v2 * (x.a21 * u1 + x.a22 * u2 + x.a23 * u3)
            + v3 * (x.a31 * u1 + x.a32 * u2 + x.a33 * u3)) := by
-  simp only [M3.det, M3.add, M3.one, M3.mul, outer3]; grind
+  simp only [M3.det, M3.add, M3.one, M3.mul, outer3]; constructive_ring
 
 end Ring
 
@@ -198,7 +199,7 @@ theorem wall_iff_eigen2 (k : K) (hk : k ≠ 0) (x : M2 K) :
   rw [det_charpoly2 k hk x]
   constructor
   · intro h; grind
-  · intro h; rw [h]; grind
+  · intro h; rw [h]; constructive_ring
 
 /-- The landscape lens law comes out of the dial matrix: off the wall 1 − q·ab ≠ 0,
     (I + aU)(I + bU) = (1 − q·ab)·(I + cU) with c = (a + b + k·ab)/(1 − q·ab). -/
@@ -213,7 +214,7 @@ theorem cayley_weighted (k s : K) :
     M2.mul (M2.inv (M2.add M2.one (M2.smul k (M2.skew s)))) (M2.sub M2.one (M2.smul k (M2.skew s)))
       = M2.cayley (k * s) := by
   have e : M2.smul k (M2.skew s) = M2.skew (k * s) := by
-    apply M2.ext' <;> simp only [M2.smul, M2.skew] <;> grind
+    apply M2.ext' <;> simp only [M2.smul, M2.skew] <;> constructive_ring
   rw [e, M2.cayley]
 
 -- `winv` (The weighted inverse): same statement as `CircleOp.Calculus.ts_inverse`, kept there (one proof per fact, Dec 17, 2026).

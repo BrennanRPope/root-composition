@@ -27,6 +27,7 @@
   future come apart only with one time direction (R2c). Those are standard facts, checked there.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace OneDial
 
@@ -42,24 +43,24 @@ variable {R : Type} [CommRing R]
 theorem split_law_u (k a1 a2 b1 b2 : R) :
     (a1 + b1 + k * (a1 * b1 + a2 * b2)) + (a2 + b2 + k * (a1 * b2 + a2 * b1))
       = circK k (a1 + a2) (b1 + b2) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- ... and so does x − y, on its own: the split law is two plain laws side by side. -/
 theorem split_law_v (k a1 a2 b1 b2 : R) :
     (a1 + b1 + k * (a1 * b1 + a2 * b2)) - (a2 + b2 + k * (a1 * b2 + a2 * b1))
       = circK k (a1 - a2) (b1 - b2) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- (1 + u)(1 − u) = 0 for u² = 1: the split numbers have zero divisors, so the operation's wall is a
     pair of lines, not a point. -/
 theorem split_zero_divisor : (1 : R) * 1 + 1 * (-1) = 0 ∧ (1 : R) * (-1) + 1 * 1 = 0 :=
-  ⟨by grind, by grind⟩
+  ⟨by constructive_ring, by constructive_ring⟩
 
 /-- Complex sizes multiply: (x1² + y1²)(x2² + y2²) is the size of the product. -/
 theorem complex_size (x1 y1 x2 y2 : R) :
     (x1 * x2 - y1 * y2) * (x1 * x2 - y1 * y2) + (x1 * y2 + y1 * x2) * (x1 * y2 + y1 * x2)
       = (x1 * x1 + y1 * y1) * (x2 * x2 + y2 * y2) := by
-  grind
+  constructive_ring
 
 /-- Integer quaternions (w, x, y, z) = w + x·i + y·j + z·k. -/
 def qmul (p q : Int × Int × Int × Int) : Int × Int × Int × Int :=

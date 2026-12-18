@@ -23,6 +23,7 @@
   physics supports listed under claim C144 (docs/claims.csv); the math result C115 needs none of them.
 -/
 import FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace LeaningHelix.Zigzag
 
@@ -30,12 +31,12 @@ set_option linter.unusedSimpArgs false in
 /-- The speed along (a, b, c) done twice is a² + b² + c² (the split slices of the three speed flips, added; their
 cross terms cancel because the flips anticommute). -/
 theorem speed_twice (a b c : Rat) (x : Pair) : sp a b c (sp a b c x) = psc (a * a + b * b + c * c) x := by
-  simp only [sp, psc, s1, s2, s3, flip, undo]; ext <;> simp <;> grind
+  simp only [sp, psc, s1, s2, s3, flip, undo]; ext <;> simp <;> constructive_ring
 
 set_option linter.unusedSimpArgs false in
 /-- The speed along any direction and the mass turn anticommute: speed after mass is minus mass after speed. -/
 theorem speed_mass_anticommute (a b c : Rat) (x : Pair) : sp a b c (mt x) = psc (-1) (mt (sp a b c x)) := by
-  simp only [sp, psc, mt, s1, s2, s3, flip, undo]; ext <;> simp <;> grind
+  simp only [sp, psc, mt, s1, s2, s3, flip, undo]; ext <;> simp <;> constructive_ring
 
 set_option linter.unusedSimpArgs false in
 /-- The first-order rule in space with mass m, built: G = a·s1 + b·s2 + c·s3 + m·mass, with a, b, c the rates of change
@@ -49,14 +50,14 @@ theorem space_wave (a b c m : Rat) (x : Pair) :
   -- Spread G over the sum: speed of speed, speed of mass, mass of speed, mass of mass.
   have spread : G (G x) = sp a b c (sp a b c x) + sp a b c (psc m (mt x))
       + psc m (mt (sp a b c x)) + psc m (mt (psc m (mt x))) := by
-    simp only [G, sp, psc, mt, s1, s2, s3, flip, undo]; ext <;> simp <;> grind
+    simp only [G, sp, psc, mt, s1, s2, s3, flip, undo]; ext <;> simp <;> constructive_ring
   have mass_scale : mt (psc m (mt x)) = psc m (mt (mt x)) := by
-    simp only [psc, mt, flip, undo]; ext <;> simp <;> grind
+    simp only [psc, mt, flip, undo]; ext <;> simp <;> constructive_ring
   have speed_scale : sp a b c (psc m (mt x)) = psc m (sp a b c (mt x)) := by
-    simp only [sp, psc, mt, s1, s2, s3, flip, undo]; ext <;> simp <;> grind
+    simp only [sp, psc, mt, s1, s2, s3, flip, undo]; ext <;> simp <;> constructive_ring
   rw [spread, mass_scale, speed_scale, speed_twice, speed_mass_anticommute, NumberJobs.complex_in_join]
   -- What is left: (a² + b² + c²)·x − m·y + m·y − m²·x, with y = mass after speed.
   generalize mt (sp a b c x) = y
-  simp only [psc]; ext <;> simp <;> grind
+  simp only [psc]; ext <;> simp <;> constructive_ring
 
 end LeaningHelix.Zigzag

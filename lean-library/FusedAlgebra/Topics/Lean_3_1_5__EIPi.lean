@@ -1,5 +1,6 @@
 import FusedAlgebra.Topics.Lean_7_1_4__Clifford
 import FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 /-
   Fused Hyperoperation Algebra: e, i and π from one dial (topics/3__quantum/3_1__why-i/3_1_5__e-i-pi).
   Core Lean 4 only (no mathlib), no `sorry`, no imports.
@@ -36,23 +37,23 @@ def circK (k a b : Int) : Int := a + b + k * a * b
 
 /-- The lift 1 + k·x turns the dial into ordinary multiplication. -/
 theorem lift_two (k a b : Int) : 1 + k * circK k a b = (1 + k * a) * (1 + k * b) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 theorem lift_three (k a b c : Int) :
     1 + k * circK k (circK k a b) c = (1 + k * a) * (1 + k * b) * (1 + k * c) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- Chaining is associative, so "n steps" has one meaning. -/
 theorem circK_assoc (k a b c : Int) : circK k (circK k a b) c = circK k a (circK k b c) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 theorem circK_zero (k a : Int) : circK k a 0 = a := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-! ## 2. Choosing a dial is choosing a direction for the inputs -/
 
 theorem dial_is_direction (k a b : Int) : k * circK k a b = circK 1 (k * a) (k * b) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-! ## 3. Discrete Euler on the Gaussian integers -/
 
@@ -98,12 +99,12 @@ theorem G_lift_hom (x y : G) : G.lift (G.circ x y) = G.mul (G.lift x) (G.lift y)
 
 /-- Hardy's K_AB = K_A·K_B, read as the circle operation of the counts minus one. -/
 theorem counts_circ (KA KB : Int) : KA * KB - 1 = circK 1 (KA - 1) (KB - 1) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- Complex counts K(n) = n² always satisfy it: (a²)(b²) − 1 = (a² − 1) ∘₁ (b² − 1). -/
 theorem complex_counts (a b : Int) :
     a * a * (b * b) - 1 = (a * a - 1) + (b * b - 1) + (a * a - 1) * (b * b - 1) := by
-  grind
+  constructive_ring
 
 def Kc (n : Nat) : Nat := n * n
 def Kr (n : Nat) : Nat := n * (n + 1) / 2
@@ -130,22 +131,22 @@ and a y-cell is x·y·(x − 1)·(y − 1)·n·(2 − n): one parabola in n, zer
 theorem local_reading_gap (n x y : Int) :
     2 * twiceCount n (x * y) - twiceCount n x * twiceCount n y
       = x * y * (x - 1) * (y - 1) * (n * (2 - n)) := by
-  unfold twiceCount; grind
+  unfold twiceCount; constructive_ring
 
 /-- Complex values: local reads fix the joint record exactly, for every size. -/
 theorem complex_reads_exact (x y : Int) :
     2 * twiceCount 2 (x * y) = twiceCount 2 x * twiceCount 2 y := by
-  unfold twiceCount; grind
+  unfold twiceCount; constructive_ring
 
 /-- Plain tallies: local reads fix the joint record too (the classical case also passes). -/
 theorem tally_reads_exact (x y : Int) :
     2 * twiceCount 0 (x * y) = twiceCount 0 x * twiceCount 0 y := by
-  unfold twiceCount; grind
+  unfold twiceCount; constructive_ring
 
 /-- Two cells of two or more states each give a positive size factor x·y·(x − 1)·(y − 1). -/
 theorem size_factor_pos (x y : Int) (hx : 2 ≤ x) (hy : 2 ≤ y) :
     0 < x * y * (x - 1) * (y - 1) :=
-  Int.mul_pos (Int.mul_pos (Int.mul_pos (by omega) (by omega)) (by omega)) (by omega)
+  Int.mul_pos (Int.mul_pos (Int.mul_pos (by constructive_linarith) (by constructive_linarith)) (by constructive_linarith)) (by constructive_linarith)
 
 /-- The kind factor n·(2 − n), read for every whole number n of extra parts at once: positive only at n = 1,
 zero only at n = 0 and n = 2, and negative from n = 3 on. -/
@@ -155,22 +156,22 @@ theorem kind_factor_sign (n : Int) (hn : 0 ≤ n) :
   · subst h; decide
   · subst h; decide
   · subst h; decide
-  · have p : 0 < n * (n - 2) := Int.mul_pos (by omega) (by omega)
-    have e : n * (2 - n) = -(n * (n - 2)) := by grind
-    refine ⟨⟨fun h' => by omega, fun h' => by omega⟩, ⟨fun h' => by omega, fun h' => by omega⟩,
-      ⟨fun _ => h, fun _ => by omega⟩⟩
+  · have p : 0 < n * (n - 2) := Int.mul_pos (by constructive_linarith) (by constructive_linarith)
+    have e : n * (2 - n) = -(n * (n - 2)) := by constructive_ring
+    refine ⟨⟨fun h' => by constructive_linarith, fun h' => by constructive_linarith⟩, ⟨fun h' => by constructive_linarith, fun h' => by omega⟩,
+      ⟨fun _ => h, fun _ => by constructive_linarith⟩⟩
 
 /-- A positive factor keeps the sign of what it multiplies: positive, zero or negative. -/
 theorem positive_times_sign (P q : Int) (hP : 0 < P) :
     (0 < P * q ↔ 0 < q) ∧ (P * q = 0 ↔ q = 0) ∧ (P * q < 0 ↔ q < 0) := by
   rcases Int.lt_trichotomy q 0 with h | h | h
   · have : P * q < 0 := Int.mul_neg_of_pos_of_neg hP h
-    refine ⟨⟨fun h' => by omega, fun h' => by omega⟩, ⟨fun h' => by omega, fun h' => by omega⟩,
+    refine ⟨⟨fun h' => by constructive_linarith, fun h' => by constructive_linarith⟩, ⟨fun h' => by constructive_linarith, fun h' => by constructive_linarith⟩,
       ⟨fun _ => h, fun _ => this⟩⟩
   · subst h; simp
   · have : 0 < P * q := Int.mul_pos hP h
-    refine ⟨⟨fun _ => h, fun _ => this⟩, ⟨fun h' => by omega, fun h' => by omega⟩,
-      ⟨fun h' => by omega, fun h' => by omega⟩⟩
+    refine ⟨⟨fun _ => h, fun _ => this⟩, ⟨fun h' => by constructive_linarith, fun h' => by constructive_linarith⟩,
+      ⟨fun h' => by constructive_linarith, fun h' => by constructive_linarith⟩⟩
 
 /-- **Read locally, exactly: only tallies and complex values.** For two cells of two or more states each and any
 whole number n of extra parts, the pair's parameters are exactly the products of the cells' ones only at n = 0 and
@@ -221,7 +222,7 @@ def sixCount (n₂ n₃ d : Int) : Int := 6 * d + 3 * n₂ * d * (d - 1) + n₃ 
 
 /-- With no entries for sets of three, the count is the pairs-only count of section 5. -/
 theorem sixCount_pairs_only (n d : Int) : sixCount n 0 d = 3 * twiceCount n d := by
-  unfold sixCount twiceCount; grind
+  unfold sixCount twiceCount; constructive_ring
 
 /-- **Local reading allows exactly three records when sets of three may carry parts.** For whole numbers n₂ and n₃,
 the pair fits its cells' reads at every size exactly when (n₂, n₃) is (0, 0) (tallies, count d), (2, 0) (complex,
@@ -242,11 +243,11 @@ theorem local_reading_with_triples_iff (n₂ n₃ : Int) :
     · rcases Int.mul_eq_zero.mp z with z | z
       · right; left; constructor <;> grind
       · right; right; constructor <;> grind
-  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) x y <;> unfold sixCount <;> grind
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) x y <;> unfold sixCount <;> constructive_ring
 
 /-- The record with entries for sets of three has the cube count: 6 + 3·6·(d² − d) + 6·(d − 1)(d − 2)·d = 6d³. -/
 theorem triples_count_is_cube (d : Int) : sixCount 6 6 d = 6 * (d * d * d) := by
-  unfold sixCount; grind
+  unfold sixCount; constructive_ring
 
 /-- **A value that is its own mirror has one part, in every plane.** The mirror is the math side's conjugation
 `CliffordW.tconj p` of the plane whose move squares as u² = p·u + q (7.1.4; the planes themselves are the number

@@ -23,6 +23,7 @@
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_2_4__DiffGeometry.lean; one exact twin removed (see the LIBRARY comment).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace DiffGeometry
 open CircleOp
@@ -41,13 +42,13 @@ def form (K : Int) (u : Int × Int) : Int := u.1 * u.1 + K * u.2 * u.2
 
 /-- Turns keep the conic: form(uv) = form(u)·form(v). -/
 theorem rmul_form (K : Int) (u v : Int × Int) : form K (rmul K u v) = form K u * form K v := by
-  simp only [form, rmul]; grind
+  simp only [form, rmul]; constructive_ring
 
 theorem rmul_comm (K : Int) (u v : Int × Int) : rmul K u v = rmul K v u := by
-  simp only [rmul]; ext <;> simp <;> grind
+  simp only [rmul]; ext <;> simp <;> constructive_ring
 
 theorem rmul_assoc (K : Int) (u v w : Int × Int) : rmul K (rmul K u v) w = rmul K u (rmul K v w) := by
-  simp only [rmul]; ext <;> simp <;> grind
+  simp only [rmul]; ext <;> simp <;> constructive_ring
 
 theorem rmul_one (K : Int) (u : Int × Int) : rmul K u (1, 0) = u := by
   simp only [rmul]; ext <;> simp
@@ -56,7 +57,7 @@ theorem rmul_one (K : Int) (u : Int × Int) : rmul K u (1, 0) = u := by
     has x = c₁c₂(r₁ + r₂) and t = c₁c₂(1 − K r₁ r₂), so x/t = F(0, K)(r₁, r₂). -/
 theorem central_chart (K c1 c2 r1 r2 : Int) :
     rmul K (c1, r1 * c1) (c2, r2 * c2) = (c1 * c2 * (1 - K * r1 * r2), c1 * c2 * (r1 + r2)) := by
-  simp only [rmul]; ext <;> simp <;> grind
+  simp only [rmul]; ext <;> simp <;> constructive_ring
 
 /-- The same with the chart point written as (1, r): (1, r₁)(1, r₂) = (1 − K r₁r₂, r₁ + r₂). -/
 theorem central_chart_unit (K r1 r2 : Int) : rmul K (1, r1) (1, r2) = (1 - K * r1 * r2, r1 + r2) := by
@@ -83,17 +84,17 @@ def dN (a : Int) : Int := 2 * a
 def dD (q a : Int) : Int := 1 - q * a * a
 
 /-- Doubling is the operation applied to (a, a). -/
-theorem dbl_is_self (q a : Int) : dN a = a + a ∧ dD q a = 1 - q * a * a := ⟨by simp only [dN]; grind, rfl⟩
+theorem dbl_is_self (q a : Int) : dN a = a + a ∧ dD q a = 1 - q * a * a := ⟨by simp only [dN]; constructive_ring, rfl⟩
 
 /-- The doubled numerators combine to the doubled sum: 2a(1 − qb²) + 2b(1 − qa²) = 2(a + b)(1 − qab). -/
 theorem dbl_num (q a b : Int) :
     dN a * dD q b + dN b * dD q a = dN (a + b) * (1 - q * a * b) := by
-  simp only [dN, dD]; grind
+  simp only [dN, dD]; constructive_ring
 
 /-- ... and the denominators: (1 − qa²)(1 − qb²) − q(2a)(2b) = (1 − qab)² − q(a + b)². -/
 theorem dbl_den (q a b : Int) :
     dD q a * dD q b - q * dN a * dN b = (1 - q * a * b) * (1 - q * a * b) - q * (a + b) * (a + b) := by
-  simp only [dN, dD]; grind
+  simp only [dN, dD]; constructive_ring
 
 /-- Together, dbl_num and dbl_den say doubling respects the operation: dbl(F(a,b)) has numerator
     2(a + b)(1 − qab) and denominator (1 − qab)² − q(a + b)², the same as F(dbl a, dbl b) after
@@ -104,10 +105,10 @@ theorem dbl_of_sum (q a b : Int) :
   simp only [dN, dD]; constructor <;> grind
 
 /-- Poincaré to Klein (q = −1): r_K = 2r_P/(1 + r_P²) is the doubling of the velocity law. -/
-theorem poincare_klein (a : Int) : dD (-1) a = 1 + a * a := by simp only [dD]; grind
+theorem poincare_klein (a : Int) : dD (-1) a = 1 + a * a := by simp only [dD]; constructive_ring
 
 /-- Stereographic to gnomonic (q = 1): tan θ = 2 tan(θ/2)/(1 − tan²(θ/2)). -/
-theorem stereo_gnomonic (a : Int) : dD 1 a = 1 - a * a := by simp only [dD]; grind
+theorem stereo_gnomonic (a : Int) : dD 1 a = 1 - a * a := by simp only [dD]; constructive_ring
 
 /-! ## 3. Curvature read off a landscape point -/
 
@@ -116,21 +117,21 @@ def curv4 (p q : Int) : Int := 4 * q - p * p
 
 /-- Chart changes x ↦ x/(1 − cx) move (p, q) to (p + 2c, q + pc + c²) and keep 4q − p². -/
 theorem curv_chart_free (p q c : Int) : curv4 (p + 2 * c) (q + p * c + c * c) = curv4 p q := by
-  simp only [curv4]; grind
+  simp only [curv4]; constructive_ring
 
 /-- Scaling the line by λ scales the curvature by λ² (so the radius by 1/λ). -/
 theorem curv_scale (p q l : Int) : curv4 (l * p) (l * l * q) = l * l * curv4 p q := by
-  simp only [curv4]; grind
+  simp only [curv4]; constructive_ring
 
 /-- The circle operation: conformal curvature −1 (the half plane), projective curvature −1/4. -/
 theorem circ_curv : curv4 1 0 = -1 := by decide
 
 /-- The dial line: curvature −k², flat only at k = 0. -/
-theorem dial_curv (k : Int) : curv4 k 0 = -(k * k) := by simp only [curv4]; grind
+theorem dial_curv (k : Int) : curv4 k 0 = -(k * k) := by simp only [curv4]; constructive_ring
 
 theorem dial_flat_iff (k : Int) : curv4 k 0 = 0 ↔ k = 0 := by
   simp only [curv4]; constructor
-  · intro h; have : k * k = 0 := by grind
+  · intro h; have : k * k = 0 := by constructive_linarith
     rcases Int.mul_eq_zero.mp this with h | h <;> exact h
   · intro h; subst h; decide
 
@@ -143,7 +144,7 @@ theorem parity_curv : curv4 (-2) 0 = curv4 0 (-1) := by decide
 /-- With walls 1/u and 1/v (so p = −(u+v), q = uv), 4q − p² = −(u − v)²: real walls mean
     negative curvature. -/
 theorem walls_curv (u v : Int) : curv4 (-(u + v)) (u * v) = -((u - v) * (u - v)) := by
-  simp only [curv4]; grind
+  simp only [curv4]; constructive_ring
 
 /-! ## 4. The walls are the absolute: cross-ratio -/
 
@@ -154,8 +155,8 @@ def CR (a b P Q : Rat) : Rat := ((a - P) * (b - Q)) / ((a - Q) * (b - P))
 theorem cr_base (x P Q : Rat) (hQ : Q ≠ 0) (hP : x - P ≠ 0) :
     CR 0 x P Q = (P * (x - Q)) / (Q * (x - P)) := by
   unfold CR
-  have e1 : (0 - P) * (x - Q) = -(P * (x - Q)) := by grind
-  have e2 : (0 - Q) * (x - P) = -(Q * (x - P)) := by grind
+  have e1 : (0 - P) * (x - Q) = -(P * (x - Q)) := by constructive_ring
+  have e2 : (0 - Q) * (x - P) = -(Q * (x - P)) := by constructive_ring
   rw [e1, e2]
   have h : Q * (x - P) ≠ 0 := by
     intro h0; rcases (Rat.mul_eq_zero.mp h0) with h1 | h1 <;> simp_all
@@ -165,21 +166,21 @@ theorem cr_base (x P Q : Rat) (hQ : Q ≠ 0) (hP : x - P ≠ 0) :
     P(x − Q) = −PQ(1 − vx) ... -/
 theorem cr_num (P Q v x : Int) (hv : v * Q = 1) : P * (x - Q) = -(P * Q) * (1 - v * x) := by
   have : P * Q * v * x = P * x := by
-    calc P * Q * v * x = P * x * (v * Q) := by grind
-      _ = P * x := by rw [hv]; grind
+    calc P * Q * v * x = P * x * (v * Q) := by constructive_ring
+      _ = P * x := by rw [hv]; constructive_ring
   grind
 
 /-- ... and Q(x − P) = −PQ(1 − ux), so CR(0, x; 1/u, 1/v) = (1 − vx)/(1 − ux), the lens. -/
 theorem cr_den (P Q u x : Int) (hu : u * P = 1) : Q * (x - P) = -(P * Q) * (1 - u * x) := by
   have : P * Q * u * x = Q * x := by
-    calc P * Q * u * x = Q * x * (u * P) := by grind
-      _ = Q * x := by rw [hu]; grind
+    calc P * Q * u * x = Q * x * (u * P) := by constructive_ring
+      _ = Q * x := by rw [hu]; constructive_ring
   grind
 
 /-- The lens multiplies under the operation (numerator form): with p = −(u+v), q = uv,
     1 − qab − v(a + b + pab) = (1 − va)(1 − vb). -/
 theorem lens_factor (u v a b : Int) :
-    1 - (u * v) * a * b - v * (a + b + (-(u + v)) * a * b) = (1 - v * a) * (1 - v * b) := by grind
+    1 - (u * v) * a * b - v * (a + b + (-(u + v)) * a * b) = (1 - v * a) * (1 - v * b) := by constructive_ring
 
 /-! ## 5. The circle operation in the upper half plane -/
 
@@ -188,10 +189,10 @@ theorem lens_factor (u v a b : Int) :
 /-- Dilations keep the half-plane metric (dX² + dY²)/Y² (cleared: λ²(dx² + dy²)·y² = (dx² + dy²)·(λy)²). -/
 theorem halfplane_isometry (l dx dy y : Int) :
     (l * dx) * (l * dx) * (y * y) + (l * dy) * (l * dy) * (y * y) =
-      (dx * dx + dy * dy) * ((l * y) * (l * y)) := by grind
+      (dx * dx + dy * dy) * ((l * y) * (l * y)) := by constructive_ring
 
 /-- The wall x = −1 is the horizon y = 0, and dilations never move it. -/
-theorem halfplane_horizon (a : Int) : (1 + a) * (1 + (-1)) = 0 := by grind
+theorem halfplane_horizon (a : Int) : (1 + a) * (1 + (-1)) = 0 := by constructive_ring
 
 /-! ## 6. Einstein and Möbius addition on a line -/
 
@@ -199,9 +200,9 @@ theorem halfplane_horizon (a : Int) : (1 + a) * (1 + (-1)) = 0 := by grind
     equals (a + b)/(1 + ab), cleared of denominators. -/
 theorem mobius_collinear (a b : Int) :
     ((1 + 2 * a * b + b * b) * a + (1 - a * a) * b) * (1 + a * b) =
-      (a + b) * (1 + 2 * a * b + a * a * (b * b)) := by grind
+      (a + b) * (1 + 2 * a * b + a * a * (b * b)) := by constructive_ring
 
 /-- Its denominator is the square (1 + ab)². -/
-theorem mobius_den (a b : Int) : 1 + 2 * a * b + a * a * (b * b) = (1 + a * b) * (1 + a * b) := by grind
+theorem mobius_den (a b : Int) : 1 + 2 * a * b + a * a * (b * b) = (1 + a * b) * (1 + a * b) := by constructive_ring
 
 end DiffGeometry

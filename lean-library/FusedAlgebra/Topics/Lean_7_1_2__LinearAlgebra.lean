@@ -31,6 +31,7 @@
        composing two of them multiplies their exponent matrices.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace LinearAlgebraCirc
 open CircleOp
@@ -98,46 +99,46 @@ def Dk (k : R) (x : M2 R) : R := tr x + k * det x
 /-! ## 1. The lift: the matrix circle operation is matrix multiplication through A ↦ I + A -/
 
 theorem lift (x y : M2 R) : add one (circ x y) = mul (add one x) (add one y) := by
-  apply M2.ext' <;> simp only [circ, add, mul, one] <;> grind
+  apply M2.ext' <;> simp only [circ, add, mul, one] <;> constructive_ring
 
 theorem wlift (k : R) (x y : M2 R) :
     add one (smul k (circK k x y)) = mul (add one (smul k x)) (add one (smul k y)) := by
-  apply M2.ext' <;> simp only [circK, add, mul, smul, one] <;> grind
+  apply M2.ext' <;> simp only [circK, add, mul, smul, one] <;> constructive_ring
 
 theorem circ_assoc (x y z : M2 R) : circ (circ x y) z = circ x (circ y z) := by
-  apply M2.ext' <;> simp only [circ, add, mul] <;> grind
+  apply M2.ext' <;> simp only [circ, add, mul] <;> constructive_ring
 
 theorem circ_zero (x : M2 R) : circ x zero = x := by
-  apply M2.ext' <;> simp only [circ, add, mul, zero] <;> grind
+  apply M2.ext' <;> simp only [circ, add, mul, zero] <;> constructive_ring
 
 theorem zero_circ (x : M2 R) : circ zero x = x := by
-  apply M2.ext' <;> simp only [circ, add, mul, zero] <;> grind
+  apply M2.ext' <;> simp only [circ, add, mul, zero] <;> constructive_ring
 
 /-- At weight 0 the corner is gone: plain matrix addition. -/
 theorem circK_zero_weight (x y : M2 R) : circK 0 x y = add x y := by
-  apply M2.ext' <;> simp only [circK, add, mul, smul] <;> grind
+  apply M2.ext' <;> simp only [circK, add, mul, smul] <;> constructive_ring
 
 /-! ## 2. Determinant and trace -/
 
 /-- det(I + kA) = 1 + k·tr A + k²·det A. -/
 theorem det_one_add_smul (k : R) (x : M2 R) :
     det (add one (smul k x)) = 1 + k * tr x + k * k * det x := by
-  simp only [det, tr, add, smul, one]; grind
+  simp only [det, tr, add, smul, one]; constructive_ring
 
 theorem det_mul (x y : M2 R) : det (mul x y) = det x * det y := by
-  simp only [det, mul]; grind
+  simp only [det, mul]; constructive_ring
 
 theorem tr_add (x y : M2 R) : tr (add x y) = tr x + tr y := by
-  simp only [tr, add]; grind
+  simp only [tr, add]; constructive_ring
 
 /-- The dial homomorphism, for every weight k at once (any commutative ring). -/
 theorem Dk_hom (k : R) (x y : M2 R) : Dk k (circK k x y) = CircleOp.circK k (Dk k x) (Dk k y) := by
-  simp only [Dk, tr, det, circK, add, smul, mul, CircleOp.circK]; grind
+  simp only [Dk, tr, det, circK, add, smul, mul, CircleOp.circK]; constructive_ring
 
 /-- k = 1: the shifted determinant det(I + A) − 1 turns matrix ◯ into scalar ◯. -/
 theorem shifted_det_hom (x y : M2 R) :
     det (add one (circ x y)) - 1 = CircleOp.circ (det (add one x) - 1) (det (add one y) - 1) := by
-  rw [lift, det_mul]; unfold CircleOp.circ; grind
+  rw [lift, det_mul]; unfold CircleOp.circ; constructive_ring
 
 /-! ## 3. The off-diagonal entries set the dial -/
 
@@ -148,7 +149,7 @@ theorem coupling_sets_weight (w : R) (m : M2 R) (h : m.b * m.c = (1 - w) * m.a *
 
 /-- No coupling (diagonal): the circle operation, weight 1. -/
 theorem diagonal_is_circ (p q : R) : det (add one ⟨p, 0, 0, q⟩) - 1 = CircleOp.circ p q := by
-  simp only [det, add, one, CircleOp.circ]; grind
+  simp only [det, add, one, CircleOp.circ]; constructive_ring
 
 /-- Rank one (m₁₂m₂₁ = m₁₁m₂₂, determinant 0): plain addition, weight 0. -/
 theorem rank_one_is_add (m : M2 R) (h : m.b * m.c = m.a * m.d) :
@@ -168,13 +169,13 @@ theorem circ_not_comm :
 theorem orth_lift (k : R) (x : M2 R) :
     mul (transpose (add one (smul k x))) (add one (smul k x))
       = add one (smul k (circK k (transpose x) x)) := by
-  apply M2.ext' <;> simp only [transpose, circK, add, mul, smul, one] <;> grind
+  apply M2.ext' <;> simp only [transpose, circK, add, mul, smul, one] <;> constructive_ring
 
 /-- For X = [[x, −y], [y, x]], Xᵀ ◯[k] X is (2x + k(x² + y²))·I. -/
 theorem rotation_condition (k x y : R) :
     circK k (transpose ⟨x, -y, y, x⟩) ⟨x, -y, y, x⟩
       = ⟨2 * x + k * (x * x + y * y), 0, 0, 2 * x + k * (x * x + y * y)⟩ := by
-  apply M2.ext' <;> simp only [transpose, circK, add, mul, smul] <;> grind
+  apply M2.ext' <;> simp only [transpose, circK, add, mul, smul] <;> constructive_ring
 
 /-- k = 0 drops the corner: the condition becomes Xᵀ + X = 0 (skew, the Lie algebra). -/
 theorem rotation_condition_flat (x : M2 R) : circK 0 (transpose x) x = add (transpose x) x :=
@@ -224,51 +225,51 @@ def circK (k : R) (x y : M3 R) : M3 R := add (add x y) (smul k (mul x y))
 def Dk (k : R) (x : M3 R) : R := tr x + k * e2 x + k * k * det x
 
 theorem lift (x y : M3 R) : add one (circ x y) = mul (add one x) (add one y) := by
-  apply M3.ext' <;> simp only [circ, add, mul, one] <;> grind
+  apply M3.ext' <;> simp only [circ, add, mul, one] <;> constructive_ring
 
 theorem wlift (k : R) (x y : M3 R) :
     add one (smul k (circK k x y)) = mul (add one (smul k x)) (add one (smul k y)) := by
-  apply M3.ext' <;> simp only [circK, add, mul, smul, one] <;> grind
+  apply M3.ext' <;> simp only [circK, add, mul, smul, one] <;> constructive_ring
 
 theorem circ_assoc (x y z : M3 R) : circ (circ x y) z = circ x (circ y z) := by
-  apply M3.ext' <;> simp only [circ, add, mul] <;> grind
+  apply M3.ext' <;> simp only [circ, add, mul] <;> constructive_ring
 
 theorem circ_zero (x : M3 R) : circ x zero = x := by
-  apply M3.ext' <;> simp only [circ, add, mul, zero] <;> grind
+  apply M3.ext' <;> simp only [circ, add, mul, zero] <;> constructive_ring
 
 /-- The circle-operation cube of a matrix: det(I + kA) = 1 + k·e₁ + k²·e₂ + k³·e₃. -/
 theorem det_one_add_smul (k : R) (x : M3 R) :
     det (add one (smul k x)) = 1 + k * tr x + k * k * e2 x + k * k * k * det x := by
-  simp only [det, tr, e2, add, smul, one]; grind
+  simp only [det, tr, e2, add, smul, one]; constructive_ring
 
 /-- k = 1: det(I + A) = 1 + e₁ + e₂ + e₃. -/
 theorem det_one_add (x : M3 R) : det (add one x) = 1 + tr x + e2 x + det x := by
-  simp only [det, tr, e2, add, one]; grind
+  simp only [det, tr, e2, add, one]; constructive_ring
 
 set_option maxHeartbeats 2000000 in
 theorem det_mul (x y : M3 R) : det (mul x y) = det x * det y := by
-  simp only [det, mul]; grind
+  simp only [det, mul]; constructive_ring
 
 /-- The box picture: stretching the unit cube to (1 + a)(1 + b)(1 + c) adds 3 slabs,
     3 beams and 1 corner block: 1, 3, 3, 1. -/
 theorem box_cube (a b c : R) :
     det (add one ⟨a, 0, 0, 0, b, 0, 0, 0, c⟩)
       = 1 + (a + b + c) + (a * b + a * c + b * c) + a * b * c := by
-  simp only [det, add, one]; grind
+  simp only [det, add, one]; constructive_ring
 
 /-- For a triangular matrix (eigenvalues on the diagonal) the shifted determinant is the
     circle operation of the eigenvalues, as the trace is their sum. -/
 theorem triangular_eigen (x : M3 R) (h21 : x.a21 = 0) (h31 : x.a31 = 0) (h32 : x.a32 = 0) :
     det (add one x) - 1 = foldCirc [x.a11, x.a22, x.a33] := by
-  simp only [det, add, one, foldCirc, CircleOp.circ]; rw [h21, h31, h32]; grind
+  simp only [det, add, one, foldCirc, CircleOp.circ]; rw [h21, h31, h32]; constructive_ring
 
 theorem tr_add (x y : M3 R) : tr (add x y) = tr x + tr y := by
-  simp only [tr, add]; grind
+  simp only [tr, add]; constructive_ring
 
 theorem orth_lift (k : R) (x : M3 R) :
     mul (transpose (add one (smul k x))) (add one (smul k x))
       = add one (smul k (circK k (transpose x) x)) := by
-  apply M3.ext' <;> simp only [transpose, circK, add, mul, smul, one] <;> grind
+  apply M3.ext' <;> simp only [transpose, circK, add, mul, smul, one] <;> constructive_ring
 
 end M3
 
@@ -285,7 +286,7 @@ theorem M3.Dk_hom (k : K) (x y : M3 K) :
     M3.Dk k (M3.circK k x y) = CircleOp.circK k (M3.Dk k x) (M3.Dk k y) := by
   by_cases hk : k = 0
   · subst hk
-    simp only [M3.Dk, M3.tr, M3.circK, M3.add, M3.smul, M3.mul, CircleOp.circK]; grind
+    simp only [M3.Dk, M3.tr, M3.circK, M3.add, M3.smul, M3.mul, CircleOp.circK]; constructive_ring
   · have h1 := M3.det_one_add_smul k (M3.circK k x y)
     rw [M3.wlift, M3.det_mul, M3.det_one_add_smul, M3.det_one_add_smul] at h1
     have h6 : k * M3.Dk k (M3.circK k x y) = k * CircleOp.circK k (M3.Dk k x) (M3.Dk k y) := by
@@ -314,7 +315,7 @@ theorem circ_inverse (x : M2 K) (h : det (add one x) ≠ 0) :
     circ x (sub (inv (add one x)) one) = zero := by
   have hl := lift x (sub (inv (add one x)) one)
   have hz : add one (sub (inv (add one x)) one) = inv (add one x) := by
-    apply M2.ext' <;> simp only [add, sub, one] <;> grind
+    apply M2.ext' <;> simp only [add, sub, one] <;> constructive_ring
   rw [hz, mul_inv (add one x) h] at hl
   exact add_one_eq_one hl
 
@@ -329,7 +330,7 @@ theorem msub_undo_W (x w : M2 K) (h : det w ≠ 0) :
 /-- ⊟ undoes ◯: (X ⊟ A) ◯ A = X, off the wall. -/
 theorem msub_undo (x a : M2 K) (h : det (add one a) ≠ 0) : circ (msubM x a) a = x := by
   have hA : sub (add one a) one = a := by
-    apply M2.ext' <;> simp only [sub, add, one] <;> grind
+    apply M2.ext' <;> simp only [sub, add, one] <;> constructive_ring
   have := msub_undo_W x (add one a) h
   rw [hA] at this
   exact this
@@ -341,7 +342,7 @@ def skew (s : K) : M2 K := ⟨0, -s, s, 0⟩
 def cayley (s : K) : M2 K := mul (inv (add one (skew s))) (sub one (skew s))
 
 theorem det_one_add_skew (s : K) : det (add one (skew s)) = 1 + s * s := by
-  simp only [det, add, one, skew]; grind
+  simp only [det, add, one, skew]; constructive_ring
 
 /-- The Cayley transform of a skew matrix is the rational rotation
     [[p, q], [−q, p]] with p = (1 − s²)/(1 + s²), q = 2s/(1 + s²). -/
@@ -414,21 +415,21 @@ def fl1 (m : M2 R) (v1 v2 : R) : R := -1 + (m.a * (1 + v1) + m.b * (1 + v2))
 def fl2 (m : M2 R) (v1 v2 : R) : R := -1 + (m.c * (1 + v1) + m.d * (1 + v2))
 
 theorem fl_fixes_wall (m : M2 R) : fl1 m (-1) (-1) = -1 ∧ fl2 m (-1) (-1) = -1 := by
-  unfold fl1 fl2; constructor <;> grind
+  unfold fl1 fl2; constructor <;> constructive_ring
 
 theorem fl_sadd (m : M2 R) (u1 u2 v1 v2 : R) :
     fl1 m (sadd u1 v1) (sadd u2 v2) = sadd (fl1 m u1 u2) (fl1 m v1 v2) ∧
     fl2 m (sadd u1 v1) (sadd u2 v2) = sadd (fl2 m u1 u2) (fl2 m v1 v2) := by
-  unfold fl1 fl2 sadd; constructor <;> grind
+  unfold fl1 fl2 sadd; constructor <;> constructive_ring
 
 theorem fl_scale (m : M2 R) (c v1 v2 : R) :
     fl1 m (circ c v1) (circ c v2) = circ c (fl1 m v1 v2) ∧
     fl2 m (circ c v1) (circ c v2) = circ c (fl2 m v1 v2) := by
-  unfold fl1 fl2 circ; constructor <;> grind
+  unfold fl1 fl2 circ; constructor <;> constructive_ring
 
 /-- Combining with a by the circle operation is zooming by 1 + a about the wall −1. -/
 theorem circ_is_zoom (a x : R) : circ a x - (-1) = (1 + a) * (x - (-1)) := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 end Fused
 
@@ -454,7 +455,7 @@ theorem mono_hom (p q : Nat) (x1 x2 y1 y2 : R) :
   generalize (1 + y1) ^ p = Q1
   generalize (1 + x2) ^ q = P2
   generalize (1 + y2) ^ q = Q2
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- Composing monomial maps multiplies exponent matrices (first row shown; the second row is
     the same statement with the other row of exponents). -/
@@ -465,7 +466,7 @@ theorem mono_compose (u1 u2 : R) (a b c d e f : Nat) :
   generalize u1 ^ (d * f) = A2
   generalize u2 ^ (b * c) = B1
   generalize u2 ^ (e * f) = B2
-  grind
+  constructive_ring
 
 end Monomial
 

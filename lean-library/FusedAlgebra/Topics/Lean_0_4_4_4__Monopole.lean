@@ -1,4 +1,5 @@
 import FusedAlgebra.Topics.Lean_0_4_4_2__Doubling
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 /-
   0.4.4.4 The monopole test: grouping gaps as magnetic charge, on octonions and on 3-, 5-, 6- and 7-part tables
@@ -272,7 +273,7 @@ theorem oc_shell_closed (k : R) (x y : O8 R)
     (hy : onorm ((oc R).add (oc R).one ((oc R).smul k y)) = 1) :
     onorm ((oc R).add (oc R).one ((oc R).smul k (circ (oc R) k x y))) = 1 := by
   rw [oc_lift, oc_sizes_multiply, hx, hy]
-  all_goals grind
+  all_goals constructive_ring
 
 /-- The Hopf reading of a quaternion: h(q) = q i q̄. -/
 def hopf (q : (R × R) × (R × R)) : (R × R) × (R × R) :=
@@ -284,6 +285,6 @@ theorem hopf_forgets_turn (q : (R × R) × (R × R)) (c0 c1 : R) :
     hopf ((qt R).mul q ((c0, c1), (0, 0))) = (qt R).smul (c0 * c0 + c1 * c1) (hopf q) := by
   simp only [hopf, Doubling.cx, Doubling.qt, Doubling.dbl, Doubling.base, Prod.mk.injEq]
   repeat' apply And.intro
-  all_goals grind
+  all_goals constructive_ring
 
 end Monopole

@@ -23,6 +23,7 @@
      singular point; three points are collinear exactly when the stated factor vanishes.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ShapeDependencies
 open CircleOp
@@ -38,7 +39,7 @@ def disc (k d : R) : R := k * k - 4 * d
 /-! ### 1. Addition is the root: every law is addition plus a dialed corner -/
 
 theorem law_is_addition_plus_corner (k a b : R) : circK k a b = (a + b) + k * (a * b) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 theorem addition_is_dial_zero (a b : R) : circK 0 a b = a + b := circK_weight_zero a b
 
@@ -48,41 +49,41 @@ theorem circ_needs_add_and_mul (a b : R) : circ a b = (a + b) + a * b := rfl
 /-! ### 2. Zoom keeps the sign of the discriminant -/
 
 theorem zoom_num (k lam a b : R) : circK k (lam * a) (lam * b) = lam * circK (lam * k) a b := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 theorem zoom_den (d lam a b : R) : 1 - d * (lam * a) * (lam * b) = 1 - (lam * lam * d) * a * b := by
-  grind
+  constructive_ring
 
 theorem zoom_disc (k d lam : R) : disc (lam * k) (lam * lam * d) = (lam * lam) * disc k d := by
-  unfold disc; grind
+  unfold disc; constructive_ring
 
 /-! ### 3. Turning by i: two walls ↔ no wall, the border stays put -/
 
 theorem turn_num (i k a b : R) :
     circK k (i * a) (i * b) = i * circK (i * k) a b := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 theorem turn_den (i d a b : R) (hi : i * i = -1) :
     1 - d * (i * a) * (i * b) = 1 - (-d) * a * b := by
-  have h : d * (i * a) * (i * b) = (i * i) * (d * a * b) := by grind
-  rw [h, hi]; grind
+  have h : d * (i * a) * (i * b) = (i * i) * (d * a * b) := by constructive_ring
+  rw [h, hi]; constructive_ring
 
 theorem turn_disc (i k d : R) (hi : i * i = -1) : disc (i * k) (-d) = -(disc k d) := by
   unfold disc
-  have h : i * k * (i * k) = (i * i) * (k * k) := by grind
-  rw [h, hi]; grind
+  have h : i * k * (i * k) = (i * i) * (k * k) := by constructive_ring
+  rw [h, hi]; constructive_ring
 
 /-- the border (disc = 0) is fixed by the turn -/
 theorem turn_keeps_border (i k d : R) (hi : i * i = -1) (h : disc k d = 0) : disc (i * k) (-d) = 0 := by
-  rw [turn_disc i k d hi, h]; grind
+  rw [turn_disc i k d hi, h]; constructive_ring
 
 /-- velocity addition (k, d) = (0, −1), denominator 1 + ab, turned by i is slope addition,
     denominator 1 − ab: numerator i(a + b) -/
 theorem velocity_turns_to_slope (i a b : R) (hi : i * i = -1) :
     circK 0 (i * a) (i * b) = i * (a + b) ∧ 1 - (-1) * (i * a) * (i * b) = 1 - 1 * a * b := by
   constructor
-  · unfold circK; grind
-  · have h := turn_den i (-1) a b hi; rw [h]; grind
+  · unfold circK; constructive_ring
+  · have h := turn_den i (-1) a b hi; rw [h]; constructive_ring
 
 /-! ### 4. Merging two walls gives the border law -/
 
@@ -90,23 +91,23 @@ theorem velocity_turns_to_slope (i a b : R) (hi : i * i = -1) :
     the operation's numerator, for the operation with walls 1/u and 1/v (k = −(u + v)) -/
 theorem two_walls_difference (u v a b : R) :
     (1 - u * a) * (1 - u * b) - (1 - v * a) * (1 - v * b) = (v - u) * circK (-(u + v)) a b := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 theorem walls_merge_disc (u v : R) : disc (-(u + v)) (u * v) = (u - v) * (u - v) := by
-  unfold disc; grind
+  unfold disc; constructive_ring
 
 /-- at u = v the operation is the border law, and the lens x ↦ x/(1 − u x) makes it addition:
     cross-multiplied form of N(a ⊕ b) = N(a) + N(b) -/
 theorem merged_is_addition (u a b : R) :
     circK (-(u + u)) a b = a * (1 - u * b) + b * (1 - u * a) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-! ### 5. The torus, pinched: nodal cubic → the circle operation, cuspidal cubic → addition -/
 
 /-- the point on y² = x³ + x² on the line y = m x through the node -/
 theorem nodal_on_curve (m : R) :
     (m * (m * m - 1)) * (m * (m * m - 1)) = (m * m - 1) * (m * m - 1) * (m * m - 1) + (m * m - 1) * (m * m - 1) := by
-  grind
+  constructive_ring
 
 /-- collinearity determinant of three nodal points: it vanishes exactly on m₁m₂ + m₁m₃ + m₂m₃ + 1 = 0
     (for distinct slopes) -/
@@ -115,17 +116,17 @@ theorem nodal_collinear (m1 m2 m3 : R) :
     let y := fun m : R => m * (m * m - 1)
     x m1 * (y m2 - y m3) - y m1 * (x m2 - x m3) + (x m2 * y m3 - x m3 * y m2)
       = -((m1 - m2) * (m1 - m3) * (m2 - m3) * (m1 * m2 + m1 * m3 + m2 * m3 + 1)) := by
-  intro x y; simp only [x, y]; grind
+  intro x y; simp only [x, y]; constructive_ring
 
 /-- the same factor in φ = (m − 1)/(m + 1), cleared of denominators: collinear ⇔ φ₁φ₂φ₃ = 1 -/
 theorem nodal_phi (m1 m2 m3 : R) :
     (m1 - 1) * (m2 - 1) * (m3 - 1) - (m1 + 1) * (m2 + 1) * (m3 + 1)
       = -2 * (m1 * m2 + m1 * m3 + m2 * m3 + 1) := by
-  grind
+  constructive_ring
 
 /-- negation (x, y) ↦ (x, −y) sends m to −m, which inverts φ: so P ⊕ Q has φ = φ(P)·φ(Q),
     and in a = φ − 1 that is the circle operation (the lift) -/
-theorem nodal_negation (m : R) : (-m - 1) * (m - 1) = (-m + 1) * (m + 1) := by grind
+theorem nodal_negation (m : R) : (-m - 1) * (m - 1) = (-m + 1) * (m + 1) := by constructive_ring
 
 theorem nodal_law_is_circ (a1 a2 : R) : 1 + circ a1 a2 = (1 + a1) * (1 + a2) := circ_lift a1 a2
 
@@ -136,10 +137,10 @@ theorem cusp_collinear (m1 m2 m3 : R) :
     let y := fun m : R => m * m * m
     x m1 * (y m2 - y m3) - y m1 * (x m2 - x m3) + (x m2 * y m3 - x m3 * y m2)
       = -((m1 - m2) * (m1 - m3) * (m2 - m3) * (m1 * m2 + m1 * m3 + m2 * m3)) := by
-  intro x y; simp only [x, y]; grind
+  intro x y; simp only [x, y]; constructive_ring
 
 /-- cleared of denominators: m₂m₃ + m₁m₃ + m₁m₂ = m₁m₂m₃ (1/m₁ + 1/m₂ + 1/m₃) -/
 theorem cusp_is_addition (m1 m2 m3 : R) :
-    m1 * m2 + m1 * m3 + m2 * m3 = m2 * m3 + m1 * m3 + m1 * m2 := by grind
+    m1 * m2 + m1 * m3 + m2 * m3 = m2 * m3 + m1 * m3 + m1 * m2 := by constructive_ring
 
 end ShapeDependencies

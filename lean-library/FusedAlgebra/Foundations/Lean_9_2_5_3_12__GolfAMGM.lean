@@ -22,6 +22,7 @@
 
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.ProofGolf.AMGM
 open Moves.Missing
@@ -33,7 +34,7 @@ open Moves.Missing
 Mathlib: `one_add_mul_le_pow` (Bernoulli). -/
 theorem yield_power_curve_above_tangent_line {a b : Rat} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     ∀ n : Nat, a ^ n * ((n + 1) * b - n * a) ≤ b ^ (n + 1)
-  | 0 => by simp; grind
+  | 0 => by simp; constructive_linarith
   | n + 1 => by
     have ih := yield_product_monotone_in_one_input .weak .first (yield_power_curve_above_tangent_line ha hb n) hb
     have hsq : 0 ≤ a ^ n * ((n + 1) * ((b - a) * (b - a))) :=
@@ -47,7 +48,7 @@ theorem sum_nonneg : ∀ {l : List Rat}, (∀ y ∈ l, 0 ≤ y) → 0 ≤ l.sum
   | [], _ => by simp
   | y :: l, h => by
     have := sum_nonneg (l := l) (fun z hz => h z (List.mem_cons_of_mem _ hz))
-    have := h y List.mem_cons_self; simp only [List.sum_cons]; grind
+    have := h y List.mem_cons_self; simp only [List.sum_cons]; constructive_linarith
 
 theorem mean_nonneg {l : List Rat} (h : ∀ y ∈ l, 0 ≤ y) : 0 ≤ mean l := by
   have := sum_nonneg h
@@ -59,7 +60,7 @@ theorem mean_nonneg {l : List Rat} (h : ∀ y ∈ l, 0 ≤ y) : 0 ≤ mean l := 
 theorem am_gm (x : Rat) (t : List Rat) (h : ∀ y ∈ x :: t, 0 ≤ y) :
     (x :: t).prod ≤ mean (x :: t) ^ (x :: t).length := by
   induction t generalizing x with
-  | nil => simp [mean]; grind
+  | nil => simp [mean]; constructive_linarith
   | cons y t ih =>
     have ht := ih y (fun z hz => h z (List.mem_cons_of_mem _ hz))
     have k := yield_power_curve_above_tangent_line (mean_nonneg fun z hz => h z (List.mem_cons_of_mem _ hz)) (mean_nonneg h)

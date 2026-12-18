@@ -20,6 +20,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_7_5_4__InformationTheory
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace InformationFull
 
@@ -51,7 +52,7 @@ theorem qlogN_lift (m : Nat) (hm : m ≠ 0) (x : Rat) : 1 + (m : Rat) * qlogN m 
   grind
 
 theorem qlogN_one (m : Nat) : qlogN m 1 = 0 := by
-  unfold qlogN; rw [one_pow']; grind
+  unfold qlogN; rw [one_pow']; constructive_linarith
 
 /-- k = 1 (Tsallis q = 0): ln x = x − 1, the "count minus one". -/
 theorem qlogN_one_weight (x : Rat) : qlogN 1 x = x - 1 := by
@@ -85,7 +86,7 @@ theorem qlogNeg_mul (m : Nat) (hm : m ≠ 0) (x y : Rat) (hx : x ≠ 0) (hy : y 
   rw [qlog_dual, qlog_dual, qlog_dual]
   have e : (x * y)⁻¹ = x⁻¹ * y⁻¹ := by grind
   rw [e, qlogN_mul m hm]
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- The q-exponential at weight 1/n: (1 + x/n)^n. -/
 def qexpN (n : Nat) (x : Rat) : Rat := (1 + x / n) ^ n
@@ -98,7 +99,7 @@ theorem qexpN_mul (n : Nat) (hn : n ≠ 0) (x y : Rat) :
   congr 1
   have h : (n : Rat) ≠ 0 := by
     intro e; exact hn (by exact_mod_cast e)
-  unfold circK; grind
+  unfold circK; constructive_linarith
 
 /-- Compound interest: e_q(x) − 1 is n circle-operation steps of x/n (rung 2). -/
 theorem qexp_climb (n : Nat) (x : Rat) : qexpN n x - 1 = mpow (x / n) n := by
@@ -106,7 +107,7 @@ theorem qexp_climb (n : Nat) (x : Rat) : qexpN n x - 1 = mpow (x / n) n := by
 
 theorem qexpN_zero (n : Nat) : qexpN n 0 = 1 := by
   unfold qexpN
-  have : (1 : Rat) + 0 / n = 1 := by grind
+  have : (1 : Rat) + 0 / n = 1 := by constructive_linarith
   rw [this, one_pow']
 
 /-! # 2. Tsallis entropy as an expectation: the weighted outer-log lemma -/
@@ -116,8 +117,8 @@ theorem shan_map_w (s : Rat → Rat) (k : Rat) (hs : ∀ x y, s (x * y) = circK 
     shan s (ys.map (fun y => x * y))
       = x * lsum ys * s x + x * shan s ys + k * (x * s x) * shan s ys := by
   induction ys with
-  | nil => simp only [List.map_nil, shan, lsum]; grind
-  | cons y ys ih => simp only [List.map_cons, shan, lsum]; rw [ih, hs]; unfold circK; grind
+  | nil => simp only [List.map_nil, shan, lsum]; constructive_ring
+  | cons y ys ih => simp only [List.map_cons, shan, lsum]; rw [ih, hs]; unfold circK; constructive_ring
 
 /-- For any surprise s that turns products into ◯[k], the joint "entropy" Σ p·s(p)
     of independent sources is
@@ -127,16 +128,16 @@ theorem outer_shan_w (s : Rat → Rat) (k : Rat) (hs : ∀ x y, s (x * y) = circ
     (xs ys : List Rat) :
     shan s (outer xs ys) = lsum ys * shan s xs + lsum xs * shan s ys + k * shan s xs * shan s ys := by
   induction xs with
-  | nil => simp only [outer, shan, lsum]; grind
+  | nil => simp only [outer, shan, lsum]; constructive_ring
   | cons x xs ih =>
-    simp only [outer, shan, lsum]; rw [shan_append, shan_map_w s k hs, ih]; grind
+    simp only [outer, shan, lsum]; rw [shan_append, shan_map_w s k hs, ih]; constructive_ring
 
 /-- Tsallis' pseudo-additivity, proved as "expectation passes through the dial":
     S(A × B) = S(A) ◯ₖ S(B) for normalized independent sources. -/
 theorem tsallis_engine (s : Rat → Rat) (k : Rat) (hs : ∀ x y, s (x * y) = circK k (s x) (s y))
     (xs ys : List Rat) (hx : lsum xs = 1) (hy : lsum ys = 1) :
     shan s (outer xs ys) = circK k (shan s xs) (shan s ys) := by
-  rw [outer_shan_w s k hs, hx, hy]; unfold circK; grind
+  rw [outer_shan_w s k hs, hx, hy]; unfold circK; constructive_ring
 
 -- LIBRARY: shannon_engine (Shannon entropy is additive, the k = 0 corner) was an exact twin of InfoFused.shannon_additive and is removed.
 
@@ -156,7 +157,7 @@ theorem sm_compose (E : Rat → Rat) (k : Rat) (hE : ∀ x y, E (x + y) = circK 
 
 /-- Flipping the weight: the dial at −k is the dial at k read on negatives. -/
 theorem flip_weight (k a b : Rat) : circK (-k) a b = -(circK k (-a) (-b)) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-! # 4. Binary trees: grafting is the circle operation -/
 
@@ -181,23 +182,23 @@ def graft : BT → BT → BT
 theorem leaves_lift (t : BT) : leaves t = 1 + inner t := by
   induction t with
   | leaf => rfl
-  | node l r ihl ihr => simp only [leaves, inner]; omega
+  | node l r ihl ihr => simp only [leaves, inner]; constructive_linarith
 
 theorem graft_leaves (a b : BT) : leaves (graft a b) = leaves a * leaves b := by
   induction a with
-  | leaf => simp only [graft, leaves]; omega
+  | leaf => simp only [graft, leaves]; constructive_linarith
   | node l r ihl ihr => simp only [graft, leaves]; rw [ihl, ihr, Nat.add_mul]
 
 theorem graft_inner (a b : BT) : inner (graft a b) = inner a + leaves a * inner b := by
   induction a with
-  | leaf => simp only [graft, inner, leaves]; omega
+  | leaf => simp only [graft, inner, leaves]; constructive_linarith
   | node l r ihl ihr =>
-    simp only [graft, inner, leaves]; rw [ihl, ihr, Nat.add_mul]; omega
+    simp only [graft, inner, leaves]; rw [ihl, ihr, Nat.add_mul]; constructive_linarith
 
 /-- Grafting composes internal nodes (decisions) by the circle operation. -/
 theorem graft_circ (a b : BT) : inner (graft a b) = inner a ◯ inner b := by
   rw [graft_inner, leaves_lift]; unfold circ
-  rw [Nat.add_mul, Nat.one_mul]; omega
+  rw [Nat.add_mul, Nat.one_mul]; constructive_linarith
 
 /-- The complete tree of depth n. -/
 def full : Nat → BT
@@ -209,7 +210,7 @@ theorem full_inner (n : Nat) : inner (full n) = mpow 1 n := by
   induction n with
   | zero => rfl
   | succ n ih =>
-    simp only [full, inner, mpow]; rw [ih]; unfold circ; omega
+    simp only [full, inner, mpow]; rw [ih]; unfold circ; constructive_linarith
 
 /-- Kraft: weight 1/2 per level; every full binary tree has Kraft sum exactly 1. -/
 def kraft : BT → Rat
@@ -219,11 +220,11 @@ def kraft : BT → Rat
 theorem kraft_one (t : BT) : kraft t = 1 := by
   induction t with
   | leaf => rfl
-  | node l r ihl ihr => simp only [kraft]; rw [ihl, ihr]; grind
+  | node l r ihl ihr => simp only [kraft]; rw [ihl, ihr]; constructive_linarith
 
 /-- D-ary trees by counts: graft (leaves 1 + c·I) — internal nodes compose by the dial c = D − 1. -/
 theorem dary_graft (c IA IB : Nat) : IA + (1 + c * IA) * IB = circK c IA IB := by
-  unfold circK; rw [Nat.add_mul, Nat.one_mul, Nat.mul_assoc]; omega
+  unfold circK; rw [Nat.add_mul, Nat.one_mul, Nat.mul_assoc]; constructive_linarith
 
 /-- ... and leaves multiply: the lift of the dial. -/
 theorem dary_leaves (c IA IB : Nat) : (1 + c * IA) * (1 + c * IB) = 1 + c * circK c IA IB :=
@@ -239,20 +240,20 @@ theorem dary_full (c : Nat) (n : Nat) : 1 + c * wpow c 1 n = (1 + c * 1) ^ n := 
 theorem channel_cascade (a b a2 b2 : Rat) :
     ((1 - a) * a2 + a * (1 - b2)) + (b * (1 - a2) + (1 - b) * b2)
       = circK (-1) (a + b) (a2 + b2) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- The determinant 1 − s multiplies. -/
 theorem channel_det (a b a2 b2 : Rat) :
     ((1 - a) * (1 - a2) + a * b2) * (b * a2 + (1 - b) * (1 - b2))
       - ((1 - a) * a2 + a * (1 - b2)) * (b * (1 - a2) + (1 - b) * b2)
-      = (1 - a - b) * (1 - a2 - b2) := by grind
+      = (1 - a - b) * (1 - a2 - b2) := by constructive_ring
 
 /-- The binary symmetric channel (s = 2p): the union rule on 2p is the parity rule on p. -/
 theorem bsc_from_union (p q : Rat) : circK (-1) (2 * p) (2 * q) = 2 * circK (-2) p q := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- The Z-channel (b = 0): its crossover composes by the union rule. -/
 theorem z_cascade (a a2 : Rat) : (1 - a) * a2 + a * (1 - 0) = circK (-1) a a2 := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 end InformationFull

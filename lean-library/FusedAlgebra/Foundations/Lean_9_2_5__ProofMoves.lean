@@ -47,6 +47,7 @@ import FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept
 import FusedAlgebra.Foundations.Lean_0_4_3__RungOneSemiring
 import FusedAlgebra.Foundations.Lean_9_2_5__MovesNorm
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves
 
@@ -163,7 +164,7 @@ theorem yield_composition_with_absorbing_element_equal_absorbing_element {k w : 
     rw [compose_apply, Aff.apply, show (view_as_affine_map k w).slope = 0 from h, Semiring.zero_mul,
       AddCommMonoid.zero_add]; rfl
   refine ⟨left, ?_⟩
-  rw [show circK k b w = circK k w b from by unfold circK; grind]; exact left
+  rw [show circK k b w = circK k w b from by unfold circK; constructive_ring]; exact left
 
 -- `yield_slope_of_composition_equal_product_of_slopes_of_numbers` (Numbers setting of *yield slope of composition equal product of slopes*): same statement as `CircleOp.circK_lift`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -255,15 +256,15 @@ variable {R : Type} [CommRing R]
 
 /-- On dial −1 a slope reads 1 − a: the chance that an event doesn't happen. -/
 theorem slope_view_as_affine_map_neg_one (a : R) : (view_as_affine_map (-1) a).slope = 1 - a := by
-  rw [slope_view_as_affine_map]; grind
+  rw [slope_view_as_affine_map]; constructive_ring
 
 /-- …and reading the chance back: 1 minus the slope gives the element. -/
 theorem unstretch_neg_one (a : R) : 1 - (view_as_affine_map (-1) a).slope = a := by
-  rw [slope_view_as_affine_map_neg_one]; grind
+  rw [slope_view_as_affine_map_neg_one]; constructive_ring
 
 /-- On dial −d a slope reads 1 − d·a: the squeeze factor of a lens of power a over a gap d (page 0.4.2). -/
 theorem slope_view_as_affine_map_neg (d a : R) : (view_as_affine_map (-d) a).slope = 1 - d * a := by
-  rw [slope_view_as_affine_map]; grind
+  rw [slope_view_as_affine_map]; constructive_ring
 
 end Ring
 

@@ -21,6 +21,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5_4_29__GammaTFormToInfinity
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ChemBonding
 open CircleOp
@@ -32,26 +33,26 @@ def norm2 (a b S : Rat) : Rat := a * a + b * b + 2 * a * b * S
 
 /-- S = 1 is the border: identical orbitals, coefficients add. -/
 theorem overlap_border (a b : Rat) : norm2 a b 1 = (a + b) * (a + b) := by
-  unfold norm2; grind
+  unfold norm2; constructive_ring
 
 /-- S = −1: opposite phases, coefficients subtract. -/
 theorem overlap_opposite (a b : Rat) : norm2 a b (-1) = (a - b) * (a - b) := by
-  unfold norm2; grind
+  unfold norm2; constructive_ring
 
 /-- S = 0: orthogonal orbitals, Pythagoras. -/
 theorem overlap_orthogonal (a b : Rat) : norm2 a b 0 = a * a + b * b := by
-  unfold norm2; grind
+  unfold norm2; constructive_ring
 
 /-- The equal-weight combination φa + φb has length² 2 + 2S = (1+S)·2, the lift of S at weight 1. -/
 theorem bonding_norm (S : Rat) : norm2 1 1 S = 2 * (1 + S) := by
-  unfold norm2; grind
+  unfold norm2; constructive_ring
 
 /-- Asymmetric splitting: with bonding (α+β)/(1+S) and antibonding (α−β)/(1−S),
     rise·(1−S) and fall·(1+S) are both αS − β, so rise/fall = (1+S)/(1−S).
     Stated cleared of denominators: the two numerators agree. -/
 theorem split_asymmetry (α β S : Rat) :
     (α - β) - α * (1 - S) = α * S - β ∧ α * (1 + S) - (α + β) = α * S - β := by
-  constructor <;> grind
+  constructor <;> constructive_ring
 
 -- `one_pow_rat` (1ⁿ = 1 over Rat (core has no lemma by this name)): same statement as `Moves.Limits.GammaTFormToInfinity.one_pow_rat`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -67,7 +68,7 @@ def chainP (k q : Rat) : Nat → Rat
 theorem cassini_step (k q : Rat) (n : Nat) :
     chainP k q (n + 2) * chainP k q (n + 2) - chainP k q (n + 3) * chainP k q (n + 1)
       = q * (chainP k q (n + 1) * chainP k q (n + 1) - chainP k q (n + 2) * chainP k q n) := by
-  simp only [chainP]; grind
+  simp only [chainP]; constructive_ring
 
 /-- Cassini: P(n+1)² − P(n+2)·P(n) = q^(n+1). -/
 theorem cassini (k q : Rat) (n : Nat) :
@@ -83,30 +84,30 @@ theorem huckel_unimodular (x : Rat) (n : Nat) :
 
 /-- Butadiene (4 carbons): P 4 = x⁴ − 3x² + 1, whose roots are ±φ, ±1/φ (golden ratio). -/
 theorem butadiene (x : Rat) : chainP x 1 4 = x ^ 4 - 3 * x ^ 2 + 1 := by
-  simp only [chainP]; grind
+  simp only [chainP]; constructive_ring
 
 /-- Allyl (3 carbons): P 3 = x (x² − 2): levels 0, ±√2. -/
 theorem allyl (x : Rat) : chainP x 1 3 = x * (x * x - 2) := by
-  simp only [chainP]; grind
+  simp only [chainP]; constructive_ring
 
 /-- Completing the square: 4(t² − x t + 1) = (2t − x)² + (4 − x²). -/
 theorem band_square (t x : Rat) : 4 * (t * t - x * t + 1) = (2 * t - x) * (2 * t - x) + (4 - x * x) := by
-  grind
+  constructive_ring
 
 /-- Turning country: inside the band (x² < 4) the transfer polynomial has no rational root. -/
 theorem no_root_in_band (t x : Rat) (h : x * x < 4) : t * t - x * t + 1 ≠ 0 := by
   intro h0
   have hs := band_square t x
   have hn : 0 ≤ (2 * t - x) * (2 * t - x) := Moves.Missing.sq_nonneg _
-  have : 0 < 4 - x * x := by grind
-  grind
+  have : 0 < 4 - x * x := by constructive_linarith
+  constructive_linarith
 
 /-- Border: at the band edge x = 2 the root t = 1 is double. -/
-theorem band_edge : (1 : Rat) * 1 - 2 * 1 + 1 = 0 := by grind
+theorem band_edge : (1 : Rat) * 1 - 2 * 1 + 1 = 0 := by constructive_ring
 
 /-- Gap (two walls): x = 5/2 has the reciprocal real pair t = 2, 1/2. -/
 theorem gap_pair : (2 : Rat) * 2 - 5/2 * 2 + 1 = 0 ∧ (1/2 : Rat) * (1/2) - 5/2 * (1/2) + 1 = 0 := by
-  constructor <;> grind
+  constructor <;> constructive_linarith
 
 /-- Hückel's rule: closing a ring's lowest level plus m degenerate pairs takes 2 + 4m electrons. -/
 def huckelClosed (m : Nat) : Nat := 2 + 4 * m
@@ -135,6 +136,6 @@ theorem f2_single : bondOrder2 8 6 = 1 := rfl
 theorem dial_ladder (k e : Rat) :
     (1 + k * e) * (1 + k * e) * (1 + k * e)
       = 1 + k * (3 * e + 3 * k * e * e + k * k * e * e * e) := by
-  grind
+  constructive_ring
 
 end ChemBonding

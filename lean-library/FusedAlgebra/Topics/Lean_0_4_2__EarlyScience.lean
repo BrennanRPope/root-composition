@@ -12,6 +12,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace SimpleLaws
 open CircleOp
@@ -22,7 +23,7 @@ open CircleOp
     sets combines those counts by the circle operation (pick from either, or both, but not nothing) -/
 theorem nonempty_subsets (m n : Nat) :
     circ ((2 : Int) ^ m - 1) ((2 : Int) ^ n - 1) = (2 : Int) ^ (m + n) - 1 := by
-  unfold circ; rw [pow_add']; grind
+  unfold circ; rw [pow_add']; constructive_ring
 
 /-! ## Measurement -/
 
@@ -30,11 +31,11 @@ theorem nonempty_subsets (m n : Nat) :
     is the k = 0 shadow that drops the corner e₁e₂) -/
 theorem product_error (x y e1 e2 : Int) :
     (x * (1 + e1)) * (y * (1 + e2)) = (x * y) * (1 + circ e1 e2) := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- the corner that the first-order rule drops -/
 theorem product_error_corner (e1 e2 : Int) : circ e1 e2 - (e1 + e2) = e1 * e2 := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-! ## Archimedes' lever and Boyle's law: products held constant -/
 
@@ -42,15 +43,15 @@ theorem product_error_corner (e1 e2 : Int) : circ e1 e2 - (e1 + e2) = e1 * e2 :=
     the lever (weight × arm) and Boyle (pressure × volume) are the same picture -/
 theorem constant_product (P V a b : Int) (hPV : P * V ≠ 0) :
     (P * (1 + a)) * (V * (1 + b)) = P * V ↔ circ a b = 0 := by
-  have e : (P * (1 + a)) * (V * (1 + b)) = P * V + P * V * circ a b := by unfold circ; grind
+  have e : (P * (1 + a)) * (V * (1 + b)) = P * V + P * V * circ a b := by unfold circ; constructive_ring
   rw [e]
   constructor
   · intro h
-    have h0 : P * V * circ a b = 0 := by omega
+    have h0 : P * V * circ a b = 0 := by constructive_linarith
     rcases Int.mul_eq_zero.mp h0 with h1 | h1
     · exact absurd h1 hPV
     · exact h1
-  · intro h; rw [h]; grind
+  · intro h; rw [h]; constructive_ring
 
 /-- on a field the partner change is the circle inverse −a/(1 + a) -/
 theorem boyle_partner {K : Type} [Lean.Grind.Field K] (a b : K) (ha : 1 + a ≠ 0)
@@ -64,8 +65,8 @@ theorem boyle_partner {K : Type} [Lean.Grind.Field K] (a b : K) (ha : 1 + a ≠ 
 theorem boyle_gain_loss (a b d1 d2 : Int) (h1 : (1 + a) * (1 - d1) = 1) (h2 : (1 + b) * (1 - d2) = 1) :
     (1 + circ a b) * (1 - circK (-1) d1 d2) = 1 := by
   rw [circ_lift, circK_either]
-  have : (1 + a) * (1 + b) * (1 - (1 - (1 - d1) * (1 - d2))) = ((1 + a) * (1 - d1)) * ((1 + b) * (1 - d2)) := by grind
-  rw [this, h1, h2]; grind
+  have : (1 + a) * (1 + b) * (1 - (1 - (1 - d1) * (1 - d2))) = ((1 + a) * (1 - d1)) * ((1 + b) * (1 - d2)) := by constructive_ring
+  rw [this, h1, h2]; constructive_ring
 
 /-! ## Kepler's third law and Newton's inverse square: circle powers -/
 
@@ -107,12 +108,12 @@ def gap (d : Int) : Ray := ⟨1, d, 0, 1⟩
 
 /-- two lenses in contact: powers add (the point (0, 0)) -/
 theorem lenses_in_contact (P1 P2 : Int) : ((lens P2).mul (lens P1)).C = -(P1 + P2) := by
-  simp only [Ray.mul, lens]; grind
+  simp only [Ray.mul, lens]; constructive_ring
 
 /-- two lenses a distance d apart: total power P₁ + P₂ − d·P₁P₂, the circle operation at k = −d -/
 theorem lenses_apart (P1 d P2 : Int) :
     ((lens P2).mul ((gap d).mul (lens P1))).C = -(circK (-d) P1 P2) := by
-  simp only [Ray.mul, lens, gap, circK]; grind
+  simp only [Ray.mul, lens, gap, circK]; constructive_ring
 
 /-- each lens's squeeze factor 1 − d·P (how much a parallel beam narrows over the gap) multiplies -/
 theorem squeeze_multiplies (P1 d P2 : Int) :
@@ -154,8 +155,8 @@ theorem ladder_fib (n : Nat) : ladder (n + 1) = (fib (2 * n + 2), fib (2 * n + 1
   induction n with
   | zero => decide
   | succ n ih =>
-    have e1 : 2 * (n + 1) + 2 = (2 * n + 2) + 2 := by omega
-    have e2 : 2 * (n + 1) + 1 = (2 * n + 1) + 2 := by omega
+    have e1 : 2 * (n + 1) + 2 = (2 * n + 2) + 2 := by constructive_linarith
+    have e2 : 2 * (n + 1) + 1 = (2 * n + 1) + 2 := by constructive_linarith
     rw [e1, e2]
     simp only [ladder]
     rw [show ladderStep (ladder n) = ladder (n + 1) from rfl, ih]

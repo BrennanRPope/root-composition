@@ -25,6 +25,7 @@
   Four exact twins of Base removed (see the comment in the Ring section).
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ChemQuantum
 open CircleOp
@@ -36,11 +37,11 @@ variable {R : Type} [Lean.Grind.CommRing R]
 
 /-- Two independent fragments: the excess amplitude combines by the circle operation. -/
 theorem fragments_circ (cA cB : R) : (1 + cA) * (1 + cB) = 1 + (cA ◯ cB) := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- What truncated CI drops when two fragments are joined: exactly the corner. -/
 theorem cisd_drops_corner (cA cB : R) : (cA ◯ cB) - (cA + cB) = cA * cB := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 -- LIBRARY: four exact twins of Base theorems removed; the chemistry reading stays here.
 --   cisd_is_weight_zero (k = 0 is CISD)        = CircleOp.circK_weight_zero
@@ -51,12 +52,12 @@ theorem cisd_drops_corner (cA cB : R) : (cA ◯ cB) - (cA + cB) = cA * cB := by
 /-- Three fragments: the corner expansion has pairs and one triple, nothing else. -/
 theorem three_fragments (a b c : R) :
     (a ◯ b) ◯ c = a + b + c + (a * b + a * c + b * c) + a * b * c := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- What CISD drops from three fragments: every pair and the triple. -/
 theorem cisd_drops_three (a b c : R) :
     ((a ◯ b) ◯ c) - (a + b + c) = a * b + a * c + b * c + a * b * c := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 end Ring
 
@@ -78,18 +79,18 @@ theorem cisd_not_extensive (D g e N : Rat) (hN0 : N ≠ 0) (hN1 : N ≠ 1) (he :
   intro hN'
   unfold secular at hN'
   have hgap := cisd_gap D g e N h1
-  have hz : N * (N - 1) * (e * e) = 0 := by grind
+  have hz : N * (N - 1) * (e * e) = 0 := by constructive_linarith
   rcases Rat.mul_eq_zero.mp hz with h | h
   · rcases Rat.mul_eq_zero.mp h with h' | h'
     · exact hN0 h'
-    · exact hN1 (by grind)
+    · exact hN1 (by constructive_linarith)
   · rcases Rat.mul_eq_zero.mp h with h' | h' <;> exact he h'
 
 /-! ## Spin coupling counts states by the circle operation -/
 
 /-- Multiplicities multiply, so 2s (multiplicity − 1) combines by the circle operation. -/
 theorem spin_multiplicity (s1 s2 : Nat) : (s1 + 1) * (s2 + 1) = (s1 ◯ s2) + 1 := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- The Clebsch–Gordan series for two equal spins j ⊗ j (2j = n): the
     multiplicities 2S+1 for S = 0..n sum to (n+1)². -/
@@ -100,6 +101,6 @@ def oddSum : Nat → Nat
 theorem clebsch_gordan_square (n : Nat) : oddSum n = (n + 1) * (n + 1) := by
   induction n with
   | zero => rfl
-  | succ n ih => simp only [oddSum, ih]; grind
+  | succ n ih => simp only [oddSum, ih]; constructive_ring
 
 end ChemQuantum

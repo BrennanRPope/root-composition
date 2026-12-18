@@ -27,6 +27,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Animate
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.Curves
 
@@ -65,7 +66,7 @@ theorem mapv_id : ∀ l : List (Rat × Rat), mapv (fun x => x) l = l
 theorem yield_weighted_average_on_same_side_of_line (side : LineSide) (φ : Rat → Rat) (s b : Rat) :
     ∀ l : List (Rat × Rat), (∀ q ∈ l, 0 ≤ q.1) → (∀ q ∈ l, side.holds (s * q.2 + b) (φ q.2)) →
       side.holds (s * wsum l + b * wtot l) (wsum (mapv φ l))
-  | [], _, _ => by cases side <;> simp only [LineSide.holds, mapv, List.map, wsum, wtot] <;> grind
+  | [], _, _ => by cases side <;> simp only [LineSide.holds, mapv, List.map, wsum, wtot] <;> constructive_linarith
   | q :: l, hw, h => by
     have ih := yield_weighted_average_on_same_side_of_line side φ s b l (fun r hr => hw r (by simp [hr]))
       (fun r hr => h r (by simp [hr]))
@@ -81,8 +82,8 @@ theorem yield_weighted_average_on_same_side_of_line (side : LineSide) (φ : Rat 
     at least zero and values at most M give Σ wᵢvᵢ ≤ M Σ wᵢ. -/
 theorem yield_bound_by_hull (M : Rat) (l : List (Rat × Rat)) (h : ∀ q ∈ l, 0 ≤ q.1 ∧ q.2 ≤ M) : wsum l ≤ M * wtot l := by
   have k := yield_weighted_average_on_same_side_of_line .below (fun x => x) 0 M l (fun q hq => (h q hq).1)
-    (fun q hq => by simp only [LineSide.holds]; have := (h q hq).2; grind)
-  simp only [LineSide.holds, mapv_id] at k; grind
+    (fun q hq => by simp only [LineSide.holds]; have := (h q hq).2; constructive_linarith)
+  simp only [LineSide.holds, mapv_id] at k; constructive_linarith
 
 -- `hull_above`: same statement as `Moves.Curves.yield_bound_by_hull`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -91,8 +92,8 @@ theorem yield_bound_by_hull (M : Rat) (l : List (Rat × Rat)) (h : ∀ q ∈ l, 
 theorem yield_bound_by_hull_below (M : Rat) (l : List (Rat × Rat)) (h : ∀ q ∈ l, 0 ≤ q.1 ∧ M ≤ q.2) :
     M * wtot l ≤ wsum l := by
   have k := yield_weighted_average_on_same_side_of_line .above (fun x => x) 0 M l (fun q hq => (h q hq).1)
-    (fun q hq => by simp only [LineSide.holds]; have := (h q hq).2; grind)
-  simp only [LineSide.holds, mapv_id] at k; grind
+    (fun q hq => by simp only [LineSide.holds]; have := (h q hq).2; constructive_linarith)
+  simp only [LineSide.holds, mapv_id] at k; constructive_linarith
 
 -- `hull_below`: same statement as `Moves.Curves.yield_bound_by_hull_below`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -104,16 +105,16 @@ def bez2 (P₀ P₁ P₂ t : Rat) : Rat := (1 - t) * (1 - t) * P₀ + 2 * t * (1
 
 /-- De Casteljau: the Bézier curve is a lerp of two lerps. -/
 theorem bez2_lerp (P₀ P₁ P₂ t : Rat) : bez2 P₀ P₁ P₂ t = lerp t (lerp t P₀ P₁) (lerp t P₁ P₂) := by
-  unfold bez2 lerp; grind
+  unfold bez2 lerp; constructive_ring
 
 theorem bez2_wsum (P₀ P₁ P₂ t : Rat) :
     bez2 P₀ P₁ P₂ t = wsum [((1 - t) * (1 - t), P₀), (2 * t * (1 - t), P₁), (t * t, P₂)] ∧
     wtot [((1 - t) * (1 - t), P₀), (2 * t * (1 - t), P₁), (t * t, P₂)] = 1 := by
-  simp only [bez2, wsum, wtot]; constructor <;> grind
+  simp only [bez2, wsum, wtot]; constructor <;> constructive_ring
 
 theorem bez2_weights {t : Rat} (h0 : 0 ≤ t) (h1 : t ≤ 1) :
     0 ≤ (1 - t) * (1 - t) ∧ 0 ≤ 2 * t * (1 - t) ∧ 0 ≤ t * t :=
-  ⟨yield_product_keeps_sign_above_zero .weak (by grind) (by grind), yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak (by grind) h0) (by grind),
+  ⟨yield_product_keeps_sign_above_zero .weak (by constructive_linarith) (by constructive_linarith), yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak (by constructive_linarith) h0) (by constructive_linarith),
    yield_product_keeps_sign_above_zero .weak h0 h0⟩
 
 /-- **yield_bound_by_hull_bezier_below**: on a Bézier curve (floor): if the three control values clear a floor M, so does the whole curve on
@@ -125,7 +126,7 @@ theorem yield_bound_by_hull_bezier_below {M P₀ P₁ P₂ t : Rat} (h0 : 0 ≤ 
   have := yield_bound_by_hull_below M [((1 - t) * (1 - t), P₀), (2 * t * (1 - t), P₁), (t * t, P₂)] (by
     intro q hq; simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
     rcases hq with rfl | rfl | rfl <;> exact ⟨by assumption, by assumption⟩)
-  rw [w] at this; rw [e]; grind
+  rw [w] at this; rw [e]; constructive_linarith
 
 -- `hull_bezier_below`: same statement as `Moves.Curves.yield_bound_by_hull_bezier_below`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -137,7 +138,7 @@ theorem yield_bound_by_hull_bezier {M P₀ P₁ P₂ t : Rat} (h0 : 0 ≤ t) (h1
   have := yield_bound_by_hull M [((1 - t) * (1 - t), P₀), (2 * t * (1 - t), P₁), (t * t, P₂)] (by
     intro q hq; simp only [List.mem_cons, List.not_mem_nil, or_false] at hq
     rcases hq with rfl | rfl | rfl <;> exact ⟨by assumption, by assumption⟩)
-  rw [w] at this; rw [e]; grind
+  rw [w] at this; rw [e]; constructive_linarith
 
 -- `hull_bezier_above`: same statement as `Moves.Curves.yield_bound_by_hull_bezier`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -155,7 +156,7 @@ theorem push_step {p m x y : Int} (h : Small p (m * shortStep p (x - y))) :
   generalize shortStep p (x - y) = s at e h
   generalize (x - y + p / 2) / p = q at e
   have : m * x - m * y = m * s + p * (m * q) := by
-    rw [show m * x - m * y = m * (x - y) by rw [Int.mul_sub]]; rw [e]; grind
+    rw [show m * x - m * y = m * (x - y) by rw [Int.mul_sub]]; rw [e]; constructive_ring
   rw [this, shortStep_add_mul]
   generalize m * s = t at h ⊢
   unfold Small at h
@@ -213,9 +214,9 @@ theorem crossAt_spec (below : Nat → Bool) : ∀ fuel lo hi, lo < hi → hi ≤
 theorem yield_zero_crossing_witness_by_halving (f : Nat → Rat) {fuel lo hi : Nat} (h1 : lo < hi) (h2 : hi ≤ lo + fuel + 1) (hl : f lo ≤ 0)
     (hh : 0 < f hi) :
     f (crossAt (fun i => decide (f i ≤ 0)) fuel lo hi) ≤ 0 ∧ 0 < f (crossAt (fun i => decide (f i ≤ 0)) fuel lo hi + 1) := by
-  have := crossAt_spec (fun i => decide (f i ≤ 0)) fuel lo hi h1 h2 (by simp [hl]) (by simp; grind)
+  have := crossAt_spec (fun i => decide (f i ≤ 0)) fuel lo hi h1 h2 (by simp [hl]) (by simp; constructive_linarith)
   simp only [decide_eq_true_eq, decide_eq_false_iff_not] at this
-  exact ⟨this.1, by grind⟩
+  exact ⟨this.1, by constructive_linarith⟩
 
 /-- The cubic x³ − 2 sampled at x = i/8 (so 512 times it is i³ − 1024) changes sign between 1.25 and 1.375: the
     cube root of 2 is 1.26. -/

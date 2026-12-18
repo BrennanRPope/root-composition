@@ -27,6 +27,7 @@
   LIBRARY NOTE: copied from abstract-algebra/lean/AbstractAlgebra.lean (Nov 25) as Topics/Lean_7_1_1__AbstractAlgebra.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace AbstractAlgebra
 open CircleOp
@@ -72,7 +73,7 @@ theorem circK_commMonoid (k : R) : CommMonoidLaws (circK k) 0 :=
   ⟨circK_comm k, circK_assoc k, circK_zero k⟩
 
 theorem mul_commMonoid : CommMonoidLaws (fun a b : R => a * b) 1 :=
-  ⟨fun a b => by grind, fun a b c => by grind, fun a => by grind⟩
+  ⟨fun a b => by constructive_ring, fun a b c => by constructive_ring, fun a => by constructive_ring⟩
 
 end Semiring
 
@@ -83,25 +84,25 @@ variable {R : Type} [Lean.Grind.CommRing R]
 def shiftIso : OpIso R R circ 0 (fun a b => a * b) 1 where
   toFun x := 1 + x
   invFun y := y - 1
-  left x := by grind
-  right y := by grind
+  left x := by constructive_ring
+  right y := by constructive_ring
   map_op a b := circ_lift a b
-  map_id := by grind
+  map_id := by constructive_ring
 
 /-- The shift sends the wall −1 to 0, the absorbing element of multiplication. -/
 theorem shift_wall : (shiftIso (R := R)).toFun (-1) = 0 := by
-  show (1 : R) + -1 = 0; grind
+  show (1 : R) + -1 = 0; constructive_ring
 
 /-- Units of ◯ are the quasi-regular elements: a has a ◯-inverse exactly when 1 + a is
     invertible for multiplication. -/
 theorem circ_unit_iff (a : R) : (∃ b, circ a b = 0) ↔ (∃ c, (1 + a) * c = 1) := by
   constructor
-  · rintro ⟨b, hb⟩; exact ⟨1 + b, by rw [← circ_lift, hb]; grind⟩
+  · rintro ⟨b, hb⟩; exact ⟨1 + b, by rw [← circ_lift, hb]; constructive_ring⟩
   · rintro ⟨c, hc⟩; exact ⟨c - 1, by unfold circ; grind⟩
 
 /-- The same for the weighted law: a is a ◯[k]-unit exactly when 1 + k·a is invertible. -/
 theorem circK_unit_iff (k a : R) : (∃ b, circK k a b = 0) → (∃ c, (1 + k * a) * c = 1) := by
-  rintro ⟨b, hb⟩; exact ⟨1 + k * b, by rw [← circK_lift, hb]; grind⟩
+  rintro ⟨b, hb⟩; exact ⟨1 + k * b, by rw [← circK_lift, hb]; constructive_ring⟩
 
 end Ring
 
@@ -127,7 +128,7 @@ theorem neg_two_self_inverse : circ (-2 : Int) (-2) = 0 := by decide
 /-- (Int, ◯) has no group law: 1 has no inverse. -/
 theorem int_not_group : ¬ ∀ a : Int, ∃ b, circ a b = 0 := by
   intro h
-  rcases (int_circ_units 1).mp (h 1) with h1 | h1 <;> omega
+  rcases (int_circ_units 1).mp (h 1) with h1 | h1 <;> constructive_linarith
 
 section Field
 variable {K : Type} [Lean.Grind.Field K]
@@ -143,7 +144,7 @@ def scaleIso (k : K) (hk : k ≠ 0) : OpIso K K (circK k) 0 circ 0 where
   left x := by grind
   right y := by grind
   map_op a b := circK_scale k a b
-  map_id := by grind
+  map_id := by constructive_ring
 
 /-- The scaling carries the weighted wall −1/k to the circle-operation wall −1. -/
 theorem scale_wall (k : K) (hk : k ≠ 0) : (scaleIso k hk).toFun (-1 / k) = -1 := by
@@ -176,7 +177,7 @@ def geom (x : R) : Nat → R
 
 theorem geom_mul (x : R) (m : Nat) : (1 - x) * geom x m = 1 - x ^ m := by
   induction m with
-  | zero => simp only [geom]; rw [Lean.Grind.Semiring.pow_zero]; grind
+  | zero => simp only [geom]; rw [Lean.Grind.Semiring.pow_zero]; constructive_ring
   | succ m ih => simp only [geom]; rw [Lean.Grind.Semiring.pow_succ]; grind
 
 /-- If kᵐ = 0, every a has a ◯[k]-inverse, namely −a·(1 − ka + (ka)² − …).
@@ -185,7 +186,7 @@ theorem nilpotent_weight_inverse (k a : R) (m : Nat) (hk : k ^ m = 0) :
     circK k a (-a * geom (-(k * a)) m) = 0 := by
   have h1 := geom_mul (-(k * a)) m
   have h2 : (-(k * a)) ^ m = (-a) ^ m * k ^ m := by
-    rw [← mul_pow']; congr 1; grind
+    rw [← mul_pow']; congr 1; constructive_ring
   rw [h2, hk] at h1
   unfold circK
   grind
@@ -248,24 +249,24 @@ variable {R : Type} [Lean.Grind.CommRing R]
     "or" of the ring (R, a+b+1, a+b+ab) obtained by transport along x ↦ x − 1. -/
 def fadd (a b : R) : R := a + b + 1
 
-theorem fadd_lift (a b : R) : 1 + fadd a b = (1 + a) + (1 + b) := by unfold fadd; grind
+theorem fadd_lift (a b : R) : 1 + fadd a b = (1 + a) + (1 + b) := by unfold fadd; constructive_ring
 
 theorem fadd_group : CommGroupLaws (fadd (R := R)) (-1) :=
-  { comm := fun a b => by unfold fadd; grind
-    assoc := fun a b c => by unfold fadd; grind
-    ident := fun a => by unfold fadd; grind
-    inv := fun a => ⟨-a - 2, by unfold fadd; grind⟩ }
+  { comm := fun a b => by unfold fadd; constructive_ring
+    assoc := fun a b c => by unfold fadd; constructive_ring
+    ident := fun a => by unfold fadd; constructive_ring
+    inv := fun a => ⟨-a - 2, by unfold fadd; constructive_ring⟩ }
 
 -- `circ_fadd_distrib` (The circle operation distributes over shifted addition): same statement as `RungOneLineage.multAdd_fadd_distrib_from_unified`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The fused zero −1 absorbs under the fused product (it is the wall). -/
-theorem fused_zero_absorbs (a : R) : circ a (-1) = -1 := by unfold circ; grind
+theorem fused_zero_absorbs (a : R) : circ a (-1) = -1 := by unfold circ; constructive_ring
 
 /-- The shift is a ring isomorphism (R, fadd, ◯) ≅ (R, +, ·): it carries both operations. -/
 theorem shift_ring_hom (a b : R) :
     1 + fadd a b = (1 + a) + (1 + b) ∧ 1 + circ a b = (1 + a) * (1 + b) ∧
     (1 : R) + -1 = 0 ∧ (1 : R) + 0 = 1 :=
-  ⟨fadd_lift a b, circ_lift a b, by grind, by grind⟩
+  ⟨fadd_lift a b, circ_lift a b, by constructive_ring, by constructive_ring⟩
 
 /-- Plain addition and the circle operation do not form a ring: ◯ does not distribute over +. -/
 theorem circ_not_distrib_add : circ (1 : Int) (1 + 1) ≠ circ 1 1 + circ 1 1 := by decide
@@ -281,7 +282,7 @@ variable {R : Type} [Lean.Grind.CommSemiring R]
 theorem mpow_circ (a b : R) (n : Nat) : mpow (circ a b) n = circ (mpow a n) (mpow b n) := by
   induction n with
   | zero => simp only [mpow]; rw [circ_zero]
-  | succ n ih => simp only [mpow]; rw [ih]; unfold circ; grind
+  | succ n ih => simp only [mpow]; rw [ih]; unfold circ; constructive_ring
 
 /-- (a^◯m)^◯n = a^◯(m·n): composing power maps multiplies the exponents. -/
 theorem mpow_mul (a : R) (m n : Nat) : mpow (mpow a m) n = mpow a (m * n) := by
@@ -316,9 +317,9 @@ theorem tateRel_trans (q : R) {a b c : R} (h₁ : tateRel q a b) (h₂ : tateRel
   obtain ⟨r, s, h₂⟩ := h₂
   refine ⟨m + r, s + n, ?_⟩
   rw [pow_add', pow_add']
-  calc (1 + a) * (q ^ m * q ^ r) = ((1 + a) * q ^ m) * q ^ r := by grind
-    _ = ((1 + b) * q ^ r) * q ^ n := by rw [h₁]; grind
-    _ = (1 + c) * (q ^ s * q ^ n) := by rw [h₂]; grind
+  calc (1 + a) * (q ^ m * q ^ r) = ((1 + a) * q ^ m) * q ^ r := by constructive_ring
+    _ = ((1 + b) * q ^ r) * q ^ n := by rw [h₁]; constructive_ring
+    _ = (1 + c) * (q ^ s * q ^ n) := by rw [h₂]; constructive_ring
 
 /-- The glued point: q − 1 sits with 0, i.e. multiplying the lift by q changes nothing.
     (Stated as 1 + 0 multiplied by q equals 1 + a whenever 1 + a = q.) -/
@@ -332,9 +333,9 @@ theorem tateRel_circ (q : R) {a a' b b' : R} (ha : tateRel q a a') (hb : tateRel
   obtain ⟨r, s, hb⟩ := hb
   refine ⟨m + r, n + s, ?_⟩
   rw [circ_lift, circ_lift, pow_add', pow_add']
-  calc (1 + a) * (1 + b) * (q ^ m * q ^ r) = ((1 + a) * q ^ m) * ((1 + b) * q ^ r) := by grind
+  calc (1 + a) * (1 + b) * (q ^ m * q ^ r) = ((1 + a) * q ^ m) * ((1 + b) * q ^ r) := by constructive_ring
     _ = ((1 + a') * q ^ n) * ((1 + b') * q ^ s) := by rw [ha, hb]
-    _ = (1 + a') * (1 + b') * (q ^ n * q ^ s) := by grind
+    _ = (1 + a') * (1 + b') * (q ^ n * q ^ s) := by constructive_ring
 
 def tateSetoid (q : R) : Setoid R where
   r := tateRel q

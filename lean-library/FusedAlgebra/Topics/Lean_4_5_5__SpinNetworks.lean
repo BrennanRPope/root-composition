@@ -26,6 +26,7 @@
   the sky and the signature checks. Those are checked in checks.py.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace SpinNetworks
 
@@ -38,32 +39,32 @@ variable {R : Type} [CommRing R]
 
 /-- Numbers of states multiply: the lift of spin j at dial 2 is 2j + 1. -/
 theorem dim_lift (a b : R) : (1 + 2 * a) * (1 + 2 * b) = 1 + 2 * circK 2 a b := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- The Casimir j(j + 1) is half the operation's self-composition at dial 2. -/
 theorem casimir_self (j : R) : circK 2 j j = 2 * (j * (j + 1)) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- The length L = j + 1/2 squares to j(j + 1) + 1/4 (times 4: (2j + 1)² = 4 j(j + 1) + 1). -/
 theorem length_sq (j : R) : (2 * j + 1) * (2 * j + 1) = 4 * (j * (j + 1)) + 1 := by
-  grind
+  constructive_ring
 
 /-- Penrose's experiment: the chances that b goes up or down (times 2a(2b + 1)) add to one. -/
 theorem transfer_sum (a b c : R) :
     (b + c - a + 1) * (a + c - b) + (a + b - c) * (a + b + c + 1) = 2 * a * (2 * b + 1) := by
-  grind
+  constructive_ring
 
 /-- The up chance (times 4a(2b + 1)) is (2c + 1)² − (2b + 1 − 2a)²: a difference of squares of
     lengths, the triangle with sides a, b + 1/2, c + 1/2. -/
 theorem transfer_geometry (a b c : R) :
     4 * ((b + c - a + 1) * (a + c - b)) =
       (2 * c + 1) * (2 * c + 1) - (2 * b + 1 - 2 * a) * (2 * b + 1 - 2 * a) := by
-  grind
+  constructive_ring
 
 /-- The law of cosines turned into the half turn: 2AB + (C² − A² − B²) = C² − (B − A)², so the
     chance (C² − (B − A)²)/(4AB) is (1 + cos θ)/2. -/
 theorem half_turn (A B C : R) :
     2 * A * B + (C * C - A * A - B * B) = C * C - (B - A) * (B - A) := by
-  grind
+  constructive_ring
 
 end SpinNetworks

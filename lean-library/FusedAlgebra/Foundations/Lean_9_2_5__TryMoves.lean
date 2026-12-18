@@ -29,6 +29,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
 import FusedAlgebra.Foundations.Lean_9_2_5__MoveCounts
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.TryMoves
 
@@ -57,27 +58,27 @@ theorem stretch_aside_pos {r x : Rat} (hr : 0 < r) : 0 < r * x ↔ 0 < x := by
   · intro h
     rcases Classical.em (0 < x) with hx | hx
     · exact hx
-    · have : x ≤ 0 := by grind
-      have := yield_product_monotone_in_one_input .weak .second this (by grind : (0 : Rat) ≤ r); grind
+    · have : x ≤ 0 := by constructive_linarith
+      have := yield_product_monotone_in_one_input .weak .second this (by constructive_linarith : (0 : Rat) ≤ r); grind
   · intro h; exact yield_product_keeps_sign_above_zero .strict hr h
 
 theorem stretch_aside_neg {r x : Rat} (hr : 0 < r) : r * x < 0 ↔ x < 0 := by
   have := stretch_aside_pos (x := -x) hr
   constructor
-  · intro h; have : 0 < r * -x := by grind
+  · intro h; have : 0 < r * -x := by constructive_linarith
     grind
-  · intro h; have : 0 < r * -x := (stretch_aside_pos hr).2 (by grind)
-    grind
+  · intro h; have : 0 < r * -x := (stretch_aside_pos hr).2 (by constructive_linarith)
+    constructive_linarith
 
 /-- Stretches multiply out of a product: (r·u)(ρ·v) = (r·ρ)·(u·v). -/
 theorem stretch_aside_cmul (r ρ : Rat) (u v : Rat × Rat) :
     cmul (scale r u) (scale ρ v) = scale (r * ρ) (cmul u v) := by
-  unfold cmul scale; simp only [Prod.mk.injEq]; constructor <;> grind
+  unfold cmul scale; simp only [Prod.mk.injEq]; constructor <;> constructive_ring
 
 /-- **The helix, stretch set aside**: n steps of r·u are rⁿ times n steps of u. The turning is the climb of the
     arrow alone; the stretch is one factor rⁿ. -/
 theorem stretch_aside_climb (r : Rat) (u : Rat × Rat) : ∀ n, cpow (scale r u) n = scale (r ^ n) (cpow u n)
-  | 0 => by unfold cpow scale; simp only [Prod.mk.injEq]; rw [Semiring.pow_zero]; constructor <;> grind
+  | 0 => by unfold cpow scale; simp only [Prod.mk.injEq]; rw [Semiring.pow_zero]; constructor <;> constructive_ring
   | n + 1 => by
     rw [cpow, cpow, stretch_aside_climb r u n, stretch_aside_cmul, view_as_power_with_one_factor_split_off]
 
@@ -88,7 +89,7 @@ theorem stretch_aside_side (r : Rat) (u : Rat × Rat) (hr : 0 < r) :
 
 /-- Squared sizes: the stretch comes out squared. -/
 theorem stretch_aside_size (r : Rat) (u : Rat × Rat) : size2 (scale r u) = r * r * size2 u := by
-  unfold size2 scale; simp only; grind
+  unfold size2 scale; simp only; constructive_ring
 
 end StretchAside
 

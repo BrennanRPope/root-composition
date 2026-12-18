@@ -30,6 +30,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_0_4_2__EarlyScience
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Patterns
 open CircleOp
@@ -56,7 +57,7 @@ theorem step_den (k q a x y : R) : (step k q a (x, y)).2 = y - q * x * a := by
 /-- With y = 1 the step is exactly the operation: numerator circK k x a, denominator 1 − q·x·a. -/
 theorem step_is_law (k q a x : R) :
     step k q a (x, 1) = (circK k x a, 1 - q * x * a) := by
-  unfold step circK; simp only [Prod.mk.injEq]; constructor <;> grind
+  unfold step circK; simp only [Prod.mk.injEq]; constructor <;> constructive_ring
 
 /-- n copies of a, as a pair, starting from 0 = (0, 1). -/
 def iter (k q a : R) : Nat → R × R
@@ -86,19 +87,19 @@ theorem iter_lucas (k q a : R) (n : Nat) :
   induction n with
   | zero =>
     simp only [iter, step, lucas, Prod.mk.injEq]
-    constructor <;> grind
+    constructor <;> constructive_ring
   | succ n ih =>
     show step k q a (iter k q a (n + 1)) = _
     rw [ih, show n + 1 + 1 = n + 2 from rfl, lucas_succ_succ]
     simp only [step, Prod.mk.injEq]
-    constructor <;> grind
+    constructor <;> constructive_ring
 
 /-- The trace of the step is P = 2 + k·a. -/
-theorem step_trace (k a : R) : (1 + k * a) + 1 = 2 + k * a := by grind
+theorem step_trace (k a : R) : (1 + k * a) + 1 = 2 + k * a := by constructive_ring
 
 /-- The determinant of the step is Q = 1 + k·a + q·a²: the operation's wall polynomial. -/
 theorem step_det (k q a : R) : (1 + k * a) * 1 - a * (-(q * a)) = 1 + k * a + q * a * a := by
-  grind
+  constructive_ring
 
 /-- A wall is where the determinant vanishes: adding a wall value w sends every pair onto
     the wall (top = w · bottom), whatever it started as. This is absorption. -/
@@ -106,7 +107,7 @@ theorem wall_absorbs (k q w x y : R) (hw : 1 + k * w + q * w * w = 0) :
     (step k q w (x, y)).1 = w * (step k q w (x, y)).2 := by
   simp only [step]
   have h : (1 + k * w) * x + w * y - w * ((-(q * w)) * x + y) = (1 + k * w + q * w * w) * x := by
-    grind
+    constructive_ring
   rw [hw] at h
   grind
 
@@ -118,17 +119,17 @@ theorem lucas_add_pair (P Q : R) (m n : Nat) :
   induction n with
   | zero =>
     simp only [lucas, Nat.add_zero]
-    constructor <;> grind
+    constructor <;> constructive_ring
   | succ n ih =>
     obtain ⟨h1, h2⟩ := ih
     constructor
-    · rw [show m + (n + 1) + 1 = m + n + 2 by omega, show n + 1 + 1 = n + 2 by omega]
+    · rw [show m + (n + 1) + 1 = m + n + 2 by constructive_linarith, show n + 1 + 1 = n + 2 by constructive_linarith]
       exact h2
-    · rw [show m + (n + 1) + 2 = (m + n + 1) + 2 by omega, lucas_succ_succ P Q (m + n + 1),
-        show m + n + 1 + 1 = m + n + 2 by omega, h2, h1,
-        show n + 1 + 2 = (n + 1) + 2 by omega, lucas_succ_succ P Q (n + 1),
-        show n + 1 + 1 = n + 2 by omega, lucas_succ_succ P Q n]
-      grind
+    · rw [show m + (n + 1) + 2 = (m + n + 1) + 2 by constructive_linarith, lucas_succ_succ P Q (m + n + 1),
+        show m + n + 1 + 1 = m + n + 2 by constructive_linarith, h2, h1,
+        show n + 1 + 2 = (n + 1) + 2 by constructive_linarith, lucas_succ_succ P Q (n + 1),
+        show n + 1 + 1 = n + 2 by constructive_linarith, lucas_succ_succ P Q n]
+      constructive_ring
 
 theorem lucas_add (P Q : R) (m n : Nat) :
     lucas P Q (m + n + 1) = lucas P Q (m + 1) * lucas P Q (n + 1) - Q * lucas P Q m * lucas P Q n :=
@@ -138,11 +139,11 @@ theorem lucas_add (P Q : R) (m n : Nat) :
 theorem cassini (P Q : R) (n : Nat) :
     lucas P Q (n + 1) * lucas P Q (n + 1) - lucas P Q n * lucas P Q (n + 2) = Q ^ n := by
   induction n with
-  | zero => rw [lucas_succ_succ, lucas_one, lucas_zero, Lean.Grind.Semiring.pow_zero]; grind
+  | zero => rw [lucas_succ_succ, lucas_one, lucas_zero, Lean.Grind.Semiring.pow_zero]; constructive_ring
   | succ n ih =>
-    rw [Lean.Grind.Semiring.pow_succ, ← ih, show n + 1 + 2 = (n + 1) + 2 by omega,
-      lucas_succ_succ P Q (n + 1), show n + 1 + 1 = n + 2 by omega, lucas_succ_succ P Q n]
-    grind
+    rw [Lean.Grind.Semiring.pow_succ, ← ih, show n + 1 + 2 = (n + 1) + 2 by constructive_linarith,
+      lucas_succ_succ P Q (n + 1), show n + 1 + 1 = n + 2 by constructive_linarith, lucas_succ_succ P Q n]
+    constructive_ring
 
 /-- If U(n+1) = 0 then n + 1 copies of a land back on 0: a cycle. -/
 theorem cycle_of_lucas_zero (k q a : R) (n : Nat)
@@ -150,16 +151,16 @@ theorem cycle_of_lucas_zero (k q a : R) (n : Nat)
     (iter k q a (n + 1)).1 = 0 := by
   rw [iter_lucas, h]
   show a * 0 = 0
-  grind
+  constructive_ring
 
 /-- The fifth term: U 5 = (P² − Q)² − Q·P². -/
 theorem lucas_five (P Q : R) : lucas P Q 5 = (P * P - Q) * (P * P - Q) - Q * (P * P) := by
-  simp only [lucas]; grind
+  simp only [lucas]; constructive_ring
 
 /-- With Q = 1 (a step of determinant 1, a pure turn), the five-cycle condition factors into
     the two golden quadratics: U 5 = (P² − P − 1)(P² + P − 1). -/
 theorem lucas_five_golden (P : R) : lucas P 1 5 = (P * P - P - 1) * (P * P + P - 1) := by
-  rw [lucas_five]; grind
+  rw [lucas_five]; constructive_ring
 
 /-! ## 3. The circle operation (called mult-add before 1.0) and the Fibonacci law are two points of the same picture -/
 
@@ -167,7 +168,7 @@ theorem lucas_five_golden (P : R) : lucas P 1 5 = (P * P - P - 1) * (P * P + P -
 theorem multadd_den_one (a : R) (n : Nat) :
     lucas (2 + a) (1 + a) (n + 1) - (1 + a) * lucas (2 + a) (1 + a) n = 1 := by
   induction n with
-  | zero => simp only [lucas]; grind
+  | zero => simp only [lucas]; constructive_ring
   | succ n ih => rw [show n + 1 + 1 = n + 2 from rfl, lucas_succ_succ]; grind
 
 /-- The circle operation's counting pair is ((1 + a)^(n+1) − 1, 1), via the Lucas formula. -/
@@ -175,24 +176,24 @@ theorem multadd_iter (a : R) (n : Nat) :
     (iter 1 0 a (n + 1)).2 = 1 := by
   rw [iter_lucas]
   have h := multadd_den_one a n
-  have e1 : (2 + 1 * a) = 2 + a := by grind
-  have e2 : (1 + 1 * a + 0 * a * a) = 1 + a := by grind
+  have e1 : (2 + 1 * a) = 2 + a := by constructive_ring
+  have e2 : (1 + 1 * a + 0 * a * a) = 1 + a := by constructive_ring
   rw [e1, e2]
   exact h
 
 /-- The Fibonacci law (k, q) = (−1, −1): adding 1 is the Fibonacci step (x, y) ↦ (y, x + y). -/
 theorem golden_step (x y : R) : step (-1) (-1) 1 (x, y) = (y, x + y) := by
-  simp only [step, Prod.mk.injEq]; constructor <;> grind
+  simp only [step, Prod.mk.injEq]; constructor <;> constructive_ring
 
 /-- The resistor ladder of the simple-laws page is one step of the mirror law (1, −1). -/
 theorem ladder_is_step (p : Int × Int) : SimpleLaws.ladderStep p = step 1 (-1) 1 p := by
-  simp only [SimpleLaws.ladderStep, step, Prod.mk.injEq]; constructor <;> grind
+  simp only [SimpleLaws.ladderStep, step, Prod.mk.injEq]; constructor <;> constructive_ring
 
 /-- Mirror: flipping the sign of every value takes the operation at (k, q) to the operation at (−k, q). -/
 theorem mirror_num (k a b : R) : -(circK k (-a) (-b)) = circK (-k) a b := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
-theorem mirror_den (q a b : R) : 1 - q * (-a) * (-b) = 1 - q * a * b := by grind
+theorem mirror_den (q a b : R) : 1 - q * (-a) * (-b) = 1 - q * a * b := by constructive_ring
 
 /-- The golden walls: the Fibonacci law's wall polynomial is 1 − a − a², whose roots are
     1/φ and −φ (stated as: w is a wall exactly when w² + w = 1). -/
@@ -214,7 +215,7 @@ theorem lucas_fib_pair (n : Nat) :
     show 1 * lucas (1 : Int) (-1) (n + 1) - (-1) * lucas (1 : Int) (-1) n
       = SimpleLaws.fib (n + 1) + SimpleLaws.fib n
     rw [h1, h2]
-    grind
+    constructive_ring
 
 theorem lucas_fib (n : Nat) : lucas (1 : Int) (-1) n = SimpleLaws.fib n := (lucas_fib_pair n).1
 
@@ -227,7 +228,7 @@ theorem golden_law_fib (n : Nat) :
   have e2 : (1 + (-1 : Int) * 1 + (-1) * 1 * 1) = -1 := by decide
   rw [e1, e2, lucas_fib, lucas_fib]
   show _ = (SimpleLaws.fib (n + 1), SimpleLaws.fib (n + 1) + SimpleLaws.fib n)
-  simp only [Prod.mk.injEq]; constructor <;> grind
+  simp only [Prod.mk.injEq]; constructor <;> constructive_ring
 
 /-- Cassini for the golden law: F(n+1)² − F n·F(n+2) = (−1)ⁿ, the determinant (−1) per step. -/
 theorem golden_cassini (n : Nat) :
@@ -248,18 +249,18 @@ theorem disc_square_or_ge_five (k q : Int) (hpos : 0 < k * k - 4 * q) (hsmall : 
   rcases (by omega : k % 2 = 0 ∨ k % 2 = 1) with hr | hr
   · rw [hr] at h
     subst h
-    have e : (0 + 2 * m) * (0 + 2 * m) - 4 * q = 4 * (m * m - q) := by grind
+    have e : (0 + 2 * m) * (0 + 2 * m) - 4 * q = 4 * (m * m - q) := by constructive_ring
     rw [e] at hpos hsmall ⊢
     generalize m * m - q = t at hpos hsmall ⊢
-    have ht : t = 1 := by omega
+    have ht : t = 1 := by constructive_linarith
     subst ht
     exact ⟨2, by decide⟩
   · rw [hr] at h
     subst h
-    have e : (1 + 2 * m) * (1 + 2 * m) - 4 * q = 4 * (m * m + m - q) + 1 := by grind
+    have e : (1 + 2 * m) * (1 + 2 * m) - 4 * q = 4 * (m * m + m - q) + 1 := by constructive_ring
     rw [e] at hpos hsmall ⊢
     generalize m * m + m - q = t at hpos hsmall ⊢
-    have ht : t = 0 := by omega
+    have ht : t = 0 := by constructive_linarith
     subst ht
     exact ⟨1, by decide⟩
 
@@ -273,14 +274,14 @@ theorem no_integer_five_cycle (P : Int) : lucas P 1 5 ≠ 0 := by
   · rw [hr] at h
     subst h
     have e : ((0 + 2 * m) * (0 + 2 * m) - (0 + 2 * m) - 1) * ((0 + 2 * m) * (0 + 2 * m) + (0 + 2 * m) - 1)
-        = 2 * (8 * (m * m * m * m) - 6 * (m * m)) + 1 := by grind
+        = 2 * (8 * (m * m * m * m) - 6 * (m * m)) + 1 := by constructive_ring
     rw [e]
     generalize 8 * (m * m * m * m) - 6 * (m * m) = t
     omega
   · rw [hr] at h
     subst h
     have e : ((1 + 2 * m) * (1 + 2 * m) - (1 + 2 * m) - 1) * ((1 + 2 * m) * (1 + 2 * m) + (1 + 2 * m) - 1)
-        = 2 * (8 * (m * m * m * m) + 16 * (m * m * m) + 6 * (m * m) - 2 * m - 1) + 1 := by grind
+        = 2 * (8 * (m * m * m * m) + 16 * (m * m * m) + 6 * (m * m) - 2 * m - 1) + 1 := by constructive_ring
     rw [e]
     generalize 8 * (m * m * m * m) + 16 * (m * m * m) + 6 * (m * m) - 2 * m - 1 = t
     omega
@@ -312,11 +313,11 @@ theorem mfib_lift_pair (x0 x1 : R) (n : Nat) :
     constructor
     · show 1 + x1 = (1 + x0) ^ 0 * (1 + x1) ^ 1
       rw [Lean.Grind.Semiring.pow_zero, Lean.Grind.Semiring.pow_succ, Lean.Grind.Semiring.pow_zero]
-      grind
+      constructive_ring
     · show 1 + circ x1 x0 = (1 + x0) ^ 1 * (1 + x1) ^ 1
       rw [circ_lift, Lean.Grind.Semiring.pow_succ, Lean.Grind.Semiring.pow_succ,
         Lean.Grind.Semiring.pow_zero, Lean.Grind.Semiring.pow_zero]
-      grind
+      constructive_ring
   | succ n ih =>
     obtain ⟨h1, h2⟩ := ih
     refine ⟨h2, ?_⟩
@@ -325,7 +326,7 @@ theorem mfib_lift_pair (x0 x1 : R) (n : Nat) :
       show nfib (n + 1 + 2) = nfib (n + 2) + nfib (n + 1) from rfl,
       show nfib (n + 2) = nfib (n + 1) + nfib n from rfl]
     simp only [pow_add']
-    grind
+    constructive_ring
 
 theorem mfib_lift (x0 x1 : R) (n : Nat) :
     1 + mfib x0 x1 (n + 1) = (1 + x0) ^ nfib n * (1 + x1) ^ nfib (n + 1) :=
@@ -335,7 +336,7 @@ theorem mfib_lift (x0 x1 : R) (n : Nat) :
     stated as 1 + x(n+1) = (1 + 1)^F(n+2) in any number system. -/
 theorem mfib_one_one (n : Nat) : 1 + mfib (1 : R) 1 (n + 1) = (1 + 1) ^ nfib (n + 2) := by
   rw [mfib_lift, show nfib (n + 2) = nfib (n + 1) + nfib n from rfl, pow_add']
-  grind
+  constructive_ring
 
 end Semiring
 

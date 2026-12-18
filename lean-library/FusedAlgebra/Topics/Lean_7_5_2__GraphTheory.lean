@@ -33,6 +33,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_7_2_8__Statistics
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace GraphTheory
 open CircleOp
@@ -53,7 +54,7 @@ theorem parallel_join (v₁ v₂ : Rat) : v₁ + v₂ + v₁ * v₂ = v₁ ◯ v
 theorem series_local (Q v₁ v₂ : Rat) (h : Q + v₁ + v₂ ≠ 0) :
     (Q + v₁ + v₂) * 1 = Q + v₁ + v₂ ∧ (Q + v₁ + v₂) * (v₁ * v₂ / (Q + v₁ + v₂)) = v₁ * v₂ := by
   constructor
-  · grind
+  · constructive_ring
   · grind
 
 theorem add_div' (Q x S : Rat) (hS : S ≠ 0) : Q + x / S = (Q * S + x) / S := by grind
@@ -71,7 +72,7 @@ theorem series_tr (Q v₁ v₂ : Rat) (h1 : Q + v₁ ≠ 0) (h2 : Q + v₂ ≠ 0
     tr Q (v₁ * v₂ / (Q + v₁ + v₂)) = tr Q v₁ * tr Q v₂ := by
   unfold tr
   rw [add_div' _ _ _ h]
-  have e : Q * (Q + v₁ + v₂) + v₁ * v₂ = (Q + v₁) * (Q + v₂) := by grind
+  have e : Q * (Q + v₁ + v₂) + v₁ * v₂ = (Q + v₁) * (Q + v₂) := by constructive_ring
   rw [e]; grind
 
 /-- **Parallel is a landscape law.** With tᵢ = vᵢ/(Q + vᵢ), the joined bond v₁ ◯ v₂ has
@@ -111,14 +112,14 @@ theorem q_two (a b : Rat) : lens (2 - 2) (1 - 2) a b = (a + b) / (1 + a * b) := 
   unfold lens; grind
 
 /-- Q = 0: the spanning-forest end, the cusp k² = 4q of the landscape. -/
-theorem q_zero_cusp : ((0 : Rat) - 2) * (0 - 2) = 4 * (1 - 0) := by grind
+theorem q_zero_cusp : ((0 : Rat) - 2) * (0 - 2) = 4 * (1 - 0) := by constructive_ring
 
 /-- **Potts parallel is AMH union**, with dependence θ = 1 − Q: the two bonds "fail"
     together like AMH-dependent events. -/
 theorem potts_is_amh (Q a b : Rat) (h : 1 - (1 - Q) * a * b ≠ 0) :
     lens (Q - 2) (1 - Q) a b = 1 - amh (1 - Q) (1 - a) (1 - b) := by
   rw [StatFused.amh_union_is_lens (1 - Q) a b h]
-  have e : (-(1 + (1 - Q))) = Q - 2 := by grind
+  have e : (-(1 + (1 - Q))) = Q - 2 := by constructive_ring
   rw [e]
 
 /-- Wall 1: a perfect bond t = 1 swallows anything put in parallel with it. -/
@@ -158,7 +159,7 @@ theorem series_odds (p₁ p₂ : Rat) (h1 : p₁ ≠ 0) (h2 : p₂ ≠ 0) :
 theorem wheatstone (p : Rat) :
     p * (circK (-1) p p * circK (-1) p p) + (1 - p) * circK (-1) (p * p) (p * p) =
       2 * p ^ 2 + 2 * p ^ 3 - 5 * p ^ 4 + 2 * p ^ 5 := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-! # 3. The diamond lattice: the dial pair iterated -/
 
@@ -166,20 +167,20 @@ theorem wheatstone (p : Rat) :
 def diamond (p : Rat) : Rat := circK (-1) (p * p) (p * p)
 
 theorem diamond_poly (p : Rat) : diamond p = 2 * p ^ 2 - p ^ 4 := by
-  unfold diamond circK; grind
+  unfold diamond circK; constructive_ring
 
 /-- **The golden fixed point.** If p² = 1 − p (p = (√5 − 1)/2), the diamond step fixes p. -/
 theorem golden_fixed (p : Rat) (h : p * p = 1 - p) : diamond p = p := by
   unfold diamond circK
-  have h4 : p * p * (p * p) = 2 - 3 * p := by rw [h]; grind
-  grind
+  have h4 : p * p * (p * p) = 2 - 3 * p := by rw [h]; constructive_linarith
+  constructive_linarith
 
 /-- Slope there: 4p − 4p³ = 4 − 4p (≈ 1.528 > 1, so the fixed point repels). -/
 theorem golden_slope (p : Rat) (h : p * p = 1 - p) : 4 * p - 4 * (p * p * p) = 4 - 4 * p := by
   have h3 : p * p * p = p - (1 - p) := by
-    have : p * p * p = p * (p * p) := by grind
-    rw [this, h]; grind
-  rw [h3]; grind
+    have : p * p * p = p * (p * p) := by constructive_ring
+    rw [this, h]; constructive_linarith
+  rw [h3]; constructive_ring
 
 /-- The Potts diamond step at Q colours. -/
 def diamondQ (Q t : Rat) : Rat := lens (Q - 2) (1 - Q) (t * t) (t * t)
@@ -191,13 +192,13 @@ theorem diamondQ_one (t : Rat) : diamondQ 1 t = diamond t := by
 theorem ising_fixed (t : Rat) (h : t * t * t + t * t + t = 1) : diamondQ 2 t = t := by
   unfold diamondQ lens
   have h4 : t * t * (t * t) = 2 * t - 1 := by
-    have e : t * t * (t * t) = t * (t * t * t) := by grind
+    have e : t * t * (t * t) = t * (t * t * t) := by constructive_ring
     rw [e]
-    have e2 : t * t * t = 1 - t * t - t := by grind
-    rw [e2]; grind
-  have hd : 1 - (1 - 2) * (t * t) * (t * t) = 2 * t := by grind
+    have e2 : t * t * t = 1 - t * t - t := by constructive_linarith
+    rw [e2]; constructive_linarith
+  have hd : 1 - (1 - 2) * (t * t) * (t * t) = 2 * t := by constructive_linarith
   rw [hd]
-  have ht : t ≠ 0 := by intro h0; rw [h0] at h; grind
+  have ht : t ≠ 0 := by intro h0; rw [h0] at h; constructive_linarith
   grind
 
 /-- Three colours: the diamond fixed point is exactly 1/2. -/
@@ -210,15 +211,15 @@ theorem three_state_fixed : diamondQ 3 (1 / 2) = 1 / 2 := by
     i = j = 1 (same vertex in both) this is a ◯ b; the three terms are the Cartesian
     pieces A⊗I, I⊗B and the tensor corner A⊗B. -/
 theorem strong_entry (a b i j : Int) : (a + i) * (b + j) - i * j = a * j + i * b + a * b := by
-  grind
+  constructive_ring
 
 theorem strong_entry_diag (a b : Int) : (a + 1) * (b + 1) - 1 = a ◯ b := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- Edge counts: 2m + n multiplies. -/
 theorem strong_count (n₁ m₁ n₂ m₂ : Nat) :
     2 * (n₁ * m₂ + n₂ * m₁ + 2 * m₁ * m₂) + n₁ * n₂ = (2 * m₁ + n₁) * (2 * m₂ + n₂) := by
-  grind
+  constructive_ring
 
 /-- A small graph: vertex count and adjacency test. -/
 structure SG where
@@ -249,7 +250,7 @@ theorem c5_strong_p2 : edgeCount (strong (cycle 5) (path 2)) = 5 * 1 + 2 * 5 + 2
 
 /-- A join lets a set use only one side, so I − 1 adds (dial k = 0). -/
 theorem join_adds (IG IH : Int) : (IG + IH - 1) - 1 = circK 0 (IG - 1) (IH - 1) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- Coefficients of the independence polynomial by brute force over vertex subsets. -/
 def subsetsOf : List Nat → List (List Nat)

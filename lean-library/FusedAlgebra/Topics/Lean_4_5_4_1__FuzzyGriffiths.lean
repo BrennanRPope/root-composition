@@ -39,6 +39,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_4_5_4__FuzzyFrame
 import FusedAlgebra.Topics.Lean_5_2_3__LeeYang
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 open CircleOp FuzzyFrame
 
@@ -72,10 +73,10 @@ def bump (n : Exps) (i : Fin 4) : Exps := fun j => if j = i then n j + 1 else n 
 theorem mono_bump (s : List Int) (n : Exps) (i : Fin 4) :
     mono s (bump n i) = mono s n * coord s i := by
   match i with
-  | 0 => simp [mono, bump, Int.pow_succ]; grind
-  | 1 => simp [mono, bump, Int.pow_succ]; grind
-  | 2 => simp [mono, bump, Int.pow_succ]; grind
-  | 3 => simp [mono, bump, Int.pow_succ]; grind
+  | 0 => simp [mono, bump, Int.pow_succ]; constructive_ring
+  | 1 => simp [mono, bump, Int.pow_succ]; constructive_ring
+  | 2 => simp [mono, bump, Int.pow_succ]; constructive_ring
+  | 3 => simp [mono, bump, Int.pow_succ]; constructive_ring
 
 /-! ## Finite sums and products -/
 
@@ -88,7 +89,7 @@ theorem lsum_add {α : Type} (l : List α) (f g : α → Int) :
     lsum l (fun a => f a + g a) = lsum l f + lsum l g := by
   induction l with
   | nil => simp [lsum]
-  | cons a l ih => simp only [lsum, ih]; omega
+  | cons a l ih => simp only [lsum, ih]; constructive_linarith
 
 theorem lsum_mul_left {α : Type} (l : List α) (c : Int) (f : α → Int) :
     lsum l (fun a => c * f a) = c * lsum l f := by
@@ -120,7 +121,7 @@ theorem foldl_add_map {α : Type} (l : List α) (f : α → Int) (c : Int) :
     (l.map f).foldl (· + ·) c = c + lsum l f := by
   induction l generalizing c with
   | nil => simp [lsum]
-  | cons a l ih => simp only [List.map, List.foldl, ih, lsum]; omega
+  | cons a l ih => simp only [List.map, List.foldl, ih, lsum]; constructive_linarith
 
 /-- Product of `f v` over the vertices v < N. -/
 def prodBelow : Nat → (Nat → Int) → Int
@@ -133,7 +134,7 @@ theorem prodBelow_congr (N : Nat) (f g : Nat → Int) (h : ∀ v, v < N → f v 
   | zero => rfl
   | succ N ih =>
     simp only [prodBelow]
-    rw [ih (fun v hv => h v (by omega)), h N (by omega)]
+    rw [ih (fun v hv => h v (by constructive_linarith)), h N (by constructive_linarith)]
 
 theorem prodBelow_nonneg (N : Nat) (f : Nat → Int) (h : ∀ v, v < N → 0 ≤ f v) :
     0 ≤ prodBelow N f := by
@@ -141,7 +142,7 @@ theorem prodBelow_nonneg (N : Nat) (f : Nat → Int) (h : ∀ v, v < N → 0 ≤
   | zero => simp [prodBelow]
   | succ N ih =>
     simp only [prodBelow]
-    exact Int.mul_nonneg (ih (fun v hv => h v (by omega))) (h N (by omega))
+    exact Int.mul_nonneg (ih (fun v hv => h v (by constructive_linarith))) (h N (by constructive_linarith))
 
 /-! ## T1: every single-site moment is nonnegative -/
 
@@ -170,7 +171,7 @@ theorem signs_quad : signs.map quad = pts := by decide
 theorem neg_two_pow (k : Nat) : (-2 : Int) ^ k = (-1) ^ k * 2 ^ k := by
   induction k with
   | zero => rfl
-  | succ k ih => rw [Int.pow_succ, ih, Int.pow_succ, Int.pow_succ]; grind
+  | succ k ih => rw [Int.pow_succ, ih, Int.pow_succ, Int.pow_succ]; constructive_ring
 
 -- `neg_one_pow_cases`: same statement as `LeeYang.neg_one_pow_cases`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -182,7 +183,7 @@ theorem zero_pow_cases (k : Nat) : (0 : Int) ^ k = 0 ∨ (0 : Int) ^ k = 1 := by
 theorem two_pow_nonneg (k : Nat) : 0 ≤ (2 : Int) ^ k := by
   induction k with
   | zero => decide
-  | succ k ih => rw [Int.pow_succ]; omega
+  | succ k ih => rw [Int.pow_succ]; constructive_linarith
 
 theorem moment4_nonneg (n : Exps) : 0 ≤ moment4 n := by
   have h : moment4 n = lsum pts (fun p => p.1 ^ n 0 * p.2.1 ^ n 1 * p.2.2.1 ^ n 2 * p.2.2.2 ^ n 3) := by
@@ -215,7 +216,7 @@ theorem moment4_nonneg (n : Exps) : 0 ≤ moment4 n := by
   generalize (2 : Int) ^ n 3 = t3 at *
   rcases hp0 with rfl | rfl <;> rcases hp1 with rfl | rfl <;> rcases hp2 with rfl | rfl <;>
     rcases hp3 with rfl | rfl <;> rcases hz0 with rfl | rfl <;> rcases hz1 with rfl | rfl <;>
-    rcases hz2 with rfl | rfl <;> rcases hz3 with rfl | rfl <;> simp <;> omega
+    rcases hz2 with rfl | rfl <;> rcases hz3 with rfl | rfl <;> simp <;> constructive_linarith
 
 /-- The exponent vector (n₁, n₂, n₃, n₄). -/
 def exps4 (n1 n2 n3 n4 : Nat) : Exps
@@ -304,25 +305,25 @@ def bumpAt (m : VExps) (u : Nat) (i : Fin 4) : VExps := fun v => if v = u then b
 theorem vprod_bumpAt (N : Nat) (m : VExps) (g : Config) (u : Nat) (i : Fin 4) (hu : u < N) :
     vprod N (bumpAt m u i) g = vprod N m g * coord (g u) i := by
   induction N with
-  | zero => omega
+  | zero => constructive_linarith
   | succ N ih =>
     unfold vprod at *
     simp only [prodBelow]
     by_cases h : u < N
     · rw [ih h]
-      have hN : bumpAt m u i N = m N := by simp [bumpAt]; omega
-      rw [hN]; grind
-    · have hu' : u = N := by omega
+      have hN : bumpAt m u i N = m N := by simp [bumpAt]; constructive_linarith
+      rw [hN]; constructive_ring
+    · have hu' : u = N := by constructive_linarith
       subst hu'
       have hc : prodBelow u (fun v => mono (g v) (bumpAt m u i v))
           = prodBelow u (fun v => mono (g v) (m v)) := by
         apply prodBelow_congr
         intro v hv
-        have : v ≠ u := by omega
+        have : v ≠ u := by constructive_linarith
         simp [bumpAt, this]
       have hb : bumpAt m u i u = bump (m u) i := by simp [bumpAt]
       rw [hc, hb, mono_bump]
-      grind
+      constructive_ring
 
 /-- Factorization: the sum over configurations of a product over vertices is the product over
 vertices of the single-site sums (here, the single-site moments). -/
@@ -341,14 +342,14 @@ theorem sumConfigs_vprod (N : Nat) (m : VExps) :
           = prodBelow N (fun v => mono (g v) (m v)) := by
         apply prodBelow_congr
         intro v hv
-        have : v ≠ N := by omega
+        have : v ≠ N := by constructive_linarith
         simp [upd, this]
       have hN : upd g N s N = s := by simp [upd]
       rw [hc, hN]
-      grind
+      constructive_ring
     simp only [hsplit, sumConfigs_mul_left, ih, lsum_mul_right, prodBelow]
     unfold moment4
-    grind
+    constructive_ring
 
 /-! ## T2: Griffiths' first inequality (polynomial form) -/
 
@@ -380,7 +381,7 @@ theorem Q_cons (N : Nat) (u w : Nat) (E : List (Nat × Nat)) (m : VExps)
   intro g hg
   simp only [eprod, vprod_bumpAt N _ g _ _ hu, vprod_bumpAt N _ g _ _ hw]
   rw [dot_eq_coord_sum _ (hg u) _ (hg w)]
-  grind
+  constructive_ring
 
 theorem Q_nil (N : Nat) (m : VExps) : Q N [] m = prodBelow N (fun v => moment4 (m v)) := by
   unfold Q
@@ -409,7 +410,7 @@ theorem griffiths_sum_nonneg (N : Nat) (E : List (Nat × Nat))
     have := ih hE' (bumpAt (bumpAt m u 1) w 1)
     have := ih hE' (bumpAt (bumpAt m u 2) w 2)
     have := ih hE' (bumpAt (bumpAt m u 3) w 3)
-    omega
+    constructive_linarith
 
 /-- A product of ones is one. -/
 theorem prodBelow_one (N : Nat) : prodBelow N (fun _ => 1) = 1 := by
@@ -498,7 +499,7 @@ theorem W_cons (N : Nat) (s : Int) (hs : s = 1 ∨ s = -1) (j : Fin 4) (u : Nat)
   have hsm : s ∈ ([1, -1] : List Int) := by rcases hs with rfl | rfl <;> decide
   simp only [tprod, vprod_bumpAt N _ g _ _ hu]
   rw [pin_dot s hsm j (g u) (hg u)]
-  grind
+  constructive_ring
 
 theorem W_plus_nonneg (N : Nat) (T : List (Fin 4 × Nat)) (E : List (Nat × Nat))
     (hT : ∀ t ∈ T, t.2 < N) (hE : ∀ e ∈ E, e.1 < N ∧ e.2 < N) (m : VExps) :
@@ -525,7 +526,7 @@ theorem W_minus_eq (N : Nat) (T : List (Fin 4 × Nat)) (E : List (Nat × Nat))
       ih (fun t h => hT t (List.mem_cons_of_mem _ h))]
     by_cases hj : j = 3
     · simp [tsign, count4, hj]; grind
-    · simp [tsign, count4, hj]; grind
+    · simp [tsign, count4, hj]; constructive_ring
 
 /-- **T3 (pinned terminals).** With terminals pinned at v₁, v₂, v₃ and +v₄ the weighted sum is
 nonnegative; flipping terminal 4 to −v₄ multiplies it by (−1)^d, d the number of terminal-4
@@ -541,6 +542,6 @@ theorem pinned_terminals (N : Nat) (T : List (Fin 4 × Nat)) (E : List (Nat × N
   have h2 := W_minus_eq N T E hT m
   refine ⟨h1, h2, ?_⟩
   rw [h2]
-  rcases LeeYang.neg_one_pow_cases (count4 T) with h | h <;> rw [h] <;> omega
+  rcases LeeYang.neg_one_pow_cases (count4 T) with h | h <;> rw [h] <;> constructive_linarith
 
 end FuzzyGriffiths

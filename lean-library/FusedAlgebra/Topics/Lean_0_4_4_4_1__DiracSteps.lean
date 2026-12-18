@@ -1,5 +1,6 @@
 import FusedAlgebra.Topics.Lean_0_4_4_4__Monopole
 import FusedAlgebra.Topics.Lean_7_2_6__Dynamics
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 /-
   0.4.4.4.1 Dirac's steps: does grouping force a magnetic charge into whole turns?
@@ -81,12 +82,12 @@ theorem links_from_groups (f012 f023 f123 f013 g013 : R) (h : f013 * g013 = 1)
       u02 * v02 = 1 ∧ u13 * v13 = 1 ∧ u03 * v03 = 1 ∧
       f012 = u01 * u12 * v02 ∧ f023 = u02 * u23 * v03 ∧ f123 = u12 * u23 * v13 ∧ f013 = u01 * u13 * v03 := by
   refine ⟨1, f012, f023, 1, f013, 1, 1, g013, 1, ?_, h, ?_, ?_, ?_, ?_, ?_⟩
-  · grind
-  · grind
-  · grind
-  · grind
+  · constructive_ring
+  · constructive_ring
+  · constructive_ring
+  · constructive_ring
   · unfold Groups at hg; grind
-  · grind
+  · constructive_ring
 
 /-- Grouping holds exactly when the face turns come from link turns between frames. -/
 theorem groups_iff_links (f012 f023 f123 f013 g013 : R) (h : f013 * g013 = 1) :
@@ -111,13 +112,13 @@ theorem face_ignores_own_zero (u01 u12 v02 z0 z1 z2 w0 w1 w2 : R)
 
 theorem pow_add' (w : R) (m n : Nat) : w ^ (m + n) = w ^ m * w ^ n := by
   induction n with
-  | zero => rw [Nat.add_zero, Semiring.pow_zero]; grind
-  | succ n ih => rw [← Nat.add_assoc, Semiring.pow_succ, Semiring.pow_succ, ih]; grind
+  | zero => rw [Nat.add_zero, Semiring.pow_zero]; constructive_ring
+  | succ n ih => rw [← Nat.add_assoc, Semiring.pow_succ, Semiring.pow_succ, ih]; constructive_ring
 
 theorem one_pow' (n : Nat) : (1 : R) ^ n = 1 := by
   induction n with
   | zero => exact Semiring.pow_zero 1
-  | succ n ih => rw [Semiring.pow_succ, ih]; grind
+  | succ n ih => rw [Semiring.pow_succ, ih]; constructive_ring
 
 -- `pow_mul'`: same statement as `Dynamics.pow_mul_R`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -144,7 +145,7 @@ theorem half_turn_steps (q : Nat) : (-1 : Int) ^ q = 1 ↔ 2 ∣ q := by
   constructor
   · intro hq
     exact only_whole_turns (-1 : Int) 2 q (by decide) (by decide)
-      (by intro r h0 h2; have : r = 1 := by omega
+      (by intro r h0 h2; have : r = 1 := by constructive_linarith
           subst this; decide) hq
   · rintro ⟨m, rfl⟩; exact whole_turns_allowed (-1 : Int) 2 m (by decide)
 

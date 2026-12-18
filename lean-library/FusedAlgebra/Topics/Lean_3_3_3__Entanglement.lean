@@ -30,6 +30,7 @@
   sum of squares, which is ≤ 8 wherever squares are not negative.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Entanglement
 
@@ -84,7 +85,7 @@ variable {R : Type} [CommRing R]
 
 /-- 3a. Two separate frames u and v make the table uᵢvⱼ, whose determinant is 0. -/
 theorem two_frames_det (u₀ u₁ v₀ v₁ : R) : (u₀ * v₀) * (u₁ * v₁) - (u₀ * v₁) * (u₁ * v₀) = 0 := by
-  grind
+  constructive_ring
 
 /-- 3b. The singlet's table [[0, 1], [−1, 0]] is not made by two frames, wherever 1 ≠ 0. -/
 theorem singlet_one_cell (h : (1 : R) ≠ 0) :
@@ -98,7 +99,7 @@ theorem singlet_one_cell (h : (1 : R) ≠ 0) :
     weights w₁, w₂ and settled frames x₁, x₂, the reader's chance is c·(w₁ + w₂) + d·(w₁x₁ + w₂x₂). -/
 theorem straight_rule_average (c d w₁ w₂ x₁ x₂ : R) :
     w₁ * (c + d * x₁) + w₂ * (c + d * x₂) = c * (w₁ + w₂) + d * (w₁ * x₁ + w₂ * x₂) := by
-  grind
+  constructive_ring
 
 end Ring
 
@@ -147,7 +148,7 @@ theorem chsh_sos (a₁ a₂ a₃ c₁ c₂ c₃ b₁ b₂ b₃ d₁ d₂ d₃ : 
          + (c₁*(b₂-d₂) - c₂*(b₁-d₁))*(c₁*(b₂-d₂) - c₂*(b₁-d₁)))
     + (a₁*(b₁+d₁) + a₂*(b₂+d₂) + a₃*(b₃+d₃) - (c₁*(b₁-d₁) + c₂*(b₂-d₂) + c₃*(b₃-d₃)))
       * (a₁*(b₁+d₁) + a₂*(b₂+d₂) + a₃*(b₃+d₃) - (c₁*(b₁-d₁) + c₂*(b₂-d₂) + c₃*(b₃-d₃))) := by
-  grind
+  constructive_ring
 
 /-- 6b. With unit directions, 8 − S² is a sum of squares: the half turn never passes 2√2. -/
 theorem half_turn_never_more (a₁ a₂ a₃ c₁ c₂ c₃ b₁ b₂ b₃ d₁ d₂ d₃ : R)
@@ -167,7 +168,7 @@ theorem half_turn_never_more (a₁ a₂ a₃ c₁ c₂ c₃ b₁ b₂ b₃ d₁ 
   rw [ha, hc] at h
   have hsum : ((b₁+d₁)*(b₁+d₁) + (b₂+d₂)*(b₂+d₂) + (b₃+d₃)*(b₃+d₃))
       + ((b₁-d₁)*(b₁-d₁) + (b₂-d₂)*(b₂-d₂) + (b₃-d₃)*(b₃-d₃))
-      = 2 * (b₁*b₁ + b₂*b₂ + b₃*b₃) + 2 * (d₁*d₁ + d₂*d₂ + d₃*d₃) := by grind
+      = 2 * (b₁*b₁ + b₂*b₂ + b₃*b₃) + 2 * (d₁*d₁ + d₂*d₂ + d₃*d₃) := by constructive_ring
   rw [hb, hd] at hsum
   grind
 
@@ -177,18 +178,18 @@ theorem half_turn_reaches (s : R) (hs : 2 * (s * s) = 1) :
     s*s + s*s + 0*0 = 1 ∧
     (1*(s+s) + 0*(s+(-s)) + 0*(0+0) + (0*(s-s) + 1*(s-(-s)) + 0*(0-0))) = 4 * s ∧
     (4 * s) * (4 * s) = 8 := by
-  refine ⟨by grind, by grind, by grind⟩
+  refine ⟨by grind, by constructive_ring, by grind⟩
 
 /-- 6d. Joint chances (1 − x·y·e)/4 (here times 4) give the correlation −e: summing x·y·4P over the four
     answer pairs (+,+), (+,−), (−,+), (−,−) gives −4e. -/
 theorem half_turn_correlation (e : R) :
     1 * (1 - e) + (-1) * (1 + e) + (-1) * (1 + e) + 1 * (1 - e) = -4 * e := by
-  grind
+  constructive_ring
 
 /-- 6e. No signal: Bob's chance of y (times 4), summed over Alice's two answers, is 2 (a chance of 1/2),
     whatever e = a·b her direction makes. -/
 theorem half_turn_no_signal (e y : R) : (1 - 1 * y * e) + (1 - (-1) * y * e) = 2 := by
-  grind
+  constructive_ring
 
 end HalfTurn
 

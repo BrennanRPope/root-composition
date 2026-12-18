@@ -13,6 +13,7 @@
   multitarget); each is marked where it stood. No proof step or statement changed.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CellBiology
 open CircleOp
@@ -30,29 +31,29 @@ variable {R : Type} [Lean.Grind.CommRing R]
 
 /-- Survivals multiply, so effects combine by the "or" law, dial −1. -/
 theorem bliss_or (a b : R) : 1 - (1 - a) * (1 - b) = circK (-1) a b := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-! ## 2. The Chou–Talalay dial -/
 
 /-- The combination index with interaction α is the dose fractions combined by the circle operation with dial α. -/
 def ci (α v₁ v₂ : R) : R := v₁ + v₂ + α * v₁ * v₂
 
-theorem ci_is_circK (α v₁ v₂ : R) : ci α v₁ v₂ = circK α v₁ v₂ := by unfold ci circK; grind
+theorem ci_is_circK (α v₁ v₂ : R) : ci α v₁ v₂ = circK α v₁ v₂ := by unfold ci circK; constructive_ring
 
 /-- α = 0: Loewe dose additivity. -/
-theorem ci_loewe (v₁ v₂ : R) : ci 0 v₁ v₂ = v₁ + v₂ := by unfold ci; grind
+theorem ci_loewe (v₁ v₂ : R) : ci 0 v₁ v₂ = v₁ + v₂ := by unfold ci; constructive_ring
 
 /-- α = −1: the index sits on the additivity line exactly when one factor 1 − vᵢ vanishes,
     i.e. one drug alone already gives the effect. This is the Highest Single Agent model. -/
 theorem ci_hsa (v₁ v₂ : R) : ci (-1) v₁ v₂ - 1 = -((1 - v₁) * (1 - v₂)) := by
-  unfold ci; grind
+  unfold ci; constructive_ring
 
 /-- α = 1: Chou's "mutually nonexclusive" index factors as (1 + v₁)(1 + v₂) − 1. -/
-theorem ci_nonexclusive (v₁ v₂ : R) : ci 1 v₁ v₂ = v₁ ◯ v₂ := by unfold ci circ; grind
+theorem ci_nonexclusive (v₁ v₂ : R) : ci 1 v₁ v₂ = v₁ ◯ v₂ := by unfold ci circ; constructive_ring
 
 /-- Moving one drug moves the index by the dial lift of the other. -/
 theorem ci_shift (α v₁ v₂ v₂' : R) : ci α v₁ v₂ - ci α v₁ v₂' = (v₂ - v₂') * (1 + α * v₁) := by
-  unfold ci; grind
+  unfold ci; constructive_ring
 
 /-! ## 3. Multi-target kill -/
 
@@ -73,12 +74,12 @@ theorem one_add_odds (E : K) (h : 1 - E ≠ 0) : 1 + odds E = 1 / (1 - E) := by
 theorem bliss_odds (a b : K) (ha : 1 - a ≠ 0) (hb : 1 - b ≠ 0) :
     odds (1 - (1 - a) * (1 - b)) = odds a ◯ odds b := by
   unfold odds circ
-  have hab : 1 - (1 - (1 - a) * (1 - b)) = (1 - a) * (1 - b) := by grind
+  have hab : 1 - (1 - (1 - a) * (1 - b)) = (1 - a) * (1 - b) := by constructive_ring
   rw [hab]
   have hp : (1 - a) * (1 - b) ≠ 0 := by
     intro e
     have : (1 - a)⁻¹ * ((1 - a) * (1 - b)) = 1 - b := by
-      rw [← Lean.Grind.Semiring.mul_assoc, Lean.Grind.Field.inv_mul_cancel ha]; grind
+      rw [← Lean.Grind.Semiring.mul_assoc, Lean.Grind.Field.inv_mul_cancel ha]; constructive_ring
     rw [e] at this; apply hb; grind
   grind
 
@@ -90,7 +91,7 @@ theorem ci_hsa_field (v₁ v₂ : K) (h : ci (-1) v₁ v₂ = 1) : v₁ = 1 ∨ 
   · left; grind
   · right
     have : (1 - v₁)⁻¹ * ((1 - v₁) * (1 - v₂)) = 1 - v₂ := by
-      rw [← Lean.Grind.Semiring.mul_assoc, Lean.Grind.Field.inv_mul_cancel h1]; grind
+      rw [← Lean.Grind.Semiring.mul_assoc, Lean.Grind.Field.inv_mul_cancel h1]; constructive_ring
     rw [e] at this; grind
 
 /-- **The wall makes one drug irrelevant.** At v₂ = −1/α the index is −1/α whatever v₁ is.

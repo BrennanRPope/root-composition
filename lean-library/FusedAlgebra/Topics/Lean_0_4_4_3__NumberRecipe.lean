@@ -51,6 +51,7 @@
 -/
 import FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs
 import FusedAlgebra.Topics.Lean_0_9__FractionCore
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace NumberRecipe
 
@@ -142,7 +143,7 @@ theorem size_zero_root (p q : Rat) (c : Pl Rat) (hc : c ≠ ⟨0, 0⟩) (h : psi
     ∃ t : Rat, t * t = p * p + 4 * q := by
   by_cases hy : c.y = 0
   · exfalso; apply hc
-    have hx : c.x * c.x = 0 := by simp only [psize, hy] at h; grind
+    have hx : c.x * c.x = 0 := by simp only [psize, hy] at h; constructive_linarith
     have : c.x = 0 := by
       rcases Rat.mul_eq_zero.mp hx with h1 | h1 <;> exact h1
     ext <;> simp [this, hy]
@@ -158,13 +159,13 @@ theorem wall_iff (p q : Rat) :
   · rintro ⟨a, b, ha, hb, h⟩
     have hs := psize_mul p q a b
     rw [h] at hs
-    have h0 : psize p q a * psize p q b = 0 := by simp only [psize] at hs ⊢; grind
+    have h0 : psize p q a * psize p q b = 0 := by simp only [psize] at hs ⊢; constructive_linarith
     rcases Rat.mul_eq_zero.mp h0 with h1 | h1
     · exact size_zero_root p q a ha h1
     · exact size_zero_root p q b hb h1
   · rintro ⟨t, ht⟩
     refine ⟨⟨t + p, -2⟩, ⟨t - p, 2⟩, ?_, ?_, ?_⟩
-    · intro h; have := congrArg Pl.y h; simp at this <;> grind
+    · intro h; have := congrArg Pl.y h; simp at this <;> constructive_linarith
     · intro h; have := congrArg Pl.y h; simp at this
     · simp only [pmul]; ext <;> simp <;> grind
 
@@ -176,7 +177,7 @@ theorem root2_no_wall (a b : Pl Rat) (h : pmul 0 2 a b = ⟨0, 0⟩) : a = ⟨0,
   have hb : b ≠ ⟨0, 0⟩ := fun e => hn (Or.inr e)
   obtain ⟨t, ht⟩ := (wall_iff 0 2).mp ⟨a, b, ha, hb, h⟩
   apply FractionCore.no_rat_root2 (t / 2)
-  grind
+  constructive_linarith
 
 /-- The Pell step (x, y) ↦ (3x + 4y, 2x + 3y) keeps x² − 2y² = 1: multiplying by the unit 3 + 2u. -/
 def pell (x y : Int) : Int × Int := (3 * x + 4 * y, 2 * x + 3 * y)
@@ -326,7 +327,7 @@ def fractions : Sys where
   sm := (· * ·)
   fl := id
   laws := by
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intros <;> (try simp only [id]) <;> grind
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intros <;> (try simp only [id]) <;> constructive_ring
 
 /-- The system with units of squares ss (the Clifford algebra of that signature, over fractions). -/
 def cl : List Rat → Sys
@@ -387,7 +388,7 @@ theorem qmul_is_cl : (cl [-1, -1]).mul = qmul := rfl
 theorem quaternions :
     qmul ⟨⟨0, 1⟩, 0⟩ ⟨⟨0, 1⟩, 0⟩ = ⟨⟨-1, 0⟩, 0⟩ ∧ qmul ⟨0, ⟨1, 0⟩⟩ ⟨0, ⟨1, 0⟩⟩ = ⟨⟨-1, 0⟩, 0⟩ ∧
     qmul ⟨0, ⟨1, 0⟩⟩ ⟨⟨0, 1⟩, 0⟩ = -(qmul ⟨⟨0, 1⟩, 0⟩ ⟨0, ⟨1, 0⟩⟩) := by
-  refine ⟨?_, ?_, ?_⟩ <;> (simp only [qmul]; ext <;> simp [dmul, dfl, dsm] <;> grind)
+  refine ⟨?_, ?_, ?_⟩ <;> (simp only [qmul]; ext <;> simp [dmul, dfl, dsm] <;> constructive_ring)
 
 /-- **The operation groups on every Clifford system, at every dial k.** -/
 theorem cl_circ_groups (ss : List Rat) (k : Rat) (a b c : (cl ss).A) :
@@ -423,7 +424,7 @@ theorem padic_inverse (p a : Int) (m : Nat) :
 theorem padic_inverse_dvd (p a : Int) (m : Nat) :
     ∃ b c : Int, a + b + p * a * b = p ^ m * c := by
   refine ⟨-a * geo (p * a) m, (-a) ^ m * a, ?_⟩
-  rw [padic_inverse, show -(p * a) = p * (-a) by grind, Int.mul_pow]; grind
+  rw [padic_inverse, show -(p * a) = p * (-a) by constructive_ring, Int.mul_pow]; constructive_ring
 
 /-- With ordinary distance the wall −1/k is a fraction, and it absorbs every value. -/
 theorem ordinary_wall (k b : Rat) (hk : k ≠ 0) : (-1 / k) + b + k * (-1 / k) * b = -1 / k := by

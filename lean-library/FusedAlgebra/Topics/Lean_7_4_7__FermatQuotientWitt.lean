@@ -33,6 +33,7 @@
 import FusedAlgebra.Topics.Lean_7_4_6__CongruenceMonoids
 import FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces
 import FusedAlgebra.Foundations.Lean_9_2_5_3_1__GolfFermat
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace FermatQuotientWitt
 
@@ -53,15 +54,15 @@ theorem fermat_quotient_spec {p a : Nat} (hp : IsPrime p) (ha : ¬ p ∣ a) :
   have ha0 : 0 < a := Nat.pos_of_ne_zero (fun h => ha (h ▸ Nat.dvd_zero p))
   have hpow : 1 ≤ a ^ (p - 1) := Nat.pow_pos ha0
   have hsplit : a ^ p - a = a * (a ^ (p - 1) - 1) := by
-    have hp' : p = (p - 1) + 1 := by omega
+    have hp' : p = (p - 1) + 1 := by constructive_linarith
     conv => lhs; rw [hp']
     rw [Nat.mul_sub_one, Nat.pow_succ, Nat.mul_comm]
   have hdvd : p ∣ a ^ (p - 1) - 1 :=
     euclid hp ha (hsplit ▸ Moves.ProofGolf.Necklaces.fermat_by_necklaces hp a)
   obtain ⟨q, hq⟩ := hdvd
   unfold fermatQuotient
-  rw [hq, Nat.mul_div_cancel_left _ (by omega)]
-  omega
+  rw [hq, Nat.mul_div_cancel_left _ (by constructive_linarith)]
+  constructive_linarith
 
 /-- A prime that divides neither a nor b does not divide a·b (Euclid). -/
 theorem not_dvd_mul_of_prime {p a b : Nat} (hp : IsPrime p) (ha : ¬ p ∣ a) (hb : ¬ p ∣ b) : ¬ p ∣ a * b :=
@@ -71,7 +72,7 @@ theorem not_dvd_mul_of_prime {p a b : Nat} (hp : IsPrime p) (ha : ¬ p ∣ a) (h
     q(ab) = q(a) ∘ₚ q(b). Page 7.4.5's statement with its hypothesis discharged by little Fermat. -/
 theorem fermat_quotient_composes_on_dial_of_prime {p a b : Nat} (hp : IsPrime p) (ha : ¬ p ∣ a) (hb : ¬ p ∣ b) :
     fermatQuotient p (a * b) = circK p (fermatQuotient p a) (fermatQuotient p b) :=
-  fermat_quotient_composes_on_dial (by have := hp.1; omega) (fermat_quotient_spec hp ha)
+  fermat_quotient_composes_on_dial (by have := hp.1; constructive_linarith) (fermat_quotient_spec hp ha)
     (fermat_quotient_spec hp hb) (fermat_quotient_spec hp (not_dvd_mul_of_prime hp ha hb))
 
 /-! ## 2. One rung up the tower: Wieferich bases and dial p² -/
@@ -127,7 +128,7 @@ theorem witt_vector_eq_of_ghosts_eq {p : Nat} (hp : 0 < p) {v w : WittVectorLeng
     (h1 : ghostOne p v = ghostOne p w) : v = w := by
   unfold ghostOne at h1
   rw [h0] at h1
-  have : v.x1 = w.x1 := Nat.eq_of_mul_eq_mul_left hp (by omega)
+  have : v.x1 = w.x1 := Nat.eq_of_mul_eq_mul_left hp (by constructive_linarith)
   cases v; cases w; simp_all
 
 /-- **On a one-unit the second ghost component is the slope on dial p**: w₁(1, x) = 1 + p·x. -/
@@ -138,7 +139,7 @@ theorem ghost_one_of_one_unit_eq_slope (p x : Nat) : ghostOne p ⟨1, x⟩ = 1 +
     product is the corner of the operation. -/
 theorem one_unit_product_eq_composition_on_dial (p x y : Nat) :
     wittProduct p ⟨1, x⟩ ⟨1, y⟩ = ⟨1, circK p x y⟩ := by
-  unfold wittProduct; rw [Nat.one_pow, circK_def]; simp; grind
+  unfold wittProduct; rw [Nat.one_pow, circK_def]; simp; constructive_ring
 
 /-- **The Teichmüller digits multiply alone**: (a, 0)·(b, 0) = (ab, 0). -/
 theorem teichmuller_product (p a b : Nat) : wittProduct p ⟨a, 0⟩ ⟨b, 0⟩ = ⟨a * b, 0⟩ := by
@@ -160,7 +161,7 @@ theorem ghost_one_of_number_with_minus_number_times_fermat_quotient {p a q : Nat
   have hcast : (a : Int) ^ (p - 1) = 1 + (p : Int) * q := by exact_mod_cast hq
   have hpow : (a : Int) ^ p = (a : Int) * (a : Int) ^ (p - 1) := by
     rw [← Int.pow_succ', Nat.sub_add_cancel hp]
-  rw [hpow, hcast]; grind
+  rw [hpow, hcast]; constructive_ring
 
 /-! ## 4. Where the dial stops and the prime starts: the Witt carry -/
 
@@ -177,7 +178,7 @@ theorem witt_carry_divisible_by_prime {p : Nat} (hp : IsPrime p) (x y : Nat) :
   rw [Int.natCast_add] at hxy
   have := Int.dvd_sub (Int.dvd_sub hxy hx) hy
   have e : ((x : Int) + y) ^ p - (x : Int) ^ p - (y : Int) ^ p =
-      ((x : Int) + y) ^ p - ((x : Int) + y) - ((x : Int) ^ p - x) - ((y : Int) ^ p - y) := by grind
+      ((x : Int) + y) ^ p - ((x : Int) + y) - ((x : Int) ^ p - x) - ((y : Int) ^ p - y) := by constructive_ring
   rw [e]; exact this
 
 /-- **On a dial that is not prime the carry breaks**: at k = 4, (1 + 1)⁴ − 1 − 1 = 14 is not a multiple of 4. The

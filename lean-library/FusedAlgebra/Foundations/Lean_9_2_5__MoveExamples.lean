@@ -84,6 +84,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_48__BetaOfNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_4_49__SwapRisingFalling
 import FusedAlgebra.Foundations.Lean_9_2_5_4_50__BetaTimesGamma
 import FusedAlgebra.Foundations.Lean_9_2_5_4_51__WatsonError
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.Examples
 
@@ -227,7 +228,7 @@ example (p : Int) (n : Nat) (P Q : Nat → Int) (hp : 0 < p) (hP : Fine p n P) (
     (hL : CloseWithinQuarterTurn p n P Q) : turnSum p n Q = turnSum p n P := yield_equal_winding_numbers_by_pointwise_closeness_within_quarter_turn hp hP hQ hL
 
 -- move: yield discriminant sign of quadratic | query | move | Moves.Missing.yield_discriminant_sign_of_quadratic, def:QuadraticReading, Moves.Missing.yield_discriminant_sign_of_quadratic_of_monic_root, Moves.Missing.yield_discriminant_sign_of_quadratic_on_slopes_of_composition
-example (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := Moves.Missing.yield_discriminant_sign_of_quadratic_of_monic_root (x := a) (by grind)
+example (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := Moves.Missing.yield_discriminant_sign_of_quadratic_of_monic_root (x := a) (by constructive_ring)
 example (s p : Rat) (h : ∀ t : Rat, 0 ≤ 1 * t * t + s * t + p) : s * s ≤ 4 * 1 * p :=
   Moves.Missing.yield_discriminant_sign_of_quadratic .neverNegative ⟨by decide, h⟩
 
@@ -238,7 +239,7 @@ example (P : Nat → Prop) (h : ∀ n, P n → ∃ m, m < n ∧ P m) (n : Nat) :
 -- move: yield weighted average on same side of line | query | move | Moves.Curves.yield_weighted_average_on_same_side_of_line, Moves.Curves.yield_bound_by_hull, Moves.Curves.yield_bound_by_hull_below, Moves.Jensen.yield_bound_by_line, Moves.Curves.yield_bound_by_hull_bezier_below, Moves.Curves.yield_bound_by_hull_bezier, Moves.Roots.yield_bound_by_hull_step, def:bez2, def:mapv, def:LineSide.holds
 example : 2 * Moves.Curves.wsum [(1, 3), (1, 7)] + (-1) * Moves.Curves.wtot [(1, 3), (1, 7)] ≤ Moves.Curves.wsum (Moves.Curves.mapv (fun x => x * x) [(1, 3), (1, 7)]) :=
   Moves.Curves.yield_weighted_average_on_same_side_of_line .above (fun x => x * x) 2 (-1) _ (by decide)
-    (fun q _ => by have := Moves.Missing.sq_nonneg (q.2 - 1); show 2 * q.2 + -1 ≤ q.2 * q.2; grind)
+    (fun q _ => by have := Moves.Missing.sq_nonneg (q.2 - 1); show 2 * q.2 + -1 ≤ q.2 * q.2; constructive_linarith)
 
 -- move: yield winding number of loop raised to power equal power times winding number | camera | candidate | Moves.Curves.yield_winding_number_of_loop_raised_to_power_equal_power_times_winding_number
 example (p m : Int) (n : Nat) (P : Nat → Int) (h : ∀ i < n, Small p (m * shortStep p (P ((i + 1) % n) - P (i % n)))) :
@@ -252,7 +253,7 @@ example (f : Nat → Rat) (n : Nat) (h0 : f 0 ≤ 0) (hn : 0 < f n) : ∃ i, i <
 
 -- move: yield squared norm of sum at most square of summed norm bounds | query | move | Moves.Roots.yield_squared_norm_of_sum_at_most_square_of_summed_norm_bounds
 example (a b : Rat × Rat) (ha : size2 a ≤ 1 * 1) (hb : size2 b ≤ 2 * 2) : size2 (Moves.Roots.cadd a b) ≤ 3 * 3 := by
-  have := Moves.Roots.yield_squared_norm_of_sum_at_most_square_of_summed_norm_bounds (A := 1) (B := 2) (by decide) (by decide) ha hb; grind
+  have := Moves.Roots.yield_squared_norm_of_sum_at_most_square_of_summed_norm_bounds (A := 1) (B := 2) (by decide) (by decide) ha hb; constructive_linarith
 
 -- move: yield closeness within turn fraction by squared gap bound | query | move | Moves.Rouche.yield_closeness_within_turn_fraction_by_squared_gap_bound, def:TurnFraction
 example (P Q : Rat × Rat) (h : 2 * size2 (Moves.Roots.csub Q P) < size2 P) :
@@ -340,7 +341,7 @@ example : Moves.Limits.e ≤ Moves.Limits.Bracket.ofRat (3 : Rat) :=
 -- move: yield equal by close points at every step | query | candidate | Moves.Limits.Bracket.yield_equal_by_close_points_at_every_step, Moves.Limits.Bracket.yield_equal_by_shared_point_at_every_step
 example (x : Moves.Limits.Bracket Rat) : x ≈ x :=
   Moves.Limits.Bracket.yield_equal_by_close_points_at_every_step x x fun n ε hε =>
-    ⟨x.lo n, x.lo n, Moves.Limits.Bracket.holds_lo x n, Moves.Limits.Bracket.holds_lo x n, by grind, by grind⟩
+    ⟨x.lo n, x.lo n, Moves.Limits.Bracket.holds_lo x n, Moves.Limits.Bracket.holds_lo x n, by constructive_linarith, by constructive_linarith⟩
 
 -- The Lean wrappers (page 9.2.5.5; names approved by Brennan one at a time, Dec 13, 2026). Each covers the core Lean
 -- lemmas its doc comment names, with a setting where one action covers several of them.
@@ -372,11 +373,11 @@ example : (0 : Rat) < 4⁻¹ := yield_inverse_keeps_sign_above_zero .strict (by 
 
 -- move: yield area equal by antiderivative | query | candidate | Moves.Limits.NumberCurves.yield_area_equal_by_antiderivative, Moves.Limits.Integral.yield_area_equal_by_antiderivative_of_fraction_curve, def:areaUnder, Moves.Limits.HalfSquare.yield_area_equal_by_antiderivative_of_rising_falling, Moves.Limits.HalfSquare.area_under_bell_area_times_bell_equal_half_square, Moves.Limits.HalfSquare.row_area_equal_bell_times_bell_area
 theorem slope_one_zero_two : Moves.Limits.Integral.SlopeBound (fun _ : Rat => 1) 0 2 0 := by
-  intro x y _ _ _; constructor <;> grind
+  intro x y _ _ _; constructor <;> constructive_linarith
 example : Moves.Limits.Integral.areaUnder (fun _ : Rat => 1) 0 2 0 (by decide +kernel) (by decide +kernel) slope_one_zero_two
     ≈ Moves.Limits.Bracket.ofRat ((fun x : Rat => x) 2 - (fun x : Rat => x) 0) :=
   Moves.Limits.Integral.yield_area_equal_by_antiderivative_of_fraction_curve (by decide +kernel) (by decide +kernel) slope_one_zero_two
-    (fun x => x) (M := 0) (by decide +kernel) (fun x y _ _ _ => by constructor <;> grind)
+    (fun x => x) (M := 0) (by decide +kernel) (fun x y _ _ _ => by constructor <;> constructive_linarith)
 
 -- The rules of the integral (page 9.2.5.4.15, Dec 13, 2026; step 2 of 5).
 example : (Moves.Limits.NumberCurves.expNegCurve 1 (by decide +kernel)).area (by decide +kernel) ≈
@@ -460,11 +461,11 @@ example : Moves.Limits.ToInfinity.expNegOutward.toInfinity ≈ Moves.Limits.Brac
     ⟨Moves.Limits.Bracket.le_trans (Moves.Limits.ToInfinity.expNegArea_near_one j).1
         (Moves.Limits.Bracket.add_le_add (Moves.Limits.Bracket.le_refl _) (fun _ => by
           show Moves.Limits.ToInfinity.expNegTailBound j ≤ 2 * Moves.Limits.ToInfinity.expNegTailBound j
-          have := Moves.Limits.ToInfinity.expNegTailBound_nonneg j; grind)),
+          have := Moves.Limits.ToInfinity.expNegTailBound_nonneg j; constructive_linarith)),
      Moves.Limits.Bracket.le_trans (Moves.Limits.ToInfinity.expNegArea_near_one j).2
         (Moves.Limits.Bracket.add_le_add (Moves.Limits.Bracket.le_refl _) (fun _ => by
           show Moves.Limits.ToInfinity.expNegTailBound j ≤ 2 * Moves.Limits.ToInfinity.expNegTailBound j
-          have := Moves.Limits.ToInfinity.expNegTailBound_nonneg j; grind))⟩)
+          have := Moves.Limits.ToInfinity.expNegTailBound_nonneg j; constructive_linarith))⟩)
 example (n Q : Nat) : (Moves.Limits.GammaFractions.fracOutward (n + Q + 1) Q).toInfinity ≈
     Moves.Limits.Bracket.scale (Moves.Limits.GammaStep.frac n Q) (Moves.Limits.GammaFractions.fracOutward n Q).toInfinity :=
   Moves.Limits.ToInfinity.yield_area_to_infinity_equal_by_shrinking_bound _ _ (Moves.Limits.GammaStep.stepBound n Q)
@@ -473,8 +474,8 @@ example (n Q : Nat) : (Moves.Limits.GammaFractions.fracOutward (n + Q + 1) Q).to
 -- move: yield close antiderivative of product | query | candidate | Moves.Limits.Gamma.yield_close_antiderivative_of_product
 example : Moves.Limits.Gamma.CloseAntiderivative (fun t => t * t) (fun t => 1 * t + t * 1) 0 1 :=
   Moves.Limits.Gamma.yield_close_antiderivative_of_product (Moves.Limits.Gamma.close_id 0 1)
-    (Moves.Limits.Gamma.close_id 0 1) (BF := 1) (fun t _ _ => by constructor <;> grind) (Bf := 1)
-    (fun t _ _ => by constructor <;> grind) (BG := 1) (fun t _ _ => by constructor <;> grind)
+    (Moves.Limits.Gamma.close_id 0 1) (BF := 1) (fun t _ _ => by constructor <;> constructive_linarith) (Bf := 1)
+    (fun t _ _ => by constructor <;> constructive_linarith) (BG := 1) (fun t _ _ => by constructor <;> constructive_linarith)
     (Moves.Limits.Gamma.slope_id 0 1) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 -- move: yield close antiderivative along rising curve | query | candidate | Moves.Limits.ChainRule.yield_close_antiderivative_along_rising_curve
@@ -542,7 +543,7 @@ example {a b m M : Rat} (c : Moves.Limits.NumberCurves.NumberCurve a b) (hab : a
 
 -- move: yield equal area of number curve and box heights by pointwise equal heights | query | candidate | Moves.Limits.CurveBoxes.yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heights
 -- (used on page 9.2.5.4.27: the flat curve 1 and the flat boxes 1 on [0, 1])
-example : (Moves.Limits.CurveBoxes.oneCurve 0 1).area (by grind) ≈ Moves.Limits.Bracket.ofRat (1 : Rat) :=
+example : (Moves.Limits.CurveBoxes.oneCurve 0 1).area (by constructive_linarith) ≈ Moves.Limits.Bracket.ofRat (1 : Rat) :=
   Moves.Limits.CurveBoxes.oneCurve_area_equal_one
 
 -- move: yield area to end within tail bound of area to infinity | query | candidate | Moves.Limits.ToInfinity.yield_area_to_end_within_tail_bound_of_area_to_infinity

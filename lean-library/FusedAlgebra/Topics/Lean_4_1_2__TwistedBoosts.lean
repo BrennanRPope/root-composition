@@ -47,6 +47,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_5_2_1__Thermodynamics
 import FusedAlgebra.Topics.Lean_4_1_1__Relativity
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace TwistedBoosts
 open CircleOp ThermoFused Relativity
@@ -77,14 +78,14 @@ def cross (u v : C) : Rat := u.re * v.im - u.im * v.re
 
 /-- **The corner splits**: ū·v = (u·v) + i(u × v). -/
 theorem corner_split (u v : C) : C.mul (C.conj u) v = ⟨dot u v, cross u v⟩ := by
-  ext <;> simp [C.mul, C.conj, dot, cross] <;> grind
+  ext <;> simp [C.mul, C.conj, dot, cross] <;> constructive_ring
 
 /-- The other order is the conjugate: v̄·u = conj(ū·v). -/
 theorem corner_swap (u v : C) : C.mul (C.conj v) u = C.conj (C.mul (C.conj u) v) := by
-  ext <;> simp [C.mul, C.conj] <;> grind
+  ext <;> simp [C.mul, C.conj] <;> constructive_ring
 
-theorem cross_anti (u v : C) : cross v u = - cross u v := by unfold cross; grind
-theorem dot_symm (u v : C) : dot v u = dot u v := by unfold dot; grind
+theorem cross_anti (u v : C) : cross v u = - cross u v := by unfold cross; constructive_ring
+theorem dot_symm (u v : C) : dot v u = dot u v := by unfold dot; constructive_ring
 
 /-- The cross part is twice the signed area of the triangle 0, u, v (shoelace). -/
 def area2 (p r s : C) : Rat :=
@@ -132,16 +133,16 @@ theorem boost_mul (q : Rat) (u v : C) :
     M.mul (boost q u) (boost q v)
       = ⟨⟨tX q u v, tY q u v⟩, C.add u v, C.smul (-q) (C.conj (C.add u v)),
          ⟨tX q u v, - tY q u v⟩⟩ := by
-  ext <;> simp [M.mul, boost, C.add, C.mul, C.one, C.smul, C.conj, tX, tY, dot, cross] <;> grind
+  ext <;> simp [M.mul, boost, C.add, C.mul, C.one, C.smul, C.conj, tX, tY, dot, cross] <;> constructive_ring
 
 /-- The top-left entry is 1 − q·u·v̄ and the bottom-right is 1 − q·ū·v. -/
 theorem entry_tl (q : Rat) (u v : C) :
     C.add C.one (C.smul (-q) (C.mul u (C.conj v))) = ⟨tX q u v, tY q u v⟩ := by
-  ext <;> simp [C.add, C.one, C.smul, C.mul, C.conj, tX, tY, dot, cross] <;> grind
+  ext <;> simp [C.add, C.one, C.smul, C.mul, C.conj, tX, tY, dot, cross] <;> constructive_ring
 
 theorem entry_br (q : Rat) (u v : C) :
     C.add C.one (C.smul (-q) (C.mul (C.conj u) v)) = ⟨tX q u v, - tY q u v⟩ := by
-  ext <;> simp [C.add, C.one, C.smul, C.mul, C.conj, tX, tY, dot, cross] <;> grind
+  ext <;> simp [C.add, C.one, C.smul, C.mul, C.conj, tX, tY, dot, cross] <;> constructive_ring
 
 /-- The diagonal entries are conjugates. -/
 theorem diag_conj (q : Rat) (u v : C) :
@@ -152,7 +153,7 @@ theorem diag_conj (q : Rat) (u v : C) :
 theorem boost_mul_real (u v : Rat) :
     M.mul (boost (-1) ⟨u, 0⟩) (boost (-1) ⟨v, 0⟩)
       = ⟨⟨1 + u * v, 0⟩, ⟨u + v, 0⟩, ⟨u + v, 0⟩, ⟨1 + u * v, 0⟩⟩ := by
-  rw [boost_mul]; ext <;> simp [tX, tY, dot, cross, C.add, C.smul, C.conj] <;> grind
+  rw [boost_mul]; ext <;> simp [tX, tY, dot, cross, C.add, C.smul, C.conj] <;> constructive_ring
 
 /-! ## 3. The twist -/
 
@@ -162,12 +163,12 @@ theorem twist_trivial_iff (q : Rat) (u v : C) :
   constructor
   · intro h
     have h2 : tY q u v = - tY q u v := congrArg C.im h
-    unfold tY at h2; grind
+    unfold tY at h2; constructive_linarith
   · intro h
     ext
     · rfl
     · show tY q u v = - tY q u v
-      unfold tY; grind
+      unfold tY; constructive_linarith
 
 /-- Collinear boosts never twist. -/
 theorem collinear_no_twist (q a c : Rat) : tY q ⟨a, 0⟩ ⟨c, 0⟩ = 0 := by
@@ -175,7 +176,7 @@ theorem collinear_no_twist (q a c : Rat) : tY q ⟨a, 0⟩ ⟨c, 0⟩ = 0 := by
 
 /-- The Galilean dial q = 0 never twists, in any directions. -/
 theorem galilean_no_twist (u v : C) : tY 0 u v = 0 ∧ tX 0 u v = 1 := by
-  unfold tY tX; constructor <;> grind
+  unfold tY tX; constructor <;> constructive_ring
 
 /-- The twist as a rational point on the unit circle: cos ω and sin ω. -/
 def cosT (q : Rat) (u v : C) : Rat :=
@@ -196,7 +197,7 @@ theorem twist_on_circle (q : Rat) (u v : C)
         / ((X * X + Y * Y) * (X * X + Y * Y)) := by grind
   rw [e]
   have e2 : (X * X - Y * Y) * (X * X - Y * Y) + (2 * X * Y) * (2 * X * Y)
-      = (X * X + Y * Y) * (X * X + Y * Y) := by grind
+      = (X * X + Y * Y) * (X * X + Y * Y) := by constructive_ring
   rw [e2]
   have hh : (X * X + Y * Y) * (X * X + Y * Y) ≠ 0 := by
     intro h0; rcases Rat.mul_eq_zero.mp h0 with h' | h' <;> exact h h'
@@ -222,7 +223,7 @@ theorem twist_half_angle (q : Rat) (u v : C) (hX : tX q u v ≠ 0)
   rw [e1]
   have h2 : 2 * X * X ≠ 0 := by
     intro h0; apply hX
-    have : X * X = 0 := by grind
+    have : X * X = 0 := by constructive_linarith
     rcases Rat.mul_eq_zero.mp this with h' | h' <;> exact h'
   grind
 
@@ -232,7 +233,7 @@ theorem twist_half_angle (q : Rat) (u v : C) (hX : tX q u v ≠ 0)
 def den (q : Rat) (u v : C) : C := ⟨tX q u v, - tY q u v⟩
 
 theorem den_swap (q : Rat) (u v : C) : den q v u = C.conj (den q u v) := by
-  ext <;> simp [den, C.conj, tX, tY, dot, cross] <;> grind
+  ext <;> simp [den, C.conj, tX, tY, dot, cross] <;> constructive_ring
 
 /-- u ⊕ v = (u + v)·D̄/|D|² (that is (u + v)/D), written without complex division. -/
 def oplus (q : Rat) (u v : C) : C :=
@@ -258,12 +259,12 @@ theorem order_swap (q : Rat) (u v : C)
   unfold oplus twist
   rw [hs]
   have hn : C.nsq (C.conj (den q u v)) = C.nsq (den q u v) := by
-    simp only [C.nsq, C.conj] <;> grind
+    simp only [C.nsq, C.conj] <;> constructive_ring
   rw [hn]
   have hd : C.conj (C.conj (den q u v)) = den q u v := by ext <;> simp [C.conj]
   rw [hd]
   unfold den
-  have hadd : C.add v u = C.add u v := by ext <;> simp [C.add] <;> grind
+  have hadd : C.add v u = C.add u v := by ext <;> simp [C.add] <;> constructive_ring
   rw [hadd]
   generalize tX q u v = X at *
   generalize tY q u v = Y at *
@@ -285,7 +286,7 @@ theorem shape_mul (q : Rat) (α β γ δ : C) :
     M.mul (shape q α β) (shape q γ δ)
       = shape q (C.add (C.mul α γ) (C.smul (-q) (C.mul β (C.conj δ))))
                 (C.add (C.mul α δ) (C.mul β (C.conj γ))) := by
-  ext <;> simp [M.mul, shape, C.add, C.mul, C.smul, C.conj] <;> grind
+  ext <;> simp [M.mul, shape, C.add, C.mul, C.smul, C.conj] <;> constructive_ring
 
 /-- Determinant of the shape: |α|² + q·|β|². -/
 def sdet (q : Rat) (α β : C) : Rat := C.nsq α + q * C.nsq β
@@ -295,43 +296,43 @@ theorem sdet_mul (q : Rat) (α β γ δ : C) :
     sdet q (C.add (C.mul α γ) (C.smul (-q) (C.mul β (C.conj δ))))
            (C.add (C.mul α δ) (C.mul β (C.conj γ)))
       = sdet q α β * sdet q γ δ := by
-  simp only [sdet, C.nsq, C.add, C.mul, C.smul, C.conj] <;> grind
+  simp only [sdet, C.nsq, C.add, C.mul, C.smul, C.conj] <;> constructive_ring
 
 /-- For two boosts: |1 − q·ū·v|² + q·|u + v|² = (1 + q|u|²)(1 + q|v|²). -/
 theorem boost_det (q : Rat) (u v : C) :
     C.nsq (den q u v) + q * C.nsq (C.add u v) = (1 + q * C.nsq u) * (1 + q * C.nsq v) := by
-  simp only [den, tX, tY, dot, cross, C.nsq, C.add] <;> grind
+  simp only [den, tX, tY, dot, cross, C.nsq, C.add] <;> constructive_ring
 
 /-- **The light wall in two dimensions** (q = −1):
     |1 + ū·v|² − |u + v|² = (1 − |u|²)(1 − |v|²). -/
 theorem light_wall_2d (u v : C) :
     C.nsq (den (-1) u v) - C.nsq (C.add u v) = (1 - C.nsq u) * (1 - C.nsq v) := by
-  have := boost_det (-1) u v; grind
+  have := boost_det (-1) u v; constructive_linarith
 
 /-- **Below light stays below light, in any directions**: |u|, |v| < 1 ⇒ |u + v| < |1 + ū·v|,
     so |u ⊕ v| < 1. -/
 theorem under_light_2d (u v : C) (hu : C.nsq u < 1) (hv : C.nsq v < 1) :
     C.nsq (C.add u v) < C.nsq (den (-1) u v) := by
-  have hp : 0 < (1 - C.nsq u) * (1 - C.nsq v) := Rat.mul_pos (by grind) (by grind)
-  have := light_wall_2d u v; grind
+  have hp : 0 < (1 - C.nsq u) * (1 - C.nsq v) := Rat.mul_pos (by constructive_linarith) (by constructive_linarith)
+  have := light_wall_2d u v; constructive_linarith
 
 /-- At the sphere end q = +1 there is no wall: the determinant of a boost is ≥ 1. -/
 theorem sphere_no_wall (u : C) : 1 ≤ sdet 1 C.one u := by
   have h1 : 0 ≤ u.re * u.re := by
     rcases (Rat.le_total : (0 : Rat) ≤ u.re ∨ u.re ≤ 0) with h | h
     · exact Rat.mul_nonneg h h
-    · have := Rat.mul_nonneg (by grind : 0 ≤ -u.re) (by grind : 0 ≤ -u.re); grind
+    · have := Rat.mul_nonneg (by constructive_linarith : 0 ≤ -u.re) (by constructive_linarith : 0 ≤ -u.re); constructive_linarith
   have h2 : 0 ≤ u.im * u.im := by
     rcases (Rat.le_total : (0 : Rat) ≤ u.im ∨ u.im ≤ 0) with h | h
     · exact Rat.mul_nonneg h h
-    · have := Rat.mul_nonneg (by grind : 0 ≤ -u.im) (by grind : 0 ≤ -u.im); grind
-  simp only [sdet, C.nsq, C.one] <;> grind
+    · have := Rat.mul_nonneg (by constructive_linarith : 0 ≤ -u.im) (by constructive_linarith : 0 ≤ -u.im); constructive_linarith
+  simp only [sdet, C.nsq, C.one] <;> constructive_linarith
 
 /-! ## 6. Half a kick, and the tie to the circle operation (called mult-add before 1.0) -/
 
 /-- The half-velocity t composed with itself gives the velocity: t ⊕ t = 2t/(1 + t²). -/
 theorem half_kick (t : Rat) : vel t t = 2 * t / (1 + t * t) := by
-  unfold vel; grind
+  unfold vel; constructive_linarith
 
 /-- On the circle-operation ruler, the velocity is the half-velocity combined with itself by the circle operation:
     d(t ⊕ t) = d(t) ◯ d(t). The half-velocity is half a kick. -/

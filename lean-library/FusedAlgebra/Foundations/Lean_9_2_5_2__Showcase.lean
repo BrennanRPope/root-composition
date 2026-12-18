@@ -19,6 +19,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5__Shortcuts
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Animate
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Curves
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.Showcase
 
@@ -35,7 +36,7 @@ open CircleOp Lean.Grind Moves.Shortcuts Moves.Animate Moves.Missing Moves.Curve
 /-- Move chain: each layer is the step from i² to (i + 1)², so the layers add up to the climb, n². -/
 theorem odd_squares (n : Nat) : stepSum (fun i => 2 * (i : Int) + 1) n = (n : Int) * n := by
   have layer : ∀ i < n, 2 * (i : Int) + 1 = (fun j : Nat => (j : Int) * j) (i + 1) - (fun j : Nat => (j : Int) * j) i := by
-    intro i _; simp only [Int.natCast_add, Int.natCast_one]; grind
+    intro i _; simp only [Int.natCast_add, Int.natCast_one]; constructive_ring
   rw [stepSum_congr n layer]; exact (stepSum_telescope (fun j : Nat => (j : Int) * j) n).trans (by simp)
 
 -- `odd_squares_plain` (Plain proof): same statement as `Moves.Showcase.odd_squares`, kept there (one proof per fact, Dec 17, 2026).
@@ -51,7 +52,7 @@ theorem odd_squares (n : Nat) : stepSum (fun i => 2 * (i : Int) + 1) n = (n : In
     turned a quarter turn. -/
 theorem tilted_sides (a b : Rat) :
     cmul (0, 1) (b, a) = (-a, b) ∧ cmul (0, 1) (-a, b) = (-b, -a) ∧ cmul (0, 1) (-b, -a) = (a, -b) := by
-  unfold cmul; simp only [Prod.mk.injEq]; refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> grind
+  unfold cmul; simp only [Prod.mk.injEq]; refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> constructive_ring
 
 /-- Move chain: a quarter turn keeps size (split), so all four sides have the size of the first; the area left over
     by the four triangles, (a + b)² − 4·(ab/2), is that size². -/
@@ -59,10 +60,10 @@ theorem pythagoras (a b : Rat) :
     size2 (cmul (0, 1) (b, a)) = size2 (b, a) ∧ (a + b) * (a + b) - 4 * (a * b / 2) = size2 (b, a) := by
   refine ⟨?_, ?_⟩
   · rw [size2_cmul]; unfold size2; grind
-  · unfold size2; grind
+  · unfold size2; constructive_linarith
 
 /-- Plain proof: the area count alone. -/
-theorem pythagoras_plain (a b : Rat) : (a + b) * (a + b) - 4 * (a * b / 2) = a * a + b * b := by grind
+theorem pythagoras_plain (a b : Rat) : (a + b) * (a + b) - 4 * (a * b / 2) = a * a + b * b := by constructive_linarith
 
 /-! ### 3. The fundamental theorem of algebra, by winding
 
@@ -118,7 +119,7 @@ def geo (m : Int) : Nat → Int
 /-- **climb**: the geometric sum is the climb of the element 1 on dial m − 1. -/
 theorem geo_is_climb (m : Int) : ∀ n, geo m n = wpow (m - 1) 1 n
   | 0 => rfl
-  | n + 1 => by rw [geo, wpow, geo_is_climb m n]; unfold circK; grind
+  | n + 1 => by rw [geo, wpow, geo_is_climb m n]; unfold circK; constructive_ring
 
 /-- Move chain: read the climb by its stretch. -/
 theorem geometric (m : Int) (n : Nat) : (m - 1) * geo m n = m ^ n - 1 := by
@@ -137,7 +138,7 @@ theorem geometric (m : Int) (n : Nat) : (m - 1) * geo m n = m ^ n - 1 := by
 theorem cauchy_schwarz (a b c d : Rat) : (a * c + b * d) * (a * c + b * d) ≤ (a * a + b * b) * (c * c + d * d) := by
   have h := fst_sq_le_size2 (cmul (a, b) (conj (c, d)))
   rw [size2_cmul, relative_turn] at h
-  unfold size2 conj at h; simp only at h; grind
+  unfold size2 conj at h; simp only at h; constructive_linarith
 
 -- `cauchy_schwarz_plain` (Plain proof): same statement as `Moves.Showcase.cauchy_schwarz`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -149,7 +150,7 @@ theorem cauchy_schwarz (a b c d : Rat) : (a * c + b * d) * (a * c + b * d) ≤ (
   (`yield_discriminant_sign_of_quadratic_on_slopes_of_composition`). -/
 
 /-- Move: yield_discriminant_sign_of_quadratic, has-a-root setting, at the root a. -/
-theorem am_gm (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := yield_discriminant_sign_of_quadratic_of_monic_root (x := a) (by grind)
+theorem am_gm (a b : Rat) : 4 * (a * b) ≤ (a + b) * (a + b) := yield_discriminant_sign_of_quadratic_of_monic_root (x := a) (by constructive_ring)
 
 -- `am_gm_plain`: same statement as `Moves.Showcase.am_gm`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -168,7 +169,7 @@ theorem even_of_sq_even {p : Nat} (h : (p * p) % 2 = 0) : p % 2 = 0 := by
 /-- Move: descent. If p² = 2q² with q > 0 then p = 2r, q² = 2r² and 0 < r < q: a smaller witness. -/
 theorem sqrt2 : ∀ q p : Nat, 0 < q → p * p ≠ 2 * (q * q) := by
   have := yield_property_holds_nowhere_by_descent_along_well_founded_order_of_positive_whole_numbers (P := fun q => ∃ p, p * p = 2 * (q * q)) (fun q hq ⟨p, h⟩ => by
-    obtain ⟨r, rfl⟩ : ∃ r, p = 2 * r := ⟨p / 2, by have := even_of_sq_even (p := p) (by omega); omega⟩
+    obtain ⟨r, rfl⟩ : ∃ r, p = 2 * r := ⟨p / 2, by have := even_of_sq_even (p := p) (by omega); constructive_linarith⟩
     have h2 : q * q = 2 * (r * r) := by grind
     have hr : 0 < r := Nat.pos_of_ne_zero (by rintro rfl; have := Nat.mul_le_mul hq hq; simp at h2; omega)
     have hrq : r < q := Nat.lt_of_not_le (fun h0 => by

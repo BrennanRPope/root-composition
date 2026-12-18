@@ -46,6 +46,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_0_3_2__Pi
 import FusedAlgebra.Topics.Lean_6_2_3__NSContinuum
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp.OsgoodInverse
 
@@ -80,7 +81,7 @@ theorem ric_step (t h : K) (h1 : 1 - t ≠ 0) (h2 : 1 - (t + h) ≠ 0) :
 /-- The same law in the circle operation: the step is h times the lift of y(t) ◯ y(t+h). -/
 theorem ric_step_circ (t h : K) (h1 : 1 - t ≠ 0) (h2 : 1 - (t + h) ≠ 0) :
     ric (t + h) - ric t = h * (1 + circ (ric t) (ric (t + h))) := by
-  rw [ric_step t h h1 h2, circ_lift]; grind
+  rw [ric_step t h h1 h2, circ_lift]; constructive_ring
 
 /-- Read in the clock coordinate, the climb is uniform: one step of the operation
     lowers 1/(1+y) by exactly h. -/
@@ -95,8 +96,8 @@ def steps (h : K) : Nat → K
 
 theorem steps_add (h : K) (m n : Nat) : steps h (m + n) = steps h m + steps h n := by
   induction n with
-  | zero => show steps h m = steps h m + 0; grind
-  | succ n ih => show steps h (m + n) + h = steps h m + (steps h n + h); rw [ih]; grind
+  | zero => show steps h m = steps h m + 0; constructive_ring
+  | succ n ih => show steps h (m + n) + h = steps h m + (steps h n + h); rw [ih]; constructive_ring
 
 /-- **The discrete Riccati climb runs on a straight clock.** As long as the lift
     stays off the wall, 1/(1+yₙ) = 1/(1+y₀) − n·h. -/
@@ -105,13 +106,13 @@ theorem riccati_clock (y : Nat → K) (h : K)
     ∀ n, (∀ k, k ≤ n → 1 + y k ≠ 0) → 1 / (1 + y n) = 1 / (1 + y 0) - steps h n := by
   intro n
   induction n with
-  | zero => intro _; show 1 / (1 + y 0) = 1 / (1 + y 0) - 0; grind
+  | zero => intro _; show 1 / (1 + y 0) = 1 / (1 + y 0) - 0; constructive_ring
   | succ n ih =>
     intro hne
-    have h1 := ih (fun k hk => hne k (by omega))
-    have h2 := riccati_clock_step (y n) (y (n + 1)) h (hne n (by omega)) (hne (n + 1) (by omega)) (hs n)
+    have h1 := ih (fun k hk => hne k (by constructive_linarith))
+    have h2 := riccati_clock_step (y n) (y (n + 1)) h (hne n (by constructive_linarith)) (hne (n + 1) (by constructive_linarith)) (hs n)
     show 1 / (1 + y (n + 1)) = 1 / (1 + y 0) - (steps h n + h)
-    rw [h2, h1]; grind
+    rw [h2, h1]; constructive_ring
 
 /-- **Blow-up.** If the clock starts at m·h, the climb cannot take m steps with
     finite values: at step m the clock reads 0, and no finite y has
@@ -124,7 +125,7 @@ theorem riccati_hits_wall (y : Nat → K) (h : K) (m : Nat)
   have hc := riccati_clock y h hs m hne
   rw [hstart] at hc
   have hm := hne m (Nat.le_refl m)
-  have hz : 1 / (1 + y m) = 0 := by rw [hc]; grind
+  have hz : 1 / (1 + y m) = 0 := by rw [hc]; constructive_ring
   have hone : (1 + y m) * (1 / (1 + y m)) = 1 := by grind
   rw [hz] at hone
   grind
@@ -151,8 +152,8 @@ theorem rung1_lift (y : Nat → K) (h : K) (hs : ∀ n, y (n + 1) = circ (y n) h
     ∀ n, 1 + y n = (1 + y 0) * (1 + h) ^ n := by
   intro n
   induction n with
-  | zero => rw [Semiring.pow_zero]; grind
-  | succ n ih => rw [Semiring.pow_succ, hs n, circ_lift, ih]; grind
+  | zero => rw [Semiring.pow_zero]; constructive_ring
+  | succ n ih => rw [Semiring.pow_succ, hs n, circ_lift, ih]; constructive_ring
 
 end Field
 
@@ -166,7 +167,7 @@ theorem rung1_never_wall (y : Nat → Rat) (h : Rat) (hh : 0 < 1 + h) (h0 : 0 < 
     have e : 1 + y (n + 1) = (1 + y n) * (1 + h) := by rw [hs n, circ_lift]
     rw [e]
     have := Rat.mul_lt_mul_of_pos_left hh ih
-    grind
+    constructive_linarith
 
 /-- With h = 1/4 the Riccati clock started at 1 reads 0 after 4 steps:
     the climb from y₀ = 0 blows up at step 4 = 1/h. -/
@@ -182,25 +183,25 @@ theorem riccati_quarter_blows_up (y : Nat → Rat) (h0 : y 0 = 0)
     y(1 − 1/(M+2)) = M + 1. -/
 theorem ric_near_one (M : Nat) : ric (1 - 1 / ((M : Rat) + 2)) = (M : Rat) + 1 := by
   have h0 : (0 : Rat) ≤ (M : Rat) := by exact_mod_cast Nat.zero_le M
-  have hM : (M : Rat) + 2 ≠ 0 := by grind
+  have hM : (M : Rat) + 2 ≠ 0 := by constructive_linarith
   have hwq : 1 / ((M : Rat) + 2) * ((M : Rat) + 2) = 1 := by grind
-  have hw0 : 1 / ((M : Rat) + 2) ≠ 0 := by intro h; rw [h] at hwq; grind
+  have hw0 : 1 / ((M : Rat) + 2) ≠ 0 := by intro h; rw [h] at hwq; constructive_linarith
   unfold ric
-  have e : (1 : Rat) - (1 - 1 / ((M : Rat) + 2)) = 1 / ((M : Rat) + 2) := by grind
+  have e : (1 : Rat) - (1 - 1 / ((M : Rat) + 2)) = 1 / ((M : Rat) + 2) := by constructive_ring
   rw [e]
   grind
 
 /-- … and that time is still before 1: the time left 1/(M+2) is positive. -/
 theorem time_left_pos (M : Nat) : 0 < 1 / ((M : Rat) + 2) := by
   have h0 : (0 : Rat) ≤ (M : Rat) := by exact_mod_cast Nat.zero_le M
-  have hp : (0 : Rat) ≤ (M : Rat) + 2 := by grind
-  have hM : (M : Rat) + 2 ≠ 0 := by grind
+  have hp : (0 : Rat) ≤ (M : Rat) + 2 := by constructive_linarith
+  have hM : (M : Rat) + 2 ≠ 0 := by constructive_linarith
   apply Classical.byContradiction
   intro hn
   have hle : 1 / ((M : Rat) + 2) ≤ 0 := by grind
   have hmul := Rat.mul_le_mul_of_nonneg_left hle hp
   have e : ((M : Rat) + 2) * (1 / ((M : Rat) + 2)) = 1 := by grind
-  grind
+  constructive_linarith
 
 /-! ## 3. Non-uniqueness out of 0: x' = 2√x versus x' = x
 
@@ -225,9 +226,9 @@ theorem fan_step (c n : Nat) : fan c (n + 1) = fan c n + root c n + root c (n + 
   · obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le h
     have e1 : c + m + 1 - c = m + 1 := by omega
     have e2 : c + m - c = m := by omega
-    rw [e1, e2] <;> grind
-  · have e1 : n + 1 - c = 0 := by omega
-    have e2 : n - c = 0 := by omega
+    rw [e1, e2] <;> constructive_ring
+  · have e1 : n + 1 - c = 0 := by constructive_linarith
+    have e2 : n - c = 0 := by constructive_linarith
     rw [e1, e2]
 
 /-- Every fan member starts at 0. -/
@@ -241,7 +242,7 @@ theorem fan_distinct (c d : Nat) (h : c < d) : fan c ≠ fan d := by
   have hd := congrFun heq d
   unfold fan at hd
   rw [Nat.sub_self] at hd
-  obtain ⟨k, hk⟩ : ∃ k, d - c = k + 1 := ⟨d - c - 1, by omega⟩
+  obtain ⟨k, hk⟩ : ∃ k, d - c = k + 1 := ⟨d - c - 1, by constructive_linarith⟩
   rw [hk] at hd
   grind
 
@@ -255,9 +256,9 @@ theorem lipschitz_unique (x : Nat → Rat) (h : Rat) (hh : 2 - h ≠ 0) (h0 : x 
   | succ n ih =>
     have e := hs n
     rw [ih] at e
-    have hp : x (n + 1) * (2 - h) = 0 := by grind
+    have hp : x (n + 1) * (2 - h) = 0 := by constructive_linarith
     have hq : x (n + 1) = x (n + 1) * (2 - h) / (2 - h) := by grind
-    rw [hq, hp]; grind
+    rw [hq, hp]; constructive_linarith
 
 /-! ## 4. The test moves down one rung exactly (Cauchy condensation)
 
@@ -274,45 +275,45 @@ def fsum (a : Nat → Rat) (s : Nat) : Nat → Rat
 
 theorem fsum_append (a : Nat → Rat) (s m : Nat) :
     ∀ n, fsum a s (m + n) = fsum a s m + fsum a (s + m) n
-  | 0 => by show fsum a s m = fsum a s m + 0; grind
+  | 0 => by show fsum a s m = fsum a s m + 0; constructive_ring
   | n + 1 => by
     show fsum a s (m + n) + a (s + (m + n)) = fsum a s m + (fsum a (s + m) n + a (s + m + n))
     rw [fsum_append a s m n]
-    have e : s + m + n = s + (m + n) := by omega
-    rw [e]; grind
+    have e : s + m + n = s + (m + n) := by constructive_linarith
+    rw [e]; constructive_ring
 
 theorem fsum_mono (a b : Nat → Rat) (s : Nat) :
     ∀ len, (∀ i, i < len → a (s + i) ≤ b (s + i)) → fsum a s len ≤ fsum b s len
-  | 0 => fun _ => by show (0 : Rat) ≤ 0; grind
+  | 0 => fun _ => by show (0 : Rat) ≤ 0; constructive_linarith
   | len + 1 => fun h => by
-    have ih := fsum_mono a b s len (fun i hi => h i (by omega))
-    have hl := h len (by omega)
+    have ih := fsum_mono a b s len (fun i hi => h i (by constructive_linarith))
+    have hl := h len (by constructive_linarith)
     show fsum a s len + a (s + len) ≤ fsum b s len + b (s + len)
-    grind
+    constructive_linarith
 
 theorem fsum_nonneg (a : Nat → Rat) (ha : ∀ k, 0 ≤ a k) (s : Nat) : ∀ len, 0 ≤ fsum a s len
-  | 0 => by show (0 : Rat) ≤ 0; grind
+  | 0 => by show (0 : Rat) ≤ 0; constructive_linarith
   | len + 1 => by
     have ih := fsum_nonneg a ha s len
     have := ha (s + len)
     show 0 ≤ fsum a s len + a (s + len)
-    grind
+    constructive_linarith
 
 theorem one_le_pow2 : ∀ j : Nat, 1 ≤ 2 ^ j
   | 0 => by decide
-  | j + 1 => by have := one_le_pow2 j; rw [Nat.pow_succ]; omega
+  | j + 1 => by have := one_le_pow2 j; rw [Nat.pow_succ]; constructive_linarith
 
 theorem pow2_succ (j : Nat) : 2 ^ (j + 1) = 2 ^ j + 2 ^ j := by
-  rw [Nat.pow_succ]; omega
+  rw [Nat.pow_succ]; constructive_linarith
 
 /-- A constant over a block of length 2ʲ sums to 2ʲ·c. -/
 theorem const_block (c : Rat) (j : Nat) : ∀ s, fsum (fun _ => c) s (2 ^ j) = (2 : Rat) ^ j * c := by
   induction j with
-  | zero => intro s; show (0 : Rat) + c = (2 : Rat) ^ 0 * c; grind
+  | zero => intro s; show (0 : Rat) + c = (2 : Rat) ^ 0 * c; constructive_ring
   | succ j ih =>
     intro s
     rw [pow2_succ, fsum_append, ih s, ih (s + 2 ^ j), Rat.pow_succ]
-    grind
+    constructive_ring
 
 /-- **The blocks are the circle-operation lattice.** The j-th block starts at
     2ʲ = 1 + 1^(◯j), the lift of the j-fold circle operation of 1. -/
@@ -331,7 +332,7 @@ theorem blk_le (a : Nat → Rat) (ha : Antitone1 a) (j : Nat) :
   rw [← const_block (a (2 ^ j)) j (2 ^ j)]
   apply fsum_mono
   intro i _
-  exact ha (2 ^ j) (2 ^ j + i) (one_le_pow2 j) (by omega)
+  exact ha (2 ^ j) (2 ^ j + i) (one_le_pow2 j) (by constructive_linarith)
 
 theorem le_blk (a : Nat → Rat) (ha : Antitone1 a) (j : Nat) :
     (2 : Rat) ^ j * a (2 ^ (j + 1)) ≤ blk a j := by
@@ -341,7 +342,7 @@ theorem le_blk (a : Nat → Rat) (ha : Antitone1 a) (j : Nat) :
   intro i hi
   have h1 := one_le_pow2 j
   have h2 := pow2_succ j
-  exact ha (2 ^ j + i) (2 ^ (j + 1)) (by omega) (by omega)
+  exact ha (2 ^ j + i) (2 ^ (j + 1)) (by constructive_linarith) (by constructive_linarith)
 
 /-- Dyadic partial sums: a(1) + … + a(2ⁿ − 1). -/
 def dsum (a : Nat → Rat) (n : Nat) : Rat := fsum a 1 (2 ^ n - 1)
@@ -349,9 +350,9 @@ def dsum (a : Nat → Rat) (n : Nat) : Rat := fsum a 1 (2 ^ n - 1)
 theorem dsum_succ (a : Nat → Rat) (n : Nat) : dsum a (n + 1) = dsum a n + blk a n := by
   unfold dsum blk
   have h1 := one_le_pow2 n
-  have e : 2 ^ (n + 1) - 1 = (2 ^ n - 1) + 2 ^ n := by rw [pow2_succ]; omega
+  have e : 2 ^ (n + 1) - 1 = (2 ^ n - 1) + 2 ^ n := by rw [pow2_succ]; constructive_linarith
   rw [e, fsum_append]
-  have e2 : 1 + (2 ^ n - 1) = 2 ^ n := by omega
+  have e2 : 1 + (2 ^ n - 1) = 2 ^ n := by constructive_linarith
   rw [e2]
 
 /-- Condensed partial sums: Σ_{j<n} 2ʲ·a(2ʲ). -/
@@ -361,13 +362,13 @@ def csum (a : Nat → Rat) : Nat → Rat
 
 /-- **Upper squeeze.** a(1) + … + a(2ⁿ − 1) ≤ Σ_{j<n} 2ʲ·a(2ʲ). -/
 theorem dsum_le_csum (a : Nat → Rat) (ha : Antitone1 a) : ∀ n, dsum a n ≤ csum a n
-  | 0 => by show fsum a 1 (2 ^ 0 - 1) ≤ 0; show (0 : Rat) ≤ 0; grind
+  | 0 => by show fsum a 1 (2 ^ 0 - 1) ≤ 0; show (0 : Rat) ≤ 0; constructive_linarith
   | n + 1 => by
     rw [dsum_succ]
     have ih := dsum_le_csum a ha n
     have hb := blk_le a ha n
     show dsum a n + blk a n ≤ csum a n + (2 : Rat) ^ n * a (2 ^ n)
-    grind
+    constructive_linarith
 
 /-- **Lower squeeze.** Σ_{j≤n} 2ʲ·a(2ʲ) ≤ a(1) + 2·(a(1) + … + a(2ⁿ − 1)). -/
 theorem csum_le_dsum (a : Nat → Rat) (ha : Antitone1 a) :
@@ -375,14 +376,14 @@ theorem csum_le_dsum (a : Nat → Rat) (ha : Antitone1 a) :
   | 0 => by
     show 0 + (2 : Rat) ^ 0 * a (2 ^ 0) ≤ a 1 + 2 * fsum a 1 (2 ^ 0 - 1)
     show 0 + (2 : Rat) ^ 0 * a 1 ≤ a 1 + 2 * 0
-    grind
+    constructive_linarith
   | n + 1 => by
     have ih := csum_le_dsum a ha n
     have hb := le_blk a ha n
     rw [dsum_succ]
     show csum a (n + 1) + (2 : Rat) ^ (n + 1) * a (2 ^ (n + 1)) ≤ a 1 + 2 * (dsum a n + blk a n)
     rw [Rat.pow_succ]
-    grind
+    constructive_linarith
 
 /-- **The test is the same one rung down.** For shrinking nonnegative terms,
     the dyadic partial sums are bounded iff the condensed sums are. -/
@@ -396,18 +397,18 @@ theorem condensation (a : Nat → Rat) (ha : Antitone1 a) (hpos : ∀ k, 0 ≤ a
     have hB0 : 0 ≤ B := by
       have h := hB 0
       have : dsum a 0 = 0 := rfl
-      grind
+      constructive_linarith
     have h1 := hpos 1
     cases n with
-    | zero => show (0 : Rat) ≤ a 1 + 2 * B; grind
+    | zero => show (0 : Rat) ≤ a 1 + 2 * B; constructive_linarith
     | succ n =>
       have := csum_le_dsum a ha n
       have := hB n
-      grind
+      constructive_linarith
 
 theorem lt_pow2 : ∀ n : Nat, n < 2 ^ n
   | 0 => by decide
-  | n + 1 => by have := lt_pow2 n; have := one_le_pow2 n; rw [Nat.pow_succ]; omega
+  | n + 1 => by have := lt_pow2 n; have := one_le_pow2 n; rw [Nat.pow_succ]; constructive_linarith
 
 /-- Every partial sum a(1) + … + a(N) sits under a dyadic one, so the dyadic
     sums decide boundedness of all partial sums. -/
@@ -415,10 +416,10 @@ theorem fsum_le_dsum (a : Nat → Rat) (hpos : ∀ k, 0 ≤ a k) (N : Nat) :
     fsum a 1 N ≤ dsum a N := by
   unfold dsum
   have h := lt_pow2 N
-  have e : 2 ^ N - 1 = N + (2 ^ N - 1 - N) := by omega
+  have e : 2 ^ N - 1 = N + (2 ^ N - 1 - N) := by constructive_linarith
   rw [e, fsum_append]
   have := fsum_nonneg a hpos (1 + N) (2 ^ N - 1 - N)
-  grind
+  constructive_linarith
 
 /-! ### Instances: rung 0 passes, one power past it fails -/
 
@@ -428,36 +429,36 @@ def nr : Nat → Rat
   | k + 1 => nr k + 1
 
 theorem nr_add (m : Nat) : ∀ n, nr (m + n) = nr m + nr n
-  | 0 => by show nr m = nr m + 0; grind
-  | n + 1 => by show nr (m + n) + 1 = nr m + (nr n + 1); rw [nr_add m n]; grind
+  | 0 => by show nr m = nr m + 0; constructive_ring
+  | n + 1 => by show nr (m + n) + 1 = nr m + (nr n + 1); rw [nr_add m n]; constructive_ring
 
 theorem nr_nonneg : ∀ k, 0 ≤ nr k
-  | 0 => by show (0 : Rat) ≤ 0; grind
-  | k + 1 => by have := nr_nonneg k; show 0 ≤ nr k + 1; grind
+  | 0 => by show (0 : Rat) ≤ 0; constructive_linarith
+  | k + 1 => by have := nr_nonneg k; show 0 ≤ nr k + 1; constructive_linarith
 
 theorem nr_pos (k : Nat) (hk : 1 ≤ k) : 0 < nr k := by
-  obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
+  obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by constructive_linarith⟩
   have := nr_nonneg m
   show 0 < nr m + 1
-  grind
+  constructive_linarith
 
 theorem nr_mono (i k : Nat) (h : i ≤ k) : nr i ≤ nr k := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h
   rw [nr_add]
   have := nr_nonneg d
-  grind
+  constructive_linarith
 
 theorem nr_pow2 : ∀ j, nr (2 ^ j) = (2 : Rat) ^ j
-  | 0 => by show nr 1 = (2 : Rat) ^ 0; show (0 : Rat) + 1 = (2 : Rat) ^ 0; grind
-  | j + 1 => by rw [pow2_succ, nr_add, nr_pow2 j, Rat.pow_succ]; grind
+  | 0 => by show nr 1 = (2 : Rat) ^ 0; show (0 : Rat) + 1 = (2 : Rat) ^ 0; constructive_ring
+  | j + 1 => by rw [pow2_succ, nr_add, nr_pow2 j, Rat.pow_succ]; constructive_ring
 
 theorem one_div_pos (p : Rat) (hp : 0 < p) : 0 < 1 / p := by
   apply Classical.byContradiction
   intro hn
-  have hle : 1 / p ≤ 0 := by grind
-  have hmul := Rat.mul_le_mul_of_nonneg_left hle (by grind : (0 : Rat) ≤ p)
+  have hle : 1 / p ≤ 0 := by constructive_linarith
+  have hmul := Rat.mul_le_mul_of_nonneg_left hle (by constructive_linarith : (0 : Rat) ≤ p)
   have e : p * (1 / p) = 1 := by grind
-  grind
+  constructive_linarith
 
 /-- The harmonic terms 1/k: the discrete ∫ ds/s, rung 0. -/
 def harm (k : Nat) : Rat := 1 / nr k
@@ -467,7 +468,7 @@ theorem harm_nonneg (k : Nat) : 0 ≤ harm k := by
   rcases Nat.eq_zero_or_pos k with h | h
   · subst h; show (0 : Rat) ≤ 1 / 0; decide +kernel
   · have := one_div_pos (nr k) (nr_pos k h)
-    grind
+    constructive_linarith
 
 theorem harm_anti : Antitone1 harm := by
   intro i k hi hik
@@ -482,7 +483,7 @@ theorem csum_harm : ∀ n, csum harm n = nr n
     show csum harm n + (2 : Rat) ^ n * (1 / nr (2 ^ n)) = nr n + 1
     rw [csum_harm n, nr_pow2]
     have hp : (2 : Rat) ^ n ≠ 0 := by
-      have := nr_pos (2 ^ n) (one_le_pow2 n); rw [nr_pow2] at this; grind
+      have := nr_pos (2 ^ n) (one_le_pow2 n); rw [nr_pow2] at this; constructive_linarith
     grind
 
 /-- **Rung 0 passes.** 1 + 1/2 + … + 1/(2ⁿ − 1) ≥ n/2: the clock never stops. -/
@@ -492,7 +493,7 @@ theorem harmonic_grows (n : Nat) : nr n ≤ 2 * dsum harm n := by
   have h1 : harm 1 = 1 := by show 1 / nr 1 = 1; show 1 / ((0 : Rat) + 1) = 1; decide +kernel
   show nr n ≤ 2 * dsum harm n
   have : nr (n + 1) = nr n + 1 := rfl
-  grind
+  constructive_linarith
 
 /-- The inverse squares 1/k²: one full power past rung 0. -/
 def isq (k : Nat) : Rat := 1 / (nr k * nr k)
@@ -503,11 +504,11 @@ theorem isq_anti : Antitone1 isq := by
   have hp := nr_pos i hi
   have hm := nr_mono i k hik
   have hpk : 0 ≤ nr k := nr_nonneg k
-  have s1 := Rat.mul_le_mul_of_nonneg_left hm (by grind : (0 : Rat) ≤ nr i)
+  have s1 := Rat.mul_le_mul_of_nonneg_left hm (by constructive_linarith : (0 : Rat) ≤ nr i)
   have s2 := Rat.mul_le_mul_of_nonneg_left hm hpk
   have hpp : 0 < nr i * nr i := by
-    have := Rat.mul_lt_mul_of_pos_left hp hp; grind
-  have hle : nr i * nr i ≤ nr k * nr k := by grind
+    have := Rat.mul_lt_mul_of_pos_left hp hp; constructive_linarith
+  have hle : nr i * nr i ≤ nr k * nr k := by constructive_linarith
   exact PiCircle.div_le_div_of hpp hle (by decide +kernel : (0 : Rat) ≤ 1) (Rat.le_refl)
 
 /-- One rung down, the inverse squares become a geometric series:
@@ -518,7 +519,7 @@ theorem csum_isq : ∀ n, csum isq n = 2 - 2 * (1 / (2 : Rat) ^ n)
     show csum isq n + (2 : Rat) ^ n * (1 / (nr (2 ^ n) * nr (2 ^ n))) = 2 - 2 * (1 / (2 : Rat) ^ (n + 1))
     rw [csum_isq n, nr_pow2, Rat.pow_succ]
     have hp : (2 : Rat) ^ n ≠ 0 := by
-      have := nr_pos (2 ^ n) (one_le_pow2 n); rw [nr_pow2] at this; grind
+      have := nr_pos (2 ^ n) (one_le_pow2 n); rw [nr_pow2] at this; constructive_linarith
     grind
 
 /-- **One power past rung 0 fails the test (the sum converges).**
@@ -529,7 +530,7 @@ theorem inverse_squares_bounded (n : Nat) : dsum isq n ≤ 2 := by
   have hp : 0 < (2 : Rat) ^ n := by
     have := nr_pos (2 ^ n) (one_le_pow2 n); rw [nr_pow2] at this; exact this
   have := one_div_pos _ hp
-  grind
+  constructive_linarith
 
 /-! ## 5. Direction decides: same speed, opposite outcomes -/
 
@@ -543,19 +544,19 @@ def rad2 (x y : Int) : Int := (x ^ 2 + y ^ 2) * y
 
 /-- Both have speed r³ (speed² = r⁶): the size alone fails the Osgood test. -/
 theorem rot_speed (x y : Int) : rot1 x y ^ 2 + rot2 x y ^ 2 = (x ^ 2 + y ^ 2) ^ 3 := by
-  unfold rot1 rot2; grind
+  unfold rot1 rot2; constructive_ring
 
 theorem rad_speed (x y : Int) : rad1 x y ^ 2 + rad2 x y ^ 2 = (x ^ 2 + y ^ 2) ^ 3 := by
-  unfold rad1 rad2; grind
+  unfold rad1 rad2; constructive_ring
 
 /-- **The rotation pushes sideways:** x·F = 0, so d/dt |x|² = 2x·F = 0 and the
     size never changes, though the speed fails the Osgood test. -/
 theorem rot_perp (x y : Int) : x * rot1 x y + y * rot2 x y = 0 := by
-  unfold rot1 rot2; grind
+  unfold rot1 rot2; constructive_ring
 
 /-- **The radial field pushes straight out:** x·F = r⁴, so ρ = r² obeys
     ρ' = 2ρ², the Riccati law of §1, and blows up at time 1/(2ρ₀). -/
 theorem rad_out (x y : Int) : x * rad1 x y + y * rad2 x y = (x ^ 2 + y ^ 2) ^ 2 := by
-  unfold rad1 rad2; grind
+  unfold rad1 rad2; constructive_ring
 
 end CircleOp.OsgoodInverse

@@ -1,4 +1,5 @@
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 /-!
 # Riemann: unified hypothesis and the real-rooted parent hunt (DRAFT)
@@ -13,12 +14,12 @@ were closed with Int.mul_pos instead of grind, which can't do the nonlinear sign
 namespace CircleOp.RiemannUnified
 
 /-- Rolle bookkeeping: n real zeros of a parent leave n - 1 gaps, each holding a zero of the child. -/
-theorem rolle_gaps (n : Nat) (h : 1 ≤ n) : (n - 1) + 1 = n := by omega
+theorem rolle_gaps (n : Nat) (h : 1 ≤ n) : (n - 1) + 1 = n := by constructive_linarith
 
 /-- Antiderivative parent: if Jensen's formula asks for at least 2N zeros in a disc
 but at most N + 1 of them are real, then at least N - 1 are off the line. -/
 theorem antiderivative_offline (total real N : Nat) (ht : 2 * N ≤ total) (hr : real ≤ N + 1)
-    (hle : real ≤ total) : N - 1 ≤ total - real := by omega
+    (hle : real ≤ total) : N - 1 ≤ total - real := by constructive_linarith
 
 /-- The control sequence 1/(k+1) is strictly log-convex: k(k+2) < (k+1)², so every Turán test fails. -/
 theorem turan_control (k : Nat) : k * (k + 2) < (k + 1) * (k + 1) := by grind
@@ -28,10 +29,10 @@ theorem turan_control (k : Nat) : k * (k + 2) < (k + 1) * (k + 1) := by grind
 theorem two_spin_ferro (J g : Int) (hJ : 0 < J) (hg : 0 < g * g) : -J * (g * g) < 0 := by
   have h := Int.mul_pos hJ hg
   rw [Int.neg_mul]
-  omega
+  constructive_linarith
 
 theorem two_spin_antiferro (J g : Int) (hJ : J < 0) (hg : 0 < g * g) : 0 < -J * (g * g) :=
-  Int.mul_pos (by omega) hg
+  Int.mul_pos (by constructive_linarith) hg
 
 /-- Two-level bath: k′ = −(1 + E) with E = e^{β(Δ−μ−ΩJ)}; half filling (E = 1) is exactly k′ = −2. -/
 theorem half_filling (E : Int) : -(1 + E) = -2 ↔ E = 1 := by omega

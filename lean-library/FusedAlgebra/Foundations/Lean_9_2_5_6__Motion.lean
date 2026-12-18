@@ -35,6 +35,7 @@
 
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.Motion
 
@@ -217,11 +218,11 @@ variable {R : Type} [CommRing R]
 
 /-- On dial 0 the tick is y + (y − y') + f, the momentum rule with no loss (page 6.2.9.3.1.1). -/
 theorem tick_dial_zero (y y' f : R) : tick 0 y (-y') f = y + (y - y') + f := by
-  unfold tick; simp only [circK_weight_zero]; grind
+  unfold tick; simp only [circK_weight_zero]; constructive_ring
 
 /-- On dial 0, −y' undoes y'. -/
 theorem undo_dial_zero (y' : R) : circK 0 y' (-y') = 0 := by
-  rw [circK_weight_zero]; grind
+  rw [circK_weight_zero]; constructive_ring
 
 end Ring
 

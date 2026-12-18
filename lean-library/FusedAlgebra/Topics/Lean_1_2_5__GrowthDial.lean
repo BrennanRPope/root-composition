@@ -33,6 +33,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_1_5_2__ZoomDial
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace GrowthDial
 
@@ -48,23 +49,23 @@ variable {R : Type} [CommRing R]
 theorem stretch_about_wall (k a x w : R) (hw : k * w = -1) :
     circK k a x - w = (1 + k * a) * (x - w) := by
   unfold circK
-  have h : (1 + k * a) * (x - w) = x - w + k * a * x - a * (k * w) := by grind
+  have h : (1 + k * a) * (x - w) = x - w + k * a * x - a * (k * w) := by constructive_ring
   rw [h, hw]
-  grind
+  constructive_ring
 
 /-- At k = 0 every step moves every point by the same amount a: a translation. -/
 theorem translate_at_zero (a x : R) : circK 0 a x - x = a := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- n steps of a, measured from the wall, stretch by (1 + k·a)^n: compounding. -/
 theorem wpow_from_wall (k a w : R) (hw : k * w = -1) (n : Nat) :
     wpow k a n - w = (1 + k * a) ^ n * (0 - w) := by
   induction n with
-  | zero => simp only [wpow]; rw [Semiring.pow_zero]; grind
+  | zero => simp only [wpow]; rw [Semiring.pow_zero]; constructive_ring
   | succ n ih =>
     simp only [wpow]
     rw [circK_comm, stretch_about_wall k a _ w hw, ih, Semiring.pow_succ]
-    grind
+    constructive_ring
 
 /-- The whole number n as an element of the ring: 1 + 1 + … + 1. -/
 def natR : Nat → R
@@ -74,8 +75,8 @@ def natR : Nat → R
 /-- At k = 0, n steps of a add up to n·a: the line. -/
 theorem wpow_at_zero (a : R) (n : Nat) : wpow 0 a n = natR n * a := by
   induction n with
-  | zero => simp only [wpow, natR]; grind
-  | succ n ih => simp only [wpow, natR]; rw [ih]; unfold circK; grind
+  | zero => simp only [wpow, natR]; constructive_ring
+  | succ n ih => simp only [wpow, natR]; rw [ih]; unfold circK; constructive_ring
 
 -- `mul_pow'` (Powers spread over a product): same statement as `ZoomDial.zoom_compose`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -93,15 +94,15 @@ theorem periods_pow (k a : R) (m n : Nat) :
     rw [Semiring.pow_zero, Semiring.pow_zero]
     induction m with
     | zero => rw [Semiring.pow_zero]
-    | succ m ih => rw [Semiring.pow_succ, ih]; grind
+    | succ m ih => rw [Semiring.pow_succ, ih]; constructive_ring
   | succ n ih => rw [Semiring.pow_succ, Semiring.pow_succ, ZoomDial.zoom_compose, ih]
 
 /-- At the wall the base 1 + k·w is 0, so the size (1 + k·w)^(m+1) is zero. -/
 theorem size_zero_at_wall (k w : R) (hw : k * w = -1) (m : Nat) :
     (1 + k * w) ^ (m + 1) = 0 := by
-  have h : 1 + k * w = 0 := by rw [hw]; grind
+  have h : 1 + k * w = 0 := by rw [hw]; constructive_ring
   rw [Semiring.pow_succ, h]
-  grind
+  constructive_ring
 
 /-- ∏_{j<n} (1 − j·k): the n-th rung (derivative) of the growth curve at t = 0. -/
 def rung (k : R) : Nat → R
@@ -117,19 +118,19 @@ def factR : Nat → R
 theorem rung_at_zero (n : Nat) : rung (0 : R) n = 1 := by
   induction n with
   | zero => rfl
-  | succ n ih => simp only [rung]; rw [ih]; grind
+  | succ n ih => simp only [rung]; rw [ih]; constructive_ring
 
 /-- At k = 1 the curve is the line 1 + t: every rung past the slope is 0. -/
 theorem rung_line_stops (n : Nat) : rung (1 : R) (n + 2) = 0 := by
   induction n with
-  | zero => simp only [rung, natR]; grind
-  | succ n ih => simp only [rung] at ih ⊢; rw [ih]; grind
+  | zero => simp only [rung, natR]; constructive_ring
+  | succ n ih => simp only [rung] at ih ⊢; rw [ih]; constructive_ring
 
 /-- At k = −1 the rungs are n!: the geometric series 1/(1 − t) = 1 + t + t² + …. -/
 theorem rung_at_neg_one (n : Nat) : rung (-1 : R) n = factR n := by
   induction n with
   | zero => rfl
-  | succ n ih => simp only [rung, factR]; rw [ih]; grind
+  | succ n ih => simp only [rung, factR]; rw [ih]; constructive_ring
 
 end Ring
 

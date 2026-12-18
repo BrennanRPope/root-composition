@@ -17,6 +17,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_0_1_7__JetFields
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace LeeYangSpill
 
@@ -27,15 +28,15 @@ variable {R : Type} [Lean.Grind.CommRing R]
 
 /-- The step's discriminant: trace² − 4·det = x²·(k² − 4q), the same sign for every step size. -/
 theorem step_disc (k q x : R) :
-    (2 + k * x) * (2 + k * x) - 4 * (1 + k * x + q * x * x) = x * x * (k * k - 4 * q) := by grind
+    (2 + k * x) * (2 + k * x) - 4 * (1 + k * x + q * x * x) = x * x * (k * k - 4 * q) := by constructive_ring
 
 /-- One step moves a by x·(1 + k·a + q·a²), over the denominator 1 − q·a·x. -/
 theorem step_gap (k q x a : R) :
-    (a + x + k * a * x) - a * (1 - q * a * x) = x * (1 + k * a + q * a * a) := by grind
+    (a + x + k * a * x) - a * (1 - q * a * x) = x * (1 + k * a + q * a * a) := by constructive_ring
 
 /-- Completing the square: the step's size is a square plus the distance to the border. -/
 theorem wall_square (k q a : R) :
-    4 * q * (1 + k * a + q * a * a) = (2 * q * a + k) * (2 * q * a + k) + (4 * q - k * k) := by grind
+    4 * q * (1 + k * a + q * a * a) = (2 * q * a + k) * (2 * q * a + k) + (4 * q - k * k) := by constructive_ring
 
 /-- Two walls: when k² − 4q = m², the step size factors through the two walls, where it is 0. -/
 theorem walls_factor (k q a m : R) (h : k * k - 4 * q = m * m) :
@@ -47,7 +48,7 @@ theorem walls_factor (k q a m : R) (h : k * k - 4 * q = m * m) :
     double wall −1/u like 1/t, forever. -/
 theorem border_orbit (u x t : R) :
     ((t * x) + x * (1 - (t - 1) * u * x) + (2 * u) * (t * x) * x) * (1 - t * u * x)
-      = ((t + 1) * x) * ((1 - (t - 1) * u * x) - (u * u) * (t * x) * x) := by grind
+      = ((t + 1) * x) * ((1 - (t - 1) * u * x) - (u * u) * (t * x) * x) := by constructive_ring
 
 end Ring
 
@@ -58,7 +59,7 @@ end Ring
 theorem slowest_step (k q a : Int) : 4 * q * (1 + k * a + q * a * a) ≥ 4 * q - k * k := by
   have h := wall_square k q a
   have hs := CircleOp.JetFields.sq_nonneg_int (2 * q * a + k)
-  omega
+  constructive_linarith
 
 /-- On the turning side the step never stalls: if q > 0 and 4q > k², the step size is positive. -/
 theorem turning_never_stalls (k q a : Int) (hq : 0 < q) (hd : k * k < 4 * q) :
@@ -67,8 +68,8 @@ theorem turning_never_stalls (k q a : Int) (hq : 0 < q) (hd : k * k < 4 * q) :
   apply Int.lt_of_not_ge
   intro hle
   have : 4 * q * (1 + k * a + q * a * a) ≤ 0 :=
-    Int.mul_nonpos_of_nonneg_of_nonpos (by omega) hle
-  omega
+    Int.mul_nonpos_of_nonneg_of_nonpos (by constructive_linarith) hle
+  constructive_linarith
 
 /-- Tangent addition (k = 0, q = 1) with step 1: a ↦ (a + 1)/(1 − a). Its matrix [[1,1],[−1,1]]
     squared is [[0,2],[−2,0]] and to the fourth is −4·I, a scalar: every orbit spills through

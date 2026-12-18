@@ -14,6 +14,7 @@
   changed.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Ecology
 open CircleOp
@@ -33,17 +34,17 @@ def budget (k x y : R) : R := 1 + circK k x y
 /-- The four states' weights (search 1, handling x, interfering from search y, interfering
     from handling k·x·y) sum to the budget. -/
 theorem budget_states (k x y : R) : 1 + x + y + k * x * y = budget k x y := by
-  unfold budget circK; grind
+  unfold budget circK; constructive_ring
 
 /-- Beddington–DeAngelis is dial 0. -/
-theorem bd (x y : R) : budget 0 x y = 1 + x + y := by unfold budget circK; grind
+theorem bd (x y : R) : budget 0 x y = 1 + x + y := by unfold budget circK; constructive_ring
 
 /-- Crowley–Martin is dial 1, the product of the two saturations. -/
-theorem cm (x y : R) : budget 1 x y = (1 + x) * (1 + y) := by unfold budget circK; grind
+theorem cm (x y : R) : budget 1 x y = (1 + x) * (1 + y) := by unfold budget circK; constructive_ring
 
 /-- The dial's excess over BD is exactly the handling–interference corner k·x·y. -/
 theorem corner (k x y : R) : budget k x y - budget 0 x y = k * x * y := by
-  unfold budget circK; grind
+  unfold budget circK; constructive_ring
 
 -- LIBRARY: stressors (Multiple stressors, independent action: proportional losses combine by the "or" law) was an exact twin of CellBiology.bliss_or and is removed.
 
@@ -63,7 +64,7 @@ theorem search_share (k x y s : K) (h : s * (1 + x + y + k * x * y) = 1)
   rw [e] at h
   have i := Lean.Grind.Field.mul_inv_cancel hb
   rw [Lean.Grind.Field.div_eq_mul_inv]
-  have : s = s * (budget k x y * (budget k x y)⁻¹) := by rw [i]; grind
+  have : s = s * (budget k x y * (budget k x y)⁻¹) := by rw [i]; constructive_ring
   rw [this, ← Lean.Grind.Semiring.mul_assoc, h]
 
 /-- q = 2 diversity: ln₂(D) = 1 − 1/D. Hill numbers multiply, so these combine by dial −1. -/
@@ -71,10 +72,10 @@ theorem tsallis_two (D₁ D₂ : K) :
     1 - 1 / (D₁ * D₂) = circK (-1) (1 - 1 / D₁) (1 - 1 / D₂) := by
   unfold circK
   simp only [Lean.Grind.Field.div_eq_mul_inv, Lean.Grind.Field.inv_mul]
-  grind
+  constructive_ring
 
 /-- For q = 2 the wall −1/k is 1: an entropy at the ceiling absorbs any other community. -/
-theorem tsallis_wall (S : K) : circK (-1) 1 S = 1 := by unfold circK; grind
+theorem tsallis_wall (S : K) : circK (-1) 1 S = 1 := by unfold circK; constructive_ring
 
 end Field
 

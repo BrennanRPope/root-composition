@@ -36,6 +36,7 @@
   known theorems cited on the page.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace FourierBridge
 
@@ -61,7 +62,7 @@ theorem wave_op (φ : R → S) (hφ : ∀ x y, φ (x * y) = φ x * φ y) (k a b 
 /-- A wave is 1 at the element that does nothing. -/
 theorem wave_zero (φ : R → S) (h1 : φ 1 = 1) (k : R) : wave φ k 0 = 1 := by
   unfold wave
-  have e : (1 : R) + k * 0 = 1 := by grind
+  have e : (1 : R) + k * 0 = 1 := by constructive_ring
   rw [e, h1]
 
 /-- A wave undoes itself on an element's undo: if a ∘ₖ b = 0 then χ(a)·χ(b) = 1. -/
@@ -80,13 +81,13 @@ theorem wave_pow (φ : R → S) (hφ : ∀ x y, φ (x * y) = φ x * φ y) (h1 : 
 
 /-- Sliding by a stretches every length h by the slope 1 + k·a. -/
 theorem step_stretches (k a x h : R) : circK k a (x + h) - circK k a x = (1 + k * a) * h := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- The weighted length h/(1 + k·x) is kept by sliding, written without division:
     (new length)·(1 + k·x) = h·(1 + k·(a ∘ₖ x)). -/
 theorem weight_kept (k a x h : R) :
     (circK k a (x + h) - circK k a x) * (1 + k * x) = h * (1 + k * circK k a x) := by
-  rw [step_stretches, circK_lift]; grind
+  rw [step_stretches, circK_lift]; constructive_ring
 
 end Ring
 
@@ -114,30 +115,30 @@ omit [CommRing R] in
 theorem transform_append (χ : R → S) (f g : List (R × S)) :
     transform χ (f ++ g) = transform χ f + transform χ g := by
   induction f with
-  | nil => simp only [List.nil_append, transform]; grind
+  | nil => simp only [List.nil_append, transform]; constructive_ring
   | cons p f ih =>
     obtain ⟨a, w⟩ := p
-    simp only [List.cons_append, transform, ih]; grind
+    simp only [List.cons_append, transform, ih]; constructive_ring
 
 theorem transform_shiftBy (χ : R → S) (k : R) (hχ : ∀ a b, χ (circK k a b) = χ a * χ b)
     (a : R) (w : S) (g : List (R × S)) :
     transform χ (shiftBy k a w g) = w * χ a * transform χ g := by
   induction g with
-  | nil => simp only [shiftBy, transform]; grind
+  | nil => simp only [shiftBy, transform]; constructive_ring
   | cons q g ih =>
     obtain ⟨b, v⟩ := q
-    simp only [shiftBy, transform, ih, hχ]; grind
+    simp only [shiftBy, transform, ih, hχ]; constructive_ring
 
 /-- The convolution rule: against any wave of the operation, the transform of the operation's
     convolution is the product of the transforms. -/
 theorem transform_conv (χ : R → S) (k : R) (hχ : ∀ a b, χ (circK k a b) = χ a * χ b)
     (f g : List (R × S)) : transform χ (conv k f g) = transform χ f * transform χ g := by
   induction f with
-  | nil => simp only [conv, transform]; grind
+  | nil => simp only [conv, transform]; constructive_ring
   | cons p f ih =>
     obtain ⟨a, w⟩ := p
     simp only [conv, transform]
-    rw [transform_append, transform_shiftBy χ k hχ, ih]; grind
+    rw [transform_append, transform_shiftBy χ k hχ, ih]; constructive_ring
 
 /-- The waves built from a multiplicative φ qualify: the rule holds for χ = wave φ k. -/
 theorem transform_conv_wave (φ : R → S) (hφ : ∀ x y, φ (x * y) = φ x * φ y) (k : R)
@@ -149,7 +150,7 @@ theorem transform_conv_wave (φ : R → S) (hφ : ∀ x y, φ (x * y) = φ x * �
 theorem transform_delta (φ : R → S) (h1 : φ 1 = 1) (k : R) :
     transform (wave φ k) [((0 : R), (1 : S))] = 1 := by
   simp only [transform]
-  rw [wave_zero φ h1 k]; grind
+  rw [wave_zero φ h1 k]; constructive_ring
 
 end Transform
 

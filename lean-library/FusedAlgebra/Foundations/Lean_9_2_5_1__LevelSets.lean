@@ -69,6 +69,7 @@
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_1__GroupByCross
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Candidates
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.LevelSets
 
@@ -218,7 +219,7 @@ theorem chain_perm (k : R) {l l' : List R} (h : l.Perm l') : chain k l = chain k
   induction h with
   | nil => rfl
   | cons x _ ih => simp only [chain]; rw [ih]
-  | swap x y l => simp only [chain]; unfold circK; grind
+  | swap x y l => simp only [chain]; unfold circK; constructive_ring
   | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
 
 -- `chain_append` (The total of two lists run together is the composition of their totals (dial k)): same statement as `Moves.Borrowed.fold_append`, kept there (one proof per fact, Dec 17, 2026).

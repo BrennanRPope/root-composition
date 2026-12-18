@@ -23,6 +23,7 @@
   q_integer is wpow_lift at a = 1, and the Nat corner laws are Nat-only.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ChemPeriodic
 open CircleOp
@@ -31,7 +32,7 @@ open scoped CircleOp
 
 /-- The shell square: (m + 1)² = 1 + m ◯ m, with m = n − 1. -/
 theorem shell_square (m : Nat) : (m + 1) * (m + 1) = 1 + (m ◯ m) := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-- Orbitals in subshells l = 0 … m. -/
 def shellOrbitals : Nat → Nat
@@ -42,12 +43,12 @@ def shellOrbitals : Nat → Nat
 theorem gnomons_fill (m : Nat) : shellOrbitals m = (m + 1) * (m + 1) := by
   induction m with
   | zero => rfl
-  | succ m ih => simp only [shellOrbitals, ih]; grind
+  | succ m ih => simp only [shellOrbitals, ih]; constructive_ring
 
 /-- Each gnomon is corner + two edges of the next square: 2l + 1 = 1 + l + l. -/
 theorem gnomon (l : Nat) : (l + 1) * (l + 1) - l * l = 1 + l + l := by
-  have : (l + 1) * (l + 1) = l * l + (1 + l + l) := by grind
-  omega
+  have : (l + 1) * (l + 1) = l * l + (1 + l + l) := by constructive_ring
+  constructive_linarith
 
 /-- With spin, shell n holds 2n² electrons. -/
 theorem shell_capacity (m : Nat) : 2 * shellOrbitals m = 2 * ((m + 1) * (m + 1)) := by
@@ -56,7 +57,7 @@ theorem shell_capacity (m : Nat) : 2 * shellOrbitals m = 2 * ((m + 1) * (m + 1))
 /-- SO(4): two independent spins with multiplicity n each give n · n states,
     and (n − 1) combines by the circle operation with itself. -/
 theorem two_spins (a b : Nat) : (a + 1) * (b + 1) = 1 + (a ◯ b) := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 /-! ## Madelung diagonals and the periods -/
 
@@ -89,7 +90,7 @@ theorem noble_gases : (List.range 7).map (fun i => nobleZ (i + 1)) = [2, 10, 18,
     have the length of diagonals 2k+1 and 2k+2. -/
 theorem period_is_diagonal (k : Nat) : periodLen (2 * k + 1) = diagCap (2 * k + 2) := by
   unfold periodLen diagCap; rw [gnomons_fill]
-  have h1 : (2 * k + 1) / 2 = k := by omega
+  have h1 : (2 * k + 1) / 2 = k := by constructive_linarith
   have h2 : (2 * k + 2 - 1) / 2 = k := by omega
   rw [h1, h2]
 
@@ -102,7 +103,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
     so the weighted power is the q-integer (qⁿ − 1)/(q − 1). -/
 theorem q_integer (k : R) (n : Nat) : 1 + k * wpow k 1 n = (1 + k) ^ n := by
   have := wpow_lift k 1 n
-  rw [show k * (1 : R) = k by grind] at this
+  rw [show k * (1 : R) = k by constructive_ring] at this
   exact this
 
 end Dial

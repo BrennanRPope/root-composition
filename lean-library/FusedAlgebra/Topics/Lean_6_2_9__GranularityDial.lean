@@ -26,6 +26,7 @@
   births and the reversal test. Those are numerical.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace GranularityDial
 
@@ -40,30 +41,30 @@ variable {R : Type} [CommRing R]
 theorem interp_parabola (c d e x h a : R) :
     (1 - a) * (c * x * x + d * x + e) + a * (c * (x + h) * (x + h) + d * (x + h) + e)
       = c * (x + a * h) * (x + a * h) + d * (x + a * h) + e + a * (1 - a) * (h * h) * c := by
-  grind
+  constructive_ring
 
 /-- On a straight line y = m x + b the read is exact. -/
 theorem interp_line (m b x h a : R) :
     (1 - a) * (m * x + b) + a * (m * (x + h) + b) = m * (x + a * h) + b := by
-  grind
+  constructive_ring
 
 /-- Two reads in a row: the weights add to one. -/
 theorem kernel_total (a b : R) :
     (1 - a) * (1 - b) + (a * (1 - b) + (1 - a) * b) + a * b = 1 := by
-  grind
+  constructive_ring
 
 /-- Two reads in a row: the kernel's mean offset is a + b. -/
 theorem kernel_mean (a b : R) :
     (a * (1 - b) + (1 - a) * b) * 1 + a * b * 2 = a + b := by
-  grind
+  constructive_ring
 
 /-- Two reads in a row: the kernel's spread is a(1 − a) + b(1 − b); spreads add plainly. -/
 theorem kernel_spread (a b : R) :
     (a * (1 - b) + (1 - a) * b) * 1 + a * b * 4 - (a + b) * (a + b) = a * (1 - a) + b * (1 - b) := by
-  grind
+  constructive_ring
 
 /-- What survives multiplies; what is lost composes by the operation at k = −1. -/
 theorem retention_compose (d₁ d₂ : R) : (1 - d₁) * (1 - d₂) = 1 - circK (-1) d₁ d₂ := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 end GranularityDial

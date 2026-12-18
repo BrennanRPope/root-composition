@@ -16,6 +16,7 @@
        answer; on sets it is grouping the pointed pairs by a shared property, each group a copy of 1 + A.
 -/
 import FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace SetsFromOperation
 open CircleOp CategoryTheory
@@ -41,7 +42,7 @@ theorem flatMap_map_length (lk : List κ) (lb : List β) (f : κ → β → Thes
     (lk.flatMap fun c => lb.map (f c)).length = lk.length * lb.length := by
   induction lk with
   | nil => simp
-  | cons c cs ih => simp [List.flatMap_cons, ih, Nat.succ_mul]; omega
+  | cons c cs ih => simp [List.flatMap_cons, ih, Nat.succ_mul]; constructive_linarith
 
 theorem bothKL_length (lk : List κ) (la : List α) (lb : List β) :
     (bothKL lk la lb).length = lk.length * la.length * lb.length := by
@@ -49,12 +50,12 @@ theorem bothKL_length (lk : List κ) (la : List α) (lb : List β) :
   | nil => simp [bothKL]
   | cons a as ih =>
     simp only [bothKL, List.length_append, ih, flatMap_map_length, List.length_cons]
-    rw [Nat.mul_succ, Nat.add_mul]; omega
+    rw [Nat.mul_succ, Nat.add_mul]; constructive_linarith
 
 /-- **The count with k tags:** |A ◯ₖ B| = a ◯[k] b. -/
 theorem allTheseK_length (lk : List κ) (la : List α) (lb : List β) :
     (allTheseK lk la lb).length = la.length ◯[lk.length] lb.length := by
-  simp [allTheseK, bothKL_length, circK]; omega
+  simp [allTheseK, bothKL_length, circK]; constructive_linarith
 
 /-- **Complete:** every value whose parts are listed is listed. -/
 theorem allTheseK_complete (lk : List κ) (la : List α) (lb : List β) (t : TheseK κ α β)
@@ -150,7 +151,7 @@ theorem allTheseK_nodup {lk : List κ} {la : List α} {lb : List β}
 a ◯ b − (a + b). -/
 theorem product_is_dial_gap (la : List α) (lb : List β) :
     (bothL la lb).length = (la.length ◯[1] lb.length) - (la.length ◯[0] lb.length) := by
-  rw [bothL_length]; simp only [circK, Nat.one_mul, Nat.zero_mul, Nat.add_zero]; omega
+  rw [bothL_length]; simp only [circK, Nat.one_mul, Nat.zero_mul, Nat.add_zero]; constructive_linarith
 
 /-! ## 3. Units: dial k is dial 1 on copied sets -/
 
@@ -192,7 +193,7 @@ theorem nonempty_subsets (a b : Nat) : 2 ^ (a + b) - 1 = (2 ^ a - 1) ◯ (2 ^ b 
   have hb : 1 ≤ 2 ^ b := Nat.one_le_two_pow
   have hl := circ_lift' (2 ^ a - 1) (2 ^ b - 1)
   rw [Nat.sub_add_cancel ha, Nat.sub_add_cancel hb, ← Nat.pow_add] at hl
-  omega
+  constructive_linarith
 
 /-- **n single items compose to 2ⁿ − 1**, the nonempty corners of the n-cube. -/
 theorem ones_compose (n : Nat) : (List.replicate n (1 : Nat)).foldr circ 0 = 2 ^ n - 1 := by
@@ -226,7 +227,7 @@ theorem undo_unique (a x y : Nat) (h : a ◯ x = a ◯ y) : x = y := by
   have h2 := (undo_iff a y _).mp rfl
   have : (a + 1) * (x + 1) = (a + 1) * (y + 1) := h1.trans h2.symm
   have := Nat.eq_of_mul_eq_mul_left (Nat.succ_pos a) this
-  omega
+  constructive_linarith
 
 /-- **A miss, kept:** 1 ◯ x = 2 has no whole-number answer (2 does not divide 3): grouping three
 pointed picks into pairs leaves one over. -/

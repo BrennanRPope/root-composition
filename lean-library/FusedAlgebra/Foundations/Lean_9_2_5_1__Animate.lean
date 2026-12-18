@@ -27,6 +27,7 @@
 
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.Animate
 
@@ -42,7 +43,7 @@ variable {R : Type} [CommSemiring R]
 /-- **slide**: a ∘ b is b moved by a, scaled by b's stretch 1 + k·b.
     Not an RCL move: the move slide was dropped Dec 12, 2026 as a copy (Brennan: "Drop those that you choose"). Mathlib: `compose_apply` rearranged. -/
 theorem slide_by_stretch (k a b : R) : circK k a b = b + a * (1 + k * b) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- **view as scaled** (candidate; was **zoom**, renamed on Brennan's review, Dec 12, 2026; made per direction on his
     word, Dec 12, 2026: "putting in different directions of scaling. As parameters, maybe. Not just one value." ... "Yeah,
@@ -60,7 +61,7 @@ theorem slide_by_stretch (k a b : R) : circK k a b = b + a * (1 + k * b) := by
     part-by-part product `Pi.mul_apply`; uniform scaling is `Pi.smul_apply`. -/
 theorem view_as_scaled {ι : Type} (k k' s a b : ι → R) (h : ∀ i, k' i * s i = k i) :
     (fun i => s i * circK (k i) (a i) (b i)) = fun i => circK (k' i) (s i * a i) (s i * b i) := by
-  funext i; unfold circK; rw [← h i]; grind
+  funext i; unfold circK; rw [← h i]; constructive_ring
 
 /-- **view as scaled**, uniform setting: the same number c in every direction. -/
 theorem view_as_scaled_uniform {ι : Type} (k k' a b : ι → R) (c : R) (h : ∀ i, k' i * c = k i) :

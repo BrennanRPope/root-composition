@@ -24,6 +24,7 @@
   LIBRARY NOTE: in the shared library at FusedAlgebra/Topics/Lean_7_1_5__CategoryTheory.lean; merged unchanged; no exact twins.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CategoryTheory
 open CircleOp
@@ -244,12 +245,12 @@ def allThese (la : List α) (lb : List β) : List (These α β) :=
 theorem bothL_length (la : List α) (lb : List β) : (bothL la lb).length = la.length * lb.length := by
   induction la with
   | nil => simp [bothL]
-  | cons a as ih => simp [bothL, ih, Nat.succ_mul]; omega
+  | cons a as ih => simp [bothL, ih, Nat.succ_mul]; constructive_linarith
 
 /-- **The count**: |A ◯ B| = |A| ◯ |B|. -/
 theorem allThese_length (la : List α) (lb : List β) :
     (allThese la lb).length = la.length ◯ lb.length := by
-  simp [allThese, bothL_length, circ]; omega
+  simp [allThese, bothL_length, circ]; constructive_linarith
 
 theorem bothL_complete (la : List α) (lb : List β) (a : α) (b : β) (ha : a ∈ la) (hb : b ∈ lb) :
     both a b ∈ bothL la lb := by
@@ -273,7 +274,7 @@ theorem allThese_complete (la : List α) (lb : List β) (t : These α β)
 /-- Pointed sets: the product of A₊ and B₊ has (a+1)(b+1) points; take away the base point and
     what is left is the wedge (a + b) plus the smash (ab). -/
 theorem wedge_smash (a b : Nat) : (a + 1) * (b + 1) = 1 + (a + b) + a * b ∧ (a + 1) * (b + 1) = (a ◯ b) + 1 := by
-  refine ⟨by simp [Nat.add_mul, Nat.mul_add]; omega, (circ_lift' a b).symm⟩
+  refine ⟨by simp [Nat.add_mul, Nat.mul_add]; constructive_linarith, (circ_lift' a b).symm⟩
 
 /-! ## 4. align and zipLongest: the software pattern -/
 

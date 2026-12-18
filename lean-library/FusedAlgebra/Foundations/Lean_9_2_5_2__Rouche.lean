@@ -29,6 +29,7 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Roots
 import FusedAlgebra.Foundations.Lean_9_2_5_1__Animate
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.Rouche
 
@@ -103,10 +104,10 @@ theorem near_from_zero {P Q : Rat × Rat} (hP : oct P = 0) (hQ : ¬(Q.1 = 0 ∧ 
     all_goals first | assumption | constructive_linarith
   obtain ⟨ha, hb, hba⟩ := hab
   unfold CloseWithinEighthTurn wedge dot at h; dsimp only at h hQ; obtain ⟨h1, h2⟩ := h
-  have hu : 0 < a + b := by grind
-  have hv : 0 < a - b := by grind
-  have e1 : (a - b) * y < (a + b) * x := by grind
-  have e2 : 0 < (a - b) * x + (a + b) * y := by grind
+  have hu : 0 < a + b := by constructive_linarith
+  have hv : 0 < a - b := by constructive_linarith
+  have e1 : (a - b) * y < (a + b) * x := by constructive_linarith
+  have e2 : 0 < (a - b) * x + (a + b) * y := by constructive_linarith
   have m1 := yield_product_monotone_in_one_input .strict .second e1 hu
   have m2 := yield_product_monotone_in_one_input .strict .second e2 hv
   have hx : 0 < x := by
@@ -115,13 +116,13 @@ theorem near_from_zero {P Q : Rat × Rat} (hP : oct P = 0) (hQ : ¬(Q.1 = 0 ∧ 
       have := yield_product_keeps_sign_above_zero .strict hu hu; have := yield_product_keeps_sign_above_zero .strict hv hv; grind
     rcases Classical.em (0 < x) with hx | hx
     · exact hx
-    · have := yield_product_monotone_in_one_input .weak .second (show x ≤ 0 by grind) hs; grind
+    · have := yield_product_monotone_in_one_input .weak .second (show x ≤ 0 by constructive_linarith) hs; grind
   have hy : -x ≤ y := by
     rcases Classical.em (y < -x) with hy | hy
     · have m3 := yield_product_monotone_in_one_input .strict .second hy hu
       have m4 : 0 ≤ b * x := yield_product_keeps_sign_above_zero .weak hb (yield_weak_bound_from_strict_bound hx)
       grind
-    · grind
+    · constructive_linarith
   unfold oct; dsimp only
   repeat' split
   all_goals first | constructive_linarith | grind
@@ -143,25 +144,25 @@ theorem yield_octants_at_most_one_apart_by_closeness_within_eighth_turn {P Q : R
 
 /-- Lagrange's identity for pairs: squared sizes multiply into the dot part squared plus the wedge part squared. -/
 theorem lagrange (P Q : Rat × Rat) : size2 P * size2 Q = dot P Q * dot P Q + wedge P Q * wedge P Q := by
-  unfold size2 dot wedge; grind
+  unfold size2 dot wedge; constructive_ring
 
 /-- The size form of "within 45°" (what `within_eighth_turn_of_squared_gap` hands back) is `CloseWithinEighthTurn`. -/
 theorem near_of_within {P Q : Rat × Rat} (hd : 0 < dot P Q) (h : size2 P * size2 Q < 2 * (dot P Q * dot P Q)) :
     CloseWithinEighthTurn P Q := by
   rw [lagrange] at h
-  have hw : wedge P Q * wedge P Q < dot P Q * dot P Q := by grind
+  have hw : wedge P Q * wedge P Q < dot P Q * dot P Q := by constructive_linarith
   constructor
   · rcases Classical.em (wedge P Q < dot P Q) with h1 | h1
     · exact h1
-    · have := yield_product_monotone_in_one_input .weak .second (show dot P Q ≤ wedge P Q by grind) (yield_weak_bound_from_strict_bound hd)
-      have := yield_product_monotone_in_one_input .weak .second (show dot P Q ≤ wedge P Q by grind)
-        (show 0 ≤ wedge P Q by grind)
+    · have := yield_product_monotone_in_one_input .weak .second (show dot P Q ≤ wedge P Q by constructive_linarith) (yield_weak_bound_from_strict_bound hd)
+      have := yield_product_monotone_in_one_input .weak .second (show dot P Q ≤ wedge P Q by constructive_linarith)
+        (show 0 ≤ wedge P Q by constructive_linarith)
       grind
   · rcases Classical.em (-wedge P Q < dot P Q) with h1 | h1
     · exact h1
-    · have := yield_product_monotone_in_one_input .weak .second (show dot P Q ≤ -wedge P Q by grind) (yield_weak_bound_from_strict_bound hd)
-      have := yield_product_monotone_in_one_input .weak .second (show dot P Q ≤ -wedge P Q by grind)
-        (show 0 ≤ -wedge P Q by grind)
+    · have := yield_product_monotone_in_one_input .weak .second (show dot P Q ≤ -wedge P Q by constructive_linarith) (yield_weak_bound_from_strict_bound hd)
+      have := yield_product_monotone_in_one_input .weak .second (show dot P Q ≤ -wedge P Q by constructive_linarith)
+        (show 0 ≤ -wedge P Q by constructive_linarith)
       grind
 
 /-- **TurnFraction**, a setting: how close in angle, a quarter turn (90°) or an eighth turn (45°). -/
@@ -196,15 +197,15 @@ theorem yield_closeness_within_turn_fraction_by_squared_gap_bound (t : TurnFract
     have := size2_nonneg Q
     simp only [TurnFraction.gapBound] at h
     show 0 < dot P Q
-    unfold size2 csub dot at *; dsimp only at *; grind
+    unfold size2 csub dot at *; dsimp only at *; constructive_linarith
   | eighth =>
     simp only [TurnFraction.gapBound] at h
-    have hp : 0 < size2 P := by have := size2_nonneg (csub Q P); grind
+    have hp : 0 < size2 P := by have := size2_nonneg (csub Q P); constructive_linarith
     have w := within_eighth_turn_of_squared_gap hp h
     exact near_of_within w.1 w.2
 
 theorem ne_of_pos {z : Rat × Rat} (h : 0 < size2 z) : ¬(z.1 = 0 ∧ z.2 = 0) := by
-  intro ⟨h1, h2⟩; unfold size2 at h; rw [h1, h2] at h; grind
+  intro ⟨h1, h2⟩; unfold size2 at h; rw [h1, h2] at h; constructive_linarith
 
 /-- The octant reading of a sampled closed curve. -/
 def reading (f : Nat → Rat × Rat) : Nat → Int := fun i => oct (f i)
@@ -267,26 +268,26 @@ theorem mul_lt_iff {c x y : Rat} (hc : 0 < c) : c * x < c * y ↔ x < y := by
   constructor
   · intro h; rcases Classical.em (x < y) with h1 | h1
     · exact h1
-    · have := yield_product_monotone_in_one_input .weak .second (show y ≤ x by grind) (yield_weak_bound_from_strict_bound hc); grind
+    · have := yield_product_monotone_in_one_input .weak .second (show y ≤ x by constructive_linarith) (yield_weak_bound_from_strict_bound hc); grind
   · intro h; exact yield_product_monotone_in_one_input .strict .second h hc
 
 theorem mul_le_iff {c x y : Rat} (hc : 0 < c) : c * x ≤ c * y ↔ x ≤ y := by
   constructor
   · intro h; rcases Classical.em (x ≤ y) with h1 | h1
     · exact h1
-    · have := yield_product_monotone_in_one_input .strict .second (show y < x by grind) hc; grind
+    · have := yield_product_monotone_in_one_input .strict .second (show y < x by constructive_linarith) hc; grind
   · intro h; exact yield_product_monotone_in_one_input .weak .second h (yield_weak_bound_from_strict_bound hc)
 
 /-- **zoom keeps the reading**: scaling a point by c > 0 keeps its octant. -/
 theorem oct_smul {c : Rat} (hc : 0 < c) (z : Rat × Rat) : oct (smul c z) = oct z := by
   have l1 : ∀ x y : Rat, (c * x < c * y) = (x < y) := fun x y => propext (mul_lt_iff hc)
   have l2 : ∀ x y : Rat, (c * x ≤ c * y) = (x ≤ y) := fun x y => propext (mul_le_iff hc)
-  have z0 : (0 : Rat) = c * 0 := by grind
+  have z0 : (0 : Rat) = c * 0 := by constructive_ring
   have l3 : ∀ x : Rat, (0 < c * x) = (0 < x) := fun x => by rw [z0]; simp only [l1]; grind
   have l4 : ∀ x : Rat, (0 ≤ c * x) = (0 ≤ x) := fun x => by rw [z0]; simp only [l2]; grind
   have l5 : ∀ x : Rat, (c * x < 0) = (x < 0) := fun x => by rw [z0]; simp only [l1]; grind
   have l6 : ∀ x : Rat, (c * x ≤ 0) = (x ≤ 0) := fun x => by rw [z0]; simp only [l2]; grind
-  have en : ∀ x : Rat, -(c * x) = c * (-x) := fun _ => by grind
+  have en : ∀ x : Rat, -(c * x) = c * (-x) := fun _ => by constructive_ring
   unfold oct smul; dsimp only
   simp only [en, l1, l2, l3, l4, l5, l6]
 
@@ -308,16 +309,16 @@ theorem interpolation_steps_core {x y a b d w : Rat} (hx : 1 ≤ x) (hy : 0 ≤ 
     (x + y) * w < x * (x - 1) * a + y * (y + 1) * b + (2 * x * y + x - y) * d ∧
     -((x + y) * w) < x * (x - 1) * a + y * (y + 1) * b + (2 * x * y + x - y) * d := by
   have hc : 0 ≤ (2 * x * y + x - y) * d := by
-    have : 0 ≤ y * (2 * x - 1) := yield_product_keeps_sign_above_zero .weak hy (by grind)
-    exact yield_product_keeps_sign_above_zero .weak (by grind) (yield_weak_bound_from_strict_bound hd)
+    have : 0 ≤ y * (2 * x - 1) := yield_product_keeps_sign_above_zero .weak hy (by constructive_linarith)
+    exact yield_product_keeps_sign_above_zero .weak (by constructive_linarith) (yield_weak_bound_from_strict_bound hd)
   have sq : 0 ≤ (x - y - 1) * (x - y - 1) := Moves.Missing.sq_nonneg _
-  have hyy : 0 ≤ y * (y + 1) := yield_product_keeps_sign_above_zero .weak hy (by grind)
-  have hxx : 0 ≤ x * (x - 1) := yield_product_keeps_sign_above_zero .weak (by grind) (by grind)
+  have hyy : 0 ≤ y * (y + 1) := yield_product_keeps_sign_above_zero .weak hy (by constructive_linarith)
+  have hxx : 0 ≤ x * (x - 1) := yield_product_keeps_sign_above_zero .weak (by constructive_linarith) (by constructive_linarith)
   rcases Classical.em (a ≤ b) with hab | hab
   · have m1 := yield_product_monotone_in_one_input .weak .second hab hyy
     have m2 := yield_product_keeps_sign_above_zero .weak ha sq
     constructor <;> grind
-  · have m1 := yield_product_monotone_in_one_input .weak .second (show b ≤ a by grind) hxx
+  · have m1 := yield_product_monotone_in_one_input .weak .second (show b ≤ a by constructive_linarith) hxx
     have m2 := yield_product_keeps_sign_above_zero .weak hb sq
     constructor <;> grind
 
@@ -335,22 +336,22 @@ theorem yield_neighbouring_interpolation_steps_within_eighth_turn {N j : Nat} {A
     have : ((j + 1 : Nat) : Rat) ≤ (N : Rat) := by exact_mod_cast this
     grind
   have hy : (0 : Rat) ≤ (j : Rat) := by exact_mod_cast Nat.zero_le j
-  have hN : (N : Rat) = ((N : Rat) - j) + j := by grind
+  have hN : (N : Rat) = ((N : Rat) - j) + j := by constructive_ring
   obtain ⟨r1, r2, r3, r4⟩ := hR
   rw [hN] at r1 r2 r3 r4
   have k := interpolation_steps_core hx hy (size2_nonneg A) (size2_nonneg B) hd r1 r2 r3 r4
   have ew : wedge (interpolate_linearly N j A B) (interpolate_linearly N (j + 1) A B) = ((N : Rat) - j + j) * wedge A B := by
-    unfold wedge interpolate_linearly cadd smul; dsimp only; push_cast; grind
+    unfold wedge interpolate_linearly cadd smul; dsimp only; push_cast; constructive_ring
   have ed : dot (interpolate_linearly N j A B) (interpolate_linearly N (j + 1) A B) = ((N : Rat) - j) * ((N : Rat) - j - 1) * size2 A +
       (j : Rat) * (j + 1) * size2 B + (2 * ((N : Rat) - j) * j + ((N : Rat) - j) - j) * dot A B := by
-    unfold dot interpolate_linearly cadd smul size2; dsimp only; push_cast; grind
+    unfold dot interpolate_linearly cadd smul size2; dsimp only; push_cast; constructive_ring
   unfold CloseWithinEighthTurn; rw [ew, ed]; exact k
 
 theorem interpolate_linearly_first_step (N : Nat) (A B : Rat × Rat) : interpolate_linearly N 0 A B = smul (N : Rat) A := by
-  unfold interpolate_linearly cadd smul; ext <;> simp <;> grind
+  unfold interpolate_linearly cadd smul; ext <;> simp <;> constructive_ring
 
 theorem interpolate_linearly_last_step (N : Nat) (A B : Rat × Rat) : interpolate_linearly N N A B = smul (N : Rat) B := by
-  unfold interpolate_linearly cadd smul; ext <;> simp <;> grind
+  unfold interpolate_linearly cadd smul; ext <;> simp <;> constructive_ring
 
 theorem reading_zoom {c : Rat} (hc : 0 < c) (f : Nat → Rat × Rat) : reading (fun i => smul c (f i)) = reading f := by
   funext i; unfold reading; exact oct_smul hc (f i)

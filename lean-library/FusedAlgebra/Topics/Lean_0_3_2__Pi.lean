@@ -45,6 +45,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_4_1__ExpLogCos
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace PiCircle
 open CircleOp
@@ -82,19 +83,19 @@ def G.pow (a : G) : Nat → G
   | n + 1 => G.mul (G.pow a n) a
 
 theorem gma_lift (a b : G) : G.add G.one (gma a b) = G.mul (G.add G.one a) (G.add G.one b) := by
-  ext <;> simp [gma, G.add, G.mul, G.one] <;> grind
+  ext <;> simp [gma, G.add, G.mul, G.one] <;> constructive_ring
 
 theorem gma_comm (a b : G) : gma a b = gma b a := by
-  ext <;> simp [gma, G.add, G.mul] <;> grind
+  ext <;> simp [gma, G.add, G.mul] <;> constructive_ring
 
 theorem gma_assoc (a b c : G) : gma (gma a b) c = gma a (gma b c) := by
-  ext <;> simp [gma, G.add, G.mul] <;> grind
+  ext <;> simp [gma, G.add, G.mul] <;> constructive_ring
 
 theorem gma_zero (a : G) : gma a G.zero = a := by
   ext <;> simp [gma, G.add, G.mul, G.zero]
 
 theorem mul_assoc' (a b c : G) : G.mul (G.mul a b) c = G.mul a (G.mul b c) := by
-  ext <;> simp [G.mul] <;> grind
+  ext <;> simp [G.mul] <;> constructive_ring
 
 /-- the lift of a circle power is an ordinary power: 1 + a^(◯n) = (1 + a)ⁿ -/
 theorem gpow_lift (a : G) (n : Nat) : G.add G.one (gpow a n) = G.pow (G.add G.one a) n := by
@@ -106,10 +107,10 @@ theorem gpow_lift (a : G) (n : Nat) : G.add G.one (gpow a n) = G.pow (G.add G.on
 
 /-- lengths multiply (Brahmagupta–Fibonacci) -/
 theorem norm_mul (a b : G) : G.norm (G.mul a b) = G.norm a * G.norm b := by
-  simp [G.norm, G.mul]; grind
+  simp [G.norm, G.mul]; constructive_ring
 
 theorem norm_conj (a : G) : G.norm (G.conj a) = G.norm a := by
-  simp [G.norm, G.conj]; grind
+  simp [G.norm, G.conj]; constructive_ring
 
 /-- the circle |1 + a| = 1 (centre: the wall −1, radius 1) is closed under the circle operation -/
 theorem circle_closed (a b : G) (ha : G.norm (G.add G.one a) = 1) (hb : G.norm (G.add G.one b) = 1) :
@@ -120,15 +121,15 @@ theorem circle_closed (a b : G) (ha : G.norm (G.add G.one a) = 1) (hb : G.norm (
 theorem circle_real_points (x : Rat) : (1 + x) * (1 + x) = 1 ↔ x = 0 ∨ x = -2 := by
   constructor
   · intro h
-    have h2 : x * (x + 2) = 0 := by grind
+    have h2 : x * (x + 2) = 0 := by constructive_linarith
     rcases Rat.mul_eq_zero.mp h2 with h3 | h3
     · exact Or.inl h3
-    · exact Or.inr (by grind)
+    · exact Or.inr (by constructive_linarith)
   · rintro (h | h) <;> subst h <;> decide +kernel
 
 /-- in circle-operation units: x ◯ x = 0 (a half turn twice is a full turn) exactly at 0 and −2 -/
 theorem circ_self_zero (x : Rat) : circ x x = 0 ↔ x = 0 ∨ x = -2 := by
-  rw [← circle_real_points]; unfold circ; constructor <;> intro h <;> grind
+  rw [← circle_real_points]; unfold circ; constructor <;> intro h <;> constructive_linarith
 
 /-! ## 3. The lens: the turning law is the circle operation
 
@@ -147,12 +148,12 @@ def toG (x : Slope) : G := ⟨x.den, x.num⟩
 
 /-- THE LENS. Slope addition is exactly Gaussian multiplication. -/
 theorem lens (x y : Slope) : toG (tl x y) = G.mul (toG x) (toG y) := by
-  ext <;> simp [toG, tl, G.mul] <;> grind
+  ext <;> simp [toG, tl, G.mul] <;> constructive_ring
 
 /-- and the conjugates multiply the same way, so the lift W/W̄ of a sum is the product of
     the lifts: 1 + a(x ⊕ y) = (1 + a(x))·(1 + a(y)), i.e. a(x ⊕ y) = a(x) ◯ a(y). -/
 theorem lens_conj (x y : Slope) : G.conj (toG (tl x y)) = G.mul (G.conj (toG x)) (G.conj (toG y)) := by
-  ext <;> simp [toG, tl, G.mul, G.conj] <;> grind
+  ext <;> simp [toG, tl, G.mul, G.conj] <;> constructive_ring
 
 /-- every real slope lands on the circle: W and W̄ have the same length, so |W/W̄| = 1 -/
 theorem lens_on_circle (x : Slope) : G.norm (toG x) = G.norm (G.conj (toG x)) := (norm_conj _).symm
@@ -232,20 +233,20 @@ def greg (x : Rat) : Nat → Rat
 /-- a'/d ≤ a/b when 0 < b ≤ d and 0 ≤ a' ≤ a -/
 theorem div_le_div_of {a a' b d : Rat} (hb : 0 < b) (hbd : b ≤ d) (ha' : 0 ≤ a') (haa : a' ≤ a) :
     a' / d ≤ a / b := by
-  have hd : 0 < d := by grind
-  have e1 : a' / d * d = a' := Rat.div_mul_cancel (by grind)
-  have e2 : a / b * b = a := Rat.div_mul_cancel (by grind)
+  have hd : 0 < d := by constructive_linarith
+  have e1 : a' / d * d = a' := Rat.div_mul_cancel (by constructive_linarith)
+  have e2 : a / b * b = a := Rat.div_mul_cancel (by constructive_linarith)
   apply Classical.byContradiction
   intro h
   have h' : a / b < a' / d := by grind
   have hq : 0 ≤ a' / d := by
     apply Classical.byContradiction; intro hn
-    have : a' / d < 0 := by grind
+    have : a' / d < 0 := by constructive_linarith
     have := Rat.mul_lt_mul_of_pos_left this hd
-    grind
+    constructive_linarith
   have s1 := Rat.mul_lt_mul_of_pos_left h' hb
   have s2 := Rat.mul_le_mul_of_nonneg_left hbd hq
-  grind
+  constructive_linarith
 
 -- `neg_one_pow_even`: same statement as `Moves.Limits.neg_one_pow_even`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -254,10 +255,10 @@ theorem div_le_div_of {a a' b d : Rat} (hb : 0 < b) (hbd : b ≤ d) (ha' : 0 ≤
 theorem gt_nonneg (x : Rat) (h0 : 0 ≤ x) (k : Nat) : 0 ≤ gt x k := by
   unfold gt
   have hp : 0 ≤ x ^ (2 * k + 1) := Rat.pow_nonneg h0
-  have hd : (0 : Rat) < ((2 * k + 1 : Nat) : Rat) := by exact_mod_cast (by omega : 0 < 2 * k + 1)
+  have hd : (0 : Rat) < ((2 * k + 1 : Nat) : Rat) := by exact_mod_cast (by constructive_linarith : 0 < 2 * k + 1)
   have := div_le_div_of hd (Rat.le_refl) (Rat.le_refl) hp
-  have e : (0 : Rat) / ((2 * k + 1 : Nat) : Rat) = 0 := by grind
-  grind
+  have e : (0 : Rat) / ((2 * k + 1 : Nat) : Rat) = 0 := by constructive_linarith
+  constructive_linarith
 
 /-- the terms shrink for 0 ≤ x ≤ 1 -/
 theorem term_shrink (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) (k : Nat) : gt x (k + 1) ≤ gt x k := by
@@ -265,45 +266,45 @@ theorem term_shrink (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) (k : Nat) : gt x (k 
   have hp : 0 ≤ x ^ (2 * k + 1) := Rat.pow_nonneg h0
   have hx2 : x * x ≤ 1 := by
     have := Rat.mul_le_mul_of_nonneg_left h1 h0
-    grind
+    constructive_linarith
   have hpow : x ^ (2 * (k + 1) + 1) = x ^ (2 * k + 1) * (x * x) := by
-    rw [show 2 * (k + 1) + 1 = 2 * k + 1 + 1 + 1 by omega, Rat.pow_succ, Rat.pow_succ]; grind
+    rw [show 2 * (k + 1) + 1 = 2 * k + 1 + 1 + 1 by constructive_linarith, Rat.pow_succ, Rat.pow_succ]; constructive_ring
   have hle : x ^ (2 * (k + 1) + 1) ≤ x ^ (2 * k + 1) := by
     rw [hpow]
     have := Rat.mul_le_mul_of_nonneg_left hx2 hp
-    grind
-  have hb : (0 : Rat) < ((2 * k + 1 : Nat) : Rat) := by exact_mod_cast (by omega : 0 < 2 * k + 1)
+    constructive_linarith
+  have hb : (0 : Rat) < ((2 * k + 1 : Nat) : Rat) := by exact_mod_cast (by constructive_linarith : 0 < 2 * k + 1)
   have hbd : ((2 * k + 1 : Nat) : Rat) ≤ ((2 * (k + 1) + 1 : Nat) : Rat) := by
-    exact_mod_cast (by omega : 2 * k + 1 ≤ 2 * (k + 1) + 1)
+    exact_mod_cast (by constructive_linarith : 2 * k + 1 ≤ 2 * (k + 1) + 1)
   exact div_le_div_of hb hbd (Rat.pow_nonneg h0) hle
 
 theorem greg_two (x : Rat) (m : Nat) :
     greg x (2 * m + 2) = greg x (2 * m) + gt x (2 * m) - gt x (2 * m + 1) := by
-  rw [show 2 * m + 2 = (2 * m + 1) + 1 by omega, greg, greg, Moves.Limits.neg_one_pow_even, Moves.Limits.neg_one_pow_odd]
-  grind
+  rw [show 2 * m + 2 = (2 * m + 1) + 1 by constructive_linarith, greg, greg, Moves.Limits.neg_one_pow_even, Moves.Limits.neg_one_pow_odd]
+  constructive_ring
 
 /-- even partial sums climb -/
 theorem greg_even_up (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) (m : Nat) :
     greg x (2 * m) ≤ greg x (2 * m + 2) := by
   rw [greg_two]
   have := term_shrink x h0 h1 (2 * m)
-  grind
+  constructive_linarith
 
 /-- each odd partial sum sits above the even one before it -/
 theorem greg_odd_above (x : Rat) (h0 : 0 ≤ x) (m : Nat) :
     greg x (2 * m) ≤ greg x (2 * m + 1) := by
   rw [greg, Moves.Limits.neg_one_pow_even]
   have := gt_nonneg x h0 (2 * m)
-  grind
+  constructive_linarith
 
 /-- odd partial sums fall -/
 theorem greg_odd_down (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) (m : Nat) :
     greg x (2 * m + 3) ≤ greg x (2 * m + 1) := by
-  rw [show 2 * m + 3 = (2 * m + 2) + 1 by omega, greg, greg_two, greg,
-    show 2 * m + 2 = 2 * (m + 1) by omega, Moves.Limits.neg_one_pow_even, Moves.Limits.neg_one_pow_even]
+  rw [show 2 * m + 3 = (2 * m + 2) + 1 by constructive_linarith, greg, greg_two, greg,
+    show 2 * m + 2 = 2 * (m + 1) by constructive_linarith, Moves.Limits.neg_one_pow_even, Moves.Limits.neg_one_pow_even]
   have := term_shrink x h0 h1 (2 * m + 1)
-  rw [show 2 * m + 1 + 1 = 2 * (m + 1) by omega] at this
-  grind
+  rw [show 2 * m + 1 + 1 = 2 * (m + 1) by constructive_linarith] at this
+  constructive_linarith
 
 /-- so [even sum, odd sum] is a nested interval: every even sum sits below every odd sum -/
 theorem greg_even_le_odd (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) (m n : Nat) :
@@ -311,29 +312,29 @@ theorem greg_even_le_odd (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) (m n : Nat) :
   have up : ∀ a b, a ≤ b → greg x (2 * a) ≤ greg x (2 * b) := by
     intro a b hab
     induction b with
-    | zero => have : a = 0 := by omega
+    | zero => have : a = 0 := by constructive_linarith
               subst this; exact Rat.le_refl
     | succ b ih =>
       rcases Nat.lt_or_ge a (b + 1) with h | h
-      · have := ih (by omega)
+      · have := ih (by constructive_linarith)
         have := greg_even_up x h0 h1 b
-        rw [show 2 * (b + 1) = 2 * b + 2 by omega]; exact Rat.le_trans ‹_› this
-      · have : a = b + 1 := by omega
+        rw [show 2 * (b + 1) = 2 * b + 2 by constructive_linarith]; exact Rat.le_trans ‹_› this
+      · have : a = b + 1 := by constructive_linarith
         subst this; exact Rat.le_refl
   have down : ∀ a b, a ≤ b → greg x (2 * b + 1) ≤ greg x (2 * a + 1) := by
     intro a b hab
     induction b with
-    | zero => have : a = 0 := by omega
+    | zero => have : a = 0 := by constructive_linarith
               subst this; exact Rat.le_refl
     | succ b ih =>
       rcases Nat.lt_or_ge a (b + 1) with h | h
-      · have := ih (by omega)
+      · have := ih (by constructive_linarith)
         have := greg_odd_down x h0 h1 b
-        rw [show 2 * (b + 1) + 1 = 2 * b + 3 by omega]; exact Rat.le_trans this ‹_›
-      · have : a = b + 1 := by omega
+        rw [show 2 * (b + 1) + 1 = 2 * b + 3 by constructive_linarith]; exact Rat.le_trans this ‹_›
+      · have : a = b + 1 := by constructive_linarith
         subst this; exact Rat.le_refl
   rcases Nat.lt_or_ge m n with h | h
-  · exact Rat.le_trans (up m n (by omega)) (greg_odd_above x h0 n)
+  · exact Rat.le_trans (up m n (by constructive_linarith)) (greg_odd_above x h0 n)
   · exact Rat.le_trans (greg_odd_above x h0 m) (down n m h)
 
 /-! ## 8. The Machin interval, computed by the kernel
@@ -348,7 +349,7 @@ theorem machin_lo_le_hi (N : Nat) : machinLo N ≤ machinHi N := by
   unfold machinLo machinHi
   have a := greg_odd_above (1 / 5) (by decide +kernel) N
   have b := greg_odd_above (1 / 239) (by decide +kernel) N
-  grind
+  constructive_linarith
 
 /-- the Machin intervals nest: the lower end climbs and the upper end falls with N -/
 theorem machin_nested (N : Nat) : machinLo N ≤ machinLo (N + 1) ∧ machinHi (N + 1) ≤ machinHi N := by
@@ -361,8 +362,8 @@ theorem machin_nested (N : Nat) : machinLo N ≤ machinLo (N + 1) ∧ machinHi (
   have b := greg_odd_down (1 / 239) h2 h2' N
   have c := greg_odd_down (1 / 5) h5 h5' N
   have d := greg_even_up (1 / 239) h2 h2' N
-  rw [show 2 * (N + 1) = 2 * N + 2 by omega, show 2 * N + 2 + 1 = 2 * N + 3 by omega]
-  constructor <;> grind
+  rw [show 2 * (N + 1) = 2 * N + 2 by constructive_linarith, show 2 * N + 2 + 1 = 2 * N + 3 by constructive_linarith]
+  constructor <;> constructive_linarith
 
 /-- 50 decimals: 3.14159265358979323846264338327950288419716939937510 < lo ≤ hi < …511
     These bound two fractions, machinLo 22 and machinHi 22; that they bracket π rests on the Gregory

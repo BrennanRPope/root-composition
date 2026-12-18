@@ -39,6 +39,7 @@
   LIBRARY NOTE: the circle operation, its inverse and the wall now come from FusedAlgebra.Lean_0_1__Base.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp.Toric
 
@@ -72,7 +73,7 @@ theorem corner_scale {n : Nat} (t v : Fin n → K) (ht : ∀ i, t i ≠ 0) :
   have key : t i * v i = 0 ↔ v i = 0 := by
     constructor
     · intro h; grind
-    · intro h; rw [h]; grind
+    · intro h; rw [h]; constructive_ring
   simp [corner, key]
 
 /-! ## 3. The projective line: two charts glued by x ↦ 1/x -/
@@ -204,6 +205,6 @@ theorem trans2_cocycle (c d e : Bool × Bool) (v : K × K) :
 
 /-- With a = q - 1 points on the circle: one torus (a²), four circles
 (a each), four fixed points. In ordinary coordinates it is (q + 1)². -/
-theorem fan_count (a : Nat) : a ^ 2 + 4 * a + 4 = (a + 2) ^ 2 := by grind
+theorem fan_count (a : Nat) : a ^ 2 + 4 * a + 4 = (a + 2) ^ 2 := by constructive_ring
 
 end CircleOp.Toric

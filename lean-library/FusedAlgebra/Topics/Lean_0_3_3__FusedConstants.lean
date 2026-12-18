@@ -35,6 +35,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_0_1_6__OsgoodInverse
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace FusedConstants
 
@@ -61,7 +62,7 @@ theorem H_pow (a b : Nat) : H 2 a b = a ^ b := by rw [H]
 
 theorem mult_add (a b : Int) : (1 + a) * (1 + b) - 1 = a + b + a * b := by
   rw [Int.add_mul, Int.one_mul, Int.mul_add, Int.mul_one]
-  omega
+  constructive_linarith
 
 /-! ### Sliding by one keeps every kiss
 
@@ -73,20 +74,20 @@ def slide (f : Int → Int) (y : Int) : Int := f (1 + y) - 1
 /-- Fixed points move by exactly one. -/
 theorem slide_fixed (f : Int → Int) (x : Int) : f x = x ↔ slide f (x - 1) = x - 1 := by
   unfold slide
-  have : 1 + (x - 1) = x := by omega
+  have : 1 + (x - 1) = x := by constructive_linarith
   rw [this]
   omega
 
 /-- The gap between the curve and the diagonal is the same before and after. -/
 theorem slide_gap (f : Int → Int) (y : Int) : slide f y - y = f (1 + y) - (1 + y) := by
-  unfold slide; omega
+  unfold slide; constructive_linarith
 
 /-- Every step (the whole-number stand-in for a slope) is the same before and after. -/
 theorem slide_step (f : Int → Int) (y : Int) :
     slide f (y + 1) - slide f y = f ((1 + y) + 1) - f (1 + y) := by
   unfold slide
-  have : 1 + (y + 1) = (1 + y) + 1 := by omega
-  rw [this]; omega
+  have : 1 + (y + 1) = (1 + y) + 1 := by constructive_linarith
+  rw [this]; constructive_linarith
 
 /-- A slid kiss: if the original curve stays on or above the diagonal and touches it
     at x, the slid curve stays on or above the diagonal and touches it at x - 1. -/
@@ -94,21 +95,21 @@ theorem slide_kiss (f : Int → Int) (x : Int) (above : ∀ t, t ≤ f t) (touch
     (∀ y, y ≤ slide f y) ∧ slide f (x - 1) = x - 1 := by
   refine ⟨fun y => ?_, (slide_fixed f x).1 touch⟩
   have := above (1 + y)
-  unfold slide; omega
+  unfold slide; constructive_linarith
 
 /-! ### The first two constants are exact -/
 
 /-- Rung 1, base 0: adding 0 is the diagonal itself. -/
 theorem rung1_base0 (x : Nat) : H 0 0 x = x := by
-  rw [H_add]; omega
+  rw [H_add]; constructive_linarith
 
 /-- Rung 2, base 1: multiplying by 1 is the diagonal itself. -/
 theorem rung2_base1 (x : Nat) : H 1 1 x = x := by
-  rw [H_mul]; omega
+  rw [H_mul]; constructive_linarith
 
 /-- Any base above 0 on rung 1 clears the diagonal everywhere. -/
 theorem rung1_above (b x : Nat) (hb : 0 < b) : x < H 0 b x := by
-  rw [H_add]; omega
+  rw [H_add]; constructive_linarith
 
 /-! ### Every rung agrees at 2 -/
 
@@ -118,7 +119,7 @@ theorem H_two_one : ∀ r, 1 ≤ r → H r 2 1 = 2
   | 2, _ => by rw [H_pow]
   | k + 3, _ => by
       rw [H_succ, H_zero]
-      exact H_two_one (k + 2) (by omega)
+      exact H_two_one (k + 2) (by constructive_linarith)
 
 /-- 2 (r) 2 = 4 on every rung. -/
 theorem all_rungs_two_two : ∀ r, H r 2 2 = 4
@@ -126,7 +127,7 @@ theorem all_rungs_two_two : ∀ r, H r 2 2 = 4
   | 1 => by rw [H_mul]
   | 2 => by rw [H_pow]
   | k + 3 => by
-      rw [H_succ, H_two_one (k + 3) (by omega)]
+      rw [H_succ, H_two_one (k + 3) (by constructive_linarith)]
       exact all_rungs_two_two (k + 2)
 
 /-- Fused form: 1 (r) 1 = 3 on every rung. -/
@@ -149,7 +150,7 @@ theorem base_two_clears : ∀ k n : Nat, n < H (k + 2) 2 n
       have ih_n := base_two_clears (k + 1) n
       have ih_k := base_two_clears k (H (k + 3) 2 n)
       change n < H (k + 3) 2 n at ih_n
-      omega
+      constructive_linarith
 
 /-- The base-2 tower on every rung from tetration up climbs at every step
     (tower step n+1 = previous rung applied to tower step n), so it never settles. -/

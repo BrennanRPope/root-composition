@@ -11,6 +11,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace EllipticS3
 open CircleOp
@@ -22,23 +23,23 @@ open CircleOp
 
 /-- top-left entry: (1 + ka)(1 + kb) − q a b = D + k N -/
 theorem lift_11 (k q a b : Int) :
-    (1 + k * a) * (1 + k * b) + a * (-(q * b)) = (1 - q * a * b) + k * (a + b + k * a * b) := by grind
+    (1 + k * a) * (1 + k * b) + a * (-(q * b)) = (1 - q * a * b) + k * (a + b + k * a * b) := by constructive_ring
 
 /-- top-right entry: (1 + ka) b + a = N -/
-theorem lift_12 (k a b : Int) : (1 + k * a) * b + a * 1 = a + b + k * a * b := by grind
+theorem lift_12 (k a b : Int) : (1 + k * a) * b + a * 1 = a + b + k * a * b := by constructive_ring
 
 /-- bottom-left entry: −q a (1 + kb) − q b = −q N -/
 theorem lift_21 (k q a b : Int) :
-    (-(q * a)) * (1 + k * b) + 1 * (-(q * b)) = -q * (a + b + k * a * b) := by grind
+    (-(q * a)) * (1 + k * b) + 1 * (-(q * b)) = -q * (a + b + k * a * b) := by constructive_ring
 
 /-- bottom-right entry: −q a b + 1 = D -/
-theorem lift_22 (q a b : Int) : (-(q * a)) * b + 1 * 1 = 1 - q * a * b := by grind
+theorem lift_22 (q a b : Int) : (-(q * a)) * b + 1 * 1 = 1 - q * a * b := by constructive_ring
 
 /-- Cayley–Hamilton for G: G² = kG − qI, entry by entry -/
 theorem cayley_hamilton (k q : Int) :
     k * k + 1 * (-q) = k * k - q ∧ k * 1 + 1 * 0 = k * 1 - q * 0 ∧
     (-q) * k + 0 * (-q) = k * (-q) - q * 0 ∧ (-q) * 1 + 0 * 0 = k * 0 - q * 1 := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> constructive_ring
 
 /-- the circle operation (called mult-add before 1.0) is the 1×1 case G = [1]: (1 + a)(1 + b) = 1 + (a ◯ b) -/
 theorem circ_is_1x1 (a b : Int) : (1 + a) * (1 + b) = 1 + circ a b := (circ_lift a b).symm
@@ -50,8 +51,8 @@ theorem circ_is_1x1 (a b : Int) : (1 + a) * (1 + b) = 1 + circ a b := (circ_lift
 theorem turning_no_wall (k q l : Rat) (h : k * k < 4 * q) : l * l - k * l + q ≠ 0 := by
   have hs := Moves.Missing.sq_nonneg (2 * l - k)
   intro h0
-  have : 4 * (l * l - k * l + q) = (2 * l - k) * (2 * l - k) + (4 * q - k * k) := by grind
-  grind
+  have : 4 * (l * l - k * l + q) = (2 * l - k) * (2 * l - k) + (4 * q - k * k) := by constructive_ring
+  constructive_linarith
 
 /-! ### 3. Bad primes: Frobenius on the lift is the p-th power -/
 
@@ -62,25 +63,25 @@ theorem nonsplit_frob_is_inverse (u v : Int) (h : v * u = 1) : circ (v - 1) (u -
 
 /-- split torus: u^p = u, Frobenius fixes the lift (a_p = +1) -/
 theorem split_frob_fixes (u v : Int) (h : v = u) : circ (v - 1) 0 = u - 1 := by
-  unfold circ; grind
+  unfold circ; constructive_linarith
 
 /-! ### 4. Points are fixed points: the wall polynomial at 1
     Lefschetz on the torus's cube of holes (layers 1, 2, 1): 1 − (α + β) + αβ = (1 − α)(1 − β) -/
-theorem lefschetz_count (α β : Int) : 1 - (α + β) + α * β = (1 - α) * (1 - β) := by grind
+theorem lefschetz_count (α β : Int) : 1 - (α + β) + α * β = (1 - α) * (1 - β) := by constructive_ring
 
 /-! ### 5. The 3-sphere: unit quaternions as 2×2 matrices
     U = [[w + ix, y + iz], [−y + iz, w − ix]]; complex numbers written as (re, im) pairs. -/
 
 /-- det U: real part w² + x² + y² + z², imaginary part 0 -/
 theorem quat_det_re (w x y z : Int) :
-    (w * w - x * (-x)) - ((y * (-y)) - (z * z)) = w * w + x * x + y * y + z * z := by grind
+    (w * w - x * (-x)) - ((y * (-y)) - (z * z)) = w * w + x * x + y * y + z * z := by constructive_ring
 theorem quat_det_im (w x y z : Int) :
-    (w * (-x) + x * w) - (y * z + z * (-y)) = 0 := by grind
+    (w * (-x) + x * w) - (y * z + z * (-y)) = 0 := by constructive_ring
 
 /-- trace U = 2w; its wall discriminant is −4 times the squared radius of its latitude 2-sphere:
     how deep a prime sits in the turning country is how big the sphere of rotations with its angle is -/
 theorem quat_discriminant (w x y z : Int) :
-    (2 * w) * (2 * w) - 4 * (w * w + x * x + y * y + z * z) = -4 * (x * x + y * y + z * z) := by grind
+    (2 * w) * (2 * w) - 4 * (w * w + x * x + y * y + z * z) = -4 * (x * x + y * y + z * z) := by constructive_ring
 
 /-! ### 6. Moments through the cube
     Corners of the m-cube read as ±1 walks. `walks m h` counts walks of m steps from height h that

@@ -25,6 +25,7 @@ import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_0_7__SlopeIntercept
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.Borrowed
 
@@ -57,9 +58,9 @@ def layers (k : R) (l : List R) : Nat → R
 theorem stretch_chain (k : R) (l : List R) :
     1 + k * chain k l = (l.map (fun a => 1 + k * a)).foldr (· * ·) 1 := by
   induction l with
-  | nil => simp only [chain, List.map_nil, List.foldr_nil]; grind
+  | nil => simp only [chain, List.map_nil, List.foldr_nil]; constructive_ring
   | cons a l ih =>
-    simp only [chain, List.map_cons, List.foldr_cons]; rw [← ih]; unfold circK; grind
+    simp only [chain, List.map_cons, List.foldr_cons]; rw [← ih]; unfold circK; constructive_ring
 
 /-- No sub-list is longer than the list. -/
 theorem esymm_of_lt : ∀ (l : List R) (j : Nat), l.length < j → esymm l j = 0
@@ -69,12 +70,12 @@ theorem esymm_of_lt : ∀ (l : List R) (j : Nat), l.length < j → esymm l j = 0
   | a :: l, j + 1, h => by
     simp only [List.length_cons] at h
     simp only [esymm]
-    rw [esymm_of_lt l (j + 1) (by constructive_linarith), esymm_of_lt l j (by constructive_linarith)]; grind
+    rw [esymm_of_lt l (j + 1) (by constructive_linarith), esymm_of_lt l j (by constructive_linarith)]; constructive_ring
 
 /-- Past the list's length, more layers add nothing. -/
 theorem layers_stable (k : R) (l : List R) (n : Nat) (h : l.length ≤ n) :
     layers k l (n + 1) = layers k l n := by
-  simp only [layers]; rw [esymm_of_lt l (n + 1) (by constructive_linarith)]; grind
+  simp only [layers]; rw [esymm_of_lt l (n + 1) (by constructive_linarith)]; constructive_ring
 
 /-- The layers counted from size 0: 1 + k·(the first n layers). -/
 def layers0 (k : R) (l : List R) : Nat → R
@@ -82,11 +83,11 @@ def layers0 (k : R) (l : List R) : Nat → R
   | n + 1 => layers0 k l n + k ^ n * esymm l n
 
 theorem layers0_succ (k : R) (l : List R) : ∀ n, layers0 k l (n + 1) = 1 + k * layers k l n
-  | 0 => by simp only [layers0, layers, esymm]; grind
+  | 0 => by simp only [layers0, layers, esymm]; constructive_ring
   | n + 1 => by
     rw [layers0, layers0_succ k l n, layers]
-    have : k ^ (n + 1) = k * k ^ n := by rw [view_as_power_with_one_factor_split_off]; grind
-    rw [this]; grind
+    have : k ^ (n + 1) = k * k ^ n := by rw [view_as_power_with_one_factor_split_off]; constructive_ring
+    rw [this]; constructive_ring
 
 /-- One more element: the layers of a :: l are a, the layers of l, and a times k times the layers of l. -/
 theorem layers_cons (k a : R) (l : List R) :
@@ -94,10 +95,10 @@ theorem layers_cons (k a : R) (l : List R) :
   have step : ∀ n, layers k (a :: l) n = layers k l n + a * layers0 k l n := by
     intro n
     induction n with
-    | zero => simp only [layers, layers0]; grind
-    | succ n ih => simp only [layers, layers0, esymm]; rw [ih]; grind
+    | zero => simp only [layers, layers0]; constructive_ring
+    | succ n ih => simp only [layers, layers0, esymm]; rw [ih]; constructive_ring
   intro n
-  rw [step, layers0_succ]; grind
+  rw [step, layers0_succ]; constructive_ring
 
 /-- **GROUP BY**: a chain is its layers, the products of each size weighted by k^(size − 1).
     Plain words: A long chain of compositions splits into layers: the single numbers, then all products of two, of three, and so on.
@@ -110,16 +111,16 @@ theorem yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials (k : 
   | nil => rfl
   | cons a l ih =>
     simp only [chain, List.length_cons]
-    rw [layers_cons, layers_stable k l l.length (Nat.le_refl _), ← ih]; unfold circK; grind
+    rw [layers_cons, layers_stable k l l.length (Nat.le_refl _), ← ih]; unfold circK; constructive_ring
 
 /-- Three elements: `dial_three` as one instance of GROUP BY. -/
 theorem groupBy_three (k a b c : R) :
     chain k [a, b, c] = (a + b + c) + k * (a * b + b * c + c * a) + k * k * (a * b * c) := by
-  rw [yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials]; simp only [List.length_cons, List.length_nil, layers, esymm]; grind
+  rw [yield_chain_equal_weighted_sum_of_elementary_symmetric_polynomials]; simp only [List.length_cons, List.length_nil, layers, esymm]; constructive_ring
 
 /-- The layers in a fixed order are the chain in that order (one bracketing of three). -/
 theorem chain_three (k a b c : R) : chain k [a, b, c] = circK k a (circK k b c) := by
-  simp only [chain]; unfold circK; grind
+  simp only [chain]; unfold circK; constructive_ring
 
 end GroupBy
 
@@ -136,7 +137,7 @@ def cross (u v : R × R) : R := u.1 * v.2 - v.1 * u.2
 
 /-- A line on dial k has arrow a·(k, 1): every line on one dial points the same way. -/
 theorem arrow_lift (k a : R) : arrow (lawMap k a) = (a * k, a * 1) := by
-  unfold arrow lawMap; simp only [Prod.mk.injEq]; constructor <;> grind
+  unfold arrow lawMap; simp only [Prod.mk.injEq]; constructor <;> constructive_ring
 
 /-- **The order gap is a cross product**, for any two lines. -/
 theorem order_gap_cross (f g : Aff R) :
@@ -156,21 +157,21 @@ theorem order_gap_cross (f g : Aff R) :
     Was: yield composition equal reversed composition shifted by cross product (naming pass, Dec 14, 2026: "All of them"). -/
 theorem yield_commutator_equal_translation_by_cross_product (f g : Aff R) :
     Aff.comp f g = Aff.comp ⟨1, cross (arrow f) (arrow g)⟩ (Aff.comp g f) := by
-  unfold Aff.comp cross arrow; apply Aff.ext' <;> simp only <;> grind
+  unfold Aff.comp cross arrow; apply Aff.ext' <;> simp only <;> constructive_ring
 
 /-- Across two dials the cross product is a·b·(k₁ − k₂), the determinant of the directions (k₁, 1), (k₂, 1). -/
 theorem cross_dials (k₁ k₂ a b : R) :
     cross (arrow (lawMap k₁ a)) (arrow (lawMap k₂ b)) = a * b * (k₁ * 1 - k₂ * 1) := by
-  rw [arrow_lift, arrow_lift]; unfold cross; simp only; grind
+  rw [arrow_lift, arrow_lift]; unfold cross; simp only; constructive_ring
 
 /-- One dial: parallel arrows, cross product 0, so the shift is nothing (the same-dial setting). -/
 theorem cross_same_dial (k a b : R) : cross (arrow (lawMap k a)) (arrow (lawMap k b)) = 0 := by
-  rw [cross_dials]; grind
+  rw [cross_dials]; constructive_ring
 
 -- `order_gap_dials'` (`order_gap_dials` (page 0.7) read as a determinant): same statement as `SlopeIntercept.order_gap_dials`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- The cross product turns sign when the two lines swap. -/
-theorem cross_swap (u v : R × R) : cross v u = -cross u v := by unfold cross; grind
+theorem cross_swap (u v : R × R) : cross v u = -cross u v := by unfold cross; constructive_ring
 
 /-- Two lines commute exactly when the cross product of their arrows is 0.
     Plain words: Test whether two lines give the same result in either order: they do exactly when their cross product is zero.
@@ -183,7 +184,7 @@ Mathlib: `Commute` (generic; ours is the cross-product test).
 theorem yield_affine_maps_commute_iff_cross_product_is_zero (f g : Aff R) :
     Aff.comp f g = Aff.comp g f ↔ cross (arrow f) (arrow g) = 0 := by
   constructor
-  · intro h; rw [← order_gap_cross, h]; grind
+  · intro h; rw [← order_gap_cross, h]; constructive_ring
   · intro h; rw [yield_commutator_equal_translation_by_cross_product f g, h]; exact Aff.id_comp _
 
 -- `comm_iff_cross`: same statement as `Moves.Borrowed.yield_affine_maps_commute_iff_cross_product_is_zero`, kept there (one proof per fact, Dec 17, 2026).

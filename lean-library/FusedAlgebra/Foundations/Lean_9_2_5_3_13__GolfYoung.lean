@@ -24,6 +24,7 @@
 import FusedAlgebra.Foundations.Lean_9_2_5_3_12__GolfAMGM
 import FusedAlgebra.Foundations.Lean_9_2_5_5__LeanWrappers
 import FusedAlgebra.Foundations.Lean_9_2_5_4_22__GammaStep
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Moves.ProofGolf.Young
 
@@ -31,25 +32,25 @@ open Moves.ProofGolf.AMGM
 
 theorem prod_replicate (a : Rat) : ∀ n : Nat, (List.replicate n a).prod = a ^ n
   | 0 => by simp
-  | n + 1 => by rw [List.replicate_succ, List.prod_cons, prod_replicate a n, view_as_power_with_one_factor_split_off]; grind
+  | n + 1 => by rw [List.replicate_succ, List.prod_cons, prod_replicate a n, view_as_power_with_one_factor_split_off]; constructive_ring
 
 theorem sum_replicate (a : Rat) : ∀ n : Nat, (List.replicate n a).sum = n * a
   | 0 => by simp
-  | n + 1 => by rw [List.replicate_succ, List.sum_cons, sum_replicate a n]; push_cast; grind
+  | n + 1 => by rw [List.replicate_succ, List.sum_cons, sum_replicate a n]; push_cast; constructive_ring
 
 theorem mul_pow (a b : Rat) : ∀ n : Nat, (a * b) ^ n = a ^ n * b ^ n
   | 0 => by simp
-  | n + 1 => by rw [view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off, mul_pow a b n]; grind
+  | n + 1 => by rw [view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off, mul_pow a b n]; constructive_ring
 
 -- `pow_add`: same statement as `Moves.Limits.GammaStep.pow_split`, kept there (one proof per fact, Dec 17, 2026).
 
 theorem prod_app : ∀ l₁ l₂ : List Rat, (l₁ ++ l₂).prod = l₁.prod * l₂.prod
   | [], _ => by simp
-  | a :: l, l₂ => by rw [List.cons_append, List.prod_cons, List.prod_cons, prod_app l l₂]; grind
+  | a :: l, l₂ => by rw [List.cons_append, List.prod_cons, List.prod_cons, prod_app l l₂]; constructive_ring
 
 theorem sum_app : ∀ l₁ l₂ : List Rat, (l₁ ++ l₂).sum = l₁.sum + l₂.sum
-  | [], _ => by simp only [List.nil_append, List.sum_nil]; grind
-  | a :: l, l₂ => by rw [List.cons_append, List.sum_cons, List.sum_cons, sum_app l l₂]; grind
+  | [], _ => by simp only [List.nil_append, List.sum_nil]; constructive_ring
+  | a :: l, l₂ => by rw [List.cons_append, List.sum_cons, List.sum_cons, sum_app l l₂]; constructive_ring
 
 theorem pow_mul (a : Rat) (m : Nat) : ∀ n : Nat, a ^ (m * n) = (a ^ m) ^ n
   | 0 => by simp
@@ -63,8 +64,8 @@ theorem pow_lt_pow {u v : Rat} (hu : 0 ≤ u) (huv : u < v) : ∀ N : Nat, u ^ (
     have h1 : u ^ (N + 1) * u ≤ u ^ (N + 1) * v :=
       yield_product_monotone_in_one_input .weak .second (yield_weak_bound_from_strict_bound huv) (yield_product_keeps_sign_above_zero_power .weak hu)
     have h2 : u ^ (N + 1) * v < v ^ (N + 1) * v :=
-      yield_product_monotone_in_one_input .strict .first ih (by grind)
-    rw [view_as_power_with_one_factor_split_off u (N + 1), view_as_power_with_one_factor_split_off v (N + 1)]; grind
+      yield_product_monotone_in_one_input .strict .first ih (by constructive_linarith)
+    rw [view_as_power_with_one_factor_split_off u (N + 1), view_as_power_with_one_factor_split_off v (N + 1)]; constructive_linarith
 
 /-- **yield bases ordered like powers** (candidate): two numbers that are not negative are ordered the way their
     equal powers are. Interface: takes u, v ≥ 0 and u^(N+1) ≤ v^(N+1); returns u ≤ v. Familiar name: taking the
@@ -74,7 +75,7 @@ theorem le_of_pow_succ_le_pow_succ {u v : Rat} (_hu : 0 ≤ u) (_hv : 0 ≤ v) (
     (h : u ^ (N + 1) ≤ v ^ (N + 1)) : u ≤ v :=
   Decidable.byContradiction fun hn => by
     have := pow_lt_pow _hv (Rat.not_le.mp hn) N
-    grind
+    constructive_linarith
 
 /-- AM–GM for any list that is not empty. -/
 theorem am_gm_ne : ∀ (l : List Rat), l ≠ [] → (∀ y ∈ l, 0 ≤ y) → l.prod ≤ mean l ^ l.length

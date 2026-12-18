@@ -21,6 +21,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Topics.Lean_9_2_4__Patterns
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace EllipticCounting
 open Patterns
@@ -36,12 +37,12 @@ theorem lucas_shift_one (P Q : R) (e a : Nat) :
       = Q ^ a * lucas P Q e := by
   induction a with
   | zero =>
-    rw [Nat.zero_add, Nat.zero_add, lucas_one, lucas_zero, Lean.Grind.Semiring.pow_zero]; grind
+    rw [Nat.zero_add, Nat.zero_add, lucas_one, lucas_zero, Lean.Grind.Semiring.pow_zero]; constructive_ring
   | succ a ih =>
     have h1 := lucas_succ_succ P Q a
     have h2 := lucas_succ_succ P Q (a + e)
-    rw [show a + 1 + e = a + e + 1 by omega, show a + e + 1 + 1 = a + e + 2 by omega,
-      show a + 1 + 1 = a + 2 by omega, Lean.Grind.Semiring.pow_succ]
+    rw [show a + 1 + e = a + e + 1 by constructive_linarith, show a + e + 1 + 1 = a + e + 2 by constructive_linarith,
+      show a + 1 + 1 = a + 2 by constructive_linarith, Lean.Grind.Semiring.pow_succ]
     grind
 
 /-- the general exchange identity: U(a+c)U(a+e) − U(a)U(a+e+c) = Q^a · U(c) · U(e) -/
@@ -53,15 +54,15 @@ theorem lucas_exchange_pair (P Q : R) (a e c : Nat) :
   induction c with
   | zero =>
     constructor
-    · rw [Nat.add_zero, Nat.add_zero, lucas_zero]; grind
-    · rw [Nat.zero_add, lucas_one, lucas_shift_one]; grind
+    · rw [Nat.add_zero, Nat.add_zero, lucas_zero]; constructive_ring
+    · rw [Nat.zero_add, lucas_one, lucas_shift_one]; constructive_ring
   | succ c ih =>
     obtain ⟨h0, h1⟩ := ih
     refine ⟨h1, ?_⟩
-    rw [show a + (c + 1 + 1) = (a + c) + 2 by omega, lucas_succ_succ P Q (a + c),
-      show a + e + (c + 1 + 1) = (a + e + c) + 2 by omega, lucas_succ_succ P Q (a + e + c),
-      show c + 1 + 1 = c + 2 by omega, lucas_succ_succ P Q c,
-      show a + c + 1 = a + (c + 1) by omega, show a + e + c + 1 = a + e + (c + 1) by omega]
+    rw [show a + (c + 1 + 1) = (a + c) + 2 by constructive_linarith, lucas_succ_succ P Q (a + c),
+      show a + e + (c + 1 + 1) = (a + e + c) + 2 by constructive_linarith, lucas_succ_succ P Q (a + e + c),
+      show c + 1 + 1 = c + 2 by constructive_linarith, lucas_succ_succ P Q c,
+      show a + c + 1 = a + (c + 1) by constructive_linarith, show a + e + c + 1 = a + e + (c + 1) by constructive_linarith]
     grind
 
 theorem lucas_exchange (P Q : R) (a e c : Nat) :
@@ -86,12 +87,12 @@ theorem lucas_eds (P Q : R) (f e : Nat) :
   have hM := cassini P Q (f + e + 1)
   have hN := cassini P Q f
   have hC := lucas_catalan P Q (f + 1) (e + 1)
-  rw [show f + e + 1 + 1 = f + e + 2 by omega, show f + e + 1 + 2 = f + e + 3 by omega] at hM
-  rw [show f + 1 + 1 = f + 2 by omega] at hN
-  rw [show e + 1 + (f + 1) = f + e + 2 by omega,
-    show f + e + 2 + (f + 1) = 2 * f + e + 3 by omega] at hC
+  rw [show f + e + 1 + 1 = f + e + 2 by constructive_linarith, show f + e + 1 + 2 = f + e + 3 by constructive_linarith] at hM
+  rw [show f + 1 + 1 = f + 2 by constructive_linarith] at hN
+  rw [show e + 1 + (f + 1) = f + e + 2 by constructive_linarith,
+    show f + e + 2 + (f + 1) = 2 * f + e + 3 by constructive_linarith] at hC
   have hp : Q ^ (f + e + 1) = Q ^ f * Q ^ (e + 1) := by
-    rw [show f + e + 1 = f + (e + 1) by omega, CircleOp.pow_add']
+    rw [show f + e + 1 = f + (e + 1) by constructive_linarith, CircleOp.pow_add']
   grind
 
 /-- with Q = 1 the Lucas sequence satisfies the elliptic divisibility recurrence exactly -/
@@ -110,13 +111,13 @@ theorem lucas_somos4 (P Q : R) (m : Nat) :
         - (P * P - Q) * (lucas P Q (m + 2) * lucas P Q (m + 2)) := by
   cases m with
   | zero =>
-    simp only [lucas]; grind
+    simp only [lucas]; constructive_ring
   | succ e =>
     have h := lucas_eds P Q 1 e
-    have h2 : lucas P Q 2 = P := by simp only [lucas]; grind
-    have h3 : lucas P Q 3 = P * P - Q := by simp only [lucas]; grind
-    rw [show 2 * 1 + e + 3 = e + 1 + 4 by omega, show 1 + e + 3 = e + 1 + 3 by omega,
-      show 1 + e + 1 = e + 1 + 1 by omega, show 1 + e + 2 = e + 1 + 2 by omega,
+    have h2 : lucas P Q 2 = P := by simp only [lucas]; constructive_ring
+    have h3 : lucas P Q 3 = P * P - Q := by simp only [lucas]; constructive_ring
+    rw [show 2 * 1 + e + 3 = e + 1 + 4 by constructive_linarith, show 1 + e + 3 = e + 1 + 3 by constructive_linarith,
+      show 1 + e + 1 = e + 1 + 1 by constructive_linarith, show 1 + e + 2 = e + 1 + 2 by constructive_linarith,
       show (1 : Nat) + 1 = 2 by rfl, show (1 : Nat) + 2 = 3 by rfl, h2, h3, lucas_one,
       Lean.Grind.Semiring.pow_succ, Lean.Grind.Semiring.pow_zero] at h
     grind
@@ -135,7 +136,7 @@ def disc (a1 a2 a3 a4 a6 : R) : R :=
     Its discriminant is b⁵(b² − 11b − 1), so it pinches only at b = 0 and b² = 11b + 1. -/
 theorem tate5_disc (b : R) :
     disc (1 - b) (-b) (-b) 0 0 = b * b * b * b * b * (b * b - 11 * b - 1) := by
-  simp only [disc]; grind
+  simp only [disc]; constructive_ring
 
 /-- the pinch points b² − 11b − 1 = 0 are φ⁵ = 5φ + 3 and −φ⁻⁵ = 8 − 5φ, for any φ with φ² = φ + 1 -/
 theorem tate5_golden_pinch (φ : R) (h : φ * φ = φ + 1) :
@@ -219,6 +220,6 @@ theorem order_five_points :
 theorem order_five_lines (x : Int) :
     (0 * 0 + 0) - (x * x * x - x * x) = -(x * x * (x - 1)) ∧
     ((-x) * (-x) + (-x)) - (x * x * x - x * x) = -(x * (x - 1) * (x - 1)) := by
-  constructor <;> grind
+  constructor <;> constructive_ring
 
 end EllipticCounting

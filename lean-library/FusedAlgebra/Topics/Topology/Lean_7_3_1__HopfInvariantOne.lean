@@ -44,6 +44,7 @@
   LIBRARY NOTE: the circle operation here lives on truncated power series (a different carrier), so it keeps its own circ on Trunc.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp.HopfOne
 
@@ -56,7 +57,7 @@ def OneMod (j x : Nat) : Prop := ∃ u, x = 2 ^ j * (2 * u + 1) + 1
 theorem oneMod_oddPow {j A : Nat} (hj : 1 ≤ j) (hA : OneMod j A) :
     ∀ t, OneMod j (A ^ (2 * t + 1)) := by
   obtain ⟨u, rfl⟩ := hA
-  obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
+  obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by constructive_linarith⟩
   intro t
   induction t with
   | zero => exact ⟨u, by simp⟩
@@ -64,27 +65,27 @@ theorem oneMod_oddPow {j A : Nat} (hj : 1 ≤ j) (hA : OneMod j A) :
     obtain ⟨v, hv⟩ := ih
     refine ⟨(2 * (2 ^ i * (2 * u + 1)) * (2 ^ i * (2 * u + 1)) + 2 * (2 ^ i * (2 * u + 1))) * (2 * v + 1)
         + v + 2 ^ i * (2 * u + 1) * (2 * u + 1) + (2 * u + 1), ?_⟩
-    have e : 2 * (t + 1) + 1 = (2 * t + 1) + 2 := by omega
+    have e : 2 * (t + 1) + 1 = (2 * t + 1) + 2 := by constructive_linarith
     rw [e, Nat.pow_add, hv, Nat.pow_succ 2 i]
-    grind
+    constructive_ring
 
 /-- Squaring raises the level by one (for j ≥ 2). -/
 theorem oneMod_sq {j A : Nat} (hj : 2 ≤ j) (hA : OneMod j A) : OneMod (j + 1) (A ^ 2) := by
   obtain ⟨u, rfl⟩ := hA
-  obtain ⟨i, rfl⟩ : ∃ i, j = i + 2 := ⟨j - 2, by omega⟩
+  obtain ⟨i, rfl⟩ : ∃ i, j = i + 2 := ⟨j - 2, by constructive_linarith⟩
   refine ⟨u + 2 ^ i * (2 * u + 1) * (2 * u + 1), ?_⟩
-  rw [show i + 2 + 1 = i + 3 by omega, Nat.pow_add 2 i 3, Nat.pow_add 2 i 2]
-  grind
+  rw [show i + 2 + 1 = i + 3 by constructive_linarith, Nat.pow_add 2 i 3, Nat.pow_add 2 i 2]
+  constructive_ring
 
 /-- 3^(2^k) is one more than 2^(k+2) times an odd number, for k ≥ 1. -/
 theorem three_pow_two_pow : ∀ k, 1 ≤ k → OneMod (k + 2) (3 ^ (2 ^ k)) := by
   intro k hk
   induction k with
-  | zero => omega
+  | zero => constructive_linarith
   | succ k ih =>
     rcases Nat.eq_zero_or_pos k with rfl | hpos
     · exact ⟨0, by decide⟩
-    · have h := oneMod_sq (by omega) (ih hpos)
+    · have h := oneMod_sq (by constructive_linarith) (ih hpos)
       rw [show 2 ^ (k + 1) = 2 ^ k * 2 from Nat.pow_succ 2 k, Nat.pow_mul]
       exact h
 
@@ -95,20 +96,20 @@ theorem two_adic_split : ∀ n, 1 ≤ n → ∃ k t, n = 2 ^ k * (2 * t + 1) := 
   | _ n ih =>
     intro hn
     rcases Nat.mod_two_eq_zero_or_one n with h0 | h1
-    · obtain ⟨k, t, ht⟩ := ih (n / 2) (by omega) (by omega)
-      have hm : n = 2 * (n / 2) := by omega
-      exact ⟨k + 1, t, by rw [hm, ht, Nat.pow_succ]; grind⟩
-    · exact ⟨0, n / 2, by simp; omega⟩
+    · obtain ⟨k, t, ht⟩ := ih (n / 2) (by constructive_linarith) (by constructive_linarith)
+      have hm : n = 2 * (n / 2) := by constructive_linarith
+      exact ⟨k + 1, t, by rw [hm, ht, Nat.pow_succ]; constructive_ring⟩
+    · exact ⟨0, n / 2, by simp; constructive_linarith⟩
 
 /-- The level of 3^n: 1 if n is odd, k + 2 if n = 2^k · odd with k ≥ 1. -/
 theorem level_three_pow (k t : Nat) :
     OneMod (if k = 0 then 1 else k + 2) (3 ^ (2 ^ k * (2 * t + 1))) := by
   rcases Nat.eq_zero_or_pos k with rfl | hk
   · simpa using oneMod_oddPow (j := 1) (A := 3) (Nat.le_refl 1) ⟨0, rfl⟩ t
-  · have hk0 : k ≠ 0 := by omega
+  · have hk0 : k ≠ 0 := by constructive_linarith
     simp only [hk0, ↓reduceIte]
     rw [Nat.pow_mul]
-    exact oneMod_oddPow (by omega) (three_pow_two_pow k hk) t
+    exact oneMod_oddPow (by constructive_linarith) (three_pow_two_pow k hk) t
 
 /-- If 2^n divides 2^e times an odd number, then n ≤ e. -/
 theorem le_of_dvd_two_pow_odd {n e u : Nat} (h : 2 ^ n ∣ 2 ^ e * (2 * u + 1)) : n ≤ e := by
@@ -124,12 +125,12 @@ theorem le_of_dvd_two_pow_odd {n e u : Nat} (h : 2 ^ n ∣ 2 ^ e * (2 * u + 1)) 
 /-- 2^k ≥ k + 3 once k ≥ 3. -/
 theorem pow_ge (k : Nat) (hk : 3 ≤ k) : k + 3 ≤ 2 ^ k := by
   induction k with
-  | zero => omega
+  | zero => constructive_linarith
   | succ k ih =>
     rcases Nat.lt_or_ge k 3 with h | h
-    · have : k = 2 := by omega
+    · have : k = 2 := by constructive_linarith
       subst this; decide
-    · have := ih h; rw [Nat.pow_succ]; omega
+    · have := ih h; rw [Nat.pow_succ]; constructive_linarith
 
 /-- **Part 1.** 2^n | 3^n − 1 forces n = 1, 2 or 4 (for n ≥ 1). -/
 theorem only_one_two_four (n : Nat) (hn : 1 ≤ n) (h : 2 ^ n ∣ 3 ^ n - 1) :
@@ -143,14 +144,14 @@ theorem only_one_two_four (n : Nat) (hn : 1 ≤ n) (h : 2 ^ n ∣ 3 ^ n - 1) :
     rw [hu, Nat.add_sub_cancel] at h
     exact h
   have hbig : 2 ^ k ≤ n := by
-    rw [hkt]; exact Nat.le_mul_of_pos_right _ (by omega)
+    rw [hkt]; exact Nat.le_mul_of_pos_right _ (by constructive_linarith)
   have hn4 : n ≤ 4 := by
     by_cases hk : k = 0
-    · simp only [hk, ↓reduceIte] at hle; omega
+    · simp only [hk, ↓reduceIte] at hle; constructive_linarith
     · simp only [hk, ↓reduceIte] at hle
       rcases Nat.lt_or_ge k 3 with h3 | h3
-      · omega
-      · have := pow_ge k h3; omega
+      · constructive_linarith
+      · have := pow_ge k h3; constructive_linarith
   have : n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 := by omega
   rcases this with rfl | rfl | rfl | rfl
   · exact Or.inl rfl
@@ -185,7 +186,7 @@ def IsOdd (y : Int) : Prop := ∃ m, y = 2 * m + 1
 
 theorem odd_mul {x y : Int} (hx : IsOdd x) (hy : IsOdd y) : IsOdd (x * y) := by
   obtain ⟨a, rfl⟩ := hx; obtain ⟨b, rfl⟩ := hy
-  exact ⟨2 * a * b + a + b, by grind⟩
+  exact ⟨2 * a * b + a + b, by constructive_ring⟩
 
 theorem odd_three_pow : ∀ n : Nat, IsOdd ((3 : Int) ^ n) := by
   intro n
@@ -217,9 +218,9 @@ theorem two_pow_dvd_of_mul_odd : ∀ (n : Nat) (x y : Int), IsOdd y → (2 : Int
       rw [Int.pow_succ] at hc
       have h2 : 2 * ((x / 2) * (2 * m + 1)) = 2 * (2 ^ n * c) := by
         rw [hx'] at hc; grind
-      omega
+      constructive_linarith
     obtain ⟨d, hd⟩ := ih (x / 2) (2 * m + 1) ⟨m, rfl⟩ this
-    exact ⟨d, by rw [hx', hd, Int.pow_succ]; grind⟩
+    exact ⟨d, by rw [hx', hd, Int.pow_succ]; constructive_ring⟩
 
 /-- **Part 2.** Commuting Adams operations, the mod-2 rule and an odd Hopf
     invariant h force n = 1, 2 or 4. -/
@@ -231,9 +232,9 @@ theorem hopf_invariant_one (n : Nat) (hn : 1 ≤ n) (h μ₂ μ₃ : Int)
   have heq := commute_equation n μ₂ μ₃ hc
   have hμ : IsOdd μ₂ := by
     obtain ⟨m, rfl⟩ := hodd; obtain ⟨c, hc⟩ := hmod
-    exact ⟨c + m, by omega⟩
+    exact ⟨c + m, by constructive_linarith⟩
   have hdvd : (2 : Int) ^ n ∣ ((3 : Int) ^ n - 1) * (3 ^ n * μ₂) :=
-    ⟨(2 ^ n - 1) * μ₃, by rw [← Int.mul_assoc, Int.mul_comm (3 ^ n - 1) (3 ^ n), ← heq]; grind⟩
+    ⟨(2 ^ n - 1) * μ₃, by rw [← Int.mul_assoc, Int.mul_comm (3 ^ n - 1) (3 ^ n), ← heq]; constructive_ring⟩
   have hI : (2 : Int) ^ n ∣ (3 : Int) ^ n - 1 :=
     two_pow_dvd_of_mul_odd n _ _ (odd_mul (odd_three_pow n) hμ) hdvd
   have h1 : 1 ≤ 3 ^ n := Nat.pow_pos (by decide)
@@ -270,7 +271,7 @@ theorem mpow_formula (k : Nat) : (mpow k).α = k ∧ 2 * (mpow k).β = k * (k - 
     constructor
     · rw [h1]; simp
     · simp only [Int.add_zero, Int.mul_one]
-      rw [h1, Int.mul_add, h2]; simp only [Int.natCast_add, Int.natCast_one]; grind
+      rw [h1, Int.mul_add, h2]; simp only [Int.natCast_add, Int.natCast_one]; constructive_ring
 
 /-- ψ^j applied to αx + βx², using ψ^j(x) = mpow j and ψ^j(x²) = (mpow j)². -/
 def psiT (j : Nat) (p : Trunc) : Trunc :=
@@ -284,9 +285,9 @@ theorem psi_compose (j k : Nat) : psiT j (mpow k) = mpow (j * k) := by
   have : 2 * (psiT j (mpow k)).β = 2 * (mpow (j * k)).β := by
     simp only [psiT]
     rw [Int.mul_add, a1, a2, b3]
-    have e1 : 2 * ((k : Int) * (mpow j).β) = k * (2 * (mpow j).β) := by grind
-    have e2 : 2 * ((mpow k).β * ((j : Int) * j)) = (2 * (mpow k).β) * (j * j) := by grind
-    rw [e1, e2, b1, b2]; push_cast; grind
+    have e1 : 2 * ((k : Int) * (mpow j).β) = k * (2 * (mpow j).β) := by constructive_ring
+    have e2 : 2 * ((mpow k).β * ((j : Int) * j)) = (2 * (mpow k).β) * (j * j) := by constructive_ring
+    rw [e1, e2, b1, b2]; push_cast; constructive_ring
   cases hp : psiT j (mpow k) with
   | mk p q =>
     cases hm : mpow (j * k) with
@@ -296,7 +297,7 @@ theorem psi_compose (j k : Nat) : psiT j (mpow k) = mpow (j * k) := by
       have hα : p = r := by
         have := congrArg Trunc.α hp; have := congrArg Trunc.α hm
         simp_all; push_cast; grind
-      simp at this; subst hα; simp; omega
+      simp at this; subst hα; simp; constructive_linarith
 
 /-- CP² meets every hypothesis of Part 2 with n = 1, h = 1:
     μ₂ = C(2,2) = 1, μ₃ = C(3,2) = 3, and ψ² ψ³ = ψ³ ψ². -/

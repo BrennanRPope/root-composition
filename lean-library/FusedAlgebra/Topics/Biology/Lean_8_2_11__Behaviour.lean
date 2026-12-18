@@ -13,6 +13,7 @@
   statement changed.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace Behaviour
 open CircleOp
@@ -27,7 +28,7 @@ variable {R : Type} [Lean.Grind.CommRing R]
 -- LIBRARY: star_def was an exact twin of ShapeDependencies.circ_needs_add_and_mul and is removed.
 
 /-- One Rescorla–Wagner step in units of λ: V ↦ V + a(1 − V) is V ◯₋₁ a. -/
-theorem rw_step (a V : R) : V + a * (1 - V) = circK (-1) V a := by unfold circK; grind
+theorem rw_step (a V : R) : V + a * (1 - V) = circK (-1) V a := by unfold circK; constructive_ring
 
 -- LIBRARY: rw_curve (The learning curve after n trials) was an exact twin of CircleOp.wpow_neg_one and is removed.
 
@@ -37,21 +38,21 @@ theorem rw_phases (a : R) (m n : Nat) :
   rw [wpow_neg_one, wpow_neg_one, wpow_neg_one]
   unfold circK
   have e : (1 - a) ^ (m + n) = (1 - a) ^ m * (1 - a) ^ n := pow_add' (1 - a) m n
-  rw [e]; grind
+  rw [e]; constructive_ring
 
 /-- Hyperbolic interest k·D adds over split delays: dial 0. -/
 theorem hyperbolic_split (k D₁ D₂ : R) : circK 0 (k * D₁) (k * D₂) = k * (D₁ + D₂) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- **Subadditivity.** Discounting a hyperbolic delay in two pieces raises 1/d by k²D₁D₂. -/
 theorem subadditive (k D₁ D₂ : R) :
-    (1 + k * D₁) * (1 + k * D₂) - (1 + k * (D₁ + D₂)) = k * k * D₁ * D₂ := by grind
+    (1 + k * D₁) * (1 + k * D₂) - (1 + k * (D₁ + D₂)) = k * k * D₁ * D₂ := by constructive_ring
 
 -- LIBRARY: exponential_split (Exponential interest composes by plain ◯: (1 + u₁)(1 + u₂) = 1 + (u₁ ◯ u₂)) was an exact twin of ChemQuantum.fragments_circ and is removed.
 
 /-- **Dial-stationary discounting.** If 1 + κu multiplies over split delays, u composes by ◯_κ. -/
 theorem dial_split (κ u₁ u₂ : R) : 1 + κ * circK κ u₁ u₂ = (1 + κ * u₁) * (1 + κ * u₂) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- An integer-step version: n equal pieces of interest u compose to wpow(κ, u, n). -/
 theorem dial_steps (κ u : R) (n : Nat) : 1 + κ * wpow κ u n = (1 + κ * u) ^ n := wpow_lift κ u n

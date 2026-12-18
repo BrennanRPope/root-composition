@@ -23,6 +23,7 @@
     5. d − k²/4 changes sign at k² = 4d: 4 − k² = (2 − k)(2 + k) with d = 1.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CutIndependence
 
@@ -35,7 +36,7 @@ def swapExp (b c : Int) : Int := b * c
 /-- ((xᵃyᵇ)(xᶜyᵈ))(xᵉyᶠ) and (xᵃyᵇ)((xᶜyᵈ)(xᵉyᶠ)) pick up the same power of q. -/
 theorem swap_assoc (b c d e : Int) :
     swapExp b c + swapExp (b + d) e = swapExp d e + swapExp b (c + e) := by
-  unfold swapExp; grind
+  unfold swapExp; constructive_ring
 
 /-! ## 2. The symmetry must carry the swap rule's q -/
 
@@ -48,10 +49,10 @@ def leftoverE (p q : Rat) : Rat := p * 1 - q * 1
 def leftoverF (p q : Rat) : Rat := p * 1 - q * 1
 
 theorem leftoverE_zero_iff (p q : Rat) : leftoverE p q = 0 ↔ p = q := by
-  unfold leftoverE; constructor <;> intro h <;> grind
+  unfold leftoverE; constructor <;> intro h <;> constructive_linarith
 
 theorem leftoverF_zero_iff (p q : Rat) : leftoverF p q = 0 ↔ p = q := by
-  unfold leftoverF; constructor <;> intro h <;> grind
+  unfold leftoverF; constructor <;> intro h <;> constructive_linarith
 
 /-! ## 3. The dial's sequence and Cassini's identity -/
 
@@ -107,11 +108,11 @@ theorem u_at_two (n : Nat) : u 2 n = n := by
     | 0 => rfl
     | 1 => rfl
     | m + 2 =>
-      rw [u_step, ih (m + 1) (by omega), ih m (by omega)]
-      grind
+      rw [u_step, ih (m + 1) (by constructive_linarith), ih m (by constructive_linarith)]
+      constructive_linarith
 
 /-! ## 5. Where d − k²/4 changes sign -/
 
-theorem disc_factor (k : Rat) : 4 - k * k = (2 - k) * (2 + k) := by grind
+theorem disc_factor (k : Rat) : 4 - k * k = (2 - k) * (2 + k) := by constructive_ring
 
 end CutIndependence

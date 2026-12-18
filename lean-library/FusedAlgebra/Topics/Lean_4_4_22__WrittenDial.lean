@@ -37,6 +37,7 @@
       and the flat/curved pictures (D8) stay checked results.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace WrittenDial
 
@@ -64,7 +65,7 @@ theorem dial_mean (k1 a1 k2 a2 k3 : R) :
     (k3 * ((1 + k2 * a2) * a1 + a2) = (1 + k2 * a2) * (1 + k1 * a1) - 1 →
       k3 * ((1 + k2 * a2) * a1 + a2) = k1 * ((1 + k2 * a2) * a1) + k2 * a2) := by
   constructor
-  · grind
+  · constructive_ring
   · intro h; grind
 
 /-- 1'. The same on the maps themselves: the composite of the element a1 of dial k1 and
@@ -83,8 +84,8 @@ theorem same_dial (k a1 a2 : R) :
     ((1 + k * a2) * a1 + a2 = circK k a1 a2) := by
   unfold circK
   constructor
-  · grind
-  · grind
+  · constructive_ring
+  · constructive_ring
 
 /-- 3a. The slope of a composite is the product of the slopes, whatever the intercepts. -/
 theorem slope_comp (f g : R × R) : (comp f g).1 = f.1 * g.1 := rfl

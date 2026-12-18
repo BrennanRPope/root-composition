@@ -22,6 +22,7 @@
      multiplies by no value: a turn that depends on a value's size, the Kerr-type map).
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5__ProofMoves
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace NoSharedZero
 
@@ -83,7 +84,7 @@ def conj (x : Int × Int) : Int × Int := (x.1, -x.2)
 /-- Conjugation commutes with moving the zero by any real value r. -/
 theorem conj_real_rezero (r : Int) (v : Int × Int) : conj (gm (r, 0) v) = gm (r, 0) (conj v) := by
   simp only [conj, gm, Prod.mk.injEq]
-  constructor <;> grind
+  constructor <;> constructive_ring
 
 /-- …yet conjugation multiplies by no fixed value. -/
 theorem conj_not_mult : ¬ ∃ t : Int × Int, ∀ v, conj v = gm v t := by
@@ -100,7 +101,7 @@ def normscale (v : Int × Int) : Int × Int :=
 /-- It commutes with moving the zero by a quarter turn i (and so by every phase among 1, i, −1, −i). -/
 theorem normscale_phase_rezero (v : Int × Int) : normscale (gm (0, 1) v) = gm (0, 1) (normscale v) := by
   simp only [normscale, gm, Prod.mk.injEq]
-  constructor <;> grind
+  constructor <;> constructive_ring
 
 /-- …yet it multiplies by no fixed value. -/
 theorem normscale_not_mult : ¬ ∃ t : Int × Int, ∀ v, normscale v = gm v t := by

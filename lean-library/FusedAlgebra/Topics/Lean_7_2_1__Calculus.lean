@@ -35,6 +35,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Lean_0_1_2__Cube
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace CircleOp.Calculus
 
@@ -61,7 +62,7 @@ def liftProd (d : Nat → R) : Nat → R
 /-- Under the lift the circle-operation integral is a product integral. -/
 theorem mint_lift (d : Nat → R) (n : Nat) : 1 + mint d n = liftProd d n := by
   induction n with
-  | zero => simp only [mint, liftProd]; grind
+  | zero => simp only [mint, liftProd]; constructive_ring
   | succ n ih => rw [mint, liftProd, circ_lift, ih]
 
 /-- Fundamental theorem, part 1: the last step of the integral is the integrand. -/
@@ -99,14 +100,14 @@ theorem product_rule_step (f g d e : Nat → R)
     (hf : ∀ k, f (k + 1) = circ (f k) (d k))
     (hg : ∀ k, g (k + 1) = circ (g k) (e k)) (k : Nat) :
     circ (f (k + 1)) (g (k + 1)) = circ (circ (f k) (g k)) (circ (d k) (e k)) := by
-  rw [hf, hg]; unfold circ; grind
+  rw [hf, hg]; unfold circ; constructive_ring
 
 /-- The integral of d ◯ e is the integral of d ◯ the integral of e. -/
 theorem mint_circ (d e : Nat → R) (n : Nat) :
     mint (fun k => circ (d k) (e k)) n = circ (mint d n) (mint e n) := by
   induction n with
   | zero => simp only [mint]; rw [circ_zero]
-  | succ n ih => rw [mint, mint, mint, ih]; unfold circ; grind
+  | succ n ih => rw [mint, mint, mint, ih]; unfold circ; constructive_ring
 
 /-- Chain rule for blocks: n blocks of m equal steps is a power of a power. -/
 theorem mpow_mul (a : R) (m n : Nat) : mpow a (m * n) = mpow (mpow a m) n := by
@@ -122,7 +123,7 @@ theorem mpow_mul (a : R) (m n : Nat) : mpow a (m * n) = mpow (mpow a m) n := by
 theorem rate_product (h p q F G F' G' : R)
     (hF : F' = F * (1 + h * p)) (hG : G' = G * (1 + h * q)) :
     F' * G' = (F * G) * (1 + h * circK h p q) := by
-  rw [hF, hG, circK_lift]; grind
+  rw [hF, hG, circK_lift]; constructive_ring
 
 -- `rate_product_limit` (Weight 0 (step size 0) is ordinary calculus): same statement as `CircleOp.circK_weight_zero`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -163,7 +164,7 @@ theorem diff_circ (f g : Nat → R) (k : Nat) :
 /-- An exponential's slope is a times itself, exactly. -/
 theorem diff_pow (a : R) (n : Nat) : diff (fun j => (1 + a) ^ j) n = a * (1 + a) ^ n := by
   show (1 + a) ^ (n + 1) - (1 + a) ^ n = a * (1 + a) ^ n
-  rw [Semiring.pow_succ]; grind
+  rw [Semiring.pow_succ]; constructive_ring
 
 /-- Sum of the first n values. -/
 def sumTo (g : Nat → R) : Nat → R
@@ -173,13 +174,13 @@ def sumTo (g : Nat → R) : Nat → R
 /-- The additive fundamental theorem: differences telescope. -/
 theorem ftc_add (f : Nat → R) (n : Nat) : sumTo (diff f) n = f n - f 0 := by
   induction n with
-  | zero => simp only [sumTo]; grind
-  | succ n ih => rw [sumTo, ih]; unfold diff; grind
+  | zero => simp only [sumTo]; constructive_ring
+  | succ n ih => rw [sumTo, ih]; unfold diff; constructive_ring
 
 /-- Stepping the input by the circle operation moves it by h·(1 + x): the gap of
     Jackson's q-derivative with q = 1 + h, read in lifted coordinates. -/
 theorem jackson_gap (x h : R) : circ x h - x = h * (1 + x) := by
-  unfold circ; grind
+  unfold circ; constructive_ring
 
 end Ring
 
@@ -225,7 +226,7 @@ theorem dif_shift (k : Nat) (f : Nat → Int) (j : Nat) :
 
 /-- Each difference at 1 is the difference at 0 plus the next difference. -/
 theorem dif_one (k : Nat) (f : Nat → Int) : dif k f 1 = dif k f 0 + dif (k + 1) f 0 := by
-  simp only [dif]; grind
+  simp only [dif]; constructive_ring
 
 def isum (g : Nat → Int) : Nat → Int
   | 0 => 0
@@ -234,8 +235,8 @@ def isum (g : Nat → Int) : Nat → Int
 theorem isum_add (g h : Nat → Int) (m : Nat) :
     isum (fun k => g k + h k) m = isum g m + isum h m := by
   induction m with
-  | zero => simp only [isum]; omega
-  | succ m ih => simp only [isum] at *; rw [ih]; omega
+  | zero => simp only [isum]; constructive_linarith
+  | succ m ih => simp only [isum] at *; rw [ih]; constructive_linarith
 
 theorem isum_congr (g h : Nat → Int) (m : Nat) (e : ∀ k, g k = h k) : isum g m = isum h m := by
   have : g = h := funext e
@@ -247,11 +248,11 @@ theorem pascal_sum (n : Nat) (x : Nat → Int) (m : Nat) :
       = isum (fun k => (Cube.layer n k : Int) * x k) (m + 1)
         + isum (fun k => (Cube.layer n k : Int) * x (k + 1)) m := by
   induction m with
-  | zero => simp only [isum, Cube.layer_zero_right]; omega
+  | zero => simp only [isum, Cube.layer_zero_right]; constructive_linarith
   | succ m ih =>
     rw [isum, ih]
     simp only [isum, Cube.layer_succ_succ, Int.natCast_add]
-    grind
+    constructive_ring
 
 /-- Newton's forward formula: f(n) = Σ_{k ≤ n} layer(n,k) · Δᵏf(0). -/
 theorem newton (n : Nat) (f : Nat → Int) :
@@ -263,10 +264,10 @@ theorem newton (n : Nat) (f : Nat → Int) :
     rw [h1]
     rw [isum_congr _ (fun k => (Cube.layer n k : Int) * dif k f 0
           + (Cube.layer n k : Int) * dif (k + 1) f 0) (n + 1)
-          (fun k => by rw [dif_shift, dif_one]; grind)]
+          (fun k => by rw [dif_shift, dif_one]; constructive_ring)]
     rw [isum_add, pascal_sum n (fun k => dif k f 0) (n + 1),
       isum.eq_2 (fun k => (Cube.layer n k : Int) * dif k f 0) (n + 1)]
-    rw [Cube.layer_eq_zero n (n + 1) (by omega)]
+    rw [Cube.layer_eq_zero n (n + 1) (by constructive_linarith)]
     simp only [Int.natCast_zero, Int.zero_mul, Int.add_zero]
 
 /-- A worked check: the cubes 0, 1, 8, 27, … have third difference 6 and

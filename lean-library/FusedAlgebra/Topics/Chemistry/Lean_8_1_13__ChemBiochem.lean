@@ -17,6 +17,7 @@
   No proof step or statement changed.
 -/
 import FusedAlgebra.Lean_0_1__Base
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 
 namespace ChemBiochem
 open CircleOp
@@ -25,13 +26,13 @@ open scoped CircleOp
 
 /-- Yonetani–Theorell: with k = 1/α the binding polynomial minus one is a ◯[k] b. -/
 theorem yonetani_theorell (k a b : Rat) : (1 + a + b + k * a * b) - 1 = circK k a b := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 -- LIBRARY: exclusive_loewe (Mutually exclusive inhibitors (k = 0): plain addition, Loewe's straight isobole) was an exact twin of InfoFused.shannon_weight and is removed.
 
 /-- Independent inhibitors (k = 1): the circle operation (called mult-add before 1.0), so 1 + (a ◯[1] b) = (1 + a)(1 + b). -/
 theorem independent_lift (a b : Rat) : 1 + circK 1 a b = (1 + a) * (1 + b) := by
-  unfold circK; grind
+  unfold circK; constructive_ring
 
 /-- …which is Bliss independence for the remaining activity: 1/(1+a) · 1/(1+b) = 1/(1 + a ◯[1] b). -/
 theorem bliss (a b : Rat) (ha : 1 + a ≠ 0) (hb : 1 + b ≠ 0) :
@@ -45,7 +46,7 @@ theorem bliss (a b : Rat) (ha : 1 + a ≠ 0) (hb : 1 + b ≠ 0) :
 
 /-- The 50% isobole for interaction k: b(1 + k·a) = 1 − a solves a ◯[k] b = 1. -/
 theorem isobole (k a b : Rat) (h : b * (1 + k * a) = 1 - a) : circK k a b = 1 := by
-  unfold circK; grind
+  unfold circK; constructive_linarith
 
 /-- Irreversible steps in series: times add, so with t = 1/k the turnover time of three steps is t₁ + t₂ + t₃
     and the overall rate is its reciprocal (cleared: kcat·(t₁ + t₂ + t₃) = 1). -/
