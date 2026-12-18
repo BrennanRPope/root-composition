@@ -11,7 +11,7 @@
 **Not a lead.** This round did three things.
 
 - **Brought the quantum toolkit to bear.** That meant the prime gas, Hilbert–Pólya operators, random matrices and the trace formula, each run with our dials. Each one restates known mathematics. Three of them are clean negative tests: their recipe works just as well for functions where the hypothesis is false.
-- **Mapped the hypothesis onto shapes already solved elsewhere.** Those are curves over finite fields, Ramanujan graphs, hyperbolic surfaces, Lee–Yang and heat flow. This produced the one useful picture of the round. Our curvature dial d is exactly the *local* Riemann hypothesis (Hasse, Ramanujan–Petersson, Ramanujan graphs). ζ's own local factor 1 − u has d = 0, so for ζ the local test is empty, and the hypothesis is purely *global*. Every proved case gets its global statement from something ζ lacks: one prime scale, a finite matrix, or a Laplacian.
+- **Mapped the hypothesis onto shapes already solved elsewhere.** Those are curves over finite fields, Ramanujan graphs, hyperbolic surfaces, Lee–Yang and heat flow. This produced the one useful picture of the round. Our determinant dial d is exactly the *local* Riemann hypothesis (Hasse, Ramanujan–Petersson, Ramanujan graphs). ζ's own local factor 1 − u has d = 0, so for ζ the local test is empty, and the hypothesis is purely *global*. Every proved case gets its global statement from something ζ lacks: one prime scale, a finite matrix, or a Laplacian.
 - **Wrote the hypothesis out for sixteen fields**, each in its own language, and used each version's terms as new literature searches. The searches found the known literature in each field. They found no route that the field's experts have not already tried. Two search terms came back empty and are worth noting as open ground, not as leads: a q-deformed primon gas, and a Calogero–Moser reading of the backward heat flow.
 
 ![Six shapes where a Riemann-type hypothesis is proved, read through our dials: where it is a theorem, which dial it is, what made it provable, and what ζ lacks](figures/fig0-solved-shapes-atlas.png)
@@ -114,12 +114,12 @@ Figure 0, at the top, lists six shapes where a Riemann-type hypothesis is a theo
 
 ![Four solved shapes checked by computation: Ihara roots of the Petersen graph on the circle, a 10-bead necklace that is not Ramanujan, Hasse's bound for y² = x³ + x + 1 at every prime below 2000, and Lee–Yang zeros for a ferromagnet and an antiferromagnet](figures/fig8-solved-shapes-numbers.png)
 
-- **Ramanujan graphs.** Each eigenvalue λ of a (q+1)-regular graph gives a local factor 1 − λu + qu². On our curvature dial that factor has k = −λ and d = q, so Δ = λ² − 4q. The graph's "Riemann hypothesis" (every root on |u| = 1/√q) is Δ ≤ 0 for every nontrivial λ. The Petersen graph passes: its roots sit on |u| = 1/√2. A ring of ten bottleneck beads fails, with root moduli spread from 0.527 to 0.948.
-- **Curves.** For y² = x³ + x + 1, each prime's factor 1 − a_p u + p u² is again a curvature-dial point. Hasse's bound is Δ_p ≤ 0. It holds at all 301 good primes below 2000. The closest is p = 1627, at |a_p|/(2√p) = 0.9917.
+- **Ramanujan graphs.** Each eigenvalue λ of a (q+1)-regular graph gives a local factor 1 − λu + qu². On our determinant dial that factor has k = −λ and d = q, so Δ = λ² − 4q. The graph's "Riemann hypothesis" (every root on |u| = 1/√q) is Δ ≤ 0 for every nontrivial λ. The Petersen graph passes: its roots sit on |u| = 1/√2. A ring of ten bottleneck beads fails, with root moduli spread from 0.527 to 0.948.
+- **Curves.** For y² = x³ + x + 1, each prime's factor 1 − a_p u + p u² is again a determinant-dial point. Hasse's bound is Δ_p ≤ 0. It holds at all 301 good primes below 2000. The closest is p = 1627, at |a_p|/(2√p) = 0.9917.
 - **Lee–Yang.** Lee–Yang is our fugacity dial t. On the Petersen graph and a three-bead necklace, the ferromagnet's zeros lie on |z| = 1 and the antiferromagnet's do not. The circle theorem needs ferromagnetic signs and a finite multi-affine polynomial.
 - **Heat flow.** This is our rewind. The hypothesis is Λ = 0, and 0 ≤ Λ ≤ 0.22 is what is known.
 
-**The point of the atlas.** The curvature dial is the *local* Riemann hypothesis: one prime, one quadratic, one discriminant. Wherever the local factor has degree 2 (curves, modular forms, graphs), the dial has something to test, and Deligne's theorem says it passes. ζ's own factor is 1 − u, a degree-1 factor with d = 0, so the local test is empty. The whole of RH for ζ is the *global* question of how infinitely many unrelated scales log p fit together. In every proved case the global statement comes from one of three things:
+**The point of the atlas.** The determinant dial is the *local* Riemann hypothesis: one prime, one quadratic, one discriminant. Wherever the local factor has degree 2 (curves, modular forms, graphs), the dial has something to test, and Deligne's theorem says it passes. ζ's own factor is 1 − u, a degree-1 factor with d = 0, so the local test is empty. The whole of RH for ζ is the *global* question of how infinitely many unrelated scales log p fit together. In every proved case the global statement comes from one of three things:
 
 1. all primes collapse onto one scale (curves over F_q, through Frobenius and Hodge positivity);
 2. the zeta is a finite determinant (graphs);
@@ -186,7 +186,7 @@ The primes act as periodic orbits of period m log p with amplitude log p · p^(�
 
 ![The explicit formula both ways: primes rebuild the zeros, and zeros show the primes](figures/fig6-trace-formula.png)
 
-Weighting the m-th repetition of each orbit by t^m (our odds dial) turns the spectrum into the union of the scaled sets ρ/N. The multiplicities are the necklace (Witt) numbers M(t, N), by the cyclotomic identity. We checked that identity at s = 3 for t = 0.5, 2, 3 and −1. At t = 2 the multiplicities are 2, 1, 2, 3, 6, 9, 18, 30, which count Lyndon words in two letters. They are whole numbers exactly when t is a whole number. On the homothety dial they are whole only at k = ±1; at k = 2 they start 1, 1/2, …
+Weighting the m-th repetition of each orbit by t^m (our odds dial) turns the spectrum into the union of the scaled sets ρ/N. The multiplicities are the necklace (Witt) numbers M(t, N), by the cyclotomic identity. We checked that identity at s = 3 for t = 0.5, 2, 3 and −1. At t = 2 the multiplicities are 2, 1, 2, 3, 6, 9, 18, 30, which count Lyndon words in two letters. They are whole numbers exactly when t is a whole number. On the trace dial they are whole only at k = ±1; at k = 2 they start 1, 1/2, …
 
 ![Orbit weights on the odds dial: Witt multiplicities for t = 2 and t = 3, whole only at whole t](figures/fig7-orbit-weights.png)
 

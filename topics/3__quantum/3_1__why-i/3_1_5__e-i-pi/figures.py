@@ -226,7 +226,7 @@ f = Fig(1180, 515); f.title("Which dials a quantum-gravity picture needs, read t
 boxes = [
  (40, 80, BLUE, "c  →  signature dial", "Cayley–Klein κ₂ = −1/c². Wick rotation flips\nthis dial from real (boosts) to imaginary\n(turns): k → ik. Already in the framework."),
  (620, 80, ORANGE, "ħ  →  order dial", "Sets the size of the imaginary dial (k = −i/ħ)\nand the imaginary-time period βħ.\nDirection forced (keep size); size not."),
- (40, 270, GREEN, "Λ  →  curvature dial", "Cayley–Klein κ₁: de Sitter / anti-de Sitter.\nIn de Sitter the horizon also has a 2π period\n(Gibbons–Hawking temperature). In the framework."),
+ (40, 270, GREEN, "Λ  →  determinant dial", "Cayley–Klein κ₁: de Sitter / anti-de Sitter.\nIn de Sitter the horizon also has a 2π period\n(Gibbons–Hawking temperature). In the framework."),
  (620, 270, RED, "G  →  no dial", "Enters Hawking's T only through the horizon:\nκ = c⁴/(4GM). No composition law forces it\n(dial-map page). This is the open piece."),
 ]
 for x0, y0, col, head, body in boxes:

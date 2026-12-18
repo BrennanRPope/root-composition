@@ -69,7 +69,7 @@ ax.text(0.65, 0.68, "area a e − b c\n= the order gap", color=MAG, fontsize=10,
 ax.text(0.0, 1.62, "holonomy ω = curvature × area:\nthe turn picked up round a loop", fontsize=9.5, color=NAVY)
 ax.set_xlim(-0.15, 1.75); ax.set_ylim(-0.2, 1.9)
 ax.set_title("ω · holonomy (twist), a reading")
-ax.set_xlabel("read off the curvature dial and two directions")
+ax.set_xlabel("read off the determinant dial and two directions")
 for a in axs:
     a.set_box_aspect(1)
 for a in axs[[0, 3]]:

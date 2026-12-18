@@ -66,19 +66,20 @@ theorem diagonalPair_onto (a b : Nat) : ∃ i, diagonalPair i = (a, b) := by
 
 /-- **Areas out to farther ends**: area j is the area out to the j-th end; past end j, every later area stays within
     tail j of it (both ways), and the tails get as small as you like. -/
-structure OutwardAreas where
+structure OutwardAreas (α : Type := Rat) [Lean.Grind.Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
+    [Lean.Grind.OrderedRing α] [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α] where
   /-- **area**: the area out to each end.
       Plain words: The area out to end 0, 1, 2, ..., each a number pinned by a bracket.
       Formal: area : ℕ → Bracket; area j is the area out to the j-th end.
       Standard terms: partial integral ∫₀^{x_j} (analysis); truncated integral. -/
-  area : Nat → Bracket Rat
+  area : Nat → Bracket α
   /-- **tail**: the error bound past each end.
       Plain words: A fraction that bounds everything past end j, and shrinks below any fraction.
       Formal: tail : ℕ → ℚ with 0 ≤ tail j (`tail_nonneg`) and ∀ ε > 0, ∃ j, tail j ≤ ε (`tail_small`).
       Standard terms: tail bound (analysis); truncation error (numerical analysis). -/
-  tail : Nat → Rat
+  tail : Nat → α
   tail_nonneg : ∀ j, 0 ≤ tail j
-  tail_small : ∀ ε : Rat, 0 < ε → ∃ j, tail j ≤ ε
+  tail_small : ∀ ε : α, 0 < ε → ∃ j, tail j ≤ ε
   /-- **settle**: later areas stay within the tail of earlier ones.
       Plain words: Areas further out stay within the tail of earlier ones, so the area to infinity carries its own
       error bound.
@@ -86,18 +87,24 @@ structure OutwardAreas where
       Standard terms: Cauchy condition for an improper integral (analysis). -/
   settle : ∀ j m, j ≤ m → area j ≤ add (area m) (ofRat (tail j)) ∧ area m ≤ add (area j) (ofRat (tail j))
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
 namespace OutwardAreas
 
 /-- Lower cut i: walk to pair (j, n), take area j's lower cut at step n, less the tail. -/
-def cutLo (A : OutwardAreas) (i : Nat) : Rat :=
+def cutLo (A : OutwardAreas α) (i : Nat) : α :=
   (A.area (diagonalPair i).1).lo (diagonalPair i).2 - A.tail (diagonalPair i).1
 
 /-- Upper cut i: area j's upper cut at step n, plus the tail. -/
-def cutHi (A : OutwardAreas) (i : Nat) : Rat :=
+def cutHi (A : OutwardAreas α) (i : Nat) : α :=
   (A.area (diagonalPair i).1).hi (diagonalPair i).2 + A.tail (diagonalPair i).1
 
 /-- Any lower cut of area j less its tail sits under any upper cut of area j' plus its tail. -/
-theorem pair_cuts_never_cross (A : OutwardAreas) (j n j' n' : Nat) :
+theorem pair_cuts_never_cross (A : OutwardAreas α) (j n j' n' : Nat) :
     (A.area j).lo n - A.tail j ≤ (A.area j').hi n' + A.tail j' := by
   have l1 := (A.area j).lo_mono (Nat.le_max_left n n')
   have h1 := (A.area j').hi_anti (Nat.le_max_right n n')
@@ -106,36 +113,36 @@ theorem pair_cuts_never_cross (A : OutwardAreas) (j n j' n' : Nat) :
   rcases Nat.le_total j j' with h | h
   · have s := (A.settle j j' h).1 (max n n')
     simp only [add, ofRat] at s
-    grind
+    constructive_linarith
   · have s := (A.settle j' j h).2 (max n n')
     simp only [add, ofRat] at s
-    grind
+    constructive_linarith
 
-theorem cuts_never_cross (A : OutwardAreas) (k i : Nat) : A.cutLo k ≤ A.cutHi i :=
+theorem cuts_never_cross (A : OutwardAreas α) (k i : Nat) : A.cutLo k ≤ A.cutHi i :=
   A.pair_cuts_never_cross _ _ _ _
 
-theorem cuts_close (A : OutwardAreas) (ε : Rat) (hε : 0 < ε) : ∃ k, A.cutHi k - A.cutLo k ≤ ε := by
-  obtain ⟨j, hj⟩ := A.tail_small (ε / 4) (by grind)
-  obtain ⟨n, hn⟩ := (A.area j).narrows (ε / 2) (by grind)
+theorem cuts_close (A : OutwardAreas α) (ε : α) (hε : 0 < ε) : ∃ k, A.cutHi k - A.cutLo k ≤ ε := by
+  obtain ⟨j, hj⟩ := A.tail_small (ε / 4) (by constructive_linarith)
+  obtain ⟨n, hn⟩ := (A.area j).narrows (ε / 2) (by constructive_linarith)
   obtain ⟨i, hi⟩ := diagonalPair_onto j n
   refine ⟨i, ?_⟩
   simp only [cutLo, cutHi, hi]
-  grind
+  constructive_linarith
 
 /-- **The area out to infinity**, as a number: built from the cuts of every area, widened by its tail. -/
-def toInfinity (A : OutwardAreas) : Bracket Rat :=
+def toInfinity (A : OutwardAreas α) : Bracket α :=
   ofConsistentCuts A.cutLo A.cutHi A.cuts_never_cross A.cuts_close
 
 end OutwardAreas
 
 /-- x ≤ y once x ≤ y + ε for every ε above 0. -/
-theorem le_of_le_add_small {x y : Bracket Rat} (h : ∀ ε : Rat, 0 < ε → x ≤ add y (ofRat ε)) : x ≤ y := by
+theorem le_of_le_add_small {x y : Bracket α} (h : ∀ ε : α, 0 < ε → x ≤ add y (ofRat ε)) : x ≤ y := by
   intro n
-  apply Classical.byContradiction
+  apply OrderedFieldFacts.le_of_lt_imp_false
   intro hn
-  have h2 := h ((x.lo n - y.hi n) * (1 / 2)) (by grind) n
+  have h2 := h ((x.lo n - y.hi n) / 2) (by constructive_linarith) n
   simp only [add, ofRat] at h2
-  grind
+  constructive_linarith
 
 /-- **yield area to end within tail bound of area to infinity** (candidate move, query level).
 
@@ -148,14 +155,14 @@ theorem le_of_le_add_small {x y : Bracket Rat} (h : ∀ ε : Rat, 0 < ε → x �
     Was: yield area within tail of area to infinity (renamed in Brennan's move review, Dec 14, 2026; the old name is kept here so readers can map it).
     Was also the helper `area_near_toInfinity` here, the same statement (one proof per fact, Dec 17, 2026).
   -/
-theorem yield_area_to_end_within_tail_bound_of_area_to_infinity (A : OutwardAreas) (j : Nat) :
+theorem yield_area_to_end_within_tail_bound_of_area_to_infinity (A : OutwardAreas α) (j : Nat) :
     A.area j ≤ add A.toInfinity (ofRat (A.tail j)) ∧ A.toInfinity ≤ add (A.area j) (ofRat (A.tail j)) := by
   constructor
   · intro n
     show (A.area j).lo n ≤ runMin A.cutHi n + A.tail j
     have := le_runMin A.cutHi (p := (A.area j).lo n - A.tail j) n (fun i _ => by
       simp only [OutwardAreas.cutHi]; exact A.pair_cuts_never_cross j n _ _)
-    grind
+    constructive_linarith
   · intro n
     show runMax A.cutLo n ≤ (A.area j).hi n + A.tail j
     exact runMax_le A.cutLo n (fun i _ => by
@@ -172,8 +179,8 @@ theorem yield_area_to_end_within_tail_bound_of_area_to_infinity (A : OutwardArea
     limit of the integrals out to X; Mathlib states such limits with `Filter.Tendsto` and
     `MeasureTheory.intervalIntegral_tendsto_integral_Ioi`.
     Was: yield area to infinity equal by tail bound (now its tail-bound setting). -/
-theorem yield_area_to_infinity_equal_by_shrinking_bound (A : OutwardAreas) (Y : Bracket Rat) (b : Nat → Rat)
-    (hsmall : ∀ ε : Rat, 0 < ε → ∃ j, A.tail j + b j ≤ ε)
+theorem yield_area_to_infinity_equal_by_shrinking_bound (A : OutwardAreas α) (Y : Bracket α) (b : Nat → α)
+    (hsmall : ∀ ε : α, 0 < ε → ∃ j, A.tail j + b j ≤ ε)
     (hY : ∀ j, A.area j ≤ add Y (ofRat (b j)) ∧ Y ≤ add (A.area j) (ofRat (b j))) :
     A.toInfinity ≈ Y := by
   constructor
@@ -183,14 +190,14 @@ theorem yield_area_to_infinity_equal_by_shrinking_bound (A : OutwardAreas) (Y : 
     refine le_trans (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).2 (le_trans (add_le_add (hY j).1 (le_refl _)) ?_)
     intro n
     show Y.lo n + b j + A.tail j ≤ Y.hi n + ε
-    have := Y.lo_le_hi n; grind
+    have := Y.lo_le_hi n; constructive_linarith
   · apply le_of_le_add_small
     intro ε hε
     obtain ⟨j, hj⟩ := hsmall ε hε
     refine le_trans (hY j).2 (le_trans (add_le_add (yield_area_to_end_within_tail_bound_of_area_to_infinity A j).1 (le_refl _)) ?_)
     intro n
     show A.toInfinity.lo n + A.tail j + b j ≤ A.toInfinity.hi n + ε
-    have := A.toInfinity.lo_le_hi n; grind
+    have := A.toInfinity.lo_le_hi n; constructive_linarith
 
 /-- **The tail-bound setting** of `yield_area_to_infinity_equal_by_shrinking_bound`: if a number Y is within tail j of the area out to
     the j-th end, for every j, then the area out to infinity is Y (b = tail; the tail gets as small as you like).
@@ -198,15 +205,15 @@ theorem yield_area_to_infinity_equal_by_shrinking_bound (A : OutwardAreas) (Y : 
     apart, the whole area out to infinity is exactly Y.
     Formal: for A : OutwardAreas and Y : Bracket, (∀ j, A.area j ≤ Y + A.tail j ∧ Y ≤ A.area j + A.tail j) →
     A.toInfinity ≈ Y. Was: yield area to infinity equal by tail bound (merged, Brennan's move review, Dec 14, 2026). -/
-theorem yield_area_to_infinity_equal_by_shrinking_bound_with_tail_bound (A : OutwardAreas) (Y : Bracket Rat)
+theorem yield_area_to_infinity_equal_by_shrinking_bound_with_tail_bound (A : OutwardAreas α) (Y : Bracket α)
     (hY : ∀ j, A.area j ≤ add Y (ofRat (A.tail j)) ∧ Y ≤ add (A.area j) (ofRat (A.tail j))) :
     A.toInfinity ≈ Y :=
   yield_area_to_infinity_equal_by_shrinking_bound A Y A.tail (fun ε hε => by
-    obtain ⟨j, hj⟩ := A.tail_small (ε / 2) (by grind)
-    exact ⟨j, by grind⟩) hY
+    obtain ⟨j, hj⟩ := A.tail_small (ε / 2) (by constructive_linarith)
+    exact ⟨j, by constructive_linarith⟩) hY
 
 /-- Areas that all sit within b j of one number Y settle among themselves within 2·b j, when b shrinks. -/
-theorem settle_of_shared_bound (A : Nat → Bracket Rat) (Y : Bracket Rat) (b : Nat → Rat)
+theorem settle_of_shared_bound (A : Nat → Bracket α) (Y : Bracket α) (b : Nat → α)
     (hb : ∀ j m, j ≤ m → b m ≤ b j)
     (hY : ∀ j, A j ≤ add Y (ofRat (b j)) ∧ Y ≤ add (A j) (ofRat (b j))) (j m : Nat) (h : j ≤ m) :
     A j ≤ add (A m) (ofRat (2 * b j)) ∧ A m ≤ add (A j) (ofRat (2 * b j)) := by
@@ -215,176 +222,168 @@ theorem settle_of_shared_bound (A : Nat → Bracket Rat) (Y : Bracket Rat) (b : 
   · refine le_trans (hY j).1 (le_trans (add_le_add (hY m).2 (le_refl (ofRat (b j)))) ?_)
     intro n
     have := (A m).lo_le_hi n
-    simp only [add, ofRat]; grind
+    simp only [add, ofRat]; constructive_linarith
   · refine le_trans (hY m).1 (le_trans (add_le_add (hY j).2 (le_refl (ofRat (b m)))) ?_)
     intro n
     have := (A j).lo_le_hi n
-    simp only [add, ofRat]; grind
+    simp only [add, ofRat]; constructive_linarith
 
 /-! ## First check: ∫₀^∞ e^(−t) dt = 1 -/
 
 /-- A bigger positive fraction has a smaller inverse. -/
-theorem inv_le_inv_of_le {p q : Rat} (hp : 0 < p) (h : p ≤ q) : q⁻¹ ≤ p⁻¹ := by
-  have hq : 0 < q := by grind
-  have hpi := inv_nonneg_of_pos hp
-  have hqi := inv_nonneg_of_pos hq
-  have hw := yield_product_keeps_sign_above_zero .weak hqi hpi
-  have m := yield_product_monotone_in_one_input .weak .first h hw
-  simp only [ProductInput.withFactor] at m
-  have ep := yield_equal_one_from_product_with_inverse .second p (by grind)
-  have eq := yield_equal_one_from_product_with_inverse .second q (by grind)
-  simp only [ProductInput.inverseProductIsOne] at ep eq
-  have a1 : p * (q⁻¹ * p⁻¹) = q⁻¹ * (p * p⁻¹) := by grind
-  have a2 : q * (q⁻¹ * p⁻¹) = (q * q⁻¹) * p⁻¹ := by grind
-  rw [a1, ep] at m; rw [a2, eq] at m
-  grind
+theorem inv_le_inv_of_le {p q : α} (hp : 0 < p) (h : p ≤ q) : q⁻¹ ≤ p⁻¹ := by
+  have := OrderedFieldFacts.one_div_le_one_div hp h
+  rw [OrderedFieldFacts.div_def, OrderedFieldFacts.div_def, OrderedFieldFacts.one_mul, OrderedFieldFacts.one_mul] at this
+  exact this
 
 /-- Past some point, twice a term of the series of c ≥ 0 is at most 1. -/
-theorem expTerm_eventually_at_most_half (c : Rat) (hc : 0 ≤ c) :
+theorem expTerm_eventually_at_most_half (c : α) (hc : 0 ≤ c) :
     ∃ K, expStart c ≤ K ∧ ∀ N, K ≤ N → 2 * expTerm c N ≤ 1 := by
   have hhalf : ∀ j, expTerm c (j + 1 + expStart c) * 2 ≤ expTerm c (j + expStart c) := fun j => by
     have := expTerm_half hc (show expStart c ≤ j + expStart c by constructive_linarith)
     rw [show j + 1 + expStart c = (j + expStart c) + 1 by constructive_linarith]; exact this
-  obtain ⟨j, hj⟩ := halving_to_zero (fun j => expTerm c (j + expStart c)) hhalf (1 / 2) (by decide +kernel)
+  obtain ⟨j, hj⟩ := halving_to_zero (fun j => expTerm c (j + expStart c)) hhalf (1 / 2) (by constructive_linarith)
   refine ⟨j + expStart c, by constructive_linarith, fun N hN => ?_⟩
   have hdec : ∀ i, expTerm c (i + 1 + expStart c) ≤ expTerm c (i + expStart c) := fun i => by
-    have := hhalf i; have := expTerm_nonneg hc (i + 1 + expStart c); grind
+    have := hhalf i; have := expTerm_nonneg hc (i + 1 + expStart c); constructive_linarith
   have := antitone_of_step (fun i => expTerm c (i + expStart c)) hdec (show j ≤ N - expStart c by constructive_linarith)
   simp only [show N - expStart c + expStart c = N by constructive_linarith] at this
-  grind
+  constructive_linarith
 
 /-- Far enough along, the partial sums of e^(−x) (x ≥ 0) are at least 0, and times 1 + x at most 2: e^(−x) times
     e^x is 1, and e^x is at least 1 + x. -/
-theorem expSum_neg_eventually_bounded (x : Rat) (hx : 0 ≤ x) :
+theorem expSum_neg_eventually_bounded (x : α) (hx : 0 ≤ x) :
     ∃ K, ∀ N, K ≤ N → 0 ≤ expSum (-x) N ∧ expSum (-x) N * (1 + x) ≤ 2 := by
-  have hc : 0 ≤ size x + size (-x) := Rat.add_nonneg (size_nonneg x) (size_nonneg (-x))
+  have hc : 0 ≤ size x + size (-x) := OrderedFieldFacts.add_nonneg (size_nonneg x) (size_nonneg (-x))
   obtain ⟨K, hK, hT⟩ := expTerm_eventually_at_most_half _ hc
   refine ⟨K, fun N hN => ?_⟩
   have hg := product_gap_le x (-x) (show expStart (size x + size (-x)) ≤ N by constructive_linarith)
   have ht := hT N hN
-  have hz : x + -x = 0 := by grind
+  have hz : x + -x = 0 := by constructive_linarith
   rw [hz] at hg
   have hs : 2 ≤ N := by have : 2 ≤ expStart (size x + size (-x)) := by simp only [expStart]; constructive_linarith
                         constructive_linarith
-  have h1 : expSum (0 : Rat) N = 1 := by
-    have := expSum_zero_succ (N - 1); rw [show N - 1 + 1 = N by constructive_linarith] at this; exact this
+  have h1 : expSum (0 : α) N = 1 := by
+    have := expSum_zero_succ (α := α) (N - 1); rw [show N - 1 + 1 = N by constructive_linarith] at this; exact this
   rw [h1] at hg
-  have h2 : expSum x 2 = 1 + x := by simp [expSum, expTerm]; grind
+  have h2 : expSum x 2 = 1 + x := by
+    rw [show expSum x 2 = 0 + expTerm x 0 + expTerm x 1 from rfl, expTerm_one_eq_self]
+    show 0 + 1 + x = 1 + x; constructive_ring
   have hS : 1 + x ≤ expSum x N := h2 ▸ expSum_mono hx hs
   have hpos : 0 ≤ expSum (-x) N := by
-    apply Rat.not_lt.mp
+    apply OrderedFieldFacts.le_of_lt_imp_false
     intro hneg
-    have := yield_product_keeps_sign_above_zero .strict (show 0 < expSum x N by grind)
-      (show 0 < -expSum (-x) N by grind)
-    grind
+    have : 0 < expSum x N * -expSum (-x) N := yield_product_keeps_sign_above_zero .strict (show 0 < expSum x N by constructive_linarith)
+      (show 0 < -expSum (-x) N by constructive_linarith)
+    constructive_linarith
   refine ⟨hpos, ?_⟩
   have m := yield_product_monotone_in_one_input .weak .second hS hpos
-  simp only [ProductInput.withFactor] at m
-  grind
+  simp only [ProductInput.withFactor, Strictness.bound] at m
+  constructive_linarith
 
 /-- 0 ≤ e^(−x) ≤ 2/(1 + x) for every fraction x ≥ 0. -/
-theorem exp_neg_between_zero_and_two_over (x : Rat) (hx : 0 ≤ x) :
-    ofRat (0 : Rat) ≤ exp (-x) ∧ exp (-x) ≤ ofRat (2 * (1 + x)⁻¹) := by
+theorem exp_neg_between_zero_and_two_over (x : α) (hx : 0 ≤ x) :
+    ofRat (0 : α) ≤ exp (-x) ∧ exp (-x) ≤ ofRat (2 * (1 + x)⁻¹) := by
   obtain ⟨K, hK⟩ := expSum_neg_eventually_bounded x hx
-  have hp : (0 : Rat) < 1 + x := by grind
+  have hp : (0 : α) < 1 + x := by constructive_linarith
   have hi := inv_nonneg_of_pos hp
-  have e1 := yield_equal_one_from_product_with_inverse .second (1 + x) (by grind)
-  simp only [ProductInput.inverseProductIsOne] at e1
+  have e1 := OrderedFieldFacts.mul_inv_cancel (1 + x) (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
   constructor
   · intro n
     obtain ⟨N0, hN0⟩ := expSum_holds_in_exp (-x) n
     have h := hN0 (max N0 K) (Nat.le_max_left _ _)
     have b := hK (max N0 K) (Nat.le_max_right _ _)
-    show (0 : Rat) ≤ (exp (-x)).hi n
-    exact Rat.le_trans b.1 h.2
+    show (0 : α) ≤ (exp (-x)).hi n
+    exact OrderedFieldFacts.le_trans b.1 h.2
   · intro n
     obtain ⟨N0, hN0⟩ := expSum_holds_in_exp (-x) n
     have h := hN0 (max N0 K) (Nat.le_max_left _ _)
     have b := hK (max N0 K) (Nat.le_max_right _ _)
     have m := yield_product_monotone_in_one_input .weak .first b.2 hi
-    simp only [ProductInput.withFactor] at m
+    simp only [ProductInput.withFactor, Strictness.bound] at m
     have a1 : expSum (-x) (max N0 K) * (1 + x) * (1 + x)⁻¹ = expSum (-x) (max N0 K) * ((1 + x) * (1 + x)⁻¹) := by
-      grind
+      constructive_linarith
     rw [a1, e1] at m
     show (exp (-x)).lo n ≤ 2 * (1 + x)⁻¹
     have := h.1
-    grind
+    constructive_linarith
 
 /-- The bound 2/(1 + j) on e^(−j) at the j-th end. -/
-def expNegTailBound (j : Nat) : Rat := 2 * (1 + (j : Rat))⁻¹
+def expNegTailBound (j : Nat) : α := 2 * (1 + (j : α))⁻¹
 
-theorem expNegTailBound_nonneg (j : Nat) : 0 ≤ expNegTailBound j := by
-  have := inv_nonneg_of_pos (show (0 : Rat) < 1 + (j : Rat) by have := Rat.natCast_nonneg (a := j); grind)
-  simp only [expNegTailBound]; grind
+theorem expNegTailBound_nonneg (j : Nat) : (0 : α) ≤ expNegTailBound j := by
+  have := inv_nonneg_of_pos (show (0 : α) < 1 + (j : α) by have := OrderedFieldFacts.natCast_nonneg (α := α) (a := j); constructive_linarith)
+  simp only [expNegTailBound]; constructive_linarith
 
-theorem expNegTailBound_shrinks (j m : Nat) (h : j ≤ m) : expNegTailBound m ≤ expNegTailBound j := by
-  have hj := Rat.natCast_nonneg (a := j)
-  have hjm : (j : Rat) ≤ (m : Rat) := Rat.natCast_le_natCast.mpr h
-  have := inv_le_inv_of_le (show (0 : Rat) < 1 + (j : Rat) by grind) (show 1 + (j : Rat) ≤ 1 + (m : Rat) by grind)
-  simp only [expNegTailBound]; grind
+theorem expNegTailBound_shrinks (j m : Nat) (h : j ≤ m) : expNegTailBound (α := α) m ≤ expNegTailBound j := by
+  have hj := OrderedFieldFacts.natCast_nonneg (α := α) (a := j)
+  have hjm : (j : α) ≤ (m : α) := OrderedFieldFacts.natCast_le_natCast_of_le h
+  have := inv_le_inv_of_le (show (0 : α) < 1 + (j : α) by constructive_linarith) (show 1 + (j : α) ≤ 1 + (m : α) by constructive_linarith)
+  simp only [expNegTailBound]; constructive_linarith
 
-theorem expNegTailBound_small (ε : Rat) (hε : 0 < ε) : ∃ j, 2 * expNegTailBound j ≤ ε := by
+theorem expNegTailBound_small (ε : α) (hε : 0 < ε) : ∃ j, 2 * expNegTailBound j ≤ ε := by
   obtain ⟨j, hj⟩ := OrderedFieldFacts.WholeNumbersUnbounded.exists_nat_ge (4 * ε⁻¹)
   refine ⟨j, ?_⟩
-  have hjn := Rat.natCast_nonneg (a := j)
-  have hp : (0 : Rat) < 1 + (j : Rat) := by grind
+  have hjn := OrderedFieldFacts.natCast_nonneg (α := α) (a := j)
+  have hp : (0 : α) < 1 + (j : α) := by constructive_linarith
   have hi := inv_nonneg_of_pos hp
-  have e1 := yield_equal_one_from_product_with_inverse .second (1 + (j : Rat)) (by grind)
-  have e2 := yield_equal_one_from_product_with_inverse .second ε (by grind)
-  simp only [ProductInput.inverseProductIsOne] at e1 e2
+  have e1 := OrderedFieldFacts.mul_inv_cancel (1 + (j : α)) (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
+  have e2 := OrderedFieldFacts.mul_inv_cancel ε (OrderedFieldFacts.ne_of_gt (by constructive_linarith))
   -- 4 ≤ ε · (1 + j)
-  have m1 := yield_product_monotone_in_one_input .weak .second hj (show 0 ≤ ε by grind)
-  simp only [ProductInput.withFactor] at m1
-  have a1 : ε * (4 * ε⁻¹) = 4 * (ε * ε⁻¹) := by grind
+  have m1 := yield_product_monotone_in_one_input .weak .second hj (show 0 ≤ ε by constructive_linarith)
+  simp only [ProductInput.withFactor, Strictness.bound] at m1
+  have a1 : ε * (4 * ε⁻¹) = 4 * (ε * ε⁻¹) := by constructive_linarith
   rw [a1, e2] at m1
-  have h4 : 4 ≤ ε * (1 + (j : Rat)) := by grind
+  have h4 : 4 ≤ ε * (1 + (j : α)) := by constructive_linarith
   have m2 := yield_product_monotone_in_one_input .weak .first h4 hi
-  simp only [ProductInput.withFactor] at m2
-  have a2 : ε * (1 + (j : Rat)) * (1 + (j : Rat))⁻¹ = ε * ((1 + (j : Rat)) * (1 + (j : Rat))⁻¹) := by grind
+  simp only [ProductInput.withFactor, Strictness.bound] at m2
+  have a2 : ε * (1 + (j : α)) * (1 + (j : α))⁻¹ = ε * ((1 + (j : α)) * (1 + (j : α))⁻¹) := by constructive_linarith
   rw [a2, e1] at m2
-  simp only [expNegTailBound]; grind
+  simp only [expNegTailBound]; constructive_linarith
 
 /-- The area under e^(−t) from 0 out to the j-th end, j. -/
-def expNegArea (j : Nat) : Bracket Rat :=
-  (expNegCurve (j : Rat) Rat.natCast_nonneg).area Rat.natCast_nonneg
+def expNegArea (j : Nat) : Bracket α :=
+  (expNegCurve (j : α) OrderedFieldFacts.natCast_nonneg).area OrderedFieldFacts.natCast_nonneg
 
 /-- Each area out to the j-th end is within 2/(1 + j) of 1. -/
 theorem expNegArea_near_one (j : Nat) :
-    expNegArea j ≤ add (ofRat (1 : Rat)) (ofRat (expNegTailBound j)) ∧
-      ofRat (1 : Rat) ≤ add (expNegArea j) (ofRat (expNegTailBound j)) := by
-  have hA := area_under_exp_neg_from_zero (j : Rat) Rat.natCast_nonneg
-  have hb := exp_neg_between_zero_and_two_over (j : Rat) Rat.natCast_nonneg
-  have h0 := expNegTailBound_nonneg j
+    expNegArea j ≤ add (ofRat (1 : α)) (ofRat (expNegTailBound j)) ∧
+      ofRat (1 : α) ≤ add (expNegArea j) (ofRat (expNegTailBound j)) := by
+  have hA := area_under_exp_neg_from_zero (j : α) OrderedFieldFacts.natCast_nonneg
+  have hb := exp_neg_between_zero_and_two_over (j : α) OrderedFieldFacts.natCast_nonneg
+  have h0 := expNegTailBound_nonneg (α := α) j
   constructor
   · refine le_trans hA.1 ?_
     intro n
     have := hb.1 n
     simp only [sub, add, neg, ofRat] at this ⊢
-    grind
+    constructive_linarith
   · refine le_trans ?_ (add_le_add hA.2 (le_refl _))
     intro n
     have := hb.2 n
     simp only [sub, add, neg, ofRat, expNegTailBound] at this ⊢
-    grind
+    constructive_linarith
 
 /-- The areas under e^(−t) out to the ends 0, 1, 2, …, each settling within 4/(1 + j) of the later ones. -/
-def expNegOutward : OutwardAreas where
+def expNegOutward : OutwardAreas α where
   area := expNegArea
   tail j := 2 * expNegTailBound j
-  tail_nonneg j := by have := expNegTailBound_nonneg j; grind
+  tail_nonneg j := by have := expNegTailBound_nonneg (α := α) j; constructive_linarith
   tail_small := expNegTailBound_small
-  settle := settle_of_shared_bound expNegArea (ofRat (1 : Rat)) expNegTailBound expNegTailBound_shrinks expNegArea_near_one
+  settle := settle_of_shared_bound expNegArea (ofRat (1 : α)) expNegTailBound expNegTailBound_shrinks expNegArea_near_one
 
 /-- **∫₀^∞ e^(−t) dt = 1**, by **yield area to infinity equal by tail bound**. -/
-theorem area_under_exp_neg_to_infinity : expNegOutward.toInfinity ≈ ofRat (1 : Rat) := by
+theorem area_under_exp_neg_to_infinity : (expNegOutward (α := α)).toInfinity ≈ ofRat (1 : α) := by
   apply yield_area_to_infinity_equal_by_shrinking_bound_with_tail_bound
   intro j
-  have h := expNegArea_near_one j
-  have h0 := expNegTailBound_nonneg j
+  have h := expNegArea_near_one (α := α) j
+  have h0 := expNegTailBound_nonneg (α := α) j
   constructor
   · refine le_trans h.1 (add_le_add (le_refl _) ?_)
-    intro n; show expNegTailBound j ≤ 2 * expNegTailBound j; grind
+    intro n; show expNegTailBound j ≤ 2 * expNegTailBound j; constructive_linarith
   · refine le_trans h.2 (add_le_add (le_refl _) ?_)
-    intro n; show expNegTailBound j ≤ 2 * expNegTailBound j; grind
+    intro n; show expNegTailBound j ≤ 2 * expNegTailBound j; constructive_linarith
+
+end Generic
 
 end Moves.Limits.ToInfinity

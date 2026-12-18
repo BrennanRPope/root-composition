@@ -9,7 +9,7 @@ Asked for by Brennan (his "Yes." to mapping Q#'s operation forms onto our shapes
 here as hypotheses: single-qubit operations live on the 3-sphere S³, Adjoint is the "mirror point", and Controlled
 acts on one Hopf fiber.
 
-Builds on `hypersphere/` (i, π and the sphere of i's on S³, curvature dial = 1/R², the swap rule as curvature) and
+Builds on `hypersphere/` (i, π and the sphere of i's on S³, determinant dial = 1/R², the swap rule as curvature) and
 `polar-recast/` (corner weights, the right shape per family). Checks: `checks.py` → `checks_output.txt`,
 **39 of 39 pass** (numpy only), plus `trotter/checks_trotter.py` (**19 of 19**) and `zx/checks_zx.py` (**15 of 15**), each ending with a polishing step (section 10). Pictures: `figures.py` → `figures/`. Colour key: **orange = known**, **blue = ours** (a
 reading, not a new theorem), **red = does not hold**. "Proved" below means a short algebraic proof written here and
@@ -69,7 +69,7 @@ on S³; a full 2π turn lands on −1, distance π (B4). This is the hypersphere
 gates fill the sphere |x + 1/k| = 1/|k|. Composing two gates is a ∘ₖ b, and the result stays on the sphere because
 sizes multiply (B2, for k = ±1, 0.5, 2, 0.1). So **the body is ∘ₖ, restricted to one sphere.**
 
-**The dial is curvature.** That sphere has radius 1/|k|, so by the hypersphere page's rule its curvature dial (the plane dial) is
+**The dial is curvature.** That sphere has radius 1/|k|, so by the hypersphere page's rule its determinant dial (the plane dial) is
 **d = k²**. As k → 0 it flattens onto Re x = 0, and x = (e^{kh} − 1)/k tends to the generator h itself. There ∘ₖ
 becomes plain adding: the error falls exactly in half each time k halves (B3). So one dial runs from **Hamiltonians
 that add** (k = 0, flat) to **gates that multiply** (k ≠ 0, round).

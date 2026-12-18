@@ -10,7 +10,7 @@ M(t,N) = (1/N) sum_{d|N} mu(N/d) t^d  (necklace / Witt numbers; cyclotomic ident
 1/(1-tu) = prod_N (1-u^N)^{-M(t,N)}).  So the dressed spectrum is the union of rho/N with
 multiplicity M(t,N): positive integers for every N exactly when t is a whole number, where
 M(t,N) is the dimension of the degree-N piece of the free Lie algebra on t generators.
-Homothety k: (1-ku)^{-1/k} has multiplicities M(k,N)/k; whole numbers for all N only at k = +-1
+Trace dial k: (1-ku)^{-1/k} has multiplicities M(k,N)/k; whole numbers for all N only at k = +-1
 (Bose zeta; Fermi zeta(s)/zeta(2s)).
 """
 import json, math
@@ -67,7 +67,7 @@ OUT['cyclotomic'] = rows
 mult = {str(t): [float(M(t, N)) for N in range(1, 9)] for t in [0.5, 1, 2, 3, -1]}
 multk = {str(k): [float(M(k, N)/k) for N in range(1, 9)] for k in [1, -1, 2, 0.5]}
 for t, v in mult.items(): print(f"    odds t={t}: multiplicities of rho/N, N=1..8:", [round(a, 4) for a in v])
-for k, v in multk.items(): print(f"    homothety k={k}: multiplicities M(k,N)/k:", [round(a, 4) for a in v])
+for k, v in multk.items(): print(f"    trace dial k={k}: multiplicities M(k,N)/k:", [round(a, 4) for a in v])
 OUT['mult_t'] = mult; OUT['mult_k'] = multk
 # integrality: M(t,N) whole for all N <= 30 iff t whole (scan t on a grid)
 grid = [i/4 for i in range(-8, 17)]

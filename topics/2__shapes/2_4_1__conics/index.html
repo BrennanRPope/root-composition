@@ -31,12 +31,12 @@ strong{color:inherit}
 <p><strong>DRAFT, Nov 26 2026.</strong> Part of Root Composition Theory (repo: root-composition).
 Asked for by Brennan: look at all of the conic sections, not just one, since "the conics may already be hiding in the
 catalog as the dial itself."
-Builds on <code>why-i/cayley-klein/</code> (curvature −Δ/4 = d − k²/4, with Δ = k² − 4d; see <code>affine-names/</code>), <code>polar-recast/</code> (section 3, the conics as the curvature dial's shape),
+Builds on <code>why-i/cayley-klein/</code> (curvature −Δ/4 = d − k²/4, with Δ = k² − 4d; see <code>affine-names/</code>), <code>polar-recast/</code> (section 3, the conics as the determinant dial's shape),
 <code>simplex/</code> (section 7, the cubic-form dial), <code>hypersphere/</code> (section 5) and <code>gravity-from-theory/</code> (section N.3, Kepler).
 Checks: <code>checks.py</code> → <code>checks_output.txt</code>, <strong>22 of 22 pass</strong> (sympy for the exact identities, numpy for the rest).
 Pictures: <code>figures.py</code> → <code>figures/</code>. No Lean in this pass (no Lean on this machine).</p>
 <h2>The answer in two sentences</h2>
-<p><strong>Yes, the conics are the curvature dial (the plane dial) itself.</strong> Each setting (k, d) of the plane law is one conic,
+<p><strong>Yes, the conics are the determinant dial (the plane dial) itself.</strong> Each setting (k, d) of the plane law is one conic,
 x² + kxy + dy² = y: ellipses fill the inside of the parabola d = k²/4, parabolas sit on it, hyperbolas fill the
 outside, and the old "chord rule" on that conic is exactly our operation, with the walls where the conic runs off to infinity.
 The degenerate conics (point, double line, crossing lines) are where a number's size is 0, and the Cayley–Klein picture
@@ -64,7 +64,7 @@ it once more, at P(a) = (a, a²)/(1 + ka + da²), so the slope a labels every po
   (a + b + kab)/(1 − dab). So the line through O parallel to it lands on P(a ∘ b).</li>
 <li><strong>The conic is never degenerate</strong> (A3): its 3×3 matrix has determinant −1/4 for every (k, d).</li>
 <li><strong>Its type is the dial's region</strong> (A4): ellipse when k² − 4d &lt; 0, parabola when k² − 4d = 0, hyperbola when
-  k² − 4d &gt; 0. The curvature dial's discriminant k² − 4d is literally the conic discriminant B² − 4AC.</li>
+  k² − 4d &gt; 0. The determinant dial's discriminant k² − 4d is literally the conic discriminant B² − 4AC.</li>
 <li><strong>The walls are the conic's points at infinity</strong> (A5): the roots of 1 + ka + da² are the directions in which the
   conic runs off. Two walls = a hyperbola's two ends. One double wall = the single end of a parabola. No wall = an
   ellipse, which never leaves.</li>
@@ -127,7 +127,7 @@ same plane, with the same circles. A hyperbola gives it only with both branches 
   de Sitter outside it), an imaginary conic (elliptic), or a degenerate one for the flat geometries (Euclidean: the line
   at infinity with two imaginary points on it; Minkowski: with two real points; Galilean: with one double point).</li>
 </ul>
-<p>So the curvature dial picks <strong>one</strong> Cayley–Klein measure, the one on a line. The nine plane geometries need two such
+<p>So the determinant dial picks <strong>one</strong> Cayley–Klein measure, the one on a line. The nine plane geometries need two such
 choices (distance and angle), which the Cayley–Klein page already showed a single scalar law can't carry.</p>
 <p><strong>Known:</strong> Cayley 1859, Klein 1871, Beltrami 1868, Hilbert 1895; absolutes of the nine geometries (Yaglom 1979;
 Struve and Struve 2004). <strong>Ours:</strong> walls = absolute points, ruler = Cayley's distance, stated for our operation.
@@ -140,7 +140,7 @@ momentum; energy picks the type.</em></p>
 <ul>
 <li><strong>Not the eccentricity.</strong> Rescaling a → λa gives the same law with (λk, λ²d), but a differently shaped ellipse
   (D2: e = 0.63 versus 0.88). Only the sign of e² − 1 is fixed by the dial (D3, 300 random dials). Eccentricity needs
-  one more number, a ruler. Kepler shows it plainly: <strong>e² − 1 = 2EL²/μ²</strong> (D4), where the energy E is the curvature dial
+  one more number, a ruler. Kepler shows it plainly: <strong>e² − 1 = 2EL²/μ²</strong> (D4), where the energy E is the determinant dial
   (gravity page) and the angular momentum L is the extra number.</li>
 <li><strong>The affine curvature.</strong> In equi-affine geometry (lengths replaced by areas), conics are exactly the curves of
   constant curvature: positive for ellipses, zero for parabolas, negative for hyperbolas. For our conic it comes out as
@@ -166,12 +166,12 @@ p = 2. On the cubic-form dial (the shape dial), every conic is the same round en
 </ul>
 <p><strong>Known:</strong> all of it. <strong>Ours:</strong> the placement. <strong>Verdict: unifies; no new lead from these three.</strong></p>
 <h2>6. Does this open a lead?</h2>
-<p><strong>Yes, one, and it is worth following on its own merits.</strong> Section 4 puts the curvature dial in <strong>affine differential
+<p><strong>Yes, one, and it is worth following on its own merits.</strong> Section 4 puts the determinant dial in <strong>affine differential
 geometry</strong> as the curvature of a curve. That same theory has exactly one more basic quantity for surfaces: the <strong>Pick
 cubic form</strong>, which is the cubic-form dial (simplex page, section 7). The objects that carry both are the <strong>affine
 spheres</strong> (Calabi 1972; Cheng and Yau 1977, 1986; Loftin 2001): their constant mean curvature is elliptic, parabolic
 or hyperbolic, the quadrics are the ones with Pick form zero, and the hyperbolic ones sit over exactly the convex
-shapes of Benzécri's space. So the conjecture is: <strong>the curvature dial and the cubic-form dial are the two invariants of one
+shapes of Benzécri's space. So the conjecture is: <strong>the determinant dial and the cubic-form dial are the two invariants of one
 known object, an affine sphere.</strong> Checked here only for curves, where there is no Pick form. The next step is to check
 surfaces: that the quadric affine spheres have mean curvature proportional to −Δ/4, and that moving the Pick form away from
 zero reproduces the cubic-form dial's turn field.</p>

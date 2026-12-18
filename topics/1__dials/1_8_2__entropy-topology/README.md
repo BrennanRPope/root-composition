@@ -56,7 +56,7 @@ Yes, in one clear way and one new way, with grades two ways: **worth following**
    low to moderate. Could reach a proof: low.** It would become a lead with a continuation argument showing no Jensen
    polynomial meets a double-root wall; that is the de Bruijn–Newman question in another dress (Rodgers–Tao 2018).
 
-New dial: **none.** The curvature dial d crossing the Δ wall does all the switching. The jet replaces velocity
+New dial: **none.** The determinant dial d crossing the Δ wall does all the switching. The jet replaces velocity
 addition throughout: the slope of the dial square at a zero is 0 (superattraction), and the sign of 1 − slope is the
 fixed-point index the Conley theory reads.
 

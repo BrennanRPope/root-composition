@@ -10,7 +10,7 @@
 
 **We ran every pair of the seven dials against Riemann, with face power (roundness aimed at a polytope's faces) given its own runs. Not a lead.** No pair puts zeros on a line that was not already there. The face-power dial gives the clearest picture of why: its zeros sit on Re s = 1/2 only where the shape is exactly round. That happens at p = 2 and, on the hexagon, again at p = 4. Its zeros sit on Re s = 3/4 at p = ∞. At every other setting they scatter, some past Re s = 1.
 
-**The dials, fundamental first.** k (homothety), t (odds), s (height), d (curvature), q (order), r (similarity ratio), p (roundness). C is derived from k and d, so it is not a dial. Face power is the roundness dial aimed at a polytope's face normals, g(x) = (mean over facets of |⟨n_i, x⟩|^p)^(1/p), as in topics/2__shapes/2_2_4__shape-dials. On the square it is exactly the ℓp roundness; on the hexagon it behaves differently, so we gave it its own column, written f below. That makes 28 pairs: the 21 pairs of the seven dials plus face power with each.
+**The dials, fundamental first.** k (trace dial), t (odds), s (height), d (determinant dial), q (order), r (similarity ratio), p (roundness). C is derived from k and d, so it is not a dial. Face power is the roundness dial aimed at a polytope's face normals, g(x) = (mean over facets of |⟨n_i, x⟩|^p)^(1/p), as in topics/2__shapes/2_2_4__shape-dials. On the square it is exactly the ℓp roundness; on the hexagon it behaves differently, so we gave it its own column, written f below. That makes 28 pairs: the 21 pairs of the seven dials plus face power with each.
 
 **Which pairs were reused.** 6 of the 28 pairs were done in earlier rounds, so we took their results as they stand:
 
@@ -19,7 +19,7 @@
 | k + d | 1 | dial plane |
 | k + t | 1, 3 | corner weights, Euler product |
 | q + t | 4 | order dial, wall 1.39943 |
-| s + k | 5 | homothety keeps the zeros, height loses them |
+| s + k | 5 | trace dial keeps the zeros, height loses them |
 | r + q | 5 | prime fractal |
 | s + p | 5 | height as a detector |
 
@@ -31,7 +31,7 @@ The other 22 were run here in the order of the first dial, then the second: t+s,
 
 - **The height dial collapses (t+s, s+q, s+r, s+f).** ln_s(F) breaks where F hits one value X_s, and X_s = 0 only at s = 1 (round 5). So at every height but 1 the dial sees other values of F, not its zeros. We checked this on three functions: the break points close on the zeros only as s → 1.
 - **Scaling a prime splits the line (t+d, d+r).** Odds or ratio scaling moves the dial-plane point along its parabola and keeps the sign of Δ. On a genus-1 L-function (curve 37a) the line where each local factor vanishes moves to 1/2 + log t / log p, which is a different line for every prime. So there is no common line.
-- **Order and ratio with homothety keep the zeros of ζ (k+q, k+r).** In k+q the leading power of ζ is 1/(1 − q), whatever k is. In k+r the homothety runs at the complex value kρ^s, and ζ's zeros stay exactly while the wall log k / log(2/ρ) stays left of 1/2. With odds instead (t+r) the leading exponent tρ^s is complex, and at some zeros it makes the function blow up instead of vanish.
+- **Order and ratio with the trace dial keep the zeros of ζ (k+q, k+r).** In k+q the leading power of ζ is 1/(1 − q), whatever k is. In k+r the homothety runs at the complex value kρ^s, and ζ's zeros stay exactly while the wall log k / log(2/ρ) stays left of 1/2. With odds instead (t+r) the leading exponent tρ^s is complex, and at some zeros it makes the function blow up instead of vanish.
 - **The power dials have no Euler product except at the round and polytope ends (k, t, q with p and f).** The point counts for a⁴ + b⁴ are not multiplicative (2 and 17 are sums of two fourth powers, 34 is not), so homothety, odds and order have nothing to act on. On the hexagon an Euler product returns at p = 4, because there the gauge is round again.
 - **Curvature, ratio and face power on the lattice (d+p, d+f, r+p, r+f, p+f).** Ratio is a rescaling, so the zeros do not move. Curvature, meaning the lattice's shape, breaks the line even at p = 2 once the class number exceeds 1: x² + 5y² has a zero at 0.93297 + 15.66825i. The face power map is the picture of this round.
 - **Height with curvature (s+d) and order with curvature (d+q) restate known facts.** The height detector on a degree-2 local factor fires exactly when Δ < 0, which on a curve is Hasse's bound. The order dial's wall for a quadratic field is its prime-fractal dimension, Lapidus's kind of number.

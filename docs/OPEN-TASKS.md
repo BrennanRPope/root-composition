@@ -88,9 +88,9 @@ Each page marked O on the [tree](TREE.md) says what is missing near its top. Any
 <details><summary>Branch 1: 19 open pages</summary>
 
 - [1.1.5](../topics/1__dials/1_1_5__new-ties/README.md) What ties the new pieces together, and what we can build with them
-- [1.2.1](../topics/1__dials/1_2_1__homothety-dial-survey/README.md) Homothety-dial survey: which proved laws slide into one another
+- [1.2.1](../topics/1__dials/1_2_1__trace-dial-survey/README.md) Trace-dial survey: which proved laws slide into one another
 - [1.2.2](../topics/1__dials/1_2_2__where-k-moves/README.md) Where k moves: a forgotten hidden state, frozen or running
-- [1.3.1](../topics/1__dials/1_3_1__curvature-dial-survey/README.md) Curvature-dial survey: which proved laws slide into one another
+- [1.3.1](../topics/1__dials/1_3_1__determinant-dial-survey/README.md) Determinant-dial survey: which proved laws slide into one another
 - [1.3.2](../topics/1__dials/1_3_2__elliptic-modulus/README.md) The elliptic modulus: a pendulum dial between our round side and our relativity side
 - [1.3.3](../topics/1__dials/1_3_3__q-deformation-dial/README.md) Is the plane dial's d Hoffman–Ihara's q-deformation? (Nov 27, 2026)
 - [1.3.4](../topics/1__dials/1_3_4__lucas-weights/README.md) Lucas corner weights U_m(k, d)

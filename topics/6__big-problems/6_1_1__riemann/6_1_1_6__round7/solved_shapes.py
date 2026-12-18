@@ -1,6 +1,6 @@
 """Round 7, item 5: the hypothesis on shapes where it is a theorem, read through the dials.
 
-Curvature dial local factor 1 + k u + d u^2, Delta = k^2 - 4d.  Roots on |u| = d^(-1/2) iff Delta <= 0.
+Determinant dial local factor 1 + k u + d u^2, Delta = k^2 - 4d.  Roots on |u| = d^(-1/2) iff Delta <= 0.
  (a) Ramanujan graphs (Ihara): factor 1 - lambda u + q u^2 per adjacency eigenvalue; RH iff |lambda| <= 2 sqrt q.
  (b) Elliptic curve over F_p (Hasse): factor 1 - a_p u + p u^2; RH iff a_p^2 <= 4p (always true: Hasse 1933).
  (c) Lee-Yang (odds/fugacity dial): ferromagnetic Ising zeros in the fugacity lie on |z| = 1.

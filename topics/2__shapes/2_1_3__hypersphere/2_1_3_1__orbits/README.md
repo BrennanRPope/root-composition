@@ -9,7 +9,7 @@ root-composition); a section of `hypersphere/`. Brennan asked to follow the lead
 hydrogen's energy levels": do GR's perihelion shift (Mercury's 43″ a century) and hydrogen's fine structure both come
 out of the swap rule, **turn = curvature × area** (from `precession/`), on the 3-sphere they share?
 
-Names, as on the dial map: the **curvature dial d** (formerly the plane dial) and the **homothety k**; the curvature
+Names, as on the dial map: the **determinant dial d** (formerly the plane dial) and the **trace dial k**; the curvature
 is the reading d − k²/4, which is d itself at k = 0. Relativity's velocity space sits at k = 0, d = −1/c².
 
 Checks: `checks_orbits.py` → `checks_orbits_output.txt`, **23 of 23 pass**, and `six/checks_six.py` →
@@ -66,7 +66,7 @@ piece of the 6 comes from.
 
 *Figure O1. A: a relativistic orbit; the ellipse turns a little each lap. B: on Fock's momentum sphere each lap is a
 great circle, and the circle tilts lap by lap. C: the amount it tilts is the area of a disc in relativity's velocity
-space (a sphere of imaginary radius c, the curvature dial at d = −1/c²).*
+space (a sphere of imaginary radius c, the determinant dial at d = −1/c²).*
 
 **Already known.** Fock (1935) mapped momentum p to the unit 3-sphere by stereographic projection with radius p0 = √(−2E)
 (Lean `fock_on_sphere`). Each Kepler orbit's momenta then lie on one great circle (check K3), tilted by the
@@ -248,7 +248,7 @@ one at a time, exactly.*
 η(p, p) − (2M/r)(k·p)² = −1, with k·p = E + p (K2). The single copy, Coulomb, has the same k but one power:
 η(p, p) − (2Q/r)(k·p) = −1. Gonzo and Shi (2021) use this map, which "replaces the color charge of the test particle by
 its momentum", to rebuild Schwarzschild geodesics from charged orbits. (Here k is the light-like direction, not the
-homothety.)
+trace dial.)
 
 **What we added (ours).** Expand the square: (k·p)² = E² + 2E·p + p² (K3). Switching the pieces on one at a time,
 exactly and in simulated orbits (K4–K10):

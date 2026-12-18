@@ -68,8 +68,8 @@ solitons on the rungs, and the ℓp sum as a rung of Pythagoras (with p).
 
 | Dial | What turning it does | Drives (folders) |
 |---|---|---|
-| **k**, homothety | Moves the wall −1/k that every scaling shares. k = 0 is addition, 1 the circle operation, −1 "A or B". | hyperoperation-ladder, category-theory, mathlib-map, dial-point-processes, dial-survey, relativity, general-relativity, holographic-entropy-cube, tunnelling, rulecraft-history, semiring-audit, lee-yang, landscape |
-| **d**, curvature dial (derived reading: curvature −Δ/4) | Bends ∘ₖ into the plane law (a + b + k·ab)/(1 − d·ab). The sign of Δ picks the kind. | landscape, electromagnetism, gravity-from-theory, tunnelling, elliptic-modulus, force-reach, rulecraft-history §7, riemann/round3, conics |
+| **k**, trace dial | Moves the wall −1/k that every scaling shares. k = 0 is addition, 1 the circle operation, −1 "A or B". | hyperoperation-ladder, category-theory, mathlib-map, dial-point-processes, dial-survey, relativity, general-relativity, holographic-entropy-cube, tunnelling, rulecraft-history, semiring-audit, lee-yang, landscape |
+| **d**, determinant dial (derived reading: curvature −Δ/4) | Bends ∘ₖ into the plane law (a + b + k·ab)/(1 − d·ab). The sign of Δ picks the kind. | landscape, electromagnetism, gravity-from-theory, tunnelling, elliptic-modulus, force-reach, rulecraft-history §7, riemann/round3, conics |
 | **s**, height | Rung s of a law; leaves the (k, d) plane (dial audit §3). | hyperoperation-ladder, height-flow, fractional-steps, fractional-rungs, rung-shape, solitons-rungs, named-functions |
 | **p**, ℓp exponent | Slides the shape from cross-polytope (1) through ball (2) to cube (∞). | shape-dial-survey (Lee–Yang on the ℓp ball, Bell's bound) |
 | **C**, cubic form (derived from k and d; drawn as a derived dial) | Slides round to triangle. Zero exactly for ellipses. | simplex, affine-sphere, shape-dial-survey |
@@ -77,7 +77,7 @@ solitons on the rungs, and the ℓp sum as a rung of Pythagoras (with p).
 | **r**, similarity ratio | The zoom of each piece; dimension D comes out as a reading. | fractal-dials |
 | **q**, order dial (or ħ) | Turns order on. The swap gap is an oriented area, the holonomy ω. | order-dial, rulecraft-history |
 
-**C is derived from k and d, not a free dial (Nov 26).** Brennan: "It is derived from k and d." It fits what the laws do: every law (a + b + k·ab)/(1 − d·ab) has a quadratic norm a² + k·ab + d·b², so its unit curve is a conic. Conics are the round end of the cubic-form dial, where C = 0 ([`affine-names/`](../../0__trunk/0_1_4__affine-names/) §4, Maschke–Pick–Berwald; every non-degenerate conic is projectively an ellipse). So within the (k, d) laws C never moves off zero: it adds no freedom of its own and only measures shapes the laws don't make. The row stays because the results it labels are real. Figure 2 now draws C as a derived dial joined to k and d, and the seven hubs are the audit's primaries: k, d, s, p, t, r, q. The other dials each have a survey: [k](../1_2_1__homothety-dial-survey/), [d](../1_3_1__curvature-dial-survey/), [q](../1_6_2__order-dial-survey/), [t](../1_4_1__odds-dial-survey/), [r](../1_5_1__ratio-dial-survey/), and p in [shape-dial-survey](../../2__shapes/2_2_5__shape-dial-survey/).
+**C is derived from k and d, not a free dial (Nov 26).** Brennan: "It is derived from k and d." It fits what the laws do: every law (a + b + k·ab)/(1 − d·ab) has a quadratic norm a² + k·ab + d·b², so its unit curve is a conic. Conics are the round end of the cubic-form dial, where C = 0 ([`affine-names/`](../../0__trunk/0_1_4__affine-names/) §4, Maschke–Pick–Berwald; every non-degenerate conic is projectively an ellipse). So within the (k, d) laws C never moves off zero: it adds no freedom of its own and only measures shapes the laws don't make. The row stays because the results it labels are real. Figure 2 now draws C as a derived dial joined to k and d, and the seven hubs are the audit's primaries: k, d, s, p, t, r, q. The other dials each have a survey: [k](../1_2_1__trace-dial-survey/), [d](../1_3_1__determinant-dial-survey/), [q](../1_6_2__order-dial-survey/), [t](../1_4_1__odds-dial-survey/), [r](../1_5_1__ratio-dial-survey/), and p in [shape-dial-survey](../../2__shapes/2_2_5__shape-dial-survey/).
 
 The growth degree β is a setting, not a dial ([`affine-names/`](../../0__trunk/0_1_4__affine-names/) §6), so it has no hub here.
 
@@ -100,7 +100,7 @@ Pólya, Laguerre and Cartwright–Levinson, not ∘ₖ. That is not a weakness t
 
 *Figure 3. (a) a ∘ₖ b is "scale by b, then by a", all about one centre, the wall −1/k. Maps with one centre commute.
 (b) A 10% raise and a grant of 500 have different centres, so the order matters: 1600 against 1650. The gap is an
-oriented area. (c) The curvature dial adds the plane law, and the sign of Δ sorts every law into three kinds.*
+oriented area. (c) The determinant dial adds the plane law, and the sign of Δ sorts every law into three kinds.*
 
 So the layers sit inside one another. The fused algebra is the scalings that share one centre. Root Composition Theory
 adds curvature (the plane law, where the composition laws are the one-parameter groups of Lie and Klein) and maps with
