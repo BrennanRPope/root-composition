@@ -406,8 +406,13 @@ end Turn
 
 end TurnGeneric
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+
 /-- The angle rate taken through the turn, times the turn's rate, is the angle rate again. -/
-theorem angleRate_turn_mul_turnedSlopeRate {c u : Rat} (hp : 0 < 1 - c * u) :
+theorem angleRate_turn_mul_turnedSlopeRate {c u : α} (hp : 0 < 1 - c * u) :
     angleRate (turnedSlope c u) * turnedSlopeRate c u = angleRate u := by
   obtain ⟨iP, pP⟩ := inv_mul_self_pos hp
   obtain ⟨_, _, iQ⟩ := inv_one_add_sq u
@@ -433,6 +438,8 @@ theorem angleRate_turn_mul_turnedSlopeRate {c u : Rat} (hp : 0 < 1 - c * u) :
   have hAD : (1 + u * u)⁻¹ * ((1 + turnedSlope c u * turnedSlope c u) * (1 + turnedSlope c u * turnedSlope c u)⁻¹) *
       ((1 - c * u) * (1 - c * u) * ((1 - c * u) * (1 - c * u))⁻¹) = (1 + u * u)⁻¹ * 1 * 1 := by rw [iX, iPP]
   constructive_linarith
+
+end Generic
 
 section Turn
 
@@ -511,7 +518,7 @@ theorem angle_area_machin :
     (by decide +kernel)
   rw [area_ends_congr eighth_turn.1 eighth_turn.2 _ (by decide +kernel) (by decide +kernel) _
     (angleRate_slope (show (0 : Rat) ≤ 1 by decide))] at t
-  have s := yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve (a := 0) (b := 1) (c := 120 / 119)
+  have s := yield_equal_area_and_sum_of_areas_split_at_point_of_fraction_curve (a := (0 : Rat)) (b := 1) (c := 120 / 119)
     (by decide +kernel) (by decide +kernel) (by decide +kernel) (angleRate_slope OrderedFieldFacts.le_refl)
   have e1 : angleArea (120 / 119) (by decide +kernel) ≈ add (angleArea 1 (by decide +kernel)) (angleArea (1 / 239) (by decide +kernel)) :=
     equal_trans s (add_congr (equal_refl _) t)

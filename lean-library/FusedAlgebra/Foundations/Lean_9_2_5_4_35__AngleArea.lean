@@ -42,8 +42,14 @@ theorem two_mul_le_one_add_sq (x : α) : 2 * x ≤ 1 + x * x := by
 
 end Generic
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast
+
 /-- For 0 ≤ x, x/(1 + x²) ≤ 1/2. -/
-theorem mul_angleRate_le_half {x : Rat} (_hx : 0 ≤ x) : x * angleRate x ≤ 1 / 2 := by
+theorem mul_angleRate_le_half {x : α} (_hx : 0 ≤ x) : x * angleRate x ≤ 1 / 2 := by
   obtain ⟨hp, _, hi⟩ := inv_one_add_sq x
   have h2 := two_mul_le_one_add_sq x
   have := yield_product_monotone_in_one_input .weak .first h2 (yield_weak_bound_from_strict_bound hp)
@@ -51,7 +57,7 @@ theorem mul_angleRate_le_half {x : Rat} (_hx : 0 ≤ x) : x * angleRate x ≤ 1 
   unfold angleRate; constructive_linarith
 
 /-- **Slope bound of the angle rate**: on [a, b] with 0 ≤ a, 1/(1 + s²) changes by at most the distance. -/
-theorem angleRate_slope {a b : Rat} (ha : 0 ≤ a) : SlopeBound angleRate a b 1 := by
+theorem angleRate_slope {a b : α} (ha : 0 ≤ a) : SlopeBound angleRate a b 1 := by
   intro x y hx hxy _
   have hx0 : 0 ≤ x := by constructive_linarith
   have hy0 : 0 ≤ y := by constructive_linarith
@@ -70,23 +76,31 @@ theorem angleRate_slope {a b : Rat} (ha : 0 ≤ a) : SlopeBound angleRate a b 1 
   have k2 := yield_product_monotone_in_one_input .weak .first hyv (yield_weak_bound_from_strict_bound hu)
   simp only [ProductInput.withFactor, Strictness.bound] at k1 k2
   have hs0 : 0 ≤ (x * (1 + x * x)⁻¹) * (1 + y * y)⁻¹ + (y * (1 + y * y)⁻¹) * (1 + x * x)⁻¹ := by
-    have : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak hx0
+    have : (0 : α) ≤ _ := yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak hx0
       (yield_weak_bound_from_strict_bound hu)) (yield_weak_bound_from_strict_bound hv)
-    have : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak hy0
+    have : (0 : α) ≤ _ := yield_product_keeps_sign_above_zero .weak (yield_product_keeps_sign_above_zero .weak hy0
       (yield_weak_bound_from_strict_bound hv)) (yield_weak_bound_from_strict_bound hu)
     constructive_linarith
   have hs1 : (x * (1 + x * x)⁻¹) * (1 + y * y)⁻¹ + (y * (1 + y * y)⁻¹) * (1 + x * x)⁻¹ ≤ 1 := by constructive_linarith
   have hh : 0 ≤ y - x := by constructive_linarith
-  have m0 : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak hh hs0
+  have m0 : (0 : α) ≤ _ := yield_product_keeps_sign_above_zero .weak hh hs0
   have m1 := yield_product_monotone_in_one_input .weak .second hs1 hh
   simp only [ProductInput.withFactor, Strictness.bound] at m1
   constructor <;> constructive_linarith
 
+end Generic
+
 /-! ## Gregory's polynomials 1 − s² + s⁴ − … -/
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast
+
 /-- Powers spread no faster than their exponent on [0, 1]: 0 ≤ yᵏ − xᵏ ≤ k (y − x). -/
-theorem pow_spread {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) :
-    ∀ k : Nat, 0 ≤ y ^ k - x ^ k ∧ y ^ k - x ^ k ≤ (k : Rat) * (y - x)
+theorem pow_spread {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) :
+    ∀ k : Nat, 0 ≤ y ^ k - x ^ k ∧ y ^ k - x ^ k ≤ (k : α) * (y - x)
   | 0 => by
     rw [OrderedFieldFacts.pow_zero, OrderedFieldFacts.pow_zero, Lean.Grind.Semiring.natCast_zero]
     constructor <;> constructive_linarith
@@ -95,13 +109,13 @@ theorem pow_spread {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) :
     have hxk : 0 ≤ x ^ k := yield_product_keeps_sign_above_zero_power .weak hx
     have hxk1 : x ^ k ≤ 1 := by
       have := pow_le_pow_of_le hx (show x ≤ 1 by constructive_linarith) k
-      rw [show (1 : Rat) ^ k = 1 from Lean.Grind.Semiring.one_pow k] at this; exact this
+      rw [show (1 : α) ^ k = 1 from Lean.Grind.Semiring.one_pow k] at this; exact this
     have hy0 : 0 ≤ y := by constructive_linarith
     have hh : 0 ≤ y - x := by constructive_linarith
     have e : y ^ (k + 1) - x ^ (k + 1) = y * (y ^ k - x ^ k) + x ^ k * (y - x) := by
       rw [view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off]; constructive_linarith
-    have m1 : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak hy0 lo
-    have m2 : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak hxk hh
+    have m1 : (0 : α) ≤ _ := yield_product_keeps_sign_above_zero .weak hy0 lo
+    have m2 : (0 : α) ≤ _ := yield_product_keeps_sign_above_zero .weak hxk hh
     have m3 := yield_product_monotone_in_one_input .weak .second hi hy0
     have m4 := yield_product_monotone_in_one_input .weak .first hy (yield_product_keeps_sign_above_zero .weak
       (OrderedFieldFacts.natCast_nonneg (a := k)) hh)
@@ -112,34 +126,36 @@ theorem pow_spread {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) :
 -- `neg_one_pow_cases`: same statement as `Moves.Limits.GregoryAngle.neg_one_pow_cases`, kept there (one proof per fact, Dec 17, 2026).
 
 /-- A signed term ±d with |d| ≤ D stays within ±D. -/
-theorem signed_within {d D : Rat} (n : Nat) (h1 : -D ≤ d) (h2 : d ≤ D) :
-    -D ≤ ((-1 : Rat)) ^ n * d ∧ ((-1 : Rat)) ^ n * d ≤ D := by
-  rcases Moves.Limits.GregoryAngle.neg_one_pow_cases (α := Rat) n with h | h <;> rw [h] <;> constructor <;> constructive_linarith
+theorem signed_within {d D : α} (n : Nat) (h1 : -D ≤ d) (h2 : d ≤ D) :
+    -D ≤ ((-1 : α)) ^ n * d ∧ ((-1 : α)) ^ n * d ≤ D := by
+  rcases Moves.Limits.GregoryAngle.neg_one_pow_cases (α := α) n with h | h <;> rw [h] <;> constructor <;> constructive_linarith
 
 /-- **Slope bound of Gregory's polynomial** on [0, x], x ≤ 1: the first n terms change by at most n² times the
     distance. -/
-theorem geoAlt_slope {x : Rat} (hx1 : x ≤ 1) (n : Nat) :
-    SlopeBound (fun s => geoAlt s n) 0 x ((n : Rat) * (n : Rat)) := by
+theorem geoAlt_slope {x : α} (hx1 : x ≤ 1) (n : Nat) :
+    SlopeBound (fun s => geoAlt s n) 0 x ((n : α) * (n : α)) := by
   intro a b ha hab hb
   induction n with
   | zero =>
-    show (0 : Rat) - 0 ≤ ((0 : Nat) : Rat) * ((0 : Nat) : Rat) * (b - a) ∧ (0 : Rat) - 0 ≤ ((0 : Nat) : Rat) * ((0 : Nat) : Rat) * (b - a)
+    show (0 : α) - 0 ≤ ((0 : Nat) : α) * ((0 : Nat) : α) * (b - a) ∧ (0 : α) - 0 ≤ ((0 : Nat) : α) * ((0 : Nat) : α) * (b - a)
     rw [Lean.Grind.Semiring.natCast_zero]; constructor <;> constructive_linarith
   | succ n ih =>
     obtain ⟨lo, hi⟩ := pow_spread ha hab (show b ≤ 1 by constructive_linarith) (2 * n)
     have hh : 0 ≤ b - a := by constructive_linarith
-    have hk : ((2 * n : Nat) : Rat) * (b - a) ≤ (2 * (n : Rat) + 1) * (b - a) :=
-      yield_product_monotone_in_one_input .weak .first (show ((2 * n : Nat) : Rat) ≤ 2 * (n : Rat) + 1 by
-        rw [Lean.Grind.Semiring.natCast_mul, show ((2 : Nat) : Rat) = 2 from rfl]; constructive_linarith) hh
-    obtain ⟨s1, s2⟩ := signed_within (D := (2 * (n : Rat) + 1) * (b - a)) n (by constructive_linarith) (show b ^ (2 * n) - a ^ (2 * n) ≤
-      (2 * (n : Rat) + 1) * (b - a) by constructive_linarith)
+    have hk : ((2 * n : Nat) : α) * (b - a) ≤ (2 * (n : α) + 1) * (b - a) :=
+      yield_product_monotone_in_one_input .weak .first (show ((2 * n : Nat) : α) ≤ 2 * (n : α) + 1 by
+        rw [Lean.Grind.Semiring.natCast_mul, show ((2 : Nat) : α) = 2 from (Semiring.ofNat_eq_natCast 2).symm]; constructive_linarith) hh
+    obtain ⟨s1, s2⟩ := signed_within (D := (2 * (n : α) + 1) * (b - a)) n (by constructive_linarith) (show b ^ (2 * n) - a ^ (2 * n) ≤
+      (2 * (n : α) + 1) * (b - a) by constructive_linarith)
     simp only [geoAlt]
     rw [Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_one]
-    have e : (((n : Rat) + 1) * ((n : Rat) + 1)) * (b - a) =
-        ((n : Rat) * (n : Rat)) * (b - a) + (2 * (n : Rat) + 1) * (b - a) := by constructive_linarith
-    have e2 : ((-1 : Rat)) ^ n * b ^ (2 * n) - ((-1 : Rat)) ^ n * a ^ (2 * n) =
-        ((-1 : Rat)) ^ n * (b ^ (2 * n) - a ^ (2 * n)) := by constructive_linarith
+    have e : (((n : α) + 1) * ((n : α) + 1)) * (b - a) =
+        ((n : α) * (n : α)) * (b - a) + (2 * (n : α) + 1) * (b - a) := by constructive_linarith
+    have e2 : ((-1 : α)) ^ n * b ^ (2 * n) - ((-1 : α)) ^ n * a ^ (2 * n) =
+        ((-1 : α)) ^ n * (b ^ (2 * n) - a ^ (2 * n)) := by constructive_linarith
     rw [e]; constructor <;> constructive_linarith
+
+end Generic
 
 /-- **Gregory's sum climbs like Gregory's polynomial**: over [x, y] in [0, 1], the first n terms of Gregory's sum
     rise by the polynomial's height at x times y − x, give or take n²(y − x)². -/
@@ -189,9 +205,15 @@ theorem area_under_geoAlt {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1) (n : Nat) :
 
 /-! ## The squeeze -/
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast
+
 /-- 1/(1 + s²) minus the first n terms of 1 − s² + s⁴ − … is (−1)ⁿ s²ⁿ/(1 + s²). -/
-theorem angleRate_sub_geoAlt (s : Rat) (n : Nat) :
-    angleRate s - geoAlt s n = ((-1 : Rat)) ^ n * s ^ (2 * n) * angleRate s := by
+theorem angleRate_sub_geoAlt (s : α) (n : Nat) :
+    angleRate s - geoAlt s n = ((-1 : α)) ^ n * s ^ (2 * n) * angleRate s := by
   obtain ⟨_, _, hi⟩ := inv_one_add_sq s
   have hm := geoAlt_mul s n
   unfold angleRate
@@ -201,25 +223,27 @@ theorem angleRate_sub_geoAlt (s : Rat) (n : Nat) :
     constructive_linarith
   rw [e, hm]; constructive_linarith
 
-theorem geoAlt_even_le {s : Rat} (m : Nat) : geoAlt s (2 * m) ≤ angleRate s := by
+theorem geoAlt_even_le {s : α} (m : Nat) : geoAlt s (2 * m) ≤ angleRate s := by
   have e := angleRate_sub_geoAlt s (2 * m)
   rw [neg_one_pow_even] at e
   obtain ⟨hp, _, _⟩ := inv_one_add_sq s
   have hpow : 0 ≤ s ^ (2 * (2 * m)) := by
     rw [show 2 * (2 * m) = 2 * m + 2 * m by constructive_linarith, Lean.Grind.Semiring.pow_add]
     exact Moves.Missing.sq_nonneg (s ^ (2 * m))
-  have : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak hpow (yield_weak_bound_from_strict_bound hp)
+  have : (0 : α) ≤ _ := yield_product_keeps_sign_above_zero .weak hpow (yield_weak_bound_from_strict_bound hp)
   unfold angleRate at e this ⊢; constructive_linarith
 
-theorem angleRate_le_geoAlt_odd {s : Rat} (m : Nat) : angleRate s ≤ geoAlt s (2 * m + 1) := by
+theorem angleRate_le_geoAlt_odd {s : α} (m : Nat) : angleRate s ≤ geoAlt s (2 * m + 1) := by
   have e := angleRate_sub_geoAlt s (2 * m + 1)
   rw [neg_one_pow_odd] at e
   obtain ⟨hp, _, _⟩ := inv_one_add_sq s
   have hpow : 0 ≤ s ^ (2 * (2 * m + 1)) := by
     rw [show 2 * (2 * m + 1) = (2 * m + 1) + (2 * m + 1) by constructive_linarith, Lean.Grind.Semiring.pow_add]
     exact Moves.Missing.sq_nonneg (s ^ (2 * m + 1))
-  have : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak hpow (yield_weak_bound_from_strict_bound hp)
+  have : (0 : α) ≤ _ := yield_product_keeps_sign_above_zero .weak hpow (yield_weak_bound_from_strict_bound hp)
   unfold angleRate at e this ⊢; constructive_linarith
+
+end Generic
 
 /-! ## Gregory's sum as one number -/
 
