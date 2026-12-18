@@ -8,22 +8,22 @@
 [![sorry: 0](https://img.shields.io/badge/sorry-0-brightgreen)](ASSUMPTIONS.md)
 [![Reality Check](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FBrennanRPope%2Froot-composition%2Freality-check-results%2Fbadge.json)](https://github.com/BrennanRPope/root-composition/blob/reality-check-results/REALITY-CHECK.md)
 
-<p align="center"><img src="topics/0__trunk/0_1_9__aggregate/core.png" width="62%" alt="Two elements drawn as arrows from the origin to the points (1, 0.5) and (1, 1.2). Their product is a third arrow whose angle is the sum of their two angles; extended, it crosses the line re = 1 at height 4.25, the composed value."></p>
+![The hyperpolar picture: compose adds arrows of turn and log size, undo is the arrow back, aggregate is a walk of turns and decompose leaves a step out; on the right, four curves read the same turn back as a value in the complex, split, dual and own-rule slices](topics/0__trunk/0_1_9__aggregate/hyperpolar.png)
 
-**The core picture.** Every element is a point: x sits at (1, x), on the line re = 1. Composing two elements multiplies their points, and two things happen at once: the turns add (α + β) and the lengths multiply. The answer is the slope of the new ray, which is where it crosses the line re = 1. Away from the wall (the one element whose length is 0, met below), nothing is lost: every turn can be turned back.
+**The core picture.** Write any number as a size times a pure turn: polar coordinates, extended to many parts (hyperpolar). In those coordinates every operation the theory is built from is adding arrows. Composing two elements adds their turns and multiplies their sizes, so the logs of the sizes add too; the undo is the arrow back to turn 0, the value 0; an aggregate is a walk, one turn per element; and decomposing leaves one step of the walk out. Away from the wall, where a size is 0 (met below), nothing is lost: every arrow can be walked back.
 
-The picture is drawn on the dial where the turn is an ordinary rotation, (k, d) = (0, 1) of the family (a + b + k·ab)/(1 − d·ab) (composing there is (a + b)/(1 − ab), how tangents of angles add). On the project's own rule, a ∘ₖ b = a + b + k·ab (d = 0), the same product (1, a)·(1, b) = (1, a ∘ₖ b) stays on the line re = 1, and what multiplies is the stretch 1 + k·a, the side of the grid of picks in [axiom 1](docs/AXIOMS.md).
+What a turn means depends on the number system, and each system is one slice of this picture. The slice only decides how a turn is read back as a value (right panel): through tan in the complex plane, where a turn is an angle; through tanh in the split plane, where it is a boost, a rapidity; as the turn itself in the dual plane, where it is a shear; and on the project's own rule a ∘ₖ b = a + b + k·ab, as (e^(k·turn) − 1)/k, where the turn is log(1 + k·a)/k, the log of the lift scaled by the dial (drawn at k = 1). The same two turns α and β give each slice its own a, b and a ∘ b, and the equations agree with the pictures:
 
-**The main operations, each beside its picture.** The same point-and-turn picture carries every operation the theory is built from:
+![The same compose drawn in four planes: complex (turns on circles), split (boosts on hyperbolas), dual (shears along the line re = 1) and the project's own rule a + b + ab, each with its equation](topics/0__trunk/0_1_9__aggregate/slices.png)
 
-![Compose, undo, aggregate and decompose as turns of a point in the plane](topics/0__trunk/0_1_9__aggregate/geometry.png)
+In each slice an element x is the point (1, x), composing multiplies the points, and the answer is the slope of the new ray, where it crosses the line re = 1; the grey curves are the points of equal size, circles in the complex plane and hyperbolas in the split plane and on the own rule. On the own rule the product stays on the line re = 1, and what multiplies is the stretch 1 + k·a, the side of the grid of picks in [axiom 1](docs/AXIOMS.md). The four slices are the planes (k, d) of one family, (a + b + k·ab)/(1 − d·ab); quaternions, where turns in three dimensions don't commute, are the next slice still to draw.
 
-- **Compose:** a ∘ b; multiply the points (1, a) and (1, b), so the turns add.
-- **Undo:** −a/(1 + k·a); the point whose turn cancels a's, so the product lands back on the flat axis, value 0.
-- **Aggregate:** fold ∘ over x₁ … xₙ; a walk from (1, 0), one turn per element, with the slope read once at the end.
-- **Decompose:** fill one branch with 0; the same walk with that turn left out, since 0 is the point (1, 0), which does not turn.
+- **Compose:** a ∘ b; add the arrows: turns add, sizes multiply.
+- **Undo:** −a/(1 + k·a); the arrow back to turn 0, so the product is the value 0.
+- **Aggregate:** fold ∘ over x₁ … xₙ; a walk, one turn per element, with the value read once at the end.
+- **Decompose:** fill one branch with 0; the same walk with that step left out, since 0 is the point (1, 0), which does not turn.
 
-The equations and the shapes say the same thing, and the [aggregate page, 0.1.9](topics/0__trunk/0_1_9__aggregate/README.md#each-operation-beside-its-picture) sets them side by side, with the norm and with the operations still waiting for their picture. The figures are drawn by that page's `figures.py`.
+The [aggregate page, 0.1.9](topics/0__trunk/0_1_9__aggregate/README.md#each-operation-beside-its-picture) sets each equation beside its shape, with the norm and with the operations still waiting for their picture; [polar coordinates, 2.3.1](topics/2__shapes/2_3_1__polar-coordinates/README.md) shows how the same coordinates switch between shapes. The figures are drawn by page 0.1.9's `figures.py`.
 
 ---
 

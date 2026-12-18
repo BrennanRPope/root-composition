@@ -79,7 +79,18 @@ aggregate, this page). Nothing here adds a second operation.
 
 ![Compose, undo, aggregate and decompose as turns of a point in the plane](geometry.png)
 
-*Rebuild: `python3 figures.py` (also writes the 256-colour geometry.png, and core.png, panel 1 drawn large, which opens the [repo README](../../../README.md)).*
+*Rebuild: `python3 figures.py` (also writes the 256-colour geometry.png, and core.png, panel 1 drawn large).*
+
+**The same operations in hyperpolar coordinates** (the pair that opens the [repo README](../../../README.md)). Write each
+number as a size times a pure turn, as on [page 2.3.1](../../2__shapes/2_3_1__polar-coordinates/README.md): then compose
+adds the arrows (turns add, logs of sizes add), the undo is the arrow back, the aggregate is a walk and decompose leaves a
+step out. The number system is a slice, and it only decides how a turn is read back as a value: tan (complex), tanh
+(split), the turn itself (dual), (e^(k·turn) − 1)/k on the own rule. The second figure draws the same compose in each
+slice's own plane; the complex panel is the picture above. Sizes in the first figure are the complex slice's.
+
+![Compose, undo, aggregate and decompose as adding arrows of turn and log size, with each slice's read-back curve](hyperpolar.png)
+
+![The same compose in the complex, split, dual and own-rule planes](slices.png)
 
 Every operation here has an equation and a shape, and they say the same thing. A pair (re, im) is a point in the
 plane; an element x is the point (1, x) on the line re = 1; the value of any pair is the slope im/re of its ray. The
