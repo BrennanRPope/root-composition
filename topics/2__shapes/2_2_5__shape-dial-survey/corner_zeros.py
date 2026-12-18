@@ -14,6 +14,11 @@ CZ2  second order, numerical: Im S = c_k delta^2 + ..., c_k from the second-orde
 CZ3  continuation, numerical: following each zero (k = 1, 2, 5, 10) in steps of p, Im S / delta^2 stays positive
      from p = 0.98 out to p = 1.5 (it falls slowly, to about 0.5 at p = 1.5), so the zeros near the real line move off
      it, upward, over the whole stretch where the circle tests are thin (they have room from p = 1.1 on).
+CZ4  the height they climb to, exact far out: the two end waves of F have equal powers at a = p, and the far one is
+     smaller by p^(1-p) (Watson's lemma at each end) and carries e^{-isp}; they cancel only where
+     p^(1-p) e^{p Im s} = 1, at the balance height h(p) = (p - 1) ln p / p. h(p) >= 0 for every p and is 0 only at
+     p = 1, where it is (p - 1)^2 to leading order: this is why c_k -> 1. Printed: Im S / h(p) for the followed zeros,
+     which barely moves with p and climbs toward 1 with k (0.82 to 0.90 at k = 1, 0.98 to 0.99 at k = 10).
 mpmath (25 digits); about four minutes; run by hand. CZ1 is a paper proof; CZ2 and CZ3 are numerical.
 """
 import mpmath as mp
@@ -64,3 +69,6 @@ if __name__ == "__main__":
     print("CZ3  the zero followed in p: Im S / (p - 1)^2")
     for k, out in Z:
         print("  k %2d  " % k + "  ".join("p %.4g: %.3f" % (p, mp.im(z)/(mp.mpf(p) - 1)**2) for p, z in out))
+    print("CZ4  the same zeros against the balance height: Im S / ((p - 1) ln p / p)")
+    for k, out in Z:
+        print("  k %2d  " % k + "  ".join("p %.4g: %.3f" % (p, mp.im(z)/((mp.mpf(p) - 1)*mp.log(p)/p)) for p, z in out))
