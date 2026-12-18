@@ -628,7 +628,7 @@ example := Moves.Limits.GammaHalfSteps.yield_middle_moment_bound_by_completed_sq
 -- move: yield close antiderivative of reciprocal | query | candidate | Moves.Limits.WallisSinePowers.yield_close_antiderivative_of_reciprocal
 -- Example (setting: G(s) = 1 + s², whose rate is 2s): the reciprocal 1/(1 + s²) has rate −2s/(1 + s²)², the rule behind the
 -- half-angle walk of the quarter circle; here its use on the angle rate 2/(1 + s²).
-example := Moves.Limits.WallisSinePowers.close_halfAngleRate
+example := Moves.Limits.WallisSinePowers.close_halfAngleRate (α := Rat)
 
 -- move: yield power sum monotone in argument for nonnegative coefficients | query | candidate | Moves.Limits.SinhOverArgument.yield_power_sum_monotone_in_argument_for_nonnegative_coefficients
 -- Example (setting: coefficients (1 − (−1)^(k+1))/(k+1)!, the series of sinh z / z): the power sum rises with z,
