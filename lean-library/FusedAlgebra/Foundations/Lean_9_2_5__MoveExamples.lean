@@ -560,7 +560,7 @@ example : Moves.Limits.AreaLog.areaUnderReciprocal 1 2 (by decide +kernel) (by d
 
 -- move: yield equal area under reciprocal by scaling both ends | query | candidate | Moves.Limits.AreaLog.yield_equal_area_under_reciprocal_by_scaling_both_ends
 -- (used on page 9.2.5.4.31 for log(x·y) = log x + log y)
-example : Moves.Limits.AreaLog.areaUnderReciprocal (3 * 1) (3 * 2) (by decide +kernel) (by decide +kernel) ≈
+example : Moves.Limits.AreaLog.areaUnderReciprocal (3 * 1 : Rat) (3 * 2) (by decide +kernel) (by decide +kernel) ≈
     Moves.Limits.AreaLog.areaUnderReciprocal 1 2 (by decide +kernel) (by decide +kernel) :=
   Moves.Limits.AreaLog.yield_equal_area_under_reciprocal_by_scaling_both_ends (by decide +kernel) (by decide +kernel) (by decide +kernel)
 

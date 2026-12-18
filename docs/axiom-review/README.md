@@ -31,7 +31,7 @@ Most axioms pass. The work left is in four places, ordered by how much each woul
 4. **Axiom 7a, and the named piece "a meeting is of two", could both be axiom 1 read on meetings.** If a meeting is a
    combined pick of two collections (1b, 1c), its record is a value of the same kind and there are only pairs.
    *Tested Dec 18 (round 13, [one joint zero](../../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md), Lean):* read that way, the record
-   groups for every k, the empty cell is its one zero, and 7a's rules hold. "Only pairs" fails if it means a record of
+   groups for every k, the empty cell is its one zero, and 7a's rules hold; for complex cells the lifted record is the tensor product of the lifted cells, so "same set" means same kind. "Only pairs" fails if it means a record of
    pairs alone: then the empty cell wipes the record out, so the side picks (1b) carry the zero. What stays assumed is
    that a meeting is the combined pick, so 7a would become that one line. No axiom has changed.
 

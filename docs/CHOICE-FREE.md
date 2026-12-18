@@ -345,14 +345,16 @@ their checked versions are in the library.
   numbers in unary) or reads a hypothesis whose type is a `Strictness`/`ProductInput` wrapper without unfolding it.
   Call sites on pages 31, 32, 33, 35, 42, 43, 46 and the move examples now say `Rat` where a bare numeral no longer
   fixes the field.
-- **Dec 18, 2026: our own provers across the library.** Every bare `grind` and `omega` outside the batch pages
-  (9.2.5.4.6 to 52) and the provers' own files was tried, step by step, against `constructive_ring` and
-  `constructive_linarith`; where one of them closed the goal, it took the old step's place. 2953 of 4335 steps changed,
-  in 188 files, and 1053 names came off the list (5555 on main before, 4502 after). The rest stay for now: goals the
-  two provers don't reach (case splits, facts about division and remainders, nonlinear steps), and files on core `Rat`,
-  whose own lemmas still reach choice, so those wait on the move to fractions. Three slow files
-  (`ShapeDirections`, `GravityProbeB`, `ChemStoichiometry`) and seven that hit Lean's recursion limit while being
-  tried were left as they were.
+- **Dec 18, 2026: boxes, logs and Γ of a number (batch B, pages 9.2.5.4.26 to 9.2.5.4.34).** No `grind`, `omega`,
+  `push_cast` or core `Rat` lemma is left on these pages: `constructive_linarith`, `constructive_ring` and
+  OrderedFieldFacts do the steps. Every piece whose upstream pages are already general is stated over the ordered-field
+  bundle: page 26 (box areas, rising times falling, the flat check) is wholly free of choice, its product order
+  (`bracket_mul_le_mul_of_nonneg`) now compares points directly instead of using page 19's slack move; and the fraction
+  pieces of pages 27 to 34 (grid sums, `pieceSum` splits, `cutPoint`, the by-parts grid and identities, the inverse
+  bounds behind Γ's numeric checks) moved too. What still reaches choice there stands on Rat pages upstream (the
+  number curves, Γ's fraction curve, exp, log and the fraction powers, pages 6 and 15 to 25). New general facts (max
+  and min under `maxOfLe`/`minOfLe`, four inverse bounds) wait in "To move to OrderedFieldFacts" sections on pages 26,
+  31, 33 and 34. Count: 232 names off the to-do list.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
