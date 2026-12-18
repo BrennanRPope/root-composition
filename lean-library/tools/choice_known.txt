@@ -4681,15 +4681,10 @@ Moves.Limits.e_equal_exp_one
 Moves.Limits.e_seven_places
 Moves.Limits.instArchimedeanRat
 Moves.Limits.expStart_one
-Moves.Limits.expSum_one
-Moves.Limits.expTerm_one
-Moves.Limits.expTerm_one_mul_fact
-Moves.Limits.exp_lo_zero_nonneg
 Moves.Limits.exp_mul_exp_neg_near_one
 Moves.Limits.exp_neg_one_four_places
 Moves.Limits.exp_one_six_places
 Moves.Limits.exp_one_sq_three_places
-Moves.Limits.exp_zero_equal_one
 Moves.Limits.half_le_one
 Moves.Limits.half_nonneg
 Moves.Limits.le_ceil_toNat
@@ -4700,7 +4695,6 @@ Moves.Limits.log_one_equal_zero
 Moves.Limits.log_ten_four_places
 Moves.Limits.log_three_halves_four_places
 Moves.Limits.log_two_four_places
-Moves.Limits.one_add_sq_le_exp_mul_exp
 Moves.Limits.one_sub_inv_le_log
 Moves.Limits.pi
 Moves.Limits.pi_fifty_places

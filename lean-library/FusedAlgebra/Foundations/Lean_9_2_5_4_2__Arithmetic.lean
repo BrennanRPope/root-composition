@@ -211,19 +211,26 @@ end Bracket
 
 /-! ## Uses -/
 
-theorem exp_lo_zero_nonneg (x : Rat) (hx : 0 ≤ x) : 0 ≤ (exp x).lo 0 := by
+section Uses
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.Archimedean α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
+theorem exp_lo_zero_nonneg (x : α) (hx : 0 ≤ x) : 0 ≤ (exp x).lo 0 := by
   simp only [exp, hx, ↓reduceDIte]
   show 0 ≤ expSum x (0 + expStart x)
-  exact Rat.le_trans (by simp [expSum] : (0 : Rat) ≤ expSum x 0) (expSum_mono hx (Nat.zero_le _))
+  exact OrderedFieldFacts.le_trans OrderedFieldFacts.le_refl (expSum_mono hx (Nat.zero_le _))
 
 /-- (1 + x)² ≤ eˣ · eˣ for x ≥ 0: 1 + x ≤ eˣ carried through the product, then **yield floor of limit by every
     upper bracket end** turns the fraction (1 + x)² into a number. -/
-theorem one_add_sq_le_exp_mul_exp (x : Rat) (hx : 0 ≤ x) :
+theorem one_add_sq_le_exp_mul_exp (x : α) (hx : 0 ≤ x) :
     ofRat ((1 + x) * (1 + x)) ≤ mulOfNonneg (exp x) (exp x) (exp_lo_zero_nonneg x hx) (exp_lo_zero_nonneg x hx) := by
-  have h := mulOfNonneg_le_mulOfNonneg (x := ofRat (1 + x)) (y := ofRat (1 + x))
-    (show (0 : Rat) ≤ 1 + x by grind) (show (0 : Rat) ≤ 1 + x by grind)
+  have h1 : (0 : α) ≤ 1 + x := by have := OrderedFieldFacts.zero_lt_one (α := α); constructive_linarith
+  exact mulOfNonneg_le_mulOfNonneg (x := ofRat (1 + x)) (y := ofRat (1 + x)) h1 h1
     (exp_lo_zero_nonneg x hx) (exp_lo_zero_nonneg x hx) (one_add_le_exp x hx) (one_add_le_exp x hx)
-  exact h
+
+end Uses
 
 /-- e² to three places, as a product of two numbers: 7.389 ≤ e · e ≤ 7.390 (e² = 7.38905…). -/
 theorem exp_one_sq_three_places :

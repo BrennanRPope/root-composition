@@ -260,34 +260,65 @@ end Bracket
 
 open CircleOp.E CircleOp.Cube
 
-theorem expTerm_one_mul_fact : ∀ k, expTerm (1 : Rat) k * (fact k : Rat) = 1
-  | 0 => by show (1 : Rat) * ((1 : Nat) : Rat) = 1; decide +kernel
+section Uses
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.Archimedean α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
+
+theorem expTerm_one_mul_fact : ∀ k, expTerm (1 : α) k * (fact k : α) = 1
+  | 0 => by
+    show (1 : α) * ((1 : Nat) : α) = 1
+    rw [Semiring.natCast_one]; constructive_ring
   | k + 1 => by
     have ih := expTerm_one_mul_fact k
-    have hk : ((k : Rat) + 1) ≠ 0 := by have := Rat.natCast_nonneg (a := k); grind
-    have hw : ((k : Rat) + 1) * ((k : Rat) + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ hk
-    show expTerm (1 : Rat) k * (1 * ((k : Rat) + 1)⁻¹) * (((k + 1) * fact k : Nat) : Rat) = 1
-    push_cast
-    rw [show expTerm (1 : Rat) k * (1 * ((k : Rat) + 1)⁻¹) * (((k : Rat) + 1) * (fact k : Rat))
-      = (expTerm (1 : Rat) k * (fact k : Rat)) * (((k : Rat) + 1) * ((k : Rat) + 1)⁻¹) by grind, ih, hw]
-    decide +kernel
+    have h0 : (0 : α) < (k : α) + 1 := by
+      have := OrderedFieldFacts.natCast_nonneg (α := α) (a := k); constructive_linarith
+    have hk : ((k : α) + 1) ≠ 0 := OrderedFieldFacts.ne_of_gt h0
+    have hw : ((k : α) + 1) * ((k : α) + 1)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ hk
+    show expTerm (1 : α) k * (1 * ((k : α) + 1)⁻¹) * (((k + 1) * fact k : Nat) : α) = 1
+    rw [OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_add, Semiring.natCast_one]
+    rw [show expTerm (1 : α) k * (1 * ((k : α) + 1)⁻¹) * (((k : α) + 1) * (fact k : α))
+      = (expTerm (1 : α) k * (fact k : α)) * (((k : α) + 1) * ((k : α) + 1)⁻¹) by constructive_ring, ih, hw]
+    constructive_ring
 
-theorem expTerm_one (k : Nat) : expTerm (1 : Rat) k = 1 / (fact k : Rat) := by
-  have h := expTerm_one_mul_fact k
-  have hf : (fact k : Rat) ≠ 0 := by
-    have := fact_pos k
-    have : (0 : Rat) < (fact k : Rat) := by exact_mod_cast this
-    grind
-  have hw : (fact k : Rat) * (fact k : Rat)⁻¹ = 1 := yield_equal_one_from_product_with_inverse .second _ hf
-  rw [Rat.div_def, Rat.one_mul]
-  calc expTerm (1 : Rat) k = expTerm (1 : Rat) k * ((fact k : Rat) * (fact k : Rat)⁻¹) := by rw [hw]; grind
-    _ = (expTerm (1 : Rat) k * (fact k : Rat)) * (fact k : Rat)⁻¹ := by grind
-    _ = (fact k : Rat)⁻¹ := by rw [h]; grind
+theorem expTerm_one (k : Nat) : expTerm (1 : α) k = 1 / (fact k : α) := by
+  have h := expTerm_one_mul_fact (α := α) k
+  have h0 : (0 : α) < (fact k : α) := (OrderedFieldFacts.natCast_pos (α := α)).mpr (fact_pos k)
+  have hw : (fact k : α) * (fact k : α)⁻¹ = 1 :=
+    yield_equal_one_from_product_with_inverse .second _ (OrderedFieldFacts.ne_of_gt h0)
+  rw [Field.div_eq_mul_inv]
+  calc expTerm (1 : α) k = expTerm (1 : α) k * ((fact k : α) * (fact k : α)⁻¹) := by rw [hw]; constructive_ring
+    _ = (expTerm (1 : α) k * (fact k : α)) * (fact k : α)⁻¹ := by constructive_ring
+    _ = 1 * (fact k : α)⁻¹ := by rw [h]
 
 /-- The series sum of exp at 1 is e's partial sum. -/
-theorem expSum_one : ∀ L, expSum (1 : Rat) L = rsum (fun k => 1 / (fact k : Rat)) L
+theorem expSum_one : ∀ L, expSum (1 : α) L = rsum (fun k => 1 / (fact k : α)) L
   | 0 => rfl
   | L + 1 => by rw [expSum, rsum, expSum_one L, expTerm_one]
+
+/-- exp 0 = 1 exactly: every bracket is [1, 1]. -/
+theorem exp_zero_equal_one : exp (0 : α) ≈ ofRat (1 : α) := by
+  rw [equal_ofRat_iff]
+  intro n
+  have t0 : ∀ k, expTerm (0 : α) (k + 1) = 0 := by
+    intro k; show expTerm (0 : α) k * (0 * ((k : α) + 1)⁻¹) = 0; constructive_ring
+  have s0 : ∀ L, expSum (0 : α) (L + 1) = 1 := by
+    intro L; induction L with
+    | zero => show (0 : α) + 1 = 1; constructive_ring
+    | succ L ih => rw [expSum, ih, t0]; constructive_ring
+  simp only [exp, OrderedFieldFacts.le_refl, ↓reduceDIte]
+  have h1 : 1 ≤ expStart (0 : α) := Nat.le_trans (Nat.le_succ 1) (Nat.le_add_left 2 _)
+  have hs : n + expStart (0 : α) = (n + expStart (0 : α) - 1) + 1 :=
+    (Nat.sub_add_cancel (Nat.le_trans h1 (Nat.le_add_left _ n))).symm
+  constructor
+  · show expSum (0 : α) (n + expStart (0 : α)) ≤ 1
+    rw [hs, s0]; exact OrderedFieldFacts.le_refl
+  · show 1 ≤ expSum (0 : α) (n + expStart (0 : α)) + 2 * expTerm (0 : α) (n + expStart (0 : α))
+    rw [hs, s0, t0]
+    exact (show (1 : α) = 1 + 2 * 0 by constructive_ring) ▸ OrderedFieldFacts.le_refl
+
+end Uses
 
 theorem expStart_one : expStart (1 : Rat) = 4 := by decide +kernel
 
@@ -305,26 +336,6 @@ theorem e_equal_exp_one : e ≈ exp (1 : Rat) := by
     show expSum (1 : Rat) (n + expStart (1 : Rat)) = s (n + 2 + 1)
     rw [expStart_one, expSum_one]; rfl
   rw [eq]; exact h2
-
-/-- exp 0 = 1 exactly: every bracket is [1, 1]. -/
-theorem exp_zero_equal_one : exp (0 : Rat) ≈ ofRat (1 : Rat) := by
-  rw [equal_ofRat_iff]
-  intro n
-  have t0 : ∀ k, expTerm (0 : Rat) (k + 1) = 0 := by
-    intro k; show expTerm (0 : Rat) k * (0 * ((k : Rat) + 1)⁻¹) = 0; grind
-  have s0 : ∀ L, expSum (0 : Rat) (L + 1) = 1 := by
-    intro L; induction L with
-    | zero => show (0 : Rat) + 1 = 1; decide +kernel
-    | succ L ih => rw [expSum, ih, t0]; decide +kernel
-  simp only [exp, show (0 : Rat) ≤ 0 by decide, ↓reduceDIte]
-  have hs : n + expStart (0 : Rat) = (n + expStart (0 : Rat) - 1) + 1 := by
-    have : 1 ≤ expStart (0 : Rat) := by unfold expStart; constructive_linarith
-    omega
-  constructor
-  · show expSum (0 : Rat) (n + expStart (0 : Rat)) ≤ 1
-    rw [hs, s0]; decide +kernel
-  · show 1 ≤ expSum (0 : Rat) (n + expStart (0 : Rat)) + 2 * expTerm (0 : Rat) (n + expStart (0 : Rat))
-    rw [hs, s0, t0]; decide +kernel
 
 /-! ## A number from cuts that never cross
 

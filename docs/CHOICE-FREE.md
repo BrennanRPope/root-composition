@@ -201,6 +201,10 @@ their checked versions are in the library.
   only `propext` and `Quot.sound`. `BracketComputableReal Rat` is the usual one; only core's fraction arithmetic under
   it still reaches choice. All 38 of the page's names came off. The plan's rename to constructive reals waits on
   Brennan's word.
+- **Dec 18, 2026: the last generic uses on pages 9.2.5.4.2 and 9.2.5.4.3.** exp 0 = 1, the terms and sums of exp
+  at 1, eˣ's first lower end being nonnegative and (1 + x)² ≤ eˣ · eˣ now hold in any ordered field. 6 names came off.
+  What stays on those pages is stated at fractions by nature (worked values to so many places, and e = exp 1, which
+  reads its starting step off core's fraction rounding).
 - **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
   facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
