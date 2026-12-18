@@ -376,7 +376,7 @@ result it leans on (Brennan, Dec 4, 2026, 21:31, on a call: "Corollaries. That s
 corollaries ... headed up by things ... that they lean on ... and then having like sub bullets ... underneath"; he left
 the sort itself to us: "I'm actually fine with you just managing it ... What I'm wanting to do is just tell a good
 story"). The headings run from the lowest, most central result up: first the operation itself (2.1, 2.2), then the
-mathematics it rebuilds (2.3 to 2.5), then the physics (2.6 to 2.11; 2.11, added last, sits under 2.8 to 2.10 in the story, since 2.9 and 2.10's corollary rest on it). A corollary is as much in the theory as a
+mathematics it rebuilds (2.3 to 2.5), then the physics (2.6 to 2.11; 2.11, added later, sits under 2.8 to 2.10 in the story, since 2.9 and 2.10's corollary rest on it). 2.12, the undo, was added last and belongs with 2.1 and 2.2 in the story: it is the operation itself, run backwards. A corollary is as much in the theory as a
 heading; it just isn't one of the load-bearing steps. Every item keeps its claim id and says how it stands: **Lean**
 (proved in Lean) or **checked** (checked numerically only). "Lean" means the item's ingredients are proved in Lean;
 the step from the axioms to the item is argued on its page, and is not yet one Lean theorem of the form "axioms imply
@@ -504,6 +504,54 @@ ours the derivation from own zero and locality, in core Lean, free of choice. Co
 tick as a turn (C121, section 1), complex values (2.9) and entanglement's threads (C98, under 2.10). Page:
 [4.4.29.32.1.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md).
 
+### 2.12 The undo: the operation run backwards (C145 · Lean; from axiom 1, nothing new assumed)
+
+A core result since Dec 18, 2026 (Brennan, in the main chat: "Make it a core result", to "Should I add the undo to the
+core results in the axioms page?"). It adds no second operation: the undo and the difference are both made from ∘ₖ
+and its zero alone, so the theory is still built on one operation. Brennan had the undo in his first version of the
+theory, about two decades ago, and "had trouble figuring out the best way to do it" (Dec 18 call): composing was
+deterministic, decomposing needed choices. This result says exactly where the choice is and where it is not.
+
+**Setting.** Any commutative semiring R (whole numbers, fractions, any number system the operation lives in) and any
+dial k ∈ R. An element a *carries an undo* when it comes with an element a⁻ and a proof that a ∘ₖ a⁻ = 0
+(`InvertibleOnDial k a`, with field `inverse`): the undo is something an element carries, not a formula, so nothing
+divides. The *difference* of a and a part b that carries an undo is a ⊖ₖ b = a ∘ₖ b⁻ (`differenceOnDial`).
+
+**Statement.** On every dial k:
+
+- **One undo, on both sides.** If a ∘ₖ b = 0 then b = a⁻, and a⁻ ∘ₖ a = 0
+  (`InvertibleOnDial.eq_inverse_of_comp_eq_zero`, `InvertibleOnDial.inverse_comp`); the undo of a⁻ is a, and the undo
+  of a ∘ₖ b is a⁻ ∘ₖ b⁻ (`InvertibleOnDial.symm`, `InvertibleOnDial.comp`).
+- **Removing a known part is deterministic.** For b that carries an undo, x ∘ₖ b = a holds exactly when x = a ⊖ₖ b
+  (`comp_differenceOnDial`, `eq_differenceOnDial_of_comp_eq`), and a ∘ₖ c = b ∘ₖ c gives a = b
+  (`InvertibleOnDial.cancel_right`).
+- **The wall has none.** The undo's slope is the reciprocal slope, (1 + k·a)(1 + k·a⁻) = 1
+  (`InvertibleOnDial.slope_mul_slope_inverse`), so where 1 + k·a = 0 no undo exists (`not_invertibleOnDial_at_wall`).
+
+*In plain words:* each element is a line y = (1 + k·a)x + a; its undo is the same line run backwards, its mirror
+across y = x. If you know one part of a composite, the rest is one answer. The only line with no way back is the flat
+one, the wall, which forgets x.
+
+- **On whole numbers** (corollary, core `Nat`): only 0 carries an undo, yet removing a known part is still
+  deterministic: x ∘ₖ b = a has a whole-number answer exactly when b ≤ a and 1 + k·b divides a − b, it is unique, and
+  it is x = (a − b)/(1 + k·b) (`eq_zero_of_invertibleOnDial_nat`, `exists_comp_eq_iff_nat`, `comp_right_cancel_nat`,
+  `eq_div_of_comp_eq_nat`).
+- **On fractions, off the wall** (corollary): a⁻ = −a/(1 + k·a) and a ⊖ₖ b = (a − b)/(1 + k·b)
+  (`inverse_ofSlopeNeZero_eq_div`, `differenceOnDial_ofSlopeNeZero_eq_div`); on any ring a reciprocal of the slope
+  gives the undo with no division (`InvertibleOnDial.ofSlopeInverse`). On dial 1 these are page 0.1's circle inverse
+  and circle subtraction, which are now this result's k = 1 case (`circInv_eq_inverse_on_dial_one`,
+  `msub_eq_difference_on_dial_one`).
+
+**Bounds kept.** Splitting a value with no part known is not determined by ∘ₖ: over fractions every value splits once
+for each x picked, as x ∘ₖ (a ⊖ₖ x). On whole numbers the split into parts that split no further is unique on dials 0,
+1 and 2 and fails from dial 3 up (110 = 2 ∘₄ 12 = 5 ∘₄ 5;
+`WholeNumberDial.every_irreducible_is_prime_on_dial_iff_le_two`, page 7.4.5). So the choice lives in one place, and
+the deterministic undo needs the part to be known; recording the parts when composing (the append-only log, 2.7)
+supplies it. *Originally from* the quasi-inverse of ring theory (the circle operation, Perlis 1942, Jacobson 1945)
+and the inverse of a formal group law; carried-as-data inverses are Mathlib's `Invertible`. Ours: one undo for every
+dial and number system carried as a field, and whole-number removal in the same closed form as the fractional one, in
+core Lean, free of choice and of real numbers. Page: [0.1.8](../topics/0__trunk/0_1_8__undo/README.md).
+
 The full list, with every theorem, is [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](../lean-library/THEOREMS.md).
 
 ## One job each: what holds up the math axioms and core results
@@ -551,6 +599,7 @@ its count; grey physics pieces hold up only the reading of number systems in phy
 | 2.3 number systems (C115) | 3: axioms 1a to 1c, through `plane_lift` | Done Dec 17 (Brennan: "Split it"). The claims table used to list 8: flagged axiom 6, the "hand-written join" and three physics results (speeds C10, jets C33, the light wall C114) as well. The Lean file uses none of them, so the math result is now derived, and those five hold up the separate reading *Number systems in physics* (C144), which imports 2.3 in Lean. |
 | 2.4 sets (C117, C118) | 3: the same chain (C117 compares dial 1 with dial 0, so it uses 1c) | The heading needs nothing more. Its Mathlib corollaries add the library (above); moving the two finite ones into core Lean would bring them to 3 as well. |
 | 2.5 Fourier (C109) | 3 plus one theorem input for the proved form; the integral form and the mod-p cycle add three cited or checked pieces | Primitive roots from whole-number work would remove one piece. The integral form stays a checked limit. |
+| 2.12 the undo (C145) | 3: axioms 1a to 1c, through ∘ₖ and its zero only | Nothing to cut: the undo is defined by the operation, not added to it. Its whole-number split bound quotes page 7.4.5, proved there. |
 
 So the math side is in better shape than the physics side: every heading stands on axiom 1's one chain, and what sits
 above three is either a library (Mathlib), a limit to continuous numbers, or a record that lists more than the proof

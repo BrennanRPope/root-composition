@@ -19,10 +19,10 @@ CORE = {
     'C33': 'the jet', 'C109': 'Fourier', 'C115': 'moves pick the\nnumber system', 'C117': 'set product =\ncross term', 'C118': 'power sets\ncompose', 'C69': 'space stretches\nwith clocks', 'C70': 'price of energy\n= clock rate',
     'C23': 'levels,\nsignatures', 'C47': 'one complex\ndial = 1 + 3', 'C61': 'Feynman\nweight', 'C82': 'values are\ncomplex',
     'C98': 'entanglement', 'C108': 'tensor product\n(partly derived)', 'C44': 'spin\nnetworks', 'C60': 'collapse as\nbookkeeping',
-    'C48': 'graphics fluid\n= NS',
+    'C48': 'graphics fluid\n= NS', 'C120': 'two cells:\ntensor product', 'C121': 'a pull is\na meeting', 'C145': 'the undo',
 }
 # The headings of docs/AXIOMS.md section 2 (Dec 4, 2026 sort); every other core row is a corollary under one of them.
-HEADINGS = {'C01', 'C02', 'C05', 'C06', 'C115', 'C117', 'C109', 'C10', 'C114', 'C28', 'C29', 'C69', 'C82', 'C47', 'C108'}
+HEADINGS = {'C01', 'C02', 'C05', 'C06', 'C115', 'C117', 'C109', 'C10', 'C114', 'C28', 'C29', 'C69', 'C82', 'C47', 'C108', 'C120', 'C121', 'C145'}
 LIMITS = {
     'C107': 'local k is\nonly units', 'C13': 'no curvature from\na dial by place', 'C67': 'no braids',
     'C31': 'no rung composes\nunder boosts', 'C20': 'halving by join,\nnot iteration', 'C35': 'a dial that pushes\nback: no arrow', 'C116': 'no grouped home\nfor octonions',
