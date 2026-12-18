@@ -195,7 +195,7 @@ theorem fall_between (j : Nat) :
     have m := Rat.mul_le_mul_of_nonneg_left b hc
     generalize (2 * ((j + 1 : Nat) : Rat) + 1)⁻¹ = S at *
     generalize ((j + 1 : Nat) : Rat) + 1 / 2 = c at *
-    generalize (log _ _).hi n = H at *
+    generalize (log (α := Rat) _ _).hi n = H at *
     have e : c * (2 * S * (1 + S * S * 3⁻¹)) = (c * (2 * S)) * (1 + S * S * 3⁻¹) := by grind
     rw [e, hhalf] at m
     grind
@@ -208,7 +208,7 @@ theorem fall_between (j : Nat) :
     rw [cast_succ' (j + 1)]
     generalize (2 * ((j + 1 : Nat) : Rat) + 1)⁻¹ = S at *
     generalize ((j + 1 : Nat) : Rat) + 1 / 2 = c at *
-    generalize (log _ _).lo n = H at *
+    generalize (log (α := Rat) _ _).lo n = H at *
     generalize (12 * ((j + 1 : Nat) : Rat))⁻¹ - (12 * (((j + 1 : Nat) : Rat) + 1))⁻¹ = W at *
     have e : c * (2 * S * (1 + W)) = (c * (2 * S)) * (1 + W) := by grind
     rw [e, hhalf] at m
