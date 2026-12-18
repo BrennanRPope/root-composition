@@ -21,7 +21,7 @@ reading, not a new theorem). No Lean was compiled in this pass (no Lean on this 
 The polar view genuinely changes five families and leaves the rest as they were.
 
 - **Gets simpler or unifies:** the core operation (composing is adding radii, and the flip disappears), the rungs (each
-  rung is one more radius taken), the quadratic dial (it is the choice between an angle and a radius, and the
+  rung is one more radius taken), the determinant dial (it is the choice between an angle and a radius, and the
   composition-shape line counts angles 2 → 1 → 0), the swap rule (precession, the cube's face weights and Planck's
   constant become one area law), statistics (each model has its own shape), quantum correlations (round in the usual
   coordinates, straight in angle coordinates) and Lee–Yang (every zero sits at radius 0).
@@ -30,7 +30,7 @@ The polar view genuinely changes five families and leaves the rest as they were.
 - **Unchanged:** Navier–Stokes, the Newton's G lead, curved space by counting, Hopf invariant one, Kummer–Wilson.
 - **Harder, or no help:** Fermat. In radius coordinates every Fermat curve looks like the same line shrunk by n,
   so everything that makes Fermat hard sits in the angles.
-- **Opens a lead:** after the literature pass (section 10), the strongest is that **our quadratic dial (the plane dial) is Hirzebruch's
+- **Opens a lead:** after the literature pass (section 10), the strongest is that **our determinant dial (the plane dial) is Hirzebruch's
   two-parameter genus**, which joins the dial and the swap rule through one number q and hands both a large known
   theory. Entropy as a shape (section 6b) turned out to be already known in its sign form (Hernández-Cuenca, Hubeny
   and Jia), so it is now a picture, not a lead.
@@ -46,7 +46,7 @@ independent switches: the core operation and independent events.*
 |---|---|---|
 | 1 Core law and its algebra (374) | **Cube** | 1 + (a∘b∘c) has one term per corner; independent axes, one switch each |
 | 2 Rungs, height, calculus (352) | **Half-line, read again and again** | each rung is one more logarithm of the same axis |
-| 3 Quadratic dial, composition shapes (576) | **Conics: circle, parabola, hyperbola** | "radius 1" is a circle when the axis is an angle, a hyperbola when it is a radius |
+| 3 Determinant dial, composition shapes (576) | **Conics: circle, parabola, hyperbola** | "radius 1" is a circle when the axis is an angle, a hyperbola when it is a radius |
 | 4 Swap rule: precession, curvature (153) | **Sphere, plane, saddle** | the turn around a loop is curvature × area |
 | 5 Corners, shapes, counting (468) | **Generalized permutohedra** | one weight per corner slides between simplex, cube, associahedron, permutohedron |
 | 6 Probability, information, heat (508) | **Simplex** (one outcome of many); **cube** (independent events); **elliptope** (quantum correlations) | probabilities sum to 1; independence multiplies; quantum correlations sit between the local polytope and the cube |
@@ -99,7 +99,7 @@ by the Écalle–Voronin horn coefficient, as that page found.
 **Already known:** iterated logarithms, Abel and Fatou coordinates. **Verdict: simpler; it reorganizes the height-flow
 results but adds nothing to them.**
 
-## 3. Quadratic dial: an angle or a radius (gets simpler, unifies)
+## 3. Determinant dial: an angle or a radius (gets simpler, unifies)
 
 ![Count of angles](figures/fig3-count-of-angles.png)
 
@@ -143,7 +143,7 @@ The polar view puts three things in one slot, the angle part:
    position and momentum, and the swap phase per unit area tends to 1, that is 1/ħ in these units (D4: 0.9894 at
    j = 5, 0.9998 at j = 320).
 
-So "swapping costs a turn proportional to area" covers the quadratic dial d (curved space), the face weight q (solitons)
+So "swapping costs a turn proportional to area" covers the determinant dial d (curved space), the face weight q (solitons)
 and ħ (quantum phase space). The sphere-to-plane step is the Inönü–Wigner contraction of rotations to the Heisenberg
 group (Holstein–Primakoff), which is known.
 
@@ -323,8 +323,8 @@ built on what we found; then whether the super logarithm falls out of a differen
 one shape to another. Checks in `literature/`: `genus_check.py` (all 20 genus values match), `tf_check.py` (357 of
 357), `superlog_shapes.py` (flow identities exact in sympy), `rigidity_check.py`.*
 
-**Spoken result.** The strongest lead is that our quadratic dial is a well-known object in topology, Hirzebruch's
-two-parameter genus, and through it the quadratic dial and the swap rule turn out to be one number. The super logarithm
+**Spoken result.** The strongest lead is that our determinant dial is a well-known object in topology, Hirzebruch's
+two-parameter genus, and through it the determinant dial and the swap rule turn out to be one number. The super logarithm
 does not fall out of any single shape: every shape in the polar system has a simple ruler, and the rungs between
 whole heights match no shape past the third term. It falls out of the change from one shape to the next, done a
 fractional number of times, and what makes that unique is the pinch point at zero, which is known math.
@@ -334,9 +334,9 @@ fractional number of times, and what makes that unique is the pinch point at zer
 *Figure 17. Each simplification, what is already known and by whom, what is close or ours, and whether it opens a
 lead.*
 
-### 10a. The quadratic dial is Hirzebruch's two-parameter genus (lead)
+### 10a. The determinant dial is Hirzebruch's two-parameter genus (lead)
 
-![Quadratic dial is a genus](figures/fig14-plane-dial-is-a-genus.png)
+![Determinant dial is a genus](figures/fig14-plane-dial-is-a-genus.png)
 
 *Figure 14. Left: the plane-dial map, with the named genera at their points. Middle: where q = β/α lands for each
 dial; angle dials put it on the unit circle. Right: the six staircase paths of Gr(2,4), weighted q^area; their sum is
@@ -451,7 +451,7 @@ P. Walker, Math. Comp. 1991; G. Pólya, 1969; P. Tempesta (group entropies).
 
 ## Leads, ranked on their own merits (updated after the literature pass)
 
-1. **The quadratic dial is a genus** (section 10). Worth following: it gives our dial and our swap rule one known home,
+1. **The determinant dial is a genus** (section 10). Worth following: it gives our dial and our swap rule one known home,
    with rigidity and fixed-point formulas we can use, and makes testable predictions about face weights.
 2. **Swap equals area** (4). Now folded into lead 1: the swap rule's q is the dial's ratio of roots.
 3. **Pair weights as heights** (5). Smaller, and close to Kodama–Williams; the open question is resonant solitons.
@@ -460,7 +460,7 @@ P. Walker, Math. Comp. 1991; G. Pólya, 1969; P. Tempesta (group entropies).
 
 ## Next (offered, not started)
 
-- Lean: the quadratic dial's logarithm gives CP^n the value q-number (one series identity).
+- Lean: the determinant dial's logarithm gives CP^n the value q-number (one series identity).
 - Check the plane-dial genus on partial flag varieties against our face weights (q-multinomials).
 - Lean (Mac Studio): A2 (flip leaves the radius alone), B2 (rung 3 after two radii), E5 (top corner = I3), E6 (the
   cyclic inequality's corner coefficients). All are short identities.

@@ -40,7 +40,7 @@
   "100": 7.863559322033898e+121,
   "10000": 7.863559322033897e+119
  },
- "F8 the quadratic dial d, read as a curvature with units, is the only dial that could carry a length; its real value (Lambda) gives G ~1e122 too big": {
+ "F8 the determinant dial d, read as a curvature with units, is the only dial that could carry a length; its real value (Lambda) gives G ~1e122 too big": {
   "pass": true,
   "info": "G from d = 2.6e+121 (true value 1 in Planck units)"
  },

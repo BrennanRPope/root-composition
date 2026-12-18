@@ -26,7 +26,7 @@ table{border-collapse:collapse;font-size:14.5px;width:100%} th,td{border-bottom:
 strong{color:inherit}
 </style></head><body>
 <header><span class="tag">DRAFT · Nov 26, 2026</span><h1>The dials, named</h1>
-<p>Root Composition Theory. Homothety k, quadratic dial d (curvature read as −Δ/4), ℓp exponent p, cubic form C, odds t and similarity ratio r go in; the growth degree β is a setting; holonomy, dimension and curvature come out. One name per dial, with who found it and when.</p></header>
+<p>Root Composition Theory. Homothety k, determinant dial d (curvature read as −Δ/4), ℓp exponent p, cubic form C, odds t and similarity ratio r go in; the growth degree β is a setting; holonomy, dimension and curvature come out. One name per dial, with who found it and when.</p></header>
 <main><article><h1>DRAFT · The dials, named from affine geometry and their own fields</h1>
 <p><strong>DRAFT, Nov 26 2026.</strong> Part of Root Composition Theory (repo: root-composition).
 Asked for by Brennan: rename the dials "now that we know them better, preferring their existing names", names that are
@@ -64,7 +64,7 @@ No new letter is added, so nothing looks like k.</p>
 </tr>
 <tr>
 <td>plane dial d</td>
-<td><strong>quadratic dial</strong> (d keeps its letter; the curvature is a reading of k and d)</td>
+<td><strong>determinant dial</strong> (d keeps its letter; the curvature is a reading of k and d)</td>
 <td><strong>d</strong>; curvature = −Δ/4 = d − k²/4, with the discriminant Δ = k² − 4d (curvature = d when k = 0)</td>
 <td>Each setting is one conic. Δ &lt; 0 ellipse, Δ = 0 parabola, Δ &gt; 0 hyperbola, smoothly through zero.</td>
 <td>Euler's affine curves (1748); Transon's affine normal (1841); Cayley (1859) and Klein (1871) for the measure; Blaschke (1923), conics are the curves of constant affine curvature; Coleman–McGuinness's d (1991)</td>
@@ -109,7 +109,7 @@ no formula takes one as an input where the base dials would do.</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>Base dials:</strong> homothety k, quadratic dial d, ℓp exponent p, cubic form C; the odds t (one per element) and the similarity ratio r (one per piece), section 6</td>
+<td><strong>Base dials:</strong> homothety k, determinant dial d, ℓp exponent p, cubic form C; the odds t (one per element) and the similarity ratio r (one per piece), section 6</td>
 <td>discriminant Δ = k² − 4d; curvature −Δ/4 = d − k²/4; the conic's type; the Pick invariant J</td>
 </tr>
 <tr>
@@ -149,7 +149,7 @@ multiplying by the plane number ε is a scaling (the homothety part, k/2) plus a
 <p><strong>Why this name.</strong> "Homothety" says what k does in one word, in the language of shapes, and it is the word Chasles
 coined for exactly this: his 1827–28 paper is about homothetic conics. <strong>Known:</strong> all of it. <strong>Ours:</strong> using it as the
 dial's name, and the observation that the wall is the centre.</p>
-<h2>2. d is the quadratic dial; the curvature is −Δ/4</h2>
+<h2>2. d is the determinant dial; the curvature is −Δ/4</h2>
 <ul>
 <li><strong>Each setting is a conic (from <code>conics/</code>).</strong> The setting (k, d) is the conic x² + kxy + dy² = y, and its chord rule
   is our operation.</li>
@@ -211,7 +211,7 @@ the shape dial as this quantity (simplex page, section 7).</p>
 <p>Brennan asked: "Are there any other transformations from affine geometry that we should incorporate?" Checks:
 <code>checks_more.py</code> → <code>checks_more_output.txt</code>, <strong>23 of 23 pass</strong>.</p>
 <p><strong>Verdict.</strong> One adds something real: <strong>centro-affine geometry</strong> (maps that keep one point fixed). It gives the
-curvature −Δ/4 exactly, with no 2^(4/3), and it shows the quadratic dial choosing between rotation, shear and squeeze. Projective
+curvature −Δ/4 exactly, with no 2^(4/3), and it shows the determinant dial choosing between rotation, shear and squeeze. Projective
 geometry is too coarse to name a dial, because it treats every conic as the same, but it gives two good readings of Δ.
 The rest of the affine group is already in our dials.</p>
 <div class="scroll"><table>
@@ -231,7 +231,7 @@ The rest of the affine group is already in our dials.</p>
 <tr>
 <td><strong>Rotation, shear, squeeze</strong></td>
 <td>Multiplying by a unit plane number keeps area and turns: a rotation when Δ &lt; 0, a shear when Δ = 0, a squeeze when Δ &gt; 0 (CA3).</td>
-<td><strong>Yes, as a unification.</strong> Shear and squeeze already appear across our notes; they are the quadratic dial at zero and below. No new dial.</td>
+<td><strong>Yes, as a unification.</strong> Shear and squeeze already appear across our notes; they are the determinant dial at zero and below. No new dial.</td>
 </tr>
 <tr>
 <td><strong>Equi-affine</strong> (keep area)</td>
@@ -272,7 +272,7 @@ disk, so the line at infinity is the dashed circle; conjugation as a slanted mir
   carries no information about the dial. The curvature is what matters.</li>
 <li><strong>What this changes.</strong> The curvature −Δ/4 is best read as the centro-affine curvature of the unit circle |z| = 1,
   with the chord conic's equi-affine curvature 2^(4/3)·(−Δ/4) as the second reading. The letters stay k and d. Rotation,
-  shear and squeeze are the words for the three kinds of turn the quadratic dial makes.</li>
+  shear and squeeze are the words for the three kinds of turn the determinant dial makes.</li>
 </ul>
 <p><strong>Known:</strong> centro-affine curvature, its formula det(z′, z″)/det(z, z′)³ and that central conics have constant
 centro-affine curvature (Olver's notes; Mayer and Myller 1933; Țițeica's centro-affine surfaces 1907); Laguerre's
@@ -325,7 +325,7 @@ says which.</p>
 <td><strong>holonomy</strong></td>
 <td><strong>ω</strong></td>
 <td>reading (output)</td>
-<td>The turn picked up going round a loop, equal to curvature × enclosed area. In the order dial it is the oriented area a e − b c between two moves, which is exactly what makes order matter (W1). For boosts, tan(ω/2) = d(u × v)/(1 − d u·v) at k = 0, read off the quadratic dial and two directions (W2).</td>
+<td>The turn picked up going round a loop, equal to curvature × enclosed area. In the order dial it is the oriented area a e − b c between two moves, which is exactly what makes order matter (W1). For boosts, tan(ω/2) = d(u × v)/(1 − d u·v) at k = 0, read off the determinant dial and two directions (W2).</td>
 <td>Gauss's curvature × area for triangles (1827), Bonnet (1848); Grassmann's oriented area (1844); Thomas (1926) and Wigner (1939) for boosts; Cartan's holonomy (1926); Weyl's form of the Heisenberg relations (1927)</td>
 </tr>
 </tbody>
@@ -372,12 +372,12 @@ holonomy measures.</em></p>
 </tr>
 <tr>
 <td>d (as a dimension)</td>
-<td>the quadratic dial d</td>
+<td>the determinant dial d</td>
 <td>dimension is D (Mandelbrot's letter) in <code>zoom-dial/</code> and <code>fractal-dials/</code></td>
 </tr>
 <tr>
 <td>d (as a shift)</td>
-<td>the quadratic dial d</td>
+<td>the determinant dial d</td>
 <td>the order dial's second shift is e</td>
 </tr>
 <tr>
@@ -407,7 +407,7 @@ translations as the dilatations. The same one-parameter law reached us from four
 group laws (1991, the letter c), and the q-sum x ⊕_q y = x + y + (1 − q)xy written as an operation by Borges (preprint
 2003, Physica A 2004) and, independently, Nivanen, Le Méhauté and Wang (Rep. Math. Phys. 52, 2003). In that notation
 k = 1 − q.</p>
-<p><strong>d, the quadratic dial (curvature −Δ/4).</strong> Euler (1748) named "affine" the curves related by transformations more general than
+<p><strong>d, the determinant dial (curvature −Δ/4).</strong> Euler (1748) named "affine" the curves related by transformations more general than
 similarities. Transon (1841) found the affine normal of a curve, the first result of affine differential geometry. Cayley
 (1859) and Klein (1871) built distance from a fixed conic, which is our ruler. Pick (around 1906) and Blaschke's school
 made the invariants systematic; Blaschke's <em>Vorlesungen über Differentialgeometrie II: Affine Differentialgeometrie</em>
@@ -507,7 +507,7 @@ differentials. Frits Zernike's trefoil (1934) is the optics bridge.</p>
 <td>k for a homothety's ratio (Encyclopedia of Mathematics, Wikipedia); ours is the rate, and the ratio is 1 + ka. Sugeno wrote this same law with λ.</td>
 </tr>
 <tr>
-<td>quadratic dial</td>
+<td>determinant dial</td>
 <td>d, read as −Δ/4</td>
 <td>k for the curvature of a plane curve, κ for the general-affine curvature (Encyclopedia of Mathematics); Olver writes κ for centro-affine curvature. Δ is the usual discriminant of a quadratic form.</td>
 </tr>

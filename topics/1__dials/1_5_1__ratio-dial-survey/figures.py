@@ -207,9 +207,9 @@ for name, val in (("r = 2", lg(2)), ("r = e", 1), ("r = 6", lg(6)), ("r = e^(9/5
     ax.annotate(name, (val, val/3), xytext=(-70, 4) if name == "r = 6" else (6, -18), textcoords="offset points", fontsize=12)
 ax.axhline(0.6, color=ORANGE, ls="--"); ax.text(0.05, 0.62, "gravity's two-loop 3/5 (one scheme)", color=ORANGE, fontsize=12)
 ax2 = ax.twiny(); ax2.set_xlim(ax.get_xlim()); ticks = [0, 0.5, 1, 1.5, 2, 2.5]
-ax2.set_xticks(ticks); ax2.set_xticklabels([f"{(1 - t)/4:.2f}" for t in ticks]); ax2.set_xlabel("the same rho from the quadratic dial: d / k^2")
+ax2.set_xticks(ticks); ax2.set_xticklabels([f"{(1 - t)/4:.2f}" for t in ticks]); ax2.set_xlabel("the same rho from the determinant dial: d / k^2")
 ax.set_xlabel("ln r (e-folds per height step)"); ax.set_ylabel("two-loop number rho"); ax.legend(frameon=False, loc="lower right")
-ax.set_title("The clock is the quadratic dial in disguise (for rho)", pad=12)
+ax.set_title("The clock is the determinant dial in disguise (for rho)", pad=12)
 save(fig, "fig7-C6-clock.png")
 
 # ---------------------------------------------------------------- complex dimensions

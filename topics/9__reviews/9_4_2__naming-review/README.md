@@ -35,7 +35,7 @@ The names mostly fit the work. It is an algebra, "theory" is earned in the mathe
 | hypernatural logarithm and exponential | **Adjust** | `e/README.md`, `named-functions/` | "Hypernatural numbers" (*ℕ) are a standard object in nonstandard analysis (Di Nasso and others), so the word will be misread. It replaced "supernatural" on Nov 26, which clashed with the super-logarithm. A plain option that says what it is: "height-s logarithm ln_s" and "height-s exponential". At minimum, add a collision row. |
 | wall −1/k | Keep, gloss it | `names-review/README.md` glossary | It is the absorbing element: a ∘ₖ (−1/k) = −1/k for every a. One glossary line. |
 | k, homothety dial | Keep | `affine-names/` | Standard affine name; k on the quantity being composed (`names-review/` item 2). |
-| d, quadratic dial | Keep | Coleman–McGuinness 1991 | Their letter, their sign. The extended law's "c" from the bridges study is this same d. |
+| d, determinant dial | Keep | Coleman–McGuinness 1991 | Their letter, their sign. The extended law's "c" from the bridges study is this same d. |
 | p, ℓp exponent | Keep | `shape-dial-survey/` | Standard. On prime pages p is a prime; context separates them, but one collision row would help. |
 | t odds, r similarity ratio, q order dial | Keep | `dial-map`, `fractal-dials/`, `order-dial/` | r is Hutchinson's and Moran's word; q matches the quantum plane yx = q·xy; the old q = k + 1 is already retired. |
 | C, cubic form (derived from k and d) | Keep | `dial-map` | Fubini–Pick cubic form; already marked derived, so it is not one of the seven dials. |

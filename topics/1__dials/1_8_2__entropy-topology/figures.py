@@ -87,7 +87,7 @@ ax[0].legend(loc='upper left', fontsize=8)
 fig.suptitle('The circle degree is how many half-turns the image makes; fixed points (where the curve meets a grey diagonal) have index +1 (green, attracting) or −1 (red, repelling), and they add to L = 1 − degree', fontsize=10)
 save(fig, 'fig2-degree-lefschetz.png')
 
-# ---- fig 3: Conley-Morse graph along the quadratic dial ----
+# ---- fig 3: Conley-Morse graph along the determinant dial ----
 fig, ax = plt.subplots(figsize=(9, 4.6))
 for dd in np.linspace(-1, 1, 81):
     S, R, K, edges = morse_graph(lambda u, v: dial_power_h(u, v, 1, dd, 2), ncell=900, samples=12)
@@ -100,7 +100,7 @@ for dd in np.linspace(-1, 1, 81):
 ax.axvline(.25, color='k', ls='--', lw=1); ax.text(.26, 2.9, 'wall d = 1/4 (Δ = 0)')
 ax.text(-0.95, 2.85, 'green: attractors = real zeros of 1 + x + dx²\nred: repeller at 0', fontsize=9)
 ax.text(.45, 1.4, 'one Morse set:\nthe whole circle;\nits Conley index is\nH₁(S¹) with the map ×2', color=BL, backgroundcolor='white')
-ax.set_xlabel('quadratic dial d   (k = 1)'); ax.set_ylabel('point of RP¹ (angle θ, x = tan θ)')
+ax.set_xlabel('determinant dial d   (k = 1)'); ax.set_ylabel('point of RP¹ (angle θ, x = tan θ)')
 ax.set_title('Conley–Morse graph of x ∘ x on a 2000-cell grid (k = 1):\nthe real zeros are the stable Morse sets until they leave the line at d = 1/4')
 save(fig, 'fig3-morse-graph-dial.png')
 

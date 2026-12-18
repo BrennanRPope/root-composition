@@ -235,7 +235,7 @@ def fig3():
     ax.text(0, -1.25, "Δ = 0\none double wall\n(addition in\ndisguise)", ha="center", va="top", fontsize=9.5)
     ax.text(2.55, -1.25, "Δ > 0\ntwo walls\n(relativity,\nscreening)", ha="center", va="top", fontsize=9.5)
     ax.set_xlim(-3.8, 3.9); ax.set_ylim(-3.0, 1.5); ax.set_aspect("equal"); ax.axis("off")
-    ax.set_title("(c) The quadratic dial d adds the plane law; the sign of\nΔ = k² − 4d sorts every law into three kinds.", fontsize=11.5)
+    ax.set_title("(c) The determinant dial d adds the plane law; the sign of\nΔ = k² − 4d sorts every law into three kinds.", fontsize=11.5)
     fig.suptitle("Root Composition Theory = the fused algebra (one centre) + curvature + maps with different centres",
                  fontsize=14, weight="bold", y=1.03)
     save(fig, "fig3-one-centre-two-centres.png")
@@ -267,7 +267,7 @@ def fig4():
         ax.text(x + off[0], y + off[1], lab, fontsize=9.6)
     ax.set_xlim(-3, 3); ax.set_ylim(-3, 3)
     ax.axhline(0, color="#ccc", lw=0.8); ax.axvline(0, color="#ccc", lw=0.8)
-    ax.set_xlabel("homothety k"); ax.set_ylabel("quadratic dial d")
+    ax.set_xlabel("homothety k"); ax.set_ylabel("determinant dial d")
     ax.set_title("The (k, d) plane: every law (a + b + k·ab)/(1 − d·ab) is one point\n"
                  "(the classification is Coleman–McGuinness 1991; the placements are from landscape/)", fontsize=12)
     save(fig, "fig4-kd-plane.png")

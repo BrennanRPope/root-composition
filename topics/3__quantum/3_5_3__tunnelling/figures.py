@@ -144,7 +144,7 @@ ax[1].axhline(0, color=GREY, lw=0.6)
 ax[1].set_xlabel("loop phase φ"); ax[1].set_ylabel("radians")
 ax[1].set_title("(b) the twist: the phase beyond the parts is half the\n triangle's area (holonomy ω, Wigner's angle)", fontsize=10)
 ax[1].legend(fontsize=8, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=3)
-fig.suptitle("Fig 3. Fixed phase: the edges read the quadratic dial d = K; the twist reads the holonomy", fontsize=11)
+fig.suptitle("Fig 3. Fixed phase: the edges read the determinant dial d = K; the twist reads the holonomy", fontsize=11)
 fig.tight_layout(); fig.savefig("figures/fig3-edges-and-twist.png", dpi=150); plt.close(fig)
 
 # ---------------------------------------------------------------- Fig 4: Legendre ladder and Legendre's K

@@ -141,7 +141,7 @@ laws (k and d together), where maps are Möbius rather than straight lines and c
 ## 3. Build 2: what "discriminant 4" means on the Carnot parabola
 
 The Carnot page placed the heat-type low-dissipation engines (Schmiedl and Seifert's η_C/(2 − γη_C)) on the parabola
-d = k²/4 − 1 and left one question open: does "discriminant 4" mean anything physical? Read with the quadratic dial from
+d = k²/4 − 1 and left one question open: does "discriminant 4" mean anything physical? Read with the determinant dial from
 the derived-dial catalogue, −Δ/4, the parabola is the leaf of **curvature exactly −1** (check C1).
 
 That has a plain physical meaning. In the cascade coordinate β = ln(T_hot/T_cold), each of these efficiencies obeys

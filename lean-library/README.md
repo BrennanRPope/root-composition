@@ -351,7 +351,7 @@ in the code, `κ` keeps its existing local meanings (the k dial in `Behaviour`, 
 | Prose name (old name) | Symbol | In the Lean code |
 |---|---|---|
 | homothety dial (k dial) | k | `k` in `circK k a b` (notation `a ◯[k] b`; prose a ∘ₖ b; `wAdd` before 1.0) |
-| quadratic dial (plane dial) | d; the curvature is read as −Δ/4 = d − k²/4, with Δ = k² − 4d | `d` |
+| determinant dial (plane dial) | d; the curvature is read as −Δ/4 = d − k²/4, with Δ = k² − 4d | `d` |
 | ℓp dial (roundness dial) | p | not in the library yet |
 | cubic-form dial (shape dial) | C | not in the library yet |
 | odds (per-element dial) | t; the chance t/(1 + t) is a reading | `t`, `s` in `PowersetDials`, `DialSurvey` |

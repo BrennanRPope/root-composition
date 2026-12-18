@@ -18,6 +18,6 @@ PASS D1 every start within 1e-3 of the figure-eight stays within 50x its distanc
 PASS D2 every start near the H-H and complex-unstable orbits leaves, at all four radii
 PASS E1 Greene's residue of each pair squares by the logistic rule R -> 4R(1 - R) (curated orbits)
 PASS E2 iterating an elliptic pair is the tangent law (d = +1) on x = tan(theta/2); a hyperbolic pair is velocity addition (d = -1) on x = tanh(mu/2)
-PASS E3 a pair's index factor sign(2 - trace) = sign of its quadratic dial d: + for elliptic, - for hyperbolic
+PASS E3 a pair's index factor sign(2 - trace) = sign of its determinant dial d: + for elliptic, - for hyperbolic
 
 21 of 21 pass

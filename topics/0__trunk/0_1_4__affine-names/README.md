@@ -30,7 +30,7 @@ its centre −1/k is where the line crosses y = x; see [0.7](../0_7__slope-inter
 | Old name | New name | Symbol | What it does, in shapes | Lineage (short) |
 |---|---|---|---|---|
 | k, the circle operation's dial (the "k dial") | **homothety** (homothety rate) | **k** | ∘ₖ is doing one scaling and then another, all about one centre, the wall −1/k. k = 0 sends the centre to infinity, and scalings become slides (addition). | Chasles (the word, 1827); Artin's dilatations (1957); Sugeno's λ (1974), Tsallis (1988), Coleman–McGuinness's c (1991), Borges and Nivanen–Le Méhauté–Wang's q-sum with k = 1 − q (2003–04) |
-| plane dial d | **quadratic dial** (d keeps its letter; the curvature is a reading of k and d) | **d**; curvature = −Δ/4 = d − k²/4, with the discriminant Δ = k² − 4d (curvature = d when k = 0) | Each setting is one conic. Δ < 0 ellipse, Δ = 0 parabola, Δ > 0 hyperbola, smoothly through zero. | Euler's affine curves (1748); Transon's affine normal (1841); Cayley (1859) and Klein (1871) for the measure; Blaschke (1923), conics are the curves of constant affine curvature; Coleman–McGuinness's d (1991) |
+| plane dial d | **determinant dial** (d keeps its letter; the curvature is a reading of k and d) | **d**; curvature = −Δ/4 = d − k²/4, with the discriminant Δ = k² − 4d (curvature = d when k = 0) | Each setting is one conic. Δ < 0 ellipse, Δ = 0 parabola, Δ > 0 hyperbola, smoothly through zero. | Euler's affine curves (1748); Transon's affine normal (1841); Cayley (1859) and Klein (1871) for the measure; Blaschke (1923), conics are the curves of constant affine curvature; Coleman–McGuinness's d (1991) |
 | roundness dial p | **ℓp exponent** (no Blaschke name; see section 3) | **p** | Cross-polytope (p = 1) → ball (p = 2) → cube (p = ∞). Its departure from round is four-lobed. | Lamé's curves (1818); Minkowski, a norm is a convex body (1896); Riesz's Lp spaces (1910); Blaschke's affine perimeter measures it (1923); Firey's p-sums (1962) |
 | shape dial (round ↔ triangle) | **cubic form** (Fubini–Pick form) | **C** | Zero exactly for ellipses; largest for the triangle. In the plane it can only make a three-lobed pattern. | Țițeica's affine spheres (1908); Fubini and Pick (1910s); Maschke–Pick–Berwald theorem; Blaschke's apolarity (1923); Benzécri's shape space (1960); Calabi (1972); Cheng–Yau (1986); Loftin (2001), Labourie (2007) |
 
@@ -57,7 +57,7 @@ no formula takes one as an input where the base dials would do.
 
 | Inputs | Outputs only (readings) |
 |---|---|
-| **Base dials:** homothety k, quadratic dial d, ℓp exponent p, cubic form C; the odds t (one per element) and the similarity ratio r (one per piece), section 6 | discriminant Δ = k² − 4d; curvature −Δ/4 = d − k²/4; the conic's type; the Pick invariant J |
+| **Base dials:** homothety k, determinant dial d, ℓp exponent p, cubic form C; the odds t (one per element) and the similarity ratio r (one per piece), section 6 | discriminant Δ = k² − 4d; curvature −Δ/4 = d − k²/4; the conic's type; the Pick invariant J |
 | **Settings** the problem fixes before anything is counted: the size measure's growth degree β (section 6), the scale ħ, the directions of two moves | similarity dimension D; the chance t/(1 + t); the effective homothety 2^(−β) of a size measure; the holonomy ω (twist); dimensions, residues and walls in general |
 
 **Why.** A reading forgets things. Δ is the same along a whole parabola of (k, d) settings, so a formula fed Δ cannot
@@ -98,7 +98,7 @@ multiplying by the plane number ε is a scaling (the homothety part, k/2) plus a
 coined for exactly this: his 1827–28 paper is about homothetic conics. **Already known:** all of it. **New here:** using it as the
 dial's name, and the observation that the wall is the centre.
 
-## 2. d is the quadratic dial; the curvature is −Δ/4
+## 2. d is the determinant dial; the curvature is −Δ/4
 
 - **Each setting is a conic (from `conics/`).** The setting (k, d) is the conic x² + kxy + dy² = y, and its chord rule
   is our operation.
@@ -168,14 +168,14 @@ Brennan asked: "Are there any other transformations from affine geometry that we
 `checks_more.py` → `checks_more_output.txt`, **23 of 23 pass**.
 
 **Verdict.** One adds something real: **centro-affine geometry** (maps that keep one point fixed). It gives the
-curvature −Δ/4 exactly, with no 2^(4/3), and it shows the quadratic dial choosing between rotation, shear and squeeze. Projective
+curvature −Δ/4 exactly, with no 2^(4/3), and it shows the determinant dial choosing between rotation, shear and squeeze. Projective
 geometry is too coarse to name a dial, because it treats every conic as the same, but it gives two good readings of Δ.
 The rest of the affine group is already in our dials.
 
 | Transformation | What it is in our theory | Adds something real? |
 |---|---|---|
 | **Centro-affine** (fix a centre, keep area) | The unit circle of the plane numbers, \|z\|² = x² + kxy + dy² = 1, has centro-affine curvature **exactly −Δ/4** at every (k, d) (CA1, CA2). | **Yes.** A cleaner reading of the curvature than the chord conic's 2^(4/3)·(−Δ/4). |
-| **Rotation, shear, squeeze** | Multiplying by a unit plane number keeps area and turns: a rotation when Δ < 0, a shear when Δ = 0, a squeeze when Δ > 0 (CA3). | **Yes, as a unification.** Shear and squeeze already appear across our notes; they are the quadratic dial at zero and below. No new dial. |
+| **Rotation, shear, squeeze** | Multiplying by a unit plane number keeps area and turns: a rotation when Δ < 0, a shear when Δ = 0, a squeeze when Δ > 0 (CA3). | **Yes, as a unification.** Shear and squeeze already appear across our notes; they are the determinant dial at zero and below. No new dial. |
 | **Equi-affine** (keep area) | ε = (k/2) + ε₀ splits each move into a scaling (rate k) and an area-keeping part (type set by Δ) (EQ1). | Already on this page (Figure 2). It confirms the system: k is exactly the part that is not equi-affine. |
 | **Translation** | The homothety dial at k = 0 (H2). | No, already there. |
 | **Dilation** | The homothety dial at k ≠ 0, about the wall (H1, CA4). The half-turn about the wall is the element a = −2/k (RF2). | No, already there. |
@@ -195,7 +195,7 @@ disk, so the line at infinity is the dashed circle; conjugation as a slanted mir
   carries no information about the dial. The curvature is what matters.
 - **What this changes.** The curvature −Δ/4 is best read as the centro-affine curvature of the unit circle \|z\| = 1,
   with the chord conic's equi-affine curvature 2^(4/3)·(−Δ/4) as the second reading. The letters stay k and d. Rotation,
-  shear and squeeze are the words for the three kinds of turn the quadratic dial makes.
+  shear and squeeze are the words for the three kinds of turn the determinant dial makes.
 
 **Already known:** centro-affine curvature, its formula det(z′, z″)/det(z, z′)³ and that central conics have constant
 centro-affine curvature (Olver's notes; Mayer and Myller 1933; Țițeica's centro-affine surfaces 1907); Laguerre's
@@ -216,7 +216,7 @@ says which.
 | per-element dial t | **odds** | **t** | base dial, one per element | t = tan θ is a slope. Two independent elements join by t ∘₁ s, and the complement is 1/t, the mirror in the diagonal (T1–T3). The chance t/(1 + t) is a reading. | Cardano's odds (written c. 1564, printed 1663); Lewis's fugacity (1901), where a mode's odds of being filled is fugacity × Boltzmann factor (T4); Berkson's logit, the log of the odds (1944) |
 | zoom dial r | **similarity ratio** (contraction ratio) | **r** | base dial, one per piece | A piece is a shrunken copy, a homothety with ratio r. Ratios multiply down a tree, and at a fixed trial exponent s the weight rˢ acts as the homothety dial k (R2, R3). At the true dimension D it does not: every piece of N equal pieces then weighs exactly 1/N however r is turned, so k does not move (see [`ratio-dial-survey/`](../../1__dials/1_5_1__ratio-dial-survey/) C3). The dimension D is a reading: it solves Σ rᵢᴰ = 1 (R1). | Moran's equation (1946); Hutchinson's self-similar sets with ratios rᵢ (1981); Mandelbrot's similarity dimension D (1977); Lapidus and van Frankenhuijsen's complex dimensions (2000s) |
 | size dial β | **growth degree** (degree of polynomial growth) | **β** | setting of the size measure | How fast the count of elements up to size X grows, like X^β: 0 sharp count, 1 the naturals, 2 the plane, 3 space. Its doubling weight 2^(−β) is ratio 1/2 at D = β (R4), and the repetition share it leaves is 2^(−β), 1/8 in space, the Stefan–Boltzmann 7/8 (B1, B2). | Weyl's law (1911); Fermi–Dirac integrals of order β (Fermi and Dirac 1926; tabulated by McDougall and Stoner 1938); growth of groups (Milnor 1968, Bass 1972, Gromov 1981) |
-| twist | **holonomy** | **ω** | reading (output) | The turn picked up going round a loop, equal to curvature × enclosed area. In the order dial it is the oriented area a e − b c between two moves, which is exactly what makes order matter (W1). For boosts, tan(ω/2) = d(u × v)/(1 − d u·v) at k = 0, read off the quadratic dial and two directions (W2). | Gauss's curvature × area for triangles (1827), Bonnet (1848); Grassmann's oriented area (1844); Thomas (1926) and Wigner (1939) for boosts; Cartan's holonomy (1926); Weyl's form of the Heisenberg relations (1927) |
+| twist | **holonomy** | **ω** | reading (output) | The turn picked up going round a loop, equal to curvature × enclosed area. In the order dial it is the oriented area a e − b c between two moves, which is exactly what makes order matter (W1). For boosts, tan(ω/2) = d(u × v)/(1 − d u·v) at k = 0, read off the determinant dial and two directions (W2). | Gauss's curvature × area for triangles (1827), Bonnet (1848); Grassmann's oriented area (1844); Thomas (1926) and Wigner (1939) for boosts; Cartan's holonomy (1926); Weyl's form of the Heisenberg relations (1927) |
 
 ![The other four dials](figures/fig6-other-dials.png)
 
@@ -241,8 +241,8 @@ holonomy measures.*
 | t | time; the half-velocity tanh(φ/2) in `twisted-boosts/` | kept; the half-velocity is that page's own letter |
 | p (as a probability) | the ℓp exponent p | the chance is written t/(1 + t), a reading; p stays only for primes and the multifractal weights the literature writes p |
 | r | radius in the polar notes; interest rate in the order dial's compounding example | kept; each is local to its page |
-| d (as a dimension) | the quadratic dial d | dimension is D (Mandelbrot's letter) in `zoom-dial/` and `fractal-dials/` |
-| d (as a shift) | the quadratic dial d | the order dial's second shift is e |
+| d (as a dimension) | the determinant dial d | dimension is D (Mandelbrot's letter) in `zoom-dial/` and `fractal-dials/` |
+| d (as a shift) | the determinant dial d | the order dial's second shift is e |
 | β | inverse temperature 1/kT; the generalized-uncertainty β in `why-i/e-i-pi/g-dials/` | kept; growth degree is a setting and never sits in the same formula as 1/kT |
 | ω | angular frequency; a cube root of 1 | kept; the symplectic area form is also written ω, which fits |
 | q | two meanings already: q = k + 1 (`dial-survey/`, Tsallis) and the landscape q of `twisted-boosts/`, which is d at k = 0 | flagged, not changed here |
@@ -261,7 +261,7 @@ group laws (1991, the letter c), and the q-sum x ⊕_q y = x + y + (1 − q)xy w
 2003, Physica A 2004) and, independently, Nivanen, Le Méhauté and Wang (Rep. Math. Phys. 52, 2003). In that notation
 k = 1 − q.
 
-**d, the quadratic dial (curvature −Δ/4).** Euler (1748) named "affine" the curves related by transformations more general than
+**d, the determinant dial (curvature −Δ/4).** Euler (1748) named "affine" the curves related by transformations more general than
 similarities. Transon (1841) found the affine normal of a curve, the first result of affine differential geometry. Cayley
 (1859) and Klein (1871) built distance from a fixed conic, which is our ruler. Pick (around 1906) and Blaschke's school
 made the invariants systematic; Blaschke's *Vorlesungen über Differentialgeometrie II: Affine Differentialgeometrie*
@@ -307,7 +307,7 @@ Brennan asked whether we have two k's. Affine geometry has the same clash, which
 | Dial | Letter here | What the sources write |
 |---|---|---|
 | homothety | k | k for a homothety's ratio (Encyclopedia of Mathematics, Wikipedia); ours is the rate, and the ratio is 1 + ka. Sugeno wrote this same law with λ. |
-| quadratic dial | d, read as −Δ/4 | k for the curvature of a plane curve, κ for the general-affine curvature (Encyclopedia of Mathematics); Olver writes κ for centro-affine curvature. Δ is the usual discriminant of a quadratic form. |
+| determinant dial | d, read as −Δ/4 | k for the curvature of a plane curve, κ for the general-affine curvature (Encyclopedia of Mathematics); Olver writes κ for centro-affine curvature. Δ is the usual discriminant of a quadratic form. |
 | ℓp exponent | p | p (Riesz, Minkowski); affine geometry has no letter of its own |
 | cubic form | C | C in the Nomizu–Sasaki line (Nomizu–Pinkall); ψ in the Encyclopedia of Mathematics; the Pick invariant is J |
 

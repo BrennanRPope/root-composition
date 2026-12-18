@@ -242,7 +242,7 @@ def d6():
     xs = [4.2, 7.65, 11.1, 15.0]; ws = [3.3, 3.3, 3.3, 4.2]
     for j, c in enumerate(YARD_COLS):
         ax.text(xs[j], nr + 0.55, {"hbar": "ħ  (order dial)", "c": "c  (signature dial)",
-                                    "Lambda": "Λ  (quadratic dial)", "G": "G  (?)"}[c],
+                                    "Lambda": "Λ  (determinant dial)", "G": "G  (?)"}[c],
                 ha="center", fontsize=14, weight="bold", color="#c0392b" if c == "G" else "#1b2631")
     for i, (rname, cells) in enumerate(YARD_ROWS):
         y = nr - 1 - i + 0.5

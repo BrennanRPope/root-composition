@@ -8,9 +8,9 @@ several leads stay bundled). Leads that page already reopened (R1–R6, S1, S2) 
 
 | Lead | Folder | Tools used on it before | Our newer tool that bears on it | Here |
 |---|---|---|---|---|
-| k alone; weight k: only the sign survives rescaling | dial-survey, shape-directions | our oldest tool only (∘ₖ) | quadratic dial d; height-flow residue | F1, checked here (settled by later pages) |
+| k alone; weight k: only the sign survives rescaling | dial-survey, shape-directions | our oldest tool only (∘ₖ) | determinant dial d; height-flow residue | F1, checked here (settled by later pages) |
 | Twist and choice are not dials | dial-survey | our oldest tool only (∘ₖ) | holonomy ω is a reading | settled by a later page |
-| The twist forces i | why-i | our oldest tool only (∘ₖ) | quadratic dial d; hypersphere | settled by a later page |
+| The twist forces i | why-i | our oldest tool only (∘ₖ) | determinant dial d; hypersphere | settled by a later page |
 | d as a second Cayley–Klein dial collapses | why-i/cayley-klein | our oldest tool only (∘ₖ) | design rule: d is a base dial | settled by a later page |
 | Order dial inside the formula | order-dial | our newer tools already used | — | stays closed |
 | Affine group as quantum mechanics | order-dial | our newer tools already used | — | stays closed |

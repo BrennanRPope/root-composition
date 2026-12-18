@@ -47,7 +47,7 @@ the unit circle) is stable. Right: the multipliers of 21 refined orbits, coloure
    invariant set with Conley index a pointed 2-sphere and the map ±1 on it. A point with a generic elliptic pair is
    wrapped in invariant tori or circles, so no small box isolates it and it has no Conley index of its own (figure 6;
    D1–D2). So the Conley index proper can certify full instability; it never certifies stability.
-6. **What the dials add: each Floquet pair carries its own quadratic dial** (figure 7). Iterating an elliptic pair is
+6. **What the dials add: each Floquet pair carries its own determinant dial** (figure 7). Iterating an elliptic pair is
    the tangent law (k = 0, d = +1) on x = tan(θ/2); a hyperbolic pair is velocity addition (k = 0, d = −1) on
    x = tanh(μ/2); squaring the map sends each pair's residue R to 4R(1 − R) (E1–E3). The index is the **product** of
    the pairs' signs of d. In the plane the product is the pair; in the three-body map (+1)(+1) = (−1)(−1). That is the
@@ -223,7 +223,7 @@ x = tanh(μ/2), by velocity addition. Right: the index is the product of the pai
   composes by (x + y)/(1 + xy), d = −1 (velocity addition, rapidities adding). This is the jet: the multipliers are the
   derivative of the return map, as Brennan's frame-dragging note asks for in place of plain velocity addition.
 - **E3.** The index factor of a pair is sign(2 − τ) = sign(4R), and R = x²/(1 + x²) > 0 (elliptic) or
-  −x²/(1 − x²) < 0 (hyperbolic): the factor is the sign of the pair's quadratic dial d.
+  −x²/(1 − x²) < 0 (hyperbolic): the factor is the sign of the pair's determinant dial d.
 
 What the dials add: one language for the whole failure. The stable/unstable wall of a pair is the Δ wall of the dial
 plane (d changes sign), the same wall that switched entropy on and off last round. The index multiplies the pairs'
@@ -231,7 +231,7 @@ d-signs and so loses them in four dimensions. No new dial: k = 0 throughout and 
 
 ## 7. Neighbours
 
-- **Dial map** ([dial-map](../../1__dials/1_1_1__dial-map/README.md)): only the quadratic dial d is used, at ±1. New here: a Floquet pair
+- **Dial map** ([dial-map](../../1__dials/1_1_1__dial-map/README.md)): only the determinant dial d is used, at ±1. New here: a Floquet pair
   as a point on the line k = 0, and the index as the product of d-signs.
 - **Mathlib** ([mathlib-map](../../9__reviews/9_1_4__mathlib-map/README.md)): nothing to port yet. The parity law is linear algebra
   (det(I − M) = Π(2 − τᵢ) for a block-diagonal symplectic M) and could be a small Lean lemma; I don't know of a Brouwer

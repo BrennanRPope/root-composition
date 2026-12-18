@@ -54,7 +54,7 @@ for cc in (-0.5, 0.25, 0.5, 1.0):
 ax.plot(np.linspace(-2, 2, 2), [0, 0], color=GREEN, lw=3)
 ax.annotate("d = 0: only the sign of k\nsurvives rescaling", (1.2, 0), xytext=(0.1, -1.35), arrowprops=dict(arrowstyle="->"), fontsize=9)
 ax.annotate("rescaling slides a setting\nalong a parabola d = c·k²", (-1.3, 0.25*1.69), xytext=(-1.95, 1.05), arrowprops=dict(arrowstyle="->"), fontsize=9)
-ax.set_xlabel("homothety k"); ax.set_ylabel("quadratic dial d")
+ax.set_xlabel("homothety k"); ax.set_ylabel("determinant dial d")
 fig.colorbar(im, ax=ax, label="iterative residue 1/3 − 4d/(3k²)")
 ax.set_title("(a) The residue is constant along each parabola")
 ax = axs[1]

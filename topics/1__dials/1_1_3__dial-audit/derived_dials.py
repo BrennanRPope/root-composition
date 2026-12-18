@@ -3,7 +3,7 @@ how, why it is derived, and where it is checked. Read by figures.py (the mixing 
 The seven primaries are k, d, s, p, t, r, q (r and q are partly derived; see README section 6 and 7)."""
 
 PRIMARIES = ['k', 'd', 's', 'p', 't', 'r', 'q']
-PRIMARY_NAMES = {'k': 'homothety', 'd': 'quadratic dial', 's': 'height', 'p': 'roundness', 't': 'odds',
+PRIMARY_NAMES = {'k': 'homothety', 'd': 'determinant dial', 's': 'height', 'p': 'roundness', 't': 'odds',
                  'r': 'similarity ratio', 'q': 'order'}
 
 # name, symbol, parents, recipe, why derived, where checked
@@ -28,5 +28,5 @@ DERIVED = [
     ('growth degree', 'β', ['r'], 'doubling weight 2^−β is ratio ½ read at D = β', 'a setting read through r', 'affine-names §6 R4'),
     ('holonomy', 'ω', ['d', 'q'], 'd × the area two moves span (Gauss–Bonnet)', 'a reading of d and two directions', 'twisted-boosts; dial-audit F3, F4'),
     ('counting q', '[n]_q', ['q', 'k'], 'the n-fold ∘ₖ power of 1 at k = q − 1 (Jackson 1910); Hoffman–Ihara’s q-deformation is the same q = 1 + k', 'k in disguise', 'dial-audit F1, F2, Lean qint_is_circ_power; q-deformation-dial'),
-    ('face weight', 'β/α', ['q', 'd'], 'the order survey’s face weight q = β/α', 'a reading of the quadratic dial', 'order-dial-survey'),
+    ('face weight', 'β/α', ['q', 'd'], 'the order survey’s face weight q = β/α', 'a reading of the determinant dial', 'order-dial-survey'),
 ]

@@ -1,6 +1,6 @@
 # Lucas corner weights U_m(k, d)
 
-**Tree [1.3.4-O](../../../docs/TREE.md)** · open · 1 Dials › 1.3 Quadratic dial d (plane law)
+**Tree [1.3.4-O](../../../docs/TREE.md)** · open · 1 Dials › 1.3 Determinant dial d (plane law)
 
 > **Not finished.** Pushed Nov 25 so it isn't lost. The work stopped when Brennan merged the corner-weights work into one stream, led by the size/pair-weights task. No figures or Lean yet. [HANDOFF.md](HANDOFF.md) holds everything found so far, including a Lean plan.
 

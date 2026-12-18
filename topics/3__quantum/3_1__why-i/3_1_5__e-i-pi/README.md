@@ -117,7 +117,7 @@ Hawking's formula T = ħc³/(8πGMk_B) is the one place where e, i, π, ħ, c an
 
 The same 2π shows up as Euler for boosts (C13): rapidity iπ is the reflection between Rindler wedges. That is the Bisognano–Wichmann result, which ties the boost to the thermal state.
 
-![The dial ledger: c is the signature dial, ħ the order dial, Λ the quadratic dial, G has no dial](figures/f9-quantum-gravity-dial-ledger.png)
+![The dial ledger: c is the signature dial, ħ the order dial, Λ the determinant dial, G has no dial](figures/f9-quantum-gravity-dial-ledger.png)
 
 | Constant | Its dial | Status |
 |---|---|---|

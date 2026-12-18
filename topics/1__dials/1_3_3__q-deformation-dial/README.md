@@ -1,6 +1,6 @@
 # Is the plane dial's d Hoffman–Ihara's q-deformation? (Nov 27, 2026)
 
-**Tree [1.3.3-O](../../../docs/TREE.md)** · open · 1 Dials › 1.3 Quadratic dial d (plane law)
+**Tree [1.3.3-O](../../../docs/TREE.md)** · open · 1 Dials › 1.3 Determinant dial d (plane law)
 
 > **Names:** some words or symbols on this page (wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 

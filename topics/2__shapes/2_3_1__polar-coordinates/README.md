@@ -62,9 +62,9 @@ foundation the rest stands on.
 
 ---
 
-## 2. The quadratic dial (the plane dial) d decides whether an axis is an angle or a radius
+## 2. The determinant dial (the plane dial) d decides whether an axis is an angle or a radius
 
-![Quadratic dial: angle or radius](figures/fig2-plane-dial-angle-or-radius.png)
+![Determinant dial: angle or radius](figures/fig2-plane-dial-angle-or-radius.png)
 
 *Figure 2. Each panel is the plane of numbers x + yε with ε² = kε − d. The coloured curve is "radius 1"
 (x² + kxy + dy² = 1). Orange dots: start at 1 and compose with the same step again and again. Left, the dots

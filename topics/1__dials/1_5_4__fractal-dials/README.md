@@ -4,7 +4,7 @@
 
 > **Names:** some words or symbols on this page (mult-add, rung, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Names (Nov 26, see `affine-names/` section 6): dimension is written D (d is the quadratic dial); the per-element dial t is the **odds**; the zoom r is the **similarity ratio**.*
+*Names (Nov 26, see `affine-names/` section 6): dimension is written D (d is the determinant dial); the per-element dial t is the **odds**; the zoom r is the **similarity ratio**.*
 
 **Result.** Many fractals share dimension ½. Six known dials tell them apart: zoom, placement,
 wobble, weights, topology and branching growth. The circle operation ∘₁ (called mult-add before 1.0) already has the two that matter for

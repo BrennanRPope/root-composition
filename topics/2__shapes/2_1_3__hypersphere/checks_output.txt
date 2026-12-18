@@ -85,6 +85,6 @@
 [PASS] SR3 Penrose–Terrell: boosted circle of directions is still a circle (points stay on one plane): smallest/largest singular value 6.8e-17
 [PASS] G1 Kepler (Fock/Moser): each orbit's momenta, mapped to S^3, lie on one great circle: singular values [40.14189795 37.29112534  0.          0.        ] (rank 2 = a plane through the centre)
 [PASS] G2 hydrogen level n has n² states = harmonics of degree n−1 on S^3 (Fock 1935): [1, 4, 9, 16, 25, 36, 49]
-[PASS] G3 de Sitter: temperature = 1 / (great-circle length of the 4-sphere); quadratic dial d = Λ/3 = 1/R² (k = 0): R = 1.647e+26 m, T = 2.21e-30 K
+[PASS] G3 de Sitter: temperature = 1 / (great-circle length of the 4-sphere); determinant dial d = Λ/3 = 1/R² (k = 0): R = 1.647e+26 m, T = 2.21e-30 K
 
 57 of 57 checks pass

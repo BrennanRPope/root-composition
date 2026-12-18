@@ -47,9 +47,9 @@ theorem good_parity (S : Int) (h : S % 2 = 0) : (S + 2) % 2 = 0 := by omega
 /-- The Fermi primon gas (k = −1): (1 + u)(1 − u) = 1 − u², i.e. ζ(s)/ζ(2s). -/
 theorem fermi_factor (u : Int) : (1 + u) * (1 - u) = 1 - u * u := by grind
 
-/-- Quadratic dial: roots a, b of 1 − x + d x² (a + b = 1, ab = d) give (1 − a)(1 − b) = d.
-    Was: `curvature_roots` (the curvature dial, renamed the quadratic dial on Dec 18, 2026). -/
-theorem quadratic_dial_roots (a b d : Int) (h1 : a + b = 1) (h2 : a * b = d) :
+/-- Determinant dial: roots a, b of 1 − x + d x² (a + b = 1, ab = d) give (1 − a)(1 − b) = d.
+    Was: `curvature_roots`, then `quadratic_dial_roots` (the curvature dial, renamed the determinant dial on Dec 18, 2026). -/
+theorem determinant_dial_roots (a b d : Int) (h1 : a + b = 1) (h2 : a * b = d) :
     (1 - a) * (1 - b) = d := by grind
 
 /-- Time reversal pairs each orbit with its reverse: the weight doubles (A = 2). -/

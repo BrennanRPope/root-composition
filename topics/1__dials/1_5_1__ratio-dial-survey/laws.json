@@ -501,7 +501,7 @@
   "modules": "BeyondOneLoop",
   "verdict": "disguise",
   "candidate": "C6",
-  "reason": "for the two-loop number rho, changing the flow's clock r is the quadratic dial d in disguise: rho = (ln r)/3 = 1/3 - 4d/(3k^2) at d = k^2(1 - ln r)/4 (newton-g P8, Q1); rho = 0 is clock-free (Q4)"
+  "reason": "for the two-loop number rho, changing the flow's clock r is the determinant dial d in disguise: rho = (ln r)/3 = 1/3 - 4d/(3k^2) at d = k^2(1 - ln r)/4 (newton-g P8, Q1); rho = 0 is clock-free (Q4)"
  },
  {
   "n": 64,

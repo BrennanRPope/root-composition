@@ -1,11 +1,11 @@
-# Do the homothety k and the quadratic dial d come from one affine sphere?
+# Do the homothety k and the determinant dial d come from one affine sphere?
 
 **Tree [2.1.4-S](../../../docs/TREE.md)** · solid · 2 Shapes › 2.1 The cube and other solids
 
 > **Names:** some words or symbols on this page (wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 *Nov 26 2026.* Part of Root Composition Theory. Asked for by Brennan: "I'd like to see if the k dial and the d dial might come from a single shape: an affine sphere." Builds on `conics/` (each plane-dial setting is one conic
-x² + kxy + dy² = y, and its chord rule is the operation) and `affine-names/` (names: homothety k, quadratic dial d; readings
+x² + kxy + dy² = y, and its chord rule is the operation) and `affine-names/` (names: homothety k, determinant dial d; readings
 Δ = k² − 4d and curvature −Δ/4 = d − k²/4; cubic form C).
 Checks: `checks.py` → `checks_output.txt`, **29 of 29 pass** (sympy, exact or at 30 to 45 digits).
 Figure data: `measure.py` → `measured.json` (22 random settings). Pictures: `figures.py` → `figures/`.

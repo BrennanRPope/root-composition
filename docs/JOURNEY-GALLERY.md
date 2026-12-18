@@ -222,7 +222,7 @@ Page: [4.3-O](../topics/4__gravity/4_3__newton-g/README.md) · no claim row name
 | <img src="../topics/4__gravity/4_3__newton-g/figures/n4-shape.svg" width="260" alt="Same shape, different mechanics: G&#x27;s flow beyond one loop vs two textbook curves."> | Same shape, different mechanics: G's flow beyond one loop vs two textbook curves. `n4-shape.svg` |
 | <img src="../topics/4__gravity/4_3__newton-g/figures/n5-fluid.svg" width="260" alt="Spacetime as a fluid: G sets the units of every transport number, so no ratio can fix it."> | Spacetime as a fluid: G sets the units of every transport number, so no ratio can fix it. `n5-fluid.svg` |
 | <img src="../topics/4__gravity/4_3__newton-g/figures/n6-verdict.svg" width="260" alt="Newton&#x27;s G lead, reopened: verdict board."> | Newton's G lead, reopened: verdict board. `n6-verdict.svg` |
-| <img src="../topics/4__gravity/4_3__newton-g/figures/n7-curvature-dial-rho.svg" width="260" alt="Quadratic dial rho."> | Quadratic dial rho. `n7-curvature-dial-rho.svg` |
+| <img src="../topics/4__gravity/4_3__newton-g/figures/n7-curvature-dial-rho.svg" width="260" alt="Determinant dial rho."> | Determinant dial rho. `n7-curvature-dial-rho.svg` |
 | <img src="../topics/4__gravity/4_3__newton-g/figures/n8-clock-r.svg" width="260" alt="The clock: E&#x27;s rho in gravity&#x27;s units is (ln r)/3, where r is the energy ratio per height step."> | The clock: E's rho in gravity's units is (ln r)/3, where r is the energy ratio per height step. `n8-clock-r.svg` |
 | <img src="../topics/4__gravity/4_3__newton-g/figures/n9-design-audit.svg" width="260" alt="Design-rule audit of the first pass: base dials in, readings out."> | Design-rule audit of the first pass: base dials in, readings out. `n9-design-audit.svg` |
 

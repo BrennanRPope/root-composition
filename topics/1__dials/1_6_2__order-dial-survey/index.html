@@ -36,7 +36,7 @@ Builds on <code>order-dial/</code> (the dial's own write-up), <code>q-across/</c
 Colour key: <strong>blue = our reading, orange = already known, grey = endpoints and background.</strong></p>
 <p><em>One line on names:</em> the letter q has three other meanings in this repo: q = k + 1 (Tsallis in <code>dial-survey/</code>, and the
 q of <code>QAcross.QDial</code> and the toric count <code>fan_count</code>), the landscape q = d at k = 0 in <code>twisted-boosts/</code>, and the
-number planes' u² = ku − q in <code>NumberPlane</code>, where q is the quadratic dial d. This page surveys only the order dial.</p>
+number planes' u² = ku − q in <code>NumberPlane</code>, where q is the determinant dial d. This page surveys only the order dial.</p>
 <h2>The result</h2>
 <p>With every other dial held still and only q turned, the 65 law groups sort like this:</p>
 <ul>
@@ -44,7 +44,7 @@ number planes' u² = ku − q in <code>NumberPlane</code>, where q is the quadra
 <li><strong>3 are plausible:</strong> the numbers slide, but the operation in between is not proved in this repo.</li>
 <li><strong>2 survive only on part of the dial</strong> (Clifford signatures, repetition): they live at q = ±1 and nowhere between.</li>
 <li><strong>5 are another dial in disguise.</strong> Three times the q is the homothety dial (k = q − 1); twice it is the face weight
-  q = β/α, which is a reading of the quadratic dial.</li>
+  q = β/α, which is a reading of the determinant dial.</li>
 <li><strong>1 group is the order dial itself.</strong></li>
 <li><strong>48 don't slide:</strong> they have no product of two moves whose order could cost anything.</li>
 </ul>
@@ -264,10 +264,10 @@ ends (t = 1 counts parts, t = −1 is the determinant). The two marked stops bet
 equals 1 on it, and is real below it. Right: in q-counting, toric counts and Jackson's derivative, q is the homothety
 dial, k = q − 1.</em></p>
 <ul>
-<li><strong>Plane law and Lie groups (groups 6, 51): the quadratic dial.</strong> With 1 + kx + dx² = (1 + αx)(1 + βx),
+<li><strong>Plane law and Lie groups (groups 6, 51): the determinant dial.</strong> With 1 + kx + dx² = (1 + αx)(1 + βx),
   (1 + q)²/q = k²/d and (1 − q)²/q = Δ/d (L1). So |q| = 1 exactly when Δ ≤ 0 (L2), and the dial's Lucas sequence is
   α^(n−1)[n]_{β/α} (L3; cut-independence Q10). With k held fixed, moving q means moving d.</li>
-<li><strong>Swap rule (group 11): the quadratic dial and the spin.</strong> turn = d × area becomes phase = area/ħ only through
+<li><strong>Swap rule (group 11): the determinant dial and the spin.</strong> turn = d × area becomes phase = area/ħ only through
   ħ = 1/(j·d) (quantum-action §2, A3), which moves d.</li>
 <li><strong>Calculus and toric charts (groups 5, 19): the homothety dial.</strong> Jackson's derivative gives [n]_q x^(n−1) (L4) with
   q = 1 + h, a step size. The toric count runs through a = q − 1 points on the circle (Lean <code>fan_count</code>).</li>

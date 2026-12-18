@@ -58,7 +58,7 @@ ax.text(0.6, -1.15, "a ∘ₖ b = doing scaling a, then scaling b.\nk = 0 moves 
 ax.set_xlim(-1.5, 2.6); ax.set_ylim(-1.55, 1.85); ax.set_aspect("equal"); ax.axis("off")
 
 ax = axs[1]
-ax.set_title("d  ·  quadratic dial (−Δ/4)")
+ax.set_title("d  ·  determinant dial (−Δ/4)")
 conic(ax, 0, 1.0, BLUE, label="Δ < 0  ellipse")
 conic(ax, 0, 0.0, MAG, label="Δ = 0  parabola")
 conic(ax, 0, -1.0, ORANGE, label="Δ > 0  hyperbola")
@@ -176,7 +176,7 @@ plt.close(fig)
 rows = [
     ("k  homothety", BLUE, [(1827, "Chasles:\nhomothetic conics"), (1957, "Artin:\ndilatations"), (1974, "Sugeno λ"),
                             (1988, "Tsallis\nentropy"), (1991, "Coleman–\nMcGuinness c"), (2004, "q-sum, k = 1 − q:\nBorges; Nivanen et al.")]),
-    ("d  quadratic dial", MAG, [(1748, "Euler:\naffine curves"), (1841, "Transon:\naffine normal"), (1859, "Cayley"),
+    ("d  determinant dial", MAG, [(1748, "Euler:\naffine curves"), (1841, "Transon:\naffine normal"), (1859, "Cayley"),
                                   (1871, "Klein"), (1923, "Blaschke:\nconics = constant\ncurvature"), (1991, "Coleman–\nMcGuinness d")]),
     ("p  ℓp exponent", GREEN, [(1818, "Lamé\ncurves"), (1896, "Minkowski:\nnorm = convex body"), (1910, "Riesz:\nLp spaces"),
                                (1923, "Blaschke:\naffine perimeter"), (1962, "Firey:\np-sums")]),

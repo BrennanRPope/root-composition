@@ -11,7 +11,7 @@ well", after the shape-dial survey).
 - [`page_build.py`](page_build.py): builds a survey's self-contained page from its README.
 
 The surveys that use it: [`homothety-dial-survey/`](../1_2_1__homothety-dial-survey/) (k),
-[`quadratic-dial-survey/`](../1_3_1__quadratic-dial-survey/) (d), [`order-dial-survey/`](../1_6_2__order-dial-survey/) (q),
+[`determinant-dial-survey/`](../1_3_1__determinant-dial-survey/) (d), [`order-dial-survey/`](../1_6_2__order-dial-survey/) (q),
 [`odds-dial-survey/`](../1_4_1__odds-dial-survey/) (t) and
 [`ratio-dial-survey/`](../1_5_1__ratio-dial-survey/) (r). The roundness dial p has its own,
 [`shape-dial-survey/`](../../2__shapes/2_2_5__shape-dial-survey/). The cubic form C has none: Brennan settled that it is derived from k and d,

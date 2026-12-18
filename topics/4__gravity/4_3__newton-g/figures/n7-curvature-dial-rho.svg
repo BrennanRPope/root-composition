@@ -43,7 +43,7 @@
 <text x="82.0" y="104.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#444" font-weight="normal">1.00</text>
 <line x1="85.0" y1="60.0" x2="90.0" y2="60.0" stroke="#999" stroke-width="1" opacity="1"/>
 <text x="82.0" y="64.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="end" fill="#444" font-weight="normal">1.20</text>
-<text x="370.0" y="438.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#222222" font-weight="normal">quadratic dial d / k^2  (only the ratio matters)</text>
+<text x="370.0" y="438.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#222222" font-weight="normal">determinant dial d / k^2  (only the ratio matters)</text>
 <text x="44.0" y="230.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#222222" font-weight="normal" transform="rotate(-90 44.0 230.0)">rho</text>
 <text x="99.3" y="384.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#d9a400" font-weight="normal">hyperbola side (two walls): rho &gt; 0</text>
 <text x="496.0" y="80.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" fill="#2a6fdb" font-weight="normal">ellipse side</text>

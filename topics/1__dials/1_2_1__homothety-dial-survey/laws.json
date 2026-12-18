@@ -49,7 +49,7 @@
    "modules": "Landscape, DialSweep, DialWall, DialSurvey",
    "verdict": "no",
    "candidate": "",
-   "reason": "lives on the quadratic dial d; at d = 0 it is group 1 (turning k at fixed d != 0 crosses the parabola: the d survey's business)"
+   "reason": "lives on the determinant dial d; at d = 0 it is group 1 (turning k at fixed d != 0 crosses the parabola: the d survey's business)"
   },
   {
    "law": "Clifford signatures",
@@ -84,7 +84,7 @@
    "modules": "TwistedBoosts, GRBridges, GravityProbeB, BinaryPulsar",
    "verdict": "no",
    "candidate": "",
-   "reason": "turn = d x area: quadratic dial and order dial"
+   "reason": "turn = d x area: determinant dial and order dial"
   },
   {
    "law": "Maxwell as one equation, F as a wedge",

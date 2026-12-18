@@ -15,7 +15,7 @@
 <text x="640.0" y="186.4" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">Direction forced (keep size); size not.</text>
 <rect x="40.0" y="270.0" width="520.0" height="150.0" rx="12" stroke="#2e9e5b" fill="#2e9e5b" stroke-width="1.2" opacity="0.1"/>
 <rect x="40.0" y="270.0" width="520.0" height="150.0" rx="12" stroke="#2e9e5b" fill="none" stroke-width="2" opacity="1"/>
-<text x="60.0" y="304.0" font-family="Helvetica, Arial, sans-serif" font-size="20" text-anchor="start" fill="#2e9e5b" font-weight="bold">Λ  →  quadratic dial</text>
+<text x="60.0" y="304.0" font-family="Helvetica, Arial, sans-serif" font-size="20" text-anchor="start" fill="#2e9e5b" font-weight="bold">Λ  →  determinant dial</text>
 <text x="60.0" y="340.0" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">Cayley–Klein κ₁: de Sitter / anti-de Sitter.</text>
 <text x="60.0" y="358.2" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">In de Sitter the horizon also has a 2π period</text>
 <text x="60.0" y="376.4" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="start" fill="#222222" font-weight="normal">(Gibbons–Hawking temperature). In the framework.</text>

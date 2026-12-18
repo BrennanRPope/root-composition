@@ -120,6 +120,6 @@ for th in rng.uniform(0.1, 3.0, 10):
     x = np.tan(th / 2); okE3 &= abs((2 - 2 * np.cos(th)) / 4 - x * x / (1 + x * x)) < 1e-12
 check("E1 Greene's residue of each pair squares by the logistic rule R -> 4R(1 - R) (curated orbits)", okE1)
 check('E2 iterating an elliptic pair is the tangent law (d = +1) on x = tan(theta/2); a hyperbolic pair is velocity addition (d = -1) on x = tanh(mu/2)', okE2)
-check('E3 a pair\'s index factor sign(2 - trace) = sign of its quadratic dial d: + for elliptic, - for hyperbolic', okE3)
+check('E3 a pair\'s index factor sign(2 - trace) = sign of its determinant dial d: + for elliptic, - for hyperbolic', okE3)
 
 print('\n%d of %d pass' % (sum(ok for _, ok in R), len(R)))
