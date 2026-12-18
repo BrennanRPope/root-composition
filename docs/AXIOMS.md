@@ -244,7 +244,7 @@ the core results it already is.
   set. *Before the move, kept as it was:* a meeting's record is a value the operation acts on, in the same set as a
   cell's values (axiom 1 read on records; with 2b, each record has one zero, and moving a cell's zero moves the
   record's).
-- **Axiom 7b, meetings group: moved to the core results ([2.14](#214-meetings-group-and-turn-with-their-cells-k564--lean-from-the-meeting-of-213)), Dec 18, 2026** (Brennan: "7b next"). It
+- **Axiom 7b, meetings group: moved to the core results ([2.14](#214-meetings-group-and-turn-with-their-cells-c147--lean-from-the-meeting-of-213)), Dec 18, 2026** (Brennan: "7b next"). It
   is no longer an axiom of its own: with a meeting as 2.13 defines it, brackets don't matter and a record turns the way
   its cells do, proved in Lean, because picking an item doesn't change it. The number stays empty; axiom 7 is now 7c
   alone. Pages and claims written before then that cite axiom 7b mean this result. *Before the move, kept as it was:*
@@ -627,7 +627,7 @@ inclusive-or type), the tensor product of free modules, and the lift 1 + k·x of
 reading of a meeting as that construction with k kinds, and 7a's rules as consequences, in core Lean, free of choice
 and of real numbers. Page: [4.4.29.32.1.3](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md), round 13.
 
-### 2.14 Meetings group and turn with their cells (K564 · Lean; from the meeting of 2.13)
+### 2.14 Meetings group and turn with their cells (C147 · Lean; from the meeting of 2.13)
 
 A core result since Dec 18, 2026 (Brennan: "7b next"); it was axiom 7b from Dec 15 to Dec 18. The axiom review found
 7b doing two jobs, brackets and turning (its item 3); both follow from the meeting that 2.13 defines.

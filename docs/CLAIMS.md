@@ -20,7 +20,7 @@ Rigor says how sure we are; importance says how much a row matters (Brennan, Dec
 |---|---|---|---|---|---|
 | C26 | open | result | Open: shifting a non-spinning black hole's source along its axis by i·a (the Newman–Janis shift) gives Kerr in the … | Base 3 if it holds: it would explain why the Newman–Janis shift works, a puzzle in gravity, from i being a dial setting. | Open: the page says the operation does not explain it yet. |
 
-By importance: 9 at 0 (foundation), 31 at 1 (restates), 104 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 104 scores hinge on open work; each says how in its entry below.
+By importance: 9 at 0 (foundation), 32 at 1 (restates), 104 at 2 (unifies), 2 at 3 (core). 0 of the 2 rows at 3 are bounds. Rows at 3 on their own reach, without the famous-problem step: C25, C26. 105 scores hinge on open work; each says how in its entry below.
 
 ## Headlines
 
@@ -42,12 +42,12 @@ Every row sits on one rung, strongest first, so a reader knows how much weight e
 
 | Rung | Rows | Means | Set by |
 |---|---|---|---|
-| **theorem** | 69 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
+| **theorem** | 70 | proved in Lean, with no sorry and only the three standard axioms | evidence proven |
 | **checked result** | 72 | checked by a runnable script (numeric or exact), not proved | evidence checked |
 | **position** | 3 | a reading we stand behind but haven't proved through the operation | kind position |
 | **open** | 2 | a conjecture or unsettled question; its checks cover only pieces of it | evidence hypothesis |
 
-By novelty: 18 known, 110 known results read through the operation, 6 not found in print, 12 unsure. 76 are bounds. Write-ups: 138 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
+By novelty: 18 known, 111 known results read through the operation, 6 not found in print, 12 unsure. 76 are bounds. Write-ups: 139 ready, 8 draft. No row uses a position, and only open rows use open rows. A theorem's rung says its proof is checked by machine, not that its sentence says what the Lean says; that is still the reviewer's job.
 
 ## The table
 
@@ -151,6 +151,7 @@ Every row, grouped by branch of the tree, and within a branch sorted by strength
 | C121 | theorem | 2 | ready | reframing, bound | A pull is a meeting (core result 2.11; axiom 6 until Dec 18, 2026): on values counted in steps (any dial k), a pull P … | C113, C115, C119, C120 |
 | C122 | theorem | 2 | ready | reframing | With axiom 2's own zero covering a frame's motion (the relativity principle, read into axiom 2 on Dec 6, 2026), a … | C27, C115, C119 |
 | C146 | theorem | 1 | ready | reframing | Records are values (core result 2.13; axiom 7a until Dec 18, 2026): with a meeting defined as the operation on two … | C01 |
+| C147 | theorem | 1 | ready | reframing | Meetings group and turn with their cells (core result 2.14; axiom 7b until Dec 18, 2026): with 2.13's meeting, records … | C146 |
 | C13 | checked result | 2 | ready | reframing, bound | A dial that varies only by place cannot give non-constant curvature in 3D or 4D (Schur's theorem), so the smallest … | C05, C12 |
 | C32 | checked result | 1 | ready | known, bound | In 1+1 dimensions a boost adds to the rapidity and leaves every proper-time rung dⁿθ/dτⁿ unchanged, while each lab … | C10 |
 | C37 | checked result | 2 | ready | reframing, bound | In Rideout and Sorkin's generic growth the only deterministic case is the dust universe, yet a writer made of the … | C36 |
@@ -438,6 +439,7 @@ C01 [theorem, known] The operation a ∘ₖ b = a + b + k·ab is commutative and
         C143 [checked result, reframing, bound] Continued fractions cannot compose term by term: the operation must run as a stream, the …
     C145 [theorem, reframing, write-up draft] The undo (core result 2.12): on every dial k and over any commutative semiring, an …
     C146 [theorem, reframing] Records are values (core result 2.13; axiom 7a until Dec 18, 2026): with a meeting …
+        C147 [theorem, reframing] Meetings group and turn with their cells (core result 2.14; axiom 7b until Dec 18, …
 ```
 
 **Not hanging off the operation.** These are in the repo, but they don't use the operation, so the operation doesn't explain them. They are the first place to ask whether a row belongs here:
@@ -1153,6 +1155,16 @@ Records are values (core result 2.13; axiom 7a until Dec 18, 2026): with a meeti
 - **Importance 1 (restates):** Base 1 (restates: 7a's rules as the operation's own combined pick read on meetings, so one axiom becomes a definition and a theorem; it explains nothing beyond the operation itself). *Hinges on:* Moved from the axioms to core result 2.13 Dec 18, 2026 (Brennan, on a call: "I want to merge 7A into main", then "Yes." to this row). Rests on reading a meeting as the operation on cells, the theory's one-operation reading; for complex cells "same set" became "same kind".
 - **Uses:** C01
 - **Sources and notes:** The these (inclusive-or) type on finite sets, the coproduct plus the product; the tensor product of free modules; the lift 1 + k·x of the circle operation. Ours: a meeting defined as that construction with k kinds, 7a's rules as its consequences, the pairs-alone and kept-pair misses, in core Lean, choice-free.
+
+### C147 · theorem · reframing
+
+Meetings group and turn with their cells (core result 2.14; axiom 7b until Dec 18, 2026): with 2.13's meeting, records group under both brackets, a record turns the way its cells do (turning a cell by u turns the record by u on that side), and the placement that does this is the identity, the only one here that both groups and keeps turning.
+
+- **Page:** [4.4.29.32.1.3-O](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md) One joint zero: if the pair's record has one zero, the joint is one record moved by the two cells' placements, the product for number cells with no floor; then meetings grouping and keeping information make the placement the value itself, so the joint is the operation (tripling and conjugation fail) (write-up ready)
+- **Lean:** `OneJointZero.combine_groups`, `OneJointZero.partedRecord_groups`, `OneJointZero.record_turns_with_cell`, `OneJointZero.rules_split`, `OneJointZero.split_groups_iff`, `OneJointZero.conj_placement_turns_backwards`, `OneJointZero.fifth_passes_but_not_grouping`, `OneJointZero.triple_not_idem`
+- **Importance 1 (restates):** Base 1 (restates: 7b's two jobs as consequences of 2.13's meeting, so a second axiom part becomes a theorem; it explains nothing beyond the operation itself). *Hinges on:* Moved from the axioms to core result 2.14 Dec 18, 2026 (Brennan, typed: "Excellent! Yes please merge 2.14 to main", then "Yes" to this row). Leans on 2.13's reading of a meeting; the record also keeps each cell (partedRecord_keeps_left/right), which is 7c's job for the pick, not folded in.
+- **Uses:** C146
+- **Sources and notes:** Associativity of the tensor product and its naturality in each factor (a linear map on a factor acts as that map tensor the identity). Ours: 7b's two jobs as consequences of 2.13's meeting, the conjugating, fifth-power and tripling placements kept as misses, in core Lean, choice-free.
 
 ### C71 · theorem · known · bound
 

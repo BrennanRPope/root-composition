@@ -28,9 +28,9 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 - **What it broke or put at risk:** 2.14 rests on 2.13's definition of a meeting, so it stands or falls with that
   reading. 2.10's product now rests on 2b, 2.13, 2.14 and 7c. Found on the way, not folded in: the record keeps each
   cell (`partedRecord_keeps_left`, `partedRecord_keeps_right`), which is 7c for the combined pick; moving 7c waits on
-  Brennan. No claims row yet: 2.14 cites supporting claim K564; a row waits on Brennan's yes.
+  Brennan. Claims row C147 added the same day (Brennan, typed: "Yes").
 - **Pages and claims affected:** docs/AXIOMS.md (section 1's 7b bullet, the opening summary, the assumptions line, new
-  section 2.14); round 14 on page 4.4.29.32.1.3; K564, P0789; claims that cite axiom 7b (C120 and its dependents) now
+  section 2.14); round 14 on page 4.4.29.32.1.3; K564, P0789, C147; claims that cite axiom 7b (C120 and its dependents) now
   mean 2.14.
 - **Commit:** merged to main Dec 18, 2026, 19:00 UTC (Brennan, typed: "Excellent! Yes please merge 2.14 to main").
 
