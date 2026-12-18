@@ -86,11 +86,11 @@ number as a size times a pure turn, as on [page 2.3.1](../../2__shapes/2_3_1__po
 adds the arrows (turns add, logs of sizes add), the undo is the arrow back, the aggregate is a walk and decompose leaves a
 step out. The number system is a slice, and it only decides how a turn is read back as a value: tan (complex), tanh
 (split), the turn itself (dual), (e^(k·turn) − 1)/k on the own rule. The second figure draws the same compose in each
-slice's own plane; the complex panel is the picture above. Sizes in the first figure are the complex slice's.
+slice's own plane, and the last panel in quaternion space, where the cross term makes order matter; the complex panel is the picture above. Sizes in the first figure are the complex slice's.
 
 ![Compose, undo, aggregate and decompose as adding arrows of turn and log size, with each slice's read-back curve](hyperpolar.png)
 
-![The same compose in the complex, split, dual and own-rule planes](slices.png)
+![The same compose in the complex, split, dual and own-rule planes, and in quaternion space](slices.png)
 
 Every operation here has an equation and a shape, and they say the same thing. A pair (re, im) is a point in the
 plane; an element x is the point (1, x) on the line re = 1; the value of any pair is the slope im/re of its ray. The

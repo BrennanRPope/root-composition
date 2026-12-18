@@ -5,7 +5,7 @@
 - geometry.png: compose, undo, aggregate and decompose, each as turns of a point beside its equation;
 - core.png: panel 1 of geometry.png drawn large;
 - hyperpolar.png: the operations as adding arrows of turn and log size, with each slice's read-back (opens the README);
-- slices.png: the same compose in the complex, split, dual and own-rule planes.
+- slices.png: the same compose in the complex, split, dual and own-rule planes, and in quaternion space.
 
 Run: python3 figures.py
 """
@@ -353,7 +353,8 @@ fig5.tight_layout()
 save_small(fig5, HERE / "hyperpolar.png", dpi=100, bbox_inches="tight")
 
 # Figure 6: the same compose drawn in each slice's own plane, with the curve that holds the size.
-fig6, axs6 = plt.subplots(1, 4, figsize=(18, 4.9))
+fig6 = plt.figure(figsize=(22.5, 4.9))
+axs6 = [fig6.add_subplot(1, 5, i + 1) for i in range(4)]
 for ax, (name, k, d, read, c) in zip(axs6, SLICES):
     a_, b_ = read(al), read(be)
     pa, pb = (1.0, a_), (1.0, b_)
@@ -385,5 +386,30 @@ for ax, (name, k, d, read, c) in zip(axs6, SLICES):
     eq = {"complex": "(a + b)/(1 − ab)", "split": "(a + b)/(1 + ab)", "dual": "a + b",
           "own": "a + b + ab"}[name.split(",")[0].split()[0]]
     ax.set_title(f"{name}\na ∘ b = {eq}", fontsize=10.5, loc="left")
+# Fifth slice: quaternions. The same two turns, α about the i axis and β about the j axis. An element is 1 + u with
+# u a vector; multiplying gives (1 + u)(1 + v) = (1 − u·v) + (u + v + u×v), so the composed value is the vector
+# (u + v + u×v)/(1 − u·v). Along one axis this is the complex slice; across two axes the cross term u×v makes order
+# matter, and turns no longer simply add.
+axq = fig6.add_subplot(1, 5, 5, projection="3d")
+u = (math.tan(al), 0.0, 0.0)
+v = (0.0, math.tan(be), 0.0)
+def cross(p_, q_):
+    return (p_[1] * q_[2] - p_[2] * q_[1], p_[2] * q_[0] - p_[0] * q_[2], p_[0] * q_[1] - p_[1] * q_[0])
+def qcompose(p_, q_):
+    c_ = cross(p_, q_)
+    den = 1 - sum(x * y for x, y in zip(p_, q_))
+    return tuple((p_[i] + q_[i] + c_[i]) / den for i in range(3))
+uv, vu = qcompose(u, v), qcompose(v, u)
+for vec, col, lab in [(u, "#1f4e9c", f"a = {u[0]:.2f}·i"), (v, "#2e8b57", f"b = {v[1]:.2f}·j"),
+                      (uv, "#c0392b", "a ∘ b"), (vu, "#e67e22", "b ∘ a")]:
+    axq.quiver(0, 0, 0, *vec, color=col, lw=2.2, arrow_length_ratio=0.12)
+    axq.text(vec[0] * 1.08, vec[1] * 1.08, vec[2] * 1.08 + 0.03, lab, color=col, fontsize=9.5)
+axq.plot([uv[0], uv[0]], [uv[1], uv[1]], [0, uv[2]], color="#c0392b", ls=":", lw=1)
+axq.plot([vu[0], vu[0]], [vu[1], vu[1]], [0, vu[2]], color="#e67e22", ls=":", lw=1)
+axq.set_xlim(0, 0.7); axq.set_ylim(0, 0.7); axq.set_zlim(-0.3, 0.3)
+axq.set_xlabel("i"); axq.set_ylabel("j"); axq.set_zlabel("k")
+axq.view_init(elev=18, azim=-60)
+axq.set_title(f"quaternion: turns in 3D\na ∘ b = (a + b + a×b)/(1 − a·b); k part ±{uv[2]:.2f}: order matters",
+              fontsize=10.5, loc="left")
 fig6.tight_layout()
 save_small(fig6, HERE / "slices.png", dpi=100, bbox_inches="tight")
