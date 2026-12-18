@@ -116,9 +116,18 @@ their checked versions are in the library.
   on the foundation and number pages (the rest need what it doesn't read yet, such as remainders of sums or
   nonlinear facts). Count: 6855 → 6811; most of those pages still use `grind` elsewhere, so the count falls as
   those go too.
+- **Dec 18, 2026: the class-level choices, and one grouping tactic** (step 2, on Brennan's yes, "Yes to both"). Three
+  foundation pages picked a value out of an existence proof. The circle-operation field (page 0.1.1) now carries its
+  way back as a map (F2), with 1/0 = 0 (F3) and undoing the undo (F4, the meadows' involution law, so 1/(1/a) = a
+  needs no case split); its reciprocal and its `Lean.Grind.Field` are choice-free. Fused Peano carries its counting
+  map to the whole numbers (axiom C, the recursor a natural numbers type comes with), and + and × are built from it.
+  The dial relabelling needed no undo map at all: unique splitting is carried back along it using only that every
+  value is hit (`every_irreducible_is_prime_transfers_back`), so `DialRelabelling.symm` went. None of this touched
+  docs/AXIOMS.md; these are the pages' own setups. Page 9.2.5's own one-dial grouping tactic `circ_ac` merged into
+  `constructive_ac`, which now drops the unit when the operation has a `Std.LawfulIdentity` instance (0 on every dial).
+  Count: 6811 → 6756.
 - **Next:** the rest of the fraction lemmas the number pages use, `constructive_linarith` on fractions (for `grind`'s
-  inequality steps), then the
-  class-level choices of step 2, which change those pages' own axioms and wait for Brennan's yes.
+  inequality steps), then the numbers.
 
 ## Assumptions
 

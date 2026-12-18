@@ -43,7 +43,7 @@ So the slopes of dial k (page 7.4.5) are not one congruence monoid among many: e
 
 ## 3. The change of dial runs one way on whole numbers
 
-A relabelling from dial k to dial k' is a one-to-one, onto map of the whole numbers that turns ∘ₖ into ∘ₖ' (`DialRelabelling`). It sends 0 to 0 and carries "every atom is prime" (`every_irreducible_is_prime_transfers`), and a relabelling read backwards is one (`DialRelabelling.symm`). Page 7.4.5 proved that every atom is prime exactly on dials 0, 1 and 2. Together:
+A relabelling from dial k to dial k' is a one-to-one, onto map of the whole numbers that turns ∘ₖ into ∘ₖ' (`DialRelabelling`). It sends 0 to 0 and carries "every atom is prime" both ways: forward (`every_irreducible_is_prime_transfers`) and back (`every_irreducible_is_prime_transfers_back`). Going back needs only that every value is hit, not a built inverse map, so no choice (Dec 18, 2026; until then it went through an inverse picked by `Classical.choose`, `DialRelabelling.symm`). Page 7.4.5 proved that every atom is prime exactly on dials 0, 1 and 2. Together:
 
 - no dial from 0 to 2 relabels to any dial from 3 up (`no_relabelling_between_low_and_high_dials`);
 - no dial from 3 up relabels to any dial from 0 to 2 (`no_relabelling_from_high_to_low_dial`).

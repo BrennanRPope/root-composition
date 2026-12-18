@@ -22,7 +22,8 @@
      `view_as_scaled_one_number` on whole numbers). So the multiples of k on dial k are dial k² (the next step of the
      tower 1 + kℤ ⊃ 1 + k²ℤ). Over fractions the move runs both ways (C03); over whole numbers it can't run back:
      no dial from 0 to 2 is the same monoid as any dial from 3 up, because unique splitting is carried by any
-     relabelling (`every_irreducible_is_prime_transfers`, `no_relabelling_between_low_and_high_dials`,
+     relabelling, either way (`every_irreducible_is_prime_transfers`, `every_irreducible_is_prime_transfers_back`,
+     `no_relabelling_between_low_and_high_dials`,
      `no_relabelling_from_high_to_low_dial`).
 
   Moves used: `Moves.Animate.view_as_scaled_one_number` (page 9.2.5.1), `CircleOp.circK_zero`. Page 7.4.5's words
@@ -110,10 +111,10 @@ structure DialRelabelling (k k' : Nat) where
 /-- A relabelling sends the identity 0 to the identity 0. -/
 theorem DialRelabelling.map_zero {k k' : Nat} (f : DialRelabelling k k') : f.map 0 = 0 := by
   obtain ⟨x, hx⟩ := f.map_surjective 0
-  have h := f.map_composition 0 x
-  rw [circK_def, hx, circK_def] at h
-  simp at h
-  omega
+  calc f.map 0 = circK k' (f.map 0) (f.map x) := by rw [hx, CircleOp.circK_zero]
+    _ = f.map (circK k 0 x) := (f.map_composition 0 x).symm
+    _ = f.map x := by rw [(CircleOp.circK_comm k 0 x).trans (CircleOp.circK_zero k x)]
+    _ = 0 := hx
 
 /-- **Unique splitting is carried by any relabelling**: if every unsplittable value is prime on dial k and dial k'
     is a relabelling of it, the same holds on dial k'. -/
@@ -139,22 +140,38 @@ theorem every_irreducible_is_prime_transfers {k k' : Nat} (f : DialRelabelling k
   · exact Or.inl ⟨f.map d, by rw [← f.map_composition, hd]⟩
   · exact Or.inr ⟨f.map d, by rw [← f.map_composition, hd]⟩
 
-/-- **A relabelling read backwards is a relabelling**: the inverse map, which picks for each z the one x with
-    f(x) = z. -/
-noncomputable def DialRelabelling.symm {k k' : Nat} (f : DialRelabelling k k') : DialRelabelling k' k where
-  map z := Classical.choose (f.map_surjective z)
-  map_injective z w h := by
-    rw [← Classical.choose_spec (f.map_surjective z), ← Classical.choose_spec (f.map_surjective w), h]
-  map_surjective x := ⟨f.map x, f.map_injective _ _ (Classical.choose_spec (f.map_surjective (f.map x)))⟩
-  map_composition z w := by
-    apply f.map_injective
-    rw [f.map_composition, Classical.choose_spec (f.map_surjective (circK k' z w)),
-      Classical.choose_spec (f.map_surjective z), Classical.choose_spec (f.map_surjective w)]
+/-- **Unique splitting is carried back along any relabelling**: if every unsplittable value is prime on dial k' and
+    dial k' is a relabelling of dial k, the same holds on dial k. Together with
+    `every_irreducible_is_prime_transfers` this reads a relabelling both ways without building its inverse map:
+    each value of dial k' is the image of some value of dial k, and that is all the proof needs, so no choice
+    (Dec 18, 2026; until then the reverse direction went through an inverse map picked by `Classical.choose`). -/
+theorem every_irreducible_is_prime_transfers_back {k k' : Nat} (f : DialRelabelling k k')
+    (h : ∀ w, IsIrreducibleOnDial k' w → IsPrimeOnDial k' w) :
+    ∀ v, IsIrreducibleOnDial k v → IsPrimeOnDial k v := by
+  intro v hv
+  have h0 := f.map_zero
+  -- the image of v is unsplittable on dial k'
+  have hw : IsIrreducibleOnDial k' (f.map v) := by
+    refine ⟨fun e => hv.1 (f.map_injective _ _ (by rw [e, h0])), fun B C hBC => ?_⟩
+    obtain ⟨b, rfl⟩ := f.map_surjective B
+    obtain ⟨c, rfl⟩ := f.map_surjective C
+    rw [← f.map_composition] at hBC
+    rcases hv.2 b c (f.map_injective _ _ hBC) with hb | hc
+    · exact Or.inl (by rw [hb, h0])
+    · exact Or.inr (by rw [hc, h0])
+  obtain ⟨_, hp⟩ := h _ hw
+  refine ⟨hv.1, fun x y ⟨c, hc⟩ => ?_⟩
+  rcases hp (f.map x) (f.map y) ⟨f.map c, by rw [← f.map_composition, ← f.map_composition, hc]⟩ with
+    ⟨D, hD⟩ | ⟨D, hD⟩
+  · obtain ⟨d, rfl⟩ := f.map_surjective D
+    exact Or.inl ⟨d, f.map_injective _ _ (by rw [f.map_composition, hD])⟩
+  · obtain ⟨d, rfl⟩ := f.map_surjective D
+    exact Or.inr ⟨d, f.map_injective _ _ (by rw [f.map_composition, hD])⟩
 
 /-- **No dial from 0 to 2 is a relabelling of any dial from 3 up.** Over fractions every nonzero dial is dial 1 in
     other units (C03); over whole numbers, `view_as_scaled` still carries dial k·m into dial k, but the two ends are
     different monoids whenever one is at most 2 and the other at least 3. One argument, both directions: unique
-    splitting (page 7.4.5) is carried by a relabelling, and a relabelling read backwards is one. -/
+    splitting (page 7.4.5) is carried by a relabelling, in both directions. -/
 theorem no_relabelling_between_low_and_high_dials {k k' : Nat} (hk : k ≤ 2) (hk' : 3 ≤ k') :
     DialRelabelling k k' → False := by
   intro f
@@ -164,7 +181,10 @@ theorem no_relabelling_between_low_and_high_dials {k k' : Nat} (hk : k ≤ 2) (h
 
 /-- The same, read from the high dial: no dial from 3 up is a relabelling of a dial from 0 to 2. -/
 theorem no_relabelling_from_high_to_low_dial {k k' : Nat} (hk : k ≤ 2) (hk' : 3 ≤ k') :
-    DialRelabelling k' k → False :=
-  fun f => no_relabelling_between_low_and_high_dials hk hk' f.symm
+    DialRelabelling k' k → False := by
+  intro f
+  have := every_irreducible_is_prime_transfers_back f ((every_irreducible_is_prime_on_dial_iff_le_two k).2 hk)
+  have := (every_irreducible_is_prime_on_dial_iff_le_two k').1 this
+  omega
 
 end CongruenceMonoids

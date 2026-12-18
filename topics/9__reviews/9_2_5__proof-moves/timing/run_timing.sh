@@ -13,7 +13,7 @@ for n in 4 6 8 10 12; do for m in grind ac reflect; do python3 gen_chains.py $m 
   printf 'n=%-3s %-8s            ' $n $m; run "$W/$m$n.lean"; done; done
 for n in 20 40 80 160; do for m in ac reflect; do python3 gen_chains.py $m $n 5 > "$W/$m$n.lean"
   printf 'n=%-3s %-8s            ' $n $m; run "$W/$m$n.lean"; done; done
-python3 gen_chains.py reflect 160 5 | sed 's/by circ_ac/by sorry/' > "$W/s160.lean"
+python3 gen_chains.py reflect 160 5 | sed 's/by constructive_ac/by sorry/' > "$W/s160.lean"
 printf 'n=160 statements only     '; run "$W/s160.lean"
 } | tee timing_output.txt
 rm -rf "$W"

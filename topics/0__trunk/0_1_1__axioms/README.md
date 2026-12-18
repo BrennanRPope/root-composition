@@ -26,7 +26,7 @@ A set with 0, +, − and the primitive ⊕, plus one constant w (the wall):
 | M3 | a ⊕ w = w | the wall: a side of length 0 flattens any box (w is −1) |
 | M4 | a ⊕ (b + c) = (a ⊕ b) + (a ⊕ c) − a | cut a box in two along one side; the shared unit strip is counted once |
 
-For fractions add two more: F1, 0 ≠ w, and F2, every a off the wall has a way back b with a ⊕ b = 0.
+For fractions add more: F1, 0 ≠ w; F2, a map back with a ⊕ back(a) = 0 for every a off the wall; F3, back(w) = w; and F4, back(back(a)) = a. Until Dec 18, 2026, F2 only said a way back exists and the reciprocal was picked out of it with the axiom of choice; on Brennan's yes ("Yes to both") the field carries the map, the way constructive algebra states a field, so nothing here needs choice. F3 is the 1/0 = 0 convention core Lean's fields ask for. F4 holds on each side of the wall separately from F1 to F3, but joining the sides needs "every a is on the wall or off it", which constructive logic doesn't give for free; it is the involution law of Bergstra and Tucker's meadows.
 
 **Proved:** "0 is the identity of ⊕" is not needed as an axiom; it follows from M4. **Proved:** M1, M2, M3 and M4 are each independent, with a counter-model for each: 2×2 matrices break only M1; a three-number algebra with x·x = y, y·y = x breaks only M2; whole numbers with a ⊕ b = a + b + 2ab (your weighted family at k = 2) break only M3, because its wall would be −1/2; whole numbers with a ⊕ b = a·b break only M4.
 
@@ -41,8 +41,9 @@ A starting point 0, a next step S, rung 1 (a ⊞ b = a + b + 1) and rung 2 (a �
 | R1 | a ⊞ 0 = S a, a ⊞ S b = S(a ⊞ b) | joining two rods that share their unit cell |
 | R2 | a ⊕ 0 = a, a ⊕ S b = (a ⊕ b) ⊞ a | a box grows one row at a time |
 | I | induction | whatever starts at 0 and passes each step holds everywhere |
+| C | counting: a map c to the ordinary whole numbers with c 0 = 0 and c(S n) = c n + 1 | reading off how many steps from 0 |
 
-Rung 1 is in the axioms for the same reason ordinary Peano needs + before ×: the recursion for rung 2 is written with it. For what can be *defined*, 0, S and ⊕ are enough (see Strength).
+Rung 1 is in the axioms for the same reason ordinary Peano needs + before ×: the recursion for rung 2 is written with it. C carries the counting as data (Dec 18, 2026, Brennan's yes): induction only proves facts and can't build a value, so before C the page picked + and × and the way back to the whole numbers out of existence proofs with the axiom of choice. In type theory C is the recursor into the whole numbers that a natural numbers type comes with. For what can be *defined*, 0, S and ⊕ are enough (see Strength).
 
 ## How the lemmas depend on each other
 
@@ -57,7 +58,7 @@ Level 1 (all **proved**):
   - M3 → a·w = −a → a·1 = a
   - → every mult-add ring is a commutative ring, and in it a + b + ab is exactly ⊕
   - → every commutative ring is a mult-add ring, and the round trip changes nothing
-- F1–F2 → a reciprocal a⁻¹ built from the way back → every mult-add field is a field
+- F1–F4 → a reciprocal a⁻¹ built from the map back, with a⁻¹⁻¹ = a by F4 → every mult-add field is a field
 
 Level 2 (all **proved**):
 
@@ -66,7 +67,7 @@ Level 2 (all **proved**):
   - → ⊕ commutative
   - → ⊕ distributes over ⊞ exactly: a ⊕ (b ⊞ c) = (a ⊕ b) ⊞ (a ⊕ c), two boxes of the same width stacked
   - → ⊕ associative
-- - defined as one step below ⊞; × defined as what is left of a ⊕ b after taking off a and b; both get their usual Peano rules
+- C → + and × built by counting (the counts added or multiplied, counted back up); + is one step below ⊞ and × is what is left of a ⊕ b after taking off a and b; both get their usual Peano rules
 - categoricity: every model is a copy of the ordinary whole numbers, with ⊞ and ⊕ carried to themselves
 - recursion on any model → the whole fused ladder from one rule: F(n+1)(a, S b) = Fn(a, F(n+1)(a, b)), with 0 as the right identity from rung 2 up
 - for every n at once: Fn(a, b) + 1 = Hn(a + 1, b + 1), where Hn is the ordinary ladder (successor, +, ×, power, tetration, …)
