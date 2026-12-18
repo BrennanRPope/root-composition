@@ -8,8 +8,7 @@
 
   STATUS: NOT COMPILED. No Lean toolchain was available in the session that
   wrote this file (installing one needs Brennan's yes). To check it, copy it to
-  lean-library/FusedAlgebra/Topics/Lean_6_2_3__NSContinuum.lean, add it to build.sh and
-  FusedAlgebra.lean, and run ./build.sh.
+  lean-library/FusedAlgebra/Topics/Lean_6_2_3__NSContinuum.lean, add it to FusedAlgebra.lean's imports, and run bash build.sh.
 
   What is here:
   1. The dyadic shell is the circle-operation cube (called mult-add cube before 1.0): doubling a box in n dimensions adds

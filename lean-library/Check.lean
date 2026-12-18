@@ -37,6 +37,26 @@ elab "#check_fused_library" : command => do
 #check_fused_library
 
 /-
+  Every library file is built and checked. build.sh compiles only what FusedAlgebra.lean reaches through its imports
+  (directly or through other library files), so a file nothing imports would skip every check in this file.
+  FusedAlgebra.lean is the one list of the library's files (Dec 18, 2026: build.sh no longer keeps a second list).
+-/
+elab "#check_every_file_reached" : command => do
+  let env ← getEnv
+  let loaded := env.header.moduleNames.map toString
+  let mut missing : Array String := #[]
+  for f in ← System.FilePath.walkDir "FusedAlgebra" do
+    unless f.extension == some "lean" do continue
+    let m := ".".intercalate (f.withExtension "").components
+    unless loaded.contains m do missing := missing.push m
+  if missing.isEmpty then
+    logInfo m!"Every file under FusedAlgebra/ is reached from FusedAlgebra.lean."
+  else
+    throwError m!"{missing.size} files under FusedAlgebra/ are not imported by FusedAlgebra.lean, so they were not built or checked (add an import line there): {missing.qsort (· < ·)}"
+
+#check_every_file_reached
+
+/-
   No real numbers in Root Composition Language (Brennan, Dec 14, 2026: "I want to make sure that we don't have any
   real number dependencies in root composition language", and "I want to make that something that happens all the
   time for every single build").

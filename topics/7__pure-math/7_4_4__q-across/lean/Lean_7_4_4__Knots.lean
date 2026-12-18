@@ -5,7 +5,7 @@
   workspace where this was written. Every list below was produced by ../knots_mirror.py, a
   line-for-line Python copy of these definitions, and checked against the standard Jones
   polynomials (Knot Atlas). To compile: copy to lean-library/FusedAlgebra/Topics/QAcross/,
-  add it to build.sh and FusedAlgebra.lean, run ./build.sh.
+  add it to FusedAlgebra.lean's imports, run bash build.sh.
 
   What is standard: the Kauffman bracket (1987) and Jones polynomial (1984). The bracket of a
   diagram with n crossings is a sum over the 2ⁿ corners of the n-cube (each crossing smoothed

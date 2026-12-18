@@ -112,9 +112,14 @@ Check it with `lean --version`.
 bash lean-library/build.sh
 ```
 
-It compiles every module in order into `lean-library/build/` (which git ignores) and ends with `Check.lean`, which fails
-if any theorem uses `sorry` or an axiom beyond Lean's standard three, and writes the theorem list to
-`lean-library/build/theorems.tsv`. The last lines should be `== Check` and then `All modules compiled.`
+It runs `lake build` (Lake comes with Lean), which compiles the library into `lean-library/build/` (which git ignores)
+in the order the imports set. Only the files that changed since the last build, and the files that import them, are
+compiled again (Dec 18, 2026, Brennan: "And build incrementally"): the first build takes a few minutes, a build with
+nothing changed takes seconds, and a change deep in the library rebuilds what stands on it. It then runs `Check.lean`
+every time, changed or not, which fails if any theorem uses `sorry` or an axiom beyond Lean's standard three, if a
+library file is not imported by `FusedAlgebra.lean`, or if the no-real-numbers or choice checks fail, and writes the
+theorem list to `lean-library/build/theorems.tsv`. The last lines should be `== Check`, the checks' summary lines and
+then `All modules compiled.` To build from scratch, delete `lean-library/build/` first.
 
 **Then the three checks CI runs after the build:**
 
@@ -167,7 +172,10 @@ python3 tools/assumptions.py                        # writes ASSUMPTIONS.md and 
 ## When something goes wrong
 
 - **`No module named …`:** a check library is missing. Install it, or the whole list in step 2.
-- **`lean: command not found`:** elan's folder isn't on your PATH. Run `source "$HOME/.elan/env"` or open a new shell.
+- **`lean: command not found` or `lake: command not found`:** elan's folder isn't on your PATH. Run `source "$HOME/.elan/env"` or open a new shell.
+- **elan can't download the toolchain** (some sandboxes block its download host): download the same version's
+  `lean-<version>-linux.zip` from the Lean 4 release page on GitHub (`github.com/leanprover/lean4/releases`), unzip it
+  and put its `bin/` folder, which holds both `lean` and `lake`, first on your PATH.
 - **`assumptions.py` or `topic_lean.py` says the build is missing:** run `bash lean-library/build.sh` first.
 - **A check fails on a machine where CI passes:** open an issue with the [setup problem](../.github/ISSUE_TEMPLATE/setup-problem.yml)
   form, and include the failing line from `run_checks.py` and your Python version.

@@ -50,7 +50,7 @@
   STATUS: compiled with core Lean 4.37.0-rc1 against the shared library
   (Base), standard axioms only. Library-ready: copy to
   lean-library/FusedAlgebra/Topics/Lean_0_1_7__JetFields.lean, add
-  FusedAlgebra.Topics.Lean_0_1_7__JetFields to build.sh and FusedAlgebra.lean.
+  FusedAlgebra.Topics.Lean_0_1_7__JetFields to FusedAlgebra.lean's imports.
 -/
 import FusedAlgebra.Lean_0_1__Base
 

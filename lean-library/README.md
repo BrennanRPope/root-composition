@@ -15,20 +15,24 @@ rows in `theorems.tsv`, also given at the top of
 ## Build
 
 ```
-./build.sh          # needs `lean` 4.37.0-rc1 on PATH; about 10 seconds
+bash build.sh       # needs Lean 4.37.0-rc1 (`lean` and `lake`) on PATH
 ```
 
 To install that Lean version, see [docs/SETUP.md](../docs/SETUP.md).
 
-`build.sh` compiles each module in order into `build/`, then runs
-`Check.lean`, which fails if any theorem uses `sorry` or a non-standard axiom
-and writes the full list to `build/theorems.tsv` (a copy is `theorems.tsv`
-here). `python3 tools/theorems_md.py`, run from inside `lean-library/`, turns that list into `THEOREMS.md`.
-A `lakefile.toml` and `lean-toolchain` are included for `lake build` too.
+`build.sh` runs `lake build` (settings in `lakefile.toml`), which compiles
+into `build/` only the files that changed since the last build and the files
+that import them, in the order their imports set (a build with nothing changed
+takes seconds). Then it runs `Check.lean` every time, which fails if any
+theorem uses `sorry` or a non-standard axiom, or if a file under
+`FusedAlgebra/` is not imported by `FusedAlgebra.lean`, and writes the full
+list to `build/theorems.tsv` (a copy is `theorems.tsv` here).
+`python3 tools/theorems_md.py`, run from inside `lean-library/`, turns that list into `THEOREMS.md`.
 
 To use the library in a new proof, put the file under `FusedAlgebra/Topics/`,
-start it with `import FusedAlgebra.Lean_0_1__Base` and `open CircleOp`, add it to
-`build.sh` and `FusedAlgebra.lean`, and run `./build.sh`.
+start it with `import FusedAlgebra.Lean_0_1__Base` and `open CircleOp`, add an
+import line for it to `FusedAlgebra.lean` (the one list of the library's files),
+and run `bash build.sh`.
 
 ## Layout
 
@@ -228,8 +232,9 @@ changes beyond its header note.
 JetFields (46) compiled unchanged. OsgoodInverse (53) and LinearAlgebra (51) had
 never been compiled either; both built on the first try with no changes beyond
 their header notes. NSContinuum, JetFields and OsgoodInverse come after the
-Topology modules in build.sh because NSContinuum imports CubeProofs; a clean
-build from scratch (`rm -rf build && ./build.sh`) passes.
+Topology modules in the build because NSContinuum imports CubeProofs (the
+build has followed the imports by itself since Dec 18, 2026); a clean build
+from scratch (`rm -rf build && bash build.sh`) passes.
 EntropyNoise came with 47 theorems. Six stated exactly what a library theorem
 already states, so they were removed and a comment names the library theorem in
 each place: tsallis_two_is_union, weights_compose and linear_entropy_parallel

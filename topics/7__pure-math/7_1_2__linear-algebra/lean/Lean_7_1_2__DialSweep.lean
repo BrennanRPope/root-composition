@@ -7,7 +7,7 @@
   session that wrote it). Every identity was checked in ../checks_dial.py (31 of 31 pass).
 
   To fold into the library: copy to lean-library/FusedAlgebra/Topics/Lean_7_1_2__DialSweep.lean, after
-  Topics/Lean_7_1_2__LinearAlgebra in build.sh and FusedAlgebra.lean, and run ./build.sh.
+  Topics/Lean_7_1_2__LinearAlgebra in FusedAlgebra.lean's imports, and run bash build.sh.
 
   What is here:
     1. Every nonzero real weight is one law in other units: k(A ◯[k] B) = (kA) ◯ (kB).
