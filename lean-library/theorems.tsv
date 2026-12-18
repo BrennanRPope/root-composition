@@ -5270,6 +5270,7 @@ FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.conj_keeps	pro
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.conj_loses	
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.conj_mult	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.conj_not_idem	
+FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.conj_placement_turns_backwards	propext
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.conj_reals_sizes	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.crush_idem	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.crush_loses	propext, Classical.choice, Quot.sound
@@ -5297,6 +5298,8 @@ FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.pair_two_zeros
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.pairs_only_empty_absorbs	
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.pairs_only_no_zero	propext
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.partedRecord_groups	propext
+FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.partedRecord_keeps_left	Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.partedRecord_keeps_right	Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.partedRecord_zero_left	propext
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.place_zero	
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.product_one_zero	propext, Classical.choice, Quot.sound
@@ -5304,6 +5307,7 @@ FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.qm_assoc	prope
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.qm_comm	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.qm_one	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.qn_mul	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.record_turns_with_cell	propext
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.rules_split	
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.shared_is_mix	propext
 FusedAlgebra.Topics.Lean_4_4_29_32_1_3__OneJointZero	OneJointZero.shared_loses	

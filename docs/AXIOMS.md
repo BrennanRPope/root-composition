@@ -13,7 +13,7 @@ little too muddy." It uses two words instead:
 - **Axioms:** the starting assumptions, taken as true without proof (section 1). The first is the operation
   a ∘ₖ b = a + b + k·ab, which older pages call "the operation" and which since Dec 14, 2026 is a
   chain of three single-purpose parts on finite counts (axioms 1a to 1c); the others are local frames (finitely many points with neighbours, each with its own clock and
-  rulers and its own state of motion, axioms 2a to 2c, split Dec 14 and accepted Dec 15), their tendency to agree (axiom 3), and their meetings (a pull is a meeting, axiom 6 until Dec 18, 2026, now core result 2.11; records are values, axiom 7a until Dec 18, 2026, now core result 2.13; meetings group and lose nothing, axioms 7b and 7c; split Dec 15), flagged where they are readings, not derived. Two more patches were retired: long threads (axiom 4) on Dec 2, since it follows
+  rulers and its own state of motion, axioms 2a to 2c, split Dec 14 and accepted Dec 15), their tendency to agree (axiom 3), and their meetings (a pull is a meeting, axiom 6 until Dec 18, 2026, now core result 2.11; records are values, axiom 7a until Dec 18, 2026, now core result 2.13; meetings group, axiom 7b until Dec 18, 2026, now core result 2.14; meetings lose nothing, axiom 7c; split Dec 15), flagged where they are readings, not derived. Two more patches were retired: long threads (axiom 4) on Dec 2, since it follows
   from axioms 6 and 7 (C95, C98), and the log reading its last x entries (axiom 5) on Dec 4, folded into axiom 6 (C113).
 - **Core results:** the main path from the axioms to what we observe (section 2). A core result proved in Lean
   is a **core theorem**. Each core result is a heading, and the quicker follow-ons that lean on it sit under it as
@@ -244,8 +244,12 @@ the core results it already is.
   set. *Before the move, kept as it was:* a meeting's record is a value the operation acts on, in the same set as a
   cell's values (axiom 1 read on records; with 2b, each record has one zero, and moving a cell's zero moves the
   record's).
-- **Axiom 7b, meetings group:** meeting a with b and then with c leaves the same record as meeting a with b-and-c
-  already met; the brackets don't matter. *Flagged.*
+- **Axiom 7b, meetings group: moved to the core results ([2.14](#214-meetings-group-and-turn-with-their-cells-k564--lean-from-the-meeting-of-213)), Dec 18, 2026** (Brennan: "7b next"). It
+  is no longer an axiom of its own: with a meeting as 2.13 defines it, brackets don't matter and a record turns the way
+  its cells do, proved in Lean, because picking an item doesn't change it. The number stays empty; axiom 7 is now 7c
+  alone. Pages and claims written before then that cite axiom 7b mean this result. *Before the move, kept as it was:*
+  meeting a with b and then with c leaves the same record as meeting a with b-and-c already met; the brackets don't
+  matter. *Flagged.*
 - **Axiom 7c, meetings lose nothing:** different values leave different marks in a meeting's record, so each cell's
   placement keeps its value. *Flagged.*
 - 7b and 7c are independent: a placement can pass every other rule and fail grouping (the fifth power z⁵/|z|⁴), or
@@ -365,7 +369,7 @@ values together with the tick; that is now the core results above (C119, C121), 
   ([3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md), C108;
   [4.4.29.32.1](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/README.md)).
 - **Assumptions:** finite collections, combined by picking from one, the other or both, with k kinds of pairing (axioms 1a to 1c; k a whole number, fractional and negative dials built from counts as above). Values on the other levels are built, with fraction parts (real numbers enter only as limits of fractions, Dec 8). Finitely many points (a collection, axiom 1a), each with neighbours (axiom 2a); each has its own clock
-  and its own rulers, one frame (2b), whose own zero covers its state of motion (2c); frames tend to agree with their neighbours (3); meetings group (7b, flagged) and lose nothing (7c, flagged; split Dec 15). Turns as multiplications (from 2b), a pull as a meeting with the neighbours (from 2b, 3a and 1b; axiom 6 until Dec 18, 2026), a frame's tick as one of them (from 2b, 2c and that pull; axiom 5 folded in Dec 4) and a meeting's record as a value of the same kind (from axiom 1, with a meeting defined as the operation on the two cells and 2b picking that build; axiom 7a until Dec 18, 2026) and two cells as a product (from 2b, that record, 7b and 7c; three or more cells checked by numbers) follow. Complex values and the number of dimensions follow (C82). Nothing else is assumed: no length unit, no time direction, no
+  and its own rulers, one frame (2b), whose own zero covers its state of motion (2c); frames tend to agree with their neighbours (3); meetings lose nothing (7c, flagged; split Dec 15). Turns as multiplications (from 2b), a pull as a meeting with the neighbours (from 2b, 3a and 1b; axiom 6 until Dec 18, 2026), a frame's tick as one of them (from 2b, 2c and that pull; axiom 5 folded in Dec 4) and a meeting's record as a value of the same kind (from axiom 1, with a meeting defined as the operation on the two cells and 2b picking that build; axiom 7a until Dec 18, 2026) meetings grouping and turning with their cells (from that meeting; axiom 7b until Dec 18, 2026) and two cells as a product (from 2b, that record, its grouping and 7c; three or more cells checked by numbers) follow. Complex values and the number of dimensions follow (C82). Nothing else is assumed: no length unit, no time direction, no
   shared clock.
 - **Levels it runs on once they are built** ([0.4.4](../topics/0__trunk/0_4_4__operation-at-levels/README.md), C23): fractions (real
   numbers as their limit), complex numbers, **quaternions**, matrices and tensors. On quaternions and matrices order matters, by exactly
@@ -622,6 +626,40 @@ the kept pair has two. *Originally from* the coproduct-plus-product construction
 inclusive-or type), the tensor product of free modules, and the lift 1 + k·x of the circle operation; ours: the
 reading of a meeting as that construction with k kinds, and 7a's rules as consequences, in core Lean, free of choice
 and of real numbers. Page: [4.4.29.32.1.3](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md), round 13.
+
+### 2.14 Meetings group and turn with their cells (K564 · Lean; from the meeting of 2.13)
+
+A core result since Dec 18, 2026 (Brennan: "7b next"); it was axiom 7b from Dec 15 to Dec 18. The axiom review found
+7b doing two jobs, brackets and turning (its item 3); both follow from the meeting that 2.13 defines.
+
+<p align="center"><img src="../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/figures/turns.png" width="100%" alt="Three panels: A and its pair corner A·y₁; A turned by i, and the pair corner turned the same quarter turn; B turned by i, and a conjugating placement that records conj(iB), turned the other way"></p>
+
+**Setting.** Meetings as in 2.13: the combined pick of two cells' collections, cells with parts allowed. A turn of a
+two-part cell by u = a + b·i sends (x₁, x₂) to (a·x₁ − b·x₂, b·x₁ + a·x₂) (`turnParts`), over any commutative ring.
+
+**Statement, step by step.** Each step gives its equation and what it does to the picture.
+
+1. **Brackets don't matter.** (A ∘ₖ B) ∘ₖ C ≅ A ∘ₖ (B ∘ₖ C) for every k, and part by part for cells with parts
+   (`OneJointZero.combine_groups`, `partedRecord_groups`). *Picture:* 2.13's cube, the same seven corners whichever two
+   meet first.
+2. **A record turns the way its cells do.** record(u·A, B) = (u ⊗ 1)·record(A, B): turning a cell turns every corner
+   holding its parts by the same turn (`record_turns_with_cell`). *Picture:* middle panel, rotate A and its corners
+   rotate with it, the same angle.
+3. **The placement is the value itself.** In the record rules J(a, b) = ρ(a)·ρ(b) (`rules_split`), 7b's grouping is
+   ρ∘ρ = ρ (`split_groups_iff`); the pick places each part as itself, ρ = id (`combine_meets_record_rules`), so it
+   holds. *Picture:* placing a placed value changes nothing.
+
+*In plain words:* a meeting picks items without changing them, so the order of meetings doesn't matter and turning a
+cell turns its part of the record the same way.
+
+**Bounds kept.** A placement that conjugates turns the record backwards, −i for a turn by i
+(`conj_placement_turns_backwards`, `conj_not_idem`; right panel); the fifth power z⁵/|z|⁴ and the tripling placement
+pass other rules and fail grouping (`fifth_passes_but_not_grouping`, `triple_not_idem`). None of them is a pick: each
+changes the items it places. What stays a reading is 2.13's, that nature's interactions are meetings in this sense.
+*Found on the way, not folded in:* the record keeps each cell (`partedRecord_keeps_left`, `partedRecord_keeps_right`),
+which is 7c for the combined pick. *Originally from* the naturality of the tensor product under linear maps; ours: the
+reading of 7b as a property of the pick, in core Lean, free of choice and of real numbers. Page:
+[4.4.29.32.1.3](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_3__one-joint-zero/README.md), round 14.
 
 The full list, with every theorem, is [CLAIMS.md](CLAIMS.md) and [THEOREMS.md](../lean-library/THEOREMS.md).
 

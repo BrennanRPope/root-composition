@@ -15,6 +15,25 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-18 · moved: axiom 7b to the core results (2.14), draft on a branch
+
+- **What changed:** axiom 7b, "meetings group", becomes core result 2.14, "Meetings group and turn with their cells".
+  With a meeting as core result 2.13 defines it (axiom 1's combined pick), both of 7b's jobs are proved in Lean:
+  brackets don't matter (`combine_groups`, `partedRecord_groups`) and a record turns the way its cells do
+  (`record_turns_with_cell`, new). The number 7b stays empty; axiom 7 is now 7c alone.
+- **Why:** Brennan, Dec 18, 2026, 18:53 UTC, typed: "7b next", after 7a moved to 2.13. The axiom review of Dec 18
+  (item 3) had found 7b doing two jobs, brackets and turning.
+- **What it fixed:** one fewer flagged axiom; 7b's turning content now sits in what "pick" means (an item is picked as
+  it is), and conjugation, the fifth power and the tripling placement are ruled out because none of them is a pick.
+- **What it broke or put at risk:** 2.14 rests on 2.13's definition of a meeting, so it stands or falls with that
+  reading. 2.10's product now rests on 2b, 2.13, 2.14 and 7c. Found on the way, not folded in: the record keeps each
+  cell (`partedRecord_keeps_left`, `partedRecord_keeps_right`), which is 7c for the combined pick; moving 7c waits on
+  Brennan. No claims row yet: 2.14 cites supporting claim K564; a row waits on Brennan's yes.
+- **Pages and claims affected:** docs/AXIOMS.md (section 1's 7b bullet, the opening summary, the assumptions line, new
+  section 2.14); round 14 on page 4.4.29.32.1.3; K564, P0789; claims that cite axiom 7b (C120 and its dependents) now
+  mean 2.14.
+- **Commit:** on branch claude/project-thread-grdfdh, not merged; the merge waits on Brennan's word.
+
 ### 2026-12-18 · moved: axiom 7a to the core results (2.13), draft on a branch
 
 - **What changed:** axiom 7a, "records are values", becomes core result 2.13, "Records are values: a meeting is the
