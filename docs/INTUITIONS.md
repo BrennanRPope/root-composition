@@ -11,6 +11,29 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ## Dec 18, 2026
 
+### Beneath addition and subtraction: the dials pick how a value can be taken apart
+
+- *His words (Dec 18, 2026):* "Remember that at certain dial values, order and grouping are choices"; "I think we
+  could have a version of the operations at each level, for both composition and decomposition"; "the grid would fall
+  out of it, simplified for the level you are working at"; then "This is really fundamental stuff we are dealing with
+  here, perhaps even more fundamental that addition and subtraction itself" and "that is where I think this work
+  really sits".
+- *Context:* his old "structural log", a record of how a value was built that "stays with you", which he found "very
+  limited how you can decompose"; the aggregate work had just shown that what a composed value remembers depends on
+  whether the operation commutes and groups at the dial values in use *(guess: the decomposition trouble from his
+  first version of the undo, a couple of decades ago)*.
+- *Tried:* one compose (evaluate a tree) and one decompose (fill the cut branch with the identity), defined once on
+  trees; the list level (order kept, grouping forgotten) and the bag level (both forgotten) proved as what they become
+  when the operation groups and when it also commutes ([0.1.9](../topics/0__trunk/0_1_9__aggregate/README.md),
+  `CompositionTree.eval_eq_foldr_leaves`, `eval_eq_of_perm_leaves`, `eval_fill_of_comm`).
+- *How it came out:* the levels fall out as he said, and his structural log is exactly the tree rung, the one that is
+  needed where grouping fails. Addition and subtraction sit at the bottom rung, dial k = 0, where both order and
+  grouping are free. That the work sits beneath them is his hunch, not a claim: what is shown is that one definition
+  covers every rung and the rung is set by the dials. The list rung is proved in general but only checked, not
+  proved, for an actual number system where order matters.
+- *Known:* free magma, free monoid and free commutative monoid, and quotienting one into the next, are standard
+  algebra; using the dials to pick the rung, with compose and decompose defined once at the top, is a reframing.
+
 ### An aggregate built on the operation, the grain of each dial, and s and p as WHERE and HAVING
 
 - *His words (Dec 18, 2026):* "There may be an aggregate operation that relies on the weighted circle operation",
