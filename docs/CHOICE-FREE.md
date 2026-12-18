@@ -373,7 +373,7 @@ their checked versions are in the library.
   sequence" is now the descent move's setting (one proof per fact). `slope_compose` (0.7) splits on its denominator with
   decidable equality instead of `grind`, with two small field facts beside it (an inverse from a·b = 1, the inverse of a
   product of nonzero numbers; core's versions reach choice). Leftovers on 0.3.3, 0.3.6 and 0.4.2 lost `simp` and
-  `omega`. 48 names came off (4270 to 4222).
+  `omega`. 48 names came off (4053 on main, after batch B's pass, to 4005).
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
