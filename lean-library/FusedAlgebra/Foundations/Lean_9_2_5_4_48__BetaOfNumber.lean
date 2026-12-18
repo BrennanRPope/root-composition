@@ -36,8 +36,15 @@ open Moves.Limits.ExpOfLog Moves.Limits.GammaStepOfNumber Moves.Limits.LogAll Ci
 
 section Shape
 
-theorem one_add_inv_pos {w : Rat} (hw : 0 < w) : 0 < (1 + w)⁻¹ :=
-  yield_inverse_keeps_sign_above_zero .strict (by grind)
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
+theorem one_add_inv_pos {w : α} (hw : 0 < w) : 0 < (1 + w)⁻¹ :=
+  yield_inverse_keeps_sign_above_zero .strict (by constructive_linarith)
+
+end Generic
 
 /-- The falling part of Beta's height: ((1 + w)⁻¹)^c / w, which is (1 + w)^(−c)/w. -/
 def betaFalling (C : Bracket Rat) {w : Rat} (hw : 0 < w) : Bracket Rat :=
@@ -50,7 +57,7 @@ theorem betaFalling_falls (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) {x y : 
     betaFalling C hy ≤ betaFalling C hx :=
   bracket_mul_le_mul_of_nonneg (fun _ => yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt hy))
     (expOfNumber_nonneg _) (fun _ => inv_le_inv_of_le hx hxy)
-    (pow_rises C hC _ _ (inv_le_inv_of_le (by grind) (by grind)))
+    (pow_rises C hC _ _ (inv_le_inv_of_le (by constructive_linarith) (by constructive_linarith)))
 
 /-- A power at or above 0 of a base at most 1 is at most 1. -/
 theorem pow_le_one_of_le_one (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) {t : Rat} (ht : 0 < t) (h1 : t ≤ 1) :
@@ -64,9 +71,9 @@ theorem pow_le_one_of_le_one (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) {t :
 /-- The falling part is at most 2/w (in fact 1/w). -/
 theorem betaFalling_le (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) {w : Rat} (hw : 0 < w) :
     betaFalling C hw ≤ ofRat (w⁻¹ * 2) := by
-  have i1 : (1 + w)⁻¹ ≤ (1:Rat)⁻¹ := inv_le_inv_of_le (by decide +kernel) (by grind)
+  have i1 : (1 + w)⁻¹ ≤ (1:Rat)⁻¹ := inv_le_inv_of_le (by decide +kernel) (by constructive_linarith)
   have i2 : (1:Rat)⁻¹ = 1 := by decide +kernel
-  have p := pow_le_one_of_le_one C hC (one_add_inv_pos hw) (by grind)
+  have p := pow_le_one_of_le_one C hC (one_add_inv_pos hw) (by constructive_linarith)
   exact le_of_equal_le (equal_refl _) (mul_ofRat_equal _ _)
     (bracket_mul_le_mul_of_nonneg (fun _ => yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt hw))
       (expOfNumber_nonneg _) (le_refl _) (le_trans p (fun _ => show (1:Rat) ≤ 2 by decide)))
@@ -100,7 +107,7 @@ theorem pow_mul_inv_pow (A B : Bracket Rat) {u : Rat} (hu : 0 < u) (hu' : 0 < u�
     mul (powOfNumber u hu A) (powOfNumber u⁻¹ hu' (add A B)) ≈ powOfNumber u⁻¹ hu' B := by
   have eL : log u hu ≈ neg (log u⁻¹ hu') := by
     have h := BracketConstructiveReals.BracketConstructiveReal.exact (log_inv_equal_neg u⁻¹ hu')
-    have e : (u⁻¹)⁻¹ = u := by grind
+    have e : (u⁻¹)⁻¹ = u := OrderedFieldFacts.inv_inv u
     exact equal_trans (log_congr_eq e.symm hu _) h
   refine equal_trans (equal_symm (expOfNumber_add_equal_mul _ _)) (expOfNumber_congr ?_)
   refine equal_trans (add_congr (mul_congr (equal_refl A) eL) (equal_refl _)) ?_
@@ -113,16 +120,20 @@ include hσ0 in
 /-- 1/E ≤ 16/σ² · (1/(k+1) − 1/(k+2)) with E = ((k + 1)σ/2)²/2, from Γ's shell numerics. -/
 theorem far_numeric (k : Nat) :
     (expTerm (((k:Rat) + 1) * (1/2) * σ) 2)⁻¹ ≤ 16 * (σ * σ)⁻¹ * (overNext k - overNext (k + 1)) := by
-  have n := inner_numeric hσ0 (show (1:Rat) ≤ (k:Rat) + 1 by have := Rat.natCast_nonneg (a := k); grind)
+  have n := inner_numeric hσ0 (show (1:Rat) ≤ (k:Rat) + 1 by have := Rat.natCast_nonneg (a := k); constructive_linarith)
     (show (0:Rat) < 1 by decide)
   rw [expTerm_two]
   have e1 : overNext k = ((k:Rat) + 1)⁻¹ := rfl
-  have e2 : overNext (k + 1) = ((k:Rat) + 1 + 1)⁻¹ := by simp only [overNext]; push_cast; rfl
+  have e2 : overNext (k + 1) = ((k:Rat) + 1 + 1)⁻¹ := by
+    simp only [overNext]; rw [Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_one]
   rw [e1, e2]
-  have e3 : ((1:Rat) * 2)⁻¹⁻¹ * 2 = 4 := by grind
-  have e4 : (1:Rat)⁻¹ - (1 * 2)⁻¹ = 1 / 2 := by grind
+  have e3 : ((1:Rat) * 2)⁻¹⁻¹ * 2 = 4 := by decide +kernel
+  have e4 : (1:Rat)⁻¹ - (1 * 2)⁻¹ = 1 / 2 := by decide +kernel
   rw [e3, e4] at n
-  grind
+  generalize ((k:Rat) + 1) * (1 / 2) * σ * (((k:Rat) + 1) * (1 / 2) * σ) * (1 / 2) = D at n ⊢
+  generalize (σ * σ)⁻¹ = A at n ⊢
+  generalize ((k:Rat) + 1)⁻¹ - ((k:Rat) + 1 + 1)⁻¹ = B at n ⊢
+  constructive_linarith
 
 include hA hB hσ0 hσ hK in
 /-- **One far shell** [2^(k+1), 2^(k+2)] holds at most 2^K · 16/σ_b² · (1/(k+1) − 1/(k+2)). -/
@@ -133,22 +144,22 @@ theorem far_shell_le (k : Nat) (hx : 0 < (2:Rat) ^ (k + 1)) (hxy : (2:Rat) ^ (k 
   have hu : 0 < u := hx
   have hu' : 0 < u⁻¹ := yield_inverse_keeps_sign_above_zero .strict hu
   have h2 : (0:Rat) < 2 := by decide
-  have h2u : 0 < 2 * u := by grind
+  have h2u : 0 < 2 * u := by constructive_linarith
   let E : Rat := expTerm (((k:Rat) + 1) * (1/2) * σ) 2
   -- the corner of the box: rising at the right end, falling at the left end
   have corner : mul (powOfNumber ((2:Rat) ^ (k + 1 + 1)) (lt_le_trans hx hxy) A)
       (betaFalling (add A B) hx) ≤ ofRat ((2:Rat) ^ K * u⁻¹ * E⁻¹) := by
     have b1 : powOfNumber ((2:Rat) ^ (k + 1 + 1)) (lt_le_trans hx hxy) A ≈
         mul (powOfNumber 2 h2 A) (powOfNumber u hu A) :=
-      equal_trans (powOfNumber_base_eq (show (2:Rat) ^ (k + 1 + 1) = 2 * u by rw [Rat.pow_succ]; grind) _ h2u A)
+      equal_trans (powOfNumber_base_eq (show (2:Rat) ^ (k + 1 + 1) = 2 * u by rw [Rat.pow_succ]; constructive_linarith) _ h2u A)
         (GammaWithRate.powOfNumber_mul_base A h2 hu h2u)
     have f1 : powOfNumber (1 + u)⁻¹ (one_add_inv_pos hu) (add A B) ≤ powOfNumber u⁻¹ hu' (add A B) :=
-      pow_rises _ (add_nonneg hA hB) _ _ (inv_le_inv_of_le hu (by grind))
+      pow_rises _ (add_nonneg hA hB) _ _ (inv_le_inv_of_le hu (by constructive_linarith))
     have p2 : powOfNumber 2 h2 A ≤ ofRat ((2:Rat) ^ K) :=
       pow_le_whole_of_one_le A hK h2 (by decide)
     have pb : powOfNumber u⁻¹ hu' B ≤ ofRat E⁻¹ := by
       have := pow_inv_two_pow_le B hB hσ0 hσ (k + 1) (by constructive_linarith) hu'
-      have e : (((k + 1 : Nat) : Rat)) = (k:Rat) + 1 := by push_cast; rfl
+      have e : (((k + 1 : Nat) : Rat)) = (k:Rat) + 1 := by rw [Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_one]
       rw [e] at this; exact this
     -- regroup: 2^a · (u^a · (u⁻¹ · (u⁻¹)^(a+b)))
     have r : mul (mul (powOfNumber 2 h2 A) (powOfNumber u hu A))
@@ -181,15 +192,15 @@ theorem far_shell_le (k : Nat) (hx : 0 < (2:Rat) ^ (k + 1)) (hxy : (2:Rat) ^ (k 
   simp only [ofRat]
   have nf := far_numeric hσ0 k
   have hP := pow_pos_of_pos h2 K
-  have eW : (2:Rat) ^ (k + 1 + 1) - u = u := by show (2:Rat) ^ (k + 1 + 1) - 2 ^ (k + 1) = 2 ^ (k + 1); rw [Rat.pow_succ (2:Rat) (k + 1)]; grind
+  have eW : (2:Rat) ^ (k + 1 + 1) - u = u := by show (2:Rat) ^ (k + 1 + 1) - 2 ^ (k + 1) = 2 ^ (k + 1); rw [Rat.pow_succ (2:Rat) (k + 1)]; constructive_linarith
   rw [eW]
-  have eu : u⁻¹ * u = 1 := by grind
-  have m := yield_product_keeps_sign_above_zero .weak (Rat.le_of_lt hP)
-    (show 0 ≤ 16 * (σ * σ)⁻¹ * (overNext k - overNext (k + 1)) - E⁻¹ by grind)
+  have eu : u⁻¹ * u = 1 := OrderedFieldFacts.inv_mul_cancel u (OrderedFieldFacts.ne_of_gt hu)
+  have m : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak (Rat.le_of_lt hP)
+    (show 0 ≤ 16 * (σ * σ)⁻¹ * (overNext k - overNext (k + 1)) - E⁻¹ by constructive_linarith)
   have e5 : (2:Rat) ^ K * u⁻¹ * E⁻¹ * u = (2:Rat) ^ K * E⁻¹ := by
-    rw [show (2:Rat) ^ K * u⁻¹ * E⁻¹ * u = (2:Rat) ^ K * E⁻¹ * (u⁻¹ * u) by grind, eu]; grind
+    rw [show (2:Rat) ^ K * u⁻¹ * E⁻¹ * u = (2:Rat) ^ K * E⁻¹ * (u⁻¹ * u) by constructive_linarith, eu]; constructive_linarith
   rw [e5]
-  grind
+  constructive_linarith
 
 end Far
 
@@ -215,8 +226,9 @@ theorem near_shell_le (hC : ofRat (0 : Rat) ≤ add A B) (k : Nat) (hx : 0 < ((2
       have hw := two_pow_pos (k + 1)
       simp only [ofRat]
       rw [expTerm_two, Rat.pow_succ (2:Rat) (k + 1)]
-      exact inner_numeric ha0 (show (1:Rat) ≤ ((k + 1 : Nat) : Rat) by push_cast; have := Rat.natCast_nonneg (a := k); grind) hw)
-  have e1 : ((k + 1 : Nat) : Rat)⁻¹ = overNext k := by simp only [overNext]; push_cast; rfl
+      exact inner_numeric ha0 (show (1:Rat) ≤ ((k + 1 : Nat) : Rat) by
+        rw [Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_one]; have := Rat.natCast_nonneg (a := k); constructive_linarith) hw)
+  have e1 : ((k + 1 : Nat) : Rat)⁻¹ = overNext k := by simp only [overNext]; rw [Lean.Grind.Semiring.natCast_add, Lean.Grind.Semiring.natCast_one]
   have e2 : (((k + 1 : Nat) : Rat) + 1)⁻¹ = overNext (k + 1) := by simp only [overNext]
   rw [e1, e2] at sh
   simp only [nearConst]
@@ -229,7 +241,7 @@ theorem doublingEnd_pos (j : Nat) : 0 < doublingEnd j := two_pow_pos (j + 1)
 
 theorem doublingEnd_succ (j : Nat) : doublingEnd j ≤ doublingEnd (j + 1) := by
   have := two_pow_pos (j + 1)
-  simp only [doublingEnd]; rw [Rat.pow_succ (2:Rat) (j + 1)]; grind
+  simp only [doublingEnd]; rw [Rat.pow_succ (2:Rat) (j + 1)]; constructive_linarith
 
 theorem innerEnd_le_doublingEnd (j : Nat) : innerEnd j ≤ doublingEnd j :=
   Rat.le_trans (innerEnd_le_one j) (one_le_two_pow (j + 1))
@@ -240,8 +252,8 @@ def betaFarConst (K : Nat) (σ : Rat) : Rat := (2:Rat) ^ K * 16 * (σ * σ)⁻¹
 theorem betaFarConst_nonneg (K : Nat) {σ : Rat} (hσ0 : 0 < σ) : 0 ≤ betaFarConst K σ := by
   have hP := pow_pos_of_pos (show (0:Rat) < 2 by decide) K
   have := yield_inverse_keeps_sign_above_zero .weak (Rat.le_of_lt (yield_product_keeps_sign_above_zero .strict hσ0 hσ0))
-  have := yield_product_keeps_sign_above_zero .weak (show (0:Rat) ≤ (2:Rat) ^ K * 16 by grind) this
-  simp only [betaFarConst]; grind
+  have : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak (show (0:Rat) ≤ (2:Rat) ^ K * 16 by constructive_linarith) this
+  simp only [betaFarConst]; constructive_linarith
 
 include ha0 ha hb0 hb hK in
 /-- **Beta's shells**: halving shells near 0 and doubling shells far out, both telescoping. -/
