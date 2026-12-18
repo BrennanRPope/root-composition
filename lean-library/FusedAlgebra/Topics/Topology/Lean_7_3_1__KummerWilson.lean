@@ -201,10 +201,10 @@ theorem Val.unique {p x e f : Nat} (he : Val p x e) (hf : Val p x f) : e = f := 
 
 theorem euclid {p a b : Nat} (hp : IsPrime p) (ha : ¬ p ∣ a) (h : p ∣ a * b) : p ∣ b := by
   have hc : Nat.Coprime p a := by
-    rcases hp.2 _ (Nat.gcd_dvd_left p a) with g | g
+    rcases hp.2 _ (WholeNumberFacts.gcd_dvd_left p a) with g | g
     · exact g
-    · exact absurd (g ▸ Nat.gcd_dvd_right p a) ha
-  exact hc.dvd_of_dvd_mul_left h
+    · exact absurd (g ▸ WholeNumberFacts.gcd_dvd_right p a) ha
+  exact WholeNumberFacts.Coprime.dvd_of_dvd_mul_left hc h
 
 theorem Val.mul {p a b e f : Nat} (hp : IsPrime p) (ha : Val p a e) (hb : Val p b f) :
     Val p (a * b) (e + f) := by
@@ -283,24 +283,28 @@ def S (n : Nat) (f : Nat → Int) : Int :=
   bsum (fun k => (-1 : Int) ^ k * (layer n k : Int) * f k) (n + 1)
 
 theorem S_add (n : Nat) (f g : Nat → Int) : S n (fun k => f k + g k) = S n f + S n g := by
-  unfold S; rw [← bsum_add]; congr 1; funext k; grind
+  unfold S; rw [← bsum_add]
+  exact bsum_congr _ _ _ (fun k _ => by dsimp only; constructive_ring)
 
 theorem S_mul (n : Nat) (c : Int) (f : Nat → Int) : S n (fun k => c * f k) = c * S n f := by
-  unfold S; rw [← bsum_mul]; congr 1; funext k; grind
+  unfold S; rw [← bsum_mul]
+  exact bsum_congr _ _ _ (fun k _ => by dsimp only; constructive_ring)
 
 theorem S_zero (n : Nat) : S n (fun _ => 0) = 0 := by
-  have := S_mul n 0 (fun _ => 0); simp at this ⊢; exact this
+  unfold S; rw [bsum_congr _ (fun _ => 0) _ (fun k _ => Int.mul_zero _), bsum_zero]
 
 theorem S_sub (n : Nat) (f g : Nat → Int) : S n (fun k => f k - g k) = S n f - S n g := by
   have h1 := S_add n f (fun k => (-1) * g k)
   rw [S_mul] at h1
-  have e : (fun k => f k - g k) = (fun k => f k + (-1) * g k) := by funext k; grind
-  rw [e, h1]; grind
+  have e : (fun k => f k - g k) = (fun k => f k + (-1) * g k) := by funext k; constructive_ring
+  rw [e, h1]; constructive_ring
 
 theorem S_bsum (n : Nat) (g : Nat → Nat → Int) : ∀ m,
     S n (fun k => bsum (fun i => g i k) m) = bsum (fun i => S n (g i)) m
-  | 0 => by simp only [bsum]; exact S_zero n
-  | m + 1 => by simp only [bsum]; rw [S_add, S_bsum n g m]
+  | 0 => S_zero n
+  | m + 1 => by
+    show S n (fun k => bsum (fun i => g i k) m + g m k) = bsum (fun i => S n (g i)) m + S n (g m)
+    rw [S_add, S_bsum n g m]
 
 /-- Pascal's rule for the signed sum: adding an axis takes a difference. -/
 theorem S_succ (n : Nat) (f : Nat → Int) : S (n + 1) f = S n f - S n (fun k => f (k + 1)) := by
@@ -309,13 +313,15 @@ theorem S_succ (n : Nat) (f : Nat → Int) : S (n + 1) f = S n f - S n (fun k =>
   have e : (fun k => (-1 : Int) ^ (k + 1) * ((layer (n + 1) (k + 1) : Nat) : Int) * f (k + 1)) =
       (fun k => (-1 : Int) ^ (k + 1) * (layer n (k + 1) : Int) * f (k + 1) +
         (-1) * ((-1 : Int) ^ k * (layer n k : Int) * f (k + 1))) := by
-    funext k; rw [layer_succ_succ, Int.natCast_add, Int.pow_succ]; grind
+    funext k; rw [layer_succ_succ, Int.natCast_add, Int.pow_succ]; constructive_ring
   rw [e, bsum_add, bsum_mul]
   have h2 : bsum (fun k => (-1 : Int) ^ k * (layer n k : Int) * f k) (n + 1) =
       (-1 : Int) ^ 0 * (layer n 0 : Int) * f 0 +
         bsum (fun k => (-1 : Int) ^ (k + 1) * (layer n (k + 1) : Int) * f (k + 1)) (n + 1) := by
-    rw [bsum_shift, bsum, layer_eq_zero n (n + 1) (by omega)]; simp
-  rw [h2]; simp only [layer_zero_right]; omega
+    show _ = _ + (bsum (fun k => (-1 : Int) ^ (k + 1) * (layer n (k + 1) : Int) * f (k + 1)) n
+      + (-1 : Int) ^ (n + 1) * ((layer n (n + 1) : Nat) : Int) * f (n + 1))
+    rw [bsum_shift, layer_eq_zero n (n + 1) (Nat.lt_succ_self n), Int.natCast_zero]; constructive_ring
+  rw [h2, layer_zero_right, layer_zero_right]; constructive_ring
 
 theorem layer_succ_self (n : Nat) : layer (n + 1) n = n + 1 := by
   induction n with
@@ -333,8 +339,10 @@ theorem S_pow : ∀ n m, m ≤ n → ∀ c : Int,
   induction n with
   | zero =>
     intro m hm c
-    have : m = 0 := by omega
-    subst this; simp [S, bsum, layer, fact]
+    have : m = 0 := Nat.eq_zero_of_le_zero hm
+    subst this
+    show 0 + (-1 : Int) ^ 0 * ((layer 0 0 : Nat) : Int) * (c - ((0 : Nat) : Int)) ^ 0 = if 0 = 0 then _ else _
+    rw [if_pos rfl, Int.pow_zero, Int.pow_zero]; decide
   | succ n ih =>
     intro m hm c
     rw [S_succ]
@@ -344,44 +352,34 @@ theorem S_pow : ∀ n m, m ≤ n → ∀ c : Int,
       have hb := binomial m ((c - 1) - k)
       unfold cubeSum at hb
       rw [bsum, layer_self] at hb
-      have e1 : 1 + ((c - 1) - k) = c - (k : Int) := by grind
-      have e2 : c - ((k + 1 : Nat) : Int) = (c - 1) - k := by push_cast; grind
-      rw [e1] at hb; rw [e2, hb]; simp
+      have e1 : 1 + ((c - 1) - k) = c - (k : Int) := by constructive_ring
+      have e2 : c - ((k + 1 : Nat) : Int) = (c - 1) - k := by
+        rw [Int.natCast_add, Int.natCast_one]; constructive_ring
+      rw [e1] at hb; rw [e2, hb, Int.natCast_one]; constructive_ring
     have e3 : S n (fun k => (c - k) ^ m) - S n (fun k => (c - ((k + 1 : Nat) : Int)) ^ m) =
         S n (fun k => bsum (fun i => (layer m i : Int) * ((c - 1) - k) ^ i) m) := by
-      rw [← S_sub]; congr 1; funext k; exact hd k
+      rw [← S_sub]; exact congrArg (S n) (funext hd)
     rw [e3]
     have e4 := S_bsum n (fun i (k : Nat) => (layer m i : Int) * ((c - 1) - (k : Int)) ^ i) m
     rw [e4]
     have e5 : ∀ i, i < m → S n (fun k => (layer m i : Int) * ((c - 1) - (k : Int)) ^ i) =
         (layer m i : Int) * (if i = n then (fact n : Int) else 0) := by
       intro i hi
-      rw [S_mul, ih i (by omega) (c - 1)]
+      rw [S_mul, ih i (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le hi hm)) (c - 1)]
     rw [bsum_congr _ _ m e5]
     rcases Nat.lt_or_ge m (n + 1) with hlt | hge
     · have : ∀ i, i < m → (layer m i : Int) * (if i = n then (fact n : Int) else 0) = 0 := by
-        intro i hi; have : i ≠ n := by omega
-        simp [this]
-      rw [bsum_congr _ (fun _ => 0) m this]
-      have hz : ∀ m, bsum (fun _ => (0 : Int)) m = 0 := by
-        intro m; induction m with
-        | zero => rfl
-        | succ m ih => simp [bsum, ih]
-      rw [hz]; have : m ≠ n + 1 := by omega
-      simp [this]
-    · have hm' : m = n + 1 := by omega
+        intro i hi
+        rw [if_neg (Nat.ne_of_lt (Nat.lt_of_lt_of_le hi (Nat.le_of_lt_succ hlt))), Int.mul_zero]
+      rw [bsum_congr _ (fun _ => 0) m this, bsum_zero, if_neg (Nat.ne_of_lt hlt)]
+    · have hm' : m = n + 1 := Nat.le_antisymm hm hge
       subst hm'
       rw [bsum]
       have : ∀ i, i < n → (layer (n + 1) i : Int) * (if i = n then (fact n : Int) else 0) = 0 := by
-        intro i hi; have : i ≠ n := by omega
-        simp [this]
-      rw [bsum_congr _ (fun _ => 0) n this]
-      have hz : ∀ m, bsum (fun _ => (0 : Int)) m = 0 := by
-        intro m; induction m with
-        | zero => rfl
-        | succ m ih => simp [bsum, ih]
-      rw [hz, layer_succ_self]
-      simp [fact]
+        intro i hi; rw [if_neg (Nat.ne_of_lt hi), Int.mul_zero]
+      rw [bsum_congr _ (fun _ => 0) n this, bsum_zero, layer_succ_self, if_pos rfl, if_pos rfl]
+      show _ = (((n + 1) * fact n : Nat) : Int)
+      rw [Int.natCast_mul]; constructive_ring
 
 
 /-! ### Wilson -/
@@ -389,43 +387,44 @@ theorem S_pow : ∀ n m, m ≤ n → ∀ c : Int,
 theorem bsum_meq {p : Nat} (f g : Nat → Int) : ∀ m, (∀ k, k < m → MEq p (f k) (g k)) →
     MEq p (bsum f m) (bsum g m)
   | 0, _ => MEq.refl _ _
-  | m + 1, h => by
-    simp only [bsum]
-    exact MEq.add (bsum_meq f g m (fun k hk => h k (by omega))) (h m (by omega))
+  | m + 1, h =>
+    MEq.add (bsum_meq f g m (fun k hk => h k (Nat.lt_succ_of_lt hk))) (h m (Nat.lt_succ_self m))
 
 theorem bsum_one : ∀ m, bsum (fun _ => (1 : Int)) m = m
   | 0 => rfl
-  | m + 1 => by simp only [bsum]; rw [bsum_one m]; push_cast; rfl
+  | m + 1 => by
+    show bsum (fun _ => (1 : Int)) m + 1 = ((m + 1 : Nat) : Int)
+    rw [bsum_one m, Int.natCast_add, Int.natCast_one]
 
 /-- Along the (p−1)-cube, the layer counts alternate ±1 mod p. -/
 theorem alt_layer {p : Nat} (hp : IsPrime p) : ∀ k, k ≤ p - 1 →
     MEq p ((-1 : Int) ^ k * (layer (p - 1) k : Int)) 1 := by
-  obtain ⟨q, hq⟩ : ∃ q, p = q + 1 := ⟨p - 1, by have := hp.1; omega⟩
+  obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, (Nat.sub_add_cancel (Nat.le_trans (Nat.le_succ 1) hp.1)).symm⟩
+  rw [Nat.add_sub_cancel]
   intro k
   induction k with
-  | zero => intro _; simp [layer_zero_right]; exact MEq.refl _ _
+  | zero => intro _; exact ⟨0, by rw [Int.pow_zero, layer_zero_right, Int.natCast_one, Int.mul_zero]; decide⟩
   | succ k ih =>
     intro hk
-    have IH := ih (by omega)
-    have hd := prime_dvd_middle hp (k := k + 1) (by omega) (by omega)
-    rw [hq, layer_succ_succ] at hd
-    rw [hq, Nat.add_sub_cancel] at IH ⊢
-    obtain ⟨c, hc⟩ := hd
-    obtain ⟨d, hd⟩ := IH
+    obtain ⟨d, hd⟩ := ih (Nat.le_trans (Nat.le_succ k) hk)
+    have hm := prime_dvd_middle hp (k := k + 1) (Nat.succ_pos k) (Nat.lt_succ_of_le hk)
+    rw [layer_succ_succ] at hm
+    obtain ⟨c, hc⟩ := hm
     refine ⟨(-1 : Int) ^ (k + 1) * c + d, ?_⟩
     have e : (layer q (k + 1) : Int) = ((q + 1 : Nat) : Int) * c - layer q k := by
-      have := congrArg (fun t : Nat => (t : Int)) hc; push_cast at this; omega
-    rw [e, Int.pow_succ]
-    grind
+      have := congrArg (fun t : Nat => (t : Int)) hc
+      rw [Int.natCast_add, Int.natCast_mul] at this
+      rw [← this]; constructive_ring
+    rw [e, Int.pow_succ, Int.mul_add, ← hd]; constructive_ring
 
 /-- Fermat for a unit: if p does not divide a, then a^(p−1) ≡ 1. -/
 theorem fermat_unit {p : Nat} (hp : IsPrime p) (a : Nat) (ha : ¬ p ∣ a) :
     MEq p ((a : Int) ^ (p - 1)) 1 := by
-  obtain ⟨q, hq⟩ : ∃ q, p = q + 1 := ⟨p - 1, by have := hp.1; omega⟩
+  obtain ⟨q, hq⟩ : ∃ q, p = q + 1 := ⟨p - 1, (Nat.sub_add_cancel (Nat.le_trans (Nat.le_succ 1) hp.1)).symm⟩
   have h := Moves.ProofGolf.Fermat.little_fermat hp a
   unfold MEq at h ⊢
   have e : (a : Int) ^ p - a = (a : Int) * ((a : Int) ^ (p - 1) - 1) := by
-    rw [hq, Nat.add_sub_cancel, Int.pow_succ]; grind
+    rw [hq, Nat.add_sub_cancel, Int.pow_succ]; constructive_ring
   rw [e, Int.ofNat_dvd_left, Int.natAbs_mul, Int.natAbs_natCast] at h
   exact Int.ofNat_dvd_left.mpr (euclid hp ha h)
 
@@ -434,44 +433,46 @@ theorem fermat_unit {p : Nat} (hp : IsPrime p) (a : Nat) (ha : ¬ p ∣ a) :
     the (p−1)! orderings; mod p every layer but the last adds exactly 1,
     so the count is p − 1 ≡ −1. -/
 theorem wilson {p : Nat} (hp : IsPrime p) : MEq p (fact (p - 1)) (-1) := by
-  obtain ⟨q, hq⟩ : ∃ q, p = q + 1 := ⟨p - 1, by have := hp.1; omega⟩
-  have hq1 : 1 ≤ q := by have := hp.1; omega
+  obtain ⟨q, hq⟩ : ∃ q, p = q + 1 := ⟨p - 1, (Nat.sub_add_cancel (Nat.le_trans (Nat.le_succ 1) hp.1)).symm⟩
   subst hq
+  have hq1 : 1 ≤ q := Nat.le_of_succ_le_succ hp.1
   have hS := S_pow q q (Nat.le_refl q) (q : Int)
-  simp only [ite_true] at hS
+  rw [if_pos rfl] at hS
   rw [Nat.add_sub_cancel, ← hS]
   unfold S
   rw [bsum]
   have hlast : (-1 : Int) ^ q * (layer q q : Int) * ((q : Int) - (q : Nat)) ^ q = 0 := by
     rw [Int.sub_self]
-    obtain ⟨r, rfl⟩ : ∃ r, q = r + 1 := ⟨q - 1, by omega⟩
-    simp [Int.pow_succ]
+    obtain ⟨r, rfl⟩ : ∃ r, q = r + 1 := ⟨q - 1, (Nat.sub_add_cancel hq1).symm⟩
+    rw [Int.pow_succ (0 : Int), Int.mul_zero, Int.mul_zero]
   rw [hlast, Int.add_zero]
   have hterms : ∀ k, k < q → MEq (q + 1) ((-1 : Int) ^ k * (layer q k : Int) * ((q : Int) - k) ^ q)
       ((fun _ => (1 : Int)) k) := by
     intro k hk
-    have h1 := alt_layer hp k (by omega)
+    have h1 := alt_layer hp k (by rw [Nat.add_sub_cancel]; exact Nat.le_of_lt hk)
     rw [Nat.add_sub_cancel] at h1
     have e : ((q : Int) - (k : Int)) = ((q - k : Nat) : Int) := by
-      rw [Int.ofNat_sub (by omega)]
-    have h2 := fermat_unit hp (q - k) (by
-      intro hd; have := Nat.le_of_dvd (by omega) hd; omega)
+      rw [Int.ofNat_sub (Nat.le_of_lt hk)]
+    have h2 := fermat_unit hp (q - k) (fun hd =>
+      Nat.lt_irrefl q (Nat.lt_of_lt_of_le (Nat.lt_succ_self q)
+        (Nat.le_trans (Nat.le_of_dvd (Nat.sub_pos_of_lt hk) hd) (Nat.sub_le q k))))
     rw [Nat.add_sub_cancel] at h2
     rw [e]
     have := MEq.mul h1 h2
-    simpa using this
+    rw [Int.one_mul] at this
+    exact this
   have hb := bsum_meq _ _ q hterms
   rw [bsum_one] at hb
   refine MEq.trans hb ⟨1, ?_⟩
-  push_cast; omega
+  rw [Int.natCast_add, Int.natCast_one]; constructive_ring
 
 /-- n! divides into every number from 1 to n. -/
 theorem dvd_fact : ∀ n d, 1 ≤ d → d ≤ n → d ∣ fact n
-  | 0, d, h1, h2 => absurd h2 (by omega)
+  | 0, d, h1, h2 => absurd (Nat.le_trans h1 h2) (by decide)
   | n + 1, d, h1, h2 => by
     rcases Nat.lt_or_ge d (n + 1) with h | h
-    · exact Nat.dvd_trans (dvd_fact n d h1 (by omega)) ⟨n + 1, by simp [fact, Nat.mul_comm]⟩
-    · have : d = n + 1 := by omega
+    · exact Nat.dvd_trans (dvd_fact n d h1 (Nat.le_of_lt_succ h)) ⟨n + 1, Nat.mul_comm _ _⟩
+    · have : d = n + 1 := Nat.le_antisymm h2 h
       subst this; exact ⟨fact n, rfl⟩
 
 /-- **Wilson's test.** For n ≥ 2, (n − 1)! ≡ −1 (mod n) exactly when n is prime. -/
@@ -480,18 +481,19 @@ theorem wilson_iff (n : Nat) (hn : 2 ≤ n) : MEq n (fact (n - 1)) (-1) ↔ IsPr
   · intro h
     refine ⟨hn, fun d hd => ?_⟩
     rcases Nat.eq_zero_or_pos d with h0 | h0
-    · subst h0; rw [Nat.zero_dvd] at hd; omega
-    have hdn := Nat.le_of_dvd (by omega) hd
+    · subst h0; rw [Nat.zero_dvd] at hd; subst hd; exact absurd hn (by decide)
+    have hdn := Nat.le_of_dvd (Nat.lt_of_lt_of_le (by decide) hn) hd
     rcases Nat.lt_or_ge d n with hlt | hge
-    · have h1 : d ∣ fact (n - 1) := dvd_fact (n - 1) d h0 (by omega)
+    · have h1 : d ∣ fact (n - 1) := dvd_fact (n - 1) d h0 (Nat.le_sub_one_of_lt hlt)
       have h2 : n ∣ fact (n - 1) + 1 := by
         unfold MEq at h
-        have : ((fact (n - 1) : Int) - -1) = ((fact (n - 1) + 1 : Nat) : Int) := by push_cast; omega
+        have : ((fact (n - 1) : Int) - -1) = ((fact (n - 1) + 1 : Nat) : Int) := by
+          rw [Int.natCast_add, Int.natCast_one]; constructive_ring
         rw [this] at h
-        exact Int.natCast_dvd_natCast.mp h
+        exact Int.ofNat_dvd.mp h
       have h3 := (Nat.dvd_add_right h1).mp (Nat.dvd_trans hd h2)
       left; exact Nat.dvd_one.mp h3
-    · right; omega
+    · right; exact Nat.le_antisymm hdn hge
   · intro hp; exact wilson hp
 
 example : fact 6 = 720 ∧ 720 % 7 = 6 := by decide

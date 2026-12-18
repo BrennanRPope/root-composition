@@ -66,8 +66,8 @@ theorem little_fermat {p : Nat} (hp : IsPrime p) : ∀ a : Nat, MEq p ((a : Int)
   | 0 => ⟨0, by rw [Int.natCast_zero, Int.zero_pow (by have := hp.1; constructive_linarith)]; rfl⟩
   | a + 1 => by
     have h : 1 + 1 * wpow 1 (a : Int) p = (1 + 1 * (a : Int)) ^ p := by rw [← slope_view_as_affine_map, yield_affine_map_of_composition_power_equal_iterated_affine_map, stretch_climb]
-    simp only [Int.one_mul] at h
-    rw [show ((a + 1 : Nat) : Int) = 1 + a by push_cast; grind, ← h]
+    rw [Int.one_mul, Int.one_mul] at h
+    rw [show ((a + 1 : Nat) : Int) = 1 + a by rw [Int.natCast_add, Int.natCast_one, Int.add_comm], ← h]
     exact MEq.add (MEq.refl _ 1) (MEq.trans (yield_equal_composition_power_and_power_mod_prime hp a) (little_fermat hp a))
 
 /-! ## Examples: p = 5 -/

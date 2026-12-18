@@ -328,19 +328,10 @@ CircleOp.ChaosComposition.runT_count
 CircleOp.ChaosComposition.runT_perm
 CircleOp.ChaosComposition.stretchRun_eq
 CircleOp.ChaosComposition.stretchRun_perm
-CircleOp.Cube.S_add
-CircleOp.Cube.S_bsum
-CircleOp.Cube.S_mul
-CircleOp.Cube.S_pow
-CircleOp.Cube.S_sub
-CircleOp.Cube.S_succ
-CircleOp.Cube.S_zero
 CircleOp.Cube.Val.mul
 CircleOp.Cube.Val.unique
 CircleOp.Cube.aks_middle
-CircleOp.Cube.alt_layer
 CircleOp.Cube.blockCount_eq
-CircleOp.Cube.bsum_meq
 CircleOp.Cube.carries
 CircleOp.Cube.carries_dsum
 CircleOp.Cube.carries_eq
@@ -350,10 +341,7 @@ CircleOp.Cube.dsum
 CircleOp.Cube.dsum_eq
 CircleOp.Cube.dsum_succ
 CircleOp.Cube.dsum_zero
-CircleOp.Cube.dvd_fact
-CircleOp.Cube.euclid
 CircleOp.Cube.exists_prime_factor
-CircleOp.Cube.fermat_unit
 CircleOp.Cube.kummer
 CircleOp.Cube.layer_pos
 CircleOp.Cube.layer_val_dsum
@@ -363,8 +351,6 @@ CircleOp.Cube.val
 CircleOp.Cube.val_of_mod_eq
 CircleOp.Cube.val_of_mod_ne
 CircleOp.Cube.val_spec
-CircleOp.Cube.wilson
-CircleOp.Cube.wilson_iff
 CircleOp.DialAudit.curvature_reading
 CircleOp.DialAudit.discriminant_scales
 CircleOp.DialAudit.homothety_moves_with_units
@@ -1765,7 +1751,6 @@ FermatQuotientWitt.fermat_quotient_one_unit_product
 FermatQuotientWitt.fermat_quotient_spec
 FermatQuotientWitt.ghost_one_of_number_with_minus_number_times_fermat_quotient
 FermatQuotientWitt.ghost_one_of_product_eq_product_of_ghosts
-FermatQuotientWitt.not_dvd_mul_of_prime
 FermatQuotientWitt.one_unit_product_eq_composition_on_dial
 FermatQuotientWitt.second_quotient_composes_on_dial_squared
 FermatQuotientWitt.wieferich_bases_closed_under_product
@@ -4703,7 +4688,6 @@ Moves.ProofGolf.DyadicDial.WellOrderedSizes.irrefl
 Moves.ProofGolf.DyadicDial.dial_levels_grow
 Moves.ProofGolf.DyadicDial.no_dyadic_dial_nat
 Moves.ProofGolf.DyadicDial.no_dyadic_dial_on_well_ordered_sizes
-Moves.ProofGolf.Fermat.little_fermat
 Moves.ProofGolf.Necklaces.fermat_by_necklaces
 Moves.ProofGolf.Necklaces.mem_strings
 Moves.ProofGolf.Necklaces.strings_nodup
@@ -4711,8 +4695,6 @@ Moves.ProofGolf.Necklaces.walk_gcd
 Moves.ProofGolf.Necklaces.walk_spin
 Moves.ProofGolf.ReverseTriangle.nonneg_of_pos_mul_nonneg
 Moves.ProofGolf.ReverseTriangle.yield_lower_bound_by_reverse_triangle
-Moves.ProofGolf.Wilson.alt_layer_by_turn
-Moves.ProofGolf.Wilson.wilson_in_moves
 Moves.ProofGolf.Young.am_gm_ne
 Moves.ProofGolf.Young.le_of_pow_succ_le_pow_succ
 Moves.ProofGolf.Young.mul_pow

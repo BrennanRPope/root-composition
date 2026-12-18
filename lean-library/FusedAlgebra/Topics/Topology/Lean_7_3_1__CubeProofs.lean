@@ -310,6 +310,11 @@ theorem bsum_dvd (d : Int) (f : Nat → Int) : ∀ m, (∀ k, k < m → d ∣ f 
   | m + 1, h =>
     Int.dvd_add (bsum_dvd d f m (fun k hk => h k (Nat.lt_succ_of_lt hk))) (h m (Nat.lt_succ_self m))
 
+/-- A sum of zeros is zero. -/
+theorem bsum_zero : ∀ m, bsum (fun _ => (0 : Int)) m = 0
+  | 0 => rfl
+  | m + 1 => by show bsum (fun _ => (0 : Int)) m + 0 = 0; rw [Int.add_zero, bsum_zero m]
+
 /-- The cube sum: every corner of the n-cube, weighted x per switch that is on. -/
 def cubeSum (n : Nat) (x : Int) : Int := bsum (fun k => (layer n k : Int) * x ^ k) (n + 1)
 

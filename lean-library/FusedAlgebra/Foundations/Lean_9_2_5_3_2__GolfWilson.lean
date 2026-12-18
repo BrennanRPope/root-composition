@@ -24,13 +24,15 @@ open CircleOp CircleOp.Cube Moves.ProofGolf.Fermat
     before. Second use of `yield_prime_divides_binomial_coefficient`. -/
 theorem alt_layer_by_turn {q : Nat} (hp : IsPrime (q + 1)) :
     ∀ k, k ≤ q → MEq (q + 1) ((-1 : Int) ^ k * (layer q k : Int)) 1
-  | 0, _ => ⟨0, by simp [layer_zero_right]⟩
+  | 0, _ => ⟨0, by rw [Int.pow_zero, layer_zero_right, Int.natCast_one, Int.mul_zero]; decide⟩
   | k + 1, hk => by
     obtain ⟨c, hc⟩ := yield_prime_divides_binomial_coefficient hp (k := k + 1) (by constructive_linarith) (by constructive_linarith) (CircleOp.Cube.absorb q k)
     obtain ⟨d, hd⟩ := alt_layer_by_turn hp k (by constructive_linarith)
     have e : (layer q (k + 1) : Int) = ((q + 1 : Nat) : Int) * c - layer q k := by
-      have := congrArg (fun t : Nat => (t : Int)) hc; rw [layer_succ_succ] at this; push_cast at this ⊢; constructive_linarith
-    exact ⟨(-1 : Int) ^ (k + 1) * c + d, by rw [e, Int.pow_succ]; grind⟩
+      have := congrArg (fun t : Nat => (t : Int)) hc
+      rw [layer_succ_succ, Int.natCast_add, Int.natCast_mul] at this
+      rw [← this]; constructive_ring
+    exact ⟨(-1 : Int) ^ (k + 1) * c + d, by rw [e, Int.pow_succ, Int.mul_add, ← hd]; constructive_ring⟩
 
 /-! ## The golf: Wilson's theorem -/
 
@@ -41,13 +43,14 @@ theorem alt_layer_by_turn {q : Nat} (hp : IsPrime (q + 1)) :
 theorem wilson_in_moves {q : Nat} (hp : IsPrime (q + 1)) : MEq (q + 1) (fact q) (-1) := by
   have hq : q ≠ 0 := by have := hp.1; constructive_linarith
   have hS := S_pow q q (Nat.le_refl q) (q : Int)
-  simp only [ite_true] at hS
+  rw [if_pos rfl] at hS
   rw [← hS, S, bsum, Int.sub_self, Int.zero_pow hq, Int.mul_zero, Int.add_zero]
-  refine MEq.trans (bsum_meq _ (fun _ => 1) q fun k hk => ?_) ⟨1, by rw [bsum_one]; push_cast; constructive_linarith⟩
+  refine MEq.trans (bsum_meq _ (fun _ => 1) q fun k hk => ?_) ⟨1, by rw [bsum_one, Int.natCast_add, Int.natCast_one]; constructive_ring⟩
   have h := MEq.mul (alt_layer_by_turn hp k (by constructive_linarith))
     (fermat_unit hp (q - k) fun hd => by have := Nat.le_of_dvd (by constructive_linarith) hd; constructive_linarith)
   rw [Nat.add_sub_cancel, Int.ofNat_sub (by constructive_linarith)] at h
-  simpa [Int.mul_assoc] using h
+  rw [Int.one_mul] at h
+  exact h
 
 /-! ## Examples -/
 
