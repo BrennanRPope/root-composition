@@ -423,7 +423,7 @@ assumption into locality, where it already lived; nothing new is assumed. Two th
 (a reading's total over a collection depends only on its mix) still assumes no signalling over every collection with
 that mix, not just the two far frames here. Deriving it the same way needs steering with larger far frames, so that
 every such collection is left by some far reading (Hughston, Jozsa and Wootters in general): round 11 takes that up. And moving
-axiom 6 from the axioms to a core result also waits on his yes. On dial k it holds with readings counted in steps (round 12).
+axiom 6 from the axioms to a core result also waited on his yes (it moved Dec 18 as core result 2.11). On dial k it holds with readings counted in steps (round 12).
 
 ## Round 11: the form of a reading from locality (Dec 18, 2026)
 
@@ -468,8 +468,8 @@ into locality (Dec 18, 2026: "Read it into 3a"), so axiom 3a is now read on reco
 **What it still rests on, and what it could become.** Axiom 6's pull now rests on own zero (2b), locality (3a) read on
 the record, counting by members (1b), and one small piece: an empty slot reads nothing. That piece is plain to state
 and does one job, and since Brennan's "Read it into 3a" it is part of locality read on records. So no signalling is
-no longer a separate assumption: axiom 6 rests on 2b, 3a and 1b, and could move to the core results, which waits on
-Brennan's yes. On dial k it holds with readings counted in steps (round 12).
+no longer a separate assumption: axiom 6 rests on 2b, 3a and 1b, and it moved to the core results as 2.11 on
+Brennan's word (Dec 18, 2026: "Merge it"). On dial k it holds with readings counted in steps (round 12).
 
 ## Round 12: axiom 6 on every dial (Dec 18, 2026)
 
@@ -499,7 +499,7 @@ even. Right: the signal a dial-k meeting shows between two collections with the 
     differences through their undo, no signalling with totals in steps, and the pull is the rest met with a value
     built by meetings of the two differences, on the dial's own operation. With the hypothesis stated as locality itself (axiom 3a, counted
     by members) instead of no signalling, it is one theorem, `pull_is_meeting_local_on`, the formal statement of core
-    result 2.11 in the draft move of axiom 6. Plain whole numbers are one case
+    result 2.11, which replaced axiom 6 (Dec 18, 2026, Brennan: "Merge it"). Plain whole numbers are one case
     (`intSteps`); the dial-k multiples of a step are another.
 46. **Why steps and not values.** On dial k the values along a step are not evenly spaced: 0, a₁, a₂ are evenly
     spaced only when k·g² = 0 (`dialMultiple_evenly_spaced_iff`; on dial 2 with step 1 they are 0, 1, 4, 13). Round
@@ -518,8 +518,8 @@ same for every k.
 **What it still rests on, and what it could become.** The proof holds on every dial with one reading made plain: the
 displacement and the totals count the dial's steps. Lean shows that is the only evenly spaced count; that round 6's
 reading must use the evenly spaced count is the reading, not yet a theorem. This also says something about the
-physics: on a dial with pair picks, a pull that sends no signal is linear in steps, the dial's log, not in values. Moving
-axiom 6 to the core results still waits on Brennan's yes.
+physics: on a dial with pair picks, a pull that sends no signal is linear in steps, the dial's log, not in values. Axiom 6
+moved to the core results as 2.11 the same day (Brennan: "Merge it").
 
 ## What it means
 

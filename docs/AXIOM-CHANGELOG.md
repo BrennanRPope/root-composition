@@ -15,7 +15,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
-### 2026-12-18 · moved: axiom 6 to the core results (2.11) (DRAFT, waiting on Brennan's yes)
+### 2026-12-18 · moved: axiom 6 to the core results (2.11)
 
 - **What changed:** axiom 6, "a pull is a meeting", is no longer an axiom. It becomes core result 2.11, "A pull is a
   meeting with the neighbours", proved from own zero (2b), locality read on records (3a) and counting by members (1b).
@@ -24,7 +24,8 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 - **Why:** Brennan, Dec 18, 2026, 17:06 UTC, on a call: "I think so at this point", to "Should axiom 6 move from the
   axioms to the core results?"; then, 17:11 UTC, on the draft's wording: "make sure it's formalized". Drafted on a
   branch as a formal statement (setting, hypotheses by axiom, an equation for every dial) with a plain gloss, for his
-  yes; the one theorem stating it, `OwnZeroTick.pull_is_meeting_local_on`, was added in core Lean, free of choice.
+  yes; the one theorem stating it, `OwnZeroTick.pull_is_meeting_local_on`, was added in core Lean, free of choice. Merged on his word, 17:15 UTC: "Merge it" (typed in the task thread), with "Yes. The formal
+  2.11 should replace Axiom 6 on main" said on the call.
 - **What it fixed:** axiom 6 was the last physics axiom shown to follow from the others (rounds 8 to 12 of page
   4.4.29.32.1.4, all in core Lean and free of choice), so keeping it as an axiom assumed something already proved.
   Round 12 checked it on every dial k by one argument.

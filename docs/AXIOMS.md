@@ -195,7 +195,7 @@ chain 3a to 3b.
   choice. The cost: lossy runs (μ < 1) carry a time direction, and a lossless update rings and never settles. Replaces
   22:05's "the update reads as few past entries as it can", which this now gives.
 
-**Axioms 6 and 7, meetings: four single-purpose parts (axiom 6 moved to the core results Dec 18, 2026; draft)** (split Dec 15, 2026; accepted Dec 15: his rule for 7b,
+**Axioms 6 and 7, meetings: four single-purpose parts (axiom 6 moved to the core results Dec 18, 2026)** (split Dec 15, 2026; accepted Dec 15: his rule for 7b,
 "Think of axioms and single responsibility functions. We don't want to duplicate. Each should be single
 responsibility and composable"). His rule, Dec 14 call: "for all axioms, I want them to be single responsibility and composable";
 for axiom 7, "if we ... have to loosen axiom seven, that ... means ... we probably need to split it up into smaller,
@@ -206,7 +206,7 @@ the core results it already is.
 <p align="center"><img src="axioms/axiom67_parts.png" width="100%" alt="Five panels: 6, a cell and its two neighbours meet, and the meeting gives the cell's next tick; 7a, cells a and b meet and their record is one value of the same kind; 7b, (a meet b) meet c equals a meet (b meet c); 7c, two different values leave two different marks; and what follows: turns multiply, a tick is a turn, two cells combine as a product"></p>
 
 - **Axiom 6, a pull is a meeting: moved to the core results (2.11), Dec 18, 2026** (Brennan, on a call: "I think
-  so at this point"; DRAFT on a branch, waiting on his yes to the wording). It is no longer an axiom of its own: it
+  so at this point", then, on the formal wording, "Merge it"). It is no longer an axiom of its own: it
   follows from own zero (2b), locality read on records (3a) and counting by members (1b), by one argument on every dial
   ([2.11](#211-a-pull-is-a-meeting-with-the-neighbours-c121--lean-from-axioms-1b-2b-and-3a)). The number stays empty,
   as axiom 5's did, and axiom 7 keeps its. Pages and claims written before then that cite axiom 6 mean this
@@ -464,8 +464,8 @@ A core result since Dec 3, 20:40 (Brennan: "That feels like something we need to
 
 ### 2.11 A pull is a meeting with the neighbours (C121 · Lean; from axioms 1b, 2b and 3a)
 
-A core result since Dec 18, 2026 (DRAFT on a branch; Brennan, on a call: "I think so at this point", then "make sure
-it's formalized"); it was axiom 6 from Dec 15 to Dec 18.
+A core result since Dec 18, 2026 (Brennan, on a call: "I think so at this point", then "make sure it's formalized",
+then, on the formal statement, "Merge it"); it was axiom 6 from Dec 15 to Dec 18.
 
 **Setting.** *Values counted in steps:* a set X with an operation ∘ and a bijection s : X → ℤ such that
 s(a ∘ b) = s(a) + s(b) for all a, b ∈ X (`StepCoords`). Its zero is e = s⁻¹(0) and the undo of a is
