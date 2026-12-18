@@ -26,40 +26,19 @@ open Moves.Limits.NumberCurves Moves.Limits.NumberCurveRules Moves.Limits.BoxAre
 open Moves.Limits.GammaFractions Moves.Limits.GammaOfNumber Moves.Limits.GammaStepOfNumber Moves.Limits.AreaBySubstitution CircleOp.E Moves
 
 -- To move to OrderedFieldFacts
--- The order facts of core's `max` and `min` on a decidable linear order (`maxOfLe` and `minOfLe`, which `Rat`'s `max`
--- and `min` are), proved without choice by splitting on the decidable comparison. Mathlib: `le_max_left`,
--- `le_max_right`, `max_le`, `max_eq_left`, `max_eq_right`, `min_le_left`, `min_le_right`, `lt_min`.
+-- Two order facts of core's `max` and `min` on a decidable linear order (`maxOfLe` and `minOfLe`, which `Rat`'s `max`
+-- and `min` are), proved without choice by splitting on the decidable comparison. Mathlib: `max_eq_right`, `lt_min`.
+-- One proof per fact (Brennan, Dec 18, 2026): the other six this page once proved are kept where they were parked first:
+-- `le_max_left`: same statement as `OrderedFieldFacts.le_max_left` (page 9.2.5.4.25), kept there.
+-- `le_max_right`: same statement as `OrderedFieldFacts.le_max_right` (page 9.2.5.4.25), kept there.
+-- `max_le`: same statement as `OrderedFieldFacts.max_le` (page 9.2.5.4.25), kept there.
+-- `max_eq_left`: same statement as `OrderedFieldFacts.max_eq_left` (page 9.2.5.4.26), kept there.
+-- `min_le_left`: same statement as `OrderedFieldFacts.min_le_left` (page 9.2.5.4.34), kept there.
+-- `min_le_right`: same statement as `OrderedFieldFacts.min_le_right` (page 9.2.5.4.34), kept there.
 
 section MaxFacts
 variable {α : Type} [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [DecidableLE α]
 attribute [local instance] maxOfLe
-
-theorem le_max_left (a b : α) : a ≤ max a b := by
-  show a ≤ (if a ≤ b then b else a)
-  split
-  · assumption
-  · exact Std.IsPreorder.le_refl a
-
-theorem le_max_right (a b : α) : b ≤ max a b := by
-  show b ≤ (if a ≤ b then b else a)
-  split
-  · exact Std.IsPreorder.le_refl b
-  · rename_i h
-    rcases Std.IsLinearPreorder.le_total a b with h' | h'
-    · exact absurd h' h
-    · exact h'
-
-theorem max_le {a b c : α} (ha : a ≤ c) (hb : b ≤ c) : max a b ≤ c := by
-  show (if a ≤ b then b else a) ≤ c
-  split
-  · exact hb
-  · exact ha
-
-theorem max_eq_left {a b : α} (h : b ≤ a) : max a b = a := by
-  show (if a ≤ b then b else a) = a
-  split
-  · rename_i h'; exact Std.IsPartialOrder.le_antisymm b a h h'
-  · rfl
 
 theorem max_eq_right {a b : α} (h : a ≤ b) : max a b = b := by
   show (if a ≤ b then b else a) = b
@@ -68,21 +47,6 @@ theorem max_eq_right {a b : α} (h : a ≤ b) : max a b = b := by
   · rename_i h'; exact absurd h h'
 
 attribute [local instance] minOfLe
-
-theorem min_le_left (a b : α) : min a b ≤ a := by
-  show (if a ≤ b then a else b) ≤ a
-  split
-  · exact Std.IsPreorder.le_refl a
-  · rename_i h
-    rcases Std.IsLinearPreorder.le_total a b with h' | h'
-    · exact absurd h' h
-    · exact h'
-
-theorem min_le_right (a b : α) : min a b ≤ b := by
-  show (if a ≤ b then a else b) ≤ b
-  split
-  · assumption
-  · exact Std.IsPreorder.le_refl b
 
 theorem lt_min {a b c : α} (hb : a < b) (hc : a < c) : a < min b c := by
   show a < (if b ≤ c then b else c)
@@ -177,8 +141,8 @@ variable {a b : Rat}
 theorem floor_le_mul (R : RisingFalling a b) (m : Nat) {x y : Rat} (hx : a ≤ x ∧ x ≤ b) (hy : a ≤ y ∧ y ≤ b) :
     ofRat (R.floor m x y) ≤ mul (R.rising x hx) (R.falling y hy) := by
   unfold RisingFalling.floor; rw [loAt_of hx, loAt_of hy]
-  exact le_trans (mul_ofRat _ _).2 (bracket_mul_le_mul_of_nonneg (fun _ => le_max_right _ _)
-    (fun _ => le_max_right _ _) (RisingFalling.ofRat_max_lo_le _ (R.rising_nonneg x hx) m)
+  exact le_trans (mul_ofRat _ _).2 (bracket_mul_le_mul_of_nonneg (fun _ => OrderedFieldFacts.le_max_right _ _)
+    (fun _ => OrderedFieldFacts.le_max_right _ _) (RisingFalling.ofRat_max_lo_le _ (R.rising_nonneg x hx) m)
     (RisingFalling.ofRat_max_lo_le _ (R.falling_nonneg y hy) m))
 
 theorem mul_le_ceiling (R : RisingFalling a b) (m : Nat) {x y : Rat} (hx : a ≤ x ∧ x ≤ b) (hy : a ≤ y ∧ y ≤ b) :

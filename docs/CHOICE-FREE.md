@@ -365,6 +365,20 @@ their checked versions are in the library.
   whose own lemmas still reach choice, so those wait on the move to fractions. Three slow files
   (`ShapeDirections`, `GravityProbeB`, `ChemStoichiometry`) and seven that hit Lean's recursion limit while being
   tried were left as they were.
+- **Dec 18, 2026: one proof per fact on the number pages (9.2.5.4.6 to 52, not 14 or 53).** Brennan: "I don't want
+  duplicate proofs, but I do want each step to have its equation and its geometry." The copies the batches found were
+  merged, each leaving a one-line note naming the copy kept: the `max`/`min` facts of page 37 (`HalfSquare.le_max_left`,
+  `le_max_right`, `max_le`, `max_eq_left`, `min_le_left`, `min_le_right`) now cite the parked `OrderedFieldFacts` copies on
+  pages 25, 26 and 34 (`max_eq_right` and `lt_min` have no other copy and stay); page 41's `inv_le_inv_of_pos_le` became
+  page 17's `ToInfinity.inv_le_inv_of_le`, which no longer asks for whole numbers above every element; page 10's
+  `expBound` (with `expSum_le_expBound`, `expBound_nonneg`) became page 16's `expSumCeiling` (with `expSum_le_ceiling`,
+  `expSumCeiling_nonneg`); page 11's `pow_le_pow_of_le` became page 24's `FractionPowers.pow_le_pow_of_le` (page 11 now
+  imports page 24); and the page-local names of shared facts went (`GammaStep.pow_split` for `OrderedFieldFacts.pow_add`,
+  `NegativePowers.inv_pos_rat` and `mul_inv_one` for `inv_pos_of_pos` and `mul_inv_cancel`,
+  `StirlingRemainder.cast_succ'` for core's `Semiring.natCast_succ`, `StirlingConstant.eq_of_mul_eq_one` for
+  `OrderedFieldFacts.eq_of_mul_eq_one`). Each page that lost a proof lists the step in its README with its equation,
+  what it does to the picture and the kept name (pages 10, 11, 22, 25, 37, 41, 42, 43). Identical-statement groups:
+  3 before, 0 after. The choice list did not move (4053 names): the deleted copies were already free of choice.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

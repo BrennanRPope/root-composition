@@ -108,7 +108,7 @@ theorem pow_spread {x y : α} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) :
     obtain ⟨lo, hi⟩ := pow_spread hx hxy hy k
     have hxk : 0 ≤ x ^ k := yield_product_keeps_sign_above_zero_power .weak hx
     have hxk1 : x ^ k ≤ 1 := by
-      have := pow_le_pow_of_le hx (show x ≤ 1 by constructive_linarith) k
+      have := FractionPowers.pow_le_pow_of_le hx (show x ≤ 1 by constructive_linarith) k
       rw [show (1 : α) ^ k = 1 from Lean.Grind.Semiring.one_pow k] at this; exact this
     have hy0 : 0 ≤ y := by constructive_linarith
     have hh : 0 ≤ y - x := by constructive_linarith

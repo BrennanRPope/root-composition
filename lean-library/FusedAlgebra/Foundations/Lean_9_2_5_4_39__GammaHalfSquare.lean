@@ -249,7 +249,7 @@ theorem bell_square_near_quarter_pi (j : Nat) :
       (show 1 + (j : Rat) ≤ 1 + (1 + (j : Rat)) * (1 + (j : Rat)) by have := OrderedFieldFacts.mul_nonneg hj hj; constructive_linarith)
     constructive_linarith
   have two0 : (0 : Rat) ≤ 2 * (1 + (j : Rat))⁻¹ := by
-    have := inv_pos_rat (show (0 : Rat) < 1 + (j : Rat) by constructive_linarith); constructive_linarith
+    have := OrderedFieldFacts.inv_pos_of_pos (show (0 : Rat) < 1 + (j : Rat) by constructive_linarith); constructive_linarith
   constructor
   · -- π/4 = π/4·(1 − e^(−R²)) + π/4·e^(−R²)
     have sp : scale (1 / 4) pi ≈ add (scale (1 / 4) (mul (sub (ofRat (1 : Rat)) (exp (-((1 + (j : Rat)) * (1 + (j : Rat)))))) pi))
@@ -270,7 +270,7 @@ theorem bell_area_to_infinity_squared_equal_quarter_pi :
   obtain ⟨j, hj⟩ := overOnePlus_small (1 + 2 * (2 * bellTop + 4)) ε hε
   refine ⟨j, ?_⟩
   have hjn := Rat.natCast_nonneg (a := j)
-  have ip := inv_pos_rat (show (0 : Rat) < 1 + (j : Rat) by constructive_linarith)
+  have ip := OrderedFieldFacts.inv_pos_of_pos (show (0 : Rat) < 1 + (j : Rat) by constructive_linarith)
   have i1 := ToInfinity.inv_le_inv_of_le (show (0 : Rat) < 1 by decide) (show (1 : Rat) ≤ 1 + (j : Rat) by constructive_linarith)
   rw [show (1 : Rat)⁻¹ = 1 by decide +kernel] at i1
   rw [bell_tail_eq]

@@ -115,12 +115,12 @@ theorem mul_toInfinity_le (B1 B2 : ShellBounds) (C : Bracket Rat)
     HalfSquare.lt_min OrderedFieldFacts.zero_lt_one dp
   obtain ⟨j, hj⟩ := B1.outward.tail_small _ δp
   obtain ⟨k, hk⟩ := B2.outward.tail_small _ δp
-  have hj1 : B1.outward.tail j ≤ 1 := OrderedFieldFacts.le_trans hj (HalfSquare.min_le_left _ _)
+  have hj1 : B1.outward.tail j ≤ 1 := OrderedFieldFacts.le_trans hj (OrderedFieldFacts.min_le_left _ _)
   have hj2 : B1.outward.tail j ≤ ε * (2 * (shellTop B1 + shellTop B2 + 1))⁻¹ :=
-    OrderedFieldFacts.le_trans hj (HalfSquare.min_le_right _ _)
-  have hk1 : B2.outward.tail k ≤ 1 := OrderedFieldFacts.le_trans hk (HalfSquare.min_le_left _ _)
+    OrderedFieldFacts.le_trans hj (OrderedFieldFacts.min_le_right _ _)
+  have hk1 : B2.outward.tail k ≤ 1 := OrderedFieldFacts.le_trans hk (OrderedFieldFacts.min_le_left _ _)
   have hk2 : B2.outward.tail k ≤ ε * (2 * (shellTop B1 + shellTop B2 + 1))⁻¹ :=
-    OrderedFieldFacts.le_trans hk (HalfSquare.min_le_right _ _)
+    OrderedFieldFacts.le_trans hk (OrderedFieldFacts.min_le_right _ _)
   have t1 := B1.outward.tail_nonneg j
   have t2 := B2.outward.tail_nonneg k
   have w1 := (yield_area_to_end_within_tail_bound_of_area_to_infinity B1.outward j).2
@@ -160,9 +160,9 @@ section Reach
 
 /-- The halving ends fall below any x > 0 and the unit ends rise past any X, from some step on. -/
 theorem ends_reach {x : Rat} (hx : 0 < x) (X : Rat) : ∃ J, ∀ m, J ≤ m → innerEnd m ≤ x ∧ X ≤ outerEnd m := by
-  have hM : 0 < max X 1 := OrderedFieldFacts.lt_of_lt_of_le OrderedFieldFacts.zero_lt_one (HalfSquare.le_max_right X 1)
+  have hM : 0 < max X 1 := OrderedFieldFacts.lt_of_lt_of_le OrderedFieldFacts.zero_lt_one (OrderedFieldFacts.le_max_right X 1)
   obtain ⟨J1, h1⟩ := overNext_small 1 (by decide) x hx
-  obtain ⟨J2, h2⟩ := overNext_small 1 (by decide) (max X 1)⁻¹ (inv_pos_rat hM)
+  obtain ⟨J2, h2⟩ := overNext_small 1 (by decide) (max X 1)⁻¹ (OrderedFieldFacts.inv_pos_of_pos hM)
   refine ⟨max J1 J2, fun m hm => ⟨?_, ?_⟩⟩
   · have a := h1 m (Nat.le_trans (Nat.le_max_left J1 J2) hm)
     have b : innerEnd (𝕜 := Rat) m ≤ overNext m :=
@@ -173,7 +173,7 @@ theorem ends_reach {x : Rat} (hx : 0 < x) (X : Rat) : ∃ J, ∀ m, J ≤ m → 
     have b := inv_le_inv_of_le (overNext_pos m) (show overNext m ≤ (max X 1)⁻¹ by constructive_linarith)
     rw [OrderedFieldFacts.inv_inv] at b
     have e : (overNext (𝕜 := Rat) m)⁻¹ = outerEnd m := by simp only [overNext, outerEnd]; rw [OrderedFieldFacts.inv_inv]
-    have mx := HalfSquare.le_max_left X 1
+    have mx := OrderedFieldFacts.le_max_left X 1
     constructive_linarith
 
 /-- The doubling ends rise at least as fast as the unit ends. -/
@@ -491,7 +491,7 @@ theorem beta_step_mul_gamma_step_le (j k : Nat) :
   obtain ⟨x, hxd⟩ : ∃ x, x = innerEnd k * (1 + Y)⁻¹ := ⟨_, rfl⟩
   have Y0 : 0 < Y := hYd ▸ doublingEnd_pos j
   have c0 : (0:Rat) < 1 + Y := by constructive_linarith
-  have ic := inv_pos_rat c0
+  have ic := OrderedFieldFacts.inv_pos_of_pos c0
   have i1 : (1 + Y) * (1 + Y)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
   have hx : 0 < x := hxd ▸ OrderedFieldFacts.mul_pos (innerEnd_pos k) ic
   have ex : x * (1 + Y) = innerEnd k := by
@@ -529,8 +529,8 @@ theorem gamma_step_mul_gamma_step_le (j k : Nat) :
   have X0 : (0 : Rat) < outerEnd (𝕜 := Rat) j := lt_le_trans hx hxX
   obtain ⟨y, hyd⟩ : ∃ y, y = innerEnd (𝕜 := Rat) k * (outerEnd (𝕜 := Rat) j)⁻¹ := ⟨_, rfl⟩
   obtain ⟨Y, hYd⟩ : ∃ Y, Y = outerEnd (𝕜 := Rat) k * (innerEnd (𝕜 := Rat) j)⁻¹ := ⟨_, rfl⟩
-  have iX := inv_pos_rat X0
-  have ix := inv_pos_rat hx
+  have iX := OrderedFieldFacts.inv_pos_of_pos X0
+  have ix := OrderedFieldFacts.inv_pos_of_pos hx
   have i1 : outerEnd (𝕜 := Rat) j * (outerEnd (𝕜 := Rat) j)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
   have i2 : innerEnd (𝕜 := Rat) j * (innerEnd (𝕜 := Rat) j)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
   have hy : 0 < y := hyd ▸ OrderedFieldFacts.mul_pos (innerEnd_pos k) iX

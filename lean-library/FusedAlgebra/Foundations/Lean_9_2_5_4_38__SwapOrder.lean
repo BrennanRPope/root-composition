@@ -216,8 +216,8 @@ theorem col_strip (s : Rat) {x y : Rat} (hx : 0 ≤ x) (hxy : x ≤ y) :
       sub (colRule s y) (colRule s x) ≤ scale (y - x) (mul (ofRat y) (exp (-(x * x + (x * s) * (x * s))))) := by
   have hc := col_c_pos s
   have h2c : 0 < 2 * (1 + s * s) := by constructive_linarith
-  have hk := mul_inv_one h2c
-  have hk0 : 0 ≤ (2 * (1 + s * s))⁻¹ := by have := inv_pos_rat h2c; constructive_linarith
+  have hk := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt h2c)
+  have hk0 : 0 ≤ (2 * (1 + s * s))⁻¹ := by have := OrderedFieldFacts.inv_pos_of_pos h2c; constructive_linarith
   have hq := col_q_mono hx hxy s
   have hqx := row_nonneg x s
   have hsq := Moves.Missing.sq_nonneg (y - x)
@@ -251,7 +251,7 @@ theorem col_area_equal_rule (R : Rat) (hR : 0 ≤ R) (s : Rat) :
   show scale _ (sub (ofRat (1 : Rat)) (exp (-(0 * 0 + (0 * s) * (0 * s))))) ≈ ofRat (0 : Rat)
   rw [show -(0 * 0 + (0 * s) * (0 * s)) = (0 : Rat) by constructive_linarith]
   have hk0 : 0 ≤ (2 * (1 + s * s))⁻¹ := by
-    have := inv_pos_rat (show (0 : Rat) < 2 * (1 + s * s) by have := col_c_pos s; constructive_linarith); constructive_linarith
+    have := OrderedFieldFacts.inv_pos_of_pos (show (0 : Rat) < 2 * (1 + s * s) by have := col_c_pos s; constructive_linarith); constructive_linarith
   have z : sub (ofRat (1 : Rat)) (exp (0 : Rat)) ≈ ofRat (0 : Rat) := equal_trans (add_congr (equal_refl _) (neg_congr exp_zero_equal_one))
     (yield_equal_by_shared_point_at_every_step _ _ fun n => ⟨1 + -1, add_holds (ofRat_holds 1 n)
       (neg_holds (ofRat_holds 1 n)), by rw [show (1 : Rat) + -1 = 0 by decide +kernel]; exact ofRat_holds 0 n⟩)
@@ -280,7 +280,7 @@ namespace RisingFallingPrecision
 variable {a b : Rat} (Q : RisingFalling a b)
 
 theorem floor_nonneg (m : Nat) (x y : Rat) : 0 ≤ Q.floor m x y := by
-  unfold RisingFalling.floor; exact OrderedFieldFacts.mul_nonneg (le_max_right _ _) (le_max_right _ _)
+  unfold RisingFalling.floor; exact OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.le_max_right _ _) (OrderedFieldFacts.le_max_right _ _)
 
 theorem loAt_mono (F : Heights a b) {m m' : Nat} (h : m ≤ m') (x : Rat) : loAt F m x ≤ loAt F m' x := by
   by_cases hx : a ≤ x ∧ x ≤ b
@@ -303,8 +303,8 @@ theorem floor_mono {m m' : Nat} (h : m ≤ m') (x y : Rat) : Q.floor m x y ≤ Q
   have h1 := loAt_mono Q.rising h x
   have h2 := loAt_mono Q.falling h y
   have mono : ∀ {u v : Rat}, u ≤ v → max u 0 ≤ max v 0 := fun h =>
-    max_le (OrderedFieldFacts.le_trans h (le_max_left _ _)) (le_max_right _ _)
-  exact mul_le_mul_of_nonneg (le_max_right _ _) (mono h1) (le_max_right _ _) (mono h2)
+    OrderedFieldFacts.max_le (OrderedFieldFacts.le_trans h (OrderedFieldFacts.le_max_left _ _)) (OrderedFieldFacts.le_max_right _ _)
+  exact mul_le_mul_of_nonneg (OrderedFieldFacts.le_max_right _ _) (mono h1) (OrderedFieldFacts.le_max_right _ _) (mono h2)
 
 /-- Ceilings fall with the precision. -/
 theorem ceiling_anti {m m' : Nat} (h : m ≤ m') (x y : Rat) : Q.ceiling m' x y ≤ Q.ceiling m x y := by
@@ -585,8 +585,8 @@ variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.Lawf
 theorem col_factor (s : α) : (2 * (1 + s * s))⁻¹ = 1 / 2 * angleRate s := by
   unfold angleRate
   have hc := col_c_pos s
-  have h1 := mul_inv_one (show (0 : α) < 2 * (1 + s * s) by constructive_linarith)
-  have h2 := mul_inv_one hc
+  have h1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (show (0 : α) < 2 * (1 + s * s) by constructive_linarith))
+  have h2 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hc)
   have k1 : (2 * (1 + s * s))⁻¹ * ((1 + s * s) * (1 + s * s)⁻¹) = (2 * (1 + s * s))⁻¹ * 1 := by rw [h2]
   have k2 : 2 * (1 + s * s) * (2 * (1 + s * s))⁻¹ * (1 + s * s)⁻¹ = 1 * (1 + s * s)⁻¹ := by rw [h1]
   constructive_linarith
@@ -625,7 +625,7 @@ theorem wedge_col_le (s : Rat) (hs : 0 ≤ s ∧ s ≤ 1) :
     (wedgeColumns R hR).toBoxHeights.height s hs ≤ (angleBox (ofRat (1 / 2 : Rat)) half_nonneg').toBoxHeights.height s hs := by
   show mul (ofRat (1 : Rat)) (colSide R hR s).toBoxHeights.area ≤ mul (ofRat (1 / 2 : Rat)) (ofRat (angleRate s))
   have hk0 : 0 ≤ (2 * (1 + s * s))⁻¹ := by
-    have := inv_pos_rat (show (0 : Rat) < 2 * (1 + s * s) by have := col_c_pos s; constructive_linarith); constructive_linarith
+    have := OrderedFieldFacts.inv_pos_of_pos (show (0 : Rat) < 2 * (1 + s * s) by have := col_c_pos s; constructive_linarith); constructive_linarith
   refine le_trans (one_mul_equal _).1 (le_trans (col_area_equal_rule R hR s).1 ?_)
   refine le_trans (scale_le_ofRat hk0 (one_sub_le_one (exp_neg_between_zero_and_two_over _ (row_nonneg R s)).1)) ?_
   rw [show (2 * (1 + s * s))⁻¹ * 1 = 1 / 2 * angleRate s by rw [col_factor]; constructive_linarith]
@@ -636,7 +636,7 @@ theorem wedge_col_ge (s : Rat) (hs : 0 ≤ s ∧ s ≤ 1) :
     (angleBox (lowConst R) (lowConst_nonneg R)).toBoxHeights.height s hs ≤ (wedgeColumns R hR).toBoxHeights.height s hs := by
   show mul (lowConst R) (ofRat (angleRate s)) ≤ mul (ofRat (1 : Rat)) (colSide R hR s).toBoxHeights.area
   have hk0 : 0 ≤ (2 * (1 + s * s))⁻¹ := by
-    have := inv_pos_rat (show (0 : Rat) < 2 * (1 + s * s) by have := col_c_pos s; constructive_linarith); constructive_linarith
+    have := OrderedFieldFacts.inv_pos_of_pos (show (0 : Rat) < 2 * (1 + s * s) by have := col_c_pos s; constructive_linarith); constructive_linarith
   have e : mul (lowConst R) (ofRat (angleRate s)) ≈ scale (2 * (1 + s * s))⁻¹ (sub (ofRat (1 : Rat)) (exp (-(R * R)))) :=
     yield_equal_by_shared_point_at_every_step _ _ fun n =>
       ⟨1 / 2 * (1 - (exp (-(R * R))).lo n) * angleRate s,

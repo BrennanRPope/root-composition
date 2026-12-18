@@ -188,13 +188,13 @@ variable (B : ShellBounds) {c : Rat} (hc : 0 < c) (M : Bracket Rat) (hM : ofRat 
     (OrderedFieldFacts.mul_le_mul_of_nonneg_left hxy (OrderedFieldFacts.le_of_lt hc))))
 
 include hc in
-theorem stretch_inner_pos (j : Nat) : 0 < B.inner j * c⁻¹ := OrderedFieldFacts.mul_pos (B.inner_pos j) (inv_pos_rat hc)
+theorem stretch_inner_pos (j : Nat) : 0 < B.inner j * c⁻¹ := OrderedFieldFacts.mul_pos (B.inner_pos j) (OrderedFieldFacts.inv_pos_of_pos hc)
 
 
 include hc hP in
 /-- A stretched piece between stretched ends is M times the original piece. -/
 theorem stretch_piece {x y : Rat} (hx : 0 < x) (hxy : x ≤ y) :
-    P (x * c⁻¹) (y * c⁻¹) (OrderedFieldFacts.mul_pos hx (inv_pos_rat hc)) (stretch_le hc x y hxy) ≈ mul M (B.piece x y hx hxy) :=
+    P (x * c⁻¹) (y * c⁻¹) (OrderedFieldFacts.mul_pos hx (OrderedFieldFacts.inv_pos_of_pos hc)) (stretch_le hc x y hxy) ≈ mul M (B.piece x y hx hxy) :=
   equal_trans (hP _ _ _ _) (mul_congr (equal_refl _)
     (piece_ends B (stretch_back hc x) (stretch_back hc y) _ _ hx hxy))
 
@@ -413,9 +413,9 @@ def absValue (a : α) : α := max a (-a)
 theorem absValue_nonneg (a : α) : 0 ≤ absValue a := by
   unfold absValue
   by_cases h : 0 ≤ a
-  · exact OrderedFieldFacts.le_trans h (HalfSquare.le_max_left a (-a))
+  · exact OrderedFieldFacts.le_trans h (OrderedFieldFacts.le_max_left a (-a))
   · have : 0 ≤ -a := by have := OrderedFieldFacts.lt_of_not_le h; constructive_linarith
-    exact OrderedFieldFacts.le_trans this (HalfSquare.le_max_right a (-a))
+    exact OrderedFieldFacts.le_trans this (OrderedFieldFacts.le_max_right a (-a))
 
 end Generic
 
@@ -428,7 +428,7 @@ theorem within_scale {X Y : Bracket Rat} {t c : Rat} (hc : 0 ≤ c) (ht : 0 ≤ 
 theorem within_mul {X Y : Bracket Rat} {t : Rat} (a : Rat) (ht : 0 ≤ t) (h : Within X Y t) :
     Within (mul (ofRat a) X) (mul (ofRat a) Y) (absValue a * t) := by
   by_cases ha : 0 ≤ a
-  · rw [show absValue a = a from HalfSquare.max_eq_left (by constructive_linarith)]; exact within_scale ha ht h
+  · rw [show absValue a = a from OrderedFieldFacts.max_eq_left (by constructive_linarith)]; exact within_scale ha ht h
   · rw [show absValue a = -a from HalfSquare.max_eq_right (by have := OrderedFieldFacts.lt_of_not_le ha; constructive_linarith)]
     exact within_congr (equal_symm (mul_ofRat_equal_neg_mul_neg a X)) (equal_symm (mul_ofRat_equal_neg_mul_neg a Y))
       (within_neg (within_scale (by constructive_linarith) ht h))

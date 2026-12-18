@@ -230,7 +230,9 @@ theorem settle_of_shared_bound (A : Nat → Bracket α) (Y : Bracket α) (b : Na
 
 /-! ## First check: ∫₀^∞ e^(−t) dt = 1 -/
 
-/-- A bigger positive fraction has a smaller inverse. -/
+omit [OrderedFieldFacts.WholeNumbersUnbounded α] in
+/-- A bigger positive fraction has a smaller inverse: 0 < p ≤ q gives 1/q ≤ 1/p (`OrderedFieldFacts.one_div_le_one_div`
+    read with inverses). It needs no whole numbers above every element, so any ordered field takes it. -/
 theorem inv_le_inv_of_le {p q : α} (hp : 0 < p) (h : p ≤ q) : q⁻¹ ≤ p⁻¹ := by
   have := OrderedFieldFacts.one_div_le_one_div hp h
   rw [OrderedFieldFacts.div_def, OrderedFieldFacts.div_def, OrderedFieldFacts.one_mul, OrderedFieldFacts.one_mul] at this

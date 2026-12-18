@@ -211,10 +211,8 @@ theorem middleShare_succ_mul (n : Nat) :
       (2 * (n : α) + 1) * middleShare n * (v * (2 * (n : α) + 2)) := by constructive_ring
   rw [this, u]; constructive_ring
 
-/-- One fraction can't have two different partners giving 1. -/
-theorem eq_of_mul_eq_one {x y z : α} (hy : x * y = 1) (hz : x * z = 1) : y = z :=
-  OrderedFieldFacts.eq_of_mul_eq_one (by rw [OrderedFieldFacts.mul_comm]; exact hy)
-    (by rw [OrderedFieldFacts.mul_comm]; exact hz)
+-- `eq_of_mul_eq_one`: the shared `OrderedFieldFacts.eq_of_mul_eq_one` (page 9.2.5) with the sides swapped, kept there
+-- (one proof per fact, Dec 18, 2026): one fraction can't have two different partners giving 1.
 
 /-- 16ⁿ = 4ⁿ·4ⁿ. -/
 theorem sixteen_pow_eq (n : Nat) : (16 : α) ^ n = (4 : α) ^ n * (4 : α) ^ n := by
@@ -283,7 +281,7 @@ theorem inv_succ_small (ε : α) (hε : 0 < ε) : ∃ k : Nat, ((k : α) + 1)⁻
   obtain ⟨k, hk⟩ := OrderedFieldFacts.WholeNumbersUnbounded.exists_nat_ge ε⁻¹
   refine ⟨k, ?_⟩
   have hi : 0 < ε⁻¹ := OrderedFieldFacts.inv_pos.mpr hε
-  have := inv_le_inv_of_pos_le hi (show ε⁻¹ ≤ (k : α) + 1 by constructive_linarith)
+  have := ToInfinity.inv_le_inv_of_le hi (show ε⁻¹ ≤ (k : α) + 1 by constructive_linarith)
   rw [OrderedFieldFacts.inv_inv] at this; exact this
 
 end Generic
@@ -309,7 +307,7 @@ theorem stairs_small (k m : Nat) (h : k + 1 ≤ m + 1) :
   have hn0 := nat_pos (α := α) m
   have f1 := floorStair_nonneg (α := α) (2 * m + 1)
   have f2 := floorStair_nonneg (α := α) m
-  have i1 := inv_le_inv_of_pos_le hk hn
+  have i1 := ToInfinity.inv_le_inv_of_le hk hn
   have y0 : (0 : α) ≤ ((m + 1 : Nat) : α)⁻¹ := OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos.mpr hn0)
   have h12 : (12 : α) * 12⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ofNat_ne_zero 11)
   have h24 : (24 : α) * 24⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ofNat_ne_zero 23)
