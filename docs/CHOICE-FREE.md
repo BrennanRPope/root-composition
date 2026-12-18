@@ -144,7 +144,8 @@ their checked versions are in the library.
   these facts moved there too.
 - **Dec 18, 2026: the shared sign and product moves, and the circle field's test.** The moves on page 9.2.5.5
   (a product keeps its sign above zero, a product grows with one input, a reciprocal keeps its sign) now hold in any
-  ordered field, fractions included, proved from the everyday facts without choice. The circle-operation field's F4
+  ordered field, fractions included, proved from the everyday facts without choice; so do a square is never negative,
+  the discriminant's sign (page 9.2.5.2) and the alternating-sum bracket (page 9.2.5.3.14). The circle-operation field's F4
   is now a test that says whether an element is on the wall (Brennan's pick, "Switch to zero test"), the way a
   discrete field is stated; the meadows' rule it replaced, back (back a) = a, is proved from it (`back_back`).
 - **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few

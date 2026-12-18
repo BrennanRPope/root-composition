@@ -5006,15 +5006,7 @@ Moves.Limits.sub_half_sq_le_log_one_add
 Moves.Limits.two_mul_le_expStart
 Moves.LineSide.boundsStep
 Moves.LineSide.holdsNumber
-Moves.Missing.QuadraticReading.discriminantSign
-Moves.Missing.QuadraticReading.premise
-Moves.Missing.discriminate_eq
 Moves.Missing.fst_sq_le_size2
-Moves.Missing.sq_le_of_add_sq_eq
-Moves.Missing.sq_nonneg
-Moves.Missing.yield_discriminant_sign_of_quadratic
-Moves.Missing.yield_discriminant_sign_of_quadratic_of_monic_root
-Moves.Missing.yield_discriminant_sign_of_quadratic_on_slopes_of_composition
 Moves.Missing.yield_property_holds_nowhere_by_descent_along_well_founded_order
 Moves.Missing.yield_property_holds_nowhere_by_descent_along_well_founded_order_of_positive_whole_numbers
 Moves.Missing.yield_property_holds_nowhere_by_descent_along_well_founded_order_of_whole_numbers
@@ -5025,11 +5017,6 @@ Moves.ProofGolf.AMGM.mean
 Moves.ProofGolf.AMGM.mean_nonneg
 Moves.ProofGolf.AMGM.sum_nonneg
 Moves.ProofGolf.AMGM.yield_power_curve_above_tangent_line
-Moves.ProofGolf.Alternating.altSum
-Moves.ProofGolf.Alternating.altSum_bracket
-Moves.ProofGolf.Alternating.altSum_cut
-Moves.ProofGolf.Alternating.neg_one_pow_mul_self
-Moves.ProofGolf.Alternating.yield_alternating_sum_between_zero_and_first_term
 Moves.ProofGolf.Bezout.bezout
 Moves.ProofGolf.CRT.crt
 Moves.ProofGolf.CRT.crt_unique
