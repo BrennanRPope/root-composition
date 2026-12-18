@@ -41,7 +41,7 @@ identities after cross-multiplying are done by the choice-free ring prover `cons
   about forty more) hold on these fractions under the same names, from
   [`OrderedFieldFacts`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__OrderedFieldFacts.lean), which
   proves them once for any ordered field in core Lean's classes, without choice.
-- Archimedean (Dec 18, 2026): `ceilNat` gives a whole number at or above each fraction (the top divided by the bottom,
+- Whole numbers unbounded, the Archimedean property (Dec 18, 2026): `ceilNat` gives a whole number at or above each fraction (the top divided by the bottom,
   rounded up; 7/2 goes to 4, every negative fraction to 0), so the limit pages' generic facts apply to these fractions.
   The worked values of the limit pages (e to seven places, exp, log, cos and sin to four or six places, the areas 1/2
   under x and 1/3 under x² on [0, 1]) are now stated on these fractions and checked by `decide +kernel`.

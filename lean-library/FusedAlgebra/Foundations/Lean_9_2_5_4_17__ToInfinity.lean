@@ -324,7 +324,7 @@ theorem expNegTailBound_shrinks (j m : Nat) (h : j ≤ m) : expNegTailBound m �
   simp only [expNegTailBound]; grind
 
 theorem expNegTailBound_small (ε : Rat) (hε : 0 < ε) : ∃ j, 2 * expNegTailBound j ≤ ε := by
-  obtain ⟨j, hj⟩ := OrderedFieldFacts.Archimedean.exists_nat_ge (4 * ε⁻¹)
+  obtain ⟨j, hj⟩ := OrderedFieldFacts.WholeNumbersUnbounded.exists_nat_ge (4 * ε⁻¹)
   refine ⟨j, ?_⟩
   have hjn := Rat.natCast_nonneg (a := j)
   have hp : (0 : Rat) < 1 + (j : Rat) := by grind

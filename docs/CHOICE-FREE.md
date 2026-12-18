@@ -280,6 +280,10 @@ their checked versions are in the library.
   are deleted; the library's copies in `lean-library/FusedAlgebra/Topics/Topology/` are the ones built and checked, and
   the topology page links to them. Little Fermat (`little_fermat`, page 9.2.5.3.1) now follows from the necklace
   count (`fermat_by_necklaces`, page 9.2.5.3.6), one proof per fact; its climb proof is in git history.
+- **Dec 18, 2026: the Archimedean class renamed for what it says.** `OrderedFieldFacts.Archimedean` is now
+  `OrderedFieldFacts.WholeNumbersUnbounded` (every element has a whole number at or above it, the field saying which);
+  its doc comment names the Archimedean property as the familiar term. Brennan, on a call: "I want to avoid ego";
+  "it's just too much ego in math right now". Its `Rat` instance swapped names on the to-do list.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

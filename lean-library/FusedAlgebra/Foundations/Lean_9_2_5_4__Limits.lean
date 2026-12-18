@@ -217,8 +217,8 @@ open Bracket
 
 /-! ## First use: e -/
 
-/-- Every fraction has a whole number at or above it (the Archimedean step), for core Lean's `Rat`. -/
-instance : OrderedFieldFacts.Archimedean Rat where
+/-- Every fraction has a whole number at or above it (whole numbers unbounded), for core Lean's `Rat`. -/
+instance : OrderedFieldFacts.WholeNumbersUnbounded Rat where
   wholeAbove x := x.ceil.toNat
   le_wholeAbove x := by
     have h1 := @Rat.le_ceil x
@@ -249,16 +249,16 @@ theorem e_gap_le (N : Nat) : u (N + 1) - s (N + 1) ≤ (1 : α) / ((N : α) + 1)
   have := OrderedFieldFacts.one_div_le_one_div hN hle
   constructive_linarith
 
-/-- e as a number: lower cuts s (n + 1) = 1/0! + … + 1/(n + 1)!, upper cuts u (n + 1), in any Archimedean ordered
-    field. -/
-def e [OrderedFieldFacts.Archimedean α] : Bracket α where
+/-- e as a number: lower cuts s (n + 1) = 1/0! + … + 1/(n + 1)!, upper cuts u (n + 1), in any ordered field with whole numbers
+    unbounded. -/
+def e [OrderedFieldFacts.WholeNumbersUnbounded α] : Bracket α where
   lo n := s (n + 1)
   hi n := u (n + 1)
   lo_le_hi n := s_le_u (n + 1)
   lo_up n := s_mono (Nat.le_succ (n + 1))
   hi_down n := u_step (n + 1) (by constructive_linarith)
   narrows ε hε := by
-    obtain ⟨N, hN⟩ := OrderedFieldFacts.Archimedean.exists_nat_ge (1 / ε)
+    obtain ⟨N, hN⟩ := OrderedFieldFacts.WholeNumbersUnbounded.exists_nat_ge (1 / ε)
     refine ⟨N, OrderedFieldFacts.le_trans (e_gap_le N) ?_⟩
     have hpos : 0 < 1 / ε := OrderedFieldFacts.one_div_pos hε
     have h1 : 1 / ε ≤ (N : α) + 1 := by have := OrderedFieldFacts.zero_lt_one (α := α); constructive_linarith
@@ -269,12 +269,12 @@ def e [OrderedFieldFacts.Archimedean α] : Bracket α where
     rw [h2] at this; exact this
 
 /-- e ≤ 3, by **yield upper bound of limit by every lower bracket end**: every lower cut is under 3. -/
-theorem e_le_three [OrderedFieldFacts.Archimedean α] : (e : Bracket α) ≤ ofRat 3 :=
+theorem e_le_three [OrderedFieldFacts.WholeNumbersUnbounded α] : (e : Bracket α) ≤ ofRat 3 :=
   yield_upper_bound_of_limit_by_every_lower_bracket_end e 3
     (fun n => OrderedFieldFacts.le_of_lt (s_lt_three (n + 1)))
 
 /-- Every staircase (1 + 1/n)ⁿ is at most e, by **yield lower bound of limit by every upper bracket end**. -/
-theorem stair_le_e [OrderedFieldFacts.Archimedean α] (n : Nat) (hn : 1 ≤ n) : ofRat (stair n) ≤ (e : Bracket α) :=
+theorem stair_le_e [OrderedFieldFacts.WholeNumbersUnbounded α] (n : Nat) (hn : 1 ≤ n) : ofRat (stair n) ≤ (e : Bracket α) :=
   yield_lower_bound_of_limit_by_every_upper_bracket_end e (stair n) (fun m => stair_le_u n (m + 1) hn (by constructive_linarith))
 
 end GenericE

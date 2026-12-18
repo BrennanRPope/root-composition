@@ -37,7 +37,7 @@ open Bracket Moves.ProofGolf.Alternating
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.Archimedean α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 
@@ -63,14 +63,14 @@ theorem antitone_of_step (a : Nat → α) (hdec : ∀ i, a (i + 1) ≤ a i) {n m
 end Generic
 
 
-/-- Every fraction is at most the whole number its ceiling gives (the Archimedean step for core Lean's `Rat`, proved
+/-- Every fraction is at most the whole number its ceiling gives (whole numbers unbounded, for core Lean's `Rat`, proved
     once on page 9.2.5.4). -/
-theorem le_ceil_toNat (x : Rat) : x ≤ (x.ceil.toNat : Rat) := OrderedFieldFacts.Archimedean.le_wholeAbove x
+theorem le_ceil_toNat (x : Rat) : x ≤ (x.ceil.toNat : Rat) := OrderedFieldFacts.WholeNumbersUnbounded.le_wholeAbove x
 
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.Archimedean α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 
@@ -89,7 +89,7 @@ theorem halving_pow (b : Nat → α) (hhalf : ∀ j, b (j + 1) * 2 ≤ b j) : �
 theorem halving_to_zero (b : Nat → α) (hhalf : ∀ j, b (j + 1) * 2 ≤ b j) :
     ∀ ε : α, 0 < ε → ∃ n, b n ≤ ε := by
   intro ε hε
-  obtain ⟨N, hN⟩ := OrderedFieldFacts.Archimedean.exists_nat_ge (b 0 / ε)
+  obtain ⟨N, hN⟩ := OrderedFieldFacts.WholeNumbersUnbounded.exists_nat_ge (b 0 / ε)
   refine ⟨N, ?_⟩
   have hpow := halving_pow b hhalf N
   have hlt : ((N : Nat) : α) ≤ ((2 ^ N : Nat) : α) :=
@@ -184,7 +184,7 @@ end Generic
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.Archimedean α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 
@@ -199,12 +199,12 @@ def expSum (x : α) : Nat → α
   | m + 1 => expSum x m + expTerm x m
 
 /-- Where the terms start halving: a whole number at least 2|x| + 2. -/
-def expStart (x : α) : Nat := OrderedFieldFacts.Archimedean.wholeAbove (2 * x) + 2
+def expStart (x : α) : Nat := OrderedFieldFacts.WholeNumbersUnbounded.wholeAbove (2 * x) + 2
 
 theorem two_mul_le_expStart (x : α) : 2 * x ≤ (expStart x : α) := by
-  have h := OrderedFieldFacts.Archimedean.le_wholeAbove (2 * x)
+  have h := OrderedFieldFacts.WholeNumbersUnbounded.le_wholeAbove (2 * x)
   have h2 := OrderedFieldFacts.ofNat_nonneg (α := α) 2
-  show 2 * x ≤ ((OrderedFieldFacts.Archimedean.wholeAbove (2 * x) + 2 : Nat) : α)
+  show 2 * x ≤ ((OrderedFieldFacts.WholeNumbersUnbounded.wholeAbove (2 * x) + 2 : Nat) : α)
   rw [OrderedFieldFacts.natCast_add, ← Semiring.ofNat_eq_natCast (n := 2)]
   constructive_linarith
 
@@ -335,7 +335,7 @@ theorem exp_neg_one_four_places : ofRat (3678 / 10000 : Fraction) ≤ exp (-1 : 
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.Archimedean α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 
@@ -376,7 +376,7 @@ theorem logTerm_step {x : α} (h0 : 0 ≤ x) (h1 : x ≤ 1) (k : Nat) : logTerm 
 
 theorem logTerm_small {x : α} (h0 : 0 ≤ x) (h1 : x ≤ 1) : ∀ ε : α, 0 < ε → ∃ n, logTerm x n ≤ ε := by
   intro ε hε
-  obtain ⟨N, hN⟩ := OrderedFieldFacts.Archimedean.exists_nat_ge (1 / ε)
+  obtain ⟨N, hN⟩ := OrderedFieldFacts.WholeNumbersUnbounded.exists_nat_ge (1 / ε)
   refine ⟨N, ?_⟩
   have hk : (0 : α) < (N : α) + 1 := by have := OrderedFieldFacts.natCast_nonneg (α := α) (a := N); constructive_linarith
   have hpos : 0 < 1 / ε := by rw [OrderedFieldFacts.div_def, OrderedFieldFacts.one_mul]; exact yield_inverse_keeps_sign_above_zero .strict hε
@@ -452,7 +452,7 @@ theorem log_three_halves_four_places :
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.Archimedean α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 
@@ -462,7 +462,7 @@ def cosTerm (t : α) : Nat → α
   | k + 1 => cosTerm t k * (t * t * ((2 * (k : α) + 1) * (2 * (k : α) + 2))⁻¹)
 
 /-- Where cos's sizes start halving: a whole number at least t². -/
-def cosStart (t : α) : Nat := OrderedFieldFacts.Archimedean.wholeAbove (t * t)
+def cosStart (t : α) : Nat := OrderedFieldFacts.WholeNumbersUnbounded.wholeAbove (t * t)
 
 theorem cosTerm_nonneg (t : α) : ∀ k, 0 ≤ cosTerm t k
   | 0 => OrderedFieldFacts.le_of_lt OrderedFieldFacts.zero_lt_one
@@ -492,7 +492,7 @@ theorem cosTerm_half (t : α) {k : Nat} (hk : t * t ≤ 2 * (k : α) + 1) :
 def cos (t : α) : Bracket α :=
   ofAlternatingFrom (cosTerm t) (cosStart t) (fun i => cosTerm_nonneg t _)
     (fun i => by
-      have h := OrderedFieldFacts.Archimedean.le_wholeAbove (t * t)
+      have h := OrderedFieldFacts.WholeNumbersUnbounded.le_wholeAbove (t * t)
       have hc : ((cosStart t : Nat) : α) ≤ ((2 * cosStart t + i : Nat) : α) :=
         OrderedFieldFacts.natCast_le_natCast.mpr (by constructive_linarith)
       have hK : t * t ≤ (cosStart t : α) := h

@@ -32,7 +32,7 @@ open Bracket BracketConstructiveReals Moves.ProofGolf.Alternating CircleOp.E Mov
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.Archimedean α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 /-! ## sin -/
@@ -81,7 +81,7 @@ theorem sin_one_four_places : ofRat (8414 / 10000 : Fraction) ≤ sin 1 ∧ sin 
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-  [DecidableLE α] [OrderedFieldFacts.Archimedean α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 namespace Trig
@@ -380,7 +380,7 @@ end Trig
 
 open Trig in
 /-- **cos² t + sin² t = 1**: at every step, (first M terms of cos)² + (first M of sin)² sits in the cuts and is within
-    2 · (2|t|)ᴹ/M! of 1, by **yield equal by close points at every step**. In any Archimedean ordered field (our
+    2 · (2|t|)ᴹ/M! of 1, by **yield equal by close points at every step**. In any ordered field with whole numbers unbounded (our
     fractions of page 9.2.5.7 included). -/
 theorem cos_sq_add_sin_sq_equal_one (t : α) :
     (cos t : BracketConstructiveReal α) * cos t + (sin t : BracketConstructiveReal α) * sin t = 1 := by

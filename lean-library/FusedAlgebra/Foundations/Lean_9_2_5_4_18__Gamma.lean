@@ -492,7 +492,7 @@ theorem overOnePlus_shrinks {D : Rat} (hD : 0 ≤ D) (j m : Nat) (h : j ≤ m) :
   exact mm
 
 theorem overOnePlus_small (D : Rat) (ε : Rat) (hε : 0 < ε) : ∃ j, 2 * overOnePlus D j ≤ ε := by
-  obtain ⟨j, hj⟩ := OrderedFieldFacts.Archimedean.exists_nat_ge (2 * D * ε⁻¹)
+  obtain ⟨j, hj⟩ := OrderedFieldFacts.WholeNumbersUnbounded.exists_nat_ge (2 * D * ε⁻¹)
   refine ⟨j, ?_⟩
   have hjn := Rat.natCast_nonneg (a := j)
   have hp : (0 : Rat) < 1 + (j : Rat) := by grind

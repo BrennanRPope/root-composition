@@ -16,7 +16,7 @@
   **What is here.** `Fraction` with addition, multiplication, negation, subtraction, the inverse (0 has inverse 0, as
   in core Lean), division, order (≤ and <, both decidable), the commutative ring laws (as a `Lean.Grind.CommRing`, so
   `constructive_ring` works on it), the order laws the number pages lean on most, and a whole number at or above each
-  fraction (`ceilNat`, the top divided by the bottom and rounded up), which makes the fractions Archimedean. The worked
+  fraction (`ceilNat`, the top divided by the bottom and rounded up), so whole numbers are unbounded in the fractions (the Archimedean property). The worked
   values of the limit pages (e, exp, log, cos, sin, the areas under x and x²) are stated on these fractions; brackets
   of fractions move onto it in later pieces, so the constructive reals (page 9.2.5.4.53) stop depending on core `Rat`.
 
@@ -557,9 +557,9 @@ namespace Fraction
 /-- The ceiling of a fraction as a whole number (0 for fractions at or below 0). -/
 def ceilNat (x : Fraction) : Nat := Quotient.liftOn x FractionPair.ceilPair fun _ _ h => FractionPair.ceilPair_same h
 
-/-- **Archimedean** for our fractions: the whole number at or above x is its ceiling, read off the pair by
+/-- **Whole numbers unbounded** in our fractions (the Archimedean property): the whole number at or above x is its ceiling, read off the pair by
     whole-number division (no choice, no lowest terms). -/
-instance : OrderedFieldFacts.Archimedean Fraction where
+instance : OrderedFieldFacts.WholeNumbersUnbounded Fraction where
   wholeAbove := ceilNat
   le_wholeAbove x := Fraction.ind (motive := fun x => x ≤ ((ceilNat x : Nat) : Fraction)) (fun p => by
     show p.num * 1 ≤ ((FractionPair.ceilPair p : Nat) : Int) * p.den
