@@ -60,12 +60,10 @@ attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEq
 
 theorem le_hi_of_ofRat_le {x : Bracket α} {c : α} (hx : ofRat c ≤ x) (n : Nat) : c ≤ x.hi n := hx n
 
-/-- 0 < 1/p for p > 0: the shared `OrderedFieldFacts.inv_pos_of_pos` under this page's name. -/
-theorem inv_pos_rat {p : α} (hp : 0 < p) : 0 < p⁻¹ := OrderedFieldFacts.inv_pos_of_pos hp
-
-/-- p · (1/p) = 1 for p > 0: the shared `OrderedFieldFacts.mul_inv_cancel` under this page's name. -/
-theorem mul_inv_one {p : α} (hp : 0 < p) : p * p⁻¹ = 1 :=
-  OrderedFieldFacts.mul_inv_cancel p (OrderedFieldFacts.ne_of_gt hp)
+-- `inv_pos_rat`: same statement as the shared `OrderedFieldFacts.inv_pos_of_pos` (page 9.2.5), kept there (one proof
+-- per fact, Dec 18, 2026): 0 < p gives 0 < 1/p.
+-- `mul_inv_one`: the shared `OrderedFieldFacts.mul_inv_cancel` (page 9.2.5), kept there (one proof per fact, Dec 18,
+-- 2026): p · (1/p) = 1 for p ≠ 0, so for p > 0 by `OrderedFieldFacts.ne_of_gt`.
 
 /-- 1/p − 1/q ≤ (q − p) / (c d) when p ≥ c > 0 and q ≥ d > 0, with q ≥ p. -/
 theorem inv_sub_inv_le {p q c d : α} (hc : 0 < c) (hd : 0 < d) (hp : c ≤ p) (hq : d ≤ q) (hpq : p ≤ q) :
@@ -74,10 +72,10 @@ theorem inv_sub_inv_le {p q c d : α} (hc : 0 < c) (hd : 0 < d) (hp : c ≤ p) (
   have hq0 : 0 < q := by constructive_linarith
   have ip := inv_le_inv_of_le hc hp
   have iq := inv_le_inv_of_le hd hq
-  have ep := mul_inv_one hp0
-  have eq := mul_inv_one hq0
-  have pi0 := inv_pos_rat hp0
-  have qi0 := inv_pos_rat hq0
+  have ep := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hp0)
+  have eq := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hq0)
+  have pi0 := OrderedFieldFacts.inv_pos_of_pos hp0
+  have qi0 := OrderedFieldFacts.inv_pos_of_pos hq0
   -- p⁻¹ − q⁻¹ = (q − p) · p⁻¹ q⁻¹
   have e : p⁻¹ - q⁻¹ = (q - p) * (p⁻¹ * q⁻¹) := by
     have a : (q - p) * (p⁻¹ * q⁻¹) = (q * q⁻¹) * p⁻¹ - (p * p⁻¹) * q⁻¹ := by constructive_ring
@@ -86,7 +84,7 @@ theorem inv_sub_inv_le {p q c d : α} (hc : 0 < c) (hd : 0 < d) (hp : c ≤ p) (
   have w : 0 ≤ q - p := by constructive_linarith
   have m1 := yield_product_monotone_in_one_input .weak .first ip (OrderedFieldFacts.le_of_lt qi0)
   simp only [ProductInput.withFactor, Strictness.bound] at m1
-  have m2 := yield_product_monotone_in_one_input .weak .second iq (OrderedFieldFacts.le_of_lt (inv_pos_rat hc))
+  have m2 := yield_product_monotone_in_one_input .weak .second iq (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos hc))
   simp only [ProductInput.withFactor, Strictness.bound] at m2
   have m3 := yield_product_monotone_in_one_input .weak .second (OrderedFieldFacts.le_trans m1 m2) w
   simp only [ProductInput.withFactor, Strictness.bound] at m3
@@ -123,11 +121,11 @@ def invNum (x : Bracket α) (c : α) (hc : 0 < c) (hx : ofRat c ≤ x) : Bracket
     have w : x.hi n - max (x.lo n) (c / 2) ≤ ε * (c / 2 * c) := by constructive_linarith
     have hw0 : 0 ≤ x.hi n - max (x.lo n) (c / 2) := by constructive_linarith
     have m := yield_product_monotone_in_one_input .weak .second w
-      (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.mul_pos (inv_pos_rat hc2) (inv_pos_rat hc)))
+      (OrderedFieldFacts.le_of_lt (OrderedFieldFacts.mul_pos (OrderedFieldFacts.inv_pos_of_pos hc2) (OrderedFieldFacts.inv_pos_of_pos hc)))
     simp only [ProductInput.withFactor, Strictness.bound] at m
     have m' : (c / 2)⁻¹ * c⁻¹ * (x.hi n - max (x.lo n) (c / 2)) ≤ (c / 2)⁻¹ * c⁻¹ * (ε * (c / 2 * c)) := m
     have e : (c / 2)⁻¹ * c⁻¹ * (ε * (c / 2 * c)) = ε * ((c / 2) * (c / 2)⁻¹) * (c * c⁻¹) := by constructive_ring
-    rw [e, mul_inv_one hc2, mul_inv_one hc] at m'
+    rw [e, OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hc2), OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hc)] at m'
     constructive_linarith
 
 theorem invNum_holds_lo (x : Bracket α) {c : α} (hc : 0 < c) (hx : ofRat c ≤ x) (n : Nat) :
@@ -140,7 +138,7 @@ theorem mul_invNum (x : Bracket α) {c : α} (hc : 0 < c) (hx : ofRat c ≤ x) :
   intro n
   have h := mul_holds (holds_hi' x n) (invNum_holds_lo x hc hx n)
   have h1 := le_hi_of_ofRat_le hx n
-  rw [mul_inv_one (show 0 < x.hi n by constructive_linarith)] at h
+  rw [OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (show 0 < x.hi n by constructive_linarith))] at h
   exact h
 
 /-- **A number has only one inverse**: if x · y = 1 then y = 1/x. -/
@@ -205,14 +203,14 @@ theorem invNum_anti {x y : Bracket α} {c d : α} (hc : 0 < c) (hd : 0 < d) (hx 
 theorem invNum_nonneg (x : Bracket α) {c : α} (hc : 0 < c) (hx : ofRat c ≤ x) : ofRat (0 : α) ≤ invNum x c hc hx := by
   intro n
   show (0 : α) ≤ (max (x.lo n) (c / 2))⁻¹
-  exact OrderedFieldFacts.le_of_lt (inv_pos_rat (show 0 < max (x.lo n) (c / 2) by have := OrderedFieldFacts.le_max_right (x.lo n) (c / 2); constructive_linarith))
+  exact OrderedFieldFacts.le_of_lt (OrderedFieldFacts.inv_pos_of_pos (show 0 < max (x.lo n) (c / 2) by have := OrderedFieldFacts.le_max_right (x.lo n) (c / 2); constructive_linarith))
 
 /-- One over a fraction is one over it. -/
 theorem invNum_ofRat {p : α} (hp : 0 < p) (hx : ofRat p ≤ ofRat p) :
     invNum (ofRat p) p hp hx ≈ ofRat p⁻¹ := by
   apply equal_symm; apply inv_unique
   have := mul_ofRat_equal p p⁻¹
-  rwa [mul_inv_one hp] at this
+  rwa [OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hp)] at this
 
 /-! ## Powers rise -/
 
@@ -258,8 +256,8 @@ def powFloor (T : α) (p : Nat) : α := (T * (1 + T)⁻¹) ^ p
 
 theorem floor_facts {T : α} (hT : 0 < T) : 0 < T * (1 + T)⁻¹ ∧ T * (1 + T)⁻¹ ≤ 1 ∧ T * (1 + T)⁻¹ ≤ T := by
   have h1 : 0 < 1 + T := by constructive_linarith
-  have i0 := inv_pos_rat h1
-  have e := mul_inv_one h1
+  have i0 := OrderedFieldFacts.inv_pos_of_pos h1
+  have e := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt h1)
   have pos := OrderedFieldFacts.mul_pos hT i0
   -- T (1+T)⁻¹ ≤ 1 since T ≤ 1 + T
   have a := yield_product_monotone_in_one_input .weak .first (show T ≤ 1 + T by constructive_linarith) (OrderedFieldFacts.le_of_lt i0)
@@ -345,7 +343,7 @@ theorem fracPowNeg_of_power {u : α} (hu : 0 < u) (p Q : Nat) (hT : 0 < u ^ (Q +
   apply inv_unique (powFloor_pos hT p) (powFloor_le_fracPow hT p Q)
   refine equal_trans (mul_congr (fracPow_of_power (OrderedFieldFacts.le_of_lt hu) p Q _) (equal_refl _)) ?_
   have := mul_ofRat_equal (u ^ p) (u ^ p)⁻¹
-  rwa [mul_inv_one hp] at this
+  rwa [OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt hp)] at this
 
 /-- Check: **4^(−1/2) = 1/2.** -/
 theorem fracPowNeg_four_half_equal_half : fracPowNeg (4 : α) (by constructive_linarith) 1 1 ≈ ofRat (1 / 2 : α) := by

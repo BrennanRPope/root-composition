@@ -34,6 +34,7 @@ working. Parent: [9.2.5.4 Limits](../README.md). Lean:
 | Rise of A | `bellArea_rise` | (v − u)·e^(−v²) ≤ A(v) − A(u) ≤ (v − u)·e^(−u²) |
 | Half the square | `area_under_bell_area_times_bell_equal_half_square` | area under A(x)·e^(−x²) on [0, R] ≈ A(R)²/2 |
 | Rows | `row_area_equal_bell_times_bell_area` | area under x·e^(−x²(1 + s²)) on s ∈ [0, 1] ≈ e^(−x²)·A(x) |
+| Larger and smaller of two (parked on pages [9.2.5.4.25](../9_2_5_4_25__negative-powers/README.md), [9.2.5.4.26](../9_2_5_4_26__box-areas/README.md) and [9.2.5.4.34](../9_2_5_4_34__gamma-step-of-number/README.md), cited here since Dec 18, 2026; `max_eq_right` and `lt_min` stay here) | `OrderedFieldFacts.le_max_left`, `le_max_right`, `max_le`, `max_eq_left`, `min_le_left`, `min_le_right` | a ≤ max(a, b), b ≤ max(a, b), and max(a, b) ≤ c when a, b ≤ c; max(a, b) = a when b ≤ a; min(a, b) ≤ a and ≤ b. Picture: the corner boxes' heights are the curves' lower cuts clipped at 0, max(lo, 0), so every box stands on the axis and its top is never below the curve's cut |
 
 The figure's printout checks both numerically ([`figures_output.txt`](figures_output.txt)).
 

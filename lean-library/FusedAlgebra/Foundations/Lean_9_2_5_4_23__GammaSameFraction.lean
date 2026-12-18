@@ -78,7 +78,7 @@ theorem yield_area_equal_scaled_area_by_scaled_antiderivative_rises {a b a' b' :
 
 theorem pow_mul_exp (u : α) (q : Nat) : ∀ L : Nat, (u ^ q) ^ L = u ^ (q * L)
   | 0 => by rw [OrderedFieldFacts.pow_zero, Nat.mul_zero, OrderedFieldFacts.pow_zero]
-  | L + 1 => by rw [OrderedFieldFacts.pow_succ, pow_mul_exp u q L, Nat.mul_succ, pow_split]
+  | L + 1 => by rw [OrderedFieldFacts.pow_succ, pow_mul_exp u q L, Nat.mul_succ, OrderedFieldFacts.pow_add]
 
 theorem expTerm_mul (c x : α) : ∀ L : Nat, expTerm (c * x) L = expTerm c L * x ^ L
   | 0 => by simp only [expTerm, OrderedFieldFacts.pow_zero]; constructive_linarith
@@ -125,7 +125,7 @@ theorem seriesPrim_close {X : α} (hX : 0 ≤ X) (n Q : Nat) :
     show u ^ n * expSum (-(u ^ (Q + 1))) L + expTerm (-1 : α) L * ((((n + (Q + 1) * L : Nat) : α) + 1)⁻¹ *
         ((((n + (Q + 1) * L : Nat) : α) + 1) * u ^ (n + (Q + 1) * L))) =
       u ^ n * (expSum (-(u ^ (Q + 1))) L + expTerm (-(u ^ (Q + 1))) L)
-    rw [show -(u ^ (Q + 1)) = -1 * u ^ (Q + 1) by constructive_linarith, expTerm_mul, pow_mul_exp, pow_split u n ((Q + 1) * L)]
+    rw [show -(u ^ (Q + 1)) = -1 * u ^ (Q + 1) by constructive_linarith, expTerm_mul, pow_mul_exp, OrderedFieldFacts.pow_add u n ((Q + 1) * L)]
     generalize ((((n + (Q + 1) * L : Nat) : α) + 1)⁻¹) = w at one ⊢
     exact ConstructiveRing.eq_of_sub_eq_mul_sub (expTerm (-1 : α) L * (u ^ n * u ^ ((Q + 1) * L))) one
       (by constructive_ring)

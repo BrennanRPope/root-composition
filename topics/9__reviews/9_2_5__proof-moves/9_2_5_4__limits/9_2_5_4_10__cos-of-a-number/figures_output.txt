@@ -1,4 +1,4 @@
-X = pi/4 from Machin's cuts: M = 0.804184, start = 4, expBound M = 2.249072
+X = pi/4 from Machin's cuts: M = 0.804184, start = 4, C(M) = 2.249072
 cuts never cross (a k <= b j for k, j <= 8): ok
 step 0: cos(pi/4) in [-0.843530088544, 2.843512581848], width 3.69e+00
 step 1: cos(pi/4) in [0.701423162694, 0.713785992515], width 1.24e-02
@@ -9,5 +9,5 @@ step 5: cos(pi/4) in [0.707106030390, 0.707107580977], width 1.55e-06
 step 6: cos(pi/4) in [0.707106743335, 0.707106868031], width 1.25e-07
 step 7: cos(pi/4) in [0.707106776514, 0.707106785630], width 9.12e-09
 step 8: cos(pi/4) in [0.707106780766, 0.707106781377], width 6.11e-10
-partial sums within |s - t| * expBound(3/2) = |s - t| * 4.5250 for t = 0.6, s up to 1.5, N = 4, 8, 16: ok
+partial sums within |s - t| * C(3/2) = |s - t| * 4.5250 for t = 0.6, s up to 1.5, N = 4, 8, 16: ok
 wrote figures/cos-of-a-number.png

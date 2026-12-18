@@ -52,8 +52,8 @@ theorem scale_scale (a b : α) (x : Bracket α) : scale a (scale b x) ≈ scale 
 
 /-! ## By parts out to X -/
 
-/-- u^(m + Q) = u^m · u^Q: the shared `OrderedFieldFacts.pow_add` under this page's name. -/
-theorem pow_split (u : α) (m Q : Nat) : u ^ (m + Q) = u ^ m * u ^ Q := OrderedFieldFacts.pow_add u m Q
+-- `pow_split`: same statement as the shared `OrderedFieldFacts.pow_add` (page 9.2.5), kept there (one proof per fact,
+-- Dec 18, 2026): u^(m + Q) = u^m · u^Q.
 
 theorem boundedBy_scale {p : α → α} {a b B c : α} (hc : 0 ≤ c) (h : BoundedBy p a b B) :
     BoundedBy (fun t => c * p t) a b (c * B) := fun t ha hb => by
@@ -133,7 +133,7 @@ theorem stepCurve_close (n Q : Nat) (X : α) (hX : 0 ≤ X) (k : Nat) :
       overQ Q * u ^ (n + 1) * (expSum (-(u ^ (Q + 1))) (expStart (X ^ (Q + 1)) + k) * (((Q : α) + 1) * u ^ Q)) =
     u ^ (n + Q + 1) * expSum (-(u ^ (Q + 1))) (expStart (X ^ (Q + 1)) + k) +
       -frac n Q * (u ^ n * expSum (-(u ^ (Q + 1))) (expStart (X ^ (Q + 1)) + k + 1))
-  rw [show n + Q + 1 = (n + 1) + Q by constructive_linarith, pow_split u (n + 1) Q]
+  rw [show n + Q + 1 = (n + 1) + Q by constructive_linarith, OrderedFieldFacts.pow_add u (n + 1) Q]
   have e := overQ_times_q (α := α) Q
   simp only [frac]
   generalize expSum (-(u ^ (Q + 1))) (expStart (X ^ (Q + 1)) + k + 1) = B

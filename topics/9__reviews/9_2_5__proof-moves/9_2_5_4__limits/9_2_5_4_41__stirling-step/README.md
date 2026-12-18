@@ -36,6 +36,7 @@ move, **yield partial sum at most geometric series by termwise bound**. Status: 
 | Floor and ceiling | `log_between_two_terms_and_geometric_cap` | for every fraction y ≥ 1: 2z + 2z³/3 ≤ log y ≤ 2z + (2z³/3)/(1 − z²) |
 | The Stirling step | `stirling_step` | for every n ≥ 1: 2z(1 + z²/3) ≤ log(1 + 1/n) ≤ 2z(1 + 1/(12n) − 1/(12(n + 1))), z = 1/(2n + 1) |
 | Helpers | `atSum_le_cap`, `tail_ge_two_terms`, `atSum_mono`, `zOf_step`, `step_pos` | the series under its cap, the geometric tail above two terms, z at y = 1 + 1/n |
+| Bigger number, smaller inverse (parked here until Dec 18, 2026; the one proof is on [9.2.5.4.17](../9_2_5_4_17__to-infinity/README.md)) | `ToInfinity.inv_le_inv_of_le` | 0 < p ≤ q gives 1/q ≤ 1/p, which the next two pages use to order the staircase steps 1/(12n). Picture: a rectangle of area 1 gets lower as it gets wider |
 
 The figure's printout checks both panels numerically ([`figures_output.txt`](figures_output.txt)).
 

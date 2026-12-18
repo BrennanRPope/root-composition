@@ -38,11 +38,8 @@ theorem one_le_natCast {n : Nat} (h : 1 ≤ n) : (1 : α) ≤ (n : α) := by
   have := OrderedFieldFacts.natCast_le_natCast_of_le (α := α) h
   rwa [Semiring.natCast_one] at this
 
-/-- A bigger positive number has a smaller inverse: 0 < p ≤ q gives q⁻¹ ≤ p⁻¹. (`one_div_le_one_div` read with
-    inverses; the same fact as `ToInfinity.inv_le_inv_of_le`, page 9.2.5.4.17, which is still stated on `Rat`.) -/
-theorem inv_le_inv_of_pos_le [DecidableLE α] {p q : α} (hp : 0 < p) (h : p ≤ q) : q⁻¹ ≤ p⁻¹ := by
-  have := OrderedFieldFacts.one_div_le_one_div hp h
-  rwa [OrderedFieldFacts.div_def, OrderedFieldFacts.div_def, OrderedFieldFacts.one_mul, OrderedFieldFacts.one_mul] at this
+-- `inv_le_inv_of_pos_le`: same statement as `Moves.Limits.ToInfinity.inv_le_inv_of_le` (page 9.2.5.4.17), kept there
+-- (one proof per fact, Dec 18, 2026).
 
 end ToMove
 

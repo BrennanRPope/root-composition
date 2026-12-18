@@ -42,7 +42,8 @@ theorem mul_pow (a b : Rat) : ∀ n : Nat, (a * b) ^ n = a ^ n * b ^ n
   | 0 => by simp
   | n + 1 => by rw [view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off, mul_pow a b n]; constructive_ring
 
--- `pow_add`: same statement as `Moves.Limits.GammaStep.pow_split`, kept there (one proof per fact, Dec 17, 2026).
+-- `pow_add`: same statement as `OrderedFieldFacts.pow_add`, kept there (one proof per fact, Dec 17, 2026; the page-9.2.5.4.22
+-- name `GammaStep.pow_split` it first pointed to went on Dec 18, 2026).
 
 theorem prod_app : ∀ l₁ l₂ : List Rat, (l₁ ++ l₂).prod = l₁.prod * l₂.prod
   | [], _ => by simp
@@ -54,7 +55,7 @@ theorem sum_app : ∀ l₁ l₂ : List Rat, (l₁ ++ l₂).sum = l₁.sum + l₂
 
 theorem pow_mul (a : Rat) (m : Nat) : ∀ n : Nat, a ^ (m * n) = (a ^ m) ^ n
   | 0 => by simp
-  | n + 1 => by rw [Nat.mul_succ, Moves.Limits.GammaStep.pow_split, pow_mul a m n, view_as_power_with_one_factor_split_off (a ^ m)]
+  | n + 1 => by rw [Nat.mul_succ, OrderedFieldFacts.pow_add, pow_mul a m n, view_as_power_with_one_factor_split_off (a ^ m)]
 
 /-- Raising to a power keeps a strict order between numbers that are not negative. -/
 theorem pow_lt_pow {u v : Rat} (hu : 0 ≤ u) (huv : u < v) : ∀ N : Nat, u ^ (N + 1) < v ^ (N + 1)

@@ -27,7 +27,8 @@ by exactly the end value (1/q) X^p e^(−X^q). That end value shrinks like 1/X, 
 | Helper for it | `yield_area_to_end_within_tail_bound_of_area_to_infinity` | the area out to infinity sits within the tail of each area out to an end |
 | **Γ(s + 1) = s Γ(s)** | `gamma_at_fraction_plus_one_equal_fraction_times_gamma` | for s = (n + 1)/(Q + 1): Γ((n + Q + 2)/(Q + 1)) = s · Γ((n + 1)/(Q + 1)) |
 | Check | `gamma_three_halves_equal_half_gamma_half` | Γ(3/2) = (1/2) Γ(1/2) |
-| Helpers | `le_of_points`, `le_of_le_add_small`, `scale_lo`, `scale_hi`, `scale_neg_equal_neg_scale`, `scale_scale`, `pow_split`, `boundedBy_scale`, `overQ`, `frac`, `stepBound`, `stepBound_small`, `fracArea_step_within` | bracket order and scaling, the step's bound |
+| Helpers | `le_of_points`, `le_of_le_add_small`, `scale_lo`, `scale_hi`, `scale_neg_equal_neg_scale`, `scale_scale`, `boundedBy_scale`, `overQ`, `frac`, `stepBound`, `stepBound_small`, `fracArea_step_within` | bracket order and scaling, the step's bound |
+| Splitting a power (the shared fact in [OrderedFieldFacts](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__OrderedFieldFacts.lean), cited here since Dec 18, 2026) | `OrderedFieldFacts.pow_add` | u^(m + Q) = u^m · u^Q, used to split the height u^(n+Q) of the step curve. Picture: scaling a length by u m + Q times is scaling it m times and then Q more, so the stretched lengths multiply |
 
 ## What is still open
 

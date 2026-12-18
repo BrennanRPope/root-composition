@@ -2,11 +2,11 @@
 
 cos-of-a-number.png, drawn with exact fractions:
   left (widths, log scale): the number X = pi/4 is a run of brackets (Machin's cuts over 4). At each step k the bracket for cos X
-  is cos's partial sum at X's lower cut, widened by the rest of the series and by expBound times X's width
+  is cos's partial sum at X's lower cut, widened by the rest of the series and by the ceiling C(M) (expSumCeiling, page 9.2.5.4.16) times X's width
   (the same cuts as `trigLo` and `trigHi` in Lean), then the largest lower and smallest upper cut so far.
   The brackets close on cos (pi/4) = 0.70710678...
   right: why the widening is enough: the series moves slowly. For fractions s, t in [-M, M], cos's partial sums
-  differ by at most |s - t| times expBound M; here the true gap beside that bound, for t = 0.6 and many s.
+  differ by at most |s - t| times C(M); here the true gap beside that bound, for t = 0.6 and many s.
 """
 from fractions import Fraction as F
 from pathlib import Path
@@ -66,7 +66,7 @@ def main():
     M = abs(xlo[0]) + abs(xhi[0])
     K = exp_start(M)
     B = exp_bound(M)
-    lines.append(f"X = pi/4 from Machin's cuts: M = {float(M):.6f}, start = {K}, expBound M = {float(B):.6f}")
+    lines.append(f"X = pi/4 from Machin's cuts: M = {float(M):.6f}, start = {K}, C(M) = {float(B):.6f}")
     a = [series(xlo[k], k + K) - 2 * term(M, k + K) - B * (xhi[k] - xlo[k]) for k in steps]
     b = [series(xlo[k], k + K) + 2 * term(M, k + K) + B * (xhi[k] - xlo[k]) for k in steps]
     for k in steps:
@@ -93,7 +93,7 @@ def main():
             assert abs(series(s, N) - series(t, N)) <= abs(s - t) * Bb
         ds.append(float(s - t)); gaps.append(abs(float(series(s, 20) - series(t, 20))))
         bounds.append(float(abs(s - t) * Bb))
-    lines.append(f"partial sums within |s - t| * expBound(3/2) = |s - t| * {float(Bb):.4f} for t = 0.6, s up to 1.5, N = 4, 8, 16: ok")
+    lines.append(f"partial sums within |s - t| * C(3/2) = |s - t| * {float(Bb):.4f} for t = 0.6, s up to 1.5, N = 4, 8, 16: ok")
 
     fig, (l, r) = plt.subplots(1, 2, figsize=(11, 4.6))
     ks = list(steps)
@@ -104,7 +104,7 @@ def main():
     l.set_title(f"cos of the number π/4: step 8 gives [{float(lo[-1]):.9f}, {float(hi[-1]):.9f}]", fontsize=9)
     l.legend(fontsize=8)
     r.plot(ds, gaps, "o", color=BLUE, ms=3, label="|cos's partial sum at s − at t|")
-    r.plot(ds, bounds, "-", color=RED, lw=1.2, label="|s − t| · expBound M (proved bound)")
+    r.plot(ds, bounds, "-", color=RED, lw=1.2, label="|s − t| · C(M) (proved bound)")
     r.set_xlabel("|s − t|  (t = 0.6)"); r.set_title("The series moves slowly", fontsize=9)
     r.legend(fontsize=8)
     fig.tight_layout()

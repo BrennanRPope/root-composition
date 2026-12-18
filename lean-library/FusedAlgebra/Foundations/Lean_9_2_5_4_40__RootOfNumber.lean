@@ -128,10 +128,10 @@ theorem root_hi_pow_close (Q : Nat) {T X0 : α} (hT : 0 ≤ T) (hX : 1 + T ≤ X
 
 theorem hi_nonneg' (X : Bracket α) (hX : ofRat (0 : α) ≤ X) (k : Nat) : 0 ≤ X.hi k := hX k
 
-theorem loPos_nonneg (X : Bracket α) (k : Nat) : (0 : α) ≤ max 0 (X.lo k) := HalfSquare.le_max_left _ _
+theorem loPos_nonneg (X : Bracket α) (k : Nat) : (0 : α) ≤ max 0 (X.lo k) := OrderedFieldFacts.le_max_left _ _
 
 theorem loPos_le_hi (X : Bracket α) (hX : ofRat (0 : α) ≤ X) (k j : Nat) : max 0 (X.lo k) ≤ X.hi j :=
-  HalfSquare.max_le (hi_nonneg' X hX j) (X.lo_le_hi_any k j)
+  OrderedFieldFacts.max_le (hi_nonneg' X hX j) (X.lo_le_hi_any k j)
 
 
 section Ends
@@ -185,7 +185,7 @@ theorem root_ends_close (ε : α) (hε : 0 < ε) : ∃ k, rootHi Q X k - rootLo 
     have c2 := rootHi_close Q X hX (j + k1)
     have w := gap_anti X (show k1 ≤ j + k1 by constructive_linarith)
     have l := OrderedFieldFacts.le_of_lt hε
-    have m0 := HalfSquare.le_max_right 0 (X.lo (j + k1))
+    have m0 := OrderedFieldFacts.le_max_right 0 (X.lo (j + k1))
     apply le_of_pow_le l Q
     generalize rootError Q (1 + X.hi 0) (j + k1) = r at *
     generalize ε ^ (Q + 1) = e at *
@@ -235,8 +235,8 @@ theorem rootOfNumber_pow (Q : Nat) {X : Bracket α} (hX : ofRat (0 : α) ≤ X) 
     have a := rootLo_pow_le Q X k
     have b := X.lo_mono hk
     show rootLo Q X k ^ (Q + 1) ≤ max 0 (X.lo m)
-    exact OrderedFieldFacts.le_trans a (HalfSquare.max_le (HalfSquare.le_max_left _ _)
-      (OrderedFieldFacts.le_trans b (HalfSquare.le_max_right _ _)))
+    exact OrderedFieldFacts.le_trans a (OrderedFieldFacts.max_le (OrderedFieldFacts.le_max_left _ _)
+      (OrderedFieldFacts.le_trans b (OrderedFieldFacts.le_max_right _ _)))
   have down : rootLo Q X m ^ (Q + 1) ≤ R.lo m ^ (Q + 1) := by
     rw [hRlo]
     exact pow_le_pow_of_le (rootLo_nonneg Q X m) (le_runMax _ m m (Nat.le_refl m)) (Q + 1)
@@ -244,7 +244,7 @@ theorem rootOfNumber_pow (Q : Nat) {X : Bracket α} (hX : ofRat (0 : α) ≤ X) 
   have hq : X.Holds n (max 0 (X.lo m)) := by
     have a := X.lo_mono (Nat.le_add_left n j)
     have b := loPos_le_hi X hX m n
-    exact ⟨OrderedFieldFacts.le_trans a (HalfSquare.le_max_right _ _), b⟩
+    exact ⟨OrderedFieldFacts.le_trans a (OrderedFieldFacts.le_max_right _ _), b⟩
   refine ⟨_, _, hp, hq, by constructive_linarith, by constructive_linarith⟩
 
 /-- **The root is the only number ≥ 0 with that power**: x ≥ 0 and x^q ≈ X give x ≈ X^(1/q). -/

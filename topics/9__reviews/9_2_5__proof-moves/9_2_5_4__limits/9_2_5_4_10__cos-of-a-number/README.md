@@ -18,10 +18,11 @@ core Lean only, no `sorry`.
 
 cos moves slowly: nudge the angle a little and cos moves a little (right). In the series this is one line on the
 terms, sᵏ⁺¹/(k+1)! − tᵏ⁺¹/(k+1)! is within |s − t| · Mᵏ/k! when s and t are inside [−M, M], so whole partial sums
-are within |s − t| times one fixed bound, `expBound M`.
+are within |s − t| times one fixed bound, the ceiling C(M) on e^M's partial sums (`expSumCeiling M`, proved on
+[9.2.5.4.16](../9_2_5_4_16__number-curves/README.md)).
 
 So cos of a number X is built from X's own brackets. At step k, take cos's partial sum at X's lower cut and widen it
-twice: by the rest of the series, and by `expBound` times the width of X's bracket. Wherever X really is inside its
+twice: by the rest of the series, and by C(M) times the width of X's bracket. Wherever X really is inside its
 bracket, cos of it is inside the widened cut. These cuts never cross, and they close in as X's brackets do (left,
 π/4 from Machin's cuts: nine digits by step 8). A number made from cuts that never cross and close in is built once,
 by `ofConsistentCuts` (keep the largest lower cut and the smallest upper cut so far).
@@ -35,7 +36,8 @@ identity for fractions at a point of X's bracket.
 | Piece | Lean | What it is |
 |---|---|---|
 | terms move slowly (now on [9.2.5.4.4](../9_2_5_4_4__series-product/README.md)) | `expTerm_within`, `expTerm_succ_close` | for s, t in [−M, M]: \|sᵏ/k!\| ≤ Mᵏ/k!, and the (k+1)-th terms are within \|s − t\| · Mᵏ/k! |
-| series moves slowly | `series_close_of_points_close`, `expBound`, `expSum_le_expBound` | cos's (or sin's) partial sums at s and t are within \|s − t\| · expBound M, for every length |
+| e^M's partial sums have one ceiling (proved on [9.2.5.4.16](../9_2_5_4_16__number-curves/README.md), cited here) | `NumberCurves.expSumCeiling`, `NumberCurves.expSum_le_ceiling` | 1 + M + ⋯ + Mᴺ⁻¹/(N−1)! ≤ C(M) = (the sum up to exp M's start K) + 2·Mᴷ/K! for every N, since past K each term is at most half the one before. Picture: every partial-sum bar of e^M stays under one horizontal line, so the slope bound below never grows with the length |
+| series moves slowly | `series_close_of_points_close` | cos's (or sin's) partial sums at s and t are within \|s − t\| · C(M), for every length. Picture: right panel, the gap between the two partial sums sits under the straight line \|s − t\| · C(M) |
 | series settled | `series_settled` | past exp M's start, more terms move the partial sum by at most 2 · Mᴷ/K! |
 | a number from cuts (now on [9.2.5.4.3](../9_2_5_4_3__equality/README.md)) | `runMax`, `runMin`, `ofConsistentCuts`, `ofConsistentCuts_holds` | cuts that never cross and close in make a number |
 | cos and sin of a number | `trigLo`, `trigHi`, `trigOfNumber`, `cosOfNumber`, `sinOfNumber` | the widened cuts, and the numbers they make |
@@ -53,14 +55,14 @@ identity for fractions at a point of X's bracket.
 ## Assumptions
 
 - A number is a bracket of fractions (page 9.2.5.4); cos and sin of a fraction are the brackets of pages 9.2.5.4.1
-  and 9.2.5.4.5. The bound `expBound M` uses M = |X's lower cut at step 0| + |X's upper cut at step 0|.
+  and 9.2.5.4.5. The ceiling C(M) = `expSumCeiling M` uses M = |X's lower cut at step 0| + |X's upper cut at step 0|.
 
 ## Known vs new
 
 - **Known:** cos and sin are continuous (in fact Lipschitz with constant 1), so they carry over from the rationals to
   the reals (the extension of a uniformly continuous function; Cauchy 1821, textbook). Mathlib defines `Real.cos`
   and `Real.sin` on ℝ from the start, through `Complex.exp`.
-- **Reframed (ours):** the extension done by hand on brackets in core Lean, with a cruder constant (expBound M, not
+- **Reframed (ours):** the extension done by hand on brackets in core Lean, with a cruder constant (C(M), not
   1) that needs no derivative. Not new math.
 
 ## Files

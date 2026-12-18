@@ -32,6 +32,7 @@ Status: working. Parent: [9.2.5.4 Limits](../README.md); the ladder is on
 | The middle share | `middleShare`, `middleShare_factorials`, `wallisRatio_mul_middle` | cₙ = (2n)!/(4ⁿ(n!)²) built step by step, and w(n) = 1/(n·cₙ²), the form both routes pin |
 | The identity | `log_two_wallisRatio` | log(2·w(n)) = 4·d(n) − 2·d(2n) |
 | Its pins | `log_two_wallisRatio_le`, `le_log_two_wallisRatio` | within the Stirling staircases of 4C − 2C |
+| Steps proved elsewhere, cited here since Dec 18, 2026 | `ToInfinity.inv_le_inv_of_le` ([9.2.5.4.17](../9_2_5_4_17__to-infinity/README.md)), `OrderedFieldFacts.eq_of_mul_eq_one` (shared) | 0 < p ≤ q gives 1/q ≤ 1/p, which turns n ≥ k + 1 into 1/n ≤ 1/(k + 1) in the pins; x · y = 1 and x · z = 1 give y = z (used on [9.2.5.4.44](../9_2_5_4_44__gamma-half-steps/README.md) to read w(n) off its pin). Picture: a rectangle of area 1 gets lower as it gets wider; of all rectangles with one side x, only one has area 1 |
 | **The constant** | `exp_of_twice_stirling_constant_equal_two_pi` | from any pin of π between Wallis ratios along n ≥ k + 1, e^(2C) ≈ 2π |
 
 The figure's printout checks the pin and the identity numerically ([`figures_output.txt`](figures_output.txt)).

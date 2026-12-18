@@ -24,6 +24,7 @@ Every rule then comes from one fact: a number has only one inverse. If x·y = 1,
 | Piece | Lean | What it is |
 |---|---|---|
 | One over a number | `invNum`, `mul_invNum` | for x ≥ c > 0, a number 1/x with x · (1/x) = 1 |
+| One over a fraction (the shared facts in [OrderedFieldFacts](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__OrderedFieldFacts.lean), cited here since Dec 18, 2026) | `OrderedFieldFacts.inv_pos_of_pos`, `OrderedFieldFacts.mul_inv_cancel` | p > 0 gives 1/p > 0 and p · (1/p) = 1, the facts each cut of 1/x rests on. Picture: the rectangle of width p and height 1/p has area 1, and its height is above 0 |
 | Only one inverse | `inv_unique`, `invNum_congr` | x · y = 1 gives y = 1/x; equal numbers, equal inverses |
 | Products | `invNum_mul`, `ofRat_mul_le` | 1/(xy) = (1/x)(1/y) |
 | Order | `invNum_anti`, `invNum_nonneg` | a bigger number has a smaller inverse |

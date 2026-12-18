@@ -95,7 +95,8 @@ theorem pow_succ_sub_between {u v : K} (hv : 0 ≤ v) (h : v ≤ u) : ∀ Q : Na
     constructor <;> constructive_linarith
 
 
--- `pow_add_split` (u^(n+Q) = u^n · u^Q): same statement as `Moves.Limits.GammaStep.pow_split`, kept there (one proof per fact, Dec 17, 2026).
+-- `pow_add_split` (u^(n+Q) = u^n · u^Q): same statement as `OrderedFieldFacts.pow_add`, kept there (one proof per fact,
+-- Dec 17, 2026; the page-9.2.5.4.22 name `GammaStep.pow_split` it first pointed to went on Dec 18, 2026).
 
 
 theorem lt_le_trans {a b c : K} (h1 : a < b) (h2 : b ≤ c) : a < c := OrderedFieldFacts.lt_of_lt_of_le h1 h2
@@ -148,7 +149,7 @@ theorem uSide_height (u : K) (hu : α ≤ u ∧ u ≤ β) :
   have e1 := mul_ofRat_equal_scale (u ^ (n + Q)) (scale ((u ^ Q)⁻¹) (exp (-(u ^ (Q + 1)))))
   have e2 := Moves.Limits.GammaStep.scale_scale (u ^ (n + Q)) ((u ^ Q)⁻¹) (exp (-(u ^ (Q + 1))))
   have e3 : u ^ (n + Q) * (u ^ Q)⁻¹ = u ^ n := by
-    rw [Moves.Limits.GammaStep.pow_split, OrderedFieldFacts.mul_assoc,
+    rw [OrderedFieldFacts.pow_add, OrderedFieldFacts.mul_assoc,
       OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt (pow_pos_of_pos u0 Q)), OrderedFieldFacts.mul_one]
   rw [e3] at e2
   exact equal_trans e1 e2
@@ -479,7 +480,7 @@ variable (n Q : Nat) {α β : K} (hα : 0 < α) (hαβ : α ≤ β)
 theorem pullback_tSide_height (u : K) (hu : α ≤ u ∧ u ≤ β) :
     (powerPullback Q hα hαβ (tSide n Q hα hαβ)).height u hu ≈ (uSide n Q hα hαβ).height u hu := by
   have u0 : 0 ≤ u := OrderedFieldFacts.le_of_lt (lt_le_trans hα hu.1)
-  have e : u ^ Q * u ^ n = u ^ (n + Q) := by rw [Moves.Limits.GammaStep.pow_split]; exact OrderedFieldFacts.mul_comm _ _
+  have e : u ^ Q * u ^ n = u ^ (n + Q) := by rw [OrderedFieldFacts.pow_add]; exact OrderedFieldFacts.mul_comm _ _
   have h1 : scale (u ^ Q) (ofRat (u ^ n)) ≈ ofRat (u ^ (n + Q)) := by
     have := equal_trans (equal_symm (mul_ofRat_equal_scale (u ^ Q) (ofRat (u ^ n)))) (mul_ofRat (u ^ Q) (u ^ n))
     rwa [e] at this
