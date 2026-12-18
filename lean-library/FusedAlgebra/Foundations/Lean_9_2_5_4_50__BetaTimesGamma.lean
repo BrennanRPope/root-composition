@@ -471,7 +471,7 @@ theorem beta_step_mul_gamma_step_le (j k : Nat) :
       ((gammaShells (add A B) (zero_le_of_above (sum_pos ha0 hb0) (sum_above A B ha hb)) (sum_pos ha0 hb0)
         (sum_above A B ha hb) (le_wholeAbove (add A B))).step k) ≤
       mul (gammaOfNumber A ha0 ha) (gammaOfNumber B hb0 hb) := by
-  obtain ⟨Y, hYd⟩ : ∃ Y, Y = doublingEnd j := ⟨_, rfl⟩
+  obtain ⟨Y, hYd⟩ : ∃ Y, Y = (doublingEnd j : Rat) := ⟨_, rfl⟩
   obtain ⟨x, hxd⟩ : ∃ x, x = innerEnd k * (1 + Y)⁻¹ := ⟨_, rfl⟩
   have Y0 : 0 < Y := hYd ▸ doublingEnd_pos j
   have c0 : (0:Rat) < 1 + Y := by constructive_linarith

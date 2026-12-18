@@ -284,6 +284,18 @@ their checked versions are in the library.
   `OrderedFieldFacts.WholeNumbersUnbounded` (every element has a whole number at or above it, the field saying which);
   its doc comment names the Archimedean property as the familiar term. Brennan, on a call: "I want to avoid ego";
   "it's just too much ego in math right now". Its `Rat` instance swapped names on the to-do list.
+- **Dec 18, 2026: batch C, Γ(1/2)², Beta and Watson (pages 9.2.5.4.35 to 40 and 47 to 51;
+  [CHOICE-FREE-BATCHES.md](CHOICE-FREE-BATCHES.md)).** Every `grind`, `omega`, proof by contradiction, `push_cast`,
+  `exact_mod_cast` and arithmetic `simp` on these eleven pages is gone: `constructive_linarith` and
+  `constructive_ring` do the arithmetic, field identities are closed by multiplying the inverse's own law
+  (`p·p⁻¹ = 1`) by the cofactor the identity needs, casts go through core's `Semiring.natCast_*`, and core `Rat`
+  lemmas became their `OrderedFieldFacts` namesakes (all but six, where `Rat` is fixed by a statement upstream). What
+  holds in any ordered field now says so: the angle rate, the turned slope and its bounds, the area near one box, the
+  bracket helpers (telescopes, scalings, `Within`), the rising-times-falling surface and its two-way grid telescope,
+  the ends of a root, Watson's powers, Beta's doubling ends and far constant. Order facts of `max` and `min` that the
+  pages needed were parked on page 9.2.5.4.37 (`HalfSquare.le_max_left` and six more) for the shared facts. The rest
+  of these pages still reach choice only through upstream pages on `Rat` (Gregory's sums, box areas, Γ's shells,
+  exp, log and powers of numbers). Count: 109 names off the list.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

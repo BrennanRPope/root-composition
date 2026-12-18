@@ -234,26 +234,33 @@ theorem near_shell_le (hC : ofRat (0 : Rat) ≤ add A B) (k : Nat) (hx : 0 < ((2
   simp only [nearConst]
   exact sh
 
-/-- Where the outer end sits after j steps: 2^(j+1). -/
-def doublingEnd (j : Nat) : Rat := (2:Rat) ^ (j + 1)
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
 
-theorem doublingEnd_pos (j : Nat) : 0 < doublingEnd j := two_pow_pos (j + 1)
+/-- Where the outer end sits after j steps: 2^(j+1). In any field (Dec 18, 2026, docs/CHOICE-FREE.md). -/
+def doublingEnd {𝔽 : Type} [Field 𝔽] (j : Nat) : 𝔽 := (2 : 𝔽) ^ (j + 1)
 
-theorem doublingEnd_succ (j : Nat) : doublingEnd j ≤ doublingEnd (j + 1) := by
-  have := two_pow_pos (j + 1)
-  simp only [doublingEnd]; rw [OrderedFieldFacts.pow_succ (2:Rat) (j + 1)]; constructive_linarith
+theorem doublingEnd_succ (j : Nat) : (doublingEnd j : α) ≤ doublingEnd (j + 1) := by
+  have : (0 : α) ≤ 2 ^ (j + 1) := yield_product_keeps_sign_above_zero_power .weak (by constructive_linarith)
+  simp only [doublingEnd]; rw [OrderedFieldFacts.pow_succ (2 : α) (j + 1)]; constructive_linarith
+
+/-- The far constant: 2^K · 16/σ_b². In any field. -/
+def betaFarConst {𝔽 : Type} [Field 𝔽] (K : Nat) (σ : 𝔽) : 𝔽 := (2 : 𝔽) ^ K * 16 * (σ * σ)⁻¹
+
+theorem betaFarConst_nonneg (K : Nat) {σ : α} (hσ0 : 0 < σ) : 0 ≤ betaFarConst K σ := by
+  have hP : (0 : α) < 2 ^ K := yield_product_keeps_sign_above_zero_power .strict (by constructive_linarith)
+  have := yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt (yield_product_keeps_sign_above_zero .strict hσ0 hσ0))
+  have : (0 : α) ≤ _ := yield_product_keeps_sign_above_zero .weak (show (0 : α) ≤ (2 : α) ^ K * 16 by constructive_linarith) this
+  simp only [betaFarConst]; constructive_linarith
+
+end Generic
+
+theorem doublingEnd_pos (j : Nat) : 0 < (doublingEnd j : Rat) := two_pow_pos (j + 1)
 
 theorem innerEnd_le_doublingEnd (j : Nat) : innerEnd j ≤ doublingEnd j :=
   OrderedFieldFacts.le_trans (innerEnd_le_one j) (one_le_two_pow (j + 1))
-
-/-- The far constant: 2^K · 16/σ_b². -/
-def betaFarConst (K : Nat) (σ : Rat) : Rat := (2:Rat) ^ K * 16 * (σ * σ)⁻¹
-
-theorem betaFarConst_nonneg (K : Nat) {σ : Rat} (hσ0 : 0 < σ) : 0 ≤ betaFarConst K σ := by
-  have hP := pow_pos_of_pos (show (0:Rat) < 2 by decide) K
-  have := yield_inverse_keeps_sign_above_zero .weak (OrderedFieldFacts.le_of_lt (yield_product_keeps_sign_above_zero .strict hσ0 hσ0))
-  have : (0 : Rat) ≤ _ := yield_product_keeps_sign_above_zero .weak (show (0:Rat) ≤ (2:Rat) ^ K * 16 by constructive_linarith) this
-  simp only [betaFarConst]; constructive_linarith
 
 include ha0 ha hb0 hb hK in
 /-- **Beta's shells**: halving shells near 0 and doubling shells far out, both telescoping. -/
