@@ -354,7 +354,7 @@ def wedgeFloor (m : Nat) (x0 x1 _s0 s1 : Rat) : Rat := (colSide R hR s1).floor m
 def wedgeCeiling (m : Nat) (x0 x1 s0 _s1 : Rat) : Rat := (colSide R hR s0).ceiling m x0 x1
 
 /-- **The columns as one curve in s**: s ↦ (area of column s), falling as s grows. -/
-def wedgeColumns : RisingFalling 0 1 where
+def wedgeColumns : RisingFalling (0 : Rat) 1 where
   le := by decide
   rising _ _ := ofRat (1 : Rat)
   falling s _ := (colSide R hR s).toBoxHeights.area
@@ -524,7 +524,7 @@ theorem angleArea_zero : angleArea 0 OrderedFieldFacts.le_refl ≈ ofRat (0 : Ra
   exact ⟨le_trans hi c2.1, le_trans c1.2 lo⟩
 
 /-- **A box under the angle heights**: a constant C ≥ 0 times 1/(1 + s²) on [0, 1]. -/
-def angleBox (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) : RisingFalling 0 1 where
+def angleBox (C : Bracket Rat) (hC : ofRat (0 : Rat) ≤ C) : RisingFalling (0 : Rat) 1 where
   le := by decide
   rising _ _ := C
   falling s _ := ofRat (angleRate s)

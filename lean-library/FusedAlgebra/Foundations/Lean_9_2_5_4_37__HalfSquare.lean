@@ -413,7 +413,7 @@ theorem row_nonneg (x s : α) : 0 ≤ x * x + (x * s) * (x * s) := by
 end Generic
 
 /-- **The row at x ≥ 0**: s ↦ x·e^(−(x² + (x s)²)) on [0, 1]. -/
-def rowSide (x : Rat) (hx : 0 ≤ x) : RisingFalling 0 1 where
+def rowSide (x : Rat) (hx : 0 ≤ x) : RisingFalling (0 : Rat) 1 where
   le := by decide
   rising _ _ := ofRat x
   falling s _ := exp (-(x * x + (x * s) * (x * s)))

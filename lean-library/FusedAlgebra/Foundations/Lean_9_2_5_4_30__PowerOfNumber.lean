@@ -36,7 +36,7 @@ theorem ew_cases (n : Nat) : ew n = 1 ∨ ew n = 0 ∨ ew n = -1 := Or.inl rfl
 /-- exp's series as cos's builder sees it: the plain partial sum. -/
 theorem seriesAt_ew (s : Rat) (N : Nat) : seriesAt ew s N = expSum s N := by
   rw [expSum_eq_rsum]; unfold seriesAt ew
-  exact rsum_congr N (fun k _ => by grind)
+  exact rsum_congr N (fun k _ => OrderedFieldFacts.one_mul _)
 
 /-- **e to a number** X: exp's series, settled on X's brackets the way cos is (page 9.2.5.4.10).
     Plain words: e raised to any number, not only a fraction, worked out as tightly as you like.
@@ -54,7 +54,9 @@ theorem expOfNumber_ofRat_equal (t : Rat) : expOfNumber (ofRat t) ≈ exp t := b
   intro n
   obtain ⟨N0, h⟩ := expSum_holds_in_exp t n
   let N := N0 + n + expStart (cutBound (ofRat t))
-  exact ⟨expSum t N, expOfNumber_holds _ (ofRat_holds t n) (by omega), h N (by omega)⟩
+  exact ⟨expSum t N, expOfNumber_holds _ (ofRat_holds t n)
+    (show n + expStart (cutBound (ofRat t)) ≤ N0 + n + expStart (cutBound (ofRat t)) by constructive_linarith),
+    h N (show N0 ≤ N0 + n + expStart (cutBound (ofRat t)) by constructive_linarith)⟩
 
 /-- Equal numbers get equal e^X. -/
 theorem expOfNumber_congr {X Y : Bracket Rat} (h : X ≈ Y) : expOfNumber X ≈ expOfNumber Y := by
@@ -62,7 +64,11 @@ theorem expOfNumber_congr {X Y : Bracket Rat} (h : X ≈ Y) : expOfNumber X ≈ 
   intro n
   obtain ⟨s, hX, hY⟩ := shared_point_of_equal h n
   let N := n + expStart (cutBound X) + expStart (cutBound Y)
-  exact ⟨expSum s N, expOfNumber_holds X hX (by omega), expOfNumber_holds Y hY (by omega)⟩
+  exact ⟨expSum s N,
+    expOfNumber_holds X hX (show n + expStart (cutBound X) ≤ n + expStart (cutBound X) + expStart (cutBound Y) by
+      constructive_linarith),
+    expOfNumber_holds Y hY (show n + expStart (cutBound Y) ≤ n + expStart (cutBound X) + expStart (cutBound Y) by
+      constructive_linarith)⟩
 
 /-- **e^(X + Y) = e^X · e^Y** for numbers: the series product (page 9.2.5.4.4) at fractions inside the brackets.
     Mathlib: `Real.exp_add`. -/
@@ -72,14 +78,14 @@ theorem expOfNumber_add_equal_mul (X Y : Bracket Rat) :
   intro n ε hε
   let s := X.lo n
   let t := Y.lo n
-  have hc : 0 ≤ size s + size t := Rat.add_nonneg (size_nonneg s) (size_nonneg t)
+  have hc : 0 ≤ size s + size t := OrderedFieldFacts.add_nonneg (size_nonneg s) (size_nonneg t)
   obtain ⟨M, hM0, hMs, hMε⟩ := expTerm_eventually_le hc
     (n + expStart (cutBound (add X Y)) + expStart (cutBound X) + expStart (cutBound Y)) hε
   have hst := expOfNumber_holds (add X Y) (add_holds (holds_lo X n) (holds_lo Y n)) (N := M) (by constructive_linarith)
   have a := expOfNumber_holds X (holds_lo X n) (N := M) (by constructive_linarith)
   have b := expOfNumber_holds Y (holds_lo Y n) (N := M) (by constructive_linarith)
   have hg := product_gap_le s t hMs
-  refine ⟨_, _, hst, mul_holds a b, ?_, ?_⟩ <;> grind
+  refine ⟨_, _, hst, mul_holds a b, ?_, ?_⟩ <;> constructive_linarith
 
 /-- e^0 = 1, as a number. -/
 theorem expOfNumber_zero_equal_one : expOfNumber (ofRat (0 : Rat)) ≈ ofRat (1 : Rat) :=
@@ -92,12 +98,19 @@ theorem expOfNumber_zero_equal_one : expOfNumber (ofRat (0 : Rat)) ≈ ofRat (1 
     Formal: `powOfNumber t ht S = expOfNumber (mul S (log t ht))`. Mathlib: `Real.rpow` (`Real.rpow_def_of_pos`). -/
 def powOfNumber (t : Rat) (ht : 0 < t) (S : Bracket Rat) : Bracket Rat := expOfNumber (mul S (log t ht))
 
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α]
+
 /-- 0 times any number is 0. -/
-theorem zero_mul_equal (X : Bracket Rat) : mul (ofRat (0 : Rat)) X ≈ ofRat (0 : Rat) := by
+theorem zero_mul_equal (X : Bracket α) : mul (ofRat (0 : α)) X ≈ ofRat (0 : α) := by
   apply yield_equal_by_shared_point_at_every_step
   intro n
   exact ⟨0 * X.lo n, mul_holds (ofRat_holds 0 n) (holds_lo X n), by
-    rw [Rat.zero_mul]; exact ofRat_holds 0 n⟩
+    rw [OrderedFieldFacts.zero_mul]; exact ofRat_holds 0 n⟩
+
+end Generic
 
 /-- Equal exponents give equal powers. -/
 theorem powOfNumber_congr (t : Rat) (ht : 0 < t) {S R : Bracket Rat} (h : S ≈ R) :
