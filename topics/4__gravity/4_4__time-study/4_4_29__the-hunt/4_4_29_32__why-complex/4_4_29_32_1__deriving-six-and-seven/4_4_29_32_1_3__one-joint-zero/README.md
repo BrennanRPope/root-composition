@@ -263,6 +263,49 @@ carrying k kinds and the triple k², whichever two meet first.*
    operation itself", but narrower: it names which build (the combined pick) and shows why the side picks matter.
    Signed parts lean on reading a negative count as an undo (core result 2.12); the identities themselves hold in
    any commutative semiring. 7b's other job (a record turns the way its cells do) and 7c are not touched.
+38. **Side picks alone are not a third reading** (`sides_only_is_dial_zero`). Picking one item of either cell and
+   never a pair is the combined pick with no kinds: TheseK Empty A B ≅ A ⊕ B, dial 0, where every slope is 1 and
+   meeting two shifts adds them. So axiom 1's builds come down to the combined pick (one zero), pairs alone (none) and
+   the kept pair (two), and one zero picks the combined pick.
+39. **The draft move** (Dec 18, Brennan on a call: "I'm kind of interested to see how if we can move seven A to core
+   result as opposed to being an axiom"). Read item 27 as the definition of a meeting, the same ∘ₖ that core result
+   2.11's pull is built from, and 7a becomes core result 2.13 (docs/AXIOMS.md), each step with its picture above. What
+   stays a reading is that nature's interactions are meetings in this sense, the theory's one-operation reading.
+   Merged Dec 18 (Brennan, on a call: "I want to merge 7A into main"); claims row C146.
+
+### Round 14: a record turns the way its cells do (axiom 7b, Dec 18)
+
+Brennan, Dec 18, typed: "7b next". The axiom review (item 3) found that 7b does two jobs: brackets don't matter, and a
+record turns the same way its cells do, the one thing conjugation breaks (section E). With a meeting defined as the
+combined pick (core result 2.13), try both.
+
+![Three panels: A and its pair corner A·y₁; A turned by i, and the pair corner turned the same quarter turn; B turned by i, and a conjugating placement that records conj(iB), turned the other way](figures/turns.png)
+
+*Left: the record's corners that hold A's parts are A scaled by B's parts. Middle: turn A by i, and every one of
+those corners turns by the same quarter turn. Right: a placement that conjugates B records the turn of B as −i.*
+
+40. **Brackets don't matter** (`combine_groups`, `partedRecord_groups`, round 13). (A ∘ₖ B) ∘ₖ C and A ∘ₖ (B ∘ₖ C)
+   have the same seven corners, part by part. *Picture:* the cube of round 13, the same whichever two meet first.
+41. **A record turns the way its cells do** (`record_turns_with_cell`, section J of the Lean file). For a two-part
+   cell turned by a + b·i, (x₁, x₂) ↦ (a·x₁ − b·x₂, b·x₁ + a·x₂), the record of the turned cell is the record of the
+   unturned cells with the same turn applied to every corner holding that cell's parts:
+   record(u·A, B) = (u ⊗ 1)·record(A, B). *Picture:* middle panel, rotate A and its corners rotate with it. The reason
+   is one line: picking an item doesn't change it, so the record holds A's parts as they are.
+42. **In round 5's terms the placement is the value itself.** Section G turns the record rules into J(a, b) = ρ(a)·ρ(b),
+   with grouping the line ρ∘ρ = ρ (`rules_split`, `split_groups_iff`). The combined pick places each part as itself,
+   ρ = id (section H, `combine_meets_record_rules`), so ρ∘ρ = ρ holds. *Picture:* placing a placed value changes
+   nothing.
+43. **Miss kept: a conjugating placement turns backwards** (`conj_placement_turns_backwards`; round 2's
+   `conj_not_idem`). A record a·b̄ turns by −i when B turns by i: at the corner (real part of A, other part of B) the
+   honest record reads 1 and the conjugating one −1, for A = B = 1. *Picture:* right panel. Conjugation changes the
+   items it places, so it is not one of axiom 1's picks; the same holds for the fifth power z⁵/|z|⁴ and the tripling
+   placement of rounds 2 and 5, which pass other rules but fail grouping.
+44. **Found on the way: the record keeps each cell** (`partedRecord_keeps_left`, `partedRecord_keeps_right`). The side
+   corners hold the cells themselves, so different cells leave different records. That is axiom 7c for the combined
+   pick. Not folded into the axioms: 7c was not the ask.
+45. **What is left.** 7b follows from 2.13's meeting with nothing new assumed, so it can be core result 2.14
+   (docs/AXIOMS.md; merged Dec 18, Brennan: "Yes please merge 2.14 to main"). Its turning content now sits in what "pick" means:
+   an item is picked as it is.
 
 ## What it means
 
@@ -344,7 +387,7 @@ to axiom 2 than either reading alone.
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
 Figures: [figure.py](figure.py), [figure_grouping.py](figure_grouping.py), [figure_records.py](figure_records.py),
-[figure_many.py](figure_many.py), [figure_readings.py](figure_readings.py), [figure_combine.py](figure_combine.py), [figure_combine_parts.py](figure_combine_parts.py). Lean:
+[figure_many.py](figure_many.py), [figure_readings.py](figure_readings.py), [figure_combine.py](figure_combine.py), [figure_combine_parts.py](figure_combine_parts.py), [figure_turns.py](figure_turns.py). Lean:
 [Lean_4_4_29_32_1_3__OneJointZero.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__OneJointZero.lean),
 [Lean_4_4_29_32_1_3__ManyCells.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_3__ManyCells.lean).
 

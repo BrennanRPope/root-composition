@@ -15,6 +15,53 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-18 · moved: axiom 7b to the core results (2.14)
+
+- **What changed:** axiom 7b, "meetings group", becomes core result 2.14, "Meetings group and turn with their cells".
+  With a meeting as core result 2.13 defines it (axiom 1's combined pick), both of 7b's jobs are proved in Lean:
+  brackets don't matter (`combine_groups`, `partedRecord_groups`) and a record turns the way its cells do
+  (`record_turns_with_cell`, new). The number 7b stays empty; axiom 7 is now 7c alone.
+- **Why:** Brennan, Dec 18, 2026, 18:53 UTC, typed: "7b next", after 7a moved to 2.13. The axiom review of Dec 18
+  (item 3) had found 7b doing two jobs, brackets and turning.
+- **What it fixed:** one fewer flagged axiom; 7b's turning content now sits in what "pick" means (an item is picked as
+  it is), and conjugation, the fifth power and the tripling placement are ruled out because none of them is a pick.
+- **What it broke or put at risk:** 2.14 rests on 2.13's definition of a meeting, so it stands or falls with that
+  reading. 2.10's product now rests on 2b, 2.13, 2.14 and 7c. Found on the way, not folded in: the record keeps each
+  cell (`partedRecord_keeps_left`, `partedRecord_keeps_right`), which is 7c for the combined pick; moving 7c waits on
+  Brennan. Claims row C147 added the same day (Brennan, typed: "Yes").
+- **Pages and claims affected:** docs/AXIOMS.md (section 1's 7b bullet, the opening summary, the assumptions line, new
+  section 2.14); round 14 on page 4.4.29.32.1.3; K564, P0789, C147; claims that cite axiom 7b (C120 and its dependents) now
+  mean 2.14.
+- **Commit:** merged to main Dec 18, 2026, 19:00 UTC (Brennan, typed: "Excellent! Yes please merge 2.14 to main").
+
+### 2026-12-18 · moved: axiom 7a to the core results (2.13), draft on a branch
+
+- **What changed:** axiom 7a, "records are values", becomes core result 2.13, "Records are values: a meeting is the
+  operation". A meeting of two cells is now defined as the operation acting on them, axiom 1's combined pick of their
+  collections (1b side picks and 1c pair picks in k kinds), and everything 7a said is proved from that definition in
+  Lean: the record has the operation's count, the empty cell is its one zero, and three meetings group. The number 7a
+  stays empty; axiom 7 is now the chain 7b and 7c. One word changed: for cells with parts (complex cells) the record is
+  "of the same kind" (a cell with more parts), not "in the same set". New Lean: `OneJointZero.sides_only_is_dial_zero`
+  (side picks alone are the combined pick on dial 0); the rest was round 13, already on main.
+- **Why:** Brennan, Dec 18, 2026, 18:13 UTC: "7a, records are values" (test deriving it); on a call, "Let's do the
+  complex case first"; then "Go ahead and draft it"; and at 18:33 UTC, "I'm kind of interested to see how if we can
+  move seven A to core result as opposed to being an axiom". His rules on axioms: as little assumed as possible, single
+  purpose and composable.
+- **What it fixed:** one fewer axiom, and the one assumption round 13 left ("a meeting is axiom 1's combined pick")
+  becomes the definition of a meeting, the same ∘ₖ that 2.11's pull is built from, so meetings and pulls use one
+  operation. The choice of build is not free: among axiom 1's builds tried, the combined pick is the one with one zero
+  (pairs alone have none, the kept pair has two, sides alone are its dial 0 case).
+- **What it broke or put at risk:** "same set" became "same kind" for complex cells: the record of two complex cells
+  is not a complex number (round 3's `bilinear_factors`, `shared_loses`); results that read 7a as "in the same set"
+  for complex values should be checked, *unconfirmed* whether any does beyond 2.10, which uses the four-product record
+  and is unaffected. That nature's interactions are meetings in this sense stays a reading (the theory's one-operation
+  reading), not a theorem. Signed parts lean on the undo (2.12). Claims row C146 added in a follow-up push the same day
+  (Brennan, on a call, "Yes." to adding it).
+- **Pages and claims affected:** docs/AXIOMS.md (section 1's 7a bullet, the opening summary, the assumptions line,
+  new section 2.13); round 13 on page 4.4.29.32.1.3; docs/axiom-review/README.md (7a row); K563, P0787, P0788; claims
+  that cite "axioms 7a to 7c" (C120 and its dependents) now mean 2.13 with 7b and 7c.
+- **Commit:** merged to main as 91717f68 (Brennan, on a call: "I want to merge 7A into main"); claims row C146 after.
+
 ### 2026-12-18 · added: the undo as core result 2.12
 
 - **What changed:** new core result 2.12, "The undo: the operation run backwards" (C145). An element that carries an

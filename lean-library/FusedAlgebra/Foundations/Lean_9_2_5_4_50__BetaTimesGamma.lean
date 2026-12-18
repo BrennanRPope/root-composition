@@ -165,19 +165,19 @@ theorem ends_reach {x : Rat} (hx : 0 < x) (X : Rat) : ∃ J, ∀ m, J ≤ m → 
   obtain ⟨J2, h2⟩ := overNext_small 1 (by decide) (max X 1)⁻¹ (inv_pos_rat hM)
   refine ⟨max J1 J2, fun m hm => ⟨?_, ?_⟩⟩
   · have a := h1 m (Nat.le_trans (Nat.le_max_left J1 J2) hm)
-    have b : innerEnd m ≤ overNext m :=
+    have b : innerEnd (𝕜 := Rat) m ≤ overNext m :=
       inv_le_inv_of_le (by have : (0:Rat) ≤ (m : Rat) := OrderedFieldFacts.natCast_nonneg
                            constructive_linarith) (succ_le_two_pow m)
     constructive_linarith
   · have a := h2 m (Nat.le_trans (Nat.le_max_right J1 J2) hm)
     have b := inv_le_inv_of_le (overNext_pos m) (show overNext m ≤ (max X 1)⁻¹ by constructive_linarith)
     rw [OrderedFieldFacts.inv_inv] at b
-    have e : (overNext m)⁻¹ = outerEnd m := by simp only [overNext, outerEnd]; rw [OrderedFieldFacts.inv_inv]
+    have e : (overNext (𝕜 := Rat) m)⁻¹ = outerEnd m := by simp only [overNext, outerEnd]; rw [OrderedFieldFacts.inv_inv]
     have mx := HalfSquare.le_max_left X 1
     constructive_linarith
 
 /-- The doubling ends rise at least as fast as the unit ends. -/
-theorem outerEnd_le_doublingEnd (j : Nat) : outerEnd j ≤ doublingEnd j := succ_le_two_pow j
+theorem outerEnd_le_doublingEnd (j : Nat) : outerEnd (𝕜 := Rat) j ≤ doublingEnd j := succ_le_two_pow j
 
 end Reach
 
@@ -500,7 +500,7 @@ theorem beta_step_mul_gamma_step_le (j k : Nat) :
   have xle : x ≤ innerEnd k := by
     have := OrderedFieldFacts.mul_le_mul_of_nonneg_right (show 1 ≤ 1 + Y by constructive_linarith) (OrderedFieldFacts.le_of_lt hx); constructive_linarith
   have hxX : x ≤ outerEnd k := OrderedFieldFacts.le_trans xle (innerEnd_le_outerEnd k)
-  have hy := innerEnd_pos j
+  have hy := innerEnd_pos (𝕜 := Rat) j
   have hyY : innerEnd j ≤ Y := hYd ▸ innerEnd_le_doublingEnd j
   have hA := zero_le_of_above ha0 ha
   have hB := zero_le_of_above hb0 hb
@@ -524,28 +524,28 @@ theorem gamma_step_mul_gamma_step_le (j k : Nat) :
     mul ((gammaShells B (zero_le_of_above hb0 hb) hb0 hb (le_wholeAbove B)).step j)
       ((gammaShells A (zero_le_of_above ha0 ha) ha0 ha (le_wholeAbove A)).step k) ≤
       mul (gammaOfNumber (add A B) (sum_pos ha0 hb0) (sum_above A B ha hb)) (betaOfNumber A B ha0 ha hb0 hb) := by
-  have hx := innerEnd_pos j
-  have hxX := innerEnd_le_outerEnd j
-  have X0 : 0 < outerEnd j := lt_le_trans hx hxX
-  obtain ⟨y, hyd⟩ : ∃ y, y = innerEnd k * (outerEnd j)⁻¹ := ⟨_, rfl⟩
-  obtain ⟨Y, hYd⟩ : ∃ Y, Y = outerEnd k * (innerEnd j)⁻¹ := ⟨_, rfl⟩
+  have hx := innerEnd_pos (𝕜 := Rat) j
+  have hxX := innerEnd_le_outerEnd (𝕜 := Rat) j
+  have X0 : (0 : Rat) < outerEnd (𝕜 := Rat) j := lt_le_trans hx hxX
+  obtain ⟨y, hyd⟩ : ∃ y, y = innerEnd (𝕜 := Rat) k * (outerEnd (𝕜 := Rat) j)⁻¹ := ⟨_, rfl⟩
+  obtain ⟨Y, hYd⟩ : ∃ Y, Y = outerEnd (𝕜 := Rat) k * (innerEnd (𝕜 := Rat) j)⁻¹ := ⟨_, rfl⟩
   have iX := inv_pos_rat X0
   have ix := inv_pos_rat hx
-  have i1 : outerEnd j * (outerEnd j)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
-  have i2 : innerEnd j * (innerEnd j)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
+  have i1 : outerEnd (𝕜 := Rat) j * (outerEnd (𝕜 := Rat) j)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
+  have i2 : innerEnd (𝕜 := Rat) j * (innerEnd (𝕜 := Rat) j)⁻¹ = 1 := OrderedFieldFacts.mul_inv_cancel _ (by constructive_linarith)
   have hy : 0 < y := hyd ▸ OrderedFieldFacts.mul_pos (innerEnd_pos k) iX
   have hyY : y ≤ Y := by
     have a := OrderedFieldFacts.mul_le_mul_of_nonneg_left (inv_le_inv_of_le hx hxX) (OrderedFieldFacts.le_of_lt (innerEnd_pos k))
     have b := OrderedFieldFacts.mul_le_mul_of_nonneg_right (innerEnd_le_outerEnd k) (OrderedFieldFacts.le_of_lt ix)
     rw [hyd, hYd]; exact OrderedFieldFacts.le_trans a b
-  have e1 : outerEnd j * y = innerEnd k := by
-    rw [hyd, show outerEnd j * (innerEnd k * (outerEnd j)⁻¹) = innerEnd k * (outerEnd j * (outerEnd j)⁻¹) by
+  have e1 : outerEnd (𝕜 := Rat) j * y = innerEnd (𝕜 := Rat) k := by
+    rw [hyd, show outerEnd (𝕜 := Rat) j * (innerEnd (𝕜 := Rat) k * (outerEnd (𝕜 := Rat) j)⁻¹) = innerEnd (𝕜 := Rat) k * (outerEnd (𝕜 := Rat) j * (outerEnd (𝕜 := Rat) j)⁻¹) by
       constructive_ring, i1, OrderedFieldFacts.mul_one]
-  have e2 : innerEnd j * Y = outerEnd k := by
-    rw [hYd, show innerEnd j * (outerEnd k * (innerEnd j)⁻¹) = outerEnd k * (innerEnd j * (innerEnd j)⁻¹) by
+  have e2 : innerEnd (𝕜 := Rat) j * Y = outerEnd (𝕜 := Rat) k := by
+    rw [hYd, show innerEnd (𝕜 := Rat) j * (outerEnd (𝕜 := Rat) k * (innerEnd (𝕜 := Rat) j)⁻¹) = outerEnd (𝕜 := Rat) k * (innerEnd (𝕜 := Rat) j * (innerEnd (𝕜 := Rat) j)⁻¹) by
       constructive_ring, i2, OrderedFieldFacts.mul_one]
-  have hXy : 0 < outerEnd j * y := OrderedFieldFacts.mul_pos X0 hy
-  have hle : outerEnd j * y ≤ innerEnd j * Y := by rw [e1, e2]; exact innerEnd_le_outerEnd k
+  have hXy : 0 < outerEnd (𝕜 := Rat) j * y := OrderedFieldFacts.mul_pos X0 hy
+  have hle : outerEnd (𝕜 := Rat) j * y ≤ innerEnd (𝕜 := Rat) j * Y := by rw [e1, e2]; exact innerEnd_le_outerEnd k
   have hA := zero_le_of_above ha0 ha
   have hB := zero_le_of_above hb0 hb
   have RG := rows_ge A B ha0 ha hb0 hb hx hy hxX hyY hXy hle

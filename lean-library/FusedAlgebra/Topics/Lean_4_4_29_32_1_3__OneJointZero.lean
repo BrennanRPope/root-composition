@@ -41,13 +41,16 @@
      (`combine_zero_unique`), and moving a cell's zero moves the record's, so section E's rules hold with the placement
      the value itself (`combine_meets_record_rules`); the brackets part of axiom 7b comes free. Miss kept:
      `pairs_only_empty_absorbs`, `pairs_only_no_zero`: a record of pairs alone (1c without 1b) has no zero, since the
-     empty cell wipes it out. Choice-free.
+     empty cell wipes it out. Side picks alone are the combined pick on dial 0 (`sides_only_is_dial_zero`). Choice-free.
   I. Round 13, cells with parts (Dec 18): a cell whose items each carry a part (two parts for a complex value) meets
      another by the same combined pick. The record's parts are the corners: each cell's parts alone and every pair of
      parts in k kinds, the pairs counting x_p·y_q (`partedRecord`). Read through the lift 1 + k·x, the record is exactly
      the tensor product of the two lifted cells (`lifted_record_is_tensor`); the empty cell leaves the other's parts
      alone (`partedRecord_zero_left`); records of three cells group (`partedRecord_groups`). Any commutative semiring,
      so signed and fraction entries too. Choice-free.
+  J. Round 14 (Dec 18): a record turns the way its cells do (`record_turns_with_cell`) and keeps each cell
+     (`partedRecord_keeps_left`, `partedRecord_keeps_right`), for the combined pick; miss kept: a conjugating placement
+     turns the wrong way (`conj_placement_turns_backwards`). Choice-free.
 -/
 import FusedAlgebra.Topics.Lean_7_1_5__CategoryTheory
 
@@ -543,6 +546,23 @@ theorem pairs_only_no_zero (k : Int) : ¬ ∀ b : Int, k * 0 * b = b := fun h =>
   rw [Int.mul_zero, Int.zero_mul] at h1
   exact absurd h1 (by decide)
 
+/-- **Sides alone are the combined pick with no kinds** (Dec 18, 2026). Axiom 1's other build, side picks alone
+    (1b without 1c), is not a third reading of a meeting: it is the combined pick with no pair kinds, dial 0, so the
+    three builds from axiom 1 come down to two, the combined pick (one zero) and the pairs alone or the kept pair
+    (no zero, or two). Plain words: picking one item of either cell and never a pair is the combined pick when pairs
+    come in no kinds. Formally: `TheseK Empty α β ≅ α ⊕ β`. Geometric reading: on dial 0 the slope 1 + 0·a is 1, so
+    every value is a shift and meeting two shifts adds them. -/
+theorem sides_only_is_dial_zero : Nonempty (Iso (TheseK Empty α β) (Sum α β)) :=
+  ⟨{ to := fun t => match t with
+       | .this a => .inl a
+       | .that b => .inr b
+       | .both e _ _ => nomatch e
+     inv := fun s => match s with
+       | .inl a => .this a
+       | .inr b => .that b
+     left := by intro t; rcases t with a | b | ⟨e, _, _⟩ <;> first | exact nomatch e | rfl
+     right := by intro s; rcases s with a | b <;> rfl }⟩
+
 
 /-! ## I. Round 13, cells with parts: the complex case
 
@@ -590,4 +610,68 @@ theorem partedRecord_groups (x : PA → R) (y : PB → R) (z : PC → R) (t : Th
     simp only [partedRecord, combineGroupTo] <;> constructive_ring
 
 end RecordsFromCombine
+
+/-! ## J. Round 14, a record turns the way its cells do (Dec 18)
+
+Axiom 7b's grouping is given by `combine_groups` and `partedRecord_groups`; the review's item 3 says its other job is
+that a record turns the same way its cells do, the thing conjugation breaks (section E's `conj_not_idem`). With a
+meeting defined as the combined pick (core result 2.13), the pick keeps each item as it is, so a turn of a cell turns
+the record's corners that hold that cell's parts, the same turn. A complex cell has two parts, `false` the real one and
+`true` the other; the turn by a + b·i sends (x₁, x₂) to (a·x₁ − b·x₂, b·x₁ + a·x₂). -/
+section TurnsWithCells
+open CategoryTheory
+variable {κ PB : Type} {R : Type} [Lean.Grind.CommRing R]
+
+/-- The turn of a two-part cell by a + b·i. Plain words: the cell's arrow is turned (and stretched) by the arrow
+    (a, b). Formally: complex multiplication on the two parts. -/
+def turnParts (a b : R) (x : Bool → R) : Bool → R
+  | false => a * x false - b * x true
+  | true => b * x false + a * x true
+
+/-- The same turn applied to the first cell's index of a record: the corners holding the first cell's parts turn,
+    the second cell's corners stay. -/
+def turnFirst (a b : R) (r : TheseK κ Bool PB → R) : TheseK κ Bool PB → R
+  | .this p => turnParts a b (fun p => r (.this p)) p
+  | .that q => r (.that q)
+  | .both i p q => turnParts a b (fun p => r (.both i p q)) p
+
+/-- **A record turns the way its cells do** (round 14): turning the first cell by a + b·i and then meeting gives the
+    record of the unturned cells turned the same way on the first cell's corners. The second cell is the same by
+    symmetry of the pick. Geometric reading: rotate A's arrow and every square of the record that holds an A part
+    rotates with it, by the same angle. -/
+theorem record_turns_with_cell (a b : R) (x : Bool → R) (y : PB → R) (t : TheseK κ Bool PB) :
+    partedRecord (turnParts a b x) y t = turnFirst a b (partedRecord x y) t := by
+  rcases t with p | q | ⟨i, p, q⟩
+  · cases p <;> rfl
+  · rfl
+  · cases p <;> simp only [partedRecord, turnFirst, turnParts] <;> constructive_ring
+
+/-- **A record keeps each cell** (round 14): different cells leave different records, on either side, since the side
+    corners hold the cells themselves. This is axiom 7c's "different values leave different marks" for the combined
+    pick. -/
+theorem partedRecord_keeps_left {PA : Type} (x x' : PA → R) (y : PB → R)
+    (h : ∀ t : TheseK κ PA PB, partedRecord x y t = partedRecord x' y t) : x = x' :=
+  funext fun p => h (.this p)
+
+theorem partedRecord_keeps_right {PA : Type} (x : PA → R) (y y' : PB → R)
+    (h : ∀ t : TheseK κ PA PB, partedRecord x y t = partedRecord x y' t) : y = y' :=
+  funext fun q => h (.that q)
+
+/-- The conjugate of a two-part cell: (x₁, x₂) ↦ (x₁, −x₂), the mirror across the real line. -/
+def conjParts (x : Bool → R) : Bool → R
+  | false => x false
+  | true => -x true
+
+/-- **Miss kept: a placement that conjugates turns the wrong way.** If a meeting placed the second cell as its
+    conjugate (the record a·b̄), turning that cell by i would turn the record by −i: at the corner (real part of A,
+    other part of B) the honest record reads 1 and the conjugating one reads −1, for A = B = 1. Picking items never
+    changes them, so conjugation is not one of axiom 1's builds. -/
+theorem conj_placement_turns_backwards :
+    partedRecord (κ := Unit) (R := Int) (fun p => if p then 0 else 1) (turnParts 0 1 (fun p => if p then 0 else 1))
+        (.both () false true) = 1 ∧
+      partedRecord (κ := Unit) (R := Int) (fun p => if p then 0 else 1)
+        (conjParts (turnParts 0 1 (fun p => if p then 0 else 1))) (.both () false true) = -1 := by
+  constructor <;> rfl
+
+end TurnsWithCells
 end OneJointZero
