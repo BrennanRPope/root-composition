@@ -4822,7 +4822,6 @@ Moves.slope_view_as_affine_map_neg
 Moves.slope_view_as_affine_map_neg_one
 Moves.solve
 Moves.unstretch_neg_one
-Moves.yield_composition_with_absorbing_element_equal_absorbing_element
 NeuroScience.T_mul
 NeuroScience.clear_den
 NeuroScience.clear_num

@@ -25,6 +25,7 @@ Folder: [topics/0__trunk/](topics/0__trunk/).
 | **0.1.5-S** | What the k^(m − 1) cube weighting is already called. It has a name in at least six fields (Sugeno's λ-measures, the multiplicative formal group law, the single-box Grothendieck polynomial, the weight-λ quasi-shuffle among them), so it is not ours. The useful find is a bridge: the flat coordinate log(1 + kx)/k is Hoffman's log map, so the time-ordered ∘ₖ is the weight-k quasi-shuffle algebra and the dial k is Yamamoto's t (multiple zeta values at k = 0, zeta-star values at k = 1). 17 checks. | [folder](topics/0__trunk/0_1_5__cube-weighting-names/) |
 | **0.1.6-S** | Osgood inverse | [folder](topics/0__trunk/0_1_6__osgood-inverse/) · [page](topics/0__trunk/0_1_6__osgood-inverse/page/index.html) |
 | **0.1.7-S** | Fields of jets | [folder](topics/0__trunk/0_1_7__jet-fields/) · [page](topics/0__trunk/0_1_7__jet-fields/page/index.html) |
+| **0.1.8-W** | The undo: the way back carried as a field | [folder](topics/0__trunk/0_1_8__undo/) |
 
 ### 0.2 The rungs (hyperoperation ladder)
 

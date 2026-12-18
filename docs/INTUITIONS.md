@@ -9,6 +9,25 @@ them, what led to it as far as we can tell, what we tried, and how it came out, 
 the idea was already in print, so that nobody reads a match with the literature as a discovery. Context marked
 *(guess)* is our reconstruction, not something he said. Newest first; add an entry whenever a hunch steers the work.
 
+## Dec 18, 2026
+
+### The undo, and decomposing without choices
+
+- *His words (Dec 18, 2026, on a call):* "I had the undo in my theory originally when I was first looking at this a
+  couple decades ago. And I had trouble figuring out the best way to do it." "I was able to compose things ...
+  deterministically, but whenever I went to go decompose them, then I had to choose different ways to do it. Or else
+  it wasn't really interoperable." And: "whenever you have vector you have like the dot product and this other kinds
+  of products and you could have um divisions and other types of division to with the same structure."
+- *Context:* asked whether the core operation was too sparse ("there might be a little bit more to the core"), with
+  the reverse circle operation as the first thing to add.
+- *Tried:* four ways to define the undo; the undo carried as a field won, built choice-free for every dial and
+  number system ([0.1.8](../topics/0__trunk/0_1_8__undo/README.md)).
+- *How it came out:* his old trouble splits cleanly. Removing a known part is always one answer, also on whole
+  numbers. Splitting with no part known leaves exactly one free choice (one part); a canonical rule removes it only
+  on whole numbers on dials 0 to 2, and elsewhere recording the parts is the deterministic fix. His vector picture
+  fits: the operation is like a product you can divide by a known factor, except at the wall.
+- *Known:* the quasi-inverse and invertible elements are known math; the packaging is a reframing.
+
 ## Dec 16, 2026
 
 ### Patterns among unlike things ("metaphorical analysis")
