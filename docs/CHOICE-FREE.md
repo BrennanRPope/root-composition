@@ -134,7 +134,16 @@ their checked versions are in the library.
   multiplied by its denominators, `(2 * 3) * (a / 2 + b / 3) = 3 * a + 2 * b`, by a clearing step proved sound once
   from the inverse's own law (no case split on zero). The fractions of page 9.2.5.7 became a field and an ordered
   field in those classes, so the prover runs on them, with proofs that use `propext` and `Quot.sound` only.
-- **Next:** the rest of the fraction lemmas the number pages use, then the numbers moved onto the fractions.
+- **Dec 18, 2026: one home for the everyday facts.** The ring and ordered-field facts that choice-free proofs need
+  (a + 0 = a, a ≤ a, a product of nonnegative numbers is nonnegative, 0 < a⁻¹ exactly when 0 < a, and so on) now
+  live in one file,
+  [Lean_9_2_5__OrderedFieldFacts.lean](../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__OrderedFieldFacts.lean),
+  stated over core Lean's classes and proved without choice (core's own `mul_nonneg`, `inv_pos_iff` and `inv_inv`
+  reach it). Each carries the name and arguments of the core `Rat` fact the number pages use (`Rat.le_trans` becomes
+  `OrderedFieldFacts.le_trans`), so moving a page onto fractions is a change of prefix. The provers' own copies of
+  these facts moved there too.
+- **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
+  facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
 

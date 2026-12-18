@@ -35,6 +35,7 @@
 -/
 
 import Lean
+import FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts
 
 namespace Moves.ConstructiveRing
 
@@ -42,63 +43,23 @@ open Lean.Grind
 
 set_option linter.unusedSectionVars false
 
-/-! ## 0. Ring facts from the fields of `Lean.Grind.CommRing`, each proved without choice
+/-! ## 0. Ring facts
 
-Core Lean proves several of these too (`Lean.Grind.Ring.neg_mul` and others), but its proofs reach choice. -/
+The ring and order facts the prover's proofs use, each proved without choice, live in one place,
+`OrderedFieldFacts` (page 9.2.5, file `Lean_9_2_5__OrderedFieldFacts`). Kept here: the one step the field
+mode of `constructive_ring` needs. -/
 
-section SemiringFacts
-universe u
-variable {α : Type u} [CommSemiring α]
-
-theorem zero_add' (a : α) : 0 + a = a := by rw [Semiring.add_comm, Semiring.add_zero]
-
-theorem add_left_comm' (a b c : α) : a + (b + c) = b + (a + c) := by
-  rw [← Semiring.add_assoc, Semiring.add_comm a b, Semiring.add_assoc]
-
-theorem mul_left_comm' (a b c : α) : a * (b * c) = b * (a * c) := by
-  rw [← Semiring.mul_assoc, CommSemiring.mul_comm a b, Semiring.mul_assoc]
-
-theorem pow_add' (a : α) (m n : Nat) : a ^ (m + n) = a ^ m * a ^ n := by
-  induction n with
-  | zero => rw [Nat.add_zero, Semiring.pow_zero, Semiring.mul_one]
-  | succ n ih => rw [← Nat.add_assoc, Semiring.pow_succ, Semiring.pow_succ, ih, Semiring.mul_assoc]
-
-end SemiringFacts
 
 section Facts
 universe u
 variable {α : Type u} [CommRing α]
 
-theorem add_neg_cancel' (a : α) : a + -a = 0 := by rw [Semiring.add_comm, Ring.neg_add_cancel]
-
-/-- If a + b = 0 then a = −b. -/
-theorem eq_neg_of_add_eq_zero' {a b : α} (h : a + b = 0) : a = -b := by
-  rw [← Semiring.add_zero a, ← add_neg_cancel' b, ← Semiring.add_assoc, h, zero_add']
-
-theorem neg_mul' (a b : α) : -a * b = -(a * b) := by
-  apply eq_neg_of_add_eq_zero'
-  rw [← Semiring.right_distrib, Ring.neg_add_cancel, Semiring.zero_mul]
-
-theorem mul_neg' (a b : α) : a * -b = -(a * b) := by
-  rw [CommSemiring.mul_comm, neg_mul', CommSemiring.mul_comm]
-
-theorem neg_neg' (a : α) : -(-a) = a := by
-  apply Eq.symm; apply eq_neg_of_add_eq_zero'; exact add_neg_cancel' a
-
-theorem neg_add' (a b : α) : -(a + b) = -a + -b := by
-  apply Eq.symm; apply eq_neg_of_add_eq_zero'
-  rw [Semiring.add_assoc, add_left_comm' (-b), Ring.neg_add_cancel, Semiring.add_zero, Ring.neg_add_cancel]
-
-/-- a − b = 0 gives a = b. -/
-theorem eq_of_sub_eq_zero' {a b : α} (h : a + -b = 0) : a = b := by
-  rw [eq_neg_of_add_eq_zero' h, neg_neg']
-
 /-- An equation that holds up to a multiple of another one: if p = q and l − r = c·(p − q), then l = r. The cofactor
 c is given by hand and the identity l − r = c·(p − q) is checked by `constructive_ring`. This is how a field step uses
 the inverse's own law k·k⁻¹ = 1 without splitting into cases (no choice). -/
 theorem eq_of_sub_eq_mul_sub {l r p q : α} (c : α) (h : p = q) (hc : l + -r = c * (p + -q)) : l = r := by
-  apply eq_of_sub_eq_zero'
-  rw [hc, h, add_neg_cancel', Semiring.mul_zero]
+  apply OrderedFieldFacts.eq_of_sub_eq_zero
+  rw [hc, h, OrderedFieldFacts.add_neg_cancel, Semiring.mul_zero]
 
 end Facts
 
@@ -214,8 +175,8 @@ theorem Mon.denote_mul (ρ : Nat → α) (i : Nat) (m n : Mon) :
     cases n with
     | nil => simp only [Mon.mul, Mon.denote, Semiring.mul_one]
     | cons b n =>
-      simp only [Mon.mul, Mon.denote, ih, pow_add']
-      rw [Semiring.mul_assoc, Semiring.mul_assoc, mul_left_comm' (ρ i ^ b) (Mon.denote ρ (i + 1) m)]
+      simp only [Mon.mul, Mon.denote, ih, OrderedFieldFacts.pow_add]
+      rw [Semiring.mul_assoc, Semiring.mul_assoc, OrderedFieldFacts.mul_left_comm (ρ i ^ b) (Mon.denote ρ (i + 1) m)]
 
 theorem Mon.denote_atom (ρ : Nat → α) (i j : Nat) : Mon.denote ρ j (Mon.atom i) = ρ (j + i) := by
   induction i generalizing j with
@@ -242,14 +203,14 @@ def Poly.denote (ρ : Nat → α) : Poly → α
 
 theorem Term.denote_flip (ρ : Nat → α) (t : Term) : Term.denote ρ t.flip = -Term.denote ρ t := by
   obtain ⟨s, m⟩ := t
-  cases s <;> simp only [Term.flip, Term.denote, neg_neg']
+  cases s <;> simp only [Term.flip, Term.denote, OrderedFieldFacts.neg_neg]
 
 theorem Term.denote_mul (ρ : Nat → α) (t u : Term) :
     Term.denote ρ (Term.mul t u) = Term.denote ρ t * Term.denote ρ u := by
   obtain ⟨s, m⟩ := t
   obtain ⟨r, n⟩ := u
   cases s <;> cases r <;>
-    simp only [Term.mul, sameSign, Term.denote, Mon.denote_mul, neg_mul', mul_neg', neg_neg']
+    simp only [Term.mul, sameSign, Term.denote, Mon.denote_mul, OrderedFieldFacts.neg_mul, OrderedFieldFacts.mul_neg, OrderedFieldFacts.neg_neg]
 
 theorem Poly.denote_insert (ρ : Nat → α) (t : Term) (p : Poly) :
     Poly.denote ρ (Poly.insert t p) = Term.denote ρ t + Poly.denote ρ p := by
@@ -263,26 +224,26 @@ theorem Poly.denote_insert (ρ : Nat → α) (t : Term) (p : Poly) :
       have : Term.denote ρ h = -Term.denote ρ t := by
         obtain ⟨s, m⟩ := h; obtain ⟨r, n⟩ := t
         simp only at hm hs; subst hm; subst hs
-        cases r <;> simp only [Term.denote, Bool.not_false, Bool.not_true, neg_neg']
+        cases r <;> simp only [Term.denote, Bool.not_false, Bool.not_true, OrderedFieldFacts.neg_neg]
       simp only [Poly.denote]
-      rw [this, ← Semiring.add_assoc, add_neg_cancel', zero_add']
+      rw [this, ← Semiring.add_assoc, OrderedFieldFacts.add_neg_cancel, OrderedFieldFacts.zero_add]
     · simp only [Poly.denote, ih]
-      exact add_left_comm' _ _ _
+      exact OrderedFieldFacts.add_left_comm _ _ _
 
 theorem Poly.denote_add (ρ : Nat → α) (p q : Poly) :
     Poly.denote ρ (Poly.add p q) = Poly.denote ρ p + Poly.denote ρ q := by
   induction p with
-  | nil => simp only [Poly.add, Poly.denote, zero_add']
+  | nil => simp only [Poly.add, Poly.denote, OrderedFieldFacts.zero_add]
   | cons t p ih => simp only [Poly.add, Poly.denote_insert, ih, Poly.denote, Semiring.add_assoc]
 
 theorem Poly.denote_neg (ρ : Nat → α) (p : Poly) : Poly.denote ρ (Poly.neg p) = -Poly.denote ρ p := by
   induction p with
   | nil =>
     simp only [Poly.neg, List.map, Poly.denote]
-    exact (eq_neg_of_add_eq_zero' (Semiring.add_zero 0))
+    exact (OrderedFieldFacts.eq_neg_of_add_eq_zero (Semiring.add_zero 0))
   | cons t p ih =>
     simp only [Poly.neg, List.map, Poly.denote] at ih ⊢
-    rw [Term.denote_flip, ih, neg_add']
+    rw [Term.denote_flip, ih, OrderedFieldFacts.neg_add]
 
 theorem Poly.denote_map_mul (ρ : Nat → α) (t : Term) (q : Poly) :
     Poly.denote ρ (q.map (Term.mul t)) = Term.denote ρ t * Poly.denote ρ q := by
@@ -359,7 +320,7 @@ theorem RExpr.eq_of_check (ρ : Nat → α) (a b : RExpr) (h : RExpr.check a b =
     | cons _ _ => intro h; exact Bool.noConfusion h
   have e := congrArg (Poly.denote ρ) hnil
   rw [Poly.denote_add, Poly.denote_neg, RExpr.denote_toPoly, RExpr.denote_toPoly] at e
-  exact eq_of_sub_eq_zero' e
+  exact OrderedFieldFacts.eq_of_sub_eq_zero e
 
 end Check
 
@@ -432,7 +393,7 @@ def SPoly.denote (ρ : Nat → α) : SPoly → α
 theorem SPoly.denote_append (ρ : Nat → α) (p q : SPoly) :
     SPoly.denote ρ (p ++ q) = SPoly.denote ρ p + SPoly.denote ρ q := by
   induction p with
-  | nil => simp only [List.nil_append, SPoly.denote, zero_add']
+  | nil => simp only [List.nil_append, SPoly.denote, OrderedFieldFacts.zero_add]
   | cons m p ih => simp only [List.cons_append, SPoly.denote, ih, Semiring.add_assoc]
 
 theorem SPoly.denote_map_mul (ρ : Nat → α) (m : Mon) (q : SPoly) :
@@ -484,7 +445,7 @@ theorem SPoly.denote_remove (ρ : Nat → α) (m : Mon) (q : SPoly) :
       · rename_i p' hp
         cases hr
         simp only [SPoly.denote, ih p' hp]
-        exact add_left_comm' _ _ _
+        exact OrderedFieldFacts.add_left_comm _ _ _
 
 theorem SPoly.denote_of_sameBag (ρ : Nat → α) (p : SPoly) :
     ∀ q, SPoly.sameBag p q = true → SPoly.denote ρ p = SPoly.denote ρ q := by
@@ -1093,92 +1054,6 @@ partial def linarithSplit (g : MVarId) (done : Array Expr) (depth : Nat) : Tacti
 
 /-! ## 7. Linear comparisons in an ordered field -/
 
-section OrderFacts
-universe u
-variable {α : Type u} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
-
-theorem lt_irrefl' (a : α) : ¬ a < a := fun h => ((Std.LawfulOrderLT.lt_iff a a).mp h).2 (Std.IsPreorder.le_refl a)
-
-theorem le_of_lt' {a b : α} (h : a < b) : a ≤ b := ((Std.LawfulOrderLT.lt_iff a b).mp h).1
-
-theorem lt_of_le_of_lt' {a b c : α} (h1 : a ≤ b) (h2 : b < c) : a < c := by
-  have ⟨h2a, h2b⟩ := (Std.LawfulOrderLT.lt_iff b c).mp h2
-  exact (Std.LawfulOrderLT.lt_iff a c).mpr ⟨Std.IsPreorder.le_trans _ _ _ h1 h2a,
-    fun h => h2b (Std.IsPreorder.le_trans _ _ _ h h1)⟩
-
-theorem lt_of_lt_of_le' {a b c : α} (h1 : a < b) (h2 : b ≤ c) : a < c := by
-  have ⟨h1a, h1b⟩ := (Std.LawfulOrderLT.lt_iff a b).mp h1
-  exact (Std.LawfulOrderLT.lt_iff a c).mpr ⟨Std.IsPreorder.le_trans _ _ _ h1a h2,
-    fun h => h1b (Std.IsPreorder.le_trans _ _ _ h2 h)⟩
-
-theorem add_le_add_right' {a b : α} (h : a ≤ b) (c : α) : a + c ≤ b + c := (OrderedAdd.add_le_left_iff c).mp h
-
-theorem add_lt_add_right' {a b : α} (h : a < b) (c : α) : a + c < b + c := by
-  have ⟨h1, h2⟩ := (Std.LawfulOrderLT.lt_iff a b).mp h
-  exact (Std.LawfulOrderLT.lt_iff _ _).mpr ⟨add_le_add_right' h1 c, fun h' => h2 ((OrderedAdd.add_le_left_iff c).mpr h')⟩
-
-theorem sub_nonneg_of_le' {a b : α} (h : a ≤ b) : 0 ≤ b - a := by
-  have := add_le_add_right' h (-a)
-  rwa [add_neg_cancel', ← Ring.sub_eq_add_neg] at this
-
-theorem sub_pos_of_lt' {a b : α} (h : a < b) : 0 < b - a := by
-  have := add_lt_add_right' h (-a)
-  rwa [add_neg_cancel', ← Ring.sub_eq_add_neg] at this
-
-theorem le_of_eq' {a b : α} (h : a = b) : a ≤ b := h ▸ Std.IsPreorder.le_refl a
-
-theorem lt_of_not_le' {a b : α} (h : ¬ a ≤ b) : b < a :=
-  (Std.LawfulOrderLT.lt_iff b a).mpr ⟨(Std.IsLinearPreorder.le_total a b).resolve_left h, h⟩
-
-theorem le_of_not_lt' {a b : α} [Decidable (b ≤ a)] (h : ¬ a < b) : b ≤ a :=
-  Decidable.byContradiction fun hn =>
-    h ((Std.LawfulOrderLT.lt_iff a b).mpr ⟨(Std.IsLinearPreorder.le_total a b).resolve_right hn, hn⟩)
-
-/-- A goal `a ≤ b`, by refuting `b < a` (needs only that `≤` can be decided). -/
-theorem le_of_lt_imp_false {a b : α} [Decidable (a ≤ b)] (h : b < a → False) : a ≤ b :=
-  Decidable.byContradiction fun hn => h (lt_of_not_le' hn)
-
-/-- A goal `a < b`, by refuting `b ≤ a` (no decision needed: the order is total). -/
-theorem lt_of_le_imp_false {a b : α} (h : b ≤ a → False) : a < b :=
-  (Std.LawfulOrderLT.lt_iff a b).mpr ⟨(Std.IsLinearPreorder.le_total a b).resolve_right h, h⟩
-
-theorem add_nonneg' {a b : α} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a + b := by
-  have := add_le_add_right' ha b
-  rw [zero_add'] at this
-  exact Std.IsPreorder.le_trans _ _ _ hb this
-
-theorem add_pos_of_pos_of_nonneg' {a b : α} (ha : 0 < a) (hb : 0 ≤ b) : 0 < a + b := by
-  have := add_lt_add_right' ha b
-  rw [zero_add'] at this
-  exact lt_of_le_of_lt' hb this
-
-theorem add_pos_of_nonneg_of_pos' {a b : α} (ha : 0 ≤ a) (hb : 0 < b) : 0 < a + b := by
-  rw [Semiring.add_comm]; exact add_pos_of_pos_of_nonneg' hb ha
-
-theorem zero_lt_one' : (0 : α) < 1 := OrderedRing.zero_lt_one
-
-theorem ofNat_nonneg' (n : Nat) : 0 ≤ (OfNat.ofNat n : α) := by
-  induction n with
-  | zero => exact Std.IsPreorder.le_refl _
-  | succ n ih => rw [Semiring.ofNat_succ]; exact add_nonneg' ih (le_of_lt' zero_lt_one')
-
-theorem ofNat_pos' (n : Nat) : 0 < (OfNat.ofNat (n + 1) : α) := by
-  rw [Semiring.ofNat_succ]; exact add_pos_of_nonneg_of_pos' (ofNat_nonneg' n) zero_lt_one'
-
-/-- `n · a ≥ 0` for `a ≥ 0`, by adding `a` to itself (no multiplication rule needed). -/
-theorem ofNat_mul_nonneg (n : Nat) {a : α} (ha : 0 ≤ a) : 0 ≤ (OfNat.ofNat n : α) * a := by
-  induction n with
-  | zero => rw [Semiring.zero_mul]; exact Std.IsPreorder.le_refl _
-  | succ n ih => rw [Semiring.ofNat_succ, Semiring.right_distrib, Semiring.one_mul]; exact add_nonneg' ih ha
-
-theorem ofNat_mul_pos (n : Nat) {a : α} (ha : 0 < a) : 0 < (OfNat.ofNat (n + 1) : α) * a := by
-  rw [Semiring.ofNat_succ, Semiring.right_distrib, Semiring.one_mul]
-  exact add_pos_of_nonneg_of_pos' (ofNat_mul_nonneg n (le_of_lt' ha)) ha
-
-theorem ofNat_ne_zero' (n : Nat) : (OfNat.ofNat (n + 1) : α) ≠ 0 := by
-  intro h; have := ofNat_pos' (α := α) n; rw [h] at this; exact lt_irrefl' _ this
-
-end OrderFacts
 
 /-! ### Clearing number denominators -/
 
@@ -1289,7 +1164,7 @@ theorem mul_pow' (a b : α) (n : Nat) : (a * b) ^ n = a ^ n * b ^ n := by
   | succ n ih => rw [Semiring.pow_succ, Semiring.pow_succ, Semiring.pow_succ, ih]; constructive_ring
 
 theorem mul_inv_ofNat (n : Nat) : (OfNat.ofNat (n + 1) : α) * (OfNat.ofNat (n + 1) : α)⁻¹ = 1 :=
-  Field.mul_inv_cancel (ofNat_ne_zero' n)
+  Field.mul_inv_cancel (OrderedFieldFacts.ofNat_ne_zero n)
 
 theorem inv_ofNat_zero : (OfNat.ofNat 0 : α)⁻¹ = 0 := Field.inv_zero
 
@@ -1372,7 +1247,7 @@ theorem numProd_mul_nonneg (σ : Nat → α) (l : List Nat) {x : α} (hx : 0 ≤
   | nil => show 0 ≤ (1 : α) * x; rw [Semiring.one_mul]; exact hx
   | cons n l ih =>
     show 0 ≤ (OfNat.ofNat n * (numProd l).denote σ : α) * x
-    rw [Semiring.mul_assoc]; exact ofNat_mul_nonneg n ih
+    rw [Semiring.mul_assoc]; exact OrderedFieldFacts.ofNat_mul_nonneg n ih
 
 theorem numProd_mul_pos (σ : Nat → α) (l : List Nat) (hl : allPos l = true) {x : α} (hx : 0 < x) :
     0 < (numProd l).denote σ * x := by
@@ -1384,53 +1259,53 @@ theorem numProd_mul_pos (σ : Nat → α) (l : List Nat) (hl : allPos l = true) 
     rw [Semiring.mul_assoc]
     cases n with
     | zero => exact absurd hl.1 (by decide)
-    | succ n => exact ofNat_mul_pos n (ih hl.2)
+    | succ n => exact OrderedFieldFacts.ofNat_mul_pos n (ih hl.2)
 
 /-- A hypothesis `a ≤ b`, read as `0 ≤ body` with the number denominators cleared. -/
 theorem fact_le (ρ : Nat → α) (a b : FExpr) (h : a.denote ρ ≤ b.denote ρ) :
     0 ≤ (FExpr.sub b a).clear.2.denote (extEnv ρ) := by
-  rw [← FExpr.clear_sound]; exact numProd_mul_nonneg _ _ (sub_nonneg_of_le' h)
+  rw [← FExpr.clear_sound]; exact numProd_mul_nonneg _ _ (OrderedFieldFacts.sub_nonneg_of_le h)
 
 /-- A hypothesis `a < b`, read as `0 < body`. -/
 theorem fact_lt (ρ : Nat → α) (a b : FExpr) (h : a.denote ρ < b.denote ρ) :
     0 < (FExpr.sub b a).clear.2.denote (extEnv ρ) := by
-  rw [← FExpr.clear_sound]; exact numProd_mul_pos _ _ (FExpr.clear_allPos _) (sub_pos_of_lt' h)
+  rw [← FExpr.clear_sound]; exact numProd_mul_pos _ _ (FExpr.clear_allPos _) (OrderedFieldFacts.sub_pos_of_lt h)
 
 theorem t_smul_nn (σ : Nat → α) (c : Nat) {x : RExpr} (h : 0 ≤ x.denote σ) : 0 ≤ (RExpr.mul (.num c) x).denote σ :=
-  ofNat_mul_nonneg c h
+  OrderedFieldFacts.ofNat_mul_nonneg c h
 
 theorem t_smul_pos (σ : Nat → α) (c : Nat) {x : RExpr} (h : 0 < x.denote σ) :
-    0 < (RExpr.mul (.num (c + 1)) x).denote σ := ofNat_mul_pos c h
+    0 < (RExpr.mul (.num (c + 1)) x).denote σ := OrderedFieldFacts.ofNat_mul_pos c h
 
 theorem t_add_nn (σ : Nat → α) {x y : RExpr} (h1 : 0 ≤ x.denote σ) (h2 : 0 ≤ y.denote σ) :
-    0 ≤ (RExpr.add x y).denote σ := add_nonneg' h1 h2
+    0 ≤ (RExpr.add x y).denote σ := OrderedFieldFacts.add_nonneg h1 h2
 
 theorem t_add_pn (σ : Nat → α) {x y : RExpr} (h1 : 0 < x.denote σ) (h2 : 0 ≤ y.denote σ) :
-    0 < (RExpr.add x y).denote σ := add_pos_of_pos_of_nonneg' h1 h2
+    0 < (RExpr.add x y).denote σ := OrderedFieldFacts.add_pos_of_pos_of_nonneg h1 h2
 
 theorem t_add_np (σ : Nat → α) {x y : RExpr} (h1 : 0 ≤ x.denote σ) (h2 : 0 < y.denote σ) :
-    0 < (RExpr.add x y).denote σ := add_pos_of_nonneg_of_pos' h1 h2
+    0 < (RExpr.add x y).denote σ := OrderedFieldFacts.add_pos_of_nonneg_of_pos h1 h2
 
 theorem t_add_pp (σ : Nat → α) {x y : RExpr} (h1 : 0 < x.denote σ) (h2 : 0 < y.denote σ) :
-    0 < (RExpr.add x y).denote σ := add_pos_of_pos_of_nonneg' h1 (le_of_lt' h2)
+    0 < (RExpr.add x y).denote σ := OrderedFieldFacts.add_pos_of_pos_of_nonneg h1 (OrderedFieldFacts.le_of_lt h2)
 
 /-- The last step: a sum at least zero that equals a negative number. -/
 theorem t_contra_nn (σ : Nat → α) (S : RExpr) (k : Nat) (h : 0 ≤ S.denote σ)
     (hc : RExpr.check S (.neg (.num (k + 1))) = true) : False := by
   have e := RExpr.eq_of_check σ _ _ hc
   rw [e] at h
-  have := add_pos_of_nonneg_of_pos' h (ofNat_pos' (α := α) k)
+  have := OrderedFieldFacts.add_pos_of_nonneg_of_pos h (OrderedFieldFacts.ofNat_pos (α := α) k)
   have z : -(OfNat.ofNat (k + 1) : α) + OfNat.ofNat (k + 1) = 0 := Ring.neg_add_cancel _
-  exact lt_irrefl' (0 : α) (z ▸ this)
+  exact OrderedFieldFacts.lt_irrefl (0 : α) (z ▸ this)
 
 /-- The last step: a sum above zero that equals zero or a negative number. -/
 theorem t_contra_pos (σ : Nat → α) (S : RExpr) (k : Nat) (h : 0 < S.denote σ)
     (hc : RExpr.check S (.neg (.num k)) = true) : False := by
   have e := RExpr.eq_of_check σ _ _ hc
   rw [e] at h
-  have := add_pos_of_pos_of_nonneg' h (ofNat_nonneg' (α := α) k)
+  have := OrderedFieldFacts.add_pos_of_pos_of_nonneg h (OrderedFieldFacts.ofNat_nonneg (α := α) k)
   have z : -(OfNat.ofNat k : α) + OfNat.ofNat k = 0 := Ring.neg_add_cancel _
-  exact lt_irrefl' (0 : α) (z ▸ this)
+  exact OrderedFieldFacts.lt_irrefl (0 : α) (z ▸ this)
 
 end ClearSound
 
@@ -1555,15 +1430,15 @@ def fieldFactsOf (α : Expr) (h : Expr) (ty : Expr) : MetaM (Array (Expr × Expr
   | (``GT.gt, #[t, _, a, b]) => if ← isα t then return #[(b, a, true, h)] else return #[]
   | (``Eq, #[t, a, b]) =>
     if ← isα t then
-      return #[(a, b, false, ← mkAppM ``le_of_eq' #[h]), (b, a, false, ← mkAppM ``le_of_eq' #[← mkEqSymm h])]
+      return #[(a, b, false, ← mkAppM ``OrderedFieldFacts.le_of_eq #[h]), (b, a, false, ← mkAppM ``OrderedFieldFacts.le_of_eq #[← mkEqSymm h])]
     else return #[]
   | (``Not, #[p]) =>
     match p.getAppFnArgs with
     | (``LE.le, #[t, _, a, b]) | (``GE.ge, #[t, _, b, a]) =>
-      if ← isα t then return #[(b, a, true, ← mkAppM ``lt_of_not_le' #[h])] else return #[]
+      if ← isα t then return #[(b, a, true, ← mkAppM ``OrderedFieldFacts.lt_of_not_le #[h])] else return #[]
     | (``LT.lt, #[t, _, a, b]) | (``GT.gt, #[t, _, b, a]) =>
       if ← isα t then
-        try return #[(b, a, false, ← mkAppM ``le_of_not_lt' #[h])] catch _ => return #[]
+        try return #[(b, a, false, ← mkAppM ``OrderedFieldFacts.le_of_not_lt #[h])] catch _ => return #[]
       else return #[]
     | _ => return #[]
   | _ => return #[]
@@ -1643,7 +1518,7 @@ def fieldLinarithCore (α : Expr) (g : MVarId) : MetaM Unit := g.withContext do
 /-- Whether `t` carries the ordered-field instances the field search needs. -/
 def isOrderedField (t : Expr) : MetaM Bool := do
   try
-    let _ ← mkAppOptM ``zero_lt_one' #[t, none, none, none, none, none, none]
+    let _ ← mkAppOptM ``OrderedFieldFacts.zero_lt_one #[t, none, none, none, none, none, none]
     return true
   catch _ => return false
 
@@ -1672,13 +1547,13 @@ partial def fieldGoalsToFalse (g : MVarId) : MetaM (List (MVarId × Option Expr)
     else return [(g, none)]
   | (``LE.le, #[t, _, _, _]) =>
     if ← isOrderedField t then
-      let [g'] ← g.apply (← mkConstWithFreshMVarLevels ``le_of_lt_imp_false) | throwError "constructive_linarith: could not negate the goal"
+      let [g'] ← g.apply (← mkConstWithFreshMVarLevels ``OrderedFieldFacts.le_of_lt_imp_false) | throwError "constructive_linarith: could not negate the goal"
       let (_, g') ← g'.intro1P
       return [(g', some t)]
     else return [(g, none)]
   | (``LT.lt, #[t, _, _, _]) =>
     if ← isOrderedField t then
-      let [g'] ← g.apply (← mkConstWithFreshMVarLevels ``lt_of_le_imp_false) | throwError "constructive_linarith: could not negate the goal"
+      let [g'] ← g.apply (← mkConstWithFreshMVarLevels ``OrderedFieldFacts.lt_of_le_imp_false) | throwError "constructive_linarith: could not negate the goal"
       let (_, g') ← g'.intro1P
       return [(g', some t)]
     else return [(g, none)]

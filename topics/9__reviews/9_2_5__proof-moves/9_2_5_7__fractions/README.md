@@ -37,13 +37,17 @@ identities after cross-multiplying are done by the choice-free ring prover `cons
   `Lean.Grind.Field`, `Std.IsLinearOrder`, `Std.LawfulOrderLT`, `Lean.Grind.OrderedAdd` and `Lean.Grind.OrderedRing`.
 - So the choice-free linear-arithmetic prover `constructive_linarith` (page 9.2.5, section 7 of its prover) works on
   fractions: from `x ≤ ε / 2` and `0 < ε` it proves `x < ε`, clearing the number denominators itself.
+- The everyday facts the number pages use about core fractions (`Rat.le_trans`, `Rat.mul_nonneg`, `Rat.inv_pos`, and
+  about forty more) hold on these fractions under the same names, from
+  [`OrderedFieldFacts`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__OrderedFieldFacts.lean), which
+  proves them once for any ordered field in core Lean's classes, without choice.
 - Every declaration of the page is free of `Classical.choice` (checked on every build by `#check_choice_free`).
 
 ## Next
 
-The rest of the lemmas the number pages use about core fractions (74 names, most used: `le_refl`, `le_of_lt`,
-`le_trans`, `mul_nonneg`, `pow_succ`), and then the brackets and the computable reals moved onto these fractions, page
-by page, with `constructive_linarith` and `constructive_ring` taking the steps `grind` does now.
+The brackets and the computable reals moved onto these fractions, page by page, with `constructive_linarith` and
+`constructive_ring` taking the steps `grind` does now; the few facts about core `Rat` itself (`Rat.ceil`, `Rat.num`,
+`mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
 

@@ -1,0 +1,339 @@
+/-
+  FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts: ring and ordered-field facts proved without choice (tree 9.2.5)
+  =====================================================================================================================
+
+  Companion: docs/CHOICE-FREE.md and topics/9__reviews/9_2_5__proof-moves/9_2_5_7__fractions/README.md.
+  Core Lean 4 only.
+
+  One home for the everyday facts of a commutative ring and of an ordered field (a + 0 = a, a ≤ a, a product of two
+  nonnegative numbers is nonnegative, 0 < a⁻¹ exactly when 0 < a, and so on), stated over core Lean's own classes
+  (`Lean.Grind.CommRing`, `Lean.Grind.Field`, `Std.IsLinearOrder`, `Std.LawfulOrderLT`, `Lean.Grind.OrderedRing`)
+  and proved without `Classical.choice`. Core Lean proves many of these too, but several of its proofs reach choice
+  (`Lean.Grind.OrderedRing.mul_nonneg`, `Lean.Grind.Field.IsOrdered.inv_pos_iff`, `Lean.Grind.Ring.neg_mul`); where
+  core's proof is choice-free it is used as it is.
+
+  Why: the number pages (9.2.5.4.*) lean on about fifty facts about core Lean's `Rat` (`Rat.le_refl`, `Rat.le_trans`,
+  `Rat.mul_nonneg`, ...), and core's `Rat` lemmas reach choice. Each fact here carries the same name and the same
+  arguments as the `Rat` one, so moving a page onto the choice-free fractions of page 9.2.5.7 changes `Rat.x` into
+  `OrderedFieldFacts.x` and nothing else. The prover `constructive_linarith` (page 9.2.5, `ConstructiveRing`) uses the
+  order facts for its proofs.
+
+  Where a weak comparison has to be split into "smaller" or "equal" (`mul_nonneg`, `not_lt`), the order is asked to be
+  decidable (`DecidableLE`); the fractions and the whole numbers are. Nothing here is new as mathematics.
+
+  Sections:
+    1. Ring facts (from `Lean.Grind.CommSemiring` and `Lean.Grind.CommRing`).
+    2. Order facts in an ordered ring.
+    3. Products, powers and whole-number casts in an ordered ring.
+    4. Inverses and division in an ordered field.
+-/
+
+namespace OrderedFieldFacts
+
+open Lean.Grind
+
+set_option linter.unusedSectionVars false
+
+attribute [local instance] Semiring.natCast Ring.intCast
+
+universe u
+
+/-! ## 1. Ring facts -/
+
+section SemiringFacts
+variable {α : Type u} [CommSemiring α]
+
+theorem add_zero (a : α) : a + 0 = a := Semiring.add_zero a
+theorem zero_add (a : α) : 0 + a = a := by rw [Semiring.add_comm, Semiring.add_zero]
+theorem add_comm (a b : α) : a + b = b + a := Semiring.add_comm a b
+theorem mul_one (a : α) : a * 1 = a := Semiring.mul_one a
+theorem one_mul (a : α) : 1 * a = a := Semiring.one_mul a
+theorem mul_zero (a : α) : a * 0 = 0 := Semiring.mul_zero a
+theorem zero_mul (a : α) : 0 * a = 0 := Semiring.zero_mul a
+theorem mul_comm (a b : α) : a * b = b * a := CommSemiring.mul_comm a b
+theorem mul_assoc (a b c : α) : a * b * c = a * (b * c) := Semiring.mul_assoc a b c
+theorem mul_add (a b c : α) : a * (b + c) = a * b + a * c := Semiring.left_distrib a b c
+theorem add_mul (a b c : α) : (a + b) * c = a * c + b * c := Semiring.right_distrib a b c
+theorem pow_zero (a : α) : a ^ 0 = 1 := Semiring.pow_zero a
+theorem pow_succ (a : α) (n : Nat) : a ^ (n + 1) = a ^ n * a := Semiring.pow_succ a n
+theorem pow_one (a : α) : a ^ 1 = a := by rw [pow_succ, pow_zero, one_mul]
+
+theorem add_left_comm (a b c : α) : a + (b + c) = b + (a + c) := by
+  rw [← Semiring.add_assoc, Semiring.add_comm a b, Semiring.add_assoc]
+
+theorem mul_left_comm (a b c : α) : a * (b * c) = b * (a * c) := by
+  rw [← Semiring.mul_assoc, CommSemiring.mul_comm a b, Semiring.mul_assoc]
+
+theorem pow_add (a : α) (m n : Nat) : a ^ (m + n) = a ^ m * a ^ n := by
+  induction n with
+  | zero => rw [Nat.add_zero, Semiring.pow_zero, Semiring.mul_one]
+  | succ n ih => rw [← Nat.add_assoc, Semiring.pow_succ, Semiring.pow_succ, ih, Semiring.mul_assoc]
+
+theorem natCast_add (a b : Nat) : (Nat.cast (a + b) : α) = Nat.cast a + Nat.cast b := Semiring.natCast_add a b
+
+theorem natCast_mul (a b : Nat) : (Nat.cast (a * b) : α) = Nat.cast a * Nat.cast b := by
+  induction b with
+  | zero => rw [Nat.mul_zero, Semiring.natCast_zero, mul_zero]
+  | succ b ih => rw [Nat.mul_succ, natCast_add, ih, Semiring.natCast_add, Semiring.natCast_one, mul_add, mul_one]
+
+theorem natCast_pow (a b : Nat) : (Nat.cast (a ^ b) : α) = (Nat.cast a : α) ^ b := by
+  induction b with
+  | zero => rw [Nat.pow_zero, Semiring.natCast_one, pow_zero]
+  | succ b ih => rw [Nat.pow_succ, natCast_mul, ih, pow_succ]
+
+end SemiringFacts
+
+section RingFacts
+variable {α : Type u} [CommRing α]
+
+theorem add_neg_cancel (a : α) : a + -a = 0 := by rw [Semiring.add_comm, Ring.neg_add_cancel]
+
+/-- If a + b = 0 then a = −b. -/
+theorem eq_neg_of_add_eq_zero {a b : α} (h : a + b = 0) : a = -b := by
+  rw [← Semiring.add_zero a, ← add_neg_cancel b, ← Semiring.add_assoc, h, zero_add]
+
+theorem neg_mul (a b : α) : -a * b = -(a * b) := by
+  apply eq_neg_of_add_eq_zero
+  rw [← Semiring.right_distrib, Ring.neg_add_cancel, Semiring.zero_mul]
+
+theorem mul_neg (a b : α) : a * -b = -(a * b) := by
+  rw [CommSemiring.mul_comm, neg_mul, CommSemiring.mul_comm]
+
+theorem neg_neg (a : α) : -(-a) = a := by
+  apply Eq.symm; apply eq_neg_of_add_eq_zero; exact add_neg_cancel a
+
+theorem neg_add (a b : α) : -(a + b) = -a + -b := by
+  apply Eq.symm; apply eq_neg_of_add_eq_zero
+  rw [Semiring.add_assoc, add_left_comm (-b), Ring.neg_add_cancel, Semiring.add_zero, Ring.neg_add_cancel]
+
+/-- a − b = 0 gives a = b. -/
+theorem eq_of_sub_eq_zero {a b : α} (h : a + -b = 0) : a = b := by
+  rw [eq_neg_of_add_eq_zero h, neg_neg]
+
+theorem intCast_natCast (n : Nat) : (Int.cast (n : Int) : α) = Nat.cast n := Ring.intCast_natCast n
+
+end RingFacts
+
+/-! ## 2. Order facts in an ordered ring -/
+
+section OrderFacts
+variable {α : Type u} [CommRing α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+
+theorem le_refl {a : α} : a ≤ a := Std.IsPreorder.le_refl a
+
+theorem le_trans {a b c : α} (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := Std.IsPreorder.le_trans _ _ _ h1 h2
+
+theorem le_total {a b : α} : a ≤ b ∨ b ≤ a := Std.IsLinearPreorder.le_total a b
+
+theorem lt_irrefl (a : α) : ¬ a < a := fun h => ((Std.LawfulOrderLT.lt_iff a a).mp h).2 le_refl
+
+theorem le_of_lt {a b : α} (h : a < b) : a ≤ b := ((Std.LawfulOrderLT.lt_iff a b).mp h).1
+
+theorem lt_of_le_of_lt {a b c : α} (h1 : a ≤ b) (h2 : b < c) : a < c := by
+  have ⟨h2a, h2b⟩ := (Std.LawfulOrderLT.lt_iff b c).mp h2
+  exact (Std.LawfulOrderLT.lt_iff a c).mpr ⟨le_trans h1 h2a, fun h => h2b (le_trans h h1)⟩
+
+theorem lt_of_lt_of_le {a b c : α} (h1 : a < b) (h2 : b ≤ c) : a < c := by
+  have ⟨h1a, h1b⟩ := (Std.LawfulOrderLT.lt_iff a b).mp h1
+  exact (Std.LawfulOrderLT.lt_iff a c).mpr ⟨le_trans h1a h2, fun h => h1b (le_trans h2 h)⟩
+
+theorem le_of_eq {a b : α} (h : a = b) : a ≤ b := h ▸ le_refl
+
+theorem lt_of_not_le {a b : α} (h : ¬ a ≤ b) : b < a :=
+  (Std.LawfulOrderLT.lt_iff b a).mpr ⟨le_total.resolve_left h, h⟩
+
+theorem le_of_not_lt {a b : α} [Decidable (b ≤ a)] (h : ¬ a < b) : b ≤ a :=
+  Decidable.byContradiction fun hn =>
+    h ((Std.LawfulOrderLT.lt_iff a b).mpr ⟨le_total.resolve_right hn, hn⟩)
+
+/-- "Not smaller" is "at least", when `≤` can be decided. -/
+theorem not_lt {a b : α} [Decidable (b ≤ a)] : ¬ a < b ↔ b ≤ a :=
+  ⟨le_of_not_lt, fun h h' => ((Std.LawfulOrderLT.lt_iff a b).mp h').2 h⟩
+
+/-- A goal `a ≤ b`, by refuting `b < a` (needs only that `≤` can be decided). -/
+theorem le_of_lt_imp_false {a b : α} [Decidable (a ≤ b)] (h : b < a → False) : a ≤ b :=
+  Decidable.byContradiction fun hn => h (lt_of_not_le hn)
+
+/-- A goal `a < b`, by refuting `b ≤ a` (no decision needed: the order is total). -/
+theorem lt_of_le_imp_false {a b : α} (h : b ≤ a → False) : a < b :=
+  (Std.LawfulOrderLT.lt_iff a b).mpr ⟨le_total.resolve_right h, h⟩
+
+/-- A weak comparison is a strict one or an equation, when `≤` can be decided. -/
+theorem lt_or_eq_of_le {a b : α} [Decidable (b ≤ a)] (h : a ≤ b) : a < b ∨ a = b :=
+  if hb : b ≤ a then .inr (Std.IsPartialOrder.le_antisymm a b h hb)
+  else .inl ((Std.LawfulOrderLT.lt_iff a b).mpr ⟨h, hb⟩)
+
+theorem add_le_add_right {a b : α} (h : a ≤ b) (c : α) : a + c ≤ b + c := (OrderedAdd.add_le_left_iff c).mp h
+
+theorem add_lt_add_right {a b : α} (h : a < b) (c : α) : a + c < b + c := by
+  have ⟨h1, h2⟩ := (Std.LawfulOrderLT.lt_iff a b).mp h
+  exact (Std.LawfulOrderLT.lt_iff _ _).mpr ⟨add_le_add_right h1 c, fun h' => h2 ((OrderedAdd.add_le_left_iff c).mpr h')⟩
+
+theorem sub_nonneg_of_le {a b : α} (h : a ≤ b) : 0 ≤ b - a := by
+  have := add_le_add_right h (-a)
+  rwa [add_neg_cancel, ← Ring.sub_eq_add_neg] at this
+
+theorem sub_pos_of_lt {a b : α} (h : a < b) : 0 < b - a := by
+  have := add_lt_add_right h (-a)
+  rwa [add_neg_cancel, ← Ring.sub_eq_add_neg] at this
+
+theorem add_nonneg {a b : α} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a + b := by
+  have := add_le_add_right ha b
+  rw [zero_add] at this
+  exact le_trans hb this
+
+theorem add_pos_of_pos_of_nonneg {a b : α} (ha : 0 < a) (hb : 0 ≤ b) : 0 < a + b := by
+  have := add_lt_add_right ha b
+  rw [zero_add] at this
+  exact lt_of_le_of_lt hb this
+
+theorem add_pos_of_nonneg_of_pos {a b : α} (ha : 0 ≤ a) (hb : 0 < b) : 0 < a + b := by
+  rw [Semiring.add_comm]; exact add_pos_of_pos_of_nonneg hb ha
+
+theorem zero_lt_one : (0 : α) < 1 := OrderedRing.zero_lt_one
+
+theorem ofNat_nonneg (n : Nat) : 0 ≤ (OfNat.ofNat n : α) := by
+  induction n with
+  | zero => exact le_refl
+  | succ n ih => rw [Semiring.ofNat_succ]; exact add_nonneg ih (le_of_lt zero_lt_one)
+
+theorem ofNat_pos (n : Nat) : 0 < (OfNat.ofNat (n + 1) : α) := by
+  rw [Semiring.ofNat_succ]; exact add_pos_of_nonneg_of_pos (ofNat_nonneg n) zero_lt_one
+
+/-- `n · a ≥ 0` for `a ≥ 0`, by adding `a` to itself (no multiplication rule needed). -/
+theorem ofNat_mul_nonneg (n : Nat) {a : α} (ha : 0 ≤ a) : 0 ≤ (OfNat.ofNat n : α) * a := by
+  induction n with
+  | zero => rw [Semiring.zero_mul]; exact le_refl
+  | succ n ih => rw [Semiring.ofNat_succ, Semiring.right_distrib, Semiring.one_mul]; exact add_nonneg ih ha
+
+theorem ofNat_mul_pos (n : Nat) {a : α} (ha : 0 < a) : 0 < (OfNat.ofNat (n + 1) : α) * a := by
+  rw [Semiring.ofNat_succ, Semiring.right_distrib, Semiring.one_mul]
+  exact add_pos_of_nonneg_of_pos (ofNat_mul_nonneg n (le_of_lt ha)) ha
+
+theorem ofNat_ne_zero (n : Nat) : (OfNat.ofNat (n + 1) : α) ≠ 0 := by
+  intro h; have := ofNat_pos (α := α) n; rw [h] at this; exact lt_irrefl _ this
+
+end OrderFacts
+
+/-! ## 3. Products, powers and whole-number casts in an ordered ring -/
+
+section ProductFacts
+variable {α : Type u} [CommRing α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+
+theorem mul_lt_mul_of_pos_left {a b c : α} (h : a < b) (hc : 0 < c) : c * a < c * b :=
+  OrderedRing.mul_lt_mul_of_pos_left h hc
+
+theorem mul_pos {a b : α} (ha : 0 < a) (hb : 0 < b) : 0 < a * b := by
+  have := mul_lt_mul_of_pos_left hb ha; rwa [mul_zero] at this
+
+theorem natCast_nonneg {a : Nat} : 0 ≤ (Nat.cast a : α) := by
+  induction a with
+  | zero => rw [Semiring.natCast_zero]; exact le_refl
+  | succ n ih => rw [Semiring.natCast_add, Semiring.natCast_one]; exact add_nonneg ih (le_of_lt zero_lt_one)
+
+theorem natCast_le_natCast_of_le {a b : Nat} (h : a ≤ b) : (Nat.cast a : α) ≤ Nat.cast b := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
+  have := add_le_add_right (natCast_nonneg (α := α) (a := k)) (Nat.cast a : α)
+  rwa [zero_add, Semiring.add_comm, ← natCast_add] at this
+
+theorem natCast_lt_natCast_of_lt {a b : Nat} (h : a < b) : (Nat.cast a : α) < Nat.cast b := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_lt h
+  have := add_lt_add_right (add_pos_of_nonneg_of_pos (natCast_nonneg (α := α) (a := k)) zero_lt_one) (a : α)
+  rwa [zero_add, Semiring.add_comm, ← Semiring.natCast_one, ← natCast_add, ← natCast_add] at this
+
+theorem natCast_le_natCast {a b : Nat} : (Nat.cast a : α) ≤ Nat.cast b ↔ a ≤ b :=
+  ⟨fun h => Nat.le_of_not_lt fun hn => lt_irrefl _ (lt_of_le_of_lt h (natCast_lt_natCast_of_lt hn)),
+   natCast_le_natCast_of_le⟩
+
+theorem natCast_lt_natCast {a b : Nat} : (Nat.cast a : α) < Nat.cast b ↔ a < b :=
+  ⟨fun h => Nat.lt_of_not_le fun hn => lt_irrefl _ (lt_of_lt_of_le h (natCast_le_natCast_of_le hn)),
+   natCast_lt_natCast_of_lt⟩
+
+theorem natCast_pos {a : Nat} : 0 < (Nat.cast a : α) ↔ 0 < a := by
+  rw [← Semiring.natCast_zero]; exact natCast_lt_natCast
+
+variable [DecidableLE α]
+
+theorem mul_nonneg {a b : α} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b := by
+  rcases lt_or_eq_of_le ha with ha | ha
+  · rcases lt_or_eq_of_le hb with hb | hb
+    · exact le_of_lt (mul_pos ha hb)
+    · rw [← hb, mul_zero]; exact le_refl
+  · rw [← ha, zero_mul]; exact le_refl
+
+theorem mul_le_mul_of_nonneg_left {a b c : α} (h : a ≤ b) (hc : 0 ≤ c) : c * a ≤ c * b := by
+  rcases lt_or_eq_of_le hc with hc | hc
+  · rcases lt_or_eq_of_le h with h | h
+    · exact le_of_lt (mul_lt_mul_of_pos_left h hc)
+    · rw [h]; exact le_refl
+  · rw [← hc, zero_mul, zero_mul]; exact le_refl
+
+theorem mul_le_mul_of_nonneg_right {a b c : α} (h : a ≤ b) (hc : 0 ≤ c) : a * c ≤ b * c := by
+  rw [mul_comm a, mul_comm b]; exact mul_le_mul_of_nonneg_left h hc
+
+theorem le_of_mul_le_mul_right {a b c : α} (h : a * c ≤ b * c) (hc : 0 < c) : a ≤ b :=
+  le_of_lt_imp_false fun hba => by
+    have := mul_lt_mul_of_pos_left hba hc
+    rw [mul_comm c, mul_comm c] at this
+    exact lt_irrefl _ (lt_of_le_of_lt h this)
+
+theorem pow_nonneg {a : α} {n : Nat} (ha : 0 ≤ a) : 0 ≤ a ^ n := by
+  induction n with
+  | zero => rw [pow_zero]; exact le_of_lt zero_lt_one
+  | succ n ih => rw [pow_succ]; exact mul_nonneg ih ha
+
+end ProductFacts
+
+/-! ## 4. Inverses and division in an ordered field -/
+
+section FieldFacts
+variable {α : Type u} [Field α]
+
+theorem mul_inv_cancel (a : α) (h : a ≠ 0) : a * a⁻¹ = 1 := Field.mul_inv_cancel h
+
+theorem inv_mul_cancel (a : α) (h : a ≠ 0) : a⁻¹ * a = 1 := by rw [mul_comm]; exact Field.mul_inv_cancel h
+
+theorem div_def (a b : α) : a / b = a * b⁻¹ := Field.div_eq_mul_inv a b
+
+theorem div_mul_cancel {a b : α} (h : b ≠ 0) : a / b * b = a := by
+  rw [div_def, mul_assoc, inv_mul_cancel b h, mul_one]
+
+/-- A nonzero number has a nonzero inverse. -/
+theorem inv_ne_zero {a : α} (h : a ≠ 0) : a⁻¹ ≠ 0 := fun e =>
+  Field.zero_ne_one (by rw [← mul_inv_cancel a h, e, mul_zero])
+
+/-- A product of nonzero numbers is nonzero. -/
+theorem mul_ne_zero {a b : α} (ha : a ≠ 0) (hb : b ≠ 0) : a * b ≠ 0 := fun e => ha (by
+  rw [← mul_one a, ← mul_inv_cancel b hb, ← mul_assoc, e, zero_mul])
+
+/-- Two numbers with the same nonzero product against `a` are equal: `x·a = 1 = y·a` gives `x = y`. -/
+theorem eq_of_mul_eq_one {x y a : α} (hx : x * a = 1) (hy : y * a = 1) : x = y := by
+  rw [← mul_one x, ← hy, mul_left_comm, hx, mul_one]
+
+variable [DecidableEq α]
+
+theorem inv_inv (a : α) : a⁻¹⁻¹ = a :=
+  if h : a = 0 then by rw [h, Field.inv_zero, Field.inv_zero]
+  else eq_of_mul_eq_one (a := a⁻¹) (inv_mul_cancel _ (inv_ne_zero h)) (mul_inv_cancel a h)
+
+theorem inv_mul_rev (a b : α) : (a * b)⁻¹ = b⁻¹ * a⁻¹ :=
+  if ha : a = 0 then by rw [ha, zero_mul, Field.inv_zero, mul_zero]
+  else if hb : b = 0 then by rw [hb, mul_zero, Field.inv_zero, zero_mul]
+  else eq_of_mul_eq_one (a := a * b) (inv_mul_cancel _ (mul_ne_zero ha hb)) (by
+    rw [mul_assoc, ← mul_assoc a⁻¹, inv_mul_cancel a ha, one_mul, inv_mul_cancel b hb])
+
+variable [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] [DecidableLE α]
+
+theorem inv_pos_of_pos {a : α} (h : 0 < a) : 0 < a⁻¹ :=
+  lt_of_le_imp_false fun hn => by
+    have h0 : a ≠ 0 := fun e => lt_irrefl (0 : α) (e ▸ h)
+    have := mul_le_mul_of_nonneg_left hn (le_of_lt h)
+    rw [mul_inv_cancel a h0, mul_zero] at this
+    exact lt_irrefl _ (lt_of_le_of_lt this zero_lt_one)
+
+theorem inv_pos {a : α} : 0 < a⁻¹ ↔ 0 < a :=
+  ⟨fun h => inv_inv a ▸ inv_pos_of_pos h, inv_pos_of_pos⟩
+
+end FieldFacts
+
+end OrderedFieldFacts
