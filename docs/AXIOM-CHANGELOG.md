@@ -15,7 +15,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
-### 2026-12-18 · moved: axiom 7b to the core results (2.14), draft on a branch
+### 2026-12-18 · moved: axiom 7b to the core results (2.14)
 
 - **What changed:** axiom 7b, "meetings group", becomes core result 2.14, "Meetings group and turn with their cells".
   With a meeting as core result 2.13 defines it (axiom 1's combined pick), both of 7b's jobs are proved in Lean:
@@ -32,7 +32,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 - **Pages and claims affected:** docs/AXIOMS.md (section 1's 7b bullet, the opening summary, the assumptions line, new
   section 2.14); round 14 on page 4.4.29.32.1.3; K564, P0789; claims that cite axiom 7b (C120 and its dependents) now
   mean 2.14.
-- **Commit:** on branch claude/project-thread-grdfdh, not merged; the merge waits on Brennan's word.
+- **Commit:** merged to main Dec 18, 2026, 19:00 UTC (Brennan, typed: "Excellent! Yes please merge 2.14 to main").
 
 ### 2026-12-18 · moved: axiom 7a to the core results (2.13), draft on a branch
 

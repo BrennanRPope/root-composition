@@ -304,7 +304,7 @@ those corners turns by the same quarter turn. Right: a placement that conjugates
    corners hold the cells themselves, so different cells leave different records. That is axiom 7c for the combined
    pick. Not folded into the axioms: 7c was not the ask.
 45. **What is left.** 7b follows from 2.13's meeting with nothing new assumed, so it can be core result 2.14
-   (docs/AXIOMS.md, draft on a branch, merge on Brennan's word). Its turning content now sits in what "pick" means:
+   (docs/AXIOMS.md; merged Dec 18, Brennan: "Yes please merge 2.14 to main"). Its turning content now sits in what "pick" means:
    an item is picked as it is.
 
 ## What it means
