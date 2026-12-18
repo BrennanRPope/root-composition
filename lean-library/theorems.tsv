@@ -478,7 +478,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.str
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.strings_nodup	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.walk_gcd	propext, Classical.choice, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces	Moves.ProofGolf.Necklaces.walk_spin	propext, Classical.choice
-FusedAlgebra.Foundations.Lean_9_2_5_3_7__GolfBezout	Moves.ProofGolf.Bezout.bezout	propext, Classical.choice, Quot.sound
+FusedAlgebra.Foundations.Lean_9_2_5_3_7__GolfBezout	Moves.ProofGolf.Bezout.bezout	propext, Quot.sound
 FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor	Moves.ProofGolf.Cantor.cantor_by_flip	propext
 FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor	Moves.ProofGolf.Cantor.view_as_mirror_about_half	propext
 FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor	Moves.ProofGolf.Cantor.view_as_mirror_about_half_moves	propext

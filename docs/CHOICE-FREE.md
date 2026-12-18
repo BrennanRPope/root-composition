@@ -224,6 +224,7 @@ their checked versions are in the library.
   tries 0, 1, 2, … in turn instead of arguing by contradiction. The one use with a test that can't be checked, Bézout
   by the least (9.2.5.3.7), decides it classically and stays on the list; WholeNumberFacts' Bézout is the constructive
   one. 9 names came off.
+- **Bézout (Dec 18, 2026).** The proof-golf `bezout` (9.2.5.3.7) keeps its name and statement and now takes x and y from `WholeNumberFacts.bezout`, Euclid's walk, putting the signs back with a·sign(a) = |a|: one Bézout in the repo, resting on propext and Quot.sound only. The least-number proof it replaced is in the git history; yield minimum witness keeps three real uses (Euler by loops, the zero crossing, the prime factor).
 - **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
   facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
 

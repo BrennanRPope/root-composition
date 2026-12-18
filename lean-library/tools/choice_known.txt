@@ -4706,7 +4706,6 @@ Moves.ProofGolf.AMGM.mean
 Moves.ProofGolf.AMGM.mean_nonneg
 Moves.ProofGolf.AMGM.sum_nonneg
 Moves.ProofGolf.AMGM.yield_power_curve_above_tangent_line
-Moves.ProofGolf.Bezout.bezout
 Moves.ProofGolf.DyadicDial.WellOrderedSizes.irrefl
 Moves.ProofGolf.DyadicDial.dial_levels_grow
 Moves.ProofGolf.DyadicDial.no_dyadic_dial_nat

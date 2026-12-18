@@ -479,7 +479,7 @@ FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces,Moves.ProofGolf.Necklaces.str
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces,Moves.ProofGolf.Necklaces.strings_nodup,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces,Moves.ProofGolf.Necklaces.walk_gcd,yes,yes,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3_6__Necklaces,Moves.ProofGolf.Necklaces.walk_spin,yes,yes,,
-FusedAlgebra.Foundations.Lean_9_2_5_3_7__GolfBezout,Moves.ProofGolf.Bezout.bezout,yes,yes,yes,
+FusedAlgebra.Foundations.Lean_9_2_5_3_7__GolfBezout,Moves.ProofGolf.Bezout.bezout,yes,,yes,
 FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor,Moves.ProofGolf.Cantor.cantor_by_flip,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor,Moves.ProofGolf.Cantor.view_as_mirror_about_half,yes,,,
 FusedAlgebra.Foundations.Lean_9_2_5_3_8__GolfCantor,Moves.ProofGolf.Cantor.view_as_mirror_about_half_moves,yes,,,

@@ -24,7 +24,7 @@ field"), so it left the move list. Details on [9.2.5](../topics/9__reviews/9_2_5
 | Move | One sentence | Tiny example | Uses (real proofs) | Set | Reviewed |
 |---|---|---|---|---|---|
 | yield period divides size (was yield loops) | If a step goes round a set in loops that all take the same time d, then d divides the size of the set. | Times 9 mod 10 swaps 1 with 9 and 3 with 7: loops of 2, so 2 divides 4. | 2 real proofs, 2 call sites (`euler_by_loops`, `fermat_by_necklaces`) | 1.1 | approved by Brennan, Dec 11, 2026 (call) |
-| yield minimum witness (was yield least) | If some number has a property, there is a smallest one, and nothing smaller has it. | The smallest factor of 119 above 1 is 7; nothing from 2 to 6 divides it. | 4 real proofs, 4 call sites (`bezout`, `euler_by_loops`, `yield_prime_factor`, `yield_zero_crossing_witness`) | 1.2 | approved by Brennan, Dec 11, 2026 (call) |
+| yield minimum witness (was yield least) | If some number has a property, there is a smallest one, and nothing smaller has it. | The smallest factor of 119 above 1 is 7; nothing from 2 to 6 divides it. | 3 real proofs, 3 call sites (`euler_by_loops`, `yield_prime_factor`, `yield_zero_crossing_witness`) | 1.2 | approved by Brennan, Dec 11, 2026 (call) |
 | yield diagonal missing row witness (was yield diagonal miss) | A step that changes every value turns a table's diagonal into a row the table doesn't have. | Rows "x·n is odd": flip "x·x is odd" and it differs from row n at column n. | 4 real proofs, 7 call sites (`cantor_by_flip`, `halting_by_diagonal`, `russell_bool`, `russell_by_flip`) | 1.3 | approved by Brennan, Dec 12, 2026 (call: "Let's leave it witness") |
 
 ## Candidates since 1.0
