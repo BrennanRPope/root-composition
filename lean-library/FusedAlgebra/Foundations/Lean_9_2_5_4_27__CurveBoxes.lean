@@ -23,20 +23,30 @@ namespace Moves.Limits.CurveBoxes
 open Moves.Limits Moves.Limits.Bracket Moves.Limits.Integral Moves.Limits.SeriesProduct Moves.Limits.NumberCurves
 open Moves.Limits.NumberCurveRules Moves.Limits.BoxAreas CircleOp.E Moves
 
-variable {a b : Rat}
+section Generic
+open Lean.Grind
+variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+  [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
+attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
 
 /-- Boxes of height f(left end) + K on the m-th grid add up to the left sum plus K·(b − a). -/
-theorem gridSum_shift (f : Rat → Rat) (K : Rat) (n : Nat) :
+theorem gridSum_shift {a b : α} (f : α → α) (K : α) (n : Nat) :
     gridSum a b (fun x _ => f x + K) n = leftSum f a b n + K * (b - a) := by
   have h1 := rsum_sub (fun k => (f (boxPoint a b n k) + K) * boxWidth a b n)
     (fun k => boxWidth a b n * f (boxPoint a b n k)) (boxCount n)
   have h2 : rsum (fun k => (f (boxPoint a b n k) + K) * boxWidth a b n - boxWidth a b n * f (boxPoint a b n k))
       (boxCount n) = rsum (fun _ => K * boxWidth a b n) (boxCount n) :=
-    rsum_congr _ (fun k _ => by grind)
+    rsum_congr _ (fun k _ => by constructive_ring)
   have h3 := rsum_const (K * boxWidth a b n) (boxCount n)
   have h4 := boxWidth_mul_count a b n
   unfold gridSum; unfold leftSum at *
-  grind
+  have e : (boxCount n : α) * (K * boxWidth a b n) = K * (boxWidth a b n * (boxCount n : α)) := by constructive_ring
+  rw [h4] at e
+  constructive_linarith
+
+end Generic
+
+variable {a b : Rat}
 
 
 /-- The nudge at step m: slope times a box, plus the gap, across [a, b]. -/
@@ -45,21 +55,20 @@ def nudge (c : NumberCurve a b) (m : Nat) : Rat := (c.slope * boxWidth a b m + c
 theorem nudge_nonneg (c : NumberCurve a b) (hab : a ≤ b) (m : Nat) : 0 ≤ nudge c m := by
   have h1 := boxWidth_nonneg hab m
   have h2 := NumberCurve.gap_nonneg c hab m
-  have h3 := yield_product_keeps_sign_above_zero .weak c.slope_nonneg h1
-  have h4 := yield_product_keeps_sign_above_zero .weak (show 0 ≤ c.slope * boxWidth a b m + c.gap m by grind)
-    (show (0 : Rat) ≤ b - a by grind)
-  exact h4
+  have h3 : 0 ≤ c.slope * boxWidth a b m := OrderedFieldFacts.mul_nonneg c.slope_nonneg h1
+  exact OrderedFieldFacts.mul_nonneg (show 0 ≤ c.slope * boxWidth a b m + c.gap m by constructive_linarith)
+    (show (0 : Rat) ≤ b - a by constructive_linarith)
 
 theorem nudge_half (c : NumberCurve a b) (hab : a ≤ b) (m : Nat) : nudge c (m + 1) * 2 ≤ nudge c m := by
   have hg := c.gap_half m
-  have hw : boxWidth a b (m + 1) * 2 = boxWidth a b m := by simp only [boxWidth]; grind
-  have hba : (0 : Rat) ≤ b - a := by grind
+  have hw : boxWidth a b (m + 1) * 2 = boxWidth a b m := by simp only [boxWidth]; constructive_linarith
+  have hba : (0 : Rat) ≤ b - a := by constructive_linarith
   unfold nudge
-  have := yield_product_monotone_in_one_input .weak .second
+  have : (b - a) * (c.slope * boxWidth a b (m + 1) * 2 + c.gap (m + 1) * 2) ≤
+      (b - a) * (c.slope * boxWidth a b m + c.gap m) := OrderedFieldFacts.mul_le_mul_of_nonneg_left
     (show c.slope * boxWidth a b (m + 1) * 2 + c.gap (m + 1) * 2 ≤ c.slope * boxWidth a b m + c.gap m by
-      rw [← hw]; grind) hba
-  simp only [ProductInput.withFactor] at this
-  grind
+      rw [← hw]; constructive_linarith) hba
+  constructive_linarith
 
 /-- Curve m, nudged up, is an honest ceiling on every piece of [a, b]. -/
 theorem curve_ceiling_ok (c : NumberCurve a b) (m : Nat) (x y : Rat) (hx : a ≤ x)
@@ -68,10 +77,10 @@ theorem curve_ceiling_ok (c : NumberCurve a b) (m : Nat) (x y : Rat) (hx : a ≤
   have h1 := (c.value t ht).lo_le_hi_any k m
   have h2 := NumberCurve.value_hi_le c t ht m
   have h3 := (c.approx_slope m x t hx hxt ht.2).1
-  have h4 := yield_product_monotone_in_one_input .weak .second (show t - x ≤ boxWidth a b m by grind) c.slope_nonneg
-  simp only [ProductInput.withFactor] at h4
+  have h4 : c.slope * (t - x) ≤ c.slope * boxWidth a b m :=
+    OrderedFieldFacts.mul_le_mul_of_nonneg_left (show t - x ≤ boxWidth a b m by constructive_linarith) c.slope_nonneg
   show (c.value t ht).lo k ≤ c.approx m x + (c.slope * boxWidth a b m + c.gap m)
-  grind
+  constructive_linarith
 
 /-- Curve m, nudged down, is an honest floor on every piece of [a, b]. -/
 theorem curve_floor_ok (c : NumberCurve a b) (m : Nat) (x y : Rat) (hx : a ≤ x)
@@ -80,10 +89,10 @@ theorem curve_floor_ok (c : NumberCurve a b) (m : Nat) (x y : Rat) (hx : a ≤ x
   have h1 := (c.value t ht).lo_le_hi_any m k
   have h2 := NumberCurve.value_lo_ge c t ht m
   have h3 := (c.approx_slope m x t hx hxt ht.2).2
-  have h4 := yield_product_monotone_in_one_input .weak .second (show t - x ≤ boxWidth a b m by grind) c.slope_nonneg
-  simp only [ProductInput.withFactor] at h4
+  have h4 : c.slope * (t - x) ≤ c.slope * boxWidth a b m :=
+    OrderedFieldFacts.mul_le_mul_of_nonneg_left (show t - x ≤ boxWidth a b m by constructive_linarith) c.slope_nonneg
   show c.approx m x + -(c.slope * boxWidth a b m + c.gap m) ≤ (c.value t ht).hi k
-  grind
+  constructive_linarith
 
 
 /-- The even grid's pieces, from a, all pass a test that each box passes. -/
@@ -99,7 +108,7 @@ theorem nudge_small (c : NumberCurve a b) (hab : a ≤ b) (n : Nat) {ε : Rat} (
     ∃ m, n ≤ m ∧ nudge c m ≤ ε := by
   obtain ⟨m0, hm0⟩ := halving_to_zero (nudge c) (nudge_half c hab) ε hε
   exact ⟨max n m0, Nat.le_max_left n m0,
-    by have := halving_antitone (nudge_half c hab) (nudge_nonneg c hab) (Nat.le_max_right n m0); grind⟩
+    OrderedFieldFacts.le_trans (halving_antitone (nudge_half c hab) (nudge_nonneg c hab) (Nat.le_max_right n m0)) hm0⟩
 
 /-- Any honest floor sum of a number curve's values, over any cutting of [a, b], is under its area. -/
 theorem floor_sum_le_curve_area (c : NumberCurve a b) (hab : a ≤ b) {L : List (Rat × Rat × Rat × Rat)}
@@ -113,11 +122,11 @@ theorem floor_sum_le_curve_area (c : NumberCurve a b) (hab : a ≤ b) {L : List 
         have h2 := boxPoint_in hab m (show k + 1 ≤ boxCount m by constructive_linarith)
         have h3 := boxPoint_succ a b m k
         have h4 := boxWidth_nonneg hab m
-        exact curve_ceiling_ok c m _ _ h1.1 (by grind))
+        exact curve_ceiling_ok c m _ _ h1.1 (by constructive_linarith))
     have hm' := yield_lower_box_sum_at_most_upper_box_sum c.value hL hU (by rw [he, gridPieces_end'])
     rw [← gridSum_eq_pieceSum, gridSum_shift] at hm'
     unfold nudge at hm
-    grind
+    constructive_linarith
 
 /-- A number curve's area is under any honest ceiling sum of its values, over any cutting of [a, b]. -/
 theorem curve_area_le_ceiling_sum (c : NumberCurve a b) (hab : a ≤ b) {U : List (Rat × Rat × Rat × Rat)}
@@ -131,11 +140,11 @@ theorem curve_area_le_ceiling_sum (c : NumberCurve a b) (hab : a ≤ b) {U : Lis
         have h2 := boxPoint_in hab m (show k + 1 ≤ boxCount m by constructive_linarith)
         have h3 := boxPoint_succ a b m k
         have h4 := boxWidth_nonneg hab m
-        exact curve_floor_ok c m _ _ h1.1 (by grind))
+        exact curve_floor_ok c m _ _ h1.1 (by constructive_linarith))
     have hm' := yield_lower_box_sum_at_most_upper_box_sum c.value hL hU (by rw [he, gridPieces_end'])
     rw [← gridSum_eq_pieceSum, gridSum_shift] at hm'
     unfold nudge at hm
-    grind
+    constructive_linarith
 
 /-- **yield number curve area between lower and upper box sums** (candidate move, query level).
 
@@ -187,19 +196,19 @@ theorem yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heig
 def oneCurve (a b : Rat) : NumberCurve a b where
   approx _ _ := 1
   slope := 0
-  slope_nonneg := Rat.le_refl
-  approx_slope _ := fun _ _ _ _ _ => by constructor <;> grind
+  slope_nonneg := OrderedFieldFacts.le_refl
+  approx_slope _ := fun _ _ _ _ _ => by constructor <;> constructive_linarith
   gap _ := 0
-  gap_half _ := by grind
-  close _ _ _ _ _ _ := by constructor <;> grind
+  gap_half _ := by constructive_linarith
+  close _ _ _ _ _ _ := by constructor <;> constructive_linarith
 
 /-- **Check**: the flat curve 1 on [0, 1] has the same area as the flat boxes 1 of page 9.2.5.4.26, so area 1. -/
-theorem oneCurve_area_equal_one : (oneCurve 0 1).area (by grind) ≈ ofRat (1 : Rat) :=
+theorem oneCurve_area_equal_one : (oneCurve 0 1).area (by decide) ≈ ofRat (1 : Rat) :=
   Bracket.equal_trans
-    (yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heights (oneCurve 0 1) (by grind) flatOne.toBoxHeights fun t ht =>
+    (yield_equal_area_of_number_curve_and_box_heights_by_pointwise_equal_heights (oneCurve 0 1) (by decide) flatOne.toBoxHeights fun t ht =>
       Bracket.equal_trans (mul_ofRat_equal (1 : Rat) 1)
         (Bracket.equal_symm (Moves.Limits.GammaFractions.value_equal_of_holds _ t ht _
-          (fun n => ⟨0, fun _ _ => by show (ofRat (1 * 1)).Holds n 1; simp only [ofRat, Holds]; grind⟩))))
+          (fun n => ⟨0, fun _ _ => by show (ofRat (1 * 1)).Holds n 1; simp only [ofRat, Holds]; constructor <;> constructive_linarith⟩))))
     flatOne_area_equal_one
 
 end Moves.Limits.CurveBoxes
