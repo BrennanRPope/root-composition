@@ -15,6 +15,26 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-18 · moved: axiom 6 to the core results (2.11) (DRAFT, waiting on Brennan's yes)
+
+- **What changed:** axiom 6, "a pull is a meeting", is no longer an axiom. It becomes core result 2.11, "A pull is a
+  meeting with the neighbours", proved from own zero (2b), locality read on records (3a) and counting by members (1b).
+  Its number stays empty, as axiom 5's did; no other axiom is renumbered. C121's wording now names those three axioms
+  in place of axiom 6.
+- **Why:** Brennan, Dec 18, 2026, 17:06 UTC, on a call: "I think so at this point", to "Should axiom 6 move from the
+  axioms to the core results?". Drafted on a branch for his yes to the wording.
+- **What it fixed:** axiom 6 was the last physics axiom shown to follow from the others (rounds 8 to 12 of page
+  4.4.29.32.1.4, all in core Lean and free of choice), so keeping it as an axiom assumed something already proved.
+  Round 12 checked it on every dial k by one argument.
+- **What it broke or put at risk:** the result now holds only as long as 3a's reading on records (the empty slot) and
+  the reading that totals count a dial's steps, not its values, hold; on dial k ≠ 0, counting values makes the meeting
+  signal (`dialMeet_noSignal_iff`). That steps are the right count is read from round 6's evenly spaced reading, not
+  yet a theorem. Older pages that cite "axiom 6" now mean core result 2.11; *unconfirmed* whether any page treats axiom
+  6 as an assumption it may drop.
+- **Pages and claims affected:** docs/AXIOMS.md (section 1's axiom 6 note, the assumptions line, 2.9, 2.10's
+  corollary, new 2.11), C121 in docs/claims.csv, docs/PHYSICS-WITHOUT-TUNING.md, page 4.4.29.32.1.4.
+- **Commit:** this push (the commit that adds this entry).
+
 ### 2026-12-18 · widened reading: axiom 3a covers the empty slot
 
 - **What changed:** axiom 3a (locality) is now read on records: what a point reads is its own record, so neither the
