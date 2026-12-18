@@ -13,7 +13,7 @@
   Two maps commute exactly when they lie on the same line: the order gap is b₁·b₂·(k₁ − k₂).
 
   Core Lean 4 only (no mathlib, no `sorry`). `constructive_ring` (page 9.2.5) does the ring arithmetic without choice;
-  `slope_compose` still uses `grind`, because its denominator may be zero and the case split needs choice.
+  `slope_compose` splits on whether its denominator is zero, so it asks for decidable equality (no choice).
 -/
 
 import FusedAlgebra.Lean_0_1__Base
@@ -210,16 +210,51 @@ theorem plane_law_as_map (k d a b : K) :
   have h2 : (-d * a) * b + 1 = 1 - d * a * b := by constructive_ring
   rw [h1, h2]
 
+/-- In a field, a·b = 1 makes a the inverse of b (no case split, so no choice). -/
+theorem eq_inv_of_mul_eq_one' {a b : K} (h : a * b = 1) : a = b⁻¹ := by
+  have hb : b ≠ 0 := fun e => Field.zero_ne_one (α := K) (by rw [← h, e]; constructive_ring)
+  calc a = a * (b * b⁻¹) := by rw [Field.mul_inv_cancel hb]; constructive_ring
+    _ = (a * b) * b⁻¹ := by constructive_ring
+    _ = b⁻¹ := by rw [h]; constructive_ring
+
+/-- The inverse of a product of two nonzero numbers is the product of the inverses. -/
+theorem inv_mul_of_ne_zero {a b : K} (ha : a ≠ 0) (hb : b ≠ 0) : (a * b)⁻¹ = a⁻¹ * b⁻¹ :=
+  (eq_inv_of_mul_eq_one' (by
+    calc a⁻¹ * b⁻¹ * (a * b) = (a * a⁻¹) * (b * b⁻¹) := by constructive_ring
+      _ = 1 := by rw [Field.mul_inv_cancel ha, Field.mul_inv_cancel hb]; constructive_ring)).symm
+
 /-- The slope v = V/U of a lift composes by (v₁ + v₂)/(1 + s·v₁·v₂): turning (tangent addition) for s < 0,
-    plain adding (Galileo) for s = 0, velocity addition for s > 0. -/
-theorem slope_compose (s U₁ V₁ U₂ V₂ : K) (h₁ : U₁ ≠ 0) (h₂ : U₂ ≠ 0) :
+    plain adding (Galileo) for s = 0, velocity addition for s > 0. Deciding whether the denominator is zero is the
+    one case split; with equality decidable it needs no choice. -/
+theorem slope_compose [DecidableEq K] (s U₁ V₁ U₂ V₂ : K) (h₁ : U₁ ≠ 0) (h₂ : U₂ ≠ 0) :
     (U₁ * V₂ + V₁ * U₂) / (U₁ * U₂ + s * V₁ * V₂)
       = (V₁ / U₁ + V₂ / U₂) / (1 + s * (V₁ / U₁) * (V₂ / U₂)) := by
-  have e1 : V₁ / U₁ + V₂ / U₂ = (U₁ * V₂ + V₁ * U₂) / (U₁ * U₂) := by grind
-  have e2 : 1 + s * (V₁ / U₁) * (V₂ / U₂) = (U₁ * U₂ + s * V₁ * V₂) / (U₁ * U₂) := by grind
-  rw [e1, e2]
-  have hu : U₁ * U₂ ≠ 0 := by grind
-  grind
+  have a1 := Field.mul_inv_cancel h₁
+  have a2 := Field.mul_inv_cancel h₂
+  simp only [Field.div_eq_mul_inv]
+  have hc : U₁⁻¹ * U₂⁻¹ ≠ 0 := by
+    intro e; apply Field.zero_ne_one (α := K)
+    calc (0 : K) = (U₁ * U₂) * (U₁⁻¹ * U₂⁻¹) := by rw [e]; constructive_ring
+      _ = (U₁ * U₁⁻¹) * (U₂ * U₂⁻¹) := by constructive_ring
+      _ = 1 := by rw [a1, a2]; constructive_ring
+  have eN : V₁ * U₁⁻¹ + V₂ * U₂⁻¹ = (U₁ * V₂ + V₁ * U₂) * (U₁⁻¹ * U₂⁻¹) := by
+    have : (U₁ * V₂ + V₁ * U₂) * (U₁⁻¹ * U₂⁻¹)
+        = V₂ * U₂⁻¹ * (U₁ * U₁⁻¹) + V₁ * U₁⁻¹ * (U₂ * U₂⁻¹) := by constructive_ring
+    rw [this, a1, a2]; constructive_ring
+  have eD : 1 + s * (V₁ * U₁⁻¹) * (V₂ * U₂⁻¹) = (U₁ * U₂ + s * V₁ * V₂) * (U₁⁻¹ * U₂⁻¹) := by
+    have : (U₁ * U₂ + s * V₁ * V₂) * (U₁⁻¹ * U₂⁻¹)
+        = (U₁ * U₁⁻¹) * (U₂ * U₂⁻¹) + s * (V₁ * U₁⁻¹) * (V₂ * U₂⁻¹) := by constructive_ring
+    rw [this, a1, a2]; constructive_ring
+  rw [eN, eD]
+  by_cases hD : U₁ * U₂ + s * V₁ * V₂ = 0
+  · rw [hD, show (0 : K) * (U₁⁻¹ * U₂⁻¹) = 0 by constructive_ring, Field.inv_zero]; constructive_ring
+  · rw [inv_mul_of_ne_zero hD hc]
+    have hcc := Field.mul_inv_cancel hc
+    calc (U₁ * V₂ + V₁ * U₂) * (U₁ * U₂ + s * V₁ * V₂)⁻¹
+        = (U₁ * V₂ + V₁ * U₂) * (U₁ * U₂ + s * V₁ * V₂)⁻¹ * ((U₁⁻¹ * U₂⁻¹) * (U₁⁻¹ * U₂⁻¹)⁻¹) := by
+          rw [hcc]; constructive_ring
+      _ = (U₁ * V₂ + V₁ * U₂) * (U₁⁻¹ * U₂⁻¹) * ((U₁ * U₂ + s * V₁ * V₂)⁻¹ * (U₁⁻¹ * U₂⁻¹)⁻¹) := by
+          constructive_ring
 
 end Field
 

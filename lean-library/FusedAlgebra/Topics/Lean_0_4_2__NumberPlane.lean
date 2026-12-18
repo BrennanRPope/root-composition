@@ -139,6 +139,9 @@ theorem norm_multadd_lift (x y : Int) :
 /-- the unit circle N = 1 at the circle operation's point is the curve x ◯ y = 0, i.e. (1 + x)(1 + y) = 1:
     a hyperbola whose asymptotes are the walls x = −1 and y = −1 -/
 theorem unit_circle_is_hyperbola (x y : Int) : circ x y = 0 ↔ (1 + x) * (1 + y) = 1 := by
-  rw [← circ_lift]; omega
+  rw [← circ_lift]
+  constructor
+  · intro h; rw [h]; rfl
+  · intro h; constructive_linarith
 
 end SimpleLaws

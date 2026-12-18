@@ -30,6 +30,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 
 open CircleOp
 
@@ -168,7 +169,7 @@ open Fermat4
 
 /-- No sum of two nonzero fourth powers is a square. -/
 theorem no_x4_y4_z2 (x y z : Nat) (hx : x ≠ 0) (hy : y ≠ 0) : x^4 + y^4 ≠ z^2 := by
-  induction z using Nat.strongRecOn generalizing x y with
+  induction z using WholeNumberFacts.strong_induction generalizing x y with
   | _ z ih =>
   intro h
   by_cases hco : Nat.Coprime x y

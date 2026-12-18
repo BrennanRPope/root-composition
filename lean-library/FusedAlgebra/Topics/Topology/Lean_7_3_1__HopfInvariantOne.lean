@@ -45,6 +45,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 
 namespace CircleOp.HopfOne
 
@@ -92,7 +93,7 @@ theorem three_pow_two_pow : ∀ k, 1 ≤ k → OneMod (k + 2) (3 ^ (2 ^ k)) := b
 /-- Every positive n is 2^k times an odd number. -/
 theorem two_adic_split : ∀ n, 1 ≤ n → ∃ k t, n = 2 ^ k * (2 * t + 1) := by
   intro n
-  induction n using Nat.strongRecOn with
+  induction n using WholeNumberFacts.strong_induction with
   | _ n ih =>
     intro hn
     rcases Nat.mod_two_eq_zero_or_one n with h0 | h1

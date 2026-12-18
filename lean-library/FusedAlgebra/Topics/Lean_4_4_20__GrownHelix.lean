@@ -43,6 +43,7 @@
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Foundations.Lean_9_2_5__WholeNumberFacts
 
 namespace GrownHelix
 
@@ -208,7 +209,7 @@ theorem light_cone {α : Type} (F : α → α → α → α) (r0 r1 s0 s1 : Int 
     (h0 : ∀ i, i ≠ j → r0 i = s0 i) (h1 : ∀ i, i ≠ j → r1 i = s1 i) :
     ∀ n : Nat, ∀ i : Int, (i - j > n ∨ j - i > n) → run F r0 r1 n i = run F s0 s1 n i := by
   intro n
-  induction n using Nat.strongRecOn with
+  induction n using WholeNumberFacts.strong_induction with
   | _ n ih =>
     match n, ih with
     | 0, _ => intro i hi; exact h0 i (by omega)

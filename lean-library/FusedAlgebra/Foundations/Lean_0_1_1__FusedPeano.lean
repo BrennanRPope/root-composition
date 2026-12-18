@@ -312,16 +312,19 @@ theorem hyp_one : ∀ m x, hyp (m + 2) x 1 = x
 
 /-- Every rung of the fused ladder is the ordinary hyperoperation seen
     through x ↦ 1 + x:  F n a b + 1 = H n (a + 1) (b + 1), for every n. -/
-theorem lad_lift : ∀ n a b, lad n a b + 1 = hyp n (a + 1) (b + 1)
-  | 0, a, b => by simp [lad, hyp]
-  | n + 1, a, 0 => by
-    cases n with
-    | zero => rfl
-    | succ m => rw [hyp_one]; rfl
-  | n + 1, a, b + 1 => by
-    show lad n a (lad (n + 1) a b) + 1 = hyp n (a + 1) (hyp (n + 1) (a + 1) (b + 1))
-    rw [lad_lift n a (lad (n + 1) a b), lad_lift (n + 1) a b]
-termination_by n _ b => (n, b)
+theorem lad_lift (n : Nat) : ∀ a b, lad n a b + 1 = hyp n (a + 1) (b + 1) := by
+  induction n with
+  | zero => intro a b; rfl
+  | succ n ih =>
+    intro a b
+    induction b with
+    | zero =>
+      cases n with
+      | zero => rfl
+      | succ m => rw [hyp_one]; rfl
+    | succ b ihb =>
+      show lad n a (lad (n + 1) a b) + 1 = hyp n (a + 1) (hyp (n + 1) (a + 1) (b + 1))
+      rw [ih a (lad (n + 1) a b), ihb]
 
 theorem hyp_add (x y : Nat) : hyp 1 x y = x + y := by
   induction y with
@@ -342,7 +345,9 @@ theorem lad_one (a b : Nat) : lad 1 a b = a + b + 1 := by
   have := lad_lift 1 a b; rw [hyp_add] at this; constructive_linarith
 
 theorem lad_two (a b : Nat) : lad 2 a b = a + b + a * b := by
-  have := lad_lift 2 a b; rw [hyp_mul] at this; grind
+  have h := lad_lift 2 a b; rw [hyp_mul] at h
+  have e : (a + 1) * (b + 1) = (a + b + a * b) + 1 := by constructive_ring
+  rw [e] at h; exact Nat.add_right_cancel h
 
 theorem lad_three (a b : Nat) : lad 3 a b + 1 = (a + 1) ^ (b + 1) := by
   rw [lad_lift, hyp_pow]
@@ -494,7 +499,7 @@ theorem add_definable (x y z : Nat) :
   constructor
   · intro h
     by_cases hz : z = 0
-    · left; omega
+    · left; subst hz; exact ⟨rfl, Nat.eq_zero_of_add_eq_zero_right h, Nat.eq_zero_of_add_eq_zero_left h⟩
     · right; refine ⟨hz, ?_⟩; subst h; constructive_ring
   · rintro (⟨rfl, rfl, rfl⟩ | ⟨hz, h⟩)
     · rfl
