@@ -1,15 +1,10 @@
 """Figure 63: the zeros of F near s = 2 pi k touch the real line at p = 1 and lift off at second order (corner_zeros.py)."""
-import io, numpy as np, mpmath as mp, matplotlib
+import sys, pathlib, numpy as np, mpmath as mp, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from PIL import Image
+sys.path.append(str(next(p / "tools" for p in pathlib.Path(__file__).resolve().parents if (p / "tools" / "figure_save.py").exists())))
+from figure_save import save_small
 from corner_zeros import follow, orders
-
-
-def save_small(fig, path, **kw):
-    """Save a figure as a 256-colour palette PNG (the repo's figure rule)."""
-    buf = io.BytesIO(); fig.savefig(buf, format="png", **kw)
-    Image.open(buf).convert("RGB").quantize(256).save(path, optimize=True)
 
 
 P = tuple(np.round(np.concatenate([np.linspace(0.9, 0.995, 5), np.linspace(1.005, 1.5, 10)]), 4))
