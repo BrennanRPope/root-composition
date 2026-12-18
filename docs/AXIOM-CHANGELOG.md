@@ -15,6 +15,29 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-18 · narrowed: axiom 6's flag (the three reading rules are proved)
+
+- **What changed:** axiom 6 stays an axiom and stays flagged. The three reading rules its straight-line proof used come
+  off the flag, now proved in core Lean, whole numbers, free of choice: each member of a collection is pulled by its
+  own reading (`OwnZeroTick.sidePicks_member_by_member`, from totals adding over side picks, axiom 1b); a far reading
+  along u leaves Φu (`far_update_is_contraction`, from records adding up and a far reading touching only the far
+  cell); the displacement is an expected value (`readingNoSignal_iff_expectedValue`, from no signalling for the reading,
+  through the parallelogram law). Still flagged: that the pull is built from meetings with the neighbours. No axiom was
+  added or dropped, and no claim row changed.
+- **Why:** Brennan, Dec 18, 2026, 05:48 UTC: "Take them off", to whether the three proved reading rules should come off
+  axiom 6's flag. The proofs were his ask earlier that day ("Start it", to "Should I start deriving the three reading
+  rules that axiom 6's proof still assumes?").
+- **What it fixed:** the flag no longer lists assumptions that are now results; what stays flagged is the one reading
+  that isn't derived.
+- **What it broke or put at risk:** the rules rest on three smaller starting points that are not derived here: a
+  reading here sees only the cell's mix (Σ v vᵀ), a far reading touches only the far cell (locality on unlinked
+  records), and no signalling as a principle (still not through C98). None of these is a new axiom; they are named in
+  the page's Assumptions section J. Dated history keeps its wording.
+- **Pages and claims affected:** docs/AXIOMS.md (axiom 6's entry, the flagged-readings history), docs/PHYSICS-WITHOUT-TUNING.md,
+  docs/LEADS.md, page 4.4.29.32.1.4 (header and round 7). Supporting claims K553 and K554 (proof index P0769, P0770)
+  were added on Dec 18 with the proofs; C121 is unchanged.
+- **Commit:** this push (the commit that adds this entry).
+
 ### 2026-12-18 · narrowed: axiom 6's flag (the straight-line pull is proved)
 
 - **What changed:** axiom 6, *a pull is a meeting*, stays an axiom and stays flagged, but its flag is narrower. The
@@ -39,7 +62,7 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 - **Pages and claims affected:** docs/AXIOMS.md (axiom 6's entry, axiom 3's note, the flagged-readings history),
   docs/PHYSICS-WITHOUT-TUNING.md (ledger row and eighth step), docs/LEADS.md, page 4.4.29.32.1.4 (header and round 6).
   C121's row is unchanged: it says the meeting reading doesn't follow from the other axioms, which stays true.
-- **Commit:** this push (the commit that adds this entry).
+- **Commit:** 1998ad99.
 
 ### 2026-12-17 · reworded: axioms 1b and 1c (one term each) and 2a (without "finitely many")
 

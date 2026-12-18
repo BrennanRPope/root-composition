@@ -191,15 +191,17 @@ the core results it already is.
 <p align="center"><img src="axioms/axiom67_parts.png" width="100%" alt="Five panels: 6, a cell and its two neighbours meet, and the meeting gives the cell's next tick; 7a, cells a and b meet and their record is one value of the same kind; 7b, (a meet b) meet c equals a meet (b meet c); 7c, two different values leave two different marks; and what follows: turns multiply, a tick is a turn, two cells combine as a product"></p>
 
 - **Axiom 6, a pull is a meeting:** the pull on a cell is that cell meeting its neighbours. *Flagged, narrowed Dec 18,
-  2026* (Brennan: "Narrow the flag"). **Its straight-line part is proved:** a pull that lets no far reading send a
-  signal (nothing outruns the wall; Gisin 1990, Polchinski 1991) is a straight line in the displacement, and linear
-  with no pull at rest, already on one shared record of two cells (`OwnZeroTick.steeredNoSignal_iff_noSignal`,
-  `noSignal_linear`), so a cubic pull and sine sync, which pass every other rule tried (C121), are ruled out. That
-  proof takes three standard reading rules as given: a far reading along u leaves this cell holding Φu; the
-  displacement is an expected value; each member of a collection is pulled by its own reading. **Still flagged:** that
-  the pull is built from meetings with the neighbours (their displacements, not an on-site rule), and those three
-  reading rules. The no-signal principle is used as a principle here, not through C98, which leans on axiom 6, so the
-  step is not circular.
+  2026* (Brennan: "Narrow the flag", then "Take them off"). **Its straight-line part is proved:** a pull that lets no
+  far reading send a signal (nothing outruns the wall; Gisin 1990, Polchinski 1991) is a straight line in the
+  displacement, and linear with no pull at rest, already on one shared record of two cells
+  (`OwnZeroTick.steeredNoSignal_iff_noSignal`, `noSignal_linear`), so a cubic pull and sine sync, which pass every
+  other rule tried (C121), are ruled out. The three reading rules that proof uses are proved too: each member of a
+  collection is pulled by its own reading, from totals adding over side picks (`sidePicks_member_by_member`, axiom
+  1b); a far reading along u leaves this cell holding Φu, from records adding up and a far reading touching only the
+  far cell (`far_update_is_contraction`); and the displacement is an expected value, from no signalling for the reading
+  itself (`readingNoSignal_iff_expectedValue`). **Still flagged:** that the pull is built from meetings with the
+  neighbours (their displacements, not an on-site rule). The no-signal principle is used as a principle here, not
+  through C98, which leans on axiom 6, so the step is not circular.
 - **Axiom 7a, records are values:** a meeting's record is a value the operation acts on, in the same set as a cell's
   values (axiom 1 read on records; with 2b, each record has one zero, and moving a cell's zero moves the record's).
 - **Axiom 7b, meetings group:** meeting a with b and then with c leaves the same record as meeting a with b-and-c
@@ -565,9 +567,12 @@ where it broke; claims carry the same flag in the claims table's `forced-fit` co
   one shared record of two cells read in two far frames, {c, c} against {c + 1, c − 1} with the same mix
   (`steeredNoSignal_iff_noSignal`); the cubic pull signals. Known: Gisin 1990, Polchinski 1991, steering from
   Schrödinger 1935 and Hughston, Jozsa and Wootters 1993; ours: the core-Lean whole-number proofs. What stays open is
-  why a pull is built from meetings with the neighbours, and three reading rules: the update Φu after a far reading,
-  the displacement as an expected value, and each member pulled by its own reading
-  ([4.4.29.32.1.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md), rounds 5 and 6).
+  why a pull is built from meetings with the neighbours
+  ([4.4.29.32.1.4](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md), rounds 5 to 7).
+  Round 9 on the tick (Dec 18, 2026; off the flag on Brennan's "Take them off"): the three reading rules round 8 used
+  (the update Φu after a far reading, the displacement as an expected value, each member pulled by its own reading)
+  follow from totals adding over side picks, records adding up with a far reading touching only the far cell, and no
+  signalling for the reading, through the parallelogram law (Jordan and von Neumann 1935); a quartic reading signals.
   Axiom 7, round 7 (Dec 5, 02:30 to 02:43; adopted 02:51, "Swap it"): one zero per record, meetings that group and
   lose nothing, and every record a value in one set give the product and the four-product record (C120, Lean for two
   cells; any number of cells in Lean since Dec 8, `ManyCells.multi_is_mix`), replacing "built by the operation itself".

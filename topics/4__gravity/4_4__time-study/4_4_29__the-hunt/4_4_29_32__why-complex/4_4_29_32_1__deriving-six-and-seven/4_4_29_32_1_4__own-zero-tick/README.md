@@ -8,8 +8,8 @@
 
 **Adopted (Dec 5, 03:06, Brennan: "Both"): axiom 6's tick part now rests on "a pull is a meeting with the neighbours".**
 **Narrowed (Dec 18, 2026, Brennan: "Narrow the flag"): the pull's straight-line part is proved (rounds 5 and 6); the
-flag stays on building the pull from meetings and on three standard reading rules, which round 7 derives from plainer
-starting points (Dec 18, 2026); taking them off the flag waits on his word.**
+three standard reading rules it used are derived in round 7 and came off the flag the same day (Brennan: "Take them
+off"); the flag stays only on building the pull from meetings.**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -281,8 +281,9 @@ rests on a plainer one: that a cell's mix, Σ v vᵀ, is everything here that a 
 touches only the far cell (locality on unlinked records); and no signalling as a principle (used directly, not through
 C98, which leans on axiom 6, so nothing goes round in a circle). Those are smaller and single-purpose. The first could
 become a derivation from axiom 2's own zero (the mix as what a frame keeps), the second is the shape of a meeting of
-two, and the third is *nothing outruns the wall*. Taking the three rules off axiom 6's flag is an axiom-page change, so
-it waits for Brennan's word.
+two, and the third is *nothing outruns the wall*. The three rules came off axiom 6's flag on Dec 18, 2026 (Brennan:
+"Take them off"; [AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)),
+so the flag now covers only why a pull is built from meetings with the neighbours.
 
 ## What it means
 
