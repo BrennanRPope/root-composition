@@ -22,6 +22,11 @@ without classical steps, then the rename to constructive reals. The Lean type is
 (`Computableℝ`), the same quotient built on Mathlib's real numbers, which the no-reals check forbids, so it is
 credited, not used. Coq's CoRN is the main constructive library outside Lean.
 
+**Dec 18, 2026: no choice on this page.** The type now takes its fractions from any ordered field,
+`BracketComputableReal α`, with `BracketComputableReal Rat` for the usual fractions. Every definition and proof on
+the page, the ring instance included, reaches only `propext` and `Quot.sound`; only core Lean's own fraction
+arithmetic, used when α is `Rat`, still reaches choice. The rename to constructive reals waits on Brennan's word.
+
 ## The picture
 
 ![Two builds of e, the series and compound interest, close in with different brackets that share a point at every step; glued, they are one number](figures/computable-reals.png)
@@ -37,13 +42,13 @@ among them, works over numbers without carrying equality proofs by hand.
 
 | Lean | Statement | Moves |
 |---|---|---|
-| `BracketComputableReal` | the quotient of brackets by ≈ | Lean's `Quotient` |
+| `BracketComputableReal α` | the quotient of brackets of α by ≈ (α any ordered field; `Rat` for fractions) | Lean's `Quotient` |
 | `sound`, `exact`, `mk_eq_mk_iff` | same computable real exactly when the brackets are equal | — |
 | `+`, `-`, `*` on computable reals | sums, negatives and products of classes | the congruences `add_congr`, `neg_congr`, `mul_congr` of page 9.2.5.4.3 |
 | `add_comm`, `add_assoc`, `add_zero`, `mul_comm`, `mul_assoc`, `mul_one`, `left_distrib`, `zero_mul`, `neg_add_cancel` | the ring laws with `=` | each is the bracket law of page 9.2.5.4.3 glued, or `bracket_ring` |
-| `instance : Lean.Grind.CommRing BracketComputableReal` | computable reals are a commutative ring in core Lean's sense | — |
-| `ComplexNumber` | `Cx BracketComputableReal`: complex numbers whose parts are numbers | the shared record of page 7.2.2 |
-| `Coe Bracket BracketComputableReal` | a bracket read as its computable real, `(x : BracketComputableReal)` | — |
+| `instance : Lean.Grind.CommRing (BracketComputableReal α)` | computable reals are a commutative ring in core Lean's sense | — |
+| `ComplexNumber α` | `Cx (BracketComputableReal α)`: complex numbers whose parts are numbers | the shared record of page 7.2.2 |
+| `Coe Bracket BracketComputableReal` | a bracket read as its computable real, `(x : BracketComputableReal Rat)` | — |
 | usage example | i · i = −1 for them, as a setting of page 7.2.2's `I_mul_I` | — |
 
 ## Cleanups made on the way

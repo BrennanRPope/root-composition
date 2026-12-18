@@ -383,7 +383,7 @@ end Generic
 open Trig in
 /-- **cos² t + sin² t = 1**: at every step, (first M terms of cos)² + (first M of sin)² sits in the cuts and is within
     2 · (2|t|)ᴹ/M! of 1, by **yield equal by close points at every step**. -/
-theorem cos_sq_add_sin_sq_equal_one (t : Rat) : (cos t : BracketComputableReal) * cos t + (sin t : BracketComputableReal) * sin t = 1 := by
+theorem cos_sq_add_sin_sq_equal_one (t : Rat) : (cos t : BracketComputableReal Rat) * cos t + (sin t : BracketComputableReal Rat) * sin t = 1 := by
   apply BracketComputableReal.sound
   apply yield_equal_by_close_points_at_every_step
   intro n ε hε

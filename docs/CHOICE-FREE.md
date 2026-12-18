@@ -196,6 +196,11 @@ their checked versions are in the library.
   worked checks at fractions (the slopes and areas of x and x² on 0 to 1) stay on the list, since core's fraction
   arithmetic reaches choice. Pages that called the box lemmas with bare numbers (9.2.5.4.38 and the move examples) now
   say "fraction" out loud. 18 names came off.
+- **Dec 18, 2026: computable reals over any ordered field.** Page 9.2.5.4.53's type takes its fractions as a
+  parameter, `BracketComputableReal α`, so the quotient, its sums and products and its commutative-ring instance reach
+  only `propext` and `Quot.sound`. `BracketComputableReal Rat` is the usual one; only core's fraction arithmetic under
+  it still reaches choice. All 38 of the page's names came off. The plan's rename to constructive reals waits on
+  Brennan's word.
 - **Next:** the numbers moved onto the fractions, page by page, starting with the brackets (page 9.2.5.4.3); the few
   facts that are about `Rat` itself (`Rat.ceil`, `Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
