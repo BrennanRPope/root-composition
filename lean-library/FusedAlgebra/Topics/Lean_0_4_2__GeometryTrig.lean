@@ -74,7 +74,10 @@ theorem gnomon_lift (n : Nat) : circ n n + 1 = (n + 1) * (n + 1) := circ_lift' n
 /-- Pythagoras by the "bride's chair": the square on a + b holds the tilted square on c and
     four right triangles of area ab/2. Given that area count, c² = a² + b². -/
 theorem pythagoras_from_areas (a b c : Int) (h : (a + b) * (a + b) = c * c + 2 * a * b) :
-    c * c = a * a + b * b := by grind
+    c * c = a * a + b * b := calc
+  c * c = c * c + 2 * a * b - 2 * a * b := by constructive_ring
+  _ = (a + b) * (a + b) - 2 * a * b := by rw [h]
+  _ = a * a + b * b := by constructive_ring
 
 /-- the right triangle 1 + x·i: combining two of them by the circle operation multiplies squared hypotenuses,
     (1 + x²)(1 + y²) = (1 − xy)² + (x + y)²; its new slope is (x + y)/(1 − xy) -/
@@ -105,9 +108,12 @@ theorem angle_addition (c1 s1 c2 s2 : Int) :
 theorem unit_circle_closed (c1 s1 c2 s2 : Int)
     (h1 : c1 * c1 + s1 * s1 = 1) (h2 : c2 * c2 + s2 * s2 = 1) :
     (c1 * c2 - s1 * s2) * (c1 * c2 - s1 * s2) + (c1 * s2 + s1 * c2) * (c1 * s2 + s1 * c2) = 1 := by
-  have h := norm_mul 0 1 c1 s1 c2 s2
-  unfold norm mre mu at h
-  grind
+  -- norms multiply (the number plane's norm_mul at k = 0, q = 1), and both norms are 1
+  calc (c1 * c2 - s1 * s2) * (c1 * c2 - s1 * s2) + (c1 * s2 + s1 * c2) * (c1 * s2 + s1 * c2)
+      = norm 0 1 (mre 1 c1 s1 c2 s2) (mu 0 c1 s1 c2 s2) := by unfold norm mre mu; constructive_ring
+    _ = norm 0 1 c1 s1 * norm 0 1 c2 s2 := norm_mul 0 1 c1 s1 c2 s2
+    _ = (c1 * c1 + s1 * s1) * (c2 * c2 + s2 * s2) := by unfold norm; constructive_ring
+    _ = 1 := by rw [h1, h2]; constructive_ring
 
 /-- tangent addition is the landscape law at (0, 1): numerator x + y, denominator 1 − xy -/
 theorem tangent_addition (x y : Int) :

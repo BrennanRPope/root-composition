@@ -56,9 +56,10 @@ theorem constant_product (P V a b : Int) (hPV : P * V ≠ 0) :
 /-- on a field the partner change is the circle inverse −a/(1 + a) -/
 theorem boyle_partner {K : Type} [Lean.Grind.Field K] (a b : K) (ha : 1 + a ≠ 0)
     (h : circ a b = 0) : b = circInv a := by
-  have h1 : b * (1 + a) = -a := by unfold circ at h; grind
+  have h1 : b * (1 + a) = -a := calc b * (1 + a) = circ a b - a := by unfold circ; constructive_ring
+    _ = -a := by rw [h]; constructive_ring
   unfold circInv
-  grind
+  exact OrderedFieldFacts.eq_div_of_mul_eq ha h1
 
 /-- pressure gains combine at k = +1 while the matching volume losses combine at k = −1:
     if (1 + a)(1 − d₁) = 1 and (1 + b)(1 − d₂) = 1 then the totals match the same way -/
@@ -74,7 +75,10 @@ theorem boyle_gain_loss (a b d1 d2 : Int) (h1 : (1 + a) * (1 - d1) = 1) (h2 : (1
     (the square's gnomon equals the cube's layers) -/
 theorem kepler_third (t α : Int) :
     (1 + t) * (1 + t) = (1 + α) * (1 + α) * (1 + α) ↔ circ t t = circ (circ α α) α := by
-  rw [← circ_lift, ← circ_lift, ← circ_lift]; omega
+  rw [← circ_lift, ← circ_lift, ← circ_lift]
+  constructor
+  · intro h; exact Int.le_antisymm (by constructive_linarith) (by constructive_linarith)
+  · intro h; rw [h]
 
 /-- four times as far out, eight times as long a year -/
 example : (1 + 7) * (1 + 7) = (1 + 3) * (1 + 3) * (1 + 3) := by decide
@@ -135,7 +139,16 @@ theorem field_lens (P1 d P2 : Int) (h : d * P1 = 1) : circK (-d) P1 P2 = P1 :=
 theorem parallel_is_inverted_addition {K : Type} [Lean.Grind.Field K] (R S : K)
     (hR : R ≠ 0) (hS : S ≠ 0) (hRS : R + S ≠ 0) :
     (R * S / (R + S)) * (R⁻¹ + S⁻¹) = 1 := by
-  grind
+  have e1 := OrderedFieldFacts.mul_inv_cancel R hR
+  have e2 := OrderedFieldFacts.mul_inv_cancel S hS
+  -- the two reciprocals share the denominator R·S: 1/R + 1/S = (R + S)/(R·S)
+  have hsum : R⁻¹ + S⁻¹ = (R + S) * (R⁻¹ * S⁻¹) := calc
+    R⁻¹ + S⁻¹ = (R * R⁻¹) * S⁻¹ + (S * S⁻¹) * R⁻¹ := by rw [e1, e2]; constructive_ring
+    _ = (R + S) * (R⁻¹ * S⁻¹) := by constructive_ring
+  calc (R * S / (R + S)) * (R⁻¹ + S⁻¹) = (R * S / (R + S) * (R + S)) * (R⁻¹ * S⁻¹) := by
+        rw [hsum]; constructive_ring
+    _ = (R * R⁻¹) * (S * S⁻¹) := by rw [OrderedFieldFacts.div_mul_cancel hRS]; constructive_ring
+    _ = 1 := by rw [e1, e2]; constructive_ring
 
 /-- the resistor ladder (1 Ω in series, then 1 Ω across, repeated): one section sends a load
     Z = n/d to 1 + Z/(1 + Z) = (2n + d)/(n + d) -/
@@ -162,12 +175,20 @@ theorem ladder_fib (n : Nat) : ladder (n + 1) = (fib (2 * n + 2), fib (2 * n + 1
     rw [show ladderStep (ladder n) = ladder (n + 1) from rfl, ih]
     simp only [ladderStep, fib]
     simp only [Prod.mk.injEq]
-    constructor <;> grind
+    constructor <;> first | trivial | constructive_ring
 
 /-- the walls of one section are its fixed points: Z = (1 + 2Z)/(1 + Z) ⇔ Z² = Z + 1,
     the golden ratio and −1/golden ratio (two real walls) -/
 theorem ladder_walls (n d : Int) : (2 * n + d) * d = n * (n + d) ↔ n * n = n * d + d * d := by
-  constructor <;> intro h <;> grind
+  constructor
+  · intro h
+    calc n * n = n * (n + d) - n * d := by constructive_ring
+      _ = (2 * n + d) * d - n * d := by rw [h]
+      _ = n * d + d * d := by constructive_ring
+  · intro h
+    calc (2 * n + d) * d = n * d + d * d + n * d := by constructive_ring
+      _ = n * n + n * d := by rw [h]
+      _ = n * (n + d) := by constructive_ring
 
 /-- every ladder value sits on the hyperbola n² − nd − d² = −1, which hugs the golden wall:
     so Z² − Z − 1 = −1/d² and the ladder walks into the wall -/
@@ -175,6 +196,6 @@ theorem ladder_hyperbola (k : Nat) : (ladder k).1 * (ladder k).1 - (ladder k).1 
     - (ladder k).2 * (ladder k).2 = -1 := by
   induction k with
   | zero => decide
-  | succ k ih => simp only [ladder, ladderStep]; grind
+  | succ k ih => simp only [ladder, ladderStep]; rw [← ih]; constructive_ring
 
 end SimpleLaws

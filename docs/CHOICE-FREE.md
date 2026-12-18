@@ -401,6 +401,14 @@ their checked versions are in the library.
   `constructive_linarith` with `%` facts reaches choice too, so those steps use `Nat.mod_mod_of_dvd` and `Nat.div_add_mod`.
   Page 0.1.2's two order-matters identities are written out by hand (no noncommutative prover yet; `Lean.Grind.Ring.mul_neg`
   reaches choice). 93 names came off (4005 to 3911 with the deletions merged from main).
+- **Dec 18, 2026: pages 0.2.2, 0.2.3, 0.3.2, 0.3.3 and 0.4.2 without choice.** The `fuse` facts on page 0.2.2 use
+  core's whole-number facts (`Nat.add_max_add_right`, `Nat.add_sub_cancel`); the rung shapes on page 0.2.3 clear
+  denominators with `OrderedFieldFacts.div_mul_cancel`; page 0.3.3's base-two climb is nested induction. Gregory's
+  sums and the circle's real points on page 0.3.2 are now generic over the ordered-field bundle (Machin's digits stay
+  at the fractions), with a new zero product property, `OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero`. The
+  sign facts `neg_one_pow_even` and `neg_one_pow_odd` (page 9.2.5.4.1) now hold in any commutative ring. Callers on
+  pages 9.2.5.4.11, 9.2.5.4.12 and 9.2.5.4.36 name the fractions where a bare `1 / 5` would read as a whole number.
+  32 names came off (3911 to 3879).
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

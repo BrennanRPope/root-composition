@@ -34,20 +34,27 @@ open Bracket Moves.ProofGolf.Alternating
 
 /-! ## Shared pieces -/
 
+section RingSigns
+variable {α : Type} [Lean.Grind.CommRing α]
+
+/-- Signs alternate: (−1)^(2n) = 1. A ring fact, so it holds in any commutative ring, the fractions included. -/
+theorem neg_one_pow_even : ∀ n : Nat, ((-1 : α)) ^ (2 * n) = 1
+  | 0 => Lean.Grind.Semiring.pow_zero _
+  | n + 1 => by
+    rw [show 2 * (n + 1) = 2 * n + 1 + 1 by rw [Nat.mul_succ], view_as_power_with_one_factor_split_off,
+      view_as_power_with_one_factor_split_off, neg_one_pow_even n]; constructive_ring
+
+/-- Signs alternate: (−1)^(2n+1) = −1. -/
+theorem neg_one_pow_odd (n : Nat) : ((-1 : α)) ^ (2 * n + 1) = -1 := by
+  rw [view_as_power_with_one_factor_split_off, neg_one_pow_even n]; constructive_ring
+
+end RingSigns
+
 section Generic
 open Lean.Grind
 variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
   [DecidableLE α] [OrderedFieldFacts.WholeNumbersUnbounded α]
 attribute [local instance] Semiring.natCast Ring.intCast OrderedFieldFacts.decEqOfDecLE
-
-
-theorem neg_one_pow_even : ∀ n : Nat, ((-1 : α)) ^ (2 * n) = 1
-  | 0 => OrderedFieldFacts.pow_zero _
-  | n + 1 => by
-    rw [show 2 * (n + 1) = 2 * n + 1 + 1 by constructive_linarith, view_as_power_with_one_factor_split_off, view_as_power_with_one_factor_split_off, neg_one_pow_even n]; constructive_linarith
-
-theorem neg_one_pow_odd (n : Nat) : ((-1 : α)) ^ (2 * n + 1) = -1 := by
-  rw [view_as_power_with_one_factor_split_off, neg_one_pow_even n]; constructive_linarith
 
 /-- Terms that never grow are smaller further on. -/
 theorem antitone_of_step (a : Nat → α) (hdec : ∀ i, a (i + 1) ≤ a i) {n m : Nat} (h : n ≤ m) : a m ≤ a n := by
