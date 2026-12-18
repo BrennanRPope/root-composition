@@ -18,6 +18,10 @@ What a turn means depends on the number system, and each system is one slice of 
 
 In each slice an element x is the point (1, x), composing multiplies the points, and the answer is the slope of the new ray, where it crosses the line re = 1; the grey curves are the points of equal size, circles in the complex plane and hyperbolas in the split plane and on the own rule. On the own rule the product stays on the line re = 1, and what multiplies is the stretch 1 + k·a, the side of the grid of picks in [axiom 1](docs/AXIOMS.md). The four slices are the planes (k, d) of one family, (a + b + k·ab)/(1 − d·ab). The last panel is the quaternions, where an element is 1 + u with u a vector: composing gives (u + v + u × v)/(1 − u·v), the complex rule along one axis, but with α about one axis and β about another, the cross term u × v makes a ∘ b and b ∘ a differ, so order matters and turns no longer simply add.
 
+![The same compose in Cartesian coordinates: a square grid and its image under composing with a, a turn and stretch in the complex plane, a boost in the split plane, a shear in the dual plane, and a shear with a stretch on the own rule](topics/0__trunk/0_1_9__aggregate/grids.png)
+
+The same row in Cartesian coordinates. Composing with a multiplies every point of the plane by (1, a), so it is one linear map, and a square grid goes to a grid of parallelograms. The slice decides the map's shape: a turn and stretch in the complex plane, a boost along the light lines in the split plane, a shear in the dual plane, and on the own rule a shear with the vertical stretched by 1 + k·a. The shaded square and the arrow b are carried through it to a ∘ b. Polar coordinates show why the operation is simple; Cartesian coordinates show what it does to the plane.
+
 - **Compose:** a ∘ b; add the arrows: turns add, sizes multiply.
 - **Undo:** −a/(1 + k·a); the arrow back to turn 0, so the product is the value 0.
 - **Aggregate:** fold ∘ over x₁ … xₙ; a walk, one turn per element, with the value read once at the end.

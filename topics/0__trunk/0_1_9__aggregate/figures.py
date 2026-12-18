@@ -5,7 +5,8 @@
 - geometry.png: compose, undo, aggregate and decompose, each as turns of a point beside its equation;
 - core.png: panel 1 of geometry.png drawn large;
 - hyperpolar.png: the operations as adding arrows of turn and log size, with each slice's read-back (opens the README);
-- slices.png: the same compose in the complex, split, dual and own-rule planes, and in quaternion space.
+- slices.png: the same compose in the complex, split, dual and own-rule planes, and in quaternion space;
+- grids.png: the same compose in Cartesian coordinates, as what composing with a does to a whole square grid.
 
 Run: python3 figures.py
 """
@@ -413,3 +414,38 @@ axq.set_title(f"quaternion: turns in 3D\na ∘ b = (a + b + a×b)/(1 − a·b); 
               fontsize=10.5, loc="left")
 fig6.tight_layout()
 save_small(fig6, HERE / "slices.png", dpi=100, bbox_inches="tight")
+
+# Figure 7 (grids.png): the Cartesian row. Composing with a multiplies every point (x, y) of the plane by the
+# point (1, a), a linear map, so a square grid goes to a grid of parallelograms. The slice decides the map's shape:
+# a turn and stretch (complex), a boost along the light lines (split), a shear (dual), and on the own rule a shear
+# plus a stretch of the vertical by 1 + k·a. The unit square (shaded) and the point (1, b) are followed through it.
+fig7, axs7 = plt.subplots(1, 4, figsize=(18, 4.9))
+gs = [i * 0.25 for i in range(-4, 9)]
+for ax, (name, k, d, read, c) in zip(axs7, SLICES):
+    a_, b_ = read(al), read(be)
+    pa = (1.0, a_)
+    f = lambda q: mul(pa, q, k, d)
+    for g in gs:
+        line_h = [(x * 0.05 - 1.0, g) for x in range(61)]
+        line_v = [(g, y * 0.05 - 1.0) for y in range(61)]
+        for ln in (line_h, line_v):
+            ax.plot([q[0] for q in ln], [q[1] for q in ln], color="#e4e4e4", lw=0.8, zorder=0)
+            im_ = [f(q) for q in ln]
+            ax.plot([q[0] for q in im_], [q[1] for q in im_], color=c, lw=0.7, alpha=0.45, zorder=1)
+    sq = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0)]
+    ax.fill([q[0] for q in sq], [q[1] for q in sq], color="#cccccc", alpha=0.35, zorder=1)
+    sq2 = [f(q) for q in sq]
+    ax.fill([q[0] for q in sq2], [q[1] for q in sq2], color=c, alpha=0.25, zorder=2)
+    pb = (1.0, b_); pab = f(pb)
+    ax.annotate("", pb, (0, 0), arrowprops=dict(arrowstyle="->", color="#2e8b57", lw=2))
+    ax.annotate("", pab, (0, 0), arrowprops=dict(arrowstyle="->", color="#c0392b", lw=2.4))
+    ax.text(pb[0] + 0.06, pb[1] - 0.06, "b", color="#2e8b57", fontsize=10)
+    ax.text(pab[0] + 0.06, pab[1], "a ∘ b", color="#c0392b", fontsize=10)
+    ax.axhline(0, color="#bbbbbb", lw=1, zorder=0); ax.axvline(0, color="#bbbbbb", lw=1, zorder=0)
+    ax.set_aspect("equal"); ax.set_xlim(-0.6, 2.0); ax.set_ylim(-0.6, 2.0)
+    ax.set_xlabel("x"); ax.set_ylabel("y")
+    what = {"complex": "turn and stretch", "split": "boost", "dual": "shear", "own": "shear and stretch"}[
+        name.split(",")[0].split()[0]]
+    ax.set_title(f"{name.split(':')[0]}\ncompose with a = {a_:.2f}: a {what}", fontsize=10.5, loc="left")
+fig7.tight_layout()
+save_small(fig7, HERE / "grids.png", dpi=100, bbox_inches="tight")
