@@ -40,7 +40,7 @@ No observations are used. The comparisons are with known lattice and continuum m
 
 ## Assumptions
 
-- The axioms as on docs/AXIOMS.md at Dec 2, 05:48, read as on the critical-point page, with one change: a clock may be any complex value, not only a unit one (axiom 6).
+- The axioms as on docs/AXIOMS.md at Dec 2, read as on the critical-point page, with one change: a clock may be any complex value, not only a unit one (axiom 6).
 - Link costs tried: |ψᵢ − ψⱼ|²/2 (F1); the log-ratio and symmetric ratio costs (F2); |ψᵢ − ψⱼ|²/2 plus the unproven λ/4·(|ψ|² − 1)² (F3 to F5).
 - F1: lossless x = 2 dynamics on 12³ cells, time step 0.05, 400 time units, energy started in waves with squared lattice wave number below 0.6, "short waves" above 3.
 - F2: fairness and the split checked on a random 6³ net; the relaxation on a 41 × 41 slice with the turn pattern of one kept turn held fixed.

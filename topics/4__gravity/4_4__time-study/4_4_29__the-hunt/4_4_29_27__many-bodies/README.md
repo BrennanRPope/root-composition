@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.27-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 4.2 (gravity) · **forced fit**
 
-> Brennan, Dec 1, 2026, 23:56, on testing the exponential clock with more than one body: "Well, let's just start. I think starting with two makes sense and then just kind of working our way up." Then, on Charles Misner's critique of Yilmaz's theory, which uses the same metric: "you can read his critique ... and see if he's got any recommended setups." Background: the exponential clock and rulers had just gone in as a flagged patch (C74), and the throat page (4.4.29.26) tested a single body. The metric is Yilmaz's, and the famous objection to Yilmaz's theory is Misner's: in it, he argued, nothing can move.
+> Brennan, Dec 1, 2026, on testing the exponential clock with more than one body: "Well, let's just start. I think starting with two makes sense and then just kind of working our way up." Then, on Charles Misner's critique of Yilmaz's theory, which uses the same metric: "you can read his critique ... and see if he's got any recommended setups." Background: the exponential clock and rulers had just gone in as a flagged patch (C74), and the throat page (4.4.29.26) tested a single body. The metric is Yilmaz's, and the famous objection to Yilmaz's theory is Misner's: in it, he argued, nothing can move.
 
 **Result. Misner's objection misses us, but two and three bodies move correctly only if each body's pull is weighted by the clock rate where it sits.**
 
@@ -52,7 +52,7 @@ The check integrates the EIH equations with the switch s, after confirming the c
 
 ## Assumptions
 
-- The exponential clock and rulers (the flagged patch C74, since retired, Dec 2, 04:28, after the spin check; see [AXIOMS.md](../../../../../docs/AXIOMS.md) section 6) give the test-body motion.
+- The exponential clock and rulers (the flagged patch C74, since retired, Dec 2, after the spin check; see [AXIOMS.md](../../../../../docs/AXIOMS.md) section 6) give the test-body motion.
 - The linear part of gravity, moving and accelerating sources with retardation, is assumed to be linearized general relativity's, which the ringing sync (4.4.29.23) would have to supply; nothing here derives it.
 - Bodies are points; no spin, no tides, no radiation reaction (2.5PN), no 2PN terms.
 - "Bare" means each body's field is built from its mass alone; "clock-weighted" multiplies it by e^(−U) at the body, kept to first order.

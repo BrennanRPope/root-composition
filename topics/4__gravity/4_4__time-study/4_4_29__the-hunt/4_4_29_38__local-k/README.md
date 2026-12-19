@@ -16,7 +16,7 @@ and not among them.
 
 *Dec 3, 2026.* After the smoke ring died on the clock net (4.4.29.36), the next idea on the table was to let k vary from
 place to place, each cell carrying its own k, and see whether that gives the net a curve and gives particles something
-to hold on to. Brennan: "Try local k". This page asks three things: (1) how two cells with different k combine, and
+to hold on to. This page asks three things: (1) how two cells with different k combine, and
 whether that rule is forced or picked by hand; (2) whether k should move with the clock, and how; (3) whether rings,
 grey dips and waves last when k is local. It changes no axiom. The axioms are listed only on
 [AXIOMS.md](../../../../../docs/AXIOMS.md).

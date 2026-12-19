@@ -1,7 +1,7 @@
 # Moves waits for the maintainer's review
 
 **What this is.** A short list for Brennan to read through, so he can check that the moves stay clean and easy to
-follow. It lists the moves promoted and the candidates added since move set 1.0 (Dec 10, 2026, 9:33 PM, the last time
+follow. It lists the moves promoted and the candidates added since move set 1.0 (Dec 10, 2026, the last time
 he settled the set). Each entry has the move's name, one plain sentence, a tiny example and its use count. Brennan,
 Dec 11, 2026: "I do want to review them at some point so I can make sure the moves are clean and human grokkable."
 Kept by hand, except the Uses column. The full register, with exact Lean examples and live use counts, is the table on
@@ -99,7 +99,7 @@ Moves added after this review start a new list here.
 ## Review round 2, Dec 14, 2026
 
 Brennan went through the second list (the area rules from the Γ work, the older candidates and the names that came
-before the naming rules) and said "Yes" to sending his verdicts (Dec 14, 2026, 7:13 AM CT). All five landings are on
+before the naming rules) and said "Yes" to sending his verdicts (Dec 14, 2026). All five landings are on
 main (Dec 14, 2026), so every move in this table has his verdict applied; the **Status** column says which landing
 carried it. A renamed move's Lean doc comment keeps a "Was:" line
 with its old name.
@@ -208,7 +208,7 @@ now has a "Standard terms" line (the term in each discipline) and a "Was" line w
 - Sentences: can each be read without the Lean?
 - Overlaps: yield fits and yield fills (Euler) rest on the same count. Done (Dec 11): fills is now built on
   fits, and both names stay for now.
-- Renamed on review (Dec 12): zoom → **view as scaled**. Made per direction (Dec 11, 10:10 PM CT, call: "putting in different directions of scaling. As parameters, maybe. Not just one value"; "Yeah, that seems right"): `view_as_scaled` takes the dials k and k′ and the scale s, each a vector over any index type ι (any number of directions; a scale of the wrong size doesn't type-check, his 10:12 PM ask) (k′ i · s i = k i), and values a, b; returns each part s i·(a i ◯[k i] b i) = (s i·a i) ◯[k′ i] (s i·b i). Settings in its doc comment: uniform scaling (constant s, `view_as_scaled_uniform`) and zoom (one number, `view_as_scaled_one_number`; example 2·(a ◯[6] b) = (2a) ◯[3] (2b)). Mathlib: `Matrix.diagonal`, `Matrix.mulVec_diagonal`, `Pi.mul_apply`.
+- Renamed on review (Dec 12): zoom → **view as scaled**. Made per direction (Dec 11, call: "putting in different directions of scaling. As parameters, maybe. Not just one value"; "Yeah, that seems right"): `view_as_scaled` takes the dials k and k′ and the scale s, each a vector over any index type ι (any number of directions; a scale of the wrong size doesn't type-check, his 10:12 PM ask) (k′ i · s i = k i), and values a, b; returns each part s i·(a i ◯[k i] b i) = (s i·a i) ◯[k′ i] (s i·b i). Settings in its doc comment: uniform scaling (constant s, `view_as_scaled_uniform`) and zoom (one number, `view_as_scaled_one_number`; example 2·(a ◯[6] b) = (2a) ◯[3] (2b)). Mathlib: `Matrix.diagonal`, `Matrix.mulVec_diagonal`, `Pi.mul_apply`.
 - Overlaps: done (Dec 12, his word): the mirror about half and swizzle are one move, view as mirrored, for any number of parts. The mirror about half (was flip) is the step in Cantor and Russell; the halting problem uses plain "not". The flip may stand
   as the operation's own move or fold into the diagonal's examples.
 - Overlaps: yield power curve above tangent line proves a curve is above a line; yield bound by line (Jensen) averages points that are

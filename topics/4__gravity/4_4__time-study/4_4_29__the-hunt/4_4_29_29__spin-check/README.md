@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.29-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 4.2 (gravity) · **forced fit**
 
-> Brennan, Dec 2, 2026, 03:12, on the throat page's ringdown coming out about 4% below Einstein's: "Yeah, let's do the spin check. I think that's a good plan." Then, at 03:18, "yes" to reading the signal with our own equations, since LIGO's mass was fitted with Einstein's and might be off. Then, at 03:20, a standing rule for every test: compare against what was observed, not against numbers another theory already inferred. Background: the exponential clock and rulers went in as a flagged patch (C74), and the throat page ([4.4.29.26](../4_4_29_26__the-throat/README.md)) tested it without spin. GW250114's remnant spins at 0.68, so the non-spinning number was only a first look.
+> Brennan, Dec 2, 2026, on the throat page's ringdown coming out about 4% below Einstein's: "Yeah, let's do the spin check. I think that's a good plan." Then, at 03:18, "yes" to reading the signal with our own equations, since LIGO's mass was fitted with Einstein's and might be off. Then, at 03:20, a standing rule for every test: compare against what was observed, not against numbers another theory already inferred. Background: the exponential clock and rulers went in as a flagged patch (C74), and the throat page ([4.4.29.26](../4_4_29_26__the-throat/README.md)) tested it without spin. GW250114's remnant spins at 0.68, so the non-spinning number was only a first look.
 
 **Result. Spin doesn't close the ringdown gap; it widens it, from about 4% to about 15%. Reading the signal with our metric can't rescue it either: our hole rings out about a third too fast whatever its mass and spin, and mass cancels out of that number.**
 
@@ -55,7 +55,7 @@ As logs, Einstein's clock is −2U − U³/6 and the exponential's −2U: they a
 
 ## Raw or unproven: what each comparison stands on
 
-the project's rule (Dec 2, 2026, 03:20): compare against observations, not against numbers another theory already inferred, and say so where we can't.
+the project's rule (Dec 2, 2026): compare against observations, not against numbers another theory already inferred, and say so where we can't.
 
 | Comparison | What it stands on | Raw or unproven |
 |---|---|---|
@@ -65,11 +65,11 @@ the project's rule (Dec 2, 2026, 03:20): compare against observations, not again
 | Remnant spin 0.68 | LVK's Einstein-based reading; used for the tone, not for the cycles test | unproven |
 | Sgr A* shadow δ | the EHT's ring-to-shadow calibration, built from Kerr simulations | unproven |
 
-The raw version is a fit of the public GW250114 strain itself: damped sinusoids after the peak, with no theory assumed, giving f and τ directly. That is a larger job and waits with the maintainer's approval.
+The raw version is a fit of the public GW250114 strain itself: damped sinusoids after the peak, with no theory assumed, giving f and τ directly. That is a larger job and waits for the maintainer's approval.
 
 ## Assumptions
 
-- The exponential clock and rulers (C74, flagged when this was written and retired on this page's result, Dec 2, 04:28), isotropic coordinates.
+- The exponential clock and rulers (C74, flagged when this was written and retired on this page's result, Dec 2), isotropic coordinates.
 - **The spinning metric is the Newman–Janis recipe in Azreg-Aïnou's form**, applied in the coordinates where the exponential metric has g_tt g_rr = −1. It is not derived from the axioms, and a different spinning extension would change the numbers near the throat. It matches Kerr when fed Schwarzschild, and general relativity's frame dragging far away. The ruler bound c ≥ 1/3 doesn't use it.
 - Ringdown in the eikonal limit (light-ring frequency and Lyapunov exponent), scaled to ℓ = 2 by the zero-spin WKB ratio. That is good to a few percent of the shift, not exact. No field equation for perturbations is used (the axioms don't give one yet). As on the throat page, the ringing is that of a test field.
 - Equal treatment of mass in both models when comparing at "the same mass": the mass seen far away.

@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.32-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 3.1 (why quantum needs i)
 
-> Brennan, Dec 2, 2026, 05:25, right after swapping axiom 2's bare count for a flagged axiom 6, "values are complex" (replaced at 05:48, see What it means): "Let's try to derive the complex numbers axiom". Background: axiom 6 pays twice. Complex 2×2 values give one time and three space directions (0.4.4 G3; C47), and quantum's amplitudes are complex (C61). A flag means it is a patch until something else forces it. The rungs it has to beat are the other division numbers: real, quaternion, octonion.
+> Brennan, Dec 2, 2026, right after swapping axiom 2's bare count for a flagged axiom 6, "values are complex" (replaced at 05:48, see What it means): "Let's try to derive the complex numbers axiom". Background: axiom 6 pays twice. Complex 2×2 values give one time and three space directions (0.4.4 G3; C47), and quantum's amplitudes are complex (C61). A flag means it is a patch until something else forces it. The rungs it has to beat are the other division numbers: real, quaternion, octonion.
 
 **Result. Up to two readings, the other axioms pick the complex rung. Octonions break the operation's grouping, a∘(b∘c) = (a∘b)∘c, which axiom 1 has (C01, Lean). Reals have no quarter turn of their own, and if each cell carries its own, two cells hold a joint record that half of no cell can read. Quaternions do have quarter turns, but a pair of quaternion cells has only a real centre, so no quarter turn can be shared by both cells and left alone by every local turn. The clock axioms ask for exactly that shared turn: energy is a turning rate (C70) and each point keeps its own zero (axiom 2) give one quarter turn J per system (3.1.8), and sync (axiom 3) makes neighbouring J's agree. Only complex numbers can hold it, and then local tomography, the known route to complex quantum theory, comes out instead of being put in. The two readings still assumed: the turns at a cell are multiplications by its values, and two cells combine as a product. On Brennan's word (05:48) those two readings replaced "values are complex" as flagged axioms 6 and 7, so complex values are now a derived result.**
 
@@ -41,7 +41,7 @@ What the Lean doesn't do, kept as checked: that local reads of two synced comple
 
 - Complex values are no longer a free choice among four. Given the two readings, axioms 1 to 3 pick them, so one fact is backed by three separate pressures: grouping, the clock's quarter turn, and sync.
 - It ties the two jobs "values are complex" was holding, 3 + 1 and quantum's i, to the same cause: the shared quarter turn.
-- **What changed (Dec 2, 05:48).** Brennan: "remove the axiom of use complex numbers because it doesn't really read like an axiom, and then put in place of that axiom the 2 things we found that would make it fall right out." So "values are complex" left the axioms, and the two readings went in as flagged axioms 6 (turns at a cell are multiplications by its values) and 7 (two cells combine as a product). Complex values, and with them the 1 + 3, are now a core result checked numerically (C82; docs/AXIOMS.md section 2.9). The next release is a minor version.
+- **What changed (Dec 2).** Brennan: "remove the axiom of use complex numbers because it doesn't really read like an axiom, and then put in place of that axiom the 2 things we found that would make it fall right out." So "values are complex" left the axioms, and the two readings went in as flagged axioms 6 (turns at a cell are multiplications by its values) and 7 (two cells combine as a product). Complex values, and with them the 1 + 3, are now a core result checked numerically (C82; docs/AXIOMS.md section 2.9). The next release is a minor version.
 
 ## Raw or unproven
 
@@ -49,7 +49,7 @@ No observations are fitted. The experimental verdict against real quantum mechan
 
 ## Assumptions
 
-- The axioms as on docs/AXIOMS.md before Dec 2, 05:48, with the then axiom 6 (values are complex) set aside.
+- The axioms as on docs/AXIOMS.md before Dec 2, with the then axiom 6 (values are complex) set aside.
 - Reading 1: the turns available at a cell are multiplications by its values (now flagged axiom 6).
 - Reading 2: two cells combine as the real tensor product of their values (now flagged axiom 7).
 - Sync (axiom 3) is read as settling to exact agreement of neighbouring quarter turns.

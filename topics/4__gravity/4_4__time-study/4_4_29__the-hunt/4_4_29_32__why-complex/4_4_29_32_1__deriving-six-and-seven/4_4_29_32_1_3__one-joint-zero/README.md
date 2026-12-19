@@ -2,11 +2,11 @@
 
 # One joint zero: does axiom 2 give axiom 7?
 
-> Brennan, Dec 5, 2026, 02:17 UTC, in the main chat: "I just reset my usage and only have 8 hours, so please do your
-> best to advance all projects". Earlier, on what the axioms should ask (Dec 3, 21:19): "we wanna have assumptions that
+> Brennan, Dec 5, 2026, in the main chat: "I just reset my usage and only have 8 hours, so please do your
+> best to advance all projects". Earlier, on what the axioms should ask (Dec 3): "we wanna have assumptions that
 > require less".
 
-**Adopted (Dec 5, 02:51, Brennan: "Swap it"): axiom 7 now rests on these four rules.**
+**Adopted (Dec 5, Brennan: "Swap it"): axiom 7 now rests on these four rules.**
 
 **Result. Yes, given one reading of axiom 1: every record, of any size, is a value in one set with the one
 operation on it. If the pair has one zero, so that moving either cell's zero by a value moves the whole joint record by
@@ -197,7 +197,7 @@ from the operation and the other rules, or is each independent, with a counterex
    new readings can be traded for one: the joint's zero acts as a zero, which is axiom 2's own zero read on a meeting
    in full rather than in part. That trade is a proposal, not a change; no axiom has changed.
 
-**Round 13 (Dec 18): records are values, read from axiom 1.** Brennan, Dec 18, 12:13 CT, asked which axiom to try
+**Round 13 (Dec 18): records are values, read from axiom 1.** Brennan, Dec 18, asked which axiom to try
 to derive next: "7a, records are values". The axiom review (docs/axiom-review/README.md, item 4) had guessed that
 7a is axiom 1 read on meetings. The test: read a meeting of two cells as axiom 1's combined pick of their collections,
 and see how much of 7a comes out.

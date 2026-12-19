@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.33-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 6.2 (the granularity dial)
 
-> Brennan, Dec 2, 2026, 05:52, on a call, answering "Should I look for where your clock net's flow has its critical point?": "Yeah, I wanna just start over completely fresh, though. I don't even wanna look at the old stuff that we did because it was probably based on completely different assumptions." Background: the coarse-lattice reading ([4.4.29.31](../4_4_29_31__lovelock-assumptions/README.md), Dec 2) found that both open questions, fairness to sliding points and why particles span many cells, point at a critical point of the coarse-graining flow. So nothing here reuses earlier flow work: the net is built from docs/AXIOMS.md as it stood at 05:48 and nothing else.
+> Brennan, Dec 2, 2026, on a call, answering "Should I look for where your clock net's flow has its critical point?": "Yeah, I wanna just start over completely fresh, though. I don't even wanna look at the old stuff that we did because it was probably based on completely different assumptions." Background: the coarse-lattice reading ([4.4.29.31](../4_4_29_31__lovelock-assumptions/README.md), Dec 2) found that both open questions, fairness to sliding points and why particles span many cells, point at a critical point of the coarse-graining flow. So nothing here reuses earlier flow work: the net is built from docs/AXIOMS.md as it stood at 05:48 and nothing else.
 
 **Result. The clock net built from the axioms has exactly one critical point. Below it, growing the net drives every clock into agreement; above it, agreement dies out; at it, the coarse-graining flow stands still and agreement spans the whole net, however big. It sits at a temperature of about 2.23 (cost per cell about 3.1), within about 1% of the known critical point of the three-dimensional XY model, which is what the axioms turn out to build. Nothing was tuned and no heat bath was added: the net settles by itself, and its temperature is read off the clocks' own rates. Two things it does not give: the net would have to sit at that one cost per cell, and nothing yet puts it there; and in three dimensions the kept turns are lines, whose core stays one cell wide, so this gives wide correlations, not wide particles yet.**
 
@@ -37,7 +37,7 @@ No observations are used. The comparison is with known lattice mathematics (the 
 
 ## Assumptions
 
-- The axioms as on docs/AXIOMS.md at Dec 2, 05:48, read as in step 1: clocks are unit complex values; the link cost is 1 − cos; x = 2 with no loss.
+- The axioms as on docs/AXIOMS.md at Dec 2, read as in step 1: clocks are unit complex values; the link cost is 1 − cos; x = 2 with no loss.
 - The cells form a cubic grid with periodic edges. The axioms give three directions, not this grid; the critical temperature depends on the grid, the shape of the flow does not (universality).
 - Nets of 8³, 12³ and 16³ cells; runs of 500 time units to settle and 1000 to measure, one or two per point; time step 0.05.
 - Nothing here is proved in Lean; every number is from the runs.

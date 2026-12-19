@@ -238,7 +238,7 @@ stuff, I don't feel like does"), then put it back: "I'm actually thinking animat
 "a lotta times we were trying to prove things about flows". So animation is read here as proof moves: a tween is a
 deformation over time, an easing curve is a change of the clock, a blend is a weighted average. Round 1 covered the
 shader built-ins (GLSL, HLSL); this round is cameras, projections, geometry and animation, as engines and libraries
-such as Three.js offer them. His pick (Dec 10, 18:10, "let's build all 4"): slide, zoom, morph and unwrap are built
+such as Three.js offer them. His pick (Dec 10, "let's build all 4"): slide, zoom, morph and unwrap are built
 (below); the rest wait.
 
 **The picture.** A camera mostly does things we already have: moving, scaling and turning are lifts, the perspective

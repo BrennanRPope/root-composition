@@ -31,7 +31,7 @@ factor squared, as [4.1.1](../../../4_1_1__relativity/README.md) did on Nov 25: 
 velocity addition, the lean is hyperbolic, and the wall is exactly where the speed reaches light and the moving clock
 stops. On the real line the operation can only lean hyperbolically; a circle can't be kept. Two catches: the wall is
 light going one way only (the other way sits at infinity, which the operation never reaches either), and across the
-wall speeds pass light. A core result since Dec 4, 05:01, claim C114.
+wall speeds pass light. A core result since Dec 4, claim C114.
 
 **And the spin axis can point any way** (finding 6). A spin axis along the motion (a propeller) traces a clean helix;
 across it (a wheel, a Frisbee) traces loops, cusps or waves; any angle in between blends the two. That is Brennan's
@@ -440,7 +440,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
       on them. It needs: grains in time independent from tick to tick, the mass weight set to m times the grain, and
       the average taken over amplitudes. It breaks for grains fixed in space (only a limit), for a fixed grid (half
       empty), and for anything read off one placement.
-    - **Note for axiom 6 (added Dec 4, 19:57, Brennan: "Yes"; a pointer, the rule unchanged):** "This doesn't assume smooth space: steps may be
+    - **Note for axiom 6 (added Dec 4, Brennan: "Yes"; a pointer, the rule unchanged):** "This doesn't assume smooth space: steps may be
       grainy. Smoothness, if any, belongs to the average over possibilities, including where the grains fall; taken
       that way the built light-speed rule comes out exactly smooth at every scale (4.4.20.1, finding 18)." Axiom 6
       itself doesn't use smoothness, so the note is a pointer, not a change to the rule.

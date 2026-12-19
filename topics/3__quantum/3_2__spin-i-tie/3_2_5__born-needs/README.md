@@ -2,7 +2,7 @@
 
 **Tree [3.2.5-O](../../../../docs/TREE.md)** · open · 3 Quantum › 3.2 Spin and i · also at 3.3
 
-**Not versioned, not proved in Lean, not pushed.** Brennan said "Yes" on Nov 28 to testing whether the Born square
+**Not versioned, not proved in Lean, not pushed.** on Nov 28 to testing whether the Born square
 (odds = |amplitude|², from `../../../4__gravity/4_4__time-study/4_4_2__one-equation/4_4_2_2__born/`) needs the anticommuting sign, or any two axes where order matters.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **5 of 5 pass** (seconds; numpy). Numbers in

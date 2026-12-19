@@ -16,7 +16,7 @@ On the four standard ones, the moves help in two (the geometric series and Cauch
 ways, and as sizes multiplying) and help nowhere in two (AM–GM, √2). Those two name the moves we are missing. Cauchy–
 Schwarz in moves is also longer than the plain proof, which names a third missing move.
 
-**Round 2 (Dec 10, later): the three missing moves are built, and they close all three gaps.** Brennan: "Both" (build
+**Round 2 (Dec 10, later): the three missing moves are built, and they close all three gaps.** (build
 the missing moves, then hull, push and bisect). With **drop**, **discriminate** and **descent**, AM–GM goes from no
 move to one line, as short as the plain proof; √2 goes from no move to 9 lines against the plain 16; Cauchy–Schwarz
 becomes split, relative turn, drop (3 lines; the plain proof is still 1). Push, from 9.2.5.1, also turns one of the
@@ -26,7 +26,7 @@ Later the same day drop became **yield part bound** and discriminate **yield bou
 discriminant**, under the naming scheme on [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft); the old Lean names stay as aliases.
 
 **Round 3 (Dec 10, later): Gauss–Lucas is proved in moves, and the fundamental theorem's leash is proved in its size
-form.** Brennan: "Do those two." Gauss–Lucas (critical points lie in the hull of the roots) is split, hull, read,
+form.** Gauss–Lucas (critical points lie in the hull of the roots) is split, hull, read,
 with one new candidate move for the case where the critical point is itself a root. For the fundamental theorem, the
 top term wins on a big circle and keeps the polynomial within 45° of zⁿ, now proved from the coefficients; what is
 still a hypothesis is turning that 45° bound into the whole-number angle readings morph counts. See
@@ -49,7 +49,7 @@ first try in moves was longer than the plain proof (7 lines), which pointed at a
 slanted floor, **yield bound by line** (new candidate). With it Jensen is one line of setup and one of arithmetic. See
 [Round 6](#round-6-jensens-inequality-dec-10).
 
-**Round 7 (Dec 11): Rouché now counts zeros, not just turns.** Brennan: "Let's work on the rouche proof now". The
+**Round 7 (Dec 11): Rouché now counts zeros, not just turns.** The
 missing link was the argument principle, built here for a polynomial given by its roots: directions add when you
 multiply, so a polynomial turns once round a loop for every root inside. With it, Rouché's leash gives "same number
 of roots inside", and "no turns at the edge, so no root inside" is a theorem. One new candidate, **yield winding number of product equal sum of winding numbers**.

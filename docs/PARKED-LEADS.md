@@ -5,7 +5,7 @@ forgotten. A second section at the end keeps the older math explorations he shel
 and says what brings it back. Parked means kept, not dropped: every page stays as written, its checks and Lean still
 run, and nothing was moved or deleted. Linked from the [parked section of the leads list](LEADS.md#parked-physics-leads-dec-16-2026).
 
-His words: "Park them" (Dec 16, 2026, 12:32 AM CT), on the plan drawn from the Dec 8 to Dec 16 reviews; then, on a call
+His words: "Park them" (Dec 16, 2026), on the plan drawn from the Dec 8 to Dec 16 reviews; then, on a call
 the same morning, "I don't want to lose them. I don't want to forget them."
 
 **Why they were parked:** none of them yet makes a prediction someone could test. Many rest on knobs tuned by hand,

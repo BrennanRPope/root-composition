@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.33.3.1.1-O](../../../../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../../../../README.md) › [4.4.29.33 the critical point](../../../README.md) › [4.4.29.33.3 old and new](../../README.md) › [4.4.29.33.3.1 the wound turn](../README.md) · also at 6.2 (the granularity dial) · **hand-added rule**
 
-> Brennan, Dec 2, 2026, 20:04 UTC, after the wound-turn test showed that warm kept turns get past the old 12-cell freeze but always meet: "I think we need a way for the tangles to gain and lose threads as they move", then "Test it now", and at 20:04:52, "And they can roll".
+> Brennan, Dec 2, 2026, after the wound-turn test showed that warm kept turns get past the old 12-cell freeze but always meet: "I think we need a way for the tangles to gain and lose threads as they move", then "Test it now", and at 20:04:52, "And they can roll".
 
 **Result. Nothing lasts, and the test needs a hand-added rule. The axioms give threads (a meeting leaves one, it carries no sync, an outside trade breaks it: C98, C95), but a clock net has no records, so nothing in the axioms says which links are threads at a given moment. With the simplest such rule put in by hand (a tangle's core cuts the sync on the 4 links round it), letting threads slide along with the core changes almost nothing: the pairs meet within 1.5 times the baseline's time. Letting them roll (picked up ahead, dropped behind) makes each tangle drag a trail of cut links that holds it back: a pair 16 apart lives 2 to 2.4 times longer, and a pair half the box apart, which met at t ≈ 570, lasts until t ≈ 1 500. But the pull between opposite kept turns isn't touched, so every pair still meets. Cold, threads don't unstick a pair either.**
 

@@ -27,7 +27,7 @@ A **whirl** is a circular wave: each bit of rope moves in a small circle around 
 
 ## The sign the knot holds, from the loop theorem
 
-Brennan said go on spin ½ (Dec 1, 21:01), and the plan was to build it from two core theorems already proved: a turn
+Brennan said go on spin ½ (Dec 1), and the plan was to build it from two core theorems already proved: a turn
 held around a loop can't be synced away (4.4.29.18, `ClockSync.loop_invariant`), and the half turn on the quaternion
 level (0.4.4). Put them together and the sign flip has a home.
 

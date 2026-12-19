@@ -380,9 +380,7 @@ not bear on it directly. The simulation was run on Nov 26 in [klein-flow](../../
 turbulence ends as one vortex on the Klein bottle (24 of 24 runs) and as a band on the same-size torus (24 of 24). It is
 not a lead for the open problems.
 
-## 8. The 120-cell: section 7's gluing one dimension up (DRAFT)
-
-Brennan: "Let's see if we can find anything interesting at 120 cells" … "It's empty, as if no one has really looked there
+## 8. The 120-cell: section 7's gluing one dimension up (DRAFT) … "It's empty, as if no one has really looked there
 before". Checks: `cell120.py` → `cell120_output.txt`, **9 of 9 pass** (under 1 s). Pictures: `cell120_figures.py` →
 `figures/fig20` … `fig22`. Lean: `lean/Cell120.lean` (6 theorems).
 

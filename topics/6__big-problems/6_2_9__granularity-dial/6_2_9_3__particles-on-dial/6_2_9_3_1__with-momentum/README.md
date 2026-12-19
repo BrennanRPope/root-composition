@@ -96,7 +96,7 @@ exactly (check L1 reproduces the momentum run to 3 × 10⁻¹¹). That is the lo
 step it just took is carried forward, scaled by μ. Plain sync is μ = 0, the log reading only its last entry. So momentum
 is a memory dial on the log, from forgetting the last step (μ = 0, plain sync) to keeping it whole (μ = 1, no loss). The
 append-only log already holds the last step, so the question for Brennan is whether the update should read one entry or
-two. Nothing here derives that choice from the operation. Brennan's answer (Dec 2, 01:05): "Yes please add the read the
+two. Nothing here derives that choice from the operation. Brennan's answer (Dec 2): "Yes please add the read the
 last x entries as flagged axiom". It is now axiom 5, flagged as a patch: x = 1 is plain sync, x = 2 is momentum, and
 what x = 3 or more would add is an open question on [AXIOMS.md](../../../../../docs/AXIOMS.md) (section 5), untested.
 

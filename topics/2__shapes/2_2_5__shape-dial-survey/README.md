@@ -7,9 +7,8 @@
 > **Names:** some words or symbols on this page (⊕, fused, rung, wall, Tsallis q) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **Nov 26 2026.** Part of Root Composition Theory (repo: root-composition).
-Asked for by Brennan: "a survey of all of our laws that we've proven to see if the shape dial is able to move from one to
-another, not just these two, but really all of them." Then: "add a polishing step to all of our methods, as long as it
-doesn't take too much effort from the computer."
+The question: across every law the repo has proved, can the shape dial move from one to another, not just between
+these two? Every method also gets a cheap polishing step.
 Builds on `simplex/` (section 7, the round-to-triangle dial) and `polar-recast/` (the right shape for each family) and does
 not repeat them. Checks: `checks.py` → `checks_output.txt`, **46 of 46 pass** (numpy, scipy, mpmath), including 6 polish
 checks that cost **1.3 seconds in all**. The new-law pass (asked for next: "check all laws using the shape dial to see if
@@ -265,7 +264,7 @@ level sets, whose order is the norm's p, with k = 1 − p.*
 
 ## N. New laws at the in-between shapes
 
-Brennan asked next for every law to be checked at the in-between settings, to see whether a law appears there that
+Next, every law was checked at the in-between settings, to see whether a law appears there that
 matches none of the known ones, and to use the smooth-to-angular switch as well. I swept all 49 groups along the
 roundness dial (smooth ↔ angular: cross-polytope, sphere, cube), the shape dial (round ↔ triangle), the corner-weight
 dial, and where it made sense the crossing of the first two. What came out:
@@ -336,7 +335,7 @@ law in spin terms.*
 - **The operation.** A spin uniform in the n-dimensional p-ball, read along one axis, has weight (1 − |x|ᵖ)^a with
   a = (n − 1)/p. Its field function G(s) = ∫₀¹ (1 − xᵖ)^a cos(sx) dx has all its zeros on the Lee–Yang line
   **exactly when a ≤ p, that is n ≤ 1 + p²**, unless p is an even whole number, where it holds for every a.
-- **Where it sits in the operation** (added Dec 8, 2026, at Brennan's "order is a choice"). The weight lives in the
+- **Where it sits in the operation** (added Dec 8, 2026, from the observation that order is a choice). The weight lives in the
   one-centre setting. On dial k = 1 the operation is u ∘ v = u + v + uv, so 1 + (u ∘ v) = (1 + u)(1 + v), and with
   u = −xᵖ the a-fold composite u ∘ u ∘ … ∘ u is (1 − xᵖ)^a − 1. So **(1 − xᵖ)^a = 1 + (−xᵖ composed with itself a
   times)**: exact for whole a (that is n = 1 + p·a), and for other a ≥ 0 read through the lift as (1 + u)^a − 1, which is
@@ -367,7 +366,7 @@ law in spin terms.*
 
 ### N3, proof. What closes and what doesn't
 
-Asked next by Brennan: "Prove the Lee–Yang rule." **Short answer: partly proved.** The breaking half is proved. The
+**Next: prove the Lee–Yang rule.** **Short answer: partly proved.** The breaking half is proved. The
 holding half is proved for every p when n ≤ p + 1, for the round ball at every n, and for p = 4 when a is a whole number.
 The rest of the holding half, 1 < a ≤ p, is still open, though every zero I counted there is on the line.
 
@@ -424,7 +423,7 @@ aren't in Mathlib, so the whole proof would need them added or taken as stated a
 
 ### N3, sliding check. Is the sliding route alive?
 
-Asked next by Brennan: "Run the check." The idea: start at a = 1, where Lee–Yang is proved, and slide a up. A zero can
+**Next: run the check.** The idea: start at a = 1, where Lee–Yang is proved, and slide a up. A zero can
 only leave the line by first meeting a neighbour there, so if neighbours never meet before a = p, the rule holds. For
 Bessel functions (p = 2) the standard proof shows the zeros at a and a + 1 alternate, so I tested whether they alternate
 here.
@@ -467,7 +466,7 @@ a = 3.5 (orange) alternate along the line.*
 
 ### N3, step identity. The link between a and a + 1
 
-Asked next by Brennan: "Look for it." **Short answer: found, and it proves a new step, but it runs the wrong way to close
+**Next: look for it.** **Short answer: found, and it proves a new step, but it runs the wrong way to close
 the band.** The identity holds at every roundness p. It carries Lee–Yang from a + 1 *down* to a, never up, so the open
 band shrinks to one strip of width 1 just under a = p (for p ≥ 2). That strip is still open.
 
@@ -518,7 +517,7 @@ flip sign at every zero of G at a. It does at p = 3 (blue) and doesn't at p = 1.
 
 ### N3, top strip. The strip p − 1 < a ≤ p through the shape dial
 
-Asked next by Brennan: "yes" (go after the strip). **Short answer: not proved for every p, but now a finite check for
+**Next: go after the strip.** **Short answer: not proved for every p, but now a finite check for
 each p, and that check passes at every p I ran (2.5, 3, 5, 7).** Two of the theory's own moves do the work. Sliding the
 roundness dial to the ball handles everything far from the centre. Peeling one shell (the step identity) handles the
 first few zeros near the centre. What still needs a real proof is a bound that works for all p at once.
@@ -564,7 +563,7 @@ match one for one. Right: peeling one shell, the weighted lobes grow from the ve
 
 ### N3, lobe law. Do the weighted lobes always grow?
 
-Asked next by Brennan: "Please" (try to prove the lobe-growth inequality). **Short answer: proved far out for every p,
+**Next: try to prove the lobe-growth inequality.** **Short answer: proved far out for every p,
 not yet from the first lobe.** Far out the lobes follow a simple law, and its safety margin is the same kink share,
 |sin(πp/2)|/p^(p−1), that the ball comparison had. That margin is below 1 for every p > 1, so the lobes grow from some
 point on at every a ≤ p, and the operation fails exactly past a = p, where the rule breaks. Near the centre the lobes grow much
@@ -619,7 +618,7 @@ at a = p for every roundness, with the smallest value seen over all lobes; every
 
 ### N3, p = 3. A full proof at one roundness
 
-Asked next by Brennan: "yes" (work out p = 3 explicitly, with no gap). **Short answer: proved, computer-assisted.** At
+**Next: work out p = 3 explicitly, with no gap.** **Short answer: proved, computer-assisted.** At
 roundness 3, Lee–Yang holds for every a ≤ 3, that is for a uniform spin in every dimension n ≤ 10, and it breaks for
 every n > 10 (proved earlier). So **the rule n ≤ 1 + p² now holds at p = 3**, computer-assisted and not refereed. The far-out argument takes over at
 s = 21, about the 7th zero, and every zero before that was boxed and checked with error-bounded arithmetic on 200 boxes.
@@ -683,7 +682,7 @@ margins, proved positive at s = 21 for every b in [0, 2]; they only grow further
 
 ### N3, p = 3 constants. Whole numbers instead of decimals
 
-Asked next by Brennan: "Let's check them in Lean", and whether the constants can be ratios or whole numbers. **Short
+**Next: check them in Lean**, and ask whether the constants can be ratios or whole numbers. **Short
 answer: yes, all of them.** The two decimals with a safety margin, 0.75 and 2.11, are replaced by the whole numbers
 **2 and 6**, and the certificate still passes. Every other constant was already a whole number or an exact fraction.
 Lean checks the comparison that gives 2 and 6.
@@ -726,7 +725,7 @@ bookkeeping.
 
 ### N3, refactor. One core for every roundness
 
-Asked next by Brennan: refactor the p = 1, 2, 3 proofs the way you'd refactor code, centralize what they share, and aim
+**Next:** refactor the p = 1, 2, 3 proofs the way you'd refactor code, centralize what they share, and aim
 at every p. **Short answer: refactored, not yet proved for every p.** Every proof so far uses the same three cited
 tools and the same induction. The Lean core proves that induction once, so **the rule at any roundness p now follows
 from a single statement, "G at b + 1 alternates at the zeros of G at b, for every step 0 < b ≤ p − 1."** p = 1, 2 and 3
@@ -781,7 +780,7 @@ exploration, not a certificate):
 
 ### N3, far bounds. The far-out half as formulas in p
 
-Asked next by Brennan: "work out the far-out bounds as formulas in p." **Short answer: done for every roundness from
+**Next: work out the far-out bounds as formulas in p.** **Short answer: done for every roundness from
 1.1 to 8, by interval arithmetic, with spot checks out to p = 16.** Every constant in the far-zone argument is now a
 formula in p, and **for each p there's a proved point T\*(p) past which the step b → b + 1 always works, at every step
 0 ≤ b ≤ p − 1.** T\*(p) grows like p²: about 16 at p = 2, 26 at p = 3, 74 at p = 5, 150 at p = 7 and 197 at p = 8, so
@@ -838,7 +837,7 @@ obvious route, but the zero of w at angle π/p gets in the way for large p.
 
 ### N3, near zone. The rule proved for every roundness from 1.1 to 5
 
-Asked next by Brennan: "Box the near zone." **Short answer: done. The near zone passes for every roundness from 1.1
+**Next: box the near zone.** **Short answer: done. The near zone passes for every roundness from 1.1
 to 5, so with the far bounds above, the holding half is now proved, computer-assisted, for every a ≤ p at every p from
 1.1 to 5. With the breaking half, the rule is a theorem on that whole range: the zeros are real exactly when a ≤ p,
 that is n ≤ 1 + p². The one leftover is p = 4, where the rule says every a and a > 4 is still proved only at whole
@@ -944,7 +943,7 @@ goes from 0 to 1, with no collisions, but I have no proof.
 
 ### N3, near zone in Lean. The reasoning machine-checked, the numbers cited
 
-Asked next by Brennan: "Move it into Lean." Then, on how to build it: "No, use CI." **Short answer: the reasoning is in
+**Next: move it into Lean**, built by CI. **Short answer: the reasoning is in
 Lean and builds against Mathlib in CI with no `sorry`; the box numbers stay as named inputs.** `LeeYangNearZone.lean`
 proves everything between the two Python runs and the rule: a Taylor bound on a cell, one zero per run of cells,
 alternation from a run certificate, the join of the near and far zones, and `rule_range`, the rule for every
@@ -1028,7 +1027,7 @@ route short of a new idea.
 > 6–18) shows ∫₋₁¹ (1 − t^(2q))^(a−1) e^(izt) dt has only real zeros for every whole q and a > 0, which is every even p.
 > The proof below is a re-derivation; credit goes to Pólya.
 
-Asked for by Brennan: "an idea for p past 8 that we could hopefully use for lower values of p as well". **Result: at every
+**Next: an idea for p past 8 that could also serve lower values of p.** **Result: at every
 even roundness (p = 2, 4, 6, 8, 10, …) the rule is now proved for every a, with no zero counting at all.** That closes
 the even part of the gap (p = 4, 6 and 8 above a = p) and covers every even p past 8 at once. The proof rests on two
 classical theorems, Pólya's 1923 theorem and Laguerre's theorem on multiplier sequences, and one line of algebra. Non-even
@@ -1062,8 +1061,8 @@ G's real zeros and adds new ones off the line.*
 - **It's an extension of the old p = 4 route.** The earlier section reduced p = 4 to one family and stalled at p = 6
   and 8. This section replaces that route for every even p.
 
-**The fused-integral test** (asked for by Brennan via the main chat: is fusing the integral with ∘ₖ "the idea we need at
-higher levels of p"). Short answer: **no, it's only a reparametrisation, but the instinct for products was right.** When
+**The fused-integral test** (the question: is fusing the integral with ∘ₖ the idea needed at
+higher levels of p?). Short answer: **no, it's only a reparametrisation, but the instinct for products was right.** When
 the strips shrink, the ∘ₖ-fused integral becomes (e^(k·G) − 1)/k. On the real line G is real, so that vanishes exactly
 where G does: the same real zeros. Off the line it also vanishes wherever k·G = 2πi·n, which adds new zeros off the line
 (figure 28 E against F). So it can't show zeros are real, because the fused function has zeros that aren't. The product
@@ -1114,8 +1113,8 @@ only place one is needed, because the step identity carries everything below it.
 
 ### N3, pendulum. The pendulum picture against the Lee–Yang work
 
-Asked for by Brennan (Nov 27): "Let's work on the pendulum picture here and then try to translate it to Lee–Yang", sent here
-from the elliptic thread, which worked out the pendulum (`../../1__dials/1_3_2__elliptic-modulus/` section 7). That thread proposed three ideas
+The pendulum picture, worked out first and then translated to Lee–Yang (Nov 27). It comes
+from the elliptic-modulus page, which worked out the pendulum (`../../1__dials/1_3_2__elliptic-modulus/` section 7). That page proposed three ideas
 to test. Checks: `pendulum_leeyang_check.py` → `pendulum_leeyang_check_output.txt`, `pendulum_leeyang_check.json`, **13 of
 13 pass** (mpmath 30 digits, 90 for the p-ball zeros; the dial gas data are the torus counts and Fisher zeros already in
 `../../5__fields/5_2_3__lee-yang/`). Pictures: `figures_pendulum_leeyang.py` → figure 29.
@@ -1202,8 +1201,8 @@ The pendulum gives it one picture: ordered = swinging, disordered = over the top
 
 ### N3, a starting point at every p. One function whose zeros stay off the real line
 
-Asked by Brennan (Nov 27): "Yes", to "Should I go after non-even p past 8 next, by looking for a real-zero starting point on
-the top strip?" Checks: `hb_check.py` → `hb_check_output.txt`, `hb_check.json`, **6 of 6 pass** (numpy, 5,000-point
+Next (Nov 27): go after non-even p past 8, by looking for a real-zero starting point on
+the top strip. Checks: `hb_check.py` → `hb_check_output.txt`, `hb_check.json`, **6 of 6 pass** (numpy, 5,000-point
 Gauss–Legendre; series at 40 digits for B1). Pictures: `figures_hb.py` → figure 30.
 
 **Short answer: a candidate starting point that works the same way at every p, even or not, and it holds in every check
@@ -1268,7 +1267,7 @@ but not necessary. (F) What a proof would settle.
 
 ### N3, the base case in Lean. Pólya's theorem cited, the rest proved
 
-Asked by Brennan (Dec 8, 2026): "Let's work on proving the Lee Yang work", that is, turn the four inputs the Lean core
+Next (Dec 8, 2026): turn the four inputs the Lean core
 takes on trust into theorems where that can be done. **Short answer: the base case a ≤ 1 is no longer an input of its
 own. [`LeeYangPolya.lean`](../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangPolya.lean) proves it from one bare
 classical theorem, Pólya's of 1918, which stays cited. The file builds against Mathlib with no `sorry` and uses only
@@ -1284,8 +1283,7 @@ Lean's three standard axioms.** The climb, the break and the interval certificat
 - **The toolkit, one input smaller.** `Toolkit.ofPolyaSine` in
   [`LeeYangCore.lean`](../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangCore.lean) builds the toolkit from
   `PolyaSine`, the climb and the break, so the `polya` field is now a theorem given Pólya 1918.
-- **The climb as one more composition.** Brennan asked whether the step a → a + 1 is the operation at work ("Try
-  both"). [`LeeYangCompose.lean`](../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangCompose.lean) proves
+- **The climb as one more composition.** Is the step a → a + 1 the operation at work? Both readings were tried. [`LeeYangCompose.lean`](../../9__reviews/9_1_4__mathlib-map/MathlibMap/LeeYangCompose.lean) proves
   (1 − x^p)^(a+1) = 1 + ((1 − x^p)^a − 1) ∘₁ (−x^p) for every real a ≥ 0 (`wt_succ_eq_circK`), and, for whole n, that the
   weight is 1 plus the n-fold circle power of −x^p (`wt_nat_eq_mpow`, from the core library's `mpow_lift`). **Verdict:
   the operation names the climb exactly but does none of its work.** The identity is the operation's lift read on the
@@ -1373,7 +1371,7 @@ are ours (novelty unsure).
 
 ### N3, toward a strong Lean proof. What stands in the way
 
-Brennan, Dec 9, 2026: "I'd like to create a strong proof in lean." So the aim is now the cutoff proved in Lean, with
+From Dec 9, 2026 the aim is the cutoff proved in Lean, with
 only classical results cited. **Short answer: the holding range 1 < a ≤ p has no proof yet, on paper or in Lean, so a
 paper proof comes first. One reduction makes it look tractable.**
 
@@ -1402,7 +1400,7 @@ as rim order against centre order is ours. The cut-weight counterexamples are ro
 
 ### N3, the Kummer model proved on paper. A one-line energy argument
 
-Brennan, Dec 9, 2026, choosing the route: "I think we should go with the simpler [Kummer] model." **Short answer:
+Route chosen Dec 9, 2026: the simpler Kummer model. **Short answer:
 in the Kummer model the cutoff is now proved on paper, for every real a ≤ p (not only whole-number p − a), by one
 integration by parts. The model's weight is the incomplete Beta tail W(x) = ∫ₓ¹ t^(p−1)(1 − t)^(a−1) dt, so its cosine
 transform ∫₀¹ W(x) cos(sx) dx has only real zeros for every a ≤ p. At p = 1 this is the original problem.**
@@ -1442,9 +1440,8 @@ incomplete Beta weight is ours (novelty unsure).
 
 ### N3, the Kummer model in Lean. One helix-lift argument for the whole range a ≤ p
 
-Brennan, Dec 9, 2026 (call), on how to prove things here: "I'd like the idea of using a winding style proof for almost
-everything we're doing. Just because that's kind of what root composition really is", and, wanting something more
-general than winding, "I'd like to say that as ... what I wanna use ... as the default." **Short answer: the model's
+Method (Dec 9, 2026): a winding-style proof is the default here, because winding is what the operation does; something
+more general than winding is welcome where it exists. **Short answer: the model's
 half of the cutoff is now proved in Lean, by one argument that covers every a ≤ p, the edge a = p included.**
 `MathlibMap.LeeYangWinding.mom_ne_zero` (Mathlib, standard axioms only) says the model transform
 M₀(w) = ∫₀¹ t^(p−1)(1 − t)^(a−1) e^(wt) dt has no zeros with Re w > 0 when a ≤ p, and none on the imaginary axis either
@@ -1483,7 +1480,7 @@ we know (novelty unsure). Label: **derived** for the model statement in Lean; th
 
 ### N3, the bridge to the real weight. One boundary statement left
 
-Brennan, Dec 9, 2026, choosing the next step: "Main and bridge." **Short answer: the bridge from the Kummer model to
+Next (Dec 9, 2026): the main step and the bridge. **Short answer: the bridge from the Kummer model to
 the real weight now comes down to one statement on the imaginary axis, and that statement holds in every test
 (`bridge_check.py`, 11 of 11 pass). It is proved for whole-number p ≤ 6 and whole-number a ≤ p (below), and open for the
 rest, which a proved step down in a narrows to the top strip p − 1 < a ≤ p.** The statement: for the real slope weight c(t) = t^(p−1)(1 − t^p)^(a−1) with 0 < a < p,
@@ -1525,7 +1522,7 @@ So everything rests on step 4: **W(y) > 0 for every real y when 0 < a < p.**
 - *A one-way turn along every ray, not only the axis, also holds in the numbers* (a quick test up to |w| = 150, not
   one of the saved checks). That would prove step 4 too, but it is stronger, not easier.
 
-**Trying to prove the winding (Dec 9, later).** Brennan: "Okay, yeah, put everything on main." The attempt so far,
+**Trying to prove the winding (Dec 9, later).** The attempt so far,
 with what broke:
 
 - *The model's energy, read on the axis.* Kummer's relation becomes, for the real weight, the exact identity
@@ -1543,7 +1540,7 @@ with what broke:
   the problem smaller. It moves it from the half-plane to one line. For 1.1 ≤ p ≤ 8 the winding already follows from
   the interval-arithmetic proof on this page. What it would add is one proof for every p.
 
-**Keep going (Dec 9, evening).** Brennan: "Keep going", with the note to try the other approaches before calling
+**Keep going (Dec 9, evening).** Other approaches were tried before calling
 anything a limit. **Short answer: the bridge is now proved for whole-number p from 2 to 6 and whole-number a from 1 to
 p, by one argument, and the numbers show exactly why that argument stops at p = 7. Fractional a is still open.**
 
@@ -1578,7 +1575,7 @@ p, by one argument, and the numbers show exactly why that argument stops at p = 
 So the step still missing, stated sharply: **does multiplying by h^β, 0 < β < 1, keep a weight in the class?** For
 whole numbers the answer is yes by Gauss–Lucas. In every test it is yes for fractions too.
 
-**Fractional a (Dec 9, night).** Brennan: "Try fractional a". **Short answer: not proved yet, but the open part got
+**Fractional a (Dec 9, night).** **Short answer: not proved yet, but the open part got
 smaller. A new step down in a, proved, means only the top strip p − 1 < a ≤ p is left, and every test says a
 fractional power of a good root factor keeps the winding one way. The whole-number proof can't be stretched to it, so
 fractional a needs a new tool.**
@@ -1614,9 +1611,8 @@ Re ζ ≤ 1/2 keeps the winding one way, at least for the model weights.** For t
 Pólya studied "universal factors" in the 1920s; whether his answer rules out fractional powers for every weight is
 unconfirmed here, and the proof may have to use the model weight's own shape. (Settled in the next block: it does.)
 
-**Hunting for a new tool (Dec 9, late).** Brennan: "let's go hunting for a new tool", meaning both the literature and
-new ideas, and his idea: "use that same winding trick on this one. Or a Fourier transform basically that would turn it
-into a helix so that we could check the zeros as rotation." **Short answer: his helix comparison works in every test,
+**Hunting for a new tool (Dec 9, late).** The search covered the literature and new ideas. One idea: use the same winding trick, or a
+Fourier transform that turns the function into a helix, so that zeros can be checked as rotation. **Short answer: the helix comparison works in every test,
 but only one p at a time, so the top strip is still open as a single proof.** What was found, in order:
 
 - *The literature.* Even p is Pólya's (1927). Pólya's universal factors, as the literature summarizes them (Dimitrov
@@ -1628,7 +1624,7 @@ but only one p at a time, so the top strip is still open as a single proof.** Wh
   fractional weight is exactly the geometric mean c_n^(1−β) c_(n+1)^β of its whole-number neighbours.
 - *Kept miss: blending.* A geometric mean of two good weights is not always good: in 897 random pairs, one came out
   with a reversed winding. (The real family itself never failed.) So "between two good ones" isn't a proof.
-- *Brennan's helix comparison.* Read the real transform V_real(iy) and the model's V_model(iy) as two helices and
+- *The helix comparison.* Read the real transform V_real(iy) and the model's V_model(iy) as two helices and
   compare them. By the symmetric form of Rouché's theorem, they have the same number of zeros in Re w > 0 (the model
   has none: the Lean theorem) as long as the ratio V_real/V_model never points along the negative real axis on the
   boundary, that is, it turns less than half a turn either way. Far out the ratio is settled by the endpoint terms:
@@ -1644,14 +1640,14 @@ but only one p at a time, so the top strip is still open as a single proof.** Wh
     instead was worse (B drifts far below a, and the far-out angle (a − B)/4 turn grows), so B has to stay near a.
   - *Why it isn't a proof yet:* the right A grows with p (roughly like p·a over a harmonic number), each p needs its
     own check over a finite stretch of the axis, and turning that check into a proof would need certified arithmetic
-    for each p. Brennan's goal is one proof for the whole range, and this is a family of certificates. The numbers past
+    for each p. The goal is one proof for the whole range, and this is a family of certificates. The numbers past
     p = 20 were not reached (the quadrature breaks down at p = 30).
 
 Where that leaves the top strip: **the helix comparison is the most promising tool so far.** What would make it one
 proof is a comparison helix chosen by a formula in (p, a), with the half-turn bound shown for all p at once, for
 example from the endpoint terms plus a bound on the middle.
 
-**One formula (Dec 10).** Brennan: "Find the formula". **Short answer: found. One closed-form comparison helix works
+**One formula (Dec 10).** **Short answer: found. One closed-form comparison helix works
 for every p and every a in the top strip in every test; what's left is proving the half-turn bound for all p at once.**
 
 - *Why the tuned models drift.* In x = t^p the real transform is Φ(w) = (1/p) ∫₀¹ (1 − x)^(a−1) e^(w x^(1/p)) dx. For
@@ -1683,8 +1679,7 @@ for every p and every a in the top strip in every test; what's left is proving t
   (roughly like (log p)²/p), which is why the numbers settle. Proving the bound for every p at once is the next step.
 
 
-**A proof up to p = 50 (Dec 10).** Brennan: "I'd like to try to find uh, proof for that uh, numerical result that you
-found all the way p to p fifty." **Short answer: done, computer-assisted. For every 8 ≤ p ≤ 50 and every a in the top
+**A proof up to p = 50 (Dec 10).** The aim: a proof of the numerical result for every p up to 50. **Short answer: done, computer-assisted. For every 8 ≤ p ≤ 50 and every a in the top
 strip, the real helix stays strictly inside a disc around the Gamma helix on the whole imaginary axis, so it has no
 zeros in the right half-plane, and Lee–Yang holds. With the older proof for 1.1 ≤ p ≤ 8 and the step down in a, the
 rule (real zeros exactly when a ≤ p) is now proved for every p from 1.1 to 50. It is not in Lean, and one proof for
@@ -1725,7 +1720,7 @@ every p at once is still missing.**
   block): |Φ̂/m̂ − 1| settles at most at 0.617; an explicit error bound from that limit is the open step. (3) None of the analysis is in Lean: the certificate is
   Python with Arb, and Phragmén–Lindelöf, the Gamma facts and the step from the half-plane to real zeros are cited.
 
-**Every p at once: the limit (Dec 10).** Brennan: "All p by hand". **Short answer: the large-p limit is now worked out
+**Every p at once: the limit (Dec 10).** The aim: every p, by hand. **Short answer: the large-p limit is now worked out
 by hand, and it fits with room: in the limit the ratio Φ̂/m̂ is almost a pure stretch of at most 1.62, and the disc
 allows up to 2. What's still missing is an explicit bound on the error from that limit at every finite p, which is what
 would join it to the certificate at p = 50.**
@@ -1761,7 +1756,7 @@ would join it to the certificate at p = 50.**
   σ → ∞). All of it is standard in kind but long by hand. A shorter route would be a hybrid: the same reduction on
   paper, plus one small interval check in rescaled variables that covers every p ≥ 50 at once (1/p from 0 to 1/50).
 
-**Toward a hand proof: one ray (Dec 10).** Brennan's pick: "Full paper bounds". **Short answer: one fixed recipe of
+**Toward a hand proof: one ray (Dec 10).** Route: full paper bounds. **Short answer: one fixed recipe of
 contour now gives a size-only bound under 1 for every s, numerically down to p = 4; turning it into hand inequalities is
 the work left.**
 - *Two changes made it work.* (1) Compare with m̂·e^Z, Z = i s g(u\*), the limit's own factor at finite p, instead of
@@ -1781,7 +1776,7 @@ the work left.**
   the two tails, the flat leg, and Stirling-type lower bounds for |m̂|. Each is a one-variable inequality; there are
   about five, and three regimes of s (small, comparable to p, large) to cover.
 
-**The chain form (Dec 10).** Brennan asked whether the operation could make this faster, then "Try it that way". **Short
+**The chain form (Dec 10).** Could the operation make this faster? It was tried that way. **Short
 answer: yes for the bookkeeping, and it turned up one clean identity. The error splits into links joined by the operation
 at k = 1, and the hardest link, the shape of the integrand along the ray, is now one formula: curvature = stretch times
 the cosine of twice the turn. The remaining links are one-variable bounds; none is proved yet.**
@@ -1791,7 +1786,7 @@ the cosine of twice the turn. The remaining links are one-variable bounds; none 
   (it is the product inequality written with the operation), so it is a reframing, not new math. It is now a Lean
   theorem for any absolute value, `chain_bound` and `chain_bound_below` in
   [`Lean_9_2_5__Shortcuts.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__Shortcuts.lean), added by the
-  proof-language work on Brennan's shortcut wish. Here the links are
+  proof-language work on shortcuts for common chains. Here the links are
   x₁ = the digamma term (its exact mean) and x₂ = the second-order remainder over the ray, divided by the main term.
 - *The curvature link, lifted to turn and stretch.* Along the ray u = λu\*, write the integrand's log-size as φ. Then
   φ″ = −(q/4)·cos(2A(λ)) / |sinh(λu\*/2)|², where A(λ) is the turn of sinh(λu\*/2) against λu\*/2. The proof is two
@@ -1814,8 +1809,7 @@ the cosine of twice the turn. The remaining links are one-variable bounds; none 
   is three factors, each a link); bound x₁ with digamma bounds; bound e^(Re X) and the flat leg; then read off the
   smallest p that the chain clears.
 
-**The links (Dec 10, later).** Brennan: "Keep going", and "If you see common chains of operations we may want to name
-them and create shortcuts like you would in programming". **Short answer: two links are proved, one is proved except
+**The links (Dec 10, later).** Common chains of operations get names, as shortcuts do in programming. **Short answer: two links are proved, one is proved except
 for a two-variable inequality that holds with room to spare, and the last one, the far tail of the remainder, broke
 twice and is not done.**
 - *Link 2, the main term from below: proved.* The exact Stirling ratio is three factors, so it is itself a chain, read
@@ -1853,7 +1847,7 @@ twice and is not done.**
   ([9.2.5, Shortcuts](../../9__reviews/9_2_5__proof-moves/README.md)); that sinh along the ray obeys bend is the
   calculus step, not in Lean.
 
-**The chain closes (Dec 10, evening).** Brennan: "Keep going". **Short answer: with the far tail bounded, the four
+**The chain closes (Dec 10, evening).** **Short answer: with the far tail bounded, the four
 links joined at k = 1 give a total under 1 for every p from 8 up, so the chain reaches down into the range the
 computer-assisted proof already covers. The pointwise bounds are proved (one inequality only on a grid); the
 integrals of those bounds are still evaluated by quadrature, and s is sampled, so the joined result is numerical for
@@ -1882,7 +1876,7 @@ windows at the saddle, their widths set by the bend identity, then the integrate
   step between sampled s values. Then the chain proves every p ≥ 8 by hand, and together with the computer-assisted
   range every p > 1.1. Nothing here is in Lean beyond the chain lemma itself (`chain_bound`, `chain_bound_below`).
 
-**The one-hump inequality (Dec 10, night).** Brennan picked "One-hump inequality". **Short answer: proved, for every q
+**The one-hump inequality (Dec 10, night).** **Short answer: proved, for every q
 and s, not just p ≥ 50. The two-variable inequality reduces to one variable, the worst case is the edge of the region,
 and the edge stays under 2 where π was needed.** The middle of that one-variable range is closed by 2,080 cells checked
 in interval arithmetic, each bounded by a monotonicity proved by hand.
@@ -1915,7 +1909,7 @@ true |Im u| at ρ_e for three tilts φ, all under the edge curve.
   2.46, too loose once the correction term is added; and the small-y end can't use log(1 + z) ≤ z, which overshoots 2
   there, so it needs the cubic Taylor bound.
 
-**No quadrature left (Dec 10, night).** Brennan picked "Hand bound first". **Short answer: every integral in the
+**No quadrature left (Dec 10, night).** **Short answer: every integral in the
 chain is now replaced by a finite sum of elementary terms, each one an upper bound with a one-line reason, and the
 total still stays under 1: 0.47 at p = 50, falling to about 4·10⁻⁷ at p = 10⁹. It costs a factor of 2 to 3 against
 the quadrature (checked up to p = 10⁶). What is not done yet is the "every large p" part: the bound is still evaluated at sampled p and s.**
@@ -1950,7 +1944,7 @@ the quadrature (checked up to p = 10⁶). What is not done yet is the "every lar
   For p past P₀ the bound has to be made uniform by hand: bound the saddle data (R, θ, Λ, cos 2δ, the window turn) as
   functions of p and s. The room is large there (the bound is about 10⁻⁴ at p = 10⁶), so crude bounds should do.
 
-**One formula per piece (Dec 10, late night).** Brennan said "Go on" to making the bound hold for every large p.
+**One formula per piece (Dec 10, late night).** The aim: make the bound hold for every large p.
 **Short answer: the grid is gone too. Each piece of the chain is now one elementary expression in the saddle data, so
 the whole bound is a single formula in p, a and s. It stays under 1 from p = 300 (0.45 there), and from p = 10⁴ on it
 is as tight as the grid (within 25%, and slightly tighter at p = 10⁹ and 10¹²). It is still evaluated at sampled p and
@@ -1989,9 +1983,8 @@ the one formula (green). Right: the grid and the one formula across s at p = 10�
   some large P₁, and bound it by hand past P₁ and for s far past p, where it falls like log²p/p and like 1/s. Then the
   grid form in interval arithmetic for 50 ≤ p ≤ 300.
 
-**A closed form instead of a chain (Dec 10, morning).** Brennan asked whether the chain was worth finishing, chose
-"Look for a short proof", and put the target in his words: "if we could find a way to express it as a closed form, so
-that a series of steps was not needed, then we could prove it in a shorter way?" **Short answer: there is a closed form
+**A closed form instead of a chain (Dec 10, morning).** Was the chain worth finishing? The alternative
+was a short proof: a closed form, so that no series of steps is needed. **Short answer: there is a closed form
 that the true ratio follows to within about 1.15/p at every s, with no logarithm. The real transform is exactly a
 Poisson blend of the Gamma helix, and the formula is that blend's bell-curve term. Numerical so far: proving the
 1.15/p (with any constant up to about 15 at p = 50) would close every p past 50 in a few lines, replacing the chain.**
@@ -2019,15 +2012,15 @@ limit 0.617 and the line at 1. Right: p times the largest miss of the closed for
 - *Misses, kept.* (1) The interval version of the one-formula chain (started first, as agreed) matched the floating
   values at single points but blew up on cells: the flat-leg term lost everything to the spread of log Γ(p + 1) − p log(sp)
   across a cell, cells near s = p failed at 5% width, and small s failed past 0.1%. That route needed many heavy rounds,
-  which is why Brennan asked whether it was worth it. (2) A first idea, writing the remainder as a real Gaussian average
+  which is why it was worth asking whether to finish it. (2) A first idea, writing the remainder as a real Gaussian average
   along the diagonal, fails as stated: the swap of integrals diverges, and absolute values inside the average lose too
   much. The exact Poisson and Mellin–Barnes forms avoid both.
 - *What is left.* Prove |Φ̂/f(is) − exp(i·s·h′(is)²/(2p))| ≤ C/p with an explicit C for s ≥ 1 and p ≥ 50, prove
   |exp(i·s·h′(is)²/(2p)) − 1| ≤ 0.62 (it sits below the limit in every check), and bound s ≤ 1 directly.
 
-**The two ends, and a centre for small s (Dec 10, afternoon).** Brennan set the rule for this stretch: "I highly
-prefer “global” proofs"; a region may be split off only "if you can recognize and name something some difference in
-the shape", never at "a large number and a little bit larger number". **Short answer: every p tested has a centre that
+**The two ends, and a centre for small s (Dec 10, afternoon).** The rule for this stretch: global proofs are
+preferred; a region may be split off only where a nameable change in the shape occurs, never at an arbitrary number
+range. **Short answer: every p tested has a centre that
 keeps the slope transform away from zero, but no single centre does it for every p, so the one global proof is still
 open. One new piece is proved by hand: nothing can go wrong before the first half-turn. The rest is numerical.**
 
@@ -2047,7 +2040,7 @@ a = 4: the push grows like s^(a−p) and wins past s ≈ 80, so the crossings st
   true limit ([`ends_split.py`](ends_split.py), E1).
 - *Push against wave.* "|push| < |wave| at every s" is false (p = 3, a = 3 reaches 1.12 near s = 3.6), but at every
   peak of the wave the push is smaller, in every case tried (E3; worst 0.73 at p = 1.5).
-- *Brennan's dot test.* His idea: bound the centre's drift against the radius; dividing by the radius makes the wave a
+- *The dot test.* The idea: bound the centre's drift against the radius; dividing by the radius makes the wave a
   unit circle and the push a dot ("we're down to one moving part"). That division is the candidate move "set the stretch
   aside" ([9.2.5](../../9__reviews/9_2_5__proof-moves/README.md)). The dot D = B0/B1 must stay inside the circle. Far out
   it does (it settles at p^(1−p)); at small s both pieces blow up and nearly cancel, so the dot rides the rim and at
@@ -2094,7 +2087,7 @@ two-end centre is exact only for p < 4, so its point at 4.5 is not a real test.
 *Figure 41.* Left: zeros of the far piece B1 in the complex s-plane; on the real line they break the two-end centre.
 Right: the corrected Gamma centre's largest miss against p, following about 2.3/p and crossing 1 near p = 2.3.
 
-**Meeting at the complex corner (Dec 10, afternoon).** Brennan said yes ("I think so") to trying the split with bent
+**Meeting at the complex corner (Dec 10, afternoon).** Next: the split with bent
 paths. **Short answer: bending alone changes nothing, but moving where the two paths meet does, and the natural place
 is the complex corner e^(2πi/p), where the weight itself is zero. With that split the dot stays well inside the circle
 for every p tested from 2.2 to 20 (as low as 0.17). It fails only toward p = 2 and toward very large p, the two places
@@ -2128,9 +2121,8 @@ the line the split works.
 - *Known vs new.* Rotating a contour by a root of unity is classical; using the weight's 1/p-turn symmetry to write the
   corner's piece as the same transform at ws is a short computation we haven't seen for this integral (unsure).
 
-**Three regions, set by the corner (Dec 10, afternoon).** Asked whether three regions that each end where the complex
-corner moves count under his rule, Brennan said: "I think they do count because you were just able to describe them to
-me." **Short answer: the edges are now set by where the corner sits, an eighth of a turn either side of straight up,
+**Three regions, set by the corner (Dec 10, afternoon).** Do three regions that each end where the complex
+corner moves count under the global-proof rule? They do, since each boundary is a nameable change in shape. **Short answer: the edges are now set by where the corner sits, an eighth of a turn either side of straight up,
 and the middle region's proof is down to one lower bound. The corner's piece is bounded by hand; what's left there is
 a lower bound for the far piece J.**
 
@@ -2154,7 +2146,7 @@ Each sector uses its own split.
   can go by raising a from Pólya's case a ≤ 1, with the race guarding zeros coming in from far away.
 
 **The far piece's middle stretch (Dec 10, evening).** Asked to prove the last step of the middle region, a lower
-bound on the far piece J, Brennan ruled out a grid in s and asked us to keep looking for one argument, first by running
+bound on the far piece J, a grid in s was ruled out, and the search went on for one argument, first by running
 our own moves. **Short answer: not closed yet. The ends of the stretch have single arguments, the middle doesn't, and
 the one move that would cover it all ("tilt") can't be used on this split, because the far piece's weight twists.**
 
@@ -2178,8 +2170,8 @@ name.
   isn't curved one way in s, log s or √s.
 - *Tilt, a candidate move (0 uses).* Two averages of positive weights, both tilted by the same e^(−st), have a ratio
   that only moves one way as s grows, if the weights' own ratio does (a classical one-line fact, Chebyshev's sum
-  inequality in integral form). That would cover every s at once. Brennan said yes to looking for a split where both
-  pieces are such averages, and if one exists, to make it the whole proof for every p. *It doesn't exist for this far
+  inequality in integral form). That would cover every s at once. The next try was a split where both
+  pieces are such averages, and, if one exists, to make it the whole proof for every p. *It doesn't exist for this far
   piece:* by parts, J = is·K with K = ∫ from ω to 1 of (1 − z^p)^a e^(isz) dz, and an average of a positive weight is
   always log-convex, but |K| is not log-convex for p = 3 and 4, also past s = π (up to about s = 6) (S2; it is for
   p = 6 and 8). The reason underneath: the only paths along which the wave e^(isz) doesn't turn are straight up, and
@@ -2188,7 +2180,7 @@ name.
 - *Known vs new.* Log-convexity of Laplace transforms of positive weights and the tilted-ratio fact are classical;
   the no-go for this split is ours (numerical).
 
-**The low road (Dec 11, early morning).** After the new approach was picked, Brennan said "Prove both": the half-turn
+**The low road (Dec 11, early morning).** After the new approach was picked, Both were to be proved: the half-turn
 bound on the other side, and here the Gamma centre's miss under 1 for every s. **Short answer: following the true
 lowest path through the saddle makes nothing cancel at middle s (absolute values inside the integral lose at most 6%),
 and the size-only bound is under 1 there from p = 3 up. At large s that path runs off toward x = i∞, and stopping it at
@@ -2211,7 +2203,7 @@ flat at Im u = −πp/2, already handles large s, so it stays the path for the p
   (quadrature) or p = 300 (one formula). The half-turn bound covers 1 < p ≤ 4.
 
 **The Kummer leash (Dec 11).** After the Mathlib side gained Rouché's theorem (page 9.1.4, `ArgPrinciple.lean`),
-Brennan said "Test it" to checking whether the real transform stays close to a Kummer model, the comparison whose
+Next: check whether the real transform stays close to a Kummer model, the comparison whose
 zero-freeness Lean already proves (`LeeYangWinding`, for any model t^(A−1)(1 − t)^(B−1) with B ≤ A). **Short answer:
 one formula works across the whole open strip for every p tested from 1.01 to 20, numerically: keep B = a and choose
 A so the two weights fall off at the same rate at the far end t = 1, A = 1 + (p − 1)(a + 1)/2. The same-a model
@@ -2268,7 +2260,7 @@ against p; it crosses half a turn between p = 23 and 25.
   arithmetic at each sampled point; the far bound is floating-point quadrature, so this is still numerical. Making
   it a proof needs the far bound certified (each end's piece is one ray integral) and the sampled (p, a) widened to
   every point of the strip.
-- *Toward a hand proof below p = 4 (Dec 11, evening).* Brennan picked a hand proof over a computer certificate.
+- *Toward a hand proof below p = 4 (Dec 11, evening).* A hand proof was chosen over a computer certificate.
   First, a picture that makes the whole leash simpler: the Kummer weight is the model weight times one function,
   c = p^(a−1)·m·K^(a−1), with K(t) = sinh(p v)/(p sinh v) and v = ½ ln t. K is the same at t and 1/t, is 1 only at
   t = 1, and grows toward t = 0. In the usual notation (1 − t^p)/(1 − t) is the quantum integer [p]_t, and K is its
@@ -2306,7 +2298,7 @@ lemma and the antisymmetry are standard; the corner function S1 and its reading 
 
 ![At the corner the two-end bound climbs toward 1 but stays below it](figures/fig51-lee-yang-kummer-corner.png)
 
-**The chain closes from p = 4 (Dec 11).** Brennan picked p = 4 as the handover (the Kummer leash below it, the
+**The chain closes from p = 4 (Dec 11).** p = 4 was picked as the handover (the Kummer leash below it, the
 Gamma comparison above it) and said "Tighten it" to making the Dec 10 chain reach that far. **Short answer: moving the
 chain's centre from the saddle to the exact average of u closes it from p = 3.81 up, with 0.96 at p = 4 against 1.75
 before; numerical, like the Dec 10 chain.**
@@ -2447,7 +2439,7 @@ meets the Kummer leash's range (shaded) with a little overlap.
   *Figure 56.* At p = 4, the peak gap (black) against s, and the two pieces it splits into: piece 1 (blue dashes) is
   above zero point by point, piece 2 (orange dots) by Pólya's rule. Their sum never touches zero; the closest is about
   0.023, near s = 3.
-- *Is the split at p = 4 natural? (Dec 16, after an outside review.)* A review Brennan asked for (Fable, Dec 15) said no:
+- *Is the split at p = 4 natural? (Dec 16, after an outside review.)* An outside review (Dec 15) said no:
   nothing changes shape at p = 4, and the single Hermite–Biehler inequality (N3, `LeeYangHB`) is the global route. It
   is right about 4. Both halves already prove that one inequality, the same way: the slope transform has no zeros on
   one side of the line, by comparing it with a function known to have none (the Gamma ratio here, the Kummer model
@@ -2490,8 +2482,8 @@ meets the Kummer leash's range (shaded) with a little overlap.
   *Figure 57.* Left: the hand bound at a = p with the flat leg at depth 2π (grey, Dec 11) and at depth pπ/2 (blue),
   and the true distance with no bounds (orange); it must stay under the dotted 1. Right: the true distance over s at
   four p, settling at p^(1−p) (dashed) once the far end takes over.
-- *The stretch bounds proved, and the cut moved to the half-turn (Dec 16, later; worked out by a Fable session on
-  Brennan's "Start Fable on it", then checked step by step by Claude the same night).* Both stretch majorants of the
+- *The stretch bounds proved, and the cut moved to the half-turn (Dec 16, later; worked out with one AI model and
+  checked step by step with another the same night).* Both stretch majorants of the
   steepest path are now proved on paper, for every a > 1 and every s. Not yet reviewed by a person and not in Lean.
   Besides the check along the traced path below, both lemmas were tested as plain inequalities on their regions at
   20,000 random points off the path ([`gamma_stretch_lemmas.py`](gamma_stretch_lemmas.py),
@@ -2570,8 +2562,8 @@ meets the Kummer leash's range (shaded) with a little overlap.
   *Figure 61.* F/centre at 120 values of s, for p = a = 1.1, 1.5 and 2. Dashed: the disc of the old test. Green
   line: the edge of the half-plane. At p = 1.1 the dots ride the disc's rim and step just outside it, and all stay
   right of the line.
-- *The Gamma facts, rebuilt from whole numbers (Dec 16, later).* Brennan, on a call (10:33–10:34 AM CT), relayed:
-  "maybe things are known, that aren't really known." "Maybe we're assuming things." Every Gamma fact the
+- *The Gamma facts, rebuilt from whole numbers (Dec 16, later).* A fact taken as
+  known may hide an assumption, so every Gamma fact the
   traditional proof uses is to be derived from the repo's whole-number work, in Root Composition Language, or marked
   plainly as an assumption. Two finds:
   **The centre needs no Gamma function at all.** The centre is m̂ = B(1 + is, a) = ∫₀¹ t^(is)(1 − t)^(a−1) dt. One
@@ -2607,8 +2599,7 @@ meets the Kummer leash's range (shaded) with a little overlap.
   e^(Re h + Re W) = |1 − e^(−u)|^q·e^(−x)·exp(−s·p·e^(−x/p)·sin(y/p))·e^(s·Im E[g])/|m̂| at u = x − iy, where the two
   exponents cancel, not one at a time. Open.
 
-- *The path located by hand: a straight ray, bent (Dec 17).* Brennan, Dec 17 (10:32 AM CT): "Keep pushing on all
-  open threads." The bound above (0.74 at p = 2, 0.27 at p = 4) still evaluates the phase term W on a traced path.
+- *The path located by hand: a straight ray, bent (Dec 17).* The bound above (0.74 at p = 2, 0.27 at p = 4) still evaluates the phase term W on a traced path.
   To bound it by hand, every point of the path has to be located without tracing it. Two facts on the path are
   exact: its turning Im h stays at the saddle's value, and its height Re h falls by exactly σ²/2. Written out with
   u = x − iy and A = log(1 − e^(−u)), they are two straight-line relations bent by q·A:
@@ -2633,7 +2624,7 @@ meets the Kummer leash's range (shaded) with a little overlap.
   leg moves outward exactly while ζ stays in the quarter-plane below and left of the corner. The path moves by
   dζ/dσ = σ·ζ(1 + ζ)/h′. On the quarter-plane's upright wall this velocity's level part is
   −σ·Im ζ·(1 + 2/q)/|h′|, and on its flat wall the upright part is −σ·(s/q)(1 + 2·Re ζ)/|h′|. Both point back in
-  wherever Im ζ > 0 and Re ζ > −½, and that is exactly the image of Fable's box (Re u > 0, 0 < y < π). The leg starts
+  wherever Im ζ > 0 and Re ζ > −½, and that is exactly the image of the box above (Re u > 0, 0 < y < π). The leg starts
   into the quarter-plane, so it can never leave. The back leg is trapped the same way in the opposite quarter-plane.
   Checked at 200,000 random wall points and on 360 traced paths (p from 1.05 to 100, s from 0.02 to 2000).
   **Miss kept:** a first try, "the level set Im h = Im h* meets each wall only at the saddle", is false (in the
@@ -2706,8 +2697,8 @@ meets the Kummer leash's range (shaded) with a little overlap.
   height h(p) = (p − 1) ln p / p times the second-order factor c_k (lines): the zeros follow it and sit a little
   above it further out.
 
-  **A closed-form floor under the lift (Dec 18, later).** Brennan asked for a closed form, something you can evaluate
-  at every point, and for one global expression ([`corner_floor.py`](corner_floor.py),
+  **A closed-form floor under the lift (Dec 18, later).** The aim: a closed form, something one can evaluate
+  at every point, given by one global expression ([`corner_floor.py`](corner_floor.py),
   [output](corner_floor_output.txt)). It comes from the same two end waves, one term further. Near the x = 1 end the
   next term is i(p² − 1)/(2s), purely imaginary to first order, so it moves the zero sideways, not up. At the x = 0
   end, expanding (1 − x^p)^(p−1) = 1 − (p − 1)x^p + … gives a second far wave, smaller by
@@ -2766,9 +2757,8 @@ for zero-free regions is a standard technique. The slope-matched Kummer model an
 next day and goes further: it pulls rim order apart from the composition count and finds rim order is what sets the
 cutoff. This section stays as the first, partial answer.*
 
-Asked by Brennan (Dec 8, voice call): "Let's test it." Background from the same call: "composing functions together a
-certain number of times ... It's just function composition", and "if we take the quaternions ... we doubled them and now
-we have the octonions. So that in itself is a composition." Two hypotheses came out of the call: that composing up to p
+Test (Dec 8): composing functions a set number of times is just function composition, and doubling the quaternions
+to get the octonions is itself a composition. Two hypotheses came out of that: that composing up to p
 times keeps every zero real and past that some go complex, and that the Cayley–Dickson ladder loses properties in the same
 way. Checks: `composition_check.py` → `composition_check_output.txt`, `composition_check.json`, **7 of 7 pass** (476 s,
 run by hand, not in CI; zeros as roots of the Taylor polynomial in 1,200-bit ball arithmetic). Pictures:
@@ -2872,8 +2862,8 @@ edge.
 
 ### N3, the wall test. Why a must stay at or below p
 
-Asked by Brennan (Dec 8, 2026), on two routes to proving the rule: "Try both". Route 2 was to read the rim of the ball as
-the operation's wall and turn the dial k. After the first pass he said "Yes, switch": confirm that k is only a rescaling,
+Two routes to proving the rule were both tried (Dec 8, 2026). Route 2 was to read the rim of the ball as
+the operation's wall and turn the dial k. After the first pass the work switched to confirming that k is only a rescaling,
 keep that as a negative result, and look at a against p instead. **Short answer: the cutoff is a race between how fast
 the weight vanishes at the rim and how sharp its kink is at the centre. Counting compositions isn't what sets the limit.
 A test that pulls the two apart moves the cutoff exactly as the race predicts, in 11 of 11 cases. All of this is
@@ -3004,7 +2994,7 @@ rising-multiplier miss, the step down in a, what fractional a ran into, the heli
 - `gamma_chain_closed.py`, `gamma_chain_closed_output.txt`: the joined chain with no quadrature (each integral replaced by a finite sum of exact upper bounds), the largest total over s and c for p from 50 to 10⁹, with the quadrature value at the same point for comparison, and a spot check that |Im X| stays under B along the ray; floating point; about fifteen minutes, run by hand. `figures_chain_closed.py` → `figures/fig35-lee-yang-chain-closed.png`.
 - `gamma_chain_uniform.py`, `gamma_chain_uniform_output.txt`: the joined chain with one formula per piece (no grid), numerical spot checks of each one-step inequality behind it, and the largest total over s and c for p from 300 to 10¹², with the grid value at the same point; floating point; about two minutes, run by hand. `figures_chain_uniform.py` → `figures/fig36-lee-yang-chain-uniform.png`.
 - `gamma_poisson.py`, `gamma_poisson_output.txt`: the Poisson identity checked against the certified values, and how far the true ratio is from the closed form exp(i·s·h′(is)²/(2p)) for p from 10 to 800 (about 1.15/p); ball values plus floating point; about a minute, run by hand. `figures_poisson.py` → `figures/fig37-lee-yang-poisson.png`.
-- `ends_split.py`, `ends_split_output.txt`: the two ends of the rim written exactly (E1), the race at p = 3, a = 4 (E2), the push under the wave at every peak (E3) and Brennan's dot test with its small-s miss (E4); floating point; a few minutes, run by hand.
+- `ends_split.py`, `ends_split_output.txt`: the two ends of the rim written exactly (E1), the race at p = 3, a = 4 (E2), the push under the wave at every peak (E3) and the dot test with its small-s miss (E4); floating point; a few minutes, run by hand.
 - `small_s_centres.py`, `small_s_centres_output.txt`: the first half-turn sanity check and the three centres for small s (two-end, Gamma, corrected Gamma) for p from 1.2 to 4.5 at a = p; floating point; about ten minutes, run by hand. `figures_ends.py` → `figures/fig38-lee-yang-race.png`, `figures/fig39-lee-yang-dot.png`, `figures/fig40-lee-yang-centres.png` (fig40 reads the saved output).
 - `centre_cause.py`, `centre_cause_output.txt`: why each small-s centre fails: zeros of the far piece reaching the real line, and the corrected Gamma centre's miss of about 2.3/p; floating point; about five minutes, run by hand. `figures_cause.py` → `figures/fig41-lee-yang-centre-cause.png`.
 - `rotate_split.py`, `rotate_split_output.txt`: the split that meets at the complex corner e^(2πi/p): the identity (R1) and the dot test for p from 2.05 to 30 (R2); floating point; about fifteen minutes, run by hand. `figures_rotate.py` → `figures/fig42-lee-yang-corner-meet.png`.
@@ -3024,7 +3014,7 @@ rising-multiplier miss, the step down in a, what fractional a ran into, the heli
 - `figures_peak.py`: draws Figure 56 (`figures/fig56-lee-yang-peak-proof.png`) from the functions in `gamma_peak.py`.
 - `gamma_far_end.py`, `gamma_far_end_output.txt`: the true distance between the slope transform and the Gamma centre, with no bounds, down to p = 1.1, and its large-s limit p^(1−p); mpmath, 20 digits; a few minutes, run by hand.
 - `figures_far_end.py`: draws Figure 57 (`figures/fig57-lee-yang-far-leg.png`).
-- `gamma_stretch.py`: the real comparison function Ψ_L and the forward stretch majorant J (Fable, Dec 16). `gamma_stretch_check.py`, `gamma_stretch_check_output.txt`: checks S0 to S6 of the stretch lemmas along traced paths at 574 parameter sets; floating point; run by hand.
+- `gamma_stretch.py`: the real comparison function Ψ_L and the forward stretch majorant J (Dec 16). `gamma_stretch_check.py`, `gamma_stretch_check_output.txt`: checks S0 to S6 of the stretch lemmas along traced paths at 574 parameter sets; floating point; run by hand.
 - `gamma_stretch_lemmas.py`, `gamma_stretch_lemmas_output.txt`: the two stretch lemmas tested as inequalities on their regions at 20,000 random points off the path; under a second.
 - `gamma_from_whole_numbers.py`, `gamma_from_whole_numbers_output.txt`: the centre B(1 + is, a) from the shift by parts and whole-number Beta values, Binet's function as Robbins' step summed, and the term-by-term miss of B1; under a minute.
 - `gamma_bent_ray.py`, `gamma_bent_ray_output.txt`: the steepest path located by hand (the straight ray bent by q·log(1 − e^(−u)), boxed at each σ) and the remainder total on those boxes; the trap's walls checked at 200,000 random points and the outward legs on 360 traced paths; about eleven minutes on four cores.

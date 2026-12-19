@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.34.1-O](../../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../../README.md) › [4.4.29.34 masses](../README.md) · also at 6.2 (the granularity dial)
 
-> Brennan, Dec 2, 2026, 15:05 UTC, answering "Should I look for something in the axioms that could set a scale between one cell and the whole net?": "Yes". Background: the masses page ([4.4.29.34](../README.md), C89) found that every mass so far is set by the size of the net, by a distance, or by the unproven size-holding knob. A mass prediction needs something in between: a length much bigger than a cell and much smaller than the net.
+> Brennan, Dec 2, 2026, answering "Should I look for something in the axioms that could set a scale between one cell and the whole net?": "Yes". Background: the masses page ([4.4.29.34](../README.md), C89) found that every mass so far is set by the size of the net, by a distance, or by the unproven size-holding knob. A mass prediction needs something in between: a length much bigger than a cell and much smaller than the net.
 
 **Result. One thing in the axioms' own net sets such a scale: how close the net sits to its critical point. Just above it the clock waves get a mass, and the mass runs to zero as the net nears the critical point, so a wave can be any width from one cell up. But how close the net sits is a cost per cell, which the axioms don't set, so it is one unproven knob for every mass. Near it, mass ratios no longer depend on that knob, but the only one found is 2: the lightest heavier state is two clock waves side by side, not a new particle. The dial k and axiom 5's memory dial set no mass at all.**
 
@@ -33,7 +33,7 @@ No measured masses are fitted. The comparison with the lepton ratios uses the sa
 
 ## Assumptions
 
-- The axioms as on docs/AXIOMS.md at Dec 2, 05:48, read as on the critical-point pages: unit clocks, cost 1 − cos per link, a cubic grid with periodic edges.
+- The axioms as on docs/AXIOMS.md at Dec 2, read as on the critical-point pages: unit clocks, cost 1 − cos per link, a cubic grid with periodic edges.
 - A3, A4: a heat bath (checkerboard Metropolis plus cost-keeping reflections) as a measuring tool only, 1000 sweeps to settle and 6000 to measure at each temperature; one run per temperature; masses read from the decay of plane-summed correlators at distances 1 to 4 (charge 1) and 2 to 6 (charge 2); Tc = 2.2018, the literature value for this grid.
 - A2: the continuum-in-time form of the x = 2 update with fading, on the lattice's wave term.
 - That the temperature is the net's only knob near its critical point is an assumption about which costs the axioms allow; other costs could add knobs.
