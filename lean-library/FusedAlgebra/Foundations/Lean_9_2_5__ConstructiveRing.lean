@@ -751,6 +751,15 @@ partial def reifyAC (op : Expr) (unit? : Option Expr) (e : Expr) : StateT (Array
     set (atoms.push e)
     return (.atom atoms.size, mkApp (mkConst ``ACExpr.atom) (mkNatLit atoms.size))
 
+/-- Addition in any `Lean.Grind` semiring groups freely, so `constructive_ac` can regroup and reorder sums there,
+including rings whose products need not commute. -/
+instance semiringAddAssociative {α : Type} [Lean.Grind.Semiring α] : Std.Associative (α := α) (· + ·) :=
+  ⟨Lean.Grind.Semiring.add_assoc⟩
+
+/-- Addition in any `Lean.Grind` semiring commutes, so `constructive_ac` can reorder sums there. -/
+instance semiringAddCommutative {α : Type} [Lean.Grind.Semiring α] : Std.Commutative (α := α) (· + ·) :=
+  ⟨Lean.Grind.Semiring.add_comm⟩
+
 /-- **constructive_ac**: close `lhs = rhs` when the two sides are equal up to grouping and order of one operation
 that has `Std.Associative` and `Std.Commutative` instances (the same interface as core's `ac_rfl`), and, when the
 operation also has a `Std.LawfulIdentity` instance, up to dropping copies of its unit; without choice. -/

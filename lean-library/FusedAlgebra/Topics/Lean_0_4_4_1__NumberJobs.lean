@@ -3,7 +3,7 @@
   ======================================================================
 
   Companion: topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md, checks.py and
-  figures.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. `grind` does the ring arithmetic,
+  figures.py. Core Lean 4.37.0-rc1 only (no mathlib), no `sorry`. `constructive_ring` does the ring arithmetic without choice,
   `decide` the integer octonion witness.
 
   Brennan (Dec 4, 2026, 15:25): "what would they all be good for?"; 15:27: picking the right number
@@ -125,7 +125,7 @@ theorem move_complex (p q : Int) (hΔ : p * p + 4 * q < 0) (a b : Pl Int)
     have h4 := psize_four p q c
     rw [hc] at h4
     have hy : c.y = 0 := by
-      apply Classical.byContradiction; intro hy
+      apply Decidable.byContradiction; intro hy
       have hyy : 0 < c.y * c.y := by
         rcases Int.lt_or_gt_of_ne hy with h1 | h1
         · have := Int.mul_pos (show 0 < -c.y by constructive_linarith) (show 0 < -c.y by constructive_linarith)
@@ -140,9 +140,13 @@ theorem move_complex (p q : Int) (hΔ : p * p + 4 * q < 0) (a b : Pl Int)
       constructive_linarith
     have hx0 : c.x = 0 := by
       rcases Int.mul_eq_zero.mp hx with h1 | h1 <;> exact h1
-    ext <;> simp [hx0, hy]
+    ext
+    · exact hx0
+    · exact hy
   have hs : psize p q a * psize p q b = 0 := by
-    rw [← psize_mul, h]; simp [psize]
+    rw [← psize_mul, h]
+    show (0 : Int) * 0 + p * 0 * 0 - q * 0 * 0 = 0
+    constructive_ring
   rcases Int.mul_eq_zero.mp hs with h1 | h1
   · exact Or.inl (zero_size a h1)
   · exact Or.inr (zero_size b h1)
@@ -159,12 +163,17 @@ theorem move_split (p q t : Int) (hΔ : p * p + 4 * q = t * t) (ht : t ≠ 0) :
     (⟨-p - t, 2⟩ : Pl Int) ≠ ⟨0, 0⟩ ∧ (⟨-p + t, 2⟩ : Pl Int) ≠ ⟨0, 0⟩ ∧
       (⟨-p - t, 2⟩ : Pl Int) ≠ ⟨-p + t, 2⟩ ∧ pmul p q ⟨-p - t, 2⟩ ⟨-p + t, 2⟩ = ⟨0, 0⟩ := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · intro h; have := congrArg Pl.y h; simp at this
-  · intro h; have := congrArg Pl.y h; simp at this
-  · intro h; have := congrArg Pl.x h; simp at this; omega
+  · intro h; exact (by decide : ¬ (2 : Int) = 0) (congrArg Pl.y h)
+  · intro h; exact (by decide : ¬ (2 : Int) = 0) (congrArg Pl.y h)
+  · intro h
+    have hx : -p - t = -p + t := congrArg Pl.x h
+    exact ht (Int.le_antisymm (by constructive_linarith) (by constructive_linarith))
   · simp only [pmul]; ext
-    · simp; grind
-    · simp; constructive_ring
+    · show (-p - t) * (-p + t) + q * 2 * 2 = 0
+      calc (-p - t) * (-p + t) + q * 2 * 2 = (p * p + 4 * q) - t * t := by constructive_ring
+        _ = 0 := by rw [hΔ, Int.sub_self]
+    · show (-p - t) * 2 + 2 * (-p + t) + p * 2 * 2 = 0
+      constructive_ring
 
 /-! ### B. One home holds them all: the built four-part join -/
 

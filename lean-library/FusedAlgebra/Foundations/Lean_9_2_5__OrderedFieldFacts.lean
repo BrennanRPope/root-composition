@@ -22,7 +22,8 @@
   decidable (`DecidableLE`); the fractions and the whole numbers are. Nothing here is new as mathematics.
 
   Sections:
-    1. Ring facts (from `Lean.Grind.CommSemiring` and `Lean.Grind.CommRing`).
+    1. Ring facts (from `Lean.Grind.Semiring` and `Lean.Grind.Ring`, so they hold when products need not commute;
+       `mul_comm` and `mul_left_comm` from `Lean.Grind.CommSemiring`).
     2. Order facts in an ordered ring.
     3. Products, powers and whole-number casts in an ordered ring.
     4. Inverses and division in an ordered field.
@@ -41,7 +42,7 @@ universe u
 /-! ## 1. Ring facts -/
 
 section SemiringFacts
-variable {α : Type u} [CommSemiring α]
+variable {α : Type u} [Semiring α]
 
 theorem add_zero (a : α) : a + 0 = a := Semiring.add_zero a
 theorem zero_add (a : α) : 0 + a = a := by rw [Semiring.add_comm, Semiring.add_zero]
@@ -50,7 +51,6 @@ theorem mul_one (a : α) : a * 1 = a := Semiring.mul_one a
 theorem one_mul (a : α) : 1 * a = a := Semiring.one_mul a
 theorem mul_zero (a : α) : a * 0 = 0 := Semiring.mul_zero a
 theorem zero_mul (a : α) : 0 * a = 0 := Semiring.zero_mul a
-theorem mul_comm (a b : α) : a * b = b * a := CommSemiring.mul_comm a b
 theorem mul_assoc (a b c : α) : a * b * c = a * (b * c) := Semiring.mul_assoc a b c
 theorem mul_add (a b c : α) : a * (b + c) = a * b + a * c := Semiring.left_distrib a b c
 theorem add_mul (a b c : α) : (a + b) * c = a * c + b * c := Semiring.right_distrib a b c
@@ -60,9 +60,6 @@ theorem pow_one (a : α) : a ^ 1 = a := by rw [pow_succ, pow_zero, one_mul]
 
 theorem add_left_comm (a b c : α) : a + (b + c) = b + (a + c) := by
   rw [← Semiring.add_assoc, Semiring.add_comm a b, Semiring.add_assoc]
-
-theorem mul_left_comm (a b c : α) : a * (b * c) = b * (a * c) := by
-  rw [← Semiring.mul_assoc, CommSemiring.mul_comm a b, Semiring.mul_assoc]
 
 theorem pow_add (a : α) (m n : Nat) : a ^ (m + n) = a ^ m * a ^ n := by
   induction n with
@@ -83,8 +80,18 @@ theorem natCast_pow (a b : Nat) : (Nat.cast (a ^ b) : α) = (Nat.cast a : α) ^ 
 
 end SemiringFacts
 
+section CommSemiringFacts
+variable {α : Type u} [CommSemiring α]
+
+theorem mul_comm (a b : α) : a * b = b * a := CommSemiring.mul_comm a b
+
+theorem mul_left_comm (a b c : α) : a * (b * c) = b * (a * c) := by
+  rw [← Semiring.mul_assoc, CommSemiring.mul_comm a b, Semiring.mul_assoc]
+
+end CommSemiringFacts
+
 section RingFacts
-variable {α : Type u} [CommRing α]
+variable {α : Type u} [Ring α]
 
 theorem add_neg_cancel (a : α) : a + -a = 0 := by rw [Semiring.add_comm, Ring.neg_add_cancel]
 
@@ -97,7 +104,8 @@ theorem neg_mul (a b : α) : -a * b = -(a * b) := by
   rw [← Semiring.right_distrib, Ring.neg_add_cancel, Semiring.zero_mul]
 
 theorem mul_neg (a b : α) : a * -b = -(a * b) := by
-  rw [CommSemiring.mul_comm, neg_mul, CommSemiring.mul_comm]
+  apply eq_neg_of_add_eq_zero
+  rw [← Semiring.left_distrib, Ring.neg_add_cancel, Semiring.mul_zero]
 
 theorem neg_neg (a : α) : -(-a) = a := by
   apply Eq.symm; apply eq_neg_of_add_eq_zero; exact add_neg_cancel a

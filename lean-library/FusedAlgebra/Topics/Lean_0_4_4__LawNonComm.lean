@@ -1,3 +1,4 @@
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
 /-
   0.4.4 The operation at more levels: the core facts where order matters (quaternions, matrices)
   ========================================================================================
@@ -30,21 +31,25 @@ theorem lift (k a b : R) (hk : ∀ x : R, k * x = x * k) :
     1 + k * circN k a b = (1 + k * a) * (1 + k * b) := by
   unfold circN
   have e1 : (1 + k * a) * (1 + k * b) = 1 + k * b + k * a + k * a * (k * b) := by
-    rw [Semiring.right_distrib, Semiring.one_mul, Semiring.left_distrib, Semiring.mul_one]; grind
+    rw [Semiring.right_distrib, Semiring.one_mul, Semiring.left_distrib, Semiring.mul_one]; constructive_ac
   have e2 : k * a * (k * b) = k * (k * a * b) := by
     rw [Semiring.mul_assoc k a, ← Semiring.mul_assoc a k b, ← hk a]
-  rw [e1, e2, Semiring.left_distrib, Semiring.left_distrib]; grind
+  rw [e1, e2, Semiring.left_distrib, Semiring.left_distrib]; constructive_ac
 
 theorem zero_circ (k a : R) : circN k 0 a = a := by
-  unfold circN; rw [Semiring.mul_zero, Semiring.zero_mul]; grind
+  unfold circN; rw [Semiring.mul_zero, Semiring.zero_mul, Semiring.add_zero, OrderedFieldFacts.zero_add]
 
 theorem circ_zero (k a : R) : circN k a 0 = a := by
-  unfold circN; rw [Semiring.mul_zero]; grind
+  unfold circN; rw [Semiring.mul_zero, Semiring.add_zero, Semiring.add_zero]
 
 theorem order_gap (k a b : R) : circN k a b - circN k b a = k * (a * b - b * a) := by
   unfold circN
-  rw [Ring.sub_eq_add_neg (a * b), Semiring.left_distrib, Ring.mul_neg, Semiring.mul_assoc k a b,
-    Semiring.mul_assoc k b a]; grind
+  rw [Ring.sub_eq_add_neg (a * b), Ring.sub_eq_add_neg, Semiring.left_distrib, OrderedFieldFacts.mul_neg,
+    Semiring.mul_assoc k a b, Semiring.mul_assoc k b a, OrderedFieldFacts.neg_add, OrderedFieldFacts.neg_add]
+  have e : a + b + k * (a * b) + (-b + -a + -(k * (b * a))) =
+      (a + -a) + (b + -b) + (k * (a * b) + -(k * (b * a))) := by constructive_ac
+  rw [e, OrderedFieldFacts.add_neg_cancel, OrderedFieldFacts.add_neg_cancel, OrderedFieldFacts.zero_add,
+    OrderedFieldFacts.zero_add]
 
 theorem assoc (k a b c : R) (hk : ∀ x : R, k * x = x * k) :
     circN k (circN k a b) c = circN k a (circN k b c) := by
@@ -61,7 +66,7 @@ theorem assoc (k a b c : R) (hk : ∀ x : R, k * x = x * k) :
     have h3 : a * (k * (b * c)) = k * (a * (b * c)) := by
       rw [← Semiring.mul_assoc, ← hk a, Semiring.mul_assoc]
     rw [h1, h2, h3]
-  rw [l, r, m]; grind
+  rw [l, r, m]; constructive_ac
 
 /-- The half turn: a slope that squares to −1 puts a ∘ a at slope −1, the identity's mirror. -/
 theorem half_turn (k a u : R) (hk : ∀ x : R, k * x = x * k) (hu : 1 + k * a = u) (huu : u * u = -1) :
@@ -71,7 +76,8 @@ theorem half_turn (k a u : R) (hk : ∀ x : R, k * x = x * k) (hu : 1 + k * a = 
 /-- Two half turns (a full 4π) come home to slope 1. -/
 theorem full_turn_home (k a u : R) (hk : ∀ x : R, k * x = x * k) (hu : 1 + k * a = u) (huu : u * u = -1) :
     1 + k * circN k (circN k a a) (circN k a a) = 1 := by
-  rw [lift k _ _ hk, half_turn k a u hk hu huu, Ring.neg_mul, Semiring.one_mul]; grind
+  rw [lift k _ _ hk, half_turn k a u hk hu huu, OrderedFieldFacts.neg_mul, Semiring.one_mul,
+    OrderedFieldFacts.neg_neg]
 
 end General
 
