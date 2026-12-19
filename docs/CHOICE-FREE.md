@@ -422,6 +422,9 @@ their checked versions are in the library.
   identity on octonions) still use `grind`, because the ring prover's normal forms outgrow memory there; a step-by-step
   doubling proof would free them. Page 0.4.4.4's rotations and volume rules and page 0.4.4.4.1's grouping and whole-turn
   facts are rewritten as short calculations. 51 names came off (3870 to 3819).
+- **Dec 19, 2026: page 0.4.4.6 (tropical numbers) without choice.** `trop_omega` now turns tropical sums into `min`,
+  splits each `min` into its two cases (`Int.min_def`) and closes them with `constructive_linarith`, in place of
+  `omega`; the strict triangle fact splits its p ≠ q into p < q or p > q first. 29 names came off (3819 to 3790).
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

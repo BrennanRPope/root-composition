@@ -109,11 +109,14 @@ theorem le_top_eq (x : TropicalInt) : (x ≤ top) = True := by cases x <;> rfl
 theorem top_le_fin (n : Int) : (top ≤ fin n) = False := rfl
 
 /-- Turn a statement about tropical numbers into whole-number arithmetic: tropical sums become `min`, tropical
-    products become `+`, then `omega` (which splits `min`). -/
+    products become `+`, each `min` is split into its two cases, and `constructive_linarith` closes what is left,
+    without choice. -/
 macro "trop_omega" : tactic => `(tactic|
   (simp only [fin_add_fin, fin_add_top, top_add, fin_mul_fin, fin_mul_top, top_mul, zero_eq_top, one_eq_fin_zero,
     fin_le_fin, le_top_eq, top_le_fin, TropicalInt.fin.injEq, reduceCtorEq, ne_eq, eq_self_iff_true, not_false_eq_true,
-    not_true_eq_false] at * <;> omega))
+    not_true_eq_false, Int.min_def] at * <;> (repeat' (first | split | split at *)) <;>
+    (first | trivial | rfl | (exfalso; constructive_linarith) | constructive_linarith |
+      (exact Int.le_antisymm (by constructive_linarith) (by constructive_linarith)))))
 
 theorem tropical_add_comm (a b : TropicalInt) : a + b = b + a := by cases a <;> cases b <;> trop_omega
 theorem tropical_add_assoc (a b c : TropicalInt) : a + b + c = a + (b + c) := by
@@ -174,7 +177,13 @@ theorem tropical_eq_neg_of_mul_eq_one {K : Int} {x : TropicalInt} (h : fin K * x
     q ≥ min(r, p) with p ≠ q, then r = min(p, q). (The strict triangle inequality, on the tropical side.) -/
 theorem tropical_eq_sum_of_bounds {p q r : TropicalInt} (hpq : p ≠ q) (h1 : p + q ≤ r) (h2 : r + q ≤ p)
     (h3 : r + p ≤ q) : r = p + q := by
-  cases p <;> cases q <;> cases r <;> trop_omega
+  cases p with
+  | top => cases q <;> cases r <;> trop_omega
+  | fin a =>
+    cases q with
+    | top => cases r <;> trop_omega
+    | fin b =>
+      rcases Int.lt_or_gt_of_ne (fun e : a = b => hpq (congrArg fin e)) with hl | hl <;> cases r <;> trop_omega
 
 end TropicalInt
 
@@ -235,8 +244,12 @@ theorem yield_no_absorbing_element_in_tropical_numbers (K : TropicalInt) :
   | fin W =>
     have h1 := h (fin (W - 1))
     cases K with
-    | top => rw [tropical_compose_top_dial] at h1; simp only [TropicalInt.fin.injEq] at h1; omega
-    | fin k => rw [tropical_compose_fin] at h1; simp only [TropicalInt.fin.injEq] at h1; omega
+    | top =>
+      rw [tropical_compose_top_dial] at h1; simp only [TropicalInt.fin.injEq, Int.min_def] at h1
+      (repeat' split at h1) <;> constructive_linarith
+    | fin k =>
+      rw [tropical_compose_fin] at h1; simp only [TropicalInt.fin.injEq, Int.min_def] at h1
+      (repeat' split at h1) <;> constructive_linarith
 
 /-- **Where a value's slope is one, composing with it is adding** (any commutative semiring).
     Plain words: a number whose line has slope one just shifts, so composing with it adds it.
@@ -317,7 +330,7 @@ theorem yield_valuation_of_neg_equal_valuation (val : AddValuation R) (z : R) : 
 theorem yield_valuation_of_wall_equal_negative_valuation_of_dial (val : AddValuation R) {k w : R}
     (hw : (view_as_affine_map k w).slope = 0) : val.v k * val.v w = 1 := by
   have h0 : 1 + k * w = 0 := hw
-  rw [← val.map_mul, (by grind : k * w = -1), yield_valuation_of_neg_one_equal_tropical_one]
+  rw [← val.map_mul, (OrderedFieldFacts.eq_neg_of_add_eq_zero (by rw [OrderedFieldFacts.add_comm]; exact h0) : k * w = -1), yield_valuation_of_neg_one_equal_tropical_one]
 
 /-- The same with a whole-number dial value: if v k = K then v w = −K. -/
 theorem yield_valuation_of_wall_equal_neg {val : AddValuation R} {k w : R} {K : Int}
