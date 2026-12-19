@@ -231,7 +231,7 @@ theorem normalize_core {p : Nat} (hp : p % 2 = 1) {o1 e o2 : Int}
 theorem two_pow_dvd {p : Nat} (h5 : 5 ≤ p) {b : Int} (hb : b % 2 = 0) : (32 : Int) ∣ b ^ p := by
   obtain ⟨k, rfl⟩ : ∃ k, b = 2 * k := ⟨b / 2, by omega⟩
   obtain ⟨m, rfl⟩ : ∃ m, p = 5 + m := ⟨p - 5, by omega⟩
-  rw [mul_pow', pow_add']
+  rw [OrderedFieldFacts.mul_pow, OrderedFieldFacts.pow_add]
   exact ⟨2 ^ m * k ^ (5 + m), by rw [show (2:Int) ^ 5 = 32 by decide]; grind⟩
 
 /-- 2d. Frey normalization: a coprime Int solution for odd p ≥ 5 becomes one with a' ≡ 3 mod 4, b' even, 32 ∣ b'^p, same |abc|. -/
@@ -550,7 +550,7 @@ theorem node_chord_circ (m1 m2 t1 t2 t3 : Rat) (hm : m1 ≠ m2)
 /-- 3g. With A = a^p, B = b^p, C = c^p: 256·Δ = ((abc)²)^p. -/
 theorem frey_disc_pth_power {a b c Δ : Int} {p : Nat} (hΔ : 256 * Δ = (a ^ p * b ^ p * c ^ p) ^ 2) :
     256 * Δ = ((a * b * c) ^ 2) ^ p := by
-  rw [hΔ, ← mul_pow', ← mul_pow', ← Int.pow_mul, ← Int.pow_mul, Nat.mul_comm]
+  rw [hΔ, ← OrderedFieldFacts.mul_pow, ← OrderedFieldFacts.mul_pow, ← Int.pow_mul, ← Int.pow_mul, Nat.mul_comm]
 
 /-- Pull every factor q out of a nonzero M: M = q^k·m with q ∤ m. -/
 theorem factor_out {q : Nat} (hq : 2 ≤ q) : ∀ M, M ≠ 0 → ∃ k m, M = q ^ k * m ∧ ¬ q ∣ m := by

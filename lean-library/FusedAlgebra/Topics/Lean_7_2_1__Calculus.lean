@@ -132,7 +132,7 @@ theorem rate_product (h p q F G F' G' : R)
 /-- e_p · e_q = e_(p ◯[h] q): the exponential turns the circle operation with dial k into ×. -/
 theorem ts_exp_mul (h p q : R) (n : Nat) :
     (1 + h * wpow h p n) * (1 + h * wpow h q n) = 1 + h * wpow h (circK h p q) n := by
-  rw [CircleOp.wpow_lift, CircleOp.wpow_lift, CircleOp.wpow_lift, ← mul_pow', circK_lift]
+  rw [CircleOp.wpow_lift, CircleOp.wpow_lift, CircleOp.wpow_lift, ← OrderedFieldFacts.mul_pow, circK_lift]
 
 end Semiring
 

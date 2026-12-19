@@ -32,7 +32,7 @@
   Coordinates and exponents are indexed 0..3 (the text's 1..4); terminal 4 is index 3. Terminal–terminal edges are
   left out of item 3: they contribute vᵢ·vⱼ = 0 for i ≠ j (`FuzzyFrame.oddFrame_orthogonal`).
 
-  Moves used: none from the move set; `CircleOp.one_pow'` from the base file. No new moves or fields. Candidate
+  Moves used: none from the move set; `OrderedFieldFacts.one_pow` from the shared field facts. No new moves or fields. Candidate
   move noted on the page: "split an edge coupling into coordinate monomials" (use count 1).
 -/
 
@@ -189,7 +189,7 @@ theorem moment4_nonneg (n : Exps) : 0 ≤ moment4 n := by
   have h : moment4 n = lsum pts (fun p => p.1 ^ n 0 * p.2.1 ^ n 1 * p.2.2.1 ^ n 2 * p.2.2.2 ^ n 3) := by
     rw [← signs_quad, lsum_map]; rfl
   rw [h]
-  simp only [pts, lsum, one_pow', neg_two_pow]
+  simp only [pts, lsum, OrderedFieldFacts.one_pow, neg_two_pow]
   have hp0 := LeeYang.neg_one_pow_cases (n 0)
   have hp1 := LeeYang.neg_one_pow_cases (n 1)
   have hp2 := LeeYang.neg_one_pow_cases (n 2)

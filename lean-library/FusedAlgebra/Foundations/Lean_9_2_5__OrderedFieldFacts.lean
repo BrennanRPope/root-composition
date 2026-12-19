@@ -58,6 +58,11 @@ theorem pow_zero (a : α) : a ^ 0 = 1 := Semiring.pow_zero a
 theorem pow_succ (a : α) (n : Nat) : a ^ (n + 1) = a ^ n * a := Semiring.pow_succ a n
 theorem pow_one (a : α) : a ^ 1 = a := by rw [pow_succ, pow_zero, one_mul]
 
+/-- **A power of one is one**: 1ⁿ = 1, in any semiring. -/
+theorem one_pow : ∀ n : Nat, (1 : α) ^ n = 1
+  | 0 => pow_zero 1
+  | n + 1 => by rw [pow_succ, one_pow n, one_mul]
+
 theorem add_left_comm (a b c : α) : a + (b + c) = b + (a + c) := by
   rw [← Semiring.add_assoc, Semiring.add_comm a b, Semiring.add_assoc]
 
@@ -87,6 +92,13 @@ theorem mul_comm (a b : α) : a * b = b * a := CommSemiring.mul_comm a b
 
 theorem mul_left_comm (a b c : α) : a * (b * c) = b * (a * c) := by
   rw [← Semiring.mul_assoc, CommSemiring.mul_comm a b, Semiring.mul_assoc]
+
+/-- **A power of a product is the product of the powers**: (a·b)ⁿ = aⁿ·bⁿ, in any commutative semiring. -/
+theorem mul_pow (a b : α) : ∀ n : Nat, (a * b) ^ n = a ^ n * b ^ n
+  | 0 => by rw [Semiring.pow_zero, Semiring.pow_zero, Semiring.pow_zero, Semiring.mul_one]
+  | n + 1 => by
+    rw [Semiring.pow_succ, Semiring.pow_succ, Semiring.pow_succ, mul_pow a b n, Semiring.mul_assoc,
+      mul_left_comm (b ^ n) a b, ← Semiring.mul_assoc]
 
 end CommSemiringFacts
 

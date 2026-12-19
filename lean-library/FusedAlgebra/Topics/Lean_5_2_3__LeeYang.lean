@@ -313,7 +313,7 @@ theorem ring_zero_at_q2_odd (m : Nat) : pottsRing (2 : R) (-1) (2 * m + 1) = 0 :
       rw [e]
       have : ((-1 : R)) ^ (2 * m + 1 + 2) = (-1) ^ (2 * m + 1) * ((-1) * (-1)) := by grind
       rw [this, ih]; constructive_ring
-  have h1' : (1 : R) ^ (2 * m + 1) = 1 := CircleOp.one_pow' _
+  have h1' : (1 : R) ^ (2 * m + 1) = 1 := OrderedFieldFacts.one_pow _
   rw [this, h1']; constructive_ring
 
 theorem ring_at_q2_even (m : Nat) : pottsRing (2 : R) (-1) (2 * m) = 2 := by
@@ -329,7 +329,7 @@ theorem ring_at_q2_even (m : Nat) : pottsRing (2 : R) (-1) (2 * m) = 2 := by
       rw [e]
       have : ((-1 : R)) ^ (2 * m + 2) = (-1) ^ (2 * m) * ((-1) * (-1)) := by grind
       rw [this, ih]; constructive_ring
-  have h1' : (1 : R) ^ (2 * m) = 1 := CircleOp.one_pow' _
+  have h1' : (1 : R) ^ (2 * m) = 1 := OrderedFieldFacts.one_pow _
   rw [this, h1']; constructive_ring
 
 /-- q = −1 (parity, k = −2): the ring gives (−1)ⁿ(2ⁿ − 2), the signed number of acyclic

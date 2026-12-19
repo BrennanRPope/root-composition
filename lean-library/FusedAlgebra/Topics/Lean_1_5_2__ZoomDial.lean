@@ -74,7 +74,7 @@ theorem word_series (x : R) (n : Nat) : (1 - x) * wordPartial x n = 1 - x ^ n :=
     the words of every depth. -/
 theorem wall_every_depth (l : List R) (h : sumL l = 1) (n : Nat) :
     sumL ((words l n).map prodL) = 1 := by
-  rw [words_weigh, h, one_pow']
+  rw [words_weigh, h, OrderedFieldFacts.one_pow]
 
 end Words
 
@@ -82,7 +82,7 @@ end Words
 theorem wall_partial (n : Nat) : wordPartial (1 : Int) n = (n : Int) := by
   induction n with
   | zero => rfl
-  | succ n ih => simp only [wordPartial]; rw [ih, one_pow']; constructive_linarith
+  | succ n ih => simp only [wordPartial]; rw [ih, OrderedFieldFacts.one_pow]; constructive_linarith
 
 /-! ## Dimension one half: the walls of the five half boxes -/
 
@@ -113,7 +113,7 @@ theorem zoom_is_twist (w t u : R) : circ (w * t) (w * u) = w * circK w t u :=
 /-- **Zooms compose by multiplying:** zoom r₁ then r₂ weighs (r₁r₂)ⁿ = r₁ⁿr₂ⁿ
     (n a whole-number exponent; checks.py covers real s). -/
 theorem zoom_compose (r₁ r₂ : R) (n : Nat) : (r₁ * r₂) ^ n = r₁ ^ n * r₂ ^ n :=
-  mul_pow' r₁ r₂ n
+  OrderedFieldFacts.mul_pow r₁ r₂ n
 
 /-- Zoom 1/2 in dimension β (whole β) weighs (1/2)^β, the size dial's 2^(−β). -/
 theorem halving_weight (β : Nat) : ((1 : Rat) / 2) ^ β * 2 ^ β = 1 := by

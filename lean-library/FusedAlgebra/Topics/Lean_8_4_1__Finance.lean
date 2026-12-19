@@ -119,7 +119,7 @@ theorem average_factors {u v x y d : Rat} (hu : 0 < u) (hv : 0 < v) (hx : x * u 
   have hpos : 0 < (u + v) / 2 := by constructive_linarith
   let c := 1 / ((u + v) / 2)
   have hc : c * ((u + v) / 2) = 1 := Rat.div_mul_cancel (by constructive_linarith)
-  have hcn : c ^ n * ((u + v) / 2) ^ n = 1 := by rw [← mul_pow', hc]; exact one_pow' n
+  have hcn : c ^ n * ((u + v) / 2) ^ n = 1 := by rw [← OrderedFieldFacts.mul_pow, hc]; exact OrderedFieldFacts.one_pow n
   have hdc : d = c ^ n := by
     have : d * ((u + v) / 2) ^ n * c ^ n = c ^ n * ((u + v) / 2) ^ n * d := by constructive_ring
     grind

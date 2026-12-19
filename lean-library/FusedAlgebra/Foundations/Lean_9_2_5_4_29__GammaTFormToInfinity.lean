@@ -67,9 +67,7 @@ theorem yield_number_curve_area_between_lower_and_upper_box_sums_with_one_box {a
 /-! ## The blow-up near t = 0 -/
 
 
-theorem one_pow_rat : ∀ n : Nat, (1 : K) ^ n = 1
-  | 0 => OrderedFieldFacts.pow_zero 1
-  | n + 1 => by rw [OrderedFieldFacts.pow_succ, one_pow_rat n, OrderedFieldFacts.mul_one]
+-- `one_pow_rat` (1ⁿ = 1): the shared `OrderedFieldFacts.one_pow`, one proof per fact (Dec 19, 2026).
 
 
 theorem gamma_height_between_zero_and_one (n Q : Nat) {X u : K} (hX : 0 ≤ X) (hu : 0 ≤ u ∧ u ≤ X) (h1 : u ≤ 1) :
@@ -77,7 +75,7 @@ theorem gamma_height_between_zero_and_one (n Q : Nat) {X u : K} (hX : 0 ≤ X) (
   have hv := fracCurve_value n Q X hX u hu
   have pn := pow_between hu.1 h1 n
   have pq := (pow_between hu.1 hu.2 (Q + 1)).1
-  rw [one_pow_rat] at pn
+  rw [OrderedFieldFacts.one_pow] at pn
   constructor
   · refine le_of_equal_le (equal_refl _) (equal_symm hv) ?_
     exact le_trans (zero_le_scale_zero pn.1) (scale_le_scale_of_nonneg pn.1 (exp_neg_between_zero_and_two_over _ pq).1)

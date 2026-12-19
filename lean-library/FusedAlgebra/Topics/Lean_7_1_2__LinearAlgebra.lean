@@ -450,7 +450,7 @@ def mono (p q : Nat) (x1 x2 : R) : R := (1 + x1) ^ p * (1 + x2) ^ q - 1
 theorem mono_hom (p q : Nat) (x1 x2 y1 y2 : R) :
     mono p q (circ x1 y1) (circ x2 y2) = circ (mono p q x1 x2) (mono p q y1 y2) := by
   unfold mono
-  rw [circ_lift, circ_lift, mul_pow', mul_pow']
+  rw [circ_lift, circ_lift, OrderedFieldFacts.mul_pow, OrderedFieldFacts.mul_pow]
   generalize (1 + x1) ^ p = P1
   generalize (1 + y1) ^ p = Q1
   generalize (1 + x2) ^ q = P2
@@ -461,7 +461,7 @@ theorem mono_hom (p q : Nat) (x1 x2 y1 y2 : R) :
     the same statement with the other row of exponents). -/
 theorem mono_compose (u1 u2 : R) (a b c d e f : Nat) :
     (u1 ^ a * u2 ^ b) ^ c * (u1 ^ d * u2 ^ e) ^ f = u1 ^ (a * c + d * f) * u2 ^ (b * c + e * f) := by
-  rw [mul_pow', mul_pow', pow_mul'', pow_mul'', pow_mul'', pow_mul'', OrderedFieldFacts.pow_add, OrderedFieldFacts.pow_add]
+  rw [OrderedFieldFacts.mul_pow, OrderedFieldFacts.mul_pow, pow_mul'', pow_mul'', pow_mul'', pow_mul'', OrderedFieldFacts.pow_add, OrderedFieldFacts.pow_add]
   generalize u1 ^ (a * c) = A1
   generalize u1 ^ (d * f) = A2
   generalize u2 ^ (b * c) = B1

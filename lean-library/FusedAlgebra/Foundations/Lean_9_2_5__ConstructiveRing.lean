@@ -1176,10 +1176,7 @@ theorem numProd_repeat (σ : Nat → α) (l : List Nat) (n : Nat) :
   | zero => show (OfNat.ofNat 1 : α) = _ ^ 0; rw [Semiring.pow_zero]
   | succ n ih => show (numProd (repeatList l n ++ l)).denote σ = _; rw [numProd_append, ih, Semiring.pow_succ]
 
-theorem mul_pow' (a b : α) (n : Nat) : (a * b) ^ n = a ^ n * b ^ n := by
-  induction n with
-  | zero => rw [Semiring.pow_zero, Semiring.pow_zero, Semiring.pow_zero, Semiring.mul_one]
-  | succ n ih => rw [Semiring.pow_succ, Semiring.pow_succ, Semiring.pow_succ, ih]; constructive_ring
+-- `mul_pow'`: the shared `OrderedFieldFacts.mul_pow`, one proof per fact (Dec 19, 2026).
 
 theorem mul_inv_ofNat (n : Nat) : (OfNat.ofNat (n + 1) : α) * (OfNat.ofNat (n + 1) : α)⁻¹ = 1 :=
   Field.mul_inv_cancel (OrderedFieldFacts.ofNat_ne_zero n)
@@ -1211,7 +1208,7 @@ theorem FExpr.clear_sound (ρ : Nat → α) (e : FExpr) :
     rw [← iha]; constructive_ring
   | pow a n iha =>
     show (numProd (repeatList a.clear.1 n)).denote (extEnv ρ) * a.denote ρ ^ n = a.clear.2.denote (extEnv ρ) ^ n
-    rw [numProd_repeat, ← iha, mul_pow']
+    rw [numProd_repeat, ← iha, OrderedFieldFacts.mul_pow]
   | invNum n =>
     cases n with
     | zero => show (1 : α) * (OfNat.ofNat 0 : α)⁻¹ = OfNat.ofNat 0; rw [inv_ofNat_zero, Semiring.one_mul]

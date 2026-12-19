@@ -455,7 +455,7 @@ syntax (name := dialMove) "dial" : tactic
 /-- `flatten`: area becomes length, a product of powers becomes a sum of exponents. -/
 syntax (name := flattenMove) "flatten" : tactic
 @[tactic flattenMove] def evalFlatten : Tactic := fun stx => do
-  tryRewrites [← `(tactic| rw [CircleOp.pow_add']), ← `(tactic| rw [CircleOp.pw_add]),
+  tryRewrites [← `(tactic| rw [OrderedFieldFacts.pow_add]), ← `(tactic| rw [CircleOp.pw_add]),
                ← `(tactic| rw [CircleOp.mpow_add]), ← `(tactic| rw [Nat.pow_add])]
   showGoal stx "flatten"
 

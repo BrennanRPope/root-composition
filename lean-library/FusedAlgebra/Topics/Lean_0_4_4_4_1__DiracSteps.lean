@@ -132,7 +132,7 @@ theorem face_ignores_own_zero (u01 u12 v02 z0 z1 z2 w0 w1 w2 : R)
 
 /-- When the charge's turn w has order N (w^N = 1), every whole number of turns groups. -/
 theorem whole_turns_allowed (w : R) (N m : Nat) (hN : w ^ N = 1) : w ^ (N * m) = 1 := by
-  rw [Dynamics.pow_mul_R, hN, one_pow']
+  rw [Dynamics.pow_mul_R, hN, OrderedFieldFacts.one_pow]
 
 /-- And nothing else does: if no smaller positive power of w is 1, a charge q groups only when N divides q. -/
 theorem only_whole_turns (w : R) (N q : Nat) (hN0 : 0 < N) (hN : w ^ N = 1)
@@ -190,7 +190,7 @@ theorem uniform_needs_zero (Q : R)
 theorem uniform_on_grains (w : R) (ρ : Nat) : (∀ V : Nat, w ^ (ρ * V) = 1) ↔ w ^ ρ = 1 := by
   constructor
   · intro h; simpa using h 1
-  · intro h V; rw [Dynamics.pow_mul_R, h, one_pow']
+  · intro h V; rw [Dynamics.pow_mul_R, h, OrderedFieldFacts.one_pow]
 
 /-! ## D. What a unit alone does -/
 

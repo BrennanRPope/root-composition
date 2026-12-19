@@ -194,7 +194,7 @@ x ↦ xⁿ. -/
 theorem trans_wind (c d : Cone) (n : Nat) (v : K × K) :
     trans c d (pw n v) = pw n (trans c d v) := by
   rcases v with ⟨x, y⟩
-  cases c <;> cases d <;> simp [trans, pw, inv_pow', mul_pow']
+  cases c <;> cases d <;> simp [trans, pw, inv_pow', OrderedFieldFacts.mul_pow]
 
 /-- So the winding is one well-defined map of P², read the same way in
 every chart. -/
@@ -203,9 +203,9 @@ theorem chart_wind (c : Cone) (n : Nat) (v : K × K) :
   rcases v with ⟨x, y⟩
   cases c
   · rfl
-  · by_cases hx : x = 0 <;> simp [chart, pw, wind, hx, pow_succ_eq_zero, inv_pow', mul_pow']
+  · by_cases hx : x = 0 <;> simp [chart, pw, wind, hx, pow_succ_eq_zero, inv_pow', OrderedFieldFacts.mul_pow]
   · by_cases hx : x = 0 <;> by_cases hy : y = 0 <;>
-      simp [chart, pw, wind, hx, hy, pow_succ_eq_zero, inv_pow', mul_pow']
+      simp [chart, pw, wind, hx, hy, pow_succ_eq_zero, inv_pow', OrderedFieldFacts.mul_pow]
 
 /-! Counting with a = q - 1: one torus (a²), three circles (a each), three
 fixed points; in ordinary coordinates q² + q + 1. -/

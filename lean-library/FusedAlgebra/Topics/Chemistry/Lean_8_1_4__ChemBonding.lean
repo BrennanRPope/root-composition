@@ -16,7 +16,8 @@
 
   LIBRARY NOTE: the local infix for circ was replaced by Base's scoped ◯ (`open scoped CircleOp`) in the 1.0 rename.
   Merged unchanged at Topics/Chemistry/Lean_8_1_4__ChemBonding; it now uses Base's ◯. No exact twins; the Rat
-  helpers one_pow_rat and sq_nonneg_rat stay local like the other topics' Rat helpers.
+  helper sq_nonneg_rat stays local like the other topics' Rat helpers, and 1ⁿ = 1 is the shared
+  `OrderedFieldFacts.one_pow`.
 -/
 import FusedAlgebra.Lean_0_1__Base
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
@@ -80,7 +81,7 @@ theorem cassini (k q : Rat) (n : Nat) :
 /-- A plain carbon chain (q = 1) has invariant 1 at every length. -/
 theorem huckel_unimodular (x : Rat) (n : Nat) :
     chainP x 1 (n + 1) * chainP x 1 (n + 1) - chainP x 1 (n + 2) * chainP x 1 n = 1 := by
-  rw [cassini]; exact Moves.Limits.GammaTFormToInfinity.one_pow_rat (n + 1)
+  rw [cassini]; exact OrderedFieldFacts.one_pow (n + 1)
 
 /-- Butadiene (4 carbons): P 4 = x⁴ − 3x² + 1, whose roots are ±φ, ±1/φ (golden ratio). -/
 theorem butadiene (x : Rat) : chainP x 1 4 = x ^ 4 - 3 * x ^ 2 + 1 := by

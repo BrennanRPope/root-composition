@@ -135,15 +135,9 @@ theorem pw_mul_base (x y : R) (n : Nat) : pw (x * y) n = pw x n * pw y n := by
 
 -- `pow_add'` (a^(m+n) = a^m·a^n): the shared `OrderedFieldFacts.pow_add`, one proof per fact.
 
-theorem mul_pow' (a b : R) (n : Nat) : (a * b) ^ n = a ^ n * b ^ n := by
-  induction n with
-  | zero => rw [Semiring.pow_zero, Semiring.pow_zero, Semiring.pow_zero]; constructive_ring
-  | succ n ih => rw [Semiring.pow_succ, Semiring.pow_succ, Semiring.pow_succ, ih]; constructive_ring
+-- `mul_pow'` ((a·b)ⁿ = aⁿ·bⁿ): the shared `OrderedFieldFacts.mul_pow`, one proof per fact (Dec 19, 2026).
 
-theorem one_pow' (n : Nat) : (1 : R) ^ n = 1 := by
-  induction n with
-  | zero => rw [Semiring.pow_zero]
-  | succ n ih => rw [Semiring.pow_succ, ih]; constructive_ring
+-- `one_pow'` (1ⁿ = 1): the shared `OrderedFieldFacts.one_pow`, one proof per fact (Dec 19, 2026).
 
 /-! ### Powers: a ◯ a ◯ … ◯ a climbs the cube -/
 

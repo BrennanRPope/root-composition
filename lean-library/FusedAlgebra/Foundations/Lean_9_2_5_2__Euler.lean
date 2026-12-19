@@ -61,7 +61,7 @@ theorem euler_stretch_dies (y : Rat) (n : Nat) (h0 : 0 ≤ y) (hy : y ≤ 1) :
   have down := FractionCore.bernoulli (-y) (by constructive_linarith) n
   have hn : 0 ≤ (n : Rat) * y := yield_product_keeps_sign_above_zero .weak (show (0 : Rat) ≤ (n : Rat) by exact_mod_cast Nat.zero_le n) h0
   have hsq : (1 + y) ^ n * (1 + -y) ^ n ≤ 1 := by
-    rw [← Moves.ProofGolf.Young.mul_pow]
+    rw [← OrderedFieldFacts.mul_pow]
     have hlo := yield_product_keeps_sign_above_zero .weak (show (0 : Rat) ≤ 1 + y by constructive_linarith) (show (0 : Rat) ≤ 1 + -y by constructive_linarith)
     exact Moves.Limits.pow_le_one_of_le_one hlo (by have := yield_product_keeps_sign_above_zero .weak h0 h0; grind) n
   have hp : 0 ≤ (1 + y) ^ n := yield_product_keeps_sign_above_zero_power .weak (by constructive_linarith)

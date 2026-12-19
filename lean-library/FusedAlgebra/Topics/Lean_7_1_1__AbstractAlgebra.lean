@@ -186,7 +186,7 @@ theorem nilpotent_weight_inverse (k a : R) (m : Nat) (hk : k ^ m = 0) :
     circK k a (-a * geom (-(k * a)) m) = 0 := by
   have h1 := geom_mul (-(k * a)) m
   have h2 : (-(k * a)) ^ m = (-a) ^ m * k ^ m := by
-    rw [← mul_pow']; congr 1; constructive_ring
+    rw [← OrderedFieldFacts.mul_pow]; congr 1; constructive_ring
   rw [h2, hk] at h1
   unfold circK
   grind
