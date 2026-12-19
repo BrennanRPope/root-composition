@@ -569,3 +569,4 @@ K567	The tick's kept-quantity floor is one floor for every size of world for its
 K568	A spring between kinds is the only hold at rest that keeps the own zero here, and at strength 1 the floor forces it to zero	1		
 K569	A turn at the corner between the wave's two parts gives a rest mass with the floor kept and light at one cell per tick	1		
 K570	A finer tick leaves room for a mass only when light is slower than one cell per tick	1		
+K571	In three space directions the floor needs a fraction strength at most 1/3 per link, and below it leaves room for a mass	1		

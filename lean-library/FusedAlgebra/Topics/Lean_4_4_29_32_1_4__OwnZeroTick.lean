@@ -92,6 +92,10 @@
      finer (`scaledKept_floor_iff`, `finer_tick_window`) gives a mass only if light is slower than one cell per tick
      (`light_speed_one_no_mass`). Miss kept: the corner turn needs the parts' zero to be a common turn, not a common
      shift (`cornerTurn_breaks_shift`).
+  S. Round 19. Three space directions: with 2d neighbours the checkerboard gap has c = 2 − 4dn (`checker_gap_dims`),
+     so the floor asks 0 ≤ d·n ≤ 1 (`dims_floor_iff`, with a tick q times finer). In three directions no whole-number
+     pull passes (`three_dims_whole_no_pull`); a fraction at most 1/3 does, and below the edge round 17's mass window
+     opens (`dims_mass_window`, `three_dims_room_for_mass`).
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -1888,5 +1892,67 @@ theorem light_speed_one_no_mass (q2 m : Int)
   exact Int.le_antisymm hle a
 
 end FinerTick
+
+/-! ## S. Round 19: three space directions (Dec 19, 2026)
+
+Rounds 16 to 18 are on a line, where a cell has two neighbours. With d space directions a cell has 2d neighbours, and
+on the checkerboard (cells alternating by the parity of their coordinates' sum) every neighbour holds the other value.
+The pull of 2.11, n times the sum of the 2d differences, then moves the gap by c = 2 − 4dn, so the floor (axiom 3c)
+asks 0 ≤ d·n ≤ 1: the leapfrog stability bound (the CFL condition) in d directions. -/
+
+section Dims
+
+/-- **The checkerboard gap with 2d neighbours.** Plain words: every one of a cell's 2d neighbours holds the other
+value, so the pull is n·2d times the difference, and the gap follows gap' = (2 − 4dn)·gap − gap_before. -/
+theorem checker_gap_dims (d n X Xb Y Yb : Int) :
+    (2 * X - Xb + n * (2 * d) * (Y - X)) - (2 * Y - Yb + n * (2 * d) * (X - Y)) =
+      (2 - 4 * (d * n)) * (X - Y) - (Xb - Yb) := by
+  constructive_ring
+
+/-- **The floor in d directions.** With a tick q times finer (D = q²) and a pull of strength p/q² per link, the
+checkerboard gap has C = 2q² − 4·d·p, and the kept quantity has a floor exactly when 0 ≤ d·p ≤ q². On a line (d = 1,
+q = 1) this is round 16's 0 ≤ n ≤ 1. -/
+theorem dims_floor_iff (q2 d p : Int) :
+    (∀ a b, 0 ≤ scaledKept q2 (2 * q2 - 4 * (d * p)) a b) ↔ (0 ≤ d * p ∧ d * p ≤ q2) := by
+  rw [scaledKept_floor_iff]
+  constructor
+  · rintro ⟨lo, hi⟩; constructor <;> constructive_linarith
+  · rintro ⟨lo, hi⟩; constructor <;> constructive_linarith
+
+/-- **In three directions no whole-number pull passes.** With whole-number strengths (q = 1) and d = 3, the floor
+forces the pull to 0: 0 ≤ 3p ≤ 1 leaves only p = 0. So axiom 3b (a pull that is not zero) and axiom 3c (the floor)
+need fraction strengths in three directions. -/
+theorem three_dims_whole_no_pull (p : Int) (h : ∀ a b, 0 ≤ scaledKept 1 (2 * 1 - 4 * (3 * p)) a b) : p = 0 := by
+  have ⟨lo, hi⟩ := (dims_floor_iff 1 3 p).1 h
+  have p0 : 0 ≤ p := by constructive_linarith
+  match Int.decLe p 0 with
+  | isTrue hp => exact Int.le_antisymm hp p0
+  | isFalse hp =>
+    have h0 : 0 < p := Int.lt_of_not_ge hp
+    have h1 : (0 : Int) + 1 ≤ p := h0
+    rw [Int.zero_add] at h1
+    clear hp h0
+    exact absurd hi (by intro h'; constructive_linarith)
+
+/-- **The mass window in d directions.** With a kind spring m/q² (round 17) as well, the uniform gap has
+C = 2q² − m and the checkerboard gap C = 2q² − 4·d·p − m; both keep a floor exactly when 0 ≤ m ≤ 4q² and
+0 ≤ 4·d·p + m ≤ 4q². -/
+theorem dims_mass_window (q2 d p m : Int) :
+    ((∀ a b, 0 ≤ scaledKept q2 (2 * q2 - m) a b) ∧ (∀ a b, 0 ≤ scaledKept q2 (2 * q2 - 4 * (d * p) - m) a b)) ↔
+      (0 ≤ m ∧ m ≤ 4 * q2 ∧ 0 ≤ 4 * (d * p) + m ∧ 4 * (d * p) + m ≤ 4 * q2) := by
+  rw [scaledKept_floor_iff, scaledKept_floor_iff]
+  constructor
+  · rintro ⟨⟨a, b⟩, ⟨c, d⟩⟩
+    exact ⟨by constructive_linarith, by constructive_linarith, by constructive_linarith, by constructive_linarith⟩
+  · rintro ⟨a, b, c, d⟩
+    exact ⟨⟨by constructive_linarith, by constructive_linarith⟩, ⟨by constructive_linarith, by constructive_linarith⟩⟩
+
+/-- **Below the edge there is room for a mass.** In three directions with the pull at 1/4 per link (q = 2, p = 1,
+under the edge 1/3), a kind spring of 4/4 = 1 keeps the floor: 12 + 4 ≤ 16. -/
+theorem three_dims_room_for_mass :
+    (∀ a b, 0 ≤ scaledKept 4 (2 * 4 - 4) a b) ∧ (∀ a b, 0 ≤ scaledKept 4 (2 * 4 - 4 * (3 * 1) - 4) a b) :=
+  (dims_mass_window 4 3 1 4).2 (by decide)
+
+end Dims
 
 end OwnZeroTick
