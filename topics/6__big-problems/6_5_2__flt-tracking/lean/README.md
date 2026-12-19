@@ -51,7 +51,7 @@ the check that the fork's two proofs still build on a newer mathlib than either 
   multiplicative reduction, but not the uniformisation, so the "circle-operation law as a
   q-deformation" lead stays a lead.
 - **Upstream contribution.** `group_theory_lemma` and the Galois laws are still `sorry` in
-  Buzzard's repository. Sending them upstream would mean a public PR from Brennan's account; not
+  Buzzard's repository. Sending them upstream would mean a public PR from the maintainer's account; not
   done, and the fork may get there first.
 
 ## Build

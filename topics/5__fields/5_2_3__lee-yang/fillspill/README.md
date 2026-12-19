@@ -8,4 +8,4 @@ Saved results of the fill-and-spill study: the rung curve and its flow (`fillspi
 
 Status: follows its parent page, 5.2.3 (solid). The write-up lives on the [parent page](../README.md); the saved output here is [`border_output.txt`](border_output.txt).
 
-This README is here so the folder can stand on its own as a section if it is ever split off (Brennan, Dec 10, 2026).
+This README is here so the folder can stand on its own as a section if it is ever split off.

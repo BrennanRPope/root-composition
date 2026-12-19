@@ -5,8 +5,8 @@
 ## What this is
 
 e to any number, and t^s = e^(s·log t) for any number s and any fraction t > 0, not only fractions s. Step 1 of
-Brennan's ask (Dec 14, 2026: "build t^s for every number s, not just fractions, as e^(s·log t), so Γ's integral takes
-any s"). Status: working. Parent: [9.2.5.4 Limits](../README.md). Lean:
+the plan of Dec 14, 2026: build t^s for every number s, not just fractions, as e^(s·log t), so Γ's integral takes
+any s. Status: working. Parent: [9.2.5.4 Limits](../README.md). Lean:
 [`Lean_9_2_5_4_30__PowerOfNumber.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_30__PowerOfNumber.lean),
 core Lean only, no `sorry`.
 

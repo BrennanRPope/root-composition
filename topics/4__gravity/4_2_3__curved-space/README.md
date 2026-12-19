@@ -7,8 +7,8 @@
 *Nov 25 2026. Checks: `checks.py` → `checks_output.txt` (36 of 36 pass, about 5 s), `results.json`.
 Pictures: `figures.py` → `figures/f1 … f8`. Colour key in every picture: **orange = known, blue = ours**.*
 
-Brennan's ask (Nov 25): follow the leads, and look for math "that has the same shape, not necessarily a direct
-underlying identical mechanic". Goal of this pass: get curved space out of the theory along two routes,
+The aim (Nov 25): follow the leads, and look for math that has the same shape, not necessarily the same underlying
+mechanism. Goal of this pass: get curved space out of the theory along two routes,
 (1) curvature from counting (causal sets) and (2) the river picture of space flowing into a mass.
 
 Notation: a ∘ₖ b = a + b + k·ab; lift ℓₖ(x) = 1 + kx; ruler Lₖ(x) = log(1 + kx)/k; flip φₖ(x) = x/(1 + kx);
@@ -22,7 +22,7 @@ height flow E(x) = eˣ − 1, with E(a + b) = E(a) ∘₁ E(b).
   minus the curvature: V = 2·L₋K(corner). Cut a diamond along a light ray and the corners combine by our operation
   with k = −K (the union rule ∘₋₁ for de Sitter, the circle operation ∘₁ (called mult-add before 1.0) for anti-de Sitter, plain addition when flat).
   **New here as a reading; the geometry underneath is known and sure.**
-- **It is the "same shape" Brennan asked for, and more than a resemblance.** The AdS₃ gluing rule from the holographic
+- **It is the "same shape" that was sought, and more than a resemblance.** The AdS₃ gluing rule from the holographic
   exploration, x(A, B₁B₂) = x(A,B₁) ∘₋₁ x(A,B₂), is *the same identity*: the curved plane whose points are boundary
   intervals (kinematic space, known) is exactly our de Sitter plane, and gluing regions is cutting a diamond.
 - **Counting gives curvature (known, Benincasa–Dowker 2010), and in 2D it uses the cube's own weights.** The weights
@@ -217,7 +217,7 @@ existing terms.
 1. ~~Radial-plane counting for a black hole~~: done in [`radial-plane/`](4_2_3_1__radial-plane/README.md). Leading order sees
    only the free-fall energy E; the mass cancels.
 2. A short Lean file for the algebraic identities (A6, A8, A8c, A9, B1, C1, C8c); not written here because no Lean
-   toolchain is available in this session.
+   toolchain was available when this page was written.
 
 ## Files
 

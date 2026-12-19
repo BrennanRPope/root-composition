@@ -12,9 +12,9 @@ standing in for the sizes (that copy was merged into `no_dyadic_dial_nat` here, 
 [`Lean_9_2_5_3_16__GolfDyadicDial.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_16__GolfDyadicDial.lean),
 core Lean only, no `sorry`.
 
-*Dec 14, 2026.* Brennan, asked to look at each open lead now that the proof language exists: "I'd like to look at
-each of them now that we are have added ... the language"; then, of the fractional power set and the rung heights,
-"Start both." The set lead came first by his order rule (Dec 11: "work our way up fundamental to not so fundamental").
+*Dec 14, 2026.* Each open lead was looked at again now that the proof language exists, and two were started: the
+fractional power set and the rung heights. The set lead came first by the order rule (Dec 11: work from the most
+fundamental up).
 
 ## The result
 
@@ -49,7 +49,7 @@ size ↑
    is one. Contradiction.
 
 The new move is `descent` with the order left open: `descent` is its setting lt = (<) on ℕ. Being the same action on
-a different object, it is a merge proposal for Brennan's review ([docs/MOVES-REVIEW.md](../../../../../docs/MOVES-REVIEW.md)),
+a different object, it is a merge proposal for the move review ([docs/MOVES-REVIEW.md](../../../../../docs/MOVES-REVIEW.md)),
 not yet a merge. It is also the move under irreflexivity (step 1), so the proof leans on one move twice.
 
 ## The journey
@@ -57,7 +57,7 @@ not yet a merge. It is also the move under irreflexivity (step 1), so the proof 
 - The read of the four open leads (Dec 14) found that `descent` was already the whole argument for the choice half,
   and that page 1.4.5's `no_descending` and `no_descending_wf` (Nov 25) did its job before the move existed.
 - The proof was written in the cloud without a Lean build: installing Lean there was stopped by a safety check.
-  Brennan chose to build on his Mac Studio, which compiled it and merged it to main (commit f169ed0, 8 theorems).
+  It was built on a local machine instead, which compiled it and merged it to main (commit f169ed0, 8 theorems).
 - The first draft wasn't imported by the library's index, so a plain build would have skipped it; the import was
   added before the Mac build.
 - Not done here: the cardinals themselves. The core library has no cardinals; the scale is a structure

@@ -4,9 +4,9 @@
 
 ## What this is
 
-Wallis' integrals over a quarter turn, built as the Wallis route to rung 4 of the bound ladder toward Lee–Yang. Brennan,
-Dec 15, 2026: "maybe we should go on uh, through Wallis now", "let's try both and see which one we like best at the
-end", then "Let's keep them both as progenitors of their rules". So this page stays as the source of its new candidate
+Wallis' integrals over a quarter turn, built as the Wallis route to rung 4 of the bound ladder toward Lee–Yang. On
+Dec 15, 2026 this route was built beside the Gamma route, to see which reads better at the end; both were kept, each as
+the source of its own rules. So this page stays as the source of its new candidate
 move, **yield close antiderivative of reciprocal**, and stops at Wallis' integrals: the squeeze on π and C = log √(2π)
 are proved once, through Gamma on [9.2.5.4.44](../9_2_5_4_44__half-gamma-steps/README.md) with
 [9.2.5.4.43](../9_2_5_4_43__stirling-constant/README.md). Status: working. Parent: [9.2.5.4 Limits](../README.md);

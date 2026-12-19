@@ -3,14 +3,14 @@
 **Tree [4.4.26.1-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › 4.4.26 The writer's signatures · also at 3.3 (quantum odds) · follows [4.4.26](../README.md)
 
 > **Names:** "log", "writer" and "trace" are as on [4.4.26](../README.md). "Settings" are the detector angles chosen
-> in a Bell test; "writing the future" is Brennan's phrase for a hidden state that already carries the settings
+> in a Bell test; "writing the future" is this page's phrase for a hidden state that already carries the settings
 > chosen later (the literature says measurement dependence, the route of superdeterminism). A "reader" is any part
 > of the log that holds a block of cells and computes from them. "Weak value" is Aharonov, Albert and Vaidman's
 > term. See [NAMING-COLLISIONS.md](../../../../../docs/NAMING-COLLISIONS.md).
 
 ![The ways out of Bell's bound, and where each one ends for the operation's writer](figures/hb1_ways_out.png)
 
-**Status: open.** Dec 1, 2026. Asked by Brennan in the math channel on a call. Checks: [`checks.py`](checks.py) →
+**Status: open.** Dec 1, 2026. Checks: [`checks.py`](checks.py) →
 [`checks_output.txt`](checks_output.txt), **7 of 7 pass** (H4 and H7 exact, by ranks over prime fields with a direct
 run of the operation as a cross-check; H1, H2, H5 and H6 floating point; H3 a convex optimisation; about nine seconds).
 Numbers in [`results.json`](results.json). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) hb1 to hb5.
@@ -33,7 +33,7 @@ probability cloud before it settles.**
 - **Writing the future costs 0.046 bits, and the operation doesn't pay it (H3, H4).** A local writer whose hidden state
   already knows the later settings reaches 2√2 with 0.046 bits of that knowledge. The operation's own log, started
   typically, gives a source's hidden state exactly 0 bits about two far detectors' settings, in all 1576 placements
-  tried, even though their past light cones overlap. Brennan's hunch that the writer isn't secretly writing the
+  tried, even though their past light cones overlap. The hunch that the writer isn't secretly writing the
   future holds for the operation.
 - **The quantum way needs no hidden writer (H2).** Readings at two sites commute, so their order is gauge; readings
   at one site don't, so order shows there. That is microcausality, and it gives 2√2 with nothing hidden.
@@ -54,13 +54,11 @@ law's matrix form can be that: commuting across the cone, not within it.
 
 On 4.4.26, the only way a deterministic writer matched Bell's odds was one write outside the light cone, and the page
 ended on the lead: a writer whose order is hidden is held to Bell's bound, so can it break that bound without its order
-ever showing? Brennan wanted it chased, with a hunch: "My hunch is that the uh, writer will not be writing things in the
-future secretly. Um, that seems completely wrong." (Dec 1, on a call; speech may be misheard.)
+ever showing? This page chases that lead, with a hunch: the writer will not be secretly writing things in the future.
 
-A few minutes later he asked to test the edges of the no-signalling rule: "it feels like we'd still be able to um, to
-send it send the information um, back if you like a, a short time ... while it's still being well, things are still
-being worked out, like a, as a probability ... there may be some traces of what reality will be ... maybe there's a real
-way that the fabric is leaning, kind of thing." Both are in [INTUITIONS.md](../../../../../docs/INTUITIONS.md).
+A second question tests the edges of the no-signalling rule: perhaps information could still be sent back a short time,
+while things are still being worked out as a probability, so that there are some traces of what reality will be, a real
+way that the fabric is leaning. Both are in [INTUITIONS.md](../../../../../docs/INTUITIONS.md).
 
 ## Step 1: the ways out of Bell's bound
 
@@ -125,13 +123,13 @@ stay 0.500 at every setting and strength. It is a theorem, so there is no edge w
 
 ![The future's lean in the earlier record: identical before, visible after](figures/hb4_hindsight.png)
 
-**H6, the lean.** This is the closest thing to Brennan's picture. Read a qubit weakly now, then measure it later in a
+**H6, the lean.** This is the closest thing to the leaning-fabric picture. Read a qubit weakly now, then measure it later in a
 basis chosen later. Sorted by the later outcome, the earlier readings lean toward it: their mean is the weak value,
 which moves with the later choice and can lie far outside ±1 (Aharonov, Albert and Vaidman 1988). So the earlier record
 really does hold "traces of what reality will be". But unsorted, the earlier record is identical for every later choice
 (largest difference 2×10⁻¹⁶). The traces are only readable once the future has been written and you go back and sort.
-That matches his own wording from the call: you could see things from the future "but that's only because it's being
-written in that future time".
+That matches the picture's own refinement: things from the future can be seen, but only because they are being
+written in that future time.
 
 ![How far ahead a local reader of the log sees](figures/hb5_reader_horizon.png)
 
@@ -186,7 +184,6 @@ simulation with a sharp horizon.
   exactly. A ring large enough that no cone wraps. The direct run uses 120,000 samples.
 - **H5 and H6:** standard quantum operations (Kraus operators summing to the identity); a Gaussian pointer for the weak
   reading (ε = 0.05, σ = 1); floating point on a fine grid.
-- Speech from the call may be misheard; the quotes are as relayed.
 
 ## Known vs new
 

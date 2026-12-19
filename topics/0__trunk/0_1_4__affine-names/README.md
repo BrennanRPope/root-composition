@@ -5,9 +5,9 @@
 > **Names:** some words or symbols on this page (⊕, fused, wall, twist, Tsallis q) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 *Nov 26 2026.* Part of Root Composition Theory (repo: root-composition).
-Asked for by Brennan: rename the dials "now that we know them better, preferring their existing names", names that are
-"useful, not two people's last names", "from the language of shapes", "affine geometrical terms", with "a clear lineage"
-crediting the authors, and "a coherent system, not a Frankenstein monster".
+Goal: rename the dials now that they are better understood, preferring their existing names. The names should be
+useful rather than people's last names, drawn from the language of shapes (affine geometry), with a clear lineage
+crediting the authors, and should form a coherent system rather than a patchwork.
 Builds on `conics/` (section 4, affine curvature), `simplex/` (section 7, the shape dial), `shape-dial-survey/`
 (the three shape routes) and `names-review/` (the circle operation ∘ₖ and the letter d).
 Checks: `checks.py` → `checks_output.txt`, **10 of 10 pass**; `checks_more.py` (section 5 and the Δ reading) **23 of 23**; `checks_dials6.py` (section 6) **12 of 12** (sympy exact where a closed form exists, numpy and scipy
@@ -19,7 +19,7 @@ All four come from one place: **affine geometry, as Blaschke organised it** (geo
 are kept, and lengths and angles are not). Three are standard objects of that theory; the fourth, p, has no name of its
 own there, and the table says so instead of forcing one.
 
-**The letters stay k, d, p and C** (Brennan's choice, Nov 26). k and d are the two coefficients of one form,
+**The letters stay k, d, p and C** (decided Nov 26). k and d are the two coefficients of one form,
 x² + kxy + dy², and they are the dials you turn. Curvature is not a separate dial: it is a reading of k and d, written
 with the form's discriminant Δ = k² − 4d. The curvature is −Δ/4 = d − k²/4, and the sign of Δ sorts the conics.
 No new letter is added, so nothing looks like k.
@@ -51,7 +51,7 @@ Coleman and McGuinness's second number, and −Δ/4 = d − k²/4 is what it mea
 
 ## The design rule: base dials in, readings out
 
-**Rule (Brennan, Nov 26).** Every formula and function in the theory takes the **base dials** as its inputs. Anything
+**Rule (Nov 26).** Every formula and function in the theory takes the **base dials** as its inputs. Anything
 built from them is a **reading**, and readings are outputs only: they can name a region, be plotted or be reported, but
 no formula takes one as an input where the base dials would do.
 
@@ -98,7 +98,7 @@ multiplying by the plane number ε is a scaling (the homothety part, k/2) plus a
 coined for exactly this: his 1827–28 paper is about homothetic conics. **Already known:** all of it. **New here:** using it as the
 dial's name, and the observation that the wall is the centre.
 
-**Renamed: trace dial (Dec 18, 2026).** Brennan wanted every dial named in one context, and picked the number-system one: "Use number-system names." The pair (k, d) picks the number system through ε² = kε − d, and multiplying by ε has trace k and determinant d, so k is the **trace dial** and d the **determinant dial**. The affine picture above still holds: on the line k is the rate of one scaling about the wall −1/k (the homothety rate), and "homothety" stays the word for that scaling. Was: homothety dial (Nov 26 to Dec 18, 2026). Matrix and field-theory meanings of "trace" are listed in [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md).
+**Renamed: trace dial (Dec 18, 2026).** Every dial is now named in one context, the number-system one. The pair (k, d) picks the number system through ε² = kε − d, and multiplying by ε has trace k and determinant d, so k is the **trace dial** and d the **determinant dial**. The affine picture above still holds: on the line k is the rate of one scaling about the wall −1/k (the homothety rate), and "homothety" stays the word for that scaling. Was: homothety dial (Nov 26 to Dec 18, 2026). Matrix and field-theory meanings of "trace" are listed in [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md).
 
 ## 2. d is the determinant dial; the curvature is −Δ/4
 
@@ -111,7 +111,7 @@ dial's name, and the observation that the wall is the centre.
   a parabola. Relativity (d = −1/c²) and the circle (d = 1) sit at k = 0, where the curvature is d itself.
 - **Why no new letter.** Δ is the form's own discriminant, the oldest name for this quantity, and its sign is the
   textbook test for ellipse, parabola and hyperbola. A separate curvature letter would sit next to k and look like it
-  (Brennan noticed k and κ), and the Lean library already uses κ for other things.
+  (k and κ are easy to confuse), and the Lean library already uses κ for other things.
 - **It matches the other pages.** The hypersphere page found the plane dial is "the sphere's 1/radius" and "1/R²".
   Those are curvatures; this pass says which one.
 
@@ -166,7 +166,7 @@ the shape dial as this quantity (simplex page, section 7).
 
 ## 5. Other transformations from affine geometry
 
-Brennan asked: "Are there any other transformations from affine geometry that we should incorporate?" Checks:
+Question: are there other transformations from affine geometry that the theory should incorporate? Checks:
 `checks_more.py` → `checks_more_output.txt`, **23 of 23 pass**.
 
 **Verdict.** One adds something real: **centro-affine geometry** (maps that keep one point fixed). It gives the
@@ -208,7 +208,7 @@ unit circle, and the table's matching of each transformation to a dial.
 
 ## 6. The other four dials: odds, similarity ratio, growth degree, holonomy
 
-Brennan asked (Nov 26) for the same treatment for t, r, β and the twist. Each keeps the name and letter of the field it
+This section (Nov 26) gives the same treatment to t, r, β and the twist. Each keeps the name and letter of the field it
 already lives in, and each is sorted by the design rule above. The dial survey (`dial-survey/`) found only two
 independent numbers in the scalar law, k and t; the rest are per-piece inputs, settings or readings, and this section
 says which.
@@ -304,7 +304,7 @@ differentials. Frits Zernike's trefoil (1934) is the optics bridge.
 
 ## Letters, checked against the sources
 
-Brennan asked whether we have two k's. Affine geometry has the same clash, which is why we add no curvature letter.
+Question: do we have two k's? Affine geometry has the same clash, which is why we add no curvature letter.
 
 | Dial | Letter here | What the sources write |
 |---|---|---|

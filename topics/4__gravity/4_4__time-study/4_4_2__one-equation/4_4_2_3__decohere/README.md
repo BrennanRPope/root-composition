@@ -2,7 +2,7 @@
 
 **Tree [4.4.2.3-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study
 
-**Not versioned, not proved in Lean, not pushed.** Brennan, Nov 28: "Yes" to testing whether the operation's order-averaging
+**Not versioned, not proved in Lean.** Nov 28: tests whether the operation's order-averaging
 (`../4_4_2_1__adding/` P5) says when histories stop adding (decoherence). Builds on `../4_4_2_1__adding/`, `../4_4_2_2__born/` and `../4_4_2_8__sign/`.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **5 of 5 pass** (seconds; numpy, sympy). Numbers in

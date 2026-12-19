@@ -4,8 +4,8 @@
 
 ## What this is
 
-The q-th root of any number X ≥ 0, not only of a fraction, and with it Γ(1/2) = √π (Brennan, Dec 14, 2026: "I could
-have sworn we had a square root"; "Build it"). Page [9.2.5.4.24](../9_2_5_4_24__fraction-powers/README.md) had roots of
+The q-th root of any number X ≥ 0, not only of a fraction, and with it Γ(1/2) = √π (added Dec 14, 2026,
+when the root of a number turned out to be missing). Page [9.2.5.4.24](../9_2_5_4_24__fraction-powers/README.md) had roots of
 fractions only, so [9.2.5.4.39](../9_2_5_4_39__gamma-half-square/README.md) stated Γ(1/2)² = π as a square. No new
 moves. Status: working. Parent: [9.2.5.4 Limits](../README.md). Lean:
 [`Lean_9_2_5_4_40__RootOfNumber.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_40__RootOfNumber.lean), core Lean only, no `sorry`.

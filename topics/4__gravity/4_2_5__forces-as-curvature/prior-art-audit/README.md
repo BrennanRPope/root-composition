@@ -2,9 +2,8 @@
 
 > **Names:** some words or symbols on this page (⊕, fused, rung, wall, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Nov 27 2026. Not versioned. Brennan's ask: "Run the prior-art check", after "I'm just hoping this is actually
-novel" and "And not just straight math". Then: "Also looking for a prediction seems to be something that would fit with
-that work", and, when the forces thread's round 27 took the gravity prediction hunt, "Please merge this work as well".
+*Nov 27 2026. Not versioned. The question: is the work actually novel, and more than straight math? Looking for a prediction fits the same work, and
+when the forces page's round 27 took up the gravity prediction hunt, that round was merged into this audit.
 Checks: `checks.py` → `checks_output.txt` (**6 / 6 pass**, a few seconds; numpy, sympy). Claim list: `claims.py`.
 Pictures: `figures.py` → `figures/`. Prediction list: `PREDICTION-CANDIDATES.md`. Search notes, with every query and
 source: `raw/`. Colour key: **blue = new as far as this search shows, orange = partly known, grey = already in print**.*
@@ -35,7 +34,7 @@ source: `raw/`. Colour key: **blue = new as far as this search shows, orange = p
 **So, honestly: is it novel, and more than straight math?** The rule is classical, and so is the program of building
 geometry and spacetime from one composition law. What the project adds to physics so far is a careful, checked
 re-derivation in one notation. That is useful for teaching and for organising, but it isn't new physics. The new
-content is mathematical, and some of it is good. It is "straight math" in the sense that matters for Brennan's
+content is mathematical, and some of it is good. It is "straight math" in the sense that matters for the
 question.
 
 **Does this open a lead?** Yes, but not the one hoped for. The four math leads in section 6 are worth following on
@@ -215,7 +214,7 @@ Short version: **no candidate yet is both forced by the operation alone and test
 - MathOverflow blocks the search tool, so M106 and M166 still need a direct search there.
 - "New as far as found" for elementary statements (B5b, B9a, M67, M108) means little: they could sit in a textbook or
   thesis this search didn't reach.
-- Who did what: the four search passes and this write-up are Claude's, Nov 27. No new theorem is claimed here.
+- Who did what: the four search passes and this write-up were made with an AI assistant on Nov 27. No new theorem is claimed here.
   Copyrighted papers are cited, never copied.
 
 ## Files

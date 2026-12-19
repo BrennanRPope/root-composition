@@ -2,13 +2,12 @@
 
 **Tree [0.4.4.4-S](../../../../docs/TREE.md)** · solid · 0 Trunk: the operation › 0.4 The landscape of fused laws › 0.4.4 The operation at more levels · round 4 of [0.4.4](../README.md) · bound (C129, C130, C131) · also at [5.1.1](../../../5__fields/5_1_1__electromagnetism/README.md) (electromagnetism) · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Dec 8, 2026 (math channel): "Could triple numbers model a magnetic monopole?", then "A 3-part number which
-has been proven not to fully work, but do we need it to fully work? We can also use octonions :)" and "Test both".
-Later: "I was thinking of the hairy ball theorem"; "5, 6, 7 might even show up in certain circumstances", "If they have
-a logical way to exist", "Test 5, 6 and 7"; "If we can show that an underlying mechanism has whatever set of numbers it
-needs, maybe some way it loses a dimension or gains one, and then the numbering system is a derived property that then
-is reality", "Do both"; "I'm curious if certain topologies yield a numbering system", "Add that to the test"; "I think
-they might even degrade through a something like radioactivity", "Add it to the test".
+Questions (Dec 8, 2026): could triple numbers model a magnetic monopole? A 3-part number has been proven not to fully
+work, but does it need to? The octonions are tested too. Further questions: the hairy ball theorem; whether 5, 6 and 7
+parts might show up in certain circumstances, if they have a logical way to exist; whether an underlying mechanism can
+have whatever set of numbers it needs, gaining or losing a dimension, so that the number system is a derived property;
+whether certain topologies yield a number system; and whether they might degrade through something like
+radioactivity. All of these are tested here.
 
 Lean: [`Lean_0_4_4_4__Monopole.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_0_4_4_4__Monopole.lean)
 (33 theorems, no `sorry`, over any commutative ring, so over fractions). Checks: [`checks.py`](checks.py) →
@@ -42,7 +41,7 @@ phase is (density) × (volume). The operation's grouping gap behaves the same wa
 
 ![Where the charge sits](figures/where_the_charge_sits.png)
 
-So Brennan's question has a two-part answer. A 3-part number doesn't need to fully work: breaking grouping is enough to
+So the question has a two-part answer. A 3-part number doesn't need to fully work: breaking grouping is enough to
 carry the charge. What it costs is a chosen axis, and the hairy ball theorem says a direction field on the sphere must
 have a bald spot. The octonions avoid the cost by putting the charge outside space.
 
@@ -55,7 +54,7 @@ have a bald spot. The octonions avoid the cost by putting the charge outside spa
 
 ## 5, 6 and 7 parts
 
-Brennan asked whether these sizes have "a logical way to exist". They do, inside the split octonions (Zorn's vector
+The question is whether these sizes have a logical way to exist. They do, inside the split octonions (Zorn's vector
 matrices), with one gap at 7:
 
 | parts | where it lives | groups two at a time | groups | size multiplies | zero divisors | Lean |
@@ -95,7 +94,7 @@ theory, borrowed as context only).
 
 **Decay (lowering k).** Lowering the dial fades the structure: the commutator goes like k and the charge like k². It
 doesn't shed dimensions: the shell stays a whole S⁷ at every k ≠ 0 (checked). So a drop in k is not the radioactivity
-Brennan pictured. Something has to pick a direction, and the axioms don't say when the sync does that (its form is
+pictured in the question. Something has to pick a direction, and the axioms don't say when the sync does that (its form is
 still open).
 
 **Verdict.** The mechanism holds in form: dimensions are gained by closing grains into a sphere and lost by a reading

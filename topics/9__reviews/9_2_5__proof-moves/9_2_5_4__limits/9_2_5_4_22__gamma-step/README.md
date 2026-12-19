@@ -4,7 +4,7 @@
 
 ## What this is
 
-Step 4 of the road to Gamma at fractional points (Brennan, Dec 13, 2026: "Yes let's go!"): Γ(s + 1) = s · Γ(s) for
+Step 4 of the road to Gamma at fractional points (plan set Dec 13, 2026): Γ(s + 1) = s · Γ(s) for
 every fraction s = p/q, by parts, out to infinity. Status: working (steps 1 to 4 done; the bridge to t^s is later).
 Parent: [9.2.5.4 Limits](../README.md); builds on [9.2.5.4.21 Γ at fractions](../9_2_5_4_21__gamma-at-fractions/README.md).
 Lean: [`Lean_9_2_5_4_22__GammaStep.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_22__GammaStep.lean),

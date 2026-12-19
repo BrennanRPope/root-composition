@@ -4,7 +4,7 @@
 
 > **Names:** some words or symbols on this page (twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Asked by Brennan (voice call): "I want to be able to describe precession from this theory ... It just seems like something that should be describable with this theory."
+Question: can precession be described from this theory? It seems like something the operation should be able to describe.
 
 ## The result in two sentences
 
@@ -110,7 +110,7 @@ match to 2×10⁻⁸ rad). With the area's sign flipped the formula fails (D3), 
 **Status.** Known: Montgomery, "How much does the rigid body rotate?", Am. J. Phys. 59, 394 (1991). Ours: the area
 term is the d = +1 twist law.
 
-## 6. The torqued gyroscope (Brennan's 90° question)
+## 6. The torqued gyroscope (the 90° question)
 
 ![gyro](figures/fig5_gyroscope.png)
 
@@ -153,7 +153,7 @@ page's Hopf link (piece 11); here it gets a spin check.
 *Fig 8. Left: a gyroscope held still near a spinning BTZ black hole turns at w = J/(2(r² − M)) relative to the
 static frame (the star: an independent Fermi–Walker integration). Dashed: the drag angular velocity J/(2r²).
 Right: the horizon's drag speed against the ratio of the two temperatures; the star is the spinning bath tested in
-the entanglement thread.*
+the entanglement work.*
 
 - Rotating BTZ (ℓ = 1, 8G = 1): g_tt = −(r² − M), g_tφ = −J/2 exactly (G1).
 - A gyroscope held still turns at **w = J / (2(r² − M))** per unit proper time; one carried by a
@@ -163,8 +163,8 @@ the entanglement thread.*
 - Horizon drag speed Ω_H ℓ = r₋/r₊ = (T_R − T_L)/(T_R + T_L), and the Hawking temperature is the harmonic mean of
   T_L and T_R (G6). Its relativity-page coordinate 2u/(1 − u) is T_R/T_L − 1 (G7): the temperature ratio is the
   lift, so stacking two drags multiplies the ratios, which is ∘₁ (G8, Lean drag_stack).
-- The entanglement thread's spinning bath (left movers 4× hotter than right movers) has a horizon dragging at 3/5
-  of light speed (G9). That thread also found the gluing dial k doesn't move in a spinning bath; consistent with
+- The entanglement work's spinning bath (left movers 4× hotter than right movers) has a horizon dragging at 3/5
+  of light speed (G9). That work also found the gluing dial k doesn't move in a spinning bath; consistent with
   this: spin changes the rate, not the rule.
 
 **Status.** All of this is general relativity applied (BTZ: Bañados, Teitelboim, Zanelli 1992; gyroscope rate =
@@ -174,7 +174,7 @@ number was already done on the twisted-boosts page: Gravity Probe B 40.8 mas/yr 
 
 ## Lead 1 (Thomas–Wigner): already done, rerun
 
-The brief's first lead was worked out earlier today on the twisted-boosts page: the twist e^{iω} = (X + iY)/(X − iY)
+The first lead was worked out earlier the same day on the twisted-boosts page: the twist e^{iω} = (X + iY)/(X − iY)
 with X = 1 − d(u·v), Y = d(u × v); ω = d × area; Thomas precession 2π(γ − 1) per lap; Gravity Probe B geodetic
 6603.9 mas/yr against 6601.8 ± 18.3 measured; double pulsar B 5.07°/yr against 4.77 ± 0.66. Its three check files
 were rerun here: 36/36, 21/21, 13/13 pass. Standard names: Thomas precession (Thomas 1926), Wigner rotation (Wigner
@@ -189,7 +189,7 @@ were rerun here: 36/36, 21/21, 13/13 pass. Standard names: Thomas precession (Th
    known physics, worth keeping as a write-up. It is not a new prediction, and the torque-driven rate still needs
    Newton's law as input.
 3. **Frame dragging (BTZ).** Computed correctly, but the physics comes from general relativity, not from the
-   operation. The temperature-ratio-as-lift link to the spinning-bath thread is small but genuine. Not a path by
+   operation. The temperature-ratio-as-lift link to the spinning-bath work is small but genuine. Not a path by
    itself.
 
 **One lead that would be new:** frame dragging is the only precession here that the theory can't produce on its

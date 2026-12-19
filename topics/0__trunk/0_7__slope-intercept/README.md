@@ -8,11 +8,10 @@
 mathematics or a reading of it, checked symbolically and proved in Lean at the number level. This page sets the repo's
 letters: an element's line is y = m·x + b, with slope m and intercept b.
 
-Brennan, Nov 30, on a call: "I almost want to say y equals mx plus b ... should we adopt those variables ... if that's what
-it ties into at the very most fundamental ... that would make it easy to see how it turns into everything else." Then:
-"All through the repo. Let's do this." And, a few minutes later, on coordinate systems: "at the root, you have this idea of an
-angle away from an origin. Or you have ... fixing these orthogonal planes ... we should also show this in whatever the polar
-equivalent of it is."
+Decision (Nov 30, 2026): adopt the variables of y = mx + b all through the repo. If the operation ties into that form at the
+most fundamental level, the familiar letters make it easy to see how it turns into everything else. A second question
+came with it, on coordinate systems: at the root there is either an angle away from an origin or a set of fixed
+orthogonal planes, so the polar equivalent should be shown too.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **36 of 36 pass** (about a second; sympy, numpy).
 Lean: [`Lean_0_7__SlopeIntercept.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_0_7__SlopeIntercept.lean), 25 theorems, core Lean, no `sorry`. Pictures: [`figures.py`](figures.py) →
@@ -49,7 +48,7 @@ through (−1, −1); the flat one, slope 0, is the wall. C: every line as a poi
 
 The repo already said, on its names page, that the operation is "composition of the affine maps T_a(x) = (1 + ka)x + a". That
 sentence was right but easy to miss, and every page wrote the lift 1 + k·a, the order gap and the matrix law in its own letters.
-Brennan's point on the call was that y = m·x + b is the one form of this everybody meets in school, and that if the operation ties
+The point of the change is that y = m·x + b is the one form of this everybody meets in school, and that if the operation ties
 into it at the bottom, the same letters should run all the way up.
 
 ## Step 1: stack two lines
@@ -103,7 +102,7 @@ temperature where the two scales agree, and Kelvin then Fahrenheit differs from 
 
 ## Step 5: the polar view
 
-Brennan's coordinate question asked for the other root picture: an angle away from an origin. Write the slope m as a radius
+The coordinate question asked for the other root picture: an angle away from an origin. Write the slope m as a radius
 and an angle, m = r·e^(iθ) when a is complex, or a radius and a sign (θ = 0 or π) on the real line. Stacking multiplies the
 radii (E1) and adds the angles (E2). Taking logs turns the operation into plain adding, L(a) = ln(1 + k·a)/k, which goes to a as
 k → 0 (E3, E4); on the real line that works on the identity's side of the wall, where the log is real. The wall is the polar

@@ -2,9 +2,9 @@
 
 **Tree [4.4-O](../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study
 
-**Not versioned, not proved in Lean, not pushed.** Asked by Brennan on Nov 28: study "all the different angles around what
-time could be", the helix as "a direction, a way you could go", and whether one shared time axis still works for something moving:
-"if it doesn't, then let's figure out why, because we know it works."
+**Not versioned, not proved in Lean.** Question (Nov 28): what are the different angles on what time could be, the helix
+as a direction one could go, and does one shared time axis still work for something moving? If it doesn't, the study
+should find out why, since a shared time axis does work at rest.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **8 of 8 pass** (seconds; numpy, sympy), numbers in
 [`results.json`](results.json). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) ts1 to ts4.
@@ -69,7 +69,7 @@ region. That works but is a choice; it is a small seam worth knowing about.
 |---|---|---|---|
 | **Time as a direction, winding rate per place** | a slicing into moments | known as GR's lapse (Arnowitt–Deser–Misner 1959); helix reading ours | done here |
 | **One shared axis vs local clocks** | fixed shared time needs a still spacetime | Killing time; any well-behaved spacetime still has a shared time function (Geroch 1970) | done here: axis survives, rate must swing |
-| **More machinery than space** | each point carries 4 time numbers: rate (1) + tilt (3) | ADM 1959; matches Brennan's hunch that time has more properties | give the helix two winding rates (a torus knot) and check it stays stable |
+| **More machinery than space** | each point carries 4 time numbers: rate (1) + tilt (3) | ADM 1959; matches the hunch that time has more properties | give the helix two winding rates (a torus knot) and check it stays stable |
 | **Signature and the i** | time ↔ imaginary angle | Wick 1954; signature change, Hartle–Hawking 1983; in the axioms, d = −1 boosts, d = +1 turns, i flips d | compose the helix across a d sign change and see if the phase stays finite |
 | **Arrow and entropy** | low entropy at the start | Past hypothesis; thermal time (Connes–Rovelli 1994); loop phase = 2 × entropy (bridges study) | the scalar law commutes, so no arrow from it alone; check whether k > 0 composition makes coarse-grained entropy grow (for one carrier: only by the stretch log\|M\|, no mixing; many carriers with their own steps scatter, [4.4.19](4_4_19__append-only-log/); an arrow can sit only on the climb ln\|m\| and needs one extra bit, [4.4.20](4_4_20__grown-helix/); an uneven write rule supplies it with every write undoable, and the operation on a causal set, [4.4.21](4_4_21__written-edge/)) |
 | **Energy not conserved** | drop time-shift symmetry (Noether 1918) | GR has global energy only when still; this wave carries energy off; unimodular/Sorkin Λ already in the repo | let the winding rate drift and compare the loss to the wave energy formula (Peters–Mathews 1963) |

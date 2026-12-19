@@ -2,7 +2,7 @@
 
 **Tree [4.4.1.1-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study
 
-**Not versioned, not proved in Lean, not pushed.** Brennan, Nov 28: "Yes, and let's chase that lead". The lead from `../`
+**Not versioned, not proved in Lean.** Nov 28: chases the lead from `../`
 (gravity's weakness): α_G = 5.9 × 10⁻³⁹ traces to one pure number, the strong coupling at the Planck scale, α_s ≈ 0.019. A pure
 number is the kind of thing a dial could fix. This round tests the one known mechanism that fixes gauge couplings at Planck:
 asymptotically safe gravity, which adds −f·g to every gauge coupling's running, with the same f for every force (f > 0 in the
@@ -69,7 +69,7 @@ couplings in the Standard Model (1/α against scale) never meet, so hypercharge'
 | Gravity adds −f·g to every gauge coupling, same f, f > 0 | known | Robinson–Wilczek 2006; Eichhorn, Held, Pawlowski and others |
 | Gravity fixes hypercharge at Planck, leaves non-Abelian couplings free | known | Eichhorn–Held 2017–18; reviews 2018, 2026 |
 | SM couplings don't meet; supersymmetry makes them meet | known | Amaldi–de Boer–Fürstenau 1991 |
-| Gravity's term turns the lift into the one-equation exponential | **reading in his law, checked here** | A1 |
-| Which force gets fixed follows the one-sign rule of the sign test | **reading in his law** | A2, `../../4_4_2__one-equation/4_4_2_8__sign/` |
+| Gravity's term turns the lift into the one-equation exponential | **our reading in the operation, checked here** | A1 |
+| Which force gets fixed follows the one-sign rule of the sign test | **our reading in the operation** | A2, `../../4_4_2__one-equation/4_4_2_8__sign/` |
 
 Literature found by search, Nov 28 (abstracts and summaries, not read in full): arXiv 1709.07252, 1803.04027, 1810.07615, 2311.16066. Not a unification.

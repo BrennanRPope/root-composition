@@ -5,15 +5,15 @@
 > **Names:** some words or symbols on this page (fused) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **Nov 26 2026.** Part of Root Composition Theory (repo: root-composition).
-Asked for by Brennan on a call, after the hypersphere pass found Newton's orbits are great circles on S³: "That just made me think of the three-body problem." He said yes to checking whether the special three-body solutions keep a piece
-of the 3-sphere picture, and added: "I wonder if there's a way to find other orbits by looking for a minimum of some sort."
+Follows the hypersphere pass, which found Newton's orbits are great circles on S³. Questions: do the special three-body solutions keep a piece
+of the 3-sphere picture, and can other orbits be found by looking for a minimum of some sort?
 
 Builds on `hypersphere/` (Kepler orbits as great circles, the plane dial as 1/radius²) and `precession/` (the swap rule:
 turn = dial × enclosed area). Checks: `checks.py` → `checks_output.txt`, **23 of 23 pass** (E1 and E2d there report the first reading, 57 listed and 9 not; the polished reading in section 9 is 60 and 6) (numpy, scipy; the C integrator
 `tb.c` is built as `libtb.so`). Landscape: `run_landscape.py` then `refine_minima.py`. Pictures: `figures.py` → `figures/`.
 Colour key: **orange = known, blue = ours** (a reading, a check or a find, not a new theorem), red = does not work.
-No Lean in this pass. Build the integrator first: `gcc -O3 -fopenmp -shared -fPIC -o libtb.so tb.c -lm`. `landscape.npz` (about 17 MB) isn't kept in the repo (Brennan, Dec 15, 2026: "let's just store the way to
-regenerate the 3 body data"): `python3 run_landscape.py` remakes it in about 6½ minutes, and `checks.py`, `figures.py` and
+No Lean in this pass. Build the integrator first: `gcc -O3 -fopenmp -shared -fPIC -o libtb.so tb.c -lm`. `landscape.npz` (about 17 MB) isn't kept in the repo (Dec 15, 2026: the repo stores the way to
+regenerate the three-body data, not the data): `python3 run_landscape.py` remakes it in about 6½ minutes, and `checks.py`, `figures.py` and
 `refine_minima.py` run it for you if the file is missing. A remake on another machine (Dec 15, 2026) matched the old file to
 about a billionth at half the starts; a few chaotic starts drift further, as three-body runs do, and `checks.py` uses only the
 count of starts, which matched exactly. Li and Liao's word list is downloaded into `data/` by `checks.py` if it is missing.
@@ -160,7 +160,7 @@ energy (d = 0) the loop types are realized by orbits essentially one for one ("h
 *Figure 8. A: 40 random closed curves, each slid downhill in action (energy of motion minus potential, added up over one
 lap), pile up at two values. B: the lowest is Lagrange's rotating circle. C: the next is the figure-eight.*
 
-Brennan's hunch is exactly how the figure-eight was found. Cris Moore (1993) slid braids downhill in action and found it;
+The hunch that a minimum finds orbits is exactly how the figure-eight was found. Cris Moore (1993) slid braids downhill in action and found it;
 Chenciner and Montgomery (2000) proved it exists by minimizing action under its symmetry. Our version: one curve, shared
 by all three bodies a third of a lap apart, written with 30 waves, 40 random starts.
 
@@ -219,8 +219,8 @@ are still unlisted, and everything below holds for those 6: all are unstable and
 | Dmitrašinović, Hudomal, Shibayama, Sugita 2018 (20 orbits) | yes | yes | no | stable orbits only, and all 9 of ours are unstable |
 | Rose 2016 thesis | yes | partly | no | its table lists stable orbits only |
 | Hristov, Hristova, Tanikawa 2025 (971 starts, 685 solutions) | yes | yes (T* < 800) | no | stable orbits only |
-| Hristov and Hristova 2024, main list (12,431 starts, 6,333 solutions, T* < 70) | yes, exactly ours | 2 of our 9 (T* 42.2 and 53.9) | yes | file could not be downloaded from this session |
-| Hristov and Hristova 2024, extended list (421,562 starts, 211,524 solutions, T* < 200) | yes, exactly ours | all 9 (our T* run 42 to 119) | yes | file could not be downloaded from this session |
+| Hristov and Hristova 2024, main list (12,431 starts, 6,333 solutions, T* < 70) | yes, exactly ours | 2 of our 9 (T* 42.2 and 53.9) | yes | file could not be downloaded when this was checked |
+| Hristov and Hristova 2024, extended list (421,562 starts, 211,524 solutions, T* < 200) | yes, exactly ours | all 9 (our T* run 42 to 119) | yes | file could not be downloaded when this was checked |
 
 **Stability (ours):** the largest Floquet multiplier of each of the 9 runs from 9.9 to 12,700, so every one is linearly
 unstable. That is why none of the stable-orbit catalogs can hold them.
@@ -237,7 +237,7 @@ list", and none should be called new.
 *Figure 12. A: how far each orbit misses its half-lap mirror test, at each stage. B: correct digits for each orbit,
 before (grey, ordinary double precision) and after (coloured) the polish.*
 
-Brennan asked for a polishing step on every search. Here it is the step Hristov and Hristova (2024) used after their
+Every search here ends with a polishing step. Here it is the step Hristov and Hristova (2024) used after their
 search: Newton's method on the periodicity condition, done in high precision.
 
 - **Half a lap is enough.** Our starting line (three bodies in a row, outer two moving alike) is a mirror point: flip the

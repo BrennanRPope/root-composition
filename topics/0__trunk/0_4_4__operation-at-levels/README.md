@@ -2,10 +2,9 @@
 
 **Tree [0.4.4-O](../../../docs/TREE.md)** · open · 0 Trunk: the operation › 0.4 The landscape of fused laws · also at 3.2 (spin), 3.3 (Bell), 4.1 (boosts)
 
-Brennan, Nov 30: "let's apply the law, the very fundamental structure of the law at different levels, and I wanna see what
-comes out 'cause I think we're onto something here." And, a few minutes later: "I also want to look at every single level of
-... what number systems are available ... there's also even another one that's theoretically possible above that ... it just
-doesn't have a lot of associativity ... The 16 version of this." (That is the sedenions.)
+Question (Nov 30, 2026): what comes out when the operation's most basic structure is applied at different levels? And at
+every level of number system available, including the one above the octonions that is theoretically possible but has
+little associativity, the 16-part version (the sedenions)?
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **37 of 37 pass** (about a second; numpy).
 Numbers in [`results.json`](results.json). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/).
@@ -70,7 +69,7 @@ Two earlier rounds had already put matrices into the axioms.
 3D spin if they anticommute, and found the 720° return as a matrix fact.
 [3.2.20 matrix-operation](../../3__quantum/3_2__spin-i-tie/3_2_20__matrix-operation/README.md) (round 18) found that with matrix values the operation
 stays associative but order matters by k·(AB − BA). And the [Born page](../../3__quantum/3_3_1__born-from-operation/README.md) left the half
-turn as "a fact about spin, not about the operation". The voice assistant on Brennan's call added three unchecked claims: the
+turn as "a fact about spin, not about the operation". An earlier discussion added three unchecked claims: the
 matrix wall is "A has an eigenvalue −1/k", tensoring two lifts gives the operation with A ⊗ I and I ⊗ B, and quaternions might give
 the half turn directly. This round checks those claims and goes level by level.
 
@@ -98,7 +97,7 @@ composite is back after 2π.*
 
 ## Try 2: only one dial? (L6, L7). The dial becomes a matrix, and only its rank survives
 
-Brennan had asked whether there should be another constant, or "only one dial". With matrices there is a natural second
+The question here is whether there should be another constant, or only one dial. With matrices there is a natural second
 kind of dial: put a matrix K in the middle, A ∘ B = A + B + AKB. L6 checks that this is still associative with lift I + KA,
 so it is a legitimate law. Is it new, or does it rescale away like k? Partly. Changing variables A → PAQ (any invertible
 P, Q) turns the operation with K into the axioms with QKP, so everything about K washes out except its rank. For 3 × 3 matrices
@@ -182,9 +181,9 @@ came from the axioms, what is still put in, and the bound.*
 
 ## Round 2: the dial as a signature (G1 to G5, F1)
 
-Brennan, after round 1: "I want to just keep pushing on this because to me this is the core of what we're doing in this
-effort, exploring this law and seeing how far it can be stretched." Three questions: which signatures survive, does anything
-pick spacetime's (1, 3), and does the wall become a light cone? Plus a side question from the call: could k measure how much
+Round 1 opened the core of the effort: exploring the operation and seeing how far it can be stretched. Round 2 keeps
+pushing. Three questions: which signatures survive, does anything
+pick spacetime's (1, 3), and does the wall become a light cone? Plus a side question: could k measure how much
 commutativity is lost, a "fractional rung" between number systems?
 
 **Which signatures survive, and does the operation pick one? (G1, G2).** Take 4 × 4 values with the dial K = diag(1, −1, −1, −1).
@@ -226,8 +225,8 @@ the operation except at the quaternions (t = ±1).*
 
 ## Round 3: back to the first steps, 0 → 1 → 2 (D1 to D6)
 
-Brennan, after round 2: "I wanna start that work ... if you see a lever, let's pull it, but I also think it might be easier
-to look at it from a more fundamental place first ... going from zero to one or ... one to two."
+After round 2, the next step was to start on the derivation, pulling any lever that showed up, but first to look from a
+more fundamental place: going from zero to one, or from one to two.
 
 **From 0 to 1.** With no numbers (just 0) there is nothing to compose and no dial. One number brings one dial, k, which puts
 a wall at −1/k and a length scale 1/|k|; up to rescaling there are two laws, flat (k = 0) and curved.
@@ -264,7 +263,7 @@ hyperbola at distance 1/k from the tip.*
 
 ## Round 4: can the operation pick one time direction by itself? (E1 to E7)
 
-Brennan, on the call: "okay so let's work on that", meaning turn round 2 into a derivation, so the operation picks the Lorentzian
+Goal: turn round 2 into a derivation, so the operation picks the Lorentzian
 signature instead of just allowing it. Five questions, answered in the order that gave the quickest honest answer.
 
 **Do associativity, an inverse and the half turn pick (1, n)? No (E3, E7).** The quaternions are the counterexample: the operation
@@ -332,7 +331,7 @@ they land on the operation's wall: the light cone they select is the wall at −
   Hermitian values the wall is a light cone with its tip at −1/k, and complex entries (the half-turn choice) give (1, 3).
   Round 3 reread the boost gap: boosts are the operation on both sides, sliding the identity along the hyperbola of radius 1/|k|.
   Open: does the full Lorentz picture (turns fix 0, boosts move it at proper time 1/|k|) say anything new, for example
-  reading k as an inverse proper time or mass scale? Testable here, tied straight to the north star.
+  reading k as an inverse proper time or mass scale? Testable here, tied directly to quantum gravity, one of the main goals.
 - **Spacetime from the axioms plus readout rules (round 4).** A lead, a modest one. The open part is whether the two readout
   rules (real readouts with convex mixing; composites read from parts) can be said in the operation's own terms, for example
   convexity as "k = 0 mixing never crosses the wall", which is how round 4 phrased it. If both can, the operation picks (1, 3).

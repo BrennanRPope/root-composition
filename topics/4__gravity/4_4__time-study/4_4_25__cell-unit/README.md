@@ -8,9 +8,9 @@
 
 ![One cell is a small patch of spacetime; a boost squashes it along the light lines and keeps its area](figures/cu2-cell-is-a-patch.png)
 
-**Status: open.** Dec 1, 2026. Brennan asked "Should we have a length unit in the law?" We agreed the operation shouldn't carry
-one, and that a cell of the self-writing log might. He said to test it ("Agreed. And yes"), and while it ran added: "I
-think the length might be a spacetime quantity. Not just a space quantity." Checks: [`checks.py`](checks.py) →
+**Status: open.** Dec 1, 2026. Question: should the theory have a length unit? The position taken is that the operation
+shouldn't carry one, and that a cell of the self-writing log might. This page tests that, together with the hunch that the
+length might be a spacetime quantity, not just a space quantity. Checks: [`checks.py`](checks.py) →
 [`checks_output.txt`](checks_output.txt), **10 of 10 pass** in about a tenth of a second. Pictures:
 [`figures.py`](figures.py) → [`figures/`](figures/) cu1 to cu5. Helpers: [`cellunit.py`](cellunit.py). Hashes: [`SHA256SUMS`](SHA256SUMS). Lean:
 [`Lean_4_4_25__CellUnit.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_25__CellUnit.lean) (4 theorems).
@@ -18,7 +18,7 @@ Claims C52 and C53 in [CLAIMS.md](../../../../docs/CLAIMS.md).
 
 ## The result first
 
-**One cell works as a unit, and Brennan's hunch is right about what kind: it is a unit of spacetime, not of space. In
+**One cell works as a unit, and the hunch is right about what kind: it is a unit of spacetime, not of space. In
 1+1 no wave can see the cell at all, every wavelength moving at exactly one cell per tick, and a change of frame squashes
 the cell while keeping its spacetime area. Counting cells measures spacetime area in every frame. That is causal-set
 theory's bet (number of events = spacetime volume), and it buys Sorkin's known estimate of the cosmological constant's
@@ -46,7 +46,7 @@ wavelength, down to two cells per wave, moves at exactly one cell per tick (cos 
 So a ruler made of waves can't measure the cell. Grid spacing usually shows up as waves of different lengths moving at
 different speeds. Here it doesn't, and that is special to one space direction at this one time step.
 
-## Step 2. The cell is a patch of spacetime (Brennan's hunch)
+## Step 2. The cell is a patch of spacetime (the hunch)
 
 A cell is one step of space and one tick of time together, the diamond between the events just before and just after it.
 In light-line coordinates u = t + x and v = t − x its size is u·v. A boost of rapidity η stretches u by e^η and shrinks v

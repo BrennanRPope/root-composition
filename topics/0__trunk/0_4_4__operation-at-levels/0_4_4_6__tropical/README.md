@@ -8,7 +8,7 @@ Root Composition Language and exact checks. It closes the open item "Prove a tro
 where tropical numbers were listed as unproven. Status: **solid**; the Lean file built on the Mac on Dec 15, 2026 and is
 on main. Parent: [0.4.4](../README.md).
 
-Brennan, Dec 15, 2026 (call): "let's go ahead and work on tropical."
+Started Dec 15, 2026: the operation in tropical arithmetic.
 
 Lean: [`Lean_0_4_4_6__Tropical.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_0_4_4_6__Tropical.lean)
 (no `sorry`, no real numbers; built Dec 15, 2026). Checks: [`checks.py`](checks.py) →

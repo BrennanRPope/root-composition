@@ -1,14 +1,14 @@
 # Linters on the core Lean library
 
-**What this is.** The extra checks that run on the core library (`lean-library/`, core Lean, no Mathlib) beyond Lean's default warnings: four of them, all warnings only, so they never fail a build. Each one ties to a rule of Brennan's. Status: on, every push (Dec 17, 2026). Parent: [What CI checks](CI-COVERAGE.md); the checks live in [lean-library/build.sh](../lean-library/build.sh), [lean-library/Check.lean](../lean-library/Check.lean) and [lean-library/tools/batteries_lint.sh](../lean-library/tools/batteries_lint.sh).
+**What this is.** The extra checks that run on the core library (`lean-library/`, core Lean, no Mathlib) beyond Lean's default warnings: four of them, all warnings only, so they never fail a build. Each one ties to a standing project rule ([DECISIONS.md](DECISIONS.md)). Status: on, every push (Dec 17, 2026). Parent: [What CI checks](CI-COVERAGE.md); the checks live in [lean-library/build.sh](../lean-library/build.sh), [lean-library/Check.lean](../lean-library/Check.lean) and [lean-library/tools/batteries_lint.sh](../lean-library/tools/batteries_lint.sh).
 
-## His words (Brennan, Dec 17, 2026)
+## Why they are on (Dec 17, 2026)
 
-Asked which linters the core library could use, he said "Look into it", then, on the four recommended, "Turn them on". They are on as warnings only: nothing fails the build, and nothing is deleted or changed because of them.
+Four linters were recommended for the core library after a survey of what it could use, and all four were switched on (Dec 17, 2026). They are on as warnings only: nothing fails the build, and nothing is deleted or changed because of them.
 
 ## What is checked
 
-| Check | Where | His rule it serves | Flagged on Dec 17, 2026 |
+| Check | Where | Rule it serves | Flagged on Dec 17, 2026 |
 |---|---|---|---|
 | Identical statements: groups of theorems whose statements are exactly the same | `#check_identical_statements` in Check.lean; full list in `lean-library/build/identical-statements.tsv` | One proof per fact; no two ways to prove the same thing (Dec 14) | 136 groups, 322 theorems |
 | Proof tidiness: a proof step that never runs, a decidability input the statement never uses, a namespace repeated in a name | Core Lean's extra linters `linter.extra.unreachableTactic`, `unusedDecidableInType`, `dupNamespace`, switched on in lean-library/lakefile.toml | Elegance (Dec 9); unique, precise names (Dec 11) | 34, 13 and 1 |
@@ -17,7 +17,7 @@ Asked which linters the core library could use, he said "Look into it", then, on
 
 The counts are the first run's and will change as the library does; the build log has the current ones.
 
-On Dec 17, 2026, on his "Fix everything", the proof-tidiness, unused-input and doc warnings were cleared: every step that never ran was removed, unused inputs were dropped (or the instance marked `omit` where a section supplies it), `MultAdd.Toric.P2.P2` became `CircleOp.Toric.P2.Point` (the old name stays as a deprecated alias), and the eleven fields got plain-words and formal docs. Later the same day the identical-statement groups were merged: 135 of the 136 now have one proof each (185 copies removed, each leaving a one-line note naming the copy kept, and every reference moved to it). The last group, `NoSharedZero.rezero_is_mult` (C119) and `OwnZeroTick.tick_from_rest` (C121), was merged after his "Keep pushing on all open threads": C121 now cites C119's proof (logged in [AXIOM-CHANGELOG.md](AXIOM-CHANGELOG.md)). All four checks now report nothing on the core library.
+On Dec 17, 2026, the proof-tidiness, unused-input and doc warnings were cleared: every step that never ran was removed, unused inputs were dropped (or the instance marked `omit` where a section supplies it), `MultAdd.Toric.P2.P2` became `CircleOp.Toric.P2.Point` (the old name stays as a deprecated alias), and the eleven fields got plain-words and formal docs. Later the same day the identical-statement groups were merged: 135 of the 136 now have one proof each (185 copies removed, each leaving a one-line note naming the copy kept, and every reference moved to it). The last group, `NoSharedZero.rezero_is_mult` (C119) and `OwnZeroTick.tick_from_rest` (C121), was then merged: C121 now cites C119's proof (logged in [AXIOM-CHANGELOG.md](AXIOM-CHANGELOG.md)). All four checks now report nothing on the core library.
 
 ## Why these and not others
 

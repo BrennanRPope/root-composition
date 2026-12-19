@@ -6,8 +6,7 @@
 
 *Nov 27 2026.* Part of Root Composition Theory, built on Fused Hyperoperation Algebra. Follows
 [order-dial](../1_6_1__order-dial/README.md) (composition as the frame) and builds on [dynamical-systems](../../7__pure-math/7_2_6__dynamical-systems/README.md).
-Asked for by Brennan: chaos next, "in the same frame", after he chose category theory as the frame for the composition
-work ("Yeah, I want to use category theory as the frame for the composition work").
+This page takes chaos in the same frame: category theory, chosen as the frame for the composition work.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **52 of 52 pass** (sympy, numpy, mpmath). Plus [`checks_free_symbols.py`](checks_free_symbols.py) → [`checks_free_symbols_output.txt`](checks_free_symbols_output.txt), **7 of 7 pass** (plain Python, integers only).
 Lean: [`lean/Lean_1_6_4__ChaosComposition.lean`](lean/Lean_1_6_4__ChaosComposition.lean), **23 theorems**, core Lean 4.37, no `sorry`, standard
@@ -259,8 +258,8 @@ Checked with free symbols, no numbers: [`checks_free_symbols.py`](checks_free_sy
 [`checks_free_symbols_output.txt`](checks_free_symbols_output.txt), 7 of 7 centre patterns match the Cartier–Foata
 counts (3, 8, 21, 55, 144, 377, 987 for three maps with two sharing). Not yet proved in Lean (next step, on a branch).
 
-**How it compares with the proofs in print (Brennan, Dec 15: "does it rely on more or less tricks", "I'm wondering if
-the cognitive complexity would be lower in our proof").** Counted the way a code reviewer counts cognitive complexity:
+**How it compares with the proofs in print (Dec 15: does it rely on more or fewer tricks, and is the cognitive
+complexity of our proof lower?).** Counted the way a code reviewer counts cognitive complexity:
 ideas held at once, nesting, special cases, outside results called.
 
 | | Our weighted-average proof | Choffrut (1988) | Bárány–Verma (2025) |
@@ -288,7 +287,7 @@ amounts between 0 and log 2 in table form above, come from which maps share a ce
 
 The [order-dial](../1_6_1__order-dial/README.md) page found a smooth dial between bag and list: weigh each arrangement by q to
 its number of out-of-order pairs. At q = 0 only the sorted order counts (the bag), at q = 1 every order counts (the
-list). Brennan asked (Nov 27) whether chaos is that same turn of the dial. It is at the two ends: a shared centre is the
+list). Question (Nov 27): is chaos that same turn of the dial? It is at the two ends: a shared centre is the
 q = 0 end, with n + 1 composites, and different centres are the q = 1 end, with 2ⁿ. Partway along, though, the dial
 gives no partial chaos.
 
@@ -326,7 +325,7 @@ the fold, whether the logistic orbit is above ½ is the exclusive-or of two neig
 *Figure 9. On a finite set every orbit runs down a tail into a loop: a linked list whose last node points back into
 itself. Left: mod 83, tail 4 and loop 5. Right: mod 1009, tail 13 and loop 49.*
 
-Brennan's first question in this thread was about data structures. Chaos answers it in three ways.
+The question that started this line of work was about data structures. Chaos answers it in three ways.
 
 - **Chaos is `tail` on a stream.** On binary fractions, doubling moves every digit up one place (`doubling_shift`). Read
   from the front, that is the list tail. Two points that share n leading digits stay together for exactly n steps (check

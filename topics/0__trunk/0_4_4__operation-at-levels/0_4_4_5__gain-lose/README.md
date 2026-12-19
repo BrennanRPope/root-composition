@@ -2,14 +2,13 @@
 
 **Tree [0.4.4.5-S](../../../../docs/TREE.md)** · solid · 0 Trunk: the operation › 0.4 The landscape of fused laws › 0.4.4 The operation at more levels · round 5 of [0.4.4](../README.md) · result and bound (C135, C136, C137) · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Dec 8, 2026 (math channel): "If we can show that an underlying mechanism has whatever set of numbers it
-needs, maybe some way it loses a dimension or gains one, and then the numbering system is a derived property that then
-is reality"; "I'm curious if certain topologies yield a numbering system"; "So then you could have different
-topologies living side by side"; "I think they might even degrade through a something like radioactivity"; "I'm
-hoping we can show through some common process how any force emerges and dissipates. These could exist all at once for
-us because we see the averages"; "I'd also like to chase my own idea that number systems emerge from shapes and the
-shapes can emerge and degrade through a common process". On the monopole round's "lowering k drops no dimension": "I
-think we were a little to quick to dismiss it".
+Questions (Dec 8, 2026): can an underlying mechanism have whatever set of numbers it needs, gaining or losing a
+dimension, so that the number system is a derived property? Do certain topologies yield a number system, so that
+different topologies could live side by side? Could they degrade through something like radioactivity? The hope is to
+show through one common process how any force emerges and dissipates; several could exist at once for us because we
+see the averages. The idea chased here is that number systems emerge from shapes, and the shapes can emerge and
+degrade through a common process. This round also revisits the monopole round's "lowering k drops no dimension",
+which was dismissed too quickly.
 
 Lean: [`Lean_0_4_4_5__GainLose.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_0_4_4_5__GainLose.lean)
 (33 theorems, no `sorry`, over any commutative ring unless a theorem names fractions or whole numbers). Checks:

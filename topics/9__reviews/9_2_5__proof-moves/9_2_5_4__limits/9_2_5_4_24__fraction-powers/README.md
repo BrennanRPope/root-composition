@@ -5,7 +5,7 @@
 ## What this is
 
 Powers t^(p/q) for a fraction t ≥ 0, the first part of the bridge from Γ at fractions to its usual t-form
-(Brennan, Dec 13, 2026: "Build t^s next"). Status: working (powers at fractions ≥ 0 done; negative powers and the
+(started Dec 13, 2026). Status: working (powers at fractions ≥ 0 done; negative powers and the
 t-form are next). Parent: [9.2.5.4 Limits](../README.md); follows [9.2.5.4.23 Γ same fraction](../9_2_5_4_23__gamma-same-fraction/README.md).
 Lean: [`Lean_9_2_5_4_24__FractionPowers.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_24__FractionPowers.lean),
 core Lean only, no `sorry`.

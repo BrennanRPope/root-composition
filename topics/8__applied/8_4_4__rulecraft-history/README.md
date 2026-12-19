@@ -10,12 +10,12 @@
 [`coupling_checks.py`](coupling_checks.py) (11 of 11, [output](coupling_output.txt)), [`coupling_polish.py`](coupling_polish.py)
 (8 of 8, [output](coupling_polish_output.txt)), pictures [`coupling_figures.py`](coupling_figures.py).
 
-**What Rulecraft is, for this page.** Rulecraft is Brennan's book on designing who decides what. Its society model
+**What Rulecraft is, for this page.** Rulecraft is the author's book on designing who decides what. Its society model
 describes a society by *sliders*: numeric settings on a 0-to-1 scale with labelled ends (categorical ones are mixes that
 add to 1). Rules "nudge" settings (Riverton's congestion charge nudges *regulation*), and the book asks about
 *decision gravity* ("institutions accumulate rules that shape later choices"), lock-in, sunsets, points of no return and
 the thermostat. The old closure (`rulecraft/`) said "percent reforms on one quantity can never be path-dependent" and
-"one-dimensional circle operation is flat" (called mult-add then). Brennan asked for a new kind of pass: play with the model and see what falls out.
+"one-dimensional circle operation is flat" (called mult-add then). This page takes a new kind of pass: play with the model and see what falls out.
 
 **The short version.** On a 0-to-1 slider every rule is exactly two numbers, a **strength** and a **target**. Rules with
 the same target fuse by our operation at k = −1. Rules with different targets do not commute, and playing with that gives six
@@ -211,7 +211,7 @@ toolbox for each of its questions about order.
 ## 9. Coupling: rules that read other sliders
 
 A coupled rule nudges one slider toward a target that depends on other sliders: X ← (1 − λ)X + λ(a + bY). This is
-Brennan's coupling idea from architecture, put on the sliders. Three things fall out, and a last part reads them in programming terms.
+the idea of coupling from software architecture, put on the sliders. Three things fall out, and a last part reads them in programming terms.
 
 ### Which orders really differ
 

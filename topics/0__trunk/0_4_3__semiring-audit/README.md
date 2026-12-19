@@ -2,8 +2,8 @@
 
 **Tree [0.4.3-O](../../../docs/TREE.md)** · open · 0 Trunk: the operation › 0.4 The landscape of fused laws
 
-Nov 25, 2026. Asked for by Brennan on a voice call: "do any of our proofs rely on these operations? ... we haven't
-really talked about them as those operations. We've just used the composite or their component functions."
+Nov 25, 2026. Question: do any of our proofs rely on these operations? The repo hasn't talked about them as operations
+in their own right; it has only used the composite or its component functions.
 Checks: `checks.py` → `checks_output.txt`, **33/33 pass** (sympy, numpy). Pictures: `figures.py` → `figures/`.
 Nothing in the Lean library was renamed or changed. Every rename below is a proposal. Pushed to the repo Nov 25 as a DRAFT; CI runs `checks.py`. Some Lean names below (such as `multAdd_…`, `madd_…`) are from before the 1.0 rename; [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) maps old names to new.
 
@@ -21,7 +21,7 @@ exploration page's softened min cut are all one semiring family.
 - **Pap's pseudo-analysis is existing work we can reuse (section 3).** ∘ₖ with its partner a + b + 1/k is exactly a
   *generated semiring* with generator g(x) = 1 + kx. That field already has integrals, derivatives and measures
   built on such pairs, and our Calculus and MeasureProbability files are special cases of it. This matters because
-  Brennan prefers existing work over invented names; it gives us a literature to cite and borrow from.
+  the project prefers existing work over invented names; it gives us a literature to cite and borrow from.
 - **Our height ladder differs from Bennett's in one clean way (section 4).** Bennett's exp ladder makes every
   neighbouring pair of rungs a semiring. Ours (climbing by E = eˣ − 1) does not, but every rung +⁽ˢ⁾ has a semiring
   partner, (Eˢ)₊(log-sum-exp). That is a small, true, checkable statement for the 1.0 write-up. It is transport of
@@ -142,7 +142,7 @@ algebra, not idempotent semirings; `ChemElectro`'s Luther mean is an idempotent 
 No Lean was changed. The core library (no Mathlib) keeps its own definitions, as it should; the reuse above is for the
 Mathlib port.
 
-## 8. Proposed renames, aliases and doc notes (not applied; Brennan approves first)
+## 8. Proposed renames, aliases and doc notes (not applied; pending review by the maintainer)
 
 1. **One shifted add, not five.** `Rungs.sadd`, `FusedPeano.sadd` (a class field), `AbstractAlgebra.fadd`,
    `PvsNP.sAdd` and `LinearAlgebra.sadd` are the same a + b + 1. Proposal: one definition in `Base` (keep the name
@@ -162,7 +162,7 @@ Mathlib port.
    - `InformationTheory` K5: "the generalized distributive law".
    - `solitons-rungs` check 3: "ultradiscretization".
 5. **Write-ups:** add a short "Semirings we use" box to the README's "Where it unifies" list, pointing here, once
-   Brennan has read this.
+   the maintainer has reviewed this.
 
 ## Known work used
 

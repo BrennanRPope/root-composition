@@ -12,10 +12,9 @@
 *Figure 1. The same jet at three settings of the dial. A and B: four samples of e^t taken k apart, and the curve through
 them; its rungs are difference quotients. C: at k = 0 the samples merge, and the rungs are the derivatives 1, 1, 1, 1.*
 
-**Status: solid.** Dec 1, 2026. Asked by Brennan on a voice call: "a usable algebra ... and geometry ... I can also see
-a geometric view of the same thing", "just the tools as simple as they can be". Then, on the same call, a test set: the
-contest calculus problems where "you were just kind of trying to show off how many different techniques you knew", and
-the Gaussian integral by turning to polar coordinates. Toolkit: [`jets.py`](jets.py) (plain Python, no libraries).
+**Status: solid.** Dec 1, 2026. The ask: a usable algebra with a geometric view of the same thing, with the tools as
+simple as they can be. Then a test set: contest calculus problems, where the point is to show off many different
+techniques, and the Gaussian integral by turning to polar coordinates. Toolkit: [`jets.py`](jets.py) (plain Python, no libraries).
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **59 of 59 pass** in about 0.4 s, exact
 rationals wherever the claim is exact. Lean: [`Lean_7_2_9__JetSolver.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_7_2_9__JetSolver.lean),
 8 theorems, core Lean only. Claims C33 and C34.
@@ -30,7 +29,7 @@ the dial decides.
 
 **The operation is the step.** One step of rate r has slope m = 1 + k·r (the lift), and on one step the relative rates of a
 product combine by r ∘ₖ s = r + s + k·r·s. That is the discrete product rule, with the corner Δf·Δg as the k·r·s term,
-and at k = 0 it is calculus's product rule. Brennan's old div-minus inverse turns out to be the implicit (backward)
+and at k = 0 it is calculus's product rule. The original div-minus inverse turns out to be the implicit (backward)
 step: its slope is the lift of the operation's inverse.
 
 **What it explains that it wasn't built for.** (1) Why numerical methods go unstable: an explicit step on a decaying
@@ -70,11 +69,10 @@ right now: it is about 250 lines, it solves the equations below, and it shows it
 
 ## How it came up
 
-On a voice call (Dec 1) Brennan told the history behind the operation: from high school (around 2002) he saw that finite
-differences of curves give the power rule geometrically, used Pascal's triangle for the nth derivative of a product,
-and had a "mult-add" operator and a "div-minus" inverse. Calculus looked to him like a fractured bag of tricks; he
-wanted one algebra, like a ring, where the operations just work, and a system people could use to solve differential
-equations. This page builds the smallest version of that on the operation and tests it.
+The operation began as the author's idea from high school (around 2002): finite differences of curves give the power
+rule geometrically, Pascal's triangle gives the nth derivative of a product, and a "mult-add" operator comes with a
+"div-minus" inverse. The aim was to replace calculus as a fractured bag of tricks with one algebra, like a ring, where
+the operations just work, and a system people could use to solve differential equations. This page builds the smallest version of that on the operation and tests it.
 
 ## The steps, including the misses
 
@@ -109,7 +107,7 @@ relative rates and the corner is k times their product: r_fg = r_f ∘ₖ r_g. A
 add, which is calculus.*
 
 That is where the operation enters: on one step, relative rates of a product combine by the operation with the step as dial
-(J3a, Lean `rates_by_law`), and the slope of the step, f(k)/f(0), is the lift m = 1 + k·r (J3b). Brennan's Pascal
+(J3a, Lean `rates_by_law`), and the slope of the step, f(k)/f(0), is the lift m = 1 + k·r (J3b). The original Pascal
 triangle is there too: at k = 0 the second rate of a product follows the row 1, 2, 1 (J2d), and at k > 0 the same
 rule carries the corner (J2c).
 
@@ -117,7 +115,7 @@ rule carries the corner (J2c).
 
 The rate D is (f(t + k) − f(t))/k. In Newton's form it is exactly the power rule:
 D t(t − k)···(t − (j−1)k) = j·t(t − k)···(t − (j−2)k), for every step k, not only in the limit (J2a). This is the
-geometric finite-difference power rule Brennan noticed in high school, and it is why Newton's form is the right
+geometric finite-difference power rule the operation started from, and it is why Newton's form is the right
 coordinate system: in it, differencing is as clean as differentiating. The sum back S undoes D (J2b).
 
 ### Step 4: dividing, and the wall
@@ -151,7 +149,7 @@ one: the explicit step adds energy by exactly 1 + k²ω² every step (O2a), beca
 (O2b). Geometrically, each step walks along the tangent and lands outside the circle.
 
 Two repairs come straight from the axioms. The implicit step y(t) = y(t + k) − kλ·y(t + k) has slope 1/(1 − kλ), and
-that is the lift of the operation's inverse of −λ (O4b, Lean `backward_is_law_inverse`): Brennan's div-minus is backward
+that is the lift of the operation's inverse of −λ (O4b, Lean `backward_is_law_inverse`): the original div-minus is backward
 Euler. It spirals in instead (O2c). Half a step forward then half a step back keeps |m| = 1 (O2d), and with exact
 rationals the energy stays exactly 1 (O3); after a full turn it lands within 0.004 of the true point while the explicit
 run has drifted to radius 1.48 (O5).
@@ -167,7 +165,7 @@ reversible write rule.
 For y′ = y² the textbook separates variables. The solver doesn't need to: its rungs come out j!, the series of
 1/(1 − t) (N1), and the ratio of rungs gives radius 1, exactly the time the answer runs off to infinity (N2). For
 y′ = t + y², which has no elementary answer, the jet at t = 0.5 matches a fine Runge–Kutta run to 10⁻⁹ (N3). This is
-the "one rule instead of a bag of tricks" Brennan wanted, within its range: the series converges only out to the
+the "one rule instead of a bag of tricks" the toolkit aims for, within its range: the series converges only out to the
 nearest blow-up.
 
 ### Step 8: the heat equation, and stability as the wall
@@ -218,7 +216,7 @@ speed"; the solver just inherits it.
 move. Orange: done after a human split. Red: needed a human change of view first. B: e^(−x²)·e^(−y²) = e^(−r²) turns
 squares into rings; each ring has area 2πr·dr.*
 
-Brennan asked for the kind of contest problems where everyone shows off different techniques. An integral is the
+The test set is the kind of contest problem where everyone shows off different techniques. An integral is the
 equation F′ = f with F = 0 at the start, so the solver's one move applies: put a jet of x on each piece, take f of it,
 sum back with S, read the end, carry on. The elementary functions are themselves one more small equation each
 (exp′ = exp, log′ = 1/x, and so on), solved by the same rule. The problems (MIT Integration Bee 2013, qualifying
@@ -253,7 +251,7 @@ it never proposes one. That choice stays with the person, which is what made tho
 *Figure 8. A: water poured at 2 m³/min into a cone-shaped tank, radius 2 m and height 4 m. The surface is a plane
 slicing the cone, a disc of radius h/2. B: the jet at depth 3 m (blue) against the exact depth curve (grey).*
 
-Brennan remembered a contest problem about filling a cup, with a plane cutting it. The classic version (Stewart's
+A contest problem about filling a cup, with a plane cutting it, is the next test. The classic version (Stewart's
 textbook) is this cone. In the textbook it is "related rates": write V in terms of h, differentiate both sides with the
 chain rule, solve for dh/dt. For the jets it is just an equation: the level rises at the inflow spread over the slice,
 h′ = Q/(πh²/4), and one solve at h = 3 gives the rate 8/(9π) ≈ 0.283 m/min (R1) and the next rung, how fast that rate
@@ -269,7 +267,7 @@ and the tank is full at 8π/3 ≈ 8.38 minutes (R3). Related rates is not a sepa
 spreading; each wiggle decays by its step's lift, and the dotted heat kernel lies on top. C: wave, a plucked string;
 at the write speed the stepped string is d'Alembert's answer exactly, reflections and all.*
 
-Brennan asked for all three. The same pattern does each one: the space part is the jet with step h, which gives each
+All three are done here. The same pattern does each one: the space part is the jet with step h, which gives each
 wiggle its own rate, and time is stepped by that rate's lift.
 
 - **Transport** u_t + c·u_x = 0. With the time step equal to one cell over c, the tent slides 20 cells exactly
@@ -287,8 +285,8 @@ that is the same fact as Step 9's bound: heat spreads at every speed at once, so
 
 ## See this, do this: a map to the standard methods
 
-Brennan asked for a standard workflow, "when you see this, do this", and said that where one already exists we should
-point to it rather than rebuild it. Most of it does exist. Each row below names what you see, the standard method
+The aim is a standard workflow, "when you see this, do this", and where one already exists the page points to it rather
+than rebuilding it. Most of it does exist. Each row below names what you see, the standard method
 (known, with a source), and where the jets and the operation slot in. Nothing in the first two columns is ours.
 
 | You see | Standard move (known) | Where the jets and the operation fit |
@@ -304,14 +302,14 @@ point to it rather than rebuild it. Most of it does exist. Each row below names 
 | u_t + c·u_x = 0, or any first-order PDE | characteristics | Courant 1 rides the characteristic exactly (P1a) |
 | a linear PDE on an interval | separation of variables, Fourier series | each wiggle steps by its own lift (P2) |
 
-The one question Brennan asked that these methods answer best is "which dial or coordinates to use": Lie's symmetry
+The one question these methods answer best is "which dial or coordinates to use": Lie's symmetry
 method is exactly that, and it already works on jets. So the honest map is: the jets and the operation are the stepping
 layer under the standard methods, and Lie symmetries are the published answer to choosing coordinates. A tool that
 reads a symmetry off an equation and hands back the operation's dial for it is the piece that would be new; it is not built.
 
 ## What this means
 
-- **One algebra, one solver, one dial.** The pieces Brennan wanted joined are joined: the power rule is exact in
+- **One algebra, one solver, one dial.** The pieces the toolkit set out to join are joined: the power rule is exact in
   Newton's form, the product rule is the operation, the inverse is div-minus, and the same code moves from finite steps to
   calculus as k goes to 0.
 - **The operation's wall is the stability boundary.** That is the result here most worth remembering, because it is a

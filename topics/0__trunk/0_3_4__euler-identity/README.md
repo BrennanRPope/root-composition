@@ -4,7 +4,7 @@
 
 Nov 24, 2026 · Brennan Pope
 
-> Copied into the repo on Nov 29, 2026 from Brennan's page on claude.ai, so it can be read without access to that page. Written Nov 24, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. The page's interactive pictures (1) aren't copied; a line in brackets marks where each one was.
+> Copied into the repo on Nov 29, 2026 from the author's earlier page, so it can be read without access to that page. Written Nov 24, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. The page's interactive pictures (1) aren't copied; a line in brackets marks where each one was.
 
 Mult-add the tiny step iπ/n to itself n times and the result closes in on −2 as n grows; lifted back by adding 1, that is e^(iπ) = −1. The proof uses only Pythagoras, Bernoulli's inequality and two facts about arcs (an arc is longer than its chord and shorter than its tangent): no power series and no derivatives. The method is the classical compound-interest proof; the fresh part is reading every step as one mult-add.
 

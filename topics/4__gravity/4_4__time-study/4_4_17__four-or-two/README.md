@@ -4,7 +4,7 @@
 
 ![Four or two](figures/ft1_four_or_two.png)
 
-**Question (Brennan):** using everything new in the time helix, is there a reason in the axioms to prefer i's orbit (4 states per step) or the d-flip's (2)?
+**Question:** using everything new in the time helix, is there a reason in the axioms to prefer i's orbit (4 states per step) or the d-flip's (2)?
 
 **Answer:** yes, 2, once you count states rather than phases.
 
@@ -25,7 +25,7 @@
   - Massless fields carry 2 states (Wigner 1939).
   - Phases are not separate states; this is standard quantum mechanics.
   - Tally row K38.
-- **His (U25):** the reason for picking 2. The helix's hands, the twist's ±i, the d-flip and the speed-limit patterns all agree, and i's 4 collapses to one ray.
+- **New here (U25):** the reason for picking 2. The helix's hands, the twist's ±i, the d-flip and the speed-limit patterns all agree, and i's 4 collapses to one ray.
 
 ## Caveats
 - "States per step = states of what moves at c" is a **postulate**, not derived. A scalar would give 1.

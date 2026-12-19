@@ -8,13 +8,12 @@
 > lattice of the time study. The **wall** is −1/k, where the slope 1 + k·a is 0. "Transform" always means the integral
 > or sum against waves. See [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md).
 
-*Dec 3, 2026.* On a voice call Brennan asked whether the repo covers the Fourier transform: "it's something fairly
-universal like this, we should and it's about shape and the view of things and perspectives. I definitely wanna
-include it." A check found that it didn't: "Fourier" showed up on about forty pages, always as a textbook
-tool, never derived. He said "Yes a derived page makes sense", and then, on the quantum version, "Add the section".
+*Dec 3, 2026.* Question: does the repo cover the Fourier transform? It is fairly universal, and it is about shape,
+the view of things and perspectives, so it belongs here. A check found that the repo didn't cover it: "Fourier" showed
+up on about forty pages, always as a textbook tool, never derived. So this page derives it, with a section on the
+quantum version.
 
-Later that morning he added: "With the Fourier transform, we could show the various connections there as well in
-the shape of our operation". The picture below does that. Every element a is a line y = m·x + b with slope
+The Fourier transform's connections can also be shown in the shape of our operation. The picture below does that. Every element a is a line y = m·x + b with slope
 m = 1 + k·a and intercept b = a ([0.7](../../0__trunk/0_7__slope-intercept/README.md)), and all of them turn about the
 one point (−1/k, −1/k). That fan of lines is the operation's shape, and each view on this page reads something off it:
 the slope (the lift), the log of the slope (the log ruler), a wave on that log (the transform), the flat line (the
@@ -65,7 +64,7 @@ at once:
 
 ![The a line at k = 0.5, with ticks one log-ruler step apart crowding toward the wall, and the same ticks evenly spaced on the log ruler](figures/f1-log-ruler.png)
 
-F1 checks τ(a ∘ₖ b) = τ(a) + τ(b) for k = −0.8, −0.3, 0.2, 0.5 and 2, worst miss 1.8e-14. Brennan's "view of things
+F1 checks τ(a ∘ₖ b) = τ(a) + τ(b) for k = −0.8, −0.3, 0.2, 0.5 and 2, worst miss 1.8e-14. "The view of things
 and perspectives" is meant literally here: the operation and plain adding are the same thing seen on two rulers.
 
 ### Step 2: waves (Lean `wave_op`, `wave_zero`, `wave_inverse`, `wave_pow`)
@@ -168,7 +167,7 @@ algorithm runs on. It adds no new power, though.
 - **The continuous transform in Lean.** The log ruler as an exact match between the operation and adding, the
   integral transform, its inversion and the Mellin identity need real numbers and integrals: a Mathlib build. Mathlib
   has the Mellin transform (`mellin`) and the Fourier integral, so the bridge would borrow them.
-- **Now a core result, derived (Dec 3, 20:52).** Brennan: "if it's something that's central to mathematics, then I want it to be in the core results." docs/AXIOMS.md lists the Lean-proven part (waves, the convolution rule, the kept weighting, the mod-p cycle) among the core theorems, derived from axiom 1 through the lift, with a credit note to Weil and Mellin. The integral and Mellin readings stay checked numerically, and the quantum amplitude reading stays out, unproven (axioms 6 and 7).
+- **Now a core result, derived (Dec 3).** What is central to mathematics belongs in the core results, so docs/AXIOMS.md lists the Lean-proven part (waves, the convolution rule, the kept weighting, the mod-p cycle) among the core theorems, derived from axiom 1 through the lift, with a credit note to Weil and Mellin. The integral and Mellin readings stay checked numerically, and the quantum amplitude reading stays out, unproven (axioms 6 and 7).
 
 ## Assumptions
 

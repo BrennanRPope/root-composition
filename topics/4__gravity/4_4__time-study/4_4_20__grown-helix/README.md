@@ -8,14 +8,14 @@
 
 ![One law element repeated is a helix: in the polar view about the wall each step turns by arg m and climbs by ln|m|; the snapshot below forgets whole coils](figures/gh1_helix_on_the_cylinder.png)
 
-**Status: open.** Nov 30, 2026. Two questions Brennan asked on a voice call, both checked with the operation. Checks:
+**Status: open.** Nov 30, 2026. Two questions, both checked with the operation. Checks:
 [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **12 of 12 pass** (exact fractions, Gaussian
 rationals and integers mod a prime; about half a second). Numbers in [`results.json`](results.json). Pictures:
 [`figures.py`](figures.py) → [`figures/`](figures/) gh1 to gh4. Hashes: [`SHA256SUMS`](SHA256SUMS).
 **Dec 1, 2026:** the operation-level pieces are now proved in Lean, in
 [`Lean_4_4_20__GrownHelix.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_20__GrownHelix.lean) (11 theorems; claims C27 and C28 in
 [CLAIMS.md](../../../../docs/CLAIMS.md)). See [Round 2: proving it](#round-2-proving-it-in-lean-dec-1).
-**Dec 4, 2026:** the mass rule is swapped for the built four-part rule (Brennan, 14:52: "Swap it"); see
+**Dec 4, 2026:** the mass rule is swapped for the built four-part rule; see
 [the swap](#the-swap-dec-4-a-mass-rule-that-keeps-the-writer-at-light-speed). The massless rule, the core result
 (C28), is unchanged.
 
@@ -24,7 +24,7 @@ rationals and integers mod a prime; about half a second). Numbers in [`results.j
 **The operation does not make the helix grow one way: every step undoes, and the operation can't tell a log from the same log run
 backward. But it does say exactly where an arrow could live: never in the turning, only in the climb, and the climb has
 room for exactly two arrows, one each way. Picking one is a single extra bit the operation doesn't supply. Once that bit is
-given, Brennan's picture comes out exactly: the steps that can still be undone are precisely the pure turns.**
+given, the grown-helix picture comes out exactly: the steps that can still be undone are precisely the pure turns.**
 
 **On light: the operation already says that some speed can't be passed and that it is the same for every observer. It does not
 fix its value; that is a choice of units. And a log that writes itself one row per tick, using the operation and its own undo,
@@ -62,14 +62,13 @@ but the cone it gives opens to the past as well as the future, and the grid it i
 ## How it came up
 
 The [append-only log page](../4_4_19__append-only-log/) ended with a bound: the operation's steps carry no arrow, so time's arrow
-needs one extra input (a clumped start, or a simple one). On the same call Brennan said: "I want to get into this ... even
-more deeply and figure this out. Because I think this might be the key to really cracking this whole code. Time's arrow,
-and ... we talked about having time as a helix before. So how does that concept ... let's say the helix is grown."
+needs one extra input (a clumped start, or a simple one). Time's arrow may be the key to the whole picture, so this page
+digs further, with the time helix of the earlier pages: suppose the helix is grown.
 
-The helix idea from earlier on the call: turning is the reversible part (a rotation you can undo), and the climb along the
+The helix idea: turning is the reversible part (a rotation you can undo), and the climb along the
 axis is depth. One-way growth, coils added at one end only, would be the extra input that gives the arrow.
 
-Then: "I actually thought this before, it's that the speed of light is ... how long it takes to write the log."
+A second, older idea: the speed of light is how long it takes to write the log.
 
 So two questions:
 
@@ -113,10 +112,10 @@ ln|m| (the climb).** The wall sits infinitely far down the axis (ln of distance 
 element repeated climbs the same amount and turns the same amount each step: a helix (figure gh1, A). Seen from above, in
 the plane, the same steps are a spiral out from the wall (gh1, B).
 
-So Brennan's helix is not something added to the operation. It is the operation's own polar view, with the wall as the axis's bottom.
-His two parts map onto the slope m directly:
+So the time helix is not something added to the operation. It is the operation's own polar view, with the wall as the axis's bottom.
+Its two parts map onto the slope m directly:
 
-| Brennan's helix | In the axioms | Can it be undone? |
+| The time helix | In the axioms | Can it be undone? |
 |---|---|---|
 | turning (the reversible part) | arg m, the angle of the slope | yes, turn back |
 | climb along the axis (depth) | ln\|m\|, the size of the slope | yes, climb down |
@@ -140,7 +139,7 @@ not by accident: turning has no room for an arrow at all.
 
 The known statement behind this is that in a compact group (one that closes up, like the circle of turns) every closed
 semigroup is already a group: there is no one-way road inside it. **So turning is reversible in the strongest sense: no
-extra input can make it one-way.** Brennan's "turning is the reversible part" is not a choice; it is forced.
+extra input can make it one-way.** "Turning is the reversible part" is not a choice; it is forced.
 
 ![Left: four forward fifths of a turn equal one backward fifth, so the circle has no room for an arrow. Right: on the unrolled cylinder, the climbing half and the falling half are each closed under the operation, the turn line is the only reversible part, and undoing swaps the halves](figures/gh2_where_an_arrow_can_live.png)
 
@@ -153,12 +152,12 @@ The climb is different: it doesn't close up. Take S, the steps that never climb 
   climbs is one-way inside S.
 - **Undoing swaps S with its mirror,** the steps with |m| ≤ 1.
 
-So once the input "only climb up" is given, Brennan's description comes out exactly: **the reversible part is precisely
+So once the input "only climb up" is given, the grown-helix description comes out exactly: **the reversible part is precisely
 the turning, and everything that climbs is one-way.** That is the grown helix: coils added at one end, turning free.
 
 But the operation holds S and its mirror on equal terms, and the undo map carries one onto the other (figure gh2, B). Nothing in
 composition says which half is "up". **The minimal extra input is one bit: which half of the climb is the future, applied
-to every step.** (Restricting to S is a semigroup restriction in the coordinator's sense; it is the only kind available,
+to every step.** (Restricting to S is a semigroup restriction; it is the only kind available,
 since by try 3 no restriction on the angle works.)
 
 ### Try 5, misses kept: does the operation already have that bit? (H5, H8)
@@ -189,7 +188,7 @@ consistently from step to step.
 
 ### Try 6: what keeps the coils? (H6)
 
-Brennan's helix is "grown": coils get added. Who remembers how many?
+The helix is "grown": coils get added. Who remembers how many?
 
 Take half turns. Two half turns are one coil.
 
@@ -235,7 +234,7 @@ and it is the right one: a pure number for c would be a mistake, since c has uni
 
 ### Try 9: a log that writes itself (H10, H11)
 
-Now Brennan's reading directly: c as the time it takes to write the log. Build a log that writes itself. A ring of cells;
+Now the second idea directly: c as the time it takes to write the log. Build a log that writes itself. A ring of cells;
 each tick appends one new row. Each cell's new entry is the operation composition of its two neighbours' latest entries,
 composed with the *undo* of its own entry one row back:
 
@@ -253,7 +252,7 @@ What the operation adds is sharper (H11). In logarithms of the lifts the rule re
 which is **the 1+1 wave equation**, at the one time step where the grid version is exact. Its solutions are exactly
 products F(i − t)·G(i + t): one signal running left at the write speed and one running right, nothing slower and nothing
 faster. That matches the s = +1 rung, whose lifts are two independent channels along its two null lines (H8). **So in this
-toy, light is not merely limited by the write speed; light is the writing itself.** Brennan's sentence holds here
+toy, light is not merely limited by the write speed; light is the writing itself.** The idea holds here
 literally.
 
 ![A one-cell change in the operation's self-writing log spreads one cell per tick into a cone that opens to the future and to the past. Right: with a mass term the front is the same, but the inside fills: slower things](figures/gh3_the_log_writes_itself.png)
@@ -285,7 +284,7 @@ Two catches, kept as bounds:
 
 ### The swap (Dec 4): a mass rule that keeps the writer at light speed
 
-Brennan, 14:52: "Swap it". The question from [4.4.20.1](4_4_20_1__leaning-helix/README.md) was whether the writer of the
+The question from [4.4.20.1](4_4_20_1__leaning-helix/README.md) was whether the writer of the
 log can stay at light speed when it has mass. Try 10's rule says no. The rule now used says yes:
 
 - **The rule.** A value has four real parts, two copies of the plane joined. Three speed flips, each an undo followed
@@ -315,7 +314,7 @@ and add nothing new to it as physics. What is new is seeing where in the *law* e
 
 ## Round 2: proving it in Lean (Dec 1)
 
-Brennan asked on Nov 30 whether these results could get closer to being listed as theorems. Until then every one was a
+Question (Nov 30): can these results get closer to being listed as theorems? Until then every one was a
 check on examples. This round took each H result and asked: can it be stated as one sentence about the operation, true on any
 commutative ring and any dial, and proved in core Lean? What came out, and what didn't:
 

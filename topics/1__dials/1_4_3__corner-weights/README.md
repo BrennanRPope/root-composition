@@ -71,7 +71,7 @@ This follows up the face-weights lead from the [cube-weights page](../1_4_4__cub
 
   exp(−Σ_odd 4(p′/p)ʲ/j) = exp(−4 artanh(p′/p)) = ((p − p′)/(p + p′))²
 
-**What this means for each of the coordinator's questions:**
+**What this means for each of the open questions:**
 
 1. **The commutation factors are Hirota's A.** Every corner of the product is ∏aᵢ · ∏ over pairs Aᵢⱼ. Checked numerically with the modes cut off at J: the error falls from 2·10⁻² at J = 5 to machine precision at J = 81 (I1).
    - The cost is an artanh. That is the flat coordinate of the (0, −1) velocity law from the Lucas plane (I1b), so the same law appears inside the pair weight.
@@ -192,7 +192,7 @@ I have not done a full literature search on the last three rows. They could alre
 - `figures.py` → `fig1`–`fig9` (reads `results.json`; needs matplotlib)
 - `lean/Lean_1_4_3__CornerWeights.lean`, `lean/identities_sympy_check.py`
 
-## Sources (cited from memory; I did not reopen them this session)
+## Sources (cited from memory; not reopened for this page)
 
 - R. Hirota, "Exact solution of the Korteweg–de Vries equation for multiple collisions of solitons", Phys. Rev. Lett. 27 (1971) 1192.
 - E. Date, M. Jimbo, M. Kashiwara, T. Miwa, "Transformation groups for soliton equations" (1983); T. Miwa, M. Jimbo, E. Date, *Solitons* (CUP, 2000).

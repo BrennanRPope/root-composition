@@ -2,8 +2,8 @@
 
 **Tree [4.4.2.2-S](../../../../../docs/TREE.md)** · solid · 4 Gravity, spacetime, time › 4.4 The time study
 
-**Not versioned, not proved in Lean, not pushed.** Brennan said "Yes" on Nov 28 to this follow-up from `../4_4_2_1__adding/`, which
-found the adding inside the axioms and left the square (the Born rule) as an outside piece. Earlier he said "Order does matter".
+**Not versioned, not proved in Lean.** A follow-up (Nov 28) from `../4_4_2_1__adding/`, which
+found the adding inside the axioms and left the square (the Born rule) as an outside piece. The starting position is that order matters.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **5 of 5 pass** (seconds; numpy). Numbers in
 [`results.json`](results.json). Picture: [`figures.py`](figures.py) → [`figures/bn1_born_square.png`](figures/bn1_born_square.png).

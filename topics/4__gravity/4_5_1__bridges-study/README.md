@@ -2,8 +2,8 @@
 
 **Tree [4.5.1-O](../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.5 Quantum-gravity bridges
 
-**Not versioned, not proved in Lean.** Asked by Brennan on a voice call: "let's look at all of the bridges together as one
-study including this new bridge and see if that can help us give a shape for some more new bridges that might come up."
+**Not versioned, not proved in Lean.** Question: looked at together as one
+study, including the new bridge, do the known quantum–gravity bridges share a shape that could help find more new bridges?
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **8 of 8 pass** (a few seconds; numpy, sympy), numbers in
 [`results.json`](results.json). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) bq1 to bq3. Hashes: [`SHA256SUMS`](SHA256SUMS).
@@ -60,7 +60,7 @@ Status words: *proved* = a theorem or a derivation from stated assumptions; *obs
 | **New here** | linear mixing and phase averaging force k = 0; information causality plus the round state shape tie k to quantum structure | none directly; reaches gravity only through the known Tsallis/Rényi → Dong dictionary | the operation a + b + k·ab; its lift 1 + kS = Tr ρⁿ | ours: a reading, with small checks | `spin-i-tie/` rounds 1–8 |
 | Ours (gravity side) | none | Kerr built from a source shifted by i (the Newman–Janis shift) | the dial's rotation number i | ours: a rebuild of known GR | `spinning-river/` |
 
-The voice assistant on the call named Jacobson 1995 as the closest to Brennan's bridge because both run through entropy. That holds.
+An earlier comparison named Jacobson 1995 as the closest known bridge to the new one (the "New here" row) because both run through entropy. That holds.
 Dong 2016 is closer still in the mathematics, because it is the one bridge with a dial, and its dial is ours.
 
 ## 2. The shared shape, piece by piece

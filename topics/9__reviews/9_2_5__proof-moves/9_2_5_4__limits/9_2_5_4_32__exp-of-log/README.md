@@ -5,14 +5,14 @@
 ## What this is
 
 e undoes log: for every fraction t above 0, e^(log t) = t, so t^1 = t for the power of a number of
-[9.2.5.4.30](../9_2_5_4_30__power-of-a-number/README.md). Step 3 of Brennan's ask for t^s at every number s
-("Build area log", Dec 14, 2026, then e^(log t) = t). Status: working. Parent: [9.2.5.4 Limits](../README.md). Lean:
+[9.2.5.4.30](../9_2_5_4_30__power-of-a-number/README.md). Step 3 of the plan for t^s at every number s
+(Dec 14, 2026: area log, then e^(log t) = t). Status: working. Parent: [9.2.5.4 Limits](../README.md). Lean:
 [`Lean_9_2_5_4_32__ExpOfLog.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_32__ExpOfLog.lean),
 core Lean only, no `sorry`.
 
 ## The picture
 
-Brennan, Dec 14, 2026: "The more geometric proofs, the better." The proof is two pictures and a chain.
+The project prefers geometric proofs, the more the better. The proof is two pictures and a chain.
 
 - **Boxes under 1/x.** On a step from a to b the area under 1/x (that is, log b − log a, page
   [9.2.5.4.31](../9_2_5_4_31__area-log/README.md)) sits between the inner box (b − a)/b and the outer box (b − a)/a.

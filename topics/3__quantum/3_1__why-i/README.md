@@ -4,10 +4,10 @@
 
 > **Names:** some words or symbols on this page (mult-add, wall, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-**Path integrals, first (Brennan's naming question).** "Path integrals are a special case of the weighted circle operation" is **true in a weaker, precise sense, and false as a blanket claim.** True: chaining the weighted circle operation (called mult-add before 1.0) over many short steps, with order kept, *is* the product integral (Volterra 1887), the time-ordered exponential behind every path integral; expanding that chain is literally a sum over paths; the slicing error is led by the twist; and a path's accumulated twist is its signed area, which becomes Feynman's p·dq phase once size is kept. Set the dial to k = −i/ħ and the chain of energy-times-time steps converges to the quantum propagator; set it real and you get the heat kernel (Feynman–Kac). Not supplied by the framework: the Hamiltonian or action, the size of ħ, and a rigorous measure on paths in real time. So the honest headline is "both are whole-chain compositions; Feynman's path integral is the weighted circle chain at an imaginary dial, with the dynamics put in" (section 5). Every piece is known; the dial reading is ours.
+**Path integrals, first (the naming question).** "Path integrals are a special case of the weighted circle operation" is **true in a weaker, precise sense, and false as a blanket claim.** True: chaining the weighted circle operation (called mult-add before 1.0) over many short steps, with order kept, *is* the product integral (Volterra 1887), the time-ordered exponential behind every path integral; expanding that chain is literally a sum over paths; the slicing error is led by the twist; and a path's accumulated twist is its signed area, which becomes Feynman's p·dq phase once size is kept. Set the dial to k = −i/ħ and the chain of energy-times-time steps converges to the quantum propagator; set it real and you get the heat kernel (Feynman–Kac). Not supplied by the framework: the Hamiltonian or action, the size of ħ, and a rigorous measure on paths in real time. So the honest headline is "both are whole-chain compositions; Feynman's path integral is the weighted circle chain at an imaginary dial, with the dynamics put in" (section 5). Every piece is known; the dial reading is ours.
 
 
-**Result.** Brennan's hunch, that the twist (the orientation of the order-cost area) is why i is required, matches a well-established idea: i can be read as an oriented area turned into an action, a quarter turn whose square is −1, and the sign of the twist is exactly the choice between i and −i. That part is known. What the literature adds is a caution: **orientation alone never gives i**. Every known road needs one more ingredient besides the twist: a length, or the rule that composing never changes total size, or carrying a state round a loop. None of the roads gives the size of ħ, and none settles why complex numbers rather than real numbers or quaternions; that is decided by how composite systems combine, and it is still argued in 2026.
+**Result.** The hunch that the twist (the orientation of the order-cost area) is why i is required matches a well-established idea: i can be read as an oriented area turned into an action, a quarter turn whose square is −1, and the sign of the twist is exactly the choice between i and −i. That part is known. What the literature adds is a caution: **orientation alone never gives i**. Every known road needs one more ingredient besides the twist: a length, or the rule that composing never changes total size, or carrying a state round a loop. None of the roads gives the size of ħ, and none settles why complex numbers rather than real numbers or quaternions; that is decided by how composite systems combine, and it is still argued in 2026.
 
 **What is ours.** Two small, honest connections, from known group theory read through the order dial:
 
@@ -18,7 +18,7 @@
 
 Checks: `checks.py` → `checks_output.txt`, **44/44 pass** (numpy, sympy, scipy). Lean: `lean/Lean_3_1__WhyI.lean`, 21 small integer identities, **compiled** in the shared library (`FusedAlgebra.Topics.Lean_3_1__WhyI`, standard axioms only, no `sorry`).
 
-Method (Brennan, Nov 25): build from existing published work, not new inventions. Every claim below cites its source; anything beyond the sources is labeled *ours*.
+Method (Nov 25): build from existing published work, not new inventions. Every claim below cites its source; anything beyond the sources is labeled *ours*.
 
 ---
 
@@ -44,7 +44,7 @@ An oriented area on a plane (a symplectic form ω) is compatible with a whole ha
 
 ![Left: quarter turn counter-clockwise = i. Right: the mirror image, quarter turn clockwise = −i](figures/fig3-flip-the-twist-flip-i.png)
 
-A mirror turns the area into −area and J into −J (B7). In physics, complex conjugation, mirror reflection and time reversal are the same move on the phase (Wigner 1932: time reversal is antiunitary). Nothing in physics decides which square root of −1 is called i; only the orientation, once chosen, fixes it. This is the precise, known version of Brennan's "difference in the twist".
+A mirror turns the area into −area and J into −J (B7). In physics, complex conjugation, mirror reflection and time reversal are the same move on the phase (Wigner 1932: time reversal is antiunitary). Nothing in physics decides which square root of −1 is called i; only the orientation, once chosen, fixes it. This is the precise, known version of the hunch that i is a "difference in the twist".
 
 ### Road 3. Twist + "composing keeps size" → the twist acts as e^(iθ) (unitarity, Stone–von Neumann)
 
@@ -60,7 +60,7 @@ Carry a state round a closed loop of oriented area A and it comes back multiplie
 
 ### Road 5. Clifford algebra: a unit oriented plane squares to −1 (Hestenes)
 
-In geometric algebra the unit plane e₁e₂ is an oriented area element, and (e₁e₂)² = −1. Hestenes (1967 onward) rewrote the Dirac equation over the reals with the i replaced by the bivector of the electron's spin plane, so "iħ" reads as "spin plane times its size". This is the closest existing statement of Brennan's hunch, and the project's [Clifford page](../../7__pure-math/7_1_4__clifford/) already has the circle-operation side: x∘₁y − y∘₁x = 2 x∧y.
+In geometric algebra the unit plane e₁e₂ is an oriented area element, and (e₁e₂)² = −1. Hestenes (1967 onward) rewrote the Dirac equation over the reals with the i replaced by the bivector of the electron's spin plane, so "iħ" reads as "spin plane times its size". This is the closest existing statement of the hunch, and the project's [Clifford page](../../7__pure-math/7_1_4__clifford/) already has the circle-operation side: x∘₁y − y∘₁x = 2 x∧y.
 
 ### Road 6. Real observables: the order cost is antisymmetric, so it needs a J (Stueckelberg 1960)
 
@@ -100,7 +100,7 @@ Gelfand and Naimark (1947) showed the orientation-keeping stretch-and-shift grou
 
 ## 5. Path integrals: are they a case of the weighted circle operation?
 
-Brennan's question (Nov 25, voice): if Feynman path integrals can honestly be shown to be a case of the framework, the name "path theory" is justified. Here is the relationship, piece by piece, from published work.
+The question (Nov 25): if Feynman path integrals can honestly be shown to be a case of the framework, the name "path theory" is justified. Here is the relationship, piece by piece, from published work.
 
 ### 5.1 A chain of steps is a product integral, and expanded it is a sum over paths
 
@@ -159,7 +159,7 @@ Multiply the steps of a path in the Heisenberg group and the central part record
 
 ## Sources
 
-Checked this session:
+Checked when this page was written:
 - Renou et al., "Quantum theory based on real numbers can be experimentally falsified", *Nature* 600, 625–629 (2021): [arXiv:2101.10873](https://arxiv.org/abs/2101.10873)
 - Chen et al., "Ruling out real-valued standard formalism of quantum theory", *PRL* 128, 040403 (2022): [arXiv:2103.08123](https://arxiv.org/abs/2103.08123); Li et al., *PRL* 128, 040402 (2022); Wu et al., *PRL* 129, 140401 (2022)
 - Barrios Hita, Trushechkin, Kampermann, Epping, Bruß, *PRL* 136, 240202 (2026), and the reply preprint [arXiv:2607.05865](https://arxiv.org/abs/2607.05865); also [arXiv:2504.02808](https://arxiv.org/abs/2504.02808)
@@ -167,7 +167,7 @@ Checked this session:
 - Hestenes, "Real Dirac theory" and spacetime algebra papers (1967, 1975): [quant-ph/0509178](https://arxiv.org/abs/quant-ph/0509178) (review)
 - Klauder, affine quantization, [arXiv:2108.04083](https://arxiv.org/abs/2108.04083), [gr-qc/9906013](https://arxiv.org/abs/gr-qc/9906013); Aslaksen and Klauder, *J. Math. Phys.* 9, 206 (1968)
 
-Path-integral section, checked this session: Sharan, "Star-product representation of path integrals", *Phys. Rev. D* 20, 414 (1979) ([INSPIRE](https://inspirehep.net/literature/7427)); Marinov's phase-space path integral as discussed in [arXiv:2007.02483](https://arxiv.org/abs/2007.02483).
+Path-integral section, checked when it was written: Sharan, "Star-product representation of path integrals", *Phys. Rev. D* 20, 414 (1979) ([INSPIRE](https://inspirehep.net/literature/7427)); Marinov's phase-space path integral as discussed in [arXiv:2007.02483](https://arxiv.org/abs/2007.02483).
 
 Path-integral section, textbook, not re-fetched: Volterra (1887, product integral); Feynman, *Rev. Mod. Phys.* 20, 367 (1948); Dyson (1949); Kac (1949); Wick (1954); Chen (1957, iterated integrals); Trotter (1959); Chernoff (1968); Dollard and Friedman, *Product Integration* (1979); Berezin (1980, phase-space path integrals); Gill and Johansen, *Ann. Statist.* 18 (1990); Lyons (1998, rough paths); Hambly and Lyons, *Ann. Math.* 171 (2010).
 

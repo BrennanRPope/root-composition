@@ -4,14 +4,14 @@
 
 > **Names:** some words or symbols on this page (wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Nov 25, 2026. Asked for by Brennan on a voice call: "is probability entanglement?", then widened to time from
-entanglement, to his idea of probability as "a very small loop ... like a computer's clock being a mod operator over
-the very last digit of the internal clock", to a whole-path picture where Bohm's shared clock and 't Hooft's
+Nov 25, 2026. The question: is probability entanglement? Then widened to time from entanglement, to the idea of
+probability as "a very small loop ... like a computer's clock being a mod operator over the very last digit of the
+internal clock", to a whole-path picture where Bohm's shared clock and 't Hooft's
 superdeterminism are "the same thing", and to the loop being a helix. One question, one write-up.
 
 Checks: `checks.py` → `checks_output.txt` (**51 of 51 pass**; numpy + sympy, helpers in `lib.py`). Pictures:
 `figures.py` → `figures/`. Second pass (stress tests and the bath, section 9): `checks2.py` → `checks2_output.txt`
-(**41 of 41 pass**), pictures from `figures2.py`. Pushed to the repo Nov 25 as a DRAFT so it isn't lost; CI runs both check scripts. DRAFT: the computations reproduce known results unless marked
+(**41 of 41 pass**), pictures from `figures2.py`. Added Nov 25 as a DRAFT; CI runs both check scripts. DRAFT: the computations reproduce known results unless marked
 "ours", and the "ours" items are readings and a toy model, not theorems.
 
 ## The result in plain words
@@ -88,7 +88,7 @@ at 2√2 rather than going higher.
   are one theory (the "trinity"). With interacting clocks, gravitational time dilation appears (Smith and Ahmadi
   2019; Castro-Ruiz, Giacomini, Belenchia and Brukner 2020).
 - **'t Hooft's cogwheel (panel c).** A deterministic clock that steps k → k+1 mod n *is* a quantum system with
-  evenly spaced energies 2πk/n (D4). Brennan's "computer clock mod n" is exactly this object, and it is the ideal
+  evenly spaced energies 2πk/n (D4). The idea's "computer clock mod n" is exactly this object, and it is the ideal
   Page–Wootters clock.
 - **Thermal time (Connes and Rovelli 1994).** A part's own state ρ = e^(−K) defines a flow, "modular time", generated
   by K. For a region of empty spacetime this flow is a geometric boost (Bisognano–Wichmann 1975; for a ball or an
@@ -103,7 +103,7 @@ at 2√2 rather than going higher.
 - **(a) Method of arbitrary functions** (Poincaré 1896; Hopf 1934; Keller 1986; Diaconis, Holmes and Montgomery
   2007). A fast loop read at slightly fuzzy times gives fair odds whatever the fuzz looks like (E1). The last digit
   of a tick counter is uniform when the reading time is spread over many ticks, and not when it is sharp (E2). This
-  is Brennan's mod-operator idea, and it is the accepted explanation of why coins, dice and roulette are random.
+  is the mod-operator idea, and it is the accepted explanation of why coins, dice and roulette are random.
 - **(b) Two loops.** If their speeds are unlocked (golden ratio), the joint reading fills the torus and the events
   combine by the union rule; locked speeds (1 : 2) miss by 0.08 (E3).
 - **(c) Our finite ∘₁ clock.** 1 ∘₁ 1 ∘₁ … ∘₁ 1 = 2ᵏ − 1 mod p (E4) is one loop through every value except the wall
@@ -130,7 +130,7 @@ at 2√2 rather than going higher.
   vector; review: Wharton and Argaman 2020) and, read forwards in time, superdeterminism ('t Hooft). Small
   measurement dependence is known to suffice (Brans 1988; Degorre, Laplante and Roland 2005; Hall 2010; Barrett and
   Gisin 2011).
-- **Brennan's "same thing" (G7).** A nonlocal Bohm-like model (loop independent of settings, but one reading uses the
+- **Bohm and 't Hooft as "the same thing" (G7).** A nonlocal Bohm-like model (loop independent of settings, but one reading uses the
   far setting) gives the identical outcome table. In a block-universe "whole path" view, "depends on the far
   detector" and "depends on the future setting" are two descriptions of one constraint on the path. That part holds
   up. What does not: the same whole-path freedom also produces a Popescu–Rohrlich box with CHSH = 4 (G4). Only the
@@ -182,7 +182,7 @@ ours; I did not find it stated. It is a reformulation, not yet a prediction.
 - The finite tan-law clock over F₁₉ is a loop of 20 steps (I4); counting steps on the integers is its helix.
 - **Aharonov–Bohm (panel c).** A path winding n times around a hidden flux picks up n × flux whatever its shape (I5):
   a hidden thing felt only through a winding count, which noise cannot change. This is the best existing example of
-  Brennan's "single loop the universe depends on in a way you couldn't see", and it is local in the gauge field.
+  a "single loop the universe depends on in a way you couldn't see", and it is local in the gauge field.
 - Other known helices: de Broglie's internal clock (1924), Schrödinger's Zitterbewegung (1930) and Hestenes'
   helical electron model (1990); claimed observations (Catillon et al. 2008; the "Compton clock" of Lan et al. 2013)
   are contested. The Hopf fibration's linked circles (Urbantke 2003) are the geometric home of the qubit's phase.

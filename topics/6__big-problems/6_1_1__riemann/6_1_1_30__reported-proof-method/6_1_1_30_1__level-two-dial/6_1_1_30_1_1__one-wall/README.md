@@ -3,9 +3,9 @@
 **Tree [6.1.1.30.1.1-S](../../../../../../docs/TREE.md)** · solid · 6 Big open problems › 6.1 Riemann hypothesis
 
 **Dec 2, 2026.** The level-2 sketch (6.1.1.30.1) proved that straight-line elements force a + b + k·ab, but it assumed
-order doesn't matter. Brennan, when that went into the core results: "Order does matter though", and "I'm not wanting
-to only study systems where order matters." It went in as a result about the order-free slice (C88). Offered a version
-that drops the order-free assumption, he said "Prove it".
+order doesn't matter. Order does matter in the theory, and the work is not limited to order-free systems, so it went into
+the core results as a result about the order-free slice (C88). This page proves a version that drops the order-free
+assumption.
 
 Checks: `checks.py` → `checks_output.txt`, **10 of 10 pass** (5 math, 5 polish). Lean:
 `lean/Lean_6_1_1_30_1_1__OneWall.lean`, 4 theorems, core Lean 4, no `sorry`, standard axioms only. Figures:
@@ -24,8 +24,8 @@ divide (a field), let each element a act as the line y = m(a)·x + a. Ask only t
 Then the slope is 1 + k·a, so the rule is a + b + k·ab (`one_wall_forces_slope`), and order-freeness comes out as a
 consequence instead of going in (`one_wall_commutes`). No wall at all gives k = 0, plain addition.
 
-In the core results since Dec 2, 18:56, beside C88 (Brennan: "Keep both"), as the reason the one-number slice is
-order-free. That slice is a nice, known slice, not the whole theory (his words: "it's not everything"). It matters because quantum
+In the core results since Dec 2, 2026, kept beside C88, as the reason the one-number slice is
+order-free. That slice is a nice, known slice, not the whole theory. It matters because quantum
 mechanics rests on order mattering: measuring position then momentum is not the same as the reverse, so the theory
 has to carry that in its ordered compositions.
 

@@ -5,8 +5,7 @@
 > **Names:** some words or symbols on this page (wall, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **Nov 26 2026.** Part of Root Composition Theory, built on Fused Hyperoperation Algebra.
-Asked for by Brennan: "It would be interesting to see if a twist yields a result in Navier–Stokes", then
-"Run Klein bottle flow". Follows section 7.4 of [shape dials](../../2__shapes/2_2_4__shape-dials/README.md).
+Question: does a twist give a result in Navier–Stokes? Tested by running flow on a Klein bottle. Follows section 7.4 of [shape dials](../../2__shapes/2_2_4__shape-dials/README.md).
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **11 of 11 pass** (about 75 s, numpy). Runs:
 [`ensemble.py`](ensemble.py) (decaying turbulence), [`upward.py`](upward.py) (the upward-flow test), solver
@@ -153,7 +152,7 @@ there, which is why the twist shows at the end and not on the way.*
 
 ## 6. Against quantum gravity and the Navier–Stokes problem
 
-Brennan's rule: if anything new turns up, try it on quantum gravity first, then on the Millennium problem.
+The project's rule: if anything new turns up, try it on quantum gravity first, then on the Millennium problem.
 
 **Quantum gravity.** The step used here, "keep only what matches its image under an orientation-reversing glide",
 is the orientifold projection of unoriented string theory, where the Klein bottle appears as a worldsheet and its

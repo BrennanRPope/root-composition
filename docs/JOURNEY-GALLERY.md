@@ -1,6 +1,6 @@
 # Journey gallery: pictures no page shows
 
-Brennan, Dec 2, 2026: "the unused pictures, I think we should treat them as snapshots of our journey".
+Pictures that no page uses any more are kept as snapshots of the project's journey (Dec 2, 2026).
 
 These 167 pictures are in the repo but no page names them, usually because a later round redrew the figure, a page was
 rewritten, or a script drew them for a built HTML page. Nothing was moved or deleted: each picture stays in its page's
@@ -139,7 +139,7 @@ Page: [3.1.5.1-S](../topics/3__quantum/3_1__why-i/3_1_5__e-i-pi/3_1_5_1__asympto
 | Picture | What it shows |
 |---|---|
 | <img src="../topics/3__quantum/3_1__why-i/3_1_5__e-i-pi/3_1_5_1__asymptotic-safety/figures/a1-unit-lattice.svg" width="260" alt="Do three constants reach every unit with whole powers? The lattice index says (check U1–U2):."> | Do three constants reach every unit with whole powers? The lattice index says (check U1–U2):. `a1-unit-lattice.svg` |
-| <img src="../topics/3__quantum/3_1__why-i/3_1_5__e-i-pi/3_1_5_1__asymptotic-safety/figures/a2-units-change-with-scale.svg" width="260" alt="Brennan&#x27;s idea in the literature: G has different units at different levels (toy flow, shape only)."> | Brennan's idea in the literature: G has different units at different levels (toy flow, shape only). `a2-units-change-with-scale.svg` |
+| <img src="../topics/3__quantum/3_1__why-i/3_1_5__e-i-pi/3_1_5_1__asymptotic-safety/figures/a2-units-change-with-scale.svg" width="260" alt="The idea in the literature: G has different units at different levels (toy flow, shape only)."> | The idea in the literature: G has different units at different levels (toy flow, shape only). `a2-units-change-with-scale.svg` |
 | <img src="../topics/3__quantum/3_1__why-i/3_1_5__e-i-pi/3_1_5_1__asymptotic-safety/figures/a3-flow-is-mult-add.svg" width="260" alt="In the variable 1/g, running G is our weighted circle operation: equal RG steps, a wall at the fixed point."> | In the variable 1/g, running G is our weighted circle operation: equal RG steps, a wall at the fixed point. `a3-flow-is-mult-add.svg` |
 | <img src="../topics/3__quantum/3_1__why-i/3_1_5__e-i-pi/3_1_5_1__asymptotic-safety/figures/a4-dimension-is-the-dial.svg" width="260" alt="Spacetime dimension minus two is the dial strength: the wall merges with the Gaussian point as d → 2."> | Spacetime dimension minus two is the dial strength: the wall merges with the Gaussian point as d → 2. `a4-dimension-is-the-dial.svg` |
 | <img src="../topics/3__quantum/3_1__why-i/3_1_5__e-i-pi/3_1_5_1__asymptotic-safety/figures/a5-einstein-hilbert-flow.svg" width="260" alt="The real (Einstein–Hilbert) flow: every trajectory spirals out of one fixed point, then runs to classical gravity."> | The real (Einstein–Hilbert) flow: every trajectory spirals out of one fixed point, then runs to classical gravity. `a5-einstein-hilbert-flow.svg` |

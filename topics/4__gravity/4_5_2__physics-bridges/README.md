@@ -4,8 +4,8 @@
 
 > **Names:** some words or symbols on this page (fused, wall, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-**Nov 28 2026. Not versioned, not proved in Lean.** Asked for by Brennan on a voice call, after asking whether superstring
-theory and M-theory are built on the round 36 result: "For these overlaps, I'd like to show the bridges between the different theories."
+**Nov 28 2026. Not versioned, not proved in Lean.** Question: do superstring theory and M-theory build on the
+round 36 result, and where they overlap, what are the bridges between the different theories?
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **9 of 9 pass** (about 100 s; numpy, scipy, sympy),
 numbers in [`results.json`](results.json). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) pb1 to pb8.
@@ -149,7 +149,7 @@ is the octonion structure constants.*
 - **In 4D the same deformation exists.** Han (2011) and Fairbairn and Meusburger (2012) built q-deformed versions of the 4D EPRL spin
   foam from two copies of the quantum group at a root of unity. Their models converge, and there is evidence they describe gravity
   with a positive cosmological constant.
-- **Lead (the best one here, and the closest to the north star):** test whether the swap rule's face weight gives Han's 4D deformation
+- **Lead (the best one here):** test whether the swap rule's face weight gives Han's 4D deformation
   the way it gives Turaev–Viro in 3D. Why it is worth it: it is the only bridge where the operation's own dial lands inside a working
   quantum gravity, and 4D is where the open question lives. What the operation doesn't set: the Immirzi parameter, and why 4D Einstein
   gravity isn't renormalisable.
@@ -171,7 +171,7 @@ after N ticks when kᴺ = 1.*
   breaks no local law. Theories that make a preferred time fundamental, Einstein-aether and Hořava gravity, are now pinned by the
   neutron-star merger GW170817: gravity's speed matches light's to about 1 part in 10¹⁵ (Oost, Mukohyama and Wang 2018; Gümrükçüoğlu,
   Saravani and Sotiriou 2018). Nothing in the axioms needs such a frame.
-- The clock thread is still running separately and will report on the wrapped-clock idea; this round doesn't pre-empt it.
+- The wrapped-clock idea is studied separately, in the time study ([4.4](../4_4__time-study/)); this round doesn't pre-empt it.
 
 ## 7. Mirrors: Pin±, Hořava–Witten walls and the Klein glide
 
@@ -215,7 +215,7 @@ with no fixed point (the Klein glide) makes no walls, but flips the hand of matt
 - Hypercharge is normalised as Q = T3 + Y, so X = 5(B − L) − 4Y; other papers write the same symmetry with Y rescaled.
 - B1 uses explicit 32 × 32 gamma matrices and finds the charge-conjugation matrix numerically; B3 builds E8's roots in the usual
   D8 + half-integer form; B5 is exact in sympy; B6 uses Cayley–Dickson octonions and a step of 10⁻³.
-- Literature checked this session: García-Etxebarria–Montero's abstract, Braun–He–Ovrut–Pantev's abstract and follow-ups, Loginov's
+- Literature checked for this round: García-Etxebarria–Montero's abstract, Braun–He–Ovrut–Pantev's abstract and follow-ups, Loginov's
   Englert-type paper, Fairbairn–Meusburger's abstract, the GW170817 bounds on Einstein-aether and Hořava gravity, and summaries of
   Witten 1981. Other citations are textbook and weren't re-fetched.
 
@@ -226,7 +226,7 @@ with no fixed point (the Klein glide) makes no walls, but flips the hand of matt
 
 ## Sources
 
-Checked this session:
+Checked for this round:
 - I. García-Etxebarria and M. Montero, "Dai–Freed anomalies in particle physics", JHEP (2019): [arXiv:1808.00009](https://arxiv.org/abs/1808.00009v1)
 - V. Braun, Y.-H. He, B. Ovrut and T. Pantev, "A Heterotic Standard Model" (2005): [arXiv:hep-th/0501070](https://ar5iv.arxiv.org/html/hep-th/0501070)
 - E. K. Loginov, "Englert-type solutions of d = 11 supergravity": [arXiv:1307.0097](https://arxiv.org/pdf/1307.0097)

@@ -5,7 +5,7 @@
 ## What this is
 
 log y for every fraction y > 0, as a number made of brackets of fractions, from one series with no case split:
-past 2, below 1, anywhere. Brennan, Dec 12, 2026: "log past 2". Status: working. Parent:
+past 2, below 1, anywhere. Started Dec 12, 2026, to take log past 2. Status: working. Parent:
 [9.2.5.4 Limits](../README.md); the earlier log(1 + x), 0 ≤ x ≤ 1, is on
 [9.2.5.4.1](../9_2_5_4_1__exp-log-cos/README.md). Lean:
 [`Lean_9_2_5_4_6__Log.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_6__Log.lean),

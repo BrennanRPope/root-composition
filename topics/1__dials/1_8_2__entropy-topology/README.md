@@ -6,7 +6,7 @@
 
 **Nov 27 2026.** Part of Root Composition Theory, built on Fused Hyperoperation Algebra. Follows
 [entropy-knots](../1_8_1__entropy-knots/README.md), which found that knot type can't tell a stable orbit from its unstable
-twin. Asked for by Brennan on Nov 27 ("Yes" to "Should I look into it as a new task, starting with the Conley index?"):
+twin. Question (Nov 27), starting with the Conley index:
 does topology beyond knot type (the Conley index, Lefschetz and Nielsen fixed-point counts, Shub's entropy conjecture)
 help find zeros or stable orbits, using the dials first?
 

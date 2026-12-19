@@ -2,9 +2,9 @@
 
 **What this is.** The rule that Root Composition Language (the proof moves and the fields they read) never depends on a real-number type (no Mathlib ℝ or ℂ, no Float), and the check that enforces it on every build. Limits are built as nested intervals of fractions, so real numbers appear only as those brackets; and since the core library cannot import Mathlib at all, the check mainly guards against Float and against Mathlib arriving later. Status: on, every push. Parent: [the proof language, page 9.2.5](../topics/9__reviews/9_2_5__proof-moves/README.md); the check lives in [lean-library/Check.lean](../lean-library/Check.lean) and its to-do list in [lean-library/tools/real_free_known.txt](../lean-library/tools/real_free_known.txt).
 
-## His words (Brennan, Dec 14, 2026)
+## The rule (Dec 14, 2026)
 
-"I want to make sure that we don't have any real number dependencies in root composition language." "And I want to make that something that happens all the time for every single build."
+Root Composition Language has no real-number dependencies, and this is checked on every single build, not once.
 
 ## What is checked
 

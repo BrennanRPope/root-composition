@@ -4,7 +4,7 @@
 
 > **Names:** some words or symbols on this page (twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Nov 27 2026. Not versioned, not proved in Lean. Follows round 27 (`../4_2_5_23__round27/`), on the stream Brennan merged with the prior-art audit ("Please merge this work as well"). Checks: `checks.py` → `checks_output.txt` (**4 / 4 pass**, exact, sympy, plus one number check), results in `results.json`. Picture: `figures.py` → `figures/f35`. Colour key: **blue = closed slices (the operation's 3-spheres), green = flat, orange = open, red = where q = Λ/3, grey = reference**.*
+*Nov 27 2026. Not versioned, not proved in Lean. Follows round 27 (`../4_2_5_23__round27/`), on the stream merged with the prior-art audit. Checks: `checks.py` → `checks_output.txt` (**4 / 4 pass**, exact, sympy, plus one number check), results in `results.json`. Picture: `figures.py` → `figures/f35`. Colour key: **blue = closed slices (the operation's 3-spheres), green = flat, orange = open, red = where q = Λ/3, grey = reference**.*
 
 Round 27 left one open, testable item: if matter's resting slices must be the operation's 3-spheres, space is closed (Ω_k < 0), which the next surveys can decide. This round asks whether anything in the axioms forces that, which would make closed space a real prediction. It also takes the audit's candidate C4: does the operation fix a spin–twist coupling different from Einstein–Cartan's, testable against the 10⁻³¹ GeV torsion bounds?
 

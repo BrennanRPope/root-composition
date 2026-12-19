@@ -2,7 +2,7 @@
 
 **Tree [0.4.4.5.1-S](../../../../../docs/TREE.md)** · solid · 0 Trunk: the operation › 0.4 The landscape of fused laws › 0.4.4 The operation at more levels › 0.4.4.5 Gain and lose · result and bound (C138, C139) · names: [collisions](../../../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Dec 8, 2026 (math channel, on a voice call): "Build an algebra where the pull varies by position." It follows
+Goal (Dec 8, 2026): build an algebra where the pull varies by position. It follows
 [0.4.4.5](../README.md), where one knob (the square of the newest unit) decides whether a dimension can be lost, and
 in a frame that knob is the pull.
 

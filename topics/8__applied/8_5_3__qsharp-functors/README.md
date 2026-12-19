@@ -5,7 +5,7 @@
 > **Names:** some words or symbols on this page (fused, rung) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **Nov 26 2026.** Part of Root Composition Theory (repo: root-composition).
-Asked for by Brennan (his "Yes." to mapping Q#'s operation forms onto our shapes). Ideas from the voice call, tested
+Question: how do Q#'s operation forms map onto our shapes? Three ideas, tested
 here as hypotheses: single-qubit operations live on the 3-sphere S³, Adjoint is the "mirror point", and Controlled
 acts on one Hopf fiber.
 
@@ -109,7 +109,7 @@ order. C: the gates that are their own Adjoint lie on the sphere of i's.*
 
 **Adjoint = ∘ₖ inverse = x̄.** Solve x ∘ₖ y = 0: y = −(1 + kx)⁻¹x. On the gate sphere, (1 + kx)⁻¹ is the conjugate of
 1 + kx, and the size condition 2·Re x = −k|x|² turns this into **y = x̄** for every k. Its lift is U† (A1). So the
-voice-call idea "Adjoint is the inverse" is our ∘ₖ inverse exactly.
+idea "Adjoint is the inverse" is our ∘ₖ inverse exactly.
 
 **It is a mirror, not the opposite point.** x ↦ x̄ keeps the real axis and reverses the three imaginary directions:
 a reflection of R⁴ (determinant −1) whose only fixed gates are 1 and −1 (A2). The antipode −U is something else: it
@@ -218,8 +218,8 @@ commutator. **Already known:** first-order Trotter error. **New here:** that it 
 
 ## 8. The k³ and k⁴ error terms: corner terms, not rungs
 
-Brennan asked whether the higher Trotter error terms (the price of splitting a Hamiltonian into steps) match our rungs
-or our corner terms. **Corner terms.**
+Do the higher Trotter error terms (the price of splitting a Hamiltonian into steps) match our rungs
+or our corner terms? **Corner terms.**
 
 ![Weights on the cube's slabs](figures/fig10-trotter-weights-live-on-the-cubes-slabs.png)
 
@@ -274,7 +274,7 @@ simplex). **Status: proved and checked; corner terms yes, rungs no.**
 
 ## 9. Next to the ZX-calculus
 
-Brennan's aim (from the call): if there is a framework for quantum computing that does not already exist, it might
+The aim: if there is a framework for quantum computing that does not already exist, it might
 make things simpler. The ZX-calculus is the existing graphical language for simplifying circuits, so the test is
 where ours matches it, where it adds nothing, and where it does better.
 
@@ -338,7 +338,7 @@ The other checks compare exact identities and already agree to about 1e-15, so p
 1. **The dial k as the knob between Hamiltonians and gates (sections 1, 7 and 8).** Tested: the whole Trotter error
    series is corner terms on the cube (orderings weighted by descents, one weight per slab), not rungs. It is known
    math in a new picture. What would make it a real lead is section 9's open point: a circuit rewrite system that
-   carries these error terms along, which ZX does not have. Worth trying only if Brennan wants the applied direction.
+   carries these error terms along, which ZX does not have. Worth trying only if the applied direction is taken up.
 5. **ZX comparison (section 9).** A dictionary, not a simplification: same gate counts in every tested circuit.
 2. **Controlled as "multiply by a corner projector" (sections 4 and 5).** Worth following for its reach, not for new
    physics. It says which algebraic facts any "controlled" construction needs (e·e = e for distributing, e† = e for
@@ -379,4 +379,3 @@ The other checks compare exact identities and already agree to about 1e-15, so p
 - Microsoft, Q# language documentation: functors Adjoint and Controlled, specializations `adjoint invert`, `adjoint self`, `controlled distribute`.
 
 Page: [index.html](index.html) (slug e7fc20f4-1f9e-4a5e-bdfa-fffe89815177, version 1795656952-2106).
-Not yet pushed to the repo (BrennanRPope/root-composition): the repo thread does that.

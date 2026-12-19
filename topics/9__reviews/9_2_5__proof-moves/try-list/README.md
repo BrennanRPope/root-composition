@@ -8,4 +8,4 @@ Measures the odds behind the try list (moves likely to work at the top, unlikely
 
 Status: follows its parent page, 9.2.5 (working). The write-up lives on the [parent page](../README.md); the saved output here is [`try_list_output.txt`](try_list_output.txt).
 
-This README is here so the folder can stand on its own as a section if it is ever split off (Brennan, Dec 10, 2026).
+This README is here so the folder can stand on its own as a section if it is ever split off (README rule, Dec 10, 2026).

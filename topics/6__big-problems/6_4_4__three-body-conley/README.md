@@ -7,7 +7,7 @@
 **Nov 27 2026.** Part of Root Composition Theory, built on Fused Hyperoperation Algebra. Follows
 [entropy-topology](../../1__dials/1_8_2__entropy-topology/README.md), which found that the Conley index tells a stable orbit from its
 unstable twin where knot type can't, in the logistic, standard and Hénon maps, and graded "test it on a three-body
-return map" as worth following (high). Asked for by Brennan on Nov 27 ("Yes" to that follow-up).
+return map" as worth following (high). This page is that follow-up.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **21 of 21 pass** (numpy, sympy, gcc;
 a few seconds; it reads the saved JSON and recomputes the key numbers live); section 8 adds
@@ -221,7 +221,7 @@ x = tanh(μ/2), by velocity addition. Right: the index is the product of the pai
 - **E2.** For an elliptic pair with angle θ, x = tan(θ/2) and the n-th iterate is x ∘ x ∘ … ∘ x in the axioms
   (x + y)/(1 − xy), our two-dial law at k = 0, d = +1. For a hyperbolic pair with log-multiplier μ, x = tanh(μ/2)
   composes by (x + y)/(1 + xy), d = −1 (velocity addition, rapidities adding). This is the jet: the multipliers are the
-  derivative of the return map, as Brennan's frame-dragging note asks for in place of plain velocity addition.
+  derivative of the return map, as the frame-dragging note asks for in place of plain velocity addition.
 - **E3.** The index factor of a pair is sign(2 − τ) = sign(4R), and R = x²/(1 + x²) > 0 (elliptic) or
   −x²/(1 − x²) < 0 (hyperbolic): the factor is the sign of the pair's determinant dial d.
 

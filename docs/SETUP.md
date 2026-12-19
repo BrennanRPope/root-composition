@@ -114,7 +114,7 @@ bash lean-library/build.sh
 
 It runs `lake build` (Lake comes with Lean), which compiles the library into `lean-library/build/` (which git ignores)
 in the order the imports set. Only the files that changed since the last build, and the files that import them, are
-compiled again (Dec 18, 2026, Brennan: "And build incrementally"): the first build takes a few minutes, a build with
+compiled again (incremental builds, Dec 18, 2026): the first build takes a few minutes, a build with
 nothing changed takes seconds, and a change deep in the library rebuilds what stands on it. It then runs `Check.lean`
 every time, changed or not, which fails if any theorem uses `sorry` or an axiom beyond Lean's standard three, if a
 library file is not imported by `FusedAlgebra.lean`, or if the no-real-numbers or choice checks fail, and writes the

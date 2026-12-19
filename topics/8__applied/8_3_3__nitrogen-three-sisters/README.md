@@ -4,7 +4,7 @@
 
 Nov 25, 2026 · Brennan Pope
 
-> Copied into the repo on Nov 29, 2026 from Brennan's page on claude.ai, so it can be read without access to that page. Written Nov 25, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. The page's interactive pictures (3) aren't copied; a line in brackets marks where each one was.
+> Copied into the repo on Nov 29, 2026 from the author's earlier web page, so it can be read without access to that page. Written Nov 25, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. The page's interactive pictures (3) aren't copied; a line in brackets marks where each one was.
 
 ## The short answer
 
@@ -28,9 +28,9 @@ The factory and the bacteria make the same product, ammonia, from the same air. 
 
 Biology is not free. The plant pays in sugar from photosynthesis, measured as grams of carbon burned per gram of nitrogen fixed. Cowpea nodules used 3.11 and lupin nodules 6.58 ([Layzell et al. 1979](https://pmc.ncbi.nlm.nih.gov/articles/PMC543385)). An isotope method gave 2.5 to 4 ([Warembourg & Roumet 1989](https://link.springer.com/doi/10.1007/BF02202585)). A whole-plant soybean model gives 4.13, which costs the crop about 27% of its grain yield against a plant fed soil nitrogen ([Holland et al. 2023](https://lab.igb.illinois.edu/long/sites/lab.igb.illinois.edu.long/files/2023-09/New%20Phytologist%20-%202023%20-%20Holland.pdf)).
 
-&#91;embedded content: IFA 2009; Layzell et al. 1979; Warembourg & Roumet 1989; Holland et al. 2023 · converted by Claude at 38.9 kJ per g of carbon as sugar\]
+&#91;embedded content: IFA 2009; Layzell et al. 1979; Warembourg & Roumet 1989; Holland et al. 2023 · converted here at 38.9 kJ per g of carbon as sugar\]
 
-Converted to the same unit, the legume spends roughly 2 to 7 times the best factory's energy per kilogram of nitrogen. That sugar came from sunlight, and photosynthesis loses most of the light along the way, which is the sibling photosynthesis thread's subject. So the honest reading of "low energy" is low temperature and low energy per step, not low energy in total. The factory's floor and the ATP-only figure are approximate: the first is read off the IFA chart, and the second is my estimate at about 50 kJ per ATP.
+Converted to the same unit, the legume spends roughly 2 to 7 times the best factory's energy per kilogram of nitrogen. That sugar came from sunlight, and photosynthesis loses most of the light along the way, which is the subject of the sibling photosynthesis page. So the honest reading of "low energy" is low temperature and low energy per step, not low energy in total. The factory's floor and the ATP-only figure are approximate: the first is read off the IFA chart, and the second is my estimate at about 50 kJ per ATP.
 
 ## Why soil temperature is enough
 
@@ -63,7 +63,7 @@ The stepwise cost is n + Σxᵢ. So the time saved by splitting is every pair, t
 
 **The eight-step cycle.** In the Lowe–Thorneley scheme the enzyme passes through states E₀ to E₈, each holding one more electron and proton on its iron–molybdenum cofactor. At E₄, the "Janus" state, N₂ binds and two hydrides leave as H₂, which is why one H₂ is always lost ([Lukoyanov et al. 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5024552)). Holding those partial states is the whole trick: the identity above only works if each intermediate waits safely for the next electron.
 
-**Leaks compound the other way.** Early states can also fall back by releasing H₂. If each step leaks with chance qᵢ, the chance of getting all the way round is ∏(1 − qᵢ), and the chance of failing is q₁ + q₂ − q₁q₂ for two steps. That is mult-add with the signs flipped, the same compounded-loss pattern the photosynthesis thread is tracing in the Z-scheme.
+**Leaks compound the other way.** Early states can also fall back by releasing H₂. If each step leaks with chance qᵢ, the chance of getting all the way round is ∏(1 − qᵢ), and the chance of failing is q₁ + q₂ − q₁q₂ for two steps. That is mult-add with the signs flipped, the same compounded-loss pattern the photosynthesis page traces in the Z-scheme.
 
 ## The Three Sisters as a system
 
@@ -93,7 +93,7 @@ Two pictures carry the whole argument: a staircase beside a mountain, and one mu
 
 The staircase also closes on itself. E₈ hands off two ammonia and is E₀ again, so on paper the cycle is a closed loop of eight steps, the same shape as any catalytic cycle.
 
-&#91;embedded content: drawn by Claude · two readings of one cube\]
+&#91;embedded content: diagram · two readings of one cube\]
 
 Read on the left, each step's slowdown factor is an edge. Step by step costs the blue corners; a single leap costs the whole box, and the grey corners are what splitting saves. Read on the right, each axis is one sister present or absent. Trials so far grew the bottom layer (each crop alone) and the top corner (all three). The cross term lives in the middle layer, the three pairs, which is why it hasn't been measured.
 
@@ -106,7 +106,7 @@ Every piece of physics here is known; what mult-add adds is one picture that tie
 | Legumes spend more total energy per kg N than factories; "low energy" means low temperature | Known in the carbon-cost literature; the side-by-side unit conversion is mine | High: it corrects the starting assumption |
 | Barriers add, rates multiply (Arrhenius as the log of mult-add) | Textbook, and already in the crawl map | Low as news, useful as glue |
 | Savings from splitting = the cross terms of the mult-add expansion | The physics is known: stepwise catalysis, and the energy span model of Kozuch and Shaik (from memory, not opened). I found no one framing it as cube corners | Medium: a clean geometric picture, not a research result |
-| Leaks compound as sign-flipped mult-add, same as Z-scheme losses | Known probability of steps in series | Low, but it links to the photosynthesis thread |
+| Leaks compound as sign-flipped mult-add, same as Z-scheme losses | Known probability of steps in series | Low, but it links to the photosynthesis page |
 | Three Sisters synergy as the cross term ab, tested like Bliss independence | Bliss is standard in pharmacology; I found no Three Sisters study that measures it | Medium: a real, testable question with no data yet |
 | The full experiment is the mult-add cube | Known as a 2³ factorial design in experiment planning | Low as news, but it explains why the data are missing |
 

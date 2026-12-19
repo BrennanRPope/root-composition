@@ -2,8 +2,8 @@
 
 **Tree [4.4.2.5-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study
 
-**Not versioned, not proved in Lean, not pushed.** Brennan, Nov 28: "I was hoping for a bit more quantum", then "Yes" to
-this round. Follows `../` (1 + k·A = exp(−k·E·t/ħ)) and `../4_4_2_8__sign/`.
+**Not versioned, not proved in Lean.** Nov 28: a round asking how much more quantum physics the one equation gives.
+Follows `../` (1 + k·A = exp(−k·E·t/ħ)) and `../4_4_2_8__sign/`.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **7 of 7 pass** (seconds; numpy, scipy, sympy).
 Numbers in [`results.json`](results.json). Picture: [`figures.py`](figures.py) → [`figures/qt1_more_quantum.png`](figures/qt1_more_quantum.png).
@@ -57,7 +57,7 @@ Boltzmann curve (green).*
 | Half a Euclidean turn maps one side of a horizon to the other | known | Bisognano–Wichmann 1975 |
 | Reading all three through the one equation with −1/k as the shared centre: closing the helix, adding from −1/k, and the far side as half a turn round −1/k | **new here** (a reading) | tested here; not lit-checked beyond the pieces above |
 
-Every result here is known quantum physics, reproduced from the one equation. What's his is that they all read off the same
+Every result here is known quantum physics, reproduced from the one equation. What is new here is that they all read off the same
 picture: the helix round the axis −1/k.
 
 ## Does it open a lead?

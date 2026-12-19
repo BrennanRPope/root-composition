@@ -6,11 +6,10 @@
 
 Page: [index.html](index.html)
 
-*Nov 26 2026.* Part of Root Composition Theory (repo: root-composition). Asked for by Brennan:
-"I'd like similar surveys for the other dials as well", after the shape-dial survey ("a survey of all of our laws that
-we've proven to see if the shape dial is able to move from one to another ... really all of them", then "check all laws
-using the shape dial to see if a new law emerges and what it might be for", and "add a polishing step to all of our
-methods, as long as it doesn't take too much effort from the computer"). This page does the same for **q, the order
+*Nov 26 2026.* Part of Root Composition Theory (repo: root-composition).
+One of a set of dial surveys modelled on the shape-dial survey: run every law proven so far through the dial to see
+whether it moves one law into another, check whether a new law emerges and what it might be for, and add a cheap
+polishing step to each method. This page does the same for **q, the order
 dial** (or ħ, with q = e^{iħ}): two moves obey yx = q·xy, the swap gap is an oriented area (the holonomy ω, a reading),
 and q = 1 is commutative.
 

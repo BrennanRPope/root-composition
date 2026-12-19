@@ -2,15 +2,14 @@
 
 **Tree [5.3.1-S](../../../docs/TREE.md)** · solid · 5 Fields, matter, heat, flow › 5.3 Fluids and vortices
 
-Asked by Brennan (voice call, after a walk). In his words, cleaned: he wants to treat spacetime, "the environment for
-these calculations", as a fluid, so that "the fluid itself becomes the substrate for calculations to sit on top of",
-and not only a fluid but "a turbulent fluid, and your regular calculations can be simple because the turbulent fluid
-stuff is all part of the context or the environment." He said the core operation needs "meat on the bone", something
-actually new: "not only a new lens, the ultimate lens", where "all of math could have a look through this lens and be
-made simpler." He called this more exciting than the north star.
+The question: can spacetime, the environment for these calculations, be treated as a fluid, so that the fluid itself
+becomes the substrate for calculations to sit on top of? And not only a fluid but a turbulent one, so that regular
+calculations can stay simple because the turbulence is part of the context or environment. The aim is to give the core
+operation something actually new: not only a new lens, but one through which much of mathematics could be made
+simpler.
 
 Status: settled, not an open lead. Three rounds, all reproducing known results; the credits are in each round's
-known-versus-new table. What is his is the one-dial reading: at its real setting the dial is the Cole–Hopf trick, and
+known-versus-new table. What is ours is the one-dial reading: at its real setting the dial is the Cole–Hopf trick, and
 at its imaginary setting it is a superfluid whose vortex tangles, blurred, flow like an ordinary fluid. The lead named
 at the end of round 1 (stretching Cole–Hopf) closed in round 2, and round 3 found nothing beyond known quantum
 turbulence.
@@ -57,12 +56,12 @@ show exactly where. Either way it is a sharp test.
 | Averaging turbulence usually adds unknown terms | known (closure problem) | Reynolds 1895; Falkovich, Gawędzki, Vergassola, Rev. Mod. Phys. 73, 913 (2001) |
 | Velocity addition is the operation; speed limit at −1/k | already in the repo | `time-study/tilt` (K28, U14); acoustic metric as the river in `gravity-from-theory/spinning-river`; Unruh T as the operation's flow in `gr-bridges` (J2) |
 | Dial as a field k(x) = −1/c(x); horizon where flow hits −1/k; κ = c·|d(1 + k·v)/dx| | new reading (this round) | Test 2 |
-| The operation commutes with averaging over a correlated background in its log coordinate | known math (cumulant expansion of products of random factors, R. Kubo, J. Phys. Soc. Japan 17, 1100, 1962), his framing | Test 3 |
+| The operation commutes with averaging over a correlated background in its log coordinate | known math (cumulant expansion of products of random factors, R. Kubo, J. Phys. Soc. Japan 17, 1100, 1962), our framing | Test 3 |
 | Cole–Hopf linearises Burgers | known | E. Hopf, Comm. Pure Appl. Math. 3, 201 (1950); J. D. Cole, Q. Appl. Math. 9, 225 (1951) |
 
-Honest summary of what is his: the idea of spacetime as a fluid substrate is well established in physics. The idea
+Honest summary of what is ours: the idea of spacetime as a fluid substrate is well established in physics. The idea
 that a turbulent background can be folded into a few effective numbers is old (eddy viscosity), and so is the warning
-that this usually fails (closure). What is his is the specific reading through the operation: the dial as a field, the
+that this usually fails (closure). What is ours is the specific reading through the operation: the dial as a field, the
 horizon as −1/k, and the operation's log coordinate as the place where turbulence drops out.
 
 ## Test 2: the operation on a flowing fluid
@@ -118,9 +117,9 @@ equations Cole–Hopf can't, and in 2D find exactly where vorticity breaks it. T
 
 # Round 2: does the dial take Cole–Hopf past Burgers? (Nov 29, 2026)
 
-Brennan said yes to this test. On the call he said this feels like the first time the work is "our own math" rather
-than organizing everyone else's, while knowing it may turn out to be an independent rediscovery. So this section is
-careful about what is known.
+This test could be the first piece of the work that is the project's own mathematics rather than an organization of
+known results, though it may turn out to be an independent rediscovery. So this section is careful about what is
+known.
 
 ## The result in plain words
 
@@ -149,7 +148,7 @@ It is a bridge to known physics, not yet anything new.
 | Imaginary "viscosity" turns it into Schrödinger; fluid swirl only at zeros, quantised | known | E. Madelung, Z. Phys. 40, 322 (1927); Onsager 1949; R. P. Feynman, Prog. Low Temp. Phys. 1, 17 (1955) |
 | Smooth swirl from two potentials; two-component wave functions for real fluids | known | Clebsch 1859; Chern, Knöppel, Pinkall, Schröder, Weißmann, "Schrödinger's Smoke", ACM Trans. Graph. 35(4) (2016) |
 | Classical turbulence from tangles of quantised vortices | known | Vinen 1957; Barenghi, Skrbek, Sreenivasan, PNAS 111 suppl. 1, 4647 (2014) |
-| All of the above as settings of one dial: k* = −λ/(2ν) real gives Cole–Hopf, imaginary gives the superfluid, and the operation's −1/k point is the viscous scale 2ν/λ | his framing, nothing new predicted | this round |
+| All of the above as settings of one dial: k* = −λ/(2ν) real gives Cole–Hopf, imaginary gives the superfluid, and the operation's −1/k point is the viscous scale 2ν/λ | our framing, nothing new predicted | this round |
 
 ## The checks
 
@@ -179,7 +178,7 @@ an effective viscosity set by the dial. Medium to heavy run.
 
 # Round 3: do tangled 2π vortices average into ordinary flow? (Nov 29, 2026)
 
-Brennan said "Run the turbulence test".
+Next, the turbulence test.
 
 ## The result in plain words
 
@@ -207,7 +206,7 @@ tangle would only firm up a known result, so I wouldn't spend heavy runs on it u
 | Superfluid vortices are quantised; the superfluid is the Gross–Pitaevskii (nonlinear Schrödinger) wave | known | Onsager 1949; Feynman 1955; Gross 1961; Pitaevskii 1961 |
 | Many quantised vortices, coarse-grained, behave like a classical fluid; effective viscosity ν′ | known | W. F. Vinen, Proc. R. Soc. A 240, 114 (1957); Barenghi, Skrbek, Sreenivasan, PNAS 111 suppl. 1, 4647 (2014); Walmsley and Golov, PRL 100, 245301 (2008) |
 | Same-sign vortex clusters in 2D superfluids merge and form big clusters (Onsager vortices) | known | Gauthier et al., Science 364, 1264 (2019); Johnstone et al., Science 364, 1267 (2019) |
-| That superfluid as the operation's lift at the imaginary dial | his framing, nothing new predicted | rounds 2 and 3 |
+| That superfluid as the operation's lift at the imaginary dial | our framing, nothing new predicted | rounds 2 and 3 |
 
 ## The check
 
@@ -233,7 +232,7 @@ of the blur, so both sides pass through the same coarse-graining.
 ## Where the fluid-substrate direction stands
 
 1. The operation on a flow reproduces sonic black holes (known physics, new reading).
-2. A turbulent setting keeps the operation simple for things that compose by the operation (known math, his lens).
+2. A turbulent setting keeps the operation simple for things that compose by the operation (known math, our lens).
 3. The operation's log move is Cole–Hopf, at dial −(nonlinearity)/(2 × viscosity); swirl is the wall (known).
 4. The imaginary dial is a superfluid whose vortex tangles, blurred, act like an ordinary fluid with a small
    viscosity (known, reproduced roughly).

@@ -1,9 +1,9 @@
 # Analogy grades: when a likeness between two fields is real
 
-Brennan, Dec 16, 2026 (evening): he floated "metaphorical analysis", finding patterns among unlike things to find what
-is underneath, and a "property theory" where "an element of the set is only defined by its properties", "a lot like
-pattern matching in C#"; "they kind of go hand in hand"; "Views and shapes". Then "Add both", for this page and the
-entries in [INTUITIONS.md](INTUITIONS.md).
+Two ideas came up together on Dec 16, 2026: analogy analysis, finding patterns among unlike things to find what is
+underneath, and a property theory in which an element of a set is defined only by its properties, much like pattern
+matching in C#. The two go hand in hand, as views and shapes. This page carries the first; the
+entries in [INTUITIONS.md](INTUITIONS.md) carry both.
 
 This page gives a test for any remark in the repo that one thing "looks like" another, including the cross-field naming
 rule (a move's name should match its name in maths, physics, computing and graphics). It is known mathematics put to a
@@ -37,7 +37,7 @@ which way properties may be carried, and so which borrowed results may be used.
 
 ## Properties first (the other face)
 
-His "an element ... only defined by its properties" is the other side of the same test. Put things in rows and
+The idea that an element is defined only by its properties is the other side of the same test. Put things in rows and
 properties in columns; a set of things and the set of properties they share fix each other (a Galois connection). The
 repo's rule that a number system can come in only if it groups is one column of such a table. A C# property pattern
 (`x is { Divides: true }`) picks the rows that match, which programmers call structural typing, as opposed to nominal

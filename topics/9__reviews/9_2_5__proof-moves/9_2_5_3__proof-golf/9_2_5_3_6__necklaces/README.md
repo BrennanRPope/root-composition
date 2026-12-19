@@ -12,7 +12,7 @@ Fermat hole: [9.2.5.3.1](../9_2_5_3_1__fermat/README.md). Lean:
 [`Lean_9_2_5_3_6__Necklaces.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_6__Necklaces.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
-*Dec 11, 2026.* Brennan: "Do the necklaces".
+*Dec 11, 2026.* The next hole: counting necklaces.
 
 **The result.** Proved, globally, with no cases on p or a. It is the loops move's second use, in a proof that has
 nothing to do with the first (Euler's theorem on numbers; here, strings of beads). It is long: 81 lines against 19 for
@@ -63,8 +63,8 @@ loops step itself is the short part.
 - **yield period divides size**: two uses now, in two unrelated proofs (numbers under times a; strings under a spin), and the
   statement is general (any step on any set). Both proofs are longer than the ones they repeat. I think it is strong
   enough to promote, since it is a classic idea that two different proofs needed, and length is not the test
-  (Brennan, Dec 10: "why would you write it longer? This is a known idea"). **Promoted** the same evening, Dec 11, as
-  move-set version 1.1, under his Dec 10 rule (a real proof uses it, it is strong enough).
+  (a known idea earns a move even when a proof with it is longer). **Promoted** the same evening, Dec 11, as
+  move-set version 1.1, under the Dec 10 promotion rule (a real proof uses it, it is strong enough).
 - **yield prime divides binomial coefficient**: still a candidate at 2 uses. The necklaces show where it comes from (each middle layer is
   made of loops of p), but tying the two in Lean needs the count of strings with k black beads to be C(p, k), which
   isn't built.

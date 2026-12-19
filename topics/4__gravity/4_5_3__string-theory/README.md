@@ -12,7 +12,7 @@ Everything that makes string theory string theory (a 2D field theory on the worl
 
 Checks: `checks.py` → `checks_output.txt`, **36/36 pass** (numpy, sympy, scipy). Figures: `figures.py` → `figures/` (13 labeled PNGs). No Lean file this time: the checkable claims are numerical or symbolic facts about string spectra, not new algebra.
 
-Method (Brennan's rules): built from published work; anything beyond the sources is labeled *ours*. "Proved" below means proved in string perturbation theory unless it says otherwise.
+Method (the project's design rules, see [CONTRIBUTING.md](../../../CONTRIBUTING.md)): built from published work; anything beyond the sources is labeled *ours*. "Proved" below means proved in string perturbation theory unless it says otherwise.
 
 ---
 
@@ -141,7 +141,7 @@ Method (Brennan's rules): built from published work; anything beyond the sources
 - The fixed-angle check L7 evaluates the Veneziano amplitude between poles (α′s = n + 1/2) at t = −s/2; the slope −ln 2 is fitted, and approaches its limit slowly.
 - The GUE Monte Carlo (N2) is a sanity check at N = 3 with 200,000 samples; the exact statement is N1.
 - "Ours" placements (T5, T6, S1–S3 readings, L4–L6) are restatements of known mathematics in the repo's language; none is claimed as a discovery.
-- The literature survey is from my reading; I spot-checked the 2025 swampland review, the Kempf–Mangano–Mann paper and the Eberhardt–Gaberdiel–Gopakumar derivation this session. Other citations are textbook and weren't re-fetched.
+- The literature survey is from my reading; I spot-checked the 2025 swampland review, the Kempf–Mangano–Mann paper and the Eberhardt–Gaberdiel–Gopakumar derivation for this page. Other citations are textbook and weren't re-fetched.
 
 ## Known vs new
 
@@ -166,7 +166,7 @@ Method (Brennan's rules): built from published work; anything beyond the sources
 
 ## Sources
 
-Checked this session:
+Checked for this page:
 - Kempf, Mangano, Mann, "Hilbert space representation of the minimal length uncertainty relation", *Phys. Rev. D* 52, 1108 (1995): [arXiv:hep-th/9412167](https://arxiv.org/abs/hep-th/9412167)
 - Eberhardt, Gaberdiel, Gopakumar, "Deriving the AdS3/CFT2 correspondence", *JHEP* 02 (2020) 136: [arXiv:1911.00378](https://arxiv.org/abs/1911.00378)
 - Swampland conjectures review (2025): [arXiv:2509.02632](https://arxiv.org/abs/2509.02632); Obied, Ooguri, Spodyneiko, Vafa (2018); Ooguri, Palti, Shiu, Vafa (2018): [arXiv:1810.05506](https://arxiv.org/abs/1810.05506)

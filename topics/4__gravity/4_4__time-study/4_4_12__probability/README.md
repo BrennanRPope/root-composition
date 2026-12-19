@@ -2,7 +2,7 @@
 
 **Tree [4.4.12-X](../../../../docs/TREE.md)** · dead end, kept · 4 Gravity, spacetime, time › 4.4 The time study · also at 3.3
 
-**Not proved in Lean.** Follows `../4_4_3__shape/` and `../4_4_13__quantum/`. Brennan: "Test it": the
+**Not proved in Lean.** Follows `../4_4_3__shape/` and `../4_4_13__quantum/`. The
 shape round needed one outside input, "balanced for every observer" (vacuum), to cut a wave's 6 curvature pieces to the 2
 spin-2 ones. Does keeping probability at exactly 1, the quantum round's d = +1 setting, supply that input?
 
@@ -57,6 +57,6 @@ energy ≥ 0, so positive energy allows it; outside, some observer sees negative
 | Massless plane waves are null dust, T ∝ kk | known | textbook (null dust; Bonnor, Synge) |
 | Vacuum = balanced for every observer | known | Baez–Bunn 2005 |
 | GW and light travel together | known, observed | GW170817 (LIGO/Virgo, Fermi, 2017) |
-| Probability = 1 through the chain as the balance input | **his reading, tested: it isn't the input** | tally U18 |
+| Probability = 1 through the chain as the balance input | **a reading, tested: it isn't the input** | tally U18 |
 
 Not a unification. No new dial: d = +1 is one of the seven (k, d, p, t, r, q, s).

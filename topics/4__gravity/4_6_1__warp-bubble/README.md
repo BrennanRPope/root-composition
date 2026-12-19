@@ -4,9 +4,9 @@
 
 > **Names:** some words or symbols on this page (wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Asked by Brennan (voice call): "I'm interested in the [Alcubierre] warp bubble ... maybe we could help advance faster-than-light travel, or at least the idea of bending ... if there's a way to create artificial gravity, or to bend or create a warp drive, I would like to look into that." Then, on the same call: "is
-there a way to generate small wormholes, or is there some work that's already been done ...?" (he said yes to adding
-wormholes here).
+Questions: what can the theory say about the Alcubierre warp bubble, and about faster-than-light travel, or at least
+the bending of spacetime? Is there a way to create artificial gravity, or to bend space or build a warp drive? And is
+there a way to make small wormholes, or work already done on them? Wormholes are covered on this page too.
 
 Checks: `checks.py` → `checks_output.txt` (**26 of 26 pass**; sympy, numpy, scipy; reuses
 `../4_2_1__general-relativity/grtools.py`). Pictures: `figures.py` → `figures/` (9 figures). Lean: `lean/Lean_4_6_1__WarpWormhole.lean`

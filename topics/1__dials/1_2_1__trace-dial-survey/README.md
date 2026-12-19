@@ -4,15 +4,14 @@
 
 > **Names:** some words or symbols on this page (⊕, fused, rung, wall, Tsallis q) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-> **Renamed (Dec 18, 2026):** the k dial is now the **trace dial**, from Brennan's pick "Use number-system names": multiplying by ε (ε² = kε − d) has trace k and determinant d. On the line k is still one scaling about the wall −1/k, the homothety rate. Was: homothety dial; folder `1_2_1__homothety-dial-survey`.
+> **Renamed (Dec 18, 2026):** the k dial is now the **trace dial**, so that every dial has a number-system name: multiplying by ε (ε² = kε − d) has trace k and determinant d. On the line k is still one scaling about the wall −1/k, the homothety rate. Was: homothety dial; folder `1_2_1__homothety-dial-survey`.
 
 Page: [index.html](index.html)
 
-**Nov 26 2026.** Part of Root Composition Theory (repo: root-composition). Asked for by Brennan:
-"I'd like similar surveys for the other dials as well", after the shape-dial survey, whose ask was "a survey of all of
-our laws that we've proven to see if the shape dial is able to move from one to another", then "check all laws ... to
-see if a new law emerges and what it might be for", with "a polishing step ... as long as it doesn't take too much
-effort from the computer". This page turns the trace dial k (the circle operation a ∘ₖ b = a + b + k·ab) with the
+**Nov 26 2026.** Part of Root Composition Theory (repo: root-composition).
+One of a set of dial surveys modelled on the shape-dial survey: run every law proven so far through the dial to see
+whether it moves one law into another, check whether a new law emerges and what it might be for, and add a cheap
+polishing step to each method. This page turns the trace dial k (the circle operation a ∘ₖ b = a + b + k·ab) with the
 determinant dial d held at 0 and every other dial fixed.
 Checks: `checks.py` → `checks_output.txt`, **67 of 67 pass** (numpy, scipy, sympy, mpmath; about 2 seconds), including
 5 polish checks at 30 digits that cost **0.03 seconds in all**. Law list: `laws.py` → `laws.json`. Pictures:

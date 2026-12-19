@@ -5,10 +5,9 @@
 > **Names:** some words or symbols on this page (fused, rung) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **Nov 26 2026.** Part of Root Composition Theory (repo: root-composition).
-Asked for by Brennan on Nov 26: "we do have a way to deal with order in our model so I feel like we should utilize
-that ... I almost think the three body problem analysis we did was so much based on the other work that we forgot to
-look at how we could apply our own work fresh." And: "start with the most fundamental and work our way to the more
-derived." The sections below follow that order.
+The model has its own tools for order, and the earlier three-body analysis leaned mostly on other people's work. This
+page applies the project's own tools fresh, starting with the most fundamental and working up to the more derived.
+The sections below follow that order.
 
 Same family as `three-body/` and `three-body-word-formula/`: three equal bodies, zero angular momentum, all starting
 in a line; the 695 orbits Li and Liao published in 2017, with their words. Colour key in the pictures: **orange =
@@ -218,7 +217,7 @@ rerun with them yet.]*
 - **The 3-sphere (quaternions):** already tried on the hypersphere page; periods and stability came out no simpler.
 - **Higher rungs that do not commute:** no natural way was found to turn a three-body letter into a rung, so this was
   not tested.
-- **Path integrals split by winding class** (an idea from the call): the classes are exactly the words, and section 3
+- **Path integrals split by winding class**: the classes are exactly the words, and section 3
   shows their whole-number windings are fixed by the word. Weighting each class by a matrix needs a quantum
   three-body calculation, which this pass did not attempt.
 

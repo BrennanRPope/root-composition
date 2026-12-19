@@ -3,7 +3,7 @@
 **Tree [4.4.14-X](../../../../docs/TREE.md)** · dead end, kept · 4 Gravity, spacetime, time › 4.4 The time study
 
 **Not proved in Lean.** Follows `../4_4_9__g-dial/`, which found no dial fixes the entropy per area
-and that a step length only fits G. Brennan: "Test it": does the operation fix D, the number of states each step holds, the piece
+and that a step length only fits G. Question: does the operation fix D, the number of states each step holds, the piece
 that would turn this into a prediction of G?
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **7 of 7 pass** (seconds; numpy, sympy). Numbers in
@@ -74,7 +74,7 @@ ln 3/8π, which lands on the first D = 3 line.*
 | Testing area steps with LIGO–Virgo ringdowns | known | Foit–Kleban 2019; Agullo et al. 2021; Laghi et al. 2021 (no sign so far; not re-read here) |
 | Crystallographic restriction 1, 2, 3, 4, 6 | known | classical (Barlow, 19th century) |
 | Reading the operation at k = 1 as counting states | known math, the repo's framing | Tsallis composition; `../../4_5_1__bridges-study/` |
-| The chain's states per step set black-hole lines, not G | **his ask; this reading not lit-checked** | tally U21 |
+| The chain's states per step set black-hole lines, not G | **new here; this reading not lit-checked** | tally U21 |
 
 Not a unification. D was checked against the seven dials: it is none of them.
 

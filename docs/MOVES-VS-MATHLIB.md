@@ -5,16 +5,14 @@ register, `Lean_9_2_5__MoveExamples.lean`) against Lean core and Mathlib. For ea
 name in the source, a mark (**duplicate**: the same fact, already a lemma; **wrapper**: a thin layer over a built-in;
 **says more**: uses the operation, its dial k, or a picture Mathlib lacks) and, for duplicates and wrappers, a
 proposal: **keep as veneer** or **drop**. Then groups of specific moves that could merge into one general move.
-Nothing is dropped, renamed or merged here; each waits for Brennan's word. Status: proposals, Dec 12, 2026; brought up to date Dec 14, 2026 (79 moves, [below](#brought-up-to-date-dec-14-2026)). Parent:
+Nothing is dropped, renamed or merged here; each waits for the maintainer's approval. Status: proposals, Dec 12, 2026; brought up to date Dec 14, 2026 (79 moves, [below](#brought-up-to-date-dec-14-2026)). Parent:
 [9.2.5 Proof moves](../topics/9__reviews/9_2_5__proof-moves/README.md); review list: [MOVES-REVIEW.md](MOVES-REVIEW.md).
 
-*Dec 11, 2026, about 10:00 to 10:08 PM CT, on a call (relayed).* On apply: "this just doesn't seem very useful ... I
-hope that our other stuff's not like that, where it's just completely duplicating what's already in Lean." On the rule:
-"I think we need to draw the lines ... the names of the moves [in Mathlib] are actually better than the ones we've
-picked." Then: "I think we're creating a language here ... I'm not trying to reinvent. I might have some very thin
-veneers, and that might be okay. But at the same time, I don't wanna create like that one about apply, that was not a
-better name." And on shape: "I would like to try to make sure we're doing a good job making a function that will be
-useful, where the name makes sense, but the parameters are a little bit more open."
+*Why this check (Dec 11, 2026).* The move apply turned out to duplicate plain function application, which raised the
+question of how much of the language just duplicates what is already in Lean, and where Mathlib's names are better than
+the ones picked here. The line drawn: the project is creating a language, not reinventing one. A very thin veneer can
+be fine, but not one whose name is no better than Mathlib's, as with apply. And on shape: a move should be a useful
+function with a name that makes sense and parameters that are a little more open.
 
 ## The result
 
@@ -24,18 +22,18 @@ built-in; **22 say more**. Of the 68 duplicates and wrappers, the proposal is to
 RCL family and reads better; its doc comment names the Mathlib lemma it wraps). Seven groups of specific moves could
 merge into general moves with open parameters (below).
 
-**Done (Dec 12, 2026, his word: "Drop those that you choose"; then "You might need to rework the proofs already built
-in our moves").** 39 moves are dropped from the register. Four marked drop are kept after all, because each sits in an
-open merge proposal below and dropping it would settle that merge without him: yield composition monotone in both inputs (proposal 4), is end peaked
+**Done (Dec 12, 2026, with the maintainer's approval to drop the proposed moves and rework the proofs already built on
+them).** 39 moves are dropped from the register. Four marked drop are kept after all, because each sits in an
+open merge proposal below and dropping it would settle that merge before its review: yield composition monotone in both inputs (proposal 4), is end peaked
 and yield bound by end (proposals 2 and 3), and yield crossing (proposal 6). The register now holds 51 moves.
 
-**Settled (Dec 12 to 13, 2026, his review, one proposal at a time).** Proposal 1 merged ("Merge them") as **yield
+**Settled (Dec 12 to 13, 2026, maintainer review, one proposal at a time).** Proposal 1 merged as **yield
 weighted average on same side of line**; proposals 2 and 3 merged as **is unimodal** (peak or valley setting) and
-**yield bound by unimodal maximum**; proposal 4 not merged ("Keep both as they are"; the two do different things:
+**yield bound by unimodal maximum**; proposal 4 not merged (the two do different things:
 one is monotonicity, the other keeps [0, 1] on dial −1), and yield range was renamed **yield composition monotone in
-both inputs**, a veneer over `gcongr`; proposal 5 not merged ("Keep them apart"); proposal 6: yield crossing kept as
-its own move, renamed **yield zero crossing witness** and rebuilt on yield minimum witness ("Keep it, renamed");
-proposal 7: kept for powers only until a second curve uses it ("Keep it for powers"). Also merged: yield equal by
+both inputs**, a veneer over `gcongr`; proposal 5 not merged; proposal 6: yield crossing kept as
+its own move, renamed **yield zero crossing witness** and rebuilt on yield minimum witness;
+proposal 7: kept for powers only until a second curve uses it. Also merged: yield equal by
 shared point at every step into **yield equal by close points at every step**, as its gap-zero setting. The register
 holds 48 moves after the review.
 Core Lean has no Mathlib, so a dropped move's lemma stays in the library as an ordinary lemma, marked "Not an RCL
@@ -71,9 +69,9 @@ for numbers that are not negative; `List.Subperm.perm_of_length_le` does not exi
 `Finset.eq_of_subset_of_card_le`); `List.prod_join` is now `List.prod_flatten`. Names marked "(core Lean)" are in Lean
 itself.
 
-**Added since (Dec 13, 2026).** Brennan: "we got rid of a lot of the functions that were thin veneers, but I think we
-should consider wrapping some of the lean functions so our language is consistent". Six thin veneers over the Lean
-facts the proof language calls most, chosen by a use count and approved by him one at a time, each with its
+**Added since (Dec 13, 2026).** Many thin veneers had been dropped, but wrapping some Lean functions keeps the language
+consistent. Six thin veneers over the Lean facts the proof language calls most, chosen by a use count and approved one
+at a time, each with its
 settings: yield product keeps sign above zero, yield product monotone in one input, yield weak bound from strict
 bound, view as power with one factor split off, yield equal one from product with inverse, yield inverse keeps sign
 above zero. All are wrappers by this page's marks, kept on the veneer rule; the Lean and Mathlib names each covers
@@ -81,29 +79,27 @@ are on [9.2.5.5 Lean wrappers](../topics/9__reviews/9_2_5__proof-moves/9_2_5_5__
 
 ## Brought up to date (Dec 14, 2026)
 
-*Dec 14, 2026, on a call (relayed):* "Yeah, I feel like that's a little out of date, so we should probably just uh,
-check the what we've added since then." Then: "And taken away for that matter." So this section checks every move and
+*Dec 14, 2026.* The Dec 11 check had gone out of date, so this section checks every move and
 field added to the register since the Dec 11 check, by the same marks, and lists what has left. Nothing is dropped,
-renamed or merged by this section; every proposal waits for Brennan's word.
+renamed or merged by this section; every proposal waits for the maintainer's approval.
 
 **The short version.** The register holds **79 moves** now (90 on Dec 11). **41** were already checked on Dec 11, most
-of them under new names now (merged or renamed in his reviews and today's naming pass; the map is below). **38 are
-new.** Of the new ones, **6 are wrappers** (the Lean veneers he approved on Dec 13, over core Lean's fraction lemmas),
+of them under new names now (merged or renamed in the reviews and the Dec 14 naming pass; the map is below). **38 are
+new.** Of the new ones, **6 are wrappers** (the Lean veneers approved on Dec 13, over core Lean's fraction lemmas),
 **28 are the same fact as a Mathlib lemma but stated on our own numbers** and **4 say more**. Seven new structures
 carry fields; one of them, the corner height of `RisingFalling`, replaced a move.
 
 **Correction (Dec 14, 2026, same evening).** The first version of this section marked the 28 as duplicates (24) and
 wrappers (4) and proposed dropping three of them as moves in favour of Mathlib's names: yield log of product equal sum
 of logs (`Real.log_mul`), yield exp of log of fraction equal same fraction (`Real.exp_log`) and yield equal nonnegative
-numbers by equal positive powers (`pow_left_inj₀`). Brennan caught it (call, relayed): "let's be careful about that
-because I thought log of a product, exp of log, and equal numbers from equal powers all had real numbers as
-dependencies." Checked: ours do not use real numbers. The log move is stated for fractions x, y > 0 with log the
+numbers by equal positive powers (`pow_left_inj₀`). A review caught it: Mathlib's log of a product, exp of log and equal numbers from equal powers all have real numbers as
+dependencies. Checked: ours do not use real numbers. The log move is stated for fractions x, y > 0 with log the
 library's own series on brackets (`Lean_9_2_5_4_31__AreaLog.lean`); exp of log is stated for a fraction t > 0 and
 returns a bracket number (`Lean_9_2_5_4_32__ExpOfLog.lean`); equal powers is stated for bracket numbers x, y ≥ 0
 (`Lean_9_2_5_4_24__FractionPowers.lean`). It is Mathlib's versions that rest on real numbers: `Real.log_mul` and
 `Real.exp_log` are facts about ℝ, and `pow_left_inj₀` needs an ordered type with true equality, which our bracket
-numbers (equal up to ≈) are not. So taking Mathlib's name would swap a finite fact for a real-number one, which his
-finite rule (axioms resting "on our finite ... work ... as opposed to anything that requires continuous numbers")
+numbers (equal up to ≈) are not. So taking Mathlib's name would swap a finite fact for a real-number one, which the
+finite rule (axioms rest on the finite work, not on anything that requires continuous numbers)
 rules out. None of the three is a duplicate, and the three drop proposals are **withdrawn**. The same holds for every
 limits, areas and Γ move below, so they get their own mark, **our numbers**: the fact Mathlib proves on ℝ, proved here
 on bracket numbers, where Mathlib has no version. The Mathlib column names the real-number version, for the doc
@@ -111,8 +107,8 @@ comments' "Standard terms" lines, not as a replacement.
 
 Since then every build checks this: no move or field may reach real numbers, directly or through what it uses ([REAL-FREE.md](REAL-FREE.md)). The first run found none.
 
-Why this is different from Dec 11. The limits, areas and Γ moves were built our own way at his ask ("if we can do our
-own more efficient derivation it may be worth it"; "Limits also might rely on real numbers"). In this library each
+Why this is different from Dec 11. The limits, areas and Γ moves were built our own way on purpose: an own, more efficient
+derivation may be worth it, and Mathlib's limits rely on real numbers. In this library each
 one is the only version, and it is finite all the way down.
 
 ### New since Dec 11 (38)
@@ -121,16 +117,16 @@ Uses are the register's count of real proofs that call the move.
 
 | Move | Mark | Lean or Mathlib name (checked; for our numbers, Mathlib's real-number version) | Uses | Proposal | Why |
 |---|---|---|---|---|---|
-| yield product keeps sign above zero | wrapper | `Rat.mul_pos`, `Rat.mul_nonneg` (core Lean); Mathlib `mul_pos` | 155 | keep as veneer | Approved by him Dec 13. |
-| yield product monotone in one input | wrapper | `Rat.mul_le_mul_of_nonneg_left`, `_right` (core Lean); Mathlib `mul_le_mul_of_nonneg_left` | 141 | keep as veneer | Approved by him Dec 13. |
-| yield weak bound from strict bound | wrapper | `Rat.le_of_lt` (core Lean); `le_of_lt` | 54 | keep as veneer | Approved by him Dec 13. |
-| view as power with one factor split off | wrapper | `Rat.pow_succ` (core Lean); `pow_succ` | 45 | keep as veneer | Approved by him Dec 13. |
-| yield equal one from product with inverse | wrapper | `Rat.inv_mul_cancel`, `Rat.mul_inv_cancel` (core Lean) | 54 | keep as veneer | Approved by him Dec 13. |
-| yield inverse keeps sign above zero | wrapper | `Rat.inv_pos` (core Lean); Mathlib `inv_pos`, `inv_nonneg` | 55 | keep as veneer | Approved by him Dec 13. |
+| yield product keeps sign above zero | wrapper | `Rat.mul_pos`, `Rat.mul_nonneg` (core Lean); Mathlib `mul_pos` | 155 | keep as veneer | Approved Dec 13. |
+| yield product monotone in one input | wrapper | `Rat.mul_le_mul_of_nonneg_left`, `_right` (core Lean); Mathlib `mul_le_mul_of_nonneg_left` | 141 | keep as veneer | Approved Dec 13. |
+| yield weak bound from strict bound | wrapper | `Rat.le_of_lt` (core Lean); `le_of_lt` | 54 | keep as veneer | Approved Dec 13. |
+| view as power with one factor split off | wrapper | `Rat.pow_succ` (core Lean); `pow_succ` | 45 | keep as veneer | Approved Dec 13. |
+| yield equal one from product with inverse | wrapper | `Rat.inv_mul_cancel`, `Rat.mul_inv_cancel` (core Lean) | 54 | keep as veneer | Approved Dec 13. |
+| yield inverse keeps sign above zero | wrapper | `Rat.inv_pos` (core Lean); Mathlib `inv_pos`, `inv_nonneg` | 55 | keep as veneer | Approved Dec 13. |
 | yield equal by close points at every step | our numbers | `eq_of_forall_dist_le` (on ℝ) | 79 | keep | The equality test for our bracket numbers; Mathlib's real numbers get it from their construction. |
 | yield upper bound of limit by every lower bracket end | our numbers | `le_of_tendsto` | 19 | **merged** Dec 14 into yield bound of limit by every bracket end (side `below`) | A limit keeps a bound. |
 | yield lower bound of limit by every upper bracket end | our numbers | `ge_of_tendsto` | 20 | **merged** Dec 14 into yield bound of limit by every bracket end (side `above`) | The same action from the other side (upper or lower as a setting), as is unimodal took peak and valley. |
-| yield lower bound by reverse triangle | our numbers | `abs_norm_sub_norm_le`, `norm_sub_norm_le` | 0 | keep | Built at his word ("Do the reverse triangle"); pairs with the triangle move kept as a veneer on Dec 12. |
+| yield lower bound by reverse triangle | our numbers | `abs_norm_sub_norm_le`, `norm_sub_norm_le` | 0 | keep | Built on request; pairs with the triangle move kept as a veneer on Dec 12. |
 | yield equal area and sum of areas split at point | our numbers | `intervalIntegral.integral_add_adjacent_intervals` | 12 | keep | Only version in core Lean; Mathlib's name is long. |
 | yield area monotone in curve | our numbers | `intervalIntegral.integral_mono_on` | 6 | keep | Same. |
 | yield area equal by antiderivative | our numbers | `intervalIntegral.integral_eq_sub_of_hasDerivAt` | 10 | keep | The fundamental theorem of calculus; Mathlib's name reads worse. |
@@ -139,7 +135,7 @@ Uses are the register's count of real proofs that call the move.
 | yield equal area of sum and sum of areas | our numbers | `intervalIntegral.integral_add` | 1 | keep | Same as split at point. |
 | yield equal area of scaled curve and scaled area | our numbers | `intervalIntegral.integral_const_mul` | 1 | keep | Same. |
 | yield equal area of number curve and box heights by pointwise equal heights | our numbers | `intervalIntegral.integral_congr` | 3 | keep | Same. |
-| yield area under reciprocal equal log rise | our numbers | `integral_inv_of_pos` | 2 | keep | The geometric reading of log he asked for ("The more geometric proofs, the better"). |
+| yield area under reciprocal equal log rise | our numbers | `integral_inv_of_pos` | 2 | keep | The geometric reading of log, following the preference for geometric proofs. |
 | yield equal area under reciprocal by scaling both ends | our numbers | `intervalIntegral.integral_comp_mul_left` | 1 | keep | The picture behind log of a product. |
 | yield log of product equal sum of logs | our numbers | `Real.log_mul` | 2 | keep | Stated on fractions and our series log; Mathlib's is about ℝ (drop withdrawn, see the correction above). |
 | yield exp of log of fraction equal same fraction | our numbers | `Real.exp_log` | 1 | keep | Stated on a fraction and our exp; Mathlib's is about ℝ (drop withdrawn). |
@@ -161,10 +157,10 @@ Uses are the register's count of real proofs that call the move.
 | yield successive cross product sum at most twice end product | says more | nearest `Finset.sum_range_by_parts` | 1 | keep | The swept area of a rising and a falling sequence; Mathlib has the identity, not this bound. |
 
 Proposed: no drops; 5 merges (the four pairs from the Γ(1/2)² pages, already flagged as merge candidates, and the two
-limit bounds), held until Brennan says. The rest kept.
+limit bounds), held for the maintainer's review. The rest kept.
 
-**Done (Dec 14, 2026).** Brennan: "I think those are good", "As long as they're maintaining their single
-responsibility", "Just having different parameters". Each pair was checked first for one action with different
+**Done (Dec 14, 2026).** Approved on the condition that each merge keeps a single responsibility and differs only in
+its parameters. Each pair was checked first for one action with different
 parameters. Four passed and are merged, the old names kept as named settings and named in the doc comments: the two
 limit bounds into **yield bound of limit by every bracket end** (the side, `LineSide` above or below, is the
 parameter); box heights into **yield area monotone in curve**; the rising-falling power map into **yield equal area
@@ -173,29 +169,28 @@ three, as for the fraction-curve settings in round 2). One stays apart: **yield 
 shrinking bound** does two jobs (it squares a limit and finds the limit), so folding it into the area move would give
 that move two jobs. Its single-purpose form is now built: the candidate **yield limit of squares equal square of
 limit** (Mathlib's `Filter.Tendsto.pow`, on our brackets with no real numbers) does the first job, and the old move is
-re-proved as that move followed by the area move, kept as a shortcut (Brennan, Dec 15, 2026: "Keep as shortcut").
+re-proved as that move followed by the area move, kept as a shortcut (Dec 15, 2026).
 
 ### Fields added since Dec 11
 
-His fields rule (Dec 13, 2026): "any ... thing you might want to add as a move, first check to see whether it could be
-done as a field." The new structures and their nearest Mathlib names:
+The fields rule (Dec 13, 2026): before adding anything as a move, first check whether it could be done as a field. The new structures and their nearest Mathlib names:
 
 | Structure and fields | Added | Nearest Lean or Mathlib (checked) | Mark |
 |---|---|---|---|
-| `Aff.slope` (was the move stretch) | Dec 14 | `AffineMap.linear` | wrapper (field access); his "Make it a field" |
+| `Aff.slope` (was the move stretch) | Dec 14 | `AffineMap.linear` | wrapper (field access); made a field on review |
 | `Bracket`: `lo`, `hi`, narrowing | Dec 12 | `NonemptyInterval` (one interval, not a narrowing run); Mathlib builds `Real` from `CauSeq` | says more: our numbers without real numbers |
 | `NumberCurve`: `approx`, `slope`, `gap`, `close` | Dec 13 | none (Mathlib uses functions ℝ → ℝ) | says more |
 | `OutwardAreas`: `area`, `tail`, `settle` | Dec 13 | `MeasureTheory.IntegrableOn` on `Ioi` | says more: carries its own error bound |
 | `BoxHeights`: `height`, `floor`, `ceiling`, `closes` | Dec 14 | none (Mathlib has no lower and upper box sums) | says more |
 | `RisingFalling`: `rising`, `falling`, the corner height | Dec 14 | none | says more; the corner height replaced the move yield rising falling area at most corner box |
 | `ByPartsCurves`: the curves and rates of a by-parts step | Dec 14 | the hypotheses of `intervalIntegral.integral_mul_deriv_eq_deriv_mul` | says more: bundles them |
-| `WellOrderedSizes`: `le`, `lt`, `wf` | Dec 14 | `IsWellOrder`, `WellFoundedLT` | duplicate; open question to him whether descent should read its `wf` field |
+| `WellOrderedSizes`: `le`, `lt`, `wf` | Dec 14 | `IsWellOrder`, `WellFoundedLT` | duplicate; open question for the maintainer whether descent should read its `wf` field |
 | `Piece`: `patch`, `localSection` (the sheaf pattern) | Dec 16 | a section over an open set in `TopCat.Presheaf` (Mathlib's sheaves are over topological spaces and categories, not finite lists) | wrapper of the idea, not of a Mathlib structure: finite, no topology needed |
 
 ### The sheaf pattern (Dec 16, 2026)
 
-Brennan's slice-act-glue idea (call, Dec 16, 2026: "slice it apart make some transformation and then put it all back
-together"; "I like it" to building it as a sheaf). Six candidates in `Lean_9_2_5_1__LevelSets.lean`, checked by name:
+The slice-act-glue idea (Dec 16, 2026): slice a thing apart, transform the pieces, then put it all back together,
+built as a sheaf. Six candidates in `Lean_9_2_5_1__LevelSets.lean`, checked by name:
 
 | Candidate | Nearest Lean or Mathlib (checked) | Mark | Proposal |
 |---|---|---|---|
@@ -249,10 +244,10 @@ These keep their Dec 11 mark. The tables below use a mix of old and new names; t
 
 ### Taken away since Dec 11
 
-- **Dec 12, 39 drops** (his "Drop those that you choose"): the rows marked **drop** in the table below, except the
+- **Dec 12, 39 drops**: the rows marked **drop** in the table below, except the
   four kept for open merges (yield composition monotone in both inputs, is end peaked, yield bound by end, yield
   crossing). Their lemmas stay as ordinary lemmas under plain names.
-- **Dec 13, his review:** read dropped ("Drop read"); is end peaked merged into is unimodal, yield bound by end into
+- **Dec 13, maintainer review:** read dropped; is end peaked merged into is unimodal, yield bound by end into
   yield bound by unimodal maximum, yield bound by hull and line into one move, yield equal by shared point at every
   step into close points.
 - **Dec 14, review round 2:** turn dropped; no_twist dropped as a move (kept in the docs); yield rising falling area at
@@ -265,7 +260,7 @@ The full record of every verdict is on [MOVES-REVIEW.md](MOVES-REVIEW.md).
 
 | Move | Mark | Lean or Mathlib name (checked) | Proposal | Why |
 |---|---|---|---|---|
-| apply | duplicate | function application `f x`; `AffineMap` coercion | **drop** | His example: plugging a value in is not a better name than application. The fact `compose_apply` (a ∘ b is a's line read at b) stays under lift. |
+| apply | duplicate | function application `f x`; `AffineMap` coercion | **drop** | The example that started this check: plugging a value in is not a better name than application. The fact `compose_apply` (a ∘ b is a's line read at b) stays under lift. |
 | collapse | duplicate | `mul_one`, `one_mul` on `Weighted k`; `AffineMap.id_comp` | **drop** | `mul_one` says it as well. |
 | regroup | duplicate | `mul_assoc` on `Weighted k`; `AffineMap.comp_assoc`, `Function.comp_assoc` (core Lean) | **drop** | `mul_assoc` says it as well. |
 | flatten | duplicate | `pow_add`; `Function.iterate_add` | **drop** | `pow_add` is clearer, and "flatten" clashes with `List.flatten`. |
@@ -288,15 +283,15 @@ The full record of every verdict is on [MOVES-REVIEW.md](MOVES-REVIEW.md).
 | yield off seam | duplicate | `Nat.ModEq`, the `omega` tactic | **drop** | `omega` proves it outright. |
 | yield minimum witness | duplicate | `Nat.find`, `Nat.find_min` | **keep as veneer** | Promoted and approved by name; the witness family; cites `Nat.find`. |
 | yield equal composition power and power mod prime | duplicate | `add_pow_char`, `ZMod.pow_card` | **keep as veneer** | It reads the climb (the operation's power) as the Frobenius; cites `add_pow_char`. |
-| yield prime divides binomial coefficient | duplicate | `Nat.Prime.dvd_choose_self` | **keep as veneer** | Name approved by him; cites Mathlib's. |
+| yield prime divides binomial coefficient | duplicate | `Nat.Prime.dvd_choose_self` | **keep as veneer** | Name approved; cites Mathlib's. |
 | yield lone step witness | duplicate | `Nat.chineseRemainder` | **drop** | Mathlib's Chinese remainder is the name everyone knows. |
 | yield fills | duplicate | `Finset.eq_of_subset_of_card_le` | **drop** | Mathlib's name says it. |
 | yield diagonal missing row witness | duplicate | `Function.cantor_surjective` | **keep as veneer** | Promoted and approved by name; cites Cantor's lemma. |
 | yield fits | duplicate | `List.Nodup.length_le_of_subset` (core Lean), `Finset.card_le_card` | **drop** | Generic name; Mathlib's says it. |
 | yield collision witness pair | duplicate | `Finset.exists_ne_map_eq_of_card_lt_of_maps_to` | **keep as veneer** | Mathlib's name is long; ours says pigeonhole in the witness family. |
 | yield bases ordered like powers | duplicate | `pow_le_pow_iff_left₀` | **drop** | Added tonight; Mathlib's name is clear. |
-| read | wrapper | field access (`Aff.b`); an affine map at 0 | **keep as veneer** | As **view as intercept** (his earlier wording): the intercept has no Mathlib name of its own. Dec 13, 2026: **dropped** in his review ("Drop read"); proofs read `.b`. |
-| stretch | wrapper | field access (`Aff.m`); `AffineMap.linear` | **keep as veneer** | The slope is central to the operation; `AffineMap.linear` reads worse. Dec 14, 2026: now the field `Aff.slope` itself, not a move (Brennan: "Make it a field"). |
+| read | wrapper | field access (`Aff.b`); an affine map at 0 | **keep as veneer** | As **view as intercept** (the earlier wording): the intercept has no Mathlib name of its own. Dec 13, 2026: **dropped** in review; proofs read `.b`. |
+| stretch | wrapper | field access (`Aff.m`); `AffineMap.linear` | **keep as veneer** | The slope is central to the operation; `AffineMap.linear` reads worse. Dec 14, 2026: now the field `Aff.slope` itself, not a move. |
 | swap_middle | wrapper | `mul_mul_mul_comm` | **drop** | Mathlib's lemma does it. |
 | compose rules | wrapper | `mul_assoc`, `mul_comm`, `mul_one` on `Weighted k` | **drop** | The instance gives them. |
 | is undo | wrapper | `mul_eq_one_iff`, `map_eq_one_iff` | **drop** | The instance and the hom give it. |
@@ -316,7 +311,7 @@ The full record of every verdict is on [MOVES-REVIEW.md](MOVES-REVIEW.md).
 | bend | wrapper | `Complex.cos_two_mul` | **drop** | Mathlib's name is clear. |
 | is end peaked | wrapper | `ConvexOn.le_max_of_mem_Icc` | **drop** | Mathlib's convex form says it (see the merge proposals for the discrete form). |
 | yield bound by end | wrapper | `ConvexOn.le_max_of_mem_Icc` | **drop** | Same. |
-| GROUP BY | wrapper | `Finset.prod_one_add` | **keep as veneer** | His SQL reading; doc comment cites `Finset.prod_one_add`. |
+| GROUP BY | wrapper | `Finset.prod_one_add` | **keep as veneer** | The SQL reading; doc comment cites `Finset.prod_one_add`. |
 | filter | wrapper | `List.filter` | **drop** | Same name, same thing. |
 | yield probabilistic sum stays in unit interval | wrapper | `unitInterval` | **keep as veneer** | The dial −1 reading of chances (see the merge proposals). |
 | scan | wrapper | `List.scanl` | **drop** | Same thing. |
@@ -366,12 +361,11 @@ moves whose comment is in the core library).
 
 ## Groups that could merge into one general move
 
-His guideline (Dec 11, call): "making a function that will be useful, where the name makes sense, but the
-parameters are a little bit more open." His clarification (10:09 PM CT): "I still want it to be a single
-responsibility, but if it's the same action just with a different object, that's okay. That's actually probably
-preferred." So a group is flagged only when its moves do the same action on different objects or with different
+The guideline (Dec 11, 2026): a move should be a useful function whose name makes sense and whose parameters are a
+little more open. It must still have a single responsibility, but the same action on a different object is fine, and
+probably preferred. So a group is flagged only when its moves do the same action on different objects or with different
 settings, as **view as reflected** does for flip and swizzle; two different actions are never proposed as one move.
-Proposals only; the names are his call.
+Proposals only; the names are the maintainer's call.
 
 1. **Bound a weighted average by a line.** yield bound by hull (a flat ceiling) and yield bound by line (a slanted
    floor) do the same thing with a different line. Shape: `yield_weighted_average_beside_line (s b : R)

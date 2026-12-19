@@ -4,14 +4,14 @@
 
 ## What this is
 
-A new candidate move, **yield period divides size** (first named yield loops; renamed on Brennan's review, Dec 11), and Euler's theorem proved again with it. A step that keeps a set of places,
+A new candidate move, **yield period divides size** (first named yield loops; renamed on review, Dec 11, for a precise name), and Euler's theorem proved again with it. A step that keeps a set of places,
 brings every place back after d steps and none sooner, cuts the set into loops of d places, so d divides the size of
 the set. It is the general "groups" idea that hole five pointed at. Status: working. Parent:
 [9.2.5.3 Proof golf](../README.md); previous hole: [9.2.5.3.4 Euler's theorem](../9_2_5_3_4__euler/README.md). Lean:
 [`Lean_9_2_5_3_5__Loops.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_5__Loops.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
-*Dec 11, 2026.* Brennan, after hole five: "Build loops as a move".
+*Dec 11, 2026.* After hole five, loops were built as a move.
 
 **The result.** The move is built and works: Euler's theorem by loops is proved, globally, with no cases. It is
 **longer** than the reshuffle proof: about 105 lines against 38, because the loops move itself takes 61. It does not

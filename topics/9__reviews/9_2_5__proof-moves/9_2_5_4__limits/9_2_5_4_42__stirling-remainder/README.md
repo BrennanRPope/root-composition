@@ -4,9 +4,8 @@
 
 ## What this is
 
-Rung 3 of the bound ladder toward Lee–Yang (Brennan, Dec 15, 2026, on a call: "work on the bound moves as much as we
-can, if there's anything they depend on, then let's work on [that]. I want to work our way fundamental to more
-complex stuff"). Robbins' step ([9.2.5.4.41](../9_2_5_4_41__stirling-step/README.md)) added up over every step: the
+Rung 3 of the bound ladder toward Lee–Yang (plan of Dec 15, 2026: build the bound moves, and first whatever they
+depend on, working from the most fundamental up). Robbins' step ([9.2.5.4.41](../9_2_5_4_41__stirling-step/README.md)) added up over every step: the
 gap d(n) = log n! − (n + ½)·log n + n settles on one number C, and for every n ≥ 1,
 C + 1/(12n + 1) ≤ d(n) ≤ C + 1/(12n). One new candidate move, **yield bound across many steps by telescoping step
 bounds**. Status: working. Parent: [9.2.5.4 Limits](../README.md); the ladder is on

@@ -10,7 +10,7 @@
 
 ![The scorecard: eight traces a writer would leave, and which ones show](figures/ws1_scorecard.png)
 
-**Status: open.** Dec 1, 2026. Asked by Brennan in the math channel. Checks: [`checks.py`](checks.py) →
+**Status: open.** Dec 1, 2026. Checks: [`checks.py`](checks.py) →
 [`checks_output.txt`](checks_output.txt), **8 of 8 pass** (exact fractions and integers mod a prime, three labelled
 floating-point runs; about five seconds). Numbers in [`results.json`](results.json). Pictures:
 [`figures.py`](figures.py) → [`figures/`](figures/) ws1 to ws5. Hashes: [`SHA256SUMS`](SHA256SUMS). Proved in Lean
@@ -52,9 +52,9 @@ that failure can stay hidden. That is open (see [What's open](#whats-open)).
 
 ## How it came up
 
-Brennan asked about the Bartnik–McKinnon soliton from the November 27 round: "What was the spinning twist bubble? Is it
-reality's writer?" The answer was that it is an object in the log, written like everything else. He followed up: "Let's
-look for a writer by its signatures."
+The question started from the Bartnik–McKinnon soliton of the November 27 round, the spinning twist bubble: is it
+reality's writer? The answer was that it is an object in the log, written like everything else. The follow-up: look for a
+writer by its signatures.
 
 That turns a question nobody can answer directly (is there a writer?) into ones the operation can test: if something writes the
 log one entry at a time, what would it leave behind that a reader inside the log could find? A good detective list asks
@@ -84,7 +84,7 @@ The first four are about the record; the last four would be about the writer. Th
 its neighbours and the undo of the entry before. Change one cell and the change reaches exactly t cells each way after t
 writes, never further (checked for t up to 31; proved in Lean as C28). On the speed rung, c ∘ v = c for every v, so the
 top speed is the same in every frame (4.4.20, H9). The operation fixes that a top speed exists; it doesn't fix its value.
-Brennan's "the speed of light is how long it takes to write the log" holds in this sense.
+The reading that the speed of light is how long it takes to write the log holds in this sense.
 
 **S4, a record never erased.** On a ring of three cells mod 7, exhaustively, every state that never meets the wall goes
 to a different next state (46,656 of 46,656), and the same rule run backward returns the row before. Records merge only
@@ -137,7 +137,7 @@ If that reading holds, this says horizons are where records are lost. Today's bl
 (information comes back out in Hawking radiation, the Page curve). So either the operation's wall is not a physical horizon,
 or the reading needs care. We don't know which.
 
-**S7, deterministic dice.** Brennan's hunch is that randomness "looks random but [has] determinism underneath". A writer
+**S7, deterministic dice.** The hunch is that randomness looks random but has determinism underneath. A writer
 that is deterministic and writes only inside its light cone (each outcome fixed by its setting and its past) is a local
 hidden-variable model: all 16 ways of fixing four ±1 outcomes give CHSH = ±2 (proved, `chsh_local`), so no mixture beats
 2. Quantum odds reach 2√2. So a deterministic writer has three ways out: correlate the settings with the hidden rule
@@ -168,7 +168,7 @@ way (C30); the dial that pushes back gives none (C35). The writer can't be found
 uneven.
 
 What it does not do: it doesn't show there is a writer, or that there isn't. A writer that can't be seen from inside is
-not ruled out; it is just not testable from inside. That is an honest edge of the idea, and it matches Brennan's own
+not ruled out; it is just not testable from inside. That is an honest edge of the idea, and it matches the project's own
 caution that the append-only universe is a hypothesis (C25).
 
 ## Journey: what we tried and missed

@@ -11,8 +11,8 @@ proof of Cantor: page [0.3.6](../../../../0__trunk/0_3_6__infinities/README.md) 
 [`Lean_9_2_5_3_8__GolfCantor.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_8__GolfCantor.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
-*Dec 11, 2026.* Brennan, picking the next hole: "Cantor diagonal"; on the call: "I'm excited about anything related
-to sets ... It feels very fundamental, and I want to kind of work our way up fundamental to not so fundamental."
+*Dec 11, 2026.* The next hole: Cantor's diagonal argument. Results about sets come early, since the work goes from the
+most fundamental up.
 
 **The result.** Proved, globally, for any index set and any table. The proof is 4 lines in all, against 3 for the
 repo's first proof, and the one trick in it is now a candidate move, **yield diagonal missing row witness**. What is new is the step
@@ -30,7 +30,7 @@ however long. Right: the flip is the mirror about 1/2. It swaps 0 and 1 (and −
 
 For any index set α and any table f, row a and column x holding the whole number f a x:
 
-1. **view as mirror about half** (was **flip**, renamed on Brennan's review, Dec 11; the operation; not the older flip φₖ, see [naming collisions](../../../../../docs/NAMING-COLLISIONS.md)): s(b) = b ◯[−2] 1 = b + 1 − 2b = 1 − b (`view_as_mirror_about_half`).
+1. **view as mirror about half** (was **flip**, renamed on review, Dec 11, for a precise name; the operation; not the older flip φₖ, see [naming collisions](../../../../../docs/NAMING-COLLISIONS.md)): s(b) = b ◯[−2] 1 = b + 1 − 2b = 1 − b (`view_as_mirror_about_half`).
 2. **no fixed point**: 1 − b = b would need b = 1/2, so the flip moves every whole number (`view_as_mirror_about_half_moves`).
 3. **yield diagonal missing row witness** (new candidate): the sequence g(x) = s(f x x) differs from row a at column a, so no row
    is g (`yield_diagonal_missing_row_witness`, `cantor_by_flip`).

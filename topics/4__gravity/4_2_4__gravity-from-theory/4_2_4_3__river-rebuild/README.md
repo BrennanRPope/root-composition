@@ -2,8 +2,8 @@
 
 **Tree [4.2.4.3-O](../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.2 Curved space and general relativity
 
-Asked by Brennan (voice call), answering "should I rebuild the river model on the new velocity rule, so the rule and
-G are gravity's only inputs?": "Both" (the second part, associahedron coordinates, is handled elsewhere).
+Question: can the river model be rebuilt on the new velocity rule, so that the rule and G are gravity's only inputs?
+(A second part of the same request, associahedron coordinates, is handled elsewhere.)
 
 Follows `../4_2_4_5__velocity-lines/README.md` (the velocity-line rule) and the general-relativity page's river model.
 

@@ -2,8 +2,8 @@
 
 **Tree [4.4.8-X](../../../../docs/TREE.md)** · dead end, kept · 4 Gravity, spacetime, time › 4.4 The time study
 
-**Not proved in Lean.** Follows `../4_4_11__ligo-check/`. The black-hole lines become Brennan's own
-prediction only if something in the theory fixes D, the number of states per step. Brennan: "Test it". Nothing here is tuned
+**Not proved in Lean.** Follows `../4_4_11__ligo-check/`. The black-hole lines become the theory's own
+prediction only if something in the theory fixes D, the number of states per step. This page tests for such a fix. Nothing here is tuned
 to 2 or 3.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **6 of 6 pass** (numpy). Numbers in
@@ -38,7 +38,7 @@ gravity hit exactly this ambiguity (spin ½ giving 2 states versus Dreyer's spin
 ## Does it open a lead?
 
 Not yet. It narrows the question to one sharp item: find a principle in the axioms that makes i's orbit, or the d-flip's, the count
-of states per step. Until then the black-hole lines stay the known Bekenstein–Mukhanov form rather than Brennan's own prediction.
+of states per step. Until then the black-hole lines stay the known Bekenstein–Mukhanov form rather than the theory's own prediction.
 
 ![Structures](figures/fc1_structures.png)
 
@@ -52,6 +52,6 @@ specific counts. Red cross: no positive count. Blue band: today's LIGO–Virgo r
 | Crystallographic restriction 1, 2, 3, 4, 6 | known | classical |
 | Ground-state count |H1(M; Z_N)| on torus and Klein bottle | known | Kitaev 2003 (toric code); standard topology |
 | The spin-½ vs spin-1 fork for black-hole entropy | known | Ashtekar et al. 1998; Dreyer 2003 |
-| Testing the theory's own structures for a forced count | **his ask; reading not lit-checked** | tally U24 |
+| Testing the theory's own structures for a forced count | **new here; reading not lit-checked** | tally U24 |
 
 Not a unification. No new dial; the candidate rule is a postulate, not one of the seven.

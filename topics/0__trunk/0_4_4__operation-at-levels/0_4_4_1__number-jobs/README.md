@@ -2,13 +2,11 @@
 
 **Tree [0.4.4.1-S](../../../../docs/TREE.md)** · solid · 0 Trunk: the operation › 0.4 The landscape of fused laws › 0.4.4 The operation at more levels · round 1 of [0.4.4](../README.md) · core result (C115) · also at [7.1.4](../../../7__pure-math/7_1_4__clifford/README.md) (Clifford) · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Dec 4, on a call: "I wanna look at the numbering systems, the Quaternions and the Octonians and all of that.
-And see ... why we'd wanna use a different numbering system. For everything, or if we wanna use a hybrid, where we can
-just switch between the different numbering systems at will." Then: "I know that all the different numbering systems
-fall out of the theory. We already have that determined. But what I'm curious is what would they all be good for?"
-And: "picking the right number system should be pretty much like, ... something that falls out of doing the work. In
-other words, like, part of the main workflow." On adding the p-adic, Grassmann, tropical and surreal numbers: "Great.
-Yeah, let's add all of those." On core results (15:30): "Number systems are extremely core."
+Question (Dec 4, 2026): the number systems (quaternions, octonions and the rest) all fall out of the theory, which is
+already shown; what is each one good for? When would we use a different system for everything, and can we use a hybrid
+that switches between systems at will? Picking the right number system should fall out of doing the work, as part of
+the main workflow. The p-adic, Grassmann, tropical and surreal numbers are included too. Number systems are treated as
+extremely core, so the rule this page finds is a core result.
 
 Lean: [`Lean_0_4_4_1__NumberJobs.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_0_4_4_1__NumberJobs.lean)
 (20 theorems, no `sorry`). Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **15 of 15
@@ -30,7 +28,7 @@ see what doing it twice gives, u² = p·u + q. The sign of Δ = p² + 4q settles
 [4.4.20.1](../../../4__gravity/4_4__time-study/4_4_20__grown-helix/4_4_20_1__leaning-helix/README.md): three speed
 flips and a mass turn) holds every associative system we use, each as a slice along a different move (Lean,
 `split_in_join`, `complex_in_join`, `dual_in_join`, `quaternions_in_join`, `space_i`, `grassmann_in_join`). So the
-"hybrid" Brennan asked about is real and exact: one home, many views, and switching systems is looking along another
+"hybrid" asked about is real and exact: one home, many views, and switching systems is looking along another
 move. The one system that can't come in is the octonions: no grouped home of any size holds a faithful copy
 (Lean, `no_grouped_home`). That is a limit, kept below.
 
@@ -53,8 +51,8 @@ flagged axiom or a hand-built piece), **unproven** (used, not proved here).
 | Split | speed, boosts, the light wall | C10 (velocity addition, 4.1.1); C114 (the wall is light speed, 4.4.20.1) | a move done twice puts you back (Δ > 0) | derived (`move_split`, `split_in_join`); reading it as a speed flip is C144 |
 | Dual | rates, derivatives, first-order change; Galileo at s = 0 | C33 (jets, 7.2.9); the light ray s1 + mt | a move done twice is nothing (Δ = 0) | derived (`move_dual`, `dual_in_join`); reading it as a light ray is C144 |
 | Quaternions | spin, turns in 3D, the half turn | `LawNonComm` (0.4.4); the Dirac four-part form (4.4.20.1, findings 16 to 19); 3.2 | moves stop commuting but still group | derived (`quaternions_in_join`); its spin job is a reading (C144) |
-| Grassmann | matter that can't share a state (Pauli exclusion); anticommuting rays | new here: two rays in the join, each squares to zero, they anticommute | swapping two moves flips the sign and repeating one kills it | derived (`grassmann_in_join`), new here; the exclusion job is a reading (C144); core since Dec 4, 16:04 (Brennan: "Add Grassmann") |
-| Biquaternions | the quaternions with a central i: Pauli matrices, 2×2 complex matrices, Lorentz boosts and turns together | new here: the quaternions plus space's central quarter turn (0.4.4.2) | you need turns and an i that commutes with everything | derived (`biquaternions_in_join`); its boost-and-turn job is a reading (C144); core since Dec 8 (Brennan: "Add both") |
+| Grassmann | matter that can't share a state (Pauli exclusion); anticommuting rays | new here: two rays in the join, each squares to zero, they anticommute | swapping two moves flips the sign and repeating one kills it | derived (`grassmann_in_join`), new here; the exclusion job is a reading (C144); core since Dec 4 |
+| Biquaternions | the quaternions with a central i: Pauli matrices, 2×2 complex matrices, Lorentz boosts and turns together | new here: the quaternions plus space's central quarter turn (0.4.4.2) | you need turns and an i that commutes with everything | derived (`biquaternions_in_join`); its boost-and-turn job is a reading (C144); core since Dec 8 |
 | Vectors | directions in space; their product is dot plus wedge | the space flips s1, s2, s3 (4.4.20.1); C23 | you multiply two directions | derived (`vector_product`, `dot_part`, `wedge_part`); reading them as space's directions is C144; core since Dec 8 |
 | Octonions | the operation runs on them and groups two at a time; the last exceptional Jordan home (Albert algebra); outside it, 9 + 1 directions (G3 in 0.4.4) and Hopf invariant one (7.3.1) | 0.4.4 N1; 0.4.4.2 (doubling: they lose grouping because quaternions don't commute) | only two values meet at a time | bound, proved (`no_grouped_home`, `Doubling.oc_alt_left`, `Doubling.oc_not_assoc'`); as cell values they would need axiom 7 loosened |
 | Sedenions | extra walls: two values off the wall compose onto it, both at its real level | 0.4.4 N3; 0.4.4.2 | never inside the operation | proved (`Doubling.se_zero_divisor`, `se_zero_divisor_imaginary`) |
@@ -90,13 +88,13 @@ Worked examples, all from results we already have:
 ## How we got here
 
 - **First wrong turn: re-deriving.** The first plan was to show each system falling out of the operation again.
-  Brennan stopped that: the systems already fall out (0.4.4, C23); the question is what each is *for*. So the page
+  That was dropped: the systems already fall out (0.4.4, C23); the question is what each is *for*. So the page
   credits the existing uses and only proves what was missing: the rule that picks a system and the home that holds them.
 - **The rule.** Any plane where a move squares to p·u + q carries the operation with a real dial, grouped and with the
   lift intact (`plane_assoc`, `plane_lift`). The shifted move w = 2u − p squares to Δ (`move_square`), so Δ's sign is
   all that tells the planes apart. This is the classical sorting of two-dimensional algebras; ours is that the
   operation's own lift runs through each, and that it ties to C07's wall split k² = 4d.
-- **The hybrid.** Brennan wanted to switch systems at will. The join of 4.4.20.1 turned out to already be that: its
+- **The hybrid.** The goal was to switch systems at will. The join of 4.4.20.1 turned out to already be that: its
   16 products are all real 4×4 matrices (checked), and each system is a slice along a move inside it.
 - **A miss on Grassmann.** The first witness for "the two rays multiply to something non-zero" gave zero: the product
   lives only in one column. A different test value fixed it; the theorem checks the column where the product lives.
@@ -118,7 +116,7 @@ Worked examples, all from results we already have:
   `move_*` theorems are over the integers (the sign test needs an order).
 - **Section B** (`*_in_join`, `space_i`) works in 4.4.20.1's join on pairs of Gaussian rationals. As math the join's
   four maps are witnesses, written out by hand and built from fractions, so the slices are derived from axiom 1
-  (relabelled Dec 17, 2026, Brennan: "Split it"; until then this said "partly derived"). Reading the slices as
+  (relabelled Dec 17, 2026, when the math and physics readings were split; until then this said "partly derived"). Reading the slices as
   physics (the mass turn as a cell's mass, the join as space's) rests on flagged axiom 6's reading and on the join not
   yet being derived from the tensor product (3.3.3.3) in Lean: that reading is the separate result *Number systems in
   physics* (C144, page 4.4.20.1), whose Lean file imports this one.

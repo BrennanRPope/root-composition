@@ -4,8 +4,8 @@
 
 ## What this is
 
-Step 5 of the five steps toward integrals and Gamma in Root Composition Language (Brennan, Dec 13, 2026: "Yes build
-those 5 steps"; "I want to work on putting integrals and gamma in the root composition language"):
+Step 5 of the five steps toward integrals and Gamma in Root Composition Language
+(plan set Dec 13, 2026):
 Γ(n + 1) = ∫₀^∞ tⁿ e^(−t) dt = n! for every whole number n, and Γ(n + 2) = (n + 1) · Γ(n + 1), which is the rule
 Γ(s + 1) = s · Γ(s) at whole s. Status: working (whole numbers done; fractional s open). Parent:
 [9.2.5.4 Limits](../README.md); builds on [9.2.5.4.16](../9_2_5_4_16__number-curves/README.md) and

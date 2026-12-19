@@ -4,7 +4,7 @@
 
 ## What this is
 
-Step 3 of the road to Gamma at fractional points (Brennan, Dec 13, 2026: "Yes let's go!"): Γ(p/q) as a number, for
+Step 3 of the road to Gamma at fractional points (plan set Dec 13, 2026): Γ(p/q) as a number, for
 every fraction p/q, by Γ(p/q) = q · ∫₀^∞ u^(p−1) e^(−u^q) du, with the check that q = 1 gives back n!. Status:
 working (step 3 of 4). Parent: [9.2.5.4 Limits](../README.md); builds on
 [9.2.5.4.18](../9_2_5_4_18__gamma/README.md), [9.2.5.4.19](../9_2_5_4_19__number-curve-rules/README.md) and

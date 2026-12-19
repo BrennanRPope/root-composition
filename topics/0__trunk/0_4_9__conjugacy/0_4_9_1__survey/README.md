@@ -2,8 +2,8 @@
 
 **Tree [0.4.9.1-O](../../../../docs/TREE.md)** · open · 0 Trunk: the operation › 0.4 The landscape of fused laws › 0.4.9 Conjugacy · round 2 of [0.4.9](../README.md) · follows [0.4.8, perspective maps](../../0_4_8__perspective-maps/README.md) · also at [2.2.11](../../../2__shapes/2_2_11__shape-space/README.md) (the shape space), [1.5.5.1](../../../1__dials/1_5_5__fractals-through-the-operation/1_5_5_1__mandelbrot/README.md) (Mandelbrot) · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Nov 30, on a call: "I want to do a full study of all the conjugacy that we could think of. And how it might
-relate to a graphics engine ... I guess really more like what how could it relate to view changes?" Round 1 (0.4.9)
+Goal (Nov 30, 2026): a full study of every kind of conjugacy we could think of, and how each relates to view changes,
+as in a graphics engine. Round 1 (0.4.9)
 covered the views that turn a curved map into the axioms near a fixed point. This round lists every kind of conjugacy we
 could think of, says what each one keeps, whether the view is itself a law element, and which view change in a
 graphics engine it is.
@@ -34,14 +34,14 @@ Three things this round adds to round 1:
    the operation for each real eigenvalue, a copy of turning for each complex pair, a shear block for each repeated root
    (D2). Counting them: 1, 3, 4, 9, 12, 23 kinds in dimensions 1 to 6 (D3).
 
-Brennan's remark on the shape space (2.2.11), "you've got your hyper dimensional runs in one direction, you've got your
-K in one, D in the other", was about shapes. The dials of the operation turn out to have a space of the same shape: k one
+The shape space (2.2.11) has the dimension running in one direction, k in another and d in the other. That was about
+shapes. The dials of the operation turn out to have a space of the same shape: k one
 way, d the other, dimension a third.
 
 ## How we got here
 
 Round 1 sorted fixed points (Koenigs, Fatou, Siegel, Böttcher) and ended on a table of graphics analogues. The
-coordinator's note for round 2 named the kinds still missing: inner automorphisms, flows, topological vs smooth vs
+plan for round 2 named the kinds still missing: inner automorphisms, flows, topological vs smooth vs
 analytic, and whether each view is a law element. We went through them loosest-first in our heads and strictest-first
 on the page. Two surprises: inner views turned out empty (the operation is abelian), and the classification of 2×2
 generators drew the same plane as the classification of perspective maps.
@@ -145,7 +145,7 @@ past them is curved or not a view of space.
 
 ## Open
 
-- **The third direction for real dials.** Brennan's shape space (2.2.11) has n as a direction. Here n adds coordinates
+- **The third direction for real dials.** The shape space (2.2.11) has n as a direction. Here n adds coordinates
   but no kind. Is there a reading in which the dimension of the dial and the dimension of the shape are one axis?
 - **The plane law in n dimensions.** The closed algebra in n dimensions has n parameters per step. Which of those
   composition laws have a geometric reading (a camera, a boost, a vortex) the way the 2×2 ones do?

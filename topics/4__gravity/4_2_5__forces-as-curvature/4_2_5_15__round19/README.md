@@ -6,7 +6,7 @@
 
 *Nov 27 2026. Not versioned, not proved in Lean. Follows round 18 (`../4_2_5_14__round18/`), using the twisted-boost law (`../../4_1_2__twisted-boosts/`) and round 16's finding that the dial is a scale. Checks: `checks.py` → `checks_output.txt` (**6 / 6 pass**, under a second; numpy), numbers in `results.json`. Picture: `figures.py` → `figures/f26`. Colour key: **blue = the operation, orange = textbook special relativity, grey = reference**.*
 
-Round 18 found that at q = +1 the operation is the 3-sphere's group product taken symmetrically, x ⊕ y = h·y·h. This round asks the same question at q = −1. Put the operation's points on the velocity hyperboloid, write them as 2×2 positive Hermitian matrices (the 4-velocities of special relativity), and let the Lorentz group SL(2,ℂ) stand where SU(2) stood. It is part of Brennan's standing goal to "keep pushing until we are able to build them all in spacetime".
+Round 18 found that at q = +1 the operation is the 3-sphere's group product taken symmetrically, x ⊕ y = h·y·h. This round asks the same question at q = −1. Put the operation's points on the velocity hyperboloid, write them as 2×2 positive Hermitian matrices (the 4-velocities of special relativity), and let the Lorentz group SL(2,ℂ) stand where SU(2) stood. It is part of the page's aim: keep going until all the forces are built in spacetime.
 
 ## Verdict first
 

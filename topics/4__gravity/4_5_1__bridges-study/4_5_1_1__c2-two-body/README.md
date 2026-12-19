@@ -2,8 +2,8 @@
 
 **Tree [4.5.1.1-O](../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.5 Quantum-gravity bridges
 
-**Not versioned, not proved in Lean.** Brennan said "Yes" to testing whether the river's two-body rule (spinning-river Part 7:
-for bodies at rest the logs of the clock rates add), applied to the two half-masses that C2 found, rebuilds spinning Kerr.
+**Not versioned, not proved in Lean.** Question: does the river's two-body rule (spinning-river Part 7:
+for bodies at rest the logs of the clock rates add), applied to the two half-masses that C2 found, rebuild spinning Kerr?
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **5 of 5 pass** (sympy). Picture: [`figures.py`](figures.py)
 → [`figures/c2d_two_body_test.png`](figures/c2d_two_body_test.png). Hashes: [`SHA256SUMS`](SHA256SUMS).
 

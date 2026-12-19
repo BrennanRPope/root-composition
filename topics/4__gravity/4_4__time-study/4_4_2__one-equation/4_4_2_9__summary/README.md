@@ -2,7 +2,7 @@
 
 **Tree [4.4.2.9-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study
 
-**Not versioned, not proved in Lean, not pushed.** Brennan, Nov 28: "Yes" to pulling the seven rounds of `../` into one
+**Not versioned, not proved in Lean.** Nov 28: pulls the seven rounds of `../` into one
 picture-led page. Every number here comes from the rounds' own checks; nothing new is claimed. **44 of 44 checks pass** across
 the seven rounds (counts read from each round's `checks_output.txt` by [`figures.py`](figures.py), saved in
 [`summary.json`](summary.json)). Time-helix drawing: [`helix_figure.py`](helix_figure.py) → th1. Equation in math type: [`eq_figure.py`](eq_figure.py) → eq1. **New to the equation? Start with the step-by-step [explainer](EXPLAINER.md).** Hashes: [`SHA256SUMS`](SHA256SUMS).
@@ -33,13 +33,13 @@ The operation adds steps inside $A$; the lift $1 + kA$ on the left just multipli
 **A in standard physics.** At $k = i$ the left side is the familiar way of writing a scattering matrix, $S = 1 + iT$, so $A$ is
 the T-matrix, the "something happened" part. The circle $|A + 1/k| = 1/|k|$ that the time helix winds round is the known
 unitarity (Argand) circle; amplitudes that lose some of what comes in sit inside it, and total absorption ($S = 0$) sits exactly
-at its centre, $A = -1/k$. Known: $S = 1 + iT$ and the Argand circle are textbook scattering theory. His: taking the way $A$
+at its centre, $A = -1/k$. Known: $S = 1 + iT$ and the Argand circle are textbook scattering theory. New here: taking the way $A$
 combines as the operation itself and tying every job to the point $-1/k$. Checked by the asserts in
 [`eq_figure.py`](eq_figure.py) (200 random partial waves).
 
 ![sm1](figures/sm1_one_equation_summary.png)
 
-*sm1. Centre: the equation and its point −1/k. Top: the five jobs (green, each known physics; tying them to one point is his).
+*sm1. Centre: the equation and its point −1/k. Top: the five jobs (green, each known physics; tying them to one point is new here).
 Bottom left: what the operation gives for quantum mechanics (blue, checked). Bottom right: what still comes from outside (orange).
 Far right: checks by round.*
 
@@ -90,13 +90,13 @@ rest), the chain is back at 0. B: looking down the axis, in the lift plane 1 + k
 ## Already known vs new here
 
 **The time helix.** The bare shape is known: a quantum phase e^{−iEt/ħ} drawn against time traces a helix, one turn every
-h/E (de Broglie's internal clock, 1924, at h/(mc²); Feynman's turning arrow in *QED*, 1985). What is his is the time helix as the
+h/E (de Broglie's internal clock, 1924, at h/(mc²); Feynman's turning arrow in *QED*, 1985). What is new here is the time helix as the
 law's own chain at k = i, wound round the operation's point −1/k as its axis, and that one helix carrying the arrow, c, the Wick switch,
 Hawking's temperature and decoherence. No source found ties the helix to one point of one law like that.
 
 Each job and each quantum piece on its own is known physics: the Doppler factor, Wick rotation, Hawking 1975 and Gibbons–Hawking,
 the Dyson series, Born's rule via Gleason 1957 and Aaronson 2004, Sorkin's pairs-only interference, decoherence (Zeh, Zurek,
-Gell-Mann and Hartle) and the past hypothesis (Albert). **His** is the reading that ties them to one point, −1/k of the operation
+Gell-Mann and Hartle) and the past hypothesis (Albert). **New here** is the reading that ties them to one point, −1/k of the operation
 a ∘ₖ b = a + b + k·ab: the helix's axis as that point, the lift as a sum over histories, records composing at k = −1, and the
 arrow as the trip from the operation's identity to −1/k. These readings are tested here but not checked against the literature beyond
 the pieces named.
@@ -111,7 +111,7 @@ Not unification of quantum mechanics and gravity: G and the scales still enter f
 
 ## What unification would still need
 
-Brennan asked, Nov 28: "Why is this not a unification of QM and GR? What would it need?"
+Question (Nov 28): why is this not a unification of quantum mechanics and general relativity, and what would it need?
 
 **Why not yet.** Gravity goes into the equation instead of coming out of it. The gravity it touches, Hawking's temperature, is
 quantum fields on a curved spacetime that is still classical. That bridge is known physics (Hawking 1975, Unruh 1976,

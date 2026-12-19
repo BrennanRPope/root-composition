@@ -4,8 +4,8 @@
 
 > **Names:** some words or symbols on this page (twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Asked by Brennan (voice call). He said "Yeah, that is a, a good idea" to giving each river cell a rotation as well as a
-velocity. He added: "And I'd also like to figure out if there's any other concept of frame. I feel like precession is where we first started talking about frame dragging." He then said "Yes" to widening the search to frame-dragging
+Question: what happens when each river cell carries a rotation as well as a velocity? A second question: is there any
+other concept of frame? Precession is where frame dragging first came up, so the search was widened to frame-dragging
 look-alikes outside gravity: Larmor's theorem, spinning fluids and Foucault's pendulum.
 
 Follows `../4_2_4_2__jet-river/` (the river as a jet field).
@@ -60,7 +60,7 @@ How it got here:
    the orbit's plane, at Lense–Thirring's rate. The extra terms are the river's push meeting the mass. The river's time
    part alone gives the shifted source's polar law exactly, and in the equator the twist cancels the push's terms
    exactly, which is why the equator's shape stays Newton's.
-15. **Push and twist as one jet (Part 16):** by Brennan's jet rule the push and the twist compose into one boost, and
+15. **Push and twist as one jet (Part 16):** by the jet rule the push and the twist compose into one boost, and
    the field gets one extra piece, push meeting twist. That piece isn't what cancels Part 15's terms, but it is what
    keeps the field empty space, the clock gap at 2πa at every radius, Kerr's spin term at 8χu^{3/2}, and the polar
    plane turning at full strength near the hole.
@@ -351,8 +351,8 @@ Sagnac effect, and here it is the cell clock's gap.
 
 ## Part 3. Deriving the turn (round 7)
 
-Asked by Brennan, who answered "Yes" to: "Should I try to derive the turn's size from the dial, so Kerr's clock gap
-becomes an output instead of something we found by testing?"
+Question: can the turn's size be derived from the dial, so that Kerr's clock gap becomes an output instead of something
+found by testing?
 
 **Result: the turn's shape and size come out of four short steps, and the field equations then only confirm.** It
 takes two assumptions, one known law, one far-field match and one reading. Kerr's a = J/M is an output, and so is its
@@ -441,8 +441,8 @@ came out of the jet river, then Kerr would follow from the lattice shape plus th
 
 ## Part 4. Deriving the speed law, and the lattice's shape (round 8)
 
-Asked by Brennan, who answered "Yes" to: "Should I try to derive the speed law next, so Kerr follows from just the
-lattice's shape and those two assumptions?"
+Question: can the speed law be derived next, so that Kerr follows from just the lattice's shape and those two
+assumptions?
 
 **Result: one move gives both remaining inputs.** Take the non-spinning source and turn its height on the axis by
 the dial's rotation number i, moving it from 0 to i·a. Its distance from each point then becomes the complex number
@@ -509,7 +509,7 @@ the shift as well, so one move gives everything.
 
 ## Part 5. The turn from the same shift (round 9)
 
-Asked by Brennan: "Yes fix the sentences and try to get the turn from the same shift".
+Question: can the turn be obtained from the same shift? (The wording of earlier parts was corrected at the same time.)
 
 **Result: the shifted source's own light rays carry the turn.** Through each point, the source moved to i·a sends two
 real light rays, one out and one in. Both lean sideways by the same amount, and that sideways part is −a sin²θ dφ:
@@ -574,8 +574,7 @@ in Part 6); then a case where the shift isn't known to work, such as two bodies.
 
 ## Part 6. Charge on the same shifted source (round 10)
 
-Asked by Brennan, who answered "Yes" to: "Should I test the same move with charge next, the charged spinning black
-hole?"
+Question: does the same move work with charge, for the charged spinning black hole?
 
 **Result: the same move works with charge.** Put a charge Q on the shifted source and change nothing else. The charged
 spinning black hole (Kerr–Newman) comes out. Einstein's equations, now including the electric field's own energy, hold
@@ -634,9 +633,9 @@ centre.
 
 ## Part 7. Two bodies (round 11)
 
-Asked by Brennan, who answered "Yes!" to: "Should I try a case where the shift isn't known to work, like two bodies?
-It's a much harder test, since even standard gravity has no exact answer for two orbiting bodies." He then asked how
-we could verify it, and whether the gravitational waves detected from colliding black holes could be used.
+Question: does the shift work in a case where it isn't known to, such as two bodies? It is a much harder test, since
+even standard gravity has no exact answer for two orbiting bodies. A follow-up question: how could it be verified, and
+could the gravitational waves detected from colliding black holes be used?
 
 **Result: the river as it stands can't hold two bodies, and the reason is plain.** One shear per cell only ever makes
 curvature of a special kind, and two bodies' field isn't of that kind. Giving each cell two shears, one per body, also
@@ -691,8 +690,8 @@ Two bodies can't stay at rest without something holding them apart, and the exac
 them, the field has the same cone-shaped defect at every height: a strut. Its push is (e^−γ − 1)/4, which equals
 M₁M₂/(ℓ² − (M₁ + M₂)²) exactly, with ℓ the distance between the centres (B4; Lean `strut_push`). Far apart that is
 Newton's M₁M₂/ℓ², so the inverse-square law comes back out of the exact two-body field. This is known: Bach and Weyl
-(1922) and Israel and Khan (1964). It is the cleanest place where this page meets the inverse-square law of the thread's
-title.
+(1922) and Israel and Khan (1964). It is the cleanest place where this page meets the inverse-square law of the parent
+page's title.
 
 ### 7.5 What this means, on its own merits
 
@@ -718,10 +717,9 @@ title.
 
 ## Part 8. Two spinning bodies in orbit (round 12)
 
-Asked by Brennan, who said "Yes" to two spinning bodies on one axis, then asked instead: "Please try two spinning
-bodies in a spinning orbit around each other". He added: "I'd be interested to see if the spins start lining up to
-each other if they start different", "And then we need to simulate the orbits decaying", and "And at some point the
-merge will create a graviton wave".
+Question: instead of two spinning bodies on one axis, take two spinning bodies in orbit around each other. Do the spins
+start lining up with each other if they start out different? The orbits' decay should be simulated too, and at some
+point the merger makes a gravitational wave.
 
 **Result: three river rules give gravity's field for two bodies in a slow orbit, exactly.** The rules: each body
 sends out its own far field at light speed, clock rates multiply, and each mass is seen through the other body's
@@ -816,7 +814,7 @@ computed here.
   Berti, Cardoso and Will (2006), not computed here.
 - **The merger:** the last few orbits and the collision itself are fully nonlinear. Only numerical relativity can do
   them, so that piece is a gap here.
-- **The real data:** the detector data could not be downloaded from this session, so no direct comparison with the
+- **The real data:** the detector data could not be downloaded for this round, so no direct comparison with the
   recorded signal was made.
 
 ### 8.6 What this means, on its own merits
@@ -837,8 +835,7 @@ computed here.
 
 ## Part 9. The next level of detail (round 13)
 
-Asked by Brennan, who tapped "Test it" on: "Should it test the next level of detail? That's the first place the three
-rules could fail."
+Question: do the rules hold at the next level of detail? That is the first place the three rules could fail.
 
 **Result: the three rules fail at the next level of detail (2PN).** They give body 1's clock rate exactly at the first
 correction beyond Newton, and exactly at the next one when body 1 is too light to pull back. With two real masses the
@@ -860,7 +857,7 @@ candidates for what is missing.*
 
 Fields depend on the coordinates you write them in, so comparing two fields term by term needs the same coordinates on
 both sides. Part 8 had that, because the 1PN field is published in harmonic coordinates (Blanchet, Faye and Ponsot
-1998). The 2PN field is in the same paper, but its source couldn't be fetched from this session. So this round compares
+1998). The 2PN field is in the same paper, but its source couldn't be fetched for this round. So this round compares
 something that doesn't depend on coordinates: the rate of a clock riding on body 1 around a circular orbit, as a
 function of the orbit's frequency. Write it z₁ = 1/u^t and expand it in x = (mω)^(2/3), so x is about v².
 
@@ -915,7 +912,7 @@ and the rules have neither:
    velocity. On a circle the bodies accelerate, and at 2PN the nonlinear part of the field feels that.
 
 Which of the two closes the gap, or whether both are needed, can't be told apart without general relativity's 2PN field
-itself, which this session couldn't fetch.
+itself, which couldn't be fetched for this round.
 
 ### 9.4 What this means, on its own merits
 
@@ -935,9 +932,8 @@ itself, which this session couldn't fetch.
 
 ## Part 10. A fourth rule: the field's own energy (rounds 14 and 15)
 
-Asked by Brennan, who said "Yes" to: "Should I add gravity's own field energy as a fourth rule and see whether it
-closes the gap?" (round 14), and then "Yes" to "Should I try to derive the leftover quarter point term?" and "Also see
-if you can find the paper" (round 15).
+Questions: does adding gravity's own field energy as a fourth rule close the gap (round 14)? Can the leftover quarter
+point term be derived, and can the source paper be found (round 15)?
 
 **Result: adding gravity's own field energy closes the 2PN gap exactly, at every mass ratio.** The rules plus the
 field's energy rebuild general relativity's 2PN field piece by piece. For body 1 at ⅓ of the mass the miss in the x³
@@ -1085,8 +1081,8 @@ Three checks, the first two exact at m₁ = ⅓, ½, ¼, ⅔, ⅕ and ⅖:
 
 ## Part 11. Kerr's orbit factor, split two ways (round 16)
 
-Asked by Brennan: "And let's try the same three-piece split for a spinning black hole (Kerr), whose Kerr–Schild form
-is also exact." Asked which split, he said "Both": the orbit page's (`../../../2__shapes/2_1_3__hypersphere/2_1_3_1__orbits/`) and the three
+Question: does the same three-piece split work for a spinning black hole (Kerr), whose Kerr–Schild form is also exact?
+Two splits are tried: the orbit page's (`../../../2__shapes/2_1_3__hypersphere/2_1_3_1__orbits/`) and the three
 two-body rules of Part 8.
 
 **Result: each new number in a spinning hole's orbit comes from exactly one piece of the field.** A slightly oval
@@ -1197,7 +1193,7 @@ specific to Kerr's shape, and the shift by i·a (Part 4) is what supplies it.
 
 ## Part 12. Why the tower of shapes leaves only one −3 (round 17)
 
-Asked in Part 11, and Brennan said yes: the shifted source is not a point. From far away it has a whole tower of
+Asked in Part 11: the shifted source is not a point. From far away it has a whole tower of
 shapes, a quadrupole, a hexadecapole and so on (Kerr's "no-hair" tower M(ia)^l). Yet Kerr's exact orbit factor
 T = 1 − 6u + 8χu^{3/2} − 3χ²u² has one shape term. Why does it stop?
 
@@ -1302,7 +1298,7 @@ measurements, not about a choice of radius.
 
 ## Part 13. Orbits tilted out of the equator (round 18)
 
-Asked at the end of Part 12, and Brennan said yes: Kepler's law holds exactly in the distance to the shifted source
+Asked at the end of Part 12: Kepler's law holds exactly in the distance to the shifted source
 for orbits in the equator. Does it also hold for orbits tilted out of the equator?
 
 **Result: no. Kepler's period law in the shift's distance is an equatorial property, and tilted orbits feel the
@@ -1388,8 +1384,7 @@ exactly like Newton's shifted source, in both directions of motion, at every rad
 
 ## Part 14. Kerr's orbits over the poles (round 19)
 
-Asked at the end of Part 13. Brennan was asleep and had let the project pick which leads to follow, and this one was
-picked: does Kerr's orbit over the poles follow the shifted source's exact polar law, in the same radius? The answer
+Asked at the end of Part 13: does Kerr's orbit over the poles follow the shifted source's exact polar law, in the same radius? The answer
 decides whether Kerr's shape matches the shifted source everywhere or only in the equator.
 
 **Result: everywhere at Newtonian strength, and only in the equator beyond it.** Kerr's polar orbit (one with no
@@ -1470,7 +1465,7 @@ twist drops out of these rates entirely.)
 
 ## Part 15. Kerr's polar orbit, split into the field's pieces (round 20)
 
-Asked at the end of Part 14, and picked overnight under Brennan's go-ahead to follow worthy leads: are Kerr's extra
+Asked at the end of Part 14: are Kerr's extra
 polar terms in a²M/r³ the spin's twist acting twice, or the shift's shape meeting the mass? The test is the one
 Part 11 used. Write Kerr's orbits in the exact Kerr–Schild mass shell, put a dial on each piece of the field, and turn
 the pieces on and off.
@@ -1532,7 +1527,7 @@ At this order the pieces add: 16 − 1 = 15. P·P changes nothing in the up-and-
 a²/r²; E·P moves the modulus to a²((r² + a²)² + 4Ma²r)/(r²((r² + a²)² + 4Mr³)), lower by about 4M/r. So E·P, the
 cross term between the orbit's energy and its push along the rays, carries nearly all of it. Its weight 2Mr/Σ is the
 river's v², the speed from the velocity rule, so E·P is exactly where the river's velocity combines with the orbit's
-own motion. That is the place Brennan's jet rule for combining velocities would act. The Kerr–Schild shell already
+own motion. That is the place the jet rule for combining velocities would act. The Kerr–Schild shell already
 combines them exactly, as the square (k·p)², so this round needed no separate velocity-addition step; whether the jet
 rule reproduces that square is a separate question. (Part 16: it does; composing push and twist as one jet gives
 exactly the square, including its cross piece P·S.)
@@ -1561,7 +1556,7 @@ the twist takes out −28. Over the poles there is no twist to take it out, and 
 - **Lead?** Yes. The cancellation is exact and integer (+20 + 8 = 16 + 12), which asks for a reason. One candidate:
   in the equator a circular orbit's twist S and push P are tied together by the orbit's own spin L, and the cancellation
   may be the statement that the twist and push combine into a single boost there. That is the kind of combination
-  Brennan's jet rule describes, and it's the next thing to test. (Part 16: the one jet is real and does a lot, but this
+  the jet rule describes, and it's the next thing to test. (Part 16: the one jet is real and does a lot, but this
   cancellation doesn't come from it.)
 - **New here:** the piece-by-piece split of Kerr's polar orbit; the twist dropping out of r, θ and t for L = 0 and its
   turning rate written by piece; E·E alone giving the shifted source's polar law exactly; the polar and equatorial
@@ -1571,7 +1566,7 @@ the twist takes out −28. Over the poles there is no twist to take it out, and 
 
 ## Part 16. Push and twist: one jet, or two velocities? (round 21)
 
-Asked at the end of Part 15, and picked under Brennan's overnight go-ahead. Brennan's jet rule says that wherever
+Asked at the end of Part 15. The jet rule (a working rule of the project since Nov 27) says that wherever
 velocities combine, we should use the jet instead (the frame-dragging work is why: velocity alone got the spin right
 only to first order). In the equator the push brings +28 and the twist takes out 28. Is that because the push and the
 twist combine into one boost, one jet, rather than adding as two separate velocities?
@@ -1666,7 +1661,7 @@ poles.
 - **What it settles:** the jet rule is right for the river's push and twist. Composing them as one jet is exactly what
   Kerr does, and adding them as two velocities breaks empty space, the clock gap's 2πa, the spin term's stop at
   8χu^{3/2} and the strong-field turning of polar orbits. The specific cancellation of round 20 isn't from it.
-- **What it adds:** a concrete reason for Brennan's rule in the gravity work. Every place where the spin meets the mass
+- **What it adds:** a concrete reason for the jet rule in the gravity work. Every place where the spin meets the mass
   at strong field (the clock gap, the spin term, the polar plane's turning) is held in place by the jet's cross piece.
   The clock gap of Part 1 becomes a statement about composition: turn and push as one shear.
 - **Lead?** Yes. The jet rule now has a sharp, checked role here, and it says where to look next. One open question is
@@ -1932,7 +1927,7 @@ the derivation from R = R′ = 0 in a few lines; a proof that it equals Teo's Eq
 the exact coefficients, set against Sago and Fujita's series; the clock and turning terms as the completion of Eleni
 and Apostolatos's comparison; and the flight check of 18.4. Before that, read Wilkins 1972, Teo 2003 and the papers
 that cite Teo 2021, since one of those could already hold the K form. It is a clean simplification, not new physics,
-so it suits a short paper or arXiv note. Publishing is Brennan's decision.
+so it suits a short paper or arXiv note. Whether to publish is a decision for the maintainer.
 
 **Lead, on its own merits.** The check takes away round 23's headline: Kerr as Newton's ring plus a change in one
 term was published in 2019. That supports this page's reading rather than weakening it, because two groups reached
@@ -2120,7 +2115,7 @@ cross term), but in the radial function they add exactly.
 
 Parts 19 and 20 found that, counted per unit energy, Kerr's orbits are Newton's spinning ring (the river's time part)
 plus the push plus the twist, in both planes. Part 6 put charge on the same shifted source and got the charged spinning
-black hole (Kerr–Newman). Brennan asked whether the charged hole's extra terms come from the push alone.
+black hole (Kerr–Newman). Question: do the charged hole's extra terms come from the push alone?
 
 **In one line:** no, and nothing new is needed. Charge sits in mass's slot in every piece. Its leading term is Newton's
 pull of the electric field's energy, in the time part. Its relativistic terms are the push's, and the twist's 8qv
@@ -2193,7 +2188,7 @@ The same law, written against Part 17's: D_V − 3(V − q)² + (s²/V²)(1 + q�
 *DRAFT, round 28 (Nov 27, 2026). Script: `shadow_split.py`. Checks: SH1–SH4.*
 
 Parts 19 to 21 split orbits of matter into the river's three pieces: the time part (Newton's spinning ring), the push
-and the twist. Brennan asked for the same split of the black hole's shadow, the dark outline the Event Horizon
+and the twist. This part makes the same split of the black hole's shadow, the dark outline the Event Horizon
 Telescope photographed. A shadow is made of light, so this is the split for rays (null paths, E = 1), in the same
 Kerr–Schild shell.
 
@@ -2292,7 +2287,7 @@ calibrated simulations, which is why the shadow's error bar is larger.
 comparison). Checks: EC1–EC4.*
 
 A radar signal that grazes the Sun comes back late: the Shapiro delay, about a quarter of a millisecond for a grazing
-round trip. Brennan asked for it split into the river's time part, push and twist, and asked for the prediction to be
+round trip. This part splits it into the river's time part, push and twist, with the prediction
 written down first, with the dial settings fixed from earlier results, and compared with the Cassini spacecraft's
 measurement only afterwards.
 
@@ -2319,7 +2314,7 @@ it was fitted to a delay. As a second, data-only setting, Sgr A*'s shadow (Part 
 17:19:48 UTC (script sha256 d3204647…), and the two files were committed on their own as 3028033 at 17:22:22
 UTC. `echo_compare.py` was written and run at about 17:20, after the prediction file and its hash existed but two
 minutes before that commit landed; the prediction file is unchanged since (same hash). One caveat: Cassini's value has been public since 2003, and it was looked up before
-Brennan's request to predict first. The timestamp shows that the dials and the prediction come from earlier work and
+the decision to predict first. The timestamp shows that the dials and the prediction come from earlier work and
 use no delay data, not that the number was unknown.
 
 ### 23.2 The delay, piece by piece (EC1, EC3)
@@ -2396,8 +2391,8 @@ mass when body 1 is the big one. (b) The size floor, written before any measured
 ### 24.1 The test
 
 Parts 9 and 10 took the two-body rules to the second level (2PN): the three rules missed by a clean polynomial, and
-adding field energy as a fourth rule, with its shapes read from relativity, closed the gap at every mass ratio. Brennan
-asked where the rules stop matching at the next level, across the big and the small and everywhere in between.
+adding field energy as a fourth rule, with its shapes read from relativity, closed the gap at every mass ratio. Question:
+where do the rules stop matching at the next level, across the big and the small and everywhere in between?
 
 Building the rules' whole third-level field would be a long calculation. One property settles the question without
 it. Every piece the rules use (the light-speed potentials, the multiplied clocks, the dressed masses, Fock's
@@ -3048,7 +3043,7 @@ any cutoff that counts points only.
 
 - **Holds:** full Kerr comes out of a flat lattice plus cells that each carry a velocity and a turn. The equations
   hold to 50 digits, the curvature is Kerr's own, and the turn's size, shape and speed law are all forced. The cells
-  obey the same zero-energy rule as before. Brennan's "more structure than velocity" is exactly one extra shear per
+  obey the same zero-energy rule as before. The jet-river page's "more structure than velocity" is exactly one extra shear per
   cell.
 - **Opens a lead:** the turn is visible as a clock gap, 2πa per lap, equal to Kerr's clock effect. Deriving that gap
   from the dial, rather than reading it off Doran's metric, would make the turn an output. A second, smaller lead: no
@@ -3097,7 +3092,7 @@ any cutoff that counts points only.
   up-and-down and clock rates and only turns the plane, at 2MraE/Δ (Lense–Thirring far out). The river's time part
   alone gives the shifted source's polar law exactly. In the equator the twist cancels the push's terms exactly
   (+20 + 8 − 16 − 12 = 0).
-- **Push and twist as one jet (Part 16):** composing them as one jet (Brennan's jet rule) gives the field's cross piece
+- **Push and twist as one jet (Part 16):** composing them as one jet (the jet rule) gives the field's cross piece
   P·S; adding them as two velocities drops it. That piece adds nothing to Part 15's cancellation, but without it the
   field isn't empty space, the spin term picks up (1 − 2u)(1 − 3u), the clock gap shrinks to 2πa(1 − 4M/r), the shape
   term grows a tower, and polar orbits turn slower by Δ/(r² + a²). With one jet the push answers the orbit's energy

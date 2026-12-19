@@ -5,9 +5,8 @@
 ## What this is
 
 Newton's first law, the same law in every steadily moving frame, and the second law with unit mass, proved as chains
-of the proof language's moves on every dial. Brennan, Dec 14, 2026 (call): "I'm curious if we can start working our
-way up to maybe Newton's laws"; "If there are already proofs in our repo, then I think we should redo them as RCL";
-"I don't want to have two different ways to prove the same thing." Status: working, rungs 1 to 4 of the ladder
+of the proof language's moves on every dial. Started Dec 14, 2026, working up toward Newton's laws; proofs already
+in the repo are redone in RCL in place of the old ones, so there are never two different ways to prove the same thing. Status: working, rungs 1 to 4 of the ladder
 below. Parent: [9.2.5 Proof moves](../README.md). Lean:
 [`Lean_9_2_5_6__Motion.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_6__Motion.lean), core Lean
 only, no `sorry`, no real numbers (it is one of the files the no-reals check covers, [docs/REAL-FREE.md](../../../../docs/REAL-FREE.md)).
@@ -57,7 +56,7 @@ Left as they are, with the reason:
   any operation that groups, commutes and undoes every value, a wider setting than one dial; the moves work on a
   dial, so swapping them in would narrow those statements. They are the same ideas as `run_with_no_pull_is_steady`,
   `tick_reverses` and `pulled_in_steady_frame`, in another setting (neither statement implies the other: a dial need
-  not undo every value, and an abstract operation is not a dial). Whether to keep both is Brennan's call.
+  not undo every value, and an abstract operation is not a dial). Whether to keep both is pending review by the maintainer.
 - `galileo` and `speed_chain` on page 4.1.5 (the speed ruler) are a different fact: speeds add (and, at q ≠ 0,
   compose as Einstein's), read on the plane of a frame's clock and position. Rung 3 here is about pulls, not speeds.
 

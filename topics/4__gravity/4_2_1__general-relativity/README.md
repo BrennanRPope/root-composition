@@ -6,7 +6,7 @@
 
 Page: [index.html](index.html) (source index.html)
 
-Question (Brennan, Nov 25): special relativity's velocity addition is the circle operation ∘₁ (called mult-add before 1.0); can we get from the
+Question (Nov 25): special relativity's velocity addition is the circle operation ∘₁ (called mult-add before 1.0); can we get from the
 circle-operation geometry to Einstein's field equations G = 8πG T, or find the exact step where it fails?
 
 ## Answer

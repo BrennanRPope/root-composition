@@ -5,7 +5,7 @@
 ## What this is
 
 The fourth bounds hole, picked because the Lee–Yang hand proof below p = 4 needs a floor under a total: the big part
-minus the small part, |M₁| − |M₀| ≤ |M|. Brennan, Dec 12, 2026 (relayed): "Do the reverse triangle". One new candidate
+minus the small part, |M₁| − |M₀| ≤ |M|. Built Dec 12, 2026. One new candidate
 move, **yield lower bound by reverse triangle**. Status: working. Parent: [9.2.5.3 Proof golf](../README.md). Lean:
 [`Lean_9_2_5_3_15__GolfReverseTriangle.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_15__GolfReverseTriangle.lean), core Lean only, no
 `sorry`. The needs list is [docs/LEE-YANG-BOUNDS.md](../../../../../docs/LEE-YANG-BOUNDS.md).

@@ -4,7 +4,7 @@
 
 **Verdict.** Rotations on their own don't force it, because real-number quantum mechanics also evolves by rotations. Add two textbook facts, energy = ħ × turning rate and "only energy differences matter", and two more assumptions stated below (A5, A6), and a five-line proof follows: every Hamiltonian must turn states with one and the same quarter turn J (J² = −1). That J does the job of i in Schrödinger's equation, and it is shared by the whole world, which rules out real quantum mechanics with independent parts under the usual tensor product.
 
-Asked by Brennan (Nov 26): "I really want to prove quantum mechanics requires complex numbers because the steps along the way are rotations."
+Question (Nov 26): can one prove that quantum mechanics requires complex numbers because the steps along the way are rotations?
 
 Method: published work first. Anything not found in the sources is labeled *ours*.
 
@@ -36,7 +36,7 @@ States are real unit vectors in ℝⁿ. Observables are symmetric matrices, and 
 
 | | Assumption | Where it comes from |
 |---|---|---|
-| A1 | A(H) is antisymmetric: **every step is a rotation** | Brennan's premise; continuous reversibility (Hardy; Masanes–Müller). **Can be replaced by: no state runs away (below)** |
+| A1 | A(H) is antisymmetric: **every step is a rotation** | The starting premise; continuous reversibility (Hardy; Masanes–Müller). **Can be replaced by: no state runs away (below)** |
 | A2 | A(H) commutes with H: **energy is conserved** | Noether; Stone. **Not needed: it follows from A3 and A4 (step 3)** |
 | A3 | A(H)² = −H²/ħ²: **a state of energy E turns at rate E/ħ** | Planck–Einstein. **Weaker version is enough: the rate only has to be some fixed function of E (see below)** |
 | A4 | A(H + c) = A(H) + c·A(1): **only energy differences matter** | the zero of energy is a convention. **Also derivable: it follows from how two systems combine (below)** |
@@ -117,7 +117,7 @@ Without A6 (C4), on the plain real product the two bookings differ and J ⊗ J i
 ![Table of assumptions A1 to A6 with where each comes from and what goes wrong without it. A1 to A3 (blue) give a quarter turn; A4 to A6 (orange) make it one shared i.](figures/r5-assumptions.png)
 
 - **A1–A3 give a J for each dynamics.** This part is known and is not a proof: real quantum mechanics passes it.
-- **A4 makes the J shared by every Hamiltonian.** This is the step Brennan's idea needed. Without it you get real quantum mechanics (C2, T4).
+- **A4 makes the J shared by every Hamiltonian.** This is the step the idea needed. Without it you get real quantum mechanics (C2, T4).
 - **A4 also rules out genuine quaternionic QM** (C3b), and **A5 rules out the quaternionic variant** (C3).
 - **A6 makes one J for the whole world** and gives local tomography (T6, C4).
 
@@ -159,7 +159,7 @@ I didn't find the energy-zero argument in what I read. It is short enough that i
 
 ## 9. Is it a lead?
 
-**Yes, as a clean proof. It is not new physics.** It turns Brennan's premise into a theorem with one honest correction: rotations get you a quarter turn, and "only energy differences matter" makes it one shared i. The argument is five lines, uses only textbook assumptions, and lands on the experimentally tested property (local tomography). It is worth writing up as a short note once someone who knows the real-Hilbert-space literature has checked that the energy-zero step isn't already published.
+**Yes, as a clean proof. It is not new physics.** It turns the starting premise into a theorem with one honest correction: rotations get you a quarter turn, and "only energy differences matter" makes it one shared i. The argument is five lines, uses only textbook assumptions, and lands on the experimentally tested property (local tomography). It is worth writing up as a short note once someone who knows the real-Hilbert-space literature has checked that the energy-zero step isn't already published.
 
 ## Checks
 

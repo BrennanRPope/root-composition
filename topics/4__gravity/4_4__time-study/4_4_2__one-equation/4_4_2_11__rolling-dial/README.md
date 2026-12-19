@@ -31,7 +31,7 @@ They bend w in opposite directions as you look back in time. Euclid-class errors
 
 Rolling does not untie curvature. The dial's energy falls only 11–26% since z = 10, so the literal tie still gives Ω_k ≈ −0.66, against a measured value near 0.
 
-## His readings, checked
+## Readings, checked
 
 - **Entropy (H6):** ρ = T·S/V for the horizon, with T = 1/(2πL) and S = πL²/G, gives exactly 3/(8πG L²), the c = 1 density.
 - **Light speed (H7):** in conformal time (each tick stretched by the size of the universe), light moves at exactly c, and distant clocks look slowed by 1 + z. This is standard, and supernova light curves show the slowing. It describes the expansion; it adds no new physics by itself.

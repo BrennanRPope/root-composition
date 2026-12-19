@@ -4,10 +4,10 @@
 
 > **Names:** some words or symbols on this page (fused, wall, Tsallis q) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-**Nov 27 2026.** Part of Root Composition Theory (repo: root-composition). Asked for by Brennan on a
-voice call: look at the negative side of the odds dial, and especially the point −1, "and see if we can discover anything
-just by looking at that point"; then "the negative might mean a different time, a different arrow of time ... could we
-link the two concepts together ... it may even be literally fundamentally the same thing."
+**Nov 27 2026.** Part of Root Composition Theory (repo: root-composition). Question: what is on the
+negative side of the odds dial, and especially at the point −1, and can anything be discovered just by looking at that
+point? The negative side might mean a different arrow of time; could the two concepts be linked, or even be
+fundamentally the same thing?
 
 Checks: `checks.py` → `checks_output.txt`, **37 of 37 pass** (exact fractions, numpy, a Poisson simulation).
 Lean: `lean/Lean_1_4_2__NegativeOdds.lean`, **22 theorems**, core Lean 4.37.0-rc1 against `FusedAlgebra.Lean_0_1__Base`, compiles clean, no
@@ -51,7 +51,7 @@ negative side of the dial brings in only two new things: undo, and a sign.
   t = −1 (the wall).
 - **Divide by zero.** Wall meets certain is 0 × ∞ in the lift: plain arithmetic gives no answer. Keeping the count of
   zeros does: write each multiplier as (coefficient, net zeros) and multiply coefficients while adding counts (Lean
-  `Kept`, `doom_destiny`; check 12). This is Brennan's founding wish ("invert and get an answer when I divide by zero"
+  `Kept`, `doom_destiny`; check 12). This is the theory's founding aim (invert, and get an answer when dividing by zero,
   by saving information) in its simplest working form. The bookkeeping itself is the standard valuation, or leading term
   of a Laurent series; known.
 
@@ -140,7 +140,7 @@ parity mechanic but is easy to make confusing.
 
 ## 7. Is odds a fundamental dial?
 
-This page leans toward Brennan's game-maker instinct: on the clock, odds are read off rate × time, so t is set by the
+This page leans toward a game designer's view: on the clock, odds are read off rate × time, so t is set by the
 structure that produces it. It does not settle the dial audit.
 
 ## Verdict

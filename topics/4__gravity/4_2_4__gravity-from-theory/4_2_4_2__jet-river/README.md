@@ -4,7 +4,8 @@
 
 > **Names:** some words or symbols on this page (twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Asked by Brennan (voice call): "it's this idea of a number being represented by multiple dimensions ... I think the jet may be what we talked about as well", and "there's more structure to it, I think, than just velocity ... not just the first derivative".
+Question: a number can be represented by several dimensions at once, and the jet may be that idea. Does the river
+have more structure than velocity alone, beyond the first derivative?
 
 Follows `../4_2_4_3__river-rebuild/` (the river built on the velocity-line rule) and `../4_2_4_1__dimension-dial/`. Uses the jet
 layers from `../../../0__trunk/0_1_7__jet-fields/`.
@@ -25,7 +26,7 @@ Two honest limits. First, one input is still there: the cells form the theory's 
 own clock. That replaces the earlier "proper time and areal radius" bridge with one structural sentence, but it is
 still an assumption. Second, that flat lattice fails at second order in spin: the full Kerr black hole needs cells
 that carry a rotation as well as a velocity, and a lattice that curves. That is the "more structure than velocity"
-Brennan described, and it shows up exactly there.
+the question anticipated, and it shows up exactly there.
 
 The operation itself, Q = 8πGρ, is known: it is Einstein's energy constraint (Arnowitt, Deser and Misner, 1959) written
 in river variables. What is ours is reading it as the cube's second layer of the river's jet, and the checks that

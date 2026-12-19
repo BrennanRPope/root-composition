@@ -7,8 +7,8 @@
 > meaning is in play.
 
 **open (Nov 30, 2026).** This page is written as the journey, in the order the work happened, because
-the wrong turns teach as much as the result (Brennan: "I want this to be a journey not just a clean result ... an
-instructive story on how to arrive at a solution"). The first pass ended in a "closed, not a lead" verdict; that verdict
+the wrong turns teach as much as the result: it is meant as an instructive story of how to arrive at a solution, not
+just a clean result. The first pass ended in a "closed, not a lead" verdict; that verdict
 and its negative findings are kept below, because they set bounds on the operation.
 
 **Result first.** The operation maps onto a vortex crowd in three ways that pass tests the definitions don't decide: a vortex
@@ -26,10 +26,10 @@ check; output in `mappings_output.txt`). `figures.py` and `figures2.py` draw the
 1. **The ask and the sweep.** A dial from complete randomness to order: Onsager's temperature on a vortex crowd.
 2. **First pass: neat ties that test nothing.** k = −β only by definition; the crowd's energy joins by a scale factor,
    not the operation. Written up as "closed, not a lead".
-3. **Brennan: keep going.** Find a mapping onto vortices that could fail a test, and pass it.
+3. **Keep going.** Find a mapping onto vortices that could fail a test, and pass it.
 4. **Mapping 1:** a vortex core is the operation's wall, and cores composed by the operation move right.
 5. **Mapping 2:** one k runs from −1 (random) to −2 (the wall) along the temperature.
-6. **Brennan's hidden rotation (mapping 3):** deterministic motion, no dice, gives the same k.
+6. **A hidden rotation (mapping 3):** deterministic motion, no dice, gives the same k.
 7. **Bell at the heart:** the cosine derived from one shared rotation composed by the operation, 2√2 as its ceiling.
 8. **Where it stands:** the Born square is still an input. That is the open gap.
 
@@ -37,8 +37,7 @@ Plain names: the **scaling dial** k (affine name: trace dial), the **wall** −1
 
 ## Step 1. The ask, and the sweep
 
-Brennan wanted "a dial that would take us from complete random to order", and called this test "exactly where we
-should go next". Onsager's temperature is the textbook dial of that kind for a vortex crowd, so the first job was to
+The goal was a dial that takes us from complete randomness to order, and this test was the natural next step. Onsager's temperature is the textbook dial of that kind for a vortex crowd, so the first job was to
 see it work.
 
 20 point vortices, 10 spinning each way, in a disk with a solid wall (image vortices). Energy is the standard
@@ -72,10 +71,10 @@ The first write-up stopped here and called it closed: a temperature knob for the
 The negative part still stands and is kept, because it marks a bound: **the operation does not describe how a long-range
 crowd's energy combines.**
 
-## Step 3. Brennan: keep going
+## Step 3. Keep going
 
-Brennan didn't accept the stop: "I want it to be a good tool that actually works ... I don't think this is sufficient
-to call it complete", and asked us to "properly map that onto [vortices]". The lesson of step 2 set the bar for what
+The stop was not accepted: the dial should be a good tool that actually works, and the first pass was not sufficient
+to call it complete. The next job was to map it properly onto vortices. The lesson of step 2 set the bar for what
 came next: a tie that a definition guarantees, or that a simpler rule beats, is not evidence. A mapping is worth having
 only if it makes a prediction the definitions don't decide, and the vortices could prove it wrong.
 
@@ -111,11 +110,11 @@ then predict "at least one of n" for n = 3 to 10 from the operation's own n-fold
   law's prediction is the same as a two-state mixture of independent chances (de Finetti), which is the honest
   reading of why it works.
 
-## Step 6. Brennan's hidden rotation (mapping 3): no dice
+## Step 6. A hidden rotation (mapping 3): no dice
 
-Mapping 2 says the crowd's randomness has the operation's shape. Brennan then asked where randomness itself comes from: "what
-if there was some sort of deterministic underpinnings ... a helix basically, or a small mod over a rotation ... that is
-at the heart of probability", and how the operation could guide us under that assumption. A vortex crowd is a clean place to
+Mapping 2 says the crowd's randomness has the operation's shape. The next question is where randomness itself comes
+from: what if there were a deterministic underpinning at the heart of probability, a helix, or a small modulus over a
+rotation, and how could the operation guide us under that assumption? A vortex crowd is a clean place to
 try it, because its motion is deterministic: every vortex just circles the others.
 
 Start crowds from samples, then let them move only by their own deterministic flow (Kirchhoff's equations from the same
@@ -134,11 +133,10 @@ not local, which is what Bell's theorem asks of any hidden mechanism.
 
 ## Step 7. Bell at the heart: the cosine from one shared rotation and the operation
 
-A deterministic hidden rotation runs straight into Bell's theorem, which rules out every local one. Brennan's answer
-was to lean in: "let's make sure we are obeying Bell's theorem ... and maybe put Bell's theorem at the heart of the
-mechanism even". Then, offered the choice of only checking the number 2√2 or deriving the cosine curve from the shared
-rotation itself: "that is what I'm talking about right there. Let's do that." So the cosine below is derived, not
-looked up.
+A deterministic hidden rotation runs straight into Bell's theorem, which rules out every local one. The answer
+here is to lean in: obey Bell's theorem, and even put it at the heart of the mechanism. Of the two options, only
+checking the number 2√2 or deriving the cosine curve from the shared rotation itself, this page takes the second. So
+the cosine below is derived, not looked up.
 
 The steps (`bell.py`; the inputs are marked):
 

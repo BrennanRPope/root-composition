@@ -4,11 +4,10 @@
 
 > **Names:** some words or symbols on this page (⊕) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Nov 26, 2026. Asked for by Brennan on a voice call: "Let's do a deep dive into the concept of action and see how we can model
-it with these shapes, really our entire model, and whether we can get a clearer picture of what
-action really is." He then asked to call it **quantum action** and to fold in quantum gravity ("I wonder if action minimization might yield a theory of quantum gravity"). Checks: `checks.py` → `checks_output.txt`, **27/27 pass**
-(numpy, scipy, sympy, mpmath). Lean: `lean/Lean_3_4_2__QuantumAction.lean`, 18 theorems plus 2 ext lemmas, **compiled into the library as `Topics/Lean_3_4_2__QuantumAction` on Nov 26** (it was written with no Lean toolchain in
-this session); every identity in it is checked by `lean_identities_check.py` (10/10). Pictures: `figures.py` → `figures/`.
+Nov 26, 2026. The question: a deep dive into the concept of action, how to model it with these shapes (really the
+whole model), and whether that gives a clearer picture of what action really is. The page calls it **quantum action**
+and folds in quantum gravity: might action minimization yield a theory of quantum gravity? Checks: `checks.py` → `checks_output.txt`, **27/27 pass**
+(numpy, scipy, sympy, mpmath). Lean: `lean/Lean_3_4_2__QuantumAction.lean`, 18 theorems plus 2 ext lemmas, **compiled into the library as `Topics/Lean_3_4_2__QuantumAction` on Nov 26** (it was first written without a Lean toolchain at hand); every identity in it is checked by `lean_identities_check.py` (10/10). Pictures: `figures.py` → `figures/`.
 
 Builds on and does not repeat: `quantum-to-classical/` (the action coordinate a = E(ks)/k with k = i/ħ, the path-sum dial),
 `why-i/` (Feynman's dial, Wick rotation, Maslov phase for the oscillator), `precession/` (turn = d × area),
@@ -158,7 +157,7 @@ loop turns vertical. Right: error of this rule against the exact levels, with th
 
 *Fig 7. The path dial from the quantum-to-classical page, with quantum gravity's attempts placed on it.*
 
-- Brennan's question was whether action *minimization* might give quantum gravity. Quantum mechanics does not minimize
+- The question was whether action *minimization* might give quantum gravity. Quantum mechanics does not minimize
   action: it adds up every path, each weighted by a turn e^{iS/ħ}. Only when action is huge compared with ħ do the
   turns cancel everywhere except near the least (stationary) action path. On our dial that is the imaginary axis
   (quantum) running out to the ring at infinity (classical). This was shown on the quantum-to-classical page (36/36),
@@ -168,7 +167,7 @@ loop turns vertical. Right: error of this rule against the exact levels, with th
   statistics axis, summing e^{−S}. Einstein's equations are the ring at infinity. So "minimizing action" is the
   classical end of every quantum gravity attempt, not a theory of quantum gravity by itself.
 
-## 7. Gravity's action, and 3D quantum gravity (Brennan's added question)
+## 7. Gravity's action, and 3D quantum gravity (the added question)
 
 ![Regge](figures/fig8-regge-turns-times-sizes.png)
 

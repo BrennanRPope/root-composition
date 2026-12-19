@@ -4,8 +4,7 @@
 
 > **Names:** some words or symbols on this page (rung, wall, Tsallis q) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Nov 25, 2026. Open exploration, asked for by Brennan ("come back with something you find interesting... the goal is
-finding this North Star"). Checks: `checks.py` → `checks_output.txt` (23/23 pass). Pictures: `figures.py` →
+Nov 25, 2026. An open exploration of where the operation meets quantum gravity. Checks: `checks.py` → `checks_output.txt` (23/23 pass). Pictures: `figures.py` →
 `figures/`. Second pass: `checks2.py` → `checks2_output.txt`, pictures from `figures2.py`. Pushed Nov 25 as a draft (working folder `exploration/`). Marked DRAFT: the computations reproduce known results; the "ours" items below are
 readings and proposals, not theorems yet.
 
@@ -17,11 +16,11 @@ And as of 2025 there is a proof that an entanglement rule holds for every geomet
 mapped onto another without stretching a single edge, so in this corner of quantum gravity, proofs are maps between
 cubes.
 
-## Why I picked it
+## Why this direction
 
-Three things made me stop.
+Three things point here.
 
-1. **It is the North Star's best-tested bridge.** Ryu–Takayanagi (2006) says that in a quantum system with a gravity
+1. **It is the best-tested bridge between quantum mechanics and gravity.** Ryu–Takayanagi (2006) says that in a quantum system with a gravity
    dual, the entanglement entropy of a region equals the area of the smallest surface in the curved spacetime that
    hangs off that region, divided by 4G. Quantum information on one side, geometry on the other, one equation.
    From it, people derived Einstein's equations themselves (linearized) from the first law of entanglement
@@ -108,7 +107,7 @@ endpoints). For a one-body function the cube sum is n(1+k)^(n−1) times its ave
 (checks A3, A4). So k = −1 is forced: it is the only dial setting at which the cube sum forgets the cutoff and keeps
 only the shared, geometric information.
 
-## How it might touch the North Star
+## How it might bear on quantum gravity
 
 The open question "which quantum states have a spacetime?" has a partial, checkable answer: their entropy cube must
 pass every hypercube-contraction test. MMI is the first test (three regions), and five regions are fully mapped;
@@ -136,7 +135,7 @@ quantum states and curved geometry are already known to be the same thing.
 | Multipartite information as alternating (Möbius) sums over subsets | Known | McGill 1954; standard |
 | I₃ and the other multipartite informations are our cube sum at k = −1 | **New here (reading)** | this note, checks A1–A2 |
 | k = −1 is the only dial value that removes the one-body (cutoff) part; cube sum of a one-body function is n(1+k)^(n−1)·mean | **New here (elementary, but stated in our terms)**; the cutoff-freedom of "balanced" inequalities is known | checks A3–A4, Fig 6 |
-| MMI's contraction map is unique, and collapses all four non-region corners to one point | Computed here; may be noted in the literature, I didn't find it said | check B |
+| MMI's contraction map is unique, and collapses all four non-region corners to one point | Computed here; may be noted in the literature; we did not find it stated | check B |
 | Lean-verified contraction maps as a route into the six-region cone | **New here (proposal)** | next steps |
 
 ## Next steps (proposals, nothing started)
@@ -159,7 +158,7 @@ quantum states and curved geometry are already known to be the same thing.
 
 # Second pass (Nov 25, evening): following it deeper
 
-Brennan: "Whoa, that is a great find! Follow it deeper." Checks: `checks2.py` → `checks2_output.txt` (32/32 pass),
+The first pass was promising enough to follow further. Checks: `checks2.py` → `checks2_output.txt` (32/32 pass),
 helpers in `checks_lib.py`. Pictures: `figures2.py` → figures 7–12. Still DRAFT.
 
 ## The result in plain words
@@ -218,11 +217,11 @@ neighbouring intervals in AdS₃), not MMI in general.
   value carves out a known cone.
 - **(b) Softening the min cut** (log-sum-exp at softness h, the Maslov / tropical dial the operations catalog already
   lists under "rescale"). h = 0 is the min cut. For h > 0 these are Ising free energies, which is what the averaged
-  Rényi-2 entropy of a random tensor network with bond dimension D = e^(1/h) becomes (Hayden et al. 2016; I did not
+  Rényi-2 entropy of a random tensor network with bond dimension D = e^(1/h) becomes (Hayden et al. 2016; we did not
   check our normalization against theirs exactly). **Numerical observation:** with positive weights, no violation of
   subadditivity, MMI, the MMI uplift or the five-region cyclic rule at any h tested (up to h = 100 for MMI and h = 10 for the five-region rules, in side probes beyond checks.py); with
-  mixed-sign weights 30% break MMI. I did not find this stated in the literature. Subadditivity here looks like the
-  FKG inequality for ferromagnets; I have no proof for MMI or the five-region rules. **This is a lead worth
+  mixed-sign weights 30% break MMI. we did not find this stated in the literature. Subadditivity here looks like the
+  FKG inequality for ferromagnets; there is no proof here for MMI or the five-region rules. **This is a lead worth
   following**: if true in general, the holographic cone would hold for a whole family of "fuzzy" geometries, not
   just the sharp classical limit.
 - **(c) Rényi index.** Generic random states break MMI at every α from ¼ to ∞; sparse states about 10–16% of the time.
@@ -237,7 +236,7 @@ shortest at k = 0 (7 terms vs 9 at k = −1), because it is I₃ of merged parti
 at k = −1 and 0. Every other k spreads all of them out to every corner. So k = −1 is the natural basis for the
 "atoms" (Hernández-Cuenca, Hubeny and Jia work in this basis), but not uniformly the shortest.
 
-## Fig 11. The concrete North Star link
+## Fig 11. The concrete link to gravity
 
 ![fig11](figures/fig11_first_law.png)
 
@@ -268,7 +267,7 @@ Partly. What matched: the k = −1 corner basis (the multipartite informations),
 the flip φ₋₁, the height-flow law E, and the tropical "rescale" dial. What did not: the contraction maps themselves
 use the cube as a **metric space** (Hamming distance; image graphs are "partial cubes"), which the project has not
 used. Our corner weights k^rank are distances from the empty corner, and a contraction map that fixes the purifier
-corner never increases rank, but I found nothing deeper than that. The determinant dial (the plane dial) d and the soliton pair weights did
+corner never increases rank, but we found nothing deeper than that. The determinant dial (the plane dial) d and the soliton pair weights did
 not show up.
 
 ## Already known vs new here (second pass)
@@ -378,7 +377,7 @@ nodes, the "uplifted" five-party rule (S_ABC + S_ADE + S_BCDE ≥ S_A + S_BC + S
 46, 1976), from their proof of the GHS inequality; Griffiths' first inequality is from 1967 (Ginibre 1970 for
 general single-site measures). Strong subadditivity of these fuzzy entropies is standard (it is the FKG lattice
 property of the terminals' marginal). Applying the technique to the 8-pinning inequality, and so to holographic
-monogamy for Ising free energies and annealed tensor-network Rényi-2 entropies at any bond dimension, I did not find
+monogamy for Ising free energies and annealed tensor-network Rényi-2 entropies at any bond dimension, we did not find
 in the literature (searched: random tensor networks at finite bond dimension, holographic entropy cone, annealed
 Rényi entropies and domain walls, effective multi-spin couplings of Ising marginals). Treat "ours" as "not found",
 not as "certainly new".
@@ -390,7 +389,7 @@ break it (Fig 15b). Single-hub Ising also reproduces Kadanoff's decimation sign:
 (1/8)[log cosh 4K − 4 log cosh 2K] is ≤ 0 because cosh⁴2K − cosh 4K = (cosh²2K − 1)² (check K11).
 
 **Five regions (evidence only, Fig 17).** Optimising weights to break each of the five-party facets from
-Hernández-Cuenca 2019 (items 3–7 of his table; I could not retrieve item 8) found nothing positive (check K13).
+Hernández-Cuenca 2019 (items 3–7 of his table; we could not retrieve item 8) found nothing positive (check K13).
 Item 3 is proved by the theorem above; items 4–7 remain open for fuzzy cuts.
 
 **What it means physically.** The rule that entanglement can't be shared freely (monogamy) is the signature of a

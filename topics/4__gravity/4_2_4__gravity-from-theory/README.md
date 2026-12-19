@@ -4,8 +4,8 @@
 
 > **Names:** some words or symbols on this page (⊕, mult-add, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Asked by Brennan (voice call): the frame-dragging lead ("Yeah"), and Newton's inverse-square law, "I feel like we
-should be able to derive that also from this theory." Also: "I'm wondering if frame dragging might be related to the speed of light somehow."
+Questions: follow the frame-dragging lead; can Newton's inverse-square law be derived from this theory too; and is
+frame dragging related to the speed of light somehow?
 
 ## The result in three sentences
 
@@ -54,8 +54,8 @@ Exact result (sympy, F1a):
   rulers by mult-add inverse amounts, the same reason light bends twice the Newtonian amount. So the factor 4 in
   frame dragging is "half from clocks, half from rulers", exactly like light bending.
 
-**Brennan's speed-of-light question.** Yes. Frame dragging is the boost's corner term −q·u acting on Newton's field,
-so it scales as |q| = 1/c² and disappears in the Galilean limit. One refinement of the explanation from the call:
+**The speed-of-light question.** Yes. Frame dragging is the boost's corner term −q·u acting on Newton's field,
+so it scales as |q| = 1/c² and disappears in the Galilean limit. One refinement of the first explanation:
 the drag around a steadily spinning body doesn't need waves or a propagation delay. It comes from the boost law
 itself (Lorentz covariance). A finite invariant speed is exactly what a nonzero dial means, so the two statements
 agree in spirit; the theory pins it to the dial.
@@ -175,7 +175,7 @@ velocity geometry.* It would become a derivation if the theory gave a reason tha
 follow dial lines (inertia in velocity space, the way inertia is a straight line in space). We don't have that
 reason.
 
-**Follow-up (Nov 26): `velocity-lines/README.md`.** Brennan asked for that reason. Not found inside the operation
+**Follow-up (Nov 26): `velocity-lines/README.md`.** That page looks for that reason. Not found inside the operation
 alone; instead the rule is stated with the theory's dial addition ((−v₀) ⊕_κ v(t) stays on one line), shown to give
 1/r² without assuming three dimensions, to force n = 3 together with Gauss, and to be the same sphere as the
 hydrogen atom (Fock 1935). 13/13 checks.
@@ -232,7 +232,7 @@ bodies (Maxwell 1875, Poincaré 1908); no shielding is seen. Not followed.
 1. **1/r² from cube faces / flux.** A correct restatement with nothing added. Not a lead.
 2. **1/r² ⇔ dial-straight velocities, dial = −1/(2E).** Worth following. It is the only place where the theory's own
    geometry singles out the inverse-square law, and the same sphere (Fock 1935) explains the hydrogen atom's
-   energy levels, so it sits on a quantum–gravity crossing, which is the North Star's direction. The missing piece is
+   energy levels, so it sits on a quantum–gravity crossing. The missing piece is
    a reason for velocities to move on dial lines.
 3. **Frame dragging from Newton + the boost dial.** Done: it comes out, with the right numbers, and the 1/c² is the
    dial. Not new physics, but it removes the last precession that needed general relativity as input.
@@ -245,8 +245,8 @@ bodies (Maxwell 1875, Poincaré 1908); no shielding is seen. Not followed.
 
 ## What's still put in by hand
 
-- Newton's U = GM/r: the strength G and the three dimensions. (Newton's G is the subject of a separate running
-  thread.)
+- Newton's U = GM/r: the strength G and the three dimensions. (Newton's G is the subject of a separate page,
+  [4.3](../4_3__newton-g/README.md).)
 - Linear superposition (weak field).
 - The river postulate (which also contains Newton's escape speed).
 

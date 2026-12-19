@@ -8,10 +8,9 @@
 appearance below is someone else's published work; the only things this page adds are the order they are put in, the
 k each one sits at, and one lead (section 6).
 
-Asked for by Brennan on a call (math channel, Nov 30), in his words, lightly cleaned: "I want to run an analysis on all
-the different ways this law is described in different places, and then put that summary together ... a history of this
-law before now ... it's getting a full treatment here." Earlier the same day he mentioned that the operation "turned out
-to be something from an old paper from 2000"; section 5 says which paper that most likely is.
+Goal (Nov 30, 2026): analyse the different ways the operation is described in different places, and put the summary
+together as a history of the operation before this project. The operation was earlier recalled as appearing in an old
+paper from 2000; section 5 says which paper that most likely is.
 
 **The short answer.** The operation is old and has been found many times: by Pascal and Fermat for "at least one" chances
 (1654), by ring theorists as the circle composition (1940s), by topologists as the multiplicative formal group, by fuzzy
@@ -38,8 +37,8 @@ The search went in the order below, and the misses are kept because they show wh
    ([forces-as-curvature/prior-art-audit](../../4__gravity/4_2_5__forces-as-curvature/prior-art-audit/)) already name most of the
    fields. What they never did was put them in time order, or ask who treated the operation as a family rather than a tool. So
    the first finding is that the repo already knew most of the "where" and none of the "when".
-2. **The 2000 paper.** I searched our past conversations for it. The transcript shows Brennan's remark and an honest "I
-   don't know which paper he means". The likeliest match is our own Nov 27 prior-art check, which reported "the physics
+2. **The 2000 paper.** The project's earlier notes mention the paper but don't name it. The likeliest match is our own
+   Nov 27 prior-art check, which reported "the physics
    program built on the one law is already in print (Nesterov and Sabinin, 2000)". I also checked two other papers posted
    in December 2000 that fit (section 5).
 3. **Field by field.** For each field the brief and the repo named, I looked for the first use, the field's own name and
@@ -125,13 +124,13 @@ with the wall, the dial, or a non-commuting version.
 
 ## 5. The paper from 2000
 
-Three papers from 2000 fit Brennan's memory. I think the first is the one he means.
+Three papers from 2000 fit the recollection. The first is the most likely.
 
 1. **Nesterov and Sabinin, 2000 (most likely).** A. I. Nesterov and L. V. Sabinin, *Comment. Math. Univ. Carolinae* 41
    (2000), hep-th/0003238; and *Phys. Rev. D* 62, 081501(R) (2000), hep-th/0010159. They build curved space from a loop
    ζ⋆η = (ζ + η)/(1 − ζ̄η/R²), say "non-associativity is the algebraic equivalent of curvature", and get de Sitter space
    with an indefinite norm. Our Nov 27 prior-art check reported this paper as where "the physics program built on the one
-   law is already in print", which matches Brennan's words. Honest caveat: their law is the d-direction neighbour,
+   law is already in print", which matches the recollection. Honest caveat: their law is the d-direction neighbour,
    (a + b)/(1 − d·ab) along a line, not ∘ₖ itself. The two meet on the repo's (k, d) plane.
 2. **Abe, December 2000.** S. Abe, "General pseudoadditivity of composable entropy prescribed by existence of
    equilibrium", arXiv cond-mat/0012206 (the number means it was posted in December 2000). For entropies he shows the
@@ -142,7 +141,7 @@ Three papers from 2000 fit Brennan's memory. I think the first is the one he mea
    relativity, the setting where κ-Poincaré's maximum momentum is read as a second invariant scale. The paper itself, in
    the part read, doesn't write the operation down.
 
-If Brennan remembers the paper's subject, that would settle it: curved space and loops means Nesterov–Sabinin, entropy
+The paper's subject would settle it: curved space and loops means Nesterov–Sabinin, entropy
 means Abe, a Planck length means Amelino-Camelia.
 
 ## 6. Does the history open a lead?

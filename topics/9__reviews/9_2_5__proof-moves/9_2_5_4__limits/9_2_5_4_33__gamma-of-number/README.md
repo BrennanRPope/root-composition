@@ -5,14 +5,14 @@
 ## What this is
 
 Euler's integral Γ(s), the area under t^(s−1)·e^(−t) from 0 out to infinity, for every number s above 0, not just
-whole numbers or fractions. Brennan's ask, Dec 14, 2026: "Start Γ for any s". Status: working. Parent:
+whole numbers or fractions. Started Dec 14, 2026. Status: working. Parent:
 [9.2.5.4 Limits](../README.md). Lean:
 [`Lean_9_2_5_4_33__GammaOfNumber.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_33__GammaOfNumber.lean),
 core Lean only, no `sorry`.
 
 ## The picture
 
-Brennan, Dec 14, 2026: "The more geometric proofs, the better." The proof is one shape, boxes, and two chains of
+The project prefers geometric proofs, the more the better. The proof is one shape, boxes, and two chains of
 pieces that shrink.
 
 - **One shape for every s.** The height t^(s−1)·e^(−t) is t^s (rising, from

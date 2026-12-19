@@ -4,7 +4,7 @@
 
 > **Names:** some words or symbols on this page (twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Nov 26, 2026. Asked for by Brennan: "I'd like to look at some more applied mathematics. I'm interested in figuring out how to build stronger magnets to help with fusion." Checks: `checks.py` → `checks_output.txt`,
+Nov 26, 2026. Question: can the theory help build stronger magnets for fusion? Checks: `checks.py` → `checks_output.txt`,
 **20/20 pass** (numpy). Pictures: `figures.py` → `figures/`. Shared models: `lib.py`. Open (see the tree mark above).
 
 ## The answer in plain words

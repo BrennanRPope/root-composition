@@ -5,11 +5,10 @@
 > **Names:** "height" on this page is the height of a formal group at a prime, not the height s of a rung law;
 > [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-**Dec 2, 2026.** Brennan shared a paper in his main chat, a working draft explaining a reported proof of the Riemann
-hypothesis, and said: "Well, it's useful to see what the method was for our research." Asked here whether to compare
-its method with Root Composition, he said "Start the comparison", and added: "If we can find an elegant solution,
-then it might be worth pursuing." This is a comparison for the research, not a new attempt at the hypothesis, which
-the repo already treats as proved by choice (docs/AXIOMS.md, section 4).
+**Dec 2, 2026.** A working draft explaining a reported proof of the Riemann hypothesis is useful to the research for
+its method. This page compares that method with Root Composition, and asks whether an elegant solution through the
+theory might be worth pursuing. It is a comparison for the research, not a new attempt at the hypothesis, which the
+repo already treats as proved by choice (docs/AXIOMS.md, section 4).
 
 The paper: *The Alpöge–Claude proof of the Riemann hypothesis explained for the Riemann zeta function*, working
 draft, 21 November 2026, at https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper.pdf . Its author
@@ -132,7 +131,7 @@ shared names, not contacts.
 
 ## What would an elegant route look like?
 
-Brennan asked whether an elegant solution through the theory might be worth pursuing. Here is what one would have to
+Would an elegant solution through the theory be worth pursuing? Here is what one would have to
 be, and why I don't see it:
 
 - It would need a version of the operation that is height 2 at the primes p ≡ 3 mod 4. In one variable that means
@@ -150,7 +149,7 @@ theory doesn't reach. I would not pursue it.
 
 - Only Part I of the paper was read word for word; Parts II and III were not. The description of steps 4 to 6 is the
   paper's own overview, not checked against its proofs.
-- The paper's correctness is not assessed here. The repo treats the hypothesis as proved by Brennan's choice.
+- The paper's correctness is not assessed here. The repo treats the hypothesis as proved, by the project's choice.
 - G4, G5 are checked numerically up to n = 241 and primes below 60; G6 and G7 for the primes and dial values listed;
   G10 for polynomials up to degree 5 (the general statement is the known theorem cited below).
 - "Height" is computed as the lowest power whose coefficient in the p-fold sum is a p-adic unit, which is the standard

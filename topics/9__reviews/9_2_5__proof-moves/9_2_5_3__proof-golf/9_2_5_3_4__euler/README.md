@@ -12,9 +12,9 @@ written in moves. Status: working. Parent: [9.2.5.3 Proof golf](../README.md); p
 [`Lean_9_2_5_3_4__GolfEuler.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_4__GolfEuler.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
-*Dec 12, 2026 (move set 2.0, Brennan: "Drop those that you choose"):* the candidate yield fills was dropped as a copy (Mathlib's `Finset.eq_of_subset_of_card_le`); its lemma is now `perm_of_nodup_subset_of_length_le`, and the size check calls core Lean's `List.Nodup.length_le_of_subset`. See [MOVES-VS-MATHLIB.md](../../../../../docs/MOVES-VS-MATHLIB.md). The story below keeps the names it had when written.
+*Dec 12, 2026 (move set 2.0, copies of existing Lean or Mathlib facts dropped on review):* the candidate yield fills was dropped as a copy (Mathlib's `Finset.eq_of_subset_of_card_le`); its lemma is now `perm_of_nodup_subset_of_length_le`, and the size check calls core Lean's `List.Nodup.length_le_of_subset`. See [MOVES-VS-MATHLIB.md](../../../../../docs/MOVES-VS-MATHLIB.md). The story below keeps the names it had when written.
 
-*Dec 11, 2026.* Brennan, picking the next hole: "Euler's theorem".
+*Dec 11, 2026.* The next hole: Euler's theorem.
 
 **The result.** 38 lines in all, with the main proof 9, and one new candidate move, **yield fills**: a walk that
 never lands on the same place twice, inside a set with as many places as it has steps, lands on every place. It is a
@@ -87,8 +87,8 @@ lines left out. Reshuffles, products of lists and the coprimality lemmas come fr
 
 ## New candidate move
 
-Recorded with a use count on the register (`Lean_9_2_5__MoveExamples.lean`); not promoted (Brennan, Dec 10: never at
-zero uses, and only "if we feel like it's strong enough").
+Recorded with a use count on the register (`Lean_9_2_5__MoveExamples.lean`); not promoted (promotion rule, Dec 10: never at
+zero uses, and only once the move is strong enough).
 
 - **yield fills** (`yield_fills`): a list with no repeats inside another with no repeats, at least as long, is a
   reshuffle of it. Turn reading: a walk that never lands twice, in a set of places as many as its steps, lands on every

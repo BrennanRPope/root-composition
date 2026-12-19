@@ -5,7 +5,7 @@
 ## What this is
 
 An area for heights that are numbers, not fractions: the third part of the bridge from Γ at fractions to its usual
-form ∫₀^∞ t^(s−1) e^(−t) dt (Brennan, Dec 14, 2026: "Yes, build those"). The t-height t^(s−1)·e^(−t) is a number at
+form ∫₀^∞ t^(s−1) e^(−t) dt (started Dec 14, 2026). The t-height t^(s−1)·e^(−t) is a number at
 each t, so the left sums of [9.2.5.4.14](../9_2_5_4_14__integral/README.md) can't use it. Status: working. Parent:
 [9.2.5.4 Limits](../README.md); follows [9.2.5.4.25 Negative powers](../9_2_5_4_25__negative-powers/README.md). Lean:
 [`Lean_9_2_5_4_26__BoxAreas.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_26__BoxAreas.lean), core Lean only, no `sorry`.

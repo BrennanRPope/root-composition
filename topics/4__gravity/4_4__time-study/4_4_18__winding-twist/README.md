@@ -4,7 +4,7 @@
 
 ![Winding and twist](figures/wt1_winding_twist.png)
 
-**Question (Brennan):** does the time helix's winding force steps on a horizon to wind (twist) too?
+**Question:** does the time helix's winding force steps on a horizon to wind (twist) too?
 
 **Answer:** yes, for gauge-free fields, which are light's and the wave's own fields. At a horizon, the helix's winding and the twist about the horizon line are locked. Twist equals winding on one hand and minus winding on the other, so a step that winds always twists. That makes 2 states and α = 4 ln 2 = 2.77. What's left to assume is that horizon steps are gauge-free.
 
