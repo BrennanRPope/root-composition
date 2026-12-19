@@ -409,6 +409,12 @@ their checked versions are in the library.
   sign facts `neg_one_pow_even` and `neg_one_pow_odd` (page 9.2.5.4.1) now hold in any commutative ring. Callers on
   pages 9.2.5.4.11, 9.2.5.4.12 and 9.2.5.4.36 name the fractions where a bare `1 / 5` would read as a whole number.
   32 names came off (3911 to 3879).
+- **Dec 19, 2026: pages 0.4.4 and 0.4.4.1 without choice.** The operation where order matters (page 0.4.4) is
+  regrouped by `constructive_ac`, which now knows that addition in any ring groups and commutes even when products
+  don't; the sign facts in `OrderedFieldFacts` (`neg_mul`, `mul_neg`, `neg_neg`, `neg_add`) now hold in any ring, not
+  only commutative ones. Page 0.4.4.1's complex and split planes drop `omega`, `grind` and `Classical`. 9 names came
+  off (3879 to 3870). Page 0.4.4.2's doublings are too large for `constructive_ring` as it stands (it runs out of
+  memory on the octonion and sedenion levels); it needs a lighter path, such as proving each doubling step once.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

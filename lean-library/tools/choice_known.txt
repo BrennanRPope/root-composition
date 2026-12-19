@@ -337,13 +337,6 @@ CircleOp.HopfOne.only_one_two_four
 CircleOp.HopfOne.psi_compose
 CircleOp.HopfOne.two_pow_dvd_of_mul_odd
 CircleOp.JetRiver.vacuum_e2
-CircleOp.LawNonComm.assoc
-CircleOp.LawNonComm.circ_zero
-CircleOp.LawNonComm.full_turn_home
-CircleOp.LawNonComm.half_turn
-CircleOp.LawNonComm.lift
-CircleOp.LawNonComm.order_gap
-CircleOp.LawNonComm.zero_circ
 CircleOp.NegativeOdds.anti_chance_example
 CircleOp.NegativeOdds.doom_destiny
 CircleOp.NegativeOdds.flip_is_minus_rewind
@@ -2797,8 +2790,6 @@ NumberJobs.complex_in_join
 NumberJobs.dot_part
 NumberJobs.dual_in_join
 NumberJobs.grassmann_in_join
-NumberJobs.move_complex
-NumberJobs.move_split
 NumberJobs.qi
 NumberJobs.qj
 NumberJobs.qk

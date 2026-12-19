@@ -2097,6 +2097,8 @@ FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.num
 FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.numProd_mul_nonneg	
 FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.numProd_mul_pos	propext
 FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.numProd_repeat	
+FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.semiringAddAssociative	
+FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.semiringAddCommutative	
 FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.t_add_nn	
 FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.t_add_np	
 FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.t_add_pn	
@@ -3279,9 +3281,9 @@ FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.Pl.ext_iff
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.complex_in_join	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.dual_in_join	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.grassmann_in_join	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.move_complex	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.move_complex	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.move_dual	propext
-FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.move_split	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.move_split	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.move_square	propext
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.no_grouped_home	
 FusedAlgebra.Topics.Lean_0_4_4_1__NumberJobs	NumberJobs.no_octonions_among_maps	
@@ -3559,16 +3561,16 @@ FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.yield_valuation_of_sl
 FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.yield_valuation_of_sum_equal_tropical_sum_when_valuations_differ	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.yield_valuation_of_wall_equal_neg	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_4_4_6__Tropical	TropicalNumbers.yield_valuation_of_wall_equal_negative_valuation_of_dial	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.assoc	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.circ_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.full_turn_home	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.half_turn	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.lift	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.order_gap	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.assoc	propext
+FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.circ_zero	
+FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.full_turn_home	propext
+FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.half_turn	propext
+FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.lift	propext
+FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.order_gap	propext
 FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.quat_full_turn	
 FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.quat_half_turn	
 FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.quat_order_matters	
-FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.zero_circ	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4__LawNonComm	CircleOp.LawNonComm.zero_circ	
 FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.boostOf_is_boost	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.boostOf_mul	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_9_1__PrimeExponents	PrimeExponents.boost_is_boostOf	propext, Classical.choice, Quot.sound
