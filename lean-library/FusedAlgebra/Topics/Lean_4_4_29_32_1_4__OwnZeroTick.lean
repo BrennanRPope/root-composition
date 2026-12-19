@@ -1160,7 +1160,8 @@ theorem localPairTick_iff_steeredPairNoSignal (Q : Int × Int → Int) : LocalPa
 
 /-- **A pull is a meeting with the neighbours, from own zero and locality.** Own zero (axiom 2b) and a local tick
 (axiom 3a, counted member by member by axiom 1b) make the pull the frame's rest plus a meeting of l − x and r − x.
-No signalling is no longer an input. -/
+The local tick is the same statement as no signalling on the pair (`localPairTick_iff_steeredPairNoSignal`), so
+what this rests on is ensemble additivity: a tick adds member by member over whichever readings a far frame left. -/
 theorem pull_is_meeting_local (P : Int → Int → Int → Int) (hz : KeepsOwnZero P)
     (hl : LocalPairTick (fun v => P 0 v.1 v.2)) :
     ∃ t : Built, ∀ x l r, P x l r = P 0 0 0 + t.eval (l - x) (r - x) :=

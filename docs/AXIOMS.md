@@ -116,20 +116,24 @@ composable. Each part below does one job, and results cite only the parts they u
   (`ClockSync.loop_invariant`).
 - **Axiom 3c, a floor:** the quantity an update keeps (the motion squared plus the pull's strength times the stretch
   between neighbours) has a least value, on a world of any size. *New Dec 19, 2026.* With 2.11's pull this forces
-  the pull toward the neighbours and not past them, a strength between 0 and 1 (`OwnZeroTick.floor_iff_strength`); a
-  push or an overshoot has no least value and runs away (`keptQ_no_floor`, `off_strength_runs_away`). With 3b, on
-  whole numbers, the strength is exactly 1 (`floor_whole_strength`): a wave moves one cell per tick, a number not
-  chosen to fit. Shown on the checkerboard pattern, which every even ring and the endless line have; that the whole
-  ring's kept quantity has the same floor for those strengths is the standard leapfrog result (the CFL condition), not
-  proved here. Page: [4.4.29.32.1.4, round 16](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md).
+  the pull toward the neighbours and bounds its strength (`OwnZeroTick.floor_iff_strength`); a push or an overshoot
+  has no least value and runs away (`keptQ_no_floor`, `off_strength_runs_away`). This is the leapfrog stability bound
+  (the CFL condition, Courant, Friedrichs and Lewy 1928) read as an axiom. The floor bounds the strength; it does not
+  pick it. On a line, whole numbers leave only strength 1 (`floor_whole_strength`), the marginal edge (Courant number
+  1), where the floor holds but isn't strict and a zigzag grows by one a tick (`magic_gap_grows`). In three space
+  directions no whole-number strength passes: the floor asks a fraction at most 1/3 per link
+  (`three_dims_whole_no_pull`), and below that edge it leaves room for a mass (`dims_mass_window`). Shown on the
+  checkerboard pattern, which every even ring, the endless line and the cubic grid have; that the whole grid's kept
+  quantity has the same floor for those strengths is the standard leapfrog result, not proved here. Page:
+  [4.4.29.32.1.4, rounds 16 to 19](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md).
   The sign of mass rests on "one energy floor for every size of world"
   ([PHYSICS-WITHOUT-TUNING.md](PHYSICS-WITHOUT-TUNING.md), step 6). For the field's own pairs, a kink and an antikink in
-  the stretch between neighbours, 3c is that floor: at rest the kept quantity is n·Σ stretch², at least 0 on a line of
-  any length exactly when 0 ≤ n, and a kink and its antikink cost the same, so the antiparticle's equal mass follows too
-  (`OneSignMass.field_floor_iff`, `field_pair_mass`, `kink_antikink_same`; since Dec 19, 2026; page
-  [4.4.29.18](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_18__clock-sync/README.md), third pass).
-  Open: these pairs don't stay at rest (`bump_moves`), so whether massive matter is made of them is not shown, and
-  energy having weight is a separate assumption.
+  the stretch between neighbours, 3c gives that floor directly: at rest the kept quantity is n·Σ stretch², at least 0
+  on a line of any length exactly when 0 ≤ n, and a kink costs what its antikink costs (`OneSignMass.field_floor_iff`,
+  `kink_antikink_same`; page [4.4.29.18](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_18__clock-sync/README.md),
+  third pass). These are short facts once the energy is written down, and these pairs are waves, not resting matter
+  (`bump_moves`), so they bound the sign of the field's own energy; they are not yet a statement about the mass of
+  matter, and energy having weight is a separate assumption.
 
   *Before (Dec 18 to Dec 19, 2026), kept as it was:* **Axiom 3b, agreement:** neighbouring zeros tend to agree: each update moves a point's zero toward its neighbours'.
   They tend to be the same, not shared. *Since Dec 18, 2026* this part says only the direction (toward, not away);
@@ -137,6 +141,16 @@ composable. Each part below does one job, and results cite only the parts they u
   displacement if no far reading may signal, and built from meetings with the neighbours (axiom 6, unflagged Dec 18,
   2026); whether it settles to exact agreement stays open (section 5). A turn held
   round a loop of neighbours can't be synced away (`ClockSync.loop_invariant`).
+
+**Named readings (not numbered).** Two readings sit beside the axioms. Each is assumed, not derived, and every core
+result that uses one says so. Named here since Dec 19, 2026; before, each was stated only under its core result.
+
+- **Meetings are combined picks:** two cells interact by a meeting in 2.13's sense, axiom 1's combined pick on their
+  collections. Core results 2.13 to 2.15, and through them 2.10, rest on it. It replaced axioms 7a to 7c (Dec 18,
+  2026): three axioms became this one reading plus a definition.
+- **Ensemble additivity:** a tick adds member by member over the readings a far frame leaves on a shared record, as
+  in Gisin's argument. Core result 2.11 rests on it. It is the same statement as no signalling on the pair
+  (`OwnZeroTick.localPairTick_iff_steeredPairNoSignal`); it is read from axioms 1b and 3a, not derived from them.
 
 Nothing is loosened: 2b and 2c say what the Dec 1 to Dec 6 wording said, 2a says out loud what it took for granted,
 and 3 is unchanged except that its locality is now its own part, 3a (Dec 18, 2026), and its direction now follows
@@ -484,11 +498,14 @@ Values are complex: axioms 1 to 3 with core results 2.11 and 2.13 to 2.15 (axiom
 
 ### 2.10 Two cells combine as the tensor product (C120 · Lean, from axiom 2b and core results 2.13 to 2.15, which were axioms 7a to 7c until Dec 18, 2026, any number of cells; earlier routes C108, C111)
 
+*Since Dec 19, 2026:* the tensor product here is the pair block of 2.13's record, not the whole record, which also keeps
+the side corners (2.15, step 2); that the pair block is the universal bilinear map is open.
+
 A core result since Dec 3. For finite cells, the product is forced once the joint is built from a cell's entries and numbers by the operation itself (no log); no order between cells follows from local frames, the wall rules out the side-by-side joint, and sync picks the complex half. Partly derived until that reading is derived: it is axiom 7's own reading (it replaced "no tear at the wall", which is independent of the operation, on Dec 3), and it fails for infinite cells; the step from the reading to adding is in Lean for every finite cell. Since Dec 5 axiom 7 rests on four rules instead (every record a value with one zero, meetings that group and lose nothing; C120), which give the product, and the four-product record, in Lean, for any number of cells since Dec 8 (`ManyCells.multi_is_mix`). Since the Dec 15 split those rules are axioms 2b and 7a to 7c, so the product is partly derived: it follows from axioms 2b and 7a to 7c, two of which (7b, 7c) are flagged readings; the older reading above is no longer needed. Page: [3.3.3.3](../topics/3__quantum/3_3_3__entanglement/3_3_3_3__product-forced/README.md). *On fractions (Dec 8):* its Lean holds over any ring, fractions included; the one step that used smoothness, Dec 3's "no tear at the wall" (round 4), is not needed now, and its witness map, which divides by |det|, a square root, isn't even a fraction map (√2 for det = 1 + i, `FractionCore.no_fraction_root2`).
 
 - **Entanglement from core results 2.11 and 2.13 to 2.15 (axioms 6 and 7 until Dec 18, 2026)** (C98 · checked; the algebra in Lean): any meeting beyond local turns leaves a thread that local turns can't open or close, and a reading that keeps its entry settles the far end and sends nothing; with C95 this replaces axiom 4 (retired Dec 2); the algebra is in Lean. The tensor product (from axiom 2b and core results 2.13 to 2.15, C120) is ordinary quantum theory's source of entanglement, so this is a tidy-up of the assumptions, not an explanation of entanglement. Page: 3.3.3.2.
 
-### 2.11 A pull is a meeting with the neighbours (C121 · Lean; from axioms 1b, 2b and 3a)
+### 2.11 A pull is a meeting with the neighbours (C121 · Lean; from axiom 2b and ensemble additivity, read from axioms 1b and 3a)
 
 A core result since Dec 18, 2026, once it was formalized and the formal statement reviewed and merged; it was axiom 6
 from Dec 15 to Dec 18.
@@ -503,7 +520,7 @@ expression in d₁, d₂ made with ∘, ⊖ and e alone (`Built`).
 **Statement.** For every set X of values counted in steps and every pull P on it, if
 
 - (axiom 2b, own zero) P(c ∘ x, c ∘ l, c ∘ r) = P(x, l, r) for all c, x, l, r ∈ X, and
-- (axioms 3a and 1b, a local tick counted by members) Q(d₁, d₂) = s(P(e, s⁻¹(d₁), s⁻¹(d₂))), summed member by member
+- (ensemble additivity, read from axioms 3a and 1b: a local tick counted by members) Q(d₁, d₂) = s(P(e, s⁻¹(d₁), s⁻¹(d₂))), summed member by member
   over the readings that a far frame leaves on one shared record of the two neighbours and a far cell, has the same
   total in the flat and the joined far frame, for all rests c₁, c₂ ∈ ℤ and steps a, b ∈ ℤ (`LocalPairTick Q`),
 
@@ -512,7 +529,12 @@ then there is a built value t such that, for all x, l, r ∈ X,
   **P(x, l, r) = P(e, e, e) ∘ t(⊖x ∘ l, ⊖x ∘ r).**
 
 Lean: `OwnZeroTick.pull_is_meeting_local_on`, for every X at once, so for every dial k; on dial 0, where ∘ is +,
-`pull_is_meeting_local`. *Corollary:* if also P(x, l, r) = P(x, r, l), then on dial 0
+`pull_is_meeting_local`. *What carries the weight:* the second condition is the same statement as no signalling on
+the pair (`localPairTick_iff_steeredPairNoSignal`, a two-line equivalence), so no signalling is not removed as an
+input; it is restated as ensemble additivity, that a tick adds member by member over whichever readings a far frame
+left, the premise of Gisin's argument. It is read from axioms 1b and 3a, not derived from them (see the named readings
+in section 1). The mathematical core is Jensen's functional equation, Q(c + v) + Q(c − v) = 2Q(c), whose solutions on
+the integers are affine (`midpoint_affine`). *Corollary:* if also P(x, l, r) = P(x, r, l), then on dial 0
 P(x, l, r) = P(0, 0, 0) + n·((l − x) + (r − x)) with n = P(0, 1, 0) − P(0, 0, 0) (`mirror_equal_strength`).
 
 *In plain words:* a pull that reads only the cell and its neighbours, keeps the cell's own zero and adds up member by
@@ -690,6 +712,11 @@ commutative semiring.
 2. **It tells a pair from its flip.** For cells 1, 1 and −1, −1 the pair corner reads 1 both times, the side corner 1
    and −1 (`record_tells_flip`). *Picture:* left panel. The bare four-product record can't do this (`four_flip`); the
    pick's record can, because its side corners are not products.
+   *Which object is the joint state.* The pick's record is the lifted product (1 ⊕ V) ⊗ (1 ⊕ W): its pair block is the
+   tensor product V ⊗ W that 2.10 uses, where (−x)(−y) = xy as bilinearity needs, and its side corners are extra.
+   Step 2 is about the full record; the physical joint state of 2.10 is the pair block, and reading it forgets the side
+   corners. That this reading is the universal bilinear map, which would make 2.10 a theorem about this record, is
+   open.
 3. **The placement loses nothing.** In section G's rules losing nothing is ρ one to one, and with grouping it is one
    line, J(a, e) = a (`zero_meets_iff`). The pick's placement is the value itself (`combine_meets_record_rules`) and
    a ∘ₖ 0 = a, so both hold (`combine_loses_nothing`). *Picture:* middle panel, the line ρ(a) = a never sends two values
@@ -738,7 +765,7 @@ its count; grey physics pieces hold up only the reading of number systems in phy
 | 1c pair picks | axiom | yes | One from each, in one of k kinds, giving k·a·b; k = 0 needs no clause. |
 | 3a locality | axiom | yes | Split out of axiom 3 Dec 18, 2026; the proof of 2.11 (axiom 6 until Dec 18) uses it. |
 | 3b agreement | axiom | yes | Since Dec 19, 2026: says only that neighbours pull (a strength that is not zero); the direction moved to 3c. |
-| 3c a floor | axiom | yes | New Dec 19, 2026: the kept quantity has a least value. Gives the pull's direction and, with 3b, strength 1 (round 16 of 4.4.29.32.1.4), and is the mass floor for the field's own pairs, with equal antiparticle mass (4.4.29.18, third pass). Open: whether massive matter is made of those pairs; deriving the floor itself. |
+| 3c a floor | axiom | yes | New Dec 19, 2026: the kept quantity has a least value (the leapfrog stability bound read as an axiom). Gives the pull's direction and bounds its strength: at most 1 per link on a line, 1/3 in three directions (rounds 16 and 19 of 4.4.29.32.1.4); bounds the sign of the field's own pair energy (4.4.29.18, third pass). Open: what picks the strength; whether massive matter is made of the field's pairs; deriving the floor itself. |
 | 2a points and neighbours | axiom | yes | Reworded Dec 17: "finitely many" repeated 1a and was taken out; the points are finite because they are a collection (1a). |
 | the join's four maps (2.3) | witnesses | not an assumption | Four 4×4 maps on fractions written out to show the systems sit inside one home. An existence proof writes its witnesses by hand; they are built from fractions, so from axiom 1. |
 | a map that keeps products (2.5) | theorem input | not an assumption | The Fourier theorems hold "for any φ with φ(x·y) = φ(x)·φ(y)", so nothing about the world is assumed. |
