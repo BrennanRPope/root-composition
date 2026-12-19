@@ -6,7 +6,7 @@
 
 **What this is:** the plan for proving Tate's uniformisation (the Tate curve is the multiplicative group rolled up into a torus) with the circle operation doing real work in it, and its first step. Status: working. Step 1 and the operation's half of step 2 are built in Lean on main (Dec 15, 2026); steps 3 and 4 are future work. Parent: [Elliptic curves lead](../README.md). Lean: [`Lean_7_4_2_1__TateDifferential.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_7_4_2_1__TateDifferential.lean) (step 1), [`Lean_7_4_2_1__TateFormalLogarithm.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_7_4_2_1__TateFormalLogarithm.lean) (step 2, the operation's half), and the candidate field [`Lean_9_2_5_1__InvariantDerivative.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__InvariantDerivative.lean). The curve itself: [`MathlibCandidates/TateCurve.lean`](../../../../lean-library-mathlib/MathlibCandidates/TateCurve.lean).
 
-Started Dec 15, 2026, on Brennan's pick (call): "Let's start with the Tate curve."
+Started Dec 15, 2026, on the pick: "Let's start with the Tate curve."
 
 ## The picture
 
@@ -79,7 +79,7 @@ What is left of step 2 is the curve's half: the curve's measure dX/(2Y + X) is u
 
 ## Moves and fields
 
-No new move. Step 1 uses the line's `slope` field (u is the slope of the element a on dial 1). One candidate field, added Dec 15, 2026 for Brennan's review: the operation's **invariant derivative**, (1 + k·a)·d/da on dial k ([`invariant_derivative`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__InvariantDerivative.lean), page 9.2.5.1, on the [review list](../../../../docs/MOVES-REVIEW.md)). It is read off the existing `slope` field and the dual number's `tangent` field, so it is written as a field, not a move. Standard terms: left-invariant vector field (Lie theory), Euler or theta operator u·d/du (number theory, q-series), homogeneity operator (algebra), forward-mode automatic differentiation with dual numbers (computer science). The step 2 file reads the same operator on series, coefficient by coefficient; a Lean bridge between the two readings is still to write.
+No new move. Step 1 uses the line's `slope` field (u is the slope of the element a on dial 1). One candidate field, added Dec 15, 2026 for the review: the operation's **invariant derivative**, (1 + k·a)·d/da on dial k ([`invariant_derivative`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__InvariantDerivative.lean), page 9.2.5.1, on the [review list](../../../../docs/MOVES-REVIEW.md)). It is read off the existing `slope` field and the dual number's `tangent` field, so it is written as a field, not a move. Standard terms: left-invariant vector field (Lie theory), Euler or theta operator u·d/du (number theory, q-series), homogeneity operator (algebra), forward-mode automatic differentiation with dual numbers (computer science). The step 2 file reads the same operator on series, coefficient by coefficient; a Lean bridge between the two readings is still to write.
 
 ## Assumptions
 

@@ -5,7 +5,7 @@
 > **Names:** some words or symbols on this page (fused, rung, wall, trace monoid) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **Nov 27 2026.** Part of Root Composition Theory, built on Fused Hyperoperation Algebra. Not reviewed.
-Asked for by Brennan (voice, Nov 27): "can we look at some of the newer things we've found and see if anything ties them together?", "I'm trying to see if we can build anything with the new things", and "It doesn't
+The question: "can we look at some of the newer things we've found and see if anything ties them together?", "I'm trying to see if we can build anything with the new things", and "It doesn't
 have to be a North Star problem, just curious if we can do anything new, even more new … with our new stuff … in tandem."
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **24 of 24 pass** (numpy, scipy, sympy;
@@ -21,7 +21,7 @@ rule from the chaos page then predicts the fractal's dimension exactly, and the 
 it wrong whenever two slabs share a box. We built four of these fractals and measured them; the measurements follow our
 formula, not Moran's.
 
-**Is it a lead?** A modest one, worth one more step. *Round 2 (section 5): now a theorem on the line, holds in the plane numerically, and fits learning rules and moving averages. Round 7 (section 11): proved in the plane too. Round 8 (section 12): a literature check found the line formula already in print for generic parameters (Bárány and Verma 2025), and a general no-collision test now proves the exact size for a dense set of parameters, for any number of classes of any sizes, on the line and in the plane. Round 9 (section 13): the formula fails exactly where two different words collide, and there the size really drops; a concrete break loses at least 0.033. Round 10 (section 14): the exact size of a break is proved, with no counting, for a dense set of breaks (an example: 0.4232693 where the formula says 0.4531865); the original break is pinned to within 0.00000014. Round 11 (section 15): no second collision in any run of up to 10,000 copies of λ, so the original break's size is pinned to about 4,810 digits; still not exact, and section 15.5 says why. Round 12 (section 16): one search can now prove a whole range of stretches at once, which settles every bad pair whose stretch lies in proved ranges covering 72.7% of the windows, for any number of copies of λ; the search can only get stuck on a measure-zero set where two points of the fractal line up, and that is why the original break is still not exact. Round 13 (section 17): a second collision puts the stretch exactly on that line-up set, and every bad pair with up to a million copies of λ stays a positive distance from it, so the size is pinned to about 480,965 digits; the distances shrink the way random numbers' would, so this route cannot close the proof with current tools. Round 14 (section 18): an arithmetic route through the sizes of the terms at 2, 5 and 19 does not close it either; it reduces every bad pair to one ratio-free question (which stretches a trip off the line can return to), finds only 9 such stretches in every search, and adds a fast third check for a + b ≤ 2,000. Round 15 (section 19): no quantity built from real sizes can stop a trip off the line (proved); the whole question is now one conjecture about the fingerprint of a single number per word, which would make the original break exact, is proved for words with up to two N or K letters, and has no exception among 32 million words searched. Round 16 (section 20): two more cases of that conjecture are now theorems (computer-assisted, with Matveev's bound and lattice reduction): no three-letter word has fingerprint 1, and no two two-letter words share one; longer words still rest on the searches. Round 17 (section 21): three letters against two is now a theorem too (computer-assisted, Matveev's bound, lattice reduction and an exact 2-adic logarithm, without Yu's p-adic theorem); three against three and longer words still rest on the searches. Round 18 (section 22): three against three is a theorem too (computer-assisted, with a new by-hand bound on the factors 19 in the numerator), so the conjecture now holds for every pair of words with at most three N/K letters each, and an independent recheck confirms Rounds 16 and 17; four letters and longer still rest on the searches. Round 19 (section 23): four letters is done too (computer-assisted, with a by-hand bound on the factors 19 for four letters), so the conjecture holds for every pair of words with at most four N/K letters each; at five letters that bound fails (proved for one family), so the next length needs a 19-adic tool such as Yu's theorem, not just more computation. Round 20 (section 24): an independent session redid rounds 18 and 19 from the statements alone and confirms them; at five letters every unbounded case has one two-logarithm 19-adic form, which a published bound and an exact digit argument handle, so five letters looks like a bigger run of the same method rather than a new idea (judgement, not run). Round 21 (section 25): Brennan's levels 1, 2, 4, 8 are really the four letters' powers of 2, but they come from the example's chosen numbers and cannot cap the lengths; and one statement about 2, 5 and 19, that 1 + 19 = 20 is the only balance with word-shaped sides (searched, open), is proved to give the conjecture at every length. Round 22 (section 26): an independent session confirms round 21's
+**Is it a lead?** A modest one, worth one more step. *Round 2 (section 5): now a theorem on the line, holds in the plane numerically, and fits learning rules and moving averages. Round 7 (section 11): proved in the plane too. Round 8 (section 12): a literature check found the line formula already in print for generic parameters (Bárány and Verma 2025), and a general no-collision test now proves the exact size for a dense set of parameters, for any number of classes of any sizes, on the line and in the plane. Round 9 (section 13): the formula fails exactly where two different words collide, and there the size really drops; a concrete break loses at least 0.033. Round 10 (section 14): the exact size of a break is proved, with no counting, for a dense set of breaks (an example: 0.4232693 where the formula says 0.4531865); the original break is pinned to within 0.00000014. Round 11 (section 15): no second collision in any run of up to 10,000 copies of λ, so the original break's size is pinned to about 4,810 digits; still not exact, and section 15.5 says why. Round 12 (section 16): one search can now prove a whole range of stretches at once, which settles every bad pair whose stretch lies in proved ranges covering 72.7% of the windows, for any number of copies of λ; the search can only get stuck on a measure-zero set where two points of the fractal line up, and that is why the original break is still not exact. Round 13 (section 17): a second collision puts the stretch exactly on that line-up set, and every bad pair with up to a million copies of λ stays a positive distance from it, so the size is pinned to about 480,965 digits; the distances shrink the way random numbers' would, so this route cannot close the proof with current tools. Round 14 (section 18): an arithmetic route through the sizes of the terms at 2, 5 and 19 does not close it either; it reduces every bad pair to one ratio-free question (which stretches a trip off the line can return to), finds only 9 such stretches in every search, and adds a fast third check for a + b ≤ 2,000. Round 15 (section 19): no quantity built from real sizes can stop a trip off the line (proved); the whole question is now one conjecture about the fingerprint of a single number per word, which would make the original break exact, is proved for words with up to two N or K letters, and has no exception among 32 million words searched. Round 16 (section 20): two more cases of that conjecture are now theorems (computer-assisted, with Matveev's bound and lattice reduction): no three-letter word has fingerprint 1, and no two two-letter words share one; longer words still rest on the searches. Round 17 (section 21): three letters against two is now a theorem too (computer-assisted, Matveev's bound, lattice reduction and an exact 2-adic logarithm, without Yu's p-adic theorem); three against three and longer words still rest on the searches. Round 18 (section 22): three against three is a theorem too (computer-assisted, with a new by-hand bound on the factors 19 in the numerator), so the conjecture now holds for every pair of words with at most three N/K letters each, and an independent recheck confirms Rounds 16 and 17; four letters and longer still rest on the searches. Round 19 (section 23): four letters is done too (computer-assisted, with a by-hand bound on the factors 19 for four letters), so the conjecture holds for every pair of words with at most four N/K letters each; at five letters that bound fails (proved for one family), so the next length needs a 19-adic tool such as Yu's theorem, not just more computation. Round 20 (section 24): an independent session redid rounds 18 and 19 from the statements alone and confirms them; at five letters every unbounded case has one two-logarithm 19-adic form, which a published bound and an exact digit argument handle, so five letters looks like a bigger run of the same method rather than a new idea (judgement, not run). Round 21 (section 25): the levels 1, 2, 4, 8 are really the four letters' powers of 2, but they come from the example's chosen numbers and cannot cap the lengths; and one statement about 2, 5 and 19, that 1 + 19 = 20 is the only balance with word-shaped sides (searched, open), is proved to give the conjecture at every length. Round 22 (section 26): an independent session confirms round 21's
 reduction; of the one statement, two numbers against one is proved by hand (only 19 + 1 = 20), two against two is
 Theorem 16.2 extended to a simple cone of ratios and holds to 300 digits, and the general case is still open.* It is a new closed formula that turns "which maps share a centre"
 into a dimension, it uses only base pieces (the dial k as box size, centres, order), and it is testable. It is not a
@@ -202,7 +202,7 @@ or Cartier–Foata. They found Hochman's work and the exact-overlaps literature,
 
 ## 5. Round 2: more rigorous, and more places it applies (DRAFT)
 
-Asked for by Brennan (voice, Nov 27): "let's just keep looking at this and seeing if we can make it more rigorous and
+The question: "let's just keep looking at this and seeing if we can make it more rigorous and
 more useful", "when I say more useful, more applicable to other scenarios."
 
 Checks: [`checks2.py`](checks2.py) → [`checks2_output.txt`](checks2_output.txt), **22 of 22 pass**. Numbers:
@@ -328,7 +328,7 @@ whether the shared-centre count still sets a clean dimension there.
 
 ## 6. Round 3 (DRAFT): the plane laws, which ones keep the formula
 
-Brennan asked to work out the dimension for the plane laws (k, d) next. This section does that. Everything here is
+The maintainer asked to work out the dimension for the plane laws (k, d) next. This section does that. Everything here is
 DRAFT. The checks are in `checks3.py` (18/18 pass, output in `checks3_output.txt`), the numbers in `planelaws.py`
 and `planelaws_sweep.py`, the pictures in `figures3.py`.
 
@@ -441,7 +441,7 @@ theorem, which exists for some analytic families); (2) the plane lower bound for
 
 ## 7. Round 4 (DRAFT): the true dimension off the tangent line
 
-Brennan asked to prove the true size off the tangent line, where round 3 had only a ceiling and numbers. This section
+The maintainer asked to prove the true size off the tangent line, where round 3 had only a ceiling and numbers. This section
 does it. Everything here is DRAFT. Checks: `checks4.py` (13/13 pass, output in `checks4_output.txt`). Bounds:
 `offline.py`. Level-n cross-check: `dn_levels.py`. Pictures: `figures4.py`. Lean: one more
 theorem, `two_law_threshold`, in `lean/Lean_1_1_5__NewTies.lean` (13 in all), compiled clean on Nov 27 in the shared library.
@@ -575,7 +575,7 @@ plane (complex) lower bound, which needs a different cited theorem.
 
 ## 8. Round 5 (DRAFT): airtight bounds, no collisions proved for a family, Lean builds
 
-Brennan asked to make the bounds airtight. Checks: `checks5.py` (14/14 pass, output in `checks5_output.txt`).
+The maintainer asked to make the bounds airtight. Checks: `checks5.py` (14/14 pass, output in `checks5_output.txt`).
 
 ### 8.1 Certified brackets
 
@@ -645,7 +645,7 @@ Solomyak and Takahashi's theorem, whose proof we did not check.
 
 ## 9. Round 5 (DRAFT): is there a family? Intersect, disjoint and XOR fractals
 
-Brennan asked: "Is this possibly a new family of objects? Intersect fractal… disjoint fractal?" Script: `boolean.py`.
+The question: "Is this possibly a new family of objects? Intersect fractal… disjoint fractal?" Script: `boolean.py`.
 Checks V8–V12.
 
 ### 9.1 The answer in two sentences
@@ -737,7 +737,7 @@ coverage, random sets) has a union-fractal state space, with the exact count and
 
 ## 10. Round 6 (DRAFT): no accidental collisions for the original examples
 
-Brennan said "Yes, prove it": prove that different words never give the same map for the original examples (walls ±2,
+The maintainer said "Yes, prove it": prove that different words never give the same map for the original examples (walls ±2,
 ±3 and ±12), not only for the round-5 family. Script: `nocollide.py`. Checks: `checks6.py`, 13/13 (V1–V11). Figures
 17–18. Lean: six more theorems, 22 in all, all build.
 
@@ -885,7 +885,7 @@ lower bound at ±3 are ours (DRAFT). The dimension statements still rest on Solo
 
 ## 11. Round 7 (DRAFT): the true size of the plane union fractal
 
-Brennan said "Let's keep going!", and the biggest open piece was the plane (complex) union fractal of round 2, whose
+The maintainer said "Let's keep going!", and the biggest open piece was the plane (complex) union fractal of round 2, whose
 size was only estimated at about 1.19. Script: `plane.py` → `plane.json`. Checks: `checks7.py`, 14/14 (W1–W13).
 Figures 19–22. Lean: seven more theorems, 29 in all, all build.
 
@@ -1022,7 +1022,7 @@ statements rest on Hochman's Corollary 1.7 (arXiv:1503.09043), whose proof we di
 
 ## 12. Round 8 (DRAFT): what's in print, and the exact size for whole families
 
-Brennan asked whether we had actually contributed, then "can we show this more generally, for a larger range of
+the question was whether we had actually contributed, then "can we show this more generally, for a larger range of
 cases?" This round answers both. Script: `general.py` → `general.json`. Checks: `checks8.py`, 13/13 (X1–X11).
 Figures 23–26. Lean: eight more theorems, 37 in all, all build.
 
@@ -1207,7 +1207,7 @@ is Bárány and Verma's (2025), with a three-map case in Bárány and Szvák (20
 
 ## 13. Round 9 (DRAFT): exactly which cases break the formula
 
-Brennan said "Let's keep pushing!" Section 12.7 named the most interesting open question: which parameters break the
+The maintainer said "Let's keep pushing!" Section 12.7 named the most interesting open question: which parameters break the
 formula? Script: `breaks.py` → `breaks.json`. Checks: `checks9.py`, 12/12 (Y1–Y12). Figures 27–30. Lean: four more
 theorems, 41 in all, all build.
 
@@ -1361,7 +1361,7 @@ their proofs.
 
 ## 14. Round 10 (DRAFT): the exact size of a break, without counting
 
-Asked for by Brennan (Nov 27): "What's not proved yet: the break's exact size … Let's define it exactly", then
+The question: "What's not proved yet: the break's exact size … Let's define it exactly", then
 "Without having to count". Script: [`exact.py`](exact.py) → `exact.json`. Checks: [`checks10.py`](checks10.py) →
 [`checks10_output.txt`](checks10_output.txt), **12 of 12 pass**. Pictures: [`figures10.py`](figures10.py).
 Lean: 53 theorems, builds, no sorry.
@@ -1536,7 +1536,7 @@ original break. Hochman's theorem is used as stated; we did not check its proof.
 
 ## 15. Round 11 (DRAFT): the original break, closed run by run but not exactly
 
-Asked for by Brennan (Nov 27), answering "Should I try to close the original break exactly next?" with "Yes".
+answering "Should I try to close the original break exactly next?" with "Yes".
 Scripts: [`original.py`](original.py) → `original_descent.json`, log [`original_output.txt`](original_output.txt);
 [`original_bracket.py`](original_bracket.py) → `original_bracket.json`. Checks: [`checks11.py`](checks11.py) →
 [`checks11_output.txt`](checks11_output.txt), **8 of 8 pass**. Pictures: [`figures11.py`](figures11.py).
@@ -1672,7 +1672,7 @@ the reduction of the original break to one equation per bad pair, the exact sett
 
 ## 16. Round 12 (DRAFT): whole ranges of bad pairs at once, and where that stops
 
-Asked for by Brennan (Nov 27): "I really want this to be a new theorem. Can we use a best fit rule to find the line as a
+The question: "I really want this to be a new theorem. Can we use a best fit rule to find the line as a
 step function and then test to see if the function works?" Scripts: [`cover12.py`](cover12.py) → `cover12.json`, log
 [`cover12_output.txt`](cover12_output.txt); [`cluster12.py`](cluster12.py) → `cluster12_*.txt`. Checks:
 [`checks12.py`](checks12.py) → [`checks12_output.txt`](checks12_output.txt), **9 of 9 pass**. Pictures:
@@ -1826,7 +1826,7 @@ search this round.
 
 ## 17. Round 13 (DRAFT): how close bad stretches come to the line-up set
 
-Asked for by Brennan (Nov 27): "Great idea!", in reply to "Should I test whether bad stretches always stay a safe
+The question: "Great idea!", in reply to "Should I test whether bad stretches always stay a safe
 distance from the line-up set? It's the most direct route to the full theorem." Scripts: [`rdist13.py`](rdist13.py)
 (distance to R), [`dist13.py`](dist13.py) → `dist13.json`, [`control13.py`](control13.py) → `control13.json` (both
 large and not committed; compact versions in [`dist13_summary.json`](dist13_summary.json) and
@@ -1977,7 +1977,7 @@ for R. No fresh literature search this round beyond recalling those standard res
 
 ## 18. Round 14 (DRAFT): looking for an arithmetic reason a second collision can't happen
 
-Asked for by Brennan (Nov 27): "I'm headed off for bed, you have my authorization to increment the version and follow any
+The question: "I'm headed off for bed, you have my authorization to increment the version and follow any
 thread you deem worthy", with the thread chosen as: look for a reason a second collision can't happen, from the exact
 sizes of its terms at the primes 2, 5 and 19. Scripts: [`psi14.py`](psi14.py) → [`psi14.json`](psi14.json),
 [`nb14.py`](nb14.py) → `nb14.json` (not committed, rebuilt in a few seconds), [`unif14.py`](unif14.py) →
@@ -2086,7 +2086,7 @@ tried here (real, 2-adic, 5-adic, 19-adic) is such a quantity.
 
 ## 19. Round 15 (DRAFT): looking for a quantity that stays bounded off the line
 
-Asked for by Brennan (Nov 27, with the overnight go-ahead in section 18), with the thread chosen as: look for a quantity
+with the thread chosen as: look for a quantity
 that stays bounded on every path off the line, be exact about what's proved and what's only searched, and aim for a new
 theorem. Scripts: [`kappa15.py`](kappa15.py) → [`kappa15.json`](kappa15.json), [`sparse15.py`](sparse15.py) →
 [`sparse15.json`](sparse15.json). Checks: [`checks15.py`](checks15.py) → [`checks15_output.txt`](checks15_output.txt),
@@ -2216,7 +2216,7 @@ against the literature this round.
 
 ## 20. Round 16 (DRAFT): the fingerprint conjecture for three letters, and every pair of two-letter words
 
-Asked for by Brennan (Nov 27, with the overnight go-ahead in section 18), with the thread chosen as: try to prove
+with the thread chosen as: try to prove
 Conjecture 15.3 for words with three N or K letters, and see whether the method generalizes. Scripts:
 [`baker16.py`](baker16.py) → [`baker16.json`](baker16.json), [`pairs16.py`](pairs16.py) → [`pairs16.json`](pairs16.json).
 Checks: [`checks16.py`](checks16.py) → [`checks16_output.txt`](checks16_output.txt), **7 of 7 pass**. Pictures:
@@ -2346,7 +2346,7 @@ from fixed lengths to all lengths is the same wall as before.
 
 ## 21. Round 17 (DRAFT): three N/K letters against two
 
-Asked for by Brennan (Nov 27, with the overnight go-ahead in section 18), with the thread chosen as: try words with three
+with the thread chosen as: try words with three
 N/K letters against words with two, and say what a proof for all lengths would need. Scripts:
 [`lattice17.py`](lattice17.py) (a fast exact lattice reduction), [`pairs17.py`](pairs17.py) → [`pairs17.json`](pairs17.json).
 Checks: [`checks17.py`](checks17.py) → [`checks17_output.txt`](checks17_output.txt), **9 of 9 pass**. Pictures:
@@ -2496,7 +2496,7 @@ idea, such as the peeling lemma above.
 
 ## 22. Round 18 (DRAFT): an independent recheck, and three N/K letters against three
 
-Asked for by the project's coordinator, under Brennan's overnight go-ahead (section 18): first have Rounds 16 and 17 redone
+Taken up (section 18): first have Rounds 16 and 17 redone
 independently and compare the bounds, then try three-letter words against three-letter words. Scripts:
 [`pairs18.py`](pairs18.py) → [`pairs18.json`](pairs18.json) (the proof, about 65 seconds, peak memory about 64 MB).
 Checks: [`checks18.py`](checks18.py) → [`checks18_output.txt`](checks18_output.txt), **10 of 10 pass** (about 2 minutes, peak
@@ -2698,7 +2698,7 @@ letters, looks within reach by the same recipe once its 19-adic size is bounded.
 
 ## 23. Round 19 (DRAFT): four N/K letters against one, two, three and four
 
-Asked for by the project's coordinator, under Brennan's overnight go-ahead (section 18): four-letter words against two and
+Taken up (section 18): four-letter words against two and
 three, then against four if the by-hand bound on factors of 19 carries over; and if that bound needs a genuinely new idea,
 say so instead of pushing the search. Script: [`pairs19.py`](pairs19.py) → [`pairs19.json`](pairs19.json) (the proof, about
 7.5 minutes on 4 cores; peak memory about 160 MB in the main process, under 1 GB in all). Checks: [`checks19.py`](checks19.py)
@@ -2884,7 +2884,7 @@ letters). It still does not make the original break exact, which needs every len
 
 ## 24. Round 20 (DRAFT): an independent recheck of rounds 18 and 19, and the 19-adic step for five letters
 
-*DRAFT, Nov 27. Done under Brennan's overnight go-ahead, at the coordinator's suggestion: first an independent recheck of
+*DRAFT, Nov 27. Done under the overnight go-ahead, at the coordinator's suggestion: first an independent recheck of
 Theorems 18.1 and 19.1 to 19.3, then a scoping of the 19-adic route that section 23.6 said five letters would need. Files:
 `referee20/` (the referee's brief, scripts, logs and report), `adic20.py` + `adic20.json` + `adic20_notes.md`,
 `checks20.py` (7 checks), `figures20.py`, figures 64 to 67.*
@@ -3044,7 +3044,7 @@ conjecture is still proved only up to four letters, and the original break still
 
 ## 25. Round 21 (DRAFT): the levels 1, 2, 4, 8, and one statement about 2, 5 and 19 for every length
 
-*DRAFT, Nov 27. Brennan asked whether the powers behind the problem give an idea for every length, and whether they follow
+*DRAFT, Nov 27. the question was whether the powers behind the problem give an idea for every length, and whether they follow
 the division-algebra levels 1, 2, 4, 8 (real numbers, complex numbers, quaternions, octonions). If they did, there would
 be one more level and then none, because Hurwitz's theorem allows no normed division algebra past dimension 8, and that
 might cap the problem. Files: `explore21.py` + `explore21.json`, `checks21.py` (6 checks), `figures21.py`, figures 68 to 70.*

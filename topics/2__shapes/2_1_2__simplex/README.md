@@ -5,7 +5,7 @@
 > **Names:** some words or symbols on this page (⊕, fused) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **Nov 26 2026.** Part of Root Composition Theory (repo: root-composition).
-Asked for by Brennan: "Let's look at the simplex as well, and use it as another shape to try things with."
+The question: "Let's look at the simplex as well, and use it as another shape to try things with."
 Builds on `polar-coordinates/` and `polar-recast/` and does not repeat them. Checks: `checks.py` → `checks_output.txt`,
 **44 of 44 pass** (numpy, scipy); section 7 (cubic-form dial) adds 26 of 26. Pictures: `figures.py` → `figures/`. No Lean in this pass (no Lean on this machine).
 Colour key: **blue = the simplex / our readings, orange = the sphere, grey = the cube.**
@@ -192,7 +192,7 @@ independent events (need the cube), number theory (torus of angles), Navier–St
 
 ## 7. The cubic-form dial (the shape dial): a second dial, separate from the determinant dial
 
-Asked for by Brennan after the first pass: hold the determinant dial fixed, slide the shape from round to triangle, and see
+after the first pass: hold the determinant dial fixed, slide the shape from round to triangle, and see
 whether the operation still changes; and test whether the leftover turn fades smoothly as temperature drops. Checks:
 `shape_dial.py` (method) and `shape_dial_checks.py` → `shape_dial_checks_output.txt`, **26 of 26 pass**. Pictures:
 `figures_shape_dial.py` → `figures/fig10` … `fig13`.
@@ -277,7 +277,7 @@ How the other names offered compare:
 
 **Already known vs new here.** Known: Hilbert geometry, Vinberg's characteristic function, Benzécri's space, the Pick form and
 cubic differentials, Calabi's bound (Blaschke metric), homogeneity only at the ellipse and triangle, Thomas turn as hyperbolic area.
-Ours: reading Brennan's cubic-form dial as that space and the leftover turn as its curvature (Vinberg's metric); the numbers along the blend,
+Ours: reading the cubic-form dial as that space and the leftover turn as its curvature (Vinberg's metric); the numbers along the blend,
 trim and temperature routes; the cold-tail rate 1.45/β (numerical, not derived); the observation that the temperature
 dial is a route on the cubic-form dial, so the free-energy temperature and the Thomas turn are one dial reading. I found no
 source giving the curvature of the free-energy family; treat that as unchecked against the literature.

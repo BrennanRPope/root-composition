@@ -5,7 +5,7 @@
 > **Names:** some words or symbols on this page (wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **Nov 27 2026.** Part of Root Composition Theory, built on Fused Hyperoperation Algebra. Not reviewed.
-Asked for by Brennan (Nov 27): "I want to look at the hat tile to see if there is any use for such a shape to help us create a non-repeating surface that can map to prime numbers in some way."
+The question: "I want to look at the hat tile to see if there is any use for such a shape to help us create a non-repeating surface that can map to prime numbers in some way."
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **18 of 18 pass** in about 3.5 minutes
 (numpy, sympy, matplotlib only). Numbers: [`substitution.py`](substitution.py) → `substitution.json`,
@@ -159,7 +159,7 @@ the Euler-product pages.
 
 ## Follow-up: a hidden space built from all the primes
 
-Brennan asked for the hidden space the zeros would need. It is in [`hidden-space/`](7_4_3_1__hidden-space/README.md): two known halves (the profinite integers for adding, the prime torus for multiplying, joined by the adeles). The primes are a window of size zero in the first; the zeros are a slice of the second, which needs one angle per prime up to √(t/2π) and so is never finite. Zeta's slice sits at a sharp point (turn any prime's angle and zeros leave the line), a picture of RH as stability, not a proof. Its stability margin is about a radian per gap and a few hundredths at the worst gaps, set by close pairs of zeros (Lehmer's phenomenon). Three kinds of gap-minimizing function were tried too: pushing zeta's zero gaps apart (only by leaving zeta), the fastest closing turn (it finds Lehmer's pair at t = 7005 unaided), and quadratics whose prime values have the smallest gaps (n² + n + 55661 beats Euler's 41; Bateman–Horn holds to 0.3%). No new lead; 29 more checks.
+The maintainer asked for the hidden space the zeros would need. It is in [`hidden-space/`](7_4_3_1__hidden-space/README.md): two known halves (the profinite integers for adding, the prime torus for multiplying, joined by the adeles). The primes are a window of size zero in the first; the zeros are a slice of the second, which needs one angle per prime up to √(t/2π) and so is never finite. Zeta's slice sits at a sharp point (turn any prime's angle and zeros leave the line), a picture of RH as stability, not a proof. Its stability margin is about a radian per gap and a few hundredths at the worst gaps, set by close pairs of zeros (Lehmer's phenomenon). Three kinds of gap-minimizing function were tried too: pushing zeta's zero gaps apart (only by leaving zeta), the fastest closing turn (it finds Lehmer's pair at t = 7005 unaided), and quadratics whose prime values have the smallest gaps (n² + n + 55661 beats Euler's 41; Bateman–Horn holds to 0.3%). No new lead; 29 more checks.
 
 ## Assumptions
 

@@ -4,7 +4,7 @@
 
 Nov 25, 2026 · Brennan Pope
 
-> Copied into the repo on Nov 29, 2026 from Brennan's page on claude.ai, so it can be read without access to that page. Written Nov 25, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. Its pictures are the files in figures/.
+> Copied into the repo on Nov 29, 2026 from the page on claude.ai, so it can be read without access to that page. Written Nov 25, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. Its pictures are the files in figures/.
 
 **A prime is born at the first spot that every earlier prime's wave misses.** Each prime sends out a wave with its own stride that knocks out its multiples. The composites are where waves land; the primes are the vacuum between them, exactly as you felt.
 

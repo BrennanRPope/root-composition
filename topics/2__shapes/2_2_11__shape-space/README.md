@@ -5,7 +5,7 @@
 > **Names:** some words or symbols on this page (wall) also mean something else elsewhere.
 > [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) lists them.
 
-*Nov 30 2026.* Follows [2.2.10](../2_2_10__cube-simplex-sphere/). Asked for by Brennan on a call, after 2.2.10 chained
+*Nov 30 2026.* Follows [2.2.10](../2_2_10__cube-simplex-sphere/). after 2.2.10 chained
 two dials (k, then p): "Let's think of it more like two dials, if we can, instead of chaining them", then "I almost don't
 know if it might be a space instead of a 2D map. The space meaning that you've got your hyper dimensional runs in one
 direction You've got your K in one, D in the other." Checks: `checks.py` → `checks_output.txt` (**8/8 pass**, numpy
@@ -40,7 +40,7 @@ only, 0.2 s). Pictures: `figures.py` → `figures/fig1`–`fig3`. Notation: a �
 ## How we got there
 
 **Step 1, from chain to space.** 2.2.10 ran the operation's k from cube to simplex, then the power p from simplex to sphere.
-Brennan pushed back on the chaining. Putting the power inside the axioms (|xᵢ|ᵖ ∘ₖ …) makes both act on every shape at
+The maintainer pushed back on the chaining. Putting the power inside the axioms (|xᵢ|ᵖ ∘ₖ …) makes both act on every shape at
 once, and the dimension count n becomes the third axis because each new axis is one more law step.
 
 **Step 2, place the landmarks** (P1, fig 1). Sampling 20,000 points in n = 2, 3 and 5 put the cross-polytope, sphere,

@@ -41,7 +41,7 @@ A lead, untested: the dial k = i commutes with the first coil and anticommutes w
 
 ## a follow-up question: should any of this go into the axioms?
 
-Brennan asked to be asked. These are questions for him, not changes made:
+The maintainer asked to be asked. These are questions for him, not changes made:
 
 1. **Points set their own zero of turn (local turns). Decided, Dec 1, 20:08: folded in.** Brennan: "let's move it to local uh, local turns. And no shared clocks. But a synchronization process that that tends for them to be shared", then "it tends for them to be the same, not shared." So the link turn is now derived from the axioms (local clocks), and the operation states a sync process whose form is still open. [docs/AXIOMS.md](../../../../../docs/AXIOMS.md) has the operation as it now stands; [4.4.29.18](../4_4_29_18__clock-sync/README.md) tests the sync.
 2. ~~The operation runs on quaternions.~~ Not a new fold: Brennan pointed out (20:03) that the operation already runs on quaternions. The [law at levels page (0.4.4)](../../../../0__trunk/0_4_4__operation-at-levels/README.md) runs it unchanged on reals, complex numbers, quaternions, matrices and tensors, and finds the half turn (spin ½) there. So the second coil follows from the axioms as it stands, at its quaternion level. What is still thin is the proving: Base's Lean definition is over commuting numbers, 0.4.4's quaternion results are numerical checks, and the two-coil facts here are proved with quaternions written as pairs of coils.

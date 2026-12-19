@@ -1,11 +1,11 @@
 # Parked leads
 
-**What this is:** the one place that keeps every physics lead Brennan parked on Dec 16, 2026, so none is lost or
+**What this is:** the one place that keeps every physics lead the maintainer parked on Dec 16, 2026, so none is lost or
 forgotten. A second section at the end keeps the older math explorations he shelved the same day. Each entry says where the lead stood when it was parked, links every page, Lean file and claim behind it,
 and says what brings it back. Parked means kept, not dropped: every page stays as written, its checks and Lean still
 run, and nothing was moved or deleted. Linked from the [parked section of the leads list](LEADS.md#parked-physics-leads-dec-16-2026).
 
-His words: "Park them" (Dec 16, 2026), on the plan drawn from the Dec 8 to Dec 16 reviews; then, on a call
+His words: "Park them" (Dec 16, 2026), on the plan drawn from the Dec 8 to Dec 16 reviews; then
 the same morning, "I don't want to lose them. I don't want to forget them."
 
 **Why they were parked:** none of them yet makes a prediction someone could test. Many rest on knobs tuned by hand,
@@ -132,8 +132,8 @@ the maintainer decides, they stay where they are in the [leads list](LEADS.md#th
 
 ## Shelved older explorations (Dec 16, 2026)
 
-**What this is:** older math explorations Brennan took off his active list on Dec 16, 2026, kept here so they aren't
-forgotten. His words, on a call that day: "keep those off my active list, but I don't want to forget them." They are
+**What this is:** older math explorations the maintainer took off his active list on Dec 16, 2026, kept here so they aren't
+forgotten. His words that day: "keep those off my active list, but I don't want to forget them." They are
 shelved with the maintainer's approval, not parked behind the dark-energy question. Each entry says where it stood, as its own page or the
 tree marks it, links its pages and Lean files, and says what brings it back; where nothing on record says, it comes back
 with the maintainer's approval. Nothing was moved or deleted.

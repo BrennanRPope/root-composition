@@ -37,7 +37,7 @@ soliton, a whole-turn kink that travels intact. The axioms forbid the second and
 
 **Verdict on the lead:** plain solitons are a dead end on one row, and that is worth knowing, because it says what a
 lasting wave needs: something that stiffens, or a turn the wave can't shed. In one row a turn can always be shed, since
-there is no loop for it to be held around. In 2D and 3D there are loops, and that is where Brennan's knotted wave would
+there is no loop for it to be held around. In 2D and 3D there are loops, and that is where the knotted wave would
 live. So the lead isn't closed. The next step has a sharp question, set out at the end.
 
 ![Four rows of snapshots. Small bump: travels 400 cells and loses about a tenth of its height, with a small ripple behind. Middle bump: leans back, sheds a long train of ripples and is about half as tall. Big bump: one link at the start spikes off the scale (a whole-turn slip) and the rest leaves as a smaller leaning pulse with ripples. Unproven stiffening spring: the bump breaks into a row of sharp pulses, tallest in front, that each keep their shape.](figures/1-bump-along-the-row.png)
@@ -146,7 +146,7 @@ turn is no longer one thing (right).*
 - **A turn on one row can't be kept.** With own clocks there is no zero to hold a whole turn against, and no loop to
   hold it around; the torn link's whole-turn slip costs nothing at all, so nothing feels it.
 - **So a lasting wave needs a turn held around a loop.** That is the kept turn of 4.4.29.18, which needs two or more
-  dimensions, and Brennan's knot is one way to hold a turn in 3D without a shared clock: the wave's shape itself would
+  dimensions, and the knot is one way to hold a turn in 3D without a shared clock: the wave's shape itself would
   be the thing that can't be shed.
 
 **The sharp question for the next step (known math, not ours).** In two or more dimensions a kept shape has a second

@@ -2,7 +2,7 @@
 
 **Tree [2.2.3-O](../../../docs/TREE.md)** · open · 2 Shapes › 2.2 Shape knobs and shape dials
 
-*Nov 29 2026. Not versioned, not proved in Lean. Asked for by Brennan on a call: "I'd like to reach those other useful shapes; that's something I've been trying to do this entire time." Follows on from [one system of knobs](../2_2_1__shape-knobs/README.md), which left Q⁵, K3 and the exotic spheres outside. Checks: `checks.py` → `checks_output.txt` (**10 / 10 pass**, under a second), numbers in `results.json`. Pictures: `figures.py` → `figures/f8`, `f9`.*
+*Nov 29 2026. Not versioned, not proved in Lean. The question: "I'd like to reach those other useful shapes; that's something I've been trying to do this entire time." Follows on from [one system of knobs](../2_2_1__shape-knobs/README.md), which left Q⁵, K3 and the exotic spheres outside. Checks: `checks.py` → `checks_output.txt` (**10 / 10 pass**, under a second), numbers in `results.json`. Pictures: `figures.py` → `figures/f8`, `f9`.*
 
 ## The answer first
 

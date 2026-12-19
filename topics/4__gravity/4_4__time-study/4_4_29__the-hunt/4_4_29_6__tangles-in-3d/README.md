@@ -57,7 +57,7 @@ that sets a size, and the operation doesn't supply one.
 
 ![Two coils hold a knot](figures/td2_two_coils_hold_a_knot.png)
 
-## What this says to Brennan's questions
+## What this says to the questions
 
 - **Is matter tangles?** Tangles of one coil can't last: they shrink, and any knot or link undoes itself through a
   zero-width spot. Tangles of a pair of coils can carry a knot that can't be undone smoothly. So if matter is

@@ -59,7 +59,7 @@ every pair.
 long-ranged.
 
 **What would make it gravity.** The coils would need a second field, sourced by energy and spreading freely, with a
-Poisson-type equation of its own (in 3D: 1/r² from spreading over a sphere, Brennan's clue 7). The operation's misfit doesn't
+Poisson-type equation of its own (in 3D: 1/r² from spreading over a sphere, the clue 7). The operation's misfit doesn't
 supply one. Three known places it could come from, none tested here:
 
 - **The flow of the coils as a metric.** Sound in a flowing fluid moves as if in a curved spacetime (Unruh 1981;

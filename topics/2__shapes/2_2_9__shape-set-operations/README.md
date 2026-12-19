@@ -5,7 +5,7 @@
 > **Names:** some words or symbols on this page (fused, wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 *Nov 26 2026.* Part of Root Composition Theory (repo: root-composition).
-Asked for by Brennan: "Intersections of shapes seem like fertile ground and should be a core technique, I think",
+The question: "Intersections of shapes seem like fertile ground and should be a core technique, I think",
 "Or really set operations on the shapes", "So the fused hyperoperation is in fact a union at its core, in the most atomic way", and "I think there might be some interesting work where we try other set operations at the most granular /
 Or maybe that is the dial k" (section 7). Sparked by the e result (`../2_1_3__hypersphere/` section 2, `../../0__trunk/0_3_1__e/`).
 Checks: `checks.py` → `checks_output.txt`, **56 of 56 pass** (numpy, scipy, sympy, mpmath). Pictures: `figures.py` → `figures/`.

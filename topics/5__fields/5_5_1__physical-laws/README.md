@@ -4,7 +4,7 @@
 
 Nov 24, 2026 · Brennan Pope
 
-> Copied into the repo on Nov 29, 2026 from Brennan's page on claude.ai, so it can be read without access to that page. Written Nov 24, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. The page's interactive pictures (1) aren't copied; a line in brackets marks where each one was.
+> Copied into the repo on Nov 29, 2026 from the page on claude.ai, so it can be read without access to that page. Written Nov 24, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. The page's interactive pictures (1) aren't copied; a line in brackets marks where each one was.
 
 The recipe from [Common PDEs in Fused Mult-Add Algebra](../5_4_2__common-pdes/README.md) also derives the harmonic oscillator, special relativity, sound (including shock waves and plasma solitons), Maxwell's equations in empty space and the Dirac equation. Each law again comes down to one choice: which way the steps point, and what kind of unit they carry. Three pictures cover everything: a helix (oscillator, light), a hyperbola (relativity), and a turn that flips sign after one full circle (spin). None of the physics is new; Hestenes's spacetime algebra and Bondi's k-calculus already tell much of it this way. The real finding for the framework is that spin forces mult-add onto numbers that do not commute, and the operation survives that unchanged (section 6).
 

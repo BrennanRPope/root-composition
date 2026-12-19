@@ -39,7 +39,7 @@ three-ray grid (the tropical line), the hexagon brings the braid arrangement (u�
 is perpendicular to an edge of the shape above it.
 
 **Already known:** amoebas (Gelfand–Kapranov–Zelevinsky 1994), tropical hypersurfaces, normal fans (each shape's
-grid is its normal fan). **New here:** reading Brennan's observation through this, and the cube as the Newton
+grid is its normal fan). **New here:** reading the observation through this, and the cube as the Newton
 polytope of the box coordinate.
 
 ---

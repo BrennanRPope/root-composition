@@ -5,7 +5,7 @@
 > **Names:** some words or symbols on this page (fused, rung, wall, Tsallis q) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 *Nov 26 2026.* Part of Root Composition Theory, built on Fused Hyperoperation Algebra.
-Asked for by Brennan: one map of the dials and the results each one drives, to answer two questions from the night
+The question: one map of the dials and the results each one drives, to answer two questions from the night
 before: is the fused algebra really used, and how did Rulecraft turn into a math lead. He then added: "I want the map to
 sell the theory to me in terms of how set and category theory order the mathematical landscape", and "please sell it in real benefits, not overpromises".
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **16 of 16 pass** (sympy, with a 30-digit

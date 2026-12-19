@@ -6,7 +6,7 @@
 
 **The result.** If a property may only be tested on things already written in the log, Russell's paradox goes away: nothing contains itself, every chain of membership stops, Russell's property "not a member of itself" just collects everything written before it, and there is no set of everything. This is the known iterative picture of sets (the same fix as type theory); what is ours is reading its stages as the append-only log. The price, kept as a miss: a log counted by whole numbers only ever builds finite sets.
 
-Brennan's words (Dec 4, 2026, by voice): "the sets with properties actually might be a really important idea", "property theory... a set of elements, but those elements have properties", "we just need to handle the slipperiness... go to the work and actually handle it", and "relational algebra might have fixed a lot of it". Round 1, the counting, is page [7.1.5.1](../README.md). The append-only log is claim C25, page [4.4.30](../../../../4__gravity/4_4__time-study/4_4_30__append-only-from-axioms/README.md).
+the words (Dec 4, 2026, by voice): "the sets with properties actually might be a really important idea", "property theory... a set of elements, but those elements have properties", "we just need to handle the slipperiness... go to the work and actually handle it", and "relational algebra might have fixed a lot of it". Round 1, the counting, is page [7.1.5.1](../README.md). The append-only log is claim C25, page [4.4.30](../../../../4__gravity/4_4__time-study/4_4_30__append-only-from-axioms/README.md).
 
 ## The picture
 

@@ -353,7 +353,7 @@ arrow, so whatever gives time a direction has to be added, and 4.4.21's uneven m
 **Question 1.** The operation does not force one-way growth (try 1). It forces something weaker and still useful: an arrow, if
 there is one, can live only on the climb, never on the turning (try 3), and there are exactly two ways to put it there
 (try 4). The minimal extra input is **one bit, which half of the climb is the future, applied to every step**. Given the
-bit, Brennan's grown helix follows exactly: turning stays free and reversible, climbing becomes one-way, and the coil count
+bit, the grown helix follows exactly: turning stays free and reversible, climbing becomes one-way, and the coil count
 is what only the log remembers (try 6). The bit is not the wall, not the sign of k, not the cone, not the scattering
 (try 5). It is the same bit as the light cone's future half and as a one-carrier second law (try 7).
 
@@ -394,7 +394,7 @@ question 2 with the arrow added: append rows only at the top and see what change
 
 - **The operation's steps.** An element a on dial k acts as y = (1 + k·a)x + a, used away from the wall a = −1/k where it has an
   undo. The helix is read on the complex dial (complex a, real k); the polar view uses the slope m = 1 + k·a.
-- **Turning and climbing.** "Turn" is arg m and "climb" is ln|m|. Identifying Brennan's helix with this cylinder is a
+- **Turning and climbing.** "Turn" is arg m and "climb" is ln|m|. Identifying the helix with this cylinder is a
   modeling choice (his helix came from the time-study pages, where the winding was quantum phase; here it is the operation's own
   slope). The coil count is read from the turns summed without wrapping.
 - **Semigroups.** H3's claim covers half-plane rules on the cylinder, checked for 70 angles; the general statement (closed
@@ -416,7 +416,7 @@ question 2 with the arrow added: append rows only at the top and see what change
 | Claim | Status | Source |
 |---|---|---|
 | In a commutative group undoing is a symmetry; reversible steps can't single out a direction | known | group theory; Loschmidt 1876 |
-| The operation's maps turn and scale about −1/k, so in log-polar coordinates they are shifts on a cylinder | known math (maps with a fixed point, Koenigs-style linearisation); the cylinder-helix reading of Brennan's time helix is new framing | [0.4.9](../../../0__trunk/0_4_9__conjugacy/), [0.7](../../../0__trunk/0_7__slope-intercept/) |
+| The operation's maps turn and scale about −1/k, so in log-polar coordinates they are shifts on a cylinder | known math (maps with a fixed point, Koenigs-style linearisation); the cylinder-helix reading of the time helix is new framing | [0.4.9](../../../0__trunk/0_4_9__conjugacy/), [0.7](../../../0__trunk/0_7__slope-intercept/) |
 | Closed subsemigroups of a compact group are groups, so a circle of turns has no one-way road | known | Hilgert, Hofmann and Lawson 1989 (Lie semigroups and causal orders) |
 | {\|m\| ≥ 1} is a semigroup whose units are the pure turns; undoing swaps it with its mirror | known math, new framing as Brennan's "turning reversible, climb one-way" with one extra bit | — |
 | The wall, the sign of k, the cone and the scattering don't pick the side (H5, H8) | new as statements about the operation, each one line of known math | — |
@@ -429,7 +429,7 @@ question 2 with the arrow added: append rows only at the top and see what change
 | Undo respects the operation; reversed logs of undos; closed sets of rational turns hold their undos; the self-writing log is its own mirror, has a cone, and is solved by f(i − t) ∘ g(i + t) | known math, **proved in Lean** here (claims C27, C28) | Lean_4_4_20__GrownHelix.lean |
 | The writer stays at light speed with mass: four real parts, three flips and a mass turn give the wave rule with a gap (the swap) | known (Majorana form of Dirac's equation; Clifford algebra Cl(3,1) ≅ M₄(ℝ)); built from the operation's turns and undo here, **proved in Lean** | 4.4.20.1, `space_wave` |
 | The cone bound needs no law at all, only locality | known (Lieb and Robinson 1972), proved here for every local rule of this shape | `light_cone` |
-| The arrow is one bit on the climb (same as the cone's future half); light is the self-writing log's write speed | **open readings**, Brennan's questions and framing, Nov 30 | tally row U30 |
+| The arrow is one bit on the climb (same as the cone's future half); light is the self-writing log's write speed | **open readings**, the questions and framing, Nov 30 | tally row U30 |
 
 No new mathematical fact is claimed, so nothing goes to the [new-facts levers](../../../9__reviews/9_3_4__new-facts-levers/).
 Tally rows K44 (the anchors) and U30 (the readings) in [KNOWN-VS-NEW.md](../../../../docs/KNOWN-VS-NEW.md).

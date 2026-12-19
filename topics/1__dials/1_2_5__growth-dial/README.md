@@ -5,7 +5,7 @@
 > **Names:** some words or symbols on this page (wall, rung, growth dial, Tsallis q) also mean something else
 > elsewhere. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) lists them.
 
-*Dec 1 2026.* Asked for by Brennan on a call: he wanted to look at exponential growth, and asked whether we already have
+*Dec 1 2026.* The question: he wanted to look at exponential growth, and asked whether we already have
 dials that show different functions as you turn them. He sees his old high-school idea tying together zero, one, infinity
 and time as a very simple example of such a dial (he'd rather not keep its old name). Later on the same call he added:
 "if we leave out dynamics and only keep geometry, I feel like we're missing half or more of math", so this page shows
@@ -252,7 +252,7 @@ What we tried and what came of it, in order.
 | (1 + r/N)^N → e^r; gap ≈ r²e^r/(2N) | known | Bernoulli, Euler |
 | Reaction order n as the dial at k = 1 − n, run-out at the wall | known (the reading of the run-out time as the wall is ours) | integrated rate laws; repo page 8.1.9 |
 | World population 1750–1960 on the hyperbolic side, k ≈ −1 | known | von Foerster, Mora & Amiot 1960; Kremer 1993 |
-| Zero, one, infinity and time as one wall that moves with k (the zero-one-infinity map) | reframing | this page; Brennan's high-school idea |
+| Zero, one, infinity and time as one wall that moves with k (the zero-one-infinity map) | reframing | this page; the high-school idea |
 | The geometric view and the dynamic view on one table, meeting at the wall | reframing | this page |
 
 Nothing here is new mathematics. What the page adds is one picture that ties these known facts to the operation, and the Lean

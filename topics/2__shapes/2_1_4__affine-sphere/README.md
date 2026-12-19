@@ -4,7 +4,7 @@
 
 > **Names:** some words or symbols on this page (wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Nov 26 2026.* Part of Root Composition Theory. Asked for by Brennan: "I'd like to see if the k dial and the d dial might come from a single shape: an affine sphere." Builds on `conics/` (each plane-dial setting is one conic
+*Nov 26 2026.* Part of Root Composition Theory. The question: "I'd like to see if the k dial and the d dial might come from a single shape: an affine sphere." Builds on `conics/` (each plane-dial setting is one conic
 x² + kxy + dy² = y, and its chord rule is the operation) and `affine-names/` (names: trace dial k, determinant dial d; readings
 Δ = k² − 4d and curvature −Δ/4 = d − k²/4; cubic form C).
 Checks: `checks.py` → `checks_output.txt`, **29 of 29 pass** (sympy, exact or at 30 to 45 digits).

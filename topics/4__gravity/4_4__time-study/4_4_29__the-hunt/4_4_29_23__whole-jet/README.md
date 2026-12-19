@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.23-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 4.2 (gravity) · **forced fit**
 
-> **Retired patch (Dec 2, 2026).** The strong-field part of this page rests on the exponential clock and rulers (C74), which Brennan retired on Dec 2 at 04:28 after it missed GW250114's ringing ([4.4.29.29](../4_4_29_29__spin-check/README.md), C79) and frame sync kept fair at every order gave general relativity instead ([4.4.29.30](../4_4_29_30__ruler-check/README.md), C80). The first-order results stand; the rest is kept as a result about the patch.
+> **Retired patch (Dec 2, 2026).** The strong-field part of this page rests on the exponential clock and rulers (C74), which the maintainer retired on Dec 2 at 04:28 after it missed GW250114's ringing ([4.4.29.29](../4_4_29_29__spin-check/README.md), C79) and frame sync kept fair at every order gave general relativity instead ([4.4.29.30](../4_4_29_30__ruler-check/README.md), C80). The first-order results stand; the rest is kept as a result about the patch.
 
 > Brennan, Dec 1, 2026. 22:35: "not just titration, but again, like the whole jet. I wanna look at the whole the whole enchilada." Earlier on the same call: "this whole time I've been trying to say that I think it is like... strings in the sense that there's this infinite, um, dimensional view, that needs to be accounted for." 22:38: "how would ... the idea of strings map onto this concept we've already found? Like, if you look at the vector space of a string being plucked how does that map onto the phenomenon? Does it fit? Well, already at the lower levels?" 22:40: chain it on, "if the results come back in a favorable way".
 
@@ -104,7 +104,7 @@ Lean: `WholeJet.power_not_assoc`, `tower_grouping`, `jets_agree_first_two`, `jet
 
 ## Forced fit
 
-- **Tuned:** no number. One rule is added by hand: past first order the rulers compose like clocks, so rate × length = 1 at every order (4.4.29.20's patch, carried all the way up). On Dec 1, 23:48 Brennan chose to flag it ("Flag."): it is listed with the core results as a patch and kept as unproven in [AXIOMS.md](../../../../../docs/AXIOMS.md) (C74) until it is checked against observation.
+- **Tuned:** no number. One rule is added by hand: past first order the rulers compose like clocks, so rate × length = 1 at every order (4.4.29.20's patch, carried all the way up). On Dec 1, 23:48 the maintainer chose to flag it ("Flag."): it is listed with the core results as a patch and kept as unproven in [AXIOMS.md](../../../../../docs/AXIOMS.md) (C74) until it is checked against observation.
 - **Against:** light bending, Mercury's turn and the binary pulsars, all passed with nothing chosen.
 - **Where it broke:** nowhere yet. Its cost is the horizon: no horizon, a black hole shadow 4.6% wider, neutron stars about 1% redder. The tests that can break it are the Event Horizon Telescope shadows, LIGO–Virgo ringdowns and echo searches, and the missing surface glow from Sgr A*.
 
