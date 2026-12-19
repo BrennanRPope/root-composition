@@ -475,6 +475,11 @@ number on this page.
   `OrderedFieldFacts.mul_pow` and `OrderedFieldFacts.one_pow`. Section F (Fourier's transform exact on fractions, the
   quarter turn of period 4) now reads the same fractions, so page 0.9 is wholly free of choice (3644). Page 1.6.1
   (order dial) keeps its own whole-number `pow_add'`, still to fold into the shared rule.
+- **Dec 19, 2026: prime exponents in any ordered field (page 0.9.1; 3644 → 3605).** Powers with whole-number
+  exponents, the arrows they name, the operation as adding arrows, the undo, the wall, pulls, boosts by Doppler
+  factor, turns as z/z̄ and the dual drift are now stated over any ordered field and proved without choice; the
+  exponent bookkeeping reads core `Int.toNat_sub_toNat_neg` in place of `omega`. The page's one fact about a
+  particular number, that an odd power of 2 blocks a turn, is on the fractions of page 9.2.5.7.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
