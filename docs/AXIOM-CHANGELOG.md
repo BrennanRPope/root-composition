@@ -15,6 +15,24 @@ write "none known yet" rather than leaving one out. Times are UTC. Anything not 
 
 ---
 
+### 2026-12-19 · note widened: axiom 3c is the mass floor for the field's own pairs
+
+- **What changed:** axiom 3c's note, not its wording. It said that 3c's floor might also be step 6's "one energy floor
+  for every size of world" but that this had not been shown. It now says that for the field's own pairs (a kink and an
+  antikink in the stretch between neighbours) it is shown, with the antiparticle's equal mass, and keeps open whether
+  massive matter is made of those pairs.
+- **Why:** the third pass on page 4.4.29.18 (Lean, choice-free) found that at rest the tick's kept quantity is
+  n·Σ stretch², at least 0 on a line of any length exactly when 0 ≤ n, and that a kink and its antikink cost the same
+  (`OneSignMass.field_floor_iff`, `field_pair_mass`, `kink_antikink_same`). Approved for main by the maintainer,
+  Dec 19, 2026.
+- **What it fixed:** for anything made of the field's own pairs, the sign of mass and the antiparticle's equal mass
+  follow from 3c, so two of step 6's three assumptions are covered there.
+- **What it broke or put at risk:** none known yet. The field's pairs are waves, not resting matter (`bump_moves`), so
+  the step from them to massive matter is open; energy having weight stays a separate assumption.
+- **Pages and claims affected:** docs/AXIOMS.md (axiom 3c's note and the pieces table); page 4.4.29.18; proof index
+  P0792 (K567). No claims rows.
+- **Commit:** merged to main Dec 19, 2026 (branch claude/project-thread-grdfdh).
+
 ### 2026-12-19 · split: axiom 3b's direction becomes axiom 3c, a floor
 
 - **What changed:** axiom 3b, "each update moves a point's zero toward its neighbours'", no longer gives the direction.

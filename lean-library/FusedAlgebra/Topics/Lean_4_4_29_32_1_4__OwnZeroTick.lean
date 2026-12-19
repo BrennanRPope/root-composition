@@ -80,6 +80,22 @@
      an overshoot has none (`keptQ_no_floor`) and its gap grows without bound (`off_strength_runs_away`). On whole
      numbers a pull with a floor has strength 0 or 1 (`floor_whole_strength`). Miss kept: at strength 1 the floor is
      reached by a growing gap (`keptQ_magic`, `magic_gap_grows`).
+  Q. Round 17. What could hold a pair at rest: a spring to a fixed place breaks own zero, but a spring between two
+     kinds at one place keeps it (`kindSpring_keepsOwnZero`), and it gives their relative motion a clock in place, a
+     rest frequency (`kind_uniform_gap`, `kind_checker_gap`). The floor allows it exactly in a window
+     (`kind_floor_iff`); at strength 1 the window is shut, so on whole numbers no mass fits (`no_mass_at_strength_one`).
+  R. Round 18. Two ways to make room for a mass. A turn at the corner: the strength-1 wave is two parts, one moving
+     each way (`magic_step`); turning them into each other each tick keeps a sum of squares for every turn
+     (`cornerTurn_keeps`), so light stays at one cell per tick and the floor needs no window; the uniform part is a
+     clock in place (`corner_uniform_turn`). On whole numbers the turn is none or a quarter (`whole_turn_cases`), and
+     a quarter turn freezes everything (`quarter_turn_frozen`). A finer tick: the floor's window with a tick q times
+     finer (`scaledKept_floor_iff`, `finer_tick_window`) gives a mass only if light is slower than one cell per tick
+     (`light_speed_one_no_mass`). Miss kept: the corner turn needs the parts' zero to be a common turn, not a common
+     shift (`cornerTurn_breaks_shift`).
+  S. Round 19. Three space directions: with 2d neighbours the checkerboard gap has c = 2 − 4dn (`checker_gap_dims`),
+     so the floor asks 0 ≤ d·n ≤ 1 (`dims_floor_iff`, with a tick q times finer). In three directions no whole-number
+     pull passes (`three_dims_whole_no_pull`); a fraction at most 1/3 does, and below the edge round 17's mass window
+     opens (`dims_mass_window`, `three_dims_room_for_mass`).
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -1655,5 +1671,288 @@ theorem magic_gap_grows : gapSeq (-2) 4 = -4 ∧ keptQ (-2) (gapSeq (-2) 4) (gap
   constructor <;> decide
 
 end WhichWay
+
+/-! ## Q. Round 17: what could hold a pair at rest (Dec 19, 2026)
+
+The field's own pairs are waves (4.4.29.18, `OneSignMass.bump_moves`). To rest, something must pull a value back
+toward a place, and a spring to a fixed place breaks the frame's own zero (`onSite_spring_breaks_ownZero`). But own
+zero moves every value at a place alike, so a spring between two values at the same place (two kinds, or the two parts
+of a two-part value) keeps it. That spring makes their relative motion a clock in place: the uniform relative mode
+ticks with c = 2 − 2μ, a rest frequency, which is what a mass is. The floor (axiom 3c) then decides how strong it may
+be. -/
+
+section KindSpring
+
+/-- **The two-kind pull.** Plain words: the value x of one kind at a place is pulled toward its two neighbours of the
+same kind with strength n, and toward the other kind's value y at the same place with strength μ. Formally:
+n·((l − x) + (r − x)) + μ·(y − x). -/
+def kindPull (n μ x l r y : Int) : Int := n * ((l - x) + (r - x)) + μ * (y - x)
+
+/-- **A spring between kinds keeps the own zero.** Moving the frame's zero moves every value at every place alike,
+both kinds included, and the pull is unchanged; the fixed-place spring −w·x does not survive this
+(`onSite_spring_breaks_ownZero`). -/
+theorem kindSpring_keepsOwnZero (n μ c x l r y : Int) :
+    kindPull n μ (c + x) (c + l) (c + r) (c + y) = kindPull n μ x l r y := by
+  simp only [kindPull]; constructive_ring
+
+/-- **The relative motion, uniform along the line.** Plain words: if every place holds the same pair (x, y), the gap
+u = x − y between the kinds follows u' = (2 − 2μ)·u − u_before: a clock that ticks in place, with no neighbour
+needed. Formally: the tick next = 2·now − before + pull on both kinds, subtracted. -/
+theorem kind_uniform_gap (n μ X Xb Y Yb : Int) :
+    (2 * X - Xb + kindPull n μ X X X Y) - (2 * Y - Yb + kindPull n μ Y Y Y X) =
+      (2 - 2 * μ) * (X - Y) - (Xb - Yb) := by
+  simp only [kindPull]; constructive_ring
+
+/-- **The relative motion on the checkerboard.** Plain words: if the gap between kinds alternates in sign from place
+to place, it follows u' = (2 − 4n − 2μ)·u − u_before. Formally: at a place holding (x, y), whose neighbours hold
+(y, x) in the other order, the tick on x minus the tick on y. -/
+theorem kind_checker_gap (n μ X Xb Y Yb : Int) :
+    (2 * X - Xb + kindPull n μ X Y Y Y) - (2 * Y - Yb + kindPull n μ Y X X X) =
+      (2 - 4 * n - 2 * μ) * (X - Y) - (Xb - Yb) := by
+  simp only [kindPull]; constructive_ring
+
+/-- **The window the floor leaves.** Plain words: the relative motion keeps a quantity with a floor, both uniform and
+on the checkerboard, exactly when 0 ≤ μ ≤ 2 and 0 ≤ 2n + μ ≤ 2. Formally: from `keptQ_floor_iff` at c = 2 − 2μ and
+c = 2 − 4n − 2μ. -/
+theorem kind_floor_iff (n μ : Int) :
+    ((∀ a b, 0 ≤ keptQ (2 - 2 * μ) a b) ∧ (∀ a b, 0 ≤ keptQ (2 - 4 * n - 2 * μ) a b)) ↔
+      (0 ≤ μ ∧ μ ≤ 2 ∧ 0 ≤ 2 * n + μ ∧ 2 * n + μ ≤ 2) := by
+  rw [keptQ_floor_iff, keptQ_floor_iff]
+  constructor
+  · rintro ⟨⟨a, b⟩, ⟨c, d⟩⟩
+    exact ⟨by constructive_linarith, by constructive_linarith, by constructive_linarith, by constructive_linarith⟩
+  · rintro ⟨a, b, c, d⟩
+    exact ⟨⟨by constructive_linarith, by constructive_linarith⟩, ⟨by constructive_linarith, by constructive_linarith⟩⟩
+
+/-- **At strength 1 the window is shut: no mass on whole numbers.** With the pull's strength at 1 (round 16), the
+floor forces the spring between kinds to 0: light already uses the whole window. -/
+theorem no_mass_at_strength_one (μ : Int)
+    (h : (∀ a b, 0 ≤ keptQ (2 - 2 * μ) a b) ∧ (∀ a b, 0 ≤ keptQ (2 - 4 * 1 - 2 * μ) a b)) : μ = 0 := by
+  have ⟨a, _, _, d⟩ := (kind_floor_iff 1 μ).1 h
+  have hle : μ ≤ 0 := by constructive_linarith
+  exact Int.le_antisymm hle a
+
+/-- **With no pull along the line, a spring between kinds is a clock in place.** At μ = 1 the uniform gap from 1
+runs 1, 0, −1, 0, 1: a turn every four ticks, at rest. -/
+theorem kind_clock_in_place : gapSeq (2 - 2 * 1) 1 = 1 ∧ gapSeq (2 - 2 * 1) 2 = 0 ∧ gapSeq (2 - 2 * 1) 3 = -1 ∧
+    gapSeq (2 - 2 * 1) 5 = 1 := by
+  refine ⟨rfl, ?_, ?_, ?_⟩ <;> decide
+
+end KindSpring
+
+/-! ## R. Round 18: two ways to make room for a mass (Dec 19, 2026)
+
+Round 17 found the floor's window shut at strength 1. Two ways to open it, each changing one assumption. First, a
+turn at the corner: at strength 1 the wave is exactly two parts, one moving left and one moving right, a cell per
+tick (`magic_step`); a mass is a turn that mixes the two parts each tick, so a part sometimes turns the corner. Second,
+a finer tick: steps in time q times finer than in space. -/
+
+section CornerTurn
+
+/-- **One tick of the two parts with a turn at the corner.** Plain words: the left-moving part arrives from the right
+neighbour and the right-moving part from the left neighbour, and at each place the pair is turned by (a, b): a
+quarter of a turn is (0, 1), no turn is (1, 0). Formally: L'(i) = a·L(i+1) − b·R(i+1), R'(i) = b·L(i−1) + a·R(i−1),
+the checkerboard step. -/
+def cornerStep (a b : Int) (L R : Int → Int) : (Int → Int) × (Int → Int) :=
+  (fun i => a * L (i + 1) - b * R (i + 1), fun i => b * L (i - 1) + a * R (i - 1))
+
+/-- **A turn keeps the sum of squares.** Plain words: turning a pair (L, R) by (a, b) multiplies L² + R² by a² + b²,
+so for a turn (a² + b² = 1) it is kept, and it can't go below zero: a floor for every turn, with no window. Formally:
+(aL − bR)² + (bL + aR)² = (a² + b²)(L² + R²). -/
+theorem cornerTurn_keeps (a b L R : Int) :
+    (a * L - b * R) * (a * L - b * R) + (b * L + a * R) * (b * L + a * R) = (a * a + b * b) * (L * L + R * R) := by
+  constructive_ring
+
+/-- **The uniform part is a clock in place.** If both parts are the same all along the line, a tick only turns the
+pair (L, R) by (a, b), wherever it is: a rate at rest, which is a rest energy. -/
+theorem corner_uniform_turn (a b L R : Int) :
+    (cornerStep a b (fun _ => L) (fun _ => R)).1 0 = a * L - b * R ∧
+      (cornerStep a b (fun _ => L) (fun _ => R)).2 0 = b * L + a * R := ⟨rfl, rfl⟩
+
+/-- **With no turn, the two parts are the strength-1 wave.** L moves left and R moves right, one cell per tick, and
+their sum x = L + R obeys the strength-1 tick x' = l + r − x_before (`magic_step` in the other direction). -/
+theorem noTurn_is_magic (L0 R0 : Int → Int) (i : Int) :
+    let L1 := (cornerStep 1 0 L0 R0).1
+    let R1 := (cornerStep 1 0 L0 R0).2
+    let L2 := (cornerStep 1 0 L1 R1).1
+    let R2 := (cornerStep 1 0 L1 R1).2
+    L2 i + R2 i = (L1 (i + 1) + R1 (i + 1)) + (L1 (i - 1) + R1 (i - 1)) - (L0 i + R0 i) := by
+  simp only [cornerStep]
+  have e1 : i + 1 - 1 = i := by constructive_ring
+  have e2 : i - 1 + 1 = i := by constructive_ring
+  rw [e1, e2]
+  constructive_ring
+
+/-- A whole number other than 0 has square at least 1. -/
+theorem one_le_sq_of_ne (a : Int) (h : a ≠ 0) : 1 ≤ a * a := by
+  have key : ∀ c : Int, 1 ≤ c → 1 ≤ c * c := fun c hc => by
+    have p := Int.mul_nonneg (show 0 ≤ c - 1 by constructive_linarith) (show 0 ≤ c by constructive_linarith)
+    rw [show (c - 1) * c = c * c - c by constructive_ring] at p
+    constructive_linarith
+  match a, h with
+  | 0, h => exact absurd rfl h
+  | .ofNat (k + 1), _ =>
+    have e : Int.ofNat (k + 1) = (k : Int) + 1 := Int.natCast_succ k
+    rw [e]
+    have := Int.natCast_nonneg k
+    exact key _ (by constructive_linarith)
+  | .negSucc k, _ =>
+    rw [Int.negSucc_eq, show (-((k : Int) + 1)) * (-((k : Int) + 1)) = ((k : Int) + 1) * ((k : Int) + 1) by
+      constructive_ring]
+    have := Int.natCast_nonneg k
+    exact key _ (by constructive_linarith)
+
+/-- **On whole numbers a turn is none or a quarter.** a² + b² = 1 forces a = 0 or b = 0: no turn, a half turn, or a
+quarter turn either way. -/
+theorem whole_turn_cases (a b : Int) (h : a * a + b * b = 1) : a = 0 ∨ b = 0 :=
+  match Int.decEq a 0, Int.decEq b 0 with
+  | isTrue ha, _ => Or.inl ha
+  | _, isTrue hb => Or.inr hb
+  | isFalse ha, isFalse hb => by
+    have p := one_le_sq_of_ne a ha
+    have q := one_le_sq_of_ne b hb
+    have r : 2 ≤ a * a + b * b := by constructive_linarith
+    rw [h] at r
+    exact absurd r (by decide)
+
+/-- **A quarter turn freezes everything.** At (a, b) = (0, 1), two ticks bring every part back to its own place with
+its sign flipped: nothing moves, so the mass is unbounded. -/
+theorem quarter_turn_frozen (L0 R0 : Int → Int) (i : Int) :
+    (cornerStep 0 1 (cornerStep 0 1 L0 R0).1 (cornerStep 0 1 L0 R0).2).1 i = -L0 i ∧
+      (cornerStep 0 1 (cornerStep 0 1 L0 R0).1 (cornerStep 0 1 L0 R0).2).2 i = -R0 i := by
+  simp only [cornerStep]
+  have e1 : i + 1 - 1 = i := by constructive_ring
+  have e2 : i - 1 + 1 = i := by constructive_ring
+  rw [e1, e2]
+  constructor <;> constructive_ring
+
+/-- **Miss kept: a turn at the corner doesn't keep a shared shift.** Moving both parts' zero up by 1 and then taking a
+quarter-turn tick gives −1 where the shifted tick gives +1: the turn needs the parts' zero to be a common turn, not a
+common shift. -/
+theorem cornerTurn_breaks_shift :
+    (cornerStep 0 1 (fun _ => 0 + 1) (fun _ => 0 + 1)).1 0 ≠ (cornerStep 0 1 (fun _ => 0) (fun _ => 0)).1 0 + 1 := by
+  decide
+
+end CornerTurn
+
+section FinerTick
+
+/-- **The kept quantity with a finer tick.** With a tick q times finer, the gap's step is q²·(u' + u_before) = C·u;
+the quantity D·(a² + b²) − C·a·b, with D = q², is the same every tick. -/
+def scaledKept (D C a b : Int) : Int := D * (a * a + b * b) - C * a * b
+
+theorem scaledKept_kept (D C u0 u1 u2 : Int) (h : D * (u2 + u0) = C * u1) :
+    scaledKept D C u2 u1 = scaledKept D C u1 u0 := by
+  simp only [scaledKept]
+  have e1 : C * u2 * u1 = u2 * (C * u1) := by constructive_ring
+  have e2 : C * u1 * u0 = u0 * (C * u1) := by constructive_ring
+  rw [e1, e2, ← h]
+  constructive_ring
+
+/-- **Its floor: a window of width 4D.** The kept quantity never goes below zero exactly when −2D ≤ C ≤ 2D; the
+pairs (1, 1) and (1, −1) find the edges, and 4·scaledKept = (2D − C)(a + b)² + (2D + C)(a − b)². -/
+theorem scaledKept_floor_iff (D C : Int) : (∀ a b, 0 ≤ scaledKept D C a b) ↔ (-2 * D ≤ C ∧ C ≤ 2 * D) := by
+  constructor
+  · intro h
+    have h1 := h 1 1
+    have h2 := h 1 (-1)
+    simp only [scaledKept] at h1 h2
+    rw [show D * (1 * 1 + 1 * 1) - C * 1 * 1 = 2 * D - C by constructive_ring] at h1
+    rw [show D * (1 * 1 + -1 * -1) - C * 1 * -1 = 2 * D + C by constructive_ring] at h2
+    constructor <;> constructive_linarith
+  · rintro ⟨lo, hi⟩ a b
+    have s1 := CircleOp.JetFields.sq_nonneg_int (a + b)
+    have s2 := CircleOp.JetFields.sq_nonneg_int (a - b)
+    have p1 := Int.mul_nonneg (show 0 ≤ 2 * D - C by constructive_linarith) s1
+    have p2 := Int.mul_nonneg (show 0 ≤ 2 * D + C by constructive_linarith) s2
+    have e : 4 * scaledKept D C a b = (2 * D - C) * ((a + b) * (a + b)) + (2 * D + C) * ((a - b) * (a - b)) := by
+      simp only [scaledKept]; constructive_ring
+    constructive_linarith
+
+/-- **The finer tick's window.** With a tick q times finer (D = q²), a pull of strength p/q² along the line and a kind
+spring m/q², the uniform gap has C = 2q² − m and the checkerboard gap C = 2q² − 4p − m; both keep a floor exactly when
+0 ≤ m ≤ 4q² and 0 ≤ 4p + m ≤ 4q². -/
+theorem finer_tick_window (q2 p m : Int) :
+    ((∀ a b, 0 ≤ scaledKept q2 (2 * q2 - m) a b) ∧ (∀ a b, 0 ≤ scaledKept q2 (2 * q2 - 4 * p - m) a b)) ↔
+      (0 ≤ m ∧ m ≤ 4 * q2 ∧ 0 ≤ 4 * p + m ∧ 4 * p + m ≤ 4 * q2) := by
+  rw [scaledKept_floor_iff, scaledKept_floor_iff]
+  constructor
+  · rintro ⟨⟨a, b⟩, ⟨c, d⟩⟩
+    exact ⟨by constructive_linarith, by constructive_linarith, by constructive_linarith, by constructive_linarith⟩
+  · rintro ⟨a, b, c, d⟩
+    exact ⟨⟨by constructive_linarith, by constructive_linarith⟩, ⟨by constructive_linarith, by constructive_linarith⟩⟩
+
+/-- **With light at one cell per tick, still no mass.** If the pull keeps light at one cell per tick at the finer
+tick (p = q²), the floor forces the kind spring to 0 however fine the tick: a mass needs light slower than the grid. -/
+theorem light_speed_one_no_mass (q2 m : Int)
+    (h : (∀ a b, 0 ≤ scaledKept q2 (2 * q2 - m) a b) ∧ (∀ a b, 0 ≤ scaledKept q2 (2 * q2 - 4 * q2 - m) a b)) :
+    m = 0 := by
+  have ⟨a, _, _, d⟩ := (finer_tick_window q2 q2 m).1 h
+  have hle : m ≤ 0 := by constructive_linarith
+  exact Int.le_antisymm hle a
+
+end FinerTick
+
+/-! ## S. Round 19: three space directions (Dec 19, 2026)
+
+Rounds 16 to 18 are on a line, where a cell has two neighbours. With d space directions a cell has 2d neighbours, and
+on the checkerboard (cells alternating by the parity of their coordinates' sum) every neighbour holds the other value.
+The pull of 2.11, n times the sum of the 2d differences, then moves the gap by c = 2 − 4dn, so the floor (axiom 3c)
+asks 0 ≤ d·n ≤ 1: the leapfrog stability bound (the CFL condition) in d directions. -/
+
+section Dims
+
+/-- **The checkerboard gap with 2d neighbours.** Plain words: every one of a cell's 2d neighbours holds the other
+value, so the pull is n·2d times the difference, and the gap follows gap' = (2 − 4dn)·gap − gap_before. -/
+theorem checker_gap_dims (d n X Xb Y Yb : Int) :
+    (2 * X - Xb + n * (2 * d) * (Y - X)) - (2 * Y - Yb + n * (2 * d) * (X - Y)) =
+      (2 - 4 * (d * n)) * (X - Y) - (Xb - Yb) := by
+  constructive_ring
+
+/-- **The floor in d directions.** With a tick q times finer (D = q²) and a pull of strength p/q² per link, the
+checkerboard gap has C = 2q² − 4·d·p, and the kept quantity has a floor exactly when 0 ≤ d·p ≤ q². On a line (d = 1,
+q = 1) this is round 16's 0 ≤ n ≤ 1. -/
+theorem dims_floor_iff (q2 d p : Int) :
+    (∀ a b, 0 ≤ scaledKept q2 (2 * q2 - 4 * (d * p)) a b) ↔ (0 ≤ d * p ∧ d * p ≤ q2) := by
+  rw [scaledKept_floor_iff]
+  constructor
+  · rintro ⟨lo, hi⟩; constructor <;> constructive_linarith
+  · rintro ⟨lo, hi⟩; constructor <;> constructive_linarith
+
+/-- **In three directions no whole-number pull passes.** With whole-number strengths (q = 1) and d = 3, the floor
+forces the pull to 0: 0 ≤ 3p ≤ 1 leaves only p = 0. So axiom 3b (a pull that is not zero) and axiom 3c (the floor)
+need fraction strengths in three directions. -/
+theorem three_dims_whole_no_pull (p : Int) (h : ∀ a b, 0 ≤ scaledKept 1 (2 * 1 - 4 * (3 * p)) a b) : p = 0 := by
+  have ⟨lo, hi⟩ := (dims_floor_iff 1 3 p).1 h
+  have p0 : 0 ≤ p := by constructive_linarith
+  match Int.decLe p 0 with
+  | isTrue hp => exact Int.le_antisymm hp p0
+  | isFalse hp =>
+    have h0 : 0 < p := Int.lt_of_not_ge hp
+    have h1 : (0 : Int) + 1 ≤ p := h0
+    rw [Int.zero_add] at h1
+    clear hp h0
+    exact absurd hi (by intro h'; constructive_linarith)
+
+/-- **The mass window in d directions.** With a kind spring m/q² (round 17) as well, the uniform gap has
+C = 2q² − m and the checkerboard gap C = 2q² − 4·d·p − m; both keep a floor exactly when 0 ≤ m ≤ 4q² and
+0 ≤ 4·d·p + m ≤ 4q². -/
+theorem dims_mass_window (q2 d p m : Int) :
+    ((∀ a b, 0 ≤ scaledKept q2 (2 * q2 - m) a b) ∧ (∀ a b, 0 ≤ scaledKept q2 (2 * q2 - 4 * (d * p) - m) a b)) ↔
+      (0 ≤ m ∧ m ≤ 4 * q2 ∧ 0 ≤ 4 * (d * p) + m ∧ 4 * (d * p) + m ≤ 4 * q2) := by
+  rw [scaledKept_floor_iff, scaledKept_floor_iff]
+  constructor
+  · rintro ⟨⟨a, b⟩, ⟨c, d⟩⟩
+    exact ⟨by constructive_linarith, by constructive_linarith, by constructive_linarith, by constructive_linarith⟩
+  · rintro ⟨a, b, c, d⟩
+    exact ⟨⟨by constructive_linarith, by constructive_linarith⟩, ⟨by constructive_linarith, by constructive_linarith⟩⟩
+
+/-- **Below the edge there is room for a mass.** In three directions with the pull at 1/4 per link (q = 2, p = 1,
+under the edge 1/3), a kind spring of 4/4 = 1 keeps the floor: 12 + 4 ≤ 16. -/
+theorem three_dims_room_for_mass :
+    (∀ a b, 0 ≤ scaledKept 4 (2 * 4 - 4) a b) ∧ (∀ a b, 0 ≤ scaledKept 4 (2 * 4 - 4 * (3 * 1) - 4) a b) :=
+  (dims_mass_window 4 3 1 4).2 (by decide)
+
+end Dims
 
 end OwnZeroTick

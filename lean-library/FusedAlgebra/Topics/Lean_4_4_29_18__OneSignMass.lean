@@ -26,12 +26,22 @@
        (`packed_world_has_cheapest`), and the sign comes back only from one floor for every size of world:
        the cheapest energy stays above one bound as the room grows exactly when the pair's rest energy is at least
        zero (`uniform_floor_iff`). So "a cheapest state exists" becomes the finite rule "one floor for every size".
+    5. the same floor as axiom 3c (Dec 19, 2026): on the tick's own field, a pair is a kink and an antikink in the
+       stretch between neighbours (a bump, up then down), kept by the net stretch; at rest the tick's kept quantity is
+       n·Σ stretch² (`fieldKept_static`), so a pair costs 2n and each kink n, the antikink the same as the kink
+       (`kink_antikink_same`, from the mirror `fieldKept_mirror`). That floor is one bound, 0, for a world of any size,
+       and holds exactly when 0 ≤ n (`field_floor_iff`), which axiom 3c gives (round 16 of 4.4.29.32.1.4): so 3c's floor is
+       step 4's "one floor for every size" for the field's own pairs, and their two masses are equal and at least zero
+       (`field_pair_mass`). Miss kept: these pairs don't stay at rest (`bump_moves`); the field's pairs are waves, so
+       whether massive matter is built from them stays open.
   With 4.4.29.25's Bondi cycle (energy is what slows clocks, given that energy has weight), every mass then slows its
   clock the same way, and like offsets attract.
 
   Known math: the positive-energy condition and vacuum stability (no runaway pair creation; Bondi 1957 on negative
   mass); the antiparticle's equal mass (CPT). Ours: the core-Lean statement on the repo's kept counts.
 -/
+import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 namespace OneSignMass
 
 /-- **A world with kept counts and an energy that may take either sign.** States `S`; each has its kept counts
@@ -182,5 +192,122 @@ theorem uniform_floor_iff (p : Int) :
     omega
   · intro hp
     exact ⟨0, fun _ j _ => Int.mul_nonneg (Int.natCast_nonneg j) hp⟩
+
+/-! ## The same floor as axiom 3c: the tick's own pairs (Dec 19, 2026)
+
+Axiom 3c says the quantity the tick keeps has a least value. On a line of cells that quantity is the motion squared
+plus the pull's strength n times the stretch between neighbours at two ticks. Its own pairs are a kink and an
+antikink in the stretch: a bump, one step up and one step down, which leaves the net stretch (the kept count) as it
+was. So the field is a `PairWorld`, and 3c's floor is the floor step 4 above asked for, for every size of world. -/
+
+section FieldPairs
+
+/-- The sum of squares of a list of whole numbers. -/
+def sumSq : List Int → Int
+  | [] => 0
+  | d :: s => d * d + sumSq s
+
+/-- The net stretch: the sum of the stretches, the count a bump keeps. -/
+def netStretch : List Int → Int
+  | [] => 0
+  | d :: s => d + netStretch s
+
+/-- Paired products of two lists of stretches, cell by cell (stops at the shorter). -/
+def dot : List Int → List Int → Int
+  | [], _ => 0
+  | _ :: _, [] => 0
+  | a :: s, b :: t => a * b + dot s t
+
+/-- **The tick's kept quantity on a line.** Plain words: the motion of every cell squared, plus n times each
+neighbour stretch now multiplied by the same stretch a tick before. Formally: Σ v² + n·Σ dₜ₊₁·dₜ, the quantity round
+16 of 4.4.29.32.1.4 found kept (`OwnZeroTick.keptQ` is it on the checkerboard). -/
+def fieldKept (n : Int) (motion now before : List Int) : Int := sumSq motion + n * dot now before
+
+theorem sumSq_zeros (k : Nat) : sumSq (List.replicate k 0) = 0 := by
+  induction k with
+  | zero => rfl
+  | succ k ih => simp only [List.replicate, sumSq, ih]; constructive_ring
+
+theorem dot_self (s : List Int) : dot s s = sumSq s := by
+  induction s with
+  | nil => rfl
+  | cons d s ih => simp only [dot, sumSq, ih]
+
+/-- **At rest the kept quantity is n·Σ stretch².** With no motion and the same stretches at both ticks. -/
+theorem fieldKept_static (n : Int) (k : Nat) (s : List Int) :
+    fieldKept n (List.replicate k 0) s s = n * sumSq s := by
+  simp only [fieldKept, sumSq_zeros, dot_self]; constructive_ring
+
+/-- **The mirror keeps it.** Flipping every value flips every motion and stretch, and the kept quantity is the same:
+the antiparticle (the mirror image) costs what the particle costs. -/
+theorem fieldKept_mirror (n : Int) (motion now before : List Int) :
+    fieldKept n (motion.map (- ·)) (now.map (- ·)) (before.map (- ·)) = fieldKept n motion now before := by
+  have hs : ∀ v : List Int, sumSq (v.map (- ·)) = sumSq v := by
+    intro v; induction v with
+    | nil => rfl
+    | cons d v ih => simp only [List.map, sumSq, ih]; constructive_ring
+  have hd : ∀ a b : List Int, dot (a.map (- ·)) (b.map (- ·)) = dot a b := by
+    intro a; induction a with
+    | nil => intro b; cases b <;> rfl
+    | cons x a ih => intro b; cases b with
+      | nil => rfl
+      | cons y b => simp only [List.map, dot, ih]; constructive_ring
+  simp only [fieldKept, hs, hd]
+
+/-- **The field as a pair world.** States are the stretches of a line at rest; the kept count is the net stretch;
+a pair is a bump, stretches 1 then −1, added at the line's end; its energy is the kept quantity at rest. -/
+def fieldWorld (n : Int) : PairWorld (List Int) Int where
+  count := netStretch
+  energy s := n * sumSq s
+  addPair s := 1 :: (-1) :: s
+  pairEnergy := 2 * n
+  pair_keeps_count s := by simp only [netStretch]; constructive_ring
+  pair_energy s := by simp only [sumSq]; constructive_ring
+
+/-- **A kink and an antikink cost the same.** Turning a step up into a step down leaves the energy unchanged. -/
+theorem kink_antikink_same (n d : Int) (s : List Int) :
+    (fieldWorld n).energy (d :: s) = (fieldWorld n).energy ((-d) :: s) := by
+  show n * sumSq (d :: s) = n * sumSq ((-d) :: s)
+  simp only [sumSq]; constructive_ring
+
+theorem sumSq_nonneg (s : List Int) : 0 ≤ sumSq s := by
+  induction s with
+  | nil => exact Int.le_refl 0
+  | cons d s ih =>
+    simp only [sumSq]
+    have := CircleOp.JetFields.sq_nonneg_int d
+    constructive_linarith
+
+/-- **One floor for every size of world, exactly when 0 ≤ n.** The field's energy at rest is at least 0 on a line of
+any length exactly when the pull's strength is at least zero; the bound 0 doesn't depend on the size. The pair [1, −1]
+finds the edge. -/
+theorem field_floor_iff (n : Int) : (∀ s, 0 ≤ (fieldWorld n).energy s) ↔ 0 ≤ n := by
+  constructor
+  · intro h
+    have e := h [1, -1]
+    have : (fieldWorld n).energy [1, -1] = 2 * n := by
+      show n * sumSq [1, -1] = 2 * n
+      simp only [sumSq]; constructive_ring
+    rw [this] at e
+    constructive_linarith
+  · intro hn s
+    show 0 ≤ n * sumSq s
+    exact Int.mul_nonneg hn (sumSq_nonneg s)
+
+/-- **Axiom 3c gives the field's pairs one sign of mass, the antiparticle's equal to the particle's.** With 3c's
+floor (0 ≤ n, round 16), a kink costs n, its antikink the same, a pair 2n, and n ≥ 0: step 4's "one floor for every
+size" and the antiparticle's equal mass, for the field's own pairs. -/
+theorem field_pair_mass (n : Int) (h3c : 0 ≤ n) :
+    (fieldWorld n).energy [1] = n ∧ (fieldWorld n).energy [-1] = n ∧ (fieldWorld n).pairEnergy = 2 * n ∧ 0 ≤ n := by
+  refine ⟨?_, ?_, rfl, h3c⟩
+  · show n * sumSq [1] = n; simp only [sumSq]; constructive_ring
+  · show n * sumSq [-1] = n; simp only [sumSq]; constructive_ring
+
+/-- **Miss kept: the field's pairs don't stay at rest.** At strength 1, a bump of height 1 at rest (neighbours 0)
+turns to −1 on the next tick: 2·1 − 1 + 1·((0 − 1) + (0 − 1)) = −1. Only a straight line is at rest, so these pairs
+are waves, not resting matter. -/
+theorem bump_moves : 2 * (1 : Int) - 1 + 1 * ((0 - 1) + (0 - 1)) = -1 := by decide
+
+end FieldPairs
 
 end OneSignMass

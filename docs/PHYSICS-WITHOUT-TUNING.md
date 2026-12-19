@@ -28,8 +28,8 @@ is a candidate for the same move: one plain principle in, the form out.
 | Speeds and the wall (C10, C122) | Axiom 2c, the relativity principle; c measured | Already principled along one line | Boosts in different directions (L3): read "no preferred direction" off axiom 2a's neighbours and build the 3D turns | high |
 | Clock rate e^(−U) (4.4.29.23) | The lift: pulls compose by multiplying | Already principled | Nothing new | done |
 | ħ and G (C53) | Measured | Measured numbers, stated as such; one ratio between them could become a prediction | A cell count that fixes one ratio (C53's area bound is a start) | low |
-| Complex values (C82) | Flagged axioms 6, 7b, 7c, and the quarter turn read from C70 | Complex values from one plain rule, *a pair is read locally*, which is axiom 1b's picture applied to readings | Proved today for every size and kind (below); still to do: rule out plain tallies without axiom 6 | high |
-| Two cells as a product; threads (C120, C98) | Flagged axioms 7b and 7c | 7c as the *nothing lost* half of local reading; 7b as *composing systems doesn't depend on order of gathering*, the structure every operational theory assumes | Second step below: local reading does 7c's job but not 7b's (conjugation passes it and fails grouping). The mix-of-products part never needed either | medium for 7c, low for 7b |
+| Complex values (C82) | Axioms 6, 7b and 7c, now core results 2.11, 2.14 and 2.15, and the quarter turn read from C70 | Complex values from one plain rule, *a pair is read locally*, which is axiom 1b's picture applied to readings | Proved today for every size and kind (below); still to do: rule out plain tallies without axiom 6 | high |
+| Two cells as a product; threads (C120, C98) | Axioms 7b and 7c, now core results 2.14 and 2.15 | 7c as the *nothing lost* half of local reading; 7b as *composing systems doesn't depend on order of gathering*, the structure every operational theory assumes | Second step below: local reading does 7c's job but not 7b's (conjugation passes it and fails grouping). The mix-of-products part never needed either | medium for 7c, low for 7b |
 | Space stretches as clocks slow, γ = 1; light bending, Mercury (C69, C80) | The cheapest sync cost that doesn't charge for sliding points, which is general relativity's own assumption | Weak-field gravity derived from frames, with *sliding points is only relabelling* as the principle | Both halves proved at first order (4.4.29.30): loop turns are fair on any finite grid, and fairness plus energy and momentum kept leave one field equation, which gives γ = 1 for any still mass (Lean, Dec 17); kept itself now follows from reciprocity (step 7). Still assumed: the five-term list, reciprocity and the still mass's source | medium |
 | Redshift: energy priced by clock rate (C70) | An unproven coupling of energy to clocks | Redshift from *energy is counted in turns* plus *nothing is lost round a loop* (the repo's append-only log and `loop_invariant`) | Bondi's photon cycle is proved in Lean on two cells (4.4.29.25, Dec 17): nothing lost round a loop forces the light factor 1/(1 + g), and stacked drops compose by the operation. Still assumed: energy falls like mass (energy has weight) | medium |
 | Every mass pulls the same way (4.4.29.18) | A chosen sign: every mass slows its clock alike | Attraction from *the cheapest state can't decay* (`KeptTurns.cheapest_cannot_decay`), which would make kept turn counts one sign | Proved in Lean (4.4.29.18, Dec 17): a pair of negative rest energy leaves no cheapest state, so a cheapest state for every kept count forces mass ≥ 0. Still assumed: one energy floor for every size of world (what "a cheapest state exists" becomes for finite worlds, Lean), the antiparticle's equal mass, energy has weight | medium |
@@ -43,7 +43,7 @@ here.
 
 ## First step taken: a pair is read locally, and that picks complex values
 
-**The journey.** The repo already had the pieces: C82 argues complex values from flagged axioms 6 and 7 and a quarter
+**The journey.** The repo already had the pieces: C82 argues complex values from axioms 6 and 7, now core results 2.11 and 2.13 to 2.15, and a quarter
 turn read from the clock axioms, then notes that local tomography "comes out" (checked). The parameter counts were
 checked only for two cells of two states (EIPi's `two_rebits`, `two_quaterbits`), and the general count was listed as
 not proved. Turning the arrow round asks less: start from the plain rule that whatever can be told about a pair can be
@@ -75,13 +75,13 @@ not on local reading alone. Closing that needs a reason a cell has more than fin
 between, from axiom 2b's turns without the pull.
 
 **What it changes, if it holds up.** C82 stops needing the quarter turn read from C70 (the energy coupling that is
-itself on this ledger). The hope that flagged axioms 7b and 7c would both become results of this one rule did not
+itself on this ledger). The hope that axioms 7b and 7c, now core results 2.14 and 2.15, would both become results of this one rule did not
 hold up; the second step shows what it gives and what it doesn't.
 
 ## Second step: what local reading gives back of axioms 7b and 7c
 
 **The journey.** The first step proved the gap's sign for four kinds. Brennan's "Keep pushing" (Dec 17) set the next
-question: if local reading stood in for flagged axioms 7b and 7c, which of their consequences would come back? The
+question: if local reading stood in for axioms 7b and 7c, now core results 2.14 and 2.15, which of their consequences would come back? The
 plan was a Lean route from local reading to C120's product result. Reading the Lean behind C120 first changed the
 plan: the product part of C120 (every reading that adds in each cell is a mix of the 2^n products,
 `ManyCells.multi_is_mix`) uses neither 7b nor 7c. What 7b and 7c do is narrower: with 2b and 7a they make a cell's
@@ -206,7 +206,10 @@ exists. Tried the same day (second pass on the page): it does, but only because 
 then a cheapest state exists for either sign (`OneSignMass.packed_world_has_cheapest`); a finite world where pairs
 never run out has free pairs (`finite_world_free_pairs`). The sign comes back from *one energy floor for every size of
 world* (`uniform_floor_iff`), so that is what the assumption becomes: one job, finite, and known as stability of matter.
-Deriving the floor from axiom 3's pull is the next step there.
+Deriving the floor from axiom 3's pull is the next step there. Third pass (Dec 19, 2026): axiom 3c's floor is this
+floor for the tick's own pairs (a kink and an antikink in the stretch), one bound for a line of any length exactly
+when the pull's strength is at least zero, and the kink and antikink cost the same (`OneSignMass.field_floor_iff`,
+`field_pair_mass`); open: these pairs are waves, so whether massive matter is made of them, and energy's weight.
 
 ## Seventh step: energy kept, from the cost's shape
 
@@ -221,7 +224,7 @@ Bianchi identity. Write-up and figure: [4.4.29.30](../topics/4__gravity/4_4__tim
 
 **What it could become.** γ = 1 still has seven pieces, but *kept*, a claim about matter, is replaced by
 *reciprocal*, a claim about the cost's shape that the frame-sync page already carries. It would be derived outright if
-axiom 3's pull is shown to be going downhill on one cost, the same step that would retire flagged axiom 6; and it is
+axiom 3's pull is shown to be going downhill on one cost, the same step that would retire axiom 6, now core result 2.11; and it is
 Newton's action equals reaction, the Newton work's open rung. Redshift's *kept* (round a loop) is a separate piece
 still to do.
 
@@ -323,7 +326,7 @@ imports the math core result in Lean and cites it, and does not prove the fact a
 | Records read locally have count d² (step 3) | a value equal to its mirror has one part | `CliffordW.tconj` (7.1.4) and `NumberJobs.qc` (2.3); `EIPi.plane_mirror_fixed_iff` now holds for every plane, complex, split and dual at once | imports, Dec 17 |
 | Speeds compose, wall at light speed (4.1.5) | the split plane | `NumberJobs` (2.3) | imports, already |
 | Redshift by stacked drops (step 5) | climbs compose by the operation | `CircleOp.circ_lift` (2.1) | imports, Dec 17 |
-| γ = 1 (step 4) | one time and three space directions, the sign pattern (−, +, +, +) | none yet | **can't yet**: the math side allows every sign pattern (C23); which one holds comes from C82, a physics result on flagged axioms 6 and 7. It would take C82 resting on the math side's join alone. |
+| γ = 1 (step 4) | one time and three space directions, the sign pattern (−, +, +, +) | none yet | **can't yet**: the math side allows every sign pattern (C23); which one holds comes from C82, a physics result on axioms 6 and 7, now core results 2.11 and 2.13 to 2.15. It would take C82 resting on the math side's join alone. |
 | One sign of mass (step 6) | none: whole numbers and counts only | axiom 1a's counts | nothing to import |
 | The wave rule with a mass gap (4.4.20.1, `space_wave`) | the mass turn done twice is −1 (the complex slice) | `NumberJobs.complex_in_join` (2.3), in `Lean_4_4_20_1__MassReading.lean`; reading it as a mass is *Number systems in physics* (C144) | imports, Dec 17 |
 | The rope particle (4.4.29.15) | the dial k = i for one stiffness (a lead) | the operation (`Base`) | the lead, if it lands, would import the complex slice of 2.3 |
@@ -377,7 +380,7 @@ below are this page's and the model pages' working assumptions.
 | Complex values, record count d² (steps 1 to 3) | 6: axioms 6, 7b, 7c; square array, own mirror, a meeting is of two | *A meeting is of two* could come from axiom 1b, which combines exactly two collections; *a square array* from a record holding one entry per pair of a cell's choices (1b again). That would leave the three axioms. |
 | γ = 1 (step 4) | 7: axioms 2b, 2c; two-index field, linear, two slides, fair to slides, reciprocal (step 7 put this in place of *energy and momentum kept*, which now follows) | *Fair to sliding points* is axiom 2c said for fields and should be derived from it. *At most two slides* could come from axiom 2a (a point sees only its neighbours, so at most two steps meet in a loop). *Kept* was tried from 7c and can't come from it (step 7); it follows from *reciprocal*, which could come from axiom 3's pull if that is a cost's slope. *Linear* is the weak-field limit and stays an assumption until the strong field is done. |
 | Redshift (step 5) | 2: energy and momentum kept, energy has weight | *Kept* from 7c as above; *energy has weight* from the frame sync of 4.4.29.21, if a still frame can't tell gravity from acceleration. |
-| One sign of mass (step 6) | 3: one energy floor for every size of world, the antiparticle weighs the same, energy has weight | *A cheapest state exists* was tried from finite counts (axioms 1a and 2a): a finite world always has one, for either sign, so it became *one energy floor for every size of world* (Lean); deriving that floor from axiom 3 is next. *The antiparticle weighs the same* from the mirror of step 3, if the mirror keeps energy. |
+| One sign of mass (step 6) | 3: one energy floor for every size of world, the antiparticle weighs the same, energy has weight | *A cheapest state exists* was tried from finite counts (axioms 1a and 2a): a finite world always has one, for either sign, so it became *one energy floor for every size of world* (Lean); since Dec 19 axiom 3c's floor is this floor for the field's own pairs, with their equal masses (4.4.29.18, third pass); open: whether massive matter is made of those pairs. *The antiparticle weighs the same* from the mirror of step 3, if the mirror keeps energy. |
 | The rope particle (4.4.29.15) | 4: ħ, G, two stiffnesses | ħ and G are sizes to measure, not derive. The two stiffnesses are fits; the dial k = i giving one of them is the nearest lead. This result is the weakest held. |
 
 The lone axiom most results lean on is 2a (through finite counts and neighbours); 7c turned out not to reach
@@ -414,7 +417,7 @@ pieces, redshift to one and one sign of mass to one or two.
 
 ## Proposed axiom change, for the maintainer's approval (not made)
 
-The first step proposed swapping flagged axioms 7b and 7c for one rule, *a pair is read locally*. The second step
+The first step proposed swapping axioms 7b and 7c, now core results 2.14 and 2.15, for one rule, *a pair is read locally*. The second step
 shows that swap would lose 7b's job, so it is withdrawn. In its place, two smaller changes, each single-purpose:
 
 1. **Add "nothing hidden"** as its own axiom: whatever can be told about a pair can be told from its cells' reads and

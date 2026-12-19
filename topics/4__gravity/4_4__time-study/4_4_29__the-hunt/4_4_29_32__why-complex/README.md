@@ -4,7 +4,7 @@
 
 > Brennan, Dec 2, 2026, right after swapping axiom 2's bare count for a flagged axiom 6, "values are complex" (replaced at 05:48, see What it means): "Let's try to derive the complex numbers axiom". Background: axiom 6 pays twice. Complex 2×2 values give one time and three space directions (0.4.4 G3; C47), and quantum's amplitudes are complex (C61). A flag means it is a patch until something else forces it. The rungs it has to beat are the other division numbers: real, quaternion, octonion.
 
-**Result. Up to two readings, the other axioms pick the complex rung. Octonions break the operation's grouping, a∘(b∘c) = (a∘b)∘c, which axiom 1 has (C01, Lean). Reals have no quarter turn of their own, and if each cell carries its own, two cells hold a joint record that half of no cell can read. Quaternions do have quarter turns, but a pair of quaternion cells has only a real centre, so no quarter turn can be shared by both cells and left alone by every local turn. The clock axioms ask for exactly that shared turn: energy is a turning rate (C70) and each point keeps its own zero (axiom 2) give one quarter turn J per system (3.1.8), and sync (axiom 3) makes neighbouring J's agree. Only complex numbers can hold it, and then local tomography, the known route to complex quantum theory, comes out instead of being put in. The two readings still assumed: the turns at a cell are multiplications by its values, and two cells combine as a product. On the word (05:48) those two readings replaced "values are complex" as flagged axioms 6 and 7, so complex values are now a derived result.**
+**Result. Up to two readings, the other axioms pick the complex rung. Octonions break the operation's grouping, a∘(b∘c) = (a∘b)∘c, which axiom 1 has (C01, Lean). Reals have no quarter turn of their own, and if each cell carries its own, two cells hold a joint record that half of no cell can read. Quaternions do have quarter turns, but a pair of quaternion cells has only a real centre, so no quarter turn can be shared by both cells and left alone by every local turn. The clock axioms ask for exactly that shared turn: energy is a turning rate (C70) and each point keeps its own zero (axiom 2) give one quarter turn J per system (3.1.8), and sync (axiom 3) makes neighbouring J's agree. Only complex numbers can hold it, and then local tomography, the known route to complex quantum theory, comes out instead of being put in. The two readings still assumed: the turns at a cell are multiplications by its values, and two cells combine as a product. On the word (05:48) those two readings replaced "values are complex" as axioms 6 and 7, now core results 2.11 and 2.13 to 2.15, so complex values are now a derived result.**
 
 ![Four panels. 1: the ladder, octonions, quaternions and reals ruled out, complex survives. 2: the operation's grouping on each rung, rounding-sized for real, complex and quaternion, 250 for octonion. 3: two real cells with separate turns hold 32 parameters with only 16 reachable by reads at each cell; with turns synced, 16 of 16. 4: the size of a pair's centre: real 1, complex 4, quaternion 1; a shared quarter turn only for complex](figures/wc1_why_complex.png)
 
@@ -35,7 +35,7 @@
 - *W2, reals hide a record:* for two real cells the joint value Y⊗Y (Y the real quarter turn) is symmetric and nonzero, and every product of local reads weighs it zero (`rebit_hidden`), so two joint states differing by it look the same to every local read. Over the complex numbers that direction is −σ_y⊗σ_y, a product of local reads (`hidden_is_local_over_complex`).
 - All together: `rungs_picked`.
 
-What the Lean doesn't do, kept as checked: that local reads of two synced complex cells reach all 16 joint values, and that sync makes the two cells' quarter turns one. The quarter turn itself is still the clock axioms' reading (3.1.8, C70), and the joint is flagged axiom 7's product, so the result still rests on flagged axioms 6 and 7.
+What the Lean doesn't do, kept as checked: that local reads of two synced complex cells reach all 16 joint values, and that sync makes the two cells' quarter turns one. The quarter turn itself is still the clock axioms' reading (3.1.8, C70), and the joint is axiom 7's product (now core results 2.13 to 2.15), so the result still rests on axioms 6 and 7, now core results 2.11 and 2.13 to 2.15.
 
 ## What it means
 
@@ -50,8 +50,8 @@ No observations are fitted. The experimental verdict against real quantum mechan
 ## Assumptions
 
 - The axioms as on docs/AXIOMS.md before Dec 2, with the then axiom 6 (values are complex) set aside.
-- Reading 1: the turns available at a cell are multiplications by its values (now flagged axiom 6).
-- Reading 2: two cells combine as the real tensor product of their values (now flagged axiom 7).
+- Reading 1: the turns available at a cell are multiplications by its values (now axiom 6, now core result 2.11).
+- Reading 2: two cells combine as the real tensor product of their values (now axiom 7, now core results 2.13 to 2.15).
 - Sync (axiom 3) is read as settling to exact agreement of neighbouring quarter turns.
 - 3.1.8's proof, with its premises read from C70 (checked) and axiom 2.
 - The candidates are division rungs; split and dual rungs were handled on 4.5.5.1 (C47).

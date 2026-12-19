@@ -565,3 +565,8 @@ K563	A meeting's record is a value with one zero when the meeting is axiom 1's c
 K564	A record turns the way its cells do when a meeting is axiom 1's combined pick	1		
 K565	A meeting's record keeps both cells when a meeting is axiom 1's combined pick	1		
 K566	A pull whose tick keeps a quantity with a floor points toward the neighbours, with strength 0 or 1	1		
+K567	The tick's kept-quantity floor is one floor for every size of world for its own pairs, with equal kink and antikink energy	1		
+K568	A spring between kinds is the only hold at rest that keeps the own zero here, and at strength 1 the floor forces it to zero	1		
+K569	A turn at the corner between the wave's two parts gives a rest mass with the floor kept and light at one cell per tick	1		
+K570	A finer tick leaves room for a mass only when light is slower than one cell per tick	1		
+K571	In three space directions the floor needs a fraction strength at most 1/3 per link, and below it leaves room for a mass	1		

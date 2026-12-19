@@ -21,7 +21,8 @@ or how. A constructive proof always shows its work: every step can be run. Lean'
 that lets a proof skip the showing; excluded middle (`Classical.em`), proof by contradiction on an open question
 (`by_contra`) and Lean's automatic provers `grind` and `omega` all lean on it. `propext` (equal statements are equal)
 and `Quot.sound` (gluing classes, as the constructive reals do) are allowed: both are standard in constructive Lean
-work and neither picks anything.
+work and neither picks anything. So "constructive" here has its usual Lean meaning: a declaration is constructive when it does not reach
+`Classical.choice`.
 
 ## What is checked
 
@@ -43,7 +44,11 @@ Dec 17, 2026) are outside this check: Mathlib's real numbers and most of its lem
 cannot meet the bar while they rest on Mathlib. The topic drafts compiled by `tools/topic_lean.py` are outside it too;
 their checked versions are in the library.
 
-## The measurement (Dec 17, 2026, main at 1b200ea6)
+## The starting measurement (Dec 17, 2026, main at 1b200ea6)
+
+The baseline when the rule was adopted, kept as history; the counts in the dated entries below are history too.
+For where things stand now, read the count by page that every build writes to `build/choice-by-page.tsv`, not a
+number on this page.
 
 - **Whole core library:** 7125 of 10661 declarations reach choice; 3536 are free of it. Of the 7109 theorems, 6163
   reach it and 946 do not. Of 346 pages (Lean modules), 8 are free of it entirely.

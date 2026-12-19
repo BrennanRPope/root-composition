@@ -32,7 +32,7 @@
 
 ## What it means
 
-- C80 no longer rests on a theorem taken whole. It rests on the axioms (metric, time sign, locality, frame-turn fairness, renaming), on the large-scale limit (smooth, second order), on flagged axioms 6 and 7 for four dimensions (through complex values, C82), and on one unproven piece: fairness to sliding points smoothly in four dimensions.
+- C80 no longer rests on a theorem taken whole. It rests on the axioms (metric, time sign, locality, frame-turn fairness, renaming), on the large-scale limit (smooth, second order), on axioms 6 and 7, now core results 2.11 and 2.13 to 2.15, for four dimensions (through complex values, C82), and on one unproven piece: fairness to sliding points smoothly in four dimensions.
 - The frame-turn result is worth noting: "no shared clock" (axiom 2) is what rules out a plain sync sum and forces loop turns. That is the same structure as a gauge theory of rotations, and it falls out of an axiom the maintainer approved for other reasons.
 - The hard piece is a known open problem in discrete gravity (how a lattice of cells recovers smooth relabelling). Our cells don't make it easier yet. A lead: Bahr and Dittrich's "perfect actions", which keep the fairness on coarse lattices.
 - This page changes no axiom and no core result.
