@@ -430,6 +430,11 @@ their checked versions are in the library.
   quaternion pair) hold in any ordered field, so they cover the choice-free fractions of page 9.2.5.7 as well as core
   `Rat`; the product facts use `constructive_ring` and the zero product property. Two facts stay on core fractions
   (the root-2 field and the tick's fraction reading, which uses lowest terms). 29 names came off (3790 to 3761).
+- **Dec 19, 2026: page 0.4.4.5.1 (pull by position) onto any ordered field.** Grains, readings, the boundary maps
+  and the coupled ring of four hold in any ordered field; the product checks are written as short calculations
+  (substitute the square, then `constructive_ring`), and the ring's energy identity replaces `grind`. `idem_rat`, no
+  longer about core fractions, is renamed `idempotent_zero_or_one`. Pulls 1 and 2 (which needs √2 not a fraction) stays
+  on core fractions. 20 names came off (3761 to 3741).
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
