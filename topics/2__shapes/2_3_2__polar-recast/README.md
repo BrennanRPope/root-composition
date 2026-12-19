@@ -5,7 +5,7 @@
 > **Names:** some words or symbols on this page (⊛, mult-add, fused, rung, wall, Tsallis q) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **Nov 26 2026.** Part of Root Composition Theory (repo: root-composition).
-Asked for by Brennan: "Please look at everything we have proved through the lens of the polar hypercoordinate system", and then: "And please use the right shape for the job."
+The question: "Please look at everything we have proved through the lens of the polar hypercoordinate system", and then: "And please use the right shape for the job."
 
 Builds on `polar-coordinates/` (the many-dimensional polar system) and does not repeat it. Checks: `checks.py` →
 `checks_output.txt`, **24 of 24 pass** (numpy, scipy, sympy). Family counts: `inventory.py` → `inventory.md`.
@@ -220,7 +220,7 @@ The next test is whether every known 5-region holographic inequality has all its
 they do, "holographic = higher simplices carved out" would be a clean geometric description of the cone.
 
 
-### 6b, follow-up. Every five-region holographic rule, checked (Brennan's yes, Nov 26)
+### 6b, follow-up. Every five-region holographic rule, checked
 
 **Spoken result.** Yes, it holds for every one of them. Apart from plain subadditivity, all 357 five-region
 holographic rules say the same kind of thing: pick a group of corners with three or more regions, and their weights
@@ -318,7 +318,7 @@ were written in radius coordinates all along. Unchanged.
 
 ## 10. What the literature already has, and the super logarithm (Nov 26)
 
-*Asked by Brennan on a call: whether any of the polar simplifications yield a lead, and whether there is literature
+*The question: whether any of the polar simplifications yield a lead, and whether there is literature
 built on what we found; then whether the super logarithm falls out of a different shape, or out of changing from
 one shape to another. Checks in `literature/`: `genus_check.py` (all 20 genus values match), `tf_check.py` (357 of
 357), `superlog_shapes.py` (flow identities exact in sympy), `rigidity_check.py`.*

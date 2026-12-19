@@ -55,7 +55,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ### The undo, and decomposing without choices
 
-- *His words (Dec 18, 2026, on a call):* "I had the undo in my theory originally when I was first looking at this a
+- *His words (Dec 18, 2026):* "I had the undo in my theory originally when I was first looking at this a
   couple decades ago. And I had trouble figuring out the best way to do it." "I was able to compose things ...
   deterministically, but whenever I went to go decompose them, then I had to choose different ways to do it. Or else
   it wasn't really interoperable." And: "whenever you have vector you have like the dot product and this other kinds
@@ -208,7 +208,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ### Global proofs only
 
-- *His words (Dec 10, 2026, 10:25):* "Design principle for this work is that I highly prefer “global” proofs"; "I’d
+- *His words (Dec 10, 2026):* "Design principle for this work is that I highly prefer “global” proofs"; "I’d
   rather not do the other kind even if it is new math"; then, on a call, "if you can recognize and name something some
   difference in the shape at a certain area, then yeah we could define that as a region to prove, but if you can't,
   and it's just a large number and a little bit larger number, I definitely don't wanna piecemeal that."
@@ -225,7 +225,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 - *His words (voice call, Dec 9, 2026, about 17:45 local, relayed):* "I was kind of thinking we might be able to use
   that same winding trick on this one. Or a Fourier transform basically that would turn it into a helix so that we
-  could check the zeros as rotation." Then "Find the formula" (Dec 10, 01:06 UTC).
+  could check the zeros as rotation." Then "Find the formula" (Dec 10).
 - *Context:* the Lee–Yang ℓp bridge was stuck on the top strip p − 1 < a ≤ p, where fractional powers of root factors
   can't be built from whole ones; he had asked earlier for winding and helix-lift proofs as the default style.
 - *Tried:* laid the real weight's transform next to a known zero-free one as two helices and compared their turning
@@ -234,10 +234,10 @@ the idea was already in print, so that nobody reads a match with the literature 
   Gamma functions ([2.2.5](../topics/2__shapes/2_2_5__shape-dial-survey/README.md), "One formula").
 - *How it came out:* **works in every test, and now proved up to p = 50 (computer-assisted).** The real helix stays
   within 0.27 turn of the Gamma helix for every p tested from 1.05 to 50. Then "I'd like to try to find uh, proof for
-  that uh, numerical result that you found all the way p to p fifty" (Dec 10, 01:28 UTC): a certified-arithmetic sweep
+  that uh, numerical result that you found all the way p to p fifty" (Dec 10): a certified-arithmetic sweep
   showed the real helix stays inside a disc around the Gamma helix on the axis for every 8 ≤ p ≤ 50, which with the
   older proof gives the Lee–Yang rule for every p from 1.1 to 50. One proof for every p is still missing. Asked for
-  "All p by hand" (Dec 10, 03:02 UTC), the helix picture gave the large-p limit outright: the log of the ratio, the
+  "All p by hand" (Dec 10), the helix picture gave the large-p limit outright: the log of the ratio, the
   helix lift itself, tends to stretch + i·turn with a closed form, and the disc bound becomes e^stretch < 2 cos(turn),
   met with a third to spare. The error bound at finite p, which would make it a proof for every p, is not done yet.
   He then picked "Full paper bounds" (03:49 UTC). Following the helix again, the comparison was given the limit's own
@@ -250,7 +250,7 @@ the idea was already in print, so that nobody reads a match with the literature 
   (checked to 14 digits; proved on paper). It costs a little looseness (0.73 against 0.59 at p = 4). The other links
   are not done yet. On "Keep going" he added: "If you see common chains of operations we may want to name them and
   create shortcuts like you would in programming". Three chains recurred in the links (lift-and-join, bend, one hump)
-  and are listed on the page as candidate shortcuts; two links got proved. On a second "Keep going" (06:22 UTC) the far tail was bounded, after breaking three ways, and the joined chain stays under 1 for every p from 8 up, meeting the computer-assisted range (numerical: the integrals of the bounds are still quadrature). He then picked "One-hump inequality": q dropped out, the worst case turned out to be the edge of the region, and the edge stays under 2 where π was needed (by hand plus a one-variable interval check). Then "Hand bound first" (13:50 UTC): every integral in the chain became a finite sum of exact upper bounds, still under 1 from p = 50 (0.47 there), at a cost of 2 to 3 times the quadrature. On "Go on" (15:13 UTC) the grid went too: each piece became one elementary formula (the window's turn from coth = 1 + 2/(e^(2w) − 1), the flat stretch's end from three lower bounds on |e^u − 1|), under 1 from p = 300 and as tight as the grid past p = 10⁴, still at sampled p and s; five misses kept on the page. Interval arithmetic over p and a hand bound at infinity are next. Asked "Is this worth it?" he chose "Look for a short proof" (Dec 10, 16:12 UTC) and named the target himself: "if we could find a way to express it as a closed form, so that a series of steps was not needed, then we could prove it in a shorter way?" Looking for one turned up an exact identity (the real transform is a Poisson blend of the Gamma helix) and a closed form, the blend's bell-curve term, that the true ratio follows to about 1.15/p at every sampled s; it is not proved yet, but it would replace the chain. Misses kept: the interval version of the chain blew up on cells, and a first real-Gaussian rewrite of the remainder diverged.
+  and are listed on the page as candidate shortcuts; two links got proved. On a second "Keep going" (06:22 UTC) the far tail was bounded, after breaking three ways, and the joined chain stays under 1 for every p from 8 up, meeting the computer-assisted range (numerical: the integrals of the bounds are still quadrature). He then picked "One-hump inequality": q dropped out, the worst case turned out to be the edge of the region, and the edge stays under 2 where π was needed (by hand plus a one-variable interval check). Then "Hand bound first" (13:50 UTC): every integral in the chain became a finite sum of exact upper bounds, still under 1 from p = 50 (0.47 there), at a cost of 2 to 3 times the quadrature. On "Go on" (15:13 UTC) the grid went too: each piece became one elementary formula (the window's turn from coth = 1 + 2/(e^(2w) − 1), the flat stretch's end from three lower bounds on |e^u − 1|), under 1 from p = 300 and as tight as the grid past p = 10⁴, still at sampled p and s; five misses kept on the page. Interval arithmetic over p and a hand bound at infinity are next. Asked "Is this worth it?" he chose "Look for a short proof" (Dec 10) and named the target himself: "if we could find a way to express it as a closed form, so that a series of steps was not needed, then we could prove it in a shorter way?" Looking for one turned up an exact identity (the real transform is a Poisson blend of the Gamma helix) and a closed form, the blend's bell-curve term, that the true ratio follows to about 1.15/p at every sampled s; it is not proved yet, but it would replace the chain. Misses kept: the interval version of the chain blew up on cells, and a first real-Gaussian rewrite of the remainder diverged.
 - *Known math:* Rouché's theorem and Euler's Beta integral are classical; this comparison for this problem is ours as
   far as we know (not searched).
 
@@ -269,7 +269,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ### Shrinkage undoes: the twist is the gap between composing and adding
 
-- *His words (messages, Dec 9, 2026, 20:27 UTC):* "But what about composing with a negative k"; "Shrinkage is what
+- *His words (messages, Dec 9, 2026):* "But what about composing with a negative k"; "Shrinkage is what
   we were referring to before".
 - *Context:* the report on round two had kept the twist of 0.2.3 as a miss, because composition never subtracts
   one line from another.
@@ -278,7 +278,7 @@ the idea was already in print, so that nobody reads a match with the literature 
   ([9.2.5](../topics/9__reviews/9_2_5__proof-moves/README.md), round two).
 - *How it came out:* **right.** The twist t·h·k only appears when differences are taken with plus and minus; it
   measures how far composing is from adding, which is k. The miss became an explanation, not a missing move.
-- *What followed (his words, 20:31 UTC):* "So let's not be too eager to find limitation of the moves"; "Before we
+- *What followed:* "So let's not be too eager to find limitation of the moves"; "Before we
   call something a limitation, I want to ensure we have done our due diligence." Page 9.2.5 now calls nothing a
   limit until it has been tried against the other tools.
 - *Known math:* standard. In a commutative group the mixed difference taken in the group is trivial; the twist is
@@ -286,7 +286,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ### A longer proof means a missing move
 
-- *His words (message, Dec 9, 2026, 17:26 UTC):* "An[y] time the proof is longer, I think we might need to determine
+- *His words (message, Dec 9, 2026):* "An[y] time the proof is longer, I think we might need to determine
   if we are missing something [in] our theory".
 - *Context:* the first report on the proof language said a rewritten proof had grown from one line to four.
 - *Tried:* traced where the four lines of inclusion–exclusion came from (the lift pushed through one composition at
@@ -296,7 +296,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *How it came out:* **right here.** With carry the proof is two steps, the same count as the original. The other
   rewrite (the turn) was already shorter, three lines to two. The log was the wrong tool: it fails at the wall
   (slope 0 at p = 1), so it would add a case split. Reasoned from Mathlib's statements, not built.
-  Round two (Dec 9, after his yes to more): six trunk proofs; one got shorter (the field lens, four lines to one,
+  Round two (Dec 9, after the maintainer's approval to more): six trunk proofs; one got shorter (the field lens, four lines to one,
   through a new **absorb** move), three came out the same length, and two had no move (the twist and a three-way
   expansion), kept as misses.
 - *Known math:* carry is the homomorphism property applied to a whole chain; standard.
@@ -445,7 +445,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ### Prime exponents may be more intuitive than decimals, and the operations simpler
 
-- *His words (voice call, Dec 8, about 18:52 UTC):* "I think it might be more intuitive to work that way than with these decimals", "specifically, I think the operations just might be simpler", and "My only concern here is verbosity."
+- *His words (voice call, Dec 8):* "I think it might be more intuitive to work that way than with these decimals", "specifically, I think the operations just might be simpler", and "My only concern here is verbosity."
 - *Context:* *(guess)* the pull-by-position result that two pulls connect only at a fraction-square ratio, which is a statement about prime exponents being even, and the switch to a fraction core earlier that day.
 - *Tried:* [0.9.1](../topics/0__trunk/0_9__fractions-underneath/0_9_1__prime-exponents/README.md) (Lean, 37 theorems; 20 checks).
 - *How it came out:* **right about the operations, right about the worry.** Written by its slope's exponents the operation is plain adding, the wall falls off the lattice, boosts and turns become lattices and the square rule becomes a parity rule. The cost moves into the shift a ↦ 1 + k·a, and the dual (drift) part gets no help. The notation runs about twice as long as the fraction (13.5 against 6.8 characters), a miss of our first guess that they would be about the same.
@@ -478,7 +478,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ### Reality lives in every number system: "its properties can be explored through logic"
 
-- *His words (main chat, Dec 8, 13:25 UTC):* "My hypothesis is that reality lives in every numbering system, and its
+- *His words (main chat, Dec 8):* "My hypothesis is that reality lives in every numbering system, and its
   properties can be explored through logic". A minute later: "This would include every level, even the very strange
   ones". Then (13:46 UTC), turning it round: "If we can show that an underlying mechanism has whatever set of numbers
   it needs, maybe some way it loses a dimension or gains one, and then the numbering system is a derived property that
@@ -516,7 +516,7 @@ the idea was already in print, so that nobody reads a match with the literature 
   exactly a frame's own zero of turn (axiom 2), and picking a direction leaves a circle, the same form as S³ × S¹ → S¹.
   Decay: lowering k fades structure (commutator like k, the charge like k²) but sheds no dimension, so it is not the
   radioactivity pictured. Missing: why grains must close into a sphere, and what picks the direction.
-- *His words, after that test (Dec 8, 13:54 to 14:59 UTC):* "I'm hoping we can show through some common process how
+- *His words, after that test (Dec 8):* "I'm hoping we can show through some common process how
   any force emerges and dissipates. These could exist all at once for us because we see the averages"; "I'd also like
   to chase my own idea that number systems emerge from shapes and the shapes can emerge and degrade through a common
   process"; and on lowering k: "I think we were a little to quick to dismiss it".
@@ -561,7 +561,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Came out:* **partly.** The octonions do fit as a level the operation runs on: the lift holds, sizes multiply and
   the operation groups two at a time. They don't fit as cell values under axiom 7 as written, because full grouping
   fails, and doubling shows exactly why (a doubled level groups only if the level below commutes; quaternions don't).
-  Letting them in would mean loosening axiom 7 to meetings of two, which is his call. The octonions are also the last
+  Letting them in would mean loosening axiom 7 to meetings of two, which is the maintainer's call. The octonions are also the last
   level with an exceptional Jordan (quantum) home, the 3×3 Albert algebra. Sedenion zero divisors line up with the
   wall's real level, not with a light cone.
 - *Known math:* the doubling ladder, Artin's theorem, the Albert algebra and pure imaginary sedenion zero divisors are
@@ -569,7 +569,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ### Every number system from one recipe: "It feels like we should be able to build all of them"
 
-- *His words (math channel, Dec 8, about 2:17 to 2:18 AM CT, relayed in writing):* "And I'm interested in understanding
+- *His words (math channel, Dec 8, relayed in writing):* "And I'm interested in understanding
   how to form a number system generically", then "Build the recipe", "And I'm wondering if we can see the full
   landscape of possible numbering systems", and "It feels like we should be able to build all of them."
 - *Context:* the octonion work had just started ("Octonions should fit", "Try the doubling"), and 0.4.4.1 already
@@ -595,7 +595,7 @@ the idea was already in print, so that nobody reads a match with the literature 
   workflow." Then: "Number systems are extremely core."
 - *Context:* he had asked what quaternions, octonions and the rest are good for, given that the systems already fall
   out of the theory. *(guess)* It ties to his reason for the whole project, that things get simpler when looked at in
-  a different way (Dec 3, 20:56).
+  a different way (Dec 3).
 - *Tried:* [0.4.4.1](../topics/0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md): a rule in Lean that
   reads the system off the problem's moves (the sign of p² + 4q), and a check that the theory's built four-part join
   holds every associative system as a slice.
@@ -789,7 +789,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Context:* plain solitons on one row had just failed (C100), and that page ended saying a wave can only keep a turn by holding it around a loop, in 2D or 3D. *(guess)* A smoke ring is the everyday loop that holds together while it moves, so it was the natural first loop to try, before a knot.
 - *Tried:* [4.4.29.36](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_36__vortex-ring/README.md): rings of kept turn in the 3D clock net, radius 2 to 28, with and without axiom 5's momentum (axiom 5 since folded into axiom 6's tick), pushed along their axis, linked with a straight line of turn, and with two turns wound in; plus the same ring on a borrowed fluid net (Gross–Pitaevskii) for contrast.
 - *Came out:* **every ring from the axioms shrinks away.** With momentum it falls in at about light speed, like a loop of string under tension; without, its area falls at a steady rate. The grain doesn't pin it, a push leaves as ripples, and a link or a second turn doesn't help. On the borrowed fluid net the ring travels and keeps its size, as a smoke ring does, because there the clock reading and a size in each cell push on each other, so its forward push is kept and it can't shrink. So his smoke ring would last if the theory gave each cell a size that can move; values are already complex (axioms 6 and 7), and C61's k = i weight is motion of that kind, which makes it a sharp next question (C101).
-- *Round 2 (Dec 3, 07:39, "Let's check that"):* with sizes free and moved by the path weight's motion (C61), the ring **travels**, as his smoke ring does. It lasts only if its core can empty and spread over half a cell or more: the lift's own size cost (C87) forbids that and the ring dies; the borrowed width cost allows it and the ring holds. So his hunch now waits on one piece, a size cost the theory would have to supply.
+- *Round 2 (Dec 3, "Let's check that"):* with sizes free and moved by the path weight's motion (C61), the ring **travels**, as his smoke ring does. It lasts only if its core can empty and spread over half a cell or more: the lift's own size cost (C87) forbids that and the ring dies; the borrowed width cost allows it and the ring holds. So his hunch now waits on one piece, a size cost the theory would have to supply.
 - *Known:* Kelvin's vortex atoms (1867) and smoke rings (Tait); Roberts and Grant 1971 for rings in a superfluid; Nambu–Goto loops collapse (Kibble 1976). Testing the axioms' own net for a lasting ring, and the reading of what it lacks, are ours.
 
 **A particle is a knotted wave (21:20 to 21:24).** "I think particles are like waves on the lattice"; the wave is "Travelling"; "Like that's the shape of the wave"; "More like a knot"; "A knotted wave".
@@ -798,7 +798,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Tried:* plain solitons on one row first (below). The knot differs from what the hunt has tested: knots and tangles of lattice links sitting still ([4.4.29.6](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_6__tangles-in-3d/), [4.4.29.9](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_9__solitons-and-tangles/README.md)) and kept turns that freeze or wander on the clock net (C75, C99, [4.4.29.33.3.1.1](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_33__critical-point/4_4_29_33_3__old-and-new/4_4_29_33_3_1__wound-turn/4_4_29_33_3_1_1__swapping-threads/README.md)). Here the knot is in the shape of a wave that moves.
 - *Next (21:26):* "We should probably start with just solitons though": first plain solitons, unknotted travelling waves that hold their shape, then knotted ones.
 - *Came out (plain solitons, 21:50):* **no plain soliton on one row** ([4.4.29.35](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_35__travelling-wave/README.md), C100). A bump travels (with axiom 5's momentum, now axiom 6's tick) but spreads, bigger ones spread faster, and big ones tear a link by a whole turn. The reason: the only size effect on the row is the clock's wrap, and it slows big waves, the same way the grain slows short ones, so nothing balances; k drops out through the lift. A lasting 1D wave needed a borrowed stiffening cost or a shared clock. That points back at his knot: a wave can only keep a turn by holding it around a loop, which needs 2D or 3D. The knotted wave itself is still **untested**; its known hurdle is Derrick's theorem (a 3D lump built from neighbour differences can shrink away).
-- *Came out (smoke ring, Dec 2, 22:25):* every ring of turn shrinks away in 3D ([4.4.29.36](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_36__vortex-ring/README.md), C101).
+- *Came out (smoke ring, Dec 2):* every ring of turn shrinks away in 3D ([4.4.29.36](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_36__vortex-ring/README.md), C101).
 - *Came out (knotted wave, Dec 3, after his "Yes" at 07:41):* **a trefoil of turn shrinks away too** ([4.4.29.36.1](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_36__vortex-ring/4_4_29_36_1__trefoil/README.md), C103). With momentum it collapses at about light speed and breaks up; without, it shrinks as one loop and passes through itself, which costs nothing on the net. Knotting one line of turn adds nothing. The knot in his picture would need two values per cell, which give a count a crossing can't change ([4.4.29.6](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_6__tangles-in-3d/)), and something that sets its size; the axioms give neither yet. The hunch itself isn't ruled out, only its simplest form.
 - *Came out (local k, Dec 3, after his "Try local k"):* letting each cell carry its own dial gives no curve and doesn't hold a ring on its own ([4.4.29.38](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_38__local-k/README.md), C107). Read as the price of a kept amount it gives cells a size that moves, the same motion as the ring's round 2 (C101): rings last only with a borrowed cost per cell; the lift's own cost keeps a core from emptying and the ring shrinks.
 - *Known:* borrowed context, not ours: Kelvin's knotted-vortex atoms (1867), each knot type an element; knotted solitons in field theory (Faddeev and Niemi 1997), called hopfions, where more complicated knots carry more energy. The knot as the shape of a travelling wave on the operation's lattice would be ours.
@@ -853,7 +853,7 @@ the idea was already in print, so that nobody reads a match with the literature 
   being picked by local tomography (Hardy 2001; Masanes and Müller 2011) are known; using it as the swap in these
   axioms is ours.
 
-**The exponential clock and rulers: "It fits so well. Because curvature just falls right out of it" (Dec 1, 23:48)**
+**The exponential clock and rulers: "It fits so well. Because curvature just falls right out of it" (Dec 1)**
 - *Context:* the whole jet (4.4.29.23) had just shown that rulers composing like clocks at every order give the
   exponential metric, which matches light bending, Mercury and the binary pulsars with nothing tuned. He answered
   "Flag." to adding it, as a patch like axiom 4.
@@ -1124,7 +1124,7 @@ the stretch come free from clock sync?**
   sharpened "requires stretchiness". A spring pulled longer never curves space (moving points is only relabelling flat
   space; Saint-Venant 1864, Lean), so the stretch gravity needs is the other kind: rest lengths that change, like a
   plate warmed unevenly. One added rule, a slow clock's cell is stretched by the same factor, gives the full light
-  bending and Mercury; it is a forced fit, waiting on his yes. *Known:* Saint-Venant, Kröner's defect theory, the
+  bending and Mercury; it is a forced fit, waiting for the maintainer's approval. *Known:* Saint-Venant, Kröner's defect theory, the
   exponential metric (Yilmaz 1958).
 
 **A black hole as a tangle pulling in the universe's slack**
@@ -1369,7 +1369,7 @@ just all the coils lining up in the same direction"**
   probability and information". He asked for a brainstorm of 100 candidates before any test ("any connection at all
   ... gets logged").
 - *Tried:* two checks (fine-grained counting of equal-weight branches, and the Landauer cost of a record) were written
-  and parked on his word; the brainstorm became the hunt (4.4.29).
+  and parked with the maintainer's approval; the brainstorm became the hunt (4.4.29).
 - *Came out:* **held for one known account (16:13–16:19, [4.4.29.2](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_2__where-odds-come-from/)).**
   In the pilot wave the odds are not knowing where a particle started; its own steering (our pull of probability)
   mixes any start into the Born odds, and the same mixing erases what was known about the start (5 of 5 checks). That
@@ -1474,7 +1474,7 @@ just was saying maybe"** (Dec 2, after 6.2.9.3).
 - *Came out:* **missed as a cure, kept as a bound.** Momentum alone leaves stuck pairs stuck and stretches the reach only
   from 11 to 18 cells; particles go far only while the net is warm, and every version freezes once the motion fades
   (claim C78). Written step by step, momentum is the log reading its last two entries, so the axiom question becomes
-  whether the log's update reads one entry or two. Brennan's answer (Dec 2, 01:05): **"Yes please add the read the last
+  whether the log's update reads one entry or two. Brennan's answer (Dec 2): **"Yes please add the read the last
   x entries as flagged axiom"**: added as axiom 5, flagged as a patch, x general (x = 1 plain sync, x = 2 momentum);
   larger x left open, untested.
 - *Known:* vortex mass and radiation on lattices; annealing; Verlet's step. The log-memory reading is ours.

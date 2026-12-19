@@ -12,7 +12,7 @@
 
 **The twin orbits are real and come in pairs.** One word can carry two orbits because orbits are born in pairs as the masses change; the figure-eight's partner is Simó's known H orbit, and two more pairs are shown merging the same way. **The run rule has a physical reason** (a run of k letters is k close passes of one pair), and it is sharp only near equal masses.
 
-**Brennan's two extra ideas do not add a lead.** In hyperspherical coordinates the period, word length and stability come out no simpler, and gluing three whole hyperspheres loses the words; the one gluing that keeps them is the shape sphere, already known.
+**the two extra ideas do not add a lead.** In hyperspherical coordinates the period, word length and stability come out no simpler, and gluing three whole hyperspheres loses the words; the one gluing that keeps them is the shape sphere, already known.
 
 ## The question
 
@@ -94,7 +94,7 @@ We also made 30 new words, by splicing halves of catalog words in the same symme
 
 ## 6. Hyperspherical coordinates: the words' home, but nothing gets simpler
 
-Brennan asked to try the problem on a hypersphere, in polar coordinates there. Once the centre of mass is taken out, three bodies in a plane are one point in four dimensions. Polar coordinates there split it into one size, the hyperradius R, and a direction on a 3-sphere. Forgetting the overall turn leaves Montgomery's shape sphere, where the three collisions are the punctures and the words come from (known). So this is the natural home for the words, and we rewrote our 66 polished orbits and Li and Liao's 695 in it.
+The maintainer asked to try the problem on a hypersphere, in polar coordinates there. Once the centre of mass is taken out, three bodies in a plane are one point in four dimensions. Polar coordinates there split it into one size, the hyperradius R, and a direction on a 3-sphere. Forgetting the overall turn leaves Montgomery's shape sphere, where the three collisions are the punctures and the words come from (known). So this is the natural home for the words, and we rewrote our 66 polished orbits and Li and Liao's 695 in it.
 
 ![Six of our polished orbits: direction on the shape sphere and size over one period](figures/fig9-hyperspherical-orbits.png)
 
@@ -113,7 +113,7 @@ One useful thing did come out. On our 66 polished orbits the run law works on ev
 
 ## 7. Gluing three hyperspheres: only one way works, and it is the shape sphere
 
-Brennan also asked whether gluing three hyperspheres together might help. The words are loops round the collision points, written in two letters, so a glued shape can only help if it has two independent loops. That decides it:
+The maintainer also asked whether gluing three hyperspheres together might help. The words are loops round the collision points, written in two letters, so a glued shape can only help if it has two independent loops. That decides it:
 
 ![Ways of gluing three spheres, and which ones can hold the words](figures/fig11-gluing-spheres.png)
 

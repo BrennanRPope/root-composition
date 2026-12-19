@@ -8,7 +8,7 @@
 
 **open (Dec 1, 2026).** Written as the journey.
 
-Asked for by Brennan (Dec 1, on a call, after the 3D run): "is there a smooth difference at the end? Like where you're
+The question: "is there a smooth difference at the end? Like where you're
 throwing no information away and it becomes an Navier Stokes", and "I'd like to explore at that finer grain to see if
 we can figure out whether the graphics engine would be able to go smoothly, how far it can go down smoothly."
 

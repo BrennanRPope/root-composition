@@ -5,7 +5,7 @@
 > **Names:** some words or symbols on this page (fused, rung, twist, Tsallis q) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 *Nov 26 2026; update note Nov 29.* Part of Root Composition Theory, built on Fused Hyperoperation Algebra.
-Asked for by Brennan (voice, Nov 26): "we should probably look at the other dials to make sure they really are
+The question: "we should probably look at the other dials to make sure they really are
 fundamental ... what if one, like the curvature we found, is really k and d together", and "make sure it's really a new dial, in as rigorous a way as you can ... I only want to add things, and I also don't want things to be treated as
 fundamental if they really are derived."
 
@@ -13,7 +13,7 @@ Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), *
 mpmath; three polish checks at 30 digits). Lean: [`FusedAlgebra/Topics/Lean_1_1_3__DialAudit.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_1_1_3__DialAudit.lean)
 (copy in [`lean/`](lean/)), **9 theorems**, core Lean, no `sorry`, compiled in the shared library (3,560 theorems).
 Pictures: [`figures.py`](figures.py) → [`figures/`](figures/). This audit renames and removes nothing; section 9 is a
-proposal for Brennan to decide.
+proposal for the maintainer to decide.
 
 ## The verdict
 
@@ -43,7 +43,7 @@ lines: exact relations, each proved or checked below.*
 
 ## The derived dials, catalogued like secondary colours
 
-Every derived dial found so far is built from one or two primaries, so the catalogue is a mixing table: one cell per pair, tints on the diagonal. A wheel didn't fit because k mixes with five other dials and the mixes piled up. Full list, with how each is built and where it is checked: [DERIVED-DIALS.md](DERIVED-DIALS.md). Each primary's head is labelled fundamental or partly derived, and every dial inside a cell is derived (Brennan, Nov 29: "clearly label them as fundamental or derived").
+Every derived dial found so far is built from one or two primaries, so the catalogue is a mixing table: one cell per pair, tints on the diagonal. A wheel didn't fit because k mixes with five other dials and the mixes piled up. Full list, with how each is built and where it is checked: [DERIVED-DIALS.md](DERIVED-DIALS.md). Each primary's head is labelled fundamental or partly derived, and every dial inside a cell is derived.
 
 ![The mixing chart](figures/fig8-mixing-chart.png)
 
@@ -72,7 +72,7 @@ produce a quadratic generator coefficient without a cubic one except through d. 
 fields 1, x, x² (the plane law is the Möbius family, as [`order-dial/`](../1_6_1__order-dial/) §1 already notes), and
 Coleman and McGuinness (1991) showed these are the rational formal group laws.
 
-Brennan's worry was the other way round: is one of them really two things together? The units test answers it.
+the worry was the other way round: is one of them really two things together? The units test answers it.
 
 ![Units](figures/fig3-units.png)
 
@@ -208,7 +208,7 @@ of d or of k.
 - The rank tests are numerical at random points (exact rational arithmetic for B6 and D2), so they show generic rank,
   not rank at every point. Rank can only drop on special sets, such as k = 0 for d/k².
 
-## 9. Proposal for Brennan (nothing changed)
+## 9. Proposal for the maintainer (nothing changed)
 
 A minimal list that keeps every independent number and says what kind each is:
 

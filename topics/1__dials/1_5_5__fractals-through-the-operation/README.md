@@ -5,10 +5,9 @@
 > **Names:** some words on this page (wall, lift, address) also mean something else in standard math, physics or
 > computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-**open (Nov 30, 2026).** Written as the journey, in the order the work happened, misses included (Brennan: "I want this
-to be a journey not just a clean result").
+**open (Nov 30, 2026).** Written as the journey, in the order the work happened, misses included.
 
-Asked for by Brennan on the Nov 30 call: "I'd like to do a deep dive on fractals with this law and see if we can find
+The question: "I'd like to do a deep dive on fractals with this law and see if we can find
 some things out, maybe the way fractals can be used to represent fluid flow in Navier–Stokes in 3D ... something we just
 weren't expecting, because we haven't really done the deep dive on fractals yet. I'm hoping to sharpen the law a little
 bit." Then: "the link to chaos theory, I think, would be really cool to explore as well." And: "I'm recognizing there
@@ -62,7 +61,7 @@ a bridge to cascade models, not anything about Navier–Stokes itself.
 5. **Escape-time fractals.** Not the maps; self-composition from the wall.
 6. **Chaos.** Same words, read forwards; dimension = entropy ÷ Lyapunov.
 7. **Turbulence.** Cascades compose by the operation; the wall is a dead eddy.
-8. **Brennan's idea: iteration as a random-to-order dial.** Real Gibbs form; not the Onsager dial.
+8. **the idea: iteration as a random-to-order dial.** Real Gibbs form; not the Onsager dial.
 9. **What it says about the operation, and what's open.**
 
 ## Step 1. Looking before building
@@ -223,7 +222,7 @@ descriptions of turbulence, and matching one is a bridge, not a result about NS.
 **Miss:** the dial k plays no role in the cascade beyond units. Only k·a enters, so we found no cutoff or dissipation
 scale set by k. The only special point is the wall, as the dead eddy.
 
-## Step 8. Brennan's idea: iteration as a random-to-order dial
+## Step 8. the idea: iteration as a random-to-order dial
 
 The chaos game picks maps at random, yet the points settle onto the ordered fractal. Does the number of steps n behave
 like the [vortex page](../1_9__vortex-temperature/README.md)'s dial from randomness to order?

@@ -2,7 +2,7 @@
 
 **Tree [2.2.6-O](../../../docs/TREE.md)** · open · 2 Shapes › 2.2 Shape knobs and shape dials
 
-*Nov 29 2026. Not versioned, not proved in Lean. Asked for by Brennan on a call: build a dial that morphs one shape into another ("let's just build it"), starting with the simplest case, sphere to doughnut, and "use that dial [the fractional rung] to see if it just works without having to do anything else." Checks: `checks.py` → `checks_output.txt` (**17 / 17 pass**, about 5 s), numbers in `results.json`. Pictures: `figures.py` → `figures/f1`–`f5`. Colour key: **blue = sphere side, purple = the pinch, green = doughnut, red = singular points or what fails, orange = topological count or a partial result, grey = notes.***
+*Nov 29 2026. Not versioned, not proved in Lean. The question: build a dial that morphs one shape into another ("let's just build it"), starting with the simplest case, sphere to doughnut, and "use that dial [the fractional rung] to see if it just works without having to do anything else." Checks: `checks.py` → `checks_output.txt` (**17 / 17 pass**, about 5 s), numbers in `results.json`. Pictures: `figures.py` → `figures/f1`–`f5`. Colour key: **blue = sphere side, purple = the pinch, green = doughnut, red = singular points or what fails, orange = topological count or a partial result, grey = notes.***
 
 ## The answer first
 
@@ -35,7 +35,7 @@
 
 ## Two rungs, one per direction
 
-Brennan's follow-up on the call: "maybe it's two different dials that we have been turning at the same rate". So give each direction its own rung n₁, n₂, read each as a count (1 + cos(πn), the Euler number of an n-sphere slid), and multiply.
+a follow-up question on the call: "maybe it's two different dials that we have been turning at the same rate". So give each direction its own rung n₁, n₂, read each as a count (1 + cos(πn), the Euler number of an n-sphere slid), and multiply.
 
 **What works.**
 - **The operation does multiply counts, exactly.** count₁ × count₂ − 1 = a + b + ab, with a and b the reduced counts, at every setting, whole or not (C14). So "two rungs multiplied" and "the operation on reduced numbers" are the same thing.

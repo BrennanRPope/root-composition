@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.34-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 6.2 (the granularity dial)
 
-> Brennan, Dec 2, 2026, 14:43 UTC, answering "Start on masses next?": "Start masses". Background: the hunt has a particle list from the operation's tangles (charges and colours, [4.4.29.7](../4_4_29_7__particle-list/README.md)) and found that their widths are unproven ([4.4.29.33.1](../4_4_29_33__critical-point/4_4_29_33_1__free-sizes/README.md), [4.4.29.33.2](../4_4_29_33__critical-point/4_4_29_33_2__size-knob/README.md)). A mass is rest energy, and its price at a place is that place's clock rate (C70), so the first question is whether the axioms fix any rest energy at all.
+> Brennan, Dec 2, 2026, answering "Start on masses next?": "Start masses". Background: the hunt has a particle list from the operation's tangles (charges and colours, [4.4.29.7](../4_4_29_7__particle-list/README.md)) and found that their widths are unproven ([4.4.29.33.1](../4_4_29_33__critical-point/4_4_29_33_1__free-sizes/README.md), [4.4.29.33.2](../4_4_29_33__critical-point/4_4_29_33_2__size-knob/README.md)). A mass is rest energy, and its price at a place is that place's clock rate (C70), so the first question is whether the axioms fix any rest energy at all.
 
 **Result. No. Nothing in the axioms gives anything a definite mass yet. A lone kept turn (a charge) costs more the bigger the box it sits in, without limit, so it has no mass of its own. A turn with its opposite has a finite cost, but any cost at all, set only by how far apart they sit. The clock's own waves are massless: they have no lowest frequency. A rest mass for waves, and a width for particles, both come only from the unproven size-holding knob. The only numbers the axioms fix without a knob are squared turn counts, and the measured lepton ratios aren't squares: both miss by about 5%. So there are no mass predictions to compare with experiment yet.**
 
@@ -36,7 +36,7 @@
 
 ## Assumptions
 
-- The axioms as on docs/AXIOMS.md at Dec 2, 05:48, read as on the critical-point pages: unit clocks, cost 1 − cos(turn difference) per link, lossless motion.
+- The axioms as on docs/AXIOMS.md at Dec 2, read as on the critical-point pages: unit clocks, cost 1 − cos(turn difference) per link, lossless motion.
 - M1, M2, M4: slices through straight kept turns, square boxes with their edge clocks held at the turns' own pattern; relaxed by L-BFGS; in M2 the four clocks round each core are also held, or the pair unwinds.
 - M3: a ring of 256 clocks, waves of amplitude 10⁻⁴; size waves use the unproven λ/4·(|ψ|² − 1)² of 4.4.29.33.1; lowest frequency read by taking the lattice wave term 4 sin²(q/2) off ω² at the three longest waves.
 - M4: "heavier particles are more turns" is one reading among others; the measured ratios are CODATA 2018 and PDG 2022.

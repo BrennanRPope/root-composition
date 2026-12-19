@@ -6,7 +6,7 @@
 
 Nov 25, 2026. Part of topics/3__quantum/3_1__why-i.
 
-**Verdict.** Yes, Brennan's hunch is right: this has already been done.
+**Verdict.** Yes, the working conjecture is right: this has already been done.
 
 With k set to minus one over the Planck energy, a ∘ₖ b = a + b + k·ab is exactly how κ-Poincaré combines the momenta of two massless particles moving the same way. The wall at −1/k is κ-Poincaré's known maximum momentum. The full stretch-and-shift version of the chain is the whole κ-Poincaré momentum group, which goes back to Lukierski and colleagues (1991–92) and to Majid and Ruegg (1994).
 

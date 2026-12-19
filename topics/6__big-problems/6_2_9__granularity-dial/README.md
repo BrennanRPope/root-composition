@@ -8,7 +8,7 @@
 **open (Dec 1, 2026).** Written as the journey, in the order the work happened, misses and a change of direction
 included.
 
-Asked for by Brennan on a voice call (Dec 1): "build a bridge between the actual Navier Stokes equations and this
+The question: "build a bridge between the actual Navier Stokes equations and this
 graphics program abstraction over it and see if there's a way to have a granularity dial over the whole system." A
 minute later he tied it to the vortex charts of [6.2.8](../6_2_8__viscous-pins/README.md): "the law has to identify the
 larger systems ... there's an event that will be tracked that then tells the system to see that there's a new
@@ -134,13 +134,13 @@ restores the budget and loses the shape, which is one more reason to drop switch
 
 ## 4. The trigger idea, and why it was set aside
 
-The first plan followed Brennan's chart remark: find an event the operation can see that opens a new chart. There is a clean
+The first plan followed the chart remark: find an event the operation can see that opens a new chart. There is a clean
 one. At every point the flow's one-step map is affine, y = m·x + b with m = I + Δt·∇u. When det ∇u > 0 its slopes are
 complex, a turn about a pin of its own (a chart, as on 6.2.8); when det ∇u < 0 they are real, a saddle with no pin. The
 sign of det ∇u is the Okubo–Weiss criterion (Okubo 1970, Weiss 1991), so "a chart is born" would be "a patch where the
 slope turns complex gains circulation". The code for it is in `grain.py` (`turn_share`, `charts`).
 
-Brennan set it aside on the call: it doesn't feel universal, and a dial should flow, not switch. The confinement result
+the maintainer set it aside on the call: it doesn't feel universal, and a dial should flow, not switch. The confinement result
 above is the measured version of his worry. The idea stays here as a note; nothing below uses it.
 
 ## 5. The dial as wavelet scale (Farge and Schneider, credited)
@@ -196,7 +196,7 @@ exactly what the grain drops. It is a measured illustration, not a proof of C25.
 
 ## 7. What the operation adds, and what it doesn't
 
-Brennan asked for the problem reworked in the operation's terms, to see what small finds it turns up. What it adds:
+The maintainer asked for the problem reworked in the operation's terms, to see what small finds it turns up. What it adds:
 
 - **The grain is a turn of the dial.** On Burgers, exactly: k* = −1/(2(ν + C·U·h)), and the wall is the pixel at ν = 0.
 - **Spreads compose at k = 0, losses at k = −1** (Lean): each read between grid points adds a spread a(1 − a)h² (two
@@ -211,7 +211,7 @@ What it doesn't add: a new mechanism. The split into kept and dropped is Farge a
 is implicit large-eddy simulation; the scale flow of coefficients is renormalization (Forster, Nelson and Stephen 1977;
 Yakhot and Orszag 1986) and the dynamic subgrid model (Germano et al. 1991).
 
-**Brennan's three-body parallel.** In the smooth-scale picture a bound pair in a three-body system becomes one object at
+**the three-body parallel.** In the smooth-scale picture a bound pair in a three-body system becomes one object at
 scales larger than its separation: its centre of mass (the Jacobi coordinate) carries it, and the pair's inside shows up
 only as small corrections that fall off as (separation/distance)². That is the hierarchical expansion of celestial
 mechanics, known, and it is the same move as a coherent vortex seen at a coarse grain. It is not tested here.

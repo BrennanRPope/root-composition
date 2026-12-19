@@ -17,7 +17,7 @@ Run `python3 checks.py` (12 checks, all pass, output in `checks_output.txt`) and
 
 ## The idea being tested
 
-Brennan's idea: e_s changes smoothly with height (e_1 = 2.718, e_1.1 = 2.844), so if the flow of G
+the idea: e_s changes smoothly with height (e_1 = 2.718, e_1.1 = 2.844), so if the flow of G
 really lives at a slightly different height, using plain e would leave a small error, like 4.5%.
 
 Two ways to put a height into the G flow, both tested:

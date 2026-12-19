@@ -2,7 +2,7 @@
 
 **Tree [9.2.5.2-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · showcase for [9.2.5](../README.md) · Lean: `Lean_9_2_5_2__Showcase.lean`, `Lean_9_2_5_2__Missing.lean`, `Lean_9_2_5_2__Roots.lean`, `Lean_9_2_5_2__Rouche.lean`, `Lean_9_2_5_2__Brouwer.lean`, `Lean_9_2_5_2__Jensen.lean`, `Lean_9_2_5_2__RoucheZeros.lean`, `Lean_9_2_5_2__Euler.lean` · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
-*Dec 10, 2026.* Brennan, on a call: "any proof that's already geometrical, that's a nice geometrical proof, I think
+*Dec 10, 2026.* Brennan: "any proof that's already geometrical, that's a nice geometrical proof, I think
 would be a perfect showcase or an example on how this language works." Then: "But I wanna show that it's robust ...
 people might think, 'Oh, of course, a geometric proof' ... what I'm trying to show is not only does ... our system
 make ... porting geometric proofs in easy, it also is good for ... just standard proofs, like ... just doing the job
@@ -16,17 +16,17 @@ On the four standard ones, the moves help in two (the geometric series and Cauch
 ways, and as sizes multiplying) and help nowhere in two (AM–GM, √2). Those two name the moves we are missing. Cauchy–
 Schwarz in moves is also longer than the plain proof, which names a third missing move.
 
-**Round 2 (Dec 10, later): the three missing moves are built, and they close all three gaps.** Brennan: "Both" (build
+**Round 2 (Dec 10, later): the three missing moves are built, and they close all three gaps.** (build
 the missing moves, then hull, push and bisect). With **drop**, **discriminate** and **descent**, AM–GM goes from no
 move to one line, as short as the plain proof; √2 goes from no move to 9 lines against the plain 16; Cauchy–Schwarz
 becomes split, relative turn, drop (3 lines; the plain proof is still 1). Push, from 9.2.5.1, also turns one of the
 fundamental theorem's hypotheses into a move. See [Round 2](#round-2-the-missing-moves-built-dec-10).
 
-Later the same day (Brennan: "Rename all") drop became **yield part bound** and discriminate **yield bound by
+Later the same day drop became **yield part bound** and discriminate **yield bound by
 discriminant**, under the naming scheme on [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft); the old Lean names stay as aliases.
 
 **Round 3 (Dec 10, later): Gauss–Lucas is proved in moves, and the fundamental theorem's leash is proved in its size
-form.** Brennan: "Do those two." Gauss–Lucas (critical points lie in the hull of the roots) is split, hull, read,
+form.** Gauss–Lucas (critical points lie in the hull of the roots) is split, hull, read,
 with one new candidate move for the case where the critical point is itself a root. For the fundamental theorem, the
 top term wins on a big circle and keeps the polynomial within 45° of zⁿ, now proved from the coefficients; what is
 still a hypothesis is turning that 45° bound into the whole-number angle readings morph counts. See
@@ -49,7 +49,7 @@ first try in moves was longer than the plain proof (7 lines), which pointed at a
 slanted floor, **yield bound by line** (new candidate). With it Jensen is one line of setup and one of arithmetic. See
 [Round 6](#round-6-jensens-inequality-dec-10).
 
-**Round 7 (Dec 11): Rouché now counts zeros, not just turns.** Brennan: "Let's work on the rouche proof now". The
+**Round 7 (Dec 11): Rouché now counts zeros, not just turns.** The
 missing link was the argument principle, built here for a polynomial given by its roots: directions add when you
 multiply, so a polynomial turns once round a loop for every root inside. With it, Rouché's leash gives "same number
 of roots inside", and "no turns at the edge, so no root inside" is a theorem. One new candidate, **yield winding number of product equal sum of winding numbers**.
@@ -132,7 +132,7 @@ smaller witness (`sqrt2`, 9 lines).
 Not built: the infinitude of primes. Core Lean has no prime numbers, so the definitions and the factor lemma would
 come first; Euclid's proof (a prime factor of n! + 1 is bigger than n) uses no move either.
 
-One proof per fact (Brennan, Dec 17, 2026): the plain proofs named on this page (`odd_squares_plain`,
+One proof per fact: the plain proofs named on this page (`odd_squares_plain`,
 `geometric_plain`, `cauchy_schwarz_plain`, `am_gm_plain`, `sqrt2_plain`) proved the same statements as the moves
 proofs, so the library now keeps only the moves proofs. The page keeps the plain proofs' descriptions and line
 counts as the record of the comparison.
@@ -253,7 +253,7 @@ error budget that grows with n. That reader is the missing move; it is not built
 40% are the Horner estimate. That estimate is a geometric series, S(1 + R + … + Rⁿ⁻¹), which **climb** already
 reads; it was bounded by hand (`gb_le`), which points at a missing link between climb and size bounds.
 
-**The plan from here** (Brennan, Dec 10, on a call). Step one: prove out the moves on proofs that should come
+**The plan from here**. Step one: prove out the moves on proofs that should come
 easily (Gauss–Lucas and the fundamental theorem, this round). Step two: pick proofs where the moves already cover
 about 90%, and use each to find the few new moves worth adding; avoid proofs where nearly every step would need
 inventing. Start with the one most likely to help Lee–Yang ("if you can find a proof, it's mostly ours, and then has
@@ -268,11 +268,11 @@ Step-two candidates, with a rough guess at how much the current moves cover:
 | Jensen's inequality (convex functions and averages) | yield bound by hull, is unimodal | about 85%. **Done in round 6:** the hull move did the work; the new piece is its slanted-floor form, yield bound by line | a lower bound from convexity, one argument for a whole range |
 | Jensen's formula (zeros and averages of log size) | split, the helix lift | about 40%; needs logarithms and averages round a circle | counts zeros inside a circle from sizes on it |
 
-Brennan named Jensen without saying which; both are listed.
+The maintainer named Jensen without saying which; both are listed.
 
 ## Round 4: Rouché's theorem and the angle reader (Dec 10)
 
-Brennan, on a call: "if you can find a proof, it's mostly ours, and then has something you think might be helpful
+Brennan: "if you can find a proof, it's mostly ours, and then has something you think might be helpful
 for Li Yang, that would be a great one to start on." Rouché was the pick: the Lee–Yang far piece is a big term with a
 smaller one on a leash.
 
@@ -363,7 +363,7 @@ built. What does carry over is blend: the certificate's 90° leash can now be fe
 
 ## Round 6: Jensen's inequality (Dec 10)
 
-Third of the step-two proofs. Brennan named Jensen without saying which; this is the inequality. Jensen's formula
+Third of the step-two proofs. The maintainer named Jensen without saying which; this is the inequality. Jensen's formula
 (zeros counted from average log size round a circle) needs logarithms and averages round a circle and was not tried.
 
 **The plain picture.** Take a bowl-shaped curve and a ruler that touches it at one point and lies under it everywhere
@@ -457,7 +457,7 @@ calls it a polynomial, which was loose. The comparison function is already there
 proves the Kummer model has no zeros in the right half-plane when a ≤ p. So the Lee–Yang chain is now: the bound
 ‖F − M‖ < ‖M‖ on circles in the half-plane (open; it is the step from the model to the real weight that `LeeYangWinding` leaves open) → no zeros
 (proved, `no_zero_of_rouche`). This is a Mathlib-side proof in ordinary analysis, not in moves. Later on Dec 11
-Brennan said "Test it". The Rouché theorem now also takes the weaker hypothesis that F/M stays off the negative
+The maintainer said "Test it". The Rouché theorem now also takes the weaker hypothesis that F/M stays off the negative
 real axis (`rouche_slit`, `no_zero_of_rouche_slit`), and with a Kummer model whose A is set by one formula,
 A = 1 + (p − 1)(a + 1)/2 with B = a, that hypothesis holds numerically across the whole open strip for every p
 tested from 1.01 to 20, though not past p ≈ 23 ([N3, the Kummer leash](../../../2__shapes/2_2_5__shape-dial-survey/README.md)).
@@ -504,7 +504,7 @@ kernel. What the side by side does show is that two steps of the old proof are g
 read in that form and the conversion never comes up. Read back into the plane, it would need chord ≤ arc again.
 
 **What the length says.** The longest piece is the stretch read, 17 lines with its helper, against 2 for the walk.
-Brennan's rule is that a long stretch may mean a move is missing. This one reads as a move: a climb on dial 1 of a
+the project's rule is that a long stretch may mean a move is missing. This one reads as a move: a climb on dial 1 of a
 small amount y stays pinned near 1 while ny is small. It has one use, so it is noted here as a possible candidate,
 **read a climb that dies away**, and not built.
 

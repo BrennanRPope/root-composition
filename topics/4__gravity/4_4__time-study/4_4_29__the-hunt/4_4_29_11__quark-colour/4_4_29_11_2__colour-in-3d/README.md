@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.11.2-O](../../../../../../docs/TREE.md)** · open · **forced fit** · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../../README.md) › [4.4.29.11 quark colour](../README.md) · also at 3.3 (quantum odds)
 
-> Brennan, Dec 2, 2026, 13:19, "Run it", to: "Should I run the 3D test next, looking for three fixed places whose
+> Brennan, Dec 2, 2026, "Run it", to: "Should I run the 3D test next, looking for three fixed places whose
 > clock hands sum to zero? A few minutes of computing."
 
 **Result.** No. In 3D the cells do pin the odd strand's row, but strands run cheapest along a grid axis, and there the

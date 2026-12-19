@@ -4,7 +4,7 @@
 
 > **Names:** some words or symbols on this page (mult-add, rung, Tsallis q) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Question (Brennan): the framework isn't complete "until we figure out how repetition can fall out of a greater framework". A separate dial is fine "if that's what makes sense". Repetition here means how many times one element may be used, the leftover found on the size-dial page (circle-operation counts each element at most once). The rung kind of repetition (adding repeated is multiplying) is a different thing and already lives in rung flow.
+Question: the framework isn't complete "until we figure out how repetition can fall out of a greater framework". A separate dial is fine "if that's what makes sense". Repetition here means how many times one element may be used, the leftover found on the size-dial page (circle-operation counts each element at most once). The rung kind of repetition (adding repeated is multiplying) is a different thing and already lives in rung flow.
 
 ## Result in plain words
 - **Repetition inside one element falls out of k. No new dial is needed for it.** Give an element the weight Z_k(x) = (1 + kx)^(1/k). Then 1/k is the number of cells the element has. Positive k: cells that hold one copy each, so k = 1/m allows at most m copies (k = 1 is the circle operation's "at most once"). Negative k: bins that hold any number, so repetition is unlimited (k = −1 is multisets). k = 0 is infinitely many tiny cells, the classical count e^x.
@@ -17,7 +17,7 @@ Question (Brennan): the framework isn't complete "until we figure out how repeti
 
 ## Verdict for 1.0
 - Settled: repetition within an element is k (1/k cells), proved and pictured.
-- Open, outside the composition law: crowding between elements (Haldane's g). Adding it later as a new dial would not change any existing definition, notation or theorem name, so under the versioning rule it can come in a 1.x minor release. Whether it belongs before 1.0 is Brennan's call.
+- Open, outside the composition law: crowding between elements (Haldane's g). Adding it later as a new dial would not change any existing definition, notation or theorem name, so under the versioning rule it can come in a 1.x minor release. Whether it belongs before 1.0 is the maintainer's call.
 
 ## Known vs new (honest)
 - All the pieces are known: the interpolating formula 1/(e^x + a) is textbook; (1 + x/m)^m as m exclusive states is the binomial theorem; (Z^k − 1)/k is the Box-Cox transform / Tsallis q-logarithm (Box & Cox 1964; Tsallis 1988, with Tsallis q_T = 1 − k); the fluctuation n(1 ∓ n) is textbook; Haldane 1991 (PRL 67, 937) and Wu 1994 (PRL 73, 922) give the g statistics, and the sparse and crowded limits used here follow from Wu's equation.

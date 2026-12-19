@@ -8,7 +8,7 @@
 
 **open (Dec 1, 2026).** Written as the journey, misses included.
 
-Asked for by Brennan (Dec 1, on the 6.2.9 report): "Let's chase that lead." The lead was the last finding of 6.2.9:
+The question: "Let's chase that lead." The lead was the last finding of 6.2.9:
 with no viscosity anywhere, the exact equations run out and back come home, and every coarser setting of the dial
 fails to come home by about what it throws away. The question here: is that a rule, or one lucky flow?
 
@@ -65,7 +65,7 @@ settings, a second flow, and a way to tell "what it drops" from "how it drops it
 
 ## 2. Make the dial smooth
 
-Brennan didn't want switches, and keep-or-drop is a switch per coefficient. The smooth shrink gives every coefficient
+The maintainer didn't want switches, and keep-or-drop is a switch per coefficient. The smooth shrink gives every coefficient
 the weight c²/(c² + θ²), a Wiener-style filter, with θ = λ times the flow's own threshold. A 1% turn of λ moves the field
 by 3 × 10⁻⁵ (check L2), and B and D both rise steadily as λ goes from ¼ to 4 (figure 2).
 

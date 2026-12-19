@@ -6,8 +6,7 @@
 
 *Nov 27 2026.* Part of Root Composition Theory, built on Fused Hyperoperation Algebra. Follows
 [chaos-composition](../1_6_4__chaos-composition/README.md) (entropy as a count of compositions, the Cartier–Foata polynomial)
-and [knot-theory](../../7__pure-math/7_3_2__knot-theory/README.md) (tangle sum as the circle operation at the loop value). Asked for by Brennan
-on Nov 27: "Can we look at the tie of entropy to knot theory in finding zeros or stable orbits".
+and [knot-theory](../../7__pure-math/7_3_2__knot-theory/README.md) (tangle sum as the circle operation at the loop value). on Nov 27: "Can we look at the tie of entropy to knot theory in finding zeros or stable orbits".
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **25 of 25 pass** (numpy, scipy, sympy,
 mpmath; about 2 minutes). Lean: [`lean/Lean_1_8_1__EntropyKnots.lean`](lean/Lean_1_8_1__EntropyKnots.lean), **12 theorems**, core Lean 4.37, no

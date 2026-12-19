@@ -7,7 +7,7 @@
 **Nov 26 2026.** Part of Root Composition Theory (repo: root-composition). Nothing here is
 reviewed or published.
 
-Asked for by Brennan (voice, Nov 26): "make a similar pass on … anything we've ruled out so far. To say, have we looked
+The question: "make a similar pass on … anything we've ruled out so far. To say, have we looked
 at anything from a fresh perspective, not just tried to apply the existing tricks of … previous mathematicians to look
 at the problem?" And: "start with the most fundamental and work our way to the more derived." The three-body problem
 is being done the same way in its own task and is left out here; Newton's G was just re-checked and stays closed.
@@ -248,7 +248,7 @@ matrix with points on a line, the distances add, so three equal pair factors are
 
 ## Part 4. Correct the record (four sentences)
 
-Applied on Nov 26, on Brennan's yes: each page now carries the corrected sentence with a pointer back here.
+Applied on Nov 26, with the maintainer's approval: each page now carries the corrected sentence with a pointer back here.
 
 | Page | What it says | What it should say |
 |---|---|---|

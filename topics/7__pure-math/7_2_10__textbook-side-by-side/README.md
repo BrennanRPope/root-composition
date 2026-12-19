@@ -190,7 +190,7 @@ or proving something exists, it has nothing to say.
 
 ## Existing alternatives to the standard curriculum
 
-Brennan expects alternative approaches to the standard curriculum. They exist, and each one already covers some rows
+The maintainer expects alternative approaches to the standard curriculum. They exist, and each one already covers some rows
 above the way the operation's column does. This page points to them; it doesn't replace them.
 
 - **Thompson, *Calculus Made Easy* (1910).** Draws the product rule as a growing rectangle and throws away the small

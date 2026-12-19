@@ -8,4 +8,4 @@ Per-slab results of the certified disc bound |Φ − K| < |K| on the imaginary a
 
 Status: follows its parent page, 2.2.5 (open). The write-up lives on the [parent page](../README.md).
 
-This README is here so the folder can stand on its own as a section if it is ever split off (Brennan, Dec 10, 2026).
+This README is here so the folder can stand on its own as a section if it is ever split off.

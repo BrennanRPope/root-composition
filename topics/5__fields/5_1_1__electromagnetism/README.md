@@ -7,7 +7,7 @@
 Page: [index.html](index.html) (slug 49b926a7-cb25-47e8-9c1f-da8a404822e9, version 1795626602-cf6b;
 source index.html, built by build_page.py from figures/*.svg and results.json)
 
-Task (Brennan, Nov 25, voice): "let's look at electromagnetism" — show how Maxwell fits under the circle-operation lens, in historical
+Task: "let's look at electromagnetism" — show how Maxwell fits under the circle-operation lens, in historical
 order (EM, then special relativity, then gravity: "general relativity... stood on the shoulders of electromagnetism").
 
 ## Answer

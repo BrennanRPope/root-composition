@@ -33,11 +33,11 @@ is a candidate for the same move: one plain principle in, the form out.
 | Space stretches as clocks slow, γ = 1; light bending, Mercury (C69, C80) | The cheapest sync cost that doesn't charge for sliding points, which is general relativity's own assumption | Weak-field gravity derived from frames, with *sliding points is only relabelling* as the principle | Both halves proved at first order (4.4.29.30): loop turns are fair on any finite grid, and fairness plus energy and momentum kept leave one field equation, which gives γ = 1 for any still mass (Lean, Dec 17); kept itself now follows from reciprocity (step 7). Still assumed: the five-term list, reciprocity and the still mass's source | medium |
 | Redshift: energy priced by clock rate (C70) | An unproven coupling of energy to clocks | Redshift from *energy is counted in turns* plus *nothing is lost round a loop* (the repo's append-only log and `loop_invariant`) | Bondi's photon cycle is proved in Lean on two cells (4.4.29.25, Dec 17): nothing lost round a loop forces the light factor 1/(1 + g), and stacked drops compose by the operation. Still assumed: energy falls like mass (energy has weight) | medium |
 | Every mass pulls the same way (4.4.29.18) | A chosen sign: every mass slows its clock alike | Attraction from *the cheapest state can't decay* (`KeptTurns.cheapest_cannot_decay`), which would make kept turn counts one sign | Proved in Lean (4.4.29.18, Dec 17): a pair of negative rest energy leaves no cheapest state, so a cheapest state for every kept count forces mass ≥ 0. Still assumed: one energy floor for every size of world (what "a cheapest state exists" becomes for finite worlds, Lean), the antiparticle's equal mass, energy has weight | medium |
-| A pull is a meeting (axiom 6, C121) | Was a flagged reading (unflagged Dec 18); a cubic pull and sine sync pass every other rule | Linear pulls from *nothing outruns the wall*: with threads, a nonlinear update would let a far reading send a signal (Gisin 1990; Polchinski 1991) | Proved, steering included (`OwnZeroTick.steeredNoSignal_iff_noSignal`, eighth step); flag narrowed Dec 18 (Brennan: "Narrow the flag"); left flagged: only the pull built from meetings; its three reading rules were derived and taken off Dec 18 ("Take them off"; `readingNoSignal_iff_expectedValue`); the build from meetings derived Dec 18 from locality, own zero and no signal on the pair (`OwnZeroTick.pull_is_meeting`), that last built from one shared record (`OwnZeroTick.pull_is_meeting_steered`); flag off Dec 18 (Brennan: "Yes, it should come off"); derived from 1b, 2b and 3a on every dial (rounds 10 to 12) and moved to the core results as 2.11 (Dec 18, "Merge it") | medium |
+| A pull is a meeting (axiom 6, C121) | Was a flagged reading (unflagged Dec 18); a cubic pull and sine sync pass every other rule | Linear pulls from *nothing outruns the wall*: with threads, a nonlinear update would let a far reading send a signal (Gisin 1990; Polchinski 1991) | Proved, steering included (`OwnZeroTick.steeredNoSignal_iff_noSignal`, eighth step); flag narrowed Dec 18; left flagged: only the pull built from meetings; its three reading rules were derived and taken off Dec 18 ("Take them off"; `readingNoSignal_iff_expectedValue`); the build from meetings derived Dec 18 from locality, own zero and no signal on the pair (`OwnZeroTick.pull_is_meeting`), that last built from one shared record (`OwnZeroTick.pull_is_meeting_steered`); flag off Dec 18; derived from 1b, 2b and 3a on every dial (rounds 10 to 12) and moved to the core results as 2.11 (Dec 18, "Merge it") | medium |
 | One time, three space (C47) | Three requirements held, not derived | A result, once complex values and the wall are | Rows 4 and 1 | follows |
 | Particle rope: stiffnesses 8 and 1/4, the loose coil, colour (4.4.29.4 to 4.4.29.14) | Tuned to the particle list | A model whose particle list is an output | A principle fixing the stiffness ratio. One lead: k = i commutes with one coil and anticommutes with the other, so the ratio might be algebra, not a knob. Landau's lowest-order rule gives the width cost's shape (w² − 1)², but not its knob | low |
 
-The odds column orders the work: the most likely first, per Brennan's rule for try lists. Newton's rungs have their
+The odds column orders the work: the most likely first, per the project's rule for try lists. Newton's rungs have their
 own thread (Law 1 and Galilean frames from axiom 2c on the dual plane; mass is the open rung) and are not repeated
 here.
 
@@ -239,15 +239,15 @@ zeros against n ones, does every n at once. The cubic pull fails on {2, 0} again
 collections with the same mix (steering; Hughston, Jozsa and Wootters 1993), and that is assumed here. On a plain tally
 it fails, since a classical mix splits only one way. Building one steering pair on the product of two cells (C120) with
 complex values would make axiom 6's linearity a consequence of *nothing outruns the wall*, so its flag could be
-proposed for retirement, on Brennan's word.
+proposed for retirement, with the maintainer's approval.
 
-**Steering built (Dec 17, 2026, his "Yes." on a call).** One shared record of two cells, [[1, 0], [0, 1]], read far
+**Steering built (Dec 17, 2026, his "Yes.").** One shared record of two cells, [[1, 0], [0, 1]], read far
 away in a flat or a turned frame, leaves this cell in {(1, 0), (0, 1)} or {(1, 1), (1, −1)}, the same mix, with
 displacements {c, c} and {c + 1, c − 1} (`OwnZeroTick.readings_turned`). No signal through that one record already
 makes the pull a straight line (`steeredNoSignal_iff_noSignal`), and any far frame leaves the near mix unchanged
 (`far_reading_keeps_mix`). What is still assumed is three standard reading rules (the update after a far reading, the
 displacement as an expected value, each member pulled by its own reading). Axiom 6's flag was narrowed to what is still
-unproven on Dec 18, 2026 (Brennan: "Narrow the flag"): the straight-line pull is listed as proved, and how a pull is
+unproven on Dec 18, 2026: the straight-line pull is listed as proved, and how a pull is
 built from meetings stays flagged with the three reading rules ([AXIOMS.md](AXIOMS.md), [change log](AXIOM-CHANGELOG.md)).
 
 **The reading rules derived (Dec 18, 2026, his "Start it").** All three now follow from plainer starting points, in
@@ -256,7 +256,7 @@ core Lean and free of choice. Each member pulled by its own reading follows from
 reading touching only the far cell (`far_update_is_contraction`); and the displacement as an expected value follows
 from no signalling itself, through the parallelogram law (`readingNoSignal_iff_expectedValue`; a quartic reading
 signals). What these rest on is smaller: the mix as all a reading here can see, locality on unlinked records, and no
-signalling as a principle. The rules came off axiom 6's flag the same day (Brennan: "Take them off"), so only the
+signalling as a principle. The rules came off axiom 6's flag the same day, so only the
 pull's build from meetings stays flagged ([own-zero tick, round 7](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md)).
 
 **The pull built from meetings (Dec 18, 2026, his "Start on it").** The last flagged piece follows too, in core Lean and
@@ -271,7 +271,7 @@ one assumed principle the way round 6 built the single case: one shared record o
 read in the flat far frame or in one that joins the ++ and −− values, gives every midpoint, which is all of no signal
 on the pair (`OwnZeroTick.steeredPairNoSignal_iff_pairNoSignal`, `pull_is_meeting_steered`). Miss kept: frames that
 steer one neighbour at a time let the cross term through; only a frame that ties the two together catches it. Axiom 6's
-flag came off the same day (Brennan: "Yes, it should come off"); it is still listed as an axiom because no signalling
+flag came off the same day; it is still listed as an axiom because no signalling
 is not yet among the axioms.
 
 **No signalling from locality (Dec 18, 2026, round 10).** A tick worked out from the cell's own record, which a far
@@ -279,13 +279,13 @@ reading leaves unchanged (locality, axiom 3a), and counted member by member over
 total in every far frame, which is the no signalling rounds 6 and 9 used (`OwnZeroTick.localTick_iff_noSignal`,
 `pull_is_meeting_local`). So the pull rests on own zero, locality and additivity. Miss kept: locality read on the
 members instead of the record gets nothing, since the members differ by frame. Still open: round 7's rule 2 assumes
-no signalling for every collection with one mix, and axiom 6 moved to core result 2.11 on Brennan's word (Dec 18: "Merge it").
+no signalling for every collection with one mix, and axiom 6 moved to core result 2.11 with the maintainer's approval (Dec 18: "Merge it").
 
 **The form of a reading from locality (Dec 18, 2026, round 11).** One shared record of the cell and a far cell with
 four values, read in two far frames with the same mix, leaves {u, u, v, v} or {u + v, u − v, 0, 0}, so a local
 reading keeps the parallelogram rule, which with an empty slot reading nothing is all of rule 2
 (`OwnZeroTick.localReading_iff_readingNoSignal`). Miss kept: a constant reading passes every steering and still fails
-rule 2, so "an empty slot reads nothing" was left; Brennan read it into locality (Dec 18: "Read it into 3a"; the far
+rule 2, so "an empty slot reads nothing" was left; the maintainer read it into locality (Dec 18: "Read it into 3a"; the far
 cell's unlinked values are not an input, `unlinked_far_values_read_nothing`), so no signalling is no longer a separate
 assumption.
 
@@ -328,7 +328,7 @@ imports the math core result in Lean and cites it, and does not prove the fact a
 | The wave rule with a mass gap (4.4.20.1, `space_wave`) | the mass turn done twice is −1 (the complex slice) | `NumberJobs.complex_in_join` (2.3), in `Lean_4_4_20_1__MassReading.lean`; reading it as a mass is *Number systems in physics* (C144) | imports, Dec 17 |
 | The rope particle (4.4.29.15) | the dial k = i for one stiffness (a lead) | the operation (`Base`) | the lead, if it lands, would import the complex slice of 2.3 |
 
-Core result 2.3 is now split (Dec 17, Brennan: "Split it"): the math result C115 (the number systems, derived from
+Core result 2.3 is now split (Dec 17): the math result C115 (the number systems, derived from
 axiom 1's three parts) and the separate physics reading *Number systems in physics* (C144), which carries flagged axiom
 6 and the other physics supports ([AXIOMS.md, 2.3](AXIOMS.md)). The rows above point at the math part.
 
@@ -346,17 +346,17 @@ should be split or its pieces derived, not a finished state. The same count for 
 ![Physics axioms and named assumptions on the left, one job each, with brackets where an old bundle was split; lines
 to the five results they hold up, each with its count](physics-without-tuning/one_job_each.png)
 
-**The pieces.** Axioms are listed on [AXIOMS.md](AXIOMS.md) and change only on Brennan's word; the named assumptions
+**The pieces.** Axioms are listed on [AXIOMS.md](AXIOMS.md) and change only with the maintainer's approval; the named assumptions
 below are this page's and the model pages' working assumptions.
 
 | Piece | Kind | One job? | Note |
 |---|---|---|---|
 | 2b own zero (clock and rulers) | axiom | yes | "a turn and a size together" reads like two jobs, but it is one zero, one complex value; γ = 1 needs them as one frame |
 | 2c own motion | axiom | yes | the relativity principle |
-| 6 a pull is a meeting | core result 2.11 since Dec 18 (axiom until then) | yes, held up by three | proved from 2b, locality (3a, read on records) and counting by members (1b), no signalling now derived (rounds 8 to 11), on every dial with readings counted in steps (round 12); moved to the core results as 2.11 (Dec 18, Brennan: "Merge it") ([axiom review](axiom-review/README.md)) |
+| 6 a pull is a meeting | core result 2.11 since Dec 18 (axiom until then) | yes, held up by three | proved from 2b, locality (3a, read on records) and counting by members (1b), no signalling now derived (rounds 8 to 11), on every dial with readings counted in steps (round 12); moved to the core results as 2.11 (Dec 18) ([axiom review](axiom-review/README.md)) |
 | a reading here sees only the cell's mix | named | yes | rounds 7 to 9 |
 | locality: a pull reads only the cell and its neighbours, a far reading touches only the far cell | axiom 3a since Dec 18 | yes | split out of axiom 3 |
-| no signalling | named | yes | for the pull, derived Dec 18 from locality read on the record (3a) and counting by members (1b) (`OwnZeroTick.localTick_iff_noSignal`, round 10); the form of a reading too (`localReading_iff_readingNoSignal`, round 11), from a four-value far cell; the empty slot, which steering can't see, is read into axiom 3a (Dec 18, Brennan: "Read it into 3a"); no longer a separate assumption |
+| no signalling | named | yes | for the pull, derived Dec 18 from locality read on the record (3a) and counting by members (1b) (`OwnZeroTick.localTick_iff_noSignal`, round 10); the form of a reading too (`localReading_iff_readingNoSignal`, round 11), from a four-value far cell; the empty slot, which steering can't see, is read into axiom 3a (Dec 18); no longer a separate assumption |
 | 7b meetings group, 7c meetings lose nothing | axioms, flagged | yes | independent of each other (Lean) |
 | records are self-adjoint arrays | named | **no, two** | split: *a record is a square array*; *a record equals its mirror* (the mirror is the repo's conjugation, step 3) |
 | a meeting is of two | named | yes | pairs only, no entries for sets of three |
@@ -412,7 +412,7 @@ pieces, redshift to one and one sign of mass to one or two.
 - New, unsure: reading pairs only as "a meeting is of two", in place of Hardy's simplicity axiom.
 - New, unsure: reading 7c as local reading's *nothing lost* half, and adding the *nothing hidden* half as an axiom.
 
-## Proposed axiom change, for Brennan's yes (not made)
+## Proposed axiom change, for the maintainer's approval (not made)
 
 The first step proposed swapping flagged axioms 7b and 7c for one rule, *a pair is read locally*. The second step
 shows that swap would lose 7b's job, so it is withdrawn. In its place, two smaller changes, each single-purpose:

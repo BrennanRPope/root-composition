@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.11.1-O](../../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../../README.md) › [4.4.29.11 quark colour](../README.md) · also at 3.3 (quantum odds)
 
-> Brennan, Dec 2, 2026, 05:58, on a call, "Yes." to: "the quark colour run. It was waiting on the complex-numbers
+> Brennan, Dec 2, 2026, "Yes." to: "the quark colour run. It was waiting on the complex-numbers
 > result, which is back now, so the 3D redo could run alongside the critical-point search."
 
 **Result.** Before running anything in 3D, a rule-it-out test on paper: what kind of "three" could colour be? The only

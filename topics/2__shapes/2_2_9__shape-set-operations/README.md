@@ -5,7 +5,7 @@
 > **Names:** some words or symbols on this page (fused, wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 *Nov 26 2026.* Part of Root Composition Theory (repo: root-composition).
-Asked for by Brennan: "Intersections of shapes seem like fertile ground and should be a core technique, I think",
+The question: "Intersections of shapes seem like fertile ground and should be a core technique, I think",
 "Or really set operations on the shapes", "So the fused hyperoperation is in fact a union at its core, in the most atomic way", and "I think there might be some interesting work where we try other set operations at the most granular /
 Or maybe that is the dial k" (section 7). Sparked by the e result (`../2_1_3__hypersphere/` section 2, `../../0__trunk/0_3_1__e/`).
 Checks: `checks.py` → `checks_output.txt`, **56 of 56 pass** (numpy, scipy, sympy, mpmath). Pictures: `figures.py` → `figures/`.
@@ -269,7 +269,7 @@ more than a shared word, i.e. that the k > 0 side of the dial supplies the negat
 
 ## 7. The other set operations, at the most granular level
 
-Brennan's question: try the other set operations at the most granular level, "or maybe that is the dial k". Builds on
+a follow-up question: try the other set operations at the most granular level, "or maybe that is the dial k". Builds on
 `../../1__dials/1_2_1__trace-dial-survey/` C9 (Lean `idem_defect`, `bits_closed_iff`: bits stay bits only at k = −1 and k = −2).
 
 **The algebra (K1).** With P = −k·a the share of the ambient and independent sets: union = a ∘ₖ b; XOR = a ∘₂ₖ b;

@@ -3,18 +3,18 @@
 # Own-zero tick: does axiom 2 give axiom 6's tick part?
 
 > Brennan, Dec 4, 2026, 20:17 CT (quoted in the main chat): "I just reset my usage and only have 8 hours, so please do
-> your best to advance all projects". Earlier (Dec 3, 20:53): "if we've identified something as central and not proven,
+> your best to advance all projects". Earlier (Dec 3): "if we've identified something as central and not proven,
 > I think we can just keep working on it until we run into an answer."
 
-**Adopted (Dec 5, 03:06, Brennan: "Both"): axiom 6's tick part now rests on "a pull is a meeting with the neighbours".**
-**Narrowed (Dec 18, 2026, Brennan: "Narrow the flag"): the pull's straight-line part is proved (rounds 5 and 6); the
-three standard reading rules it used are derived in round 7 and came off the flag the same day (Brennan: "Take them
-off"); the flag stays only on building the pull from meetings, which round 8 derives from locality, own zero and no
+**Adopted (Dec 5): axiom 6's tick part now rests on "a pull is a meeting with the neighbours".**
+**Narrowed (Dec 18, 2026): the pull's straight-line part is proved (rounds 5 and 6); the
+three standard reading rules it used are derived in round 7 and came off the flag the same day; the flag stays only on building the pull from meetings, which round 8 derives from locality, own zero and no
 signalling on the pair (Dec 18, 2026); round 9 builds that last from a shared record (Dec 18, 2026); the flag came off
-the same day (Brennan: "Yes, it should come off"); round 10 derives that no signalling from locality (axiom 3a) and
+the same day; round 10 derives that no signalling from locality (axiom 3a) and
 counting by members, and round 11 does the same for the form of a reading, all but an empty slot reading nothing
-(Dec 18, 2026); that piece is now read into axiom 3a (Brennan: "Read it into 3a"); round 12 checks it on every dial: it holds
-when readings count the dial's steps.**
+(Dec 18, 2026); that piece is now read into axiom 3a; round 12 checks it on every dial: it holds
+when readings count the dial's steps; round 16 finds axiom 3b's direction (toward, not away) follows from a floor
+on the tick's kept quantity, which also fixes the strength at 1 on whole numbers (Dec 18, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -118,7 +118,7 @@ strength 1, splits the bump into two that ride the wall exactly. Right: strength
 
 ## Round 3: can "a pull is a meeting" be derived?
 
-> Coordinator relay, Dec 5, 04:12, after Brennan's "Both" to waiting on the clock flag: clear axiom 6's remaining flag
+> Coordinator relay, Dec 5, after Brennan's "Both" to waiting on the clock flag: clear axiom 6's remaining flag
 > on the clock part from the operation and existing axioms, in Lean, and ask before any axiom change. The "two-part
 > value" part of that flag was already settled in round 1; what's left is the reading that a pull is a meeting.
 
@@ -144,7 +144,7 @@ linear in the differences, which is the same open question as "rates or phases?"
 
 ## Round 4: rates or phases?
 
-> Coordinator relay, Dec 5, 04:23: take AXIOMS.md's open "rates or phases?" next, under Brennan's standing rule to keep
+> Coordinator relay, Dec 5, 04:23: take AXIOMS.md's open "rates or phases?" next, under the standing rule to keep
 > working on what's central and unproven: show from the operation and axioms 1 to 3 that axiom 3's agreement is linear
 > in the differences, or that it can't be.
 
@@ -202,11 +202,11 @@ On a plain tally it fails: a classical mix splits into its parts only one way, s
 forced. It needs the joint record of two cells, which axioms 2b and 7a to 7c already give as the product (C120, Lean),
 and a record with more than one way to split, which complex values have (steps 1 to 3 of the physics ledger). Building
 one steering pair on the product in Lean would make axiom 6's linearity a consequence of no signalling, and would let
-its flag be proposed for retirement, on Brennan's word.
+its flag be proposed for retirement, with the maintainer's approval.
 
 ## Round 6: steering built on two cells (Dec 17, 2026)
 
-> Brennan, Dec 17, 2026, on a call, to "Should the proof that could clear axiom 6's flag get started?": "Yes."
+> Brennan, Dec 17, 2026, to "Should the proof that could clear axiom 6's flag get started?": "Yes."
 
 **Result. Round 5's one assumption is now built. One shared record of two cells, read far away in two frames, leaves
 this cell in two collections with the same mix, and the displacements they carry are {c, c} and {c + 1, c − 1}. A
@@ -240,7 +240,7 @@ at one shared pair made it unnecessary.
 derive: a far reading along u leaves Φ u (the update after a reading), the displacement is a linear reading of the
 cell's mix (an expected value), and each member of a collection is pulled by its own reading. With them, the straight-line
 part of axiom 6's "a pull is a meeting" follows from *nothing outruns the wall*. Axiom 6's flag was narrowed to
-what is still unproven on Dec 18, 2026 (Brennan: "Narrow the flag"): the straight-line pull is listed as proved, and
+what is still unproven on Dec 18, 2026: the straight-line pull is listed as proved, and
 the build of a pull from meetings with the neighbours stays flagged with these three reading rules
 ([AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
@@ -423,7 +423,7 @@ assumption into locality, where it already lived; nothing new is assumed. Two th
 (a reading's total over a collection depends only on its mix) still assumes no signalling over every collection with
 that mix, not just the two far frames here. Deriving it the same way needs steering with larger far frames, so that
 every such collection is left by some far reading (Hughston, Jozsa and Wootters in general): round 11 takes that up. And moving
-axiom 6 from the axioms to a core result also waited on his yes (it moved Dec 18 as core result 2.11). On dial k it holds with readings counted in steps (round 12).
+axiom 6 from the axioms to a core result also waited for the maintainer's approval (it moved Dec 18 as core result 2.11). On dial k it holds with readings counted in steps (round 12).
 
 ## Round 11: the form of a reading from locality (Dec 18, 2026)
 
@@ -458,7 +458,7 @@ constant part. The reading that gives every record 1 totals 4 in both frames (`c
 yet reads 1 for one empty record against 0 for none, which have the same mix (`constant_reading_signals`). So G(0) = 0
 does not come from steering. A candidate: the far cell's values that share nothing with this cell are not an input
 either, so a far cell of two linked values reads here the same as one padded with two unlinked values; that gives
-G(0) = 0 at once (`unlinked_far_values_read_nothing`, `readingNoSignal_of_local_padded`). Brennan chose to read it
+G(0) = 0 at once (`unlinked_far_values_read_nothing`, `readingNoSignal_of_local_padded`). the maintainer chose to read it
 into locality (Dec 18, 2026: "Read it into 3a"), so axiom 3a is now read on records
 ([AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
@@ -469,11 +469,11 @@ into locality (Dec 18, 2026: "Read it into 3a"), so axiom 3a is now read on reco
 the record, counting by members (1b), and one small piece: an empty slot reads nothing. That piece is plain to state
 and does one job, and since Brennan's "Read it into 3a" it is part of locality read on records. So no signalling is
 no longer a separate assumption: axiom 6 rests on 2b, 3a and 1b, and it moved to the core results as 2.11 on
-Brennan's word (Dec 18, 2026: "Merge it"). On dial k it holds with readings counted in steps (round 12).
+the word (Dec 18, 2026: "Merge it"). On dial k it holds with readings counted in steps (round 12).
 
 ## Round 12: axiom 6 on every dial (Dec 18, 2026)
 
-> Brennan, Dec 18, 2026, on a call: "you just mentioned it hasn't been tested with the dial K, and I'm curious ... why
+> Brennan, Dec 18, 2026: "you just mentioned it hasn't been tested with the dial K, and I'm curious ... why
 > you mentioned that", then "Yeah, let's check it."
 
 **Result. The derivation holds on every dial, by one argument, as long as readings count the dial's own steps. On
@@ -499,7 +499,7 @@ even. Right: the signal a dial-k meeting shows between two collections with the 
     differences through their undo, no signalling with totals in steps, and the pull is the rest met with a value
     built by meetings of the two differences, on the dial's own operation. With the hypothesis stated as locality itself (axiom 3a, counted
     by members) instead of no signalling, it is one theorem, `pull_is_meeting_local_on`, the formal statement of core
-    result 2.11, which replaced axiom 6 (Dec 18, 2026, Brennan: "Merge it"). Plain whole numbers are one case
+    result 2.11, which replaced axiom 6 (Dec 18, 2026). Plain whole numbers are one case
     (`intSteps`); the dial-k multiples of a step are another.
 46. **Why steps and not values.** On dial k the values along a step are not evenly spaced: 0, a₁, a₂ are evenly
     spaced only when k·g² = 0 (`dialMultiple_evenly_spaced_iff`; on dial 2 with step 1 they are 0, 1, 4, 13). Round
@@ -519,7 +519,67 @@ same for every k.
 displacement and the totals count the dial's steps. Lean shows that is the only evenly spaced count; that round 6's
 reading must use the evenly spaced count is the reading, not yet a theorem. This also says something about the
 physics: on a dial with pair picks, a pull that sends no signal is linear in steps, the dial's log, not in values. Axiom 6
-moved to the core results as 2.11 the same day (Brennan: "Merge it").
+moved to the core results as 2.11 the same day.
+
+## Round 16: which way a pull points (axiom 3b, Dec 18, 2026)
+
+The question: axiom 3b says an update moves a point's zero toward its neighbours', not away. Can that direction be
+derived instead of assumed?
+
+**Result. Axiom 3b's direction, toward the neighbours and not away, follows from one thing: the tick keeps a quantity
+that has a floor (a cheapest state). On the checkerboard pattern the pull of round 8 moves the gap between the two
+values by gap' = (2 − 4n)·gap − gap_before, with the rest dropping out (`checker_gap_of_pull`). That recurrence keeps
+one quantity (`keptQ_kept`), and it has a floor exactly when 0 ≤ n ≤ 1 (`keptQ_floor_iff`, `floor_iff_strength`): a
+pull toward the neighbours and not past them. On whole numbers that leaves strength 0 (no pull) or 1
+(`floor_whole_strength`), and 1 is round 2's magic step, a wave that moves one cell per tick. So the floor fixes the
+strength too, with nothing tuned. Not derived from the axioms alone: the floor is still an assumption, the same kind
+as step 6's "one energy floor for every size of world".**
+
+![Left: one raised cell at rest, ticked with a pull toward the neighbours (strength 1: a wave moving one cell per
+tick, sizes stay small) and with a push (strength −1: sizes 3, 13, 63, 321 and on). Middle: the kept quantity at the
+two test pairs, 4n and 4 − 4n; both are at or above zero only for 0 ≤ n ≤ 1. Right: the gap of a start one apart by
+tick, on a log scale: a push and an overshoot double every tick, strengths 0 and 1 grow by one](figures/which_way.png)
+
+47. **What 3b says, and what was left.** Round 8 fixed the pull's form: the frame's rest plus n times
+    (l − x) + (r − x) (`mirror_equal_strength`). Axiom 3b adds only the sign: toward, n > 0. The axiom review
+    guessed this might come from step 6's energy floor, untested.
+    *Equation:* P(x, l, r) = w + n·((l − x) + (r − x)). *Picture:* each cell is tied to its two neighbours by a
+    spring of strength n; n > 0 pulls it toward them, n < 0 pushes it away.
+48. **A pattern that keeps its shape.** Put two values X and Y alternating along the line, or round any ring with an
+    even number of cells. Each X cell's neighbours are both Y, so the tick next = 2·now − before + pull keeps the
+    pattern, and the rest w moves both values alike and drops out of their gap (`checker_gap_of_pull`).
+    *Equation:* gap' = (2 − 4n)·gap − gap_before. *Picture:* the whole line folds onto two cells; only the height of
+    the zigzag matters.
+49. **The kept quantity.** Along that recurrence the quantity a² + b² − c·a·b, with a the gap now and b the gap
+    before and c = 2 − 4n, is the same every tick (`keptQ_kept`). On the pattern it is twice the tick's kept quantity:
+    the motion squared plus n times the stretch at two ticks.
+    *Equation:* keptQ(g₂, g₁) = keptQ(g₁, g₀). *Picture:* the point (gap now, gap before) moves on one level curve
+    of a fixed bowl or saddle.
+50. **When it has a floor.** The quantity never goes below zero exactly when −2 ≤ c ≤ 2 (`keptQ_floor_iff`): the pairs
+    (1, 1) and (1, −1) find the edges, and inside them 4·keptQ = (2 − c)(a + b)² + (2 + c)(a − b)², two squares with
+    weights at or above zero. With c = 2 − 4n that is 0 ≤ n ≤ 1 (`floor_iff_strength`).
+    *Equation:* 4n ≥ 0 and 4 − 4n ≥ 0. *Picture:* the level curves are ellipses (a bowl with a bottom) for
+    0 < n < 1 and hyperbolas (a saddle with no bottom) outside.
+51. **No floor, runaway.** For a push (n < 0) or an overshoot (n ≥ 2), every bound has states below it
+    (`keptQ_no_floor`), and a gap one apart at least doubles every tick (`gap_doubles`, `off_strength_runs_away`;
+    the overshoot read with every other sign flipped, `gapRec_flip`).
+    *Equation:* 2·g(t + 1) ≤ g(t + 2). *Picture:* on the saddle the point slides down an arm forever.
+52. **The strength, untuned.** On whole numbers a floor leaves n = 0 or n = 1 (`floor_whole_strength`). n = 0 is no
+    pull, the neighbours never meet. n = 1 is the magic step of round 2: a wave moves exactly one cell per tick. So
+    "zeros tend to agree" (some pull) plus the floor gives strength 1, not a chosen number.
+
+**Miss kept.** At n = 1 the floor is reached but not strictly: the kept quantity is (a + b)² (`keptQ_magic`), zero
+whenever the gap just flips sign, so the zigzag can grow by one a tick (1, −2, 3, −4) at no cost
+(`magic_gap_grows`); the same slow growth shows at n = 0. A floor does not stop every growth, only the runaway.
+
+**What it still rests on, and what it could become.** This derives the direction from a floor; it does not derive the
+floor. The test is on the checkerboard pattern, which every even ring and the endless line have, so a floor for the
+tick on every such world needs 0 ≤ n ≤ 1; that the floor then holds on every ring for those n (the whole ring's
+kept quantity) is the standard leapfrog result, not proved here. The proof is on dial 0 counts; counted in steps the
+recurrence is the same (round 12), not re-proved. Two ways forward: replace 3b's "toward" by "the tick keeps a
+quantity with a floor", one assumption doing 3b's job and step 6's (mass ≥ 0), if the two floors are shown to be the
+same; or derive the floor itself. With fractions for n the floor allows the whole range 0 ≤ n ≤ 1, so the strength
+is pinned only on whole numbers.
 
 ## What it means
 
@@ -533,7 +593,7 @@ own zero builds the displacement as the one thing a tick may read, and meetings 
 The one new reading is that **a pull is a meeting of a cell with its neighbours**. Nothing forces that: a cubic pull
 and sine sync keep every rule tried here except it (round 3). Round 8 (Dec 18, 2026) found what does force it: own zero together with no signalling on the pair of differences a
 cell reads, which rules out the cross term that slips past every rule taken one at a time; round 9 builds that no signalling from one shared record of the two neighbours and a far cell. It is the natural reading once axiom 7 says cells combine only by meeting, so
-Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
+The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
 ## Assumptions
 
@@ -571,6 +631,10 @@ Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS
 - Section O: values counted in steps (a bijection to the whole numbers carrying the operation to adding); on dial k
   the multiples of one step g with 1 + k·g not 0, 1 or −1; negative multiples checked with exact fractions only;
   readings and totals count steps (round 6's evenly spaced reading, argued, not a theorem).
+- Section P: whole numbers on dial 0; round 8's pull (own zero, no signal on the pair, the mirror); the tick
+  next = 2·now − before + pull (round 1); the checkerboard pattern (an even ring or the endless line). The floor of
+  the kept quantity is assumed, not derived; that it is the whole ring's energy is the standard leapfrog result, not
+  proved here; step counts on dial k are argued from round 12, not re-proved.
 - Modelling readings: a pull on a cell is its meeting with its neighbours' displacements, built by the operation
   (round 2); a frame's history entries share the frame's zero (axiom 2 on a record, as in C120); the frame's
   zero of rate is its own too (axiom 2 on the step); a tick reads only the last two entries (C113).
@@ -612,12 +676,15 @@ to rule 2, and the miss that steering can't see a reading's constant part. Known
 variable 1 + k·a turns a + b + k·a·b into multiplication (the repo's own C-level fact, standard for this operation);
 transport of structure along an isomorphism (standard). Ours: the core-Lean, choice-free proof that the derivation
 holds on every dial with totals in steps, and the miss that the dial-k meeting is the cross term when totals add
-values.
+values. Known (round 16): the leapfrog wave equation keeps an energy and is stable only for Courant number squared
+between 0 and 1, the CFL condition (Courant, Friedrichs and Lewy 1928); an attractive coupling is the stable sign
+(standard). Ours: reading the stable sign as axiom 3b's direction, the core-Lean, choice-free proof on the
+checkerboard gap, and that on whole numbers the floor pins the strength at the magic step.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py). Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py). Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
@@ -628,4 +695,6 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
 - A. M. Gleason, "Measures on the closed subspaces of a Hilbert space", J. Math. Mech. 6 (1957) 885.
 - P. Busch, "Quantum states and generalized observables: a simple proof of Gleason's theorem", Phys. Rev. Lett. 91
   (2003) 120403.
+- R. Courant, K. Friedrichs and H. Lewy, "Über die partiellen Differenzengleichungen der mathematischen Physik",
+  Math. Ann. 100 (1928) 32.
 - 4.4.29.18 (clock sync: only rate sync slows clocks), 4.4.29.32.1.2 (C119), 4.4.29.32.1.3 (C120), 6.2.9.3.1.1 (C113) and 0.4.4.1 (C115) in this repo.

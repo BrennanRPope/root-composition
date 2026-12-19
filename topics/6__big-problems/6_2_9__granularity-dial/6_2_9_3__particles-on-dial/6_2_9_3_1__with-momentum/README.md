@@ -8,9 +8,9 @@
 > keeps a rate of turning, and sync pulls on that rate; "loss" is how fast the rates fade (γ); "motion" is the mean
 > squared rate per cell. See [NAMING-COLLISIONS.md](../../../../../docs/NAMING-COLLISIONS.md).
 
-**open (Dec 2, 2026).** Written as the journey, misses included. A test first; afterwards Brennan added "the log reads its last x entries" to the axioms as **axiom 5, flagged** as a patch (Dec 2, 01:05; [AXIOMS.md](../../../../../docs/AXIOMS.md)), so momentum (x = 2) is now unproven, not derived.
+**open (Dec 2, 2026).** Written as the journey, misses included. A test first; afterwards the maintainer added "the log reads its last x entries" to the axioms as **axiom 5, flagged** as a patch (Dec 2, 01:05; [AXIOMS.md](../../../../../docs/AXIOMS.md)), so momentum (x = 2) is now unproven, not derived.
 
-Asked for by Brennan (Dec 2, after 6.2.9.3 found that sync alone sticks particles to the grain): "Add momentum". Then:
+The question: "Add momentum". Then:
 "this may be another thing we need to add to the axioms", and "before you just add it, I just was saying maybe."
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **10 of 10 pass** in under a second (they
@@ -95,8 +95,8 @@ Partly, as a reading, not a derivation. Written out step by step, the momentum r
 exactly (check L1 reproduces the momentum run to 3 × 10⁻¹¹). That is the log reading its last **two** entries: the
 step it just took is carried forward, scaled by μ. Plain sync is μ = 0, the log reading only its last entry. So momentum
 is a memory dial on the log, from forgetting the last step (μ = 0, plain sync) to keeping it whole (μ = 1, no loss). The
-append-only log already holds the last step, so the question for Brennan is whether the update should read one entry or
-two. Nothing here derives that choice from the operation. Brennan's answer (Dec 2, 01:05): "Yes please add the read the
+append-only log already holds the last step, so the question for the maintainer is whether the update should read one entry or
+two. Nothing here derives that choice from the operation. the answer (Dec 2): "Yes please add the read the
 last x entries as flagged axiom". It is now axiom 5, flagged as a patch: x = 1 is plain sync, x = 2 is momentum, and
 what x = 3 or more would add is an open question on [AXIOMS.md](../../../../../docs/AXIOMS.md) (section 5), untested.
 

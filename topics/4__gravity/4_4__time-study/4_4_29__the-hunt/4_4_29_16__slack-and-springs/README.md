@@ -10,7 +10,7 @@
 
 ## What the checks found (one-time run, saved)
 
-`checks.py` runs K1 to K5 in about 50 s. 9 of 10 pass. Numerical checks are one-time runs, not CI (Brennan, Dec 1).
+`checks.py` runs K1 to K5 in about 50 s. 9 of 10 pass. Numerical checks are one-time runs, not CI.
 
 | | Question | What came out |
 |---|---|---|

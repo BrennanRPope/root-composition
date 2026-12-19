@@ -19,7 +19,7 @@
    barely once its spectrum is steep enough. When the flow reaches the slowest local sound, local walls open and no
    smooth dial exists (example 3).
 
-Brennan's words (voice call, Nov 29): "a lens that we can provide that allows anyone to take the environment and twist
+the words (voice call, Nov 29): "a lens that we can provide that allows anyone to take the environment and twist
 it and turn it and treat it as a fluid, and then standard math works on top of the environment and gets translated to
 whatever it looks like ... I'm not trying to do a hypothesis. I'm more just wanting to build a tool."
 

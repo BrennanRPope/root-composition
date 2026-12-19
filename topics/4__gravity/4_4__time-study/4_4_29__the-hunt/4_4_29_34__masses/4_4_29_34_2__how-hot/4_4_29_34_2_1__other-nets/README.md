@@ -10,7 +10,7 @@
 
 ## A miss first
 
-The cubic grid of the critical-point pages (4.4.29.33 onward) was a choice made for convenience, not something the axioms ask for. The axioms page fixes no shape for the net; axiom 4 says a neighbour is a thread in the log, not a place; and Brennan's hunch since Nov 30 is that spacetime's cells look random with determinism underneath ([INTUITIONS](../../../../../../../docs/INTUITIONS.md), and [4.4.27](../../../../4_4_27__random-cells/README.md)). So C91's near-miss was read on the wrong kind of net. This page reads it on random ones.
+The cubic grid of the critical-point pages (4.4.29.33 onward) was a choice made for convenience, not something the axioms ask for. The axioms page fixes no shape for the net; axiom 4 says a neighbour is a thread in the log, not a place; and the working conjecture since Nov 30 is that spacetime's cells look random with determinism underneath ([INTUITIONS](../../../../../../../docs/INTUITIONS.md), and [4.4.27](../../../../4_4_27__random-cells/README.md)). So C91's near-miss was read on the wrong kind of net. This page reads it on random ones.
 
 ## The journey
 
@@ -42,7 +42,7 @@ The random net with no knob lands well below its point, on the agreeing side. Tw
 ## What it means
 
 - The near-miss of C91 is closed: it was the cubic grid's. On random 3D nets nothing puts the clock net at its critical point, so the in-between scale masses would need stays unset (C90).
-- Brennan's two new hunches came out cleanly. A brain-like net with long links that sync is not a 3D space; it is a small world, where everything is a few links from everything. Reading the long links as entanglement, as axiom 4 does, keeps the net 3D and keeps the clocks' heat unchanged, which is what entanglement should do: link two places without sending anything.
+- the two new hunches came out cleanly. A brain-like net with long links that sync is not a 3D space; it is a small world, where everything is a few links from everything. Reading the long links as entanglement, as axiom 4 does, keeps the net 3D and keeps the clocks' heat unchanged, which is what entanglement should do: link two places without sending anything.
 - This page changes no axiom and no core result.
 
 ## Raw or unproven

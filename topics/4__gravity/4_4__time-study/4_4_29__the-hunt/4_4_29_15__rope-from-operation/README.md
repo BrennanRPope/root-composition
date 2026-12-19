@@ -22,7 +22,7 @@ A lead, untested: the dial k = i commutes with the first coil and anticommutes w
 
 ## What the checks found (one-time run, saved)
 
-`checks.py` is run once by hand and its output is saved (Brennan, Dec 1: numerical checks are one-time runs, not CI). All five pass.
+`checks.py` is run once by hand and its output is saved. All five pass.
 
 | | Question | What came out |
 |---|---|---|
@@ -39,9 +39,9 @@ A lead, untested: the dial k = i commutes with the first coil and anticommutes w
 - **Colour needs three equal directions.** On a square grid, any direction rule splits the three colour slots into one plus two. Three locked, equal colours need three equivalent directions: a triangular grid in 2D, or the triple helix's three strands in 3D. The 3D quark run should test exactly this.
 - **Shared arms are real but aren't colour.** The stretchy coil merges into one dip for all three tangles. 4.4.29.11 still found the odd strand's three places to be one state turned, so sharing arms doesn't make colour on its own.
 
-## Brennan's question: should any of this go into the axioms?
+## a follow-up question: should any of this go into the axioms?
 
-Brennan asked to be asked. These are questions for him, not changes made:
+The maintainer asked to be asked. These are questions for him, not changes made:
 
 1. **Points set their own zero of turn (local turns). Decided, Dec 1, 20:08: folded in.** Brennan: "let's move it to local uh, local turns. And no shared clocks. But a synchronization process that that tends for them to be shared", then "it tends for them to be the same, not shared." So the link turn is now derived from the axioms (local clocks), and the operation states a sync process whose form is still open. [docs/AXIOMS.md](../../../../../docs/AXIOMS.md) has the operation as it now stands; [4.4.29.18](../4_4_29_18__clock-sync/README.md) tests the sync.
 2. ~~The operation runs on quaternions.~~ Not a new fold: Brennan pointed out (20:03) that the operation already runs on quaternions. The [law at levels page (0.4.4)](../../../../0__trunk/0_4_4__operation-at-levels/README.md) runs it unchanged on reals, complex numbers, quaternions, matrices and tensors, and finds the half turn (spin ½) there. So the second coil follows from the axioms as it stands, at its quaternion level. What is still thin is the proving: Base's Lean definition is over commuting numbers, 0.4.4's quaternion results are numerical checks, and the two-coil facts here are proved with quaternions written as pairs of coils.

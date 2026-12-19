@@ -8,7 +8,7 @@
 
 **open (Dec 1, 2026).** Written as the journey, misses included.
 
-Asked for by Brennan (Dec 1): "Run 3D turbulence." This answered the next step named on 6.2.9.1: a bigger run on 3D
+The question: "Run 3D turbulence." This answered the next step named on 6.2.9.1: a bigger run on 3D
 turbulence, to see whether the rule found in 2D (a coarse view misses its start by its drops added in squares) still
 holds where the flow really cascades.
 

@@ -6,10 +6,10 @@
 
 **Nov 26 2026.** Part of Root Composition Theory (repo: root-composition), then called Affine Composition Theory.
 
-**Update (Dec 1, 2026): renamed Root Composition.** Brennan renamed the theory Root Composition and the repo root-composition. The Nov 26 decision below is kept as the record; the README says why the new name fits (a root is what things grow from, and the operation's half-step is a functional square root).
+**Update (Dec 1, 2026): renamed Root Composition.** the maintainer renamed the theory Root Composition and the repo root-composition. The Nov 26 decision below is kept as the record; the README says why the new name fits (a root is what things grow from, and the operation's half-step is a functional square root).
 
-**Decision (Nov 26, 2026): Brennan picked Affine Composition Theory** ("Affine composition theory."). It replaces the interim name Hypercube Composition Theory (Nov 25), which replaced Fused Hyperoperation Algebra. Then, the same day, to keep "fused": Fused Hyperoperation Algebra stays as its own layer, and the theory is built on it (`LAYERS.md`).
-Asked for by Brennan on a voice call: "hypercube doesn't work anymore because we have hyper shapes now, both round ones and pointy ones." He said yes to looking for a name, and asked: "do we still feel like composition, the order of composition, is a key part of this theory?"
+**Decision (Nov 26, 2026): the maintainer picked Affine Composition Theory** ("Affine composition theory."). It replaces the interim name Hypercube Composition Theory (Nov 25), which replaced Fused Hyperoperation Algebra. Then, the same day, to keep "fused": Fused Hyperoperation Algebra stays as its own layer, and the theory is built on it (`LAYERS.md`).
+The question: "hypercube doesn't work anymore because we have hyper shapes now, both round ones and pointy ones." He said yes to looking for a name, and asked: "do we still feel like composition, the order of composition, is a key part of this theory?"
 Prose across the topic folders said Affine Composition Theory from Nov 26 (Root Composition Theory since Dec 1). The repo name, CITATION.cff and .zenodo.json were unchanged then; they now carry the Dec 1 name.
 Builds on `names-review/THEORY-NAME.md` (the Nov 25 interim-name review, not repeated), `affine-names/`, `affine-sphere/`, `conics/`, `order-dial/`, `shape-dial-survey/`, `named-functions/`.
 Checks: `checks.py` → `checks_output.txt` (4 of 4, sympy exact). Pictures: `figures.py`.

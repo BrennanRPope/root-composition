@@ -20,7 +20,7 @@
 
 ## Ours vs known
 - Known: the matrix identities themselves (commutator and anticommutator of Pauli matrices).
-- Ours: reading them through the operation. The anticommuting sign is where the operation's order effect is largest and where order-averaging lands on k = 0. That ties to round 11, where averaging over phases could only land on k = 0, and to Brennan's idea that averaging is what makes the classical world k = 0.
+- Ours: reading them through the operation. The anticommuting sign is where the operation's order effect is largest and where order-averaging lands on k = 0. That ties to round 11, where averaging over phases could only land on k = 0, and to the idea that averaging is what makes the classical world k = 0.
 - Background: another thread on this project (bridges-study/flow-from-law, DRAFT) found that with k = 1 on spin matrices, the order picks Kerr's flow or its time-reversed twin.
 
 ## Correction

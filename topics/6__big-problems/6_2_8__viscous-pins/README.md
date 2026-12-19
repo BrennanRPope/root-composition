@@ -7,7 +7,7 @@
 
 **open (Nov 30, 2026).** Written as the journey, in the order the work happened, misses included.
 
-Asked for by Brennan on the Nov 30 call, right after [6.2.7](../6_2_7__vortex-pins/README.md): "using the trick of
+right after [6.2.7](../6_2_7__vortex-pins/README.md): "using the trick of
 putting polar coordinates on the vortices can we use that same trick to look at navier stokes". Later on the same call
 he widened it: "having a new polar coordinate on each vortex means that we need a way to have a life cycle of a
 coordinate system. Because anytime a vortex gets created, it needs a new coordinate system. And each time a vortex goes
@@ -263,7 +263,7 @@ theorem (Gallay 2011, for weak viscosity). The single Oseen vortex attracts all 
 Zomorodian 2002; Carr, Snoeyink and Axen 2003). Vortex counts falling as vortices merge in decaying 2D turbulence follow a
 power law (Carnevale et al. 1991). Weak vortices stripped by strong ones: Legras and Dritschel (1993).
 
-## 9. Brennan's reverse Wick: the quantum bridges
+## 9. the reverse Wick: the quantum bridges
 
 ![Quantum bridges](figures/6-quantum-bridges.png)
 
@@ -306,13 +306,13 @@ part way, a partial Wick angle, and keeps vortices with dissipation (Aranson and
 does the same for superfluids (Choi, Morgan and Burnett 1998); quantum turbulence reproduces Kolmogorov's spectrum at
 large scales (Nore, Abid and Brachet 1997); "Schrödinger's smoke" (Chern et al. 2016) simulates incompressible inviscid
 flow with a two-component ψ; and a hydrodynamic Schrödinger equation adds viscosity-like terms by hand (Meng and Yang
-2023). None of them derives Navier–Stokes. Brennan's instinct that 3D flow might come "from something in quantum" is
+2023). None of them derives Navier–Stokes. the instinct that 3D flow might come "from something in quantum" is
 the same idea those papers chase. This page says where the gap is: the partial Wick angle that keeps vortices loses
 real-valued spin, and the one that gets viscosity loses vortices.
 
 ## 10. Round 2: Brennan asks how vortices deform each other
 
-After round 1, Brennan said he wouldn't assume vortices stay round: "It's more the question of it's being able to
+After round 1, the maintainer said he wouldn't assume vortices stay round: "It's more the question of it's being able to
 understand how they deform each other", like per-object collision physics in a 3D game. He added that they "would
 squash each other in different ways depending on which direction that they ran into each other ... from orthogonal to
 almost parallel ... spinning in different directions", and that it "might be pinching it" too, not only turning into an
@@ -361,7 +361,7 @@ every ring one grid step wide (figure 7b, H3 to H5):
 Three things stand out. The shift mode (m = 1) is what fixes the merger: the two cores go lopsided toward each other,
 and an oval per ring alone leaves 11% (a second miss, kept: we expected the ovals to carry it). After the merge the error
 is the radial profile, not the shape: the round chart with the measured profile is under 3% while the round Gaussian
-stays at 11% (H4). Brennan's pinches (m = 3, 4) add little to a merger, but a weak vortex being stripped needs them and
+stays at 11% (H4). the pinches (m = 3, 4) add little to a merger, but a weak vortex being stripped needs them and
 more: at 4 : 1, m ≤ 4 leaves 5% and m ≤ 8 halves it (H5; the filaments). The cost column is honest: past one oval
 these steps are measurements of how much shape there is, not compact charts.
 
@@ -409,7 +409,7 @@ merge adds generators; it is not a product of two charts, and nothing about the 
 
 **Past affine there is no finite family.** Affine vector fields close under the bracket; quadratic ones bracket into
 cubic ones (G4), and so on up. The maps that keep area form one infinite-dimensional group (Arnold 1966, the group whose
-geodesics are the 2D Euler flows). So Brennan's pinches are real, but they do not compose in a finite way: each step up
+geodesics are the 2D Euler flows). So the pinches are real, but they do not compose in a finite way: each step up
 the ladder brings the next. That is a bound on how far the operation's letters reach in fluid charts: turn and scale (m), plus
 one conjugate slope (n) for a stretch, and no further in closed form.
 

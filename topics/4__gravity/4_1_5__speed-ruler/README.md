@@ -1,6 +1,6 @@
 # The speed ruler: from a clock and a ruler read as one value (Dec 6, 2026)
 
-**Tree [4.1.5-S](../../../docs/TREE.md)** · solid · 4 Gravity and spacetime › 4.1 Special relativity · a core result since Dec 6, 06:20, when Brennan widened axiom 2 (see "What it rests on") · claim C122 · also at [0.4.4.1](../../0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md) (number jobs) · names: [collisions](../../../docs/NAMING-COLLISIONS.md)
+**Tree [4.1.5-S](../../../docs/TREE.md)** · solid · 4 Gravity and spacetime › 4.1 Special relativity · a core result since Dec 6, when the maintainer widened axiom 2 (see "What it rests on") · claim C122 · also at [0.4.4.1](../../0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md) (number jobs) · names: [collisions](../../../docs/NAMING-COLLISIONS.md)
 
 Question (Dec 6, 2026): can the speed ruler be derived from the axioms, so that the first speed check (Reality Check
 target L1) can count? It would be a new core result.

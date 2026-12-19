@@ -4,7 +4,7 @@
 
 > **Names:** some words or symbols on this page (⊕, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Nov 27 2026. Not versioned, not proved in Lean. Asked for by Brennan: "I'd like to take a look at torsion" / "That might be a new dial or a derived property". Builds on forces round 28 (S4), round 25 (K1), `why-i/kappa-poincare/` (K5b), `order-dial/` §3 and the dial audit. Checks: `checks.py` → `checks_output.txt` (**8 / 8 pass**; exact sympy where marked, numeric elsewhere), results in `results.json`. Pictures: `figures.py` → `figures/t1`–`t3`. Colour key: **green = the operation's sphere sum (f = 1), orange = plain products and the operation's chains (f = 0, 2), blue = curvature, grey dashed = torsion, purple = Einstein–Cartan, red = measured bounds.***
+*Nov 27 2026. Not versioned, not proved in Lean. The question: "I'd like to take a look at torsion" / "That might be a new dial or a derived property". Builds on forces round 28 (S4), round 25 (K1), `why-i/kappa-poincare/` (K5b), `order-dial/` §3 and the dial audit. Checks: `checks.py` → `checks_output.txt` (**8 / 8 pass**; exact sympy where marked, numeric elsewhere), results in `results.json`. Pictures: `figures.py` → `figures/t1`–`t3`. Colour key: **green = the operation's sphere sum (f = 1), orange = plain products and the operation's chains (f = 0, 2), blue = curvature, grey dashed = torsion, purple = Einstein–Cartan, red = measured bounds.***
 
 ## Verdict first
 
@@ -85,9 +85,9 @@
 
 The prior-art audit (`../../4__gravity/4_2_5__forces-as-curvature/prior-art-audit/README.md`) already places the one-law physics programme in print (Nesterov and Sabinin 2000) and notes that relative locality reads torsion off a composition law. Nothing here changes that: this page sorts where the theory's torsion sits, and none of it is new physics.
 
-## For the dial map (Brennan's call)
+## For the dial map
 
-At Brennan's word (Nov 27), `DERIVED-DIALS.md` gained one row: **torsion: derived. The operation's order gap at second order; zero where inputs commute, k × bracket on chains, zero on the sphere sum; its continuous form is the order-dial mutation λ = 1 − f/2.**
+At the word (Nov 27), `DERIVED-DIALS.md` gained one row: **torsion: derived. The operation's order gap at second order; zero where inputs commute, k × bracket on chains, zero on the sphere sum; its continuous form is the order-dial mutation λ = 1 − f/2.**
 
 ## What this doesn't do
 

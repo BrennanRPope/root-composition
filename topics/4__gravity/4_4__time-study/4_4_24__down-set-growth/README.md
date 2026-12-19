@@ -2,9 +2,9 @@
 
 **Tree [4.4.24-O](../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study · also at 1.4 (the power set dials) · follows [4.4.19](../4_4_19__append-only-log/) to [4.4.22](../4_4_22__written-dial/) and [1.4.6](../../../1__dials/1_4_6__fractional-powerset-dials/)
 
-> **Brought onto main Dec 2, 2026.** Written Dec 1 on a side branch and kept there until the tidy-up (Brennan, Dec 2: "making sure we have the old work off the old branches"). Since then [C88 and C96](../../../../docs/AXIOMS.md) made the order-free reading exact: the scalar operation is the order-free slice of straight-line maps, and the full maps, where order matters, stay in the theory. So where this page says "the operation is the rule for what is not ordered", read the scalar operation; stacking by lines y = mx + b is the part where order matters.
+> **Brought onto main Dec 2, 2026.** Written Dec 1 on a side branch and kept there until the tidy-up. Since then [C88 and C96](../../../../docs/AXIOMS.md) made the order-free reading exact: the scalar operation is the order-free slice of straight-line maps, and the full maps, where order matters, stay in the theory. So where this page says "the operation is the rule for what is not ordered", read the scalar operation; stacking by lines y = mx + b is the part where order matters.
 
-> **Names:** "partial power set" is Brennan's phrase for a slice of all subsets; here it is made exact as the
+> **Names:** "partial power set" is the phrase for a slice of all subsets; here it is made exact as the
 > **down-sets** of an order (order ideals; Rideout and Sorkin's **partial stems**). It is not the *fractional* power set
 > of [1.4.5](../../../1__dials/1_4_5__fractional-powerset/), a size between X and P(X). "Log" is the append-only record of
 > [4.4.19](../4_4_19__append-only-log/), not a logarithm. "Dust universe" is Rideout and Sorkin's name for growth where
@@ -12,7 +12,7 @@
 
 ![A five-element causal set and its partial power set: the 9 down-sets among its 32 subsets, the past cones in orange, and one birth order as a path up](figures/ps1_the_partial_power_set.png)
 
-**Status: open.** Dec 1, 2026. Asked by Brennan on a voice call, then sharpened three times while the work ran, and
+**Status: open.** Dec 1, 2026. then sharpened three times while the work ran, and
 followed by a second round on short seeds (Step 7). Checks: [`checks.py`](checks.py) (tools in [`causets.py`](causets.py))
 → [`checks_output.txt`](checks_output.txt), **11 of 11 pass**, about 0.5 seconds, exact fractions and integers; and
 [`checks_seed.py`](checks_seed.py) (tools in [`seedlib.py`](seedlib.py)) → [`checks_seed_output.txt`](checks_seed_output.txt),
@@ -32,7 +32,7 @@ the writer passes every test we ran once its seed holds at least as many bits as
 and 16 bits is enough for 65,000). The grown causal sets are weaker tests still: only the 8-bit seed is caught every time. With
 the seed as switches that pick the rule, **the number of switches doesn't matter: zero switches already pass**, if every
 piece multiplies and the state is big enough; any switch that can fire the dial-0 piece (adding without multiplying)
-fails. Brennan's iterative search settled in three passes and its "closest fit" turned out to be luck: on a fresh
+fails. the iterative search settled in three passes and its "closest fit" turned out to be luck: on a fresh
 reference it is no closer than any other random-looking stream. So the exact match of Step 5 needs a seed as big as the
 growth, but passing every test needs only a seed big enough not to repeat. That is a weaker kind of agreement, and
 Step 7 says how much weaker.
@@ -67,7 +67,7 @@ to be chaotic, and inside their own rules the only growth that is deterministic 
    transitive percolation.
 6. **Bound: no determinism in the bare order (G2).** In their family the only growth with no chance in it is their
    "dust universe", where nothing is ever related. A chain needs p → 1 and is never reached.
-7. **Brennan's reading works, exactly (W1, proved in Lean).** A writer made of the maps y = px and y = (1 − p)x + p, run
+7. **the reading works, exactly (W1, proved in Lean).** A writer made of the maps y = px and y = (1 − p)x + p, run
    from one seed, writes transitive percolation exactly. So their covariance and Bell causality hold for it exactly:
    their dice can be a deterministic log seen from above.
 8. **The price (W2, W3).** The seed is spent, never saved: n elements use n(n − 1)/2 digits, the full entropy of the
@@ -88,7 +88,7 @@ one picture.
 
 ## How it came up
 
-On the call, after causal sets came up, Brennan said (recorded): "that actually kind of ties back to that power set uh,
+On the call, after causal sets came up, the maintainer said (recorded): "that actually kind of ties back to that power set uh,
 partial power set idea we were looking at earlier ... the power set of everything is like this one power set and then
 the power set of these two particles might be its own ... if you start thinking about reality in terms of power sets and
 where to draw the line between sets ... that kind of yields some functions we might be able to have for this uh,
@@ -250,7 +250,7 @@ cannot live in the bare order under their rules. If it is there, it must be hidd
 
 ![A writer made of lines y = mx + b splits the seed interval at each step, link or no link, with widths p^links (1 − p)^gaps; chaotic sources pass for the dice and regular ones fail](figures/ps3_the_writer_under_the_dice.png)
 
-Brennan's reframing is the right test: is their random rule the coarse view of a deterministic one?
+the reframing is the right test: is their random rule the coarse view of a deterministic one?
 
 **It can be, exactly (W1).** Take one seed, a point x in [0, 1). To decide each link, look at x: if x < p, write a link
 and move x to x/p; otherwise write no link and move x to (x − p)/(1 − p). Both moves are lines y = mx + b. The seeds that
@@ -263,7 +263,7 @@ Because the chances are theirs, general covariance and Bell causality hold for t
 
 **But it is easy, and that is the catch.** Any random rule can be written this way: every probability law is a
 deterministic function of an evenly spread seed (the inverse-transform construction; for coin flips, the binary digits
-of the seed). So W1 shows Brennan's picture is *consistent* with Rideout and Sorkin, not that it is better. Two facts
+of the seed). So W1 shows the picture is *consistent* with Rideout and Sorkin, not that it is better. Two facts
 make the cost concrete:
 
 - **The seed is spent, never saved (W3).** The n-th element reads n − 1 fresh digits, so n elements use n(n − 1)/2
@@ -278,7 +278,7 @@ make the cost concrete:
 
 The √2 result is the interesting one: a *short* rule with a *simple* seed passes every test we ran. But whether the
 digits of √2 behave like coin flips forever (whether √2 is normal) is a famous open problem, so this stays a numerical
-observation. It is Brennan's digits-of-π picture from 4.4.19 (new information fixed by a rule but not known until it is
+observation. It is the digits-of-π picture from 4.4.19 (new information fixed by a rule but not known until it is
 worked out) in a testable form.
 
 **Bell's theorem is not in the way here.** Rideout and Sorkin's growth is classical, and any classical random model has a
@@ -289,7 +289,7 @@ theory), so the picture is not ruled out, but a quantum version is untried.
 
 ### Step 6: two small tools for the toolkit (T1, T2)
 
-Brennan hoped the partial power set would give functions for the toolkit. Two came out, both known math, both small:
+The maintainer hoped the partial power set would give functions for the toolkit. Two came out, both known math, both small:
 
 - **Which coefficients a two-variable jet may keep (T1).** The jet solver (page 7.2.9, on its own branch, not yet on main)
   works in one variable. In two, a truncated jet keeps some set of coefficients x^i y^j. It stays an algebra closed under
@@ -309,7 +309,7 @@ summaries.
 
 ![Left: the share of seeds that pass all six tests, by seed size and by how many bits are read; the edge follows w = log2(bits read). Middle: the grown causal sets catch only the 8-bit seed. Right: with the seed as switches, passing depends on the pieces and the state, not on how many switches](figures/ps4_how_big_a_seed.png)
 
-Step 5's writer matched Rideout and Sorkin exactly, but its seed was as big as everything it grew. Brennan's stance is
+Step 5's writer matched Rideout and Sorkin exactly, but its seed was as big as everything it grew. the stance is
 weaker and more practical: randomness only has to be good enough to pass every test. That can be tested directly.
 
 **The operation's step is a seeded random-number generator (Q1, Q2).** Run the operation on whole numbers mod 2^w: x ← a ∘ₖ x =
@@ -365,7 +365,7 @@ So the answer to "how few switches" is none. Looking random comes from the rule 
 in the state (at least log₂ of what is read). The switches choose *which* random-looking universe, and their number is
 the number of universes, as Brennan put it: how many different possibilities you want.
 
-**Brennan's iterative search (Figure 5).** Score each setting by how far its seven causal-set statistics sit from the
+**the iterative search (Figure 5).** Score each setting by how far its seven causal-set statistics sit from the
 reference's (a χ² over the seven means; two independent random-looking streams score between 2 and 16.5, typically
 about 7). Pass 1 scored 33 settings: number seeds of 8 to 64 bits and switch words of 1 to 3 switches, including the
 dial-0 pieces and small states. Each later pass scored the neighbours of the four closest (size up or down, the next

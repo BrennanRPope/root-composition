@@ -2,7 +2,7 @@
 
 **Tree [9.2.5.1-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · round 1 of [9.2.5](../README.md) · draft catalogue · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
-*Dec 10, 2026.* Brennan, on a call: "let's look at ... some of the functional languages and the SQL, and then also
+*Dec 10, 2026.* Brennan: "let's look at ... some of the functional languages and the SQL, and then also
 the graphing languages, the shader languages, to ... compile a list of possible operations that might be useful in
 proofs." About graphics: "We could at least look to those for inspiration as far as the set of operations that might
 be useful." And the reason: "what I'm trying to do is ... use some of the applied mathematics work that's already been
@@ -10,17 +10,16 @@ done in the world, come back to pure mathematics and then apply it again."
 
 **Disciplines (Dec 14, 2026).** The names are now checked against mathematics (with Mathlib), computer science
 (programming languages, SQL), computer graphics (shaders, WebGL, Three.js), physics and other engineering fields such
-as signal processing (Brennan, call: "I just wanted to include computer science"; "I can see physics being a big
-one"). The rule is on [9.2.5](../README.md#which-moves-come-in-and-the-veneer-rule).
+as signal processing. The rule is on [9.2.5](../README.md#which-moves-come-in-and-the-veneer-rule).
 
 **The result.** Thirty operations from the three families, checked against the proof moves of
 [9.2.5](../README.md). Fourteen are already here, as a move or a library theorem under another name: map is carry, a
 join is compose, a shader's affine matrix is the lift. Thirteen are candidates that could shorten proofs. Three were first marked as
-bringing no proof gain; Brennan kept them as candidates too (below). The six worth trying first are below the table. Two of them, GROUP BY and the cross product, are now tried
+bringing no proof gain; the maintainer kept them as candidates too (below). The six worth trying first are below the table. Two of them, GROUP BY and the cross product, are now tried
 in Lean and work: GROUP BY expands a chain of any length by layers, and the cross product gives a swap across
 dials that carries a shift.
 
-**Dec 10: every candidate is built.** Brennan, on a call: "I just wanna keep 'em all because ... as long as it's
+**Dec 10: every candidate is built.** Brennan: "I just wanna keep 'em all because ... as long as it's
 reversible, you can see where it comes from, it's the kind of move that can really help". So NULL, lazy streams and
 swizzle, first marked "no", are candidates now, and all sixteen candidates are in Lean as moves
 ([`Lean_9_2_5_1__Candidates.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Candidates.lean),
@@ -30,11 +29,11 @@ over Lean's list functions. Each has a use count and an example in the generated
 `try_moves` tries every one. The rule for admitting a move is on 9.2.5.
 Under the naming scheme, clamp, pin, bracket and probe are now **yield probabilistic sum stays in unit interval**, **yield wall fixed**, **yield composition monotone in both inputs** and **yield zero product property of chain** (renamed Dec 10, Brennan: "Rename all"; old names kept as aliases, see [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft)).
 
-**Names (Dec 10, evening).** Brennan's naming scheme is on [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft):
+**Names (Dec 10, evening).** the naming scheme is on [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft):
 `is_` for yes-or-no tests, `yield_` for moves that change no shape and hand back a proved fact, plain verbs for
-moves that change the shape. Renames of the moves on this page wait for his yes.
+moves that change the shape. Renames of the moves on this page wait for the maintainer's approval.
 
-**Dec 10, later: hull, push and bisect are built** (Brennan: "Both", with the showcase's three missing moves first).
+**Dec 10, later: hull, push and bisect are built**.
 See [Built: hull, push and bisect](#built-hull-push-and-bisect-dec-10) below.
 
 ![Thirty borrowed operations in three columns, coloured by whether they are already a move or a candidate](figures/borrowed.png)
@@ -76,7 +75,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 | CHECK constraint | a rule every row must keep | a property closed under compose: off the wall (slope ≠ 0), slope > 0, a chance in [0, 1] | yes: one closure theorem in place of a check in each proof |
 | interval rows | one row stands for a whole range of values | "for all p" as finitely many rows plus one symbolic step (the hybrid plan from the call) | maybe: needs exact interval arithmetic over fractions |
 | UNION / EXCEPT | set union and difference | the cube and inclusion–exclusion ([0.1.2](../../../0__trunk/0_1_2__boolean-lattice/README.md)); dial −1 is the chance of a union | have |
-| NULL | "no value" instead of a made-up one | the "no junk values" idea (Dec 9 call): `solve` could return nothing at the wall instead of a junk value | first marked no (clearer, not shorter); kept as the candidate **decline** |
+| NULL | "no value" instead of a made-up one | the "no junk values" idea (Dec 9): `solve` could return nothing at the wall instead of a junk value | first marked no (clearer, not shorter); kept as the candidate **decline** |
 
 ### Shader languages (GLSL, HLSL)
 
@@ -91,7 +90,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 | clamp / saturate | keep a value in a range | same as CHECK: a chance stays in [0, 1] under dial −1 | yes, with CHECK |
 | slerp | interpolate along a rotation, at a constant rate | a fractional climb: slope to the power t along the helix | maybe: needs powers and logs (Mathlib) |
 | dFdx / dFdy | derivatives across the screen | dual numbers (dial 0) and the jet solver ([7.2.9](../../../7__pure-math/7_2_9__jet-solver/README.md)) | have |
-| swizzle | pick or reorder parts of a vector (v.yx) | read the parts of a multi-part number (quaternions, the four-part join) | first marked no (notation only); kept as the candidate **swizzle**: swap the parts, so (3, 4) becomes (4, 3), the mirror across the line y = x. It is not the conjugate, which gives (3, −4); on a complex number swizzle is i times the conjugate. Merged (Brennan, Dec 12, 2026) into **view as reflected**, the mirror move for any number of parts (`Lean_9_2_5_1__ViewAsMirror.lean`): swizzle is its setting nrm = (1, −1), c = 0 |
+| swizzle | pick or reorder parts of a vector (v.yx) | read the parts of a multi-part number (quaternions, the four-part join) | first marked no (notation only); kept as the candidate **swizzle**: swap the parts, so (3, 4) becomes (4, 3), the mirror across the line y = x. It is not the conjugate, which gives (3, −4); on a complex number swizzle is i times the conjugate. Merged into **view as reflected**, the mirror move for any number of parts (`Lean_9_2_5_1__ViewAsMirror.lean`): swizzle is its setting nrm = (1, −1), c = 0 |
 
 ## Worth trying first
 
@@ -153,7 +152,7 @@ now swap and carry the shift, where before it had to stop. The picture is geomet
 
 ## Round 2: LINQ and C# records (survey, Dec 10, 2026)
 
-Brennan, Dec 10, on a call: "let's look at some other things like that from different languages ... especially, like,
+Brennan, Dec 10: "let's look at some other things like that from different languages ... especially, like,
 stuff that's been borrowed from functional languages and then ported into object-oriented languages. Like C# ...
 there's records ... look at LINQ, I think for an for possible function candidates ... Because there's a lotta good
 stuff there." LINQ is C#'s query library: functional list operations under SQL-like names. Records are C# data types
@@ -205,7 +204,7 @@ Reverse, a record's `with`).
 | 11 | `let` in query syntax | name an intermediate result | notation only: Lean's `let` and `have` already do it |
 | 12 | Cast, OfType | move a list to another number system | covered: `map_fold` with the cast as the map |
 
-**Built: unnest (SelectMany).** Brennan, Dec 10, on a call, picking from this list: "I think select mini is good"
+**Built: unnest (SelectMany).** Brennan, Dec 10, picking from this list: "I think select mini is good"
 (SelectMany). It is the move **unnest**, named for SQL's `UNNEST`, which opens a nested column into rows: `unnest f l`
 is `List.flatMap f l`, a thin veneer like map and fold. What makes it a move is `unnest_fold`: folding the unnested
 list is folding each item's block and then folding the results, so a chain of chains is one chain, for any number of
@@ -233,13 +232,13 @@ belongs, picking the number system from the dial's sign, is already page
 
 ## Round 3: the wider graphics toolbox, animation included (survey, Dec 10, 2026)
 
-Brennan, Dec 10, on a call: "what's a useful operation that engineers have decided ... gets into a language"; "I do
+Brennan, Dec 10: "what's a useful operation that engineers have decided ... gets into a language"; "I do
 like the camera stuff ... maybe there's some more in that arena". He first set animation aside ("all the animation
 stuff, I don't feel like does"), then put it back: "I'm actually thinking animation absolutely belongs now", because
 "a lotta times we were trying to prove things about flows". So animation is read here as proof moves: a tween is a
 deformation over time, an easing curve is a change of the clock, a blend is a weighted average. Round 1 covered the
 shader built-ins (GLSL, HLSL); this round is cameras, projections, geometry and animation, as engines and libraries
-such as Three.js offer them. His pick (Dec 10, 18:10, "let's build all 4"): slide, zoom, morph and unwrap are built
+such as Three.js offer them. His pick (Dec 10, "let's build all 4"): slide, zoom, morph and unwrap are built
 (below); the rest wait.
 
 **The picture.** A camera mostly does things we already have: moving, scaling and turning are lifts, the perspective
@@ -276,7 +275,7 @@ so those three would need another verb or a namespace, checked against docs/NAMI
 | 1 | **slide** (built) | `MathUtils.lerp`, `Vector3.lerp` | every composition is a slide toward the wall: a ∘ b = mix(b, −1/k, −k·a), b moved the fraction −k·a of the way to −1/k (k ≠ 0, over the fractions) | yes: names the picture behind **pin** (each line scales about the wall); an exact one-line fact |
 | 2 | **zoom** (built) | `PerspectiveCamera.zoom`, `Object3D.scale` | scaling everything by s turns dial k into dial k/s: s·(a ∘ₖ b) = (s·a) ∘ₖ/ₛ (s·b). Already a library theorem, `dial_rescale` (pages 5.5.2 and 5.2.4), not yet a move | yes: a proof on dial 1 covers every nonzero dial, one proof for the whole range of dials |
 | 3 | **morph** (built, finite form) | `KeyframeTrack` with an `Interpolant`; `AnimationAction.crossFadeTo` | move one path into another over time, checking that no zero ever crosses the path; then both turn the same number of times (the homotopy step of the argument principle, here in steps) | yes, the biggest prize: it is the step the Lee–Yang race and the helix comparison keep reaching for. Needs a step-by-step turn count in core Lean; the smooth form needs Mathlib |
-| 4 | **unwrap** (built) | `MathUtils.euclideanModulo` (wraps), `Cylindrical` | the angle wrapped onto the circle versus unwrapped along the helix: counting turns is reading the unwrapped angle, which is the helix lift | yes: names the picture of Brennan's default proof model (track the turning along the helix) as one move |
+| 4 | **unwrap** (built) | `MathUtils.euclideanModulo` (wraps), `Cylindrical` | the angle wrapped onto the circle versus unwrapped along the helix: counting turns is reading the unwrapped angle, which is the helix lift | yes: names the picture of the default proof model (track the turning along the helix) as one move |
 | 5 | retime | `Curve.getUtoTmapping`, `AnimationAction.timeScale`, `MathUtils.smoothstep` | a change of clock: running the same path at another speed keeps where it starts, where it ends and how often it turns | maybe-yes: lets a proof pick the clock that suits it, such as time read along the helix |
 | 6 | mirror | `Vector3.reflect` | the element −2/k is the mirror at the wall: (−2/k) ∘ x = −2/k − x, and doing it twice gives 0 | maybe: names the flip that sign arguments use |
 | 7 | blend | `AnimationMixer` weights, `Mesh.morphTargetInfluences` | a weighted average of lines on one dial, with weights adding to 1, is the line of the weighted average | maybe: averages of moves, which ties to the hope that we see averages ("the aggregates") |
@@ -313,7 +312,7 @@ each, and on the try list (try_moves closes a slide goal and an unwrap goal by t
 - **slide** (`slide_by_stretch`, any commutative semiring): a ∘ b = b + a·(1 + k·b), b moved by a and scaled by b's
   stretch. Its lerp form (`slide_to_wall`, any field, k ≠ 0): a ∘ b = b + (−k·a)·(−1/k − b), b slid toward the wall
   −1/k, the fraction −k·a of the way.
-- **zoom**, now **view as scaled** (`view_as_scaled`; renamed on Brennan's review, Dec 12, 2026): if k′·s = k, then s·(a ∘ₖ b) = (s·a) ∘ₖ′ (s·b). The same fact as `dial_rescale` (5.5.2) and
+- **zoom**, now **view as scaled** (`view_as_scaled`; renamed on review, Dec 12, 2026): if k′·s = k, then s·(a ∘ₖ b) = (s·a) ∘ₖ′ (s·b). The same fact as `dial_rescale` (5.5.2) and
   `zoom_num` (2.2.8), restated as a move so the proof language can reach it.
 - **unwrap** (`unwrap`, `unwrap_walk`, whole numbers): read a climb only on a circle of p steps (a mod p) and take the
   short way round (`shortStep`); if the true step is short (less than half a turn), that gives back the true step.
@@ -464,7 +463,7 @@ Babylon.js and PlayCanvas, whose curve and camera tools match Three.js's.
 
 ## Round 6: slicing and gluing, the sheaf pattern (Dec 16, 2026)
 
-Brennan, on a call (relayed from his main chat): "decompose into higher dimensions into lower dimensions into simpler
+Brennan (relayed from his main chat): "decompose into higher dimensions into lower dimensions into simpler
 ways of displaying things"; a 3D shape as 2D slices, 4D as a grid of slices; and in polar terms, fixing the radius
 gives a circle and fixing the angle gives a ray. Then "put it back together": "slice it apart make some
 transformation and then put it all back together". He liked building it on the sheaf pattern ("I like it"; "it'll be
@@ -537,7 +536,7 @@ totals by slices; conjugation (cut, act, put back) for the act-in-the-middle sha
   layers is the elementary symmetric functions. That 1-D affine maps are 2×2 matrices is textbook.
 - **Known (round 2).** LINQ's standard query operators (Meijer, Beckman and Bierman 2006; .NET 3.5, 2007) and C#'s records (C# 9, 2020) are the functional list operations and value types under C# names. The facts behind the candidates are standard: a fold over a flattened list is the fold of folds; a product is zero only when a factor is (an integral domain); a commutative fold ignores order and splits over any partition; the idempotents of a ∘ a = a are 0 and −1/k.
 - **Known (round 3).** Lerp, look-at, perspective projection, scene graphs, easing and blending are standard graphics (any textbook, and libraries such as Three.js). Homotopy invariance of the winding number and its reparametrization invariance are standard complex analysis. Reading a ∘ b as a lerp toward the wall is the affine map written about its fixed point, which is known; naming it as a move is ours. The finite morph is the discrete dog-on-a-leash lemma (Poincaré–Bohl, a case of Rouché's theorem), the step behind certified winding-number computations; unwrapping a phase from readings with short steps is standard (phase unwrapping, numpy's `unwrap`).
-- **Known (rounds 4 and 5).** The convex hull property, degree elevation, the hodograph and de Casteljau's algorithm are standard (Farin, Curves and Surfaces for CAGD); positivity by Bernstein coefficients is a known certificate in verified computation. The argument principle, the intermediate value theorem, Rouché's theorem, Minkowski sums and stereographic projection are textbook. That a quadratic Bézier's control polygon is "two lines" bounding the curve is known; Brennan's call picture is that fact.
+- **Known (rounds 4 and 5).** The convex hull property, degree elevation, the hodograph and de Casteljau's algorithm are standard (Farin, Curves and Surfaces for CAGD); positivity by Bernstein coefficients is a known certificate in verified computation. The argument principle, the intermediate value theorem, Rouché's theorem, Minkowski sums and stereographic projection are textbook. That a quadratic Bézier's control polygon is "two lines" bounding the curve is known; the maintainer's call picture is that fact.
 - **Known (built from rounds 4 and 5).** Hull is the convex hull property of Bernstein weights; push is the winding number of zᵐ∘γ being m times that of γ, in a discrete form; bisect is the discrete intermediate value theorem and binary search. Proving them in core Lean and naming them as moves is ours.
 - **Known (round 6).** Restriction and gluing are the sheaf axioms (Leray 1946; Cartan; Grothendieck), on finite
   covers here; level sets and fibers are textbook; totals by slices are Cavalieri's principle and Fubini's theorem,

@@ -5,7 +5,7 @@
 > **Names:** some words or symbols on this page (⊕, fused) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **Nov 26 2026.** Part of Root Composition Theory (repo: root-composition).
-Question (Brennan, Nov 25): most hypercube ideas so far map onto Cartesian coordinates. Would a more polar
+Question: most hypercube ideas so far map onto Cartesian coordinates. Would a more polar
 coordinate system, with many dimensions, let shapes be switched between more easily?
 
 **Short answer.** Yes, but with a known structure, not a new one. Take the logarithm of each box side as a
@@ -39,7 +39,7 @@ three-ray grid (the tropical line), the hexagon brings the braid arrangement (u�
 is perpendicular to an edge of the shape above it.
 
 **Already known:** amoebas (Gelfand–Kapranov–Zelevinsky 1994), tropical hypersurfaces, normal fans (each shape's
-grid is its normal fan). **New here:** reading Brennan's observation through this, and the cube as the Newton
+grid is its normal fan). **New here:** reading the observation through this, and the cube as the Newton
 polytope of the box coordinate.
 
 ---

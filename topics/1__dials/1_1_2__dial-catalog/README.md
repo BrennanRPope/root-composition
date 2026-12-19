@@ -2,7 +2,7 @@
 
 **Tree [1.1.2-S](../../../docs/TREE.md)** · solid · 1 Dials › 1.1 Dial map, catalog, audit
 
-*Nov 26 2026.* Shared by the dial surveys asked for by Brennan ("I'd like similar surveys for the other dials as
+*Nov 26 2026.* Shared by the dial surveys asked for by the maintainer ("I'd like similar surveys for the other dials as
 well", after the shape-dial survey).
 
 - [`catalog.py`](catalog.py): 65 law groups. Groups 1–49 are the shape-dial survey's list, copied unchanged; groups 50–65

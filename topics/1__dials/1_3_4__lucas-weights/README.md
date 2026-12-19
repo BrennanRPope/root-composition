@@ -2,7 +2,7 @@
 
 **Tree [1.3.4-O](../../../docs/TREE.md)** · open · 1 Dials › 1.3 Determinant dial d (plane law)
 
-> **Not finished.** Pushed Nov 25 so it isn't lost. The work stopped when Brennan merged the corner-weights work into one stream, led by the size/pair-weights task. No figures or Lean yet. [HANDOFF.md](HANDOFF.md) holds everything found so far, including a Lean plan.
+> **Not finished.** Pushed Nov 25 so it isn't lost. The work stopped when the maintainer merged the corner-weights work into one stream, led by the size/pair-weights task. No figures or Lean yet. [HANDOFF.md](HANDOFF.md) holds everything found so far, including a Lean plan.
 
 **Early verdict:** for the two-dial plane law (x + y + k·xy)/(1 − d·xy), a chain of n terms weights each rank-m cube corner by the Lucas sequence Uₘ(k, d) on top and −d·U_(m−1) on the bottom. The weights are known (Lucas 1878; Dickson and Chebyshev polynomials), and the corner formula is a two-line corollary of Cayley–Hamilton for a 2×2 matrix with trace k and determinant d. So it is probably folklore: useful as a tool, not a research lead on its own. Named points on the plane give plain addition, the circle operation, inclusion–exclusion, tangent and tanh addition, Fibonacci, Pell, Jacobsthal and Mersenne weights.
 

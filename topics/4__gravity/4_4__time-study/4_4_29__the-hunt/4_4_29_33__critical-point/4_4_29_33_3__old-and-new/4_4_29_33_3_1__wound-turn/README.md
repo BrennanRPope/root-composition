@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.33.3.1-O](../../../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../../../README.md) › [4.4.29.33 the critical point](../../README.md) › [4.4.29.33.3 old and new](../README.md) · also at 6.2 (the granularity dial)
 
-> Brennan, Dec 2, 2026, 19:31 UTC, answering the offer to "wrap one kept turn around the whole 3D box and see whether a warm net carries it past the old 12-cell limit": "Run it". The 12-cell limit is C75: in the cold 2D net, an opposite pair of kept turns 12 or more cells apart froze in place, and that freeze "really disturbed" him (Dec 2, 03:14).
+> Brennan, Dec 2, 2026, answering the offer to "wrap one kept turn around the whole 3D box and see whether a warm net carries it past the old 12-cell limit": "Run it". The 12-cell limit is C75: in the cold 2D net, an opposite pair of kept turns 12 or more cells apart froze in place, and that freeze "really disturbed" him (Dec 2).
 
 **Result. Warmth unsticks them, but nothing keeps them. In a 96 × 96 × 8 lossless 3D net, a pair of opposite kept turns wound once round the box, 16 cells apart (past the old floor), stays exactly in place when the net is cold. Give the net any heat tried (0.5, a fifth of its critical point, or 1.0) and the pair meets and is gone within 80 time units. Even a pair set half the box apart, where the two pulls cancel, closes in and meets by t ≈ 570. So the freeze that disturbed Brennan is a cold-net effect, which the lossless reading of axiom 5 never forces. But no lasting particle comes out of the warm net either: an opposite pair always finds each other.**
 

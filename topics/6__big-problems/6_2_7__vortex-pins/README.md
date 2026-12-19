@@ -7,7 +7,7 @@
 
 **open (Nov 30, 2026).** Written as the journey, in the order the work happened, misses included.
 
-Asked for by Brennan on the Nov 30 call: "there was one thing we were looking at where when we switched to polar
+The question: "there was one thing we were looking at where when we switched to polar
 coordinates it didn't help because we'd had a lot of vortexes right around the origin but if we had switched to polar
 coordinates with um, 2 different maps, um in tandem then we could see or 3 different maps, you know, like, basically
 just more than one then we could see a clearer picture of what's really happening." Then: "think it was part of the
@@ -123,7 +123,7 @@ the flow that is a turn about the pin: each vortex about its own pin goes to 1; 
 *Figure 4. (a) Four views. Each pin's series only works outside its orange disc (the disc that holds its group).
 (b) Numbers needed for 0.1% error, in three viewing zones.*
 
-Brennan's words were "2 different maps ... or 3 different maps ... basically just more than one". I tried it literally
+the words were "2 different maps ... or 3 different maps ... basically just more than one". I tried it literally
 first: split the crowd into two groups, then three, and give each group a pin at its centre.
 
 | View | far away (r = 1.5) | just outside (r = 0.6) | between the vortices |

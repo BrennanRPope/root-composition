@@ -2,9 +2,9 @@
 
 **Tree [9.4.2-O](../../../docs/TREE.md)** · open · 9 Tools, maps, reviews › 9.4 Names
 
-Nothing here has been renamed or pushed. Every change below is Brennan's call.
+Nothing here has been renamed or pushed. Every change below is the maintainer's call.
 
-Asked for by Brennan on a voice call, Nov 28: he felt he had "misnamed and misthought of everything", and asked "does it qualify as an algebra or not? Just straight out", whether "the term algebra there might be a bit large", and whether a physics theory needs an experimentally confirmed prediction.
+Nov 28: he felt he had "misnamed and misthought of everything", and asked "does it qualify as an algebra or not? Just straight out", whether "the term algebra there might be a bit large", and whether a physics theory needs an experimentally confirmed prediction.
 Builds on, and does not repeat: `names-review/` (Nov 25 symbols and letters), `theory-name/` and `theory-name/LAYERS.md` (Nov 26 theory name and the two layers), `affine-names/` (dial names), `hyperoperation-ladder/`, `semiring-audit/`, `dial-map/` (in the repo).
 
 ## Verdict
@@ -24,10 +24,10 @@ The names mostly fit the work. It is an algebra, "theory" is earned in the mathe
 | Name | Verdict | Backed by | Why |
 |---|---|---|---|
 | Fused Hyperoperation Algebra (the algebra layer, repo and citation title) | Keep | `theory-name/LAYERS.md`, `semiring-audit/`, `hyperoperation-ladder/` | It is an algebra (above), and whole rungs are exactly Goodstein's hyperoperations Hₙ under the shift, so "Hyperoperation" is earned. |
-| "Fused" | Keep | `names-review/NAMING-COLLISIONS.md` (Fused row) | It means one thing: an ordinary operation conjugated by x ↦ 1 + x (x ↦ 1 + kx with the dial). Clash with computing's fused multiply-add is already listed. Brennan kept it on Nov 26. |
+| "Fused" | Keep | `names-review/NAMING-COLLISIONS.md` (Fused row) | It means one thing: an ordinary operation conjugated by x ↦ 1 + x (x ↦ 1 + kx with the dial). Clash with computing's fused multiply-add is already listed. the maintainer kept it on Nov 26. |
 | Affine Composition Theory (the theory layer) | Keep | `theory-name/README.md` | The core operation composes homotheties, which are affine maps, and the dial names come from affine geometry. Earned as a math theory. Known gaps, already written down: p has no affine name, and with d ≠ 0 the maps are projective. A Nov 28 phrase search again found no field by this name (a 2026 control-theory paper has a lemma called "principle of affine composition", a neighbour, not a clash). |
 | "Framework" for the whole project | Keep | repo README (used about 130 times across the write-ups) | Plain English for a base others build on, and the physics sense above fits too. Not a taken technical term. |
-| Which name the project carries | **Adjust (his call, at 1.0)** | repo README line 15, `CITATION.cff`, `.zenodo.json` | Brennan wants the project named for the framework. Today the repo and both citation files carry the algebra's name (the base layer), not the whole framework's. The options: leave it as is; or name the project "Affine Composition" (or "Affine Composition Theory"), with Fused Hyperoperation Algebra named as its base layer. A rename touches the published DOI record, so it waits for the 1.0 decision. |
+| Which name the project carries | **Adjust** | repo README line 15, `CITATION.cff`, `.zenodo.json` | Brennan wants the project named for the framework. Today the repo and both citation files carry the algebra's name (the base layer), not the whole framework's. The options: leave it as is; or name the project "Affine Composition" (or "Affine Composition Theory"), with Fused Hyperoperation Algebra named as its base layer. A rename touches the published DOI record, so it waits for the 1.0 decision. |
 | "Research program" | Not used, nothing to change | none | No file uses it. Lakatos's sense is about a line of work with a fixed core, not team size, so one person can run one, but nothing needs that name. |
 | circle operation ∘ₖ | Keep | `names-review/RENAME-PLAN.md` | Ring theory's own name (Perlis, Jacobson; mathlib). The old name mult-add survives only in the citation abstract, which can change at 1.0. |
 | rung n | Keep, gloss it | `hyperoperation-ladder/README.md` | Rung n is exactly Hₙ, same numbering (rung 1 is shifted addition, rung 2 the circle operation). The standard word for the index is "rank"; one glossary line covers it. |

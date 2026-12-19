@@ -4,7 +4,7 @@
 
 **Not versioned, not proved in Lean, not pushed to the repo.**
 
-Asked by Brennan in the thread: "Please look at unimodular gravity, which I think makes sense", and "I'm pretty sure the entire
+in the thread: "Please look at unimodular gravity, which I think makes sense", and "I'm pretty sure the entire
 volume of spacetime is fixed, but being stretched". It follows the lead named in Part 5 of the bridge paper
 ([`../3_1_10__bridge-paper/`](../3_1_10__bridge-paper/README.md)).
 

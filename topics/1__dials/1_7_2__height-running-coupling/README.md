@@ -2,7 +2,7 @@
 
 **Tree [1.7.2-O](../../../docs/TREE.md)** · open · 1 Dials › 1.7 Height flow
 
-> **Not finished.** Pushed Nov 25 so it isn't lost. The work stopped partway when Brennan merged it into the height-flow stream, now [topics/1__dials/1_7_1__height-flow/](../1_7_1__height-flow/README.md). No figures yet. [HANDOFF.md](HANDOFF.md) holds everything found so far.
+> **Not finished.** Pushed Nov 25 so it isn't lost. The work stopped partway when the maintainer merged it into the height-flow stream, now [topics/1__dials/1_7_1__height-flow/](../1_7_1__height-flow/README.md). No figures yet. [HANDOFF.md](HANDOFF.md) holds everything found so far.
 
 **Early verdict:** the height flow of E(x) = eˣ − 1 behaves exactly like a marginal running coupling, with one-loop and two-loop running, scheme-free b0 and ρ = −b1/b0² = 1/3, and renormalon-like divergence whose singularity exponent is set by ρ. But any map with a double fixed point does the same, so nothing here is special to E. Its singularities sit on the imaginary Borel axis, not the real one as in quantum field theory. No physics test was found. It doesn't open a lead toward physics; it is worth keeping as a correct dictionary entry between iteration theory and the renormalization group.
 

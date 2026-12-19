@@ -11,7 +11,7 @@
 > fluid net" is the Gross–Pitaevskii equation, put in by hand for contrast. See
 > [NAMING-COLLISIONS.md](../../../../../docs/NAMING-COLLISIONS.md).
 
-*Dec 2, 2026.* Brennan, on a voice call after 4.4.29.35: "I was kind of wondering about the smoke ring maybe being ...
+*Dec 2, 2026.* Brennan after 4.4.29.35: "I was kind of wondering about the smoke ring maybe being ...
 the most stable sort of soliton that might exist in 3D", then "Okay, well, let's go for that." 4.4.29.35 had ended on
 the question this page tests: a wave can only keep a turn by holding it around a loop, so does a loop of turn, from the
 axioms' own motion, hold together, shrink away, spread or travel? And does anything in the axioms resist the shrinking
@@ -236,7 +236,7 @@ cost the core goes black and the ring keeps travelling, round the box and back.*
 - **The missing piece is now one cost.** A ring lasts only if its core can empty and spread over about half a cell or
   more. The lift's own size cost (C87) forbids an empty core and the ring dies; the unproven width cost (w² − 1)², the
   same piece that gives particles a width (C86), holds it. So the open question is whether the theory gives a size cost
-  that is finite at size zero, without adding it by hand. If it did, Brennan's smoke ring would last, and the same cost
+  that is finite at size zero, without adding it by hand. If it did, the smoke ring would last, and the same cost
   would give particles their width.
 
 ## Negative results, kept

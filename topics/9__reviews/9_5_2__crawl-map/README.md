@@ -4,7 +4,7 @@
 
 Nov 24, 2026 · Brennan Pope
 
-> Copied into the repo on Nov 29, 2026 from Brennan's page on claude.ai, so it can be read without access to that page. Written Nov 24, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. The page's interactive pictures (1) aren't copied; a line in brackets marks where each one was.
+> Copied into the repo on Nov 29, 2026 from the page on claude.ai, so it can be read without access to that page. Written Nov 24, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. The page's interactive pictures (1) aren't copied; a line in brackets marks where each one was.
 
 **Mult-add reaches 52 branches across math, physics, computing and chemistry, and in 23 of them it is literally the structure, not an analogy.** Every link the crawl found is already known somewhere, and four existing theories (formal group laws, Lie theory, the Boolean cube of subsets, tropical geometry) cover most of it. The open room is one geometric cube-and-helix picture that runs across all four, and three frontiers look most likely to repay that picture: calculus as cube geometry, edge-cube expansions (statistical mechanics, knots, materials), and the tropical limit of solitons.
 

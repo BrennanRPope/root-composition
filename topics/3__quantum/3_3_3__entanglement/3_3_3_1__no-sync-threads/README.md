@@ -2,7 +2,7 @@
 
 **Tree [3.3.3.1-O](../../../../docs/TREE.md)** · open · 3 Quantum › 3.3 Born rule and probability › [3.3.3 entanglement](../README.md) · also at 4.4 (the time study)
 
-> Brennan, Dec 2, 2026, 18:18 UTC, answering "Should I try to derive axiom 4's no-sync rule from space staying 3D? If it works, the rule could lose its flag.": "Look for it". Background: on the other-nets page ([4.4.29.34.2.1](../../../4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_34__masses/4_4_29_34_2__how-hot/4_4_29_34_2_1__other-nets/README.md), C93) brain-like long links that sync made the clock net a small world, not 3D, while long links read as axiom-4 threads kept it 3D.
+> Brennan, Dec 2, 2026, answering "Should I try to derive axiom 4's no-sync rule from space staying 3D? If it works, the rule could lose its flag.": "Look for it". Background: on the other-nets page ([4.4.29.34.2.1](../../../4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_34__masses/4_4_29_34_2__how-hot/4_4_29_34_2_1__other-nets/README.md), C93) brain-like long links that sync made the clock net a small world, not 3D, while long links read as axiom-4 threads kept it 3D.
 
 **Result. Axiom 4's no-sync part is not a free choice once its threads exist. Two rule-it-out tests both fail for syncing threads. A small share of syncing long links ends 3D at large scales, however small the share: rarer links only push the break further out, and at any real density of threads it comes within metres. And one syncing long link of any strength moves a far clock long before the light cone gets there, by an amount that shrinks with the strength but never reaches zero. So threads that outlive their meeting must carry exactly no sync, which is what axiom 4 says. The rest of axiom 4 (that meetings leave threads, and that reading one end settles both) is still a patch.**
 
@@ -23,7 +23,7 @@
 - **Derived, on conditions:** axiom 4's part (b), no trade or sync along a thread, follows from part (a) plus two things the theory already has: space 3D at large scales (observed) and one light cone (C47, through the flagged axioms 6 and 7 via C82). So part (b) need not be assumed separately.
 - **Still a patch:** part (a), that meetings leave threads at all, and part (c), that reading one end settles both. These are what make entanglement work (C72), and they are chosen to match it. The flag on axiom 4 should stay on for them. *Later (Dec 2, 19:19 UTC onward):* both follow from flagged axioms 6 and 7 ([3.3.3.2](../3_3_3_2__threads-from-products/README.md), C98).
 - **Not new as physics:** a link that carries nothing is exactly what no-signalling demands, and C73 already showed the light-cone half. What this page adds is the second, independent reason (3D space), and the step that the two together leave no room for partial sync.
-- **A proposal, not a change:** narrow axiom 4's flag so that only parts (a) and (c) are unproven. That waits for Brennan's yes; this page changes no axiom and no core result.
+- **A proposal, not a change:** narrow axiom 4's flag so that only parts (a) and (c) are unproven. That waits for the maintainer's approval; this page changes no axiom and no core result.
 
 ## Raw or unproven
 

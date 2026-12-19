@@ -2,11 +2,11 @@
 
 # One joint zero: does axiom 2 give axiom 7?
 
-> Brennan, Dec 5, 2026, 02:17 UTC, in the main chat: "I just reset my usage and only have 8 hours, so please do your
-> best to advance all projects". Earlier, on what the axioms should ask (Dec 3, 21:19): "we wanna have assumptions that
+> Brennan, Dec 5, 2026, in the main chat: "I just reset my usage and only have 8 hours, so please do your
+> best to advance all projects". Earlier, on what the axioms should ask (Dec 3): "we wanna have assumptions that
 > require less".
 
-**Adopted (Dec 5, 02:51, Brennan: "Swap it"): axiom 7 now rests on these four rules.**
+**Adopted (Dec 5): axiom 7 now rests on these four rules.**
 
 **Result. Yes, given one reading of axiom 1: every record, of any size, is a value in one set with the one
 operation on it. If the pair has one zero, so that moving either cell's zero by a value moves the whole joint record by
@@ -197,7 +197,7 @@ from the operation and the other rules, or is each independent, with a counterex
    new readings can be traded for one: the joint's zero acts as a zero, which is axiom 2's own zero read on a meeting
    in full rather than in part. That trade is a proposal, not a change; no axiom has changed.
 
-**Round 13 (Dec 18): records are values, read from axiom 1.** Brennan, Dec 18, 12:13 CT, asked which axiom to try
+**Round 13 (Dec 18): records are values, read from axiom 1.** Brennan, Dec 18, asked which axiom to try
 to derive next: "7a, records are values". The axiom review (docs/axiom-review/README.md, item 4) had guessed that
 7a is axiom 1 read on meetings. The test: read a meeting of two cells as axiom 1's combined pick of their collections,
 and see how much of 7a comes out.
@@ -233,7 +233,7 @@ carrying k kinds and the triple k², whichever two meet first.*
 32. **Miss kept, from round 1: the side-by-side pair** (`pair_two_zeros`, section C). Keeping the two cells as a pair
    (a, b), rather than one combined collection, keeps two zeros. So 7a needs the meeting to be one combined pick, not a
    pair of cells.
-33. **The complex case** (Brennan, Dec 18, on a call: "Let's do the complex case first"). A complex value is a cell
+33. **The complex case**. A complex value is a cell
    of two parts, x = x₁ + x₂ i. Give every item of a cell a part, and meet two such cells by the same combined pick.
    The record's parts are the corners: A's parts alone, B's parts alone, and each pair of parts in one of k kinds,
    the pairs counting x_p·y_q (`partedRecord`, section I of the Lean file).
@@ -267,11 +267,11 @@ carrying k kinds and the triple k², whichever two meet first.*
    never a pair is the combined pick with no kinds: TheseK Empty A B ≅ A ⊕ B, dial 0, where every slope is 1 and
    meeting two shifts adds them. So axiom 1's builds come down to the combined pick (one zero), pairs alone (none) and
    the kept pair (two), and one zero picks the combined pick.
-39. **The draft move** (Dec 18, Brennan on a call: "I'm kind of interested to see how if we can move seven A to core
+39. **The draft move** (Dec 18, the maintainer: "I'm kind of interested to see how if we can move seven A to core
    result as opposed to being an axiom"). Read item 27 as the definition of a meeting, the same ∘ₖ that core result
    2.11's pull is built from, and 7a becomes core result 2.13 (docs/AXIOMS.md), each step with its picture above. What
    stays a reading is that nature's interactions are meetings in this sense, the theory's one-operation reading.
-   Merged Dec 18 (Brennan, on a call: "I want to merge 7A into main"); claims row C146.
+   Merged Dec 18; claims row C146.
 
 ### Round 14: a record turns the way its cells do (axiom 7b, Dec 18)
 

@@ -4,7 +4,7 @@
 
 ![interference vs the operation](il1_orders.png)
 
-**Plain result: no, it isn't the operation in disguise, and Brennan's aggregation hunch holds up.** Two
+**Plain result: no, it isn't the operation in disguise, and the aggregation hunch holds up.** Two
 quantum paths combine as p + q + 2√(pq)·cos φ. The dial there is an angle on a circle, not a fixed k.
 Averaging over phases you can't see wipes out that extra term and leaves plain adding, which is the
 law at k = 0. It can never leave any other k: the operation at k ≠ 0 has interference among 3, 4, 5 paths
@@ -30,7 +30,7 @@ steps can only land on k = 0.
 - The angle φ is the same circle that started this thread (rotations forcing one shared i). Before a record, steps live on the circle. After aggregation, only plain adding is left.
 
 ## Lead?
-Yes, a modest one, and it's Brennan's hunch made precise: k = 0 is forced by aggregation, because
+Yes, a modest one, and it's the working conjecture made precise: k = 0 is forced by aggregation, because
 quantum interference is strictly pairwise and pairwise terms average away. The open edge is the operation
 at k ≠ 0 itself. It describes a world with interference at every order, which no experiment has seen.
 The cleanest next test: the three-slit bound on a 3-path term caps how far from 0 the operation's k could be

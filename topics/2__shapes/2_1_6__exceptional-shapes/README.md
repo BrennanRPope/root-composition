@@ -5,8 +5,7 @@
 > **Names:** some words or symbols on this page (fused) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **Nov 26 2026.** Part of Root Composition Theory (repo: root-composition).
-Asked for by Brennan ("Yes." to testing the regular shapes the catalog was missing: the 24-cell, the 600-cell and its
-dual the 120-cell in 4D, and the E8 lattice in 8D). He also asked, mid-pass, for a light **polishing step** on every
+. He also asked, mid-pass, for a light **polishing step** on every
 method; section 9 says what that was and what it cost.
 
 Builds on `hypersphere/` (our operation splits as radius × sphere point only in dimensions 1, 2, 4, 8), `qsharp-functors/`
@@ -262,7 +261,7 @@ Coxeter's *Regular Polytopes*. **New here:** the tracing. **Status: counted.**
 
 **Verdict: a bridge.** It was already half in the catalog through the Q# page.
 
-## 9. Polish (Brennan's ask)
+## 9. Polish
 
 Every numerical result got a cheap exact pass after the floating-point one (P1 to P5):
 

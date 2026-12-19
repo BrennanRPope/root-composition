@@ -2,7 +2,7 @@
 
 **Tree [2.2.2-O](../../../docs/TREE.md)** · open · 2 Shapes › 2.2 Shape knobs and shape dials
 
-*Nov 29 2026. Not versioned, not proved in Lean. Brennan asked on a call to keep working on dials that reach all the useful shapes ("if you could just keep the work going"). This page takes the leftovers from [the operation reaches the shapes the knobs missed](../2_2_3__operation-reaches-shapes/README.md): shapes cut out by several equations, the holes knob between whole counts, K3's signature, and the number-system knob. Checks: `checks.py` → `checks_output.txt` (**4 / 4 pass**, numbered L11 to L14 after the last page), numbers in `results.json`. Pictures: `figures.py` → `figures/f10`, `f11`. Note on letters: k is the operation's k (read as a degree), and d on this page is the repo's plane dial in (a + b + k ab)/(1 − d ab), not a degree.*
+*Nov 29 2026. Not versioned, not proved in Lean. The maintainer asked to keep working on dials that reach all the useful shapes ("if you could just keep the work going"). This page takes the leftovers from [the operation reaches the shapes the knobs missed](../2_2_3__operation-reaches-shapes/README.md): shapes cut out by several equations, the holes knob between whole counts, K3's signature, and the number-system knob. Checks: `checks.py` → `checks_output.txt` (**4 / 4 pass**, numbered L11 to L14 after the last page), numbers in `results.json`. Pictures: `figures.py` → `figures/f10`, `f11`. Note on letters: k is the operation's k (read as a degree), and d on this page is the repo's plane dial in (a + b + k ab)/(1 − d ab), not a degree.*
 
 ## The answer first
 

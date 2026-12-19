@@ -5,7 +5,7 @@
 > Brennan, Dec 4, 2026, 03:46 UTC: "I wonder if the helix rotation is really the path a particle took and particles
 > are rotating, but not always perpendicular to the flow of time." Told that a tilt could be speed, with a limit where
 > the turn lies flat along time, at 03:48: "Have it checked". On the open question this left, at 04:52: "Check the
-> wall". On the open question that left, on a call at 06:24, his picture of a spin axis that can point any way (a
+> wall". On the open question that left at 06:24, his picture of a spin axis that can point any way (a
 > propeller, a rolling wheel, a Frisbee), and "Yes" to checking it against the lean. At 06:29: "imagine all particles
 > kind of have this sphere of influence, and then the writers what writes its place in time is not always right in the
 > center." At 06:30: "It might be a center of mass, perhaps." At 06:33, on light: "the little loops can't go faster
@@ -31,7 +31,7 @@ factor squared, as [4.1.1](../../../4_1_1__relativity/README.md) did on Nov 25: 
 velocity addition, the lean is hyperbolic, and the wall is exactly where the speed reaches light and the moving clock
 stops. On the real line the operation can only lean hyperbolically; a circle can't be kept. Two catches: the wall is
 light going one way only (the other way sits at infinity, which the operation never reaches either), and across the
-wall speeds pass light. A core result since Dec 4, 05:01 (Brennan: "Add to core"), claim C114.
+wall speeds pass light. A core result since Dec 4, claim C114.
 
 **And the spin axis can point any way** (finding 6). A spin axis along the motion (a propeller) traces a clean helix;
 across it (a wheel, a Frisbee) traces loops, cusps or waves; any angle in between blends the two. That is Brennan's
@@ -44,7 +44,7 @@ carries both: its size is the lean, its angle the turn); a wheel's don't, so ord
 line whatever the turn; set it off by R and the turn shows: waves inside the rolling radius (travel speed over turn
 rate), cusps at it, loops beyond. This is known: it is zitterbewegung, where the electron's charge circles its centre
 of mass at light speed, offset by half its reduced Compton wavelength. With the rim at light speed, the writer itself
-always moves at light and a crosswise axis always loops. And Brennan's guess that the off-centre point is the centre
+always moves at light and a crosswise axis always loops. And the guess that the off-centre point is the centre
 of mass is right in a precise, known sense: a spinning body's centre of mass depends on who is looking, sliding
 sideways by v·S/(Mc²) when seen moving across its spin, never past a disc of radius S/(Mc). For spin ħ/2 that rim is
 exactly zitterbewegung's offset ħ/(2mc), so the offset is set by spin over mass, with nothing to tune.
@@ -101,15 +101,14 @@ every direction of space and the wave rule with a mass gap. One plane alone can'
 
 **Two copies is forced in size, and by known math in form** (finding 17). One, two or three real parts can't carry a
 mass turn with light speed every way (Lean), so four, two planes, is the smallest. Known algebra then says every
-working system is that four-part block, relabeled, or several copies of it. On Dec 4 this became 4.4.20's mass rule
-(Brennan: "Swap it"), the old one kept there as a miss.
+working system is that four-part block, relabeled, or several copies of it. On Dec 4 this became 4.4.20's mass rule, the old one kept there as a miss.
 
 **Grainy steps can give an average that is smooth all the way down, but only if where the grains fall is averaged
 too** (finding 18). On the built light-speed writer in 1+1, a fixed grid's average over paths stays half empty below
 its grain and is smooth only as the grain shrinks. If the mass turns happen only at random ticks, the average over
 where the ticks fall is exactly the smooth rule at every grain size (known: Kac's random-clock picture of Dirac's rule).
 Grains fixed in space get there only as they shrink. What comes out smooth is the averaged amplitude; each single
-placement's probabilities stay lumpy. Axiom 6's note now points here (Brennan: "Yes", 19:57).
+placement's probabilities stay lumpy. Axiom 6's note now points here.
 
 **The join is the only one: every working system holds the standard one** (finding 19, Lean). Any four maps of four
 real parts that work as three light-speed flips and a mass turn carry the same standard system, a fixed set of signed
@@ -139,7 +138,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
 4. **The leaning clock is a matter wave** (`tilted_phase`, `mass_shell`). A clock turning at rate w along its own
    time τ = a·t − b·x, read in the frame, turns at frequency w·a and, at one moment, varies across space with
    wavenumber w·b. These are energy and momentum (w·γ and w·γ·v), and (w·a)² − (w·b)² = w²: the mass shell.
-   Brennan's earlier split between the angle (which can come back round) and the climb (which can't) is what makes
+   the earlier split between the angle (which can come back round) and the climb (which can't) is what makes
    this work: the angle is the wave, the climb is the clock.
 
 5. **The wall is the lean's light speed** (section D, `Wall`). Take an element of the circle operation with lift
@@ -178,8 +177,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
      (`turns_stay_turns`): one complex value is a lean along an axis and a turn about the same axis, the propeller.
      A tilted axis needs two values that don't commute: the order-mattering core (0.4.4), not one dial.
 
-7. **The writer off the centre** (Brennan, 06:29: "the writers what writes its place in time is not always right in
-   the center"). The point that traces the shapes in finding 6 is a writer set R off the particle's centre.
+7. **The writer off the centre**. The point that traces the shapes in finding 6 is a writer set R off the particle's centre.
    - **At the centre** the turn can't show (`centre_writer_ignores_turn`): the path is the centre's straight leaning
      line, and the turn stays internal, a phase only.
    - **Off the centre**, with a crosswise axis, the path is a trochoid: waves while R is inside the rolling radius
@@ -190,7 +188,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
      whose rim moves at light speed (R·w = ħ/(2mc) · 2mc²/ħ = c). With the rim at light speed the writer moves at
      light in every frame (`light_writer_stays_light`) and, with a crosswise axis, always loops
      (`light_rim_always_loops`). The frequency is twice finding 4's clock rate mc²/ħ, which nothing here explains.
-   - **The centre of mass** (Brennan, 06:30: "It might be a center of mass, perhaps"). A spinning body has no single
+   - **The centre of mass**. A spinning body has no single
      centre of mass: where its energy is centred depends on the frame. Seen leaning at speed v across its spin S, the
      centre of energy sits v·S/M off the rest-frame centre (`moller_shift`, from how angular momentum transforms
      under the lean), and at every speed below light it stays inside a disc of radius S/M, S/(Mc) in ordinary units
@@ -209,7 +207,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
 
    ![A point on a spinning, moving particle. Top: axis along the motion gives a helix, a tilted or crosswise axis gives looping paths. Bottom: a crosswise axis with the writer set off the centre: at the centre a straight line, inside the rolling radius waves, at it cusps, beyond it loops](figures/la1_spin_axis.png)
 
-8. **At the wall, light is a propeller** (Brennan, 06:33: "that's why light is light").
+8. **At the wall, light is a propeller**.
    - At rest every turn keeps the motion (`rest_any_axis`), so the spin axis can point any way. At light speed a
      turn about the motion keeps it (`light_keeps_along`) and a turn across it swings the motion itself
      (`light_moved_across`). This is the known little-group fact: a massless particle's spin points only along or
@@ -228,7 +226,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
      mass disc of finding 7, radius S/(Mc), grows without bound as the mass goes to zero. So "the offset is zero at
      the wall" is about the writer's motion, not a claim that light has a sharp centre.
 
-9. **Does the shape set the offset, and is it quantized?** (Brennan, 06:34; section G, `Shape`.)
+9. **Does the shape set the offset, and is it quantized?**
    - **The offset in steps, corrected.** The offset is spin over mass times c, S/(Mc), not spin over mass. With spin
      in half steps of ħ (taken, not derived), it is a half-whole number of the particle's own Compton length ħ/(Mc):
      half of it for the electron, a whole one for a spin-one particle. Masses aren't in steps here, so offsets in
@@ -252,7 +250,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
    - **Caught:** if the writer had to sit on the knot's edge, the offset would fix the twist strength in units of ħ,
      removing the forced fit. It can't: the knot isn't a thin light-speed ring, so the edge rule gives only the floor.
 
-10. **Why the writer always moves at light speed** (Brennan, 06:41; section H, `Front`). Three steps.
+10. **Why the writer always moves at light speed**. Three steps.
     - **Step 1, the front: proved.** In the operation's self-writing log (4.4.20, H11 and H12), written in logarithms
       of the lifts, with or without a mass term, a change in one cell is zero more than n cells away after n rows and
       exactly its full size at both edges (`cone_and_edge`). So the front moves exactly one cell per row, never
@@ -297,7 +295,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
     - **The price, kept:** the new rule in lift form is L(t+1)·L(t−1) = (L(i−1)·L(i+1))^cos θ, a power the operation
       doesn't build by composing (it gives whole-number powers), and its entries are complex. So the gap closes for a
       changed log, not for the old one, and the changed log steps outside what the operation alone writes. 4.4.20 did not
-      take this rule: on Dec 4 it took finding 16's smooth four-part rule instead (Brennan, 14:52: "Swap it").
+      take this rule: on Dec 4 it took finding 16's smooth four-part rule instead.
 12. **Whole-number powers only** (asked on, 06:55; section J, in `Zigzag`).
     - **No growth: no mass.** With whole-number weights the circle's turn has cos θ = ±1 or 0 (`whole_circle_turns`):
       a zigzag that never turns (massless, the old massless log) or one that turns every tick and so never travels
@@ -335,10 +333,8 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
       the units: the clock-to-clock comparison is the only place the growth shows, and it shows as a direction.
     - **Where this leaves the writer-at-light-speed line:** step 3 holds as a zigzag (findings 10–11); in whole-number
       powers it needs a units drift that runs one way (findings 12–13). What stays open is whether 4.4.20's log
-      should take this rule, which is a change to a core page and waits for Brennan.
-14. **No grid** (Brennan, 07:17: "Why is is zig zagging? Is there a rectilinear grid being assumed?"; "Check it
-    without a grid"; 07:18 "Zigzag seems wrong to me"; 07:20 "Grids stopped working though when we tried to show a
-    particle keeps moving"). Section L, in `Zigzag`, works in open space: no cells, any direction of the plane.
+      should take this rule, which is a change to a core page and waits for the maintainer.
+14. **No grid**. Section L, in `Zigzag`, works in open space: no cells, any direction of the plane.
     - **Yes, a grid was in the zigzag.** Findings 10 to 13 ran on the log's line of cells. On a line a piece moving
       at light speed has only two moves, left or right, so any turn can only show as a reversal.
     - **Light speed survives with no grid.** The speed along a direction (c, s) is c·σx + s·σy (Pauli's matrices, the
@@ -349,7 +345,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
       shell (`mass_shell_plane`); a mass that turns hyperbolically gives p² + q² − m², no gap (`hyper_mass_no_gap`),
       the same miss as finding 10's real turn. The mass turns the speed along x into the y direction
       (`mass_turns_speed`), and the turn carries it all the way round the circle at light speed
-      (`mass_turn_is_circle`). This is Brennan's helix: the speed circles while the piece drifts.
+      (`mass_turn_is_circle`). This is the helix: the speed circles while the piece drifts.
     - **The zigzag is the circle's shadow.** A line has no y direction, so the part of the turn that goes into y is
       lost and only the x part shows, flipping between +1 and −1. The sharp reversals were the line's doing, not the
       operation's.
@@ -364,7 +360,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
     - **Not shown:** that the operation itself builds these matrices (the plane case uses the complex numbers of axiom
       6's reading and two-by-two arrays), and the circle as a path in space rather than a turning of the speed
       (Schrödinger's zitterbewegung reading). Both are open.
-15. **The turning arrays built from the operation** (Brennan, 08:08: "Yes" to trying it; section M, in `Zigzag`).
+15. **The turning arrays built from the operation**.
     - **The pieces.** A value is a point z of the plane, the complex numbers of axiom 6's reading. A turn multiplies by
       a unit w (axiom 6: a turn the operation can undo is plain multiplication). Its undo, on the circle, is the
       mirror image across the real line: w times its mirror is 1 (`undo_is_inverse`).
@@ -383,7 +379,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
       the inverse for turns on the circle, is applied to every value as the mirror (its only real-linear extension).
     - **Not built:** full space. Three directions plus a mass need four real components, two copies of the plane; the
       tensor product (3.3.3.3, C107) might give them; finding 16 does it.
-16. **Full space from two copies** (Brennan, 13:13: "Try full space"; section N, in `Zigzag`).
+16. **Full space from two copies**.
     - **The join.** A value is a pair of plane values. Each speed flip is a plane flip inside the copies, joined with
       a plane piece across them: `s1` undoes both; `s2` flips along i and negates the second copy; `s3` flips along i
       and swaps the copies; the mass turn `mt` flips along i and turns the copies a quarter. Across-the-copies pieces
@@ -399,14 +395,13 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
       proved in `Lean_4_4_20_1__MassReading.lean` from the math side: the speeds done twice (`speed_twice`), the speeds
       and the mass turn anticommuting (`speed_mass_anticommute`), and the number-systems result's −1 slice
       (`NumberJobs.complex_in_join`). Reading that −1 as a mass is the position *Number systems in physics* (C144),
-      split from core result 2.3 (C115) on Brennan's "Split it"; the math result needs none of this page's physics.
+      split from core result 2.3 (C115); the math result needs none of this page's physics.
     - **One plane is too small.** No real map on one plane anticommutes with both plane flips and the quarter turn
       (`one_plane_too_small`), so the second copy is needed, as finding 14's `plane_is_full` said for complex 2 × 2.
     - **What it uses:** the same as finding 15 (axiom 6's flagged reading, the undo applied to every value) and the
       join of two copies. Not shown: that the join is forced (only that it works and that one copy fails), charge or a
-      second kind of i, and anything about how the log would carry four parts. Dec 4: 4.4.20's log now runs on this rule
-      (Brennan, 14:52: "Swap it"); writing it cell by cell is 4.4.20's open item 7.
-17. **Is the join forced?** (Brennan, 13:35: "Check it"; section O, in `Zigzag`).
+      second kind of i, and anything about how the log would carry four parts. Dec 4: 4.4.20's log now runs on this rule; writing it cell by cell is 4.4.20's open item 7.
+17. **Is the join forced?**.
     - **In size, yes (Lean).** A mass turn has to square to −1. On one real part nothing does (`no_turn_one`); on three,
       the determinant of a square is a square (`det_sq`), never −1 (`no_turn_three`). On two, one plane, nothing
       fits beside both flips and the quarter turn (`one_plane_too_small`). So four real parts is the smallest count
@@ -421,9 +416,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
       extra kinds of particle). Proving uniqueness in core Lean would need the structure theory of these algebras,
       not attempted.
 
-18. **Grainy steps, smooth average** (Brennan, call, 15:02, relayed: "I think space is grainy underneath, so we
-    definitely don't wanna assume that it's smooth"; "What we might say is that the average is smooth all the way
-    down", meaning "the probability idea"; 15:04: "borrow ideas from quantum"). Checked in
+18. **Grainy steps, smooth average**. Checked in
     [`grainy.py`](grainy.py) → [`grainy_output.txt`](grainy_output.txt), on the built writer of finding 15 in 1+1: two
     parts, each step a light-speed hop, mass a turn mixing them. Light speed 1, m = 1, T = 3.
     - **A fixed grid: a miss, kept.** Summing over all paths on a regular grid of size ε (Feynman's checkerboard)
@@ -447,11 +440,11 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
       on them. It needs: grains in time independent from tick to tick, the mass weight set to m times the grain, and
       the average taken over amplitudes. It breaks for grains fixed in space (only a limit), for a fixed grid (half
       empty), and for anything read off one placement.
-    - **Note for axiom 6 (added Dec 4, 19:57, Brennan: "Yes"; a pointer, the rule unchanged):** "This doesn't assume smooth space: steps may be
+    - **Note for axiom 6 (added Dec 4, Brennan: "Yes"; a pointer, the rule unchanged):** "This doesn't assume smooth space: steps may be
       grainy. Smoothness, if any, belongs to the average over possibilities, including where the grains fall; taken
       that way the built light-speed rule comes out exactly smooth at every scale (4.4.20.1, finding 18)." Axiom 6
       itself doesn't use smoothness, so the note is a pointer, not a change to the rule.
-19. **The join is the only one** (Brennan, 15:07: "let's prove that"; section P, in `Zigzag`).
+19. **The join is the only one**.
     - **The rules as a definition.** `Works`: four maps of pairs (four real parts) that respect sums and rational
       scaling, three flips that square to 1, a mass turn that squares to −1, every two anticommuting.
     - **A seed always exists.** `works_has_seed`: every working system has a nonzero value w that E1 leaves alone and
@@ -474,12 +467,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
     review both are labelled adapted, not derived: the proofs are special relativity's algebra line for line and don't
     use `compose_is_operation`, so the operation gives the reading, not the proof; see
     [docs/REALITY-CHECK.md](../../../../../docs/REALITY-CHECK.md).
-21. **The off-centre spin and the quantum, from the built rule and the grainy average** (Brennan, call, 21:34,
-    relayed: "can we take a look at that and see if we can figure out how to do that?", on tying finding 7's off-centre
-    writer into quantum; 21:35: "it's supposed to be smooth all the way down, but then on, on average it would get
-    there... that's kind of how it works in the quantum world as far as predictions. So I'd be interested to see what
-    might come of that approach"; 21:37: "the edges of the spinning thing should not move faster than light... how the
-    propellers behave, when you get closer to light speed"). Section R, in `Zigzag`; checked in
+21. **The off-centre spin and the quantum, from the built rule and the grainy average**. Section R, in `Zigzag`; checked in
     [`offcentre.py`](offcentre.py) → [`offcentre_output.txt`](offcentre_output.txt). Units: light speed 1, ħ 1.
     - **The offset is in the built rule** (`off_twice`, `offset_size`). Finding 16's rule moves a four-part value by
       ψ' = Gψ, G = s1∂ₓ + s2∂ᵧ + s3∂_z + m·mt. The writer's offset along each direction is Rᵢ = mt∘sᵢ/(2m), and
@@ -497,7 +485,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
       s1∘s2 turns the x flip into the y flip; its sign sets which way the offset goes round. The offset crossed with
       the momentum, m·(R_x s_y − R_y s_x), is exactly 2 × spin. Read as a current loop (charge e going round), that
       is a magnetic moment (e/2m)·2S: Dirac's g = 2. The loop reading is borrowed (Huang 1952; Barut and Zanghi
-      1984); the identity is ours in Lean. For Brennan's propeller edge: a rim at light speed on radius ħ/(2mc)
+      1984); the identity is ours in Lean. For the propeller edge: a rim at light speed on radius ħ/(2mc)
       carries r·mc = ħ/2, the spin's size, so no smaller propeller could carry it without its edge passing light
       (the 1925 objection to a spinning electron); that count is a picture, not the operator statement.
     - **Grainy ticks, two kinds of turn** (figure, panel B; spin −½ state, 4,000 placements). Let the mass turn act
@@ -519,11 +507,10 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
       walker's rule, m·(swap − 1), keeps the plain sum instead. Sums of squares are what quantum probabilities are
       made of, and plain sums what ordinary ones are. That the square is the probability (the Born rule) is borrowed;
       whether the operation forces it is open on [3.3.1](../../../../3__quantum/3_3_1__born-from-operation/README.md).
-    - **The spread** (Brennan's "predictions" as averages). Because Rᵢ∘Rᵢ = 1/(4m²) in every state, no state puts
+    - **The spread**. Because Rᵢ∘Rᵢ = 1/(4m²) in every state, no state puts
       the writer nearer its centre than ħ/(2mc) along any direction: the offset is a fixed floor under where the
       writer can be pinned. Known as the Compton-scale limit on locating a particle (Newton and Wigner 1949).
-    - **In motion: the light-speed budget** (Brennan's propeller near the wall; figure, panel C; checked, not in
-      Lean). With momentum p along x, E = √(p² + m²), the speed flip splits into a steady part of size p/E and a
+    - **In motion: the light-speed budget**. With momentum p along x, E = √(p² + m²), the speed flip splits into a steady part of size p/E and a
       turning part of size m/E, and (p/E)² + (m/E)² = 1 exactly (checked at p = 0, 0.5, 1, 3, 10): the writer's
       light speed is shared between travel and turning. The crosswise offset shrinks to ħ/(2E) and turns at 2E. As
       the travel share nears 1 the turning share m/E = 1/γ, the moving clock's rate, goes to 0: at the wall the
@@ -569,7 +556,7 @@ its wall is that lean's light speed, and a circular lean can't come from it. "Sp
 statement about the operation, with one ruler choice (lift = Doppler factor squared) that only sets units. Most of
 this was already on main (4.1.1, Nov 25; 4.4.20 H9); what the check adds is the tie to the leaning clock, the clock
 stopping exactly at the wall, the one-sidedness, and that no circle can be kept. The fork this left, why a particle needs both
-circular turns and a hyperbolic lean, finding 6 answers with Brennan's spin axis: both are what keeps one form with
+circular turns and a hyperbolic lean, finding 6 answers with the spin axis: both are what keeps one form with
 one minus sign, and one complex value of the operation carries both at once for the propeller case. What it doesn't
 answer is why the form has that one minus sign (one time, three space): that is C47's checked claim and C23's
 readouts, not derived here, and the turns at a cell (axiom 6) being complex is still axiom 7's reading.
@@ -669,7 +656,7 @@ readouts, not derived here, and the turns at a cell (axiom 6) being complex is s
   Jacobson, Kac and Schulman 1984); the Compton-scale floor on locating a particle (Newton and Wigner 1949); the
   spinning-electron surface speed objection (Uhlenbeck and Goudsmit 1925, raised by Lorentz). **Reframing (ours):**
   all of it read off the operation's own built rule, with Lean proofs of the offset, circle, spin and loop; and
-  Brennan's grainy average as the switch between classical settling (plain reversals) and quantum circling (the
+  the grainy average as the switch between classical settling (plain reversals) and quantum circling (the
   operation's quarter turn), with the read-each-then-average spiral as the visible cost of picking one placement.
 - **Known:** a real Clifford algebra's module is unique up to relabeling and copies (Lawson and Michelsohn 1989).
   **New in form, small:** the seed-and-intertwiner proof for Cl(3,1) on four real parts written out in core Lean.
@@ -691,10 +678,10 @@ readouts, not derived here, and the turns at a cell (axiom 6) being complex is s
   no sharp position for them (Newton and Wigner 1949); "everything moves through spacetime at c", the turning share
   as the clock rate, is a common teaching picture.
 - **Reframing (ours):** light as the case where the writer's whole light-speed budget goes into travel, leaving no
-  offset and no turning but a twist about the motion (Brennan's "that's why light is light").
-- **Reframing (ours):** the writer of a particle's place in time sitting off its centre (Brennan), as what makes the
+  offset and no turning but a twist about the motion.
+- **Reframing (ours):** the writer of a particle's place in time sitting off its centre, as what makes the
   internal turn show as a shape in space.
-- **Reframing (ours):** Brennan's spin axis at any angle as the answer to why both a turn and a lean; the propeller
+- **Reframing (ours):** the spin axis at any angle as the answer to why both a turn and a lean; the propeller
   case as one complex value of the operation, size the lean and angle the turn.
 - **Reframing (ours):** the operation's wall as the leaning clock's light speed, where the clock stops; the wall being
   one light speed only, with the other at infinity.

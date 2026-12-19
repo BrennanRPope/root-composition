@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.33.2-O](../../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../../README.md) › [4.4.29.33 the critical point](../README.md) · also at 6.2 (the granularity dial)
 
-> Brennan, Dec 2, 2026, 14:24 UTC, answering "Should it try to get that setting from the slope's own size, |1 + k·a|², instead of borrowing it?": "Try it". Background: freeing the clocks' sizes ([4.4.29.33.1](../4_4_29_33_1__free-sizes/README.md), C86) found that the only thing giving a particle a width is an unproven size-holding cost, and that its knob sets the width by itself. The axioms page lists the cost's shape as unproven, with one untested hope: "might come from the lift's own size |1 + k·a|²".
+> Brennan, Dec 2, 2026, answering "Should it try to get that setting from the slope's own size, |1 + k·a|², instead of borrowing it?": "Try it". Background: freeing the clocks' sizes ([4.4.29.33.1](../4_4_29_33_1__free-sizes/README.md), C86) found that the only thing giving a particle a width is an unproven size-holding cost, and that its knob sets the width by itself. The axioms page lists the cost's shape as unproven, with one untested hope: "might come from the lift's own size |1 + k·a|²".
 
 **Result. No. The slope's own size can give the size-holding cost its shape, but not its knob, so particle width stays unproven. Read three ways: as a clock the slope keeps multiplying, only size exactly 1 lasts, so the knob is infinite and cores are under one cell. As a stretch that is fair to the operation (stretches add when slopes multiply), it gives the unproven shape near size 1, but leaves the knob free, and the dial k scales out, so it can't fix it. As the clock's rate, the way gravity reads the lift, any knob at all would make gravity fade within about half a particle's width, while gravity is measured to reach at least 10¹⁰ times farther. So that reading forbids the knob outright.**
 
@@ -31,7 +31,7 @@
 
 ## Assumptions
 
-- The axioms as on docs/AXIOMS.md at Dec 2, 05:48, read as on the critical-point pages; a clock may be any complex value (axiom 6).
+- The axioms as on docs/AXIOMS.md at Dec 2, read as on the critical-point pages; a clock may be any complex value (axiom 6).
 - The three readings of "the slope's size holds the clock's size" in steps 2 to 4; other readings may exist.
 - S2: the stretch cost μ(ln|m|²)² matched to the unproven λ/4(|m|² − 1)² by curvature at size 1 (μ = λ/4); one straight kept turn relaxed on a 121 × 121 slice with free edges, radius read where the ring-averaged size² = 1/2.
 - S3: the static response of the size on a periodic 96³ grid to a point dent, with the spring λ/4(r² − 1)², fitted as e^(−d/ξ)/d over 4 to 12 cells.
