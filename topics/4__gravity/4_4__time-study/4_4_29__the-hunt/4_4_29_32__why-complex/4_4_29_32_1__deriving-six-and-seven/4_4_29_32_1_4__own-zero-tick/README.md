@@ -17,7 +17,8 @@ when readings count the dial's steps; round 16 finds axiom 3b's direction (towar
 on the tick's kept quantity, which also fixes the strength at 1 on whole numbers (Dec 18, 2026); round 17 finds that
 at that strength the floor leaves no room for a mass on whole numbers (Dec 19, 2026); round 18 finds a turn at the
 corner between the wave's two parts the better path to a mass, at the cost of reading the parts' zero as a common turn
-(Dec 19, 2026).**
+(Dec 19, 2026); round 19 finds that in three space directions no whole-number strength passes the floor, so the
+strength is a fraction at most 1/3 per link, and below that edge there is room for a mass (Dec 19, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -703,6 +704,45 @@ size, so it would be a chosen number until something does.
 pick it: a turn that is a whole number of the dial's own steps, or a turn tied to a held count round a loop
 (`ClockSync.loop_invariant`). Until then the path gives the form of a mass, a rate at rest, and not its value.
 
+## Round 19: three space directions (Dec 19, 2026)
+
+The question: rounds 16 to 18 work on a line, where a cell has two neighbours. Space has three directions (core result
+2.9), so a cell has six. Does the floor still allow strength 1?
+
+**Result. No. In three directions the floor asks 0 ≤ 3n ≤ 1, so no whole-number pull passes, and axioms 3b and 3c
+together need a fraction strength of at most 1/3 per link (`three_dims_whole_no_pull`). That is the leapfrog stability
+bound (the CFL condition) in three directions. It also answers round 17: below that edge the floor leaves room for a
+mass, for example a pull of 1/4 per link with a kind spring of 1 (`dims_mass_window`, `three_dims_room_for_mass`).
+So round 16's strength 1 is a property of a line, the marginal edge of the window there, not a prediction.**
+
+![Left: the checkerboard in three directions, each cell's six neighbours holding the other value. Middle: the range the
+floor allows for the pull's strength per link is up to 1 on a line, 1/2 on a plane and 1/3 in space; strength 1 passes
+only on a line. Right: in three directions, the floor leaves room for a mass below the edge 1/3, none at it](figures/three_dims.png)
+
+65. **The checkerboard in d directions.** Colour the cells by whether the sum of their coordinates is even or odd;
+    every one of a cell's 2d neighbours has the other colour. With the pull of 2.11, n times the sum of the 2d
+    differences, the gap follows gap' = (2 − 4dn)·gap − gap_before (`checker_gap_dims`).
+    *Picture:* a three-dimensional chessboard; each cube touches six of the other colour.
+66. **The floor in d directions.** With a tick q times finer (round 18) and strength p/q² per link, the kept quantity
+    has a floor exactly when 0 ≤ d·p ≤ q² (`dims_floor_iff`); on a line with whole numbers this is round 16's
+    0 ≤ n ≤ 1.
+    *Equation:* −2q² ≤ 2q² − 4dp ≤ 2q². *Picture:* the band of round 16 narrows by d.
+67. **No whole-number pull in three directions.** With q = 1 and d = 3, 0 ≤ 3p ≤ 1 leaves only p = 0
+    (`three_dims_whole_no_pull`), which axiom 3b rules out. So the pull's strength is a fraction, at most 1/3.
+68. **Room for a mass.** With a kind spring m/q² as well, the window is 0 ≤ m ≤ 4q² and 0 ≤ 4dp + m ≤ 4q²
+    (`dims_mass_window`). At the edge (12p = 4q²) no mass fits; below it, it does: q = 2, p = 1 (strength 1/4) leaves
+    room for m = 4 (spring 1) (`three_dims_room_for_mass`).
+
+**Miss kept.** Round 16 read strength 1 as a number the floor fixes. In three directions it fails the floor; on a
+line it sits at the edge, where the floor holds but isn't strict and a zigzag grows by one a tick (`magic_gap_grows`).
+So the floor bounds the strength (at most 1/d per link) but doesn't pick it. What picks a strength below the edge is
+open; so is round 18's corner turn in three directions, which needs more than two parts (the Dirac form in three
+directions) and isn't tested here.
+
+**What it could become.** The two-part corner turn (round 18) and a fraction strength below 1/3 (this round) now point
+the same way: a mass needs the pull below the edge. A natural next test is whether something already in the theory
+fixes the fraction, such as the dial's own step or the count of directions itself.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -763,6 +803,9 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section R: whole numbers; the wave's two parts as left and right movers; a turn (a, b) applied at each place each
   tick; the parts' zero read as a common turn (not derived); the finer tick read as a scaled recurrence with D = q²;
   the checkerboard and uniform patterns only. Fractional turns and the dispersion curves are checked numerically only.
+- Section S: whole numbers with a tick q times finer (fractions as p/q²); a cubic grid in d directions with 2d
+  neighbours; round 8's pull summed over all 2d differences, one strength per link; the checkerboard and uniform
+  patterns only.
 - Modelling readings: a pull on a cell is its meeting with its neighbours' displacements, built by the operation
   (round 2); a frame's history entries share the frame's zero (axiom 2 on a record, as in C120); the frame's
   zero of rate is its own too (axiom 2 on the step); a tick reads only the last two entries (C113).
@@ -815,12 +858,14 @@ Known (round 18): Feynman's checkerboard for the Dirac equation in one dimension
 discrete-time quantum walk with a mass from its coin (Bialynicki-Birula 1994; Meyer 1996); a global phase symmetry
 allows a mass where a shift symmetry forbids it (standard). Ours: reaching the checkerboard from the derived
 strength-1 wave, the core-Lean proofs that whole-number turns are none or a quarter and that a quarter turn freezes,
-and the comparison with the finer tick.
+and the comparison with the finer tick. Known (round 19): the leapfrog stability bound in d directions, Courant
+number at most 1/√d (Courant, Friedrichs and Lewy 1928). Ours: reading it with axioms 3b and 3c to rule out whole-number
+strengths in three directions, and that the same bound opens round 17's mass window.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py). Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py), [figure_dims.py](figure_dims.py). Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
