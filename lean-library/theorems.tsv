@@ -5124,14 +5124,23 @@ FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.PairWorld.pair_keeps
 FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.addPairs_count	
 FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.addPairs_energy	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.bounded_world_free_pairs	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.bump_moves	
 FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.countingWorld_hasCheapest	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.dot_self	propext
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.fieldKept_mirror	propext
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.fieldKept_static	propext
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.field_floor_iff	propext
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.field_pair_mass	propext
 FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.finite_energies_bounded	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.finite_world_free_pairs	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.kink_antikink_same	propext
 FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.mass_nonneg	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.natAbs_le_sum	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.negative_pair_runs_away	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.packed_world_has_cheapest	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.pair_energy_nonneg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.sumSq_nonneg	propext
+FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.sumSq_zeros	propext
 FusedAlgebra.Topics.Lean_4_4_29_18__OneSignMass	OneSignMass.uniform_floor_iff	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_4_4_29_19__Whirl	Whirl.flat_no_spin	propext
 FusedAlgebra.Topics.Lean_4_4_29_19__Whirl	Whirl.four_pi_lift	

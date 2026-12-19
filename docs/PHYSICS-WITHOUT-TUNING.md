@@ -206,7 +206,10 @@ exists. Tried the same day (second pass on the page): it does, but only because 
 then a cheapest state exists for either sign (`OneSignMass.packed_world_has_cheapest`); a finite world where pairs
 never run out has free pairs (`finite_world_free_pairs`). The sign comes back from *one energy floor for every size of
 world* (`uniform_floor_iff`), so that is what the assumption becomes: one job, finite, and known as stability of matter.
-Deriving the floor from axiom 3's pull is the next step there.
+Deriving the floor from axiom 3's pull is the next step there. Third pass (Dec 19, 2026): axiom 3c's floor is this
+floor for the tick's own pairs (a kink and an antikink in the stretch), one bound for a line of any length exactly
+when the pull's strength is at least zero, and the kink and antikink cost the same (`OneSignMass.field_floor_iff`,
+`field_pair_mass`); open: these pairs are waves, so whether massive matter is made of them, and energy's weight.
 
 ## Seventh step: energy kept, from the cost's shape
 
@@ -377,7 +380,7 @@ below are this page's and the model pages' working assumptions.
 | Complex values, record count d² (steps 1 to 3) | 6: axioms 6, 7b, 7c; square array, own mirror, a meeting is of two | *A meeting is of two* could come from axiom 1b, which combines exactly two collections; *a square array* from a record holding one entry per pair of a cell's choices (1b again). That would leave the three axioms. |
 | γ = 1 (step 4) | 7: axioms 2b, 2c; two-index field, linear, two slides, fair to slides, reciprocal (step 7 put this in place of *energy and momentum kept*, which now follows) | *Fair to sliding points* is axiom 2c said for fields and should be derived from it. *At most two slides* could come from axiom 2a (a point sees only its neighbours, so at most two steps meet in a loop). *Kept* was tried from 7c and can't come from it (step 7); it follows from *reciprocal*, which could come from axiom 3's pull if that is a cost's slope. *Linear* is the weak-field limit and stays an assumption until the strong field is done. |
 | Redshift (step 5) | 2: energy and momentum kept, energy has weight | *Kept* from 7c as above; *energy has weight* from the frame sync of 4.4.29.21, if a still frame can't tell gravity from acceleration. |
-| One sign of mass (step 6) | 3: one energy floor for every size of world, the antiparticle weighs the same, energy has weight | *A cheapest state exists* was tried from finite counts (axioms 1a and 2a): a finite world always has one, for either sign, so it became *one energy floor for every size of world* (Lean); deriving that floor from axiom 3 is next. *The antiparticle weighs the same* from the mirror of step 3, if the mirror keeps energy. |
+| One sign of mass (step 6) | 3: one energy floor for every size of world, the antiparticle weighs the same, energy has weight | *A cheapest state exists* was tried from finite counts (axioms 1a and 2a): a finite world always has one, for either sign, so it became *one energy floor for every size of world* (Lean); since Dec 19 axiom 3c's floor is this floor for the field's own pairs, with their equal masses (4.4.29.18, third pass); open: whether massive matter is made of those pairs. *The antiparticle weighs the same* from the mirror of step 3, if the mirror keeps energy. |
 | The rope particle (4.4.29.15) | 4: ħ, G, two stiffnesses | ħ and G are sizes to measure, not derive. The two stiffnesses are fits; the dial k = i giving one of them is the nearest lead. This result is the weakest held. |
 
 The lone axiom most results lean on is 2a (through finite counts and neighbours); 7c turned out not to reach

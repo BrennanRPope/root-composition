@@ -92,6 +92,49 @@ matter in its plainest form (known: Dyson and Lenard 1967, Lieb and Thirring 197
 to derive it: a bound on a world's energy per point that comes from axiom 3 (zeros pull toward their neighbours) rather
 than from a choice.
 
+**Third pass: is axiom 3c's floor this floor? (Dec 19, 2026.)** Axiom 3c (since Dec 19, 2026) says the quantity the
+tick keeps has a least value; round 16 of
+[4.4.29.32.1.4](../4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md)
+found it gives the pull's direction and strength. The question here: is it the floor the second pass ended on?
+
+**Result. Yes, for the field's own pairs, and it gives two of the three assumptions at once. On the tick's own field a
+pair is a bump: a kink up and an antikink down in the stretch between neighbours, which leaves the net stretch (the
+kept count) as it was. At rest the kept quantity is n times the sum of the stretches squared, so the floor is one bound,
+0, for a line of any length, and it holds exactly when the pull's strength n is at least zero, which 3c gives. A kink
+costs n and its antikink the same, so the antiparticle's equal mass comes free. Not settled: these pairs don't stay at
+rest, so whether massive matter is built from them is open, and "energy has weight" is untouched.**
+
+![Left: a bump on a line at rest is a kink up and a kink down in the stretch, each costing n. Middle: the energy at
+rest as bumps are added climbs from a floor of 0 for strength 1 and falls with no floor for strength −1, the same on
+lines of 10, 20 and 40 cells. Right: at strength 1 the bump doesn't stay at rest; it spreads one cell per tick each
+way](figures/cs_field_pairs.png)
+
+4. *The tick's kept quantity on a line.* The motion of every cell squared, plus n times each neighbour stretch now
+   multiplied by the same stretch a tick before (`OneSignMass.fieldKept`; on the checkerboard it is round 16's
+   `OwnZeroTick.keptQ`). At rest, with no motion and the same stretches at both ticks, it is n·Σ d²
+   (`fieldKept_static`). *Picture:* a line of cells joined by springs of strength n; the energy is the springs'
+   stretch.
+5. *The field is a pair world.* States are the stretches of a line at rest, the kept count is their sum, and a pair
+   is a bump, stretches 1 then −1, which keeps the sum and adds 2n (`fieldWorld`). *Equation:* n·(1² + (−1)²) = 2n.
+   *Picture:* one step up and one step down; the line far from the bump is where it was.
+6. *One floor for every size.* The energy at rest is at least 0 on a line of any length exactly when 0 ≤ n
+   (`field_floor_iff`): the floor doesn't depend on the size, which is the second pass's "one energy floor for every
+   size of world", here in the field's own energy, not a chosen one.
+7. *Equal masses.* A kink and an antikink cost the same (`kink_antikink_same`), because flipping every value keeps
+   the kept quantity (`fieldKept_mirror`). With 3c, a kink costs n, its antikink n, a pair 2n, and n ≥ 0
+   (`field_pair_mass`).
+
+**The miss, kept.** The field's pairs are waves, not resting matter: at strength 1 a bump at rest turns to −1 on the
+next tick (`bump_moves`), and only a straight line stays at rest. Something has to hold a pair in place for it to be
+massive matter with a rest energy, and an on-site spring, the usual way, breaks a frame's own zero
+(`OwnZeroTick.onSite_spring_breaks_ownZero`). So 3c is the mass floor for anything made of the field's own pairs;
+whether massive matter is made of them is the open step, and so is "energy has weight" (4.4.29.25).
+
+**What it could become.** If massive matter is a held pair of the field (for example a kept turn round a loop, which
+can't be synced away, `ClockSync.loop_invariant`), then 3c does both jobs, the ledger's "one energy floor for every size
+of world" stops being a separate assumption, and the antiparticle's equal mass is a theorem. What that would take: a
+held pair in the tick's own field whose energy is its kept quantity.
+
 ## Forced fit
 
 - **Tuned:** Every mass slows its clock the same way (a lag of the same sign), put in so every pair attracts.
@@ -106,18 +149,19 @@ than from a choice.
 - Z6's soft rate sync is the linear diffusion of rates; its steady state is the same Laplace problem as Z2, read as a rate. Kuramoto uses sin coupling with K = 1 on a 20³ box.
 - Z7 uses the standard PPN formulas (light bending ∝ (1 + γ)/2, perihelion ∝ (2 + 2γ − β)/3) and the measured bounds from 4.4.29.17. It does not run orbits or light rays.
 - Strength: the pull's size is set by the offset q against K_eff; the ratio of gravity to the charge force is not fixed by the net and stays unproven.
+- Third pass (Dec 19, 2026): whole numbers on a line; the tick's pull of strength n (core result 2.11); its kept quantity read at rest; a pair is a bump in the stretch. That massive matter is made of the field's pairs is not assumed and not shown.
 
 ## Lean
 
-`lean-library/FusedAlgebra/Topics/Lean_4_4_29_18__ClockSync.lean` (core Lean, no `sorry`). It makes the local-turn assumption explicit as a structure, `LocalClocks` (each point its own clock and inverse, no shared clock), and proves `relink_covariant`, `loop_invariant`, `link_syncs_away`, `series_springs`, `tidal_trace`, `tidal_axis_along`, `tidal_axis_across` and `schwarzschild_g00`. `Lean_4_4_29_18__OneSignMass.lean` (Dec 17): `negative_pair_runs_away`, `pair_energy_nonneg`, `mass_nonneg` and `countingWorld_hasCheapest`, and, for finite worlds, `finite_world_free_pairs`, `packed_world_has_cheapest` and `uniform_floor_iff`. Everything else on this page is numerical.
+`lean-library/FusedAlgebra/Topics/Lean_4_4_29_18__ClockSync.lean` (core Lean, no `sorry`). It makes the local-turn assumption explicit as a structure, `LocalClocks` (each point its own clock and inverse, no shared clock), and proves `relink_covariant`, `loop_invariant`, `link_syncs_away`, `series_springs`, `tidal_trace`, `tidal_axis_along`, `tidal_axis_across` and `schwarzschild_g00`. `Lean_4_4_29_18__OneSignMass.lean` (Dec 17): `negative_pair_runs_away`, `pair_energy_nonneg`, `mass_nonneg` and `countingWorld_hasCheapest`, and, for finite worlds, `finite_world_free_pairs`, `packed_world_has_cheapest` and `uniform_floor_iff`; for the tick's own field (Dec 19), `fieldKept_static`, `fieldKept_mirror`, `fieldWorld`, `kink_antikink_same`, `field_floor_iff`, `field_pair_mass` and `bump_moves`. Everything else on this page is numerical.
 
 ## Known vs new
 
 - **Known:** gravitational time dilation and its slope as the weak-field pull, tides as its second derivative (Einstein 1911; any GR text); the tidal tensor (3xᵢxⱼ − r²δᵢⱼ)/r⁵; Kuramoto synchronization (Kuramoto 1975); gauge invariance making a uniform phase offset pure gauge, and Stueckelberg masses (Ruegg and Ruiz-Altaba 2004); Yukawa screening from an on-site term; spin-0 exchange attracting like sources; Nordström's scalar gravity and why it fails (Deruelle 2011); the PPN framework and bounds (Will 2014; Bertotti et al. 2003; Park et al. 2017); the exponential metric (Yilmaz; Misner 1995 on its field equations).
 - **Reframing (ours):** reading Newton's pull and tides as rungs 1 and 2 of a net of local clocks that tend to agree; the shared-clock-screens result as a test of the no-shared-clock fold; the operation's lift as the rule that gives β = 1.
-- **Known (Dec 17):** positive energy and vacuum stability (Bondi 1957 on negative mass); the antiparticle's equal mass (CPT); stability of matter as one floor for every size (Dyson and Lenard 1967, Lieb and Thirring 1975). **Ours:** the statement on the repo's kept counts, in core Lean, and the chain to one sign of clock slowing.
+- **Known (Dec 17):** positive energy and vacuum stability (Bondi 1957 on negative mass); the antiparticle's equal mass (CPT); stability of matter as one floor for every size (Dyson and Lenard 1967, Lieb and Thirring 1975). **Ours:** the statement on the repo's kept counts, in core Lean, and the chain to one sign of clock slowing. **Known (Dec 19):** the energy of a discrete wave equation (springs between neighbours) and kink–antikink pairs as its excitations (standard); charge conjugation giving equal masses (CPT). **Ours:** that axiom 3c's floor is the one-floor-for-every-size rule for the field's own pairs, in core Lean, choice-free.
 - **Possibly new, small:** the series-spring sync stiffness K·s/(K + s) is elementary, but the literature check found no source stating it in these words.
 
 ## Files
 
-`checks.py`, `checks_output.txt`, `results.json`, `figure_data.json`, `figures.py`, `figures/cs1_clock_sync.png`, `SHA256SUMS`. The literature is on [4.4.29.17](../4_4_29_17__literature/README.md).
+`checks.py`, `checks_output.txt`, `results.json`, `figure_data.json`, `figures.py`, `figures/cs1_clock_sync.png`, `figure_field_pairs.py`, `figures/cs_field_pairs.png`, `SHA256SUMS`. The literature is on [4.4.29.17](../4_4_29_17__literature/README.md).

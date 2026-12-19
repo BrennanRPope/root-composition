@@ -565,3 +565,4 @@ K563	A meeting's record is a value with one zero when the meeting is axiom 1's c
 K564	A record turns the way its cells do when a meeting is axiom 1's combined pick	1		
 K565	A meeting's record keeps both cells when a meeting is axiom 1's combined pick	1		
 K566	A pull whose tick keeps a quantity with a floor points toward the neighbours, with strength 0 or 1	1		
+K567	The tick's kept-quantity floor is one floor for every size of world for its own pairs, with equal kink and antikink energy	1		
