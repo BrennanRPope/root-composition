@@ -123,8 +123,13 @@ composable. Each part below does one job, and results cite only the parts they u
   ring's kept quantity has the same floor for those strengths is the standard leapfrog result (the CFL condition), not
   proved here. Page: [4.4.29.32.1.4, round 16](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_32__why-complex/4_4_29_32_1__deriving-six-and-seven/4_4_29_32_1_4__own-zero-tick/README.md).
   The sign of mass rests on "one energy floor for every size of world"
-  ([PHYSICS-WITHOUT-TUNING.md](PHYSICS-WITHOUT-TUNING.md), step 6); if that energy is this kept quantity, 3c does
-  both jobs. That has not been shown.
+  ([PHYSICS-WITHOUT-TUNING.md](PHYSICS-WITHOUT-TUNING.md), step 6). For the field's own pairs, a kink and an antikink in
+  the stretch between neighbours, 3c is that floor: at rest the kept quantity is n·Σ stretch², at least 0 on a line of
+  any length exactly when 0 ≤ n, and a kink and its antikink cost the same, so the antiparticle's equal mass follows too
+  (`OneSignMass.field_floor_iff`, `field_pair_mass`, `kink_antikink_same`; since Dec 19, 2026; page
+  [4.4.29.18](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_18__clock-sync/README.md), third pass).
+  Open: these pairs don't stay at rest (`bump_moves`), so whether massive matter is made of them is not shown, and
+  energy having weight is a separate assumption.
 
   *Before (Dec 18 to Dec 19, 2026), kept as it was:* **Axiom 3b, agreement:** neighbouring zeros tend to agree: each update moves a point's zero toward its neighbours'.
   They tend to be the same, not shared. *Since Dec 18, 2026* this part says only the direction (toward, not away);
@@ -733,7 +738,7 @@ its count; grey physics pieces hold up only the reading of number systems in phy
 | 1c pair picks | axiom | yes | One from each, in one of k kinds, giving k·a·b; k = 0 needs no clause. |
 | 3a locality | axiom | yes | Split out of axiom 3 Dec 18, 2026; the proof of 2.11 (axiom 6 until Dec 18) uses it. |
 | 3b agreement | axiom | yes | Since Dec 19, 2026: says only that neighbours pull (a strength that is not zero); the direction moved to 3c. |
-| 3c a floor | axiom | yes | New Dec 19, 2026: the kept quantity has a least value. Gives the pull's direction and, with 3b, strength 1 (round 16 of 4.4.29.32.1.4). Could also carry the sign of mass if step 6's energy is this quantity, not yet shown; deriving the floor itself is open. |
+| 3c a floor | axiom | yes | New Dec 19, 2026: the kept quantity has a least value. Gives the pull's direction and, with 3b, strength 1 (round 16 of 4.4.29.32.1.4), and is the mass floor for the field's own pairs, with equal antiparticle mass (4.4.29.18, third pass). Open: whether massive matter is made of those pairs; deriving the floor itself. |
 | 2a points and neighbours | axiom | yes | Reworded Dec 17: "finitely many" repeated 1a and was taken out; the points are finite because they are a collection (1a). |
 | the join's four maps (2.3) | witnesses | not an assumption | Four 4×4 maps on fractions written out to show the systems sit inside one home. An existence proof writes its witnesses by hand; they are built from fractions, so from axiom 1. |
 | a map that keeps products (2.5) | theorem input | not an assumption | The Fourier theorems hold "for any φ with φ(x·y) = φ(x)·φ(y)", so nothing about the world is assumed. |
