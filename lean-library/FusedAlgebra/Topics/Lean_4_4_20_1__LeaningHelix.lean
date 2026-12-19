@@ -128,6 +128,7 @@
      moving wave goes at light speed. Known: Feynman checkerboard, quantum walks. Rests on axiom 6's tick and axiom 7 (flagged).
 -/
 import FusedAlgebra.Foundations.Lean_9_2_5_2__Missing
+import FusedAlgebra.Topics.Lean_1_4_3__CornerWeights
 namespace LeaningHelix
 
 /-! ## A. A circular lean: no speed limit, and moving clocks run fast -/
@@ -1132,8 +1133,8 @@ instance : Mul M3 := ⟨fun x y => ⟨x.a*y.a + x.b*y.d + x.c*y.g, x.a*y.b + x.b
   x.d*y.a + x.e*y.d + x.f*y.g, x.d*y.b + x.e*y.e + x.f*y.h, x.d*y.c + x.e*y.f + x.f*y.i,
   x.g*y.a + x.h*y.d + x.i*y.g, x.g*y.b + x.h*y.e + x.i*y.h, x.g*y.c + x.h*y.f + x.i*y.i⟩⟩
 
-def det3 (x : M3) : Rat :=
-  x.a * (x.e * x.i - x.f * x.h) - x.b * (x.d * x.i - x.f * x.g) + x.c * (x.d * x.h - x.e * x.g)
+/-- The determinant of a 3×3 table: page 1.4.3's `det3` read on its nine entries. -/
+def det3 (x : M3) : Rat := CornerWeights.det3 x.a x.b x.c x.d x.e x.f x.g x.h x.i
 
 def negI : M3 := ⟨-1, 0, 0, 0, -1, 0, 0, 0, -1⟩
 
@@ -1141,7 +1142,7 @@ theorem det_sq (x : M3) : det3 (x * x) = det3 x * det3 x := by
   obtain ⟨a, b, c, d, e, f, g, h, i⟩ := x
   show det3 ⟨a*a + b*d + c*g, a*b + b*e + c*h, a*c + b*f + c*i, d*a + e*d + f*g, d*b + e*e + f*h, d*c + e*f + f*i,
     g*a + h*d + i*g, g*b + h*e + i*h, g*c + h*f + i*i⟩ = det3 ⟨a, b, c, d, e, f, g, h, i⟩ * det3 ⟨a, b, c, d, e, f, g, h, i⟩
-  simp only [det3]; grind
+  simp only [det3, CornerWeights.det3]; grind
 
 -- `sq_nn3`: same statement as `Moves.Missing.sq_nonneg`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -1150,7 +1151,7 @@ theorem no_turn_three (B : M3) : B * B ≠ negI := by
   intro hB
   have h1 := det_sq B
   rw [hB] at h1
-  have : det3 negI = -1 := by simp [det3, negI]; grind
+  have : det3 negI = -1 := by simp [det3, CornerWeights.det3, negI]; grind
   have := Moves.Missing.sq_nonneg (det3 B)
   grind
 

@@ -325,7 +325,7 @@ theorem mfib_lift_pair (x0 x1 : R) (n : Nat) :
     rw [circ_lift, h2, h1, show nfib (n + 1 + 1) = nfib (n + 1) + nfib n from rfl,
       show nfib (n + 1 + 2) = nfib (n + 2) + nfib (n + 1) from rfl,
       show nfib (n + 2) = nfib (n + 1) + nfib n from rfl]
-    simp only [pow_add']
+    simp only [OrderedFieldFacts.pow_add]
     constructive_ring
 
 theorem mfib_lift (x0 x1 : R) (n : Nat) :
@@ -335,7 +335,7 @@ theorem mfib_lift (x0 x1 : R) (n : Nat) :
 /-- From 1, 1: the circle-operation Fibonacci numbers are 2^F(n) − 1 (1, 1, 3, 7, 31, 255, 8191, …),
     stated as 1 + x(n+1) = (1 + 1)^F(n+2) in any number system. -/
 theorem mfib_one_one (n : Nat) : 1 + mfib (1 : R) 1 (n + 1) = (1 + 1) ^ nfib (n + 2) := by
-  rw [mfib_lift, show nfib (n + 2) = nfib (n + 1) + nfib n from rfl, pow_add']
+  rw [mfib_lift, show nfib (n + 2) = nfib (n + 1) + nfib n from rfl, OrderedFieldFacts.pow_add]
   constructive_ring
 
 end Semiring

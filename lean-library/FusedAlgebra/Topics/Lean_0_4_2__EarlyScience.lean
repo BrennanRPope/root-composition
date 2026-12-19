@@ -23,7 +23,7 @@ open CircleOp
     sets combines those counts by the circle operation (pick from either, or both, but not nothing) -/
 theorem nonempty_subsets (m n : Nat) :
     circ ((2 : Int) ^ m - 1) ((2 : Int) ^ n - 1) = (2 : Int) ^ (m + n) - 1 := by
-  unfold circ; rw [pow_add']; constructive_ring
+  unfold circ; rw [OrderedFieldFacts.pow_add]; constructive_ring
 
 /-! ## Measurement -/
 

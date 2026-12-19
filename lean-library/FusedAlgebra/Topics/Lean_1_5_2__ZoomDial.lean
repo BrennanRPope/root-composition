@@ -57,7 +57,7 @@ theorem words_weigh (l : List R) (n : Nat) :
     sumL ((words l n).map prodL) = sumL l ^ n := by
   induction n with
   | zero => simp only [words, List.map, sumL, prodL]; constructive_ring
-  | succ n ih => simp only [words]; rw [sumL_flatMap_cons, ih, pow_add' (sumL l) n 1]; constructive_ring
+  | succ n ih => simp only [words]; rw [sumL_flatMap_cons, ih, OrderedFieldFacts.pow_add (sumL l) n 1]; constructive_ring
 
 /-- Partial sums of the word series: Σ_{j<n} xʲ. -/
 def wordPartial (x : R) : Nat → R
@@ -68,7 +68,7 @@ def wordPartial (x : R) : Nat → R
 theorem word_series (x : R) (n : Nat) : (1 - x) * wordPartial x n = 1 - x ^ n := by
   induction n with
   | zero => simp only [wordPartial]; constructive_ring
-  | succ n ih => simp only [wordPartial]; rw [pow_add' x n 1]; grind
+  | succ n ih => simp only [wordPartial]; rw [OrderedFieldFacts.pow_add x n 1]; grind
 
 /-- **At the wall every depth weighs 1:** if the pieces' weights add to 1, so do
     the words of every depth. -/

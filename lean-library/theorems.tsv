@@ -2136,6 +2136,7 @@ FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.add_pos
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.add_zero	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.div_def	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.div_eq_of_eq_mul	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.div_le_of_le_mul	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.div_mul_cancel	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.eq_div_of_mul_eq	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.eq_neg_of_add_eq_zero	
@@ -2349,7 +2350,6 @@ FusedAlgebra.Lean_0_1__Base	CircleOp.neg_one_absorbs	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.no_circInv_at_wall	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.one_add_foldCirc_eq_corners	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.one_pow'	propext
-FusedAlgebra.Lean_0_1__Base	CircleOp.pow_add'	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.pw_add	propext
 FusedAlgebra.Lean_0_1__Base	CircleOp.pw_eq_pow	
 FusedAlgebra.Lean_0_1__Base	CircleOp.pw_mul	propext
@@ -3641,14 +3641,14 @@ FusedAlgebra.Topics.Lean_0_9_2__ContinuedFractions	ContinuedFractions.two_le	pro
 FusedAlgebra.Topics.Lean_0_9_2__ContinuedFractions	ContinuedFractions.write_z	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_9_2__ContinuedFractions	ContinuedFractions.x_ends	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.bernoulli	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.boost_closed	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.boost_half	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.boost_keeps_interval	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.boost_param	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.boost_speed	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.boosts_dense	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.boost_closed	propext
+FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.boost_half	propext
+FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.boost_keeps_interval	propext
+FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.boost_param	propext
+FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.boost_speed	propext
+FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.boosts_dense	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.cancel_pos	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.div_le_of	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.div_le_of	
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.dvd2_of_sq	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.dvd3_of_sq	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.e_gap	propext, Classical.choice, Quot.sound
@@ -3656,8 +3656,8 @@ FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.e_trapped	propext, Class
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.eighth_turn_not_exact	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.fourier_exact	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.half_speed_not_exact	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.ivt	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.le_div_of	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.ivt	propext
+FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.le_div_of	
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.low_is_steps	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.low_le_up	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.low_mono	propext, Classical.choice, Quot.sound
@@ -3670,15 +3670,15 @@ FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.npos	propext, Classical.
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.quarter_turn_period	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.recip	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.sixth_turn_not_exact	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.sp_diff	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.sp_lip	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.sp_mono	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.sp_diff	propext
+FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.sp_lip	propext
+FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.sp_mono	propext
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.step_ge	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.steps_weight	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.third_turn_not_exact	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.tsirelson_not_exact	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.turn_closed	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.turn_param	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.turn_closed	propext
+FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.turn_param	propext
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.up_mono	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.up_one	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.up_step	propext, Classical.choice, Quot.sound
@@ -4151,7 +4151,7 @@ FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.glue_commutes	pr
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.glue_descends	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.glue_twice	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.graph_weight_survives	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.jet_rank	
+FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.jet_rank	propext
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.ladder_forces_c3	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.ladder_forces_c4	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_2_2_7__ShapeDirections	ShapeDirections.ladder_jets_commute	propext, Classical.choice, Quot.sound
@@ -6341,7 +6341,7 @@ FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	LinearAlgebraCirc.fl_scale	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	LinearAlgebraCirc.kdv_two_soliton	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	LinearAlgebraCirc.mono_compose	propext
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	LinearAlgebraCirc.mono_hom	propext
-FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	LinearAlgebraCirc.pow_mul''	propext
+FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	LinearAlgebraCirc.pow_mul''	
 FusedAlgebra.Topics.Lean_7_1_2__LinearAlgebra	LinearAlgebraCirc.rotation_circle	propext, Classical.choice, Quot.sound
 FusedAlgebra.Topics.Lean_7_1_3__GroupsLie	GroupsLie.Bl_diag	propext
 FusedAlgebra.Topics.Lean_7_1_3__GroupsLie	GroupsLie.Bl_invariant	propext

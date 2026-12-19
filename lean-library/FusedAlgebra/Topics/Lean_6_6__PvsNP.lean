@@ -187,7 +187,7 @@ theorem modp_period (q : R) (p m : Nat) (hq : q ^ p = 1) :
     (q - 1) * QDial.qnum q (m + p) = (q - 1) * QDial.qnum q m := by
   have h1 := QDial.qnum_lift q (m + p)
   have h2 := QDial.qnum_lift q m
-  rw [pow_add', hq] at h1
+  rw [OrderedFieldFacts.pow_add, hq] at h1
   grind
 
 end Witness

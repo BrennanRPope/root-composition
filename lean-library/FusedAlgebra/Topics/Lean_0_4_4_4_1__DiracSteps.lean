@@ -125,7 +125,8 @@ theorem face_ignores_own_zero (u01 u12 v02 z0 z1 z2 w0 w1 w2 : R)
 
 /-! ## B. Whole turns -/
 
--- `pow_add'` and `one_pow'`: the base page's (`CircleOp.pow_add'`, `CircleOp.one_pow'`), one proof per fact.
+-- `pow_add'` and `one_pow'`: the shared `OrderedFieldFacts.pow_add` and the base page's `CircleOp.one_pow'`, one
+-- proof per fact.
 
 -- `pow_mul'`: same statement as `Dynamics.pow_mul_R`, kept there (one proof per fact, Dec 17, 2026).
 
@@ -138,7 +139,7 @@ theorem only_whole_turns (w : R) (N q : Nat) (hN0 : 0 < N) (hN : w ^ N = 1)
     (hmin : ∀ r, 0 < r → r < N → w ^ r ≠ 1) (hq : w ^ q = 1) : N ∣ q := by
   have hsplit : w ^ q = w ^ (q % N) := by
     have e : q = N * (q / N) + q % N := (Nat.div_add_mod q N).symm
-    rw [e, pow_add', whole_turns_allowed w N (q / N) hN, Nat.mul_add_mod_self_left]
+    rw [e, OrderedFieldFacts.pow_add, whole_turns_allowed w N (q / N) hN, Nat.mul_add_mod_self_left]
     rw [Nat.mod_mod, OrderedFieldFacts.one_mul]
   have hr : w ^ (q % N) = 1 := by rw [← hsplit]; exact hq
   refine Nat.dvd_of_mod_eq_zero ?_

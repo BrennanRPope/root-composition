@@ -550,7 +550,7 @@ theorem stair_lt_succ (n : Nat) (hn : 1 ≤ n) : stair n < (stair (n + 1) : α) 
   rw [OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_pow, OrderedFieldFacts.natCast_pow,
     OrderedFieldFacts.natCast_pow] at hnat
   have e : ((m + 2 : Nat) : α) ^ (2 * (m + 1) + 1) = ((m + 2 : Nat) : α) ^ (m + 1) * ((m + 2 : Nat) : α) ^ (m + 2) := by
-    rw [← pow_add']; congr 1; constructive_linarith
+    rw [← OrderedFieldFacts.pow_add]; congr 1; constructive_linarith
   rw [e, ← hA, ← hB] at hnat
   have hP : (0 : α) < ((m + 1 : Nat) : α) ^ (m + 1) :=
     OrderedFieldFacts.pow_pos (OrderedFieldFacts.natCast_pos.mpr (by constructive_linarith))

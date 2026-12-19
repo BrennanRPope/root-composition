@@ -316,7 +316,7 @@ theorem tateRel_trans (q : R) {a b c : R} (h₁ : tateRel q a b) (h₂ : tateRel
   obtain ⟨m, n, h₁⟩ := h₁
   obtain ⟨r, s, h₂⟩ := h₂
   refine ⟨m + r, s + n, ?_⟩
-  rw [pow_add', pow_add']
+  rw [OrderedFieldFacts.pow_add, OrderedFieldFacts.pow_add]
   calc (1 + a) * (q ^ m * q ^ r) = ((1 + a) * q ^ m) * q ^ r := by constructive_ring
     _ = ((1 + b) * q ^ r) * q ^ n := by rw [h₁]; constructive_ring
     _ = (1 + c) * (q ^ s * q ^ n) := by rw [h₂]; constructive_ring
@@ -332,7 +332,7 @@ theorem tateRel_circ (q : R) {a a' b b' : R} (ha : tateRel q a a') (hb : tateRel
   obtain ⟨m, n, ha⟩ := ha
   obtain ⟨r, s, hb⟩ := hb
   refine ⟨m + r, n + s, ?_⟩
-  rw [circ_lift, circ_lift, pow_add', pow_add']
+  rw [circ_lift, circ_lift, OrderedFieldFacts.pow_add, OrderedFieldFacts.pow_add]
   calc (1 + a) * (1 + b) * (q ^ m * q ^ r) = ((1 + a) * q ^ m) * ((1 + b) * q ^ r) := by constructive_ring
     _ = ((1 + a') * q ^ n) * ((1 + b') * q ^ s) := by rw [ha, hb]
     _ = (1 + a') * (1 + b') * (q ^ n * q ^ s) := by constructive_ring

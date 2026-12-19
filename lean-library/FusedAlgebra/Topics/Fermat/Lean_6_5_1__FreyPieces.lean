@@ -234,7 +234,7 @@ theorem normalize_core {p : Nat} (hp : p % 2 = 1) {o1 e o2 : Int}
 theorem two_pow_dvd {p : Nat} (h5 : 5 ≤ p) {b : Int} (hb : b % 2 = 0) : (32 : Int) ∣ b ^ p := by
   obtain ⟨k, rfl⟩ : ∃ k, b = 2 * k := ⟨b / 2, by omega⟩
   obtain ⟨m, rfl⟩ : ∃ m, p = 5 + m := ⟨p - 5, by omega⟩
-  rw [mul_pow', pow_add']
+  rw [mul_pow', OrderedFieldFacts.pow_add]
   exact ⟨2 ^ m * k ^ (5 + m), by rw [show (2:Int) ^ 5 = 32 by decide]; grind⟩
 
 /-- 2d. Frey normalization: a coprime Int solution for odd p ≥ 5 becomes one with a' ≡ 3 mod 4, b' even, 32 ∣ b'^p, same |abc|. -/

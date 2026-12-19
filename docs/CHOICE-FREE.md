@@ -444,8 +444,14 @@ their checked versions are in the library.
   3698). Found on the way: `constructive_ac` reads two sums as different when their `+` comes by different instance
   paths; reading operations up to definitional equality would fix it.
 - **Dec 19, 2026: two copies merged.** The 3×3 determinant is defined once, on page 1.4.3 (`CornerWeights.det3`);
-  page 0.4.4.4 uses it as the signed volume of three vectors. The power rules `pow_add'` and `one_pow'` on page
-  0.4.4.4.1 were copies of the base page's (`CircleOp.pow_add'`, `CircleOp.one_pow'`) and now point there.
+  page 0.4.4.4 uses it as the signed volume of three vectors, page 2.2.7 on whole numbers and page 4.4.20.1 on its
+  3×3 tables. `pow_add` is proved once, in `OrderedFieldFacts` (the base page's `pow_add'` and page 0.4.4.4.1's copy
+  point there), and `one_pow'` once, on the base page. Page 1.6.1 keeps a whole-number `pow_add'` of its own, still to
+  be folded in.
+- **Dec 19, 2026: page 0.9 (fractions underneath), first part.** Turns, boosts, velocity addition and the limit
+  (sections A to C) hold in any ordered field, so on the choice-free fractions of page 9.2.5.7 too; the field
+  identities clear denominators by hand (`div_def`, `mul_inv_cancel`, `inv_mul_rev`), with a new shared bound,
+  `OrderedFieldFacts.div_le_of_le_mul`. Sections D to F follow. 17 names came off (3698 to 3681).
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions
