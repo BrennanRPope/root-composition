@@ -74,9 +74,16 @@
      counted in steps (`StepCoords`, `pull_is_meeting_on`; from locality itself, `pull_is_meeting_local_on`). Values along a step are evenly spaced only when k·g² = 0
      (`dialMultiple_evenly_spaced_iff`), so round 6's reading counts steps. Miss kept: with totals in values the dial-k
      meeting signals exactly when k ≠ 0 (`dialMeet_noSignal_iff`); its pair-pick term is the cross term.
+  P. Round 16. Which way a pull points (axiom 3b): on the checkerboard pattern the tick with round 8's pull moves the
+     gap by gap' = (2 − 4n)·gap − gap_before, the rest dropping out (`checker_gap_of_pull`); that keeps one quantity
+     (`keptQ_kept`), which has a floor exactly when 0 ≤ n ≤ 1 (`keptQ_floor_iff`, `floor_iff_strength`); a push or
+     an overshoot has none (`keptQ_no_floor`) and its gap grows without bound (`off_strength_runs_away`). On whole
+     numbers a pull with a floor has strength 0 or 1 (`floor_whole_strength`). Miss kept: at strength 1 the floor is
+     reached by a growing gap (`keptQ_magic`, `magic_gap_grows`).
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
+import FusedAlgebra.Topics.Lean_0_1_7__JetFields
 namespace OwnZeroTick
 
 /-! ## A–B. A tick that can't tell where the frame's zero, or its rest, sits -/
@@ -1445,5 +1452,208 @@ theorem dialMeet_noSignal_iff (k : Int) : PairNoSignal (fun v => v.1 + v.2 + k *
   · intro hk l l' _ h1 h2
     rw [sumOver_pair_parts, sumOver_pair_parts, h1, h2, hk]
     constructive_ring
+
+/-! ## P. Round 16: which way a pull points (axiom 3b, Dec 18, 2026)
+
+Axiom 3b says an update moves a point's zero toward its neighbours', not away. Round 8 settled the pull's form,
+rest plus n times (l − x) + (r − x), but not the sign of n. Here the sign comes from a floor. On the checkerboard
+pattern (two values X and Y alternating along a line or round any even ring, so each cell's two neighbours hold the
+other value) the tick next = 2·now − before + pull keeps the pattern, and the gap X − Y follows one recurrence. The
+recurrence keeps a quantity; that quantity has a least value exactly when 0 ≤ n ≤ 1, so a pull toward the neighbours
+and not past them. A push (n < 0) or an overshoot (n ≥ 2) has no least value, and a gap one apart doubles every tick.
+On whole numbers the only strengths with a floor are 0 (no pull) and 1 (round 2's magic step). -/
+
+section WhichWay
+
+/-- **The checkerboard gap.** Plain words: with round 8's pull (rest w, strength n, favouring neither neighbour), two
+values alternating along the line keep alternating, the rest moves both alike and drops out of their gap, and the gap
+follows gap' = (2 − 4n)·gap − gap_before. Formally: for P as in `mirror_equal_strength`, n = P 0 1 0 − P 0 0 0,
+(2X − X_b + P X Y Y) − (2Y − Y_b + P Y X X) = (2 − 4n)(X − Y) − (X_b − Y_b). -/
+theorem checker_gap_of_pull (P : Int → Int → Int → Int) (hz : KeepsOwnZero P)
+    (hn : PairNoSignal (fun v => P 0 v.1 v.2)) (hm : ∀ x l r, P x l r = P x r l) (X Xb Y Yb : Int) :
+    (2 * X - Xb + P X Y Y) - (2 * Y - Yb + P Y X X) =
+      (2 - 4 * (P 0 1 0 - P 0 0 0)) * (X - Y) - (Xb - Yb) := by
+  rw [mirror_equal_strength P hz hn hm X Y Y, mirror_equal_strength P hz hn hm Y X X]
+  constructive_ring
+
+/-- **A gap that follows the checkerboard recurrence.** Plain words: each tick's gap is c times the last gap less the
+one before. Formally: g (t + 2) = c · g (t + 1) − g t for every t. -/
+def GapRec (c : Int) (g : Nat → Int) : Prop := ∀ t, g (t + 2) = c * g (t + 1) - g t
+
+/-- **The quantity the gap keeps.** Plain words: from this gap a and the last gap b, a² + b² − c·a·b; for c = 2 − 4n
+it is twice the tick's kept quantity on the pattern (motion squared plus n times the stretch at two ticks).
+Formally: keptQ c a b = a·a + b·b − c·a·b. -/
+def keptQ (c a b : Int) : Int := a * a + b * b - c * a * b
+
+/-- **The gap keeps it.** keptQ c (g (t + 2)) (g (t + 1)) = keptQ c (g (t + 1)) (g t) along any gap that follows the
+recurrence: the same quantity every tick. -/
+theorem keptQ_kept (c : Int) (g : Nat → Int) (h : GapRec c g) (t : Nat) :
+    keptQ c (g (t + 2)) (g (t + 1)) = keptQ c (g (t + 1)) (g t) := by
+  simp only [keptQ]; rw [h t]; constructive_ring
+
+/-- **A floor exactly for −2 ≤ c ≤ 2.** Plain words: the kept quantity never goes below zero for any pair of gaps
+exactly when c lies between −2 and 2; the two test pairs (1, 1) and (1, −1) find the edges, and inside them the
+quantity is a sum of two squares with weights 2 − c and 2 + c. Formally: (∀ a b, 0 ≤ keptQ c a b) ↔ −2 ≤ c ≤ 2, with
+4·keptQ c a b = (2 − c)(a + b)² + (2 + c)(a − b)². -/
+theorem keptQ_floor_iff (c : Int) : (∀ a b, 0 ≤ keptQ c a b) ↔ (-2 ≤ c ∧ c ≤ 2) := by
+  constructor
+  · intro h
+    have h1 := h 1 1
+    have h2 := h 1 (-1)
+    simp only [keptQ] at h1 h2
+    constructor <;> constructive_linarith
+  · rintro ⟨lo, hi⟩ a b
+    have s1 := CircleOp.JetFields.sq_nonneg_int (a + b)
+    have s2 := CircleOp.JetFields.sq_nonneg_int (a - b)
+    have p1 := Int.mul_nonneg (show 0 ≤ 2 - c by constructive_linarith) s1
+    have p2 := Int.mul_nonneg (show 0 ≤ 2 + c by constructive_linarith) s2
+    have e : 4 * keptQ c a b = (2 - c) * ((a + b) * (a + b)) + (2 + c) * ((a - b) * (a - b)) := by
+      simp only [keptQ]; constructive_ring
+    constructive_linarith
+
+/-- **A floor exactly when the pull points toward the neighbours and not past them.** With c = 2 − 4n: the kept
+quantity has a floor exactly when 0 ≤ n ≤ 1. -/
+theorem floor_iff_strength (n : Int) : (∀ a b, 0 ≤ keptQ (2 - 4 * n) a b) ↔ (0 ≤ n ∧ n ≤ 1) := by
+  rw [keptQ_floor_iff]
+  constructor
+  · rintro ⟨lo, hi⟩; constructor <;> constructive_linarith
+  · rintro ⟨lo, hi⟩; constructor <;> constructive_linarith
+
+/-- **On whole numbers: strength 0 or 1.** A whole-number strength with a floor is 0 (no pull) or 1. -/
+theorem floor_whole_strength (n : Int) (h : ∀ a b, 0 ≤ keptQ (2 - 4 * n) a b) : n = 0 ∨ n = 1 := by
+  have ⟨lo, hi⟩ := (floor_iff_strength n).1 h
+  match n, lo, hi with
+  | 0, _, _ => exact Or.inl rfl
+  | 1, _, _ => exact Or.inr rfl
+  | .ofNat (k + 2), _, hi =>
+    rw [Int.ofNat_eq_coe, Int.natCast_add] at hi
+    exact absurd hi (by intro h'; constructive_linarith)
+  | .negSucc k, lo, _ =>
+    rw [Int.negSucc_eq] at lo
+    exact absurd lo (by intro h'; constructive_linarith)
+
+/-- Equal gaps m, m with m ≥ 1 sit at or below −m when c ≥ 3. -/
+theorem keptQ_diag_le (c m : Int) (hc : 3 ≤ c) (hm : 1 ≤ m) : keptQ c m m ≤ -m := by
+  have p := Int.mul_nonneg (show 0 ≤ c - 3 by constructive_linarith)
+    (CircleOp.JetFields.sq_nonneg_int m)
+  have q := Int.mul_nonneg (show 0 ≤ m by constructive_linarith) (show 0 ≤ m - 1 by constructive_linarith)
+  rw [show (c - 3) * (m * m) = c * m * m - 3 * (m * m) by constructive_ring] at p
+  rw [show m * (m - 1) = m * m - m by constructive_ring] at q
+  simp only [keptQ]
+  constructive_linarith
+
+/-- **No floor for a push or an overshoot.** Plain words: when c ≥ 3 or c ≤ −3 (n < 0 or n ≥ 2), every bound has a
+pair of gaps whose kept quantity is below it: there is no cheapest state. Formally: for |c| ≥ 3 and every F there
+are a, b with keptQ c a b < F (a = F² + 1, b = ±a). -/
+theorem keptQ_no_floor (c : Int) (hc : 3 ≤ c ∨ c ≤ -3) (F : Int) : ∃ a b, keptQ c a b < F := by
+  have s := CircleOp.JetFields.sq_nonneg_int (2 * F + 1)
+  rw [show (2 * F + 1) * (2 * F + 1) = 4 * (F * F) + 4 * F + 1 by constructive_ring] at s
+  have m1 : 1 ≤ F * F + 1 := by
+    have := CircleOp.JetFields.sq_nonneg_int F; constructive_linarith
+  rcases hc with hc | hc
+  · have k := keptQ_diag_le c (F * F + 1) hc m1
+    exact ⟨F * F + 1, F * F + 1, by constructive_linarith⟩
+  · have k := keptQ_diag_le (-c) (F * F + 1) (by constructive_linarith) m1
+    have e : keptQ c (F * F + 1) (-(F * F + 1)) = keptQ (-c) (F * F + 1) (F * F + 1) := by
+      simp only [keptQ]; constructive_ring
+    exact ⟨F * F + 1, -(F * F + 1), by rw [e]; constructive_linarith⟩
+
+/-- **A gap that grows when c ≥ 3.** Plain words: from a gap that starts at or above zero and doesn't shrink on the
+first tick, every tick at least doubles it. Formally: GapRec c g, c ≥ 3, 0 ≤ g 0 ≤ g 1 give 0 ≤ g t ≤ g (t + 1) and
+2 · g (t + 1) ≤ g (t + 2) for every t. -/
+theorem gap_doubles (c : Int) (hc : 3 ≤ c) (g : Nat → Int) (h : GapRec c g) (h0 : 0 ≤ g 0) (h1 : g 0 ≤ g 1) :
+    ∀ t, 0 ≤ g t ∧ g t ≤ g (t + 1) ∧ 2 * g (t + 1) ≤ g (t + 2) := by
+  have key : ∀ a b : Int, 0 ≤ a → a ≤ b → 2 * b ≤ c * b - a := fun a b ha hab => by
+    have p := Int.mul_nonneg (show 0 ≤ c - 3 by constructive_linarith) (show 0 ≤ b by constructive_linarith)
+    rw [show (c - 3) * b = c * b - 3 * b by constructive_ring] at p
+    constructive_linarith
+  have inv : ∀ t, 0 ≤ g t ∧ g t ≤ g (t + 1) := by
+    intro t
+    induction t with
+    | zero => exact ⟨h0, h1⟩
+    | succ t ih =>
+      have ⟨i1, i2⟩ := ih
+      have k := key _ _ i1 i2
+      have e := h t
+      refine ⟨by constructive_linarith, ?_⟩
+      show g (t + 1) ≤ g (t + 2)
+      rw [e]; constructive_linarith
+  intro t
+  refine ⟨(inv t).1, (inv t).2, ?_⟩
+  rw [h t]; exact key _ _ (inv t).1 (inv t).2
+
+/-- The gap from 0 then 1: g 0 = 0, g 1 = 1, g (t + 2) = c · g (t + 1) − g t. -/
+def gapSeq (c : Int) : Nat → Int
+  | 0 => 0
+  | 1 => 1
+  | t + 2 => c * gapSeq c (t + 1) - gapSeq c t
+
+theorem gapSeq_rec (c : Int) : GapRec c (gapSeq c) := fun _ => rfl
+
+/-- A sign that flips every tick: 1, −1, 1, … -/
+def altSign : Nat → Int
+  | 0 => 1
+  | t + 1 => -altSign t
+
+theorem altSign_cases (t : Nat) : altSign t = 1 ∨ altSign t = -1 := by
+  induction t with
+  | zero => exact Or.inl rfl
+  | succ t ih =>
+    simp only [altSign]
+    rcases ih with h | h
+    · rw [h]; exact Or.inr rfl
+    · rw [h]; exact Or.inl rfl
+
+/-- **Flipping every other sign turns c into −c.** Plain words: a gap that overshoots, read with its sign flipped
+every other tick, is a gap that runs the other way. Formally: GapRec c g ⇒ GapRec (−c) (t ↦ ±g t). -/
+theorem gapRec_flip (c : Int) (g : Nat → Int) (h : GapRec c g) : GapRec (-c) (fun t => -(altSign t * g t)) := by
+  intro t
+  simp only [altSign]
+  rw [h t]; constructive_ring
+
+/-- The gap of a start one apart, when c ≥ 3, is at least t at tick t. -/
+theorem gap_at_least (c : Int) (hc : 3 ≤ c) (g : Nat → Int) (h : GapRec c g) (h0 : g 0 = 0) (h1 : g 1 = 1) :
+    ∀ t : Nat, (t : Int) ≤ g t := by
+  have d := gap_doubles c hc g h (by rw [h0]; decide) (by rw [h0, h1]; decide)
+  intro t
+  induction t with
+  | zero => exact (d 0).1
+  | succ t ih =>
+    have a := (d t).2.1
+    cases t with
+    | zero => rw [h1]; decide
+    | succ t =>
+      have b := (d t).2.2
+      have c' := (d t).1
+      rw [Int.natCast_succ]
+      have : ((t + 1 : Nat) : Int) = (t : Int) + 1 := Int.natCast_succ t
+      rw [this] at ih ⊢
+      constructive_linarith
+
+/-- **A push or an overshoot runs away.** Plain words: for whole strength n < 0 (a push) or n ≥ 2 (a pull past the
+neighbours), the checkerboard gap from a start one apart grows past every bound. Formally: for every N there is a
+tick t with N ≤ g t or g t ≤ −N, where g = gapSeq (2 − 4n). -/
+theorem off_strength_runs_away (n : Int) (hn : n < 0 ∨ 2 ≤ n) (N : Nat) :
+    ∃ t : Nat, (N : Int) ≤ gapSeq (2 - 4 * n) t ∨ gapSeq (2 - 4 * n) t ≤ -(N : Int) := by
+  rcases hn with hn | hn
+  · exact ⟨N, Or.inl (gap_at_least _ (by constructive_linarith) _ (gapSeq_rec _) rfl rfl N)⟩
+  · have hc : 3 ≤ -(2 - 4 * n) := by constructive_linarith
+    have l := gap_at_least _ hc _ (gapRec_flip _ _ (gapSeq_rec _))
+      (by simp only [gapSeq]; constructive_ring) (by simp only [gapSeq, altSign]; constructive_ring) N
+    refine ⟨N, ?_⟩
+    rcases altSign_cases N with s | s
+    · rw [s] at l; right; constructive_linarith
+    · rw [s] at l; left; constructive_linarith
+
+/-- **Miss kept: at strength 1 the floor is reached by a growing gap.** For n = 1 (c = −2) the kept quantity is
+(a + b)², zero whenever the gap just flips sign, so a gap can grow (1, −2, 3, −4, …) at no cost: the floor holds,
+but it isn't strict on the checkerboard. -/
+theorem keptQ_magic (a b : Int) : keptQ (-2) a b = (a + b) * (a + b) := by
+  simp only [keptQ]; constructive_ring
+
+theorem magic_gap_grows : gapSeq (-2) 4 = -4 ∧ keptQ (-2) (gapSeq (-2) 4) (gapSeq (-2) 3) = 1 := by
+  constructor <;> decide
+
+end WhichWay
 
 end OwnZeroTick

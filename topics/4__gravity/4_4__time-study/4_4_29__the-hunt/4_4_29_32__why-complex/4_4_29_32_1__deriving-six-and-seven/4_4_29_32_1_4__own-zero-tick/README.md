@@ -14,7 +14,8 @@ signalling on the pair (Dec 18, 2026); round 9 builds that last from a shared re
 the same day (Brennan: "Yes, it should come off"); round 10 derives that no signalling from locality (axiom 3a) and
 counting by members, and round 11 does the same for the form of a reading, all but an empty slot reading nothing
 (Dec 18, 2026); that piece is now read into axiom 3a (Brennan: "Read it into 3a"); round 12 checks it on every dial: it holds
-when readings count the dial's steps.**
+when readings count the dial's steps; round 16 finds axiom 3b's direction (toward, not away) follows from a floor
+on the tick's kept quantity, which also fixes the strength at 1 on whole numbers (Dec 18, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -521,6 +522,65 @@ reading must use the evenly spaced count is the reading, not yet a theorem. This
 physics: on a dial with pair picks, a pull that sends no signal is linear in steps, the dial's log, not in values. Axiom 6
 moved to the core results as 2.11 the same day (Brennan: "Merge it").
 
+## Round 16: which way a pull points (axiom 3b, Dec 18, 2026)
+
+> Brennan, Dec 18, 2026, on a call (relayed): "The physics work should try to derive axiom 3b next."
+
+**Result. Axiom 3b's direction, toward the neighbours and not away, follows from one thing: the tick keeps a quantity
+that has a floor (a cheapest state). On the checkerboard pattern the pull of round 8 moves the gap between the two
+values by gap' = (2 − 4n)·gap − gap_before, with the rest dropping out (`checker_gap_of_pull`). That recurrence keeps
+one quantity (`keptQ_kept`), and it has a floor exactly when 0 ≤ n ≤ 1 (`keptQ_floor_iff`, `floor_iff_strength`): a
+pull toward the neighbours and not past them. On whole numbers that leaves strength 0 (no pull) or 1
+(`floor_whole_strength`), and 1 is round 2's magic step, a wave that moves one cell per tick. So the floor fixes the
+strength too, with nothing tuned. Not derived from the axioms alone: the floor is still an assumption, the same kind
+as step 6's "one energy floor for every size of world".**
+
+![Left: one raised cell at rest, ticked with a pull toward the neighbours (strength 1: a wave moving one cell per
+tick, sizes stay small) and with a push (strength −1: sizes 3, 13, 63, 321 and on). Middle: the kept quantity at the
+two test pairs, 4n and 4 − 4n; both are at or above zero only for 0 ≤ n ≤ 1. Right: the gap of a start one apart by
+tick, on a log scale: a push and an overshoot double every tick, strengths 0 and 1 grow by one](figures/which_way.png)
+
+47. **What 3b says, and what was left.** Round 8 fixed the pull's form: the frame's rest plus n times
+    (l − x) + (r − x) (`mirror_equal_strength`). Axiom 3b adds only the sign: toward, n > 0. The axiom review
+    guessed this might come from step 6's energy floor, untested.
+    *Equation:* P(x, l, r) = w + n·((l − x) + (r − x)). *Picture:* each cell is tied to its two neighbours by a
+    spring of strength n; n > 0 pulls it toward them, n < 0 pushes it away.
+48. **A pattern that keeps its shape.** Put two values X and Y alternating along the line, or round any ring with an
+    even number of cells. Each X cell's neighbours are both Y, so the tick next = 2·now − before + pull keeps the
+    pattern, and the rest w moves both values alike and drops out of their gap (`checker_gap_of_pull`).
+    *Equation:* gap' = (2 − 4n)·gap − gap_before. *Picture:* the whole line folds onto two cells; only the height of
+    the zigzag matters.
+49. **The kept quantity.** Along that recurrence the quantity a² + b² − c·a·b, with a the gap now and b the gap
+    before and c = 2 − 4n, is the same every tick (`keptQ_kept`). On the pattern it is twice the tick's kept quantity:
+    the motion squared plus n times the stretch at two ticks.
+    *Equation:* keptQ(g₂, g₁) = keptQ(g₁, g₀). *Picture:* the point (gap now, gap before) moves on one level curve
+    of a fixed bowl or saddle.
+50. **When it has a floor.** The quantity never goes below zero exactly when −2 ≤ c ≤ 2 (`keptQ_floor_iff`): the pairs
+    (1, 1) and (1, −1) find the edges, and inside them 4·keptQ = (2 − c)(a + b)² + (2 + c)(a − b)², two squares with
+    weights at or above zero. With c = 2 − 4n that is 0 ≤ n ≤ 1 (`floor_iff_strength`).
+    *Equation:* 4n ≥ 0 and 4 − 4n ≥ 0. *Picture:* the level curves are ellipses (a bowl with a bottom) for
+    0 < n < 1 and hyperbolas (a saddle with no bottom) outside.
+51. **No floor, runaway.** For a push (n < 0) or an overshoot (n ≥ 2), every bound has states below it
+    (`keptQ_no_floor`), and a gap one apart at least doubles every tick (`gap_doubles`, `off_strength_runs_away`;
+    the overshoot read with every other sign flipped, `gapRec_flip`).
+    *Equation:* 2·g(t + 1) ≤ g(t + 2). *Picture:* on the saddle the point slides down an arm forever.
+52. **The strength, untuned.** On whole numbers a floor leaves n = 0 or n = 1 (`floor_whole_strength`). n = 0 is no
+    pull, the neighbours never meet. n = 1 is the magic step of round 2: a wave moves exactly one cell per tick. So
+    "zeros tend to agree" (some pull) plus the floor gives strength 1, not a chosen number.
+
+**Miss kept.** At n = 1 the floor is reached but not strictly: the kept quantity is (a + b)² (`keptQ_magic`), zero
+whenever the gap just flips sign, so the zigzag can grow by one a tick (1, −2, 3, −4) at no cost
+(`magic_gap_grows`); the same slow growth shows at n = 0. A floor does not stop every growth, only the runaway.
+
+**What it still rests on, and what it could become.** This derives the direction from a floor; it does not derive the
+floor. The test is on the checkerboard pattern, which every even ring and the endless line have, so a floor for the
+tick on every such world needs 0 ≤ n ≤ 1; that the floor then holds on every ring for those n (the whole ring's
+kept quantity) is the standard leapfrog result, not proved here. The proof is on dial 0 counts; counted in steps the
+recurrence is the same (round 12), not re-proved. Two ways forward: replace 3b's "toward" by "the tick keeps a
+quantity with a floor", one assumption doing 3b's job and step 6's (mass ≥ 0), if the two floors are shown to be the
+same; or derive the floor itself. With fractions for n the floor allows the whole range 0 ≤ n ≤ 1, so the strength
+is pinned only on whole numbers.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -571,6 +631,10 @@ Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS
 - Section O: values counted in steps (a bijection to the whole numbers carrying the operation to adding); on dial k
   the multiples of one step g with 1 + k·g not 0, 1 or −1; negative multiples checked with exact fractions only;
   readings and totals count steps (round 6's evenly spaced reading, argued, not a theorem).
+- Section P: whole numbers on dial 0; round 8's pull (own zero, no signal on the pair, the mirror); the tick
+  next = 2·now − before + pull (round 1); the checkerboard pattern (an even ring or the endless line). The floor of
+  the kept quantity is assumed, not derived; that it is the whole ring's energy is the standard leapfrog result, not
+  proved here; step counts on dial k are argued from round 12, not re-proved.
 - Modelling readings: a pull on a cell is its meeting with its neighbours' displacements, built by the operation
   (round 2); a frame's history entries share the frame's zero (axiom 2 on a record, as in C120); the frame's
   zero of rate is its own too (axiom 2 on the step); a tick reads only the last two entries (C113).
@@ -612,12 +676,15 @@ to rule 2, and the miss that steering can't see a reading's constant part. Known
 variable 1 + k·a turns a + b + k·a·b into multiplication (the repo's own C-level fact, standard for this operation);
 transport of structure along an isomorphism (standard). Ours: the core-Lean, choice-free proof that the derivation
 holds on every dial with totals in steps, and the miss that the dial-k meeting is the cross term when totals add
-values.
+values. Known (round 16): the leapfrog wave equation keeps an energy and is stable only for Courant number squared
+between 0 and 1, the CFL condition (Courant, Friedrichs and Lewy 1928); an attractive coupling is the stable sign
+(standard). Ours: reading the stable sign as axiom 3b's direction, the core-Lean, choice-free proof on the
+checkerboard gap, and that on whole numbers the floor pins the strength at the magic step.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py). Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py). Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
@@ -628,4 +695,6 @@ Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signa
 - A. M. Gleason, "Measures on the closed subspaces of a Hilbert space", J. Math. Mech. 6 (1957) 885.
 - P. Busch, "Quantum states and generalized observables: a simple proof of Gleason's theorem", Phys. Rev. Lett. 91
   (2003) 120403.
+- R. Courant, K. Friedrichs and H. Lewy, "Über die partiellen Differenzengleichungen der mathematischen Physik",
+  Math. Ann. 100 (1928) 32.
 - 4.4.29.18 (clock sync: only rate sync slows clocks), 4.4.29.32.1.2 (C119), 4.4.29.32.1.3 (C120), 6.2.9.3.1.1 (C113) and 0.4.4.1 (C115) in this repo.
