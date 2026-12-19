@@ -2,8 +2,8 @@
 
 **Tree [0.4.5.2-O](../../../../docs/TREE.md)** · open · 0 Trunk: the operation › 0.4 The landscape of fused laws · round 2 of [0.4.5](../README.md) · also at 7.1.3, 3.4 · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Nov 30, on a call: "I want to understand where my law ... is missing ... if we just compare all of the known Lie
-algebras", and then: "let's start a couple threads on the pieces that we know we haven't touched." This page is the
+Question: where is the operation missing, if we compare it with all of the known Lie algebras? Round 2 of
+[0.4.5](../README.md) takes the pieces not yet touched, one page each. This page is the
 symplectic family, type C_n: the matrices that keep the area form ω(v, w) = vᵀJw, the symmetry group of Hamiltonian
 mechanics (positions and momenta). [0.4.5](../README.md) had checked one example (sp(4) lands in Sp(4) by Cayley); this
 round goes through the family properly.

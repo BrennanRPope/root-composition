@@ -17,7 +17,7 @@ Euler's identity is the sentence that joins them. Euler is known; reading it thr
 
 **For quantum gravity**, e, i and π fix the *kinds* of dial needed: c (signature, flipped by Wick rotation), ħ (order, with its direction forced and its size free), and a compulsory 2π period at every horizon. Hawking's temperature is the one formula where e, i, π, ħ, c and G all meet. G still has no dial: Euler links the dials' directions, not their sizes.
 
-**Brennan's hunch** was that classical physics is a resolved composition chain and quantum physics is the steps along it. The test is in [chain-resolves/](3_1_5_2__chain-resolves/). Resolving the chain *allows* any dial for short trips. Two separate things *force* the imaginary one:
+**The hunch** was that classical physics is a resolved composition chain and quantum physics is the steps along it. The test is in [chain-resolves/](3_1_5_2__chain-resolves/). Resolving the chain *allows* any dial for short trips. Two separate things *force* the imaginary one:
 - reversible steps, and
 - picking out the classical path at every trip length (stationary, not least, action).
 
@@ -26,7 +26,7 @@ Checks:
 - `chain-resolves/checks.py`: **18/18 pass**.
 - Lean: `lean/Lean_3_1_5__EIPi.lean`, 17 small integer identities, **compiled** in the shared library as `FusedAlgebra.Topics.Lean_3_1_5__EIPi` (standard axioms only, no `sorry`).
 
-Method (Brennan, Nov 25): build from published work. Anything beyond the sources is labeled *ours*.
+Method (Nov 25): build from published work. Anything beyond the sources is labeled *ours*.
 
 ---
 
@@ -168,13 +168,13 @@ Short answer:
 
 ## Sources
 
-Checked this session (read or searched):
+Checked when this page was written (read or searched):
 - Masanes & Müller, "A derivation of quantum theory from physical requirements", NJP 13, 063001 (2011), arXiv:1004.1483.
 - Karam, "Why are complex numbers needed in quantum mechanics? Some answers for the introductory level", Am. J. Phys. 88, 39 (2020).
 - Bisognano & Wichmann, J. Math. Phys. 16, 985 (1975) and 17, 303 (1976); review arXiv:2403.18937.
 - Unruh, Phys. Rev. D 14, 870 (1976).
 
-Textbook or standard, not re-fetched this session:
+Textbook or standard, not re-fetched then:
 - Hardy, "Quantum theory from five reasonable axioms", quant-ph/0101012 (2001).
 - Chiribella, D'Ariano & Perinotti, "Informational derivation of quantum theory", PRA 84, 012311 (2011).
 - Masanes, Müller, Augusiak & Pérez-García, PNAS 110, 16373 (2013).

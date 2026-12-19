@@ -8,7 +8,7 @@
 
 > **Prior-art note (DRAFT, added Nov 27 from the [prior-art audit](../prior-art-audit/), section 8):** the n = 3 wave on closed de Sitter is solved exactly for every n by Abbassi, Khodagholizadeh and Abbassi, Eur. Phys. J. C 73:2592 (2013), arXiv:1207.0876 (audit check K4).
 
-Brennan merged the two threads because he expected them to depend on each other: "Merge the work streams because I think these will be interdependent". This round takes round 25's first next step, as part of his standing goal to "keep pushing until we are able to build them all in spacetime". Round 25 only had slices at rest, which carry the "electric" half of the tide (stretch and squeeze). The question here: what makes the other, "magnetic" half, and how do gravitational waves and the weak force's twist fit on the operation's 3-sphere?
+Round 25 merged two lines of work because they were expected to depend on each other. This round takes round 25's first next step, as part of the page's aim: keep going until all the forces are built in spacetime. Round 25 only had slices at rest, which carry the "electric" half of the tide (stretch and squeeze). The question here: what makes the other, "magnetic" half, and how do gravitational waves and the weak force's twist fit on the operation's 3-sphere?
 
 ## Verdict first
 

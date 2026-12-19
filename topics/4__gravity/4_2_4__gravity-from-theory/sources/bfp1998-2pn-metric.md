@@ -1,7 +1,7 @@
 # Blanchet, Faye & Ponsot 1998: the 2PN (2.5PN) metric of two point masses in harmonic coordinates
 
 **Transcribed reference. Nothing in this file is our own result.** It is a verbatim copy of
-equations from the published literature, kept here so that sessions which cannot reach arXiv
+equations from the published literature, kept here so that contributors working without access to arXiv
 can read them.
 
 ## Citation
@@ -32,7 +32,7 @@ The papers themselves are not in this repository.
 
 ## Where things are in the paper
 
-The request that led to this file expected the two-body potentials in Section III. They are in
+One might expect the two-body potentials in Section III. They are in
 **Appendix B**; Section III only sets up the point-mass source and the regularization.
 
 | What | Where in the paper |

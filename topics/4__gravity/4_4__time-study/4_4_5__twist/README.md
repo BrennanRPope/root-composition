@@ -2,13 +2,13 @@
 
 **Tree [4.4.5-O](../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study
 
-**Not versioned, not proved in Lean, not pushed.** Follows `../4_4_4__tilt/`. Brennan: "Test it" (whether the chain produces the
+**Not versioned, not proved in Lean.** Follows `../4_4_4__tilt/`. Tests whether the chain produces the
 wave's tilt pattern from only the rate pattern and the wave's direction, without taking twist = i × winding from Einstein's
-equations), and "We are so close".
+equations.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **7 of 7 pass** (symbolic, sympy; under a minute).
 Numbers in [`results.json`](results.json). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) tw1 to tw3. Hashes: [`SHA256SUMS`](SHA256SUMS).
-Colour key: **green = known identity, blue = check result, magenta = his inputs and reading, orange = not used.**
+Colour key: **green = known identity, blue = check result, magenta = our inputs and reading, orange = not used.**
 
 ## The result first
 
@@ -18,7 +18,7 @@ exactly i × the rate pattern. Einstein's field equations are not used.**
 1. **The one rule used.** For every metric whatsoever, dB/dt = curl E (B1). This is the Bianchi identity. It says nothing
    about matter or field equations; it only says curvature comes from composing steps along paths. Composing around the faces
    of a small cube has to close up, and that needs the steps to group freely, which rung 1 does (`../4_4_4__tilt` A7). Reading the
-   identity as the chain's own consistency is his framing of a known fact.
+   identity as the chain's own consistency is our framing of a known fact.
 2. **The tilt is forced.** A four-leaf moving along its direction has curl E ≠ 0, while any pure rate field has curl E = 0
    (B7). So the moving pattern can't sit in the rate alone, and the rule then forces a nonzero twist (B3).
 3. **Its size and turn.** Moving at speed s, the forced twist is B = i·E/s (B5). At the chain's speed limit, s = c, it is
@@ -64,4 +64,4 @@ how far the result misses Einstein's partner relation; zero only at s = c.*
 | Bianchi identity; dB/dt = curl E for the Weyl tensor's two halves | known | Bianchi 1902; gravito-electromagnetism (Maartens–Bassett 1998) |
 | Bianchi as "loops of loops close" | known | Misner–Thorne–Wheeler 1973, ch. 15 |
 | Plane wave has B = n × E | known | standard linearised GR |
-| Getting the twist from the chain's consistency plus its speed limit, without the field equations | **new here** (his chain reading; the steps are known, the route is not lit-checked) | Brennan's hunch, tested here |
+| Getting the twist from the chain's consistency plus its speed limit, without the field equations | **new here** (our chain reading; the steps are known, the route is not lit-checked) | the chain hunch, tested here |

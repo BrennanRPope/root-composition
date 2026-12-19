@@ -3,15 +3,15 @@
 **Tree [1.3.1-O](../../../docs/TREE.md)** · open · 1 Dials › 1.3 Determinant dial d (plane law)
 
 
-> **Was: curvature dial, then briefly quadratic dial.** Brennan renamed d on Dec 18, 2026, first "Quadratic dial works for me", then "Determinant dial": multiplying by ε, with ε² = kε − d, has trace k and determinant d, so k and d together pick the number system. d is also the x² coefficient of the generator 1 + kx + dx², and the curvature −Δ/4 is a reading made from k and d, not d itself. The folder was `1_3_1__curvature-dial-survey`.
+> **Was: curvature dial, then briefly quadratic dial.** d was renamed on Dec 18, 2026, first to quadratic dial, then to determinant dial: multiplying by ε, with ε² = kε − d, has trace k and determinant d, so k and d together pick the number system. d is also the x² coefficient of the generator 1 + kx + dx², and the curvature −Δ/4 is a reading made from k and d, not d itself. The folder was `1_3_1__curvature-dial-survey`.
 > **Names:** some words or symbols on this page (⊕, fused, rung, wall, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 Page: [index.html](index.html)
 
 **Nov 26 2026.** Part of Root Composition Theory (repo: root-composition).
-Asked for by Brennan: "I'd like similar surveys for the other dials as well", the same survey as the shape-dial one ("a
-survey of all of our laws that we've proven to see if the shape dial is able to move from one to another … really all of
-them", then "check all laws … to see if a new law emerges and what it might be for", with a cheap polishing step).
+One of a set of dial surveys modelled on the shape-dial survey: run every law proven so far through the dial to see
+whether it moves one law into another, check whether a new law emerges and what it might be for, and add a cheap
+polishing step to each method.
 This page does it for **d, the determinant dial**: the plane law a ∘ b = (a + b + k·ab)/(1 − d·ab), with k held fixed.
 Curvature = −Δ/4 with Δ = k² − 4d is a reading, never an input.
 Checks: `checks.py` → `checks_output.txt`, **65 of 65 pass** (sympy exact, numpy/scipy numeric; 4 polish checks with

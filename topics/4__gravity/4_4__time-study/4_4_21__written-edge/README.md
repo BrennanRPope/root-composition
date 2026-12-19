@@ -8,8 +8,7 @@
 
 ![A log with a written edge: each new entry is a law composition of what is written, and its undo reads the past back](figures/wr1_the_written_edge.png)
 
-**Status: open.** Nov 30, 2026. Round 2 of the arrow question from [4.4.20](../4_4_20__grown-helix/), asked by Brennan
-on a voice call. Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **13 of 13 pass** (exact
+**Status: open.** Nov 30, 2026. Round 2 of the arrow question from [4.4.20](../4_4_20__grown-helix/). Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **13 of 13 pass** (exact
 fractions and integers mod a prime, plus labelled numeric roots; well under a second). Numbers in
 [`results.json`](results.json). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) wr1 to wr4. Hashes:
 [`SHA256SUMS`](SHA256SUMS). **Dec 1, 2026:** W1, W3, W6's two-entry case and W7 are now proved in Lean, in
@@ -57,13 +56,12 @@ not of entropy rate (the growth rate is the same both ways).
 
 ## How it came up
 
-On the call after [4.4.20](../4_4_20__grown-helix/), Brennan said: "I want the law to explain time's arrow ... there is
-an answer and it's going to be clean and elegant". Then: "we may have to add a dial ... the whole idea of accepting
-dynamic systems into the law ... it's still deterministic either way and i think that's the key". He finds the wall
-"swallowing everything" (multiplying by zero, throwing information away) repugnant, though he allows reality may throw
-some things away; that is a design preference, recorded as his, not a result. And he settled his picture of the future:
-"it's more like it hasn't been written yet". Finally he asked to look into causal set theory, which is close to that
-picture. This page takes those in order.
+After [4.4.20](../4_4_20__grown-helix/), the aim was for the operation to explain time's arrow, on the expectation that
+the answer will be clean. A dial may have to be added, accepting dynamic systems into the theory, but the result must stay
+deterministic either way; that is taken as the key requirement. A wall that swallows everything (multiplying by zero,
+throwing information away) is disfavoured, though reality may throw some things away; that is a design preference, not
+a result. The picture of the future is that it hasn't been written yet. Causal set theory is close to that picture, so
+it is read too. This page takes those in order.
 
 ## The steps, including the misses
 
@@ -77,12 +75,12 @@ wall (10⁻³⁰ ↦ 10³⁰ while 0 ↦ 0). So continuity, the operation's geom
 one dial share the wall as a fixed point, so every history traced toward it meets at one point, a common past for free.
 
 It works, and it is kept as a bound, because of how it works: through the one element that throws everything away
-(Brennan's objection), and only at infinite distance, where no finite log ever is. A [correction note on
+(the design objection above), and only at infinite distance, where no finite log ever is. A [correction note on
 4.4.20](../4_4_20__grown-helix/#try-5-misses-kept-does-the-operation-already-have-that-bit-h5-h8) now says this.
 
 ### Try 2: hasn't been written yet (W1, W2)
 
-Brennan's picture is a log with a written edge: below it everything is written and can be read back; above it there is
+The picture is a log with a written edge: below it everything is written and can be read back; above it there is
 nothing yet to read. Make the next entry a law composition of what is written. The plainest uneven choice is
 **L(t+1) = L(t) ∘ L(t−2)**: the last entry composed with the one three back. Nothing is erased, since L(t−2) =
 inv(L(t)) ∘ L(t+1) reads the past back from the last three entries alone (W1: 300 reads back, exact mod p; 18 in exact
@@ -119,7 +117,7 @@ g = +1). The other 144 show their direction. Even memory, the kind that leaves n
 
 ![Forward and backward roots of the two rules: Narayana's do not match, Fibonacci's do after undoing every other entry](figures/wr3_forward_is_not_backward.png)
 
-### Try 6: Brennan's running dial (W9)
+### Try 6: a running dial (W9)
 
 Let k change as the log runs, by a deterministic rule. Each write is still that instant's law element and still undoes
 (W9: writes on a dial that follows its own law rule read back exactly), and lifts still multiply, so the climb's
@@ -130,7 +128,7 @@ adds nothing that uneven memory in the log doesn't already give. Cleaner without
 
 ### Try 7: what causal set theory already says, and what it could take from the axioms (W10)
 
-Brennan's growing-block picture is close to causal set theory (CST), so this round reads its main results.
+The growing-block picture is close to causal set theory (CST), so this round reads its main results.
 
 - **The idea.** Spacetime is a discrete set of elements with only a causal order, "order + number = geometry"
   (Bombelli, Lee, Meyer and Sorkin 1987). The order fixes the light cones and the conformal geometry (Hawking, King and
@@ -141,7 +139,7 @@ Brennan's growing-block picture is close to causal set theory (CST), so this rou
   invariance", their discrete general covariance), together with a "Bell causality" condition. So growth happens, but
   there is no global slice that is "now"; only the order is real. Sorkin argued this directly ("Relativity theory does
   not imply that the future already exists", 2007), and Dowker ("The birth of spacetime atoms as the passage of time",
-  2014) reads the births as passage. That is the reply to the relativity objection Brennan was given.
+  2014) reads the births as passage. That is the reply to the relativity objection to a growing block.
 - **The arrow.** In CST the arrow is the growth itself: elements are only ever added to the future, by construction. The
   dynamics is stochastic (transition probabilities from couplings t_n; transitive percolation is the simplest case).
 - **What it predicts.** Before the 1998 observations, Sorkin argued that a cosmological constant should fluctuate about
@@ -156,7 +154,7 @@ Brennan's growing-block picture is close to causal set theory (CST), so this rou
 
 What the operation could add, honestly sized:
 
-- **A deterministic rule.** CST's growth is stochastic; Brennan wants determinism. The operation gives each new element a value,
+- **A deterministic rule.** CST's growth is stochastic; this theory asks for determinism. The operation gives each new element a value,
   the composition of what lies just below it, so the record is deterministic once the order is given. Which elements are
   born where is still CST's question; the operation doesn't answer it.
 - **Label invariance for free, but only for the scalar law (W10).** On a random 12-element causal set, 32 different birth
@@ -205,7 +203,7 @@ deterministic and visible in the record.
 
 ## Round 3: proving it in Lean (Dec 1)
 
-Brennan asked whether these results could be listed as theorems. Here is how far that got:
+Can these results be listed as theorems? Here is how far that got:
 
 ![What is proved, checked and open about time's arrow after this round](figures/wr5_proved_checked_open.svg)
 

@@ -2,11 +2,11 @@
 
 **Tree [0.4.4.3-S](../../../../docs/TREE.md)** · solid · 0 Trunk: the operation › 0.4 The landscape of fused laws › 0.4.4 The operation at more levels · round 3 of [0.4.4](../README.md), after [0.4.4.1](../0_4_4_1__number-jobs/README.md) and [0.4.4.2](../0_4_4_2__doubling/README.md) · claims C126 to C128 · also at [7.1.4](../../../7__pure-math/7_1_4__clifford/README.md) (Clifford) · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Dec 8, 2026 (math channel): "And I'm interested in understanding how to form a number system generically."
-Then "Build the recipe", "And I'm wondering if we can see the full landscape of possible numbering systems", and
-the hunch: "It feels like we should be able to build all of them." (docs/INTUITIONS.md, Dec 8.)
+Question (Dec 8, 2026): how can a number system be formed generically? This page builds the recipe and asks whether
+the full landscape of possible number systems can be seen. The hunch behind it is that all of them can be built
+(docs/INTUITIONS.md, Dec 8.)
 
-*Brought onto main Dec 13, 2026, from its Dec 8 branch, unchanged. The wording change it proposes for [AXIOMS.md](../../../../docs/AXIOMS.md) section 2.3 ([proposal](proposal_2_3.md)) went in the same day (Brennan, Dec 13: "Reword it").*
+*Brought onto main Dec 13, 2026, from its Dec 8 branch, unchanged. The wording change it proposes for [AXIOMS.md](../../../../docs/AXIOMS.md) section 2.3 ([proposal](proposal_2_3.md)) went in the same day.*
 
 ## The result first
 
@@ -157,5 +157,5 @@ Frobenius says the grouped division systems are just ℝ, ℂ and ℍ; over the 
 - [`checks.py`](checks.py), [`checks_output.txt`](checks_output.txt): exact-fraction mirror of the Lean file, plus
   the Bott table and the conjugation step (20 checks).
 - [`figures.py`](figures.py) and [`figures/`](figures/): our own drawings (matplotlib); every number is computed.
-- [`proposal_2_3.md`](proposal_2_3.md): proposed wording for AXIOMS.md section 2.3 over fractions (waits for
-  Brennan's yes).
+- [`proposal_2_3.md`](proposal_2_3.md): proposed wording for AXIOMS.md section 2.3 over fractions (adopted
+  Dec 13, 2026).

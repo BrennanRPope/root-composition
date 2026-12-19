@@ -8,8 +8,7 @@
 
 ## What this is
 
-**Root Composition Language (RCL)** (working name, Brennan, Dec 11, 2026: "Let's go with that for now. I'm not
-perfectly happy with it, but it's pretty good"): a proof language in Lean whose steps are the operation's own moves,
+**Root Composition Language (RCL)** (working name, Dec 11, 2026; it may still change): a proof language in Lean whose steps are the operation's own moves,
 so a proof reads as a chain of compositions. The aim is a set of operations that applies to almost all proofs, at
 least in a hybrid way. Names
 say what a move does: `is_` for a yes-or-no test, `yield_` for a move that changes no shape and hands back a proved
@@ -23,10 +22,9 @@ it is in moves yet, and which are proved twice. Status: working; the
 Lean is in `lean-library/FusedAlgebra/Foundations/Lean_9_2_5*`, and the parent branch is
 [9 Tools, maps, reviews](../../../INDEX.md).
 
-*Dec 9, 2026.* Brennan, on a call: "from here on out, I'd like to try to come up with a proof language. I mean, we're
-going to go with lean ... Every function we do, I'd like to be if possible, I'd like it to be a step that is kind of
-part of the theory." And: proofs "might be longer, but they have the same language. And the same methods. And the same
-compositions. 'Cause I mean, proofs themselves are composition or a chain of compositions."
+*Dec 9, 2026.* The work turned to a proof language, built in Lean, in which every step is, where possible, a step of
+the theory itself. Proofs may come out longer, but they share one language, one set of methods and one set of
+compositions, since a proof is itself a composition, or a chain of compositions.
 
 **The result.** Every element of the operation is a line, y = (1 + k·a)·x + a, and composing elements is composing
 lines. Twelve named moves on that picture are enough to prove the operation's identities as chains of its own steps,
@@ -129,7 +127,7 @@ Both theorems keep their names and statements; only the proofs changed.
 
 ## Round two: the trunk
 
-Brennan said yes (Dec 9, 2026, on a call) to rewriting more proofs, most central first. Six trunk proofs broke the
+On Dec 9, 2026 more proofs were rewritten, most central first. Six trunk proofs broke the
 operation open with `unfold circK`. Three new moves (apply, absorb, solve) came out of them, and four now read as
 chains of moves; two had no move and keep their originals.
 
@@ -156,8 +154,8 @@ lawMap]; grind`), which is the old `unfold circK` under another name, so they ke
 
 - *The twist* compares the lines of different elements (a and a + h). The first reading was that a move for it
   (call it **tilt**) would need to subtract one line from another, which composition doesn't do, so the twist sat
-  outside the moves. Brennan asked: "But what about composing with a negative k", then "Shrinkage is what we were
-  referring to before." That turned the miss around. Composition doesn't subtract, but it undoes, and the line that
+  outside the moves. The question was then asked: what about composing with a negative k, that is, a shrink? That turned the miss
+  around. Composition doesn't subtract, but it undoes, and the line that
   undoes a has slope 1/(1 + k·a), a shrink (on a negative dial every slope 1 − k·a is one); `shrink_undo` proves the
   slopes multiply to 1. So the operation's own difference is composing with a shrink, the same step as **solve**.
   Measured that way, stepping x by h and y by k, the mixed difference is the identity, one line, using
@@ -180,7 +178,7 @@ arithmetic.
 **2. First try: the slope as the lift. A miss.** The classic lift sends a to its slope 1 + k·a, where composing
 becomes multiplying. But on dial 0 every slope is 1, so the slope forgets the element, and a proof that goes up to
 slopes can't come back down without dividing by k. That would mean one proof for k ≠ 0 and another for k = 0, the
-case split Brennan doesn't want.
+case split the project avoids (proofs are global, one argument for the whole range).
 
 **3. The fix: the whole line.** Page 0.7 already had the answer. The element is the line y = (1 + k·a)·x + a, not
 only its slope, and the line keeps a as its intercept on every dial, dial 0 included. So `read` works everywhere, and
@@ -198,8 +196,8 @@ one line to four, pushing the lift through one composition at a time and reading
     Moves.unstretch_neg_one]                        -- read: 1 − slope is the element
 ```
 
-**5. Longer means something is missing.** Brennan, Dec 9, 2026: "An[y] time the proof is longer, I think we might need
-to determine if we are missing something [in] our theory" The four lines came from two places: the lift went through
+**5. Longer means something is missing.** Rule (Dec 9, 2026): any time a proof comes out longer, check whether the
+theory is missing something. The four lines came from two places: the lift went through
 the chain one composition at a time, and each of p, q, r was read on dial −1 separately. Both are one fact said
 three times: the lift respects a whole chain, not just one composition. Named as a move, **carry** (lift every
 element, compose every line, multiply every slope, in one step), the proof is two steps, the same count as the
@@ -216,13 +214,12 @@ don't come out shorter in general. Here they come out no longer, once the right 
 
 ## Not yet done in moves
 
-Brennan, Dec 9, 2026, after the twist turned out to need the shrink: "So let's not be too eager to find limitation
-of the moves"; "Before we call something a limitation, I want to ensure we have done our due diligence." So nothing
-here is called a limit. Each item is open until it has been tried against the theory's other tools: another dial
+Rule (Dec 9, 2026, after the twist turned out to need the shrink): don't be too eager to find limitations of the
+moves, and do the due diligence before calling something one. So nothing here is called a limit. Each item is open until it has been tried against the theory's other tools: another dial
 (negative k, k = 0), undoing (the shrink), the turn, the helix and the lines' picture. Only then, with what was tried
 written down, does an item become a bound.
 
-- **The helix as a logarithm, and counting by the argument principle.** Brennan's default proof model (Dec 9) is the
+- **The helix as a logarithm, and counting by the argument principle.** The project's default proof model (Dec 9) is the
   helix lift: take the log, track turning and stretch, count with the argument principle. Core Lean has no real or
   complex logarithm, so only the discrete half is here: climbs add (`flatten`) and a climb's slope is the n-th power
   (`stretch_climb`). The log itself and the count would need Mathlib (`Complex.log`, winding numbers), which is open.
@@ -248,8 +245,7 @@ written down, does an item become a bound.
 
 ## One written form
 
-Brennan, Dec 9, 2026 (call), asked whether the moves should settle on one written form: "Yes, 100%. I would love to
-have it have that worked out as part of our offering or product". Before this, the library wrote the same
+Decision (Dec 9, 2026): the moves settle on one written form, as part of what the language offers. Before this, the library wrote the same
 operation several ways: the core `circK k a b`, rung one's `circ a b`, the turn `turn k c v`, and nine local copies
 in files that write the operation out so they stand alone. The one form is:
 
@@ -267,8 +263,8 @@ truncations are other operations built the same way.
 
 ## Moves as programs
 
-Brennan, Dec 9, 2026 (call), on what a proof move is: "I really think it's a function"; "closer to a programmatic
-function than ... a mathematical function". `Lean_9_2_5__Reflect` takes that literally. A chain of compositions on
+A proof move is meant as a function, closer to a programmatic function than a mathematical one (Dec 9, 2026).
+`Lean_9_2_5__Reflect` takes that literally. A chain of compositions on
 one dial is written as a tree, `OpTerm`, with leaves `var i` (an atom) and `zero`, and nodes `op a b`. `denote`
 says what a tree means. The moves become functions on trees, each with a proof that it keeps the meaning:
 
@@ -283,7 +279,7 @@ leaves, and checks the two lists hold the same atoms by running the program, so 
 search. It works for any operation with `Std.Associative` and `Std.Commutative` instances, and drops the unit when
 there is a `Std.LawfulIdentity` instance (0 on every dial, in `Lean_9_2_5__ProofMoves`). A composition on a
 different dial is read as an atom. Until Dec 18, 2026 this page had its own one-dial normaliser and tactic,
-`circ_ac` (leaves sorted, `normalForm`, `eq_of_normalForm_eq`); on Brennan's yes ("Yes to both") it merged into
+`circ_ac` (leaves sorted, `normalForm`, `eq_of_normalForm_eq`); on review it merged into
 `constructive_ac` with the unit as its parameter, so there is one tactic for the job and it needs no choice.
 
 Timing (`timing/run_timing.sh`, saved in `timing/timing_output.txt`; each file is five random equations with both
@@ -307,12 +303,10 @@ Lean's kernel, which is the faster checker for it. The old `circ_ac` took 8.3 s 
 
 ## The moves in SQL terms
 
-Brennan, Dec 10, 2026 (call): the moves so far are "translations", and the helix comparison
-([2.2.5](../../2__shapes/2_2_5__shape-dial-survey/README.md), check B10) is different, "a comparison between two
-helices". He thinks of translations as "set based operations" and asked whether the comparison is "more of a scalar
-function". His reason for an SQL reading: "if we could write these steps in terms of SQL statements ... people would
-be able to read it ... machines would be able to read it". Asked whether to write it here: "I think so. I feel like
-this would be really helpful."
+Question (Dec 10, 2026): the moves so far are translations, set-based operations, while the helix comparison
+([2.2.5](../../2__shapes/2_2_5__shape-dial-survey/README.md), check B10) is a comparison between two helices. Is the
+comparison more like a scalar function? The reason for an SQL reading: steps written as SQL statements can be read
+by people and by machines.
 
 **The reading.** An element is a row (m, b): its line's slope and intercept. A **translation** is a view: it maps
 rows to rows, and what it keeps can be read back. A **comparison** is an aggregate: it adds up many rows into one
@@ -370,7 +364,7 @@ turn. A final sum alone could go round and come back.
 | helix comparison | SUM of turning steps with a HAVING check | comparison (aggregate) |
 | least | MIN(n) over the rows that pass a filter; no smaller row passes (page 9.2.5.3) | query (aggregate) |
 
-So the answer to his question: the comparison is an aggregate, which in SQL is the step that turns a set of rows
+So the answer to the question: the comparison is an aggregate, which in SQL is the step that turns a set of rows
 into one value. Translations stay in the world of rows; a comparison leaves it, and what comes back is a yes with
 its evidence attached.
 
@@ -389,10 +383,9 @@ one's `circ` or a turn into the one form, start with `view_as_composition_normal
 
 ## Shortcuts: named chains of moves (draft)
 
-Brennan, Dec 10, 2026: "If you see common chains of operations we may want to name them and create shortcuts like
-you would in programming"; later, "Let's add the shortcuts to our proof language and give them good names"; and,
-when two were first marked as needing Mathlib, "I thought we were building our pieces as atomic moves". He was
-right: all of them are moves over fractions, in
+Rule (Dec 10, 2026): common chains of moves get names, as shortcuts do in programming, and are added to the proof
+language with good names. Two were first marked as needing Mathlib, but the pieces are meant to be atomic moves, and
+so they are: all of them are moves over fractions, in
 [`Lean_9_2_5__Shortcuts.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__Shortcuts.lean).
 
 | Name | The chain it names | Where it recurred | In Lean |
@@ -404,112 +397,103 @@ right: all of them are moves over fractions, in
 | bend | curvature = stretch × cos(2 × turn); with the turn as an arrow (c, s), cos(2 × turn) = c² − s², and a turn bound is a curvature bound | Lee–Yang: the curvature link, both sides of the saddle | `bend_double`, `bend_relative`, `bend_from_turn` |
 | is unimodal | the test: the slope changes sign at most once, which a turn that moves one way guarantees; a setting says which way the hump goes, peak (up, then down) or valley (down, then up) | Lee–Yang: unimodality on both sides of the saddle | `is_unimodal` with `Hump.peak` (`IsUnimodal`) or `Hump.valley` (`IsValley`; was the candidate is end peaked) |
 | yield bound by unimodal maximum | the step that uses the test: a bound at the one place the largest value can sit (the peak, or the two ends of a valley) bounds every value | the same | `yield_bound_by_unimodal_maximum` (merged Dec 13, 2026 from yield bound by peak, was `bound_by_peak`, and yield bound by end) |
-| yield square of area to infinity equal by shrinking bound | the square of a limit (yield limit of squares equal square of limit), then the area move on the squares (yield area to infinity equal by shrinking bound) | Γ(1/2)² = π ([9.2.5.4.39](9_2_5_4__limits/9_2_5_4_39__gamma-half-square/README.md)); split Dec 14, 2026, kept as a shortcut on Brennan's "Keep as shortcut" (Dec 15) | `yield_square_of_area_to_infinity_equal_by_shrinking_bound` |
+| yield square of area to infinity equal by shrinking bound | the square of a limit (yield limit of squares equal square of limit), then the area move on the squares (yield area to infinity equal by shrinking bound) | Γ(1/2)² = π ([9.2.5.4.39](9_2_5_4__limits/9_2_5_4_39__gamma-half-square/README.md)); split Dec 14, 2026, kept as a shortcut on review (Dec 15) | `yield_square_of_area_to_infinity_equal_by_shrinking_bound` |
 | `swap_middle` | regroup, swap, regroup | four-element regroupings | already named; `yield_equal_chains_by_equal_affine_maps` plus one swap does it too |
 | GROUP BY, swap across | expand by layers; swap lines on two dials with a shift | the open items above | [9.2.5.1](9_2_5_1__borrowed-operations/README.md) |
 
-Names are verbs or tests (Brennan, Dec 10: "It should be a verb"). Is unimodal and yield bound by peak were first one
-move, "one hump" (`one_sign_change`, `one_hump`); on his "Split it that way" they became a true-or-false test and the
+Names are verbs or tests (rule, Dec 10). Is unimodal and yield bound by peak were first one
+move, "one hump" (`one_sign_change`, `one_hump`); on review they were split, and became a true-or-false test and the
 step that uses it, so each move does one thing.
 
-**Naming scheme (Brennan, Dec 10, call).** Three kinds of name, each saying what the move does:
+**Naming scheme (Dec 10).** Three kinds of name, each saying what the move does:
 
 - `is_` for a yes-or-no test (`is_unimodal`, `yield_affine_maps_commute_iff_cross_product_is_zero`).
 - `yield_` for a move that changes no shape and hands back a proved fact to assemble later, as a proof step yields a
-  fact (the turnstile ⊢). His words: "I think yield ... means a lot to me ... from my math days", and on its other
-  meaning in Python, "this is all about math, so I think we're okay". `yield_` is kept for those moves only.
+  fact (the turnstile ⊢), as the word is used in mathematics; its other meaning in Python was weighed and judged no
+  problem, since the language is about mathematics. `yield_` is kept for those moves only.
 - A plain verb for a move that changes the shape (bend, split, slide, morph).
 
-He also asked for names that say the quality, the way `is_unimodal` does, over generic verbs (on pin: "the pin verb is
-throwing me off"). Under the scheme `bound_by_peak` became `yield_bound_by_peak`, and two candidates joined at 0 uses:
+Names say the quality, the way `is_unimodal` does, over generic verbs (pin, for one, read as unclear). Under the scheme `bound_by_peak` became `yield_bound_by_peak`, and two candidates joined at 0 uses:
 **is end peaked** (the largest value of a range sits at an end: `IsEndPeaked`, proved from a valley-shaped run of
 slopes, `IsValley`) and **yield bound by end** (after that test, a bound at both ends bounds the whole range,
-`yield_bound_by_end`). Other moves that may fit `is_` or `yield_` were listed for his yes before any rename. (Dec 13,
-2026: the two pairs merged on his "Merge them" into **is unimodal** with a peak or valley setting and **yield bound
+`yield_bound_by_end`). Other moves that may fit `is_` or `yield_` were listed for review before any rename. (Dec 13,
+2026: the two pairs merged on review into **is unimodal** with a peak or valley setting and **yield bound
 by unimodal maximum**.)
 
-**Precise, unique names (Brennan, Dec 11, 2026, call, reviewing the moves).** "I like the one that's more precise. Or
-verbose because and eventually, we're gonna be having a lot of these um, steps, and I don't want to have collisions.
-You know, I also want to make sure each of the step names are uh, unique. And not generic." So every move name says
+**Precise, unique names (Dec 11, 2026, from the move review).** A name may be precise even if verbose: the set of
+steps will grow large, and names must not collide, so each step name is unique and not generic. So every move name says
 exactly what the move gives, even if longer, is unique in the set and is not a generic word. The first rename on that
 rule: **yield loops** became **yield period divides size** (if every place comes back after d steps and none sooner,
-d divides the size of the set). Other moves are renamed one at a time as he reviews them.
+d divides the size of the set). Other moves are renamed one at a time as they are reviewed.
 
-**Witness names (Brennan, Dec 11, 2026, call: "Yeah").** A **witness** is the actual object a move hands back with
+**Witness names (Dec 11, 2026).** A **witness** is the actual object a move hands back with
 its proof, as Lean's ∃ pair or Mathlib's `Nat.find` does, against a plain fact. "Witness" marks a yield that hands
 back a specific object with its proof; a yield that hands back only a fact doesn't use it. Renamed on that rule:
 yield least → **yield minimum witness**, yield diagonal miss → **yield diagonal missing row witness**, yield shared
 hole → **yield collision witness pair**, yield lone step → **yield lone step witness**.
 
-**What a witness is for (Brennan, Dec 12, 2026, call: "having a overall comment for the language").** A witness move
+**What a witness is for (Dec 12, 2026; one overall comment for the language).** A witness move
 hands back an object with its proof, and the object can be used two ways. As an **example** it shows that something
 exists: yield minimum witness, given that some number above 1 divides 119, hands back 7, the smallest one, and
 nothing from 2 to 6 divides 119. As a **counterexample** it breaks a claim about every case: yield diagonal missing
 row witness hands back the flipped diagonal, so "this table lists every row" fails at that row (Cantor); yield shared
 hole witness pair hands back two different pigeons in one hole, so "every hole holds at most one pigeon" fails at
-that hole. This is said once here; each witness move's doc comment points to it. Names stay "witness" (Brennan, Dec
-12, 2026, call: "Let's leave it witness"). The words "example" and "counterexample" live only in the docs, never in a move's name
-(Brennan, Dec 13, 2026: "example is just going to be in the docs, not used in the function name").
+that hole. This is said once here; each witness move's doc comment points to it. Names stay "witness" (decided on review, Dec
+12, 2026). The words "example" and "counterexample" live only in the docs, never in a move's name
+(rule, Dec 13, 2026).
 
-**Two explanations (Brennan, Dec 13, 2026: "The public docs should have a layman’s explanation of what the function
-does" / "As well as a formal explanation").** Every move's Lean doc comment has a *Plain words:* line, what the move
+**Two explanations (rule, Dec 13, 2026: the public docs give a layman's explanation of what each move does, and a
+formal one).** Every move's Lean doc comment has a *Plain words:* line, what the move
 does with no symbols, and a *Formal:* line, the exact statement; its checked example is in the register below.
 
-**Fields as well as moves (Brennan, Dec 14, 2026, call).** "The design surface for the language now includes not
-only moves, but also fields. So any, um, thing you might want to add as a move, first check to see whether it could be
-done. as a field. And if it's already a field, then we need to examine whether the language fits uh, the rest of our
-root composition language." So before anything is added as a move, candidate or promoted, check first whether it is
+**Fields as well as moves (rule, Dec 14, 2026).** The design surface for the language includes fields as well as
+moves (a field is a property an object carries). Anything that might be added as a move is first checked to see
+whether it could be a field, and anything already a field is checked against the rest of the language. So before anything is added as a move, candidate or promoted, check first whether it is
 really a part a structure already holds, read as Lean's own field access; if so it becomes a field, not a move. The
 first: **stretch**, a line's slope, was a move that only read the slope; it is now the field `Aff.slope` of the line
-`Aff` (y = stretch·x + b), so a proof writes `f.slope` (Brennan, Dec 14, 2026: "Make it a field"). Its lemmas stay
+`Aff` (y = stretch·x + b), so a proof writes `f.slope` (made a field on review, Dec 14, 2026). Its lemmas stay
 as plain facts about the field (`yield_slope_of_composition_equal_product_of_slopes`, `slope_view_as_affine_map`). Mathlib: `AffineMap.linear`.
 Fields already there are checked the same way against the rest of the language as they come up.
 
-**View-as names (Brennan, Dec 11, 2026, call).** On flip: it "sounds pretty generic"; "maybe we should ... have
-something that indicates that we're about to do a view change ... I don't want to go full Hungarian notation here, but
-it might just be a good convention to have some verb that means we're going to be changing the view." He picked
+**View-as names (Dec 11, 2026).** Flip sounded too generic. A move that changes only the view should say so, by a
+convention short of full Hungarian notation: a verb that means the view is about to change. The pick was
 "view as". So beside `is_` (tests) and `yield_` (facts and witnesses), a **view as** name marks a move that changes only
 how something is looked at. First rename: flip → **view as mirror about half** (a ◯[−2] 1 = 1 − a). Other view-type moves keep their
-names until he reviews them.
+names until they are reviewed.
 
-**One mirror move (Brennan, Dec 12, 2026, call).** "let's merge those into the same move. and then have a parameter";
-asked whether it should work for pairs, triples or more: "Yeah, I think so. I feel like it would be much more useful
-that way." The mirror about half and `swizzle` are now one candidate, **view as reflected**: `view_as_reflected nrm c p`
+**One mirror move (Dec 12, 2026).** The mirror moves were merged into one move with a parameter, and it works for
+pairs, triples or more, since that makes it much more useful. The mirror about half and `swizzle` are now one candidate, **view as reflected**: `view_as_reflected nrm c p`
 mirrors a point p with any number of parts across the flat mirror nrm·x = c (a line for pairs, a plane for triples;
 `Lean_9_2_5_1__ViewAsMirror.lean`). It is its own undo and keeps the mirror in place. Familiar names are this move with
-fixed settings, as its doc comment says (his ask, so readers can map them): **flip** is
+fixed settings, as its doc comment says, so readers can map them: **flip** is
 `view_as_reflected (pairParts 1 0) (1/2)`, the mirror across x = 1/2, so a goes to 1 − a; **swizzle** is
 `view_as_reflected (pairParts 1 (-1)) 0`, the mirror across y = x, so (a, b) goes to (b, a). Both stay as named settings,
-proved equal to the move, so Cantor and Russell build unchanged. The name is open to his review. On the same call zoom
+proved equal to the move, so Cantor and Russell build unchanged. The name is open to review. The same day zoom
 became **view as scaled** (`view_as_scaled`, s the parameter), with zoom named in its doc comment so readers can map it.
-Later that night (10:10 PM CT, call) it became per direction, on his word: "putting in different directions of scaling.
-As parameters, maybe. Not just one value", then "Yeah, that seems right." It now takes a scale vector s, one number per
-direction, over any index type ι as Mathlib writes it (10:12 PM: "It sounds like that's gonna be what we wanna do"),
-so a scale with the wrong number of directions doesn't type-check (each part on its own dial); uniform scaling is the constant vector (`view_as_scaled_uniform`) and zoom is one
+Later that day it became per direction, with the scale in each direction as a parameter, not just one value. It
+now takes a scale vector s, one number per direction, over any index type ι as Mathlib writes it, so a scale with the wrong number of directions doesn't type-check (each part on its own dial); uniform scaling is the constant vector (`view_as_scaled_uniform`) and zoom is one
 number on one part (`view_as_scaled_one_number`). Mathlib's name for the per-direction scale is `Matrix.diagonal`.
 
-**Single responsibility (Brennan, Dec 11, 2026, call).** "I don't want to have these massive functions that are doing
-too many things. I do want to make sure we're adhering to the single responsibility principle." Each move does one
+**Single responsibility (rule, Dec 11, 2026).** No large moves that do too many things: the move set follows the
+single responsibility principle. Each move does one
 job. A move that does two jobs is split into two; a move that repeats another's work calls it instead. First case:
 yield fills is now built on yield fits (fills is fits plus the size check the other way), and both names stay.
 
-**Same action, open parameters (Brennan, Dec 11, 2026, 10:08 and 10:09 PM CT, call).** "I would like to try to make
-sure we're doing a good job making a function that will be useful, where the name makes sense, but the parameters are
-a little bit more open." And: "I still want it to be a single responsibility, but if it's the same action just with a
-different object, that's okay. That's actually probably preferred." So one move may take the object or the setting as
+**Same action, open parameters (rule, Dec 11, 2026).** A move should be useful, with a name that makes sense and
+parameters that are a little more open. It keeps a single responsibility, but the same action on a different object
+may be one move, and that is preferred. So one move may take the object or the setting as
 a parameter (view as reflected, for any number of parts), and its doc comment names the familiar settings; two
 different actions never share a move.
 
-**Draw the line with Mathlib (Brennan, Dec 11, 2026, 10:00 to 10:06 PM CT, call).** "I think we need to draw the
-lines ... the names of the moves are actually better than the ones we've picked" (Mathlib's names), and "I'm not
-trying to reinvent. I might have some very thin veneers, and that might be okay. But at the same time, I don't wanna
-create like that one about apply, that was not a better name." The rule: a move must use the operation's dial or a
+**Draw the line with Mathlib (rule, Dec 11, 2026).** Where Mathlib's names are better than ours, the language
+should not reinvent them. A very thin veneer can be fine, but not one whose name is no better than Mathlib's (as a
+move named apply was not). The rule: a move must use the operation's dial or a
 picture Mathlib lacks. Where Mathlib (or Lean itself) already has the fact, use and cite Mathlib's name; a thin veneer
 stays only when its name fits the RCL family and reads better, and its doc comment names the Mathlib lemma it wraps.
 Every move is checked against Mathlib on [MOVES-VS-MATHLIB.md](../../../docs/MOVES-VS-MATHLIB.md), with a keep or
-drop proposal for each; nothing is dropped, renamed or merged until he says.
+drop proposal for each; nothing is dropped, renamed or merged until the review decides.
 
-**The rename (Brennan, Dec 10: "Rename all").** Eleven moves took `is_` or `yield_` names. Each new name is the
+**The rename (Dec 10).** Eleven moves took `is_` or `yield_` names. Each new name is the
 proved theorem; the old Lean name stays as a one-line alias, so earlier proofs and claim rows still build. Dated notes
 on these pages keep the old names as written.
 
@@ -528,7 +512,7 @@ on these pages keep the old names as written.
 | bisect | **yield crossing**, since Dec 13 **yield zero crossing witness** | `yield_zero_crossing_witness` (built on yield minimum witness), `yield_zero_crossing_witness_by_halving` (was `yield_crossing_find`, `bisect_find`) |
 
 Morph, push, slide, unwrap, split, bend, descent and the other shape-changing moves keep their verbs. Zoom changed only the
-view, so it became **view as scaled** (Brennan, Dec 12, 2026, call; its doc comment says it was zoom).
+view, so it became **view as scaled** (Dec 12, 2026; its doc comment says it was zoom).
 
 What stays outside core Lean is not a move but calculus about one particular function: that sinh along the Lee–Yang
 ray really has curvature stretch × cos(2 × turn), and the derivative form of yield bound by unimodal maximum (the mean value theorem). Core
@@ -543,8 +527,8 @@ a cosine. Writing a turn as its arrow removed both: arrows multiply, and the cos
 
 ## Try-list: likelier moves first (draft)
 
-Brennan, Dec 10, 2026 (call): "in general, I'd like the things that are more likely to work at the top of the list
-and then things that are less likely to work at the at the bottom of the list". `try_moves`, in
+Rule (Dec 10, 2026): moves more likely to work go at the top of the list, and less likely ones at the bottom.
+`try_moves`, in
 [`Lean_9_2_5__TryMoves.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__TryMoves.lean), tries the
 moves in that order, follows each with `grind` on whatever it leaves, and reports which one closed the goal. The
 odds are measured: [`try-list/try_list.py`](try-list/try_list.py) runs every entry on 25 goals written in the
@@ -552,7 +536,7 @@ library's recurring shapes and counts what closes ([saved output](try-list/try_l
 
 | Order | Entry | Closes | Why it sits here |
 |---|---|---|---|
-| 0 | `view_as_directions_by_removing_positive_scale_factors`, when a helix point is in the goal | 6 of the 6 helix goals | goes first only when a helix shows up, as asked; it closes nothing else |
+| 0 | `view_as_directions_by_removing_positive_scale_factors`, when a helix point is in the goal | 6 of the 6 helix goals | goes first only when a helix shows up; it closes nothing else |
 | 1 | `circ_ac` (now `constructive_ac`) | 5 of 25 | every regroup and reorder; reflection, so fast |
 | 2 | `yield_equal_chains_by_equal_affine_maps` | 4 | turns and climbs as well as regroups; ties `by_slopes` and is broader |
 | 3 | `by_slopes` | 4 | slope identities, and lifts read as slopes |
@@ -576,8 +560,8 @@ is left. Setting the stretch aside still goes first when a helix point is in the
 folds lines back to numbers and finishes with `constructive_ac` (the old entry 4, named). Unfolding the operation and `grind`
 alone stay last, as fallbacks, and `try_moves` says when one of them wins.
 
-**A time budget per move (Dec 10).** Brennan, on a call, about moves that could run on forever: a budget per move is
-"just the responsible thing to do", and "it should give a warning, whenever it does that". Each try in `try_moves`
+**A time budget per move (Dec 10).** A move could run on forever, so each one gets a budget, as a matter of
+responsible design, and a warning whenever a move runs out of it. Each try in `try_moves`
 now runs within a budget (`moveBudget`, 20000 thousand heartbeats, a tenth of Lean's default for a whole proof;
 `try_moves n` sets another). A try that runs out is stopped, the proof goes back as it was, Lean shows a warning
 naming the move and the goal, and the next move runs. No skip is silent. Run on the 25 goals
@@ -587,10 +571,8 @@ fraction goal `linear Rat`, which `grind` then closed. At a tiny budget (`try_mo
 for each move skipped, and 12 goals still close, which shows the skip and the warning work. Fixed along the way: the
 fallback that unfolds the operation now unfolds `chain` too, so the one goal it had missed (`chain list`) closes.
 
-**Promoting candidates (Dec 11).** Brennan, on a call: "I'm happy for them to be um, promoted to actual use if we
-use them in a proof"; "I don't still want to promote a zero, you know, but I'm happy to promote a one ... if we feel
-like it's strong enough"; and "we do have to make sure that we're keeping our um, ecosystem nice and clean ...
-because it's going to be hard to back them out." The bar: a known theorem's proof uses it (not just another move's
+**Promoting candidates (Dec 11).** A candidate may be promoted once a real proof uses it, never at zero uses, and at
+one use only if it is strong enough. The move set is kept clean, since a promotion is hard to back out. The bar: a known theorem's proof uses it (not just another move's
 building), it is general (not tied to one proof's details), and its name says what it does. Ten met it and are now
 marked **move** in the register:
 
@@ -614,8 +596,8 @@ bound by line** (Jensen; it is the hull move with a slanted floor and may belong
 it; merged into it Dec 13, 2026, as **yield weighted average on same side of line**). Used only inside other moves' building, so kept: view as directions by removing positive scale factors, fold, guard, unnest, yield zero product property of chain.
 Everything at 0 uses stays a candidate.
 
-**Candidate move: view as directions by removing positive scale factors.** Brennan, Dec 10 (call): a trick used once is recorded as a candidate move
-with a use count, so it is watched ("a candidate ... but we have eyes on it"). This one comes from the Lee–Yang work
+**Candidate move: view as directions by removing positive scale factors.** Rule (Dec 10): a trick used once is recorded as a candidate move
+with a use count, so it is watched. This one comes from the Lee–Yang work
 ([2.2.5](../../2__shapes/2_2_5__shape-dial-survey/README.md)): for a helix lift, divide by the radius and keep only
 the turning, as a camera going from perspective to orthographic. **Used once** (Lee–Yang). **Condition:** the radius
 is never zero; in Lean it is positive, so dividing never flips a sign. The verb is not chosen yet; compress, dolly,
@@ -634,9 +616,8 @@ Several moves first failed on goals they had in fact finished, because "then `gr
 
 ## Two kinds of move: camera and query (draft)
 
-Brennan, Dec 10, 2026 (call): "the SQL type operators and the graphics type operators won't be doing the same job.
-One is more about the actual data in the shapes, and the other one is more about moving the shapes around." Offered
-the split as part of the language, he said "I feel like that's right."
+Observation (Dec 10, 2026): the SQL-type operators and the graphics-type operators do different jobs. One is about the
+data in the shapes, the other about moving the shapes around. The split is part of the language.
 
 - A **query move** asks the data a question and leaves the shape alone. It reads a number (an intercept, a slope, an
   order gap), answers yes or no (is unimodal, do two lines commute), or bounds a value (yield bound by unimodal maximum, join).
@@ -680,33 +661,30 @@ These were the "translations" of the SQL reading above; the comparisons there ar
 
 ## Which moves come in, and the veneer (rule)
 
-**The bar for a move.** Brennan, Dec 10, 2026 (call): "as long as it's reversible, you can see where it comes from,
-it's the kind of move that can really help". A step is admitted as a move when it can be undone and its source is
+**The bar for a move (Dec 10, 2026).** A step that is reversible, and whose source you can see, is the kind of move
+that helps. A step is admitted as a move when it can be undone and its source is
 visible: a theorem in the library, or a known idea under its usual name. It does not have to make a proof shorter:
-"Why would you write it longer? This is a known idea, and we could just ... have it be a nice function." So the three
+a known idea earns a move, as a nice function, even when a proof with it is longer. So the three
 operations of [9.2.5.1](9_2_5_1__borrowed-operations/README.md) once marked as bringing no gain (NULL, lazy streams,
 swizzle) are kept and built as candidate moves (`decline`, `unroll`, `swizzle`).
 
-**Every move is tried.** Brennan, Dec 10 (call): "I'd rather just have it on the in the tactic as a try now, even if
-it's 0 uses so far". All the moves in the register, candidates at 0 uses included, are on `try_moves`' list; the
+**Every move is tried (Dec 10).** A move goes on the tactic's try list at once, even at 0 uses. All the moves in the register, candidates at 0 uses included, are on `try_moves`' list; the
 untried ones sit low and climb as their counts grow. No move stays off the list for being new.
 
-**The veneer.** Brennan, Dec 10 (call): "here's the name and then here's the thing it is in Lean ... a really a thin
-veneer over the core function". `map`, `filter`, `fold`, `zip` and `scan` are our names over Lean's list functions,
+**The veneer (Dec 10).** A veneer is a name and the Lean thing it stands for: a very thin layer over the core
+function. `map`, `filter`, `fold`, `zip` and `scan` are our names over Lean's list functions,
 with the operation as the combining step where there is one (`fold` is `List.foldr (circK k) 0`, the same as `chain`:
 `fold_is_chain`). Each is a candidate at 0 uses with an example in the table below. The facts that make them moves:
 `map_fold` (a map that carries one dial's operation to another's and 0 to 0 can be done before or after the fold),
 `filter_guard` and `scan_guard` (a property that holds at 0 and survives the operation survives the filter or every
-running total), `zip_fold'` (zipping two lists and folding equals folding each and combining). From the LINQ survey on 9.2.5.1, **unnest** (SelectMany, Brennan's pick, Dec 10) is `List.flatMap`, and
+running total), `zip_fold'` (zipping two lists and folding equals folding each and combining). From the LINQ survey on 9.2.5.1, **unnest** (SelectMany, picked Dec 10) is `List.flatMap`, and
 `unnest_fold` says a chain of chains is one chain. In
 [`Lean_9_2_5_1__Candidates.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_1__Candidates.lean),
 namespace `Moves.Veneer`.
 
-**Names checked against standard terms (rule).** Brennan, Dec 14, 2026 (call), after the second review round:
-"let's do another pass over the name ... and make sure that the language is uh, industry standard"; "I'd like to
-include the um, graphics um, libraries and other engineering disciplines as well, not just fields of math"; "I just
-wanted to include computer science in ... the list disciplines we would translate to"; "I can see physics being a big
-one." Every move and field name is checked against the standard terms of these disciplines, and a name that has a
+**Names checked against standard terms (rule).** After the second review round (Dec 14, 2026), another pass over
+the names makes sure the language is industry standard, across graphics libraries and other engineering disciplines
+as well as the fields of mathematics, and including computer science and physics. Every move and field name is checked against the standard terms of these disciplines, and a name that has a
 standard term in one of them follows it, unless the term collides or says less than the name:
 
 - **Mathematics**, with Mathlib's names (the line with Mathlib above still holds);
@@ -716,16 +694,15 @@ standard term in one of them follows it, unless the term collides or says less t
 - **physics**;
 - **other engineering fields**: signal processing and control first.
 
-Renames from the check wait for his pick, one at a time, under the naming rules above (precise, unique, formal terms,
+Renames from the check wait for review, one at a time, under the naming rules above (precise, unique, formal terms,
 no person names, fields before moves, no duplicates). A move's doc comment names the standard term in each discipline
 where one exists.
 
-**No monads, on purpose.** The language leaves monads out so it stays readable: Brennan wants it usable "by normal
-mortals" (relayed from the same call). A step that might fail returns an option (`decline`), and a stream is a list
+**No monads, on purpose.** The language leaves monads out so it stays readable and
+usable by non-specialists. A step that might fail returns an option (`decline`), and a stream is a list
 read lazily by `unroll`; nothing needs a monad's bind. Performance tuning waits.
 
-**Long proofs as independent lemmas (guideline).** Brennan, Dec 10 (call), on asking whether proofs can be checked in
-parallel: "splitting long proofs into independent lemmas ... yeah okay that works i think that's good". Write a long
+**Long proofs as independent lemmas (guideline, Dec 10).** So that proofs can be checked in parallel, write a long
 proof as separate lemmas that do not lean on each other's insides, then one short proof that joins them. Lean, run
 from the command line, checks the proofs of separate theorems on several threads (its `Elab.async` option, on by
 default there), so independent lemmas are checked side by side; one long proof is checked on one thread. Nothing
@@ -743,7 +720,7 @@ Cauchy–Schwarz comes out longer than the plain proof. Those three name the mis
 **discriminant reading** and **descent**. Slide, zoom, unwrap and morph, built the same day from the Three.js round,
 are on [9.2.5.1](9_2_5_1__borrowed-operations/README.md).
 
-Later on Dec 10 (Brennan: "Both") the three missing moves were built as **drop**, **discriminate** and **descent**,
+Later on Dec 10 the three missing moves were built as **drop**, **discriminate** and **descent**,
 and they close all three gaps: AM–GM becomes one line, √2 nine lines against sixteen, Cauchy–Schwarz split, relative
 turn, drop. **Hull**, **push** and **bisect** from the spline and alternatives surveys were built next; push already
 turns one of the fundamental theorem's hypotheses into a leash. Both rounds have pictures on their pages.
@@ -752,21 +729,20 @@ turns one of the fundamental theorem's hypotheses into a leash. Both rounds have
 
 These are the versions of RCL, the move set (working name).
 
-Brennan, on a call (Dec 11, 2026): "Do we have a version of our rules? Because then we could just on the index we
-could say what proof version we're at", "or what rules version the proof used." The move set now has its own version,
+Each proof on the index should say which rules version it used (Dec 11, 2026). So the move set has its own version,
 separate from the repo's release version:
 
 - **0.1** (Dec 9): the sixteen moves in the table above.
 - **0.2** (Dec 10): shortcuts, every candidate built with a use count, level and kind, the is_/yield_ names, and the
   showcase candidates.
-- **1.0** (Dec 10, 9:33 PM): the ten promotions above; the first time the set was settled on purpose.
-- **1.1** (Dec 11): yield loops (renamed yield period divides size on Brennan's review, Dec 11) promoted, after two unrelated proofs used it (Euler's theorem by loops and Fermat by
+- **1.0** (Dec 10): the ten promotions above; the first time the set was settled on purpose.
+- **1.1** (Dec 11): yield loops (renamed yield period divides size on review, Dec 11) promoted, after two unrelated proofs used it (Euler's theorem by loops and Fermat by
   necklaces, pages 9.2.5.3.5 and 9.2.5.3.6).
-- **1.2** (Dec 11): yield least (renamed yield minimum witness on Brennan's review, Dec 11, 2026) promoted, after three unrelated proofs used it (a prime factor of n, Euler's theorem
+- **1.2** (Dec 11): yield least (renamed yield minimum witness on review, Dec 11, 2026) promoted, after three unrelated proofs used it (a prime factor of n, Euler's theorem
   by loops and Bézout's identity, pages 9.2.5.3 and 9.2.5.3.5 and 9.2.5.3.7).
-- **1.3** (Dec 11): yield diagonal miss (renamed yield diagonal missing row witness on Brennan's review, Dec 11, 2026) promoted, after three famous results used it (Cantor's theorem, Russell's
+- **1.3** (Dec 11): yield diagonal miss (renamed yield diagonal missing row witness on review, Dec 11, 2026) promoted, after three famous results used it (Cantor's theorem, Russell's
   paradox and the halting problem, pages 9.2.5.3.8, 9.2.5.3.9 and 9.2.5.3.11).
-- **2.0** (Dec 12): the line with Mathlib. On Brennan's word ("Drop those that you choose"), 39 moves that copy or
+- **2.0** (Dec 12): the line with Mathlib. On review, 39 moves that copy or
   thinly wrap a Lean or Mathlib lemma left the register; seven proofs in moves were reworked off them
   ([MOVES-VS-MATHLIB.md](../../../docs/MOVES-VS-MATHLIB.md)).
 - **next**: candidates not yet promoted (yield zero count by pointwise closeness within quarter turn, yield equal composition power and power mod prime, yield prime divides
@@ -774,27 +750,26 @@ separate from the repo's release version:
   between zero and first term, yield lower bound by reverse triangle, yield upper bound of limit by every lower bracket end, yield lower bound of limit by every upper bracket end, yield equal by shared point at every step, yield equal by close points at every step, and the rest of the register's candidates), waiting for a promotion.
 
 Each proof written in moves carries the version it was written under in the
-[proof index](../../../docs/PROOF-INDEX.md#rules-versions), with any candidates it leans on after a +. Moves promoted and candidates added since 1.0 wait for Brennan's review in [docs/MOVES-REVIEW.md](../../../docs/MOVES-REVIEW.md). His second review round (Dec 14, 2026: the area rules from the Γ work, the older candidates and the names that came before the naming rules) is applied on main (five landings, all in on Dec 14, 2026), so every move in the register now has his verdict; its verdicts and their status are in the round 2 table on that page, and each renamed move's doc comment keeps a "Was:" line with its old name. The list,
+[proof index](../../../docs/PROOF-INDEX.md#rules-versions), with any candidates it leans on after a +. Moves promoted and candidates added since 1.0 wait for review in [docs/MOVES-REVIEW.md](../../../docs/MOVES-REVIEW.md). The second review round (Dec 14, 2026: the area rules from the Γ work, the older candidates and the names that came before the naming rules) is applied on main (five landings, all in on Dec 14, 2026), so every move in the register now has a verdict; its verdicts and their status are in the round 2 table on that page, and each renamed move's doc comment keeps a "Was:" line with its old name. The list,
 with commits and register counts, lives in [docs/moves-versions.tsv](../../../docs/moves-versions.tsv); a new
 version is added there when a round of promotions lands.
 
 ## Every move, its use count and an example (generated)
 
-Brennan, Dec 10, 2026 (call): "we need to have a use count, like, built in", "how many times we've depended on a
-particular step in a proof", which "will drive in the try this in our tactics basically what we recommend"; and
-examples, "so that people understand the common syntax that is expected". The register is
+Rule (Dec 10, 2026): a use count is built in, counting how many times proofs depend on each step, and it drives what
+the tactics try first; each move also has an example, so people see the expected syntax. The register is
 [`Lean_9_2_5__MoveExamples.lean`](../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5__MoveExamples.lean): one
 line per move and one example Lean checks. [`tools/move_counts.py`](../../../tools/move_counts.py) counts uses and
 writes this table and the order `try_moves` follows; CI fails if either is stale. Every move is on the try-list,
-candidates with no uses included ("whether it gets used or not, we will find out"); new moves sit low and climb as
+candidates with no uses included, since use shows itself only over time; new moves sit low and climb as
 they get used. **Call sites** are a word count of the move's Lean names across the proof language's files, comments and
 declarations left out; **real proofs** are the theorems and lemmas among them (examples, definitions and tactics left
 out). Both are counted on every build, and the same numbers go into the Uses column of
-[docs/MOVES-REVIEW.md](../../../docs/MOVES-REVIEW.md) (Brennan, Dec 12, 2026, call: "let's add the usage counts to the
-index, but having it be automatically added would be really important"). The try order follows call sites.
+[docs/MOVES-REVIEW.md](../../../docs/MOVES-REVIEW.md) (Dec 12, 2026: the usage counts go on the
+index, added automatically). The try order follows call sites.
 
-**Levels.** Brennan, Dec 10 (call), comparing Three.js with the WebGL under it: "each step could be a lower level or
-a higher level. And there should be some way to know whether something's a higher level or a lower level." Each move's
+**Levels (Dec 10).** As Three.js sits over the WebGL under it, each step can be at a lower or a higher level, and
+there should be a way to tell which. Each move's
 level is read off the Lean text, not set by hand: level 0 is a move built on no other move, only on the operation
 itself; otherwise a move sits one above the highest move its theorems, tactic or definitions mention. The "Built on"
 column names those moves. The levels say how each move is proved here, so the operation's own rules (compose rules),
@@ -804,8 +779,7 @@ other level-0 moves are the floor. On Dec 10 the levels run from 0 to 4: `yield_
 The model is Three.js over WebGL: Three.js gives simple objects (a mesh, a camera) built from WebGL's lower calls, and
 our level-0 moves play WebGL's part.
 
-**A picture you can work (intuition).** Brennan, Dec 10 (call): "I've even thought that proofs could be something you
-have a graphical user interface for." Recorded in [docs/INTUITIONS.md](../../../docs/INTUITIONS.md); not built. Prior
+**A picture you can work (intuition, Dec 10).** Proofs could be something with a graphical user interface. Recorded in [docs/INTUITIONS.md](../../../docs/INTUITIONS.md); not built. Prior
 art: Lean 4's ProofWidgets library draws pictures and controls inside the editor, so a move could one day show its
 camera or its helix while the proof is written.
 
@@ -944,5 +918,5 @@ camera or its helix while the proof is written.
 - Camera and query: a map that keeps a property, so a test can be done after it, is the standard notion of an invariant (or a property reflected by a map). Sorting proof steps into transformations and observations is our way of writing; the names are ours.
 - The candidates of 9.2.5.1 are known ideas under their usual names: homogeneous coordinates (`defer`), a fixed point (`pin`), an invariant kept by a closure (`guard`, `filter_guard`, `scan_guard`), interval monotonicity (`clamp`, `bracket`), repeated squaring (`halve`), an option type (`decline`), lazy unrolling of a stream (`unroll`) and the shader swizzle v.yx, which swaps a vector's parts (`swizzle`; on a complex number it is the mirror across the line y = x, i times the conjugate, not the conjugate itself). `map`, `filter`, `fold`, `zip` and `scan` are the standard functional list operations, and `map_fold` is the usual fusion rule for a homomorphism and a fold. Counting how often a lemma is used is ordinary proof engineering; letting the count set the order of a tactic's tries is our choice.
 - The valley setting of is unimodal is the known fact that a quasi-convex run (falls, then rises) takes its maximum at an end of any
-  range; the naming scheme (`is_`, `yield_`, plain verbs) is ours, after Brennan.
+  range; the naming scheme (`is_`, `yield_`, plain verbs) is ours.
 - **New here.** Nothing new as mathematics. The language is a way of writing.

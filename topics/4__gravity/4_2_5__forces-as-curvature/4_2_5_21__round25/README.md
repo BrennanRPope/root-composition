@@ -4,11 +4,11 @@
 
 > **Names:** some words or symbols on this page (⊕, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Nov 27 2026. Not versioned, not proved in Lean. Follows round 24 (`../4_2_5_20__round24/`) and joins two open threads: round 23's missing tidal pull (`../4_2_5_19__round23/`) and the weak and strong forces' hidden spaces from rounds 4–5 (`../` §6d, `../4_2_5_1__round5/`), now put on the operation's expanding 3-sphere slices (rounds 18–22). Checks: `checks.py` → `checks_output.txt` (**5 / 5 pass**, about 16 s; numpy, scipy, sympy), numbers in `results.json`. Picture: `figures.py` → `figures/f32`. Colour key: **blue = the operation, orange = the weak force's twist and its energy, grey = reference**.*
+*Nov 27 2026. Not versioned, not proved in Lean. Follows round 24 (`../4_2_5_20__round24/`) and joins two open lines of work: round 23's missing tidal pull (`../4_2_5_19__round23/`) and the weak and strong forces' hidden spaces from rounds 4–5 (`../` §6d, `../4_2_5_1__round5/`), now put on the operation's expanding 3-sphere slices (rounds 18–22). Checks: `checks.py` → `checks_output.txt` (**5 / 5 pass**, about 16 s; numpy, scipy, sympy), numbers in `results.json`. Picture: `figures.py` → `figures/f32`. Colour key: **blue = the operation, orange = the weak force's twist and its energy, grey = reference**.*
 
 > **Prior-art note (DRAFT, added Nov 27 from the [prior-art audit](../prior-art-audit/), section 8):** the tide formula 3/2 (q̄ − q_loc) is Sussman's (Class. Quantum Grav. 2013, arXiv:1209.1962, Eqs. 40a/42a; audit check K2): the tide as the gap between mean and local density, with the names changed. It moves from ours to textbook; the table below is marked to match.
 
-Brennan asked to merge the two threads because he expected them to depend on each other: "Merge the work streams because I think these will be interdependent". This is part of his standing goal to "keep pushing until we are able to build them all in spacetime". The questions: what does the weak and strong forces' twist look like on the operation's expanding slices, can a dial that varies from place to place, together with that twist, make the tidal pull, and where do the two meet?
+The two lines of work were merged here because they were expected to depend on each other. This is part of the page's aim: keep going until all the forces are built in spacetime. The questions: what does the weak and strong forces' twist look like on the operation's expanding slices, can a dial that varies from place to place, together with that twist, make the tidal pull, and where do the two meet?
 
 ## Verdict first
 
@@ -39,7 +39,7 @@ Brennan asked to merge the two threads because he expected them to depend on eac
 
 **Does this open a lead?**
 - **No new lead.** Every result is textbook once recognised: Levi-Civita and the Cartan–Schouten connections on a group, the meron, Yang–Mills on the 3-sphere, Friedmann, Schur's lemma, the time-symmetric constraint and Einstein–Yang–Mills initial data.
-- **Brennan's hunch holds, in one direction.** The twist and the tide are linked, but only through q. The twist feeds q, and q's slope is the tide. A tide doesn't feed back into the twist.
+- **The expected link holds, in one direction.** The twist and the tide are linked, but only through q. The twist feeds q, and q's slope is the tide. A tide doesn't feed back into the twist.
 - **What this settles about the gap round 23 found.** The operation's rules are local: each place gets its q from what is there. The tide is the part that isn't local. It is the gap between q averaged over the ball inside and q here, and Einstein's constraint is what does the averaging. So to make the tide, the operation needs one more ingredient, and that ingredient is Einstein's equation itself, not more twist.
 - **What is ours:**
   - Reading round 10's twist (the operation's half kick) as the f = 1 meron, the hilltop between the weak force's vacua.

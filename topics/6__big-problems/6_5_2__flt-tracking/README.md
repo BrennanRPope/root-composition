@@ -10,7 +10,7 @@ Checked Nov 25, 2026. Read-only survey: nothing was posted, filed or proposed on
 curve's p-torsion is reducible), and almost everything our Fermat files prove is already in
 mathlib or in their repo. The live leads are small and concrete: borrow their minimality criterion
 to close the one honest gap in our mathlib port, use their reduction theory to place our circle-operation
-node law exactly inside FLT (split multiplicative reduction and the Tate curve), and, if Brennan
+node law exactly inside FLT (split multiplicative reduction and the Tate curve), and, if the project
 wants a public foothold, a few elementary open lemmas upstream. A second, much larger
 AI-agent-run fork (futarchy-fi/FLT) is where most of the new work is happening, and it already
 covers Frey semistability.
@@ -98,9 +98,9 @@ Can we help with an open item? Judged one by one:
 - **Elementary upstream sorries** in `FLT/EllipticCurve/Torsion.lean`: `group_theory_lemma`
   (a finite abelian group whose d-torsion has size d^r for every d | n has n-torsion ≅ (ℤ/n)^r),
   the four `DistribMulAction` laws for the Galois action on points ("these should all be easy"),
-  and the `Module.Finite` instance. Realistic for us with mathlib on the Mac. Caveats: the fork has
+  and the `Module.Finite` instance. Realistic for us with mathlib on a local machine. Caveats: the fork has
   closed most of this file already, so it may reach upstream another way; contributing means
-  claiming a GitHub issue and opening a PR from Brennan's account (public, his call); and I could
+  claiming a GitHub issue and opening a public PR from the maintainer's account, a decision for the maintainer; and I could
   not read the issue tracker (GitHub blocks automated reading), so whether these have open,
   unclaimed issues is unchecked. `n_torsion_card` is explicitly reserved; leave it alone.
 - **The assumptions** (`FLT/Assumptions/`): the README says "Anybody (humans, AI) is welcome to
@@ -121,7 +121,7 @@ split condition is shown to match the circle-operation node law (away from 2: sp
 B − A is a square mod the prime). The torsion `group_theory_lemma` and the Galois action laws were
 carried over from the fork. Nothing was sent upstream.
 
-**Update, Nov 27, 2026 (later):** item 4 is started. Brennan asked for the Tate curve as a Mathlib
+**Update, Nov 27, 2026 (later):** item 4 is started. The Tate curve is written as a Mathlib
 candidate; it is in [`lean-library-mathlib/MathlibCandidates/`](../../../lean-library-mathlib/MathlibCandidates/)
 (DRAFT, built by CI): the formal curve over `R⟦q⟧`, `c₄ = E₄`, `c₆ = −E₆`, `Δ = q · unit`, split
 multiplicative reduction over `k⸨q⸩`, and the link to Mathlib's modular forms `E₄`, `E₆`, `Δ`.

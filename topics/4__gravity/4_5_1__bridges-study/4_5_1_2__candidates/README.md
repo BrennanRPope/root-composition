@@ -2,8 +2,8 @@
 
 **Tree [4.5.1.2-O](../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.5 Quantum-gravity bridges
 
-**Not versioned, not proved in Lean.** Brennan, in the task thread: "I do want to run c1 next", then "But I'd also like to
-look at c2 and c3". Follows [`../README.md`](../README.md) (the bridges study and its shared shape).
+**Not versioned, not proved in Lean.** This page runs candidate C1 of the bridges study first,
+then C2 and C3. Follows [`../README.md`](../README.md) (the bridges study and its shared shape).
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **14 of 14 pass** (under a minute; numpy, sympy), numbers in
 [`results.json`](results.json). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) c1 to c3. Hashes: [`SHA256SUMS`](SHA256SUMS).
@@ -43,7 +43,7 @@ size, so it is not the operation at any k. For the area law it is 0 every time. 
 **Verdict:** our k = 0 result says something about one family only. It is a clean short note. It won't settle the cosmology debate,
 because those models change the area law, not the composition. I didn't confirm which sign of λ the Rényi black-hole papers use.
 
-### Added after Brennan's note ("I'm always on the lookout for a new dial")
+### Added later: looking for a new dial
 
 ![c1c](figures/c1c_roundness_dial.png)
 

@@ -11,7 +11,7 @@ literature. The hyper integrals work as expected: rung 2 is Volterra's product i
 it is ∏(1 + k p^{−s}), which is ζ(s)/ζ(2s) at k = 1 and 1/ζ(s) at k = −1. Rung 3 runs to zero on primes. Against the
 jet layers of the jet-river page: the integral limit keeps only the trace layer P, while on primes every layer survives.
 
-Task (Brennan, via the project chat): inventory every prime result in the repo; apply the untried ones to the zeros,
+Task: inventory every prime result in the repo; apply the untried ones to the zeros,
 the Euler product, the explicit formula and S(t), one line each (tried before or new, lead or not); draw the prime
 lifecycle as N grows, one figure per stage, with a literature check (Cramér, Hardy–Littlewood); build hyper integrals,
 fused Riemann sums with ∘_k and higher hyperoperations, push to higher levels, and compare with the full-jets work.

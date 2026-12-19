@@ -5,8 +5,8 @@
 ## What this is
 
 The area under a curve, built as a number from fractions: step 1 of the five steps toward integrals and Gamma in
-Root Composition Language. Brennan (Dec 13, 2026, call): "In my own words, I want to work on putting integrals and
-gamma in the root composition language"; typed: "Yes build those 5 steps". It serves the Lee–Yang bounds (stretch
+Root Composition Language (plan set Dec 13, 2026: put integrals and Gamma in the language, in five steps).
+It serves the Lee–Yang bounds (stretch
 bounds, Watson's lemma, Stirling, Beta moments). Status: working. Parent: [9.2.5.4 Limits](../README.md). Lean:
 [`Lean_9_2_5_4_14__Integral.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_14__Integral.lean),
 core Lean only, no `sorry`.

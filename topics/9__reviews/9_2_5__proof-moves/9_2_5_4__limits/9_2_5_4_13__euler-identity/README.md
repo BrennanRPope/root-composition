@@ -5,8 +5,8 @@
 ## What this is
 
 e^(iπ) + 1 = 0, proved in Lean for π the number built from Gregory's sums, with cos, sin and i all built from
-fractions on the earlier limits pages. Brennan asked for it on Dec 13, 2026 ("Build it") after cos (π/2) = 0 landed,
-and called it "a major milestone ... that it's all derivable from root composition language". Status: working.
+fractions on the earlier limits pages. It was built on Dec 13, 2026, after cos (π/2) = 0 landed;
+it marks a milestone, since the identity is derivable entirely within Root Composition Language. Status: working.
 Parent: [9.2.5.4 Limits](../README.md); builds on [9.2.5.4.8 i](../9_2_5_4_8__i/README.md),
 [9.2.5.4.10 cos and sin of a number](../9_2_5_4_10__cos-of-a-number/README.md) and
 [9.2.5.4.12 cos (π/2) = 0](../9_2_5_4_12__cos-half-pi/README.md). Lean:

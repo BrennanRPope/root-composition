@@ -2,7 +2,7 @@
 
 **Tree [4.2.5.29-O](../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.2 Curved space and general relativity
 
-*Nov 27 2026. Not versioned, not proved in Lean. Brennan chose this build after round 32 (`../4_2_5_28__round32/`). Checks: `checks.py` → `checks_output.txt` (**4 / 4 pass**: W1 exact spectra from round 7's Dirac operator, copied verbatim from round 31; W2 and W3 exact; W4 exact lengths plus textbook one-loop running), results in `results.json`. Picture: `figures.py` → `figures/f40`. Colour key: **blue = left-handed modes, the weak SU(2); orange = right-handed modes, singlets; purple = the premise's tie, hypercharge; red = where the premise and the measured pattern part; green = the Standard Model; grey = reference**.*
+*Nov 27 2026. Not versioned, not proved in Lean. This build follows round 32 (`../4_2_5_28__round32/`). Checks: `checks.py` → `checks_output.txt` (**4 / 4 pass**: W1 exact spectra from round 7's Dirac operator, copied verbatim from round 31; W2 and W3 exact; W4 exact lengths plus textbook one-loop running), results in `results.json`. Picture: `figures.py` → `figures/f40`. Colour key: **blue = left-handed modes, the weak SU(2); orange = right-handed modes, singlets; purple = the premise's tie, hypercharge; red = where the premise and the measured pattern part; green = the Standard Model; grey = reference**.*
 
 Round 32 showed the operation can't choose a hand. So this round takes one as a **stated premise**, not something the operation derives:
 - matter lives on our 4 directions plus the 2-sphere at the base of the operation's hidden 3-sphere (round 31), as 6-dimensional spinors of one chosen hand;

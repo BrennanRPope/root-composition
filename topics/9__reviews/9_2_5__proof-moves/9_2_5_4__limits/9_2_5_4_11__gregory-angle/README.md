@@ -5,8 +5,8 @@
 ## What this is
 
 Twice Gregory's sum at x is the angle of (1 + ix)²: cos of it is (1 − x²)/(1 + x²) and sin of it is 2x/(1 + x²),
-for 0 ≤ x ≤ 1/5. It is step 3 of 4 toward cos (π/2) = 0, the plan Brennan approved on Dec 13, 2026 ("Build it in
-that order") after asking "Let's prove that pi is the turning point of cos". Status: working. Parent:
+for 0 ≤ x ≤ 1/5. It is step 3 of 4 toward cos (π/2) = 0, a plan set on Dec 13, 2026 to prove
+that π is the turning point of cos. Status: working. Parent:
 [9.2.5.4 Limits](../README.md); builds on [9.2.5.4.7 π](../9_2_5_4_7__pi/README.md),
 [9.2.5.4.9 angle addition](../9_2_5_4_9__angle-addition/README.md) and
 [9.2.5.4.10 cos and sin of a number](../9_2_5_4_10__cos-of-a-number/README.md). Lean:

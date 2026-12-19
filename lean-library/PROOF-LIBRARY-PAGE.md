@@ -2,7 +2,7 @@
 
 Nov 25, 2026 · Brennan Pope
 
-> Copied into the repo on Nov 29, 2026 from Brennan's page on claude.ai, so it can be read without access to that page. Written Nov 25, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. Its counts are from that day; [ASSUMPTIONS.md](../ASSUMPTIONS.md) and [THEOREMS.md](THEOREMS.md) have the current ones.
+> Copied into the repo on Nov 29, 2026 from the author's own write-up, so it can be read in the repo. Written Nov 25, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. Its counts are from that day; [ASSUMPTIONS.md](../ASSUMPTIONS.md) and [THEOREMS.md](THEOREMS.md) have the current ones.
 
 Every Lean proof in the project now compiles as one library built on a shared mult-add base: 2,735 theorems, none left as sorry, using core Lean only.
 

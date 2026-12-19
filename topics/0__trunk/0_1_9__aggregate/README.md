@@ -9,8 +9,8 @@
 on both dials, with a table of what one value of each dial attaches to (its grain). Lean:
 [lean-library/FusedAlgebra/Foundations/Lean_0_1_9__Aggregate.lean](../../../lean-library/FusedAlgebra/Foundations/Lean_0_1_9__Aggregate.lean);
 checks: [checks.py](checks.py) (saved output [checks_output.txt](checks_output.txt); "checks N" below is the N-th line). Status: working, a proposal on
-branch `claude/project-thread-ay2mzn`; built choice-free and real-free. Whether any of it joins the core is Brennan's
-call. Parent: [0.1 Statement and axioms](../0_1_1__axioms/README.md); the inverse it uses is the
+branch `claude/project-thread-ay2mzn`; built choice-free and real-free. Whether any of it joins the core is pending
+review by the maintainer. Parent: [0.1 Statement and axioms](../0_1_1__axioms/README.md); the inverse it uses is the
 [undo, 0.1.8](../0_1_8__undo/README.md); axioms are listed only in [docs/AXIOMS.md](../../../docs/AXIOMS.md).
 
 ![The grain of each dial, the aggregate as a carried pair, and a pole stepped over](aggregate.png)
@@ -19,10 +19,10 @@ call. Parent: [0.1 Statement and axioms](../0_1_1__axioms/README.md); the invers
 
 ## Why this page exists
 
-Brennan, Dec 18, 2026: "I'm wanting to keep the dials as part of the same bounded context", "I'd like to add these
-dials to the operation", "There may be an aggregate operation that relies on the weighted circle operation",
-"Explore the aggregate", "We do need to understand the grain of each dial", "The core will then be this fundamental
-set of operations", and "It's still technically built on one operation".
+Goals (Dec 18, 2026): keep the dials in the same bounded context as the operation, and add them to the operation.
+There may be an aggregate operation that relies on the weighted circle operation; this page explores it. That needs
+the grain of each dial to be understood. The core would then be this fundamental set of operations, still built on
+one operation.
 
 ## The picture
 
@@ -62,9 +62,8 @@ aggregate, this page). Nothing here adds a second operation.
    vector whose slope is the value. 1 ∘ 1 is 45° + 45° = 90°: straight up, no value. Step by step the fold stops
    there. The state does not: one more element, −1, turns it back to slope 1, the right answer.
 
-4. **s and p: one condition at two grains.** Brennan, Dec 18, 2026: "s and p being merged into one exponent dial
-   seems like a big deal", then "Something like a similar condition in a where and a having clause in sql". That is
-   what the checks show. There is one definition, the height-s lift x ↦ x^(2ˢ) of +. Used along one axis, it joins a
+4. **s and p: one condition at two grains.** Merging s and p into one exponent dial would be a big step. The picture
+   is a similar condition in a WHERE and a HAVING clause in SQL. That is what the checks show. There is one definition, the height-s lift x ↦ x^(2ˢ) of +. Used along one axis, it joins a
    row's segments (s, like WHERE, before grouping). Used across the axes, it aggregates a group's coordinates (p = 2ˢ,
    like HAVING, after grouping). When both grains use the same height, the two-level aggregate is one flat aggregate:
    the rollup collapses (checks 15). When they differ, say plain + along the axis and p = 2 across, no single height
@@ -112,9 +111,9 @@ y = (1 + k·a)x + a on [page 0.7](../0_7__slope-intercept/README.md).
 
 ![Bag, list, tree: what each record lets you take out](record-ladder.png)
 
-Brennan, Dec 18, 2026: "That is what I was running into before", "I started down that road but with a structural
-log, not a perfect log, where the structure stays with you, but then it's very limited how you can decompose", and
-"Remember that at certain dial values, order and grouping are choices".
+This is the problem the theory's earliest form ran into. That form kept a structural log, not a perfect one: the
+structure stays with the value, but then there are very limited ways to decompose it. And at certain dial values,
+order and grouping are choices.
 
 - **The value alone does not split.** On dial 4, 110 = 2 ∘ 12 = 5 ∘ 5 = 0 ∘ 110 (checks 17). The undo (page 0.1.8)
   takes out a part you already know; it can't say what the parts were.
@@ -143,8 +142,8 @@ log, not a perfect log, where the structure stays with you, but then it's very l
 
 ## One compose and one decompose; the levels fall out
 
-Brennan, Dec 18, 2026: "I think we could have a version of the operations at each level, for both composition and
-decomposition", then "Yes exactly, but the grid would fall out of it, simplified for the level you are working at".
+The idea: a version of the operations at each level, for both composition and decomposition, with the grid falling
+out of it, simplified for the level being worked at.
 
 So nothing is defined per level. Both operations are defined once, on the record that keeps everything, the tree:
 
@@ -179,13 +178,13 @@ difference a ⊖ b (0.1.8) is the totals-only shortcut for decompose.
   a cubic generator, so s changes the pair law itself: s is per law. The repetition count is a different thing, one
   per element (`wpow`), a column like t.
 - **Miss: "p lives across axes".** The ℓp norm combines coordinates, which looked like an aggregate setting. It is
-  the pair law a ⊕ₚ b with lift xᵖ, so p is per law; the axes are the GROUP BY key. (Brennan's WHERE and HAVING picture, point 4 above, sharpens this.) Its aggregate carries Σxᵖ and
+  the pair law a ⊕ₚ b with lift xᵖ, so p is per law; the axes are the GROUP BY key. (The WHERE and HAVING picture, point 4 above, sharpens this.) Its aggregate carries Σxᵖ and
   takes one p-th root at the end, and that root can leave the fractions: ℓ₂ of 1 and 1 is √2 (checks 12, 13). That is
   the one place on this page where reals would come in.
 - **Miss: the group's D leaves the fractions too.** r is per piece and D, the zoom with Σ rᵢᴰ = 1, is per group.
   Pieces 1/2 and 1/4 give D = log₂ of the golden ratio (checks 10, 11): a result, and not a fraction.
-- **Miss: the structural log.** Brennan's earlier record kept the tree of how a value was built, and he found it let
-  him take values apart only along that tree. Checked here: that limit is real, and it is right where the operation
+- **Miss: the structural log.** The theory's earliest record kept the tree of how a value was built, and it let
+  values be taken apart only along that tree. Checked here: that limit is real, and it is right where the operation
   doesn't group (octonions). Where it groups and commutes, the bag frees it.
 - **Cleanup taken on the way.** `chain_perm`, `fold_append`, `stretch_chain` and `zero_compose` used `grind` and so
   reached choice; they are now proved with `constructive_ring` and the base laws, and come off the choice list.
@@ -214,8 +213,8 @@ On any commutative ring (fields only for the final division), choice-free:
 
 ## What it would change if adopted (nothing changed yet)
 
-- **docs/AXIOMS.md**: axiom 1 has only k. Putting d into the operation itself, as Brennan asked ("add these dials to
-  the operation"), is an axiom change and waits for his yes; it would need an entry in AXIOM-CHANGELOG.md. The
+- **docs/AXIOMS.md**: axiom 1 has only k. Putting d into the operation itself, as proposed above, is an axiom change and
+  is pending review by the maintainer; it would need an entry in AXIOM-CHANGELOG.md. The
   aggregate and the undo need no new axiom: both are built from ∘.
 - **README.md and the About box**: "built on one operation, a ∘ₖ b = a + b + k·ab" stays true either way. If d joins
   axiom 1, the formula shown would become the two-dial one; the wording "one operation" stays.

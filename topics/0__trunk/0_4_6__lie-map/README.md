@@ -2,9 +2,8 @@
 
 **Tree [0.4.6-O](../../../docs/TREE.md)** · open · 0 Trunk: the operation › 0.4 The landscape of fused laws · follows [0.4.5](../0_4_5__operation-across-lie-families/README.md) · names: [collisions](../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Nov 30, on a call: "I want to understand where my law is missing. Which spots, if we just compare all of the
-known Lie algebras ... have a color coding for what we've looked at so far, is there anything where we find out, oh, we
-really haven't tied to this area of the map yet."
+Question (Nov 30, 2026): where is the operation missing, if we compare it with all of the known Lie algebras? The map
+below is colour-coded by what has been looked at so far, so that areas the operation hasn't been tied to yet stand out.
 
 Data: [`lie_map.tsv`](lie_map.tsv) (written by [`build_tsv.py`](build_tsv.py)), one row per Lie algebra with its status and
 the exact line on the page, check output or Lean file that earns it. Checks: [`checks.py`](checks.py) →

@@ -8,7 +8,7 @@
 
 **Result.** Composition is a sound frame for the whole framework: the circle operation ∘₁ (called mult-add before 1.0) is exactly composition of stretches that share one centre (the wall −1/k), and order starts to matter the moment two maps have different centres, by an amount that is always an oriented area (a wedge). The route to quantum mechanics is real but not forced: compose shifts with multiplications on *functions* and you get the Heisenberg group, whose phase is the same corner area ab; the i and the size ħ have to be put in by hand.
 
-Brennan's questions this answers (Nov 25, voice): map computer science data structures onto set theory and the framework; look at algebras that drop commutativity or associativity; "is composition itself a fundamental quality of this theory?"; use category theory as the frame; and "composition of set operations ... might yield some really interesting results in our infinities question".
+Questions this answers (Nov 25): map computer science data structures onto set theory and the framework; look at algebras that drop commutativity or associativity; is composition itself a fundamental quality of this theory?; use category theory as the frame; and might composition of set operations yield interesting results on the infinities question?
 
 Everything below is checked: `checks.py` (71/71 pass) and `lean/Lean_1_6_1__OrderDial.lean` (33 theorems, core Lean 4.37, no `sorry`, standard axioms only). Each section says what is known and what might be ours.
 
@@ -50,7 +50,7 @@ One compounding period is a stretch-and-shift: grow by r, deposit d. Do it in th
 
 ## 3. Algebras that drop a law: where order can live
 
-Brennan asked to use known algebras that give up commutativity or associativity. Two findings.
+The question is what known algebras that give up commutativity or associativity offer. Two findings.
 
 **The circle operation copies its inputs' laws exactly.** The shift x ↦ 1 + x turns a + b + ab into the product (1 + a)(1 + b), so whatever the product obeys, ∘₁ obeys, and whatever it breaks, ∘₁ breaks, by the same amount: the commutator of ∘₁ is the commutator of the product, and so is the associator (checks E, on quaternions, octonions and sedenions).
 
@@ -85,7 +85,7 @@ Weigh each arrangement by q to the number of out-of-order pairs. At q = 0 only t
 
 ## 5. The route to quantum mechanics
 
-The voice call left a hypothesis: the affine group "connects straight to" quantum mechanics. **That part is off, as the coordinator suspected.** The affine group's directions obey [X, Y] = Y, and repeating the bracket never dies out ([X, [X, Y]] = Y). Quantum mechanics needs the Heisenberg group, whose bracket [X, Y] = Z commutes with everything (checks J5, J6). They are different groups.
+An earlier discussion left a hypothesis: the affine group "connects straight to" quantum mechanics. **That part is off, as was suspected at the time.** The affine group's directions obey [X, Y] = Y, and repeating the bracket never dies out ([X, [X, Y]] = Y). Quantum mechanics needs the Heisenberg group, whose bracket [X, Y] = Z commutes with everything (checks J5, J6). They are different groups.
 
 But a closely related route does work:
 
@@ -121,7 +121,7 @@ Iterating the power set climbs the infinities: P, P∘P, P∘P∘P, … In categ
 ![Five rows: set, bag, random set, dictionary and list, each a map from keys to a value, with the value rule that combines two](figures/fig2-everything-is-a-map.png)
 
 - **Every collection is a map from keys to "how present".** A set holds yes/no, a bag a count, a random set a chance (and joining random sets is p + q − pq, which is the circle operation at k = −1), a list holds values at positions 0, 1, 2. Set theory builds sequences the same way, as functions out of {0, …, n − 1}.
-- **On dictionaries.** A dictionary as a static object needs unique keys, not order (it is a function from keys to values), and in computer science some dictionaries keep order and some don't (Python's has kept insertion order since 3.7; Java's HashMap doesn't). But Brennan's instinct has a real basis: **merging** dictionaries is order-sensitive. "Last write wins" is associative and idempotent but not commutative; it is a right regular band, and order matters only on shared keys (`over_assoc`, `over_idem`, `over_right_regular`, `over_not_comm`, checks B9–B12).
+- **On dictionaries.** A dictionary as a static object needs unique keys, not order (it is a function from keys to values), and in computer science some dictionaries keep order and some don't (Python's has kept insertion order since 3.7; Java's HashMap doesn't). But the instinct that dictionaries care about order has a real basis: **merging** dictionaries is order-sensitive. "Last write wins" is associative and idempotent but not commutative; it is a right regular band, and order matters only on shared keys (`over_assoc`, `over_idem`, `over_right_regular`, `over_not_comm`, checks B9–B12).
 - **Composing many-valued arrows.** Arrows that return a bag or a set compose by matrix products: with a count sum for bags (k = 0) and with OR for sets, and OR on 0/1 is exactly a + b − ab, the circle operation at k = −1 (`ksum_zero`, `ksum_or`). Anywhere else the k-sum fails to distribute, by k·a·b·c·(c − 1) (`ksum_distrib_gap`), so this composition is honest only at those corners. That is the same pattern the repetition dial found (honest counts only at k = 1/m).
 
 *Known:* all of section 7 (Boom hierarchy, free objects, bands, Kleisli categories of the list, bag and powerset monads, CRDT merge as a semilattice).

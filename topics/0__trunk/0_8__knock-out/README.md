@@ -10,9 +10,8 @@
 > removed or swapped for its nearest alternative. The axioms are numbered as in [AXIOMS.md](../../../docs/AXIOMS.md).
 > See [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md).
 
-*Dec 2, 2026.* Brennan, Dec 2, 03:14, on the frozen particles of C75: they "really disturbed me", and the idea was to
-knock out the axioms one at a time to see which ones the freezing depends on. Offered again at 19:17 with two other
-ideas, he answered "All three" (19:19). This page is that knock-out. It changes no axiom.
+*Dec 2, 2026.* The frozen particles of C75 are a troubling result, and the idea here is to knock out the axioms one
+at a time to see which ones the freezing depends on. This page is that knock-out, run together with two other ideas. It changes no axiom.
 
 Runs: [`knockout.py`](knockout.py) → [`runs_results.json`](runs_results.json) and
 [`knockout_output.txt`](knockout_output.txt), 80 runs in about 5 minutes on four cores. Checks:
@@ -113,7 +112,7 @@ Gold: stands in for axiom 4 since 3.3.3.2 (C98) retired it. Light: not used. Eve
 
 ## Part 2: is it the square grid? (Dec 2, 2026)
 
-**No. A random 3D net pins the pair at the same distance.** Brennan asked for this run after part 1: the square grid's
+**No. A random 3D net pins the pair at the same distance.** This run followed part 1: the square grid's
 bump (figure 1) is a lattice effect, and 4.4.29.34.2.1 had already found the cubic grid fooling us once, so the test
 was whether a net with no rows and columns lets the pair through.
 

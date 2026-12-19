@@ -9,7 +9,7 @@
 **Status: an open hypothesis, not a result.** Nov 30, 2026. The operation (a ∘ₖ b = a + b + k·ab, every step undoable away from
 the wall) can check a few pieces of the idea, and those checks pass. The idea as a whole, that time's arrow *is* the gap
 between cheap writing and hard reading, is a reading of known physics. It is not derived from the axioms, and the operation alone
-gives no arrow (step 6). A second round the same day (below) adds Brennan's picture of many event streams and his candidate
+gives no arrow (step 6). A second round the same day (below) adds a picture of many event streams and a candidate
 source for the arrow, logical depth, and checks what the operation can say about it. **Dec 1, 2026:** "the law alone gives
 no arrow" is now proved in Lean as claim C27, and the logs of 4.4.20 and 4.4.21 as C28 and C29
 ([CLAIMS.md](../../../../docs/CLAIMS.md)); the hypothesis itself is about nature and stays open (C25).
@@ -50,36 +50,35 @@ view sees disorder, and that spreading is what entropy measures, while the exact
 
 ## How it came up
 
-On a voice call on Nov 30, Brennan said: "for me, information is never lost", and "we don't have the information about
-what the universe looks like beyond a certain horizon... That doesn't mean it doesn't exist."
+The starting position (Nov 30): information is never lost. We don't have the information about what the universe looks
+like beyond a certain horizon, but that doesn't mean it doesn't exist.
 
-He split two questions that are easy to run together. On the tree that falls with nobody near: "It still existed... but
-that doesn't mean that reality stored the value. Reality could have thrown it away." Whether a thing happened is one
-question; whether reality keeps a record of it is another. And: "information at its core is logic... Where it becomes
-physical is when we actually store it somewhere."
+Two questions are easy to run together and are kept apart here. The tree that falls with nobody near still existed, but
+that doesn't mean reality stored the value; reality could have thrown it away. Whether a thing happened is one
+question; whether reality keeps a record of it is another. And information at its core is logic; it becomes
+physical when it is actually stored somewhere.
 
-Then he brought in two ways software stores things. An **array** overwrites in place: reads are fast, history is gone.
+Two ways software stores things give the picture. An **array** overwrites in place: reads are fast, history is gone.
 A **linked list, event log or append-only log** (event sourcing) only ever adds: writes are cheap, reads are slow, because
-to know the present you replay or index the past. He said the universe may have mechanisms like either, and asked whether
-any of it can be tested.
+to know the present you replay or index the past. The universe may have mechanisms like either. Can any of it be
+tested?
 
 **The tension.** Physics points both ways.
 
 - Quantum theory's evolution is unitary: run exactly backward, any state returns. On that view nothing is ever lost,
-  which is Brennan's position. Hawking's black-hole paradox was the hardest test of it, and he conceded in 2004 that
+  which is the position taken here. Hawking's black-hole paradox was the hardest test of it, and he conceded in 2004 that
   black holes give the information back.
 - Yet everyday things plainly do not run backward: ink spreads, eggs break. And erasing a bit has a measured price:
   Landauer's principle says erasure releases at least kT ln 2 of heat per bit, and Bérut and coworkers measured that
   bound in 2012. A world that overwrote would pay heat for every overwrite.
 - Penrose's idea that gravity makes quantum states collapse would be a true overwrite, an erasure built into nature.
 
-**The idea.** On the call the assistant offered a hunch, and Brennan said he loved it: reality keeps the log, but the log
+**The idea.** Reality keeps the log, but the log
 scatters so widely that it acts like an overwrite. It is a perfect record that nobody can read back. Writing forward is
 easy and reading back is hard, and that gap may be time's arrow. A good view, the operation's change of view, acts like an index
 or snapshot that makes part of the log readable again.
 
-**Brennan's addition.** A minute later he put entropy in the same picture: "I'd like to also, um, think of entropy as the
-scattering itself... It'll go, move from order to disorder." On this page that is made precise: the log is kept, and
+**Entropy in the same picture.** Entropy is read as the scattering itself, moving from order to disorder. On this page that is made precise: the log is kept, and
 entropy measures how widely it has spread. So entropy rises while nothing is erased. In the usual terms, coarse-grained
 entropy grows while the fine-grained record stays fixed under reversible steps. That is Gibbs's old picture of ink in
 water, and here it is the second half of the hypothesis.
@@ -107,7 +106,7 @@ applying the snapshot give the same state.
 
 But the snapshot forgets which log made it (L3). The logs [1/3, 2/5] and [−1/4, 6/5] fold to the same element 4/5 on
 dial k = 1/2, and since the one-number law is commutative, so does [2/5, 1/3]: a snapshot on one dial drops even the
-order. So the operation separates Brennan's two questions exactly:
+order. So the operation separates the two questions exactly:
 
 - **The state** (where the carrier is) is never lost: the snapshot is undoable.
 - **The path** (which steps happened) is kept only if something keeps the log. The snapshot alone throws it away, as the
@@ -138,7 +137,7 @@ coarse view. Each carrier gets its own law step on dial k = 0, a shift by its ow
 
 The coarse entropy, the Shannon entropy of the 20-bin histogram, goes from 0 at t = 0 to 2.97 by t = 100, against a
 maximum of ln 20 = 3.00. All 400 positions stay distinct and exact; nothing merges and nothing is erased. The disorder is
-in what the view can tell apart, not in the record. This is Brennan's "entropy as the scattering itself", order moving to
+in what the view can tell apart, not in the record. This is "entropy as the scattering itself", order moving to
 disorder, made exact.
 
 A side finding worth keeping: with steps of small denominator the carriers come back together. With velocities in
@@ -186,20 +185,18 @@ the right view makes a slice of the log readable, which is the "index" of the hy
 
 ## Round 2: many event streams, and depth as the arrow
 
-Later on the same call Brennan carried the software picture further. Rerunning an event stream "takes time and it takes
-effort and it takes energy", so in computing "they create separate jobs that are creating these snapshots in time so that
-you can query the data as opposed to ... querying the event stream". And the universe has not one stream but "a very large
-number": "the way each one relates to the other might be very similar ... with geometry you can see these all behave the
-same ... you can trust the behavior of these kinds of event streams. But these other event streams over here ... They're
-chaotic ... But they're still all event streams. At the core." His reading of entropy, offered with "I could be wrong":
-it is "that measure of ... how hard it is to piece that information back together in an orderly way, having to rerun the
-transactions to be able to see it, and I think nature kind of has to do this sometimes and it's expensive." Nature, on
-this picture, keeps no snapshot jobs of its own.
+The second round carries the software picture further. Rerunning an event stream takes time, effort and energy, so in
+computing separate jobs create snapshots in time, so that the data can be queried without replaying the event stream.
+And the universe has not one stream but a very large number. Some relate to each other in very similar ways, so that
+geometry shows them all behaving the same and their behaviour can be trusted; others are chaotic; but at the core they
+are all event streams. The tentative reading of entropy: it measures how hard it is to piece that information back
+together in an orderly way, having to rerun the transactions to see it, which nature sometimes has to do at a cost.
+Nature, on this picture, keeps no snapshot jobs of its own.
 
-He also gave a position on what makes the future new. New information is new the way the next digits of pi are new:
-fixed by a rule, yet not known until someone works them out. It is made explicit, not drawn at random. He agreed this is
+The position taken on what makes the future new: new information is new the way the next digits of pi are new,
+fixed by a rule, yet not known until someone works them out. It is made explicit, not drawn at random. This is
 Bennett's **logical depth** (how long the shortest description takes to run) and Wolfram's **computational
-irreducibility** (no shortcut beats running the steps), and said: "I'm on that side of the debate." So the candidate arrow
+irreducibility** (no shortcut beats running the steps), and the project takes that side of the debate. So the candidate arrow
 is depth piling up step by step. Bennett's slow-growth law says depth can only build up gradually, so a deep state is
 evidence of a long history.
 
@@ -209,14 +206,14 @@ evidence of a long history.
 
 **Both kinds of stream are law steps (L11).** One level up from numbers, the operation acts on matrices: the element A on dial k
 is the move v ↦ (I + kA)v, and composing elements by A ∘ B = A + B + k·AB is exactly multiplying the matrices. On the
-torus (a square with its edges glued) two elements at k = 1 make the two kinds of stream Brennan described:
+torus (a square with its edges glued) two elements at k = 1 make the two kinds of stream described above:
 
 - **A regular stream:** the shear, A = [[0, 1], [0, 0]], so (x, y) ↦ (x + y, y). A clump becomes a thin band and stays one.
 - **A chaotic stream:** Arnold's cat map, A = [[1, 1], [1, 0]], so (x, y) ↦ (2x + y, x + y). A clump is smeared over the
   whole torus within about eight steps.
 
 Both have determinant 1 and integer entries, so both undo exactly on the torus: 50 cat steps forward and back return 20
-exact starting points exactly. So the chaotic streams keep the log too, as he said: "they're still all event streams".
+exact starting points exactly. So the chaotic streams keep the log too: they are still all event streams.
 
 **Piecing it back together costs digits (L12, L13).** Give a reader the true start to d binary digits and let them rerun
 the stream. Count the steps until their replay leaves the true one's coarse cell.
@@ -227,14 +224,14 @@ the stream. Count the steps until their replay leaves the true one's coarse cell
   ln(φ²)/ln 2 = 1.39, the map's Lyapunov exponent, which by Pesin's formula is its **Kolmogorov–Sinai entropy rate**
   (L12). Brudno's theorem says the same number is the rate at which a typical trajectory's information content grows.
 
-So Brennan's "how hard it is to piece it back together" has a known, measurable form: for a chaotic stream it is the KS
+So "how hard it is to piece it back together" has a known, measurable form: for a chaotic stream it is the KS
 entropy, the cost per step of rerunning the transactions, and it is the same number however the stream is read.
 
 **Snapshots exist, but they don't make chaos cheap (L14).** Associativity means any run of law steps folds into one
 element, so a snapshot is always available: 1000 steps fold in 15 compositions by repeated squaring, for either stream.
 But the snapshot's own size tells the story. The shear's 1000-step snapshot is [[1, 1000], [0, 1]], 10 bits. The cat map's
 has entries of 1389 bits, 1.39 bits per step folded. The cost of rerunning has not gone away; it has moved from time into
-digits. In Brennan's terms, a snapshot job for a regular stream is cheap and one view summarises many streams; for a
+digits. In the software terms above, a snapshot job for a regular stream is cheap and one view summarises many streams; for a
 chaotic stream the snapshot is as expensive as the replay it saves.
 
 This is also a **bound on the operation kept on purpose**: the operation's composition is the opposite of irreducible. A run of
@@ -255,7 +252,7 @@ in it (which step comes next, like which digit of pi comes next), or from the co
 
 ## Can any of it be tested?
 
-Brennan asked this directly. Honest answers, each with what it would show:
+Honest answers, each with what it would show:
 
 - **Does reality keep the log at all?** The first half of the hypothesis is ordinary unitary quantum theory, so it predicts
   nothing new. Its live rival is objective collapse (Diósi–Penrose, GRW, CSL), which would erase information. Collapse
@@ -285,7 +282,7 @@ Brennan asked this directly. Honest answers, each with what it would show:
    form of "finding the best view". Scoring views that way, and searching over law elements and the plane law's
    non-commuting steps, is untried.
 4. **State or path?** The operation keeps the state of every carrier. Whether reality also keeps the path, the log rather than
-   the snapshot, is Brennan's tree-in-the-forest question, and step 2 only sharpens it.
+   the snapshot, is the tree-in-the-forest question, and step 2 only sharpens it.
 5. **The plane law could mix.** On the plane, law steps don't commute, so a single carrier might fold and scatter where the
    one-number law can't. That is the natural next check.
 6. **Depth needs a simple start, and still points both ways (L15).** Which is the better extra input, a clumped start or a
@@ -339,8 +336,8 @@ Brennan asked this directly. Honest answers, each with what it would show:
 | Logical depth grows slowly; some processes have no shortcut | known definitions and claims, debated | Bennett 1988; Wolfram 2002 |
 | The shear and the cat map are law elements at k = 1 on matrices; replay cost per step = KS entropy (L11 to L13) | known math, new framing as the operation's regular and chaotic event streams | — |
 | A snapshot (fold) always exists by associativity, but for a chaotic stream it is as big as the replay it saves (L14) | known math, stated here as a bound: the operation's composition is never irreducible | — |
-| Depth as the arrow swaps a clumped start for a simple start, and still grows both ways (L15) | **open**; Brennan's position (Bennett, Wolfram), the two-way bound checked here | tally row U29 |
-| Time's arrow is the gap between cheap writing and hard reading of a kept log; entropy is the scattering | **open hypothesis**, a reading of known pieces; Brennan's question and framing, Nov 30 | tally row U29 |
+| Depth as the arrow swaps a clumped start for a simple start, and still grows both ways (L15) | **open**; the position taken here (Bennett, Wolfram), the two-way bound checked here | tally row U29 |
+| Time's arrow is the gap between cheap writing and hard reading of a kept log; entropy is the scattering | **open hypothesis**, a reading of known pieces; this page's question and framing, Nov 30 | tally row U29 |
 
 No new mathematical fact is claimed, so nothing goes to the [new-facts levers](../../../9__reviews/9_3_4__new-facts-levers/)
 yet. Tally rows: K42 (the physics anchors), K43 (chaos, KS entropy and depth) and U29 (the hypothesis) in [KNOWN-VS-NEW.md](../../../../docs/KNOWN-VS-NEW.md).

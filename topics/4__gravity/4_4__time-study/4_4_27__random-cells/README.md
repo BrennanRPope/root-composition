@@ -11,8 +11,7 @@
 ![Left: the grid, one small diamond per cell, all on the light lines. Right: random cells; red diamonds are a one-to-one pairing, green rings are births](figures/rc1-diamonds.png)
 
 **Status: open.** Dec 1, 2026. Page 4.4.25 found that a regular grid of log cells picks a frame and, past 1+1, a
-direction, and that random cells would avoid both. Brennan said to keep that lead going ("let's just keep both going ...
-I'm very interested to hear about the results of both"). Checks: [`checks.py`](checks.py) →
+direction, and that random cells would avoid both. This page follows that lead, alongside the grid. Checks: [`checks.py`](checks.py) →
 [`checks_output.txt`](checks_output.txt), **7 of 7 pass** in about a second. Pictures: [`figures.py`](figures.py) →
 [`figures/`](figures/) rc1 to rc4 (about 20 s; numbers in [`results.json`](results.json)). Helpers:
 [`randomcells.py`](randomcells.py). Hashes: [`SHA256SUMS`](SHA256SUMS). Claims C62 and C63 in
@@ -115,8 +114,8 @@ crooked, and the crooks add up instead of cancelling. The local diamond rule is 
    set weights; is there a version built from the axioms, still exactly undoable?
 2. **Do births fade?** The share of cells written from inside rises from about two thirds to 86% between 400 and 6400
    cells. If it reaches 100% in the dense limit, values enter only at the start.
-3. **Where births sit.** If births are where values come in, they are the natural home for Brennan's "deterministic
-   cause to the randomness" ([INTUITIONS](../../../../docs/INTUITIONS.md)): a writer that places the cells could feed
+3. **Where births sit.** If births are where values come in, they are the natural home for a deterministic
+   cause under the randomness (a hunch recorded in [INTUITIONS](../../../../docs/INTUITIONS.md)): a writer that places the cells could feed
    them. Untested.
 
 ## Sources

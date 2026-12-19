@@ -11,7 +11,7 @@ Parent: [9.2.5.3 Proof golf](../README.md); the move's first two uses: [Cantor](
 [`Lean_9_2_5_3_11__GolfHalting.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_11__GolfHalting.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
-*Dec 11, 2026.* Brennan, picking the next hole: "Halting problem".
+*Dec 11, 2026.* The next hole: the halting problem.
 
 **The result.** Proved for any programming system that can build the contrary program from a checker (every real
 language can). 3 lines of proof under two short definitions. Programs are modelled abstractly, as anything with a
@@ -46,7 +46,7 @@ For any programs `Prog` with a relation `Halts p q`, and any checker h:
 
 - **yield diagonal missing row witness**: three uses in three famous results on three different things (sequences, sets, programs).
   It is general (any table, any step that moves every value) and it is a classic theorem (Lawvere, 1969). **Promoted**
-  under Brennan's Dec 10 rule as move set 1.3.
+  under the Dec 10 promotion rule as move set 1.3.
 - **view as mirror about half** (was flip) stays a candidate: Cantor and Russell use it, but here the step is plain "not", since halting is yes or no.
 
 ## The journey

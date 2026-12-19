@@ -5,7 +5,7 @@
 ## What this is
 
 One over a number, and powers t^(−p/q) for a fraction t > 0: the second part of the bridge from Γ at fractions to its
-usual form ∫₀^∞ t^(s−1) e^(−t) dt (Brennan, Dec 14, 2026: "Yes, build those"). The t-form needs t^(s−1), which for
+usual form ∫₀^∞ t^(s−1) e^(−t) dt (started Dec 14, 2026). The t-form needs t^(s−1), which for
 s < 1 is a negative power. Status: working. Parent: [9.2.5.4 Limits](../README.md); follows
 [9.2.5.4.24 Powers at fractions](../9_2_5_4_24__fraction-powers/README.md). Lean:
 [`Lean_9_2_5_4_25__NegativePowers.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_25__NegativePowers.lean),

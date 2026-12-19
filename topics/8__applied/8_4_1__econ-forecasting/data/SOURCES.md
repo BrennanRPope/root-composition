@@ -9,5 +9,5 @@
   qrmdata (McNeil, Frey, Embrechts, Quantitative Risk Management), GitHub mirror of CRAN.
   The constituent lists are survivors, so early years lean toward firms that later did well.
 
-FRED, the Ken French data library and Shiller's own site were refused by this session's
-network, so these mirrors were used instead.
+FRED, the Ken French data library and Shiller's own site could not be reached from the machine
+that gathered the data, so these mirrors were used instead.

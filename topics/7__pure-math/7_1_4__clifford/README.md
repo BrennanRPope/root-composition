@@ -6,12 +6,12 @@
 
 Page: [index.html](index.html) (slug add9d4ef-0573-4774-a13c-fa98c4cef8e5, version 1795625560-f8f2; source index.html, built by build_page.py from page_template.html + figures/)
 
-Task (Brennan, Nov 25): "let's do a deep dive on Clifford's work and make sure we have an analog for each piece."
-Pictures asked for (Brennan: "if I have more pictures to look at, I can help"): one labeled SVG pair per piece.
+Task (Nov 25): a deep dive on Clifford's work, with an analog in the operation for each piece.
+Pictures: one labeled SVG pair per piece, so each analog can be checked by eye.
 
 ## Answer
 Of 16 pieces of Clifford's work: 12 exact analogs, 2 partial (Clifford–Klein forms, space theory of matter),
-1 transfer only (chain of circles), 1 none (theorem on special divisors). Plus Brennan's own question (k as a
+1 transfer only (chain of circles), 1 none (theorem on special divisors). Plus one further question (k as a
 multivector): the circle operation's dial k is the null (light-cone) element k(1+e)/2 of the split-complex numbers; any
 multivector dial K with plain-number arguments gives the landscape law with p = tr K, d = N K; curvature
 d - p^2/4 = -(non-scalar part of K)^2. A dictionary to known math, no new prediction.
@@ -21,7 +21,7 @@ d - p^2/4 = -(non-scalar part of K)^2. A dictionary to known math, no new predic
 |---|---|---|---|
 | 01 | Geometric product, Cl(p,q) | landscape law = geometric product of two lifts in the even Clifford algebra of the rate form x^2+pxy+dy^2 (theta = uv) | exact (new framing of groups-lie theta-lift) |
 | 02 | Three 2D algebras C, split, dual | circle / line / border by sign of p^2-4d; the circle operation ∘₁ (called mult-add before 1.0) = split, theta=(1+e)/2; wall -1 = zero divisor (light cone) | exact |
-| 03 | k as multivector (Brennan's question) | p = tr K, d = N K; the circle operation's k null; Cl(3,0) general K -> complex (p,d) in span(1,I) | exact, new |
+| 03 | k as multivector (added question) | p = tr K, d = N K; the circle operation's k null; Cl(3,0) general K -> complex (p,d) in span(1,I) | exact, new |
 | 04 | Grades / multivectors | a1e1 ∘₁ ... ∘₁ anen keeps each subset product on its own blade; the ordinary circle operation = scalar shadow | exact, new |
 | 05 | Reversion, involutions | conjugation theta -> p - theta; X Xbar = norm; chart of conjugate = landscape inverse; rev(X∘_K Y) = rev Y ∘_{rev K} rev X | exact, new |
 | 06 | Rotors, spinors | half-velocities = rotor charts (tan / tanh of half angle); chart forgets R vs -R, lift keeps it | exact (twisted boosts) |

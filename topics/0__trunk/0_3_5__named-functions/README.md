@@ -5,7 +5,7 @@
 > **Names:** some words or symbols on this page (fused, rung, Tsallis q) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **Nov 26 2026.** Part of Root Composition Theory (repo: root-composition).
-Asked for by Brennan (timeline, Nov 26): find "really useful functions like the supernatural logarithm", where "functions" is loose and "could be an operation with a generator", and see "if there are any others that could be identified and named"; "our system needs to be coherent and … probably will have some functions and operations that are unique"; "check the literature to see if there's already a name" for the inverse, and whether "natural exponent" is a real term. Then: the supernatural logarithm is renamed the **hypernatural logarithm**, and "is it also a concept that exists in the other shapes?"
+Goal (Nov 26): find really useful functions like the supernatural logarithm, where "function" is loose and could be an operation with a generator, and see whether others can be identified and named. The system needs to be coherent and will probably have some functions and operations that are unique. Check the literature for an existing name for the inverse, and whether "natural exponent" is a real term. Then: the supernatural logarithm is renamed the **hypernatural logarithm**; is it also a concept that exists in the other shapes?
 Builds on `operations-catalog/` (23 moves, already named; not repeated here), `fractional-rungs/e-every-height/` (the log itself), `polar-recast/` section on the super log, `why-i/cayley-klein/`, `combinatorics/`, `affine-names/` (dial letters k, d, p, C; curvature is the reading −Δ/4).
 Checks: `checks.py` → `checks_output.txt`, **33 of 33 pass** (mpmath, 40 digits; about 6 seconds). Generic height flows: `flows.py`. Pictures: `figures.py` → `figures/`. No Lean in this pass. Colour key: **blue = ours, orange = existing name, grey = the cube.**
 Page: "Hypernatural functions", [page/index.html](page/index.html) (artifact 9168c670-c3b5-44ec-be53-382cb405c198).
@@ -85,7 +85,7 @@ polar-recast found that **no shape carries the cube's ln⁽ˢ⁾**: the rung-s o
 
 ## 2. The inverse and the notation
 
-**Adopted name (Brennan, Nov 26): hypernatural exponential, exp⁽ˢ⁾(t) = 1 + Eˢ(t).** Reasons it was recommended:
+**Adopted name (Nov 26): hypernatural exponential, exp⁽ˢ⁾(t) = 1 + Eˢ(t).** Reasons it was recommended:
 
 1. It mirrors a real pair. Textbooks call eˣ the natural exponential function, the inverse of the natural log (Stewart §6.3; Whitman calculus §9.3).
 2. The nearest published family pairs the words the same way. Bagayoko and van der Hoeven ("Surreal numbers as hyperseries", arXiv 2310.14879, 2023) define the **hyperlogarithm of strength γ**, L_γ, and its inverse, the **hyperexponential of strength γ**, E_γ. For whole γ = n, L_n is log applied n times. Theirs differ from ours in two ways: strengths are ordinals only, and they are not fused (their L₂ is log log X; our ln⁽²⁾ is log(1 + log X), which keeps the curve through (1, 0) with slope 1). The word "natural" carries both differences: base e, and the fusing. Cite them as the nearest prior work.

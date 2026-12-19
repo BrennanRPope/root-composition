@@ -6,7 +6,7 @@
 
 Page: [index.html](index.html) (source index.html, pictures in figures/)
 
-Question (Brennan, Nov 25, voice): can we crack Einstein's field equations? Lead question added on the call:
+Question (Nov 25): can we crack Einstein's field equations? A lead question added to it:
 can the circle operation's own rules build a metric with freely varying curvature (pure math first)? Then the direction-dependent
 dial ("the promising lead"), k as a Clifford-style fused number, and four known bridges: Jacobson, teleparallel,
 Lovelock, Deser (with Brans-Dicke, Cassini and the sombrero).
@@ -132,7 +132,7 @@ is a real, testable lead, but it is existing research and data already squeeze i
 - **River as a physical field (Einstein–aether, c₁₄).** Testable, but known research, and GW170817 already removes most room.
 - **No new prediction anywhere.** Every route with the direction dial gives GR exactly; every route without it is ruled out.
 
-## Files (for the repo thread to push)
+## Files
 - `checks.py` → `checks_output.txt`, `results.json`: 65 of 65 checks pass (sympy, mpmath, scipy, numpy; about 2 min).
 - `ga.py`: small Clifford-algebra helper (diagonal metric, symbolic).
 - `lean/Lean_4_2_2__GRBridges.lean`: 22 theorems, core Lean 4.37.0-rc1, no sorry; merged as `FusedAlgebra/Topics/Lean_4_2_2__GRBridges`

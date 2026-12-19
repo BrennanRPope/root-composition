@@ -2,13 +2,13 @@
 
 **Tree [4.4.13-S](../../../../docs/TREE.md)** · solid · 4 Gravity, spacetime, time › 4.4 The time study · also at 3.1
 
-**Not proved in Lean.** Follows `../4_4_5__twist/` and `../4_4_3__shape/`. Brennan: "I think we could bridge
-right to quantum" and "Queue it": does the same rung-1 chain, with i in its steps, give a quantum particle's phase turning in time,
+**Not proved in Lean.** Follows `../4_4_5__twist/` and `../4_4_3__shape/`. Can the chain bridge
+right to quantum? Does the same rung-1 chain, with i in its steps, give a quantum particle's phase turning in time,
 so that one chain carries both the wave's twist and quantum phase?
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **6 of 6 pass** (seconds; numpy). Numbers in
 [`results.json`](results.json). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) qu1 to qu3. Hashes: [`SHA256SUMS`](SHA256SUMS).
-Colour key: **green = known, blue = check, magenta = his chain or reading, orange = drift.**
+Colour key: **green = known, blue = check, magenta = the chain or a reading, orange = drift.**
 
 ## The result first
 
@@ -53,4 +53,4 @@ passing wave, in millionths of a radian, growing and shrinking with the wave.*
 | Cayley / Crank–Nicolson steps are exactly unitary | known | Cayley 1846; Crank–Nicolson 1947 |
 | Wick rotation | known | Wick 1954 |
 | Gravity in quantum phase; gravitational-wave phase in atom interferometers | known | Colella–Overhauser–Werner 1975; Dimopoulos–Graham–Hogan–Kasevich 2008 |
-| One rung-1 chain carrying both the wave's twist and quantum phase through the same i; plain-law drift as the probability angle | **new here** (a reading; not lit-checked) | Brennan's chain, tested here |
+| One rung-1 chain carrying both the wave's twist and quantum phase through the same i; plain-law drift as the probability angle | **new here** (a reading; not lit-checked) | the chain reading, tested here |

@@ -2,12 +2,10 @@
 
 **Tree [0.9.2-S](../../../../docs/TREE.md)** · solid · 0 Trunk: the operation › 0.9 Fractions underneath › 0.9.2 Continued fractions · result and bound (C142, C143) · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Dec 8, 2026 (math channel, on a voice call): "I was really looking more for a way to avoid writing decimals
-with expansions, as opposed to another way to write fractions." Decimals are easy to compare, but "you can't write them
-all the way out to full precision." Then: "I want to look at continued fractions as being the numbering system...
-maybe the one I want to look at using the most." Later on the same call he set the rule for using them: "whatever the
-clearest for the proof is would be the way to go because I'm wanting to show the insight", and "seeing something
-geometrically allows you to understand it much better."
+Goal: a way to avoid writing decimals with expansions, rather than another way to write fractions. Decimals are easy
+to compare, but they can't be written all the way out to full precision. Continued fractions are the candidate studied
+here as the main numbering system. The rule for using them: whichever notation is clearest for the proof is the one to
+use, because the aim is to show the insight, and seeing something geometrically makes it much easier to understand.
 
 Lean: [`Lean_0_9_2__ContinuedFractions.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_0_9_2__ContinuedFractions.lean)
 (28 theorems, no `sorry`, every number a whole number or a fraction). Checks: [`checks.py`](checks.py) →
@@ -20,7 +18,7 @@ decimals only as an outside reference). Pictures: [`figures.py`](figures.py) →
 
 ## The result first
 
-**Continued fractions do what Brennan wanted from them: they are exact, they compare term by term like decimals, and
+**Continued fractions do what was wanted from them: they are exact, they compare term by term like decimals, and
 square roots repeat instead of running on. The shift from a value to its slope is free (raise the first term by one),
 but composing is not term by term: it runs as a stream of simple moves (Gosper's algorithm), and a result repeats
 exactly when the two inputs share a pull class, or when both slopes are pure roots.**
@@ -139,7 +137,7 @@ squarefree part of the number under the root.
 
 ## Which notation for which proof
 
-Brennan's rule from the call: use whichever notation makes the proof clearest, and show it geometrically where that
+The rule above: use whichever notation makes the proof clearest, and show it geometrically where that
 helps. What this page found, as a working guide:
 
 ![Which step is easy in which notation](figures/4-which-notation.png)

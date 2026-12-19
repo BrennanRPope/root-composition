@@ -5,8 +5,8 @@
 ## What this is
 
 i found inside the work already done: the half turn the line can't halve, and the one step that cos's and sin's
-sign patterns take. Brennan, Dec 12, 2026: "after we get pi, I'm looking to uh, go for i next. Even though you just
-said we didn't need complex numbers, I'm kind of curious if we could derive i as well." Status: working. Parent:
+sign patterns take. Question (Dec 12, 2026): complex numbers were not needed for the work so far, but can i be
+derived as well? Status: working. Parent:
 [9.2.5.4 Limits](../README.md); builds on [9.2.5.4.5 sin](../9_2_5_4_5__sin/README.md) and
 [9.2.5.4.7 π](../9_2_5_4_7__pi/README.md). Lean:
 [`Lean_9_2_5_4_8__I.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_8__I.lean), core Lean

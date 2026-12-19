@@ -6,8 +6,8 @@
 
 Γ at a fraction s = (n + 1)/q written the usual way, Γ(s) = ∫₀^∞ t^(s−1) e^(−t) dt, as a number: the areas of
 t^(s−1)·e^(−t) from (1 + j)^(−q) to (1 + j)^q settle on Γ at fractions
-([9.2.5.4.21](../9_2_5_4_21__gamma-at-fractions/README.md)). The last part of the bridge Brennan asked for (Dec 14,
-2026: "Yes, build those": negative powers, then Γ's t-form integral). Status: working. Parent:
+([9.2.5.4.21](../9_2_5_4_21__gamma-at-fractions/README.md)). The last part of the bridge planned on Dec 14,
+2026 (negative powers, then Γ's t-form integral). Status: working. Parent:
 [9.2.5.4 Limits](../README.md). Lean: [`Lean_9_2_5_4_29__GammaTFormToInfinity.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_29__GammaTFormToInfinity.lean), core Lean only, no `sorry`.
 
 ## The picture

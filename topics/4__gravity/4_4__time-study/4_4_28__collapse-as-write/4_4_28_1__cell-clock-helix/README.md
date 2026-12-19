@@ -5,10 +5,10 @@
 > **Names:** "log", "write" and "cell" are as on [4.4.25](../../4_4_25__cell-unit/README.md) and
 > [4.4.28](../README.md). The "time helix" is the helix of [4.4.2.1](../../4_4_2__one-equation/4_4_2_1__adding/README.md):
 > its first axis winds the phase, its **second axis** is the mixing turn added so that superposition shows up. The
-> "coil" is Brennan's word for the action laid out turn by turn along a path. Diósi–Penrose (D-P), E_G and Pikovski's
+> "coil" is this page's word for the action laid out turn by turn along a path. Diósi–Penrose (D-P), E_G and Pikovski's
 > time-dilation decoherence are the literature's names. See [NAMING-COLLISIONS.md](../../../../../docs/NAMING-COLLISIONS.md).
 
-![Your tight coil: the arrows of fast-changing routes wind round and cancel; the routes near least action line up](figures/cc1_tight_coil.png)
+![The tight coil: the arrows of fast-changing routes wind round and cancel; the routes near least action line up](figures/cc1_tight_coil.png)
 
 ## The result first
 
@@ -24,7 +24,7 @@
    with the hop between places as the link, is how probability flows through space (D11). So the extra axis is the
    pull's *link*, and the phase gap is its *steering*. It isn't the phase itself: the phase winds round the first axis.
    The odds are the height on the helix's axis.
-4. **Your tight coil works as a pull toward the likely path.** Each route's weight is the action's coil read mod one
+4. **The tight coil works as a pull toward the likely path.** Each route's weight is the action's coil read mod one
    turn (the operation at k = i). Tighten the coil (smaller ħ) and the arrows of fast-changing routes wind round and cancel,
    while the routes near least action line up and carry the sum. The band that counts narrows like √ħ (D10). The mod
    gives the arrow; the odds are the square of the summed arrows.
@@ -37,12 +37,11 @@
 ## How it came up
 
 The first round ([4.4.28](../README.md)) ended on a lead: does the log's cell (4.4.25) give Diósi–Penrose's clock
-ħ/E_G? Brennan said to follow any lead worth following (15:27), then asked to tie in the time helix: "how we had to add
-another axis to make superposition show up" (15:28), and added that the extra axis "might represent um, the the
-probable the pull of probability" (15:29). Then: "I still think probability is um, you know a mod over a very um,
-tight coil ... see if there is some sort of physical pull" (15:30). His follow-on question, whether probability and
+ħ/E_G? This page follows that lead and ties in the time helix, where a second axis had to be added to make
+superposition show up. The hunch tested: the extra axis might represent a pull of probability, and probability might be
+a mod over a very tight coil, so look for some physical pull. The follow-on question, whether probability and
 information come from one physical mechanism, became the brainstorm on
-[4.4.29](../../4_4_29__the-hunt/README.md): he asked for ideas first and no tests yet.
+[4.4.29](../../4_4_29__the-hunt/README.md), which gathers ideas before any tests.
 
 ## Step 1: E_G is the field energy of the difference (D1)
 
@@ -109,7 +108,7 @@ of least action gives 95% of the whole, and the width shrinks exactly as √ħ; 
 - The log's cell can carry Penrose's clock without a new constant, but only as a rewriting of D-P, and the mass
   smear D-P needs is about 10²⁴ cells wide. So a "cell" that sets the clock would be a cell of the smear, not of
   spacetime itself, unless the cells are weighted in a way the operation doesn't yet supply.
-- The extra axis is the link the pull runs along. Brennan's "pull of probability" is a real, measurable thing:
+- The extra axis is the link the pull runs along. The "pull of probability" is a real, measurable thing:
   probability current, steered by the sine of the phase gap. Its weight grows with the link strength, not with the
   phase alone.
 - The tight coil gives the classical path in the tight limit and quantum spread in the loose limit, from the same
@@ -125,13 +124,13 @@ of least action gives 95% of the whole, and the width shrinks exactly as √ħ; 
 - The first grid check missed by 0.51% against a 0.5% bar: that's the grid's resolution, so the bar is now 1%. The
   helix integrator missed by 3×10⁻⁷ against 10⁻⁸ for the same reason (step size), bar now 10⁻⁶.
 - Two checks on probability and information (fine-grained counting, Landauer's cost of a record) were written and
-  then parked: Brennan asked to brainstorm before testing that question ([4.4.29](../../4_4_29__the-hunt/README.md)).
+  then parked, so that the question is brainstormed before it is tested ([4.4.29](../../4_4_29__the-hunt/README.md)).
 
 ## What's open
 
 - A weighting of the log's cells by the slope mismatch, from the axioms itself rather than taken from E_G.
 - What sets the smear width R₀ ≳ 0.5 Å: no candidate in the axioms yet.
-- Whether the tight coil's crossings count bits (left for Brennan's pick on 4.4.29).
+- Whether the tight coil's crossings count bits (left open on 4.4.29).
 
 ## Assumptions
 

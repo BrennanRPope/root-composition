@@ -2,8 +2,7 @@
 
 **Tree [6.1.1.12-X](../../../../docs/TREE.md)** · dead end, kept · 6 Big open problems › 6.1 Riemann hypothesis
 
-Asked for by Brennan on a voice call: "I think it's action minimization." … "Well, I think maybe it's potential
-energy." Script: `potential.py` → `potential.json`, `ring_traj.npz`, `toy_traj.npz`. Pictures: `figs.py` →
+Hunch tested: the zeros' motion is action minimization, or perhaps potential energy. Script: `potential.py` → `potential.json`, `ring_traj.npz`, `toy_traj.npz`. Pictures: `figs.py` →
 `figures/`. Checks: `checks.py` → `checks_output.txt`, **12/12 pass**. Uses our 5,500 zeros and their heat-flow
 snapshots from `../6_1_1_10__known-tools/rewind_snaps.npz`. Companion to `../6_1_1_15__spin-orbit/LAMBDA.md`.
 
@@ -14,7 +13,7 @@ point is not at t = 0, so least energy can't pin Λ = 0.**
 
 - The energy is the log (Coulomb-gas) energy W = −Σ log|zᵢ − zⱼ|. For zeros on the line, heat flow is pure gradient
   descent of W. W keeps falling forever, toward an evenly spaced crystal at t → ∞. Measured on our zeros, t = 0 is
-  just partway down (Fig 1a). That is the snag from the call, and it is real.
+  just partway down (Fig 1a). That is the snag expected going in, and it is real.
 - Off the line it gets worse. An off-line zero has *lower* log energy than the perfect crystal. Pulling it onto the
   line is uphill, and the energy spikes at the moment it lands (Fig 1b).
 - The edge Λ shows up as the time of the **last energy spike** (the last collision), not as a minimum (Fig 2).
@@ -64,7 +63,7 @@ pair lands at t = 0.118. After that all are positive (P11).*
 - In energy language, **Λ is the time of the last spike of W**: the last collision of a pair, read forward. RH says
   the last spike is at or before 0. Newman / Rodgers–Tao say spikes pile up just before 0. Our data show the same
   thing (2b).
-- **Brennan's "balance of two pulls".** Li's criterion (Li 1997) and its general form (Bombieri–Lagarias 1999) say:
+- **The "balance of two pulls".** Li's criterion (Li 1997) and its general form (Bombieri–Lagarias 1999) say:
   all λ_n ≥ 0 if and only if every zero is on the line. Each λ_n is a smooth trend (the Gamma factor) plus a prime
   wiggle (the explicit formula). Applied to H_t, the trend just outweighs the wiggle for every n exactly when
   t ≥ Λ. So the balance point exists, and it sits at Λ. Putting it at t = 0 is the same statement as RH.

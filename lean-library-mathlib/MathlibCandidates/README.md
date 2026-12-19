@@ -3,14 +3,14 @@
 **Tree [9.1.3-O](../../docs/TREE.md)** · open · 9 Tools, maps, reviews › 9.1 Lean library and Mathlib
 
 Files written in Mathlib's own style, meant to be offered to Mathlib once the theory is further
-along. Nothing here has been sent anywhere: no Mathlib pull request is planned yet (Brennan,
-Nov 25, 2026). CI builds this library on every push to main, with the same Lean and Mathlib pins as
+along. Nothing here has been sent anywhere: no Mathlib pull request is planned yet (Nov 25,
+2026). CI builds this library on every push to main, with the same Lean and Mathlib pins as
 the rest of `lean-library-mathlib/`, and `Check.lean` fails if any theorem here uses `sorry` or an
 axiom beyond Lean's three standard ones.
 
 ## The Tate curve (Nov 27, 2026)
 
-Asked for by Brennan after the FLT tracking work ([`topics/6__big-problems/6_5_2__flt-tracking/`](../../topics/6__big-problems/6_5_2__flt-tracking/)):
+Added after the FLT tracking work ([`topics/6__big-problems/6_5_2__flt-tracking/`](../../topics/6__big-problems/6_5_2__flt-tracking/)):
 the Tate curve was the one lead there that Mathlib had no definitions for.
 
 | File | What is proved |

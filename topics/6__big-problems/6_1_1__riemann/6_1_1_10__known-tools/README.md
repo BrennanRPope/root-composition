@@ -17,7 +17,7 @@ What each one does:
 | D. Real-rooted parents | Λ_Φ ≤ Λ_P for every parent by a universal factor, so with Rodgers–Tao every parent has Λ_P ≥ 0 | bath parents Φ/cosh(Ju): the local Λ rises with J, from −4.0 at J = 0 to above +4 at J = 4 | closes the parent route: no parent can be easier than Φ |
 | E. The phase-border match | RH puts the zeros exactly at the border between leaving the line (t < 0) and freezing into a lattice (t > 0) | forward flow to t = 0.2 shrinks the gap variance from 0.153 to 0.067 | a true picture; adds no bound |
 
-Task (Brennan, Nov 27, after round 10): "Just because something is known doesn't mean it doesn't apply to Riemann."
+Task (Nov 27, after round 10): a known result can still apply to Riemann.
 So for each known piece the recent rounds turned up: what it proves or bounds about the zeros, what it reduces RH to,
 and how far it goes with our tools, judged on what it does for Riemann rather than on whether it is new.
 

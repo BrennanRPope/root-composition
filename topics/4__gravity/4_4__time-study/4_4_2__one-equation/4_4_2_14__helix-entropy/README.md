@@ -17,9 +17,9 @@ Yes, a testable one. It predicts w0 = −0.90 and wa = −0.15 with no free numb
 
 Wick-rotating time near the universe's horizon closes it into a circle of length 2π/H. One turn sets the horizon's temperature, H/2π, and its entropy is 8π²/H² (Gibbons and Hawking 1977). As the dial rolls, H falls, the turn lengthens, the horizon cools and its entropy grows. The roll always runs the way horizon entropy grows: since z = 1 it has grown ×3.33, against ×3.25 for a constant.
 
-## Known and his
+## Known and new
 
-Known: Gibbons–Hawking temperature and entropy; trans-Planckian censorship (Bedroya and Vafa 2019, arXiv:1909.11063); entropy-based swampland floors (Ooguri, Palti, Shiu and Vafa 2018) give the same kind of floor without a number. His: the operation's conformal slopes n·√(2/3), whose first rung lands exactly on the censorship floor.
+Known: Gibbons–Hawking temperature and entropy; trans-Planckian censorship (Bedroya and Vafa 2019, arXiv:1909.11063); entropy-based swampland floors (Ooguri, Palti, Shiu and Vafa 2018) give the same kind of floor without a number. New here: the operation's conformal slopes n·√(2/3), whose first rung lands exactly on the censorship floor.
 
 ## Checks (7/7)
 

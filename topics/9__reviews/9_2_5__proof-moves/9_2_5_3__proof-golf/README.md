@@ -14,11 +14,9 @@ Hole two, Fermat's little theorem, is [9.2.5.3.1](9_2_5_3_1__fermat/README.md); 
 Lean: [`Lean_9_2_5_3__ProofGolf.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3__ProofGolf.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
-*Dec 12, 2026 (move set 2.0, Brennan: "Drop those that you choose"):* the candidates yield link factor and yield off seam were dropped as copies (Mathlib's `List.dvd_prod`; plain `omega`); their lemmas are now `link_stretch_dvd_chain_stretch` and `not_dvd_of_dvd_succ`. See [MOVES-VS-MATHLIB.md](../../../../docs/MOVES-VS-MATHLIB.md). The story below keeps the names it had when written.
+*Dec 12, 2026 (move set 2.0, copies of existing Lean or Mathlib facts dropped on review):* the candidates yield link factor and yield off seam were dropped as copies (Mathlib's `List.dvd_prod`; plain `omega`); their lemmas are now `link_stretch_dvd_chain_stretch` and `not_dvd_of_dvd_succ`. See [MOVES-VS-MATHLIB.md](../../../../docs/MOVES-VS-MATHLIB.md). The story below keeps the names it had when written.
 
-*Dec 11, 2026.* Brennan, on a call: "I'm trying to find the fun in what we're doing ... I'm back to having fun
-again", and he asked for "something fun you'd like to try ... a fun experiment". The voice assistant offered proof
-golf with the infinitely-many-primes proof; his answer: "Yeah. Let's do it."
+*Dec 11, 2026.* Proof golf started as an experiment, with the infinitely-many-primes proof as the first hole.
 
 **The result.** The main proof is 3 lines and 4 moves, against 4 lines for plain Euclid, and it is one argument for
 every n, with no cases. It reads as a picture: climb a chain of slopes, step back one notch, and that notch keeps
@@ -76,7 +74,7 @@ multiple of everything below the top link; the element, read off the same line, 
 Lines are the proof lines under each statement, comments and blank lines left out. The main proof is shorter and
 says what the picture says, and the whole is now slightly shorter. The moves version also leaves behind three
 reusable moves, one of which works on every dial. The first round's 9-line factor step was kept in the Lean file as
-`yield_prime_factor_descent`. One proof per fact (Brennan, Dec 17, 2026): the table stays as the record, but the
+`yield_prime_factor_descent`. One proof per fact (Dec 17, 2026): the table stays as the record, but the
 library now keeps only the moves proofs; the plain copies (`prime_factor_plain`, `infinitely_many_primes_plain`) and
 the descent round were removed.
 
@@ -97,7 +95,7 @@ the descent round were removed.
    that makes the new prime new.
 5. **The long step.** Finding a prime factor took 9 lines with descent (13 with plain strong induction). It is long
    for a dull reason: three rounds of "suppose not". That is the sign of a missing move (below).
-6. **Building least.** Brennan, Dec 11, 2026, on seeing the first round: "Build the least move". It is descent
+6. **Building least.** After the first round (Dec 11, 2026) the least move was built. It is descent
    turned round (4 lines on top of descent): if some number passes a test, a smallest one does. With it the factor
    step reads the way you'd say it, and drops from 9 lines to 4. One "suppose not" is left, the one that says a
    divisor of the smallest factor can't sit strictly between 1 and it.
@@ -134,7 +132,7 @@ wind as one move. Not tried.
 ## New candidate moves
 
 Recorded with use counts on the register (`Lean_9_2_5__MoveExamples.lean`), so `try_moves` tries them; none is
-promoted (Brennan, Dec 10: never at zero uses, and only "if we feel like it's strong enough").
+promoted (promotion rule, Dec 10: never at zero uses, and only once the move is strong enough).
 
 - **yield link factor** (`yield_link_factor`): every link's stretch divides the chain's stretch, on any dial, over
   any commutative semiring. Uses: 1 (this proof).

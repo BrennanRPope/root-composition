@@ -2,8 +2,8 @@
 
 **Tree [4.1.5-S](../../../docs/TREE.md)** · solid · 4 Gravity and spacetime › 4.1 Special relativity · a core result since Dec 6, 06:20, when Brennan widened axiom 2 (see "What it rests on") · claim C122 · also at [0.4.4.1](../../0__trunk/0_4_4__operation-at-levels/0_4_4_1__number-jobs/README.md) (number jobs) · names: [collisions](../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Dec 6, 2026: "Start it", to the question "should we derive the speed ruler from the axioms so the first
-speed check (Reality Check target L1) can count? It would be a new core result."
+Question (Dec 6, 2026): can the speed ruler be derived from the axioms, so that the first speed check (Reality Check
+target L1) can count? It would be a new core result.
 
 Lean: [`Lean_4_1_5__SpeedRuler.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_4_1_5__SpeedRuler.lean)
 (60 theorems, no `sorry`). Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **15 of 15
@@ -11,13 +11,13 @@ pass** (exact fractions). Pictures: [`figures.py`](figures.py) → [`figures/`](
 
 ## The answer first
 
-**Update, Dec 6, 2026, 06:20: it is now a core result.** Asked "Should axiom 2 cover a frame's motion?", Brennan
-answered "Yes, widen axiom 2". So the one reading below is part of axiom 2, the speed ruler sits in
+**Update, Dec 6, 2026: it is now a core result.** The maintainer approved widening axiom 2 to cover a frame's
+motion. So the one reading below is part of axiom 2, the speed ruler sits in
 [AXIOMS.md](../../../docs/AXIOMS.md) heading 2.6, C122 is a theorem row, and Reality Check's L1 and L5 count as derived.
-The rest of this page is kept as written before his answer.
+The rest of this page is kept as written before that decision.
 
 **Was the speed ruler derived from the axioms alone? Almost. One reading is needed that the axioms don't state
-outright, so nothing was added to the core results, and it waits on Brennan.**
+outright, so nothing was added to the core results until the maintainer reviewed it.**
 
 Until today the theory had a ruler it could not account for. Core result 2.6 (C114) said: read the lift
 s = 1 + k·a of an element as the Doppler factor squared, and its speed is v = (s − 1)/(s + 1). That formula, and the
@@ -129,18 +129,18 @@ the other.
 
 ## What it rests on, and the one thing that waited
 
-*Settled Dec 6, 06:20: Brennan, "Yes, widen axiom 2". The reading below is now part of axiom 2; the lists under "Until he says yes" no longer hold.*
+*Settled Dec 6, 2026: axiom 2 was widened. The reading below is now part of axiom 2; the list under "Until it is approved" no longer holds.*
 
 The theorems are proved. What is not settled is whether steps 1 and 2 above are the axioms or an addition to them.
 
 - C119 is the unflagged part of axiom 6: a turn's rule can't tell where a cell's zero sits, "its turn and its size
-  both" (Brennan, Dec 5, "1. yes"). C121 reads the same on a frame's rest (its zero of rate).
+  both" (approved Dec 5). C121 reads the same on a frame's rest (its zero of rate).
 - What this page adds is the reading that **a frame's clock and ruler are one two-part value, and that the frame's
   state of motion is part of its own zero.** In plain words: no frame's rest is special, and the rule for changing
   frame can't tell which frame it starts from. That is the **relativity principle**. The axioms' own zero has the
   same form, but the axioms as written speak of a clock's zero of turn and a cell's unit of size, not of motion.
 
-Each earlier reading of own zero was put to Brennan before it was used, so this one is too. Until he says yes:
+Each earlier reading of own zero was reviewed by the maintainer before it was used, so this one is too. Until it is approved:
 
 - nothing is added to [AXIOMS.md](../../../docs/AXIOMS.md)'s axioms or core results; the question is in its
   section 5;
@@ -148,20 +148,20 @@ Each earlier reading of own zero was put to Brennan before it was used, so this 
   (`l1`, `l5` in the answer sheet);
 - C122 is a position in [claims.csv](../../../docs/claims.csv), not a theorem row.
 
-If he says yes, this becomes a core result with no flagged axiom under it, and L1 and L5 count.
+If it is approved, this becomes a core result with no flagged axiom under it, and L1 and L5 count.
 
 ## For Reality Check
 
 | Target | Before | Now |
 |---|---|---|
-| L1, light's speed limit | adapted: the ruler read in from Einstein and Bondi | derived (Dec 6, 06:20): the goal is proved through the theorems here, and the reading is part of axiom 2 |
-| L5, moving clocks | adapted, goal not proved (no boosts) | derived (Dec 6, 06:20): the goal is proved again, boosts included |
+| L1, light's speed limit | adapted: the ruler read in from Einstein and Bondi | derived (Dec 6): the goal is proved through the theorems here, and the reading is part of axiom 2 |
+| L5, moving clocks | adapted, goal not proved (no boosts) | derived (Dec 6): the goal is proved again, boosts included |
 | L2, the interval under boosts | unproven | unproven: boosts on one line now keep the interval and are undone, but the goal asks for boosted histories and a rule for which histories are allowed, and a history on the sheet is a log on the grid |
 | L3, three space directions | partly derived | unchanged: these boosts run on one line and commute, so they leave no rotation |
 
 ## Assumptions
 
-- **The reading (part of axiom 2 since Dec 6, 06:20, Brennan: "Yes, widen axiom 2"):** a frame's reading of a step is one two-part value of a plane, clock part and
+- **The reading (part of axiom 2 since Dec 6, 2026):** a frame's reading of a step is one two-part value of a plane, clock part and
   ruler part, and a change to a moving frame is a rule that commutes with moving the frame's zero by any value of
   that plane. The hypothesis of `frame_change_is_turn` says exactly this.
 - **One line only.** One clock and one ruler. Three rulers need more than a plane (boosts in different directions

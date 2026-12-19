@@ -6,11 +6,10 @@
 
 Page: [index.html](index.html)
 
-**Nov 26 2026.** Part of Root Composition Theory (repo: root-composition). Asked for by Brennan:
-"I'd like similar surveys for the other dials as well", after the shape-dial survey ("a survey of all of our laws that
-we've proven to see if the shape dial is able to move from one to another", then "check all laws using the shape dial to
-see if a new law emerges and what it might be for", with "a polishing step ... as long as it doesn't take too much effort
-from the computer"). This page does it for **t, the odds**: one number per element, saying how strongly that element
+**Nov 26 2026.** Part of Root Composition Theory (repo: root-composition).
+One of a set of dial surveys modelled on the shape-dial survey: run every law proven so far through the dial to see
+whether it moves one law into another, check whether a new law emerges and what it might be for, and add a cheap
+polishing step to each method. This page does it for **t, the odds**: one number per element, saying how strongly that element
 takes part. All t = 1 is the plain power set; t → 0 drops the element; t → ∞ forces it. Two independent elements join by
 t ∘₁ s, the complement is 1/t, and the chance t/(1 + t) is a reading (`affine-names/` §6).
 

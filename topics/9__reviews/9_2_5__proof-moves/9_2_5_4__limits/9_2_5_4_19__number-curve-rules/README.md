@@ -4,7 +4,7 @@
 
 ## What this is
 
-Step 1 of the road to Gamma at fractional points (Brennan, Dec 13, 2026: "Yes let's go!"): the rules for areas
+Step 1 of the road to Gamma at fractional points (plan set Dec 13, 2026): the rules for areas
 under number curves (curves like e^(−t), whose heights are numbers): split at a point, add two curves, scale one, and
 a higher curve has more area. These are the rules step 2 ([9.2.5.4.15](../9_2_5_4_15__integral-rules/README.md))
 proved for fraction curves, now for number curves. Status: working (step 1 of 4). Parent:

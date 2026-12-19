@@ -4,9 +4,9 @@
 
 > **Names:** some words or symbols on this page (fused, rung, Tsallis q) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Renamed Nov 26 2026: "supernatural logarithm" is now the **hypernatural logarithm** (Brennan); its inverse is the **hypernatural exponential** exp⁽ˢ⁾(t) = 1 + Eˢ(t). See `../../0_3_5__named-functions/`.*
+*Renamed Nov 26 2026: "supernatural logarithm" is now the **hypernatural logarithm**; its inverse is the **hypernatural exponential** exp⁽ˢ⁾(t) = 1 + Eˢ(t). See `../../0_3_5__named-functions/`.*
 
-*Nov 25, 2026. Brennan asked on a call whether a function gives e at any rung height, continuously, and whether it has a closed form. Checks: `e_every_height.py`, **26 of 26 pass** (`e_every_height_output.txt`). Pictures: `figures.py`. Builds on `../regular_iteration.py` (the flow E^t, 16/16) and `../../0_3_1__e/` (e from the n-cube).*
+*Nov 25, 2026. Question: does a function give e at any rung height, continuously, and does it have a closed form? Checks: `e_every_height.py`, **26 of 26 pass** (`e_every_height_output.txt`). Pictures: `figures.py`. Builds on `../regular_iteration.py` (the flow E^t, 16/16) and `../../0_3_1__e/` (e from the n-cube).*
 
 ## The answer
 
@@ -50,7 +50,7 @@ for every real height s. It goes through 2 at addition, e at our operation, e^(e
 
 ## The hypernatural logarithm
 
-Brennan's name (informal) for the log that goes with e_s:
+The project's name (informal) for the log that goes with e_s:
 
 **ln_s(X) = E^−s(X − 1)**, its inverse **exp_s(t) = 1 + E^s(t)**.
 
@@ -77,7 +77,7 @@ It is one family, continuous in the real height s, not a separate log per rung. 
 Each line: what swapping in the height-s version means, whether it is real or a relabeling, and whether it is worth a follow-up. Pieces marked known are published; readings are ours.
 
 1. **Entropy, free energy and Rényi (information-theory, thermodynamics, entropy-noise, statistics). Real; top follow-up.** Since ln_s(X·Y) = (ln_s X) +⁽¹⁻ˢ⁾ (ln_s Y), any quantity that is "log of something that multiplies for independent systems" (Rényi entropy, log Z, cumulant generators) gets a height-s version that composes exactly by +⁽¹⁻ˢ⁾. That is a new family of composable entropies along the height, beside Tsallis' along the dial (Tsallis composes by a + b + (1−q)ab; ours by +⁽¹⁻ˢ⁾). Caveat: Shannon-type averages don't pass through +⁽¹⁻ˢ⁾ the way they pass through the dial, so this works for the log-of-power-sum kind, not the average-of-log kind. Known: Tsallis, Rényi, Sharma–Mittal, Tempesta's group entropies. Ours: this family and its law.
-2. **Asymptotic safety's e^(−θt), and running couplings (why-i/e-i-pi/asymptotic-safety). Real parallel; follow-up.** Putting e_s into e^(−θt) is only a relabeling. But the height flow itself is a running coupling: d/ds E^s = λ(E^s) with λ(g) = g²/2 − g³/12 + g⁴/48 − g⁵/180 + 11g⁶/8640 − … (exact, checked), and below addition it runs like 2/|s|, the one-loop shape of a marginal coupling (left panel below). The λ series diverges (Erdős–Jabotinsky 1960), and resumming it is exactly Écalle's resurgence, the same mathematics now used for renormalons in quantum field theory. Known: each piece. Ours: reading the rung height as RG time for a marginal coupling. This points toward the quantum side of the North Star.
+2. **Asymptotic safety's e^(−θt), and running couplings (why-i/e-i-pi/asymptotic-safety). Real parallel; follow-up.** Putting e_s into e^(−θt) is only a relabeling. But the height flow itself is a running coupling: d/ds E^s = λ(E^s) with λ(g) = g²/2 − g³/12 + g⁴/48 − g⁵/180 + 11g⁶/8640 − … (exact, checked), and below addition it runs like 2/|s|, the one-loop shape of a marginal coupling (left panel below). The λ series diverges (Erdős–Jabotinsky 1960), and resumming it is exactly Écalle's resurgence, the same mathematics now used for renormalons in quantum field theory. Known: each piece. Ours: reading the rung height as RG time for a marginal coupling. This points toward the quantum side of quantum gravity.
 3. **Euler's formula and the 2π horizon period (why-i/e-i-pi). Real question; follow-up, harder.** exp_s(z) = 1 + E^s(z). At whole heights 1, 2, 3, … it is a function of e^z, so it has period 2πi; at height 0 (1 + z) it has none. At fractional heights 0 < s < 1, writing E^s = E^(s−1)∘E makes it 2πi-periodic too, but whether that is the natural complex continuation is open (it runs into the Écalle–Voronin invariants of e^z − 1). Question to settle: does the 2π period exist at every height above addition and vanish exactly at addition? Unchecked.
 4. **Poisson, "no event" and point processes (dial-point-processes, measure-probability). Small real result; no follow-up needed.** e^(−λ) is the n-fold build of −λ/n at height 1. At height s the chance of no event becomes 1 + E^s(−λ). Its floor is 1 + E^(s−1)(−1): negative below height 1 (not a probability), exactly 0 at height 1, positive above (1/e at height 2). So height 1 is the only height where "nothing happens" can become impossible without going negative, which is one more reason e is the probabilistic constant (right panel below; ours, checked numerically).
 5. **Compound interest and force of interest (actuarial). Clean but mostly relabeling; low priority.** Force of interest log(1 + i) is ln_1(1 + i). Height 0 gives simple interest (δ = i), height 1 continuous compounding; fractional heights interpolate between them while still composing (by +⁽ˢ⁾). Neat, but there is no known demand for it.
@@ -90,9 +90,9 @@ Each line: what swapping in the height-s version means, whether it is real or a 
 
 ## In Root Composition Language (Lean, started Dec 14, 2026)
 
-Brennan asked for e_s at every height in RCL as one global argument. The walk is Lévy's: walk in n steps with L(y) = log(1 + y), shift by the height (g_s(y) = y/(1 − s·y/2), a shift by −s/2 on the 1/y ruler), walk back out with E(x) = e^x − 1.
+Goal: e_s at every height in RCL as one global argument. The walk is Lévy's: walk in n steps with L(y) = log(1 + y), shift by the height (g_s(y) = y/(1 − s·y/2), a shift by −s/2 on the 1/y ruler), walk back out with E(x) = e^x − 1.
 
-- **Proved so far (built on the Mac, Dec 14, 2026; no `sorry`):** [`Lean_0_2_2_1__EveryHeightWalk.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_0_2_2_1__EveryHeightWalk.lean). For any maps, the walk falls step by step once one step out after the shift sits below the shift (`yield_height_walk_falls_by_step_below_shift`), climbs in the mirror case, and is exact at height 0, so e_0 = 2 (`yield_height_walk_exact_at_height_zero`). Repeating a curve n times is core Lean's `Nat.repeat`; no new move.
+- **Proved so far (built on a local machine, Dec 14, 2026; no `sorry`):** [`Lean_0_2_2_1__EveryHeightWalk.lean`](../../../../lean-library/FusedAlgebra/Topics/Lean_0_2_2_1__EveryHeightWalk.lean). For any maps, the walk falls step by step once one step out after the shift sits below the shift (`yield_height_walk_falls_by_step_below_shift`), climbs in the mirror case, and is exact at height 0, so e_0 = 2 (`yield_height_walk_exact_at_height_zero`). Repeating a curve n times is core Lean's `Nat.repeat`; no new move.
 - **The one fact still to write in Lean:** for s > 0 the step inequality is "the ruler step 1/w − 1/(e^w − 1) grows as w grows", equivalently 2·sinh(w/2) ≥ w. It holds for every s and every start at once, and has a derivative-free proof: S(t) = sinh(t)/t has nonnegative coefficients, so S(d/2) ≤ S(b/2) ≤ S(a/2)·S(b/2) for 0 < a < b, d = b − a. Checked numerically: at n = 1000, 2.27092 ≤ e_½ ≤ 2.27114, and the walk sits about 0.113/n above e_½.
 - **Waiting on:** number-level exp and log (the t^s work), then the tail bound for the other side of the bracket (from 1/log(1 + y) ≥ 1/y + 2/5 on (0, 1]).
 - **Tried and dropped:** a cubic correction to g_s (right sign of the step, no clean global proof) and adding the log term to the ruler (the sign flips near s = 1/5, an arbitrary split).

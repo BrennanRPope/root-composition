@@ -4,7 +4,7 @@
 
 ![Forced two](figures/fo1_forced_two.png)
 
-**Question (Brennan):** does the operation itself make each step carry the 2 states of what moves at light speed, or is that only assumed?
+**Question:** does the operation itself make each step carry the 2 states of what moves at light speed, or is that only assumed?
 
 **Answer:** mostly forced. The operation allows only 2 or 1, and 1 gives no area steps at all. So any stepped horizon carries 2. What's left to assume is that horizon steps wind, rather than "states = what moves at c".
 
@@ -22,7 +22,7 @@
   - The Rindler horizon and the Unruh boost.
   - Velocity addition as the chain (Wilson 2006).
   - Tally row K39.
-- **His (U26):** reading the horizon step through the chain's speed-limit fixed point. On that reading, the time helix's winding is what turns "1 or 2" into 2.
+- **New here (U26):** reading the horizon step through the chain's speed-limit fixed point. On that reading, the time helix's winding is what turns "1 or 2" into 2.
 
 ## Caveats
 - "Horizon steps wind" is still an assumption, though a smaller one than before. It is the helix's own winding, applied at the horizon.

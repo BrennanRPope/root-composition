@@ -12,15 +12,15 @@ divides a and b, every common divisor divides d, and d is the gcd. Status: worki
 [`Lean_9_2_5_3_7__GolfBezout.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_7__GolfBezout.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
-**Dec 18, 2026: the Lean proof is now Euclid's walk.** Under Brennan's one-proof-per-fact rule (Dec 14, 2026: "I don't
-want to have two different ways to prove the same thing") and the no-choice bar (Dec 17, 2026), `bezout` keeps its name
+**Dec 18, 2026: the Lean proof is now Euclid's walk.** Under the one-proof-per-fact rule (Dec 14, 2026: no two
+different ways to prove the same thing) and the no-choice bar (Dec 17, 2026), `bezout` keeps its name
 and statement but now takes x and y from `WholeNumberFacts.bezout` (each remainder step of Euclid keeps the
 combination) and puts the signs back with a·sign(a) = |a|. It rests on propext and Quot.sound only. The least-number
 proof below decided "a and b make n" classically; it is the story of how the least move was promoted, and its Lean is
 in the git history (commit 1eab66ab). `Makes` stays as the page's name for what a and b make. The least move keeps real
 uses (Euler by loops, the zero crossing and the prime factor), so its promotion stands.
 
-*Dec 11, 2026.* Brennan, picking the next hole: "Bézout".
+*Dec 11, 2026.* The next hole: Bézout's identity.
 
 **The result.** Proved, globally, for any whole numbers a and b that aren't both 0, with no cases on signs or sizes.
 The main proof is 14 lines. It is the least move's third use, in a third unrelated proof, so the least move is now
@@ -60,7 +60,7 @@ not counted.
 
 - **yield minimum witness**: three uses now, in three unrelated proofs: a prime factor of n (the primes hole), the first power
   of a that comes back to 1 (Euler by loops, 9.2.5.3.5), and here the least number a and b make. It is SQL's MIN on a
-  set that is only described, never listed. **Promoted** under Brennan's Dec 10 rule (a real proof uses it and it is
+  set that is only described, never listed. **Promoted** under the Dec 10 promotion rule (a real proof uses it and it is
   strong enough; never at zero uses), as move-set version 1.2.
 
 ## The journey

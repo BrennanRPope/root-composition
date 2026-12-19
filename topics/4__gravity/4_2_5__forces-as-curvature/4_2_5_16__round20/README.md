@@ -8,7 +8,7 @@
 
 > **Prior-art note (DRAFT, added Nov 27 from the [prior-art audit](../prior-art-audit/), section 8):** the operation with a Lorentzian norm giving de Sitter is in print: Nesterov and Sabinin, Phys. Rev. D 62, 081501(R) (2000), hep-th/0010159. Where this page says it hasn't been found written in this form, read it as known.
 
-Rounds 18 and 19 found that the operation's two signs are two groups: at q > 0 the 3-sphere's rotations, at q < 0 the Lorentz boosts. Round 16 needed two dials of opposite sign for space and for time (k² = −q_v·q_s). This round keeps the operation exactly as it is, with one dial q, and changes only its dot product to the Lorentzian one, a·b = −a₀b₀ + a₁b₁ + a₂b₂ + a₃b₃, on 4D points (t, x, y, z). It is part of Brennan's standing goal to "keep pushing until we are able to build them all in spacetime".
+Rounds 18 and 19 found that the operation's two signs are two groups: at q > 0 the 3-sphere's rotations, at q < 0 the Lorentz boosts. Round 16 needed two dials of opposite sign for space and for time (k² = −q_v·q_s). This round keeps the operation exactly as it is, with one dial q, and changes only its dot product to the Lorentzian one, a·b = −a₀b₀ + a₁b₁ + a₂b₂ + a₃b₃, on 4D points (t, x, y, z). It is part of the page's aim: keep going until all the forces are built in spacetime.
 
 ## Verdict first
 

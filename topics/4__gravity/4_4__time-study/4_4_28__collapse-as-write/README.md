@@ -10,7 +10,7 @@
 
 ![Where each piece of collapse comes from, if collapse is the operation writing a new entry](figures/cw1_ledger.png)
 
-**Status: open.** Dec 1, 2026. Asked by Brennan in the math channel, on a call. Checks: [`checks.py`](checks.py) →
+**Status: open.** Dec 1, 2026. Checks: [`checks.py`](checks.py) →
 [`checks_output.txt`](checks_output.txt), **9 of 9 pass** (floating point, numpy only, about a second). Numbers in
 [`results.json`](results.json). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) cw1 to cw6. Hashes:
 [`SHA256SUMS`](SHA256SUMS). Claims C60 and C61 in [CLAIMS.md](../../../../docs/CLAIMS.md). No new Lean.
@@ -25,7 +25,7 @@ when a write happens, and energy balances at a write only if something pays for 
   filtered by the log's own past. With no record, a cross term stays and the odds differ.
 - **Feynman's path weight is the operation (C1, C2).** Each step's weight e^{iΔS/ħ} is the operation's lift 1 + k·a at k = i,
   composing steps by the operation gives e^{iS/ħ} exactly, and the action is the operation's flat coordinate log(1 + k·a)/k. So
-  Brennan's "the path it will probably take, based on previous writings" is the path sum weighted by the operation and
+  the path the next write will probably take, based on previous writings, is the path sum weighted by the operation and
   restricted to the written record. The next write peaks on the classical line (within 0.4 sites here).
 - **The write is an append, undoable only whole (C4).** Interference goes when the record is written, comes back
   when every copy is used to undo it, and stays gone if one copy is missing. That is "where it finally ends up": final
@@ -50,13 +50,11 @@ test against the log's cell next, since 4.4.25 found the cell's size needs exact
 
 ## How it came up
 
-On a call Brennan said: "overall, the conservation of energy and mass is, um respected. But at the lower levels, it
-just kind of pops in and out. So, I'm curious to see if ... we could kind of probe how those are supposed to work. And
-where it finally ends up, and I don't know if that's the collapse of the wave function. It feels like it probably is."
-He said yes to testing whether collapse could be the operation writing a new log entry while energy balances overall. A
-minute later: "I liked these path integrals of Feynman seem promising ... we could look at it like, uh this is the path
-it it will probably take. Based on the path integrals, previous writings." (Spoken; may be misheard.) Both are in
-[INTUITIONS.md](../../../../docs/INTUITIONS.md).
+The starting picture: conservation of energy and mass is respected overall, but at the lower levels things pop in and
+out. How are those supposed to work, and where does it finally end up? That end point is probably the collapse of the
+wave function. So the question is whether collapse could be the operation writing a new log entry while energy balances
+overall. A second hunch: Feynman's path integrals look promising, read as the path the next entry will probably take,
+based on previous writings. Both are in [INTUITIONS.md](../../../../docs/INTUITIONS.md).
 
 The open question this page was aimed at comes from the append-only log pages (4.4.19 to 4.4.26.1): where is each new
 entry of the log born?
@@ -90,7 +88,7 @@ Collapse is a different question: the measurement problem. Nobody agrees on what
 | two-state vector | a state from the past and one from the future; odds by the ABL rule | conserved | Aharonov, Bergmann and Lebowitz 1964; Aharonov and Vaidman |
 | QBism, relational | collapse is an update of what an agent, or a system relative to another, knows | conserved | Fuchs, Mermin and Schack; Rovelli 1996 |
 | Bohm | no collapse: the particle always has a place, guided by the wave | conserved | Bohm 1952 |
-| many worlds | no collapse: every outcome happens | conserved | Everett 1957 (Brennan rejects it) |
+| many worlds | no collapse: every outcome happens | conserved | Everett 1957 (the theory rejects it) |
 
 The log idea sits closest to decoherence plus consistent histories: a write is a record, and a record is what makes
 histories stop interfering. The tests below check whether the operation adds anything to that, and what it costs.
@@ -119,7 +117,7 @@ reading it as the operation at the dial i, with the action as the operation's fl
 
 ![Sum only the paths through the record, and you get collapse-then-evolve exactly](figures/cw2_paths_through_record.png)
 
-Brennan's idea was that the path sum, weighted by "previous writings", gives the path the next entry will probably
+The idea is that the path sum, weighted by previous writings, gives the path the next entry will probably
 take. Here it is on a ring of 121 sites, a packet moving right. At time t1 the log writes one fact: the particle is on
 the left side. At t2 we ask the odds of the next write.
 
@@ -190,7 +188,7 @@ The two-state vector picture gives odds for a middle reading given both the star
 Sorted by the later outcome, those odds lean far from Born's, by up to 0.92 in 2000 random cases. Averaged over the
 later outcome with its own odds, they are Born's again, to 8×10⁻¹⁶. So before the later write, the log's future has no
 say; after it, the earlier writes look as though they leaned toward it. This is the same finding as 4.4.26.1 (H6), now
-for the writes themselves, and it fits the growing-block reading Brennan holds: the future "hasn't been written yet".
+for the writes themselves, and it fits the growing-block reading the theory holds: the future hasn't been written yet.
 
 ## What this means
 

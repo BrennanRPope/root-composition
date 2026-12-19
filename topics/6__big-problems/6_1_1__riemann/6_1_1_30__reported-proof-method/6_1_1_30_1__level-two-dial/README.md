@@ -6,9 +6,8 @@
 > law; [NAMING-COLLISIONS.md](../../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **Dec 2, 2026.** After the comparison with the reported Riemann proof (6.1.1.30) showed the proof needs a level-2
-addition rule and the operation is level 1, Brennan asked: "Can we adopt a level-2 version?", then "How could a dial to
-level 2 be built?", and then, to the sketch offered, "Sketch it". His aim: "I'm just trying to see if our [theory]
-could be improved."
+addition rule and the operation is level 1, the questions here are: can the theory adopt a level-2 version, and how
+could a dial to level 2 be built? This page sketches it. The aim is to see whether the theory could be improved.
 
 Checks: `checks.py` → `checks_output.txt`, **14 of 14 pass** (9 math, 5 polish). Lean:
 `lean/Lean_6_1_1_30_1__StraightLines.lean`, 3 theorems, core Lean 4, no `sorry`, standard axioms only (compiled by CI
@@ -53,7 +52,7 @@ a few settings per prime. Two parts need fixing:
 
 ### Step 1. Which family? The node and the cusp
 
-Brennan's question was how to build a dial that reaches level 2. Level is a whole number, so no dial slides smoothly
+The question is how to build a dial that reaches level 2. Level is a whole number, so no dial slides smoothly
 into it; the question becomes which family of curves contains the operation and also contains level 2. Cubic curves
 do. A cubic with a node (a self-crossing) has a group rule on its smooth points, and I checked that it is
 multiplication: the map φ = (s − √c)/(s + √c), where s is the slope of the line from the node, multiplies along every

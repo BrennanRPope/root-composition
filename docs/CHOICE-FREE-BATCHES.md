@@ -1,7 +1,7 @@
 # Choice-free numbers: the batch brief
 
 **What this is:** the shared instructions for the sessions that take the number pages (9.2.5.4.\*) off the choice
-to-do list in parallel, one batch of pages each (Brennan, Dec 18, 2026: "Split them"). Status: in use. Parent:
+to-do list in parallel, one batch of pages each (split on Dec 18, 2026). Status: in use. Parent:
 [CHOICE-FREE.md](CHOICE-FREE.md). Each session is told its batch letter and pages; everything else is here.
 
 ## Batches
@@ -19,7 +19,7 @@ to-do list in parallel, one batch of pages each (Brennan, Dec 18, 2026: "Split t
 
 Repo: github.com/BrennanRPope/root-composition. Read CLAUDE.md, README.md, INDEX.md, docs/SETUP.md and docs/CHOICE-FREE.md first.
 
-The bar (Brennan, Dec 17): "I want everything in root composition to be constructive, and not reliant on choice. That needs to be the new bar." Lean's check #check_choice_free (lean-library/Check.lean) fails the build if a declaration reaches Classical.choice and isn't on lean-library/tools/choice_known.txt. That list may only shrink.
+The bar (Dec 17, 2026): everything in Root Composition is constructive and does not rely on choice. Lean's check #check_choice_free (lean-library/Check.lean) fails the build if a declaration reaches Classical.choice and isn't on lean-library/tools/choice_known.txt. That list may only shrink.
 
 Why these pages still reach choice, and what moves them:
 1. Core Lean's fractions (Rat) reach choice even in their arithmetic (Rat.instSub, Rat.add, instFieldRat). So a statement about Rat reaches choice whatever its proof does. A declaration only comes off the list once it is stated over a general ordered field. Use this bundle (see Lean_9_2_5_4__Limits.lean and Topics/Lean_0_3_1__E.lean for worked examples):
@@ -35,13 +35,13 @@ Your job, in order, inside your pages only:
 (c) Everything else: replace grind, omega and simp-with-arithmetic by the choice-free tactics above, keeping each theorem's name and statement. This makes the later generalisation mechanical even where the count doesn't move yet.
 Keep every theorem name and statement that other pages use (a statement may gain α, no other change). Don't edit files outside your batch. If you need a new general fact (a field or order fact), put it in a section at the top of your page headed "-- To move to OrderedFieldFacts" and list it in your report; the main thread moves it, so shared files stay in one place.
 
-Rules (Brennan's):
-- Better later: pick the long-term-better option over the quicker one ("it's always better later. I don't care about now").
+Rules (the project's standing rules, with reasons in docs/DECISIONS.md):
+- Better later: pick the long-term-better option over the quicker one, always.
 - Refactor relentlessly: take any inconsistency or chance to centralise at once, and list it in your report.
-- One proof per fact: check docs/PROOF-INDEX.md before proving anything; never two proofs of one fact. Deletes wait for his yes: list them.
+- One proof per fact: check docs/PROOF-INDEX.md before proving anything; never two proofs of one fact. Deletes wait for the maintainer's approval: list them.
 - No real numbers (Real, Complex, Float, Mathlib) anywhere; core Lean only.
 - Global, geometric proofs; no case-by-case splitting at arbitrary ranges.
-- No axiom changes, no version change, never call the theory "the law", move names are Brennan's call.
+- No axiom changes, no version change, never call the theory "the law", move names are the maintainer's call.
 - Commits end with: Co-Authored-By: Claude <noreply@anthropic.com>
 
 Build and checks (from the repo root):
@@ -57,4 +57,4 @@ Branch and merge:
 - Before pushing, git fetch and merge main. Generated files (theorems.tsv, assumptions.csv, docs lists, choice_known.txt) will conflict with the other batches: take either side, rebuild, rerun choice_known.py and the generators, and precheck again. Other batches are working on other pages at the same time, so expect main to move. Since Dec 18, 2026 the numbers of page 9.2.5.4.53 are `BracketConstructiveReal` (namespace `BracketConstructiveReals`, tactic `bracket_constructive_real_ring`), renamed from `BracketComputableReal`: when main's rename meets your edits, keep your change and the new name. The same day `OrderedFieldFacts.Archimedean` became `OrderedFieldFacts.WholeNumbersUnbounded` (same fields, `wholeAbove` and `le_wholeAbove`; names say what they mean, not who), so use the new name.
 - After pushing, check CI on main (Actions: CI, Reality Check, Release) and fix at once if it goes red.
 
-Report back (short, plain words, first line the result): how many names came off the list, which pages are fully choice-free, what still reaches choice and why (usually an upstream page still on Rat), facts you parked under "To move to OrderedFieldFacts", refactors you took, anything that needs Brennan's yes (deletes, names), and the commit on main.
+Report back (short, plain words, first line the result): how many names came off the list, which pages are fully choice-free, what still reaches choice and why (usually an upstream page still on Rat), facts you parked under "To move to OrderedFieldFacts", refactors you took, anything that needs the maintainer's approval (deletes, names), and the commit on main.

@@ -6,15 +6,15 @@
 
 The third hole of proof golf: Wilson's theorem, (p − 1)! ≡ −1 (mod p) for a prime p, rewritten in moves and drawn.
 The repo already proved it on the (p−1)-cube (`CircleOp.Cube.wilson`, page 7.3.1), and this page put the moves version
-beside it. Since Dec 18, 2026 there is one proof (Brennan's one-proof-per-fact rule, Dec 14: "I don't want to have two
-different ways to prove the same thing"): the cube page's `wilson`, `wilson_iff` and `alt_layer` keep their names and
+beside it. Since Dec 18, 2026 there is one proof (the one-proof-per-fact rule, Dec 14: no two
+different ways to prove the same thing): the cube page's `wilson`, `wilson_iff` and `alt_layer` keep their names and
 statements, sit at the end of this page's Lean file and follow from `wilson_in_moves` and `alt_layer_by_turn`. The old
 cube proof is in the git history; its line counts below are kept as the record. It gives the turn move from hole two its second use. Status: working.
 Parent: [9.2.5.3 Proof golf](../README.md); previous hole: [9.2.5.3.1 Fermat](../9_2_5_3_1__fermat/README.md); next: [9.2.5.3.3 Chinese remainder](../9_2_5_3_3__crt/README.md). Lean:
 [`Lean_9_2_5_3_2__GolfWilson.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_2__GolfWilson.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
-*Dec 11, 2026.* Brennan, on a call: "Yeah, let's do Wilson first."
+*Dec 11, 2026.* The third hole: Wilson's theorem.
 
 **The result.** 16 top-level lines against 47 for the cube proof (Wilson 9 against 30, the alternating layers 7 against 17); the short version cites moves proved separately and the cube proof is self-contained, so this is not a like-for-like length comparison,
 with no new move: the turn move (yield prime divides binomial coefficient) does the work it did for Fermat, so it now has 2 uses.

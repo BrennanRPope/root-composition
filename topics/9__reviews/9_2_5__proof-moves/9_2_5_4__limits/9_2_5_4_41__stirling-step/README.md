@@ -4,9 +4,8 @@
 
 ## What this is
 
-The first rung of the bound ladder toward Lee–Yang (Brennan, Dec 15, 2026, on a call: "work on the bound moves as much
-as we can, if there's anything they depend on, then let's work on [that]. I want to work our way fundamental to more
-complex stuff"). The Lee–Yang peak bound rests on Stirling's formula with an explicit remainder (Robbins, 1955), and
+The first rung of the bound ladder toward Lee–Yang (plan of Dec 15, 2026: build the bound moves, and first whatever they
+depend on, working from the most fundamental up). The Lee–Yang peak bound rests on Stirling's formula with an explicit remainder (Robbins, 1955), and
 Robbins' proof is one step repeated: the bound proved here, for every whole number n ≥ 1 at once. One new candidate
 move, **yield partial sum at most geometric series by termwise bound**. Status: working. Parent:
 [9.2.5.4 Limits](../README.md); the ladder is on [docs/LEE-YANG-BOUNDS.md](../../../../../docs/LEE-YANG-BOUNDS.md). Lean:

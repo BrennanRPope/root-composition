@@ -4,9 +4,10 @@
 
 > **Names:** some words or symbols on this page (wall, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-**Nov 27 2026. Not versioned, not proved in Lean.** Part of Root Composition Theory. Asked for by Brennan:
-"Did we determine if reality was really a Klein bottle?" / "This is my hypothesis that I want to check". On a call the same
-evening he widened it to any twist of space, "Whether it's a Klein bottle or something else ... or a torsion to space ... that might explain why everything doesn't fit together quite the way we think", and asked to tie it to "this one clock", time itself.
+**Nov 27 2026. Not versioned, not proved in Lean.** Part of Root Composition Theory. Hypothesis
+under test: reality is a Klein bottle. The question was then widened to any twist of space, a Klein bottle or something
+else, or a torsion to space, that might explain why the pieces of physics don't fit together quite the way we think, and
+tied to the one clock, time itself.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **8 of 8 pass** (about 2 s; numpy, plus sympy for the
 exact spinor algebra), results in [`results.json`](results.json). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/)
@@ -67,7 +68,7 @@ whether the space we live in has a twisted shape.
 - **What is ours:** the worked size window for the simplest Klein space, with the factor-of-two off-mirror loophole drawn out (U3,
   ku3). Also the toy sky that shows the glide's circles matching the same way round (U2, ku2), and the one-page tie between the operation's
   mirror symmetry, the weak force's hand and the shape. None of it is a new theorem.
-- **For the clock thread:** Pin− gives ±i per trip round a Klein twist and a forced −1 per two trips. The half-turn screw gives the same
+- **For the time study ([4.4](../4_4__time-study/)):** Pin− gives ±i per trip round a Klein twist and a forced −1 per two trips. The half-turn screw gives the same
   ±i and −1. That is a phase structure on space, not a clock: cosmic time is untouched.
 
 ![ku1](figures/ku1_gluing.png)

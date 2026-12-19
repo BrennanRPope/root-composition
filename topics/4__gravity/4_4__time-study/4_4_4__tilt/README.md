@@ -2,9 +2,9 @@
 
 **Tree [4.4.4-O](../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study
 
-**Not versioned, not proved in Lean, not pushed.** Follows `../` (the shared-axis test). Asked by Brennan: "Test the tilt";
-his hunch: time "is a pure function at each point that sends information to the next input, a composition chain"; and "That also
-speaks to times arrow." and "the speed of light also is the speed limit of the composition".
+**Not versioned, not proved in Lean.** Follows `../` (the shared-axis test). Tests the tilt, and the hunch behind it: time
+is a pure function at each point that sends information to the next input, a composition chain; that chain also speaks
+to time's arrow; and the speed of light is the speed limit of the composition.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **13 of 13 pass** (seconds; numpy, sympy). Numbers in
 [`results.json`](results.json). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) tl1 to tl4. Hashes: [`SHA256SUMS`](SHA256SUMS).
@@ -71,4 +71,4 @@ undoes it. B: rung 1 gives one answer however you group the chain; rung 3 spread
 | Arrow from information loss | known | Landauer 1961 |
 | Top speed in neighbour-only chains | known | light cones in cellular automata; Lieb–Robinson 1972 |
 | c ⊕ v = c; velocity addition as multiplication of Doppler factors | known | Einstein 1905; the two-dial law (Coleman–McGuinness 1991) |
-| Time as a chain of the operation's steps, rung 1 forced by grouping, arrow at −1/k, c as the same point | **new here** (a reading; not lit-checked) | Brennan's hunch, tested here |
+| Time as a chain of the operation's steps, rung 1 forced by grouping, arrow at −1/k, c as the same point | **new here** (a reading; not lit-checked) | the chain hunch, tested here |

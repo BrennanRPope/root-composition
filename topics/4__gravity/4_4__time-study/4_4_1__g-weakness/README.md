@@ -2,14 +2,13 @@
 
 **Tree [4.4.1-O](../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study
 
-**Not versioned, not proved in Lean, not pushed.** Brennan, Nov 28: "I want to work on figuring out how G can be derived",
-then "Both" to two routes: the strong coupling's chain and its −1/k wall (W), and the quantum helix reading of G (H). Builds on
+**Not versioned, not proved in Lean.** Nov 28: how can G be derived? This page takes two routes: the strong coupling's chain and its −1/k wall (W), and the quantum helix reading of G (H). Builds on
 `../4_4_9__g-dial/` (no dial fixes G: G carries a length), `../4_4_2__one-equation/` (the −1/k point, the Wick/Hawking loop, βM = 2S) and
 `../4_4_18__winding-twist/` (area step 4 ln 2 Planck areas).
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **10 of 10 pass** (seconds; numpy, sympy). Numbers in
 [`results.json`](results.json). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) gw1 to gw3. Hashes: [`SHA256SUMS`](SHA256SUMS).
-Colour key: **blue = law check, green = known physics, magenta = his reading, orange = still from outside.**
+Colour key: **blue = law check, green = known physics, magenta = our reading, orange = still from outside.**
 
 ## The result first
 
@@ -62,7 +61,7 @@ of the hole's helix phase is 2ħG/c³ for six holes with and without spin and ch
 
 ![gw3](figures/gw3_scorecard.png)
 
-*gw3. What the operation supplies (blue), what is known physics (green), his readings (magenta), and what still comes from outside (orange).*
+*gw3. What the operation supplies (blue), what is known physics (green), our readings (magenta), and what still comes from outside (orange).*
 
 ## Checks
 
@@ -86,10 +85,10 @@ of the hole's helix phase is 2ħG/c³ for six holes with and without spin and ch
 | G sets the unit; only α_G is a real number to derive | known | Planck 1899; Dirac's large numbers |
 | Proton mass from where the strong coupling turns strong | known | Gross–Wilczek–Politzer 1973; Wilczek 1999–2001 |
 | One-loop running composes as the circle op | already in the repo | `../../4_3__newton-g/` |
-| The strong-force wall read as the operation's −1/k | **his reading, checked here** | this page, W2 |
+| The strong-force wall read as the operation's −1/k | **our reading, checked here** | this page, W2 |
 | βM = 2S, Smarr's formula | known | Gibbons–Hawking 1977; Smarr 1973 |
-| α_G as the proton helix's turn per Planck tick | **his helix, a restatement** | this page, H1 |
-| G as area per quantum step | **reading of his winding-twist result** | `../4_4_18__winding-twist/`, H4 |
+| α_G as the proton helix's turn per Planck tick | **the helix reading, a restatement** | this page, H1 |
+| G as area per quantum step | **reading of the winding-twist result** | `../4_4_18__winding-twist/`, H4 |
 | Fixing α_s at Planck from the axioms | **open, the lead** | — |
 
 Not a unification.

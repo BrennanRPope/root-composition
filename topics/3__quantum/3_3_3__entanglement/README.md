@@ -2,26 +2,25 @@
 
 # Entanglement: one cell in two places
 
-> **Since then (Dec 8, 2026):** values now have fraction parts ([0.9](../../0__trunk/0_9__fractions-underneath/README.md), Brennan: "Switch them"), so "exactly 2√2" below reads as a limit: 2√2 is no fraction, and fraction settings close on it from below (`FractionCore.tsirelson_not_exact`).
+> **Since then (Dec 8, 2026):** values now have fraction parts ([0.9](../../0__trunk/0_9__fractions-underneath/README.md)), so "exactly 2√2" below reads as a limit: 2√2 is no fraction, and fraction settings close on it from below (`FractionCore.tsirelson_not_exact`).
 
-> **Update, Dec 2, 2026, 19:36.** The rule this page proposes was added as flagged axiom 4 (Dec 1, 23:18) and has since
+> **Update, Dec 2, 2026.** The rule this page proposes was added as flagged axiom 4 (Dec 1) and has since
 > been retired: its no-sync part follows from 3D space and one light cone ([3.3.3.1](3_3_3_1__no-sync-threads/README.md),
 > C95), and its other two parts from flagged axioms 6 and 7 ([3.3.3.2](3_3_3_2__threads-from-products/README.md), C98).
 > Whether axiom 7's product is forced by the operation is asked in [3.3.3.3](3_3_3_3__product-forced/README.md) (Dec 3,
 > C108): it is, for finite cells, given linearity and no order between cells.
 > The page below is kept as written on Dec 1. The axioms as they stand are on [docs/AXIOMS.md](../../../docs/AXIOMS.md).
 
-Brennan, Dec 1, 2026, 22:47: "one thing we haven't really looked at that I want to investigate in detail is
-entanglement", and on the call: "I don't think entanglement falls out of the law that we have currently. But correct me
-if I'm wrong."
+Question (Dec 1, 2026): does entanglement fall out of the axioms as they stand? The expectation going in was that it
+does not.
 
-**He's right.** Every model the axioms allow as they stand (operation, local frames, neighbour sync tending to agree)
-stays at or below Bell's 2, and the 2015 loophole-free experiments measured past it. His later picture does work:
-**treat the pair as one cell sitting in two places** ("Entangled particles are the same particle", 23:00). Reading
+**It does not.** Every model the axioms allow as they stand (operation, local frames, neighbour sync tending to agree)
+stays at or below Bell's 2, and the 2015 loophole-free experiments measured past it. A second picture does work:
+**treat the pair as one cell sitting in two places** (entangled particles are the same particle). Reading
 either end settles both, the axioms' own half-turn rule does the reading, and the result is exactly the measured
-2√2, never more, with nothing sent through it. The catch is in his "same threads, just longer" (23:01): a long thread
+2√2, never more, with nothing sent through it. The catch is in reading a long thread as the same kind of thread, just longer: a long thread
 can share the cell but **can't trade or sync** like a short one, or it would carry messages and reshape gravity. That
-rule is not in the axioms; the wording is proposed below and waits for his yes.
+rule is not in the axioms; the wording is proposed below.
 
 ![The answer in one picture](figures/en1_answer.png)
 
@@ -46,7 +45,7 @@ billion years old (9.3 sd). **So entanglement does not fall out of the axioms as
 
 ### 2. Two kinds of neighbour (E3)
 
-Brennan, 22:56: "I feel like the neighbor might mean something a little different than nearby in space." Tried: add six
+Idea: a neighbour might mean something a little different from nearby in space. Tried: add six
 long links to a 61 × 61 sync grid. If they sync like short links, a nudge crosses 56 cells in one tick and the sync field
 around a mass changes by up to 31% ten cells away: messages faster than the neighbour cone, and light bending and
 Mercury would move. If the links only hold a shared account (no sync, no trade), nothing changes at all: zero nudge,
@@ -54,10 +53,10 @@ zero change in the field. **A long thread must carry no trade.**
 
 ![Two kinds of neighbour](figures/en3_two_threads.png)
 
-### 3. Brennan's far account (E4, E5, E6)
+### 3. The far account (E4, E5, E6)
 
-Brennan, 22:49: "The normal method is to trade with your neighbors, but sometimes, in certain circumstances, you can
-trade with partners that are far away." Model: a joint account opened at a local meeting, settled at once when either
+Idea: the normal method is to trade with neighbours, but in certain circumstances a cell can trade with partners
+that are far away. Model: a joint account opened at a local meeting, settled at once when either
 end draws: the partner's frame is set opposite to the draw, and the partner then reads it with the half-turn rule
 (chance (1 + cos θ)/2, C44). Result: E = −cos θ exactly and CHSH = 2.828427, the quantum value.
 
@@ -72,7 +71,7 @@ by at most 4 × 10⁻¹⁶, and it doesn't matter who draws first, so no shared 
 
 ### 4. One cell, made, chained, loosened and broken (E7, E8, E9)
 
-Brennan, 23:00: "It is the same space." "Entangled particles are the same particle." The singlet's table of chances
+Idea: it is the same space; entangled particles are the same particle. The singlet's table of chances
 can't be split into two independent frames (determinant 0.5, a product gives 0; Lean, `singlet_one_cell`). What one cell
 in two places does:
 
@@ -92,8 +91,8 @@ in two places does:
 
 ### 5. Evolution (E10, E11, E12)
 
-Brennan, 22:52: "there's a pattern that existed from the beginning, and then everything else was a fork of that
-pattern." Each tenet against Bell:
+Idea: a pattern existed from the beginning, and everything else is a fork of that pattern, as in evolution. Each
+tenet against Bell:
 
 - **Common descent** is a shared start: perfect matches at equal settings, Bell's straight line in between (−0.50 at 45°
   where the cell gives −0.71). Matching traits, not the curve.
@@ -111,10 +110,9 @@ pattern." Each tenet against Bell:
 
 ### 6. The thread-length ladder (E14, E15)
 
-Brennan, 23:04: "certain properties can exist at this length, and then at higher lengths, other properties ... like
-the laws for numbers going up to the octonions ... it only leaves these bare properties at the very end. Like you can't
-transfer things, but you can still ... do this one thing at the end." And 23:05: gravity "is a crowding effect ... a
-network effect ... I don't think gravity is something that would be even on that continuum."
+Idea: certain properties exist at one thread length and others at longer lengths, like the rules for numbers going up
+to the octonions, until only bare properties are left at the very end: nothing can be transferred, but one thing can
+still be done. And gravity, as a crowding or network effect, would not be on that continuum at all.
 
 - **The end of the ladder is right:** the last rung is correlation with no transfer, and it doesn't fade. Weihs 1998
   (400 m, 2.73 ± 0.02) and Micius 2017 (1,203 km, 2.37 ± 0.09, channel noise included) put any fade length at ≥ 5,119 km.
@@ -124,7 +122,7 @@ network effect ... I don't think gravity is something that would be even on that
 - **Force ranges fit as a dial on the neighbour channel, not on threads.** Sync that leaks a little at each hop gives
   Yukawa's e^(−mr)/r on a 3D grid with exactly the expected range (m = 0.105, 0.205, 0.405 for leaks 0.01, 0.04, 0.16
   against 0.100, 0.200, 0.397). No leak gives 1/r: crowding over the whole net, gravity's shape, and **off the thread
-  ladder**, as Brennan said; that agrees with the hunt's result that gravity comes from frame sync across the net
+  ladder**, as the idea expected; that agrees with the hunt's result that gravity comes from frame sync across the net
   (4.4.29.21). The strong force's short reach is a third shape: a thread whose cost grows with length snaps once it can
   pay for a new pair (the QCD string, known physics).
 - **The number ladder is an analogy, not a derivation.** Like Cayley–Dickson, properties go in a fixed order and one bare
@@ -135,12 +133,12 @@ network effect ... I don't think gravity is something that would be even on that
 
 ### 7. Entangle a big mass with a big mass? (E16)
 
-Brennan, 23:14: "could we ... engineer, basically, an unnatural arrangement where there's a very large mass of
-particles that's entangled to another very large mass of particles, would that bend space-time". And 23:15: "I wouldn't
-say it would treat them as next-door neighbors ... unless they became next-door neighbors."
+Question: could an unnatural arrangement be engineered, a very large mass of particles entangled with another very
+large mass of particles, and would that bend spacetime? With one refinement: the threads would not make the two masses
+next-door neighbours unless they actually became next-door neighbours.
 
 - **No extra bend from the threads.** Twenty-five account threads between two bodies 30 cells apart leave the sync field
-  and its pull at the far body exactly unchanged. That matches his 23:15 correction: the threads don't make the bodies
+  and its pull at the far body exactly unchanged. That matches the refinement: the threads don't make the bodies
   neighbours. (Threads that synced would: the field at the far body ×1.87 with one, ×7.25 with 25; that kind is ruled out.)
 - **Even a thread that used up a short link** at each end would change the pull by about 1% per link. A lab case, 1 kg of
   atoms (about 6 × 10²⁶) paired with another 1 kg, bodies 10 cm across (about 2 × 10¹⁰¹ cells), touches a share 3 × 10⁻⁷⁵
@@ -148,14 +146,14 @@ say it would treat them as next-door neighbors ... unless they became next-door 
 - **Only the energy weighs**, as any energy does. A stable, separated pair holds no extra energy; the energy spent making
   the pairs (say 1 eV each) is about a microgram's worth even if all of it stayed, entangled or not.
 - **Compare only:** in Van Raamsdonk's and Jacobson's picture space itself is woven from short-range entanglement, about
-  10⁶⁹ bits across each square metre (Bekenstein–Hawking); a lab adds 4 × 10⁻⁴³ of that. ER = EPR's closest case to his
+  10⁶⁹ bits across each square metre (Bekenstein–Hawking); a lab adds 4 × 10⁻⁴³ of that. ER = EPR's closest case to this
   arrangement is two black holes entangled as wholes: a bridge forms, but nothing can cross it and it adds no pull, which
   is what our no-trade thread says.
 
 ## What would need a new axiom
 
-The one-cell picture needs a rule the axioms didn't have. Brennan, 23:18: "Let's add it, but then let's continue to try
-to derive it... flag it. Let's add it, but flag it." It is now **axiom 4, flagged as a patch** in
+The one-cell picture needs a rule the axioms didn't have. The decision on Dec 1 was to add it, flagged, and keep
+trying to derive it. It is now **axiom 4, flagged as a patch** in
 [docs/AXIOMS.md](../../../docs/AXIOMS.md), unproven until derived:
 
 > A neighbour is a thread in the log, not a place. A meeting can leave a thread whose two ends move apart. Such a thread
@@ -166,15 +164,15 @@ With it, everything in section 4 follows (checked); without it, the axioms stop 
 off: derive it from how a thread forms in a local trade under axioms 1 to 3 (a spin-trading meeting already opens the
 thread, E7; what's left is why sync can't run along it once the ends part, and why the reading is the half turn).
 
-> **Later (Dec 2, 2026, 18:18 UTC onward): the no-sync part follows.** Given the thread part, any share of syncing
+> **Later (Dec 2, 2026): the no-sync part follows.** Given the thread part, any share of syncing
 > threads ends 3D at large scales and any sync strength sends ahead of the light cone, so no partial sync fits
 > ([3.3.3.1](3_3_3_1__no-sync-threads/README.md), C95). What's left is why meetings leave threads and why the reading
-> is the half turn. The flag stays until Brennan says otherwise.
+> is the half turn. The flag stays until a review decides otherwise.
 >
-> **Later still (Dec 2, 2026, 19:19 UTC onward): the other two parts follow from axioms 6 and 7.** With axiom 7 a pair has one
+> **Later still (Dec 2, 2026): the other two parts follow from axioms 6 and 7.** With axiom 7 a pair has one
 > record; any meeting beyond local turns ties it, the ends' own turns can't untie it, and a reading that keeps its entry with
 > half-turn chances is a projection that settles the far end ([3.3.3.2](3_3_3_2__threads-from-products/README.md), C98). So
-> axiom 4 adds nothing to axioms 6 and 7. Brennan retired axiom 4 at 19:36 ("Retire it"); its flag now rests on axioms 6 and 7,
+> axiom 4 adds nothing to axioms 6 and 7. Axiom 4 was retired the same day; its flag now rests on axioms 6 and 7,
 > and this page keeps its forced-fit label because those two are still unproven.
 
 ## Forced fit
@@ -182,7 +180,7 @@ thread, E7; what's left is why sync can't run along it once the ends part, and w
 - **Tuned:** one rule chosen, not derived: a long thread carries no trade or sync, and its two ends are one cell. No
   number is tuned; the half-turn reading and 2√2 then follow.
 - **Against:** loophole-free Bell results (Hensen, Giustina, Shalm 2015; Rauch 2018) and no-signalling.
-- **Where it broke:** nothing in these checks; the rule is still added by hand, and Brennan called it a patch. It says
+- **Where it broke:** nothing in these checks; the rule is still added by hand and flagged as a patch. It says
   nothing about why threads form only at meetings beyond what E7 shows, or why most threads break (E9 models it).
 
 ## Ways out, in one table

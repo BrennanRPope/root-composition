@@ -3,7 +3,7 @@
 **Tree [4.4.10-S](../../../../docs/TREE.md)** · solid · 4 Gravity, spacetime, time › 4.4 The time study
 
 **Not proved in Lean.** Follows `../4_4_14__states/`, which found that a fixed number of states per
-step, D, would show up as evenly spaced lines in how a black hole takes in and gives out energy. Brennan: "Test it": work those
+step, D, would show up as evenly spaced lines in how a black hole takes in and gives out energy. This page works those
 lines out for spinning black holes, the kind LIGO sees. D is a free input, as before.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **5 of 5 pass** (seconds; numpy, sympy). Numbers in
@@ -73,6 +73,6 @@ not LIGO's error bar).*
 | Main tone fit for Kerr | known | Berti–Cardoso–Will 2006 |
 | ln 3 fails for spinning holes | known | Berti et al. 2003; Keshet–Neitzke 2008 |
 | LIGO–Virgo search for area lines | known | Laghi et al. 2021 |
-| The chain's states per step as the count behind the lines | **his ask; reading not lit-checked** | tally U22 |
+| The chain's states per step as the count behind the lines | **new here; reading not lit-checked** | tally U22 |
 
 Not a unification. No new dial: D is a free count, as last round.

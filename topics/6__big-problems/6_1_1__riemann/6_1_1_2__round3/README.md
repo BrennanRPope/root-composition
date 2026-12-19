@@ -5,8 +5,8 @@
 > **Names:** some words or symbols on this page (fused, rung, wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 *Nov 26 2026.* Part of Root Composition Theory, built on Fused Hyperoperation Algebra.
-Asked for by Brennan: "Please keep working on Riemann hypothesis". In this thread he added: "I do think fused
-hyperoperations could serve the reversibility we are looking for" and "That is the whole point of fusion".
+Continues the work on the Riemann hypothesis. The working idea: fused hyperoperations could supply the reversibility
+the heat-flow rewind needs, since reversibility is the whole point of fusion.
 Method as before: our own tools first, then the literature, then a polishing step.
 Checks: `checks.py` → `checks_output.txt`, **23 of 23 pass** (16 math, 7 polish). Pictures: `figures.py` → `figures/`.
 Lean: `lean/Lean_6_1_1_2__RiemannRound3.lean`, 10 short statements, compiled in the shared library as `FusedAlgebra.Topics.Lean_6_1_1_2__RiemannRound3`.
@@ -43,7 +43,7 @@ The four other roads, each judged on its own:
 
 ## Pass 1 (our own tools)
 
-### 1. The fused rewind (Brennan's road)
+### 1. The fused rewind
 
 ![Fig 1](figures/fig1-fused-rewind.png)
 

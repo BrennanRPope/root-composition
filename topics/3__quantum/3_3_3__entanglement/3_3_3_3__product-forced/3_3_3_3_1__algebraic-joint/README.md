@@ -2,11 +2,10 @@
 
 # No tear at the wall, in pure algebra: what the operation forces on the joint, and what it doesn't
 
-> Brennan, Dec 3, 2026, 20:38 UTC: "Let's keep hammering away at the law from a purely mathematical approach. No
-> picture", then at 20:40, on the tensor product: "I feel strongly that we should include [it] ... As well as we can."
-> At 20:44: "this was one we solved partially with having 2 coordinate systems", and "each vortices would have its own
-> coordinate system, and then there's not like a global one." At 20:48 he said yes to testing whether picking a frame
-> moves the wall.
+> Dec 3, 2026. Aim: keep working on the operation from a purely mathematical approach, with no picture, and include the
+> tensor product as well as it can be done. Two leads to test: the wall was once partly handled with two coordinate
+> systems, and perhaps each vortex has its own coordinate system with no global one. A third question: does picking a
+> frame move the wall?
 
 **Result. "No tear at the wall" does not follow from the operation, and no choice of frame or chart supplies it; but it
 can be swapped for a purely algebraic reading, and with that reading adding follows for cells of every size, in Lean.**
@@ -14,10 +13,10 @@ Round 4 of [3.3.3.3](../README.md) left flagged axiom 7 resting on one reading: 
 at the wall. This page settles three things about it. (1) It is independent: a placement that multiplies, keeps numbers,
 keeps every value and sends the wall to a wall still fails to add, because it tears at the wall (Lean, on integer cells;
 checked on real and complex ones). (2) Frames and charts don't help: any change of frame that respects the operation
-sends the wall to the wall, and there is only one wall (Lean); the second chart Brennan remembers (2.1.1) is glued by the
+sends the wall to the wall, and there is only one wall (Lean); the earlier second chart (2.1.1) is glued by the
 operation's own inverse and sees the impostor unchanged, tear and all. (3) The algebraic version works: if the joint is
 built from a cell's entries by adding and multiplying only, the operation's own two moves, then multiplying and keeping
-numbers force the placement to add, at any degree and any cell size (Lean). (4) Round 3, on Brennan's question: adding and multiplying
+numbers force the placement to add, at any degree and any cell size (Lean). (4) Round 3, on the follow-up question: adding and multiplying
 are the operation's own dials 0 and 1, so that reading is exactly "the joint is built from a cell's entries and numbers
 by the operation", axiom 1 read literally (Lean); one fixed dial can't do it, because its wall absorbs. (5) A log gives one dial both moves but is not
 built from the operation and lets the tear back in; logs equate any two curved frames, walls lined up, but never reach
@@ -39,7 +38,7 @@ values land on one copy (`tear_injective`); it scales with numbers (`tear_scale`
 diag(1, −ε) differ by diag(2, 0), and the wall slope diag(1, 0) goes to 0. On real cells the check runs ε down to 10⁻¹²:
 the jump stays exactly 2. **So no tear is real content: the operation, numbers and values kept, does not imply it.**
 
-**2. A miss: one chart, then two.** Brennan remembered solving the wall partly with two coordinate systems. That is
+**2. A miss: one chart, then two.** The wall was once partly handled with two coordinate systems. That is
 [2.1.1](../../../../2__shapes/2_1_1__tesseract/README.md)'s toric charts (`ToricCharts`): the projective line is two
 charts glued by x ↦ 1/x, and in the operation's coordinates (x = 1 + u) that gluing is exactly the operation's inverse,
 u ↦ −u/(1 + u). The wall u = −1 is where you change charts. That gives the reason the operation needs more than one
@@ -52,11 +51,11 @@ Does the second chart rule out the impostor? No. The impostor multiplies, so it 
 M(1/m) = 1/M(m) (checked, error 10⁻¹⁴). In the second chart it is the same map, and it tears the same way at both walls.
 More generally, a chart change is a smooth relabelling with a smooth inverse, and relabelling can't give a limit to
 something that has none: whether a map settles at a point doesn't depend on the chart. Charts, local or global, give the
-values their shape; they don't make a given map respect it. Brennan's "each vortex its own coordinate system, no global
-one" is the same structure with more charts, and the same answer: charts that agree on overlaps define where smoothness
+values their shape; they don't make a given map respect it. The picture of each vortex with its own coordinate system and no global
+one is the same structure with more charts, and the same answer: charts that agree on overlaps define where smoothness
 makes sense, not that the placement has it.
 
-**3. A miss: picking a frame.** The idea put to Brennan on the call: perhaps the wall is only where one frame's
+**3. A miss: picking a frame.** The idea tested: perhaps the wall is only where one frame's
 coordinates break down, like a horizon, and the right frame removes it. The algebra says no. Any change of frame that
 carries the operation and reaches every value sends an element that absorbs everything to one that absorbs everything
 (`wall_to_wall`), and there is only one such element (`absorbing_unique`). So every frame that respects the operation
@@ -102,8 +101,8 @@ is erased (C25, 4.4.30), supply the algebraic reading? Three looks, all misses, 
 only when values never wrap round (an unending number line, the integers, rationals, reals or complex numbers). A
 finite-valued log would need something more.
 
-**6. Round 3: adding and multiplying are the operation's own dials (Dec 3, 21:06).** Brennan: "isn't that something we
-can show adding and multiplying is something we can show as a value of k, correct?" Correct, and it closes the loop.
+**6. Round 3: adding and multiplying are the operation's own dials (Dec 3).** Question: can adding and multiplying each
+be shown as a value of k? Yes, and it closes the loop.
 Dial 0 is adding: a ∘₀ b = a + b. Multiplying is dial 1 after a shift by one: (a − 1) ∘₁ (b − 1) = ab − 1, so
 a·b = ((a ∘₀ −1) ∘₁ (b ∘₀ −1)) ∘₀ 1. Lean, over any commutative ring and any number of entries:
 
@@ -126,8 +125,8 @@ What is needed beyond the operation, said exactly:
   everything" can't both be the whole story.
 - **Values that never wrap round** (round 2).
 
-**7. Round 3b: one dial plus a log, and equating two frames' dials (Dec 3, 21:09 to 21:10).** Brennan: "Check k=1 plus
-log", then "if you could take the K from one and the K from another and equate them."
+**7. Round 3b: one dial plus a log, and equating two frames' dials (Dec 3).** Two checks: k = 1 plus a log, and whether
+the k of one frame and the k of another can be equated.
 
 - *One dial plus a log does give both moves.* The log L(a) = log(1 + a) turns dial 1 into plain adding, so
   a + b = L(L⁻¹(a) ∘₁ L⁻¹(b)) (checked, error 10⁻¹⁵), and multiplying follows as in step 6. **But the log is an extra
@@ -150,14 +149,14 @@ log", then "if you could take the K from one and the K from another and equate t
 
 - **After round 3, axiom 7 rests on reading axiom 1 literally:** the joint is made from a cell's entries and numbers by
   the operation on its dials, with values that never wrap round. Then it is derived (Lean for every finite cell). Whether
-  to read axiom 1 that way stays a choice: on Dec 3, 21:23 Brennan left the pick open ("Just pick one, and I will be happy with it"), and axiom 7's note now names this reading, flag kept (docs/AXIOM-CHANGELOG.md).
+  to read axiom 1 that way stays a choice: on Dec 3 either reading was judged acceptable, and axiom 7's note now names this reading, flag kept (docs/AXIOM-CHANGELOG.md).
 - **Axiom 7's flag stays until then,** because "built by adding and multiplying" is a reading, not derived. But it is now an
   algebraic reading with a proved consequence for every finite cell, where round 4's was analytic with a cited one for
   2 × 2 cells.
 - **The two flagged patches 6 and 7 now lean on the same kind of reading.** C104 found axiom 6 is exactly closure: a
   cell changes only by the operation's own steps. Here axiom 7's last piece is that the joint is built only by the
   operation's own moves. If "the theory is built on one operation" is read as "nothing acts except by adding and
-  multiplying", both would follow. Reading it that way would change the axioms page, so it is a question for Brennan, not
+  multiplying", both would follow. Reading it that way would change the axioms page, so it is a question for the maintainer, not
   a change made here.
 - **The append-only log is settled as a route too,** and it shows the reading needs values that never wrap round.
 - **Frames, charts and units are settled as routes:** none of them moves or removes the wall, and none makes the

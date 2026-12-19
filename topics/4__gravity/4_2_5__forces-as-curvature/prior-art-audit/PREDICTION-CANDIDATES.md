@@ -1,6 +1,6 @@
 # DRAFT · Prediction candidates across the whole theory
 
-*DRAFT, Nov 27 2026, from the prior-art audit (`README.md` in this folder). This is a list, not a test. The forces thread's
+*DRAFT, Nov 27 2026, from the prior-art audit (`README.md` in this folder). This is a list, not a test. The forces page's
 rounds own the testing: round 27 (`../4_2_5_23__round27/`) worked gravity candidates G1–G6, round 28
 (`../4_2_5_24__round28/`) worked C2 and C4, and round 29 takes C6.*
 

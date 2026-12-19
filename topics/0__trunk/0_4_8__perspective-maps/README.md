@@ -2,10 +2,9 @@
 
 **Tree [0.4.8-O](../../../docs/TREE.md)** · open · 0 Trunk: the operation › 0.4 The landscape of fused laws · follows [0.4.1, the plane of laws](../0_4_1__landscape/README.md), [0.4.4, levels](../0_4_4__operation-at-levels/README.md) and the [Lie map, 0.4.6](../0_4_6__lie-map/README.md) · also at [1.5.5.1](../../1__dials/1_5_5__fractals-through-the-operation/1_5_5_1__mandelbrot/README.md) (Mandelbrot), [6.2.8](../../6__big-problems/6_2_8__viscous-pins/README.md) (vortex ovals), [4.1.1](../../4__gravity/4_1_1__relativity/) (relativity) · next: [0.4.9, conjugacy](../0_4_9__conjugacy/README.md) · names: [collisions](../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Nov 30, on a call: "This is getting really hard for me to know where to draw the line on the law." Told that
-perspective maps close up as neatly as the operation's: "Yeah. I feel like it absolutely would." Then, asked to test it:
-"Yes, and I'm kind of still curious about squaring and vortex maps." The line on the table was a candidate, not a
-decision: *the operation is whatever family of view changes closes up exactly.* This page tests that line.
+Question (Nov 30, 2026): where should the line on the operation be drawn? Perspective maps close up as neatly as the
+operation's, so they are a natural candidate; squaring and vortex maps are tested too. The line on the table was a
+candidate, not a decision: *the operation is whatever family of view changes closes up exactly.* This page tests that line.
 
 ## Result first
 
@@ -54,7 +53,7 @@ Purple: off the ladder, because the step can't be undone (squaring) or needs inf
 3. The plane of laws already had a second dial d. We tested whether d is new or just the operation seen differently: it is the
    law through a perspective chart (P7, P8).
 4. Then the ladder: which families close up at all (L1 to L4).
-5. Then the two things Brennan asked about, squaring and the ovals (Q1 to Q8).
+5. Then the two other questions, squaring and the ovals (Q1 to Q8).
 6. Along the way, three places perspective maps live in the world: a camera (P9), the sky (P10) and a graphics card
    (P11).
 
@@ -191,8 +190,8 @@ area-keeping maps of the plane, which are infinite (Arnold), and L4 shows perspe
 "The operation is whatever family of view changes closes up exactly" survives, and the test makes it sharp. The families that
 close up in finitely many numbers and can be undone form a short ladder that tops out at perspective. Every member holds
 the operation (centre plus axis gives the operation; the extra dials are changes of view). Squaring is out because it can't be
-undone, and the vortex shapes past one oval are out because nothing finite holds them. Where Brennan draws the line is
-his call: at affine (the operation's letters m and b), at real affine (adding n for ovals), or at perspective (adding the
+undone, and the vortex shapes past one oval are out because nothing finite holds them. Where to draw the line is
+a decision pending review by the maintainer: at affine (the operation's letters m and b), at real affine (adding n for ovals), or at perspective (adding the
 walls anywhere). All three are consistent and deterministic; perspective is the last one that is also finite.
 
 ## Open
@@ -233,7 +232,7 @@ walls anywhere). All three are consistent and deterministic; perspective is the 
 | squaring is 2-to-1 across the wall; u² + c does not close | known facts; the wall reading is ours |
 | quadratics up to affine change: u² + c; up to perspective: Milnor's two-parameter space | known (Milnor 1993) |
 | oval dials compose by the plane law (tr X, det X); squeeze = boost | known (2 × 2 algebra; textbook) |
-| "the operation = view changes that close up, at most perspective" as a line for the operation | new proposal, Brennan's to accept |
+| "the operation = view changes that close up, at most perspective" as a line for the operation | new proposal, pending review by the maintainer |
 
 ## Sources
 

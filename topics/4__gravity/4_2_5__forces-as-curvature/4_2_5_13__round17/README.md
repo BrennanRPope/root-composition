@@ -6,7 +6,7 @@
 
 *Nov 27 2026. Not versioned, not proved in Lean. Follows round 16 (`../4_2_5_12__round16/`) and builds on round 13's law-grown 3-sphere and round 10's charge-½ twist (`../4_2_5_6__round10/`), using the twisted-boost law (`../../4_1_2__twisted-boosts/`). Checks: `checks.py` → `checks_output.txt` (**6 / 6 pass**, about 4 minutes; numpy, scipy), numbers in `results.json`. Picture: `figures.py` → `figures/f24`. Colour key: **blue = the operation, orange = loop read-back, grey = reference**.*
 
-This is the electromagnetism step that rounds 15 and 16 deferred. It is part of Brennan's standing goal to "keep pushing until we are able to build them all in spacetime". Round 8 got Maxwell's equations by varying a loop action on a smooth background. Here light lives directly on the loops of the glued flat pieces the operation grew, with no smooth background. It is a static closed space with no charges.
+This is the electromagnetism step that rounds 15 and 16 deferred. It is part of the page's aim: keep going until all the forces are built in spacetime. Round 8 got Maxwell's equations by varying a loop action on a smooth background. Here light lives directly on the loops of the glued flat pieces the operation grew, with no smooth background. It is a static closed space with no charges.
 
 ## Verdict first
 

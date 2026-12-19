@@ -5,8 +5,8 @@
 ## What this is
 
 cos and sin of any number, not only of a fraction: `cosOfNumber X` and `sinOfNumber X` for a number X (a run of
-brackets of fractions, such as π/4). It is step 2 of 4 toward cos (π/2) = 0, the plan Brennan approved on Dec 13,
-2026 ("Build it in that order") after asking "Let's prove that pi is the turning point of cos". Status: working.
+brackets of fractions, such as π/4). It is step 2 of 4 toward cos (π/2) = 0, a plan set on Dec 13,
+2026 to prove that π is the turning point of cos. Status: working.
 Parent: [9.2.5.4 Limits](../README.md); builds on [9.2.5.4.9 angle addition](../9_2_5_4_9__angle-addition/README.md)
 and [9.2.5.4.5 sin](../9_2_5_4_5__sin/README.md). Lean:
 [`Lean_9_2_5_4_10__CosOfNumber.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_10__CosOfNumber.lean),

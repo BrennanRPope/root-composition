@@ -6,11 +6,10 @@ used to describe them, in one versioned schema ([root-composition.schema.json](r
 version 0.1.0). Status: in use since Dec 15, 2026. Parent: [docs](../). Built and checked by
 [tools/data_model.py](../../tools/data_model.py).
 
-Started Dec 15, 2026 on Brennan's call: "The entity for that CSV is a claim. That's the unit"; "take that same claim
-idea and put it on the proofs"; "a number of theorems is not as important as connecting the dots and having a
-cohesive theory"; "a rigorous schema ... so that we can start having a real data model for Root Composition"; "a
-JSON download of the entire schema and data"; and "not every merge needs a build". He approved this design with
-"Build it that way".
+Started Dec 15, 2026. The unit of the model is the claim, and the same idea carries over to the proofs: connecting
+the dots into one cohesive theory matters more than the number of theorems. The design asks for a rigorous schema, so
+that Root Composition has a real data model, and a JSON download of the whole schema and data; not every merge needs
+to build that download.
 
 ## Single source of truth
 
@@ -98,7 +97,7 @@ own algebra are 0, and moves that join facts known apart are 2. The counts by la
   [load_root_composition.R](load_root_composition.R), a short README and a zip of them all. The release attaches
   the kit to its GitHub release; the hand run keeps it as a downloadable artifact.
 - Zenodo archives the source of each release, which holds the data files and the builder, not the built kit. Putting
-  the kit itself on Zenodo is future work, and Brennan's call.
+  the kit itself on Zenodo is future work, for the maintainer to decide.
 
 ## Versions
 

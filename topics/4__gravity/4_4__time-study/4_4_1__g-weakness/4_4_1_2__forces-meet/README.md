@@ -2,7 +2,7 @@
 
 **Tree [4.4.1.2-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study
 
-**Not versioned, not proved in Lean, not pushed.** Brennan, Nov 28: "Absolutely" to testing the last door from
+**Not versioned, not proved in Lean.** Nov 28: tests the last door from
 `../4_4_1_1__fix-coupling/`: gravity can't pin the strong coupling (0.019 at Planck) directly, but if extra matter makes the three forces
 meet, a value pinned for the one unified coupling would pass down to the strong force, and from there to gravity's weakness (`../`).
 
@@ -51,7 +51,7 @@ b = 3). Gray: the coupling blows up before Planck.*
 ![fm2](figures/fm2_chain.png)
 
 *fm2. The whole chain from gravity's fixed point to gravity's weakness. Orange links are choices (knobs), green known, blue the
-law's check from `../`, magenta his helix reading.*
+law's check from `../`, magenta our helix reading.*
 
 ## Checks
 
@@ -71,7 +71,7 @@ law's check from `../`, magenta his helix reading.*
 | Couplings meet with supersymmetric partners | known | Amaldi–de Boer–Fürstenau 1991 |
 | Minimal SUSY SU(5) is asymptotically free (b = 3) | known | standard group theory |
 | Gravity pins couplings that screen, not ones that antiscreen | known | Eichhorn–Held and others (`../4_4_1_1__fix-coupling/`) |
-| The full chain ending at the strong force's wall read as −1/k | **his reading, from `../`** | E6, fm2 |
+| The full chain ending at the strong force's wall read as −1/k | **our reading, from `../`** | E6, fm2 |
 | Fixing b or f from the axioms | **open, not found** | — |
 
 Not a unification.

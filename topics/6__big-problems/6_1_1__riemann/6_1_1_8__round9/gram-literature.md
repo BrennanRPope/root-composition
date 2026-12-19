@@ -65,7 +65,7 @@ Open (per Korolev's survey and Hanga's thesis):
 
 Where round 9 could add something, plainly: a held-out test of predictors (Gram, Rosser, Riemann–Siegel corrections, and our candidate strings) on the same zeros would be a clean comparison, but it would be a numerical study, not new mathematics. A rule that mattered for a proof would have to come with an argument that it never fails at any height. That is what the open problems above ask for, and no one has one.
 
-## Corrections to what was said on the call
+## Corrections to earlier informal statements
 
 - Hutchinson 1925, Titchmarsh (1935) and Lehman (1970) were right as stated. The first Rosser failure was found by Brent (1979).
 - Trudgian proved the failures (and the weak Gram law's successes) for a positive proportion. He did not prove that Gram's law or Rosser's rule holds for a positive proportion; that is open. Selberg (1946) and Fujii (1987) had stated the failure results without proof.

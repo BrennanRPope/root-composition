@@ -4,7 +4,7 @@
 
 All 11 files are Lean 4.37 core only, with no mathlib and no sorry. Each was compiled against
 /tmp/lib (FusedAlgebra.Lean_0_1__Base, plus LeeYang for molecular biology) with tools/check.sh, and only
-standard axioms appear. Each file has its own namespace and uses Brennan's ∘₁ notation
+standard axioms appear. Each file has its own namespace and uses the project's ∘₁ notation
 (local infixl).
 
 Intended library path: FusedAlgebra/Topics/Biology/<File>.lean

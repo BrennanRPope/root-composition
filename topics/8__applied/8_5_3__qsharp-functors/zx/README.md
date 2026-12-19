@@ -8,4 +8,4 @@ Draft: the framework next to the ZX-calculus, with concrete circuits and gate co
 
 Status: follows its parent page, 8.5.3 (open). The write-up lives on the [parent page](../README.md); the saved output here is [`checks_zx_output.txt`](checks_zx_output.txt).
 
-This README is here so the folder can stand on its own as a section if it is ever split off (Brennan, Dec 10, 2026).
+This README is here so the folder can stand on its own as a section if it is ever split off.

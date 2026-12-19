@@ -5,9 +5,8 @@
 ## What this is
 
 Six moves that give the Lean facts the proof language calls most often names in Root Composition Language's own
-family (yield, view as), so a proof reads in one voice. Brennan, Dec 13, 2026: "we got rid of a lot of the functions
-that were thin veneers, but I think we should consider wrapping some of the lean functions so our language is
-consistent". Status: working. Parent: [9.2.5 Proof moves](../README.md). Lean:
+family (yield, view as), so a proof reads in one voice. Many thin veneers over Lean were dropped on Dec 12; on Dec 13, 2026
+some of Lean's most-used facts were wrapped instead, so the language reads consistently. Status: working. Parent: [9.2.5 Proof moves](../README.md). Lean:
 [`Lean_9_2_5_5__LeanWrappers.lean`](../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_5__LeanWrappers.lean),
 core Lean only, no `sorry`.
 
@@ -21,21 +20,21 @@ by contradiction, the tactics `grind`, `simp`, `omega`) stay Lean's, because the
 
 ## How the names were picked
 
-By use, not by going back over the 39 moves dropped on Dec 12 (Brennan's "Yes" to that plan). A count of the Lean
+By use, not by going back over the 39 moves dropped on Dec 12 (the plan agreed on review). A count of the Lean
 names called in the 51 proof-language files (Dec 13, 2026, comments left out) gave the list; the most-called maths
-facts were proposed with RCL names and reviewed with him one at a time, a plain picture first (12:21 to 12:29 AM CT):
+facts were proposed with RCL names and reviewed one at a time, a plain picture first (Dec 13, 2026):
 
-| Move | Settings | Covers (with the setting for each) | His word |
+| Move | Settings | Covers (with the setting for each) | Review decision |
 |---|---|---|---|
-| yield product keeps sign above zero | strictness: weak (≥ 0) or strict (> 0); power form `_power` | `Rat.mul_nonneg` (weak), `Rat.mul_pos` (strict), `Rat.pow_nonneg` (weak, power), `Rat.pow_pos` (strict, power) | "These seem like a very similar job", "Maybe one function for both?", then "Sounds good" |
-| yield product monotone in one input | strictness; which input (first or second) | `Rat.mul_le_mul_of_nonneg_left` (weak, second), `_right` (weak, first), `Rat.mul_lt_mul_of_pos_left` (strict, second), `_right` (strict, first) | "Approve" |
-| yield weak bound from strict bound | none | `Rat.le_of_lt`, `Int.le_of_lt` (any order) | "Approve" |
-| view as power with one factor split off | none | `Rat.pow_succ`, `Nat.pow_succ`, `Lean.Grind.Semiring.pow_succ` | "Approve" (`pow_zero` stays Lean's) |
-| yield equal one from product with inverse | which input holds the inverse | `Rat.inv_mul_cancel` (first), `Rat.mul_inv_cancel` and `Lean.Grind.Field.mul_inv_cancel` (second) | "Approve" |
-| yield inverse keeps sign above zero | strictness | `Lean.Grind.Field.IsOrdered.inv_nonneg_iff` (weak), `Rat.inv_pos` (strict) | "Own move" (kept apart from the product move) |
+| yield product keeps sign above zero | strictness: weak (≥ 0) or strict (> 0); power form `_power` | `Rat.mul_nonneg` (weak), `Rat.mul_pos` (strict), `Rat.pow_nonneg` (weak, power), `Rat.pow_pos` (strict, power) | Merged: the two do a very similar job, so one move covers both |
+| yield product monotone in one input | strictness; which input (first or second) | `Rat.mul_le_mul_of_nonneg_left` (weak, second), `_right` (weak, first), `Rat.mul_lt_mul_of_pos_left` (strict, second), `_right` (strict, first) | Approved |
+| yield weak bound from strict bound | none | `Rat.le_of_lt`, `Int.le_of_lt` (any order) | Approved |
+| view as power with one factor split off | none | `Rat.pow_succ`, `Nat.pow_succ`, `Lean.Grind.Semiring.pow_succ` | Approved (`pow_zero` stays Lean's) |
+| yield equal one from product with inverse | which input holds the inverse | `Rat.inv_mul_cancel` (first), `Rat.mul_inv_cancel` and `Lean.Grind.Field.mul_inv_cancel` (second) | Approved |
+| yield inverse keeps sign above zero | strictness | `Lean.Grind.Field.IsOrdered.inv_nonneg_iff` (weak), `Rat.inv_pos` (strict) | Kept as its own move, apart from the product move |
 
-Each merge is the same action on a different setting, which his Mathlib rule allows (Dec 11: "if it's the same action
-just with a different object, that's okay. That's actually probably preferred"); no move does two actions. A sum keeps
+Each merge is the same action on a different setting, which the Mathlib rule allows and prefers (Dec 11: the same action
+on a different object may be one move); no move does two actions. A sum keeps
 its sign too, but adding is a different action, so it is not folded into the product move. Every move's doc comment
 gives a plain-words explanation and a formal one, and names the Lean lemmas it covers with their settings and the
 Mathlib names.

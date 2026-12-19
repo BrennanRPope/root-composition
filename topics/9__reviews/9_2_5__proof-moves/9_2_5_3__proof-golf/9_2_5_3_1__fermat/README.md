@@ -11,8 +11,7 @@ proof stays as it is, and this page puts the moves version beside it. Status: wo
 [`Lean_9_2_5_3_1__GolfFermat.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_1__GolfFermat.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
-*Dec 11, 2026.* Brennan, on a call: "are there some other proofs that we want to try to tackle? ... Proof golf. as
-you said it. I liked that." Then, on the pick: "let's just do Fermat's uh, little theorem and see how it goes."
+*Dec 11, 2026.* The second hole of proof golf: Fermat's little theorem.
 
 **The result.** The main proof is 6 lines and 3 moves (climb, yield equal composition power and power mod prime, walk up the ones), against 11
 lines for the cube proof's last step. With the one new move it needs, 9 lines against 11. A second move, built the
@@ -21,7 +20,7 @@ same day, shortens the cube fact underneath too: turning the p axes puts the mid
 the p-th power is a climb with no turning, so aᵖ sits straight above a.
 
 **Dec 18, 2026: one proof per fact.** The library had two proofs of the same theorem, this climb and the necklace
-count of hole [9.2.5.3.6](../9_2_5_3_6__necklaces/README.md). Brennan chose the necklaces ("do both"): `little_fermat`
+count of hole [9.2.5.3.6](../9_2_5_3_6__necklaces/README.md). The necklaces were kept: `little_fermat`
 now follows from `fermat_by_necklaces` in four lines, reading its whole-number divisibility as a congruence. The climb
 below stays as the story of the move yield equal composition power and power mod prime, which stays in the library;
 the climb's Lean proof is in git history.
@@ -71,7 +70,7 @@ it as height without turn.
 | p divides the middle layers | `yield_prime_divides_binomial_coefficient` (the turn move) | 1 | `prime_dvd_middle` | 5 |
 | **total** | | **19** | | **34** |
 
-One proof per fact (Brennan, Dec 17, 2026): the table is kept as the record of the comparison, but the library now
+One proof per fact (Dec 17, 2026): the table is kept as the record of the comparison, but the library now
 holds one proof of each line. Fermat's little theorem is proved only by the moves version, `little_fermat` (the cube's
 `fermat` was removed); the cube fact is proved only by the cube's `frobenius`, which page 7.3.1 needs first, so
 `frobenius_by_turn` was removed and the moves proof calls `frobenius`.
@@ -94,8 +93,8 @@ as they are; the golf now runs through the turn versions.
 4. **The picture first, then the proof.** Drawing aᵖ on the p-step helix with height ln n showed the theorem as a
    vertical line, which is the cleanest way we've found to say it: the p-th power climbs and never turns.
 5. **What didn't come out shorter, at first.** Frobenius, the cube's middle layers being multiples of p, was left at
-   18 lines. Its geometric reason is the turn of the p-cube's axes (below). Brennan, Dec 11, 2026, on the offer to
-   build it: "Yeah. Let's build it."
+   18 lines. Its geometric reason is the turn of the p-cube's axes (below). It was built
+   on Dec 11, 2026.
 6. **The turn move.** Built in its counting form, `yield_prime_divides_binomial_coefficient`: k·N = p·M with 0 < k < p gives p ∣ N, in one
    line. Fed the absorption identity, it does the middle layers inside the sum, and the cube fact comes to 9 lines.
 
@@ -115,12 +114,12 @@ double count is enough for the cube fact.
 
 ## New candidate move
 
-Recorded with a use count on the register (`Lean_9_2_5__MoveExamples.lean`); not promoted (Brennan, Dec 10: never at
-zero uses, and only "if we feel like it's strong enough").
+Recorded with a use count on the register (`Lean_9_2_5__MoveExamples.lean`); not promoted (promotion rule, Dec 10: never at
+zero uses, and only once the move is strong enough).
 
 - **yield equal composition power and power mod prime** (`yield_equal_composition_power_and_power_mod_prime`): climb x p times on dial 1, p prime, and you land on xᵖ, mod p.
   SQL reading: a recursive query run p times returns, mod p, what `POWER(x, p)` returns. Uses: 1 (this proof).
-- **yield prime divides binomial coefficient** (`yield_prime_divides_binomial_coefficient`; first named yield groups of p, renamed on Brennan's review, Dec 11, 2026): if k·N = p·M with p prime and 0 < k < p, then p divides N. Turn reading:
+- **yield prime divides binomial coefficient** (`yield_prime_divides_binomial_coefficient`; first named yield groups of p, renamed on review, Dec 11, 2026, for a precise name): if k·N = p·M with p prime and 0 < k < p, then p divides N. Turn reading:
   a count that comes out the same for each of p alike axes splits into p equal groups. SQL reading: `GROUP BY` the
   marked axis gives p groups of the same size. Uses: 1 (Wilson, hole three; it was 2 while `frobenius_by_turn` stood).
 

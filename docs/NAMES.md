@@ -3,8 +3,8 @@
 *DRAFT, Nov 29, 2026. This is the credit glossary the 1.0 checklist asks for (ROADMAP item 4). It maps every name the
 project uses to its standard name and its first source, and marks plainly the few names that are ours.*
 
-**One system.** Brennan's rule (Nov 29): "I want to keep much of the affine terms so that they are part of a consistent
-system." So this page is ordered by the geometry the names come from. The affine geometry of the line comes first,
+**One system.** The project keeps much of the affine vocabulary so that the names form one consistent system (Nov 29).
+So this page is ordered by the geometry the names come from. The affine geometry of the line comes first,
 because the circle operation is composition of affine maps. Its projective completion is next, then Blaschke's affine
 differential geometry, then the logarithms and heights built on top. Counting and statistics names come last. Where a
 name sits outside affine geometry, its row says which field it comes from.

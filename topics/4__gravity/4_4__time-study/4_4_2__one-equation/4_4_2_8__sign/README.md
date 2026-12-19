@@ -2,7 +2,7 @@
 
 **Tree [4.4.2.8-S](../../../../../docs/TREE.md)** · solid · 4 Gravity, spacetime, time › 4.4 The time study
 
-**Not versioned, not proved in Lean, not pushed.** Brennan said "Yes" on Nov 28 to this follow-up from `../` (one
+**Not versioned, not proved in Lean.** A follow-up (Nov 28) from `../` (one
 equation, 1 + k·A = exp(−k·E·t/ħ)). That page found the arrow's direction comes from E ≥ 0, while `../../../4_5_1__bridges-study/horizon-inside/`
 put it in the sign of k. This page asks whether those are two facts or one.
 

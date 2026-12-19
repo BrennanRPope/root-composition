@@ -4,7 +4,7 @@
 
 > **Names:** some words or symbols on this page (rung, wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Nov 25, 2026. Brennan reopened the G lead ("I'd like to start following them, including the G lead"), added that he is looking for "a math that has the same shape, not necessarily a direct underlying identical mechanic", and asked for a strand treating spacetime as a fluid with G as one of its coefficients. Checks: `checks.py`, **23/23 pass** (`checks_output.txt`, numpy only). Pictures: `figures.py` → `figures/n1`–`n6`. **Second look, Nov 26** (Brennan: "let's take a look and use the new tools that we have added since this work was done"): section 7, `checks2.py` **21/21 pass**, `figures2.py` → `figures/n7`–`n10`. Shared code: `gshapes.py`. Earlier work this builds on: [asymptotic-safety](../../3__quantum/3_1__why-i/3_1_5__e-i-pi/3_1_5_1__asymptotic-safety/README.md), [beyond-one-loop](../../3__quantum/3_1__why-i/3_1_5__e-i-pi/3_1_5_1__asymptotic-safety/3_1_5_1_1__beyond-one-loop/README.md), [height-dial](../../3__quantum/3_1__why-i/3_1_5__e-i-pi/3_1_5_1__asymptotic-safety/3_1_5_1_1__beyond-one-loop/3_1_5_1_1_1__height-dial/README.md), [height-running-coupling](../../1__dials/1_7_2__height-running-coupling/HANDOFF.md), [g-dials](../../3__quantum/3_1__why-i/3_1_5__e-i-pi/3_1_5_3__g-dials/README.md).*
+*Nov 25, 2026. The G lead was reopened, looking for math that has the same shape, not necessarily the same underlying mechanism, with a strand treating spacetime as a fluid with G as one of its coefficients. Checks: `checks.py`, **23/23 pass** (`checks_output.txt`, numpy only). Pictures: `figures.py` → `figures/n1`–`n6`. **Second look, Nov 26** (with the tools added since the first pass): section 7, `checks2.py` **21/21 pass**, `figures2.py` → `figures/n7`–`n10`. Shared code: `gshapes.py`. Earlier work this builds on: [asymptotic-safety](../../3__quantum/3_1__why-i/3_1_5__e-i-pi/3_1_5_1__asymptotic-safety/README.md), [beyond-one-loop](../../3__quantum/3_1__why-i/3_1_5__e-i-pi/3_1_5_1__asymptotic-safety/3_1_5_1_1__beyond-one-loop/README.md), [height-dial](../../3__quantum/3_1__why-i/3_1_5__e-i-pi/3_1_5_1__asymptotic-safety/3_1_5_1_1__beyond-one-loop/3_1_5_1_1_1__height-dial/README.md), [height-running-coupling](../../1__dials/1_7_2__height-running-coupling/HANDOFF.md), [g-dials](../../3__quantum/3_1__why-i/3_1_5__e-i-pi/3_1_5_3__g-dials/README.md).*
 
 ## Verdict in one paragraph
 
@@ -85,7 +85,7 @@ The one-loop match is real, it is exact, and it turns out to be **Sakharov's ind
 
 **Result in one sentence:** the newer tools do not reopen the G lead; they show exactly why it stays closed, because the one number that measures the second loop, ρ, can be put anywhere by a dial we choose, and the clock that would make the comparison fair is itself a dial we choose.
 
-Brennan asked to look again "and use the new tools that we have added since this work was done". The tools used: the design rule (base dials in, readings out, from [affine-names](../../0__trunk/0_1_4__affine-names/README.md)), the shape and determinant dials of the plane law ([conics](../../2__shapes/2_4_1__conics/README.md), [shape-dial-survey](../../2__shapes/2_2_5__shape-dial-survey/README.md), [height-flow](../../1__dials/1_7_1__height-flow/README.md)), the polishing step ([polish-audit](../../9__reviews/9_3_7__polish-audit/README.md)), the rung ruler (hypernatural logarithm and Abel function), the two fingerprints ([parabolic-fingerprints](../../0__trunk/0_2_5__parabolic-fingerprints/README.md), [fractional-steps](../../0__trunk/0_2_4__fractional-steps/README.md)), the [Mathlib map](../../9__reviews/9_1_4__mathlib-map/README.md), and [hyperspheres and polar coordinates](../../2__shapes/2_1_3__hypersphere/README.md). Checks: `checks2.py`, **21/21 pass** (`checks2_output.txt`, `results2.json`).
+This second look uses the tools added to the repo since the first pass. The tools used: the design rule (base dials in, readings out, from [affine-names](../../0__trunk/0_1_4__affine-names/README.md)), the shape and determinant dials of the plane law ([conics](../../2__shapes/2_4_1__conics/README.md), [shape-dial-survey](../../2__shapes/2_2_5__shape-dial-survey/README.md), [height-flow](../../1__dials/1_7_1__height-flow/README.md)), the polishing step ([polish-audit](../../9__reviews/9_3_7__polish-audit/README.md)), the rung ruler (hypernatural logarithm and Abel function), the two fingerprints ([parabolic-fingerprints](../../0__trunk/0_2_5__parabolic-fingerprints/README.md), [fractional-steps](../../0__trunk/0_2_4__fractional-steps/README.md)), the [Mathlib map](../../9__reviews/9_1_4__mathlib-map/README.md), and [hyperspheres and polar coordinates](../../2__shapes/2_1_3__hypersphere/README.md). Checks: `checks2.py`, **21/21 pass** (`checks2_output.txt`, `results2.json`).
 
 ### 7.1 Design-rule audit of the first pass
 
@@ -133,7 +133,7 @@ Brennan asked to look again "and use the new tools that we have added since this
 
 *Figure n10. Residue (= ρ) across, horn-map size up (log scale), values from parabolic-fingerprints. The purple line is every map that sits in a continuous flow.*
 
-- **E has horn size 64.153 and no continuous flow** (fractional-steps). Its iterates share one Fatou coordinate, so a whole-number change of clock keeps the horn non-zero (standard reasoning, not recomputed here; sympy is not installed in this session).
+- **E has horn size 64.153 and no continuous flow** (fractional-steps). Its iterates share one Fatou coordinate, so a whole-number change of clock keeps the horn non-zero (standard reasoning, not recomputed here; sympy was not installed where this was run).
 - **If gravity's β were an analytic flow**, its time-r map would sit on the purple line for every r, so **no clock could make E match it, even if the residues agreed**. This is a second, independent reason the comparison is not a test. Caveat: perturbative β series diverge, so "analytic" is an assumption, not a fact.
 
 ### 7.6 The Mathlib map, polar coordinates and hyperspheres
@@ -200,7 +200,7 @@ g\* = 12π/23 = 1.639092; θ = 23/11 = 2.090909; B1 = −11/(3π); B2 = 1/(12π)
 
 ## Sources
 
-Checked by fetch or search this session:
+Checked by fetch or search for this page:
 - T. Jacobson, *Thermodynamics of spacetime: the Einstein equation of state*, PRL 75, 1260 (1995), gr-qc/9504004 (G = 1/(4ħη); η not computed).
 - M. Visser, *Sakharov's induced gravity: a modern perspective*, Mod. Phys. Lett. A 17, 977 (2002), gr-qc/0204062 (eq. 21).
 - G. Chirco, C. Eling, S. Liberati, *The universal viscosity to entropy density ratio from entanglement*, arXiv 1005.0475 (2010).
@@ -208,4 +208,4 @@ Checked by fetch or search this session:
 - I. Bredberg, C. Keeler, V. Lysov, A. Strominger, *From Navier–Stokes to Einstein*, JHEP 07 (2012) 146, arXiv 1101.2451.
 - Membrane-paradigm η = 1/(16πG) and η/s = 1/(4π): as quoted in arXiv 0809.3808 and 1005.0475 (KSS original not fetched).
 
-From the parent pages: Bonanno–Reuter, hep-th/0002196; Aida–Kitazawa, hep-th/9609077 (eq. 4.18); Litim, hep-th/0312114; Curtright–Zachos, arXiv 1010.5174. Standard, not fetched this session: Dvali (species scale, 2007), Kolmogorov (critical survival), Richards (1959), Écalle and Voronin (parabolic germs: iterative residue, Fatou coordinates, horn maps). Section 7 also draws on the repo pages it links.
+From the parent pages: Bonanno–Reuter, hep-th/0002196; Aida–Kitazawa, hep-th/9609077 (eq. 4.18); Litim, hep-th/0312114; Curtright–Zachos, arXiv 1010.5174. Standard, not fetched for this page: Dvali (species scale, 2007), Kolmogorov (critical survival), Richards (1959), Écalle and Voronin (parabolic germs: iterative residue, Fatou coordinates, horn maps). Section 7 also draws on the repo pages it links.

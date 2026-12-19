@@ -4,8 +4,8 @@
 
 ## What this is
 
-Step 2 of the five steps toward integrals and Gamma in Root Composition Language (Brennan, Dec 13, 2026: "Yes build
-those 5 steps"): areas add, scale, keep order, and split at any point. Status: working. Parent:
+Step 2 of the five steps toward integrals and Gamma in Root Composition Language
+(plan set Dec 13, 2026): areas add, scale, keep order, and split at any point. Status: working. Parent:
 [9.2.5.4 Limits](../README.md); builds on [9.2.5.4.14 The integral](../9_2_5_4_14__integral/README.md). Lean:
 [`Lean_9_2_5_4_15__IntegralRules.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_15__IntegralRules.lean),
 core Lean only, no `sorry`.
@@ -24,7 +24,7 @@ slope is bounded). Letting j grow, the split holds exactly. One argument for eve
 
 Until Dec 18, 2026 the split used that a, b and c are fractions, so both lengths are whole numbers of 1/D for one D,
 and one grid has an edge exactly at b (`exists_common_grid`, on core's `Rat`). The grid edge near b replaced it (the
-unused grid fact was deleted on Brennan's yes, Dec 18, 2026), so the whole page holds in any ordered field with whole numbers above every element (our fractions of
+unused grid fact was deleted on review, Dec 18, 2026), so the whole page holds in any ordered field with whole numbers above every element (our fractions of
 page 9.2.5.7, or core's `Rat`) and is proved without `Classical.choice` (docs/CHOICE-FREE.md).
 
 ## What is proved

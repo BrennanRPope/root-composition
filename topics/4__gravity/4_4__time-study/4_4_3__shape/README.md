@@ -2,12 +2,12 @@
 
 **Tree [4.4.3-O](../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study
 
-**Not versioned, not proved in Lean, not pushed.** Follows `../4_4_5__twist/`. Brennan: "Derive the shape" (the four-leaf:
+**Not versioned, not proved in Lean.** Follows `../4_4_5__twist/`. Task: derive the shape (the four-leaf:
 across the direction of travel, and balanced), without the field equations.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **7 of 7 pass** (symbolic, under a minute).
 Numbers in [`results.json`](results.json). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/) sh1 to sh3. Hashes: [`SHA256SUMS`](SHA256SUMS).
-Colour key: **green = known, blue = check, magenta = his chain inputs or reading, orange = the missing input.**
+Colour key: **green = known, blue = check, magenta = the chain inputs or reading, orange = the missing input.**
 
 ## The result first
 
@@ -62,4 +62,4 @@ changes at every place.*
 | Plane-wave curvature: spin 2 (null, type N) plus null matter | known | Pirani 1957; Petrov 1954; null dust |
 | Ricci(u,u) = 0 for every observer is the vacuum equation; "a ball of free particles keeps its volume" | known | Baez–Bunn 2005 |
 | Harmonic = mean-value (each place = average of its neighbours) | known | Gauss; discrete Laplace |
-| Reading "balanced" as the rest state of the neighbour chain, and the chain's speed limit as the main cut | **new here** (a reading; not lit-checked) | Brennan's chain hunch, tested here |
+| Reading "balanced" as the rest state of the neighbour chain, and the chain's speed limit as the main cut | **new here** (a reading; not lit-checked) | the chain hunch, tested here |

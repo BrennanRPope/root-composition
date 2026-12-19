@@ -2,9 +2,9 @@
 
 **Tree [0.4.5-O](../../../docs/TREE.md)** · open · 0 Trunk: the operation › 0.4 The landscape of fused laws · follows [0.4.4](../0_4_4__operation-at-levels/README.md) · names: [collisions](../../../docs/NAMING-COLLISIONS.md)
 
-Brennan, Nov 30, on a call: "I need to adapt the law to all of these families, not just one." The families are the simple
-Lie algebras: A, B, C, D (unitary, odd and even rotations, symplectic) and the five exceptionals G2, F4, E6, E7, E8. Then,
-in the chat: "Can you look for existing work on this exact problem? Because it feels like maybe we're retreading old ground."
+Question: can the operation be adapted to all of the simple Lie families, not just one? The families are the simple
+Lie algebras: A, B, C, D (unitary, odd and even rotations, symplectic) and the five exceptionals G2, F4, E6, E7, E8. The
+first step is to look for existing work on this exact problem, in case it retreads old ground.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **20 of 20 pass** (under a second; numpy).
 
@@ -75,7 +75,7 @@ bounds the operation.
   plane table and finds G2 as their 14-dimensional derivation algebra.
 - The classification claims (which groups take Cayley) are the cited authors' theorems, read from their abstracts and
   pages; we did not re-prove them. The exceptional case is inferred from Lu and Ye's "only" list, and our G2 check agrees.
-- "Not found in print" rests on one search session (arXiv, web), Nov 30, 2026.
+- "Not found in print" rests on one search (arXiv, web), Nov 30, 2026.
 
 ## Known vs new
 

@@ -12,9 +12,9 @@ proof, written in moves. Status: working. Parent: [9.2.5.3 Proof golf](../README
 [`Lean_9_2_5_3_3__GolfCRT.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_3_3__GolfCRT.lean),
 core Lean only, no `sorry`. Pictures: [`figures.py`](figures.py).
 
-*Dec 12, 2026 (move set 2.0, Brennan: "Drop those that you choose"):* the candidate yield lone step witness was dropped as a copy (Mathlib's `Nat.chineseRemainder`); its lemma is now `exists_modEq_one_zero_of_coprime`. See [MOVES-VS-MATHLIB.md](../../../../../docs/MOVES-VS-MATHLIB.md). The story below keeps the names it had when written.
+*Dec 12, 2026 (move set 2.0, copies of existing Lean or Mathlib facts dropped on review):* the candidate yield lone step witness was dropped as a copy (Mathlib's `Nat.chineseRemainder`); its lemma is now `exists_modEq_one_zero_of_coprime`. See [MOVES-VS-MATHLIB.md](../../../../../docs/MOVES-VS-MATHLIB.md). The story below keeps the names it had when written.
 
-*Dec 11, 2026.* Brennan, picking the next hole: "Chinese remainder".
+*Dec 11, 2026.* The next hole: the Chinese remainder theorem.
 
 **The result.** 11 lines and one new candidate move, **yield lone step witness**: a number that steps one notch on one turn
 and makes only whole turns on the other. Two lone steps reach every place together, and the meeting is unique
@@ -81,8 +81,8 @@ lines left out. Bezout's identity and the coprime product rule come from core Le
 
 ## New candidate move
 
-Recorded with a use count on the register (`Lean_9_2_5__MoveExamples.lean`); not promoted (Brennan, Dec 10: never at
-zero uses, and only "if we feel like it's strong enough").
+Recorded with a use count on the register (`Lean_9_2_5__MoveExamples.lean`); not promoted (promotion rule, Dec 10: never at
+zero uses, and only once the move is strong enough).
 
 - **yield lone step witness** (`yield_lone_step_witness`): for m and n sharing no factor, there is e with e ≡ 1 mod m and e ≡ 0 mod n.
   Turn reading: one notch on one turn, whole turns on the other. SQL reading: a row that matches the first key and

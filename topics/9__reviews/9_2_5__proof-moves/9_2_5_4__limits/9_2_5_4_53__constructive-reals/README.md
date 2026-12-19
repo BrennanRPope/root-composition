@@ -7,20 +7,19 @@
 Constructive reals: brackets that are equal (≈) glued into one number, so numbers are a commutative ring with plain `=`, and complex
 numbers whose parts are numbers come for free from the library's one complex record. This is the groundwork for
 rungs 8 to 10 of the bound ladder toward Lee–Yang ([docs/LEE-YANG-BOUNDS.md](../../../../../docs/LEE-YANG-BOUNDS.md)),
-which need complex numbers on paths. Brennan's pick (Dec 17, 2026): glue equal brackets first, "the one that's
-better later". Status: working. Parent: [9.2.5.4 Limits](../README.md). Lean:
+which need complex numbers on paths. Choice of Dec 17, 2026: glue equal brackets first, the option that is
+better in the long run. Status: working. Parent: [9.2.5.4 Limits](../README.md). Lean:
 [`Lean_9_2_5_4_53__BracketConstructiveReals.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_53__BracketConstructiveReals.lean),
 core Lean only, no `sorry`, no real-number type.
 
-**The name.** Brennan, Dec 17, 2026: "maybe right now they're computable reals, but then our target, our goal is
-constructive reals." They were "glued numbers" when they were built, "composable reals" for an afternoon and computable
+**The name.** The goal (Dec 17, 2026) is constructive reals, even while the numbers are only computable. They were "glued numbers" when they were built, "composable reals" for an afternoon and computable
 reals for a day, since every definition here computes (fraction bounds to any step, `#eval`). Constructive needs every
 definition and proof about these numbers to be free of `Classical.choice`, checked on every build
 ([docs/CHOICE-FREE.md](../../../../../docs/CHOICE-FREE.md)). On Dec 18, 2026 the page reached that: the type takes its
 fractions from any ordered field, `BracketConstructiveReal α`, and every definition and proof on the page, the ring
 instance included, reaches only `propext` and `Quot.sound`. Built on the choice-free fractions of page
 [9.2.5.7](../../9_2_5_7__fractions/README.md) nothing reaches choice; on core Lean's `Rat`
-(`BracketConstructiveReal Rat`) only core's own fraction arithmetic still does. Brennan said "Rename" the same day.
+(`BracketConstructiveReal Rat`) only core's own fraction arithmetic still does. The type was renamed the same day.
 The Lean type is `BracketConstructiveReal` (tactic `bracket_constructive_real_ring`; was `BracketComputableReal`),
 with `Bracket` in front so it never reads as Alex Meiburg's ComputableReal package (`Computableℝ`), the same quotient
 built on Mathlib's real numbers, which the no-reals check forbids, so it is credited, not used. Coq's CoRN is the main
@@ -52,7 +51,7 @@ among them, works over numbers without carrying equality proofs by hand.
 
 ## Cleanups made on the way
 
-Brennan's standing rule (Dec 17, 2026): refactor as soon as we notice, and take every chance to centralize.
+Project rule (Dec 17, 2026): refactor as soon as a chance is noticed, and take every chance to centralize.
 
 - **One tactic for identities of numbers.** `bracket_ring` lived on the Γ page (9.2.5.4.34) and a second copy with
   scalings, `bracket_ring_scaled`, on the Stirling page (9.2.5.4.42). Both are now one `bracket_ring` (scalings

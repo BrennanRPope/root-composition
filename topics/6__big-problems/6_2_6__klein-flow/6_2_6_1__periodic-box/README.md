@@ -4,8 +4,7 @@
 
 > **Names:** some words or symbols on this page (wall, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Nov 27, 2026. Asked for by Brennan, after the Klein bottle flow (`../README.md`): "Let's look at Clay's periodic box and see if it is something we can dial our way to", then "If so, maybe we can transform ours from the working space" and
-"Does that make sense to you?"
+Nov 27, 2026. Follows the Klein bottle flow (`../README.md`). Question: can a dial take us from the Klein bottle to Clay's periodic box, and if so, can our results be carried over from the working space?
 
 Checks: `checks.py` → `checks_output.txt` (**11 of 11 pass**, numpy and scipy, about 12 minutes). Runs: `wall.py` (height scan), `wall.py … joint` (same 2D
 flow on both gluings), `classes.py` (which disturbances grow). Pictures: `fig_concept.py`, `fig_scan.py`,
