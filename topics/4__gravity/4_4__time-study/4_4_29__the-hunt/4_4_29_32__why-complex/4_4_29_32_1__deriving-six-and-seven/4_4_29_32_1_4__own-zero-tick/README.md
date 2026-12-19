@@ -15,7 +15,9 @@ counting by members, and round 11 does the same for the form of a reading, all b
 (Dec 18, 2026); that piece is now read into axiom 3a; round 12 checks it on every dial: it holds
 when readings count the dial's steps; round 16 finds axiom 3b's direction (toward, not away) follows from a floor
 on the tick's kept quantity, which also fixes the strength at 1 on whole numbers (Dec 18, 2026); round 17 finds that
-at that strength the floor leaves no room for a mass on whole numbers (Dec 19, 2026).**
+at that strength the floor leaves no room for a mass on whole numbers (Dec 19, 2026); round 18 finds a turn at the
+corner between the wave's two parts the better path to a mass, at the cost of reading the parts' zero as a common turn
+(Dec 19, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -630,6 +632,77 @@ space (the strength a fraction n < 1, so steps are counted in a smaller unit) le
 (core results 2.13 to 2.15), and its spring is a turn rather than a pull, which this round has not tested. Both are
 open; neither is assumed here.
 
+## Round 18: two ways to make room for a mass (Dec 19, 2026)
+
+The question: round 17 found the floor's window shut at strength 1, so no mass fits on whole numbers. Two ways to open
+it were tried side by side, each changing one assumption: a turn at the corner between the two parts of the wave, and
+a tick finer in time than in space. Which gives a path to a mass with the fewest new assumptions and no tuned number?
+
+**Result. The turn at the corner is the better path. It keeps everything already derived: the floor holds for every
+turn with no window (`cornerTurn_keeps`), the strength stays 1, nothing moves faster than one cell per tick, and the
+uniform part is a clock at rest, which is a mass (`corner_uniform_turn`). It is the checkerboard picture of a massive
+particle (Feynman's checkerboard, known physics). Its cost is one assumption: the two parts' zero is a common turn, not
+a common shift (`cornerTurn_breaks_shift`). The finer tick does worse: even with a finer tick, light at one cell per
+tick leaves no mass (`light_speed_one_no_mass`), so a mass needs light slower than the grid, plus a chosen tick size
+and a chosen spring. Open on both: on whole numbers the corner turn is none or a quarter (`whole_turn_cases`), and a
+quarter turn freezes everything (`quarter_turn_frozen`), so a finite mass needs a fractional turn such as 3-4-5,
+whose size nothing here picks yet.**
+
+![Left: a part with no turn runs straight at one cell per tick; with a turn at the corner it sometimes reverses.
+Middle: frequency against wavenumber for the corner turn: no turn has no gap (no mass), the 3-4-5 turn has a gap (a
+mass), and a quarter turn is flat (frozen). Right: the finer tick, two times finer: room for a mass only where light
+is slower than one cell per tick, and none at one cell per tick](figures/two_ways.png)
+
+**The corner turn.**
+
+58. **The wave is two parts.** At strength 1 the wave is exactly a part moving left and a part moving right, one cell
+    per tick (`magic_step`); with no turn, the two-part step gives back the strength-1 tick on their sum
+    (`noTurn_is_magic`).
+    *Equation:* x(i, t) = f(i − t) + g(i + t). *Picture:* two strands crossing on the checkerboard at 45°.
+59. **A turn at the corner.** Each tick, turn the pair (left part, right part) at each place by (a, b) before it
+    moves (`cornerStep`). A part may then reverse, so it drifts slower than light on average, but no step is longer
+    than one cell.
+    *Equation:* L'(i) = a·L(i+1) − b·R(i+1), R'(i) = b·L(i−1) + a·R(i−1). *Picture:* a path on the checkerboard
+    that sometimes turns the corner.
+60. **No window needed.** A turn keeps L² + R² at every place (`cornerTurn_keeps`), so the kept quantity is a sum of
+    squares and has a floor for every turn. This is where it beats round 17: the mass doesn't compete with light for
+    the floor's window.
+    *Equation:* (aL − bR)² + (bL + aR)² = (a² + b²)(L² + R²). *Picture:* a turn moves a point round a circle
+    without changing its radius.
+61. **A clock at rest.** If both parts are the same all along the line, a tick only turns the pair in place
+    (`corner_uniform_turn`): a rate at rest, which is a rest energy.
+62. **Whole numbers allow only none or a quarter.** a² + b² = 1 on whole numbers leaves a = 0 or b = 0
+    (`whole_turn_cases`). No turn is massless; a quarter turn brings every part back to its own place, sign flipped,
+    every two ticks (`quarter_turn_frozen`), so nothing moves at all.
+    *Picture:* the circle has only four whole-number points.
+
+**The miss for the corner turn.** The turn needs the two parts' zero to be a common turn: moving both parts' zero up
+by 1 and then turning gives −1 where the shifted result is +1 (`cornerTurn_breaks_shift`). This is the same as round
+17's lesson in another form: a shared shift forbids a mass, a shared turn allows one. Axiom 2's "a turn and a size
+together" points this way, but which zero the two parts share is the assumption this path adds. And a finite mass
+needs a fractional turn, like (3/5, 4/5) from the 3-4-5 triangle, which fractions hold exactly; nothing here picks its
+size, so it would be a chosen number until something does.
+
+**The finer tick.**
+
+63. **The window with a finer tick.** With a tick q times finer, the kept quantity is q²·(a² + b²) − C·a·b
+    (`scaledKept_kept`), with a floor exactly when −2q² ≤ C ≤ 2q² (`scaledKept_floor_iff`). With a pull of strength
+    p/q² and a kind spring m/q², the window is 0 ≤ m ≤ 4q² and 0 ≤ 4p + m ≤ 4q² (`finer_tick_window`).
+64. **Light at one cell per tick still shuts it.** If light still moves one cell per tick (p = q²), m = 0 for every q
+    (`light_speed_one_no_mass`). A mass needs light slower than one cell per tick, and both the tick size q and the
+    spring m are chosen.
+
+**Comparison.**
+
+| Path | Keeps strength 1 | New assumption | Chosen numbers | Floor |
+|---|---|---|---|---|
+| Turn at the corner | yes | the parts' zero is a common turn | the turn's size, for a finite mass | holds for every turn |
+| Finer tick | no, light slower than the grid | a second kind moving alike, a finer tick | the tick size and the spring | a window shared with light |
+
+**What it could become.** The corner turn's open number is the turn's size. Something already in the theory might
+pick it: a turn that is a whole number of the dial's own steps, or a turn tied to a held count round a loop
+(`ClockSync.loop_invariant`). Until then the path gives the form of a mass, a rate at rest, and not its value.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -687,6 +760,9 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
 - Section Q: whole numbers on dial 0; two values at each place (two kinds, or two parts of one value), each pulled by
   round 8's form along the line and by a spring μ toward the other at the same place; the uniform and checkerboard
   patterns only; the floor (axiom 3c). Fractional strengths are checked numerically only (the figure).
+- Section R: whole numbers; the wave's two parts as left and right movers; a turn (a, b) applied at each place each
+  tick; the parts' zero read as a common turn (not derived); the finer tick read as a scaled recurrence with D = q²;
+  the checkerboard and uniform patterns only. Fractional turns and the dispersion curves are checked numerically only.
 - Modelling readings: a pull on a cell is its meeting with its neighbours' displacements, built by the operation
   (round 2); a frame's history entries share the frame's zero (axiom 2 on a record, as in C120); the frame's
   zero of rate is its own too (axiom 2 on the step); a tick reads only the last two entries (C113).
@@ -735,16 +811,25 @@ checkerboard gap, and that on whole numbers the floor pins the strength at the m
 shift symmetry keeps a field massless (Goldstone), a coupling between two fields gives their relative mode a mass
 (the Klein–Gordon gap), and the leapfrog stability window (CFL). Ours: that axiom 2's own zero allows exactly the
 coupling between kinds, and that on whole numbers at strength 1 the floor shuts the window, so no mass fits.
+Known (round 18): Feynman's checkerboard for the Dirac equation in one dimension (Feynman and Hibbs 1965) and the
+discrete-time quantum walk with a mass from its coin (Bialynicki-Birula 1994; Meyer 1996); a global phase symmetry
+allows a mass where a shift symmetry forbids it (standard). Ours: reaching the checkerboard from the derived
+strength-1 wave, the core-Lean proofs that whole-number turns are none or a quarter and that a quarter turn freezes,
+and the comparison with the finer tick.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py). Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py), [figure_two_ways.py](figure_two_ways.py). Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
 
 - L. Verlet, "Computer experiments on classical fluids", Phys. Rev. 159 (1967) 98.
+- R. P. Feynman and A. R. Hibbs, *Quantum Mechanics and Path Integrals*, McGraw-Hill (1965), problem 2-6.
+- I. Bialynicki-Birula, "Weyl, Dirac, and Maxwell equations on a lattice as unitary cellular automata", Phys. Rev. D
+  49 (1994) 6920.
+- D. A. Meyer, "From quantum cellular automata to quantum lattice gases", J. Stat. Phys. 85 (1996) 551.
 - Y. Kuramoto, "Self-entrainment of a population of coupled non-linear oscillators", Lecture Notes in Physics 39 (1975) 420.
 - P. Jordan and J. von Neumann, "On inner products in linear, metric spaces", Ann. of Math. 36 (1935) 719.
 - A. M. Gleason, "Measures on the closed subspaces of a Hilbert space", J. Math. Mech. 6 (1957) 885.
