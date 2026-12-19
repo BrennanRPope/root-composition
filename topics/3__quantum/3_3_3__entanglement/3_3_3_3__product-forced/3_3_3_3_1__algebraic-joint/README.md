@@ -9,7 +9,7 @@
 
 **Result. "No tear at the wall" does not follow from the operation, and no choice of frame or chart supplies it; but it
 can be swapped for a purely algebraic reading, and with that reading adding follows for cells of every size, in Lean.**
-Round 4 of [3.3.3.3](../README.md) left flagged axiom 7 resting on one reading: a cell's copy in the joint has no tear
+Round 4 of [3.3.3.3](../README.md) left axiom 7, now core results 2.13 to 2.15, resting on one reading: a cell's copy in the joint has no tear
 at the wall. This page settles three things about it. (1) It is independent: a placement that multiplies, keeps numbers,
 keeps every value and sends the wall to a wall still fails to add, because it tears at the wall (Lean, on integer cells;
 checked on real and complex ones). (2) Frames and charts don't help: any change of frame that respects the operation
@@ -24,7 +24,7 @@ the flat one (Lean). So axiom 7's flag stays, but the one reading
 it rests on can now be said in algebra, and the step from it to adding is proved, where round 4's step was cited
 representation theory checked only for 2 × 2 cells. **Lead: worth following.** It turns the last gap in the tensor
 product into an algebraic statement about how the joint is built, the same kind of statement ("only the operation's own
-moves") that flagged axiom 6 already reduces to (C104).
+moves") that axiom 6, now core result 2.11, already reduces to (C104).
 
 ## The journey
 

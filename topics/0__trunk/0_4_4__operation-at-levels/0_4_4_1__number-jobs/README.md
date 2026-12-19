@@ -57,7 +57,7 @@ flagged axiom or a hand-built piece), **unproven** (used, not proved here).
 | Octonions | the operation runs on them and groups two at a time; the last exceptional Jordan home (Albert algebra); outside it, 9 + 1 directions (G3 in 0.4.4) and Hopf invariant one (7.3.1) | 0.4.4 N1; 0.4.4.2 (doubling: they lose grouping because quaternions don't commute) | only two values meet at a time | bound, proved (`no_grouped_home`, `Doubling.oc_alt_left`, `Doubling.oc_not_assoc'`); as cell values they would need axiom 7 loosened |
 | Sedenions | extra walls: two values off the wall compose onto it, both at its real level | 0.4.4 N3; 0.4.4.2 | never inside the operation | proved (`Doubling.se_zero_divisor`, `se_zero_divisor_imaginary`) |
 | Tropical | the coldest view: sums become max or min | 9.3.2 (Maslov dequantization: ∘ₖ with a + b + 1/k is a semiring at every k); 8.3.4 (Liebig's law of the minimum); 3.4.1 | only the biggest term matters | derived for tropical integers: proved in Lean on 0.4.4.6 (Dec 15, 2026: the operation is a tropical line with its corner at the wall), with valuations in place of Maslov's limit (credit: Maslov, Litvinov) |
-| p-adic | graininess and divisibility; values that wrap round | 2.5 §4 (height of the formal group, Lubin–Tate); 1.1.5 (ping-pong valuations) | divisibility by a prime is the question | unproven here; axiom 6 says values don't wrap round, so mod-p values sit outside it |
+| p-adic | graininess and divisibility; values that wrap round | 2.5 ,4 (height of the formal group, Lubin–Tate); 1.1.5 (ping-pong valuations) | divisibility by a prime is the question | unproven here; axiom 6 says values don't wrap round, so mod-p values sit outside it |
 | Surreal | ordered infinities and infinitesimals | 0.2.3 (rung shape table), 0.3.5 (hyperexponentials in print) | you need sizes beyond every real | unproven, cited only; the dual unit is the operation's cheaper infinitesimal |
 
 ## The workflow step
@@ -117,7 +117,7 @@ Worked examples, all from results we already have:
 - **Section B** (`*_in_join`, `space_i`) works in 4.4.20.1's join on pairs of Gaussian rationals. As math the join's
   four maps are witnesses, written out by hand and built from fractions, so the slices are derived from axiom 1
   (relabelled Dec 17, 2026, when the math and physics readings were split; until then this said "partly derived"). Reading the slices as
-  physics (the mass turn as a cell's mass, the join as space's) rests on flagged axiom 6's reading and on the join not
+  physics (the mass turn as a cell's mass, the join as space's) rests on axiom 6's reading (now core result 2.11) and on the join not
   yet being derived from the tensor product (3.3.3.3) in Lean: that reading is the separate result *Number systems in
   physics* (C144, page 4.4.20.1), whose Lean file imports this one.
 - **Section C** (`oct_not_grouped`, `no_grouped_home`) uses the Cayley–Dickson product on integer octonions with k = 1;

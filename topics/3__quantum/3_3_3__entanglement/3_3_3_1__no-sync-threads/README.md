@@ -20,8 +20,8 @@
 
 ## What it means
 
-- **Derived, on conditions:** axiom 4's part (b), no trade or sync along a thread, follows from part (a) plus two things the theory already has: space 3D at large scales (observed) and one light cone (C47, through the flagged axioms 6 and 7 via C82). So part (b) need not be assumed separately.
-- **Still a patch:** part (a), that meetings leave threads at all, and part (c), that reading one end settles both. These are what make entanglement work (C72), and they are chosen to match it. The flag on axiom 4 should stay on for them. *Later (Dec 2, 19:19 UTC onward):* both follow from flagged axioms 6 and 7 ([3.3.3.2](../3_3_3_2__threads-from-products/README.md), C98).
+- **Derived, on conditions:** axiom 4's part (b), no trade or sync along a thread, follows from part (a) plus two things the theory already has: space 3D at large scales (observed) and one light cone (C47, through the axioms 6 and 7, now core results 2.11 and 2.13 to 2.15, via C82). So part (b) need not be assumed separately.
+- **Still a patch:** part (a), that meetings leave threads at all, and part (c), that reading one end settles both. These are what make entanglement work (C72), and they are chosen to match it. The flag on axiom 4 should stay on for them. *Later (Dec 2, 19:19 UTC onward):* both follow from axioms 6 and 7, now core results 2.11 and 2.13 to 2.15 ([3.3.3.2](../3_3_3_2__threads-from-products/README.md), C98).
 - **Not new as physics:** a link that carries nothing is exactly what no-signalling demands, and C73 already showed the light-cone half. What this page adds is the second, independent reason (3D space), and the step that the two together leave no room for partial sync.
 - **A proposal, not a change:** narrow axiom 4's flag so that only parts (a) and (c) are unproven. That waits for the maintainer's approval; this page changes no axiom and no core result.
 

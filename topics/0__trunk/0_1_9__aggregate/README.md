@@ -8,8 +8,8 @@
 **What this is.** The operation a ∘ₖ b = a + b + k·ab run down a whole list, the way SQL's SUM runs + down a column,
 on both dials, with a table of what one value of each dial attaches to (its grain). Lean:
 [lean-library/FusedAlgebra/Foundations/Lean_0_1_9__Aggregate.lean](../../../lean-library/FusedAlgebra/Foundations/Lean_0_1_9__Aggregate.lean);
-checks: [checks.py](checks.py) (saved output [checks_output.txt](checks_output.txt); "checks N" below is the N-th line). Status: working, a proposal on
-branch `claude/project-thread-ay2mzn`; built choice-free and real-free. Whether any of it joins the core is pending
+checks: [checks.py](checks.py) (saved output [checks_output.txt](checks_output.txt); "checks N" below is the N-th line). Status: working; on main and
+built choice-free and real-free. The proposal to put d into the operation itself is pending
 review by the maintainer. Parent: [0.1 Statement and axioms](../0_1_1__axioms/README.md); the inverse it uses is the
 [undo, 0.1.8](../0_1_8__undo/README.md); axioms are listed only in [docs/AXIOMS.md](../../../docs/AXIOMS.md).
 
@@ -246,7 +246,7 @@ On any commutative ring (fields only for the final division), choice-free:
 
 ## Known vs new
 
-- Known: free commutative monoids, free monoids and free magmas and their folds (bags, lists, trees); the quadratic algebra R[ε]/(ε² − k·ε + d) (Mathlib's `QuadraticAlgebra`), the rational (Möbius) formal
+- Known: free commutative monoids, free monoids and free magmas and their folds (bags, lists, trees); the quadratic algebra R[ε]/(ε² − k·ε + d) (Mathlib's `QuadraticAlgebra`), whose trace and norm of ε are the trace dial k and the determinant dial d and whose discriminant is k² − 4d; the sorting of those planes into complex, dual and split by the discriminant's sign, the Cayley–Klein classification of planes (Yaglom, *A Simple Non-Euclidean Geometry*; Harkin and Harkin 2004, generalized complex numbers); the Rodrigues (Gibbs) vector rule (u + v + u × v)/(1 − u·v) for composing rotations, which is the quaternion slice; the rational (Möbius) formal
   group law, homogeneous coordinates and the perspective divide, the multiplicative norm form (the
   Brahmagupta–Fibonacci identity in general form), the q-binomial count of inversions, and the classification of
   aggregate functions into distributive, algebraic and holistic (Gray et al., "Data cube", 1997), with PostgreSQL's

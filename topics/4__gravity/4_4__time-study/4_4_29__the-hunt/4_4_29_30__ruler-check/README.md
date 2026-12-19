@@ -135,7 +135,7 @@ energy and momentum kept (`source_kept`), the linear form of the Bianchi identit
 
 **What it could become.** Reciprocity is one piece, but it is the cost's own shape, not a fact about matter. It would
 be derived if axiom 3's pull (frames tend to agree) were shown to be going downhill on one cost, which is the same
-question that would retire flagged axiom 6 (a pull is a meeting). Reciprocity is also Newton's action equals
+question that would retire axiom 6, now core result 2.11 (a pull is a meeting). Reciprocity is also Newton's action equals
 reaction, so the Newton work's open rung (law 3 from meetings) is the same lead from the other side. The *kept* that
 redshift uses (round a loop, step 5) is a separate piece and is not covered by this.
 
