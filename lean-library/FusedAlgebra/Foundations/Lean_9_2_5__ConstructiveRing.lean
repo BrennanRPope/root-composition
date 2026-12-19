@@ -760,6 +760,15 @@ instance semiringAddAssociative {α : Type} [Lean.Grind.Semiring α] : Std.Assoc
 instance semiringAddCommutative {α : Type} [Lean.Grind.Semiring α] : Std.Commutative (α := α) (· + ·) :=
   ⟨Lean.Grind.Semiring.add_comm⟩
 
+/-- Addition in any `Lean.Grind` additive commutative monoid (an `IntModule`, a table of values) groups freely, so
+`constructive_ac` regroups sums there too. -/
+instance addCommMonoidAddAssociative {M : Type} [Lean.Grind.AddCommMonoid M] : Std.Associative (α := M) (· + ·) :=
+  ⟨Lean.Grind.AddCommMonoid.add_assoc⟩
+
+/-- Addition in any `Lean.Grind` additive commutative monoid commutes, so `constructive_ac` reorders sums there. -/
+instance addCommMonoidAddCommutative {M : Type} [Lean.Grind.AddCommMonoid M] : Std.Commutative (α := M) (· + ·) :=
+  ⟨Lean.Grind.AddCommMonoid.add_comm⟩
+
 /-- **constructive_ac**: close `lhs = rhs` when the two sides are equal up to grouping and order of one operation
 that has `Std.Associative` and `Std.Commutative` instances (the same interface as core's `ac_rfl`), and, when the
 operation also has a `Std.LawfulIdentity` instance, up to dropping copies of its unit; without choice. -/

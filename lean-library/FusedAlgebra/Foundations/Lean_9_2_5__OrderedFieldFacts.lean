@@ -90,6 +90,33 @@ theorem mul_left_comm (a b c : α) : a * (b * c) = b * (a * c) := by
 
 end CommSemiringFacts
 
+section AddGroupFacts
+variable {M : Type u} [AddCommGroup M]
+
+/-- Adding the same value on the left can be undone (in any additive group, such as an `IntModule`). -/
+theorem add_left_cancel_group {a x y : M} (h : a + x = a + y) : x = y := by
+  rw [← AddCommMonoid.zero_add x, ← AddCommGroup.neg_add_cancel a, AddCommMonoid.add_assoc, h,
+    ← AddCommMonoid.add_assoc, AddCommGroup.neg_add_cancel, AddCommMonoid.zero_add]
+
+/-- A sum that is zero makes the first value minus the second (in any additive group). -/
+theorem eq_neg_of_add_eq_zero_group {x y : M} (h : x + y = 0) : x = -y := by
+  rw [← AddCommMonoid.add_zero x, ← AddCommGroup.add_neg_cancel y, ← AddCommMonoid.add_assoc, h,
+    AddCommMonoid.zero_add]
+
+theorem neg_zero_group : -(0 : M) = 0 := (eq_neg_of_add_eq_zero_group (AddCommMonoid.add_zero (0 : M))).symm
+
+theorem neg_neg_group (a : M) : - -a = a := (eq_neg_of_add_eq_zero_group (AddCommGroup.add_neg_cancel a)).symm
+
+theorem neg_add_group (a b : M) : -(a + b) = -a + -b := by
+  apply Eq.symm; apply eq_neg_of_add_eq_zero_group
+  calc -a + -b + (a + b) = -a + (-b + (a + b)) := AddCommMonoid.add_assoc _ _ _
+    _ = -a + (-b + (b + a)) := by rw [AddCommMonoid.add_comm a b]
+    _ = -a + (-b + b + a) := by rw [← AddCommMonoid.add_assoc (-b) b a]
+    _ = -a + a := by rw [AddCommGroup.neg_add_cancel, AddCommMonoid.zero_add]
+    _ = 0 := AddCommGroup.neg_add_cancel a
+
+end AddGroupFacts
+
 section RingFacts
 variable {α : Type u} [Ring α]
 

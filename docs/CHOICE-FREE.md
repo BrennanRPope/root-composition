@@ -435,6 +435,14 @@ their checked versions are in the library.
   (substitute the square, then `constructive_ring`), and the ring's energy identity replaces `grind`. `idem_rat`, no
   longer about core fractions, is renamed `idempotent_zero_or_one`. Pulls 1 and 2 (which needs √2 not a fraction) stays
   on core fractions. 20 names came off (3761 to 3741).
+- **Dec 19, 2026: page 0.4.4.3 (the number recipe) without choice.** The table facts (the operation groups exactly when
+  its table does) need only an additive group, and are regrouped by `constructive_ac` (now also for any
+  `Lean.Grind.AddCommMonoid`) with a new cancel fact, `OrderedFieldFacts.add_left_cancel_group`, and group sign facts.
+  The units' tower (the Clifford systems) takes its scalars from any commutative ring and its values from an additive
+  group: core Lean's `IntModule` from a ring reaches choice, its `AddCommGroup` does not. The wall and Pell facts hold
+  in any ordered field. Only `root2_no_wall` (√2 not a fraction) stays on core fractions. 43 names came off (3741 to
+  3698). Found on the way: `constructive_ac` reads two sums as different when their `+` comes by different instance
+  paths; reading operations up to definitional equality would fix it.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

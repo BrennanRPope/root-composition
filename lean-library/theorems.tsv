@@ -2082,6 +2082,8 @@ FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.acJ
 FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.acList_append	
 FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.acRemove_sound	
 FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.acSameBag_sound	
+FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.addCommMonoidAddAssociative	
+FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.addCommMonoidAddCommutative	
 FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.allPos_append	propext
 FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.allPos_repeat	propext
 FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing	Moves.ConstructiveRing.eq_of_sub_eq_mul_sub	
@@ -2123,6 +2125,7 @@ FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.WholeNu
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.WholeNumbersUnbounded.le_wholeAbove	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.add_comm	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.add_le_add_right	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.add_left_cancel_group	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.add_left_comm	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.add_lt_add_right	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.add_mul	
@@ -2136,6 +2139,7 @@ FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.div_eq_
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.div_mul_cancel	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.eq_div_of_mul_eq	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.eq_neg_of_add_eq_zero	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.eq_neg_of_add_eq_zero_group	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.eq_of_mul_eq_one	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.eq_of_sub_eq_zero	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero	
@@ -2192,8 +2196,11 @@ FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.natCast
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.natCast_pow	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.ne_of_gt	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.neg_add	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.neg_add_group	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.neg_mul	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.neg_neg	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.neg_neg_group	
+FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.neg_zero_group	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.not_lt	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.ofNat_mul_nonneg	
 FusedAlgebra.Foundations.Lean_9_2_5__OrderedFieldFacts	OrderedFieldFacts.ofNat_mul_pos	
@@ -3354,24 +3361,24 @@ FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.add_mul
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.fl_add	
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.fl_fl	
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.fl_mul	
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.fl_neg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.fl_neg	
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.fl_one	
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.fl_sm	
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.fl_zero	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.fl_zero	
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.mul_add	
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.mul_assoc	
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.mul_neg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.mul_neg	
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.mul_one	
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.mul_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.neg_mul	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.mul_zero	
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.neg_mul	
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.one_mul	
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.sm_add	
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.sm_mul_l	
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.sm_mul_r	
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.sm_neg	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.sm_neg	
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.sm_sm	
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.sm_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.zero_mul	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.sm_zero	
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Laws.zero_mul	
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Pair.add_x	
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Pair.add_y	
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Pair.ext	
@@ -3387,36 +3394,36 @@ FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Pair.zero_y
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Pair.zs_x	
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Pair.zs_y	
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.Sys.laws	
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.T_zero_left	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.add_zero_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.additive_neg	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.additive_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.circ_assoc_iff	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.circ_comm_iff	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.circ_zero	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.cl_circ_groups	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.cl_groups	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.T_zero_left	
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.add_zero_zero	
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.additive_neg	
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.additive_zero	
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.circ_assoc_iff	propext
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.circ_comm_iff	propext
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.circ_zero	
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.cl_circ_groups	propext
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.cl_groups	propext
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.dial_groups_iff	
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.double_anticomm	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.double_comm_even	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.double_laws	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.double_unit_sq	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.geo_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.lift	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.new_unit_odd	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.old_mul	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.old_unit_stays	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.ordinary_wall	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.padic_inverse	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.padic_inverse_dvd	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.pell_gap	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.pell_step	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.qmul_is_cl	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.quaternions	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.double_anticomm	propext
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.double_comm_even	propext
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.double_laws	propext
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.double_unit_sq	propext
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.geo_mul	propext
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.lift	
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.new_unit_odd	propext
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.old_mul	propext
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.old_unit_stays	propext
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.ordinary_wall	propext
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.padic_inverse	propext
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.padic_inverse_dvd	propext
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.pell_gap	propext
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.pell_step	propext
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.qmul_is_cl	propext
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.quaternions	propext
 FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.root2_no_wall	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.size_zero_root	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.table_from_circ	propext, Classical.choice, Quot.sound
-FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.wall_iff	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.size_zero_root	propext
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.table_from_circ	propext
+FusedAlgebra.Topics.Lean_0_4_4_3__NumberRecipe	NumberRecipe.wall_iff	propext
 FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps	DiracSteps.bianchi	propext
 FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps	DiracSteps.face_ignores_own_zero	propext
 FusedAlgebra.Topics.Lean_0_4_4_4_1__DiracSteps	DiracSteps.groups_iff_closed_one	propext
