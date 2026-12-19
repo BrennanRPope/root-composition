@@ -8,4 +8,4 @@ The division-algebra checks of the hypersphere page: identities proved symbolica
 
 Status: follows its parent page, 2.1.3 (open). The write-up lives on the [parent page](../README.md); the saved output here is [`checks_div_output.txt`](checks_div_output.txt).
 
-This README is here so the folder can stand on its own as a section if it is ever split off (Brennan, Dec 10, 2026).
+This README is here so the folder can stand on its own as a section if it is ever split off.

@@ -50,7 +50,7 @@ The point of the picture: the theory is not a new foundation. It is a well-place
 
 ![Seven primary dials in the middle, derived dials drawn lighter on the left, thirty-six results on the right](figures/fig2-dial-map.png)
 
-*Figure 2. The seven primaries (from the [dial audit](../1_1_3__dial-audit/README.md)) are the hubs. Each hub carries its verdict from the audit: k, d, s, p and t are marked fundamental, r and q partly derived (Brennan, Nov 29: "clearly label them as fundamental or derived"). Derived dials are drawn
+*Figure 2. The seven primaries (from the [dial audit](../1_1_3__dial-audit/README.md)) are the hubs. Each hub carries its verdict from the audit: k, d, s, p and t are marked fundamental, r and q partly derived. Derived dials are drawn
 lighter on the left, each joined by dashed lines to the primaries it is built from, so work phrased in derived terms
 (curvature, Tsallis q, dimension, holonomy) still finds its neighbours. Solid lines join a dial to a result it drives;
 a dashed grey line means the result is labelled by a derived dial. Results are grouped by how much of the fused
@@ -58,7 +58,7 @@ operation they use. Squares are proved in Lean, filled circles are checked, open
 marks results not found in print in the write-up's own search; black marks a known result in our placement; grey marks
 known results.*
 
-**Primaries and derived dials on one map (Brennan, Nov 26: "Show both that way").** The map's job is finding
+**Primaries and derived dials on one map.** The map's job is finding
 neighbouring work, and other fields usually speak in derived terms: physicists say curvature, not k and d. So both are
 shown, the primaries as the axes and the derived dials lighter. The derived list is read from the one catalogue,
 [`../1_1_3__dial-audit/derived_dials.py`](../1_1_3__dial-audit/derived_dials.py) (table in

@@ -2065,7 +2065,7 @@ pokes out (orange). Right, a = 4 > p: leaves for good, as the race says.
   two-end centre past the first half-turn works for p up to about 2.7; the Gamma helix (the p = ∞ shape) works only from
   about p = 3.3 to 3.5 up; the corrected Gamma helix m̂·e^Z of "Toward a hand proof" works from about p = 2.5 up (0.94
   at 2.5, 0.47 at 4.5). So every p tested has a centre that works, with overlap near 2.5 to 2.7, but they hand off at a
-  number that names no change of shape. By Brennan's rule that isn't a proof yet.
+  number that names no change of shape. By the project's rule that isn't a proof yet.
 
 ![Which centre works where](figures/fig40-lee-yang-centres.png)
 
@@ -2077,7 +2077,7 @@ two-end centre is exact only for p < 4, so its point at 4.5 is not a real test.
   can't see the failures for a > p. (2) The whole transform's phase is not monotone (the corner gives a 1/s jump); the
   slope form's is, in every case a ≤ p tried on s ≤ 150, and it fails for a > p. (3) Pólya's convexity test on the
   kernel fails: the kernel is smooth at 0. (4) The dot test with the two-end split fails for p from about 2.7 to 4.
-- *The root cause (Brennan: "can we find a root cause?").* The two failures have different causes, and the hand-off
+- *The root cause.* The two failures have different causes, and the hand-off
   near p = 2.5 is where two unrelated error curves cross, not a change of shape ([`centre_cause.py`](centre_cause.py),
   Figure 41). (1) The two-end centre divides by the far piece B1, and B1 has zeros that reach the real line (at a = 2
   they close in as p rises toward 4; at p = 3.3, a = 3 one sits on it). So the dot test breaks the candidate move's own
@@ -2124,7 +2124,7 @@ the line the split works.
 - *Where this leaves the global rule.* Three splits, each tied to where the complex corner sits (below the line,
   above it, merging into 1). The failures now all have named causes, but the hand-offs still happen in overlap zones
   (about 2.1 to 2.7, and from about 2.5 up), not at single named points. Whether that counts as regions with a nameable
-  change of shape is Brennan's call.
+  change of shape is the maintainer's call.
 - *Known vs new.* Rotating a contour by a root of unity is classical; using the weight's 1/p-turn symmetry to write the
   corner's piece as the same transform at ws is a short computation we haven't seen for this integral (unsure).
 
@@ -2208,7 +2208,7 @@ flat at Im u = −πp/2, already handles large s, so it stays the path for the p
   (8/3 to 4). The good angle at x = 0 is straight up, Im u = −πp/2, which is where the Dec 10 ray turns flat.
 - *What it means for the plan.* The proof keeps the Dec 10 ray and chain. Its size-only bound is 0.59 at p = 4, so there
   is room; the work is to tighten the chain's one-step bounds so the joined total closes from p = 4 instead of p = 8
-  (quadrature) or p = 300 (one formula). The half-turn bound covers 1 < p ≤ 4 (Brennan, Dec 11: "let's go ahead and go to p equals 4").
+  (quadrature) or p = 300 (one formula). The half-turn bound covers 1 < p ≤ 4.
 
 **The Kummer leash (Dec 11).** After the Mathlib side gained Rouché's theorem (page 9.1.4, `ArgPrinciple.lean`),
 Brennan said "Test it" to checking whether the real transform stays close to a Kummer model, the comparison whose
@@ -2762,7 +2762,7 @@ for zero-free regions is a standard technique. The slope-matched Kummer model an
 
 ### N3, composition count. Does composing explain the a ≤ p cutoff? Partly
 
-*Added to main Dec 14, 2026 (Brennan: "Add the Lee–Yang check"); the work is from Dec 8. The wall test below came the
+*Added to main Dec 14, 2026; the work is from Dec 8. The wall test below came the
 next day and goes further: it pulls rim order apart from the composition count and finds rim order is what sets the
 cutoff. This section stays as the first, partial answer.*
 

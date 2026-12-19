@@ -55,7 +55,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 
 ### The undo, and decomposing without choices
 
-- *His words (Dec 18, 2026, on a call):* "I had the undo in my theory originally when I was first looking at this a
+- *His words (Dec 18, 2026):* "I had the undo in my theory originally when I was first looking at this a
   couple decades ago. And I had trouble figuring out the best way to do it." "I was able to compose things ...
   deterministically, but whenever I went to go decompose them, then I had to choose different ways to do it. Or else
   it wasn't really interoperable." And: "whenever you have vector you have like the dot product and this other kinds
@@ -278,7 +278,7 @@ the idea was already in print, so that nobody reads a match with the literature 
   ([9.2.5](../topics/9__reviews/9_2_5__proof-moves/README.md), round two).
 - *How it came out:* **right.** The twist t·h·k only appears when differences are taken with plus and minus; it
   measures how far composing is from adding, which is k. The miss became an explanation, not a missing move.
-- *What followed (his words, 20:31 UTC):* "So let's not be too eager to find limitation of the moves"; "Before we
+- *What followed:* "So let's not be too eager to find limitation of the moves"; "Before we
   call something a limitation, I want to ensure we have done our due diligence." Page 9.2.5 now calls nothing a
   limit until it has been tried against the other tools.
 - *Known math:* standard. In a commutative group the mixed difference taken in the group is trivial; the twist is
@@ -296,7 +296,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *How it came out:* **right here.** With carry the proof is two steps, the same count as the original. The other
   rewrite (the turn) was already shorter, three lines to two. The log was the wrong tool: it fails at the wall
   (slope 0 at p = 1), so it would add a case split. Reasoned from Mathlib's statements, not built.
-  Round two (Dec 9, after his yes to more): six trunk proofs; one got shorter (the field lens, four lines to one,
+  Round two (Dec 9, after the maintainer's approval to more): six trunk proofs; one got shorter (the field lens, four lines to one,
   through a new **absorb** move), three came out the same length, and two had no move (the twist and a three-way
   expansion), kept as misses.
 - *Known math:* carry is the homomorphism property applied to a whole chain; standard.
@@ -561,7 +561,7 @@ the idea was already in print, so that nobody reads a match with the literature 
 - *Came out:* **partly.** The octonions do fit as a level the operation runs on: the lift holds, sizes multiply and
   the operation groups two at a time. They don't fit as cell values under axiom 7 as written, because full grouping
   fails, and doubling shows exactly why (a doubled level groups only if the level below commutes; quaternions don't).
-  Letting them in would mean loosening axiom 7 to meetings of two, which is his call. The octonions are also the last
+  Letting them in would mean loosening axiom 7 to meetings of two, which is the maintainer's call. The octonions are also the last
   level with an exceptional Jordan (quantum) home, the 3×3 Albert algebra. Sedenion zero divisors line up with the
   wall's real level, not with a light cone.
 - *Known math:* the doubling ladder, Artin's theorem, the Albert algebra and pure imaginary sedenion zero divisors are
@@ -1124,7 +1124,7 @@ the stretch come free from clock sync?**
   sharpened "requires stretchiness". A spring pulled longer never curves space (moving points is only relabelling flat
   space; Saint-Venant 1864, Lean), so the stretch gravity needs is the other kind: rest lengths that change, like a
   plate warmed unevenly. One added rule, a slow clock's cell is stretched by the same factor, gives the full light
-  bending and Mercury; it is a forced fit, waiting on his yes. *Known:* Saint-Venant, Kröner's defect theory, the
+  bending and Mercury; it is a forced fit, waiting with the maintainer's approval. *Known:* Saint-Venant, Kröner's defect theory, the
   exponential metric (Yilmaz 1958).
 
 **A black hole as a tangle pulling in the universe's slack**
@@ -1369,7 +1369,7 @@ just all the coils lining up in the same direction"**
   probability and information". He asked for a brainstorm of 100 candidates before any test ("any connection at all
   ... gets logged").
 - *Tried:* two checks (fine-grained counting of equal-weight branches, and the Landauer cost of a record) were written
-  and parked on his word; the brainstorm became the hunt (4.4.29).
+  and parked with the maintainer's approval; the brainstorm became the hunt (4.4.29).
 - *Came out:* **held for one known account (16:13–16:19, [4.4.29.2](../topics/4__gravity/4_4__time-study/4_4_29__the-hunt/4_4_29_2__where-odds-come-from/)).**
   In the pilot wave the odds are not knowing where a particle started; its own steering (our pull of probability)
   mixes any start into the Born odds, and the same mixing erases what was known about the start (5 of 5 checks). That

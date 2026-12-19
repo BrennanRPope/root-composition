@@ -7,7 +7,7 @@
 Nov 26, 2026. Asked for by Brennan on a voice call: "is it possible that different shapes other than the hypercube
 could help bridge some of the gaps that we're looking at?" He said yes to looking into it.
 Checks: `checks.py` → `checks_output.txt`, **30 of 30 pass** (numpy, scipy, sympy, mpmath). Pictures: `figures.py` →
-`figures/`. Data for the 3D associahedron: `assoc6.json`. Second pass (section 3b, random geodesics, Brennan's yes on
+`figures/`. Data for the 3D associahedron: `assoc6.json`. Second pass (section 3b, random geodesics, the maintainer's approval on
 Nov 26): `checks2.py` → `checks2_output.txt`, **10 of 10 pass**, pictures from `figures2.py` (figs 9 to 13). DRAFT: everything is known work unless marked **ours**, and
 the "ours" items are readings and small derivations, not theorems.
 

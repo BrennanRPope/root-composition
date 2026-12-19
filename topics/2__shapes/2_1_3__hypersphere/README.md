@@ -35,7 +35,7 @@ red = does not work. Lean: `lean/Lean_2_1_3__Hypersphere.lean`, compiled in the 
 - **e** does not come from the sphere. Its right shape is the **simplex in the cube's corner**: that corner piece has
   volume 1/n!, and adding them over every dimension gives e. The sphere gives e^π instead, and the e inside it is the
   same simplex, hidden in the sphere's squared radii.
-- **Brennan's hunch holds for round things, with a hard limit.** Polar coordinates split the circle operation cleanly
+- **the working conjecture holds for round things, with a hard limit.** Polar coordinates split the circle operation cleanly
   (radius adds, sphere multiplies) only in 1, 2, 4 and 8 dimensions (Hurwitz). And in polar coordinates the sphere
   and the simplex are the same object; the cube is a different one (the polydisc).
 - **Why only 1, 2, 4, 8 (new section near the end).** It is one fact with the superstring's spacetimes 3, 4, 6, 10:
@@ -281,7 +281,7 @@ great circle.*
 
 ---
 
-## Brennan's hunch: are polar coordinates simplest on the hypersphere?
+## the working conjecture: are polar coordinates simplest on the hypersphere?
 
 **Yes for anything round or turning, no for independent switches, and the clean form only exists in 1, 2, 4 and 8
 dimensions.** Concretely:

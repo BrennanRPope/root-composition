@@ -14,7 +14,7 @@ stays and now carries the clock too ([AXIOMS.md](../../../../../../docs/AXIOMS.m
 **Round 5 (Dec 4, 22:30): yes, if a frame's tick counts as a turn of the kind axiom 6 names. A turn by a two-part
 value, done twice, is a mix of once and not at all; every two-entry tick does that and no tick reading three or more
 entries does (Lean). So "two entries" is axiom 6 applied to the clock, and with round 3 that is all of axiom 5.
-Counting the tick as such a turn is a reading, so the flag stays until Brennan decides.**
+Counting the tick as such a turn is a reading, so the flag stays until the maintainer decides.**
 
 **Round 4 (Dec 4, 22:18): the operation alone doesn't force axiom 5, but it forces all of it except one choice: that a
 frame reads two entries, its reading and its last step. A three-entry rule built by the operation alone passes every
@@ -145,11 +145,11 @@ What remains is a reading, not a choice of numbers: **the update reads as few pa
 exactly. Two tensions are now in plain view. Lossy runs (μ < 1), which helped particles move off the grain (6.2.9.3.1)
 and anneal kept turns (C78), carry a time direction, so they are forced fits by this test. And axiom 7's derivation
 reads axiom 3 as settling to exact agreement (AXIOMS.md, axiom 7), which a lossless update never does; with no time
-direction, "tend to agree" has to mean "pulled toward", not "settles at". On Brennan's yes (Dec 3, 22:05, "Yes,
+direction, "tend to agree" has to mean "pulled toward", not "settles at". On the maintainer's approval (Dec 3, 22:05, "Yes,
 reword them"), axiom 5's note on [AXIOMS.md](../../../../../../docs/AXIOMS.md) now rests on "fewest entries"; its flag stands. On his "Swap it" (23:57) it now rests on round 2's
 reading instead: every motion a frame's update allows is set by the pull. Round 3 shows that reading is the same as
 "with no pull, a frame's clock runs steady", a statement about axiom 2's clock; whether axiom 2 already says it is
-Brennan's call.
+the maintainer's call.
 
 ## Assumptions
 

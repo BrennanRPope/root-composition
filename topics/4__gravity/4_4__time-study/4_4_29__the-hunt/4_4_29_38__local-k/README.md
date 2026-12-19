@@ -12,7 +12,7 @@
 > for contrast, as on 4.4.29.36. See [NAMING-COLLISIONS.md](../../../../../docs/NAMING-COLLISIONS.md).
 
 *Where it sits:* C107 is listed in [docs/AXIOMS.md](../../../../../docs/AXIOMS.md)'s Limits section, next to the core results
-and not among them (Brennan, Dec 3, 2026, 21:19: "M'kay. Sounds good.").
+and not among them.
 
 *Dec 3, 2026.* After the smoke ring died on the clock net (4.4.29.36), the next idea on the table was to let k vary from
 place to place, each cell carrying its own k, and see whether that gives the net a curve and gives particles something

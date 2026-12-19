@@ -16,7 +16,7 @@ A **whirl** is a circular wave: each bit of rope moves in a small circle around 
 
 ## What the checks found (one-time run, saved)
 
-`checks.py` runs W1 to W4 in about 3 s. All four pass. Numerical checks are one-time runs, not CI (Brennan, Dec 1).
+`checks.py` runs W1 to W4 in about 3 s. All four pass. Numerical checks are one-time runs, not CI.
 
 | | Question | What came out |
 |---|---|---|
@@ -46,7 +46,7 @@ strings are quaternion-valued in nature: the axioms allow it (the operation runs
 
 ## What it means for the hunt
 
-- **Charge is the linking count.** 4.4.29.14 and .15 used a kept turn count; this test says which count it must be. A count that only twist carries would be wiped by any whirl, so the yarn test (next) should track Lk, with Tw and Wr free to trade. Brennan's question of whether a quark's 2/3 is a third of a turn per strand becomes a question about Lk.
+- **Charge is the linking count.** 4.4.29.14 and .15 used a kept turn count; this test says which count it must be. A count that only twist carries would be wiped by any whirl, so the yarn test (next) should track Lk, with Tw and Wr free to trade. a follow-up question of whether a quark's 2/3 is a third of a turn per strand becomes a question about Lk.
 - **Spin has two sources, and they sort matter from force.** A whirl gives whole spins; tying a knot into the net gives the half. Nothing here forces a given knot to take the half: Finkelstein and Rubinstein (1968) showed the topology allows it, and which knots take it is a separate choice. The electron of 4.4.29.14 hasn't been checked for it.
 - **The skipping rope fits Brennan's picture exactly:** spin without spinning. The whirl's turning sits in the rope's motion, not in any bit of it.
 - **Nothing in the axioms changed.** The half turn was already there (0.4.4). The whirl is a piece of the rope model.

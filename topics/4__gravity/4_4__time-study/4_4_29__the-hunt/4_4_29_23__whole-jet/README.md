@@ -89,7 +89,7 @@ Lean: `WholeJet.power_not_assoc`, `tower_grouping`, `jets_agree_first_two`, `jet
 
 - The higher rungs don't add a tower of corrections. The operation's own limit, the lift, already is the infinite jet, and anything stacked above it breaks Mercury.
 - The lift with rulers to match is the exponential metric. It passes every solar-system test, binary pulsar periastron included, and differs from GR only where fields are strong: no horizon, a 4.6% wider shadow, neutron stars a few percent redder. The Event Horizon Telescope's Sgr A* shadow currently allows deviations of roughly ±10%, so the shadow doesn't rule it out yet.
-- Whether the full exponential (rulers by the lift past first order) belongs in the core results is Brennan's call. It would derive 4.4.29.20's patch and commit the theory to no horizons.
+- Whether the full exponential (rulers by the lift past first order) belongs in the core results is the maintainer's call. It would derive 4.4.29.20's patch and commit the theory to no horizons.
 - Strings: the net's modes are a string's at low levels if and only if sync has momentum, and the pulsar and gravitational-wave data say it must.
 
 ## Assumptions

@@ -10,7 +10,7 @@
 
 ## A miss first
 
-The cubic grid of the critical-point pages (4.4.29.33 onward) was a choice made for convenience, not something the axioms ask for. The axioms page fixes no shape for the net; axiom 4 says a neighbour is a thread in the log, not a place; and Brennan's hunch since Nov 30 is that spacetime's cells look random with determinism underneath ([INTUITIONS](../../../../../../../docs/INTUITIONS.md), and [4.4.27](../../../../4_4_27__random-cells/README.md)). So C91's near-miss was read on the wrong kind of net. This page reads it on random ones.
+The cubic grid of the critical-point pages (4.4.29.33 onward) was a choice made for convenience, not something the axioms ask for. The axioms page fixes no shape for the net; axiom 4 says a neighbour is a thread in the log, not a place; and the working conjecture since Nov 30 is that spacetime's cells look random with determinism underneath ([INTUITIONS](../../../../../../../docs/INTUITIONS.md), and [4.4.27](../../../../4_4_27__random-cells/README.md)). So C91's near-miss was read on the wrong kind of net. This page reads it on random ones.
 
 ## The journey
 

@@ -6,7 +6,7 @@
 
 **What this is:** the next rung of the whole-number dial. For a prime p, the Fermat quotient q(a) = (a^(p−1) − 1)/p is the number whose slope on dial p is a^(p−1); this page proves that with no hypothesis left, climbs to dial p², and then finds dial p inside the Witt vectors of length two, the first step of the p-adic numbers built from whole numbers. Status: working; the Lean file compiles with standard axioms only (built in a cloud session on Dec 17, 2026). Parent: [7.4 Numbers and primes](../README.md). Lean: [`Lean_7_4_7__FermatQuotientWitt.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_7_4_7__FermatQuotientWitt.lean). Previous pages: [7.4.5 the whole-number dial](../7_4_5__whole-number-dial/README.md), [7.4.6 congruence monoids](../7_4_6__congruence-monoids/README.md).
 
-Started Dec 17, 2026, as the second part of avenue 3 of that morning's avenues review (Brennan on a call: "Let's go ahead and start working on all three of those").
+Started Dec 17, 2026, as the second part of avenue 3 of that morning's avenues review.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **8 of 8 pass** in under a second (plain Python, whole numbers only). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/). Colour key: **green = works (a prime dial, a whole carry), red = breaks (a dial that isn't prime), orange = Wieferich bases, grey = numbers p divides.**
 

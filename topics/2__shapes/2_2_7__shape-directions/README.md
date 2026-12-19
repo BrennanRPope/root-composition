@@ -6,7 +6,7 @@
 
 Page: [page/index.html](page/index.html)
 
-Question (Brennan): is there another whole dimension underneath, like d was?
+Question: is there another whole dimension underneath, like d was?
 
 ## Findings
 - One-input laws have exactly three global shapes, by number of periods of the log: 0 (addition), 1 (the circle operation ∘₁ (called mult-add before 1.0)), 2 (torus). Torsion counts 1, n, n² (checked n = 3, 5).

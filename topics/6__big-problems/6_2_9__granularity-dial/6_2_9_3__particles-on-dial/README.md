@@ -10,7 +10,7 @@
 
 **open (Dec 1, 2026).** Written as the journey, misses included.
 
-Asked for by Brennan (Dec 1, on a call): "can we add a dial that would allow us to view particles at the most infinite
+Asked for by Brennan (Dec 1): "can we add a dial that would allow us to view particles at the most infinite
 versus a coarser grain or a finer grain versus a coarser grain", tied to the same dial as Navier–Stokes (6.2.9 to
 6.2.9.2). Then "Yeah." to putting the theory's particles on that dial, finest grain to coarse.
 

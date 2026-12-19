@@ -8,12 +8,11 @@
 
 **Adopted (Dec 5, 03:06, Brennan: "Both"): axiom 6's tick part now rests on "a pull is a meeting with the neighbours".**
 **Narrowed (Dec 18, 2026, Brennan: "Narrow the flag"): the pull's straight-line part is proved (rounds 5 and 6); the
-three standard reading rules it used are derived in round 7 and came off the flag the same day (Brennan: "Take them
-off"); the flag stays only on building the pull from meetings, which round 8 derives from locality, own zero and no
+three standard reading rules it used are derived in round 7 and came off the flag the same day; the flag stays only on building the pull from meetings, which round 8 derives from locality, own zero and no
 signalling on the pair (Dec 18, 2026); round 9 builds that last from a shared record (Dec 18, 2026); the flag came off
-the same day (Brennan: "Yes, it should come off"); round 10 derives that no signalling from locality (axiom 3a) and
+the same day; round 10 derives that no signalling from locality (axiom 3a) and
 counting by members, and round 11 does the same for the form of a reading, all but an empty slot reading nothing
-(Dec 18, 2026); that piece is now read into axiom 3a (Brennan: "Read it into 3a"); round 12 checks it on every dial: it holds
+(Dec 18, 2026); that piece is now read into axiom 3a; round 12 checks it on every dial: it holds
 when readings count the dial's steps.**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
@@ -202,7 +201,7 @@ On a plain tally it fails: a classical mix splits into its parts only one way, s
 forced. It needs the joint record of two cells, which axioms 2b and 7a to 7c already give as the product (C120, Lean),
 and a record with more than one way to split, which complex values have (steps 1 to 3 of the physics ledger). Building
 one steering pair on the product in Lean would make axiom 6's linearity a consequence of no signalling, and would let
-its flag be proposed for retirement, on Brennan's word.
+its flag be proposed for retirement, with the maintainer's approval.
 
 ## Round 6: steering built on two cells (Dec 17, 2026)
 
@@ -240,7 +239,7 @@ at one shared pair made it unnecessary.
 derive: a far reading along u leaves Φ u (the update after a reading), the displacement is a linear reading of the
 cell's mix (an expected value), and each member of a collection is pulled by its own reading. With them, the straight-line
 part of axiom 6's "a pull is a meeting" follows from *nothing outruns the wall*. Axiom 6's flag was narrowed to
-what is still unproven on Dec 18, 2026 (Brennan: "Narrow the flag"): the straight-line pull is listed as proved, and
+what is still unproven on Dec 18, 2026: the straight-line pull is listed as proved, and
 the build of a pull from meetings with the neighbours stays flagged with these three reading rules
 ([AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
@@ -423,7 +422,7 @@ assumption into locality, where it already lived; nothing new is assumed. Two th
 (a reading's total over a collection depends only on its mix) still assumes no signalling over every collection with
 that mix, not just the two far frames here. Deriving it the same way needs steering with larger far frames, so that
 every such collection is left by some far reading (Hughston, Jozsa and Wootters in general): round 11 takes that up. And moving
-axiom 6 from the axioms to a core result also waited on his yes (it moved Dec 18 as core result 2.11). On dial k it holds with readings counted in steps (round 12).
+axiom 6 from the axioms to a core result also waited with the maintainer's approval (it moved Dec 18 as core result 2.11). On dial k it holds with readings counted in steps (round 12).
 
 ## Round 11: the form of a reading from locality (Dec 18, 2026)
 
@@ -519,7 +518,7 @@ same for every k.
 displacement and the totals count the dial's steps. Lean shows that is the only evenly spaced count; that round 6's
 reading must use the evenly spaced count is the reading, not yet a theorem. This also says something about the
 physics: on a dial with pair picks, a pull that sends no signal is linear in steps, the dial's log, not in values. Axiom 6
-moved to the core results as 2.11 the same day (Brennan: "Merge it").
+moved to the core results as 2.11 the same day.
 
 ## What it means
 

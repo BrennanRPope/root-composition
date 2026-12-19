@@ -85,7 +85,7 @@
 
 The prior-art audit (`../../4__gravity/4_2_5__forces-as-curvature/prior-art-audit/README.md`) already places the one-law physics programme in print (Nesterov and Sabinin 2000) and notes that relative locality reads torsion off a composition law. Nothing here changes that: this page sorts where the theory's torsion sits, and none of it is new physics.
 
-## For the dial map (Brennan's call)
+## For the dial map
 
 At Brennan's word (Nov 27), `DERIVED-DIALS.md` gained one row: **torsion: derived. The operation's order gap at second order; zero where inputs commute, k × bracket on chains, zero on the sphere sum; its continuous form is the order-dial mutation λ = 1 − f/2.**
 

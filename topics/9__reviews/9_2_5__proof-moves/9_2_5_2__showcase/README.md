@@ -22,7 +22,7 @@ move to one line, as short as the plain proof; √2 goes from no move to 9 lines
 becomes split, relative turn, drop (3 lines; the plain proof is still 1). Push, from 9.2.5.1, also turns one of the
 fundamental theorem's hypotheses into a move. See [Round 2](#round-2-the-missing-moves-built-dec-10).
 
-Later the same day (Brennan: "Rename all") drop became **yield part bound** and discriminate **yield bound by
+Later the same day drop became **yield part bound** and discriminate **yield bound by
 discriminant**, under the naming scheme on [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft); the old Lean names stay as aliases.
 
 **Round 3 (Dec 10, later): Gauss–Lucas is proved in moves, and the fundamental theorem's leash is proved in its size
@@ -132,7 +132,7 @@ smaller witness (`sqrt2`, 9 lines).
 Not built: the infinitude of primes. Core Lean has no prime numbers, so the definitions and the factor lemma would
 come first; Euclid's proof (a prime factor of n! + 1 is bigger than n) uses no move either.
 
-One proof per fact (Brennan, Dec 17, 2026): the plain proofs named on this page (`odd_squares_plain`,
+One proof per fact: the plain proofs named on this page (`odd_squares_plain`,
 `geometric_plain`, `cauchy_schwarz_plain`, `am_gm_plain`, `sqrt2_plain`) proved the same statements as the moves
 proofs, so the library now keeps only the moves proofs. The page keeps the plain proofs' descriptions and line
 counts as the record of the comparison.
@@ -253,7 +253,7 @@ error budget that grows with n. That reader is the missing move; it is not built
 40% are the Horner estimate. That estimate is a geometric series, S(1 + R + … + Rⁿ⁻¹), which **climb** already
 reads; it was bounded by hand (`gb_le`), which points at a missing link between climb and size bounds.
 
-**The plan from here** (Brennan, Dec 10, on a call). Step one: prove out the moves on proofs that should come
+**The plan from here**. Step one: prove out the moves on proofs that should come
 easily (Gauss–Lucas and the fundamental theorem, this round). Step two: pick proofs where the moves already cover
 about 90%, and use each to find the few new moves worth adding; avoid proofs where nearly every step would need
 inventing. Start with the one most likely to help Lee–Yang ("if you can find a proof, it's mostly ours, and then has
@@ -504,7 +504,7 @@ kernel. What the side by side does show is that two steps of the old proof are g
 read in that form and the conversion never comes up. Read back into the plane, it would need chord ≤ arc again.
 
 **What the length says.** The longest piece is the stretch read, 17 lines with its helper, against 2 for the walk.
-Brennan's rule is that a long stretch may mean a move is missing. This one reads as a move: a climb on dial 1 of a
+the project's rule is that a long stretch may mean a move is missing. This one reads as a move: a climb on dial 1 of a
 small amount y stays pinned near 1 while ny is small. It has one use, so it is noted here as a possible candidate,
 **read a climb that dies away**, and not built.
 

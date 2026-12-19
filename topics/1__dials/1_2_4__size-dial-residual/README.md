@@ -6,7 +6,7 @@
 
 *Names (Nov 26, see `affine-names/` section 6): β is the size measure's **growth degree** (degree of polynomial growth), a setting chosen with the measure; "twist" below meant the trace dial k, and twist now means only the holonomy.*
 
-Task (Brennan, voice call and timeline): is the 54.5% (plain ½ on the naturals by size, not 50%) a hidden dial we missed, and, across the known sets, how much does the circle operation ∘₁ (called mult-add before 1.0) with its dials explain and what is left over? Asked during the work for clear pictures.
+Task: is the 54.5% (plain ½ on the naturals by size, not 50%) a hidden dial we missed, and, across the known sets, how much does the circle operation ∘₁ (called mult-add before 1.0) with its dials explain and what is left over? Asked during the work for clear pictures.
 
 Page: [index.html](index.html), a copy you can open in a browser (built by build_page.py from page_template.html and the three SVGs).
 

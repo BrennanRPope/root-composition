@@ -45,7 +45,7 @@ No observations are used. The thread rule is hand-added: the axioms give threads
 ## Known vs new
 
 - **Known:** in the XY model a vortex is drawn to places where couplings are weak or missing (pinning by defects), and a vortex dragging a cloud of changes behind it moves as if under friction; opposite vortex lines attract through the field between them. The thread facts used (no sync; made by meetings, broken by outside trades) are C95 and C98, built on textbook entanglement.
-- **Ours (a check, not a new claim):** the test of Brennan's hunch in this net: sliding thread exchange changes little; rolling acts as friction (2 to 2.6 times longer lives); no version stops an opposite pair meeting.
+- **Ours (a check, not a new claim):** the test of the working conjecture in this net: sliding thread exchange changes little; rolling acts as friction (2 to 2.6 times longer lives); no version stops an opposite pair meeting.
 
 ## Checks
 

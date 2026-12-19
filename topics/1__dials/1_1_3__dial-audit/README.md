@@ -43,7 +43,7 @@ lines: exact relations, each proved or checked below.*
 
 ## The derived dials, catalogued like secondary colours
 
-Every derived dial found so far is built from one or two primaries, so the catalogue is a mixing table: one cell per pair, tints on the diagonal. A wheel didn't fit because k mixes with five other dials and the mixes piled up. Full list, with how each is built and where it is checked: [DERIVED-DIALS.md](DERIVED-DIALS.md). Each primary's head is labelled fundamental or partly derived, and every dial inside a cell is derived (Brennan, Nov 29: "clearly label them as fundamental or derived").
+Every derived dial found so far is built from one or two primaries, so the catalogue is a mixing table: one cell per pair, tints on the diagonal. A wheel didn't fit because k mixes with five other dials and the mixes piled up. Full list, with how each is built and where it is checked: [DERIVED-DIALS.md](DERIVED-DIALS.md). Each primary's head is labelled fundamental or partly derived, and every dial inside a cell is derived.
 
 ![The mixing chart](figures/fig8-mixing-chart.png)
 

@@ -160,7 +160,7 @@ We also checked the shortcut, keeping the exponential clock but giving the ruler
 - The near-hole stretch doesn't need a new axiom. The frame-sync axiom with the fairness assumption it already carries gives it, and gives Einstein's value.
 - Taken at every order, the frame sync reproduces general relativity in empty space. That is known math (Deser, Lovelock). What is ours is the route: the frames come from one complex dial (C47), and the sync from axioms 2 and 3.
 - The cost is the throat. With Einstein's frame there is a horizon again. The pages built on the exponential's throat (4.4.29.26's tide past the throat, and 4.4.29.28's record held behind it, C77) assumed no horizon.
-- The flagged exponential patch (C74) stays where it is until Brennan decides. (Since retired, Dec 2, 04:28; see [AXIOMS.md](../../../../../docs/AXIOMS.md) section 6.) This page changes no axiom and no core result.
+- The flagged exponential patch (C74) stays where it is until the maintainer decides. (Since retired, Dec 2, 04:28; see [AXIOMS.md](../../../../../docs/AXIOMS.md) section 6.) This page changes no axiom and no core result.
 
 ## Raw or unproven
 

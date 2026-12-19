@@ -63,7 +63,7 @@ gasket_vertices, gasket_touches, powerset_branch, powerset_not_selfsimilar.
 - `lean/Lean_1_5_4__FractalDials.lean` (same file as lean-library/FusedAlgebra/Topics/Lean_1_5_4__FractalDials.lean;
   library edits: build.sh, FusedAlgebra.lean, README.md, theorems.tsv)
 
-Not pushed to the repo (Brennan will arrange that).
+Not pushed to the repo.
 
 ## Sources
 

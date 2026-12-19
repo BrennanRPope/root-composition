@@ -49,7 +49,7 @@ on the other. Three colour turns, the full twist, give exactly −1 on both. Tur
 twist plus one turn on every strand, a known fact about framed braids. So the electron's whole twist (charge ±1) is
 the triplet turned once, and the operation reads it as the sign −1.
 
-## What this says to Brennan's question
+## What this says to a follow-up question
 
 **Do the operation's tangles give the particles?** The labels, yes:
 

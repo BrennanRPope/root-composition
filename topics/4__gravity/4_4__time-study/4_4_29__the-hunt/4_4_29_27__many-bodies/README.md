@@ -13,7 +13,7 @@
   - Action and reaction fail at second order: a pair of unequal masses on an eccentric orbit pushes itself along. For PSR B1913+16 the push would be 13 times the pulsar's whole observed spin-down. Ruled out.
 - **Clock-weighted sources pass.** Weight each body's pull by the clock rate where it sits, m e^(−U), with U the others' pull there. Then the two-body motion is general relativity's (Einstein–Infeld–Hoffmann) to this order. The orbit turns at 6πM/(a(1−e²)), the centre of mass moves straight, and the energy is conserved.
 - **Three bodies: the same, one level up.** With clock-weighted sources the centre of mass of a three-body system moves straight. With bare masses it strays 57 times further (M4).
-- **The weighting isn't a new rule.** It is C70's "the price of energy at a place is its clock rate" applied to sources: a body's pull counts at the energy price where it sits. General relativity has the same term. Taking it as part of the model is Brennan's call.
+- **The weighting isn't a new rule.** It is C70's "the price of energy at a place is its clock rate" applied to sources: a body's pull counts at the energy price where it sits. General relativity has the same term. Taking it as part of the model is the maintainer's call.
 
 ![Misner's test: three bodies at rest start falling together under our clock; the periastron advance with bare masses runs 8.4% and 5.4% fast against general relativity's; with bare masses the centre of mass of a 0.8 + 0.2 pair runs off along its periastron line exactly as predicted, while clock-weighted stays on course; three bodies, the same](figures/mb1_many_bodies.png)
 
@@ -47,7 +47,7 @@ The check integrates the EIH equations with the switch s, after confirming the c
 ## What it means
 
 - Misner's critique was aimed at Yilmaz's field equations, not his metric. Our model has the metric without the field equations, and bodies at rest do fall. That leaves one real many-body question: what sets a body's pull?
-- The answer the data force is the clock-weighted pull: a body's pull is worth its mass times its clock rate. That reads as C70's price of energy (the price of energy at a place is its clock rate) applied to the source. If Brennan agrees, it closes the gap 4.4.29.18 left open, where "every mass slows its clock the same way" was assumed. It would be a source rule with an observational reason, matching general relativity at this order. **Not added to the axioms or core results; that is Brennan's call.**
+- The answer the data force is the clock-weighted pull: a body's pull is worth its mass times its clock rate. That reads as C70's price of energy (the price of energy at a place is its clock rate) applied to the source. If Brennan agrees, it closes the gap 4.4.29.18 left open, where "every mass slows its clock the same way" was assumed. It would be a source rule with an observational reason, matching general relativity at this order. **Not added to the axioms or core results; that is the maintainer's call.**
 - Whether clock weighting keeps working at the next order (second post-Newtonian, where the double pulsar's timing is beginning to reach) is open. So is whether the ringing sync really gives linearized general relativity's moving-source terms. The second is the same question the pulsars raised in 4.4.29.23.
 
 ## Assumptions

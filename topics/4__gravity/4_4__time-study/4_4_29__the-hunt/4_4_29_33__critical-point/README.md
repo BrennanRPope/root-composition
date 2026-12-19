@@ -26,7 +26,7 @@
 ## What it means
 
 - The axioms fix the clock net's universality class: it is the three-dimensional XY model, whose critical behaviour is among the best known in physics. So the critical point is not a new number, but it is now ours: built from the axioms with nothing tuned.
-- The coarse-graining flow is the right tool this time (Brennan's question at 05:45): it has one fixed point, and that is where both open questions point.
+- The coarse-graining flow is the right tool this time: it has one fixed point, and that is where both open questions point.
 - Two leads, each one step: (1) let each clock's size move as well as its turn (axiom 6 allows multiplication by any value, not only unit ones) and see whether particle cores widen near the critical point, as they do in the known complex-field picture (Wilson and Fisher 1972); (2) see whether the grid's square grain fades from the correlations at the critical point, which would be fairness to turning space returning, the cheap cousin of the point-sliding question.
 - This page changes no axiom and no core result.
 - Set beside the earlier 2D runs on [4.4.29.33.3](4_4_29_33_3__old-and-new/README.md): their boil and freeze were the two sides of this kind of critical point.

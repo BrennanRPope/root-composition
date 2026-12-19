@@ -233,7 +233,7 @@ carrying k kinds and the triple k², whichever two meet first.*
 32. **Miss kept, from round 1: the side-by-side pair** (`pair_two_zeros`, section C). Keeping the two cells as a pair
    (a, b), rather than one combined collection, keeps two zeros. So 7a needs the meeting to be one combined pick, not a
    pair of cells.
-33. **The complex case** (Brennan, Dec 18, on a call: "Let's do the complex case first"). A complex value is a cell
+33. **The complex case**. A complex value is a cell
    of two parts, x = x₁ + x₂ i. Give every item of a cell a part, and meet two such cells by the same combined pick.
    The record's parts are the corners: A's parts alone, B's parts alone, and each pair of parts in one of k kinds,
    the pairs counting x_p·y_q (`partedRecord`, section I of the Lean file).
@@ -271,7 +271,7 @@ carrying k kinds and the triple k², whichever two meet first.*
    result as opposed to being an axiom"). Read item 27 as the definition of a meeting, the same ∘ₖ that core result
    2.11's pull is built from, and 7a becomes core result 2.13 (docs/AXIOMS.md), each step with its picture above. What
    stays a reading is that nature's interactions are meetings in this sense, the theory's one-operation reading.
-   Merged Dec 18 (Brennan, on a call: "I want to merge 7A into main"); claims row C146.
+   Merged Dec 18; claims row C146.
 
 ### Round 14: a record turns the way its cells do (axiom 7b, Dec 18)
 

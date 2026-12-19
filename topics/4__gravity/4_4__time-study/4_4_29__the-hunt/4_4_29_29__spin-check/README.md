@@ -32,7 +32,7 @@ Here is the difference spin makes. For Kerr, spin pulls the prograde orbit inwar
 
 GW250114's joint fit gives δf₂₂₀ = 0.02 ± 0.02 (credible level read as 90%). Ours is 9 half-widths outside that; at zero spin it was 3. The earlier, wider GWTC-4.0 joint bound (0.00 +0.03/−0.02) misses it too.
 
-**4. Reading the signal with our metric (S6).** Brennan's question: LIGO reads the remnant's mass with Einstein's equations, so read with ours, might it shift enough to close the gap? There are two numbers in a ringdown, the tone and how many cycles it lasts.
+**4. Reading the signal with our metric (S6).** a follow-up question: LIGO reads the remnant's mass with Einstein's equations, so read with ours, might it shift enough to close the gap? There are two numbers in a ringdown, the tone and how many cycles it lasts.
 - **The tone** scales as 1/mass. A lighter remnant raises it. At spin 0.68 ours needs 0.847 of the mass: 53.1 instead of 62.7 solar masses.
 - **The cycles**, Q = π f τ, don't depend on mass at all. The ratio cancels it. Q depends only on spin, so we scanned every spin. Kerr's Q rises with spin, because the prograde orbit nears the horizon and peels off slowly. Ours peaks at spin 0.45, at 0.68 of the observed Q. The fit allows 0.90 and up.
 
@@ -55,7 +55,7 @@ As logs, Einstein's clock is −2U − U³/6 and the exponential's −2U: they a
 
 ## Raw or unproven: what each comparison stands on
 
-Brennan's rule (Dec 2, 2026, 03:20): compare against observations, not against numbers another theory already inferred, and say so where we can't.
+the project's rule (Dec 2, 2026, 03:20): compare against observations, not against numbers another theory already inferred, and say so where we can't.
 
 | Comparison | What it stands on | Raw or unproven |
 |---|---|---|
@@ -65,7 +65,7 @@ Brennan's rule (Dec 2, 2026, 03:20): compare against observations, not against n
 | Remnant spin 0.68 | LVK's Einstein-based reading; used for the tone, not for the cycles test | unproven |
 | Sgr A* shadow δ | the EHT's ring-to-shadow calibration, built from Kerr simulations | unproven |
 
-The raw version is a fit of the public GW250114 strain itself: damped sinusoids after the peak, with no theory assumed, giving f and τ directly. That is a larger job and waits on Brennan's yes.
+The raw version is a fit of the public GW250114 strain itself: damped sinusoids after the peak, with no theory assumed, giving f and τ directly. That is a larger job and waits with the maintainer's approval.
 
 ## Assumptions
 

@@ -184,7 +184,7 @@ rate × tear chance**. Labels: unproven (borrowed whole), adapted (borrowed and 
   absent exactly where values commute, which explains the earlier collapses with one stroke.
 - The size it sets is √(k₄/k₂) times a pure number, so the theory gives the knot's shape but not yet its size in
   metres: the ratio k₄/k₂ is the open knob.
-- The soup's grains can't hold a knot up by pressure. Whatever they do (Brennan's enzymes at frayed ends), it is about
+- The soup's grains can't hold a knot up by pressure. Whatever they do, it is about
   tearing, not holding.
 - Decay is compatible with soup hits but not evidence for them yet. A test that could separate the two: a hit rate
   that depends on the surroundings (soup density), which the inside-rattle picture doesn't have.

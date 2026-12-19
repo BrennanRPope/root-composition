@@ -9,7 +9,7 @@
 
 Run the real dial anyway, where it converges, and the chain resolves onto the wrong mechanics: Newton's laws for the upside-down potential.
 
-Brennan's hunch was "classical physics is a composition chain that's been resolved, and quantum physics is steps along that chain." It survives in this sharpened form: classical physics is what the *imaginary-dial* chain resolves to, and the turn is what keeps the steps reversible and the resolution valid at all durations.
+the working conjecture was "classical physics is a composition chain that's been resolved, and quantum physics is steps along that chain." It survives in this sharpened form: classical physics is what the *imaginary-dial* chain resolves to, and the turn is what keeps the steps reversible and the resolution valid at all durations.
 
 Checks: `checks.py` writes `checks_output.txt`, **18/18 pass** (numpy only). The test system is the harmonic oscillator (ω = 1, from x = 0 to x = 1), plus the checkerboard chain from [../../3_1_2__checkerboard/](../../3_1_2__checkerboard/).
 

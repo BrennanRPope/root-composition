@@ -61,7 +61,7 @@ Three things stand between face value and a verdict:
 - The real waves are spin-2, and the patch has no field equations of its own to give their equation.
 - The detectors measure the shift against general relativity's prediction from masses fitted with general relativity's waveforms.
 
-The eikonal argument says the shift tracks the light ring whatever the wave, so spin is the main hope. This is rough, and I'd want Brennan's yes before building a real solver.
+The eikonal argument says the shift tracks the light ring whatever the wave, so spin is the main hope. This is rough, and I'd want the maintainer's approval before building a real solver.
 
 **7. Echoes (T5).** A horizonless body with a surface or a second barrier would send back echoes after the ringdown. Here the wave barrier falls to zero inward of its peak (2.8 × 10⁻⁵ at r = 0.3 M, smaller beyond), and the wave coordinate runs to minus infinity at the far end. So waves going in are swallowed as at a horizon, and nothing comes back. **No echoes**, which matches LIGO, Virgo and KAGRA, who find none (GWTC-3, GWTC-4.0). The 2016 claim of echoes (Abedi, Dykaar and Afshordi, about 2.5σ) faded in reanalysis (Westerweck et al. 2018).
 

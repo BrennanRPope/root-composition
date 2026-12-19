@@ -22,7 +22,7 @@ A lead, untested: the dial k = i commutes with the first coil and anticommutes w
 
 ## What the checks found (one-time run, saved)
 
-`checks.py` is run once by hand and its output is saved (Brennan, Dec 1: numerical checks are one-time runs, not CI). All five pass.
+`checks.py` is run once by hand and its output is saved. All five pass.
 
 | | Question | What came out |
 |---|---|---|
@@ -39,7 +39,7 @@ A lead, untested: the dial k = i commutes with the first coil and anticommutes w
 - **Colour needs three equal directions.** On a square grid, any direction rule splits the three colour slots into one plus two. Three locked, equal colours need three equivalent directions: a triangular grid in 2D, or the triple helix's three strands in 3D. The 3D quark run should test exactly this.
 - **Shared arms are real but aren't colour.** The stretchy coil merges into one dip for all three tangles. 4.4.29.11 still found the odd strand's three places to be one state turned, so sharing arms doesn't make colour on its own.
 
-## Brennan's question: should any of this go into the axioms?
+## a follow-up question: should any of this go into the axioms?
 
 Brennan asked to be asked. These are questions for him, not changes made:
 
