@@ -157,13 +157,13 @@ def base (R : Type) [CommRing R] : Level R R where
   smul k a := k * a
 
 theorem unital_base (R : Type) [CommRing R] : Unital (base R) where
-  zero_mul a := by simp only [base]; grind
-  mul_zero a := by simp only [base]; grind
-  one_mul a := by simp only [base]; grind
-  mul_one a := by simp only [base]; grind
-  add_zero a := by simp only [base]; grind
-  zero_add a := by simp only [base]; grind
-  sub_zero a := by simp only [base]; grind
+  zero_mul a := by simp only [base]; constructive_ring
+  mul_zero a := by simp only [base]; constructive_ring
+  one_mul a := by simp only [base]; constructive_ring
+  mul_one a := by simp only [base]; constructive_ring
+  add_zero a := by simp only [base]; constructive_ring
+  zero_add a := by simp only [base]; constructive_ring
+  sub_zero a := by simp only [base]; constructive_ring
   star_zero := by simp only [base]
   star_one := by simp only [base]
 
@@ -194,14 +194,23 @@ macro "parts" : tactic =>
              repeat' apply And.intro
              all_goals grind))
 
+/-- `parts` with our own ring prover in place of `grind`, so the proof uses no choice. It handles every level up to
+    the octonions; the largest identities (the sedenions, the octonion sizes, the operation's grouping gap and the
+    Jordan identity on octonions) still use `parts`, because the prover's normal forms outgrow memory there. -/
+macro "cparts" : tactic =>
+  `(tactic| (simp only [Doubling.cx, Doubling.qt, Doubling.oc, Doubling.se, Doubling.bq, Doubling.tdbl,
+      Doubling.dbl, Doubling.base, Doubling.circ, Prod.mk.injEq]
+             repeat' apply And.intro
+             all_goals (first | trivial | constructive_ring)))
+
 variable {R : Type} [CommRing R]
 
-theorem cx_comm (x y : R × R) : (cx R).mul x y = (cx R).mul y x := by parts
+theorem cx_comm (x y : R × R) : (cx R).mul x y = (cx R).mul y x := by cparts
 
-theorem cx_assoc (x y z : R × R) : (cx R).mul ((cx R).mul x y) z = (cx R).mul x ((cx R).mul y z) := by parts
+theorem cx_assoc (x y z : R × R) : (cx R).mul ((cx R).mul x y) z = (cx R).mul x ((cx R).mul y z) := by cparts
 
 theorem qt_assoc (x y z : (R × R) × (R × R)) :
-    (qt R).mul ((qt R).mul x y) z = (qt R).mul x ((qt R).mul y z) := by parts
+    (qt R).mul ((qt R).mul x y) z = (qt R).mul x ((qt R).mul y z) := by cparts
 
 /-- The quaternion units i and j, in whole numbers. -/
 def qi : (Int × Int) × (Int × Int) := ((0, 1), (0, 0))
@@ -217,13 +226,13 @@ theorem qt_not_comm' : ¬ ∀ x y : (Int × Int) × (Int × Int), (qt Int).mul x
   exact cx_star_not_plain (commute_needs_plain_conjugate (cx Int) (unital_dbl _ (unital_base Int)) hc (0, 1))
 
 theorem oc_alt_left (x y : ((R × R) × (R × R)) × ((R × R) × (R × R))) :
-    (oc R).mul ((oc R).mul x x) y = (oc R).mul x ((oc R).mul x y) := by parts
+    (oc R).mul ((oc R).mul x x) y = (oc R).mul x ((oc R).mul x y) := by cparts
 
 theorem oc_alt_right (x y : ((R × R) × (R × R)) × ((R × R) × (R × R))) :
-    (oc R).mul ((oc R).mul y x) x = (oc R).mul y ((oc R).mul x x) := by parts
+    (oc R).mul ((oc R).mul y x) x = (oc R).mul y ((oc R).mul x x) := by cparts
 
 theorem oc_flexible (x y : ((R × R) × (R × R)) × ((R × R) × (R × R))) :
-    (oc R).mul ((oc R).mul x y) x = (oc R).mul x ((oc R).mul y x) := by parts
+    (oc R).mul ((oc R).mul x y) x = (oc R).mul x ((oc R).mul y x) := by cparts
 
 /-- The octonion units e1, e2, e4, in whole numbers. -/
 def oe1 : ((Int × Int) × (Int × Int)) × ((Int × Int) × (Int × Int)) := (((0, 1), (0, 0)), ((0, 0), (0, 0)))
@@ -304,7 +313,7 @@ theorem se_circ_hits_wall :
 theorem oc_lift (k : R) (x y : ((R × R) × (R × R)) × ((R × R) × (R × R))) :
     (oc R).add (oc R).one ((oc R).smul k (circ (oc R) k x y)) =
       (oc R).mul ((oc R).add (oc R).one ((oc R).smul k x)) ((oc R).add (oc R).one ((oc R).smul k y)) := by
-  parts
+  cparts
 
 /-- The operation's grouping gap is k² times the product's. -/
 theorem oc_circ_gap (k : R) (x y z : ((R × R) × (R × R)) × ((R × R) × (R × R))) :
@@ -313,10 +322,10 @@ theorem oc_circ_gap (k : R) (x y z : ((R × R) × (R × R)) × ((R × R) × (R �
   parts
 
 theorem oc_circ_alt_left (k : R) (x y : ((R × R) × (R × R)) × ((R × R) × (R × R))) :
-    circ (oc R) k (circ (oc R) k x x) y = circ (oc R) k x (circ (oc R) k x y) := by parts
+    circ (oc R) k (circ (oc R) k x x) y = circ (oc R) k x (circ (oc R) k x y) := by cparts
 
 theorem oc_circ_alt_right (k : R) (x y : ((R × R) × (R × R)) × ((R × R) × (R × R))) :
-    circ (oc R) k (circ (oc R) k y x) x = circ (oc R) k y (circ (oc R) k x x) := by parts
+    circ (oc R) k (circ (oc R) k y x) x = circ (oc R) k y (circ (oc R) k x x) := by cparts
 
 theorem oc_circ_not_grouped :
     circ (oc Int) 1 (circ (oc Int) 1 oe1 oe2) oe4 ≠ circ (oc Int) 1 oe1 (circ (oc Int) 1 oe2 oe4) := by
@@ -328,17 +337,17 @@ theorem se_circ_not_alt : circ (se Int) 1 (circ (se Int) 1 sx sx) sy ≠ circ (s
 /-! ## D. The biquaternions: the other doubling -/
 
 theorem bq_groups (x y z : ((R × R) × (R × R)) × ((R × R) × (R × R))) :
-    (bq R).mul ((bq R).mul x y) z = (bq R).mul x ((bq R).mul y z) := by parts
+    (bq R).mul ((bq R).mul x y) z = (bq R).mul x ((bq R).mul y z) := by cparts
 
 theorem bq_circ_groups (k : R) (x y z : ((R × R) × (R × R)) × ((R × R) × (R × R))) :
-    circ (bq R) k (circ (bq R) k x y) z = circ (bq R) k x (circ (bq R) k y z) := by parts
+    circ (bq R) k (circ (bq R) k x y) z = circ (bq R) k x (circ (bq R) k y z) := by cparts
 
 /-- The central unit I = (0, 1) of the biquaternions. -/
 def bI : ((R × R) × (R × R)) × ((R × R) × (R × R)) := (((0, 0), (0, 0)), ((1, 0), (0, 0)))
 
 theorem bq_unit (x : ((R × R) × (R × R)) × ((R × R) × (R × R))) :
     (bq R).mul bI x = (bq R).mul x bI ∧ (bq R).mul bI bI = (bq R).smul (-1) (bq R).one := by
-  simp only [bI]; parts
+  simp only [bI]; cparts
 
 /-- (1 + I·i)(1 − I·i) = 0: the biquaternions have zero divisors, so sizes stop multiplying. -/
 theorem bq_zero_divisor :
@@ -355,7 +364,7 @@ theorem oc_jordan_lift (k : R) (x y : ((R × R) × (R × R)) × ((R × R) × (R 
     (oc R).add ((oc R).add (oc R).one (oc R).one)
         ((oc R).smul k ((oc R).add (circ (oc R) k x y) (circ (oc R) k y x))) =
       jd (oc R) ((oc R).add (oc R).one ((oc R).smul k x)) ((oc R).add (oc R).one ((oc R).smul k y)) := by
-  simp only [jd]; parts
+  simp only [jd]; cparts
 
 set_option maxHeartbeats 4000000 in
 /-- The Jordan identity for octonions: (x•y)•(x•x) = x•(y•(x•x)). -/

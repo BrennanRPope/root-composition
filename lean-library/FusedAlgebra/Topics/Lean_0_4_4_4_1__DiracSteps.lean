@@ -65,14 +65,24 @@ theorem groups_iff_closed_one (f012 f023 f123 f013 g123 g013 : R)
     Groups f012 f023 f123 f013 ↔ closedTurn f012 f023 g123 g013 = 1 := by
   unfold Groups closedTurn
   constructor
-  · intro e; grind
-  · intro e; grind
+  · intro e
+    calc f012 * f023 * g123 * g013 = (f012 * f023) * g123 * g013 := rfl
+      _ = (f123 * f013) * g123 * g013 := by rw [e]
+      _ = (f123 * g123) * (f013 * g013) := by constructive_ring
+      _ = 1 := by rw [h1, h2]; constructive_ring
+  · intro e
+    calc f012 * f023 = f012 * f023 * (f123 * g123) * (f013 * g013) := by rw [h1, h2]; constructive_ring
+      _ = (f012 * f023 * g123 * g013) * (f123 * f013) := by constructive_ring
+      _ = f123 * f013 := by rw [e]; constructive_ring
 
 /-- Face turns built from link turns between corner frames always group (the Bianchi identity on one
     tetrahedron). u_ij moves a record from frame i to frame j; v_ij is its undoing. -/
 theorem bianchi (u01 u12 u23 u02 u13 v02 v13 v03 : R) (h02 : u02 * v02 = 1) (h13 : u13 * v13 = 1) :
     Groups (u01 * u12 * v02) (u02 * u23 * v03) (u12 * u23 * v13) (u01 * u13 * v03) := by
-  unfold Groups; grind
+  unfold Groups
+  calc u01 * u12 * v02 * (u02 * u23 * v03) = u01 * u12 * u23 * v03 * (u02 * v02) := by constructive_ring
+    _ = u01 * u12 * u23 * v03 * (u13 * v13) := by rw [h02, h13]
+    _ = u12 * u23 * v13 * (u01 * u13 * v03) := by constructive_ring
 
 /-- Conversely, face turns that group come from link turns: fix the links out of corner 0 to 1 and read the
     rest off three faces; the fourth face then matches because the faces group. -/
@@ -86,7 +96,10 @@ theorem links_from_groups (f012 f023 f123 f013 g013 : R) (h : f013 * g013 = 1)
   · constructive_ring
   · constructive_ring
   · constructive_ring
-  · unfold Groups at hg; grind
+  · unfold Groups at hg
+    calc f123 = f123 * (f013 * g013) := by rw [h]; constructive_ring
+      _ = (f012 * f023) * g013 := by rw [hg]; constructive_ring
+      _ = f012 * f023 * g013 := rfl
   · constructive_ring
 
 /-- Grouping holds exactly when the face turns come from link turns between frames. -/
@@ -106,7 +119,9 @@ theorem groups_iff_links (f012 f023 f123 f013 g013 : R) (h : f013 * g013 = 1) :
 theorem face_ignores_own_zero (u01 u12 v02 z0 z1 z2 w0 w1 w2 : R)
     (h0 : z0 * w0 = 1) (h1 : z1 * w1 = 1) (h2 : z2 * w2 = 1) :
     (z0 * u01 * w1) * (z1 * u12 * w2) * (z2 * v02 * w0) = u01 * u12 * v02 := by
-  grind
+  calc (z0 * u01 * w1) * (z1 * u12 * w2) * (z2 * v02 * w0)
+      = u01 * u12 * v02 * ((z0 * w0) * (z1 * w1) * (z2 * w2)) := by constructive_ring
+    _ = u01 * u12 * v02 := by rw [h0, h1, h2]; constructive_ring
 
 /-! ## B. Whole turns -/
 
@@ -132,7 +147,7 @@ theorem only_whole_turns (w : R) (N q : Nat) (hN0 : 0 < N) (hN : w ^ N = 1)
   have hsplit : w ^ q = w ^ (q % N) := by
     have e : q = N * (q / N) + q % N := (Nat.div_add_mod q N).symm
     rw [e, pow_add', whole_turns_allowed w N (q / N) hN, Nat.mul_add_mod_self_left]
-    grind
+    rw [Nat.mod_mod, OrderedFieldFacts.one_mul]
   have hr : w ^ (q % N) = 1 := by rw [← hsplit]; exact hq
   refine Nat.dvd_of_mod_eq_zero ?_
   rcases Nat.eq_zero_or_pos (q % N) with h0 | hpos
@@ -173,8 +188,9 @@ theorem no_wrap_no_charge (e q : Int) (he : e ≠ 0) (h : e * q = 0) : q = 0 := 
 theorem uniform_needs_zero (Q : R)
     (h : ∀ a1 a2 a3 b1 b2 b3 c1 c2 c3 : R, det3 a1 a2 a3 b1 b2 b3 c1 c2 c3 * Q = 0) : Q = 0 := by
   have h1 := h 1 0 0 0 1 0 0 0 1
-  unfold det3 at h1
-  grind
+  have hv : det3 (1 : R) 0 0 0 1 0 0 0 1 = 1 := by unfold det3; constructive_ring
+  rw [hv, OrderedFieldFacts.one_mul] at h1
+  exact h1
 
 /-- On grains: a uniform charge of ρ grains per cell groups on every whole number of cells iff it groups on
     one cell, w^ρ = 1: a whole turn in every cell. -/

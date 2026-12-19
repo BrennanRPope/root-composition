@@ -415,6 +415,13 @@ their checked versions are in the library.
   only commutative ones. Page 0.4.4.1's complex and split planes drop `omega`, `grind` and `Classical`. 9 names came
   off (3879 to 3870). Page 0.4.4.2's doublings are too large for `constructive_ring` as it stands (it runs out of
   memory on the octonion and sedenion levels); it needs a lighter path, such as proving each doubling step once.
+- **Dec 19, 2026: pages 0.4.4.2, 0.4.4.4 and 0.4.4.4.1 without choice, up to the octonions.** A new tactic, `cparts`
+  (page 0.4.4.2), unfolds a doubling level and checks each part with `constructive_ring`; it handles the complex numbers,
+  quaternions, octonions and biquaternions, including the octonions' alternative laws and the operation's lift. The
+  largest identities (the sedenions, the octonion eight-square identity, the operation's grouping gap and the Jordan
+  identity on octonions) still use `grind`, because the ring prover's normal forms outgrow memory there; a step-by-step
+  doubling proof would free them. Page 0.4.4.4's rotations and volume rules and page 0.4.4.4.1's grouping and whole-turn
+  facts are rewritten as short calculations. 51 names came off (3870 to 3819).
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

@@ -88,7 +88,7 @@ macro "mparts" : tactic =>
       Monopole.e7, Doubling.cx, Doubling.qt, Doubling.oc, Doubling.dbl, Doubling.base, Doubling.circ,
       Prod.mk.injEq]
              repeat' apply And.intro
-             all_goals grind))
+             all_goals (first | trivial | constructive_ring)))
 
 set_option maxHeartbeats 4000000 in
 /-- The volume rule: on span(e1, e2, e4) the grouping gap is det(a, b, c) times Q = 2 e7. -/
@@ -124,7 +124,7 @@ macro "rparts" : tactic =>
   `(tactic| (simp only [Monopole.rot12, Monopole.rot14, Monopole.rot24, Monopole.ocv, Monopole.e7,
       Doubling.cx, Doubling.qt, Doubling.oc, Doubling.dbl, Doubling.base, Prod.mk.injEq]
              repeat' apply And.intro
-             all_goals grind))
+             all_goals (first | trivial | constructive_ring)))
 
 set_option maxHeartbeats 4000000 in
 theorem rot12_der (x y : O8 R) :
@@ -171,7 +171,7 @@ macro "tparts" : tactic =>
   `(tactic| (simp only [Monopole.cross3, Monopole.add3, Monopole.sub3, Monopole.t3, Monopole.jac3,
       Monopole.circ3, Monopole.det3, Prod.mk.injEq]
              repeat' apply And.intro
-             all_goals grind))
+             all_goals (first | trivial | constructive_ring)))
 
 set_option maxHeartbeats 4000000 in
 /-- The 3-part volume rule: the Jacobi gap is det(x, y, z) times Q_J = (0, 0, −8). -/
@@ -207,7 +207,13 @@ theorem t3_not_rot_e1 :
 theorem bald_spot (x : V3 Int) : cross3 (0, 0, -8) x = (0, 0, 0) ↔ x.1 = 0 ∧ x.2.1 = 0 := by
   obtain ⟨x1, x2, x3⟩ := x
   simp only [cross3, Prod.mk.injEq]
-  omega
+  constructor
+  · intro ⟨h1, h2, _⟩
+    exact ⟨Int.le_antisymm (by constructive_linarith) (by constructive_linarith),
+      Int.le_antisymm (by constructive_linarith) (by constructive_linarith)⟩
+  · intro ⟨h1, h2⟩
+    subst h1; subst h2
+    exact ⟨by constructive_ring, by constructive_ring, by constructive_ring⟩
 
 /-! ## C. 5 and 6 parts inside the split octonions -/
 
@@ -234,7 +240,7 @@ def n6 (x : V6 R) : R := x.1 * x.2.2.2.2.2 - x.2.1 * x.2.2.2.1
 macro "zparts" : tactic =>
   `(tactic| (simp only [Monopole.p5, Monopole.p6, Monopole.n5, Monopole.n6, Prod.mk.injEq]
              repeat' apply And.intro
-             all_goals grind))
+             all_goals (first | trivial | constructive_ring)))
 
 theorem p5_unit (x : V5 R) : p5 (1, 0, 0, 0, 1) x = x ∧ p5 x (1, 0, 0, 0, 1) = x := by
   obtain ⟨a, u1, u2, v3, b⟩ := x; constructor <;> zparts
