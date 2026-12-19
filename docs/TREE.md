@@ -78,7 +78,7 @@ is a separate question, answered in each page's "Known vs new" section: a page c
 ## A page on two branches
 
 One home, plus "also at": the home is the branch the question came from, and the header and the registry name the other
-branches. Vortex temperature is home at `1.9` (Brennan asked for a dial from random to order) and also at 5.3 (fluids)
+branches. Vortex temperature is home at `1.9` and also at 5.3 (fluids)
 and 3.3 (Bell). This follows the Universal Decimal Classification's habit of relating two classes with a colon, so it
 can be written `1.9 : 5.3` where a short form helps.
 

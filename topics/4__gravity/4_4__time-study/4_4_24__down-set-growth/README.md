@@ -2,7 +2,7 @@
 
 **Tree [4.4.24-O](../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study · also at 1.4 (the power set dials) · follows [4.4.19](../4_4_19__append-only-log/) to [4.4.22](../4_4_22__written-dial/) and [1.4.6](../../../1__dials/1_4_6__fractional-powerset-dials/)
 
-> **Brought onto main Dec 2, 2026.** Written Dec 1 on a side branch and kept there until the tidy-up (Brennan, Dec 2: "making sure we have the old work off the old branches"). Since then [C88 and C96](../../../../docs/AXIOMS.md) made the order-free reading exact: the scalar operation is the order-free slice of straight-line maps, and the full maps, where order matters, stay in the theory. So where this page says "the operation is the rule for what is not ordered", read the scalar operation; stacking by lines y = mx + b is the part where order matters.
+> **Brought onto main Dec 2, 2026.** Written Dec 1 on a side branch and kept there until the tidy-up. Since then [C88 and C96](../../../../docs/AXIOMS.md) made the order-free reading exact: the scalar operation is the order-free slice of straight-line maps, and the full maps, where order matters, stay in the theory. So where this page says "the operation is the rule for what is not ordered", read the scalar operation; stacking by lines y = mx + b is the part where order matters.
 
 > **Names:** "partial power set" is Brennan's phrase for a slice of all subsets; here it is made exact as the
 > **down-sets** of an order (order ideals; Rideout and Sorkin's **partial stems**). It is not the *fractional* power set

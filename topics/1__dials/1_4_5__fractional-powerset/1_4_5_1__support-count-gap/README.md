@@ -58,7 +58,7 @@ held(k) = 2^(k+1), high side).
 
 ## Fields, not moves
 
-Brennan's rule (Dec 14, 2026: "the design surface for the language now includes not only moves, but also fields"):
+the project's rule (Dec 14, 2026: "the design surface for the language now includes not only moves, but also fields"):
 the set carries one field, `exactCount`; the count `held` is read from it with the cube's layers. No new move.
 The cube layers are the library's `layer` (page 0.1.2), the same layers as Fermat's proof golf.
 

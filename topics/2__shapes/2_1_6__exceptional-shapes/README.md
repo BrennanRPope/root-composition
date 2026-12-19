@@ -262,7 +262,7 @@ Coxeter's *Regular Polytopes*. **New here:** the tracing. **Status: counted.**
 
 **Verdict: a bridge.** It was already half in the catalog through the Q# page.
 
-## 9. Polish (Brennan's ask)
+## 9. Polish
 
 Every numerical result got a cheap exact pass after the floating-point one (P1 to P5):
 

@@ -269,7 +269,7 @@ more than a shared word, i.e. that the k > 0 side of the dial supplies the negat
 
 ## 7. The other set operations, at the most granular level
 
-Brennan's question: try the other set operations at the most granular level, "or maybe that is the dial k". Builds on
+a follow-up question: try the other set operations at the most granular level, "or maybe that is the dial k". Builds on
 `../../1__dials/1_2_1__trace-dial-survey/` C9 (Lean `idem_defect`, `bits_closed_iff`: bits stay bits only at k = −1 and k = −2).
 
 **The algebra (K1).** With P = −k·a the share of the ambient and independent sets: union = a ∘ₖ b; XOR = a ∘₂ₖ b;

@@ -3,17 +3,16 @@
 # Own-zero tick: does axiom 2 give axiom 6's tick part?
 
 > Brennan, Dec 4, 2026, 20:17 CT (quoted in the main chat): "I just reset my usage and only have 8 hours, so please do
-> your best to advance all projects". Earlier (Dec 3, 20:53): "if we've identified something as central and not proven,
+> your best to advance all projects". Earlier (Dec 3): "if we've identified something as central and not proven,
 > I think we can just keep working on it until we run into an answer."
 
-**Adopted (Dec 5, 03:06, Brennan: "Both"): axiom 6's tick part now rests on "a pull is a meeting with the neighbours".**
+**Adopted (Dec 5, Brennan: "Both"): axiom 6's tick part now rests on "a pull is a meeting with the neighbours".**
 **Narrowed (Dec 18, 2026, Brennan: "Narrow the flag"): the pull's straight-line part is proved (rounds 5 and 6); the
-three standard reading rules it used are derived in round 7 and came off the flag the same day (Brennan: "Take them
-off"); the flag stays only on building the pull from meetings, which round 8 derives from locality, own zero and no
+three standard reading rules it used are derived in round 7 and came off the flag the same day; the flag stays only on building the pull from meetings, which round 8 derives from locality, own zero and no
 signalling on the pair (Dec 18, 2026); round 9 builds that last from a shared record (Dec 18, 2026); the flag came off
-the same day (Brennan: "Yes, it should come off"); round 10 derives that no signalling from locality (axiom 3a) and
+the same day; round 10 derives that no signalling from locality (axiom 3a) and
 counting by members, and round 11 does the same for the form of a reading, all but an empty slot reading nothing
-(Dec 18, 2026); that piece is now read into axiom 3a (Brennan: "Read it into 3a"); round 12 checks it on every dial: it holds
+(Dec 18, 2026); that piece is now read into axiom 3a; round 12 checks it on every dial: it holds
 when readings count the dial's steps; round 16 finds axiom 3b's direction (toward, not away) follows from a floor
 on the tick's kept quantity, which also fixes the strength at 1 on whole numbers (Dec 18, 2026).**
 
@@ -119,7 +118,7 @@ strength 1, splits the bump into two that ride the wall exactly. Right: strength
 
 ## Round 3: can "a pull is a meeting" be derived?
 
-> Coordinator relay, Dec 5, 04:12, after Brennan's "Both" to waiting on the clock flag: clear axiom 6's remaining flag
+> Coordinator relay, Dec 5, after Brennan's "Both" to waiting on the clock flag: clear axiom 6's remaining flag
 > on the clock part from the operation and existing axioms, in Lean, and ask before any axiom change. The "two-part
 > value" part of that flag was already settled in round 1; what's left is the reading that a pull is a meeting.
 
@@ -203,7 +202,7 @@ On a plain tally it fails: a classical mix splits into its parts only one way, s
 forced. It needs the joint record of two cells, which axioms 2b and 7a to 7c already give as the product (C120, Lean),
 and a record with more than one way to split, which complex values have (steps 1 to 3 of the physics ledger). Building
 one steering pair on the product in Lean would make axiom 6's linearity a consequence of no signalling, and would let
-its flag be proposed for retirement, on Brennan's word.
+its flag be proposed for retirement, with the maintainer's approval.
 
 ## Round 6: steering built on two cells (Dec 17, 2026)
 
@@ -241,7 +240,7 @@ at one shared pair made it unnecessary.
 derive: a far reading along u leaves Φ u (the update after a reading), the displacement is a linear reading of the
 cell's mix (an expected value), and each member of a collection is pulled by its own reading. With them, the straight-line
 part of axiom 6's "a pull is a meeting" follows from *nothing outruns the wall*. Axiom 6's flag was narrowed to
-what is still unproven on Dec 18, 2026 (Brennan: "Narrow the flag"): the straight-line pull is listed as proved, and
+what is still unproven on Dec 18, 2026: the straight-line pull is listed as proved, and
 the build of a pull from meetings with the neighbours stays flagged with these three reading rules
 ([AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
@@ -424,7 +423,7 @@ assumption into locality, where it already lived; nothing new is assumed. Two th
 (a reading's total over a collection depends only on its mix) still assumes no signalling over every collection with
 that mix, not just the two far frames here. Deriving it the same way needs steering with larger far frames, so that
 every such collection is left by some far reading (Hughston, Jozsa and Wootters in general): round 11 takes that up. And moving
-axiom 6 from the axioms to a core result also waited on his yes (it moved Dec 18 as core result 2.11). On dial k it holds with readings counted in steps (round 12).
+axiom 6 from the axioms to a core result also waited for the maintainer's approval (it moved Dec 18 as core result 2.11). On dial k it holds with readings counted in steps (round 12).
 
 ## Round 11: the form of a reading from locality (Dec 18, 2026)
 
@@ -520,11 +519,12 @@ same for every k.
 displacement and the totals count the dial's steps. Lean shows that is the only evenly spaced count; that round 6's
 reading must use the evenly spaced count is the reading, not yet a theorem. This also says something about the
 physics: on a dial with pair picks, a pull that sends no signal is linear in steps, the dial's log, not in values. Axiom 6
-moved to the core results as 2.11 the same day (Brennan: "Merge it").
+moved to the core results as 2.11 the same day.
 
 ## Round 16: which way a pull points (axiom 3b, Dec 18, 2026)
 
-> Brennan, Dec 18, 2026, on a call (relayed): "The physics work should try to derive axiom 3b next."
+The question: axiom 3b says an update moves a point's zero toward its neighbours', not away. Can that direction be
+derived instead of assumed?
 
 **Result. Axiom 3b's direction, toward the neighbours and not away, follows from one thing: the tick keeps a quantity
 that has a floor (a cheapest state). On the checkerboard pattern the pull of round 8 moves the gap between the two
@@ -593,7 +593,7 @@ own zero builds the displacement as the one thing a tick may read, and meetings 
 The one new reading is that **a pull is a meeting of a cell with its neighbours**. Nothing forces that: a cubic pull
 and sine sync keep every rule tried here except it (round 3). Round 8 (Dec 18, 2026) found what does force it: own zero together with no signalling on the pair of differences a
 cell reads, which rules out the cross term that slips past every rule taken one at a time; round 9 builds that no signalling from one shared record of the two neighbours and a far cell. It is the natural reading once axiom 7 says cells combine only by meeting, so
-Brennan moved axiom 6's tick flag to that reading (Dec 5, 03:06, "Both"; [AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
+Brennan moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
 ## Assumptions
 

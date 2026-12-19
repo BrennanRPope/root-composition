@@ -2,11 +2,11 @@
 
 # No shared zero: does axiom 2 give axiom 6?
 
-> Brennan, Dec 4, 2026, 22:51 UTC, picking the next flagged axiom: "Axiom 6". Earlier, on axiom 6 (Dec 3, 21:19): "we
-> wanna have assumptions that require less"; (Dec 4, 09:02) "I think space is grainy underneath, so we definitely don't
+> Brennan, Dec 4, 2026, picking the next flagged axiom: "Axiom 6". Earlier, on axiom 6 (Dec 3): "we
+> wanna have assumptions that require less"; (Dec 4) "I think space is grainy underneath, so we definitely don't
 > wanna assume that it's smooth".
 
-**Adopted (Dec 5, 02:18, Brennan: "1. yes"): axiom 6 now rests on this.**
+**Adopted (Dec 5, Brennan: "1. yes"): axiom 6 now rests on this.**
 
 **Result. Yes, once axiom 2's "each point keeps its own zero" covers a value's size as well as its turn. A turn whose
 rule can't tell where a cell's zero sits is multiplication by one fixed value. Nothing else is assumed: not "built by
@@ -59,7 +59,7 @@ smoothness, which Brennan wants to avoid. Is there a reading that asks less?
      (`normscale_moves_zero`).
 
    So the reading needs the zero to move by **every** value, a size as well as a turn. A clock alone fixes a zero of
-   turn. Axiom 2's frames also carry their own rulers (Dec 1, 22:05, "Make it a frame"), and a frame's own rulers are a
+   turn. Axiom 2's frames also carry their own rulers (Dec 1, "Make it a frame"), and a frame's own rulers are a
    frame's own unit; C107 already finds that a dial chosen cell by cell is only a change of units. Reading the rulers as
    a cell's own unit of size is what closes the gap.
 
@@ -71,10 +71,10 @@ a new piece. The one choice left is whether axiom 2's own rulers set a cell's ow
 size-dependent turns are allowed, and they are exactly the nonlinear turns quantum mechanics rules out by fiat. With
 it, a turn that depends on a value's size is out: the linearity of turns comes from no shared zero.
 
-The folded part (a frame's tick counts as one of axiom 6's turns, Dec 4, 22:42) still rests on reading a frame's last
+The folded part (a frame's tick counts as one of axiom 6's turns, Dec 4) still rests on reading a frame's last
 two entries as one two-part value. Given that, the same theorem makes the tick a multiplication.
 
-Brennan took this reading (Dec 5, 02:18, in the main chat: "1. yes"). Axiom 6's note on
+Brennan took this reading (Dec 5, in the main chat: "1. yes"). Axiom 6's note on
 [AXIOMS.md](../../../../../../../docs/AXIOMS.md) now rests on axiom 2's own zero, turn and size both, and the two old
 readings drop ([change log](../../../../../../../docs/AXIOM-CHANGELOG.md)). The flag stays for the tick part only.
 

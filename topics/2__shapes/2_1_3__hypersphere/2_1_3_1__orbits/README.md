@@ -402,7 +402,7 @@ first order it follows from known structure, so the real test of the hidden symm
 from the exact orbit equation in strong gravity (no approximation). E: the second-order turn split into the pairs
 coming back squared (green) and the new part from triples of charges (blue). F: the rule, order by order.*
 
-Brennan's go-ahead to follow the leads, and the coordinator's yes to "test the pair rule at the next order", since
+the maintainer's approval to follow the leads, and the coordinator's yes to "test the pair rule at the next order", since
 section 10 named the second order as the real test of the hidden symmetry. Method: for a small visitor (section 9's
 setup) the orbit around a four-charge black hole can be solved exactly, so the second order is read off an exact
 equation rather than built up term by term. Checks: `../division-algebras/magic/order2/checks_order2.py`,
@@ -501,7 +501,7 @@ with no precession confirmed through third order in G from scattering. New here:
 correction, and the corrected comparable-mass advances. The one-charge T₂ = 9ν/2 is an order-G⁴ effect (it comes
 from the fourth-order scattering coefficient), where the N = 8 question is, as far as I found, still open; if the
 unchecked block above is right, the no-precession property of one-charge pairs fails there at comparable masses.
-**Does it open a lead?** Yes, two. The error is worth reporting to the author (Brennan's call). And the one-charge
+**Does it open a lead?** Yes, two. The error is worth reporting to the author. And the one-charge
 result makes a sharp prediction for N = 8 supergravity at fourth order in G, testable by anyone with the
 fourth-order amplitude or by deriving the one unchecked block.
 

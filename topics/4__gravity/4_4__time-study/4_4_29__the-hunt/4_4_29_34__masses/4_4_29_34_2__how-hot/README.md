@@ -2,11 +2,11 @@
 
 **Tree [4.4.29.34.2-O](../../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../../README.md) › [4.4.29.34 masses](../README.md) · also at 6.2 (the granularity dial)
 
-> Brennan, Dec 2, 2026, 15:52 UTC, answering the offer to look for what in the axioms could set how hot the clock net is, or push it to its critical point: "Yes let's go!". Background: the scale page ([4.4.29.34.1](../4_4_29_34_1__a-scale/README.md), C90) found that the only scale between one cell and the whole net is how close the net sits to its critical point, and that this closeness is a cost per cell (a temperature) the axioms don't set.
+> Brennan, Dec 2, 2026, answering the offer to look for what in the axioms could set how hot the clock net is, or push it to its critical point: "Yes let's go!". Background: the scale page ([4.4.29.34.1](../4_4_29_34_1__a-scale/README.md), C90) found that the only scale between one cell and the whole net is how close the net sits to its critical point, and that this closeness is a cost per cell (a temperature) the axioms don't set.
 
 **Result. Nothing in the axioms pulls the net to its critical point: the net keeps whatever cost it starts with, and that cost alone sets how hot it is. Started blank (every clock the same) it stays cold forever. But started the way the axioms most plainly suggest, with no shared zero (every clock's turn its own, picked at random, nothing moving), the 3D net settles 1.7% below its critical point, with no knob at all. In 2D the same start lands far too hot, in 4D well on the agreeing side: only 3D lands near the point. On the scale page's line that gives particles about 7 cells wide, not the many powers of ten real masses would need. So it is a near-miss that may be a coincidence of the grid's numbers, not a mechanism.**
 
-> **Later (Dec 2, 16:55 UTC): it was the grid's.** On random 3D nets, the kind Brennan's spacetime hunch points to, the same start lands 12% below or 48% above the critical point ([4.4.29.34.2.1](4_4_29_34_2_1__other-nets/README.md), C93). Running it only on a cubic grid was a miss: the axioms don't ask for one.
+> **Later (Dec 2): it was the grid's.** On random 3D nets, the kind Brennan's spacetime hunch points to, the same start lands 12% below or 48% above the critical point ([4.4.29.34.2.1](4_4_29_34_2_1__other-nets/README.md), C93). Running it only on a cubic grid was a miss: the axioms don't ask for one.
 
 ![Four panels. 1: temperature against time for three runs started with no shared zero (two of 24³ cells, one of 32³): each jumps up within the first few time units and settles just under the dashed critical point at 2.20. 2: settled temperature against starting cost per cell for four starts: rising from 1.55 (turns spread half as far) to 2.16 (no shared zero), every point below the critical point. 3: settled temperature in 2, 3 and 4 dimensions for the no-shared-zero start, beside the known point where agreement sets in: 2D lands at 1.52, far above its point at 0.89 (too hot); 3D at 2.17, just below its point at 2.20; 4D at 2.98 with agreement 0.50 (agreeing side). 4: the scale page's width line against distance from the critical point on log axes, with the no-shared-zero start marked at about 7 cells; a note says a particle is about 10²⁰ cells if a cell is the Planck length](figures/hh1_how_hot.png)
 
@@ -35,7 +35,7 @@ Nothing is fitted and no measured number is compared. The critical points used a
 
 ## Assumptions
 
-- The axioms as on docs/AXIOMS.md at Dec 2, 05:48, read as on the critical-point pages: unit clocks, cost 1 − cos per link, a square, cubic or hypercubic grid with periodic edges, lossless x = 2 update run as a leapfrog step with time step 0.05 (energy kept to about 1e-5 per cell).
+- The axioms as on docs/AXIOMS.md at Dec 2, read as on the critical-point pages: unit clocks, cost 1 − cos per link, a square, cubic or hypercubic grid with periodic edges, lossless x = 2 update run as a leapfrog step with time step 0.05 (energy kept to about 1e-5 per cell).
 - "No shared zero" read as independent turns spread evenly round the circle, all at rest. This is a reading of local frames, not forced by them: other starts with no shared zero (moving clocks, a different spread) would land elsewhere, as H1 shows.
 - Temperature read as the mean squared rate; settled values are averages over the second half of each run.
 - One run per dimension in H3; three runs in 3D. No literature value for the 4D point was used; the 4D reading rests on the agreement staying at 0.50.

@@ -14,7 +14,7 @@ The cube of theories (c, G, ħ) is a classification, not a derivation. Its relat
 
 ![the cube with the G edges highlighted](figures/m1-bronstein-cube.png)
 
-## 1. What the cube is based on (Brennan's question)
+## 1. What the cube is based on
 
 - **Origin.** Bronstein drew the scheme in the 1930s; Zelmanov and Okun popularised it as a cube (Okun 2001, hep-ph/0112339; history in Gorelik 2005). Each corner keeps or drops c, G and ħ, and the theories are placed by hand. So by itself it is a classification by which constants a theory keeps.
 - **What has been proved going down (switching a constant off).**

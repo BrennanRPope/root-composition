@@ -77,7 +77,7 @@ Full printout: [checks_output.txt](checks_output.txt).
 
 ## What it means for the hunt
 
-- **Core result (Brennan, Dec 1, 23:33: "Add it to core results"):** the price of energy at a place is its clock rate (claim C70, docs/AXIOMS.md). Its exact pieces are in Lean; the full statement is checked numerically and uses the unproven coupling of energy to clocks.
+- **Core result:** the price of energy at a place is its clock rate (claim C70, docs/AXIOMS.md). Its exact pieces are in Lean; the full statement is checked numerically and uses the unproven coupling of energy to clocks.
 - "Price" gives one name to three things the hunt already had: the clock offset (price of supply), the redshift (price of energy), and the push inside matter (price of the frame budget). Brennan's economics view is a faithful reading of the field, not an extra piece.
 - Local prices answer his "they don't know the universal price yet": nobody ever knows it. Neighbour-only updates are enough, the news moves at one cell per tick, and the only settled agreement is on the far clock.
 - What never settles is exactly what the hunt calls matter-like: held turns. A particle, read this way, is an arbitrage the net can't trade away.

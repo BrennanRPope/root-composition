@@ -26,7 +26,7 @@ and [LICENSE-docs](../LICENSE-docs) (CC BY 4.0), are what apply. Where this page
 
 ## If you reuse or fork the write-ups, figures or data (CC BY 4.0)
 
-- **Give credit.** Name the creator (Brennan R. Pope), keep the copyright and license notices and the disclaimer, and
+- **Give credit.** Name the creator, keep the copyright and license notices and the disclaimer, and
   link to the source where you reasonably can (section 3(a)(1)).
 - **Say if you changed it,** and keep any earlier notes of changes (section 3(a)(1)(B)).
 - **No endorsement implied.** Don't suggest that the author endorses or sponsors your version (section 2(a)(6)).

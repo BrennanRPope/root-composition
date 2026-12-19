@@ -1,4 +1,4 @@
-# Still in progress (last synced Nov 25, 2026, 08:38 UTC)
+# Still in progress (last synced Nov 25, 2026)
 
 > **Historical log.** This page records how the repo was first assembled, on Nov 25 and 26, 2026, when work was
 > copied in from other sessions. It is kept as a record and is no longer updated. Main is the record now: new work

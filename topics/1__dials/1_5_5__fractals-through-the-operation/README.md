@@ -5,8 +5,7 @@
 > **Names:** some words on this page (wall, lift, address) also mean something else in standard math, physics or
 > computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-**open (Nov 30, 2026).** Written as the journey, in the order the work happened, misses included (Brennan: "I want this
-to be a journey not just a clean result").
+**open (Nov 30, 2026).** Written as the journey, in the order the work happened, misses included.
 
 Asked for by Brennan on the Nov 30 call: "I'd like to do a deep dive on fractals with this law and see if we can find
 some things out, maybe the way fractals can be used to represent fluid flow in Navier–Stokes in 3D ... something we just

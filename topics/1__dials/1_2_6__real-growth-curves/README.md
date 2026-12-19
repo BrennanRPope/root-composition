@@ -37,7 +37,7 @@ each). Pictures: `figures.py` → `figures/1` to `figures/6`. Data: `data/` (sou
   (1984 and 1993, against 1967 in the data).
 - **Moore's law, counted as transistors per chip, has not left its curve.** Through 2021 the best chip so far sits on
   k = 0 to within 0.003, doubling every 2.0 years, and a plain exponential forecasts better than every curve with more
-  knobs (Figure 5). Brennan's hunch is right for a cousin of it: **clock speed** rode k = 0 (doubling every 2.7 years)
+  knobs (Figure 5). the working conjecture is right for a cousin of it: **clock speed** rode k = 0 (doubling every 2.7 years)
   until 2003 and then stopped dead at 4.7 GHz; by 2021 the old line is 51 times too high. That is the known end of
   Dennard scaling.
 - **A ceiling needs k to turn without end (Figure 6).** If k stays below some bound, E grows at most like a line, and

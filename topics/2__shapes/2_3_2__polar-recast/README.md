@@ -220,7 +220,7 @@ The next test is whether every known 5-region holographic inequality has all its
 they do, "holographic = higher simplices carved out" would be a clean geometric description of the cone.
 
 
-### 6b, follow-up. Every five-region holographic rule, checked (Brennan's yes, Nov 26)
+### 6b, follow-up. Every five-region holographic rule, checked
 
 **Spoken result.** Yes, it holds for every one of them. Apart from plain subadditivity, all 357 five-region
 holographic rules say the same kind of thing: pick a group of corners with three or more regions, and their weights

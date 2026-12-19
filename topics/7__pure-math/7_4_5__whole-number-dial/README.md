@@ -6,7 +6,7 @@
 
 **What this is:** what the operation a ∘ₖ b = a + b + k·ab does on the whole numbers 0, 1, 2, …, where k can't be divided by. Status: working; the Lean file compiles with standard axioms only (built in a cloud session on Dec 16, 2026; CI builds it on the branch). Parent: [7.4 Numbers and primes](../README.md). Lean: [`Lean_7_4_5__WholeNumberDial.lean`](../../../lean-library/FusedAlgebra/Topics/Lean_7_4_5__WholeNumberDial.lean).
 
-Started Dec 16, 2026, on Brennan's word "Start on item 1", the first recommendation of the generalist review of that morning: a page and a small Lean file on the whole-number dial.
+Started Dec 16, 2026, with the maintainer's approval "Start on item 1", the first recommendation of the generalist review of that morning: a page and a small Lean file on the whole-number dial.
 
 Checks: [`checks.py`](checks.py) → [`checks_output.txt`](checks_output.txt), **11 of 11 pass** in about 5 seconds (plain Python, whole numbers only). Pictures: [`figures.py`](figures.py) → [`figures/`](figures/). Colour key: **green = built and checked here, orange = known (Hilbert's example), red = where unique splitting fails.**
 

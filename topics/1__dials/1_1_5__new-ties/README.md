@@ -3213,7 +3213,7 @@ neighbouring ratios.
 
 ## 26. Round 22 (DRAFT): an independent recheck of round 21, and the smallest cases of Conjecture 21.2
 
-*Round 22, DRAFT. Brennan's go-ahead after round 21 ("Yes let's do it!!"). Code: `explore22.py`, `checks22.py` (5/5, a few
+*Round 22, DRAFT. the maintainer's approval after round 21 ("Yes let's do it!!"). Code: `explore22.py`, `checks22.py` (5/5, a few
 seconds, under 0.1 GB), `figures22.py`; the referee's files are in `referee22/`. Pictures: Figures 71 and 72.*
 
 ### 26.1 The short answer

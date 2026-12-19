@@ -372,7 +372,7 @@ question 2 with the arrow added: append rows only at the top and see what change
 ## What's open
 
 1. **Where does the bit come from?** Round 2 ([4.4.21](../4_4_21__written-edge/)): from an uneven write rule, which leaves a readable direction with every write undoable. Not from the axioms at one place. Whether many law steps at many places can carry it,
-   for instance by a boundary where the log starts (Brennan's "grown"), is untried.
+   for instance by a boundary where the log starts, is untried.
 2. **Is the bit the same as the clumped start?** 4.4.19 needs a clumped or simple start; this page needs a choice of half.
    A log that starts at one row and only grows upward has both at once. Whether either implies the other is open.
 3. **Sprinkle instead of a grid.** Rebuild the self-writing log on randomly placed points (causal-set style) and check that

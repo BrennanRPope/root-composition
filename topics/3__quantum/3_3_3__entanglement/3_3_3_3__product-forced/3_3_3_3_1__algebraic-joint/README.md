@@ -80,7 +80,7 @@ polynomial map, the same two moves the operation itself is made of. Two steps in
 The impostor fails exactly here: the sign or phase of a determinant is not a polynomial. With adding, round 3's Lean
 (`halving_of_additive`, `additive_of_units`) and round 2's no order between cells give the rest of 3.3.3.3's chain.
 
-**5. Round 2: the append-only log (Dec 3, 21:05, on the standing direction to keep going).** Can the log, where nothing
+**5. Round 2: the append-only log (Dec 3, on the standing direction to keep going).** Can the log, where nothing
 is erased (C25, 4.4.30), supply the algebraic reading? Three looks, all misses, one with a sharp lesson.
 
 - *The writes.* Axiom 5 writes each entry from the last ones plus a pull, and the pull may be any function of the net. So

@@ -16,17 +16,17 @@ On the four standard ones, the moves help in two (the geometric series and Cauch
 ways, and as sizes multiplying) and help nowhere in two (AM–GM, √2). Those two name the moves we are missing. Cauchy–
 Schwarz in moves is also longer than the plain proof, which names a third missing move.
 
-**Round 2 (Dec 10, later): the three missing moves are built, and they close all three gaps.** Brennan: "Both" (build
+**Round 2 (Dec 10, later): the three missing moves are built, and they close all three gaps.** (build
 the missing moves, then hull, push and bisect). With **drop**, **discriminate** and **descent**, AM–GM goes from no
 move to one line, as short as the plain proof; √2 goes from no move to 9 lines against the plain 16; Cauchy–Schwarz
 becomes split, relative turn, drop (3 lines; the plain proof is still 1). Push, from 9.2.5.1, also turns one of the
 fundamental theorem's hypotheses into a move. See [Round 2](#round-2-the-missing-moves-built-dec-10).
 
-Later the same day (Brennan: "Rename all") drop became **yield part bound** and discriminate **yield bound by
+Later the same day drop became **yield part bound** and discriminate **yield bound by
 discriminant**, under the naming scheme on [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft); the old Lean names stay as aliases.
 
 **Round 3 (Dec 10, later): Gauss–Lucas is proved in moves, and the fundamental theorem's leash is proved in its size
-form.** Brennan: "Do those two." Gauss–Lucas (critical points lie in the hull of the roots) is split, hull, read,
+form.** Gauss–Lucas (critical points lie in the hull of the roots) is split, hull, read,
 with one new candidate move for the case where the critical point is itself a root. For the fundamental theorem, the
 top term wins on a big circle and keeps the polynomial within 45° of zⁿ, now proved from the coefficients; what is
 still a hypothesis is turning that 45° bound into the whole-number angle readings morph counts. See
@@ -49,7 +49,7 @@ first try in moves was longer than the plain proof (7 lines), which pointed at a
 slanted floor, **yield bound by line** (new candidate). With it Jensen is one line of setup and one of arithmetic. See
 [Round 6](#round-6-jensens-inequality-dec-10).
 
-**Round 7 (Dec 11): Rouché now counts zeros, not just turns.** Brennan: "Let's work on the rouche proof now". The
+**Round 7 (Dec 11): Rouché now counts zeros, not just turns.** The
 missing link was the argument principle, built here for a polynomial given by its roots: directions add when you
 multiply, so a polynomial turns once round a loop for every root inside. With it, Rouché's leash gives "same number
 of roots inside", and "no turns at the edge, so no root inside" is a theorem. One new candidate, **yield winding number of product equal sum of winding numbers**.
@@ -132,7 +132,7 @@ smaller witness (`sqrt2`, 9 lines).
 Not built: the infinitude of primes. Core Lean has no prime numbers, so the definitions and the factor lemma would
 come first; Euclid's proof (a prime factor of n! + 1 is bigger than n) uses no move either.
 
-One proof per fact (Brennan, Dec 17, 2026): the plain proofs named on this page (`odd_squares_plain`,
+One proof per fact: the plain proofs named on this page (`odd_squares_plain`,
 `geometric_plain`, `cauchy_schwarz_plain`, `am_gm_plain`, `sqrt2_plain`) proved the same statements as the moves
 proofs, so the library now keeps only the moves proofs. The page keeps the plain proofs' descriptions and line
 counts as the record of the comparison.
@@ -253,7 +253,7 @@ error budget that grows with n. That reader is the missing move; it is not built
 40% are the Horner estimate. That estimate is a geometric series, S(1 + R + … + Rⁿ⁻¹), which **climb** already
 reads; it was bounded by hand (`gb_le`), which points at a missing link between climb and size bounds.
 
-**The plan from here** (Brennan, Dec 10, on a call). Step one: prove out the moves on proofs that should come
+**The plan from here**. Step one: prove out the moves on proofs that should come
 easily (Gauss–Lucas and the fundamental theorem, this round). Step two: pick proofs where the moves already cover
 about 90%, and use each to find the few new moves worth adding; avoid proofs where nearly every step would need
 inventing. Start with the one most likely to help Lee–Yang ("if you can find a proof, it's mostly ours, and then has
@@ -504,7 +504,7 @@ kernel. What the side by side does show is that two steps of the old proof are g
 read in that form and the conversion never comes up. Read back into the plane, it would need chord ≤ arc again.
 
 **What the length says.** The longest piece is the stretch read, 17 lines with its helper, against 2 for the walk.
-Brennan's rule is that a long stretch may mean a move is missing. This one reads as a move: a climb on dial 1 of a
+the project's rule is that a long stretch may mean a move is missing. This one reads as a move: a climb on dial 1 of a
 small amount y stays pinned near 1 while ny is small. It has one use, so it is noted here as a possible candidate,
 **read a climb that dies away**, and not built.
 

@@ -35,7 +35,7 @@
 
 ## Two rungs, one per direction
 
-Brennan's follow-up on the call: "maybe it's two different dials that we have been turning at the same rate". So give each direction its own rung n₁, n₂, read each as a count (1 + cos(πn), the Euler number of an n-sphere slid), and multiply.
+a follow-up question on the call: "maybe it's two different dials that we have been turning at the same rate". So give each direction its own rung n₁, n₂, read each as a count (1 + cos(πn), the Euler number of an n-sphere slid), and multiply.
 
 **What works.**
 - **The operation does multiply counts, exactly.** count₁ × count₂ − 1 = a + b + ab, with a and b the reduced counts, at every setting, whole or not (C14). So "two rungs multiplied" and "the operation on reduced numbers" are the same thing.

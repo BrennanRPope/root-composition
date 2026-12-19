@@ -248,7 +248,7 @@ matrix with points on a line, the distances add, so three equal pair factors are
 
 ## Part 4. Correct the record (four sentences)
 
-Applied on Nov 26, on Brennan's yes: each page now carries the corrected sentence with a pointer back here.
+Applied on Nov 26, with the maintainer's approval: each page now carries the corrected sentence with a pointer back here.
 
 | Page | What it says | What it should say |
 |---|---|---|

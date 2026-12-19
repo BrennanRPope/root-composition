@@ -10,8 +10,7 @@ done in the world, come back to pure mathematics and then apply it again."
 
 **Disciplines (Dec 14, 2026).** The names are now checked against mathematics (with Mathlib), computer science
 (programming languages, SQL), computer graphics (shaders, WebGL, Three.js), physics and other engineering fields such
-as signal processing (Brennan, call: "I just wanted to include computer science"; "I can see physics being a big
-one"). The rule is on [9.2.5](../README.md#which-moves-come-in-and-the-veneer-rule).
+as signal processing. The rule is on [9.2.5](../README.md#which-moves-come-in-and-the-veneer-rule).
 
 **The result.** Thirty operations from the three families, checked against the proof moves of
 [9.2.5](../README.md). Fourteen are already here, as a move or a library theorem under another name: map is carry, a
@@ -32,9 +31,9 @@ Under the naming scheme, clamp, pin, bracket and probe are now **yield probabili
 
 **Names (Dec 10, evening).** Brennan's naming scheme is on [9.2.5](../README.md#shortcuts-named-chains-of-moves-draft):
 `is_` for yes-or-no tests, `yield_` for moves that change no shape and hand back a proved fact, plain verbs for
-moves that change the shape. Renames of the moves on this page wait for his yes.
+moves that change the shape. Renames of the moves on this page wait for the maintainer's approval.
 
-**Dec 10, later: hull, push and bisect are built** (Brennan: "Both", with the showcase's three missing moves first).
+**Dec 10, later: hull, push and bisect are built**.
 See [Built: hull, push and bisect](#built-hull-push-and-bisect-dec-10) below.
 
 ![Thirty borrowed operations in three columns, coloured by whether they are already a move or a candidate](figures/borrowed.png)
@@ -76,7 +75,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 | CHECK constraint | a rule every row must keep | a property closed under compose: off the wall (slope ≠ 0), slope > 0, a chance in [0, 1] | yes: one closure theorem in place of a check in each proof |
 | interval rows | one row stands for a whole range of values | "for all p" as finitely many rows plus one symbolic step (the hybrid plan from the call) | maybe: needs exact interval arithmetic over fractions |
 | UNION / EXCEPT | set union and difference | the cube and inclusion–exclusion ([0.1.2](../../../0__trunk/0_1_2__boolean-lattice/README.md)); dial −1 is the chance of a union | have |
-| NULL | "no value" instead of a made-up one | the "no junk values" idea (Dec 9 call): `solve` could return nothing at the wall instead of a junk value | first marked no (clearer, not shorter); kept as the candidate **decline** |
+| NULL | "no value" instead of a made-up one | the "no junk values" idea (Dec 9): `solve` could return nothing at the wall instead of a junk value | first marked no (clearer, not shorter); kept as the candidate **decline** |
 
 ### Shader languages (GLSL, HLSL)
 
@@ -91,7 +90,7 @@ candidate that should shorten some proofs), **maybe** (needs something core Lean
 | clamp / saturate | keep a value in a range | same as CHECK: a chance stays in [0, 1] under dial −1 | yes, with CHECK |
 | slerp | interpolate along a rotation, at a constant rate | a fractional climb: slope to the power t along the helix | maybe: needs powers and logs (Mathlib) |
 | dFdx / dFdy | derivatives across the screen | dual numbers (dial 0) and the jet solver ([7.2.9](../../../7__pure-math/7_2_9__jet-solver/README.md)) | have |
-| swizzle | pick or reorder parts of a vector (v.yx) | read the parts of a multi-part number (quaternions, the four-part join) | first marked no (notation only); kept as the candidate **swizzle**: swap the parts, so (3, 4) becomes (4, 3), the mirror across the line y = x. It is not the conjugate, which gives (3, −4); on a complex number swizzle is i times the conjugate. Merged (Brennan, Dec 12, 2026) into **view as reflected**, the mirror move for any number of parts (`Lean_9_2_5_1__ViewAsMirror.lean`): swizzle is its setting nrm = (1, −1), c = 0 |
+| swizzle | pick or reorder parts of a vector (v.yx) | read the parts of a multi-part number (quaternions, the four-part join) | first marked no (notation only); kept as the candidate **swizzle**: swap the parts, so (3, 4) becomes (4, 3), the mirror across the line y = x. It is not the conjugate, which gives (3, −4); on a complex number swizzle is i times the conjugate. Merged into **view as reflected**, the mirror move for any number of parts (`Lean_9_2_5_1__ViewAsMirror.lean`): swizzle is its setting nrm = (1, −1), c = 0 |
 
 ## Worth trying first
 
@@ -239,7 +238,7 @@ stuff, I don't feel like does"), then put it back: "I'm actually thinking animat
 "a lotta times we were trying to prove things about flows". So animation is read here as proof moves: a tween is a
 deformation over time, an easing curve is a change of the clock, a blend is a weighted average. Round 1 covered the
 shader built-ins (GLSL, HLSL); this round is cameras, projections, geometry and animation, as engines and libraries
-such as Three.js offer them. His pick (Dec 10, 18:10, "let's build all 4"): slide, zoom, morph and unwrap are built
+such as Three.js offer them. His pick (Dec 10, "let's build all 4"): slide, zoom, morph and unwrap are built
 (below); the rest wait.
 
 **The picture.** A camera mostly does things we already have: moving, scaling and turning are lifts, the perspective
@@ -537,7 +536,7 @@ totals by slices; conjugation (cut, act, put back) for the act-in-the-middle sha
   layers is the elementary symmetric functions. That 1-D affine maps are 2×2 matrices is textbook.
 - **Known (round 2).** LINQ's standard query operators (Meijer, Beckman and Bierman 2006; .NET 3.5, 2007) and C#'s records (C# 9, 2020) are the functional list operations and value types under C# names. The facts behind the candidates are standard: a fold over a flattened list is the fold of folds; a product is zero only when a factor is (an integral domain); a commutative fold ignores order and splits over any partition; the idempotents of a ∘ a = a are 0 and −1/k.
 - **Known (round 3).** Lerp, look-at, perspective projection, scene graphs, easing and blending are standard graphics (any textbook, and libraries such as Three.js). Homotopy invariance of the winding number and its reparametrization invariance are standard complex analysis. Reading a ∘ b as a lerp toward the wall is the affine map written about its fixed point, which is known; naming it as a move is ours. The finite morph is the discrete dog-on-a-leash lemma (Poincaré–Bohl, a case of Rouché's theorem), the step behind certified winding-number computations; unwrapping a phase from readings with short steps is standard (phase unwrapping, numpy's `unwrap`).
-- **Known (rounds 4 and 5).** The convex hull property, degree elevation, the hodograph and de Casteljau's algorithm are standard (Farin, Curves and Surfaces for CAGD); positivity by Bernstein coefficients is a known certificate in verified computation. The argument principle, the intermediate value theorem, Rouché's theorem, Minkowski sums and stereographic projection are textbook. That a quadratic Bézier's control polygon is "two lines" bounding the curve is known; Brennan's call picture is that fact.
+- **Known (rounds 4 and 5).** The convex hull property, degree elevation, the hodograph and de Casteljau's algorithm are standard (Farin, Curves and Surfaces for CAGD); positivity by Bernstein coefficients is a known certificate in verified computation. The argument principle, the intermediate value theorem, Rouché's theorem, Minkowski sums and stereographic projection are textbook. That a quadratic Bézier's control polygon is "two lines" bounding the curve is known; the maintainer's call picture is that fact.
 - **Known (built from rounds 4 and 5).** Hull is the convex hull property of Bernstein weights; push is the winding number of zᵐ∘γ being m times that of γ, in a discrete form; bisect is the discrete intermediate value theorem and binary search. Proving them in core Lean and naming them as moves is ours.
 - **Known (round 6).** Restriction and gluing are the sheaf axioms (Leray 1946; Cartan; Grothendieck), on finite
   covers here; level sets and fibers are textbook; totals by slices are Cavalieri's principle and Fubini's theorem,

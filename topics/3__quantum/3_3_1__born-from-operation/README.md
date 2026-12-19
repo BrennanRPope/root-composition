@@ -104,7 +104,7 @@ is something the Bell page already showed the shared rotation respects.
 *Figure 2. A: total chance after one mixing turn for powers q; only q = 2 stays at 1. B: with the normalised rule, how much
 Bob's turn moves Alice's chance, for each q; zero only at q = 2.*
 
-## Try 4: a deterministic hidden rotation (Brennan's helix wish)
+## Try 4: a deterministic hidden rotation
 
 Brennan has asked for a deterministic hidden rotation under the probability. Give the system a hidden angle λ and read + when
 the setting is within 90° of λ.

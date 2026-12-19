@@ -22,7 +22,7 @@ A colour wheel works because each secondary colour mixes two *neighbouring* prim
 | discriminant | Δ | k + d | k² − 4d; its sign sorts the laws into three kinds | a function of k and d | landscape; dial-audit A7 |
 | shape number | d/k² | k + d | the one number of the (k, d) plane a unit change keeps | k and d with the unit divided out | dial-audit A6, Lean ratio_unit_free |
 | twin bases | α, β | k + d | k = α + β, d = αβ; the plane law adds (p,q)-numbers with bases 1 + x₀α, 1 + x₀β (Chakrabarti and Jagannathan 1991); d = 0 exactly when one base is 1 | the two roots of the (k, d) pair: new coordinates, no new freedom | q-deformation-dial Q4–Q6 (Nov 27) |
-| cubic form | C | k + d | zero on every (k, d) law (their unit curves are conics) | fixed at 0 by k and d (Brennan, Nov 26); nonzero only as a reading of shapes p reaches | dial-map note; affine-names §4 |
+| cubic form | C | k + d | zero on every (k, d) law (their unit curves are conics) | fixed at 0 by k and d; nonzero only as a reading of shapes p reaches | dial-map note; affine-names §4 |
 | Tsallis q | q_T | k | 1 − k (Tsallis 1988; Borges 2004) | a relabelling of k | dial-survey finding 2 |
 | Rényi index | n | k | n = 1 − k; Dong’s brane tension (n − 1)/(4nG) vanishes at k = 0 (Dong 2016) | a relabelling of k (the same index as Tsallis q) | bridges-study (Nov 28) |
 | torsion | T | k | the operation's order gap a ⊕ b − b ⊕ a at second order: k × the bracket on chains, zero on the 3-sphere sum √x·y·√x and on every commuting law | fixed by the operation's own rules (grouping, −(a⊕b) = (−a)⊕(−b)); in-between values are the order-dial mutation λ = 1 − f/2 and break grouping | torsion-dial T1–T8 (Nov 27) |
