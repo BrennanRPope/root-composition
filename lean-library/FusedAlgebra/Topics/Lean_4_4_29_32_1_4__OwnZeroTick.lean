@@ -80,6 +80,10 @@
      an overshoot has none (`keptQ_no_floor`) and its gap grows without bound (`off_strength_runs_away`). On whole
      numbers a pull with a floor has strength 0 or 1 (`floor_whole_strength`). Miss kept: at strength 1 the floor is
      reached by a growing gap (`keptQ_magic`, `magic_gap_grows`).
+  Q. Round 17. What could hold a pair at rest: a spring to a fixed place breaks own zero, but a spring between two
+     kinds at one place keeps it (`kindSpring_keepsOwnZero`), and it gives their relative motion a clock in place, a
+     rest frequency (`kind_uniform_gap`, `kind_checker_gap`). The floor allows it exactly in a window
+     (`kind_floor_iff`); at strength 1 the window is shut, so on whole numbers no mass fits (`no_mass_at_strength_one`).
 -/
 import FusedAlgebra.Topics.Lean_4_4_29_32_1_2__NoSharedZero
 import FusedAlgebra.Foundations.Lean_9_2_5__ConstructiveRing
@@ -1655,5 +1659,73 @@ theorem magic_gap_grows : gapSeq (-2) 4 = -4 ∧ keptQ (-2) (gapSeq (-2) 4) (gap
   constructor <;> decide
 
 end WhichWay
+
+/-! ## Q. Round 17: what could hold a pair at rest (Dec 19, 2026)
+
+The field's own pairs are waves (4.4.29.18, `OneSignMass.bump_moves`). To rest, something must pull a value back
+toward a place, and a spring to a fixed place breaks the frame's own zero (`onSite_spring_breaks_ownZero`). But own
+zero moves every value at a place alike, so a spring between two values at the same place (two kinds, or the two parts
+of a two-part value) keeps it. That spring makes their relative motion a clock in place: the uniform relative mode
+ticks with c = 2 − 2μ, a rest frequency, which is what a mass is. The floor (axiom 3c) then decides how strong it may
+be. -/
+
+section KindSpring
+
+/-- **The two-kind pull.** Plain words: the value x of one kind at a place is pulled toward its two neighbours of the
+same kind with strength n, and toward the other kind's value y at the same place with strength μ. Formally:
+n·((l − x) + (r − x)) + μ·(y − x). -/
+def kindPull (n μ x l r y : Int) : Int := n * ((l - x) + (r - x)) + μ * (y - x)
+
+/-- **A spring between kinds keeps the own zero.** Moving the frame's zero moves every value at every place alike,
+both kinds included, and the pull is unchanged; the fixed-place spring −w·x does not survive this
+(`onSite_spring_breaks_ownZero`). -/
+theorem kindSpring_keepsOwnZero (n μ c x l r y : Int) :
+    kindPull n μ (c + x) (c + l) (c + r) (c + y) = kindPull n μ x l r y := by
+  simp only [kindPull]; constructive_ring
+
+/-- **The relative motion, uniform along the line.** Plain words: if every place holds the same pair (x, y), the gap
+u = x − y between the kinds follows u' = (2 − 2μ)·u − u_before: a clock that ticks in place, with no neighbour
+needed. Formally: the tick next = 2·now − before + pull on both kinds, subtracted. -/
+theorem kind_uniform_gap (n μ X Xb Y Yb : Int) :
+    (2 * X - Xb + kindPull n μ X X X Y) - (2 * Y - Yb + kindPull n μ Y Y Y X) =
+      (2 - 2 * μ) * (X - Y) - (Xb - Yb) := by
+  simp only [kindPull]; constructive_ring
+
+/-- **The relative motion on the checkerboard.** Plain words: if the gap between kinds alternates in sign from place
+to place, it follows u' = (2 − 4n − 2μ)·u − u_before. Formally: at a place holding (x, y), whose neighbours hold
+(y, x) in the other order, the tick on x minus the tick on y. -/
+theorem kind_checker_gap (n μ X Xb Y Yb : Int) :
+    (2 * X - Xb + kindPull n μ X Y Y Y) - (2 * Y - Yb + kindPull n μ Y X X X) =
+      (2 - 4 * n - 2 * μ) * (X - Y) - (Xb - Yb) := by
+  simp only [kindPull]; constructive_ring
+
+/-- **The window the floor leaves.** Plain words: the relative motion keeps a quantity with a floor, both uniform and
+on the checkerboard, exactly when 0 ≤ μ ≤ 2 and 0 ≤ 2n + μ ≤ 2. Formally: from `keptQ_floor_iff` at c = 2 − 2μ and
+c = 2 − 4n − 2μ. -/
+theorem kind_floor_iff (n μ : Int) :
+    ((∀ a b, 0 ≤ keptQ (2 - 2 * μ) a b) ∧ (∀ a b, 0 ≤ keptQ (2 - 4 * n - 2 * μ) a b)) ↔
+      (0 ≤ μ ∧ μ ≤ 2 ∧ 0 ≤ 2 * n + μ ∧ 2 * n + μ ≤ 2) := by
+  rw [keptQ_floor_iff, keptQ_floor_iff]
+  constructor
+  · rintro ⟨⟨a, b⟩, ⟨c, d⟩⟩
+    exact ⟨by constructive_linarith, by constructive_linarith, by constructive_linarith, by constructive_linarith⟩
+  · rintro ⟨a, b, c, d⟩
+    exact ⟨⟨by constructive_linarith, by constructive_linarith⟩, ⟨by constructive_linarith, by constructive_linarith⟩⟩
+
+/-- **At strength 1 the window is shut: no mass on whole numbers.** With the pull's strength at 1 (round 16), the
+floor forces the spring between kinds to 0: light already uses the whole window. -/
+theorem no_mass_at_strength_one (μ : Int)
+    (h : (∀ a b, 0 ≤ keptQ (2 - 2 * μ) a b) ∧ (∀ a b, 0 ≤ keptQ (2 - 4 * 1 - 2 * μ) a b)) : μ = 0 := by
+  have ⟨a, _, _, d⟩ := (kind_floor_iff 1 μ).1 h
+  have hle : μ ≤ 0 := by constructive_linarith
+  exact Int.le_antisymm hle a
+
+/-- **With no pull along the line, a spring between kinds is a clock in place.** At μ = 1 the uniform gap from 1
+runs 1, 0, −1, 0, 1: a turn every four ticks, at rest. -/
+theorem kind_clock_in_place : gapSeq (2 - 2 * 1) 1 = 1 ∧ gapSeq (2 - 2 * 1) 2 = 0 ∧ gapSeq (2 - 2 * 1) 3 = -1 ∧
+    gapSeq (2 - 2 * 1) 5 = 1 := by
+  refine ⟨rfl, ?_, ?_, ?_⟩ <;> decide
+
+end KindSpring
 
 end OwnZeroTick

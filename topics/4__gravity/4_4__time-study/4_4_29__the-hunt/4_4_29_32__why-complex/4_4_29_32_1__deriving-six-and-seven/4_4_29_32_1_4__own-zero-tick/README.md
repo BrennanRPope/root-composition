@@ -14,7 +14,8 @@ the same day; round 10 derives that no signalling from locality (axiom 3a) and
 counting by members, and round 11 does the same for the form of a reading, all but an empty slot reading nothing
 (Dec 18, 2026); that piece is now read into axiom 3a; round 12 checks it on every dial: it holds
 when readings count the dial's steps; round 16 finds axiom 3b's direction (toward, not away) follows from a floor
-on the tick's kept quantity, which also fixes the strength at 1 on whole numbers (Dec 18, 2026).**
+on the tick's kept quantity, which also fixes the strength at 1 on whole numbers (Dec 18, 2026); round 17 finds that
+at that strength the floor leaves no room for a mass on whole numbers (Dec 19, 2026).**
 
 **Result (round 4). Axioms 1 to 3 don't make the agreement linear: a linear sync of rates and Kuramoto's sine sync of
 phases both pass every rule. But the reading already adopted for axiom 6 answers "rates or phases?". A pull added to a
@@ -581,6 +582,54 @@ quantity with a floor", one assumption doing 3b's job and step 6's (mass ≥ 0),
 same; or derive the floor itself. With fractions for n the floor allows the whole range 0 ≤ n ≤ 1, so the strength
 is pinned only on whole numbers.
 
+## Round 17: what could hold a pair at rest (Dec 19, 2026)
+
+The question: the field's own pairs are waves (4.4.29.18, third pass), so is massive matter made of them? For a pair to
+rest, something has to pull a value back toward a place.
+
+**Result. On whole numbers, nothing can: at strength 1 the floor leaves no room for a mass. Axiom 2's own zero rules
+out a spring to a fixed place, but it allows a spring between two values at the same place (two kinds, or the two
+parts of a two-part value), because moving the zero moves both alike (`kindSpring_keepsOwnZero`). That spring turns
+their relative motion into a clock that ticks in place, which is what a rest mass is (`kind_uniform_gap`). The floor
+allows it only in a window, 0 ≤ μ ≤ 2 and 0 ≤ 2n + μ ≤ 2 (`kind_floor_iff`), and at the strength 1 that round 16
+derived, the window is shut: μ = 0 (`no_mass_at_strength_one`). Light uses the whole window. Room for a mass opens
+only if the pull's strength is a fraction below 1, a tick finer in time than in space.**
+
+![Left: a spring to a fixed place breaks the frame's own zero, while a spring between two kinds at one place keeps it.
+Middle: the floor's window for the pull's strength n and the kind spring μ; on whole numbers with n = 1 only μ = 0
+fits. Right: frequency against wavenumber for the relative motion; with no kind spring the frequency falls to zero at
+rest (no mass), and with n = 1/2, μ = 1/2 there is a gap, a clock in place](figures/hold_at_rest.png)
+
+53. **What would hold a value.** A pull back toward a place. The usual one, a spring to a fixed place, depends on where
+    the zero sits, so axiom 2 rules it out (`onSite_spring_breaks_ownZero`, round 8).
+    *Equation:* −w·x changes when x moves to x + c. *Picture:* the spring is nailed to the floor; slide everything
+    up and it stretches.
+54. **A spring that keeps the zero.** Put a second value y at the same place and pull x toward it with strength μ.
+    Moving the zero moves x and y alike, so μ·(y − x) doesn't change (`kindSpring_keepsOwnZero`).
+    *Equation:* μ·((c + y) − (c + x)) = μ·(y − x). *Picture:* the spring joins two beads on the same post; slide the
+    post and nothing stretches.
+55. **A clock in place.** If every place holds the same pair, the gap u = x − y between the kinds ticks by
+    u' = (2 − 2μ)·u − u_before, with no neighbour involved (`kind_uniform_gap`). At μ = 1 it runs 1, 0, −1, 0, 1, a turn
+    every four ticks, at rest (`kind_clock_in_place`). A rate at rest is a rest energy: a mass.
+    *Picture:* the two beads swing against each other while the post stays put.
+56. **The floor's window.** The same gap on the checkerboard ticks by (2 − 4n − 2μ)·u − u_before
+    (`kind_checker_gap`). Both keep a quantity with a floor exactly when 0 ≤ μ ≤ 2 and 0 ≤ 2n + μ ≤ 2
+    (`kind_floor_iff`, from round 16's `keptQ_floor_iff`).
+    *Equation:* −2 ≤ 2 − 2μ ≤ 2 and −2 ≤ 2 − 4n − 2μ ≤ 2. *Picture:* a band in the (n, μ) plane, the green
+    region in the figure.
+57. **Shut at strength 1.** With n = 1, 2n + μ ≤ 2 leaves μ ≤ 0, and μ ≥ 0, so μ = 0 (`no_mass_at_strength_one`).
+    The fastest wave already uses the whole window.
+
+**Miss kept.** On whole numbers the field can't hold anything at rest, so massive matter is not made of its pairs
+alone, with these pulls. The miss is sharp: it is the strength 1 from round 16 that shuts the window, so the two
+results pull against each other.
+
+**What it could become.** Two ways open, each a change of one assumption, not a fit. A tick finer in time than in
+space (the strength a fraction n < 1, so steps are counted in a smaller unit) leaves room for a kind spring up to
+μ = 2 − 2n, a mass set by μ and not by the size of the world. Or the second kind is the other part of a two-part value
+(core results 2.13 to 2.15), and its spring is a turn rather than a pull, which this round has not tested. Both are
+open; neither is assumed here.
+
 ## What it means
 
 Axiom 6's tick part now rests on readings of axioms already in place plus one new one. Own zero for a frame's record
@@ -635,6 +684,9 @@ The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS
   next = 2·now − before + pull (round 1); the checkerboard pattern (an even ring or the endless line). The floor of
   the kept quantity is assumed, not derived; that it is the whole ring's energy is the standard leapfrog result, not
   proved here; step counts on dial k are argued from round 12, not re-proved.
+- Section Q: whole numbers on dial 0; two values at each place (two kinds, or two parts of one value), each pulled by
+  round 8's form along the line and by a spring μ toward the other at the same place; the uniform and checkerboard
+  patterns only; the floor (axiom 3c). Fractional strengths are checked numerically only (the figure).
 - Modelling readings: a pull on a cell is its meeting with its neighbours' displacements, built by the operation
   (round 2); a frame's history entries share the frame's zero (axiom 2 on a record, as in C120); the frame's
   zero of rate is its own too (axiom 2 on the step); a tick reads only the last two entries (C113).
@@ -679,12 +731,15 @@ holds on every dial with totals in steps, and the miss that the dial-k meeting i
 values. Known (round 16): the leapfrog wave equation keeps an energy and is stable only for Courant number squared
 between 0 and 1, the CFL condition (Courant, Friedrichs and Lewy 1928); an attractive coupling is the stable sign
 (standard). Ours: reading the stable sign as axiom 3b's direction, the core-Lean, choice-free proof on the
-checkerboard gap, and that on whole numbers the floor pins the strength at the magic step.
+checkerboard gap, and that on whole numbers the floor pins the strength at the magic step. Known (round 17): a
+shift symmetry keeps a field massless (Goldstone), a coupling between two fields gives their relative mode a mass
+(the Klein–Gordon gap), and the leapfrog stability window (CFL). Ours: that axiom 2's own zero allows exactly the
+coupling between kinds, and that on whole numbers at strength 1 the floor shuts the window, so no mass fits.
 
 ## Checks
 
 `python3 tools/run_checks.py` runs [checks.py](checks.py); saved output in [checks_output.txt](checks_output.txt).
-Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py). Lean:
+Figures: [figure.py](figure.py), [figure_pull.py](figure_pull.py), [figure_signal.py](figure_signal.py), [figure_steer.py](figure_steer.py), [figure_rules.py](figure_rules.py), [figure_meeting.py](figure_meeting.py), [figure_pair_steer.py](figure_pair_steer.py), [figure_local.py](figure_local.py), [figure_reading.py](figure_reading.py), [figure_dial.py](figure_dial.py), [figure_way.py](figure_way.py), [figure_hold.py](figure_hold.py). Lean:
 [Lean_4_4_29_32_1_4__OwnZeroTick.lean](../../../../../../../lean-library/FusedAlgebra/Topics/Lean_4_4_29_32_1_4__OwnZeroTick.lean).
 
 ## Sources
