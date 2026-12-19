@@ -3651,7 +3651,7 @@ FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.dvd3_of_sq	propext
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.e_gap	propext
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.e_trapped	propext
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.eighth_turn_not_exact	propext, Quot.sound
-FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.fourier_exact	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.fourier_exact	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.half_speed_not_exact	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.ivt	propext
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.le_div_of	
@@ -3666,7 +3666,7 @@ FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.no_int_root2	propext
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.no_int_root3	propext
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.no_int_root_of_dvd_sq	propext
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.npos	propext
-FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.quarter_turn_period	propext, Classical.choice, Quot.sound
+FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.quarter_turn_period	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.recip	
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.sixth_turn_not_exact	propext, Quot.sound
 FusedAlgebra.Topics.Lean_0_9__FractionCore	FractionCore.sp_diff	propext
