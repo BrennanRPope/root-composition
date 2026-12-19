@@ -234,14 +234,19 @@ theorem ordinary_wall (k b : α) (hk : k ≠ 0) : (-1 / k) + b + k * (-1 / k) * 
 end OrderedField
 
 /-- u² = 2: Δ = 8 > 0, which the sign rule calls split, yet over fractions no two nonzero values multiply to zero. -/
-theorem root2_no_wall (a b : Pl Rat) (h : pmul 0 2 a b = ⟨0, 0⟩) : a = ⟨0, 0⟩ ∨ b = ⟨0, 0⟩ := by
-  apply Classical.byContradiction
-  intro hn
-  have ha : a ≠ ⟨0, 0⟩ := fun e => hn (Or.inl e)
-  have hb : b ≠ ⟨0, 0⟩ := fun e => hn (Or.inr e)
+theorem root2_no_wall (a b : Pl Moves.Fraction) (h : pmul 0 2 a b = ⟨0, 0⟩) : a = ⟨0, 0⟩ ∨ b = ⟨0, 0⟩ := by
+  -- whether a point is the origin is decided part by part
+  have dec : ∀ c : Pl Moves.Fraction, c = ⟨0, 0⟩ ∨ c ≠ ⟨0, 0⟩ := fun c =>
+    match Moves.Fraction.decEq c.x 0, Moves.Fraction.decEq c.y 0 with
+    | isTrue hx, isTrue hy => Or.inl (Pl.ext hx hy)
+    | isFalse hx, _ => Or.inr fun e => hx (congrArg Pl.x e)
+    | _, isFalse hy => Or.inr fun e => hy (congrArg Pl.y e)
+  rcases dec a with ha | ha
+  · exact Or.inl ha
+  rcases dec b with hb | hb
+  · exact Or.inr hb
   obtain ⟨t, ht⟩ := (wall_iff 0 2).mp ⟨a, b, ha, hb, h⟩
-  apply FractionCore.no_rat_root2 (t / 2)
-  constructive_linarith
+  exact absurd (by constructive_linarith) (FractionCore.no_fraction_root2 (t / 2))
 
 /-- The Pell step (x, y) ↦ (3x + 4y, 2x + 3y) keeps x² − 2y² = 1: multiplying by the unit 3 + 2u. -/
 def pell (x y : Int) : Int × Int := (3 * x + 4 * y, 2 * x + 3 * y)

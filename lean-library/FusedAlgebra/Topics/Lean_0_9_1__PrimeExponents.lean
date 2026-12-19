@@ -237,18 +237,29 @@ theorem even_transports (ps : List Rat) (h : ∀ p ∈ ps, p ≠ 0) (w w' : Rat)
   (PullByPosition.transport_pulls w w' hw).2 ⟨ev ps u, by rw [h1, h2, even_square ps h v v' u he]⟩
 
 /-- An odd step on the axis of 2 blocks the turn: pulls w and 2·w·y² never connect. -/
-theorem odd_two_blocks (w y : Rat) (hw : 0 < w) (hy : y ≠ 0) :
-    ¬ ∃ r : Rat × Rat, umul 0 (-w) r r = (-(2 * w * (y * y)), 0) := by
+theorem odd_two_blocks (w y : Moves.Fraction) (hw : 0 < w) (hy : y ≠ 0) :
+    ¬ ∃ r : Moves.Fraction × Moves.Fraction, umul 0 (-w) r r = (-(2 * w * (y * y)), 0) := by
   intro hr
   have hpos : 0 < 2 * w * (y * y) := by
     have : 0 < y * y := by
       have h0 := Moves.Missing.sq_nonneg y
-      have h1 : y * y ≠ 0 := by intro h0; exact hy ((Rat.mul_eq_zero.1 h0).elim id id)
-      exact Rat.lt_of_le_of_ne h0 (Ne.symm h1)
-    have := Rat.mul_pos (Rat.mul_pos (by decide : (0 : Rat) < 2) hw) this; exact this
+      have h1 : y * y ≠ 0 := fun h0 => hy ((OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero h0).elim id id)
+      exact OrderedFieldFacts.lt_of_le_imp_false fun h2 => h1 (Std.le_antisymm h2 h0)
+    exact OrderedFieldFacts.mul_pos (OrderedFieldFacts.mul_pos (by decide : (0 : Moves.Fraction) < 2) hw) this
   obtain ⟨x, hx⟩ := (PullByPosition.transport_pulls (2 * w * (y * y)) w hpos).1 hr
-  have hw0 : w ≠ 0 := Rat.ne_of_gt hw
-  exact FractionCore.no_rat_root2 (x / y) (by grind)
+  have hw0 : w ≠ 0 := OrderedFieldFacts.ne_of_gt hw
+  -- w·x² = 2w·y², so (x/y)² = 2
+  have hxy : x * x = 2 * (y * y) := by
+    have e : w * (x * x - 2 * (y * y)) = 0 := by
+      rw [show w * (x * x - 2 * (y * y)) = w * (x * x) - 2 * w * (y * y) by constructive_ring, hx]; constructive_ring
+    rcases OrderedFieldFacts.eq_zero_or_eq_zero_of_mul_eq_zero e with h | h
+    · exact absurd h hw0
+    · constructive_linarith
+  apply FractionCore.no_fraction_root2 (x / y)
+  have hi := OrderedFieldFacts.mul_inv_cancel y hy
+  calc x / y * (x / y) = (x * x) * (y⁻¹ * y⁻¹) := by simp only [OrderedFieldFacts.div_def]; constructive_ring
+    _ = 2 * ((y * y⁻¹) * (y * y⁻¹)) := by rw [hxy]; constructive_ring
+    _ = 2 := by rw [hi]; constructive_ring
 
 /-! ## E. Boosts: every fraction boost is its Doppler factor, and boosts add arrows -/
 

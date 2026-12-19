@@ -20,7 +20,8 @@
        (`boosts_dense`, by a discrete intermediate-value step `ivt` and the bounds `sp_mono`, `sp_lip`).
     D. Only limits. Some smooth values are never exact on fractions: a boost at half light speed
        (`half_speed_not_exact`), an eighth of a turn (`eighth_turn_not_exact`) and Tsirelson's 2√2
-       (`tsirelson_not_exact`), all from "no fraction squares to 2 or 3" (`no_rat_root2`, `no_rat_root3`).
+       (`tsirelson_not_exact`), all from "no fraction squares to 2 or 3" (`no_fraction_root2`, `no_fraction_root3`, by descent
+       `no_int_root_of_dvd_sq`), on our own fractions (page 9.2.5.7).
     E. The exponential. n unit steps of the operation at dial 1/n have weight low n = (1 + 1/n)^n
        (`low_is_steps`, `steps_weight`). These rise, their partners up n = (1 + 1/n)^(n+1) fall, every low sits
        below every up, and the gap at n is at most 4/n (`e_trapped`, by Bernoulli's inequality `bernoulli`). So e
@@ -260,91 +261,105 @@ end OrderedField
 
 /-! ## D. Only limits: smooth values no fraction reaches -/
 
-/-- If 3 divides x², it divides x. -/
+/-- **Remainders of a square mod 3**: if 3 divides x², it divides x (the squares of 1 and 2 leave 1). -/
 theorem dvd3_of_sq (x : Int) (h : 3 ∣ x * x) : 3 ∣ x := by
-  have hx : x = 3 * (x / 3) + x % 3 := by omega
-  have hr : x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2 := by omega
-  generalize x / 3 = a at hx
-  generalize x % 3 = r at hx hr
-  subst hx
-  have e : (3 * a + r) * (3 * a + r) = 3 * (3 * a * a + 2 * a * r) + r * r := by constructive_ring
-  rw [e] at h
-  generalize 3 * a * a + 2 * a * r = m at h
-  rcases hr with rfl | rfl | rfl <;> omega
-/-- If 2 divides x², it divides x. -/
+  rw [Int.dvd_iff_emod_eq_zero] at h ⊢
+  rw [Int.mul_emod] at h
+  have h0 := Int.emod_nonneg x (by decide : (3 : Int) ≠ 0)
+  have h1 := Int.emod_lt_of_pos x (by decide : (0 : Int) < 3)
+  generalize x % 3 = r at h h0 h1 ⊢
+  rcases Int.lt_or_le r 1 with a | a
+  · constructive_linarith
+  · rcases Int.lt_or_le r 2 with b | b
+    · have e : r = 1 := by constructive_linarith
+      subst e; exact absurd h (by decide)
+    · have e : r = 2 := by constructive_linarith
+      subst e; exact absurd h (by decide)
+
+/-- **Remainders of a square mod 2**: if 2 divides x², it divides x (the square of 1 leaves 1). -/
 theorem dvd2_of_sq (x : Int) (h : 2 ∣ x * x) : 2 ∣ x := by
-  have hx : x = 2 * (x / 2) + x % 2 := by omega
-  have hr : x % 2 = 0 ∨ x % 2 = 1 := by omega
-  generalize x / 2 = a at hx
-  generalize x % 2 = r at hx hr
-  subst hx
-  have e : (2 * a + r) * (2 * a + r) = 2 * (2 * a * a + 2 * a * r) + r * r := by constructive_ring
-  rw [e] at h
-  generalize 2 * a * a + 2 * a * r = m at h
-  rcases hr with rfl | rfl <;> omega
+  rw [Int.dvd_iff_emod_eq_zero] at h ⊢
+  rw [Int.mul_emod] at h
+  have h0 := Int.emod_nonneg x (by decide : (2 : Int) ≠ 0)
+  have h1 := Int.emod_lt_of_pos x (by decide : (0 : Int) < 2)
+  generalize x % 2 = r at h h0 h1 ⊢
+  rcases Int.lt_or_le r 1 with a | a
+  · constructive_linarith
+  · have e : r = 1 := by constructive_linarith
+    subst e; exact absurd h (by decide)
+
+private theorem natAbs_lt_of_mul {k : Nat} {r : Int} (hk : 1 < k) (hr : r ≠ 0) :
+    r.natAbs < ((k : Int) * r).natAbs := by
+  rw [Int.natAbs_mul]
+  have hp : 0 < r.natAbs := Nat.pos_of_ne_zero (fun e => hr (Int.natAbs_eq_zero.mp e))
+  have := Nat.mul_lt_mul_of_pos_right hk hp
+  rw [Nat.one_mul] at this; exact this
+
+/-- **Descent for k·p² = q²**: when k > 1 divides x whenever it divides x², k·p² = q² has no whole-number solution
+    with q ≠ 0. A solution gives q = k·r, then p = k·s, then k·s² = r² with |r| < |q|, smaller again. -/
+theorem no_int_root_of_dvd_sq {k : Nat} (hk : 1 < k) (hsq : ∀ x : Int, (k : Int) ∣ x * x → (k : Int) ∣ x) :
+    ∀ n : Nat, ∀ p q : Int, q.natAbs = n → q ≠ 0 → (k : Int) * p * p ≠ q * q := by
+  have hk0 : (k : Int) ≠ 0 := fun e => by
+    have : k = 0 := Int.ofNat.inj e
+    subst this; exact absurd hk (by decide)
+  intro n
+  induction n using WholeNumberFacts.strong_induction with
+  | h n ih =>
+    intro p q hn hq h
+    obtain ⟨r, rfl⟩ := hsq q ⟨p * p, by rw [← h]; constructive_ring⟩
+    have hpr : p * p = (k : Int) * (r * r) :=
+      Int.eq_of_mul_eq_mul_left hk0 (by rw [← Int.mul_assoc, h]; constructive_ring)
+    obtain ⟨s, rfl⟩ := hsq p ⟨r * r, hpr⟩
+    have hr0 : r ≠ 0 := by intro h0; apply hq; rw [h0]; rfl
+    refine ih r.natAbs (hn ▸ natAbs_lt_of_mul hk hr0) s r rfl hr0 ?_
+    exact Int.eq_of_mul_eq_mul_left hk0 (by rw [← hpr]; constructive_ring)
 
 /-- Descent: 3·p² = q² has no whole-number solution with q ≠ 0. -/
-theorem no_int_root3 : ∀ n : Nat, ∀ p q : Int, q.natAbs = n → q ≠ 0 → 3 * p * p ≠ q * q := by
-  intro n
-  induction n using WholeNumberFacts.strong_induction with
-  | h n ih =>
-    intro p q hn hq h
-    have h3q : 3 ∣ q := dvd3_of_sq q ⟨p * p, by grind⟩
-    obtain ⟨r, rfl⟩ := h3q
-    have hpr : p * p = 3 * r * r := by grind
-    have h3p : 3 ∣ p := dvd3_of_sq p ⟨r * r, by grind⟩
-    obtain ⟨s, rfl⟩ := h3p
-    have hr0 : r ≠ 0 := by intro h0; apply hq; rw [h0]; rfl
-    exact ih r.natAbs (by omega) s r rfl hr0 (by grind)
+theorem no_int_root3 : ∀ n : Nat, ∀ p q : Int, q.natAbs = n → q ≠ 0 → 3 * p * p ≠ q * q :=
+  no_int_root_of_dvd_sq (k := 3) (by decide) dvd3_of_sq
 
 /-- Descent: 2·p² = q² has no whole-number solution with q ≠ 0. -/
-theorem no_int_root2 : ∀ n : Nat, ∀ p q : Int, q.natAbs = n → q ≠ 0 → 2 * p * p ≠ q * q := by
-  intro n
-  induction n using WholeNumberFacts.strong_induction with
-  | h n ih =>
-    intro p q hn hq h
-    have h2q : 2 ∣ q := dvd2_of_sq q ⟨p * p, by grind⟩
-    obtain ⟨r, rfl⟩ := h2q
-    have hpr : p * p = 2 * r * r := by grind
-    have h2p : 2 ∣ p := dvd2_of_sq p ⟨r * r, by grind⟩
-    obtain ⟨s, rfl⟩ := h2p
-    have hr0 : r ≠ 0 := by intro h0; apply hq; rw [h0]; rfl
-    exact ih r.natAbs (by omega) s r rfl hr0 (by grind)
+theorem no_int_root2 : ∀ n : Nat, ∀ p q : Int, q.natAbs = n → q ≠ 0 → 2 * p * p ≠ q * q :=
+  no_int_root_of_dvd_sq (k := 2) (by decide) dvd2_of_sq
+
+/-- **No fraction squares to k** when k·p² = q² has no whole-number solution with q ≠ 0: write x = q/p with p > 0;
+    x² = k reads q² = k·p², and q ≠ 0 since k·p² > 0. -/
+theorem no_fraction_root_of {k : Nat} (hk : 0 < k)
+    (hint : ∀ n : Nat, ∀ p q : Int, q.natAbs = n → q ≠ 0 → (k : Int) * p * p ≠ q * q) (x : Moves.Fraction) :
+    x * x ≠ (k : Moves.Fraction) := by
+  induction x using Moves.Fraction.ind with
+  | h a =>
+    intro e
+    rw [Moves.Fraction.natCast_eq, Moves.Fraction.mk_mul, Moves.Fraction.mk_eq_mk] at e
+    change a.num * a.num * 1 = (k : Int) * (a.den * a.den) at e
+    have hd := a.den_pos
+    have hq : a.num ≠ 0 := by
+      intro h0; rw [h0] at e
+      have hk' : (0 : Int) < (k : Int) := Int.ofNat_lt.mpr hk
+      have : 0 < (k : Int) * (a.den * a.den) := Int.mul_pos hk' (Int.mul_pos hd hd)
+      constructive_linarith
+    exact hint _ a.den a.num rfl hq (by rw [Int.mul_assoc, ← e, Int.mul_one])
 
 /-- No fraction squares to 3. -/
-theorem no_rat_root3 (x : Rat) : x * x ≠ 3 := by
-  intro h
-  rw [Rat.mul_def', show (3 : Rat) = mkRat 3 1 by rfl] at h
-  have hd : x.den * x.den ≠ 0 := Nat.mul_ne_zero x.den_nz x.den_nz
-  have hi := (Rat.mkRat_eq_iff hd (by decide)).mp h
-  push_cast at hi
-  have hn : x.num ≠ 0 := by intro h0; rw [h0] at hi; have := x.den_nz; grind
-  exact no_int_root3 _ x.den x.num rfl hn (by grind)
+theorem no_fraction_root3 (x : Moves.Fraction) : x * x ≠ 3 := no_fraction_root_of (by decide) no_int_root3 x
 
 /-- No fraction squares to 2. -/
-theorem no_rat_root2 (x : Rat) : x * x ≠ 2 := by
-  intro h
-  rw [Rat.mul_def', show (2 : Rat) = mkRat 2 1 by rfl] at h
-  have hd : x.den * x.den ≠ 0 := Nat.mul_ne_zero x.den_nz x.den_nz
-  have hi := (Rat.mkRat_eq_iff hd (by decide)).mp h
-  push_cast at hi
-  have hn : x.num ≠ 0 := by intro h0; rw [h0] at hi; have := x.den_nz; grind
-  exact no_int_root2 _ x.den x.num rfl hn (by grind)
+theorem no_fraction_root2 (x : Moves.Fraction) : x * x ≠ 2 := no_fraction_root_of (by decide) no_int_root2 x
 
 /-- No exact fraction boost moves at half light speed: speed h/g = 1/2 means g = 2h, and then 3h² = 1. -/
-theorem half_speed_not_exact : ¬ ∃ g h : Rat, g * g - h * h = 1 ∧ g = 2 * h := by
+theorem half_speed_not_exact : ¬ ∃ g h : Moves.Fraction, g * g - h * h = 1 ∧ g = 2 * h := by
   rintro ⟨g, h, hb, rfl⟩
-  exact no_rat_root3 (3 * h) (by constructive_linarith)
+  exact no_fraction_root3 (3 * h) (by constructive_linarith)
 
 /-- No turn with fraction parts is an eighth of a full turn (cosine equal to sine). -/
-theorem eighth_turn_not_exact : ¬ ∃ c : Rat, c * c + c * c = 1 := by
+theorem eighth_turn_not_exact : ¬ ∃ c : Moves.Fraction, c * c + c * c = 1 := by
   rintro ⟨c, hc⟩
-  exact no_rat_root2 (2 * c) (by constructive_linarith)
+  exact no_fraction_root2 (2 * c) (by constructive_linarith)
 
 /-- Tsirelson's value 2√2 is no fraction: no fraction squares to 8. -/
-theorem tsirelson_not_exact : ¬ ∃ s : Rat, s * s = 8 := by
+theorem tsirelson_not_exact : ¬ ∃ s : Moves.Fraction, s * s = 8 := by
   rintro ⟨s, hs⟩
-  exact no_rat_root2 (s / 2) (by constructive_linarith)
+  exact no_fraction_root2 (s / 2) (by constructive_linarith)
 
 /-! ## E. The exponential as a limit: e trapped between fractions the operation builds -/
 
@@ -535,16 +550,16 @@ theorem quarter_turn_period :
   constructor <;> constructor <;> constructive_ring
 
 /-- A third of a turn (cosine −1/2) is never a fraction turn: it would need √3. -/
-theorem third_turn_not_exact : ¬ ∃ c s : Rat, c * c + s * s = 1 ∧ 2 * c = -1 := by
+theorem third_turn_not_exact : ¬ ∃ c s : Moves.Fraction, c * c + s * s = 1 ∧ 2 * c = -1 := by
   intro ⟨c, s, h1, h2⟩
-  apply no_rat_root3 (2 * s)
+  apply no_fraction_root3 (2 * s)
   have hc : c = -1 / 2 := by constructive_linarith
   subst hc; constructive_linarith
 
 /-- A sixth of a turn (cosine 1/2) is never a fraction turn either. -/
-theorem sixth_turn_not_exact : ¬ ∃ c s : Rat, c * c + s * s = 1 ∧ 2 * c = 1 := by
+theorem sixth_turn_not_exact : ¬ ∃ c s : Moves.Fraction, c * c + s * s = 1 ∧ 2 * c = 1 := by
   intro ⟨c, s, h1, h2⟩
-  apply no_rat_root3 (2 * s)
+  apply no_fraction_root3 (2 * s)
   have hc : c = 1 / 2 := by constructive_linarith
   subst hc; constructive_linarith
 

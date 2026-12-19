@@ -460,6 +460,13 @@ number on this page.
 - **Dec 19, 2026: descriptive names.** Nine person-named declarations on the reworked number pages and page
   9.2.5.4.11's namespace took descriptive names (list in docs/DECISIONS.md); the to-do list swapped the names in place,
   so the count is unchanged at 3681.
+- **Dec 19, 2026: √2 and √3 on our own fractions (page 0.9 section D; 3681 → 3666).** "If k divides x², it divides x"
+  for k = 2, 3 now reads the remainders through core `Int.mul_emod`, and the two descents share one proof,
+  `no_int_root_of_dvd_sq`. "No fraction squares to 2 or 3" is now stated on the fractions of page 9.2.5.7
+  (`no_fraction_root2`, `no_fraction_root3`, was `no_rat_root2`, `no_rat_root3`), and so are the facts that rest on
+  it: half light speed, the eighth, third and sixth turns and 2√2 are never exact, the root-2 field has no reading
+  down to fractions (page 0.4.4.5), pulls 1 and 2 pass no turn (0.4.4.5.1), u² = 2 has no wall (0.4.4.3) and an odd
+  power of 2 blocks a turn (0.9.1). All are free of choice.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

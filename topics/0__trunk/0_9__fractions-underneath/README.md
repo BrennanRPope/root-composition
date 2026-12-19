@@ -56,8 +56,8 @@ ones, with the gap bounded in Lean.
 
 **4. What becomes only a limit (D).** Some smooth values no fraction reaches. A boost at exactly half light speed
 needs √3 (`half_speed_not_exact`), an eighth of a turn needs √2 (`eighth_turn_not_exact`), and Tsirelson's 2√2 is no
-fraction (`tsirelson_not_exact`), all from the classical fact that no fraction squares to 2 or 3 (`no_rat_root2`,
-`no_rat_root3`, proved by descent). The quantum side keeps more than you might expect: an exact 50/50 split exists
+fraction (`tsirelson_not_exact`), all from the classical fact that no fraction squares to 2 or 3 (`no_fraction_root2`,
+`no_fraction_root3`, proved by descent). The quantum side keeps more than you might expect: an exact 50/50 split exists
 with fraction complex amplitudes, (1 + i)/2, and the matrix ½[[1 + i, 1 − i], [1 − i, 1 + i]] is exactly unitary
 (check 7). What it loses is the exact top of the pair's correlation: fraction settings reach 2√2 minus a gap that
 shrinks (2.5·10⁻³, 2.2·10⁻⁴, 5.6·10⁻⁷ at denominators 10, 100, 1000) and never close it (check 8).
@@ -101,7 +101,7 @@ limits of exact fraction ones.
 **What breaks or weakens.** C72's "exactly 2√2" became "approaches 2√2, never more"; exponentials and Fourier
 integrals (C40, C61, C69, C70, C80, C109) become limits of exact finite products and
 sums (e's window proved in Lean, Fourier's rule exact: E, F); C108's round-4 smoothness step isn't needed (its Lean holds over any ring, and the map that tore at the wall divides by |det|, a square root, so it
-isn't a fraction map; `no_rat_root2` for det = 1 + i); speed 1/2 and the eighth turn are never exact.
+isn't a fraction map; `no_fraction_root2` for det = 1 + i); speed 1/2 and the eighth turn are never exact.
 
 ## Assumptions
 
