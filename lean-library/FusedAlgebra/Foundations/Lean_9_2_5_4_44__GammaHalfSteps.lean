@@ -128,7 +128,7 @@ end Generic
 
     Standard terms: the Cauchy–Schwarz inequality for moments (M_{n+1}² ≤ Mₙ·M_{n+2}, here for every λ, so no square
     root), the log-convexity of Γ; Mathlib `Real.convexOn_log_Gamma`, `inner_mul_le_norm_mul_norm`.
-    Example: `pi_le_wallisRatio` and `wallisRatio_le`, with λ = κ at n = κ². -/
+    Example: `pi_le_centralBinomialRatio` and `centralBinomialRatio_le`, with λ = κ at n = κ². -/
 theorem yield_middle_moment_bound_by_completed_square (n : Nat) {l : Rat} (hl : 0 ≤ l) :
     scale (2 * l) (fracOutward (n + 1) 1).toInfinity ≤
       add (scale (l * l) (fracOutward n 1).toInfinity) (fracOutward (n + 2) 1).toInfinity := by
@@ -254,8 +254,8 @@ theorem le_of_mul_eq_one_le {x w y : α} (hw : 0 ≤ w) (hx : x * w = 1) (h : 1 
 end Generic
 
 /-- **π ≤ w(n)** when n = κ²: the bound at the middle of Γ(n), Γ(n + 1/2), Γ(n + 1) with λ = κ. -/
-theorem pi_le_wallisRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N : Rat) + 1) :
-    pi ≤ ofRat (wallisRatio (N + 1)) := by
+theorem pi_le_centralBinomialRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N : Rat) + 1) :
+    pi ≤ ofRat (centralBinomialRatio (N + 1)) := by
   have h2k : 0 ≤ 2 * k := by constructive_linarith
   have hkk : 0 ≤ k * k := Moves.Missing.sq_nonneg k
   have hkpos : 0 < k := OrderedFieldFacts.lt_of_le_imp_false fun hk0 => by
@@ -292,7 +292,7 @@ theorem pi_le_wallisRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N :
     have i := OrderedFieldFacts.mul_inv_cancel _ (OrderedFieldFacts.ne_of_gt ha)
     generalize (2 * k * (c * (((N : Rat) + 1) * F)))⁻¹ = v at i ⊢
     constructive_linarith
-  have W := wallisRatio_mul_middle (α := Rat) (N + 1) (Nat.succ_pos N)
+  have W := centralBinomialRatio_mul_middle (α := Rat) (N + 1) (Nat.succ_pos N)
   have one : ((N + 1 : Nat) : Rat) * middleShare (N + 1) * middleShare (N + 1) * (r * r) = 1 := by
     have cN : ((N + 1 : Nat) : Rat) = k * k := by rw [hsq]; exact Lean.Grind.Semiring.natCast_succ N
     rw [cN]
@@ -304,8 +304,8 @@ theorem pi_le_wallisRatio (N : Nat) {k : Rat} (hk : 0 ≤ k) (hsq : k * k = (N :
 
 /-- **w(n) ≤ (1 + 1/κ) · π** when n = κ² and κ ≥ 1: the bound at the middle of Γ(n + 1/2), Γ(n + 1), Γ(n + 3/2)
     with λ = κ. -/
-theorem wallisRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k = (N : Rat) + 1) :
-    ofRat (wallisRatio (N + 1)) ≤ scale (1 + k⁻¹) pi := by
+theorem centralBinomialRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k = (N : Rat) + 1) :
+    ofRat (centralBinomialRatio (N + 1)) ≤ scale (1 + k⁻¹) pi := by
   have h2k : 0 ≤ 2 * k := by constructive_linarith
   have hkk : 0 ≤ k * k := Moves.Missing.sq_nonneg k
   have Y := gamma_half_midpoint (2 * (N + 1)) (show 0 ≤ k by constructive_linarith)
@@ -351,10 +351,10 @@ theorem wallisRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k = (N : Ra
   have ht : 0 ≤ 1 + k⁻¹ := by have := OrderedFieldFacts.inv_pos.mpr (show (0 : Rat) < k by constructive_linarith); constructive_linarith
   refine le_trans (ofRat_le_ofRat ?_) (ofRat_le_scale ht sq)
   -- w(n) ≤ (1 + 1/κ) · r²: with n = κ², this is (2n + 1/2)² ≤ 4n(n + κ)
-  have W := wallisRatio_mul_middle (α := Rat) (N + 1) (Nat.succ_pos N)
+  have W := centralBinomialRatio_mul_middle (α := Rat) (N + 1) (Nat.succ_pos N)
   have cN : ((N + 1 : Nat) : Rat) = k * k := by rw [hsq]; exact Lean.Grind.Semiring.natCast_succ N
   rw [cN] at W
-  have hw0 : (0 : Rat) ≤ wallisRatio (N + 1) := OrderedFieldFacts.le_of_lt (wallisRatio_pos N)
+  have hw0 : (0 : Rat) ≤ centralBinomialRatio (N + 1) := OrderedFieldFacts.le_of_lt (centralBinomialRatio_pos N)
   refine le_of_mul_eq_one_le hw0 W ?_
   -- r · (P · (2n + 1/2)) = 2κ · (N + 1)!, and P = (the middle share) · (N + 1)!
   have ri : r * (P * (2 * ((N : Rat) + 1) + 1 / 2)) = 2 * k * (fact (N + 1) : Rat) := by
@@ -418,12 +418,12 @@ theorem wallisRatio_le (N : Nat) {k : Rat} (hk : 1 ≤ k) (hsq : k * k = (N : Ra
 /-- **e^(2C) = 2π through Γ at the half steps**, so C = log √(2π): the squeeze on π at n = (k + 1)², handed to the
     shared end on page 9.2.5.4.43. -/
 theorem exp_of_twice_stirling_constant_equal_two_pi_through_half_gamma :
-    expOfNumber (scale 2 stirlingConstant) ≈ scale 2 pi := by
+    expOfNumber (scale 2 logFactorialConstant) ≈ scale 2 pi := by
   have cast : ∀ k : Nat, ((k : Rat) + 1) * ((k : Rat) + 1) = ((k * k + 2 * k : Nat) : Rat) + 1 := fun k => by
     simp only [OrderedFieldFacts.natCast_mul, OrderedFieldFacts.natCast_add, natCast_ofNat]; constructive_ring
   have hk1 : ∀ k : Nat, (1 : Rat) ≤ (k : Rat) + 1 := fun k => by have : (0 : Rat) ≤ (k : Rat) := OrderedFieldFacts.natCast_nonneg; constructive_linarith
   refine exp_of_twice_stirling_constant_equal_two_pi (fun k => k * k + 2 * k + 1) (fun k => by constructive_linarith)
-    (fun k => pi_le_wallisRatio (k * k + 2 * k) (by have := hk1 k; constructive_linarith) (cast k))
-    (fun k => wallisRatio_le (k * k + 2 * k) (hk1 k) (cast k))
+    (fun k => pi_le_centralBinomialRatio (k * k + 2 * k) (by have := hk1 k; constructive_linarith) (cast k))
+    (fun k => centralBinomialRatio_le (k * k + 2 * k) (hk1 k) (cast k))
 
 end Moves.Limits.GammaHalfSteps

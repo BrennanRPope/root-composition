@@ -23,7 +23,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_32__ExpOfLog
 
 namespace Moves.Limits.AreaBySubstitution
 
-open Moves.Limits Moves.Limits.Bracket Moves.Limits.Integral Moves.Limits.IntegralRules Moves.Limits.GregoryAngle
+open Moves.Limits Moves.Limits.Bracket Moves.Limits.Integral Moves.Limits.IntegralRules Moves.Limits.ArctanAngle
 open Moves.Limits.AngleArea PiCircle Moves Moves.Limits.PiNumber CircleOp.E Moves.Limits.SeriesProduct
 open Moves.Limits.BoxAreas Moves.Limits.GammaFractions
 
@@ -319,7 +319,10 @@ theorem turn_rise {c x y : α} (hx : 0 < 1 - c * x) (hy : 0 < 1 - c * y) :
   have ky : (x + c) * (1 - c * x)⁻¹ * ((1 - c * y) * (1 - c * y)⁻¹) = (x + c) * (1 - c * x)⁻¹ * 1 := by rw [iy]
   constructive_linarith
 
-theorem turn_taylor {c x y : α} (hx : 0 < 1 - c * x) (hy : 0 < 1 - c * y) :
+/-- **Second-order remainder of the turned slope**: the turned slope's rise from x to y, less its rate at x times
+    (y − x), is exactly c(1 + c²)(y − x)²/((1 − c x)²(1 − c y)). Also called Taylor's remainder for the turned slope
+    (the old name was `turn_taylor`). -/
+theorem turned_slope_second_order {c x y : α} (hx : 0 < 1 - c * x) (hy : 0 < 1 - c * y) :
     turnedSlope c y - turnedSlope c x - turnedSlopeRate c x * (y - x) =
       c * (1 + c * c) * (y - x) * (y - x) * ((1 - c * x)⁻¹ * (1 - c * x)⁻¹ * (1 - c * y)⁻¹) := by
   obtain ⟨ix, _⟩ := inv_mul_self_pos hx
@@ -376,14 +379,16 @@ theorem turn_rise_bound (hc : 0 ≤ c) (hcb : c * b < 1) {x y : α} (hxy : x ≤
   · have := OrderedFieldFacts.mul_le_mul_of_nonneg_left hk hR
     unfold turnStretch; constructive_linarith
 
-theorem turn_taylor_bound (hc : 0 ≤ c) (hcb : c * b < 1) {x y : α} (hxy : x ≤ y) (hy : y ≤ b) :
+/-- **Second-order remainder bound for the turned slope**: on x ≤ y ≤ b the remainder lies within the bend bound
+    times (y − x)². Also called the Taylor bound for the turned slope (the old name was `turn_taylor_bound`). -/
+theorem turned_slope_second_order_bound (hc : 0 ≤ c) (hcb : c * b < 1) {x y : α} (hxy : x ≤ y) (hy : y ≤ b) :
     turnedSlope c y - turnedSlope c x - turnedSlopeRate c x * (y - x) ≤ turnBend c b * (y - x) * (y - x) ∧
       -(turnBend c b * (y - x) * (y - x)) ≤ turnedSlope c y - turnedSlope c x - turnedSlopeRate c x * (y - x) := by
   obtain ⟨_, px⟩ := turn_room hc hcb (OrderedFieldFacts.le_trans hxy hy)
   obtain ⟨_, py⟩ := turn_room hc hcb hy
   obtain ⟨ix0, ix1⟩ := inv_room hc hcb (OrderedFieldFacts.le_trans hxy hy)
   obtain ⟨iy0, iy1⟩ := inv_room hc hcb hy
-  rw [turn_taylor px py]
+  rw [turned_slope_second_order px py]
   have hR : 0 ≤ c * (1 + c * c) * (y - x) * (y - x) :=
     OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg (OrderedFieldFacts.mul_nonneg hc
       (by have := OrderedFieldFacts.mul_nonneg hc hc; constructive_linarith)) (by constructive_linarith))
@@ -462,7 +467,7 @@ theorem angle_area_keeps_by_turning (hc : 0 ≤ c) (ha : 0 ≤ a) (hab : a ≤ b
   refine yield_equal_area_by_substitution (g' := turnedSlopeRate c) (B := 1) hab (turn_le hc hab hcb) (by decide)
     (by decide) (by decide) hS hM
     (fun x y _ hxy hy => turn_rise_bound hc hcb hxy hy)
-    (fun x y _ hxy hy => turn_taylor_bound hc hcb hxy hy)
+    (fun x y _ hxy hy => turned_slope_second_order_bound hc hcb hxy hy)
     (fun u _ _ => by obtain ⟨p, q, _⟩ := inv_one_add_sq (turnedSlope c u); unfold angleRate; constructor <;> constructive_linarith)
     (fun u _ hu => (angleRate_turn_mul_turnedSlopeRate (turn_room hc hcb hu).2).symm) _ _
 

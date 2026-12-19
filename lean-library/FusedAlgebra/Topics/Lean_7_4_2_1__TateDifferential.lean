@@ -115,13 +115,14 @@ slope u). Both are written over (1 − u)³: X₀ = u(1 − u)/(1 − u)³. -/
 theorem nodal_x_quotient_rule (u : Int) :
     1 * ((1 - u) * (1 - u)) - u * (-2 * (1 - u)) = (1 - u) * (1 + u) := by constructive_ring
 
-/-- **u·dX₀/du = X₀ + 2Y₀**: over (1 − u)³ the numerators are u(1 + u) = u(1 − u) + 2u². -/
-theorem nodal_euler_operator (u : Int) : u * (1 + u) = u * (1 - u) + 2 * (u * u) := by constructive_ring
+/-- **Nodal scaling derivative** u·dX₀/du = X₀ + 2Y₀. Also called the Euler operator on the nodal curve (the old name
+    was `nodal_euler_operator`): over (1 − u)³ the numerators are u(1 + u) = u(1 − u) + 2u². -/
+theorem nodal_scaling_derivative (u : Int) : u * (1 + u) = u * (1 - u) + 2 * (u * u) := by constructive_ring
 
 /-- The same identity in the operation's coordinate a = u − 1, where u·d/du is (1 + a)·d/da:
     dX₀/da = −(a + 2)/a³ and X₀ + 2Y₀ = ((1 + a)·(−a) + 2(1 + a)²)/(−a)³, so the numerators over
     a³ are (1 + a)·(−(a + 2)) and −(1 + a)·(−a) − 2(1 + a)². -/
-theorem nodal_euler_operator_in_operation_coordinate (a : Int) :
+theorem nodal_scaling_derivative_in_operation_coordinate (a : Int) :
     (1 + a) * (-(a + 2)) = -((1 + a) * (-a)) - 2 * ((1 + a) * (1 + a)) := by constructive_ring
 
 end TateDifferential

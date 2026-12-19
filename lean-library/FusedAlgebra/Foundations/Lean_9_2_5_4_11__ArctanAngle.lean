@@ -1,13 +1,13 @@
 /-
-# Gregory's sum is the angle of 1 + ix (9.2.5.4.11)
+# The arctangent series is the angle of 1 + ix (9.2.5.4.11)
 
-  Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_11__gregory-angle/
+  Page: topics/9__reviews/9_2_5__proof-moves/9_2_5_4__limits/9_2_5_4_11__arctan-angle/
 
-  Brennan (Dec 13, 2026, after "Let's prove that pi is the turning point of cos"): "Build it in that order".
+  The arctangent series is also called Gregory's sum (the page's old name was Gregory angle).
   Step 3 of 4 toward cos (π/2) = 0. π is built from Gregory's sums (page 9.2.5.4.7), and cos and sin now take
   numbers (page 9.2.5.4.10). This step ties the two: twice Gregory's sum at x is the angle of (1 + ix)².
 
-  * Twice Gregory's sum as a number, `gregoryDoubleAngle x` (0 ≤ x ≤ 1): even sums below, odd sums above.
+  * Twice Gregory's sum as a number, `doubleArctanBracket x` (0 ≤ x ≤ 1): even sums below, odd sums above.
   * One short step from a to b (h = b − a): Gregory's sum moves by h/(1 + a²), up to h² + h·a²ⁿ
     (`greg_step_close`), and so does the angle of (1 + ix)², up to 2h² (`turn_close`). cos and sin of a small
     angle w are 1 and w, up to 3w² (`series_past_two`). Angle addition (page 9.2.5.4.9) joins them: measured
@@ -16,7 +16,7 @@
   * L equal steps from 0 to x add up to 4L·2ᴺ/N! + 1024·x·(x/L) + 32·x·x²ⁿ (`telescope`, `walk`), which every
     long enough choice of L, n and N makes as small as asked (`walk_end`). So, for 0 ≤ x ≤ 1/5:
     cos (2·G(x)) = (1 − x²)/(1 + x²) and sin (2·G(x)) = 2x/(1 + x²)
-    (`cos_gregoryDoubleAngle`, `sin_gregoryDoubleAngle`), with G(x) Gregory's sum, arctan x.
+    (`cos_doubleArctanBracket`, `sin_doubleArctanBracket`), with G(x) Gregory's sum, arctan x.
 
   Known math: arctan x = x − x³/3 + x⁵/5 − … (Gregory 1671, Madhava earlier) and tan (2θ) = 2 tan θ/(1 − tan² θ).
   The usual proof differentiates; this one walks in small steps and never takes a derivative. Mathlib:
@@ -27,7 +27,7 @@ import FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber
 import FusedAlgebra.Foundations.Lean_9_2_5_4_16__NumberCurves
 import FusedAlgebra.Foundations.Lean_9_2_5_4_24__FractionPowers
 
-namespace Moves.Limits.GregoryAngle
+namespace Moves.Limits.ArctanAngle
 
 open PiCircle
 
@@ -796,9 +796,10 @@ theorem walk_end {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) (N0 : Nat) {ε : Ra
   constructor <;> constructor <;> grind
 
 open Moves.Limits.PiNumber in
-/-- **Twice Gregory's sum as a number** (twice arctan x, for 0 ≤ x ≤ 1): even sums below, odd sums above,
-    gap after n rounds 2xᴺ/N with N = 4n + 1. -/
-def gregoryDoubleAngle (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket Rat where
+/-- **Twice the arctangent as a bracket** (twice arctan x, for 0 ≤ x ≤ 1), from the alternating arctangent series:
+    even sums below, odd sums above, gap after n rounds 2xᴺ/N with N = 4n + 1. Also called twice Gregory's sum (the old
+    name was `gregoryDoubleAngle`). -/
+def doubleArctanBracket (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket Rat where
   lo n := 2 * greg x (2 * n)
   hi n := 2 * greg x (2 * n + 1)
   lo_le_hi n := by have := greg_odd_above x h0 n; gregory_arith
@@ -835,15 +836,15 @@ def gregoryDoubleAngle (x : Rat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : Bracket Rat whe
 
 /-- **cos of twice Gregory's sum** at 0 ≤ x ≤ 1/5 is (1 − x²)/(1 + x²): twice the arctan of x is the angle of
     (1 + ix)². -/
-theorem cos_gregoryDoubleAngle {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) :
-    cosOfNumber (gregoryDoubleAngle x h0 (by gregory_arith)) ≈ ofRat ((1 - x * x) * (1 + x * x)⁻¹) := by
+theorem cos_doubleArctanBracket {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) :
+    cosOfNumber (doubleArctanBracket x h0 (by gregory_arith)) ≈ ofRat ((1 - x * x) * (1 + x * x)⁻¹) := by
   apply yield_equal_by_close_points_at_every_step
   intro k ε hε
   obtain ⟨m, N, hm, hN, ⟨c1, c2⟩, _⟩ :=
-    walk_end h0 h1 (k + expStart (cutBound (gregoryDoubleAngle x h0 (by gregory_arith)))) hε
-  have hp := cosOfNumber_holds (gregoryDoubleAngle x h0 (by gregory_arith))
-    (holds_lo_later (gregoryDoubleAngle x h0 (by gregory_arith)) (show k ≤ m by constructive_linarith)) (N := N) (by constructive_linarith)
-  have hlo : (gregoryDoubleAngle x h0 (by gregory_arith)).lo m = 2 * greg x (2 * m) := rfl
+    walk_end h0 h1 (k + expStart (cutBound (doubleArctanBracket x h0 (by gregory_arith)))) hε
+  have hp := cosOfNumber_holds (doubleArctanBracket x h0 (by gregory_arith))
+    (holds_lo_later (doubleArctanBracket x h0 (by gregory_arith)) (show k ≤ m by constructive_linarith)) (N := N) (by constructive_linarith)
+  have hlo : (doubleArctanBracket x h0 (by gregory_arith)).lo m = 2 * greg x (2 * m) := rfl
   rw [hlo] at hp
   have e : rsum (cp (2 * greg x (2 * m))) N = seriesAt cw (2 * greg x (2 * m)) N := rfl
   unfold wr at c1 c2
@@ -851,19 +852,19 @@ theorem cos_gregoryDoubleAngle {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) :
   refine ⟨_, _, hp, ofRat_holds _ k, ?_, ?_⟩ <;> gregory_arith
 
 /-- **sin of twice Gregory's sum** at 0 ≤ x ≤ 1/5 is 2x/(1 + x²). -/
-theorem sin_gregoryDoubleAngle {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) :
-    sinOfNumber (gregoryDoubleAngle x h0 (by gregory_arith)) ≈ ofRat (2 * x * (1 + x * x)⁻¹) := by
+theorem sin_doubleArctanBracket {x : Rat} (h0 : 0 ≤ x) (h1 : x ≤ 1 / 5) :
+    sinOfNumber (doubleArctanBracket x h0 (by gregory_arith)) ≈ ofRat (2 * x * (1 + x * x)⁻¹) := by
   apply yield_equal_by_close_points_at_every_step
   intro k ε hε
   obtain ⟨m, N, hm, hN, _, ⟨s1, s2⟩⟩ :=
-    walk_end h0 h1 (k + expStart (cutBound (gregoryDoubleAngle x h0 (by gregory_arith)))) hε
-  have hp := sinOfNumber_holds (gregoryDoubleAngle x h0 (by gregory_arith))
-    (holds_lo_later (gregoryDoubleAngle x h0 (by gregory_arith)) (show k ≤ m by constructive_linarith)) (N := N) (by constructive_linarith)
-  have hlo : (gregoryDoubleAngle x h0 (by gregory_arith)).lo m = 2 * greg x (2 * m) := rfl
+    walk_end h0 h1 (k + expStart (cutBound (doubleArctanBracket x h0 (by gregory_arith)))) hε
+  have hp := sinOfNumber_holds (doubleArctanBracket x h0 (by gregory_arith))
+    (holds_lo_later (doubleArctanBracket x h0 (by gregory_arith)) (show k ≤ m by constructive_linarith)) (N := N) (by constructive_linarith)
+  have hlo : (doubleArctanBracket x h0 (by gregory_arith)).lo m = 2 * greg x (2 * m) := rfl
   rw [hlo] at hp
   have e : rsum (sp (2 * greg x (2 * m))) N = seriesAt sw (2 * greg x (2 * m)) N := rfl
   unfold wi at s1 s2
   rw [e] at hp
   refine ⟨_, _, hp, ofRat_holds _ k, ?_, ?_⟩ <;> gregory_arith
 
-end Moves.Limits.GregoryAngle
+end Moves.Limits.ArctanAngle

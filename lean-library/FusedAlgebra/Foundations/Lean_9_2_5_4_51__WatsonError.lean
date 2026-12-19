@@ -8,7 +8,7 @@ open threads".
 
 A curve on t > 0 that stays within K·t^(λ+N−1)·e^(−xt) of the main height Σ_{n<N} aₙ·t^(λ+n−1)·e^(−xt) has an area
 out to infinity, and that area is within K·x^(−(λ+N))·Γ(λ+N) of Σ_{n<N} aₙ·x^(−(λ+n))·Γ(λ+n)
-(`WatsonSetting.yield_area_to_infinity_within_error_of_main_sum`). Four pieces, built from the moves the library has:
+(`LaplaceExpansionSetting.yield_area_to_infinity_within_error_of_main_sum`). Four pieces, built from the moves the library has:
 
 * **The comparison test** (candidate move `yield_area_to_infinity_within_dominating_area_to_infinity`): pieces of any
   sign, each between minus and plus the pieces of a curve held by shell bounds, settle out to infinity, and the area
@@ -547,11 +547,11 @@ theorem bsum_congr {g g' : Nat → Bracket Rat} (h : ∀ n, g n ≈ g' n) : ∀ 
   | 0 => equal_refl _
   | k + 1 => add_congr (bsum_congr h k) (h k)
 
-/-! ## The setting of Watson's lemma -/
+/-! ## The setting of the Laplace-transform expansion (Watson's lemma) -/
 
-/-- **The setting of Watson's lemma**: a starting power λ ≥ σ > 0, a rate x > 0, fraction coefficients a₀, a₁, ...,
+/-- **The setting of the Laplace-transform expansion** (Watson's lemma; the old name was `WatsonSetting`): a starting power λ ≥ σ > 0, a rate x > 0, fraction coefficients a₀, a₁, ...,
     a number of terms N and an error constant K ≥ 0, in any ordered field (used here with fractions, `Rat`). -/
-structure WatsonSetting (α : Type) [Lean.Grind.Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
+structure LaplaceExpansionSetting (α : Type) [Lean.Grind.Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
     [Lean.Grind.OrderedRing α] [DecidableLE α] where
   L : Bracket α
   σ : α
@@ -564,7 +564,7 @@ structure WatsonSetting (α : Type) [Lean.Grind.Field α] [LE α] [LT α] [Std.I
   K : α
   K_nonneg : 0 ≤ K
 
-namespace WatsonSetting
+namespace LaplaceExpansionSetting
 
 section Generic
 open Lean.Grind
@@ -572,7 +572,7 @@ variable {α : Type} [Field α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.Lawf
   [DecidableLE α]
 attribute [local instance] Semiring.natCast
 
-variable (W : WatsonSetting α)
+variable (W : LaplaceExpansionSetting α)
 
 /-- The n-th power λ + n. -/
 def expo (n : Nat) : Bracket α := add W.L (ofRat (n : α))
@@ -584,7 +584,7 @@ theorem expo_ge (n : Nat) : ofRat W.σ ≤ W.expo n := fun m => by
 
 end Generic
 
-variable (W : WatsonSetting Rat)
+variable (W : LaplaceExpansionSetting Rat)
 
 theorem expo_nonneg (n : Nat) : ofRat (0 : Rat) ≤ W.expo n := zero_le_of_above W.σ_pos (W.expo_ge n)
 
@@ -643,7 +643,7 @@ def termShells (n : Nat) : ShellBounds :=
 def errorShells : ShellBounds :=
   rateShells (W.expo W.N) (W.expo_nonneg W.N) W.σ_pos (W.expo_ge W.N) W.x_pos W.K W.K_nonneg
 
-end WatsonSetting
+end LaplaceExpansionSetting
 
 section Generic
 open Lean.Grind
@@ -663,9 +663,9 @@ end Generic
 
 /-! ## Watson's lemma -/
 
-namespace WatsonSetting
+namespace LaplaceExpansionSetting
 
-variable (W : WatsonSetting Rat)
+variable (W : LaplaceExpansionSetting Rat)
 
 /-- **Watson's hypothesis**: at every t > 0 the curve and the main height Σ aₙ·t^(λ+n−1)·e^(−xt) are within the
     error height K·t^(λ+N−1)·e^(−xt) of each other. -/
@@ -713,11 +713,11 @@ def remainder : DominatedPieces W.errorShells where
     show _ ≤ (mul (ofRat W.K) (W.ratePiece W.N hp hpq)).hi n
     simp only [sub, add, neg] at a ⊢; constructive_linarith
 
-end WatsonSetting
+end LaplaceExpansionSetting
 
-namespace WatsonSetting
+namespace LaplaceExpansionSetting
 
-variable (W : WatsonSetting Rat)
+variable (W : LaplaceExpansionSetting Rat)
 
 /-- The constant in the main sum's tail: Σ_{n<k} absValue(aₙ)·(nearC + farC) of the n-th shells. -/
 def mainConst : Nat → Rat
@@ -802,7 +802,7 @@ theorem curve_toInfinity : (curveOutward hF).toInfinity ≈ settleValue hF :=
       exact ⟨J, by have := hJ J (Nat.le_refl _); show 2 * (W.tailConst * overNext J) + W.tailConst * overNext J ≤ ε; constructive_linarith⟩)
     (curve_within hF)
 
-end WatsonSetting
+end LaplaceExpansionSetting
 
 section Generic
 open Lean.Grind
@@ -814,9 +814,9 @@ def WithinNumber (X Y E : Bracket α) : Prop := X ≤ add Y E ∧ Y ≤ add X E
 
 end Generic
 
-namespace WatsonSetting
+namespace LaplaceExpansionSetting
 
-variable (W : WatsonSetting Rat)
+variable (W : LaplaceExpansionSetting Rat)
 
 /-- The main sum Σ_{n<N} aₙ · x^(−(λ+n)) · Γ(λ+n). -/
 def mainValue : Bracket Rat :=
@@ -847,6 +847,6 @@ theorem yield_area_to_infinity_within_error_of_main_sum {F : HalfLineCurve} (hF 
   · exact le_of_equal_le (equal_symm T) (add_congr M E) (add_le_add (le_refl _) R.1)
   · exact le_of_equal_le M (add_congr (equal_symm T) E) (le_add_add_of_neg_le R.2)
 
-end WatsonSetting
+end LaplaceExpansionSetting
 
 end Moves.Limits.WatsonError

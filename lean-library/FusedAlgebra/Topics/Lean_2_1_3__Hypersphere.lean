@@ -218,13 +218,14 @@ The single copy (Coulomb) has η(p,p) − (2Q/r)(k·p) = −1: one power of k·p
 theorem kp_square (e p : Rat) : (e + p) * (e + p) = e * e + 2 * (e * p) + p * p := by constructive_ring
 
 /-- First-order turn per lap, in units of π M²/L², when the three pieces carry weights a, b, c
-    (checked by simulated orbits, dcopy K7–K8). -/
-def ksCoef (a b c : Rat) : Rat := 4 * (b * b) + 2 * (a * c)
+    (checked by simulated orbits, dcopy K7–K8). Also called the Kerr–Schild coefficient (the old name was `ksCoef`);
+    the checks below were `ks_all` and `ks_newton_*`. -/
+def doubleCopyTurnCoef (a b c : Rat) : Rat := 4 * (b * b) + 2 * (a * c)
 
-theorem ks_all : ksCoef 1 1 1 = 6 := by unfold ksCoef; constructive_ring
-theorem ks_newton_only : ksCoef 1 0 0 = 0 := by unfold ksCoef; constructive_ring
-theorem ks_newton_space : ksCoef 1 0 1 = 2 := by unfold ksCoef; constructive_ring
-theorem ks_newton_cross : ksCoef 1 1 0 = 4 := by unfold ksCoef; constructive_ring
+theorem turn_coef_all : doubleCopyTurnCoef 1 1 1 = 6 := by unfold doubleCopyTurnCoef; constructive_ring
+theorem turn_coef_pull_only : doubleCopyTurnCoef 1 0 0 = 0 := by unfold doubleCopyTurnCoef; constructive_ring
+theorem turn_coef_pull_space : doubleCopyTurnCoef 1 0 1 = 2 := by unfold doubleCopyTurnCoef; constructive_ring
+theorem turn_coef_pull_cross : doubleCopyTurnCoef 1 1 0 = 4 := by unfold doubleCopyTurnCoef; constructive_ring
 
 /-- The single copy's cross term has strength 1 (Sommerfeld's 1); gravity's has strength 2, from the 2 in 2E·p,
     so it gives 2² = 4. With space's 2 that is the 6. -/

@@ -457,6 +457,9 @@ number on this page.
   (sections A to C) hold in any ordered field, so on the choice-free fractions of page 9.2.5.7 too; the field
   identities clear denominators by hand (`div_def`, `mul_inv_cancel`, `inv_mul_rev`), with a new shared bound,
   `OrderedFieldFacts.div_le_of_le_mul`. Sections D to F follow. 17 names came off (3698 to 3681).
+- **Dec 19, 2026: descriptive names.** Nine person-named declarations on the reworked number pages and page
+  9.2.5.4.11's namespace took descriptive names (list in docs/DECISIONS.md); the to-do list swapped the names in place,
+  so the count is unchanged at 3681.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 
 ## Assumptions

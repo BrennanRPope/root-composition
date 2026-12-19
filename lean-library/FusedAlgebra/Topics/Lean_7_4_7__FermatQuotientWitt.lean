@@ -24,7 +24,7 @@
      from little Fermat); at k = 4 it is not (`witt_carry_not_divisible_at_four`).
 
   Moves used: the slopes-multiply fact `CircleOp.circK_lift` (through page 7.4.5), `view_as_scaled_one_number` (through page 7.4.6).
-  Little Fermat: `Moves.ProofGolf.Necklaces.fermat_by_necklaces` (Nat) and `Moves.ProofGolf.Fermat.little_fermat`
+  Little Fermat: `Moves.ProofGolf.Necklaces.fermat_by_necklaces` (Nat) and `Moves.ProofGolf.Fermat.prime_power_congruence`
   (Int, the proof index's P0646). Euclid: `CircleOp.Cube.euclid`. No new moves or fields.
 
   Known mathematics throughout (Eisenstein 1850 for the Fermat quotient; Witt 1936 for Witt vectors; the Fermat
@@ -168,12 +168,12 @@ theorem ghost_one_of_number_with_minus_number_times_fermat_quotient {p a q : Nat
 /-- **The Witt carry is a whole number because p is prime**: p divides (x₀ + y₀)ᵖ − x₀ᵖ − y₀ᵖ. From little Fermat
     three times: each power is its base mod p. (The carry is the second coordinate the Witt sum subtracts.) This is
     the freshman's dream in two variables; the repo's one-variable form (1 + x)ᵖ ≡ 1 + xᵖ is `CircleOp.Cube.frobenius`
-    (page 7.3.1, rewritten with the turn in proof golf 9.2.5.3.1), and this form is read off little Fermat (`little_fermat`), not proved a second way. -/
+    (page 7.3.1, rewritten with the turn in proof golf 9.2.5.3.1), and this form is read off little Fermat (`prime_power_congruence`), not proved a second way. -/
 theorem witt_carry_divisible_by_prime {p : Nat} (hp : IsPrime p) (x y : Nat) :
     (p : Int) ∣ ((x : Int) + y) ^ p - (x : Int) ^ p - (y : Int) ^ p := by
-  have hxy := Moves.ProofGolf.Fermat.little_fermat hp (x + y)
-  have hx := Moves.ProofGolf.Fermat.little_fermat hp x
-  have hy := Moves.ProofGolf.Fermat.little_fermat hp y
+  have hxy := Moves.ProofGolf.Fermat.prime_power_congruence hp (x + y)
+  have hx := Moves.ProofGolf.Fermat.prime_power_congruence hp x
+  have hy := Moves.ProofGolf.Fermat.prime_power_congruence hp y
   unfold MEq at hxy hx hy
   rw [Int.natCast_add] at hxy
   have := Int.dvd_sub (Int.dvd_sub hxy hx) hy

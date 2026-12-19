@@ -408,7 +408,7 @@ theorem bsum_one : ∀ m, bsum (fun _ => (1 : Int)) m = m
 theorem fermat_unit {p : Nat} (hp : IsPrime p) (a : Nat) (ha : ¬ p ∣ a) :
     MEq p ((a : Int) ^ (p - 1)) 1 := by
   obtain ⟨q, hq⟩ : ∃ q, p = q + 1 := ⟨p - 1, (Nat.sub_add_cancel (Nat.le_trans (Nat.le_succ 1) hp.1)).symm⟩
-  have h := Moves.ProofGolf.Fermat.little_fermat hp a
+  have h := Moves.ProofGolf.Fermat.prime_power_congruence hp a
   unfold MEq at h ⊢
   have e : (a : Int) ^ p - a = (a : Int) * ((a : Int) ^ (p - 1) - 1) := by
     rw [hq, Nat.add_sub_cancel, Int.pow_succ]; constructive_ring

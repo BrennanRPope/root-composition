@@ -52,7 +52,7 @@ discs.
 
 - **Known:** arctan x = ∫₀ˣ ds/(1 + s²) = x − x³/3 + x⁵/5 − … for \|x\| ≤ 1 (Gregory 1671, Leibniz). Mathlib:
   `Real.arctan`, `integral_one_div_one_add_sq`, `Real.tendsto_sum_pi_div_four`.
-- **Earlier here:** [9.2.5.4.11](../9_2_5_4_11__gregory-angle/README.md) ties Gregory's sum to the angle of
+- **Earlier here:** [9.2.5.4.11](../9_2_5_4_11__arctan-angle/README.md) ties Gregory's sum to the angle of
   (1 + ix)² by walking; this page ties it to an area.
 - **Reframed (ours):** proved on brackets of fractions in core Lean by squeezing between polynomial areas, with
   no derivative taken. Not new math.

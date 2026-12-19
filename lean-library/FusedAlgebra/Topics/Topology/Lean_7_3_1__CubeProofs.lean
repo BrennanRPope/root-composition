@@ -361,7 +361,7 @@ theorem frobenius {p : Nat} (hp : IsPrime p) (x : Int) : MEq p ((1 + x) ^ p) (1 
   rw [hc, layer_self, layer_zero_right, Int.natCast_one, Int.pow_zero]
   constructive_ring
 
--- `fermat` (**Fermat's little theorem.** aᵖ ≡ a (mod p) for every natural number a): same statement as `Moves.ProofGolf.Fermat.little_fermat`, kept there (one proof per fact, Dec 17, 2026).
+-- `fermat` (**Fermat's little theorem.** aᵖ ≡ a (mod p) for every natural number a): same statement as `Moves.ProofGolf.Fermat.prime_power_congruence`, kept there (one proof per fact, Dec 17, 2026).
 
 /-! ## Small checks -/
 

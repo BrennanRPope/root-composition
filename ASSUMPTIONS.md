@@ -70,7 +70,7 @@ What Lean cannot see: each theorem's own hypotheses (such as k ≠ 0 or x > −1
 | `FusedAlgebra.Foundations.Lean_9_2_5_3_9__GolfRussell` | 2 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_3__ProofGolf` | 9 | 3 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_10__CosOfNumber` | 19 | 1 |
-| `FusedAlgebra.Foundations.Lean_9_2_5_4_11__GregoryAngle` | 40 | 0 |
+| `FusedAlgebra.Foundations.Lean_9_2_5_4_11__ArctanAngle` | 40 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_12__CosHalfPi` | 20 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_13__EulerIdentity` | 2 | 0 |
 | `FusedAlgebra.Foundations.Lean_9_2_5_4_14__Integral` | 16 | 0 |

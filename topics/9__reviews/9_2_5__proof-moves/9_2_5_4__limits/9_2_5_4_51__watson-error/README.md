@@ -38,10 +38,10 @@ core Lean only, no `sorry`, no real-number type.
 | Signed sums of box heights | `addHeights`, `negHeights`, `scaleHeights`, `smulHeights` and their `area_` lemmas | areas add, negate and scale with the heights |
 | Closeness through sums | `Within`, `within_add`, `within_neg`, `within_mul` | two numbers within t stay within under sums and signed multiples |
 | Curves on t > 0 | `HalfLineCurve`, `HalfLineCurve.piece_join` | heights and box heights on every piece [p, q], p > 0 |
-| The setting | `WatsonSetting`, `Hugs` | λ ≥ σ > 0, x > 0, coefficients aₙ, N terms, K ≥ 0; the curve within the error height of the main height |
+| The setting | `LaplaceExpansionSetting`, `Hugs` | λ ≥ σ > 0, x > 0, coefficients aₙ, N terms, K ≥ 0; the curve within the error height of the main height |
 | The remainder | `remainder` | curve minus main, on every piece, between ± the error curve's piece |
 | The curve's area to infinity | `curveOutward`, `curve_toInfinity` | steps settle with tail a constant over j + 1, on the main sum plus the remainder |
-| Watson's lemma with its error | `WatsonSetting.yield_area_to_infinity_within_error_of_main_sum` | the area is within K·x^(−(λ+N))·Γ(λ+N) of Σ aₙ·x^(−(λ+n))·Γ(λ+n) |
+| Watson's lemma with its error | `LaplaceExpansionSetting.yield_area_to_infinity_within_error_of_main_sum` | the area is within K·x^(−(λ+N))·Γ(λ+N) of Σ aₙ·x^(−(λ+n))·Γ(λ+n) |
 
 The figure's printout ([`figures_output.txt`](figures_output.txt)) checks the example numerically: for x = 1 to 40
 and N = 1, 2, 3, every gap is under its bound.

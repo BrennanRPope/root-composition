@@ -1,6 +1,6 @@
-# Gregory's sum is the angle of 1 + ix (Dec 13, 2026)
+# The arctangent series is the angle of 1 + ix (Dec 13, 2026)
 
-**Tree [9.2.5.4.11-W](../../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves › 9.2.5.4 Limits · Lean: `Lean_9_2_5_4_11__GregoryAngle.lean`
+**Tree [9.2.5.4.11-W](../../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves › 9.2.5.4 Limits · Lean: `Lean_9_2_5_4_11__ArctanAngle.lean`
 
 ## What this is
 
@@ -10,7 +10,7 @@ that π is the turning point of cos. Status: working. Parent:
 [9.2.5.4 Limits](../README.md); builds on [9.2.5.4.7 π](../9_2_5_4_7__pi/README.md),
 [9.2.5.4.9 angle addition](../9_2_5_4_9__angle-addition/README.md) and
 [9.2.5.4.10 cos and sin of a number](../9_2_5_4_10__cos-of-a-number/README.md). Lean:
-[`Lean_9_2_5_4_11__GregoryAngle.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_11__GregoryAngle.lean),
+[`Lean_9_2_5_4_11__ArctanAngle.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_11__ArctanAngle.lean),
 core Lean only, no `sorry`.
 
 ## The picture
@@ -28,7 +28,7 @@ angles are 0, so at the end they agree: cos and sin of twice Gregory's sum are t
 
 | Piece | Lean | What it is |
 |---|---|---|
-| twice Gregory's sum as a number | `gregoryDoubleAngle` | even sums below, odd sums above; the gap after n rounds is at most 2/(4n + 1) |
+| twice Gregory's sum as a number | `doubleArctanBracket` | even sums below, odd sums above; the gap after n rounds is at most 2/(4n + 1) |
 | Gregory's short step | `greg_step_close` | for 0 ≤ a ≤ b ≤ 1/5, G(b) − G(a) is within h² + h·a²ⁿ of h/(1 + a²) |
 | powers keep order (proved on [9.2.5.4.24](../9_2_5_4_24__fraction-powers/README.md), cited here since Dec 18, 2026) | `FractionPowers.pow_le_pow_of_le` | 0 ≤ a ≤ b gives aⁿ ≤ bⁿ, used in the short steps' bounds on a²ⁿ and b²ⁿ. Picture: the n-dimensional cube of side a fits inside the cube of side b, so its volume aⁿ is the smaller |
 | the circle's short step | `turn_close` | the turn from (1 + ia)² to (1 + ib)² (as unit points) is 1 + 2ih/(1 + a²), up to 2h² |
@@ -36,7 +36,7 @@ angles are 0, so at the end they agree: cos and sin of twice Gregory's sum are t
 | one step | `step_algebra`, `trig_step` | with angle addition (9.2.5.4.9): the angle measured against the circle point moves by at most 4·2ᴺ/N! + 16·(64h² + 2h·a²ⁿ) |
 | adding up | `telescope`, `walk_start`, `walk` | L steps from 0 to x ≤ 1/5 add up to at most L times one step's bound |
 | the limit | `walk_end` | L, n and N can be picked to make the total as small as asked |
-| the angle of 1 + ix | `cos_gregoryDoubleAngle`, `sin_gregoryDoubleAngle` | cos (2·G(x)) = (1 − x²)/(1 + x²) and sin (2·G(x)) = 2x/(1 + x²) for 0 ≤ x ≤ 1/5 |
+| the angle of 1 + ix | `cos_doubleArctanBracket`, `sin_doubleArctanBracket` | cos (2·G(x)) = (1 − x²)/(1 + x²) and sin (2·G(x)) = 2x/(1 + x²) for 0 ≤ x ≤ 1/5 |
 
 ## What is still open
 
@@ -58,4 +58,4 @@ angles are 0, so at the end they agree: cos and sin of twice Gregory's sum are t
 
 ## Files
 
-- [`Lean_9_2_5_4_11__GregoryAngle.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_11__GregoryAngle.lean): the theorems.
+- [`Lean_9_2_5_4_11__ArctanAngle.lean`](../../../../../lean-library/FusedAlgebra/Foundations/Lean_9_2_5_4_11__ArctanAngle.lean): the theorems.
