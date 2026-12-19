@@ -2,7 +2,7 @@
 
 **Tree [9.4.1-S](../../../docs/TREE.md)** · solid · 9 Tools, maps, reviews › 9.4 Names
 
-> **Update, 2026-11-25:** Brennan chose to follow the literature, and to call mult-add the circle operation. The
+> **Update, 2026-11-25:** the maintainer chose to follow the literature, and to call mult-add the circle operation. The
 > symbol recommendation below (✳) is replaced by [RENAME-PLAN.md](RENAME-PLAN.md): ∘ₖ on the page, ◯[k] in Lean.
 
 **Result.** The names are mostly fine. Four things should be settled before the freeze, and one of them looks like a sign

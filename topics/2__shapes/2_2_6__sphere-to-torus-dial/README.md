@@ -2,7 +2,7 @@
 
 **Tree [2.2.6-O](../../../docs/TREE.md)** · open · 2 Shapes › 2.2 Shape knobs and shape dials
 
-*Nov 29 2026. Not versioned, not proved in Lean. Asked for by Brennan on a call: build a dial that morphs one shape into another ("let's just build it"), starting with the simplest case, sphere to doughnut, and "use that dial [the fractional rung] to see if it just works without having to do anything else." Checks: `checks.py` → `checks_output.txt` (**17 / 17 pass**, about 5 s), numbers in `results.json`. Pictures: `figures.py` → `figures/f1`–`f5`. Colour key: **blue = sphere side, purple = the pinch, green = doughnut, red = singular points or what fails, orange = topological count or a partial result, grey = notes.***
+*Nov 29 2026. Not versioned, not proved in Lean. The question: build a dial that morphs one shape into another ("let's just build it"), starting with the simplest case, sphere to doughnut, and "use that dial [the fractional rung] to see if it just works without having to do anything else." Checks: `checks.py` → `checks_output.txt` (**17 / 17 pass**, about 5 s), numbers in `results.json`. Pictures: `figures.py` → `figures/f1`–`f5`. Colour key: **blue = sphere side, purple = the pinch, green = doughnut, red = singular points or what fails, orange = topological count or a partial result, grey = notes.***
 
 ## The answer first
 

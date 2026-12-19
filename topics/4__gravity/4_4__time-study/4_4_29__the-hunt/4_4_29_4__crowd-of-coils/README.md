@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.4-O](../../../../../docs/TREE.md)** · **forced fit** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 3.3 (quantum odds)
 
-> Brennan, Dec 1, 2026, 16:20–16:23 (call): "see if we can have these helices creating a pressure with the crowding
+> Brennan, Dec 1, 2026, 16:20–16:23: "see if we can have these helices creating a pressure with the crowding
 > effect"; "the way the coils fit together might describe the material"; "empty space might be just all the coils
 > lining up in the same direction"; and, of cords tangling behind a desk, "I'm wondering if matter is tangles".
 > No new claims: the physics is known (it is the XY model and Ginzburg–Landau). Reading the operation's coils as the medium
@@ -66,7 +66,7 @@ to 0 (0.21 and 0.10 here) and recovers over a distance ξ. Doubling ξ nearly do
 
 ![Pull and size](figures/cc2_pull_and_size.png)
 
-## Brennan's questions, answered as far as this goes
+## the questions, answered as far as this goes
 
 - **A pressure from crowding?** Lining up isn't an outward push: the misfit pulls neighbours into line, like
   stiffness. An outward push could only come from the cost on the width (crowding the same width). The operation doesn't
@@ -81,7 +81,7 @@ to 0 (0.21 and 0.10 here) and recovers over a distance ξ. Doubling ξ nearly do
 - **Do crowded coils tangle?** In a flat crowd, tangles are these vortices. In 3D they become lines that can knot and
   link (Kelvin's vortex atoms; Faddeev and Niemi's knotted solitons in fields with three components). Undoing a knot
   needs two lines to pass through each other at a core where the width is zero. **That is where strands swap,** which
-  ties to Brennan's braided helices. Not tested yet.
+  ties to the braided helices. Not tested yet.
 
 ## Negative results, kept
 

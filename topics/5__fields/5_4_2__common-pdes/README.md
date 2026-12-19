@@ -4,7 +4,7 @@
 
 Nov 24, 2026 · Brennan Pope
 
-> Copied into the repo on Nov 29, 2026 from Brennan's page on claude.ai, so it can be read without access to that page. Written Nov 24, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. The page's interactive pictures (1) aren't copied; a line in brackets marks where each one was.
+> Copied into the repo on Nov 29, 2026 from the page on claude.ai, so it can be read without access to that page. Written Nov 24, 2026, before the 1.0 names: mult-add is now the circle operation ∘₁. The page's interactive pictures (1) aren't copied; a line in brackets marks where each one was.
 
 One recipe derives the heat, wave, Laplace, Schrödinger and transport equations' closed forms, and the five equations differ in a single choice: the rule P(a, b) = 0 in step 3. The formulas that come out (plane waves, the heat kernel, d'Alembert's formula, harmonic functions, the free Schrödinger kernel) are all textbook; I found no new closed form. What the framework adds is one geometric picture behind all of them, a helix that fades, slides or spins, plus one lead worth testing: soliton solutions of nonlinear equations are mult-add with weighted corners (section 8). Notation follows [Euler's identity through mult-add](../../0__trunk/0_3_4__euler-identity/README.md): a ⊕ b = a + b + ab, the lift 1 + a, and e^z = 1 + E(z) with E(z) the limit of (z/n)^⊕n.
 

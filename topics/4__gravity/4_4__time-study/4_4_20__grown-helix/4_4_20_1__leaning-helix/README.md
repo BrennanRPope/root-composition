@@ -5,7 +5,7 @@
 > Brennan, Dec 4, 2026, 03:46 UTC: "I wonder if the helix rotation is really the path a particle took and particles
 > are rotating, but not always perpendicular to the flow of time." Told that a tilt could be speed, with a limit where
 > the turn lies flat along time, at 03:48: "Have it checked". On the open question this left, at 04:52: "Check the
-> wall". On the open question that left, on a call at 06:24, his picture of a spin axis that can point any way (a
+> wall". On the open question that left at 06:24, his picture of a spin axis that can point any way (a
 > propeller, a rolling wheel, a Frisbee), and "Yes" to checking it against the lean. At 06:29: "imagine all particles
 > kind of have this sphere of influence, and then the writers what writes its place in time is not always right in the
 > center." At 06:30: "It might be a center of mass, perhaps." At 06:33, on light: "the little loops can't go faster
@@ -44,7 +44,7 @@ carries both: its size is the lean, its angle the turn); a wheel's don't, so ord
 line whatever the turn; set it off by R and the turn shows: waves inside the rolling radius (travel speed over turn
 rate), cusps at it, loops beyond. This is known: it is zitterbewegung, where the electron's charge circles its centre
 of mass at light speed, offset by half its reduced Compton wavelength. With the rim at light speed, the writer itself
-always moves at light and a crosswise axis always loops. And Brennan's guess that the off-centre point is the centre
+always moves at light and a crosswise axis always loops. And the guess that the off-centre point is the centre
 of mass is right in a precise, known sense: a spinning body's centre of mass depends on who is looking, sliding
 sideways by v·S/(Mc²) when seen moving across its spin, never past a disc of radius S/(Mc). For spin ħ/2 that rim is
 exactly zitterbewegung's offset ħ/(2mc), so the offset is set by spin over mass, with nothing to tune.
@@ -138,7 +138,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
 4. **The leaning clock is a matter wave** (`tilted_phase`, `mass_shell`). A clock turning at rate w along its own
    time τ = a·t − b·x, read in the frame, turns at frequency w·a and, at one moment, varies across space with
    wavenumber w·b. These are energy and momentum (w·γ and w·γ·v), and (w·a)² − (w·b)² = w²: the mass shell.
-   Brennan's earlier split between the angle (which can come back round) and the climb (which can't) is what makes
+   the earlier split between the angle (which can come back round) and the climb (which can't) is what makes
    this work: the angle is the wave, the climb is the clock.
 
 5. **The wall is the lean's light speed** (section D, `Wall`). Take an element of the circle operation with lift
@@ -345,7 +345,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
       shell (`mass_shell_plane`); a mass that turns hyperbolically gives p² + q² − m², no gap (`hyper_mass_no_gap`),
       the same miss as finding 10's real turn. The mass turns the speed along x into the y direction
       (`mass_turns_speed`), and the turn carries it all the way round the circle at light speed
-      (`mass_turn_is_circle`). This is Brennan's helix: the speed circles while the piece drifts.
+      (`mass_turn_is_circle`). This is the helix: the speed circles while the piece drifts.
     - **The zigzag is the circle's shadow.** A line has no y direction, so the part of the turn that goes into y is
       lost and only the x part shows, flipping between +1 and −1. The sharp reversals were the line's doing, not the
       operation's.
@@ -395,7 +395,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
       proved in `Lean_4_4_20_1__MassReading.lean` from the math side: the speeds done twice (`speed_twice`), the speeds
       and the mass turn anticommuting (`speed_mass_anticommute`), and the number-systems result's −1 slice
       (`NumberJobs.complex_in_join`). Reading that −1 as a mass is the position *Number systems in physics* (C144),
-      split from core result 2.3 (C115) on Brennan's "Split it"; the math result needs none of this page's physics.
+      split from core result 2.3 (C115); the math result needs none of this page's physics.
     - **One plane is too small.** No real map on one plane anticommutes with both plane flips and the quarter turn
       (`one_plane_too_small`), so the second copy is needed, as finding 14's `plane_is_full` said for complex 2 × 2.
     - **What it uses:** the same as finding 15 (axiom 6's flagged reading, the undo applied to every value) and the
@@ -485,7 +485,7 @@ splits, (travel)² + (turning)² = 1, so the propeller shrinks and stops turning
       s1∘s2 turns the x flip into the y flip; its sign sets which way the offset goes round. The offset crossed with
       the momentum, m·(R_x s_y − R_y s_x), is exactly 2 × spin. Read as a current loop (charge e going round), that
       is a magnetic moment (e/2m)·2S: Dirac's g = 2. The loop reading is borrowed (Huang 1952; Barut and Zanghi
-      1984); the identity is ours in Lean. For Brennan's propeller edge: a rim at light speed on radius ħ/(2mc)
+      1984); the identity is ours in Lean. For the propeller edge: a rim at light speed on radius ħ/(2mc)
       carries r·mc = ħ/2, the spin's size, so no smaller propeller could carry it without its edge passing light
       (the 1925 objection to a spinning electron); that count is a picture, not the operator statement.
     - **Grainy ticks, two kinds of turn** (figure, panel B; spin −½ state, 4,000 placements). Let the mass turn act
@@ -556,7 +556,7 @@ its wall is that lean's light speed, and a circular lean can't come from it. "Sp
 statement about the operation, with one ruler choice (lift = Doppler factor squared) that only sets units. Most of
 this was already on main (4.1.1, Nov 25; 4.4.20 H9); what the check adds is the tie to the leaning clock, the clock
 stopping exactly at the wall, the one-sidedness, and that no circle can be kept. The fork this left, why a particle needs both
-circular turns and a hyperbolic lean, finding 6 answers with Brennan's spin axis: both are what keeps one form with
+circular turns and a hyperbolic lean, finding 6 answers with the spin axis: both are what keeps one form with
 one minus sign, and one complex value of the operation carries both at once for the propeller case. What it doesn't
 answer is why the form has that one minus sign (one time, three space): that is C47's checked claim and C23's
 readouts, not derived here, and the turns at a cell (axiom 6) being complex is still axiom 7's reading.
@@ -656,7 +656,7 @@ readouts, not derived here, and the turns at a cell (axiom 6) being complex is s
   Jacobson, Kac and Schulman 1984); the Compton-scale floor on locating a particle (Newton and Wigner 1949); the
   spinning-electron surface speed objection (Uhlenbeck and Goudsmit 1925, raised by Lorentz). **Reframing (ours):**
   all of it read off the operation's own built rule, with Lean proofs of the offset, circle, spin and loop; and
-  Brennan's grainy average as the switch between classical settling (plain reversals) and quantum circling (the
+  the grainy average as the switch between classical settling (plain reversals) and quantum circling (the
   operation's quarter turn), with the read-each-then-average spiral as the visible cost of picking one placement.
 - **Known:** a real Clifford algebra's module is unique up to relabeling and copies (Lawson and Michelsohn 1989).
   **New in form, small:** the seed-and-intertwiner proof for Cl(3,1) on four real parts written out in core Lean.
@@ -681,7 +681,7 @@ readouts, not derived here, and the turns at a cell (axiom 6) being complex is s
   offset and no turning but a twist about the motion.
 - **Reframing (ours):** the writer of a particle's place in time sitting off its centre, as what makes the
   internal turn show as a shape in space.
-- **Reframing (ours):** Brennan's spin axis at any angle as the answer to why both a turn and a lean; the propeller
+- **Reframing (ours):** the spin axis at any angle as the answer to why both a turn and a lean; the propeller
   case as one complex value of the operation, size the lean and angle the turn.
 - **Reframing (ours):** the operation's wall as the leaning clock's light speed, where the clock stops; the wall being
   one light speed only, with the other at infinity.

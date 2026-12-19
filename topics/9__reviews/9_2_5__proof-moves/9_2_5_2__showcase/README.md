@@ -2,7 +2,7 @@
 
 **Tree [9.2.5.2-W](../../../../docs/TREE.md)** · working · 9 Tools, maps, reviews › 9.2 How proofs behave › 9.2.5 Proof moves · showcase for [9.2.5](../README.md) · Lean: `Lean_9_2_5_2__Showcase.lean`, `Lean_9_2_5_2__Missing.lean`, `Lean_9_2_5_2__Roots.lean`, `Lean_9_2_5_2__Rouche.lean`, `Lean_9_2_5_2__Brouwer.lean`, `Lean_9_2_5_2__Jensen.lean`, `Lean_9_2_5_2__RoucheZeros.lean`, `Lean_9_2_5_2__Euler.lean` · names: [collisions](../../../../docs/NAMING-COLLISIONS.md)
 
-*Dec 10, 2026.* Brennan, on a call: "any proof that's already geometrical, that's a nice geometrical proof, I think
+*Dec 10, 2026.* Brennan: "any proof that's already geometrical, that's a nice geometrical proof, I think
 would be a perfect showcase or an example on how this language works." Then: "But I wanna show that it's robust ...
 people might think, 'Oh, of course, a geometric proof' ... what I'm trying to show is not only does ... our system
 make ... porting geometric proofs in easy, it also is good for ... just standard proofs, like ... just doing the job
@@ -268,11 +268,11 @@ Step-two candidates, with a rough guess at how much the current moves cover:
 | Jensen's inequality (convex functions and averages) | yield bound by hull, is unimodal | about 85%. **Done in round 6:** the hull move did the work; the new piece is its slanted-floor form, yield bound by line | a lower bound from convexity, one argument for a whole range |
 | Jensen's formula (zeros and averages of log size) | split, the helix lift | about 40%; needs logarithms and averages round a circle | counts zeros inside a circle from sizes on it |
 
-Brennan named Jensen without saying which; both are listed.
+The maintainer named Jensen without saying which; both are listed.
 
 ## Round 4: Rouché's theorem and the angle reader (Dec 10)
 
-Brennan, on a call: "if you can find a proof, it's mostly ours, and then has something you think might be helpful
+Brennan: "if you can find a proof, it's mostly ours, and then has something you think might be helpful
 for Li Yang, that would be a great one to start on." Rouché was the pick: the Lee–Yang far piece is a big term with a
 smaller one on a leash.
 
@@ -363,7 +363,7 @@ built. What does carry over is blend: the certificate's 90° leash can now be fe
 
 ## Round 6: Jensen's inequality (Dec 10)
 
-Third of the step-two proofs. Brennan named Jensen without saying which; this is the inequality. Jensen's formula
+Third of the step-two proofs. The maintainer named Jensen without saying which; this is the inequality. Jensen's formula
 (zeros counted from average log size round a circle) needs logarithms and averages round a circle and was not tried.
 
 **The plain picture.** Take a bowl-shaped curve and a ruler that touches it at one point and lies under it everywhere
@@ -457,7 +457,7 @@ calls it a polynomial, which was loose. The comparison function is already there
 proves the Kummer model has no zeros in the right half-plane when a ≤ p. So the Lee–Yang chain is now: the bound
 ‖F − M‖ < ‖M‖ on circles in the half-plane (open; it is the step from the model to the real weight that `LeeYangWinding` leaves open) → no zeros
 (proved, `no_zero_of_rouche`). This is a Mathlib-side proof in ordinary analysis, not in moves. Later on Dec 11
-Brennan said "Test it". The Rouché theorem now also takes the weaker hypothesis that F/M stays off the negative
+The maintainer said "Test it". The Rouché theorem now also takes the weaker hypothesis that F/M stays off the negative
 real axis (`rouche_slit`, `no_zero_of_rouche_slit`), and with a Kummer model whose A is set by one formula,
 A = 1 + (p − 1)(a + 1)/2 with B = a, that hypothesis holds numerically across the whole open strip for every p
 tested from 1.01 to 20, though not past p ≈ 23 ([N3, the Kummer leash](../../../2__shapes/2_2_5__shape-dial-survey/README.md)).

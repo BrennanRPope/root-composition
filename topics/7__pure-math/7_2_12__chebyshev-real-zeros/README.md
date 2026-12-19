@@ -2,7 +2,7 @@
 
 **Tree [7.2.12-S](../../../docs/TREE.md)** · solid · 7 Pure-math branches › 7.2 Analysis and probability · names: [collisions](../../../docs/NAMING-COLLISIONS.md) · builds on [7.2.6](../7_2_6__dynamical-systems/README.md) (Chebyshev is zⁿ through Joukowski) and [0.1.1](../../0__trunk/0_1_1__axioms/README.md) (the lift: slopes multiply)
 
-Brennan, Dec 8, 2026 (math channel, on a voice call): "Let's work on [Chebyshev's]... the idea that you can go to the
+Brennan, Dec 8, 2026 (math channel): "Let's work on [Chebyshev's]... the idea that you can go to the
 ... to see the number of real zeros there. ... see if we can prove that with our framework." Earlier on the same call:
 the framework "is all about ... making it obvious if there is or if there isn't", and he wanted to work on "the shifts
 and the ways to compose it to get to the view."

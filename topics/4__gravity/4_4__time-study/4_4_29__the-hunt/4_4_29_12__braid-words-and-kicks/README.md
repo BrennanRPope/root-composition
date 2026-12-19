@@ -23,7 +23,7 @@ Orbits are named the way the three-body pages [6.4.1](../../../../6__big-problem
 
 ## Where this leaves the hunt
 
-Brennan's picture holds in one part: a bound cluster sits in a valley with an edge, small kicks wobble it, big kicks break it, and just over the edge it leaks out after a random delay, which is the shape of a decay. That delay is the bridge to the radioactivity run next. What fails is the lock: the electron in this model isn't kept by its topology. Kept is the count of turns, which is how the real electron stays stable (it is the lightest charged thing, so it has nothing to decay into). For our electron to be stable the same way, it would need to be one tangle that can't split, not three held together.
+the picture holds in one part: a bound cluster sits in a valley with an edge, small kicks wobble it, big kicks break it, and just over the edge it leaks out after a random delay, which is the shape of a decay. That delay is the bridge to the radioactivity run next. What fails is the lock: the electron in this model isn't kept by its topology. Kept is the count of turns, which is how the real electron stays stable (it is the lightest charged thing, so it has nothing to decay into). For our electron to be stable the same way, it would need to be one tangle that can't split, not three held together.
 
 ## Forced fit
 

@@ -5,7 +5,7 @@
 > **Names:** some words or symbols on this page (fused, rung, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
 **Nov 26 2026; sections 12–13 corrected and added Nov 27 2026.** Part of Root Composition Theory, the theory built on Fused Hyperoperation Algebra (repo:
-root-composition); a section of `hypersphere/`. Brennan asked to follow the lead "about Newton's orbits and
+root-composition); a section of `hypersphere/`. The maintainer asked to follow the lead "about Newton's orbits and
 hydrogen's energy levels": do GR's perihelion shift (Mercury's 43″ a century) and hydrogen's fine structure both come
 out of the swap rule, **turn = curvature × area** (from `precession/`), on the 3-sphere they share?
 
@@ -99,7 +99,7 @@ is the curvature of velocity space times the area its velocity encloses (the swa
   as much as a gyroscope on the circular orbit with the same angular momentum** (R1, exact at β = 0.1, 0.5, 0.9;
   Lean `sommerfeld_eq_thomas`).
 
-**Literature check (Nov 26, at Brennan's request).** We found this equality **implied but not stated**:
+**Literature check (Nov 26, at the request).** We found this equality **implied but not stated**:
 - **Biedenharn (1983)**, "The Sommerfeld puzzle revisited and resolved", shows that Sommerfeld's rotating frame for
   the precessing orbit is exactly paralleled by the Dirac transformation that carries the electron's Thomas spin
   precession, and turns into it in the classical limit. That is the same correspondence in qualitative form. We read
@@ -286,7 +286,7 @@ because it is where the double copy is exact and linear.
 *Figure D3. A: turn per lap for bodies carrying n charges. B: the 4-dimensional magic square, where each gravity
 theory is two gauge theories (over C, H or O) multiplied. C: each gauge-theory orbit next to its gravity double.*
 
-Brennan asked how the 1, 2, 4, 8 result could extend string-theory work, and said yes to the pick: work out how far
+The maintainer asked how the 1, 2, 4, 8 result could extend string-theory work, and said yes to the pick: work out how far
 orbits turn in each cell of the **magic square**, the table of gravity theories made by multiplying two gauge
 theories built on C, H or O (Borsten, Duff, Hughes and Nagy 2013; Anastasiou and others 2017). Checks:
 `../division-algebras/magic/checks_magic.py`, **7 of 7 pass**: the black holes are verified as exact solutions, then a
@@ -327,7 +327,7 @@ case Caron-Huot and Zahraee also covered), to see whether the line n − 1 becom
 *Figure D4. A: around a two-charge black hole, the turn for every direction of the visitor's charge. B: the same
 visitor around a one-charge black hole (closes) and a four-charge one (turns). C: the rule, one pair per line.*
 
-Brennan said yes to testing bodies whose charges point in different directions, to see whether n − 1 becomes a rule
+The maintainer said yes to testing bodies whose charges point in different directions, to see whether n − 1 becomes a rule
 about the angle between them. Setup: N = 8's four-charge black holes (the STU family), checked as exact solutions;
 visitors made of up to four charge pieces, each pointing with or against the black hole's matching charge; all 185
 combinations around 1-, 2-, 3- and 4-charge black holes, then the general rule solved exactly. Checks:
@@ -457,7 +457,7 @@ D: the same for four charges each.*
 still close at every mass ratio and that the mass ratio enters as (3/2)νT. Both came from Gupta's Lagrangian as
 printed, and that Lagrangian has a wrong static term. They are retracted; the numbers below replace them.
 
-Brennan asked for the comparable-mass case after section 11, and had his Mac Studio fetch Gupta's second-order (2PN)
+The maintainer asked for the comparable-mass case after section 11, and had his Mac Studio fetch Gupta's second-order (2PN)
 Lagrangian for charged dilaton black holes (arXiv:2609.07413), transcribed in `sources/gupta-2609.07413.md` at the repo root. Method
 as before: replace the accelerations with the Newtonian equations of motion, pass to the Hamiltonian with total
 momentum zero, and take the periastron advance from the radial action. The paper covers one vector field and one
@@ -515,7 +515,7 @@ second-order turn, after removing the mass-share average of the two visitors, ag
 ratio sits on the line. C: the one new number per pair, κ, beside the same-direction pairs. D: the static term that
 was wrong, as printed and corrected.*
 
-Brennan asked to build the second-order equations for black holes whose charges point different ways, and the
+The maintainer asked to build the second-order equations for black holes whose charges point different ways, and the
 coordinator asked to check them against Gupta's same-direction case and the small-visitor limit. Method: lift the
 corrected Lagrangian to the four-charge (STU) family, four photons and three scalars (`twobody2/multi.py`). The lift
 leaves one split of the G q₁²q₂² terms free; matching the independent static calculation for nine pairs fixes it

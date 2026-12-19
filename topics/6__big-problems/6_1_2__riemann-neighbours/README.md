@@ -156,7 +156,7 @@ The cheapest real formalisation target is the **Hasse bound** for elliptic curve
 
 ![New dials](figures/fig8-new-dials.png)
 
-Brennan asked to watch for new dials in the same vein as Root Composition. Three candidates came up; each was checked against the existing dials, and **all three turned out to be existing dials in disguise.**
+The maintainer asked to watch for new dials in the same vein as Root Composition. Three candidates came up; each was checked against the existing dials, and **all three turned out to be existing dials in disguise.**
 
 1. **Lee–Yang pair coupling a: the k dial on each edge.** For two directions it *is* our operation (k = 1/a). For three or more it is not one fold over the cube (picture a: Hankel determinants nonzero for n = 4 to 8), which at first looked like a new dial. It is not: the cut weights equal the dial-gas weights with k_ij = a_ij^(−2) on each pair, after rescaling each variable (check L6, exact rational arithmetic, random couplings). The repo already has this as the dial gas in [../../5__fields/5_2_3__lee-yang](../../5__fields/5_2_3__lee-yang/README.md). What the check does add is a distinction worth keeping on the map: a dial can be *folded* over the whole cube (ζ's Euler product) or *placed* on each edge (Lee–Yang). Only the edge placement has a theorem putting zeros on a circle.
 2. **Bartholdi's bump weight t: an existing dial in disguise.** Bartholdi's generalised Ihara zeta counts backtracks with weight t. Per eigenvalue it only changes d: d_eff = (1 − t)(q + t) (B1, B2, picture b; Lean: `bartholdi_d_eff`). At t = 1 the circle collapses. So t is the d dial, not a new one.

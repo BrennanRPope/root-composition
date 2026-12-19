@@ -126,7 +126,7 @@ torus for multiplying, the adeles where they meet. The tests show what each half
 
 ## 4. The stability margin of zeta's slice
 
-Brennan asked how far the prime angles can turn before zeros leave the line. Two ways to measure it,
+The maintainer asked how far the prime angles can turn before zeros leave the line. Two ways to measure it,
 over heights 57 to 1,414 (N = 3 to 14 terms, 948 gaps between zeros):
 
 - **Whole windows** (one height band at a time): the smallest turn of one prime's angle that loses or
@@ -155,7 +155,7 @@ radian per gap and a few hundredths at the worst gaps up to t = 1,414, with prim
 
 ## 5. Functions that minimize the gaps
 
-Brennan asked for a function that minimizes gaps, and to try three readings of that.
+The maintainer asked for a function that minimizes gaps, and to try three readings of that.
 
 ### 5a. Push zeta's zero gaps apart
 

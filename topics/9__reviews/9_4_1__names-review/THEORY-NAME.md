@@ -4,11 +4,11 @@
 
 *Renamed Root Composition on Dec 1, 2026; see `../9_4_3__theory-name/README.md`. The record below is kept as it was.*
 
-Brennan picked **Affine Composition Theory** on Nov 26 ("Affine composition theory."), after noting that "hypercube doesn't work anymore because we have hyper shapes now, both round ones and pointy ones." Reasons and the other candidates (Conic, Affine Sphere, Unit Ball Composition Theory): `theory-name/README.md`. Every dial already has an affine-geometry name, and the core operation composes stretches about one centre. Order isn't required, but a dial (q, or ħ over the star product) turns it on. Brennan then raised that the name "loses the fused aspect", and settled it the same day: **Fused Hyperoperation Algebra stays as its own layer, and Affine Composition Theory is built on it** ("Set it up that way"). The algebra holds the operation, its laws, the rungs and the Lean library. The theory holds the shapes, dials, readings, order dial and physics. The dependency runs one way. The repo keeps the algebra's name. Details: `theory-name/LAYERS.md`. The section below is the Nov 25 record and is kept as history.
+the maintainer picked **Affine Composition Theory** on Nov 26 ("Affine composition theory."), after noting that "hypercube doesn't work anymore because we have hyper shapes now, both round ones and pointy ones." Reasons and the other candidates (Conic, Affine Sphere, Unit Ball Composition Theory): `theory-name/README.md`. Every dial already has an affine-geometry name, and the core operation composes stretches about one centre. Order isn't required, but a dial (q, or ħ over the star product) turns it on. The maintainer then raised that the name "loses the fused aspect", and settled it the same day: **Fused Hyperoperation Algebra stays as its own layer, and Affine Composition Theory is built on it** ("Set it up that way"). The algebra holds the operation, its laws, the rungs and the Lean library. The theory holds the shapes, dials, readings, order dial and physics. The dependency runs one way. The repo keeps the algebra's name. Details: `theory-name/LAYERS.md`. The section below is the Nov 25 record and is kept as history.
 
 ## Earlier decision (Nov 25, 2026)
 
-The interim name is **Hypercube Composition Theory**. Brennan first kept "Hypercube" with "Laws", then switched to
+The interim name is **Hypercube Composition Theory**. The maintainer first kept "Hypercube" with "Laws", then switched to
 "Theory" because "laws don't sound like a body of work". It follows the usual pattern: group theory studies groups, and
 this theory studies the composition laws on the hypercube. In mathematics "theory" means a body of results and claims
 nothing about nature. The final name is still decided before 1.0 (ROADMAP item 8). The repo, the README title,
@@ -22,7 +22,7 @@ generally; Bhargava's cube composition laws (number theory); the Terwilliger alg
 
 ## Update: naming it after the shape
 
-Brennan asked whether the theory could be named after its shape, coining a word only if the shape is new. The shape
+the question was whether the theory could be named after its shape, coining a word only if the shape is new. The shape
 is not new. It is the **n-cube**, which order theory calls the **Boolean lattice** (the tesseract at n = 4): every
 term of a chain of circle operations sits on one corner, the dials weight its layers, and the orderings are its paths
 (the permutohedron). Details, 92 checks, 9 Lean proofs and pictures: `boolean-lattice/README.md`. So no coined name is

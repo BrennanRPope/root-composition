@@ -1,6 +1,6 @@
 # Moves waits for the maintainer's review
 
-**What this is.** A short list for Brennan to read through, so he can check that the moves stay clean and easy to
+**What this is.** A short list for the maintainer to read through, so he can check that the moves stay clean and easy to
 follow. It lists the moves promoted and the candidates added since move set 1.0 (Dec 10, 2026, the last time
 he settled the set). Each entry has the move's name, one plain sentence, a tiny example and its use count. Brennan,
 Dec 11, 2026: "I do want to review them at some point so I can make sure the moves are clean and human grokkable."
@@ -70,7 +70,7 @@ are on the comparison page. All four were settled in the review of Dec 13 (below
 
 ## Review of Dec 12 to 13, 2026: every move above has his verdict
 
-Brennan went through the list one move at a time, fundamental first (Dec 12, 2026, call and typed, then Dec 13,
+The maintainer went through the list one move at a time, fundamental first (Dec 12, 2026, call and typed, then Dec 13,
 12:13 AM CT), and said "Send them" at 12:14 AM. Besides the verdicts in the tables above:
 
 - **Renamed:** lift → **view as line** ("Use view as line"; Lean `view_as_line`, `view_as_line_compose`; the library's
@@ -98,7 +98,7 @@ Moves added after this review start a new list here.
 
 ## Review round 2, Dec 14, 2026
 
-Brennan went through the second list (the area rules from the Γ work, the older candidates and the names that came
+The maintainer went through the second list (the area rules from the Γ work, the older candidates and the names that came
 before the naming rules) and said "Yes" to sending his verdicts (Dec 14, 2026). All five landings are on
 main (Dec 14, 2026), so every move in this table has his verdict applied; the **Status** column says which landing
 carried it. A renamed move's Lean doc comment keeps a "Was:" line
@@ -151,7 +151,7 @@ with its old name.
 
 ## Naming pass, Dec 14, 2026: standard terms
 
-Brennan asked for it on a call after round 2 (Dec 14, 2026): "let's do another pass over the name ... make sure that
+The maintainer asked for it after round 2 (Dec 14, 2026): "let's do another pass over the name ... make sure that
 the language is uh, industry standard"; "include the um, graphics um, libraries and other engineering disciplines as
 well, not just fields of math"; "include computer science in ... the list disciplines we would translate to"; "I can
 see physics being a big one. Yes." Every move and field name was checked against the standard term in mathematics

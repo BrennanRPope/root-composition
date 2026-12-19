@@ -241,7 +241,7 @@ it fails, since a classical mix splits only one way. Building one steering pair 
 complex values would make axiom 6's linearity a consequence of *nothing outruns the wall*, so its flag could be
 proposed for retirement, with the maintainer's approval.
 
-**Steering built (Dec 17, 2026, his "Yes." on a call).** One shared record of two cells, [[1, 0], [0, 1]], read far
+**Steering built (Dec 17, 2026, his "Yes.").** One shared record of two cells, [[1, 0], [0, 1]], read far
 away in a flat or a turned frame, leaves this cell in {(1, 0), (0, 1)} or {(1, 1), (1, −1)}, the same mix, with
 displacements {c, c} and {c + 1, c − 1} (`OwnZeroTick.readings_turned`). No signal through that one record already
 makes the pull a straight line (`steeredNoSignal_iff_noSignal`), and any far frame leaves the near mix unchanged
@@ -285,7 +285,7 @@ no signalling for every collection with one mix, and axiom 6 moved to core resul
 four values, read in two far frames with the same mix, leaves {u, u, v, v} or {u + v, u − v, 0, 0}, so a local
 reading keeps the parallelogram rule, which with an empty slot reading nothing is all of rule 2
 (`OwnZeroTick.localReading_iff_readingNoSignal`). Miss kept: a constant reading passes every steering and still fails
-rule 2, so "an empty slot reads nothing" was left; Brennan read it into locality (Dec 18: "Read it into 3a"; the far
+rule 2, so "an empty slot reads nothing" was left; the maintainer read it into locality (Dec 18: "Read it into 3a"; the far
 cell's unlinked values are not an input, `unlinked_far_values_read_nothing`), so no signalling is no longer a separate
 assumption.
 
@@ -328,7 +328,7 @@ imports the math core result in Lean and cites it, and does not prove the fact a
 | The wave rule with a mass gap (4.4.20.1, `space_wave`) | the mass turn done twice is −1 (the complex slice) | `NumberJobs.complex_in_join` (2.3), in `Lean_4_4_20_1__MassReading.lean`; reading it as a mass is *Number systems in physics* (C144) | imports, Dec 17 |
 | The rope particle (4.4.29.15) | the dial k = i for one stiffness (a lead) | the operation (`Base`) | the lead, if it lands, would import the complex slice of 2.3 |
 
-Core result 2.3 is now split (Dec 17, Brennan: "Split it"): the math result C115 (the number systems, derived from
+Core result 2.3 is now split (Dec 17): the math result C115 (the number systems, derived from
 axiom 1's three parts) and the separate physics reading *Number systems in physics* (C144), which carries flagged axiom
 6 and the other physics supports ([AXIOMS.md, 2.3](AXIOMS.md)). The rows above point at the math part.
 
@@ -353,10 +353,10 @@ below are this page's and the model pages' working assumptions.
 |---|---|---|---|
 | 2b own zero (clock and rulers) | axiom | yes | "a turn and a size together" reads like two jobs, but it is one zero, one complex value; γ = 1 needs them as one frame |
 | 2c own motion | axiom | yes | the relativity principle |
-| 6 a pull is a meeting | core result 2.11 since Dec 18 (axiom until then) | yes, held up by three | proved from 2b, locality (3a, read on records) and counting by members (1b), no signalling now derived (rounds 8 to 11), on every dial with readings counted in steps (round 12); moved to the core results as 2.11 (Dec 18, Brennan: "Merge it") ([axiom review](axiom-review/README.md)) |
+| 6 a pull is a meeting | core result 2.11 since Dec 18 (axiom until then) | yes, held up by three | proved from 2b, locality (3a, read on records) and counting by members (1b), no signalling now derived (rounds 8 to 11), on every dial with readings counted in steps (round 12); moved to the core results as 2.11 (Dec 18) ([axiom review](axiom-review/README.md)) |
 | a reading here sees only the cell's mix | named | yes | rounds 7 to 9 |
 | locality: a pull reads only the cell and its neighbours, a far reading touches only the far cell | axiom 3a since Dec 18 | yes | split out of axiom 3 |
-| no signalling | named | yes | for the pull, derived Dec 18 from locality read on the record (3a) and counting by members (1b) (`OwnZeroTick.localTick_iff_noSignal`, round 10); the form of a reading too (`localReading_iff_readingNoSignal`, round 11), from a four-value far cell; the empty slot, which steering can't see, is read into axiom 3a (Dec 18, Brennan: "Read it into 3a"); no longer a separate assumption |
+| no signalling | named | yes | for the pull, derived Dec 18 from locality read on the record (3a) and counting by members (1b) (`OwnZeroTick.localTick_iff_noSignal`, round 10); the form of a reading too (`localReading_iff_readingNoSignal`, round 11), from a four-value far cell; the empty slot, which steering can't see, is read into axiom 3a (Dec 18); no longer a separate assumption |
 | 7b meetings group, 7c meetings lose nothing | axioms, flagged | yes | independent of each other (Lean) |
 | records are self-adjoint arrays | named | **no, two** | split: *a record is a square array*; *a record equals its mirror* (the mirror is the repo's conjugation, step 3) |
 | a meeting is of two | named | yes | pairs only, no entries for sets of three |

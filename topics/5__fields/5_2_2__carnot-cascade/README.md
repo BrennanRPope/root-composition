@@ -76,7 +76,7 @@ or more (checks D). So the dial does not swallow everything: it picks out the he
 
 ## Fig 5. The same family as a jet (added Nov 27)
 
-Brennan asked that wherever velocity addition shows up, we consider the jet instead (the frame-dragging work is why:
+The maintainer asked that wherever velocity addition shows up, we consider the jet instead (the frame-dragging work is why:
 velocity alone got spin right only to first order). Here the upper bound tanh(β/2) uses velocity addition, so we wrote
 each bound as a two-layer jet, 1 + η·N with N = (γ − 1)·I + J and J² = I.
 

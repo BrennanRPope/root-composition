@@ -16,7 +16,7 @@ it says *what* i is (one quarter turn that the whole world shares) and points at
 adds is a clean, checkable way to say the bridge paper's point, and it ties the theory argument in
 [`../3_1_8__rotations-force-i/`](../3_1_8__rotations-force-i/) (every Hamiltonian must share one turn) to a measured number.
 
-Asked by Brennan (Nov 29, voice call): "Would it be possible to frame all of quantum mechanics in a polar coordinate system?", "i is
+The question: "Would it be possible to frame all of quantum mechanics in a polar coordinate system?", "i is
 only required because we're trying to look at the world in a rectilinear way", and "I think the real question is: does quantum
 require rotation?" Then: "Let's make that a concrete test, because I think it would be really good for that paper."
 
@@ -38,7 +38,7 @@ and one for the phase S. Stueckelberg (1960) showed the whole theory can be writ
 J with J² = −1 that commutes with every observable. In that language i is never needed as a number; it is the quarter turn J.
 
 **Check R1 (C1).** Take any real J with J² = −1 (we use a random one) and write the Hamiltonian with it. Real evolution
-exp(−JHt) on real vectors matches complex exp(−iHt) to 10⁻¹⁴. So Brennan's polar picture holds for one system: the rectilinear i is
+exp(−JHt) on real vectors matches complex exp(−iHt) to 10⁻¹⁴. So the polar picture holds for one system: the rectilinear i is
 just the turn written in coordinates.
 
 **Where it gets interesting: two systems.** If each system brings its own turn J_A and J_B, the pair has two turns. Their product
@@ -97,7 +97,7 @@ terms are lost. Nothing in Alice's lab can tell which way Charlie's turn goes.
 nothing above 6.83 for separate turns. The search alone doesn't prove the maximum; the cap comes from section 2's containment and
 Renou's bound.
 
-## 4. What this means for Brennan's three questions
+## 4. What this means for the three questions
 
 1. **"Can all of quantum mechanics be framed in polar coordinates?"** Yes. Madelung did it for wave functions; Stueckelberg did it for
    the whole theory with a real J. One reading worth putting in the paper (*ours*): for many particles Madelung's phase S(x₁, …, x_N)

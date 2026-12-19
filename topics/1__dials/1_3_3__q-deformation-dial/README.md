@@ -9,7 +9,7 @@ correction term is exactly the line law, so no q-deformation with number-valued 
 dial's d does have a known home: it switches on a **second base**, and the plane law is the addition law of
 (p,q)-numbers (twin-basic numbers; Chakrabarti and Jagannathan 1991), with d = 0 exactly when one base is 1.
 
-Asked by Brennan (Nov 27, 05:02Z): "Let's prove that the plane dial's d is Hoffman–Ihara's q-deformation." The
+The question: "Let's prove that the plane dial's d is Hoffman–Ihara's q-deformation." The
 statement turned out false, so this page proves what is true instead. It follows `cube-weighting-names/`, which named
 k^(m−1) as the weight-k quasi-shuffle and left this as its next test.
 
@@ -80,9 +80,9 @@ depends on d. d is not the q itself.
   base, so it lives on the line d = 0.
 - **It places d.** d is the second base of the twin-basic numbers. That is a second, independent route to the
   same place as the matrix N, and it says d needs two layers: letters have to carry a jet (a + bN), not a number.
-  That matches Brennan's jet rule from the same evening.
+  That matches the jet rule from the same evening.
 - **The open part.** I found no two-base version of Hoffman–Ihara's letter product in print (searched
-  "(p,q)-analogue multiple zeta values quasi-shuffle"; only one-parameter q-models came back). Brennan said yes to
+  "(p,q)-analogue multiple zeta values quasi-shuffle"; only one-parameter q-models came back). The maintainer said yes to
   building it; section 5 does.
 
 ## 5. The two-base letter product (added Nov 27)
@@ -93,7 +93,7 @@ three letters meet. But apart from the border, this jet version is two of Bradle
 q₁ = 1 + α and q₂ = 1 + β, so holding one base at 1/2 pairs a free q-MZV with Bradley's values at q = 1/2, a
 well-studied family, and gives no new identity.
 
-Asked by Brennan (Nov 27): "Yes" to building it, then "Because you could hold one base constant" and "At 1/2
+The question: "Yes" to building it, then "Because you could hold one base constant" and "At 1/2
 perhaps?". `two_base_checks.py`: **13/13 pass** (exact fractions and sympy). `TwoBaseLetters.lean`: 9 theorems for
 Mathlib, **builds clean** (CI run 45955736148).
 
@@ -136,7 +136,7 @@ rules.*
   `hold_base_tangent`, `hold_half`). Only c = 1 is special there, because it is the one held value that doesn't
   depend on the step size.
 - The border (d = k²/4, the two bases equal). The jet ring is the dual numbers, and the jet q-MZV is the pair
-  (value, q-derivative) at q = 1 + k/2 (T8). That is a jet in the calculus sense, the case Brennan's jet rule points
+  (value, q-derivative) at q = 1 + k/2 (T8). That is a jet in the calculus sense, the case the jet rule points
   at.
 - A complex pair (d > k²/4). The jet q-MZV is Bradley's at a complex q, for example q = 1 + i at (k, d) = (0, 1)
   (T9).
@@ -168,7 +168,7 @@ so it only repeats known q-relations differentiated. At the dial's origin, where
 first-order q → 1 correction of Bradley's q-MZVs by a simple rule, but it misses one term: a residue worth exactly
 1/2 at ζ_q(2), and half of the remaining value whenever a word starts with 2.
 
-Asked by Brennan (Nov 27, 05:31Z): "Yes" to testing the border. `border_checks.py`: **9/9 pass** (exact where
+The question: "Yes" to testing the border. `border_checks.py`: **9/9 pass** (exact where
 possible; the q → 1 slopes are numerical, agreeing to about 5 parts in 10⁷).
 
 ![Fig 6](fig6-border-slope.png)
@@ -218,7 +218,7 @@ not the base held at 1/2 from section 5. The two coincide only in the number.
 at any depth: as q → 1, Bradley's ζ_q(s) = ζ(s) + (q − 1)·D(s) + o(1 − q). The 1/2 is an area: the area between the
 curves 1/x² and 1/(4 sinh²(x/2)).
 
-Asked by Brennan (Nov 27, 05:38Z): "Yes" to proving the rule at every depth. `slope_proof_checks.py`: **9/9 pass**.
+The question: "Yes" to proving the rule at every depth. `slope_proof_checks.py`: **9/9 pass**.
 The proof below is written out by hand and checked numerically. It is not refereed and not in Lean.
 
 ![Fig 7](fig7-slope-proof.png)
@@ -289,7 +289,7 @@ words that start with 2, 1 are moved onto section 7's words by Bradley's q-duali
 For those words the slope is the same one-line rule with ζ(1) read the standard way, which matches the proved
 value to 25 digits on every such word up to weight 9.
 
-Asked by Brennan (Nov 27, 09:33Z): "Yes" to extending the slope proof to words that start with 2, 1. The words ending
+The question: "Yes" to extending the slope proof to words that start with 2, 1. The words ending
 in 3 or more were finished overnight under his 09:46Z go-ahead ("follow any thread you deem worthy").
 `slope21_checks.py`: **11/11 pass**. `SlopeTwoOne.lean`: 11 theorems on the word patterns the induction uses. The
 analysis is not refereed, and only the word patterns are in Lean.

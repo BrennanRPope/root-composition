@@ -2,7 +2,7 @@
 
 **Tree [4.4.29.26-O](../../../../../docs/TREE.md)** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · also at 4.2 (gravity) · **forced fit**
 
-> **Retired patch (Dec 2, 2026).** This page rests on the exponential clock and rulers (C74), which Brennan retired on Dec 2 at 04:28 after it missed GW250114's ringing ([4.4.29.29](../4_4_29_29__spin-check/README.md), C79). Frame sync kept fair at every order gives general relativity's horizon, not a throat ([4.4.29.30](../4_4_29_30__ruler-check/README.md), C80). Kept as a result about the patch.
+> **Retired patch (Dec 2, 2026).** This page rests on the exponential clock and rulers (C74), which the maintainer retired on Dec 2 at 04:28 after it missed GW250114's ringing ([4.4.29.29](../4_4_29_29__spin-check/README.md), C79). Frame sync kept fair at every order gives general relativity's horizon, not a throat ([4.4.29.30](../4_4_29_30__ruler-check/README.md), C80). Kept as a result about the patch.
 
 > Brennan, Dec 1, 2026, on the throat that the flagged exponential clock puts where a horizon would be: "Mm, let's look at that." Stored earlier on the same call: "I'm hoping that nothing goes to infinity is the answer. But I'd also like to know a little bit more about that." Background: five minutes before, he had the exponential clock and rulers added as a flagged patch ([AXIOMS.md](../../../../../docs/AXIOMS.md), C74). Its known costs were no horizon, a shadow 4.6% wider and neutron stars about 1% redder. This page asks what is there instead, and runs it against the telescopes and the detectors.
 
@@ -82,7 +82,7 @@ The eikonal argument says the shift tracks the light ring whatever the wave, so 
 
 ## What it means
 
-- Brennan's hope half holds. There is no infinite curvature at a centre, and no place where the clock or rulers break. But the patch moves the trouble rather than removing it: a faller is torn apart at the frozen far end of the bag, in its own finite time. A model that wants nothing infinite still has to say what happens there. Plausibly that is where the axioms, not the patch, take over: a cell cannot be stretched without limit.
+- the hope half holds. There is no infinite curvature at a centre, and no place where the clock or rulers break. But the patch moves the trouble rather than removing it: a faller is torn apart at the frozen far end of the bag, in its own finite time. A model that wants nothing infinite still has to say what happens there. Plausibly that is where the axioms, not the patch, take over: a cell cannot be stretched without limit.
 - The throat is easy to say in the model's terms: it is where the clock has slowed by one e-fold. Every shift on this page (shadow, ring, ringdown) comes from the same place, the light ring sitting at U = ½, a little farther out than general relativity's.
 - The sharpest test is the ringdown, not the shadow, and on its face it goes against the patch. That is useful: it is the patch, C74, that is on trial, not the axioms, because the axioms alone don't fix the strong field (4.4.29.20). If the spinning, spin-2 version still comes out 4% low, the exponential clock is ruled out as the strong-field completion, and the hunt has to look for one that matches general relativity closer to the light ring.
 

@@ -1,6 +1,6 @@
 # Handoff: the height flow read as a running coupling
 
-*Nov 25, 2026. Stopped partway because Brennan merged the height-flow work into the entropy stream. This file is everything found so far. Script: `running_coupling.py` → `running_coupling_output.txt` (14 of 14 checks pass), numbers in `running_coupling.json`. No figures made yet; `figures/` is empty.*
+*Nov 25, 2026. Stopped partway because the maintainer merged the height-flow work into the entropy stream. This file is everything found so far. Script: `running_coupling.py` → `running_coupling_output.txt` (14 of 14 checks pass), numbers in `running_coupling.json`. No figures made yet; `figures/` is empty.*
 
 ## Verdict so far
 

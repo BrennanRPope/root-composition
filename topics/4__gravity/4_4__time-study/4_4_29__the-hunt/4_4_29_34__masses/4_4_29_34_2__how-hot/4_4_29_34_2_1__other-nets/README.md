@@ -42,7 +42,7 @@ The random net with no knob lands well below its point, on the agreeing side. Tw
 ## What it means
 
 - The near-miss of C91 is closed: it was the cubic grid's. On random 3D nets nothing puts the clock net at its critical point, so the in-between scale masses would need stays unset (C90).
-- Brennan's two new hunches came out cleanly. A brain-like net with long links that sync is not a 3D space; it is a small world, where everything is a few links from everything. Reading the long links as entanglement, as axiom 4 does, keeps the net 3D and keeps the clocks' heat unchanged, which is what entanglement should do: link two places without sending anything.
+- the two new hunches came out cleanly. A brain-like net with long links that sync is not a 3D space; it is a small world, where everything is a few links from everything. Reading the long links as entanglement, as axiom 4 does, keeps the net 3D and keeps the clocks' heat unchanged, which is what entanglement should do: link two places without sending anything.
 - This page changes no axiom and no core result.
 
 ## Raw or unproven

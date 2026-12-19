@@ -2,14 +2,14 @@
 
 **Tree [4.4.29.37-O](../../../../../docs/TREE.md)** · **forced fit** · open · 4 Gravity, spacetime, time › 4.4 The time study › [4.4.29 the hunt](../README.md) · follows [4.4.29.36.1](../4_4_29_36__vortex-ring/4_4_29_36_1__trefoil/README.md) · also at 5.4 (waves and solitons)
 
-> **Names:** the **soup** is Brennan's word for the smooth field at the lowest level, with no grid. A **knot** here is
+> **Names:** the **soup** is the word for the smooth field at the lowest level, with no grid. A **knot** here is
 > a Hopf knot (a *hopfion*): a field of directions in which any two lines of one direction link once. The **stretch
 > cost** charges neighbours for disagreeing (axiom 3's sync, written for a smooth field); the **twist cost** charges
 > two steps for giving different answers in the two orders. In the literature the twist cost is the **Skyrme term**
 > (Faddeev term on a 2-sphere). A **hit rate** and a **tear chance** are this page's names for the two factors of a
 > decay rate in the soup picture. See [NAMING-COLLISIONS.md](../../../../../docs/NAMING-COLLISIONS.md).
 
-*Dec 3, 2026.* On a call, Brennan put the lattice line on the shelf: "let's go with this approach. for now. and leave
+*Dec 3, 2026.* On a call, the maintainer put the lattice line on the shelf: "let's go with this approach. for now. and leave
 the other approach with the lattice on its, on the shelf for a little while." The approach: particles are knots in a
 smooth "quantum soup", they interact only where they are frayed, soup grains grab frayed ends like enzymes, and "the
 soup itself needs to have the spring tensions". Two later asks joined the round: what the scientists who thought of
@@ -145,14 +145,14 @@ the knot √2 larger and its energy √2 higher. It came out 1.35 times larger (
 Every line that kept a knot alive did it the way step 3 says: a cost with more derivatives than the stretch cost
 (Derrick 1964). The new part here is only where that cost comes from: the operation's order gap.
 
-**Could pressure do it instead?** Brennan asked whether the soup's grains, "moving around a lot... they're hot... like a
+**Could pressure do it instead?** the question was whether the soup's grains, "moving around a lot... they're hot... like a
 temperature that has pressure", could push back. No: pressure times volume grows as s³, so it squeezes, and the table
 above shows it can only move the size inward. The literature search found no paper in which thermal pressure holds a
 soliton up; temperature tends to shorten lifetimes instead (Wild et al., arXiv:1705.01719).
 
 ## Decay as soup hits (light scoping)
 
-Brennan's picture: grains hit a knot at random spots, and a hit sometimes tears off a piece. Then **decay rate = hit
+the picture: grains hit a knot at random spots, and a hit sometimes tears off a piece. Then **decay rate = hit
 rate × tear chance**. Labels: unproven (borrowed whole), adapted (borrowed and bent to fit), partly derived, derived.
 
 ![One hit rate fits 30 decades of alpha decay; the clocks of entanglement and decay are five decades apart](figures/fig4_decay.png)

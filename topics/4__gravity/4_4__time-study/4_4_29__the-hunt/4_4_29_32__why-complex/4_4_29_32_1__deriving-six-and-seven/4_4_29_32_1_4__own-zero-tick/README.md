@@ -6,8 +6,8 @@
 > your best to advance all projects". Earlier (Dec 3): "if we've identified something as central and not proven,
 > I think we can just keep working on it until we run into an answer."
 
-**Adopted (Dec 5, Brennan: "Both"): axiom 6's tick part now rests on "a pull is a meeting with the neighbours".**
-**Narrowed (Dec 18, 2026, Brennan: "Narrow the flag"): the pull's straight-line part is proved (rounds 5 and 6); the
+**Adopted (Dec 5): axiom 6's tick part now rests on "a pull is a meeting with the neighbours".**
+**Narrowed (Dec 18, 2026): the pull's straight-line part is proved (rounds 5 and 6); the
 three standard reading rules it used are derived in round 7 and came off the flag the same day; the flag stays only on building the pull from meetings, which round 8 derives from locality, own zero and no
 signalling on the pair (Dec 18, 2026); round 9 builds that last from a shared record (Dec 18, 2026); the flag came off
 the same day; round 10 derives that no signalling from locality (axiom 3a) and
@@ -144,7 +144,7 @@ linear in the differences, which is the same open question as "rates or phases?"
 
 ## Round 4: rates or phases?
 
-> Coordinator relay, Dec 5, 04:23: take AXIOMS.md's open "rates or phases?" next, under Brennan's standing rule to keep
+> Coordinator relay, Dec 5, 04:23: take AXIOMS.md's open "rates or phases?" next, under the standing rule to keep
 > working on what's central and unproven: show from the operation and axioms 1 to 3 that axiom 3's agreement is linear
 > in the differences, or that it can't be.
 
@@ -206,7 +206,7 @@ its flag be proposed for retirement, with the maintainer's approval.
 
 ## Round 6: steering built on two cells (Dec 17, 2026)
 
-> Brennan, Dec 17, 2026, on a call, to "Should the proof that could clear axiom 6's flag get started?": "Yes."
+> Brennan, Dec 17, 2026, to "Should the proof that could clear axiom 6's flag get started?": "Yes."
 
 **Result. Round 5's one assumption is now built. One shared record of two cells, read far away in two frames, leaves
 this cell in two collections with the same mix, and the displacements they carry are {c, c} and {c + 1, c − 1}. A
@@ -458,7 +458,7 @@ constant part. The reading that gives every record 1 totals 4 in both frames (`c
 yet reads 1 for one empty record against 0 for none, which have the same mix (`constant_reading_signals`). So G(0) = 0
 does not come from steering. A candidate: the far cell's values that share nothing with this cell are not an input
 either, so a far cell of two linked values reads here the same as one padded with two unlinked values; that gives
-G(0) = 0 at once (`unlinked_far_values_read_nothing`, `readingNoSignal_of_local_padded`). Brennan chose to read it
+G(0) = 0 at once (`unlinked_far_values_read_nothing`, `readingNoSignal_of_local_padded`). the maintainer chose to read it
 into locality (Dec 18, 2026: "Read it into 3a"), so axiom 3a is now read on records
 ([AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
@@ -469,11 +469,11 @@ into locality (Dec 18, 2026: "Read it into 3a"), so axiom 3a is now read on reco
 the record, counting by members (1b), and one small piece: an empty slot reads nothing. That piece is plain to state
 and does one job, and since Brennan's "Read it into 3a" it is part of locality read on records. So no signalling is
 no longer a separate assumption: axiom 6 rests on 2b, 3a and 1b, and it moved to the core results as 2.11 on
-Brennan's word (Dec 18, 2026: "Merge it"). On dial k it holds with readings counted in steps (round 12).
+the word (Dec 18, 2026: "Merge it"). On dial k it holds with readings counted in steps (round 12).
 
 ## Round 12: axiom 6 on every dial (Dec 18, 2026)
 
-> Brennan, Dec 18, 2026, on a call: "you just mentioned it hasn't been tested with the dial K, and I'm curious ... why
+> Brennan, Dec 18, 2026: "you just mentioned it hasn't been tested with the dial K, and I'm curious ... why
 > you mentioned that", then "Yeah, let's check it."
 
 **Result. The derivation holds on every dial, by one argument, as long as readings count the dial's own steps. On
@@ -499,7 +499,7 @@ even. Right: the signal a dial-k meeting shows between two collections with the 
     differences through their undo, no signalling with totals in steps, and the pull is the rest met with a value
     built by meetings of the two differences, on the dial's own operation. With the hypothesis stated as locality itself (axiom 3a, counted
     by members) instead of no signalling, it is one theorem, `pull_is_meeting_local_on`, the formal statement of core
-    result 2.11, which replaced axiom 6 (Dec 18, 2026, Brennan: "Merge it"). Plain whole numbers are one case
+    result 2.11, which replaced axiom 6 (Dec 18, 2026). Plain whole numbers are one case
     (`intSteps`); the dial-k multiples of a step are another.
 46. **Why steps and not values.** On dial k the values along a step are not evenly spaced: 0, a₁, a₂ are evenly
     spaced only when k·g² = 0 (`dialMultiple_evenly_spaced_iff`; on dial 2 with step 1 they are 0, 1, 4, 13). Round
@@ -593,7 +593,7 @@ own zero builds the displacement as the one thing a tick may read, and meetings 
 The one new reading is that **a pull is a meeting of a cell with its neighbours**. Nothing forces that: a cubic pull
 and sine sync keep every rule tried here except it (round 3). Round 8 (Dec 18, 2026) found what does force it: own zero together with no signalling on the pair of differences a
 cell reads, which rules out the cross term that slips past every rule taken one at a time; round 9 builds that no signalling from one shared record of the two neighbours and a far cell. It is the natural reading once axiom 7 says cells combine only by meeting, so
-Brennan moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
+The maintainer moved axiom 6's tick flag to that reading (Dec 5, "Both"; [AXIOMS.md](../../../../../../../docs/AXIOMS.md), [change log](../../../../../../../docs/AXIOM-CHANGELOG.md)).
 
 ## Assumptions
 

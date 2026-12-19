@@ -4,7 +4,7 @@
 
 > **Names:** some words or symbols on this page (mult-add, wall) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Nov 25, 2026. Follows [g-dials](../3_1_5_3__g-dials/README.md). Brennan's questions: (1) does viewing numbers as multidimensional lattices mean there are different units at different levels; (2) is G a deformation of a spacetime formed from anomalous dimensions. Checks: `checks.py`, 30/30 pass (`checks_output.txt`). Pictures: `figures.py`.*
+*Nov 25, 2026. Follows [g-dials](../3_1_5_3__g-dials/README.md). the questions: (1) does viewing numbers as multidimensional lattices mean there are different units at different levels; (2) is G a deformation of a spacetime formed from anomalous dimensions. Checks: `checks.py`, 30/30 pass (`checks_output.txt`). Pictures: `figures.py`.*
 
 ## Verdict
 

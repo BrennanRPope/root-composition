@@ -32,7 +32,7 @@ has to carry that hypothesis to be proved.
 **The catch.** A *statement* can quietly depend on the junk value. `theorem t (x : ℝ) : Real.log x ≤ x - 1`
 looks like the textbook fact, but it also says something about `x = 0` and `x < 0`, where the
 textbook says nothing. Usually that is harmless. Sometimes the statement is only true because of
-the junk value, and then it doesn't mean what a reader thinks it means. Brennan called this a code
+the junk value, and then it doesn't mean what a reader thinks it means. The maintainer called this a code
 smell, the way a possible null reference is in C#.
 
 **How other systems handle undefined inputs.**

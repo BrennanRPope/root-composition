@@ -4,7 +4,7 @@
 
 ![interference vs the operation](il1_orders.png)
 
-**Plain result: no, it isn't the operation in disguise, and Brennan's aggregation hunch holds up.** Two
+**Plain result: no, it isn't the operation in disguise, and the aggregation hunch holds up.** Two
 quantum paths combine as p + q + 2√(pq)·cos φ. The dial there is an angle on a circle, not a fixed k.
 Averaging over phases you can't see wipes out that extra term and leaves plain adding, which is the
 law at k = 0. It can never leave any other k: the operation at k ≠ 0 has interference among 3, 4, 5 paths

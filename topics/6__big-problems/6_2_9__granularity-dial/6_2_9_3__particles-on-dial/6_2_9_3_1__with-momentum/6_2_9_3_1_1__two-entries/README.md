@@ -6,7 +6,7 @@
 > picture". At 20:53: "if we've identified something as central and not proven, I think we can just keep working on it
 > until we run into an answer." At 21:23: "the guideline is both central and low."
 
-**Folded (Dec 4, Brennan: "Fold it in"): axiom 5 is no longer an axiom of its own. Axiom 6 now counts a
+**Folded (Dec 4): axiom 5 is no longer an axiom of its own. Axiom 6 now counts a
 frame's tick as one of its turns, and the two-entry, no-loss tick follows from it (rounds 4 and 5). Axiom 6's flag
 stays and now carries the clock too ([AXIOMS.md](../../../../../../docs/AXIOMS.md),
 [change log](../../../../../../docs/AXIOM-CHANGELOG.md)).**

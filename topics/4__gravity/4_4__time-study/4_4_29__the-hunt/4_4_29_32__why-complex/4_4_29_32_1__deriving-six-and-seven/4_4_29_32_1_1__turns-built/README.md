@@ -60,7 +60,7 @@ Does the same reading, applied to the value itself, give axiom 6?
    source that gives axiom 5 two entries; the undoing must itself be built by the operation, which is axiom 7's reading
    again.
 
-6. **Round 4: can the undoing itself be derived?** (Dec 4, Brennan: "Stay on six"). Not from what's proved.
+6. **Round 4: can the undoing itself be derived?** (Dec 4). Not from what's proved.
    No time direction (C35) shows one two-way rule that undoes exactly; it doesn't say every turn must be undoable. The
    nearest weaker reading, "a turn loses no information", is not enough on whole numbers: squaring loses it (v and
    −2 − v square alike, `square_loses`), but cubing keeps it (`cube_keeps`) and still no built turn undoes the cube

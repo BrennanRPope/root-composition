@@ -4,8 +4,7 @@
 
 > **Names:** some words or symbols on this page (fused, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-*Nov 26 2026.* Part of Root Composition Theory (repo: root-composition). Asked for by Brennan:
-"Yes I want these shapes as first class citizens in the model and reaching them as simple dials", then "So is this
+*Nov 26 2026.* Part of Root Composition Theory (repo: root-composition). The question: "Yes I want these shapes as first class citizens in the model and reaching them as simple dials", then "So is this
 the sixth fundamental dial?" and "I'm unclear on how this will yield the higher order shapes as a dial", and then
 (asked whether depth should join the dial list): "make sure it's really a new dial ... in as rigorous a way as you can
 ... I also don't want things to be treated as fundamental if they really are derived" (section 6). Builds on
@@ -190,7 +189,7 @@ and so matches the p dial on every other shape.
 
 ## 6. Is depth really a new dial? No: it is derived
 
-Brennan asked for this to be settled as rigorously as possible before anything joins the dial list. Checks:
+The maintainer asked for this to be settled as rigorously as possible before anything joins the dial list. Checks:
 `depth_checks.py` → `depth_checks_output.txt`, **20 of 20 pass**. Lean: `lean/DepthDerived.lean`.
 
 **Verdict: derived.** Depth is the weight in a Minkowski sum of a family's corner shapes. The weight is a chance, the
@@ -371,7 +370,7 @@ Gauss–Bonnet step above. Neither framing gives a new prediction there.
 
 ### 7.4 Twists and fluid flow (run in klein-flow)
 
-Brennan asked whether a twist yields a result in Navier–Stokes. From known work: on a twisted surface the fluid's
+the question was whether a twist yields a result in Navier–Stokes. From known work: on a twisted surface the fluid's
 vorticity has no global sign (it is a pseudo-scalar), so circulation stops matching the integral of vorticity ("Vortex
 dynamics on a Möbius strip", J. Fluid Mech. 2021; a Hamiltonian study of point vortices on the Klein bottle, 2022). The
 number of steady sweeping flows on a flat surface equals the first Betti number: 2 on the torus, 1 on the Klein bottle.

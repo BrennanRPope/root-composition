@@ -4,7 +4,7 @@
 
 **Not versioned, not submitted, not pushed to the repo. Only Part 1 has steps proved in Lean.**
 
-Asked by Brennan on a voice call: "I want to expand the scope of that paper to this whole discussion we've had", "I feel like
+The question: "I want to expand the scope of that paper to this whole discussion we've had", "I feel like
 the discussion is about quantum gravity at its heart", "definitely don't think it's been reached", and "I feel like there's a
 little bridge here". Then, in the thread: "Is there a concept of action at work here? Whenever we're saying that gravity weighs
 it, is that action, or is that just because it's an aggregate?" and "Please be sure to explore those ideas in the paper". Then (Nov 29) "Yes" to writing the data tests of the unimodular lead into Part 5. Then (Nov 29, voice call) "I think the real

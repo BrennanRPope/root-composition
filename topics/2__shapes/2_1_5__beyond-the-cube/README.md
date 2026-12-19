@@ -4,7 +4,7 @@
 
 > **Names:** some words or symbols on this page (rung, twist) also mean something else in standard math, physics or computing, or inside this project. [NAMING-COLLISIONS.md](../../../docs/NAMING-COLLISIONS.md) says which meaning is in play.
 
-Nov 26, 2026. Asked for by Brennan on a voice call: "is it possible that different shapes other than the hypercube
+Nov 26, 2026. The question: "is it possible that different shapes other than the hypercube
 could help bridge some of the gaps that we're looking at?" He said yes to looking into it.
 Checks: `checks.py` → `checks_output.txt`, **30 of 30 pass** (numpy, scipy, sympy, mpmath). Pictures: `figures.py` →
 `figures/`. Data for the 3D associahedron: `assoc6.json`. Second pass (section 3b, random geodesics, the maintainer's approval on
@@ -149,7 +149,7 @@ Nov 2017) put it inside the space of particle momenta: its canonical form is the
 
 ## 3b. Each associahedron equation as a probability (second pass, simulation)
 
-Brennan said yes to testing whether each of the associahedron's equations has its own random-geodesic meaning. Model,
+The maintainer said yes to testing whether each of the associahedron's equations has its own random-geodesic meaning. Model,
 from the probability page: scatter hyperbolic geodesics in the disk at random, with the standard Crofton intensity, at
 rate 1 per unit of that measure (a Poisson soup). Two boundary arcs are **linked** if some geodesic joins them. One
 universe has about 314 geodesics; we ran 20,000 universes on a random hexagon.

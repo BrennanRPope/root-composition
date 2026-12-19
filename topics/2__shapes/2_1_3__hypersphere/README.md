@@ -8,7 +8,7 @@
 root-composition). The algebra supplies the circle operation a ∘ₖ b = a + b + k·ab (called mult-add before
 1.0); the theory supplies the shapes and dials. The hypersphere is the round setting of the ℓp exponent, **p = 2**
 (between the cross-polytope at p = 1 and the cube at p = ∞).
-Asked for by Brennan on a call: "That hypersphere is what I'd like to look at, to see if we can derive all of the fundamental laws from it", and whether polar coordinates are simpler on a hypersphere than on the other shapes. He
+The question: "That hypersphere is what I'd like to look at, to see if we can derive all of the fundamental laws from it", and whether polar coordinates are simpler on a hypersphere than on the other shapes. He
 added: "I think i and π would both be easier to derive that way", and then said yes to adding e.
 
 Builds on `polar-coordinates/` and `polar-recast/` and does not repeat them; compares with `why-i/e-i-pi/` (the k route
@@ -87,7 +87,7 @@ quaternions and octonions, dimensions 1, 2, 4 and 8 (Hurwitz 1898). Check H0b fi
 S⁰, S¹, S³, S⁷ carry any continuous multiplication with a unit. **New here:** reading it as the exact list of dimensions
 where the circle operation has a polar form of "one radius plus one sphere".
 
-## 1. i and π: Brennan's first test
+## 1. i and π: the first test
 
 ![i and π on the sphere](figures/fig1-i-and-pi-on-the-sphere.png)
 
@@ -160,7 +160,7 @@ high-dimensional sphere follows the bell curve.*
 
 **Which shape is right for e?** The **simplex, sitting in the cube's corner.** The cube is what you cut, and its
 n! pieces are why 1/n! appears; the simplex is the piece. The sphere gives e^π, and its e comes from that simplex. So
-Brennan's sense that e comes from the hypercube is right; the route is the cube's corner simplex, and it is short.
+the sense that e comes from the hypercube is right; the route is the cube's corner simplex, and it is short.
 
 **Already known:** the n! simplices of the cube (the "staircase" or Freudenthal triangulation), the random-sum puzzle, ball
 volumes summing to e^π, Poincaré–Borel. **New here:** the sorting of the three constants by shape: i and π belong to the
@@ -295,7 +295,7 @@ dimensions.** Concretely:
 
 ## Why only 1, 2, 4 and 8, and is gravity better in another shape?
 
-Brennan noticed that the circle operation's 1, 2, 4, 8 are the quaternion and octonion sizes, asked whether that and
+The maintainer noticed that the circle operation's 1, 2, 4, 8 are the quaternion and octonion sizes, asked whether that and
 the superstring's spacetime sizes 3, 4, 6, 10 are the same fact, guessed that "properties like associativity only
 exist at those levels", and asked: "Is gravity more complete in any other shape?" Checks:
 `division-algebras/checks_div.py` (identities proved symbolically up to 8 dimensions, exact counterexamples at 16)
@@ -320,7 +320,7 @@ reals, complex numbers, quaternions and octonions (Hurwitz 1898).
   sedenions by about 0.25 (Fig D1 C). **Already known:** Baez and Huerta 2009, building on Kugo–Townsend 1983, Sudbery 1984
   and Evans 1988.
 
-**Brennan's guess, refined.** It is one notch narrower than associativity. Grouping (associativity) is already lost
+**the guess, refined.** It is one notch narrower than associativity. Grouping (associativity) is already lost
 at 8: octonions keep only a weaker form called alternativity, and that weaker form is exactly what the spinor rule
 needs (Baez and Huerta say so too). Associativity also exists in other sizes, for example in square matrices, just
 without a size-keeping product. What exists only at 1, 2, 4, 8 is the size-keeping product. The circle operation

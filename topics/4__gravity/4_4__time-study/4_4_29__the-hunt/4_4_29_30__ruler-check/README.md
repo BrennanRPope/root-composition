@@ -15,7 +15,7 @@
 
 ## On a finite grid (Dec 15, 2026)
 
-> Brennan, Dec 15, 2026, on a call, after axiom 2a (finitely many points) was kept: "The ones we know have an issue,
+> Brennan, Dec 15, 2026, after axiom 2a (finitely many points) was kept: "The ones we know have an issue,
 > let's go ahead and start working on those." This page was one: it needs a sync cost fair to sliding the points
 > around, and on a finite net that fairness was the open piece [4.4.29.31](../4_4_29_31__lovelock-assumptions/README.md)
 > names (C81).

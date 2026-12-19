@@ -1,7 +1,7 @@
 # Rename plan for 1.0: the circle operation
 
 Status: plan only, nothing renamed yet. Written 2026-11-25 for the maintainer's approval.
-Rule from Brennan: follow the existing literature as much as possible.
+Rule from the maintainer: follow the existing literature as much as possible.
 
 ## The decision in one line
 

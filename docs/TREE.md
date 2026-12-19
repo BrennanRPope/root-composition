@@ -1,7 +1,7 @@
 # The tree: decimal codes and status marks
 
 Every page in the repo has a code that says where it hangs on a tree. The operation is the trunk; pages are leaves on
-branches. Brennan asked for this on Nov 30, 2026: "I almost kind of want to use something like a Dewey Decimal System
+branches. The maintainer asked for this on Nov 30, 2026: "I almost kind of want to use something like a Dewey Decimal System
 ... so that it's simple to see where you're at with a simple string of letters, numbers, and decimals", with pages as
 "leaves on a tree ... here's the branch it's coming off of ... and then here's how far we've explored down this way".
 He also wanted the DRAFT label gone: "draft really just means still working on it". The codes went in with v0.5.0.

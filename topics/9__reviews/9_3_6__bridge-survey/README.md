@@ -90,7 +90,7 @@ The other possibly-new rows are new small results inside one field rather than b
 
 ## 5. Found in the shape grouping (16, none named before)
 
-Brennan's point was that grouping by shape might itself have turned up bridges. It did. Each item below is a coincidence in the grouping that no page names. Items 1 to 6 are exact algebra or numerics that hold; whether the cross-link is already in print is not checked. Items 7 to 16 are unchecked.
+the point was that grouping by shape might itself have turned up bridges. It did. Each item below is a coincidence in the grouping that no page names. Items 1 to 6 are exact algebra or numerics that hold; whether the cross-link is already in print is not checked. Items 7 to 16 are unchecked.
 
 ![The shape families and how they slide into each other, with purple dashes for the links the grouping implies.](figures/fig5-shape-map.png)
 
