@@ -472,7 +472,8 @@ number on this page.
   are now stated over any ordered field, so on the fractions of page 9.2.5.7 they are free of choice. The power rules
   (a·b)ⁿ = aⁿ·bⁿ and 1ⁿ = 1 had five more copies (`CircleOp.mul_pow'`, `CircleOp.one_pow'`, the constructive-ring page's
   `mul_pow'`, page 9.2.5.4.29's `one_pow_rat` and page 9.2.5.3.13's `mul_pow`); they now share
-  `OrderedFieldFacts.mul_pow` and `OrderedFieldFacts.one_pow`. Still on `Rat`: section F (Fourier). Page 1.6.1
+  `OrderedFieldFacts.mul_pow` and `OrderedFieldFacts.one_pow`. Section F (Fourier's transform exact on fractions, the
+  quarter turn of period 4) now reads the same fractions, so page 0.9 is wholly free of choice (3644). Page 1.6.1
   (order dial) keeps its own whole-number `pow_add'`, still to fold into the shared rule.
 - **Next:** the brackets themselves onto the fractions (page 9.2.5.4.3); the facts about `Rat` itself (`Rat.num`, `mkRat`) get fraction versions as the pages need them.
 

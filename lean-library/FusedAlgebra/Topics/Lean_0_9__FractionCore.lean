@@ -557,17 +557,22 @@ end OrderedFieldE
   are only limits. -/
 
 /-- **C109 is exact on fractions.** For any multiplicative fraction map φ, the transform with waves φ(1 + k·a)
-    turns the operation's convolution into a product, with no rounding: FourierBridge's theorem, at `Rat`. -/
-theorem fourier_exact (φ : Rat → Rat) (hφ : ∀ x y, φ (x * y) = φ x * φ y) (k : Rat) (f g : List (Rat × Rat)) :
+    turns the operation's convolution into a product, with no rounding: FourierBridge's theorem, on the fractions of
+    page 9.2.5.7. -/
+theorem fourier_exact (φ : Moves.Fraction → Moves.Fraction) (hφ : ∀ x y, φ (x * y) = φ x * φ y) (k : Moves.Fraction)
+    (f g : List (Moves.Fraction × Moves.Fraction)) :
     FourierBridge.transform (FourierBridge.wave φ k) (FourierBridge.conv k f g)
       = FourierBridge.transform (FourierBridge.wave φ k) f * FourierBridge.transform (FourierBridge.wave φ k) g :=
   FourierBridge.transform_conv_wave φ hφ k f g
 
 /-- The quarter turn i = (0, 1) has period 4 among fraction turns. -/
 theorem quarter_turn_period :
-    tmul (α := Rat) (0, 1) (0, 1) = (-1, 0) ∧ tmul (α := Rat) (tmul (0, 1) (0, 1)) (tmul (0, 1) (0, 1)) = (1, 0) := by
-  simp [tmul]
-  constructor <;> constructor <;> constructive_ring
+    tmul (α := Moves.Fraction) (0, 1) (0, 1) = (-1, 0) ∧
+      tmul (α := Moves.Fraction) (tmul (0, 1) (0, 1)) (tmul (0, 1) (0, 1)) = (1, 0) := by
+  have h : tmul (α := Moves.Fraction) (0, 1) (0, 1) = (-1, 0) := by
+    unfold tmul; exact Prod.ext (by dsimp only; constructive_ring) (by dsimp only; constructive_ring)
+  refine ⟨h, ?_⟩
+  rw [h]; unfold tmul; exact Prod.ext (by dsimp only; constructive_ring) (by dsimp only; constructive_ring)
 
 /-- A third of a turn (cosine −1/2) is never a fraction turn: it would need √3. -/
 theorem third_turn_not_exact : ¬ ∃ c s : Moves.Fraction, c * c + s * s = 1 ∧ 2 * c = -1 := by

@@ -1213,8 +1213,6 @@ FractalDials.powerset_not_selfsimilar
 FractalDials.sumR
 FractalDials.uneven_not_lattice
 FractalDials.weights_odds
-FractionCore.fourier_exact
-FractionCore.quarter_turn_period
 FractionalPowerset.SupportCountGap.atoms_polynomial
 FractionalPowerset.SupportCountGap.heldBelow_mono
 FractionalPowerset.SupportCountGap.heldBelow_polynomial

@@ -105,7 +105,10 @@ isn't a fraction map; `no_fraction_root2` for det = 1 + i); speed 1/2 and the ei
 
 ## Assumptions
 
-- Lean: core Lean 4 only, no `sorry`, standard axioms only. Every number is an `Int` or a `Rat`. The density theorem
+- Lean: core Lean 4 only, no `sorry`, standard axioms only, and no use of the axiom of choice. Sections A to C
+  and E are stated in any ordered field; the facts about particular values (sections D and F) are stated on the
+  fractions of [9.2.5.7](../../9__reviews/9_2_5__proof-moves/9_2_5_7__fractions/README.md), built from whole-number
+  pairs. The density theorem
   covers speeds in [0, 1); negative speeds follow by the mirror sp(−t) = −sp(t), which is not separately stated.
 - The dictionary from turns and boosts to the axioms (a cell's value turning is a turn; a change of moving frame is a
   boost) is the one used on [4.1.5](../../4__gravity/4_1_5__speed-ruler/README.md) and
